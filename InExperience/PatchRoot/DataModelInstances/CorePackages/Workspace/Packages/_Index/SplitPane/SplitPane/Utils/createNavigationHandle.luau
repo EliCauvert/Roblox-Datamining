@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
 local SignalsModule = require(Parent.Signals)
 local NavigationModule = require(Parent.Navigation)
 local OnScreenStoreModule = require(script.Parent.Parent.Stores.OnScreenStore)
@@ -49,15 +46,15 @@ local function createNavigationHandle(Callback, Callback3, Callback1)
 		if Flag then return end
 		Flag = true
 		
-		for _, Effect in Effects do
-			Effect()
+		for _, effect in Effects do
+			effect()
 		end
 		if Callback1 ~= nil then
 			Callback1()
 		end
 	end
 	
-	local Data = {
+	local config = {
 		key = Callback4,
 		isOpen = function(p1)
 			-- upvalues: Flag (ref), Computed (copy)
@@ -118,13 +115,13 @@ local function createNavigationHandle(Callback, Callback3, Callback1)
 	if Callback5 ~= nil then
 		local Callback2 = nil
 		Callback2 = SignalsModule.createEffect(function(p1)
-			-- upvalues: Signal (copy), RouteIdentityModule (upval), Callback (copy), Callback5 (copy), Signal2 (copy), Data (copy), Callback2 (ref)
+			-- upvalues: Signal (copy), RouteIdentityModule (upval), Callback (copy), Callback5 (copy), Signal2 (copy), config (copy), Callback2 (ref)
 			if Signal(false) ~= nil then return end
 			local OnFocusedPath = RouteIdentityModule.findOnFocusedPath(Callback(p1), Callback5)
 			
 			if OnFocusedPath ~= nil then
 				Signal2(OnFocusedPath.key)
-				Data.key = OnFocusedPath.key
+				config.key = OnFocusedPath.key
 				task.defer(function()
 					-- upvalues: Callback2 (upval)
 					Callback2()
@@ -146,25 +143,26 @@ local function createNavigationHandle(Callback, Callback3, Callback1)
 		end
 	end))
 	
-	return Data
+	return config
 end
 
 return {
 	new = createNavigationHandle,
 	fromRoduxStore = function(p1, p2)
 		-- upvalues: SignalsModule (copy), createNavigationHandle (copy)
-		local function read() --[[ Line: 184 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: p1 (copy)
 			local Navigation = p1:getState().Navigation
 			
 			return if Navigation then Navigation.roactNavigationState else nil
 		end
 		
-		local CreateSignalFunction = SignalsModule.createSignal
-		local Signal, Signal2 = CreateSignalFunction(read())
+		local Navigation = p1:getState().Navigation
+		local Signal, Signal2 = SignalsModule.createSignal(if Navigation then Navigation.roactNavigationState else nil)
 		local ChangedConnection = if p1.changed == nil then nil else p1.changed:connect(function()
-			-- upvalues: Signal2 (copy), p1 (copy), read (copy)
-			Signal2(read())
+			-- upvalues: Signal2 (copy), p1 (copy)
+			local Navigation = p1:getState().Navigation
+			Signal2(if Navigation then Navigation.roactNavigationState else nil)
 		end)
 		
 		return (createNavigationHandle(Signal, p2, function()

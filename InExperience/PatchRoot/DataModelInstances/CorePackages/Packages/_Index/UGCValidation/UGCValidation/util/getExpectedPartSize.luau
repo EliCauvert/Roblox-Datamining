@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local GetEditableMeshFromContextModule = require(Parent.util.getEditableMeshFromContext)
 local GetMeshSizeModule = require(Parent.util.getMeshSize)
@@ -18,7 +15,7 @@ return function(Object, p1, p2)
 	if p1.partSizes[Object] then
 		return p1.partSizes[Object]
 	end
-	local Data = {
+	local config = {
 		fieldName = "MeshId",
 		fullName = Object:GetFullName(),
 		contentId = Object.MeshId,
@@ -29,14 +26,14 @@ return function(Object, p1, p2)
 	if not MeshId then
 		return if p2 then Object.MeshSize else Object.Size
 	end
-	Data.editableMesh = MeshId2
+	config.editableMesh = MeshId2
 	
 	if p1.editableMeshes[Object].MeshId.created then
 		return if p2 then Object.MeshSize else Object.Size
 	end
 	local PcallDeferredModuleResult, PcallDeferredModuleResult2 = PcallDeferredModule(function()
-		-- upvalues: GetMeshSizeModule (upval), Data (copy)
-		return GetMeshSizeModule(Data)
+		-- upvalues: GetMeshSizeModule (upval), config (copy)
+		return GetMeshSizeModule(config)
 	end, p1)
 	
 	if PcallDeferredModuleResult then

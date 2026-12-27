@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Default = require(script:FindFirstAncestor("Moments").Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
+﻿local Default = require(script:FindFirstAncestor("Moments").Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
 local FetchShareLinkModule = require(script.Parent.fetchShareLink)
 local ReadAppPolicyModule = require(script.Parent.readAppPolicy)
 
@@ -13,20 +10,22 @@ return function(p1): string
 	local Success, Result = pcall(FetchShareLinkModule, p1)
 	
 	if Success and Result then
-		local Str = "Failed"
+		local v1 = "Failed"
 		
 		return if pcall(function()
-			-- upvalues: ReadAppPolicyModule (upval), Default (upval), Result (copy), Str (ref)
+			-- upvalues: ReadAppPolicyModule (upval), Default (upval), Result (copy), v1 (ref)
 			local AppPolicyModule = ReadAppPolicyModule()
 			
 			if AppPolicyModule and AppPolicyModule.EnableShareCaptureCTA and AppPolicyModule.EligibleForCapturesFeature or false then
 				Default:shareUrl({ context = "MomentsFeed", url = Result })
-				Str = "Shared"
+				v1 = "Shared"
+				
+				return
 			else
 				Default:setClipboardText({ context = "MomentsFeed", text = Result })
-				Str = "Copied"
+				v1 = "Copied"
 			end
-		end) then Str else "Failed"
+		end) then v1 else "Failed"
 	else
 		return "Failed"
 	end

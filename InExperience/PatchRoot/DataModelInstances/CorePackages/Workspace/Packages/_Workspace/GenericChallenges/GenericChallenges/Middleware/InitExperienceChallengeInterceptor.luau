@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local RenderChallengeModule = require(script.Parent.RenderChallenge)
+﻿local RenderChallengeModule = require(script.Parent.RenderChallenge)
 local RenderNativeChallengeModule = require(script.Parent.RenderNativeChallenge)
 local FFlagEnableRenderNativeChallengeModule = require(script.Parent.Flags.FFlagEnableRenderNativeChallenge)
 local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
@@ -21,6 +18,8 @@ function challengeRequiredEventHandler(ChallengeId, ChallengeType, GenericChalle
 			challengeType = ChallengeType,
 			challengeMetadata = DecodeChallengeMetadataModule(GenericChallengeMetadata)
 		})
+		
+		return
 	else
 		RenderChallengeModule({
 			renderWebViewInModal = true,
@@ -65,5 +64,7 @@ return function()
 	elseif not Flag then
 		Flag = true
 		GenericChallengeService.ChallengeRequiredEvent:Connect(challengeRequiredEventHandler)
+		
+		return
 	end
 end

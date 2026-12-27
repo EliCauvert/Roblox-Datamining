@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -16,7 +13,7 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseAnimatedHighlightModule = require(Foundation.Utility.useAnimatedHighlight)
-local Data = {
+local config = {
 	testId = "--foundation-tabs",
 	ZIndex = 1,
 	fillBehavior = FillBehaviorModule.Fill,
@@ -24,9 +21,9 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: UseTokensModule (copy), WithDefaultsModule (copy), Data (copy), ReactModule (copy), DashModule (copy), FillBehaviorModule (copy), UseAnimatedHighlightModule (copy), ViewModule (copy), WithCommonPropsModule (copy), OverflowScrollContainerModule (copy), FlagsModule (copy), InputSizeModule (copy), TabItemModule (copy)
+	-- upvalues: UseTokensModule (copy), WithDefaultsModule (copy), config (copy), ReactModule (copy), DashModule (copy), FillBehaviorModule (copy), UseAnimatedHighlightModule (copy), ViewModule (copy), WithCommonPropsModule (copy), OverflowScrollContainerModule (copy), FlagsModule (copy), InputSizeModule (copy), TabItemModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.defaultActiveTabId or DashModule.get(WithDefaultsModuleResult, { 1, "id" }))
 	local UseResult = ReactModule.useCallback(function(p3)
 		-- upvalues: WithDefaultsModuleResult (copy), UseStateResult2 (copy)
@@ -52,11 +49,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		-- upvalues: UseRefResult1 (copy), WithDefaultsModuleResult (copy), ReactModule (upval)
 		local Current = UseRefResult1.current
 		
-		for _, Tab in WithDefaultsModuleResult.tabs do
-			if Tab.ref then
-				Current[Tab.id] = Tab.ref
-			elseif not Current[Tab.id] then
-				Current[Tab.id] = ReactModule.createRef()
+		for _, tab in WithDefaultsModuleResult.tabs do
+			if tab.ref then
+				Current[tab.id] = tab.ref
+			elseif not Current[tab.id] then
+				Current[tab.id] = ReactModule.createRef()
 			end
 		end
 		return Current
@@ -72,7 +69,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		Size = UDim2.fromScale(1, 0),
 		sizeConstraint = if IsFillBehaviorMatch then nil else {
 			MaxSize = UseBindingResult:map(function(X): Vector2
-				return Vector2.new(X, math.huge)
+				return Vector2.new(X, 1e999)
 			end)
 		}
 	}), {

@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local GetLegacyNavigationStoreFunction = require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.NavigationRodux).GetLegacyNavigationStore
+﻿local GetLegacyNavigationStoreFunction = require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.NavigationRodux).GetLegacyNavigationStore
 local SendAXCounterV2Module = require(script.Parent.Parent.sendAXCounterV2)
 local PageProvider = nil
 
-local function fallbackPageName()
+local function _()
 	-- upvalues: GetLegacyNavigationStoreFunction (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: GetLegacyNavigationStoreFunction (upval)

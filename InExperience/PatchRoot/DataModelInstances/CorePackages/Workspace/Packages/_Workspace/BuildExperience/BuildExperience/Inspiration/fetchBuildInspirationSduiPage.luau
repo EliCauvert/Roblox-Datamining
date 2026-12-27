@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local SduiApiStorePostConfigContentType = SduiSharedUtilitiesModule.SduiApiStorePostConfigContentType
@@ -18,11 +15,6 @@ return function(p1, LoadTimer, p2)
 	if p1.ownsSession and (p2 or Data2) and not SduiApiStore.isInFlight(ConfigKey) then
 		BuildInspirationSessionModule:Refresh()
 	end
-	local function buildBody() --[[ Line: 50 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: p1 (copy), BuildInspirationSessionModule (upval)
-		return (p1.buildBody(BuildInspirationSessionModule:Get()))
-	end
-	
 	return SduiApiStore.fetchIfNeeded({
 		responseType = SduiResponseType.Protobuf,
 		url = p1.url,
@@ -33,7 +25,7 @@ return function(p1, LoadTimer, p2)
 		postConfig = {
 			contentType = SduiApiStorePostConfigContentType.Proto,
 			protoMessage = p1.requestProto,
-			body = buildBody()
+			body = p1.buildBody(BuildInspirationSessionModule:Get())
 		},
 		buildRefreshUrl = if p1.ownsSession then function()
 			-- upvalues: SduiApiStore (copy), ConfigKey (copy), BuildInspirationSessionModule (upval), p1 (copy)
@@ -42,6 +34,9 @@ return function(p1, LoadTimer, p2)
 			end
 			return p1.url
 		end else nil,
-		buildRefreshPostBody = buildBody
+		buildRefreshPostBody = function()
+			-- upvalues: p1 (copy), BuildInspirationSessionModule (upval)
+			return (p1.buildBody(BuildInspirationSessionModule:Get()))
+		end
 	}, p2)
 end

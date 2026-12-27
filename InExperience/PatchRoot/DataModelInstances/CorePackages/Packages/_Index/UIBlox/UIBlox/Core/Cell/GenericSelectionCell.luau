@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local CryoModule = require(Parent1.Cryo)
@@ -11,12 +8,12 @@ local ControlStateModule = require(Parent1.UIBlox.Core.Control.Enum.ControlState
 local GenericCellModule = require(Parent1.UIBlox.Core.Cell.GenericCell)
 local ImageSetComponentModule = require(Parent1.UIBlox.Core.ImageSet.ImageSetComponent)
 local GenericSelectionCell = RoactModule.PureComponent:extend("GenericSelectionCell")
-local Map = {
+local config = {
 	[ControlStateModule.Default] = "BackgroundDefault",
 	[ControlStateModule.Hover] = "BackgroundOnHover",
 	[ControlStateModule.Pressed] = "BackgroundOnPress"
 }
-local Map1 = {
+local config1 = {
 	[ControlStateModule.Default] = "IconDefault",
 	[ControlStateModule.Hover] = "IconEmphasis",
 	[ControlStateModule.Pressed] = "IconDefault"
@@ -25,42 +22,42 @@ local Map1 = {
 local function getCellStyle(p1, Default, p2)
 	-- upvalues: ControlStateModule (copy)
 	local v1 = p1[Default] or p1[ControlStateModule.Default]
-	local Properties = {
+	local config = {
 		Color = p2.Theme[v1].Color,
 		Transparency = p2.Theme[v1].Transparency
 	}
 	
 	if Default == ControlStateModule.Default or Default == ControlStateModule.Disabled then
-		Properties.Transparency = 1
+		config.Transparency = 1
 	end
-	return Properties
+	return config
 end
 
 local function getIconStyle(p1, Default, p2)
 	-- upvalues: ControlStateModule (copy)
 	local v1 = p1[Default] or p1[ControlStateModule.Default]
-	local Properties = {
+	local config = {
 		Color = p2.Theme[v1].Color,
 		Transparency = p2.Theme[v1].Transparency
 	}
 	
 	if Default == ControlStateModule.Disabled or Default == ControlStateModule.Pressed then
-		Properties.Transparency = 0.5 * Properties.Transparency + 0.5
+		config.Transparency = 0.5 * config.Transparency + 0.5
 	end
-	return Properties
+	return config
 end
 
-local function getTextStyle(TextStyle, Default) --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
+local function _(TextStyle, Disabled)
 	-- upvalues: ControlStateModule (copy)
-	local Properties = {
+	local config = {
 		Color = TextStyle.Color,
 		Transparency = TextStyle.Transparency
 	}
 	
-	if Default == ControlStateModule.Disabled or Default == ControlStateModule.Pressed then
-		Properties.Transparency = 0.5 * Properties.Transparency + 0.5
+	if Disabled == ControlStateModule.Disabled or Disabled == ControlStateModule.Pressed then
+		config.Transparency = 0.5 * config.Transparency + 0.5
 	end
-	return Properties
+	return config
 end
 
 GenericSelectionCell.validateProps = TModule.strictInterface({
@@ -94,33 +91,41 @@ function GenericSelectionCell.init(p1)
 end
 
 function GenericSelectionCell.render(p1)
-	-- upvalues: WithStyleModule (copy), ControlStateModule (copy), getIconStyle (copy), Map1 (copy), getCellStyle (copy), Map (copy), RoactModule (copy), GenericCellModule (copy), ImageSetComponentModule (copy), getTextStyle (copy)
+	-- upvalues: WithStyleModule (copy), ControlStateModule (copy), getIconStyle (copy), config1 (copy), getCellStyle (copy), config (copy), RoactModule (copy), GenericCellModule (copy), ImageSetComponentModule (copy)
 	assert(p1.validateProps(p1.props))
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: p1 (copy), ControlStateModule (upval), getIconStyle (upval), Map1 (upval), getCellStyle (upval), Map (upval), RoactModule (upval), GenericCellModule (upval), ImageSetComponentModule (upval), getTextStyle (upval)
+		-- upvalues: p1 (copy), ControlStateModule (upval), getIconStyle (upval), config1 (upval), getCellStyle (upval), config (upval), RoactModule (upval), GenericCellModule (upval), ImageSetComponentModule (upval)
 		local _Font = p2.Font
 		local Theme = p2.Theme
 		local Default = p1.props.useDefaultControlState and ControlStateModule.Default or p1.state.controlState
-		local IconStyle = getIconStyle(Map1, Default, p2)
-		local CellStyle = getCellStyle(Map, Default, p2)
+		local IconStyle = getIconStyle(config1, Default, p2)
+		local CellStyle = getCellStyle(config, Default, p2)
 		local TextEmphasis = Theme.TextEmphasis
-		local Properties = {
+		local TextStyle = {
 			Color = TextEmphasis.Color,
 			Transparency = TextEmphasis.Transparency
 		}
 		
 		if Default == ControlStateModule.Disabled or Default == ControlStateModule.Pressed then
-			Properties.Transparency = 0.5 * Properties.Transparency + 0.5
+			TextStyle.Transparency = 0.5 * TextStyle.Transparency + 0.5
 		end
 		local TextDefault = Theme.TextDefault
+		local SubtitleTextStyle = {
+			Color = TextDefault.Color,
+			Transparency = TextDefault.Transparency
+		}
+		
+		if Default == ControlStateModule.Disabled or Default == ControlStateModule.Pressed then
+			SubtitleTextStyle.Transparency = 0.5 * SubtitleTextStyle.Transparency + 0.5
+		end
 		return RoactModule.createElement(GenericCellModule, {
 			titleText = p1.props.text,
 			colorStyle = CellStyle,
-			textStyle = Properties,
+			textStyle = TextStyle,
 			fontStyle = _Font.Header2,
 			subtitleText = p1.props.subtitleText,
-			subtitleTextStyle = getTextStyle(TextDefault, Default),
+			subtitleTextStyle = SubtitleTextStyle,
 			subtitleFontStyle = _Font.Body,
 			rightContentWidth = p1.props.defaultImageSize,
 			onActivated = p1.props.onActivated,

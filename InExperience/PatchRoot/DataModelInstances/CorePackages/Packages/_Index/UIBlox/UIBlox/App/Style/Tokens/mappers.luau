@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CryoModule = require(Parent.Parent.Parent.Parent.Cryo)
 local _ = require(script.Parent.Types)
 local _ = require(Parent.StyleTypes)
@@ -18,7 +15,7 @@ local function getOnHoverColor(Background, p1)
 	}
 end
 
-local List = {
+local list = {
 	"Color", "Config", "DarkMode", "Ease", "LightMode", "Inverse", "Size",
 	"Padding", "Margin", "Gap", "Gutter", "Radius", "Stroke", "LineHeight",
 	"FontSize", "FontWeight", "Time", "Typography"
@@ -76,9 +73,9 @@ return {
 		end)))
 	end,
 	addFoundationFlatKeys = function(p1, p2)
-		-- upvalues: List (copy)
-		for _, Value in List do
-			p1[Value] = p2[Value]
+		-- upvalues: list (copy)
+		for _, value in list do
+			p1[value] = p2[value]
 		end
 		return p1
 	end

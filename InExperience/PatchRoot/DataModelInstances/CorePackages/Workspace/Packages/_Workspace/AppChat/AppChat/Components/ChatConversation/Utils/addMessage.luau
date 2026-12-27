@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local ArgCheckModule = require(script:FindFirstAncestor("AppChat").Parent.ArgCheck)
+﻿local ArgCheckModule = require(script:FindFirstAncestor("AppChat").Parent.ArgCheck)
 
 return function(List, Content, p1)
 	-- upvalues: ArgCheckModule (copy)

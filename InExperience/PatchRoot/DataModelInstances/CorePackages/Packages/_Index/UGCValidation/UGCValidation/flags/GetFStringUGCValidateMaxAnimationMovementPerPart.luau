@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local GetFStringUGCValidateMaxAnimationMovementModule = require(script.Parent.Parent.flags.GetFStringUGCValidateMaxAnimationMovement)
+﻿local GetFStringUGCValidateMaxAnimationMovementModule = require(script.Parent.Parent.flags.GetFStringUGCValidateMaxAnimationMovement)
 
 local function getFallbackValue()
 	-- upvalues: GetFStringUGCValidateMaxAnimationMovementModule (copy)
@@ -22,7 +19,7 @@ game:DefineFastString("UGCValidateMaxAnimationMovementLeftFoot", "")
 game:DefineFastString("UGCValidateMaxAnimationMovementRightUpperLeg", "")
 game:DefineFastString("UGCValidateMaxAnimationMovementRightLowerLeg", "")
 game:DefineFastString("UGCValidateMaxAnimationMovementRightFoot", "")
-local Methods = {
+local config = {
 	Head = function()
 		return game:GetFastString("UGCValidateMaxAnimationMovementHead")
 	end,
@@ -66,27 +63,24 @@ local Methods = {
 		return game:GetFastString("UGCValidateMaxAnimationMovementRightFoot")
 	end
 }
-local Module = {
+local GetFStringUGCValidateMaxAnimationMovementPerPartModule = {
 	asString = function(p1)
-		-- upvalues: Methods (copy), getFallbackValue (copy)
-		local Method = Methods[p1]
+		-- upvalues: config (copy), getFallbackValue (copy)
+		local Entry = config[p1]
 		
-		if not Method then
-			return getFallbackValue()
-		end
-		local MethodResult = Method()
-		
-		if #MethodResult == 0 then
-			return getFallbackValue()
+		if Entry then
+			local EntryResult = Entry()
+			
+			return if #EntryResult == 0 then getFallbackValue() else EntryResult
 		else
-			return MethodResult
+			return getFallbackValue()
 		end
 	end
 }
 
-function Module.asNumber(p1): number
-	-- upvalues: Module (copy)
-	return (tonumber(Module.asString(p1)))
+function GetFStringUGCValidateMaxAnimationMovementPerPartModule.asNumber(p1): number
+	-- upvalues: GetFStringUGCValidateMaxAnimationMovementPerPartModule (copy)
+	return (tonumber(GetFStringUGCValidateMaxAnimationMovementPerPartModule.asString(p1)))
 end
 
-return Module
+return GetFStringUGCValidateMaxAnimationMovementPerPartModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
+﻿local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
 local ExpChatGlobalTabDefaultExperimentLayer = game:DefineFastString("ExpChatGlobalTabDefaultExperimentLayer", "ExperienceChat.TabOrder")
 local ExpChatGlobalTabDefaultVariant = game:DefineFastString("ExpChatGlobalTabDefaultVariant", "globalTabDefault")
 local ExpChatGlobalTabBubbleChatVariant = game:DefineFastString("ExpChatGlobalTabBubbleChatVariant", "globalTabBubbleChat")
@@ -12,11 +9,11 @@ local ForceEnableExpChatGlobalTabBubbleChat = game:DefineFastFlag("ForceEnableEx
 local ForceEnableExpChatGlobalTabMessagePrefix = game:DefineFastFlag("ForceEnableExpChatGlobalTabMessagePrefix", false)
 local ForceEnableExpChatGlobalTabShortWelcome = game:DefineFastFlag("ForceEnableExpChatGlobalTabShortWelcome", false)
 
-local function getIsUserInTreatment(ExpChatGlobalTabShortWelcomeVariant) --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: ExperimentCacheManager (copy), ExpChatGlobalTabDefaultExperimentLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatGlobalTabDefaultExperimentLayer)
 	
-	return if LayerVariables and LayerVariables[ExpChatGlobalTabShortWelcomeVariant] ~= nil then LayerVariables[ExpChatGlobalTabShortWelcomeVariant] else false
+	return if LayerVariables and LayerVariables[p1] ~= nil then LayerVariables[p1] else false
 end
 
 return {
@@ -63,11 +60,12 @@ return {
 		return Flag
 	end,
 	getGlobalWelcomeMessageKey = function(): string
-		-- upvalues: ForceEnableExpChatGlobalTabShortWelcome (copy), ExpChatGlobalTabShortWelcomeVariant (copy), ExperimentCacheManager (copy), ExpChatGlobalTabDefaultExperimentLayer (copy), getIsUserInTreatment (copy)
+		-- upvalues: ForceEnableExpChatGlobalTabShortWelcome (copy), ExpChatGlobalTabShortWelcomeVariant (copy), ExperimentCacheManager (copy), ExpChatGlobalTabDefaultExperimentLayer (copy)
 		local ForceEnableExpChatGlobalTabShortWelcome1 = ForceEnableExpChatGlobalTabShortWelcome
 		
 		if not ForceEnableExpChatGlobalTabShortWelcome1 then
-			ForceEnableExpChatGlobalTabShortWelcome1 = getIsUserInTreatment(ExpChatGlobalTabShortWelcomeVariant)
+			local LayerVariables = ExperimentCacheManager.default:getLayerVariables(ExpChatGlobalTabDefaultExperimentLayer)
+			ForceEnableExpChatGlobalTabShortWelcome1 = if LayerVariables and LayerVariables[ExpChatGlobalTabShortWelcomeVariant] ~= nil then LayerVariables[ExpChatGlobalTabShortWelcomeVariant] else false
 		end
 		return if ForceEnableExpChatGlobalTabShortWelcome1 then "CoreScripts.TextChat.ChatWindow.ChatEnabled.Global3" else "CoreScripts.TextChat.ChatWindow.ChatEnabled.Global2"
 	end,

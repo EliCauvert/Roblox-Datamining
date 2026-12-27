@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿local AvatarEditorService = game:GetService("AvatarEditorService")
 local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local FFlagAvatarWorkshopTelemetryModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopTelemetry)
@@ -17,7 +14,7 @@ return function(p1)
 	-- upvalues: AvatarEditorService (copy), Frozen (copy), FFlagAvatarWorkshopTelemetryModule (copy)
 	local Success, Result, Result3 = pcall(function()
 		-- upvalues: AvatarEditorService (upval), p1 (copy), Frozen (upval)
-		local function startSave()
+		local function _()
 			-- upvalues: AvatarEditorService (upval), p1 (upval), Frozen (upval)
 			return AvatarEditorService:NoPromptSaveAvatar(p1.humanoidDescription, p1.rigType, Frozen, p1.gearId)
 		end
@@ -43,12 +40,12 @@ return function(p1)
 		if not FFlagAvatarWorkshopTelemetryModule then
 			return false, Result3
 		end
-		local Enabled = false
+		local v1 = false
 		
 		if Result then
-			return Enabled, Result3, Result.Name
+			return v1, Result3, Result.Name
 		else
-			return Enabled, Result3, "Error"
+			return v1, Result3, "Error"
 		end
 	end
 end

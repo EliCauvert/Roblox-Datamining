@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local _ = require(InExperienceShop.Parent.Promise)
 local ConstantsModule = require(InExperienceShop.Constants)
 local _ = require(InExperienceShop.Types)
@@ -21,11 +18,7 @@ return {
 			-- upvalues: BuildShopDataFromWidgetsModule (upval), FFlagShopUseMockMultiGetProductInfoModule (upval), MockMultiGetProductInfoModule (upval), v1 (copy), MultiGetProductInfoModule (upval)
 			return BuildShopDataFromWidgetsModule(Result, function(p2)
 				-- upvalues: FFlagShopUseMockMultiGetProductInfoModule (upval), MockMultiGetProductInfoModule (upval), v1 (upval), MultiGetProductInfoModule (upval)
-				if FFlagShopUseMockMultiGetProductInfoModule then
-					return MockMultiGetProductInfoModule.multiGetProductInfo(p2, v1)
-				else
-					return MultiGetProductInfoModule(p2)
-				end
+				return if FFlagShopUseMockMultiGetProductInfoModule then MockMultiGetProductInfoModule.multiGetProductInfo(p2, v1) else MultiGetProductInfoModule(p2)
 			end)
 		end)
 	end,
@@ -44,19 +37,15 @@ return {
 			-- upvalues: ConstantsModule (upval), FetchRobuxWidgetsAfterPurchaseModule (upval), FFlagShopUseMockMultiGetProductInfoModule (upval), MockMultiGetProductInfoModule (upval), v1 (copy), MultiGetProductInfoModule (upval)
 			local Category = nil
 			
-			for _, Category1 in ipairs(Result.categories) do
-				if Category1.name == ConstantsModule.ROBUX_CATEGORY_NAME then
-					Category = Category1
+			for _, category in ipairs(Result.categories) do
+				if category.name == ConstantsModule.ROBUX_CATEGORY_NAME then
+					Category = category
 					break
 				end
 			end
 			return FetchRobuxWidgetsAfterPurchaseModule.buildFromWidgetResponse({ category = Category }, function(p2)
 				-- upvalues: FFlagShopUseMockMultiGetProductInfoModule (upval), MockMultiGetProductInfoModule (upval), v1 (upval), MultiGetProductInfoModule (upval)
-				if FFlagShopUseMockMultiGetProductInfoModule then
-					return MockMultiGetProductInfoModule.multiGetProductInfo(p2, v1)
-				else
-					return MultiGetProductInfoModule(p2)
-				end
+				return if FFlagShopUseMockMultiGetProductInfoModule then MockMultiGetProductInfoModule.multiGetProductInfo(p2, v1) else MultiGetProductInfoModule(p2)
 			end)
 		end)
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
@@ -32,15 +29,11 @@ return function()
 		end
 	end, { UseSignalStateResult })
 	
-	if UseSignalStateResult1 == nil or UseSignalStateResult2 == nil then
-		return nil
-	else
-		return ReactModule.createElement(WorkshopToastModule, {
-			key = UseSignalStateResult2,
-			title = UseSignalStateResult1.title,
-			actions = UseSignalStateResult1.actions,
-			onDismiss = UseResult,
-			testId = UseSignalStateResult1.testId
-		})
-	end
+	return if UseSignalStateResult1 == nil or UseSignalStateResult2 == nil then nil else ReactModule.createElement(WorkshopToastModule, {
+		key = UseSignalStateResult2,
+		title = UseSignalStateResult1.title,
+		actions = UseSignalStateResult1.actions,
+		onDismiss = UseResult,
+		testId = UseSignalStateResult1.testId
+	})
 end

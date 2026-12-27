@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.4ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local _ = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
@@ -21,58 +18,60 @@ local Frozen = table.freeze({
 
 local function updateEntryPoint(Tbl, IsEnabled)
 	local Copy = table.clone(Tbl)
-	local EntryPoints = {}
+	local List = {}
 	local Flag = false
-	
-	for _, Value in Tbl.entryPoints or {} do
-		local Copy1 = table.clone(Value)
+	local EntryPoints = Tbl.entryPoints or {}
+	for _, entryPoint in EntryPoints do
+		local Copy1 = table.clone(entryPoint)
 		
 		if Copy1.name == "InExperienceGlobalIconEnabled" then
 			Copy1.isEnabled = IsEnabled
 			Flag = true
 		end
-		table.insert(EntryPoints, Copy1)
+		table.insert(List, Copy1)
 	end
 	if not Flag then
-		table.insert(EntryPoints, {
+		table.insert(List, {
 			name = "InExperienceGlobalIconEnabled",
 			isEnabled = IsEnabled
 		})
 	end
-	Copy.entryPoints = EntryPoints
+	Copy.entryPoints = List
 	
 	return Copy
 end
 
 return function(p1)
 	-- upvalues: DataHydrationUtilsModule (copy), Frozen (copy), PromiseModule (copy), CreateSingleEntityResolverModule (copy), FetchMonetizationOptionsModule (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy), updateEntryPoint (copy), GetGamePassConfigStoreModule (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy)
-	local p2 = p1 or {}
+	local P1 = p1 or {}
 	
-	local function logError(p3, p4)
-		-- upvalues: p2 (copy)
-		if p2.logError ~= nil then
-			p2.logError(p3, p4)
+	local function logError(p2, p3)
+		-- upvalues: P1 (copy)
+		if P1.logError ~= nil then
+			P1.logError(p2, p3)
 			
 			return
 		end
-		if typeof(p4) == "table" then
-			warn(`[MonetizationOptions] {p3} request failed (responseCode={tostring(p4.responseCode)}): {tostring(p4.errorMessage)}`)
+		if typeof(p3) == "table" then
+			warn(`[MonetizationOptions] {p2} request failed (responseCode={tostring(p3.responseCode)}): {tostring(p3.errorMessage)}`)
+			
+			return
 		else
-			warn(`[MonetizationOptions] {p3} request failed: {tostring(p4)}`)
+			warn(`[MonetizationOptions] {p2} request failed: {tostring(p3)}`)
 		end
 	end
 	
-	local Data = {
-		network = p2.network,
-		readNetwork = p2.readNetwork,
-		mutatingNetwork = p2.mutatingNetwork,
-		baseUrl = p2.baseUrl,
-		groupsBaseUrl = p2.groupsBaseUrl
+	local config = {
+		network = P1.network,
+		readNetwork = P1.readNetwork,
+		mutatingNetwork = P1.mutatingNetwork,
+		baseUrl = P1.baseUrl,
+		groupsBaseUrl = P1.groupsBaseUrl
 	}
-	local GetLocalPlayerUserId = p2.getLocalPlayerUserId or DataHydrationUtilsModule.getLocalPlayerUserId
+	local GetLocalPlayerUserId = P1.getLocalPlayerUserId or DataHydrationUtilsModule.getLocalPlayerUserId
 	local Flag = false
 	local Generation = 0
-	local Callback = (p2.observeLocalPlayerUserId or DataHydrationUtilsModule.observeLocalPlayerUserId)(function()
+	local Callback = (P1.observeLocalPlayerUserId or DataHydrationUtilsModule.observeLocalPlayerUserId)(function()
 		-- upvalues: Generation (ref)
 		Generation += 1
 	end)
@@ -91,59 +90,59 @@ return function(p1)
 		end
 	end
 	
-	local function isTokenCurrent(p3): boolean --[[ Line: 128 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p2): boolean
 		-- upvalues: Flag (ref), Generation (ref), GetLocalPlayerUserId (copy)
-		return not Flag and (p3.generation == Generation and p3.userId == GetLocalPlayerUserId())
+		return not Flag and (p2.generation == Generation and p2.userId == GetLocalPlayerUserId())
 	end
 	
-	local function isShopQueueCurrent(p3): boolean --[[ Line: 131 | Recovered 6 calls inlined by the compiler ]]
+	local _ = function(p2): boolean
 		-- upvalues: Flag (ref), Generation (ref), GetLocalPlayerUserId (copy)
-		return not Flag and (p3.generation == Generation and p3.userId == GetLocalPlayerUserId())
+		return not Flag and (p2.generation == Generation and p2.userId == GetLocalPlayerUserId())
 	end
 	
-	local function bulkFetchOptions(p3)
-		-- upvalues: Data (copy), Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), isTokenCurrent (copy)
+	local function bulkFetchOptions(p2)
+		-- upvalues: config (copy), Flag (ref), Generation (ref), GetLocalPlayerUserId (copy)
 		return {
-			network = Data.network,
-			readNetwork = Data.readNetwork,
-			mutatingNetwork = Data.mutatingNetwork,
-			baseUrl = Data.baseUrl,
-			groupsBaseUrl = Data.groupsBaseUrl,
+			network = config.network,
+			readNetwork = config.readNetwork,
+			mutatingNetwork = config.mutatingNetwork,
+			baseUrl = config.baseUrl,
+			groupsBaseUrl = config.groupsBaseUrl,
 			isRequestCurrent = function(): boolean
-				-- upvalues: p3 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), isTokenCurrent (upval)
-				return isTokenCurrent(p3)
+				-- upvalues: p2 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval)
+				return not Flag and (p2.generation == Generation and p2.userId == GetLocalPlayerUserId())
 			end
 		}
 	end
 	
-	local function guardBulkGamePassResult(p3, Promise)
-		-- upvalues: Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), Frozen (upval), isTokenCurrent (copy)
+	local _ = function(p2, Promise)
+		-- upvalues: Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), Frozen (upval)
 		return Promise:andThen(function(Result)
-			-- upvalues: p3 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), Frozen (upval), isTokenCurrent (upval)
-			if isTokenCurrent(p3) then
+			-- upvalues: p2 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), Frozen (upval)
+			if not Flag and (p2.generation == Generation and p2.userId == GetLocalPlayerUserId()) then
 				return Result
 			end
-			local Data = { errors = Result.errors, results = {} }
+			local config = { errors = Result.errors, results = {} }
 			
-			for _, Result1 in Result.results do
-				local Copy = table.clone(Result1)
+			for _, result in Result.results do
+				local Copy = table.clone(result)
 				
-				if Result1.status ~= "failed" then
+				if result.status ~= "failed" then
 					Copy.status = "unverified"
 					Copy.reason = "session_changed"
 					Copy.config = nil
 					Copy.error = Frozen
 				end
-				table.insert(Data.results, Copy)
+				table.insert(config.results, Copy)
 			end
-			return Data
+			return config
 		end)
 	end
 	
-	local function runBulkGamePassMutation(p4, Callback)
-		-- upvalues: Data (copy), captureMutationToken (copy), PromiseModule (upval), bulkFetchOptions (copy), Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), Frozen (upval)
-		if #p4 == 0 then
-			return Callback(Data), nil
+	local function runBulkGamePassMutation(p3, Callback)
+		-- upvalues: config (copy), captureMutationToken (copy), PromiseModule (upval), bulkFetchOptions (copy), Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), Frozen (upval)
+		if #p3 == 0 then
+			return Callback(config), nil
 		end
 		local CaptureMutationTokenResult, CaptureMutationTokenResult2 = captureMutationToken()
 		
@@ -152,50 +151,50 @@ return function(p1)
 		else
 			return Callback((bulkFetchOptions(CaptureMutationTokenResult))):andThen(function(Result)
 				-- upvalues: CaptureMutationTokenResult (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), Frozen (upval)
-				if isTokenCurrent(CaptureMutationTokenResult) then
+				if not Flag and (CaptureMutationTokenResult.generation == Generation and CaptureMutationTokenResult.userId == GetLocalPlayerUserId()) then
 					return Result
 				end
-				local Data = { errors = Result.errors, results = {} }
+				local config = { errors = Result.errors, results = {} }
 				
-				for _, Result1 in Result.results do
-					local Copy = table.clone(Result1)
+				for _, result in Result.results do
+					local Copy = table.clone(result)
 					
-					if Result1.status ~= "failed" then
+					if result.status ~= "failed" then
 						Copy.status = "unverified"
 						Copy.reason = "session_changed"
 						Copy.config = nil
 						Copy.error = Frozen
 					end
-					table.insert(Data.results, Copy)
+					table.insert(config.results, Copy)
 				end
-				return Data
+				return config
 			end), CaptureMutationTokenResult
 		end
 	end
 	
 	local Tbl = {}
 	local Tbl1 = {}
-	local SingleEntityResolverModule = CreateSingleEntityResolverModule(function(p5)
-		-- upvalues: FetchMonetizationOptionsModule (upval), Data (copy)
-		return FetchMonetizationOptionsModule.getManagedPricing(p5, Data)
+	local SingleEntityResolverModule = CreateSingleEntityResolverModule(function(p4)
+		-- upvalues: FetchMonetizationOptionsModule (upval), config (copy)
+		return FetchMonetizationOptionsModule.getManagedPricing(p4, config)
 	end, {
 		resolver = {
 			replaceItems = true,
-			logError = function(p5)
+			logError = function(p4)
 				-- upvalues: logError (copy)
-				logError("managed_pricing", p5)
+				logError("managed_pricing", p4)
 			end
 		}
 	})
-	local SingleEntityResolverModule1 = CreateSingleEntityResolverModule(function(p5)
-		-- upvalues: FetchMonetizationOptionsModule (upval), Data (copy)
-		return FetchMonetizationOptionsModule.listShops(p5, Data)
+	local SingleEntityResolverModule1 = CreateSingleEntityResolverModule(function(p4)
+		-- upvalues: FetchMonetizationOptionsModule (upval), config (copy)
+		return FetchMonetizationOptionsModule.listShops(p4, config)
 	end, {
 		resolver = {
 			replaceItems = true,
-			logError = function(p5)
+			logError = function(p4)
 				-- upvalues: logError (copy)
-				logError("shops", p5)
+				logError("shops", p4)
 			end
 		}
 	})
@@ -203,20 +202,20 @@ return function(p1)
 		supportsMultiGet = false,
 		replaceItems = true,
 		cache = CreateDataCacheModule(),
-		logError = function(p5)
+		logError = function(p4)
 			-- upvalues: logError (copy)
-			logError("permission", p5)
+			logError("permission", p4)
 		end,
-		fetchFn = function(p5, _)
-			-- upvalues: Tbl (copy), FetchMonetizationOptionsModule (upval), Data (copy)
-			local Entry = Tbl[p5]
+		fetchFn = function(p4, _)
+			-- upvalues: Tbl (copy), FetchMonetizationOptionsModule (upval), config (copy)
+			local Entry = Tbl[p4]
 			assert(Entry ~= nil, "Permission context must be set before fetching")
 			
-			return FetchMonetizationOptionsModule.getMonetizationPermission(Entry.universeId, Entry.creatorType, Entry.creatorTargetId, Data)
+			return FetchMonetizationOptionsModule.getMonetizationPermission(Entry.universeId, Entry.creatorType, Entry.creatorTargetId, config)
 		end
 	})
 	
-	local function permissionKey(UniverseId, CreatorType, CreatorTargetId): string --[[ Line: 229 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(UniverseId, CreatorType, CreatorTargetId): string
 		-- upvalues: Tbl (copy)
 		local Text: string = `{UniverseId}:{CreatorType}:{CreatorTargetId or 0}`
 		Tbl[Text] = {
@@ -228,30 +227,30 @@ return function(p1)
 		return Text
 	end
 	
-	local function readBackShops(p5, p6, p7)
-		-- upvalues: Tbl1 (copy), Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), PromiseModule (upval), FetchMonetizationOptionsModule (upval), Data (copy), SingleEntityResolverModule1 (copy), logError (copy), isShopQueueCurrent (copy)
-		if p7 == nil or Tbl1[p5] == p7 and isShopQueueCurrent(p7) then
-			return FetchMonetizationOptionsModule.listShops(p5, Data):andThen(function(Result)
-				-- upvalues: p7 (copy), Tbl1 (upval), p5 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), SingleEntityResolverModule1 (upval), isShopQueueCurrent (upval)
-				if p7 == nil or Tbl1[p5] == p7 and isShopQueueCurrent(p7) then
-					SingleEntityResolverModule1.update(p5, Result)
+	local function readBackShops(p4, p5, p6)
+		-- upvalues: Tbl1 (copy), Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), PromiseModule (upval), FetchMonetizationOptionsModule (upval), config (copy), SingleEntityResolverModule1 (copy), logError (copy)
+		if p6 == nil or Tbl1[p4] == p6 and (not Flag and (p6.generation == Generation and p6.userId == GetLocalPlayerUserId())) then
+			return FetchMonetizationOptionsModule.listShops(p4, config):andThen(function(Result)
+				-- upvalues: p6 (copy), Tbl1 (upval), p4 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), SingleEntityResolverModule1 (upval)
+				if p6 == nil or Tbl1[p4] == p6 and (not Flag and (p6.generation == Generation and p6.userId == GetLocalPlayerUserId())) then
+					SingleEntityResolverModule1.update(p4, Result)
 					
 					return Result
 				else
 					return PromiseModule.reject({ kind = "unverified", error = "Shop write was reset" })
 				end
 			end):catch(function(Err)
-				-- upvalues: p7 (copy), Tbl1 (upval), p5 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), logError (upval), SingleEntityResolverModule1 (upval), p6 (copy)
-				if p7 ~= nil and (Tbl1[p5] ~= p7 or (Flag or (p7.generation ~= Generation or p7.userId ~= GetLocalPlayerUserId()))) then
+				-- upvalues: p6 (copy), Tbl1 (upval), p4 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), logError (upval), SingleEntityResolverModule1 (upval), p5 (copy)
+				if p6 ~= nil and (Tbl1[p4] ~= p6 or (Flag or (p6.generation ~= Generation or p6.userId ~= GetLocalPlayerUserId()))) then
 					return PromiseModule.reject({ kind = "unverified", error = Err })
 				end
 				logError("shops_readback", Err)
 				
-				if p7 == nil or not p7.overlapped then
-					return p6
+				if p6 == nil or not p6.overlapped then
+					return p5
 				end
-				if Tbl1[p5] == p7 then
-					SingleEntityResolverModule1.cache.markItemsAsFailed({ (tostring(p5)) })
+				if Tbl1[p4] == p6 then
+					SingleEntityResolverModule1.cache.markItemsAsFailed({ (tostring(p4)) })
 				end
 				return PromiseModule.reject({ kind = "unverified", error = Err })
 			end)
@@ -263,9 +262,9 @@ return function(p1)
 		end
 	end
 	
-	local function performShopGlobalIcon(Key, IsEnabled, p5)
-		-- upvalues: Tbl1 (copy), Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), PromiseModule (upval), SingleEntityResolverModule1 (copy), FetchMonetizationOptionsModule (upval), Data (copy), updateEntryPoint (upval), readBackShops (copy), isShopQueueCurrent (copy)
-		if Tbl1[Key] ~= p5 or (Flag or (p5.generation ~= Generation or p5.userId ~= GetLocalPlayerUserId())) then
+	local function performShopGlobalIcon(Key, IsEnabled, p4)
+		-- upvalues: Tbl1 (copy), Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), PromiseModule (upval), SingleEntityResolverModule1 (copy), FetchMonetizationOptionsModule (upval), config (copy), updateEntryPoint (upval), readBackShops (copy)
+		if Tbl1[Key] ~= p4 or (Flag or (p4.generation ~= Generation or p4.userId ~= GetLocalPlayerUserId())) then
 			return PromiseModule.reject({ kind = "unverified", error = "Shop write was reset" })
 		end
 		local DataResult = SingleEntityResolverModule1.get(Key).data(false)
@@ -273,94 +272,88 @@ return function(p1)
 		local Shop = if Shops == nil then nil else Shops[1]
 		
 		if Shop == nil then
-			return FetchMonetizationOptionsModule.createShop(Key, IsEnabled, Data):andThen(function(Result)
-				-- upvalues: updateEntryPoint (upval), IsEnabled (copy), Tbl1 (upval), Key (copy), p5 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), SingleEntityResolverModule1 (upval), readBackShops (upval), isShopQueueCurrent (upval)
-				local Data = {
+			return FetchMonetizationOptionsModule.createShop(Key, IsEnabled, config):andThen(function(Result)
+				-- upvalues: updateEntryPoint (upval), IsEnabled (copy), Tbl1 (upval), Key (copy), p4 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), SingleEntityResolverModule1 (upval), readBackShops (upval)
+				local config = {
 					shops = {
 						(updateEntryPoint({ shopId = Result.shopId, entryPoints = {} }, IsEnabled))
 					}
 				}
 				
-				if Tbl1[Key] == p5 and isShopQueueCurrent(p5) then
-					SingleEntityResolverModule1.update(Key, Data)
+				if Tbl1[Key] == p4 and (not Flag and (p4.generation == Generation and p4.userId == GetLocalPlayerUserId())) then
+					SingleEntityResolverModule1.update(Key, config)
 					
-					return readBackShops(Key, Data, p5)
+					return readBackShops(Key, config, p4)
 				else
 					return PromiseModule.reject({ kind = "unverified", error = "Shop write was reset" })
 				end
-			end, function(p6)
-				-- upvalues: Tbl1 (upval), Key (copy), p5 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), isShopQueueCurrent (upval)
-				if Tbl1[Key] == p5 and isShopQueueCurrent(p5) then
-					return PromiseModule.reject(p6)
+			end, function(p5)
+				-- upvalues: Tbl1 (upval), Key (copy), p4 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval)
+				if Tbl1[Key] == p4 and (not Flag and (p4.generation == Generation and p4.userId == GetLocalPlayerUserId())) then
+					return PromiseModule.reject(p5)
 				else
-					return PromiseModule.reject({ kind = "unverified", error = p6 })
+					return PromiseModule.reject({ kind = "unverified", error = p5 })
 				end
 			end)
 		else
 			local ShopDataMustExistBeforeAnOptimisticUpdate = assert(DataResult, "Shop data must exist before an optimistic update")
 			local Copy = table.clone(ShopDataMustExistBeforeAnOptimisticUpdate.shops or {})
 			Copy[1] = updateEntryPoint(Shop, IsEnabled)
-			local Data1 = { shops = Copy }
-			SingleEntityResolverModule1.update(Key, Data1)
+			local config1 = { shops = Copy }
+			SingleEntityResolverModule1.update(Key, config1)
 			
-			return FetchMonetizationOptionsModule.setShopGlobalIcon(Shop.shopId, IsEnabled, Data):andThen(function()
-				-- upvalues: p5 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), readBackShops (upval), Key (copy), Data1 (copy), isShopQueueCurrent (upval)
-				if isShopQueueCurrent(p5) then
-					return readBackShops(Key, Data1, p5)
-				else
-					return PromiseModule.reject({
-						kind = "unverified",
-						error = "Shop write session changed"
-					})
-				end
-			end, function(p6)
-				-- upvalues: Tbl1 (upval), Key (copy), p5 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), SingleEntityResolverModule1 (upval), ShopDataMustExistBeforeAnOptimisticUpdate (copy), isShopQueueCurrent (upval)
-				if Tbl1[Key] == p5 and isShopQueueCurrent(p5) then
+			return FetchMonetizationOptionsModule.setShopGlobalIcon(Shop.shopId, IsEnabled, config):andThen(function()
+				-- upvalues: p4 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), readBackShops (upval), Key (copy), config1 (copy)
+				local IsUserIdMatch: boolean = not Flag and (p4.generation == Generation and p4.userId == GetLocalPlayerUserId())
+				
+				return if IsUserIdMatch then readBackShops(Key, config1, p4) else PromiseModule.reject({
+					kind = "unverified",
+					error = "Shop write session changed"
+				})
+			end, function(p5)
+				-- upvalues: Tbl1 (upval), Key (copy), p4 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), SingleEntityResolverModule1 (upval), ShopDataMustExistBeforeAnOptimisticUpdate (copy)
+				if Tbl1[Key] == p4 and (not Flag and (p4.generation == Generation and p4.userId == GetLocalPlayerUserId())) then
 					SingleEntityResolverModule1.update(Key, ShopDataMustExistBeforeAnOptimisticUpdate)
 					
-					return PromiseModule.reject(p6)
+					return PromiseModule.reject(p5)
 				else
-					return PromiseModule.reject({ kind = "unverified", error = p6 })
+					return PromiseModule.reject({ kind = "unverified", error = p5 })
 				end
 			end)
 		end
 	end
 	
-	local function refreshGamePassInventory(p5, p6, Promise, p7)
-		-- upvalues: Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), p2 (copy), GetGamePassConfigStoreModule (upval), FFlagBuildExperienceMonetizationManageKindsModule (upval)
-		if #p6 == 0 then
-			return Promise
-		else
-			return Promise:andThen(function(Result)
-				-- upvalues: p7 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), p2 (upval), GetGamePassConfigStoreModule (upval), FFlagBuildExperienceMonetizationManageKindsModule (upval), p5 (copy)
-				if p7 == nil or (Flag or (p7.generation ~= Generation or p7.userId ~= GetLocalPlayerUserId())) then
-					return Result
+	local function refreshGamePassInventory(p4, p5, Promise, p6)
+		-- upvalues: Flag (ref), Generation (ref), GetLocalPlayerUserId (copy), P1 (copy), GetGamePassConfigStoreModule (upval), FFlagBuildExperienceMonetizationManageKindsModule (upval)
+		return if #p5 == 0 then Promise else Promise:andThen(function(Result)
+			-- upvalues: p6 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), P1 (upval), GetGamePassConfigStoreModule (upval), FFlagBuildExperienceMonetizationManageKindsModule (upval), p4 (copy)
+			if p6 == nil or (Flag or (p6.generation ~= Generation or p6.userId ~= GetLocalPlayerUserId())) then
+				return Result
+			end
+			local Flag1 = false
+			
+			for _, result in Result.results do
+				if result.status ~= "failed" then
+					Flag1 = true
+					break
 				end
-				local Flag1 = false
+			end
+			if not Flag1 then
+				return Result
+			end
+			local v1 = (if P1.getGamePassConfigStore == nil then GetGamePassConfigStoreModule else P1.getGamePassConfigStore)()
+			
+			if FFlagBuildExperienceMonetizationManageKindsModule then
+				v1.refetchGamePasses(p4)
 				
-				for _, Result1 in Result.results do
-					if Result1.status ~= "failed" then
-						Flag1 = true
-						break
-					end
-				end
-				if not Flag1 then
-					return Result
-				end
-				local v1 = (if p2.getGamePassConfigStore == nil then GetGamePassConfigStoreModule else p2.getGamePassConfigStore)()
+				return Result
+			else
+				v1.clear()
+				v1.fetchGamePasses(p4)
 				
-				if FFlagBuildExperienceMonetizationManageKindsModule then
-					v1.refetchGamePasses(p5)
-					
-					return Result
-				else
-					v1.clear()
-					v1.fetchGamePasses(p5)
-					
-					return Result
-				end
-			end)
-		end
+				return Result
+			end
+		end)
 	end
 	
 	return {
@@ -371,64 +364,68 @@ return function(p1)
 		fetchShops = SingleEntityResolverModule1.fetch,
 		getAndFetchShops = SingleEntityResolverModule1.getAndFetch,
 		getAndFetchPermission = function(UniverseId, CreatorType, CreatorTargetId)
-			-- upvalues: DataResolverModule (copy), Tbl (copy), permissionKey (copy)
-			local GetAndFetchItemFunction = DataResolverModule.getAndFetchItem
+			-- upvalues: DataResolverModule (copy), Tbl (copy)
+			local Text: string = `{UniverseId}:{CreatorType}:{CreatorTargetId or 0}`
+			Tbl[Text] = {
+				universeId = UniverseId,
+				creatorType = CreatorType,
+				creatorTargetId = CreatorTargetId
+			}
 			
-			return GetAndFetchItemFunction(permissionKey(UniverseId, CreatorType, CreatorTargetId))
+			return DataResolverModule.getAndFetchItem(Text)
 		end,
 		fetchPermission = function(UniverseId, CreatorType, CreatorTargetId)
-			-- upvalues: DataResolverModule (copy), Tbl (copy), permissionKey (copy)
-			local FetchItemFunction = DataResolverModule.fetchItem
+			-- upvalues: DataResolverModule (copy), Tbl (copy)
+			local Text: string = `{UniverseId}:{CreatorType}:{CreatorTargetId or 0}`
+			Tbl[Text] = {
+				universeId = UniverseId,
+				creatorType = CreatorType,
+				creatorTargetId = CreatorTargetId
+			}
 			
-			return FetchItemFunction(permissionKey(UniverseId, CreatorType, CreatorTargetId))
+			return DataResolverModule.fetchItem(Text)
 		end,
-		acceptManagedPricing = function(p8)
-			-- upvalues: FetchMonetizationOptionsModule (upval), Data (copy), SingleEntityResolverModule (copy)
-			return FetchMonetizationOptionsModule.acceptManagedPricing(p8, Data):andThen(function(Result)
-				-- upvalues: SingleEntityResolverModule (upval), p8 (copy)
-				SingleEntityResolverModule.update(p8, { status = "Accepted" })
+		acceptManagedPricing = function(p7)
+			-- upvalues: FetchMonetizationOptionsModule (upval), config (copy), SingleEntityResolverModule (copy)
+			return FetchMonetizationOptionsModule.acceptManagedPricing(p7, config):andThen(function(Result)
+				-- upvalues: SingleEntityResolverModule (upval), p7 (copy)
+				SingleEntityResolverModule.update(p7, { status = "Accepted" })
 				
 				return Result
 			end)
 		end,
-		ensureManagedPricingAccepted = function(p8)
-			-- upvalues: FetchMonetizationOptionsModule (upval), Data (copy), SingleEntityResolverModule (copy), PromiseModule (upval)
-			return FetchMonetizationOptionsModule.getManagedPricing(p8, Data):andThen(function(Result)
-				-- upvalues: SingleEntityResolverModule (upval), p8 (copy), PromiseModule (upval), FetchMonetizationOptionsModule (upval), Data (upval)
-				SingleEntityResolverModule.update(p8, Result)
+		ensureManagedPricingAccepted = function(p7)
+			-- upvalues: FetchMonetizationOptionsModule (upval), config (copy), SingleEntityResolverModule (copy), PromiseModule (upval)
+			return FetchMonetizationOptionsModule.getManagedPricing(p7, config):andThen(function(Result)
+				-- upvalues: SingleEntityResolverModule (upval), p7 (copy), PromiseModule (upval), FetchMonetizationOptionsModule (upval), config (upval)
+				SingleEntityResolverModule.update(p7, Result)
 				
-				if Result.status == "Accepted" then
+				return Result.status == "Accepted" or (if Result.status == "Disabled" then PromiseModule.reject("Managed pricing is not available for this experience.") else FetchMonetizationOptionsModule.acceptManagedPricing(p7, config):andThen(function(Result)
+					-- upvalues: SingleEntityResolverModule (upval), p7 (copy)
+					SingleEntityResolverModule.update(p7, { status = "Accepted" })
+					
+					return Result
+				end):andThen(function(): boolean
 					return true
-				elseif Result.status == "Disabled" then
-					return PromiseModule.reject("Managed pricing is not available for this experience.")
-				else
-					return FetchMonetizationOptionsModule.acceptManagedPricing(p8, Data):andThen(function(Result)
-						-- upvalues: SingleEntityResolverModule (upval), p8 (copy)
-						SingleEntityResolverModule.update(p8, { status = "Accepted" })
-						
-						return Result
-					end):andThen(function(): boolean
-						return true
-					end)
-				end
+				end))
 			end)
 		end,
-		updateDeveloperProductsManagedPricing = function(p8, p9, p10)
-			-- upvalues: FetchMonetizationOptionsModule (upval), Data (copy)
-			return FetchMonetizationOptionsModule.updateDeveloperProductsManagedPricing(p8, p9, p10, Data)
+		updateDeveloperProductsManagedPricing = function(p7, p8, p9)
+			-- upvalues: FetchMonetizationOptionsModule (upval), config (copy)
+			return FetchMonetizationOptionsModule.updateDeveloperProductsManagedPricing(p7, p8, p9, config)
 		end,
-		updateGamePassesManagedPricing = function(p8, p9, p10)
+		updateGamePassesManagedPricing = function(p7, p8, p9)
 			-- upvalues: refreshGamePassInventory (copy), runBulkGamePassMutation (copy), FetchMonetizationOptionsModule (upval)
-			return refreshGamePassInventory(p8, p9, runBulkGamePassMutation(p9, function(p11)
-				-- upvalues: FetchMonetizationOptionsModule (upval), p8 (copy), p9 (copy), p10 (copy)
-				return FetchMonetizationOptionsModule.updateGamePassesManagedPricing(p8, p9, p10, p11)
+			return refreshGamePassInventory(p7, p8, runBulkGamePassMutation(p8, function(p10)
+				-- upvalues: FetchMonetizationOptionsModule (upval), p7 (copy), p8 (copy), p9 (copy)
+				return FetchMonetizationOptionsModule.updateGamePassesManagedPricing(p7, p8, p9, p10)
 			end))
 		end,
-		updateGamePassesArchived = function(p8, p9, p10)
+		updateGamePassesArchived = function(p7, p8, p9)
 			-- upvalues: refreshGamePassInventory (copy), runBulkGamePassMutation (copy), FetchMonetizationOptionsModule (upval)
-			return refreshGamePassInventory(p8, p9, runBulkGamePassMutation(p9, function(p11)
-				-- upvalues: FetchMonetizationOptionsModule (upval), p8 (copy), p9 (copy), p10 (copy)
-				return FetchMonetizationOptionsModule.updateGamePassesArchived(p8, p9, p10, p11)
+			return refreshGamePassInventory(p7, p8, runBulkGamePassMutation(p8, function(p10)
+				-- upvalues: FetchMonetizationOptionsModule (upval), p7 (copy), p8 (copy), p9 (copy)
+				return FetchMonetizationOptionsModule.updateGamePassesArchived(p7, p8, p9, p10)
 			end))
 		end,
 		setShopGlobalIcon = function(Key, IsEnabled)
@@ -460,16 +457,16 @@ return function(p1)
 			end)
 			Entry1.tail = Promise:andThen(function()
 				-- upvalues: Entry1 (ref), Tbl1 (upval), Key (copy)
-				local Entry11 = Entry1
-				Entry11.pending -= 1
+				local Entry1 = Entry1
+				Entry1.pending -= 1
 				
 				if Entry1.pending == 0 and Tbl1[Key] == Entry1 then
 					Tbl1[Key] = nil
 				end
 			end, function()
 				-- upvalues: Entry1 (ref), Tbl1 (upval), Key (copy)
-				local Entry11 = Entry1
-				Entry11.pending -= 1
+				local Entry1 = Entry1
+				Entry1.pending -= 1
 				
 				if Entry1.pending == 0 and Tbl1[Key] == Entry1 then
 					Tbl1[Key] = nil

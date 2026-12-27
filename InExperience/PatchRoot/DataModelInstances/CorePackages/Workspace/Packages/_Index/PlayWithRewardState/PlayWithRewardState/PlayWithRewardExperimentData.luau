@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("PlayWithRewardState").Parent
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local TModule = require(Parent.t)
@@ -16,7 +13,7 @@ local InterfaceResult = TModule.interface({
 	variantId = TModule.string,
 	keepRewardContained = if FFlagLuaAppEnableContainedRewardUiModule then TModule.optional(TModule.boolean) else nil
 })
-local Data = {
+local config = {
 	titleText = "",
 	subtitleText = "",
 	buttonText = "",
@@ -29,8 +26,8 @@ local Data = {
 
 return {
 	fromJsonData = function(Input)
-		-- upvalues: Data (copy), HttpService (copy), InterfaceResult (copy), MutedErrorFunction (copy), FFlagLuaAppEnableContainedRewardUiModule (copy)
-		local Copy = table.clone(Data)
+		-- upvalues: config (copy), HttpService (copy), InterfaceResult (copy), MutedErrorFunction (copy), FFlagLuaAppEnableContainedRewardUiModule (copy)
+		local Copy = table.clone(config)
 		local Success, Result = pcall(function()
 			-- upvalues: HttpService (upval), Input (copy)
 			return HttpService:JSONDecode(Input)

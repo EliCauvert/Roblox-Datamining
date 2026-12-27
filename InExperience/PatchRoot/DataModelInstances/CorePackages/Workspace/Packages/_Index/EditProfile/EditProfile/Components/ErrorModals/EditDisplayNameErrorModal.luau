@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -25,24 +22,8 @@ return function(p1)
 		p1.navigation.goBack()
 	end
 	
-	if FFlagEditProfileFixFocusNavigationModule then
-		return FocusNavigatorWrapperModule({ onClose = onClose }, {
-			ReactModule.createElement(InteractiveAlert, {
-				screenSize = UseScreenSizeResult,
-				title = UseDisplayNameTextModuleResult.displayNameEditMessage,
-				bodyText = UseDisplayNameTextModuleResult.displayNameCoolDownMessage,
-				buttonStackInfo = {
-					buttons = {
-						{
-							buttonType = ButtonType.PrimarySystem,
-							props = { onActivated = onClose, text = UseLocalizationResult.OK }
-						}
-					}
-				}
-			})
-		})
-	else
-		return ReactModule.createElement(InteractiveAlert, {
+	return if FFlagEditProfileFixFocusNavigationModule then FocusNavigatorWrapperModule({ onClose = onClose }, {
+		ReactModule.createElement(InteractiveAlert, {
 			screenSize = UseScreenSizeResult,
 			title = UseDisplayNameTextModuleResult.displayNameEditMessage,
 			bodyText = UseDisplayNameTextModuleResult.displayNameCoolDownMessage,
@@ -55,5 +36,17 @@ return function(p1)
 				}
 			}
 		})
-	end
+	}) else ReactModule.createElement(InteractiveAlert, {
+		screenSize = UseScreenSizeResult,
+		title = UseDisplayNameTextModuleResult.displayNameEditMessage,
+		bodyText = UseDisplayNameTextModuleResult.displayNameCoolDownMessage,
+		buttonStackInfo = {
+			buttons = {
+				{
+					buttonType = ButtonType.PrimarySystem,
+					props = { onActivated = onClose, text = UseLocalizationResult.OK }
+				}
+			}
+		}
+	})
 end

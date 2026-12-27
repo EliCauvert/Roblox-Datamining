@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("AppChat").Parent.React)
-local Config = {
+﻿local ReactModule = require(script:FindFirstAncestor("AppChat").Parent.React)
+local config = {
 	Unknown = "Unknown",
 	ConnectTab = "ConnectTab",
 	ChatTab = "ChatTab",
 	InExperienceDefault = "InExperienceDefault",
 	InExperienceFriendsTab = "InExperienceFriendsTab"
 }
-local Context = ReactModule.createContext({ chatPlacement = Config.Unknown })
+local Context = ReactModule.createContext({ chatPlacement = config.Unknown })
 local Consumer = Context.Consumer
 
 return {
 	Provider = Context.Provider,
 	Consumer = Consumer,
 	Context = Context,
-	Enum = Config,
+	Enum = config,
 	useChatPlacementContext = function()
 		-- upvalues: ReactModule (copy), Context (copy)
 		return ReactModule.useContext(Context)
@@ -31,7 +28,7 @@ return {
 		})
 	end,
 	isPlacementInExperience = function(InExperienceDefault): boolean
-		-- upvalues: Config (copy)
-		return InExperienceDefault == Config.InExperienceFriendsTab or InExperienceDefault == Config.InExperienceDefault
+		-- upvalues: config (copy)
+		return InExperienceDefault == config.InExperienceFriendsTab or InExperienceDefault == config.InExperienceDefault
 	end
 }

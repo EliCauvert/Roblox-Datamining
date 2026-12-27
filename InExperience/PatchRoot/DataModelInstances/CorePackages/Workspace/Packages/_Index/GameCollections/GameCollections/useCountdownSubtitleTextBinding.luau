@@ -1,24 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local GameCollections = script:FindFirstAncestor("GameCollections")
 local ReactModule = require(GameCollections.Parent.React)
 local CalculateCountdownTimeModule = require(GameCollections.calculateCountdownTime)
 
-local function validateTimeValues(p1): boolean --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
-	return not (p1.days < 0 or (p1.hours < 0 or p1.hours > 23) or (p1.minutes < 0 or p1.minutes > 59))
+local function _(p1): boolean
+	return p1.days >= 0 and (p1.hours >= 0 and p1.hours <= 23 and (p1.minutes >= 0 and p1.minutes <= 59))
 end
 
-local function getUpdateFrequency(A: number): number --[[ Line: 35 | Recovered 2 calls inlined by the compiler ]]
-	return if A < 15 then 1 else 15
+local _ = function(p1: number): number
+	return if p1 < 15 then 1 else 15
 end
 
 return function(p1, Text, Minutes)
-	-- upvalues: ReactModule (copy), CalculateCountdownTimeModule (copy), RunService (copy), validateTimeValues (copy), getUpdateFrequency (copy)
+	-- upvalues: ReactModule (copy), CalculateCountdownTimeModule (copy), RunService (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: Minutes (copy), p1 (copy), Text (copy), CalculateCountdownTimeModule (upval), UseStateResult2 (copy), validateTimeValues (upval)
+		-- upvalues: Minutes (copy), p1 (copy), Text (copy), CalculateCountdownTimeModule (upval), UseStateResult2 (copy)
 		if Minutes == nil or Minutes == "" or p1 == nil or Text == nil or Text == "" then
 			return 0
 		end
@@ -26,7 +23,7 @@ return function(p1, Text, Minutes)
 		local v1 = p1 - DateTime.now().UnixTimestamp
 		local CountdownTimeModule = CalculateCountdownTimeModule(v1)
 		
-		if validateTimeValues(CountdownTimeModule) then
+		if CountdownTimeModule.days >= 0 and (CountdownTimeModule.hours >= 0 and CountdownTimeModule.hours <= 23 and (CountdownTimeModule.minutes >= 0 and CountdownTimeModule.minutes <= 59)) then
 			Minutes1 = if CountdownTimeModule.days > 0 then Minutes else Text:gsub("{hours}", (tostring(CountdownTimeModule.hours))):gsub("{minutes}", (tostring(CountdownTimeModule.minutes)))
 		end
 		UseStateResult2(Minutes1)
@@ -38,23 +35,23 @@ return function(p1, Text, Minutes)
 		UseResult()
 	end, { UseResult })
 	ReactModule.useEffect(function()
-		-- upvalues: Minutes (copy), p1 (copy), Text (copy), RunService (upval), UseResult (copy), getUpdateFrequency (upval)
+		-- upvalues: Minutes (copy), p1 (copy), Text (copy), RunService (upval), UseResult (copy)
 		local Connection = nil
 		
 		if Minutes ~= nil and Minutes ~= "" and p1 ~= nil and Text ~= nil and Text ~= "" then
 			local v1 = p1 - DateTime.now().UnixTimestamp
 			
 			if v1 > 0 then
-				local A = 0
-				local UpdateFrequency: number = getUpdateFrequency(v1)
+				local v2 = 0
+				local v3: number = if v1 < 15 then 1 else 15
 				Connection = RunService.Heartbeat:Connect(function()
-					-- upvalues: A (ref), UpdateFrequency (ref), v1 (ref), UseResult (upval), Connection (ref), getUpdateFrequency (upval)
+					-- upvalues: v2 (ref), v3 (ref), v1 (ref), UseResult (upval), Connection (ref)
 					local ClockTime = os.clock()
 					
-					if ClockTime - A < UpdateFrequency then return end
-					A = ClockTime
+					if ClockTime - v2 < v3 then return end
+					v2 = ClockTime
 					v1 = UseResult()
-					UpdateFrequency = getUpdateFrequency(v1)
+					v3 = if v1 < 15 then 1 else 15
 					
 					if v1 <= 0 and Connection then
 						Connection:Disconnect()

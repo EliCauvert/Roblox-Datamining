@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("DiscoveryRouting").Parent
+﻿local Parent = script:FindFirstAncestor("DiscoveryRouting").Parent
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local AppPage = RobloxAppEnumsModule.AppPage
@@ -20,15 +17,17 @@ return function(Title, Body)
 		local DeviceType1 = GetDeviceTypeFunction(if FFlagUseSignalsForDeviceOrientation then GetDeviceOrientationStore(false).getDeviceOrientation(false) else p1:getState().DeviceOrientation)
 		
 		if DeviceType1 ~= DeviceType.Phone and DeviceType1 ~= DeviceType.Tablet then return end
-		local Data = {
+		local config = {
 			name = AppPage.InfoPeekView,
 			extraProps = { title = Title, body = Body }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			p1:dispatch(NavigateDownFunction(Data))
+			p1:dispatch(NavigateDownFunction(config))
 		end
 	end
 end

@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local FoundationModule = require(Parent.Foundation)
 local UserListModule = require(Parent.UserList)
 local ConversationChannelsModule = require(Parent.AppChat.ConversationChannels)
 local GetConversationStoreModule = require(Parent.AppChat.GetConversationStore)
-local ButtonVariant = FoundationModule.Enums.ButtonVariant
+local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
 local ButtonTypes = UserListModule.Enums.ButtonTypes
 local Computed = SignalsModule.createComputed(function()
 	return nil
@@ -19,9 +15,9 @@ local function NOOP() end
 
 local function findOneToOneConversationId(Conversations, Value)
 	-- upvalues: ConversationChannelsModule (copy)
-	for _, Conversation in Conversations do
-		if (Conversation.type == ConversationChannelsModule.Type.OneToOne or Conversation.source == ConversationChannelsModule.Source.Friends) and Conversation.participants and table.find(Conversation.participants, Value) then
-			return Conversation.id
+	for _, conversation in Conversations do
+		if (conversation.type == ConversationChannelsModule.Type.OneToOne or conversation.source == ConversationChannelsModule.Source.Friends) and conversation.participants and table.find(conversation.participants, Value) then
+			return conversation.id
 		end
 	end
 	return nil

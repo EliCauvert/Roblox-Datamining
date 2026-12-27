@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local CreateEditableInstancesForContextModule = require(Parent.util.createEditableInstancesForContext)
 local GetMeshSizeModule = require(Parent.util.getMeshSize)
 local SharedDataMember = require(Parent.validationSystem.ValidationEnums).SharedDataMember
 local _ = require(Parent.util.Types)
 local GetFFlagUGCValidateEmissiveAreaChecksFixedAlgoModule = require(Parent.flags.getFFlagUGCValidateEmissiveAreaChecksFixedAlgo)
-local Module = {
+local FetchEditablesModule = {
 	cleanup = function(List)
-		for i, Value in List do
-			if Value.createdInValidation then
-				Value.editable:Destroy()
+		for i, value in List do
+			if value.createdInValidation then
+				value.editable:Destroy()
 			end
-			if Value.isPBR ~= nil then
-				for _, Value1 in Value do
-					if typeof(Value1) == "table" and Value1.createdInValidation then
-						Value1.editable:Destroy()
+			if value.isPBR ~= nil then
+				for _, value1 in value do
+					if typeof(value1) == "table" and value1.createdInValidation then
+						value1.editable:Destroy()
 					end
 				end
 			end
@@ -27,8 +24,7 @@ local Module = {
 
 local function getMeshData(Object, p1, p2)
 	-- upvalues: CreateEditableInstancesForContextModule (copy), GetMeshSizeModule (copy)
-	local MeshContent = Object:IsA("MeshPart") and Object.MeshContent or Content.fromUri(Object.MeshId)
-	local EditableMeshEditableInstanceInfo, EditableMeshEditableInstanceInfo2 = CreateEditableInstancesForContextModule.getEditableInstanceInfo(MeshContent, p2, "EditableMesh", p1)
+	local EditableMeshEditableInstanceInfo, EditableMeshEditableInstanceInfo2 = CreateEditableInstancesForContextModule.getEditableInstanceInfo(Object:IsA("MeshPart") and Object.MeshContent or Content.fromUri(Object.MeshId), p2, "EditableMesh", p1)
 	
 	if not EditableMeshEditableInstanceInfo then
 		return false
@@ -41,7 +37,7 @@ local function getMeshData(Object, p1, p2)
 			MeshSize = GetMeshSizeModule({
 				editableMesh = EditableMeshEditableInstanceInfo2.instance
 			})
-			Scale = Vector3.new(1, 1, 1)
+			Scale = vector.create(1, 1, 1)
 		else
 			MeshSize = Object.MeshSize
 			Scale = Object.Size / Object.MeshSize
@@ -61,9 +57,9 @@ local function getMeshData(Object, p1, p2)
 end
 
 local function getTextureData(Part: Part, p1, p2)
-	-- upvalues: GetFFlagUGCValidateEmissiveAreaChecksFixedAlgoModule (copy), CreateEditableInstancesForContextModule (copy), Module (copy)
+	-- upvalues: GetFFlagUGCValidateEmissiveAreaChecksFixedAlgoModule (copy), CreateEditableInstancesForContextModule (copy), FetchEditablesModule (copy)
 	local SurfaceAppearance = Part:FindFirstChildWhichIsA("SurfaceAppearance")
-	local Data = if SurfaceAppearance == nil then {
+	local Config = if SurfaceAppearance == nil then {
 		isPBR = false,
 		Texture = if Part:IsA("MeshPart") then Part.TextureContent else Content.fromUri(Part.TextureId)
 	} else {
@@ -74,33 +70,33 @@ local function getTextureData(Part: Part, p1, p2)
 		RoughnessMap = SurfaceAppearance.RoughnessMapContent,
 		EmissiveMask = SurfaceAppearance.EmissiveMaskContent
 	}
-	local Data1 = { isPBR = Data.isPBR }
+	local config = { isPBR = Config.isPBR }
 	
 	if GetFFlagUGCValidateEmissiveAreaChecksFixedAlgoModule() and SurfaceAppearance ~= nil then
-		Data1.EmissiveTint = SurfaceAppearance.EmissiveTint
-		Data1.EmissiveStrength = SurfaceAppearance.EmissiveStrength
+		config.EmissiveTint = SurfaceAppearance.EmissiveTint
+		config.EmissiveStrength = SurfaceAppearance.EmissiveStrength
 	end
-	for i, Entry in Data do
+	for i, value in Config do
 		if GetFFlagUGCValidateEmissiveAreaChecksFixedAlgoModule() then
-			if i == "isPBR" or i == "EmissiveTint" or i == "EmissiveStrength" or Entry.SourceType == Enum.ContentSourceType.None then
+			if i == "isPBR" or i == "EmissiveTint" or i == "EmissiveStrength" or value.SourceType == Enum.ContentSourceType.None then
 				continue
 			end
-		elseif i == "isPBR" or Entry.SourceType == Enum.ContentSourceType.None then
+		elseif i == "isPBR" or value.SourceType == Enum.ContentSourceType.None then
 			continue
 		end
-		local EditableImageEditableInstanceInfo, EditableImageEditableInstanceInfo2 = CreateEditableInstancesForContextModule.getEditableInstanceInfo(Entry, p2, "EditableImage", p1)
+		local EditableImageEditableInstanceInfo, EditableImageEditableInstanceInfo2 = CreateEditableInstancesForContextModule.getEditableInstanceInfo(value, p2, "EditableImage", p1)
 		
 		if not EditableImageEditableInstanceInfo then
-			Module.cleanup(Data1)
+			FetchEditablesModule.cleanup(config)
 			
 			return false
 		end
-		Data1[i] = {
+		config[i] = {
 			editable = EditableImageEditableInstanceInfo2.instance,
 			createdInValidation = EditableImageEditableInstanceInfo2.created
 		}
 	end
-	return true, Data1
+	return true, config
 end
 
 local function getCageData(WrapLayer, IsOuterCagesDataMatch, p3, p4)
@@ -153,35 +149,35 @@ local function getDataInstance(Object, OuterCagesData)
 	return false
 end
 
-function Module.getDatas(Object, OuterCagesData, p3, p4, p5)
-	-- upvalues: getDataInstance (copy), SharedDataMember (copy), getMeshData (copy), getCageData (copy), getTextureData (copy), Module (copy)
-	local T = {}
+function FetchEditablesModule.getDatas(Object, OuterCagesData, p3, p4, p5)
+	-- upvalues: getDataInstance (copy), SharedDataMember (copy), getMeshData (copy), getCageData (copy), getTextureData (copy), FetchEditablesModule (copy)
+	local t = {}
 	local Descendants = Object:GetDescendants()
 	table.insert(Descendants, Object)
 	
-	for _, Descendant in Descendants do
-		local DataInstance, DataInstance2 = getDataInstance(Descendant, OuterCagesData)
+	for _, descendant in Descendants do
+		local DataInstance, DataInstance2 = getDataInstance(descendant, OuterCagesData)
 		
 		if DataInstance then
 			local v1 = nil
 			local v2 = nil
 			
 			if OuterCagesData == SharedDataMember.renderMeshesData then
-				v1, v33 = getMeshData(DataInstance2, p3, p4)
+				v1, v32 = getMeshData(DataInstance2, p3, p4)
 			elseif OuterCagesData == SharedDataMember.innerCagesData or OuterCagesData == SharedDataMember.outerCagesData then
-				v1, v33 = getCageData(DataInstance2, OuterCagesData == SharedDataMember.outerCagesData, p3, p4)
+				v1, v32 = getCageData(DataInstance2, OuterCagesData == SharedDataMember.outerCagesData, p3, p4)
 			elseif OuterCagesData == SharedDataMember.meshTextures then
-				v1, v33 = getTextureData(DataInstance2, p3, p5)
+				v1, v32 = getTextureData(DataInstance2, p3, p5)
 			end
 			if not v1 or v2 == nil then
-				Module.cleanup(T)
+				FetchEditablesModule.cleanup(t)
 				
 				return
 			end
-			T[Descendant.Name] = v2
+			t[descendant.Name] = v2
 		end
 	end
-	return T
+	return t
 end
 
-return Module
+return FetchEditablesModule

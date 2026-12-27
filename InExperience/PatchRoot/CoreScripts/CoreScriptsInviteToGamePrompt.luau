@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local SocialService = game:GetService("SocialService")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
@@ -21,12 +18,11 @@ local GameInviteModalManager = GameInviteModule.GameInviteModalManager
 local GetCustomizedInvitePromptTriggerFunction = GameInviteModule.GetCustomizedInvitePromptTrigger
 local GameInviteConstants = GameInviteModule.GameInviteConstants
 local GameInviteAnalyticsManager = GameInviteModule.GameInviteAnalyticsManager
-local WithButtonNameResult = GameInviteAnalytics.new():withEventStream((EventStream.new(RbxAnalyticsService))):withDiag(Diag.new(RbxAnalyticsService)):withButtonName(GameInviteAnalytics.ButtonName.ModalPrompt)
-local WithAnalyticsResult = require(ShareGame.InviteToGamePrompt).new(CoreGui):withSocialServiceAndLocalPlayer(SocialService, Players.LocalPlayer):withAnalytics(WithButtonNameResult)
+local WithAnalyticsResult = require(ShareGame.InviteToGamePrompt).new(CoreGui):withSocialServiceAndLocalPlayer(SocialService, Players.LocalPlayer):withAnalytics((GameInviteAnalytics.new():withEventStream((EventStream.new(RbxAnalyticsService))):withDiag(Diag.new(RbxAnalyticsService)):withButtonName(GameInviteAnalytics.ButtonName.ModalPrompt)))
 local ApiGetCanSendAndCanCustomizeInvitesModule = require(ShareGame.Thunks.ApiGetCanSendAndCanCustomizeInvites)
 local GetCustomizedInvitePromptParamsModule = require(ShareGame.getCustomizedInvitePromptParams)
 
-local function canSendGameInviteAsync(p1)
+local function _(p1)
 	-- upvalues: SocialService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: SocialService (upval), p1 (copy)
@@ -80,6 +76,7 @@ SocialService.PromptInviteRequested:Connect(function(Player, ExperienceInviteOpt
 			if not Success or not Result then return end
 			WithAnalyticsResult:show()
 		end
+		return
 	elseif Players and Players.LocalPlayer then
 		SocialService:InvokeGameInvitePromptClosed(Players.LocalPlayer, {})
 	end

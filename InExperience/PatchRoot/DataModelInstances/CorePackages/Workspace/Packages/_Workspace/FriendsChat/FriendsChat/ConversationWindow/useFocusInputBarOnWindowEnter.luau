@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -16,7 +13,7 @@ return function(p1, p2)
 		if not FFlagFriendsChatConversationListFocusNav or UseContextResult == nil then return end
 		local FriendsChatNavigationStoreModule = GetFriendsChatNavigationStoreModule(false)
 		
-		local function isInsideWindow(Object) --[[ Line: 29 | Recovered 2 calls inlined by the compiler ]]
+		local function _(Object)
 			-- upvalues: p1 (upval), p2 (upval)
 			if Object == nil then
 				return false
@@ -29,17 +26,32 @@ return function(p1, p2)
 		end
 		
 		local Value = UseContextResult.focusedGuiObject:getValue()
-		local SubscribeResult = UseContextResult.focusedGuiObject:subscribe(function(p3)
-			-- upvalues: p1 (upval), p2 (upval), Value (ref), FriendsChatNavigationStoreModule (copy), isInsideWindow (copy)
-			local IsInsideWindow = isInsideWindow(p3)
-			if IsInsideWindow and Value ~= nil then
-				local Value1 = Value
-				local IsInsideWindow1 = isInsideWindow(Value1)
-				if not IsInsideWindow1 then
+		local SubscribeResult = UseContextResult.focusedGuiObject:subscribe(function(Object)
+			-- upvalues: p1 (upval), p2 (upval), Value (ref), FriendsChatNavigationStoreModule (copy)
+			local IsDescendantOf = nil
+			if Object == nil then
+				IsDescendantOf = false
+			else
+				local Current = p1.current
+				local Current1 = p2.current
+				IsDescendantOf = if Current == nil then Current1 ~= nil and Object:IsDescendantOf(Current1) else Object:IsDescendantOf(Current) or Current1 ~= nil and Object:IsDescendantOf(Current1)
+			end
+			if IsDescendantOf and Value ~= nil then
+				local Object1 = Value
+				local IsDescendantOf1 = nil
+				
+				if Object1 == nil then
+					IsDescendantOf1 = false
+				else
+					local Current = p1.current
+					local Current2 = p2.current
+					IsDescendantOf1 = if Current == nil then Current2 ~= nil and Object1:IsDescendantOf(Current2) else Object1:IsDescendantOf(Current) or Current2 ~= nil and Object1:IsDescendantOf(Current2)
+				end
+				if not IsDescendantOf1 then
 					FriendsChatNavigationStoreModule.requestFocusInputBar()
 				end
 			end
-			Value = p3
+			Value = Object
 		end)
 		
 		return function()

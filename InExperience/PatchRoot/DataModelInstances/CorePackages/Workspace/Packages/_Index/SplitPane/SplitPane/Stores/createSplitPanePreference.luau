@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
 local SignalsModule = require(Parent.Signals)
 local MockableProxyServicesModule = require(Parent.MockableProxyServices)
 
@@ -12,7 +9,7 @@ return function()
 	local Flag = false
 	local Flag1 = false
 	
-	local function persist(p1)
+	local function _(p1)
 		-- upvalues: AppStorageService (copy)
 		pcall(function()
 			-- upvalues: AppStorageService (upval), p1 (copy)

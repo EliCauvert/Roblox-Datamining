@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Image = require(game:GetService("CorePackages").Workspace.Packages.AppCommonLib).Create("ImageLabel")({
 	Name = "NotificationObject",
@@ -12,7 +9,7 @@ local Image = require(game:GetService("CorePackages").Workspace.Packages.AppComm
 	Position = UDim2.new(0.5, -860, 1, -301),
 	Size = UDim2.new(0, 1700, 0, 1000)
 })
-local function CreateNotificationEffect()
+local v1 = (function()
 	-- upvalues: RunService (copy), Image (copy), RobloxGui (copy)
 	local RenderSteppedConnection = nil
 	
@@ -30,9 +27,11 @@ local function CreateNotificationEffect()
 				-- upvalues: NewCurrentTime (copy), p1 (copy), Image (upval), RobloxGui (upval), CurrentTime (copy)
 				if NewCurrentTime <= tick() then
 					p1:Cancel()
+					
+					return
 				else
 					Image.Parent = RobloxGui
-					Image.ImageTransparency = (math.sin((tick() - CurrentTime) * 2.5 + math.pi / 2) + 1) / 2 * 0.5 + 0.5
+					Image.ImageTransparency = (math.sin((tick() - CurrentTime) * 2.5 + 1.5707963267948966) + 1) / 2 * 0.5 + 0.5
 				end
 			end)
 		end,
@@ -45,9 +44,7 @@ local function CreateNotificationEffect()
 			Image.Parent = nil
 		end
 	}
-end
-
-local v1 = CreateNotificationEffect()
+end)()
 
 return {
 	DEFAULT_DURATION = 5,

@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local NavigationModule = require(Parent.Navigation)
 local SocialStopwatchModule = require(Parent.SocialStopwatch)
-local AppPage = RobloxAppEnumsModule.AppPage
+local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UseNavigationFunction = NavigationModule.useNavigation
 local AddFriendsTileModule = require(script.Parent.AddFriendsTile)
 local UseSocialCarouselAnalyticsModule = require(SocialCarousel.Analytics.useSocialCarouselAnalytics)

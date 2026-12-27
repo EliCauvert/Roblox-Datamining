@@ -1,79 +1,75 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
-local HttpService = game:GetService("HttpService")
-local GetFFlagReportAnythingEnableAdReportFunction = require(Parent.SharedFlags).GetFFlagReportAnythingEnableAdReport
+﻿local HttpService = game:GetService("HttpService")
+local GetFFlagReportAnythingEnableAdReportFunction = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.SharedFlags).GetFFlagReportAnythingEnableAdReport
 
 local function transformVectorArray(ConvexHull)
-	local T = {}
+	local t = {}
 	
-	for _, Value in ipairs(ConvexHull) do
-		T[#T + 1] = { Value.X, Value.Y }
+	for _, value in ipairs(ConvexHull) do
+		t[#t + 1] = { value.X, value.Y }
 	end
-	return T
+	return t
 end
 
 local function transformIdentifiedAds(IdentifiedAds)
-	local T = {}
+	local t = {}
 	
-	for _, IdentifiedAd in pairs(IdentifiedAds) do
-		T[#T + 1] = {
-			assetId = IdentifiedAd.assetId,
-			distance = IdentifiedAd.distance,
+	for _, identifiedAd in pairs(IdentifiedAds) do
+		t[#t + 1] = {
+			assetId = identifiedAd.assetId,
+			distance = identifiedAd.distance,
 			boundingBox = {
-				minX = IdentifiedAd.boundingBox.min.X,
-				minY = IdentifiedAd.boundingBox.min.Y,
-				maxX = IdentifiedAd.boundingBox.max.X,
-				maxY = IdentifiedAd.boundingBox.max.Y
+				minX = identifiedAd.boundingBox.min.X,
+				minY = identifiedAd.boundingBox.min.Y,
+				maxX = identifiedAd.boundingBox.max.X,
+				maxY = identifiedAd.boundingBox.max.Y
 			},
-			adUnitName = IdentifiedAd.adUnitName,
-			encryptedAdTrackingData = IdentifiedAd.encryptedAdTrackingData,
-			encryptionMetadata = IdentifiedAd.encryptionMetadata
+			adUnitName = identifiedAd.adUnitName,
+			encryptedAdTrackingData = identifiedAd.encryptedAdTrackingData,
+			encryptionMetadata = identifiedAd.encryptionMetadata
 		}
 	end
-	return T
+	return t
 end
 
 local function transformIdentifiedAvatars(IdentifiedAvatars)
 	-- upvalues: transformVectorArray (copy)
-	local T = {}
+	local t = {}
 	
-	for i, IdentifiedAvatar in pairs(IdentifiedAvatars) do
-		local Data = {
+	for i, identifiedAvatar in pairs(IdentifiedAvatars) do
+		local config = {
 			userId = tostring(i),
-			distance = IdentifiedAvatar.distance,
+			distance = identifiedAvatar.distance,
 			boundingBox = {
-				minX = IdentifiedAvatar.boundingBox.min.X,
-				minY = IdentifiedAvatar.boundingBox.min.Y,
-				maxX = IdentifiedAvatar.boundingBox.max.X,
-				maxY = IdentifiedAvatar.boundingBox.max.Y
+				minX = identifiedAvatar.boundingBox.min.X,
+				minY = identifiedAvatar.boundingBox.min.Y,
+				maxX = identifiedAvatar.boundingBox.max.X,
+				maxY = identifiedAvatar.boundingBox.max.Y
 			},
-			hitRate = IdentifiedAvatar.hitRate,
-			convexHull = transformVectorArray(IdentifiedAvatar.convexHull)
+			hitRate = identifiedAvatar.hitRate,
+			convexHull = transformVectorArray(identifiedAvatar.convexHull)
 		}
 		
-		if IdentifiedAvatar.pointProcessingStats ~= nil then
-			Data.pointProcessingStats = {
-				if IdentifiedAvatar.pointProcessingStats.wasSkipped then 1 else 0,
-				IdentifiedAvatar.pointProcessingStats.total,
-				IdentifiedAvatar.pointProcessingStats.offScreenDiscardCount,
-				IdentifiedAvatar.pointProcessingStats.tooCloseDiscardCount
+		if identifiedAvatar.pointProcessingStats ~= nil then
+			config.pointProcessingStats = {
+				if identifiedAvatar.pointProcessingStats.wasSkipped then 1 else 0,
+				identifiedAvatar.pointProcessingStats.total,
+				identifiedAvatar.pointProcessingStats.offScreenDiscardCount,
+				identifiedAvatar.pointProcessingStats.tooCloseDiscardCount
 			}
 		end
-		T[#T + 1] = Data
+		t[#t + 1] = config
 	end
-	return T
+	return t
 end
 
-local function hasIdentifiedAvatars(p1): boolean
+local function _(p1): boolean
 	for _ in pairs(p1.identifiedAvatars) do
 		return true
 	end
 	return false
 end
 
-local function hasIdentifiedAds(p2): boolean
+local _ = function(p2): boolean
 	for _ in pairs(p2.identifiedAds) do
 		return true
 	end

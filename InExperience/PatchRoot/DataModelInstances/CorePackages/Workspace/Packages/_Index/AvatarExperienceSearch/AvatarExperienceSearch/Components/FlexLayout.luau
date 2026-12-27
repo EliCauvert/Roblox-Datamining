@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
@@ -15,11 +12,7 @@ return function(Tbl)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.new(0, 0))
 	local UseResult = ReactModule.useCallback(function(Vector): UDim2
 		-- upvalues: FlexDirection (copy), Margin (copy)
-		if FlexDirection == Enum.FillDirection.Horizontal then
-			return UDim2.new(1, -(Vector.X + Margin), 1, 0)
-		else
-			return UDim2.new(1, 0, 1, -(Vector.Y + Margin))
-		end
+		return if FlexDirection == Enum.FillDirection.Horizontal then UDim2.new(1, -(Vector.X + Margin), 1, 0) else UDim2.new(1, 0, 1, -(Vector.Y + Margin))
 	end, { FlexDirection, Margin })
 	local Copy = table.clone(Tbl)
 	Copy.flexDirection = nil

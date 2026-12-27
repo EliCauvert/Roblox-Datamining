@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Parent = script:FindFirstAncestor("Time").Parent
+﻿local Parent = script:FindFirstAncestor("Time").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local TimeUnitModule = require(script.Parent.TimeUnit)
 local DateTimeModule = require(script.Parent.DateTime)
@@ -18,9 +15,9 @@ local function getCurrentDate()
 	}
 end
 
-local function getCurrentDateWithOffset(A)
+local function getCurrentDateWithOffset(p1)
 	-- upvalues: DateTimeModule (copy), TimeUnitModule (copy), ArgCheckModule (copy)
-	local Values = DateTimeModule.fromUnixTimestamp(DateTimeModule.now():GetUnixTimestamp() + A):GetValues()
+	local Values = DateTimeModule.fromUnixTimestamp(DateTimeModule.now():GetUnixTimestamp() + p1):GetValues()
 	
 	return {
 		[TimeUnitModule.Months] = ArgCheckModule.isNonNegativeNumber(Values.Month, "current month in BirthdayPicker"),
@@ -29,7 +26,7 @@ local function getCurrentDateWithOffset(A)
 	}
 end
 
-local T = {}
+local t = {}
 
 local function generateCellDatas(p1, p2, p3)
 	local List = {}
@@ -186,24 +183,21 @@ return {
 	end,
 	GetFormattedFullString = function(p4, p5, p6, p7, p8, p9, p10, p11): string
 		-- upvalues: ArgCheckModule (copy), TimeUnitModule (copy)
-		local String = ArgCheckModule.isType(p5, "string", "localizedMonthString passed into DateHelper:GetFormattedFullString")
-		local String1 = ArgCheckModule.isType(p10, "string", "divider passed into DateHelper:GetFormattedFullString")
-		local String2 = ArgCheckModule.isType(p11, "string", "localeKey passed into DateHelper:GetFormattedFullString")
-		local DateTypeOrderEntry = p4.DateTypeOrder[String2]
-		local FormattedDayString = p4:GetFormattedDayString(p6, p7, String2)
-		local FormattedYearString = p4:GetFormattedYearString(p8, p9, String2)
+		local String = ArgCheckModule.isType(p10, "string", "divider passed into DateHelper:GetFormattedFullString")
+		local String1 = ArgCheckModule.isType(p11, "string", "localeKey passed into DateHelper:GetFormattedFullString")
+		local DateTypeOrderEntry = p4.DateTypeOrder[String1]
 		local Text = ""
-		local Map = {
-			[DateTypeOrderEntry[TimeUnitModule.Months]] = String,
-			[DateTypeOrderEntry[TimeUnitModule.Days]] = FormattedDayString,
-			[DateTypeOrderEntry[TimeUnitModule.Years]] = FormattedYearString
+		local config = {
+			[DateTypeOrderEntry[TimeUnitModule.Months]] = ArgCheckModule.isType(p5, "string", "localizedMonthString passed into DateHelper:GetFormattedFullString"),
+			[DateTypeOrderEntry[TimeUnitModule.Days]] = p4:GetFormattedDayString(p6, p7, String1),
+			[DateTypeOrderEntry[TimeUnitModule.Years]] = p4:GetFormattedYearString(p8, p9, String1)
 		}
 		
-		for i, Value in ipairs(Map) do
-			Text ..= Value
+		for i, value in ipairs(config) do
+			Text ..= value
 			
-			if i < #Map then
-				Text ..= String1
+			if i < #config then
+				Text ..= String
 			end
 		end
 		return Text
@@ -212,8 +206,8 @@ return {
 		-- upvalues: getCurrentDate (copy)
 		return (getCurrentDate())
 	end,
-	isLeapYear = function(_, A: number): boolean
-		return A % 4 == 0 and (A % 100 ~= 0 or A % 400 == 0)
+	isLeapYear = function(_, p12: number): boolean
+		return p12 % 4 == 0 and (p12 % 100 ~= 0 or p12 % 400 == 0)
 	end,
 	_isFutureDate = function(_, p12, p13, p14, p15): boolean
 		-- upvalues: TimeUnitModule (copy)
@@ -228,18 +222,24 @@ return {
 		return p12:_isFutureDate(getCurrentDateWithOffset(-172800), p13, p14, p15)
 	end,
 	getLastDayOfTheMonthInYear = function(p12, Key: number, p13)
-		-- upvalues: T (copy)
-		if T[Key] and T[Key][p13] then
-			return T[Key][p13]
+		-- upvalues: t (copy)
+		if t[Key] and t[Key][p13] then
+			return t[Key][p13]
 		end
-		local A: number = if Key == 2 then if p12:isLeapYear(p13) then 29 else 28 elseif Key % 2 == 0 and Key < 7 or Key % 2 == 1 and Key > 7 then 30 else 31
-		
-		if not T[Key] then
-			T[Key] = {}
+		local v1 = nil
+		if Key == 2 then
+			v1 = if p12:isLeapYear(p13) then 29 else 28
+		elseif Key % 2 == 0 and Key < 7 or Key % 2 == 1 and Key > 7 then
+			v1 = 30
+		else
+			v1 = 31
 		end
-		T[Key][p13] = A
+		if not t[Key] then
+			t[Key] = {}
+		end
+		t[Key][p13] = v1
 		
-		return A
+		return v1
 	end,
 	isInvalidDayOfTheMonth = function(p12, p13, p14, p15): boolean
 		return p12:getLastDayOfTheMonthInYear(p13, p15) < p14

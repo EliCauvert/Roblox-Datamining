@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
 local Parent = FriendsCalling.Parent
 local GuiService = game:GetService("GuiService")
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -21,7 +18,7 @@ local View = FoundationModule.View
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local _Vector2 = Vector2.new(420, 560)
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
@@ -37,14 +34,14 @@ local function renderParticipants(p1)
 	end
 	local Elements = {}
 	
-	for LayoutOrder, Participant in p1.participants do
-		Elements[`Participant{Participant.userId}`] = ReactModule.createElement(Checkbox, {
-			label = Participant.label,
-			hint = Participant.hint,
-			isChecked = Participant.isChecked,
-			onActivated = Participant.onToggled,
+	for LayoutOrder, participant in p1.participants do
+		Elements[`Participant{participant.userId}`] = ReactModule.createElement(Checkbox, {
+			label = participant.label,
+			hint = participant.hint,
+			isChecked = participant.isChecked,
+			onActivated = participant.onToggled,
 			size = InputSize.Small,
-			testId = `friends-calling-bug-bash-participant-{Participant.userId}`,
+			testId = `friends-calling-bug-bash-participant-{participant.userId}`,
 			LayoutOrder = LayoutOrder
 		})
 	end
@@ -133,7 +130,7 @@ local function renderSubmitted(p2, SubmittedReportId)
 	})
 end
 
-local function getIsSelectionEmpty(): boolean --[[ Line: 169 | Recovered 1 call inlined by the compiler ]]
+local function getIsSelectionEmpty(): boolean
 	-- upvalues: GuiService (copy)
 	local SelectedCoreObject = GuiService.SelectedCoreObject
 	
@@ -141,7 +138,7 @@ local function getIsSelectionEmpty(): boolean --[[ Line: 169 | Recovered 1 call 
 end
 
 local function BugBashReportPanel(p2)
-	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), getIsSelectionEmpty (copy), GuiService (copy), FocusNavigationUtilsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), View (copy), ScrollView (copy), _Vector2 (copy), Text (copy), renderSubmitted (copy), renderForm (copy)
+	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), getIsSelectionEmpty (copy), GuiService (copy), FocusNavigationUtilsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), View (copy), ScrollView (copy), _Vector2 (copy), Text (copy), renderSubmitted (copy), renderForm (copy)
 	local OnCloseFunction = p2.onClose
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCloseFunction (copy)
@@ -157,11 +154,11 @@ local function BugBashReportPanel(p2)
 	end, { OnCloseFunction })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(getIsSelectionEmpty)
 	ReactModule.useEffect(function()
-		-- upvalues: GuiService (upval), UseStateResult2 (copy), getIsSelectionEmpty (upval)
+		-- upvalues: GuiService (upval), UseStateResult2 (copy)
 		local AncestryChangedConnection = nil
 		
-		local function update() --[[ Line: 194 | Recovered 1 call inlined by the compiler ]]
-			-- upvalues: AncestryChangedConnection (ref), GuiService (upval), update (copy), UseStateResult2 (upval), getIsSelectionEmpty (upval)
+		local function update()
+			-- upvalues: AncestryChangedConnection (ref), GuiService (upval), update (copy), UseStateResult2 (upval)
 			if AncestryChangedConnection then
 				AncestryChangedConnection:Disconnect()
 				AncestryChangedConnection = nil
@@ -171,11 +168,21 @@ local function BugBashReportPanel(p2)
 			if SelectedCoreObject then
 				AncestryChangedConnection = SelectedCoreObject.AncestryChanged:Connect(update)
 			end
-			UseStateResult2(getIsSelectionEmpty())
+			local SelectedCoreObject1 = GuiService.SelectedCoreObject
+			UseStateResult2(SelectedCoreObject1 == nil or not SelectedCoreObject1:IsDescendantOf(game))
 		end
 		
+		if AncestryChangedConnection then
+			AncestryChangedConnection:Disconnect()
+			AncestryChangedConnection = nil
+		end
+		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
-		update()
+		if SelectedCoreObject then
+			AncestryChangedConnection = SelectedCoreObject.AncestryChanged:Connect(update)
+		end
+		local SelectedCoreObject1 = GuiService.SelectedCoreObject
+		UseStateResult2(SelectedCoreObject1 == nil or not SelectedCoreObject1:IsDescendantOf(game))
 		local Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(update)
 		
 		return function()
@@ -194,7 +201,7 @@ local function BugBashReportPanel(p2)
 		ref = FocusNavigationUtilsModule.useFocusRoot({
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
 			isAutoFocusRoot = p2.isAutoFocusRoot and UseStateResult,
-			eventMap = Map,
+			eventMap = EventMap,
 			eventHandlers = UseMemoResult
 		}),
 		selectionGroup = {

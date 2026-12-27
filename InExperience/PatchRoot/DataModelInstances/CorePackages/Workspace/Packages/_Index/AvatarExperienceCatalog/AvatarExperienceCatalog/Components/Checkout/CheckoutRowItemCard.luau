@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.0ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -27,10 +24,10 @@ local AvatarExperienceTimedOptionsModule = require(Parent.AvatarExperienceTimedO
 local WearTimeSelectedOptionInList = AvatarExperienceTimedOptionsModule.WearTimeSelectedOptionInList
 local WearTimeOptionButton = AvatarExperienceTimedOptionsModule.WearTimeOptionButton
 local Constants = AvatarExperienceCommonModule.Constants
-local AssetTypeLocalized = ConstantsModule.ASSET_TYPE_LOCALIZED
-local BundleTypeLocalized = ConstantsModule.BUNDLE_TYPE_LOCALIZED
-local OffersLocalized = ConstantsModule.OFFERS_LOCALIZED
-local Map = {
+local ASSETTYPELOCALIZED = ConstantsModule.ASSET_TYPE_LOCALIZED
+local BUNDLETYPELOCALIZED = ConstantsModule.BUNDLE_TYPE_LOCALIZED
+local OFFERSLOCALIZED = ConstantsModule.OFFERS_LOCALIZED
+local config = {
 	[tostring(PurchaseItemsErrorStatusMapModule.SOLD_OUT)] = "Feature.Catalog.Label.Checkout.SoldOut",
 	[tostring(PurchaseItemsErrorStatusMapModule.ALREADY_OWNED)] = "Feature.Catalog.Label.Owned",
 	[tostring(PurchaseItemsErrorStatusMapModule.EXPERIENCE_LINK)] = "Feature.Catalog.Label.Checkout.InExperienceOnly",
@@ -43,22 +40,22 @@ local Map = {
 	Unvailable = "Feature.Catalog.Label.Checkout.Unavailable"
 }
 
-local function hasAssetTypeLocalizedString(ItemType, ItemSubType): boolean --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: AssetTypeLocalized (copy)
-	return ItemType == Enum.AvatarItemType.Asset.Name and AssetTypeLocalized[tostring(ItemSubType)] ~= nil
+local function _(Name, p1): boolean
+	-- upvalues: ASSETTYPELOCALIZED (copy)
+	return Name == Enum.AvatarItemType.Asset.Name and ASSETTYPELOCALIZED[tostring(p1)] ~= nil
 end
 
-local function hasBundleTypeLocalizedString(ItemType, ItemSubType): boolean --[[ Line: 59 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: BundleTypeLocalized (copy)
-	return ItemType == Enum.AvatarItemType.Bundle.Name and BundleTypeLocalized[tostring(ItemSubType)] ~= nil
+local _ = function(Name, p1): boolean
+	-- upvalues: BUNDLETYPELOCALIZED (copy)
+	return Name == Enum.AvatarItemType.Bundle.Name and BUNDLETYPELOCALIZED[tostring(p1)] ~= nil
 end
 
-local function getThumbnailType(ItemType): string --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
-	return if ItemType == Enum.AvatarItemType.Bundle.Name then "BundleThumbnail" else "Asset"
+local _ = function(Name): string
+	return if Name == Enum.AvatarItemType.Bundle.Name then "BundleThumbnail" else "Asset"
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: FoundationModule (copy), FFlagAXDurablesForMIS (copy), UseCheckoutRowItemCardViewModelModule (copy), FFlagAXDurables2Option (copy), UseLocalizationFunction (copy), AssetTypeLocalized (copy), BundleTypeLocalized (copy), Map (copy), OffersLocalized (copy), ReactModule (copy), FFlagAXMISWithOffers (copy), PurchaseItemsErrorStatusMapModule (copy), WearTimeOptionButton (copy), FFlagAXGifting (copy), Constants (copy), UseAvatarItemGiftEligibilityFunction (copy), AvatarItemGiftEntryPoint (copy), CatalogRowItemCard (copy), ItemCardThumbnail (copy), FFlagAXMISSmallUIChanges (copy), WearTimeSelectedOptionInList (copy), getThumbnailType (copy), hasAssetTypeLocalizedString (copy), hasBundleTypeLocalizedString (copy)
+	-- upvalues: FoundationModule (copy), FFlagAXDurablesForMIS (copy), UseCheckoutRowItemCardViewModelModule (copy), FFlagAXDurables2Option (copy), UseLocalizationFunction (copy), ASSETTYPELOCALIZED (copy), BUNDLETYPELOCALIZED (copy), config (copy), OFFERSLOCALIZED (copy), ReactModule (copy), FFlagAXMISWithOffers (copy), PurchaseItemsErrorStatusMapModule (copy), WearTimeOptionButton (copy), FFlagAXGifting (copy), Constants (copy), UseAvatarItemGiftEligibilityFunction (copy), AvatarItemGiftEntryPoint (copy), CatalogRowItemCard (copy), ItemCardThumbnail (copy), FFlagAXMISSmallUIChanges (copy), WearTimeSelectedOptionInList (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ThumbnailSize = Frame.thumbnailSize or UseTokensResult.Size.Size_2100
 	local SelectedTimedOptionPrice = nil
@@ -71,22 +68,22 @@ return ReactModule.memo(function(Frame)
 		SetSelectedTimedOptionPriceFunction = UseCheckoutRowItemCardViewModelModuleResult.setSelectedTimedOptionPrice
 		ShowOfferPillTooltip = if FFlagAXDurables2Option then UseCheckoutRowItemCardViewModelModuleResult.showOfferPillTooltip else nil
 	end
-	local UseLocalizationResult = UseLocalizationFunction(AssetTypeLocalized)
-	local UseLocalizationResult1 = UseLocalizationFunction(BundleTypeLocalized)
-	local UseLocalizationResult2 = UseLocalizationFunction(Map)
-	local UseLocalizationResult3 = UseLocalizationFunction(OffersLocalized)
-	local ThumbnailType: string = getThumbnailType(Frame.itemType)
+	local UseLocalizationResult = UseLocalizationFunction(ASSETTYPELOCALIZED)
+	local UseLocalizationResult1 = UseLocalizationFunction(BUNDLETYPELOCALIZED)
+	local UseLocalizationResult2 = UseLocalizationFunction(config)
+	local UseLocalizationResult3 = UseLocalizationFunction(OFFERSLOCALIZED)
+	local BundleThumbnail: string = if Frame.itemType == Enum.AvatarItemType.Bundle.Name then "BundleThumbnail" else "Asset"
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Frame (copy), AssetTypeLocalized (upval), UseLocalizationResult (copy), BundleTypeLocalized (upval), UseLocalizationResult1 (copy), hasAssetTypeLocalizedString (upval), hasBundleTypeLocalizedString (upval)
+		-- upvalues: Frame (copy), ASSETTYPELOCALIZED (upval), UseLocalizationResult (copy), BUNDLETYPELOCALIZED (upval), UseLocalizationResult1 (copy)
 		local ItemType = Frame.itemType
 		local ItemSubType = Frame.itemSubType
 		
-		if hasAssetTypeLocalizedString(ItemType, ItemSubType) then
+		if ItemType == Enum.AvatarItemType.Asset.Name and ASSETTYPELOCALIZED[tostring(ItemSubType)] ~= nil then
 			return UseLocalizationResult[tostring(ItemSubType)]
 		else
-			local HasBundleTypeLocalizedString: boolean = hasBundleTypeLocalizedString(ItemType, ItemSubType)
+			local HasBUNDLETYPELOCALIZEDEntry: boolean = ItemType == Enum.AvatarItemType.Bundle.Name and BUNDLETYPELOCALIZED[tostring(ItemSubType)] ~= nil
 			
-			return if HasBundleTypeLocalizedString then UseLocalizationResult1[tostring(ItemSubType)] else ""
+			return if HasBUNDLETYPELOCALIZEDEntry then UseLocalizationResult1[tostring(ItemSubType)] else ""
 		end
 	end, {
 		UseLocalizationResult,
@@ -95,7 +92,7 @@ return ReactModule.memo(function(Frame)
 		Frame.itemSubType
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: Frame (copy), FFlagAXMISWithOffers (upval), PurchaseItemsErrorStatusMapModule (upval), UseTokensResult (copy), UseLocalizationResult2 (copy), Map (upval)
+		-- upvalues: Frame (copy), FFlagAXMISWithOffers (upval), PurchaseItemsErrorStatusMapModule (upval), UseTokensResult (copy), UseLocalizationResult2 (copy), config (upval)
 		local List = {}
 		
 		if Frame.status == nil then
@@ -160,7 +157,7 @@ return ReactModule.memo(function(Frame)
 			end
 			table.insert(List, {
 				type = "text",
-				text = if Map[tostring(Frame.status)] then UseLocalizationResult2[tostring(Frame.status)] else UseLocalizationResult2.Unvailable,
+				text = if config[tostring(Frame.status)] then UseLocalizationResult2[tostring(Frame.status)] else UseLocalizationResult2.Unvailable,
 				colorStyle = UseTokensResult.Color.System.Warning
 			})
 		end
@@ -170,59 +167,54 @@ return ReactModule.memo(function(Frame)
 		UseLocalizationResult2, UseTokensResult, Frame.discountInformation,
 		if FFlagAXMISWithOffers then Frame.priceInRobuxDiscountedByOffers else nil
 	})
-	local Element = nil
-	
-	if FFlagAXDurables2Option then
-		local UseMemoResult2 = ReactModule.useMemo(function()
-			-- upvalues: Frame (copy), ReactModule (upval), FoundationModule (upval), WearTimeOptionButton (upval), SetSelectedTimedOptionPriceFunction (ref)
-			local Elements = {}
-			
-			if Frame.timedOptions then
-				for i, TimedOption in Frame.timedOptions do
-					if TimedOption.days == 3 or TimedOption.days == 0 then
-						Elements[`Option{i}`] = ReactModule.createElement(FoundationModule.View, {
-							tag = "fill auto-y padding-top-small",
-							LayoutOrder = #Frame.timedOptions - i + 1
-						}, {
-							Button = ReactModule.createElement(WearTimeOptionButton, {
-								isFullWidth = true,
-								option = {
-									days = TimedOption.days,
-									price = TimedOption.price,
-									discountInformation = TimedOption.discountInformation,
-									selected = if Frame.selectedTimedOptionIndexInReducer then i == Frame.selectedTimedOptionIndexInReducer else TimedOption.selected,
-									priceInRobuxDiscountedByOffers = Frame.priceInRobuxDiscountedByOffers
-								},
-								onActivated = function()
-									-- upvalues: Frame (upval), i (copy), SetSelectedTimedOptionPriceFunction (upval)
-									local TimedOption = Frame.timedOptions[i]
-									
-									if TimedOption then
-										if SetSelectedTimedOptionPriceFunction then
-											SetSelectedTimedOptionPriceFunction(TimedOption.price)
-										end
-										if Frame.onTimedOptionPriceChanged then
-											Frame.onTimedOptionPriceChanged(TimedOption.price, if TimedOption.days == 0 then nil else TimedOption.days)
-										end
+	local Element = if FFlagAXDurables2Option then ReactModule.createElement(FoundationModule.View, {
+		tag = "row gap-medium align-y-center size-full-0 auto-y",
+		LayoutOrder = 2
+	}, (ReactModule.useMemo(function()
+		-- upvalues: Frame (copy), ReactModule (upval), FoundationModule (upval), WearTimeOptionButton (upval), SetSelectedTimedOptionPriceFunction (ref)
+		local Elements = {}
+		
+		if Frame.timedOptions then
+			for i, timedOption in Frame.timedOptions do
+				if timedOption.days == 3 or timedOption.days == 0 then
+					Elements[`Option{i}`] = ReactModule.createElement(FoundationModule.View, {
+						tag = "fill auto-y padding-top-small",
+						LayoutOrder = #Frame.timedOptions - i + 1
+					}, {
+						Button = ReactModule.createElement(WearTimeOptionButton, {
+							isFullWidth = true,
+							option = {
+								days = timedOption.days,
+								price = timedOption.price,
+								discountInformation = timedOption.discountInformation,
+								selected = if Frame.selectedTimedOptionIndexInReducer then i == Frame.selectedTimedOptionIndexInReducer else timedOption.selected,
+								priceInRobuxDiscountedByOffers = Frame.priceInRobuxDiscountedByOffers
+							},
+							onActivated = function()
+								-- upvalues: Frame (upval), i (copy), SetSelectedTimedOptionPriceFunction (upval)
+								local TimedOption = Frame.timedOptions[i]
+								
+								if TimedOption then
+									if SetSelectedTimedOptionPriceFunction then
+										SetSelectedTimedOptionPriceFunction(TimedOption.price)
+									end
+									if Frame.onTimedOptionPriceChanged then
+										Frame.onTimedOptionPriceChanged(TimedOption.price, if TimedOption.days == 0 then nil else TimedOption.days)
 									end
 								end
-							})
+							end
 						})
-					end
+					})
 				end
 			end
-			return Elements
-		end, {
-			Frame.timedOptions,
-			Frame.onTimedOptionPriceChanged,
-			Frame.selectedTimedOptionIndexInReducer,
-			SetSelectedTimedOptionPriceFunction
-		})
-		Element = ReactModule.createElement(FoundationModule.View, {
-			tag = "row gap-medium align-y-center size-full-0 auto-y",
-			LayoutOrder = 2
-		}, UseMemoResult2)
-	end
+		end
+		return Elements
+	end, {
+		Frame.timedOptions,
+		Frame.onTimedOptionPriceChanged,
+		Frame.selectedTimedOptionIndexInReducer,
+		SetSelectedTimedOptionPriceFunction
+	}))) else nil
 	local CollectibleItemId = if FFlagAXGifting and Frame.itemId ~= Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then Frame.collectibleItemId else nil
 	local AreItemsGiftable = if FFlagAXGifting then UseAvatarItemGiftEligibilityFunction(CollectibleItemId).areItemsGiftable else false
 	local Element1 = if AreItemsGiftable then ReactModule.createElement(AvatarItemGiftEntryPoint, {
@@ -240,7 +232,7 @@ return ReactModule.memo(function(Frame)
 			CatalogRowItemCard = ReactModule.createElement(CatalogRowItemCard, {
 				title = Frame.name,
 				presentationSlot = ReactModule.createElement(ItemCardThumbnail, {
-					url = `rbxthumb://type={ThumbnailType}&id={Frame.itemId}&w=150&h=150`
+					url = `rbxthumb://type={BundleThumbnail}&id={Frame.itemId}&w=150&h=150`
 				}),
 				onActivated = Frame.onActivated,
 				creator = if FFlagAXMISSmallUIChanges then nil else {
@@ -290,7 +282,7 @@ return ReactModule.memo(function(Frame)
 					hideTimedOptionSelections = true,
 					title = Frame.name,
 					presentationSlot = ReactModule.createElement(ItemCardThumbnail, {
-						url = `rbxthumb://type={ThumbnailType}&id={Frame.itemId}&w=150&h=150`
+						url = `rbxthumb://type={BundleThumbnail}&id={Frame.itemId}&w=150&h=150`
 					}),
 					onActivated = Frame.onActivated,
 					onRemove = Frame.onRemove,

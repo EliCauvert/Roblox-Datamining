@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -31,25 +28,25 @@ local function isWaitingOnMonetizationApproval(p1, Tbl, Callback2, Callback, Cal
 	end
 end
 
-local function isWaitingOnDevProductApproval(p2, p3)
+local function _(p2, p3)
 	-- upvalues: isWaitingOnMonetizationApproval (copy), StudioManageDevProductTool (copy)
 	return isWaitingOnMonetizationApproval(p2, p3, StudioManageDevProductTool.findManageDevProductRequestInTurnState, StudioManageDevProductTool.parseManageDevProductInput, StudioManageDevProductTool.getActionKind)
 end
 
-local function isWaitingOnGamePassApproval(p2, p3)
+local _ = function(p2, p3)
 	-- upvalues: isWaitingOnMonetizationApproval (copy), StudioManageGamePassTool (copy)
 	return isWaitingOnMonetizationApproval(p2, p3, StudioManageGamePassTool.findRequestInTurnState, StudioManageGamePassTool.parseInput, StudioManageGamePassTool.getActionKind)
 end
 
-local function isWaitingOnSubscriptionApproval(p2, p3)
+local _ = function(p2, p3)
 	-- upvalues: isWaitingOnMonetizationApproval (copy), StudioManageSubscriptionTool (copy)
 	return isWaitingOnMonetizationApproval(p2, p3, StudioManageSubscriptionTool.findRequestInTurnState, StudioManageSubscriptionTool.parseInput, StudioManageSubscriptionTool.getActionKind)
 end
 
 local function isWaitingOnUnifiedApproval(p2, p3): boolean
 	-- upvalues: UnifiedMonetizationToolModule (copy), isWaitingOnMonetizationApproval (copy)
-	for _, Value in UnifiedMonetizationToolModule.toolsByKind do
-		if isWaitingOnMonetizationApproval(p2, p3, Value.findRequestInTurnState, Value.parseInput, Value.getActionKind) then
+	for _, value in UnifiedMonetizationToolModule.toolsByKind do
+		if isWaitingOnMonetizationApproval(p2, p3, value.findRequestInTurnState, value.parseInput, value.getActionKind) then
 			return true
 		end
 	end

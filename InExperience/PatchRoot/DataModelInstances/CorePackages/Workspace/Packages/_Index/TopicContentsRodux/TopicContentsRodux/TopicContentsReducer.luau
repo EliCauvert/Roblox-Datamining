@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local TopicContentsRodux = script:FindFirstAncestor("TopicContentsRodux")
+﻿local TopicContentsRodux = script:FindFirstAncestor("TopicContentsRodux")
 local TopicContentsModelModule = require(TopicContentsRodux.TopicContentsModel)
 local AddTopicContentsModule = require(TopicContentsRodux.AddTopicContents)
 local Parent = TopicContentsRodux.Parent
@@ -13,21 +10,21 @@ return {
 	key = "TopicContentsKey",
 	reducer = function(p1, p2)
 		-- upvalues: AddTopicInfos (copy), TopicContentsModelModule (copy), CryoModule (copy), AddTopicContentsModule (copy)
-		local p3 = p1 or {}
+		local P0 = p1 or {}
 		
 		if p2.type == AddTopicInfos.name then
-			local T = {}
+			local t = {}
 			
-			for _, TopicInfo in pairs(p2.topicInfos) do
-				T[TopicInfo.uniqueKey] = p3[TopicInfo.uniqueKey] or TopicContentsModelModule.new()
+			for _, topicInfo in pairs(p2.topicInfos) do
+				t[topicInfo.uniqueKey] = P0[topicInfo.uniqueKey] or TopicContentsModelModule.new()
 			end
-			p3 = CryoModule.Dictionary.join(p3, T)
+			P0 = CryoModule.Dictionary.join(P0, t)
 			
-			return p3
+			return P0
 		else
 			if p2.type == AddTopicContentsModule.name then
 				local TopicContents = p2.topicContents
-				local Entry = p3[p2.topicKey]
+				local Entry = P0[p2.topicKey]
 				
 				if Entry ~= nil then
 					if p2.isAppend then
@@ -40,9 +37,9 @@ return {
 				if TopicContents.updatedTimestamp == nil then
 					TopicContents.updatedTimestamp = tick()
 				end
-				p3 = CryoModule.Dictionary.join(p3, { [p2.topicKey] = TopicContents })
+				P0 = CryoModule.Dictionary.join(P0, { [p2.topicKey] = TopicContents })
 			end
-			return p3
+			return P0
 		end
 	end
 }

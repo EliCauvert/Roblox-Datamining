@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ChatSettingsModule = require(Parent:WaitForChild("ChatSettings"))
 local ChatConstantsModule = require(Parent:WaitForChild("ChatConstants"))
 local UtilModule = require(script.Parent:WaitForChild("Util"))
@@ -37,7 +34,7 @@ function CreateSystemMessageLabel(p1, OriginalChannel)
 		return UtilModule:GetMessageHeight(BaseMessage2, BaseMessage, p2)
 	end
 	
-	local Map = {
+	local config = {
 		[BaseMessage2] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
@@ -45,12 +42,12 @@ function CreateSystemMessageLabel(p1, OriginalChannel)
 	}
 	
 	if AddChannelButtonToBaseMessageResult then
-		Map[AddChannelButtonToBaseMessageResult] = {
+		config[AddChannelButtonToBaseMessageResult] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
 		}
 	end
-	local FadeFunctions, FadeFunctions2, FadeFunctions3 = UtilModule:CreateFadeFunctions(Map)
+	local FadeFunctions, FadeFunctions2, FadeFunctions3 = UtilModule:CreateFadeFunctions(config)
 	
 	return {
 		[UtilModule.KEY_BASE_FRAME] = BaseMessage,

@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
-local FoundationModule = require(Parent.Foundation)
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -12,7 +8,7 @@ local VideoUtilsModule = require(Parent.VideoUtils)
 local FFlagLuaAppOneByTwoHoverIdleAutoplay = require(Parent.SharedFlags).FFlagLuaAppOneByTwoHoverIdleAutoplay
 local FFlagLuaAppSduiSuppressVideoDetectorDuringScroll = require(Parent.SharedFlags).FFlagLuaAppSduiSuppressVideoDetectorDuringScroll
 local FFlagLuaAppSduiFullBleedHero = require(Parent.SharedFlags).FFlagLuaAppSduiFullBleedHero
-local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local GetSduiComponentWrapperFunction = SduiCoreSystemModule.getSduiComponentWrapper
 local GetPlaybackDetectionMethodFunction = VideoUtilsModule.getPlaybackDetectionMethod
 local VideoPlaybackDetectionMethod = VideoUtilsModule.VideoPlaybackDetectionMethod
@@ -63,18 +59,6 @@ return function(p1)
 	end, { p1.videoAnalytics, VideoPlaybackCoordinator })
 	local ViewportVideoAutoplayController = if p1.videoPlaybackContext then p1.videoPlaybackContext.viewportVideoAutoplayController else nil
 	local UseSignalStateResult = if FFlagLuaAppSduiSuppressVideoDetectorDuringScroll then SignalsReactModule.useSignalState((if ViewportVideoAutoplayController then ViewportVideoAutoplayController.getDetectorsUnmounted else nil) or Signal) else false
-	local Element = if p1.videoPlayer then ReactModule.createElement(GetSduiComponentWrapperFunction(p1.videoPlayer), {
-		debugName = "SduiVideoThumbnail.VideoPlayer",
-		componentConfig = p1.videoPlayer,
-		sduiContext = p1.sduiContext,
-		extraLocalProps = {
-			defaultLoadingImageComponent = p1.imageComponent,
-			isPlaybackEnabledByClient = UseStateResult,
-			cornerRadius = CornerRadius,
-			onVideoLoaded = UseResult1,
-			onVideoLooped = UseResult2
-		}
-	}) else p1.imageComponent
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -83,7 +67,18 @@ return function(p1)
 		ref = if p1.playbackCandidateRef then nil else UseRefResult,
 		Size = UDim2.fromScale(1, 1)
 	}, {
-		MediaContent = Element,
+		MediaContent = if p1.videoPlayer then ReactModule.createElement(GetSduiComponentWrapperFunction(p1.videoPlayer), {
+			debugName = "SduiVideoThumbnail.VideoPlayer",
+			componentConfig = p1.videoPlayer,
+			sduiContext = p1.sduiContext,
+			extraLocalProps = {
+				defaultLoadingImageComponent = p1.imageComponent,
+				isPlaybackEnabledByClient = UseStateResult,
+				cornerRadius = CornerRadius,
+				onVideoLoaded = UseResult1,
+				onVideoLooped = UseResult2
+			}
+		}) else p1.imageComponent,
 		PlaybackDetector = if p1.videoPlayer and (not FFlagLuaAppSduiSuppressVideoDetectorDuringScroll or not UseSignalStateResult) then ReactModule.createElement(VideoUtilsModule.VideoPlaybackDetector, {
 			videoKey = SduiVideoThumbnailName,
 			itemFrameRef = PlaybackCandidateRef,

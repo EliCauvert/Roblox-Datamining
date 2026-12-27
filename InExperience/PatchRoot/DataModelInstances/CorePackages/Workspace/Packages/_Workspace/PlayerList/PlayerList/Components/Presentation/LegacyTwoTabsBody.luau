@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsReactModule = require(Parent1.SignalsReact)
@@ -71,16 +68,16 @@ return ReactModule.memo(function(p1)
 			})
 		})
 	end
-	local Properties = {
+	local config = {
 		BackgroundTransparency = 1,
 		LayoutOrder = p1.layoutOrder,
 		Size = if NoPlatformBodyHeight then UDim2.fromScale(1, 1) else UDim2.new(1, 0, 0, 0)
 	}
 	
 	if not NoPlatformBodyHeight then
-		Properties.AutomaticSize = Enum.AutomaticSize.Y
+		config.AutomaticSize = Enum.AutomaticSize.Y
 	end
-	local Frame1 = ReactModule.createElement("Frame", Properties, {
+	local Frame1 = ReactModule.createElement("Frame", config, {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Vertical,

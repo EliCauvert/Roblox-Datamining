@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
@@ -32,9 +29,9 @@ local function buildPublicAudiences(List)
 	-- upvalues: UniverseActivationModule (copy)
 	local List1 = {}
 	
-	for _, Value in List do
-		if Value ~= UniverseActivationModule.Audience.Public and Value ~= UniverseActivationModule.Audience.Friends then
-			table.insert(List1, Value)
+	for _, value in List do
+		if value ~= UniverseActivationModule.Audience.Public and value ~= UniverseActivationModule.Audience.Friends then
+			table.insert(List1, value)
 		end
 	end
 	table.insert(List1, UniverseActivationModule.Audience.Public)
@@ -57,7 +54,7 @@ local function updateCachedAudience(UniverseId, Audiences, IsActive)
 	})
 end
 
-local function hasPublicAudience(List): boolean --[[ Line: 146 | Recovered 1 call inlined by the compiler ]]
+local function _(List): boolean
 	-- upvalues: UniverseActivationModule (copy)
 	return List ~= nil and table.find(List, UniverseActivationModule.Audience.Public) ~= nil
 end
@@ -73,18 +70,18 @@ local function audienceFailure(p1, PublishResult)
 end
 
 local function setAudiencesForPublish(UniverseActivationStore, UniverseId, Audiences)
-	-- upvalues: buildPublicAudiences (copy), PromiseModule (copy), BuildExperienceSetAudiencesMaxRetries (copy), BuildExperienceSetAudiencesRetryDelayMs (copy), updateCachedAudience (copy), UniverseActivationModule (copy), Debug (copy), hasPublicAudience (copy)
+	-- upvalues: buildPublicAudiences (copy), PromiseModule (copy), BuildExperienceSetAudiencesMaxRetries (copy), BuildExperienceSetAudiencesRetryDelayMs (copy), updateCachedAudience (copy), UniverseActivationModule (copy), Debug (copy)
 	local PublicAudiences = buildPublicAudiences(Audiences)
 	
 	return PromiseModule.retryWithDelay(function()
 		-- upvalues: UniverseActivationStore (copy), UniverseId (copy), PublicAudiences (copy)
 		return UniverseActivationStore.setAudiences(UniverseId, PublicAudiences)
 	end, BuildExperienceSetAudiencesMaxRetries, BuildExperienceSetAudiencesRetryDelayMs / 1000):andThen(function(Result)
-		-- upvalues: updateCachedAudience (upval), UniverseId (copy), UniverseActivationModule (upval), Debug (upval), PromiseModule (upval), hasPublicAudience (upval)
+		-- upvalues: updateCachedAudience (upval), UniverseId (copy), UniverseActivationModule (upval), Debug (upval), PromiseModule (upval)
 		updateCachedAudience(UniverseId, Result.audiences, true)
 		local Audiences = Result.audiences
 		
-		if hasPublicAudience(Audiences) then
+		if Audiences ~= nil and table.find(Audiences, UniverseActivationModule.Audience.Public) ~= nil then
 			return Result
 		else
 			Debug.log("warn", "GameConfigurationActions set audience missing Public", { universeId = UniverseId })
@@ -144,18 +141,14 @@ return {
 			local UniverseActivationStore1 = UniverseActivationModule.getUniverseActivationStore()
 			Debug.log("info", "GameConfigurationActions publish activate-and-set-audience started", { universeId = p1.universeId, placeId = p1.placeId })
 			
-			local function setPublicAudience()
+			local function _()
 				-- upvalues: setAudiencesForPublish (upval), UniverseActivationStore1 (copy), p1 (copy), BuildExperienceSecondActivateAfterSetAudiences (upval), Debug (upval)
 				return setAudiencesForPublish(UniverseActivationStore1, p1.universeId, p1.audiences):andThen(function()
 					-- upvalues: BuildExperienceSecondActivateAfterSetAudiences (upval), UniverseActivationStore1 (upval), p1 (upval), Debug (upval)
-					if BuildExperienceSecondActivateAfterSetAudiences then
-						return UniverseActivationStore1.activate(p1.universeId):catch(function(Err)
-							-- upvalues: Debug (upval), p1 (upval)
-							Debug.log("warn", "GameConfigurationActions second activate failed", { error = tostring(Err), universeId = p1.universeId })
-						end)
-					else
-						return nil
-					end
+					return if BuildExperienceSecondActivateAfterSetAudiences then UniverseActivationStore1.activate(p1.universeId):catch(function(Err)
+						-- upvalues: Debug (upval), p1 (upval)
+						Debug.log("warn", "GameConfigurationActions second activate failed", { error = tostring(Err), universeId = p1.universeId })
+					end) else nil
 				end)
 			end
 			
@@ -166,14 +159,10 @@ return {
 				-- upvalues: setAudiencesForPublish (upval), UniverseActivationStore1 (copy), p1 (copy), BuildExperienceSecondActivateAfterSetAudiences (upval), Debug (upval), PromiseModule (upval), audienceFailure (upval)
 				return setAudiencesForPublish(UniverseActivationStore1, p1.universeId, p1.audiences):andThen(function()
 					-- upvalues: BuildExperienceSecondActivateAfterSetAudiences (upval), UniverseActivationStore1 (upval), p1 (upval), Debug (upval)
-					if BuildExperienceSecondActivateAfterSetAudiences then
-						return UniverseActivationStore1.activate(p1.universeId):catch(function(Err)
-							-- upvalues: Debug (upval), p1 (upval)
-							Debug.log("warn", "GameConfigurationActions second activate failed", { error = tostring(Err), universeId = p1.universeId })
-						end)
-					else
-						return nil
-					end
+					return if BuildExperienceSecondActivateAfterSetAudiences then UniverseActivationStore1.activate(p1.universeId):catch(function(Err)
+						-- upvalues: Debug (upval), p1 (upval)
+						Debug.log("warn", "GameConfigurationActions second activate failed", { error = tostring(Err), universeId = p1.universeId })
+					end) else nil
 				end):andThen(function()
 					-- upvalues: Result (copy)
 					return Result

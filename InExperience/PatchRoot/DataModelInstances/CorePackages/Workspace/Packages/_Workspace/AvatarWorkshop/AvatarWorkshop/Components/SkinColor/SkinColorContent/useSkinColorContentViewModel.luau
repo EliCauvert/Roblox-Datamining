@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -67,6 +64,8 @@ return function(p1)
 			local ColorAtValueInRange = SkinColorSliderUtilsModule.getColorAtValueInRange(RangeById, p3)
 			UseRefResult.current = ColorAtValueInRange:ToHex()
 			UseSignalStateResult.setBodyPartColors(BodyParts, ColorAtValueInRange)
+			
+			return
 		end
 	end, { UseSignalStateResult, BodyParts })
 	
@@ -77,18 +76,18 @@ return function(p1)
 			-- upvalues: SkinColorSwatchesModule (upval), SkinColorSliderUtilsModule (upval), DefaultRangeStructs (upval), RangeId (copy), UseStateResult2 (copy), UseResult (copy)
 			local Buffer = table.create(#SkinColorSwatchesModule)
 			
-			for _, Value in SkinColorSwatchesModule do
-				local SwatchDisplayColorForRangeId = SkinColorSliderUtilsModule.getSwatchDisplayColorForRangeId(Value.rangeId, DefaultRangeStructs)
+			for _, value in SkinColorSwatchesModule do
+				local SwatchDisplayColorForRangeId = SkinColorSliderUtilsModule.getSwatchDisplayColorForRangeId(value.rangeId, DefaultRangeStructs)
 				
 				if SwatchDisplayColorForRangeId ~= nil then
 					table.insert(Buffer, {
-						id = Value.id,
+						id = value.id,
 						color = SwatchDisplayColorForRangeId,
-						isSelected = RangeId == Value.rangeId,
+						isSelected = RangeId == value.rangeId,
 						onActivated = function()
-							-- upvalues: UseStateResult2 (upval), Value (copy), UseResult (upval)
-							UseStateResult2({ sliderValue = 0.5, rangeId = Value.rangeId })
-							UseResult(Value.rangeId, 0.5)
+							-- upvalues: UseStateResult2 (upval), value (copy), UseResult (upval)
+							UseStateResult2({ sliderValue = 0.5, rangeId = value.rangeId })
+							UseResult(value.rangeId, 0.5)
 						end
 					})
 				end
@@ -105,13 +104,10 @@ return function(p1)
 			-- upvalues: RangeId (copy), SkinColorSliderUtilsModule (upval), DefaultRangeStructs (upval)
 			if RangeId == nil then
 				return nil
-			end
-			local RangeById = SkinColorSliderUtilsModule.getRangeById(RangeId, DefaultRangeStructs)
-			
-			if RangeById == nil then
-				return nil
 			else
-				return SkinColorSliderUtilsModule.rangeToColorSequence(RangeById)
+				local RangeById = SkinColorSliderUtilsModule.getRangeById(RangeId, DefaultRangeStructs)
+				
+				return if RangeById == nil then nil else SkinColorSliderUtilsModule.rangeToColorSequence(RangeById)
 			end
 		end, { RangeId }),
 		onSliderValueChanged = ReactModule.useCallback(function(SliderValue)

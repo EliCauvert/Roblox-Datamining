@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local TextKeysModule = require(Parent.Common.TextKeys)
 local FriendshipOriginSourceType = DependenciesModule.NetworkingFriendsEnums.FriendshipOriginSourceType
-local SocialCommonModule = require(Parent1.SocialCommon)
 local Images = DependenciesModule.UIBlox.App.ImageSet.Images
 local React = DependenciesModule.React
 local UseDispatchFunction = DependenciesModule.Hooks.useDispatch
@@ -18,7 +14,7 @@ local RoduxFriends = DependenciesModule.RoduxFriends
 local _ = RoduxFriends.Enums.RecommendationContextType
 local GetDeepValueFunction = DependenciesModule.SocialLibraries.Dictionary.getDeepValue
 local EventNames = require(Parent.Analytics).EventNames
-local ContextualInfoTypes = SocialCommonModule.Enums.ContextualInfoTypes
+local ContextualInfoTypes = require(Parent1.SocialCommon).Enums.ContextualInfoTypes
 local _ = require(Parent.Common.DirectRecommendationTypes)
 local GetFFlagPYMKDisableButtonsOnFetchModule = require(Parent.Flags.getFFlagPYMKDisableButtonsOnFetch)
 local FFlagMigrateFriendshipStatusesPYMKModule = require(Parent.Flags.FFlagMigrateFriendshipStatusesPYMK)
@@ -30,23 +26,23 @@ local FriendsStoreChallengeNetworkModule = require(Parent.friendsStoreChallengeN
 local GetResult = require(Parent1.DataHydration).Friends.FriendsStore.get()
 local FocusNavigationEventNameEnum = require(Parent1.FocusNavigationUtils).FocusNavigationEventNameEnum
 local _ = require(Parent1.UserList)
-local Flags = { skipFetch = true }
-local Flags1 = { isContact = true }
+local config = { skipFetch = true }
+local config1 = { isContact = true }
 
-local function v27(p1, AcceptFriendRequestFromUserId, TargetUserId): boolean --[[ Line: 68 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1, p2, p3): boolean
 	-- upvalues: NetworkStatus (copy)
-	return AcceptFriendRequestFromUserId.getStatus(p1, TargetUserId) == NetworkStatus.Fetching
+	return p2.getStatus(p1, p3) == NetworkStatus.Fetching
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), FFlagMigrateFriendshipStatusesPYMKModule (copy), UseGetFriendshipStatusFunction (copy), Flags (copy), RoduxFriends (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagPymkCarouselExtendProps (copy), GetDeepValueFunction (copy), GetFFlagPYMKDisableButtonsOnFetchModule (copy), NetworkingFriends (copy), NetworkStatus (copy), React (copy), Images (copy), FFlagPYMKViewProfileAfterAcceptModule (copy), EventNames (copy), GetResult (copy), TextKeysModule (copy), FocusNavigationEventNameEnum (copy), HttpService (copy), ContextualInfoTypes (copy), FriendshipOriginSourceType (copy), Flags1 (copy), FriendsStoreChallengeNetworkModule (copy), v27 (copy)
+	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), FFlagMigrateFriendshipStatusesPYMKModule (copy), UseGetFriendshipStatusFunction (copy), config (copy), RoduxFriends (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagPymkCarouselExtendProps (copy), GetDeepValueFunction (copy), GetFFlagPYMKDisableButtonsOnFetchModule (copy), NetworkingFriends (copy), NetworkStatus (copy), React (copy), Images (copy), FFlagPYMKViewProfileAfterAcceptModule (copy), EventNames (copy), GetResult (copy), TextKeysModule (copy), FocusNavigationEventNameEnum (copy), HttpService (copy), ContextualInfoTypes (copy), FriendshipOriginSourceType (copy), config1 (copy), FriendsStoreChallengeNetworkModule (copy)
 	local Text = tostring(p1.userId)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSelectorResult = UseSelectorFunction(function(p2): string
 		return (tostring(p2.LocalUserId))
 	end)
 	local UseGetFriendshipStatusResult = nil
-	UseGetFriendshipStatusResult = if FFlagMigrateFriendshipStatusesPYMKModule then UseGetFriendshipStatusFunction(Text, Flags) else UseSelectorFunction(function(p2)
+	UseGetFriendshipStatusResult = if FFlagMigrateFriendshipStatusesPYMKModule then UseGetFriendshipStatusFunction(Text, config) else UseSelectorFunction(function(p2)
 		-- upvalues: RoduxFriends (upval), Text (copy)
 		return RoduxFriends.Selectors.selectFriendshipStatusesByUserIds(p2)({ Text })[Text] or nil
 	end)
@@ -81,14 +77,14 @@ return function(p1)
 		end)
 	end
 	local UseSelectorResult1 = if GetFFlagPYMKDisableButtonsOnFetchModule() then UseSelectorFunction(function(p2)
-		-- upvalues: NetworkingFriends (upval), Text (copy), NetworkStatus (upval), v27 (upval)
+		-- upvalues: NetworkingFriends (upval), Text (copy), NetworkStatus (upval)
 		return {
-			RequestFriendshipFromUserId = v27(p2, NetworkingFriends.RequestFriendshipFromUserId, Text),
-			AcceptFriendRequestFromUserId = v27(p2, NetworkingFriends.AcceptFriendRequestFromUserId, Text)
+			RequestFriendshipFromUserId = NetworkingFriends.RequestFriendshipFromUserId.getStatus(p2, Text) == NetworkStatus.Fetching,
+			AcceptFriendRequestFromUserId = NetworkingFriends.AcceptFriendRequestFromUserId.getStatus(p2, Text) == NetworkStatus.Fetching
 		}
 	end) else nil
 	local UseMemoResult = React.useMemo(function()
-		-- upvalues: UseGetFriendshipStatusResult (ref), Images (upval), FFlagPYMKViewProfileAfterAcceptModule (upval), p1 (copy), IsHasIncomingFriendRequest (ref), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetFFlagPYMKDisableButtonsOnFetchModule (upval), UseSelectorResult1 (copy), EventNames (upval), Recommendation (ref), Text (copy), GetResult (upval), UseDispatchResult (copy), NetworkingFriends (upval), UseSelectorResult (copy), TextKeysModule (upval), FocusNavigationEventNameEnum (upval), HttpService (upval), ContextualInfoTypes (upval), FriendshipOriginSourceType (upval), Flags1 (upval), FriendsStoreChallengeNetworkModule (upval)
+		-- upvalues: UseGetFriendshipStatusResult (ref), Images (upval), FFlagPYMKViewProfileAfterAcceptModule (upval), p1 (copy), IsHasIncomingFriendRequest (ref), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetFFlagPYMKDisableButtonsOnFetchModule (upval), UseSelectorResult1 (copy), EventNames (upval), Recommendation (ref), Text (copy), GetResult (upval), UseDispatchResult (copy), NetworkingFriends (upval), UseSelectorResult (copy), TextKeysModule (upval), FocusNavigationEventNameEnum (upval), HttpService (upval), ContextualInfoTypes (upval), FriendshipOriginSourceType (upval), config1 (upval), FriendsStoreChallengeNetworkModule (upval)
 		return if UseGetFriendshipStatusResult == Enum.FriendStatus.FriendRequestSent then {
 			{
 				isSecondary = true,
@@ -147,7 +143,7 @@ return function(p1)
 				icon = Images["icons/actions/friends/friendAdd"],
 				isDisabled = if GetFFlagPYMKDisableButtonsOnFetchModule() and UseSelectorResult1 then UseSelectorResult1.RequestFriendshipFromUserId else false,
 				onActivated = function()
-					-- upvalues: p1 (upval), EventNames (upval), Recommendation (upval), Text (upval), HttpService (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), NetworkingFriends (upval), UseSelectorResult (upval), ContextualInfoTypes (upval), FriendshipOriginSourceType (upval), UseDispatchResult (upval), GetResult (upval), Flags1 (upval), FriendsStoreChallengeNetworkModule (upval), TextKeysModule (upval)
+					-- upvalues: p1 (upval), EventNames (upval), Recommendation (upval), Text (upval), HttpService (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), NetworkingFriends (upval), UseSelectorResult (upval), ContextualInfoTypes (upval), FriendshipOriginSourceType (upval), UseDispatchResult (upval), GetResult (upval), config1 (upval), FriendsStoreChallengeNetworkModule (upval), TextKeysModule (upval)
 					p1.fireAnalyticsEvent(EventNames.RequestFriendship, {
 						recommendationContextType = Recommendation.contextType,
 						requestedId = Text,
@@ -169,7 +165,7 @@ return function(p1)
 						targetUserId = Text,
 						friendshipOriginSourceType = FriendshipOriginSourceType.FriendRecommendations.rawValue()
 					});
-					(if FFlagMigrateFriendshipStatusesPYMKModule then if p1.contactId then GetResult.RequestFriendship(p1.contactId, FriendshipOriginSourceType.FriendRecommendations.rawValue(), Flags1, FriendsStoreChallengeNetworkModule) else GetResult.RequestFriendship(Text, FriendshipOriginSourceType.FriendRecommendations.rawValue(), nil, FriendsStoreChallengeNetworkModule) else UseDispatchResult(APIResult)):andThen(function()
+					(if FFlagMigrateFriendshipStatusesPYMKModule then if p1.contactId then GetResult.RequestFriendship(p1.contactId, FriendshipOriginSourceType.FriendRecommendations.rawValue(), config1, FriendsStoreChallengeNetworkModule) else GetResult.RequestFriendship(Text, FriendshipOriginSourceType.FriendRecommendations.rawValue(), nil, FriendsStoreChallengeNetworkModule) else UseDispatchResult(APIResult)):andThen(function()
 						-- upvalues: p1 (upval), TextKeysModule (upval)
 						p1.showToast(TextKeysModule.ConnectionRequestSentToast)
 					end):catch(function()

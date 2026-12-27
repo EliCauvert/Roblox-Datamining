@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("VrCommon").Parent
 local HttpClientModule = require(Parent.HttpClient)
 local _ = require(Parent.LuauPolyfill)
@@ -41,16 +38,16 @@ end
 
 return function(p1)
 	-- upvalues: HttpClientModule (copy), getClientAssertion (copy), Url (copy), HttpService (copy), decodeTicket (copy)
-	local p2 = p1 or HttpClientModule.createRequestInternalNetwork()
+	local P3 = p1 or HttpClientModule.createRequestInternalNetwork()
 	
-	return getClientAssertion(p2):catch(function()
+	return getClientAssertion(P3):catch(function()
 		return nil
 	end):andThen(function(Result)
-		-- upvalues: HttpClientModule (upval), p2 (copy), Url (upval), HttpService (upval), decodeTicket (upval)
+		-- upvalues: HttpClientModule (upval), P3 (copy), Url (upval), HttpService (upval), decodeTicket (upval)
 		return HttpClientModule.asPromise(HttpClientModule.createRequest({
 			method = "POST",
 			analyticsKey = "auth.authentication-ticket",
-			networkImpl = p2,
+			networkImpl = P3,
 			url = `{Url.AUTH_URL}v1/authentication-ticket/`,
 			body = if Result then HttpService:JSONEncode({ clientAssertion = Result }) else "{}",
 			encode = HttpClientModule.encodeRaw("application/json"),

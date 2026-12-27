@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -13,10 +10,10 @@ local _ = require(ProfilePlatform.Parent.GraphQLServer)
 local Id = UrlBuilder.fromString("apis:virtual-events/v1/virtual-events/groups/{id}")
 local Rsvps = UrlBuilder.fromString("apis:virtual-events/v1/virtual-events/{eventId}/rsvps")
 local FFlagEnableCommunityProfileLoadingSkeletonsModule = require(ProfilePlatform.Flags.FFlagEnableCommunityProfileLoadingSkeletons)
-local T = {}
+local t = {}
 
 return function(Id1)
-	-- upvalues: InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), Id (copy), T (copy), HttpService (copy), FFlagEnableCommunityProfileLoadingSkeletonsModule (copy), Rsvps (copy)
+	-- upvalues: InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), Id (copy), t (copy), HttpService (copy), FFlagEnableCommunityProfileLoadingSkeletonsModule (copy), Rsvps (copy)
 	local HttpStore = InternalHttpStoreModule.GetHttpStore()
 	
 	if FFlagLuaAppUseAppHttpStore then
@@ -40,39 +37,37 @@ return function(Id1)
 	
 	local Computed = SignalsModule.createComputed(function(p1)
 		-- upvalues: Signal (copy), Id1 (copy), Id (upval), HttpStore (ref)
-		local Formatted = string.format("GetEvents_%d_%d", Id1, (Signal(p1)))
-		
-		return HttpStore.fetch(Formatted, { Method = "GET", Url = Id({ id = Id1 }) })
+		return HttpStore.fetch(string.format("GetEvents_%d_%d", Id1, (Signal(p1))), { Method = "GET", Url = Id({ id = Id1 }) })
 	end)
-	local T1 = T
+	local t1 = t
 	local Effect = nil
 	
 	return {
 		getEvents = SignalsModule.createComputed(function(p1)
-			-- upvalues: Computed (copy), Signal1 (copy), HttpService (upval), T1 (ref)
+			-- upvalues: Computed (copy), Signal1 (copy), HttpService (upval), t1 (ref)
 			local v1 = Computed(p1)(p1)
 			local SignalResult = Signal1(p1)
 			
 			if v1.status ~= "Success" then
-				return if v1.status == "Failed" then {} else T1
+				return if v1.status == "Failed" then {} else t1
 			end
-			local T = {}
+			local t = {}
 			local Success, Result = pcall(HttpService.JSONDecode, HttpService, v1.response.Body)
 			
 			if Success and Result ~= nil and Result.data ~= nil then
-				for i, Entry in pairs(Result.data) do
-					Entry.universeId = tostring(Entry.universeId)
-					local SignalResultEntry = SignalResult[Entry.id]
+				for i, entry in pairs(Result.data) do
+					entry.universeId = tostring(entry.universeId)
+					local SignalResultEntry = SignalResult[entry.id]
 					
 					if SignalResultEntry ~= nil then
-						Entry.userRsvpStatus = SignalResultEntry
+						entry.userRsvpStatus = SignalResultEntry
 					end
-					T[i] = Entry
+					t[i] = entry
 				end
 			end
-			T1 = T
+			t1 = t
 			
-			return T
+			return t
 		end),
 		isLoading = if FFlagEnableCommunityProfileLoadingSkeletonsModule then SignalsModule.createComputed(function(p2): boolean
 			-- upvalues: Computed (copy)
@@ -87,9 +82,8 @@ return function(Id1)
 				Headers = { ["Content-Type"] = "application/json" }
 			})
 			local Entry = Tbl[p2.id]
-			local Id = p2.id
 			local Copy = table.clone(Tbl)
-			Copy[Id] = RsvpStatus
+			Copy[p2.id] = RsvpStatus
 			Signal2_1(Copy)
 			Tbl = Copy
 			
@@ -99,9 +93,8 @@ return function(Id1)
 			Effect = SignalsModule.createEffect(function(p3)
 				-- upvalues: FetchResult (copy), p2 (copy), Entry (copy), Tbl (upval), Signal2_1 (upval)
 				if FetchResult(p3).status == "Failed" then
-					local Id = p2.id
 					local Copy = table.clone(Tbl)
-					Copy[Id] = Entry
+					Copy[p2.id] = Entry
 					Signal2_1(Copy)
 					Tbl = Copy
 				end
@@ -111,8 +104,8 @@ return function(Id1)
 		end,
 		refetch = function()
 			-- upvalues: Signal2 (copy), Signal2_1 (copy)
-			Signal2(function(A: number): number
-				return A + 1
+			Signal2(function(p2: number): number
+				return p2 + 1
 			end)
 			Signal2_1(function(_)
 				return {}

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
@@ -11,34 +8,36 @@ local GetMomentsUsageStoreModule = require(Moments.Stores.GetMomentsUsageStore)
 local LogMomentsTimeLimitShownModule = require(Moments.Analytics.logMomentsTimeLimitShown)
 local _ = require(script.Parent.MomentsTimeLimitView)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Config = {
+local config = {
 	title = "Feature.Moments.Label.TimeLimitReachedTitle",
 	description = "Feature.Moments.Description.TimeLimitReachedBody"
 }
-local Config1 = {
+local config1 = {
 	title = "Feature.Moments.Label.MomentsOffTitle",
 	description = "Feature.Moments.Description.MomentsOffBody"
 }
 
-local function isLimitChange(p1): boolean --[[ Line: 38 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	local SettingsChanged = if type(p1) == "table" then p1.SettingsChanged else nil
 	
 	return type(SettingsChanged) == "table" and table.find(SettingsChanged, "MomentsUsageLimit") ~= nil
 end
 
 return function()
-	-- upvalues: GetMomentsUsageStoreModule (copy), SignalsReactModule (copy), UseLocalizationFunction (copy), Config1 (copy), Config (copy), ReactModule (copy), LogMomentsTimeLimitShownModule (copy), RealtimeDeliveryModule (copy), isLimitChange (copy)
+	-- upvalues: GetMomentsUsageStoreModule (copy), SignalsReactModule (copy), UseLocalizationFunction (copy), config1 (copy), config (copy), ReactModule (copy), LogMomentsTimeLimitShownModule (copy), RealtimeDeliveryModule (copy)
 	local MomentsUsageStoreModule = GetMomentsUsageStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(MomentsUsageStoreModule.getLimitSeconds)
 	local IsUseSignalStateResultMatch = UseSignalStateResult == 0
-	local UseLocalizationResult = UseLocalizationFunction(if IsUseSignalStateResultMatch then Config1 else Config)
+	local UseLocalizationResult = UseLocalizationFunction(if IsUseSignalStateResultMatch then config1 else config)
 	ReactModule.useEffect(function()
 		-- upvalues: LogMomentsTimeLimitShownModule (upval), UseSignalStateResult (copy)
 		LogMomentsTimeLimitShownModule(UseSignalStateResult)
 	end, { IsUseSignalStateResultMatch })
 	RealtimeDeliveryModule.useRealtimeNamespace("UserSettingsChanged", function(p1)
-		-- upvalues: MomentsUsageStoreModule (copy), isLimitChange (upval)
-		if isLimitChange(p1) then
+		-- upvalues: MomentsUsageStoreModule (copy)
+		local SettingsChanged = if type(p1) == "table" then p1.SettingsChanged else nil
+		
+		if type(SettingsChanged) == "table" and table.find(SettingsChanged, "MomentsUsageLimit") ~= nil then
 			MomentsUsageStoreModule.checkForMoreTime()
 		end
 	end, { MomentsUsageStoreModule })

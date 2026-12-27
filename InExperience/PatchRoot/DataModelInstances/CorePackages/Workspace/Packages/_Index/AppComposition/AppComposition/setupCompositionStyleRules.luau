@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local AppComposition = script:FindFirstAncestor("AppComposition")
+﻿local AppComposition = script:FindFirstAncestor("AppComposition")
 local Parent = AppComposition.Parent
 local _ = require(Parent.Foundation)
 local SignalsModule = require(Parent.Signals)
@@ -22,7 +19,7 @@ local Collapsed = if FFlagEnableSplitPane then CompositionTagsModule.SupportRegi
 local CompositionSupportMinSize = if FFlagEnableSplitPane then "CompositionSupportMinSize" else nil
 local CompositionSupportMaxSize = if FFlagEnableSplitPane then "CompositionSupportMaxSize" else nil
 local RegionOverrides = if FFlagEnableSplitPane then CompositionConfigModule.getRegionOverrides(AppCompositionEnumsModule.RegionName.SupportRegion) else nil
-local Map = {
+local config = {
 	[`.{Header}`] = {
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0)
@@ -58,12 +55,12 @@ local Map = {
 }
 
 local function applyRules(Parent, List)
-	-- upvalues: Map (copy)
-	for Name, Value in Map do
+	-- upvalues: config (copy)
+	for Name, value in config do
 		local StyleRule = Instance.new("StyleRule")
 		StyleRule.Selector = Name
 		StyleRule.Name = Name
-		StyleRule:SetProperties(Value)
+		StyleRule:SetProperties(value)
 		StyleRule.Parent = Parent
 		table.insert(List, StyleRule)
 	end
@@ -92,9 +89,9 @@ local function setupReactiveAttributes(Object, p1)
 			local PlatformScale = if DisplayStore.getPlatformScale then DisplayStore.getPlatformScale(p2) else 1
 			v1 = if PlatformScale and PlatformScale > 0 then PlatformScale else 1
 		end
-		Object:SetAttribute("CompositionMaxWidthDiscovery", Vector2.new((if LuaAppScaleDiscoveryWidth then v1 * 1920 else 1920) + ScaledComputedResult, math.huge))
+		Object:SetAttribute("CompositionMaxWidthDiscovery", Vector2.new((if LuaAppScaleDiscoveryWidth then v1 * 1920 else 1920) + ScaledComputedResult, 1e999))
 		Object:SetAttribute("CompositionClipThresholdDiscovery", Vector2.new((if LuaAppScaleDiscoveryWidth then v1 * 1920 else 1920) + ScaledComputedResult, 0))
-		Object:SetAttribute("CompositionMaxWidthDetail", Vector2.new((if LuaAppScaleDetailWidth then v1 * 848 else 848) + ScaledComputedResult, math.huge))
+		Object:SetAttribute("CompositionMaxWidthDetail", Vector2.new((if LuaAppScaleDetailWidth then v1 * 848 else 848) + ScaledComputedResult, 1e999))
 		Object:SetAttribute("CompositionClipThresholdDetail", Vector2.new((if LuaAppScaleDetailWidth then v1 * 848 else 848) + ScaledComputedResult, 0))
 		
 		if FFlagEnableSplitPane then
@@ -106,23 +103,23 @@ local function setupReactiveAttributes(Object, p1)
 				PlatformScale = 1
 			end
 			Object:SetAttribute(CompositionSupportMinSize, Vector2.new((ComputedResult1.minWidth or 0) * PlatformScale, 0))
-			Object:SetAttribute(CompositionSupportMaxSize, Vector2.new((ComputedResult1.maxWidth or math.huge) * PlatformScale, math.huge))
+			Object:SetAttribute(CompositionSupportMaxSize, Vector2.new((ComputedResult1.maxWidth or 1e999) * PlatformScale, 1e999))
 		end
 	end)
 end
 
 return function(Parent, p1)
 	-- upvalues: applyRules (copy), setupReactiveAttributes (copy)
-	local T = {}
-	applyRules(Parent, T)
+	local t = {}
+	applyRules(Parent, t)
 	local SetupReactiveAttributesResult = setupReactiveAttributes(Parent, p1)
 	
 	return function()
-		-- upvalues: SetupReactiveAttributesResult (copy), T (copy)
+		-- upvalues: SetupReactiveAttributesResult (copy), t (copy)
 		SetupReactiveAttributesResult()
 		
-		for _, Value in T do
-			Value:Destroy()
+		for _, value in t do
+			value:Destroy()
 		end
 	end
 end

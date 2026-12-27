@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local HttpClientModule = require(Parent.HttpClient)
@@ -36,9 +33,9 @@ return function(Input, Input1, p1, UserId)
 		end
 	}))):andThen(function(Result)
 		local Ids = {}
-		
-		for _, Value in Result and Result.PageItems or {} do
-			local Number = if Value.id == nil then nil else tonumber(Value.id)
+		local PageItems = Result and Result.PageItems or {}
+		for _, pageItem in PageItems do
+			local Number = if pageItem.id == nil then nil else tonumber(pageItem.id)
 			
 			if Number ~= nil then
 				table.insert(Ids, Number)

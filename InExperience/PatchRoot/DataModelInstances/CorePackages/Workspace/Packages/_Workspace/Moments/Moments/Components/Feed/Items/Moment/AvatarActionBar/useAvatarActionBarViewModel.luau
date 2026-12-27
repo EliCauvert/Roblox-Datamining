@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local LocalizationModule = require(Parent.Localization)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -22,16 +19,16 @@ local FFlagMomentsRenderAvatarPostsInFeed = SharedFlagsModule.FFlagMomentsRender
 local FFlagMomentsHideUnavailableAvatarActionBarModule = require(Moments.Flags.FFlagMomentsHideUnavailableAvatarActionBar)
 local FFlagMomentsAvatarActionBarOutfitThumbnailModule = require(Moments.Flags.FFlagMomentsAvatarActionBarOutfitThumbnail)
 
-local function getLookThumbnail(LookId): string --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
-	return `rbxthumb://type=Look&id={LookId}&w={150}&h={150}`
+local function _(p1): string
+	return `rbxthumb://type=Look&id={p1}&w={150}&h={150}`
 end
 
-local function getOutfitThumbnail(OutfitId): string --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
-	return `rbxthumb://type=Outfit&id={OutfitId}&w={150}&h={150}&includeBackground=true`
+local _ = function(p1): string
+	return `rbxthumb://type=Outfit&id={p1}&w={150}&h={150}&includeBackground=true`
 end
 
 return function(Frame)
-	-- upvalues: MomentContextModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), UseMomentsHostFunction (copy), FFlagMomentsAvatarRecommendationActions (copy), FeedContextModule (copy), UseAvatarLookModule (copy), UseSignalStateFunction (copy), UseLocalizationFunction (copy), FFlagMomentsHideUnavailableAvatarActionBarModule (copy), FFlagMomentsAvatarActionBarOutfitThumbnailModule (copy), LocalizationModule (copy), LocalizationService (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), CreateAppActiveDurationTimerModule (copy), SignalActionTypeModule (copy), getOutfitThumbnail (copy), getLookThumbnail (copy)
+	-- upvalues: MomentContextModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), UseMomentsHostFunction (copy), FFlagMomentsAvatarRecommendationActions (copy), FeedContextModule (copy), UseAvatarLookModule (copy), UseSignalStateFunction (copy), UseLocalizationFunction (copy), FFlagMomentsHideUnavailableAvatarActionBarModule (copy), FFlagMomentsAvatarActionBarOutfitThumbnailModule (copy), LocalizationModule (copy), LocalizationService (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), CreateAppActiveDurationTimerModule (copy), SignalActionTypeModule (copy)
 	local Store = MomentContextModule.useMoment().store
 	local Data = Store.getData(false)
 	local Outfit = if FFlagMomentsRenderAvatarPostsInFeed and Data.kind == "avatar" then Data.outfit else nil
@@ -40,27 +37,27 @@ return function(Frame)
 	local UseFeedOptionalResult = if FFlagMomentsAvatarRecommendationActions then FeedContextModule.useFeedOptional() else nil
 	local UseAvatarLookModuleResult = UseAvatarLookModule(OutfitId)
 	local UseSignalStateResult = UseSignalStateFunction(Store.getIsModerated)
-	local Data1 = if Outfit == nil or Outfit.source.type ~= "look" then nil else {
+	local Config = if Outfit == nil or Outfit.source.type ~= "look" then nil else {
 		lookId = Outfit.source.id,
 		totalPrice = Outfit.price,
 		itemCount = Outfit.itemCount
 	}
-	local Data1_1 = Data1 or UseAvatarLookModuleResult.look
+	local Config1 = Config or UseAvatarLookModuleResult.look
 	local UseLocalizationResult = UseLocalizationFunction({
 		shop = "Feature.Avatar.Action.Shop",
 		itemCount = {
 			"Feature.Catalog.Label.TotalItemsParenthesis",
-			itemCount = if Data1_1 == nil then 0 else Data1_1.itemCount
+			itemCount = if Config1 == nil then 0 else Config1.itemCount
 		}
 	})
-	local LookId = if Data1_1 == nil then nil else Data1_1.lookId
+	local LookId = if Config1 == nil then nil else Config1.lookId
 	
 	return {
 		LayoutOrder = Frame.LayoutOrder,
-		hasLookError = FFlagMomentsHideUnavailableAvatarActionBarModule and (Data.kind == "avatar" and Data1 == nil and UseAvatarLookModuleResult.status == "Unavailable"),
-		isLoading = Data1 == nil and UseAvatarLookModuleResult.status ~= "Ready",
-		thumbnailImage = if FFlagMomentsAvatarActionBarOutfitThumbnailModule and OutfitId ~= nil then getOutfitThumbnail(OutfitId) elseif LookId == nil then nil else getLookThumbnail(LookId),
-		priceText = if Data1_1 == nil or Data1_1.totalPrice == nil then nil else LocalizationModule.NumberLocalization.localize(Data1_1.totalPrice, LocalizationService.RobloxLocaleId),
+		hasLookError = FFlagMomentsHideUnavailableAvatarActionBarModule and (Data.kind == "avatar" and Config == nil and UseAvatarLookModuleResult.status == "Unavailable"),
+		isLoading = Config == nil and UseAvatarLookModuleResult.status ~= "Ready",
+		thumbnailImage = if FFlagMomentsAvatarActionBarOutfitThumbnailModule and OutfitId ~= nil then `rbxthumb://type=Outfit&id={OutfitId}&w={150}&h={150}&includeBackground=true` elseif LookId == nil then nil else `rbxthumb://type=Look&id={LookId}&w={150}&h={150}`,
+		priceText = if Config1 == nil or Config1.totalPrice == nil then nil else LocalizationModule.NumberLocalization.localize(Config1.totalPrice, LocalizationService.RobloxLocaleId),
 		itemCountText = UseLocalizationResult.itemCount,
 		shopText = UseLocalizationResult.shop,
 		showShopButton = OpenAvatarLookTryOnFunction ~= nil,

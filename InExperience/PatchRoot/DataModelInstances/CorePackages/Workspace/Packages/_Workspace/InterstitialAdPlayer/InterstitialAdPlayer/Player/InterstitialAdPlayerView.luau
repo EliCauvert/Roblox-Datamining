@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.8ms ]]
-
-local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local VideoPlayerModule = require(Parent.VideoPlayer)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -46,24 +43,24 @@ local FFlagLuaAppInterstitialAdPlayerR5Module = require(InterstitialAdPlayer.Fla
 local FFlagLuaAppInterstitialAdVideoUsage = VideoPlayerModule.FFlagLuaAppInterstitialAdVideoUsage
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 local _Vector2 = Vector2.new(320, 320)
-local Properties = { Transparency = 0, Color3 = Color3.new(0, 0, 0) }
+local BackgroundStyle = { Transparency = 0, Color3 = Color3.new(0, 0, 0) }
 local InterstitialAd = if FFlagLuaAppInterstitialAdVideoUsage then Enum.InternalVideoUsage:FromName("InterstitialAd") else nil
 local Ease = { duration = 0.4, easingStyle = Enum.EasingStyle.Sine }
 local Ease1 = { duration = 0.18, easingStyle = Enum.EasingStyle.Sine }
-local SelectionBehaviorInfo = {
+local SelectionGroup = {
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop
 }
 
-local function usePlusUpsellReachable(): boolean --[[ Line: 82 | Recovered 2 calls inlined by the compiler ]]
+local function _(): boolean
 	-- upvalues: ResponsiveModule (copy)
 	return ResponsiveModule.usePreferredInput() ~= ResponsiveModule.Input.Directional
 end
 
 local function InfoPanel(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ResponsiveModule (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), IconButton (copy), InputSize (copy), AdMenuModule (copy), PopoverSide (copy), PopoverAlign (copy), Menu (copy), SelectionBehaviorInfo (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), OverMediaControlsModule (copy), usePlusUpsellReachable (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ResponsiveModule (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), IconButton (copy), InputSize (copy), AdMenuModule (copy), PopoverSide (copy), PopoverAlign (copy), Menu (copy), SelectionGroup (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), OverMediaControlsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local View1 = p1.view
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -98,16 +95,16 @@ local function InfoPanel(p1)
 			text = UseLocalizationResult.ReportAd
 		}
 	}
-	local UsePlusUpsellReachableResult = if FFlagLuaAppInterstitialAdPlusUpsellModule then usePlusUpsellReachable() else nil
+	local IsNotUsePreferredInputResultMatch = if FFlagLuaAppInterstitialAdPlusUpsellModule then ResponsiveModule.usePreferredInput() ~= ResponsiveModule.Input.Directional else nil
 	local v1 = nil
 	
 	if FFlagLuaAppInterstitialAdPlayerR1Module then
-		v1 = if FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and UsePlusUpsellReachableResult then {
+		v1 = if FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and IsNotUsePreferredInputResultMatch then {
 			id = "GoAdFree",
 			icon = "roblox-plus",
 			text = UseLocalizationResult.GoAdFree
 		} else nil
-	elseif List and FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and UsePlusUpsellReachableResult then
+	elseif List and FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and IsNotUsePreferredInputResultMatch then
 		table.insert(List, 1, {
 			id = "GoAdFree",
 			icon = "roblox-plus",
@@ -180,7 +177,7 @@ local function InfoPanel(p1)
 				}) else ReactModule.createElement(Menu, {
 					LayoutOrder = 2,
 					ref = UseFocusRootResult,
-					selectionGroup = SelectionBehaviorInfo,
+					selectionGroup = SelectionGroup,
 					isOpen = View1.overlay == "Menu",
 					items = List,
 					size = InputSize.Large,
@@ -216,8 +213,8 @@ local function InfoPanel(p1)
 				shape = ProgressShape.Bar,
 				size = ProgressSize.Small,
 				width = UDim.new(1, 0),
-				value = p1.progress:map(function(Scale: number): number
-					return Scale * 100
+				value = p1.progress:map(function(p2: number): number
+					return p2 * 100
 				end)
 			})
 		}),
@@ -260,7 +257,7 @@ local function ReportAdFocusRoot(p1)
 end
 
 return function(p1)
-	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), ResponsiveModule (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), SelectionBehaviorInfo (copy), StateLayerAffordance (copy), PlaybackToggleIndicatorModule (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), OverMediaControlsModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Ease (copy), Ease1 (copy), InfoPanel (copy), AdMenuModule (copy), _Vector2 (copy), Properties (copy), InterstitialAd (copy), EndCardModule (copy), WhyThisAdDialogModule (copy), ReportAdErrorBoundaryModule (copy), ReportAdFocusRoot (copy), ReportAdDialogModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), usePlusUpsellReachable (copy)
+	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), ResponsiveModule (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), SelectionGroup (copy), StateLayerAffordance (copy), PlaybackToggleIndicatorModule (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), OverMediaControlsModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Ease (copy), Ease1 (copy), InfoPanel (copy), AdMenuModule (copy), _Vector2 (copy), BackgroundStyle (copy), InterstitialAd (copy), EndCardModule (copy), WhyThisAdDialogModule (copy), ReportAdErrorBoundaryModule (copy), ReportAdFocusRoot (copy), ReportAdDialogModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy)
 	local View1 = p1.view
 	local Video = p1.video
 	local UseMostRecentOrDefaultFocusBehaviorResult, UseMostRecentOrDefaultFocusBehaviorResult2 = UseMostRecentOrDefaultFocusBehaviorFunction((UseFocusRootFunction({
@@ -269,24 +266,27 @@ return function(p1)
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
 		isFocusable = if FFlagLuaAppInterstitialAdEndCardModule then if View1.overlay == nil then not View1.showsEndCard else View1.overlay == "Browser" and not View1.showsEndCard else View1.overlay == nil or View1.overlay == "Browser"
 	})))
-	local UsePlusUpsellReachableResult = if FFlagLuaAppInterstitialAdPlusUpsellModule then usePlusUpsellReachable() else nil
+	local IsNotUsePreferredInputResultMatch = if FFlagLuaAppInterstitialAdPlusUpsellModule then ResponsiveModule.usePreferredInput() ~= ResponsiveModule.Input.Directional else nil
 	local GoAdFree = if FFlagLuaAppInterstitialAdPlusUpsellModule then UseLocalizationFunction({ GoAdFree = "CoreScripts.Ads.Action.GoAdFree" }).GoAdFree else nil
-	local IsUsePlusUpsellReachableResult = if FFlagLuaAppInterstitialAdPlusUpsellModule then View1.showsPlusUpsellChip == true and UsePlusUpsellReachableResult == true else nil
+	local IsIsNotUsePreferredInputResultMatch = if FFlagLuaAppInterstitialAdPlusUpsellModule then View1.showsPlusUpsellChip == true and IsNotUsePreferredInputResultMatch == true else nil
 	
 	if FFlagLuaAppInterstitialAdPlusUpsellModule then
 		ReactModule.useEffect(function()
-			-- upvalues: IsUsePlusUpsellReachableResult (copy), p1 (copy)
-			if IsUsePlusUpsellReachableResult and p1.onPlusUpsellChipShown then
+			-- upvalues: IsIsNotUsePreferredInputResultMatch (copy), p1 (copy)
+			if IsIsNotUsePreferredInputResultMatch and p1.onPlusUpsellChipShown then
 				p1.onPlusUpsellChipShown()
 			end
-		end, { IsUsePlusUpsellReachableResult, p1.onPlusUpsellChipShown })
+		end, {
+			IsIsNotUsePreferredInputResultMatch,
+			p1.onPlusUpsellChipShown
+		})
 	end
 	local Element = ReactModule.createElement(View, {
 		tag = "size-full",
 		ZIndex = 2,
 		Visible = p1.controlsVisible,
 		ref = UseMostRecentOrDefaultFocusBehaviorResult2,
-		selectionGroup = SelectionBehaviorInfo
+		selectionGroup = SelectionGroup
 	}, {
 		TapToPause = ReactModule.createElement(View, {
 			testId = "interstitial-ad-player--tap",
@@ -330,7 +330,7 @@ return function(p1)
 		}),
 		TopRight = if FFlagLuaAppInterstitialAdPlusUpsellModule and p1.onOpenPlusUpsell then ReactModule.createElement(OverMediaControlsModule.Fade, {
 			tag = "position-top-right anchor-top-right auto-xy padding-xlarge",
-			visible = IsUsePlusUpsellReachableResult == true,
+			visible = IsIsNotUsePreferredInputResultMatch == true,
 			ease = Ease
 		}, {
 			Chip = ReactModule.createElement(OverMediaControlsModule.PlusUpsellChip, {
@@ -361,7 +361,7 @@ return function(p1)
 		tag = "size-full",
 		onAbsoluteSizeChanged = p1.onScreenSize
 	}, {
-		Screen = ReactModule.createElement(View, { tag = "size-full", backgroundStyle = Properties }, {
+		Screen = ReactModule.createElement(View, { tag = "size-full", backgroundStyle = BackgroundStyle }, {
 			VideoBounds = ReactModule.createElement(View, {
 				tag = "position-center-center anchor-center-center size-full",
 				aspectRatio = {
@@ -419,7 +419,7 @@ return function(p1)
 				onToggleMenu = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onToggleMenu else nil,
 				onOpenOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onOpenOverlay else nil,
 				onCloseOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onCloseOverlay else nil,
-				onGoAdFree = if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and UsePlusUpsellReachableResult and p1.onOpenPlusUpsell then function()
+				onGoAdFree = if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and IsNotUsePreferredInputResultMatch and p1.onOpenPlusUpsell then function()
 					-- upvalues: p1 (copy)
 					p1.onOpenPlusUpsell("end_card")
 				end else nil
@@ -446,9 +446,9 @@ return function(p1)
 		EnterFade = ReactModule.createElement(View, {
 			tag = "size-full",
 			ZIndex = 10,
-			backgroundStyle = p1.enterFade:map(function(A: number)
-				-- upvalues: Properties (upval)
-				return { Color3 = Properties.Color3, Transparency = 1 - A }
+			backgroundStyle = p1.enterFade:map(function(p2: number)
+				-- upvalues: BackgroundStyle (upval)
+				return { Color3 = BackgroundStyle.Color3, Transparency = 1 - p2 }
 			end)
 		})
 	})

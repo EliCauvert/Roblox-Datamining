@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local AppSplitViewModule = require(Parent.AppSplitView)
 local Constants = require(Parent.NavigationRodux).Constants
@@ -17,15 +14,15 @@ local FFlagSplitPaneKeepRootStackMounted = SharedFlagsModule.FFlagSplitPaneKeepR
 local SplitPaneStoreModule = require(script.Parent.Parent.Stores.SplitPaneStore)
 local SplitPaneEducationalTourModule = if FFlagSplitPaneEducationalTour then require(script.Parent.SplitPaneEducationalTour) else nil
 local SupportPaneTopRoutePublisherModule = if FFlagNavigationCommandHandle then require(script.Parent.SupportPaneTopRoutePublisher) else nil
-local Map = { [Constants.TempRnSwitchNavigatorName] = true }
+local config = { [Constants.TempRnSwitchNavigatorName] = true }
 
 if Constants.HomeContainerName ~= nil then
-	Map[Constants.HomeContainerName] = true
+	config[Constants.HomeContainerName] = true
 end
 local function getActiveRouteName(State)
-	-- upvalues: Map (copy)
+	-- upvalues: config (copy)
 	local Route = State
-	while Route ~= nil and (Map[Route.routeName] and Route.routes ~= nil and Route.index ~= nil) do
+	while Route ~= nil and (config[Route.routeName] and Route.routes ~= nil and Route.index ~= nil) do
 		Route = Route.routes[Route.index]
 	end
 	return if Route == nil then nil else Route.routeName
@@ -165,8 +162,8 @@ return function(p1)
 	else
 		local Copy = table.clone(UseSplitPaneRenderModuleResult.primarySlotChildren)
 		
-		for i, Value in UseSplitPaneRenderModuleResult.overlaySlotChildren do
-			Copy[i] = Value
+		for i, value in UseSplitPaneRenderModuleResult.overlaySlotChildren do
+			Copy[i] = value
 		end
 		return ReactModule.createElement(ReactModule.Fragment, nil, Copy)
 	end

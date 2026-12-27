@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
+﻿local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
 local Parent = ChatLineReporting.Parent
 local ReactModule = require(Parent.React)
 local ExpChatSharedModule = require(Parent.ExpChatShared)
@@ -42,7 +39,7 @@ return function(p1)
 			name = v1 and v1.displayName or ""
 		}
 	})
-	local Data = {
+	local config = {
 		buttonType = ButtonType.PrimarySystem,
 		props = {
 			onActivated = function()
@@ -72,8 +69,8 @@ return function(p1)
 						text = UseLocalizationResult1.completeMute
 					}
 				},
-				Data
-			} else { Data }
+				config
+			} else { config }
 		},
 		localizationKeys = p1.localizationKeys,
 		onDismiss = function()

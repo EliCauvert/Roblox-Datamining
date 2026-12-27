@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 47.8ms ]]
-
-local function unimplemented(Text) --[[ Line: 12 | Recovered 1 call inlined by the compiler ]]
+﻿local function _(Text)
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("UNIMPLEMENTED ERROR: " .. Text)
@@ -14,7 +11,7 @@ local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Error1 = LuauPolyfillModule.Error
 local Object = LuauPolyfillModule.Object
-local Dev = ReactGlobalsModule.__DEV__
+local DEV = ReactGlobalsModule.__DEV__
 local CreateRefFunction = require(Parent.React).createRef
 local CreateBindingFunction = require(Parent.React).createBinding
 local Console = require(Parent.Shared).console
@@ -61,8 +58,8 @@ local WarnIfNotCurrentlyActingEffectsInDEVFunction = ReactFiberWorkLoopNewModule
 local InvariantFunction = require(Parent.Shared).invariant
 local GetComponentNameFunction = require(Parent.Shared).getComponentName
 
-local function is(EagerState: number, LastRenderedState: number): boolean --[[ Line: 120 | Recovered 2 calls inlined by the compiler ]]
-	return EagerState == LastRenderedState and (EagerState ~= 0 or 1 / EagerState == 1 / LastRenderedState) or EagerState ~= EagerState and LastRenderedState ~= LastRenderedState
+local _ = function(p1: number, p2: number): boolean
+	return p1 == p2 and (p1 ~= 0 or 1 / p1 == 1 / p2) or p1 ~= p1 and p2 ~= p2
 end
 
 local MarkWorkInProgressReceivedUpdateFunction = require(script.Parent["ReactFiberBeginWork.new"]).markWorkInProgressReceivedUpdate
@@ -76,7 +73,7 @@ local MarkSourceAsDirtyFunction = ReactMutableSourceNewModule.markSourceAsDirty
 local LogStateUpdateScheduledFunction = require(script.Parent.DebugTracing).logStateUpdateScheduled
 local MarkStateUpdateScheduledFunction = require(script.Parent.SchedulingProfiler).markStateUpdateScheduled
 local ReactCurrentDispatcher = ReactSharedInternals.ReactCurrentDispatcher
-local T = if Dev then {} else nil
+local T = if DEV then {} else nil
 local Value = NoLanes
 local Alternate = nil
 local Alternate1 = nil
@@ -87,7 +84,7 @@ local Flag = false
 local Flag1 = false
 local v2 = nil
 local List = nil
-local Index = 0
+local Count = 0
 local Current = nil
 local Current1 = nil
 local Current2 = nil
@@ -96,18 +93,18 @@ local Current3 = nil
 local Current4 = nil
 local Current5 = nil
 
-local function getHighestIndex(List): number
-	local A = 0
+local _ = function(List): number
+	local v4 = 0
 	
 	for i, _ in List do
-		if A < i then
-			A = i
+		if v4 < i then
+			v4 = i
 		end
 	end
-	return A
+	return v4
 end
 
-local function isArrayOrSparseArray(List): boolean
+local _ = function(List): boolean
 	if type(List) ~= "table" then
 		return false
 	end
@@ -119,38 +116,38 @@ local function isArrayOrSparseArray(List): boolean
 	return true
 end
 
-local function mountHookTypesDev() --[[ Line: 300 | Recovered 26 calls inlined by the compiler ]]
-	-- upvalues: Dev (copy), v2 (ref), List (ref)
-	if Dev then
-		local v4 = v2
+local _ = function()
+	-- upvalues: DEV (copy), v2 (ref), List (ref)
+	if DEV then
+		local v5 = v2
 		
 		if List == nil then
-			List = { v4 }
+			List = { v5 }
 			
 			return
 		end
-		table.insert(List, v4)
+		table.insert(List, v5)
 	end
 end
 
 function updateHookTypesDev()
-	-- upvalues: Dev (copy), v2 (ref), List (ref), Index (ref)
-	if Dev then
-		local v4 = v2
+	-- upvalues: DEV (copy), v2 (ref), List (ref), Count (ref)
+	if DEV then
+		local v5 = v2
 		
 		if List ~= nil then
-			Index += 1
+			Count += 1
 			
-			if List[Index] ~= v4 then
-				warnOnHookMismatchInDev(v4)
+			if List[Count] ~= v5 then
+				warnOnHookMismatchInDev(v5)
 			end
 		end
 	end
 end
 
-local function checkDepsAreArrayDev(List) --[[ Line: 327 | Recovered 6 calls inlined by the compiler ]]
-	-- upvalues: Dev (copy), Console (copy), v2 (ref)
-	if Dev and List ~= nil then
+local _ = function(List)
+	-- upvalues: DEV (copy), Console (copy), v2 (ref)
+	if DEV and List ~= nil then
 		local Flag = nil
 		if type(List) == "table" then
 			Flag = true
@@ -171,8 +168,8 @@ local function checkDepsAreArrayDev(List) --[[ Line: 327 | Recovered 6 calls inl
 end
 
 function warnOnHookMismatchInDev(p1)
-	-- upvalues: Dev (copy), GetComponentNameFunction (copy), Alternate (ref), T (ref), List (ref), Index (ref), Console (copy)
-	if Dev then
+	-- upvalues: DEV (copy), GetComponentNameFunction (copy), Alternate (ref), T (ref), List (ref), Count (ref), Console (copy)
+	if DEV then
 		local ComponentName = GetComponentNameFunction(Alternate.type) or "Component"
 		
 		if not T[ComponentName] then
@@ -181,14 +178,14 @@ function warnOnHookMismatchInDev(p1)
 			if List ~= nil then
 				local Text = ""
 				
-				for i = 1, Index do
-					local Item = List[i]
-					local Item1 = if i == Index then p1 else Item
-					local Text1 = tostring(i) .. ". " .. (Item or "undefined")
+				for i = 1, Count do
+					local Entry = List[i]
+					local Entry1 = if i == Count then p1 else Entry
+					local Text1 = tostring(i) .. ". " .. (Entry or "undefined")
 					while string.len(Text1) < 30 do
 						Text1 ..= " "
 					end
-					Text ..= Text1 .. Item1 .. "\n"
+					Text ..= Text1 .. Entry1 .. "\n"
 				end
 				Console.error("React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://reactjs.org/link/rules-of-hooks\n\n   Previous render            Next render\n   ------------------------------------------------------\n%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n", ComponentName, Text)
 			end
@@ -202,33 +199,33 @@ local function throwInvalidHookError()
 end
 
 local function areHookInputsEqual(BaseState, BaseState1): boolean
-	-- upvalues: Dev (copy), Console (copy), v2 (ref)
+	-- upvalues: DEV (copy), Console (copy), v2 (ref)
 	if BaseState1 == nil then
-		if Dev then
+		if DEV then
 			Console.error("%s received a final argument during this render, but not during the previous render. Even though the final argument is optional, its type cannot change between renders.", v2)
 		end
 		return false
 	else
-		local A = 0
+		local v5 = 0
 		
 		for i, _ in BaseState do
-			if A < i then
-				A = i
+			if v5 < i then
+				v5 = i
 			end
 		end
-		local B = 0
+		local v6 = 0
 		
-		for i, _ in BaseState1 do
-			if B < i then
-				B = i
+		for i1, _ in BaseState1 do
+			if v6 < i1 then
+				v6 = i1
 			end
 		end
-		if A ~= B then
+		if v5 ~= v6 then
 			return false
 		end
-		for i = 1, math.min(B, A) do
-			local BaseStateEntry: number = BaseState[i]
-			local BaseStateEntry1: number = BaseState1[i]
+		for i2 = 1, math.min(v6, v5) do
+			local BaseStateEntry: number = BaseState[i2]
+			local BaseStateEntry1: number = BaseState1[i2]
 			
 			if (BaseStateEntry ~= BaseStateEntry1 or BaseStateEntry == 0 and 1 / BaseStateEntry ~= 1 / BaseStateEntry1) and (BaseStateEntry == BaseStateEntry or BaseStateEntry1 == BaseStateEntry1) then
 				return false
@@ -238,15 +235,15 @@ local function areHookInputsEqual(BaseState, BaseState1): boolean
 	end
 end
 
-local Module = {
+local ReactFiberHooksModule = {
 	bailoutHooks = function(p2, p3, p4)
-		-- upvalues: EnableHookDoubleBuffering (copy), Dev (copy), EnableDoubleInvokingEffects (copy), MountPassiveDev (copy), Passive (copy), MountLayoutDev (copy), Update (copy), RemoveLanesFunction (copy)
+		-- upvalues: EnableHookDoubleBuffering (copy), DEV (copy), EnableDoubleInvokingEffects (copy), MountPassiveDev (copy), Passive (copy), MountLayoutDev (copy), Update (copy), RemoveLanesFunction (copy)
 		if EnableHookDoubleBuffering and p2.updateQueue ~= nil then
 			p2.updateQueue.alternate = nil
 		end
 		p3.updateQueue = p2.updateQueue
 		
-		if Dev and EnableDoubleInvokingEffects then
+		if DEV and EnableDoubleInvokingEffects then
 			p3.flags = bit32.band(p3.flags, (bit32.bnot((bit32.bor(MountPassiveDev, Passive, MountLayoutDev, Update)))))
 		else
 			p3.flags = bit32.band(p3.flags, (bit32.bnot((bit32.bor(Passive, Update)))))
@@ -256,9 +253,9 @@ local Module = {
 }
 local Flag2 = false
 
-function Module.resetHooksAfterThrow()
-	-- upvalues: ReactCurrentDispatcher (copy), Module (copy), Flag (ref), Alternate (ref), Value (ref), NoLanes (copy), Alternate1 (ref), v1 (ref), EnableHookDoubleBuffering (copy), Next (ref), LastEffect (ref), Dev (copy), List (ref), Index (ref), v2 (ref), Flag2 (ref), Flag1 (ref)
-	ReactCurrentDispatcher.current = Module.ContextOnlyDispatcher
+function ReactFiberHooksModule.resetHooksAfterThrow()
+	-- upvalues: ReactCurrentDispatcher (copy), ReactFiberHooksModule (copy), Flag (ref), Alternate (ref), Value (ref), NoLanes (copy), Alternate1 (ref), v1 (ref), EnableHookDoubleBuffering (copy), Next (ref), LastEffect (ref), DEV (copy), List (ref), Count (ref), v2 (ref), Flag2 (ref), Flag1 (ref)
+	ReactCurrentDispatcher.current = ReactFiberHooksModule.ContextOnlyDispatcher
 	
 	if Flag then
 		local MemoizedState = Alternate.memoizedState
@@ -281,9 +278,9 @@ function Module.resetHooksAfterThrow()
 		Next = nil
 		LastEffect = nil
 	end
-	if Dev then
+	if DEV then
 		List = nil
-		Index = 0
+		Count = 0
 		v2 = nil
 		Flag2 = false
 	end
@@ -410,11 +407,7 @@ local function updateWorkInProgressHook()
 end
 
 function basicStateReducer(p2, Callback)
-	if type(Callback) == "function" then
-		return Callback(p2)
-	else
-		return Callback
-	end
+	return if type(Callback) == "function" then Callback(p2) else Callback
 end
 
 function mountReducer(LastRenderedReducer, p2, Callback)
@@ -466,7 +459,7 @@ function updateReducer(Callback, _, _)
 		local Next = BaseQueue.next
 		local BaseState = Alternate2.baseState
 		local BaseState1: number? = nil
-		local v4 = nil
+		local v7 = nil
 		local Next1 = nil
 		local Next2 = Next
 		repeat
@@ -488,7 +481,7 @@ function updateReducer(Callback, _, _)
 					BaseState = Callback(BaseState, Next2.action)
 				end
 			else
-				local Data = {
+				local config = {
 					next = nil,
 					lane = Lane,
 					action = Next2.action,
@@ -497,11 +490,11 @@ function updateReducer(Callback, _, _)
 				}
 				
 				if Next1 == nil then
-					Next1 = Data
-					v4 = Next1
+					Next1 = config
+					v7 = Next1
 					BaseState1 = BaseState
 				else
-					Next1.next = Data
+					Next1.next = config
 					Next1 = Next1.next
 				end
 				Alternate.lanes = MergeLanesFunction(Alternate.lanes, Lane)
@@ -512,7 +505,7 @@ function updateReducer(Callback, _, _)
 		if Next1 == nil then
 			BaseState1 = BaseState
 		else
-			Next1.next = v4
+			Next1.next = v7
 		end
 		local MemoizedState: number = UpdateWorkInProgressHookResult.memoizedState
 		
@@ -561,8 +554,8 @@ function rerenderReducer(Callback, _, _)
 end
 
 function readFromUnsubcribedMutableSource(p2, p3, Callback)
-	-- upvalues: Dev (copy), WarnAboutMultipleRenderersDEVFunction (copy), GetWorkInProgressVersionFunction (copy), IsSubsetOfLanesFunction (copy), Value (ref), SetWorkInProgressVersionFunction (copy), Console (copy), MarkSourceAsDirtyFunction (copy), Error1 (copy)
-	if Dev then
+	-- upvalues: DEV (copy), WarnAboutMultipleRenderersDEVFunction (copy), GetWorkInProgressVersionFunction (copy), IsSubsetOfLanesFunction (copy), Value (ref), SetWorkInProgressVersionFunction (copy), Console (copy), MarkSourceAsDirtyFunction (copy), Error1 (copy)
+	if DEV then
 		WarnAboutMultipleRenderersDEVFunction(p3)
 	end
 	local Version = p3._getVersion(p3._source)
@@ -586,14 +579,14 @@ function readFromUnsubcribedMutableSource(p2, p3, Callback)
 	end
 	local CallbackResult = Callback(p3._source)
 	
-	if Dev and type(CallbackResult) == "function" then
+	if DEV and type(CallbackResult) == "function" then
 		Console.error("Mutable source should not return a function as the snapshot value. Functions may close over mutable values and cause tearing.")
 	end
 	return CallbackResult
 end
 
 function useMutableSource(p2, Source: number, Callback1: number, Callback: number)
-	-- upvalues: GetWorkInProgressRootFunction (copy), InvariantFunction (copy), ReactCurrentDispatcher (copy), v1 (ref), Alternate (ref), Dev (copy), Console (copy), RequestUpdateLaneFunction (copy), MarkRootMutableReadFunction (copy), MarkRootEntangledFunction (copy)
+	-- upvalues: GetWorkInProgressRootFunction (copy), InvariantFunction (copy), ReactCurrentDispatcher (copy), v1 (ref), Alternate (ref), DEV (copy), Console (copy), RequestUpdateLaneFunction (copy), MarkRootMutableReadFunction (copy), MarkRootEntangledFunction (copy)
 	local WorkInProgressRoot = GetWorkInProgressRootFunction()
 	InvariantFunction(WorkInProgressRoot ~= nil, "Expected a work-in-progress root. This is a bug in React. Please file an issue.")
 	local GetVersionFunction = Source._getVersion
@@ -604,7 +597,7 @@ function useMutableSource(p2, Source: number, Callback1: number, Callback: numbe
 		-- upvalues: WorkInProgressRoot (copy), Source (copy), Callback1 (copy)
 		return readFromUnsubcribedMutableSource(WorkInProgressRoot, Source, Callback1)
 	end)
-	local v4 = v1
+	local v7 = v1
 	local MemoizedState = p2.memoizedState
 	
 	if MemoizedState.refs == nil then
@@ -617,7 +610,7 @@ function useMutableSource(p2, Source: number, Callback1: number, Callback: numbe
 	local Alternate1 = Alternate
 	p2.memoizedState = { refs = Refs, source = Source, subscribe = Callback }
 	Current.useEffect(function()
-		-- upvalues: Refs (copy), Callback1 (copy), UseStateResult2 (ref), GetVersionFunction (copy), Source (copy), Version (copy), Dev (upval), Console (upval), UseStateResult (ref), RequestUpdateLaneFunction (upval), Alternate1 (copy), MarkRootMutableReadFunction (upval), WorkInProgressRoot (copy), MarkRootEntangledFunction (upval)
+		-- upvalues: Refs (copy), Callback1 (copy), UseStateResult2 (ref), GetVersionFunction (copy), Source (copy), Version (copy), DEV (upval), Console (upval), UseStateResult (ref), RequestUpdateLaneFunction (upval), Alternate1 (copy), MarkRootMutableReadFunction (upval), WorkInProgressRoot (copy), MarkRootEntangledFunction (upval)
 		Refs.getSnapshot = Callback1
 		Refs.setSnapshot = UseStateResult2
 		local Version1: number = GetVersionFunction(Source._source)
@@ -625,7 +618,7 @@ function useMutableSource(p2, Source: number, Callback1: number, Callback: numbe
 		if (Version ~= Version1 or Version == 0 and 1 / Version ~= 1 / Version1) and (Version == Version or Version1 == Version1) then
 			local CallbackResult: number = Callback1(Source._source)
 			
-			if Dev and type(CallbackResult) == "function" then
+			if DEV and type(CallbackResult) == "function" then
 				Console.error("Mutable source should not return a function as the snapshot value. Functions may close over mutable values and cause tearing.")
 			end
 			local FromUnsubcribedMutableSource: number = UseStateResult
@@ -638,7 +631,7 @@ function useMutableSource(p2, Source: number, Callback1: number, Callback: numbe
 		end
 	end, { Callback1, Source, Callback })
 	Current.useEffect(function()
-		-- upvalues: Refs (copy), Source (copy), RequestUpdateLaneFunction (upval), Alternate1 (copy), MarkRootMutableReadFunction (upval), WorkInProgressRoot (copy), Callback (copy), Dev (upval), Console (upval)
+		-- upvalues: Refs (copy), Source (copy), RequestUpdateLaneFunction (upval), Alternate1 (copy), MarkRootMutableReadFunction (upval), WorkInProgressRoot (copy), Callback (copy), DEV (upval), Console (upval)
 		local CallbackResult = Callback(Source._source, function()
 			-- upvalues: Refs (upval), Source (upval), RequestUpdateLaneFunction (upval), Alternate1 (upval), MarkRootMutableReadFunction (upval), WorkInProgressRoot (upval)
 			local GetSnapshotFunction = Refs.getSnapshot
@@ -657,7 +650,7 @@ function useMutableSource(p2, Source: number, Callback1: number, Callback: numbe
 			end
 		end)
 		
-		if Dev and type(CallbackResult) ~= "function" then
+		if DEV and type(CallbackResult) ~= "function" then
 			Console.error("Mutable source subscribe function must return an unsubscribe function.")
 		end
 		return CallbackResult
@@ -678,11 +671,11 @@ function useMutableSource(p2, Source: number, Callback1: number, Callback: numbe
 		end
 		
 		Queue.dispatch = UseStateResult2
-		v4.queue = Queue
-		v4.baseQueue = nil
+		v7.queue = Queue
+		v7.baseQueue = nil
 		UseStateResult = readFromUnsubcribedMutableSource(WorkInProgressRoot, Source, Callback1)
-		v4.baseState = UseStateResult
-		v4.memoizedState = v4.baseState
+		v7.baseState = UseStateResult
+		v7.memoizedState = v7.baseState
 	end
 	return UseStateResult
 end
@@ -768,7 +761,7 @@ local function reuseFunctionComponentUpdateQueue()
 	end
 end
 
-local function pushEffect(Tag, Create, Destroy, Deps)
+local function pushEffect(Bits, Create, Destroy, Deps)
 	-- upvalues: EnableHookDoubleBuffering (copy), Alternate (ref), reuseFunctionComponentUpdateQueue (copy), Next (ref), LastEffect (ref)
 	if EnableHookDoubleBuffering then
 		local UpdateQueue = Alternate.updateQueue
@@ -782,14 +775,14 @@ local function pushEffect(Tag, Create, Destroy, Deps)
 		if LastEffect2 == nil then
 			LastEffect2 = {
 				next = nil,
-				tag = Tag,
+				tag = Bits,
 				create = Create,
 				destroy = Destroy,
 				deps = Deps
 			}
 		else
 			Next = if LastEffect2 == LastEffect then nil else LastEffect2.next
-			LastEffect2.tag = Tag
+			LastEffect2.tag = Bits
 			LastEffect2.create = Create
 			
 			if Destroy ~= nil or LastEffect2.destroy ~= nil then
@@ -811,7 +804,7 @@ local function pushEffect(Tag, Create, Destroy, Deps)
 	else
 		local LastEffect1 = {
 			next = nil,
-			tag = Tag,
+			tag = Bits,
 			create = Create,
 			destroy = Destroy,
 			deps = Deps
@@ -834,9 +827,8 @@ local function pushEffect(Tag, Create, Destroy, Deps)
 			
 			return LastEffect1
 		else
-			local Next1 = LastEffect4.next
 			LastEffect4.next = LastEffect1
-			LastEffect1.next = Next1
+			LastEffect1.next = LastEffect4.next
 			UpdateQueue1.lastEffect = LastEffect1
 			
 			return LastEffect1
@@ -887,7 +879,7 @@ function updateRef(_)
 	return updateWorkInProgressHook().memoizedState
 end
 
-local function mountEffectImpl(Mask: number, Mask1: number, Create, ConcatResult) --[[ Line: 1466 | Recovered 4 calls inlined by the compiler ]]
+local function mountEffectImpl(Mask: number, Mask1: number, Create, ConcatResult)
 	-- upvalues: mountWorkInProgressHook (copy), Alternate (ref), pushEffect (copy), HasEffect (copy)
 	local MountWorkInProgressHookResult = mountWorkInProgressHook()
 	Alternate.flags = bit32.bor(Alternate.flags, Mask)
@@ -913,35 +905,47 @@ function updateEffectImpl(Mask: number, Mask1: number, Create, Deps)
 	UpdateWorkInProgressHookResult.memoizedState = pushEffect(bit32.bor(HasEffect, Mask1), Create, Destroy, Deps)
 end
 
-local function mountEffect(p2, p3)
-	-- upvalues: Dev (copy), ReactGlobalsModule (copy), WarnIfNotCurrentlyActingEffectsInDEVFunction (copy), Alternate (ref), EnableDoubleInvokingEffects (copy), MountPassiveDev (copy), Passive (copy), PassiveStatic (copy), Passive1 (copy), mountWorkInProgressHook (copy), pushEffect (copy), HasEffect (copy), mountEffectImpl (copy)
-	if Dev and (type(_G.jest) ~= "nil" or ReactGlobalsModule.__TESTEZ_RUNNING_TEST__) then
+local function mountEffect(Create, Deps)
+	-- upvalues: DEV (copy), ReactGlobalsModule (copy), WarnIfNotCurrentlyActingEffectsInDEVFunction (copy), Alternate (ref), EnableDoubleInvokingEffects (copy), MountPassiveDev (copy), Passive (copy), PassiveStatic (copy), Passive1 (copy), mountWorkInProgressHook (copy), pushEffect (copy), HasEffect (copy)
+	if DEV and (type(_G.jest) ~= "nil" or ReactGlobalsModule.__TESTEZ_RUNNING_TEST__) then
 		WarnIfNotCurrentlyActingEffectsInDEVFunction(Alternate)
 	end
-	if Dev and EnableDoubleInvokingEffects then
+	if DEV and EnableDoubleInvokingEffects then
 		local Bits = bit32.bor(MountPassiveDev, Passive, PassiveStatic)
-		mountEffectImpl(Bits, Passive1, p2, p3)
+		local MountWorkInProgressHookResult = mountWorkInProgressHook()
+		Alternate.flags = bit32.bor(Alternate.flags, Bits)
+		MountWorkInProgressHookResult.memoizedState = pushEffect(bit32.bor(HasEffect, Passive1), Create, nil, Deps)
+		
+		return
 	else
 		local Bits = bit32.bor(Passive, PassiveStatic)
-		mountEffectImpl(Bits, Passive1, p2, p3)
+		local MountWorkInProgressHookResult = mountWorkInProgressHook()
+		Alternate.flags = bit32.bor(Alternate.flags, Bits)
+		MountWorkInProgressHookResult.memoizedState = pushEffect(bit32.bor(HasEffect, Passive1), Create, nil, Deps)
 	end
 end
 
 local function updateEffect(p2, p3)
-	-- upvalues: Dev (copy), ReactGlobalsModule (copy), WarnIfNotCurrentlyActingEffectsInDEVFunction (copy), Alternate (ref), Passive (copy), Passive1 (copy)
-	if Dev and (type(_G.jest) ~= "nil" or ReactGlobalsModule.__TESTEZ_RUNNING_TEST__) then
+	-- upvalues: DEV (copy), ReactGlobalsModule (copy), WarnIfNotCurrentlyActingEffectsInDEVFunction (copy), Alternate (ref), Passive (copy), Passive1 (copy)
+	if DEV and (type(_G.jest) ~= "nil" or ReactGlobalsModule.__TESTEZ_RUNNING_TEST__) then
 		WarnIfNotCurrentlyActingEffectsInDEVFunction(Alternate)
 	end
 	updateEffectImpl(Passive, Passive1, p2, p3)
 end
 
-local function mountLayoutEffect(p2, p3)
-	-- upvalues: Dev (copy), EnableDoubleInvokingEffects (copy), MountLayoutDev (copy), Update (copy), Layout (copy), mountWorkInProgressHook (copy), Alternate (ref), pushEffect (copy), HasEffect (copy), mountEffectImpl (copy)
-	if Dev and EnableDoubleInvokingEffects then
+local function mountLayoutEffect(Create, Deps)
+	-- upvalues: DEV (copy), EnableDoubleInvokingEffects (copy), MountLayoutDev (copy), Update (copy), Layout (copy), mountWorkInProgressHook (copy), Alternate (ref), pushEffect (copy), HasEffect (copy)
+	if DEV and EnableDoubleInvokingEffects then
 		local Bits = bit32.bor(MountLayoutDev, Update)
-		mountEffectImpl(Bits, Layout, p2, p3)
+		local MountWorkInProgressHookResult = mountWorkInProgressHook()
+		Alternate.flags = bit32.bor(Alternate.flags, Bits)
+		MountWorkInProgressHookResult.memoizedState = pushEffect(bit32.bor(HasEffect, Layout), Create, nil, Deps)
+		
+		return
 	else
-		mountEffectImpl(Update, Layout, p2, p3)
+		local MountWorkInProgressHookResult = mountWorkInProgressHook()
+		Alternate.flags = bit32.bor(Alternate.flags, Update)
+		MountWorkInProgressHookResult.memoizedState = pushEffect(bit32.bor(HasEffect, Layout), Create, nil, Deps)
 	end
 end
 
@@ -951,7 +955,7 @@ local function updateLayoutEffect(p2, p3)
 end
 
 function imperativeHandleEffect(Callback1, Callback: (any) -> ())
-	-- upvalues: Dev (copy), Object (copy), Console (copy), Array (copy)
+	-- upvalues: DEV (copy), Object (copy), Console (copy), Array (copy)
 	if Callback ~= nil and type(Callback) == "function" then
 		Callback((Callback1()))
 		
@@ -963,7 +967,7 @@ function imperativeHandleEffect(Callback1, Callback: (any) -> ())
 	if Callback == nil then
 		return nil
 	end
-	if Dev and (getmetatable(Callback) == nil or #Object.keys(Callback) ~= 0) then
+	if DEV and (getmetatable(Callback) == nil or #Object.keys(Callback) ~= 0) then
 		Console.error("Expected useImperativeHandle() first argument to either be a ref callback or React.createRef() object. Instead received: %s.", "an object with keys {" .. Array.join(Object.keys(Callback), ", ") .. "}")
 	end
 	Callback.current = Callback1()
@@ -975,28 +979,24 @@ function imperativeHandleEffect(Callback1, Callback: (any) -> ())
 end
 
 function mountImperativeHandle(p2, Callback, p3)
-	-- upvalues: Dev (copy), Console (copy), Array (copy), EnableDoubleInvokingEffects (copy), mountEffectImpl (copy), MountLayoutDev (copy), Update (copy), Layout (copy)
-	if Dev and type(Callback) ~= "function" then
+	-- upvalues: DEV (copy), Console (copy), Array (copy), EnableDoubleInvokingEffects (copy), mountEffectImpl (copy), MountLayoutDev (copy), Update (copy), Layout (copy)
+	if DEV and type(Callback) ~= "function" then
 		Console.error("Expected useImperativeHandle() second argument to be a function that creates a handle. Instead received: %s.", if Callback == nil then "nil" else type(Callback))
 	end
 	local ConcatResult = if p3 == nil then nil else Array.concat(p3, { p2 })
 	
-	if Dev and EnableDoubleInvokingEffects then
-		return mountEffectImpl(bit32.bor(MountLayoutDev, Update), Layout, function()
-			-- upvalues: Callback (copy), p2 (copy)
-			return imperativeHandleEffect(Callback, p2)
-		end, ConcatResult)
-	else
-		return mountEffectImpl(Update, Layout, function()
-			-- upvalues: Callback (copy), p2 (copy)
-			return imperativeHandleEffect(Callback, p2)
-		end, ConcatResult)
-	end
+	return if DEV and EnableDoubleInvokingEffects then mountEffectImpl(bit32.bor(MountLayoutDev, Update), Layout, function()
+		-- upvalues: Callback (copy), p2 (copy)
+		return imperativeHandleEffect(Callback, p2)
+	end, ConcatResult) else mountEffectImpl(Update, Layout, function()
+		-- upvalues: Callback (copy), p2 (copy)
+		return imperativeHandleEffect(Callback, p2)
+	end, ConcatResult)
 end
 
 function updateImperativeHandle(p2, Callback, Tbl)
-	-- upvalues: Dev (copy), Console (copy), Update (copy), Layout (copy)
-	if Dev and type(Callback) ~= "function" then
+	-- upvalues: DEV (copy), Console (copy), Update (copy), Layout (copy)
+	if DEV and type(Callback) ~= "function" then
 		Console.error("Expected useImperativeHandle() second argument to be a function that creates a handle. Instead received: %s.", if Callback then type(Callback) else "nil")
 	end
 	local List = nil
@@ -1066,10 +1066,10 @@ function mountMemo(Callback, BaseState)
 		
 		return MemoValues.unpack(PackResult)
 	else
-		local List = { Callback() }
-		MountWorkInProgressHookResult.memoizedState = { List, BaseState }
+		local list = { Callback() }
+		MountWorkInProgressHookResult.memoizedState = { list, BaseState }
 		
-		return unpack(List)
+		return unpack(list)
 	end
 end
 
@@ -1081,10 +1081,10 @@ function updateMemo(Callback, BaseState)
 		local MemoizedState = UpdateWorkInProgressHookResult.memoizedState
 		
 		if MemoizedState == nil or BaseState == nil or not areHookInputsEqual(BaseState, MemoizedState[2]) then
-			local List = { Callback() }
-			UpdateWorkInProgressHookResult.memoizedState = { List, BaseState }
+			local list = { Callback() }
+			UpdateWorkInProgressHookResult.memoizedState = { list, BaseState }
 			
-			return unpack(List)
+			return unpack(list)
 		else
 			return unpack(MemoizedState[1])
 		end
@@ -1099,22 +1099,25 @@ function updateMemo(Callback, BaseState)
 	end
 end
 
-function Module.getIsUpdatingOpaqueValueInRenderPhaseInDEV()
-	-- upvalues: Dev (copy)
-	return not Dev and nil
+function ReactFiberHooksModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV()
+	-- upvalues: DEV (copy)
+	return not DEV and nil
 end
 
 function mountOpaqueIdentifier()
-	-- upvalues: Dev (copy), Console (copy), MakeClientId (copy), GetIsHydratingFunction (copy), unimplemented (copy)
+	-- upvalues: DEV (copy), Console (copy), MakeClientId (copy), GetIsHydratingFunction (copy)
 	local Callback = nil
 	
-	if Dev then
+	if DEV then
 		Console.warn("!!! unimplemented: warnOnOpaqueIdentifierAccessInDEV")
 	else
 		Callback = MakeClientId
 	end
 	if GetIsHydratingFunction() then
-		unimplemented("ReactFiberHooks: getIsHydrating() true")
+		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+		print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+		print("UNIMPLEMENTED ERROR: ReactFiberHooks: getIsHydrating() true")
+		error("FIXME (roblox): ReactFiberHooks: getIsHydrating() true is unimplemented")
 		
 		return nil
 	else
@@ -1138,8 +1141,8 @@ function rerenderOpaqueIdentifier()
 end
 
 function dispatchAction(p2, Queue, Action, ...)
-	-- upvalues: Dev (copy), Console (copy), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), Alternate (ref), Flag (ref), Flag1 (ref), NoLanes (copy), ReactCurrentDispatcher (copy), Current4 (ref), ReactFeatureFlags (copy), ReactGlobalsModule (copy), WarnIfNotScopedWithMatchingActFunction (copy), WarnIfNotCurrentlyActingUpdatesInDEVFunction (copy), ScheduleUpdateOnFiberFunction (copy), EnableDebugTracing (copy), DebugTracingMode (copy), GetComponentNameFunction (copy), LogStateUpdateScheduledFunction (copy), EnableSchedulingProfiler (copy), MarkStateUpdateScheduledFunction (copy), is (copy)
-	if Dev and type(if select("#", ...) == 1 then select(1, ...) else nil) == "function" then
+	-- upvalues: DEV (copy), Console (copy), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), Alternate (ref), Flag (ref), Flag1 (ref), NoLanes (copy), ReactCurrentDispatcher (copy), Current4 (ref), ReactFeatureFlags (copy), ReactGlobalsModule (copy), WarnIfNotScopedWithMatchingActFunction (copy), WarnIfNotCurrentlyActingUpdatesInDEVFunction (copy), ScheduleUpdateOnFiberFunction (copy), EnableDebugTracing (copy), DebugTracingMode (copy), GetComponentNameFunction (copy), LogStateUpdateScheduledFunction (copy), EnableSchedulingProfiler (copy), MarkStateUpdateScheduledFunction (copy)
+	if DEV and type(if select("#", ...) == 1 then select(1, ...) else nil) == "function" then
 		Console.error("State updates from the useState() and useReducer() Hooks don't support the second callback argument. To execute a side effect after rendering, declare it in the component body with useEffect().")
 	end
 	local RequestEventTimeResult = RequestEventTimeFunction()
@@ -1172,7 +1175,7 @@ function dispatchAction(p2, Queue, Action, ...)
 			if LastRenderedReducer ~= nil then
 				local Current = nil
 				
-				if Dev then
+				if DEV then
 					Current = ReactCurrentDispatcher.current
 					ReactCurrentDispatcher.current = Current4
 				end
@@ -1183,11 +1186,11 @@ function dispatchAction(p2, Queue, Action, ...)
 					Pending.eagerReducer = LastRenderedReducer
 					Pending.eagerState = Result
 				end
-				if Dev then
+				if DEV then
 					ReactCurrentDispatcher.current = Current
 				end
 				if ReactFeatureFlags.fixEagerReducerError then
-					if Success and is(Result, LastRenderedState) then
+					if Success and (Result == LastRenderedState and (Result ~= 0 or 1 / Result == 1 / LastRenderedState) or Result ~= Result and LastRenderedState ~= LastRenderedState) then
 						if Pending1 == nil then
 							Queue.pending = nil
 							
@@ -1199,7 +1202,7 @@ function dispatchAction(p2, Queue, Action, ...)
 							return
 						end
 					end
-				elseif is(Result, LastRenderedState) then
+				elseif Result == LastRenderedState and (Result ~= 0 or 1 / Result == 1 / LastRenderedState) or Result ~= Result and LastRenderedState ~= LastRenderedState then
 					if Pending1 == nil then
 						Queue.pending = nil
 						
@@ -1213,13 +1216,13 @@ function dispatchAction(p2, Queue, Action, ...)
 				end
 			end
 		end
-		if Dev and (type(_G.jest) ~= "nil" or ReactGlobalsModule.__TESTEZ_RUNNING_TEST__) then
+		if DEV and (type(_G.jest) ~= "nil" or ReactGlobalsModule.__TESTEZ_RUNNING_TEST__) then
 			WarnIfNotScopedWithMatchingActFunction(p2)
 			WarnIfNotCurrentlyActingUpdatesInDEVFunction(p2)
 		end
 		ScheduleUpdateOnFiberFunction(p2, RequestUpdateLaneResult, RequestEventTimeResult)
 	end
-	if Dev and EnableDebugTracing and bit32.band(p2.mode, DebugTracingMode) ~= 0 then
+	if DEV and EnableDebugTracing and bit32.band(p2.mode, DebugTracingMode) ~= 0 then
 		LogStateUpdateScheduledFunction(GetComponentNameFunction(p2.type) or "Unknown", RequestUpdateLaneResult, Action)
 	end
 	if EnableSchedulingProfiler then
@@ -1244,8 +1247,8 @@ local ContextOnlyDispatcher = {
 	useOpaqueIdentifier = throwInvalidHookError,
 	unstable_isNewReconciler = EnableNewReconciler
 }
-Module.ContextOnlyDispatcher = ContextOnlyDispatcher
-local Data = {
+ReactFiberHooksModule.ContextOnlyDispatcher = ContextOnlyDispatcher
+local config = {
 	readContext = ReadContextFunction,
 	useCallback = mountCallback,
 	useContext = ReadContextFunction,
@@ -1262,7 +1265,7 @@ local Data = {
 	useOpaqueIdentifier = mountOpaqueIdentifier,
 	unstable_isNewReconciler = EnableNewReconciler
 }
-local Data1 = {
+local config1 = {
 	readContext = ReadContextFunction,
 	useCallback = updateCallback,
 	useContext = ReadContextFunction,
@@ -1279,7 +1282,7 @@ local Data1 = {
 	useOpaqueIdentifier = updateOpaqueIdentifier,
 	unstable_isNewReconciler = EnableNewReconciler
 }
-local Data2 = {
+local config2 = {
 	readContext = ReadContextFunction,
 	useCallback = updateCallback,
 	useContext = ReadContextFunction,
@@ -1297,8 +1300,8 @@ local Data2 = {
 	unstable_isNewReconciler = EnableNewReconciler
 }
 
-if Dev then
-	local function v77() --[[ Line: 2266 | Recovered 3 calls inlined by the compiler ]]
+if DEV then
+	local _ = function()
 		-- upvalues: Console (copy)
 		Console.error("Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo().")
 	end
@@ -1313,7 +1316,7 @@ if Dev then
 		return ...
 	end
 	
-	local function v79() --[[ Line: 2284 | Recovered 39 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Console (copy)
 		Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 	end
@@ -1323,66 +1326,214 @@ if Dev then
 			-- upvalues: ReadContextFunction (copy)
 			return ReadContextFunction(p2, p3)
 		end,
-		useCallback = function(p2, p3)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), Console (copy), mountHookTypesDev (copy), checkDepsAreArrayDev (copy)
+		useCallback = function(p2, List1)
+			-- upvalues: v2 (ref), DEV (copy), List (ref), Console (copy)
 			v2 = "useCallback"
-			mountHookTypesDev()
-			checkDepsAreArrayDev(p3)
-			return mountCallback(p2, p3)
+			
+			if DEV then
+				local v7: string = v2
+				
+				if List == nil then
+					List = { v7 }
+				else
+					table.insert(List, v7)
+				end
+			end
+			if DEV and List1 ~= nil then
+				local Flag = nil
+				if type(List1) == "table" then
+					Flag = true
+					
+					for i, _ in List1 do
+						if type(i) ~= "number" then
+							Flag = false
+							break
+						end
+					end
+				else
+					Flag = false
+				end
+				if not Flag then
+					Console.error("%s received a final argument that is not an array (instead, received `%s`). When specified, the final argument must be an array.", v2, (type(List1)))
+				end
+			end
+			return mountCallback(p2, List1)
 		end,
-		useContext = function(p2, p3)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), ReadContextFunction (copy), mountHookTypesDev (copy)
+		useContext = function(p3, p4)
+			-- upvalues: v2 (ref), DEV (copy), List (ref), ReadContextFunction (copy)
 			v2 = "useContext"
-			mountHookTypesDev()
-			return ReadContextFunction(p2, p3)
+			
+			if DEV then
+				local v8: string = v2
+				
+				if List == nil then
+					List = { v8 }
+				else
+					table.insert(List, v8)
+				end
+			end
+			return ReadContextFunction(p3, p4)
 		end,
-		useEffect = function(p2, p3)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), Console (copy), mountEffect (copy), mountHookTypesDev (copy), checkDepsAreArrayDev (copy)
+		useEffect = function(Create, Deps)
+			-- upvalues: v2 (ref), DEV (copy), List (ref), Console (copy), mountEffect (copy)
 			v2 = "useEffect"
-			mountHookTypesDev()
-			checkDepsAreArrayDev(p3)
-			return mountEffect(p2, p3)
+			
+			if DEV then
+				local v8: string = v2
+				
+				if List == nil then
+					List = { v8 }
+				else
+					table.insert(List, v8)
+				end
+			end
+			if DEV and Deps ~= nil then
+				local Flag = nil
+				if type(Deps) == "table" then
+					Flag = true
+					
+					for i, _ in Deps do
+						if type(i) ~= "number" then
+							Flag = false
+							break
+						end
+					end
+				else
+					Flag = false
+				end
+				if not Flag then
+					Console.error("%s received a final argument that is not an array (instead, received `%s`). When specified, the final argument must be an array.", v2, (type(Deps)))
+				end
+			end
+			return mountEffect(Create, Deps)
 		end,
-		useImperativeHandle = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), Console (copy), mountHookTypesDev (copy), checkDepsAreArrayDev (copy)
+		useImperativeHandle = function(p3, p4, List1)
+			-- upvalues: v2 (ref), DEV (copy), List (ref), Console (copy)
 			v2 = "useImperativeHandle"
-			mountHookTypesDev()
-			checkDepsAreArrayDev(p4)
-			return mountImperativeHandle(p2, p3, p4)
+			
+			if DEV then
+				local v9: string = v2
+				
+				if List == nil then
+					List = { v9 }
+				else
+					table.insert(List, v9)
+				end
+			end
+			if DEV and List1 ~= nil then
+				local Flag = nil
+				if type(List1) == "table" then
+					Flag = true
+					
+					for i, _ in List1 do
+						if type(i) ~= "number" then
+							Flag = false
+							break
+						end
+					end
+				else
+					Flag = false
+				end
+				if not Flag then
+					Console.error("%s received a final argument that is not an array (instead, received `%s`). When specified, the final argument must be an array.", v2, (type(List1)))
+				end
+			end
+			return mountImperativeHandle(p3, p4, List1)
 		end,
-		useLayoutEffect = function(p2, p3)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), Console (copy), mountLayoutEffect (copy), mountHookTypesDev (copy), checkDepsAreArrayDev (copy)
+		useLayoutEffect = function(Create, Deps)
+			-- upvalues: v2 (ref), DEV (copy), List (ref), Console (copy), mountLayoutEffect (copy)
 			v2 = "useLayoutEffect"
-			mountHookTypesDev()
-			checkDepsAreArrayDev(p3)
-			return mountLayoutEffect(p2, p3)
+			
+			if DEV then
+				local v10: string = v2
+				
+				if List == nil then
+					List = { v10 }
+				else
+					table.insert(List, v10)
+				end
+			end
+			if DEV and Deps ~= nil then
+				local Flag = nil
+				if type(Deps) == "table" then
+					Flag = true
+					
+					for i, _ in Deps do
+						if type(i) ~= "number" then
+							Flag = false
+							break
+						end
+					end
+				else
+					Flag = false
+				end
+				if not Flag then
+					Console.error("%s received a final argument that is not an array (instead, received `%s`). When specified, the final argument must be an array.", v2, (type(Deps)))
+				end
+			end
+			return mountLayoutEffect(Create, Deps)
 		end,
-		useMemo = function(p2, p3)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), Console (copy), ReactCurrentDispatcher (copy), Current3 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy), mountHookTypesDev (copy), checkDepsAreArrayDev (copy)
+		useMemo = function(p5, List1)
+			-- upvalues: v2 (ref), DEV (copy), List (ref), Console (copy), ReactCurrentDispatcher (copy), Current3 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy)
 			v2 = "useMemo"
-			mountHookTypesDev()
-			checkDepsAreArrayDev(p3)
+			
+			if DEV then
+				local v11: string = v2
+				
+				if List == nil then
+					List = { v11 }
+				else
+					table.insert(List, v11)
+				end
+			end
+			if DEV and List1 ~= nil then
+				local Flag = nil
+				if type(List1) == "table" then
+					Flag = true
+					
+					for i, _ in List1 do
+						if type(i) ~= "number" then
+							Flag = false
+							break
+						end
+					end
+				else
+					Flag = false
+				end
+				if not Flag then
+					Console.error("%s received a final argument that is not an array (instead, received `%s`). When specified, the final argument must be an array.", v2, (type(List1)))
+				end
+			end
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current3
 			
 			if EnableAllocationTrims then
-				return restoreDispatcherAndReturn(Current, pcall(mountMemo, p2, p3))
+				return restoreDispatcherAndReturn(Current, pcall(mountMemo, p5, List1))
 			end
-			local List1 = { pcall(mountMemo, p2, p3) }
+			local list = { pcall(mountMemo, p5, List1) }
 			ReactCurrentDispatcher.current = Current
 			
-			if not List1[1] then
-				error(List1[2])
+			if not list[1] then
+				error(list[2])
 			end
-			return unpack(List1, 2)
+			return unpack(list, 2)
 		end,
-		useReducer = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref), mountHookTypesDev (copy)
+		useReducer = function(p6, p7, p8)
+			-- upvalues: v2 (ref), DEV (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref)
 			v2 = "useReducer"
-			mountHookTypesDev()
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current3
-			local Success, Result, Result3 = pcall(mountReducer, p2, p3, p4)
+			local Success, Result, Result3 = pcall(mountReducer, p6, p7, p8)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1390,25 +1541,52 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useRef = function(p2)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), mountHookTypesDev (copy)
+		useRef = function(p6)
+			-- upvalues: v2 (ref), DEV (copy), List (ref)
 			v2 = "useRef"
-			mountHookTypesDev()
-			return mountRef(p2)
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountRef(p6)
 		end,
-		useBinding = function(p2)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), mountHookTypesDev (copy)
+		useBinding = function(p6)
+			-- upvalues: v2 (ref), DEV (copy), List (ref)
 			v2 = "useBinding"
-			mountHookTypesDev()
-			return mountBinding(p2)
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountBinding(p6)
 		end,
-		useState = function(p2)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref), mountHookTypesDev (copy)
+		useState = function(p6)
+			-- upvalues: v2 (ref), DEV (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref)
 			v2 = "useState"
-			mountHookTypesDev()
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current3
-			local Success, Result, Result3 = pcall(mountState, p2)
+			local Success, Result, Result3 = pcall(mountState, p6)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1416,67 +1594,112 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useDebugValue = function(p2, p3)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), mountHookTypesDev (copy)
+		useDebugValue = function(p6, p7)
+			-- upvalues: v2 (ref), DEV (copy), List (ref)
 			v2 = "useDebugValue"
-			mountHookTypesDev()
-			return mountDebugValue(p2, p3)
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountDebugValue(p6, p7)
 		end,
-		useMutableSource = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Dev (copy), List (ref), mountHookTypesDev (copy)
+		useMutableSource = function(p6, p7, p8)
+			-- upvalues: v2 (ref), DEV (copy), List (ref)
 			v2 = "useMutableSource"
-			mountHookTypesDev()
-			return mountMutableSource(p2, p3, p4)
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountMutableSource(p6, p7, p8)
 		end,
 		useOpaqueIdentifier = function()
-			-- upvalues: v2 (ref), Dev (copy), List (ref), mountHookTypesDev (copy)
+			-- upvalues: v2 (ref), DEV (copy), List (ref)
 			v2 = "useOpaqueIdentifier"
-			mountHookTypesDev()
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
 			return mountOpaqueIdentifier()
 		end,
 		unstable_isNewReconciler = EnableNewReconciler
 	}
 	Current1 = {
-		readContext = function(p2, p3)
+		readContext = function(p6, p7)
 			-- upvalues: ReadContextFunction (copy)
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p6, p7)
 		end,
-		useCallback = function(p2, p3)
-			-- upvalues: v2 (ref), Dev (copy), Console (copy), checkDepsAreArrayDev (copy)
+		useCallback = function(p6, List)
+			-- upvalues: v2 (ref), DEV (copy), Console (copy)
 			v2 = "useCallback"
 			updateHookTypesDev()
-			checkDepsAreArrayDev(p3)
-			return mountCallback(p2, p3)
+			
+			if DEV and List ~= nil then
+				local Flag = nil
+				if type(List) == "table" then
+					Flag = true
+					
+					for i, _ in List do
+						if type(i) ~= "number" then
+							Flag = false
+							break
+						end
+					end
+				else
+					Flag = false
+				end
+				if not Flag then
+					Console.error("%s received a final argument that is not an array (instead, received `%s`). When specified, the final argument must be an array.", v2, (type(List)))
+				end
+			end
+			return mountCallback(p6, List)
 		end,
-		useContext = function(p2, p3)
+		useContext = function(p7, p8)
 			-- upvalues: v2 (ref), ReadContextFunction (copy)
 			v2 = "useContext"
 			updateHookTypesDev()
 			
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useEffect = function(p2, p3)
+		useEffect = function(Create, Deps)
 			-- upvalues: v2 (ref), mountEffect (copy)
 			v2 = "useEffect"
 			updateHookTypesDev()
 			
-			return mountEffect(p2, p3)
+			return mountEffect(Create, Deps)
 		end,
-		useImperativeHandle = function(p2, p3, p4)
+		useImperativeHandle = function(p7, p8, p9)
 			-- upvalues: v2 (ref)
 			v2 = "useImperativeHandle"
 			updateHookTypesDev()
 			
-			return mountImperativeHandle(p2, p3, p4)
+			return mountImperativeHandle(p7, p8, p9)
 		end,
-		useLayoutEffect = function(p2, p3)
+		useLayoutEffect = function(Create, Deps)
 			-- upvalues: v2 (ref), mountLayoutEffect (copy)
 			v2 = "useLayoutEffect"
 			updateHookTypesDev()
 			
-			return mountLayoutEffect(p2, p3)
+			return mountLayoutEffect(Create, Deps)
 		end,
-		useMemo = function(p2, p3)
+		useMemo = function(p7, p8)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current3 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy)
 			v2 = "useMemo"
 			updateHookTypesDev()
@@ -1484,23 +1707,23 @@ if Dev then
 			ReactCurrentDispatcher.current = Current3
 			
 			if EnableAllocationTrims then
-				return restoreDispatcherAndReturn(Current, pcall(mountMemo, p2, p3))
+				return restoreDispatcherAndReturn(Current, pcall(mountMemo, p7, p8))
 			end
-			local List = { pcall(mountMemo, p2, p3) }
+			local list = { pcall(mountMemo, p7, p8) }
 			ReactCurrentDispatcher.current = Current
 			
-			if not List[1] then
-				error(List[2])
+			if not list[1] then
+				error(list[2])
 			end
-			return unpack(List, 2)
+			return unpack(list, 2)
 		end,
-		useReducer = function(p2, p3, p4)
+		useReducer = function(p7, p8, p9)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current3 (ref)
 			v2 = "useReducer"
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current3
-			local Success, Result, Result3 = pcall(mountReducer, p2, p3, p4)
+			local Success, Result, Result3 = pcall(mountReducer, p7, p8, p9)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1508,27 +1731,27 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useRef = function(p2)
+		useRef = function(p7)
 			-- upvalues: v2 (ref)
 			v2 = "useRef"
 			updateHookTypesDev()
 			
-			return mountRef(p2)
+			return mountRef(p7)
 		end,
-		useBinding = function(p2)
+		useBinding = function(p7)
 			-- upvalues: v2 (ref)
 			v2 = "useBinding"
 			updateHookTypesDev()
 			
-			return mountBinding(p2)
+			return mountBinding(p7)
 		end,
-		useState = function(p2)
+		useState = function(p7)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current3 (ref)
 			v2 = "useState"
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current3
-			local Success, Result, Result3 = pcall(mountState, p2)
+			local Success, Result, Result3 = pcall(mountState, p7)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1536,19 +1759,19 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useDebugValue = function(p2, p3)
+		useDebugValue = function(p7, p8)
 			-- upvalues: v2 (ref)
 			v2 = "useDebugValue"
 			updateHookTypesDev()
 			
-			return mountDebugValue(p2, p3)
+			return mountDebugValue(p7, p8)
 		end,
-		useMutableSource = function(p2, p3, p4)
+		useMutableSource = function(p7, p8, p9)
 			-- upvalues: v2 (ref)
 			v2 = "useMutableSource"
 			updateHookTypesDev()
 			
-			return mountMutableSource(p2, p3, p4)
+			return mountMutableSource(p7, p8, p9)
 		end,
 		useOpaqueIdentifier = function()
 			-- upvalues: v2 (ref)
@@ -1560,46 +1783,46 @@ if Dev then
 		unstable_isNewReconciler = EnableNewReconciler
 	}
 	Current2 = {
-		readContext = function(p2, p3)
+		readContext = function(p7, p8)
 			-- upvalues: ReadContextFunction (copy)
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useCallback = function(p2, p3)
+		useCallback = function(p7, p8)
 			-- upvalues: v2 (ref)
 			v2 = "useCallback"
 			updateHookTypesDev()
 			
-			return updateCallback(p2, p3)
+			return updateCallback(p7, p8)
 		end,
-		useContext = function(p2, p3)
+		useContext = function(p7, p8)
 			-- upvalues: v2 (ref), ReadContextFunction (copy)
 			v2 = "useContext"
 			updateHookTypesDev()
 			
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useEffect = function(p2, p3)
+		useEffect = function(p7, p8)
 			-- upvalues: v2 (ref), updateEffect (copy)
 			v2 = "useEffect"
 			updateHookTypesDev()
 			
-			return updateEffect(p2, p3)
+			return updateEffect(p7, p8)
 		end,
-		useImperativeHandle = function(p2, p3, p4)
+		useImperativeHandle = function(p7, p8, p9)
 			-- upvalues: v2 (ref)
 			v2 = "useImperativeHandle"
 			updateHookTypesDev()
 			
-			return updateImperativeHandle(p2, p3, p4)
+			return updateImperativeHandle(p7, p8, p9)
 		end,
-		useLayoutEffect = function(p2, p3)
+		useLayoutEffect = function(p7, p8)
 			-- upvalues: v2 (ref), updateLayoutEffect (copy)
 			v2 = "useLayoutEffect"
 			updateHookTypesDev()
 			
-			return updateLayoutEffect(p2, p3)
+			return updateLayoutEffect(p7, p8)
 		end,
-		useMemo = function(p2, p3)
+		useMemo = function(p7, p8)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current4 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy)
 			v2 = "useMemo"
 			updateHookTypesDev()
@@ -1607,23 +1830,23 @@ if Dev then
 			ReactCurrentDispatcher.current = Current4
 			
 			if EnableAllocationTrims then
-				return restoreDispatcherAndReturn(Current, pcall(updateMemo, p2, p3))
+				return restoreDispatcherAndReturn(Current, pcall(updateMemo, p7, p8))
 			end
-			local List = { pcall(updateMemo, p2, p3) }
+			local list = { pcall(updateMemo, p7, p8) }
 			ReactCurrentDispatcher.current = Current
 			
-			if not List[1] then
-				error(List[2])
+			if not list[1] then
+				error(list[2])
 			end
-			return unpack(List, 2)
+			return unpack(list, 2)
 		end,
-		useReducer = function(p2, p3, p4)
+		useReducer = function(p7, p8, p9)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current4 (ref)
 			v2 = "useReducer"
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current4
-			local Success, Result, Result3 = pcall(updateReducer, p2, p3, p4)
+			local Success, Result, Result3 = pcall(updateReducer, p7, p8, p9)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1631,27 +1854,27 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useRef = function(p2)
+		useRef = function(p7)
 			-- upvalues: v2 (ref)
 			v2 = "useRef"
 			updateHookTypesDev()
 			
-			return updateRef(p2)
+			return updateRef(p7)
 		end,
-		useBinding = function(p2)
+		useBinding = function(p7)
 			-- upvalues: v2 (ref)
 			v2 = "useBinding"
 			updateHookTypesDev()
 			
-			return updateBinding(p2)
+			return updateBinding(p7)
 		end,
-		useState = function(p2)
+		useState = function(p7)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current4 (ref)
 			v2 = "useState"
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current4
-			local Success, Result, Result3 = pcall(updateState, p2)
+			local Success, Result, Result3 = pcall(updateState, p7)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1659,19 +1882,19 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useDebugValue = function(p2, p3)
+		useDebugValue = function(p7, p8)
 			-- upvalues: v2 (ref), Callback (copy)
 			v2 = "useDebugValue"
 			updateHookTypesDev()
 			
-			return Callback(p2, p3)
+			return Callback(p7, p8)
 		end,
-		useMutableSource = function(p2, p3, p4)
+		useMutableSource = function(p7, p8, p9)
 			-- upvalues: v2 (ref)
 			v2 = "useMutableSource"
 			updateHookTypesDev()
 			
-			return updateMutableSource(p2, p3, p4)
+			return updateMutableSource(p7, p8, p9)
 		end,
 		useOpaqueIdentifier = function()
 			-- upvalues: v2 (ref)
@@ -1683,46 +1906,46 @@ if Dev then
 		unstable_isNewReconciler = EnableNewReconciler
 	}
 	v3 = {
-		readContext = function(p2, p3)
+		readContext = function(p7, p8)
 			-- upvalues: ReadContextFunction (copy)
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useCallback = function(p2, p3)
+		useCallback = function(p7, p8)
 			-- upvalues: v2 (ref)
 			v2 = "useCallback"
 			updateHookTypesDev()
 			
-			return updateCallback(p2, p3)
+			return updateCallback(p7, p8)
 		end,
-		useContext = function(p2, p3)
+		useContext = function(p7, p8)
 			-- upvalues: v2 (ref), ReadContextFunction (copy)
 			v2 = "useContext"
 			updateHookTypesDev()
 			
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useEffect = function(p2, p3)
+		useEffect = function(p7, p8)
 			-- upvalues: v2 (ref), updateEffect (copy)
 			v2 = "useEffect"
 			updateHookTypesDev()
 			
-			return updateEffect(p2, p3)
+			return updateEffect(p7, p8)
 		end,
-		useImperativeHandle = function(p2, p3, p4)
+		useImperativeHandle = function(p7, p8, p9)
 			-- upvalues: v2 (ref)
 			v2 = "useImperativeHandle"
 			updateHookTypesDev()
 			
-			return updateImperativeHandle(p2, p3, p4)
+			return updateImperativeHandle(p7, p8, p9)
 		end,
-		useLayoutEffect = function(p2, p3)
+		useLayoutEffect = function(p7, p8)
 			-- upvalues: v2 (ref), updateLayoutEffect (copy)
 			v2 = "useLayoutEffect"
 			updateHookTypesDev()
 			
-			return updateLayoutEffect(p2, p3)
+			return updateLayoutEffect(p7, p8)
 		end,
-		useMemo = function(p2, p3)
+		useMemo = function(p7, p8)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current5 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy)
 			v2 = "useMemo"
 			updateHookTypesDev()
@@ -1730,23 +1953,23 @@ if Dev then
 			ReactCurrentDispatcher.current = Current5
 			
 			if EnableAllocationTrims then
-				return restoreDispatcherAndReturn(Current, pcall(updateMemo, p2, p3))
+				return restoreDispatcherAndReturn(Current, pcall(updateMemo, p7, p8))
 			end
-			local List = { pcall(updateMemo, p2, p3) }
+			local list = { pcall(updateMemo, p7, p8) }
 			ReactCurrentDispatcher.current = Current
 			
-			if not List[1] then
-				error(List[2])
+			if not list[1] then
+				error(list[2])
 			end
-			return unpack(List, 2)
+			return unpack(list, 2)
 		end,
-		useReducer = function(p2, p3, p4)
+		useReducer = function(p7, p8, p9)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current5 (ref)
 			v2 = "useReducer"
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current5
-			local Success, Result, Result3 = pcall(rerenderReducer, p2, p3, p4)
+			local Success, Result, Result3 = pcall(rerenderReducer, p7, p8, p9)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1754,27 +1977,27 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useRef = function(p2)
+		useRef = function(p7)
 			-- upvalues: v2 (ref)
 			v2 = "useRef"
 			updateHookTypesDev()
 			
-			return updateRef(p2)
+			return updateRef(p7)
 		end,
-		useBinding = function(p2)
+		useBinding = function(p7)
 			-- upvalues: v2 (ref)
 			v2 = "useBinding"
 			updateHookTypesDev()
 			
-			return updateBinding(p2)
+			return updateBinding(p7)
 		end,
-		useState = function(p2)
+		useState = function(p7)
 			-- upvalues: v2 (ref), ReactCurrentDispatcher (copy), Current5 (ref)
 			v2 = "useState"
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current5
-			local Success, Result, Result3 = pcall(rerenderState, p2)
+			local Success, Result, Result3 = pcall(rerenderState, p7)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1782,19 +2005,19 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useDebugValue = function(p2, p3)
+		useDebugValue = function(p7, p8)
 			-- upvalues: v2 (ref), Callback (copy)
 			v2 = "useDebugValue"
 			updateHookTypesDev()
 			
-			return Callback(p2, p3)
+			return Callback(p7, p8)
 		end,
-		useMutableSource = function(p2, p3, p4)
+		useMutableSource = function(p7, p8, p9)
 			-- upvalues: v2 (ref)
 			v2 = "useMutableSource"
 			updateHookTypesDev()
 			
-			return updateMutableSource(p2, p3, p4)
+			return updateMutableSource(p7, p8, p9)
 		end,
 		useOpaqueIdentifier = function()
 			-- upvalues: v2 (ref)
@@ -1806,74 +2029,137 @@ if Dev then
 		unstable_isNewReconciler = EnableNewReconciler
 	}
 	Current3 = {
-		readContext = function(p2, p3)
-			-- upvalues: Console (copy), ReadContextFunction (copy), v77 (copy)
-			v77()
+		readContext = function(p7, p8)
+			-- upvalues: Console (copy), ReadContextFunction (copy)
+			Console.error("Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo().")
 			
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useCallback = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountHookTypesDev (copy), v79 (copy)
+		useCallback = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref)
 			v2 = "useCallback"
-			v79()
-			mountHookTypesDev()
-			return mountCallback(p2, p3)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountCallback(p7, p8)
 		end,
-		useContext = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), ReadContextFunction (copy), mountHookTypesDev (copy), v79 (copy)
+		useContext = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref), ReadContextFunction (copy)
 			v2 = "useContext"
-			v79()
-			mountHookTypesDev()
-			return ReadContextFunction(p2, p3)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return ReadContextFunction(p7, p8)
 		end,
-		useEffect = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountEffect (copy), mountHookTypesDev (copy), v79 (copy)
+		useEffect = function(Create, Deps)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref), mountEffect (copy)
 			v2 = "useEffect"
-			v79()
-			mountHookTypesDev()
-			return mountEffect(p2, p3)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountEffect(Create, Deps)
 		end,
-		useImperativeHandle = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountHookTypesDev (copy), v79 (copy)
+		useImperativeHandle = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref)
 			v2 = "useImperativeHandle"
-			v79()
-			mountHookTypesDev()
-			return mountImperativeHandle(p2, p3, p4)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountImperativeHandle(p7, p8, p9)
 		end,
-		useLayoutEffect = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountLayoutEffect (copy), mountHookTypesDev (copy), v79 (copy)
+		useLayoutEffect = function(Create, Deps)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref), mountLayoutEffect (copy)
 			v2 = "useLayoutEffect"
-			v79()
-			mountHookTypesDev()
-			return mountLayoutEffect(p2, p3)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountLayoutEffect(Create, Deps)
 		end,
-		useMemo = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy), mountHookTypesDev (copy), v79 (copy)
+		useMemo = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy)
 			v2 = "useMemo"
-			v79()
-			mountHookTypesDev()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current3
 			
 			if EnableAllocationTrims then
-				return restoreDispatcherAndReturn(Current, pcall(mountMemo, p2, p3))
+				return restoreDispatcherAndReturn(Current, pcall(mountMemo, p7, p8))
 			end
-			local List1 = { pcall(mountMemo, p2, p3) }
+			local list = { pcall(mountMemo, p7, p8) }
 			ReactCurrentDispatcher.current = Current
 			
-			if not List1[1] then
-				error(List1[2])
+			if not list[1] then
+				error(list[2])
 			end
-			return unpack(List1, 2)
+			return unpack(list, 2)
 		end,
-		useReducer = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref), mountHookTypesDev (copy), v79 (copy)
+		useReducer = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref)
 			v2 = "useReducer"
-			v79()
-			mountHookTypesDev()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current3
-			local Success, Result, Result3 = pcall(mountReducer, p2, p3, p4)
+			local Success, Result, Result3 = pcall(mountReducer, p7, p8, p9)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1881,28 +2167,55 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useRef = function(p2)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountHookTypesDev (copy), v79 (copy)
+		useRef = function(p7)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref)
 			v2 = "useRef"
-			v79()
-			mountHookTypesDev()
-			return mountRef(p2)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountRef(p7)
 		end,
-		useBinding = function(p2)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountHookTypesDev (copy), v79 (copy)
+		useBinding = function(p7)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref)
 			v2 = "useBinding"
-			v79()
-			mountHookTypesDev()
-			return mountBinding(p2)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountBinding(p7)
 		end,
-		useState = function(p2)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref), mountHookTypesDev (copy), v79 (copy)
+		useState = function(p7)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref), ReactCurrentDispatcher (copy), Current3 (ref)
 			v2 = "useState"
-			v79()
-			mountHookTypesDev()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current3
-			local Success, Result, Result3 = pcall(mountState, p2)
+			local Success, Result, Result3 = pcall(mountState, p7)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -1910,103 +2223,130 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useDebugValue = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountHookTypesDev (copy), v79 (copy)
+		useDebugValue = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref)
 			v2 = "useDebugValue"
-			v79()
-			mountHookTypesDev()
-			return mountDebugValue(p2, p3)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountDebugValue(p7, p8)
 		end,
-		useMutableSource = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountHookTypesDev (copy), v79 (copy)
+		useMutableSource = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref)
 			v2 = "useMutableSource"
-			v79()
-			mountHookTypesDev()
-			return mountMutableSource(p2, p3, p4)
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
+			return mountMutableSource(p7, p8, p9)
 		end,
 		useOpaqueIdentifier = function()
-			-- upvalues: v2 (ref), Console (copy), Dev (copy), List (ref), mountHookTypesDev (copy), v79 (copy)
+			-- upvalues: v2 (ref), Console (copy), DEV (copy), List (ref)
 			v2 = "useOpaqueIdentifier"
-			v79()
-			mountHookTypesDev()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
+			
+			if DEV then
+				local v12: string = v2
+				
+				if List == nil then
+					List = { v12 }
+				else
+					table.insert(List, v12)
+				end
+			end
 			return mountOpaqueIdentifier()
 		end,
 		unstable_isNewReconciler = EnableNewReconciler
 	}
 	Current4 = {
-		readContext = function(p2, p3)
-			-- upvalues: Console (copy), ReadContextFunction (copy), v77 (copy)
-			v77()
+		readContext = function(p7, p8)
+			-- upvalues: Console (copy), ReadContextFunction (copy)
+			Console.error("Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo().")
 			
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useCallback = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useCallback = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useCallback"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return mountCallback(p2, p3)
+			return mountCallback(p7, p8)
 		end,
-		useContext = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), ReadContextFunction (copy), v79 (copy)
+		useContext = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), ReadContextFunction (copy)
 			v2 = "useContext"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useEffect = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), updateEffect (copy), v79 (copy)
+		useEffect = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), updateEffect (copy)
 			v2 = "useEffect"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateEffect(p2, p3)
+			return updateEffect(p7, p8)
 		end,
-		useImperativeHandle = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useImperativeHandle = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useImperativeHandle"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateImperativeHandle(p2, p3, p4)
+			return updateImperativeHandle(p7, p8, p9)
 		end,
-		useLayoutEffect = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), updateLayoutEffect (copy), v79 (copy)
+		useLayoutEffect = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), updateLayoutEffect (copy)
 			v2 = "useLayoutEffect"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateLayoutEffect(p2, p3)
+			return updateLayoutEffect(p7, p8)
 		end,
-		useMemo = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy), v79 (copy)
+		useMemo = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy)
 			v2 = "useMemo"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current4
 			
 			if EnableAllocationTrims then
-				return restoreDispatcherAndReturn(Current, pcall(updateMemo, p2, p3))
+				return restoreDispatcherAndReturn(Current, pcall(updateMemo, p7, p8))
 			end
-			local List = { pcall(updateMemo, p2, p3) }
+			local list = { pcall(updateMemo, p7, p8) }
 			ReactCurrentDispatcher.current = Current
 			
-			if not List[1] then
-				error(List[2])
+			if not list[1] then
+				error(list[2])
 			end
-			return unpack(List, 2)
+			return unpack(list, 2)
 		end,
-		useReducer = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref), v79 (copy)
+		useReducer = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref)
 			v2 = "useReducer"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current4
-			local Success, Result, Result3 = pcall(updateReducer, p2, p3, p4)
+			local Success, Result, Result3 = pcall(updateReducer, p7, p8, p9)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -2014,30 +2354,30 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useRef = function(p2)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useRef = function(p7)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useRef"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateRef(p2)
+			return updateRef(p7)
 		end,
-		useBinding = function(p2)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useBinding = function(p7)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useBinding"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateBinding(p2)
+			return updateBinding(p7)
 		end,
-		useState = function(p2)
-			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref), v79 (copy)
+		useState = function(p7)
+			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref)
 			v2 = "useState"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current4
-			local Success, Result, Result3 = pcall(updateState, p2)
+			local Success, Result, Result3 = pcall(updateState, p7)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -2045,26 +2385,26 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useDebugValue = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), Callback (copy), v79 (copy)
+		useDebugValue = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), Callback (copy)
 			v2 = "useDebugValue"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return Callback(p2, p3)
+			return Callback(p7, p8)
 		end,
-		useMutableSource = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useMutableSource = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useMutableSource"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateMutableSource(p2, p3, p4)
+			return updateMutableSource(p7, p8, p9)
 		end,
 		useOpaqueIdentifier = function()
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useOpaqueIdentifier"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
 			return updateOpaqueIdentifier()
@@ -2072,79 +2412,79 @@ if Dev then
 		unstable_isNewReconciler = EnableNewReconciler
 	}
 	Current5 = {
-		readContext = function(p2, p3)
-			-- upvalues: Console (copy), ReadContextFunction (copy), v77 (copy)
-			v77()
+		readContext = function(p7, p8)
+			-- upvalues: Console (copy), ReadContextFunction (copy)
+			Console.error("Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo().")
 			
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useCallback = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useCallback = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useCallback"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateCallback(p2, p3)
+			return updateCallback(p7, p8)
 		end,
-		useContext = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), ReadContextFunction (copy), v79 (copy)
+		useContext = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), ReadContextFunction (copy)
 			v2 = "useContext"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return ReadContextFunction(p2, p3)
+			return ReadContextFunction(p7, p8)
 		end,
-		useEffect = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), updateEffect (copy), v79 (copy)
+		useEffect = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), updateEffect (copy)
 			v2 = "useEffect"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateEffect(p2, p3)
+			return updateEffect(p7, p8)
 		end,
-		useImperativeHandle = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useImperativeHandle = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useImperativeHandle"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateImperativeHandle(p2, p3, p4)
+			return updateImperativeHandle(p7, p8, p9)
 		end,
-		useLayoutEffect = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), updateLayoutEffect (copy), v79 (copy)
+		useLayoutEffect = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), updateLayoutEffect (copy)
 			v2 = "useLayoutEffect"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateLayoutEffect(p2, p3)
+			return updateLayoutEffect(p7, p8)
 		end,
-		useMemo = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy), v79 (copy)
+		useMemo = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref), EnableAllocationTrims (copy), restoreDispatcherAndReturn (copy)
 			v2 = "useMemo"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current4
 			
 			if EnableAllocationTrims then
-				return restoreDispatcherAndReturn(Current, pcall(updateMemo, p2, p3))
+				return restoreDispatcherAndReturn(Current, pcall(updateMemo, p7, p8))
 			end
-			local List = { pcall(updateMemo, p2, p3) }
+			local list = { pcall(updateMemo, p7, p8) }
 			ReactCurrentDispatcher.current = Current
 			
-			if not List[1] then
-				error(List[2])
+			if not list[1] then
+				error(list[2])
 			end
-			return unpack(List, 2)
+			return unpack(list, 2)
 		end,
-		useReducer = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref), v79 (copy)
+		useReducer = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref)
 			v2 = "useReducer"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current4
-			local Success, Result, Result3 = pcall(rerenderReducer, p2, p3, p4)
+			local Success, Result, Result3 = pcall(rerenderReducer, p7, p8, p9)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -2152,30 +2492,30 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useRef = function(p2)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useRef = function(p7)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useRef"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateRef(p2)
+			return updateRef(p7)
 		end,
-		useBinding = function(p2)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useBinding = function(p7)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useBinding"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateBinding(p2)
+			return updateBinding(p7)
 		end,
-		useState = function(p2)
-			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref), v79 (copy)
+		useState = function(p7)
+			-- upvalues: v2 (ref), Console (copy), ReactCurrentDispatcher (copy), Current4 (ref)
 			v2 = "useState"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			local Current = ReactCurrentDispatcher.current
 			ReactCurrentDispatcher.current = Current4
-			local Success, Result, Result3 = pcall(rerenderState, p2)
+			local Success, Result, Result3 = pcall(rerenderState, p7)
 			ReactCurrentDispatcher.current = Current
 			
 			if not Success then
@@ -2183,26 +2523,26 @@ if Dev then
 			end
 			return Result, Result3
 		end,
-		useDebugValue = function(p2, p3)
-			-- upvalues: v2 (ref), Console (copy), Callback (copy), v79 (copy)
+		useDebugValue = function(p7, p8)
+			-- upvalues: v2 (ref), Console (copy), Callback (copy)
 			v2 = "useDebugValue"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return Callback(p2, p3)
+			return Callback(p7, p8)
 		end,
-		useMutableSource = function(p2, p3, p4)
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+		useMutableSource = function(p7, p8, p9)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useMutableSource"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
-			return updateMutableSource(p2, p3, p4)
+			return updateMutableSource(p7, p8, p9)
 		end,
 		useOpaqueIdentifier = function()
-			-- upvalues: v2 (ref), Console (copy), v79 (copy)
+			-- upvalues: v2 (ref), Console (copy)
 			v2 = "useOpaqueIdentifier"
-			v79()
+			Console.error("Do not call Hooks inside useEffect(...), useMemo(...), or other built-in Hooks. You can only call Hooks at the top level of your React function. For more information, see https://reactjs.org/link/rules-of-hooks")
 			updateHookTypesDev()
 			
 			return rerenderOpaqueIdentifier()
@@ -2210,30 +2550,30 @@ if Dev then
 		unstable_isNewReconciler = EnableNewReconciler
 	}
 end
-function Module.renderWithHooks(p2, p3, Callback, p4, p5, p6)
-	-- upvalues: Value (ref), Alternate (ref), Dev (copy), List (ref), Index (ref), ReactFeatureFlags (copy), NoLanes (copy), ReactCurrentDispatcher (copy), Current2 (ref), Current1 (ref), Current (ref), Data (copy), Data1 (copy), Flag1 (ref), Error1 (copy), Alternate1 (ref), v1 (ref), v3 (ref), Data2 (copy), ContextOnlyDispatcher (copy), EnableHookDoubleBuffering (copy), Next (ref), LastEffect (ref), v2 (ref), Flag (ref), GetComponentNameFunction (copy)
-	Value = p6
-	Alternate = p3
+function ReactFiberHooksModule.renderWithHooks(p6, p7, Callback, p8, p9, p10)
+	-- upvalues: Value (ref), Alternate (ref), DEV (copy), List (ref), Count (ref), ReactFeatureFlags (copy), NoLanes (copy), ReactCurrentDispatcher (copy), Current2 (ref), Current1 (ref), Current (ref), config (copy), config1 (copy), Flag1 (ref), Error1 (copy), Alternate1 (ref), v1 (ref), v3 (ref), config2 (copy), ContextOnlyDispatcher (copy), EnableHookDoubleBuffering (copy), Next (ref), LastEffect (ref), v2 (ref), Flag (ref), GetComponentNameFunction (copy)
+	Value = p10
+	Alternate = p7
 	
-	if Dev then
-		List = if p2 == nil then nil else p2._debugHookTypes
-		Index = 0
+	if DEV then
+		List = if p6 == nil then nil else p6._debugHookTypes
+		Count = 0
 	end
 	if ReactFeatureFlags.enableWorkLoopTrims then
-		if p3.memoizedState ~= nil then
-			p3.memoizedState = nil
+		if p7.memoizedState ~= nil then
+			p7.memoizedState = nil
 		end
-		if p3.updateQueue ~= nil then
-			p3.updateQueue = nil
+		if p7.updateQueue ~= nil then
+			p7.updateQueue = nil
 		end
 	else
-		p3.memoizedState = nil
-		p3.updateQueue = nil
+		p7.memoizedState = nil
+		p7.updateQueue = nil
 	end
-	p3.lanes = NoLanes
+	p7.lanes = NoLanes
 	
-	if Dev then
-		if p2 == nil or p2.memoizedState == nil then
+	if DEV then
+		if p6 == nil or p6.memoizedState == nil then
 			if List == nil then
 				ReactCurrentDispatcher.current = Current
 			else
@@ -2243,33 +2583,33 @@ function Module.renderWithHooks(p2, p3, Callback, p4, p5, p6)
 			ReactCurrentDispatcher.current = Current2
 		end
 	else
-		ReactCurrentDispatcher.current = (p2 == nil or p2.memoizedState == nil) and Data or Data1
+		ReactCurrentDispatcher.current = (p6 == nil or p6.memoizedState == nil) and config or config1
 	end
-	local CallbackResult = Callback(p4, p5)
+	local CallbackResult = Callback(p8, p9)
 	
 	if Flag1 then
-		local Count = 0
+		local Count1 = 0
 		repeat
 			Flag1 = false
-			if Count >= 25 then
+			if Count1 >= 25 then
 				error(Error1.new("Too many re-renders. React limits the number of renders to prevent an infinite loop."))
 			end
-			Count += 1
+			Count1 += 1
 			Alternate1 = nil
 			v1 = nil
-			p3.updateQueue = nil
+			p7.updateQueue = nil
 			
-			if Dev then
-				Index = 0
+			if DEV then
+				Count = 0
 			end
-			ReactCurrentDispatcher.current = Dev and v3 or Data2
-			CallbackResult = Callback(p4, p5)
+			ReactCurrentDispatcher.current = DEV and v3 or config2
+			CallbackResult = Callback(p8, p9)
 		until not Flag1
 	end
 	ReactCurrentDispatcher.current = ContextOnlyDispatcher
 	
-	if Dev then
-		p3._debugHookTypes = List
+	if DEV then
+		p7._debugHookTypes = List
 	end
 	local HasNext: boolean = Alternate1 ~= nil and Alternate1.next ~= nil
 	Value = NoLanes
@@ -2281,22 +2621,22 @@ function Module.renderWithHooks(p2, p3, Callback, p4, p5, p6)
 		Next = nil
 		LastEffect = nil
 	end
-	if Dev then
+	if DEV then
 		v2 = nil
 		List = nil
-		Index = 0
+		Count = 0
 	end
 	Flag = false
 	
 	if HasNext then
-		local v4 = "unknown"
+		local v12 = "unknown"
 		
 		if CallbackResult and CallbackResult.type then
-			v4 = GetComponentNameFunction(CallbackResult.type) or v4
+			v12 = GetComponentNameFunction(CallbackResult.type) or v12
 		end
-		error(Error1.new("Rendered fewer hooks than expected. This may be caused by an accidental " .. "early return statement. Inside '" .. v4 .. "'"))
+		error(Error1.new("Rendered fewer hooks than expected. This may be caused by an accidental " .. "early return statement. Inside '" .. v12 .. "'"))
 	end
 	return CallbackResult
 end
 
-return Module
+return ReactFiberHooksModule

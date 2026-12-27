@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local RoduxPresence = script:FindFirstAncestor("RoduxPresence")
+﻿local RoduxPresence = script:FindFirstAncestor("RoduxPresence")
 local Parent = RoduxPresence.Parent
 local RoduxModule = require(Parent.Rodux)
 local CryoModule = require(Parent.Cryo)
 local ReceivedUserPresenceModule = require(RoduxPresence.Actions.ReceivedUserPresence)
 local PresenceModelModule = require(RoduxPresence.Models.PresenceModel)
-local T = {}
+local t = {}
 
 return function(p1)
-	-- upvalues: RoduxModule (copy), T (copy), ReceivedUserPresenceModule (copy), PresenceModelModule (copy), CryoModule (copy)
-	return RoduxModule.createReducer(T, {
+	-- upvalues: RoduxModule (copy), t (copy), ReceivedUserPresenceModule (copy), PresenceModelModule (copy), CryoModule (copy)
+	return RoduxModule.createReducer(t, {
 		[ReceivedUserPresenceModule.name] = function(p2, p3)
 			-- upvalues: PresenceModelModule (upval), CryoModule (upval)
 			local UserId = p3.payload.userId
@@ -24,8 +21,8 @@ return function(p1)
 			-- upvalues: PresenceModelModule (upval), CryoModule (upval)
 			local FormatResults = {}
 			
-			for _, UserPresence in ipairs(p3.responseBody.userPresences) do
-				FormatResults[tostring(UserPresence.userId)] = PresenceModelModule.format(UserPresence)
+			for _, userPresence in ipairs(p3.responseBody.userPresences) do
+				FormatResults[tostring(userPresence.userId)] = PresenceModelModule.format(userPresence)
 			end
 			return CryoModule.Dictionary.join(p2, FormatResults)
 		end

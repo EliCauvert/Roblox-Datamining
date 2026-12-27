@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
+﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local Parent = TrustedContacts.Parent
 local ReactModule = require(Parent.React)
 local NotificationModalsManagerModule = require(Parent.NotificationModalsManager)
@@ -25,23 +22,23 @@ local TCOpenAmpInGame = game:DefineFastFlag("TCOpenAmpInGame", false)
 local FFlagEnableTrustedFriendsWizardVPCPrologueModule = require(TrustedContacts.Flags.FFlagEnableTrustedFriendsWizardVPCPrologue)
 local FFlagLuaAppTrustedContactsVpcUseUfoModule = require(TrustedContacts.Flags.FFlagLuaAppTrustedContactsVpcUseUfo)
 local _ = require(TrustedContacts.Common.Types)
-local Set = {
+local config = {
 	Cancel = true,
 	Back = true,
 	Close = true,
 	Acknowledge = true
 }
-local Set1 = { Error = true, RateLimited = true, Failure = true }
+local config1 = { Error = true, RateLimited = true, Failure = true }
 
 local function useOpenVpc(Callback)
-	-- upvalues: AmpUpsellModule (copy), UseLocalizationFunction (copy), ReactModule (copy), FFlagEnableTrustedFriendsWizardVPCPrologueModule (copy), TCOpenAmpInGame (copy), GetFFlagEnableAmpWizardVPCNavigationFixFunction (copy), Set1 (copy), Set (copy)
+	-- upvalues: AmpUpsellModule (copy), UseLocalizationFunction (copy), ReactModule (copy), FFlagEnableTrustedFriendsWizardVPCPrologueModule (copy), TCOpenAmpInGame (copy), GetFFlagEnableAmpWizardVPCNavigationFixFunction (copy), config1 (copy), config (copy)
 	local UseVpcLauncherResult = AmpUpsellModule.useVpcLauncher()
 	local SomethingIsWrong = UseLocalizationFunction({
 		somethingIsWrong = "Feature.Toast.NetworkingError.SomethingIsWrong"
 	}).somethingIsWrong
 	
 	return ReactModule.useCallback(function(p1)
-		-- upvalues: UseVpcLauncherResult (copy), FFlagEnableTrustedFriendsWizardVPCPrologueModule (upval), TCOpenAmpInGame (upval), GetFFlagEnableAmpWizardVPCNavigationFixFunction (upval), Set1 (upval), Callback (copy), SomethingIsWrong (copy), Set (upval)
+		-- upvalues: UseVpcLauncherResult (copy), FFlagEnableTrustedFriendsWizardVPCPrologueModule (upval), TCOpenAmpInGame (upval), GetFFlagEnableAmpWizardVPCNavigationFixFunction (upval), config1 (upval), Callback (copy), SomethingIsWrong (copy), config (upval)
 		UseVpcLauncherResult({
 			request = {
 				requestType = "AddTrustedConnection",
@@ -60,15 +57,15 @@ local function useOpenVpc(Callback)
 			legacyUseStandalone = TCOpenAmpInGame,
 			popBeforeLegacyCompletion = not TCOpenAmpInGame and not GetFFlagEnableAmpWizardVPCNavigationFixFunction(),
 			onComplete = function(p2)
-				-- upvalues: Set1 (upval), Callback (upval), SomethingIsWrong (upval), Set (upval), p1 (copy)
+				-- upvalues: config1 (upval), Callback (upval), SomethingIsWrong (upval), config (upval), p1 (copy)
 				local Outcome = p2.outcome or ""
 				
-				if p2.reason == "Error" or p2.reason == "Completed" and Set1[Outcome] then
+				if p2.reason == "Error" or p2.reason == "Completed" and config1[Outcome] then
 					Callback(SomethingIsWrong)
 					
 					return
 				end
-				if p2.reason == "Completed" and not Set[Outcome] then
+				if p2.reason == "Completed" and not config[Outcome] then
 					p1.completionCallback(nil, nil)
 				end
 			end
@@ -90,34 +87,7 @@ return function(p1)
 			toastTitle = ToastTitle
 		})
 	end, {})
-	local UseOpenWebViewResult = UseOpenWebViewFunction()
-	local UseResult1 = ReactModule.useCallback(function(p2)
-		-- upvalues: TCOpenAmpInGame (upval), GetFFlagEnableAmpWizardVPCNavigationFixFunction (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval), FFlagEnableTrustedFriendsWizardVPCPrologueModule (upval), InExpAmpWizardController (upval), OpenAmpWizardContainerFunction (upval)
-		local function v32(p3, p4)
-			-- upvalues: TCOpenAmpInGame (upval), GetFFlagEnableAmpWizardVPCNavigationFixFunction (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateBackFunction (upval), p2 (copy)
-			if not TCOpenAmpInGame and not GetFFlagEnableAmpWizardVPCNavigationFixFunction() then
-				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.back(true)
-				else
-					UseDispatchResult(NavigateBackFunction(true))
-				end
-			end
-			p2.completionCallback(p3, p4)
-		end
-		
-		if FFlagEnableTrustedFriendsWizardVPCPrologueModule then
-			if TCOpenAmpInGame then
-				InExpAmpWizardController.OpenAmpWizardContainerInExp(p2.featureName, v32, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace, nil, nil, nil, p2.usePrologue, p2.prologueOptions)
-			else
-				UseDispatchResult(OpenAmpWizardContainerFunction(p2.featureName, v32, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace, nil, nil, nil, p2.usePrologue, p2.prologueOptions))
-			end
-		elseif TCOpenAmpInGame then
-			InExpAmpWizardController.OpenAmpWizardContainerInExp(p2.featureName, v32, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace)
-		else
-			UseDispatchResult(OpenAmpWizardContainerFunction(p2.featureName, v32, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace))
-		end
-	end, { UseDispatchResult })
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy)
 		if p1.onClosed then
 			p1.onClosed()
@@ -130,11 +100,42 @@ return function(p1)
 	end, { p1, p1.navigation })
 	
 	return {
-		closeModal = UseResult2,
-		openAmpWizard = UseResult1,
+		closeModal = UseResult1,
+		openAmpWizard = ReactModule.useCallback(function(p2)
+			-- upvalues: TCOpenAmpInGame (upval), GetFFlagEnableAmpWizardVPCNavigationFixFunction (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval), FFlagEnableTrustedFriendsWizardVPCPrologueModule (upval), InExpAmpWizardController (upval), OpenAmpWizardContainerFunction (upval)
+			local function v30(p3, p4)
+				-- upvalues: TCOpenAmpInGame (upval), GetFFlagEnableAmpWizardVPCNavigationFixFunction (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateBackFunction (upval), p2 (copy)
+				if not TCOpenAmpInGame and not GetFFlagEnableAmpWizardVPCNavigationFixFunction() then
+					if FFlagSignalsNavP3Dispatch then
+						NavigationCommands.back(true)
+					else
+						UseDispatchResult(NavigateBackFunction(true))
+					end
+				end
+				p2.completionCallback(p3, p4)
+			end
+			
+			if FFlagEnableTrustedFriendsWizardVPCPrologueModule then
+				if TCOpenAmpInGame then
+					InExpAmpWizardController.OpenAmpWizardContainerInExp(p2.featureName, v30, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace, nil, nil, nil, p2.usePrologue, p2.prologueOptions)
+					
+					return
+				else
+					UseDispatchResult(OpenAmpWizardContainerFunction(p2.featureName, v30, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace, nil, nil, nil, p2.usePrologue, p2.prologueOptions))
+					
+					return
+				end
+			elseif TCOpenAmpInGame then
+				InExpAmpWizardController.OpenAmpWizardContainerInExp(p2.featureName, v30, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace)
+				
+				return
+			else
+				UseDispatchResult(OpenAmpWizardContainerFunction(p2.featureName, v30, p2.recourseData, p2.entryPointEventCtx, p2.extraParameters, p2.nameSpace))
+			end
+		end, { UseDispatchResult }),
 		openVpc = if FFlagLuaAppTrustedContactsVpcUseUfoModule then useOpenVpc(UseResult) else nil,
 		openFacialAgeEstimationUpsell = ReactModule.useCallback(function(p2)
-			-- upvalues: IsNotGameIdMatch (ref), UpsellEntrySurfaceType (upval), UseSocialUpsellOverlayControllerResult (ref), SocialUpsellType (upval), UpsellComponent (upval), UseResult2 (copy)
+			-- upvalues: IsNotGameIdMatch (ref), UpsellEntrySurfaceType (upval), UseSocialUpsellOverlayControllerResult (ref), SocialUpsellType (upval), UpsellComponent (upval), UseResult1 (copy)
 			local TrustedFriendsInExperience = if IsNotGameIdMatch then UpsellEntrySurfaceType.TrustedFriendsInExperience else UpsellEntrySurfaceType.TrustedFriends
 			UseSocialUpsellOverlayControllerResult.openSocialOverlay(SocialUpsellType.FacialAgeEstimation, {
 				shouldIncludeVPC = true,
@@ -144,15 +145,15 @@ return function(p1)
 				onSuccess = p2 and p2.onSuccess,
 				onFailure = p2 and p2.onFailure,
 				onAccept = p2 and p2.onAccept,
-				onDismiss = UseResult2
+				onDismiss = UseResult1
 			})
 		end, {
-			UseResult2,
+			UseResult1,
 			IsNotGameIdMatch,
 			UseSocialUpsellOverlayControllerResult.openSocialOverlay
 		}),
 		showToast = UseResult,
-		openWebView = UseOpenWebViewResult,
+		openWebView = UseOpenWebViewFunction(),
 		shareUrl = ReactModule.useCallback(function(p2)
 			-- upvalues: Default (upval)
 			Default:shareUrl(p2)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local RoduxUsers = script:FindFirstAncestor("RoduxUsers")
+﻿local RoduxUsers = script:FindFirstAncestor("RoduxUsers")
 local Parent = RoduxUsers.Parent
 local RoduxModule = require(Parent.Rodux)
 local CryoModule = require(Parent.Cryo)
@@ -10,31 +7,31 @@ local Models = RoduxUsers.Models
 local UserRemovedModule = require(Actions.UserRemoved)
 local UserUpdatedModule = require(Actions.UserUpdated)
 local UserModelModule = require(Models.UserModel)
-local T = {}
+local t = {}
 
 local function v10(p1, List)
 	-- upvalues: UserModelModule (copy), CryoModule (copy)
 	local NewResults = {}
 	
-	for _, Value in ipairs(List) do
-		local Text = tostring(Value.id)
+	for _, value in ipairs(List) do
+		local Text = tostring(value.id)
 		NewResults[Text] = UserModelModule.new({
 			id = Text,
-			username = Value.name or "",
-			displayName = Value.displayName or "",
-			hasVerifiedBadge = Value.hasVerifiedBadge,
-			created = Value.created
+			username = value.name or "",
+			displayName = value.displayName or "",
+			hasVerifiedBadge = value.hasVerifiedBadge,
+			created = value.created
 		})
 	end
 	return CryoModule.Dictionary.join(p1, NewResults)
 end
 
 return function(p2)
-	-- upvalues: RoduxModule (copy), T (copy), v10 (copy), UserUpdatedModule (copy), UserModelModule (copy), CryoModule (copy), UserRemovedModule (copy)
+	-- upvalues: RoduxModule (copy), t (copy), v10 (copy), UserUpdatedModule (copy), UserModelModule (copy), CryoModule (copy), UserRemovedModule (copy)
 	local UsersNetworking = p2.usersNetworking
 	local FriendsNetworking = p2.friendsNetworking
 	
-	return RoduxModule.createReducer(T, {
+	return RoduxModule.createReducer(t, {
 		[UsersNetworking.GetUserV2FromUserId.Succeeded.name] = function(p3, p4)
 			-- upvalues: v10 (upval)
 			return v10(p3, { p4.responseBody })

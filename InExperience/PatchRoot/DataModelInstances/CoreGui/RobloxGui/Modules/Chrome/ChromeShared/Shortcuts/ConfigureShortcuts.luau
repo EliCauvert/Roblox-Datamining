@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
-
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CorePackages = game:GetService("CorePackages")
 local GamepadService = game:GetService("GamepadService")
 local GameSettings = UserSettings().GameSettings
@@ -40,14 +37,14 @@ local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InEx
 local GetSideSheetVisibilityFunction = InExperienceSideSheetModule.getSideSheetVisibility
 local ToggleSideSheetFunction = InExperienceSideSheetModule.toggleSideSheet
 local FFlagShowUnibarOnVirtualCursor = SharedFlagsModule.FFlagShowUnibarOnVirtualCursor
-local Data = {
+local config = {
 	keyCode = Enum.KeyCode.ButtonX,
 	activated = function()
 		-- upvalues: RobloxGui (copy), FFlagLeaveGameButtonKeepsFocusWhileLeavingModule (copy), FFlagPioneerLeaveLogsOut (copy), PioneerUtilsModule (copy), LeaveGameModule (copy), FFlagLeaveActionChromeShortcutTelemetryModule (copy), FFlagLeaveChromeShortcutTelemetryModule (copy), FFlagConsoleChatUseChromeFocusUtils (copy), FocusNavigationStore (copy), FFlagRespawnChromeShortcutTelemetryModule (copy)
 		local SettingsHubModule = require(RobloxGui.Modules.Settings.SettingsHub)
 		local LeaveGamePage = SettingsHubModule.Instance.LeaveGamePage
 		
-		local function switchToLeavePage() --[[ Line: 57 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: SettingsHubModule (copy), LeaveGamePage (copy)
 			SettingsHubModule.Instance:SwitchToPage(LeaveGamePage, true, nil, nil, nil, { used_shortcut = true })
 		end
@@ -58,7 +55,9 @@ local Data = {
 			end
 			if FFlagRespawnChromeShortcutTelemetryModule then
 				SettingsHubModule:SetVisibility(true)
-				switchToLeavePage()
+				SettingsHubModule.Instance:SwitchToPage(LeaveGamePage, true, nil, nil, nil, { used_shortcut = true })
+				
+				return
 			else
 				SettingsHubModule:SetVisibility(true, false, LeaveGamePage)
 			end
@@ -76,23 +75,33 @@ local Data = {
 				
 				if FFlagLeaveGameButtonKeepsFocusWhileLeavingModule and LeaveGamePage.ShowLeaving then
 					LeaveGamePage.ShowLeaving(false)
+					
+					return
 				end
 			elseif FFlagLeaveActionChromeShortcutTelemetryModule then
 				LeaveGameModule(true, {
 					telemetryFields = { used_shortcut = true },
 					keepSelection = if HasShowLeaving then true else nil
 				})
+				
+				return
 			else
 				LeaveGameModule(true, if HasShowLeaving then { keepSelection = true } else nil)
+				
+				return
 			end
 		elseif FFlagLeaveChromeShortcutTelemetryModule then
-			switchToLeavePage()
+			SettingsHubModule.Instance:SwitchToPage(LeaveGamePage, true, nil, nil, nil, { used_shortcut = true })
+			
+			return
 		else
 			SettingsHubModule:SwitchToPage(LeaveGamePage, true)
+			
+			return
 		end
 	end
 }
-local Data1 = {
+local config1 = {
 	integration = "respawn",
 	keyCode = Enum.KeyCode.ButtonY,
 	activated = function()
@@ -105,11 +114,17 @@ local Data1 = {
 			end
 			if FFlagRespawnChromeShortcutTelemetryModule then
 				RespawnUtilsModule.respawnPage({ usedShortcut = true })
+				
+				return
 			else
 				ServiceModule:activate("respawn")
+				
+				return
 			end
 		elseif FFlagRespawnActionChromeShortcutTelemetryModule then
 			SettingsHubModule.Instance.ResetCharacterPage.ResetFunction({ resetTelemetryFields = { used_shortcut = true } })
+			
+			return
 		else
 			SettingsHubModule.Instance.ResetCharacterPage.ResetFunction()
 		end
@@ -145,9 +160,7 @@ local function activateBack()
 			end
 		end
 		return Enum.ContextActionResult.Sink
-	elseif not FFlagConsoleChatUseChromeFocusUtils or not FocusNavigationStore.getChatInputBarFocused(false) then
-		return
-	end
+	elseif not FFlagConsoleChatUseChromeFocusUtils or not FocusNavigationStore.getChatInputBarFocused(false) then return end
 	FocusUtils.FocusOnChrome(function()
 		-- upvalues: FocusNavigationStore (upval)
 		FocusNavigationStore.unfocusChatInputBar()
@@ -157,22 +170,22 @@ local function activateBack()
 end
 
 function registerShortcuts()
-	-- upvalues: ServiceModule (copy), Data (copy), Data1 (copy), FFlagChromeShortcutAddRespawnLeaveToIEM (copy), FFlagChromeShortcutChatOpenKeyboard (copy), FFlagEnableConsoleExpControls (copy), ChatSelectorModule (copy), FFlagConsoleChatUseChromeFocusUtils (copy), FocusNavigationStore (copy), FocusUtils (copy), GameSettings (copy), FocusSelectExpChatModule (copy), RobloxGui (copy), IsSideSheetEnabledModule (copy), GetSideSheetVisibilityFunction (copy), ToggleSideSheetFunction (copy), activateBack (copy), FFlagRemoveLeaveShortcutFromLeaveConfirm (copy), FFlagRemoveRespawnShortcutFromRespawnConfirmation (copy), GuiService (copy), GamepadService (copy)
+	-- upvalues: ServiceModule (copy), config (copy), config1 (copy), FFlagChromeShortcutAddRespawnLeaveToIEM (copy), FFlagChromeShortcutChatOpenKeyboard (copy), FFlagEnableConsoleExpControls (copy), ChatSelectorModule (copy), FFlagConsoleChatUseChromeFocusUtils (copy), FocusNavigationStore (copy), FocusUtils (copy), GameSettings (copy), FocusSelectExpChatModule (copy), RobloxGui (copy), IsSideSheetEnabledModule (copy), GetSideSheetVisibilityFunction (copy), ToggleSideSheetFunction (copy), activateBack (copy), FFlagRemoveLeaveShortcutFromLeaveConfirm (copy), FFlagRemoveRespawnShortcutFromRespawnConfirmation (copy), GuiService (copy), GamepadService (copy)
 	ServiceModule:registerShortcut({
 		id = "leave",
 		label = "CoreScripts.TopBar.Leave",
 		integration = nil,
 		actionName = "UnibarGamepadLeaveGame",
-		keyCode = Data.keyCode,
-		activated = Data.activated
+		keyCode = config.keyCode,
+		activated = config.activated
 	})
 	ServiceModule:registerShortcut({
 		id = "respawn",
 		label = "CoreScripts.InGameMenu.QuickActions.Respawn",
 		actionName = "UnibarGamepadRespawn",
-		keyCode = Data1.keyCode,
-		integration = Data1.integration,
-		activated = Data1.activated
+		keyCode = config1.keyCode,
+		integration = config1.integration,
+		activated = config1.activated
 	})
 	
 	if FFlagChromeShortcutAddRespawnLeaveToIEM then
@@ -181,16 +194,16 @@ function registerShortcuts()
 			label = nil,
 			integration = nil,
 			actionName = "IEMGamepadLeaveGame",
-			keyCode = Data.keyCode,
-			activated = Data.activated
+			keyCode = config.keyCode,
+			activated = config.activated
 		})
 		ServiceModule:registerShortcut({
 			id = "respawn_in_experience_menu",
 			label = nil,
 			actionName = "IEMGamepadRespawn",
-			keyCode = Data1.keyCode,
-			integration = Data1.integration,
-			activated = Data1.activated
+			keyCode = config1.keyCode,
+			integration = config1.integration,
+			activated = config1.activated
 		})
 	end
 	ServiceModule:registerShortcut({
@@ -217,6 +230,7 @@ function registerShortcuts()
 						FocusNavigationStore.unfocusChatInputBar()
 					end, "chat")
 				end
+				return
 			elseif FFlagConsoleChatUseChromeFocusUtils and FocusNavigationStore.getChatInputBarFocused(false) then
 				FocusUtils.FocusOnChrome(function()
 					-- upvalues: FocusNavigationStore (upval)
@@ -224,6 +238,8 @@ function registerShortcuts()
 				end, "chat")
 				ChatSelectorModule:SetVisible(false)
 				GameSettings.ChatVisible = false
+				
+				return
 			else
 				ChatSelectorModule:SetVisible(true)
 				GameSettings.ChatVisible = true
@@ -254,6 +270,8 @@ function registerShortcuts()
 				SettingsHubModule:SetVisibility(true)
 			elseif not GetSideSheetVisibilityFunction() then
 				ToggleSideSheetFunction(true)
+				
+				return
 			end
 		end
 	})

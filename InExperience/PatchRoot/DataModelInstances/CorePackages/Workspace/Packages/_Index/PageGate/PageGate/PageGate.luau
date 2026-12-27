@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local SignalWithModule = require(script.Parent.signalWith)
-local Data = {
+﻿local SignalWithModule = require(script.Parent.signalWith)
+local config = {
 	isEnabled = function()
 		return game:GetEngineFeature("PageMilestoneSignalEnabled")
 	end,
@@ -31,7 +28,7 @@ return {
 		SurfaceReady = "SurfaceReady"
 	},
 	signal = function(p1, p2)
-		-- upvalues: SignalWithModule (copy), Data (copy)
-		SignalWithModule(Data, p1, p2)
+		-- upvalues: SignalWithModule (copy), config (copy)
+		SignalWithModule(config, p1, p2)
 	end
 }

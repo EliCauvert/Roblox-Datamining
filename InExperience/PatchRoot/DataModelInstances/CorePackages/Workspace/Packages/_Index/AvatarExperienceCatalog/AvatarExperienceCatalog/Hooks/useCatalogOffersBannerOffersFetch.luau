@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
@@ -41,7 +38,7 @@ return function(p1, p2)
 			
 			local Connection = nil
 			
-			local function bindUserIdSignal() --[[ Line: 104 | Recovered 2 calls inlined by the compiler ]]
+			local function _()
 				-- upvalues: Connection (ref), Players (upval), handle (copy)
 				if Connection then
 					Connection:Disconnect()
@@ -54,11 +51,26 @@ return function(p1, p2)
 				end
 			end
 			
+			if Connection then
+				Connection:Disconnect()
+				Connection = nil
+			end
+			local LocalPlayer = Players.LocalPlayer
 			
-			bindUserIdSignal()
+			if LocalPlayer ~= nil then
+				Connection = LocalPlayer:GetPropertyChangedSignal("UserId"):Connect(handle)
+			end
 			local Connection1 = Players:GetPropertyChangedSignal("LocalPlayer"):Connect(function()
-				-- upvalues: Connection (ref), Players (upval), handle (copy), bindUserIdSignal (copy)
-				bindUserIdSignal()
+				-- upvalues: Connection (ref), Players (upval), handle (copy)
+				if Connection then
+					Connection:Disconnect()
+					Connection = nil
+				end
+				local LocalPlayer = Players.LocalPlayer
+				
+				if LocalPlayer ~= nil then
+					Connection = LocalPlayer:GetPropertyChangedSignal("UserId"):Connect(handle)
+				end
 				handle()
 			end)
 			
@@ -78,11 +90,7 @@ return function(p1, p2)
 	else
 		ReactModule.useEffect(function()
 			-- upvalues: p1 (copy), p2 (copy)
-			if p1.getHasCompletedOffersFetch(false) or p1.getOffersFetchInProgress(false) then
-				return function() end
-			else
-				return p1.fetchOffers(p2)
-			end
+			return if p1.getHasCompletedOffersFetch(false) or p1.getOffersFetchInProgress(false) then function() end else p1.fetchOffers(p2)
 		end, { p2, p1 })
 	end
 	local UseRefResult = ReactModule.useRef(true)

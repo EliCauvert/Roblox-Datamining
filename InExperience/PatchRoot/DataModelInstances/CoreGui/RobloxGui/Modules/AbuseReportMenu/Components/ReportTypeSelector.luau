@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CorePackages = game:GetService("CorePackages")
 local AppFonts = require(CorePackages.Workspace.Packages.Style).AppFonts
 local UIBloxModule = require(CorePackages.Packages.UIBlox)

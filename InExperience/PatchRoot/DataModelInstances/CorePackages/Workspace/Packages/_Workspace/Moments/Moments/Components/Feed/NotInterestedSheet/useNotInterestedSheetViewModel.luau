@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local _ = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
@@ -56,6 +53,8 @@ return function(p1)
 		
 		if Success then
 			UseFeedResult.removeCurrentItem()
+			
+			return
 		else
 			warn("Failed to log NotInterested action event", Result)
 		end
@@ -64,6 +63,8 @@ return function(p1)
 		-- upvalues: UseStateResult2 (copy), UseResult (copy), OnCloseFunction (copy)
 		if p2 == "other" then
 			UseStateResult2(true)
+			
+			return
 		else
 			UseResult(p2, nil)
 			OnCloseFunction()

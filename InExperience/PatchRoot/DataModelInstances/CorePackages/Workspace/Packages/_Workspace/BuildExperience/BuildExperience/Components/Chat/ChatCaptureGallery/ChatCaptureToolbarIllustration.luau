@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Icon = FoundationModule.Icon
@@ -9,7 +6,7 @@ local View = FoundationModule.View
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local List = {
+local list = {
 	{ key = "Chat", icon = IconName.Nebula },
 	{ key = "Select", icon = IconName.CursorStars },
 	{
@@ -19,32 +16,32 @@ local List = {
 	},
 	{ key = "Publish", icon = IconName.ArrowUpRightFromSquare }
 }
-local Config = {
+local config = {
 	bottomBar = Vector2.new(124, 220),
 	sideRail = Vector2.new(220, 124),
 	floating = Vector2.new(240, 170)
 }
 
 local function renderButtons()
-	-- upvalues: List (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy)
+	-- upvalues: list (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy)
 	local Elements = {}
 	
-	for LayoutOrder, Value in List do
-		Elements[Value.key] = ReactModule.createElement(View, {
+	for LayoutOrder, value in list do
+		Elements[value.key] = ReactModule.createElement(View, {
 			LayoutOrder = LayoutOrder,
 			tag = {
 				["row align-x-center align-y-center size-600-600 radius-small"] = true,
-				["bg-action-emphasis"] = Value.isHighlighted == true
+				["bg-action-emphasis"] = value.isHighlighted == true
 			},
-			testId = `ChatCaptureToolbarIllustration.{Value.key}`
+			testId = `ChatCaptureToolbarIllustration.{value.key}`
 		}, {
 			Icon = ReactModule.createElement(Icon, {
-				name = Value.icon,
+				name = value.icon,
 				size = IconSize.XSmall,
 				tag = {
 					["auto-xy"] = true,
-					["content-action-emphasis"] = Value.isHighlighted == true,
-					["content-default"] = Value.isHighlighted ~= true
+					["content-action-emphasis"] = value.isHighlighted == true,
+					["content-default"] = value.isHighlighted ~= true
 				}
 			})
 		})
@@ -79,21 +76,17 @@ local function renderEdgeBar(Layout)
 	})
 end
 
-local function renderToolbar(p1)
+local function _(p1)
 	-- upvalues: renderEdgeBar (copy), ReactModule (copy), View (copy), renderButtons (copy)
-	if p1 == "floating" then
-		return ReactModule.createElement(View, {
-			tag = "col align-x-center gap-xxsmall position-center-right anchor-center-right auto-xy padding-xxsmall radius-small bg-surface-100",
-			testId = "ChatCaptureToolbarIllustration.Floating"
-		}, (renderButtons()))
-	else
-		return renderEdgeBar(p1)
-	end
+	return if p1 == "floating" then ReactModule.createElement(View, {
+		tag = "col align-x-center gap-xxsmall position-center-right anchor-center-right auto-xy padding-xxsmall radius-small bg-surface-100",
+		testId = "ChatCaptureToolbarIllustration.Floating"
+	}, (renderButtons())) else renderEdgeBar(p1)
 end
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), Config (copy), ReactModule (copy), View (copy), renderEdgeBar (copy), renderButtons (copy)
-	local ScaledSetting = Config[Frame.layout] * UseTokensFunction().Config.UI.Scale
+	-- upvalues: UseTokensFunction (copy), config (copy), ReactModule (copy), View (copy), renderEdgeBar (copy), renderButtons (copy)
+	local ScaledEntry = config[Frame.layout] * UseTokensFunction().Config.UI.Scale
 	local Layout = Frame.layout
 	
 	return ReactModule.createElement(View, {
@@ -104,7 +97,7 @@ return function(Frame)
 		Device = ReactModule.createElement(View, {
 			tag = "stroke-thick stroke-emphasis radius-large clip bg-shift-200",
 			testId = "ChatCaptureToolbarIllustration.Device",
-			Size = UDim2.fromOffset(ScaledSetting.X, ScaledSetting.Y)
+			Size = UDim2.fromOffset(ScaledEntry.X, ScaledEntry.Y)
 		}, {
 			ToolbarArea = ReactModule.createElement(View, {
 				tag = {

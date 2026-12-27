@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local UseLocalizationFunction = require(script:FindFirstAncestor("InExperienceShop").Parent.Localization).Hooks.useLocalization
+﻿local UseLocalizationFunction = require(script:FindFirstAncestor("InExperienceShop").Parent.Localization).Hooks.useLocalization
 
 return function(Description, p1)
 	-- upvalues: UseLocalizationFunction (copy)

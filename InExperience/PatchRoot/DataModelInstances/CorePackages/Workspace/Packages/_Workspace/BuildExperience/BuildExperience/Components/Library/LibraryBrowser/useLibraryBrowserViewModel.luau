@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -17,9 +14,9 @@ local UseLibraryTilePlaybackModule = require(script.Parent.Parent.useLibraryTile
 local GetLibraryTileSoundIdModule = require(script.Parent.Parent.getLibraryTileSoundId)
 local FFlagBuildExperienceLibraryTilePlaybackModule = require(BuildExperience.Flags.FFlagBuildExperienceLibraryTilePlayback)
 
-local function useCarousel(Library, UseSignalStateResult, Str, Query)
+local function useCarousel(Library, UseSignalStateResult, p1, Query)
 	-- upvalues: UseLibraryItemsModule (copy), ReactModule (copy)
-	local UseLibraryItemsModuleResult, UseLibraryItemsModuleResult2, UseLibraryItemsModuleResult3 = UseLibraryItemsModule(Library, UseSignalStateResult, Str, Query, 6)
+	local UseLibraryItemsModuleResult, UseLibraryItemsModuleResult2, UseLibraryItemsModuleResult3 = UseLibraryItemsModule(Library, UseSignalStateResult, p1, Query, 6)
 	
 	return {
 		items = UseLibraryItemsModuleResult,
@@ -41,12 +38,12 @@ return function(p1)
 	local Model = useCarousel(p1.library, UseSignalStateResult, "Model", Query)
 	local Image = useCarousel(p1.library, UseSignalStateResult, "Image", Query)
 	local Sound = useCarousel(p1.library, UseSignalStateResult, "Sound", Query)
-	local Data = { Model = Model, Image = Image, Sound = Sound }
+	local config = { Model = Model, Image = Image, Sound = Sound }
 	local List = {}
 	
-	for _, Entry in Data do
-		for _, Item in Entry.items do
-			table.insert(List, Item)
+	for _, value in config do
+		for _, item in value.items do
+			table.insert(List, item)
 		end
 	end
 	local Ready: string = if p1.isReady then "Ready" else "Loading"
@@ -55,8 +52,8 @@ return function(p1)
 	if FFlagBuildExperienceLibraryTilePlaybackModule then
 		local VisibleSoundIds = {}
 		
-		for _, Item1 in Sound.items do
-			local LibraryTileSoundIdModule = GetLibraryTileSoundIdModule(Item1)
+		for _, item1 in Sound.items do
+			local LibraryTileSoundIdModule = GetLibraryTileSoundIdModule(item1)
 			
 			if LibraryTileSoundIdModule ~= nil then
 				table.insert(VisibleSoundIds, LibraryTileSoundIdModule)
@@ -70,30 +67,32 @@ return function(p1)
 	end
 	local Categories = {}
 	
-	for _, Value in LibraryCategoriesModule.fromItems(List, UseLibraryStringsModuleResult) do
-		local Entry1 = Data[Value.itemKind]
+	for _, value1 in LibraryCategoriesModule.fromItems(List, UseLibraryStringsModuleResult) do
+		local Entry = config[value1.itemKind]
 		local Items = {}
 		
-		for _, Item2 in Entry1.items do
-			local LibraryTileSoundIdModule = if v1 == nil then nil else GetLibraryTileSoundIdModule(Item2)
+		for _, item2 in Entry.items do
+			local LibraryTileSoundIdModule = if v1 == nil then nil else GetLibraryTileSoundIdModule(item2)
 			table.insert(Items, {
-				tileKey = `library-item-{Item2.id}`,
-				itemId = Item2.id,
-				itemKind = Item2.kind,
-				isFolder = Item2.className == "Folder",
-				folderPreview = GetFolderPreviewModule(Item2, UseSignalStateResult),
-				displayName = Item2.displayName,
+				tileKey = `library-item-{item2.id}`,
+				itemId = item2.id,
+				itemKind = item2.kind,
+				isFolder = item2.className == "Folder",
+				folderPreview = GetFolderPreviewModule(item2, UseSignalStateResult),
+				displayName = item2.displayName,
 				unavailableText = UseLibraryStringsModuleResult.modelUnavailable,
-				thumbnail = Item2.image,
-				model = Item2.model,
+				thumbnail = item2.image,
+				model = item2.model,
 				onActivated = if p1.onOpenItem == nil and p1.onOpenCategory == nil then nil else function()
-					-- upvalues: Item2 (copy), p1 (copy)
-					if Item2.className == "Folder" then
+					-- upvalues: item2 (copy), p1 (copy)
+					if item2.className == "Folder" then
 						if p1.onOpenCategory ~= nil then
-							p1.onOpenCategory(Item2.kind, Item2.id, Item2.displayName, Item2.id)
+							p1.onOpenCategory(item2.kind, item2.id, item2.displayName, item2.id)
+							
+							return
 						end
 					elseif p1.onOpenItem ~= nil then
-						p1.onOpenItem(Item2.id, Item2.kind)
+						p1.onOpenItem(item2.id, item2.kind)
 					end
 				end,
 				isSoundPlaying = if v1 == nil or LibraryTileSoundIdModule == nil then nil else v1.playingSoundId == LibraryTileSoundIdModule,
@@ -104,16 +103,16 @@ return function(p1)
 			})
 		end
 		table.insert(Categories, {
-			categoryKey = Value.key,
-			itemKind = Value.itemKind,
-			title = Value.title,
+			categoryKey = value1.key,
+			itemKind = value1.itemKind,
+			title = value1.title,
 			items = Items,
 			status = Ready,
-			hasMore = Entry1.hasMore,
-			onScrollChanged = Entry1.onScrollChanged,
+			hasMore = Entry.hasMore,
+			onScrollChanged = Entry.onScrollChanged,
 			onOpenCategory = if p1.onOpenCategory == nil then nil else function()
-				-- upvalues: p1 (copy), Value (copy)
-				p1.onOpenCategory(Value.itemKind, Value.key, Value.title)
+				-- upvalues: p1 (copy), value1 (copy)
+				p1.onOpenCategory(value1.itemKind, value1.key, value1.title)
 			end
 		})
 	end

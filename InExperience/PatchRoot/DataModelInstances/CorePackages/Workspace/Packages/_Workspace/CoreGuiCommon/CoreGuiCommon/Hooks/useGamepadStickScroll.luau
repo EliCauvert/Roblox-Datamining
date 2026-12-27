@@ -1,26 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("CoreGuiCommon").Parent
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local RunService = game:GetService("RunService")
-local ReactModule = require(Parent.React)
+local ReactModule = require(script:FindFirstAncestor("CoreGuiCommon").Parent.React)
 
-local function normalizeStickY(Value: number): number --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
+local function _(Value: number): number
 	local Magnitude = math.abs(Value)
 	
 	return if Magnitude <= 0.2 then 0 else math.sign(Value) * (Magnitude - 0.2) / 0.8
 end
 
-local function scrollByStick(ScrollFrame, Y: number, Scale)
-	-- upvalues: normalizeStickY (copy)
+local function scrollByStick(ScrollFrame, Value: number, p1)
 	local Largest = math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y)
 	
 	if Largest == 0 then return end
-	local NormalizeStickYResult: number = normalizeStickY(Y)
+	local Magnitude = math.abs(Value)
+	local SignRatio: number = if Magnitude <= 0.2 then 0 else math.sign(Value) * (Magnitude - 0.2) / 0.8
 	
-	if NormalizeStickYResult ~= 0 then
-		ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, (math.clamp(ScrollFrame.CanvasPosition.Y + Scale * -NormalizeStickYResult * 1000, 0, Largest)))
+	if SignRatio ~= 0 then
+		ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, (math.clamp(ScrollFrame.CanvasPosition.Y + p1 * -SignRatio * 1000, 0, Largest)))
+		
+		return
 	end
 end
 

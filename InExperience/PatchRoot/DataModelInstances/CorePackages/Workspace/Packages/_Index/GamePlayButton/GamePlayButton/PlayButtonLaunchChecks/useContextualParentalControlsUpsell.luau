@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.5ms ]]
-
-local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local _ = require(GamePlayButton.PlayButtonTypes)
 local FetchGamePlayButtonDataModule = require(GamePlayButton.FetchGamePlayButtonData)
 local PlayButtonUpsellBodyModule = require(GamePlayButton.PlayButtonUpsellBody)
@@ -53,21 +50,21 @@ local function parseContentMaturityMappingString(Text: string)
 	if Text == "" then
 		return {}
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Value in string.split(Text, ",") do
-		local Parts = string.split(Value, "=")
+	for _, value in string.split(Text, ",") do
+		local Parts = string.split(value, "=")
 		
 		if #Parts == 2 and Parts[1] ~= "" and Parts[2] ~= "" then
-			T[Parts[1]] = Parts[2]
+			t[Parts[1]] = Parts[2]
 		else
 			error(`Invalid content maturity mapping string {Text}`)
 		end
 	end
-	return T
+	return t
 end
 
-local function safeParseContentMaturityMappingString(p1)
+local v1 = (function(p1)
 	-- upvalues: parseContentMaturityMappingString (copy), FlaggedMutedErrorFunction (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: parseContentMaturityMappingString (upval), p1 (copy)
@@ -81,9 +78,7 @@ local function safeParseContentMaturityMappingString(p1)
 		
 		return {}
 	end
-end
-
-local v1 = safeParseContentMaturityMappingString((game:DefineFastString("LuaAppUpsellMaturityRatingToSettingMapping", "mild=NinePlus,moderate=ThirteenPlus,restricted=SeventeenPlus,unrated=ThirteenPlus")))
+end)((game:DefineFastString("LuaAppUpsellMaturityRatingToSettingMapping", "mild=NinePlus,moderate=ThirteenPlus,restricted=SeventeenPlus,unrated=ThirteenPlus")))
 
 return function(UniverseId, Callback, PageName)
 	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), AppEventIngestService (copy), UseDispatchFunction (copy), FFlagLuaAppGameJoinVpcUseUfoModule (copy), AmpUpsellModule (copy), UseSelectorFunction (copy), GameHydrationReactModule (copy), UseLocalizationFunction (copy), FFlagLuaAppParentApprovedExperiences (copy), ReactModule (copy), OpenAmpWizardContainerFunction (copy), FFlagLuaAppPlayButtonAmpAgeCheckFlow (copy), FFlagLuaAppVpcUpsellNamespace (copy), FFlagLuaAppPlayButtonWizardCloseDelay (copy), FFlagEnablePlayButtonWizardVPCPrologueModule (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), OpenPlayButtonUpsellDialogFunction (copy), OpenCloseOnlyInteractiveAlertFunction (copy), NavigateBackFunction (copy), CloseCentralOverlayFunction (copy), FetchGamePlayButtonDataModule (copy), AuthButtonClickFunction (copy), PlayButtonUpsellBodyModule (copy), FFlagLuaAppPlayButtonOdpEventUniverseIdModule (copy), FStringLuaAppVpcAccountManagementAmpNameSpace (copy), FStringLuaAppVpcSettingsChangeAmpNameSpace (copy), GetFFlagEnableAmpWizardVPCNavigationFixFunction (copy), UnlockPlayIntentFunction (copy), PlayabilityStatusEnum (copy), FFlagLuaAppParentUpsellPolicy (copy), UseAppPolicyFunction (copy), FetchUserSettingsAndOptionsFunction (copy), FlaggedMutedErrorFunction (copy), v1 (copy), LoggingProtocolModule (copy), UnknownUpsellErrorEventHundredthsPercent (copy), DashModule (copy), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (copy), DelayedAmpWizardCompletionCallbackOverrideModule (copy), FIntLuaAppPlayButtonWizardCloseDelayMs (copy)
@@ -91,15 +86,14 @@ return function(UniverseId, Callback, PageName)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppEventIngestService)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseVpcLauncherResult = if FFlagLuaAppGameJoinVpcUseUfoModule then AmpUpsellModule.useVpcLauncher() else nil
+	local UseGameInfoResult = GameHydrationReactModule.useGameInfo(UniverseId)
+	local ContentMaturity = UseGameInfoResult and UseGameInfoResult.contentMaturity
 	local UseSelectorResult = UseSelectorFunction(function(p1)
 		-- upvalues: UniverseId (copy)
 		local AgeRecommendation = p1.AgeRecommendations[UniverseId]
 		
 		return if AgeRecommendation and AgeRecommendation.summary and AgeRecommendation.summary.ageRecommendation and AgeRecommendation.summary.ageRecommendation.contentMaturity then AgeRecommendation.summary.ageRecommendation.contentMaturity else nil
-	end)
-	local UseGameInfoResult = GameHydrationReactModule.useGameInfo(UniverseId)
-	local ContentMaturity = UseGameInfoResult and UseGameInfoResult.contentMaturity
-	local UseSelectorResult1 = UseSelectorResult or ContentMaturity
+	end) or ContentMaturity
 	local UseLocalizationResult = UseLocalizationFunction({
 		unplayableTitleText = "Feature.ExperienceDetails.RestrictedUnplayableModal.Label.Title",
 		unplayableBodyText = "Feature.ExperienceDetails.RestrictedUnplayableModal.Label.Body",
@@ -119,7 +113,7 @@ return function(UniverseId, Callback, PageName)
 	end, { UseDispatchResult })
 	local UseResult1 = ReactModule.useCallback(function(FeatureName, LocalizationStrings, OnCloseModal, OnCancelled)
 		-- upvalues: AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-		local Data = {
+		local config = {
 			name = AppPage.AccountSettingsUpsell,
 			extraProps = {
 				featureName = FeatureName,
@@ -130,9 +124,11 @@ return function(UniverseId, Callback, PageName)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data), true)
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config), true)
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data, true))
+			UseDispatchResult(NavigateDownFunction(config, true))
 		end
 	end, { UseDispatchResult })
 	local UseResult2 = ReactModule.useCallback(function(p1, p2, p3, p4, p5, p6, p7)
@@ -147,6 +143,8 @@ return function(UniverseId, Callback, PageName)
 		-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval)
 		if FFlagSignalsNavP3Dispatch then
 			NavigationCommands.back(true)
+			
+			return
 		else
 			UseDispatchResult(NavigateBackFunction(true))
 		end
@@ -210,7 +208,7 @@ return function(UniverseId, Callback, PageName)
 		end
 		local CanApproveExperience: string = if FFlagLuaAppParentApprovedExperiences then "CanApproveExperience" else "CanChangeSetting"
 		local FStringLuaAppVpcAccountManagementAmpNameSpace1 = if FFlagLuaAppVpcUpsellNamespace then if FFlagLuaAppParentApprovedExperiences then FStringLuaAppVpcAccountManagementAmpNameSpace else FStringLuaAppVpcSettingsChangeAmpNameSpace else nil
-		local Data = if FFlagLuaAppParentApprovedExperiences then {
+		local Config = if FFlagLuaAppParentApprovedExperiences then {
 			experienceManagementAction = "Approve",
 			universeId = UniverseId
 		} else { contentAgeRestriction = ContentAgeRestriction }
@@ -221,21 +219,23 @@ return function(UniverseId, Callback, PageName)
 			UseVpcLauncherResult({
 				request = {
 					requestType = if FFlagLuaAppParentApprovedExperiences then "ManageExperience" else "UpdateUserSetting",
-					requestDetails = Data
+					requestDetails = Config
 				},
 				legacy = {
 					entryPointEventCtx = "gameJoinContentMaturityLock",
 					featureName = CanApproveExperience,
 					nameSpace = FStringLuaAppVpcAccountManagementAmpNameSpace1,
-					recourseData = Data,
+					recourseData = Config,
 					completionCallback = UseResult1,
 					usePrologue = if PrologueOptions then true else nil,
 					prologueOptions = PrologueOptions
 				},
 				onComplete = UseResult6
 			})
+			
+			return
 		else
-			UseResult(CanApproveExperience, UseResult1, Data, "gameJoinContentMaturityLock", nil, FStringLuaAppVpcAccountManagementAmpNameSpace1, nil, PrologueOptions)
+			UseResult(CanApproveExperience, UseResult1, Config, "gameJoinContentMaturityLock", nil, FStringLuaAppVpcAccountManagementAmpNameSpace1, nil, PrologueOptions)
 		end
 	end, {
 		UseResult,
@@ -284,25 +284,27 @@ return function(UniverseId, Callback, PageName)
 	}) else nil
 	
 	return ReactModule.useCallback(function(p1)
-		-- upvalues: FFlagLuaAppParentUpsellPolicy (upval), UseAppPolicyResult (ref), Callback (copy), UseResult11 (copy), FetchUserSettingsAndOptionsFunction (upval), UseRoactServiceResult (copy), UseSelectorResult1 (copy), FlaggedMutedErrorFunction (upval), v1 (upval), LoggingProtocolModule (upval), UnknownUpsellErrorEventHundredthsPercent (upval), UniverseId (copy), DashModule (upval), UseAppPolicyResult1 (copy), UseResult3 (copy), UseLocalizationResult (copy), UseResult5 (copy), UseResult1 (copy), UseResult7 (copy), FFlagEnablePlayButtonWizardVPCPrologueModule (upval), UseResult10 (copy), UseResult9 (ref), UseResult2 (copy), UseResult8 (copy), UseResult (copy), FFlagLuaAppPlayButtonAmpAgeCheckFlow (upval), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (upval), UseResult6 (copy), PageName (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (upval), FFlagLuaAppPlayButtonWizardCloseDelay (upval), DelayedAmpWizardCompletionCallbackOverrideModule (upval), FIntLuaAppPlayButtonWizardCloseDelayMs (upval)
+		-- upvalues: FFlagLuaAppParentUpsellPolicy (upval), UseAppPolicyResult (ref), Callback (copy), UseResult11 (copy), FetchUserSettingsAndOptionsFunction (upval), UseRoactServiceResult (copy), UseSelectorResult (copy), FlaggedMutedErrorFunction (upval), v1 (upval), LoggingProtocolModule (upval), UnknownUpsellErrorEventHundredthsPercent (upval), UniverseId (copy), DashModule (upval), UseAppPolicyResult1 (copy), UseResult3 (copy), UseLocalizationResult (copy), UseResult5 (copy), UseResult1 (copy), UseResult7 (copy), FFlagEnablePlayButtonWizardVPCPrologueModule (upval), UseResult10 (copy), UseResult9 (ref), UseResult2 (copy), UseResult8 (copy), UseResult (copy), FFlagLuaAppPlayButtonAmpAgeCheckFlow (upval), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (upval), UseResult6 (copy), PageName (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (upval), FFlagLuaAppPlayButtonWizardCloseDelay (upval), DelayedAmpWizardCompletionCallbackOverrideModule (upval), FIntLuaAppPlayButtonWizardCloseDelayMs (upval)
 		if FFlagLuaAppParentUpsellPolicy and not UseAppPolicyResult then
 			Callback(p1)
 			UseResult11("GameLaunch")
+			
+			return
 		else
 			FetchUserSettingsAndOptionsFunction(UseRoactServiceResult):andThen(function(Result)
-				-- upvalues: UseSelectorResult1 (upval), FlaggedMutedErrorFunction (upval), Callback (upval), p1 (copy), UseResult11 (upval), v1 (upval), LoggingProtocolModule (upval), UnknownUpsellErrorEventHundredthsPercent (upval), UniverseId (upval), DashModule (upval), UseAppPolicyResult1 (upval), UseResult3 (upval), UseLocalizationResult (upval), UseResult5 (upval), UseResult1 (upval), UseResult7 (upval), FFlagEnablePlayButtonWizardVPCPrologueModule (upval), UseResult10 (upval), UseResult9 (upval), UseResult2 (upval), UseResult8 (upval), UseResult (upval), FFlagLuaAppPlayButtonAmpAgeCheckFlow (upval), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (upval), UseResult6 (upval), PageName (upval), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (upval), FFlagLuaAppPlayButtonWizardCloseDelay (upval), DelayedAmpWizardCompletionCallbackOverrideModule (upval), FIntLuaAppPlayButtonWizardCloseDelayMs (upval)
+				-- upvalues: UseSelectorResult (upval), FlaggedMutedErrorFunction (upval), Callback (upval), p1 (copy), UseResult11 (upval), v1 (upval), LoggingProtocolModule (upval), UnknownUpsellErrorEventHundredthsPercent (upval), UniverseId (upval), DashModule (upval), UseAppPolicyResult1 (upval), UseResult3 (upval), UseLocalizationResult (upval), UseResult5 (upval), UseResult1 (upval), UseResult7 (upval), FFlagEnablePlayButtonWizardVPCPrologueModule (upval), UseResult10 (upval), UseResult9 (upval), UseResult2 (upval), UseResult8 (upval), UseResult (upval), FFlagLuaAppPlayButtonAmpAgeCheckFlow (upval), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (upval), UseResult6 (upval), PageName (upval), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (upval), FFlagLuaAppPlayButtonWizardCloseDelay (upval), DelayedAmpWizardCompletionCallbackOverrideModule (upval), FIntLuaAppPlayButtonWizardCloseDelayMs (upval)
 				local ContentAgeRestriction = Result.contentAgeRestriction
 				
-				if not ContentAgeRestriction or not UseSelectorResult1 then
-					FlaggedMutedErrorFunction("ExperienceParentalControlsUpsellUnknownContentMaturityRating", `Unknown content maturity rating {UseSelectorResult1} or age restriction setting {ContentAgeRestriction} for Contextual Parental Controls upsell on play button click`)
+				if not ContentAgeRestriction or not UseSelectorResult then
+					FlaggedMutedErrorFunction("ExperienceParentalControlsUpsellUnknownContentMaturityRating", `Unknown content maturity rating {UseSelectorResult} or age restriction setting {ContentAgeRestriction} for Contextual Parental Controls upsell on play button click`)
 					Callback(p1)
 					UseResult11("GameLaunch")
 					
 					return
 				end
-				assert(UseSelectorResult1, "Content maturity rating must be present to show correct upsell")
+				assert(UseSelectorResult, "Content maturity rating must be present to show correct upsell")
 				
-				if not v1[UseSelectorResult1] then
+				if not v1[UseSelectorResult] then
 					LoggingProtocolModule.default:logRobloxTelemetryEvent({
 						eventName = "ExperienceParentalControlsUpsellUnexpectedContentMaturityRating",
 						description = "Unexpected content maturity rating for Contextual Parental Controls upsell on play button click",
@@ -311,7 +313,7 @@ return function(UniverseId, Callback, PageName)
 						lastUpdated = { 25, 8, 26 }
 					}, { Enum.TelemetryStandardizedField.AddOsInfo }, {
 						eventName = "ExperienceParentalControlsUpsellUnexpectedContentMaturityRating",
-						contentMaturityRating = UseSelectorResult1,
+						contentMaturityRating = UseSelectorResult,
 						universeId = UniverseId
 					})
 					Callback(p1)
@@ -319,7 +321,7 @@ return function(UniverseId, Callback, PageName)
 					
 					return
 				end
-				local OptionValue = v1[UseSelectorResult1]
+				local OptionValue = v1[UseSelectorResult]
 				local FindResult = DashModule.find(ContentAgeRestriction.options, function(p2): boolean
 					-- upvalues: OptionValue (copy)
 					return if p2 and p2.option then p2.option.optionValue == OptionValue else false
@@ -367,7 +369,7 @@ return function(UniverseId, Callback, PageName)
 			end)
 		end
 	end, {
-		UseRoactServiceResult, UniverseId, Callback, UseSelectorResult1,
+		UseRoactServiceResult, UniverseId, Callback, UseSelectorResult,
 		UseDispatchResult, UseResult1, UseResult, UseResult3, UseResult2, UseResult10,
 		UseResult7, UseResult8, UseResult5,
 		if FFlagLuaAppPlayButtonAmpAgeCheckFlow then UseResult6 else nil, UseResult11,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
+﻿local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
 local Parent = NavigationRodux.Parent
 local CryoModule = require(Parent.Cryo)
 local GetActiveRoutesFunction = require(Parent.Navigation).getActiveRoutes
@@ -24,13 +21,10 @@ local function getTabNavigatorState(Route)
 	-- upvalues: ConstantsModule (copy), getTabNavigatorState (copy)
 	if Route.routeName == ConstantsModule.TempRnSwitchNavigatorName then
 		return Route
-	end
-	local Route1 = Route.routes[Route.index]
-	
-	if Route1.routes then
-		return getTabNavigatorState(Route1)
 	else
-		return nil
+		local Route1 = Route.routes[Route.index]
+		
+		return if Route1.routes then getTabNavigatorState(Route1) else nil
 	end
 end
 
@@ -53,8 +47,7 @@ return {
 			if FFlagAppIaHomeSubTab and Route.routes and Route.routeName == ConstantsModule.HomeContainerName then
 				Route = Route.routes[Route.index]
 			end
-			local LegacyPageFromRoactNavigationRoute = getLegacyPageFromRoactNavigationRoute(Route)
-			JoinResults[i] = CryoModule.List.join(JoinResults[i - 1] or {}, { LegacyPageFromRoactNavigationRoute })
+			JoinResults[i] = CryoModule.List.join(JoinResults[i - 1] or {}, { (getLegacyPageFromRoactNavigationRoute(Route)) })
 		end
 		return JoinResults
 	end,

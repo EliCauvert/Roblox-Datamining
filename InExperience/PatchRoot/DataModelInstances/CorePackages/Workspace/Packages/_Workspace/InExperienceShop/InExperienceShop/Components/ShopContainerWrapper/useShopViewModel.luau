@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.9ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -23,10 +20,10 @@ local ResolveItemForSelectionFunction = ShopItemSelectionModule.resolveItemForSe
 local UseShopOfferChipModule = require(InExperienceShop.Hooks.useShopOfferChip)
 local InExperienceOffersModule = require(Parent.InExperienceOffers)
 local FFlagHideHeaderForBuyRobuxInExperienceShop = SharedFlagsModule.FFlagHideHeaderForBuyRobuxInExperienceShop
-local Config = { homeLabel = "CommonUI.Features.Label.Home" }
+local config = { homeLabel = "CommonUI.Features.Label.Home" }
 local _ = require(script.Parent.ShopView)
 
-local function isQueryValid(Text: string): boolean
+local function _(Text: string): boolean
 	-- upvalues: ConstantsModule (copy)
 	local _, Replaced2 = string.gsub(Text, " ", "")
 	
@@ -36,9 +33,9 @@ end
 local Callback = nil
 
 local function useShopViewModel(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), Config (copy), SignalsReactModule (copy), GetInExperienceShopStoreModule (copy), FFlagShopRobuxPurchaseCompletionModalModule (copy), ReactModule (copy), FormatPriceModule (copy), FFlagCloseShopOnTrialRedemptionModule (copy), Callback (ref), IsSideSheetEnabledModule (copy), FFlagHideHeaderForBuyRobuxInExperienceShop (copy), ResolveItemForSelectionFunction (copy), ShopItemSelectionModule (copy), ConstantsModule (copy), SharedFlagsModule (copy), FFlagEnableContentPersonalizationForExperienceShopModule (copy), Parent (copy), AbuseVectorModule (copy), UseShopReportOverflowModule (copy), UseShopOfferChipModule (copy), InExperienceOffersModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), SignalsReactModule (copy), GetInExperienceShopStoreModule (copy), FFlagShopRobuxPurchaseCompletionModalModule (copy), ReactModule (copy), FormatPriceModule (copy), FFlagCloseShopOnTrialRedemptionModule (copy), Callback (ref), IsSideSheetEnabledModule (copy), FFlagHideHeaderForBuyRobuxInExperienceShop (copy), ResolveItemForSelectionFunction (copy), ShopItemSelectionModule (copy), ConstantsModule (copy), SharedFlagsModule (copy), FFlagEnableContentPersonalizationForExperienceShopModule (copy), Parent (copy), AbuseVectorModule (copy), UseShopReportOverflowModule (copy), UseShopOfferChipModule (copy), InExperienceOffersModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetInExperienceShopStoreModule)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseSignalStateResult.getCategories)
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(UseSignalStateResult.getSections)
@@ -78,10 +75,9 @@ local function useShopViewModel(p1)
 		local UseRefResult = ReactModule.useRef(UseSignalStateResult7)
 		ReactModule.useEffect(function()
 			-- upvalues: UseRefResult (copy), UseSignalStateResult7 (copy), UseSignalStateResult8 (copy), p1 (copy)
-			local Current = UseRefResult.current
 			UseRefResult.current = UseSignalStateResult7
 			
-			if Current < UseSignalStateResult7 and UseSignalStateResult8 then
+			if UseRefResult.current < UseSignalStateResult7 and UseSignalStateResult8 then
 				p1.toggleWindow()
 			end
 		end, {
@@ -99,10 +95,10 @@ local function useShopViewModel(p1)
 		-- upvalues: UseMemoResult (copy), HomeLabel (copy)
 		local Buffer = table.create(#UseMemoResult.categories)
 		
-		for i, Category in UseMemoResult.categories do
+		for i, category in UseMemoResult.categories do
 			Buffer[i] = {
-				id = Category.id,
-				text = if Category.id == "home" then HomeLabel else Category.name
+				id = category.id,
+				text = if category.id == "home" then HomeLabel else category.name
 			}
 		end
 		return Buffer
@@ -113,9 +109,9 @@ local function useShopViewModel(p1)
 		if not IsSideSheetEnabledModule then
 			return nil
 		end
-		for _, Category in UseMemoResult.categories do
-			if Category.name == "Robux" then
-				return Category.id
+		for _, category in UseMemoResult.categories do
+			if category.name == "Robux" then
+				return category.id
 			end
 		end
 		return nil
@@ -144,13 +140,15 @@ local function useShopViewModel(p1)
 		if #Categories ~= 0 then
 			UseStateResult2(function(Id)
 				-- upvalues: Categories (copy)
-				for _, Category in Categories do
-					if Category.id == Id then
+				for _, category in Categories do
+					if category.id == Id then
 						return Id
 					end
 				end
 				return Categories[1].id
 			end)
+			
+			return
 		end
 	end, { UseMemoResult.categories })
 	ReactModule.useEffect(function()
@@ -180,10 +178,10 @@ local function useShopViewModel(p1)
 			local Flag = false
 			local Flag1 = false
 			
-			for _, Category in UseMemoResult.categories do
-				if Category.name == "CommonUI.Features.Label.Home" then
+			for _, category in UseMemoResult.categories do
+				if category.name == "CommonUI.Features.Label.Home" then
 					Flag = true
-				elseif Category.name == "Robux" then
+				elseif category.name == "Robux" then
 					Flag1 = true
 				end
 			end
@@ -223,21 +221,24 @@ local function useShopViewModel(p1)
 		-- upvalues: UseStateResult4 (copy), ConstantsModule (upval), UseStateResult2_4 (copy)
 		local _, Replaced2 = string.gsub(UseStateResult4, " ", "")
 		
-		if #UseStateResult4 - Replaced2 >= ConstantsModule.SEARCH_MIN_LENGTH then
-			local Flag = false
-			task.delay(ConstantsModule.SEARCH_DEBOUNCE_SECONDS, function()
-				-- upvalues: Flag (ref), UseStateResult2_4 (upval), UseStateResult4 (upval)
-				if not Flag then
-					UseStateResult2_4(UseStateResult4)
-				end
-			end)
-			
-			return function()
-				-- upvalues: Flag (ref)
-				Flag = true
-			end
-		else
+		if #UseStateResult4 - Replaced2 < ConstantsModule.SEARCH_MIN_LENGTH then
 			UseStateResult2_4("")
+			
+			return
+		end
+		local Flag = false
+		task.delay(ConstantsModule.SEARCH_DEBOUNCE_SECONDS, function()
+			-- upvalues: Flag (ref), UseStateResult2_4 (upval), UseStateResult4 (upval)
+			if not Flag then
+				UseStateResult2_4(UseStateResult4)
+				
+				return
+			end
+		end)
+		
+		return function()
+			-- upvalues: Flag (ref)
+			Flag = true
 		end
 	end, { UseStateResult4 })
 	local UseResult2 = ReactModule.useCallback(function(p2)
@@ -251,6 +252,8 @@ local function useShopViewModel(p1)
 		
 		if #Text - Replaced2 >= ConstantsModule.SEARCH_MIN_LENGTH then
 			UseStateResult2_4(Text)
+			
+			return
 		else
 			UseStateResult2_4("")
 		end
@@ -261,6 +264,8 @@ local function useShopViewModel(p1)
 		if ResolveItemForSelectionFunction(UseMemoResult.sections, p2, p3) ~= nil then
 			UseStateResult2_1(p2)
 			UseStateResult2_2(p3)
+			
+			return
 		end
 	end, { UseMemoResult.sections })
 	local UseResult5 = ReactModule.useCallback(function()
@@ -281,19 +286,9 @@ local function useShopViewModel(p1)
 	end, {})
 	local SetItemsPerRowFunction = UseSignalStateResult.setItemsPerRow
 	local UseStateResult7, UseStateResult2_6 = ReactModule.useState(false)
-	local UseResult8 = ReactModule.useCallback(function(Frame)
-		-- upvalues: ConstantsModule (upval), SetItemsPerRowFunction (copy), UseStateResult2_6 (copy)
-		local X = Frame.AbsoluteSize.X
-		
-		if X ~= 0 then
-			SetItemsPerRowFunction((math.max(ConstantsModule.MIN_COLUMNS, (math.min(ConstantsModule.ITEMS_PER_SECTION, (math.floor(X / ConstantsModule.MIN_TILE_WIDTH)))))))
-			UseStateResult2_6(X < ConstantsModule.COMPACT_BREAKPOINT_WIDTH)
-		end
-	end, { SetItemsPerRowFunction, UseStateResult2_6 })
-	local FFlagEnableReportingFlowForExperienceShop = SharedFlagsModule.FFlagEnableReportingFlowForExperienceShop
 	local ShowInContextPersonalizedRecommendationsInExperienceShop = if FFlagEnableContentPersonalizationForExperienceShopModule then require(Parent.UniversalAppPolicy).getAppFeaturePolicies().getShowInContextPersonalizedRecommendationsInExperienceShop() else false
 	local UseShopReportOverflowResult = UseShopReportOverflowModule.useShopReportOverflow({
-		isReportingEnabled = FFlagEnableReportingFlowForExperienceShop,
+		isReportingEnabled = SharedFlagsModule.FFlagEnableReportingFlowForExperienceShop,
 		isContentPersonalizationEnabled = if FFlagEnableContentPersonalizationForExperienceShopModule then ShowInContextPersonalizedRecommendationsInExperienceShop else nil,
 		buildReportSession = ReactModule.useCallback(function()
 			-- upvalues: AbuseVectorModule (upval)
@@ -327,7 +322,17 @@ local function useShopViewModel(p1)
 		onItemActivated = UseResult4,
 		onDetailsClose = UseResult5,
 		itemsPerRow = UseSignalStateResult3,
-		onAbsoluteSizeChanged = UseResult8,
+		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+			-- upvalues: ConstantsModule (upval), SetItemsPerRowFunction (copy), UseStateResult2_6 (copy)
+			local X = Frame.AbsoluteSize.X
+			
+			if X ~= 0 then
+				SetItemsPerRowFunction((math.max(ConstantsModule.MIN_COLUMNS, (math.min(ConstantsModule.ITEMS_PER_SECTION, (math.floor(X / ConstantsModule.MIN_TILE_WIDTH)))))))
+				UseStateResult2_6(X < ConstantsModule.COMPACT_BREAKPOINT_WIDTH)
+				
+				return
+			end
+		end, { SetItemsPerRowFunction, UseStateResult2_6 }),
 		isReportingEnabled = UseShopReportOverflowResult.isReportingEnabled,
 		isContentPersonalizationEnabled = UseShopReportOverflowResult.isContentPersonalizationEnabled,
 		isOverflowMenuOpen = UseShopReportOverflowResult.isOverflowMenuOpen,
@@ -341,17 +346,17 @@ local function useShopViewModel(p1)
 end
 
 Callback = function(UseSignalStateResult, Sections)
-	local T = {}
+	local t = {}
 	
-	for _, Section in Sections do
-		T[Section.id] = true
+	for _, section in Sections do
+		t[section.id] = true
 	end
-	local Enabled = #Sections > 0
+	local v1 = #Sections > 0
 	local Categories = {}
 	
-	for _, Value in UseSignalStateResult do
-		if T[Value.id] or Enabled then
-			table.insert(Categories, Value)
+	for _, value in UseSignalStateResult do
+		if t[value.id] or v1 then
+			table.insert(Categories, value)
 		end
 	end
 	return { categories = Categories, sections = Sections }

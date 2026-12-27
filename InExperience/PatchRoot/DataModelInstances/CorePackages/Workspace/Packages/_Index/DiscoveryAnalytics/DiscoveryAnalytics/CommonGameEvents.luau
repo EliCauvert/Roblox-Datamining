@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local DiscoveryAnalytics = script:FindFirstAncestor("DiscoveryAnalytics")
+﻿local DiscoveryAnalytics = script:FindFirstAncestor("DiscoveryAnalytics")
 local Parent = DiscoveryAnalytics.Parent
 local Players = game:GetService("Players")
 local LocalizationService = game:GetService("LocalizationService")
@@ -27,7 +24,7 @@ local FFlagLuaAppSduiHomePageSupport = SharedFlagsModule.FFlagLuaAppSduiHomePage
 return {
 	get = function(p1, p2, p3)
 		-- upvalues: AppPage (copy), FFlagEnableTopSongsSort (copy), FFlagLuaAppSduiHomePageSupport (copy), SetGamePlaySessionFunction (copy), SessionType (copy), LocalizationService (copy), GameDetailReferralModule (copy), FFlagProfilePlatformFavoritesEnableGameDetailAnalytics (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), PeopleListInteractionV2Module (copy), PeopleListViewGameDetailModule (copy), Players (copy), Context (copy), GamePlayIntentModule (copy), JoinGameInPlacesListModule (copy), OpenModalFromGameTileModule (copy), ButtonClickModule (copy), TouchSwipeModule (copy)
-		local Map = {
+		local config = {
 			[AppPage.Home] = "home",
 			[AppPage.Games] = "games",
 			[AppPage.SearchPage] = "gameSearch",
@@ -38,28 +35,28 @@ return {
 			HomeSortDetail = if FFlagLuaAppSduiHomePageSupport then "home" else nil
 		}
 		
-		local function getPageName(Chat) --[[ Line: 49 | Recovered 10 calls inlined by the compiler ]]
-			-- upvalues: Map (copy)
-			local Entry = Map[Chat]
+		local function _(p4)
+			-- upvalues: config (copy)
+			local Entry = config[p4]
 			
-			return if Entry then Entry else Chat
+			return if Entry then Entry else p4
 		end
 		
-		local function startGameDetailSourceSession() --[[ Line: 58 | Recovered 7 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval)
 			SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GameDetailSource, false)
 		end
 		
-		local function startGamePlayFromFriendsListSession() --[[ Line: 62 | Recovered 1 call inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval)
 			SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GamePlayFromFriendsList, true)
 		end
 		
 		local function reportGameDetailReferralWithId(Pg, Pid, GameSetTypeId, GameSetTargetId, SortPos, Pos, Tis, IsAd, p4, UniverseId, NavigationUniverseId, AppliedFilters, p5, IsSdui, PositionInRow, RowNumber, RowOnPage, HeroUnitId, LoadSource, TileType, SortSubId, AnalyticsData, p6)
-			-- upvalues: LocalizationService (upval), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), GameDetailReferralModule (upval), p3 (copy), startGameDetailSourceSession (copy)
+			-- upvalues: LocalizationService (upval), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), GameDetailReferralModule (upval), p3 (copy)
 			local RobloxLocaleId = LocalizationService.RobloxLocaleId
-			local p7 = p4 or ""
-			startGameDetailSourceSession()
+			local P18 = p4 or ""
+			SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GameDetailSource, false)
 			GameDetailReferralModule(p3, Pg, {
 				pg = Pg,
 				tis = Tis,
@@ -67,7 +64,7 @@ return {
 				pid = Pid,
 				ad = if IsAd then "yes" else "no",
 				isAd = IsAd,
-				nativeAdData = p7,
+				nativeAdData = P18,
 				universeId = UniverseId,
 				navigationUniverseId = NavigationUniverseId,
 				pos = Pos,
@@ -89,7 +86,7 @@ return {
 			})
 		end
 		
-		local ReportMethods = {
+		local config1 = {
 			reportSeeAllWithId = function(p4, GameSetTargetId, p5)
 				-- upvalues: p3 (copy)
 				p3:setRBXEventStream("SeeAll", "gamesPageInteraction", {
@@ -109,16 +106,18 @@ return {
 				})
 			end,
 			reportOpenGameDetailWithId = function(Pid, GameSetTypeId, GameSetTargetId, SortPos, Pos, Tis, IsAd, p4, UniverseId, p5, NavigationUniverseId, AppliedFilters, p6, IsSdui, PositionInRow, RowNumber, RowOnPage, HeroUnitId, LoadSource, TileType, SortSubId, AnalyticsData, p7)
-				-- upvalues: reportGameDetailReferralWithId (copy), Map (copy), getPageName (copy)
-				reportGameDetailReferralWithId(getPageName(p5), Pid, GameSetTypeId, GameSetTargetId, SortPos, Pos, Tis, IsAd, p4 or "", UniverseId, NavigationUniverseId, AppliedFilters, p6, IsSdui, PositionInRow, RowNumber, RowOnPage, HeroUnitId, LoadSource, TileType, SortSubId, AnalyticsData, p7)
+				-- upvalues: reportGameDetailReferralWithId (copy), config (copy)
+				local Entry = config[p5]
+				reportGameDetailReferralWithId(if Entry then Entry else p5, Pid, GameSetTypeId, GameSetTargetId, SortPos, Pos, Tis, IsAd, p4 or "", UniverseId, NavigationUniverseId, AppliedFilters, p6, IsSdui, PositionInRow, RowNumber, RowOnPage, HeroUnitId, LoadSource, TileType, SortSubId, AnalyticsData, p7)
 			end,
 			reportOpenGameDetailFromGameDetail = function(Pid, Pos, Tis, p4, p5, UniverseId, p6, RefId)
-				-- upvalues: Map (copy), GameDetailReferralModule (upval), p3 (copy), getPageName (copy)
-				local PageName = getPageName(p6)
-				GameDetailReferralModule(p3, PageName, {
+				-- upvalues: config (copy), GameDetailReferralModule (upval), p3 (copy)
+				local Entry = config[p6]
+				local Entry1 = if Entry then Entry else p6
+				GameDetailReferralModule(p3, Entry1, {
 					sortPos = 0,
 					src = "recommended",
-					pg = PageName,
+					pg = Entry1,
 					pos = Pos,
 					tis = Tis,
 					refId = RefId,
@@ -131,14 +130,15 @@ return {
 		}
 		
 		if FFlagProfilePlatformFavoritesEnableGameDetailAnalytics then
-			function ReportMethods.reportOpenGameDetailFromProfile(Pid, Pos, Tis, UniverseId, p4, SortPos, RowOnPage, p5)
-				-- upvalues: Map (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), GameDetailReferralModule (upval), p3 (copy), getPageName (copy), startGameDetailSourceSession (copy)
-				local PageName = getPageName(p4)
-				startGameDetailSourceSession()
-				GameDetailReferralModule(p3, PageName, {
+			function config1.reportOpenGameDetailFromProfile(Pid, Pos, Tis, UniverseId, p4, SortPos, RowOnPage, p5)
+				-- upvalues: config (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), GameDetailReferralModule (upval), p3 (copy)
+				local Entry = config[p4]
+				local Entry1 = if Entry then Entry else p4
+				SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GameDetailSource, false)
+				GameDetailReferralModule(p3, Entry1, {
 					ad = "no",
 					friendId = if FFlagProfilePlatformImproveGameDetailsAnalytics then p5 else nil,
-					pg = PageName,
+					pg = Entry1,
 					pid = Pid,
 					pos = Pos,
 					rowOnPage = RowOnPage,
@@ -149,29 +149,32 @@ return {
 			end
 		end
 		if FFlagProfilePlatformImproveGameDetailsAnalytics then
-			function ReportMethods.reportOpenGameDetailFromProfileContext(Pid, UniverseId, p4, FriendId, p5)
-				-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), Map (copy), GameDetailReferralModule (upval), p3 (copy), getPageName (copy), startGameDetailSourceSession (copy)
-				startGameDetailSourceSession()
+			function config1.reportOpenGameDetailFromProfileContext(Pid, UniverseId, p4, FriendId, p5)
+				-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), config (copy), GameDetailReferralModule (upval), p3 (copy)
+				SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GameDetailSource, false)
+				local Entry = config[p4]
 				GameDetailReferralModule(p3, p5, {
 					ad = "no",
 					friendId = FriendId,
-					pg = getPageName(p4),
+					pg = if Entry then Entry else p4,
 					pid = Pid,
 					universeId = UniverseId
 				})
 			end
 		end
-		function ReportMethods.reportOpenGameDetailFromSearch(Pid, Pos, Tis, p4, p5, UniverseId, p6, SortPos, GameSetTypeId, RowOnPage, p7, TileType, p8)
-			-- upvalues: Map (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), GameDetailReferralModule (upval), p3 (copy), getPageName (copy), startGameDetailSourceSession (copy)
-			local PageName = getPageName(p6)
-			local p9 = p5 or ""
-			startGameDetailSourceSession()
-			GameDetailReferralModule(p3, PageName, {
-				pg = getPageName(p6),
+		function config1.reportOpenGameDetailFromSearch(Pid, Pos, Tis, p4, p5, UniverseId, p6, SortPos, GameSetTypeId, RowOnPage, p7, TileType, p8)
+			-- upvalues: config (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), GameDetailReferralModule (upval), p3 (copy)
+			local Entry = config[p6]
+			local Entry1 = if Entry then Entry else p6
+			local P81 = p5 or ""
+			SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GameDetailSource, false)
+			local Entry2 = config[p6]
+			GameDetailReferralModule(p3, Entry1, {
+				pg = if Entry2 then Entry2 else p6,
 				tis = Tis,
 				pid = Pid,
 				ad = if p4 then "yes" else "no",
-				nativeAdData = p9,
+				nativeAdData = P81,
 				universeId = UniverseId,
 				pos = Pos,
 				sortPos = SortPos,
@@ -183,13 +186,14 @@ return {
 			})
 		end
 		
-		function ReportMethods.reportOpenGameDetailFromPeopleList(FriendId, Position, AbsolutePosition, Pid, UniverseId, FromWhere, p4)
-			-- upvalues: AppPage (upval), Map (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), GameDetailReferralModule (upval), p3 (copy), getPageName (copy), startGameDetailSourceSession (copy)
+		function config1.reportOpenGameDetailFromPeopleList(FriendId, Position, AbsolutePosition, Pid, UniverseId, FromWhere, p4)
+			-- upvalues: AppPage (upval), config (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), GameDetailReferralModule (upval), p3 (copy)
 			local Home = AppPage.Home
-			local PageName = getPageName(Home)
-			startGameDetailSourceSession()
+			local Entry = config[Home]
+			local Entry1 = if Entry then Entry else Home
+			SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GameDetailSource, false)
 			GameDetailReferralModule(p3, p4, {
-				pg = PageName,
+				pg = Entry1,
 				friendId = FriendId,
 				position = Position,
 				absolutePosition = AbsolutePosition,
@@ -199,32 +203,33 @@ return {
 			})
 		end
 		
-		function ReportMethods.reportOpenGameDetailFromChat(Pid, ConversationId, UniverseId, p4)
-			-- upvalues: AppPage (upval), Map (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), GameDetailReferralModule (upval), p3 (copy), getPageName (copy), startGameDetailSourceSession (copy)
+		function config1.reportOpenGameDetailFromChat(Pid, ConversationId, UniverseId, p4)
+			-- upvalues: AppPage (upval), config (copy), SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), GameDetailReferralModule (upval), p3 (copy)
 			local Chat = AppPage.Chat
-			local PageName = getPageName(Chat)
-			startGameDetailSourceSession()
+			local Entry = config[Chat]
+			local Entry1 = if Entry then Entry else Chat
+			SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GameDetailSource, false)
 			GameDetailReferralModule(p3, p4, {
-				pg = PageName,
+				pg = Entry1,
 				pid = Pid,
 				universeId = UniverseId,
 				conversationId = ConversationId
 			})
 		end
 		
-		function ReportMethods.reportPeopleListInteraction(p4, p5, p6, p7, p8, p9)
+		function config1.reportPeopleListInteraction(p4, p5, p6, p7, p8, p9)
 			-- upvalues: PeopleListInteractionV2Module (upval), p2 (copy)
 			PeopleListInteractionV2Module(p2.EventStream, p4, p5, p6, p8, p7, p9)
 		end
 		
-		function ReportMethods.reportViewProfileFromPeopleList(p4, p5, p6, p7, p8)
+		function config1.reportViewProfileFromPeopleList(p4, p5, p6, p7, p8)
 			-- upvalues: PeopleListViewGameDetailModule (upval), p2 (copy)
 			PeopleListViewGameDetailModule(p2.EventStream, p4, p5, p6, p7, p8)
 		end
 		
-		function ReportMethods.reportPeopleListJoinGame(FriendId, Position, AbsolutePosition, PlaceId, RootPlaceId, GameInstanceId, InGameFriendCount, JoinAttemptId, Source)
-			-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), Players (upval), p3 (copy), Context (upval), GamePlayIntentModule (upval), startGamePlayFromFriendsListSession (copy)
-			startGamePlayFromFriendsListSession()
+		function config1.reportPeopleListJoinGame(FriendId, Position, AbsolutePosition, PlaceId, RootPlaceId, GameInstanceId, InGameFriendCount, JoinAttemptId, Source)
+			-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), Players (upval), p3 (copy), Context (upval), GamePlayIntentModule (upval)
+			SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GamePlayFromFriendsList, true)
 			p3:setRBXEventStream("contactFriendFinder", "joinGameInPeopleList", {
 				uid = tostring(Players.LocalPlayer.UserId),
 				friendId = FriendId,
@@ -244,7 +249,7 @@ return {
 			})
 		end
 		
-		function ReportMethods.reportJoinGameInPlacesList(FriendId, PlaceId, RootPlaceId, p4, JoinAttemptId)
+		function config1.reportJoinGameInPlacesList(FriendId, PlaceId, RootPlaceId, p4, JoinAttemptId)
 			-- upvalues: JoinGameInPlacesListModule (upval), p2 (copy), Context (upval), GamePlayIntentModule (upval), p3 (copy)
 			JoinGameInPlacesListModule(p2.EventStream, FriendId, PlaceId, RootPlaceId, p4, JoinAttemptId)
 			GamePlayIntentModule(p3, Context.GamePlayIntentInPlacesList, {
@@ -256,14 +261,15 @@ return {
 		end
 		
 		if FFlagEnableTopSongsSort then
-			function ReportMethods.reportOpenGameDetailFromSongDetail(Pid, Pos, Tis, p4, p5, UniverseId, p6, RefSongId)
-				-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), Map (copy), GameDetailReferralModule (upval), p3 (copy), getPageName (copy), startGameDetailSourceSession (copy)
-				startGameDetailSourceSession()
-				local PageName = getPageName(p6)
-				GameDetailReferralModule(p3, PageName, {
+			function config1.reportOpenGameDetailFromSongDetail(Pid, Pos, Tis, p4, p5, UniverseId, p6, RefSongId)
+				-- upvalues: SetGamePlaySessionFunction (upval), p1 (copy), SessionType (upval), config (copy), GameDetailReferralModule (upval), p3 (copy)
+				SetGamePlaySessionFunction(p1, SessionType.StructuralIdentifier.GameDetailSource, false)
+				local Entry = config[p6]
+				local Entry1 = if Entry then Entry else p6
+				GameDetailReferralModule(p3, Entry1, {
 					sortPos = 0,
 					src = "songDetails",
-					pg = PageName,
+					pg = Entry1,
 					pos = Pos,
 					tis = Tis,
 					refSongId = RefSongId,
@@ -274,26 +280,27 @@ return {
 				})
 			end
 		end
-		function ReportMethods.reportOpenModalFromGameTileForPlacesList(p4)
+		function config1.reportOpenModalFromGameTileForPlacesList(p4)
 			-- upvalues: OpenModalFromGameTileModule (upval), p2 (copy)
 			OpenModalFromGameTileModule(p2.EventStream, p4)
 		end
 		
-		function ReportMethods.reportButtonClicked(p4, p5)
+		function config1.reportButtonClicked(p4, p5)
 			-- upvalues: ButtonClickModule (upval), p2 (copy)
 			ButtonClickModule(p2.EventStream, p4, p5)
 		end
 		
-		function ReportMethods.reportTouchSearchInsteadForPlayerNamed(p4, p5)
-			-- upvalues: ButtonClickModule (upval), p2 (copy), Map (copy), getPageName (copy)
-			ButtonClickModule(p2.EventStream, getPageName(p5), "searchInsteadForPlayerNamed", p4)
+		function config1.reportTouchSearchInsteadForPlayerNamed(p4, p5)
+			-- upvalues: ButtonClickModule (upval), p2 (copy), config (copy)
+			local Entry = config[p5]
+			ButtonClickModule(p2.EventStream, if Entry then Entry else p5, "searchInsteadForPlayerNamed", p4)
 		end
 		
-		function ReportMethods.reportTouchSwipe(p4, p5, p6, p7)
+		function config1.reportTouchSwipe(p4, p5, p6, p7)
 			-- upvalues: TouchSwipeModule (upval), p2 (copy)
 			TouchSwipeModule(p2.EventStream, p4, p5, p6, p7)
 		end
 		
-		return ReportMethods
+		return config1
 	end
 }

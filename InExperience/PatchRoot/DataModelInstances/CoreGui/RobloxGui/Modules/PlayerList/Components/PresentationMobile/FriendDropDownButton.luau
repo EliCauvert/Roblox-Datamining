@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local LocalizationService = game:GetService("LocalizationService")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
-local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 local UseFocusGuiObjectFunction = require(CorePackages.Packages.ReactFocusNavigation).useFocusGuiObject
 local DropDownButtonAnimatorModule = require(script.Parent.DropDownButtonAnimator)
-local Images = UIBloxModule.App.ImageSet.Images
+local Images = require(CorePackages.Packages.UIBlox).App.ImageSet.Images
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local FriendDropDownButton = RoactModule.PureComponent:extend("FriendDropDownButton")
@@ -134,6 +130,8 @@ function FriendDropDownButton.didUpdate(p1, p2, p3)
 		
 		if UnfriendConfirm and UnfriendConfirm ~= UnfriendConfirm1 then
 			p1.props.focusGuiObject(p1.dropDownButtonAnimatorRef.current)
+			
+			return
 		end
 	elseif p2.isUsingGamepad ~= p1.props.isUsingGamepad then
 		p1.props.focusGuiObject(nil)

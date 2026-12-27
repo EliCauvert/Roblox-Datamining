@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local IntegrationIds = InExperienceSideSheetModule.Constants.IntegrationIds
 local GameInviteModalManager = require(CorePackages.Workspace.Packages.GameInvite).GameInviteModalManager
@@ -26,6 +23,7 @@ return function()
 			if InExperienceAppChatModalModule:getVisible() then
 				InExperienceAppChatModalModule.default:setVisible(false)
 			end
+			return
 		elseif ServiceModule:integrations()[WindowShownBesideSideSheet] ~= nil and ServiceModule:isWindowOpen(WindowShownBesideSideSheet) then
 			ServiceModule:toggleWindow(WindowShownBesideSideSheet)
 		end

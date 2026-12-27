@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+﻿local CreateExperienceGuidelinesStoreModule = require(script.Parent.createExperienceGuidelinesStore)
 
-local SignalsModule = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
-local CreateExperienceGuidelinesStoreModule = require(script.Parent.createExperienceGuidelinesStore)
-
-return SignalsModule.createComputed(function()
+return require(script:FindFirstAncestor("DataHydration").Parent.Signals).createComputed(function()
 	-- upvalues: CreateExperienceGuidelinesStoreModule (copy)
 	return CreateExperienceGuidelinesStoreModule()
 end)

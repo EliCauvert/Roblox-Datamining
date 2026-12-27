@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local function imul32(Value: number, Value1: number): number
+﻿local function _(Value: number, Value1: number): number
 	local Shifted = bit32.rshift(Value, 16)
 	local Bits = bit32.band(Value, 65535)
 	local Shifted1 = bit32.rshift(Value1, 16)
@@ -15,23 +12,23 @@ end
 
 return {
 	textEncode = function(Text: string)
-		local ByteValues = {}
+		local List = {}
 		
 		for i = 1, #Text do
-			table.insert(ByteValues, (string.byte(Text, i)))
+			table.insert(List, (string.byte(Text, i)))
 		end
-		return ByteValues
+		return List
 	end,
 	hashStringWithFnv1a32 = function(Text: string): string
-		local ByteValues = {}
+		local List = {}
 		
 		for i = 1, #Text do
-			table.insert(ByteValues, (string.byte(Text, i)))
+			table.insert(List, (string.byte(Text, i)))
 		end
 		local Value = 2166136261
 		
-		for _, ByteValue in ipairs(ByteValues) do
-			local Bits = bit32.bxor(Value, ByteValue)
+		for _, value in ipairs(List) do
+			local Bits = bit32.bxor(Value, value)
 			local Shifted = bit32.rshift(Bits, 16)
 			local Bits1 = bit32.band(Bits, 65535)
 			local ScaledBits = Bits1 * 403

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local _ = require(script:FindFirstAncestor("BuildExperience").Chat.chatTypes)
+﻿local _ = require(script:FindFirstAncestor("BuildExperience").Chat.chatTypes)
 
 local function createEmptyStats()
 	return { count = 0, titleSources = {}, fallbackTools = {} }
 end
 
-local function addFallbackTool(List, Value) --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
+local function _(List, Value)
 	if Value ~= "" and not table.find(List, Value) then
 		table.insert(List, Value)
 	end
@@ -15,18 +12,21 @@ end
 
 return {
 	summarizeSteps = function(List)
-		-- upvalues: createEmptyStats (copy), addFallbackTool (copy)
+		-- upvalues: createEmptyStats (copy)
 		local EmptyStats = createEmptyStats()
 		EmptyStats.count = #List
 		
-		for _, Value in List do
-			local TitleSource = Value.titleSource
+		for _, value in List do
+			local TitleSource = value.titleSource
 			EmptyStats.titleSources[TitleSource] = (EmptyStats.titleSources[TitleSource] or 0) + 1
 			
-			if Value.titleSource == "fallback" and Value.toolKey ~= nil then
+			if value.titleSource == "fallback" and value.toolKey ~= nil then
 				local FallbackTools = EmptyStats.fallbackTools
-				local ToolKey = Value.toolKey
-				addFallbackTool(FallbackTools, ToolKey)
+				local ToolKey = value.toolKey
+				
+				if ToolKey ~= "" and not table.find(FallbackTools, ToolKey) then
+					table.insert(FallbackTools, ToolKey)
+				end
 			end
 		end
 		return EmptyStats
@@ -38,14 +38,14 @@ return {
 		for _, EmptyStats1 in List do
 			EmptyStats.count += EmptyStats1.count
 			
-			for i, TitleSource in EmptyStats1.titleSources do
-				EmptyStats.titleSources[i] = (EmptyStats.titleSources[i] or 0) + TitleSource
+			for i, titleSource in EmptyStats1.titleSources do
+				EmptyStats.titleSources[i] = (EmptyStats.titleSources[i] or 0) + titleSource
 			end
-			for _, FallbackTool in EmptyStats1.fallbackTools do
+			for _, fallbackTool in EmptyStats1.fallbackTools do
 				local FallbackTools = EmptyStats.fallbackTools
 				
-				if FallbackTool ~= "" and not table.find(FallbackTools, FallbackTool) then
-					table.insert(FallbackTools, FallbackTool)
+				if fallbackTool ~= "" and not table.find(FallbackTools, fallbackTool) then
+					table.insert(FallbackTools, fallbackTool)
 				end
 			end
 		end
@@ -54,14 +54,14 @@ return {
 	joinFallbackTools = function(Tbl): string
 		local Copy = table.clone(Tbl)
 		table.sort(Copy)
-		local Str = ""
+		local v1 = ""
 		
-		for _, Value in Copy do
-			local Text = if Str == "" then Value else `{Str},{Value}`
+		for _, value in Copy do
+			local Text = if v1 == "" then value else `{v1},{value}`
 			
 			if #Text > 200 then break end
-			Str = Text
+			v1 = Text
 		end
-		return Str
+		return v1
 	end
 }

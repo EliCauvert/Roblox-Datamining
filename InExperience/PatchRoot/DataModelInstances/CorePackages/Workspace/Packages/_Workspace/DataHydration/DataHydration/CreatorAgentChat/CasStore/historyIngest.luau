@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local AcpProtocolModule = require(script.Parent.Parent.Acp.AcpProtocol)
+﻿local AcpProtocolModule = require(script.Parent.Parent.Acp.AcpProtocol)
 local _ = require(script.Parent.Parent.createTurnHandle)
 local _ = require(script.Parent.Parent.types)
-local Set = {
+local config = {
 	agent_message = true,
 	agent_message_chunk = true,
 	tool_call_update = true,
@@ -12,28 +9,28 @@ local Set = {
 	state_change = true
 }
 
-local function getHistorySequenceId(Update) --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
-	local SequenceId = Update.sequenceId
+local function _(p1)
+	local SequenceId = p1.sequenceId
 	
 	return if typeof(SequenceId) == "number" then SequenceId else nil
 end
 
-local function isAssistantSessionUpdate(Update): boolean --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Set (copy)
-	local SessionUpdate = Update.sessionUpdate
+local _ = function(p1): boolean
+	-- upvalues: config (copy)
+	local SessionUpdate = p1.sessionUpdate
 	
-	return typeof(SessionUpdate) == "string" and Set[SessionUpdate] == true
+	return typeof(SessionUpdate) == "string" and config[SessionUpdate] == true
 end
 
 local function orderHistoryItems(List)
-	-- upvalues: getHistorySequenceId (copy)
 	local List1 = {}
 	
 	for OriginalIndex, Update in List do
+		local SequenceId = Update.sequenceId
 		table.insert(List1, {
 			update = Update,
 			originalIndex = OriginalIndex,
-			sequenceId = getHistorySequenceId(Update)
+			sequenceId = if typeof(SequenceId) == "number" then SequenceId else nil
 		})
 	end
 	table.sort(List1, function(A, B): boolean
@@ -45,37 +42,38 @@ end
 
 return {
 	ingestSessionHistory = function(p1, SessionId, p2, p3)
-		-- upvalues: orderHistoryItems (copy), Set (copy), AcpProtocolModule (copy), isAssistantSessionUpdate (copy)
+		-- upvalues: orderHistoryItems (copy), config (copy), AcpProtocolModule (copy)
 		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
 		local ActiveTurnInternals = p1.getActiveTurnInternals(SessionId)
 		
 		if ActiveTurnInternals == nil then
 			return {}
 		end
-		local SequenceIds = {}
+		local List = {}
 		
-		for _, Value in orderHistoryItems(p2) do
-			local SequenceId = Value.sequenceId
+		for _, value in orderHistoryItems(p2) do
+			local SequenceId = value.sequenceId
 			
 			if SequenceId ~= nil and (p3 == nil or p3 < SequenceId) then
-				local IsAssistantSessionUpdate: boolean = isAssistantSessionUpdate(Value.update)
+				local SessionUpdate = value.update.sessionUpdate
+				local IsEntry: boolean = typeof(SessionUpdate) == "string" and config[SessionUpdate] == true
 				
-				if if IsAssistantSessionUpdate then ActiveTurnInternals.dispatchFrame({
+				if if IsEntry then ActiveTurnInternals.dispatchFrame({
 					kind = "notification",
 					notification = {
 						method = AcpProtocolModule.Notifications.SessionUpdate,
-						params = { sessionId = SessionId, update = Value.update }
+						params = { sessionId = SessionId, update = value.update }
 					}
 				}, { sequenceNumber = SequenceId }, false) else ActiveTurnInternals.noteProcessedSequenceNumber(SequenceId) then
-					table.insert(SequenceIds, SequenceId)
+					table.insert(List, SequenceId)
 				end
 				if ActiveTurnInternals.isDone() then
 					p1.onTurnDone(ActiveTurnInternals)
 					
-					return SequenceIds
+					return List
 				end
 			end
 		end
-		return SequenceIds
+		return List
 	end
 }

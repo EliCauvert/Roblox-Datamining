@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local ReactModule = require(Parent.React)
 local UseMemoFunction = ReactModule.useMemo
@@ -37,73 +34,73 @@ local FFlagAddCenterDialogForUnifiedPurchaseModal = require(Parent.SharedFlags).
 local FFlagEnableDevProductPendingProductsLimitExceededInUnifiedPurchase = require(Parent.SharedFlags).FFlagEnableDevProductPendingProductsLimitExceededInUnifiedPurchase
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(Parent.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
 
-local function getPurchaseErrorText(PurchaseInfo, PurchaseError)
+local function getPurchaseErrorText(p1, PurchaseError)
 	-- upvalues: PurchaseErrorModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy)
-	return if PurchaseError == PurchaseErrorModule.CannotGetBalance then PurchaseInfo.PurchaseErrorCannotGetBalanceText elseif PurchaseError == PurchaseErrorModule.CannotGetItemPrice then PurchaseInfo.PurchaseErrorCannotGetItemPriceText elseif PurchaseError == PurchaseErrorModule.NotForSale then PurchaseInfo.PurchaseErrorNotForSaleText elseif PurchaseError == PurchaseErrorModule.NotForSaleHere then PurchaseInfo.PurchaseErrorNotForSaleHereText elseif PurchaseError == PurchaseErrorModule.AlreadyOwn then PurchaseInfo.PurchaseErrorAlreadyOwnText elseif PurchaseError == PurchaseErrorModule.Under13 then PurchaseInfo.PurchaseErrorUnder13Text elseif PurchaseError == PurchaseErrorModule.Limited then PurchaseInfo.PurchaseErrorLimitedText elseif PurchaseError == PurchaseErrorModule.ThirdPartyDisabled then PurchaseInfo.PurchaseErrorThirdPartyDisabledText elseif PurchaseError == PurchaseErrorModule.NotEnoughRobux then PurchaseInfo.PurchaseErrorNotEnoughRobuxText elseif PurchaseError == PurchaseErrorModule.NotEnoughRobuxXbox then PurchaseInfo.PurchaseErrorNotEnoughRobuxXboxText elseif PurchaseError == PurchaseErrorModule.NotEnoughRobuxNoUpsell then PurchaseInfo.PurchaseErrorNotEnoughRobuxNoUpsellText elseif PurchaseError == PurchaseErrorModule.TwoFactorNeeded then PurchaseInfo.PurchaseErrorTwoFactorNeededText elseif PurchaseError == PurchaseErrorModule.TwoFactorNeededSettings then PurchaseInfo.PurchaseErrorTwoFactorNeededSettingsText elseif PurchaseError == PurchaseErrorModule.UnknownFailure then PurchaseInfo.PurchaseErrorUnknownFailureText elseif PurchaseError == PurchaseErrorModule.UnknownFailureNoItemName then PurchaseInfo.PurchaseErrorUnknownFailureNoItemNameText elseif PurchaseError == PurchaseErrorModule.PurchaseDisabled then PurchaseInfo.PurchaseErrorPurchaseDisabledText elseif PurchaseError == PurchaseErrorModule.InvalidFunds then PurchaseInfo.PurchaseErrorInvalidFundsText elseif PurchaseError == PurchaseErrorModule.InvalidFundsUnknown then PurchaseInfo.PurchaseErrorInvalidFundsUnknownText elseif PurchaseError == PurchaseErrorModule.PremiumOnly then PurchaseInfo.PurchaseErrorPremiumOnlyText elseif FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseError == PurchaseErrorModule.VIPServerUnavailable then PurchaseInfo.PurchaseErrorVIPServerUnavailableText elseif FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseError == PurchaseErrorModule.UnsupportedInStudio then PurchaseInfo.PurchaseErrorUnsupportedInStudioText elseif FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseError == PurchaseErrorModule.VIPServerTooManyFreeServersOnGame then PurchaseInfo.PurchaseErrorVIPServerTooManyFreeServersOnGameText elseif FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseError == PurchaseErrorModule.VIPServerTooManyTotalActiveFreeServers then PurchaseInfo.PurchaseErrorVIPServerTooManyTotalActiveFreeServersText else PurchaseInfo.PurchaseErrorUnknownFailureNoItemNameText
+	return if PurchaseError == PurchaseErrorModule.CannotGetBalance then p1.PurchaseErrorCannotGetBalanceText elseif PurchaseError == PurchaseErrorModule.CannotGetItemPrice then p1.PurchaseErrorCannotGetItemPriceText elseif PurchaseError == PurchaseErrorModule.NotForSale then p1.PurchaseErrorNotForSaleText elseif PurchaseError == PurchaseErrorModule.NotForSaleHere then p1.PurchaseErrorNotForSaleHereText elseif PurchaseError == PurchaseErrorModule.AlreadyOwn then p1.PurchaseErrorAlreadyOwnText elseif PurchaseError == PurchaseErrorModule.Under13 then p1.PurchaseErrorUnder13Text elseif PurchaseError == PurchaseErrorModule.Limited then p1.PurchaseErrorLimitedText elseif PurchaseError == PurchaseErrorModule.ThirdPartyDisabled then p1.PurchaseErrorThirdPartyDisabledText elseif PurchaseError == PurchaseErrorModule.NotEnoughRobux then p1.PurchaseErrorNotEnoughRobuxText elseif PurchaseError == PurchaseErrorModule.NotEnoughRobuxXbox then p1.PurchaseErrorNotEnoughRobuxXboxText elseif PurchaseError == PurchaseErrorModule.NotEnoughRobuxNoUpsell then p1.PurchaseErrorNotEnoughRobuxNoUpsellText elseif PurchaseError == PurchaseErrorModule.TwoFactorNeeded then p1.PurchaseErrorTwoFactorNeededText elseif PurchaseError == PurchaseErrorModule.TwoFactorNeededSettings then p1.PurchaseErrorTwoFactorNeededSettingsText elseif PurchaseError == PurchaseErrorModule.UnknownFailure then p1.PurchaseErrorUnknownFailureText elseif PurchaseError == PurchaseErrorModule.UnknownFailureNoItemName then p1.PurchaseErrorUnknownFailureNoItemNameText elseif PurchaseError == PurchaseErrorModule.PurchaseDisabled then p1.PurchaseErrorPurchaseDisabledText elseif PurchaseError == PurchaseErrorModule.InvalidFunds then p1.PurchaseErrorInvalidFundsText elseif PurchaseError == PurchaseErrorModule.InvalidFundsUnknown then p1.PurchaseErrorInvalidFundsUnknownText elseif PurchaseError == PurchaseErrorModule.PremiumOnly then p1.PurchaseErrorPremiumOnlyText elseif FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseError == PurchaseErrorModule.VIPServerUnavailable then p1.PurchaseErrorVIPServerUnavailableText elseif FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseError == PurchaseErrorModule.UnsupportedInStudio then p1.PurchaseErrorUnsupportedInStudioText elseif FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseError == PurchaseErrorModule.VIPServerTooManyFreeServersOnGame then p1.PurchaseErrorVIPServerTooManyFreeServersOnGameText elseif FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseError == PurchaseErrorModule.VIPServerTooManyTotalActiveFreeServers then p1.PurchaseErrorVIPServerTooManyTotalActiveFreeServersText else p1.PurchaseErrorUnknownFailureNoItemNameText
 end
 
-local function getModalContent(PurchaseInfo, p1)
+local function getModalContent(p1, p2)
 	-- upvalues: PromptStateModule (copy), FFlagPurchaseModalTimedOptionExtension (copy), FormatTextWithParamsModule (copy), PurchaseErrorModule (copy), FormatEconomicRestrictionTextFunction (copy), FFlagEnableDevProductPendingProductsLimitExceededInUnifiedPurchase (copy), getPurchaseErrorText (copy)
-	local PromptState = p1.promptState
-	local PurchaseError = p1.purchaseError
-	local IsGenericChallengeResponseFunction = p1.isGenericChallengeResponse
-	local ProductInfo = p1.productInfo
+	local PromptState = p2.promptState
+	local PurchaseError = p2.purchaseError
+	local IsGenericChallengeResponseFunction = p2.isGenericChallengeResponse
+	local ProductInfo = p2.productInfo
 	
-	return if PromptState == PromptStateModule.PurchaseComplete then if p1.useUnifiedPurchaseCompletionModal then if p1.isMultiItem then {
-		messageText = PurchaseInfo.MultiItemPurchaseCompleteBody,
-		titleText = PurchaseInfo.PurchaseCompleteTitle
-	} elseif FFlagPurchaseModalTimedOptionExtension and p1.completionMessage then {
-		messageText = p1.completionMessage,
-		titleText = PurchaseInfo.PurchaseCompleteTitle
+	return if PromptState == PromptStateModule.PurchaseComplete then if p2.useUnifiedPurchaseCompletionModal then if p2.isMultiItem then {
+		messageText = p1.MultiItemPurchaseCompleteBody,
+		titleText = p1.PurchaseCompleteTitle
+	} elseif FFlagPurchaseModalTimedOptionExtension and p2.completionMessage then {
+		messageText = p2.completionMessage,
+		titleText = p1.PurchaseCompleteTitle
 	} else {
-		messageText = FormatTextWithParamsModule(PurchaseInfo.PurchaseCompleteBody, { ITEM_NAME = p1.productInfo.name }),
-		titleText = PurchaseInfo.PurchaseCompleteTitle
+		messageText = FormatTextWithParamsModule(p1.PurchaseCompleteBody, { ITEM_NAME = p2.productInfo.name }),
+		titleText = p1.PurchaseCompleteTitle
 	} else {
-		messageText = FormatTextWithParamsModule(PurchaseInfo.PurchaseCompleteSucceededText, { ITEM_NAME = p1.productInfo.name }),
-		titleText = PurchaseInfo.BuyItemTitle
+		messageText = FormatTextWithParamsModule(p1.PurchaseCompleteSucceededText, { ITEM_NAME = p2.productInfo.name }),
+		titleText = p1.BuyItemTitle
 	} elseif PromptState == PromptStateModule.U13PaymentModal then {
-		messageText = PurchaseInfo.ScaryModalOneText,
-		titleText = PurchaseInfo.BuyItemTitle
+		messageText = p1.ScaryModalOneText,
+		titleText = p1.BuyItemTitle
 	} elseif PromptState == PromptStateModule.U13MonthlyThreshold1Modal then {
-		messageText = PurchaseInfo.ScaryModalTwoText,
-		titleText = PurchaseInfo.BuyItemTitle
+		messageText = p1.ScaryModalTwoText,
+		titleText = p1.BuyItemTitle
 	} elseif PromptState == PromptStateModule.U13MonthlyThreshold2Modal then {
-		messageText = PurchaseInfo.ScaryModalParentalText,
-		titleText = PurchaseInfo.BuyItemTitle
+		messageText = p1.ScaryModalParentalText,
+		titleText = p1.BuyItemTitle
 	} elseif PromptState == PromptStateModule.ParentalConsentWarningPaymentModal13To17 then {
-		messageText = PurchaseInfo.ParentalConsentText,
-		titleText = PurchaseInfo.BuyItemTitle
+		messageText = p1.ParentalConsentText,
+		titleText = p1.BuyItemTitle
 	} elseif PromptState == PromptStateModule.Error then if PurchaseError == PurchaseErrorModule.UnknownFailure then {
-		messageText = FormatTextWithParamsModule(PurchaseInfo.PurchaseErrorUnknownFailureText, { ITEM_NAME = ProductInfo.name }),
-		titleText = PurchaseInfo.ErrorTitle
+		messageText = FormatTextWithParamsModule(p1.PurchaseErrorUnknownFailureText, { ITEM_NAME = ProductInfo.name }),
+		titleText = p1.ErrorTitle
 	} elseif PurchaseError == PurchaseErrorModule.TwoFactorNeededSettings or IsGenericChallengeResponseFunction(PurchaseError) then {
-		messageText = PurchaseInfo.Enable2SVLogoutText,
-		titleText = PurchaseInfo.ErrorTitle
+		messageText = p1.Enable2SVLogoutText,
+		titleText = p1.ErrorTitle
 	} elseif PurchaseError == PurchaseErrorModule.EconomicRestriction then {
-		messageText = FormatEconomicRestrictionTextFunction(PurchaseInfo, {
-			violationType = p1.economicRestrictionError.violationType,
-			timeoutMinutes = p1.economicRestrictionError.timeoutMinutes
+		messageText = FormatEconomicRestrictionTextFunction(p1, {
+			violationType = p2.economicRestrictionError.violationType,
+			timeoutMinutes = p2.economicRestrictionError.timeoutMinutes
 		}, true),
-		titleText = PurchaseInfo.ErrorTitle
+		titleText = p1.ErrorTitle
 	} elseif FFlagEnableDevProductPendingProductsLimitExceededInUnifiedPurchase and PurchaseError == PurchaseErrorModule.PendingProductsLimitExceeded then {
-		messageText = PurchaseInfo.DevProductPendingProductsLimitExceededMessageText,
-		titleText = PurchaseInfo.DevProductPendingProductsLimitExceededTitleText
+		messageText = p1.DevProductPendingProductsLimitExceededMessageText,
+		titleText = p1.DevProductPendingProductsLimitExceededTitleText
 	} else {
-		messageText = getPurchaseErrorText(PurchaseInfo, PurchaseError),
-		titleText = PurchaseInfo.ErrorTitle
+		messageText = getPurchaseErrorText(p1, PurchaseError),
+		titleText = p1.ErrorTitle
 	} else {
-		messageText = PurchaseInfo.PurchaseErrorUnknownFailureNoItemNameText,
-		titleText = PurchaseInfo.ErrorTitle
+		messageText = p1.PurchaseErrorUnknownFailureNoItemNameText,
+		titleText = p1.ErrorTitle
 	}
 end
 
-local function getButtonStackInfo(p1, PurchaseInfo)
+local function getButtonStackInfo(p1, p2)
 	-- upvalues: ButtonType (copy)
 	return if p1.includeCancelButton then {
 		{
 			props = {
 				onActivated = p1.cancelButtonPressed,
-				text = PurchaseInfo.CancelPurchaseText,
+				text = p2.CancelPurchaseText,
 				inputIcon = if p1.isGamepadEnabled then "rbxasset://textures/ui/Controls/DesignSystem/ButtonB.png" else nil
 			}
 		},
@@ -111,7 +108,7 @@ local function getButtonStackInfo(p1, PurchaseInfo)
 			buttonType = ButtonType.PrimarySystem,
 			props = {
 				onActivated = p1.confirmButtonPressed,
-				text = PurchaseInfo.OkButtonText,
+				text = p2.OkButtonText,
 				inputIcon = if p1.isGamepadEnabled then "rbxasset://textures/ui/Controls/DesignSystem/ButtonA.png" else nil
 			}
 		}
@@ -120,7 +117,7 @@ local function getButtonStackInfo(p1, PurchaseInfo)
 			buttonType = ButtonType.PrimarySystem,
 			props = {
 				onActivated = p1.confirmButtonPressed,
-				text = PurchaseInfo.OkButtonText,
+				text = p2.OkButtonText,
 				inputIcon = if p1.isGamepadEnabled then "rbxasset://textures/ui/Controls/DesignSystem/ButtonA.png" else nil
 			}
 		}
@@ -129,7 +126,7 @@ end
 
 local function ProductPurchasePrompt(p1)
 	-- upvalues: FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagEnableDevProductPendingProductsLimitExceededInUnifiedPurchase (copy), AddEconomicRestrictionKeysToLocalizationFunction (copy), UseLocalizationFunction (copy), UseMemoFunction (copy), getModalContent (copy), UseEffectFunction (copy), LogProductPurchasePromptCounterModule (copy), PurchaseErrorModule (copy), Default (copy), UniversalEconomicRestrictionsCounter (copy), EconomicRestrictionsSurface (copy), PromptStateModule (copy), FFlagAddCenterDialogForUnifiedPurchaseModal (copy), AppContextModule (copy), ReactModule (copy), UnifiedPurchaseCompletionModalV2 (copy), UnifiedPurchaseCompletionModal (copy), InteractiveAlert (copy), getButtonStackInfo (copy)
-	local PurchaseInfo = {
+	local config = {
 		PurchaseCompleteTitle = "IAPExperience.PurchasePrompt.Title.PurchaseCompleted",
 		PurchaseCompleteBody = "IAPExperience.PurchasePrompt.Body.PurchaseCompleted",
 		PurchaseCompleteSucceededText = "CoreScripts.PurchasePrompt.PurchaseMessage.Succeeded",
@@ -170,8 +167,8 @@ local function ProductPurchasePrompt(p1)
 		DevProductPendingProductsLimitExceededMessageText = if FFlagEnableDevProductPendingProductsLimitExceededInUnifiedPurchase then "Purchasing.PurchaseDialog.Message.PendingDeveloperProductLimitReached" else nil,
 		MultiItemPurchaseCompleteBody = "IAPExperience.PurchasePrompt.Body.PurchaseItemsSuccess"
 	}
-	AddEconomicRestrictionKeysToLocalizationFunction(PurchaseInfo)
-	local UseLocalizationResult = UseLocalizationFunction(PurchaseInfo)
+	AddEconomicRestrictionKeysToLocalizationFunction(config)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseMemoResult = UseMemoFunction(function()
 		-- upvalues: getModalContent (upval), UseLocalizationResult (copy), p1 (copy)
 		return (getModalContent(UseLocalizationResult, p1))
@@ -188,26 +185,23 @@ local function ProductPurchasePrompt(p1)
 		end
 	end, { p1.purchaseError })
 	
-	if not p1.useUnifiedPurchaseCompletionModal then
-		return ReactModule.createElement(InteractiveAlert, {
-			screenSize = p1.screenSize,
+	if p1.useUnifiedPurchaseCompletionModal then
+		local LaunchAfterPurchaseButtonPressed = p1.launchAfterPurchaseButtonPressed
+		local IsPromptStateMatch: boolean = LaunchAfterPurchaseButtonPressed ~= nil and p1.promptState == PromptStateModule.PurchaseComplete
+		local Buttons = {
+			text = UseLocalizationResult.OkButtonText,
+			onActivated = if LaunchAfterPurchaseButtonPressed == nil or p1.promptState ~= PromptStateModule.PurchaseComplete then p1.confirmButtonPressed else LaunchAfterPurchaseButtonPressed,
+			onClose = p1.cancelButtonPressed,
+			onShown = if IsPromptStateMatch then p1.launchAfterPurchaseButtonShown else nil
+		}
+		
+		return if FFlagAddCenterDialogForUnifiedPurchaseModal and AppContextModule.get() == AppContextModule.Enum.IN_APP then ReactModule.createElement(UnifiedPurchaseCompletionModalV2, {
 			title = UseMemoResult.titleText,
-			titleIcon = p1.titleIcon,
+			isError = p1.promptState ~= PromptStateModule.PurchaseComplete,
 			bodyText = UseMemoResult.messageText,
-			buttonStackInfo = { buttons = getButtonStackInfo(p1, UseLocalizationResult) }
-		})
-	end
-	local LaunchAfterPurchaseButtonPressed = p1.launchAfterPurchaseButtonPressed
-	local IsPromptStateMatch: boolean = LaunchAfterPurchaseButtonPressed ~= nil and p1.promptState == PromptStateModule.PurchaseComplete
-	local Buttons = {
-		text = UseLocalizationResult.OkButtonText,
-		onActivated = if LaunchAfterPurchaseButtonPressed == nil or p1.promptState ~= PromptStateModule.PurchaseComplete then p1.confirmButtonPressed else LaunchAfterPurchaseButtonPressed,
-		onClose = p1.cancelButtonPressed,
-		onShown = if IsPromptStateMatch then p1.launchAfterPurchaseButtonShown else nil
-	}
-	
-	if FFlagAddCenterDialogForUnifiedPurchaseModal and AppContextModule.get() == AppContextModule.Enum.IN_APP then
-		return ReactModule.createElement(UnifiedPurchaseCompletionModalV2, {
+			buttons = Buttons,
+			enableLaunchAfterPurchase = IsPromptStateMatch
+		}) else ReactModule.createElement(UnifiedPurchaseCompletionModal, {
 			title = UseMemoResult.titleText,
 			isError = p1.promptState ~= PromptStateModule.PurchaseComplete,
 			bodyText = UseMemoResult.messageText,
@@ -215,12 +209,12 @@ local function ProductPurchasePrompt(p1)
 			enableLaunchAfterPurchase = IsPromptStateMatch
 		})
 	else
-		return ReactModule.createElement(UnifiedPurchaseCompletionModal, {
+		return ReactModule.createElement(InteractiveAlert, {
+			screenSize = p1.screenSize,
 			title = UseMemoResult.titleText,
-			isError = p1.promptState ~= PromptStateModule.PurchaseComplete,
+			titleIcon = p1.titleIcon,
 			bodyText = UseMemoResult.messageText,
-			buttons = Buttons,
-			enableLaunchAfterPurchase = IsPromptStateMatch
+			buttonStackInfo = { buttons = getButtonStackInfo(p1, UseLocalizationResult) }
 		})
 	end
 end

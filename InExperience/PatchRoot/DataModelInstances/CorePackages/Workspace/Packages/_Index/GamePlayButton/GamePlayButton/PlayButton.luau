@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.3ms ]]
-
-local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local Parent = GamePlayButton.Parent
 local IXPService = game:GetService("IXPService")
 local TutilsModule = require(Parent.tutils)
@@ -101,6 +98,8 @@ return ReactModule.memo(function(Frame: Frame)
 		end
 		if Frame.onPurchaseRequiredCallback and (FiatPaidAccess == PlayButtonStatesModule.PaidAccess or FiatPaidAccess == PlayButtonStatesModule.FiatPaidAccess) then
 			Frame.onPurchaseRequiredCallback()
+			
+			return
 		else
 			UseOnPlayButtonCallbackModuleResult(FiatPaidAccess, Frame.reportExperienceLaunched)
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Songbird = script:FindFirstAncestor("Songbird")
+﻿local Songbird = script:FindFirstAncestor("Songbird")
 local CryoModule = require(Songbird.Parent.Cryo)
 local ReactModule = require(Songbird.Parent.React)
 local ReactOtterModule = require(Songbird.Parent.ReactOtter)
@@ -9,7 +6,7 @@ local FoundationModule = require(Songbird.Parent.Foundation)
 local UseCallbackFunction = ReactModule.useCallback
 local UseEffectFunction = ReactModule.useEffect
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Config = {
+local config = {
 	isMoving = true,
 	staticHeight = 0.5,
 	heightRange = NumberRange.new(0.3, 1),
@@ -18,8 +15,8 @@ local Config = {
 local _Random = Random.new()
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseTokensFunction (copy), UseCallbackFunction (copy), _Random (copy), ReactOtterModule (copy), UseEffectFunction (copy), ReactModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseCallbackFunction (copy), _Random (copy), ReactOtterModule (copy), UseEffectFunction (copy), ReactModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseCallbackResult = UseCallbackFunction(function()
 		-- upvalues: _Random (upval), JoinResult (copy)
@@ -32,8 +29,7 @@ return function(p1)
 		task.spawn(function()
 			-- upvalues: Flag (ref), JoinResult (upval), UseCallbackResult (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval)
 			while Flag do
-				local UseCallbackResultResult = if JoinResult.isMoving then UseCallbackResult() else JoinResult.staticHeight
-				UseAnimatedBindingResult2(ReactOtterModule.ease(UseCallbackResultResult, { duration = 0.25, easingStyle = Enum.EasingStyle.Linear }))
+				UseAnimatedBindingResult2(ReactOtterModule.ease(if JoinResult.isMoving then UseCallbackResult() else JoinResult.staticHeight, { duration = 0.25, easingStyle = Enum.EasingStyle.Linear }))
 				task.wait(0.25)
 			end
 		end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local FilterChipModule = require(Components.FilterChip)
 local InfoBannerModule = require(Components.InfoBanner)
@@ -12,22 +9,22 @@ local CollapsibleSectionModule = require(script.Parent.CollapsibleSection)
 local VoiceDebugOperationLabelsModule = require(script.Parent.VoiceDebugOperationLabels)
 
 local function filterOperations(Operations, ExcludedNames, ShowCullingExclusively)
-	local T = {}
+	local t = {}
 	
-	for _, Operation in Operations do
+	for _, operation in Operations do
 		if ShowCullingExclusively then
-			if Operation.operationType == "ClientCullingOperation" then
-				T[#T + 1] = Operation
+			if operation.operationType == "ClientCullingOperation" then
+				t[#t + 1] = operation
 			end
-		elseif Operation.operationType ~= "ClientCullingOperation" and not ExcludedNames[Operation.operationType] then
-			T[#T + 1] = Operation
+		elseif operation.operationType ~= "ClientCullingOperation" and not ExcludedNames[operation.operationType] then
+			t[#t + 1] = operation
 		end
 	end
-	return T
+	return t
 end
 
-local function isChipOn(p1, ExcludedNames, ShowCullingExclusively) --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
-	return if p1 == "ClientCullingOperation" then ShowCullingExclusively else not ShowCullingExclusively and not ExcludedNames[p1]
+local function isChipOn(p1, p2, p3)
+	return if p1 == "ClientCullingOperation" then p3 else not p3 and not p2[p1]
 end
 
 local function nextChipState(Key, State)
@@ -71,16 +68,15 @@ end
 function ClientOperationQueuePanel.didUpdate(p1, p2)
 	-- upvalues: MergeObservedNamesModule (copy)
 	if p2.remoteOperations == p1.props.remoteOperations then return end
-	local Operations = (p1.props.remoteOperations or {}).operations or {}
 	local Copy = table.clone(p1.state.observedNames)
 	
-	if MergeObservedNamesModule(Operations, Copy, "operationType") then
+	if MergeObservedNamesModule((p1.props.remoteOperations or {}).operations or {}, Copy, "operationType") then
 		p1:setState({ observedNames = Copy })
 	end
 end
 
 function ClientOperationQueuePanel.render(p1)
-	-- upvalues: filterOperations (copy), RoactModule (copy), FilterChipModule (copy), VoiceDebugOperationLabelsModule (copy), CollapsibleSectionModule (copy), InfoBannerModule (copy), VirtualListModule (copy), OperationRowModule (copy), isChipOn (copy)
+	-- upvalues: filterOperations (copy), RoactModule (copy), FilterChipModule (copy), VoiceDebugOperationLabelsModule (copy), CollapsibleSectionModule (copy), InfoBannerModule (copy), VirtualListModule (copy), OperationRowModule (copy)
 	local RemoteOperations = p1.props.remoteOperations or {}
 	local LayoutOrder = p1.props.layoutOrder
 	local ExcludedNames = p1.state.excludedNames
@@ -92,15 +88,15 @@ function ClientOperationQueuePanel.render(p1)
 	local Elements = {}
 	local LayoutOrder1 = 0
 	
-	for ObservedName in p1.state.observedNames do
+	for observedName in p1.state.observedNames do
 		LayoutOrder1 += 1
-		Elements["chip" .. ObservedName] = RoactModule.createElement(FilterChipModule, {
-			name = VoiceDebugOperationLabelsModule.labelForOperationType(ObservedName),
-			isOn = isChipOn(ObservedName, ExcludedNames, ShowCullingExclusively),
+		Elements["chip" .. observedName] = RoactModule.createElement(FilterChipModule, {
+			name = VoiceDebugOperationLabelsModule.labelForOperationType(observedName),
+			isOn = if observedName == "ClientCullingOperation" then ShowCullingExclusively else not ShowCullingExclusively and not ExcludedNames[observedName],
 			layoutOrder = LayoutOrder1,
 			onActivated = function()
-				-- upvalues: p1 (copy), ObservedName (copy)
-				p1.onChipActivated(ObservedName)
+				-- upvalues: p1 (copy), observedName (copy)
+				p1.onChipActivated(observedName)
 			end
 		})
 	end
@@ -132,12 +128,10 @@ function ClientOperationQueuePanel.render(p1)
 			items = FilterOperationsResult,
 			renderItem = function(p2, LayoutOrder)
 				-- upvalues: VoiceDebugOperationLabelsModule (upval), RoactModule (upval), OperationRowModule (upval)
-				local v1 = p2.name:match("::(.+)$") or p2.name
-				
 				return RoactModule.createElement(OperationRowModule, {
 					tag = "op",
 					timestampText = p2.timestampText,
-					name = VoiceDebugOperationLabelsModule.labelForOperationType(p2.operationType) .. ": " .. VoiceDebugOperationLabelsModule.humanizeName(v1),
+					name = VoiceDebugOperationLabelsModule.labelForOperationType(p2.operationType) .. ": " .. VoiceDebugOperationLabelsModule.humanizeName(p2.name:match("::(.+)$") or p2.name),
 					layoutOrder = LayoutOrder
 				})
 			end,

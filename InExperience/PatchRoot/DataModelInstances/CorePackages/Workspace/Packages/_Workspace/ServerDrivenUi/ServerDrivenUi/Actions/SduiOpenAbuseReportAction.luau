@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -87,7 +84,7 @@ return function(p1, _, p2, _)
 		end
 	end
 	local TargetId1 = if IsBadgeDetailsSheetOpen then TargetId else nil
-	local Data = {
+	local config = {
 		abuseVector = AbuseVector,
 		targetId = TargetId,
 		custom = { assetTypeName = AssetTypeName, universeId = UniverseId },
@@ -99,25 +96,25 @@ return function(p1, _, p2, _)
 				local BadgeDetails = SduiLoadTimer.createLoadTimer("BadgeDetails")
 				BadgeDetails.start("navigate")
 				FetchBadgeDetailsPageFunction(TargetId1, BadgeDetails)
-				local Data = {
+				local config = {
 					name = AppPage.BadgeDetails,
 					extraProps = { badgeId = TargetId1, pageTimer = BadgeDetails }
 				}
 				
 				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+					NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 					
 					return
 				end
-				DispatchFunction(NavigateDownFunction(Data))
+				DispatchFunction(NavigateDownFunction(config))
 			end
 		end
 	}
 	
 	if GroupId then
-		Data.attributes = { targetId = TargetId, groupId = GroupId }
-		Data.analyticsTargetId = TargetId
-		Data.targetId = nil
+		config.attributes = { targetId = TargetId, groupId = GroupId }
+		config.analyticsTargetId = TargetId
+		config.targetId = nil
 	end
-	DispatchFunction(OpenDynamicAbuseReportModule(Data))
+	DispatchFunction(OpenDynamicAbuseReportModule(config))
 end

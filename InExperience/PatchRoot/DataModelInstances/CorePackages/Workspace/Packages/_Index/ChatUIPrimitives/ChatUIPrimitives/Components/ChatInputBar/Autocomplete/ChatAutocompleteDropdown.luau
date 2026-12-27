@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseMenuItemCursorModule = require(script.Parent.useMenuItemCursor)
@@ -49,52 +46,6 @@ return (ReactModule.memo(function(p1)
 			Current.CanvasPosition = Vector2.new(0, ScaledKeyboardIndex)
 		end
 	end, { p1.keyboardIndex, p1.isOpen, XXSmall })
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), FoundationModule (upval), UseTokensResult (copy), UseMenuItemCursorModuleResult (copy)
-		local Elements = {}
-		
-		if not p1.isOpen or not p1.renderEntry then
-			return Elements
-		end
-		local RenderEntryFunction = p1.renderEntry
-		
-		for LayoutOrder, Result in p1.results do
-			local IsSelectedIndexMatch = LayoutOrder == p1.selectedIndex
-			Elements["entry_" .. tostring(LayoutOrder)] = ReactModule.createElement(FoundationModule.View, {
-				Size = UDim2.new(1, 0, 0, 40),
-				LayoutOrder = LayoutOrder,
-				cornerRadius = UDim.new(0, UseTokensResult.Radius.Medium),
-				backgroundStyle = if IsSelectedIndexMatch then UseTokensResult.Color.ActionSoftEmphasis.Background else nil,
-				stateLayer = {
-					affordance = FoundationModule.Enums.StateLayerAffordance.None
-				},
-				selection = { Selectable = true },
-				cursor = UseMenuItemCursorModuleResult,
-				padding = {
-					left = UDim.new(0, 12),
-					right = UDim.new(0, 12),
-					top = UDim.new(0, 10),
-					bottom = UDim.new(0, 10)
-				},
-				onActivated = function()
-					-- upvalues: p1 (upval), LayoutOrder (copy)
-					p1.onSelect(LayoutOrder)
-				end,
-				onStateChanged = function(p2)
-					-- upvalues: p1 (upval), LayoutOrder (copy)
-					if p2 == "Hover" then
-						p1.onHover(LayoutOrder)
-					end
-				end
-			}, {
-				content = RenderEntryFunction(Result, IsSelectedIndexMatch)
-			})
-		end
-		return Elements
-	end, {
-		p1.isOpen, p1.results, p1.selectedIndex, p1.renderEntry, p1.onSelect,
-		p1.onHover, UseMenuItemCursorModuleResult, UseTokensResult
-	})
 	local Smallest = math.min(#p1.results, ChatAutocompleteMaxVisibleEntries)
 	local IsChatAutocompleteMaxVisibleEntriesBelow = ChatAutocompleteMaxVisibleEntries < #p1.results
 	local NewSmallest: number = if p1.isOpen then if IsChatAutocompleteMaxVisibleEntriesBelow then Smallest * 40 + Smallest * XXSmall + 20 else Smallest * 40 + math.max(0, Smallest - 1) * XXSmall else 0
@@ -128,7 +79,52 @@ return (ReactModule.memo(function(p1)
 				list = ReactModule.createElement(FoundationModule.View, {
 					tag = "col gap-xxsmall auto-y",
 					Size = UDim2.fromScale(1, 0)
-				}, UseMemoResult)
+				}, (ReactModule.useMemo(function()
+					-- upvalues: p1 (copy), ReactModule (upval), FoundationModule (upval), UseTokensResult (copy), UseMenuItemCursorModuleResult (copy)
+					local Elements = {}
+					
+					if not p1.isOpen or not p1.renderEntry then
+						return Elements
+					end
+					local RenderEntryFunction = p1.renderEntry
+					
+					for LayoutOrder, result in p1.results do
+						local IsSelectedIndexMatch = LayoutOrder == p1.selectedIndex
+						Elements["entry_" .. tostring(LayoutOrder)] = ReactModule.createElement(FoundationModule.View, {
+							Size = UDim2.new(1, 0, 0, 40),
+							LayoutOrder = LayoutOrder,
+							cornerRadius = UDim.new(0, UseTokensResult.Radius.Medium),
+							backgroundStyle = if IsSelectedIndexMatch then UseTokensResult.Color.ActionSoftEmphasis.Background else nil,
+							stateLayer = {
+								affordance = FoundationModule.Enums.StateLayerAffordance.None
+							},
+							selection = { Selectable = true },
+							cursor = UseMenuItemCursorModuleResult,
+							padding = {
+								left = UDim.new(0, 12),
+								right = UDim.new(0, 12),
+								top = UDim.new(0, 10),
+								bottom = UDim.new(0, 10)
+							},
+							onActivated = function()
+								-- upvalues: p1 (upval), LayoutOrder (copy)
+								p1.onSelect(LayoutOrder)
+							end,
+							onStateChanged = function(p2)
+								-- upvalues: p1 (upval), LayoutOrder (copy)
+								if p2 == "Hover" then
+									p1.onHover(LayoutOrder)
+								end
+							end
+						}, {
+							content = RenderEntryFunction(result, IsSelectedIndexMatch)
+						})
+					end
+					return Elements
+				end, {
+					p1.isOpen, p1.results, p1.selectedIndex, p1.renderEntry, p1.onSelect,
+					p1.onHover, UseMenuItemCursorModuleResult, UseTokensResult
+				})))
 			})
 		}))
 	})

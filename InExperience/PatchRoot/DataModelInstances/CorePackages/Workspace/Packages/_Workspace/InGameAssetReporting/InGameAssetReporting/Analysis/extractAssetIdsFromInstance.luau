@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local _ = require(script:FindFirstAncestor("InGameAssetReporting").Analysis.Types)
+﻿local _ = require(script:FindFirstAncestor("InGameAssetReporting").Analysis.Types)
 
 function extractAssetIdsFromInstance(Object)
-	local Config = {
+	local config = {
 		Package = {},
 		Model = {},
 		Image = {},
@@ -14,84 +11,84 @@ function extractAssetIdsFromInstance(Object)
 	}
 	
 	if Object:IsA("PackageLink") and Object.PackageId ~= "" and Object.VersionNumber > 0 then
-		table.insert(Config.Package, { id = Object.PackageId, version = Object.VersionNumber })
+		table.insert(config.Package, { id = Object.PackageId, version = Object.VersionNumber })
 		
-		return Config
+		return config
 	end
 	if Object:IsA("Model") and Object.SourceAssetId > 0 then
-		table.insert(Config.Model, (tostring(Object.SourceAssetId)))
+		table.insert(config.Model, (tostring(Object.SourceAssetId)))
 		
-		return Config
+		return config
 	end
 	if Object:IsA("MeshPart") and Object.MeshId ~= "" then
-		table.insert(Config.Mesh, Object.MeshId)
+		table.insert(config.Mesh, Object.MeshId)
 		
 		if Object.TextureID ~= "" then
-			table.insert(Config.Image, Object.TextureID)
+			table.insert(config.Image, Object.TextureID)
 			
-			return Config
+			return config
 		end
 	elseif (Object.ClassName == "FileMesh" or Object.ClassName == "SpecialMesh" and Object.MeshType == Enum.MeshType.FileMesh) and Object.MeshId ~= "" then
-		table.insert(Config.Mesh, Object.MeshId)
+		table.insert(config.Mesh, Object.MeshId)
 		
 		if Object.TextureId ~= "" then
-			table.insert(Config.Image, Object.TextureId)
+			table.insert(config.Image, Object.TextureId)
 			
-			return Config
+			return config
 		end
 	else
 		if Object:IsA("ImageLabel") and Object.Image ~= "" then
-			table.insert(Config.Image, Object.Image)
+			table.insert(config.Image, Object.Image)
 			
-			return Config
+			return config
 		end
 		if Object:IsA("ImageButton") then
 			if Object.Image ~= "" then
-				table.insert(Config.Image, Object.Image)
+				table.insert(config.Image, Object.Image)
 			end
 			if Object.HoverImage ~= "" then
-				table.insert(Config.Image, Object.HoverImage)
+				table.insert(config.Image, Object.HoverImage)
 			end
 			if Object.PressedImage ~= "" then
-				table.insert(Config.Image, Object.PressedImage)
+				table.insert(config.Image, Object.PressedImage)
 				
-				return Config
+				return config
 			end
 		elseif Object:IsA("Decal") and Object.Texture ~= "" then
-			table.insert(Config.Image, Object.Texture)
+			table.insert(config.Image, Object.Texture)
 			
-			return Config
+			return config
 		elseif Object:IsA("SurfaceAppearance") and Object.ColorMap ~= "" then
-			table.insert(Config.Image, Object.ColorMap)
+			table.insert(config.Image, Object.ColorMap)
 			
-			return Config
+			return config
 		elseif Object:IsA("TextLabel") and Object.Text ~= "" and game:GetEngineFeature("ExperienceStateCaptureExperienceChatSupport") then
-			table.insert(Config.Text, Object.Text)
+			table.insert(config.Text, Object.Text)
 			
-			return Config
+			return config
 		elseif Object:IsA("TextButton") and Object.Text ~= "" and game:GetEngineFeature("ExperienceStateCaptureExperienceChatSupport") then
-			table.insert(Config.Text, Object.Text)
+			table.insert(config.Text, Object.Text)
 			
-			return Config
+			return config
 		elseif Object:IsA("TextBox") and game:GetEngineFeature("ExperienceStateCaptureExperienceChatSupport") then
 			if Object.Text ~= "" then
-				table.insert(Config.Text, Object.Text)
+				table.insert(config.Text, Object.Text)
 				
-				return Config
+				return config
 			elseif Object.PlaceholderText ~= "" then
-				table.insert(Config.Text, Object.PlaceholderText)
+				table.insert(config.Text, Object.PlaceholderText)
 				
-				return Config
+				return config
 			end
 		elseif not Object:IsA("VideoFrame") then
 			return nil
 		elseif Object.Video ~= "" then
-			table.insert(Config.Video, Object.Video)
+			table.insert(config.Video, Object.Video)
 			
-			return Config
+			return config
 		end
 	end
-	return Config
+	return config
 end
 
 return extractAssetIdsFromInstance

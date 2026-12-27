@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
-
-local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿local EditProfile = script:FindFirstAncestor("EditProfile")
 local IXPService = game:GetService("IXPService")
 local Parent = EditProfile.Parent
 local EditProfileLandingModule = require(EditProfile.Components.EditProfileLanding.EditProfileLanding)
@@ -22,9 +19,8 @@ local FocusNavigatorWrapperModule = require(EditProfile.Utils.FocusNavigatorWrap
 local FFlagEditProfilePPEStartOnEmotesPageModule = require(EditProfile.Flags.FFlagEditProfilePPEStartOnEmotesPage)
 local FFlagEditProfileUsernameServerPriceModule = require(EditProfile.Flags.FFlagEditProfileUsernameServerPrice)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local SignalsModule = require(Parent.Signals)
 local DataHydrationTypes = require(Parent.DataHydration).DataHydrationTypes
-local Signal = SignalsModule.createSignal("")
+local Signal = require(Parent.Signals).createSignal("")
 local AnalyticsServiceV2Module = require(EditProfile.Analytics.AnalyticsServiceV2)
 local FFlagAXEnableProfileTab = require(Parent.SharedFlags).FFlagAXEnableProfileTab
 local FFlagSplitPaneFullBleedEditProfile = require(Parent.SharedFlags).FFlagSplitPaneFullBleedEditProfile
@@ -36,8 +32,8 @@ local RoactNavigationModule = require(Parent.RoactNavigation)
 local NavigationEvents = RoactNavigationModule.NavigationEvents
 local EditProfileIXPLayer = game:DefineFastString("EditProfileIXPLayer", "Social.EditProfilePage")
 
-local function getHostRoute(Navigation) --[[ Line: 60 | Recovered 1 call inlined by the compiler ]]
-	local DangerouslyGetParentResult = Navigation._dangerouslyGetParent()
+local function _(p1)
+	local DangerouslyGetParentResult = p1._dangerouslyGetParent()
 	local State = DangerouslyGetParentResult and DangerouslyGetParentResult.state
 	
 	return if State and State.routeName then State else nil
@@ -55,12 +51,12 @@ local function getCoveredPage(Navigation, p1)
 	if not Routes then
 		return nil, nil
 	end
-	for i, Route in Routes do
-		if Route.routeName == p1.routeName and i > 1 then
-			local Route1 = Routes[i - 1]
-			local Route2 = if Route1.routes and Route1.index then Route1.routes[Route1.index] else Route1
+	for i, route in Routes do
+		if route.routeName == p1.routeName and i > 1 then
+			local Route = Routes[i - 1]
+			local Route1 = if Route.routes and Route.index then Route.routes[Route.index] else Route
 			
-			return Route2.routeName, Route2.params
+			return Route1.routeName, Route1.params
 		end
 	end
 	return nil, nil
@@ -68,23 +64,25 @@ end
 
 local function openEditProfileImageFromProfilePlatform(Navigation, p2)
 	-- upvalues: FFlagAXEnableProfileTab (copy), EnumsModule (copy)
-	local T = {}
+	local t = {}
 	
 	if p2 and p2.mode then
-		T.mode = p2.mode
+		t.mode = p2.mode
 	end
 	if FFlagAXEnableProfileTab and Navigation.getParam and Navigation.getParam("fullBleed") == true then
-		T.fullBleed = true
+		t.fullBleed = true
 	end
-	if next(T) == nil then
+	if next(t) == nil then
 		Navigation.navigate(EnumsModule.Screens.EditProfileImageProfilePlatform)
+		
+		return
 	else
-		Navigation.navigate(EnumsModule.Screens.EditProfileImageProfilePlatform, T)
+		Navigation.navigate(EnumsModule.Screens.EditProfileImageProfilePlatform, t)
 	end
 end
 
 return function(p2)
-	-- upvalues: UseLocalUserIdFunction (copy), UseRealNamesInDisplayNamesEnabledModule (copy), ProfileRefreshSignal (copy), ReactModule (copy), FocusNavigationUtilsModule (copy), ReactFocusNavigationModule (copy), UseEffectFunction (copy), FFlagAXEnableProfileTab (copy), FFlagSplitPaneFullBleedEditProfile (copy), Parent (copy), AnalyticsServiceV2Module (copy), EnumsModule (copy), ConstantsModule (copy), UseLocalRobuxBalanceFunction (copy), FFlagEditProfileUsernameServerPriceModule (copy), EditProfileStoreModule (copy), UseSignalStateFunction (copy), FFlagEditProfileImageV2Enabled (copy), openEditProfileImageFromProfilePlatform (copy), FFlagAXPPEReturnToEntrySurface (copy), FFlagEditProfilePPEStartOnEmotesPageModule (copy), getCoveredPage (copy), RoactNavigationModule (copy), GetResult (copy), Signal (copy), DataHydrationTypes (copy), FocusNavigatorWrapperModule (copy), NavigationEvents (copy), IXPService (copy), EditProfileIXPLayer (copy), FFlagEditProfileLandingV2EnabledModule (copy), EditProfileLandingV2Module (copy), CryoModule (copy), EditProfileLandingModule (copy), getHostRoute (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseRealNamesInDisplayNamesEnabledModule (copy), ProfileRefreshSignal (copy), ReactModule (copy), FocusNavigationUtilsModule (copy), ReactFocusNavigationModule (copy), UseEffectFunction (copy), FFlagAXEnableProfileTab (copy), FFlagSplitPaneFullBleedEditProfile (copy), Parent (copy), AnalyticsServiceV2Module (copy), EnumsModule (copy), ConstantsModule (copy), UseLocalRobuxBalanceFunction (copy), FFlagEditProfileUsernameServerPriceModule (copy), EditProfileStoreModule (copy), UseSignalStateFunction (copy), FFlagEditProfileImageV2Enabled (copy), openEditProfileImageFromProfilePlatform (copy), FFlagAXPPEReturnToEntrySurface (copy), FFlagEditProfilePPEStartOnEmotesPageModule (copy), getCoveredPage (copy), RoactNavigationModule (copy), GetResult (copy), Signal (copy), DataHydrationTypes (copy), FocusNavigatorWrapperModule (copy), NavigationEvents (copy), IXPService (copy), EditProfileIXPLayer (copy), FFlagEditProfileLandingV2EnabledModule (copy), EditProfileLandingV2Module (copy), CryoModule (copy), EditProfileLandingModule (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseRealNamesInDisplayNamesEnabledModuleResult = UseRealNamesInDisplayNamesEnabledModule()
 	
@@ -166,7 +164,7 @@ return function(p2)
 	end
 	
 	local function Avatar()
-		-- upvalues: AnalyticsServiceV2Module (upval), FFlagEditProfileImageV2Enabled (upval), openEditProfileImageFromProfilePlatform (upval), p2 (copy), FFlagAXPPEReturnToEntrySurface (upval), FFlagEditProfilePPEStartOnEmotesPageModule (upval), EnumsModule (upval), getCoveredPage (upval), RoactNavigationModule (upval), getHostRoute (upval)
+		-- upvalues: AnalyticsServiceV2Module (upval), FFlagEditProfileImageV2Enabled (upval), openEditProfileImageFromProfilePlatform (upval), p2 (copy), FFlagAXPPEReturnToEntrySurface (upval), FFlagEditProfilePPEStartOnEmotesPageModule (upval), EnumsModule (upval), getCoveredPage (upval), RoactNavigationModule (upval)
 		AnalyticsServiceV2Module.sendOpenAvatarMarketplace()
 		
 		if FFlagEditProfileImageV2Enabled then
@@ -176,14 +174,16 @@ return function(p2)
 		end
 		if FFlagAXPPEReturnToEntrySurface then
 			local ProfilePictureEditorEmotes = if FFlagEditProfilePPEStartOnEmotesPageModule then EnumsModule.Screens.ProfilePictureEditorEmotes else EnumsModule.Screens.ProfilePictureEditorCamera
-			local HostRoute = getHostRoute(p2.navigation)
+			local DangerouslyGetParentResult = p2.navigation._dangerouslyGetParent()
+			local State = DangerouslyGetParentResult and DangerouslyGetParentResult.state
+			local State1 = if State and State.routeName then State else nil
 			
-			if HostRoute then
-				local CoveredPage, CoveredPage2 = getCoveredPage(p2.navigation, HostRoute)
+			if State1 then
+				local CoveredPage, CoveredPage2 = getCoveredPage(p2.navigation, State1)
 				p2.navigation.navigate(ProfilePictureEditorEmotes, {
 					entryOrigin = {
-						screenName = HostRoute.routeName,
-						screenParams = HostRoute.params,
+						screenName = State1.routeName,
+						screenParams = State1.params,
 						reopenAction = RoactNavigationModule.Actions.navigate({
 							routeName = p2.navigation.state.routeName,
 							params = p2.navigation.state.params
@@ -198,6 +198,8 @@ return function(p2)
 		end
 		if FFlagEditProfilePPEStartOnEmotesPageModule then
 			p2.navigation.navigate(EnumsModule.Screens.ProfilePictureEditorEmotes)
+			
+			return
 		else
 			p2.navigation.navigate(EnumsModule.Screens.ProfilePictureEditorCamera)
 		end
@@ -226,7 +228,7 @@ return function(p2)
 		openEditProfileImageFromProfilePlatform(p2.navigation, { mode = EnumsModule.EditProfileImageMode.FramesOnly })
 	end
 	
-	local Data = {
+	local config = {
 		userId = UseLocalUserIdResult,
 		fullBleed = NoIsFullScreen,
 		onClose = OnClose,
@@ -252,6 +254,6 @@ return function(p2)
 				IXPService:LogUserLayerExposure(EditProfileIXPLayer)
 			end
 		}),
-		EditProfileLanding = if FFlagEditProfileLandingV2EnabledModule then ReactModule.createElement(EditProfileLandingV2Module, CryoModule.Dictionary.join(Data, { onProfileFramesActivated = OnProfileFramesActivated })) else ReactModule.createElement(EditProfileLandingModule, Data)
+		EditProfileLanding = if FFlagEditProfileLandingV2EnabledModule then ReactModule.createElement(EditProfileLandingV2Module, CryoModule.Dictionary.join(config, { onProfileFramesActivated = OnProfileFramesActivated })) else ReactModule.createElement(EditProfileLandingModule, config)
 	})
 end

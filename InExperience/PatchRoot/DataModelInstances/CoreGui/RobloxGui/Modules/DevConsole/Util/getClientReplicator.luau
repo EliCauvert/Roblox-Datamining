@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local ClientReplicator = nil
 
 return function()

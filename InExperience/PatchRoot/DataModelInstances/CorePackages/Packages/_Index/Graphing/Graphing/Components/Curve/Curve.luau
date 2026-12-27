@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local Graphing = script:FindFirstAncestor("Graphing")
+﻿local Graphing = script:FindFirstAncestor("Graphing")
 local Parent = Graphing.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -11,7 +8,7 @@ local _ = require(Graphing.Types)
 local UseViewportVisibilityFunction = require(Graphing.Util.useViewportBinding).useViewportVisibility
 local MaxControlPoints = nil
 
-local function getMaxPointsPerPath() --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: MaxControlPoints (ref)
 	if not MaxControlPoints then
 		local Path2D = Instance.new("Path2D")
@@ -24,39 +21,44 @@ local function getMaxPointsPerPath() --[[ Line: 41 | Recovered 1 call inlined by
 end
 
 local function curvePointsToControlPoints(UseContextResult, Points)
-	local Path2DControlPoints = {}
+	local List = {}
 	
-	for _, Point in Points do
-		local PlotToViewResult = UseContextResult.plotToView(Point.Position)
-		local LeftTangent = if Point.LeftTangent then Point.LeftTangent else Vector2.new(0, 0)
-		local RightTangent = if Point.RightTangent then Point.RightTangent else Vector2.new(0, 0)
-		local PlotToViewResultDelta = UseContextResult.plotToView(Point.Position + LeftTangent) - PlotToViewResult
-		local PlotToViewResultDelta1 = UseContextResult.plotToView(Point.Position + RightTangent) - PlotToViewResult
-		table.insert(Path2DControlPoints, Path2DControlPoint.new(UDim2.fromScale(PlotToViewResult.X, PlotToViewResult.Y), UDim2.fromScale(PlotToViewResultDelta.X, PlotToViewResultDelta.Y), UDim2.fromScale(PlotToViewResultDelta1.X, PlotToViewResultDelta1.Y)))
+	for _, point in Points do
+		local PlotToViewResult = UseContextResult.plotToView(point.Position)
+		local PlotToViewResultDelta = UseContextResult.plotToView(point.Position + (if point.LeftTangent then point.LeftTangent else Vector2.new(0, 0))) - PlotToViewResult
+		local PlotToViewResultDelta1 = UseContextResult.plotToView(point.Position + (if point.RightTangent then point.RightTangent else Vector2.new(0, 0))) - PlotToViewResult
+		table.insert(List, Path2DControlPoint.new(UDim2.fromScale(PlotToViewResult.X, PlotToViewResult.Y), UDim2.fromScale(PlotToViewResultDelta.X, PlotToViewResultDelta.Y), UDim2.fromScale(PlotToViewResultDelta1.X, PlotToViewResultDelta1.Y)))
 	end
-	return Path2DControlPoints
+	return List
 end
 
-local function applyControlPoints(GetResult, p1, p2: number)
+local function applyControlPoints(GetResult, p1, MaxControlPoints: number)
 	local Total = 1
 	
-	for _, Child in GetResult:GetChildren() do
+	for _, child in GetResult:GetChildren() do
 		local List = {}
 		local CountP3 = #p1
 		
-		for i = Total, Total + p2 - 1 do
+		for i = Total, Total + MaxControlPoints - 1 do
 			if CountP3 < i then break end
 			table.insert(List, p1[i])
 		end
-		Child:SetControlPoints(List)
-		Total += p2 - 1
+		child:SetControlPoints(List)
+		Total += MaxControlPoints - 1
 	end
 end
 
-function Curve(p3)
-	-- upvalues: ReactModule (copy), CanvasContextModule (copy), MaxControlPoints (ref), SignalsModule (copy), curvePointsToControlPoints (copy), applyControlPoints (copy), UseViewportVisibilityFunction (copy), StyleUtilModule (copy), getMaxPointsPerPath (copy)
+function Curve(p2)
+	-- upvalues: ReactModule (copy), CanvasContextModule (copy), MaxControlPoints (ref), SignalsModule (copy), curvePointsToControlPoints (copy), applyControlPoints (copy), UseViewportVisibilityFunction (copy), StyleUtilModule (copy)
 	local UseContextResult = ReactModule.useContext(CanvasContextModule)
-	local MaxPointsPerPath: number = getMaxPointsPerPath()
+	
+	if not MaxControlPoints then
+		local Path2D = Instance.new("Path2D")
+		MaxControlPoints = Path2D:GetMaxControlPoints()
+		Path2D:Destroy()
+	end
+	assert(MaxControlPoints, "MAX_POINTS_PER_PATH was nil")
+	local MaxControlPoints1: number = MaxControlPoints
 	local UseRefResult = ReactModule.useRef(nil)
 	
 	if UseRefResult.current == nil then
@@ -64,101 +66,101 @@ function Curve(p3)
 		UseRefResult.current = { get = Signal, set = Signal2 }
 	end
 	local Current = UseRefResult.current
-	local PointCount = p3.PointCount or (p3.Points and #p3.Points or 0)
+	local PointCount = p2.PointCount or (p2.Points and #p2.Points or 0)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: p3 (copy), SignalsModule (upval), UseContextResult (copy), curvePointsToControlPoints (upval), Current (copy), applyControlPoints (upval), MaxPointsPerPath (copy)
+		-- upvalues: p2 (copy), SignalsModule (upval), UseContextResult (copy), curvePointsToControlPoints (upval), Current (copy), applyControlPoints (upval), MaxControlPoints1 (copy)
 		local Computed = nil
 		
-		if p3.ObservePoints then
-			local ObservePointsFunction = p3.ObservePoints
-			Computed = SignalsModule.createComputed(function(p4)
+		if p2.ObservePoints then
+			local ObservePointsFunction = p2.ObservePoints
+			Computed = SignalsModule.createComputed(function(p3)
 				-- upvalues: UseContextResult (upval), curvePointsToControlPoints (upval), ObservePointsFunction (copy)
-				UseContextResult.viewportRectGetter(p4)
+				UseContextResult.viewportRectGetter(p3)
 				
-				return (curvePointsToControlPoints(UseContextResult, ObservePointsFunction(p4)))
+				return (curvePointsToControlPoints(UseContextResult, ObservePointsFunction(p3)))
 			end)
 		else
-			local Points = p3.Points or {}
-			Computed = SignalsModule.createComputed(function(p4)
+			local Points = p2.Points or {}
+			Computed = SignalsModule.createComputed(function(p3)
 				-- upvalues: UseContextResult (upval), curvePointsToControlPoints (upval), Points (copy)
-				UseContextResult.viewportRectGetter(p4)
+				UseContextResult.viewportRectGetter(p3)
 				
 				return (curvePointsToControlPoints(UseContextResult, Points))
 			end)
 		end
-		return SignalsModule.createEffect(function(p4)
-			-- upvalues: Computed (ref), p3 (upval), Current (upval), applyControlPoints (upval), MaxPointsPerPath (upval)
-			local ComputedResult = Computed(p4)
-			local ObserveThicknessResult = if p3.ObserveThickness then p3.ObserveThickness(p4) else nil
-			local GetResult = Current.get(p4)
+		return SignalsModule.createEffect(function(p3)
+			-- upvalues: Computed (ref), p2 (upval), Current (upval), applyControlPoints (upval), MaxControlPoints1 (upval)
+			local ComputedResult = Computed(p3)
+			local ObserveThicknessResult = if p2.ObserveThickness then p2.ObserveThickness(p3) else nil
+			local GetResult = Current.get(p3)
 			
 			if GetResult then
-				applyControlPoints(GetResult, ComputedResult, MaxPointsPerPath)
+				applyControlPoints(GetResult, ComputedResult, MaxControlPoints1)
 				
 				if ObserveThicknessResult then
-					for _, Child in GetResult:GetChildren() do
-						Child.Thickness = ObserveThicknessResult
+					for _, child in GetResult:GetChildren() do
+						child.Thickness = ObserveThicknessResult
 					end
 				end
 			end
 		end)
 	end, {
 		UseContextResult,
-		p3.ObservePoints,
-		p3.Points,
-		p3.ObserveThickness
+		p2.ObservePoints,
+		p2.Points,
+		p2.ObserveThickness
 	})
 	
-	if not UseViewportVisibilityFunction(function(p4)
-		-- upvalues: p3 (copy)
-		local Points = p3.Points
+	if not UseViewportVisibilityFunction(function(p3)
+		-- upvalues: p2 (copy)
+		local Points = p2.Points
 		
 		if not Points or #Points == 0 then
 			return true
 		end
-		local BestX = math.huge
-		local BestY = math.huge
-		local BestX1 = -math.huge
-		local BestY1 = -math.huge
+		local X = 1e999
+		local Y = 1e999
+		local X1 = -1e999
+		local Y1 = -1e999
 		
-		for _, Point in Points do
-			local NewPositions = { Point.Position }
+		for _, point in Points do
+			local List = { point.Position }
 			
-			if Point.LeftTangent then
-				table.insert(NewPositions, Point.Position + Point.LeftTangent)
+			if point.LeftTangent then
+				table.insert(List, point.Position + point.LeftTangent)
 			end
-			if Point.RightTangent then
-				table.insert(NewPositions, Point.Position + Point.RightTangent)
+			if point.RightTangent then
+				table.insert(List, point.Position + point.RightTangent)
 			end
-			for _, NewPosition in NewPositions do
-				if NewPosition.X < BestX then
-					BestX = NewPosition.X
+			for _, Vector in List do
+				if Vector.X < X then
+					X = Vector.X
 				end
-				if NewPosition.Y < BestY then
-					BestY = NewPosition.Y
+				if Vector.Y < Y then
+					Y = Vector.Y
 				end
-				if BestX1 < NewPosition.X then
-					BestX1 = NewPosition.X
+				if X1 < Vector.X then
+					X1 = Vector.X
 				end
-				if BestY1 < NewPosition.Y then
-					BestY1 = NewPosition.Y
+				if Y1 < Vector.Y then
+					Y1 = Vector.Y
 				end
 			end
 		end
-		return p4.isRectInViewport(Rect.new(BestX, BestY, BestX1, BestY1))
-	end, { p3.Points }) then
+		return p3.isRectInViewport(Rect.new(X, Y, X1, Y1))
+	end, { p2.Points }) then
 		return nil
 	end
-	local Tag = p3.Tag or ""
-	local ClipContents = p3.ClipContents ~= nil and p3.ClipContents
+	local Tag = p2.Tag or ""
+	local ClipContents = p2.ClipContents ~= nil and p2.ClipContents
 	local Path2Ds = {}
 	local Count = 1
 	
-	for _ = 2, PointCount, MaxPointsPerPath - 1 do
+	for _ = 2, PointCount, MaxControlPoints1 - 1 do
 		Path2Ds[tostring(Count)] = ReactModule.createElement("Path2D", {
-			Color3 = p3.Color3 or StyleUtilModule.CURVE_COLOR3,
-			Thickness = p3.Thickness or StyleUtilModule.CURVE_THICKNESS,
-			ZIndex = p3.ZIndex,
+			Color3 = p2.Color3 or StyleUtilModule.CURVE_COLOR3,
+			Thickness = p2.Thickness or StyleUtilModule.CURVE_THICKNESS,
+			ZIndex = p2.ZIndex,
 			[ReactModule.Tag] = Tag
 		})
 		Count += 1
@@ -168,7 +170,7 @@ function Curve(p3)
 		BorderSizePixel = 0,
 		ref = Current.set,
 		Size = UDim2.fromScale(1, 1),
-		ZIndex = p3.ZIndex
+		ZIndex = p2.ZIndex
 	}, Path2Ds)
 end
 

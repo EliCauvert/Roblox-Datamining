@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local ReactModule = require(Parent.React)
 local AppPageShellModule = require(Parent.AppPageShell)
@@ -22,30 +19,29 @@ local function SduiPageWholeContent(p1)
 	-- upvalues: ReactModule (copy), PageContext (copy), FFlagAppPageShellScrollToTopFocus (copy), FFlagSduiPageCanvasCollectionLayout (copy), GetSduiComponentWrapperFunction (copy)
 	local UseContextResult = ReactModule.useContext(PageContext)
 	local VerticalScrollingFrameRef = UseContextResult.verticalScrollingFrameRef
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: VerticalScrollingFrameRef (copy), UseContextResult (copy), p1 (copy), FFlagAppPageShellScrollToTopFocus (upval), FFlagSduiPageCanvasCollectionLayout (upval)
-		return {
-			scrollToSelectionAnimationManagedByParent = true,
-			scrollingFrameRef = VerticalScrollingFrameRef,
-			verticalScrollingFrameRef = VerticalScrollingFrameRef,
-			scrollViewPositionChangedSignal = UseContextResult.scrollViewPositionChangedSignal,
-			refreshSignal = p1.refreshSignal,
-			defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil,
-			disableCollectionLayoutStoreProvider = if FFlagSduiPageCanvasCollectionLayout then true else nil
-		}
-	end, {
-		UseContextResult,
-		p1.refreshSignal,
-		if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil,
-		VerticalScrollingFrameRef
-	})
 	
 	return ReactModule.createElement(GetSduiComponentWrapperFunction(p1.config), {
 		debugName = `{p1.debugName}-content`,
 		componentConfig = p1.config,
 		sduiContext = p1.sduiContext,
 		localAnalyticsData = p1.localAnalyticsData,
-		extraLocalProps = UseMemoResult
+		extraLocalProps = ReactModule.useMemo(function()
+			-- upvalues: VerticalScrollingFrameRef (copy), UseContextResult (copy), p1 (copy), FFlagAppPageShellScrollToTopFocus (upval), FFlagSduiPageCanvasCollectionLayout (upval)
+			return {
+				scrollToSelectionAnimationManagedByParent = true,
+				scrollingFrameRef = VerticalScrollingFrameRef,
+				verticalScrollingFrameRef = VerticalScrollingFrameRef,
+				scrollViewPositionChangedSignal = UseContextResult.scrollViewPositionChangedSignal,
+				refreshSignal = p1.refreshSignal,
+				defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil,
+				disableCollectionLayoutStoreProvider = if FFlagSduiPageCanvasCollectionLayout then true else nil
+			}
+		end, {
+			UseContextResult,
+			p1.refreshSignal,
+			if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil,
+			VerticalScrollingFrameRef
+		})
 	})
 end
 

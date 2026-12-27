@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
-local DefaultParserOptionsModule = require(Markdown.Parsers.DefaultParserOptions)
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local NodeTypeModule = require(Markdown.Enums.NodeType)
 local _ = require(Markdown.Types)
-local NodeConfiguration = DefaultParserOptionsModule.nodeConfiguration
+local NodeConfiguration = require(Markdown.Parsers.DefaultParserOptions).nodeConfiguration
 local Frozen = table.freeze({
 	[NodeTypeModule.InlineSpan] = true,
 	[NodeTypeModule.InlineLeaf] = true
@@ -14,18 +10,18 @@ local Frozen1 = table.freeze({
 	[NodeTypeModule.Root] = true,
 	[NodeTypeModule.Block] = true
 })
-local Module = {
+local RendererNodesModule = {
 	create = function(Name)
 		-- upvalues: NodeConfiguration (copy)
-		local NodeSetting = NodeConfiguration[Name]
+		local NodeConfigurationEntry = NodeConfiguration[Name]
 		
-		if NodeSetting == nil then
+		if NodeConfigurationEntry == nil then
 			error(`{Name} isn't a renderer node`)
 		end
 		return {
 			offset = 0,
 			name = Name,
-			type = NodeSetting.type,
+			type = NodeConfigurationEntry.type,
 			children = {}
 		}
 	end,
@@ -35,35 +31,35 @@ local Module = {
 	end
 }
 
-function Module.append(p1, Name, Attributes)
-	-- upvalues: Module (copy)
-	local NewModule = Module.create(Name)
-	NewModule.attributes = Attributes
+function RendererNodesModule.append(p1, Name, Attributes)
+	-- upvalues: RendererNodesModule (copy)
+	local NewRendererNodes = RendererNodesModule.create(Name)
+	NewRendererNodes.attributes = Attributes
 	local Children = p1.children
 	local Index = #Children + 1
-	Children[Index] = NewModule
-	NewModule.index = Index
-	NewModule.offset = Module.offsetAt(p1, NewModule, Index)
+	Children[Index] = NewRendererNodes
+	NewRendererNodes.index = Index
+	NewRendererNodes.offset = RendererNodesModule.offsetAt(p1, NewRendererNodes, Index)
 	
-	return NewModule
+	return NewRendererNodes
 end
 
-function Module.appendText(p1, Text)
-	-- upvalues: Module (copy)
-	local Text1 = Module.append(p1, "TEXT")
-	Text1.text = Text
+function RendererNodesModule.appendText(p1, Text)
+	-- upvalues: RendererNodesModule (copy)
+	local TEXT = RendererNodesModule.append(p1, "TEXT")
+	TEXT.text = Text
 	
-	return Text1
+	return TEXT
 end
 
-function Module.isInline(p1): boolean
+function RendererNodesModule.isInline(p1): boolean
 	-- upvalues: Frozen (copy)
 	return Frozen[p1.type] == true
 end
 
-function Module.holdsBlocks(p1): boolean
+function RendererNodesModule.holdsBlocks(p1): boolean
 	-- upvalues: Frozen1 (copy)
 	return Frozen1[p1.type] == true
 end
 
-return Module
+return RendererNodesModule

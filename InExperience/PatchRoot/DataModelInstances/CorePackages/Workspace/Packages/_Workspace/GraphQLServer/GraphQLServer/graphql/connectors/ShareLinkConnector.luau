@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local _ = require(Parent.LuauPolyfill)
 local UrlBuilderModule = require(Parent.UrlBuilder)
@@ -58,6 +55,8 @@ return {
 			
 			if v2 then
 				Callback1(v3)
+				
+				return
 			else
 				Callback(GraphQLError.new(`Failed to decode HTTP response as JSON for share link matching type: {type}`))
 			end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local ReactModule = require(CurrencyTransfers.Parent.React)
 local TransferFAEBlockSheetModule = require(CurrencyTransfers.Components.Generic.TransferFAEBlockSheet)
 local SubscriptionUpsellContainerModule = require(CurrencyTransfers.Components.Generic.SubscriptionUpsellContainer)
@@ -21,41 +18,33 @@ return function(_)
 	local Flag2 = false
 	
 	if AmpRecourseActions then
-		for _, AmpRecourseAction in ipairs(AmpRecourseActions) do
-			if AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PLUS_SUBSCRIPTION then
+		for _, ampRecourseAction in ipairs(AmpRecourseActions) do
+			if ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PLUS_SUBSCRIPTION then
 				Flag = true
-			elseif AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_ID_VERIFICATION or AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_AGE_ESTIMATION then
+			elseif ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_ID_VERIFICATION or ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_AGE_ESTIMATION then
 				Flag1 = true
-			elseif AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PARENT_LINK or AmpRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PARENT_CONSENT then
+			elseif ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PARENT_LINK or ampRecourseAction == AmpWizardTransferConstantsModule.RECOURSE_PARENT_CONSENT then
 				Flag2 = true
 			end
 		end
 	end
-	local Data = {
+	local config = {
 		direction = Direction,
 		ampRecourseActions = AmpRecourseActions,
 		ampFeatureCheck = AmpFeatureCheck
 	}
 	
-	if Flag and Direction then
-		return ReactModule.createElement(SubscriptionUpsellContainerModule, {
-			direction = Data.direction,
-			ampRecourseActions = Data.ampRecourseActions,
-			ampFeatureCheck = Data.ampFeatureCheck
-		})
-	elseif Flag1 and Direction then
-		return ReactModule.createElement(TransferFAEBlockSheetModule, {
-			direction = Data.direction,
-			ampRecourseActions = Data.ampRecourseActions,
-			ampFeatureCheck = Data.ampFeatureCheck
-		})
-	elseif Flag2 and Direction then
-		return ReactModule.createElement(VPCBlockContainerModule, {
-			direction = Data.direction,
-			ampRecourseActions = Data.ampRecourseActions,
-			ampFeatureCheck = Data.ampFeatureCheck
-		})
-	else
-		return ReactModule.createElement(ReactModule.Fragment)
-	end
+	return if Flag and Direction then ReactModule.createElement(SubscriptionUpsellContainerModule, {
+		direction = config.direction,
+		ampRecourseActions = config.ampRecourseActions,
+		ampFeatureCheck = config.ampFeatureCheck
+	}) elseif Flag1 and Direction then ReactModule.createElement(TransferFAEBlockSheetModule, {
+		direction = config.direction,
+		ampRecourseActions = config.ampRecourseActions,
+		ampFeatureCheck = config.ampFeatureCheck
+	}) elseif Flag2 and Direction then ReactModule.createElement(VPCBlockContainerModule, {
+		direction = config.direction,
+		ampRecourseActions = config.ampRecourseActions,
+		ampFeatureCheck = config.ampFeatureCheck
+	}) else ReactModule.createElement(ReactModule.Fragment)
 end

@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local FocusType = require(script:FindFirstAncestor("AvatarWorkshop").Parent.AvatarExperienceModel).Enums.FocusType
-local Map = {
+﻿local FocusType = require(script:FindFirstAncestor("AvatarWorkshop").Parent.AvatarExperienceModel).Enums.FocusType
+local config = {
 	[FocusType.Legs] = {
 		"RightUpperLeg", "LeftUpperLeg", "RightLowerLeg", "LeftLowerLeg", "RightFoot",
 		"LeftFoot"
@@ -17,7 +14,7 @@ local Map = {
 	[FocusType.Waist] = { "LowerTorso", "RightUpperLeg", "LeftUpperLeg" },
 	[FocusType.Shoulders] = { "Head", "RightUpperArm", "LeftUpperArm" }
 }
-local Map1 = {
+local config1 = {
 	[FocusType.Legs] = { "Right Leg", "Left Leg" },
 	[FocusType.Face] = { "Head" },
 	[FocusType.Arms] = { "Torso", "Right Arm", "Left Arm" },
@@ -29,16 +26,16 @@ local Map1 = {
 
 return {
 	getFocusParts = function(Object, HumanoidRigType, p1)
-		-- upvalues: Map1 (copy), Map (copy)
-		local Children = {}
+		-- upvalues: config1 (copy), config (copy)
+		local List = {}
 		
-		for _, ChildName in (if HumanoidRigType == Enum.HumanoidRigType.R6 then Map1 else Map)[p1] or {} do
+		for _, ChildName in (if HumanoidRigType == Enum.HumanoidRigType.R6 then config1 else config)[p1] or {} do
 			local Child = Object:FindFirstChild(ChildName)
 			
 			if Child and Child:IsA("BasePart") then
-				table.insert(Children, Child)
+				table.insert(List, Child)
 			end
 		end
-		return Children
+		return List
 	end
 }

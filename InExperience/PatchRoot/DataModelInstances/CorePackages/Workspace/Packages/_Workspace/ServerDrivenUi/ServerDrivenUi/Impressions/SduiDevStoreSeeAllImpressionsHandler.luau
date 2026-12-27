@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local EdpStoreAnalyticsModule = require(Parent.EdpStoreAnalytics)
 local EdpStoreAnalyticsLogger = EdpStoreAnalyticsModule.EdpStoreAnalyticsLogger
 local StoreEnums = EdpStoreAnalyticsModule.Constants.StoreEnums
 local AvatarExperienceAnalyticsModule = require(Parent.AvatarExperienceAnalytics)
-local UnifiedEventLogEnums = AvatarExperienceAnalyticsModule.UnifiedEventLogEnums
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrors = SduiCoreSystemModule.SduiErrors
 local SduiLogger = SduiCoreSystemModule.SduiLogger
@@ -14,19 +10,19 @@ local FindAnalyticsFieldInAncestorsFunction = SduiCoreSystemModule.findAnalytics
 local GetSduiClientPageScopeFunction = SduiCoreSystemModule.getSduiClientPageScope
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local SduiMarketplaceItemImpressionsHandler = AvatarExperienceAnalyticsModule.getSduiMarketplaceItemImpressionsHandler()
-local MarketplaceUnifiedItemType = UnifiedEventLogEnums.MarketplaceUnifiedItemType
-local Meta = setmetatable({}, { __mode = "k" })
+local MarketplaceUnifiedItemType = AvatarExperienceAnalyticsModule.UnifiedEventLogEnums.MarketplaceUnifiedItemType
+local self = setmetatable({}, { __mode = "k" })
 
 return function(Key, p1, p2, AnalyticsData, p3, p4)
-	-- upvalues: FindAnalyticsFieldInAncestorsFunction (copy), MarketplaceUnifiedItemType (copy), SduiMarketplaceItemImpressionsHandler (copy), SduiLogger (copy), SduiErrors (copy), FFlagSduiErrorPaths (copy), GetSduiClientPageScopeFunction (copy), Meta (copy), EdpStoreAnalyticsLogger (copy), StoreEnums (copy)
+	-- upvalues: FindAnalyticsFieldInAncestorsFunction (copy), MarketplaceUnifiedItemType (copy), SduiMarketplaceItemImpressionsHandler (copy), SduiLogger (copy), SduiErrors (copy), FFlagSduiErrorPaths (copy), GetSduiClientPageScopeFunction (copy), self (copy), EdpStoreAnalyticsLogger (copy), StoreEnums (copy)
 	if #p1 == 0 then return end
-	local Data = { analyticsData = AnalyticsData }
-	local ItemType = FindAnalyticsFieldInAncestorsFunction("itemType", Data)
+	local config = { analyticsData = AnalyticsData }
+	local ItemType = FindAnalyticsFieldInAncestorsFunction("itemType", config)
 	
 	if if ItemType == nil then nil else MarketplaceUnifiedItemType[ItemType] then
 		SduiMarketplaceItemImpressionsHandler(Key, p1, p2, AnalyticsData, p3, p4)
 	end
-	local ExperienceStoreProductType = FindAnalyticsFieldInAncestorsFunction("experienceStoreProductType", Data)
+	local ExperienceStoreProductType = FindAnalyticsFieldInAncestorsFunction("experienceStoreProductType", config)
 	
 	if not ExperienceStoreProductType then
 		SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToLogExperienceStoreImpressions, {
@@ -38,7 +34,7 @@ return function(Key, p1, p2, AnalyticsData, p3, p4)
 	end
 	local Text = tostring(ExperienceStoreProductType)
 	local SduiClientPageScope = if FFlagSduiErrorPaths and Key.configKey then GetSduiClientPageScopeFunction(Key.configKey) else nil
-	local DevStoreSectionsFired = if SduiClientPageScope then SduiClientPageScope.get("devStoreSectionsFired") else Meta[Key]
+	local DevStoreSectionsFired = if SduiClientPageScope then SduiClientPageScope.get("devStoreSectionsFired") else self[Key]
 	
 	if not DevStoreSectionsFired then
 		DevStoreSectionsFired = {}
@@ -46,13 +42,13 @@ return function(Key, p1, p2, AnalyticsData, p3, p4)
 		if SduiClientPageScope then
 			SduiClientPageScope.set("devStoreSectionsFired", DevStoreSectionsFired)
 		else
-			Meta[Key] = DevStoreSectionsFired
+			self[Key] = DevStoreSectionsFired
 		end
 	end
 	if not DevStoreSectionsFired[Text] then
 		DevStoreSectionsFired[Text] = true
-		local EdpLocationType = FindAnalyticsFieldInAncestorsFunction("edpLocationType", Data)
-		local UniverseId = FindAnalyticsFieldInAncestorsFunction("universeId", Data)
+		local EdpLocationType = FindAnalyticsFieldInAncestorsFunction("edpLocationType", config)
+		local UniverseId = FindAnalyticsFieldInAncestorsFunction("universeId", config)
 		EdpStoreAnalyticsLogger.logImpression({
 			layoutOrder = 1,
 			actionType = StoreEnums.ActionType.Impression,
@@ -61,5 +57,7 @@ return function(Key, p1, p2, AnalyticsData, p3, p4)
 			universeId = if UniverseId == nil then nil else tonumber((tostring(UniverseId)))
 		})
 		EdpStoreAnalyticsLogger.logExperienceStoreExposure()
+		
+		return
 	end
 end

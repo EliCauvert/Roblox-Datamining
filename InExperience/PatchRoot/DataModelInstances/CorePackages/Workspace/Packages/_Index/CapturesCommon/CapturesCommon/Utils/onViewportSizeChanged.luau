@@ -1,31 +1,32 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-return function(Callback: (any) -> ())
-	local v1 = nil
+﻿return function(Callback: (any) -> ())
+	local ViewportSize = nil
 	local Connection1 = nil
 	local Connection = nil
 	
-	local function fireCallback(ViewportSize) --[[ Line: 6 | Recovered 3 calls inlined by the compiler ]]
-		-- upvalues: v1 (ref), Callback (copy)
-		if ViewportSize ~= v1 then
-			v1 = ViewportSize
-			Callback(ViewportSize)
+	local function _(ViewportSize1)
+		-- upvalues: ViewportSize (ref), Callback (copy)
+		if ViewportSize1 ~= ViewportSize then
+			ViewportSize = ViewportSize1
+			Callback(ViewportSize1)
 		end
 	end
 	
 	local function onViewportSizeChanged()
-		-- upvalues: v1 (ref), Callback (copy), fireCallback (copy)
+		-- upvalues: ViewportSize (ref), Callback (copy)
 		local CurrentCamera = workspace.CurrentCamera
 		
 		if CurrentCamera then
-			local ViewportSize = CurrentCamera.ViewportSize
-			fireCallback(ViewportSize)
+			local ViewportSize1 = CurrentCamera.ViewportSize
+			
+			if ViewportSize1 ~= ViewportSize then
+				ViewportSize = ViewportSize1
+				Callback(ViewportSize1)
+			end
 		end
 	end
 	
 	Connection1 = workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
-		-- upvalues: Connection (ref), onViewportSizeChanged (copy), v1 (ref), Callback (copy), fireCallback (copy)
+		-- upvalues: Connection (ref), onViewportSizeChanged (copy), ViewportSize (ref), Callback (copy)
 		if Connection then
 			Connection:Disconnect()
 			Connection = nil
@@ -37,8 +38,12 @@ return function(Callback: (any) -> ())
 			local CurrentCamera1 = workspace.CurrentCamera
 			
 			if CurrentCamera1 then
-				local ViewportSize = CurrentCamera1.ViewportSize
-				fireCallback(ViewportSize)
+				local ViewportSize1 = CurrentCamera1.ViewportSize
+				
+				if ViewportSize1 ~= ViewportSize then
+					ViewportSize = ViewportSize1
+					Callback(ViewportSize1)
+				end
 			end
 		end
 	end)
@@ -54,8 +59,12 @@ return function(Callback: (any) -> ())
 		local CurrentCamera1 = workspace.CurrentCamera
 		
 		if CurrentCamera1 then
-			local ViewportSize = CurrentCamera1.ViewportSize
-			fireCallback(ViewportSize)
+			local ViewportSize1 = CurrentCamera1.ViewportSize
+			
+			if ViewportSize1 ~= ViewportSize then
+				ViewportSize = ViewportSize1
+				Callback(ViewportSize1)
+			end
 		end
 	end
 	return function()

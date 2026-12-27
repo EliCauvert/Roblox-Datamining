@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
-local Parent = AppChat.Parent
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local EnumScreensModule = require(AppChat.EnumScreens)
-local RoactModule = require(Parent.Roact)
+local RoactModule = require(AppChat.Parent.Roact)
 local LeaveGroupDialogContainerModule = require(script.Parent.LeaveGroupDialogContainer)
 local LoggerModule = require(script.Parent.Logger)
 local LeaveGroupDialogScreen = RoactModule.PureComponent:extend("LeaveGroupDialogScreen")
@@ -33,9 +29,12 @@ function LeaveGroupDialogScreen.init(p1)
 			if Navigation.isFocused() then
 				Navigation.goBack()
 			end
+			return
 		elseif Navigation.getScreenProps("wideMode", false) then
 			LoggerModule:info("Navigate To ChatLanding with EmptyConversation from {screen}")
 			Navigation.navigate(EnumScreensModule.EmptyConversation)
+			
+			return
 		else
 			LoggerModule:info("Navigate To ChatLanding from {screen}")
 			Navigation.navigate(EnumScreensModule.ChatLanding)

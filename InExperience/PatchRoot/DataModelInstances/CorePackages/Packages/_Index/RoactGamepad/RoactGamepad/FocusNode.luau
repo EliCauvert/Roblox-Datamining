@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local CryoModule = require(script.Parent.Parent.Cryo)
+﻿local CryoModule = require(script.Parent.Parent.Cryo)
 local FocusControllerInternalApiModule = require(script.Parent.FocusControllerInternalApi)
 local InputBindingsEqualModule = require(script.Parent.inputBindingsEqual)
 local DebugPrintModule = require(script.Parent.debugPrint)
 local ConfigModule = require(script.Parent.Config)
-local Module = {}
-Module.__index = Module
+local FocusNodeModule = {}
+FocusNodeModule.__index = FocusNodeModule
 
-function Module.new(p1, Ref)
-	-- upvalues: Module (copy)
+function FocusNodeModule.new(p1, Ref)
+	-- upvalues: FocusNodeModule (copy)
 	local FocusController = nil
 	
 	if p1.parentFocusNode == nil then
@@ -22,56 +19,56 @@ function Module.new(p1, Ref)
 	else
 		FocusController = p1.parentFocusNode.focusController
 	end
-	local Meta = setmetatable({
+	local self = setmetatable({
 		lastFocused = nil,
 		focusController = FocusController,
 		ref = Ref
-	}, Module)
-	Meta:updateNavProps(p1)
+	}, FocusNodeModule)
+	self:updateNavProps(p1)
 	
-	return Meta
+	return self
 end
 
-function Module:__getFocusControllerInternal()
+function FocusNodeModule:__getFocusControllerInternal()
 	-- upvalues: FocusControllerInternalApiModule (copy)
 	return self.focusController[FocusControllerInternalApiModule]
 end
 
-function Module:__findDefaultChildNode()
-	local A = math.huge
-	local v1 = nil
+function FocusNodeModule:__findDefaultChildNode()
+	local v1 = 1e999
+	local v2 = nil
 	local Children = self:__getFocusControllerInternal():getChildren(self)
 	local Value = self.ref:getValue()
 	local LayoutOrder = nil
 	
-	for i, Child in pairs(Children) do
+	for i, child in pairs(Children) do
 		local Value1 = i:getValue()
 		while Value1 ~= Value and Value1 ~= nil do
 			if Value1:isA("GuiObject") then
 				LayoutOrder = Value1.LayoutOrder
 				
 				if LayoutOrder ~= 0 then
-					if not (LayoutOrder < A) then break end
-					A = LayoutOrder
-					v1 = Child
+					if LayoutOrder >= v1 then break end
+					v1 = LayoutOrder
+					v2 = child
 					break
 				end
 			end
 			Value1 = Value1.Parent
 		end
 	end
-	if v1 ~= nil then
-		return v1
+	if v2 ~= nil then
+		return v2
 	end
-	for i1, Child in pairs(Children) do
+	for i1, child1 in pairs(Children) do
 		if i1:getValue() ~= nil then
-			return Child
+			return child1
 		end
 	end
 	return nil
 end
 
-function Module:updateNavProps(p1)
+function FocusNodeModule:updateNavProps(p1)
 	-- upvalues: InputBindingsEqualModule (copy)
 	local RestorePreviousChildFocus = p1.restorePreviousChildFocus ~= nil and p1.restorePreviousChildFocus
 	local InputBindings = self.inputBindings
@@ -85,7 +82,7 @@ function Module:updateNavProps(p1)
 	end
 end
 
-function Module:focus()
+function FocusNodeModule:focus()
 	-- upvalues: ConfigModule (copy), CryoModule (copy), DebugPrintModule (copy)
 	if not ConfigModule.Enabled then return end
 	local FocusControllerInternal = self:__getFocusControllerInternal()
@@ -126,6 +123,8 @@ function Module:focus()
 				self:focus()
 			end
 		end)
+		
+		return
 	else
 		if self.timeout ~= nil then
 			DebugPrintModule("[FOCUS] Timeout for default child of", self.ref)
@@ -136,6 +135,8 @@ function Module:focus()
 		if DefaultChildNode == nil then
 			FocusControllerInternal:setFocusedLeaf(self)
 			FocusControllerInternal:setInProgressFocus(nil)
+			
+			return
 		else
 			DebugPrintModule("[FOCUS] No default, use fallback logic to focus", DefaultChildNode.ref)
 			DefaultChildNode:focus()
@@ -143,7 +144,7 @@ function Module:focus()
 	end
 end
 
-function Module:attachToTree(Parent, Callback)
+function FocusNodeModule:attachToTree(Parent, Callback)
 	-- upvalues: CryoModule (copy)
 	local FocusControllerInternal = self:__getFocusControllerInternal()
 	FocusControllerInternal:registerNode(Parent, self.ref, self)
@@ -162,7 +163,7 @@ function Module:attachToTree(Parent, Callback)
 	end)
 end
 
-function Module:detachFromTree()
+function FocusNodeModule:detachFromTree()
 	self:__getFocusControllerInternal():deregisterNode(self.parent, self.ref)
 	
 	if self.disconnectSelectionListener ~= nil then
@@ -171,4 +172,4 @@ function Module:detachFromTree()
 	end
 end
 
-return Module
+return FocusNodeModule

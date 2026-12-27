@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("TimeToInteractiveTracker").Parent
 local DashModule = require(Parent.Dash)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local Default = LoggingProtocolModule.default
-local AppCommonLibModule = require(Parent.AppCommonLib)
 local NewResult = require(Parent.TelemetryService).EventStreamReporter.new(Default)
-local IsSpatialFunction = AppCommonLibModule.isSpatial
+local IsSpatialFunction = require(Parent.AppCommonLib).isSpatial
 local TtiDebugLogModule = require(script.Parent.ttiDebugLog)
 local UtilModule = require(script.Parent.Util)
 local FFlagTTITrackerMemoryTrackingModule = require(script.Parent.FFlagTTITrackerMemoryTracking)
@@ -20,7 +16,7 @@ local _ = require(script.Parent.Parent.Stores.types)
 local TTIMetricsTableName = game:DefineFastString("TTIMetricsTableName", "marketplacePerformanceMetric")
 local AXTTIAddNumElementsRendered = game:DefineFastFlag("AXTTIAddNumElementsRendered", false)
 local TTIEmitPointsEvent = game:DefineFastFlag("TTIEmitPointsEvent", false)
-local Data = {
+local config = {
 	eventName = "ua_page_load_time",
 	description = "Raw per-page-load TTI event to Elasticsearch (Points) for exact-percentile PLT dashboards.",
 	links = "",
@@ -32,21 +28,16 @@ game:DefineFastInt("TTIPointsEventSampleRate", 0)
 
 local function getDefaultMetadata(MetaData)
 	-- upvalues: UserInputService (copy), IsSpatialFunction (copy), RunService (copy), HttpService (copy), DashModule (copy)
-	local Text = tostring(UserInputService:GetPlatform())
-	
-	if IsSpatialFunction() then
-		Text = "VR"
-	end
 	return DashModule.assign({
 		AppVersion = RunService:GetRobloxVersion(),
 		UserAgent = HttpService:GetUserAgent(),
 		CoreScriptVersion = RunService:GetCoreScriptVersion(),
-		Platform = Text
+		Platform = if IsSpatialFunction() then "VR" else tostring(UserInputService:GetPlatform())
 	}, MetaData)
 end
 
 return function(p1)
-	-- upvalues: RunService (copy), getDefaultMetadata (copy), Default (copy), UtilModule (copy), FFlagTTITrackerMemoryTrackingModule (copy), FFlagLuaAppEdpPrefetch (copy), AXTTIAddNumElementsRendered (copy), HttpService (copy), FFlagTTIEventStreamPlaySessionContext (copy), NewResult (copy), TTIMetricsTableName (copy), TTIEmitPointsEvent (copy), Data (copy), TtiDebugLogModule (copy)
+	-- upvalues: RunService (copy), getDefaultMetadata (copy), Default (copy), UtilModule (copy), FFlagTTITrackerMemoryTrackingModule (copy), FFlagLuaAppEdpPrefetch (copy), AXTTIAddNumElementsRendered (copy), HttpService (copy), FFlagTTIEventStreamPlaySessionContext (copy), NewResult (copy), TTIMetricsTableName (copy), TTIEmitPointsEvent (copy), config (copy), TtiDebugLogModule (copy)
 	if math.clamp(if p1.samplingRateOverride == nil then game:GetFastInt("TimeToInteractiveTrackerSampleRate") else p1.samplingRateOverride, 0, 1000) < math.random(1, 1000) and not RunService:IsStudio() then return end
 	local Tbl = {
 		description = "Stat to track Time-To-Interactive (TTI) latency metrics.",
@@ -74,13 +65,13 @@ return function(p1)
 	Default:logRobloxTelemetryStat(Tbl, p1.deltaMs, DefaultMetadata)
 	
 	if p1.milestones then
-		for _, Value in UtilModule.generateMilestoneStats(p1.statName, p1.milestones) do
+		for _, value in UtilModule.generateMilestoneStats(p1.statName, p1.milestones) do
 			local Copy = table.clone(Tbl)
-			Copy.eventName = Value.eventName
-			Default:logRobloxTelemetryStat(Copy, Value.deltaMs, DefaultMetadata)
+			Copy.eventName = value.eventName
+			Default:logRobloxTelemetryStat(Copy, value.deltaMs, DefaultMetadata)
 			
 			if FFlagTTITrackerMemoryTrackingModule then
-				logMemoryStats(Value.eventName, Value.totalMemoryMB, Value.luaHeapMB)
+				logMemoryStats(value.eventName, value.totalMemoryMB, value.luaHeapMB)
 			end
 		end
 	end
@@ -131,20 +122,16 @@ return function(p1)
 	end
 	NewResult:sendTelemetryEvent(TTIMetricsTableName, TTIMetricsTableName, Tbl2)
 	
-	if TTIEmitPointsEvent then
-		local ClampedValue = math.clamp(game:GetFastInt("TTIPointsEventSampleRate"), 0, 1000)
+	if TTIEmitPointsEvent and (math.random(1, 1000) <= math.clamp(game:GetFastInt("TTIPointsEventSampleRate"), 0, 1000) or RunService:IsStudio()) then
+		local Copy = table.clone(Tbl1)
+		Copy.milestones_json = nil
 		
-		if math.random(1, 1000) <= ClampedValue or RunService:IsStudio() then
-			local Copy = table.clone(Tbl1)
-			Copy.milestones_json = nil
-			
-			if p1.milestones then
-				for i, Value in UtilModule.milestonesToPointsFields(p1.milestones) do
-					Copy[i] = Value
-				end
+		if p1.milestones then
+			for i, value1 in UtilModule.milestonesToPointsFields(p1.milestones) do
+				Copy[i] = value1
 			end
-			Default:logRobloxTelemetryEvent(Data, nil, Copy)
 		end
+		Default:logRobloxTelemetryEvent(config, nil, Copy)
 	end
 	TtiDebugLogModule("sendTTIStat", p1.statName, p1.deltaMs, Tbl1, p1.milestones)
 end

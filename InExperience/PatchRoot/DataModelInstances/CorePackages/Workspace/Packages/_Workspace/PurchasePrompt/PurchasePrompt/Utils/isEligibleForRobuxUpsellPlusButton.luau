@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
-local IAPExperienceModule = require(Parent.IAPExperience)
 local _ = require(Parent.RobloxSubscriptionPurchaseApp)
 local ProductTypeEnum = require(PurchasePrompt.types).ProductTypeEnum
-local FFlagEnableRobuxUpsellPlusButtonExperiment = IAPExperienceModule.Flags.FFlagEnableRobuxUpsellPlusButtonExperiment
+local FFlagEnableRobuxUpsellPlusButtonExperiment = require(Parent.IAPExperience).Flags.FFlagEnableRobuxUpsellPlusButtonExperiment
 local GetBlackbirdUpsellBannerProductInfoModule = require(script.Parent.getBlackbirdUpsellBannerProductInfo)
 local ShouldShowBlackbirdUpsellModule = require(script.Parent.shouldShowBlackbirdUpsell)
-local Set = {
+local config = {
 	[ProductTypeEnum.Asset] = true,
 	[ProductTypeEnum.Bundle] = true,
 	[ProductTypeEnum.Gamepass] = true,
@@ -18,7 +14,7 @@ local Set = {
 }
 
 return function(p1, p2, p3, p4, p5): boolean
-	-- upvalues: GetBlackbirdUpsellBannerProductInfoModule (copy), Set (copy), FFlagEnableRobuxUpsellPlusButtonExperiment (copy), ShouldShowBlackbirdUpsellModule (copy)
+	-- upvalues: GetBlackbirdUpsellBannerProductInfoModule (copy), config (copy), FFlagEnableRobuxUpsellPlusButtonExperiment (copy), ShouldShowBlackbirdUpsellModule (copy)
 	if not p1 then
 		return false
 	elseif type(p2) ~= "table" or #p2 == 0 then
@@ -33,7 +29,7 @@ return function(p1, p2, p3, p4, p5): boolean
 		elseif type(p3) == "table" then
 			local Kind = p3.kind
 			
-			return if type(Kind) == "string" and Set[Kind] and ShouldShowBlackbirdUpsellModule(p4, p5, false, p3, if FFlagEnableRobuxUpsellPlusButtonExperiment then true else nil) then true else false
+			return if type(Kind) == "string" and config[Kind] and ShouldShowBlackbirdUpsellModule(p4, p5, false, p3, if FFlagEnableRobuxUpsellPlusButtonExperiment then true else nil) then true else false
 		else
 			return false
 		end

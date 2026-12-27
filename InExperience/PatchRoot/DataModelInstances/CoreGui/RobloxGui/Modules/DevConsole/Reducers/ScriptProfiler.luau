@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local ImmutableModule = require(script.Parent.Parent.Immutable)
+﻿local ImmutableModule = require(script.Parent.Parent.Immutable)
 local SetScriptProfilerStateModule = require(script.Parent.Parent.Actions.SetScriptProfilerState)
 local SetScriptProfilerRootModule = require(script.Parent.Parent.Actions.SetScriptProfilerRoot)
 local SetIsProfilingModule = require(script.Parent.Parent.Components.ScriptProfiler.Actions.SetIsProfiling)
@@ -18,13 +15,13 @@ local SetShowGCModule = require(script.Parent.Parent.Components.ScriptProfiler.A
 local SetSearchDataModule = require(script.Parent.Parent.Components.ScriptProfiler.Actions.SetSearchData)
 local _ = require(script.Parent.Parent.Components.ScriptProfiler.ProfilerDataFormatV2)
 
-local function GetSessionState(IsClient, p1) --[[ Line: 68 | Recovered 5 calls inlined by the compiler ]]
-	return if IsClient then p1.client else p1.server
+local function _(p1, p2)
+	return if p1 then p2.client else p2.server
 end
 
-local function Update(IsClient, p1, SearchInfo)
-	-- upvalues: ImmutableModule (copy), GetSessionState (copy)
-	local JoinDictionariesResult = ImmutableModule.JoinDictionaries(GetSessionState(IsClient, p1), SearchInfo)
+local function Update(IsClient, p1, p2)
+	-- upvalues: ImmutableModule (copy)
+	local JoinDictionariesResult = ImmutableModule.JoinDictionaries(if IsClient then p1.client else p1.server, p2)
 	
 	return ImmutableModule.JoinDictionaries(p1, {
 		client = if IsClient then JoinDictionariesResult else nil,
@@ -33,7 +30,7 @@ local function Update(IsClient, p1, SearchInfo)
 end
 
 return function(p1, p2)
-	-- upvalues: SetScriptProfilerStateModule (copy), ImmutableModule (copy), SetIsProfilingModule (copy), Update (copy), SetAverageModule (copy), SetFrequencyModule (copy), SetDataViewModule (copy), SetLiveUpdateModule (copy), SetShowPluginsModule (copy), SetShowGCModule (copy), SetSearchDataModule (copy), SetTimerStateModule (copy), SetDataModule (copy), SetThreadsModule (copy), ClearStateForNewProfilingSessionModule (copy), SetScriptProfilerRootModule (copy), GetSessionState (copy)
+	-- upvalues: SetScriptProfilerStateModule (copy), ImmutableModule (copy), SetIsProfilingModule (copy), Update (copy), SetAverageModule (copy), SetFrequencyModule (copy), SetDataViewModule (copy), SetLiveUpdateModule (copy), SetShowPluginsModule (copy), SetShowGCModule (copy), SetSearchDataModule (copy), SetTimerStateModule (copy), SetDataModule (copy), SetThreadsModule (copy), ClearStateForNewProfilingSessionModule (copy), SetScriptProfilerRootModule (copy)
 	local Tbl = p1 or {
 		isClientView = true,
 		usePercentages = false,
@@ -140,7 +137,7 @@ return function(p1, p2)
 		})
 	end
 	if p2.type == SetDataModule.name then
-		local Copy = table.clone(GetSessionState(p2.isClient, Tbl))
+		local Copy = table.clone(if p2.isClient then Tbl.client else Tbl.server)
 		Copy.data = p2.state.data
 		Copy.serializedData = p2.state.serializedData
 		Copy.pluginOffsets = p2.state.pluginOffsets or {}
@@ -157,7 +154,7 @@ return function(p1, p2)
 		end
 		return ImmutableModule.JoinDictionaries(Tbl, Copy1)
 	elseif p2.type == SetThreadsModule.name then
-		local Copy = table.clone(GetSessionState(p2.isClient, Tbl))
+		local Copy = table.clone(if p2.isClient then Tbl.client else Tbl.server)
 		Copy.timedProfilingThread = p2.state.timedProfilingThread
 		Copy.timedProfilingTimerThread = p2.state.timedProfilingTimerThread
 		Copy.liveUpdateThread = p2.state.liveUpdateThread
@@ -170,7 +167,7 @@ return function(p1, p2)
 		end
 		return ImmutableModule.JoinDictionaries(Tbl, Copy2)
 	elseif p2.type == ClearStateForNewProfilingSessionModule.name then
-		local Copy = table.clone(GetSessionState(p2.isClient, Tbl))
+		local Copy = table.clone(if p2.isClient then Tbl.client else Tbl.server)
 		Copy.rootNode = 0
 		Copy.rootFunc = 0
 		Copy.rootNodeName = nil
@@ -189,8 +186,8 @@ return function(p1, p2)
 		if p2.type ~= SetScriptProfilerRootModule.name then
 			return Tbl
 		end
-		local T = {}
-		local Copy = table.clone(GetSessionState(Tbl.isClientView, Tbl))
+		local t = {}
+		local Copy = table.clone(if Tbl.isClientView then Tbl.client else Tbl.server)
 		
 		if Copy.rootNode == p2.rootNode then
 			Copy.rootNode = 0
@@ -202,10 +199,10 @@ return function(p1, p2)
 			Copy.rootNodeName = p2.rootNodeName
 		end
 		if Tbl.isClientView then
-			T.client = Copy
+			t.client = Copy
 		else
-			T.server = Copy
+			t.server = Copy
 		end
-		return ImmutableModule.JoinDictionaries(Tbl, T)
+		return ImmutableModule.JoinDictionaries(Tbl, t)
 	end
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("InterventionShared").Parent
+﻿local Parent = script:FindFirstAncestor("InterventionShared").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local RunService = game:GetService("RunService")
 local Localization = require(Parent.RobloxAppLocales).Localization
@@ -23,8 +20,8 @@ return function(p1, p2)
 		local FormatUniversalTimeResult = nil
 		
 		if FFlagAppChatReactiveFeatureRestrictions and NewLocalization ~= nil and Largest >= 86400 then
-			local CeiledLargest = math.ceil(Largest / 86400)
-			FormatUniversalTimeResult = if CeiledLargest == 1 then NewLocalization:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Singular") else NewLocalization:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Plural", { number = CeiledLargest })
+			local Ceiled = math.ceil(Largest / 86400)
+			FormatUniversalTimeResult = if Ceiled == 1 then NewLocalization:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Singular") else NewLocalization:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Plural", { number = Ceiled })
 		else
 			FormatUniversalTimeResult = if Largest >= 3600 then DateTime.fromUnixTimestamp(Largest):FormatUniversalTime(if FFlagAppChatReactiveFeatureRestrictions then "HH:mm:ss" else "h:mm:ss", LocalizationService.RobloxLocaleId) else DateTime.fromUnixTimestamp(Largest):FormatUniversalTime("m:ss", LocalizationService.RobloxLocaleId)
 		end
@@ -44,13 +41,13 @@ return function(p1, p2)
 			local v1 = p1 - DateTime.now().UnixTimestamp
 			
 			if v1 > 0 then
-				local A = 0
+				local v2 = 0
 				Connection = RunService.Heartbeat:Connect(function()
-					-- upvalues: A (ref), v1 (ref), UseResult (upval), Connection (ref)
+					-- upvalues: v2 (ref), v1 (ref), UseResult (upval), Connection (ref)
 					local ClockTime = os.clock()
 					
-					if ClockTime - A < 1 then return end
-					A = ClockTime
+					if ClockTime - v2 < 1 then return end
+					v2 = ClockTime
 					v1 = UseResult()
 					
 					if v1 <= 0 and Connection then

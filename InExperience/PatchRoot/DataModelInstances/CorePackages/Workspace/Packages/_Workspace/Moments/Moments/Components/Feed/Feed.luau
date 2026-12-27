@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 28.4ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local Analytics = MomentsCommonModule.Analytics
 local EventNames = Analytics.EventNames
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
@@ -28,7 +24,6 @@ local FFlagMomentsCommentDeepLinks = SharedFlagsModule.FFlagMomentsCommentDeepLi
 local GetCommentsSheetStoreModule = if FFlagMomentsComments then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
 local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
 local GetPostInsightsPageStoreModule = if FFlagMomentsCreatorAnalyticsModule then require(Moments.Components.PostInsights.getPostInsightsPageStore) else nil
-local VerticalPagerModule = require(Moments.Components.VerticalPager)
 local _ = require(script.Parent.FeedTypes)
 local FeedStateViewModule = require(script.Parent.FeedStateView)
 local CreateFeedStoreModule = require(script.Parent.createFeedStore)
@@ -62,10 +57,10 @@ local MakeFeedActionFieldsModule = require(Moments.Analytics.makeFeedActionField
 local MomentMediaCoordinatorProviderModule = require(script.Parent.Media.MomentMediaCoordinatorProvider)
 local SurfaceReadyTrackerModule = require(script.Parent.SurfaceReadyTracker)
 local SwipeLatencyTrackerModule = require(script.Parent.SwipeLatencyTracker)
-local VerticalPager = VerticalPagerModule.VerticalPager
+local VerticalPager = require(Moments.Components.VerticalPager).VerticalPager
 local FeedContext = require(script.Parent.FeedContext).FeedContext
 local NoopTelemetry = require(script.Parent.feedTelemetry).createNoopTelemetry()
-local Config = { deletedToast = "Feature.Moments.Label.PostDeleted" }
+local config = { deletedToast = "Feature.Moments.Label.PostDeleted" }
 
 local function renderFeedItem(p1, p2)
 	-- upvalues: FeedItemRegistryModule (copy)
@@ -105,29 +100,22 @@ end
 
 local function withLimitReachedHidden(IsLimitReached, Pager)
 	-- upvalues: FFlagMomentsParentTimeLimit (copy), ReactModule (copy)
-	if FFlagMomentsParentTimeLimit then
-		return ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			ZIndex = 1,
-			Size = UDim2.fromScale(1, 1),
-			Visible = not IsLimitReached
-		}, { Pager = Pager })
-	else
-		return Pager
-	end
+	return if FFlagMomentsParentTimeLimit then ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		ZIndex = 1,
+		Size = UDim2.fromScale(1, 1),
+		Visible = not IsLimitReached
+	}, { Pager = Pager }) else Pager
 end
 
-local function stringOrNil(PlaceId) --[[ Line: 169 | Recovered 2 calls inlined by the compiler ]]
-	return if PlaceId == nil then nil else tostring(PlaceId)
+local function _(p1)
+	return if p1 == nil then nil else tostring(p1)
 end
 
 local function makeMediaLoadEventFields(MediaLoadEventFields, Source)
-	-- upvalues: stringOrNil (copy)
 	local RecommendationMetadata = MediaLoadEventFields.recommendationMetadata
-	local FeedItemId = if RecommendationMetadata == nil then nil else RecommendationMetadata.feedItemId
-	local TracingId = if RecommendationMetadata == nil then nil else RecommendationMetadata.tracingId
 	local PlaceId = MediaLoadEventFields.metadata.placeId
-	local StringOrNilResult = stringOrNil(PlaceId)
+	local Text = if PlaceId == nil then nil else tostring(PlaceId)
 	local UniverseId = MediaLoadEventFields.metadata.universeId
 	
 	return {
@@ -135,18 +123,18 @@ local function makeMediaLoadEventFields(MediaLoadEventFields, Source)
 		assetId = tostring(MediaLoadEventFields.assetId),
 		captureType = MediaLoadEventFields.metadata.captureType.Name,
 		creatorId = tostring(MediaLoadEventFields.creatorId),
-		itemId = FeedItemId,
-		tracingId = TracingId,
+		itemId = if RecommendationMetadata == nil then nil else RecommendationMetadata.feedItemId,
+		tracingId = if RecommendationMetadata == nil then nil else RecommendationMetadata.tracingId,
 		recommendationSource = Source.recommendationSource or "",
 		feedSourceId = Source.id or "",
-		placeId = StringOrNilResult,
-		universeId = stringOrNil(UniverseId)
+		placeId = Text,
+		universeId = if UniverseId == nil then nil else tostring(UniverseId)
 	}
 end
 
 local MomentsFeed = nil
 
-local function getLogger() --[[ Line: 190 | Recovered 2 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: MomentsFeed (ref), Parent (copy)
 	if MomentsFeed == nil then
 		MomentsFeed = require(Parent.Loggers).Logger:new("Moments.Feed")
@@ -154,7 +142,7 @@ local function getLogger() --[[ Line: 190 | Recovered 2 calls inlined by the com
 	return MomentsFeed
 end
 
-local function useNotInterestedSheetActivity(p1)
+local _ = function(p1)
 	-- upvalues: ReactModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	
@@ -162,7 +150,7 @@ local function useNotInterestedSheetActivity(p1)
 end
 
 return function(Frame: Frame)
-	-- upvalues: NoopTelemetry (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), SignalsReactModule (copy), FFlagMomentsNotInterestedModule (copy), ReactModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), GetImmersiveChromeStoreModule (copy), UseLocalizationFunction (copy), Config (copy), UseMomentsSessionFunction (copy), GetToastStoreModule (copy), GetFeedScrollLimitModule (copy), GetMomentsCapabilitiesFunction (copy), CreateFeedStoreModule (copy), feedItemDedupeKey (copy), FFlagMomentsParentTimeLimit (copy), Moments (copy), GetExperienceDetailsSheetStoreModule (copy), FFlagMomentsCommentsCloseOnFeedJumpModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), SignalsModule (copy), FFlagMomentsNavigationEventModule (copy), UseMomentsHostFunction (copy), FFlagMomentsPostInsightsIxpEnabledModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), LogMomentViewBeganModule (copy), FFlagMomentsImpressionPrimaryEntityModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), LogFeedEndStateReachedModule (copy), UseFeedTelemetryModule (copy), feedItemAttribution (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), Parent (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsFixTappedMomentIndexModule (copy), MomentsSurfaceLoadManager (copy), DeleteMomentModule (copy), MomentsFeed (ref), FFlagMomentsRemoveDeletedFromProfile (copy), GetDeletedMomentsStoreModule (copy), MakeFeedActionFieldsModule (copy), makeMediaLoadEventFields (copy), Analytics (copy), FFlagMomentsFeedMediaLoadAttemptedEvent (copy), FFlagMomentsCommentDeepLinks (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), FFlagMomentsCommentLevelEventsModule (copy), FFlagMomentsHideNavBarOnScrollModule (copy), ImmersiveChromeControllerModule (copy), FeedContext (copy), withLimitReachedHidden (copy), VerticalPager (copy), renderFeedItem (copy), feedItemKey (copy), FeedStateViewModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FeedNavigationBarModule (copy), SwipeLatencyTrackerModule (copy), FFlagMomentsSearchInterfaceModule (copy), DeletionConfirmationDialogModule (copy), MomentMediaCoordinatorProviderModule (copy), SurfaceReadyTrackerModule (copy), getLogger (copy)
+	-- upvalues: NoopTelemetry (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), SignalsReactModule (copy), FFlagMomentsNotInterestedModule (copy), ReactModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), GetImmersiveChromeStoreModule (copy), UseLocalizationFunction (copy), config (copy), UseMomentsSessionFunction (copy), GetToastStoreModule (copy), GetFeedScrollLimitModule (copy), GetMomentsCapabilitiesFunction (copy), CreateFeedStoreModule (copy), feedItemDedupeKey (copy), FFlagMomentsParentTimeLimit (copy), Moments (copy), GetExperienceDetailsSheetStoreModule (copy), FFlagMomentsCommentsCloseOnFeedJumpModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), SignalsModule (copy), FFlagMomentsNavigationEventModule (copy), UseMomentsHostFunction (copy), FFlagMomentsPostInsightsIxpEnabledModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), LogMomentViewBeganModule (copy), FFlagMomentsImpressionPrimaryEntityModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), LogFeedEndStateReachedModule (copy), UseFeedTelemetryModule (copy), feedItemAttribution (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), Parent (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsFixTappedMomentIndexModule (copy), MomentsSurfaceLoadManager (copy), DeleteMomentModule (copy), MomentsFeed (ref), FFlagMomentsRemoveDeletedFromProfile (copy), GetDeletedMomentsStoreModule (copy), MakeFeedActionFieldsModule (copy), makeMediaLoadEventFields (copy), Analytics (copy), FFlagMomentsFeedMediaLoadAttemptedEvent (copy), FFlagMomentsCommentDeepLinks (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), FFlagMomentsCommentLevelEventsModule (copy), FFlagMomentsHideNavBarOnScrollModule (copy), ImmersiveChromeControllerModule (copy), FeedContext (copy), withLimitReachedHidden (copy), VerticalPager (copy), renderFeedItem (copy), feedItemKey (copy), FeedStateViewModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FeedNavigationBarModule (copy), SwipeLatencyTrackerModule (copy), FFlagMomentsSearchInterfaceModule (copy), DeletionConfirmationDialogModule (copy), MomentMediaCoordinatorProviderModule (copy), SurfaceReadyTrackerModule (copy)
 	local Source = Frame.source
 	local NoActive = Frame.active == nil or Frame.active
 	local NoActive1 = if Frame.playbackActive == nil then NoActive else Frame.playbackActive
@@ -177,12 +165,12 @@ return function(Frame: Frame)
 		UseSignalStateResult1 = SignalsReactModule.useSignalState(GetCommentsSheetStoreModule(false).getIsExpanded)
 	end
 	local NoUseSignalStateResult: boolean = NoActive and not UseSignalStateResult
-	local Enabled = false
+	local v1 = false
 	
 	if FFlagMomentsNotInterestedModule then
 		local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 		NoUseSignalStateResult = NoUseSignalStateResult and not UseStateResult
-		Enabled = UseStateResult2
+		v1 = UseStateResult2
 	end
 	local UseSignalStateResult2 = false
 	
@@ -195,7 +183,7 @@ return function(Frame: Frame)
 	end
 	local NoUseSignalStateResult1 = if NoActive1 then not UseSignalStateResult2 and not UseSignalStateResult1 else not UseSignalStateResult2 and NoActive1
 	local ImmersiveChromeStoreModule = GetImmersiveChromeStoreModule(false)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseMomentsSessionResult = UseMomentsSessionFunction()
 	local ToastStoreModule = GetToastStoreModule(false)
 	local UseSignalStateResult3 = SignalsReactModule.useSignalState(UseMomentsSessionResult.getPendingDeletion)
@@ -292,7 +280,7 @@ return function(Frame: Frame)
 	local UseRefResult2 = ReactModule.useRef(nil)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseRefResult1 (copy), FFlagMomentsNavigationEventModule (upval), UseRefResult2 (copy)
-		local Methods = {
+		local config = {
 			onTargetCommitted = function(p1, p2, p3)
 				-- upvalues: UseRefResult1 (upval)
 				local CurrentFunction: (any, any, any) -> () = UseRefResult1.current
@@ -304,7 +292,7 @@ return function(Frame: Frame)
 		}
 		
 		if FFlagMomentsNavigationEventModule then
-			function Methods.onUserStep(p1, p2)
+			function config.onUserStep(p1, p2)
 				-- upvalues: UseRefResult2 (upval)
 				local CurrentFunction: (any, any) -> () = UseRefResult2.current
 				
@@ -313,7 +301,7 @@ return function(Frame: Frame)
 				end
 			end
 		end
-		return Methods
+		return config
 	end, {})
 	local UseRefResult3 = ReactModule.useRef(0)
 	local UseRefResult4 = ReactModule.useRef(false)
@@ -467,7 +455,7 @@ return function(Frame: Frame)
 		UseSignalStateResult5 = SignalsReactModule.useSignalState(UseMemoResult.getInitialIndex)
 		UseSignalStateResult6 = SignalsReactModule.useSignalState(UseMemoResult.getError)
 	end
-	local IsNotUseSignalStateResultMatch: boolean = FFlagMomentsFixTappedMomentIndexModule and (UseSignalStateResult5 ~= nil and UseSignalStateResult5 ~= math.huge)
+	local IsNotUseSignalStateResultMatch: boolean = FFlagMomentsFixTappedMomentIndexModule and (UseSignalStateResult5 ~= nil and UseSignalStateResult5 ~= 1e999)
 	local UseSignalStateResult7 = SignalsReactModule.useSignalState(UseMemoResult.getLoadMoreFailed)
 	local UseRefResult9 = ReactModule.useRef({})
 	ReactModule.useEffect(function()
@@ -547,7 +535,7 @@ return function(Frame: Frame)
 		end
 	end, { UseMemoResult })
 	local UseResult7 = ReactModule.useCallback(function()
-		-- upvalues: UseSignalStateResult3 (copy), UseMomentsSessionResult (copy), DeleteMomentModule (upval), MomentsFeed (upval), Parent (upval), UseResult6 (copy), FFlagMomentsRemoveDeletedFromProfile (upval), FFlagMomentsOptimisticProfilePending (upval), GetDeletedMomentsStoreModule (upval), MakeFeedActionFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), ToastStoreModule (copy), UseLocalizationResult (copy), getLogger (upval)
+		-- upvalues: UseSignalStateResult3 (copy), UseMomentsSessionResult (copy), DeleteMomentModule (upval), MomentsFeed (upval), Parent (upval), UseResult6 (copy), FFlagMomentsRemoveDeletedFromProfile (upval), FFlagMomentsOptimisticProfilePending (upval), GetDeletedMomentsStoreModule (upval), MakeFeedActionFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval), ToastStoreModule (copy), UseLocalizationResult (copy)
 		if UseSignalStateResult3 then
 			local MomentId = UseSignalStateResult3.momentId
 			local FeedItemId = UseSignalStateResult3.feedItemId
@@ -559,11 +547,14 @@ return function(Frame: Frame)
 				return
 			end
 			task.spawn(function()
-				-- upvalues: DeleteMomentModule (upval), FeedItemId (copy), MomentsFeed (upval), Parent (upval), MomentId (copy), getLogger (upval)
-				local v1, v2 = DeleteMomentModule(FeedItemId):await()
+				-- upvalues: DeleteMomentModule (upval), FeedItemId (copy), MomentsFeed (upval), Parent (upval), MomentId (copy)
+				local v2, v3 = DeleteMomentModule(FeedItemId):await()
 				
-				if not v1 then
-					getLogger():warning("Failed to delete moment {}: {}", MomentId, (tostring(v2)))
+				if not v2 then
+					if MomentsFeed == nil then
+						MomentsFeed = require(Parent.Loggers).Logger:new("Moments.Feed")
+					end
+					MomentsFeed:warning("Failed to delete moment {}: {}", MomentId, (tostring(v3)))
 				end
 			end)
 			UseResult6()
@@ -595,8 +586,11 @@ return function(Frame: Frame)
 		UseMomentsSessionResult.clearPendingDeletion()
 	end, { UseMomentsSessionResult })
 	local UseResult9 = ReactModule.useCallback(function(MediaLoadEventFields, FailureReason)
-		-- upvalues: MomentsFeed (upval), Parent (upval), makeMediaLoadEventFields (upval), Source (copy), FireAnalyticsEventFunction (upval), EventNames (upval), getLogger (upval)
-		getLogger():debug("Filtering moment after media load failure | momentId: {}, assetId: {}, captureType: {}, failureReason: {}", MediaLoadEventFields.momentId, tostring(MediaLoadEventFields.assetId), MediaLoadEventFields.metadata.captureType.Name, FailureReason or "nil")
+		-- upvalues: MomentsFeed (upval), Parent (upval), makeMediaLoadEventFields (upval), Source (copy), FireAnalyticsEventFunction (upval), EventNames (upval)
+		if MomentsFeed == nil then
+			MomentsFeed = require(Parent.Loggers).Logger:new("Moments.Feed")
+		end
+		MomentsFeed:debug("Filtering moment after media load failure | momentId: {}, assetId: {}, captureType: {}, failureReason: {}", MediaLoadEventFields.momentId, tostring(MediaLoadEventFields.assetId), MediaLoadEventFields.metadata.captureType.Name, FailureReason or "nil")
 		local MediaLoadEventFields1 = makeMediaLoadEventFields(MediaLoadEventFields, Source)
 		
 		if FailureReason ~= nil then
@@ -609,19 +603,19 @@ return function(Frame: Frame)
 		if not FFlagMomentsDeferAvatarPostsHydration and UseRefResult9.current[TargetId] then return end
 		local Items = UseMemoResult.pager.getItems(false)
 		
-		for i, Item in Items do
-			if (Item.kind == "moment" or FFlagMomentsRenderAvatarPostsInFeed and Item.kind == "avatarMoment") and Item.moment.momentId == TargetId then
+		for i, item in Items do
+			if (item.kind == "moment" or FFlagMomentsRenderAvatarPostsInFeed and item.kind == "avatarMoment") and item.moment.momentId == TargetId then
 				if FFlagMomentsDeferAvatarPostsHydration then
-					local Item1 = if Item.kind == "avatarMoment" and Item.deferred ~= nil then Item else TargetId
+					local Item = if item.kind == "avatarMoment" and item.deferred ~= nil then item else TargetId
 					
-					if UseRefResult9.current[Item1] then break end
-					UseRefResult9.current[Item1] = true
+					if UseRefResult9.current[Item] then break end
+					UseRefResult9.current[Item] = true
 				else
 					UseRefResult9.current[TargetId] = true
 				end
-				UseResult9(Item.moment, p2)
+				UseResult9(item.moment, p2)
 				
-				if FFlagMomentsFixTappedMomentIndexModule and UseMemoResult.isInitialMoment(Item) then
+				if FFlagMomentsFixTappedMomentIndexModule and UseMemoResult.isInitialMoment(item) then
 					local Copy = table.clone(Items)
 					Copy[i] = {
 						kind = "unavailableMoment",
@@ -648,9 +642,9 @@ return function(Frame: Frame)
 		Analytics.reportMomentsFeedMediaLoad("attempted", UseMemoResult.observabilityFeedType)
 		
 		if FFlagMomentsFeedMediaLoadAttemptedEvent then
-			for _, Value in UseMemoResult.pager.getItems(false) do
-				if Value.kind == "moment" and Value.moment.momentId == MomentId then
-					FireAnalyticsEventFunction(EventNames.FeedMediaLoadAttempted, (makeMediaLoadEventFields(Value.moment, Source)))
+			for _, value in UseMemoResult.pager.getItems(false) do
+				if value.kind == "moment" and value.moment.momentId == MomentId then
+					FireAnalyticsEventFunction(EventNames.FeedMediaLoadAttempted, (makeMediaLoadEventFields(value.moment, Source)))
 					break
 				end
 			end
@@ -665,19 +659,19 @@ return function(Frame: Frame)
 	if FFlagMomentsDeferAvatarPostsHydration then
 		ReactModule.useEffect(function()
 			-- upvalues: SignalsModule (upval), UseMemoResult (copy), UseResult12 (copy)
-			local T = {}
+			local t = {}
 			local Flag = false
 			local Effect = SignalsModule.createEffect(function(p3)
-				-- upvalues: UseMemoResult (upval), T (copy), Flag (ref), UseResult12 (upval)
+				-- upvalues: UseMemoResult (upval), t (copy), Flag (ref), UseResult12 (upval)
 				local Items = UseMemoResult.pager.getItems(p3)
 				
-				for _, Item in Items do
-					if Item.kind == "avatarMoment" and Item.deferred ~= nil then
-						local LoadResult = Item.deferred.getLoadResult(p3)
-						local MomentId = Item.moment.momentId
+				for _, item in Items do
+					if item.kind == "avatarMoment" and item.deferred ~= nil then
+						local LoadResult = item.deferred.getLoadResult(p3)
+						local MomentId = item.moment.momentId
 						
-						if LoadResult ~= nil and LoadResult.item == nil and not T[Item] then
-							T[Item] = true
+						if LoadResult ~= nil and LoadResult.item == nil and not t[item] then
+							t[item] = true
 							task.defer(function()
 								-- upvalues: Flag (upval), UseResult12 (upval), MomentId (copy)
 								if not Flag then
@@ -701,42 +695,6 @@ return function(Frame: Frame)
 			end
 		end, { UseMemoResult, UseResult12 })
 	end
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult (copy), NoActive (copy), NoActive1 (ref), FFlagMomentsRenderAvatarPostsInFeed (upval), FFlagMomentsCommentDeepLinks (upval), Source (copy), Telemetry (copy), FFlagMomentsCreatorFollowPreferenceModule (upval), FFlagMomentsCommentLevelEventsModule (upval), UseFeedTelemetryModuleResult (copy), ImmersiveChromeStoreModule (copy), UseResult6 (copy), FFlagMomentsNotInterestedModule (upval), Enabled (ref), NoopTelemetry (upval), UseResult4 (copy), Frame (copy)
-		return {
-			getStatus = UseMemoResult.getStatus,
-			isActiveFeed = NoActive,
-			isPlaybackActive = NoActive1,
-			getCurrentIndex = if FFlagMomentsRenderAvatarPostsInFeed then UseMemoResult.pager.getCurrentIndex else nil,
-			getCurrentItem = if FFlagMomentsCommentDeepLinks then UseMemoResult.pager.getCurrentItem else nil,
-			recommendationSource = Source.recommendationSource,
-			logAction = function(p3, p4, p5)
-				-- upvalues: Telemetry (upval)
-				return Telemetry.logAction(p3, p4, p5)
-			end,
-			logPreference = if FFlagMomentsCreatorFollowPreferenceModule then function(p3, p4)
-				-- upvalues: Telemetry (upval)
-				local LogPreferenceFunction: (any, any) -> () = Telemetry.logPreference
-				assert(LogPreferenceFunction ~= nil, "Expected preference telemetry when follow preferences are enabled")
-				LogPreferenceFunction(p3, p4)
-			end else nil,
-			logCommentImpression = if FFlagMomentsCommentLevelEventsModule then Telemetry.logCommentImpression else nil,
-			logCommentAction = if FFlagMomentsCommentLevelEventsModule then Telemetry.logCommentAction else nil,
-			flushView = UseFeedTelemetryModuleResult.flushView,
-			getChromeVisible = ImmersiveChromeStoreModule.getChromeVisible,
-			revealChrome = ImmersiveChromeStoreModule.revealChrome,
-			removeCurrentItem = UseResult6,
-			setNotInterestedSheetOpen = if FFlagMomentsNotInterestedModule and Enabled and Telemetry ~= NoopTelemetry then Enabled else nil,
-			scrollToNext = UseResult4,
-			loadMoreBeyondLimit = UseMemoResult.loadBeyondLimit,
-			getCanLoadMoreBeyondLimit = UseMemoResult.getCanLoadMoreBeyondLimit,
-			caughtUpState = Frame.caughtUpState
-		}
-	end, {
-		UseMemoResult, NoActive, NoActive1, Source, Telemetry,
-		UseFeedTelemetryModuleResult.flushView, ImmersiveChromeStoreModule, UseResult6,
-		UseResult4, Enabled, Frame.caughtUpState
-	})
 	local IsLoaded: boolean = NoShowNavigationBar and (UseSignalStateResult4 == "Loaded" or UseSignalStateResult4 == "LoadingMore")
 	local HasAppNavBarHideAfterSwipes: boolean = FFlagMomentsHideNavBarOnScrollModule and Frame.appNavBarHideAfterSwipes ~= nil
 	local Element = ReactModule.createElement(ImmersiveChromeControllerModule, {
@@ -746,7 +704,44 @@ return function(Frame: Frame)
 		coveringOverlay = UseSignalStateResult,
 		hideAppNavBarAfterSwipes = if HasAppNavBarHideAfterSwipes then Frame.appNavBarHideAfterSwipes else nil
 	})
-	local Element1 = ReactModule.createElement(FeedContext.Provider, { value = UseMemoResult2 }, {
+	local Element1 = ReactModule.createElement(FeedContext.Provider, {
+		value = ReactModule.useMemo(function()
+			-- upvalues: UseMemoResult (copy), NoActive (copy), NoActive1 (ref), FFlagMomentsRenderAvatarPostsInFeed (upval), FFlagMomentsCommentDeepLinks (upval), Source (copy), Telemetry (copy), FFlagMomentsCreatorFollowPreferenceModule (upval), FFlagMomentsCommentLevelEventsModule (upval), UseFeedTelemetryModuleResult (copy), ImmersiveChromeStoreModule (copy), UseResult6 (copy), FFlagMomentsNotInterestedModule (upval), v1 (ref), NoopTelemetry (upval), UseResult4 (copy), Frame (copy)
+			return {
+				getStatus = UseMemoResult.getStatus,
+				isActiveFeed = NoActive,
+				isPlaybackActive = NoActive1,
+				getCurrentIndex = if FFlagMomentsRenderAvatarPostsInFeed then UseMemoResult.pager.getCurrentIndex else nil,
+				getCurrentItem = if FFlagMomentsCommentDeepLinks then UseMemoResult.pager.getCurrentItem else nil,
+				recommendationSource = Source.recommendationSource,
+				logAction = function(p3, p4, p5)
+					-- upvalues: Telemetry (upval)
+					return Telemetry.logAction(p3, p4, p5)
+				end,
+				logPreference = if FFlagMomentsCreatorFollowPreferenceModule then function(p3, p4)
+					-- upvalues: Telemetry (upval)
+					local LogPreferenceFunction: (any, any) -> () = Telemetry.logPreference
+					assert(LogPreferenceFunction ~= nil, "Expected preference telemetry when follow preferences are enabled")
+					LogPreferenceFunction(p3, p4)
+				end else nil,
+				logCommentImpression = if FFlagMomentsCommentLevelEventsModule then Telemetry.logCommentImpression else nil,
+				logCommentAction = if FFlagMomentsCommentLevelEventsModule then Telemetry.logCommentAction else nil,
+				flushView = UseFeedTelemetryModuleResult.flushView,
+				getChromeVisible = ImmersiveChromeStoreModule.getChromeVisible,
+				revealChrome = ImmersiveChromeStoreModule.revealChrome,
+				removeCurrentItem = UseResult6,
+				setNotInterestedSheetOpen = if FFlagMomentsNotInterestedModule and v1 and Telemetry ~= NoopTelemetry then v1 else nil,
+				scrollToNext = UseResult4,
+				loadMoreBeyondLimit = UseMemoResult.loadBeyondLimit,
+				getCanLoadMoreBeyondLimit = UseMemoResult.getCanLoadMoreBeyondLimit,
+				caughtUpState = Frame.caughtUpState
+			}
+		end, {
+			UseMemoResult, NoActive, NoActive1, Source, Telemetry,
+			UseFeedTelemetryModuleResult.flushView, ImmersiveChromeStoreModule, UseResult6,
+			UseResult4, v1, Frame.caughtUpState
+		})
+	}, {
 		Root = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			AnchorPoint = Frame.AnchorPoint,

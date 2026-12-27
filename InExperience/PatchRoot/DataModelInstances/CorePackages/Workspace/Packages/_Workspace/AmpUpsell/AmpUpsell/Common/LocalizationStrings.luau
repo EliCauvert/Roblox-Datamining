@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local EnumsModule = require(script.Parent.Enums)
+﻿local EnumsModule = require(script.Parent.Enums)
 local _ = require(script.Parent.Types)
 local ActionTypeEnum = EnumsModule.ActionTypeEnum
 local UserSettingsSettingNameEnum = EnumsModule.UserSettingsSettingNameEnum
 local VPCErrorCategoriesEnum = EnumsModule.VPCErrorCategoriesEnum
-local Map = {
+local AccountSettingsUpsellStrings = {
 	[ActionTypeEnum.GovernmentId] = {
 		title = "Feature.AgeVerificationUpsell.Modal.Title",
 		message = "Feature.AgeVerificationUpsell.Modal.ContentText",
@@ -32,7 +29,7 @@ local Map = {
 		buttonSettings = "Amp.AccountSettingsUpsell.Email.Button.Settings"
 	}
 }
-local Map1 = {
+local config = {
 	[UserSettingsSettingNameEnum.AllowFacialAgeEstimation] = {
 		title = "Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect",
 		message = "Feature.AgeVerificationUpsell.Body.AgeSettingsRedirect",
@@ -43,18 +40,18 @@ local Map1 = {
 
 return {
 	accountSettingsUpsellStringsFn = function(p1)
-		-- upvalues: ActionTypeEnum (copy), Map1 (copy), Map (copy)
+		-- upvalues: ActionTypeEnum (copy), config (copy), AccountSettingsUpsellStrings (copy)
 		local Action = p1.action
 		
 		if Action == ActionTypeEnum.UserSettings then
 			local UserSettings = p1.userSettings
 			
-			return if UserSettings and UserSettings.settingName then Map1[UserSettings.settingName] else nil
+			return if UserSettings and UserSettings.settingName then config[UserSettings.settingName] else nil
 		else
-			return Map[Action]
+			return AccountSettingsUpsellStrings[Action]
 		end
 	end,
-	accountSettingsUpsellStrings = Map,
+	accountSettingsUpsellStrings = AccountSettingsUpsellStrings,
 	idvWithQRCodeUpsellStrings = {
 		title = "Amp.IDVUpsell.Modal.Title",
 		beginText = "Amp.IDVUpsell.Modal.QRHeaderText",

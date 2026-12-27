@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -9,7 +6,7 @@ local MemoFunction = ReactModule.memo
 local IconWithTextCellModule = require(AppChat.Components.Cells.IconWithTextCell)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
-local Config = {
+local config = {
 	groupNameText = "groupName",
 	iconImage = nil,
 	onActivated = nil,
@@ -22,8 +19,8 @@ local Config = {
 }
 
 function GroupNameEntryCell(p1)
-	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy), IconWithTextCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), IconWithTextCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local Size300 = if JoinResult.isDisabled then JoinResult.style.Tokens.Size.Size_300 else 0
 	
 	return ReactModule.createElement("Frame", {

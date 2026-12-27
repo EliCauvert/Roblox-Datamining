@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local AvatarExperienceFlagsModule = require(AvatarExperienceInspectAndBuy.Parent.AvatarExperienceFlags)
 local FFlagAXInspectAndBuyMakeupSupport = AvatarExperienceFlagsModule.FFlagAXInspectAndBuyMakeupSupport
 local FFlagAXCatalogBackgroundsSupport = AvatarExperienceFlagsModule.FFlagAXCatalogBackgroundsSupport
 local FFlagAXInspectAndBuySpawnEffects = AvatarExperienceFlagsModule.FFlagAXInspectAndBuySpawnEffects
 local PriceStatusModule = require(AvatarExperienceInspectAndBuy.Enums.PriceStatus)
-local Module = {
+local ConstantsModule = {
 	AssetLocalizationKeys = {
 		[tostring(Enum.AssetType.Hat.Value)] = "Feature.Avatar.Label.Hat",
 		[tostring(Enum.AssetType.HairAccessory.Value)] = "Feature.Avatar.Label.Hair",
@@ -34,23 +31,23 @@ local Module = {
 }
 
 if FFlagAXInspectAndBuyMakeupSupport then
-	Module.AssetLocalizationKeys[tostring(Enum.AssetType.EyeMakeup.Value)] = "Feature.Catalog.Label.EyeMakeup"
-	Module.AssetLocalizationKeys[tostring(Enum.AssetType.FaceMakeup.Value)] = "Feature.Catalog.Label.FaceMakeup"
-	Module.AssetLocalizationKeys[tostring(Enum.AssetType.LipMakeup.Value)] = "Feature.Catalog.Label.LipMakeup"
+	ConstantsModule.AssetLocalizationKeys[tostring(Enum.AssetType.EyeMakeup.Value)] = "Feature.Catalog.Label.EyeMakeup"
+	ConstantsModule.AssetLocalizationKeys[tostring(Enum.AssetType.FaceMakeup.Value)] = "Feature.Catalog.Label.FaceMakeup"
+	ConstantsModule.AssetLocalizationKeys[tostring(Enum.AssetType.LipMakeup.Value)] = "Feature.Catalog.Label.LipMakeup"
 end
 if FFlagAXCatalogBackgroundsSupport then
-	Module.AssetLocalizationKeys[tostring(Enum.AssetType.AvatarBackground.Value)] = "Feature.Avatar.Label.Backgrounds"
+	ConstantsModule.AssetLocalizationKeys[tostring(Enum.AssetType.AvatarBackground.Value)] = "Feature.Avatar.Label.Backgrounds"
 end
 if FFlagAXInspectAndBuySpawnEffects then
-	Module.AssetLocalizationKeys[tostring(97)] = "Feature.Avatar.Label.SpawnEffects"
+	ConstantsModule.AssetLocalizationKeys[tostring(97)] = "Feature.Avatar.Label.SpawnEffects"
 end
-Module.BundleLocalizationKeys = {
+ConstantsModule.BundleLocalizationKeys = {
 	[tostring(Enum.BundleType.BodyParts.Value)] = "Feature.Catalog.Label.Body",
 	[tostring(Enum.BundleType.Animations.Value)] = "Feature.Catalog.Label.Animation",
 	[tostring(Enum.BundleType.Shoes.Value)] = "Feature.Avatar.Label.Shoes",
 	[tostring(Enum.BundleType.DynamicHead.Value)] = "Feature.Avatar.Label.DynamicHead"
 }
-Module.PriceStatusLocalizationKeys = {
+ConstantsModule.PriceStatusLocalizationKeys = {
 	[PriceStatusModule.Owned] = "Feature.Catalog.Label.Owned",
 	[PriceStatusModule.Free] = "Feature.Catalog.LabelFree",
 	[PriceStatusModule.QuantityLimitReached] = "InGame.InspectMenu.Action.LimitReached",
@@ -61,7 +58,7 @@ Module.PriceStatusLocalizationKeys = {
 	[PriceStatusModule.PurchaseFromRoblox] = "Feature.Catalog.Heading.BuyItem",
 	[PriceStatusModule.PurchaseFromResale] = "Feature.Catalog.Heading.BuyItem"
 }
-Module.ItemDetailsLocalizationKeys = {
+ConstantsModule.ItemDetailsLocalizationKeys = {
 	category = "Feature.Catalog.Label.Category",
 	quantitySold = "Feature.Catalog.Label.QuantitySold",
 	originalPrice = "Feature.Catalog.Label.OriginalPrice",
@@ -74,8 +71,8 @@ Module.ItemDetailsLocalizationKeys = {
 	includedParts = "Feature.Catalog.Label.IncludedParts",
 	madein = "Feature.Catalog.Label.Attribution"
 }
-Module.BatchItemDetailsPerformFetchKey = "BatchItemDetailsV2"
-Module.ShowPlayableAttributionMapper = {
+ConstantsModule.BatchItemDetailsPerformFetchKey = "BatchItemDetailsV2"
+ConstantsModule.ShowPlayableAttributionMapper = {
 	UnplayableOtherReason = true,
 	Playable = true,
 	GuestProhibited = true,
@@ -96,4 +93,4 @@ Module.ShowPlayableAttributionMapper = {
 	ContextualPlayabilityUnverifiedSeventeenPlusUser = true
 }
 
-return Module
+return ConstantsModule

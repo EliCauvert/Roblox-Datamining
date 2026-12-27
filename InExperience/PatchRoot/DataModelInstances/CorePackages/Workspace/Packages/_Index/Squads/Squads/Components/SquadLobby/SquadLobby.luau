@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 24.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
@@ -102,6 +99,8 @@ return function(p1)
 					-- upvalues: UseContextResult (upval), Current (copy)
 					if p2.state.routeName == "SquadInviteFriends" or p2.state.routeName == "SquadLobby" then
 						UseContextResult.disableSquadTopBanner(Current, true)
+						
+						return
 					else
 						UseContextResult.disableSquadTopBanner(Current, false)
 					end
@@ -138,6 +137,8 @@ return function(p1)
 				-- upvalues: UseContextResult (upval), SquadViewFlags (upval)
 				if p2.state.routeName == "SquadInviteFriends" or p2.state.routeName == "SquadLobby" then
 					UseContextResult.updateSquadViewFlags(SquadViewFlags.SquadLobby, true)
+					
+					return
 				else
 					UseContextResult.updateSquadViewFlags(SquadViewFlags.SquadLobby, false)
 				end
@@ -200,6 +201,8 @@ return function(p1)
 		-- upvalues: FFlagMakeCreateOrJoinSquadAThunks (upval), UseDispatchResult (copy), CreateOrJoinSquadFunction (upval), UseContextResult (copy), SquadCreateOrJoinAttemptId (ref), p1 (copy), ScheduledGroupUpId (copy), NetworkingSquads (upval), LogInExpCoplayTelemetryModule (upval), SquadCoplayJoin (upval), UseResult1 (copy)
 		if FFlagMakeCreateOrJoinSquadAThunks then
 			UseDispatchResult(CreateOrJoinSquadFunction(ParentChannelId, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, SquadCreateOrJoinAttemptId, p1.navigateAwayFromSquad, ScheduledGroupUpId))
+			
+			return
 		else
 			UseDispatchResult(NetworkingSquads.CreateOrJoinSquad.API({
 				leaveExisting = true,
@@ -270,6 +273,8 @@ return function(p1)
 					LoggerModule:debug("Error while trying to create a friend conversation: {}", Err)
 					UseResult1()
 				end)
+				
+				return
 			else
 				UseResult2(ConversationIdParam)
 			end
@@ -281,19 +286,19 @@ return function(p1)
 	local UseStateResult4, UseStateResult2_3 = React.useState({})
 	local UseMemoResult = React.useMemo(function()
 		-- upvalues: Members (copy)
-		local T = {}
+		local t = {}
 		
 		if Members then
-			for _, Member in ipairs(Members) do
-				T[tostring(Member.userId)] = true
+			for _, member in ipairs(Members) do
+				t[tostring(member.userId)] = true
 			end
 		end
-		return T
+		return t
 	end, { Members })
 	local UseResult3 = React.useCallback(function(List, p2, p3)
 		-- upvalues: Cryo (upval), Number (copy), SquadUserPartyStatusModule (upval), PartyUserInvitedDurationSeconds (upval), PartyInviteeNoResponseDurationSeconds (upval)
 		local List1 = {}
-		local NumberOfUpdatesPending = 0
+		local Count = 0
 		
 		if p2 and #Cryo.Dictionary.keys(p2) == 0 then
 			table.insert(List1, {
@@ -303,40 +308,37 @@ return function(p1)
 		elseif List then
 			local Timestamp = os.time()
 			
-			for _, Value in ipairs(List) do
+			for _, value in ipairs(List) do
 				local Inactive = SquadUserPartyStatusModule.Inactive
 				
-				if p2[Value] then
+				if p2[value] then
 					Inactive = SquadUserPartyStatusModule.Active
 				else
 					local Where = p3 and Cryo.List.findWhere(p3, function(p4): boolean
-						-- upvalues: Value (copy)
-						return Value == tostring(p4.userId)
+						-- upvalues: value (copy)
+						return value == tostring(p4.userId)
 					end)
 					
 					if Where then
-						local FlooredInvitedAtTimestampMs: number = math.floor(p3[Where].invitedAtTimestampMs / 1000) or 0
+						local Floored: number = math.floor(p3[Where].invitedAtTimestampMs / 1000) or 0
 						
-						if not (Timestamp < FlooredInvitedAtTimestampMs) then
-							if Timestamp - FlooredInvitedAtTimestampMs < PartyUserInvitedDurationSeconds then
+						if Timestamp >= Floored then
+							if Timestamp - Floored < PartyUserInvitedDurationSeconds then
 								Inactive = SquadUserPartyStatusModule.Invited
-								NumberOfUpdatesPending += 1
-							elseif Timestamp - FlooredInvitedAtTimestampMs < PartyInviteeNoResponseDurationSeconds + PartyUserInvitedDurationSeconds then
+								Count += 1
+							elseif Timestamp - Floored < PartyInviteeNoResponseDurationSeconds + PartyUserInvitedDurationSeconds then
 								Inactive = SquadUserPartyStatusModule.NoResponse
-								NumberOfUpdatesPending += 1
+								Count += 1
 							end
 						else
 							continue
 						end
 					end
 				end
-				table.insert(List1, { userId = tonumber(Value), partyStatus = Inactive })
+				table.insert(List1, { userId = tonumber(value), partyStatus = Inactive })
 			end
 		end
-		return {
-			users = List1,
-			numberOfUpdatesPending = NumberOfUpdatesPending
-		}
+		return { users = List1, numberOfUpdatesPending = Count }
 	end, {})
 	React.useEffect(function()
 		-- upvalues: UseResult3 (copy), Participants (copy), UseMemoResult (copy), Invitees (copy), UseStateResult2_3 (copy), SetIntervalFunction (upval), ClearIntervalFunction (upval)
@@ -395,27 +397,29 @@ return function(p1)
 	local UsePreviousResult1 = UsePreviousFunction(Members)
 	React.useEffect(function()
 		-- upvalues: Members (copy), UsePreviousResult1 (copy), Number (copy), UseDispatchResult (copy), UserBlockingNetworking (upval)
-		local UserIds = {}
+		local List = {}
 		
 		if Members then
 			local Flag = nil
-			for _, Member in pairs(Members) do
+			for _, member in pairs(Members) do
 				Flag = false
 				
 				if UsePreviousResult1 then
-					for _, Value in pairs(UsePreviousResult1) do
-						if Value.userId == Member.userId then
+					for _, value in pairs(UsePreviousResult1) do
+						if value.userId == member.userId then
 							Flag = true
 							break
 						end
 					end
 				end
-				if not Flag then
-					table.insert(UserIds, Member.userId)
-					
-					if Number ~= Member.userId then
-						UseDispatchResult(UserBlockingNetworking.IsBlockedById.API({ userId = Member.userId, currentUserId = Number }))
-					end
+				local IsUserIdMatch: boolean = Flag
+				
+				if not IsUserIdMatch then
+					table.insert(List, member.userId)
+					IsUserIdMatch = Number == member.userId
+				end
+				if not IsUserIdMatch then
+					UseDispatchResult(UserBlockingNetworking.IsBlockedById.API({ userId = member.userId, currentUserId = Number }))
 				end
 			end
 		end
@@ -424,14 +428,16 @@ return function(p1)
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult1 (copy)
 		UseStateResult2_1(not UseStateResult1)
 	end, { UseStateResult1, UseStateResult2_1 })
-	local NewSquadLobbyActionBarHeight = ConstantsModule.SQUAD_LOBBY_ACTION_BAR_HEIGHT + 26 + 20
-	local NewSquadLobbyActionBarHeight1 = ConstantsModule.SQUAD_LOBBY_ACTION_BAR_HEIGHT + 20
+	local NewSQUADLOBBYACTIONBARHEIGHT = ConstantsModule.SQUAD_LOBBY_ACTION_BAR_HEIGHT + 26 + 20
+	local NewSQUADLOBBYACTIONBARHEIGHT1 = ConstantsModule.SQUAD_LOBBY_ACTION_BAR_HEIGHT + 20
 	local UseStateResult5, UseStateResult2_4 = React.useState(nil)
 	local UseStateResult6, UseStateResult2_5 = React.useState(false)
 	local UseResult5 = React.useCallback(function(Vector)
 		-- upvalues: UseStateResult2 (copy), UseTokensResult (copy)
 		if Vector.Y > 0 then
 			UseStateResult2(Vector.Y + UseTokensResult.Gap.Medium)
+			
+			return
 		else
 			UseStateResult2(0)
 		end
@@ -441,9 +447,10 @@ return function(p1)
 		return SignalsModule.createComputed(function(p4)
 			-- upvalues: Members (upval), GetResult (upval)
 			local DataResults = {}
-			
-			for _, Value in ipairs(Members or {}) do
-				local Text = tostring(Value.userId)
+			local Iterator = ipairs
+			local Members1 = Members or {}
+			for _, value in Iterator(Members1) do
+				local Text = tostring(value.userId)
 				DataResults[Text] = GetResult.GetPresenceByUserId(Text).data(p4)
 			end
 			return DataResults
@@ -460,8 +467,8 @@ return function(p1)
 		if UseSignalStateResultEntry == nil then
 			return false
 		end
-		for i, Value in pairs(UseSignalStateResult) do
-			if Value ~= nil and i ~= tostring(Number) and (Value.userPresenceType == PresenceType.Online or Value.userPresenceType == PresenceType.InGame and UseSignalStateResultEntry.gameId ~= "" and Value.gameId ~= "" and UseSignalStateResultEntry.gameId ~= Value.gameId) then
+		for i, value in pairs(UseSignalStateResult) do
+			if value ~= nil and i ~= tostring(Number) and (value.userPresenceType == PresenceType.Online or value.userPresenceType == PresenceType.InGame and UseSignalStateResultEntry.gameId ~= "" and value.gameId ~= "" and UseSignalStateResultEntry.gameId ~= value.gameId) then
 				return true
 			end
 		end
@@ -473,10 +480,10 @@ return function(p1)
 		UseCurrentSquadSelectorResult,
 		NoFFlagEnableSquadRegroupServerCapacityCheck
 	})
-	local Enabled: boolean = if LuckyRecommendationExperimentation.getLuckyRecommendationEnabled() then not p1.isInExperience and (Members ~= nil and #Members >= 2) else false
+	local v1: boolean = if LuckyRecommendationExperimentation.getLuckyRecommendationEnabled() then not p1.isInExperience and (Members ~= nil and #Members >= 2) else false
 	local NewSize = UseTokensResult.Size.Size_1000 + UseTokensResult.Padding.Medium * 2
 	local UseMemoResult1_1 = FFlagEnableSquadRegroupExperimentationSmallScreenFix and UseMemoResult1
-	local NewXXLarge = if UseMemoResult1 and not UseMemoResult1_1 then UseTokensResult.Gap.XXLarge + NewSize elseif Enabled then UseTokensResult.Gap.XXLarge + NewSize else 0
+	local NewXXLarge = if UseMemoResult1 and not UseMemoResult1_1 then UseTokensResult.Gap.XXLarge + NewSize elseif v1 then UseTokensResult.Gap.XXLarge + NewSize else 0
 	local UseMemoResult2 = React.useMemo(function()
 		-- upvalues: EnableSquadLobbyBanners (upval), React (upval), SquadLobbyBannersModule (upval), UseResult5 (copy)
 		return if EnableSquadLobbyBanners then React.createElement(SquadLobbyBannersModule, { onAbsoluteSizeChanged = UseResult5 }) else nil
@@ -486,7 +493,7 @@ return function(p1)
 		p1.navigateToSquadInviteFriends(UseSelectorResult)
 	end, { UseSelectorResult, p1.navigateToSquadInviteFriends })
 	local UseMemoResult3 = React.useMemo(function()
-		-- upvalues: React (upval), UseStateResult (copy), NewXXLarge (copy), UseStyleResult (copy), UseResult (copy), UseMemoResult1_1 (copy), Foundation (upval), SquadLobbyUserGridModule (upval), UseStateResult3 (copy), NewSquadLobbyActionBarHeight (copy), UseTokensResult (copy), NewSize (copy), UseStateResult4 (copy), p1 (copy), UseContextResult (copy), EventNamesModule (upval), UseSelectorResult (copy), SquadPartySheetActionEnumModule (upval), UseVoiceStatusResult (copy), UseStateResult2_4 (copy), UseStateResult2_5 (copy), UseResult6 (copy), SquadLobbyRegroupRowModule (upval), Number (copy)
+		-- upvalues: React (upval), UseStateResult (copy), NewXXLarge (copy), UseStyleResult (copy), UseResult (copy), UseMemoResult1_1 (copy), Foundation (upval), SquadLobbyUserGridModule (upval), UseStateResult3 (copy), NewSQUADLOBBYACTIONBARHEIGHT (copy), UseTokensResult (copy), NewSize (copy), UseStateResult4 (copy), p1 (copy), UseContextResult (copy), EventNamesModule (upval), UseSelectorResult (copy), SquadPartySheetActionEnumModule (upval), UseVoiceStatusResult (copy), UseStateResult2_4 (copy), UseStateResult2_5 (copy), UseResult6 (copy), SquadLobbyRegroupRowModule (upval), Number (copy)
 		return React.createElement("ScrollingFrame", {
 			Position = UDim2.fromOffset(0, UseStateResult),
 			Size = UDim2.new(1, 0, 1, -(UseStateResult + NewXXLarge)),
@@ -507,7 +514,7 @@ return function(p1)
 			}, {
 				UserGridContainer = React.createElement(Foundation.View, { tag = "auto-y size-full-0 bg-surface-0", LayoutOrder = 1 }, {
 					SquadLobbyUserGrid = React.createElement(SquadLobbyUserGridModule, {
-						containerSize = UseStateResult3 - Vector2.new(0, NewSquadLobbyActionBarHeight + UseTokensResult.Gap.Medium + NewSize),
+						containerSize = UseStateResult3 - Vector2.new(0, NewSQUADLOBBYACTIONBARHEIGHT + UseTokensResult.Gap.Medium + NewSize),
 						paddingBottom = UDim.new(0, 0),
 						users = UseStateResult4,
 						isInExperience = p1.isInExperience,
@@ -541,12 +548,12 @@ return function(p1)
 				BottomPadding = React.createElement(Foundation.View, {
 					tag = "bg-surface-0",
 					LayoutOrder = 4,
-					Size = UDim2.new(1, 0, 0, NewSquadLobbyActionBarHeight)
+					Size = UDim2.new(1, 0, 0, NewSQUADLOBBYACTIONBARHEIGHT)
 				})
 			}) else nil,
 			SquadLobbyUserGrid = if UseMemoResult1_1 then nil else React.createElement(SquadLobbyUserGridModule, {
-				containerSize = UseStateResult3 - Vector2.new(0, NewSquadLobbyActionBarHeight),
-				paddingBottom = UDim.new(0, NewSquadLobbyActionBarHeight),
+				containerSize = UseStateResult3 - Vector2.new(0, NewSQUADLOBBYACTIONBARHEIGHT),
+				paddingBottom = UDim.new(0, NewSQUADLOBBYACTIONBARHEIGHT),
 				users = UseStateResult4,
 				isInExperience = p1.isInExperience,
 				onUserCardActivated = function(p4)
@@ -566,8 +573,8 @@ return function(p1)
 		})
 	end, {
 		UseStateResult2_4, UseStateResult2_5, UseStateResult3, Members, UseResult6,
-		UseResult, p1.navigateToHomePage, NewSquadLobbyActionBarHeight, UseStateResult,
-		if UseMemoResult1 or Enabled then NewXXLarge else nil, UseStateResult4,
+		UseResult, p1.navigateToHomePage, NewSQUADLOBBYACTIONBARHEIGHT, UseStateResult,
+		if UseMemoResult1 or v1 then NewXXLarge else nil, UseStateResult4,
 		UseMemoResult1_1, if UseMemoResult1_1 then NewSize else nil,
 		if UseMemoResult1_1 then Number else nil, UseVoiceStatusResult,
 		p1.openSquadVoiceAbuseReport
@@ -593,34 +600,26 @@ return function(p1)
 	})
 	local UseMemoResult5 = React.useMemo(function()
 		-- upvalues: UseMemoResult1_1 (copy), UseMemoResult1 (copy), React (upval), Foundation (upval), ConstantsModule (upval), UseTokensResult (copy), NewSize (copy), SquadLobbyRegroupRowModule (upval), Number (copy)
-		if UseMemoResult1_1 or not UseMemoResult1 then
-			return nil
-		else
-			return React.createElement(Foundation.View, {
-				tag = "anchor-bottom-center auto-none gui-object-defaults",
-				Position = UDim2.new(0.5, 0, 1, -(20 + ConstantsModule.SQUAD_LOBBY_ACTION_BAR_HEIGHT + UseTokensResult.Gap.XXLarge)),
-				Size = UDim2.new(1, 0, 0, NewSize)
-			}, {
-				Row = React.createElement(SquadLobbyRegroupRowModule, { localUserId = Number })
-			})
-		end
+		return if UseMemoResult1_1 or not UseMemoResult1 then nil else React.createElement(Foundation.View, {
+			tag = "anchor-bottom-center auto-none gui-object-defaults",
+			Position = UDim2.new(0.5, 0, 1, -(20 + ConstantsModule.SQUAD_LOBBY_ACTION_BAR_HEIGHT + UseTokensResult.Gap.XXLarge)),
+			Size = UDim2.new(1, 0, 0, NewSize)
+		}, {
+			Row = React.createElement(SquadLobbyRegroupRowModule, { localUserId = Number })
+		})
 	end, { UseMemoResult1, Number, UseTokensResult, NewSize })
 	local UseMemoResult6 = React.useMemo(function()
-		-- upvalues: Enabled (ref), React (upval), Foundation (upval), ConstantsModule (upval), UseTokensResult (copy), NewSize (copy), SquadLobbyLuckyRecommendationRowModule (upval)
-		if Enabled then
-			return React.createElement(Foundation.View, {
-				tag = "anchor-bottom-center auto-none gui-object-defaults",
-				Position = UDim2.new(0.5, 0, 1, -(20 + ConstantsModule.SQUAD_LOBBY_ACTION_BAR_HEIGHT + UseTokensResult.Gap.XXLarge)),
-				Size = UDim2.new(1, 0, 0, NewSize)
-			}, {
-				Row = React.createElement(SquadLobbyLuckyRecommendationRowModule)
-			})
-		else
-			return nil
-		end
-	end, { Enabled, UseTokensResult, NewSize })
+		-- upvalues: v1 (ref), React (upval), Foundation (upval), ConstantsModule (upval), UseTokensResult (copy), NewSize (copy), SquadLobbyLuckyRecommendationRowModule (upval)
+		return if v1 then React.createElement(Foundation.View, {
+			tag = "anchor-bottom-center auto-none gui-object-defaults",
+			Position = UDim2.new(0.5, 0, 1, -(20 + ConstantsModule.SQUAD_LOBBY_ACTION_BAR_HEIGHT + UseTokensResult.Gap.XXLarge)),
+			Size = UDim2.new(1, 0, 0, NewSize)
+		}, {
+			Row = React.createElement(SquadLobbyLuckyRecommendationRowModule)
+		}) else nil
+	end, { v1, UseTokensResult, NewSize })
 	local UseMemoResult7 = React.useMemo(function()
-		-- upvalues: UseStateResult1 (copy), React (upval), Foundation (upval), StateLayerAffordance (upval), UseStateResult2_1 (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), NewSquadLobbyActionBarHeight1 (copy), UseTokensResult (copy), SquadLobbyVoiceChatMenuModule (upval), FFlagEnablePartyVoiceChangersInLua (upval), p1 (copy)
+		-- upvalues: UseStateResult1 (copy), React (upval), Foundation (upval), StateLayerAffordance (upval), UseStateResult2_1 (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), NewSQUADLOBBYACTIONBARHEIGHT1 (copy), UseTokensResult (copy), SquadLobbyVoiceChatMenuModule (upval), FFlagEnablePartyVoiceChangersInLua (upval), p1 (copy)
 		return if UseStateResult1 then React.createElement(Foundation.View, {
 			Size = UDim2.new(1, 0, 1, 0),
 			stateLayer = { affordance = StateLayerAffordance.None },
@@ -634,7 +633,7 @@ return function(p1)
 				Size = UDim2.new(1, 0, 1, 0),
 				Position = UDim2.new(0.5, 0, 0, 0),
 				AnchorPoint = Vector2.new(0.5, 0),
-				sizeConstraint = { MaxSize = Vector2.new(350, math.huge) },
+				sizeConstraint = { MaxSize = Vector2.new(350, 1e999) },
 				scroll = {
 					AutomaticCanvasSize = Enum.AutomaticSize.Y,
 					CanvasSize = UDim2.new(1, 0, 1, 0),
@@ -647,7 +646,7 @@ return function(p1)
 			}, {
 				FlexibleSpace = React.createElement(Foundation.View, {
 					LayoutOrder = 1,
-					Size = UDim2.new(1, 0, 0, NewSquadLobbyActionBarHeight1),
+					Size = UDim2.new(1, 0, 0, NewSQUADLOBBYACTIONBARHEIGHT1),
 					flexItem = { FlexMode = Enum.UIFlexMode.Fill },
 					stateLayer = { affordance = StateLayerAffordance.None },
 					onActivated = function()
@@ -671,7 +670,7 @@ return function(p1)
 				}),
 				BottomPadding = React.createElement(Foundation.View, {
 					LayoutOrder = 3,
-					Size = UDim2.new(1, 0, 0, NewSquadLobbyActionBarHeight1),
+					Size = UDim2.new(1, 0, 0, NewSQUADLOBBYACTIONBARHEIGHT1),
 					stateLayer = { affordance = StateLayerAffordance.None },
 					onActivated = function()
 						-- upvalues: UseStateResult2_1 (upval)
@@ -681,7 +680,7 @@ return function(p1)
 			})
 		}) else nil
 	end, {
-		NewSquadLobbyActionBarHeight1,
+		NewSQUADLOBBYACTIONBARHEIGHT1,
 		UseStateResult1,
 		UseStateResult2_1,
 		UseTokensResult

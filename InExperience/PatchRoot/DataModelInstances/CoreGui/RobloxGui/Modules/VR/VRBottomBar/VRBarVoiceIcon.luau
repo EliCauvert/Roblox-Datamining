@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -12,7 +9,7 @@ local ConstantsModule = require(RobloxGui.Modules.VoiceChat.Constants)
 local Default = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 local _UDim2 = UDim2.fromOffset(36, 36)
 
-local function useJoinBinding(p1)
+local function _(p1)
 	-- upvalues: ReactModule (copy), RoactModule (copy)
 	return ReactModule.useMemo(function()
 		-- upvalues: RoactModule (upval), p1 (copy)
@@ -20,24 +17,14 @@ local function useJoinBinding(p1)
 	end, {})
 end
 
-local function mapLevelToIcon(p1)
+local _ = function(p1)
 	-- upvalues: ConstantsModule (copy), Default (copy)
 	return function(Entry)
 		-- upvalues: ConstantsModule (upval), Default (upval), p1 (copy)
 		local Entry1 = Entry[1]
 		local Entry2: number = Entry[2]
 		
-		if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then
-			return Default:GetIcon("Muted", p1)
-		elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING then
-			return Default:GetIcon("Connecting", p1)
-		elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then
-			return Default:GetIcon("Unmuted0", p1)
-		elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then
-			return Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * Entry2) * 20), p1)
-		else
-			return Default:GetIcon("Error", p1)
-		end
+		return if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then Default:GetIcon("Muted", p1) elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING then Default:GetIcon("Connecting", p1) elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then Default:GetIcon("Unmuted0", p1) elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * Entry2) * 20), p1) else Default:GetIcon("Error", p1)
 	end
 end
 
@@ -51,10 +38,10 @@ return function(Image)
 	local UseVoiceStateModuleResult = UseVoiceStateModule(Image.userId, Image.disable or false)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(UseVoiceStateModuleResult)
-	local List = { UseBindingResult1, UseBindingResult }
+	local list = { UseBindingResult1, UseBindingResult }
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: RoactModule (upval), List (copy)
-		return RoactModule.joinBindings(List)
+		-- upvalues: RoactModule (upval), list (copy)
+		return RoactModule.joinBindings(list)
 	end, {})
 	local Current = ReactModule.useRef(GenerateGUID()).current or ""
 	UseBindingResult2_1(UseVoiceStateModuleResult)
@@ -86,17 +73,7 @@ return function(Image)
 				local Entry1 = Entry[1]
 				local Entry2: number = Entry[2]
 				
-				if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then
-					return Default:GetIcon("Muted", IconStyle)
-				elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING then
-					return Default:GetIcon("Connecting", IconStyle)
-				elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then
-					return Default:GetIcon("Unmuted0", IconStyle)
-				elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then
-					return Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * Entry2) * 20), IconStyle)
-				else
-					return Default:GetIcon("Error", IconStyle)
-				end
+				return if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then Default:GetIcon("Muted", IconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING then Default:GetIcon("Connecting", IconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then Default:GetIcon("Unmuted0", IconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * Entry2) * 20), IconStyle) else Default:GetIcon("Error", IconStyle)
 			end)
 		end, { Image.iconStyle }),
 		ImageColor3 = Image.ImageColor3,

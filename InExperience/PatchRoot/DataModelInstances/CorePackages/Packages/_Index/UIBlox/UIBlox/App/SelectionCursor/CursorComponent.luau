@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -48,18 +45,18 @@ return ReactModule.memo((ReactModule.forwardRef(function(p1, Ref)
 			callback = function(_)
 				-- upvalues: UseBindingResult (copy), ColorSequence1 (copy), NumberSequence1 (copy), ReducedMotion (copy), UseBindingResult2 (copy), UseBindingResult2_1 (copy), UseBindingResult2_2 (copy)
 				local NewValue = UseBindingResult:getValue() + 2
-				local Sequence: ColorSequence = ColorSequence1
-				local Sequence1: NumberSequence = NumberSequence1
+				local ColorSequence2: ColorSequence = ColorSequence1
+				local NumberSequence2: NumberSequence = NumberSequence1
 				
 				if ReducedMotion then
 					local SineRatio = (math.sin((math.rad(NewValue))) + 1) / 2
-					Sequence = ColorSequence.new(Sequence.Keypoints[1].Value:Lerp(Sequence.Keypoints[#Sequence.Keypoints].Value, SineRatio))
-					local Value = Sequence1.Keypoints[1].Value
-					Sequence1 = NumberSequence.new(Value + (Sequence1.Keypoints[#Sequence1.Keypoints].Value - Value) * SineRatio)
+					ColorSequence2 = ColorSequence.new(ColorSequence2.Keypoints[1].Value:Lerp(ColorSequence2.Keypoints[#ColorSequence2.Keypoints].Value, SineRatio))
+					local Value = NumberSequence2.Keypoints[1].Value
+					NumberSequence2 = NumberSequence.new(Value + (NumberSequence2.Keypoints[#NumberSequence2.Keypoints].Value - Value) * SineRatio)
 				end
 				UseBindingResult2(NewValue)
-				UseBindingResult2_1(Sequence)
-				UseBindingResult2_2(Sequence1)
+				UseBindingResult2_1(ColorSequence2)
+				UseBindingResult2_2(NumberSequence2)
 			end
 		})
 	})

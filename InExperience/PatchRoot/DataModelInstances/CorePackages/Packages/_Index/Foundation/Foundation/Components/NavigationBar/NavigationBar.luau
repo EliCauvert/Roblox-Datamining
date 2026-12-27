@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -16,7 +13,7 @@ local UseNavigationBarVariantsModule = require(script.Parent.useNavigationBarVar
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Data = {
+local config = {
 	isDocked = true,
 	hasLabels = true,
 	testId = "--foundation-navigation-bar",
@@ -24,8 +21,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), DashModule (copy), UseTokensModule (copy), UseNavigationBarVariantsModule (copy), OrientationModule (copy), NavigationBarActiveIndicatorModule (copy), NavigationBarTabModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), WithCommonPropsModule (copy), DividerModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), DashModule (copy), UseTokensModule (copy), UseNavigationBarVariantsModule (copy), OrientationModule (copy), NavigationBarActiveIndicatorModule (copy), NavigationBarTabModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), WithCommonPropsModule (copy), DividerModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.defaultActiveItemId or DashModule.get(WithDefaultsModuleResult.items, { 1, "id" }))
 	local UseStateResult1 = if WithDefaultsModuleResult.activeItemId == nil then UseStateResult else WithDefaultsModuleResult.activeItemId
 	local UseResult = ReactModule.useCallback(function(p2)
@@ -50,20 +47,19 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: UseRefResult2 (copy), WithDefaultsModuleResult (copy), ReactModule (upval)
 		local Current = UseRefResult2.current
 		
-		for _, Item in WithDefaultsModuleResult.items do
-			if not Current[Item.id] then
-				Current[Item.id] = ReactModule.createRef()
+		for _, item in WithDefaultsModuleResult.items do
+			if not Current[item.id] then
+				Current[item.id] = ReactModule.createRef()
 			end
 		end
 		return Current
 	end, { WithDefaultsModuleResult.items })
-	local SomeResult = DashModule.some(WithDefaultsModuleResult.items, function(p2): boolean
-		-- upvalues: UseStateResult1 (copy)
-		return p2.id == UseStateResult1
-	end)
 	local Element = ReactModule.createElement(NavigationBarActiveIndicatorModule, {
 		activeItemId = UseStateResult1,
-		isVisible = SomeResult,
+		isVisible = DashModule.some(WithDefaultsModuleResult.items, function(p2): boolean
+			-- upvalues: UseStateResult1 (copy)
+			return p2.id == UseStateResult1
+		end),
 		isCapsule = NoIsDocked,
 		orientation = Orientation,
 		containerRef = if NoIsDocked then UseRefResult1 else Ref or UseRefResult,
@@ -98,7 +94,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		}), {
 			[Orientation] = ReactModule.createElement(ViewModule, {
 				tag = UseNavigationBarVariantsModuleResult.capsule.tag,
-				sizeConstraint = if IsOrientationMatch then nil else { MaxSize = Vector2.new(NewCountItems, math.huge) },
+				sizeConstraint = if IsOrientationMatch then nil else { MaxSize = Vector2.new(NewCountItems, 1e999) },
 				onActivated = DashModule.noop,
 				stateLayer = { affordance = StateLayerAffordanceModule.None },
 				selection = { Selectable = false },

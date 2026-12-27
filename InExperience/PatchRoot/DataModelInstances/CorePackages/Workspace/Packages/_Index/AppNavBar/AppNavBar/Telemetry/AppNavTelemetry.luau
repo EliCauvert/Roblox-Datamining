@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local TelemetryService = require(Parent1.MockableProxyServices).TelemetryService
 local _ = require(Parent.Enum.Placement)
@@ -14,7 +11,7 @@ local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddSessionInfo
 }
 local DeviceMemoryTier = if AppNavDeviceTier then DeviceTier.GetDeviceMemoryTier() else nil
-local Config = {
+local config = {
 	eventName = "AppNav_SwitchTab",
 	throttlingPercentage = 10000,
 	description = "App Nav switch tab",
@@ -22,7 +19,7 @@ local Config = {
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 2026, 3, 12 }
 }
-local Config1 = {
+local config1 = {
 	eventName = "AppNav_SwitchTab",
 	throttlingPercentage = 10000,
 	description = "App Nav switch tab",
@@ -30,7 +27,7 @@ local Config1 = {
 	backends = { "EventIngest" },
 	lastUpdated = { 2026, 3, 12 }
 }
-local Config2 = {
+local config2 = {
 	eventName = "AppNav_IsVisibleChanged",
 	throttlingPercentage = 10000,
 	description = "App Nav isVisible prop changed",
@@ -38,7 +35,7 @@ local Config2 = {
 	backends = { "RobloxTelemetryStat" },
 	lastUpdated = { 26, 3, 17 }
 }
-local Config3 = {
+local config3 = {
 	eventName = "AppNav_IsVisibleChanged",
 	throttlingPercentage = 10000,
 	description = "App Nav isVisible prop changed",
@@ -46,7 +43,7 @@ local Config3 = {
 	backends = { "EventIngest" },
 	lastUpdated = { 26, 3, 17 }
 }
-local Config4 = {
+local config4 = {
 	eventName = "AppNav_PlacementChanged",
 	throttlingPercentage = 10000,
 	description = "App Nav placement prop changed",
@@ -54,18 +51,18 @@ local Config4 = {
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 3, 17 }
 }
-local Data = nil
+local Config = nil
 
 local function reportSwitchTab(Previous_page, Current_page, Duration)
-	-- upvalues: TelemetryService (copy), Config (copy), AppNavDeviceTier (copy), DeviceMemoryTier (copy), Config1 (copy), StandardizedFields (copy), FFlagAppNavTelemetryLogger (copy), AppNavTelemetry (ref)
-	TelemetryService:LogStat(Config, {
+	-- upvalues: TelemetryService (copy), config (copy), AppNavDeviceTier (copy), DeviceMemoryTier (copy), config1 (copy), StandardizedFields (copy), FFlagAppNavTelemetryLogger (copy), AppNavTelemetry (ref)
+	TelemetryService:LogStat(config, {
 		customFields = {
 			previous_page = Previous_page,
 			current_page = Current_page,
 			device_tier = if AppNavDeviceTier then DeviceMemoryTier else nil
 		}
 	}, Duration)
-	TelemetryService:LogEvent(Config1, {
+	TelemetryService:LogEvent(config1, {
 		customFields = {
 			previous_page = Previous_page,
 			current_page = Current_page,
@@ -79,17 +76,17 @@ local function reportSwitchTab(Previous_page, Current_page, Duration)
 	end
 end
 
-local Data1 = nil
+local Config1 = nil
 
 local function reportVisibility(Is_visible, Duration)
-	-- upvalues: TelemetryService (copy), Config2 (copy), AppNavDeviceTier (copy), DeviceMemoryTier (copy), Config3 (copy), StandardizedFields (copy), FFlagAppNavTelemetryLogger (copy), AppNavTelemetry (ref)
-	TelemetryService:LogStat(Config2, {
+	-- upvalues: TelemetryService (copy), config2 (copy), AppNavDeviceTier (copy), DeviceMemoryTier (copy), config3 (copy), StandardizedFields (copy), FFlagAppNavTelemetryLogger (copy), AppNavTelemetry (ref)
+	TelemetryService:LogStat(config2, {
 		customFields = {
 			is_visible = Is_visible,
 			device_tier = if AppNavDeviceTier then DeviceMemoryTier else nil
 		}
 	}, Duration)
-	TelemetryService:LogEvent(Config3, {
+	TelemetryService:LogEvent(config3, {
 		customFields = { is_visible = Is_visible, duration = Duration },
 		standardizedFields = StandardizedFields
 	})
@@ -103,44 +100,48 @@ local Previous_placement = nil
 
 return {
 	logSwitchTabStart = function(PreviousPage, NextPage)
-		-- upvalues: Data (ref)
-		Data = {
+		-- upvalues: Config (ref)
+		Config = {
 			previousPage = PreviousPage,
 			nextPage = NextPage,
 			startTime = os.clock()
 		}
 	end,
 	logSwitchTabEnd = function(Current_page)
-		-- upvalues: Data (ref), reportSwitchTab (copy)
-		if not Data then return end
-		if Current_page == Data.nextPage then
-			local PreviousPage = Data.previousPage
-			local ScaledClockTime = (os.clock() - Data.startTime) * 1000
-			Data = nil
+		-- upvalues: Config (ref), reportSwitchTab (copy)
+		if not Config then return end
+		if Current_page == Config.nextPage then
+			local PreviousPage = Config.previousPage
+			local ScaledClockTime = (os.clock() - Config.startTime) * 1000
+			Config = nil
 			reportSwitchTab(PreviousPage, Current_page, ScaledClockTime)
+			
+			return
 		else
-			Data = nil
+			Config = nil
 		end
 	end,
 	logVisibilityStart = function(NextValue)
-		-- upvalues: Data1 (ref)
-		Data1 = { nextValue = NextValue, startTime = os.clock() }
+		-- upvalues: Config1 (ref)
+		Config1 = { nextValue = NextValue, startTime = os.clock() }
 	end,
 	logVisibilityEnd = function(Is_visible)
-		-- upvalues: Data1 (ref), reportVisibility (copy)
-		if not Data1 then return end
-		if Is_visible == Data1.nextValue then
-			local ScaledClockTime = (os.clock() - Data1.startTime) * 1000
-			Data1 = nil
+		-- upvalues: Config1 (ref), reportVisibility (copy)
+		if not Config1 then return end
+		if Is_visible == Config1.nextValue then
+			local ScaledClockTime = (os.clock() - Config1.startTime) * 1000
+			Config1 = nil
 			reportVisibility(Is_visible, ScaledClockTime)
+			
+			return
 		else
-			Data1 = nil
+			Config1 = nil
 		end
 	end,
 	logPlacement = function(Current_placement)
-		-- upvalues: Previous_placement (ref), TelemetryService (copy), Config4 (copy), FFlagAppNavTelemetryLogger (copy), AppNavTelemetry (ref)
+		-- upvalues: Previous_placement (ref), TelemetryService (copy), config4 (copy), FFlagAppNavTelemetryLogger (copy), AppNavTelemetry (ref)
 		if Current_placement == Previous_placement then return end
-		TelemetryService:LogCounter(Config4, {
+		TelemetryService:LogCounter(config4, {
 			customFields = {
 				previous_placement = Previous_placement,
 				current_placement = Current_placement
@@ -153,9 +154,9 @@ return {
 		Previous_placement = Current_placement
 	end,
 	reset = function()
-		-- upvalues: Data (ref), Data1 (ref), Previous_placement (ref)
-		Data = nil
-		Data1 = nil
+		-- upvalues: Config (ref), Config1 (ref), Previous_placement (ref)
+		Config = nil
+		Config1 = nil
 		Previous_placement = nil
 	end
 }

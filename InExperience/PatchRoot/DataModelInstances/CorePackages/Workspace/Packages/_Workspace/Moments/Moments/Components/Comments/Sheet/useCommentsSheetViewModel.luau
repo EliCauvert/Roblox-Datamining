@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local UserInputService = game:GetService("UserInputService")
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
@@ -58,8 +55,8 @@ return function()
 		-- upvalues: CommentCollectionStoreModule (copy), UseSignalStateResult1_1 (copy)
 		return CommentCollectionStoreModule.getState(UseSignalStateResult1_1)
 	end, { CommentCollectionStoreModule, UseSignalStateResult1_1 })))
-	local A: number = if UseSignalStateResult4.pendingSubmission == nil then 0 else 1
-	local Largest = if UseSignalStateResult4.initialLoadStatus == "Success" and not UseSignalStateResult4.hasMore then math.max(0, #UseSignalStateResult4.orderedCommentIds - A) else nil
+	local v1: number = if UseSignalStateResult4.pendingSubmission == nil then 0 else 1
+	local Largest = if UseSignalStateResult4.initialLoadStatus == "Success" and not UseSignalStateResult4.hasMore then math.max(0, #UseSignalStateResult4.orderedCommentIds - v1) else nil
 	local Largest1 = if UseSignalStateResult3 == nil or UseSignalStateResult3.count == nil then Largest else UseSignalStateResult3.count
 	local IsCountIsCapped = false
 	
@@ -82,7 +79,7 @@ return function()
 	end
 	local IsCountIsCapped1 = if FFlagMomentsCommentsTitleLoadedCountFloorModule then IsCountIsCapped else UseSignalStateResult3 ~= nil and UseSignalStateResult3.countIsCapped
 	local Title = UseLocalizationFunction({
-		title = if Largest1 == nil or not (Largest1 > 0) or AbbreviateCountResult == nil then "Feature.Moments.Title.Comments" else {
+		title = if Largest1 == nil or Largest1 <= 0 or AbbreviateCountResult == nil then "Feature.Moments.Title.Comments" else {
 			if IsCountIsCapped1 then "Feature.Moments.Title.CommentsWithCappedCount" else "Feature.Moments.Title.CommentsWithCount",
 			count = AbbreviateCountResult
 		}
@@ -100,6 +97,8 @@ return function()
 		-- upvalues: UseOverlayResult (copy), SetVideoLiftFunction (copy), GetCommentsVideoLiftModule (upval), UserInputService (upval), GetVideoLiftFunction (copy)
 		if UseOverlayResult == nil then
 			SetVideoLiftFunction(nil)
+			
+			return
 		else
 			SetVideoLiftFunction(GetCommentsVideoLiftModule({
 				sheetInset = p1.bottom,

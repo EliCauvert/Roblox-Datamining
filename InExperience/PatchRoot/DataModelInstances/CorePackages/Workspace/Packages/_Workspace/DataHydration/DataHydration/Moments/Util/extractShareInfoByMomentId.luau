@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+﻿local _ = require(script:FindFirstAncestor("DataHydration").Moments.MomentsStoreTypes)
 
-local _ = require(script:FindFirstAncestor("DataHydration").Moments.MomentsStoreTypes)
-
-local function extractShareInfo(p1) --[[ Line: 13 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	local Stats = p1.stats
 	
 	return if Stats == nil or type(Stats.shareCount) ~= "number" then nil else {
@@ -13,22 +10,27 @@ local function extractShareInfo(p1) --[[ Line: 13 | Recovered 1 call inlined by 
 end
 
 return function(List)
-	-- upvalues: extractShareInfo (copy)
-	local T = {}
+	local t = {}
 	
 	if List == nil then
-		return T
+		return t
 	end
-	for _, Value in List do
-		local EntityId = Value.entityId or Value.id
+	for _, value in List do
+		local EntityId = value.entityId or value.id
+		local NoEntityId = EntityId == nil
+		local Config = nil
 		
-		if EntityId ~= nil then
-			local ExtractShareInfoResult = extractShareInfo(Value)
-			
-			if ExtractShareInfoResult ~= nil then
-				T[EntityId] = ExtractShareInfoResult
-			end
+		if not NoEntityId then
+			local Stats = value.stats
+			Config = if Stats == nil or type(Stats.shareCount) ~= "number" then nil else {
+				hasShared = false,
+				shareCount = math.max(Stats.shareCount, 0)
+			}
+			NoEntityId = Config == nil
+		end
+		if not NoEntityId then
+			t[EntityId] = Config
 		end
 	end
-	return T
+	return t
 end

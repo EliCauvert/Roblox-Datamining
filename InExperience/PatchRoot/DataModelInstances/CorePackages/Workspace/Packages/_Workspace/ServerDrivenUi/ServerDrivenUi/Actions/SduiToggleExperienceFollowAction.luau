@@ -1,19 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
-local DataHydrationModule = require(Parent.DataHydration)
-local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local FoundationModule = require(Parent.Foundation)
-local Game1 = DataHydrationModule.Game
+local Game1 = require(Parent.DataHydration).Game
 local SignalsModule = require(Parent.Signals)
 local FFlagLuaAppAddUniverseIdToEngagementEvents = require(Parent.SharedFlags).FFlagLuaAppAddUniverseIdToEngagementEvents
 local LocalizeStringsFunction = require(Parent.Localization).localizeStrings
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
-local GameFollowFunction = DiscoveryAnalyticsModule.Events.gameFollow
+local GameFollowFunction = require(Parent.DiscoveryAnalytics).Events.gameFollow
 local GetSduiPageEntrySnackbarStoreFunction = require(Parent.SduiSharedUtilities).getSduiPageEntrySnackbarStore
 
 return function(p1, _, p2, _)
@@ -36,6 +31,8 @@ return function(p1, _, p2, _)
 			message = "Missing universeId",
 			name = SduiActionType.ToggleExperienceFollow
 		}, p2.appPage)
+		
+		return
 	else
 		local PlaceId = ActionParams.placeId
 		local Ctx = ActionParams.ctx or ""
@@ -51,9 +48,9 @@ return function(p1, _, p2, _)
 		}, Ctx)
 		local UpdateFollowingResult = FollowingsStore.updateFollowing(UniverseId, Inverted)
 		local Localization = p2.dependencies.localization
-		local T = {}
-		T.dispose = SignalsModule.createEffect(function(p3)
-			-- upvalues: UpdateFollowingResult (copy), p2 (copy), Localization (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), LocalizeStringsFunction (upval), GameName (copy), T (copy)
+		local t = {}
+		t.dispose = SignalsModule.createEffect(function(p3)
+			-- upvalues: UpdateFollowingResult (copy), p2 (copy), Localization (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), LocalizeStringsFunction (upval), GameName (copy), t (copy)
 			local UpdateFollowingResultResult = UpdateFollowingResult(p3)
 			
 			if UpdateFollowingResultResult == nil then return end
@@ -82,11 +79,11 @@ return function(p1, _, p2, _)
 					icon = if UpdateFollowingResultResult.isFollowing then FoundationModule.Enums.IconName.Bell else FoundationModule.Enums.IconName.BellSlash
 				})
 			end
-			local DisposeFunction: () -> () = T.dispose
+			local DisposeFunction: () -> () = t.dispose
 			
 			if DisposeFunction then
 				DisposeFunction()
-				T.dispose = nil
+				t.dispose = nil
 			end
 		end)
 	end

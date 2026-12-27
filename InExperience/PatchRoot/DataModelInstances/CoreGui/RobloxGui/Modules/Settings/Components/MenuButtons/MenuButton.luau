@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local UtilityModule = require(RobloxGui.Modules.Settings.Utility)
@@ -19,50 +16,50 @@ local FFlagAddTraversalHistoryReactMenuButtonsModule = require(RobloxGui.Modules
 local FFlagIEMFocusNavSupportNewButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagIEMFocusNavSupportNewButtons)
 local FFlagGamepadIconSupportCheck = SharedFlagsModule.FFlagGamepadIconSupportCheck
 
-local function v16(Transparency: number): number --[[ Line: 45 | Recovered 3 calls inlined by the compiler ]]
-	return Transparency + (1 - Transparency) * 0.5
+local function _(p1: number): number
+	return p1 + (1 - p1) * 0.5
 end
 
 local function KeyLabelIcon(KeyboardHint, IsDisabled)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Text (copy), v16 (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local CreateElementFunction = ReactModule.createElement
-	local Config = {
+	local config = {
 		LayoutOrder = 1,
 		tag = "size-1000-700 row align-x-center align-y-center radius-medium"
 	}
-	local Properties = {
+	local BackgroundStyle = {
 		Color3 = UseTokensResult.Color.ActionStandard.Background.Color3
 	}
-	local Transparency1 = nil
+	local NewTransparency = nil
 	
 	if IsDisabled then
 		local Transparency: number = UseTokensResult.Color.ActionStandard.Background.Transparency
-		Transparency1 = v16(Transparency)
+		NewTransparency = Transparency + (1 - Transparency) * 0.5
 	else
-		Transparency1 = UseTokensResult.Color.ActionStandard.Background.Transparency
+		NewTransparency = UseTokensResult.Color.ActionStandard.Background.Transparency
 	end
-	Properties.Transparency = Transparency1
-	Config.backgroundStyle = Properties
-	local T = {}
+	BackgroundStyle.Transparency = NewTransparency
+	config.backgroundStyle = BackgroundStyle
+	local t = {}
 	local CreateElementFunction1 = ReactModule.createElement
-	local Data = { tag = "text-title-small", Text = KeyboardHint }
-	local Properties1 = {
+	local config1 = { tag = "text-title-small", Text = KeyboardHint }
+	local TextStyle = {
 		Color3 = UseTokensResult.Color.ActionStandard.Foreground.Color3
 	}
-	local Transparency2 = nil
+	local NewTransparency1 = nil
 	
 	if IsDisabled then
 		local Transparency: number = UseTokensResult.Color.ActionStandard.Foreground.Transparency
-		Transparency2 = v16(Transparency)
+		NewTransparency1 = Transparency + (1 - Transparency) * 0.5
 	else
-		Transparency2 = UseTokensResult.Color.ActionStandard.Foreground.Transparency
+		NewTransparency1 = UseTokensResult.Color.ActionStandard.Foreground.Transparency
 	end
-	Properties1.Transparency = Transparency2
-	Data.textStyle = Properties1
-	T.HotkeyText = CreateElementFunction1(Text, Data)
+	TextStyle.Transparency = NewTransparency1
+	config1.textStyle = TextStyle
+	t.HotkeyText = CreateElementFunction1(Text, config1)
 	
-	return CreateElementFunction(View, Config, T)
+	return CreateElementFunction(View, config, t)
 end
 
 local function Hint(p1)
@@ -85,19 +82,15 @@ local function Hint(p1)
 				["size-1000"] = IsNotLastInputMatch and not p1.isSmall
 			}
 		})
-	elseif p1.lastInput == ResponsiveModule.Input.Pointer then
-		return KeyLabelIcon(p1.keyboardHint, p1.isDisabled)
-	elseif p1.lastInput == ResponsiveModule.Input.Directional then
-		return ReactModule.createElement(Image, {
+	else
+		return if p1.lastInput == ResponsiveModule.Input.Pointer then KeyLabelIcon(p1.keyboardHint, p1.isDisabled) elseif p1.lastInput == ResponsiveModule.Input.Directional then ReactModule.createElement(Image, {
 			Image = p1.gamepadButtonImageHint,
 			imageStyle = {
 				Color3 = p1.foregroundStyle.Color3,
 				Transparency = if p1.isDisabled then 0.5 else p1.foregroundStyle.Transparency
 			},
 			tag = { ["size-600"] = not p1.isSmall, ["size-500"] = p1.isSmall }
-		})
-	else
-		return nil
+		}) else nil
 	end
 end
 
@@ -122,15 +115,11 @@ end
 
 local function supportsButton(LastInput, GamepadButton)
 	-- upvalues: FFlagGamepadIconSupportCheck (copy), ResponsiveModule (copy), UserInputService (copy)
-	if FFlagGamepadIconSupportCheck and GamepadButton and LastInput == ResponsiveModule.Input.Directional then
-		return UserInputService:GamepadSupports(UserInputService:GetLastInputType(), GamepadButton)
-	else
-		return true
-	end
+	return not FFlagGamepadIconSupportCheck or not GamepadButton or LastInput ~= ResponsiveModule.Input.Directional or UserInputService:GamepadSupports(UserInputService:GetLastInputType(), GamepadButton)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), ReactModule (copy), supportsButton (copy), FFlagGamepadIconSupportCheck (copy), UserInputService (copy), ResponsiveModule (copy), View (copy), Hint (copy), ButtonText (copy), UtilityModule (copy), Image (copy), KeyLabelIcon (copy), Text (copy), TraversalHistoryMenuModule (copy), PopoverSide (copy), v16 (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy), ReactModule (copy), supportsButton (copy), FFlagGamepadIconSupportCheck (copy), UserInputService (copy), ResponsiveModule (copy), View (copy), Hint (copy), ButtonText (copy), UtilityModule (copy), Image (copy), KeyLabelIcon (copy), Text (copy), TraversalHistoryMenuModule (copy), PopoverSide (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ButtonRef = if FFlagIEMFocusNavSupportNewButtonsModule then p1.buttonRef elseif FFlagAddTraversalHistoryReactMenuButtonsModule then ReactModule.useRef(nil) else nil
 	local Background = if p1.isEmphasized then UseTokensResult.Color.ActionSoftEmphasis.Background else UseTokensResult.Color.ActionStandard.Background
@@ -152,33 +141,33 @@ return ReactModule.memo(function(p1)
 	end, { p1.gamepadButton, p1.lastInput })
 	local IsNotLastInputMatch = p1.lastInput ~= ResponsiveModule.Input.Directional
 	local CreateElementFunction = ReactModule.createElement
-	local Data = {
+	local config = {
 		onActivated = p1.onActivated,
 		isDisabled = p1.isDisabled,
 		LayoutOrder = p1.layoutOrder
 	}
-	local Properties = { Color3 = Background.Color3 }
-	local Transparency1 = nil
+	local BackgroundStyle = { Color3 = Background.Color3 }
+	local NewTransparency = nil
 	
 	if p1.isDisabled then
 		local Transparency: number = Background.Transparency
-		Transparency1 = v16(Transparency)
+		NewTransparency = Transparency + (1 - Transparency) * 0.5
 	else
-		Transparency1 = Background.Transparency
+		NewTransparency = Background.Transparency
 	end
-	Properties.Transparency = Transparency1
-	Data.backgroundStyle = Properties
-	Data.tag = {
+	BackgroundStyle.Transparency = NewTransparency
+	config.backgroundStyle = BackgroundStyle
+	config.tag = {
 		["fill auto-x row align-y-center align-x-center gap-small radius-medium"] = true,
 		["size-0-1200"] = not p1.isSmall,
 		["size-0-1000"] = p1.isSmall,
 		["bg-action-standard"] = not p1.isEmphasized,
 		["bg-action-soft-emphasis"] = p1.isEmphasized
 	}
-	Data.ref = if FFlagAddTraversalHistoryReactMenuButtonsModule or FFlagIEMFocusNavSupportNewButtonsModule then ButtonRef else nil
-	Data.Selectable = if FFlagIEMFocusNavSupportNewButtonsModule then true else nil
+	config.ref = if FFlagAddTraversalHistoryReactMenuButtonsModule or FFlagIEMFocusNavSupportNewButtonsModule then ButtonRef else nil
+	config.Selectable = if FFlagIEMFocusNavSupportNewButtonsModule then true else nil
 	
-	return CreateElementFunction(View, Data, {
+	return CreateElementFunction(View, config, {
 		Button = if FFlagAddTraversalHistoryReactMenuButtonsModule then ReactModule.createElement(View, {
 			tag = "auto-xy row align-y-center align-x-center grow gap-small"
 		}, {

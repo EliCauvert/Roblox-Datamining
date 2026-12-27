@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local function convertSecondsToTimeFrames(Largest: number)
+﻿local function convertSecondsToTimeFrames(Largest: number)
 	return if Largest >= 86400 then { unit = "days", value = math.ceil(Largest / 86400) } elseif Largest >= 3600 then { unit = "hours", value = math.ceil(Largest / 3600) } else { unit = "minutes", value = math.ceil(Largest / 60) }
 end
 

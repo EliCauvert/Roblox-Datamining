@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
-
-local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -45,17 +42,17 @@ return function(Frame)
 	local FieldStates = Form.fieldStates
 	local IsBoldLabels: boolean = Frame.boldLabels == true or Form.boldFieldLabels == true
 	
-	local function labelText(BirthdayLabel) --[[ Line: 152 | Recovered 3 calls inlined by the compiler ]]
+	local function _(p1)
 		-- upvalues: IsBoldLabels (copy), FormatBoldRichTextFunction (upval)
-		return if IsBoldLabels then FormatBoldRichTextFunction(BirthdayLabel) else BirthdayLabel
+		return if IsBoldLabels then FormatBoldRichTextFunction(p1) else p1
 	end
 	
 	local CreateElementFunction = ReactModule.createElement
-	local Data = {
+	local config = {
 		tag = "col gap-large size-full-0 auto-y",
 		LayoutOrder = Frame.LayoutOrder
 	}
-	local T = {}
+	local t = {}
 	local Element = nil
 	
 	if FieldStates[AccountUpgradeFieldModule.Birthday] == nil then
@@ -70,7 +67,7 @@ return function(Frame)
 				isRequired = true,
 				LayoutOrder = 1,
 				testId = "AccountUpgradeBirthdayLabel",
-				Text = labelText(BirthdayLabel),
+				Text = if IsBoldLabels then FormatBoldRichTextFunction(BirthdayLabel) else BirthdayLabel,
 				RichText = IsBoldLabels,
 				size = Large1
 			}),
@@ -105,8 +102,8 @@ return function(Frame)
 			})
 		})
 	end
-	T.BirthdayField = Element
-	T.UsernameField = if FieldStates[AccountUpgradeFieldModule.Username] == nil then nil else ReactModule.createElement(UsernameFieldWithSuggestionsModule, {
+	t.BirthdayField = Element
+	t.UsernameField = if FieldStates[AccountUpgradeFieldModule.Username] == nil then nil else ReactModule.createElement(UsernameFieldWithSuggestionsModule, {
 		LayoutOrder = 2,
 		titleTextKey = Form.usernameTitleTextKey,
 		isTitleBold = IsBoldLabels,
@@ -133,7 +130,7 @@ return function(Frame)
 		contentGap = UseTokensResult.Gap.Small,
 		colorContentOverride = DefaultColor3
 	})
-	T.PasswordField = if FieldStates[AccountUpgradeFieldModule.Password] == nil then nil else ReactModule.createElement(View, {
+	t.PasswordField = if FieldStates[AccountUpgradeFieldModule.Password] == nil then nil else ReactModule.createElement(View, {
 		tag = "col size-full-0 auto-y",
 		LayoutOrder = 3,
 		testId = "AccountUpgradePasswordField"
@@ -180,7 +177,7 @@ return function(Frame)
 			Label = ReactModule.createElement(InputLabel, {
 				LayoutOrder = 1,
 				testId = "AccountUpgradeEmailLabel",
-				Text = labelText(EmailLabel),
+				Text = if IsBoldLabels then FormatBoldRichTextFunction(EmailLabel) else EmailLabel,
 				RichText = IsBoldLabels,
 				size = Large1
 			}),
@@ -199,7 +196,7 @@ return function(Frame)
 			Error = ReactModule.createElement(AccountUpgradeFieldErrorModule, { LayoutOrder = 3, text = Form.emailError })
 		})
 	end
-	T.EmailField = Element1
+	t.EmailField = Element1
 	local Element2 = nil
 	
 	if FieldStates[AccountUpgradeFieldModule.Gender] == nil then
@@ -213,7 +210,7 @@ return function(Frame)
 			Label = ReactModule.createElement(InputLabel, {
 				LayoutOrder = 1,
 				testId = "AccountUpgradeGenderLabel",
-				Text = labelText(GenderLabel),
+				Text = if IsBoldLabels then FormatBoldRichTextFunction(GenderLabel) else GenderLabel,
 				RichText = IsBoldLabels,
 				size = Large1
 			}),
@@ -248,7 +245,7 @@ return function(Frame)
 			})
 		})
 	end
-	T.GenderField = Element2
+	t.GenderField = Element2
 	
-	return CreateElementFunction(View, Data, T)
+	return CreateElementFunction(View, config, t)
 end

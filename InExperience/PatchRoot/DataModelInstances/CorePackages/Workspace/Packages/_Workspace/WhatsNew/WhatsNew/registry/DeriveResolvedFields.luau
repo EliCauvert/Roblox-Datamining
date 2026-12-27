@@ -1,26 +1,23 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local WhatsNew = script:FindFirstAncestor("WhatsNew")
+﻿local WhatsNew = script:FindFirstAncestor("WhatsNew")
 local EnumsModule = require(WhatsNew.Enums)
 local _ = require(WhatsNew.Types)
 
-local function clientGatesPass(Onboarding, p1) --[[ Line: 11 | Recovered 1 call inlined by the compiler ]]
+local function _(Onboarding, p1)
 	-- upvalues: EnumsModule (copy)
 	return Onboarding ~= EnumsModule.TourType.Onboarding or p1.onboardingEligible
 end
 
-local function isNonEmptyString(Title): boolean --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
-	return Title ~= nil and Title ~= ""
+local _ = function(p1): boolean
+	return p1 ~= nil and p1 ~= ""
 end
 
-local function isoDateToUnix(DisabledTime) --[[ Line: 22 | Recovered 2 calls inlined by the compiler ]]
-	local _DateTime = DateTime.fromIsoDate(DisabledTime)
+local _ = function(p1)
+	local _DateTime = DateTime.fromIsoDate(p1)
 	
 	return _DateTime and _DateTime.UnixTimestamp or nil
 end
 
-local Module = {
+local DeriveResolvedFieldsModule = {
 	isEntryInScopeSubtree = function(p1, ScopeId, p2): boolean
 		local ScopeId1 = p1.scopeId
 		while ScopeId1 ~= nil do
@@ -37,23 +34,25 @@ local Module = {
 		return false
 	end,
 	isEntryExpired = function(p3, Onboarding, p4): boolean
-		-- upvalues: EnumsModule (copy), isoDateToUnix (copy)
-		local IsoDateToUnixResult = nil
+		-- upvalues: EnumsModule (copy)
+		local UnixTimestamp = nil
 		if p3.publishedTime == nil then
-			IsoDateToUnixResult = nil
+			UnixTimestamp = nil
 		else
-			IsoDateToUnixResult = isoDateToUnix(p3.publishedTime)
+			local _DateTime = DateTime.fromIsoDate(p3.publishedTime)
+			UnixTimestamp = _DateTime and _DateTime.UnixTimestamp or nil
 		end
-		if IsoDateToUnixResult ~= nil and p4.currentTime < IsoDateToUnixResult then
+		if UnixTimestamp ~= nil and p4.currentTime < UnixTimestamp then
 			return true
 		end
 		if Onboarding == EnumsModule.TourType.Onboarding then
 			return false
 		end
 		if p3.disabledTime ~= nil then
-			local IsoDateToUnixResult1 = isoDateToUnix(p3.disabledTime)
+			local _DateTime = DateTime.fromIsoDate(p3.disabledTime)
+			local UnixTimestamp1 = _DateTime and _DateTime.UnixTimestamp or nil
 			
-			if IsoDateToUnixResult1 ~= nil and IsoDateToUnixResult1 <= p4.currentTime then
+			if UnixTimestamp1 ~= nil and UnixTimestamp1 <= p4.currentTime then
 				return true
 			end
 		end
@@ -61,12 +60,12 @@ local Module = {
 	end
 }
 
-function Module.deriveEntryDisplay(p3, p4, p5)
-	-- upvalues: Module (copy), EnumsModule (copy), clientGatesPass (copy)
-	local IsEntryExpired = Module.isEntryExpired(p3, p4, p5)
-	local StorageEntry = p5.storage[p3.id]
+function DeriveResolvedFieldsModule.deriveEntryDisplay(p3, Onboarding, p4)
+	-- upvalues: DeriveResolvedFieldsModule (copy), EnumsModule (copy)
+	local IsEntryExpired = DeriveResolvedFieldsModule.isEntryExpired(p3, Onboarding, p4)
+	local StorageEntry = p4.storage[p3.id]
 	local Seen = if StorageEntry then StorageEntry.seen else nil
-	local ClientGatesPassResult = clientGatesPass(p4, p5)
+	local IsNotOnboardingMatch = Onboarding ~= EnumsModule.TourType.Onboarding or p4.onboardingEligible
 	
 	return {
 		id = p3.id,
@@ -81,11 +80,11 @@ function Module.deriveEntryDisplay(p3, p4, p5)
 		seen = Seen,
 		optOutCount = if StorageEntry then StorageEntry.optOutCount else 0,
 		adopted = if StorageEntry then StorageEntry.adopted else false,
-		toShow = p3.enabled and (not IsEntryExpired and (Seen == nil and ClientGatesPassResult))
+		toShow = p3.enabled and (not IsEntryExpired and (Seen == nil and IsNotOnboardingMatch))
 	}
 end
 
-function Module.getLabels(p3, Onboarding)
+function DeriveResolvedFieldsModule.getLabels(p3, Onboarding)
 	-- upvalues: EnumsModule (copy)
 	return if Onboarding == EnumsModule.TourType.Onboarding then {
 		title = p3.onboardingTitle or "",
@@ -96,25 +95,24 @@ function Module.getLabels(p3, Onboarding)
 	}
 end
 
-function Module.hasLabels(p3): boolean
-	-- upvalues: isNonEmptyString (copy)
+function DeriveResolvedFieldsModule.hasLabels(p3): boolean
 	local Title = p3.title
-	local IsNonEmptyString: boolean = isNonEmptyString(Title)
+	local IsNotTitleMatch: boolean = Title ~= nil and Title ~= ""
 	
-	if not IsNonEmptyString then
+	if not IsNotTitleMatch then
 		local Text = p3.text
-		IsNonEmptyString = isNonEmptyString(Text)
+		IsNotTitleMatch = Text ~= nil and Text ~= ""
 	end
-	return IsNonEmptyString
+	return IsNotTitleMatch
 end
 
-function Module.countScopeSteps(p3): number
+function DeriveResolvedFieldsModule.countScopeSteps(p3): number
 	local NewStepCount = 0
 	
-	for _, TourTip in p3.tourTips do
-		NewStepCount += TourTip.stepCount
+	for _, tourTip in p3.tourTips do
+		NewStepCount += tourTip.stepCount
 	end
 	return NewStepCount
 end
 
-return Module
+return DeriveResolvedFieldsModule

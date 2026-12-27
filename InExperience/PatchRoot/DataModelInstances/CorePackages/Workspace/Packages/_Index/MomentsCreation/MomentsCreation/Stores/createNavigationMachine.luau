@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
-local SignalsModule = require(MomentsCreation.Parent.Signals)
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local CreationFlowStateModule = require(MomentsCreation.Enums.CreationFlowState)
 local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
-local CreateSignalFunction = SignalsModule.createSignal
+local CreateSignalFunction = require(MomentsCreation.Parent.Signals).createSignal
 local Gallery = CreationFlowStateModule.Gallery
 local Preview = CreationFlowStateModule.Preview
 local Music = CreationFlowStateModule.Music
@@ -15,7 +11,7 @@ local Description = CreationFlowStateModule.Description
 local StickerOverlay = CreationFlowStateModule.StickerOverlay
 local Voice = CreationFlowStateModule.Voice
 local Reframe = CreationFlowStateModule.Reframe
-local Map = {
+local config = {
 	[Gallery] = { [Preview] = true },
 	[Preview] = {
 		[Gallery] = true,
@@ -35,39 +31,39 @@ local Map = {
 }
 
 if FFlagMomentsReframeToolModule then
-	Map[Preview][Reframe] = true
-	Map[Reframe] = { [Preview] = true }
+	config[Preview][Reframe] = true
+	config[Reframe] = { [Preview] = true }
 end
 return function(p1)
-	-- upvalues: CreateSignalFunction (copy), Gallery (copy), Map (copy)
+	-- upvalues: CreateSignalFunction (copy), Gallery (copy), config (copy)
 	local Signal, Signal2 = CreateSignalFunction(p1 or Gallery)
 	
 	return {
 		getStep = Signal,
 		canNavigate = function(p2): boolean
-			-- upvalues: Signal (copy), Map (upval)
+			-- upvalues: Signal (copy), config (upval)
 			local SignalResult = Signal(false)
 			
 			if SignalResult == p2 then
 				return true
 			else
-				local Entry = Map[SignalResult]
+				local Entry = config[SignalResult]
 				
 				return Entry ~= nil and Entry[p2] == true
 			end
 		end,
 		navigate = function(p2): boolean
-			-- upvalues: Signal (copy), Map (upval), Signal2 (copy)
+			-- upvalues: Signal (copy), config (upval), Signal2 (copy)
 			local SignalResult = Signal(false)
-			local Enabled = nil
+			local v1 = nil
 			
 			if SignalResult == p2 then
-				Enabled = true
+				v1 = true
 			else
-				local Entry = Map[SignalResult]
-				Enabled = Entry ~= nil and Entry[p2] == true
+				local Entry = config[SignalResult]
+				v1 = Entry ~= nil and Entry[p2] == true
 			end
-			if Enabled then
+			if v1 then
 				Signal2(p2)
 				
 				return true

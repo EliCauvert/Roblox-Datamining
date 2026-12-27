@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local SocialLuaAnalyticsModule = require(Parent1.SocialLuaAnalytics)
 local LuaSocialLibrariesDepsModule = require(Parent1.LuaSocialLibrariesDeps)
@@ -9,20 +6,15 @@ local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
 local FriendsCarousel = require(Parent1.Loggers).Logger:new("FriendsCarousel")
 local FriendsCarouselNetworking = FriendsCarousel:new("FriendsCarousel Networking")
 local GetFFlagMigrateSocialNetworkingFunction = require(Parent1.SharedFlags).getFFlagMigrateSocialNetworking
-local ConfigFunction = HttpRequest.config
-local RoduxKey = require(Parent.Common.Constants).RODUX_KEY
+local RODUXKEY = require(Parent.Common.Constants).RODUX_KEY
 local ConfigResult = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
-	keyPath = RoduxKey .. ".NetworkStatus",
-	networkImpl = ConfigFunction({
+	keyPath = RODUXKEY .. ".NetworkStatus",
+	networkImpl = HttpRequest.config({
 		requestFunction = function(p1, p2, p3)
 			-- upvalues: FriendsCarouselNetworking (copy), GetFFlagMigrateSocialNetworkingFunction (copy), HttpRequest (copy)
 			FriendsCarouselNetworking:info("Fetching: {}", string.format("[ requestMethod = %q, url = %q ]", p2, p1))
 			
-			if GetFFlagMigrateSocialNetworkingFunction() then
-				return HttpRequest.requestFunctions.RequestInternal(p1, p2, p3)
-			else
-				return HttpRequest.requestFunctions.HttpRbxApi(p1, p2, p3)
-			end
+			return if GetFFlagMigrateSocialNetworkingFunction() then HttpRequest.requestFunctions.RequestInternal(p1, p2, p3) else HttpRequest.requestFunctions.HttpRbxApi(p1, p2, p3)
 		end,
 		postRequestFunction = function(p1, p2)
 			-- upvalues: FriendsCarouselNetworking (copy)
@@ -31,14 +23,13 @@ local ConfigResult = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
 		maxRetryCount = game:DefineFastInt("FriendsCarouselHttpRetryCount", 3)
 	})
 })
-local UIBloxModule = require(Parent1.UIBlox)
 local _ = require(Parent1.RobloxAppHooks)
 
 return {
 	logger = FriendsCarousel,
 	SocialLuaAnalytics = SocialLuaAnalyticsModule,
 	Promise = require(Parent1.Promise),
-	UIBlox = UIBloxModule,
+	UIBlox = require(Parent1.UIBlox),
 	Roact = require(Parent1.Roact),
 	React = require(Parent1.React),
 	Rodux = require(Parent1.Rodux),
@@ -51,8 +42,8 @@ return {
 	RoduxNetworking = ConfigResult,
 	NetworkingFriends = require(Parent1.FriendsNetworking).config({ roduxNetworking = ConfigResult }),
 	NetworkingAliases = LuaSocialLibrariesDepsModule.NetworkingAliases.config({ roduxNetworking = ConfigResult }),
-	RoduxFriends = require(Parent1.FriendsRodux).config({ keyPath = RoduxKey .. ".Friends" }),
-	RoduxAnalytics = SocialLuaAnalyticsModule.Analytics.RoduxAnalytics.config({ keyPath = RoduxKey .. ".Analytics" }),
+	RoduxFriends = require(Parent1.FriendsRodux).config({ keyPath = RODUXKEY .. ".Friends" }),
+	RoduxAnalytics = SocialLuaAnalyticsModule.Analytics.RoduxAnalytics.config({ keyPath = RODUXKEY .. ".Analytics" }),
 	convertActions = require(Parent1.SocialReducerAdaptors).convertActions,
 	friendsActionAdaptor = require(Parent1.SocialReducerAdaptors).friendsActionAdaptor,
 	Text = require(Parent1.AppCommonLib).Text,

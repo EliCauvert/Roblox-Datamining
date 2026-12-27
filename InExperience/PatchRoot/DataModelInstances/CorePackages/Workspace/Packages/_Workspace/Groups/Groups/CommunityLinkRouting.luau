@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local _ = require(Parent.NavigationRodux)
 local UrlBase = require(Parent.UrlBuilder).UrlBase
 local CommunityListRoutingModule = require(Groups.CommunityListRouting)
 
-local function shouldOpenInCommunities(GroupId) --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: CommunityListRoutingModule (copy)
-	return CommunityListRoutingModule.isValidGroupId(GroupId) and CommunityListRoutingModule.getShouldUseLuaCommunityList()
+	return CommunityListRoutingModule.isValidGroupId(p1) and CommunityListRoutingModule.getShouldUseLuaCommunityList()
 end
 
-local function getCurrentRoute(p1)
+local _ = function(p1)
 	local v1 = if p1 then p1[#p1] else nil
 	
 	if v1 then
@@ -23,7 +20,7 @@ local function getCurrentRoute(p1)
 	end
 end
 
-local function communityPostsPage(GroupId)
+local _ = function(GroupId)
 	-- upvalues: AppPage (copy)
 	return {
 		name = AppPage.Groups,
@@ -35,7 +32,7 @@ local function communityPostsPage(GroupId)
 	}
 end
 
-local function communityPage(GroupId, Source, OnClose)
+local _ = function(GroupId, Source, OnClose)
 	-- upvalues: AppPage (copy)
 	return {
 		name = AppPage.Groups,
@@ -48,7 +45,7 @@ local function communityPage(GroupId, Source, OnClose)
 	}
 end
 
-local function getWebViewUrl(p1) --[[ Line: 63 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(p1)
 	local Detail: string = p1.detail
 	
 	return if type(Detail) == "string" and string.match(string.lower(Detail), "^https?://") then Detail else nil
@@ -65,18 +62,15 @@ local function getWebViewCommunity(Text: string)
 	end
 end
 
-local function replaceWebView(p1, Text: string, p2)
-	-- upvalues: AppPage (copy), getWebViewUrl (copy)
-	local WebViewUrl = getWebViewUrl(p1[#p1])
+local function replaceWebView(p1, Text1: string, p2)
+	-- upvalues: AppPage (copy)
+	local Detail: string = p1[#p1].detail
+	local Text = if type(Detail) == "string" and string.match(string.lower(Detail), "^https?://") then Detail else nil
 	
-	if WebViewUrl and string.lower(WebViewUrl) == string.lower(Text) then
-		return {}
-	else
-		return p2.routePagesOverCurrentHistory({ history = { (table.move(p1, 1, #p1 - 1, 1, {})) } }, { p2.communityWebPage(Text) }, AppPage.Home)
-	end
+	return if Text and string.lower(Text) == string.lower(Text1) then {} else p2.routePagesOverCurrentHistory({ history = { (table.move(p1, 1, #p1 - 1, 1, {})) } }, { p2.communityWebPage(Text1) }, AppPage.Home)
 end
 
-local function isPostsPath(Text: string): boolean --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Text: string): boolean
 	local FoundAt: number? = string.find(Text, "#!")
 	
 	if FoundAt == nil then
@@ -90,15 +84,16 @@ end
 
 return {
 	openFromWebView = function(GroupId, Text: string, p1, p2, p3)
-		-- upvalues: getWebViewCommunity (copy), UrlBase (copy), replaceWebView (copy), CommunityListRoutingModule (copy), AppPage (copy), getWebViewUrl (copy)
+		-- upvalues: getWebViewCommunity (copy), UrlBase (copy), replaceWebView (copy), CommunityListRoutingModule (copy), AppPage (copy)
 		local v1 = if p2 then p2[#p2] else nil
 		local v2 = if v1 then v1[#v1] else nil
 		
 		if v1 == nil or v2 == nil or not p3.isWebViewPage(v2) or next(p1) ~= nil then
 			return nil
 		end
-		local WebViewUrl = getWebViewUrl(v2)
-		local WebViewCommunity, WebViewCommunity2 = getWebViewCommunity(WebViewUrl)
+		local Detail: string = v2.detail
+		local Detail1 = if type(Detail) == "string" and string.match(string.lower(Detail), "^https?://") then Detail else nil
+		local WebViewCommunity, WebViewCommunity2 = getWebViewCommunity(Detail1)
 		local IsWebViewCommunityMatch = WebViewCommunity == GroupId
 		local CommunitiesName: string = `{UrlBase.new("www")}/communities/{GroupId}{Text}`
 		
@@ -109,16 +104,17 @@ return {
 			return replaceWebView(v1, `{string.match(CommunitiesName, "^[^#]*")}#!/`, p3)
 		end
 		local v3 = v1[#v1 - 1]
-		local WebViewUrl1 = nil
+		local Detail1_1 = nil
 		
 		if IsWebViewCommunityMatch then
 			if v3 and p3.isWebViewPage(v3) then
-				WebViewUrl1 = getWebViewUrl(v3)
+				local Detail2: string = v3.detail
+				Detail1_1 = if type(Detail2) == "string" and string.match(string.lower(Detail2), "^https?://") then Detail2 else nil
 			else
-				WebViewUrl1 = nil
+				Detail1_1 = nil
 			end
 		else
-			WebViewUrl1 = WebViewUrl or CommunitiesName
+			Detail1_1 = Detail1 or CommunitiesName
 		end
 		if not v3 or v3.name ~= AppPage.Groups then
 			return p3.routePagesOverCurrentHistory({
@@ -132,7 +128,7 @@ return {
 						enterFrom = "direct",
 						onClose = nil,
 						groupId = GroupId,
-						source = WebViewUrl1
+						source = Detail1_1
 					}
 				}
 			}, AppPage.Home)
@@ -147,67 +143,83 @@ return {
 			extraProps = {
 				enterFrom = "direct",
 				groupId = GroupId,
-				source = WebViewUrl1,
+				source = Detail1_1,
 				onClose = if v3.extraProps then v3.extraProps.onClose else nil
 			}
 		})
 		
 		return { MoveResult }
 	end,
-	openTabOverCommunities = function(GroupId, p4: string, p5, History, p6)
-		-- upvalues: AppPage (copy), CommunityListRoutingModule (copy), isPostsPath (copy), shouldOpenInCommunities (copy)
+	openTabOverCommunities = function(GroupId, Text: string, p4, History, p5)
+		-- upvalues: AppPage (copy), CommunityListRoutingModule (copy)
 		local HistoryEntry = if History then History[#History] else nil
 		local HistoryEntry1 = if HistoryEntry then HistoryEntry[#HistoryEntry] else nil
 		
 		if History and HistoryEntry1 and HistoryEntry1.name == AppPage.Groups then
-			return p6.routePagesOverCurrentHistory({ history = History }, { p6.communityWebPage(p5) }, AppPage.Home)
+			return p5.routePagesOverCurrentHistory({ history = History }, { p5.communityWebPage(p4) }, AppPage.Home)
 		end
-		local IsPostsPath: boolean = isPostsPath(p4)
-		return if IsPostsPath and shouldOpenInCommunities(GroupId) then {
-			{
-				{ name = AppPage.Home },
+		local FoundAt: number? = string.find(Text, "#!")
+		local IsForums = nil
+		
+		if FoundAt == nil then
+			IsForums = false
+		else
+			local Match: string? = string.match(string.lower((string.sub(Text, FoundAt + 2))), "^/([^/?#]*)")
+			IsForums = Match == "forums" or Match == "announcements"
+		end
+		if IsForums and (CommunityListRoutingModule.isValidGroupId(GroupId) and CommunityListRoutingModule.getShouldUseLuaCommunityList()) then
+			return {
 				{
-					name = AppPage.Groups,
-					extraProps = {
-						expandedBranch = "posts",
-						enterFrom = "direct",
-						groupId = GroupId
-					}
-				},
-				p6.communityWebPage(p5)
+					{ name = AppPage.Home },
+					{
+						name = AppPage.Groups,
+						extraProps = {
+							expandedBranch = "posts",
+							enterFrom = "direct",
+							groupId = GroupId
+						}
+					},
+					p5.communityWebPage(p4)
+				}
 			}
-		} else nil
+		else
+			return nil
+		end
 	end,
 	openFromGroupLink = function(GroupId, p4, p5, p6, p7)
 		-- upvalues: CommunityListRoutingModule (copy), AppPage (copy)
-		return if GroupId == nil or (not CommunityListRoutingModule.isValidGroupId(GroupId) or not CommunityListRoutingModule.getShouldUseLuaCommunityList()) then nil elseif p5 then {
-			{ { name = AppPage.Home } },
-			{
-				{ name = AppPage.Home },
+		if GroupId == nil or (not CommunityListRoutingModule.isValidGroupId(GroupId) or not CommunityListRoutingModule.getShouldUseLuaCommunityList()) then
+			return nil
+		else
+			return if p5 then {
+				{ { name = AppPage.Home } },
 				{
-					name = AppPage.Groups,
-					extraProps = {
-						expandedBranch = "posts",
-						enterFrom = "direct",
-						groupId = GroupId
-					}
-				},
-				p7.communityWebPage(p4)
-			}
-		} else {
-			{ { name = AppPage.Home } },
-			{
-				{ name = AppPage.Home },
+					{ name = AppPage.Home },
+					{
+						name = AppPage.Groups,
+						extraProps = {
+							expandedBranch = "posts",
+							enterFrom = "direct",
+							groupId = GroupId
+						}
+					},
+					p7.communityWebPage(p4)
+				}
+			} else {
+				{ { name = AppPage.Home } },
 				{
-					name = AppPage.Groups,
-					extraProps = {
-						enterFrom = "direct",
-						onClose = nil,
-						groupId = GroupId,
-						source = if p6 and p6 ~= "" then p6 else nil
+					{ name = AppPage.Home },
+					{
+						name = AppPage.Groups,
+						extraProps = {
+							enterFrom = "direct",
+							onClose = nil,
+							groupId = GroupId,
+							source = if p6 and p6 ~= "" then p6 else nil
+						}
 					}
 				}
 			}
-		}
+		end
 	end
 }

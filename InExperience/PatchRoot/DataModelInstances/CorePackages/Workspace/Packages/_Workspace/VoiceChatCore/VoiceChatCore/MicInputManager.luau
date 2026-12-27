@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Players = game:GetService("Players")
 local SoundService = game:GetService("SoundService")
 local VoiceChatService = game:GetService("VoiceChatService")
@@ -25,59 +22,59 @@ local FFlagAgeCheckJoinIntentUnmutes = require(Parent.SharedFlags).FFlagAgeCheck
 local FFlagHideMicWhileJoinVoiceShown = require(Parent.SharedFlags).FFlagHideMicWhileJoinVoiceShown
 local FFlagFindVoiceChatDeviceByTagModule = require(Flags.FFlagFindVoiceChatDeviceByTag)
 local UtilsModule = require(script.Parent.Utils)
-local PermissionState = ConstantsModule.PERMISSION_STATE
-local MinVoiceChatApiVersionLocalMicActivity = ConstantsModule.MIN_VOICE_CHAT_API_VERSION_LOCAL_MIC_ACTIVITY
-local Module = {}
-Module.__index = Module
+local PERMISSIONSTATE = ConstantsModule.PERMISSION_STATE
+local MINVOICECHATAPIVERSIONLOCALMICACTIVITY = ConstantsModule.MIN_VOICE_CHAT_API_VERSION_LOCAL_MIC_ACTIVITY
+local MicInputManager = {}
+MicInputManager.__index = MicInputManager
 
-function Module.new(p1)
-	-- upvalues: Module (copy), GetFFlagJoinWithoutMicPermissionsFunction (copy), PermissionState (copy), GetFFlagMicConsumerRegistryModule (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.log = p1.log
-	Meta.callbacks = p1.callbacks
-	Meta.localMuted = nil
-	Meta.isTalking = false
-	Meta.permissionState = if GetFFlagJoinWithoutMicPermissionsFunction() then PermissionState.IDLE else nil
-	Meta.muteChanged = Instance.new("BindableEvent")
-	Meta.talkingChanged = Instance.new("BindableEvent")
-	Meta.permissionPromise = nil
-	Meta.isPlayerWatchingAd = false
-	Meta._connections = {}
-	Meta.localMeteringTask = nil
+function MicInputManager.new(p1)
+	-- upvalues: MicInputManager (copy), GetFFlagJoinWithoutMicPermissionsFunction (copy), PERMISSIONSTATE (copy), GetFFlagMicConsumerRegistryModule (copy)
+	local self = setmetatable({}, MicInputManager)
+	self.log = p1.log
+	self.callbacks = p1.callbacks
+	self.localMuted = nil
+	self.isTalking = false
+	self.permissionState = if GetFFlagJoinWithoutMicPermissionsFunction() then PERMISSIONSTATE.IDLE else nil
+	self.muteChanged = Instance.new("BindableEvent")
+	self.talkingChanged = Instance.new("BindableEvent")
+	self.permissionPromise = nil
+	self.isPlayerWatchingAd = false
+	self._connections = {}
+	self.localMeteringTask = nil
 	
 	if GetFFlagMicConsumerRegistryModule() then
-		Meta._consumers = {}
-		Meta._consumerCount = 0
-		Meta.hasConsumersChanged = Instance.new("BindableEvent")
-		Meta._activeConsumerType = nil
-		Meta._levelDetectionTask = nil
-		Meta._hasShownPrivacyToast = false
-		Meta._hasShownPermDeniedToast = false
-		Meta._micIndicatorReady = false
-		Meta._developerDeviceConnections = {}
-		Meta._developerAudioInstancesFolder = nil
-		Meta.levelChanged = Instance.new("BindableEvent")
-		Meta._lastLevel = 0
-		Meta._hasConsumerMicPermission = false
-		Meta._isRequestingConsumerMicPermission = false
+		self._consumers = {}
+		self._consumerCount = 0
+		self.hasConsumersChanged = Instance.new("BindableEvent")
+		self._activeConsumerType = nil
+		self._levelDetectionTask = nil
+		self._hasShownPrivacyToast = false
+		self._hasShownPermDeniedToast = false
+		self._micIndicatorReady = false
+		self._developerDeviceConnections = {}
+		self._developerAudioInstancesFolder = nil
+		self.levelChanged = Instance.new("BindableEvent")
+		self._lastLevel = 0
+		self._hasConsumerMicPermission = false
+		self._isRequestingConsumerMicPermission = false
 	end
-	return Meta
+	return self
 end
 
-local function isIgnoredAudioInput(Object)
+local function _(Object)
 	-- upvalues: CoreGui (copy)
 	return Object:IsDescendantOf(CoreGui)
 end
 
-local function isLocalDefaultVoiceDevice(Device): boolean --[[ Line: 136 | Recovered 1 call inlined by the compiler ]]
+local _ = function(AudioDeviceInput): boolean
 	-- upvalues: Players (copy), VoiceChatService (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
-	return LocalPlayer ~= nil and (VoiceChatService.EnableDefaultVoice == true and LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") == Device)
+	return LocalPlayer ~= nil and (VoiceChatService.EnableDefaultVoice == true and LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") == AudioDeviceInput)
 end
 
-function Module:SetMicActive(p1, Context)
-	-- upvalues: GetFFlagJoinWithoutMicPermissionsFunction (copy), PermissionState (copy), PermissionsProtocol (copy), VoiceChatService (copy), GetFFlagMicConsumerRegistryModule (copy), Players (copy), FFlagMicPrivacyToastWithVoiceChatModule (copy)
+function MicInputManager:SetMicActive(p1, Context)
+	-- upvalues: GetFFlagJoinWithoutMicPermissionsFunction (copy), PERMISSIONSTATE (copy), PermissionsProtocol (copy), VoiceChatService (copy), GetFFlagMicConsumerRegistryModule (copy), Players (copy), FFlagMicPrivacyToastWithVoiceChatModule (copy)
 	if self.localMuted == nil then
 		self.log:trace("SetMicActive context: {} - Voice not connected yet", Context)
 		
@@ -87,18 +84,18 @@ function Module:SetMicActive(p1, Context)
 	self.log:trace("SetMicActive active: {} context: {}", p1, Context)
 	
 	if GetFFlagJoinWithoutMicPermissionsFunction() then
-		if self.permissionState == PermissionState.PENDING_MIC then
+		if self.permissionState == PERMISSIONSTATE.PENDING_MIC then
 			self.log:debug("In pending mic mode, requesting permission")
 			self.callbacks.emitGetPermissions(function(p2)
-				-- upvalues: self (copy), PermissionState (upval), p1 (copy), Context (copy)
-				self.permissionState = if p2.hasMicPermissions then PermissionState.LISTEN_AND_TALK else PermissionState.LISTEN_ONLY
+				-- upvalues: self (copy), PERMISSIONSTATE (upval), p1 (copy), Context (copy)
+				self.permissionState = if p2.hasMicPermissions then PERMISSIONSTATE.LISTEN_AND_TALK else PERMISSIONSTATE.LISTEN_ONLY
 				self.log:debug("Got permissions, setting state to {}", self.permissionState)
 				self:SetMicActive(p1, Context)
 			end, { PermissionsProtocol.Permissions.MICROPHONE_ACCESS }, false)
 			
 			return
 		end
-		if self.permissionState == PermissionState.LISTEN_ONLY then
+		if self.permissionState == PERMISSIONSTATE.LISTEN_ONLY then
 			self.log:debug("User tried to unmute despite being in listen only mode")
 			self.callbacks.emitOnPermissionRequested()
 			
@@ -118,16 +115,15 @@ function Module:SetMicActive(p1, Context)
 		if SendMuteEvent then
 			SendMuteEvent:FireServer(p1)
 			local Inverted = p1 and (not GetFFlagMicConsumerRegistryModule() or self._micIndicatorReady)
-			
 			for i in self.callbacks.getAudioDevices() do
 				if i.Player and i.Player == Players.LocalPlayer then
 					i.Active = Inverted
 				end
 			end
 			if GetFFlagMicConsumerRegistryModule() then
-				for _, Consumer in self._consumers do
-					if Consumer.device and Consumer.consumerType ~= "VoiceChat" then
-						Consumer.device.Active = Inverted
+				for _, consumer in self._consumers do
+					if consumer.device and consumer.consumerType ~= "VoiceChat" then
+						consumer.device.Active = Inverted
 					end
 				end
 			end
@@ -161,11 +157,11 @@ function Module:SetMicActive(p1, Context)
 	self:_assertDeviceStateConsistency()
 end
 
-function Module:SetLocalMuted(LocalMuted)
+function MicInputManager:SetLocalMuted(LocalMuted)
 	self.localMuted = LocalMuted
 end
 
-function Module:SyncLocalAudioDeviceActive()
+function MicInputManager:SyncLocalAudioDeviceActive()
 	-- upvalues: VoiceChatService (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (copy), GetFFlagMicConsumerRegistryModule (copy), Players (copy)
 	if not VoiceChatService.UseNewAudioApi then return end
 	if FFlagMicSyncVoiceDeviceAcrossRejoinModule then
@@ -173,9 +169,10 @@ function Module:SyncLocalAudioDeviceActive()
 			self:_syncLocalAudioDeviceActiveToServer()
 		end
 		self:_assertDeviceStateConsistency()
+		
+		return
 	else
 		local Inverted = self.localMuted == false and (not GetFFlagMicConsumerRegistryModule() or self._micIndicatorReady)
-		
 		for i in self.callbacks.getAudioDevices() do
 			if i.Player and i.Player == Players.LocalPlayer then
 				i.Active = Inverted
@@ -185,7 +182,7 @@ function Module:SyncLocalAudioDeviceActive()
 	end
 end
 
-function Module._syncLocalAudioDeviceActiveToServer(p2)
+function MicInputManager._syncLocalAudioDeviceActiveToServer(p2)
 	task.spawn(function()
 		-- upvalues: p2 (copy)
 		local SendMuteEvent = p2.callbacks.getSendMuteEvent()
@@ -199,12 +196,12 @@ function Module._syncLocalAudioDeviceActiveToServer(p2)
 	end)
 end
 
-function Module:_shouldLocalAudioDeviceBeActive()
+function MicInputManager:_shouldLocalAudioDeviceBeActive()
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy)
 	return self.localMuted == false and (not GetFFlagMicConsumerRegistryModule() or self._micIndicatorReady)
 end
 
-function Module._setLocalPlayerAudioDevicesActive(p2, ShouldLocalAudioDeviceBeActive): boolean
+function MicInputManager._setLocalPlayerAudioDevicesActive(p2, ShouldLocalAudioDeviceBeActive): boolean
 	-- upvalues: Players (copy)
 	local Flag = false
 	
@@ -217,33 +214,33 @@ function Module._setLocalPlayerAudioDevicesActive(p2, ShouldLocalAudioDeviceBeAc
 	return Flag
 end
 
-function Module:SetupEarlyAudioDeviceGuard()
+function MicInputManager:SetupEarlyAudioDeviceGuard()
 	-- upvalues: VoiceChatService (copy), FFlagExpChatDictation (copy), CoreGui (copy), Players (copy), FFlagUseAudioDeviceInputAddedSignal (copy), SoundService (copy)
-	local function shouldDeactivate(Object): boolean --[[ Line: 287 | Recovered 3 calls inlined by the compiler ]]
+	local function _(Object): boolean
 		-- upvalues: VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (copy)
 		return VoiceChatService.UseNewAudioApi and (not (FFlagExpChatDictation and Object:IsDescendantOf(CoreGui)) and (Object.Player == Players.LocalPlayer and (Object.Active and self.localMuted == nil)))
 	end
 	
-	local function guardDevice(AudioDeviceInput)
-		-- upvalues: VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (copy), shouldDeactivate (copy)
-		if shouldDeactivate(AudioDeviceInput) then
-			AudioDeviceInput.Active = false
+	local function guardDevice(Object)
+		-- upvalues: VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (copy)
+		if VoiceChatService.UseNewAudioApi and (not (FFlagExpChatDictation and Object:IsDescendantOf(CoreGui)) and (Object.Player == Players.LocalPlayer and (Object.Active and self.localMuted == nil))) then
+			Object.Active = false
 		end
-		table.insert(self._connections, (AudioDeviceInput:GetPropertyChangedSignal("Player"):Connect(function()
-			-- upvalues: AudioDeviceInput (copy), VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (upval), shouldDeactivate (upval)
-			if shouldDeactivate(AudioDeviceInput) then
-				AudioDeviceInput.Active = false
+		table.insert(self._connections, (Object:GetPropertyChangedSignal("Player"):Connect(function()
+			-- upvalues: Object (copy), VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (upval)
+			if VoiceChatService.UseNewAudioApi and (not (FFlagExpChatDictation and Object:IsDescendantOf(CoreGui)) and (Object.Player == Players.LocalPlayer and (Object.Active and self.localMuted == nil))) then
+				Object.Active = false
 			end
 		end)))
-		table.insert(self._connections, (AudioDeviceInput:GetPropertyChangedSignal("Active"):Connect(function()
-			-- upvalues: AudioDeviceInput (copy), VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (upval), shouldDeactivate (upval)
-			if shouldDeactivate(AudioDeviceInput) then
-				AudioDeviceInput.Active = false
+		table.insert(self._connections, (Object:GetPropertyChangedSignal("Active"):Connect(function()
+			-- upvalues: Object (copy), VoiceChatService (upval), FFlagExpChatDictation (upval), CoreGui (upval), Players (upval), self (upval)
+			if VoiceChatService.UseNewAudioApi and (not (FFlagExpChatDictation and Object:IsDescendantOf(CoreGui)) and (Object.Player == Players.LocalPlayer and (Object.Active and self.localMuted == nil))) then
+				Object.Active = false
 			end
 		end)))
 	end
 	
-	local AudioDeviceInputAddedConnection = if FFlagUseAudioDeviceInputAddedSignal then SoundService.AudioDeviceInputAdded:Connect(function(p3)
+	table.insert(self._connections, if FFlagUseAudioDeviceInputAddedSignal then SoundService.AudioDeviceInputAdded:Connect(function(p3)
 		-- upvalues: guardDevice (copy)
 		guardDevice(p3)
 	end) else SoundService.AudioInstanceAdded:Connect(function(AudioDeviceInput)
@@ -251,8 +248,7 @@ function Module:SetupEarlyAudioDeviceGuard()
 		if AudioDeviceInput:IsA("AudioDeviceInput") then
 			guardDevice(AudioDeviceInput)
 		end
-	end)
-	table.insert(self._connections, AudioDeviceInputAddedConnection)
+	end))
 	
 	for _, AudioDeviceInput in game:GetDescendants() do
 		if AudioDeviceInput:IsA("AudioDeviceInput") then
@@ -261,7 +257,7 @@ function Module:SetupEarlyAudioDeviceGuard()
 	end
 end
 
-function Module:SetAndSyncActive(p3, Active: boolean)
+function MicInputManager:SetAndSyncActive(p3, Active: boolean)
 	-- upvalues: FFlagHideMicWhileJoinVoiceShown (copy), GetFFlagMicConsumerRegistryModule (copy), Players (copy)
 	if FFlagHideMicWhileJoinVoiceShown and Active and GetFFlagMicConsumerRegistryModule() and not self._micIndicatorReady and p3.Player == Players.LocalPlayer then
 		Active = false
@@ -274,10 +270,10 @@ function Module:SetAndSyncActive(p3, Active: boolean)
 	end
 end
 
-function Module:RequestMicPermission()
-	-- upvalues: GetFFlagDebugVoiceChatMicPermissionCliBypassModule (copy), PermissionState (copy), PromiseModule (copy), PermissionsProtocol (copy)
+function MicInputManager:RequestMicPermission()
+	-- upvalues: GetFFlagDebugVoiceChatMicPermissionCliBypassModule (copy), PERMISSIONSTATE (copy), PromiseModule (copy), PermissionsProtocol (copy)
 	if GetFFlagDebugVoiceChatMicPermissionCliBypassModule() then
-		self.permissionState = PermissionState.LISTEN_AND_TALK
+		self.permissionState = PERMISSIONSTATE.LISTEN_AND_TALK
 		
 		return PromiseModule.resolve()
 	elseif self.permissionPromise then
@@ -293,20 +289,12 @@ function Module:RequestMicPermission()
 				self.log:debug("Permission status {}", Result.status)
 				local IsStatusMatch = Result.status == PermissionsProtocol.Status.AUTHORIZED
 				
-				if self.callbacks.getPassInitErrorInPromiseReject() and not IsStatusMatch then
-					return PromiseModule.reject({ code = "INIT_ERROR_PERM_NOT_GRANTED" })
-				else
-					return IsStatusMatch and PromiseModule.resolve() or PromiseModule.reject()
-				end
+				return if self.callbacks.getPassInitErrorInPromiseReject() and not IsStatusMatch then PromiseModule.reject({ code = "INIT_ERROR_PERM_NOT_GRANTED" }) else IsStatusMatch and PromiseModule.resolve() or PromiseModule.reject()
 			else
 				self.log:debug("No permission response, rejecting access")
 				self.callbacks.reportJoinFailed("noPermissionResponse", nil)
 				
-				if self.callbacks.getPassInitErrorInPromiseReject() then
-					return PromiseModule.reject({ code = "INIT_ERROR_NO_PERM_RESPONSE" })
-				else
-					return PromiseModule.reject()
-				end
+				return if self.callbacks.getPassInitErrorInPromiseReject() then PromiseModule.reject({ code = "INIT_ERROR_NO_PERM_RESPONSE" }) else PromiseModule.reject()
 			end
 		end):andThen(function()
 			-- upvalues: self (copy), PromiseModule (upval)
@@ -317,18 +305,14 @@ function Module:RequestMicPermission()
 			-- upvalues: self (copy), PromiseModule (upval)
 			self.callbacks.emitOnRequestMicPermissionRejected()
 			
-			if self.callbacks.getPassInitErrorInPromiseReject() then
-				return PromiseModule.reject({ code = "INIT_ERROR_MIC_PERM_REJECTED" })
-			else
-				return PromiseModule.reject()
-			end
+			return if self.callbacks.getPassInitErrorInPromiseReject() then PromiseModule.reject({ code = "INIT_ERROR_MIC_PERM_REJECTED" }) else PromiseModule.reject()
 		end)
 		
 		return self.permissionPromise
 	end
 end
 
-function Module:UpdateLocalMetering()
+function MicInputManager:UpdateLocalMetering()
 	-- upvalues: Players (copy)
 	self.isTalking = self.callbacks.isSignalActive(Players.LocalPlayer.UserId)
 	
@@ -337,8 +321,8 @@ function Module:UpdateLocalMetering()
 	end
 end
 
-function Module:SetupMicActivityListener(VoiceChatInternal)
-	-- upvalues: v1 (copy), VoiceChatService (copy), MinVoiceChatApiVersionLocalMicActivity (copy), GetFFlagLocalMutedNilFixFunction (copy)
+function MicInputManager:SetupMicActivityListener(VoiceChatInternal)
+	-- upvalues: v1 (copy), VoiceChatService (copy), MINVOICECHATAPIVERSIONLOCALMICACTIVITY (copy), GetFFlagLocalMutedNilFixFunction (copy)
 	if v1 and VoiceChatService.UseNewAudioApi then
 		if not self.localMeteringTask then
 			self.localMeteringTask = task.spawn(function()
@@ -348,8 +332,10 @@ function Module:SetupMicActivityListener(VoiceChatInternal)
 					task.wait()
 				end
 			end)
+			
+			return
 		end
-	elseif MinVoiceChatApiVersionLocalMicActivity <= VoiceChatInternal:GetVoiceChatApiVersion() then
+	elseif MINVOICECHATAPIVERSIONLOCALMICACTIVITY <= VoiceChatInternal:GetVoiceChatApiVersion() then
 		table.insert(self._connections, (VoiceChatInternal.PlayerMicActivitySignalChange:Connect(function(ActivityInfo)
 			-- upvalues: self (copy), GetFFlagLocalMutedNilFixFunction (upval)
 			self.callbacks.onVoiceCapturedDuringVideoCapture(ActivityInfo.isActive)
@@ -358,6 +344,8 @@ function Module:SetupMicActivityListener(VoiceChatInternal)
 			if GetFFlagLocalMutedNilFixFunction() then
 				if self.localMuted == false then
 					self.talkingChanged:Fire(self.isTalking)
+					
+					return
 				end
 			elseif not self.localMuted then
 				self.talkingChanged:Fire(self.isTalking)
@@ -366,12 +354,12 @@ function Module:SetupMicActivityListener(VoiceChatInternal)
 	end
 end
 
-function Module:SetAdMuteBlocked(IsPlayerWatchingAd)
+function MicInputManager:SetAdMuteBlocked(IsPlayerWatchingAd)
 	self.isPlayerWatchingAd = IsPlayerWatchingAd
 end
 
-function Module:RegisterConsumer(p3): boolean
-	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), PermissionState (copy), FFlagMicPrivacyToastWithVoiceChatModule (copy)
+function MicInputManager:RegisterConsumer(p3): boolean
+	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), PERMISSIONSTATE (copy), FFlagMicPrivacyToastWithVoiceChatModule (copy)
 	if not GetFFlagMicConsumerRegistryModule() then
 		return false
 	end
@@ -382,7 +370,7 @@ function Module:RegisterConsumer(p3): boolean
 	end
 	local IsVoiceChat = p3.consumerType == "VoiceChat"
 	
-	if self.permissionState == PermissionState.LISTEN_ONLY and IsVoiceChat then
+	if self.permissionState == PERMISSIONSTATE.LISTEN_ONLY and IsVoiceChat then
 		self.log:debug("RegisterConsumer rejected for {}: voice chat permission denied", p3.id)
 		
 		if not self._hasShownPermDeniedToast and self.callbacks.emitOnMicPermissionDeniedToast then
@@ -428,7 +416,7 @@ function Module:RegisterConsumer(p3): boolean
 	end
 end
 
-function Module:UnregisterConsumer(p3, p4)
+function MicInputManager:UnregisterConsumer(p3, p4)
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), FFlagHideMicWhileJoinVoiceShown (copy)
 	if not GetFFlagMicConsumerRegistryModule() then return end
 	local Consumer = self._consumers[p3]
@@ -462,11 +450,11 @@ function Module:UnregisterConsumer(p3, p4)
 	self.log:trace("Consumer unregistered: {} count={}", p3, self._consumerCount)
 end
 
-function Module:_showPrivacyToastIfNonVoiceMicLive()
+function MicInputManager:_showPrivacyToastIfNonVoiceMicLive()
 	if self._hasShownPrivacyToast or not self.callbacks.emitOnMicFirstUnmutePrivacy then return end
 	if self.localMuted ~= false or not self._micIndicatorReady then return end
-	for _, Consumer in self._consumers do
-		if Consumer.consumerType ~= "VoiceChat" then
+	for _, consumer in self._consumers do
+		if consumer.consumerType ~= "VoiceChat" then
 			self._hasShownPrivacyToast = true
 			self.callbacks.emitOnMicFirstUnmutePrivacy()
 			break
@@ -474,16 +462,15 @@ function Module:_showPrivacyToastIfNonVoiceMicLive()
 	end
 end
 
-function Module:SetMicIndicatorReady(_micIndicatorReady)
+function MicInputManager:SetMicIndicatorReady(_micIndicatorReady)
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), FFlagHideMicWhileJoinVoiceShown (copy), FFlagMicPrivacyToastWithVoiceChatModule (copy), FFlagMicSyncVoiceDeviceAcrossRejoinModule (copy), VoiceChatService (copy)
 	if not GetFFlagMicConsumerRegistryModule() then return end
 	if self._micIndicatorReady ~= _micIndicatorReady then
 		self._micIndicatorReady = _micIndicatorReady
 		local IsNotLocalMuted: boolean = _micIndicatorReady and self.localMuted == false
-		
-		for _, Consumer in self._consumers do
-			if Consumer.device and Consumer.device.Active ~= IsNotLocalMuted then
-				Consumer.device.Active = IsNotLocalMuted
+		for _, consumer in self._consumers do
+			if consumer.device and consumer.device.Active ~= IsNotLocalMuted then
+				consumer.device.Active = IsNotLocalMuted
 			end
 		end
 		if FFlagMicPrivacyToastWithVoiceChatModule and IsNotLocalMuted then
@@ -496,38 +483,40 @@ function Module:SetMicIndicatorReady(_micIndicatorReady)
 			self:_syncLocalAudioDeviceActiveToServer()
 		end
 		self:_assertDeviceStateConsistency()
+		
+		return
 	elseif FFlagHideMicWhileJoinVoiceShown and not _micIndicatorReady then
 		self:_setLocalPlayerAudioDevicesActive(false)
 	end
 end
 
-function Module.GetConsumerCount(p3)
+function MicInputManager.GetConsumerCount(p3)
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy)
 	return if GetFFlagMicConsumerRegistryModule() then p3._consumerCount else 0
 end
 
-function Module.HasConsumer(p3, p4): boolean
+function MicInputManager.HasConsumer(p3, p4): boolean
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy)
 	return if GetFFlagMicConsumerRegistryModule() then p3._consumers[p4] ~= nil else false
 end
 
-function Module.GetActiveConsumerType(p3)
+function MicInputManager.GetActiveConsumerType(p3)
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy)
 	return if GetFFlagMicConsumerRegistryModule() then p3._activeConsumerType else nil
 end
 
-function Module:_updateActiveConsumerType()
+function MicInputManager:_updateActiveConsumerType()
 	self._activeConsumerType = nil
 	
-	for _, Consumer in self._consumers do
-		if Consumer.consumerType == "VoiceChat" then
+	for _, consumer in self._consumers do
+		if consumer.consumerType == "VoiceChat" then
 			self._activeConsumerType = "VoiceChat"
 			self:_stopLevelDetectionTask()
 			
 			return
 		end
 		if self._activeConsumerType == nil then
-			self._activeConsumerType = Consumer.consumerType
+			self._activeConsumerType = consumer.consumerType
 		end
 	end
 	if self._activeConsumerType and self._activeConsumerType ~= "VoiceChat" then
@@ -535,7 +524,7 @@ function Module:_updateActiveConsumerType()
 	end
 end
 
-function Module:_startLevelDetectionTask()
+function MicInputManager:_startLevelDetectionTask()
 	if not self._levelDetectionTask then
 		self._levelDetectionTask = task.spawn(function()
 			-- upvalues: self (copy)
@@ -544,39 +533,41 @@ function Module:_startLevelDetectionTask()
 				task.wait()
 			end
 		end)
+		
+		return
 	end
 end
 
-function Module:_stopLevelDetectionTask()
+function MicInputManager:_stopLevelDetectionTask()
 	if self._levelDetectionTask then
 		task.cancel(self._levelDetectionTask)
 		self._levelDetectionTask = nil
 	end
 end
 
-function Module:_updateCustomLevelDetection()
+function MicInputManager:_updateCustomLevelDetection()
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy)
 	if self.localMuted ~= false then return end
-	local A = 0
+	local v2 = 0
 	
-	for _, Consumer in self._consumers do
-		if Consumer.analyzer then
-			local PeakLevel: number = Consumer.analyzer.PeakLevel
+	for _, consumer in self._consumers do
+		if consumer.analyzer then
+			local PeakLevel: number = consumer.analyzer.PeakLevel
 			
 			if PeakLevel > 0 then
 				local ScaledLog10Result = math.log10(PeakLevel) * 20
 				
 				if ScaledLog10Result > -36 then
-					local ClampedScaledLog10Result = math.clamp((ScaledLog10Result - -36) / 36, 0, 1)
+					local ClampedValue = math.clamp((ScaledLog10Result - -36) / 36, 0, 1)
 					
-					if A < ClampedScaledLog10Result then
-						A = ClampedScaledLog10Result
+					if v2 < ClampedValue then
+						v2 = ClampedValue
 					end
 				end
 			end
 		end
 	end
-	local ClampedValue = math.clamp(math.floor(A * 100 / 20 + 0.5) * 20, 0, 100)
+	local ClampedValue = math.clamp(math.floor(v2 * 100 / 20 + 0.5) * 20, 0, 100)
 	self.isTalking = ClampedValue > 0
 	self.talkingChanged:Fire(self.isTalking)
 	
@@ -586,14 +577,14 @@ function Module:_updateCustomLevelDetection()
 	end
 end
 
-function Module:_isVoiceChatDevice(Device): boolean
+function MicInputManager:_isVoiceChatDevice(Device): boolean
 	-- upvalues: FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), Players (copy)
-	for _, Consumer in self._consumers do
-		if Consumer.consumerType == "VoiceChat" then
-			if Consumer.device == Device then
+	for _, consumer in self._consumers do
+		if consumer.consumerType == "VoiceChat" then
+			if consumer.device == Device then
 				return true
-			elseif (not FFlagFindVoiceChatDeviceByTagModule or not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(Device)) and (Consumer.device == nil and Device.Player == Players.LocalPlayer) then
-				Consumer.device = Device
+			elseif (not FFlagFindVoiceChatDeviceByTagModule or not UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) or UtilsModule.isVoiceChatAudioDeviceInput(Device)) and (consumer.device == nil and Device.Player == Players.LocalPlayer) then
+				consumer.device = Device
 				Device.Active = self.localMuted == false and self._micIndicatorReady
 				
 				return true
@@ -604,8 +595,8 @@ function Module:_isVoiceChatDevice(Device): boolean
 	return false
 end
 
-function Module:_isDeveloperDevice(Device): boolean
-	-- upvalues: CoreGui (copy), FFlagMicRegistryIgnoreDefaultVoiceDeviceModule (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), Players (copy), isLocalDefaultVoiceDevice (copy)
+function MicInputManager:_isDeveloperDevice(Device): boolean
+	-- upvalues: CoreGui (copy), FFlagMicRegistryIgnoreDefaultVoiceDeviceModule (copy), FFlagFindVoiceChatDeviceByTagModule (copy), UtilsModule (copy), VoiceChatService (copy), Players (copy)
 	if Device:IsDescendantOf(CoreGui) then
 		return false
 	end
@@ -614,7 +605,9 @@ function Module:_isDeveloperDevice(Device): boolean
 	end
 	if FFlagMicRegistryIgnoreDefaultVoiceDeviceModule then
 		if not FFlagFindVoiceChatDeviceByTagModule then
-			if isLocalDefaultVoiceDevice(Device) then
+			local LocalPlayer = Players.LocalPlayer
+			
+			if LocalPlayer ~= nil and (VoiceChatService.EnableDefaultVoice == true and LocalPlayer:FindFirstChildOfClass("AudioDeviceInput") == Device) then
 				return false
 			end
 		elseif UtilsModule.canFindVoiceChatAudioDeviceInputByTag(VoiceChatService) and UtilsModule.isVoiceChatAudioDeviceInput(Device) then
@@ -624,7 +617,7 @@ function Module:_isDeveloperDevice(Device): boolean
 	return Device.Player == Players.LocalPlayer
 end
 
-function Module:_getDeveloperAudioInstancesFolder()
+function MicInputManager:_getDeveloperAudioInstancesFolder()
 	-- upvalues: CoreGui (copy)
 	if self._developerAudioInstancesFolder then
 		return self._developerAudioInstancesFolder
@@ -638,7 +631,7 @@ function Module:_getDeveloperAudioInstancesFolder()
 	end
 end
 
-function Module:_registerDeveloperDevice(Device)
+function MicInputManager:_registerDeveloperDevice(Device)
 	local Text = "dev_" .. tostring(Device:GetDebugId())
 	
 	if self._consumers[Text] then return end
@@ -662,11 +655,11 @@ function Module:_registerDeveloperDevice(Device)
 	end
 end
 
-function Module:_unregisterDeveloperDevice(Device)
+function MicInputManager:_unregisterDeveloperDevice(Device)
 	self:UnregisterConsumer("dev_" .. tostring(Device:GetDebugId()))
 end
 
-function Module:SetupDeveloperDeviceTracking()
+function MicInputManager:SetupDeveloperDeviceTracking()
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), CoreGui (copy), FFlagMicRegistryIgnoreDefaultVoiceDeviceModule (copy), FFlagUseAudioDeviceInputAddedSignal (copy), SoundService (copy)
 	if not GetFFlagMicConsumerRegistryModule() then return end
 	local function onDeviceAdded(Device)
@@ -681,6 +674,8 @@ function Module:SetupDeveloperDeviceTracking()
 			-- upvalues: self (upval), Device (copy)
 			if self:_isDeveloperDevice(Device) then
 				self:_registerDeveloperDevice(Device)
+				
+				return
 			else
 				self:_unregisterDeveloperDevice(Device)
 			end
@@ -696,6 +691,8 @@ function Module:SetupDeveloperDeviceTracking()
 						Connection:Disconnect()
 					end
 					self._developerDeviceConnections[Device] = nil
+					
+					return
 				end
 			elseif FFlagMicRegistryIgnoreDefaultVoiceDeviceModule then
 				if self:_isDeveloperDevice(Device) then
@@ -709,7 +706,7 @@ function Module:SetupDeveloperDeviceTracking()
 		self._developerDeviceConnections[Device] = List
 	end
 	
-	local AudioDeviceInputAddedConnection = if FFlagUseAudioDeviceInputAddedSignal then SoundService.AudioDeviceInputAdded:Connect(function(Device)
+	table.insert(self._connections, if FFlagUseAudioDeviceInputAddedSignal then SoundService.AudioDeviceInputAdded:Connect(function(Device)
 		-- upvalues: onDeviceAdded (copy)
 		onDeviceAdded(Device)
 	end) else SoundService.AudioInstanceAdded:Connect(function(AudioDeviceInput)
@@ -717,8 +714,7 @@ function Module:SetupDeveloperDeviceTracking()
 		if AudioDeviceInput:IsA("AudioDeviceInput") then
 			onDeviceAdded(AudioDeviceInput)
 		end
-	end)
-	table.insert(self._connections, AudioDeviceInputAddedConnection)
+	end))
 	
 	for _, AudioDeviceInput in game:GetDescendants() do
 		if AudioDeviceInput:IsA("AudioDeviceInput") then
@@ -727,8 +723,8 @@ function Module:SetupDeveloperDeviceTracking()
 	end
 end
 
-function Module:SetMicActiveForAllConsumers(p3, p4)
-	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), FFlagMicPermissionCheckOnConsumerUnmuteModule (copy), GetFFlagJoinWithoutMicPermissionsFunction (copy), PermissionState (copy), PermissionsProtocol (copy), FFlagAgeCheckJoinIntentUnmutes (copy)
+function MicInputManager:SetMicActiveForAllConsumers(p3, p4)
+	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), FFlagMicPermissionCheckOnConsumerUnmuteModule (copy), GetFFlagJoinWithoutMicPermissionsFunction (copy), PERMISSIONSTATE (copy), PermissionsProtocol (copy), FFlagAgeCheckJoinIntentUnmutes (copy)
 	if not GetFFlagMicConsumerRegistryModule() then return end
 	if p3 then
 		if self.isPlayerWatchingAd then
@@ -742,7 +738,7 @@ function Module:SetMicActiveForAllConsumers(p3, p4)
 			return
 		end
 		if not FFlagMicPermissionCheckOnConsumerUnmuteModule and GetFFlagJoinWithoutMicPermissionsFunction() then
-			if self.permissionState == PermissionState.LISTEN_ONLY then
+			if self.permissionState == PERMISSIONSTATE.LISTEN_ONLY then
 				self.log:debug("SetMicActiveForAllConsumers: permission denied")
 				
 				if not self._hasShownPermDeniedToast and self.callbacks.emitOnMicPermissionDeniedToast then
@@ -750,11 +746,11 @@ function Module:SetMicActiveForAllConsumers(p3, p4)
 					self.callbacks.emitOnMicPermissionDeniedToast()
 				end
 				return
-			elseif self.permissionState == PermissionState.PENDING_MIC then
+			elseif self.permissionState == PERMISSIONSTATE.PENDING_MIC then
 				self.log:debug("SetMicActiveForAllConsumers: requesting permission")
 				self.callbacks.emitGetPermissions(function(p5)
-					-- upvalues: self (copy), PermissionState (upval), p3 (copy), p4 (copy)
-					self.permissionState = if p5.hasMicPermissions then PermissionState.LISTEN_AND_TALK else PermissionState.LISTEN_ONLY
+					-- upvalues: self (copy), PERMISSIONSTATE (upval), p3 (copy), p4 (copy)
+					self.permissionState = if p5.hasMicPermissions then PERMISSIONSTATE.LISTEN_AND_TALK else PERMISSIONSTATE.LISTEN_ONLY
 					self:SetMicActiveForAllConsumers(p3, p4)
 				end, { PermissionsProtocol.Permissions.MICROPHONE_ACCESS }, false)
 				
@@ -763,10 +759,9 @@ function Module:SetMicActiveForAllConsumers(p3, p4)
 		end
 	end
 	local MicIndicatorReady = p3 and self._micIndicatorReady
-	
-	for _, Consumer in self._consumers do
-		if Consumer.device then
-			Consumer.device.Active = MicIndicatorReady
+	for _, consumer in self._consumers do
+		if consumer.device then
+			consumer.device.Active = MicIndicatorReady
 		end
 	end
 	self.localMuted = not p3
@@ -775,8 +770,8 @@ function Module:SetMicActiveForAllConsumers(p3, p4)
 	if p3 and not self._hasShownPrivacyToast then
 		local Flag = false
 		
-		for _, Consumer in self._consumers do
-			if Consumer.consumerType == "VoiceChat" then
+		for _, consumer1 in self._consumers do
+			if consumer1.consumerType == "VoiceChat" then
 				Flag = true
 				break
 			end
@@ -798,22 +793,23 @@ function Module:SetMicActiveForAllConsumers(p3, p4)
 	self:_assertDeviceStateConsistency()
 end
 
-function Module:_requestConsumerMicPermission(p5)
+function MicInputManager:_requestConsumerMicPermission(p5)
 	-- upvalues: PermissionsProtocol (copy), GetFFlagDebugVoiceChatMicPermissionCliBypassModule (copy)
 	if self._isRequestingConsumerMicPermission then return end
 	self._isRequestingConsumerMicPermission = true
 	
-	local function onResult(Authorized)
+	local function onResult(AUTHORIZED)
 		-- upvalues: self (copy), PermissionsProtocol (upval), p5 (copy)
 		self._isRequestingConsumerMicPermission = false
-		self.log:debug("Consumer mic permission status {}", Authorized)
+		self.log:debug("Consumer mic permission status {}", AUTHORIZED)
 		
-		if Authorized == PermissionsProtocol.Status.AUTHORIZED or Authorized == PermissionsProtocol.Status.UNSUPPORTED then
+		if AUTHORIZED == PermissionsProtocol.Status.AUTHORIZED or AUTHORIZED == PermissionsProtocol.Status.UNSUPPORTED then
 			self._hasConsumerMicPermission = true
 			
 			if self._activeConsumerType ~= nil and self._activeConsumerType ~= "VoiceChat" then
 				self:SetMicActiveForAllConsumers(true, p5)
 			end
+			return
 		elseif self.callbacks.emitOnMicPermissionDeniedToast then
 			self.callbacks.emitOnMicPermissionDeniedToast()
 		end
@@ -821,6 +817,8 @@ function Module:_requestConsumerMicPermission(p5)
 	
 	if GetFFlagDebugVoiceChatMicPermissionCliBypassModule() then
 		onResult(PermissionsProtocol.Status.AUTHORIZED)
+		
+		return
 	else
 		self.callbacks.requestPermissions({ PermissionsProtocol.Permissions.MICROPHONE_ACCESS }):andThen(function(Result)
 			-- upvalues: onResult (copy)
@@ -833,10 +831,10 @@ function Module:_requestConsumerMicPermission(p5)
 	end
 end
 
-function Module:Disconnect()
+function MicInputManager:Disconnect()
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy)
-	for _, Connection in self._connections do
-		Connection:Disconnect()
+	for _, connection in self._connections do
+		connection:Disconnect()
 	end
 	self._connections = {}
 	
@@ -847,19 +845,19 @@ function Module:Disconnect()
 	if GetFFlagMicConsumerRegistryModule() then
 		self:_stopLevelDetectionTask()
 		
-		for _, DeveloperDeviceConnection in self._developerDeviceConnections do
-			for _, Connection1 in DeveloperDeviceConnection do
-				Connection1:Disconnect()
+		for _, developerDeviceConnection in self._developerDeviceConnections do
+			for _, Connection in developerDeviceConnection do
+				Connection:Disconnect()
 			end
 		end
 		self._developerDeviceConnections = {}
 		
-		for _, Consumer in self._consumers do
-			if Consumer.wire then
-				Consumer.wire:Destroy()
+		for _, consumer in self._consumers do
+			if consumer.wire then
+				consumer.wire:Destroy()
 			end
-			if Consumer.analyzer then
-				Consumer.analyzer:Destroy()
+			if consumer.analyzer then
+				consumer.analyzer:Destroy()
 			end
 		end
 		self._consumers = {}
@@ -872,19 +870,18 @@ function Module:Disconnect()
 	end
 end
 
-function Module:_assertDeviceStateConsistency()
+function MicInputManager:_assertDeviceStateConsistency()
 	-- upvalues: GetFFlagMicConsumerRegistryModule (copy), Players (copy)
 	local Inverted = self.localMuted == false and (not GetFFlagMicConsumerRegistryModule() or self._micIndicatorReady)
-	
 	for i in self.callbacks.getAudioDevices() do
 		if i.Player and i.Player == Players.LocalPlayer and i.Active ~= Inverted then
 			self.log:warning("MicManager consistency: device.Active={} expected={} localMuted={}", i.Active, Inverted, self.localMuted)
 		end
 	end
 	if GetFFlagMicConsumerRegistryModule() then
-		for _, Consumer in self._consumers do
-			if Consumer.device and Consumer.device.Active ~= Inverted then
-				self.log:warning("MicManager consistency (consumer {}): device.Active={} expected={} localMuted={}", Consumer.id, Consumer.device.Active, Inverted, self.localMuted)
+		for _, consumer in self._consumers do
+			if consumer.device and consumer.device.Active ~= Inverted then
+				self.log:warning("MicManager consistency (consumer {}): device.Active={} expected={} localMuted={}", consumer.id, consumer.device.Active, Inverted, self.localMuted)
 			end
 		end
 		if self._consumerCount == 0 and self.localMuted ~= nil then
@@ -893,4 +890,4 @@ function Module:_assertDeviceStateConsistency()
 	end
 end
 
-return Module
+return MicInputManager

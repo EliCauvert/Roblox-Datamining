@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
-local SharedFlagsModule = require(Parent.SharedFlags)
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local TModule = require(Parent.t)
-local FFlagAddThumbnailSelectorReport = SharedFlagsModule.FFlagAddThumbnailSelectorReport
-local Data = {
+local FFlagAddThumbnailSelectorReport = require(Parent.SharedFlags).FFlagAddThumbnailSelectorReport
+local config = {
 	componentType = TModule.literal("dropdown"),
 	isOptional = TModule.boolean,
 	formDataKey = TModule.string,
@@ -19,14 +15,14 @@ local Data = {
 		}))
 	})
 }
-local Data1 = {
+local config1 = {
 	componentType = TModule.literal("freeComment"),
 	isOptional = TModule.boolean,
 	formDataKey = TModule.string,
 	requirementMessage = TModule.string,
 	freeComment = TModule.interface({ prompt = TModule.string, placeholder = TModule.string })
 }
-local Data2 = {
+local config2 = {
 	componentType = TModule.literal("paragraph"),
 	isOptional = TModule.boolean,
 	formDataKey = TModule.optional(TModule.string),
@@ -39,14 +35,14 @@ local Data2 = {
 		})))
 	})
 }
-local Data3 = {
+local config3 = {
 	componentType = TModule.literal("selector"),
 	isOptional = TModule.boolean,
 	formDataKey = TModule.string,
 	requirementMessage = TModule.string,
 	selector = TModule.interface({ prompt = TModule.string })
 }
-local Data4 = {
+local config4 = {
 	componentType = TModule.literal("link"),
 	isOptional = TModule.boolean,
 	formDataKey = TModule.optional(TModule.string),
@@ -59,7 +55,7 @@ local Data4 = {
 local UnionResult = TModule.union(TModule.interface({
 	type = TModule.literal("configurableComponentList"),
 	configurableComponentList = TModule.interface({
-		components = if FFlagAddThumbnailSelectorReport then TModule.array(TModule.union(TModule.interface(Data), TModule.interface(Data1), TModule.interface(Data2), TModule.interface(Data3), TModule.interface(Data4))) else TModule.array(TModule.union(TModule.interface(Data), TModule.interface(Data1), TModule.interface(Data2), TModule.interface(Data4)))
+		components = if FFlagAddThumbnailSelectorReport then TModule.array(TModule.union(TModule.interface(config), TModule.interface(config1), TModule.interface(config2), TModule.interface(config3), TModule.interface(config4))) else TModule.array(TModule.union(TModule.interface(config), TModule.interface(config1), TModule.interface(config2), TModule.interface(config4)))
 	})
 }))
 

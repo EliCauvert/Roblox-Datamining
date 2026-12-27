@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 17.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local _ = require(CorePackages.Packages.React)
 local FoundationModule = require(CorePackages.Packages.Foundation)
@@ -37,7 +34,7 @@ local TabButtonHeight = ConstantsModule.LuauHeapFormatting.TabButtonHeight
 local _ = ConstantsModule.LuauHeapFormatting.TabButtonPad
 local TabHighlightHeight = ConstantsModule.LuauHeapFormatting.TabHighlightHeight
 local TableHintHeight = ConstantsModule.LuauHeapFormatting.TableHintHeight
-local Map = {
+local config = {
 	graph = {
 		hint = "Graph displays the size of the objects in Luau VM aggregated by the shortest path from the root Engine references to them.\n\t\tMost important root references are ModuleScript tables and functions connected to signals or the task scheduler.",
 		headers = { "Name", "Size", "Self" },
@@ -76,7 +73,7 @@ local Map = {
 }
 
 if game:GetEngineFeature("UnparentedInstances") then
-	Map.UnparentedRefs = {
+	config.UnparentedRefs = {
 		hint = "This view shows engine DataModel instances that are not parented to any instance (and are also not unique references).\n\t\tFor each instance, it will show the set of paths that make it accessible and prevent garbage collection.\n\t\t",
 		headers = { "Name", "Count", "Total Instances" },
 		initFragmentSource = function(p1)
@@ -93,8 +90,8 @@ local function getEmptyStateText(p1, p2, ActiveTab, Text: string)
 	local v1 = false
 	
 	if ActiveTab == "graph" then
-		local Enabled: boolean = #p1.Graph.Children > 0 or p2 ~= nil and #p2.Graph.Children > 0
-		v1 = not Text or Text == "" or string.find(string.lower(p1.Graph.Name), string.lower(Text), 1, true) or Enabled
+		local v2: boolean = #p1.Graph.Children > 0 or p2 ~= nil and #p2.Graph.Children > 0
+		v1 = not Text or Text == "" or string.find(string.lower(p1.Graph.Name), string.lower(Text), 1, true) or v2
 	elseif ActiveTab == "tag" then
 		v1 = #p1.TagBreakdown > 0
 	elseif ActiveTab == "memcat" then
@@ -186,9 +183,9 @@ function LuauHeapView.renderChildrenStats(p2, p3)
 		Compare = nil
 		
 		if Entry1 then
-			for _, Value in ipairs(Entry1) do
-				if Data.Name == Value.Name then
-					Compare = Value
+			for _, value in ipairs(Entry1) do
+				if Data.Name == value.Name then
+					Compare = value
 					break
 				end
 			end
@@ -218,12 +215,12 @@ function LuauHeapView.renderUnparentedRefs(p4)
 	end
 	local Elements = {}
 	
-	for i, UnparentedReference in UnparentedReferences do
+	for i, unparentedReference in UnparentedReferences do
 		Elements[i] = RoactModule.createElement(LuauHeapViewRefEntryModule, {
 			depth = 0,
 			tokens = p4.props.tokens,
-			layoutOrder = -UnparentedReference.Instances,
-			data = UnparentedReference
+			layoutOrder = -unparentedReference.Instances,
+			data = unparentedReference
 		})
 	end
 	return Elements
@@ -240,12 +237,12 @@ function LuauHeapView.renderChildrenRefs(p5)
 	local Roots = Refs.Roots
 	local Elements = {}
 	
-	for i, Root in Roots do
+	for i, root in Roots do
 		Elements[i] = RoactModule.createElement(LuauHeapViewRefEntryModule, {
 			depth = 0,
 			tokens = p5.props.tokens,
-			layoutOrder = -Root.Instances,
-			data = Root
+			layoutOrder = -root.Instances,
+			data = root
 		})
 	end
 	return Elements
@@ -253,74 +250,70 @@ end
 
 function LuauHeapView.createTabSelector(p6, Size, Position)
 	-- upvalues: RoactModule (copy), BoxButtonModule (copy), TabButtonWidth (copy), TabButtonHeight (copy), TabHighlightHeight (copy), ConstantsModule (copy)
-	local function onTabSelected(ActiveTab) --[[ Line: 321 | Recovered 1 call inlined by the compiler ]]
+	local function _(ActiveTab)
 		-- upvalues: p6 (copy)
 		p6:setState({ activeTab = ActiveTab })
 	end
 	
-	local function createButton(ActiveTab, Text, A)
-		-- upvalues: RoactModule (upval), BoxButtonModule (upval), TabButtonWidth (upval), TabButtonHeight (upval), p6 (copy), onTabSelected (copy)
+	local function createButton(ActiveTab, Text, p7)
+		-- upvalues: RoactModule (upval), BoxButtonModule (upval), TabButtonWidth (upval), TabButtonHeight (upval), p6 (copy)
 		return RoactModule.createElement(BoxButtonModule, {
 			text = Text,
 			size = UDim2.new(0, TabButtonWidth, 0, TabButtonHeight),
-			pos = UDim2.new(0, TabButtonWidth * A, 0, 0),
+			pos = UDim2.new(0, TabButtonWidth * p7, 0, 0),
 			onClicked = function()
-				-- upvalues: ActiveTab (copy), p6 (upval), onTabSelected (upval)
-				onTabSelected(ActiveTab)
+				-- upvalues: ActiveTab (copy), p6 (upval)
+				p6:setState({ activeTab = ActiveTab })
 			end
 		})
 	end
 	
-	local function createHighlight(ActiveTab, Scale)
+	local function createHighlight(ActiveTab, p7)
 		-- upvalues: p6 (copy), RoactModule (upval), TabButtonWidth (upval), TabHighlightHeight (upval), TabButtonHeight (upval), ConstantsModule (upval)
 		return if p6.state.activeTab == ActiveTab then RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			ZIndex = 10,
 			Size = UDim2.new(0, TabButtonWidth, 0, TabHighlightHeight),
-			Position = UDim2.new(0, TabButtonWidth * Scale, 0, TabButtonHeight - TabHighlightHeight),
+			Position = UDim2.new(0, TabButtonWidth * p7, 0, TabButtonHeight - TabHighlightHeight),
 			BackgroundColor3 = ConstantsModule.Color.HighlightBlue
 		}) else nil
 	end
 	
-	if game:GetEngineFeature("UnparentedInstances") then
-		return RoactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			Size = Size,
-			Position = Position
-		}, {
-			Graph = createButton("graph", "Graph", 0),
-			GraphHighlight = createHighlight("graph", 0),
-			Tags = createButton("tag", "Object Tags", 1),
-			TagHighlight = createHighlight("tag", 1),
-			Memcat = createButton("memcat", "Memory Categories", 2),
-			MemcatHighlight = createHighlight("memcat", 2),
-			Userdata = createButton("userdata", "Object Classes", 3),
-			UserdataHighlight = createHighlight("userdata", 3),
-			Refs = createButton("UniqueRefs", "Unique References", 4),
-			RefHighlight = createHighlight("UniqueRefs", 4),
-			UnparentedInstances = createButton("UnparentedRefs", "Unparented Instances", 5),
-			UnparentedHighlight = createHighlight("UnparentedRefs", 5)
-		})
-	else
-		return RoactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			Size = Size,
-			Position = Position
-		}, {
-			Graph = createButton("graph", "Graph", 0),
-			GraphHighlight = createHighlight("graph", 0),
-			Tags = createButton("tag", "Object Tags", 1),
-			TagHighlight = createHighlight("tag", 1),
-			Memcat = createButton("memcat", "Memory Categories", 2),
-			MemcatHighlight = createHighlight("memcat", 2),
-			Userdata = createButton("userdata", "Object Classes", 3),
-			UserdataHighlight = createHighlight("userdata", 3),
-			Refs = createButton("refs", "Unique References", 4),
-			RefHighlight = createHighlight("refs", 4),
-			UnparentedInstances = createButton("UnparentedRefs", "Unparented Instances", 5),
-			UnparentedHighlight = createHighlight("UnparentedRefs", 5)
-		})
-	end
+	return if game:GetEngineFeature("UnparentedInstances") then RoactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		Size = Size,
+		Position = Position
+	}, {
+		Graph = createButton("graph", "Graph", 0),
+		GraphHighlight = createHighlight("graph", 0),
+		Tags = createButton("tag", "Object Tags", 1),
+		TagHighlight = createHighlight("tag", 1),
+		Memcat = createButton("memcat", "Memory Categories", 2),
+		MemcatHighlight = createHighlight("memcat", 2),
+		Userdata = createButton("userdata", "Object Classes", 3),
+		UserdataHighlight = createHighlight("userdata", 3),
+		Refs = createButton("UniqueRefs", "Unique References", 4),
+		RefHighlight = createHighlight("UniqueRefs", 4),
+		UnparentedInstances = createButton("UnparentedRefs", "Unparented Instances", 5),
+		UnparentedHighlight = createHighlight("UnparentedRefs", 5)
+	}) else RoactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		Size = Size,
+		Position = Position
+	}, {
+		Graph = createButton("graph", "Graph", 0),
+		GraphHighlight = createHighlight("graph", 0),
+		Tags = createButton("tag", "Object Tags", 1),
+		TagHighlight = createHighlight("tag", 1),
+		Memcat = createButton("memcat", "Memory Categories", 2),
+		MemcatHighlight = createHighlight("memcat", 2),
+		Userdata = createButton("userdata", "Object Classes", 3),
+		UserdataHighlight = createHighlight("userdata", 3),
+		Refs = createButton("refs", "Unique References", 4),
+		RefHighlight = createHighlight("refs", 4),
+		UnparentedInstances = createButton("UnparentedRefs", "Unparented Instances", 5),
+		UnparentedHighlight = createHighlight("UnparentedRefs", 5)
+	})
 end
 
 function LuauHeapView.createStatsTableHeader(p6, YScale, YOffset, Entry)
@@ -415,26 +408,26 @@ function LuauHeapView.renderFoundationSnapshotList(p6)
 	-- upvalues: RoactModule (copy), FoundationModule (copy)
 	local Elements = {}
 	
-	for Entry in p6.props.data do
-		local IsActiveSnapshotMatch = p6.props.activeSnapshot == Entry
-		local IsCompareSnapshotMatch = p6.props.compareSnapshot == Entry
-		Elements[tostring(Entry)] = RoactModule.createElement(FoundationModule.View, {
+	for entry in p6.props.data do
+		local IsActiveSnapshotMatch = p6.props.activeSnapshot == entry
+		local IsCompareSnapshotMatch = p6.props.compareSnapshot == entry
+		Elements[tostring(entry)] = RoactModule.createElement(FoundationModule.View, {
 			tag = "col gap-xsmall size-full-0 auto-y padding-small radius-small",
 			backgroundStyle = if IsActiveSnapshotMatch then p6.props.tokens.Color.Surface.Surface_300 else nil,
-			LayoutOrder = Entry,
-			testId = `--luau-heap-snapshot-{Entry}`
+			LayoutOrder = entry,
+			testId = `--luau-heap-snapshot-{entry}`
 		}, {
 			Select = RoactModule.createElement(FoundationModule.Button, {
 				LayoutOrder = 1,
-				text = `Snapshot #{Entry}`,
+				text = `Snapshot #{entry}`,
 				variant = if IsActiveSnapshotMatch then FoundationModule.Enums.ButtonVariant.SoftEmphasis else FoundationModule.Enums.ButtonVariant.Utility,
 				size = FoundationModule.Enums.InputSize.XSmall,
 				width = UDim.new(1, 0),
 				onActivated = function()
-					-- upvalues: p6 (copy), Entry (copy)
-					p6.props.dispatchSetLuauHeapActiveSnapshot(Entry)
+					-- upvalues: p6 (copy), entry (copy)
+					p6.props.dispatchSetLuauHeapActiveSnapshot(entry)
 				end,
-				testId = `--luau-heap-select-{Entry}`
+				testId = `--luau-heap-select-{entry}`
 			}),
 			Role = if IsActiveSnapshotMatch then RoactModule.createElement(FoundationModule.Text, {
 				Text = "Active",
@@ -448,10 +441,10 @@ function LuauHeapView.renderFoundationSnapshotList(p6)
 				size = FoundationModule.Enums.InputSize.XSmall,
 				width = UDim.new(1, 0),
 				onActivated = if IsCompareSnapshotMatch then p6.onExitComparison else function()
-					-- upvalues: p6 (copy), Entry (copy)
-					p6.props.dispatchSetLuauHeapCompareSnapshot(Entry)
+					-- upvalues: p6 (copy), entry (copy)
+					p6.props.dispatchSetLuauHeapCompareSnapshot(entry)
 				end,
-				testId = if IsCompareSnapshotMatch then "--luau-heap-exit-comparison" else `--luau-heap-compare-{Entry}`
+				testId = if IsCompareSnapshotMatch then "--luau-heap-exit-comparison" else `--luau-heap-compare-{entry}`
 			}) else nil
 		})
 	end
@@ -459,10 +452,10 @@ function LuauHeapView.renderFoundationSnapshotList(p6)
 end
 
 function LuauHeapView.render(p7)
-	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy), Map (copy), getEmptyStateText (copy), RoactModule (copy), FoundationHeapCellModule (copy), FoundationModule (copy), SnapshotWidth (copy), LuauHeapHelpContainerModule (copy), ConstantsModule (copy), HeaderButtonModule (copy), CellPadding (copy), HeaderFrameHeight (copy), TabsHeight (copy), TableHintHeight (copy)
+	-- upvalues: FFlagLuauHeapProfilerFoundationUIModule (copy), config (copy), getEmptyStateText (copy), RoactModule (copy), FoundationHeapCellModule (copy), FoundationModule (copy), SnapshotWidth (copy), LuauHeapHelpContainerModule (copy), ConstantsModule (copy), HeaderButtonModule (copy), CellPadding (copy), HeaderFrameHeight (copy), TabsHeight (copy), TableHintHeight (copy)
 	if FFlagLuauHeapProfilerFoundationUIModule then
 		local Tokens = p7.props.tokens
-		local Entry = Map[p7.state.activeTab]
+		local Entry = config[p7.state.activeTab]
 		local EmptyStateText = getEmptyStateText(p7.props.data[p7.props.activeSnapshot], p7.props.data[p7.props.compareSnapshot], p7.state.activeTab, p7.props.searchTerm)
 		local Tabs = {
 			{ id = "graph", text = "Graph" },
@@ -480,9 +473,9 @@ function LuauHeapView.render(p7)
 		end
 		local Title = "Heap view"
 		
-		for _, Tab in Tabs do
-			if Tab.id == p7.state.activeTab then
-				Title = Tab.text
+		for _, tab in Tabs do
+			if tab.id == p7.state.activeTab then
+				Title = tab.text
 				break
 			end
 		end
@@ -498,10 +491,10 @@ function LuauHeapView.render(p7)
 		}
 		local Elements = {}
 		
-		for Column, Header in Entry.headers do
+		for Column, header in Entry.headers do
 			Elements[tostring(Column)] = RoactModule.createElement(FoundationHeapCellModule, {
 				isHeader = true,
-				text = Header,
+				text = header,
 				column = Column,
 				columnCount = #Entry.headers
 			})
@@ -520,7 +513,7 @@ function LuauHeapView.render(p7)
 				Size = UDim2.fromScale(SnapshotWidth, 1),
 				sizeConstraint = {
 					MinSize = Vector2.new(Tokens.Size.Size_2400 + Tokens.Size.Size_1600, 0),
-					MaxSize = Vector2.new(Tokens.Size.Size_2400 * 3, math.huge)
+					MaxSize = Vector2.new(Tokens.Size.Size_2400 * 3, 1e999)
 				}
 			}, {
 				Title = RoactModule.createElement(FoundationModule.Text, {
@@ -622,7 +615,7 @@ function LuauHeapView.render(p7)
 		local LayoutOrder = p7.props.layoutOrder
 		local Size = p7.props.size
 		local TextLabel = nil
-		local Entry1 = Map[p7.state.activeTab]
+		local Entry1 = config[p7.state.activeTab]
 		
 		if not p7.props.data or #p7.props.data == 0 then
 			TextLabel = RoactModule.createElement("TextLabel", {

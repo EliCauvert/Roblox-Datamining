@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 58.7ms ]]
-
-local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
+﻿local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
 local Parent = SponsoredTiles.Parent
 local GameTileModule = require(Parent.GameTile)
 local ReactModule = require(Parent.React)
@@ -84,12 +81,12 @@ local LuaAppOneByTwoTileGradientBottomTransparencyPercentRatio = game:DefineFast
 local LuaAppOneByTwoTileGradientTopTransparencyPercentRatio = game:DefineFastInt("LuaAppOneByTwoTileGradientTopTransparencyPercent", 100) / 100
 local LuaAppOneByTwoTileGradientBottomHeightPercentRatio = game:DefineFastInt("LuaAppOneByTwoTileGradientBottomHeightPercent", 50) / 100
 
-local function getTextOrDefault(Headline, GameAgeDisplayName) --[[ Line: 179 | Recovered 2 calls inlined by the compiler ]]
-	return if Headline == nil or Headline == "" then if GameAgeDisplayName == nil or GameAgeDisplayName == "" then nil else GameAgeDisplayName else Headline
+local function _(p1, p2)
+	return if p1 == nil or p1 == "" then if p2 == nil or p2 == "" then nil else p2 else p1
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), ReactModule (copy), UseIsHoveredTileFunction (copy), OmniRecommendationsContentType (copy), GameHydrationReactModule (copy), UseOverflowMenuOpenFunction (copy), UseTriggerFeedbackFunction (copy), DiscoveryEventErrorLogger (copy), GameCollectionItemTypes (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy), OneByTwoTileTelemetry (copy), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), VideoPlaybackCoordinator (copy), AdsViewportAutoplayCandidateTagModule (copy), UseTagAsAdsViewportAutoplayCandidateModule (copy), UseTagAsViewportAutoplayCandidateFunction (copy), UseTagAsSponsoredAdViewabilityCandidateFunction (copy), GetAvailableGameTileOverflowMenuItemsFunction (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppSduiSponsoredOneByTwoTile (copy), TileLongPress (copy), GetOverflowMenuSignalStoreFunction (copy), VideoLoadingState (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppSuppressOneByTwoVideoDetectorDuringScroll (copy), UseCanDevicePlayVideoPreviewFunction (copy), TileVideoBlockingConfig (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseNavigationFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppAllowNoCtaGameOneByTwoTiles (copy), DiscoveryAnalyticsModule (copy), SponsoredGamesRecordClickFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), HoverTileCoordinator (copy), VideoEndReason (copy), AppPage (copy), FFlagLuaAppAdClickoutEventModule (copy), SponsoredTilesTelemetryModule (copy), FFlagLuaAppAdClickoutDeeplink (copy), OpenAdClickoutUrlModule (copy), ImpressionsTagUtility (copy), UseValidTileBadgesFunction (copy), LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio (copy), LuaAppOneByTwoTileLogoWidthPercentSquareRatio (copy), ButtonSize (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), VideoDisplay (copy), LuaAppOneByTwoTileGradientTopTransparencyPercentRatio (copy), LuaAppOneByTwoTileGradientBottomHeightPercentRatio (copy), LuaAppOneByTwoTileGradientBottomTransparencyPercentRatio (copy), GameTileThumbnailBadges (copy), FFlagLuaAppSponsoredTileBadgeContentPaddingModule (copy), Image (copy), SpanTileOverflowMenuModule (copy), NormalizeFontFaceFunction (copy), PlayButton (copy), SponsoredFootnoteLabelModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), GetPlaybackDetectionMethodFunction (copy), VideoPlaybackDetector (copy), VideoPlaybackDetectionMethod (copy), FIntLuaAppGameTileVideoDwellTimeInSec (copy), FIntLuaAppGameTileVideoVisiblePercent (copy), getTextOrDefault (copy)
+	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), ReactModule (copy), UseIsHoveredTileFunction (copy), OmniRecommendationsContentType (copy), GameHydrationReactModule (copy), UseOverflowMenuOpenFunction (copy), UseTriggerFeedbackFunction (copy), DiscoveryEventErrorLogger (copy), GameCollectionItemTypes (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy), OneByTwoTileTelemetry (copy), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), VideoPlaybackCoordinator (copy), AdsViewportAutoplayCandidateTagModule (copy), UseTagAsAdsViewportAutoplayCandidateModule (copy), UseTagAsViewportAutoplayCandidateFunction (copy), UseTagAsSponsoredAdViewabilityCandidateFunction (copy), GetAvailableGameTileOverflowMenuItemsFunction (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppSduiSponsoredOneByTwoTile (copy), TileLongPress (copy), GetOverflowMenuSignalStoreFunction (copy), VideoLoadingState (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppSuppressOneByTwoVideoDetectorDuringScroll (copy), UseCanDevicePlayVideoPreviewFunction (copy), TileVideoBlockingConfig (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseNavigationFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppAllowNoCtaGameOneByTwoTiles (copy), DiscoveryAnalyticsModule (copy), SponsoredGamesRecordClickFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), HoverTileCoordinator (copy), VideoEndReason (copy), AppPage (copy), FFlagLuaAppAdClickoutEventModule (copy), SponsoredTilesTelemetryModule (copy), FFlagLuaAppAdClickoutDeeplink (copy), OpenAdClickoutUrlModule (copy), ImpressionsTagUtility (copy), UseValidTileBadgesFunction (copy), LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio (copy), LuaAppOneByTwoTileLogoWidthPercentSquareRatio (copy), ButtonSize (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), VideoDisplay (copy), LuaAppOneByTwoTileGradientTopTransparencyPercentRatio (copy), LuaAppOneByTwoTileGradientBottomHeightPercentRatio (copy), LuaAppOneByTwoTileGradientBottomTransparencyPercentRatio (copy), GameTileThumbnailBadges (copy), FFlagLuaAppSponsoredTileBadgeContentPaddingModule (copy), Image (copy), SpanTileOverflowMenuModule (copy), NormalizeFontFaceFunction (copy), PlayButton (copy), SponsoredFootnoteLabelModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), GetPlaybackDetectionMethodFunction (copy), VideoPlaybackDetector (copy), VideoPlaybackDetectionMethod (copy), FIntLuaAppGameTileVideoDwellTimeInSec (copy), FIntLuaAppGameTileVideoVisiblePercent (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsUseResponsiveResultMatch = ResponsiveModule.useResponsive({ ResponsiveModule.BreakpointConfig.sizes.Small }) == ResponsiveModule.Keys.Small
 	local UseRefResult = ReactModule.useRef(nil)
@@ -118,15 +115,15 @@ return ReactModule.memo(function(p1)
 	end
 	if p1.contentType == OmniRecommendationsContentType.Game then
 		local Headline1 = Headline
-		Headline = getTextOrDefault(Headline1, Name)
+		Headline = if Headline1 == nil or Headline1 == "" then if Name == nil or Name == "" then nil else Name else Headline1
 		local Subtitle1 = Subtitle
-		Subtitle = getTextOrDefault(Subtitle1, GameAgeDisplayName)
+		Subtitle = if Subtitle1 == nil or Subtitle1 == "" then if GameAgeDisplayName == nil or GameAgeDisplayName == "" then nil else GameAgeDisplayName else Subtitle1
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseOverflowMenuOpenResult = UseOverflowMenuOpenFunction(HoverKey)
 	local UseTriggerFeedbackResult = UseTriggerFeedbackFunction()
 	local UseRefResult2 = ReactModule.useRef(false)
-	local OffsetRatio = if p1.cellVerticalPadding == nil then if p1.size == nil or not (p1.size.Height.Scale > 1) then nil else p1.size.Height.Offset / (p1.size.Height.Scale - 1) else p1.cellVerticalPadding
+	local OffsetRatio = if p1.cellVerticalPadding == nil then if p1.size == nil or p1.size.Height.Scale <= 1 then nil else p1.size.Height.Offset / (p1.size.Height.Scale - 1) else p1.cellVerticalPadding
 	local NoOffsetRatio = OffsetRatio == nil
 	local OffsetRatio1 = OffsetRatio or UseTokensResult.Gap.Large
 	ReactModule.useEffect(function()
@@ -201,6 +198,8 @@ return ReactModule.memo(function(p1)
 			if HasUseMemoResult and ViewportVideoAutoplayController and Current then
 				ViewportVideoAutoplayController:completeAdsPlayback(Current, Text)
 				UseStateResult2_1(Text)
+				
+				return
 			end
 		end, { HasUseMemoResult, ViewportVideoAutoplayController, Text })
 	end
@@ -444,6 +443,8 @@ return ReactModule.memo(function(p1)
 					disableGameLaunchSponsoredClickRecording = if FFlagLuaAppSduiSponsoredOneByTwoTile then p1.disableGameLaunchSponsoredClickRecording else nil
 				}
 			})
+			
+			return
 		end
 	end, {
 		UseIsHoveredTileResult, UseNavigationResult, UseMemoResult1, p1.universeId,
@@ -466,6 +467,8 @@ return ReactModule.memo(function(p1)
 			UseResult9()
 		elseif not p1.disableGameLaunchSponsoredClickRecording then
 			UseResult9()
+			
+			return
 		end
 	end, {
 		UseResult9,
@@ -486,6 +489,8 @@ return ReactModule.memo(function(p1)
 		end
 		if FFlagLuaAppAdClickoutDeeplink then
 			OpenAdClickoutUrlModule(UseNavigationResult, p1.clickoutUrl)
+			
+			return
 		else
 			UseNavigationResult.navigate(AppPage.GenericWebPage, {
 				detail = p1.clickoutUrl,
@@ -544,224 +549,223 @@ return ReactModule.memo(function(p1)
 		TitleMedium = UseTokensResult.Typography.TitleMedium
 	end
 	local IsNotFootnoteTextMatch: boolean = FFlagLuaAppSponsoredTileFootnoteText and (p1.footnoteText ~= nil and p1.footnoteText ~= "")
-	local Frame = ReactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		BorderSizePixel = 0,
-		Size = if FFlagLuaAppSduiSponsoredOneByTwoTile then p1.rootSize else nil,
-		LayoutOrder = p1.index,
-		ZIndex = p1.zIndex,
-		ref = UseRefResult1
-	}, {
-		Container = ReactModule.createElement("TextButton", {
-			ref = UseRefResult,
-			Size = p1.size or UDim2.fromScale(1, 1),
-			BackgroundColor3 = UseTokensResult.Color.Surface.Surface_100.Color3,
+	local PlaybackDetectionMethod = if FFlagLuaAppOneByTwoHoverIdleAutoplay or FFlagLuaAppGameTileSelectionVideoPlayback then GetPlaybackDetectionMethodFunction(UsePreferredInputResult, IsNotUseLastInputResultMatch) else nil
+	
+	return ReactModule.createElement(ReactModule.Fragment, nil, {
+		Tile = ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
-			ClipsDescendants = true,
-			Text = "",
-			AutoButtonColor = false,
-			SelectionOrder = p1.SelectionOrder,
-			[ReactModule.Event.Activated] = UseResult11,
-			[ReactModule.Event.TouchLongPress] = UseResult3,
-			[ReactModule.Event.SelectionGained] = UseResult1,
-			[ReactModule.Event.SelectionLost] = UseResult2,
-			[ReactModule.Change.GuiState] = UseResult
+			Size = if FFlagLuaAppSduiSponsoredOneByTwoTile then p1.rootSize else nil,
+			LayoutOrder = p1.index,
+			ZIndex = p1.zIndex,
+			ref = UseRefResult1
 		}, {
-			UICorner = ReactModule.createElement("UICorner", {
-				CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
-			}),
-			Video = ReactModule.createElement(VideoDisplay, {
-				muted = true,
-				ZIndex = 0,
-				video = `rbxassetid://{p1.primaryVideoAssetId}`,
-				thumbnail = `rbxassetid://{p1.primaryImageAssetId}`,
-				shouldStartPlayback = UseStateResult5,
-				loadImmediately = UseStateResult6 and UseStateResult4 ~= VideoLoadingState.Failed,
-				looped = not FFlagLuaAppOneByTwoHoverIdleAutoplay or (not IsUserIntentWithSelectiveAutoplay1 or UseIsHoveredTileResult),
-				Size = UDim2.fromScale(1, 1),
-				ScaleType = Enum.ScaleType.Crop,
-				cornerRadius = UseTokensResult.Radius.Medium,
-				onVideoLoaded = UseResult4,
-				onLoadingStateChanged = OnLoadingStateChanged,
-				onVideoEnded = if FFlagLuaAppOneByTwoHoverIdleAutoplay and IsUserIntentWithSelectiveAutoplay1 then UseResult6 else nil,
-				onVideoLooped = UseResult5,
-				onVideoProgressChanged = UseResult7,
-				videoPlaybackStateRef = if IsNotAdIdMatch then UseRefResult3 else nil
-			}),
-			GradientOverlayBottom = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 0,
+			Container = ReactModule.createElement("TextButton", {
+				ref = UseRefResult,
+				Size = p1.size or UDim2.fromScale(1, 1),
+				BackgroundColor3 = UseTokensResult.Color.Surface.Surface_100.Color3,
 				BorderSizePixel = 0,
-				ZIndex = 1,
-				AnchorPoint = Vector2.new(0, 1),
-				Position = UDim2.new(0, 0, 1, 0),
-				Size = UDim2.fromScale(1, 1),
-				BackgroundColor3 = UseTokensResult.Color.Extended.Black.Black_100.Color3
+				ClipsDescendants = true,
+				Text = "",
+				AutoButtonColor = false,
+				SelectionOrder = p1.SelectionOrder,
+				[ReactModule.Event.Activated] = UseResult11,
+				[ReactModule.Event.TouchLongPress] = UseResult3,
+				[ReactModule.Event.SelectionGained] = UseResult1,
+				[ReactModule.Event.SelectionLost] = UseResult2,
+				[ReactModule.Change.GuiState] = UseResult
 			}, {
 				UICorner = ReactModule.createElement("UICorner", {
 					CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
 				}),
-				UIGradientBottom = ReactModule.createElement("UIGradient", {
-					Rotation = 90,
-					Transparency = NumberSequence.new({
-						NumberSequenceKeypoint.new(0, LuaAppOneByTwoTileGradientTopTransparencyPercentRatio),
-						NumberSequenceKeypoint.new(1 - LuaAppOneByTwoTileGradientBottomHeightPercentRatio, LuaAppOneByTwoTileGradientTopTransparencyPercentRatio),
-						NumberSequenceKeypoint.new(1, LuaAppOneByTwoTileGradientBottomTransparencyPercentRatio)
-					})
-				})
-			}),
-			TileBadge = if UseValidTileBadgesResult then ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				ZIndex = 2,
-				Size = UDim2.fromScale(1, 1)
-			}, {
-				Badge = ReactModule.createElement(GameTileThumbnailBadges, {
-					tileBadgesByPosition = UseValidTileBadgesResult,
-					padding = if FFlagLuaAppSponsoredTileBadgeContentPaddingModule then Large else nil
-				})
-			}) else nil,
-			Logo = if p1.logoImageAssetId then ReactModule.createElement(Image, {
-				tag = "anchor-top-right",
-				ZIndex = 2,
-				Image = `rbxassetid://{p1.logoImageAssetId}`,
-				Position = UDim2.new(1, -UseTokensResult.Padding.Medium, 0, UseTokensResult.Padding.Medium),
-				Size = UDim2.new(LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio1, 0, 1, 0),
-				aspectRatio = Number1
-			}) else nil,
-			OverflowMenu = if FFlagLuaAppSduiSponsoredOneByTwoTile and p1.renderOverflowMenu then p1.renderOverflowMenu({
-				isHovered = UseIsHoveredTileResult,
-				isSelected = UseStateResult,
-				menuKey = HoverKey,
-				parentRef = UseRefResult
-			}) else ReactModule.createElement(SpanTileOverflowMenuModule, {
-				zIndex = 4,
-				hoverKey = HoverKey,
-				parentRef = UseRefResult,
-				universeId = p1.universeId,
-				placeId = p1.placeId,
-				adId = p1.adId,
-				payerName = p1.payerName,
-				sponsoredUserCohort = p1.sponsoredUserCohort,
-				appPage = p1.appPage,
-				topicId = p1.topicId,
-				isSponsored = IsNotAdIdMatch,
-				contentType = p1.contentType,
-				setGameHidden = if FFlagLuaAppSduiSponsoredOneByTwoTile then p1.setGameHidden or function() end else p1.setGameHidden,
-				isHovered = UseIsHoveredTileResult,
-				isSelected = UseStateResult,
-				availableMenuItems = UseMemoResult2
-			}),
-			BottomStack = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				ZIndex = 2,
-				Size = UDim2.new(1, -2 * Large, 0, 0),
-				AutomaticSize = Enum.AutomaticSize.Y,
-				Position = UDim2.new(0, Large, 1, -Large),
-				AnchorPoint = Vector2.new(0, 1)
-			}, {
-				UIListLayout = ReactModule.createElement("UIListLayout", {
-					FillDirection = Enum.FillDirection.Vertical,
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					HorizontalAlignment = Enum.HorizontalAlignment.Left,
-					Padding = UDim.new(0, if IsNotFootnoteTextMatch then UseTokensResult.Gap.Medium else Large)
+				Video = ReactModule.createElement(VideoDisplay, {
+					muted = true,
+					ZIndex = 0,
+					video = `rbxassetid://{p1.primaryVideoAssetId}`,
+					thumbnail = `rbxassetid://{p1.primaryImageAssetId}`,
+					shouldStartPlayback = UseStateResult5,
+					loadImmediately = UseStateResult6 and UseStateResult4 ~= VideoLoadingState.Failed,
+					looped = not FFlagLuaAppOneByTwoHoverIdleAutoplay or (not IsUserIntentWithSelectiveAutoplay1 or UseIsHoveredTileResult),
+					Size = UDim2.fromScale(1, 1),
+					ScaleType = Enum.ScaleType.Crop,
+					cornerRadius = UseTokensResult.Radius.Medium,
+					onVideoLoaded = UseResult4,
+					onLoadingStateChanged = OnLoadingStateChanged,
+					onVideoEnded = if FFlagLuaAppOneByTwoHoverIdleAutoplay and IsUserIntentWithSelectiveAutoplay1 then UseResult6 else nil,
+					onVideoLooped = UseResult5,
+					onVideoProgressChanged = UseResult7,
+					videoPlaybackStateRef = if IsNotAdIdMatch then UseRefResult3 else nil
 				}),
-				TextStack = ReactModule.createElement("Frame", {
-					LayoutOrder = 1,
-					BackgroundTransparency = 1,
+				GradientOverlayBottom = ReactModule.createElement("Frame", {
+					BackgroundTransparency = 0,
 					BorderSizePixel = 0,
-					Size = UDim2.new(1, 0, 0, 0),
-					AutomaticSize = Enum.AutomaticSize.Y
-				}, {
-					UIPadding = if IsNotFootnoteTextMatch then ReactModule.createElement("UIPadding", {
-						PaddingBottom = UDim.new(0, Large - UseTokensResult.Gap.Medium)
-					}) else nil,
-					UIListLayout = ReactModule.createElement("UIListLayout", {
-						FillDirection = Enum.FillDirection.Vertical,
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						HorizontalAlignment = Enum.HorizontalAlignment.Left,
-						Padding = UDim.new(0, XSmall)
-					}),
-					Headline = if Headline then ReactModule.createElement("TextLabel", {
-						LayoutOrder = 1,
-						BackgroundTransparency = 1,
-						TextWrapped = true,
-						Size = UDim2.new(1, 0, 0, 2 * Size800),
-						Text = Headline,
-						FontFace = NormalizeFontFaceFunction(HeadingMedium.Font),
-						LineHeight = HeadingMedium.LineHeight,
-						TextSize = HeadingMedium.FontSize,
-						TextColor3 = UseTokensResult.LightMode.ActionOverMedia.Foreground.Color3,
-						TextXAlignment = Enum.TextXAlignment.Left,
-						TextYAlignment = Enum.TextYAlignment.Bottom,
-						TextTruncate = Enum.TextTruncate.AtEnd
-					}) else nil,
-					Subtitle = if Subtitle then ReactModule.createElement("TextLabel", {
-						LayoutOrder = 2,
-						BackgroundTransparency = 1,
-						TextWrapped = false,
-						Size = UDim2.new(1, 0, 0, Size500),
-						Text = Subtitle,
-						FontFace = NormalizeFontFaceFunction(BodyMedium.Font),
-						LineHeight = BodyMedium.LineHeight,
-						TextSize = BodyMedium.FontSize,
-						TextColor3 = UseTokensResult.LightMode.ActionOverMedia.Foreground.Color3,
-						TextXAlignment = Enum.TextXAlignment.Left,
-						TextYAlignment = Enum.TextYAlignment.Top,
-						TextTruncate = Enum.TextTruncate.AtEnd
-					}) else nil
-				}),
-				CtaButton = if IsContentTypeMatch then if IsNotCtaTextMatch then ReactModule.createElement("TextButton", {
-					LayoutOrder = 2,
-					Size = UDim2.fromOffset(0, Size1000),
-					AutomaticSize = Enum.AutomaticSize.X,
-					BackgroundColor3 = UseTokensResult.Color.Extended.White.White_20.Color3,
-					BackgroundTransparency = UseTokensResult.Color.Extended.White.White_20.Transparency,
-					BorderSizePixel = 0,
-					Text = CtaText,
-					TextColor3 = UseTokensResult.LightMode.ActionOverMedia.Foreground.Color3,
-					FontFace = NormalizeFontFaceFunction(TitleMedium.Font),
-					TextSize = TitleMedium.FontSize,
-					[ReactModule.Event.Activated] = UseResult13
+					ZIndex = 1,
+					AnchorPoint = Vector2.new(0, 1),
+					Position = UDim2.new(0, 0, 1, 0),
+					Size = UDim2.fromScale(1, 1),
+					BackgroundColor3 = UseTokensResult.Color.Extended.Black.Black_100.Color3
 				}, {
 					UICorner = ReactModule.createElement("UICorner", {
 						CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
 					}),
-					UIPadding = ReactModule.createElement("UIPadding", {
-						PaddingLeft = UDim.new(0, UseTokensResult.Padding.Large),
-						PaddingRight = UDim.new(0, UseTokensResult.Padding.Large)
+					UIGradientBottom = ReactModule.createElement("UIGradient", {
+						Rotation = 90,
+						Transparency = NumberSequence.new({
+							NumberSequenceKeypoint.new(0, LuaAppOneByTwoTileGradientTopTransparencyPercentRatio),
+							NumberSequenceKeypoint.new(1 - LuaAppOneByTwoTileGradientBottomHeightPercentRatio, LuaAppOneByTwoTileGradientTopTransparencyPercentRatio),
+							NumberSequenceKeypoint.new(1, LuaAppOneByTwoTileGradientBottomTransparencyPercentRatio)
+						})
 					})
-				}) else nil elseif FFlagLuaAppAllowNoCtaGameOneByTwoTiles and CtaText == "" then nil elseif p1.universeId then ReactModule.createElement(PlayButton, {
-					LayoutOrder = 2,
-					launchSource = "OneByTwoTile",
-					hidePlayableIcon = true,
-					preferSecondaryPlayButton = true,
-					universeId = p1.universeId,
-					placeId = if p1.placeIdOverride then p1.placeIdOverride else p1.placeId,
-					referralSource = p1.referralSource,
-					eventContext = LaunchExperienceEventContext,
-					playableText = CtaText,
-					buttonSize = Medium,
-					onActivated = UseResult12,
-					reportExperienceLaunched = UseResult10,
-					experienceJoinData = {
-						launchData = p1.launchDataOverride,
-						tileType = GameCollectionItemTypes.GameCollectionItemType.OneByTwoTile,
-						nativeAdData = p1.adId
-					}
+				}),
+				TileBadge = if UseValidTileBadgesResult then ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					ZIndex = 2,
+					Size = UDim2.fromScale(1, 1)
+				}, {
+					Badge = ReactModule.createElement(GameTileThumbnailBadges, {
+						tileBadgesByPosition = UseValidTileBadgesResult,
+						padding = if FFlagLuaAppSponsoredTileBadgeContentPaddingModule then Large else nil
+					})
 				}) else nil,
-				FootnoteLabel = if IsNotFootnoteTextMatch then ReactModule.createElement(SponsoredFootnoteLabelModule, {
-					layoutOrder = 3,
-					text = p1.footnoteText,
-					textXAlignment = Enum.TextXAlignment.Left,
-					textColor = UseTokensResult.DarkMode.Content.Default.Color3
-				}) else nil
+				Logo = if p1.logoImageAssetId then ReactModule.createElement(Image, {
+					tag = "anchor-top-right",
+					ZIndex = 2,
+					Image = `rbxassetid://{p1.logoImageAssetId}`,
+					Position = UDim2.new(1, -UseTokensResult.Padding.Medium, 0, UseTokensResult.Padding.Medium),
+					Size = UDim2.new(LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio1, 0, 1, 0),
+					aspectRatio = Number1
+				}) else nil,
+				OverflowMenu = if FFlagLuaAppSduiSponsoredOneByTwoTile and p1.renderOverflowMenu then p1.renderOverflowMenu({
+					isHovered = UseIsHoveredTileResult,
+					isSelected = UseStateResult,
+					menuKey = HoverKey,
+					parentRef = UseRefResult
+				}) else ReactModule.createElement(SpanTileOverflowMenuModule, {
+					zIndex = 4,
+					hoverKey = HoverKey,
+					parentRef = UseRefResult,
+					universeId = p1.universeId,
+					placeId = p1.placeId,
+					adId = p1.adId,
+					payerName = p1.payerName,
+					sponsoredUserCohort = p1.sponsoredUserCohort,
+					appPage = p1.appPage,
+					topicId = p1.topicId,
+					isSponsored = IsNotAdIdMatch,
+					contentType = p1.contentType,
+					setGameHidden = if FFlagLuaAppSduiSponsoredOneByTwoTile then p1.setGameHidden or function() end else p1.setGameHidden,
+					isHovered = UseIsHoveredTileResult,
+					isSelected = UseStateResult,
+					availableMenuItems = UseMemoResult2
+				}),
+				BottomStack = ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					ZIndex = 2,
+					Size = UDim2.new(1, -2 * Large, 0, 0),
+					AutomaticSize = Enum.AutomaticSize.Y,
+					Position = UDim2.new(0, Large, 1, -Large),
+					AnchorPoint = Vector2.new(0, 1)
+				}, {
+					UIListLayout = ReactModule.createElement("UIListLayout", {
+						FillDirection = Enum.FillDirection.Vertical,
+						SortOrder = Enum.SortOrder.LayoutOrder,
+						HorizontalAlignment = Enum.HorizontalAlignment.Left,
+						Padding = UDim.new(0, if IsNotFootnoteTextMatch then UseTokensResult.Gap.Medium else Large)
+					}),
+					TextStack = ReactModule.createElement("Frame", {
+						LayoutOrder = 1,
+						BackgroundTransparency = 1,
+						BorderSizePixel = 0,
+						Size = UDim2.new(1, 0, 0, 0),
+						AutomaticSize = Enum.AutomaticSize.Y
+					}, {
+						UIPadding = if IsNotFootnoteTextMatch then ReactModule.createElement("UIPadding", {
+							PaddingBottom = UDim.new(0, Large - UseTokensResult.Gap.Medium)
+						}) else nil,
+						UIListLayout = ReactModule.createElement("UIListLayout", {
+							FillDirection = Enum.FillDirection.Vertical,
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							HorizontalAlignment = Enum.HorizontalAlignment.Left,
+							Padding = UDim.new(0, XSmall)
+						}),
+						Headline = if Headline then ReactModule.createElement("TextLabel", {
+							LayoutOrder = 1,
+							BackgroundTransparency = 1,
+							TextWrapped = true,
+							Size = UDim2.new(1, 0, 0, 2 * Size800),
+							Text = Headline,
+							FontFace = NormalizeFontFaceFunction(HeadingMedium.Font),
+							LineHeight = HeadingMedium.LineHeight,
+							TextSize = HeadingMedium.FontSize,
+							TextColor3 = UseTokensResult.LightMode.ActionOverMedia.Foreground.Color3,
+							TextXAlignment = Enum.TextXAlignment.Left,
+							TextYAlignment = Enum.TextYAlignment.Bottom,
+							TextTruncate = Enum.TextTruncate.AtEnd
+						}) else nil,
+						Subtitle = if Subtitle then ReactModule.createElement("TextLabel", {
+							LayoutOrder = 2,
+							BackgroundTransparency = 1,
+							TextWrapped = false,
+							Size = UDim2.new(1, 0, 0, Size500),
+							Text = Subtitle,
+							FontFace = NormalizeFontFaceFunction(BodyMedium.Font),
+							LineHeight = BodyMedium.LineHeight,
+							TextSize = BodyMedium.FontSize,
+							TextColor3 = UseTokensResult.LightMode.ActionOverMedia.Foreground.Color3,
+							TextXAlignment = Enum.TextXAlignment.Left,
+							TextYAlignment = Enum.TextYAlignment.Top,
+							TextTruncate = Enum.TextTruncate.AtEnd
+						}) else nil
+					}),
+					CtaButton = if IsContentTypeMatch then if IsNotCtaTextMatch then ReactModule.createElement("TextButton", {
+						LayoutOrder = 2,
+						Size = UDim2.fromOffset(0, Size1000),
+						AutomaticSize = Enum.AutomaticSize.X,
+						BackgroundColor3 = UseTokensResult.Color.Extended.White.White_20.Color3,
+						BackgroundTransparency = UseTokensResult.Color.Extended.White.White_20.Transparency,
+						BorderSizePixel = 0,
+						Text = CtaText,
+						TextColor3 = UseTokensResult.LightMode.ActionOverMedia.Foreground.Color3,
+						FontFace = NormalizeFontFaceFunction(TitleMedium.Font),
+						TextSize = TitleMedium.FontSize,
+						[ReactModule.Event.Activated] = UseResult13
+					}, {
+						UICorner = ReactModule.createElement("UICorner", {
+							CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
+						}),
+						UIPadding = ReactModule.createElement("UIPadding", {
+							PaddingLeft = UDim.new(0, UseTokensResult.Padding.Large),
+							PaddingRight = UDim.new(0, UseTokensResult.Padding.Large)
+						})
+					}) else nil elseif FFlagLuaAppAllowNoCtaGameOneByTwoTiles and CtaText == "" then nil elseif p1.universeId then ReactModule.createElement(PlayButton, {
+						LayoutOrder = 2,
+						launchSource = "OneByTwoTile",
+						hidePlayableIcon = true,
+						preferSecondaryPlayButton = true,
+						universeId = p1.universeId,
+						placeId = if p1.placeIdOverride then p1.placeIdOverride else p1.placeId,
+						referralSource = p1.referralSource,
+						eventContext = LaunchExperienceEventContext,
+						playableText = CtaText,
+						buttonSize = Medium,
+						onActivated = UseResult12,
+						reportExperienceLaunched = UseResult10,
+						experienceJoinData = {
+							launchData = p1.launchDataOverride,
+							tileType = GameCollectionItemTypes.GameCollectionItemType.OneByTwoTile,
+							nativeAdData = p1.adId
+						}
+					}) else nil,
+					FootnoteLabel = if IsNotFootnoteTextMatch then ReactModule.createElement(SponsoredFootnoteLabelModule, {
+						layoutOrder = 3,
+						text = p1.footnoteText,
+						textXAlignment = Enum.TextXAlignment.Left,
+						textColor = UseTokensResult.DarkMode.Content.Default.Color3
+					}) else nil
+				})
 			})
-		})
-	})
-	local PlaybackDetectionMethod = if FFlagLuaAppOneByTwoHoverIdleAutoplay or FFlagLuaAppGameTileSelectionVideoPlayback then GetPlaybackDetectionMethodFunction(UsePreferredInputResult, IsNotUseLastInputResultMatch) else nil
-	
-	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		Tile = Frame,
+		}),
 		VideoPlaybackDetector = if IsDisablePlayback or FFlagLuaAppSuppressVideoDetectorDuringScroll and IsDisableDetectors then nil else ReactModule.createElement(VideoPlaybackDetector, {
 			videoKey = if FFlagLuaAppOneByTwoHoverIdleAutoplay then Text1 else HoverKey,
 			itemIndex = p1.index,

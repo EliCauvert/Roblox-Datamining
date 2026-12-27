@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local ReactModule = require(Moments.Parent.React)
 local FFlagMomentsHideNavBarOnScrollModule = require(Moments.Flags.FFlagMomentsHideNavBarOnScroll)
 local Context = ReactModule.createContext(0)
@@ -16,16 +13,12 @@ return {
 	end,
 	useMomentOverlayInsetRatio = function()
 		-- upvalues: Context1 (copy), ReactModule (copy)
-		if Context1 == nil then
-			return nil
-		else
-			return ReactModule.useContext(Context1)
-		end
+		return if Context1 == nil then nil else ReactModule.useContext(Context1)
 	end,
 	mapSlidingInsetPadding = function(p1, p2, p3)
-		return p1:map(function(Scale): UDim
+		return p1:map(function(p4): UDim
 			-- upvalues: p3 (copy), p2 (copy)
-			return UDim.new(0, p3 + math.round(p2 * Scale))
+			return UDim.new(0, p3 + math.round(p2 * p4))
 		end)
 	end
 }

@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.networkingChatTypes)
-local ChatUrlModule = require(Parent.CHAT_URL)
+local CHATURLModule = require(Parent.CHAT_URL)
 
 return function(p1)
-	-- upvalues: ChatUrlModule (copy)
+	-- upvalues: CHATURLModule (copy)
 	return p1.roduxNetworking.GET({ Name = "GetMetadata" }, function(Callback)
-		-- upvalues: ChatUrlModule (upval)
-		return Callback(ChatUrlModule):path("v2"):path("metadata")
+		-- upvalues: CHATURLModule (upval)
+		return Callback(CHATURLModule):path("v2"):path("metadata")
 	end)
 end

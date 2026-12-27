@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local HttpService = game:GetService("HttpService")
 local ConstantsModule = require(SquadsCore.Common.Constants)
@@ -69,8 +66,8 @@ return function()
 		if p1.Type == ConstantsModule.SCHEDULED_GROUP_UP_CHANGED_RTN_TYPE then
 			local ScheduledSquadsStoreModule = GetScheduledSquadsStoreModule(false)
 			
-			for _, ScheduledGroupUpId in ipairs(p1.ScheduledGroupUpIds) do
-				ScheduledSquadsStoreModule.fetchAndCacheScheduledSquadStatus(ScheduledGroupUpId)
+			for _, scheduledGroupUpId in ipairs(p1.ScheduledGroupUpIds) do
+				ScheduledSquadsStoreModule.fetchAndCacheScheduledSquadStatus(scheduledGroupUpId)
 			end
 		end
 	end, {})

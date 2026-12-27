@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
-local FriendsMenuModule = require(Parent2.FriendsMenu)
 local ReactModule = require(Parent2.React)
 local GetFFlagEnableCommonFriendsMenuFunction = require(Parent2.SharedFlags).GetFFlagEnableCommonFriendsMenu
-local FriendsListContextProvider = FriendsMenuModule.FriendsListContextProvider
+local FriendsListContextProvider = require(Parent2.FriendsMenu).FriendsListContextProvider
 local InviteFriendProviderModule = require(Parent.InviteFriendProvider)
 local GameDetailsContextProviderModule = require(Parent.GameDetailsContextProvider)
 local _ = require(Parent1.gameInviteModalType)

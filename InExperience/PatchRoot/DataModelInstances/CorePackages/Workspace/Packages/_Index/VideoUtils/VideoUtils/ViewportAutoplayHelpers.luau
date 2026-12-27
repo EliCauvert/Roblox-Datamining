@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local VideoUtils = script:FindFirstAncestor("VideoUtils")
+﻿local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent
 local ViewportAutoplayRowSpanAttributeModule = require(VideoUtils.ViewportAutoplayRowSpanAttribute)
 local ViewportAutoplayCellVerticalPaddingAttributeModule = require(VideoUtils.ViewportAutoplayCellVerticalPaddingAttribute)
@@ -12,18 +9,18 @@ local ViewportAutoplayGridCellTagModule = require(VideoUtils.ViewportAutoplayGri
 local ReadingOrderPositionModule = require(VideoUtils.ReadingOrderPosition)
 local AlignmentType = require(Parent.DiscoveryTypes).GameCollectionItemTypes.AlignmentType
 local FFlagLuaAppSduiSearchResultsVideoPreview = require(Parent.SharedFlags).FFlagLuaAppSduiSearchResultsVideoPreview
-local Module = {
+local ViewportAutoplayHelpersModule = {
 	getTileRowSpan = function(Frame): number
 		-- upvalues: ViewportAutoplayRowSpanAttributeModule (copy)
 		local Attribute: number = Frame:GetAttribute(ViewportAutoplayRowSpanAttributeModule)
 		
 		return if typeof(Attribute) == "number" and Attribute > 0 then math.floor(Attribute) else 1
 	end,
-	resolveOneByOneHeight = function(Frame, A: number)
+	resolveOneByOneHeight = function(Frame, p1: number)
 		-- upvalues: ViewportAutoplayCellVerticalPaddingAttributeModule (copy)
 		local Attribute = Frame:GetAttribute(ViewportAutoplayCellVerticalPaddingAttributeModule)
 		
-		return if typeof(Attribute) == "number" and not (A < 2) then (Frame.AbsoluteSize.Y - Attribute * (A - 1)) / A else nil
+		return if typeof(Attribute) == "number" and p1 >= 2 then (Frame.AbsoluteSize.Y - Attribute * (p1 - 1)) / p1 else nil
 	end,
 	isTilePinnedLeft = function(Frame)
 		-- upvalues: ViewportAutoplayAlignmentTypeAttributeModule (copy), AlignmentType (copy)
@@ -69,13 +66,13 @@ local Module = {
 		if typeof(Attribute) ~= "number" or Attribute < 2 or typeof(Attribute1) ~= "number" then
 			return nil
 		end
-		local FlooredAttribute = math.floor(Attribute)
+		local Floored = math.floor(Attribute)
 		local Y = Frame.AbsoluteSize.Y
 		local NewX = Frame.AbsoluteSize.X + Attribute1
 		local Y1 = Frame.AbsolutePosition.Y
-		local Buffer = table.create(FlooredAttribute)
+		local Buffer = table.create(Floored)
 		
-		for i = 0, FlooredAttribute - 1 do
+		for i = 0, Floored - 1 do
 			local NewX1 = Frame.AbsolutePosition.X + i * NewX
 			Buffer[i + 1] = {
 				absoluteX = NewX1,
@@ -86,55 +83,57 @@ local Module = {
 	end
 }
 
-function Module.computeRowAnchorOverrides(Frames, p6)
-	-- upvalues: Module (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), ReadingOrderPositionModule (copy)
+function ViewportAutoplayHelpersModule.computeRowAnchorOverrides(Frames, p6)
+	-- upvalues: ViewportAutoplayHelpersModule (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), ReadingOrderPositionModule (copy)
 	local NewRowTops = {}
 	
-	for _, Frame in Frames do
-		if Module.getTileRowSpan(Frame) == 2 then
-			local IsTilePinnedLeft = Module.isTilePinnedLeft(Frame)
+	for _, frame in Frames do
+		if ViewportAutoplayHelpersModule.getTileRowSpan(frame) == 2 then
+			local IsTilePinnedLeft = ViewportAutoplayHelpersModule.isTilePinnedLeft(frame)
+			local NoIsTilePinnedLeft = IsTilePinnedLeft == nil
+			local ResolveOneByOneHeightResult = nil
 			
-			if IsTilePinnedLeft ~= nil then
-				local ResolveOneByOneHeightResult = Module.resolveOneByOneHeight(Frame, 2)
-				
-				if ResolveOneByOneHeightResult ~= nil then
-					local YDelta = Frame.AbsoluteSize.Y - ResolveOneByOneHeightResult
-					local Y = Frame.AbsolutePosition.Y
-					local NewY = Y + Frame.AbsoluteSize.Y
-					local YRatio = (Y + NewY) / 2
-					local Y1 = if IsTilePinnedLeft then Y else YRatio
-					local YRatio1 = if IsTilePinnedLeft then YRatio else NewY
-					local List = {
-						{
-							instance = Frame,
-							absoluteX = Frame.AbsolutePosition.X,
-							rowTop = if IsTilePinnedLeft then Y else Y + YDelta,
-							naturalOffset = if FFlagLuaAppSduiSearchResultsVideoPreview then ReadingOrderPositionModule.getOffset(Frame.AbsolutePosition.X, ResolveOneByOneHeightResult, p6) else Frame.AbsolutePosition.X / p6 * ResolveOneByOneHeightResult
-						}
+			if not NoIsTilePinnedLeft then
+				ResolveOneByOneHeightResult = ViewportAutoplayHelpersModule.resolveOneByOneHeight(frame, 2)
+				NoIsTilePinnedLeft = ResolveOneByOneHeightResult == nil
+			end
+			if not NoIsTilePinnedLeft then
+				local YDelta = frame.AbsoluteSize.Y - ResolveOneByOneHeightResult
+				local Y = frame.AbsolutePosition.Y
+				local NewY = Y + frame.AbsoluteSize.Y
+				local YRatio = (Y + NewY) / 2
+				local Y1 = if IsTilePinnedLeft then Y else YRatio
+				local YRatio1 = if IsTilePinnedLeft then YRatio else NewY
+				local List = {
+					{
+						instance = frame,
+						absoluteX = frame.AbsolutePosition.X,
+						rowTop = if IsTilePinnedLeft then Y else Y + YDelta,
+						naturalOffset = if FFlagLuaAppSduiSearchResultsVideoPreview then ReadingOrderPositionModule.getOffset(frame.AbsolutePosition.X, ResolveOneByOneHeightResult, p6) else frame.AbsolutePosition.X / p6 * ResolveOneByOneHeightResult
 					}
-					
-					for _, Frame1 in Frames do
-						if Frame1 ~= Frame and Module.getTileRowSpan(Frame1) == 1 then
-							local NewY1 = Frame1.AbsolutePosition.Y + Frame1.AbsoluteSize.Y / 2
-							
-							if Y1 <= NewY1 and NewY1 <= YRatio1 then
-								table.insert(List, {
-									instance = Frame1,
-									absoluteX = Frame1.AbsolutePosition.X,
-									rowTop = Frame1.AbsolutePosition.Y,
-									naturalOffset = if FFlagLuaAppSduiSearchResultsVideoPreview then ReadingOrderPositionModule.getOffset(Frame1.AbsolutePosition.X, Frame1.AbsoluteSize.Y, p6) else Frame1.AbsolutePosition.X / p6 * Frame1.AbsoluteSize.Y
-								})
-							end
+				}
+				
+				for _, frame1 in Frames do
+					if frame1 ~= frame and ViewportAutoplayHelpersModule.getTileRowSpan(frame1) == 1 then
+						local NewY1 = frame1.AbsolutePosition.Y + frame1.AbsoluteSize.Y / 2
+						
+						if Y1 <= NewY1 and NewY1 <= YRatio1 then
+							table.insert(List, {
+								instance = frame1,
+								absoluteX = frame1.AbsolutePosition.X,
+								rowTop = frame1.AbsolutePosition.Y,
+								naturalOffset = if FFlagLuaAppSduiSearchResultsVideoPreview then ReadingOrderPositionModule.getOffset(frame1.AbsolutePosition.X, frame1.AbsoluteSize.Y, p6) else frame1.AbsolutePosition.X / p6 * frame1.AbsoluteSize.Y
+							})
 						end
 					end
-					table.sort(List, function(A, B): boolean
-						return A.absoluteX < B.absoluteX
-					end)
-					local CountList = #List
-					
-					for i, Value in List do
-						NewRowTops[Value.instance] = Value.rowTop + List[if IsTilePinnedLeft then (i - 2) % CountList + 1 else i % CountList + 1].naturalOffset
-					end
+				end
+				table.sort(List, function(A, B): boolean
+					return A.absoluteX < B.absoluteX
+				end)
+				local CountList = #List
+				
+				for i, value in List do
+					NewRowTops[value.instance] = value.rowTop + List[if IsTilePinnedLeft then (i - 2) % CountList + 1 else i % CountList + 1].naturalOffset
 				end
 			end
 		end
@@ -142,4 +141,4 @@ function Module.computeRowAnchorOverrides(Frames, p6)
 	return NewRowTops
 end
 
-return Module
+return ViewportAutoplayHelpersModule

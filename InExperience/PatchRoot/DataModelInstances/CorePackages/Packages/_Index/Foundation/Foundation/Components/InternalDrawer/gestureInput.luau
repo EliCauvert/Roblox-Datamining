@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ConnectionModule = require(Foundation.Utility.Wrappers.Connection)
 local DragIntentModule = require(Foundation.Enums.DragIntent)
 local ServicesModule = require(Foundation.Utility.Wrappers.Services)
@@ -9,11 +6,11 @@ local SignalModule = require(Foundation.Utility.Wrappers.Signal)
 local SwipeMathModule = require(script.Parent.swipeMath)
 local UserInputService = ServicesModule.UserInputService
 
-local function isPointerDown(Input): boolean
+local function _(Input): boolean
 	return Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch
 end
 
-local function isOwnHit(Ancestor, Ancestor1, Ancestor2) --[[ Line: 127 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(Ancestor, Ancestor1, Ancestor2)
 	return if Ancestor1 == Ancestor or Ancestor1:IsDescendantOf(Ancestor) then true else Ancestor2 ~= nil and (Ancestor1 == Ancestor2 or Ancestor1:IsDescendantOf(Ancestor2))
 end
 
@@ -39,7 +36,7 @@ return {
 		-- upvalues: ConnectionModule (copy), SignalModule (copy), UserInputService (copy)
 		local ConnectResult = nil
 		
-		local function stopTracking() --[[ Line: 164 | Recovered 1 call inlined by the compiler ]]
+		local function _()
 			-- upvalues: ConnectResult (ref), ConnectionModule (upval)
 			if ConnectResult ~= nil then
 				ConnectionModule.Disconnect(ConnectResult)
@@ -62,15 +59,18 @@ return {
 		end)
 		
 		return function()
-			-- upvalues: ConnectionModule (upval), ConnectResult1 (copy), ConnectResult2 (copy), ConnectResult (ref), stopTracking (copy)
+			-- upvalues: ConnectionModule (upval), ConnectResult1 (copy), ConnectResult2 (copy), ConnectResult (ref)
 			ConnectionModule.Disconnect(ConnectResult1)
 			ConnectionModule.Disconnect(ConnectResult2)
-			stopTracking()
+			
+			if ConnectResult ~= nil then
+				ConnectionModule.Disconnect(ConnectResult)
+				ConnectResult = nil
+			end
 		end
 	end,
-	isForeignHit = function(p1, Ancestor, Ancestor1): boolean
-		-- upvalues: isOwnHit (copy)
-		return Ancestor ~= nil and not isOwnHit(p1, Ancestor, Ancestor1)
+	isForeignHit = function(Ancestor, Ancestor1, Ancestor2): boolean
+		return Ancestor1 ~= nil and not (if Ancestor1 == Ancestor or Ancestor1:IsDescendantOf(Ancestor) then true else Ancestor2 ~= nil and (Ancestor1 == Ancestor2 or Ancestor1:IsDescendantOf(Ancestor2)))
 	end,
 	isInside = function(Frame: Frame, Vector): boolean
 		local AbsolutePosition = Frame.AbsolutePosition
@@ -134,39 +134,40 @@ return {
 		if p1.lastProgress ~= LastProgress then
 			p1.lastProgress = LastProgress
 			Callback(LastProgress)
+			
+			return
 		end
 	end,
-	topGuiAt = function(p1, Vector, Ancestor)
-		-- upvalues: isOwnHit (copy)
-		local PlayerGui = p1:FindFirstAncestorWhichIsA("PlayerGui")
+	topGuiAt = function(Ancestor, Vector, Ancestor1)
+		local PlayerGui = Ancestor:FindFirstAncestorWhichIsA("PlayerGui")
 		
 		if PlayerGui == nil then
-			PlayerGui = p1:FindFirstAncestorWhichIsA("CoreGui")
+			PlayerGui = Ancestor:FindFirstAncestorWhichIsA("CoreGui")
 		end
 		if PlayerGui == nil then
 			return nil
 		end
 		for _, Gui in PlayerGui:GetGuiObjectsAtPosition(Vector.X, Vector.Y) do
-			if typeof(Gui) == "Instance" and Gui:IsA("GuiObject") and (Gui.Active or isOwnHit(p1, Gui, Ancestor)) then
+			if typeof(Gui) == "Instance" and Gui:IsA("GuiObject") and (Gui.Active or (if Gui == Ancestor or Gui:IsDescendantOf(Ancestor) then true else Ancestor1 ~= nil and (Gui == Ancestor1 or Gui:IsDescendantOf(Ancestor1)))) then
 				return Gui
 			end
 		end
 		return nil
 	end,
-	updateClaim = function(p2, p3, p4, p5): boolean
+	updateClaim = function(p1, p2, p3, p4): boolean
 		-- upvalues: DragIntentModule (copy), SwipeMathModule (copy)
-		if p2.intent ~= DragIntentModule.Pending then
+		if p1.intent ~= DragIntentModule.Pending then
 			return false
 		end
-		local ClassifyDragResult = SwipeMathModule.classifyDrag(p3, p4, 8, p5)
+		local ClassifyDragResult = SwipeMathModule.classifyDrag(p2, p3, 8, p4)
 		
 		if ClassifyDragResult == DragIntentModule.Claim then
-			p2.intent = DragIntentModule.Claim
+			p1.intent = DragIntentModule.Claim
 			
 			return true
 		end
 		if ClassifyDragResult == DragIntentModule.Ignore then
-			p2.intent = DragIntentModule.Ignore
+			p1.intent = DragIntentModule.Ignore
 		end
 		return false
 	end

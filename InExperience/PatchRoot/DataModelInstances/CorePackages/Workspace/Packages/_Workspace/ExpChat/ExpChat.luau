@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script.Parent
-local ActionBindableEvent = require(Parent.ExpChatShared).ActionBindableEvent
+﻿local Parent = script.Parent
 
 return {
 	Events = require(script.Events),
 	mountClientApp = require(script.mountClientApp),
-	listenToDispatch = require(script.listenToDispatch)(ActionBindableEvent),
+	listenToDispatch = require(script.listenToDispatch)(require(Parent.ExpChatShared).ActionBindableEvent),
 	GlobalFlags = require(script.GlobalFlags),
 	getExperienceChatVisualConfig = require(script.getExperienceChatVisualConfig),
 	Stores = require(script.Stores),

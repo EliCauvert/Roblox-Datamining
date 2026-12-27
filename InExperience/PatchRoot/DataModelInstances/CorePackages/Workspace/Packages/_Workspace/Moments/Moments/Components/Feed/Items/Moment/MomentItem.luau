@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local AppCompositionModule = require(Parent.AppComposition)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
@@ -15,7 +11,7 @@ local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local Text = FoundationModule.Text
 local View = FoundationModule.View
-local UseCompositionLayoutFunction = AppCompositionModule.useCompositionLayout
+local UseCompositionLayoutFunction = require(Parent.AppComposition).useCompositionLayout
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local GradientBackdrop = MomentsCommonModule.Components.GradientBackdrop
@@ -75,16 +71,8 @@ local function OverlayInfoFrame(p1)
 	local Right = if SafeAreaInsets == nil then 0 else SafeAreaInsets.right
 	local Bottom = if SafeAreaInsets == nil then 0 else SafeAreaInsets.bottom
 	local UseMomentOverlayInsetResult1 = if FFlagMomentsFeedAboveNavBarModule then 0 else UseMomentOverlayInsetResult
-	local NewLargest = math.max(VerticalPadding, Bottom) + UseMomentOverlayInsetResult1
+	local NewMedium = if UseMomentOverlayInsetResult > 0 then UseTokensResult.Padding.Medium + UseMomentOverlayInsetResult1 else math.max(VerticalPadding, Bottom) + UseMomentOverlayInsetResult1
 	
-	if UseMomentOverlayInsetResult > 0 then
-		NewLargest = UseTokensResult.Padding.Medium + UseMomentOverlayInsetResult1
-	end
-	local _UDim = UDim.new(0, NewLargest)
-	
-	if UseMomentOverlayInsetRatioResult ~= nil and UseMomentOverlayInsetResult > 0 then
-		_UDim = MomentOverlayInsetContextModule.mapSlidingInsetPadding(UseMomentOverlayInsetRatioResult, UseMomentOverlayInsetResult, UseTokensResult.Padding.Medium)
-	end
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-bottom gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y",
 		testId = "--moments-info-frame-overlay",
@@ -93,7 +81,7 @@ local function OverlayInfoFrame(p1)
 			top = UDim.new(0, VerticalPadding),
 			left = UDim.new(0, (math.max(HorizontalPadding, Left))),
 			right = UDim.new(0, (math.max(HorizontalPadding, Right))),
-			bottom = _UDim
+			bottom = if UseMomentOverlayInsetRatioResult == nil or UseMomentOverlayInsetResult <= 0 then UDim.new(0, NewMedium) else MomentOverlayInsetContextModule.mapSlidingInsetPadding(UseMomentOverlayInsetRatioResult, UseMomentOverlayInsetResult, UseTokensResult.Padding.Medium)
 		},
 		sizeConstraint = { MaxSize = p1.maxSize },
 		onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged
@@ -122,20 +110,12 @@ return function(p1)
 			-- upvalues: SignalsModule (upval), PostAssetId (copy), MomentsGetPostAssetStoreModule (upval)
 			return SignalsModule.createComputed(function(p2)
 				-- upvalues: PostAssetId (upval), MomentsGetPostAssetStoreModule (upval)
-				if PostAssetId == nil then
-					return nil
-				else
-					return MomentsGetPostAssetStoreModule(false).getCachedPostAsset(PostAssetId).data(p2)
-				end
+				return if PostAssetId == nil then nil else MomentsGetPostAssetStoreModule(false).getCachedPostAsset(PostAssetId).data(p2)
 			end)
 		end, { PostAssetId or false })))
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), UseSignalStateResult (copy), DeriveMomentFromPostModule (upval)
-			if p1.moment == nil or UseSignalStateResult == nil then
-				return nil
-			else
-				return DeriveMomentFromPostModule(p1.moment, UseSignalStateResult)
-			end
+			return if p1.moment == nil or UseSignalStateResult == nil then nil else DeriveMomentFromPostModule(p1.moment, UseSignalStateResult)
 		end, { p1.moment, UseSignalStateResult or false })
 		Moment = UseMemoResult or p1.moment
 		
@@ -167,13 +147,13 @@ return function(p1)
 		end, { p1.data, UseSignalStateResult or false })
 		PostName = if Data == p1.data then nil else `post:{PostAssetId}`
 	end
-	local Enabled = false
+	local v1 = false
 	
 	if FFlagMomentsAvatarLookTryOn then
 		local OpenAvatarLookTryOn = UseMomentsHostFunction().openAvatarLookTryOn
 		local OutfitId = if Data.kind == "experience" then Data.outfitId elseif FFlagMomentsRenderAvatarPostsInFeed and Data.kind == "avatar" and Data.outfit.source.type == "outfit" then Data.outfit.source.id else nil
 		local Id = if FFlagMomentsRenderAvatarPostsInFeed and Data.kind == "avatar" and Data.outfit.source.type == "look" then Data.outfit.source.id else nil
-		Enabled = OpenAvatarLookTryOn ~= nil and (OutfitId ~= nil and OutfitId > 0) or OpenAvatarLookTryOn ~= nil and Id ~= nil
+		v1 = OpenAvatarLookTryOn ~= nil and (OutfitId ~= nil and OutfitId > 0) or OpenAvatarLookTryOn ~= nil and Id ~= nil
 	end
 	if FFlagMomentsComments and VideoLiftContainerModule ~= nil and MediaSurface ~= nil then
 		MediaSurface = ReactModule.createElement(VideoLiftContainerModule, { feedItemId = Data.feedItemId }, MediaSurface)
@@ -183,34 +163,10 @@ return function(p1)
 	if FFlagMomentsFeedMuteIxpEnabledModule and SharedFlagsModule.FFlagEnableArgus then
 		UseFeedMuteExposureModule()
 	end
-	local OnOpenComments = nil
-	
-	if FFlagMomentsComments and UseCommentsEventsModule ~= nil then
-		local UseMomentsSessionResult = UseMomentsSessionFunction()
-		OnOpenComments = UseCommentsEventsModule(if Moment == nil then nil else Moment.recommendationMetadata, UseMomentsSessionResult.getMomentsSessionId, Data.contentType)
-	end
+	local UseCommentsEventsModuleResult = if FFlagMomentsComments and UseCommentsEventsModule ~= nil then UseCommentsEventsModule(if Moment == nil then nil else Moment.recommendationMetadata, UseMomentsSessionFunction().getMomentsSessionId, Data.contentType) else nil
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UDim2.fromScale(1, 0))
 	local ScaledXLarge = 2 * UseTokensResult.Padding.XLarge
-	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseBindingResult2 (copy), ScaledXLarge (copy)
-		UseBindingResult2(UDim2.new(1, 0, 0, Frame.AbsoluteSize.Y + ScaledXLarge))
-	end, { ScaledXLarge })
-	local Element = ReactModule.createElement(OverlayInfoFrame, {
-		horizontalPadding = Margin,
-		verticalPadding = UseTokensResult.Padding.XLarge,
-		safeAreaInsets = UseDeviceInsetsResult1,
-		maxSize = MomentLayoutModule.BOTTOM_UI_MAX_SIZE,
-		onAbsoluteSizeChanged = UseResult
-	}, {
-		TopContent = ReactModule.createElement(TopContentModule, {
-			LayoutOrder = NextOrder(),
-			moment = Moment,
-			onOpenComments = OnOpenComments
-		}),
-		Scrubber = if IsIsStaticMedia then nil else ReactModule.createElement(ScrubberModule, { LayoutOrder = NextOrder() }),
-		CallToAction = if FFlagMomentsRenderAvatarPostsInFeed and Data.kind == "avatar" and not Enabled then nil else ReactModule.createElement(if Enabled then AvatarActionBarModule else CallToActionModule, { LayoutOrder = NextOrder() })
-	})
-	local Element1 = ReactModule.createElement(MomentContextModule.Provider, { data = Data, dataVersion = PostName }, {
+	local Element = ReactModule.createElement(MomentContextModule.Provider, { data = Data, dataVersion = PostName }, {
 		Root = ReactModule.createElement(View, {
 			testId = "--moments-item-root",
 			LayoutOrder = p1.layoutOrder,
@@ -245,7 +201,24 @@ return function(p1)
 					color3 = UseTokensResult.Color.Common.Scrim.Color3,
 					size = UseBindingResult
 				}),
-				InfoFrame = Element
+				InfoFrame = ReactModule.createElement(OverlayInfoFrame, {
+					horizontalPadding = Margin,
+					verticalPadding = UseTokensResult.Padding.XLarge,
+					safeAreaInsets = UseDeviceInsetsResult1,
+					maxSize = MomentLayoutModule.BOTTOM_UI_MAX_SIZE,
+					onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+						-- upvalues: UseBindingResult2 (copy), ScaledXLarge (copy)
+						UseBindingResult2(UDim2.new(1, 0, 0, Frame.AbsoluteSize.Y + ScaledXLarge))
+					end, { ScaledXLarge })
+				}, {
+					TopContent = ReactModule.createElement(TopContentModule, {
+						LayoutOrder = NextOrder(),
+						moment = Moment,
+						onOpenComments = UseCommentsEventsModuleResult
+					}),
+					Scrubber = if IsIsStaticMedia then nil else ReactModule.createElement(ScrubberModule, { LayoutOrder = NextOrder() }),
+					CallToAction = if FFlagMomentsRenderAvatarPostsInFeed and Data.kind == "avatar" and not v1 then nil else ReactModule.createElement(if v1 then AvatarActionBarModule else CallToActionModule, { LayoutOrder = NextOrder() })
+				})
 			}),
 			PlaybackIndicator = if IsIsStaticMedia and not FFlagMomentsAvatarPostPlaybackIndicatorModule then if GetFeedMuteVariantModule() == "PlayButton" then ReactModule.createElement(StaticMomentMuteToggleModule) else nil else ReactModule.createElement(PlaybackToggleIndicatorModule),
 			ReactionExplosionLayer = ReactModule.createElement(ReactionExplosionLayerModule)
@@ -254,7 +227,7 @@ return function(p1)
 	})
 	
 	if FFlagMomentsFixOverlayRemountImpressionsModule then
-		Element1 = ReactModule.createElement(MomentImpressionMemoryModule.Provider, nil, Element1)
+		Element = ReactModule.createElement(MomentImpressionMemoryModule.Provider, nil, Element)
 	end
-	return ReactModule.createElement(ReactionEffectsContextModule.Provider, nil, Element1)
+	return ReactModule.createElement(ReactionEffectsContextModule.Provider, nil, Element)
 end

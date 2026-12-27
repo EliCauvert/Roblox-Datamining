@@ -1,28 +1,25 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
+﻿local list = { "-inf", "-inf", "inf", "inf" }
+local list1 = { 0, 0 }
+local list2 = { 0, 0, 0, 0 }
 
-local List = { "-inf", "-inf", "inf", "inf" }
-local List1 = { 0, 0 }
-local List2 = { 0, 0, 0, 0 }
-
-local function roundToDecimalPrecision(A: number): number --[[ Line: 20 | Recovered 1 call inlined by the compiler ]]
-	return if A >= 0 then math.floor(A * 100000 + 0.5) / 100000 else math.ceil(A * 100000 - 0.5) / 100000
+local function _(p1: number): number
+	return if p1 >= 0 then math.floor(p1 * 100000 + 0.5) / 100000 else math.ceil(p1 * 100000 - 0.5) / 100000
 end
 
 local function applyNumericPrecision(List: number)
-	-- upvalues: applyNumericPrecision (copy), roundToDecimalPrecision (copy)
+	-- upvalues: applyNumericPrecision (copy)
 	if typeof(List) == "number" then
-		return roundToDecimalPrecision(List)
+		return if List >= 0 then math.floor(List * 100000 + 0.5) / 100000 else math.ceil(List * 100000 - 0.5) / 100000
 	end
 	if typeof(List) ~= "table" then
 		return List
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in List do
-		T[i] = applyNumericPrecision(Value)
+	for i, value in List do
+		t[i] = applyNumericPrecision(value)
 	end
-	return T
+	return t
 end
 
 local function toVectorCode(Entry): number?
@@ -34,15 +31,15 @@ local function toVectorCode(Entry): number?
 	if CountEntry == 4 and Entry[1] == "-inf" and Entry[2] == "-inf" and Entry[3] == "inf" and Entry[4] == "inf" then
 		return 0
 	end
-	for _, Value in Entry do
-		if typeof(Value) ~= "number" or Value ~= 0 then
+	for _, value in Entry do
+		if typeof(value) ~= "number" or value ~= 0 then
 			return nil
 		end
 	end
 	return if CountEntry == 2 then 1 else 2
 end
 
-local function getSchemaName(Text, p1: number): string --[[ Line: 62 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Text, p1: number): string
 	local I = "s_"
 	local ValueType = typeof(p1)
 	
@@ -59,90 +56,90 @@ local function getSchemaName(Text, p1: number): string --[[ Line: 62 | Recovered
 end
 
 local function compressPackedProperties(List): string
-	local A = 0
+	local v1 = 0
 	
-	for i, Value in List do
-		if Value ~= "" then
-			A = i
+	for i, value in List do
+		if value ~= "" then
+			v1 = i
 		end
 	end
-	if A == 0 then
+	if v1 == 0 then
 		return ""
 	end
 	local List1 = {}
-	local B = 1
-	while B <= A do
-		if List[B] ~= "" then
-			table.insert(List1, List[B])
-			B += 1
+	local Count = 1
+	while Count <= v1 do
+		if List[Count] ~= "" then
+			table.insert(List1, List[Count])
+			Count += 1
 			continue
 		end
-		local C: number = B
-		while C <= A and List[C] == "" do
-			C += 1
+		local Count1: number = Count
+		while Count1 <= v1 and List[Count1] == "" do
+			Count1 += 1
 		end
-		local D = C - B
+		local CountDelta = Count1 - Count
 		
-		if D > 2 then
-			table.insert(List1, "-" .. tostring(D))
+		if CountDelta > 2 then
+			table.insert(List1, "-" .. tostring(CountDelta))
 		else
-			for _ = 1, D do
+			for _ = 1, CountDelta do
 				table.insert(List1, "")
 			end
 		end
-		B = C
+		Count = Count1
 	end
 	return table.concat(List1, ",")
 end
 
 local function collectSchema(p1)
-	local T = {}
+	local t = {}
 	
 	local function collectProperties(p2)
-		-- upvalues: T (copy), collectProperties (copy)
-		for i, Property in p2.Properties do
-			if Property ~= nil then
+		-- upvalues: t (copy), collectProperties (copy)
+		for i, property in p2.Properties do
+			if property ~= nil then
 				local I = "s_"
-				local ValueType = typeof(Property)
+				local ValueType = typeof(property)
 				
 				if ValueType == "boolean" then
 					I = "b_"
 				end
 				if ValueType == "number" then
-					I = if Property % 1 == 0 then "i_" else "n_"
+					I = if property % 1 == 0 then "i_" else "n_"
 				end
 				if ValueType == "table" then
 					I = "v_"
 				end
-				T[I .. i] = true
+				t[I .. i] = true
 			end
 		end
-		for _, Child in p2.Children do
-			collectProperties(Child)
+		for _, child in p2.Children do
+			collectProperties(child)
 		end
 	end
 	
 	collectProperties(p1)
 	local List = {}
 	
-	for i, _ in T do
+	for i, _ in t do
 		table.insert(List, i)
 	end
 	table.sort(List)
-	local T1 = {}
+	local t1 = {}
 	
-	for i1, Value in List do
-		T1[Value] = i1
+	for i1, value in List do
+		t1[value] = i1
 	end
-	return List, T1
+	return List, t1
 end
 
 return function(p3)
-	-- upvalues: collectSchema (copy), List (copy), List1 (copy), List2 (copy), toVectorCode (copy), applyNumericPrecision (copy), compressPackedProperties (copy), getSchemaName (copy)
+	-- upvalues: collectSchema (copy), list (copy), list1 (copy), list2 (copy), toVectorCode (copy), applyNumericPrecision (copy), compressPackedProperties (copy)
 	local CollectSchemaResult, CollectSchemaResult2 = collectSchema(p3)
-	local Indexes = {}
-	local Map = { [0] = List, [1] = List1, [2] = List2 }
-	local Index = 3
+	local t = {}
+	local Mappings = { [0] = list, [1] = list1, [2] = list2 }
+	local Count = 3
 	
 	local function serializeMappingValue(List): string
 		-- upvalues: serializeMappingValue (copy)
@@ -171,9 +168,9 @@ return function(p3)
 		end
 		local List1 = {}
 		
-		for i, Value in List do
-			if typeof(i) ~= "number" or i < 1 or CountList < i or i % 1 ~= 0 then
-				table.insert(List1, serializeMappingValue(i) .. "=" .. serializeMappingValue(Value))
+		for i1, value in List do
+			if typeof(i1) ~= "number" or i1 < 1 or CountList < i1 or i1 % 1 ~= 0 then
+				table.insert(List1, serializeMappingValue(i1) .. "=" .. serializeMappingValue(value))
 			end
 		end
 		table.sort(List1)
@@ -182,7 +179,7 @@ return function(p3)
 	end
 	
 	local function mapValue(p4)
-		-- upvalues: toVectorCode (upval), serializeMappingValue (copy), Indexes (copy), Map (copy), Index (ref)
+		-- upvalues: toVectorCode (upval), serializeMappingValue (copy), t (copy), Mappings (copy), Count (ref)
 		if typeof(p4) == "table" then
 			local VectorCode = toVectorCode(p4)
 			
@@ -191,62 +188,74 @@ return function(p3)
 			end
 		end
 		local SerializeMappingValueResult = serializeMappingValue(p4)
-		local Index1 = Indexes[SerializeMappingValueResult]
+		local Entry = t[SerializeMappingValueResult]
 		
-		if Index1 ~= nil then
-			return Index1
+		if Entry ~= nil then
+			return Entry
 		end
-		while Map[Index] ~= nil do
-			Index += 1
+		while Mappings[Count] ~= nil do
+			Count += 1
 		end
-		local Index2: number = Index
-		Index += 1
-		Indexes[SerializeMappingValueResult] = Index2
-		Map[Index2] = p4
+		local Count1: number = Count
+		Count += 1
+		t[SerializeMappingValueResult] = Count1
+		Mappings[Count1] = p4
 		
-		return Index2
+		return Count1
 	end
 	
-	local function encodeProperties(List)
-		-- upvalues: CollectSchemaResult (copy), CollectSchemaResult2 (copy), mapValue (copy), applyNumericPrecision (upval), compressPackedProperties (upval), getSchemaName (upval)
-		local T = {}
+	local function encodeProperties(Properties)
+		-- upvalues: CollectSchemaResult (copy), CollectSchemaResult2 (copy), mapValue (copy), applyNumericPrecision (upval), compressPackedProperties (upval)
+		local t = {}
 		
 		for i = 1, #CollectSchemaResult do
-			T[i] = ""
+			t[i] = ""
 		end
-		for i, Value in List do
-			if Value ~= nil then
-				local CollectSchemaResultEntry = CollectSchemaResult2[getSchemaName(i, Value)]
+		for i1, property in Properties do
+			if property ~= nil then
+				local I = "s_"
+				local ValueType = typeof(property)
+				
+				if ValueType == "boolean" then
+					I = "b_"
+				end
+				if ValueType == "number" then
+					I = if property % 1 == 0 then "i_" else "n_"
+				end
+				if ValueType == "table" then
+					I = "v_"
+				end
+				local CollectSchemaResultEntry = CollectSchemaResult2[I .. i1]
 				
 				if CollectSchemaResultEntry ~= nil then
-					T[CollectSchemaResultEntry] = tostring((mapValue((applyNumericPrecision(Value)))))
+					t[CollectSchemaResultEntry] = tostring((mapValue((applyNumericPrecision(property)))))
 				end
 			end
 		end
-		return compressPackedProperties(T)
+		return compressPackedProperties(t)
 	end
 	
-	local List3 = {}
-	local Count = 1
+	local List = {}
+	local Count1 = 1
 	
 	local function appendNode(p5, ParentId)
-		-- upvalues: Count (ref), encodeProperties (copy), List3 (copy), appendNode (copy)
-		local Id: number = Count
-		Count += 1
-		local Data = {
+		-- upvalues: Count1 (ref), encodeProperties (copy), List (copy), appendNode (copy)
+		local Id: number = Count1
+		Count1 += 1
+		local config = {
 			id = Id,
 			parentId = ParentId,
 			p = encodeProperties(p5.Properties)
 		}
-		local Text: string = `{Data.id},{Data.parentId}`
+		local Text: string = `{config.id},{config.parentId}`
 		
-		if Data.p ~= "" then
-			Text ..= `,{Data.p}`
+		if config.p ~= "" then
+			Text ..= `,{config.p}`
 		end
-		table.insert(List3, Text)
+		table.insert(List, Text)
 		
-		for _, Child in p5.Children do
-			appendNode(Child, Id)
+		for _, child in p5.Children do
+			appendNode(child, Id)
 		end
 	end
 	
@@ -256,14 +265,14 @@ return function(p3)
 	if EncodePropertiesResult ~= "" then
 		Text ..= `,{EncodePropertiesResult}`
 	end
-	table.insert(List3, Text)
+	table.insert(List, Text)
 	
-	for _, Child in p3.Children do
-		appendNode(Child, 0)
+	for _, child in p3.Children do
+		appendNode(child, 0)
 	end
 	return {
-		mappings = Map,
-		root = table.concat(List3, "\n"),
+		mappings = Mappings,
+		root = table.concat(List, "\n"),
 		schema = CollectSchemaResult
 	}
 end

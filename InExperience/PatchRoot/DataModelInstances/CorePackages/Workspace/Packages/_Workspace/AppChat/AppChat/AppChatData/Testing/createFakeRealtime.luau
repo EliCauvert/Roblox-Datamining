@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local RobloxEventReceiver = require(AppChat.Parent.RealtimeDelivery).RobloxEventReceiver
 local CreateRealtimePortModule = require(AppChat.AppChatData.Ports.createRealtimePort)
@@ -27,8 +24,8 @@ local function createEngineSignal()
 		end,
 		Fire = function(_, ...)
 			-- upvalues: List (copy)
-			for _, Value in table.clone(List) do
-				Value(...)
+			for _, value in table.clone(List) do
+				value(...)
 			end
 		end
 	}
@@ -36,19 +33,19 @@ end
 
 return function()
 	-- upvalues: createEngineSignal (copy), CreateRealtimePortModule (copy), RobloxEventReceiver (copy), HttpService (copy)
-	local Data = {
+	local config = {
 		RobloxEventReceived = createEngineSignal(),
 		RobloxConnectionChanged = createEngineSignal()
 	}
 	
 	return {
 		port = CreateRealtimePortModule(function()
-			-- upvalues: RobloxEventReceiver (upval), Data (copy)
-			return RobloxEventReceiver.new(Data)
+			-- upvalues: RobloxEventReceiver (upval), config (copy)
+			return RobloxEventReceiver.new(config)
 		end),
 		push = function(Namespace, Input)
-			-- upvalues: Data (copy), HttpService (upval)
-			Data.RobloxEventReceived:Fire({
+			-- upvalues: config (copy), HttpService (upval)
+			config.RobloxEventReceived:Fire({
 				namespace = Namespace,
 				detail = HttpService:JSONEncode(Input)
 			})

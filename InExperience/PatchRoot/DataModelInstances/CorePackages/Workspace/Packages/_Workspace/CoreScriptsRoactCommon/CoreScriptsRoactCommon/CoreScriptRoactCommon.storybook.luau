@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local CoreScriptsRoactCommon = script:FindFirstAncestor("CoreScriptsRoactCommon")
+﻿local CoreScriptsRoactCommon = script:FindFirstAncestor("CoreScriptsRoactCommon")
 local Parent = CoreScriptsRoactCommon.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -10,7 +7,7 @@ local LocalizationProvider = require(Parent.Localization).LocalizationProvider
 local FoundationStorybookMiddlewareModule = require(script.Parent.FoundationStorybookMiddleware)
 local EnUs = Localization.new("en-us")
 
-local function wrapWithProviders(p1)
+local function _(p1)
 	-- upvalues: ReactModule (copy), LocalizationProvider (copy), EnUs (copy)
 	return function(p2)
 		-- upvalues: ReactModule (upval), LocalizationProvider (upval), EnUs (upval), p1 (copy)

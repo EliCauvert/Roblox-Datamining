@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local AssetService = game:GetService("AssetService")
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -50,14 +47,14 @@ local function copyMeshPart(Object, RenderMeshes, MeshTexture)
 	MeshPartAsync.Size = Object.Size
 	MeshPartAsync.CFrame = Object.CFrame
 	
-	for _, Child in Object:GetChildren() do
-		if (Child:IsA("Attachment") or Child:IsA("FaceControls")) and (not R15plusUtilsModule.checkFlagEnabledForAllowHrd() or not Child:IsA("Bone")) then
-			Child:Clone().Parent = MeshPartAsync
+	for _, child in Object:GetChildren() do
+		if (child:IsA("Attachment") or child:IsA("FaceControls")) and (not R15plusUtilsModule.checkFlagEnabledForAllowHrd() or not child:IsA("Bone")) then
+			child:Clone().Parent = MeshPartAsync
 		end
 	end
 	if R15plusUtilsModule.checkFlagEnabledForAllowHrd() then
-		for ChildName, Value in R15plusUtilsModule.getNameWhitelistOfClassInSchema(R15plusUtilsModule.getAvatarBoneSchema(Object.Name), "Attachment") do
-			if Value and MeshPartAsync:FindFirstChild(ChildName) == nil then
+		for ChildName, value in R15plusUtilsModule.getNameWhitelistOfClassInSchema(R15plusUtilsModule.getAvatarBoneSchema(Object.Name), "Attachment") do
+			if value and MeshPartAsync:FindFirstChild(ChildName) == nil then
 				local ChildName1 = Object:FindFirstChild(ChildName, true)
 				local MeshPartAsyncCFrame = if ChildName1 == nil then MeshPartAsync.CFrame else ChildName1.WorldCFrame
 				local Attachment = Instance.new("Attachment")

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local NotificationsUpsell = script:FindFirstAncestor("NotificationsUpsell")
 local Parent = NotificationsUpsell.Parent
 local PermissionsProtocol = require(Parent.PermissionsProtocol).PermissionsProtocol
@@ -16,7 +13,7 @@ local Keys = {
 	CAN_OPEN_NOTIFICATION_SETTINGS = "canOpenNotificationSettings",
 	ANDROID_SDK_LEVEL = "androidSdkLevel"
 }
-local Module = {
+local BuildPushPermissionClientAttributesModule = {
 	Keys = Keys,
 	UNKNOWN = "UNKNOWN",
 	_getPlatform = function()
@@ -27,47 +24,47 @@ local Module = {
 	_systemInfoProtocol = SystemInfoProtocol
 }
 
-local function toAttributeValue(SystemVersion) --[[ Line: 44 | Recovered 3 calls inlined by the compiler ]]
-	return if typeof(SystemVersion) == "string" and SystemVersion ~= "" then SystemVersion else "UNKNOWN"
+local function _(p1)
+	return if typeof(p1) == "string" and p1 ~= "" then p1 else "UNKNOWN"
 end
 
-local function getField(p1, p2) --[[ Line: 48 | Recovered 4 calls inlined by the compiler ]]
+local _ = function(p1, p2)
 	return if typeof(p1) == "table" then p1[p2] else nil
 end
 
-local function getPlatform()
-	-- upvalues: Module (copy)
-	local Success, Result = pcall(Module._getPlatform)
+local _ = function()
+	-- upvalues: BuildPushPermissionClientAttributesModule (copy)
+	local Success, Result = pcall(BuildPushPermissionClientAttributesModule._getPlatform)
 	
 	return if Success then Result else nil
 end
 
-local function readCanOpenNotificationSettings(): string
-	-- upvalues: Module (copy)
-	local Success, Result = pcall(Module._permissionsProtocol.isOpenNotificationSettingsSupported)
+local _ = function(): string
+	-- upvalues: BuildPushPermissionClientAttributesModule (copy)
+	local Success, Result = pcall(BuildPushPermissionClientAttributesModule._permissionsProtocol.isOpenNotificationSettingsSupported)
 	
 	return if Success then if Result == true then "true" else "false" else "UNKNOWN"
 end
 
-local function readAndroidSdkLevel()
-	-- upvalues: Module (copy), toAttributeValue (copy)
-	local SystemInfoProtocol = Module._systemInfoProtocol
+local _ = function()
+	-- upvalues: BuildPushPermissionClientAttributesModule (copy)
+	local SystemInfoProtocol = BuildPushPermissionClientAttributesModule._systemInfoProtocol
 	local Success, Result = pcall(function()
 		-- upvalues: SystemInfoProtocol (copy)
 		return SystemInfoProtocol.default:getSystemInfo({ SystemInfoProtocol.InfoNames.SYSTEM_VERSION })
 	end)
 	local SystemVersion = if Success and typeof(Result) == "table" then Result.systemVersion else nil
 	
-	return toAttributeValue(SystemVersion)
+	return if typeof(SystemVersion) == "string" and SystemVersion ~= "" then SystemVersion else "UNKNOWN"
 end
 
 local function settleWithin(Read)
-	-- upvalues: PromiseModule (copy), FIntStreamPushPermissionClientAttributesTimeoutMsModule (copy), toAttributeValue (copy)
+	-- upvalues: PromiseModule (copy), FIntStreamPushPermissionClientAttributesTimeoutMsModule (copy)
 	return PromiseModule.new(function(Callback)
-		-- upvalues: PromiseModule (upval), Read (copy), FIntStreamPushPermissionClientAttributesTimeoutMsModule (upval), toAttributeValue (upval)
+		-- upvalues: PromiseModule (upval), Read (copy), FIntStreamPushPermissionClientAttributesTimeoutMsModule (upval)
 		PromiseModule.try(Read):andThen(function(Result)
-			-- upvalues: Callback (copy), toAttributeValue (upval)
-			Callback(toAttributeValue(Result))
+			-- upvalues: Callback (copy)
+			Callback(if typeof(Result) == "string" and Result ~= "" then Result else "UNKNOWN")
 		end, function()
 			-- upvalues: Callback (copy)
 			Callback("UNKNOWN")
@@ -76,90 +73,86 @@ local function settleWithin(Read)
 	end)
 end
 
-function Module.build()
-	-- upvalues: Module (copy), PromiseModule (copy), Keys (copy), settleWithin (copy), toAttributeValue (copy), getField (copy)
-	local Success, Result = pcall(Module._getPlatform)
+function BuildPushPermissionClientAttributesModule.build()
+	-- upvalues: BuildPushPermissionClientAttributesModule (copy), PromiseModule (copy), Keys (copy), settleWithin (copy)
+	local Success, Result = pcall(BuildPushPermissionClientAttributesModule._getPlatform)
 	local Result1 = if Success then Result else nil
 	local IsResultMatch = Result1 == Enum.Platform.Android
 	
 	if Result1 ~= Enum.Platform.IOS and not IsResultMatch then
 		return PromiseModule.resolve({})
 	end
-	local PermissionsProtocol = Module._permissionsProtocol
-	local List = { PermissionsProtocol.Permissions.POST_NOTIFICATIONS }
-	local Success1, Result2 = pcall(Module._permissionsProtocol.isOpenNotificationSettingsSupported)
+	local PermissionsProtocol = BuildPushPermissionClientAttributesModule._permissionsProtocol
+	local list = { PermissionsProtocol.Permissions.POST_NOTIFICATIONS }
+	local Success1, Result2 = pcall(BuildPushPermissionClientAttributesModule._permissionsProtocol.isOpenNotificationSettingsSupported)
 	local True: string = if Success1 then if Result2 == true then "true" else "false" else "UNKNOWN"
-	local Map = { [Keys.CAN_OPEN_NOTIFICATION_SETTINGS] = True }
+	local config = { [Keys.CAN_OPEN_NOTIFICATION_SETTINGS] = True }
 	
 	if IsResultMatch then
-		local AndroidSdkLevel = Keys.ANDROID_SDK_LEVEL
-		local SystemInfoProtocol = Module._systemInfoProtocol
+		local ANDROIDSDKLEVEL = Keys.ANDROID_SDK_LEVEL
+		local SystemInfoProtocol = BuildPushPermissionClientAttributesModule._systemInfoProtocol
 		local Success2, Result3 = pcall(function()
 			-- upvalues: SystemInfoProtocol (copy)
 			return SystemInfoProtocol.default:getSystemInfo({ SystemInfoProtocol.InfoNames.SYSTEM_VERSION })
 		end)
 		local SystemVersion = if Success2 and typeof(Result3) == "table" then Result3.systemVersion else nil
-		Map[AndroidSdkLevel] = toAttributeValue(SystemVersion)
+		config[ANDROIDSDKLEVEL] = if typeof(SystemVersion) == "string" and SystemVersion ~= "" then SystemVersion else "UNKNOWN"
 	end
-	local List1 = {
+	local List = {
 		{
 			key = Keys.PERMISSION_STATUS,
 			read = function()
-				-- upvalues: PermissionsProtocol (copy), List (copy), getField (upval)
-				return PermissionsProtocol.default:hasPermissions(List):andThen(function(Result)
-					-- upvalues: getField (upval)
-					return getField(Result, "status")
+				-- upvalues: PermissionsProtocol (copy), list (copy)
+				return PermissionsProtocol.default:hasPermissions(list):andThen(function(Result)
+					return if typeof(Result) == "table" then Result.status else nil
 				end)
 			end
 		},
 		{
 			key = Keys.UPSELL_STATUS,
 			read = function()
-				-- upvalues: PermissionsProtocol (copy), List (copy), getField (upval)
-				return PermissionsProtocol.default:shouldShowUpsell(List):andThen(function(Result)
-					-- upvalues: getField (upval)
-					return getField(Result, "upsellStatus")
+				-- upvalues: PermissionsProtocol (copy), list (copy)
+				return PermissionsProtocol.default:shouldShowUpsell(list):andThen(function(Result)
+					return if typeof(Result) == "table" then Result.upsellStatus else nil
 				end)
 			end
 		},
 		{
 			key = Keys.RATIONALE_STATUS,
 			read = function()
-				-- upvalues: PermissionsProtocol (copy), List (copy), getField (upval)
-				return PermissionsProtocol.default:shouldShowRationale(List):andThen(function(Result)
-					-- upvalues: getField (upval)
-					return getField(Result, "upsellStatus")
+				-- upvalues: PermissionsProtocol (copy), list (copy)
+				return PermissionsProtocol.default:shouldShowRationale(list):andThen(function(Result)
+					return if typeof(Result) == "table" then Result.upsellStatus else nil
 				end)
 			end
 		}
 	}
 	
 	if IsResultMatch and True == "true" then
-		table.insert(List1, {
+		table.insert(List, {
 			key = Keys.PUSH_NOTIFICATIONS_ENABLED,
 			read = function()
-				-- upvalues: PermissionsProtocol (copy), getField (upval)
+				-- upvalues: PermissionsProtocol (copy)
 				return PermissionsProtocol.default:getPushNotificationsEnabled():andThen(function(Result)
-					-- upvalues: getField (upval)
-					local Enabled = getField(Result, "enabled")
+					local Enabled = if typeof(Result) == "table" then Result.enabled else nil
 					
 					return if Enabled == true then "true" elseif Enabled == false then "false" else nil
 				end)
 			end
 		})
 	end
-	local List2 = {}
+	local List1 = {}
 	
-	for _, Value in List1 do
-		table.insert(List2, settleWithin(Value.read))
+	for _, value in List do
+		table.insert(List1, settleWithin(value.read))
 	end
-	return PromiseModule.all(List2):andThen(function(Result)
-		-- upvalues: List1 (copy), Map (copy)
-		for i, Value in List1 do
-			Map[Value.key] = Result[i]
+	return PromiseModule.all(List1):andThen(function(Result)
+		-- upvalues: List (copy), config (copy)
+		for i, value in List do
+			config[value.key] = Result[i]
 		end
-		return Map
+		return config
 	end)
 end
 
-return Module
+return BuildPushPermissionClientAttributesModule

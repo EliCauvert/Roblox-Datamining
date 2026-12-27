@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local FakeInstanceModule = require(script.Parent.FakeInstance)
+﻿local FakeInstanceModule = require(script.Parent.FakeInstance)
 local CreateFakeSignalModule = require(script.Parent.createFakeSignal)
-local Module = {
+local FakeAvatarModule = {
 	createTrack = function(Animation, p1)
 		-- upvalues: CreateFakeSignalModule (copy)
-		local p2 = p1 or {}
+		local P1 = p1 or {}
 		
 		return {
 			Priority = nil,
@@ -15,12 +12,12 @@ local Module = {
 			playCount = 0,
 			stopCount = 0,
 			Animation = Animation,
-			Looped = p2.looped or false,
+			Looped = P1.looped or false,
 			Stopped = CreateFakeSignalModule(),
 			KeyframeReached = CreateFakeSignalModule(),
-			_className = p2.className or "AnimationTrack",
-			IsA = function(p3, ClassName): boolean
-				return ClassName == p3._className
+			_className = P1.className or "AnimationTrack",
+			IsA = function(p2, ClassName): boolean
+				return ClassName == p2._className
 			end,
 			Play = function(Track)
 				Track.IsPlaying = true
@@ -30,8 +27,8 @@ local Module = {
 				Track.IsPlaying = false
 				Track.stopCount += 1
 			end,
-			Destroy = function(p3)
-				p3.destroyed = true
+			Destroy = function(p2)
+				p2.destroyed = true
 			end,
 			finish = function(Track)
 				Track.IsPlaying = false
@@ -41,16 +38,16 @@ local Module = {
 	end
 }
 
-function Module.createAnimator()
-	-- upvalues: FakeInstanceModule (copy), CreateFakeSignalModule (copy), Module (copy)
+function FakeAvatarModule.createAnimator()
+	-- upvalues: FakeInstanceModule (copy), CreateFakeSignalModule (copy), FakeAvatarModule (copy)
 	local Animator = FakeInstanceModule.new("Animator")
 	Animator.loadedTracks = {}
 	Animator.coreScriptTracks = {}
 	Animator.AnimationStreamTrackPlayed = CreateFakeSignalModule()
 	
 	function Animator.LoadAnimation(p1, Animation)
-		-- upvalues: Module (upval)
-		local Track = Module.createTrack(Animation)
+		-- upvalues: FakeAvatarModule (upval)
+		local Track = FakeAvatarModule.createTrack(Animation)
 		table.insert(p1.loadedTracks, Track)
 		
 		return Track
@@ -63,7 +60,7 @@ function Module.createAnimator()
 	return Animator
 end
 
-function Module.createHumanoid()
+function FakeAvatarModule.createHumanoid()
 	-- upvalues: FakeInstanceModule (copy), CreateFakeSignalModule (copy)
 	local Humanoid = FakeInstanceModule.new("Humanoid")
 	Humanoid.EmoteTriggered = CreateFakeSignalModule()
@@ -76,18 +73,17 @@ function Module.createHumanoid()
 	return Humanoid
 end
 
-function Module.createChatEmoteTrack(Text)
-	-- upvalues: FakeInstanceModule (copy), Module (copy)
-	local StringValue = FakeInstanceModule.new("StringValue", Text)
+function FakeAvatarModule.createChatEmoteTrack(Text)
+	-- upvalues: FakeInstanceModule (copy), FakeAvatarModule (copy)
 	local Animation = FakeInstanceModule.new("Animation", Text .. "Anim")
-	Animation:setParent(StringValue)
-	local Track = Module.createTrack(Animation)
+	Animation:setParent((FakeInstanceModule.new("StringValue", Text)))
+	local Track = FakeAvatarModule.createTrack(Animation)
 	Track.IsPlaying = true
 	
 	return Track
 end
 
-function Module.createMoodFolder(Mood)
+function FakeAvatarModule.createMoodFolder(Mood)
 	-- upvalues: FakeInstanceModule (copy)
 	local StringValue = FakeInstanceModule.new("StringValue", "mood")
 	local Animation = nil
@@ -99,47 +95,47 @@ function Module.createMoodFolder(Mood)
 	return StringValue, Animation
 end
 
-function Module.createCharacter(p1)
-	-- upvalues: FakeInstanceModule (copy), Module (copy)
-	local p2 = p1 or {}
+function FakeAvatarModule.createCharacter(p1)
+	-- upvalues: FakeInstanceModule (copy), FakeAvatarModule (copy)
+	local P14 = p1 or {}
 	local Model = FakeInstanceModule.new("Model", "Character")
-	local Data = {
+	local config = {
 		model = Model,
 		head = FakeInstanceModule.new("MeshPart", "Head")
 	}
 	
-	if p2.faceControls ~= false then
-		Data.faceControls = FakeInstanceModule.new("FaceControls")
-		Data.faceControls:setParent(Data.head)
+	if P14.faceControls ~= false then
+		config.faceControls = FakeInstanceModule.new("FaceControls")
+		config.faceControls:setParent(config.head)
 	end
-	Data.head:setParent(Model)
+	config.head:setParent(Model)
 	
-	if p2.humanoid ~= false then
-		Data.humanoid = Module.createHumanoid()
+	if P14.humanoid ~= false then
+		config.humanoid = FakeAvatarModule.createHumanoid()
 		
-		if p2.animator ~= false then
-			Data.animator = Module.createAnimator()
-			Data.animator:setParent(Data.humanoid)
+		if P14.animator ~= false then
+			config.animator = FakeAvatarModule.createAnimator()
+			config.animator:setParent(config.humanoid)
 		end
-		Data.humanoid:setParent(Model)
+		config.humanoid:setParent(Model)
 	end
-	if p2.animate ~= false then
-		Data.animate = FakeInstanceModule.new("LocalScript", "Animate")
+	if P14.animate ~= false then
+		config.animate = FakeInstanceModule.new("LocalScript", "Animate")
 		
-		if p2.moodsEnabled then
-			FakeInstanceModule.new("BoolValue", "MoodsEnabled"):setParent(Data.animate)
+		if P14.moodsEnabled then
+			FakeInstanceModule.new("BoolValue", "MoodsEnabled"):setParent(config.animate)
 		end
-		if p2.mood ~= false then
-			Data.moodFolder, Data.moodAnimation = Module.createMoodFolder(p2.mood or "Mood")
-			Data.moodFolder:setParent(Data.animate)
+		if P14.mood ~= false then
+			config.moodFolder, config.moodAnimation = FakeAvatarModule.createMoodFolder(P14.mood or "Mood")
+			config.moodFolder:setParent(config.animate)
 		end
-		Data.animate:setParent(Model)
+		config.animate:setParent(Model)
 	end
-	return Data
+	return config
 end
 
-function Module.createLocalPlayer()
+function FakeAvatarModule.createLocalPlayer()
 	return { UserId = 1, Name = "LocalPlayer", Character = nil }
 end
 
-return Module
+return FakeAvatarModule

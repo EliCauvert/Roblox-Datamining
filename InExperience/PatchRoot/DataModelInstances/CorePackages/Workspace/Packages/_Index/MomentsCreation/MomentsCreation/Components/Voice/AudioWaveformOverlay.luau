@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -28,16 +25,18 @@ return function(p1)
 		return if UseStateResult <= 0 then 0 else math.max(1, (math.floor((UseStateResult - 8) / 4)))
 	end, { UseStateResult })
 	local Samples = p1.samples
-	local FlooredSamples: number = if GetFFlagMomentsTTSStartTimePositioningModule and p1.audioDuration > 0 and p1.videoDuration > 0 then math.floor(#Samples * math.clamp((p1.videoDuration - (p1.startTime or 0)) / p1.audioDuration, 0, 1) + 0.5) else #Samples
+	local Floored: number = if GetFFlagMomentsTTSStartTimePositioningModule and p1.audioDuration > 0 and p1.videoDuration > 0 then math.floor(#Samples * math.clamp((p1.videoDuration - (p1.startTime or 0)) / p1.audioDuration, 0, 1) + 0.5) else #Samples
 	local UseMemoResult1 = UseMemoFunction(function()
-		-- upvalues: GetFIntMomentsTTSWaveformMinBarHeightPercentModule (upval), GetFIntMomentsTTSWaveformMaxBarHeightPercentModule (upval), FlooredSamples (ref), Samples (copy), ResampleWaveformPeaksModule (upval), UseMemoResult (copy), ReactModule (upval), UseTokensResult (copy)
+		-- upvalues: GetFIntMomentsTTSWaveformMinBarHeightPercentModule (upval), GetFIntMomentsTTSWaveformMaxBarHeightPercentModule (upval), Floored (ref), Samples (copy), ResampleWaveformPeaksModule (upval), UseMemoResult (copy), ReactModule (upval), UseTokensResult (copy)
 		local Frames = {}
-		
-		for LayoutOrder, Value in ResampleWaveformPeaksModule(if #Samples <= FlooredSamples then Samples else table.move(Samples, 1, FlooredSamples, 1, {}), UseMemoResult, GetFIntMomentsTTSWaveformMinBarHeightPercentModule() / 100, GetFIntMomentsTTSWaveformMaxBarHeightPercentModule() / 100) do
+		local FIntMomentsTTSWaveformMinBarHeightPercentModuleRatio = GetFIntMomentsTTSWaveformMinBarHeightPercentModule() / 100
+		local FIntMomentsTTSWaveformMaxBarHeightPercentModuleRatio = GetFIntMomentsTTSWaveformMaxBarHeightPercentModule() / 100
+		local Samples1 = if #Samples <= Floored then Samples else table.move(Samples, 1, Floored, 1, {})
+		for LayoutOrder, value in ResampleWaveformPeaksModule(Samples1, UseMemoResult, FIntMomentsTTSWaveformMinBarHeightPercentModuleRatio, FIntMomentsTTSWaveformMaxBarHeightPercentModuleRatio) do
 			Frames["bar_" .. LayoutOrder] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 0.3,
 				BorderSizePixel = 0,
-				Size = UDim2.new(0, 2, Value, 0),
+				Size = UDim2.new(0, 2, value, 0),
 				BackgroundColor3 = UseTokensResult.Color.Content.Emphasis.Color3,
 				LayoutOrder = LayoutOrder
 			}, {
@@ -45,24 +44,24 @@ return function(p1)
 			})
 		end
 		return Frames
-	end, { UseMemoResult, Samples, FlooredSamples, UseTokensResult })
+	end, { UseMemoResult, Samples, Floored, UseTokensResult })
 	
 	if p1.videoDuration <= 0 then
 		return nil
 	end
 	local XScale = 0
-	local ClampedAudioDuration = math.clamp(p1.audioDuration / p1.videoDuration, 0, 1)
+	local ClampedValue = math.clamp(p1.audioDuration / p1.videoDuration, 0, 1)
 	local Thickness = 1
 	
 	if GetFFlagMomentsTTSStartTimePositioningModule then
 		XScale = math.clamp((p1.startTime or 0) / p1.videoDuration, 0, 1)
-		ClampedAudioDuration = math.clamp(p1.audioDuration / p1.videoDuration, 0, 1 - XScale)
+		ClampedValue = math.clamp(p1.audioDuration / p1.videoDuration, 0, 1 - XScale)
 		Thickness = 2
 	end
 	return ReactModule.createElement("Frame", {
 		AnchorPoint = Vector2.new(0, 0.5),
 		Position = UDim2.fromScale(XScale, 0.5),
-		Size = UDim2.new(ClampedAudioDuration, 0, 1, 0),
+		Size = UDim2.new(ClampedValue, 0, 1, 0),
 		BackgroundColor3 = UseTokensResult.Color.ActionEmphasis.Background.Color3,
 		BackgroundTransparency = 0.4,
 		BorderSizePixel = 0,

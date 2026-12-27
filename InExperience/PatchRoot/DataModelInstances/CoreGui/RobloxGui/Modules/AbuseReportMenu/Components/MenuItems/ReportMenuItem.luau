@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local TextService = game:GetService("TextService")
 local CorePackages = game:GetService("CorePackages")
 local AppFonts = require(CorePackages.Workspace.Packages.Style).AppFonts
-local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local CryoModule = require(CorePackages.Packages.Cryo)
 local ReactModule = require(CorePackages.Packages.React)
-local UseStyleFunction = UIBloxModule.Core.Style.useStyle
+local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
 local ConstantsModule = require(AbuseReportMenu.Components.Constants)
 local GetMenuItemDimensionsModule = require(AbuseReportMenu.Components.getMenuItemDimensions)
 
@@ -22,9 +18,9 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(UseStyleResult.Tokens.Size.Size_1000)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2 (copy), UseStyleResult (copy), TextService (upval), p1 (copy), MenuItemDimensionsModule (copy), AppFonts (upval), Largest (copy)
-		UseStateResult2((math.max(UseStyleResult.Tokens.Size.Size_1000, TextService:GetTextSize(p1.label, MenuItemDimensionsModule.TextSize, AppFonts.default:getMedium(), Vector2.new(if p1.isSmallPortraitViewport then Largest else MenuItemDimensionsModule.LeftWidth, math.huge)).Y)))
+		UseStateResult2((math.max(UseStyleResult.Tokens.Size.Size_1000, TextService:GetTextSize(p1.label, MenuItemDimensionsModule.TextSize, AppFonts.default:getMedium(), Vector2.new(if p1.isSmallPortraitViewport then Largest else MenuItemDimensionsModule.LeftWidth, 1e999)).Y)))
 	end, {})
-	local Data = {
+	local config = {
 		Layout = ReactModule.createElement("UIListLayout", {
 			FillDirection = if p1.isSmallPortraitViewport then Enum.FillDirection.Vertical else Enum.FillDirection.Horizontal,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
@@ -40,7 +36,7 @@ return function(p1)
 	local JoinResult = nil
 	
 	if p1.isRightComponentFullWidth then
-		JoinResult = CryoModule.Dictionary.join(Data, {
+		JoinResult = CryoModule.Dictionary.join(config, {
 			RightComponentWrapper = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 3,
@@ -56,7 +52,7 @@ return function(p1)
 		})
 	else
 		local Largest1 = math.max(0, p1.menuContainerWidth - MenuItemDimensionsModule.LeftWidth - MenuItemDimensionsModule.RightWidth - ConstantsModule.MenuItemDynamicWidthOffset)
-		JoinResult = CryoModule.Dictionary.join(Data, {
+		JoinResult = CryoModule.Dictionary.join(config, {
 			Label = if p1.label == "" and p1.isSmallPortraitViewport then nil else ReactModule.createElement("TextLabel", {
 				LayoutOrder = 1,
 				TextWrapped = true,

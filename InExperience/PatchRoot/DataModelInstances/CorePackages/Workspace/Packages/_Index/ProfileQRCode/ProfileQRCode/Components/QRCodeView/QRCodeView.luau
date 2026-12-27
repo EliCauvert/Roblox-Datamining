@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
+﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local Parent = ProfileQRCode.Parent
 local ReactModule = require(Parent.React)
 local UseGetProfileShareUrlModule = require(ProfileQRCode.Networking.useGetProfileShareUrl)
@@ -40,19 +37,20 @@ return function(p1)
 	UseEffectOnceFunction(UseGetProfileShareUrlModuleResult, not HasUseShortUrlModuleResult)
 	UseHasLoadedSuccessfullyModule(UseAnalyticsModuleResult, HasUseShortUrlModuleResult)
 	UseHasFailedToLoadModule(UseAnalyticsModuleResult, IsUseLoadingStateModuleResultMatch)
-	local Element = if HasUseShortUrlModuleResult then ReactModule.createElement(QRCodeSucceededViewModule, {
-		qrCodeLength = 200,
-		padding = 24,
-		url = UseShortUrlModuleResult,
-		isSmallScreen = p1.isSmallScreen
-	}) elseif IsUseLoadingStateModuleResultMatch then ReactModule.createElement(QRCodeFailedViewModule, {
-		padding = 24,
-		onActivated = UseGetProfileShareUrlModuleResult
-	}) else ReactModule.createElement(QRCodeLoadingViewModule)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(0, 304, 0, if p1.isSmallScreen then 280 else 304),
 		LayoutOrder = p1.layoutOrder
-	}, { View = Element })
+	}, {
+		View = if HasUseShortUrlModuleResult then ReactModule.createElement(QRCodeSucceededViewModule, {
+			qrCodeLength = 200,
+			padding = 24,
+			url = UseShortUrlModuleResult,
+			isSmallScreen = p1.isSmallScreen
+		}) elseif IsUseLoadingStateModuleResultMatch then ReactModule.createElement(QRCodeFailedViewModule, {
+			padding = 24,
+			onActivated = UseGetProfileShareUrlModuleResult
+		}) else ReactModule.createElement(QRCodeLoadingViewModule)
+	})
 end

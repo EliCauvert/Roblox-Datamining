@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(Parent.SocialCards)
 local FoundationModule = require(Parent.Foundation)
@@ -16,7 +13,7 @@ local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEn
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local FFlagAppChatDomLocatorFoundationMigrationModule = require(AppChat.Flags.FFlagAppChatDomLocatorFoundationMigration)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
-local Config = {
+local config = {
 	cards = nil,
 	text = "",
 	parentWidth = 0,
@@ -25,28 +22,28 @@ local Config = {
 }
 
 local function getCardComponentTypes(Cards)
-	local Types = {}
+	local List = {}
 	
 	if not Cards then
-		return Types
+		return List
 	end
-	for _, Card in Cards do
-		local Components = Card.components
+	for _, card in Cards do
+		local Components = card.components
 		
 		if Components then
-			for _, Component in Components do
-				if Component.type then
-					table.insert(Types, Component.type)
+			for _, component in Components do
+				if component.type then
+					table.insert(List, component.type)
 				end
 			end
 		end
 	end
-	return Types
+	return List
 end
 
 function SystemMessageContainer(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseStyleFunction (copy), ReactModule (copy), GetFFlagDebugAppChatModule (copy), GetFFlagEnableSocialCardsFunction (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), getCardComponentTypes (copy), DomLocatorsModule (copy), CardContainerModule (copy), FFlagAppChatDomLocatorFoundationMigrationModule (copy), FoundationModule (copy), SystemMessageModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), ReactModule (copy), GetFFlagDebugAppChatModule (copy), GetFFlagEnableSocialCardsFunction (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), getCardComponentTypes (copy), DomLocatorsModule (copy), CardContainerModule (copy), FFlagAppChatDomLocatorFoundationMigrationModule (copy), FoundationModule (copy), SystemMessageModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function()
@@ -58,24 +55,8 @@ function SystemMessageContainer(p1)
 		end
 	end, { UseStateResult2 })
 	
-	if GetFFlagEnableSocialCardsFunction() and JoinResult.cards then
-		local ChatConversationSystemMessageCardResult = nil
-		
-		if FFlagDebugAppChatEnableDomLocatorsModule then
-			local CardComponentTypes = getCardComponentTypes(JoinResult.cards)
-			
-			if #CardComponentTypes > 0 then
-				ChatConversationSystemMessageCardResult = DomLocatorsModule.chatConversationSystemMessageCard(CardComponentTypes)
-			end
-		end
-		return ReactModule.createElement(CardContainerModule, {
-			cards = JoinResult.cards,
-			senderTargetId = JoinResult.senderTargetId,
-			conversationId = JoinResult.conversationId,
-			testId = ChatConversationSystemMessageCardResult
-		})
-	elseif FFlagAppChatDomLocatorFoundationMigrationModule then
-		return ReactModule.createElement(FoundationModule.View, {
+	if not GetFFlagEnableSocialCardsFunction() or not JoinResult.cards then
+		return if FFlagAppChatDomLocatorFoundationMigrationModule then ReactModule.createElement(FoundationModule.View, {
 			tag = "col size-full-0 auto-y align-x-center",
 			onActivated = if GetFFlagDebugAppChatModule() then UseResult else nil,
 			testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatConversationSystemMessage(JoinResult.text) else nil
@@ -96,9 +77,7 @@ function SystemMessageContainer(p1)
 				Text = JoinResult.messageId
 			}),
 			debug = JoinResult.debugElement or nil
-		})
-	else
-		return ReactModule.createElement(if GetFFlagDebugAppChatModule() then "TextButton" else "Frame", {
+		}) else ReactModule.createElement(if GetFFlagDebugAppChatModule() then "TextButton" else "Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			AutomaticSize = Enum.AutomaticSize.Y,
@@ -133,6 +112,21 @@ function SystemMessageContainer(p1)
 			debug = JoinResult.debugElement or nil
 		})
 	end
+	local ChatConversationSystemMessageCardResult = nil
+	
+	if FFlagDebugAppChatEnableDomLocatorsModule then
+		local CardComponentTypes = getCardComponentTypes(JoinResult.cards)
+		
+		if #CardComponentTypes > 0 then
+			ChatConversationSystemMessageCardResult = DomLocatorsModule.chatConversationSystemMessageCard(CardComponentTypes)
+		end
+	end
+	return ReactModule.createElement(CardContainerModule, {
+		cards = JoinResult.cards,
+		senderTargetId = JoinResult.senderTargetId,
+		conversationId = JoinResult.conversationId,
+		testId = ChatConversationSystemMessageCardResult
+	})
 end
 
 return MemoFunction(SystemMessageContainer)

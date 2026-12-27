@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 118.0ms ]]
-
-return {
+﻿return {
 	rewind = { popularity = 1082, base = "⏪", category = "Symbols" },
 	hole = {
 		popularity = 493,
@@ -42,7 +39,7 @@ return {
 	},
 	["male-judge"] = {
 		popularity = 1364,
-		base = "\240\159\145\168\226\128\141\226\154\150\239\184\143",
+		base = "👨‍⚖️",
 		category = "PeopleAndBody"
 	},
 	hippopotamus = {
@@ -91,14 +88,14 @@ return {
 	},
 	["man-man-girl-boy"] = {
 		popularity = 1498,
-		base = "\240\159\145\168\226\128\141\240\159\145\168\226\128\141\240\159\145\167\226\128\141\240\159\145\166",
+		base = "👨‍👨‍👧‍👦",
 		category = "PeopleAndBody"
 	},
 	u5272 = { popularity = 1252, base = "🈹", category = "Symbols" },
 	["lock-with-ink-pen"] = { popularity = 1212, base = "🔏", category = "Objects" },
 	["man-woman-boy-boy"] = {
 		popularity = 1348,
-		base = "\240\159\145\168\226\128\141\240\159\145\169\226\128\141\240\159\145\166\226\128\141\240\159\145\166",
+		base = "👨‍👩‍👦‍👦",
 		category = "PeopleAndBody"
 	},
 	["flag-gg"] = { popularity = 1507, base = "🇬🇬", category = "Flags" },
@@ -125,7 +122,7 @@ return {
 	},
 	["health-worker"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\226\154\149\239\184\143",
+		base = "🧑‍⚕️",
 		category = "PeopleAndBody"
 	},
 	["flag-lr"] = { popularity = 1021, base = "🇱🇷", category = "Flags" },
@@ -138,7 +135,7 @@ return {
 	["flag-hu"] = { popularity = 1216, base = "🇭🇺", category = "Flags" },
 	["man-wrestling"] = {
 		popularity = 9999,
-		base = "\240\159\164\188\226\128\141\226\153\130\239\184\143",
+		base = "🤼‍♂️",
 		category = "PeopleAndBody"
 	},
 	["sweet-potato"] = {
@@ -153,7 +150,7 @@ return {
 	},
 	["man-swimming"] = {
 		popularity = 9999,
-		base = "\240\159\143\138\226\128\141\226\153\130\239\184\143",
+		base = "🏊‍♂️",
 		category = "PeopleAndBody"
 	},
 	anchor = {
@@ -181,7 +178,7 @@ return {
 	},
 	["female-pilot"] = {
 		popularity = 1350,
-		base = "\240\159\145\169\226\128\141\226\156\136\239\184\143",
+		base = "👩‍✈️",
 		category = "PeopleAndBody"
 	},
 	["black-right-pointing-triangle-with-double-vertical-bar"] = { popularity = 848, base = "⏯️", category = "Symbols" },
@@ -193,7 +190,7 @@ return {
 	["flag-sj"] = { popularity = 1464, base = "🇸🇯", category = "Flags" },
 	["female-doctor"] = {
 		popularity = 965,
-		base = "\240\159\145\169\226\128\141\226\154\149\239\184\143",
+		base = "👩‍⚕️",
 		category = "PeopleAndBody"
 	},
 	["flag-bo"] = { popularity = 1222, base = "🇧🇴", category = "Flags" },
@@ -259,13 +256,13 @@ return {
 	["flag-hk"] = { popularity = 1288, base = "🇭🇰", category = "Flags" },
 	["female-detective"] = {
 		popularity = 9999,
-		base = "\240\159\149\181\239\184\143\226\128\141\226\153\128\239\184\143",
+		base = "🕵️‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-sm"] = { popularity = 1504, base = "🇸🇲", category = "Flags" },
 	["male-zombie"] = {
 		popularity = 9999,
-		base = "\240\159\167\159\226\128\141\226\153\130\239\184\143",
+		base = "🧟‍♂️",
 		category = "PeopleAndBody"
 	},
 	["green-apple"] = {
@@ -297,13 +294,13 @@ return {
 	},
 	["red-haired-person"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\166\176",
+		base = "🧑‍🦰",
 		category = "PeopleAndBody"
 	},
 	["flag-pf"] = { popularity = 1539, base = "🇵🇫", category = "Flags" },
 	["service-dog"] = {
 		popularity = 9999,
-		base = "\240\159\144\149\226\128\141\240\159\166\186",
+		base = "🐕‍🦺",
 		category = "AnimalsAndNature"
 	},
 	ship = {
@@ -374,7 +371,7 @@ return {
 	["large-yellow-circle"] = { popularity = 9999, base = "🟡", category = "Symbols" },
 	["man-in-lotus-position"] = {
 		popularity = 9999,
-		base = "\240\159\167\152\226\128\141\226\153\130\239\184\143",
+		base = "🧘‍♂️",
 		category = "PeopleAndBody"
 	},
 	cloud = {
@@ -438,7 +435,7 @@ return {
 	},
 	["woman-tipping-hand"] = {
 		popularity = 9999,
-		base = "\240\159\146\129\226\128\141\226\153\128\239\184\143",
+		base = "💁‍♀️",
 		category = "PeopleAndBody"
 	},
 	["rice-scene"] = {
@@ -464,7 +461,7 @@ return {
 	["white-medium-square"] = { popularity = 1153, base = "◻️", category = "Symbols" },
 	["woman-pouting"] = {
 		popularity = 9999,
-		base = "\240\159\153\142\226\128\141\226\153\128\239\184\143",
+		base = "🙎‍♀️",
 		category = "PeopleAndBody"
 	},
 	ambulance = {
@@ -498,7 +495,7 @@ return {
 	},
 	["male-mage"] = {
 		popularity = 9999,
-		base = "\240\159\167\153\226\128\141\226\153\130\239\184\143",
+		base = "🧙‍♂️",
 		category = "PeopleAndBody"
 	},
 	["field-hockey-stick-and-ball"] = {
@@ -666,7 +663,7 @@ return {
 	["grey-exclamation"] = { popularity = 743, base = "❕", category = "Symbols" },
 	["woman-frowning"] = {
 		popularity = 9999,
-		base = "\240\159\153\141\226\128\141\226\153\128\239\184\143",
+		base = "🙍‍♀️",
 		category = "PeopleAndBody"
 	},
 	["large-orange-diamond"] = { popularity = 666, base = "🔶", category = "Symbols" },
@@ -694,7 +691,7 @@ return {
 	newspaper = { popularity = 687, base = "📰", category = "Objects" },
 	["woman-mountain-biking"] = {
 		popularity = 9999,
-		base = "\240\159\154\181\226\128\141\226\153\128\239\184\143",
+		base = "🚵‍♀️",
 		category = "PeopleAndBody"
 	},
 	mute = { popularity = 1097, base = "🔇", category = "Objects" },
@@ -711,7 +708,7 @@ return {
 	},
 	["man-bouncing-ball"] = {
 		popularity = 9999,
-		base = "\226\155\185\239\184\143\226\128\141\226\153\130\239\184\143",
+		base = "⛹️‍♂️",
 		category = "PeopleAndBody"
 	},
 	bee = {
@@ -749,7 +746,7 @@ return {
 	},
 	["man-walking"] = {
 		popularity = 9999,
-		base = "\240\159\154\182\226\128\141\226\153\130\239\184\143",
+		base = "🚶‍♂️",
 		category = "PeopleAndBody"
 	},
 	juggling = {
@@ -759,7 +756,7 @@ return {
 	},
 	["woman-woman-boy-boy"] = {
 		popularity = 1525,
-		base = "\240\159\145\169\226\128\141\240\159\145\169\226\128\141\240\159\145\166\226\128\141\240\159\145\166",
+		base = "👩‍👩‍👦‍👦",
 		category = "PeopleAndBody"
 	},
 	sweat = {
@@ -782,12 +779,12 @@ return {
 	},
 	["man-bowing"] = {
 		popularity = 9999,
-		base = "\240\159\153\135\226\128\141\226\153\130\239\184\143",
+		base = "🙇‍♂️",
 		category = "PeopleAndBody"
 	},
 	["man-gesturing-no"] = {
 		popularity = 9999,
-		base = "\240\159\153\133\226\128\141\226\153\130\239\184\143",
+		base = "🙅‍♂️",
 		category = "PeopleAndBody"
 	},
 	dolphin = {
@@ -807,12 +804,12 @@ return {
 	},
 	["man-girl"] = {
 		popularity = 1426,
-		base = "\240\159\145\168\226\128\141\240\159\145\167",
+		base = "👨‍👧",
 		category = "PeopleAndBody"
 	},
 	["male-vampire"] = {
 		popularity = 9999,
-		base = "\240\159\167\155\226\128\141\226\153\130\239\184\143",
+		base = "🧛‍♂️",
 		category = "PeopleAndBody"
 	},
 	["octagonal-sign"] = {
@@ -858,7 +855,7 @@ return {
 	["confetti-ball"] = { popularity = 82, base = "🎊", category = "Activities" },
 	["curly-haired-person"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\166\177",
+		base = "🧑‍🦱",
 		category = "PeopleAndBody"
 	},
 	["flag-mp"] = { popularity = 1544, base = "🇲🇵", category = "Flags" },
@@ -982,7 +979,7 @@ return {
 	["flag-pl"] = { popularity = 985, base = "🇵🇱", category = "Flags" },
 	["woman-juggling"] = {
 		popularity = 9999,
-		base = "\240\159\164\185\226\128\141\226\153\128\239\184\143",
+		base = "🤹‍♀️",
 		category = "PeopleAndBody"
 	},
 	["postal-horn"] = { popularity = 986, base = "📯", category = "Objects" },
@@ -1016,13 +1013,13 @@ return {
 	},
 	["woman-woman-boy"] = {
 		popularity = 1485,
-		base = "\240\159\145\169\226\128\141\240\159\145\169\226\128\141\240\159\145\166",
+		base = "👩‍👩‍👦",
 		category = "PeopleAndBody"
 	},
 	["small-blue-diamond"] = { popularity = 417, base = "🔹", category = "Symbols" },
 	["woman-bouncing-ball"] = {
 		popularity = 9999,
-		base = "\226\155\185\239\184\143\226\128\141\226\153\128\239\184\143",
+		base = "⛹️‍♀️",
 		category = "PeopleAndBody"
 	},
 	["snow-cloud"] = {
@@ -1042,7 +1039,7 @@ return {
 	},
 	["woman-playing-handball"] = {
 		popularity = 9999,
-		base = "\240\159\164\190\226\128\141\226\153\128\239\184\143",
+		base = "🤾‍♀️",
 		category = "PeopleAndBody"
 	},
 	hotdog = {
@@ -1065,14 +1062,14 @@ return {
 	["helmet-with-white-cross"] = { popularity = 1091, base = "⛑️", category = "Objects" },
 	["female-singer"] = {
 		popularity = 1115,
-		base = "\240\159\145\169\226\128\141\240\159\142\164",
+		base = "👩‍🎤",
 		category = "PeopleAndBody"
 	},
 	["camera-with-flash"] = { popularity = 210, base = "📸", category = "Objects" },
 	["flag-sv"] = { popularity = 1189, base = "🇸🇻", category = "Flags" },
 	["woman-rowing-boat"] = {
 		popularity = 9999,
-		base = "\240\159\154\163\226\128\141\226\153\128\239\184\143",
+		base = "🚣‍♀️",
 		category = "PeopleAndBody"
 	},
 	worried = {
@@ -1087,18 +1084,18 @@ return {
 	},
 	["man-man-boy-boy"] = {
 		popularity = 1455,
-		base = "\240\159\145\168\226\128\141\240\159\145\168\226\128\141\240\159\145\166\226\128\141\240\159\145\166",
+		base = "👨‍👨‍👦‍👦",
 		category = "PeopleAndBody"
 	},
 	["woman-kneeling"] = {
 		popularity = 9999,
-		base = "\240\159\167\142\226\128\141\226\153\128\239\184\143",
+		base = "🧎‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-si"] = { popularity = 1439, base = "🇸🇮", category = "Flags" },
 	["curly-haired-man"] = {
 		popularity = 1322,
-		base = "\240\159\145\168\226\128\141\240\159\166\177",
+		base = "👨‍🦱",
 		category = "PeopleAndBody"
 	},
 	boom = {
@@ -1124,12 +1121,12 @@ return {
 	["waving-white-flag"] = { popularity = 945, base = "🏳️", category = "Flags" },
 	["female-supervillain"] = {
 		popularity = 9999,
-		base = "\240\159\166\185\226\128\141\226\153\128\239\184\143",
+		base = "🦹‍♀️",
 		category = "PeopleAndBody"
 	},
 	firefighter = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\154\146",
+		base = "🧑‍🚒",
 		category = "PeopleAndBody"
 	},
 	["point-up-2"] = {
@@ -1143,7 +1140,7 @@ return {
 	["8ball"] = { popularity = 616, base = "🎱", category = "Activities" },
 	["female-astronaut"] = {
 		popularity = 1267,
-		base = "\240\159\145\169\226\128\141\240\159\154\128",
+		base = "👩‍🚀",
 		category = "PeopleAndBody"
 	},
 	["flag-mn"] = { popularity = 1457, base = "🇲🇳", category = "Flags" },
@@ -1155,7 +1152,7 @@ return {
 	registered = { popularity = 9999, base = "®️", category = "Symbols" },
 	["man-shrugging"] = {
 		popularity = 9999,
-		base = "\240\159\164\183\226\128\141\226\153\130\239\184\143",
+		base = "🤷‍♂️",
 		category = "PeopleAndBody"
 	},
 	coffee = {
@@ -1208,7 +1205,7 @@ return {
 	["large-purple-square"] = { popularity = 9999, base = "🟪", category = "Symbols" },
 	cook = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\141\179",
+		base = "🧑‍🍳",
 		category = "PeopleAndBody"
 	},
 	["studio-microphone"] = { popularity = 611, base = "🎙️", category = "Objects" },
@@ -1238,7 +1235,7 @@ return {
 	},
 	["woman-getting-haircut"] = {
 		popularity = 9999,
-		base = "\240\159\146\135\226\128\141\226\153\128\239\184\143",
+		base = "💇‍♀️",
 		category = "PeopleAndBody"
 	},
 	["mechanical-leg"] = {
@@ -1250,12 +1247,12 @@ return {
 	shirt = { popularity = 651, base = "👕", category = "Objects" },
 	["woman-golfing"] = {
 		popularity = 9999,
-		base = "\240\159\143\140\239\184\143\226\128\141\226\153\128\239\184\143",
+		base = "🏌️‍♀️",
 		category = "PeopleAndBody"
 	},
 	["female-cook"] = {
 		popularity = 906,
-		base = "\240\159\145\169\226\128\141\240\159\141\179",
+		base = "👩‍🍳",
 		category = "PeopleAndBody"
 	},
 	["open-file-folder"] = { popularity = 1198, base = "📂", category = "Objects" },
@@ -1282,7 +1279,7 @@ return {
 	["large-blue-square"] = { popularity = 9999, base = "🟦", category = "Symbols" },
 	["woman-girl"] = {
 		popularity = 1239,
-		base = "\240\159\145\169\226\128\141\240\159\145\167",
+		base = "👩‍👧",
 		category = "PeopleAndBody"
 	},
 	["person-frowning"] = {
@@ -1305,7 +1302,7 @@ return {
 	},
 	["male-doctor"] = {
 		popularity = 1107,
-		base = "\240\159\145\168\226\128\141\226\154\149\239\184\143",
+		base = "👨‍⚕️",
 		category = "PeopleAndBody"
 	},
 	paperclip = { popularity = 756, base = "📎", category = "Objects" },
@@ -1321,7 +1318,7 @@ return {
 	},
 	["female-artist"] = {
 		popularity = 1201,
-		base = "\240\159\145\169\226\128\141\240\159\142\168",
+		base = "👩‍🎨",
 		category = "PeopleAndBody"
 	},
 	["dragon-face"] = {
@@ -1377,7 +1374,7 @@ return {
 	},
 	["female-mage"] = {
 		popularity = 9999,
-		base = "\240\159\167\153\226\128\141\226\153\128\239\184\143",
+		base = "🧙‍♀️",
 		category = "PeopleAndBody"
 	},
 	parachute = {
@@ -1411,7 +1408,7 @@ return {
 	["flag-aw"] = { popularity = 1410, base = "🇦🇼", category = "Flags" },
 	["male-farmer"] = {
 		popularity = 1181,
-		base = "\240\159\145\168\226\128\141\240\159\140\190",
+		base = "👨‍🌾",
 		category = "PeopleAndBody"
 	},
 	["flag-sy"] = { popularity = 1298, base = "🇸🇾", category = "Flags" },
@@ -1422,7 +1419,7 @@ return {
 	},
 	["woman-gesturing-ok"] = {
 		popularity = 9999,
-		base = "\240\159\153\134\226\128\141\226\153\128\239\184\143",
+		base = "🙆‍♀️",
 		category = "PeopleAndBody"
 	},
 	["baby-chick"] = {
@@ -1438,12 +1435,12 @@ return {
 	["flag-gh"] = { popularity = 1101, base = "🇬🇭", category = "Flags" },
 	["female-scientist"] = {
 		popularity = 1215,
-		base = "\240\159\145\169\226\128\141\240\159\148\172",
+		base = "👩‍🔬",
 		category = "PeopleAndBody"
 	},
 	["female-factory-worker"] = {
 		popularity = 1374,
-		base = "\240\159\145\169\226\128\141\240\159\143\173",
+		base = "👩‍🏭",
 		category = "PeopleAndBody"
 	},
 	["ballet-shoes"] = { popularity = 9999, base = "🩰", category = "Objects" },
@@ -1520,7 +1517,7 @@ return {
 	},
 	student = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\142\147",
+		base = "🧑‍🎓",
 		category = "PeopleAndBody"
 	},
 	toilet = { popularity = 652, base = "🚽", category = "Objects" },
@@ -1531,7 +1528,7 @@ return {
 	},
 	["male-fairy"] = {
 		popularity = 9999,
-		base = "\240\159\167\154\226\128\141\226\153\130\239\184\143",
+		base = "🧚‍♂️",
 		category = "PeopleAndBody"
 	},
 	["black-right-pointing-double-triangle-with-vertical-bar"] = { popularity = 1145, base = "⏭️", category = "Symbols" },
@@ -1554,7 +1551,7 @@ return {
 	["arrow-down"] = { popularity = 227, base = "⬇️", category = "Symbols" },
 	["man-man-girl-girl"] = {
 		popularity = 1520,
-		base = "\240\159\145\168\226\128\141\240\159\145\168\226\128\141\240\159\145\167\226\128\141\240\159\145\167",
+		base = "👨‍👨‍👧‍👧",
 		category = "PeopleAndBody"
 	},
 	["upside-down-face"] = {
@@ -1580,13 +1577,13 @@ return {
 	},
 	["factory-worker"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\143\173",
+		base = "🧑‍🏭",
 		category = "PeopleAndBody"
 	},
 	["star-of-david"] = { popularity = 1009, base = "✡️", category = "Symbols" },
 	["female-vampire"] = {
 		popularity = 9999,
-		base = "\240\159\167\155\226\128\141\226\153\128\239\184\143",
+		base = "🧛‍♀️",
 		category = "PeopleAndBody"
 	},
 	infinity = { popularity = 539, base = "♾️", category = "Symbols" },
@@ -1609,7 +1606,7 @@ return {
 	},
 	["man-wearing-turban"] = {
 		popularity = 9999,
-		base = "\240\159\145\179\226\128\141\226\153\130\239\184\143",
+		base = "👳‍♂️",
 		category = "PeopleAndBody"
 	},
 	["the-horns"] = {
@@ -1619,7 +1616,7 @@ return {
 	},
 	["female-construction-worker"] = {
 		popularity = 9999,
-		base = "\240\159\145\183\226\128\141\226\153\128\239\184\143",
+		base = "👷‍♀️",
 		category = "PeopleAndBody"
 	},
 	rocket = {
@@ -1635,7 +1632,7 @@ return {
 	["third-place-medal"] = { popularity = 674, base = "🥉", category = "Activities" },
 	["woman-wearing-turban"] = {
 		popularity = 9999,
-		base = "\240\159\145\179\226\128\141\226\153\128\239\184\143",
+		base = "👳‍♀️",
 		category = "PeopleAndBody"
 	},
 	["hatched-chick"] = {
@@ -1656,7 +1653,7 @@ return {
 	tennis = { popularity = 722, base = "🎾", category = "Activities" },
 	["bald-man"] = {
 		popularity = 1320,
-		base = "\240\159\145\168\226\128\141\240\159\166\178",
+		base = "👨‍🦲",
 		category = "PeopleAndBody"
 	},
 	flushed = {
@@ -1666,7 +1663,7 @@ return {
 	},
 	["female-elf"] = {
 		popularity = 9999,
-		base = "\240\159\167\157\226\128\141\226\153\128\239\184\143",
+		base = "🧝‍♀️",
 		category = "PeopleAndBody"
 	},
 	["womans-flat-shoe"] = { popularity = 1255, base = "🥿", category = "Objects" },
@@ -1721,7 +1718,7 @@ return {
 	dart = { popularity = 201, base = "🎯", category = "Activities" },
 	["man-standing"] = {
 		popularity = 9999,
-		base = "\240\159\167\141\226\128\141\226\153\130\239\184\143",
+		base = "🧍‍♂️",
 		category = "PeopleAndBody"
 	},
 	["broken-heart"] = {
@@ -1742,7 +1739,7 @@ return {
 	gem = { popularity = 182, base = "💎", category = "Objects" },
 	farmer = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\140\190",
+		base = "🧑‍🌾",
 		category = "PeopleAndBody"
 	},
 	["flag-tz"] = { popularity = 1359, base = "🇹🇿", category = "Flags" },
@@ -1779,12 +1776,12 @@ return {
 	["flag-sn"] = { popularity = 1321, base = "🇸🇳", category = "Flags" },
 	["woman-swimming"] = {
 		popularity = 9999,
-		base = "\240\159\143\138\226\128\141\226\153\128\239\184\143",
+		base = "🏊‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-england"] = {
 		popularity = 1094,
-		base = "\240\159\143\180\243\160\129\167\243\160\129\162\243\160\129\165\243\160\129\174\243\160\129\167\243\160\129\191",
+		base = "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
 		category = "Flags"
 	},
 	["racing-car"] = {
@@ -1819,7 +1816,7 @@ return {
 	},
 	["woman-climbing"] = {
 		popularity = 9999,
-		base = "\240\159\167\151\226\128\141\226\153\128\239\184\143",
+		base = "🧗‍♀️",
 		category = "PeopleAndBody"
 	},
 	stadium = {
@@ -1845,7 +1842,7 @@ return {
 	chains = { popularity = 843, base = "⛓️", category = "Objects" },
 	["man-getting-massage"] = {
 		popularity = 9999,
-		base = "\240\159\146\134\226\128\141\226\153\130\239\184\143",
+		base = "💆‍♂️",
 		category = "PeopleAndBody"
 	},
 	["nauseated-face"] = {
@@ -1914,7 +1911,7 @@ return {
 	["place-of-worship"] = { popularity = 455, base = "🛐", category = "Symbols" },
 	["male-construction-worker"] = {
 		popularity = 9999,
-		base = "\240\159\145\183\226\128\141\226\153\130\239\184\143",
+		base = "👷‍♂️",
 		category = "PeopleAndBody"
 	},
 	butterfly = {
@@ -1924,7 +1921,7 @@ return {
 	},
 	["woman-running"] = {
 		popularity = 9999,
-		base = "\240\159\143\131\226\128\141\226\153\128\239\184\143",
+		base = "🏃‍♀️",
 		category = "PeopleAndBody"
 	},
 	canoe = {
@@ -1941,7 +1938,7 @@ return {
 	["flag-tn"] = { popularity = 1270, base = "🇹🇳", category = "Flags" },
 	["woman-standing"] = {
 		popularity = 9999,
-		base = "\240\159\167\141\226\128\141\226\153\128\239\184\143",
+		base = "🧍‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-tk"] = { popularity = 1506, base = "🇹🇰", category = "Flags" },
@@ -1986,7 +1983,7 @@ return {
 	scorpius = { popularity = 967, base = "♏", category = "Symbols" },
 	["male-police-officer"] = {
 		popularity = 9999,
-		base = "\240\159\145\174\226\128\141\226\153\130\239\184\143",
+		base = "👮‍♂️",
 		category = "PeopleAndBody"
 	},
 	["flag-sx"] = { popularity = 1517, base = "🇸🇽", category = "Flags" },
@@ -2068,7 +2065,7 @@ return {
 	["flag-rw"] = { popularity = 1450, base = "🇷🇼", category = "Flags" },
 	["male-superhero"] = {
 		popularity = 9999,
-		base = "\240\159\166\184\226\128\141\226\153\130\239\184\143",
+		base = "🦸‍♂️",
 		category = "PeopleAndBody"
 	},
 	ru = { popularity = 966, base = "🇷🇺", category = "Flags" },
@@ -2100,7 +2097,7 @@ return {
 	},
 	["man-woman-girl-girl"] = {
 		popularity = 1333,
-		base = "\240\159\145\168\226\128\141\240\159\145\169\226\128\141\240\159\145\167\226\128\141\240\159\145\167",
+		base = "👨‍👩‍👧‍👧",
 		category = "PeopleAndBody"
 	},
 	["flag-ps"] = { popularity = 859, base = "🇵🇸", category = "Flags" },
@@ -2113,7 +2110,7 @@ return {
 	["flag-pn"] = { popularity = 1535, base = "🇵🇳", category = "Flags" },
 	["man-surfing"] = {
 		popularity = 9999,
-		base = "\240\159\143\132\226\128\141\226\153\130\239\184\143",
+		base = "🏄‍♂️",
 		category = "PeopleAndBody"
 	},
 	wastebasket = { popularity = 445, base = "🗑️", category = "Objects" },
@@ -2129,7 +2126,7 @@ return {
 	battery = { popularity = 841, base = "🔋", category = "Objects" },
 	["man-biking"] = {
 		popularity = 9999,
-		base = "\240\159\154\180\226\128\141\226\153\130\239\184\143",
+		base = "🚴‍♂️",
 		category = "PeopleAndBody"
 	},
 	scarf = { popularity = 995, base = "🧣", category = "Objects" },
@@ -2154,7 +2151,7 @@ return {
 	},
 	["person-with-probing-cane"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\166\175",
+		base = "🧑‍🦯",
 		category = "PeopleAndBody"
 	},
 	candle = { popularity = 441, base = "🕯️", category = "Objects" },
@@ -2165,7 +2162,7 @@ return {
 	["flag-ng"] = { popularity = 983, base = "🇳🇬", category = "Flags" },
 	["man-rowing-boat"] = {
 		popularity = 9999,
-		base = "\240\159\154\163\226\128\141\226\153\130\239\184\143",
+		base = "🚣‍♂️",
 		category = "PeopleAndBody"
 	},
 	["flag-nf"] = { popularity = 1480, base = "🇳🇫", category = "Flags" },
@@ -2217,7 +2214,7 @@ return {
 	},
 	["male-singer"] = {
 		popularity = 1259,
-		base = "\240\159\145\168\226\128\141\240\159\142\164",
+		base = "👨‍🎤",
 		category = "PeopleAndBody"
 	},
 	["person-doing-cartwheel"] = {
@@ -2233,7 +2230,7 @@ return {
 	},
 	["bald-woman"] = {
 		popularity = 1167,
-		base = "\240\159\145\169\226\128\141\240\159\166\178",
+		base = "👩‍🦲",
 		category = "PeopleAndBody"
 	},
 	nose = {
@@ -2301,7 +2298,7 @@ return {
 	},
 	["woman-gesturing-no"] = {
 		popularity = 9999,
-		base = "\240\159\153\133\226\128\141\226\153\128\239\184\143",
+		base = "🙅‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-lv"] = { popularity = 1360, base = "🇱🇻", category = "Flags" },
@@ -2318,7 +2315,7 @@ return {
 	gb = { popularity = 584, base = "🇬🇧", category = "Flags" },
 	["men-with-bunny-ears-partying"] = {
 		popularity = 9999,
-		base = "\240\159\145\175\226\128\141\226\153\130\239\184\143",
+		base = "👯‍♂️",
 		category = "PeopleAndBody"
 	},
 	["flag-lb"] = { popularity = 1134, base = "🇱🇧", category = "Flags" },
@@ -2346,7 +2343,7 @@ return {
 	["flag-kz"] = { popularity = 1375, base = "🇰🇿", category = "Flags" },
 	["man-mountain-biking"] = {
 		popularity = 9999,
-		base = "\240\159\154\181\226\128\141\226\153\130\239\184\143",
+		base = "🚵‍♂️",
 		category = "PeopleAndBody"
 	},
 	["flag-ky"] = { popularity = 1540, base = "🇰🇾", category = "Flags" },
@@ -2397,7 +2394,7 @@ return {
 	},
 	["flag-scotland"] = {
 		popularity = 1072,
-		base = "\240\159\143\180\243\160\129\167\243\160\129\162\243\160\129\179\243\160\129\163\243\160\129\180\243\160\129\191",
+		base = "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
 		category = "Flags"
 	},
 	["flag-kg"] = { popularity = 1433, base = "🇰🇬", category = "Flags" },
@@ -2419,7 +2416,7 @@ return {
 	},
 	["man-with-probing-cane"] = {
 		popularity = 9999,
-		base = "\240\159\145\168\226\128\141\240\159\166\175",
+		base = "👨‍🦯",
 		category = "PeopleAndBody"
 	},
 	["twisted-rightwards-arrows"] = { popularity = 1293, base = "🔀", category = "Symbols" },
@@ -2475,7 +2472,7 @@ return {
 	},
 	["woman-getting-massage"] = {
 		popularity = 9999,
-		base = "\240\159\146\134\226\128\141\226\153\128\239\184\143",
+		base = "💆‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-ht"] = { popularity = 1254, base = "🇭🇹", category = "Flags" },
@@ -2566,7 +2563,7 @@ return {
 	},
 	["male-student"] = {
 		popularity = 1124,
-		base = "\240\159\145\168\226\128\141\240\159\142\147",
+		base = "👨‍🎓",
 		category = "PeopleAndBody"
 	},
 	pancakes = {
@@ -2618,7 +2615,7 @@ return {
 	["large-brown-circle"] = { popularity = 9999, base = "🟤", category = "Symbols" },
 	["male-pilot"] = {
 		popularity = 1281,
-		base = "\240\159\145\168\226\128\141\226\156\136\239\184\143",
+		base = "👨‍✈️",
 		category = "PeopleAndBody"
 	},
 	["flag-fm"] = { popularity = 1502, base = "🇫🇲", category = "Flags" },
@@ -2679,7 +2676,7 @@ return {
 	["flag-dj"] = { popularity = 1496, base = "🇩🇯", category = "Flags" },
 	mechanic = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\148\167",
+		base = "🧑‍🔧",
 		category = "PeopleAndBody"
 	},
 	alembic = { popularity = 1294, base = "⚗️", category = "Objects" },
@@ -2701,7 +2698,7 @@ return {
 	},
 	["female-fairy"] = {
 		popularity = 9999,
-		base = "\240\159\167\154\226\128\141\226\153\128\239\184\143",
+		base = "🧚‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-ad"] = { popularity = 1342, base = "🇦🇩", category = "Flags" },
@@ -2720,12 +2717,12 @@ return {
 	computer = { popularity = 423, base = "💻", category = "Objects" },
 	["bald-person"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\166\178",
+		base = "🧑‍🦲",
 		category = "PeopleAndBody"
 	},
 	["man-girl-boy"] = {
 		popularity = 1493,
-		base = "\240\159\145\168\226\128\141\240\159\145\167\226\128\141\240\159\145\166",
+		base = "👨‍👧‍👦",
 		category = "PeopleAndBody"
 	},
 	["brown-heart"] = {
@@ -2735,7 +2732,7 @@ return {
 	},
 	["man-getting-haircut"] = {
 		popularity = 9999,
-		base = "\240\159\146\135\226\128\141\226\153\130\239\184\143",
+		base = "💇‍♂️",
 		category = "PeopleAndBody"
 	},
 	["fleur-de-lis"] = { popularity = 760, base = "⚜️", category = "Symbols" },
@@ -2821,7 +2818,7 @@ return {
 	["flag-bm"] = { popularity = 1444, base = "🇧🇲", category = "Flags" },
 	["woman-facepalming"] = {
 		popularity = 9999,
-		base = "\240\159\164\166\226\128\141\226\153\128\239\184\143",
+		base = "🤦‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-bj"] = { popularity = 1337, base = "🇧🇯", category = "Flags" },
@@ -2864,7 +2861,7 @@ return {
 	},
 	["white-haired-woman"] = {
 		popularity = 1246,
-		base = "\240\159\145\169\226\128\141\240\159\166\179",
+		base = "👩‍🦳",
 		category = "PeopleAndBody"
 	},
 	golfer = {
@@ -2926,7 +2923,7 @@ return {
 	baseball = { popularity = 349, base = "⚾", category = "Activities" },
 	["curly-haired-woman"] = {
 		popularity = 1237,
-		base = "\240\159\145\169\226\128\141\240\159\166\177",
+		base = "👩‍🦱",
 		category = "PeopleAndBody"
 	},
 	["flag-af"] = { popularity = 1271, base = "🇦🇫", category = "Flags" },
@@ -2937,7 +2934,7 @@ return {
 	},
 	["male-elf"] = {
 		popularity = 9999,
-		base = "\240\159\167\157\226\128\141\226\153\130\239\184\143",
+		base = "🧝‍♂️",
 		category = "PeopleAndBody"
 	},
 	triumph = {
@@ -2962,23 +2959,23 @@ return {
 	},
 	["male-detective"] = {
 		popularity = 9999,
-		base = "\240\159\149\181\239\184\143\226\128\141\226\153\130\239\184\143",
+		base = "🕵️‍♂️",
 		category = "PeopleAndBody"
 	},
 	["flag-ac"] = { popularity = 1368, base = "🇦🇨", category = "Flags" },
 	["man-woman-girl"] = {
 		popularity = 1213,
-		base = "\240\159\145\168\226\128\141\240\159\145\169\226\128\141\240\159\145\167",
+		base = "👨‍👩‍👧",
 		category = "PeopleAndBody"
 	},
 	["pirate-flag"] = {
 		popularity = 836,
-		base = "\240\159\143\180\226\128\141\226\152\160\239\184\143",
+		base = "🏴‍☠️",
 		category = "Flags"
 	},
 	["woman-playing-water-polo"] = {
 		popularity = 9999,
-		base = "\240\159\164\189\226\128\141\226\153\128\239\184\143",
+		base = "🤽‍♀️",
 		category = "PeopleAndBody"
 	},
 	["waving-black-flag"] = { popularity = 889, base = "🏴", category = "Flags" },
@@ -3079,7 +3076,7 @@ return {
 	["file-folder"] = { popularity = 1141, base = "📁", category = "Objects" },
 	["man-playing-water-polo"] = {
 		popularity = 9999,
-		base = "\240\159\164\189\226\128\141\226\153\130\239\184\143",
+		base = "🤽‍♂️",
 		category = "PeopleAndBody"
 	},
 	["red-circle"] = { popularity = 114, base = "🔴", category = "Symbols" },
@@ -3205,7 +3202,7 @@ return {
 	["vibration-mode"] = { popularity = 1183, base = "📳", category = "Symbols" },
 	["eye-in-speech-bubble"] = {
 		popularity = 1357,
-		base = "\240\159\145\129\239\184\143\226\128\141\240\159\151\168\239\184\143",
+		base = "👁️‍🗨️",
 		category = "SmileysAndEmotion"
 	},
 	["currency-exchange"] = { popularity = 1241, base = "💱", category = "Symbols" },
@@ -3243,7 +3240,7 @@ return {
 	["male-sign"] = { popularity = 9999, base = "♂️", category = "Symbols" },
 	["woman-biking"] = {
 		popularity = 9999,
-		base = "\240\159\154\180\226\128\141\226\153\128\239\184\143",
+		base = "🚴‍♀️",
 		category = "PeopleAndBody"
 	},
 	["female-sign"] = { popularity = 9999, base = "♀️", category = "Symbols" },
@@ -3252,7 +3249,7 @@ return {
 	["high-brightness"] = { popularity = 514, base = "🔆", category = "Symbols" },
 	["woman-boy-boy"] = {
 		popularity = 1462,
-		base = "\240\159\145\169\226\128\141\240\159\145\166\226\128\141\240\159\145\166",
+		base = "👩‍👦‍👦",
 		category = "PeopleAndBody"
 	},
 	shrimp = {
@@ -3273,7 +3270,7 @@ return {
 	},
 	["female-teacher"] = {
 		popularity = 1047,
-		base = "\240\159\145\169\226\128\141\240\159\143\171",
+		base = "👩‍🏫",
 		category = "PeopleAndBody"
 	},
 	["gift-heart"] = {
@@ -3319,7 +3316,7 @@ return {
 	},
 	["man-climbing"] = {
 		popularity = 9999,
-		base = "\240\159\167\151\226\128\141\226\153\130\239\184\143",
+		base = "🧗‍♂️",
 		category = "PeopleAndBody"
 	},
 	boot = { popularity = 974, base = "👢", category = "Objects" },
@@ -3403,7 +3400,7 @@ return {
 	},
 	["deaf-woman"] = {
 		popularity = 9999,
-		base = "\240\159\167\143\226\128\141\226\153\128\239\184\143",
+		base = "🧏‍♀️",
 		category = "PeopleAndBody"
 	},
 	["end"] = { popularity = 1006, base = "🔚", category = "Symbols" },
@@ -3427,12 +3424,12 @@ return {
 	["arrows-clockwise"] = { popularity = 1176, base = "🔃", category = "Symbols" },
 	["woman-boy"] = {
 		popularity = 1353,
-		base = "\240\159\145\169\226\128\141\240\159\145\166",
+		base = "👩‍👦",
 		category = "PeopleAndBody"
 	},
 	["women-with-bunny-ears-partying"] = {
 		popularity = 9999,
-		base = "\240\159\145\175\226\128\141\226\153\128\239\184\143",
+		base = "👯‍♀️",
 		category = "PeopleAndBody"
 	},
 	ghost = {
@@ -3449,7 +3446,7 @@ return {
 	},
 	["male-cook"] = {
 		popularity = 935,
-		base = "\240\159\145\168\226\128\141\240\159\141\179",
+		base = "👨‍🍳",
 		category = "PeopleAndBody"
 	},
 	["leftwards-arrow-with-hook"] = { popularity = 1282, base = "↩️", category = "Symbols" },
@@ -3489,7 +3486,7 @@ return {
 	},
 	["man-frowning"] = {
 		popularity = 9999,
-		base = "\240\159\153\141\226\128\141\226\153\130\239\184\143",
+		base = "🙍‍♂️",
 		category = "PeopleAndBody"
 	},
 	["arrow-upper-right"] = { popularity = 751, base = "↗️", category = "Symbols" },
@@ -3508,7 +3505,7 @@ return {
 	["radio-button"] = { popularity = 816, base = "🔘", category = "Symbols" },
 	scientist = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\148\172",
+		base = "🧑‍🔬",
 		category = "PeopleAndBody"
 	},
 	relaxed = {
@@ -3539,7 +3536,7 @@ return {
 	},
 	["man-playing-handball"] = {
 		popularity = 9999,
-		base = "\240\159\164\190\226\128\141\226\153\130\239\184\143",
+		base = "🤾‍♂️",
 		category = "PeopleAndBody"
 	},
 	["sneezing-face"] = {
@@ -3567,7 +3564,7 @@ return {
 	sponge = { popularity = 949, base = "🧽", category = "Objects" },
 	["blond-haired-woman"] = {
 		popularity = 9999,
-		base = "\240\159\145\177\226\128\141\226\153\128\239\184\143",
+		base = "👱‍♀️",
 		category = "PeopleAndBody"
 	},
 	owl = {
@@ -3606,7 +3603,7 @@ return {
 	shower = { popularity = 323, base = "🚿", category = "Objects" },
 	["male-scientist"] = {
 		popularity = 1332,
-		base = "\240\159\145\168\226\128\141\240\159\148\172",
+		base = "👨‍🔬",
 		category = "PeopleAndBody"
 	},
 	jigsaw = { popularity = 862, base = "🧩", category = "Activities" },
@@ -3627,12 +3624,12 @@ return {
 	violin = { popularity = 499, base = "🎻", category = "Objects" },
 	["man-boy"] = {
 		popularity = 1346,
-		base = "\240\159\145\168\226\128\141\240\159\145\166",
+		base = "👨‍👦",
 		category = "PeopleAndBody"
 	},
 	["man-kneeling"] = {
 		popularity = 9999,
-		base = "\240\159\167\142\226\128\141\226\153\130\239\184\143",
+		base = "🧎‍♂️",
 		category = "PeopleAndBody"
 	},
 	briefs = { popularity = 9999, base = "🩲", category = "Objects" },
@@ -3670,7 +3667,7 @@ return {
 	["dagger-knife"] = { popularity = 561, base = "🗡️", category = "Objects" },
 	["flag-wales"] = {
 		popularity = 1159,
-		base = "\240\159\143\180\243\160\129\167\243\160\129\162\243\160\129\183\243\160\129\172\243\160\129\179\243\160\129\191",
+		base = "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
 		category = "Flags"
 	},
 	["information-desk-person"] = {
@@ -3692,12 +3689,12 @@ return {
 	},
 	["man-golfing"] = {
 		popularity = 9999,
-		base = "\240\159\143\140\239\184\143\226\128\141\226\153\130\239\184\143",
+		base = "🏌️‍♂️",
 		category = "PeopleAndBody"
 	},
 	["woman-with-probing-cane"] = {
 		popularity = 9999,
-		base = "\240\159\145\169\226\128\141\240\159\166\175",
+		base = "👩‍🦯",
 		category = "PeopleAndBody"
 	},
 	hamburger = {
@@ -3724,7 +3721,7 @@ return {
 	},
 	["female-police-officer"] = {
 		popularity = 9999,
-		base = "\240\159\145\174\226\128\141\226\153\128\239\184\143",
+		base = "👮‍♀️",
 		category = "PeopleAndBody"
 	},
 	kr = { popularity = 694, base = "🇰🇷", category = "Flags" },
@@ -3746,7 +3743,7 @@ return {
 	clipboard = { popularity = 956, base = "📋", category = "Objects" },
 	["woman-shrugging"] = {
 		popularity = 9999,
-		base = "\240\159\164\183\226\128\141\226\153\128\239\184\143",
+		base = "🤷‍♀️",
 		category = "PeopleAndBody"
 	},
 	["bar-chart"] = { popularity = 676, base = "📊", category = "Objects" },
@@ -3808,7 +3805,7 @@ return {
 	},
 	["deaf-man"] = {
 		popularity = 9999,
-		base = "\240\159\167\143\226\128\141\226\153\130\239\184\143",
+		base = "🧏‍♂️",
 		category = "PeopleAndBody"
 	},
 	["envelope-with-arrow"] = { popularity = 332, base = "📩", category = "Objects" },
@@ -3844,7 +3841,7 @@ return {
 	},
 	["male-office-worker"] = {
 		popularity = 1319,
-		base = "\240\159\145\168\226\128\141\240\159\146\188",
+		base = "👨‍💼",
 		category = "PeopleAndBody"
 	},
 	["flag-br"] = { popularity = 406, base = "🇧🇷", category = "Flags" },
@@ -3886,7 +3883,7 @@ return {
 	},
 	["woman-bowing"] = {
 		popularity = 9999,
-		base = "\240\159\153\135\226\128\141\226\153\128\239\184\143",
+		base = "🙇‍♀️",
 		category = "PeopleAndBody"
 	},
 	expressionless = {
@@ -3898,7 +3895,7 @@ return {
 	["izakaya-lantern"] = { popularity = 855, base = "🏮", category = "Objects" },
 	["female-office-worker"] = {
 		popularity = 1266,
-		base = "\240\159\145\169\226\128\141\240\159\146\188",
+		base = "👩‍💼",
 		category = "PeopleAndBody"
 	},
 	flashlight = { popularity = 1110, base = "🔦", category = "Objects" },
@@ -3922,7 +3919,7 @@ return {
 	},
 	["office-worker"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\146\188",
+		base = "🧑‍💼",
 		category = "PeopleAndBody"
 	},
 	["film-projector"] = { popularity = 814, base = "📽️", category = "Objects" },
@@ -3951,7 +3948,7 @@ return {
 	["arrow-right-hook"] = { popularity = 1202, base = "↪️", category = "Symbols" },
 	["male-technologist"] = {
 		popularity = 996,
-		base = "\240\159\145\168\226\128\141\240\159\146\187",
+		base = "👨‍💻",
 		category = "PeopleAndBody"
 	},
 	printer = {
@@ -4000,7 +3997,7 @@ return {
 	},
 	merman = {
 		popularity = 9999,
-		base = "\240\159\167\156\226\128\141\226\153\130\239\184\143",
+		base = "🧜‍♂️",
 		category = "PeopleAndBody"
 	},
 	speedboat = {
@@ -4025,7 +4022,7 @@ return {
 	sound = { popularity = 1030, base = "🔉", category = "Objects" },
 	["male-genie"] = {
 		popularity = 9999,
-		base = "\240\159\167\158\226\128\141\226\153\130\239\184\143",
+		base = "🧞‍♂️",
 		category = "PeopleAndBody"
 	},
 	["christmas-tree"] = { popularity = 433, base = "🎄", category = "Activities" },
@@ -4054,7 +4051,7 @@ return {
 	},
 	pilot = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\226\156\136\239\184\143",
+		base = "🧑‍✈️",
 		category = "PeopleAndBody"
 	},
 	["flag-ar"] = { popularity = 672, base = "🇦🇷", category = "Flags" },
@@ -4099,19 +4096,19 @@ return {
 	broom = { popularity = 692, base = "🧹", category = "Objects" },
 	["female-judge"] = {
 		popularity = 1330,
-		base = "\240\159\145\169\226\128\141\226\154\150\239\184\143",
+		base = "👩‍⚖️",
 		category = "PeopleAndBody"
 	},
 	["flag-ae"] = { popularity = 845, base = "🇦🇪", category = "Flags" },
 	link = { popularity = 414, base = "🔗", category = "Objects" },
 	["female-guard"] = {
 		popularity = 9999,
-		base = "\240\159\146\130\226\128\141\226\153\128\239\184\143",
+		base = "💂‍♀️",
 		category = "PeopleAndBody"
 	},
 	["male-factory-worker"] = {
 		popularity = 1475,
-		base = "\240\159\145\168\226\128\141\240\159\143\173",
+		base = "👨‍🏭",
 		category = "PeopleAndBody"
 	},
 	on = { popularity = 742, base = "🔛", category = "Symbols" },
@@ -4132,7 +4129,7 @@ return {
 	},
 	["male-mechanic"] = {
 		popularity = 1361,
-		base = "\240\159\145\168\226\128\141\240\159\148\167",
+		base = "👨‍🔧",
 		category = "PeopleAndBody"
 	},
 	strawberry = {
@@ -4143,12 +4140,12 @@ return {
 	["heavy-dollar-sign"] = { popularity = 312, base = "💲", category = "Symbols" },
 	["female-student"] = {
 		popularity = 942,
-		base = "\240\159\145\169\226\128\141\240\159\142\147",
+		base = "👩‍🎓",
 		category = "PeopleAndBody"
 	},
 	teacher = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\143\171",
+		base = "🧑‍🏫",
 		category = "PeopleAndBody"
 	},
 	custard = {
@@ -4158,7 +4155,7 @@ return {
 	},
 	["rainbow-flag"] = {
 		popularity = 377,
-		base = "\240\159\143\179\239\184\143\226\128\141\240\159\140\136",
+		base = "🏳️‍🌈",
 		category = "Flags"
 	},
 	shorts = { popularity = 9999, base = "🩳", category = "Objects" },
@@ -4170,7 +4167,7 @@ return {
 	},
 	["man-running"] = {
 		popularity = 9999,
-		base = "\240\159\143\131\226\128\141\226\153\130\239\184\143",
+		base = "🏃‍♂️",
 		category = "PeopleAndBody"
 	},
 	metro = {
@@ -4186,17 +4183,17 @@ return {
 	},
 	["red-haired-woman"] = {
 		popularity = 1060,
-		base = "\240\159\145\169\226\128\141\240\159\166\176",
+		base = "👩‍🦰",
 		category = "PeopleAndBody"
 	},
 	["man-juggling"] = {
 		popularity = 9999,
-		base = "\240\159\164\185\226\128\141\226\153\130\239\184\143",
+		base = "🤹‍♂️",
 		category = "PeopleAndBody"
 	},
 	["female-superhero"] = {
 		popularity = 9999,
-		base = "\240\159\166\184\226\128\141\226\153\128\239\184\143",
+		base = "🦸‍♀️",
 		category = "PeopleAndBody"
 	},
 	["exploding-head"] = {
@@ -4258,7 +4255,7 @@ return {
 	},
 	["male-artist"] = {
 		popularity = 1323,
-		base = "\240\159\145\168\226\128\141\240\159\142\168",
+		base = "👨‍🎨",
 		category = "PeopleAndBody"
 	},
 	["flag-nr"] = { popularity = 1545, base = "🇳🇷", category = "Flags" },
@@ -4274,13 +4271,13 @@ return {
 	},
 	["woman-walking"] = {
 		popularity = 9999,
-		base = "\240\159\154\182\226\128\141\226\153\128\239\184\143",
+		base = "🚶‍♀️",
 		category = "PeopleAndBody"
 	},
 	["second-place-medal"] = { popularity = 629, base = "🥈", category = "Activities" },
 	["person-in-motorized-wheelchair"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\166\188",
+		base = "🧑‍🦼",
 		category = "PeopleAndBody"
 	},
 	prince = {
@@ -4295,7 +4292,7 @@ return {
 	},
 	["female-mechanic"] = {
 		popularity = 1299,
-		base = "\240\159\145\169\226\128\141\240\159\148\167",
+		base = "👩‍🔧",
 		category = "PeopleAndBody"
 	},
 	icecream = {
@@ -4311,7 +4308,7 @@ return {
 	["safety-vest"] = { popularity = 9999, base = "🦺", category = "Objects" },
 	["man-man-boy"] = {
 		popularity = 1458,
-		base = "\240\159\145\168\226\128\141\240\159\145\168\226\128\141\240\159\145\166",
+		base = "👨‍👨‍👦",
 		category = "PeopleAndBody"
 	},
 	["pleading-face"] = {
@@ -4334,14 +4331,14 @@ return {
 	},
 	["woman-surfing"] = {
 		popularity = 9999,
-		base = "\240\159\143\132\226\128\141\226\153\128\239\184\143",
+		base = "🏄‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-bv"] = { popularity = 1409, base = "🇧🇻", category = "Flags" },
 	["flag-gs"] = { popularity = 1524, base = "🇬🇸", category = "Flags" },
 	["man-tipping-hand"] = {
 		popularity = 9999,
-		base = "\240\159\146\129\226\128\141\226\153\130\239\184\143",
+		base = "💁‍♂️",
 		category = "PeopleAndBody"
 	},
 	["flying-disc"] = {
@@ -4351,7 +4348,7 @@ return {
 	},
 	["woman-cartwheeling"] = {
 		popularity = 9999,
-		base = "\240\159\164\184\226\128\141\226\153\128\239\184\143",
+		base = "🤸‍♀️",
 		category = "PeopleAndBody"
 	},
 	cop = {
@@ -4366,7 +4363,7 @@ return {
 	},
 	["man-raising-hand"] = {
 		popularity = 9999,
-		base = "\240\159\153\139\226\128\141\226\153\130\239\184\143",
+		base = "🙋‍♂️",
 		category = "PeopleAndBody"
 	},
 	["four-leaf-clover"] = {
@@ -4413,7 +4410,7 @@ return {
 	},
 	["woman-girl-boy"] = {
 		popularity = 1398,
-		base = "\240\159\145\169\226\128\141\240\159\145\167\226\128\141\240\159\145\166",
+		base = "👩‍👧‍👦",
 		category = "PeopleAndBody"
 	},
 	["tired-face"] = {
@@ -4424,7 +4421,7 @@ return {
 	["flag-bz"] = { popularity = 1492, base = "🇧🇿", category = "Flags" },
 	["man-lifting-weights"] = {
 		popularity = 9999,
-		base = "\240\159\143\139\239\184\143\226\128\141\226\153\130\239\184\143",
+		base = "🏋️‍♂️",
 		category = "PeopleAndBody"
 	},
 	["crossed-fingers"] = {
@@ -4435,7 +4432,7 @@ return {
 	["musical-keyboard"] = { popularity = 485, base = "🎹", category = "Objects" },
 	["man-man-girl"] = {
 		popularity = 1432,
-		base = "\240\159\145\168\226\128\141\240\159\145\168\226\128\141\240\159\145\167",
+		base = "👨‍👨‍👧",
 		category = "PeopleAndBody"
 	},
 	["no-entry"] = { popularity = 668, base = "⛔", category = "Symbols" },
@@ -4447,13 +4444,13 @@ return {
 	},
 	["female-zombie"] = {
 		popularity = 9999,
-		base = "\240\159\167\159\226\128\141\226\153\128\239\184\143",
+		base = "🧟‍♀️",
 		category = "PeopleAndBody"
 	},
 	["flag-ch"] = { popularity = 1116, base = "🇨🇭", category = "Flags" },
 	["man-woman-girl-boy"] = {
 		popularity = 1127,
-		base = "\240\159\145\168\226\128\141\240\159\145\169\226\128\141\240\159\145\167\226\128\141\240\159\145\166",
+		base = "👨‍👩‍👧‍👦",
 		category = "PeopleAndBody"
 	},
 	["smiling-face-with-3-hearts"] = {
@@ -4469,7 +4466,7 @@ return {
 	["flag-ax"] = { popularity = 1391, base = "🇦🇽", category = "Flags" },
 	["woman-in-motorized-wheelchair"] = {
 		popularity = 9999,
-		base = "\240\159\145\169\226\128\141\240\159\166\188",
+		base = "👩‍🦼",
 		category = "PeopleAndBody"
 	},
 	["large-blue-circle"] = { popularity = 286, base = "🔵", category = "Symbols" },
@@ -4506,7 +4503,7 @@ return {
 	},
 	["person-in-manual-wheelchair"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\166\189",
+		base = "🧑‍🦽",
 		category = "PeopleAndBody"
 	},
 	["white-circle"] = { popularity = 392, base = "⚪", category = "Symbols" },
@@ -4532,12 +4529,12 @@ return {
 	},
 	singer = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\142\164",
+		base = "🧑‍🎤",
 		category = "PeopleAndBody"
 	},
 	["man-woman-boy"] = {
 		popularity = 1175,
-		base = "\240\159\145\168\226\128\141\240\159\145\169\226\128\141\240\159\145\166",
+		base = "👨‍👩‍👦",
 		category = "PeopleAndBody"
 	},
 	golf = { popularity = 481, base = "⛳", category = "Activities" },
@@ -4575,7 +4572,7 @@ return {
 	},
 	["woman-raising-hand"] = {
 		popularity = 9999,
-		base = "\240\159\153\139\226\128\141\226\153\128\239\184\143",
+		base = "🙋‍♀️",
 		category = "PeopleAndBody"
 	},
 	["ice-hockey-stick-and-puck"] = { popularity = 730, base = "🏒", category = "Activities" },
@@ -4594,7 +4591,7 @@ return {
 	},
 	["male-supervillain"] = {
 		popularity = 9999,
-		base = "\240\159\166\185\226\128\141\226\153\130\239\184\143",
+		base = "🦹‍♂️",
 		category = "PeopleAndBody"
 	},
 	volleyball = { popularity = 724, base = "🏐", category = "Activities" },
@@ -4652,23 +4649,23 @@ return {
 	},
 	["woman-lifting-weights"] = {
 		popularity = 9999,
-		base = "\240\159\143\139\239\184\143\226\128\141\226\153\128\239\184\143",
+		base = "🏋️‍♀️",
 		category = "PeopleAndBody"
 	},
 	["man-cartwheeling"] = {
 		popularity = 9999,
-		base = "\240\159\164\184\226\128\141\226\153\130\239\184\143",
+		base = "🤸‍♂️",
 		category = "PeopleAndBody"
 	},
 	scroll = { popularity = 892, base = "📜", category = "Objects" },
 	["male-firefighter"] = {
 		popularity = 1318,
-		base = "\240\159\145\168\226\128\141\240\159\154\146",
+		base = "👨‍🚒",
 		category = "PeopleAndBody"
 	},
 	["blond-haired-man"] = {
 		popularity = 9999,
-		base = "\240\159\145\177\226\128\141\226\153\130\239\184\143",
+		base = "👱‍♂️",
 		category = "PeopleAndBody"
 	},
 	star2 = {
@@ -4678,12 +4675,12 @@ return {
 	},
 	["woman-in-lotus-position"] = {
 		popularity = 9999,
-		base = "\240\159\167\152\226\128\141\226\153\128\239\184\143",
+		base = "🧘‍♀️",
 		category = "PeopleAndBody"
 	},
 	["woman-woman-girl"] = {
 		popularity = 1500,
-		base = "\240\159\145\169\226\128\141\240\159\145\169\226\128\141\240\159\145\167",
+		base = "👩‍👩‍👧",
 		category = "PeopleAndBody"
 	},
 	["zipper-mouth-face"] = {
@@ -4693,17 +4690,17 @@ return {
 	},
 	["white-haired-man"] = {
 		popularity = 1227,
-		base = "\240\159\145\168\226\128\141\240\159\166\179",
+		base = "👨‍🦳",
 		category = "PeopleAndBody"
 	},
 	["female-farmer"] = {
 		popularity = 1128,
-		base = "\240\159\145\169\226\128\141\240\159\140\190",
+		base = "👩‍🌾",
 		category = "PeopleAndBody"
 	},
 	["red-haired-man"] = {
 		popularity = 1341,
-		base = "\240\159\145\168\226\128\141\240\159\166\176",
+		base = "👨‍🦰",
 		category = "PeopleAndBody"
 	},
 	["ringed-planet"] = {
@@ -4755,7 +4752,7 @@ return {
 	},
 	judge = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\226\154\150\239\184\143",
+		base = "🧑‍⚖️",
 		category = "PeopleAndBody"
 	},
 	["cut-of-meat"] = {
@@ -4775,7 +4772,7 @@ return {
 	},
 	astronaut = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\154\128",
+		base = "🧑‍🚀",
 		category = "PeopleAndBody"
 	},
 	["diamond-shape-with-a-dot-inside"] = { popularity = 634, base = "💠", category = "Symbols" },
@@ -4786,7 +4783,7 @@ return {
 	},
 	["people-holding-hands"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\164\157\226\128\141\240\159\167\145",
+		base = "🧑‍🤝‍🧑",
 		category = "PeopleAndBody"
 	},
 	superhero = {
@@ -4796,7 +4793,7 @@ return {
 	},
 	["male-guard"] = {
 		popularity = 9999,
-		base = "\240\159\146\130\226\128\141\226\153\130\239\184\143",
+		base = "💂‍♂️",
 		category = "PeopleAndBody"
 	},
 	bathtub = { popularity = 700, base = "🛁", category = "Objects" },
@@ -4807,7 +4804,7 @@ return {
 	},
 	["woman-woman-girl-boy"] = {
 		popularity = 1497,
-		base = "\240\159\145\169\226\128\141\240\159\145\169\226\128\141\240\159\145\167\226\128\141\240\159\145\166",
+		base = "👩‍👩‍👧‍👦",
 		category = "PeopleAndBody"
 	},
 	["pinching-hand"] = {
@@ -4873,13 +4870,13 @@ return {
 	["flag-bw"] = { popularity = 1355, base = "🇧🇼", category = "Flags" },
 	["man-gesturing-ok"] = {
 		popularity = 9999,
-		base = "\240\159\153\134\226\128\141\226\153\130\239\184\143",
+		base = "🙆‍♂️",
 		category = "PeopleAndBody"
 	},
 	phone = { popularity = 254, base = "☎️", category = "Objects" },
 	["white-haired-person"] = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\166\179",
+		base = "🧑‍🦳",
 		category = "PeopleAndBody"
 	},
 	turtle = {
@@ -4922,7 +4919,7 @@ return {
 	},
 	["woman-in-manual-wheelchair"] = {
 		popularity = 9999,
-		base = "\240\159\145\169\226\128\141\240\159\166\189",
+		base = "👩‍🦽",
 		category = "PeopleAndBody"
 	},
 	["flag-gd"] = { popularity = 1501, base = "🇬🇩", category = "Flags" },
@@ -4980,7 +4977,7 @@ return {
 	["flag-mu"] = { popularity = 1437, base = "🇲🇺", category = "Flags" },
 	["woman-woman-girl-girl"] = {
 		popularity = 1478,
-		base = "\240\159\145\169\226\128\141\240\159\145\169\226\128\141\240\159\145\167\226\128\141\240\159\145\167",
+		base = "👩‍👩‍👧‍👧",
 		category = "PeopleAndBody"
 	},
 	["mantelpiece-clock"] = {
@@ -5025,13 +5022,13 @@ return {
 	},
 	["man-in-motorized-wheelchair"] = {
 		popularity = 9999,
-		base = "\240\159\145\168\226\128\141\240\159\166\188",
+		base = "👨‍🦼",
 		category = "PeopleAndBody"
 	},
 	["flag-tt"] = { popularity = 1289, base = "🇹🇹", category = "Flags" },
 	["male-astronaut"] = {
 		popularity = 1280,
-		base = "\240\159\145\168\226\128\141\240\159\154\128",
+		base = "👨‍🚀",
 		category = "PeopleAndBody"
 	},
 	handshake = {
@@ -5117,7 +5114,7 @@ return {
 	},
 	["female-technologist"] = {
 		popularity = 897,
-		base = "\240\159\145\169\226\128\141\240\159\146\187",
+		base = "👩‍💻",
 		category = "PeopleAndBody"
 	},
 	tram = {
@@ -5176,7 +5173,7 @@ return {
 	},
 	["man-girl-girl"] = {
 		popularity = 1542,
-		base = "\240\159\145\168\226\128\141\240\159\145\167\226\128\141\240\159\145\167",
+		base = "👨‍👧‍👧",
 		category = "PeopleAndBody"
 	},
 	church = {
@@ -5197,7 +5194,7 @@ return {
 	},
 	artist = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\142\168",
+		base = "🧑‍🎨",
 		category = "PeopleAndBody"
 	},
 	date = { popularity = 710, base = "📅", category = "Objects" },
@@ -5224,7 +5221,7 @@ return {
 	},
 	["female-firefighter"] = {
 		popularity = 1273,
-		base = "\240\159\145\169\226\128\141\240\159\154\146",
+		base = "👩‍🚒",
 		category = "PeopleAndBody"
 	},
 	amphora = {
@@ -5240,7 +5237,7 @@ return {
 	},
 	technologist = {
 		popularity = 9999,
-		base = "\240\159\167\145\226\128\141\240\159\146\187",
+		base = "🧑‍💻",
 		category = "PeopleAndBody"
 	},
 	spoon = {
@@ -5260,7 +5257,7 @@ return {
 	},
 	["man-in-manual-wheelchair"] = {
 		popularity = 9999,
-		base = "\240\159\145\168\226\128\141\240\159\166\189",
+		base = "👨‍🦽",
 		category = "PeopleAndBody"
 	},
 	["see-no-evil"] = {
@@ -5270,17 +5267,17 @@ return {
 	},
 	["woman-girl-girl"] = {
 		popularity = 1431,
-		base = "\240\159\145\169\226\128\141\240\159\145\167\226\128\141\240\159\145\167",
+		base = "👩‍👧‍👧",
 		category = "PeopleAndBody"
 	},
 	["woman-wrestling"] = {
 		popularity = 9999,
-		base = "\240\159\164\188\226\128\141\226\153\128\239\184\143",
+		base = "🤼‍♀️",
 		category = "PeopleAndBody"
 	},
 	mermaid = {
 		popularity = 9999,
-		base = "\240\159\167\156\226\128\141\226\153\128\239\184\143",
+		base = "🧜‍♀️",
 		category = "PeopleAndBody"
 	},
 	["person-with-pouting-face"] = {
@@ -5305,7 +5302,7 @@ return {
 	},
 	["male-teacher"] = {
 		popularity = 1133,
-		base = "\240\159\145\168\226\128\141\240\159\143\171",
+		base = "👨‍🏫",
 		category = "PeopleAndBody"
 	},
 	["card-index"] = { popularity = 1384, base = "📇", category = "Objects" },
@@ -5336,12 +5333,12 @@ return {
 	},
 	["man-boy-boy"] = {
 		popularity = 1445,
-		base = "\240\159\145\168\226\128\141\240\159\145\166\226\128\141\240\159\145\166",
+		base = "👨‍👦‍👦",
 		category = "PeopleAndBody"
 	},
 	["man-facepalming"] = {
 		popularity = 9999,
-		base = "\240\159\164\166\226\128\141\226\153\130\239\184\143",
+		base = "🤦‍♂️",
 		category = "PeopleAndBody"
 	},
 	spades = {
@@ -5397,14 +5394,14 @@ return {
 	["arrow-forward"] = { popularity = 309, base = "▶️", category = "Symbols" },
 	["female-genie"] = {
 		popularity = 9999,
-		base = "\240\159\167\158\226\128\141\226\153\128\239\184\143",
+		base = "🧞‍♀️",
 		category = "PeopleAndBody"
 	},
 	dvd = { popularity = 920, base = "📀", category = "Objects" },
 	u6e80 = { popularity = 1152, base = "🈵", category = "Symbols" },
 	["man-pouting"] = {
 		popularity = 9999,
-		base = "\240\159\153\142\226\128\141\226\153\130\239\184\143",
+		base = "🙎‍♂️",
 		category = "PeopleAndBody"
 	},
 	elephant = {

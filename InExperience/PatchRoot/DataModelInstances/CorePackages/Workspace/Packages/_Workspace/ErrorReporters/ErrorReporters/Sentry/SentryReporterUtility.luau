@@ -1,53 +1,50 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
-
-local _ = require(script.Parent.ErrorReport)
+﻿local _ = require(script.Parent.ErrorReport)
 local _ = script:FindFirstAncestor("ErrorReporters").Parent
 local SentryIncludeRolloutFlagsContext = game:DefineFastFlag("SentryIncludeRolloutFlagsContext", false)
 local SentryIncludeIxpEnrolledExperimentsContext = game:DefineFastFlag("SentryIncludeIxpEnrolledExperimentsContext", false)
 
-local function isJsonCompatible(p1): boolean
+local function _(p1): boolean
 	local ValueType = typeof(p1)
 	
-	return p1 == nil or ValueType == "string" or ValueType == "boolean" or ValueType == "number" and (p1 == p1 and (p1 ~= math.huge and p1 ~= -math.huge))
+	return p1 == nil or ValueType == "string" or ValueType == "boolean" or ValueType == "number" and (p1 == p1 and (p1 ~= 1e999 and p1 ~= -1e999))
 end
 
-local function toUnsignedInt(AvailRAM) --[[ Line: 194 | Recovered 6 calls inlined by the compiler ]]
-	if AvailRAM == nil then
+local _ = function(p1)
+	if p1 == nil then
 		return nil
 	else
-		local Number: number? = tonumber(AvailRAM)
+		local Number: number? = tonumber(p1)
 		
 		return if Number == nil then nil elseif Number < 0 then 0 else math.floor(Number)
 	end
 end
 
 local function convertErrorStackToSentryFrame(p1)
-	local Data = { lineno = tonumber(p1.line) or 0 }
+	local config = { lineno = tonumber(p1.line) or 0 }
 	
 	if p1.funcName then
-		Data["function"] = p1.funcName
+		config["function"] = p1.funcName
 	end
 	if p1.sourceCode then
-		Data.filename = p1.sourceCode
-		Data.abs_path = p1.sourceCode
+		config.filename = p1.sourceCode
+		config.abs_path = p1.sourceCode
 	end
 	if p1.column then
-		Data.colno = tonumber(p1.column)
+		config.colno = tonumber(p1.column)
 	end
 	if p1.library then
-		Data.module = p1.library
+		config.module = p1.library
 	end
 	if p1.address then
-		Data.instruction_addr = p1.address
+		config.instruction_addr = p1.address
 	end
 	if p1.guessed_frame == false then
-		Data.in_app = true
+		config.in_app = true
 	end
-	return Data
+	return config
 end
 
-local Module = {
+local SentryReporterUtilityModule = {
 	safeGet = function(Attributes, p1)
 		local Success, Result = pcall(function()
 			-- upvalues: Attributes (copy), p1 (copy)
@@ -56,7 +53,7 @@ local Module = {
 		
 		if Success then
 			local ValueType = typeof(Result)
-			local NoResult: boolean = Result == nil or ValueType == "string" or ValueType == "boolean" or ValueType == "number" and Result == Result and (Result ~= math.huge and Result ~= -math.huge)
+			local NoResult: boolean = Result == nil or ValueType == "string" or ValueType == "boolean" or ValueType == "number" and Result == Result and (Result ~= 1e999 and Result ~= -1e999)
 			
 			return if NoResult then Result else "json_incompatible"
 		else
@@ -71,29 +68,29 @@ local Module = {
 		local Values = {}
 		local Id = 1
 		
-		for i, Value in pairs(List) do
-			local Data = { id = Id, name = Value.name or i }
+		for i, value in pairs(List) do
+			local config = { id = Id, name = value.name or i }
 			
-			if i == "main" or Value.name == "main" then
-				Data.main = true
+			if i == "main" or value.name == "main" then
+				config.main = true
 			end
-			if Value.fault == true then
-				Data.crashed = true
+			if value.fault == true then
+				config.crashed = true
 			end
-			if Value.stack and #Value.stack > 0 then
+			if value.stack and #value.stack > 0 then
 				local List1 = {}
 				
-				for _, Value1 in ipairs(Value.stack) do
-					table.insert(List1, (convertErrorStackToSentryFrame(Value1)))
+				for _, value1 in ipairs(value.stack) do
+					table.insert(List1, (convertErrorStackToSentryFrame(value1)))
 				end
 				local Frames = {}
 				
 				for i1 = #List1, 1, -1 do
 					table.insert(Frames, List1[i1])
 				end
-				Data.stacktrace = { frames = Frames }
+				config.stacktrace = { frames = Frames }
 			end
-			table.insert(Values, Data)
+			table.insert(Values, config)
 			Id += 1
 		end
 		return if #Values == 0 then nil else { values = Values }
@@ -101,219 +98,261 @@ local Module = {
 }
 
 local function parseAppContext(p1)
-	-- upvalues: Module (copy), SentryIncludeRolloutFlagsContext (copy), SentryIncludeIxpEnrolledExperimentsContext (copy)
-	local T = {}
+	-- upvalues: SentryReporterUtilityModule (copy), SentryIncludeRolloutFlagsContext (copy), SentryIncludeIxpEnrolledExperimentsContext (copy)
+	local t = {}
 	local Attributes = p1.attributes
-	local AppVersion = Module.safeGet(Attributes, "appVersion")
+	local AppVersion = SentryReporterUtilityModule.safeGet(Attributes, "appVersion")
 	
 	if AppVersion ~= nil then
-		T.app_version = AppVersion
+		t.app_version = AppVersion
 	end
-	local AppInstallationId = Module.safeGet(Attributes, "AppInstallationId")
+	local AppInstallationId = SentryReporterUtilityModule.safeGet(Attributes, "AppInstallationId")
 	
 	if AppInstallationId ~= nil then
-		T.device_app_hash = AppInstallationId
+		t.device_app_hash = AppInstallationId
 	end
-	local CoreScriptVersion = Module.safeGet(Attributes, "CoreScriptVersion")
+	local CoreScriptVersion = SentryReporterUtilityModule.safeGet(Attributes, "CoreScriptVersion")
 	
 	if CoreScriptVersion ~= nil then
-		T.core_script_version = CoreScriptVersion
+		t.core_script_version = CoreScriptVersion
 	end
-	local RobloxChannel = Module.safeGet(Attributes, "RobloxChannel")
+	local RobloxChannel = SentryReporterUtilityModule.safeGet(Attributes, "RobloxChannel")
 	
 	if RobloxChannel ~= nil then
-		T.roblox_channel = RobloxChannel
+		t.roblox_channel = RobloxChannel
 	end
-	local AppRunningTime = Module.safeGet(Attributes, "AppRunningTime")
+	local AppRunningTime = SentryReporterUtilityModule.safeGet(Attributes, "AppRunningTime")
 	
 	if AppRunningTime ~= nil then
-		T.app_running_time = AppRunningTime
+		t.app_running_time = AppRunningTime
 	end
-	local UserAgent = Module.safeGet(Attributes, "UserAgent")
+	local UserAgent = SentryReporterUtilityModule.safeGet(Attributes, "UserAgent")
 	
 	if UserAgent ~= nil then
-		T.user_agent = UserAgent
+		t.user_agent = UserAgent
 	end
-	local BaseUrl = Module.safeGet(Attributes, "BaseUrl")
+	local BaseUrl = SentryReporterUtilityModule.safeGet(Attributes, "BaseUrl")
 	
 	if BaseUrl ~= nil then
-		T.base_url = BaseUrl
+		t.base_url = BaseUrl
 	end
-	local WindowsLaunchType = Module.safeGet(Attributes, "WindowsLaunchType")
+	local WindowsLaunchType = SentryReporterUtilityModule.safeGet(Attributes, "WindowsLaunchType")
 	
 	if WindowsLaunchType ~= nil then
-		T.windows_launch_type = WindowsLaunchType
+		t.windows_launch_type = WindowsLaunchType
 	end
-	local CountryCode = Module.safeGet(Attributes, "CountryCode")
+	local CountryCode = SentryReporterUtilityModule.safeGet(Attributes, "CountryCode")
 	
 	if CountryCode ~= nil then
-		T.country_code = CountryCode
+		t.country_code = CountryCode
 	end
 	if SentryIncludeRolloutFlagsContext then
-		local RolloutFlagsInControl = Module.safeGet(Attributes, "RolloutFlagsInControl")
+		local RolloutFlagsInControl = SentryReporterUtilityModule.safeGet(Attributes, "RolloutFlagsInControl")
 		
 		if RolloutFlagsInControl ~= nil then
-			T.rollout_flags_in_control = RolloutFlagsInControl
+			t.rollout_flags_in_control = RolloutFlagsInControl
 		end
-		local RolloutFlagsInVariant = Module.safeGet(Attributes, "RolloutFlagsInVariant")
+		local RolloutFlagsInVariant = SentryReporterUtilityModule.safeGet(Attributes, "RolloutFlagsInVariant")
 		
 		if RolloutFlagsInVariant ~= nil then
-			T.rollout_flags_in_variant = RolloutFlagsInVariant
+			t.rollout_flags_in_variant = RolloutFlagsInVariant
 		end
 	end
 	if SentryIncludeIxpEnrolledExperimentsContext then
-		local IxpEnrolledExperiments = Module.safeGet(Attributes, "IxpEnrolledExperiments")
+		local IxpEnrolledExperiments = SentryReporterUtilityModule.safeGet(Attributes, "IxpEnrolledExperiments")
 		
 		if IxpEnrolledExperiments ~= nil then
-			T.ixp_enrolled_experiments = IxpEnrolledExperiments
+			t.ixp_enrolled_experiments = IxpEnrolledExperiments
 		end
 	end
-	return T
+	return t
 end
 
-local function parseNetworkContext(p1) --[[ Line: 534 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Module (copy)
-	local T = {}
-	local NetworkType = Module.safeGet(p1.attributes, "networkType")
+local _ = function(p1)
+	-- upvalues: SentryReporterUtilityModule (copy)
+	local t = {}
+	local NetworkType = SentryReporterUtilityModule.safeGet(p1.attributes, "networkType")
 	
 	if NetworkType ~= nil then
-		T.network_type = NetworkType
+		t.network_type = NetworkType
 	end
-	return T
+	return t
 end
 
 local function parseOSContext(p1)
-	-- upvalues: Module (copy)
-	local T = {}
+	-- upvalues: SentryReporterUtilityModule (copy)
+	local t = {}
 	local Attributes = p1.attributes
-	local BaseOs = Module.safeGet(Attributes, "baseOs")
+	local BaseOs = SentryReporterUtilityModule.safeGet(Attributes, "baseOs")
 	
 	if BaseOs ~= nil then
-		T.name = BaseOs
+		t.name = BaseOs
 	end
-	local SystemVersion = Module.safeGet(Attributes, "systemVersion")
+	local SystemVersion = SentryReporterUtilityModule.safeGet(Attributes, "systemVersion")
 	
 	if SystemVersion ~= nil then
-		T.version = SystemVersion
+		t.version = SystemVersion
 	end
-	return T
+	return t
 end
 
 local function parseDeviceContext(p1)
-	-- upvalues: Module (copy), toUnsignedInt (copy)
-	local T = {}
+	-- upvalues: SentryReporterUtilityModule (copy)
+	local t = {}
 	local Attributes = p1.attributes
-	local DeviceName = Module.safeGet(Attributes, "deviceName")
+	local DeviceName = SentryReporterUtilityModule.safeGet(Attributes, "deviceName")
 	
 	if DeviceName ~= nil then
-		T.name = DeviceName
+		t.name = DeviceName
 	end
-	local BatteryLevel = Module.safeGet(Attributes, "batteryLevel")
+	local BatteryLevel = SentryReporterUtilityModule.safeGet(Attributes, "batteryLevel")
 	
 	if BatteryLevel ~= nil then
 		local Number: number? = tonumber(BatteryLevel)
 		
 		if Number ~= nil then
-			T.battery_level = Number
+			t.battery_level = Number
 		end
 	end
-	local Manufacturer = Module.safeGet(Attributes, "manufacturer")
+	local Manufacturer = SentryReporterUtilityModule.safeGet(Attributes, "manufacturer")
 	
 	if Manufacturer ~= nil then
-		T.manufacturer = Manufacturer
+		t.manufacturer = Manufacturer
 	end
-	local MaxMemory = Module.safeGet(Attributes, "maxMemory")
+	local MaxMemory = SentryReporterUtilityModule.safeGet(Attributes, "maxMemory")
 	
 	if MaxMemory ~= nil then
-		local UnsignedInt = toUnsignedInt(MaxMemory)
-		if UnsignedInt ~= nil then
-			T.memory_size = UnsignedInt
+		local Floored = nil
+		if MaxMemory == nil then
+			Floored = nil
+		else
+			local Number: number? = tonumber(MaxMemory)
+			Floored = if Number == nil then nil elseif Number < 0 then 0 else math.floor(Number)
+		end
+		if Floored ~= nil then
+			t.memory_size = Floored
 		end
 	end
-	local AvailRAM = Module.safeGet(Attributes, "availRAM")
+	local AvailRAM = SentryReporterUtilityModule.safeGet(Attributes, "availRAM")
 	
 	if AvailRAM ~= nil then
-		local UnsignedInt = toUnsignedInt(AvailRAM)
-		if UnsignedInt ~= nil then
-			T.free_memory = UnsignedInt
+		local Floored = nil
+		if AvailRAM == nil then
+			Floored = nil
+		else
+			local Number: number? = tonumber(AvailRAM)
+			Floored = if Number == nil then nil elseif Number < 0 then 0 else math.floor(Number)
+		end
+		if Floored ~= nil then
+			t.free_memory = Floored
 		end
 	end
-	local MaxResolution = Module.safeGet(Attributes, "maxResolution")
+	local MaxResolution = SentryReporterUtilityModule.safeGet(Attributes, "maxResolution")
 	
 	if MaxResolution ~= nil then
-		T.screen_resolution = MaxResolution
+		t.screen_resolution = MaxResolution
 	end
-	local ThermalStatus = Module.safeGet(Attributes, "thermalStatus")
+	local ThermalStatus = SentryReporterUtilityModule.safeGet(Attributes, "thermalStatus")
 	
 	if ThermalStatus ~= nil then
-		T.thermal_status = ThermalStatus
+		t.thermal_status = ThermalStatus
 	end
-	local CpuLogicalCount = Module.safeGet(Attributes, "cpuLogicalCount")
+	local CpuLogicalCount = SentryReporterUtilityModule.safeGet(Attributes, "cpuLogicalCount")
 	
 	if CpuLogicalCount ~= nil then
-		local UnsignedInt = toUnsignedInt(CpuLogicalCount)
-		if UnsignedInt ~= nil then
-			T.processor_count = UnsignedInt
+		local Floored = nil
+		if CpuLogicalCount == nil then
+			Floored = nil
+		else
+			local Number: number? = tonumber(CpuLogicalCount)
+			Floored = if Number == nil then nil elseif Number < 0 then 0 else math.floor(Number)
+		end
+		if Floored ~= nil then
+			t.processor_count = Floored
 		end
 	end
-	local CpuCoreCount = Module.safeGet(Attributes, "cpuCoreCount")
+	local CpuCoreCount = SentryReporterUtilityModule.safeGet(Attributes, "cpuCoreCount")
 	
 	if CpuCoreCount ~= nil then
-		local UnsignedInt = toUnsignedInt(CpuCoreCount)
-		if UnsignedInt ~= nil then
-			T.cpu_core_count = UnsignedInt
+		local Floored = nil
+		if CpuCoreCount == nil then
+			Floored = nil
+		else
+			local Number: number? = tonumber(CpuCoreCount)
+			Floored = if Number == nil then nil elseif Number < 0 then 0 else math.floor(Number)
+		end
+		if Floored ~= nil then
+			t.cpu_core_count = Floored
 		end
 	end
-	local CpuMake = Module.safeGet(Attributes, "cpuMake")
+	local CpuMake = SentryReporterUtilityModule.safeGet(Attributes, "cpuMake")
 	
 	if CpuMake ~= nil then
-		T.cpu_description = CpuMake
+		t.cpu_description = CpuMake
 	end
-	local CpuPhysCount = Module.safeGet(Attributes, "cpuPhysCount")
+	local CpuPhysCount = SentryReporterUtilityModule.safeGet(Attributes, "cpuPhysCount")
 	
 	if CpuPhysCount ~= nil then
-		local UnsignedInt = toUnsignedInt(CpuPhysCount)
-		if UnsignedInt ~= nil then
-			T.cpu_physical_count = UnsignedInt
+		local Floored = nil
+		if CpuPhysCount == nil then
+			Floored = nil
+		else
+			local Number: number? = tonumber(CpuPhysCount)
+			Floored = if Number == nil then nil elseif Number < 0 then 0 else math.floor(Number)
+		end
+		if Floored ~= nil then
+			t.cpu_physical_count = Floored
 		end
 	end
-	local CpuSpeed = Module.safeGet(Attributes, "cpuSpeed")
+	local CpuSpeed = SentryReporterUtilityModule.safeGet(Attributes, "cpuSpeed")
 	
 	if CpuSpeed ~= nil then
-		local UnsignedInt = toUnsignedInt(CpuSpeed)
-		if UnsignedInt ~= nil then
-			T.cpu_speed = UnsignedInt
+		local Floored1 = nil
+		if CpuSpeed == nil then
+			Floored1 = nil
+		else
+			local Number: number? = tonumber(CpuSpeed)
+			Floored1 = if Number == nil then nil elseif Number < 0 then 0 else math.floor(Number)
+		end
+		if Floored1 ~= nil then
+			t.cpu_speed = Floored1
 		end
 	end
-	return T
+	return t
 end
 
 local function parseCustomMetadataContexts(p1)
-	local T = {}
+	local t = {}
 	local CustomMetadata = p1.customMetadata
 	
 	if type(CustomMetadata) ~= "table" then
-		return T
+		return t
 	end
-	for i, Value in CustomMetadata do
-		if type(Value) == "table" and next(Value) ~= nil then
-			T[i] = Value
+	for i, value in CustomMetadata do
+		if type(value) == "table" and next(value) ~= nil then
+			t[i] = value
 		end
 	end
-	return T
+	return t
 end
 
-function Module.parseErrorToContext(p2)
-	-- upvalues: parseAppContext (copy), Module (copy), parseOSContext (copy), parseDeviceContext (copy), parseCustomMetadataContexts (copy), parseNetworkContext (copy)
-	local Data = { app = parseAppContext(p2) }
-	Data.network = parseNetworkContext(p2)
-	Data.os = parseOSContext(p2)
-	Data.device = parseDeviceContext(p2)
+function SentryReporterUtilityModule.parseErrorToContext(p2)
+	-- upvalues: parseAppContext (copy), SentryReporterUtilityModule (copy), parseOSContext (copy), parseDeviceContext (copy), parseCustomMetadataContexts (copy)
+	local config = { app = parseAppContext(p2) }
+	local Network = {}
+	local NetworkType = SentryReporterUtilityModule.safeGet(p2.attributes, "networkType")
 	
-	for i, Value in parseCustomMetadataContexts(p2) do
-		Data[i] = Value
+	if NetworkType ~= nil then
+		Network.network_type = NetworkType
 	end
-	return Data
+	config.network = Network
+	config.os = parseOSContext(p2)
+	config.device = parseDeviceContext(p2)
+	
+	for i, value in parseCustomMetadataContexts(p2) do
+		config[i] = value
+	end
+	return config
 end
 
-return Module
+return SentryReporterUtilityModule

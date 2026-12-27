@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local _ = game:GetService("FriendService")
 local ClientChatModules = game:GetService("Chat"):WaitForChild("ClientChatModules")
 local ChatSettingsModule = require(ClientChatModules:WaitForChild("ChatSettings"))
@@ -28,26 +25,26 @@ if not ChatLocalizationModule.FormatMessageToSend or not ChatLocalizationModule.
 		return Formatted
 	end
 end
-local Config = { ChatColor = Color3.fromRGB(255, 255, 255) }
+local config = { ChatColor = Color3.fromRGB(255, 255, 255) }
 
 return function(p1)
-	-- upvalues: Enabled (ref), ChatSettingsModule (copy), ChatLocalizationModule (ref), Config (copy), Players (copy)
-	local function ShowFriendJoinNotification() --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+	-- upvalues: Enabled (ref), ChatSettingsModule (copy), ChatLocalizationModule (ref), config (copy), Players (copy)
+	local function _()
 		-- upvalues: Enabled (upval), ChatSettingsModule (upval)
 		return Enabled == false and ChatSettingsModule.ShowFriendJoinNotification ~= nil and ChatSettingsModule.ShowFriendJoinNotification
 	end
 	
 	local function SendFriendJoinNotification(Player, Player1)
-		-- upvalues: p1 (copy), ChatSettingsModule (upval), ChatLocalizationModule (upval), Config (upval)
+		-- upvalues: p1 (copy), ChatSettingsModule (upval), ChatLocalizationModule (upval), config (upval)
 		local Speaker = p1:GetSpeaker(Player.Name)
 		
 		if Speaker then
 			local DisplayName = if ChatSettingsModule.PlayerDisplayNamesEnabled then Player1.DisplayName else Player1.Name
-			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_FriendChatNotifier_JoinMessage", string.format("Your friend %s has joined the game.", DisplayName), "RBX_NAME", DisplayName), "System", Config)
+			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_FriendChatNotifier_JoinMessage", string.format("Your friend %s has joined the game.", DisplayName), "RBX_NAME", DisplayName), "System", config)
 		end
 	end
 	
-	local function TrySendFriendNotification(Player: Player, Player1: Player)
+	local _ = function(Player: Player, Player1: Player)
 		-- upvalues: SendFriendJoinNotification (copy)
 		if Player ~= Player1 then
 			coroutine.wrap(function()
@@ -59,7 +56,7 @@ return function(p1)
 		end
 	end
 	
-	if ShowFriendJoinNotification() then
+	if Enabled == false and ChatSettingsModule.ShowFriendJoinNotification ~= nil and ChatSettingsModule.ShowFriendJoinNotification then
 		Players.PlayerAdded:connect(function(Player: Player)
 			-- upvalues: Players (upval), SendFriendJoinNotification (copy)
 			local Players1 = Players:GetPlayers()

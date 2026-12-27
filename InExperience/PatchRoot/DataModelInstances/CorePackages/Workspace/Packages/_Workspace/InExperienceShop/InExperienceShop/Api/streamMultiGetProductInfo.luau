@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local PromiseModule = require(script:FindFirstAncestor("InExperienceShop").Parent.Promise)
+﻿local PromiseModule = require(script:FindFirstAncestor("InExperienceShop").Parent.Promise)
 local GetProductInfoModule = require(script.Parent.getProductInfo)
 local _ = require(script.Parent.multiGetProductInfo)
 
@@ -17,13 +14,13 @@ return function(Requests, p1)
 		
 		return PromiseModule.new(function(Callback)
 			-- upvalues: Requests (copy), GetProductInfoModule (upval), Buffer (copy), p1 (copy), Count (ref), CountRequests (copy)
-			for i, Request in ipairs(Requests) do
-				GetProductInfoModule(Request.id, Request.infoType):andThen(function(Result)
-					-- upvalues: Request (copy)
-					return { ok = true, request = Request, value = Result }
+			for i, request in ipairs(Requests) do
+				GetProductInfoModule(request.id, request.infoType):andThen(function(Result)
+					-- upvalues: request (copy)
+					return { ok = true, request = request, value = Result }
 				end):catch(function(Err)
-					-- upvalues: Request (copy)
-					return { ok = false, request = Request, err = Err }
+					-- upvalues: request (copy)
+					return { ok = false, request = request, err = Err }
 				end):andThen(function(Result)
 					-- upvalues: Buffer (upval), i (copy), p1 (upval), Count (upval), CountRequests (upval), Callback (copy)
 					Buffer[i] = Result

@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local HttpService = game:GetService("HttpService")
-local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
+local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local AdCampaignEligibilityUtilsModule = require(BuildExperience.Components.Ads.adCampaignEligibilityUtils)
 
 return {
@@ -17,10 +13,10 @@ return {
 			return nil
 		end
 		local DecodeAdCampaignEligibilityResultResult = nil
-		for _, Value in p1.content do
-			local Content = Value.content
+		for _, value in p1.content do
+			local Content = value.content
 			
-			if Value.type == "content" and Content ~= nil and Content.type == "text" and type(Content.text) == "string" then
+			if value.type == "content" and Content ~= nil and Content.type == "text" and type(Content.text) == "string" then
 				local Success, Result = pcall(HttpService.JSONDecode, HttpService, Content.text)
 				
 				if Success then
@@ -36,10 +32,6 @@ return {
 	end,
 	getCardOffers = function(p2)
 		-- upvalues: AdCampaignEligibilityUtilsModule (copy)
-		if p2 == nil or not p2.userEligible or not p2.universeEligible or p2.cardType == "none" then
-			return nil
-		else
-			return AdCampaignEligibilityUtilsModule.getSelectableOffers(p2)
-		end
+		return if p2 == nil or not p2.userEligible or not p2.universeEligible or p2.cardType == "none" then nil else AdCampaignEligibilityUtilsModule.getSelectableOffers(p2)
 	end
 }

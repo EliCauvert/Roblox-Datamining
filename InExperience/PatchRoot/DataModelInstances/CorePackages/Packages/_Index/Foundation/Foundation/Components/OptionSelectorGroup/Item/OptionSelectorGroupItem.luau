@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local UseMotionFunction = require(Parent.Motion).useMotion
@@ -28,7 +25,7 @@ local OptionSelectorGroupSizeModule = require(Foundation.Enums.OptionSelectorGro
 local OrientationModule = require(Foundation.Enums.Orientation)
 local UseOptionSelectorGroupModule = require(script.Parent.Parent.useOptionSelectorGroup)
 
-local function getTransparency(p1, p2)
+local function _(p1, p2)
 	return p2:map(function(p3)
 		-- upvalues: p1 (copy)
 		return if p1 == nil then p3 else p1 + (1 - p1) * p3
@@ -63,7 +60,7 @@ local function renderIcon(p1)
 		})
 	end
 	local NormalizeIconNameResult = NormalizeIconNameFunction(p1.icon)
-	local Data = {
+	local config = {
 		name = NormalizeIconNameResult.name,
 		size = p1.iconSize,
 		style = p1.transparency:map(function(Transparency)
@@ -75,30 +72,29 @@ local function renderIcon(p1)
 	}
 	
 	if NormalizeIconNameResult.variant then
-		Data.variant = NormalizeIconNameResult.variant
+		config.variant = NormalizeIconNameResult.variant
 	end
-	return ReactModule.createElement(IconModule, Data)
+	return ReactModule.createElement(IconModule, config)
 end
 
-local Data = {
+local config = {
 	isDisabled = false,
 	size = InputSizeModule.Medium,
 	width = UDim.new(0, 0)
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseOptionSelectorGroupModule (copy), InputSizeModule (copy), OptionSelectorGroupSizeModule (copy), OrientationModule (copy), FillBehaviorModule (copy), UseTokensModule (copy), UseOptionSelectorGroupItemVariantsModule (copy), UseOptionSelectorGroupItemMotionStatesModule (copy), ConstantsModule (copy), UseMotionFunction (copy), ReactModule (copy), renderIcon (copy), ViewModule (copy), TextModule (copy), EscapeRichTextModule (copy), getTextStyle (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseOptionSelectorGroupModule (copy), InputSizeModule (copy), OptionSelectorGroupSizeModule (copy), OrientationModule (copy), FillBehaviorModule (copy), UseTokensModule (copy), UseOptionSelectorGroupItemVariantsModule (copy), UseOptionSelectorGroupItemMotionStatesModule (copy), ConstantsModule (copy), UseMotionFunction (copy), ReactModule (copy), renderIcon (copy), ViewModule (copy), TextModule (copy), EscapeRichTextModule (copy), getTextStyle (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseOptionSelectorGroupModuleResult = UseOptionSelectorGroupModule()
 	local IsValueMatch = UseOptionSelectorGroupModuleResult.value == WithDefaultsModuleResult.value
-	local Medium = if UseOptionSelectorGroupModuleResult.size == nil then if WithDefaultsModuleResult.size == InputSizeModule.Large then OptionSelectorGroupSizeModule.Medium else WithDefaultsModuleResult.size else UseOptionSelectorGroupModuleResult.size
 	local Horizontal = if UseOptionSelectorGroupModuleResult.orientation == OrientationModule.Vertical then OrientationModule.Horizontal else OrientationModule.Vertical
 	local FillBehavior = if UseOptionSelectorGroupModuleResult.fillBehavior == nil then WithDefaultsModuleResult.fillBehavior else UseOptionSelectorGroupModuleResult.fillBehavior
 	local Fill = if Horizontal == OrientationModule.Horizontal then FillBehaviorModule.Fill else FillBehavior or FillBehaviorModule.Fit
 	local IsFillMatch: boolean = Horizontal == OrientationModule.Vertical and Fill == FillBehaviorModule.Fit
 	local _UDim2 = if IsFillMatch then nil else UDim2.fromScale(1, 0)
 	local UseTokensModuleResult = UseTokensModule()
-	local UseOptionSelectorGroupItemVariantsModuleResult = UseOptionSelectorGroupItemVariantsModule(UseTokensModuleResult, Medium, Horizontal, Fill, IsValueMatch)
+	local UseOptionSelectorGroupItemVariantsModuleResult = UseOptionSelectorGroupItemVariantsModule(UseTokensModuleResult, if UseOptionSelectorGroupModuleResult.size == nil then if WithDefaultsModuleResult.size == InputSizeModule.Large then OptionSelectorGroupSizeModule.Medium else WithDefaultsModuleResult.size else UseOptionSelectorGroupModuleResult.size, Horizontal, Fill, IsValueMatch)
 	local ContentColor3 = UseOptionSelectorGroupItemVariantsModuleResult.content.Color3
 	local SupportingContentColor3 = if UseOptionSelectorGroupItemVariantsModuleResult.supportingContent then UseOptionSelectorGroupItemVariantsModuleResult.supportingContent.Color3 else ContentColor3
 	local Stroke = UseOptionSelectorGroupItemVariantsModuleResult.container.stroke
@@ -109,6 +105,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: WithDefaultsModuleResult (copy), UseMotionResult2 (copy), UseOptionSelectorGroupItemMotionStatesModuleResult (copy)
 		if WithDefaultsModuleResult.isDisabled then
 			UseMotionResult2(UseOptionSelectorGroupItemMotionStatesModuleResult.Disabled)
+			
+			return
 		else
 			UseMotionResult2(UseOptionSelectorGroupItemMotionStatesModuleResult.Default)
 		end
@@ -123,17 +121,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		UseOptionSelectorGroupModuleResult.value
 	})
 	WithDefaultsModuleResult.testId = `{UseOptionSelectorGroupModuleResult.testId}--item-{WithDefaultsModuleResult.value}`
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseOptionSelectorGroupItemVariantsModuleResult (copy), UseTokensModuleResult (copy)
-		return {
-			radius = UDim.new(0, UseOptionSelectorGroupItemVariantsModuleResult.container.radius),
-			offset = UseTokensModuleResult.Size.Size_200,
-			borderWidth = UseTokensModuleResult.Stroke.Thicker
-		}
-	end, {
-		UseTokensModuleResult,
-		UseOptionSelectorGroupItemVariantsModuleResult.container.radius
-	})
 	local Transparency = Stroke.Transparency
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
@@ -149,7 +136,17 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		selection = {
 			Selectable = not WithDefaultsModuleResult.isDisabled and UseOptionSelectorGroupModuleResult.Selectable
 		},
-		cursor = UseMemoResult,
+		cursor = ReactModule.useMemo(function()
+			-- upvalues: UseOptionSelectorGroupItemVariantsModuleResult (copy), UseTokensModuleResult (copy)
+			return {
+				radius = UDim.new(0, UseOptionSelectorGroupItemVariantsModuleResult.container.radius),
+				offset = UseTokensModuleResult.Size.Size_200,
+				borderWidth = UseTokensModuleResult.Stroke.Thicker
+			}
+		end, {
+			UseTokensModuleResult,
+			UseOptionSelectorGroupItemVariantsModuleResult.container.radius
+		}),
 		onActivated = UseResult,
 		isDisabled = WithDefaultsModuleResult.isDisabled,
 		tag = UseOptionSelectorGroupItemVariantsModuleResult.container.tag,

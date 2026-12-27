@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local Parent = script:FindFirstAncestor("GenericChallenges").Parent
+﻿local Parent = script:FindFirstAncestor("GenericChallenges").Parent
 local RunService = game:GetService("RunService")
 local LocalizationService = game:GetService("LocalizationService")
 local TextService = game:GetService("TextService")
@@ -100,14 +97,14 @@ local function DialogContent(p1)
 		-- upvalues: UseStateResult2_2 (copy), UseMemoResult11 (copy), HeadingMedium (copy), FeatureRoCaptchaChallengeTitleChallenge (copy), UseMemoResult2 (copy), BodyMedium (copy), FeatureRoCaptchaChallengeContentJoinChallenge (copy), UseMemoResult3 (copy), LabelMedium (copy), FeatureRoCaptchaChallengeActionPlay (copy), TextService (upval)
 		local Flag = false
 		
-		local function markReady() --[[ Line: 162 | Recovered 1 call inlined by the compiler ]]
+		local function markReady()
 			-- upvalues: Flag (ref), UseStateResult2_2 (upval)
 			if not Flag then
 				UseStateResult2_2(true)
 			end
 		end
 		
-		local List = {
+		local list = {
 			{
 				font = UseMemoResult11,
 				size = HeadingMedium.FontSize,
@@ -125,21 +122,24 @@ local function DialogContent(p1)
 			}
 		}
 		task.spawn(function()
-			-- upvalues: List (copy), TextService (upval), Flag (ref), UseStateResult2_2 (upval), markReady (copy)
+			-- upvalues: list (copy), TextService (upval), Flag (ref), UseStateResult2_2 (upval)
 			pcall(function()
-				-- upvalues: List (upval), TextService (upval)
-				for _, Value in List do
-					if typeof(Value.font) == "Font" then
+				-- upvalues: list (upval), TextService (upval)
+				for _, value in list do
+					if typeof(value.font) == "Font" then
 						local GetTextBoundsParams = Instance.new("GetTextBoundsParams")
-						GetTextBoundsParams.Text = Value.text
-						GetTextBoundsParams.Font = Value.font
-						GetTextBoundsParams.Size = Value.size
+						GetTextBoundsParams.Text = value.text
+						GetTextBoundsParams.Font = value.font
+						GetTextBoundsParams.Size = value.size
 						GetTextBoundsParams.Width = 480
 						TextService:GetTextBoundsAsync(GetTextBoundsParams)
 					end
 				end
 			end)
-			markReady()
+			
+			if not Flag then
+				UseStateResult2_2(true)
+			end
 		end)
 		task.delay(1.5, markReady)
 		
@@ -157,61 +157,6 @@ local function DialogContent(p1)
 	local Surface100 = UseTokensResult.Color.Surface.Surface_100
 	local ActionEmphasis = UseTokensResult.Color.ActionEmphasis
 	local ActionStandard = UseTokensResult.Color.ActionStandard
-	local Frame = ReactModule.createElement("Frame", {
-		BackgroundTransparency = 1,
-		LayoutOrder = 3,
-		Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1000)
-	}, {
-		Layout = ReactModule.createElement("UIListLayout", {
-			FillDirection = Enum.FillDirection.Horizontal,
-			HorizontalAlignment = Enum.HorizontalAlignment.Center,
-			VerticalAlignment = Enum.VerticalAlignment.Center,
-			Padding = UDim.new(0, 8),
-			SortOrder = Enum.SortOrder.LayoutOrder
-		}),
-		CancelButton = ReactModule.createElement("TextButton", {
-			Size = UDim2.new(0.5, -4, 1, 0),
-			BackgroundColor3 = ActionStandard.Background.Color3,
-			BackgroundTransparency = if UseStateResult3 then ActionStandard.Background.Transparency else 1,
-			AutoButtonColor = true,
-			Text = FeatureRoCaptchaChallengeActionCancel,
-			TextColor3 = ActionStandard.Foreground.Color3,
-			TextTransparency = if UseStateResult3 then 0 else 1,
-			TextSize = LabelMedium.FontSize,
-			FontFace = UseMemoResult3,
-			BorderSizePixel = 0,
-			LayoutOrder = 1,
-			[ReactModule.Event.Activated] = p1.onAbandon
-		}, {
-			Corner = ReactModule.createElement("UICorner", {
-				CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
-			})
-		}),
-		JoinButton = ReactModule.createElement("TextButton", {
-			Size = UDim2.new(0.5, -4, 1, 0),
-			BackgroundColor3 = ActionEmphasis.Background.Color3,
-			BackgroundTransparency = if UseStateResult3 then if UseStateResult then 0.5 else ActionEmphasis.Background.Transparency else 1,
-			AutoButtonColor = not UseStateResult,
-			Active = not UseStateResult,
-			Text = FeatureRoCaptchaChallengeActionPlay,
-			TextColor3 = ActionEmphasis.Foreground.Color3,
-			TextTransparency = if UseStateResult3 then if UseStateResult then 0.5 else 0 else 1,
-			TextSize = LabelMedium.FontSize,
-			FontFace = UseMemoResult3,
-			BorderSizePixel = 0,
-			LayoutOrder = 2,
-			[ReactModule.Event.Activated] = function()
-				-- upvalues: UseStateResult (copy), UseResult (copy)
-				if not UseStateResult then
-					UseResult()
-				end
-			end
-		}, {
-			Corner = ReactModule.createElement("UICorner", {
-				CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
-			})
-		})
-	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Backdrop = ReactModule.createElement("Frame", {
@@ -279,7 +224,61 @@ local function DialogContent(p1)
 				FontFace = UseMemoResult2,
 				TextXAlignment = Enum.TextXAlignment.Left
 			}),
-			Footer = Frame
+			Footer = ReactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				LayoutOrder = 3,
+				Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1000)
+			}, {
+				Layout = ReactModule.createElement("UIListLayout", {
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					Padding = UDim.new(0, 8),
+					SortOrder = Enum.SortOrder.LayoutOrder
+				}),
+				CancelButton = ReactModule.createElement("TextButton", {
+					Size = UDim2.new(0.5, -4, 1, 0),
+					BackgroundColor3 = ActionStandard.Background.Color3,
+					BackgroundTransparency = if UseStateResult3 then ActionStandard.Background.Transparency else 1,
+					AutoButtonColor = true,
+					Text = FeatureRoCaptchaChallengeActionCancel,
+					TextColor3 = ActionStandard.Foreground.Color3,
+					TextTransparency = if UseStateResult3 then 0 else 1,
+					TextSize = LabelMedium.FontSize,
+					FontFace = UseMemoResult3,
+					BorderSizePixel = 0,
+					LayoutOrder = 1,
+					[ReactModule.Event.Activated] = p1.onAbandon
+				}, {
+					Corner = ReactModule.createElement("UICorner", {
+						CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
+					})
+				}),
+				JoinButton = ReactModule.createElement("TextButton", {
+					Size = UDim2.new(0.5, -4, 1, 0),
+					BackgroundColor3 = ActionEmphasis.Background.Color3,
+					BackgroundTransparency = if UseStateResult3 then if UseStateResult then 0.5 else ActionEmphasis.Background.Transparency else 1,
+					AutoButtonColor = not UseStateResult,
+					Active = not UseStateResult,
+					Text = FeatureRoCaptchaChallengeActionPlay,
+					TextColor3 = ActionEmphasis.Foreground.Color3,
+					TextTransparency = if UseStateResult3 then if UseStateResult then 0.5 else 0 else 1,
+					TextSize = LabelMedium.FontSize,
+					FontFace = UseMemoResult3,
+					BorderSizePixel = 0,
+					LayoutOrder = 2,
+					[ReactModule.Event.Activated] = function()
+						-- upvalues: UseStateResult (copy), UseResult (copy)
+						if not UseStateResult then
+							UseResult()
+						end
+					end
+				}, {
+					Corner = ReactModule.createElement("UICorner", {
+						CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
+					})
+				})
+			})
 		})
 	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local BlendColorsFunction = require(script.Parent.Parent.Parent.Foundation).Utility.blendColors
+﻿local BlendColorsFunction = require(script.Parent.Parent.Parent.Foundation).Utility.blendColors
 
 return function(p1, Transparency, p2, p3, p4)
 	-- upvalues: BlendColorsFunction (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("ExperienceStoreServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ExperienceStoreServerDrivenUi").Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
@@ -35,5 +32,7 @@ return function(p1, _, p2)
 	
 	if UserId ~= nil then
 		DataHydrationModule.Game.getGameDeveloperProductStore(false).fetchStatuses(tostring(UserId), (tostring(PlaceId)))
+		
+		return
 	end
 end

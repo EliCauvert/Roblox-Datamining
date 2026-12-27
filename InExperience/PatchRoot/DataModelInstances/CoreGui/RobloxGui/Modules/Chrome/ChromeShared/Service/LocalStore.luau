@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ConstantsModule = require(script:FindFirstAncestor("ChromeShared").Unibar.Constants)
@@ -28,12 +25,12 @@ local function initStore()
 	end
 end
 
-local function localPlayerSelector(p1) --[[ Line: 37 | Recovered 7 calls inlined by the compiler ]]
+local function localPlayerSelector(p1)
 	-- upvalues: Text (copy)
 	return if p1 and p1.LocalPlayer and p1.LocalPlayer[Text] then p1.LocalPlayer[Text] else p1
 end
 
-local function anyPlayerSelector(p1) --[[ Line: 44 | Recovered 2 calls inlined by the compiler ]]
+local function anyPlayerSelector(p1)
 	return if p1 and p1.AnyPlayer then p1.AnyPlayer else p1
 end
 
@@ -80,6 +77,8 @@ local function saveStore()
 			if not Success1 then
 				print(Result1)
 				error("Failed to write JSON to AppStorageService", 0)
+				
+				return
 			end
 		else
 			error("Failed to encode JSON", 0)
@@ -92,15 +91,15 @@ local function deepCopy(List)
 	if type(List) ~= "table" then
 		return List
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		T[i] = deepCopy(Value)
+	for i, value in pairs(List) do
+		t[i] = deepCopy(value)
 	end
-	return T
+	return t
 end
 
-local function store(Key, p1, Callback)
+local function _(Key, p1, Callback)
 	-- upvalues: Flag (ref), loadStore (copy), T (ref), deepCopy (copy), saveStore (copy)
 	if not Flag then
 		loadStore()
@@ -116,7 +115,7 @@ local function store(Key, p1, Callback)
 	end
 end
 
-local function load(p1, Callback)
+local _ = function(p1, Callback)
 	-- upvalues: Flag (ref), loadStore (copy), T (ref), deepCopy (copy)
 	if not Flag then
 		loadStore()
@@ -142,17 +141,17 @@ return {
 			loadStore()
 		end
 		if Flag then
-			local LocalPlayerSelectorResult = nil
+			local LocalPlayerEntry = nil
 			if localPlayerSelector then
 				local T1 = T
-				LocalPlayerSelectorResult = localPlayerSelector(T1) or T
+				LocalPlayerEntry = (if T1 and T1.LocalPlayer and T1.LocalPlayer[Text] then T1.LocalPlayer[Text] else T1) or T
 			else
-				LocalPlayerSelectorResult = T
+				LocalPlayerEntry = T
 			end
-			local LocalPlayerSelectorResultEntry = LocalPlayerSelectorResult[Key]
-			LocalPlayerSelectorResult[Key] = deepCopy(p1)
+			local LocalPlayerEntry1 = LocalPlayerEntry[Key]
+			LocalPlayerEntry[Key] = deepCopy(p1)
 			
-			if LocalPlayerSelectorResultEntry ~= LocalPlayerSelectorResult[Key] then
+			if LocalPlayerEntry1 ~= LocalPlayerEntry[Key] then
 				saveStore()
 			end
 		end
@@ -163,15 +162,15 @@ return {
 			loadStore()
 		end
 		if Flag then
-			local LocalPlayerSelectorResult = nil
+			local LocalPlayerEntry = nil
 			if localPlayerSelector then
 				local T1 = T
-				LocalPlayerSelectorResult = localPlayerSelector(T1) or T
+				LocalPlayerEntry = (if T1 and T1.LocalPlayer and T1.LocalPlayer[Text] then T1.LocalPlayer[Text] else T1) or T
 			else
-				LocalPlayerSelectorResult = T
+				LocalPlayerEntry = T
 			end
-			if LocalPlayerSelectorResult then
-				return (deepCopy(LocalPlayerSelectorResult[p1]))
+			if LocalPlayerEntry then
+				return (deepCopy(LocalPlayerEntry[p1]))
 			end
 		end
 		return nil
@@ -182,17 +181,17 @@ return {
 			loadStore()
 		end
 		if Flag then
-			local AnyPlayerSelectorResult = nil
+			local AnyPlayer = nil
 			if anyPlayerSelector then
 				local T1 = T
-				AnyPlayerSelectorResult = anyPlayerSelector(T1) or T
+				AnyPlayer = (if T1 and T1.AnyPlayer then T1.AnyPlayer else T1) or T
 			else
-				AnyPlayerSelectorResult = T
+				AnyPlayer = T
 			end
-			local AnyPlayerSelectorResultEntry = AnyPlayerSelectorResult[Key]
-			AnyPlayerSelectorResult[Key] = deepCopy(p1)
+			local AnyPlayerEntry = AnyPlayer[Key]
+			AnyPlayer[Key] = deepCopy(p1)
 			
-			if AnyPlayerSelectorResultEntry ~= AnyPlayerSelectorResult[Key] then
+			if AnyPlayerEntry ~= AnyPlayer[Key] then
 				saveStore()
 			end
 		end
@@ -203,15 +202,15 @@ return {
 			loadStore()
 		end
 		if Flag then
-			local AnyPlayerSelectorResult = nil
+			local AnyPlayer = nil
 			if anyPlayerSelector then
 				local T1 = T
-				AnyPlayerSelectorResult = anyPlayerSelector(T1) or T
+				AnyPlayer = (if T1 and T1.AnyPlayer then T1.AnyPlayer else T1) or T
 			else
-				AnyPlayerSelectorResult = T
+				AnyPlayer = T
 			end
-			if AnyPlayerSelectorResult then
-				return (deepCopy(AnyPlayerSelectorResult[p1]))
+			if AnyPlayer then
+				return (deepCopy(AnyPlayer[p1]))
 			end
 		end
 		return nil
@@ -227,104 +226,89 @@ return {
 			loadStore()
 		end
 		if Flag then
-			local LocalPlayerSelectorResult = nil
+			local LocalPlayerEntry = nil
 			if localPlayerSelector then
 				local T1 = T
-				LocalPlayerSelectorResult = localPlayerSelector(T1) or T
+				LocalPlayerEntry = (if T1 and T1.LocalPlayer and T1.LocalPlayer[Text] then T1.LocalPlayer[Text] else T1) or T
 			else
-				LocalPlayerSelectorResult = T
+				LocalPlayerEntry = T
 			end
-			if LocalPlayerSelectorResult then
-				return (deepCopy(LocalPlayerSelectorResult[p1]))
+			if LocalPlayerEntry then
+				return (deepCopy(LocalPlayerEntry[p1]))
 			end
 		end
 		return nil
 	end,
 	getUniversesExposedTo = function(p1)
 		-- upvalues: localPlayerSelector (copy), Flag (ref), loadStore (copy), T (ref), Text (copy), deepCopy (copy)
+		local v1 = nil
 		if not Flag then
 			loadStore()
 		end
-		local Flag1 = false
-		local v1 = nil
-		
-		if Flag then
-			local LocalPlayerSelectorResult = nil
-			if localPlayerSelector then
-				local T1 = T
-				LocalPlayerSelectorResult = localPlayerSelector(T1) or T
-			else
-				LocalPlayerSelectorResult = T
+		repeat
+			if Flag then
+				local LocalPlayerEntry = nil
+				if localPlayerSelector then
+					local T1 = T
+					LocalPlayerEntry = (if T1 and T1.LocalPlayer and T1.LocalPlayer[Text] then T1.LocalPlayer[Text] else T1) or T
+				else
+					LocalPlayerEntry = T
+				end
+				if LocalPlayerEntry then
+					v1 = deepCopy(LocalPlayerEntry[p1])
+					break
+				end
 			end
-			if LocalPlayerSelectorResult then
-				v1 = deepCopy(LocalPlayerSelectorResult[p1])
-			else
-				Flag1 = true
-			end
-		else
-			Flag1 = true
-		end
-		if Flag1 then
 			v1 = nil
-		end
+		until true
 		return if v1 then v1 else {}
 	end,
 	getNumUniversesExposedTo = function(p1): number
 		-- upvalues: localPlayerSelector (copy), Flag (ref), loadStore (copy), T (ref), Text (copy), deepCopy (copy)
+		local v1 = nil
 		if not Flag then
 			loadStore()
 		end
-		local Flag1 = false
-		local v1 = nil
-		
-		if Flag then
-			local LocalPlayerSelectorResult = nil
-			if localPlayerSelector then
-				local T1 = T
-				LocalPlayerSelectorResult = localPlayerSelector(T1) or T
-			else
-				LocalPlayerSelectorResult = T
+		repeat
+			if Flag then
+				local LocalPlayerEntry = nil
+				if localPlayerSelector then
+					local T1 = T
+					LocalPlayerEntry = (if T1 and T1.LocalPlayer and T1.LocalPlayer[Text] then T1.LocalPlayer[Text] else T1) or T
+				else
+					LocalPlayerEntry = T
+				end
+				if LocalPlayerEntry then
+					v1 = deepCopy(LocalPlayerEntry[p1])
+					break
+				end
 			end
-			if LocalPlayerSelectorResult then
-				v1 = deepCopy(LocalPlayerSelectorResult[p1])
-			else
-				Flag1 = true
-			end
-		else
-			Flag1 = true
-		end
-		if Flag1 then
 			v1 = nil
-		end
+		until true
 		return #(if v1 then v1 else {})
 	end,
 	addUniverseToExposureList = function(Key, Value)
 		-- upvalues: localPlayerSelector (copy), Flag (ref), loadStore (copy), T (ref), Text (copy), deepCopy (copy), ConstantsModule (copy), saveStore (copy)
+		local v1 = nil
 		if not Flag then
 			loadStore()
 		end
-		local Flag1 = false
-		local v1 = nil
-		
-		if Flag then
-			local LocalPlayerSelectorResult = nil
-			if localPlayerSelector then
-				local T1 = T
-				LocalPlayerSelectorResult = localPlayerSelector(T1) or T
-			else
-				LocalPlayerSelectorResult = T
+		repeat
+			if Flag then
+				local LocalPlayerEntry = nil
+				if localPlayerSelector then
+					local T1 = T
+					LocalPlayerEntry = (if T1 and T1.LocalPlayer and T1.LocalPlayer[Text] then T1.LocalPlayer[Text] else T1) or T
+				else
+					LocalPlayerEntry = T
+				end
+				if LocalPlayerEntry then
+					v1 = deepCopy(LocalPlayerEntry[Key])
+					break
+				end
 			end
-			if LocalPlayerSelectorResult then
-				v1 = deepCopy(LocalPlayerSelectorResult[Key])
-			else
-				Flag1 = true
-			end
-		else
-			Flag1 = true
-		end
-		if Flag1 then
 			v1 = nil
-		end
+		until true
 		local T2 = if v1 then v1 else {}
 		
 		if not table.find(T2, Value) and #T2 < ConstantsModule.MAX_NUM_UNIVERSES_SHOWN then
@@ -334,17 +318,17 @@ return {
 				loadStore()
 			end
 			if Flag then
-				local LocalPlayerSelectorResult = nil
+				local LocalPlayerEntry = nil
 				if localPlayerSelector then
 					local T3 = T
-					LocalPlayerSelectorResult = localPlayerSelector(T3) or T
+					LocalPlayerEntry = (if T3 and T3.LocalPlayer and T3.LocalPlayer[Text] then T3.LocalPlayer[Text] else T3) or T
 				else
-					LocalPlayerSelectorResult = T
+					LocalPlayerEntry = T
 				end
-				local LocalPlayerSelectorResultEntry = LocalPlayerSelectorResult[Key]
-				LocalPlayerSelectorResult[Key] = deepCopy(T2)
+				local LocalPlayerEntry1 = LocalPlayerEntry[Key]
+				LocalPlayerEntry[Key] = deepCopy(T2)
 				
-				if LocalPlayerSelectorResultEntry ~= LocalPlayerSelectorResult[Key] then
+				if LocalPlayerEntry1 ~= LocalPlayerEntry[Key] then
 					saveStore()
 				end
 			end

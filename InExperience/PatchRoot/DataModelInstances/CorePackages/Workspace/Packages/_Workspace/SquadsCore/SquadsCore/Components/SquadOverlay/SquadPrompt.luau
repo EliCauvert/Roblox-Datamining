@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local SquadExternalContractContextModule = require(SquadsCore.Components.SquadExternalContractProvider.SquadExternalContractContext)
 local SquadPromptTypeModule = require(SquadsCore.Enums.SquadPromptType)
@@ -24,23 +21,22 @@ local EnableSquadPromptAnalytics = game:DefineFastFlag("EnableSquadPromptAnalyti
 local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
-local Config = {
+local config = {
 	hideCancelButton = false,
 	bodyTextLocalizationProps = nil
 }
 
-local function getFFlagRenameFriendsToConnectionsPartyLobby()
+local function _()
 	-- upvalues: UniversalAppPolicyModule (copy)
 	return UniversalAppPolicyModule.getAppFeaturePolicies().getRenameFriendsToConnections()
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy), SquadExternalContractContextModule (copy), UseDispatchFunction (copy), UseCurrentSquadIdModule (copy), UseScreenSizeFunction (copy), EventNamesModule (copy), EnableSquadPromptAnalytics (copy), SquadPromptTypeModule (copy), UniversalAppPolicyModule (copy), UseLocalizationFunction (copy), ButtonType (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), InteractiveAlert (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), SquadExternalContractContextModule (copy), UseDispatchFunction (copy), UseCurrentSquadIdModule (copy), UseScreenSizeFunction (copy), EventNamesModule (copy), EnableSquadPromptAnalytics (copy), SquadPromptTypeModule (copy), UniversalAppPolicyModule (copy), UseLocalizationFunction (copy), ButtonType (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), InteractiveAlert (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContextModule)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseCurrentSquadIdModuleResult = UseCurrentSquadIdModule() or ""
-	local ScreenSize = if JoinResult.screenSize then JoinResult.screenSize else UseScreenSizeFunction()
 	local UseResult = ReactModule.useCallback(function(ResponseType)
 		-- upvalues: UseContextResult (copy), EventNamesModule (upval), JoinResult (copy), UseCurrentSquadIdModuleResult (copy)
 		UseContextResult.fireSquadAnalytics(EventNamesModule.SquadPromptResponded, {
@@ -176,8 +172,8 @@ return function(p1)
 		if JoinResult.bodyTextLocalizationProps then
 			FeatureSquadsDescriptionInviteConnectionsToParty = { FeatureSquadsDescriptionInviteConnectionsToParty }
 			
-			for i, BodyTextLocalizationProp in pairs(JoinResult.bodyTextLocalizationProps) do
-				FeatureSquadsDescriptionInviteConnectionsToParty[i] = BodyTextLocalizationProp
+			for i, bodyTextLocalizationProp in pairs(JoinResult.bodyTextLocalizationProps) do
+				FeatureSquadsDescriptionInviteConnectionsToParty[i] = bodyTextLocalizationProp
 			end
 		end
 		return {
@@ -196,34 +192,6 @@ return function(p1)
 		bodyText = UseMemoResult.bodyText,
 		confirmText = UseMemoResult.confirmText,
 		cancelButtonText = UseMemoResult.cancelButtonText
-	})
-	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: JoinResult (copy), UseResult1 (copy), UseLocalizationResult (copy), ButtonType (upval), UseResult2 (copy)
-		local List = {}
-		
-		if not JoinResult.hideCancelButton then
-			table.insert(List, {
-				props = {
-					onActivated = UseResult1,
-					text = UseLocalizationResult.cancelButtonText
-				}
-			})
-		end
-		table.insert(List, {
-			buttonType = ButtonType.PrimarySystem,
-			props = {
-				onActivated = UseResult2,
-				text = UseLocalizationResult.confirmText
-			}
-		})
-		
-		return List
-	end, {
-		UseLocalizationResult.cancelButtonText,
-		UseLocalizationResult.confirmText,
-		JoinResult.hideCancelButton,
-		UseResult2,
-		UseResult1
 	})
 	
 	return (ReactModule.createElement(FocusRoot, {
@@ -244,10 +212,39 @@ return function(p1)
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
 	}, {
 		ReactModule.createElement(InteractiveAlert, {
-			screenSize = ScreenSize,
+			screenSize = if JoinResult.screenSize then JoinResult.screenSize else UseScreenSizeFunction(),
 			title = UseLocalizationResult.title,
 			bodyText = UseLocalizationResult.bodyText,
-			buttonStackInfo = { buttons = UseResult4() }
+			buttonStackInfo = {
+				buttons = ReactModule.useCallback(function()
+					-- upvalues: JoinResult (copy), UseResult1 (copy), UseLocalizationResult (copy), ButtonType (upval), UseResult2 (copy)
+					local List = {}
+					
+					if not JoinResult.hideCancelButton then
+						table.insert(List, {
+							props = {
+								onActivated = UseResult1,
+								text = UseLocalizationResult.cancelButtonText
+							}
+						})
+					end
+					table.insert(List, {
+						buttonType = ButtonType.PrimarySystem,
+						props = {
+							onActivated = UseResult2,
+							text = UseLocalizationResult.confirmText
+						}
+					})
+					
+					return List
+				end, {
+					UseLocalizationResult.cancelButtonText,
+					UseLocalizationResult.confirmText,
+					JoinResult.hideCancelButton,
+					UseResult2,
+					UseResult1
+				})()
+			}
 		})
 	}))
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Map = {
+﻿local config = {
 	[Enum.KeyCode.Thumbstick1] = {
 		directional = "rbxasset://textures/ui/Controls/DesignSystem/Thumbstick1Directional.png",
 		horizontal = "rbxasset://textures/ui/Controls/DesignSystem/Thumbstick1Horizontal.png",
@@ -15,7 +12,7 @@ local Map = {
 }
 
 return {
-	DIRECTIONAL_GAMEPAD_ICONS = Map,
+	DIRECTIONAL_GAMEPAD_ICONS = config,
 	GAMEPAD_ICONS = {
 		[Enum.KeyCode.ButtonX] = "rbxasset://textures/ui/Controls/DesignSystem/ButtonX.png",
 		[Enum.KeyCode.ButtonY] = "rbxasset://textures/ui/Controls/DesignSystem/ButtonY.png",
@@ -33,7 +30,7 @@ return {
 		[Enum.KeyCode.ButtonL2] = "rbxasset://textures/ui/Controls/DesignSystem/ButtonL2.png",
 		[Enum.KeyCode.ButtonR3] = "rbxasset://textures/ui/Controls/DesignSystem/ButtonR3.png",
 		[Enum.KeyCode.ButtonL3] = "rbxasset://textures/ui/Controls/DesignSystem/ButtonL3.png",
-		[Enum.KeyCode.Thumbstick1] = Map[Enum.KeyCode.Thumbstick1].directional,
-		[Enum.KeyCode.Thumbstick2] = Map[Enum.KeyCode.Thumbstick2].directional
+		[Enum.KeyCode.Thumbstick1] = config[Enum.KeyCode.Thumbstick1].directional,
+		[Enum.KeyCode.Thumbstick2] = config[Enum.KeyCode.Thumbstick2].directional
 	}
 }

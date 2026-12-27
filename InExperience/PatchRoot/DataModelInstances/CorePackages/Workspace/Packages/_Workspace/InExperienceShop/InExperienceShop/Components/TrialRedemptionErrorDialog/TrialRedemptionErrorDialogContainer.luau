@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -35,9 +32,5 @@ return function()
 	-- upvalues: UseTrialRedemptionErrorDialogViewModelModule (copy), ReactModule (copy), FocusNavigableShopErrorDialog (copy)
 	local UseTrialRedemptionErrorDialogViewModelModuleResult = UseTrialRedemptionErrorDialogViewModelModule()
 	
-	if UseTrialRedemptionErrorDialogViewModelModuleResult == nil then
-		return nil
-	else
-		return ReactModule.createElement(FocusNavigableShopErrorDialog, UseTrialRedemptionErrorDialogViewModelModuleResult)
-	end
+	return if UseTrialRedemptionErrorDialogViewModelModuleResult == nil then nil else ReactModule.createElement(FocusNavigableShopErrorDialog, UseTrialRedemptionErrorDialogViewModelModuleResult)
 end

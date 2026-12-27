@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local T = InGameMenuDependenciesModule.t
 local Roact = InGameMenuDependenciesModule.Roact
@@ -11,7 +8,7 @@ local SetControllerBarHeightModule = require(script.Parent.Parent.Actions.SetCon
 local WithLocalizationModule = require(script.Parent.Parent.Localization.withLocalization)
 local ConstantsModule = require(script.Parent.Parent.Resources.Constants)
 local IGMControllerBar = Roact.PureComponent:extend("IGMControllerBar")
-local Config = {
+local config = {
 	cancel = "CoreScripts.InGameMenu.ControllerBar.Cancel",
 	respawn = "CoreScripts.InGameMenu.ControllerBar.Respawn",
 	openMoreMenu = "CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu",
@@ -31,18 +28,22 @@ IGMControllerBar.validateProps = T.strictInterface({
 })
 
 function IGMControllerBar.didMount(p1)
-	-- upvalues: Config (copy), ConstantsModule (copy)
-	if p1:getHints(Config) then
+	-- upvalues: config (copy), ConstantsModule (copy)
+	if p1:getHints(config) then
 		p1.props.setControllerBarHeight(ConstantsModule.ControllerBarHeight)
+		
+		return
 	else
 		p1.props.setControllerBarHeight(0)
 	end
 end
 
 function IGMControllerBar.didUpdate(p1)
-	-- upvalues: Config (copy), ConstantsModule (copy)
-	if p1:getHints(Config) then
+	-- upvalues: config (copy), ConstantsModule (copy)
+	if p1:getHints(config) then
 		p1.props.setControllerBarHeight(ConstantsModule.ControllerBarHeight)
+		
+		return
 	else
 		p1.props.setControllerBarHeight(0)
 	end
@@ -81,16 +82,12 @@ function IGMControllerBar.getHints(p1, p2)
 end
 
 function IGMControllerBar.render(p1)
-	-- upvalues: WithLocalizationModule (copy), Config (copy), Roact (copy), ControllerBar (copy)
-	return WithLocalizationModule(Config)(function(p2)
+	-- upvalues: WithLocalizationModule (copy), config (copy), Roact (copy), ControllerBar (copy)
+	return WithLocalizationModule(config)(function(p2)
 		-- upvalues: p1 (copy), Roact (upval), ControllerBar (upval)
 		local Hints = p1:getHints(p2)
 		
-		if Hints then
-			return Roact.createElement(ControllerBar, Hints)
-		else
-			return nil
-		end
+		return if Hints then Roact.createElement(ControllerBar, Hints) else nil
 	end)
 end
 

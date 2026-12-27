@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local AuthSignup = script:FindFirstAncestor("AuthSignup")
+﻿local AuthSignup = script:FindFirstAncestor("AuthSignup")
 local Parent = AuthSignup.Parent
 local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
@@ -23,7 +20,7 @@ local CredentialsProtocolModule = require(Parent.CredentialsProtocol)
 local Constants = CredentialsProtocolModule.Constants
 local Default = CredentialsProtocolModule.CredentialsProtocol.default
 
-local function signUpRequest(p1, p2)
+local function _(p1, p2)
 	-- upvalues: SignUpRequestsModule (copy)
 	return SignUpRequestsModule.signUpV2(p1, p2, {})
 end
@@ -51,6 +48,8 @@ return function(p1, _, GuiService, _, _, p2, Enabled, _, _)
 				
 				if Data and Data.errorCode == nil then
 					Logger:info("Successfully registered password.")
+					
+					return
 				else
 					Logger:warning("Error registering password: " .. tostring(Data.errorMsg))
 				end

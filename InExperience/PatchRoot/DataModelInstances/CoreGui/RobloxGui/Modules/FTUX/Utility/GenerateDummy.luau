@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local NewInstances = {}
-local T = {}
-local ModelInfo = {
+﻿local NewInstances = {}
+local t = {}
+local config = {
 	ID = 0,
 	Type = "Model",
 	Properties = { Name = "Safety Bubble Dummy", PrimaryPart = "_R:1_" },
@@ -14,7 +11,7 @@ local ModelInfo = {
 			Properties = {
 				Transparency = 0.5,
 				Name = "HumanoidRootPart",
-				Size = Vector3.new(2, 2, 1),
+				Size = vector.create(2, 2, 1),
 				Anchored = true,
 				BottomSurface = Enum.SurfaceType.Smooth,
 				TopSurface = Enum.SurfaceType.Smooth
@@ -39,7 +36,7 @@ local ModelInfo = {
 			ID = 3,
 			Type = "Part",
 			Properties = {
-				Size = Vector3.new(2, 2, 1),
+				Size = vector.create(2, 2, 1),
 				Name = "Torso",
 				BottomSurface = Enum.SurfaceType.Smooth,
 				TopSurface = Enum.SurfaceType.Smooth
@@ -116,10 +113,10 @@ local ModelInfo = {
 			ID = 9,
 			Type = "Part",
 			Properties = {
-				Size = Vector3.new(1, 2, 1),
+				Size = vector.create(1, 2, 1),
 				Name = "Left Leg",
 				CanCollide = false,
-				Position = Vector3.new(-0.5, -1.9999998807907104, 0),
+				Position = vector.create(-0.5, -1.9999998807907104, 0),
 				BottomSurface = Enum.SurfaceType.Smooth,
 				CFrame = CFrame.new(-0.5, -1.9999998807907104, 0, 1, 0, 0, 0, 0.9999998807907104, 0, 0, 0, 1),
 				TopSurface = Enum.SurfaceType.Smooth
@@ -130,10 +127,10 @@ local ModelInfo = {
 			ID = 10,
 			Type = "Part",
 			Properties = {
-				Size = Vector3.new(1, 2, 1),
+				Size = vector.create(1, 2, 1),
 				Name = "Right Leg",
 				CanCollide = false,
-				Position = Vector3.new(0.5, -1.9999998807907104, 0),
+				Position = vector.create(0.5, -1.9999998807907104, 0),
 				BottomSurface = Enum.SurfaceType.Smooth,
 				CFrame = CFrame.new(0.5, -1.9999998807907104, 0, 1, 0, 0, 0, 0.9999998807907104, 0, 0, 0, 1),
 				TopSurface = Enum.SurfaceType.Smooth
@@ -144,10 +141,10 @@ local ModelInfo = {
 			ID = 11,
 			Type = "Part",
 			Properties = {
-				Size = Vector3.new(1, 2, 1),
+				Size = vector.create(1, 2, 1),
 				Name = "Left Arm",
 				CanCollide = false,
-				Position = Vector3.new(-1.5, 5.960464477539063e-08, 0),
+				Position = vector.create(-1.5, 5.960464477539063e-08, 0),
 				BottomSurface = Enum.SurfaceType.Smooth,
 				CFrame = CFrame.new(-1.5, 5.960464477539063e-08, 0, 1, 0, 0, 0, 0.9999998807907104, 0, 0, 0, 1),
 				TopSurface = Enum.SurfaceType.Smooth
@@ -158,10 +155,10 @@ local ModelInfo = {
 			ID = 12,
 			Type = "Part",
 			Properties = {
-				Size = Vector3.new(1, 2, 1),
+				Size = vector.create(1, 2, 1),
 				Name = "Right Arm",
 				CanCollide = false,
-				Position = Vector3.new(1.5, 5.960464477539063e-08, 0),
+				Position = vector.create(1.5, 5.960464477539063e-08, 0),
 				BottomSurface = Enum.SurfaceType.Smooth,
 				CFrame = CFrame.new(1.5, 5.960464477539063e-08, 0, 1, 0, 0, 0, 0.9999998807907104, 0, 0, 0, 1),
 				TopSurface = Enum.SurfaceType.Smooth
@@ -173,8 +170,8 @@ local ModelInfo = {
 			Type = "Part",
 			Properties = {
 				Name = "Head",
-				Position = Vector3.new(0, 1.5, 0),
-				Size = Vector3.new(2, 1, 1),
+				Position = vector.create(0, 1.5, 0),
+				Size = vector.create(2, 1, 1),
 				CFrame = CFrame.new(0, 1.5, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1),
 				BottomSurface = Enum.SurfaceType.Smooth,
 				TopSurface = Enum.SurfaceType.Smooth
@@ -189,7 +186,7 @@ local ModelInfo = {
 				{
 					ID = 15,
 					Type = "SpecialMesh",
-					Properties = { Scale = Vector3.new(1.25, 1.25, 1.25) },
+					Properties = { Scale = vector.create(1.25, 1.25, 1.25) },
 					Children = {}
 				}
 			}
@@ -203,49 +200,49 @@ local ModelInfo = {
 	}
 }
 
-local function Scan(ModelInfo, Parent, p1, p2)
-	-- upvalues: T (copy), NewInstances (copy), Scan (copy)
-	local NewInstance = Instance.new(ModelInfo.Type)
+local function Scan(p1, Parent, p2, p3)
+	-- upvalues: t (copy), NewInstances (copy), Scan (copy)
+	local NewInstance = Instance.new(p1.Type)
 	
-	if ModelInfo.ID then
-		local Entry = T[ModelInfo.ID]
+	if p1.ID then
+		local Entry = t[p1.ID]
 		
 		if Entry then
 			Entry[1][Entry[2]] = NewInstance
-			T[ModelInfo.ID] = nil
+			t[p1.ID] = nil
 		else
-			NewInstances[ModelInfo.ID] = NewInstance
+			NewInstances[p1.ID] = NewInstance
 		end
 	end
-	for i, Property in pairs(ModelInfo.Properties) do
-		if type(Property) == "string" then
-			local Number: number? = tonumber(Property:match("^_R:(%w+)_$"))
+	for i, property in pairs(p1.Properties) do
+		if type(property) == "string" then
+			local Number: number? = tonumber(property:match("^_R:(%w+)_$"))
 			
 			if Number then
 				if NewInstances[Number] then
-					Property = NewInstances[Number]
+					property = NewInstances[Number]
 				else
-					T[Number] = { NewInstance, i }
-					Property = nil
+					t[Number] = { NewInstance, i }
+					property = nil
 				end
 			end
 		end
-		NewInstance[i] = Property
+		NewInstance[i] = property
 	end
-	for _, Child in pairs(ModelInfo.Children) do
-		Scan(Child, NewInstance, p1, p2)
+	for _, child in pairs(p1.Children) do
+		Scan(child, NewInstance, p2, p3)
 	end
 	NewInstance.Parent = Parent
 	
 	if NewInstance:IsA("Part") then
-		NewInstance.Position += p1
-		NewInstance.Orientation += p2
+		NewInstance.Position += p2
+		NewInstance.Orientation += p3
 		NewInstance.Anchored = true
 	end
 	return NewInstance
 end
 
-return function(p3, p4)
-	-- upvalues: Scan (copy), ModelInfo (copy)
-	return (Scan(ModelInfo, nil, p3, p4))
+return function(p4, p5)
+	-- upvalues: Scan (copy), config (copy)
+	return (Scan(config, nil, p4, p5))
 end

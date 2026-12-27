@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
 local FillBehaviorModule = require(Foundation.Enums.FillBehavior)
-local InputSizeModule = require(Foundation.Enums.InputSize)
 local OverflowScrollContainerModule = require(Foundation.Components.OverflowScrollContainer)
 local StepperStepStateModule = require(Foundation.Enums.StepperStepState)
 local StepItemModule = require(script.Parent.StepItem)
@@ -16,21 +12,21 @@ local UseAnimatedHighlightModule = require(Foundation.Utility.useAnimatedHighlig
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Data = {
+local config = {
 	testId = "--foundation-stepper",
 	ZIndex = 1,
 	fillBehavior = FillBehaviorModule.Fill,
-	size = InputSizeModule.Medium
+	size = require(Foundation.Enums.InputSize).Medium
 }
 
-local function getStepState(Index, Index1, IsIdMatch) --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2, p3)
 	-- upvalues: StepperStepStateModule (copy)
-	return if IsIdMatch then StepperStepStateModule.Current elseif Index < Index1 then StepperStepStateModule.Complete else StepperStepStateModule.Incomplete
+	return if p3 then StepperStepStateModule.Current elseif p1 < p2 then StepperStepStateModule.Complete else StepperStepStateModule.Incomplete
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), DashModule (copy), FillBehaviorModule (copy), ReactModule (copy), UseAnimatedHighlightModule (copy), StepperStepStateModule (copy), StepItemModule (copy), ViewModule (copy), WithCommonPropsModule (copy), OverflowScrollContainerModule (copy), getStepState (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), DashModule (copy), FillBehaviorModule (copy), ReactModule (copy), UseAnimatedHighlightModule (copy), StepperStepStateModule (copy), StepItemModule (copy), ViewModule (copy), WithCommonPropsModule (copy), OverflowScrollContainerModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local ActiveStepId = WithDefaultsModuleResult.activeStepId or DashModule.get(WithDefaultsModuleResult, { "steps", 1, "id" })
 	local Index = DashModule.findIndex(WithDefaultsModuleResult.steps, function(p3): boolean
@@ -44,9 +40,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		-- upvalues: UseRefResult1 (copy), WithDefaultsModuleResult (copy), ReactModule (upval)
 		local Current = UseRefResult1.current
 		
-		for _, Step in WithDefaultsModuleResult.steps do
-			if not Current[Step.id] then
-				Current[Step.id] = ReactModule.createRef()
+		for _, step in WithDefaultsModuleResult.steps do
+			if not Current[step.id] then
+				Current[step.id] = ReactModule.createRef()
 			end
 		end
 		return Current
@@ -60,24 +56,24 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	local Standard = UseTokensModuleResult.Stroke.Standard
 	local Elements = {}
 	
-	for Index1, Step in ipairs(WithDefaultsModuleResult.steps) do
-		local IsActiveStepIdMatch = ActiveStepId == Step.id
-		Elements[`Step{Step.id}`] = ReactModule.createElement(StepItemModule, {
-			step = Step,
+	for Index1, step in ipairs(WithDefaultsModuleResult.steps) do
+		local IsActiveStepIdMatch = ActiveStepId == step.id
+		Elements[`Step{step.id}`] = ReactModule.createElement(StepItemModule, {
+			step = step,
 			index = Index1,
-			stepState = getStepState(Index1, Index, IsActiveStepIdMatch),
+			stepState = if IsActiveStepIdMatch then StepperStepStateModule.Current elseif Index1 < Index then StepperStepStateModule.Complete else StepperStepStateModule.Incomplete,
 			size = WithDefaultsModuleResult.size,
 			fillBehavior = WithDefaultsModuleResult.fillBehavior,
 			LayoutOrder = Index1,
-			testId = `{WithDefaultsModuleResult.testId}--step-{Step.id}`,
-			ref = UseMemoResult[Step.id]
+			testId = `{WithDefaultsModuleResult.testId}--step-{step.id}`,
+			ref = UseMemoResult[step.id]
 		})
 	end
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = "size-full-0 auto-y no-clip",
 		sizeConstraint = if IsFillBehaviorMatch then nil else {
 			MaxSize = UseBindingResult:map(function(X): Vector2
-				return Vector2.new(X, math.huge)
+				return Vector2.new(X, 1e999)
 			end)
 		}
 	}), {

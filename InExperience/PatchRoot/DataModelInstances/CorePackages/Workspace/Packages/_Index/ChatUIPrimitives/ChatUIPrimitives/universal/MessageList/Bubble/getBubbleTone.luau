@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+﻿local _ = require(script:FindFirstAncestor("ChatUIPrimitives").Parent.Foundation)
 
-local _ = require(script:FindFirstAncestor("ChatUIPrimitives").Parent.Foundation)
-
-local function fade(p1)
+local function _(p1)
 	return {
 		Color3 = p1.Color3,
 		Transparency = 1 - (1 - (p1.Transparency or 0)) * 0.5
@@ -11,7 +8,7 @@ local function fade(p1)
 end
 
 return function(p1, p2, p3)
-	local Data = if p1 then {
+	local Config = if p1 then {
 		backgroundStyle = p2.Color.System.Emphasis,
 		textStyle = p2.Color.ActionEmphasis.Foreground
 	} else {
@@ -20,21 +17,21 @@ return function(p1, p2, p3)
 	}
 	
 	if p3 then
-		local BackgroundStyle = Data.backgroundStyle
-		local Properties = {
+		local BackgroundStyle = Config.backgroundStyle
+		local BackgroundStyle1 = {
 			Color3 = BackgroundStyle.Color3,
 			Transparency = 1 - (1 - (BackgroundStyle.Transparency or 0)) * 0.5
 		}
-		local TextStyle = Data.textStyle
+		local TextStyle = Config.textStyle
 		
 		return {
-			backgroundStyle = Properties,
+			backgroundStyle = BackgroundStyle1,
 			textStyle = {
 				Color3 = TextStyle.Color3,
 				Transparency = 1 - (1 - (TextStyle.Transparency or 0)) * 0.5
 			}
 		}
 	else
-		return Data
+		return Config
 	end
 end

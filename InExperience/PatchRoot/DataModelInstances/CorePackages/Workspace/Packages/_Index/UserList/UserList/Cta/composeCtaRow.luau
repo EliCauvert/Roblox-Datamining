@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local UserList = script:FindFirstAncestor("UserList")
+﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local _ = require(Parent.React)
 local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
@@ -13,7 +10,7 @@ local FFlagUserListSurfacePresenceWins = require(Parent.SharedFlags).FFlagUserLi
 return function(p1, p2, p3, p4)
 	-- upvalues: FFlagUserRowCtaAnalytics (copy), FFlagUserListCtaAnalyticsEnabled (copy), FFlagUserListSurfacePresenceWins (copy)
 	local HasPrimaryCtaMinWidth: boolean = p2 ~= nil and (p2.showLoadingPlaceholder ~= false and p2.primaryCtaMinWidth ~= nil)
-	local Data = if p4.isLoading and HasPrimaryCtaMinWidth and p2 then {
+	local Config = if p4.isLoading and HasPrimaryCtaMinWidth and p2 then {
 		minWidth = p2.primaryCtaMinWidth,
 		maxWidth = p2.primaryCtaMaxWidth
 	} else nil
@@ -34,7 +31,7 @@ return function(p1, p2, p3, p4)
 		local CreateRowFunction = p1.createRow
 		
 		return RenderRowFunction(function(Tbl)
-			-- upvalues: FFlagUserRowCtaAnalytics (upval), Analytics (ref), p4 (copy), OnCtaActivated (ref), UserPresenceType (copy), FFlagUserListSurfacePresenceWins (upval), Data (copy), CreateRowFunction (copy)
+			-- upvalues: FFlagUserRowCtaAnalytics (upval), Analytics (ref), p4 (copy), OnCtaActivated (ref), UserPresenceType (copy), FFlagUserListSurfacePresenceWins (upval), Config (copy), CreateRowFunction (copy)
 			local Copy = table.clone(Tbl)
 			
 			if FFlagUserRowCtaAnalytics then
@@ -49,7 +46,7 @@ return function(p1, p2, p3, p4)
 			end
 			Copy.primaryCta = p4.primaryCta
 			Copy.secondaryCta = p4.secondaryCta
-			Copy.ctaLoading = Data
+			Copy.ctaLoading = Config
 			
 			return CreateRowFunction(Copy)
 		end, p1.entity, p1.index or 0)
@@ -61,7 +58,7 @@ return function(p1, p2, p3, p4)
 			presence = UserPresenceType,
 			primaryCta = p4.primaryCta,
 			secondaryCta = p4.secondaryCta,
-			ctaLoading = Data
+			ctaLoading = Config
 		})
 	end
 end

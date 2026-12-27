@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("RobloxAppHooks").Parent
+﻿local Parent = script:FindFirstAncestor("RobloxAppHooks").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 
@@ -46,6 +43,8 @@ return function(Callback, Current, Current1)
 					-- upvalues: CurrentFunction (copy), Result (copy)
 					CurrentFunction(Result)
 				end)
+				
+				return
 			end
 		end)
 	end, { Callback })

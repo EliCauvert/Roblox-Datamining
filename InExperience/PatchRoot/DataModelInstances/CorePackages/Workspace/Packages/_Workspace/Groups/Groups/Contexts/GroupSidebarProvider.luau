@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local GroupSidebarContextModule = require(script.Parent.GroupSidebarContext)

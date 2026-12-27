@@ -1,35 +1,34 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local ProfileCTAStore = require(script:FindFirstAncestor("ProfileCtaService").Parent.DataHydration).Profile.ProfileCTAStore
+﻿local ProfileCTAStore = require(script:FindFirstAncestor("ProfileCtaService").Parent.DataHydration).Profile.ProfileCTAStore
 local CreateProfileCTAEventListenerModule = require(script.Parent.createProfileCTAEventListener)
 
-local function createProfileCTAService()
+return ((function()
 	-- upvalues: ProfileCTAStore (copy), CreateProfileCTAEventListenerModule (copy)
 	local Count = 0
-	local T = {}
+	local t = {}
 	local GetResult = ProfileCTAStore.get()
 	
-	local function refetchCTA(Key) --[[ Line: 25 | Recovered 1 call inlined by the compiler ]]
+	local function _(p1)
 		-- upvalues: GetResult (copy)
-		GetResult.getCTA(Key, true)
+		GetResult.getCTA(p1, true)
 	end
 	
 	local _ = CreateProfileCTAEventListenerModule(function(Key)
-		-- upvalues: Count (ref), GetResult (copy), T (copy), refetchCTA (copy)
+		-- upvalues: Count (ref), GetResult (copy), t (copy)
 		if Count > 0 then
-			refetchCTA(Key)
+			GetResult.getCTA(Key, true)
+			
+			return
 		else
-			T[Key] = true
+			t[Key] = true
 		end
 	end)
 	
-	local function enableRealTimeUpdates()
+	local _ = function()
 		-- upvalues: Count (ref)
 		Count += 1
 	end
 	
-	local function disableRealTimeUpdates() --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Count (ref)
 		Count -= 1
 		
@@ -40,44 +39,46 @@ local function createProfileCTAService()
 	
 	return {
 		connectRealTimeUpdates = function()
-			-- upvalues: Count (ref), disableRealTimeUpdates (copy)
+			-- upvalues: Count (ref)
 			Count += 1
 			local Flag = false
 			
 			return {
 				Disconnect = function()
-					-- upvalues: Flag (ref), Count (upval), disableRealTimeUpdates (upval)
+					-- upvalues: Flag (ref), Count (upval)
 					if Flag then return end
 					Flag = true
-					disableRealTimeUpdates()
+					Count -= 1
+					
+					if Count < 0 then
+						error("ProfileCTAService: disableRealTimeUpdates called more times than enableRealTimeUpdates. consumerConnectionCount: " .. tostring(Count))
+					end
 				end
 			}
 		end,
 		getProfileCTA = function(Key)
-			-- upvalues: T (copy), GetResult (copy)
+			-- upvalues: t (copy), GetResult (copy)
 			local Flag = false
 			
-			if T[Key] then
+			if t[Key] then
 				Flag = true
-				T[Key] = nil
+				t[Key] = nil
 			end
 			return GetResult.getCTA(Key, Flag)
 		end,
 		getProfileCTAs = function(List)
-			-- upvalues: T (copy), GetResult (copy)
-			local T1 = {}
+			-- upvalues: t (copy), GetResult (copy)
+			local t1 = {}
 			
-			for _, Value in ipairs(List) do
-				if T[Value] then
-					T1[Value] = true
-					T[Value] = nil
+			for _, value in ipairs(List) do
+				if t[value] then
+					t1[value] = true
+					t[value] = nil
 				else
-					T1[Value] = false
+					t1[value] = false
 				end
 			end
-			return GetResult.getBatchCTAs(List, T1)
+			return GetResult.getBatchCTAs(List, t1)
 		end
 	}
-end
-
-return (createProfileCTAService())
+end)())

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local _ = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
+﻿local _ = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
 local IsCanonicalNonzeroUuidModule = require(script.Parent.isCanonicalNonzeroUuid)
 
 local function decodeReactions(Reactions)
@@ -10,17 +7,17 @@ local function decodeReactions(Reactions)
 		return nil
 	end
 	local Counts = {}
-	local T = {}
+	local t = {}
 	local CountCounts = #Reactions.counts
 	local Count = 0
 	
-	for i, Count1 in Reactions.counts do
-		if type(i) ~= "number" or i % 1 ~= 0 or i < 1 or CountCounts < i or type(Count1) ~= "table" or not IsCanonicalNonzeroUuidModule(Count1.emoteId) or type(Count1.count) ~= "number" or Count1.count < 0 or Count1.count % 1 ~= 0 or T[Count1.emoteId] ~= nil then
+	for i, count in Reactions.counts do
+		if type(i) ~= "number" or i % 1 ~= 0 or i < 1 or CountCounts < i or type(count) ~= "table" or not IsCanonicalNonzeroUuidModule(count.emoteId) or type(count.count) ~= "number" or count.count < 0 or count.count % 1 ~= 0 or t[count.emoteId] ~= nil then
 			return nil
 		end
 		Count += 1
-		T[Count1.emoteId] = Count1.count
-		table.insert(Counts, { emoteId = Count1.emoteId, count = Count1.count })
+		t[count.emoteId] = count.count
+		table.insert(Counts, { emoteId = count.emoteId, count = count.count })
 	end
 	if Count ~= CountCounts then
 		return nil
@@ -28,7 +25,7 @@ local function decodeReactions(Reactions)
 	local UserReaction = nil
 	
 	if Reactions.userReaction ~= nil then
-		if type(Reactions.userReaction) ~= "table" or not IsCanonicalNonzeroUuidModule(Reactions.userReaction.emoteId) or (T[Reactions.userReaction.emoteId] or 0) <= 0 then
+		if type(Reactions.userReaction) ~= "table" or not IsCanonicalNonzeroUuidModule(Reactions.userReaction.emoteId) or (t[Reactions.userReaction.emoteId] or 0) <= 0 then
 			return nil
 		end
 		UserReaction = { emoteId = Reactions.userReaction.emoteId }

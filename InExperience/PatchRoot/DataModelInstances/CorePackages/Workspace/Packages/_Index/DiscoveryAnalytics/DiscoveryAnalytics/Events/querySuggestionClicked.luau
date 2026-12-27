@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local Parent = script:FindFirstAncestor("DiscoveryAnalytics").Parent
 local TModule = require(Parent.t)
 local DiscoveryEventErrorLogger = require(Parent.DiscoveryUtils).DiscoveryEventErrorLogger
-local Data = {
+local config = {
 	eventName = "querySuggestionClicked",
 	description = "User clicked a query suggestion",
 	backends = { "EventIngest" },
@@ -21,13 +18,13 @@ local StrictInterfaceResult = TModule.strictInterface({
 })
 
 return function(EventContext, CustomFields)
-	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), Data (copy)
+	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), config (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(CustomFields)
 	
 	if not StrictInterfaceResultResult then
 		DiscoveryEventErrorLogger.reportError("QuerySuggestionClickedInvalidInterface", StrictInterfaceResultResult2)
 	end
-	TelemetryService:LogEvent(Data, {
+	TelemetryService:LogEvent(config, {
 		eventContext = EventContext,
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,

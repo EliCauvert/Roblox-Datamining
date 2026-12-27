@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local RoundingBehaviourModule = require(script.Parent.RoundingBehaviour)
+﻿local RoundingBehaviourModule = require(script.Parent.RoundingBehaviour)
 local LoggerModule = require(script.Parent.Logger)
 game:DefineFastFlag("AllowNumberLocalizationSigFigParam", false)
-local Map = {
+local config = {
 	["en-us"] = {
 		decimalSeparator = ".",
 		groupDelimiter = ",",
@@ -125,23 +122,23 @@ local Map = {
 		{ 1000000000, " Mr" }
 	}
 }
-Map["en-gb"] = Map["en-us"]
-Map["es-mx"] = Map["es-es"]
-Map["th-th"] = Map["en-us"]
+config["en-gb"] = config["en-us"]
+config["es-mx"] = config["es-es"]
+config["th-th"] = config["en-us"]
 
-local function findDecimalPointIndex(Text: string): number --[[ Line: 172 | Recovered 2 calls inlined by the compiler ]]
+local function _(Text: string): number
 	return string.find(Text, "%.") or #Text + 1
 end
 
-local function findDecimalOffset(Value: number) --[[ Line: 177 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(Value: number)
 	return if Value == 0 then 0 else -(math.floor((math.log10((math.abs(Value))))) + 1)
 end
 
-local function roundToSignificantDigits(A: number, B, RoundToClosest): number --[[ Line: 186 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: RoundingBehaviourModule (copy), findDecimalOffset (copy)
-	local C = 10 ^ (B + findDecimalOffset(A))
+local _ = function(Value: number, p1, Truncate): number
+	-- upvalues: RoundingBehaviourModule (copy)
+	local v1 = 10 ^ (p1 + (if Value == 0 then 0 else -(math.floor((math.log10((math.abs(Value))))) + 1)))
 	
-	return (if RoundToClosest == RoundingBehaviourModule.Truncate then math.modf(A * C) else math.floor(A * C + 0.5)) / C
+	return (if Truncate == RoundingBehaviourModule.Truncate then math.modf(Value * v1) else math.floor(Value * v1 + 0.5)) / v1
 end
 
 local function addGroupDelimiters(Segment, GroupDelimiter): string
@@ -172,22 +169,22 @@ local function findDenominationEntry(Entry, Value: number, RoundToClosest)
 	return Entry1
 end
 
-local Module = {
+local NumberLocalizationModule = {
 	localize = function(p1, p2)
-		-- upvalues: Map (copy), LoggerModule (copy), addGroupDelimiters (copy)
+		-- upvalues: config (copy), LoggerModule (copy), addGroupDelimiters (copy)
 		if p1 == 0 then
 			return "0"
 		end
-		local Entry = Map[p2]
+		local Entry = config[p2]
 		
 		if not Entry then
-			Entry = Map["en-us"]
+			Entry = config["en-us"]
 			LoggerModule:warning(string.format("Warning: Locale not found: '%s', reverting to '%s' instead.", tostring(p2), "en-us"))
 		end
 		return if Entry.groupDelimiter then addGroupDelimiters(p1, Entry.groupDelimiter) else p1
 	end,
 	abbreviate = function(p1, p2, Truncate, p3: number): string
-		-- upvalues: RoundingBehaviourModule (copy), Map (copy), LoggerModule (copy), findDenominationEntry (copy), addGroupDelimiters (copy), findDecimalOffset (copy), findDecimalPointIndex (copy), roundToSignificantDigits (copy)
+		-- upvalues: RoundingBehaviourModule (copy), config (copy), LoggerModule (copy), findDenominationEntry (copy), addGroupDelimiters (copy)
 		if p1 == 0 then
 			return "0"
 		end
@@ -201,20 +198,21 @@ local Module = {
 		else
 			p3 = 3
 		end
-		local Entry = Map[p2]
+		local Entry = config[p2]
 		
 		if not Entry then
-			Entry = Map["en-us"]
+			Entry = config["en-us"]
 			LoggerModule:warning(string.format("Warning: Locale not found: '%s', reverting to '%s' instead.", tostring(p2), "en-us"))
 		end
 		local DenominationEntry = findDenominationEntry(Entry, p1, Truncate)
 		local DenominationEntry1 = DenominationEntry[2]
-		local A = p1 / DenominationEntry[1]
-		local RoundToSignificantDigitsResult: number = roundToSignificantDigits(A, p3, Truncate)
-		local Text = tostring(if Truncate == RoundingBehaviourModule.Truncate then math.modf(RoundToSignificantDigitsResult * 10) / 10 else math.floor(RoundToSignificantDigitsResult * 10 + 0.5) / 10)
-		local DecimalPointIndex: number = findDecimalPointIndex(Text)
-		local Segment = string.sub(Text, 1, DecimalPointIndex - 1)
-		local Segment1 = string.sub(Text, DecimalPointIndex + 1, #Text)
+		local Value = p1 / DenominationEntry[1]
+		local v1 = 10 ^ (p3 + (if Value == 0 then 0 else -(math.floor((math.log10((math.abs(Value))))) + 1)))
+		local v2 = (if Truncate == RoundingBehaviourModule.Truncate then math.modf(Value * v1) else math.floor(Value * v1 + 0.5)) / v1
+		local Text = tostring(if Truncate == RoundingBehaviourModule.Truncate then math.modf(v2 * 10) / 10 else math.floor(v2 * 10 + 0.5) / 10)
+		local FoundAt: number = string.find(Text, "%.") or #Text + 1
+		local Segment = string.sub(Text, 1, FoundAt - 1)
+		local Segment1 = string.sub(Text, FoundAt + 1, #Text)
 		
 		if Entry.groupDelimiter then
 			Segment = addGroupDelimiters(Segment, Entry.groupDelimiter)
@@ -222,43 +220,43 @@ local Module = {
 		return if #Segment1 > 0 then Segment .. Entry.decimalSeparator .. Segment1 .. DenominationEntry1 else Segment .. DenominationEntry1
 	end,
 	localizeDecimal = function(Value: number, p1, p2: number): string
-		-- upvalues: Map (copy), LoggerModule (copy), addGroupDelimiters (copy), findDecimalPointIndex (copy)
+		-- upvalues: config (copy), LoggerModule (copy), addGroupDelimiters (copy)
 		if Value == 0 then
 			return "0"
 		end
 		if p2 == nil then
 			p2 = 2
 		end
-		local Entry = Map[p1]
+		local Entry = config[p1]
 		
 		if not Entry then
-			Entry = Map["en-us"]
+			Entry = config["en-us"]
 			LoggerModule:warning(string.format("Warning: Locale not found: '%s', reverting to '%s' instead.", tostring(p1), "en-us"))
 		end
-		local A = 10 ^ p2
-		local FlooredRatio = math.floor(math.abs(Value) * A + 0.5) / A
-		local Str: string = if Value < 0 and FlooredRatio ~= 0 then "-" else ""
+		local v1 = 10 ^ p2
+		local FlooredRatio = math.floor(math.abs(Value) * v1 + 0.5) / v1
+		local v2: string = if Value < 0 and FlooredRatio ~= 0 then "-" else ""
 		local Formatted = string.format(string.format("%%.%df", p2), FlooredRatio)
-		local DecimalPointIndex: number = findDecimalPointIndex(Formatted)
-		local Segment = string.sub(Formatted, 1, DecimalPointIndex - 1)
-		local Segment1 = string.sub(Formatted, DecimalPointIndex + 1, #Formatted)
+		local FoundAt: number = string.find(Formatted, "%.") or #Formatted + 1
+		local Segment = string.sub(Formatted, 1, FoundAt - 1)
+		local Segment1 = string.sub(Formatted, FoundAt + 1, #Formatted)
 		
 		if Entry.groupDelimiter then
 			Segment = addGroupDelimiters(Segment, Entry.groupDelimiter)
 		end
 		local Replaced = string.gsub(Segment1, "0+$", "")
 		
-		return if #Replaced > 0 then Str .. Segment .. Entry.decimalSeparator .. Replaced else Str .. Segment
+		return if #Replaced > 0 then v2 .. Segment .. Entry.decimalSeparator .. Replaced else v2 .. Segment
 	end
 }
 
-function Module.abbreviateDecimal(p1, p2, p3): string
-	-- upvalues: Map (copy), findDenominationEntry (copy), RoundingBehaviourModule (copy), Module (copy)
-	local DenominationEntry = findDenominationEntry(Map[p2] or Map["en-us"], p1, RoundingBehaviourModule.RoundToClosest)
+function NumberLocalizationModule.abbreviateDecimal(p1, p2, p3): string
+	-- upvalues: config (copy), findDenominationEntry (copy), RoundingBehaviourModule (copy), NumberLocalizationModule (copy)
+	local DenominationEntry = findDenominationEntry(config[p2] or config["en-us"], p1, RoundingBehaviourModule.RoundToClosest)
 	
-	return Module.localizeDecimal(p1 / DenominationEntry[1], p2, p3) .. DenominationEntry[2]
+	return NumberLocalizationModule.localizeDecimal(p1 / DenominationEntry[1], p2, p3) .. DenominationEntry[2]
 end
 
-Module.logger = LoggerModule
+NumberLocalizationModule.logger = LoggerModule
 
-return Module
+return NumberLocalizationModule

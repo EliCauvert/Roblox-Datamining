@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local DiscoveryUtils = script:FindFirstAncestor("DiscoveryUtils")
+﻿local DiscoveryUtils = script:FindFirstAncestor("DiscoveryUtils")
 local DiscoveryClientAppStorageModule = require(DiscoveryUtils.DiscoveryClientAppStorage)
 local DiscoveryEventErrorLoggerModule = require(DiscoveryUtils.Telemetry.DiscoveryEventErrorLogger)
 local LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache = game:DefineFastString("LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache", `{100000000}:20,{100000001}:20,{100000003}:20`)
@@ -19,31 +16,34 @@ return {
 			-- upvalues: LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache (upval), p1 (copy), DiscoveryClientAppStorageModule (upval), DiscoveryEventErrorLoggerModule (upval)
 			local Success, Result = pcall(function()
 				-- upvalues: LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache (upval), p1 (upval), DiscoveryClientAppStorageModule (upval)
-				local T = {}
+				local t = {}
 				
-				for _, Value in string.split(LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache, ",") do
-					local Parts = string.split(Value, ":")
+				for _, value in string.split(LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache, ",") do
+					local Parts = string.split(value, ":")
 					local Number: number? = tonumber(Parts[1])
 					local Number1: number? = tonumber(Parts[2])
 					
 					if Number and Number1 then
-						T[Number] = { count = 0, cap = Number1 }
+						t[Number] = { count = 0, cap = Number1 }
 					end
 				end
 				local Sorts = {}
 				
-				for _, Sort in p1.sorts do
-					local Entry = T[Sort.topicId]
+				for _, sort in p1.sorts do
+					local Entry = t[sort.topicId]
+					local NoEntry: boolean = Entry == nil or sort.recommendationList == nil
+					local Copy = nil
 					
-					if Entry ~= nil and Sort.recommendationList ~= nil then
-						local Copy = table.clone(Sort)
-						
-						if Entry.cap <= Entry.count then continue end
+					if not NoEntry then
+						Copy = table.clone(sort)
+						NoEntry = Entry.cap <= Entry.count
+					end
+					if not NoEntry then
 						local RecommendationList = {}
 						
-						for _, Value1 in Sort.recommendationList do
+						for _, value1 in sort.recommendationList do
 							if Entry.cap <= Entry.count then break end
-							table.insert(RecommendationList, Value1)
+							table.insert(RecommendationList, value1)
 							Entry.count += 1
 						end
 						Copy.recommendationList = RecommendationList
@@ -52,10 +52,10 @@ return {
 				end
 				local Game1 = {}
 				
-				for _, Sort in ipairs(Sorts) do
-					for _, Value2 in ipairs(Sort.recommendationList) do
-						if Value2.contentType == "Game" then
-							local Text = tostring(Value2.contentId)
+				for _, sort1 in ipairs(Sorts) do
+					for _, value2 in ipairs(sort1.recommendationList) do
+						if value2.contentType == "Game" then
+							local Text = tostring(value2.contentId)
 							local GameEntry = p1.contentMetadata.Game[Text]
 							
 							if GameEntry then
@@ -80,18 +80,18 @@ return {
 	end,
 	getTopicIdToNumCacheItems = function()
 		-- upvalues: LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache (copy)
-		local T = {}
+		local t = {}
 		
-		for _, Value in string.split(LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache, ",") do
-			local Parts = string.split(Value, ":")
+		for _, value in string.split(LuaAppOmniRecommendationsTopicIdAndNumberOfItemsToCache, ",") do
+			local Parts = string.split(value, ":")
 			local Number: number? = tonumber(Parts[1])
 			local Number1: number? = tonumber(Parts[2])
 			
 			if Number and Number1 then
-				T[tostring(Number)] = { count = 0, cap = Number1 }
+				t[tostring(Number)] = { count = 0, cap = Number1 }
 			end
 		end
-		return T
+		return t
 	end,
 	cacheSduiHomePageData = function(p2)
 		-- upvalues: DiscoveryClientAppStorageModule (copy), DiscoveryEventErrorLoggerModule (copy)

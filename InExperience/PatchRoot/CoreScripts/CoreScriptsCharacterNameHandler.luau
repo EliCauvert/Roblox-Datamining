@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local _ = game:GetService("CoreGui")
 local UserProfileStore = require(game:GetService("CorePackages").Workspace.Packages.UserProfiles).Stores.UserProfileStore
-local T = {}
+local t = {}
 
 local function setName(Player: Player, p1, p2)
-	-- upvalues: T (copy)
+	-- upvalues: t (copy)
 	local InExperienceCombinedName = p2.names.inExperienceCombinedName
 	local DisplayName = p2.names.displayName
 	
 	if p2.names.displayName == Player.DisplayName then
 		Player.InternalDisplayName = InExperienceCombinedName
-		T[p1].HumanoidDisplayNameChanged = Player:GetPropertyChangedSignal("DisplayName"):Connect(function()
+		t[p1].HumanoidDisplayNameChanged = Player:GetPropertyChangedSignal("DisplayName"):Connect(function()
 			-- upvalues: DisplayName (copy), Player (copy)
 			if DisplayName ~= Player.DisplayName then
 				Player.InternalDisplayName = ""
@@ -23,13 +20,13 @@ local function setName(Player: Player, p1, p2)
 end
 
 local function checkHumanoid(Player, Character, p1)
-	-- upvalues: setName (copy), T (copy)
+	-- upvalues: setName (copy), t (copy)
 	local Humanoid = Character:FindFirstChildWhichIsA("Humanoid")
 	
 	if Humanoid then
 		setName(Humanoid, Player, p1)
 	end
-	T[Player].CharacterHumanoidAdded = Character.ChildAdded:Connect(function(Child: Humanoid)
+	t[Player].CharacterHumanoidAdded = Character.ChildAdded:Connect(function(Child: Humanoid)
 		-- upvalues: setName (upval), Player (copy), p1 (copy)
 		if Child:IsA("Humanoid") then
 			setName(Child, Player, p1)
@@ -38,25 +35,25 @@ local function checkHumanoid(Player, Character, p1)
 end
 
 local function setNameOnCharacterAdded(Player: Player, p1)
-	-- upvalues: T (copy), checkHumanoid (copy)
-	T[Player] = {}
+	-- upvalues: t (copy), checkHumanoid (copy)
+	t[Player] = {}
 	
 	if Player.Character then
 		checkHumanoid(Player, Player.Character, p1)
 	end
-	T[Player].CharacterAdded = Player.CharacterAdded:Connect(function(Character)
+	t[Player].CharacterAdded = Player.CharacterAdded:Connect(function(Character)
 		-- upvalues: checkHumanoid (upval), Player (copy), p1 (copy)
 		checkHumanoid(Player, Character, p1)
 	end)
-	T[Player].CharacterRemoving = Player.CharacterRemoving:Connect(function()
-		-- upvalues: T (upval), Player (copy)
-		local HumanoidDisplayNameChanged = T[Player].HumanoidDisplayNameChanged
+	t[Player].CharacterRemoving = Player.CharacterRemoving:Connect(function()
+		-- upvalues: t (upval), Player (copy)
+		local HumanoidDisplayNameChanged = t[Player].HumanoidDisplayNameChanged
 		
-		if T[Player].CharacterHumanoidAdded then
-			T[Player].CharacterHumanoidAdded:Disconnect()
+		if t[Player].CharacterHumanoidAdded then
+			t[Player].CharacterHumanoidAdded:Disconnect()
 		end
 		if HumanoidDisplayNameChanged then
-			T[Player].HumanoidDisplayNameChanged:Disconnect()
+			t[Player].HumanoidDisplayNameChanged:Disconnect()
 		end
 	end)
 end
@@ -81,48 +78,46 @@ local function onPlayerAdded(Player: Player)
 end
 
 local function onPlayerRemoving(Player)
-	-- upvalues: T (copy), UserProfileStore (copy)
-	local Entry = T[Player]
+	-- upvalues: t (copy), UserProfileStore (copy)
+	local Entry = t[Player]
 	
-	if T[Player] then
+	if t[Player] then
 		for _, Connection in pairs(Entry) do
 			Connection:Disconnect()
 		end
-		T[Player] = nil
+		t[Player] = nil
 	end
 	UserProfileStore.get().invalidateCachedNamesForUserIds({ (tostring(Player.UserId)) })
 end
 
-local function setCurrentPlayersNames()
+;(function()
 	-- upvalues: Players (copy), UserProfileStore (copy), setNameOnCharacterAdded (copy)
 	local List = {}
 	local Players1 = {}
 	
-	for _, Player in pairs((Players:GetPlayers())) do
-		table.insert(List, (tostring(Player.UserId)))
-		Players1[tostring(Player.UserId)] = Player
+	for _, player in pairs((Players:GetPlayers())) do
+		table.insert(List, (tostring(player.UserId)))
+		Players1[tostring(player.UserId)] = player
 	end
 	UserProfileStore.get().fetchNamesByUserIds(List, function(p1)
 		-- upvalues: Players1 (copy), setNameOnCharacterAdded (upval)
 		local Data = p1.data
 		
 		if p1.status == "success" then
-			for _, Entry in Data do
-				local Player = Players1[Entry.userId]
+			for _, entry in Data do
+				local Player = Players1[entry.userId]
 				
-				if Player and Entry.names ~= nil then
+				if Player and entry.names ~= nil then
 					setNameOnCharacterAdded(Player, {
 						names = {
-							inExperienceCombinedName = Entry.names.getInExperienceCombinedName(false),
-							displayName = Entry.names.getDisplayName(false)
+							inExperienceCombinedName = entry.names.getInExperienceCombinedName(false),
+							displayName = entry.names.getDisplayName(false)
 						}
 					})
 				end
 			end
 		end
 	end)
-end
-
-setCurrentPlayersNames()
+end)()
 Players.PlayerAdded:Connect(onPlayerAdded)
 Players.PlayerRemoving:Connect(onPlayerRemoving)

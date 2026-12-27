@@ -1,36 +1,33 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local _ = require(script.Parent.types)
 local LuaHttpClientRequestTimerEventHundredthsPercent = game:DefineFastInt("LuaHttpClientRequestTimerEventHundredthsPercent", 0)
 game:DefineFastInt("LuaHttpClientRequestStatusEventHundredthsPercent", 0)
 game:DefineFastInt("LuaHttpClientPayloadSizeEventHundredthsPercent", 0)
 
-local function shouldSample(LuaHttpClientPayloadSizeEventHundredthsPercentFastInt: number): boolean --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
-	return not (LuaHttpClientPayloadSizeEventHundredthsPercentFastInt <= 0) and (LuaHttpClientPayloadSizeEventHundredthsPercentFastInt >= 10000 or math.random(1, 10000) <= LuaHttpClientPayloadSizeEventHundredthsPercentFastInt)
+local function _(p1: number): boolean
+	return p1 > 0 and (p1 >= 10000 or math.random(1, 10000) <= p1)
 end
 
-local Data = {
+local config = {
 	eventName = "LuaHttpClient_RequestTimer",
 	description = "Duration for lua-apps http-client HTTP requests, bucketed by analyticsKey",
 	lastUpdated = { 26, 5, 29 },
 	backends = { "Points", "EventIngest" },
 	throttlingPercentage = LuaHttpClientRequestTimerEventHundredthsPercent
 }
-local Config = {
+local config1 = {
 	eventName = "LuaHttpClient_RequestStatus",
 	description = "Status code + final state for lua-apps http-client HTTP requests",
 	lastUpdated = { 26, 5, 29 },
 	backends = { "RobloxTelemetryCounter" }
 }
-local Config1 = {
+local config2 = {
 	eventName = "LuaHttpClient_PayloadSize",
 	description = "Response payload size for lua-apps http-client HTTP requests",
 	lastUpdated = { 26, 5, 29 },
 	backends = { "RobloxTelemetryStat" }
 }
-local Map = {
+local config3 = {
 	[Enum.HttpError.OK] = "OK",
 	[Enum.HttpError.InvalidUrl] = "InvalidUrl",
 	[Enum.HttpError.DnsResolve] = "DnsResolve",
@@ -46,15 +43,11 @@ local Map = {
 	[Enum.HttpError.Unknown] = "Unknown"
 }
 
-local function payloadSizeOf(Buf: string)
-	if typeof(Buf) == "buffer" then
-		return buffer.len(Buf)
-	else
-		return if typeof(Buf) == "string" then string.len(Buf) else nil
-	end
+local _ = function(Buf: string)
+	return if typeof(Buf) == "buffer" then buffer.len(Buf) elseif typeof(Buf) == "string" then string.len(Buf) else nil
 end
 
-local List = {
+local list = {
 	"DurationInQueue", "DurationNameLookup", "DurationConnect",
 	"DurationSSLHandshake", "DurationMakeRequest", "DurationReceiveResponse",
 	"RoundTripTime"
@@ -62,7 +55,7 @@ local List = {
 
 return {
 	defaultAnalytics = function(AnalyticsKey, Method, _, p1, DurationMs, Status)
-		-- upvalues: List (copy), TelemetryService (copy), Data (copy), Config (copy), Map (copy), Config1 (copy), shouldSample (copy)
+		-- upvalues: list (copy), TelemetryService (copy), config (copy), config1 (copy), config3 (copy), config2 (copy)
 		local CustomFields = {
 			analyticsKey = AnalyticsKey,
 			method = Method,
@@ -71,11 +64,11 @@ return {
 		}
 		
 		if p1 and p1.stats then
-			for _, Value in List do
-				local Stat: number = p1.stats[Value]
+			for _, value in list do
+				local Stat: number = p1.stats[value]
 				
 				if typeof(Stat) == "number" then
-					CustomFields[Value] = Stat * 1000
+					CustomFields[value] = Stat * 1000
 				end
 			end
 			local WasRequestRetried = p1.stats.WasRequestRetried
@@ -84,20 +77,20 @@ return {
 				CustomFields.WasRequestRetried = WasRequestRetried
 			end
 		end
-		TelemetryService:LogEvent(Data, {
+		TelemetryService:LogEvent(config, {
 			customFields = CustomFields,
 			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 		local LuaHttpClientRequestStatusEventHundredthsPercentFastInt: number = game:GetFastInt("LuaHttpClientRequestStatusEventHundredthsPercent")
 		
-		if shouldSample(LuaHttpClientRequestStatusEventHundredthsPercentFastInt) then
-			TelemetryService:LogCounter(Config, {
+		if LuaHttpClientRequestStatusEventHundredthsPercentFastInt > 0 and (LuaHttpClientRequestStatusEventHundredthsPercentFastInt >= 10000 or LuaHttpClientRequestStatusEventHundredthsPercentFastInt >= math.random(1, 10000)) then
+			TelemetryService:LogCounter(config1, {
 				customFields = {
 					analyticsKey = AnalyticsKey,
 					method = Method,
 					status = Status,
 					statusCode = p1 and p1.statusCode or "unknown",
-					httpError = if p1 and p1.httpError then Map[p1.httpError] else nil
+					httpError = if p1 and p1.httpError then config3[p1.httpError] else nil
 				}
 			})
 		end
@@ -111,8 +104,8 @@ return {
 		if Length ~= nil then
 			local LuaHttpClientPayloadSizeEventHundredthsPercentFastInt: number = game:GetFastInt("LuaHttpClientPayloadSizeEventHundredthsPercent")
 			
-			if shouldSample(LuaHttpClientPayloadSizeEventHundredthsPercentFastInt) then
-				TelemetryService:LogStat(Config1, { customFields = { analyticsKey = AnalyticsKey } }, Length)
+			if LuaHttpClientPayloadSizeEventHundredthsPercentFastInt > 0 and (LuaHttpClientPayloadSizeEventHundredthsPercentFastInt >= 10000 or LuaHttpClientPayloadSizeEventHundredthsPercentFastInt >= math.random(1, 10000)) then
+				TelemetryService:LogStat(config2, { customFields = { analyticsKey = AnalyticsKey } }, Length)
 			end
 		end
 	end

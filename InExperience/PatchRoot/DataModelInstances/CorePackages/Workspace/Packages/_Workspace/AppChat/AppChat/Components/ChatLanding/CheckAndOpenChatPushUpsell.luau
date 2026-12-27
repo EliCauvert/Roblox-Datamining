@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local IXPService = game:GetService("IXPService")
+﻿local IXPService = game:GetService("IXPService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
@@ -49,7 +46,7 @@ return function()
 		end
 	end, {})
 	
-	local function showUpsellOnChatLanding()
+	local function _()
 		-- upvalues: SetupPushNotificationsUpsell (upval), NotificationsUpsellConstants (upval), IXPService (upval), AppUserLayers (upval), Default (upval), PushUpsellEventConfig (upval), ModalEventConstants (upval), AppPage (upval)
 		SetupPushNotificationsUpsell.ShouldShowUpsell(NotificationsUpsellConstants.ModalKey.PushUpsellChat):andThen(function(Result)
 			-- upvalues: IXPService (upval), AppUserLayers (upval), Default (upval), PushUpsellEventConfig (upval), ModalEventConstants (upval), AppPage (upval), SetupPushNotificationsUpsell (upval), NotificationsUpsellConstants (upval)
@@ -60,11 +57,13 @@ return function()
 					[ModalEventConstants.EntryPoint] = AppPage.Chat
 				}, ModalEventConstants.ModalContextPushEduUpsell)
 				SetupPushNotificationsUpsell.OpenModal(NotificationsUpsellConstants.ModalKey.PushUpsellChat, true, AppPage.Chat)
+				
+				return
 			end
 		end)
 	end
 	
-	local function showUpsellWhenReturnFromConversation()
+	local _ = function()
 		-- upvalues: UseStateResult (copy), UseStateResult2 (copy), SetupPushNotificationsUpsell (upval), NotificationsUpsellConstants (upval), IXPService (upval), AppUserLayers (upval), Default (upval), PushUpsellEventConfig (upval), ModalEventConstants (upval)
 		if UseStateResult then
 			UseStateResult2(false)
@@ -77,8 +76,12 @@ return function()
 						[ModalEventConstants.EntryPoint] = "ChatConversation"
 					}, ModalEventConstants.ModalContextPushEduUpsell)
 					SetupPushNotificationsUpsell.OpenModal(NotificationsUpsellConstants.ModalKey.PushUpsellChat, true, "ChatConversation")
+					
+					return
 				end
 			end)
+			
+			return
 		end
 	end
 	
@@ -95,6 +98,8 @@ return function()
 						[ModalEventConstants.EntryPoint] = AppPage.Chat
 					}, ModalEventConstants.ModalContextPushEduUpsell)
 					SetupPushNotificationsUpsell.OpenModal(NotificationsUpsellConstants.ModalKey.PushUpsellChat, true, AppPage.Chat)
+					
+					return
 				end
 			end)
 			
@@ -112,6 +117,8 @@ return function()
 						[ModalEventConstants.EntryPoint] = "ChatConversation"
 					}, ModalEventConstants.ModalContextPushEduUpsell)
 					SetupPushNotificationsUpsell.OpenModal(NotificationsUpsellConstants.ModalKey.PushUpsellChat, true, "ChatConversation")
+					
+					return
 				end
 			end)
 		end

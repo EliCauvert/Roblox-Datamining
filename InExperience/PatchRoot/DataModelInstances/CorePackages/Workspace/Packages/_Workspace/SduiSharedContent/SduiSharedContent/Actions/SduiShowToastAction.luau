@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local ToastRoduxModule = require(Parent.ToastRodux)
@@ -48,7 +45,7 @@ return function(p1, p2, p3, _)
 	}))
 	
 	if FFlagSduiDismissPromptAction and GetBooleanParamFunction(ActionParams, "dismissPrompt", false) then
-		local Data = {
+		local config = {
 			actionType = SduiActionType.DismissPrompt,
 			actionParams = {
 				promptType = ActionParams.promptType,
@@ -60,16 +57,20 @@ return function(p1, p2, p3, _)
 			local ActionHandlerConfig = GetSduiActionHandlerRegistryFunction().getActionHandlerConfig(SduiActionType.DismissPrompt)
 			
 			if ActionHandlerConfig and ActionHandlerConfig.handler then
-				ActionHandlerConfig.handler(Data, p2, p3)
+				ActionHandlerConfig.handler(config, p2, p3)
+				
+				return
 			else
 				p3.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {
 					message = "DismissPrompt handler is not registered",
 					propName = "dismissPrompt",
 					name = SduiActionType.ShowToast
 				}, p3.appPage)
+				
+				return
 			end
 		else
-			SduiDismissPromptActionModule(Data, p2, p3)
+			SduiDismissPromptActionModule(config, p2, p3)
 		end
 	end
 end

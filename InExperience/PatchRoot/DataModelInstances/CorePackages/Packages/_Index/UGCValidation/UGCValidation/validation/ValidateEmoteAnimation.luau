@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Util = Parent.util
 local _ = require(Util.Types)
 local CreateEmoteSchemaModule = require(Util.createEmoteSchema)
@@ -13,7 +10,7 @@ local ValidateTagsModule = require(Validation.validateTags)
 local ValidateDependenciesModule = require(Validation.validateDependencies)
 local ValidatePropertiesSensibleModule = require(Validation.ValidatePropertiesSensible)
 local GetEngineFeatureEngineUGCValidatePropertiesSensibleModule = require(Parent.flags.getEngineFeatureEngineUGCValidatePropertiesSensible)
-local Module = {
+local ValidateEmoteAnimationModule = {
 	validateStructure = function(p1)
 		-- upvalues: ValidateSingleInstanceModule (copy), ValidateInstanceTreeModule (copy), CreateEmoteSchemaModule (copy)
 		local ValidateSingleInstanceModuleResult, ValidateSingleInstanceModuleResult2 = ValidateSingleInstanceModule(p1.instances or {}, p1)
@@ -32,9 +29,9 @@ local Module = {
 	end
 }
 
-function Module.validate(p1)
-	-- upvalues: Module (copy), GetEngineFeatureEngineUGCValidatePropertiesSensibleModule (copy), ValidatePropertiesSensibleModule (copy), ValidateDependenciesModule (copy), FailureReasonsAccumulatorModule (copy), ValidateTagsModule (copy)
-	local ValidateStructureResult, ValidateStructureResult2, ValidateStructureResult3 = Module.validateStructure(p1)
+function ValidateEmoteAnimationModule.validate(p1)
+	-- upvalues: ValidateEmoteAnimationModule (copy), GetEngineFeatureEngineUGCValidatePropertiesSensibleModule (copy), ValidatePropertiesSensibleModule (copy), ValidateDependenciesModule (copy), FailureReasonsAccumulatorModule (copy), ValidateTagsModule (copy)
+	local ValidateStructureResult, ValidateStructureResult2, ValidateStructureResult3 = ValidateEmoteAnimationModule.validateStructure(p1)
 	
 	if not ValidateStructureResult then
 		return false, ValidateStructureResult2
@@ -58,4 +55,4 @@ function Module.validate(p1)
 	end
 end
 
-return Module
+return ValidateEmoteAnimationModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local SignalsModule = require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.Signals)
+﻿local SignalsModule = require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 
 return SignalsModule.createComputed(function()
@@ -24,16 +21,15 @@ return SignalsModule.createComputed(function()
 		takePending = function(Key)
 			-- upvalues: T (ref)
 			if Key ~= nil then
-				local Entry = T[Key] or {}
 				T[Key] = nil
 				
-				return Entry
+				return T[Key] or {}
 			end
 			local List = {}
 			
-			for _, Value in T do
-				for _, Value1 in Value do
-					table.insert(List, Value1)
+			for _, value in T do
+				for _, value1 in value do
+					table.insert(List, value1)
 				end
 			end
 			T = {}

@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Parent = script:FindFirstAncestor("DiscoveryAvailability").Parent
+﻿local Parent = script:FindFirstAncestor("DiscoveryAvailability").Parent
 local AppBloxModule = require(Parent.AppBlox)
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
 local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local CollectionViewsModule = require(Parent.CollectionViews)
 local UIBloxModule = require(Parent.UIBlox)
 local _ = require(Parent.LuauPolyfill)
 local NotificationModalsManagerModule = require(Parent.NotificationModalsManager)
-local UsePageSideMarginFunction = CollectionViewsModule.usePageSideMargin
+local UsePageSideMarginFunction = require(Parent.CollectionViews).usePageSideMargin
 local Banner = AppBloxModule.Banner
 local View = FoundationModule.View
 local Enums = FoundationModule.Enums
@@ -30,25 +26,6 @@ return function(p1)
 	local UsePageSideMarginResult = UsePageSideMarginFunction(UseRefResult.current)
 	local UseBreakpointXOrSmallerResult = ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), p1 (copy), NotificationModalsManagerModule (upval), UIBloxModule (upval), UseLocalizationResult (copy)
-		UseStateResult2(true)
-		p1.onRefreshButtonClick():andThen(function(_)
-			-- upvalues: UseStateResult2 (upval)
-			UseStateResult2(false)
-		end):catch(function(_)
-			-- upvalues: UseStateResult2 (upval), NotificationModalsManagerModule (upval), UIBloxModule (upval), UseLocalizationResult (upval)
-			UseStateResult2(false)
-			NotificationModalsManagerModule.SetUIBloxToast({
-				iconImage = UIBloxModule.App.ImageSet.Images["icons/status/alert"],
-				toastTitle = UseLocalizationResult.errorRefreshingToastTitle,
-				sequenceNumber = DateTime.now().UnixTimestamp
-			})
-		end)
-	end, {
-		p1.onRefreshButtonClick,
-		UseLocalizationResult.errorRefreshingToastTitle
-	})
 	
 	return ReactModule.createElement(View, {
 		position = p1.Position,
@@ -72,7 +49,25 @@ return function(p1)
 				{
 					text = UseLocalizationResult.refreshButton,
 					isLoading = UseStateResult,
-					onActivated = UseResult
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseStateResult2 (copy), p1 (copy), NotificationModalsManagerModule (upval), UIBloxModule (upval), UseLocalizationResult (copy)
+						UseStateResult2(true)
+						p1.onRefreshButtonClick():andThen(function(_)
+							-- upvalues: UseStateResult2 (upval)
+							UseStateResult2(false)
+						end):catch(function(_)
+							-- upvalues: UseStateResult2 (upval), NotificationModalsManagerModule (upval), UIBloxModule (upval), UseLocalizationResult (upval)
+							UseStateResult2(false)
+							NotificationModalsManagerModule.SetUIBloxToast({
+								iconImage = UIBloxModule.App.ImageSet.Images["icons/status/alert"],
+								toastTitle = UseLocalizationResult.errorRefreshingToastTitle,
+								sequenceNumber = DateTime.now().UnixTimestamp
+							})
+						end)
+					end, {
+						p1.onRefreshButtonClick,
+						UseLocalizationResult.errorRefreshingToastTitle
+					})
 				}
 			}
 		})

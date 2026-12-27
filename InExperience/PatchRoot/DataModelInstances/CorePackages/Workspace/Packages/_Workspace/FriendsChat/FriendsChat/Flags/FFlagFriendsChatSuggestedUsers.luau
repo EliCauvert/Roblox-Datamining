@@ -1,7 +1,3 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+﻿local FFlagFriendsChatUseViewRecyclerConversationListModule = require(script.Parent.FFlagFriendsChatUseViewRecyclerConversationList)
 
-local SharedFlagsModule = require(script:FindFirstAncestor("FriendsChat").Parent.SharedFlags)
-local FFlagFriendsChatUseViewRecyclerConversationListModule = require(script.Parent.FFlagFriendsChatUseViewRecyclerConversationList)
-
-return SharedFlagsModule.FFlagFriendsChatSuggestedUsers and FFlagFriendsChatUseViewRecyclerConversationListModule
+return require(script:FindFirstAncestor("FriendsChat").Parent.SharedFlags).FFlagFriendsChatSuggestedUsers and FFlagFriendsChatUseViewRecyclerConversationListModule

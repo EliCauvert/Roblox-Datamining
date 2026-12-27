@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules
+﻿local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules
 local CorePackages = game:GetService("CorePackages")
 local GetFFlagEnablePlayerNamesEnabledSettingModule = require(Modules.Settings.Flags.GetFFlagEnablePlayerNamesEnabledSetting)
 local FFlagBadgeVisibilitySettingEnabled = require(CorePackages.Workspace.Packages.SharedFlags).FFlagBadgeVisibilitySettingEnabled
@@ -14,7 +11,7 @@ local FFlagVoiceVolumeControlsEnableVoiceChatVolumeSliderModule = require(Module
 local FFlagFriendsCallingCallVolumeSliderModule = require(Modules.Settings.Flags.FFlagFriendsCallingCallVolumeSlider)
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
 local NextOrder = require(CorePackages.Packages.ReactUtils).createNextOrder()
-local Data = {
+local config = {
 	MoreSettingsBanner = NextOrder(),
 	AudioHeader = NextOrder(),
 	VolumeFrame = NextOrder(),
@@ -88,8 +85,8 @@ local Data = {
 }
 
 if FFlagUIScaleEngineOptions then
-	local PreferredTextSizeFrame = Data.PreferredTextSizeFrame
-	Data.PreferredTextSizeFrame = Data.PreferredTransparencyFrame
-	Data.PreferredTransparencyFrame = PreferredTextSizeFrame
+	local PreferredTextSizeFrame = config.PreferredTextSizeFrame
+	config.PreferredTextSizeFrame = config.PreferredTransparencyFrame
+	config.PreferredTransparencyFrame = PreferredTextSizeFrame
 end
-return { SETTINGS_MENU_LAYOUT_ORDER = Data }
+return { SETTINGS_MENU_LAYOUT_ORDER = config }

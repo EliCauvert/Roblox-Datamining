@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
+﻿local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
 local Parent = CoreScriptsPlayerFeedback.Parent
-local ReactUtilsModule = require(Parent.ReactUtils)
 local GetFFlagEnablePlayerSupportPromptModule = require(CoreScriptsPlayerFeedback.Flags.GetFFlagEnablePlayerSupportPrompt)
 local ReactModule = require(Parent.React)
-local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
+local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
 local FFlagEnablePlayerSupportPromptModule = GetFFlagEnablePlayerSupportPromptModule()
 local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: UseEventConnectionFunction (copy)

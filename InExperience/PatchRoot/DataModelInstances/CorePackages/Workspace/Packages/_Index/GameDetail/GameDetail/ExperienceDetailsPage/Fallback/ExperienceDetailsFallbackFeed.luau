@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Parent = script:FindFirstAncestor("GameDetail").Parent
+﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -131,15 +128,14 @@ return {
 				experienceJoinData = p1.experienceJoinData,
 				placeIdOverride = p1.placeIdOverride
 			})
-		end
-		local Creator = UseGameInfoModuleResult.creator
-		local Name = UseGameInfoModuleResult.name
-		local Name1 = Creator and Creator.name
-		local IsHasVerifiedBadge: boolean = if Creator then Creator.hasVerifiedBadge == true else false
-		local DisplayNameWithHeaderShort = UseSignalStateResult and UseSignalStateResult.displayNameWithHeaderShort
-		
-		if UseGameInfoModuleResult.isUnavailable == true then
-			return ReactModule.createElement(View, {
+		else
+			local Creator = UseGameInfoModuleResult.creator
+			local Name = UseGameInfoModuleResult.name
+			local Name1 = Creator and Creator.name
+			local IsHasVerifiedBadge: boolean = if Creator then Creator.hasVerifiedBadge == true else false
+			local DisplayNameWithHeaderShort = UseSignalStateResult and UseSignalStateResult.displayNameWithHeaderShort
+			
+			return if UseGameInfoModuleResult.isUnavailable == true then ReactModule.createElement(View, {
 				tag = "col align-x-center align-y-center size-full-0 auto-y",
 				testId = "--edp-fallback-feed-unavailable"
 			}, {
@@ -153,9 +149,7 @@ return {
 					LayoutOrder = 2,
 					Text = UseLocalizationResult.experienceUnavailableMessage
 				})
-			})
-		else
-			return ReactModule.createElement(View, {
+			}) else ReactModule.createElement(View, {
 				testId = "--edp-fallback-feed-error",
 				tag = {
 					["col size-full auto-y"] = true,

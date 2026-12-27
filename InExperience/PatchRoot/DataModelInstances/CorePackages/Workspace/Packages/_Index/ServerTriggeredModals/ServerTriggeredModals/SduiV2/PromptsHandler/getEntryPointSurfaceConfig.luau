@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("ServerTriggeredModals").Parent
+﻿local Parent = script:FindFirstAncestor("ServerTriggeredModals").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local PromptsEntryPointModule = require(script.Parent.Parent.PromptsEntryPoint)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -11,7 +8,7 @@ local FFlagLuaAppEnableSduiHomePage = SharedFlagsModule.FFlagLuaAppEnableSduiHom
 local FFlagChatPushUpsellPromptsEnabled = SharedFlagsModule.FFlagChatPushUpsellPromptsEnabled
 local FFlagNotificationStreamPromptsHandlerEnabled = SharedFlagsModule.FFlagNotificationStreamPromptsHandlerEnabled
 local FFlagEventRsvpPushUpsellEnabled = SharedFlagsModule.FFlagEventRsvpPushUpsellEnabled
-local Map = {
+local config = {
 	[PromptsEntryPointModule.HomepageLaunch] = if game:DefineFastFlag("LuaAppPromptsHomepageConfigName", false) or FFlagLuaAppEnableSduiHomePage then {
 		surfaceKey = "Prompts",
 		appPage = AppPage.Home,
@@ -59,13 +56,17 @@ local Map = {
 }
 
 return function(p1, p2)
-	-- upvalues: Map (copy), FFlagEdpGameLeavePromptsHandlerEnabled (copy), FFlagEdpOpenPromptsHandlerEnabled (copy)
-	local Entry = Map[p1]
+	-- upvalues: config (copy), FFlagEdpGameLeavePromptsHandlerEnabled (copy), FFlagEdpOpenPromptsHandlerEnabled (copy)
+	local Entry = config[p1]
 	assert(Entry ~= nil, `PromptsHandler: missing surface config for entry point "{p0}"`)
 	
-	return if (FFlagEdpGameLeavePromptsHandlerEnabled or FFlagEdpOpenPromptsHandlerEnabled) and p2 ~= nil then {
-		appPage = Entry.appPage,
-		surfaceKey = Entry.surfaceKey,
-		configKey = `{Entry.configKey}-{p2}`
-	} else Entry
+	if (FFlagEdpGameLeavePromptsHandlerEnabled or FFlagEdpOpenPromptsHandlerEnabled) and p2 ~= nil then
+		return {
+			appPage = Entry.appPage,
+			surfaceKey = Entry.surfaceKey,
+			configKey = `{Entry.configKey}-{p2}`
+		}
+	else
+		return Entry
+	end
 end

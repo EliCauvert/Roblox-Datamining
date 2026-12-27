@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
@@ -56,21 +53,6 @@ return function(p1)
 			UseStateResult2(false)
 		end
 	end, { UseSelectorResult, UseStateResult2 })
-	local UseCallbackResult = UseCallbackFunction(function()
-		-- upvalues: UseDispatchResult (copy), DeleteWarningModalClosedModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval)
-		UseDispatchResult(DeleteWarningModalClosedModule())
-		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesDeleteWarningModalCancelPressed)
-	end, {})
-	local UseCallbackResult1 = UseCallbackFunction(function()
-		-- upvalues: p1 (copy), UseStateResult (copy), RecordDeleteWarningModalOptOutModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), DeleteWarningModalClosedModule (upval)
-		p1.deleteItem()
-		
-		if UseStateResult then
-			RecordDeleteWarningModalOptOutModule(UseAnalyticsModuleResult)
-		end
-		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesDeleteWarningModalDeletePressed)
-		UseDispatchResult(DeleteWarningModalClosedModule())
-	end, { UseAnalyticsModuleResult, UseStateResult, p1.deleteItem })
 	
 	return ReactModule.createElement("TextButton", {
 		Active = true,
@@ -89,14 +71,27 @@ return function(p1)
 					{
 						buttonType = ButtonType.Secondary,
 						props = {
-							onActivated = UseCallbackResult,
+							onActivated = UseCallbackFunction(function()
+								-- upvalues: UseDispatchResult (copy), DeleteWarningModalClosedModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval)
+								UseDispatchResult(DeleteWarningModalClosedModule())
+								UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesDeleteWarningModalCancelPressed)
+							end, {}),
 							text = UseLocalizationResult.cancelCTA
 						}
 					},
 					{
 						buttonType = ButtonType.PrimarySystem,
 						props = {
-							onActivated = UseCallbackResult1,
+							onActivated = UseCallbackFunction(function()
+								-- upvalues: p1 (copy), UseStateResult (copy), RecordDeleteWarningModalOptOutModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), DeleteWarningModalClosedModule (upval)
+								p1.deleteItem()
+								
+								if UseStateResult then
+									RecordDeleteWarningModalOptOutModule(UseAnalyticsModuleResult)
+								end
+								UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesDeleteWarningModalDeletePressed)
+								UseDispatchResult(DeleteWarningModalClosedModule())
+							end, { UseAnalyticsModuleResult, UseStateResult, p1.deleteItem }),
 							text = UseLocalizationResult.deleteCTA
 						}
 					}

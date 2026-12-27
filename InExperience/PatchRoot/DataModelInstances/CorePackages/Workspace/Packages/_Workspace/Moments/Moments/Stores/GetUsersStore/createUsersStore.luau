@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local SignalsModule = require(Parent.Signals)
 local CryoModule = require(Parent.Cryo)
 local CreateSignalFunction = SignalsModule.createSignal
@@ -10,20 +7,20 @@ local CreateComputedFunction = SignalsModule.createComputed
 return function()
 	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), CryoModule (copy)
 	local Signal, Signal2 = CreateSignalFunction({})
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
 	return {
 		getUsersByUserId = Signal,
 		getUserProfile = function(Key)
-			-- upvalues: T (copy), CreateComputedFunction (upval), Signal (copy), T1 (copy)
-			if T[Key] == nil then
-				T[Key] = CreateComputedFunction(function(p1)
-					-- upvalues: Signal (upval), Key (copy), T1 (upval)
-					return Signal(p1)[Key] or T1
+			-- upvalues: t (copy), CreateComputedFunction (upval), Signal (copy), t1 (copy)
+			if t[Key] == nil then
+				t[Key] = CreateComputedFunction(function(p1)
+					-- upvalues: Signal (upval), Key (copy), t1 (upval)
+					return Signal(p1)[Key] or t1
 				end)
 			end
-			return T[Key]
+			return t[Key]
 		end,
 		updateUsername = function(p1, Username)
 			-- upvalues: Signal (copy), Signal2 (copy), CryoModule (upval)
@@ -59,6 +56,8 @@ return function()
 				Signal2((CryoModule.Dictionary.union(SignalResult, {
 					[Text] = CryoModule.Dictionary.join(SignalResultEntry, { momentsCount = CryoModule.None })
 				})))
+				
+				return
 			end
 		end,
 		updateUserInfo = function(p1, DisplayName, HasVerifiedBadge)

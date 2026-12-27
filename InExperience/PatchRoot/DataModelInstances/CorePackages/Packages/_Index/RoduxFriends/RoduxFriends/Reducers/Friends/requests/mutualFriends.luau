@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoduxModule = require(Parent1.Rodux)
 local Actions = Parent.Actions
@@ -10,13 +7,13 @@ local FriendRequestDeclinedModule = require(Actions.FriendRequestDeclined)
 local RemoveIdsFromRequestsStoreModule = require(Parent.Reducers.Friends.utils.removeIdsFromRequestsStore)
 local _ = require(Parent.roduxFriendsTypes)
 local LlamaModule = require(Parent1.llama)
-local T = {}
+local t = {}
 
 return function(p1)
-	-- upvalues: RoduxModule (copy), T (copy), RemoveIdsFromRequestsStoreModule (copy), LlamaModule (copy), FriendRequestCreatedModule (copy), FriendRequestDeclinedModule (copy)
+	-- upvalues: RoduxModule (copy), t (copy), RemoveIdsFromRequestsStoreModule (copy), LlamaModule (copy), FriendRequestCreatedModule (copy), FriendRequestDeclinedModule (copy)
 	local FriendsNetworking = p1.friendsNetworking
 	
-	return RoduxModule.createReducer(T, {
+	return RoduxModule.createReducer(t, {
 		[FriendsNetworking.AcceptFriendRequestFromUserId.Succeeded.name] = function(p2, p3)
 			-- upvalues: RemoveIdsFromRequestsStoreModule (upval)
 			return RemoveIdsFromRequestsStoreModule(p2, p3.ids)
@@ -29,9 +26,9 @@ return function(p1)
 			-- upvalues: LlamaModule (upval)
 			local MapResults = {}
 			
-			for _, Entry in pairs(p3.responseBody.data) do
-				if Entry.mutualFriendsList then
-					MapResults[tostring(Entry.id)] = LlamaModule.List.map(Entry.mutualFriendsList, function(p4): string
+			for _, entry in pairs(p3.responseBody.data) do
+				if entry.mutualFriendsList then
+					MapResults[tostring(entry.id)] = LlamaModule.List.map(entry.mutualFriendsList, function(p4): string
 						return (tostring(p4))
 					end)
 				end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local SharedFlagsModule = require(AppChat.Parent.SharedFlags)
 local ConstantsModule = require(AppChat.Constants)
@@ -71,12 +68,14 @@ local function evaluateAndShowGate(p1, p2, Callback)
 				end
 			end
 		})
+		
+		return
 	else
 		OnAccepted()
 	end
 end
 
-local function getConversationFromStore(Callback: (any) -> (), p1)
+local function _(Callback: (any) -> (), p1)
 	local Conversation = nil
 	Callback(function(p2)
 		-- upvalues: Conversation (ref), p1 (copy)
@@ -86,9 +85,9 @@ local function getConversationFromStore(Callback: (any) -> (), p1)
 	return Conversation
 end
 
-local function seedConversationFromSignals(Callback: (any) -> (), ConversationId) --[[ Line: 101 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Callback: (any) -> (), p1)
 	-- upvalues: GetConversationStoreModule (copy), ConversationRoduxSeedModule (copy), ReceivedConversationModule (copy)
-	local Conversation = GetConversationStoreModule(false).getConversation(ConversationId, false)
+	local Conversation = GetConversationStoreModule(false).getConversation(p1, false)
 	
 	if Conversation == nil then
 		return nil
@@ -101,7 +100,7 @@ local function seedConversationFromSignals(Callback: (any) -> (), ConversationId
 end
 
 return function(p1)
-	-- upvalues: FFlagAppChatShowOSAOnPageEntry (copy), GetConversationStoreModule (copy), ConversationRoduxSeedModule (copy), ReceivedConversationModule (copy), IsFriendsPlaceholderConversationFunction (copy), evaluateAndShowGate (copy), FetchLatestConversationDetailsModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), LoggerModule (copy), seedConversationFromSignals (copy)
+	-- upvalues: FFlagAppChatShowOSAOnPageEntry (copy), GetConversationStoreModule (copy), ConversationRoduxSeedModule (copy), ReceivedConversationModule (copy), IsFriendsPlaceholderConversationFunction (copy), evaluateAndShowGate (copy), FetchLatestConversationDetailsModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), LoggerModule (copy)
 	local ConversationId = p1.conversationId
 	local DispatchFunction = p1.dispatch
 	local OnAcceptedFunction: () -> () = p1.onAccepted
@@ -124,10 +123,20 @@ return function(p1)
 	local Conversation1 = Conversation
 	
 	if Conversation1 == nil then
-		Conversation1 = seedConversationFromSignals(DispatchFunction, ConversationId)
+		local Conversation2 = GetConversationStoreModule(false).getConversation(ConversationId, false)
+		
+		if Conversation2 == nil then
+			Conversation1 = nil
+		else
+			local NormalizeStoreConversationForRoduxResult = ConversationRoduxSeedModule.normalizeStoreConversationForRodux(Conversation2)
+			DispatchFunction(ReceivedConversationModule(NormalizeStoreConversationForRoduxResult))
+			Conversation1 = NormalizeStoreConversationForRoduxResult
+		end
 	end
 	if IsFriendsPlaceholderConversationFunction(ConversationId, Conversation1) then
 		evaluateAndShowGate(p1, Conversation1)
+		
+		return
 	else
 		DispatchFunction(FetchLatestConversationDetailsModule(ConversationId)):andThen(function(Result)
 			-- upvalues: evaluateAndShowGate (upval), p1 (copy), DispatchFunction (copy), ConversationId (copy), FFlagAppChatRefreshHistoryOnPush (upval)

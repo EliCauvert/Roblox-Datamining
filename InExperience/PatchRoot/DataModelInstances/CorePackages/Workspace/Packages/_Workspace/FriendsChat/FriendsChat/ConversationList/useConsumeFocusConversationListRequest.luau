@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -29,6 +26,8 @@ return function(Callback, Callback1)
 			if CallbackResult ~= nil then
 				Callback1(CallbackResult)
 				FriendsChatNavigationStoreModule.clearConversationListFocusRequest()
+				
+				return
 			end
 		end)
 	end, { Callback, Callback1 })

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
@@ -33,10 +30,10 @@ local FFlagSplitPaneProfileMaxWidth = require(Parent.SharedFlags).FFlagSplitPane
 local SeeMoreCurrentlyWearingCompact = game:DefineFastFlag("SeeMoreCurrentlyWearingCompact", false)
 local SeeMoreCurrentlyWearingWide = game:DefineFastFlag("SeeMoreCurrentlyWearingWide", false)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local A = 2
+local v1 = 2
 
 return function(p1)
-	-- upvalues: FFlagAXEnableProfileTab (copy), EnumsModule (copy), UseProfileFormFactorModule (copy), FFlagAddIEMProfilePage (copy), UseProfileWrapperContextModule (copy), UseTokensFunction (copy), FFlagProfilePlatformEnableVRModule (copy), UseIsSpatialFunction (copy), FFlagProfilePlatformDisableCurrentlyWearingOnConsoleModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UseScreenSizeFunction1 (copy), UseScreenSizeFunction (copy), UseDynamicSizeMarginModule (copy), ReactModule (copy), FFlagProfilePlatformEnableInventory (copy), UseLocalizationFunction (copy), TextKeysModule (copy), SeeMoreCurrentlyWearingCompact (copy), SeeMoreCurrentlyWearingWide (copy), UseSelectorFunction (copy), FormFactor (copy), A (ref), UseBreakpointXFunction (copy), MarketplaceAssetTileModule (copy), AssetTileModule (copy), FFlagProfilePlatformFixResaleLimitedPriceModule (copy), FFlagSplitPaneProfileMaxWidth (copy), CollectionCarousel (copy)
+	-- upvalues: FFlagAXEnableProfileTab (copy), EnumsModule (copy), UseProfileFormFactorModule (copy), FFlagAddIEMProfilePage (copy), UseProfileWrapperContextModule (copy), UseTokensFunction (copy), FFlagProfilePlatformEnableVRModule (copy), UseIsSpatialFunction (copy), FFlagProfilePlatformDisableCurrentlyWearingOnConsoleModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UseScreenSizeFunction1 (copy), UseScreenSizeFunction (copy), UseDynamicSizeMarginModule (copy), ReactModule (copy), FFlagProfilePlatformEnableInventory (copy), UseLocalizationFunction (copy), TextKeysModule (copy), SeeMoreCurrentlyWearingCompact (copy), SeeMoreCurrentlyWearingWide (copy), UseSelectorFunction (copy), FormFactor (copy), v1 (ref), UseBreakpointXFunction (copy), MarketplaceAssetTileModule (copy), AssetTileModule (copy), FFlagProfilePlatformFixResaleLimitedPriceModule (copy), FFlagSplitPaneProfileMaxWidth (copy), CollectionCarousel (copy)
 	local IsTileVariantMatch: boolean = FFlagAXEnableProfileTab and p1.tileVariant == EnumsModule.ProfileTabVariants.MeTab
 	local IsFormFactorMatch = if FFlagAXEnableProfileTab then UseProfileFormFactorModule().formFactor == EnumsModule.ProfileFormFactor.Wide else nil
 	local Source = if FFlagAddIEMProfilePage then UseProfileWrapperContextModule().sourceInfo.source else nil
@@ -61,17 +58,17 @@ return function(p1)
 		end)
 		
 		if SeeMoreCurrentlyWearingWide and UseSelectorResult then
-			A = 4
+			v1 = 4
 		elseif SeeMoreCurrentlyWearingCompact and not UseSelectorResult then
-			A = 3
+			v1 = 3
 		end
 	end
 	local UseBreakpointXResult = if FFlagAddIEMProfilePage then UseBreakpointXFunction() else nil
 	
 	if FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile then
-		A = if UseBreakpointXResult == ResponsiveModule.Keys.XSmall then 2 elseif UseBreakpointXResult == ResponsiveModule.Keys.Small then 3 else 5
+		v1 = if UseBreakpointXResult == ResponsiveModule.Keys.XSmall then 2 elseif UseBreakpointXResult == ResponsiveModule.Keys.Small then 3 else 5
 	end
-	local B: number = if FFlagAXEnableProfileTab and IsTileVariantMatch and IsFormFactorMatch then 5 else A
+	local v2: number = if FFlagAXEnableProfileTab and IsTileVariantMatch and IsFormFactorMatch then 5 else v1
 	local UseResult = ReactModule.useCallback(function(p2, LayoutOrder, Size)
 		-- upvalues: ReactModule (upval), IsTileVariantMatch (copy), MarketplaceAssetTileModule (upval), AssetTileModule (upval), FFlagProfilePlatformFixResaleLimitedPriceModule (upval), UseIsSpatialResult1 (copy), p1 (copy)
 		return ReactModule.createElement("Frame", {
@@ -90,6 +87,8 @@ return function(p1)
 					-- upvalues: UseIsSpatialResult1 (upval), p1 (upval), p2 (copy), LayoutOrder (copy)
 					if not UseIsSpatialResult1 then
 						p1.openItemDetails(p2.id, p2.itemType, nil, nil, LayoutOrder)
+						
+						return
 					end
 				end
 			})
@@ -99,16 +98,16 @@ return function(p1)
 		UseIsSpatialResult1,
 		if FFlagAXEnableProfileTab then IsTileVariantMatch else nil
 	})
-	local UseResult1 = ReactModule.useCallback(function(A: number): number
+	local UseResult1 = ReactModule.useCallback(function(p2: number): number
 		-- upvalues: UseStateResult2 (copy), FFlagAddIEMProfilePage (upval), Source (copy), EnumsModule (upval)
-		UseStateResult2(A)
+		UseStateResult2(p2)
 		
-		return A + 42 + (if FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile then 16 else 0)
+		return p2 + 42 + (if FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile then 16 else 0)
 	end, {})
-	local Enabled = B < #p1.assets
+	local v3 = v2 < #p1.assets
 	
 	return ReactModule.createElement("Frame", {
-		Size = UDim2.new(1, 0, 0, UseStateResult + 42 + (if FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile then 16 else 0) + (if Enabled then 0 else 60 + UseScreenSizeResult.Y * 0.01)),
+		Size = UDim2.new(1, 0, 0, UseStateResult + 42 + (if FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile then 16 else 0) + (if v3 then 0 else 60 + UseScreenSizeResult.Y * 0.01)),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
 		LayoutOrder = p1.layoutOrder,
@@ -119,7 +118,7 @@ return function(p1)
 			Size = UDim2.fromScale(1, 1),
 			Position = UDim2.fromOffset(0, 0)
 		}, {
-			MaxWidthConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(850, math.huge) }),
+			MaxWidthConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(850, 1e999) }),
 			CollectionCarousel = ReactModule.createElement(CollectionCarousel, {
 				fractionalItemAmount = 0.8,
 				LayoutOrder = p1.layoutOrder,
@@ -127,7 +126,7 @@ return function(p1)
 				items = p1.assets,
 				renderItem = UseResult,
 				getItemHeight = UseResult1,
-				numColumns = if FFlagAXEnableProfileTab then B else A,
+				numColumns = if FFlagAXEnableProfileTab then v2 else v1,
 				columnGap = if FFlagAXEnableProfileTab and IsTileVariantMatch and IsFormFactorMatch then 12 else UseTokensResult.Gap.Medium,
 				sideMargin = UseDynamicSizeMarginModuleResult,
 				onActivateHeader = p1.onActivateHeader
@@ -140,7 +139,7 @@ return function(p1)
 			items = p1.assets,
 			renderItem = UseResult,
 			getItemHeight = UseResult1,
-			numColumns = if FFlagAXEnableProfileTab then B else A,
+			numColumns = if FFlagAXEnableProfileTab then v2 else v1,
 			columnGap = if FFlagAXEnableProfileTab and IsTileVariantMatch and IsFormFactorMatch then 12 else UseTokensResult.Gap.Medium,
 			sideMargin = UseDynamicSizeMarginModuleResult,
 			onActivateHeader = p1.onActivateHeader

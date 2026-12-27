@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
+﻿local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
 local Parent = AvatarSwitcher.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -38,9 +35,8 @@ return function(p1)
 		v1, UseStateResult2 = ReactModule.useState(false)
 		UseResult1 = ReactModule.useCallback(function(p2, p3)
 			-- upvalues: UseSignalStateResult2 (copy), OutfitViewportUtilsModule (upval), UseStateResult2 (ref)
-			local HasMissingAssetsInDescription = OutfitViewportUtilsModule.hasMissingAssetsInDescription(p3, if UseSignalStateResult2 and UseSignalStateResult2.assetIds then UseSignalStateResult2.assetIds else {})
 			local HasMissingAccessoriesInHumanoid = OutfitViewportUtilsModule.hasMissingAccessoriesInHumanoid(p2, p3)
-			UseStateResult2(HasMissingAssetsInDescription or HasMissingAccessoriesInHumanoid)
+			UseStateResult2(OutfitViewportUtilsModule.hasMissingAssetsInDescription(p3, if UseSignalStateResult2 and UseSignalStateResult2.assetIds then UseSignalStateResult2.assetIds else {}) or HasMissingAccessoriesInHumanoid)
 		end, { UseSignalStateResult2 })
 		ReactModule.useEffect(function()
 			-- upvalues: UseStateResult2 (ref)

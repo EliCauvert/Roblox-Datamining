@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local _ = require(script:FindFirstAncestor("AvatarWorkshop").Components.AvatarPreview.AvatarModelBuilder)
+﻿local _ = require(script:FindFirstAncestor("AvatarWorkshop").Components.AvatarPreview.AvatarModelBuilder)
 
 return function()
 	local v1 = nil
@@ -35,7 +32,7 @@ return function()
 			Model.Name = p1.Name
 			local HumanoidRootPart = Instance.new("Part")
 			HumanoidRootPart.Name = "HumanoidRootPart"
-			HumanoidRootPart.Size = Vector3.new(2, 2, 1)
+			HumanoidRootPart.Size = vector.create(2, 2, 1)
 			HumanoidRootPart.Parent = Model
 			Instance.new("Humanoid").Parent = Model
 			syncWrapLayer(Model, Humanoid)

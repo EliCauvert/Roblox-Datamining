@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
@@ -18,10 +15,10 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseScreenSizeFunction = MomentsCommonModule.Hooks.useScreenSize
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local ScrubFadeSeconds = MomentContextModule.SCRUB_FADE_SECONDS
+local SCRUBFADESECONDS = MomentContextModule.SCRUB_FADE_SECONDS
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), UseScreenSizeFunction (copy), UseDeviceInsetsFunction (copy), ReactUtilsModule (copy), UseSignalStateFunction (copy), ReactModule (copy), UseVideoScrubPreviewModule (copy), ScrubFadeSeconds (copy), PreviewPopoverMathModule (copy), View (copy), VideoPreviewModule (copy), TimeLabelModule (copy)
+	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), UseScreenSizeFunction (copy), UseDeviceInsetsFunction (copy), ReactUtilsModule (copy), UseSignalStateFunction (copy), ReactModule (copy), UseVideoScrubPreviewModule (copy), SCRUBFADESECONDS (copy), PreviewPopoverMathModule (copy), View (copy), VideoPreviewModule (copy), TimeLabelModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseMomentResult = MomentContextModule.useMoment()
 	local UseScreenSizeResult = UseScreenSizeFunction()
@@ -35,14 +32,14 @@ return ReactModule.memo(function(p1)
 	end, { Controller }), UseSignalStateResult, UseMomentResult.store.getScrubPosition)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
-		-- upvalues: UseSignalStateResult (copy), UseStateResult2 (copy), ScrubFadeSeconds (upval)
+		-- upvalues: UseSignalStateResult (copy), UseStateResult2 (copy), SCRUBFADESECONDS (upval)
 		if UseSignalStateResult then
 			UseStateResult2(true)
 			
 			return
 		end
 		local Flag = false
-		task.delay(ScrubFadeSeconds, function()
+		task.delay(SCRUBFADESECONDS, function()
 			-- upvalues: Flag (ref), UseStateResult2 (upval)
 			if not Flag then
 				UseStateResult2(false)
@@ -63,7 +60,7 @@ return ReactModule.memo(function(p1)
 		local Current = UseRefResult.current
 		
 		if Current == nil then return end
-		local function update() --[[ Line: 86 | Recovered 1 call inlined by the compiler ]]
+		local function update()
 			-- upvalues: UseBindingResult2 (upval), Current (copy)
 			UseBindingResult2({
 				position = Current.AbsolutePosition.X,
@@ -71,7 +68,10 @@ return ReactModule.memo(function(p1)
 			})
 		end
 		
-		update()
+		UseBindingResult2({
+			position = Current.AbsolutePosition.X,
+			width = Current.AbsoluteSize.X
+		})
 		local Connection = Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(update)
 		local Connection1 = Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
 		
@@ -86,12 +86,12 @@ return ReactModule.memo(function(p1)
 		local Current = UseRefResult1.current
 		
 		if Current == nil then return end
-		local function update() --[[ Line: 110 | Recovered 1 call inlined by the compiler ]]
+		local function update()
 			-- upvalues: UseBindingResult2_1 (upval), Current (copy)
 			UseBindingResult2_1(Current.AbsoluteSize.X)
 		end
 		
-		update()
+		UseBindingResult2_1(Current.AbsoluteSize.X)
 		local Connection = Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
 		
 		return function()

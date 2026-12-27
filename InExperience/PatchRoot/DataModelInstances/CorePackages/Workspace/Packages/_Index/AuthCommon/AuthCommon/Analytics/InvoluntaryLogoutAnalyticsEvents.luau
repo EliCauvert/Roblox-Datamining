@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
-local Parent = AuthCommon.Parent
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local NewResult = require(AuthCommon.dependencies).Analytics.AnalyticsReporters.EventIngest.new((game:GetService("EventIngestService")))
-local EventStreamConstants = require(Parent.AuthAnalytics).EventStreamConstants
+local EventStreamConstants = require(AuthCommon.Parent.AuthAnalytics).EventStreamConstants
 
 return {
 	sendImmediatelyPageLoadEvent = function(Origin, p1)

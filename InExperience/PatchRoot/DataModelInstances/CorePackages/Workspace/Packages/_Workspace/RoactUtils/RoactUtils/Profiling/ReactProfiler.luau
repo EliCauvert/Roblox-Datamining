@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("RoactUtils").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("RoactUtils").Parent.React)
 local ReactProfilerContextModule = require(script.Parent.ReactProfilerContext)
 local IsReactProfilingEnabledModule = require(script.Parent.isReactProfilingEnabled)
 local Context = ReactModule.createContext(nil)
@@ -66,9 +63,5 @@ end
 
 return function(p1)
 	-- upvalues: IsReactProfilingEnabledModule (copy), ReactModule (copy), ReactProfiler (copy)
-	if IsReactProfilingEnabledModule then
-		return ReactModule.createElement(ReactProfiler, { id = p1.id }, p1.children)
-	else
-		return ReactModule.createElement(ReactModule.Fragment, nil, p1.children)
-	end
+	return if IsReactProfilingEnabledModule then ReactModule.createElement(ReactProfiler, { id = p1.id }, p1.children) else ReactModule.createElement(ReactModule.Fragment, nil, p1.children)
 end

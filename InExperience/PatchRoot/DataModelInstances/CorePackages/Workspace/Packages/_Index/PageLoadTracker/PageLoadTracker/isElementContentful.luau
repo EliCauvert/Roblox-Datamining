@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local Set = {
+﻿local config = {
 	ImageLabel = true,
 	ImageButton = true,
 	TextLabel = true,
@@ -12,8 +9,8 @@ local Set = {
 }
 
 function isElementContentful(Frame)
-	-- upvalues: Set (copy)
-	return if Frame.Visible and Frame.BackgroundTransparency ~= 1 then Set[Frame.ClassName] else false
+	-- upvalues: config (copy)
+	return if Frame.Visible and Frame.BackgroundTransparency ~= 1 then config[Frame.ClassName] else false
 end
 
 return isElementContentful

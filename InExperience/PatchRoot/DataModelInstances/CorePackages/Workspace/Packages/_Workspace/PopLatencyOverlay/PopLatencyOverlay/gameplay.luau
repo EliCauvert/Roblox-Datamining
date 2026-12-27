@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.7ms ]]
-
-local FormatModule = require(script.Parent.format)
+﻿local FormatModule = require(script.Parent.format)
 
 local function regionOf(Text: string): string
 	return string.upper((string.sub(Text, 1, 3)))
 end
 
-local function median(p1)
+local function _(p1)
 	-- upvalues: FormatModule (copy)
 	return FormatModule.historyMedian(p1)
 end
@@ -16,19 +13,19 @@ local function pooledHistory(List)
 	-- upvalues: FormatModule (copy)
 	local Largest = 0
 	
-	for _, Value in List do
-		Largest = math.max(Largest, #Value)
+	for _, value in List do
+		Largest = math.max(Largest, #value)
 	end
 	local Buffer = table.create(Largest, -1)
 	
 	for i = 0, Largest - 1 do
 		local List1 = {}
 		
-		for _, Value1 in List do
-			local A: number = Value1[#Value1 - i]
+		for _, value1 in List do
+			local v1: number = value1[#value1 - i]
 			
-			if A ~= nil and A >= 0 then
-				table.insert(List1, A)
+			if v1 ~= nil and v1 >= 0 then
+				table.insert(List1, v1)
 			end
 		end
 		Buffer[Largest - i] = FormatModule.historyMedian(List1) or -1
@@ -38,71 +35,67 @@ end
 
 local function statsByRegion(List)
 	-- upvalues: FormatModule (copy), pooledHistory (copy)
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
-	for _, Value in List do
-		if typeof(Value.popCode) == "string" then
-			local Uppered = string.upper((string.sub(Value.popCode, 1, 3)))
-			T[Uppered] = T[Uppered] or {}
-			T1[Uppered] = T1[Uppered] or {}
-			local CommittedHistoryResult = FormatModule.committedHistory(Value.history or {})
+	for _, value in List do
+		if typeof(value.popCode) == "string" then
+			local Uppered = string.upper((string.sub(value.popCode, 1, 3)))
+			t[Uppered] = t[Uppered] or {}
+			t1[Uppered] = t1[Uppered] or {}
+			local CommittedHistoryResult = FormatModule.committedHistory(value.history or {})
 			local Flag = false
 			
-			for _, Value1 in CommittedHistoryResult do
-				if Value1 >= 0 then
-					table.insert(T[Uppered], Value1)
+			for _, value1 in CommittedHistoryResult do
+				if value1 >= 0 then
+					table.insert(t[Uppered], value1)
 					Flag = true
 				end
 			end
-			if not Flag and typeof(Value.rttMs) == "number" and Value.rttMs >= 0 then
-				table.insert(T[Uppered], Value.rttMs)
+			if not Flag and typeof(value.rttMs) == "number" and value.rttMs >= 0 then
+				table.insert(t[Uppered], value.rttMs)
 			end
 			if #CommittedHistoryResult > 0 then
-				table.insert(T1[Uppered], CommittedHistoryResult)
+				table.insert(t1[Uppered], CommittedHistoryResult)
 			end
 		end
 	end
-	local T2 = {}
+	local t2 = {}
 	
-	for i, Value in T do
-		local HistoryMedianResult = FormatModule.historyMedian(Value)
+	for i, value2 in t do
+		local HistoryMedianResult = FormatModule.historyMedian(value2)
 		
 		if HistoryMedianResult then
-			local _, _, HistoryStatsResult3 = FormatModule.historyStats(Value)
-			T2[i] = {
+			local _, _, HistoryStatsResult3 = FormatModule.historyStats(value2)
+			t2[i] = {
 				medianMs = HistoryMedianResult,
-				jitterMs = if #Value >= 2 then HistoryStatsResult3 else nil,
-				history = pooledHistory(T1[i])
+				jitterMs = if #value2 >= 2 then HistoryStatsResult3 else nil,
+				history = pooledHistory(t1[i])
 			}
 		end
 	end
-	return T2
+	return t2
 end
 
-local function msText(A: number)
+local _ = function(p1: number)
 	-- upvalues: FormatModule (copy)
-	if A == nil or A < 0 then
-		return FormatModule.colorTag(FormatModule.COLOR_RED, "—")
-	else
-		return FormatModule.colorTag(FormatModule.rttColor(A), string.format("%.0f ms", A))
-	end
+	return if p1 == nil or p1 < 0 then FormatModule.colorTag(FormatModule.COLOR_RED, "—") else FormatModule.colorTag(FormatModule.rttColor(p1), string.format("%.0f ms", p1))
 end
 
-local function jitterText(JitterMs) --[[ Line: 172 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: FormatModule (copy)
-	return if JitterMs then FormatModule.colorTag(FormatModule.COLOR_DIM, string.format(" ±%.0f ms jitter", JitterMs)) else ""
+	return if p1 then FormatModule.colorTag(FormatModule.COLOR_DIM, string.format(" ±%.0f ms jitter", p1)) else ""
 end
 
 local function alternatives(List, Uppered)
 	local List1 = {}
 	
-	for Region, Value in List do
+	for Region, value in List do
 		if Region ~= Uppered then
 			table.insert(List1, {
 				region = Region,
-				medianMs = Value.medianMs,
-				jitterMs = Value.jitterMs
+				medianMs = value.medianMs,
+				jitterMs = value.jitterMs
 			})
 		end
 	end
@@ -115,19 +108,19 @@ local function alternatives(List, Uppered)
 	return List1
 end
 
-local function dim(PoPRegionsProbeOnly)
+local function dim(PoPREGIONSProbeOnly)
 	-- upvalues: FormatModule (copy)
-	return FormatModule.colorTag(FormatModule.COLOR_DIM, PoPRegionsProbeOnly)
+	return FormatModule.colorTag(FormatModule.COLOR_DIM, PoPREGIONSProbeOnly)
 end
 
 local Repeated = string.rep(" ", 24)
 
-local function deltaText(DataMs, MedianMs) --[[ Line: 235 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1, p2)
 	-- upvalues: FormatModule (copy)
-	return if DataMs and MedianMs then FormatModule.colorTag(FormatModule.COLOR_DIM, string.format("%+.0f ms", DataMs - MedianMs)) else nil
+	return if p1 and p2 then FormatModule.colorTag(FormatModule.COLOR_DIM, string.format("%+.0f ms", p1 - p2)) else nil
 end
 
-local Config = { Server = "Server", Automatic = "Client (Automatic)" }
+local config = { Server = "Server", Automatic = "Client (Automatic)" }
 
 local function addPingLines(List, p1): boolean
 	-- upvalues: FormatModule (copy), Repeated (copy)
@@ -164,10 +157,10 @@ local function addPingLines(List, p1): boolean
 end
 
 local function addProbeLines(List, p1, p2)
-	-- upvalues: FormatModule (copy), Repeated (copy), jitterText (copy)
+	-- upvalues: FormatModule (copy), Repeated (copy)
 	local MedianMs = if p2 then p2.medianMs else nil
 	local JitterMs = if p2 then p2.jitterMs else nil
-	table.insert(List, "  PoP probe             " .. (if MedianMs == nil or MedianMs < 0 then FormatModule.colorTag(FormatModule.COLOR_RED, "—") else FormatModule.colorTag(FormatModule.rttColor(MedianMs), string.format("%.0f ms", MedianMs))) .. jitterText(JitterMs))
+	table.insert(List, "  PoP probe             " .. (if MedianMs == nil or MedianMs < 0 then FormatModule.colorTag(FormatModule.COLOR_RED, "—") else FormatModule.colorTag(FormatModule.rttColor(MedianMs), string.format("%.0f ms", MedianMs))) .. (if JitterMs then FormatModule.colorTag(FormatModule.COLOR_DIM, string.format(" ±%.0f ms jitter", JitterMs)) else ""))
 	
 	if p2 and #p2.history > 0 then
 		table.insert(List, Repeated .. FormatModule.sparkline(p2.history))
@@ -184,9 +177,7 @@ local function addProbeLines(List, p1, p2)
 	if p1.probeLoss then
 		local Formatted = string.format("%.0f %%", p1.probeLoss * 100)
 		local ProbeSilentPops = p1.probeSilentPops
-		local ColorTagResult = if p1.probeLoss > 0 then FormatModule.colorTag(FormatModule.COLOR_RED, Formatted) else Formatted
-		local Text: string = if ProbeSilentPops and #ProbeSilentPops > 0 then " · " .. FormatModule.escapeRich(table.concat(ProbeSilentPops, ", ")) .. " not answering" else " · your link to the edge"
-		table.insert(List, "  Probe loss (1 s)      " .. ColorTagResult .. FormatModule.colorTag(FormatModule.COLOR_DIM, Text))
+		table.insert(List, "  Probe loss (1 s)      " .. (if p1.probeLoss > 0 then FormatModule.colorTag(FormatModule.COLOR_RED, Formatted) else Formatted) .. FormatModule.colorTag(FormatModule.COLOR_DIM, if ProbeSilentPops and #ProbeSilentPops > 0 then " · " .. FormatModule.escapeRich(table.concat(ProbeSilentPops, ", ")) .. " not answering" else " · your link to the edge"))
 	end
 end
 
@@ -212,20 +203,12 @@ end
 
 local function locationText(p1, Uppered)
 	-- upvalues: FormatModule (copy)
-	if p1 == nil then
-		return "Connecting…"
-	elseif p1.localServer == true then
-		return "LOCAL RCC" .. FormatModule.colorTag(FormatModule.COLOR_DIM, " · this machine, region not applicable")
-	elseif Uppered then
-		return FormatModule.escapeRich(if p1.popCode then string.upper(p1.popCode) else Uppered)
-	else
-		return FormatModule.escapeRich(string.format("unknown location (DC %s)", (tostring(p1.dataCenterId or "?"))))
-	end
+	return if p1 == nil then "Connecting…" elseif p1.localServer == true then "LOCAL RCC" .. FormatModule.colorTag(FormatModule.COLOR_DIM, " · this machine, region not applicable") elseif Uppered then FormatModule.escapeRich(if p1.popCode then string.upper(p1.popCode) else Uppered) else FormatModule.escapeRich(string.format("unknown location (DC %s)", (tostring(p1.dataCenterId or "?"))))
 end
 
 return {
 	render = function(p1, p2, p3, p4): string
-		-- upvalues: statsByRegion (copy), dim (copy), locationText (copy), FormatModule (copy), Config (copy), addPingLines (copy), addProbeLines (copy), addPeerLines (copy), alternatives (copy), jitterText (copy), deltaText (copy)
+		-- upvalues: statsByRegion (copy), dim (copy), locationText (copy), FormatModule (copy), config (copy), addPingLines (copy), addProbeLines (copy), addPeerLines (copy), alternatives (copy)
 		local StatsByRegionResult = statsByRegion(p2)
 		local Uppered = if p1 == nil or p1.localServer then nil elseif p1.popCode then string.upper((string.sub(p1.popCode, 1, 3))) else nil
 		local StatsByRegionResultEntry = if Uppered then StatsByRegionResult[Uppered] else nil
@@ -244,7 +227,7 @@ return {
 			table.insert(List, "  IP version            IPv" .. tostring(p1.ipVersion))
 		end
 		if p4 then
-			table.insert(List, "  Authority             " .. FormatModule.escapeRich(Config[p4] or p4))
+			table.insert(List, "  Authority             " .. FormatModule.escapeRich(config[p4] or p4))
 		end
 		local AddPingLinesResult = addPingLines(List, p3)
 		table.insert(List, "")
@@ -258,22 +241,22 @@ return {
 		if not AddPingLinesResult then
 			local DataMs = p3.dataMs
 			local RakMs1 = p3.rakMs
-			local DeltaTextResult = deltaText(DataMs, RakMs1)
+			local ColorTagResult1 = if DataMs and RakMs1 then FormatModule.colorTag(FormatModule.COLOR_DIM, string.format("%+.0f ms", DataMs - RakMs1)) else nil
 			
-			if DeltaTextResult then
-				table.insert(List, "  Replication overhead  " .. DeltaTextResult)
+			if ColorTagResult1 then
+				table.insert(List, "  Replication overhead  " .. ColorTagResult1)
 			end
 		end
-		local v1 = nil
+		local ColorTagResult = nil
 		if IsLocalServer then
-			v1 = nil
+			ColorTagResult = nil
 		else
 			local RakMs2 = p3.rakMs
 			local MedianMs = if StatsByRegionResultEntry then StatsByRegionResultEntry.medianMs else nil
-			v1 = deltaText(RakMs2, MedianMs)
+			ColorTagResult = if RakMs2 and MedianMs then FormatModule.colorTag(FormatModule.COLOR_DIM, string.format("%+.0f ms", RakMs2 - MedianMs)) else nil
 		end
-		if v1 then
-			table.insert(List, "  RakPing vs probe      " .. v1)
+		if ColorTagResult then
+			table.insert(List, "  RakPing vs probe      " .. ColorTagResult)
 		end
 		addPeerLines(List, p3)
 		local AlternativesResult = alternatives(StatsByRegionResult, Uppered)
@@ -282,27 +265,21 @@ return {
 			table.insert(List, "")
 			table.insert(List, dim(if IsLocalServer then "PoP REGIONS · probe only" else "OTHER REGIONS · probe only"))
 			
-			for _, Value in AlternativesResult do
-				local MedianMs: number = Value.medianMs
-				local JitterMs = Value.jitterMs
-				table.insert(List, string.format("  %-20s  %s%s", FormatModule.escapeRich(Value.region), if MedianMs == nil or MedianMs < 0 then FormatModule.colorTag(FormatModule.COLOR_RED, "—") else FormatModule.colorTag(FormatModule.rttColor(MedianMs), string.format("%.0f ms", MedianMs)), jitterText(JitterMs)))
+			for _, value in AlternativesResult do
+				local MedianMs: number = value.medianMs
+				local JitterMs = value.jitterMs
+				table.insert(List, string.format("  %-20s  %s%s", FormatModule.escapeRich(value.region), if MedianMs == nil or MedianMs < 0 then FormatModule.colorTag(FormatModule.COLOR_RED, "—") else FormatModule.colorTag(FormatModule.rttColor(MedianMs), string.format("%.0f ms", MedianMs)), if JitterMs then FormatModule.colorTag(FormatModule.COLOR_DIM, string.format(" ±%.0f ms jitter", JitterMs)) else ""))
 			end
 		end
 		return table.concat(List, "\n")
 	end,
-	peerStatsPlausible = function(A: number, B: number): boolean
-		return not (A and (A < 0 or A > 1)) and not (B and (B < 0 or B > 1000000))
+	peerStatsPlausible = function(p5: number, p6: number): boolean
+		return (not p5 or p5 >= 0 and p5 <= 1) and (not p6 or p6 >= 0 and p6 <= 1000000)
 	end,
 	statsByRegion = statsByRegion,
 	currentRegion = function(p5)
 		-- upvalues: regionOf (copy)
-		if p5 == nil or p5.localServer then
-			return nil
-		elseif p5.popCode then
-			return regionOf(p5.popCode)
-		else
-			return nil
-		end
+		return if p5 == nil or p5.localServer then nil elseif p5.popCode then regionOf(p5.popCode) else nil
 	end,
 	recentProbe = function(List, Uppered, p5)
 		-- upvalues: FormatModule (copy)
@@ -312,10 +289,10 @@ return {
 		local List1 = {}
 		local SilentPops = {}
 		
-		for _, Value in List do
-			if typeof(Value.popCode) == "string" and string.upper((string.sub(Value.popCode, 1, 3))) == Uppered then
+		for _, value in List do
+			if typeof(value.popCode) == "string" and string.upper((string.sub(value.popCode, 1, 3))) == Uppered then
 				Count += 1
-				local CommittedHistoryResult = FormatModule.committedHistory(Value.history or {})
+				local CommittedHistoryResult = FormatModule.committedHistory(value.history or {})
 				local List2 = {}
 				
 				for i = math.max(1, #CommittedHistoryResult - p5 + 1), #CommittedHistoryResult do
@@ -323,19 +300,19 @@ return {
 				end
 				local List3 = {}
 				
-				for _, Value1 in List2 do
-					if Value1 >= 0 then
-						table.insert(List3, Value1)
+				for _, value1 in List2 do
+					if value1 >= 0 then
+						table.insert(List3, value1)
 					end
 				end
 				if p5 <= #List2 and #List3 == 0 then
-					table.insert(SilentPops, Value.popCode)
+					table.insert(SilentPops, value.popCode)
 				else
 					Total += #List2
 					Total1 += #List2 - #List3
 					
-					for _, Value2 in List3 do
-						table.insert(List1, Value2)
+					for _, value2 in List3 do
+						table.insert(List1, value2)
 					end
 				end
 			end

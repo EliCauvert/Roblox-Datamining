@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local MarketplaceService = game:GetService("MarketplaceService")
+﻿local MarketplaceService = game:GetService("MarketplaceService")
 local SetGameProductInfoModule = require(script:FindFirstAncestor("ExperienceLoadingScript").Actions.SetGameProductInfo)
 
 return function(PlaceId)

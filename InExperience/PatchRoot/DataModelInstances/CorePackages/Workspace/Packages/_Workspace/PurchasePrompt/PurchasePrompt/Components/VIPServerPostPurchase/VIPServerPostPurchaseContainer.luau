@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local Players = game:GetService("Players")
@@ -29,7 +26,7 @@ local UseVIPServerJoinViewModelModule = require(script.Parent.useVIPServerJoinVi
 
 local function VIPServerConfiguration(p1)
 	-- upvalues: UseVIPServerConfigurationViewModelModule (copy), Players (copy), ReactModule (copy), VIPServerConfigurationViewModule (copy)
-	local UseVIPServerConfigurationViewModelModuleResult = UseVIPServerConfigurationViewModelModule({
+	return ReactModule.createElement(VIPServerConfigurationViewModule, (UseVIPServerConfigurationViewModelModule({
 		defaultServerName = p1.serverName,
 		gameName = p1.gameName,
 		price = p1.price,
@@ -41,20 +38,18 @@ local function VIPServerConfiguration(p1)
 		onSaved = p1.onSaved,
 		onClose = p1.onClose,
 		players = Players
-	})
-	
-	return ReactModule.createElement(VIPServerConfigurationViewModule, UseVIPServerConfigurationViewModelModuleResult)
+	})))
 end
 
 local function VIPServerJoin(p1)
 	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactFocusNavigationModule (copy), UseVIPServerJoinViewModelModule (copy), TeleportToVIPServerModule (copy), ReactModule (copy), VIPServerJoinViewModule (copy)
-	local UseFocusRootResult = UseFocusRootFunction({
+	local UseDefaultFocusBehaviorResult, UseDefaultFocusBehaviorResult2 = ReactFocusNavigationModule.useDefaultFocusBehavior((UseFocusRootFunction({
 		isAutoFocusRoot = true,
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay
-	})
-	local UseDefaultFocusBehaviorResult, UseDefaultFocusBehaviorResult2 = ReactFocusNavigationModule.useDefaultFocusBehavior(UseFocusRootResult)
-	local UseVIPServerJoinViewModelModuleResult = UseVIPServerJoinViewModelModule({
+	})))
+	
+	return ReactModule.createElement(VIPServerJoinViewModule, (UseVIPServerJoinViewModelModule({
 		vipServerAccessCode = p1.vipServerAccessCode,
 		serverName = p1.serverName,
 		gameName = p1.gameName,
@@ -64,9 +59,7 @@ local function VIPServerJoin(p1)
 		onClose = p1.onClose,
 		focusRootRef = UseDefaultFocusBehaviorResult2,
 		joinButtonRef = UseDefaultFocusBehaviorResult
-	})
-	
-	return ReactModule.createElement(VIPServerJoinViewModule, UseVIPServerJoinViewModelModuleResult)
+	})))
 end
 
 local function VIPServerPostPurchase(p1)
@@ -90,34 +83,32 @@ local function VIPServerPostPurchase(p1)
 		-- upvalues: VipServerAccessCode (copy), UseStateResult2 (copy), OnCloseFunction (copy)
 		if VipServerAccessCode == nil then
 			OnCloseFunction()
+			
+			return
 		else
 			UseStateResult2(true)
 		end
 	end, { VipServerAccessCode, OnCloseFunction })
 	
-	if UseStateResult and VipServerAccessCode ~= nil then
-		return ReactModule.createElement(VIPServerJoin, {
-			vipServerAccessCode = VipServerAccessCode,
-			serverName = p1.serverName,
-			gameName = p1.gameName,
-			thumbnailUrl = p1.thumbnailUrl,
-			logEvent = UseResult,
-			onClose = OnCloseFunction
-		})
-	else
-		return ReactModule.createElement(VIPServerConfiguration, {
-			serverName = p1.serverName,
-			gameName = p1.gameName,
-			price = p1.price,
-			offerType = p1.offerType,
-			generateLink = p1.generateLink,
-			save = p1.save,
-			searchUsers = p1.searchUsers,
-			logEvent = UseResult,
-			onSaved = UseResult1,
-			onClose = OnCloseFunction
-		})
-	end
+	return if UseStateResult and VipServerAccessCode ~= nil then ReactModule.createElement(VIPServerJoin, {
+		vipServerAccessCode = VipServerAccessCode,
+		serverName = p1.serverName,
+		gameName = p1.gameName,
+		thumbnailUrl = p1.thumbnailUrl,
+		logEvent = UseResult,
+		onClose = OnCloseFunction
+	}) else ReactModule.createElement(VIPServerConfiguration, {
+		serverName = p1.serverName,
+		gameName = p1.gameName,
+		price = p1.price,
+		offerType = p1.offerType,
+		generateLink = p1.generateLink,
+		save = p1.save,
+		searchUsers = p1.searchUsers,
+		logEvent = UseResult,
+		onSaved = UseResult1,
+		onClose = OnCloseFunction
+	})
 end
 
 return ConnectToStoreModule(function(p1)

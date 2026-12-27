@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
@@ -9,9 +6,9 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local CampaignLocalizationsModule = require(RobloxSubscriptionPurchaseApp.Store.CampaignLocalizations)
 local CampaignStringsLoadingStatusModule = require(RobloxSubscriptionPurchaseApp.Enums.CampaignStringsLoadingStatus)
 
-local function hasAllStrings(p1, List): boolean
-	for _, Value in List do
-		local v1 = p1[Value]
+local function _(p1, List): boolean
+	for _, value in List do
+		local v1 = p1[value]
 		
 		if type(v1) ~= "string" or v1 == "" then
 			return false
@@ -25,8 +22,8 @@ return function(p2, List, Delay)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(CampaignLocalizationsModule.getStringsLoadingStatus)
 	local Flag = true
 	
-	for _, Value in List do
-		local v2 = p2[Value]
+	for _, value in List do
+		local v2 = p2[value]
 		
 		if type(v2) ~= "string" or v2 == "" then
 			Flag = false

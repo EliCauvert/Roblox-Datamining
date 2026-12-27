@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script:FindFirstAncestor("FocusNavigationUtils").Parent
+﻿local Parent = script:FindFirstAncestor("FocusNavigationUtils").Parent
 local ReactModule = require(Parent.React)
 local UseFocusGuiObjectFunction = require(Parent.ReactFocusNavigation).useFocusGuiObject
-local Methods = {
+local config = {
 	registered = function(Tbl, p1)
 		local Entry = Tbl[p1.name] or {}
-		
-		for _, Value in Entry do
-			if Value == p1.guiObject then
+		for _, value in Entry do
+			if value == p1.guiObject then
 				return Tbl
 			end
 		end
@@ -28,9 +24,9 @@ local Methods = {
 		end
 		local GuiObjects = {}
 		
-		for _, Value in Entry do
-			if Value ~= p2.guiObject then
-				table.insert(GuiObjects, Value)
+		for _, value in Entry do
+			if value ~= p2.guiObject then
+				table.insert(GuiObjects, value)
 			end
 		end
 		local Copy = table.clone(Tbl)
@@ -48,11 +44,11 @@ local Methods = {
 }
 
 local function registryReducer(p3, p4)
-	-- upvalues: Methods (copy)
-	local Method = Methods[p4.type]
+	-- upvalues: config (copy)
+	local Entry = config[p4.type]
 	
-	if Method then
-		return Method(p3, p4.payload)
+	if Entry then
+		return Entry(p3, p4.payload)
 	else
 		error("Unknown action: " .. p4.type)
 	end

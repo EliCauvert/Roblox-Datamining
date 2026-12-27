@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script.Parent.Parent
-local Parent1 = Parent.Parent
+﻿local Parent = script.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
-local ContactsProtocol = require(Parent1.ContactsProtocol).ContactsProtocol
+local ContactsProtocol = require(Parent.Parent.ContactsProtocol).ContactsProtocol
 local AppStorageService = game:GetService("AppStorageService")
 local UseSelectorFunction = DependenciesModule.useSelector
 local UseDispatchFunction = DependenciesModule.useDispatch

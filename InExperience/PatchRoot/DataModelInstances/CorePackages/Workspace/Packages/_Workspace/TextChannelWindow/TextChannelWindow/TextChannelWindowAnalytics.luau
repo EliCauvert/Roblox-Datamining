@@ -1,21 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local TextChatService = game:GetService("TextChatService")
+﻿local TextChatService = game:GetService("TextChatService")
 local Parent = script:FindFirstAncestor("TextChannelWindow").Parent
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
-local Module = {
+local TextChannelWindowAnalyticsModule = {
 	getChannelCategory = function(p1): string
 		return if p1 and p1 ~= "" then if p1:match("^RBXGeneral") then "general" elseif p1:match("^RBXTeam") then "team" elseif p1:match("^RBXWhisper") then "whisper" elseif p1:match("^RBXSystem") then "system" else "custom" else "none"
 	end,
 	getEnableProtectedChat = function()
 		-- upvalues: TextChatService (copy)
-		if game:GetEngineFeature("TextChatServiceProtectedChatEnabled") then
-			return TextChatService:IsProtectedChatEnabled()
-		else
-			return false
-		end
+		return if game:GetEngineFeature("TextChatServiceProtectedChatEnabled") then TextChatService:IsProtectedChatEnabled() else false
 	end
 }
 local Emitter = SocialLuaAnalyticsModule.Telemetry.createEmitter({
@@ -26,12 +19,14 @@ local Emitter = SocialLuaAnalyticsModule.Telemetry.createEmitter({
 		links = "https://roblox.atlassian.net/wiki/spaces/SOCIAL/pages/4918804707"
 	},
 	getSharedInfo = function()
-		-- upvalues: Module (copy)
-		return { enableProtectedChat = Module.getEnableProtectedChat() }
+		-- upvalues: TextChannelWindowAnalyticsModule (copy)
+		return {
+			enableProtectedChat = TextChannelWindowAnalyticsModule.getEnableProtectedChat()
+		}
 	end
 })
 
-local function passthroughCounterBackend()
+local function _()
 	return {
 		type = "RobloxTelemetryCounter",
 		format = function(Tbl, p1)
@@ -43,7 +38,7 @@ local function passthroughCounterBackend()
 	}
 end
 
-Module.Counters = {
+TextChannelWindowAnalyticsModule.Counters = {
 	Mount = SocialLuaAnalyticsModule.Telemetry.new({
 		name = "TextChannelWindowMount",
 		description = "Mount outcome per occurrence. result = success | failed | deferred.",
@@ -97,7 +92,7 @@ Module.Counters = {
 	})
 }
 
-function Module.emit(p1, p2)
+function TextChannelWindowAnalyticsModule.emit(p1, p2)
 	-- upvalues: Emitter (copy)
 	Emitter.emit(p1, p2)
 end
@@ -106,26 +101,26 @@ local TextChannelWindowEventStreamEnabled = game:DefineFastFlag("TextChannelWind
 local TextChannelWindowMessageRenderedEnabled = game:DefineFastFlag("TextChannelWindowMessageRenderedEnabled", false)
 local TextChannelWindowMessageRenderedPermyriad = game:DefineFastInt("TextChannelWindowMessageRenderedPermyriad", 0)
 
-function Module.getFFlagExpChatTelemetryEnabled()
+function TextChannelWindowAnalyticsModule.getFFlagExpChatTelemetryEnabled()
 	-- upvalues: TextChannelWindowEventStreamEnabled (copy)
 	return TextChannelWindowEventStreamEnabled and game:GetEngineFeature("ExpChatTelemetryEventTrigger")
 end
 
-function Module.getFFlagExpChatUseUpdatedMessageRendered()
+function TextChannelWindowAnalyticsModule.getFFlagExpChatUseUpdatedMessageRendered()
 	-- upvalues: TextChannelWindowMessageRenderedEnabled (copy)
 	return TextChannelWindowMessageRenderedEnabled and game:GetEngineFeature("ExpChatAddMessageRenderedSurfaceFields")
 end
 
-function Module.shouldSendMessageRenderedTelemetry(): boolean
+function TextChannelWindowAnalyticsModule.shouldSendMessageRenderedTelemetry(): boolean
 	-- upvalues: TextChannelWindowMessageRenderedPermyriad (copy)
 	local LocalPlayer = game:GetService("Players").LocalPlayer
 	
 	return if LocalPlayer then LocalPlayer.UserId % 10000 < TextChannelWindowMessageRenderedPermyriad else false
 end
 
-Module.FIntTextChannelWindowScrollThrottleMs = game:DefineFastInt("TextChannelWindowScrollThrottleMs", 400)
+TextChannelWindowAnalyticsModule.FIntTextChannelWindowScrollThrottleMs = game:DefineFastInt("TextChannelWindowScrollThrottleMs", 400)
 
-local function throttle(p1, p2)
+local _ = function(p1, p2)
 	local DelayedThread = nil
 	
 	return function()
@@ -136,33 +131,37 @@ local function throttle(p1, p2)
 				-- upvalues: DelayedThread (upval)
 				DelayedThread = nil
 			end)
+			
+			return
 		end
 	end
 end
 
-function Module.createOnScrollCallback(p1)
-	-- upvalues: Module (copy), TextChatService (copy)
-	if Module.getFFlagExpChatTelemetryEnabled() then
+function TextChannelWindowAnalyticsModule.createOnScrollCallback(p1)
+	-- upvalues: TextChannelWindowAnalyticsModule (copy), TextChatService (copy)
+	if TextChannelWindowAnalyticsModule.getFFlagExpChatTelemetryEnabled() then
 		local function v13()
 			-- upvalues: TextChatService (upval), p1 (copy)
 			TextChatService:SendExpChatWindowScroll("text_channel_window", p1 or "")
 		end
 		
-		local function getFIntTextChannelWindowScrollThrottleMs()
-			-- upvalues: Module (upval)
-			return Module.FIntTextChannelWindowScrollThrottleMs
+		local function v14()
+			-- upvalues: TextChannelWindowAnalyticsModule (upval)
+			return TextChannelWindowAnalyticsModule.FIntTextChannelWindowScrollThrottleMs
 		end
 		
 		local DelayedThread = nil
 		
 		return function()
-			-- upvalues: DelayedThread (ref), v13 (copy), getFIntTextChannelWindowScrollThrottleMs (copy)
+			-- upvalues: DelayedThread (ref), v13 (copy), v14 (copy)
 			if not DelayedThread then
 				v13()
-				DelayedThread = task.delay(getFIntTextChannelWindowScrollThrottleMs() / 1000, function()
+				DelayedThread = task.delay(v14() / 1000, function()
 					-- upvalues: DelayedThread (upval)
 					DelayedThread = nil
 				end)
+				
+				return
 			end
 		end
 	else
@@ -170,4 +169,4 @@ function Module.createOnScrollCallback(p1)
 	end
 end
 
-return Module
+return TextChannelWindowAnalyticsModule

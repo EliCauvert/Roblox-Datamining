@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -64,14 +61,14 @@ return function(p1)
 	end)
 	local Elements = {}
 	
-	for LayoutOrder, Action in p1.actions do
+	for LayoutOrder, action in p1.actions do
 		Elements[`Action{LayoutOrder}`] = ReactModule.createElement(Button, {
 			LayoutOrder = LayoutOrder,
-			text = Action.text,
-			variant = Action.variant,
+			text = action.text,
+			variant = action.variant,
 			size = InputSize.Small,
 			fillBehavior = FillBehavior.Fill,
-			onActivated = Action.onActivated,
+			onActivated = action.onActivated,
 			testId = `moments-post-status-card-action-{LayoutOrder}`
 		})
 	end
@@ -98,7 +95,7 @@ return function(p1)
 					Card = ReactModule.createElement(View, {
 						tag = "row align-y-top gap-large size-full-0 auto-y padding-large radius-medium bg-surface-100",
 						testId = "moments-post-status-card",
-						sizeConstraint = { MaxSize = Vector2.new(480, math.huge) }
+						sizeConstraint = { MaxSize = Vector2.new(480, 1e999) }
 					}, {
 						Media = if p1.media == nil then nil else renderMedia(p1.media, UseTokensResult.Radius.Small),
 						Content = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col grow gap-xxsmall auto-y" }, {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -25,9 +22,9 @@ local SduiListVideoAutoplayModule = require(SduiSharedUtilities.SduiListVideoAut
 local GetSpacingAfterFeedItemModule = require(SduiSharedUtilities.getSpacingAfterFeedItem)
 local SduiPoolLayoutStoreWiringModule = require(SduiSharedUtilities.SduiPoolLayoutStoreWiring)
 local SduiVerticalFeedRulesModule = require(SduiSharedUtilities.SduiVerticalFeedRules)
-local T = {}
+local t = {}
 
-local function createRenderEntry(p1)
+local function _(p1)
 	-- upvalues: ReactModule (copy), SduiListRowModule (copy), SduiVerticalFeedRulesModule (copy)
 	return function(Config, Index, ComponentType)
 		-- upvalues: ReactModule (upval), SduiListRowModule (upval), p1 (copy), SduiVerticalFeedRulesModule (upval)
@@ -46,7 +43,7 @@ local function createRenderEntry(p1)
 	end
 end
 
-local function renderBottomPadding(YOffset)
+local _ = function(YOffset)
 	-- upvalues: ReactModule (copy)
 	return function()
 		-- upvalues: ReactModule (upval), YOffset (copy)
@@ -59,7 +56,7 @@ local function renderBottomPadding(YOffset)
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), AppNavBarModule (copy), ReactModule (copy), SignalsModule (copy), SduiListContentAdapterModule (copy), SignalsReactModule (copy), T (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiErrors (copy), SduiVerticalFeedRulesModule (copy), FFlagSduiIndividualFeedItemSpacing (copy), GetSpacingAfterFeedItemModule (copy), SduiListRowModule (copy), SduiFeedImpressionsDetectorModule (copy), SduiPoolLayoutStoreWiringModule (copy), SduiListVideoAutoplayModule (copy), SduiListFeedContextProviderModule (copy)
+	-- upvalues: FoundationModule (copy), AppNavBarModule (copy), ReactModule (copy), SignalsModule (copy), SduiListContentAdapterModule (copy), SignalsReactModule (copy), t (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiErrors (copy), SduiVerticalFeedRulesModule (copy), FFlagSduiIndividualFeedItemSpacing (copy), GetSpacingAfterFeedItemModule (copy), SduiListRowModule (copy), SduiFeedImpressionsDetectorModule (copy), SduiPoolLayoutStoreWiringModule (copy), SduiListVideoAutoplayModule (copy), SduiListFeedContextProviderModule (copy)
 	local RootConfig = p1.rootConfig
 	local ListContent = p1.listContent
 	local SduiContext = p1.sduiContext
@@ -81,7 +78,7 @@ return function(p1)
 	local DefaultFocusRef = p1.defaultFocusRef
 	local VideoPlaybackContext = SduiContext.videoPlaybackContext
 	local ViewportVideoAutoplayController = if VideoPlaybackContext then VideoPlaybackContext.viewportVideoAutoplayController else nil
-	local Configs = if UseSignalStateResult then UseSignalStateResult.configs else T
+	local Configs = if UseSignalStateResult then UseSignalStateResult.configs else t
 	local LacksItemsProp = UseSignalStateResult ~= nil and UseSignalStateResult.lacksItemsProp
 	local ComponentType = if RootConfig then RootConfig.componentType else nil
 	local ErrorContext = if RootConfig then RootConfig.errorContext else nil
@@ -89,16 +86,16 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: LacksItemsProp (copy), ComponentType (copy), ItemsProp (copy), FFlagSduiErrorPaths (upval), AddSduiErrorContextFieldsFunction (upval), ErrorContext (copy), SduiContext (copy), SduiErrors (upval)
 		if LacksItemsProp and ComponentType ~= nil then
-			local Data = {
+			local config = {
 				componentType = ComponentType,
 				name = ComponentType,
 				message = `List content names {ItemsProp}, which {ComponentType} lacks`
 			}
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsFunction(Data, ErrorContext)
+				AddSduiErrorContextFieldsFunction(config, ErrorContext)
 			end
-			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToBuildChildren, Data, SduiContext.appPage)
+			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToBuildChildren, config, SduiContext.appPage)
 		end
 	end, {
 		LacksItemsProp,
@@ -115,7 +112,7 @@ return function(p1)
 		local GapBetween = if NoListContent then 0 else UseSignalStateResult and UseSignalStateResult.gapBetween or UseTokensResult.Gap.Large
 		local GapAfterFirst = UseSignalStateResult and UseSignalStateResult.gapAfterFirst
 		local SamePoolGap = UseSignalStateResult and UseSignalStateResult.samePoolGap or UseTokensResult.Gap.Large
-		local Data = {
+		local config = {
 			sduiContext = SduiContext,
 			feedComponentType = ComponentType,
 			impressionsTag = ImpressionsTag,
@@ -130,27 +127,27 @@ return function(p1)
 			configs = Configs,
 			sduiContext = SduiContext,
 			itemSpacing = if FFlagSduiIndividualFeedItemSpacing then 0 else GapBetween,
-			getEntrySpacingAfter = if FFlagSduiIndividualFeedItemSpacing and not NoListContent then function(A: number)
+			getEntrySpacingAfter = if FFlagSduiIndividualFeedItemSpacing and not NoListContent then function(p2: number)
 				-- upvalues: GetSpacingAfterFeedItemModule (upval), GapBetween (copy), GapAfterFirst (copy), SamePoolGap (copy), Configs (upval)
-				return GetSpacingAfterFeedItemModule(GapBetween, A, GapAfterFirst, SamePoolGap, Configs[A + 1]) or 0
+				return GetSpacingAfterFeedItemModule(GapBetween, p2, GapAfterFirst, SamePoolGap, Configs[p2 + 1]) or 0
 			end else nil,
 			onEntryWithoutComponentType = function(p2)
 				-- upvalues: SduiVerticalFeedRulesModule (upval), SduiContext (upval), ComponentType (copy), Configs (upval)
 				SduiVerticalFeedRulesModule.reportChildWithoutComponentType(SduiContext, ComponentType, ComponentType, p2, Configs[p2])
 			end,
 			renderEntry = function(Config, Index, ComponentType)
-				-- upvalues: ReactModule (upval), SduiListRowModule (upval), Data (copy), SduiVerticalFeedRulesModule (upval)
+				-- upvalues: ReactModule (upval), SduiListRowModule (upval), config (copy), SduiVerticalFeedRulesModule (upval)
 				return ReactModule.createElement(SduiListRowModule, {
 					config = Config,
 					index = Index,
 					componentType = ComponentType,
-					sduiContext = Data.sduiContext,
-					debugName = SduiVerticalFeedRulesModule.getChildDebugName(SduiVerticalFeedRulesModule.getChildKey(Data.feedComponentType, Index, ComponentType), Data.impressionsTag),
-					impressionsTag = Data.impressionsTag,
-					selectionBehaviorLeft = Data.selectionBehaviorLeft,
-					selectionBehaviorRight = Data.selectionBehaviorRight,
-					refreshSignal = Data.refreshSignal,
-					defaultFocusRef = Data.defaultFocusRef
+					sduiContext = config.sduiContext,
+					debugName = SduiVerticalFeedRulesModule.getChildDebugName(SduiVerticalFeedRulesModule.getChildKey(config.feedComponentType, Index, ComponentType), config.impressionsTag),
+					impressionsTag = config.impressionsTag,
+					selectionBehaviorLeft = config.selectionBehaviorLeft,
+					selectionBehaviorRight = config.selectionBehaviorRight,
+					refreshSignal = config.refreshSignal,
+					defaultFocusRef = config.defaultFocusRef
 				})
 			end,
 			footer = {

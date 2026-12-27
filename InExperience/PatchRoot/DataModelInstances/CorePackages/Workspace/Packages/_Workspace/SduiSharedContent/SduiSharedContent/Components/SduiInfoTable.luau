@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
-local AppBloxModule = require(Parent.AppBlox)
 local FoundationModule = require(Parent.Foundation)
-local InfoTable = AppBloxModule.InfoTable
+local InfoTable = require(Parent.AppBlox).InfoTable
 local View = FoundationModule.View
 local GetSduiComponentWrapperFunction = SduiCoreSystemModule.getSduiComponentWrapper
 
@@ -16,17 +12,17 @@ return ReactModule.memo(function(p1)
 	local Items = {}
 	local NumColumns = if p1.numColumns and p1.numColumns > 0 then p1.numColumns else 1
 	local CountItems = #p1.items
-	local CeiledCountItems = math.ceil(CountItems / NumColumns)
+	local Ceiled = math.ceil(CountItems / NumColumns)
 	
-	for i, Item in p1.items do
-		Items[i] = ReactModule.createElement(GetSduiComponentWrapperFunction(Item), {
-			componentConfig = Item,
+	for i, item in p1.items do
+		Items[i] = ReactModule.createElement(GetSduiComponentWrapperFunction(item), {
+			componentConfig = item,
 			sduiContext = p1.sduiContext,
 			parentAnalyticsContext = p1.analyticsContext,
 			extraLocalProps = {
 				numColumns = p1.numColumns,
 				isLastInSingleColumn = if NumColumns == 1 then i == CountItems else nil,
-				selectionOrder = ((i - 1) % CeiledCountItems + 1 - 1) * NumColumns + (math.floor((i - 1) / CeiledCountItems) + 1)
+				selectionOrder = ((i - 1) % Ceiled + 1 - 1) * NumColumns + (math.floor((i - 1) / Ceiled) + 1)
 			}
 		})
 	end

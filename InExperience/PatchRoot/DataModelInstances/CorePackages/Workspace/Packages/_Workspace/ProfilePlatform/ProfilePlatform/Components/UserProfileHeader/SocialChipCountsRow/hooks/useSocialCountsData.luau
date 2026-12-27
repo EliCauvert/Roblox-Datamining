@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -40,25 +37,25 @@ return function(_, p1, p2, MutualFriendIds)
 		-- upvalues: Counts (copy), SocialCountsConfigModule (upval), FFlagProfilePlatformGracefulVisibilityModule (upval), HasComponent (ref), UseLocalizationResult (copy), UseLocalizationResult1 (copy), MutualFriendIds (copy), AbbreviateCountFunction (upval), p2 (copy), p1 (copy)
 		local List = {}
 		
-		for FieldName, Count in Counts do
-			local RowSetting = SocialCountsConfigModule.RowConfig[FieldName]
+		for FieldName, count in Counts do
+			local RowConfigEntry = SocialCountsConfigModule.RowConfig[FieldName]
 			
-			if RowSetting then
-				local Count1 = Counts[RowSetting.enabledKey]
+			if RowConfigEntry then
+				local Count = Counts[RowConfigEntry.enabledKey]
 				
-				if Count1 == nil then
-					Count1 = true
+				if Count == nil then
+					Count = true
 				end
 				if FFlagProfilePlatformGracefulVisibilityModule and FieldName == "friendsCount" then
-					Count1 = Count1 and HasComponent
+					Count = Count and HasComponent
 				end
 				table.insert(List, {
 					fieldName = FieldName,
-					count = AbbreviateCountFunction(Count),
-					text = if Count == 1 and UseLocalizationResult1[FieldName] then UseLocalizationResult1[FieldName] else UseLocalizationResult[FieldName],
-					layoutOrder = RowSetting.layoutOrder,
-					leading = if RowSetting.getLeading and MutualFriendIds then RowSetting.getLeading({ mutualFriendIds = MutualFriendIds }) else nil,
-					isDisabled = RowSetting.getIsDisabled(p2, p1, Count1)
+					count = AbbreviateCountFunction(count),
+					text = if count == 1 and UseLocalizationResult1[FieldName] then UseLocalizationResult1[FieldName] else UseLocalizationResult[FieldName],
+					layoutOrder = RowConfigEntry.layoutOrder,
+					leading = if RowConfigEntry.getLeading and MutualFriendIds then RowConfigEntry.getLeading({ mutualFriendIds = MutualFriendIds }) else nil,
+					isDisabled = RowConfigEntry.getIsDisabled(p2, p1, Count)
 				})
 			end
 		end

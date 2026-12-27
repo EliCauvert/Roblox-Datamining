@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local GridMetrics = UIBloxModule.App.Grid.GridMetrics
@@ -10,7 +7,7 @@ local ItemTile = UIBloxModule.Tile.ItemTile
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local AvatarItemCardModule = require(script.Parent.Parent.PublishAvatarPrompt.AvatarParts.AvatarItemCard)
 local _Vector2 = Vector2.new(20, 20)
-local Map = {
+local config = {
 	[Enum.AvatarAssetType.FaceMakeup] = "Face Makeup",
 	[Enum.AvatarAssetType.LipMakeup] = "Lip Makeup",
 	[Enum.AvatarAssetType.EyeMakeup] = "Eye Makeup",
@@ -19,20 +16,20 @@ local Map = {
 }
 
 local function getItemsFromFolder(MakeupFolder, Name, MakeupEntries, NoShowAssetTypeInLabel)
-	-- upvalues: Map (copy)
+	-- upvalues: config (copy)
 	local List = {}
 	
-	for i, Child in ipairs((MakeupFolder:GetChildren())) do
-		if Child:IsA("Decal") or Child:IsA("Accessory") then
+	for i, child in ipairs((MakeupFolder:GetChildren())) do
+		if child:IsA("Decal") or child:IsA("Accessory") then
 			local PartName: string = Name
 			local AssetType = if MakeupEntries and MakeupEntries[i] then MakeupEntries[i].assetType else nil
 			
 			if NoShowAssetTypeInLabel then
-				PartName = Name .. " - " .. (if AssetType and Map[AssetType] then Map[AssetType] else Child.Name)
+				PartName = Name .. " - " .. (if AssetType and config[AssetType] then config[AssetType] else child.Name)
 			end
 			table.insert(List, {
 				bodyName = nil,
-				asset = Child,
+				asset = child,
 				assetType = AssetType,
 				partName = PartName,
 				LayoutOrder = if MakeupEntries and MakeupEntries[i] and MakeupEntries[i].sortOrder then MakeupEntries[i].sortOrder else i
@@ -47,11 +44,11 @@ local function getItemsFromFolder(MakeupFolder, Name, MakeupEntries, NoShowAsset
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), getItemsFromFolder (copy), Map (copy), ConstantsModule (copy), AvatarItemCardModule (copy), ItemTile (copy), DefaultMetricsGridView (copy), GridMetrics (copy), _Vector2 (copy)
+	-- upvalues: ReactModule (copy), getItemsFromFolder (copy), config (copy), ConstantsModule (copy), AvatarItemCardModule (copy), ItemTile (copy), DefaultMetricsGridView (copy), GridMetrics (copy), _Vector2 (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState({})
 	local NoShowAssetTypeInLabel = Frame.showAssetTypeInLabel == nil or Frame.showAssetTypeInLabel
 	ReactModule.useEffect(function()
-		-- upvalues: Frame (copy), UseStateResult2 (copy), getItemsFromFolder (upval), NoShowAssetTypeInLabel (copy), Map (upval)
+		-- upvalues: Frame (copy), UseStateResult2 (copy), getItemsFromFolder (upval), NoShowAssetTypeInLabel (copy), config (upval)
 		if Frame.makeupFolder then
 			UseStateResult2((getItemsFromFolder(Frame.makeupFolder, Frame.name, Frame.makeupEntries, NoShowAssetTypeInLabel)))
 			
@@ -68,7 +65,7 @@ return function(Frame)
 		
 		if NoShowAssetTypeInLabel then
 			Name = Frame.name
-			Name1 = if SingleAssetType and Map[SingleAssetType] then Map[SingleAssetType] else Frame.singleDecal.Name
+			Name1 = if SingleAssetType and config[SingleAssetType] then config[SingleAssetType] else Frame.singleDecal.Name
 		end
 		UseStateResult2({
 			{
@@ -81,40 +78,26 @@ return function(Frame)
 		})
 	end, { Frame.makeupFolder, Frame.singleDecal })
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult (copy), NoShowAssetTypeInLabel (copy), Map (upval), Frame (copy), UseStateResult2 (copy)
+		-- upvalues: UseStateResult (copy), NoShowAssetTypeInLabel (copy), config (upval), Frame (copy), UseStateResult2 (copy)
 		if UseStateResult[1] and UseStateResult[1].asset then
-			local T = {}
+			local t = {}
 			
 			for i, Frame1 in UseStateResult do
 				local _ = Frame1.bodyName
 				local _ = Frame1.partName
-				T[i] = {
+				t[i] = {
 					asset = Frame1.asset,
 					assetType = Frame1.assetType,
 					bodyName = nil,
-					partName = if NoShowAssetTypeInLabel then Frame.name .. " - " .. (Frame1.assetType and Map[Frame1.assetType] or "") else Frame.name,
+					partName = if NoShowAssetTypeInLabel then Frame.name .. " - " .. (Frame1.assetType and config[Frame1.assetType] or "") else Frame.name,
 					LayoutOrder = Frame1.LayoutOrder
 				}
 			end
-			UseStateResult2(T)
+			UseStateResult2(t)
 		end
 	end, { Frame.name })
 	local IsXBelow = Frame.screenSize.X < Frame.screenSize.Y
 	local ItemCardWidthPortrait = if IsXBelow then ConstantsModule.ItemCardWidthPortrait else ConstantsModule.ItemCardWidthLandscape
-	local UseResult = ReactModule.useCallback(function(p1)
-		-- upvalues: ReactModule (upval), AvatarItemCardModule (upval), ItemCardWidthPortrait (copy), ItemTile (upval)
-		if p1.asset then
-			return ReactModule.createElement(AvatarItemCardModule, {
-				asset = p1.asset,
-				assetType = p1.assetType,
-				bodyName = p1.bodyName,
-				partName = p1.partName,
-				viewportSize = ItemCardWidthPortrait
-			})
-		else
-			return ReactModule.createElement(ItemTile)
-		end
-	end, { ItemCardWidthPortrait, Frame.name })
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -123,14 +106,23 @@ return function(Frame)
 		LayoutOrder = Frame.LayoutOrder
 	}, {
 		Grid = ReactModule.createElement(DefaultMetricsGridView, {
-			getItemHeight = function(Scale: number): number
-				return Scale * 1.3333333333333333
+			getItemHeight = function(p1: number): number
+				return p1 * 1.3333333333333333
 			end,
 			getItemMetrics = GridMetrics.makeCustomMetricsGetter({
 				minimumItemsPerRow = 2,
 				minimumItemWidth = ItemCardWidthPortrait
 			}),
-			renderItem = UseResult,
+			renderItem = ReactModule.useCallback(function(p1)
+				-- upvalues: ReactModule (upval), AvatarItemCardModule (upval), ItemCardWidthPortrait (copy), ItemTile (upval)
+				return if p1.asset then ReactModule.createElement(AvatarItemCardModule, {
+					asset = p1.asset,
+					assetType = p1.assetType,
+					bodyName = p1.bodyName,
+					partName = p1.partName,
+					viewportSize = ItemCardWidthPortrait
+				}) else ReactModule.createElement(ItemTile)
+			end, { ItemCardWidthPortrait, Frame.name }),
 			itemPadding = _Vector2,
 			items = UseStateResult
 		})

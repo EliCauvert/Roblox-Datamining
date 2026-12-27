@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -22,16 +19,17 @@ return function(p1)
 	local LocalizedPriceDisplayString = UseSignalStateResult and UseSignalStateResult.LocalizedPriceDisplayString
 	local PeriodType = UseSignalStateResult and UseSignalStateResult.PeriodType
 	local IsIsFreeTrial = p1.isFreeTrial == true
-	local PeriodTypeDisplayLabelModule = GetPeriodTypeDisplayLabelModule(PeriodType or "", false)
 	local FreeTrialOfferModule = if FFlagRobloxPlusDynamicFreeTrialLengthModule and IsIsFreeTrial then GetFreeTrialOfferModule(UseSignalStateResult) else nil
 	local FreeTrialOfferModule1 = if FreeTrialOfferModule == nil or not IsSupportedTrialPeriodTypeModule(FreeTrialOfferModule.PeriodType) then nil else FreeTrialOfferModule
 	local Duration = if FreeTrialOfferModule1 then FreeTrialOfferModule1.Duration else 1
-	local Data = { periodType = PeriodTypeDisplayLabelModule }
+	local config = {
+		periodType = GetPeriodTypeDisplayLabelModule(PeriodType or "", false)
+	}
 	
 	if FreeTrialOfferModule1 then
-		Data.trialPeriodLabel = GetPeriodTypeDisplayLabelModule(FreeTrialOfferModule1.PeriodType, Duration > 1)
+		config.trialPeriodLabel = GetPeriodTypeDisplayLabelModule(FreeTrialOfferModule1.PeriodType, Duration > 1)
 	end
-	local UseLocalizationResult = UseLocalizationFunction(Data)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseLocalizationResult1 = UseLocalizationFunction({
 		price = {
 			"Feature.RobloxSubscription.Label.BlackbirdPriceTag",

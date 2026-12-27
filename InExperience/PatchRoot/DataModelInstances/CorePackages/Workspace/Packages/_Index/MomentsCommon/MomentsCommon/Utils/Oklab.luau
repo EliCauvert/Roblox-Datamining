@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local function fromSrgb(Vec): vector --[[ Line: 7 | Recovered 3 calls inlined by the compiler ]]
-	local DotProductPower = vector.dot(Vec, Vector3.new(0.4122214615345001, 0.5363325476646423, 0.05144599452614784)) ^ 1 / 3
-	local DotProductPower1 = vector.dot(Vec, Vector3.new(0.21190349757671356, 0.6806995272636414, 0.10739696025848389)) ^ 1 / 3
-	local DotProductPower2 = vector.dot(Vec, Vector3.new(0.08830246329307556, 0.2817188501358032, 0.6299787163734436)) ^ 1 / 3
+﻿local function _(p1): vector
+	local DotProductPower = vector.dot(p1, vector.create(0.4122214615345001, 0.5363325476646423, 0.05144599452614784)) ^ 0.3333333333333333
+	local DotProductPower1 = vector.dot(p1, vector.create(0.21190349757671356, 0.6806995272636414, 0.10739696025848389)) ^ 0.3333333333333333
+	local DotProductPower2 = vector.dot(p1, vector.create(0.08830246329307556, 0.2817188501358032, 0.6299787163734436)) ^ 0.3333333333333333
 	
 	return (vector.create(DotProductPower * 0.2104542553 + DotProductPower1 * 0.793617785 - DotProductPower2 * 0.0040720468, DotProductPower * 1.9779984951 - DotProductPower1 * 2.428592205 + DotProductPower2 * 0.4505937099, DotProductPower * 0.0259040371 + DotProductPower1 * 0.7827717662 - DotProductPower2 * 0.808675766))
 end
@@ -21,10 +18,12 @@ end
 
 return {
 	fromColor3 = function(p1): vector
-		-- upvalues: fromSrgb (copy)
 		local Vec = vector.create(p1.R, p1.G, p1.B)
+		local DotProductPower = vector.dot(Vec, vector.create(0.4122214615345001, 0.5363325476646423, 0.05144599452614784)) ^ 0.3333333333333333
+		local DotProductPower1 = vector.dot(Vec, vector.create(0.21190349757671356, 0.6806995272636414, 0.10739696025848389)) ^ 0.3333333333333333
+		local DotProductPower2 = vector.dot(Vec, vector.create(0.08830246329307556, 0.2817188501358032, 0.6299787163734436)) ^ 0.3333333333333333
 		
-		return fromSrgb(Vec)
+		return (vector.create(DotProductPower * 0.2104542553 + DotProductPower1 * 0.793617785 - DotProductPower2 * 0.0040720468, DotProductPower * 1.9779984951 - DotProductPower1 * 2.428592205 + DotProductPower2 * 0.4505937099, DotProductPower * 0.0259040371 + DotProductPower1 * 0.7827717662 - DotProductPower2 * 0.808675766))
 	end,
 	toColor3 = function(Vector1): Color3
 		-- upvalues: toSrgb (copy)
@@ -33,11 +32,17 @@ return {
 		return Color3.new(Srgb.x, Srgb.y, Srgb.z)
 	end,
 	lerp = function(p1, p2, p3): Color3
-		-- upvalues: toSrgb (copy), fromSrgb (copy)
+		-- upvalues: toSrgb (copy)
 		local Vec = vector.create(p1.R, p1.G, p1.B)
-		local FromSrgbResult: vector = fromSrgb(Vec)
-		local Vec1 = vector.create(p2.R, p2.G, p2.B)
-		local ClampResult = vector.clamp(toSrgb((vector.lerp(FromSrgbResult, fromSrgb(Vec1), p3))), Vector3.new(0, 0, 0), Vector3.new(1, 1, 1))
+		local DotProductPower = vector.dot(Vec, vector.create(0.4122214615345001, 0.5363325476646423, 0.05144599452614784)) ^ 0.3333333333333333
+		local DotProductPower1 = vector.dot(Vec, vector.create(0.21190349757671356, 0.6806995272636414, 0.10739696025848389)) ^ 0.3333333333333333
+		local DotProductPower2 = vector.dot(Vec, vector.create(0.08830246329307556, 0.2817188501358032, 0.6299787163734436)) ^ 0.3333333333333333
+		local Vec1 = vector.create(DotProductPower * 0.2104542553 + DotProductPower1 * 0.793617785 - DotProductPower2 * 0.0040720468, DotProductPower * 1.9779984951 - DotProductPower1 * 2.428592205 + DotProductPower2 * 0.4505937099, DotProductPower * 0.0259040371 + DotProductPower1 * 0.7827717662 - DotProductPower2 * 0.808675766)
+		local Vec11 = vector.create(p2.R, p2.G, p2.B)
+		local DotProductPower3 = vector.dot(Vec11, vector.create(0.4122214615345001, 0.5363325476646423, 0.05144599452614784)) ^ 0.3333333333333333
+		local DotProductPower31 = vector.dot(Vec11, vector.create(0.21190349757671356, 0.6806995272636414, 0.10739696025848389)) ^ 0.3333333333333333
+		local DotProductPower4 = vector.dot(Vec11, vector.create(0.08830246329307556, 0.2817188501358032, 0.6299787163734436)) ^ 0.3333333333333333
+		local ClampResult = vector.clamp(toSrgb((vector.lerp(Vec1, vector.create(DotProductPower3 * 0.2104542553 + DotProductPower31 * 0.793617785 - DotProductPower4 * 0.0040720468, DotProductPower3 * 1.9779984951 - DotProductPower31 * 2.428592205 + DotProductPower4 * 0.4505937099, DotProductPower3 * 0.0259040371 + DotProductPower31 * 0.7827717662 - DotProductPower4 * 0.808675766), p3))), vector.create(0, 0, 0), vector.create(1, 1, 1))
 		
 		return Color3.new(ClampResult.x, ClampResult.y, ClampResult.z)
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(script.Parent.MessageComposer)
@@ -9,34 +6,30 @@ local _ = require(script.Parent.Parent.Types)
 local PlainTextContentModelModule = require(script.Parent.Parent.ContentKinds.PlainText.PlainTextContentModel)
 local PresetContentModelModule = require(script.Parent.Parent.ContentKinds.Preset.PresetContentModel)
 local EmojiContentModelModule = require(script.Parent.Parent.ContentKinds.Emoji.EmojiContentModel)
-local Module = {
+local StorySupportModule = {
 	noopDelivery = { sendMessageDraft = function(_) end },
 	draftLabel = function(p1): string
 		-- upvalues: PlainTextContentModelModule (copy), PresetContentModelModule (copy), EmojiContentModelModule (copy)
 		local List = {}
 		
-		for _, Content in p1.contents do
-			local Draft = PlainTextContentModelModule.getDraft(Content)
+		for _, content in p1.contents do
+			local Draft = PlainTextContentModelModule.getDraft(content)
 			
 			if Draft then
 				table.insert(List, `plainText "{Draft.text}"`)
 			end
-			local Draft1 = PresetContentModelModule.getDraft(Content)
+			local Draft1 = PresetContentModelModule.getDraft(content)
 			
 			if Draft1 then
 				table.insert(List, `preset "{Draft1.presetId}" "{Draft1.displayText}"`)
 			end
-			local Draft2 = EmojiContentModelModule.getDraft(Content)
+			local Draft2 = EmojiContentModelModule.getDraft(content)
 			
 			if Draft2 then
 				table.insert(List, `emoji "{Draft2.emojiId}" {Draft2.unicode}`)
 			end
 		end
-		if #List == 0 then
-			return "(no content)"
-		else
-			return table.concat(List, ", ")
-		end
+		return if #List == 0 then "(no content)" else table.concat(List, ", ")
 	end,
 	useEventLog = function()
 		-- upvalues: ReactModule (copy)
@@ -55,12 +48,12 @@ local Module = {
 	end
 }
 
-function Module.useDeliveryLog()
-	-- upvalues: Module (copy), ReactModule (copy)
-	local UseEventLogResult, UseEventLogResult2 = Module.useEventLog()
+function StorySupportModule.useDeliveryLog()
+	-- upvalues: StorySupportModule (copy), ReactModule (copy)
+	local UseEventLogResult, UseEventLogResult2 = StorySupportModule.useEventLog()
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: UseEventLogResult2 (copy), Module (upval)
-		UseEventLogResult2(`sent: {Module.draftLabel(p2)}`)
+		-- upvalues: UseEventLogResult2 (copy), StorySupportModule (upval)
+		UseEventLogResult2(`sent: {StorySupportModule.draftLabel(p2)}`)
 	end, { UseEventLogResult2 })
 	
 	return {
@@ -72,12 +65,12 @@ function Module.useDeliveryLog()
 	}
 end
 
-function Module.LogPanel(Frame)
+function StorySupportModule.LogPanel(Frame)
 	-- upvalues: ReactModule (copy), FoundationModule (copy)
 	local Elements = {}
 	local LayoutOrder = 0
-	
-	for i, Text in Frame.header or {} do
+	local Header = Frame.header or {}
+	for i, Text in Header do
 		LayoutOrder += 1
 		Elements[`header-{i}`] = ReactModule.createElement(FoundationModule.Text, {
 			tag = "size-full-0 auto-y text-wrap text-align-x-left text-caption-medium",
@@ -92,11 +85,11 @@ function Module.LogPanel(Frame)
 			LayoutOrder = LayoutOrder + 1
 		})
 	else
-		for i1, Line in Frame.lines do
+		for i1, line in Frame.lines do
 			LayoutOrder += 1
 			Elements[`line-{i1}`] = ReactModule.createElement(FoundationModule.Text, {
 				tag = "size-full-0 auto-y text-wrap text-align-x-left text-caption-medium",
-				Text = Line,
+				Text = line,
 				LayoutOrder = LayoutOrder
 			})
 		end
@@ -108,7 +101,7 @@ function Module.LogPanel(Frame)
 	}, Elements)
 end
 
-function Module.Layout(p2)
+function StorySupportModule.Layout(p2)
 	-- upvalues: ReactModule (copy), FoundationModule (copy)
 	return ReactModule.createElement(FoundationModule.View, { tag = "row gap-large auto-xy" }, {
 		composerColumn = ReactModule.createElement(FoundationModule.View, {
@@ -123,4 +116,4 @@ function Module.Layout(p2)
 	})
 end
 
-return Module
+return StorySupportModule

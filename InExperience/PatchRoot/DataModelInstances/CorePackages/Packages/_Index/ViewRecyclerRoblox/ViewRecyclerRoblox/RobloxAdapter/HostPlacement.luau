@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.7ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
 local _ = require(ViewRecyclerRoblox.Parent.ViewRecycler)
@@ -37,7 +34,7 @@ return {
 		local VacantHosts = if FFlagViewRecyclerReact084 then Configuration.vacantHosts else nil
 		local NewAbsolutePlacement = AbsolutePlacementModule.new(Configuration1.axis, Configuration1.selfSizing, GetCanvasOriginOffset)
 		
-		local function commitStack() --[[ Line: 101 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: v1 (ref), Flag (ref)
 			if v1 ~= nil and not Flag then
 				v1.commit()
@@ -50,15 +47,14 @@ return {
 				-- upvalues: v1 (ref), Tbl (copy)
 				local v2 = v1
 				local Flag: boolean = v2 == nil or not v2.takeChanged()
-				
-				for _, Value in Tbl do
-					local Host = Value.host
+				for _, value in Tbl do
+					local Host = value.host
 					
-					if Value.measuring and Host ~= nil and (v2 == nil or not v2.isStacked(Host)) then
+					if value.measuring and Host ~= nil and (v2 == nil or not v2.isStacked(Host)) then
 						local AbsoluteSize = Host.AbsoluteSize
 						
-						if Value.checkedSize ~= AbsoluteSize then
-							Value.checkedSize = AbsoluteSize
+						if value.checkedSize ~= AbsoluteSize then
+							value.checkedSize = AbsoluteSize
 							Flag = false
 						end
 					end
@@ -68,7 +64,7 @@ return {
 			onItemMeasurements = Configuration.onItemMeasurements
 		})
 		
-		local function stopMeasuring(p1, p2) --[[ Line: 131 | Recovered 2 calls inlined by the compiler ]]
+		local _ = function(p1, p2)
 			-- upvalues: NewHostMeasurement (copy)
 			p2.checkedSize = nil
 			
@@ -84,7 +80,7 @@ return {
 		
 		if FFlagViewRecyclerReact084 then
 			Callback = function(p1, p2)
-				-- upvalues: v1 (ref), CanvasItemPlacerModule (upval), NewAbsolutePlacement (copy), VacantHosts (ref), NewHostMeasurement (copy), stopMeasuring (copy)
+				-- upvalues: v1 (ref), CanvasItemPlacerModule (upval), NewAbsolutePlacement (copy), VacantHosts (ref), NewHostMeasurement (copy)
 				local Host = p2.host
 				
 				if Host ~= nil then
@@ -96,7 +92,12 @@ return {
 					VacantHosts.leave(Host)
 					p2.host = nil
 				end
-				stopMeasuring(p1, p2)
+				p2.checkedSize = nil
+				
+				if p2.measuring then
+					p2.measuring = false
+					NewHostMeasurement.measure(p1, nil, nil)
+				end
 			end
 			
 			IsContainer = function(Container)
@@ -105,7 +106,7 @@ return {
 			end
 		else
 			Callback1 = function(p1, p2)
-				-- upvalues: v1 (ref), ReparentableHostModule (upval), CanvasItemPlacerModule (upval), NewAbsolutePlacement (copy), NewHostMeasurement (copy), stopMeasuring (copy)
+				-- upvalues: v1 (ref), ReparentableHostModule (upval), CanvasItemPlacerModule (upval), NewAbsolutePlacement (copy), NewHostMeasurement (copy)
 				local Host = p2.host
 				
 				if Host ~= nil then
@@ -117,10 +118,15 @@ return {
 					NewAbsolutePlacement.remove(Host)
 					p2.host = nil
 				end
-				stopMeasuring(p1, p2)
+				p2.checkedSize = nil
+				
+				if p2.measuring then
+					p2.measuring = false
+					NewHostMeasurement.measure(p1, nil, nil)
+				end
 			end
 		end
-		local function getEntry(Key)
+		local _ = function(Key)
 			-- upvalues: Tbl (copy), CanvasItemPlacerModule (upval), Count (ref)
 			local Entry = Tbl[Key]
 			
@@ -139,7 +145,7 @@ return {
 			return Entry
 		end
 		
-		local function reportPresentation(p1, p2, PresentedAssignment)
+		local _ = function(p1, p2, PresentedAssignment)
 			-- upvalues: Configuration (copy)
 			if p2.presentedAssignment == PresentedAssignment then return end
 			p2.presentedAssignment = PresentedAssignment
@@ -167,6 +173,7 @@ return {
 				if OnItemViewPresentationChangedFunction ~= nil then
 					OnItemViewPresentationChangedFunction(Key, nil)
 				end
+				return
 			else
 				local State = PhysicalState.state
 				local Host = PhysicalState.host
@@ -194,6 +201,7 @@ return {
 					if OnItemViewPresentationChangedFunction1 ~= nil then
 						OnItemViewPresentationChangedFunction1(Key, nil)
 					end
+					return
 				else
 					if FFlagViewRecyclerReact084 then
 						VacantHosts.reclaim(Host)
@@ -246,12 +254,12 @@ return {
 			
 			if v3 ~= nil and HasContainer and v3.matches(Container, Configuration1.axis, StackedSpacing, Configuration1.selfSizing) then return end
 			if v3 ~= nil then
-				for i, Value in Tbl do
-					if Value.host ~= nil and v3.isStacked(Value.host) then
+				for i, value in Tbl do
+					if value.host ~= nil and v3.isStacked(value.host) then
 						if FFlagViewRecyclerReact084 then
-							Callback(i, Value)
+							Callback(i, value)
 						else
-							Callback1(i, Value)
+							Callback1(i, value)
 						end
 					end
 				end
@@ -268,7 +276,7 @@ return {
 			end
 		end
 		
-		local function releaseEntryIfVacant(Key, p1) --[[ Line: 314 | Recovered 1 call inlined by the compiler ]]
+		local _ = function(Key, p1)
 			-- upvalues: Tbl (copy), Count (ref)
 			if p1.physicalState == nil and Tbl[Key] == p1 then
 				Tbl[Key] = nil
@@ -280,7 +288,7 @@ return {
 		
 		return {
 			apply = function(Key, PhysicalState)
-				-- upvalues: Flag1 (ref), Tbl (copy), CanvasItemPlacerModule (upval), Count (ref), applyPhysical (copy), v1 (ref), Flag (ref), commitStack (copy), releaseEntryIfVacant (copy)
+				-- upvalues: Flag1 (ref), Tbl (copy), CanvasItemPlacerModule (upval), Count (ref), applyPhysical (copy), v1 (ref), Flag (ref)
 				assert(not Flag1, "HostPlacement: cannot apply physical state after destroy")
 				local Entry = Tbl[Key]
 				
@@ -298,11 +306,17 @@ return {
 				end
 				Entry.physicalState = PhysicalState
 				applyPhysical(Key, Entry)
-				releaseEntryIfVacant(Key, Entry)
-				commitStack()
+				
+				if Entry.physicalState == nil and Tbl[Key] == Entry then
+					Tbl[Key] = nil
+					Count -= 1
+				end
+				if v1 ~= nil and not Flag then
+					v1.commit()
+				end
 			end,
 			setConfiguration = function(Value)
-				-- upvalues: Flag1 (ref), FFlagViewRecyclerReact084 (upval), Configuration1 (ref), VacantHosts (ref), IsContainer (ref), NewHostMeasurement (copy), NewAbsolutePlacement (copy), syncStack (copy), Tbl (copy), applyPhysical (copy), v1 (ref), Flag (ref), commitStack (copy)
+				-- upvalues: Flag1 (ref), FFlagViewRecyclerReact084 (upval), Configuration1 (ref), VacantHosts (ref), IsContainer (ref), NewHostMeasurement (copy), NewAbsolutePlacement (copy), syncStack (copy), Tbl (copy), applyPhysical (copy), v1 (ref), Flag (ref)
 				if not Flag1 then
 					if FFlagViewRecyclerReact084 and (Value.container ~= Configuration1.container or Value.viewportContainer ~= Configuration1.viewportContainer) then
 						VacantHosts.evacuate(IsContainer)
@@ -312,10 +326,12 @@ return {
 					NewAbsolutePlacement.setConfiguration(Configuration1.axis, Configuration1.selfSizing)
 					syncStack()
 					
-					for i, Value1 in Tbl do
-						applyPhysical(i, Value1)
+					for i, value in Tbl do
+						applyPhysical(i, value)
 					end
-					commitStack()
+					if v1 ~= nil and not Flag then
+						v1.commit()
+					end
 				end
 			end,
 			reposition = function()
@@ -349,14 +365,14 @@ return {
 				Flag = false
 				
 				if v1 == v4 then
-					local T = {}
+					local t = {}
 					
-					for i, Value1 in v4.getStaleHosts() do
-						T[Value1] = true
+					for i, value in v4.getStaleHosts() do
+						t[value] = true
 					end
-					for i, Value2 in Tbl do
-						if Value2.host ~= nil and T[Value2.host] then
-							applyPhysical(i, Value2)
+					for i, value1 in Tbl do
+						if value1.host ~= nil and t[value1.host] then
+							applyPhysical(i, value1)
 						end
 					end
 					v4.commit()
@@ -371,16 +387,16 @@ return {
 			end,
 			hasDestroyedHost = if FFlagViewRecyclerReact084 then function(): boolean
 				-- upvalues: Tbl (copy)
-				for _, Value in Tbl do
-					if Value.host ~= nil and Value.host.Parent == nil then
+				for _, value in Tbl do
+					if value.host ~= nil and value.host.Parent == nil then
 						return true
 					end
 				end
 				return false
 			end elseif FFlagViewRecyclerReact08 then function(): boolean
 				-- upvalues: Tbl (copy)
-				for _, Value in Tbl do
-					if Value.host ~= nil and Value.host.Parent == nil then
+				for _, value in Tbl do
+					if value.host ~= nil and value.host.Parent == nil then
 						return true
 					end
 				end
@@ -404,11 +420,11 @@ return {
 				Flag1 = true
 				NewHostMeasurement.destroy()
 				
-				for i, Value in Tbl do
+				for i, value in Tbl do
 					if FFlagViewRecyclerReact084 then
-						Callback(i, Value)
+						Callback(i, value)
 					else
-						Callback1(i, Value)
+						Callback1(i, value)
 					end
 				end
 				if FFlagViewRecyclerReact084 then

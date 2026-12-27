@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local GetDeepValueModule = require(script:FindFirstAncestor("AppChat").Utils.getDeepValue)
+﻿local GetDeepValueModule = require(script:FindFirstAncestor("AppChat").Utils.getDeepValue)
 
 return function(p1, p2)
 	-- upvalues: GetDeepValueModule (copy)
@@ -14,8 +11,8 @@ return function(p1, p2)
 	local Users = p1.Users
 	local List = {}
 	
-	for i, Value in pairs(UsersTyping) do
-		if i ~= p1.LocalUserId and Value then
+	for i, value in pairs(UsersTyping) do
+		if i ~= p1.LocalUserId and value then
 			table.insert(List, Users[i])
 		end
 	end

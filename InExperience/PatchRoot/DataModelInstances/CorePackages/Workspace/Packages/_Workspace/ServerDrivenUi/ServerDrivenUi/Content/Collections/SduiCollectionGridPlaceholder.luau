@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local CollectionViewsModule = require(Parent.CollectionViews)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -71,20 +68,20 @@ return ReactModule.memo(function(p1)
 	local TransparencyBinding = p1.transparencyBinding
 	
 	if TransparencyBinding then
-		local Data = { transparencyBinding = TransparencyBinding }
+		local config = { transparencyBinding = TransparencyBinding }
 		
 		if HeaderComponent then
-			HeaderComponent = SduiCoreSystemModule.cloneWithLocalProps(HeaderComponent, Data)
+			HeaderComponent = SduiCoreSystemModule.cloneWithLocalProps(HeaderComponent, config)
 		end
 		if ItemPlaceholderComponent then
-			ItemPlaceholderComponent = SduiCoreSystemModule.cloneWithLocalProps(ItemPlaceholderComponent, Data)
+			ItemPlaceholderComponent = SduiCoreSystemModule.cloneWithLocalProps(ItemPlaceholderComponent, config)
 		end
 	end
 	local ItemPlaceholderComponent1 = ItemPlaceholderComponent or ReactModule.createElement(SduiSharedContentModule.SduiPlaceholderTile, {
 		imageAspectRatio = 1.7777777777777777,
 		transparencyBinding = TransparencyBinding
 	})
-	local Data1 = {
+	local config1 = {
 		Layout = ReactModule.createElement("UIGridLayout", {
 			CellSize = UseMemoResult1,
 			CellPadding = UDim2.fromOffset(Gutter, VerticalGap),
@@ -94,7 +91,7 @@ return ReactModule.memo(function(p1)
 	}
 	
 	for i = 1, Largest * ItemsPerRow do
-		Data1[`Placeholder{i}`] = ItemPlaceholderComponent1
+		config1[`Placeholder{i}`] = ItemPlaceholderComponent1
 	end
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full-0 auto-y",
@@ -115,6 +112,6 @@ return ReactModule.memo(function(p1)
 			backgroundStyle = UseTokensResult.Color.None,
 			Size = UseMemoResult2,
 			onAbsoluteSizeChanged = UseResult
-		}, Data1)
+		}, config1)
 	})
 end)

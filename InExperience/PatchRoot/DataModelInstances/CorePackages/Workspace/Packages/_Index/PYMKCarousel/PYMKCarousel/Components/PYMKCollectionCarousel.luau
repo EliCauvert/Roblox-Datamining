@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.3ms ]]
-
-local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
+﻿local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
 local DependenciesModule = require(PYMKCarousel.dependencies)
 local UseSelectorFunction = DependenciesModule.Hooks.useSelector
 local RecommendationContextType = DependenciesModule.RoduxFriends.Enums.RecommendationContextType
@@ -55,7 +52,7 @@ local function openPersonalizationSettings(SurfaceKey)
 	AccountSettingsEntryPointsModule.openAccountSettings(AccountSettingsEntryPointsModule.Page.PersonalizedRecommendations, { surfaceKey = SurfaceKey })
 end
 
-local Map = {
+local config = {
 	[Enum.KeyCode.ButtonX] = FocusNavigationEventNameEnum.SeeAll
 }
 local HomePagePYMKPresenceFetchThrottleInterval = game:DefineFastInt("HomePagePYMKPresenceFetchThrottleInterval", 60)
@@ -65,22 +62,22 @@ local function buildDirectRecommendationOverrides(Recommendations)
 	local RecommendationIds = {}
 	local RecommendationsById = {}
 	
-	for AbsolutePosition, Recommendation in Recommendations do
-		local FromRawValueResult = RecommendationContextType.fromRawValue(Recommendation.contextType) or RecommendationContextType.None
-		local Data = {
-			id = Recommendation.id,
-			rank = Recommendation.rank,
+	for AbsolutePosition, recommendation in Recommendations do
+		local FromRawValueResult = RecommendationContextType.fromRawValue(recommendation.contextType) or RecommendationContextType.None
+		local config = {
+			id = recommendation.id,
+			rank = recommendation.rank,
 			contextType = FromRawValueResult,
-			mutualFriendsCount = Recommendation.mutualFriendsCount,
-			hasIncomingFriendRequest = Recommendation.hasIncomingFriendRequest,
-			entityDisplayName = Recommendation.entityDisplayName,
-			thumbnailEntities = Recommendation.thumbnailEntities,
+			mutualFriendsCount = recommendation.mutualFriendsCount,
+			hasIncomingFriendRequest = recommendation.hasIncomingFriendRequest,
+			entityDisplayName = recommendation.entityDisplayName,
+			thumbnailEntities = recommendation.thumbnailEntities,
 			absolutePosition = AbsolutePosition,
-			recommendationRank = Recommendation.rank,
+			recommendationRank = recommendation.rank,
 			recommendationContextType = FromRawValueResult
 		}
-		table.insert(RecommendationIds, Data)
-		RecommendationsById[Recommendation.id] = Data
+		table.insert(RecommendationIds, config)
+		RecommendationsById[recommendation.id] = config
 	end
 	return {
 		recommendationIds = RecommendationIds,
@@ -89,7 +86,7 @@ local function buildDirectRecommendationOverrides(Recommendations)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagPYMKCarouselSettingsMenuEnabledModule (copy), UseGetPersonalizationSettingItemFunction (copy), HomePeopleYouMayKnow (copy), openPersonalizationSettings (copy), ReactModule (copy), FFlagPymkCarouselExtendProps (copy), HttpService (copy), UseCollectionImpressionsSignalFunction (copy), FFlagLuaAppEnableSduiHomePage (copy), buildDirectRecommendationOverrides (copy), UseSelectorFunction (copy), GetPYMKSortedRecommendationIdsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), TutilsModule (copy), UsePYMKCarouselItemListModule (copy), FFlagLuaAppPYMKSendUserSeenCollection (copy), DashModule (copy), SocialStopwatchModule (copy), UseThrottledCallbackFunction (copy), HomePagePYMKPresenceFetchThrottleInterval (copy), UseCallbackWhenVisibleModule (copy), EventNames (copy), RefreshCount (ref), BtnValues (copy), UseUserSeenEventFunction (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), UseUserSeenCollectionEventFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), Map (copy), UsePYMKCarouselUserEntitiesListModule (copy), UseContactsContextModule (copy), PYMKUserModule (copy), FFlagProfilePlatformSeededPymk (copy), ContactsContext (copy), HorizontalUserList (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
+	-- upvalues: FFlagPYMKCarouselSettingsMenuEnabledModule (copy), UseGetPersonalizationSettingItemFunction (copy), HomePeopleYouMayKnow (copy), openPersonalizationSettings (copy), ReactModule (copy), FFlagPymkCarouselExtendProps (copy), HttpService (copy), UseCollectionImpressionsSignalFunction (copy), FFlagLuaAppEnableSduiHomePage (copy), buildDirectRecommendationOverrides (copy), UseSelectorFunction (copy), GetPYMKSortedRecommendationIdsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), TutilsModule (copy), UsePYMKCarouselItemListModule (copy), FFlagLuaAppPYMKSendUserSeenCollection (copy), DashModule (copy), SocialStopwatchModule (copy), UseThrottledCallbackFunction (copy), HomePagePYMKPresenceFetchThrottleInterval (copy), UseCallbackWhenVisibleModule (copy), EventNames (copy), RefreshCount (ref), BtnValues (copy), UseUserSeenEventFunction (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), UseUserSeenCollectionEventFunction (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), config (copy), UsePYMKCarouselUserEntitiesListModule (copy), UseContactsContextModule (copy), PYMKUserModule (copy), FFlagProfilePlatformSeededPymk (copy), ContactsContext (copy), HorizontalUserList (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
 	local UseGetPersonalizationSettingItemResult = if FFlagPYMKCarouselSettingsMenuEnabledModule then UseGetPersonalizationSettingItemFunction({
 		surfaceKey = p1.personalizationSettingsSurfaceKey or HomePeopleYouMayKnow,
 		openPersonalizationSettings = openPersonalizationSettings
@@ -206,15 +203,15 @@ return ReactModule.memo(function(p1)
 		-- upvalues: FFlagLuaAppPYMKSendUserSeenCollection (upval), UseMemoResult3 (ref), UseUserSeenCollectionEventResult (ref), UsePYMKCarouselItemListModuleResult (copy), UseUserSeenEventResult (copy)
 		local Changed = {}
 		
-		for _, Value in List do
+		for _, value in List do
 			if FFlagLuaAppPYMKSendUserSeenCollection then
-				local UseMemoResultEntry = UseMemoResult3[Value]
+				local UseMemoResultEntry = UseMemoResult3[value]
 				
 				if UseMemoResultEntry and UseMemoResultEntry.id then
-					UseUserSeenCollectionEventResult.addTileToCollection(UseMemoResultEntry.id, Value, UseMemoResultEntry)
+					UseUserSeenCollectionEventResult.addTileToCollection(UseMemoResultEntry.id, value, UseMemoResultEntry)
 				end
 			end
-			table.insert(Changed, { item = UsePYMKCarouselItemListModuleResult[Value] })
+			table.insert(Changed, { item = UsePYMKCarouselItemListModuleResult[value] })
 		end
 		if #UseUserSeenEventResult > 0 then
 			UseUserSeenEventResult[1].onViewableItemsChanged({ changed = Changed })
@@ -225,13 +222,12 @@ return ReactModule.memo(function(p1)
 		if FFlagLuaAppPYMKSendUserSeenCollection then UseMemoResult3 else nil,
 		if FFlagLuaAppPYMKSendUserSeenCollection then UseUserSeenCollectionEventResult else nil
 	})
-	local UseMemoResult5 = ReactModule.useMemo(function()
+	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy)
 		return {
 			[FocusNavigationEventNameEnum.SeeAll] = { handler = InputHandlersModule.onRelease(UseResult) }
 		}
-	end, { UseResult })
-	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult5, (ReactFocusNavigationModule.useEventMap(Map)))
+	end, { UseResult }), (ReactFocusNavigationModule.useEventMap(config)))
 	ReactModule.useEffect(function()
 		-- upvalues: UseEventHandlerMapResult (copy), UseRefResult (copy)
 		if UseEventHandlerMapResult and UseRefResult then
@@ -273,39 +269,35 @@ return ReactModule.memo(function(p1)
 		if FFlagPymkCarouselExtendProps then UseMemoResult1 else nil
 	})
 	
-	if #UsePYMKCarouselItemListModuleResult == 0 then
-		return nil
-	else
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			ContactsContextProvider = ReactModule.createElement(ContactsContext.Provider, { value = UseContactsContextModuleResult }, {
-				PYMKCarousel = ReactModule.createElement(HorizontalUserList, {
-					entities = UsePYMKCarouselUserEntitiesListModuleResult,
-					renderRow = UseResult2,
-					header = {
-						title = p1.carouselTitle,
-						onTitleActivated = UseResult,
-						menuItems = if FFlagPYMKCarouselSettingsMenuEnabledModule then UseMemoResult else nil
-					},
-					collectionCarouselConfigs = {
-						onViewableItemsChanged = UseCollectionImpressionsSignalResult2,
-						onChangeCanvasPosition = UseCollectionImpressionsSignalResult2
-					},
-					listConfigs = {
-						showSubtitle = false,
-						textTruncation = if FFlagProfilePlatformSeededPymk then Enum.TextTruncate.SplitWord else nil
-					},
-					scrollingFrameRef = UseRefResult,
-					appCompositionEnabled = p1.appCompositionEnabled
-				})
-			}),
-			ScreenSizeImpressionsTracker = ReactModule.createElement(if FFlagLuaAppUseFrameBoundsImpressions then FrameBoundsImpressionsTracker else ScreenSizeImpressionsTracker, {
-				pageContext = p1.pageContext,
-				parentRef = UseRefResult,
-				impressionsTag = UseMemoResult1,
-				scrollViewPositionChangedSignal = UseCollectionImpressionsSignalResult,
-				sendImpressions = UseResult1,
-				dataUpdatedTimestamp = UseStateResult
+	return if #UsePYMKCarouselItemListModuleResult == 0 then nil else ReactModule.createElement(ReactModule.Fragment, nil, {
+		ContactsContextProvider = ReactModule.createElement(ContactsContext.Provider, { value = UseContactsContextModuleResult }, {
+			PYMKCarousel = ReactModule.createElement(HorizontalUserList, {
+				entities = UsePYMKCarouselUserEntitiesListModuleResult,
+				renderRow = UseResult2,
+				header = {
+					title = p1.carouselTitle,
+					onTitleActivated = UseResult,
+					menuItems = if FFlagPYMKCarouselSettingsMenuEnabledModule then UseMemoResult else nil
+				},
+				collectionCarouselConfigs = {
+					onViewableItemsChanged = UseCollectionImpressionsSignalResult2,
+					onChangeCanvasPosition = UseCollectionImpressionsSignalResult2
+				},
+				listConfigs = {
+					showSubtitle = false,
+					textTruncation = if FFlagProfilePlatformSeededPymk then Enum.TextTruncate.SplitWord else nil
+				},
+				scrollingFrameRef = UseRefResult,
+				appCompositionEnabled = p1.appCompositionEnabled
 			})
+		}),
+		ScreenSizeImpressionsTracker = ReactModule.createElement(if FFlagLuaAppUseFrameBoundsImpressions then FrameBoundsImpressionsTracker else ScreenSizeImpressionsTracker, {
+			pageContext = p1.pageContext,
+			parentRef = UseRefResult,
+			impressionsTag = UseMemoResult1,
+			scrollViewPositionChangedSignal = UseCollectionImpressionsSignalResult,
+			sendImpressions = UseResult1,
+			dataUpdatedTimestamp = UseStateResult
 		})
-	end
+	})
 end)

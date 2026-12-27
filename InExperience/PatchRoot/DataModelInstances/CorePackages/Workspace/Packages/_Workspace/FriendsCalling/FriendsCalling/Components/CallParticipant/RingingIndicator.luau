@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsCalling").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsCalling").Parent
 local RunService = game:GetService("RunService")
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -21,11 +18,16 @@ return function(Frame)
 	local Default = UseTokensResult.Color.Content.Default
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseBindingResult (copy)
-		return UseBindingResult:map(function(A: number): number
-			return math.floor(A / 1.2 * 3) + 1
+		return UseBindingResult:map(function(p1: number): number
+			return math.floor(p1 / 1.2 * 3) + 1
 		end)
 	end, { UseBindingResult })
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	
+	return ReactModule.createElement(View, {
+		tag = "row align-x-center align-y-center gap-xxsmall size-400-400",
+		LayoutOrder = Frame.LayoutOrder,
+		testId = Frame.testId
+	}, (ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), View (upval), UseMemoResult (copy), Default (copy)
 		local Elements = {}
 		
@@ -44,11 +46,5 @@ return function(Frame)
 			})
 		end
 		return Elements
-	end, { UseMemoResult, Default })
-	
-	return ReactModule.createElement(View, {
-		tag = "row align-x-center align-y-center gap-xxsmall size-400-400",
-		LayoutOrder = Frame.LayoutOrder,
-		testId = Frame.testId
-	}, UseMemoResult1)
+	end, { UseMemoResult, Default })))
 end

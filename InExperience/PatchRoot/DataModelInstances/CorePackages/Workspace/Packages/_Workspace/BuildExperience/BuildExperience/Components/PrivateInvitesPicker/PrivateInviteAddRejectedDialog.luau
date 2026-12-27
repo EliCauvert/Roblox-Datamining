@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -22,9 +19,9 @@ return function(p1)
 	})
 	local Elements = {}
 	
-	for LayoutOrder, RejectedUserId in p1.rejectedUserIds do
-		Elements[`user-{RejectedUserId}`] = ReactModule.createElement(PrivateInviteUserRowModule, {
-			userId = RejectedUserId,
+	for LayoutOrder, rejectedUserId in p1.rejectedUserIds do
+		Elements[`user-{rejectedUserId}`] = ReactModule.createElement(PrivateInviteUserRowModule, {
+			userId = rejectedUserId,
 			layoutOrder = LayoutOrder,
 			unknownText = UseLocalizationResult.unknownUser
 		})

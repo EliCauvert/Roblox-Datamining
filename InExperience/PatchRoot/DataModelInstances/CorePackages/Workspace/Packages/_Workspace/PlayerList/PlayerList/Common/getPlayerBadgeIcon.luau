@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script.Parent.Parent
-local Parent1 = Parent.Parent
+﻿local Parent = script.Parent.Parent
 local BuilderIconModule = require(Parent.Common.builderIcon)
-local SharedFlagsModule = require(Parent1.SharedFlags)
+local SharedFlagsModule = require(Parent.Parent.SharedFlags)
 local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 local FFlagHidePremiumIconography = SharedFlagsModule.FFlagHidePremiumIconography
-local Map = {
+local config = {
 	[Enum.FriendStatus.Friend] = BuilderIconModule("two-people", "Filled"),
 	[Enum.FriendStatus.FriendRequestReceived] = BuilderIconModule("person-clock", "Filled")
 }
@@ -16,20 +12,20 @@ local HammerCode = BuilderIconModule("hammer-code", "Filled")
 local PersonCheck = BuilderIconModule("person-check", "Filled")
 local Premium = BuilderIconModule("premium")
 
-local function getSocialIcon(p1) --[[ Line: 20 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: CircleSlash (copy), Map (copy)
-	return if p1 then if p1.isBlocked then CircleSlash else Map[p1.friendStatus] else nil
+local function _(p1)
+	-- upvalues: CircleSlash (copy), config (copy)
+	return if p1 then if p1.isBlocked then CircleSlash else config[p1.friendStatus] else nil
 end
 
 return function(p1, Player: Player, p2, p3)
-	-- upvalues: CircleSlash (copy), Map (copy), HammerCode (copy), PersonCheck (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), Premium (copy), getSocialIcon (copy)
+	-- upvalues: CircleSlash (copy), config (copy), HammerCode (copy), PersonCheck (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), Premium (copy)
 	if not p1 then
 		return nil
 	end
-	local SocialIcon = getSocialIcon(p3)
+	local CircleSlash1 = if p3 then if p3.isBlocked then CircleSlash else config[p3.friendStatus] else nil
 	
-	if SocialIcon then
-		return SocialIcon
+	if CircleSlash1 then
+		return CircleSlash1
 	end
 	if p2 and p2.isPlaceOwner then
 		return HammerCode

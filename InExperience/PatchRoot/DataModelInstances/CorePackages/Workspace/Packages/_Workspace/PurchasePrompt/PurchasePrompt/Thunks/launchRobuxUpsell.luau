@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local Players = game:GetService("Players")
 local ErrorOccurredModule = require(PurchasePrompt.Actions.ErrorOccurred)
@@ -27,7 +24,7 @@ local PreparePaymentCheckFunction = IAPExperienceModule.PreparePaymentCheck
 local GetEnableConsolePreparePaymentCheckFunction = IAPExperienceModule.GetEnableConsolePreparePaymentCheck
 local SelectedRobuxPackageModule = require(PurchasePrompt.Utils.SelectedRobuxPackage)
 local DesktopUpsellExperiment = IAPExperienceModule.Utility.DesktopUpsellExperiment
-local List = {
+local list = {
 	AnalyticsModule,
 	ExternalSettingsModule,
 	NetworkModule,
@@ -35,8 +32,8 @@ local List = {
 }
 
 return function()
-	-- upvalues: ThunkModule (copy), List (copy), AnalyticsModule (copy), ExternalSettingsModule (copy), NetworkModule (copy), PlatformInterfaceModule (copy), GetUpsellFlowModule (copy), UpsellFlowModule (copy), SelectedRobuxPackageModule (copy), GetEnableConsolePreparePaymentCheckFunction (copy), PreparePaymentCheckFunction (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), PromptStateModule (copy), PostPurchaseWarningAcknowledgeModule (copy), GetAppFeaturePoliciesFunction (copy), SetPromptStateModule (copy), GetFStringVNGWebshopUrlFunction (copy), DesktopUpsellExperiment (copy), Players (copy), PromiseModule (copy), ConstantsModule (copy), RetryAfterUpsellModule (copy)
-	return ThunkModule.new(script.Name, List, function(p1, p2)
+	-- upvalues: ThunkModule (copy), list (copy), AnalyticsModule (copy), ExternalSettingsModule (copy), NetworkModule (copy), PlatformInterfaceModule (copy), GetUpsellFlowModule (copy), UpsellFlowModule (copy), SelectedRobuxPackageModule (copy), GetEnableConsolePreparePaymentCheckFunction (copy), PreparePaymentCheckFunction (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), PromptStateModule (copy), PostPurchaseWarningAcknowledgeModule (copy), GetAppFeaturePoliciesFunction (copy), SetPromptStateModule (copy), GetFStringVNGWebshopUrlFunction (copy), DesktopUpsellExperiment (copy), Players (copy), PromiseModule (copy), ConstantsModule (copy), RetryAfterUpsellModule (copy)
+	return ThunkModule.new(script.Name, list, function(p1, p2)
 		-- upvalues: AnalyticsModule (upval), ExternalSettingsModule (upval), NetworkModule (upval), PlatformInterfaceModule (upval), GetUpsellFlowModule (upval), UpsellFlowModule (upval), SelectedRobuxPackageModule (upval), GetEnableConsolePreparePaymentCheckFunction (upval), PreparePaymentCheckFunction (upval), ErrorOccurredModule (upval), PurchaseErrorModule (upval), PromptStateModule (upval), PostPurchaseWarningAcknowledgeModule (upval), GetAppFeaturePoliciesFunction (upval), SetPromptStateModule (upval), GetFStringVNGWebshopUrlFunction (upval), DesktopUpsellExperiment (upval), Players (upval), PromiseModule (upval), ConstantsModule (upval), RetryAfterUpsellModule (upval)
 		local v1 = p2[AnalyticsModule]
 		local v2 = p2[ExternalSettingsModule]
@@ -79,17 +76,19 @@ return function()
 			v1.signalProductPurchaseUpsellConfirmed(ProductId, State.requestType, SelectedRobuxPackageModule.getProductId(State))
 			
 			if not GetAppFeaturePoliciesFunction().getRedirectBuyRobuxToVNG() then
-				local Data = { analyticId = State.purchaseFlowUUID }
+				local config = { analyticId = State.purchaseFlowUUID }
 				local Variant = DesktopUpsellExperiment.getVariant()
 				
 				if Variant == DesktopUpsellExperiment.variants.OpenRobuxStore then
-					v4.openRobuxStoreWithContext(Data, SelectedRobuxPackageModule.getProductId(State))
+					v4.openRobuxStoreWithContext(config, SelectedRobuxPackageModule.getProductId(State))
 				elseif Variant == DesktopUpsellExperiment.variants.OpenPaymentsPage then
-					v4.openPaymentsPageWithContext(Data, SelectedRobuxPackageModule.getProductId(State))
+					v4.openPaymentsPageWithContext(config, SelectedRobuxPackageModule.getProductId(State))
 				else
-					v4.startRobuxUpsellWebByFlowWithContext(Data, State.purchaseFlow, SelectedRobuxPackageModule.getProductId(State))
+					v4.startRobuxUpsellWebByFlowWithContext(config, State.purchaseFlow, SelectedRobuxPackageModule.getProductId(State))
 				end
 				p1:dispatch(SetPromptStateModule(PromptStateModule.UpsellInProgress))
+				
+				return
 			elseif State.promptState == PromptStateModule.LeaveRobloxWarning then
 				v3.getVngShopUrl(v3):andThen(function(Result)
 					-- upvalues: v4 (copy), p1 (copy), SetPromptStateModule (upval), PromptStateModule (upval)
@@ -100,8 +99,12 @@ return function()
 					v4.openVngStore(GetFStringVNGWebshopUrlFunction())
 					p1:dispatch(SetPromptStateModule(PromptStateModule.UpsellInProgress))
 				end)
+				
+				return
 			else
 				p1:dispatch(SetPromptStateModule(PromptStateModule.LeaveRobloxWarning))
+				
+				return
 			end
 		elseif UpsellFlowModule1 == UpsellFlowModule.Mobile then
 			local RobuxProductId1 = SelectedRobuxPackageModule.getRobuxProductId(State)
@@ -114,6 +117,8 @@ return function()
 				v4.promptNativePurchase(LocalPlayer, RobuxProductId1)
 			end
 			p1:dispatch(SetPromptStateModule(PromptStateModule.UpsellInProgress))
+			
+			return
 		elseif UpsellFlowModule1 == UpsellFlowModule.Xbox then
 			local RobuxProductId1 = SelectedRobuxPackageModule.getRobuxProductId(State)
 			local ProductId1 = State.productInfo.productId
@@ -143,14 +148,12 @@ return function()
 				else
 					v1.signalXboxInGamePurchaseFailure(ProductId1, RequestType, RobuxProductId1)
 				end
-				if Result == ConstantsModule.PlatformPurchaseResult.PurchaseResult_Success or Result == ConstantsModule.PlatformPurchaseResult.PurchaseResult_RobuxUpdated then
-					return p1:dispatch(RetryAfterUpsellModule())
-				else
-					return p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.UnknownFailure))
-				end
+				return if Result == ConstantsModule.PlatformPurchaseResult.PurchaseResult_Success or Result == ConstantsModule.PlatformPurchaseResult.PurchaseResult_RobuxUpdated then p1:dispatch(RetryAfterUpsellModule()) else p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.UnknownFailure))
 			end)
 		elseif UpsellFlowModule1 == UpsellFlowModule.Unavailable then
 			p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.NotEnoughRobuxNoUpsell))
+			
+			return
 		else
 			warn("Need more Robux: platform not supported for Robux purchase")
 		end

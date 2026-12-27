@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local RunService = game:GetService("RunService")
 local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
@@ -112,6 +109,8 @@ function EducationalPopupDialog.didUpdate(p1)
 	
 	if p1.props.visible then
 		p1:bindActions()
+		
+		return
 	else
 		p1:unbindActions()
 	end

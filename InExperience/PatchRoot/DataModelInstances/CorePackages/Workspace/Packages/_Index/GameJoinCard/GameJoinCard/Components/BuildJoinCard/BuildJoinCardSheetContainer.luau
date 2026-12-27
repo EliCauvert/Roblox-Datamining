@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local ReactModule = require(Parent.React)
 local NavigationModule = require(Parent.Navigation)
@@ -19,7 +16,6 @@ return function()
 	local UserIdParam = UseNavigationResult.getParam("userId")
 	assert(type(UserIdParam) == "string" and UserIdParam ~= "", "BuildJoinCard route needs a userId param")
 	local UsePlayerNameModuleResult = UsePlayerNameModule(UserIdParam)
-	local UseNavigationFocusResult = NavigationModule.useNavigationFocus()
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseNavigationResult (copy)
 		UseNavigationResult.goBack()
@@ -31,7 +27,7 @@ return function()
 		experienceName = "",
 		isLoading = false,
 		isInExperience = false,
-		isNavigationFocused = UseNavigationFocusResult,
+		isNavigationFocused = NavigationModule.useNavigationFocus(),
 		onClose = UseResult,
 		onJoin = noop,
 		onViewExperienceDetails = noop,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Parent = script:FindFirstAncestor("MomentsCommon").Parent
+﻿local Parent = script:FindFirstAncestor("MomentsCommon").Parent
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,12 +12,12 @@ local function GridItems(Frame)
 	-- upvalues: ReactModule (copy), View (copy)
 	local Elements = {}
 	
-	for Key, Item in Frame.items do
+	for Key, item in Frame.items do
 		Elements[Key] = ReactModule.createElement(View, {
 			key = Key,
 			LayoutOrder = Key,
 			Size = UDim2.fromOffset(Frame.itemSize.X, Frame.itemSize.Y)
-		}, { Content = Frame.renderItem(Item, Key) })
+		}, { Content = Frame.renderItem(item, Key) })
 	end
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
@@ -95,11 +92,7 @@ return function(p1)
 	})
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: ShouldShowShowMoreButton (copy), p1 (copy), UseStateResult1 (copy), DashModule (upval)
-		if ShouldShowShowMoreButton then
-			return DashModule.slice(p1.items, 1, (math.min(#p1.items, UseStateResult1)))
-		else
-			return p1.items
-		end
+		return if ShouldShowShowMoreButton then DashModule.slice(p1.items, 1, (math.min(#p1.items, UseStateResult1))) else p1.items
 	end, { p1.items, ShouldShowShowMoreButton, UseStateResult1 })
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), ShouldShowShowMoreButton (copy), UseStateResult (copy), UseMemoResult1 (copy), UseMemoResult (copy), UseStateResult1 (copy), UseMemoResult3 (copy), UseResult1 (copy)
@@ -121,57 +114,53 @@ return function(p1)
 		end
 	end, { ShouldShowShowMoreButton, UseResult1, UseMemoResult1 })
 	
-	if p1.items == nil or #p1.items == 0 then
-		return ReactModule.createElement(View, {
-			tag = "shrink size-full",
-			onAbsoluteSizeChanged = UseResult
-		}, { EmptyState = p1.renderEmptyState() })
-	else
-		return ReactModule.createElement(View, {
-			tag = "shrink size-full",
-			onAbsoluteSizeChanged = UseResult
-		}, {
-			GridViewContainer = ReactModule.createElement(View, { tag = "size-full" }, {
-				ScrollView = ReactModule.createElement(ScrollView, {
-					BorderSizePixel = 0,
-					tag = "size-full",
-					layout = {
-						FillDirection = Enum.FillDirection.Vertical,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						VerticalAlignment = Enum.VerticalAlignment.Top,
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						Padding = UDim.new(0, UseTokensResult.Padding.Large)
-					},
-					LayoutOrder = if p1.layoutOrder then p1.layoutOrder else 1,
-					onCanvasPositionChanged = if p1.enableInfiniteScroll then UseResult2 else nil,
-					scroll = {
-						AutomaticCanvasSize = Enum.AutomaticSize.Y,
-						CanvasSize = UDim2.fromScale(1, 0),
-						ScrollingDirection = Enum.ScrollingDirection.Y,
-						scrollBarVisibility = ScrollBarVisibility.None
-					},
-					padding = p1.padding
-				}, {
-					GridView = if #p1.items > 0 and IsYAbove then ReactModule.createElement(GridItems, {
-						LayoutOrder = 1,
-						itemPadding = Vector2.new(p1.itemConfig.padding, p1.itemConfig.padding),
-						items = UseMemoResult3,
-						itemsPerRow = UseMemoResult,
-						itemSize = UseMemoResult1,
-						renderItem = p1.renderItem
-					}) else nil,
-					ShowMore = if ShouldShowShowMoreButton and not p1.enableInfiniteScroll then ReactModule.createElement(Button, {
-						LayoutOrder = 2,
-						onActivated = UseResult1,
-						size = FoundationModule.Enums.InputSize.Small,
-						text = p1.showMoreButtonText
-					}) else nil,
-					Footer = if ShouldShowShowMoreButton or (p1.footer == nil or UseMemoResult2 >= #p1.items) then nil else ReactModule.createElement(View, {
-						LayoutOrder = 3,
-						tag = "size-full-0 auto-y align-x-center align-y-center"
-					}, { Content = p1.footer })
-				})
+	return if p1.items == nil or #p1.items == 0 then ReactModule.createElement(View, {
+		tag = "shrink size-full",
+		onAbsoluteSizeChanged = UseResult
+	}, { EmptyState = p1.renderEmptyState() }) else ReactModule.createElement(View, {
+		tag = "shrink size-full",
+		onAbsoluteSizeChanged = UseResult
+	}, {
+		GridViewContainer = ReactModule.createElement(View, { tag = "size-full" }, {
+			ScrollView = ReactModule.createElement(ScrollView, {
+				BorderSizePixel = 0,
+				tag = "size-full",
+				layout = {
+					FillDirection = Enum.FillDirection.Vertical,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					VerticalAlignment = Enum.VerticalAlignment.Top,
+					SortOrder = Enum.SortOrder.LayoutOrder,
+					Padding = UDim.new(0, UseTokensResult.Padding.Large)
+				},
+				LayoutOrder = if p1.layoutOrder then p1.layoutOrder else 1,
+				onCanvasPositionChanged = if p1.enableInfiniteScroll then UseResult2 else nil,
+				scroll = {
+					AutomaticCanvasSize = Enum.AutomaticSize.Y,
+					CanvasSize = UDim2.fromScale(1, 0),
+					ScrollingDirection = Enum.ScrollingDirection.Y,
+					scrollBarVisibility = ScrollBarVisibility.None
+				},
+				padding = p1.padding
+			}, {
+				GridView = if #p1.items > 0 and IsYAbove then ReactModule.createElement(GridItems, {
+					LayoutOrder = 1,
+					itemPadding = Vector2.new(p1.itemConfig.padding, p1.itemConfig.padding),
+					items = UseMemoResult3,
+					itemsPerRow = UseMemoResult,
+					itemSize = UseMemoResult1,
+					renderItem = p1.renderItem
+				}) else nil,
+				ShowMore = if ShouldShowShowMoreButton and not p1.enableInfiniteScroll then ReactModule.createElement(Button, {
+					LayoutOrder = 2,
+					onActivated = UseResult1,
+					size = FoundationModule.Enums.InputSize.Small,
+					text = p1.showMoreButtonText
+				}) else nil,
+				Footer = if ShouldShowShowMoreButton or (p1.footer == nil or UseMemoResult2 >= #p1.items) then nil else ReactModule.createElement(View, {
+					LayoutOrder = 3,
+					tag = "size-full-0 auto-y align-x-center align-y-center"
+				}, { Content = p1.footer })
 			})
 		})
-	end
+	})
 end

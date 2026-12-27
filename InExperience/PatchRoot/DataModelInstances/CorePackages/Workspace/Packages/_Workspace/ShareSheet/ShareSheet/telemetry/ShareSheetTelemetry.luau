@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local _ = require(Parent.AppChat.GetExternalChatMessageSenderStore)
@@ -10,7 +7,7 @@ local _ = require(ShareSheet.Recipients.RecipientSource)
 local GetElapsedTimeMsModule = require(ShareSheet.getElapsedTimeMs)
 local EventIngest = LoggingProtocolModule.TelemetryBackends.EventIngest
 local ShareSheetTelemetryThrottleHundredthsPercent = game:DefineFastInt("ShareSheetTelemetryThrottleHundredthsPercent", 10000)
-local Data = {
+local config = {
 	shareSheetOpened = {
 		eventName = "shareSheetOpened",
 		description = "Share sheet was opened",
@@ -60,42 +57,42 @@ local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddPlaySessionId,
 	Enum.TelemetryStandardizedField.AddSessionInfo
 }
-local Data1 = {
+local config1 = {
 	eventName = "shareSheetOpened",
 	description = "Count of share sheet requests opened",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	throttlingPercentage = ShareSheetTelemetryThrottleHundredthsPercent,
 	lastUpdated = { 2026, 8, 3 }
 }
-local Data2 = {
+local config2 = {
 	eventName = "shareSheetClosed",
 	description = "Count of share sheet requests closed",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	throttlingPercentage = ShareSheetTelemetryThrottleHundredthsPercent,
 	lastUpdated = { 2026, 8, 3 }
 }
-local Data3 = {
+local config3 = {
 	eventName = "shareSheetInteraction",
 	description = "Count of share sheet interactions",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	throttlingPercentage = ShareSheetTelemetryThrottleHundredthsPercent,
 	lastUpdated = { 2026, 8, 3 }
 }
-local Data4 = {
+local config4 = {
 	eventName = "shareSheetMessageSendResult",
 	description = "Count of per-recipient share sheet message send results",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	throttlingPercentage = ShareSheetTelemetryThrottleHundredthsPercent,
 	lastUpdated = { 2026, 9, 8 }
 }
-local Data5 = {
+local config5 = {
 	eventName = "shareSheetMessageSendResultDurationMs",
 	description = "Duration in milliseconds from recipient send invocation to result",
 	backends = { LoggingProtocolModule.TelemetryBackends.Stats },
 	throttlingPercentage = ShareSheetTelemetryThrottleHundredthsPercent,
 	lastUpdated = { 2026, 9, 8 }
 }
-local Module = {
+local ShareSheetTelemetryModule = {
 	LifecycleType = { Open = "open", Close = "close" },
 	CloseReason = {
 		UserDismissed = "userDismissed",
@@ -117,35 +114,35 @@ local Module = {
 		ChatLanding = "chatLanding"
 	},
 	logShareSheetOpened = function(CustomFields)
-		-- upvalues: TelemetryService (copy), Data (copy), StandardizedFields (copy)
-		TelemetryService:LogEvent(Data.shareSheetOpened, {
+		-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+		TelemetryService:LogEvent(config.shareSheetOpened, {
 			standardizedFields = StandardizedFields,
 			customFields = CustomFields
 		})
 	end,
 	logShareSheetLinkCopied = function(CustomFields)
-		-- upvalues: TelemetryService (copy), Data (copy), StandardizedFields (copy)
-		TelemetryService:LogEvent(Data.shareSheetLinkCopied, {
+		-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+		TelemetryService:LogEvent(config.shareSheetLinkCopied, {
 			standardizedFields = StandardizedFields,
 			customFields = CustomFields
 		})
 	end,
 	logShareSheetMessageSent = function(CustomFields)
-		-- upvalues: TelemetryService (copy), Data (copy), StandardizedFields (copy)
-		TelemetryService:LogEvent(Data.shareSheetMessageSent, {
+		-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+		TelemetryService:LogEvent(config.shareSheetMessageSent, {
 			standardizedFields = StandardizedFields,
 			customFields = CustomFields
 		})
 	end
 }
 
-function Module.logLifecycle(CustomFields)
-	-- upvalues: TelemetryService (copy), Data (copy), StandardizedFields (copy), Module (copy), Data1 (copy), Data2 (copy)
-	TelemetryService:LogEvent(Data.Lifecycle, {
+function ShareSheetTelemetryModule.logLifecycle(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy), ShareSheetTelemetryModule (copy), config1 (copy), config2 (copy)
+	TelemetryService:LogEvent(config.Lifecycle, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
-	TelemetryService:LogCounter(if CustomFields.lifecycleType == Module.LifecycleType.Open then Data1 else Data2, {
+	TelemetryService:LogCounter(if CustomFields.lifecycleType == ShareSheetTelemetryModule.LifecycleType.Open then config1 else config2, {
 		customFields = {
 			context = CustomFields.context,
 			closeReason = CustomFields.closeReason
@@ -153,13 +150,13 @@ function Module.logLifecycle(CustomFields)
 	}, 1)
 end
 
-function Module.logInteraction(CustomFields)
-	-- upvalues: TelemetryService (copy), Data (copy), StandardizedFields (copy), Data3 (copy)
-	TelemetryService:LogEvent(Data.Interaction, {
+function ShareSheetTelemetryModule.logInteraction(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy), config3 (copy)
+	TelemetryService:LogEvent(config.Interaction, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
-	TelemetryService:LogCounter(Data3, {
+	TelemetryService:LogCounter(config3, {
 		customFields = {
 			context = CustomFields.context,
 			interactionType = CustomFields.interactionType
@@ -167,20 +164,20 @@ function Module.logInteraction(CustomFields)
 	}, 1)
 end
 
-function Module.logMessageSendResult(CustomFields)
-	-- upvalues: TelemetryService (copy), Data (copy), StandardizedFields (copy), Data5 (copy), Data4 (copy)
-	TelemetryService:LogEvent(Data.MessageSendResult, {
+function ShareSheetTelemetryModule.logMessageSendResult(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy), config5 (copy), config4 (copy)
+	TelemetryService:LogEvent(config.MessageSendResult, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
-	TelemetryService:LogStat(Data5, {
+	TelemetryService:LogStat(config5, {
 		customFields = {
 			context = CustomFields.context,
 			sendStatus = CustomFields.sendStatus,
 			hasCustomMessage = CustomFields.hasCustomMessage
 		}
 	}, CustomFields.durationMs)
-	TelemetryService:LogCounter(Data4, {
+	TelemetryService:LogCounter(config4, {
 		customFields = {
 			context = CustomFields.context,
 			sendStatus = CustomFields.sendStatus,
@@ -189,13 +186,13 @@ function Module.logMessageSendResult(CustomFields)
 	}, 1)
 end
 
-function Module.startMessageSendResult(p1)
-	-- upvalues: Module (copy), GetElapsedTimeMsModule (copy)
+function ShareSheetTelemetryModule.startMessageSendResult(p1)
+	-- upvalues: ShareSheetTelemetryModule (copy), GetElapsedTimeMsModule (copy)
 	local ClockTime = os.clock()
 	
 	return function(p2)
-		-- upvalues: Module (upval), p1 (copy), GetElapsedTimeMsModule (upval), ClockTime (copy)
-		Module.logMessageSendResult({
+		-- upvalues: ShareSheetTelemetryModule (upval), p1 (copy), GetElapsedTimeMsModule (upval), ClockTime (copy)
+		ShareSheetTelemetryModule.logMessageSendResult({
 			context = p1.context,
 			recipientSource = p1.recipientSource,
 			telemetryId = p1.telemetryId,
@@ -208,4 +205,4 @@ function Module.startMessageSendResult(p1)
 	end
 end
 
-return Module
+return ShareSheetTelemetryModule

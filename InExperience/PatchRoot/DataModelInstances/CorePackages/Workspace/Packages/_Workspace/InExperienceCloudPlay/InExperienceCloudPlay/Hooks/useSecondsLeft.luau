@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local InExperienceCloudPlay = script:FindFirstAncestor("InExperienceCloudPlay")
+﻿local InExperienceCloudPlay = script:FindFirstAncestor("InExperienceCloudPlay")
 local ReactModule = require(InExperienceCloudPlay.Parent.React)
 local _ = require(InExperienceCloudPlay.getCloudClientService)
 
@@ -10,9 +7,8 @@ return function(p1, p2)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), p2 (copy), UseStateResult2 (copy)
-		if p1 and p2 and not (p2 <= 0) then
-			local SessionElapsedTime = p1:GetSessionElapsedTime()
-			local ClockTimeDelta = os.clock() + p2 - SessionElapsedTime
+		if p1 and p2 and p2 > 0 then
+			local ClockTimeDelta = os.clock() + p2 - p1:GetSessionElapsedTime()
 			local DelayedThread = nil
 			
 			local function tick()

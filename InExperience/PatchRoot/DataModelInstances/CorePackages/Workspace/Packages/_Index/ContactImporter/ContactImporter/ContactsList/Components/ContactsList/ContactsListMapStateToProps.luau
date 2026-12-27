@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ContactImporter = script:FindFirstAncestor("ContactImporter")
+﻿local ContactImporter = script:FindFirstAncestor("ContactImporter")
 local DependenciesModule = require(ContactImporter.dependencies)
-local RoduxKey = require(ContactImporter.Common.Constants).RODUX_KEY
+local RODUXKEY = require(ContactImporter.Common.Constants).RODUX_KEY
 local NetworkStatus = DependenciesModule.RoduxNetworking.Enum.NetworkStatus
 local NetworkingFriends = DependenciesModule.NetworkingFriends
 local NetworkingContacts = DependenciesModule.NetworkingContacts
@@ -14,9 +11,9 @@ local GetDeviceContactsModule = require(script.Parent.getDeviceContacts)
 local DecorateMatchedContactModule = require(script.Parent.decorateMatchedContact)
 
 return function(p1)
-	-- upvalues: GetDeepValueFunction (copy), RoduxKey (copy), MemoizeFunction (copy), GetDeviceContactsModule (copy), DecorateMatchedContactModule (copy), Selectors (copy), NetworkingFriends (copy), NetworkStatus (copy), NetworkingContacts (copy)
+	-- upvalues: GetDeepValueFunction (copy), RODUXKEY (copy), MemoizeFunction (copy), GetDeviceContactsModule (copy), DecorateMatchedContactModule (copy), Selectors (copy), NetworkingFriends (copy), NetworkStatus (copy), NetworkingContacts (copy)
 	local LocalUserId = p1.LocalUserId
-	local DeepValue = GetDeepValueFunction(p1, RoduxKey .. ".Contacts")
+	local DeepValue = GetDeepValueFunction(p1, RODUXKEY .. ".Contacts")
 	
 	return {
 		localUserId = p1.LocalUserId,

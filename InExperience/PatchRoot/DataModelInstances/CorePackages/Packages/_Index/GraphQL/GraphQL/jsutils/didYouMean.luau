@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local _ = require(script.Parent.Parent.Parent.LuauPolyfill)
+﻿local _ = require(script.Parent.Parent.Parent.LuauPolyfill)
 
 return {
 	didYouMean = function(p1, p2): string
@@ -19,22 +16,22 @@ return {
 		if v1 then
 			Text ..= v1 .. " "
 		end
-		local T = {}
+		local t = {}
 		
 		for i = 1, #v2 do
-			T[i] = ("%q"):format(v2[i])
+			t[i] = ("%q"):format(v2[i])
 		end
-		local CountT = #T
+		local CountT = #t
 		
 		if CountT == 0 then
 			return ""
 		elseif CountT == 1 then
-			return Text .. T[1] .. "?"
+			return Text .. t[1] .. "?"
 		elseif CountT == 2 then
-			return Text .. T[1] .. " or " .. T[2] .. "?"
+			return Text .. t[1] .. " or " .. t[2] .. "?"
 		else
 			local List = {}
-			table.move(T, 1, 5, 1, List)
+			table.move(t, 1, 5, 1, List)
 			
 			return Text .. table.concat(List, ", ") .. ", or " .. tostring((table.remove(List))) .. "?"
 		end

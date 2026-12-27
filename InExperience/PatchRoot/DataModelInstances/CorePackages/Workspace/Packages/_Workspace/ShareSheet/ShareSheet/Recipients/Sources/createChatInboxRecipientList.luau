@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local GetConversationListStoreModule = require(Parent.AppChat.GetConversationListStore)
 local SignalsModule = require(Parent.Signals)
@@ -13,19 +10,19 @@ local _ = require(ShareSheet.Types)
 return function()
 	-- upvalues: GetConversationListStoreModule (copy), SignalsModule (copy), RecipientModule (copy), ListRecipientsStatusModule (copy), FetchConversationListPageToSignalsModule (copy)
 	local ConversationListStoreModule = GetConversationListStoreModule(false)
-	local T = {}
+	local t = {}
 	local Computed = SignalsModule.createComputed(function(p1)
-		-- upvalues: ConversationListStoreModule (copy), T (ref), RecipientModule (upval)
+		-- upvalues: ConversationListStoreModule (copy), t (ref), RecipientModule (upval)
 		local Conversations = ConversationListStoreModule.getConversations(p1)
 		local Buffer = table.create(#Conversations)
-		local T1 = {}
+		local t1 = {}
 		
-		for i, Conversation in Conversations do
-			local Entry = T[Conversation] or RecipientModule.fromConversation(Conversation)
-			T1[Conversation] = Entry
+		for i, conversation in Conversations do
+			local Entry = t[conversation] or RecipientModule.fromConversation(conversation)
+			t1[conversation] = Entry
 			Buffer[i] = Entry
 		end
-		T = T1
+		t = t1
 		
 		return Buffer
 	end)

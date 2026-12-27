@@ -1,23 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local AdCampaignEligibilityModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.AdCampaignEligibility)
+﻿local AdCampaignEligibilityModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.AdCampaignEligibility)
 local AdCampaignEligibilityUtilsModule = require(script.Parent.adCampaignEligibilityUtils)
-local Config = {
+local config = {
 	isEligible = false,
 	freePromotionsRemaining = 0,
 	isResolved = true
 }
-local Config1 = {
+local config1 = {
 	isEligible = false,
 	freePromotionsRemaining = 0,
 	isResolved = false
 }
 
 return function(p1, p2)
-	-- upvalues: Config (copy), AdCampaignEligibilityModule (copy), Config1 (copy), AdCampaignEligibilityUtilsModule (copy)
+	-- upvalues: config (copy), AdCampaignEligibilityModule (copy), config1 (copy), AdCampaignEligibilityUtilsModule (copy)
 	if p1 == nil or p1 == 0 then
-		return Config
+		return config
 	end
 	local AndFetchEligibility = (p2 or AdCampaignEligibilityModule.getAdCampaignEligibilityStore(false)).getAndFetchEligibility(p1)
 	
@@ -28,8 +25,8 @@ return function(p1, p2)
 			isEligible = true,
 			isResolved = true,
 			freePromotionsRemaining = AdCampaignEligibilityUtilsModule.freeCreditsRemaining(DataResult)
-		} else Config
+		} else config
 	else
-		return Config1
+		return config1
 	end
 end

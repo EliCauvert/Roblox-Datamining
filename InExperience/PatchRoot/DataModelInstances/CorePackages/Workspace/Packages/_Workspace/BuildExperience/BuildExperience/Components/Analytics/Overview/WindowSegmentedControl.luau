@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -15,9 +12,9 @@ return function(p1)
 	local TestId = p1.testId or "WindowSegmentedControl"
 	local Elements = {}
 	
-	for LayoutOrder, Window in p1.windows do
-		local IsIdMatch = Window.id == p1.selectedWindowId
-		Elements[`Tab_{Window.id}`] = ReactModule.createElement(View, {
+	for LayoutOrder, window in p1.windows do
+		local IsIdMatch = window.id == p1.selectedWindowId
+		Elements[`Tab_{window.id}`] = ReactModule.createElement(View, {
 			LayoutOrder = LayoutOrder,
 			tag = {
 				["row align-x-center align-y-center fill auto-y padding-x-medium padding-y-small radius-circle"] = true,
@@ -25,13 +22,13 @@ return function(p1)
 			},
 			stateLayer = { affordance = StateLayerAffordance.Background },
 			onActivated = function()
-				-- upvalues: p1 (copy), Window (copy)
-				p1.onWindowSelected(Window.id)
+				-- upvalues: p1 (copy), window (copy)
+				p1.onWindowSelected(window.id)
 			end,
-			testId = `{TestId}-segment-{Window.id}`
+			testId = `{TestId}-segment-{window.id}`
 		}, {
 			Label = ReactModule.createElement(Text, {
-				Text = Window.label,
+				Text = window.label,
 				tag = {
 					["size-full-0 auto-y text-label-medium text-align-x-center text-truncate-end"] = true,
 					["content-emphasis"] = IsIdMatch,

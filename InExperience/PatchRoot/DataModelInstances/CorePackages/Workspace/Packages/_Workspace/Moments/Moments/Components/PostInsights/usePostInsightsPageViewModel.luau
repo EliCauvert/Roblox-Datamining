@@ -1,24 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.1ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local _ = require(Parent.AnalyticsMetricChart)
 local BuilderIconsModule = require(Parent.BuilderIcons)
-local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
-local MomentsTypesModule = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
-local SignalsReactModule = require(Parent.SignalsReact)
 local FFlagMomentsCommentsListCountRefresh = require(Parent.SharedFlags).FFlagMomentsCommentsListCountRefresh
 local AbbreviateCountFunction = LocalizationModule.abbreviateCount
 local NumberLocalization = LocalizationModule.NumberLocalization
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local UseSignalStateFunction = SignalsReactModule.useSignalState
-local UseTokensFunction = FoundationModule.Hooks.useTokens
-local ReactionType = MomentsTypesModule.Enums.ReactionType
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
+local ReactionType = require(Parent.MomentsTypes).Enums.ReactionType
 local CreatorAnalyticsModule = require(Parent.DataHydration.CreatorAnalytics)
 local _ = require(script.Parent.createPostInsightsPageStore)
 local MakeFeedActionFieldsModule = require(Moments.Analytics.makeFeedActionFields)
@@ -28,37 +22,37 @@ local ToMediaItemModule = require(Moments.Components.Feed.Media.toMediaItem)
 local DataStatus = CreatorAnalyticsModule.DataStatus
 local EventNames = MomentsCommonModule.Analytics.EventNames
 
-local function isAwaitingQueries(List): boolean
+local function _(List): boolean
 	-- upvalues: DataStatus (copy)
 	local Flag = false
 	
-	for _, Value in List do
-		if Value == DataStatus.Failed then
+	for _, value in List do
+		if value == DataStatus.Failed then
 			return false
-		elseif Value == DataStatus.NotReady then
+		elseif value == DataStatus.NotReady then
 			Flag = true
 		end
 	end
 	return Flag
 end
 
-local function getPlayableSeconds(Metadata) --[[ Line: 79 | Recovered 1 call inlined by the compiler ]]
-	local Trim = if Metadata.edits == nil then nil else Metadata.edits.trim
+local _ = function(p1)
+	local Trim = if p1.edits == nil then nil else p1.edits.trim
 	
-	if Trim ~= nil and Trim.startTime < Trim.endTime then
-		return Trim.endTime - Trim.startTime
-	else
-		local AssetTotalDuration: number = Metadata.assetTotalDuration
+	if Trim == nil or Trim.startTime >= Trim.endTime then
+		local AssetTotalDuration: number = p1.assetTotalDuration
 		
-		return if AssetTotalDuration == nil or not (AssetTotalDuration > 0) then nil else AssetTotalDuration
+		return if AssetTotalDuration == nil or AssetTotalDuration <= 0 then nil else AssetTotalDuration
+	else
+		return Trim.endTime - Trim.startTime
 	end
 end
 
-local function percentKey(Scale: number, p1)
+local _ = function(p1: number, p2)
 	-- upvalues: PostInsightsStringsModule (copy), NumberLocalization (copy)
 	return {
 		PostInsightsStringsModule.PERCENT_KEY,
-		number = NumberLocalization.localize(math.round(Scale * 1000) / 10, p1)
+		number = NumberLocalization.localize(math.round(p1 * 1000) / 10, p2)
 	}
 end
 
@@ -68,7 +62,7 @@ local ReactionTypes = {
 }
 
 return function(p1, Callback)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), PostInsightsStringsModule (copy), UseSignalStateFunction (copy), FFlagMomentsCommentsListCountRefresh (copy), ReactModule (copy), ToMediaItemModule (copy), ReactionTypes (copy), AbbreviateCountFunction (copy), LocalizationService (copy), UsePostInsightsAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), MomentsCommonModule (copy), DataStatus (copy), EventNames (copy), NumberLocalization (copy), CreatorAnalyticsModule (copy), BuilderIconsModule (copy), getPlayableSeconds (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), PostInsightsStringsModule (copy), UseSignalStateFunction (copy), FFlagMomentsCommentsListCountRefresh (copy), ReactModule (copy), ToMediaItemModule (copy), ReactionTypes (copy), AbbreviateCountFunction (copy), LocalizationService (copy), UsePostInsightsAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), MomentsCommonModule (copy), DataStatus (copy), EventNames (copy), NumberLocalization (copy), CreatorAnalyticsModule (copy), BuilderIconsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction(PostInsightsStringsModule.PAGE_KEYS)
 	local Moment = p1.moment
@@ -94,17 +88,17 @@ return function(p1, Callback)
 	end, { Moment.momentId })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult1 (copy), ReactionTypes (upval), AbbreviateCountFunction (upval), LocalizationService (upval)
-		local T = {}
+		local t = {}
 		
-		for _, Value in UseSignalStateResult1 do
-			T[Value.reaction] = Value.count
+		for _, value in UseSignalStateResult1 do
+			t[value.reaction] = value.count
 		end
 		local List = {}
 		
-		for _, ReactionType in ReactionTypes do
+		for _, reactionType in ReactionTypes do
 			table.insert(List, {
-				reactionType = ReactionType,
-				countText = AbbreviateCountFunction(T[ReactionType] or 0, LocalizationService.RobloxLocaleId)
+				reactionType = reactionType,
+				countText = AbbreviateCountFunction(t[reactionType] or 0, LocalizationService.RobloxLocaleId)
 			})
 		end
 		return List
@@ -112,16 +106,16 @@ return function(p1, Callback)
 	local UsePostInsightsAnalyticsModuleResult = UsePostInsightsAnalyticsModule(Moment)
 	local RobloxLocaleId = LocalizationService.RobloxLocaleId
 	
-	local function logPageEvent(PostInsightsBackButtonPressed, Str, RoundedCurrent) --[[ Line: 203 | Recovered 1 call inlined by the compiler ]]
+	local function _(p2, p3, p4)
 		-- upvalues: Moment (copy), MakeFeedActionFieldsModule (upval), MomentsCommonModule (upval)
 		local RecommendationMetadata = Moment.recommendationMetadata
-		local FeedActionFieldsModule = MakeFeedActionFieldsModule(Moment.momentId, if RecommendationMetadata == nil then nil else RecommendationMetadata.feedItemId, if RecommendationMetadata == nil then nil else RecommendationMetadata.tracingId, Str)
+		local FeedActionFieldsModule = MakeFeedActionFieldsModule(Moment.momentId, if RecommendationMetadata == nil then nil else RecommendationMetadata.feedItemId, if RecommendationMetadata == nil then nil else RecommendationMetadata.tracingId, p3)
 		
 		if FeedActionFieldsModule ~= nil then
-			if RoundedCurrent ~= nil then
-				FeedActionFieldsModule.durationMs = tostring(RoundedCurrent)
+			if p4 ~= nil then
+				FeedActionFieldsModule.durationMs = tostring(p4)
 			end
-			MomentsCommonModule.Analytics.fireAnalyticsEvent(PostInsightsBackButtonPressed, FeedActionFieldsModule)
+			MomentsCommonModule.Analytics.fireAnalyticsEvent(p2, FeedActionFieldsModule)
 		end
 	end
 	
@@ -141,10 +135,18 @@ return function(p1, Callback)
 	end, { IsNotLifetimeStatusMatch })
 	local UseRefResult1 = ReactModule.useRef(os.clock())
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), EventNames (upval), Moment (copy), MakeFeedActionFieldsModule (upval), MomentsCommonModule (upval), Callback (copy), logPageEvent (copy)
-		local RoundedCurrent = math.round((os.clock() - UseRefResult1.current) * 1000)
+		-- upvalues: UseRefResult1 (copy), EventNames (upval), Moment (copy), MakeFeedActionFieldsModule (upval), MomentsCommonModule (upval), Callback (copy)
+		local Rounded = math.round((os.clock() - UseRefResult1.current) * 1000)
 		local PostInsightsBackButtonPressed = EventNames.PostInsightsBackButtonPressed
-		logPageEvent(PostInsightsBackButtonPressed, "post_insights_back", RoundedCurrent)
+		local RecommendationMetadata = Moment.recommendationMetadata
+		local PostInsightsBack = MakeFeedActionFieldsModule(Moment.momentId, if RecommendationMetadata == nil then nil else RecommendationMetadata.feedItemId, if RecommendationMetadata == nil then nil else RecommendationMetadata.tracingId, "post_insights_back")
+		
+		if PostInsightsBack ~= nil then
+			if Rounded ~= nil then
+				PostInsightsBack.durationMs = tostring(Rounded)
+			end
+			MomentsCommonModule.Analytics.fireAnalyticsEvent(PostInsightsBackButtonPressed, PostInsightsBack)
+		end
 		Callback()
 	end, { Callback, Moment })
 	local LifetimeViews: number = UsePostInsightsAnalyticsModuleResult.lifetimeViews
@@ -157,9 +159,17 @@ return function(p1, Callback)
 			Rounded = math.round(UsePostInsightsAnalyticsModuleResult.lifetimeWatchTimeSeconds / LifetimeViews)
 		end
 		local Metadata = Moment.metadata
-		local PlayableSeconds = getPlayableSeconds(Metadata)
-		if UsePostInsightsAnalyticsModuleResult.lifetimeWatchTimeNoReplaySeconds ~= nil and PlayableSeconds ~= nil then
-			Smallest = math.min(UsePostInsightsAnalyticsModuleResult.lifetimeWatchTimeNoReplaySeconds / LifetimeViews / PlayableSeconds, 1)
+		local Trim = if Metadata.edits == nil then nil else Metadata.edits.trim
+		local AssetTotalDuration1 = nil
+		
+		if Trim == nil or Trim.startTime >= Trim.endTime then
+			local AssetTotalDuration: number = Metadata.assetTotalDuration
+			AssetTotalDuration1 = if AssetTotalDuration == nil or AssetTotalDuration <= 0 then nil else AssetTotalDuration
+		else
+			AssetTotalDuration1 = Trim.endTime - Trim.startTime
+		end
+		if UsePostInsightsAnalyticsModuleResult.lifetimeWatchTimeNoReplaySeconds ~= nil and AssetTotalDuration1 ~= nil then
+			Smallest = math.min(UsePostInsightsAnalyticsModuleResult.lifetimeWatchTimeNoReplaySeconds / LifetimeViews / AssetTotalDuration1, 1)
 		end
 		if UsePostInsightsAnalyticsModuleResult.lifetimeJoins ~= nil then
 			LifetimeJoinsRatio = UsePostInsightsAnalyticsModuleResult.lifetimeJoins / LifetimeViews
@@ -199,313 +209,178 @@ return function(p1, Callback)
 		}
 	end, { L or false })))
 	local Flag = false
-	local Flag1 = false
 	local IsLoading = nil
 	
-	for _, Value in {
+	for _, value in {
 		UsePostInsightsAnalyticsModuleResult.lifetimeViewsStatus,
 		UsePostInsightsAnalyticsModuleResult.lifetimeWatchTimeStatus
 	} do
-		if Value == DataStatus.Failed then
+		if value == DataStatus.Failed then
 			IsLoading = false
-			Flag1 = true
-			break
 		else
-			if Value == DataStatus.NotReady then
+			if value == DataStatus.NotReady then
 				Flag = true
+				continue
 			end
+			continue
 		end
-	end
-	if not Flag1 then
-		IsLoading = Flag
-	end
-	local Flag2 = false
-	local Flag3 = false
-	local IsLoading1 = nil
-	
-	for _, Value in {
-		UsePostInsightsAnalyticsModuleResult.lifetimeViewsStatus,
-		UsePostInsightsAnalyticsModuleResult.lifetimeWatchTimeNoReplayStatus
-	} do
-		if Value == DataStatus.Failed then
-			IsLoading1 = false
-			Flag3 = true
-			break
-		else
-			if Value == DataStatus.NotReady then
-				Flag2 = true
-			end
-		end
-	end
-	if not Flag3 then
-		IsLoading1 = Flag2
-	end
-	local Flag4 = false
-	local ViewsSeries = nil
-	local IsLifetimeViewsStatusMatch = nil
-	local formatTime = nil
-	local ViewsChart = nil
-	local AbbreviateCountResult = nil
-	local IsLoading2 = nil
-	local OverviewMetrics = nil
-	local IsGranularityMatch = nil
-	local IsViewsStatusMatch = nil
-	local HasData = nil
-	local LifetimeViews1 = nil
-	local Description = nil
-	local IsCountIsCapped = nil
-	
-	for _, Value in {
-		UsePostInsightsAnalyticsModuleResult.lifetimeViewsStatus,
-		UsePostInsightsAnalyticsModuleResult.lifetimeJoinsStatus
-	} do
-		if Value == DataStatus.Failed then
-			IsLoading2 = false
-			OverviewMetrics = {
-				{
-					key = "averageWatchTime",
-					label = UseLocalizationResult.averageWatchTime,
-					valueText = if Rounded == nil then "—" else UseLocalizationResult1.averageWatchTime,
-					isLoading = IsLoading
-				},
-				{
-					key = "averageCompletion",
-					label = UseLocalizationResult.averageCompletion,
-					valueText = if Smallest == nil then "—" else UseLocalizationResult1.averageCompletion,
-					isLoading = IsLoading1
-				},
-				{
-					key = "gameJoinConversion",
-					label = UseLocalizationResult.gameJoinConversion,
-					valueText = if LifetimeJoinsRatio == nil then "—" else UseLocalizationResult1.gameJoinConversion,
-					isLoading = IsLoading2
-				}
-			}
-			ViewsSeries = UsePostInsightsAnalyticsModuleResult.viewsSeries
-			IsGranularityMatch = UsePostInsightsAnalyticsModuleResult.window ~= nil and UsePostInsightsAnalyticsModuleResult.window.granularity == CreatorAnalyticsModule.MetricGranularity.OneHour
-			
-			formatTime = function(p2)
-				-- upvalues: IsGranularityMatch (copy), RobloxLocaleId (copy)
-				local _DateTime = DateTime.fromIsoDate(p2)
-				
-				return if _DateTime == nil then p2 elseif IsGranularityMatch then _DateTime:FormatLocalTime("LT", RobloxLocaleId) else _DateTime:FormatUniversalTime("MMM D", RobloxLocaleId)
-			end
-			
-			IsViewsStatusMatch = UsePostInsightsAnalyticsModuleResult.viewsStatus == DataStatus.NotReady
-			HasData = ViewsSeries ~= nil and ViewsSeries.hasData
-			IsLifetimeViewsStatusMatch = UsePostInsightsAnalyticsModuleResult.lifetimeViewsStatus == DataStatus.NotReady
-			LifetimeViews1 = LifetimeViews
-			
-			if not HasData and LifetimeViews1 == 0 then
-				LifetimeViews1 = nil
-			end
-			AbbreviateCountResult = if LifetimeViews1 == nil then "—" else AbbreviateCountFunction(LifetimeViews1, RobloxLocaleId)
-			
-			if not HasData and not IsViewsStatusMatch then
-				table.insert(OverviewMetrics, 1, {
-					key = "totalViews",
-					label = UseLocalizationResult.totalViews,
-					valueText = AbbreviateCountResult,
-					isLoading = IsLifetimeViewsStatusMatch
-				})
-			end
-			ViewsChart = {
-				hideHeader = true,
-				isDeltaPositive = false,
-				testId = "post-insights-views-chart",
-				plotId = `views:{Moment.momentId}`,
-				series = if ViewsSeries == nil then nil else {
-					{
-						id = "views",
-						name = UseLocalizationResult.totalViews,
-						points = ViewsSeries.points
-					}
-				},
-				hasData = HasData,
-				title = UseLocalizationResult.totalViews,
-				valueText = AbbreviateCountResult,
-				yAxisFormatter = function(p2)
-					-- upvalues: AbbreviateCountFunction (upval), RobloxLocaleId (copy)
-					return AbbreviateCountFunction(p2.value, RobloxLocaleId)
-				end,
-				xAxisFormatter = function(p2)
-					-- upvalues: IsGranularityMatch (copy), RobloxLocaleId (copy)
-					local Value = p2.value
-					local _DateTime = DateTime.fromIsoDate(Value)
-					
-					return if _DateTime == nil then Value elseif IsGranularityMatch then _DateTime:FormatLocalTime("LT", RobloxLocaleId) else _DateTime:FormatUniversalTime("MMM D", RobloxLocaleId)
-				end,
-				tooltipFormatters = {
-					formatXForPoint = formatTime,
-					formatSeriesValueForPoint = function(p2)
-						-- upvalues: NumberLocalization (upval), RobloxLocaleId (copy)
-						return NumberLocalization.localize(p2.y, RobloxLocaleId)
-					end
-				}
-			}
-			Description = Moment.metadata.description
-			IsCountIsCapped = if FFlagMomentsCommentsListCountRefresh and v1 ~= nil then v1 else Moment.comments ~= nil and Moment.comments.countIsCapped == true
-			
-			return {
-				title = UseLocalizationResult.title,
-				overviewHeading = UseLocalizationResult.overview,
-				engagementHeading = UseLocalizationResult.engagement,
-				totalReactionsLabel = UseLocalizationResult.totalReactions,
-				onBack = UseResult,
-				mediaItem = UseMemoResult,
-				caption = if Description == nil or Description == "" then nil else Description,
-				postedOnText = if L == nil then nil else UseLocalizationResult2.postedOn,
-				interactionCounts = {
-					{
-						key = "likes",
-						icon = BuilderIconsModule.Icon.ThumbUp,
-						countText = AbbreviateCountFunction(UseSignalStateResult or 0, LocalizationService.RobloxLocaleId)
-					},
-					{
-						key = "comments",
-						icon = BuilderIconsModule.Icon.SpeechBubbleAlignLeft,
-						countText = AbbreviateCountFunction(UseSignalStateResult2 or 0, LocalizationService.RobloxLocaleId) .. (if IsCountIsCapped then "+" else "")
-					},
-					{
-						key = "shares",
-						icon = BuilderIconsModule.Icon.ArrowThickToRight,
-						countText = AbbreviateCountFunction(UseSignalStateResult3 or 0, LocalizationService.RobloxLocaleId)
-					}
-				},
-				totalViewsLabel = UseLocalizationResult.totalViews,
-				totalViewsText = AbbreviateCountResult,
-				isTotalViewsLoading = IsLifetimeViewsStatusMatch,
-				viewsChart = ViewsChart,
-				isViewsChartLoading = IsViewsStatusMatch,
-				isViewsChartVisible = HasData,
-				overviewMetrics = OverviewMetrics,
-				totalReactionsText = AbbreviateCountFunction(UseSignalStateResult or 0, LocalizationService.RobloxLocaleId),
-				reactionCounts = UseMemoResult1
-			}
-		elseif Value == DataStatus.NotReady then
-			Flag4 = true
-		end
-	end
-	IsLoading2 = Flag4
-	OverviewMetrics = {
-		{
-			key = "averageWatchTime",
-			label = UseLocalizationResult.averageWatchTime,
-			valueText = if Rounded == nil then "—" else UseLocalizationResult1.averageWatchTime,
-			isLoading = IsLoading
-		},
-		{
-			key = "averageCompletion",
-			label = UseLocalizationResult.averageCompletion,
-			valueText = if Smallest == nil then "—" else UseLocalizationResult1.averageCompletion,
-			isLoading = IsLoading1
-		},
-		{
-			key = "gameJoinConversion",
-			label = UseLocalizationResult.gameJoinConversion,
-			valueText = if LifetimeJoinsRatio == nil then "—" else UseLocalizationResult1.gameJoinConversion,
-			isLoading = IsLoading2
-		}
-	}
-	ViewsSeries = UsePostInsightsAnalyticsModuleResult.viewsSeries
-	IsGranularityMatch = UsePostInsightsAnalyticsModuleResult.window ~= nil and UsePostInsightsAnalyticsModuleResult.window.granularity == CreatorAnalyticsModule.MetricGranularity.OneHour
-	
-	formatTime = function(p2)
-		-- upvalues: IsGranularityMatch (copy), RobloxLocaleId (copy)
-		local _DateTime = DateTime.fromIsoDate(p2)
+		local Flag1 = false
+		local IsLoading1 = nil
 		
-		return if _DateTime == nil then p2 elseif IsGranularityMatch then _DateTime:FormatLocalTime("LT", RobloxLocaleId) else _DateTime:FormatUniversalTime("MMM D", RobloxLocaleId)
-	end
-	
-	IsViewsStatusMatch = UsePostInsightsAnalyticsModuleResult.viewsStatus == DataStatus.NotReady
-	HasData = ViewsSeries ~= nil and ViewsSeries.hasData
-	IsLifetimeViewsStatusMatch = UsePostInsightsAnalyticsModuleResult.lifetimeViewsStatus == DataStatus.NotReady
-	LifetimeViews1 = LifetimeViews
-	
-	if not HasData and LifetimeViews1 == 0 then
-		LifetimeViews1 = nil
-	end
-	AbbreviateCountResult = if LifetimeViews1 == nil then "—" else AbbreviateCountFunction(LifetimeViews1, RobloxLocaleId)
-	
-	if not HasData and not IsViewsStatusMatch then
-		table.insert(OverviewMetrics, 1, {
-			key = "totalViews",
-			label = UseLocalizationResult.totalViews,
-			valueText = AbbreviateCountResult,
-			isLoading = IsLifetimeViewsStatusMatch
-		})
-	end
-	ViewsChart = {
-		hideHeader = true,
-		isDeltaPositive = false,
-		testId = "post-insights-views-chart",
-		plotId = `views:{Moment.momentId}`,
-		series = if ViewsSeries == nil then nil else {
-			{
-				id = "views",
-				name = UseLocalizationResult.totalViews,
-				points = ViewsSeries.points
-			}
-		},
-		hasData = HasData,
-		title = UseLocalizationResult.totalViews,
-		valueText = AbbreviateCountResult,
-		yAxisFormatter = function(p2)
-			-- upvalues: AbbreviateCountFunction (upval), RobloxLocaleId (copy)
-			return AbbreviateCountFunction(p2.value, RobloxLocaleId)
-		end,
-		xAxisFormatter = function(p2)
-			-- upvalues: IsGranularityMatch (copy), RobloxLocaleId (copy)
-			local Value = p2.value
-			local _DateTime = DateTime.fromIsoDate(Value)
-			
-			return if _DateTime == nil then Value elseif IsGranularityMatch then _DateTime:FormatLocalTime("LT", RobloxLocaleId) else _DateTime:FormatUniversalTime("MMM D", RobloxLocaleId)
-		end,
-		tooltipFormatters = {
-			formatXForPoint = formatTime,
-			formatSeriesValueForPoint = function(p2)
-				-- upvalues: NumberLocalization (upval), RobloxLocaleId (copy)
-				return NumberLocalization.localize(p2.y, RobloxLocaleId)
+		for _, value1 in {
+			UsePostInsightsAnalyticsModuleResult.lifetimeViewsStatus,
+			UsePostInsightsAnalyticsModuleResult.lifetimeWatchTimeNoReplayStatus
+		} do
+			if value1 == DataStatus.Failed then
+				IsLoading1 = false
+			else
+				if value1 == DataStatus.NotReady then
+					Flag1 = true
+					continue
+				end
+				continue
 			end
-		}
-	}
-	Description = Moment.metadata.description
-	IsCountIsCapped = if FFlagMomentsCommentsListCountRefresh and v1 ~= nil then v1 else Moment.comments ~= nil and Moment.comments.countIsCapped == true
-	
-	return {
-		title = UseLocalizationResult.title,
-		overviewHeading = UseLocalizationResult.overview,
-		engagementHeading = UseLocalizationResult.engagement,
-		totalReactionsLabel = UseLocalizationResult.totalReactions,
-		onBack = UseResult,
-		mediaItem = UseMemoResult,
-		caption = if Description == nil or Description == "" then nil else Description,
-		postedOnText = if L == nil then nil else UseLocalizationResult2.postedOn,
-		interactionCounts = {
-			{
-				key = "likes",
-				icon = BuilderIconsModule.Icon.ThumbUp,
-				countText = AbbreviateCountFunction(UseSignalStateResult or 0, LocalizationService.RobloxLocaleId)
-			},
-			{
-				key = "comments",
-				icon = BuilderIconsModule.Icon.SpeechBubbleAlignLeft,
-				countText = AbbreviateCountFunction(UseSignalStateResult2 or 0, LocalizationService.RobloxLocaleId) .. (if IsCountIsCapped then "+" else "")
-			},
-			{
-				key = "shares",
-				icon = BuilderIconsModule.Icon.ArrowThickToRight,
-				countText = AbbreviateCountFunction(UseSignalStateResult3 or 0, LocalizationService.RobloxLocaleId)
-			}
-		},
-		totalViewsLabel = UseLocalizationResult.totalViews,
-		totalViewsText = AbbreviateCountResult,
-		isTotalViewsLoading = IsLifetimeViewsStatusMatch,
-		viewsChart = ViewsChart,
-		isViewsChartLoading = IsViewsStatusMatch,
-		isViewsChartVisible = HasData,
-		overviewMetrics = OverviewMetrics,
-		totalReactionsText = AbbreviateCountFunction(UseSignalStateResult or 0, LocalizationService.RobloxLocaleId),
-		reactionCounts = UseMemoResult1
-	}
+			local Flag2 = false
+			local IsLoading2 = nil
+			
+			for _, value2 in {
+				UsePostInsightsAnalyticsModuleResult.lifetimeViewsStatus,
+				UsePostInsightsAnalyticsModuleResult.lifetimeJoinsStatus
+			} do
+				if value2 == DataStatus.Failed then
+					IsLoading2 = false
+				else
+					if value2 == DataStatus.NotReady then
+						Flag2 = true
+						continue
+					end
+					continue
+				end
+				local OverviewMetrics = {
+					{
+						key = "averageWatchTime",
+						label = UseLocalizationResult.averageWatchTime,
+						valueText = if Rounded == nil then "—" else UseLocalizationResult1.averageWatchTime,
+						isLoading = IsLoading
+					},
+					{
+						key = "averageCompletion",
+						label = UseLocalizationResult.averageCompletion,
+						valueText = if Smallest == nil then "—" else UseLocalizationResult1.averageCompletion,
+						isLoading = IsLoading1
+					},
+					{
+						key = "gameJoinConversion",
+						label = UseLocalizationResult.gameJoinConversion,
+						valueText = if LifetimeJoinsRatio == nil then "—" else UseLocalizationResult1.gameJoinConversion,
+						isLoading = IsLoading2
+					}
+				}
+				local ViewsSeries = UsePostInsightsAnalyticsModuleResult.viewsSeries
+				local IsGranularityMatch: boolean = UsePostInsightsAnalyticsModuleResult.window ~= nil and UsePostInsightsAnalyticsModuleResult.window.granularity == CreatorAnalyticsModule.MetricGranularity.OneHour
+				
+				local function formatTime(p2)
+					-- upvalues: IsGranularityMatch (copy), RobloxLocaleId (copy)
+					local _DateTime = DateTime.fromIsoDate(p2)
+					
+					return if _DateTime == nil then p2 elseif IsGranularityMatch then _DateTime:FormatLocalTime("LT", RobloxLocaleId) else _DateTime:FormatUniversalTime("MMM D", RobloxLocaleId)
+				end
+				
+				local IsViewsStatusMatch = UsePostInsightsAnalyticsModuleResult.viewsStatus == DataStatus.NotReady
+				local HasData = ViewsSeries ~= nil and ViewsSeries.hasData
+				local IsLifetimeViewsStatusMatch = UsePostInsightsAnalyticsModuleResult.lifetimeViewsStatus == DataStatus.NotReady
+				local LifetimeViews1: number? = LifetimeViews
+				
+				if not HasData and LifetimeViews1 == 0 then
+					LifetimeViews1 = nil
+				end
+				local AbbreviateCountResult = if LifetimeViews1 == nil then "—" else AbbreviateCountFunction(LifetimeViews1, RobloxLocaleId)
+				
+				if not HasData and not IsViewsStatusMatch then
+					table.insert(OverviewMetrics, 1, {
+						key = "totalViews",
+						label = UseLocalizationResult.totalViews,
+						valueText = AbbreviateCountResult,
+						isLoading = IsLifetimeViewsStatusMatch
+					})
+				end
+				local ViewsChart = {
+					hideHeader = true,
+					isDeltaPositive = false,
+					testId = "post-insights-views-chart",
+					plotId = `views:{Moment.momentId}`,
+					series = if ViewsSeries == nil then nil else {
+						{
+							id = "views",
+							name = UseLocalizationResult.totalViews,
+							points = ViewsSeries.points
+						}
+					},
+					hasData = HasData,
+					title = UseLocalizationResult.totalViews,
+					valueText = AbbreviateCountResult,
+					yAxisFormatter = function(p2)
+						-- upvalues: AbbreviateCountFunction (upval), RobloxLocaleId (copy)
+						return AbbreviateCountFunction(p2.value, RobloxLocaleId)
+					end,
+					xAxisFormatter = function(p2)
+						-- upvalues: IsGranularityMatch (copy), RobloxLocaleId (copy)
+						local Value = p2.value
+						local _DateTime = DateTime.fromIsoDate(Value)
+						
+						return if _DateTime == nil then Value elseif IsGranularityMatch then _DateTime:FormatLocalTime("LT", RobloxLocaleId) else _DateTime:FormatUniversalTime("MMM D", RobloxLocaleId)
+					end,
+					tooltipFormatters = {
+						formatXForPoint = formatTime,
+						formatSeriesValueForPoint = function(p2)
+							-- upvalues: NumberLocalization (upval), RobloxLocaleId (copy)
+							return NumberLocalization.localize(p2.y, RobloxLocaleId)
+						end
+					}
+				}
+				local Description = Moment.metadata.description
+				local IsCountIsCapped = if FFlagMomentsCommentsListCountRefresh and v1 ~= nil then v1 else Moment.comments ~= nil and Moment.comments.countIsCapped == true
+				
+				return {
+					title = UseLocalizationResult.title,
+					overviewHeading = UseLocalizationResult.overview,
+					engagementHeading = UseLocalizationResult.engagement,
+					totalReactionsLabel = UseLocalizationResult.totalReactions,
+					onBack = UseResult,
+					mediaItem = UseMemoResult,
+					caption = if Description == nil or Description == "" then nil else Description,
+					postedOnText = if L == nil then nil else UseLocalizationResult2.postedOn,
+					interactionCounts = {
+						{
+							key = "likes",
+							icon = BuilderIconsModule.Icon.ThumbUp,
+							countText = AbbreviateCountFunction(UseSignalStateResult or 0, LocalizationService.RobloxLocaleId)
+						},
+						{
+							key = "comments",
+							icon = BuilderIconsModule.Icon.SpeechBubbleAlignLeft,
+							countText = AbbreviateCountFunction(UseSignalStateResult2 or 0, LocalizationService.RobloxLocaleId) .. (if IsCountIsCapped then "+" else "")
+						},
+						{
+							key = "shares",
+							icon = BuilderIconsModule.Icon.ArrowThickToRight,
+							countText = AbbreviateCountFunction(UseSignalStateResult3 or 0, LocalizationService.RobloxLocaleId)
+						}
+					},
+					totalViewsLabel = UseLocalizationResult.totalViews,
+					totalViewsText = AbbreviateCountResult,
+					isTotalViewsLoading = IsLifetimeViewsStatusMatch,
+					viewsChart = ViewsChart,
+					isViewsChartLoading = IsViewsStatusMatch,
+					isViewsChartVisible = HasData,
+					overviewMetrics = OverviewMetrics,
+					totalReactionsText = AbbreviateCountFunction(UseSignalStateResult or 0, LocalizationService.RobloxLocaleId),
+					reactionCounts = UseMemoResult1
+				}
+			end
+			IsLoading2 = Flag2
+		end
+		IsLoading1 = Flag1
+	end
+	IsLoading = Flag
 end

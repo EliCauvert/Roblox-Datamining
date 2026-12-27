@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local CapturesCommonNetworking = require(Parent.Networking).CapturesCommonNetworking
 local ReactModule = require(Parent1.React)
@@ -40,15 +37,15 @@ return function(AssetId, p1, p2)
 		-- upvalues: ContentPostsThumbnailsInitialDelayTimeMs (upval), ContentPostsThumbnailsMaxRetries (upval), UseStateResult2_1 (copy), UseStateResult2 (copy), AssetId (copy), makeThumbnailRequest (upval), UseDispatchResult (copy), Text (copy)
 		local Flag = false
 		local ContentPostsThumbnailsInitialDelayTimeMs1 = ContentPostsThumbnailsInitialDelayTimeMs
-		local ContentPostsThumbnailsMaxRetries1 = ContentPostsThumbnailsMaxRetries
+		local Count = ContentPostsThumbnailsMaxRetries
 		UseStateResult2_1(false)
 		UseStateResult2("")
 		
 		if not AssetId then return end
 		task.spawn(function()
-			-- upvalues: Flag (ref), ContentPostsThumbnailsMaxRetries1 (ref), makeThumbnailRequest (upval), UseDispatchResult (upval), AssetId (upval), Text (upval), UseStateResult2 (upval), UseStateResult2_1 (upval), ContentPostsThumbnailsInitialDelayTimeMs1 (ref)
+			-- upvalues: Flag (ref), Count (ref), makeThumbnailRequest (upval), UseDispatchResult (upval), AssetId (upval), Text (upval), UseStateResult2 (upval), UseStateResult2_1 (upval), ContentPostsThumbnailsInitialDelayTimeMs1 (ref)
 			local ThumbnailRequest2 = nil
-			while not Flag and ContentPostsThumbnailsMaxRetries1 > 0 do
+			while not Flag and Count > 0 do
 				local ThumbnailRequest
 				ThumbnailRequest, ThumbnailRequest2 = makeThumbnailRequest(UseDispatchResult, AssetId, Text)
 				
@@ -60,7 +57,7 @@ return function(AssetId, p1, p2)
 				end
 				task.wait(ContentPostsThumbnailsInitialDelayTimeMs1 / 1000)
 				ContentPostsThumbnailsInitialDelayTimeMs1 *= 2
-				ContentPostsThumbnailsMaxRetries1 -= 1
+				Count -= 1
 			end
 		end)
 		

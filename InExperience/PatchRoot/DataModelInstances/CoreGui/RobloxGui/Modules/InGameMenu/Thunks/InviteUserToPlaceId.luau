@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script.Parent.Parent
 local Network = Parent.Network
 local AppChatNetworkingModule = require(game:GetService("CorePackages").Workspace.Packages.AppChatNetworking)
@@ -24,6 +21,8 @@ return function(p1, p2)
 				-- upvalues: p3 (copy), ReceivedUserInviteStatusModule (upval), p1 (upval), InviteStatus (upval)
 				p3:dispatch(ReceivedUserInviteStatusModule(p1, InviteStatus.Failed))
 			end)
+			
+			return
 		else
 			return GetPlaceInfosModule(HttpRequestModuleResult, { p2 }):andThen(function(Result)
 				local ResponseBodyEntry = Result.responseBody[1]

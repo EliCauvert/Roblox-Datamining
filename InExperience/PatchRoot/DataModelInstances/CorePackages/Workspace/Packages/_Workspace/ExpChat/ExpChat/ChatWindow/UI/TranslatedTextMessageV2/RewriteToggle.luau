@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -17,14 +14,8 @@ return ReactModule.memo(function(Frame)
 		rewrittenLabelText = FStringInExpChatRewriteLabelKeyModule
 	})
 	local RewrittenLabelText = if UseLocalizationResult.rewrittenLabelText and UseLocalizationResult.rewrittenLabelText ~= "" then UseLocalizationResult.rewrittenLabelText else UseLocalizationResult.defaultRewrittenLabelText
-	local MapResult = Frame.textTransparency:map(function(A: number): boolean
-		return A < 1
-	end)
-	local MapResult1 = ReactModule.joinBindings({ MapResult, Frame.isRewriteMenuOpen }):map(function(Entry)
-		return Entry[1] and Entry[2]
-	end)
-	local MapResult2 = ReactModule.joinBindings({ MapResult, Frame.isRewriteMenuOpen }):map(function(Entry): boolean
-		return Entry[1] and not Entry[2]
+	local MapResult = Frame.textTransparency:map(function(p1: number): boolean
+		return p1 < 1
 	end)
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -53,7 +44,9 @@ return ReactModule.memo(function(Frame)
 			size = FoundationModule.Enums.InputSize.XSmall,
 			icon = FoundationModule.Enums.IconName.ChevronLargeUp,
 			variant = FoundationModule.Enums.ButtonVariant.Utility,
-			Visible = MapResult1,
+			Visible = ReactModule.joinBindings({ MapResult, Frame.isRewriteMenuOpen }):map(function(Entry)
+				return Entry[1] and Entry[2]
+			end),
 			onActivated = Frame.onActivated
 		}),
 		IconButtonDown = ReactModule.createElement(FoundationModule.IconButton, {
@@ -62,7 +55,9 @@ return ReactModule.memo(function(Frame)
 			size = FoundationModule.Enums.InputSize.XSmall,
 			icon = FoundationModule.Enums.IconName.ChevronLargeDown,
 			variant = FoundationModule.Enums.ButtonVariant.Utility,
-			Visible = MapResult2,
+			Visible = ReactModule.joinBindings({ MapResult, Frame.isRewriteMenuOpen }):map(function(Entry): boolean
+				return Entry[1] and not Entry[2]
+			end),
 			onActivated = Frame.onActivated
 		})
 	})

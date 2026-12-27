@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
-local Parent = GenericChallenges.Parent
+﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local HttpService = game:GetService("HttpService")
-local Base64 = require(Parent.AuthCommon).Utils.Base64
+local Base64 = require(GenericChallenges.Parent.AuthCommon).Utils.Base64
 local _ = require(GenericChallenges.Types.ChallengeMetadata)
 
 return function(p1)

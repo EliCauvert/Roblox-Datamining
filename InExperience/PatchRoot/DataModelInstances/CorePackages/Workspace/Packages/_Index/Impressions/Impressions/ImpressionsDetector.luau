@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local CollectionService = game:GetService("CollectionService")
+﻿local CollectionService = game:GetService("CollectionService")
 local Parent = script:FindFirstAncestor("Impressions").Parent
 local RoactModule = require(Parent.Roact)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -88,8 +85,7 @@ function ImpressionsDetector._isInstanceVisible(p1, Frame: Frame): boolean
 	if IsXBelow and IsYBelow then
 		return true
 	end
-	local MaxResult = AbsolutePosition:Max(ViewPortBounds.min)
-	local MinResultDelta = NewAbsolutePosition1:Min(ViewPortBounds.max) - MaxResult
+	local MinResultDelta = NewAbsolutePosition1:Min(ViewPortBounds.max) - AbsolutePosition:Max(ViewPortBounds.min)
 	local IsXAbove = MinResultDelta.X >= ScaledMaxDelta.X
 	
 	if IsYBelow and IsXAbove then
@@ -112,18 +108,18 @@ function ImpressionsDetector._calculateImpressions(p1)
 		
 		if Current == nil or not p1:_boundingBoxIntersectsView(Current) then return end
 	end
-	local Attributes = {}
+	local List = {}
 	
 	for _, Gui in ipairs((CollectionService:GetTagged(p1.props.impressionsTag))) do
 		local Attribute = Gui:GetAttribute(ConstantsModule.ItemIndex)
 		
 		if Attribute and Gui:IsA("GuiObject") and p1:_isInstanceVisible(Gui) and (p1.props.filterImpressionFunc == nil or p1.props.filterImpressionFunc(Attribute)) then
-			table.insert(Attributes, Attribute)
+			table.insert(List, Attribute)
 		end
 	end
-	if #Attributes > 0 then
+	if #List > 0 then
 		ArgCheckModule.assert(p1.props.onImpressionsDetected ~= nil)
-		p1.props.onImpressionsDetected(Attributes)
+		p1.props.onImpressionsDetected(List)
 	end
 end
 
@@ -146,6 +142,8 @@ function ImpressionsDetector._requestImpressions(p2)
 			p2.nextImpressionTick = nil
 			p2:_calculateImpressions()
 		end)
+		
+		return
 	else
 		p2.nextImpressionTick = nil
 		p2:_calculateImpressions()

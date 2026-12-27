@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local PromiseModule = require(AppChat.Parent.Promise)
 local ChatSessionRefCountModule = require(AppChat.Hooks.ChatSessionRefCount)
 
@@ -21,29 +18,23 @@ return function(p1)
 		local Count1: number = Count
 		local Flag = true
 		
-		local function cancelReservation() --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
+		local function _()
 			-- upvalues: Flag (ref), ChatSessionRefCountModule (upval)
 			if Flag then
 				Flag = false
 				ChatSessionRefCountModule.acquire()
 				ChatSessionRefCountModule.release()
+				
+				return
 			end
 		end
 		
 		local Promise = PromiseModule.resolve():andThen(function()
 			-- upvalues: p1 (upval), p2 (copy)
-			if p1.isChatAvailable() then
-				return p1.openConversation(p2)
-			else
-				return false
-			end
+			return if p1.isChatAvailable() then p1.openConversation(p2) else false
 		end):andThen(function(Result)
 			-- upvalues: p1 (upval)
-			if Result then
-				return p1.requestSelectFriendsTab()
-			else
-				return false
-			end
+			return if Result then p1.requestSelectFriendsTab() else false
 		end):andThen(function(Result): boolean
 			-- upvalues: p1 (upval), Count1 (copy), Count (upval), Flag (ref)
 			if Result then
@@ -72,10 +63,14 @@ return function(p1)
 			return Result
 		end)
 		local NewPromise = PromiseModule.new(function(p3, p4, Callback: (any) -> ())
-			-- upvalues: Flag (ref), ChatSessionRefCountModule (upval), Promise (copy), cancelReservation (copy)
+			-- upvalues: Flag (ref), ChatSessionRefCountModule (upval), Promise (copy)
 			Callback(function()
-				-- upvalues: Flag (upval), ChatSessionRefCountModule (upval), Promise (upval), cancelReservation (upval)
-				cancelReservation()
+				-- upvalues: Flag (upval), ChatSessionRefCountModule (upval), Promise (upval)
+				if Flag then
+					Flag = false
+					ChatSessionRefCountModule.acquire()
+					ChatSessionRefCountModule.release()
+				end
 				Promise:cancel()
 			end)
 			Promise:andThen(p3, p4)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local PurchasePromptModule = require(Parent.PurchasePrompt)
 local PurchasePromptLiteModule = require(Parent.PurchasePromptLite)
@@ -27,11 +24,11 @@ return function(Id, p1, p2, p3, Tooltip)
 		Surface = require(InExperienceShop.Analytics.getShopPurchaseAnalyticsSurface)(p2)
 	end
 	if Surface ~= nil then
-		local Data = { surface = Surface }
+		local config = { surface = Surface }
 		
-		InitiatePurchaseForProductPayloadFunction = function(GamepassInfo)
-			-- upvalues: PurchasePromptModule (upval), Data (copy)
-			PurchasePromptModule.initiatePurchaseForProductPayload(GamepassInfo, Data)
+		InitiatePurchaseForProductPayloadFunction = function(p4)
+			-- upvalues: PurchasePromptModule (upval), config (copy)
+			PurchasePromptModule.initiatePurchaseForProductPayload(p4, config)
 		end
 	end
 	if p1 == "GamePass" then

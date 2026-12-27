@@ -1,22 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
-local AppCompositionModule = require(Parent.AppComposition)
-local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
-local UseCompositionLayoutFunction = AppCompositionModule.useCompositionLayout
-local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseCompositionLayoutFunction = require(Parent.AppComposition).useCompositionLayout
+local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
 local UseStatusBarHeightFunction = MomentsCommonModule.Hooks.useStatusBarHeight
 local UseIsTvRemoteDeviceFunction = require(Parent.RoactUtils).Hooks.useIsTvRemoteDevice
 local UseSetDrawerVisibleFunction = require(Parent.Drawer).Hooks.useSetDrawerVisible
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
 local GetFFlagMomentsAndroidTvEnabledModule = require(Moments.Flags.GetFFlagMomentsAndroidTvEnabled)
 local FFlagMomentsFixFeedForDeviceSafeInsetsModule = require(Moments.Flags.FFlagMomentsFixFeedForDeviceSafeInsets)
@@ -28,15 +22,15 @@ local UseTrendingFeedLabelModule = require(Moments.Hooks.useTrendingFeedLabel)
 local Analytics = MomentsCommonModule.Analytics
 local EventNames = Analytics.EventNames
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
-local Config = {
+local config = {
 	title = "Feature.Moments.Tooltip.ShareFirstMomentTitle",
 	text = "Feature.Moments.Tooltip.ShareFirstMomentBody"
 }
-local Config1 = { following = "Feature.Moments.Label.FeedFollowing" }
+local config1 = { following = "Feature.Moments.Label.FeedFollowing" }
 
 local function noop() end
 
-local function getAnalyticsFields()
+local function _()
 	-- upvalues: Players (copy)
 	return {
 		identifier = "create_moment",
@@ -46,7 +40,7 @@ local function getAnalyticsFields()
 end
 
 return function(p1, p2, ShowHamburger)
-	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseSetDrawerVisibleFunction (copy), UseIsTvRemoteDeviceFunction (copy), UseCompositionLayoutFunction (copy), UseStatusBarHeightFunction (copy), UseLocalizationFunction (copy), Config (copy), FFlagMomentsFollowingFeedModule (copy), Config1 (copy), UseTrendingFeedLabelModule (copy), MomentsFeedTypeModule (copy), noop (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Players (copy), FFlagMomentsFixFeedForDeviceSafeInsetsModule (copy), ShouldUseDeviceSafeInsets (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsSearchInterfaceModule (copy), GetFFlagMomentsAndroidTvEnabledModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseSetDrawerVisibleFunction (copy), UseIsTvRemoteDeviceFunction (copy), UseCompositionLayoutFunction (copy), UseStatusBarHeightFunction (copy), UseLocalizationFunction (copy), config (copy), FFlagMomentsFollowingFeedModule (copy), config1 (copy), UseTrendingFeedLabelModule (copy), MomentsFeedTypeModule (copy), noop (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Players (copy), FFlagMomentsFixFeedForDeviceSafeInsetsModule (copy), ShouldUseDeviceSafeInsets (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsSearchInterfaceModule (copy), GetFFlagMomentsAndroidTvEnabledModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseSetDrawerVisibleResult = UseSetDrawerVisibleFunction()
@@ -55,7 +49,7 @@ return function(p1, p2, ShowHamburger)
 	local UseStatusBarHeightResult = UseStatusBarHeightFunction()
 	local Size1400 = UseTokensResult.Size.Size_1400
 	local IsShowFtuxTooltip = p1.showFtuxTooltip == true
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local Title = UseLocalizationResult.title
 	local Text = UseLocalizationResult.text
 	local FeedTypeChips = nil
@@ -63,7 +57,7 @@ return function(p1, p2, ShowHamburger)
 	local Size200 = 0
 	
 	if FFlagMomentsFollowingFeedModule then
-		local UseLocalizationResult1 = UseLocalizationFunction(Config1)
+		local UseLocalizationResult1 = UseLocalizationFunction(config1)
 		local UseTrendingFeedLabelModuleResult = UseTrendingFeedLabelModule()
 		local OnFeedTypeSelectedFunction = p1.onFeedTypeSelected
 		

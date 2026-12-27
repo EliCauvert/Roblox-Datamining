@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("InGameAssetReporting").Parent
+﻿local Parent = script:FindFirstAncestor("InGameAssetReporting").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local FoundationModule = require(Parent.Foundation)
@@ -15,7 +12,7 @@ local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize
 local Images = UIBloxModule.App.ImageSet.Images
 local WithStyleFunction = UIBloxModule.Style.withStyle
 
-local function renderHeaderBarLeft(OnActivated)
+local function _(OnActivated)
 	-- upvalues: ReactModule (copy), IconButton (copy), IconSize (copy), Images (copy)
 	return function()
 		-- upvalues: ReactModule (upval), IconButton (upval), IconSize (upval), Images (upval), OnActivated (copy)
@@ -39,7 +36,7 @@ local function renderHeaderBarLeft(OnActivated)
 	end
 end
 
-local function renderHeaderBarCenter(Text)
+local _ = function(Text)
 	-- upvalues: WithStyleFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
 	return function()
 		-- upvalues: WithStyleFunction (upval), ReactModule (upval), Text (copy), NormalizeFontFaceFunction (upval)
@@ -65,7 +62,7 @@ local function renderHeaderBarCenter(Text)
 	end
 end
 
-local function renderHeaderBarRight()
+local _ = function()
 	-- upvalues: ReactModule (copy)
 	return function()
 		-- upvalues: ReactModule (upval)

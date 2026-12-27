@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
-local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local MotionModule = require(Parent.Motion)
 local ReactModule = require(Parent.React)
-local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
+local FocusNavigableSurfaceIdentifierEnum = require(Parent.FocusNavigationUtils).FocusNavigableSurfaceIdentifierEnum
 local UseInExpFocusNavigationRefsModule = require(GenericAbuseReporting.BeduiV2.Hooks.FocusNavigation.useInExpFocusNavigationRefs)
 local UseScrollNavigationBindingsModule = require(GenericAbuseReporting.BeduiV2.Hooks.FocusNavigation.useScrollNavigationBindings)
 local AnimatePresence = MotionModule.AnimatePresence
@@ -19,34 +15,31 @@ local View = FoundationModule.View
 local AbuseReportTooltipModule = require(GenericAbuseReporting.BeduiV2.Components.AbuseReportTooltip)
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.AbuseSheetFlowTypes)
 local FeedbackModule = require(GenericAbuseReporting.BeduiV2.Components.Feedback)
-local LayoutSlotsModule = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots)
 local SlideTransitionModule = require(GenericAbuseReporting.BeduiV2.Components.SlideTransition)
 local UseArTranslationFunction = require(GenericAbuseReporting.BeduiV2.Utils.Translate.arTranslation).useArTranslation
-local InlineLandscapeWidth = LayoutSlotsModule.INLINE_LANDSCAPE_WIDTH
+local INLINELANDSCAPEWIDTH = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots).INLINE_LANDSCAPE_WIDTH
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseArTranslationFunction (copy), ReactModule (copy), AnimatePresence (copy), FeedbackModule (copy), InlineLandscapeWidth (copy), SlideTransitionModule (copy), View (copy), UseScrollNavigationBindingsModule (copy), UseInExpFocusNavigationRefsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), Icon (copy), IconName (copy), InputSize (copy), AbuseReportTooltipModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseArTranslationFunction (copy), ReactModule (copy), AnimatePresence (copy), FeedbackModule (copy), INLINELANDSCAPEWIDTH (copy), SlideTransitionModule (copy), View (copy), UseScrollNavigationBindingsModule (copy), UseInExpFocusNavigationRefsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), Icon (copy), IconName (copy), InputSize (copy), AbuseReportTooltipModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local TranslateIntoStringFunction = UseArTranslationFunction().translateIntoString
 	local AbuseReportFlow = p1.abuseReportFlow
 	local Config = AbuseReportFlow.config
-	local CurrentPageElement = AbuseReportFlow.currentPageElement
 	local PendingInlineAlert = AbuseReportFlow.pendingInlineAlert
-	local Element = ReactModule.createElement(AnimatePresence, nil, if PendingInlineAlert then {
-		Alert = ReactModule.createElement(FeedbackModule, {
-			layoutOrder = 1,
-			severity = PendingInlineAlert.type,
-			title = TranslateIntoStringFunction(PendingInlineAlert.title),
-			subtitle = if PendingInlineAlert.subtitle then TranslateIntoStringFunction(PendingInlineAlert.subtitle) else nil,
-			onClose = AbuseReportFlow.dismissInlineAlert,
-			bottomMargin = if p1.shouldUseOverlaidControls then nil else UseTokensResult.Padding.Medium,
-			maxWidth = if p1.shouldUseOverlaidControls then InlineLandscapeWidth * UseTokensResult.Config.UI.Scale else nil
-		})
-	} else nil)
-	local Element1 = ReactModule.createElement(SlideTransitionModule, {
+	local Element = ReactModule.createElement(SlideTransitionModule, {
 		nodeContent = ReactModule.createElement(View, { tag = "col align-x-center size-full" }, {
-			FeedbackAlertElement = Element,
-			PageContent = ReactModule.createElement(View, { tag = "col fill size-full-0", LayoutOrder = 2 }, CurrentPageElement)
+			FeedbackAlertElement = ReactModule.createElement(AnimatePresence, nil, if PendingInlineAlert then {
+				Alert = ReactModule.createElement(FeedbackModule, {
+					layoutOrder = 1,
+					severity = PendingInlineAlert.type,
+					title = TranslateIntoStringFunction(PendingInlineAlert.title),
+					subtitle = if PendingInlineAlert.subtitle then TranslateIntoStringFunction(PendingInlineAlert.subtitle) else nil,
+					onClose = AbuseReportFlow.dismissInlineAlert,
+					bottomMargin = if p1.shouldUseOverlaidControls then nil else UseTokensResult.Padding.Medium,
+					maxWidth = if p1.shouldUseOverlaidControls then INLINELANDSCAPEWIDTH * UseTokensResult.Config.UI.Scale else nil
+				})
+			} else nil),
+			PageContent = ReactModule.createElement(View, { tag = "col fill size-full-0", LayoutOrder = 2 }, AbuseReportFlow.currentPageElement)
 		}),
 		nodeId = AbuseReportFlow.currentNodeId,
 		nodeType = AbuseReportFlow.currentNodeType,
@@ -138,6 +131,6 @@ return ReactModule.memo(function(p1)
 				["col gap-xlarge size-full"] = p1.shouldUseOverlaidControls,
 				["col fill size-full-0 margin-bottom-medium"] = not p1.shouldUseOverlaidControls
 			}
-		}, Element1)
+		}, Element)
 	})
 end)

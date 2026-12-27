@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
-local SignalsModule = require(MomentsCreation.Parent.Signals)
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
-local CreateSignalFunction = SignalsModule.createSignal
+local CreateSignalFunction = require(MomentsCreation.Parent.Signals).createSignal
 
 return function(p1, Callback1, Callback)
 	-- upvalues: CreateSignalFunction (copy)
@@ -28,6 +24,7 @@ return function(p1, Callback1, Callback)
 			if v1 ~= nil then
 				v1.play()
 			end
+			return
 		elseif not SignalResult.getState(false).isPlaying then
 			SignalResult.play()
 		end
@@ -39,52 +36,38 @@ return function(p1, Callback1, Callback)
 			-- upvalues: Signal6 (copy), Loading (copy)
 			local SignalResult = Signal6(p2)
 			
-			if SignalResult == nil then
-				return Loading(p2)
-			else
-				return SignalResult.getState(p2).readiness
-			end
+			return if SignalResult == nil then Loading(p2) else SignalResult.getState(p2).readiness
 		end,
 		playback = {
 			getPosition = function(p2)
 				-- upvalues: Signal6 (copy), Callback1 (copy), Signal (copy)
 				local SignalResult = Signal6(p2)
 				
-				if SignalResult ~= nil then
-					return SignalResult.getPosition(p2)
-				end
-				local CallbackResult = if Callback1 == nil then nil else Callback1(p2)
-				
-				if CallbackResult == nil then
-					return Signal(p2)
+				if SignalResult == nil then
+					local CallbackResult = if Callback1 == nil then nil else Callback1(p2)
+					
+					return if CallbackResult == nil then Signal(p2) else math.clamp(Signal(p2) - CallbackResult.startTime, 0, (math.max(0, CallbackResult.endTime - CallbackResult.startTime)))
 				else
-					return (math.clamp(Signal(p2) - CallbackResult.startTime, 0, (math.max(0, CallbackResult.endTime - CallbackResult.startTime))))
+					return SignalResult.getPosition(p2)
 				end
 			end,
 			getDuration = function(p2)
 				-- upvalues: Signal6 (copy), Callback1 (copy), Signal1 (copy)
 				local SignalResult = Signal6(p2)
 				
-				if SignalResult ~= nil then
-					return SignalResult.getState(p2).duration
-				end
-				local CallbackResult = if Callback1 == nil then nil else Callback1(p2)
-				
-				if CallbackResult == nil then
-					return Signal1(p2)
+				if SignalResult == nil then
+					local CallbackResult = if Callback1 == nil then nil else Callback1(p2)
+					
+					return if CallbackResult == nil then Signal1(p2) else math.max(0, CallbackResult.endTime - CallbackResult.startTime)
 				else
-					return (math.max(0, CallbackResult.endTime - CallbackResult.startTime))
+					return SignalResult.getState(p2).duration
 				end
 			end,
 			getTimeLength = function(p2)
 				-- upvalues: Signal6 (copy), Signal3 (copy)
 				local SignalResult = Signal6(p2)
 				
-				if SignalResult == nil then
-					return Signal3(p2)
-				else
-					return SignalResult.getState(p2).timeLength
-				end
+				return if SignalResult == nil then Signal3(p2) else SignalResult.getState(p2).timeLength
 			end,
 			getRegion = function(p2)
 				-- upvalues: Callback1 (copy)
@@ -98,21 +81,13 @@ return function(p1, Callback1, Callback)
 				-- upvalues: Signal6 (copy), Signal4 (copy)
 				local SignalResult = Signal6(p2)
 				
-				if SignalResult == nil then
-					return Signal4(p2)
-				else
-					return SignalResult.getState(p2).isPlaying
-				end
+				return if SignalResult == nil then Signal4(p2) else SignalResult.getState(p2).isPlaying
 			end,
 			getIsMuted = function(p2)
 				-- upvalues: Signal6 (copy), Signal5 (copy)
 				local SignalResult = Signal6(p2)
 				
-				if SignalResult == nil then
-					return Signal5(p2)
-				else
-					return SignalResult.getState(p2).isMuted
-				end
+				return if SignalResult == nil then Signal5(p2) else SignalResult.getState(p2).isMuted
 			end,
 			play = play,
 			pause = function()
@@ -153,6 +128,8 @@ return function(p1, Callback1, Callback)
 					
 					if v1 ~= nil then
 						v1.pause()
+						
+						return
 					end
 				else
 					play()

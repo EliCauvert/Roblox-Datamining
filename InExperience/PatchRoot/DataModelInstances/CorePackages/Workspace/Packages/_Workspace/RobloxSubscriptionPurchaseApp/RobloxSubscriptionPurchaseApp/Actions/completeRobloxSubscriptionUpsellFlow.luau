@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local MarketplaceService = game:GetService("MarketplaceService")
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
 local PromptStateModule = require(RobloxSubscriptionPurchaseApp.Enums.PromptState)
@@ -23,6 +20,8 @@ return function()
 			MarketplaceService:signalPromptRobloxSubscriptionPurchaseFinished(RobloxSubscriptionProductId, DidTryPurchasing)
 		end
 		FinalizeRobloxSubscriptionUpsellFlowModule(false)
+		
+		return
 	else
 		GetResult.setPromptState(PromptStateModule.SubscriptionPurchaseCompleted)
 		
@@ -31,6 +30,8 @@ return function()
 		end
 		if SkipWaitingForPurchaseResult or not DidTryPurchasing then
 			FinalizeRobloxSubscriptionUpsellFlowModule(false)
+			
+			return
 		else
 			GetResult.setPromptState(PromptStateModule.SubscriptionStatusPolling)
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 29.0ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local _ = script.Parent.Parent.Parent.Actions
 local Components = script.Parent.Parent.Parent.Components
 local DataConsumerModule = require(Components.DataConsumer)
@@ -16,7 +13,7 @@ local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local MainRowPadding = ConstantsModule.GeneralFormatting.MainRowPadding
 local LineGraphHeight = ConstantsModule.GeneralFormatting.LineGraphHeight
 local UtilAndTabModule = require(Components.UtilAndTab)
-local Set = {
+local config = {
 	rttMs = true,
 	incomingBitrateKbps = true,
 	outgoingBitrateKbps = true,
@@ -26,7 +23,7 @@ local Set = {
 	incomingLossPercent = true,
 	outgoingLossPercent = true
 }
-local List = { "Connection", "Incoming", "Outgoing" }
+local list = { "Connection", "Incoming", "Outgoing" }
 local ConvertTimeStampModule = require(script.Parent.Parent.Parent.Util.convertTimeStamp)
 local VoiceDebugFieldMetaModule = require(script.Parent.VoiceDebugFieldMeta)
 local VoiceDebugFieldDisplayOrderModule = require(script.Parent.VoiceDebugFieldDisplayOrder)
@@ -45,19 +42,19 @@ local VoiceDebugRoleClientActivityModule = require(script.Parent.VoiceDebugRoleC
 local VoiceDebugRoleSwitcherModule = require(script.Parent.VoiceDebugRoleSwitcher)
 local FreezeToggleModule = require(script.Parent.FreezeToggle)
 local VoiceSourceToggleModule = require(script.Parent.VoiceSourceToggle)
-local Set1 = {
+local config1 = {
 	totalConcealmentEvents = true,
 	lastPublisherAudioLevelDbov = true,
 	lastSubscriberAudioLevelDbov = true
 }
 local Copy = table.clone(VoiceDebugFieldDisplayOrderModule)
 
-for _, Value in {
+for _, value in {
 	"incomingBitrateKbps", "outgoingBitrateKbps", "outgoingCodec",
 	"incomingLossPercent", "totalConcealmentEvents", "lastPublisherAudioLevelDbov",
 	"lastSubscriberAudioLevelDbov"
 } do
-	table.insert(Copy, Value)
+	table.insert(Copy, value)
 end
 table.insert(Copy, table.find(Copy, "incomingLossPercent") + 1, "outgoingLossPercent")
 
@@ -69,75 +66,56 @@ local function getY(p1)
 	return p1.value
 end
 
-local function makeStringFormatY(p1)
+local function _(p1)
 	-- upvalues: VoiceDebugFieldMetaModule (copy)
 	local Unit = VoiceDebugFieldMetaModule[p1] and VoiceDebugFieldMetaModule[p1].unit
 	
 	return function(p2): string
 		-- upvalues: Unit (copy)
-		if Unit then
-			return string.format("%.1f %s", p2, Unit)
-		else
-			return string.format("%.1f", p2)
-		end
+		return if Unit then string.format("%.1f %s", p2, Unit) else string.format("%.1f", p2)
 	end
 end
 
-local function getFieldSeverity(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: VoiceDebugFieldMetaModule (copy)
 	return VoiceDebugFieldMetaModule.getFieldSeverity(p1, p2)
 end
 
-local function severityColor(FieldSeverity, WarningYellow) --[[ Line: 149 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(p1, p2)
 	-- upvalues: ConstantsModule (copy)
-	return if FieldSeverity == "error" then ConstantsModule.Color.ErrorRed elseif FieldSeverity == "warn" then ConstantsModule.Color.WarningYellow elseif FieldSeverity == "ok" then ConstantsModule.Color.HoverGreen else WarningYellow
+	return if p1 == "error" then ConstantsModule.Color.ErrorRed elseif p1 == "warn" then ConstantsModule.Color.WarningYellow elseif p1 == "ok" then ConstantsModule.Color.HoverGreen else p2
 end
 
-local function formatNumber(p1, p2): string
-	-- upvalues: Set (copy)
-	if Set[p1] then
-		return string.format("%.2f", p2)
-	else
-		return (tostring(p2))
-	end
+local _ = function(p1, p2): string
+	-- upvalues: config (copy)
+	return if config[p1] then string.format("%.2f", p2) else tostring(p2)
 end
 
 local function formatValue(p1, p2): string
-	-- upvalues: VoiceDebugFieldMetaModule (copy), Set (copy)
+	-- upvalues: VoiceDebugFieldMetaModule (copy), config (copy)
 	if p2 == nil then
 		return "—"
-	end
-	local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[p1]
-	local Unit = VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.unit
-	local Formatted: string = if Set[p1] then string.format("%.2f", p2) else tostring(p2)
-	
-	if Unit then
-		return string.format("%s %s", Formatted, Unit)
 	else
-		return Formatted
+		local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[p1]
+		local Unit = VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.unit
+		local Formatted: string = if config[p1] then string.format("%.2f", p2) else tostring(p2)
+		
+		return if Unit then string.format("%s %s", Formatted, Unit) else Formatted
 	end
 end
 
-local function formatCardSubCaption(p1, p2): string
+local _ = function(p1, p2): string
 	local Formatted: string = p1 and string.format("%.1f", p1.max) or "—"
 	
-	if p2 then
-		return string.format("%s · peak %s%s", p2, Formatted, p2)
-	else
-		return string.format("peak %s", Formatted)
-	end
+	return if p2 then string.format("%s · peak %s%s", p2, Formatted, p2) else string.format("peak %s", Formatted)
 end
 
-local function formatCardValue(p1, p2): string
-	if type(p1) == "number" then
-		return string.format("%." .. tostring(p2 or 0) .. "f", p1)
-	else
-		return "—"
-	end
+local _ = function(p1, p2): string
+	return if type(p1) == "number" then string.format("%." .. tostring(p2 or 0) .. "f", p1) else "—"
 end
 
 local function HealthCard(p1)
-	-- upvalues: ConstantsModule (copy), RoactModule (copy), severityColor (copy)
+	-- upvalues: ConstantsModule (copy), RoactModule (copy)
 	local Severity = p1.severity
 	local Text = ConstantsModule.Color.Text
 	
@@ -177,7 +155,7 @@ local function HealthCard(p1)
 			Size = UDim2.new(1, 0, 0, 20),
 			Text = p1.value,
 			Font = ConstantsModule.Font.MainWindowBold,
-			TextColor3 = severityColor(Severity, Text),
+			TextColor3 = if Severity == "error" then ConstantsModule.Color.ErrorRed elseif Severity == "warn" then ConstantsModule.Color.WarningYellow elseif Severity == "ok" then ConstantsModule.Color.HoverGreen else Text,
 			TextXAlignment = Enum.TextXAlignment.Left
 		}),
 		SubCaption = RoactModule.createElement("TextLabel", {
@@ -213,6 +191,8 @@ function MainViewVoiceDebug.init(p1)
 				remoteOperations = p1.props.VoiceDebugData:getRemoteOperations(),
 				source = p1.props.VoiceDebugData:getSource()
 			})
+			
+			return
 		end
 	end
 	
@@ -240,6 +220,8 @@ function MainViewVoiceDebug.init(p1)
 				subscriptions = p1.props.VoiceDebugData:getSubscriptions(),
 				remoteOperations = p1.props.VoiceDebugData:getRemoteOperations()
 			})
+			
+			return
 		else
 			p1:setState({
 				frozen = true,
@@ -252,6 +234,8 @@ function MainViewVoiceDebug.init(p1)
 		-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (upval), p1 (copy)
 		if GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() then
 			p1:setState({ viewerRoleOverride = ViewerRoleOverride })
+			
+			return
 		end
 	end
 	
@@ -307,21 +291,18 @@ function MainViewVoiceDebug.renderHealthStrip(p1)
 	-- upvalues: RoactModule (copy), MainRowPadding (copy), HealthCard (copy), VoiceDebugFieldMetaModule (copy)
 	local Stats = p1.state.stats
 	local Series = p1.state.series
-	local CreateElementFunction1 = RoactModule.createElement
-	local CreateElementFunction2 = RoactModule.createElement
 	local RttMs = Stats.rttMs
 	local RttMs1 = Series.rttMs
-	local Data = {
+	local config = {
 		layoutOrder = 1,
 		caption = "Round-trip",
 		value = if type(RttMs) == "number" then string.format("%." .. tostring(2) .. "f", RttMs) else "—",
 		severity = VoiceDebugFieldMetaModule.getFieldSeverity("rttMs", Stats.rttMs),
 		subCaption = string.format("%s · peak %s%s", "ms", RttMs1 and string.format("%.1f", RttMs1.max) or "—", "ms")
 	}
-	local CreateElementFunction = RoactModule.createElement
 	local IncomingLossPercent = Stats.incomingLossPercent
 	local IncomingLossPercent1 = Series.incomingLossPercent
-	local Data1 = {
+	local config1 = {
 		layoutOrder = 2,
 		caption = "Loss in",
 		value = if type(IncomingLossPercent) == "number" then string.format("%." .. tostring(1) .. "f", IncomingLossPercent) else "—",
@@ -331,7 +312,7 @@ function MainViewVoiceDebug.renderHealthStrip(p1)
 	local IncomingJitterMs = Stats.incomingJitterMs
 	local IncomingJitterMs1 = Series.incomingJitterMs
 	
-	return CreateElementFunction1("Frame", {
+	return RoactModule.createElement("Frame", {
 		LayoutOrder = 0,
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, 56)
@@ -341,8 +322,8 @@ function MainViewVoiceDebug.renderHealthStrip(p1)
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, MainRowPadding)
 		}),
-		RoundTrip = CreateElementFunction2(HealthCard, Data),
-		LossIn = CreateElementFunction(HealthCard, Data1),
+		RoundTrip = RoactModule.createElement(HealthCard, config),
+		LossIn = RoactModule.createElement(HealthCard, config1),
 		JitterIn = RoactModule.createElement(HealthCard, {
 			layoutOrder = 3,
 			caption = "Jitter in",
@@ -362,36 +343,22 @@ end
 
 function MainViewVoiceDebug.getViewerRole(p1)
 	-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (copy), VoiceDebugViewerRoleModule (copy)
-	if GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() then
-		return VoiceDebugViewerRoleModule.resolveViewerRole(p1.props.viewerRole, p1.state.viewerRoleOverride)
-	else
-		return p1.props.viewerRole
-	end
+	return if GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() then VoiceDebugViewerRoleModule.resolveViewerRole(p1.props.viewerRole, p1.state.viewerRoleOverride) else p1.props.viewerRole
 end
 
-function MainViewVoiceDebug.isRoleSwitcherVisible(p1)
+function MainViewVoiceDebug.isRoleSwitcherVisible(p1): boolean
 	-- upvalues: GetFFlagDevConsoleVoiceDebugRoleSwitcherModule (copy), VoiceDebugViewerRoleModule (copy), VoiceDebugRoleConstantsModule (copy)
-	local FFlagDevConsoleVoiceDebugRoleSwitcherModule = GetFFlagDevConsoleVoiceDebugRoleSwitcherModule()
-	
-	if FFlagDevConsoleVoiceDebugRoleSwitcherModule then
-		local Count = #VoiceDebugViewerRoleModule.permittedRoles(p1.props.viewerRole)
-		FFlagDevConsoleVoiceDebugRoleSwitcherModule = VoiceDebugRoleConstantsModule.MIN_SWITCHABLE_ROLES <= Count
-	end
-	return FFlagDevConsoleVoiceDebugRoleSwitcherModule
+	return GetFFlagDevConsoleVoiceDebugRoleSwitcherModule() and VoiceDebugRoleConstantsModule.MIN_SWITCHABLE_ROLES <= #VoiceDebugViewerRoleModule.permittedRoles(p1.props.viewerRole)
 end
 
 function MainViewVoiceDebug.renderRoleSwitcher(p1, LayoutOrder)
 	-- upvalues: RoactModule (copy), VoiceDebugRoleSwitcherModule (copy), VoiceDebugViewerRoleModule (copy)
-	if p1:isRoleSwitcherVisible() then
-		return RoactModule.createElement(VoiceDebugRoleSwitcherModule, {
-			tabRole = p1.props.viewerRole,
-			selectedRole = VoiceDebugViewerRoleModule.resolveTabRole(p1:getViewerRole()),
-			onRoleSelected = p1.onViewerRoleSelected,
-			layoutOrder = LayoutOrder
-		})
-	else
-		return nil
-	end
+	return if p1:isRoleSwitcherVisible() then RoactModule.createElement(VoiceDebugRoleSwitcherModule, {
+		tabRole = p1.props.viewerRole,
+		selectedRole = VoiceDebugViewerRoleModule.resolveTabRole(p1:getViewerRole()),
+		onRoleSelected = p1.onViewerRoleSelected,
+		layoutOrder = LayoutOrder
+	}) else nil
 end
 
 function MainViewVoiceDebug.isRoleView(ViewerRole)
@@ -409,7 +376,7 @@ function MainViewVoiceDebug.renderRoleHealthStrip(p1)
 	local IsViewerRoleMatch = p1:getViewerRole() == VoiceDebugViewerRoleModule.Player
 	local RateConnectionQualityResult = VoiceDebugRoleDerivedModule.rateConnectionQuality(Stats)
 	local Text = VoiceDebugRoleConstantsModule.Text
-	local Data = {
+	local config = {
 		Layout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -427,58 +394,55 @@ function MainViewVoiceDebug.renderRoleHealthStrip(p1)
 	if IsViewerRoleMatch then
 		local IncomingStreams = Stats.incomingStreams
 		local OutgoingStreams = Stats.outgoingStreams
-		local IsMinActiveStreamsBelow: boolean = type(OutgoingStreams) == "number" and VoiceDebugRoleConstantsModule.MIN_ACTIVE_STREAMS <= OutgoingStreams
-		Data.Hearing = RoactModule.createElement(HealthCard, {
+		local IsMINACTIVESTREAMSBelow: boolean = type(OutgoingStreams) == "number" and VoiceDebugRoleConstantsModule.MIN_ACTIVE_STREAMS <= OutgoingStreams
+		config.Hearing = RoactModule.createElement(HealthCard, {
 			layoutOrder = 2,
 			severity = nil,
 			caption = Text.HearingCaption,
 			value = if type(IncomingStreams) == "number" then string.format(if IncomingStreams == VoiceDebugRoleConstantsModule.SINGULAR_COUNT then Text.HearingValueSingularFormat else Text.HearingValueFormat, IncomingStreams) else Text.Unknown,
-			subCaption = if type(OutgoingStreams) == "number" then if IsMinActiveStreamsBelow then Text.MicConnected else Text.NoMicConnected else Text.Unknown
+			subCaption = if type(OutgoingStreams) == "number" then if IsMINACTIVESTREAMSBelow then Text.MicConnected else Text.NoMicConnected else Text.Unknown
 		})
 	else
-		local CreateElementFunction = RoactModule.createElement
 		local RttMs = Stats.rttMs
-		local RttDecimals = VoiceDebugRoleConstantsModule.RTT_DECIMALS
-		local Data1 = {
+		local RTTDECIMALS = VoiceDebugRoleConstantsModule.RTT_DECIMALS
+		local config1 = {
 			layoutOrder = 2,
 			caption = Text.RoundTripCaption,
-			value = if type(RttMs) == "number" then string.format("%." .. tostring(RttDecimals or 0) .. "f", RttMs) else "—",
+			value = if type(RttMs) == "number" then string.format("%." .. tostring(RTTDECIMALS or 0) .. "f", RttMs) else "—",
 			severity = VoiceDebugFieldMetaModule.getFieldSeverity("rttMs", Stats.rttMs),
 			subCaption = if MillisecondsUnit then string.format("%s · peak %s%s", MillisecondsUnit, Formatted, MillisecondsUnit) else string.format("peak %s", Formatted)
 		}
 		local RttMs1 = Series.rttMs
 		local MillisecondsUnit = Text.MillisecondsUnit
 		local Formatted: string = RttMs1 and string.format("%.1f", RttMs1.max) or "—"
-		Data.RoundTrip = CreateElementFunction(HealthCard, Data1)
-		local CreateElementFunction1 = RoactModule.createElement
+		config.RoundTrip = RoactModule.createElement(HealthCard, config1)
 		local IncomingLossPercent = Stats.incomingLossPercent
-		local LossDecimals = VoiceDebugRoleConstantsModule.LOSS_DECIMALS
-		local Data2 = {
+		local LOSSDECIMALS = VoiceDebugRoleConstantsModule.LOSS_DECIMALS
+		local config2 = {
 			layoutOrder = 3,
 			caption = Text.LossInCaption,
-			value = if type(IncomingLossPercent) == "number" then string.format("%." .. tostring(LossDecimals or 0) .. "f", IncomingLossPercent) else "—",
+			value = if type(IncomingLossPercent) == "number" then string.format("%." .. tostring(LOSSDECIMALS or 0) .. "f", IncomingLossPercent) else "—",
 			severity = VoiceDebugFieldMetaModule.getFieldSeverity("incomingLossPercent", Stats.incomingLossPercent),
 			subCaption = if PercentUnit then string.format("%s · peak %s%s", PercentUnit, Formatted1, PercentUnit) else string.format("peak %s", Formatted1)
 		}
 		local IncomingLossPercent1 = Series.incomingLossPercent
 		local PercentUnit = Text.PercentUnit
 		local Formatted1: string = IncomingLossPercent1 and string.format("%.1f", IncomingLossPercent1.max) or "—"
-		Data.LossIn = CreateElementFunction1(HealthCard, Data2)
-		local CreateElementFunction2 = RoactModule.createElement
+		config.LossIn = RoactModule.createElement(HealthCard, config2)
 		local IncomingJitterMs = Stats.incomingJitterMs
-		local JitterDecimals = VoiceDebugRoleConstantsModule.JITTER_DECIMALS
-		local Data3 = {
+		local JITTERDECIMALS = VoiceDebugRoleConstantsModule.JITTER_DECIMALS
+		local config3 = {
 			layoutOrder = 4,
 			caption = Text.JitterInCaption,
-			value = if type(IncomingJitterMs) == "number" then string.format("%." .. tostring(JitterDecimals or 0) .. "f", IncomingJitterMs) else "—",
+			value = if type(IncomingJitterMs) == "number" then string.format("%." .. tostring(JITTERDECIMALS or 0) .. "f", IncomingJitterMs) else "—",
 			severity = VoiceDebugFieldMetaModule.getFieldSeverity("incomingJitterMs", Stats.incomingJitterMs),
 			subCaption = if MillisecondsUnit1 then string.format("%s · peak %s%s", MillisecondsUnit1, Formatted2, MillisecondsUnit1) else string.format("peak %s", Formatted2)
 		}
 		local IncomingJitterMs1 = Series.incomingJitterMs
 		local MillisecondsUnit1 = Text.MillisecondsUnit
 		local Formatted2: string = IncomingJitterMs1 and string.format("%.1f", IncomingJitterMs1.max) or "—"
-		Data.JitterIn = CreateElementFunction2(HealthCard, Data3)
-		Data.Streams = RoactModule.createElement(HealthCard, {
+		config.JitterIn = RoactModule.createElement(HealthCard, config3)
+		config.Streams = RoactModule.createElement(HealthCard, {
 			layoutOrder = 5,
 			severity = nil,
 			caption = Text.StreamsCaption,
@@ -490,59 +454,54 @@ function MainViewVoiceDebug.renderRoleHealthStrip(p1)
 		LayoutOrder = 0,
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, 56)
-	}, Data)
+	}, config)
 end
 
 function MainViewVoiceDebug.renderRoleTipBanner(p1)
 	-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugViewerRoleModule (copy), VoiceDebugRoleDerivedModule (copy), VoiceDebugRoleConstantsModule (copy), RoactModule (copy), InfoBannerModule (copy)
 	if not ShouldShowVoiceDebugRoleViewsModule() then
 		return nil
-	elseif p1:getViewerRole() ~= VoiceDebugViewerRoleModule.Player then
-		return nil
-	else
+	elseif p1:getViewerRole() == VoiceDebugViewerRoleModule.Player then
 		local RateConnectionQualityResult = VoiceDebugRoleDerivedModule.rateConnectionQuality(p1.state.stats)
 		
-		if RateConnectionQualityResult == nil or RateConnectionQualityResult == VoiceDebugRoleConstantsModule.QualityRating.Good then
-			return nil
-		else
-			return RoactModule.createElement(InfoBannerModule, {
-				layoutOrder = 1,
-				autoHeight = true,
-				text = VoiceDebugRoleConstantsModule.Text.PlayerTip
-			})
-		end
+		return if RateConnectionQualityResult == nil or RateConnectionQualityResult == VoiceDebugRoleConstantsModule.QualityRating.Good then nil else RoactModule.createElement(InfoBannerModule, {
+			layoutOrder = 1,
+			autoHeight = true,
+			text = VoiceDebugRoleConstantsModule.Text.PlayerTip
+		})
+	else
+		return nil
 	end
 end
 
-local function buildStatRow(p1, Key, Stat, LayoutOrder)
-	-- upvalues: VoiceDebugFieldMetaModule (copy), GetFFlagVoiceDebugConsoleV2Module (copy), ConstantsModule (copy), RoactModule (copy), Set (copy), SparklineModule (copy), getY (copy), formatValue (copy), severityColor (copy)
+local function buildStatRow(p1, Key, Stat, Count)
+	-- upvalues: VoiceDebugFieldMetaModule (copy), GetFFlagVoiceDebugConsoleV2Module (copy), ConstantsModule (copy), RoactModule (copy), config (copy), SparklineModule (copy), getY (copy), formatValue (copy)
 	local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[Key]
 	local Label = VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.label or Key
 	
 	if not GetFFlagVoiceDebugConsoleV2Module() then
 		return RoactModule.createElement("TextLabel", {
 			BackgroundTransparency = 1,
-			LayoutOrder = LayoutOrder,
+			LayoutOrder = Count,
 			Size = UDim2.new(1, 0, 0, 20),
 			Text = string.format("%s: %s", Label, formatValue(Key, Stat)),
 			TextColor3 = ConstantsModule.Color.Text,
 			TextXAlignment = Enum.TextXAlignment.Left
 		})
 	end
-	local Unit = VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.unit or ""
 	local Sery = p1.state.series[Key]
 	local HasSery: boolean = VoiceDebugFieldMetaModuleEntry ~= nil and (VoiceDebugFieldMetaModuleEntry.plottable == true and Sery ~= nil)
 	local FieldSeverity = VoiceDebugFieldMetaModule.getFieldSeverity(Key, Stat)
 	local Text = ConstantsModule.Color.Text
-	local SeverityColorResult = severityColor(FieldSeverity, Text)
+	local ErrorRed = if FieldSeverity == "error" then ConstantsModule.Color.ErrorRed elseif FieldSeverity == "warn" then ConstantsModule.Color.WarningYellow elseif FieldSeverity == "ok" then ConstantsModule.Color.HoverGreen else Text
 	local IsWarn: boolean = FieldSeverity == "warn" or FieldSeverity == "error"
 	local WarningYellow = ConstantsModule.Color.WarningYellow
-	local Data = {
+	local config1 = {
 		Accent = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Position = UDim2.new(0, 0, 0, 0),
 			Size = UDim2.new(0, 3, 1, 0),
-			BackgroundColor3 = severityColor(FieldSeverity, WarningYellow),
+			BackgroundColor3 = if FieldSeverity == "error" then ConstantsModule.Color.ErrorRed elseif FieldSeverity == "warn" then ConstantsModule.Color.WarningYellow elseif FieldSeverity == "ok" then ConstantsModule.Color.HoverGreen else WarningYellow,
 			BackgroundTransparency = if IsWarn then 0 else 1
 		}),
 		Label = RoactModule.createElement("TextLabel", {
@@ -560,17 +519,17 @@ local function buildStatRow(p1, Key, Stat, LayoutOrder)
 			BackgroundTransparency = 1,
 			Position = UDim2.new(1, -180, 0, 0),
 			Size = UDim2.new(0, 56, 1, 0),
-			Text = if Stat == nil then "—" else (if Set[Key] then string.format("%.2f", Stat) else tostring(Stat)) or "—",
+			Text = if Stat == nil then "—" else (if config[Key] then string.format("%.2f", Stat) else tostring(Stat)) or "—",
 			Font = ConstantsModule.Font.MainWindowBold,
 			TextSize = ConstantsModule.DefaultFontSize.MainWindow,
-			TextColor3 = SeverityColorResult,
+			TextColor3 = ErrorRed,
 			TextXAlignment = Enum.TextXAlignment.Right
 		}),
 		Unit = RoactModule.createElement("TextLabel", {
 			BackgroundTransparency = 1,
 			Position = UDim2.new(1, -116, 0, 0),
 			Size = UDim2.new(0, 36, 1, 0),
-			Text = Unit,
+			Text = VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.unit or "",
 			Font = ConstantsModule.Font.MainWindow,
 			TextSize = ConstantsModule.DefaultFontSize.MainWindow,
 			TextColor3 = ConstantsModule.Color.BorderGray,
@@ -589,7 +548,7 @@ local function buildStatRow(p1, Key, Stat, LayoutOrder)
 	}
 	
 	if HasSery then
-		Data.SparklineButton = RoactModule.createElement("TextButton", {
+		config1.SparklineButton = RoactModule.createElement("TextButton", {
 			AnchorPoint = Vector2.new(0, 0.5),
 			Position = UDim2.new(1, -240, 0.5, 0),
 			Size = UDim2.new(0, 52, 0, 13),
@@ -613,14 +572,14 @@ local function buildStatRow(p1, Key, Stat, LayoutOrder)
 	end
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		LayoutOrder = LayoutOrder,
+		LayoutOrder = Count,
 		Size = UDim2.new(1, 0, 0, 20)
-	}, Data)
+	}, config1)
 end
 
-local function buildGraphElement(Sery, p1, p2, LayoutOrder)
+local function buildGraphElement(Sery, p1, SelectedGraphKeyByGroupEntry, LayoutOrder)
 	-- upvalues: RoactModule (copy), LineGraphModule (copy), MainRowPadding (copy), LineGraphHeight (copy), getX (copy), getY (copy), ConvertTimeStampModule (copy), VoiceDebugFieldMetaModule (copy)
-	local Unit = VoiceDebugFieldMetaModule[p2] and VoiceDebugFieldMetaModule[p2].unit
+	local Unit = VoiceDebugFieldMetaModule[SelectedGraphKeyByGroupEntry] and VoiceDebugFieldMetaModule[SelectedGraphKeyByGroupEntry].unit
 	
 	return RoactModule.createElement(LineGraphModule, {
 		axisLabelX = "Time",
@@ -634,65 +593,63 @@ local function buildGraphElement(Sery, p1, p2, LayoutOrder)
 		getY = getY,
 		axisLabelY = p1.label,
 		stringFormatX = ConvertTimeStampModule,
-		stringFormatY = function(p3): string
+		stringFormatY = function(p2): string
 			-- upvalues: Unit (copy)
-			if Unit then
-				return string.format("%.1f %s", p3, Unit)
-			else
-				return string.format("%.1f", p3)
-			end
+			return if Unit then string.format("%.1f %s", p2, Unit) else string.format("%.1f", p2)
 		end
 	})
 end
 
-function MainViewVoiceDebug.renderStatLabels(p1, List1)
-	-- upvalues: buildStatRow (copy), LineGraphHeight (copy), MainRowPadding (copy), buildGraphElement (copy), GetFFlagVoiceDebugConsoleV2Module (copy), List (copy), VoiceDebugFieldMetaModule (copy), RoactModule (copy), ConstantsModule (copy), VoiceDebugRoleAccessModule (copy), Set1 (copy)
+function MainViewVoiceDebug.renderStatLabels(p1, List)
+	-- upvalues: buildStatRow (copy), LineGraphHeight (copy), MainRowPadding (copy), buildGraphElement (copy), GetFFlagVoiceDebugConsoleV2Module (copy), list (copy), VoiceDebugFieldMetaModule (copy), RoactModule (copy), ConstantsModule (copy), VoiceDebugRoleAccessModule (copy), config1 (copy)
 	local TextLabels = {}
 	local LayoutOrder = 0
-	local Total = 0
+	local Count = 0
 	
-	local function addRow(Key)
-		-- upvalues: LayoutOrder (ref), Total (ref), TextLabels (copy), buildStatRow (upval), p1 (copy)
+	local function _(Key)
+		-- upvalues: LayoutOrder (ref), Count (ref), TextLabels (copy), buildStatRow (upval), p1 (copy)
 		LayoutOrder += 1
-		Total += 20
+		Count += 20
 		TextLabels[Key] = buildStatRow(p1, Key, p1.state.stats[Key], LayoutOrder)
 	end
 	
-	local function insertGraph(SelectedGraphKeyByGroupEntry, p2) --[[ Line: 709 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: p1 (copy), LayoutOrder (ref), Total (ref), LineGraphHeight (upval), MainRowPadding (upval), TextLabels (copy), buildGraphElement (upval)
-		local Sery = p1.state.series[SelectedGraphKeyByGroupEntry]
+	local _ = function(Text, p2)
+		-- upvalues: p1 (copy), LayoutOrder (ref), Count (ref), LineGraphHeight (upval), MainRowPadding (upval), TextLabels (copy), buildGraphElement (upval)
+		local Sery = p1.state.series[Text]
 		
 		if Sery then
 			LayoutOrder += 1
-			Total += LineGraphHeight + MainRowPadding
-			TextLabels["__graph_" .. SelectedGraphKeyByGroupEntry] = buildGraphElement(Sery, p2, SelectedGraphKeyByGroupEntry, LayoutOrder)
+			Count += LineGraphHeight + MainRowPadding
+			TextLabels["__graph_" .. Text] = buildGraphElement(Sery, p2, Text, LayoutOrder)
+			
+			return
 		end
 	end
 	
 	if GetFFlagVoiceDebugConsoleV2Module() then
-		local T = {}
+		local t = {}
 		
-		for _, Value in List do
-			T[Value] = {}
+		for _, value in list do
+			t[value] = {}
 		end
-		local List2 = {}
+		local List1 = {}
 		
-		for _, Value1 in List1 do
-			local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[Value1]
+		for _, value1 in List do
+			local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[value1]
 			local Group = VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.group
 			
-			if Group and T[Group] then
-				table.insert(T[Group], Value1)
+			if Group and t[Group] then
+				table.insert(t[Group], value1)
 			else
-				table.insert(List2, Value1)
+				table.insert(List1, value1)
 			end
 		end
-		for _, Text in List do
-			local Entry = T[Text]
+		for _, Text in list do
+			local Entry = t[Text]
 			
 			if #Entry > 0 then
 				LayoutOrder += 1
-				Total += 18
+				Count += 18
 				TextLabels["__group_header_" .. Text] = RoactModule.createElement("TextLabel", {
 					BackgroundTransparency = 1,
 					LayoutOrder = LayoutOrder,
@@ -704,56 +661,68 @@ function MainViewVoiceDebug.renderStatLabels(p1, List1)
 					TextXAlignment = Enum.TextXAlignment.Left
 				})
 				
-				for _, Value2 in Entry do
+				for _, value2 in Entry do
 					LayoutOrder += 1
-					Total += 20
-					TextLabels[Value2] = buildStatRow(p1, Value2, p1.state.stats[Value2], LayoutOrder)
+					Count += 20
+					TextLabels[value2] = buildStatRow(p1, value2, p1.state.stats[value2], LayoutOrder)
 				end
 				local SelectedGraphKeyByGroupEntry = p1.state.selectedGraphKeyByGroup[Text]
 				local VoiceDebugFieldMetaModuleEntry = SelectedGraphKeyByGroupEntry and VoiceDebugFieldMetaModule[SelectedGraphKeyByGroupEntry]
 				
 				if VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.plottable then
-					insertGraph(SelectedGraphKeyByGroupEntry, VoiceDebugFieldMetaModuleEntry)
+					local Sery = p1.state.series[SelectedGraphKeyByGroupEntry]
+					
+					if Sery then
+						LayoutOrder += 1
+						Count += LineGraphHeight + MainRowPadding
+						TextLabels["__graph_" .. SelectedGraphKeyByGroupEntry] = buildGraphElement(Sery, VoiceDebugFieldMetaModuleEntry, SelectedGraphKeyByGroupEntry, LayoutOrder)
+					end
 				end
 			end
 		end
-		for _, Value3 in List2 do
+		for _, value3 in List1 do
 			LayoutOrder += 1
-			Total += 20
-			TextLabels[Value3] = buildStatRow(p1, Value3, p1.state.stats[Value3], LayoutOrder)
-			local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[Value3]
+			Count += 20
+			TextLabels[value3] = buildStatRow(p1, value3, p1.state.stats[value3], LayoutOrder)
+			local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[value3]
 			
-			if VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.plottable and p1.state.selectedGraphKeyByGroup[Value3] == Value3 then
-				insertGraph(Value3, VoiceDebugFieldMetaModuleEntry)
+			if VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.plottable and p1.state.selectedGraphKeyByGroup[value3] == value3 then
+				local Sery = p1.state.series[value3]
+				
+				if Sery then
+					LayoutOrder += 1
+					Count += LineGraphHeight + MainRowPadding
+					TextLabels["__graph_" .. value3] = buildGraphElement(Sery, VoiceDebugFieldMetaModuleEntry, value3, LayoutOrder)
+				end
 			end
 		end
 	else
-		for _, Value4 in List1 do
+		for _, value4 in List do
 			LayoutOrder += 1
-			Total += 20
-			TextLabels[Value4] = buildStatRow(p1, Value4, p1.state.stats[Value4], LayoutOrder)
+			Count += 20
+			TextLabels[value4] = buildStatRow(p1, value4, p1.state.stats[value4], LayoutOrder)
 		end
 	end
 	if p1:isRoleView() then
-		for Stat in p1.state.stats do
-			if not TextLabels[Stat] and VoiceDebugRoleAccessModule.canSeeStat(p1:getViewerRole(), Stat) then
+		for stat1 in p1.state.stats do
+			if not TextLabels[stat1] and VoiceDebugRoleAccessModule.canSeeStat(p1:getViewerRole(), stat1) then
 				LayoutOrder += 1
-				Total += 20
-				TextLabels[Stat] = buildStatRow(p1, Stat, p1.state.stats[Stat], LayoutOrder)
+				Count += 20
+				TextLabels[stat1] = buildStatRow(p1, stat1, p1.state.stats[stat1], LayoutOrder)
 			end
 		end
 	else
 		local FFlagVoiceDebugConsoleV2Module = GetFFlagVoiceDebugConsoleV2Module()
 		
-		for Stat in p1.state.stats do
-			if not TextLabels[Stat] and (FFlagVoiceDebugConsoleV2Module or not Set1[Stat]) then
+		for stat in p1.state.stats do
+			if not TextLabels[stat] and (FFlagVoiceDebugConsoleV2Module or not config1[stat]) then
 				LayoutOrder += 1
-				Total += 20
-				TextLabels[Stat] = buildStatRow(p1, Stat, p1.state.stats[Stat], LayoutOrder)
+				Count += 20
+				TextLabels[stat] = buildStatRow(p1, stat, p1.state.stats[stat], LayoutOrder)
 			end
 		end
 	end
-	return TextLabels, Total
+	return TextLabels, Count
 end
 
 function MainViewVoiceDebug.renderGraphs(p2, FilterStatKeysResult)
@@ -764,14 +733,14 @@ function MainViewVoiceDebug.renderGraphs(p2, FilterStatKeysResult)
 	if GetFFlagVoiceDebugConsoleV2Module() then
 		return Elements, LayoutOrder
 	end
-	for _, Value in FilterStatKeysResult do
-		local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[Value]
-		local Sery = p2.state.series[Value]
+	for _, value in FilterStatKeysResult do
+		local VoiceDebugFieldMetaModuleEntry = VoiceDebugFieldMetaModule[value]
+		local Sery = p2.state.series[value]
 		
 		if VoiceDebugFieldMetaModuleEntry and VoiceDebugFieldMetaModuleEntry.plottable and Sery then
 			LayoutOrder += 1
-			local Unit = VoiceDebugFieldMetaModule[Value] and VoiceDebugFieldMetaModule[Value].unit
-			Elements[Value] = RoactModule.createElement(LineGraphModule, {
+			local Unit = VoiceDebugFieldMetaModule[value] and VoiceDebugFieldMetaModule[value].unit
+			Elements[value] = RoactModule.createElement(LineGraphModule, {
 				axisLabelX = "Time",
 				pos = UDim2.new(),
 				size = UDim2.new(1, -32, 0, LineGraphHeight),
@@ -785,11 +754,7 @@ function MainViewVoiceDebug.renderGraphs(p2, FilterStatKeysResult)
 				stringFormatX = ConvertTimeStampModule,
 				stringFormatY = function(p3): string
 					-- upvalues: Unit (copy)
-					if Unit then
-						return string.format("%.1f %s", p3, Unit)
-					else
-						return string.format("%.1f", p3)
-					end
+					return if Unit then string.format("%.1f %s", p3, Unit) else string.format("%.1f", p3)
 				end
 			})
 		end

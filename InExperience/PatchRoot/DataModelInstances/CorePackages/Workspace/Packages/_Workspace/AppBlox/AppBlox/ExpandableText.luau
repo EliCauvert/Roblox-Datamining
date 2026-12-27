@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.3ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -13,11 +10,11 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local SignalsReactModule = require(Parent.SignalsReact)
 local TextSizeModule = require(Parent.TextSize)
 local CryoModule = require(Parent.Cryo)
-local Flags = { Selectable = true }
+local config = { Selectable = true }
 
 local function v10() end
 
-local Data = {
+local config1 = {
 	affordance = FoundationModule.Enums.StateLayerAffordance.None
 }
 
@@ -33,11 +30,11 @@ local function getCompactLineMeasureText(CompactNumberOfLines: number): string
 	return (table.concat(List, "\n"))
 end
 
-local function calculateBlankLineAdjustedHeight(p1: number, NewFloored: number, p2: number, p3): number
-	local A = if NewFloored > 0 and p1 > 0 then p1 / NewFloored else 0
+local function _(p1: number, NewFloored: number, p2: number, p3): number
+	local v1 = if NewFloored > 0 and p1 > 0 then p1 / NewFloored else 0
 	
-	if A > 0 and p2 > 0 and math.floor(p2 / A + 0.5) + 1 == NewFloored then
-		local Value = p1 + A
+	if v1 > 0 and p2 > 0 and math.floor(p2 / v1 + 0.5) + 1 == NewFloored then
+		local Value = p1 + v1
 		
 		if Value < p3 then
 			return (math.ceil(Value))
@@ -47,7 +44,7 @@ local function calculateBlankLineAdjustedHeight(p1: number, NewFloored: number, 
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: SignalsReactModule (copy), TextSizeModule (copy), UseTokensFunction (copy), CryoModule (copy), ReactModule (copy), ControlState (copy), UseLocalizationFunction (copy), UsePropertyFunction (copy), View (copy), Flags (copy), v10 (copy), Data (copy), Text (copy), getCompactLineMeasureText (copy)
+	-- upvalues: SignalsReactModule (copy), TextSizeModule (copy), UseTokensFunction (copy), CryoModule (copy), ReactModule (copy), ControlState (copy), UseLocalizationFunction (copy), UsePropertyFunction (copy), View (copy), config (copy), v10 (copy), config1 (copy), Text (copy), getCompactLineMeasureText (copy)
 	local Text1 = (Frame.text or ""):gsub("[\r\n]+$", "")
 	local UseSignalStateResult = SignalsReactModule.useSignalState(function(p1)
 		-- upvalues: TextSizeModule (upval)
@@ -93,40 +90,31 @@ return ReactModule.memo(function(Frame)
 	local Ceiled: number = Y1
 	local UseRefResult3 = ReactModule.useRef(nil)
 	local AbsoluteSize3 = UsePropertyFunction(UseRefResult3, "AbsoluteSize")
-	local UseMemoResult = ReactModule.useMemo(function(): string?
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Frame (copy), Text1 (copy)
-		if not Frame.avoidBlankLineClip then
-			return nil
-		end
-		local A: number = Text1:find("\n\n")
-		
-		if A then
-			return Text1:sub(1, A - 1)
+		if Frame.avoidBlankLineClip then
+			local v1: number = Text1:find("\n\n")
+			
+			return if v1 then Text1:sub(1, v1 - 1) else nil
 		else
 			return nil
 		end
 	end, { Text1, Frame.avoidBlankLineClip })
-	
-	if UseMemoResult then
+	repeat
+		if not UseMemoResult then break end
 		local Y2 = AbsoluteSize3 and AbsoluteSize3.Y or 0
 		local YRatio = if CompactNumberOfLines > 0 and Y1 > 0 then Y1 / CompactNumberOfLines else 0
-		local Flag = false
 		
 		if YRatio > 0 and Y2 > 0 and math.floor(Y2 / YRatio + 0.5) + 1 == CompactNumberOfLines then
 			local Value = Y1 + YRatio
 			
 			if Value < Y then
 				Ceiled = math.ceil(Value)
-			else
-				Flag = true
+				break
 			end
-		else
-			Flag = true
 		end
-		if Flag then
-			Ceiled = Y1
-		end
-	end
+		Ceiled = Y1
+	until true
 	local IsCeiledBelow: boolean = not Frame.expandedInitially and Ceiled + 1 < Y
 	local UseStateResult1 = UseStateResult or not IsCeiledBelow
 	local Value1: number = Y
@@ -139,7 +127,7 @@ return ReactModule.memo(function(Frame)
 	if Text1 == "" then
 		return nil
 	else
-		local Data1 = if UseStateResult1 then {
+		local Config = if UseStateResult1 then {
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y
 		} else { Size = UDim2.new(1, 0, 0, (math.ceil(Value1))) }
@@ -147,9 +135,9 @@ return ReactModule.memo(function(Frame)
 		return ReactModule.createElement(View, {
 			tag = "col size-full-0 auto-y",
 			LayoutOrder = Frame.LayoutOrder,
-			selection = if Frame.selectable == false then nil else Flags,
+			selection = if Frame.selectable == false then nil else config,
 			onActivated = if Frame.selectable == false then nil else v10,
-			stateLayer = if Frame.selectable == false then nil else Data,
+			stateLayer = if Frame.selectable == false then nil else config1,
 			ref = UseRefResult
 		}, {
 			TextContent = if IsXAbove and (UseStateResult1 or Value1 > 0) then ReactModule.createElement(Text, CryoModule.Dictionary.join({
@@ -164,8 +152,8 @@ return ReactModule.memo(function(Frame)
 				onActivated = if IsCeiledBelow then UseResult else nil,
 				onStateChanged = if IsCeiledBelow then UseBindingResult2 else nil,
 				selection = if IsCeiledBelow then { Selectable = false } else nil,
-				stateLayer = if IsCeiledBelow then Data else nil
-			}, Data1)) else nil,
+				stateLayer = if IsCeiledBelow then config1 else nil
+			}, Config)) else nil,
 			ToggleExpandButton = if IsCeiledBelow then ReactModule.createElement(Text, {
 				LayoutOrder = 2,
 				tag = "auto-xy radius-small",

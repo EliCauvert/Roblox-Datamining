@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.7ms ]]
-
-local function defaultDependencies()
+﻿local function defaultDependencies()
 	local Players = game:GetService("Players")
 	
 	return {
@@ -12,11 +9,7 @@ local function defaultDependencies()
 		getService = function(ChildName)
 			local Success, Result = pcall(game.GetService, game, ChildName)
 			
-			if Success then
-				return Result
-			else
-				return game:FindFirstChild(ChildName)
-			end
+			return if Success then Result else game:FindFirstChild(ChildName)
 		end,
 		getReflectionProperties = function(ClassName)
 			return game:GetService("ReflectionService"):GetPropertiesOfClass(ClassName, {})
@@ -24,46 +17,38 @@ local function defaultDependencies()
 	}
 end
 
-local function safeGetChildren(p1)
+local function _(p1)
 	local Success, Result = pcall(p1.GetChildren, p1)
 	
 	return if Success and typeof(Result) == "table" then Result else {}
 end
 
 local function escapePathSegment(Text: string)
-	if Text == "" then
-		return "%00"
-	else
-		return Text:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")
-	end
+	return if Text == "" then "%00" else Text:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")
 end
 
-local function unescapePathSegment(Text: string)
-	if Text == "%00" then
-		return ""
-	else
-		return Text:gsub("%%2E", "."):gsub("%%5B", "["):gsub("%%5D", "]"):gsub("%%25", "%%")
-	end
+local _ = function(Text: string)
+	return if Text == "%00" then "" else Text:gsub("%%2E", "."):gsub("%%5B", "["):gsub("%%5D", "]"):gsub("%%25", "%%")
 end
 
 local function getChildPathEntries(Parent)
 	local Success, Result = pcall(Parent.GetChildren, Parent)
 	local Result1 = if Success and typeof(Result) == "table" then Result else {}
-	local T = {}
+	local t = {}
 	
-	for _, Value in Result1 do
-		T[Value.Name] = (T[Value.Name] or 0) + 1
+	for _, value in Result1 do
+		t[value.Name] = (t[value.Name] or 0) + 1
 	end
-	local T1 = {}
+	local t1 = {}
 	local List = {}
 	
-	for _, Value1 in Result1 do
-		local Name: string = Value1.Name
-		local A = (T1[Name] or 0) + 1
-		T1[Name] = A
+	for _, value1 in Result1 do
+		local Name: string = value1.Name
+		local v1 = (t1[Name] or 0) + 1
+		t1[Name] = v1
 		table.insert(List, {
-			instance = Value1,
-			segment = (if Name == "" then "%00" else Name:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")) .. (if T[Name] > 1 then `[{A}]` else "")
+			instance = value1,
+			segment = (if Name == "" then "%00" else Name:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")) .. (if t[Name] > 1 then `[{v1}]` else "")
 		})
 	end
 	return List
@@ -72,17 +57,17 @@ end
 local function formatChildSegment(Parent)
 	-- upvalues: getChildPathEntries (copy), escapePathSegment (copy)
 	if Parent.Parent ~= nil then
-		for _, Value in getChildPathEntries(Parent.Parent) do
-			if Value.instance == Parent then
-				return Value.segment
+		for _, value in getChildPathEntries(Parent.Parent) do
+			if value.instance == Parent then
+				return value.segment
 			end
 		end
 	end
 	return escapePathSegment(Parent.Name)
 end
 
-local function appendPathSegment(LocalPlayerName, Segment) --[[ Line: 104 | Recovered 3 calls inlined by the compiler ]]
-	return if LocalPlayerName == "" then Segment else `{LocalPlayerName}.{Segment}`
+local _ = function(p1, p2)
+	return if p1 == "" then p2 else `{p1}.{p2}`
 end
 
 local function splitPath(Text: string)
@@ -96,23 +81,23 @@ local function splitPath(Text: string)
 	return List
 end
 
-local function parsePathSegment(Text: string)
+local _ = function(Text: string)
 	local Match, Match2 = string.match(Text, "^(.*)%[(%d+)%]$")
 	local Match1 = Match or Text
 	
 	return if Match1 == "%00" then "" else Match1:gsub("%%2E", "."):gsub("%%5B", "["):gsub("%%5D", "]"):gsub("%%25", "%%"), tonumber(Match2) or 1
 end
 
-local function findChild(p1, Name, Count)
+local _ = function(p1, Name, Count)
 	local Count1 = 0
 	local Success, Result = pcall(p1.GetChildren, p1)
-	
-	for _, Value in if Success and typeof(Result) == "table" then Result else {} do
-		if Value.Name == Name then
+	local Result1 = if Success and typeof(Result) == "table" then Result else {}
+	for _, value in Result1 do
+		if value.Name == Name then
 			Count1 += 1
 			
 			if Count1 == Count then
-				return Value
+				return value
 			end
 		end
 	end
@@ -120,7 +105,7 @@ local function findChild(p1, Name, Count)
 end
 
 local function resolvePath(Text1: string, p2)
-	-- upvalues: splitPath (copy), getChildPathEntries (copy), appendPathSegment (copy)
+	-- upvalues: splitPath (copy), getChildPathEntries (copy)
 	if Text1 == nil or Text1 == "" or string.lower(Text1) == "game" then
 		return p2.root, ""
 	end
@@ -135,32 +120,23 @@ local function resolvePath(Text1: string, p2)
 	local _25 = if Match1 == "%00" then "" else Match1:gsub("%%2E", "."):gsub("%%5B", "["):gsub("%%5D", "]"):gsub("%%25", "%%")
 	local _: number = tonumber(Match2) or 1
 	local Service = p2.getService(_25)
+	local LocalPlayerName = nil
 	
 	if Service == nil then
 		return nil, nil
 	end
-	local LocalPlayerName = nil
-	local Name = nil
-	if Service.Parent == nil then
-		Name = Service.Name
-		LocalPlayerName = if Name == "" then "%00" else Name:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")
-	else
-		local Flag = false
-		
-		for _, Value in getChildPathEntries(Service.Parent) do
-			if Value.instance == Service then
-				LocalPlayerName = Value.segment
-				Flag = true
-				break
+	repeat
+		if Service.Parent ~= nil then
+			for _, value in getChildPathEntries(Service.Parent) do
+				if value.instance == Service then
+					LocalPlayerName = value.segment
+					break
+				end
 			end
 		end
-		if not Flag then
-			Name = Service.Name
-			LocalPlayerName = if Name == "" then "%00" else Name:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")
-		end
-	end
-	local Segment = nil
-	local Flag1 = nil
+		local Name: string = Service.Name
+		LocalPlayerName = if Name == "" then "%00" else Name:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")
+	until true
 	local LocalPlayer = nil
 	for i = 2, #SplitPathResult do
 		local Text: string = SplitPathResult[i]
@@ -174,14 +150,15 @@ local function resolvePath(Text1: string, p2)
 		else
 			local Count = 0
 			local Success, Result = pcall(Service.GetChildren, Service)
+			local Result1 = if Success and typeof(Result) == "table" then Result else {}
 			LocalPlayer = nil
 			
-			for _, Value in if Success and typeof(Result) == "table" then Result else {} do
-				if Value.Name == _251 then
+			for _, value1 in Result1 do
+				if value1.Name == _251 then
 					Count += 1
 					
 					if Count == Number then
-						LocalPlayer = Value
+						LocalPlayer = value1
 						break
 					end
 				end
@@ -196,27 +173,19 @@ local function resolvePath(Text1: string, p2)
 			LocalPlayerName = `{LocalPlayerName}.LocalPlayer`
 		else
 			local LocalPlayerName1: string = LocalPlayerName
-			local Name1 = nil
-			
-			if Service.Parent == nil then
-				Name1 = Service.Name
-				Segment = if Name1 == "" then "%00" else Name1:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")
-			else
-				Flag1 = false
-				
-				for _, Value in getChildPathEntries(Service.Parent) do
-					if Value.instance == Service then
-						Segment = Value.segment
-						Flag1 = true
+			local Segment = nil
+			repeat
+				if Service.Parent == nil then break end
+				for _, value2 in getChildPathEntries(Service.Parent) do
+					if value2.instance == Service then
+						Segment = value2.segment
 						break
 					end
 				end
-				if not Flag1 then
-					Name1 = Service.Name
-					Segment = if Name1 == "" then "%00" else Name1:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")
-				end
-			end
-			LocalPlayerName = appendPathSegment(LocalPlayerName1, Segment)
+				local Name: string = Service.Name
+				Segment = if Name == "" then "%00" else Name:gsub("%%", "%%25"):gsub("%.", "%%2E"):gsub("%[", "%%5B"):gsub("%]", "%%5D")
+			until true
+			LocalPlayerName = if LocalPlayerName1 == "" then Segment else `{LocalPlayerName1}.{Segment}`
 		end
 	end
 	return Service, LocalPlayerName
@@ -250,13 +219,13 @@ local function truncateString(Text: string): string
 		if ByteValue == nil or ByteValue < 128 or ByteValue >= 192 then break end
 		Index -= 1
 	end
-	local A = 4082
+	local v2 = 4082
 	local ByteValue = if Index > 0 then string.byte(Text, Index) else nil
 	
 	if ByteValue ~= nil and Index + (if ByteValue < 128 then 1 elseif ByteValue < 224 then 2 elseif ByteValue < 240 then 3 elseif ByteValue < 248 then 4 else 1) - 1 > 4082 then
-		A = Index - 1
+		v2 = Index - 1
 	end
-	return string.sub(Text, 1, (math.max(A, 0))) .. "...<truncated>"
+	return string.sub(Text, 1, (math.max(v2, 0))) .. "...<truncated>"
 end
 
 local function serializeValue(List, p4, p5)
@@ -270,7 +239,7 @@ local function serializeValue(List, p4, p5)
 		return (truncateString(List))
 	end
 	if ValueType == "number" then
-		return if List == List and List ~= math.huge and List ~= -math.huge then List else tostring(List)
+		return if List == List and List ~= 1e999 and List ~= -1e999 then List else tostring(List)
 	end
 	if ValueType == "Instance" then
 		return getDisplayPath(List, p4)
@@ -280,40 +249,41 @@ local function serializeValue(List, p4, p5)
 		
 		return if Success then truncateString(Result) else `<unserializable {ValueType}>`
 	end
-	local p6 = p5 or 0
+	local P23 = p5 or 0
 	
-	if p6 >= 2 then
+	if P23 >= 2 then
 		return "<table>"
 	end
-	local T = {}
+	local t = {}
 	local Count = 0
 	
-	for i, Value in List do
+	for i, value in List do
 		Count += 1
 		
 		if Count > 50 then
-			T.__truncated = true
+			t.__truncated = true
 			
-			return T
+			return t
 		end
-		T[truncateString((tostring(i)))] = serializeValue(Value, p4, p6 + 1)
+		t[truncateString((tostring(i)))] = serializeValue(value, p4, P23 + 1)
 	end
-	return T
+	return t
 end
 
-local function countDescendants(p7)
+local function countDescendants(p6)
 	local Count = 10000
-	local Success, Result = pcall(p7.GetChildren, p7)
+	local Success, Result = pcall(p6.GetChildren, p6)
 	local Result1 = if Success and typeof(Result) == "table" then Result else {}
 	local List = {}
 	local Flag = false
 	
-	for _, Value in Result1 do
+	for _, value in Result1 do
 		if Count <= #List then
 			Flag = true
 			break
 		else
-			table.insert(List, Value)
+			table.insert(List, value)
+			continue
 		end
 	end
 	local Count1 = 0
@@ -322,23 +292,24 @@ local function countDescendants(p7)
 		Count1 += 1
 		Count -= 1
 		local Success1, Result2 = pcall(Removed.GetChildren, Removed)
-		
-		for _, Value in if Success1 and typeof(Result2) == "table" then Result2 else {} do
+		local Result3 = if Success1 and typeof(Result2) == "table" then Result2 else {}
+		for _, value1 in Result3 do
 			if Count <= #List then
 				Flag = true
 				break
 			else
-				table.insert(List, Value)
+				table.insert(List, value1)
+				continue
 			end
 		end
 	end
 	return Count1, Flag or #List > 0
 end
 
-local function countDescendantsByInstance(p8)
+local function countDescendantsByInstance(p7)
 	local Totals = {}
-	local T = {}
-	local List = { { expanded = false, instance = p8 } }
+	local t = {}
+	local List = { { expanded = false, instance = p7 } }
 	local Count = 1
 	local Flag = false
 	while #List > 0 do
@@ -347,16 +318,16 @@ local function countDescendantsByInstance(p8)
 		if Removed == nil then break end
 		if Removed.expanded then
 			local Total = 0
-			
-			for _, Value in T[Removed.instance] or {} do
-				Total += 1 + (Totals[Value] or 0)
+			local Entry = t[Removed.instance] or {}
+			for _, value in Entry do
+				Total += 1 + (Totals[value] or 0)
 			end
 			Totals[Removed.instance] = Total
 		else
 			local RemovedInstance = Removed.instance
 			local Success, Result = pcall(RemovedInstance.GetChildren, RemovedInstance)
 			local Result1 = if Success and typeof(Result) == "table" then Result else {}
-			T[Removed.instance] = Result1
+			t[Removed.instance] = Result1
 			table.insert(List, { expanded = true, instance = Removed.instance })
 			
 			for i = #Result1, 1, -1 do
@@ -373,20 +344,20 @@ local function countDescendantsByInstance(p8)
 	return Totals, Flag
 end
 
-local function summarizeChildren(p9, Path)
-	-- upvalues: getChildPathEntries (copy), countDescendants (copy), appendPathSegment (copy)
-	local ChildPathEntries = getChildPathEntries(p9)
+local function summarizeChildren(p8, Path)
+	-- upvalues: getChildPathEntries (copy), countDescendants (copy)
+	local ChildPathEntries = getChildPathEntries(p8)
 	local ImmediateChildren = {}
 	
-	for i, ChildPathEntry in ChildPathEntries do
+	for i, childPathEntry in ChildPathEntries do
 		if i > 100 then break end
-		local Segment = ChildPathEntry.segment
+		local Segment = childPathEntry.segment
 		table.insert(ImmediateChildren, {
-			className = ChildPathEntry.instance.ClassName,
-			path = appendPathSegment(Path, Segment)
+			className = childPathEntry.instance.ClassName,
+			path = if Path == "" then Segment else `{Path}.{Segment}`
 		})
 	end
-	local CountDescendantsResult, CountDescendantsResult2 = countDescendants(p9)
+	local CountDescendantsResult, CountDescendantsResult2 = countDescendants(p8)
 	local Truncated = #ImmediateChildren < #ChildPathEntries or CountDescendantsResult2
 	
 	return {
@@ -397,22 +368,26 @@ local function summarizeChildren(p9, Path)
 	}, Truncated
 end
 
-local function getPropertyNames(p10, p11)
+local function getPropertyNames(p9, p10)
 	local List = {}
-	local T = {}
+	local t = {}
 	
-	local function addName(Name) --[[ Line: 375 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: T (copy), List (copy)
-		if typeof(Name) == "string" and Name ~= "" and not T[Name] and #List < 256 then
-			T[Name] = true
-			table.insert(List, Name)
+	local function _(Key)
+		-- upvalues: t (copy), List (copy)
+		if typeof(Key) == "string" and Key ~= "" and not t[Key] and #List < 256 then
+			t[Key] = true
+			table.insert(List, Key)
 		end
 	end
 	
-	for _, Value in p11.getReflectionProperties(p10.ClassName) do
-		if typeof(Value) == "table" then
-			local Name = Value.Name
-			addName(Name)
+	for _, value in p10.getReflectionProperties(p9.ClassName) do
+		if typeof(value) == "table" then
+			local Name = value.Name
+			
+			if typeof(Name) == "string" and Name ~= "" and not t[Name] and #List < 256 then
+				t[Name] = true
+				table.insert(List, Name)
+			end
 		end
 	end
 	table.sort(List)
@@ -420,31 +395,31 @@ local function getPropertyNames(p10, p11)
 	return List
 end
 
-local function collectProperties(p12, p13)
+local function collectProperties(p11, p12)
 	-- upvalues: getPropertyNames (copy), serializeValue (copy)
-	local T = {}
+	local t = {}
 	
-	for _, Value in getPropertyNames(p12, p13) do
+	for _, value in getPropertyNames(p11, p12) do
 		local Success, Result = pcall(function()
-			-- upvalues: p12 (copy), Value (copy)
-			return p12[Value]
+			-- upvalues: p11 (copy), value (copy)
+			return p11[value]
 		end)
 		
 		if Success and Result ~= nil then
-			T[Value] = serializeValue(Result, p13)
+			t[value] = serializeValue(Result, p12)
 		end
 	end
-	return T
+	return t
 end
 
-local function collectAttributes(p14, p15)
+local function collectAttributes(p13, p14)
 	-- upvalues: serializeValue (copy)
-	local Success, Result = pcall(p14.GetAttributes, p14)
+	local Success, Result = pcall(p13.GetAttributes, p13)
 	
 	if not Success or typeof(Result) ~= "table" then
 		return {}
 	end
-	local T = {}
+	local t = {}
 	local List = {}
 	
 	for i in Result do
@@ -452,25 +427,25 @@ local function collectAttributes(p14, p15)
 	end
 	table.sort(List)
 	
-	for i1, Value in List do
+	for i1, value in List do
 		if i1 > 100 then break end
-		T[Value] = serializeValue(Result[Value], p15)
+		t[value] = serializeValue(Result[value], p14)
 	end
-	return T
+	return t
 end
 
-local function invalidInput(Message)
+local _ = function(Message)
 	return { status = "invalid_input", message = Message }
 end
 
-local function notInGame()
+local _ = function()
 	return {
 		status = "not_in_game",
 		message = "The user is not in the game."
 	}
 end
 
-local function notFound(Path)
+local _ = function(Path)
 	return {
 		status = "not_found",
 		message = "No instance exists at the requested path.",
@@ -478,46 +453,51 @@ local function notFound(Path)
 	}
 end
 
-local function getOptionalString(p16, p17) --[[ Line: 449 | Recovered 4 calls inlined by the compiler ]]
-	if typeof(p16) == "table" then
-		local v1 = p16[p17]
+local _ = function(p15, p16)
+	if typeof(p15) == "table" then
+		local v3 = p15[p16]
 		
-		return if typeof(v1) == "string" and v1 ~= "" then v1 else nil
+		return if typeof(v3) == "string" and v3 ~= "" then v3 else nil
 	else
 		return nil
 	end
 end
 
-local function getBoundedInteger(p16, p17, p18, MinValue: number, MaxValue: number) --[[ Line: 457 | Recovered 2 calls inlined by the compiler ]]
-	return if typeof(p16) == "table" and typeof(p16[p17]) == "number" then math.clamp(math.floor(p16[p17]), MinValue, MaxValue) else p18
+local _ = function(p15, p16, p17, MinValue: number, MaxValue: number)
+	return if typeof(p15) == "table" and typeof(p15[p16]) == "number" then math.clamp(math.floor(p15[p16]), MinValue, MaxValue) else p17
 end
 
-local function getKeywords(p16)
-	-- upvalues: getOptionalString (copy)
-	local Keywords = getOptionalString(p16, "keywords")
-	if Keywords == nil then
+local function getKeywords(p15)
+	local Text = nil
+	if typeof(p15) == "table" then
+		local Keywords = p15.keywords
+		Text = if typeof(Keywords) == "string" and Keywords ~= "" then Keywords else nil
+	else
+		Text = nil
+	end
+	if Text == nil then
 		return {}
 	end
 	local List = {}
 	
-	for i in string.gmatch(string.lower(Keywords), "[^,%s]+") do
+	for i in string.gmatch(string.lower(Text), "[^,%s]+") do
 		table.insert(List, i)
 	end
 	return List
 end
 
-local function matchesFilters(p17, InstanceType, List): boolean
-	if InstanceType ~= nil then
-		local Success, Result = pcall(p17.IsA, p17, InstanceType)
+local function matchesFilters(p16, p17, List): boolean
+	if p17 ~= nil then
+		local Success, Result = pcall(p16.IsA, p16, p17)
 		
 		if not Success or not Result then
 			return false
 		end
 	end
-	local Lowered = string.lower(p17.Name)
+	local Lowered = string.lower(p16.Name)
 	
-	for _, Value in List do
-		if not string.find(Lowered, Value, 1, true) then
+	for _, value in List do
+		if not string.find(Lowered, value, 1, true) then
 			return false
 		end
 	end
@@ -552,37 +532,50 @@ return {
 		return if ResolvePathResult == nil or ResolvePathResult.ClassName ~= ClassName then nil else ResolvePathResult2
 	end,
 	searchClientDataModel = function(p18, p19)
-		-- upvalues: defaultDependencies (copy), resolvePath (copy), getKeywords (copy), getChildPathEntries (copy), matchesFilters (copy), makeSearchMatch (copy), countDescendantsByInstance (copy), getOptionalString (copy), getBoundedInteger (copy), appendPathSegment (copy)
-		local p20 = p19 or defaultDependencies()
+		-- upvalues: defaultDependencies (copy), resolvePath (copy), getKeywords (copy), getChildPathEntries (copy), matchesFilters (copy), makeSearchMatch (copy), countDescendantsByInstance (copy)
+		local P49 = p19 or defaultDependencies()
 		
-		if p20.gameId == 0 then
+		if P49.gameId == 0 then
 			return {
 				status = "not_in_game",
 				message = "The user is not in the game."
 			}
 		end
-		local Path = getOptionalString(p18, "path")
-		local ResolvePathResult, ResolvePathResult2 = resolvePath(Path, p20)
+		local v3 = nil
+		if typeof(p18) == "table" then
+			local Path = p18.path
+			v3 = if typeof(Path) == "string" and Path ~= "" then Path else nil
+		else
+			v3 = nil
+		end
+		local ResolvePathResult, ResolvePathResult2 = resolvePath(v3, P49)
 		
 		if ResolvePathResult == nil or ResolvePathResult2 == nil then
 			return {
 				status = "not_found",
 				message = "No instance exists at the requested path.",
-				path = Path or ""
+				path = v3 or ""
 			}
 		end
-		local MaxDepth: number = getBoundedInteger(p18, "max_depth", 3, 0, 10)
-		local HeadLimit: number = getBoundedInteger(p18, "head_limit", 200, 1, 200)
-		local InstanceType = getOptionalString(p18, "instance_type")
+		local ClampedValue: number = if typeof(p18) == "table" and typeof(p18.max_depth) == "number" then math.clamp(math.floor(p18.max_depth), 0, 10) else 3
+		local ClampedValue1: number = if typeof(p18) == "table" and typeof(p18.head_limit) == "number" then math.clamp(math.floor(p18.head_limit), 1, 200) else 200
+		local v4 = nil
+		
+		if typeof(p18) == "table" then
+			local InstanceType = p18.instance_type
+			v4 = if typeof(InstanceType) == "string" and InstanceType ~= "" then InstanceType else nil
+		else
+			v4 = nil
+		end
 		local Keywords = getKeywords(p18)
 		local List = {}
 		
 		if ResolvePathResult2 == "" then
-			for _, Value in getChildPathEntries(ResolvePathResult) do
+			for _, value in getChildPathEntries(ResolvePathResult) do
 				table.insert(List, {
 					depth = 1,
-					instance = Value.instance,
-					path = Value.segment
+					instance = value.instance,
+					path = value.segment
 				})
 			end
 		else
@@ -595,49 +588,49 @@ return {
 		local Matches = {}
 		local TotalFound = 0
 		local Count = 0
-		local Index = 1
+		local Count1 = 1
 		local Flag = false
-		while Index <= #List do
+		while Count1 <= #List do
 			if Count >= 10000 then
 				Flag = true
 				break
 			end
-			local Item = List[Index]
-			Index += 1
+			local Entry = List[Count1]
+			Count1 += 1
 			Count += 1
 			
-			if matchesFilters(Item.instance, InstanceType, Keywords) then
+			if matchesFilters(Entry.instance, v4, Keywords) then
 				TotalFound += 1
 				
-				if #Matches < HeadLimit then
-					table.insert(Matches, (makeSearchMatch(Item.instance, Item.path)))
+				if #Matches < ClampedValue1 then
+					table.insert(Matches, (makeSearchMatch(Entry.instance, Entry.path)))
 				else
 					Flag = true
 				end
 			end
-			if Item.depth < MaxDepth then
-				for _, Value1 in getChildPathEntries(Item.instance) do
-					if Count + (#List - Index + 1) >= 10000 then
-						Flag = true
-						break
-					else
-						local Path1 = Item.path
-						local Segment = Value1.segment
-						table.insert(List, {
-							instance = Value1.instance,
-							path = appendPathSegment(Path1, Segment),
-							depth = Item.depth + 1
-						})
-					end
+			if Entry.depth >= ClampedValue then continue end
+			for _, value1 in getChildPathEntries(Entry.instance) do
+				if Count + (#List - Count1 + 1) >= 10000 then
+					Flag = true
+					break
+				else
+					local Path = Entry.path
+					local Segment = value1.segment
+					table.insert(List, {
+						instance = value1.instance,
+						path = if Path == "" then Segment else `{Path}.{Segment}`,
+						depth = Entry.depth + 1
+					})
+					continue
 				end
 			end
 		end
 		if #Matches > 0 then
 			local CountDescendantsByInstanceResult, CountDescendantsByInstanceResult2 = countDescendantsByInstance(ResolvePathResult)
 			
-			for _, Match in Matches do
-				Match.totalDescendants = CountDescendantsByInstanceResult[Match._instance] or 0
-				Match._instance = nil
+			for _, match in Matches do
+				match.totalDescendants = CountDescendantsByInstanceResult[match._instance] or 0
+				match._instance = nil
 			end
 			Flag = Flag or CountDescendantsByInstanceResult2
 		end
@@ -649,21 +642,27 @@ return {
 			truncated = Flag
 		}
 	end,
-	inspectClientInstance = function(p21, p22)
-		-- upvalues: defaultDependencies (copy), resolvePath (copy), summarizeChildren (copy), collectProperties (copy), collectAttributes (copy), getOptionalString (copy)
-		local p23 = p22 or defaultDependencies()
+	inspectClientInstance = function(p20, p21)
+		-- upvalues: defaultDependencies (copy), resolvePath (copy), summarizeChildren (copy), collectProperties (copy), collectAttributes (copy)
+		local P51 = p21 or defaultDependencies()
 		
-		if p23.gameId == 0 then
+		if P51.gameId == 0 then
 			return {
 				status = "not_in_game",
 				message = "The user is not in the game."
 			}
 		end
-		local Path = getOptionalString(p21, "path")
+		local Path = nil
+		if typeof(p20) == "table" then
+			local Path1 = p20.path
+			Path = if typeof(Path1) == "string" and Path1 ~= "" then Path1 else nil
+		else
+			Path = nil
+		end
 		if Path == nil then
 			return { status = "invalid_input", message = "path is required" }
 		else
-			local ResolvePathResult, ResolvePathResult2 = resolvePath(Path, p23)
+			local ResolvePathResult, ResolvePathResult2 = resolvePath(Path, P51)
 			
 			return if ResolvePathResult == nil or ResolvePathResult2 == nil then {
 				status = "not_found",
@@ -675,8 +674,8 @@ return {
 					name = ResolvePathResult.Name,
 					className = ResolvePathResult.ClassName,
 					path = ResolvePathResult2,
-					properties = collectProperties(ResolvePathResult, p23),
-					attributes = collectAttributes(ResolvePathResult, p23),
+					properties = collectProperties(ResolvePathResult, P51),
+					attributes = collectAttributes(ResolvePathResult, P51),
 					children = summarizeChildren(ResolvePathResult, ResolvePathResult2)
 				}
 			}

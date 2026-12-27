@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local TelemetryService = game:GetService("TelemetryService")
 local Parent = script:FindFirstAncestor("GameCollections").Parent
 local CryoModule = require(Parent.Cryo)
@@ -26,14 +23,14 @@ local FFlagSduiSearchResultsPageEnabled = require(Parent.SharedFlags).FFlagSduiS
 local FFlagLuaAppSduiSearchResultsVideoPreview = require(Parent.SharedFlags).FFlagLuaAppSduiSearchResultsVideoPreview
 local FFlagLuaAppDiscoveryMomentVideoTelemetry = require(Parent.SharedFlags).FFlagLuaAppDiscoveryMomentVideoTelemetry
 local FFlagUserLibrary = require(Parent.SharedFlags).FFlagUserLibrary
-local Data = if FFlagLuaAppMigrateGameEventsTelemetryService then {
+local Config = if FFlagLuaAppMigrateGameEventsTelemetryService then {
 	eventName = "gameImpressions",
 	description = "Fires when game tiles become visible to the user",
 	backends = { "EventIngest" },
 	throttlingPercentage = LuaAppGameImpressionsEventThrottlingHundredthsPercent,
 	lastUpdated = { 26, 2, 4 }
 } else nil
-local Data1 = if FFlagLuaAppGameEventsTelemetryServiceShadowTraffic then {
+local Config1 = if FFlagLuaAppGameEventsTelemetryServiceShadowTraffic then {
 	eventName = "gameImpressionsShadow",
 	description = "Shadow traffic for gameImpressions event recovery percentage",
 	backends = { "EventIngest" },
@@ -136,22 +133,6 @@ local StrictInterfaceResult3 = TModule.strictInterface({
 	topicDataPositions = TModule.string,
 	rootPlaceIds = TModule.string,
 	universeIds = TModule.string,
-	refId = TModule.string,
-	adFlags = TModule.optional(TModule.string),
-	adIds = TModule.optional(TModule.string),
-	locale = TModule.optional(TModule.string),
-	tileBadgeContexts = TModule.optional(TModule.string),
-	mobileAdvertisingId = if FFlagLuaAppGameImpressionsMobileAdsId then TModule.optional(TModule.string) else nil,
-	tileTypes = TModule.optional(TModule.string),
-	contentType = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.string) else nil,
-	interactionUuid = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.string) else nil,
-	hasSponsoredContent = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.boolean) else nil
-})
-local StrictInterfaceResult4 = TModule.strictInterface({
-	absPositions = TModule.string,
-	topicDataPositions = TModule.string,
-	rootPlaceIds = TModule.string,
-	universeIds = TModule.string,
 	sortPos = TModule.number,
 	gameSetTypeId = TModule.optional(TModule.string),
 	locale = TModule.optional(TModule.string),
@@ -172,7 +153,7 @@ local StrictInterfaceResult4 = TModule.strictInterface({
 	interactionUuid = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.string) else nil,
 	hasSponsoredContent = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.boolean) else nil
 })
-local StrictInterfaceResult5 = if FFlagTraversalHistoryDiscoveryTelemetry then TModule.strictInterface({
+local StrictInterfaceResult4 = if FFlagTraversalHistoryDiscoveryTelemetry then TModule.strictInterface({
 	absPositions = TModule.string,
 	positionsInRows = TModule.optional(TModule.string),
 	rootPlaceIds = TModule.string,
@@ -186,7 +167,7 @@ local StrictInterfaceResult5 = if FFlagTraversalHistoryDiscoveryTelemetry then T
 	interactionUuid = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.string) else nil,
 	hasSponsoredContent = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.boolean) else nil
 }) else nil
-local StrictInterfaceResult6 = TModule.strictInterface({
+local StrictInterfaceResult5 = TModule.strictInterface({
 	universeIds = TModule.string,
 	rootPlaceIds = TModule.string,
 	absPositions = TModule.string,
@@ -204,25 +185,40 @@ local StrictInterfaceResult6 = TModule.strictInterface({
 	mobileAdvertisingId = if FFlagLuaAppGameImpressionsMobileAdsId then TModule.optional(TModule.string) else nil,
 	hasSponsoredContent = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.boolean) else nil
 })
-local Map = {
+local config = {
 	[AppPage.Home] = StrictInterfaceResult,
 	[AppPage.Games] = StrictInterfaceResult,
 	[AppPage.Campaign] = if FFlagAppIaHomeCampaignSubTab then StrictInterfaceResult else nil,
 	[AppPage.SduiLandingPage] = if FFlagLuaAppSduiLandingPageEnabled then StrictInterfaceResult else nil,
 	[AppPage.SduiFullTakeover] = if FFlagLuaAppSduiFullTakeoverEnabled then StrictInterfaceResult else nil,
-	[AppPage.UserLibrary] = if FFlagUserLibrary then StrictInterfaceResult6 else nil,
-	[AppPage.UserLibraryCollection] = if FFlagUserLibrary then StrictInterfaceResult6 else nil,
+	[AppPage.UserLibrary] = if FFlagUserLibrary then StrictInterfaceResult5 else nil,
+	[AppPage.UserLibraryCollection] = if FFlagUserLibrary then StrictInterfaceResult5 else nil,
 	[AppPage.Build] = if FFlagBuildInspirationTab then StrictInterfaceResult else nil,
 	[AppPage.SearchPage] = StrictInterfaceResult2,
-	[AppPage.SearchLandingPage] = StrictInterfaceResult4,
-	recommended = StrictInterfaceResult3,
+	[AppPage.SearchLandingPage] = StrictInterfaceResult3,
+	recommended = TModule.strictInterface({
+		absPositions = TModule.string,
+		topicDataPositions = TModule.string,
+		rootPlaceIds = TModule.string,
+		universeIds = TModule.string,
+		refId = TModule.string,
+		adFlags = TModule.optional(TModule.string),
+		adIds = TModule.optional(TModule.string),
+		locale = TModule.optional(TModule.string),
+		tileBadgeContexts = TModule.optional(TModule.string),
+		mobileAdvertisingId = if FFlagLuaAppGameImpressionsMobileAdsId then TModule.optional(TModule.string) else nil,
+		tileTypes = TModule.optional(TModule.string),
+		contentType = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.string) else nil,
+		interactionUuid = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.string) else nil,
+		hasSponsoredContent = if FFlagLuaAppGameImpressionsAddUnifiedFields then TModule.optional(TModule.boolean) else nil
+	}),
 	Deeplink = StrictInterfaceResult1,
-	InExpHistoryPage = StrictInterfaceResult5
+	InExpHistoryPage = StrictInterfaceResult4
 }
 
 return function(p1, EventContext, CustomFields)
-	-- upvalues: AppPage (copy), StrictInterfaceResult1 (copy), FFlagAppIaHomeCampaignSubTab (copy), Map (copy), DiscoveryEventErrorLogger (copy), FFlagLuaAppGameImpressionsAddUnifiedFields (copy), CryoModule (copy), HttpService (copy), ContentType (copy), FFlagLuaAppMigrateGameEventsTelemetryService (copy), TelemetryService (copy), Data (ref), GetPlatformTargetFunction (copy), FFlagLuaAppGameEventsTelemetryServiceShadowTraffic (copy), Data1 (ref)
-	local StrictInterfaceResult = if CustomFields.seeAllFlag and (EventContext == AppPage.Home or EventContext == AppPage.Games) then StrictInterfaceResult1 elseif FFlagAppIaHomeCampaignSubTab and CustomFields.seeAllFlag and EventContext == AppPage.Campaign then StrictInterfaceResult1 else Map[EventContext]
+	-- upvalues: AppPage (copy), StrictInterfaceResult1 (copy), FFlagAppIaHomeCampaignSubTab (copy), config (copy), DiscoveryEventErrorLogger (copy), FFlagLuaAppGameImpressionsAddUnifiedFields (copy), CryoModule (copy), HttpService (copy), ContentType (copy), FFlagLuaAppMigrateGameEventsTelemetryService (copy), TelemetryService (copy), Config (ref), GetPlatformTargetFunction (copy), FFlagLuaAppGameEventsTelemetryServiceShadowTraffic (copy), Config1 (ref)
+	local StrictInterfaceResult = if CustomFields.seeAllFlag and (EventContext == AppPage.Home or EventContext == AppPage.Games) then StrictInterfaceResult1 elseif FFlagAppIaHomeCampaignSubTab and CustomFields.seeAllFlag and EventContext == AppPage.Campaign then StrictInterfaceResult1 else config[EventContext]
 	
 	if StrictInterfaceResult then
 		local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(CustomFields)
@@ -243,7 +239,7 @@ return function(p1, EventContext, CustomFields)
 		CustomFields = CryoModule.Dictionary.join(CustomFields.analyticsData, CustomFields, { analyticsData = CryoModule.None })
 	end
 	if FFlagLuaAppMigrateGameEventsTelemetryService then
-		TelemetryService:LogEvent(Data, {
+		TelemetryService:LogEvent(Config, {
 			eventContext = EventContext,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,
@@ -256,7 +252,7 @@ return function(p1, EventContext, CustomFields)
 		p1:sendEventDeferred(EventContext, "gameImpressions", CustomFields)
 	end
 	if FFlagLuaAppGameEventsTelemetryServiceShadowTraffic then
-		TelemetryService:LogEvent(Data1, {
+		TelemetryService:LogEvent(Config1, {
 			eventContext = EventContext,
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,

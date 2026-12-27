@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(ProfilePlatform.Common.Constants)
@@ -61,11 +58,11 @@ return function(p1)
 		-- upvalues: Assets (copy), UseSelectorResult (copy)
 		local List = {}
 		
-		for _, Asset in Assets do
-			local UseSelectorResultEntry = UseSelectorResult[tostring(Asset.assetId)]
+		for _, asset in Assets do
+			local UseSelectorResultEntry = UseSelectorResult[tostring(asset.assetId)]
 			
 			if UseSelectorResultEntry then
-				UseSelectorResultEntry.itemType = Asset.itemType
+				UseSelectorResultEntry.itemType = asset.itemType
 				table.insert(List, UseSelectorResultEntry)
 			end
 		end
@@ -73,16 +70,18 @@ return function(p1)
 	end, { Assets, UseSelectorResult })
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: AppPage (upval), Url (upval), ProfileId (copy), TextKeysModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-		local Data = {
+		local config = {
 			name = AppPage.GenericWebPage,
 			detail = string.format("%susers/%s/inventory", Url.BASE_URL, ProfileId),
 			extraProps = { titleKey = TextKeysModule.Inventory }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end)
 	ReactModule.useEffect(function()

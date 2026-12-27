@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
+﻿local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
 local Parent = OnPlatformSurveys.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -24,18 +21,18 @@ local function isThumbsQuestion(Question): boolean
 		return false
 	end
 	if FFlagInlineSurveyChoiceTextEntry then
-		for _, Choice in Choices do
-			if Choice.requiresText == true then
+		for _, choice in Choices do
+			if choice.requiresText == true then
 				return false
 			end
 		end
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Choice1 in Choices do
-		T[Choice1.id] = true
+	for _, choice1 in Choices do
+		t[choice1.id] = true
 	end
-	return T["1"] == true and T["2"] == true
+	return t["1"] == true and t["2"] == true
 end
 
 return {
@@ -43,26 +40,18 @@ return {
 		-- upvalues: isThumbsQuestion (copy), ReactModule (copy), ThumbsQuestionModule (copy), FFlagInlineSurveyEnhancements (copy), InlineQuestionTypeModule (copy), TextQuestionModule (copy), MultipleChoiceQuestionModule (copy)
 		local Question = p1.question
 		
-		if isThumbsQuestion(Question) then
-			return ReactModule.createElement(ThumbsQuestionModule, p1)
-		elseif FFlagInlineSurveyEnhancements and Question.type == InlineQuestionTypeModule.Text then
-			return ReactModule.createElement(TextQuestionModule, {
-				answer = p1.answer,
-				onAnswerChanged = p1.onAnswerChanged,
-				isDisabled = p1.isDisabled,
-				layoutOrder = p1.layoutOrder
-			})
-		elseif Question.type == InlineQuestionTypeModule.MultipleChoiceSingle or Question.type == InlineQuestionTypeModule.MultipleChoiceMulti then
-			return ReactModule.createElement(MultipleChoiceQuestionModule, {
-				question = Question,
-				answer = p1.answer,
-				onAnswerChanged = p1.onAnswerChanged,
-				isDisabled = p1.isDisabled,
-				layoutOrder = p1.layoutOrder
-			})
-		else
-			return nil
-		end
+		return if isThumbsQuestion(Question) then ReactModule.createElement(ThumbsQuestionModule, p1) elseif FFlagInlineSurveyEnhancements and Question.type == InlineQuestionTypeModule.Text then ReactModule.createElement(TextQuestionModule, {
+			answer = p1.answer,
+			onAnswerChanged = p1.onAnswerChanged,
+			isDisabled = p1.isDisabled,
+			layoutOrder = p1.layoutOrder
+		}) elseif Question.type == InlineQuestionTypeModule.MultipleChoiceSingle or Question.type == InlineQuestionTypeModule.MultipleChoiceMulti then ReactModule.createElement(MultipleChoiceQuestionModule, {
+			question = Question,
+			answer = p1.answer,
+			onAnswerChanged = p1.onAnswerChanged,
+			isDisabled = p1.isDisabled,
+			layoutOrder = p1.layoutOrder
+		}) else nil
 	end,
 	isThumbsQuestion = isThumbsQuestion
 }

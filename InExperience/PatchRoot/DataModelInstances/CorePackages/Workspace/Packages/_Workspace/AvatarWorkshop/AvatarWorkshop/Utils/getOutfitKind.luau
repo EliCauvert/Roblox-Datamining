@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local AvatarExperienceModelModule = require(Parent.AvatarExperienceModel)
 local _ = require(Parent.DataHydration.AvatarInventory)
@@ -10,7 +7,7 @@ local InventoryOutfitType = AvatarExperienceModelModule.Enums.InventoryOutfitTyp
 local InventoryTypeIdToInventoryOutfitType = AvatarExperienceModelModule.Constants.InventoryTypeIdToInventoryOutfitType
 local AssetTypeToAccessoryType = AvatarAssetTypeMappingsModule.assetTypeToAccessoryType
 local AssetTypeFromId = AvatarAssetTypeMappingsModule.assetTypeFromId
-local List = {
+local list = {
 	Enum.AvatarAssetType.Torso,
 	Enum.AvatarAssetType.LeftArm,
 	Enum.AvatarAssetType.RightArm,
@@ -19,25 +16,25 @@ local List = {
 }
 
 local function isFullyQualifiedOutfit(p1): boolean
-	-- upvalues: AssetTypeFromId (copy), List (copy), AssetTypeToAccessoryType (copy)
+	-- upvalues: AssetTypeFromId (copy), list (copy), AssetTypeToAccessoryType (copy)
 	local AvatarAssetTypes = {}
 	
-	for _, Asset in p1.assets do
-		local AssetTypeFromIdEntry = AssetTypeFromId[Asset.assetType.id]
+	for _, asset in p1.assets do
+		local AssetTypeFromIdEntry = AssetTypeFromId[asset.assetType.id]
 		
 		if AssetTypeFromIdEntry then
 			AvatarAssetTypes[AssetTypeFromIdEntry] = true
 		end
 	end
-	for _, Value in List do
-		if not AvatarAssetTypes[Value] then
+	for _, value in list do
+		if not AvatarAssetTypes[value] then
 			return false
 		end
 	end
-	for AvatarAssetType in AvatarAssetTypes do
-		local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[AvatarAssetType]
+	for avatarAssetType in AvatarAssetTypes do
+		local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[avatarAssetType]
 		
-		if AssetTypeToAccessoryTypeEntry and AssetTypeToAccessoryTypeEntry ~= Enum.AccessoryType.Hair or AvatarAssetType == Enum.AvatarAssetType.Gear then
+		if AssetTypeToAccessoryTypeEntry and AssetTypeToAccessoryTypeEntry ~= Enum.AccessoryType.Hair or avatarAssetType == Enum.AvatarAssetType.Gear then
 			return true
 		end
 	end

@@ -1,16 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
-local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local UGCValidationCageMeshDistanceHeadMaxCageMeshDistance = game:DefineFastInt("UGCValidationCageMeshDistanceHeadMaxCageMeshDistance", 60)
 local UGCValidationCageMeshDistanceHeadMaxNegativeSDFThreshold = game:DefineFastInt("UGCValidationCageMeshDistanceHeadMaxNegativeSDFThreshold", 30)
 local GetFFlagUGCValidateAQScoreWarningsModule = require(Parent.flags.getFFlagUGCValidateAQScoreWarnings)
 
 return {
-	categories = { ValidationEnumsModule.UploadCategory.DYNAMIC_HEAD },
+	categories = {
+		require(Parent.validationSystem.ValidationEnums).UploadCategory.DYNAMIC_HEAD
+	},
 	fflag = require(Parent.flags.getFFlagUGCValidateCageMeshDistanceHead),
 	run = function(p1, p2)
 		-- upvalues: UGCValidationCageMeshDistanceHeadMaxCageMeshDistance (copy), ErrorSourceStringsModule (copy), UGCValidationCageMeshDistanceHeadMaxNegativeSDFThreshold (copy), GetFFlagUGCValidateAQScoreWarningsModule (copy)

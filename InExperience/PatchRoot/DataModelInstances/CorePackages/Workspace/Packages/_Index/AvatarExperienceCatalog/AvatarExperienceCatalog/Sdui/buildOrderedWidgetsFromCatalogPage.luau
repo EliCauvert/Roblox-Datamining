@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local GetSduiApiStoreFunction = require(Parent.SduiSharedUtilities).getSduiApiStore
@@ -13,9 +10,9 @@ local function asLegacyContent(Content)
 	end
 	local List = {}
 	
-	for _, Value in Content do
-		if typeof(Value) == "table" then
-			table.insert(List, Value)
+	for _, value in Content do
+		if typeof(value) == "table" then
+			table.insert(List, value)
 		end
 	end
 	return List
@@ -37,13 +34,13 @@ return function(p1, p2)
 	end
 	local MarketplaceCatalogSortStore = DataHydrationModule.MarketplaceCatalogSort.getMarketplaceCatalogSortStore(false)
 	
-	for _, Value in EntryOrder do
-		if typeof(Value) == "string" and Value ~= "" then
-			local Entry = EntryMap[Value]
+	for _, value in EntryOrder do
+		if typeof(value) == "string" and value ~= "" then
+			local Entry = EntryMap[value]
 			
 			if typeof(Entry) == "table" then
-				local Value1 = if typeof(Entry.input_data) == "table" and typeof(Entry.input_data.kind) == "table" and typeof(Entry.input_data.kind.value) == "table" then Entry.input_data.kind.value else nil
-				local Id = if typeof(Value1) == "table" and typeof(Value1.id) == "string" then Value1.id else nil
+				local Value = if typeof(Entry.input_data) == "table" and typeof(Entry.input_data.kind) == "table" and typeof(Entry.input_data.kind.value) == "table" then Entry.input_data.kind.value else nil
+				local Id = if typeof(Value) == "table" and typeof(Value.id) == "string" then Value.id else nil
 				
 				if Id ~= nil and Id ~= "" then
 					local MarketplaceCatalogSort = MarketplaceCatalogSortStore.getMarketplaceCatalogSort(Id)

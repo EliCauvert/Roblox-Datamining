@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local GetProfilePlatformModule = require(ProfilePlatform.Networking.getProfilePlatform)
 local _ = require(ProfilePlatform.Types.Component)
@@ -11,7 +8,7 @@ local FFlagProfilePlatformGracefulVisibilityModule = require(ProfilePlatform.Fla
 
 function GetProfilePlatform(ProfileId, p1)
 	-- upvalues: FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), EnumsModule (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), FFlagProfilePlatformGracefulVisibilityModule (copy), GetProfilePlatformModule (copy)
-	local Components = {
+	local List = {
 		{ component = EnumsModule.Components.UserProfileHeader },
 		if FFlagProfilePlatformRefreshActionsRespectPoliciesModule and p1 ~= nil then p1 else {
 			isActionsV2Supported = true,
@@ -20,16 +17,16 @@ function GetProfilePlatform(ProfileId, p1)
 	}
 	
 	if FFlagProfilePlatformAddCurrentlyPlayingModule then
-		table.insert(Components, { component = EnumsModule.Components.CurrentlyPlaying })
+		table.insert(List, { component = EnumsModule.Components.CurrentlyPlaying })
 	end
 	if FFlagProfilePlatformGracefulVisibilityModule then
-		table.insert(Components, { component = EnumsModule.Components.Friends })
+		table.insert(List, { component = EnumsModule.Components.Friends })
 	end
 	return GetProfilePlatformModule.API({
 		includeComponentOrdering = false,
 		profileId = ProfileId,
 		profileType = EnumsModule.ProfileTypes.User,
-		components = Components
+		components = List
 	})
 end
 

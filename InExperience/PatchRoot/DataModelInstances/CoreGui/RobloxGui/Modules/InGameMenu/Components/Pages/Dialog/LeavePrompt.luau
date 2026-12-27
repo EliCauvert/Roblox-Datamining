@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local ContextActionService = game:GetService("ContextActionService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -10,7 +7,6 @@ local Roact = InGameMenuDependenciesModule.Roact
 local UIBlox = InGameMenuDependenciesModule.UIBlox
 local T = InGameMenuDependenciesModule.t
 local Parent = script.Parent.Parent.Parent
-local Parent1 = Parent.Parent
 local GameIconModule = require(Parent.GameIcon)
 local Button = UIBlox.App.Button.Button
 local ButtonType = UIBlox.App.Button.Enum.ButtonType
@@ -18,7 +14,7 @@ local ThemedTextLabelModule = require(Parent.ThemedTextLabel)
 local WithFoundationOrUIBloxStyleFunction = require(CorePackages.Workspace.Packages.CoreGuiCommon).withFoundationOrUIBloxStyle
 local FocusHandlerModule = require(Parent.Connection.FocusHandler)
 local ZonePortalModule = require(Parent.ZonePortal)
-local DirectionModule = require(Parent1.Enums.Direction)
+local DirectionModule = require(Parent.Parent.Enums.Direction)
 local GetFFlagEnableVRFTUXExperienceModule = require(RobloxGui.Modules.FTUX.Flags.GetFFlagEnableVRFTUXExperience)
 local IsFTUXExperienceModule = require(RobloxGui.Modules.FTUX.Utility.IsFTUXExperience)
 local PlatformEnumModule = require(RobloxGui.Modules.FTUX.Enums.PlatformEnum)

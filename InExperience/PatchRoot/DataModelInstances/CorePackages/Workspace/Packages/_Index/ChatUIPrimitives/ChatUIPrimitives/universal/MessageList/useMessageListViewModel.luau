@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -37,19 +34,19 @@ local function getRowKey(p1)
 	return p1.id
 end
 
-local Data = {
+local config = {
 	hideWhilePending = true,
 	readiness = ViewRecyclerModule.RecyclableViewReadiness.ReadyOnCommit
 }
 
-local function createItemView(p1, p2)
-	-- upvalues: ViewRecyclerModule (copy), ReactModule (copy), Data (copy)
+local function _(p1, p2)
+	-- upvalues: ViewRecyclerModule (copy), ReactModule (copy), config (copy)
 	return (ViewRecyclerModule.createRecyclableView(function(p3)
 		-- upvalues: ReactModule (upval), p2 (copy), p1 (copy)
 		return ReactModule.createElement(p2, {}, {
 			Item = ReactModule.createElement(p1, { itemSignal = p3.itemSignal })
 		})
-	end, Data))
+	end, config))
 end
 
 local function HeaderFrame(p1)
@@ -57,43 +54,43 @@ local function HeaderFrame(p1)
 	return ReactModule.createElement(ReactModule.Fragment, nil, p1.children)
 end
 
-local HeaderInfo = { kind = "header", id = "$header" }
-local EndSpacerInfo = { kind = "endSpacer", id = "$endSpacer" }
+local config1 = { kind = "header", id = "$header" }
+local config2 = { kind = "endSpacer", id = "$endSpacer" }
 local Component = require(script.Parent.HeaderItem).Component
 local RecyclableView = ViewRecyclerModule.createRecyclableView(function(p1)
 	-- upvalues: ReactModule (copy), HeaderFrame (copy), Component (copy)
 	return ReactModule.createElement(HeaderFrame, {}, {
 		Item = ReactModule.createElement(Component, { itemSignal = p1.itemSignal })
 	})
-end, Data)
+end, config)
 local RecyclableView1 = ViewRecyclerModule.createRecyclableView(function()
 	-- upvalues: ReactModule (copy), FoundationModule (copy)
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full-200",
 		testId = "message-list-end-spacer"
 	})
-end, Data)
+end, config)
 local SystemInlineItemModule1 = if FFlagExpChatMessageListInlineMetricsModule then SystemInlineItemModule else SystemItemModule
-local Data1 = {
+local config3 = {
 	inline = {
 		message = ViewRecyclerModule.createRecyclableView(function(p1)
 			-- upvalues: ReactModule (copy), InlineItemFrameModule (copy), MessageInlineItemModule (copy)
 			return ReactModule.createElement(InlineItemFrameModule, {}, {
 				Item = ReactModule.createElement(MessageInlineItemModule, { itemSignal = p1.itemSignal })
 			})
-		end, Data),
+		end, config),
 		timestamp = ViewRecyclerModule.createRecyclableView(function(p1)
 			-- upvalues: ReactModule (copy), InlineItemFrameModule (copy), TimestampItemModule (copy)
 			return ReactModule.createElement(InlineItemFrameModule, {}, {
 				Item = ReactModule.createElement(TimestampItemModule, { itemSignal = p1.itemSignal })
 			})
-		end, Data),
+		end, config),
 		system = ViewRecyclerModule.createRecyclableView(function(p1)
 			-- upvalues: ReactModule (copy), InlineItemFrameModule (copy), SystemInlineItemModule1 (copy)
 			return ReactModule.createElement(InlineItemFrameModule, {}, {
 				Item = ReactModule.createElement(SystemInlineItemModule1, { itemSignal = p1.itemSignal })
 			})
-		end, Data),
+		end, config),
 		header = RecyclableView
 	},
 	bubble = {
@@ -102,19 +99,19 @@ local Data1 = {
 			return ReactModule.createElement(BubbleItemFrameModule, {}, {
 				Item = ReactModule.createElement(MessageBubbleItemModule, { itemSignal = p1.itemSignal })
 			})
-		end, Data),
+		end, config),
 		timestamp = ViewRecyclerModule.createRecyclableView(function(p1)
 			-- upvalues: ReactModule (copy), BubbleItemFrameModule (copy), TimestampItemModule (copy)
 			return ReactModule.createElement(BubbleItemFrameModule, {}, {
 				Item = ReactModule.createElement(TimestampItemModule, { itemSignal = p1.itemSignal })
 			})
-		end, Data),
+		end, config),
 		system = ViewRecyclerModule.createRecyclableView(function(p1)
 			-- upvalues: ReactModule (copy), BubbleItemFrameModule (copy), SystemItemModule (copy)
 			return ReactModule.createElement(BubbleItemFrameModule, {}, {
 				Item = ReactModule.createElement(SystemItemModule, { itemSignal = p1.itemSignal })
 			})
-		end, Data),
+		end, config),
 		header = RecyclableView,
 		endSpacer = RecyclableView1
 	},
@@ -124,39 +121,39 @@ local Data1 = {
 			return ReactModule.createElement(DiscussionItemFrameModule, {}, {
 				Item = ReactModule.createElement(MessageDiscussionItemModule, { itemSignal = p1.itemSignal })
 			})
-		end, Data),
+		end, config),
 		system = ViewRecyclerModule.createRecyclableView(function(p1)
 			-- upvalues: ReactModule (copy), DiscussionItemFrameModule (copy), SystemItemModule (copy)
 			return ReactModule.createElement(DiscussionItemFrameModule, {}, {
 				Item = ReactModule.createElement(SystemItemModule, { itemSignal = p1.itemSignal })
 			})
-		end, Data),
+		end, config),
 		header = RecyclableView,
 		endSpacer = RecyclableView1
 	}
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SignalsModule (copy), ProjectMessageEnvelopeModule (copy), UsePropSignalModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy), DisplayModule (copy), GroupMessagesModule (copy), SignalsReactModule (copy), Data1 (copy), SizingModule (copy), UseMessageListLayoutModule (copy), IsScrollInputModule (copy), HeaderInfo (copy), EndSpacerInfo (copy), getRowKey (copy), FFlagExpChatMessageListScrollParityModule (copy), UseKeepEndOnResizeModule (copy), CreateResult (copy), ViewRecyclerModule (copy), FIntExpChatMessageListOverscanRowsModule (copy), EndReachedThreshold (copy)
+	-- upvalues: ReactModule (copy), SignalsModule (copy), ProjectMessageEnvelopeModule (copy), UsePropSignalModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy), DisplayModule (copy), GroupMessagesModule (copy), SignalsReactModule (copy), config3 (copy), SizingModule (copy), UseMessageListLayoutModule (copy), IsScrollInputModule (copy), config1 (copy), config2 (copy), getRowKey (copy), FFlagExpChatMessageListScrollParityModule (copy), UseKeepEndOnResizeModule (copy), CreateResult (copy), ViewRecyclerModule (copy), FIntExpChatMessageListOverscanRowsModule (copy), EndReachedThreshold (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), p1 (copy), ProjectMessageEnvelopeModule (upval)
-		local T = {}
+		local t = {}
 		
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: p1 (upval), T (ref), ProjectMessageEnvelopeModule (upval)
-			local T1 = {}
+			-- upvalues: p1 (upval), t (ref), ProjectMessageEnvelopeModule (upval)
+			local t1 = {}
 			local List = {}
 			
 			for _, Source in p1.getMessageEnvelopes(p2) do
-				local Entry = T[Source.stableId]
+				local Entry = t[Source.stableId]
 				local ProjectMessageEnvelopeModuleResult = if Entry == nil or Entry.source ~= Source then ProjectMessageEnvelopeModule(Source) else Entry.rendered
-				T1[Source.stableId] = {
+				t1[Source.stableId] = {
 					source = Source,
 					rendered = ProjectMessageEnvelopeModuleResult
 				}
 				table.insert(List, ProjectMessageEnvelopeModuleResult)
 			end
-			T = T1
+			t = t1
 			
 			return List
 		end)
@@ -168,13 +165,13 @@ return function(p1)
 	local IsNotDiscussion = Mode ~= "discussion"
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), UseMemoResult (copy), UsePropSignalModuleResult2 (copy), GroupMessagesModule (upval), UsePropSignalModuleResult (copy), UsePropSignalModuleResult1 (copy), IsNotDiscussion (copy)
-		local T = {}
+		local t = {}
 		
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: UseMemoResult (upval), UsePropSignalModuleResult2 (upval), GroupMessagesModule (upval), T (ref), UsePropSignalModuleResult (upval), UsePropSignalModuleResult1 (upval), IsNotDiscussion (upval)
+			-- upvalues: UseMemoResult (upval), UsePropSignalModuleResult2 (upval), GroupMessagesModule (upval), t (ref), UsePropSignalModuleResult (upval), UsePropSignalModuleResult1 (upval), IsNotDiscussion (upval)
 			local UseMemoResultResult = UseMemoResult(p2)
-			local UngroupedRowsResult = if UsePropSignalModuleResult2(p2) == false then GroupMessagesModule.ungroupedRows(UseMemoResultResult, T) else GroupMessagesModule.groupMessages(UseMemoResultResult, UsePropSignalModuleResult(p2), UsePropSignalModuleResult1(p2), T, { shouldInsertTimestampRows = IsNotDiscussion })
-			T = UngroupedRowsResult
+			local UngroupedRowsResult = if UsePropSignalModuleResult2(p2) == false then GroupMessagesModule.ungroupedRows(UseMemoResultResult, t) else GroupMessagesModule.groupMessages(UseMemoResultResult, UsePropSignalModuleResult(p2), UsePropSignalModuleResult1(p2), t, { shouldInsertTimestampRows = IsNotDiscussion })
+			t = UngroupedRowsResult
 			
 			return UngroupedRowsResult
 		end)
@@ -186,8 +183,8 @@ return function(p1)
 		IsNotDiscussion
 	})))
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: Mode (copy), Data1 (upval)
-		local Entry = if Mode == "inline" or Mode == "bubble" or Mode == "discussion" then Data1[Mode] else nil
+		-- upvalues: Mode (copy), config3 (upval)
+		local Entry = if Mode == "inline" or Mode == "bubble" or Mode == "discussion" then config3[Mode] else nil
 		
 		if Entry == nil then
 			error("Invalid display mode: " .. tostring(Mode))
@@ -208,7 +205,7 @@ return function(p1)
 	local OnUserScrollInputFunction = p1.onUserScrollInput
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: ScrollBarThickness (copy), ScrollBarInset (copy), ScrollBarColor (copy), OnUserScrollInputFunction (copy), ReactModule (upval), IsScrollInputModule (upval)
-		local Properties = {
+		local config = {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			ScrollBarThickness = ScrollBarThickness,
@@ -217,21 +214,21 @@ return function(p1)
 		}
 		
 		if OnUserScrollInputFunction ~= nil then
-			Properties[ReactModule.Event.InputBegan] = function(_, p2)
+			config[ReactModule.Event.InputBegan] = function(_, p2)
 				-- upvalues: IsScrollInputModule (upval), OnUserScrollInputFunction (copy)
 				if IsScrollInputModule(p2, false) then
 					OnUserScrollInputFunction()
 				end
 			end
 			
-			Properties[ReactModule.Event.InputChanged] = function(_, p2)
+			config[ReactModule.Event.InputChanged] = function(_, p2)
 				-- upvalues: IsScrollInputModule (upval), OnUserScrollInputFunction (copy)
 				if IsScrollInputModule(p2, true) then
 					OnUserScrollInputFunction()
 				end
 			end
 		end
-		return Properties
+		return config
 	end, {
 		ScrollBarThickness,
 		OnUserScrollInputFunction,
@@ -241,14 +238,14 @@ return function(p1)
 	local HasHeader = p1.header ~= nil
 	local IsBubble: boolean = Mode == "bubble" or Mode == "discussion"
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult (copy), HasHeader (copy), IsBubble (copy), HeaderInfo (upval), EndSpacerInfo (upval), getRowKey (upval)
+		-- upvalues: UseSignalStateResult (copy), HasHeader (copy), IsBubble (copy), config1 (upval), config2 (upval), getRowKey (upval)
 		local Copy = if HasHeader or IsBubble then table.clone(UseSignalStateResult) else UseSignalStateResult
 		
 		if HasHeader then
-			table.insert(Copy, 1, HeaderInfo)
+			table.insert(Copy, 1, config1)
 		end
 		if IsBubble then
-			table.insert(Copy, EndSpacerInfo)
+			table.insert(Copy, config2)
 		end
 		return { items = Copy, getItemKey = getRowKey }
 	end, { UseSignalStateResult, HasHeader, IsBubble })
@@ -300,6 +297,8 @@ return function(p1)
 		
 		if UseRefResult1.current == "start" then
 			Current.scrollToStart()
+			
+			return
 		end
 	end, { UseStateResult })
 	local OnCanvasPositionChangedFunction = p1.onCanvasPositionChanged
@@ -308,12 +307,12 @@ return function(p1)
 		if UseStateResult == nil or OnCanvasPositionChangedFunction == nil then
 			return nil
 		else
-			local function report() --[[ Line: 362 | Recovered 1 call inlined by the compiler ]]
+			local function report()
 				-- upvalues: OnCanvasPositionChangedFunction (copy), UseStateResult (copy)
 				OnCanvasPositionChangedFunction(UseStateResult.CanvasPosition)
 			end
 			
-			report()
+			OnCanvasPositionChangedFunction(UseStateResult.CanvasPosition)
 			local Connection = UseStateResult:GetPropertyChangedSignal("CanvasPosition"):Connect(report)
 			
 			return function()

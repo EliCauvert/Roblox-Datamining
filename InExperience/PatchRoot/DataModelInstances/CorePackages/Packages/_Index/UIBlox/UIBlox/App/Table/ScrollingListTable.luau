@@ -1,24 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Core = Parent.Core
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local VirtualizedList = require(Parent1.VirtualizedList).VirtualizedList
 local CryoModule = require(Parent1.Cryo)
 local WithStyleModule = require(Core.Style.withStyle)
-local Config = { selectable = true, size = UDim2.fromScale(1, 1) }
+local config = { selectable = true, size = UDim2.fromScale(1, 1) }
 
 return function(p1)
-	-- upvalues: WithStyleModule (copy), CryoModule (copy), Config (copy), ReactModule (copy), VirtualizedList (copy)
+	-- upvalues: WithStyleModule (copy), CryoModule (copy), config (copy), ReactModule (copy), VirtualizedList (copy)
 	return WithStyleModule(function(p2)
-		-- upvalues: CryoModule (upval), Config (upval), p1 (copy), ReactModule (upval), VirtualizedList (upval)
-		local JoinResult = CryoModule.Dictionary.join(Config, p1)
+		-- upvalues: CryoModule (upval), config (upval), p1 (copy), ReactModule (upval), VirtualizedList (upval)
+		local JoinResult = CryoModule.Dictionary.join(config, p1)
 		local Data = {}
 		local Cells = JoinResult.cells
 		
-		for LayoutOrder, Cell in ipairs(Cells) do
+		for LayoutOrder, cell in ipairs(Cells) do
 			local Text = "Cell " .. LayoutOrder
 			Data[Text] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
@@ -28,7 +25,7 @@ return function(p1)
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Name = Text
 			}, {
-				Content = Cell,
+				Content = cell,
 				Divider = LayoutOrder < #Cells and ReactModule.createElement("Frame", {
 					BorderSizePixel = 0,
 					ZIndex = 100,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -47,6 +44,7 @@ return function(p1, _, p2, _)
 				message = `No surface load timer in page scope for configKey={ConfigKey}`
 			}, p2.appPage)
 		end
+		return
 	elseif Logger then
 		Logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "Missing actionParams",

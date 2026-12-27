@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
+﻿local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
 local Parent = FriendsMenu.Parent
 local Context = FriendsMenu.Context
 local ReactModule = require(Parent.React)
@@ -41,7 +38,7 @@ return function(p1)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseRefResult (copy), ReactModule (upval), UseContextResult (copy), FriendsMenuUserCardModule (upval), UseRefResult1 (copy)
 		UseRefResult.current = {}
-		local Data = {
+		local config = {
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal,
 				Padding = UDim.new(0, 8),
@@ -50,17 +47,17 @@ return function(p1)
 		}
 		local List = {}
 		
-		for UserId, SelectedFriend in pairs(UseContextResult.selectedFriends) do
-			table.insert(List, { userId = UserId, userData = SelectedFriend })
+		for UserId, selectedFriend in pairs(UseContextResult.selectedFriends) do
+			table.insert(List, { userId = UserId, userData = selectedFriend })
 		end
 		table.sort(List, function(A, B): boolean
 			return A.userData.layoutOrder < B.userData.layoutOrder
 		end)
 		
-		for Current, Value in ipairs(List) do
-			local UserId1 = Value.userId
-			local UserData = Value.userData
-			Data["User-" .. tostring(UserId1)] = ReactModule.createElement(FriendsMenuUserCardModule, {
+		for Current, value in ipairs(List) do
+			local UserId1 = value.userId
+			local UserData = value.userData
+			config["User-" .. tostring(UserId1)] = ReactModule.createElement(FriendsMenuUserCardModule, {
 				displayName = UserData.displayName,
 				layoutOrder = UserData.layoutOrder,
 				userId = UserId1,
@@ -75,7 +72,7 @@ return function(p1)
 				end
 			})
 		end
-		return Data
+		return config
 	end, { UseContextResult.selectedFriends })
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult1 (copy), UseLastInputModeResult (copy), UseRefResult (copy), UseFocusGuiObjectResult (copy)

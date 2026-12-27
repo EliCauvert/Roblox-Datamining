@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
+﻿local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
 local NewResult = require(TimeToInteractiveTracker.Logger):new(script.Name)
 local FFlagDebugTimeToInteractiveTrackerModule = require(TimeToInteractiveTracker.Utils.FFlagDebugTimeToInteractiveTracker)
 local _ = require(script.Parent.Parent.types)
@@ -29,16 +26,16 @@ return function(Callback, Callback1)
 			end
 			local List = {}
 			
-			for _, Subphas in Subphases do
-				local NewStartTime = StartTime + Subphas.deltaMs / 1000
-				table.insert(List, if Subphas.name == Subphase.Decode or Subphas.name == Subphase.DataUpdate or Subphas.name == Subphase.TreeBuild then {
-					name = Subphas.name,
+			for _, subphas in Subphases do
+				local NewStartTime = StartTime + subphas.deltaMs / 1000
+				table.insert(List, if subphas.name == Subphase.Decode or subphas.name == Subphase.DataUpdate or subphas.name == Subphase.TreeBuild then {
+					name = subphas.name,
 					timestamp = NewStartTime,
-					deltaMs = Subphas.deltaMs
+					deltaMs = subphas.deltaMs
 				} else {
-					name = Subphas.name,
+					name = subphas.name,
 					timestamp = NewStartTime,
-					deltaMs = Subphas.deltaMs
+					deltaMs = subphas.deltaMs
 				})
 			end
 			return List
@@ -46,13 +43,13 @@ return function(Callback, Callback1)
 		
 		local List1 = {}
 		
-		for _, Value in List do
+		for _, value in List do
 			table.insert(List1, {
-				name = Value.name,
-				id = Value.id,
-				timestamp = StartTime + Value.deltaMs / 1000,
-				deltaMs = Value.deltaMs,
-				subphases = materializeSubphases(Value.subphases)
+				name = value.name,
+				id = value.id,
+				timestamp = StartTime + value.deltaMs / 1000,
+				deltaMs = value.deltaMs,
+				subphases = materializeSubphases(value.subphases)
 			})
 		end
 		Callback1(function(Tbl)
@@ -65,9 +62,8 @@ return function(Callback, Callback1)
 			local Copy = table.clone(Tbl)
 			local Copy1 = table.clone(Entry)
 			local Copy2 = if Copy1.milestones then table.clone(Copy1.milestones) else {}
-			
-			for _, Value in List1 do
-				table.insert(Copy2, Value)
+			for _, value in List1 do
+				table.insert(Copy2, value)
 			end
 			Copy1.milestones = Copy2
 			Copy[p1] = Copy1

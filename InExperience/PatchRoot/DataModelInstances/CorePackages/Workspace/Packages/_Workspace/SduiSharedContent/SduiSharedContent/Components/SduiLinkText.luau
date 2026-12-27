@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -22,11 +19,10 @@ return function(p1)
 		local LinkStyleColor3 = if p1.linkStyle and p1.linkStyle.Color3 then p1.linkStyle.Color3 else UseTokensResult.Color.Content.Link.Color3
 		local Formatted = string.format("rgb(%d, %d, %d)", math.round(LinkStyleColor3.R * 255), math.round(LinkStyleColor3.G * 255), (math.round(LinkStyleColor3.B * 255)))
 		local NoFFlagSduiLinkTextStyleOverrideModule: boolean = not FFlagSduiLinkTextStyleOverrideModule or p1.isLinkBold ~= false
-		local IsIsLinkUnderlined: boolean = if FFlagSduiLinkTextStyleOverrideModule then p1.isLinkUnderlined == true else false
 		local ColorName: string = `<font color="{Formatted}">`
 		local Text1 = "</font>"
 		
-		if IsIsLinkUnderlined then
+		if if FFlagSduiLinkTextStyleOverrideModule then p1.isLinkUnderlined == true else false then
 			ColorName ..= "<u>"
 			Text1 = "</u>" .. Text1
 		end

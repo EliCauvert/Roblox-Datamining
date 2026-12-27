@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-return function(Text: string, p1): string
-	local p2 = p1 or 2
+﻿return function(Text: string, p1): string
+	local P0 = p1 or 2
 	
 	if not string.find(Text, "<.->") then
 		return Text
@@ -11,13 +8,13 @@ return function(Text: string, p1): string
 	local Buffer = table.create(#Parts)
 	local List = {}
 	
-	for _, Part in Parts do
-		local _, EndIndex = string.find(Part, "^[ \t]*")
+	for _, part in Parts do
+		local _, EndIndex = string.find(part, "^[ \t]*")
 		local EndIndex1 = EndIndex or 0
-		local Segment = string.sub(Part, EndIndex1 + 1)
+		local Segment = string.sub(part, EndIndex1 + 1)
 		
 		if not string.find(Segment, "^<") then
-			table.insert(Buffer, string.rep(" ", (math.max(0, EndIndex1 - (if #List > 0 then List[#List] + p2 else 0)))) .. Segment)
+			table.insert(Buffer, string.rep(" ", (math.max(0, EndIndex1 - (if #List > 0 then List[#List] + P0 else 0)))) .. Segment)
 			continue
 		end
 		if string.find(Segment, "^</") then

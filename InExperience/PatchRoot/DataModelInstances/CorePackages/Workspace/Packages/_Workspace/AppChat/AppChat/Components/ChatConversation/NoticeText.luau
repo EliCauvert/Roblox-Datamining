@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local TextService = game:GetService("TextService")
+﻿local TextService = game:GetService("TextService")
 local RoactModule = require(script:FindFirstAncestor("AppChat").Parent.Roact)
 local NoticeText = RoactModule.PureComponent:extend("NoticeText")
 NoticeText.defaultProps = {
@@ -26,7 +23,7 @@ NoticeText.defaultProps = {
 function NoticeText.render(p1)
 	-- upvalues: TextService (copy), RoactModule (copy)
 	local Largest = math.max(0, p1.props.maxWidth - (p1.props.margin.left + p1.props.margin.right))
-	local TextSize = TextService:GetTextSize(p1.props.Text, p1.props.TextSize, p1.props.Font, (Vector2.new(Largest, math.huge)))
+	local TextSize = TextService:GetTextSize(p1.props.Text, p1.props.TextSize, p1.props.Font, (Vector2.new(Largest, 1e999)))
 	
 	return RoactModule.createElement("Frame", {
 		AnchorPoint = p1.props.AnchorPoint,
@@ -59,7 +56,7 @@ function NoticeText.render(p1)
 			TextYAlignment = p1.props.TextYAlignment,
 			Size = UDim2.fromOffset(math.ceil(TextSize.X), (math.ceil(TextSize.Y)))
 		}, {
-			SizeConstraint = RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(Largest, math.huge) })
+			SizeConstraint = RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(Largest, 1e999) })
 		})
 	})
 end

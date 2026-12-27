@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Foundation)
@@ -45,10 +42,10 @@ return function(p1)
 		end, { p1.onSubmitSearch })
 		UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: UseTrendingSearchQueriesModuleResult (copy), UseResult (copy)
-			local T = {}
+			local t = {}
 			
 			for i, Text in UseTrendingSearchQueriesModuleResult do
-				T[i] = {
+				t[i] = {
 					text = Text,
 					onActivated = function()
 						-- upvalues: UseResult (upval), Text (copy), i (copy)
@@ -56,15 +53,15 @@ return function(p1)
 					end
 				}
 			end
-			return T
+			return t
 		end, { UseTrendingSearchQueriesModuleResult, UseResult })
 	else
 		UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: UseTrendingSearchQueriesModuleResult (copy), p1 (copy)
-			local T = {}
+			local t = {}
 			
 			for i, Text in UseTrendingSearchQueriesModuleResult do
-				T[i] = {
+				t[i] = {
 					text = Text,
 					onActivated = function()
 						-- upvalues: p1 (upval), Text (copy)
@@ -72,7 +69,7 @@ return function(p1)
 					end
 				}
 			end
-			return T
+			return t
 		end, { UseTrendingSearchQueriesModuleResult, p1.onSubmitSearch })
 	end
 	return { chips = UseMemoResult }

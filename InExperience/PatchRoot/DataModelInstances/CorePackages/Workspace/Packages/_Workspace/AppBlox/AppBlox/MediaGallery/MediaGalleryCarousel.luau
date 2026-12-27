@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -12,7 +9,7 @@ local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local _ = require(script.Parent.MediaGalleryTypes)
 local _UDim2 = UDim2.fromScale(0.4, 0.512)
 local _UDim2_1 = UDim2.fromScale(0.25, 0.33)
-local Config = {
+local config = {
 	numItemsShown = 3.5,
 	itemAspectRatio = 1.7777777777777777,
 	itemPadding = 16,
@@ -20,8 +17,8 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy), Button (copy), ButtonType (copy), _UDim2 (copy), ImageSetLabel (copy), _UDim2_1 (copy), Images (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), Button (copy), ButtonType (copy), _UDim2 (copy), ImageSetLabel (copy), _UDim2_1 (copy), Images (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.zero)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: JoinResult (copy), UseStateResult2 (copy)
@@ -32,9 +29,7 @@ return function(p1)
 		-- upvalues: JoinResult (copy)
 		if JoinResult.onVideoPlayActivated and JoinResult.items[p2].isYouTubeVideo then
 			return JoinResult.onVideoPlayActivated(p2)
-		elseif not JoinResult.onPreviewActivated then
-			return
-		end
+		elseif not JoinResult.onPreviewActivated then return end
 		return JoinResult.onPreviewActivated(p2)
 	end, {
 		JoinResult.items,
@@ -43,11 +38,11 @@ return function(p1)
 	})
 	local ImageButtons = {}
 	
-	for LayoutOrder, Item in JoinResult.items do
+	for LayoutOrder, item in JoinResult.items do
 		ImageButtons["Item" .. LayoutOrder] = ReactModule.createElement("ImageButton", {
 			LayoutOrder = LayoutOrder,
 			Size = UDim2.fromOffset(UseStateResult.X, UseStateResult.Y),
-			Image = Item.imageId,
+			Image = item.imageId,
 			ScaleType = Enum.ScaleType.Crop,
 			BackgroundTransparency = 1,
 			AutoButtonColor = false,
@@ -57,7 +52,7 @@ return function(p1)
 			end
 		}, {
 			Corner = ReactModule.createElement("UICorner", { CornerRadius = JoinResult.borderRadius }),
-			PlayButton = if Item.isYouTubeVideo then ReactModule.createElement(Button, {
+			PlayButton = if item.isYouTubeVideo then ReactModule.createElement(Button, {
 				buttonType = ButtonType.PrimaryContextual,
 				size = _UDim2,
 				anchorPoint = Vector2.new(0.5, 0.5),
@@ -67,7 +62,7 @@ return function(p1)
 					UseResult1(LayoutOrder)
 				end
 			}) else nil,
-			PlayIcon = if Item.isYouTubeVideo then ReactModule.createElement(ImageSetLabel, {
+			PlayIcon = if item.isYouTubeVideo then ReactModule.createElement(ImageSetLabel, {
 				BackgroundTransparency = 1,
 				ZIndex = 2,
 				Size = _UDim2_1,

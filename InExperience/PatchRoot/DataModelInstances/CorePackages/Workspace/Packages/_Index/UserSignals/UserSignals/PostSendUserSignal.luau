@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SessionService = game:GetService("SessionService")
 local UserSignals = script:FindFirstAncestor("UserSignals")
 local Parent = UserSignals.Parent
 local SessionType = require(Parent.RobloxAppSessionization).SessionType
-local HttpModule = require(Parent.Http)
 local _ = require(Parent.RobloxAppEnums)
-local Url = HttpModule.Url
+local Url = require(Parent.Http).Url
 local _ = require(UserSignals.UserSignalTypes)
 local PostSendUserSignalsModule = require(UserSignals.PostSendUserSignals)
 local SharedFlagsModule = require(Parent.SharedFlags)

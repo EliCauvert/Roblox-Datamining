@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("ShareSheet").Parent
+﻿local Parent = script:FindFirstAncestor("ShareSheet").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Button = FoundationModule.Button
@@ -13,10 +10,6 @@ local InputSize = FoundationModule.Enums.InputSize
 return function(p1)
 	-- upvalues: ReactModule (copy), View (copy), TextInput (copy), InputSize (copy), Button (copy), ButtonVariant (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), UseStateResult (copy)
-		p1.onActivated(UseStateResult)
-	end, { UseStateResult, p1.onActivated })
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-medium size-full-0 auto-y",
@@ -41,7 +34,10 @@ return function(p1)
 			variant = ButtonVariant.Emphasis,
 			isLoading = p1.isLoading,
 			size = InputSize.Medium,
-			onActivated = UseResult,
+			onActivated = ReactModule.useCallback(function()
+				-- upvalues: p1 (copy), UseStateResult (copy)
+				p1.onActivated(UseStateResult)
+			end, { UseStateResult, p1.onActivated }),
 			width = UDim.new(1, 0)
 		})
 	})

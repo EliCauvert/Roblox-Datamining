@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local Parent = script:FindFirstAncestor("AppStartup").Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -31,13 +28,13 @@ local function selectScreenSize(p1)
 	return p1.ScreenSize
 end
 
-local function isKnownLocalizationKey(LocalizationKey): boolean --[[ Line: 37 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: StartupMessageLocalizationKeysModule (copy)
-	return LocalizationKey ~= nil and StartupMessageLocalizationKeysModule[LocalizationKey] == true
+	return p1 ~= nil and StartupMessageLocalizationKeysModule[p1] == true
 end
 
 return function()
-	-- upvalues: UseRoactServiceFunction (copy), AppLinking (copy), AppLogging (copy), ShowStartupMessageOnUnhide (copy), AppAppLifecycleObserverService (copy), AppStartupMessageService (copy), UseSelectorFunction (copy), selectScreenSize (copy), UseDispatchFunction (copy), UseDesignTokensFunction (copy), ReactModule (copy), StartupMessageValidateLocalizationKeys (copy), StartupMessageLocalizationKeysModule (copy), StartupMessageActionButtonEnabledEngineFeature (copy), DashModule (copy), UseLocalizationFunction (copy), LocalizationService (copy), StartupMessagePassOsVersionParams (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), UseAppFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), isKnownLocalizationKey (copy)
+	-- upvalues: UseRoactServiceFunction (copy), AppLinking (copy), AppLogging (copy), ShowStartupMessageOnUnhide (copy), AppAppLifecycleObserverService (copy), AppStartupMessageService (copy), UseSelectorFunction (copy), selectScreenSize (copy), UseDispatchFunction (copy), UseDesignTokensFunction (copy), ReactModule (copy), StartupMessageValidateLocalizationKeys (copy), StartupMessageLocalizationKeysModule (copy), StartupMessageActionButtonEnabledEngineFeature (copy), DashModule (copy), UseLocalizationFunction (copy), LocalizationService (copy), StartupMessagePassOsVersionParams (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), UseAppFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(AppLinking)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppLogging)
 	local UseRoactServiceResult2 = if ShowStartupMessageOnUnhide then UseRoactServiceFunction(AppAppLifecycleObserverService) else nil
@@ -71,25 +68,18 @@ return function()
 	end
 	local StartupMessage = UseRoactServiceResult3:getStartupMessage()
 	local Flag = false
-	
-	if StartupMessageValidateLocalizationKeys and StartupMessage then
+	repeat
+		if not StartupMessageValidateLocalizationKeys or not StartupMessage then break end
 		local TitleLocalizationKey1 = StartupMessage.titleLocalizationKey
-		local Flag1 = false
 		
-		if isKnownLocalizationKey(TitleLocalizationKey1) then
+		if TitleLocalizationKey1 ~= nil and StartupMessageLocalizationKeysModule[TitleLocalizationKey1] == true then
 			local BodyLocalizationKey1 = StartupMessage.bodyLocalizationKey
 			
-			if BodyLocalizationKey1 == nil or StartupMessageLocalizationKeysModule[BodyLocalizationKey1] ~= true then
-				Flag1 = true
-			end
-		else
-			Flag1 = true
+			if BodyLocalizationKey1 ~= nil and StartupMessageLocalizationKeysModule[BodyLocalizationKey1] == true then break end
 		end
-		if Flag1 then
-			StartupMessage = nil
-			Flag = true
-		end
-	end
+		StartupMessage = nil
+		Flag = true
+	until true
 	local NoUseStateResult: boolean = StartupMessage and not UseStateResult or false
 	local StartupMessage1 = StartupMessage or {}
 	local TitleLocalizationKey = StartupMessage1.titleLocalizationKey
@@ -105,10 +95,10 @@ return function()
 	
 	if StartupMessageValidateLocalizationKeys then
 		local FilterResult = DashModule.filter(Links, function(p1): boolean
-			-- upvalues: StartupMessageLocalizationKeysModule (upval), isKnownLocalizationKey (upval)
+			-- upvalues: StartupMessageLocalizationKeysModule (upval)
 			local LocalizationKey = p1.localizationKey
 			
-			return isKnownLocalizationKey(LocalizationKey)
+			return LocalizationKey ~= nil and StartupMessageLocalizationKeysModule[LocalizationKey] == true
 		end)
 		
 		if #FilterResult < #Links then
@@ -156,19 +146,25 @@ return function()
 		UseRoactServiceResult:isURLRegistered(Detail):andThen(function(Result)
 			-- upvalues: UseRoactServiceResult (upval), Detail (copy), AppPage (upval), Title (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateDownFunction (upval)
 			if not Result then
-				local Data = {
+				local config = {
 					name = AppPage.GenericWebPage,
 					detail = Detail,
 					extraProps = { title = Title }
 				}
 				
 				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+					NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+					
+					return
 				else
-					UseDispatchResult(NavigateDownFunction(Data))
+					UseDispatchResult(NavigateDownFunction(config))
+					
+					return
 				end
 			elseif UseRoactServiceResult:isInternalDlicEnabled() then
 				UseRoactServiceResult:detectDeeplinkIntent((UseRoactServiceResult:createInternalDlic(Detail, UseRoactServiceResult.DeepLinkSource.LuaInternal)))
+				
+				return
 			else
 				UseRoactServiceResult:detectURL(Detail)
 			end

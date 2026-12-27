@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local CryoModule = require(Parent.Cryo)
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
@@ -49,6 +46,8 @@ return function(FunnelName, p1, FunnelSessionId, CustomFields)
 			stepName = FunnelStepEntry.stepName,
 			customFields = CustomFields
 		})
+		
+		return
 	else
 		warn(`[Moments] Unknown funnel step '{p3}' for funnel '{FunnelName}'`)
 	end

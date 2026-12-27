@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
 local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
 local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
@@ -35,7 +32,7 @@ PublishAssetPromptApp.validateProps = TModule.strictInterface({
 	resultModalType = if FFlagUseSignalsForPublishAssetPromptModule then TModule.optional(TModule.EnumItem) else nil
 })
 
-local function isGamepadInput(p1): boolean --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: GetInputGroupFunction (copy), InputTypeModule (copy)
 	return GetInputGroupFunction(p1) == InputTypeModule.InputTypeConstants.Gamepad
 end
@@ -55,7 +52,7 @@ function PublishAssetPromptApp.init(p1)
 end
 
 function PublishAssetPromptApp.render(p1)
-	-- upvalues: RoactModule (copy), ResultModalModule (copy), PromptTypeModule (copy), PublishAssetPromptSingleStepModule (copy), PublishAvatarPromptModule (copy), PublishAvatarAssetPromptModule (copy), PublishMakeupLookPromptModule (copy), ExternalEventConnection (copy), UserInputService (copy), GetInputGroupFunction (copy), InputTypeModule (copy), RoactGamepadModule (copy), SelectionCursorProvider (copy), ReactFocusNavigationModule (copy), NewResult (copy), Provider (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), isGamepadInput (copy)
+	-- upvalues: RoactModule (copy), ResultModalModule (copy), PromptTypeModule (copy), PublishAssetPromptSingleStepModule (copy), PublishAvatarPromptModule (copy), PublishAvatarAssetPromptModule (copy), PublishMakeupLookPromptModule (copy), ExternalEventConnection (copy), UserInputService (copy), GetInputGroupFunction (copy), InputTypeModule (copy), RoactGamepadModule (copy), SelectionCursorProvider (copy), ReactFocusNavigationModule (copy), NewResult (copy), Provider (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local Element = if p1.props.resultModalType then RoactModule.createElement(ResultModalModule, { screenSize = p1.state.screenSize }) elseif p1.props.assetInstance then if p1.props.promptType == PromptTypeModule.PublishAssetSingleStep then RoactModule.createElement(PublishAssetPromptSingleStepModule, { screenSize = p1.state.screenSize }) else nil elseif p1.props.promptType == PromptTypeModule.PublishAvatar then RoactModule.createElement(PublishAvatarPromptModule, { screenSize = p1.state.screenSize }) elseif p1.props.promptType == PromptTypeModule.PublishAvatarAsset then RoactModule.createElement(PublishAvatarAssetPromptModule, { screenSize = p1.state.screenSize }) elseif p1.props.promptType == PromptTypeModule.PublishMakeupLook then RoactModule.createElement(PublishMakeupLookPromptModule, { screenSize = p1.state.screenSize }) else nil
 	
 	return if Element == nil then nil else RoactModule.createElement("ScreenGui", {
@@ -68,8 +65,10 @@ function PublishAssetPromptApp.render(p1)
 		LastInputTypeConnection = RoactModule.createElement(ExternalEventConnection, {
 			event = UserInputService.LastInputTypeChanged,
 			callback = function(p2)
-				-- upvalues: p1 (copy), GetInputGroupFunction (upval), InputTypeModule (upval), isGamepadInput (upval)
-				p1:setState({ isGamepad = isGamepadInput(p2) })
+				-- upvalues: p1 (copy), GetInputGroupFunction (upval), InputTypeModule (upval)
+				p1:setState({
+					isGamepad = GetInputGroupFunction(p2) == InputTypeModule.InputTypeConstants.Gamepad
+				})
 			end
 		}),
 		PromptFrame = RoactModule.createElement(RoactGamepadModule.Focusable.Frame, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {

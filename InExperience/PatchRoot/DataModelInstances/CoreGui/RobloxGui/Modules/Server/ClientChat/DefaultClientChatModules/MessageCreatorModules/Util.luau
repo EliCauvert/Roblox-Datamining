@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local Enabled = false
+﻿local v1 = false
 local Success, Result = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserFixOverlappingRtlChatMessages2")
 end)
 
 if Success then
-	Enabled = Result
+	v1 = Result
 end
 local TextService = game:GetService("TextService")
 local Players = game:GetService("Players")
@@ -28,8 +25,8 @@ function Module:GetStringTextBounds(ContentText, p1, TextSize, Vector)
 end
 
 function Module.GetMessageHeight(p1, Label, Frame, p2)
-	-- upvalues: Enabled (ref)
-	local StringTextBounds = p1:GetStringTextBounds(if Enabled then Label.ContentText else Label.Text, Label.Font, Label.TextSize, Vector2.new(p2 or Frame.AbsoluteSize.X, 1000))
+	-- upvalues: v1 (ref)
+	local StringTextBounds = p1:GetStringTextBounds(if v1 then Label.ContentText else Label.Text, Label.Font, Label.TextSize, Vector2.new(p2 or Frame.AbsoluteSize.X, 1000))
 	
 	return if StringTextBounds.Y == math.floor(StringTextBounds.Y) then StringTextBounds.Y else StringTextBounds.Y + 1
 end
@@ -39,25 +36,17 @@ function Module.GetNumberOfSpaces(p1, p2, p3, p4): number
 end
 
 function Module:CreateLeadingSpaces(Count: number): string
-	-- upvalues: Enabled (ref)
-	if Enabled then
-		return "<font dir=\"ltr\">" .. string.rep(" ", Count) .. "</font>"
-	else
-		return string.rep(" ", Count)
-	end
+	-- upvalues: v1 (ref)
+	return if v1 then "<font dir=\"ltr\">" .. string.rep(" ", Count) .. "</font>" else string.rep(" ", Count)
 end
 
 function Module:SanitizeForRichText(Text: string): string
-	-- upvalues: Enabled (ref)
-	if Enabled then
-		return string.gsub(Text, "%p", { ["<"] = "&lt;", [">"] = "&gt;", ["&"] = "&amp;" })
-	else
-		return Text
-	end
+	-- upvalues: v1 (ref)
+	return if v1 then string.gsub(Text, "%p", { ["<"] = "&lt;", [">"] = "&gt;", ["&"] = "&amp;" }) else Text
 end
 
 function Module.CreateBaseMessage(p1, Text, p2, TextSize, TextColor3)
-	-- upvalues: Enabled (ref)
+	-- upvalues: v1 (ref)
 	local FrameFromObjectPool = p1:GetFromObjectPool("Frame")
 	FrameFromObjectPool.Selectable = false
 	FrameFromObjectPool.Size = UDim2.new(1, 0, 0, 18)
@@ -79,7 +68,7 @@ function Module.CreateBaseMessage(p1, Text, p2, TextSize, TextColor3)
 	TextLabelFromObjectPool.ClipsDescendants = true
 	TextLabelFromObjectPool.Text = Text
 	TextLabelFromObjectPool.Visible = true
-	TextLabelFromObjectPool.RichText = if Enabled then true else false
+	TextLabelFromObjectPool.RichText = if v1 then true else false
 	TextLabelFromObjectPool.Parent = FrameFromObjectPool
 	
 	return FrameFromObjectPool, TextLabelFromObjectPool
@@ -119,8 +108,8 @@ function Module.AddNameButtonToBaseMessage(p1, Label, TextColor3, Text, p2)
 end
 
 function Module.AddTranslationButtonToBaseMessage(p1, Label)
-	local FlooredTextSize = math.floor(Label.TextSize * 0.9)
-	local _Vector2 = Vector2.new(FlooredTextSize, FlooredTextSize)
+	local Floored = math.floor(Label.TextSize * 0.9)
+	local _Vector2 = Vector2.new(Floored, Floored)
 	local ImageButtonFromObjectPool = p1:GetFromObjectPool("ImageButton")
 	ImageButtonFromObjectPool.Selectable = false
 	ImageButtonFromObjectPool.Size = UDim2.new(0, _Vector2.X, 0, _Vector2.Y)
@@ -211,6 +200,8 @@ function Module.NameButtonClicked(p1, _, Text)
 				end
 				p1.ChatBar:SetText("/w " .. Text)
 				p1.ChatBar:CaptureFocus()
+				
+				return
 			elseif not p1.ChatBar:IsInCustomState() then
 				p1.ChatBar:SetText("/w " .. Text)
 				p1.ChatBar:CaptureFocus()
@@ -239,11 +230,7 @@ function Module.RegisterChatWindow(p1, ChatWindow)
 end
 
 function Module.GetFromObjectPool(p1, p2)
-	if p1.ObjectPool == nil then
-		return Instance.new(p2)
-	else
-		return p1.ObjectPool:GetInstance(p2)
-	end
+	return if p1.ObjectPool == nil then Instance.new(p2) else p1.ObjectPool:GetInstance(p2)
 end
 
 function Module.RegisterObjectPool(p1, ObjectPool)
@@ -251,48 +238,48 @@ function Module.RegisterObjectPool(p1, ObjectPool)
 end
 
 function Module:CreateFadeFunctions(List)
-	local T = {}
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		T[i] = {}
+	for i, value in pairs(List) do
+		t[i] = {}
 		
-		for i1, Value1 in pairs(Value) do
-			T[i][i1] = {
+		for i1, value1 in pairs(value) do
+			t[i][i1] = {
 				NormalizedExptValue = 1,
-				Target = Value1.FadedIn,
+				Target = value1.FadedIn,
 				Current = i[i1]
 			}
 		end
 	end
 	local function AnimGuiObjects()
-		-- upvalues: T (copy)
-		for i, Value in pairs(T) do
-			for i1, Value1 in pairs(Value) do
-				i[i1] = Value1.Current
+		-- upvalues: t (copy)
+		for i, value in pairs(t) do
+			for i1, value1 in pairs(value) do
+				i[i1] = value1.Current
 			end
 		end
 	end
 	
 	return function(p1, p2)
-		-- upvalues: T (copy), List (copy)
-		for i, Value in pairs(T) do
-			for i1, Value1 in pairs(Value) do
-				Value1.Target = List[i][i1].FadedIn
-				Value1.NormalizedExptValue = p2:NormalizedDefaultExptValueInSeconds(p1)
+		-- upvalues: t (copy), List (copy)
+		for i, value in pairs(t) do
+			for i1, value1 in pairs(value) do
+				value1.Target = List[i][i1].FadedIn
+				value1.NormalizedExptValue = p2:NormalizedDefaultExptValueInSeconds(p1)
 			end
 		end
 	end, function(p3, p4)
-		-- upvalues: T (copy), List (copy)
-		for i, Value in pairs(T) do
-			for i1, Value1 in pairs(Value) do
-				Value1.Target = List[i][i1].FadedOut
-				Value1.NormalizedExptValue = p4:NormalizedDefaultExptValueInSeconds(p3)
+		-- upvalues: t (copy), List (copy)
+		for i, value in pairs(t) do
+			for i1, value1 in pairs(value) do
+				value1.Target = List[i][i1].FadedOut
+				value1.NormalizedExptValue = p4:NormalizedDefaultExptValueInSeconds(p3)
 			end
 		end
 	end, function(p5, p6)
-		-- upvalues: T (copy), AnimGuiObjects (copy)
-		for _, Value in pairs(T) do
-			for _, Mouse in pairs(Value) do
+		-- upvalues: t (copy), AnimGuiObjects (copy)
+		for _, value in pairs(t) do
+			for _, Mouse in pairs(value) do
 				Mouse.Current = p6:Expt(Mouse.Current, Mouse.Target, Mouse.NormalizedExptValue, p5)
 			end
 		end
@@ -312,21 +299,21 @@ function Module:RegisterGuiRoot() end
 return ({
 	new = function()
 		-- upvalues: Module (copy)
-		local Meta = setmetatable({}, Module)
-		Meta.ObjectPool = nil
-		Meta.ChatWindow = nil
-		Meta.DEFAULT_MESSAGE_CREATOR = "UnknownMessage"
-		Meta.MESSAGE_CREATOR_MODULES_VERSION = 1
-		Meta.KEY_MESSAGE_TYPE = "MessageType"
-		Meta.KEY_CREATOR_FUNCTION = "MessageCreatorFunc"
-		Meta.KEY_BASE_FRAME = "BaseFrame"
-		Meta.KEY_BASE_MESSAGE = "BaseMessage"
-		Meta.KEY_UPDATE_TEXT_FUNC = "UpdateTextFunction"
-		Meta.KEY_GET_HEIGHT = "GetHeightFunction"
-		Meta.KEY_FADE_IN = "FadeInFunction"
-		Meta.KEY_FADE_OUT = "FadeOutFunction"
-		Meta.KEY_UPDATE_ANIMATION = "UpdateAnimFunction"
+		local self = setmetatable({}, Module)
+		self.ObjectPool = nil
+		self.ChatWindow = nil
+		self.DEFAULT_MESSAGE_CREATOR = "UnknownMessage"
+		self.MESSAGE_CREATOR_MODULES_VERSION = 1
+		self.KEY_MESSAGE_TYPE = "MessageType"
+		self.KEY_CREATOR_FUNCTION = "MessageCreatorFunc"
+		self.KEY_BASE_FRAME = "BaseFrame"
+		self.KEY_BASE_MESSAGE = "BaseMessage"
+		self.KEY_UPDATE_TEXT_FUNC = "UpdateTextFunction"
+		self.KEY_GET_HEIGHT = "GetHeightFunction"
+		self.KEY_FADE_IN = "FadeInFunction"
+		self.KEY_FADE_OUT = "FadeOutFunction"
+		self.KEY_UPDATE_ANIMATION = "UpdateAnimFunction"
 		
-		return Meta
+		return self
 	end
 }).new()

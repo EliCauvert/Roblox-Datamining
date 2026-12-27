@@ -1,22 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
-local ServicesModule = require(Foundation.Utility.Wrappers.Services)
 local _ = require(Foundation.Components.Types)
 local GetTextBoundsAsyncModule = require(Foundation.Utility.getTextBoundsAsync)
 local NormalizeFontFaceModule = require(Foundation.Utility.normalizeFontFace)
-local RunService = ServicesModule.RunService
-local CeiledXes = {}
+local RunService = require(Foundation.Utility.Wrappers.Services).RunService
+local t = {}
 
 return function(Key, p1: number, p2)
-	-- upvalues: ReactModule (copy), CeiledXes (copy), NormalizeFontFaceModule (copy), GetTextBoundsAsyncModule (copy), RunService (copy)
+	-- upvalues: ReactModule (copy), t (copy), NormalizeFontFaceModule (copy), GetTextBoundsAsyncModule (copy), RunService (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState({ level = 0, key = Key })
 	local Level = if UseStateResult.key == Key then UseStateResult.level else 0
 	local Largest = math.max(p1 - 1, 0)
 	local Text: string = `{p2.Font}|{p2.FontSize}`
-	local CeiledX = CeiledXes[Text] or 0
+	local Entry = t[Text] or 0
 	local UseRefResult = ReactModule.useRef({})
 	local UseRefResult1 = ReactModule.useRef({})
 	ReactModule.useEffect(function()
@@ -31,27 +27,27 @@ return function(Key, p1: number, p2)
 		end
 	end, { Key })
 	local UseResult = ReactModule.useCallback(function(Level1, p3, p4)
-		-- upvalues: CeiledX (copy), Level (copy), Largest (copy), CeiledXes (upval), Text (copy), NormalizeFontFaceModule (upval), p2 (copy), GetTextBoundsAsyncModule (upval), UseStateResult2 (copy), Key (copy)
+		-- upvalues: Entry (copy), Level (copy), Largest (copy), t (upval), Text (copy), NormalizeFontFaceModule (upval), p2 (copy), GetTextBoundsAsyncModule (upval), UseStateResult2 (copy), Key (copy)
 		local Level2: number = Level
 		
-		if Level1 == Level and Level < Largest and (not p4 and p3 <= CeiledX + 1) then
+		if Level1 == Level and Level < Largest and (not p4 and p3 <= Entry + 1) then
 			Level2 = Level + 1
-		elseif Level1 == Level - 1 and CeiledX + 4 < p3 then
+		elseif Level1 == Level - 1 and Entry + 4 < p3 then
 			Level2 = Level - 1
 		end
-		if Level < Level2 and CeiledXes[Text] == nil then
+		if Level < Level2 and t[Text] == nil then
 			local NormalizeFontFaceModuleResult = NormalizeFontFaceModule(p2.Font)
 			local Vector = if typeof(NormalizeFontFaceModuleResult) == "Font" then GetTextBoundsAsyncModule("…", NormalizeFontFaceModuleResult, p2.FontSize or 0) else nil
 			
 			if Vector and Vector.X > 0 then
-				CeiledXes[Text] = math.ceil(Vector.X)
+				t[Text] = math.ceil(Vector.X)
 			end
 		end
 		if Level2 ~= Level then
 			UseStateResult2({ key = Key, level = Level2 })
 		end
 	end, {
-		Key, Level, Largest, CeiledX, Text, p2
+		Key, Level, Largest, Entry, Text, p2
 	})
 	local UseRefResult2 = ReactModule.useRef(UseResult)
 	UseRefResult2.current = UseResult
@@ -69,6 +65,8 @@ return function(Key, p1: number, p2)
 				
 				if X + 1 < Frame.TextBounds.X and Count < 10 then
 					UseRefResult.current[p3] = RunService.Heartbeat:Once(check)
+					
+					return
 				else
 					UseRefResult.current[p3] = nil
 					UseRefResult2.current(p3, X, Frame.TextFits)
@@ -76,21 +74,23 @@ return function(Key, p1: number, p2)
 			end
 			
 			UseRefResult.current[p3] = RunService.Heartbeat:Once(check)
+			
+			return
 		end
 	end, {})
 	ReactModule.useEffect(function()
 		-- upvalues: Level (copy), UseRefResult1 (copy), UseResult1 (copy)
-		for _, Value in { Level - 1, Level } do
-			local CurrentEntry = UseRefResult1.current[Value]
+		for _, value in { Level - 1, Level } do
+			local CurrentEntry = UseRefResult1.current[value]
 			
 			if CurrentEntry and CurrentEntry.Parent then
-				UseResult1(Value, CurrentEntry)
+				UseResult1(value, CurrentEntry)
 			end
 		end
-	end, { Level, Key, CeiledX, UseResult1 })
+	end, { Level, Key, Entry, UseResult1 })
 	
 	return {
-		minWidth = CeiledX,
+		minWidth = Entry,
 		getShrinkRatio = ReactModule.useCallback(function(p3)
 			-- upvalues: Level (copy)
 			return if p3 <= Level then 1000 ^ (Level - p3) else nil

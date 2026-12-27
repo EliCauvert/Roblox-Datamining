@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 21.4ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact08
 local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local AutoScrollPolicyModule = require(ViewRecycler.Core.Enums.AutoScrollPolicy)
@@ -99,7 +96,7 @@ return function(p1)
 			validate(Config)
 		end
 	end
-	local ViewportInfo = nil
+	local Config1 = nil
 	local v2 = nil
 	local Flag1 = nil
 	local Flag2 = nil
@@ -149,8 +146,8 @@ return function(p1)
 		end
 		
 		holdsItemTarget = function(): boolean
-			-- upvalues: ViewportInfo (ref)
-			return ViewportInfo ~= nil and ViewportInfo.kind == "itemTarget"
+			-- upvalues: Config1 (ref)
+			return Config1 ~= nil and Config1.kind == "itemTarget"
 		end
 		
 		edgeHolds = function(): boolean
@@ -168,9 +165,11 @@ return function(p1)
 			local FollowThresholdResult = followThreshold()
 			local v3 = v2
 			
-			if v3 == nil or not (distanceFrom(v3) <= FollowThresholdResult) then
+			if v3 == nil or distanceFrom(v3) > FollowThresholdResult then
 				local FollowedEdgeResult = followedEdge(Config.autoScrollOnChange)
-				hold(if FollowedEdgeResult == nil or not (distanceFrom(FollowedEdgeResult) <= FollowThresholdResult) then nil else FollowedEdgeResult)
+				hold(if FollowedEdgeResult == nil or distanceFrom(FollowedEdgeResult) > FollowThresholdResult then nil else FollowedEdgeResult)
+				
+				return
 			end
 		end
 	else
@@ -221,8 +220,8 @@ return function(p1)
 			end
 			
 			holdsItemTarget = function(): boolean
-				-- upvalues: ViewportInfo (ref)
-				return ViewportInfo ~= nil and ViewportInfo.kind == "itemTarget"
+				-- upvalues: Config1 (ref)
+				return Config1 ~= nil and Config1.kind == "itemTarget"
 			end
 			
 			edgeHolds = function(): boolean
@@ -240,9 +239,11 @@ return function(p1)
 				local FollowThresholdResult = followThreshold()
 				local v3 = v2
 				
-				if v3 == nil or not (distanceFrom(v3) <= FollowThresholdResult) then
+				if v3 == nil or distanceFrom(v3) > FollowThresholdResult then
 					local FollowedEdgeResult = followedEdge(Config.autoScrollOnChange)
-					hold(if FollowedEdgeResult == nil or not (distanceFrom(FollowedEdgeResult) <= FollowThresholdResult) then nil else FollowedEdgeResult)
+					hold(if FollowedEdgeResult == nil or distanceFrom(FollowedEdgeResult) > FollowThresholdResult then nil else FollowedEdgeResult)
+					
+					return
 				end
 			end
 		end
@@ -335,22 +336,22 @@ return function(p1)
 	end
 	
 	local function prepareDataChange(DataSourceChange, p2)
-		-- upvalues: ViewportInfo (ref), projectIndex (upval), findKeyIndex (copy), p1 (copy)
-		local ViewportInfo1 = ViewportInfo
+		-- upvalues: Config1 (ref), projectIndex (upval), findKeyIndex (copy), p1 (copy)
+		local Config = Config1
 		
-		if ViewportInfo1 == nil then return end
-		local IndexHint = ViewportInfo1.indexHint
+		if Config == nil then return end
+		local IndexHint = Config.indexHint
 		
-		for _, Change in DataSourceChange.changes do
-			IndexHint = projectIndex(IndexHint, Change)
+		for _, change in DataSourceChange.changes do
+			IndexHint = projectIndex(IndexHint, change)
 		end
-		ViewportInfo1.indexHint = IndexHint
+		Config.indexHint = IndexHint
 		
-		if ViewportInfo1.kind == "itemTarget" or findKeyIndex(ViewportInfo1.key, IndexHint) ~= nil then return end
+		if Config.kind == "itemTarget" or findKeyIndex(Config.key, IndexHint) ~= nil then return end
 		if p2 ~= nil and p2.viewportLength > 0 then
 			local IndexHint1 = nil
-			for _, Item in p2.items do
-				local Key = Item.key
+			for _, item in p2.items do
+				local Key = item.key
 				local ItemSequence = p1.getItemSequence()
 				IndexHint1 = nil
 				
@@ -362,12 +363,12 @@ return function(p1)
 					break
 				end
 				if IndexHint1 ~= nil then
-					ViewportInfo = {
+					Config1 = {
 						kind = "viewport",
-						key = Item.key,
+						key = item.key,
 						indexHint = IndexHint1,
-						viewportCoordinate = Item.viewportCoordinate,
-						itemLength = Item.itemLength,
+						viewportCoordinate = item.viewportCoordinate,
+						itemLength = item.itemLength,
 						scrollOffset = p2.scrollOffset,
 						viewportLength = p2.viewportLength
 					}
@@ -376,22 +377,22 @@ return function(p1)
 				end
 			end
 		end
-		ViewportInfo = nil
+		Config1 = nil
 	end
 	
 	local function resolve(p3)
-		-- upvalues: ViewportInfo (ref), captureViewport (copy), Viewport (copy), findKeyIndex (copy), DiagnosticsModule (upval), FFlagViewRecyclerReact084 (upval), Config (ref), FFlagViewRecyclerReact08 (upval), p1 (copy)
-		local ViewportInfo1 = ViewportInfo
+		-- upvalues: Config1 (ref), captureViewport (copy), Viewport (copy), findKeyIndex (copy), DiagnosticsModule (upval), FFlagViewRecyclerReact084 (upval), Config (ref), FFlagViewRecyclerReact08 (upval), p1 (copy)
+		local Config2 = Config1
 		
-		if ViewportInfo1 == nil then
-			ViewportInfo = captureViewport(Viewport.getScrollOffset(), nil)
+		if Config2 == nil then
+			Config1 = captureViewport(Viewport.getScrollOffset(), nil)
 			
 			return nil
 		end
-		local KeyIndex = findKeyIndex(ViewportInfo1.key, ViewportInfo1.indexHint)
+		local KeyIndex = findKeyIndex(Config2.key, Config2.indexHint)
 		
 		if KeyIndex == nil then
-			ViewportInfo = captureViewport(Viewport.getScrollOffset(), nil)
+			Config1 = captureViewport(Viewport.getScrollOffset(), nil)
 			
 			return nil
 		end
@@ -399,19 +400,19 @@ return function(p1)
 		local ScrollOffset: number = Viewport.getScrollOffset()
 		local OffsetForItemResultDelta = nil
 		
-		if ViewportInfo1.kind == "itemTarget" then
-			ViewportInfo1.indexHint = KeyIndex
+		if Config2.kind == "itemTarget" then
+			Config2.indexHint = KeyIndex
 			Source = DiagnosticsModule.ScrollCorrectionSource.ProgrammaticScroll
-			OffsetForItemResultDelta = Viewport.offsetForItem(KeyIndex, ViewportInfo1.alignment) - ScrollOffset
+			OffsetForItemResultDelta = Viewport.offsetForItem(KeyIndex, Config2.alignment) - ScrollOffset
 		else
 			if not (if FFlagViewRecyclerReact084 then Config.preserveScrollPositionOnChange elseif FFlagViewRecyclerReact08 then Config.preserveScrollPositionOnChange else p1.shouldPreserveUserPosition()) then
-				ViewportInfo = captureViewport(ScrollOffset, nil)
+				Config1 = captureViewport(ScrollOffset, nil)
 				
 				return nil
 			end
-			ViewportInfo1.indexHint = KeyIndex
+			Config2.indexHint = KeyIndex
 			local StartInsetDelta = p3.startInsetDelta or 0
-			OffsetForItemResultDelta = Viewport.placedItemLayout(KeyIndex).startOffset - ScrollOffset - ViewportInfo1.viewportCoordinate - StartInsetDelta
+			OffsetForItemResultDelta = Viewport.placedItemLayout(KeyIndex).startOffset - ScrollOffset - Config2.viewportCoordinate - StartInsetDelta
 			
 			if p3.preserveStartAnchor and ScrollOffset > 0 then
 				OffsetForItemResultDelta += StartInsetDelta
@@ -419,14 +420,14 @@ return function(p1)
 		end
 		local ClampResultDelta = Viewport.clamp(ScrollOffset + OffsetForItemResultDelta) - ScrollOffset
 		
-		if ViewportInfo1.kind == "viewport" then
+		if Config2.kind == "viewport" then
 			local NewScrollOffset = ScrollOffset + (if math.abs(ClampResultDelta) < 1 then 0 else ClampResultDelta)
 			local PlacedItemLayoutResult = Viewport.placedItemLayout(KeyIndex)
 			local StartOffsetDelta = PlacedItemLayoutResult.startOffset - NewScrollOffset
 			local Length = Viewport.getLength()
-			ViewportInfo = if StartOffsetDelta < Length and StartOffsetDelta + PlacedItemLayoutResult.length > 0 then {
+			Config1 = if StartOffsetDelta < Length and StartOffsetDelta + PlacedItemLayoutResult.length > 0 then {
 				kind = "viewport",
-				key = ViewportInfo1.key,
+				key = Config2.key,
 				indexHint = KeyIndex,
 				viewportCoordinate = StartOffsetDelta,
 				itemLength = PlacedItemLayoutResult.length,
@@ -448,15 +449,17 @@ return function(p1)
 			Config = p3
 		end else nil,
 		setItemTarget = function(Value: number, p3)
-			-- upvalues: p1 (copy), ViewportInfo (ref), ScrollAlignmentModule (upval)
+			-- upvalues: p1 (copy), Config1 (ref), ScrollAlignmentModule (upval)
 			local ItemSequence = p1.getItemSequence()
 			local ItemCount: number = ItemSequence.getItemCount()
 			
 			if ItemCount == 0 then
-				ViewportInfo = nil
+				Config1 = nil
+				
+				return
 			else
 				local ClampedValue = math.clamp(Value, 1, ItemCount)
-				ViewportInfo = {
+				Config1 = {
 					kind = "itemTarget",
 					key = ItemSequence.getItemKey(ClampedValue),
 					indexHint = ClampedValue,
@@ -465,37 +468,37 @@ return function(p1)
 			end
 		end,
 		setViewport = function(ScrollOffset)
-			-- upvalues: ViewportInfo (ref), captureViewport (copy)
-			local ViewportInfo1 = ViewportInfo
+			-- upvalues: Config1 (ref), captureViewport (copy)
+			local Config = Config1
 			
-			if ViewportInfo1 ~= nil and ViewportInfo1.kind == "viewport" then
-				local ViewportCoordinateDelta = ViewportInfo1.viewportCoordinate - (ScrollOffset - ViewportInfo1.scrollOffset)
+			if Config ~= nil and Config.kind == "viewport" then
+				local ViewportCoordinateDelta = Config.viewportCoordinate - (ScrollOffset - Config.scrollOffset)
 				
-				if ViewportCoordinateDelta < ViewportInfo1.viewportLength and ViewportCoordinateDelta + ViewportInfo1.itemLength > 0 then
-					ViewportInfo1.viewportCoordinate = ViewportCoordinateDelta
-					ViewportInfo1.scrollOffset = ScrollOffset
+				if ViewportCoordinateDelta < Config.viewportLength and ViewportCoordinateDelta + Config.itemLength > 0 then
+					Config.viewportCoordinate = ViewportCoordinateDelta
+					Config.scrollOffset = ScrollOffset
 					
 					return
 				end
 			end
-			ViewportInfo = captureViewport(ScrollOffset, nil)
+			Config1 = captureViewport(ScrollOffset, nil)
 		end,
 		observeHost = function(ScrollOffset)
-			-- upvalues: FFlagViewRecyclerReact084 (upval), holdsItemTarget (ref), FFlagViewRecyclerReact08 (upval), ViewportInfo (ref), captureViewport (copy)
-			if if FFlagViewRecyclerReact084 then not holdsItemTarget() elseif FFlagViewRecyclerReact08 then not holdsItemTarget() else ViewportInfo == nil or ViewportInfo.kind == "viewport" then
-				local ViewportInfo1 = ViewportInfo
+			-- upvalues: FFlagViewRecyclerReact084 (upval), holdsItemTarget (ref), FFlagViewRecyclerReact08 (upval), Config1 (ref), captureViewport (copy)
+			if if FFlagViewRecyclerReact084 then not holdsItemTarget() elseif FFlagViewRecyclerReact08 then not holdsItemTarget() else Config1 == nil or Config1.kind == "viewport" then
+				local Config = Config1
 				
-				if ViewportInfo1 ~= nil and ViewportInfo1.kind == "viewport" then
-					local ViewportCoordinateDelta = ViewportInfo1.viewportCoordinate - (ScrollOffset - ViewportInfo1.scrollOffset)
+				if Config ~= nil and Config.kind == "viewport" then
+					local ViewportCoordinateDelta = Config.viewportCoordinate - (ScrollOffset - Config.scrollOffset)
 					
-					if ViewportCoordinateDelta < ViewportInfo1.viewportLength and ViewportCoordinateDelta + ViewportInfo1.itemLength > 0 then
-						ViewportInfo1.viewportCoordinate = ViewportCoordinateDelta
-						ViewportInfo1.scrollOffset = ScrollOffset
+					if ViewportCoordinateDelta < Config.viewportLength and ViewportCoordinateDelta + Config.itemLength > 0 then
+						Config.viewportCoordinate = ViewportCoordinateDelta
+						Config.scrollOffset = ScrollOffset
 						
 						return
 					end
 				end
-				ViewportInfo = captureViewport(ScrollOffset, nil)
+				Config1 = captureViewport(ScrollOffset, nil)
 			end
 		end,
 		scrolledProgrammatically = if FFlagViewRecyclerReact084 then function(p3)
@@ -516,14 +519,14 @@ return function(p1)
 			end
 		end else nil,
 		beginMotion = if FFlagViewRecyclerReact084 then function()
-			-- upvalues: Flag2 (ref), v2 (ref), Flag1 (ref), Flag (ref), holdsItemTarget (ref), ViewportInfo (ref), captureViewport (copy), Viewport (copy)
+			-- upvalues: Flag2 (ref), v2 (ref), Flag1 (ref), Flag (ref), holdsItemTarget (ref), Config1 (ref), captureViewport (copy), Viewport (copy)
 			Flag2 = false
 			v2 = nil
 			Flag1 = false
 			Flag = true
 			
 			if holdsItemTarget() then
-				ViewportInfo = captureViewport(Viewport.getScrollOffset(), nil)
+				Config1 = captureViewport(Viewport.getScrollOffset(), nil)
 			end
 		end else nil,
 		endMotion = if FFlagViewRecyclerReact084 then function()
@@ -531,8 +534,8 @@ return function(p1)
 			Flag = false
 		end else nil,
 		restore = function(p3, ScrollOffset)
-			-- upvalues: findKeyIndex (copy), ViewportInfo (ref), captureViewport (copy)
-			ViewportInfo = captureViewport(ScrollOffset, if p3.anchorKey == nil then nil else findKeyIndex(p3.anchorKey, p3.anchorIndex))
+			-- upvalues: findKeyIndex (copy), Config1 (ref), captureViewport (copy)
+			Config1 = captureViewport(ScrollOffset, if p3.anchorKey == nil then nil else findKeyIndex(p3.anchorKey, p3.anchorIndex))
 		end,
 		snapshotOffset = function(p3)
 			-- upvalues: findKeyIndex (copy), Viewport (copy)
@@ -546,7 +549,7 @@ return function(p1)
 			return p3.fallbackScrollOffset
 		end,
 		preserve = function(p3, Callback: () -> ())
-			-- upvalues: FFlagViewRecyclerReact084 (upval), followedEdge (upval), Config (ref), Flag (ref), distanceFrom (ref), followThreshold (ref), FFlagViewRecyclerReact08 (upval), prepareDataChange (copy), captureEvidence (copy), holdsItemTarget (ref), opensAtInitialEdge (ref), hold (ref), Flag1 (ref), resolve (copy), edgeHolds (ref), Viewport (copy), ViewportInfo (ref), captureViewport (copy)
+			-- upvalues: FFlagViewRecyclerReact084 (upval), followedEdge (upval), Config (ref), Flag (ref), distanceFrom (ref), followThreshold (ref), FFlagViewRecyclerReact08 (upval), prepareDataChange (copy), captureEvidence (copy), holdsItemTarget (ref), opensAtInitialEdge (ref), hold (ref), Flag1 (ref), resolve (copy), edgeHolds (ref), Viewport (copy), Config1 (ref), captureViewport (copy)
 			local DataSourceChange = nil
 			local FollowedEdgeResult = nil
 			local IsDistanceFromResultBelow = nil
@@ -584,24 +587,19 @@ return function(p1)
 					return ResolveResult
 				end
 				local ScrollOffset = Viewport.getScrollOffset()
-				local ViewportInfo1 = ViewportInfo
-				local Flag2 = false
-				
-				if ViewportInfo1 == nil or ViewportInfo1.kind ~= "viewport" then
-					Flag2 = true
-				else
-					local ViewportCoordinateDelta = ViewportInfo1.viewportCoordinate - (ScrollOffset - ViewportInfo1.scrollOffset)
-					
-					if ViewportCoordinateDelta < ViewportInfo1.viewportLength and ViewportCoordinateDelta + ViewportInfo1.itemLength > 0 then
-						ViewportInfo1.viewportCoordinate = ViewportCoordinateDelta
-						ViewportInfo1.scrollOffset = ScrollOffset
-					else
-						Flag2 = true
+				local Config2 = Config1
+				repeat
+					if Config2 ~= nil and Config2.kind == "viewport" then
+						local ViewportCoordinateDelta = Config2.viewportCoordinate - (ScrollOffset - Config2.scrollOffset)
+						
+						if ViewportCoordinateDelta < Config2.viewportLength and ViewportCoordinateDelta + Config2.itemLength > 0 then
+							Config2.viewportCoordinate = ViewportCoordinateDelta
+							Config2.scrollOffset = ScrollOffset
+							break
+						end
 					end
-				end
-				if Flag2 then
-					ViewportInfo = captureViewport(ScrollOffset, nil)
-				end
+					Config1 = captureViewport(ScrollOffset, nil)
+				until true
 				return nil
 			else
 				if not FFlagViewRecyclerReact08 then
@@ -620,24 +618,19 @@ return function(p1)
 					return ResolveResult
 				end
 				local ScrollOffset = Viewport.getScrollOffset()
-				local ViewportInfo2 = ViewportInfo
-				local Flag3 = false
-				
-				if ViewportInfo2 == nil or ViewportInfo2.kind ~= "viewport" then
-					Flag3 = true
-				else
-					local ViewportCoordinateDelta = ViewportInfo2.viewportCoordinate - (ScrollOffset - ViewportInfo2.scrollOffset)
-					
-					if ViewportCoordinateDelta < ViewportInfo2.viewportLength and ViewportCoordinateDelta + ViewportInfo2.itemLength > 0 then
-						ViewportInfo2.viewportCoordinate = ViewportCoordinateDelta
-						ViewportInfo2.scrollOffset = ScrollOffset
-					else
-						Flag3 = true
+				local Config3 = Config1
+				repeat
+					if Config3 ~= nil and Config3.kind == "viewport" then
+						local ViewportCoordinateDelta = Config3.viewportCoordinate - (ScrollOffset - Config3.scrollOffset)
+						
+						if ViewportCoordinateDelta < Config3.viewportLength and ViewportCoordinateDelta + Config3.itemLength > 0 then
+							Config3.viewportCoordinate = ViewportCoordinateDelta
+							Config3.scrollOffset = ScrollOffset
+							break
+						end
 					end
-				end
-				if Flag3 then
-					ViewportInfo = captureViewport(ScrollOffset, nil)
-				end
+					Config1 = captureViewport(ScrollOffset, nil)
+				until true
 				return nil
 			end
 		end,
@@ -658,11 +651,8 @@ return function(p1)
 			
 			if p3.dataChange == nil then
 				local IsLaidOut = IsLaidOutFunction()
-				local EdgeOffsetResult = if p3.contentLengthChanged and v3 ~= nil and edgeHolds() then edgeOffset(v3) else nil
+				local EdgeOffsetResult = if p3.replaced then 0 elseif p3.contentLengthChanged and v3 ~= nil and edgeHolds() then edgeOffset(v3) else nil
 				
-				if p3.replaced then
-					EdgeOffsetResult = 0
-				end
 				if p3.viewportChanged then
 					local KeptDistanceFromEnd = p3.keptDistanceFromEnd
 					
@@ -678,6 +668,7 @@ return function(p1)
 				if IsLaidOut and not Flag and (p3.replaced or p3.viewportChanged or p3.scrollMoved) then
 					observe()
 				end
+				return
 			elseif v3 ~= nil and edgeHolds() then
 				Callback(edgeOffset(v3))
 			end
@@ -698,11 +689,8 @@ return function(p1)
 			
 			if p3.dataChange == nil then
 				local IsLaidOut = IsLaidOutFunction()
-				local EdgeOffsetResult = if p3.contentLengthChanged and v3 ~= nil and edgeHolds() then edgeOffset(v3) else nil
+				local EdgeOffsetResult = if p3.replaced then 0 elseif p3.contentLengthChanged and v3 ~= nil and edgeHolds() then edgeOffset(v3) else nil
 				
-				if p3.replaced then
-					EdgeOffsetResult = 0
-				end
 				if p3.viewportChanged then
 					local KeptDistanceFromEnd = p3.keptDistanceFromEnd
 					
@@ -718,18 +706,19 @@ return function(p1)
 				if IsLaidOut and (p3.replaced or p3.viewportChanged or p3.scrollMoved) then
 					observe()
 				end
+				return
 			elseif v3 ~= nil and edgeHolds() then
 				Callback(edgeOffset(v3))
 			end
 		end else nil,
 		getAnchoredItem = function()
-			-- upvalues: ViewportInfo (ref), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), p1 (copy), v2 (ref), Viewport (copy), ScrollAlignmentModule (upval), Config (ref)
-			local ViewportInfo1 = ViewportInfo
+			-- upvalues: Config1 (ref), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), p1 (copy), v2 (ref), Viewport (copy), ScrollAlignmentModule (upval), Config (ref)
+			local Config2 = Config1
 			
-			if if FFlagViewRecyclerReact084 then ViewportInfo1 ~= nil and ViewportInfo1.kind == "itemTarget" elseif FFlagViewRecyclerReact08 then ViewportInfo1 ~= nil and ViewportInfo1.kind == "itemTarget" else ViewportInfo1 == nil or ViewportInfo1.kind == "viewport" and not p1.shouldPreserveUserPosition() then
-				local IndexHint = if FFlagViewRecyclerReact084 then ViewportInfo1.indexHint elseif FFlagViewRecyclerReact08 then ViewportInfo1.indexHint else nil
+			if if FFlagViewRecyclerReact084 then Config2 ~= nil and Config2.kind == "itemTarget" elseif FFlagViewRecyclerReact08 then Config2 ~= nil and Config2.kind == "itemTarget" else Config2 == nil or Config2.kind == "viewport" and not p1.shouldPreserveUserPosition() then
+				local IndexHint = if FFlagViewRecyclerReact084 then Config2.indexHint elseif FFlagViewRecyclerReact08 then Config2.indexHint else nil
 				
-				return if FFlagViewRecyclerReact084 then if IndexHint == nil then nil else table.freeze({ index = IndexHint, alignment = ViewportInfo1.alignment }) elseif FFlagViewRecyclerReact08 then if IndexHint == nil then nil else table.freeze({ index = IndexHint, alignment = ViewportInfo1.alignment }) else nil
+				return if FFlagViewRecyclerReact084 then if IndexHint == nil then nil else table.freeze({ index = IndexHint, alignment = Config2.alignment }) elseif FFlagViewRecyclerReact08 then if IndexHint == nil then nil else table.freeze({ index = IndexHint, alignment = Config2.alignment }) else nil
 			end
 			local Start = if FFlagViewRecyclerReact084 then v2 else nil
 			
@@ -757,15 +746,11 @@ return function(p1)
 					if Start ~= nil then
 						local ItemCount = p1.getItemSequence().getItemCount()
 						
-						if ItemCount == 0 then
-							return nil
-						else
-							return table.freeze({
-								index = if Start == ScrollAlignmentModule.Start then 1 else ItemCount,
-								alignment = Start
-							})
-						end
-					elseif ViewportInfo1 == nil or not Config.preserveScrollPositionOnChange then
+						return if ItemCount == 0 then nil else table.freeze({
+							index = if Start == ScrollAlignmentModule.Start then 1 else ItemCount,
+							alignment = Start
+						})
+					elseif Config2 == nil or not Config.preserveScrollPositionOnChange then
 						return nil
 					end
 				end
@@ -774,59 +759,47 @@ return function(p1)
 				if Start ~= nil then
 					local ItemCount = p1.getItemSequence().getItemCount()
 					
-					if ItemCount == 0 then
-						return nil
-					else
-						return table.freeze({
-							index = if Start == ScrollAlignmentModule.Start then 1 else ItemCount,
-							alignment = Start
-						})
-					end
-				elseif ViewportInfo1 == nil or not Config.preserveScrollPositionOnChange then
+					return if ItemCount == 0 then nil else table.freeze({
+						index = if Start == ScrollAlignmentModule.Start then 1 else ItemCount,
+						alignment = Start
+					})
+				elseif Config2 == nil or not Config.preserveScrollPositionOnChange then
 					return nil
 				end
 			end
-			local IndexHint = ViewportInfo1.indexHint
+			local IndexHint = Config2.indexHint
 			
-			if FFlagViewRecyclerReact084 then
-				return if IndexHint == nil then nil else table.freeze({
-					index = IndexHint,
-					alignment = ScrollAlignmentModule.Start
-				})
-			elseif FFlagViewRecyclerReact08 then
-				return if IndexHint == nil then nil else table.freeze({
-					index = IndexHint,
-					alignment = ScrollAlignmentModule.Start
-				})
-			elseif IndexHint == nil then
-				return nil
-			else
-				return table.freeze({
-					index = IndexHint,
-					alignment = if ViewportInfo1.kind == "itemTarget" then ViewportInfo1.alignment else ScrollAlignmentModule.Start
-				})
-			end
+			return if FFlagViewRecyclerReact084 then if IndexHint == nil then nil else table.freeze({
+				index = IndexHint,
+				alignment = ScrollAlignmentModule.Start
+			}) elseif FFlagViewRecyclerReact08 then if IndexHint == nil then nil else table.freeze({
+				index = IndexHint,
+				alignment = ScrollAlignmentModule.Start
+			}) elseif IndexHint == nil then nil else table.freeze({
+				index = IndexHint,
+				alignment = if Config2.kind == "itemTarget" then Config2.alignment else ScrollAlignmentModule.Start
+			})
 		end,
 		dataSourceReplaced = if FFlagViewRecyclerReact084 then function()
-			-- upvalues: ViewportInfo (ref), v2 (ref), Flag1 (ref), Flag2 (ref)
-			ViewportInfo = nil
+			-- upvalues: Config1 (ref), v2 (ref), Flag1 (ref), Flag2 (ref)
+			Config1 = nil
 			v2 = nil
 			Flag1 = false
 			Flag2 = true
 		end elseif FFlagViewRecyclerReact08 then function()
-			-- upvalues: ViewportInfo (ref), v2 (ref), Flag1 (ref), Flag2 (ref)
-			ViewportInfo = nil
+			-- upvalues: Config1 (ref), v2 (ref), Flag1 (ref), Flag2 (ref)
+			Config1 = nil
 			v2 = nil
 			Flag1 = false
 			Flag2 = true
 		end else nil,
 		reset = function()
-			-- upvalues: ViewportInfo (ref)
-			ViewportInfo = nil
+			-- upvalues: Config1 (ref)
+			Config1 = nil
 		end,
 		allowsPolicyOffset = if FFlagViewRecyclerReact084 then nil elseif FFlagViewRecyclerReact08 then nil else function(): boolean
-			-- upvalues: ViewportInfo (ref)
-			return ViewportInfo == nil or ViewportInfo.kind == "viewport"
+			-- upvalues: Config1 (ref)
+			return Config1 == nil or Config1.kind == "viewport"
 		end
 	}
 end

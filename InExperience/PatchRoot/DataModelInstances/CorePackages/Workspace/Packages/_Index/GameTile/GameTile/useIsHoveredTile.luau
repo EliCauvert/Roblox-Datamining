@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local GameTile = script:FindFirstAncestor("GameTile")
+﻿local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AppCommonLib)
 local HoverTileCoordinatorModule = require(GameTile.HoverTileCoordinator)
 
-return function(p1, p2, p3, p4)
+return function(p1, HoveredKey, p2, p3)
 	-- upvalues: HoverTileCoordinatorModule (copy), ReactModule (copy)
-	local p5 = p4 or HoverTileCoordinatorModule.default
+	local P3 = p3 or HoverTileCoordinatorModule.default
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
-		-- upvalues: p3 (copy), p2 (copy), UseStateResult2 (copy), p5 (copy)
-		if not p3 then return end
-		local function checkAndUpdateState(HoveredKey) --[[ Line: 31 | Recovered 2 calls inlined by the compiler ]]
-			-- upvalues: p2 (upval), UseStateResult2 (upval)
-			UseStateResult2(HoveredKey ~= nil and HoveredKey == p2)
+		-- upvalues: p2 (copy), HoveredKey (copy), UseStateResult2 (copy), P3 (copy)
+		if not p2 then return end
+		local function _(HoveredKey1)
+			-- upvalues: HoveredKey (upval), UseStateResult2 (upval)
+			UseStateResult2(HoveredKey1 ~= nil and HoveredKey1 == HoveredKey)
 		end
 		
-		local HoveredKey = p5.hoveredKey
-		checkAndUpdateState(HoveredKey)
-		local ChangedConnection = p5.changed:connect(function(Value)
-			-- upvalues: p2 (upval), UseStateResult2 (upval), checkAndUpdateState (copy)
-			checkAndUpdateState(Value)
+		local HoveredKey1 = P3.hoveredKey
+		UseStateResult2(HoveredKey1 ~= nil and HoveredKey1 == HoveredKey)
+		local ChangedConnection = P3.changed:connect(function(HoveredKey1)
+			-- upvalues: HoveredKey (upval), UseStateResult2 (upval)
+			UseStateResult2(HoveredKey1 ~= nil and HoveredKey1 == HoveredKey)
 		end)
 		
 		return function()
@@ -33,20 +30,20 @@ return function(p1, p2, p3, p4)
 				ChangedConnection = nil
 			end
 		end
-	end, { p3, p2, p5 })
+	end, { p2, HoveredKey, P3 })
 	ReactModule.useEffect(function()
-		-- upvalues: p3 (copy), p1 (copy), p5 (copy), p2 (copy)
-		if not p3 then return end
+		-- upvalues: p2 (copy), p1 (copy), P3 (copy), HoveredKey (copy)
+		if not p2 then return end
 		local List = {}
 		
 		if p1.current ~= nil then
 			table.insert(List, p1.current.MouseLeave:Connect(function()
-				-- upvalues: p5 (upval), p2 (upval)
-				p5:cancelHover(p2)
+				-- upvalues: P3 (upval), HoveredKey (upval)
+				P3:cancelHover(HoveredKey)
 			end))
 			table.insert(List, p1.current.MouseEnter:Connect(function()
-				-- upvalues: p5 (upval), p2 (upval)
-				p5:requestHover(p2)
+				-- upvalues: P3 (upval), HoveredKey (upval)
+				P3:requestHover(HoveredKey)
 			end))
 		end
 		return function()
@@ -55,16 +52,16 @@ return function(p1, p2, p3, p4)
 				Connection:Disconnect()
 			end
 		end
-	end, { p2, p1, p3, p5 })
+	end, { HoveredKey, p1, p2, P3 })
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), p5 (copy)
+		-- upvalues: HoveredKey (copy), P3 (copy)
 		return function()
-			-- upvalues: p2 (upval), p5 (upval)
-			if p2 then
-				p5:cancelHover(p2)
+			-- upvalues: HoveredKey (upval), P3 (upval)
+			if HoveredKey then
+				P3:cancelHover(HoveredKey)
 			end
 		end
-	end, { p2, p5 })
+	end, { HoveredKey, P3 })
 	
-	return p3 and UseStateResult
+	return p2 and UseStateResult
 end

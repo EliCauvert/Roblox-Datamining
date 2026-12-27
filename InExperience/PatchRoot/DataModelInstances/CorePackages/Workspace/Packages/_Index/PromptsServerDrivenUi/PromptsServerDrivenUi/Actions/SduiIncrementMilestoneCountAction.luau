@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local PromptsServerDrivenUi = script:FindFirstAncestor("PromptsServerDrivenUi")
+﻿local PromptsServerDrivenUi = script:FindFirstAncestor("PromptsServerDrivenUi")
 local SduiCoreSystemModule = require(PromptsServerDrivenUi.Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiParseHelpers = SduiCoreSystemModule.SduiParseHelpers
@@ -29,6 +26,8 @@ return function(p1, _, p2)
 				message = "incrementMilestoneCount failed: " .. SduiParseHelpers.stringifyValue(Err)
 			}, p2.appPage)
 		end)
+		
+		return
 	else
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			name = "IncrementMilestoneCount",

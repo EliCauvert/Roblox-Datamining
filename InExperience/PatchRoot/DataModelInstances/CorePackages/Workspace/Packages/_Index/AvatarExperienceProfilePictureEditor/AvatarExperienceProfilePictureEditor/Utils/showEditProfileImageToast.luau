@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local ToastRoduxModule = require(AvatarExperienceProfilePictureEditor.Parent.ToastRodux)
 local TextKeysModule = require(AvatarExperienceProfilePictureEditor.Common.TextKeys)
 local ToastType = ToastRoduxModule.Enums.ToastType
 local SetCurrentToastMessageFunction = ToastRoduxModule.Actions.SetCurrentToastMessage
-local Data = {
+local config = {
 	toastMessage = "Feature.Profile.Heading.ProfilePictureSaved",
 	isLocalized = false,
 	toastType = ToastType.SuccessConfirmation
 }
-local Data1 = {
+local config1 = {
 	isLocalized = false,
 	toastMessage = TextKeysModule.SaveFailed,
 	toastType = ToastType.NetworkingError
@@ -19,11 +16,11 @@ local Data1 = {
 
 return {
 	showSaveSuccessToast = function(Callback: (any) -> ())
-		-- upvalues: SetCurrentToastMessageFunction (copy), Data (copy)
-		Callback(SetCurrentToastMessageFunction(Data))
+		-- upvalues: SetCurrentToastMessageFunction (copy), config (copy)
+		Callback(SetCurrentToastMessageFunction(config))
 	end,
 	showSaveFailureToast = function(Callback: (any) -> ())
-		-- upvalues: SetCurrentToastMessageFunction (copy), Data1 (copy)
-		Callback(SetCurrentToastMessageFunction(Data1))
+		-- upvalues: SetCurrentToastMessageFunction (copy), config1 (copy)
+		Callback(SetCurrentToastMessageFunction(config1))
 	end
 }

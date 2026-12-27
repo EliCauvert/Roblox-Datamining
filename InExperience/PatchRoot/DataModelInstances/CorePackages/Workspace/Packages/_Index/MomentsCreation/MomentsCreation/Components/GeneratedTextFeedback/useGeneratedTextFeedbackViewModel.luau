@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
-local UseLocalization = LocalizationModule.Hooks.useLocalization
+local UseLocalization = require(Parent.Localization).Hooks.useLocalization
 local UseStateFunction = ReactModule.useState
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local GetCreationFlowStoreModule = require(MomentsCreation.Stores.GetCreationFlowStore)
@@ -18,20 +14,20 @@ local _ = require(script.Parent.GeneratedTextFeedbackView)
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
-local Config = {
+local config = {
 	disclosure = "Feature.Moments.Description.GenerateTextFeedbackDisclosure"
 }
 
-local function fireFeedbackEvent(EditingFlowGenerateTextFeedbackThumbsDownNotHelpful) --[[ Line: 36 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), MakeCreationEventFieldsModule (copy)
-	FireAnalyticsEventModule(EditingFlowGenerateTextFeedbackThumbsDownNotHelpful, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
+	FireAnalyticsEventModule(p1, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
 end
 
 return function(p1)
-	-- upvalues: GetCreationFlowStoreModule (copy), UseCreationControllerModule (copy), UseLocalization (copy), Config (copy), UseSignalStateFunction (copy), UseStateFunction (copy), EventNames (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), MakeCreationEventFieldsModule (copy), fireFeedbackEvent (copy)
+	-- upvalues: GetCreationFlowStoreModule (copy), UseCreationControllerModule (copy), UseLocalization (copy), config (copy), UseSignalStateFunction (copy), UseStateFunction (copy), EventNames (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), MakeCreationEventFieldsModule (copy)
 	local CreationFlowStoreModule = GetCreationFlowStoreModule(false)
 	local UseCreationControllerModuleResult = UseCreationControllerModule()
-	local Success, Result = pcall(UseLocalization, Config)
+	local Success, Result = pcall(UseLocalization, config)
 	local Result1 = if Success then Result else {}
 	local UseSignalStateResult = UseSignalStateFunction(CreationFlowStoreModule.getGeneratedDescription)
 	local UseStateResult, UseStateResult2 = UseStateFunction(nil)
@@ -44,11 +40,13 @@ return function(p1)
 		selectedAction = UseStateResult,
 		showReasonDialog = UseStateResult1,
 		onThumbsUp = function()
-			-- upvalues: UseStateResult (copy), UseStateResult2 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy), fireFeedbackEvent (upval)
+			-- upvalues: UseStateResult (copy), UseStateResult2 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
 			if UseStateResult ~= "thumbs_up" then
 				UseStateResult2("thumbs_up")
-				fireFeedbackEvent(EventNames.EditingFlowGenerateTextFeedbackThumbsUp)
+				FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsUp, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
 				UseCreationControllerModuleResult.submitGeneratedTextFeedback("thumbs_up")
+				
+				return
 			end
 		end,
 		onThumbsDown = function()
@@ -56,17 +54,17 @@ return function(p1)
 			UseStateResult2_1(true)
 		end,
 		onNotHelpful = function()
-			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy), fireFeedbackEvent (upval)
+			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
 			UseStateResult2("thumbs_down")
 			UseStateResult2_1(false)
-			fireFeedbackEvent(EventNames.EditingFlowGenerateTextFeedbackThumbsDownNotHelpful)
+			FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsDownNotHelpful, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
 			UseCreationControllerModuleResult.submitGeneratedTextFeedback("not_helpful")
 		end,
 		onPolicyViolation = function()
-			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy), fireFeedbackEvent (upval)
+			-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), EventNames (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), MakeCreationEventFieldsModule (upval), UseCreationControllerModuleResult (copy)
 			UseStateResult2("thumbs_down")
 			UseStateResult2_1(false)
-			fireFeedbackEvent(EventNames.EditingFlowGenerateTextFeedbackThumbsDownPolicy)
+			FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFeedbackThumbsDownPolicy, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
 			UseCreationControllerModuleResult.submitGeneratedTextFeedback("policy_violation")
 		end,
 		onDismissDialog = function()

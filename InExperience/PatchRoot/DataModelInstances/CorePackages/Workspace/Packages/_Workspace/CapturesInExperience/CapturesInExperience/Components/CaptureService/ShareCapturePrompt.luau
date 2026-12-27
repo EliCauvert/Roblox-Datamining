@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
-local FoundationModule = require(Parent1.Foundation)
 local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
 local RoactUtilsModule = require(Parent1.RoactUtils)
 local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
 local UIBloxModule = require(Parent1.UIBlox)
-local View = FoundationModule.View
+local View = require(Parent1.Foundation).View
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
 local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)
@@ -63,14 +59,10 @@ return function(p1)
 		IsVideoCapture
 	})
 	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Frame.AbsoluteSize)
-	end, { UseStateResult2 })
-	local UseResult1 = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(Frame.AbsoluteSize)
 	end, { UseStateResult2_1 })
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: IsU13LocalSavePrompt (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), IsVideoCapture (copy), UseDispatchResult (copy), ShareCapturePromptFinishedModule (upval), p1 (copy)
 		if not IsU13LocalSavePrompt then
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.ShareCapturePromptAccepted)
@@ -84,7 +76,7 @@ return function(p1)
 		UseAnalyticsModuleResult.fireEvent, UseDispatchResult, IsU13LocalSavePrompt,
 		IsVideoCapture, p1.promptData, p1.promptId
 	})
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: IsU13LocalSavePrompt (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), IsVideoCapture (copy), UseDispatchResult (copy), ShareCapturePromptFinishedModule (upval), p1 (copy)
 		if not IsU13LocalSavePrompt then
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.ShareCapturePromptRejected)
@@ -98,22 +90,18 @@ return function(p1)
 		UseAnalyticsModuleResult.fireEvent, UseDispatchResult, IsU13LocalSavePrompt,
 		IsVideoCapture, p1.promptData, p1.promptId
 	})
-	local UseResult4 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStateResult2_2 (copy)
-		UseStateResult2_2(p2.Resolution)
-	end, { UseStateResult2_2 })
 	
 	return ReactModule.createElement(InteractiveAlert, {
 		isMiddleContentFocusable = false,
 		bodyText = SaveBodyText,
 		buttonStackInfo = ReactModule.useMemo(function()
-			-- upvalues: UseResult3 (copy), UseLocalizationResult (copy), ButtonType (upval), NoEnableInputDelayed (copy), UseResult2 (copy), SaveYes (copy)
+			-- upvalues: UseResult2 (copy), UseLocalizationResult (copy), ButtonType (upval), NoEnableInputDelayed (copy), UseResult1 (copy), SaveYes (copy)
 			return {
 				buttons = {
 					{
 						isDefaultChild = true,
 						props = {
-							onActivated = UseResult3,
+							onActivated = UseResult2,
 							text = UseLocalizationResult.no
 						}
 					},
@@ -124,7 +112,7 @@ return function(p1)
 							delayInputSeconds = 2,
 							enableInputDelayed = NoEnableInputDelayed,
 							isDelayedInput = NoEnableInputDelayed,
-							onActivated = UseResult2,
+							onActivated = UseResult1,
 							text = SaveYes
 						}
 					}
@@ -133,18 +121,18 @@ return function(p1)
 		end, {
 			NoEnableInputDelayed,
 			UseLocalizationResult,
+			UseResult1,
 			UseResult2,
-			UseResult3,
 			SaveYes
 		}),
 		middleContent = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseScreenSizeResult (copy), ReactModule (upval), View (upval), UseResult1 (copy), CapturePromptItemModule (upval), Content (copy)
+			-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseScreenSizeResult (copy), ReactModule (upval), View (upval), UseResult (copy), CapturePromptItemModule (upval), Content (copy)
 			return ReactModule.createElement(View, {
 				Size = UDim2.new(1, 0, 0, 200),
 				sizeConstraint = {
-					MaxSize = Vector2.new(math.huge, UseScreenSizeResult.Y - 80 - (UseStateResult.Y - UseStateResult1.Y))
+					MaxSize = Vector2.new(1e999, UseScreenSizeResult.Y - 80 - (UseStateResult.Y - UseStateResult1.Y))
 				},
-				onAbsoluteSizeChanged = UseResult1
+				onAbsoluteSizeChanged = UseResult
 			}, {
 				CapturePromptItem = ReactModule.createElement(CapturePromptItemModule, {
 					isSelected = true,
@@ -157,10 +145,16 @@ return function(p1)
 			UseStateResult,
 			Content,
 			UseStateResult1,
-			UseResult4,
+			ReactModule.useCallback(function(p2)
+				-- upvalues: UseStateResult2_2 (copy)
+				UseStateResult2_2(p2.Resolution)
+			end, { UseStateResult2_2 }),
 			UseStateResult3
 		}),
-		onAbsoluteSizeChanged = UseResult,
+		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+			-- upvalues: UseStateResult2 (copy)
+			UseStateResult2(Frame.AbsoluteSize)
+		end, { UseStateResult2 }),
 		position = UDim2.fromScale(0.5, 0.5),
 		screenSize = UseScreenSizeResult,
 		title = SaveTitle

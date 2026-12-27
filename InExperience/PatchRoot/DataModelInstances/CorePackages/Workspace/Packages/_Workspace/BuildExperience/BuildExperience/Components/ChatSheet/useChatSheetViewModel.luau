@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
@@ -49,12 +46,12 @@ local UseChatSheetFundingRecoveryModule = require(BuildExperience.Components.Cha
 
 local function noop() end
 
-local function getAttachmentSurface(): string --[[ Line: 86 | Recovered 4 calls inlined by the compiler ]]
+local function _(): string
 	return if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet"
 end
 
 return function(p1)
-	-- upvalues: noop (copy), GetAssistantBuildStoreModule (copy), SignalsReactModule (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), GetIsBottomSheetModule (copy), ReactModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), ResponsiveModule (copy), UseChatSessionCoreModule (copy), FFlagBuildExperiencePromptQueueModule (copy), UsePromptQueueModule (copy), FFlagBuildExperienceInGameShellComposer (copy), UseKeepComposerFocusOnSendModule (copy), GetPromptQueueViewKeyModule (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), UseBuildPromptDraftModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceInstanceSelection (copy), GetPlayButtonStoreModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildExperienceAnalytics (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), UseIsNewBuildUserModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), getAttachmentSurface (copy)
+	-- upvalues: noop (copy), GetAssistantBuildStoreModule (copy), SignalsReactModule (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), GetIsBottomSheetModule (copy), ReactModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), ResponsiveModule (copy), UseChatSessionCoreModule (copy), FFlagBuildExperiencePromptQueueModule (copy), UsePromptQueueModule (copy), FFlagBuildExperienceInGameShellComposer (copy), UseKeepComposerFocusOnSendModule (copy), GetPromptQueueViewKeyModule (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), UseBuildPromptDraftModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceInstanceSelection (copy), GetPlayButtonStoreModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildExperienceAnalytics (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), UseIsNewBuildUserModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy)
 	local OnClose = p1.onClose or noop
 	local NoIsOpen = p1.isOpen == nil or p1.isOpen
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetAssistantBuildStoreModule().getIsDisabled)
@@ -71,21 +68,20 @@ return function(p1)
 	local PlaceId = p1.placeId or CurrentExperienceProjectModule.placeId
 	local ChatPermissions = nil
 	local NoCanEditOnBuild = false
-	local Enabled = false
+	local v2 = false
 	
 	if FFlagBuildCheckGamePermissionsModule then
 		local UseGamePermissionsModuleResult, UseGamePermissionsModuleResult2 = UseGamePermissionsModule({ universeId = UniverseId })
 		ChatPermissions = UseGamePermissionsModuleResult
 		NoCanEditOnBuild = not UseGamePermissionsModuleResult.canEditOnBuild
-		Enabled = UseGamePermissionsModuleResult2
+		v2 = UseGamePermissionsModuleResult2
 	end
-	local IsAutoFocusComposer = p1.autoFocusComposer == true
 	local IsUsePreferredInputResultMatch = ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Pointer
 	local UseChatSessionCoreModuleResult = UseChatSessionCoreModule({
 		universeId = UniverseId,
 		placeId = PlaceId,
 		sessionId = p1.sessionId,
-		autoFocusComposer = IsAutoFocusComposer or IsUsePreferredInputResultMatch,
+		autoFocusComposer = p1.autoFocusComposer == true or IsUsePreferredInputResultMatch,
 		focusComposerWhen = NoIsOpen,
 		hydrateHistoryWhen = NoIsOpen,
 		sendMessageWhen = not NoCanEditOnBuild,
@@ -116,7 +112,6 @@ return function(p1)
 	end
 	if FFlagBuildExperienceInGameShellComposer and FFlagBuildExperiencePromptQueueModule then
 		local OnPromptQueueChangedFunction = p1.onPromptQueueChanged
-		local PromptQueueViewKeyModule = GetPromptQueueViewKeyModule(Tbl)
 		local UseRefResult = ReactModule.useRef(Tbl)
 		UseRefResult.current = Tbl
 		local UseResult = ReactModule.useCallback(function(p2)
@@ -130,21 +125,21 @@ return function(p1)
 		ReactModule.useEffect(function()
 			-- upvalues: OnPromptQueueChangedFunction (copy), Tbl (ref), UseResult (copy)
 			if OnPromptQueueChangedFunction ~= nil then
-				local v2 = nil
+				local v3 = nil
 				
 				if Tbl ~= nil and (#Tbl.items > 0 or Tbl.isDispatching == true) then
-					v2 = Tbl
+					v3 = Tbl
 					
 					if Tbl.onEdit ~= nil then
 						local Copy = table.clone(Tbl)
 						Copy.onEdit = UseResult
-						v2 = Copy
+						v3 = Copy
 					end
 				end
-				OnPromptQueueChangedFunction(v2)
+				OnPromptQueueChangedFunction(v3)
 			end
 		end, {
-			PromptQueueViewKeyModule, OnPromptQueueChangedFunction, UseResult,
+			GetPromptQueueViewKeyModule(Tbl), OnPromptQueueChangedFunction, UseResult,
 			if Tbl == nil then nil else Tbl.onRemove,
 			if Tbl == nil then nil else Tbl.onEdit ~= nil,
 			if Tbl == nil then nil else Tbl.onSteer,
@@ -153,19 +148,19 @@ return function(p1)
 		})
 	end
 	if FFlagBuildExperienceInGameShellComposer then
-		local A = #UseChatSessionCoreModuleResult.composerImages + #UseChatSessionCoreModuleResult.composerResourceAttachments
+		local v3 = #UseChatSessionCoreModuleResult.composerImages + #UseChatSessionCoreModuleResult.composerResourceAttachments
 		local OnComposerAttachmentCountChangedFunction = p1.onComposerAttachmentCountChanged
 		ReactModule.useEffect(function()
-			-- upvalues: OnComposerAttachmentCountChangedFunction (copy), A (copy)
+			-- upvalues: OnComposerAttachmentCountChangedFunction (copy), v3 (copy)
 			if OnComposerAttachmentCountChangedFunction ~= nil then
-				OnComposerAttachmentCountChangedFunction(A)
+				OnComposerAttachmentCountChangedFunction(v3)
 			end
-		end, { A, OnComposerAttachmentCountChangedFunction })
+		end, { v3, OnComposerAttachmentCountChangedFunction })
 	end
 	local UseBuildModelSelectionModuleResult = if FFlagBuildExperienceModelPickerModule then UseBuildModelSelectionModule(UniverseId, p1.modelSelectionDraftId, p1.modelPicker, UseChatSessionCoreModuleResult.modelSessionModels, UseChatSessionCoreModuleResult.hasPreparedModelSession, UseChatSessionCoreModuleResult.internalTesting) else nil
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule then
-		UseBuildPromptDraftModule(UniverseId, p1.sessionId, UseChatSessionCoreModuleResult.setPrefilledComposerText, UseChatSessionCoreModuleResult.sendMessage, NoIsOpen and not UseSignalStateResult, if FFlagBuildExperienceDeveloperProductContextModule then UseChatSessionCoreModuleResult else nil, if FFlagBuildChatAttachmentTelemetryModule then getAttachmentSurface() else nil)
+		UseBuildPromptDraftModule(UniverseId, p1.sessionId, UseChatSessionCoreModuleResult.setPrefilledComposerText, UseChatSessionCoreModuleResult.sendMessage, NoIsOpen and not UseSignalStateResult, if FFlagBuildExperienceDeveloperProductContextModule then UseChatSessionCoreModuleResult else nil, if FFlagBuildChatAttachmentTelemetryModule then if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet" else nil)
 	end
 	local ChatSheetPlaytestCta = UseChatPlaytestFooterModule(UseChatSessionCoreModuleResult, "ChatSheetPlaytestCta")
 	
@@ -173,11 +168,11 @@ return function(p1)
 		local PlayButtonStoreModule = GetPlayButtonStoreModule()
 		local UseSignalStateResult2 = SignalsReactModule.useSignalState(PlayButtonStoreModule.getPendingResourceAttachment)
 		ReactModule.useEffect(function()
-			-- upvalues: UseSignalStateResult2 (copy), ChatTypesModule (upval), UseChatSessionCoreModuleResult (copy), FFlagBuildChatAttachmentTelemetryModule (upval), PlayButtonStoreModule (copy), getAttachmentSurface (upval)
+			-- upvalues: UseSignalStateResult2 (copy), ChatTypesModule (upval), UseChatSessionCoreModuleResult (copy), FFlagBuildChatAttachmentTelemetryModule (upval), PlayButtonStoreModule (copy)
 			if UseSignalStateResult2 == nil then return end
 			if UseChatSessionCoreModuleResult.findComposerResourceAttachmentIndexByUri((ChatTypesModule.getResourceAttachmentUri(UseSignalStateResult2))) == nil then
 				if FFlagBuildChatAttachmentTelemetryModule then
-					UseChatSessionCoreModuleResult.addComposerResourceAttachment(UseSignalStateResult2, getAttachmentSurface())
+					UseChatSessionCoreModuleResult.addComposerResourceAttachment(UseSignalStateResult2, if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet")
 				else
 					UseChatSessionCoreModuleResult.addComposerResourceAttachment(UseSignalStateResult2)
 				end
@@ -192,7 +187,7 @@ return function(p1)
 	if FFlagBuildExperienceInGameCaptureToChat then
 		local UseRefResult1 = ReactModule.useRef(nil)
 		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseRefResult1 (copy), UseChatSessionCoreModuleResult (copy), GetRemainingImageAttachmentsModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval), getAttachmentSurface (upval)
+			-- upvalues: p1 (copy), UseRefResult1 (copy), UseChatSessionCoreModuleResult (copy), GetRemainingImageAttachmentsModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval)
 			if p1.captureToAttach == nil or UseRefResult1.current == p1.captureToAttach then return end
 			UseRefResult1.current = p1.captureToAttach
 			local Copy = table.clone(UseChatSessionCoreModuleResult.composerImages)
@@ -203,7 +198,7 @@ return function(p1)
 			table.insert(Copy, { capture = p1.captureToAttach })
 			
 			if FFlagBuildChatAttachmentTelemetryModule then
-				UseChatSessionCoreModuleResult.setComposerImages(Copy, getAttachmentSurface())
+				UseChatSessionCoreModuleResult.setComposerImages(Copy, if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet")
 			else
 				UseChatSessionCoreModuleResult.setComposerImages(Copy)
 			end
@@ -275,7 +270,7 @@ return function(p1)
 		end
 	end
 	return {
-		dictationSurface = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then getAttachmentSurface() else nil,
+		dictationSurface = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet" else nil,
 		getDictationTelemetryGranularity = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then UseDictationTelemetryGranularityModule(UniverseId, PlaceId, UseChatSessionCoreModuleResult.currentSessionId or p1.sessionId) else nil,
 		isOpen = NoIsOpen,
 		creatorCreditRecovery = if FFlagBuildExperienceModelPickerModule then UseChatSheetFundingRecoveryModule(UseChatSessionCoreModuleResult, UseBuildModelSelectionModuleResult, UniverseId, PlaceId, p1.sessionId, NoIsOpen) else nil,
@@ -290,7 +285,7 @@ return function(p1)
 		clockBinding = UseChatSessionCoreModuleResult.clockBinding,
 		onPlaytest = ChatSheetPlaytestCta.onPlaytest,
 		isPlaytestLoading = ChatSheetPlaytestCta.isPlaytestLoading,
-		isHistoryLoading = UseChatSessionCoreModuleResult.isHistoryLoading or Enabled,
+		isHistoryLoading = UseChatSessionCoreModuleResult.isHistoryLoading or v2,
 		isNewBuildUser = if FFlagBuildExperienceFTUXLandingCardModule then UseIsNewBuildUserModule() else nil,
 		scrollingFrameRef = UseChatSessionCoreModuleResult.setScrollingFrame,
 		anchorScrollToInstance = UseChatSessionCoreModuleResult.anchorScrollToInstance,

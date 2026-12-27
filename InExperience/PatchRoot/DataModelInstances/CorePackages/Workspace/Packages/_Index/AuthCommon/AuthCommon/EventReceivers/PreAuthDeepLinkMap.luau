@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local GetFFlagEnableUnifiedWebViewsFunction = require(Parent.SharedFlags).GetFFlagEnableUnifiedWebViews
 local HttpService = game:GetService("HttpService")
@@ -15,20 +12,20 @@ local LaunchContext = require(Parent.AppStartup).Enums.LaunchContext
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local EnableAccountRecoveryPreAuthDeepLink2 = game:DefineFastFlag("EnableAccountRecoveryPreAuthDeepLink2", true)
 local WaitAfterCloseChallengeWebViewSeconds = game:DefineFastInt("WaitAfterCloseChallengeWebViewSeconds", 500)
-local Module = {
+local PreAuthDeepLinkMapModule = {
 	{
 		regexPattern = "roblox.*//testing/preauth.*",
 		preauthOnly = false,
 		handler = function(List, List1): boolean
 			print("preauth deeplink example called with query params:")
 			
-			for i, Value in pairs(List) do
-				print(i, "=", Value)
+			for i, value in pairs(List) do
+				print(i, "=", value)
 			end
 			print("context:")
 			
-			for i1, Value1 in pairs(List1) do
-				print(i1, "=", Value1)
+			for i1, value1 in pairs(List1) do
+				print(i1, "=", value1)
 			end
 			return true
 		end
@@ -36,7 +33,7 @@ local Module = {
 }
 
 if game:DefineFastFlag("EnableJoinV2PreAuthDeepLink", false) then
-	table.insert(Module, {
+	table.insert(PreAuthDeepLinkMapModule, {
 		regexPattern = "roblox.*://join_v2/join.*",
 		preauthOnly = false,
 		handler = function(p1, p2)
@@ -52,7 +49,7 @@ if game:DefineFastFlag("EnableJoinV2PreAuthDeepLink", false) then
 	})
 end
 if EnableAccountRecoveryPreAuthDeepLink2 then
-	table.insert(Module, {
+	table.insert(PreAuthDeepLinkMapModule, {
 		regexPattern = "roblox.*://navigation/account_recovery.*",
 		preauthOnly = false,
 		handler = function(p1, p2)
@@ -84,18 +81,14 @@ if EnableAccountRecoveryPreAuthDeepLink2 then
 			if Origin == "login2SV" then
 				task.wait(WaitAfterCloseChallengeWebViewSeconds / 1000)
 			end
-			local Data = {
+			local config = {
 				name = AppPage.AccountRecovery,
 				detail = HttpService:GenerateGUID(false):lower(),
 				extraProps = ExtraProps
 			}
 			
-			if FFlagSignalsNavP3Dispatch then
-				return NavigationCommands.sideways(NavigationCommands.fromLegacyPage(Data))
-			else
-				return p2.dispatch(NavigateSidewaysFunction(Data))
-			end
+			return if FFlagSignalsNavP3Dispatch then NavigationCommands.sideways(NavigationCommands.fromLegacyPage(config)) else p2.dispatch(NavigateSidewaysFunction(config))
 		end
 	})
 end
-return Module
+return PreAuthDeepLinkMapModule

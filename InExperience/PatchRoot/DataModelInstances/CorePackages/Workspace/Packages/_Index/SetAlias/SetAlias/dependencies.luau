@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local LuaSocialLibrariesDepsModule = require(Parent1.LuaSocialLibrariesDeps)
-local RoduxKey = require(Parent.Common.Constants).RODUX_KEY
-local RoduxNetworking = LuaSocialLibrariesDepsModule.RoduxNetworking
+local RODUXKEY = require(Parent.Common.Constants).RODUX_KEY
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
-local NewResult = require(Parent1.Lumberyak).Logger.new(nil, RoduxKey):new(RoduxKey .. " Networking")
-local ConfigResult = RoduxNetworking.config({
-	keyPath = RoduxKey .. ".NetworkStatus",
+local NewResult = require(Parent1.Lumberyak).Logger.new(nil, RODUXKEY):new(RODUXKEY .. " Networking")
+local ConfigResult = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
+	keyPath = RODUXKEY .. ".NetworkStatus",
 	networkImpl = HttpRequest.config({
 		requestFunction = function(p1, p2, p3)
 			-- upvalues: NewResult (copy), HttpRequest (copy)
@@ -43,7 +39,7 @@ return {
 	RoactFitComponents = LuaSocialLibrariesDepsModule.RoactFitComponents,
 	RoduxNetworking = ConfigResult,
 	NetworkingAliases = LuaSocialLibrariesDepsModule.NetworkingAliases.config({ roduxNetworking = ConfigResult }),
-	RoduxAliases = LuaSocialLibrariesDepsModule.RoduxAliases.config({ keyPath = RoduxKey .. ".Aliases" }),
+	RoduxAliases = LuaSocialLibrariesDepsModule.RoduxAliases.config({ keyPath = RODUXKEY .. ".Aliases" }),
 	SocialLibraries = LuaSocialLibrariesDepsModule.SocialLibraries.config({}),
 	LocalizationProvider = require(Parent1.Localization).LocalizationProvider,
 	Hooks = {

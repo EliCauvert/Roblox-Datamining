@@ -1,29 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local UIBloxModule = require(Parent.UIBlox)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local DropdownMenu = UIBloxModule.App.Menu.DropdownMenu
+local DropdownMenu = require(Parent.UIBlox).App.Menu.DropdownMenu
 
 return function(p1)
 	-- upvalues: ReactModule (copy), CryoModule (copy), UseLocalizationFunction (copy), DropdownMenu (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), p1 (copy)
-		return CryoModule.Dictionary.union(CryoModule.Dictionary.map(p1.options, function(p2)
-			return p2.localizationKey, p2.value
-		end), { ChooseOne = "Feature.ReportAbuse.Label.ChooseOne" })
-	end, { p1.options })
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: CryoModule (upval), p1 (copy)
 		return (CryoModule.Dictionary.map(p1.options, function(p2)
 			return p2.descriptionLocalizationKey, p2.value
 		end))
 	end, { p1.options })
-	local UseLocalizationResult = UseLocalizationFunction(UseMemoResult)
-	local UseLocalizationResult1 = UseLocalizationFunction(UseMemoResult1)
+	local UseLocalizationResult = UseLocalizationFunction((ReactModule.useMemo(function()
+		-- upvalues: CryoModule (upval), p1 (copy)
+		return CryoModule.Dictionary.union(CryoModule.Dictionary.map(p1.options, function(p2)
+			return p2.localizationKey, p2.value
+		end), { ChooseOne = "Feature.ReportAbuse.Label.ChooseOne" })
+	end, { p1.options })))
+	local UseLocalizationResult1 = UseLocalizationFunction(UseMemoResult)
 	
 	return ReactModule.createElement(DropdownMenu, {
 		showDropShadow = true,

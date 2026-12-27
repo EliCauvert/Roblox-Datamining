@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local RoactRoduxModule = require(Parent.RoactRodux)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
 local EnumScreensModule = require(AppChat.EnumScreens)
-local FFlagEnablePartyQuickStartButton = SharedFlagsModule.FFlagEnablePartyQuickStartButton
+local FFlagEnablePartyQuickStartButton = require(Parent.SharedFlags).FFlagEnablePartyQuickStartButton
 local NavProps = require(AppChat.Constants).NavProps
 local SquadInviteFriendsModule = require(Parent.Squads.SquadInviteFriends)
 local SquadInviteFriendsContainerModule = require(Parent.Squads.SquadInviteFriendsContainer)
@@ -36,6 +32,8 @@ function SquadInviteFriendsScreen.init(p1)
 				systemButtonEnabled = SystemButtonEnabled,
 				systemButtonActivated = SystemButtonActivated
 			})
+			
+			return
 		end
 	end
 end
@@ -56,8 +54,7 @@ function SquadInviteFriendsScreen.didMount(p1)
 end
 
 local v1 = RoactRoduxModule.connect(function(p1, p2)
-	local ConversationIdParam = p2.navigation.getParam("conversationId")
-	local Conversation = p1.ChatAppReducer.Conversations[ConversationIdParam]
+	local Conversation = p1.ChatAppReducer.Conversations[p2.navigation.getParam("conversationId")]
 	
 	return {
 		participants = Conversation and Conversation.participants or nil

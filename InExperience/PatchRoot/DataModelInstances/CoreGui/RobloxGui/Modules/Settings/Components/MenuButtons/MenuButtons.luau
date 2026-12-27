@@ -1,59 +1,53 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local UtilityModule = require(RobloxGui.Modules.Settings.Utility)
 local ConstantsModule = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
 local ReactModule = require(CorePackages.Packages.React)
-local FoundationModule = require(CorePackages.Packages.Foundation)
 local _ = require(CorePackages.Packages.Signals)
-local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
-local ResponsiveModule = require(CorePackages.Workspace.Packages.Responsive)
 local UseLocalizationFunction = require(CorePackages.Workspace.Packages.Localization).Hooks.useLocalization
 local MenuButtonModule = require(script.Parent.MenuButton)
-local UseSignalStateFunction = SignalsReactModule.useSignalState
-local UseLastInputFunction = ResponsiveModule.useLastInput
-local View = FoundationModule.View
+local UseSignalStateFunction = require(CorePackages.Packages.SignalsReact).useSignalState
+local UseLastInputFunction = require(CorePackages.Workspace.Packages.Responsive).useLastInput
+local View = require(CorePackages.Packages.Foundation).View
 local FFlagAddTraversalHistoryReactMenuButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagAddTraversalHistoryReactMenuButtons)
 local FFlagGamepadIconSupportCheck = require(CorePackages.Workspace.Packages.SharedFlags).FFlagGamepadIconSupportCheck
 local FFlagIEMFocusNavSupportNewButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagIEMFocusNavSupportNewButtons)
 
 local function createMenuButtons(UseMemoResult, LastInput, IsSmall)
 	-- upvalues: ReactModule (copy), View (copy), FFlagIEMFocusNavSupportNewButtonsModule (copy), MenuButtonModule (copy), FFlagGamepadIconSupportCheck (copy), FFlagAddTraversalHistoryReactMenuButtonsModule (copy)
-	local T = {}
+	local t = {}
 	
 	for i = 1, #UseMemoResult do
 		local Text = "MenuButtonContainer" .. i
 		local CreateElementFunction = ReactModule.createElement
-		local Data = {
+		local config = {
 			tag = "fill row align-y-center",
 			LayoutOrder = i,
 			SelectionGroup = if FFlagIEMFocusNavSupportNewButtonsModule then true else nil
 		}
 		local CreateElementFunction1 = ReactModule.createElement
-		local Data1 = {
+		local config1 = {
 			layoutOrder = 1,
 			text = UseMemoResult[i].text,
 			lastInput = LastInput,
 			keyboardButtonImageHint = UseMemoResult[i].hint.keyboardButtonImage,
 			gamepadButton = if FFlagGamepadIconSupportCheck then UseMemoResult[i].hint.gamepadButton else nil
 		}
-		Data1.gamepadButtonImageHint = UseMemoResult[i].hint.gamepadButtonImage
-		Data1.onActivated = UseMemoResult[i].onActivated
-		Data1.isEmphasized = UseMemoResult[i].isEmphasized
-		Data1.isSmall = IsSmall
-		Data1.isDisabled = UseMemoResult[i].getIsDisabled()
-		Data1.addTraversalHistoryMenu = if FFlagAddTraversalHistoryReactMenuButtonsModule then UseMemoResult[i].addTraversalHistoryMenu else nil
-		Data1.currentPageChangeSignal = if FFlagAddTraversalHistoryReactMenuButtonsModule then UseMemoResult[i].currentPageChangeSignal else nil
-		Data1.buttonRef = if FFlagIEMFocusNavSupportNewButtonsModule then UseMemoResult[i].buttonRef else nil
-		T[Text] = CreateElementFunction(View, Data, {
-			MenuButton = CreateElementFunction1(MenuButtonModule, Data1)
+		config1.gamepadButtonImageHint = UseMemoResult[i].hint.gamepadButtonImage
+		config1.onActivated = UseMemoResult[i].onActivated
+		config1.isEmphasized = UseMemoResult[i].isEmphasized
+		config1.isSmall = IsSmall
+		config1.isDisabled = UseMemoResult[i].getIsDisabled()
+		config1.addTraversalHistoryMenu = if FFlagAddTraversalHistoryReactMenuButtonsModule then UseMemoResult[i].addTraversalHistoryMenu else nil
+		config1.currentPageChangeSignal = if FFlagAddTraversalHistoryReactMenuButtonsModule then UseMemoResult[i].currentPageChangeSignal else nil
+		config1.buttonRef = if FFlagIEMFocusNavSupportNewButtonsModule then UseMemoResult[i].buttonRef else nil
+		t[Text] = CreateElementFunction(View, config, {
+			MenuButton = CreateElementFunction1(MenuButtonModule, config1)
 		})
 	end
-	return T
+	return t
 end
 
 return function(p1)

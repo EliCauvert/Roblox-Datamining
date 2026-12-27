@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
 local _ = require(Parent.SquadsCore.Types)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
@@ -19,7 +15,7 @@ local CreateScheduledSquadFunction = require(Parent.SquadsCore.Thunks).createSch
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
 local SquadPromptResponse = require(Parent.SquadsCore.Enums).SquadPromptResponse
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
-local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
+local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
 local UpdateScheduledSquadFunction = require(Parent.SquadsCore.NetworkRequests).updateScheduledSquad
 
 return function(p1)
@@ -78,96 +74,12 @@ return function(p1)
 		UseStateResult2_2(p2)
 	end, { UseStateResult4, UseStateResult2_3, UseStateResult2_2 })
 	local UseResult1 = ReactModule.useCallback(function(p2, p3: number)
-		local List = {
+		local list = {
 			31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31
 		}
 		
-		return if p2 == 2 and (p3 % 4 == 0 and p3 % 100 ~= 0 or p3 % 400 == 0) then 29 else List[p2]
+		return if p2 == 2 and (p3 % 4 == 0 and p3 % 100 ~= 0 or p3 % 400 == 0) then 29 else list[p2]
 	end, {})
-	local UseResult2 = ReactModule.useCallback(function(p2, _)
-		-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy), UseStateResult2 (copy)
-		if p2 and UseStateResult1 then
-			UseStateResult2_1(false)
-		end
-		UseStateResult2(if p2 then p2:ToIsoDate() else nil)
-	end, { UseStateResult2_1, UseStateResult2, UseStateResult1 })
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), UseStateResult2_1 (copy), IsTextMatch (copy), p1 (copy), UpdateScheduledSquadFunction (upval), UseStateResult3 (copy), UseResult (copy), UseContextResult (copy), EventNamesModule (upval), SquadPromptType (upval), SquadPromptResponse (upval), UseDispatchResult (copy), CreateScheduledSquadFunction (upval)
-		local Flag = false
-		
-		if UseStateResult then
-			local _DateTime = DateTime.fromIsoDate(UseStateResult)
-			
-			if _DateTime and _DateTime.UnixTimestampMillis < DateTime.now().UnixTimestampMillis then
-				UseStateResult2_1(true)
-				Flag = true
-			end
-		else
-			UseStateResult2_1(true)
-			Flag = true
-		end
-		if not Flag then
-			if IsTextMatch and p1.scheduledSquad then
-				UpdateScheduledSquadFunction({
-					scheduledGroupUpId = p1.scheduledSquad and p1.scheduledSquad.scheduledGroupUpId,
-					title = UseStateResult3,
-					startTime = UseStateResult
-				}, p1.onClose, UseResult)
-				UseContextResult.fireSquadAnalytics(EventNamesModule.SquadPromptResponded, {
-					promptType = SquadPromptType.ScheduleSquad,
-					scheduledSquadId = p1.scheduledSquad and p1.scheduledSquad.scheduledGroupUpId,
-					squadLocation = UseContextResult.squadLocation,
-					responseType = SquadPromptResponse.Update
-				})
-				
-				return
-			end
-			p1.onClose()
-			UseDispatchResult(CreateScheduledSquadFunction({
-				parentChannelId = p1.conversationId or "",
-				title = UseStateResult3,
-				startTime = UseStateResult
-			}, UseContextResult.setSquadPrompt))
-			UseContextResult.fireSquadAnalytics(EventNamesModule.SquadPromptResponded, {
-				promptType = SquadPromptType.ScheduleSquad,
-				squadLocation = UseContextResult.squadLocation,
-				responseType = SquadPromptResponse.Create
-			})
-		end
-	end, {
-		UseResult, false, IsTextMatch, p1.conversationId, p1.scheduledSquad,
-		p1.onClose, UseStateResult, UseStateResult2_1, UseStateResult2_3,
-		UseStateResult4, UseStateResult3, UseContextResult.setSquadPrompt,
-		UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation
-	})
-	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: LocalTime (copy), UseResult1 (copy)
-		local Day = LocalTime.Day
-		local MonthRemainder: number = if LocalTime.Month + 6 > 12 then (LocalTime.Month + 6) % 12 else LocalTime.Month + 6
-		local NewYear = if LocalTime.Month + 6 > 12 then LocalTime.Year + 1 else LocalTime.Year
-		local UseResultResult = UseResult1(MonthRemainder, NewYear)
-		
-		if UseResultResult < Day then
-			return DateTime.fromLocalTime(NewYear, MonthRemainder, UseResultResult)
-		else
-			return DateTime.fromLocalTime(NewYear, MonthRemainder, Day)
-		end
-	end, { LocalTime, UseResult1 })
-	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), UseContextResult (copy), EventNamesModule (upval), SquadPromptType (upval), SquadPromptResponse (upval)
-		p1.onClose()
-		UseContextResult.fireSquadAnalytics(EventNamesModule.SquadPromptResponded, {
-			promptType = SquadPromptType.ScheduleSquad,
-			scheduledSquadId = p1.scheduledSquad and p1.scheduledSquad.scheduledGroupUpId,
-			squadLocation = UseContextResult.squadLocation,
-			responseType = SquadPromptResponse.Cancel
-		})
-	end, {
-		p1.scheduledSquad and p1.scheduledSquad.scheduledGroupUpId,
-		UseContextResult.fireSquadAnalytics,
-		p1.onClose,
-		UseContextResult.squadLocation
-	})
 	
 	return ReactModule.createElement(Sheet.Root, {
 		preferCenterSheet = true,
@@ -191,8 +103,25 @@ return function(p1)
 				defaultDates = if IsTextMatch and p1.scheduledSquad then DateTime.fromIsoDate(p1.scheduledSquad.startTime) else nil,
 				hasError = UseStateResult1,
 				label = UseLocalizationResult.startTimeText,
-				onChanged = UseResult2,
-				selectableDateRange = { endDate = UseResult4(), startDate = _DateTime },
+				onChanged = ReactModule.useCallback(function(p2, _)
+					-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy), UseStateResult2 (copy)
+					if p2 and UseStateResult1 then
+						UseStateResult2_1(false)
+					end
+					UseStateResult2(if p2 then p2:ToIsoDate() else nil)
+				end, { UseStateResult2_1, UseStateResult2, UseStateResult1 }),
+				selectableDateRange = {
+					endDate = ReactModule.useCallback(function()
+						-- upvalues: LocalTime (copy), UseResult1 (copy)
+						local Day = LocalTime.Day
+						local MonthRemainder: number = if LocalTime.Month + 6 > 12 then (LocalTime.Month + 6) % 12 else LocalTime.Month + 6
+						local NewYear = if LocalTime.Month + 6 > 12 then LocalTime.Year + 1 else LocalTime.Year
+						local UseResultResult = UseResult1(MonthRemainder, NewYear)
+						
+						return if UseResultResult < Day then DateTime.fromLocalTime(NewYear, MonthRemainder, UseResultResult) else DateTime.fromLocalTime(NewYear, MonthRemainder, Day)
+					end, { LocalTime, UseResult1 })(),
+					startDate = _DateTime
+				},
 				variant = FoundationModule.Enums.DateTimePickerVariant.SingleWithTime,
 				width = UDim.new(1, 0),
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-scheduled-party-sheet--start-time-picker" else nil
@@ -203,7 +132,55 @@ return function(p1)
 				ConfirmButton = ReactModule.createElement(FoundationModule.Button, {
 					LayoutOrder = 1,
 					isDisabled = if IsTextMatch and p1.scheduledSquad and p1.scheduledSquad.startTime == UseStateResult then p1.scheduledSquad.title == UseStateResult3 else false,
-					onActivated = UseResult3,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseStateResult (copy), UseStateResult2_1 (copy), IsTextMatch (copy), p1 (copy), UpdateScheduledSquadFunction (upval), UseStateResult3 (copy), UseResult (copy), UseContextResult (copy), EventNamesModule (upval), SquadPromptType (upval), SquadPromptResponse (upval), UseDispatchResult (copy), CreateScheduledSquadFunction (upval)
+						local Flag = false
+						
+						if UseStateResult then
+							local _DateTime = DateTime.fromIsoDate(UseStateResult)
+							
+							if _DateTime and _DateTime.UnixTimestampMillis < DateTime.now().UnixTimestampMillis then
+								UseStateResult2_1(true)
+								Flag = true
+							end
+						else
+							UseStateResult2_1(true)
+							Flag = true
+						end
+						if not Flag then
+							if IsTextMatch and p1.scheduledSquad then
+								UpdateScheduledSquadFunction({
+									scheduledGroupUpId = p1.scheduledSquad and p1.scheduledSquad.scheduledGroupUpId,
+									title = UseStateResult3,
+									startTime = UseStateResult
+								}, p1.onClose, UseResult)
+								UseContextResult.fireSquadAnalytics(EventNamesModule.SquadPromptResponded, {
+									promptType = SquadPromptType.ScheduleSquad,
+									scheduledSquadId = p1.scheduledSquad and p1.scheduledSquad.scheduledGroupUpId,
+									squadLocation = UseContextResult.squadLocation,
+									responseType = SquadPromptResponse.Update
+								})
+								
+								return
+							end
+							p1.onClose()
+							UseDispatchResult(CreateScheduledSquadFunction({
+								parentChannelId = p1.conversationId or "",
+								title = UseStateResult3,
+								startTime = UseStateResult
+							}, UseContextResult.setSquadPrompt))
+							UseContextResult.fireSquadAnalytics(EventNamesModule.SquadPromptResponded, {
+								promptType = SquadPromptType.ScheduleSquad,
+								squadLocation = UseContextResult.squadLocation,
+								responseType = SquadPromptResponse.Create
+							})
+						end
+					end, {
+						UseResult, false, IsTextMatch, p1.conversationId, p1.scheduledSquad,
+						p1.onClose, UseStateResult, UseStateResult2_1, UseStateResult2_3,
+						UseStateResult4, UseStateResult3, UseContextResult.setSquadPrompt,
+						UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation
+					}),
 					text = UseLocalizationResult.saveText,
 					variant = FoundationModule.Enums.ButtonVariant.Emphasis,
 					width = UDim.new(1, 0),
@@ -211,7 +188,21 @@ return function(p1)
 				}),
 				CancelButton = ReactModule.createElement(FoundationModule.Button, {
 					LayoutOrder = 2,
-					onActivated = UseResult5,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: p1 (copy), UseContextResult (copy), EventNamesModule (upval), SquadPromptType (upval), SquadPromptResponse (upval)
+						p1.onClose()
+						UseContextResult.fireSquadAnalytics(EventNamesModule.SquadPromptResponded, {
+							promptType = SquadPromptType.ScheduleSquad,
+							scheduledSquadId = p1.scheduledSquad and p1.scheduledSquad.scheduledGroupUpId,
+							squadLocation = UseContextResult.squadLocation,
+							responseType = SquadPromptResponse.Cancel
+						})
+					end, {
+						p1.scheduledSquad and p1.scheduledSquad.scheduledGroupUpId,
+						UseContextResult.fireSquadAnalytics,
+						p1.onClose,
+						UseContextResult.squadLocation
+					}),
 					text = UseLocalizationResult.cancelText,
 					variant = FoundationModule.Enums.ButtonVariant.Standard,
 					width = UDim.new(1, 0),

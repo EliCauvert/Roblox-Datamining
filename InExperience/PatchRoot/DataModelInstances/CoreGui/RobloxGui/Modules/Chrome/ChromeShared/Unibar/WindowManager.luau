@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local ChromeShared = script:FindFirstAncestor("ChromeShared")
+﻿local ChromeShared = script:FindFirstAncestor("ChromeShared")
 local ReactModule = require(game:GetService("CorePackages").Packages.React)
 local ServiceModule = require(ChromeShared.Service)
 local UseChromeWindowItemsModule = require(ChromeShared.Hooks.useChromeWindowItems)

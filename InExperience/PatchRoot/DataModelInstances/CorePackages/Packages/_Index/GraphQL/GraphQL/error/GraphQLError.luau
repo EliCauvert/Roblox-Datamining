@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Language = Parent.language
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -17,32 +14,32 @@ local PrintLocationFunction = PrintLocationModule.printLocation
 local PrintSourceLocationFunction = PrintLocationModule.printSourceLocation
 local Callback = nil
 local Callback1 = nil
-local Meta = setmetatable({}, { __index = Error })
-Meta.__index = Meta
+local self = setmetatable({}, { __index = Error })
+self.__index = self
 
-function Meta.__tostring(p1)
+function self.__tostring(p1)
 	-- upvalues: Callback (ref)
 	return Callback(p1)
 end
 
-function Meta.new(p1, p2, p3, p4, p5, OriginalError, p6)
-	-- upvalues: Error (copy), Callback1 (ref), Array (copy), GetLocationFunction (copy), IsObjectLikeFunction (copy), Object (copy), Meta (copy)
+function self.new(p1, p2, p3, p4, p5, OriginalError, p6)
+	-- upvalues: Error (copy), Callback1 (ref), Array (copy), GetLocationFunction (copy), IsObjectLikeFunction (copy), Object (copy), self (copy)
 	local NewError = Error.new(p1)
 	NewError.name = "GraphQLError"
 	NewError.originalError = OriginalError
 	NewError.nodes = Callback1(if Array.isArray(p2) then p2 elseif p2 then { p2 } else nil)
-	local Locs = {}
+	local List = {}
 	
 	if NewError.nodes then
-		for _, Node in ipairs(NewError.nodes) do
-			local Loc = Node.loc
+		for _, node in ipairs(NewError.nodes) do
+			local Loc = node.loc
 			
 			if Loc ~= nil then
-				table.insert(Locs, Loc)
+				table.insert(List, Loc)
 			end
 		end
 	end
-	local CallbackResult = Callback1(Locs)
+	local CallbackResult = Callback1(List)
 	NewError.source = if p3 then p3 elseif CallbackResult == nil then nil else CallbackResult[1].source
 	NewError.positions = if p4 then p4 elseif CallbackResult then Array.map(CallbackResult, function(p7)
 		return p7.start
@@ -65,15 +62,15 @@ function Meta.new(p1, p2, p3, p4, p5, OriginalError, p6)
 	if OriginalError and OriginalError.stack then
 		NewError.stack = OriginalError.stack
 	end
-	return (setmetatable(NewError, Meta))
+	return (setmetatable(NewError, self))
 end
 
-function Meta.toString(p7)
+function self.toString(p7)
 	-- upvalues: Callback (ref)
 	return Callback(p7)
 end
 
-function Meta:toJSON(): string
+function self:toJSON(): string
 	-- upvalues: Array (copy), HttpService (copy)
 	local List = { "message" }
 	
@@ -92,8 +89,8 @@ function Meta:toJSON(): string
 	end), ",") .. "}"
 end
 
-Callback1 = function(Locs)
-	return if Locs == nil or #Locs == 0 then nil else Locs
+Callback1 = function(p7)
+	return if p7 == nil or #p7 == 0 then nil else p7
 end
 
 Callback = function(p7)
@@ -102,8 +99,8 @@ Callback = function(p7)
 	
 	if p7.nodes == nil then
 		if p7.source ~= nil and p7.locations ~= nil then
-			for i = 1, #p7.locations do
-				Message ..= "\n\n" .. PrintSourceLocationFunction(p7.source, p7.locations[i])
+			for i1 = 1, #p7.locations do
+				Message ..= "\n\n" .. PrintSourceLocationFunction(p7.source, p7.locations[i1])
 			end
 		end
 		return Message
@@ -119,4 +116,4 @@ Callback = function(p7)
 	end
 end
 
-return { printError = Callback, GraphQLError = Meta }
+return { printError = Callback, GraphQLError = self }

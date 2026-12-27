@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
-
-local GameFilters = script:FindFirstAncestor("GameFilters")
+﻿local GameFilters = script:FindFirstAncestor("GameFilters")
 local Parent = GameFilters.Parent
-local AppCommonLibModule = require(Parent.AppCommonLib)
 local _ = require(Parent.DiscoveryTypes)
 local PeekViewModule = require(Parent.PeekView)
 local PeekView = PeekViewModule.PeekView
 local PeekViewState = PeekViewModule.PeekViewState
 local ReactModule = require(Parent.React)
-local Signal = AppCommonLibModule.Signal
+local Signal = require(Parent.AppCommonLib).Signal
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local UseNavigationPropsFunction = require(Parent.RobloxAppNavigation).useNavigationProps
 local FilterClickButtonNameModule = require(GameFilters.Analytics.FilterClickButtonName)
@@ -67,7 +63,7 @@ return function()
 			UseBindingResult2_2(ScrollFrame.AbsoluteCanvasSize.Y)
 		end, {})
 	else
-		v1, v29 = ReactModule.useBinding(Vector2.new(0, 0))
+		v1, v28 = ReactModule.useBinding(Vector2.new(0, 0))
 	end
 	local MapResult = if FFlagLuaAppChartsFilterOptionTextTag then nil else UseBindingResult:map(function(p1)
 		return p1.X
@@ -80,43 +76,12 @@ return function()
 		-- upvalues: FFlagLuaAppChartsFilterOptionTextTag (upval), UseTopBarHeightSelectorModuleResult (copy)
 		return UDim2.new(1, 0, 0, (math.min(Entry[2] + (if FFlagLuaAppChartsFilterOptionTextTag then Entry[3] else Entry[3].Y), Entry[1].Y - 84 - 25 - UseTopBarHeightSelectorModuleResult)))
 	end)
-	local MapResult2 = UseBindingResult1:map(function(p1): UDim2
-		return UDim2.new(1, 0, 1, -p1)
-	end)
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local UseResult2 = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseRefResult1 (copy)
-		local Current = UseRefResult1.current
-		
-		if Current then
-			local Y = Frame.AbsoluteSize.Y
-			Current.AutomaticSize = Enum.AutomaticSize.None
-			Current.Size = UDim2.new(1, 0, 0, Y)
-		end
-	end, {})
 	local UseRefResult2 = ReactModule.useRef(Signal.new())
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult2 (copy)
 		UseRefResult2.current:fire()
 	end, {})
-	local UseResult4 = ReactModule.useCallback(function(p1)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(p1)
-	end, {})
-	local IsNotUseStateResultMatch = UseStateResult ~= Filter.selectedOptionId
-	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: UseNavigationPropsResult (copy), Filter (copy), UseStateResult (copy), UseRefResult (copy), UseResult3 (copy), FilterClickButtonNameModule (upval), FFlagLuaAppChartsFilterOptionTextTag (upval), GetOptionContextTagModule (upval)
-		UseNavigationPropsResult.onFilterApplied(Filter.filterType, UseStateResult)
-		UseRefResult.current = true
-		UseResult3()
-		UseNavigationPropsResult.sendFilterClick(FilterClickButtonNameModule.Apply, UseStateResult, Filter.selectedOptionId, if FFlagLuaAppChartsFilterOptionTextTag then GetOptionContextTagModule(Filter, UseStateResult) else nil, if FFlagLuaAppChartsFilterOptionTextTag then GetOptionContextTagModule(Filter, Filter.selectedOptionId) else nil, true)
-	end, {
-		if FFlagLuaAppChartsFilterOptionTextTag then nil else Filter.filterType,
-		if FFlagLuaAppChartsFilterOptionTextTag then nil else Filter.selectedOptionId,
-		UseStateResult, UseNavigationPropsResult.onFilterApplied, UseResult3,
-		UseNavigationPropsResult.sendFilterClick,
-		if FFlagLuaAppChartsFilterOptionTextTag then Filter else nil
-	})
 	
 	return ReactModule.createElement("Frame", {
 		Size = UDim2.new(1, 0, 1, 0),
@@ -140,15 +105,36 @@ return function()
 			viewStateChanged = UseResult,
 			bottomDockedContainerContent = ReactModule.createElement(FilterMenuActionBarModule, {
 				Size = UDim2.new(1, 0, 0, 84),
-				applyEnabled = IsNotUseStateResultMatch,
-				onApply = UseResult5
+				applyEnabled = UseStateResult ~= Filter.selectedOptionId,
+				onApply = ReactModule.useCallback(function()
+					-- upvalues: UseNavigationPropsResult (copy), Filter (copy), UseStateResult (copy), UseRefResult (copy), UseResult2 (copy), FilterClickButtonNameModule (upval), FFlagLuaAppChartsFilterOptionTextTag (upval), GetOptionContextTagModule (upval)
+					UseNavigationPropsResult.onFilterApplied(Filter.filterType, UseStateResult)
+					UseRefResult.current = true
+					UseResult2()
+					UseNavigationPropsResult.sendFilterClick(FilterClickButtonNameModule.Apply, UseStateResult, Filter.selectedOptionId, if FFlagLuaAppChartsFilterOptionTextTag then GetOptionContextTagModule(Filter, UseStateResult) else nil, if FFlagLuaAppChartsFilterOptionTextTag then GetOptionContextTagModule(Filter, Filter.selectedOptionId) else nil, true)
+				end, {
+					if FFlagLuaAppChartsFilterOptionTextTag then nil else Filter.filterType,
+					if FFlagLuaAppChartsFilterOptionTextTag then nil else Filter.selectedOptionId,
+					UseStateResult, UseNavigationPropsResult.onFilterApplied, UseResult2,
+					UseNavigationPropsResult.sendFilterClick,
+					if FFlagLuaAppChartsFilterOptionTextTag then Filter else nil
+				})
 			})
 		}, {
 			Content = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
 				Size = MapResult1,
-				[ReactModule.Change.AbsoluteSize] = UseResult2
+				[ReactModule.Change.AbsoluteSize] = ReactModule.useCallback(function(Frame)
+					-- upvalues: UseRefResult1 (copy)
+					local Current = UseRefResult1.current
+					
+					if Current then
+						local Y = Frame.AbsoluteSize.Y
+						Current.AutomaticSize = Enum.AutomaticSize.None
+						Current.Size = UDim2.new(1, 0, 0, Y)
+					end
+				end, {})
 			}, {
 				Layout = ReactModule.createElement("UIListLayout", {
 					FillDirection = Enum.FillDirection.Vertical,
@@ -159,16 +145,21 @@ return function()
 				Header = ReactModule.createElement(FilterMenuHeaderModule, {
 					LayoutOrder = 1,
 					title = Filter.filterDisplayName,
-					onCloseButtonActivated = UseResult3,
+					onCloseButtonActivated = UseResult2,
 					onHeightChanged = UseBindingResult2_1
 				}),
 				Options = ReactModule.createElement(FilterMenuOptionsModule, {
 					LayoutOrder = 2,
-					Size = MapResult2,
+					Size = UseBindingResult1:map(function(p1): UDim2
+						return UDim2.new(1, 0, 1, -p1)
+					end),
 					containerMaxWidthBinding = if FFlagLuaAppChartsFilterOptionTextTag then nil else MapResult,
 					options = Filter.filterOptions,
 					selectedOptionId = UseStateResult,
-					onSelectedOptionChanged = UseResult4,
+					onSelectedOptionChanged = ReactModule.useCallback(function(p1)
+						-- upvalues: UseStateResult2 (copy)
+						UseStateResult2(p1)
+					end, {}),
 					onCanvasSizeChanged = if FFlagLuaAppChartsFilterOptionTextTag then UseResult1 else v2
 				})
 			})

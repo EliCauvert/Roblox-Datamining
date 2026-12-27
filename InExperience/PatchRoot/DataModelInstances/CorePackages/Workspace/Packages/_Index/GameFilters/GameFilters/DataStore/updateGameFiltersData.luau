@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local GameFilters = script:FindFirstAncestor("GameFilters")
+﻿local GameFilters = script:FindFirstAncestor("GameFilters")
 local _ = require(GameFilters.Parent.DiscoveryTypes)
 local GameFilterModelModule = require(GameFilters.DataStore.GameFilterModel)
 local SetGameFiltersModule = require(GameFilters.DataStore.SetGameFilters)
@@ -13,8 +10,8 @@ return function(p1, p2, List)
 	end
 	local FromExploreJsonDataResults = {}
 	
-	for _, Value in List do
-		table.insert(FromExploreJsonDataResults, (GameFilterModelModule.fromExploreJsonData(Value)))
+	for _, value in List do
+		table.insert(FromExploreJsonDataResults, (GameFilterModelModule.fromExploreJsonData(value)))
 	end
 	p1:dispatch(SetGameFiltersModule(p2, FromExploreJsonDataResults, (tick())))
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -30,29 +27,25 @@ return function(p1)
 		p1.ctaText
 	})
 	
-	if p1.shouldShowNewBadge then
-		return ReactModule.createElement(View, {
-			tag = "row align-y-center gap-xsmall auto-xy",
-			AnchorPoint = Vector2.new(1, 0.5),
-			Position = UDim2.new(1, 0, 0.5, 0)
-		}, {
-			NewBadge = ReactModule.createElement(Badge, {
-				LayoutOrder = 1,
-				text = UseLocalizationResult.newBadge,
-				variant = BadgeVariant.Contrast
-			})
+	return if p1.shouldShowNewBadge then ReactModule.createElement(View, {
+		tag = "row align-y-center gap-xsmall auto-xy",
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, 0, 0.5, 0)
+	}, {
+		NewBadge = ReactModule.createElement(Badge, {
+			LayoutOrder = 1,
+			text = UseLocalizationResult.newBadge,
+			variant = BadgeVariant.Contrast
 		})
-	else
-		return ReactModule.createElement(View, {
-			tag = "auto-xy",
-			AnchorPoint = Vector2.new(1, 0.5),
-			Position = UDim2.new(1, 0, 0.5, 0)
-		}, {
-			SubscribeText = ReactModule.createElement(Text, {
-				tag = "auto-xy text-body-small content-default",
-				RichText = true,
-				Text = "<u>" .. UseResult() .. "</u>"
-			})
+	}) else ReactModule.createElement(View, {
+		tag = "auto-xy",
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, 0, 0.5, 0)
+	}, {
+		SubscribeText = ReactModule.createElement(Text, {
+			tag = "auto-xy text-body-small content-default",
+			RichText = true,
+			Text = "<u>" .. UseResult() .. "</u>"
 		})
-	end
+	})
 end

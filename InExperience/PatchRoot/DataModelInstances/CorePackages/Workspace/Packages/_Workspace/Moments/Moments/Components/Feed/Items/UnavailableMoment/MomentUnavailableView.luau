@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -17,47 +14,45 @@ local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local MomentOverlayInsetContextModule = require(Moments.Components.Feed.Items.Moment.MomentOverlayInsetContext)
 local FFlagMomentsHideNavBarOnScrollModule = require(Moments.Flags.FFlagMomentsHideNavBarOnScroll)
-local Config = {
+local config = {
 	title = "Feature.Moments.Label.MomentRemovedTitle",
 	body = "Feature.Moments.Label.MomentRemovedBody"
 }
-local Config1 = {
+local config1 = {
 	title = "Feature.Moments.Label.MomentUnavailable",
 	body = "Feature.Moments.Label.MomentUnavailableDefault"
 }
-local Config2 = { duration = 0.75, easingStyle = { 0.37, 0, 0.63, 1 } }
+local config2 = { duration = 0.75, easingStyle = { 0.37, 0, 0.63, 1 } }
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), Config (copy), Config1 (copy), ReactModule (copy), ReactOtterModule (copy), Config2 (copy), View (copy), Text (copy), FFlagMomentsHideNavBarOnScrollModule (copy), MomentOverlayInsetContextModule (copy), StateLayerAffordance (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), config1 (copy), ReactModule (copy), ReactOtterModule (copy), config2 (copy), View (copy), Text (copy), FFlagMomentsHideNavBarOnScrollModule (copy), MomentOverlayInsetContextModule (copy), StateLayerAffordance (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseLocalizationResult = UseLocalizationFunction(if Frame.isModerated then Config else Config1)
+	local UseLocalizationResult = UseLocalizationFunction(if Frame.isModerated then config else config1)
 	local Animate = Frame.animate
 	local UseRefResult = ReactModule.useRef(Animate)
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, (ReactModule.useCallback(function(A: number)
-		-- upvalues: UseRefResult1 (copy), UseRefResult (copy), ReactOtterModule (upval), Config2 (upval)
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, (ReactModule.useCallback(function(p1: number)
+		-- upvalues: UseRefResult1 (copy), UseRefResult (copy), ReactOtterModule (upval), config2 (upval)
 		local CurrentFunction: (any) -> () = UseRefResult1.current
 		
 		if UseRefResult.current and CurrentFunction ~= nil then
-			CurrentFunction(ReactOtterModule.ease(if A >= 0.5 then 0 else 1, Config2))
+			CurrentFunction(ReactOtterModule.ease(if p1 >= 0.5 then 0 else 1, config2))
 		end
 	end, {})))
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), Animate (copy), UseRefResult1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config2 (upval)
+		-- upvalues: UseRefResult (copy), Animate (copy), UseRefResult1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config2 (upval)
 		UseRefResult.current = Animate
 		UseRefResult1.current = UseAnimatedBindingResult2
 		
 		if Animate then
-			UseAnimatedBindingResult2(ReactOtterModule.ease(1, Config2))
+			UseAnimatedBindingResult2(ReactOtterModule.ease(1, config2))
+			
+			return
 		else
 			UseAnimatedBindingResult2(ReactOtterModule.instant(0))
 		end
 	end, { Animate, UseAnimatedBindingResult2 })
 	local v1 = 8 / UseTokensResult.Size.Size_1200
-	local MapResult = UseAnimatedBindingResult:map(function(Scale): UDim2
-		-- upvalues: v1 (copy)
-		return UDim2.fromScale(0.5, 0.5 + Scale * v1)
-	end)
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full bg-surface-0",
@@ -70,7 +65,7 @@ return function(Frame)
 		}, {
 			TextBlock = ReactModule.createElement(View, {
 				tag = "col align-x-center gap-small size-full-0 auto-y",
-				sizeConstraint = { MaxSize = Vector2.new(420, math.huge) }
+				sizeConstraint = { MaxSize = Vector2.new(420, 1e999) }
 			}, {
 				Title = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
@@ -100,7 +95,10 @@ return function(Frame)
 				Arrow = ReactModule.createElement(Icon, {
 					testId = "moments-unavailable-next-arrow",
 					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = MapResult,
+					Position = UseAnimatedBindingResult:map(function(p1): UDim2
+						-- upvalues: v1 (copy)
+						return UDim2.fromScale(0.5, 0.5 + p1 * v1)
+					end),
 					name = BuilderIconsModule.Icon.DoubleChevronLargeDown,
 					size = IconSize.Large,
 					style = UseTokensResult.Color.Content.Emphasis

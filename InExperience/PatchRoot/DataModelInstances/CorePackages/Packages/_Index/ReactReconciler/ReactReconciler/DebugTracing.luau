@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local Log = nil
@@ -11,24 +8,24 @@ local Log1 = nil
 local List = {}
 local Count = 0
 
-function decimalToBinaryString(A: number): string
+function decimalToBinaryString(p1: number): string
 	local Text = ""
 	repeat
 		local FractionalPart
-		A, FractionalPart = math.modf(A / 2)
+		p1, FractionalPart = math.modf(p1 / 2)
 		Text = math.ceil(FractionalPart) .. Text
-	until A == 0
+	until p1 == 0
 	return string.rep("0", 31 - string.len(Text)) .. Text
 end
 
-local function formatLanes(p1): string --[[ Line: 53 | Recovered 6 calls inlined by the compiler ]]
+local function _(p1): string
 	return "0b" .. decimalToBinaryString(p1)
 end
 
 local function group(...)
 	-- upvalues: List (copy), Log1 (ref), Console (copy), Log (ref)
-	for _, Value in { ... } do
-		table.insert(List, Value)
+	for _, value in { ... } do
+		table.insert(List, value)
 	end
 	if Log1 == nil then
 		Log1 = Console.log
@@ -59,6 +56,8 @@ Log = function(...)
 	end
 	if typeof(Log1) == "function" then
 		Log1(...)
+		
+		return
 	else
 		Console.log(...)
 	end
@@ -66,9 +65,9 @@ end
 
 return {
 	logCommitStarted = function(p1)
-		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), group (copy), formatLanes (copy)
+		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), group (copy)
 		if ReactGlobalsModule.__DEV__ and EnableDebugTracing then
-			group(string.format("* commit (%s)", formatLanes(p1)), "", "", "")
+			group(string.format("* commit (%s)", "0b" .. decimalToBinaryString(p1)), "", "", "")
 		end
 	end,
 	logCommitStopped = function()
@@ -91,9 +90,9 @@ return {
 		end
 	end,
 	logLayoutEffectsStarted = function(p1)
-		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), group (copy), formatLanes (copy)
+		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), group (copy)
 		if ReactGlobalsModule.__DEV__ and EnableDebugTracing then
-			group(string.format("* layout effects (%s)", formatLanes(p1)))
+			group(string.format("* layout effects (%s)", "0b" .. decimalToBinaryString(p1)))
 		end
 	end,
 	logLayoutEffectsStopped = function()
@@ -103,9 +102,9 @@ return {
 		end
 	end,
 	logPassiveEffectsStarted = function(p1)
-		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), group (copy), formatLanes (copy)
+		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), group (copy)
 		if ReactGlobalsModule.__DEV__ and EnableDebugTracing then
-			group(string.format("* passive effects (%s)", formatLanes(p1)))
+			group(string.format("* passive effects (%s)", "0b" .. decimalToBinaryString(p1)))
 		end
 	end,
 	logPassiveEffectsStopped = function()
@@ -115,9 +114,9 @@ return {
 		end
 	end,
 	logRenderStarted = function(p1)
-		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), group (copy), formatLanes (copy)
+		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), group (copy)
 		if ReactGlobalsModule.__DEV__ and EnableDebugTracing then
-			group(string.format("* render (%s)", formatLanes(p1)))
+			group(string.format("* render (%s)", "0b" .. decimalToBinaryString(p1)))
 		end
 	end,
 	logRenderStopped = function()
@@ -127,15 +126,15 @@ return {
 		end
 	end,
 	logForceUpdateScheduled = function(p1, p2)
-		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), Log (ref), formatLanes (copy)
+		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), Log (ref)
 		if ReactGlobalsModule.__DEV__ and EnableDebugTracing then
-			Log(string.format("* %s forced update (%s)", p1, formatLanes(p2)))
+			Log(string.format("* %s forced update (%s)", p1, "0b" .. decimalToBinaryString(p2)))
 		end
 	end,
 	logStateUpdateScheduled = function(p1, p2, _)
-		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), Log (ref), formatLanes (copy)
+		-- upvalues: ReactGlobalsModule (copy), EnableDebugTracing (copy), Log (ref)
 		if ReactGlobalsModule.__DEV__ and EnableDebugTracing then
-			Log(string.format("* %s updated state (%s)", p1, formatLanes(p2)))
+			Log(string.format("* %s updated state (%s)", p1, "0b" .. decimalToBinaryString(p2)))
 		end
 	end
 }

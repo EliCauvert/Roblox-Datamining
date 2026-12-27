@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -18,7 +15,7 @@ local SetIsPresetTrayOpenModule = require(script.Parent.Thunks.setIsPresetTrayOp
 local CompactWidthThreshold = ConfigModule.PresetTray.CompactWidthThreshold
 local SlideSpring = ConfigModule.PresetTray.SlideSpring
 
-local function isCompactMode(): boolean --[[ Line: 31 | Recovered 1 call inlined by the compiler ]]
+local function _(): boolean
 	-- upvalues: CompactWidthThreshold (copy)
 	local CurrentCamera = workspace.CurrentCamera
 	
@@ -26,10 +23,11 @@ local function isCompactMode(): boolean --[[ Line: 31 | Recovered 1 call inlined
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetPresetChatStoreModule (copy), SignalsReactModule (copy), CompactWidthThreshold (copy), FoundationModule (copy), UseAutoTrayHeightModule (copy), ReactModule (copy), GuiService (copy), SetIsPresetTrayOpenModule (copy), OtterModule (copy), SlideSpring (copy), UserInputService (copy), FFlagExpChatPresetTrayDismissAnalyticsModule (copy), ConfigModule (copy), PresetChatContainerModule (copy), isCompactMode (copy)
+	-- upvalues: GetPresetChatStoreModule (copy), SignalsReactModule (copy), CompactWidthThreshold (copy), FoundationModule (copy), UseAutoTrayHeightModule (copy), ReactModule (copy), GuiService (copy), SetIsPresetTrayOpenModule (copy), OtterModule (copy), SlideSpring (copy), UserInputService (copy), FFlagExpChatPresetTrayDismissAnalyticsModule (copy), ConfigModule (copy), PresetChatContainerModule (copy)
 	local PresetChatStoreModule = GetPresetChatStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(PresetChatStoreModule.getIsTrayOpen)
-	local IsCompactMode: boolean = isCompactMode()
+	local CurrentCamera = workspace.CurrentCamera
+	local IsXBelow: boolean = if CurrentCamera then CurrentCamera.ViewportSize.X < CompactWidthThreshold else false
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseAutoTrayHeightModuleResult, UseAutoTrayHeightModuleResult2 = UseAutoTrayHeightModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -81,6 +79,8 @@ return ReactModule.memo(function(p1)
 				UseBindingResult2(p2)
 			end)
 			SingleMotor:setGoal(OtterModule.spring(0, SlideSpring))
+			
+			return
 		elseif UseRefResult.current then
 			UseRefResult.current:setGoal(OtterModule.spring(1, SlideSpring))
 			UseRefResult.current:onComplete(function()
@@ -112,6 +112,8 @@ return ReactModule.memo(function(p1)
 			-- upvalues: FFlagExpChatPresetTrayDismissAnalyticsModule (upval), SetIsPresetTrayOpenModule (upval), PresetChatStoreModule (upval)
 			if FFlagExpChatPresetTrayDismissAnalyticsModule then
 				SetIsPresetTrayOpenModule(PresetChatStoreModule, false)
+				
+				return
 			else
 				PresetChatStoreModule.setIsTrayOpen(false)
 			end
@@ -128,78 +130,74 @@ return ReactModule.memo(function(p1)
 		SetIsPresetTrayOpenModule
 	})
 	
-	if UseStateResult then
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			OuterScreenGui = ReactModule.createElement("ScreenGui", {
-				DisplayOrder = 9,
-				ScreenInsets = Enum.ScreenInsets.None,
-				ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-			}, {
-				SizeTracker = ReactModule.createElement("Frame", {
-					Size = UDim2.fromScale(1, 1),
-					BackgroundTransparency = 1,
-					[ReactModule.Change.AbsoluteSize] = UseResult
-				}),
-				FullFrame = if UseStateResult5 then nil else ReactModule.createElement(FoundationModule.View, {
-					tag = "bg-surface-200",
-					AnchorPoint = Vector2.new(0, 1),
-					Position = UseBindingResult:map(function(Scale): UDim2
-						-- upvalues: NewUseAutoTrayHeightModuleResult (copy)
-						return UDim2.new(0, 0, 1, (math.round(Scale * NewUseAutoTrayHeightModuleResult)))
-					end),
-					Size = UDim2.new(1, 0, 0, NewUseAutoTrayHeightModuleResult)
-				})
+	return if UseStateResult then ReactModule.createElement(ReactModule.Fragment, nil, {
+		OuterScreenGui = ReactModule.createElement("ScreenGui", {
+			DisplayOrder = 9,
+			ScreenInsets = Enum.ScreenInsets.None,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+		}, {
+			SizeTracker = ReactModule.createElement("Frame", {
+				Size = UDim2.fromScale(1, 1),
+				BackgroundTransparency = 1,
+				[ReactModule.Change.AbsoluteSize] = UseResult
 			}),
-			InnerScreenGui = ReactModule.createElement("ScreenGui", {
-				DisplayOrder = 10,
-				ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
-				ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+			FullFrame = if UseStateResult5 then nil else ReactModule.createElement(FoundationModule.View, {
+				tag = "bg-surface-200",
+				AnchorPoint = Vector2.new(0, 1),
+				Position = UseBindingResult:map(function(p2): UDim2
+					-- upvalues: NewUseAutoTrayHeightModuleResult (copy)
+					return UDim2.new(0, 0, 1, (math.round(p2 * NewUseAutoTrayHeightModuleResult)))
+				end),
+				Size = UDim2.new(1, 0, 0, NewUseAutoTrayHeightModuleResult)
+			})
+		}),
+		InnerScreenGui = ReactModule.createElement("ScreenGui", {
+			DisplayOrder = 10,
+			ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+		}, {
+			Backdrop = ReactModule.createElement("TextButton", {
+				AutoButtonColor = false,
+				BackgroundTransparency = 1,
+				Position = UDim2.fromScale(0, 0),
+				Size = UDim2.fromScale(1, 1),
+				Text = "",
+				ZIndex = 1,
+				[ReactModule.Event.Activated] = UseResult2,
+				[ReactModule.Change.AbsoluteSize] = UseResult1
+			}),
+			Tray = ReactModule.createElement(FoundationModule.View, {
+				tag = "stroke-standard stroke-default bg-surface-200",
+				ClipsDescendants = true,
+				ZIndex = 1,
+				AnchorPoint = Vector2.new(0, 1),
+				Position = UseBindingResult:map(function(p2): UDim2
+					-- upvalues: UseAutoTrayHeightModuleResult (copy)
+					return UDim2.new(0, 0, 1, (math.round(p2 * UseAutoTrayHeightModuleResult)))
+				end),
+				Size = UDim2.new(1, 0, 0, UseAutoTrayHeightModuleResult)
 			}, {
-				Backdrop = ReactModule.createElement("TextButton", {
-					AutoButtonColor = false,
-					BackgroundTransparency = 1,
-					Position = UDim2.fromScale(0, 0),
-					Size = UDim2.fromScale(1, 1),
-					Text = "",
-					ZIndex = 1,
-					[ReactModule.Event.Activated] = UseResult2,
-					[ReactModule.Change.AbsoluteSize] = UseResult1
+				Handle = ReactModule.createElement(FoundationModule.View, {
+					ZIndex = 2,
+					tag = "bg-divider radius-full",
+					Size = UDim2.new(0, ConfigModule.PresetTray.HandleWidth, 0, UseTokensResult.Padding.XSmall),
+					AnchorPoint = Vector2.new(0.5, 0),
+					Position = UDim2.new(0.5, 0, 0, UseTokensResult.Padding.XSmall)
 				}),
-				Tray = ReactModule.createElement(FoundationModule.View, {
-					tag = "stroke-standard stroke-default bg-surface-200",
-					ClipsDescendants = true,
-					ZIndex = 1,
-					AnchorPoint = Vector2.new(0, 1),
-					Position = UseBindingResult:map(function(Scale): UDim2
-						-- upvalues: UseAutoTrayHeightModuleResult (copy)
-						return UDim2.new(0, 0, 1, (math.round(Scale * UseAutoTrayHeightModuleResult)))
-					end),
-					Size = UDim2.new(1, 0, 0, UseAutoTrayHeightModuleResult)
+				Content = ReactModule.createElement(FoundationModule.View, {
+					tag = "auto-xy",
+					Size = UDim2.fromScale(1, 1),
+					Position = UDim2.fromScale(0, 0)
 				}, {
-					Handle = ReactModule.createElement(FoundationModule.View, {
-						ZIndex = 2,
-						tag = "bg-divider radius-full",
-						Size = UDim2.new(0, ConfigModule.PresetTray.HandleWidth, 0, UseTokensResult.Padding.XSmall),
-						AnchorPoint = Vector2.new(0.5, 0),
-						Position = UDim2.new(0.5, 0, 0, UseTokensResult.Padding.XSmall)
-					}),
-					Content = ReactModule.createElement(FoundationModule.View, {
-						tag = "auto-xy",
-						Size = UDim2.fromScale(1, 1),
-						Position = UDim2.fromScale(0, 0)
-					}, {
-						Container = ReactModule.createElement(PresetChatContainerModule, {
-							shouldShowKeyboardButton = true,
-							textChannel = p1.textChannel,
-							compact = IsCompactMode,
-							onSendChat = p1.onSendChat,
-							onSendGlobalChat = p1.onSendGlobalChat
-						})
+					Container = ReactModule.createElement(PresetChatContainerModule, {
+						shouldShowKeyboardButton = true,
+						textChannel = p1.textChannel,
+						compact = IsXBelow,
+						onSendChat = p1.onSendChat,
+						onSendGlobalChat = p1.onSendGlobalChat
 					})
 				})
 			})
 		})
-	else
-		return nil
-	end
+	}) else nil
 end)

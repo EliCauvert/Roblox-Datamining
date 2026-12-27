@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.0ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
-local Parent = Markdown.Parent
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local _ = require(script.Parent.AdapterTypes)
 local ChildrenModule = require(script.Parent.Children)
-local _ = require(Parent.CommonMark)
+local _ = require(Markdown.Parent.CommonMark)
 local FlattenBlocksModule = require(script.Parent.FlattenBlocks)
 local PassesModule = require(script.Parent.Passes)
 local PlainTextModule = require(script.Parent.PlainText)
@@ -13,10 +9,10 @@ local _ = require(script.Parent.Registry)
 local RendererNodesModule = require(script.Parent.RendererNodes)
 local _ = require(Markdown.Types)
 
-local function newToken(Run) --[[ Line: 90 | Recovered 7 calls inlined by the compiler ]]
-	Run.lastToken += 1
+local function _(p1)
+	p1.lastToken += 1
 	
-	return Run.lastToken
+	return p1.lastToken
 end
 
 local function append(Run, Into, As, AttributesResult)
@@ -59,7 +55,7 @@ local function emitText(Run, Into, TextResult, LastTextToken)
 	Run.lastTextToken = LastTextToken
 end
 
-local function inlineChainFrame(Cursor, Into, Token, Depth)
+local _ = function(Cursor, Into, Token, Depth)
 	return {
 		kind = "inlines",
 		index = 0,
@@ -70,8 +66,8 @@ local function inlineChainFrame(Cursor, Into, Token, Depth)
 	}
 end
 
-local function hasBlockChild(Node): boolean --[[ Line: 134 | Recovered 1 call inlined by the compiler ]]
-	local FirstChild = Node:getFirstChild()
+local _ = function(p1): boolean
+	local FirstChild = p1:getFirstChild()
 	while FirstChild ~= nil do
 		if FirstChild.isBlock then
 			return true
@@ -82,7 +78,7 @@ local function hasBlockChild(Node): boolean --[[ Line: 134 | Recovered 1 call in
 end
 
 local function childrenFrame(Run, Node, Into, Token, Depth)
-	-- upvalues: RendererNodesModule (copy), ChildrenModule (copy), hasBlockChild (copy), newToken (copy)
+	-- upvalues: RendererNodesModule (copy), ChildrenModule (copy)
 	if RendererNodesModule.holdsBlocks(Into) then
 		return {
 			kind = "units",
@@ -92,29 +88,39 @@ local function childrenFrame(Run, Node, Into, Token, Depth)
 		}
 	end
 	if not RendererNodesModule.isInline(Into) then
-		local HasBlockChild: boolean = hasBlockChild(Node)
-		if HasBlockChild then
-			return {
-				kind = "flatten",
-				index = 0,
-				into = Into,
-				node = Node,
-				inlineOnly = Run.registry.blockInText == "drop"
-			}
+		local FirstChild = Node:getFirstChild()
+		local Flag = nil
+		while FirstChild ~= nil do
+			if not FirstChild.isBlock then
+				FirstChild = FirstChild:getNext()
+				continue
+			end
+			Flag = true
+			if Flag then
+				return {
+					kind = "flatten",
+					index = 0,
+					into = Into,
+					node = Node,
+					inlineOnly = Run.registry.blockInText == "drop"
+				}
+			end
 		end
+		Flag = false
 	end
-	local FirstChild = Node:getFirstChild()
-	local Token1 = Token
+	local FirstChild1 = Node:getFirstChild()
+	local LastToken = Token
 	
-	if not Token1 then
-		Token1 = newToken(Run)
+	if not LastToken then
+		Run.lastToken += 1
+		LastToken = Run.lastToken
 	end
 	return {
 		kind = "inlines",
 		index = 0,
 		into = Into,
-		cursor = FirstChild,
-		token = Token1,
+		cursor = FirstChild1,
+		token = LastToken,
 		depth = Run.depths[Into] or Depth
 	}
 end
@@ -122,7 +128,7 @@ end
 local Module = {}
 Module.__index = Module
 
-local function newContext(_run, Parent, _token, Depth) --[[ Line: 196 | Recovered 1 call inlined by the compiler ]]
+local _ = function(_run, Parent, _token, Depth)
 	-- upvalues: Module (copy)
 	return (setmetatable({
 		_pending = nil,
@@ -136,118 +142,125 @@ local function newContext(_run, Parent, _token, Depth) --[[ Line: 196 | Recovere
 	}, Module))
 end
 
-local function schedule(p1, p2)
-	if p1._closed then
+local _ = function(p2, p3)
+	if p2._closed then
 		error("An adapter context schedules work only while its handler runs")
 	end
-	local Pending = p1._pending
+	local Pending = p2._pending
 	
 	if Pending == nil then
-		p1._pending = { p2 }
+		p2._pending = { p3 }
+		
+		return
 	else
-		table.insert(Pending, p2)
+		table.insert(Pending, p3)
 	end
 end
 
-local function tokenOf(p1)
-	-- upvalues: newToken (copy)
-	local Token = p1._token
+local _ = function(p2)
+	local Token = p2._token
 	
 	if Token == nil then
-		local Run = p1._run
-		local Token1 = newToken(Run)
-		p1._token = Token1
+		local Run = p2._run
+		Run.lastToken += 1
+		local LastToken = Run.lastToken
+		p2._token = LastToken
 		
-		return Token1
+		return LastToken
 	else
 		return Token
 	end
 end
 
-function Module.block(p1, p2, p3)
+function Module.block(p2, p3, p4)
 	-- upvalues: append (copy)
-	return (append(p1._run, p1.parent, p2, p3))
+	return (append(p2._run, p2.parent, p3, p4))
 end
 
-function Module.append(p1, p2, p3, p4)
+function Module.append(p2, p3, p4, p5)
 	-- upvalues: append (copy)
-	return (append(p1._run, p2, p3, p4))
+	return (append(p2._run, p3, p4, p5))
 end
 
-function Module.text(p1, p2)
-	-- upvalues: RendererNodesModule (copy), emitText (copy), newToken (copy)
-	if RendererNodesModule.holdsBlocks(p1.parent) then
-		error(`ctx:text needs an inline target, not {p1.parent.name}`)
+function Module.text(p2, p3)
+	-- upvalues: RendererNodesModule (copy), emitText (copy)
+	if RendererNodesModule.holdsBlocks(p2.parent) then
+		error(`ctx:text needs an inline target, not {p2.parent.name}`)
 	end
-	local Run = p1._run
-	local Parent = p1.parent
-	local Token = p1._token
+	local Run = p2._run
+	local Parent = p2.parent
+	local Token = p2._token
 	local LastTextToken = nil
 	
 	if Token == nil then
-		local Run1 = p1._run
-		local Token1 = newToken(Run1)
-		p1._token = Token1
-		LastTextToken = Token1
+		local Run1 = p2._run
+		Run1.lastToken += 1
+		local LastToken = Run1.lastToken
+		p2._token = LastToken
+		LastTextToken = LastToken
 	else
 		LastTextToken = Token
 	end
-	emitText(Run, Parent, p2, LastTextToken)
+	emitText(Run, Parent, p3, LastTextToken)
 end
 
-function Module.adaptChildrenOf(p1, Node, p2)
+function Module.adaptChildrenOf(p2, Node, p3)
 	-- upvalues: childrenFrame (copy)
-	local ChildrenFrameResult = childrenFrame(p1._run, Node, p2 or p1.parent, p1._token, p1.depth)
+	local ChildrenFrameResult = childrenFrame(p2._run, Node, p3 or p2.parent, p2._token, p2.depth)
 	
-	if p1._closed then
+	if p2._closed then
 		error("An adapter context schedules work only while its handler runs")
 	end
-	local Pending = p1._pending
+	local Pending = p2._pending
 	
 	if Pending == nil then
-		p1._pending = { ChildrenFrameResult }
+		p2._pending = { ChildrenFrameResult }
+		
+		return
 	else
 		table.insert(Pending, ChildrenFrameResult)
 	end
 end
 
-function Module.adaptInlinesOf(p1, p2, Into)
-	-- upvalues: newToken (copy)
-	local FirstChild = p2:getFirstChild()
-	local Token = p1._token
+function Module.adaptInlinesOf(p2, p3, Into)
+	local FirstChild = p3:getFirstChild()
+	local Token = p2._token
 	local Token1 = nil
 	
 	if Token == nil then
-		local Run = p1._run
-		local Token2 = newToken(Run)
-		p1._token = Token2
-		Token1 = Token2
+		local Run = p2._run
+		Run.lastToken += 1
+		local LastToken = Run.lastToken
+		p2._token = LastToken
+		Token1 = LastToken
 	else
 		Token1 = Token
 	end
-	local InlinesInfo = {
+	local config = {
 		kind = "inlines",
 		index = 0,
 		into = Into,
 		cursor = FirstChild,
 		token = Token1,
-		depth = p1._run.depths[Into] or p1.depth
+		depth = p2._run.depths[Into] or p2.depth
 	}
 	
-	if p1._closed then
+	if p2._closed then
 		error("An adapter context schedules work only while its handler runs")
 	end
-	local Pending = p1._pending
+	local Pending = p2._pending
 	
 	if Pending == nil then
-		p1._pending = { InlinesInfo }
+		p2._pending = { config }
+		
+		return
 	else
-		table.insert(Pending, InlinesInfo)
+		table.insert(Pending, config)
 	end
 end
 
-function Module.flatten(p1, Node, Into, Options)
-	local FlattenInfo = {
+function Module.flatten(p2, Node, Into, Options)
+	local config = {
 		kind = "flatten",
 		index = 0,
 		into = Into,
@@ -255,20 +268,22 @@ function Module.flatten(p1, Node, Into, Options)
 		options = Options
 	}
 	
-	if p1._closed then
+	if p2._closed then
 		error("An adapter context schedules work only while its handler runs")
 	end
-	local Pending = p1._pending
+	local Pending = p2._pending
 	
 	if Pending == nil then
-		p1._pending = { FlattenInfo }
+		p2._pending = { config }
+		
+		return
 	else
-		table.insert(Pending, FlattenInfo)
+		table.insert(Pending, config)
 	end
 end
 
-function Module:childrenOf(p1)
-	local FirstChild = p1:getFirstChild()
+function Module:childrenOf(p2)
+	local FirstChild = p2:getFirstChild()
 	
 	return function()
 		-- upvalues: FirstChild (ref)
@@ -281,22 +296,22 @@ function Module:childrenOf(p1)
 	end
 end
 
-function Module.plainText(p1, p2)
+function Module.plainText(p2, p3)
 	-- upvalues: PlainTextModule (copy)
-	return PlainTextModule(p1._run.registry, p2)
+	return PlainTextModule(p2._run.registry, p3)
 end
 
-function Module.gap(p1, Kind, Node)
-	table.insert(p1._run.gaps, { kind = Kind, node = Node })
+function Module.gap(p2, Kind, Node)
+	table.insert(p2._run.gaps, { kind = Kind, node = Node })
 end
 
-function Module._units(p1, p2, p3)
+function Module._units(p2, p3, p4)
 	-- upvalues: ChildrenModule (copy)
-	return ChildrenModule.units(p2, p1._run.registry, p3)
+	return ChildrenModule.units(p3, p2._run.registry, p4)
 end
 
-function Module._flattenUnits(p1, Units, Into, Options, Node)
-	local FlattenInfo = {
+function Module._flattenUnits(p2, Units, Into, Options, Node)
+	local config = {
 		kind = "flatten",
 		index = 0,
 		into = Into,
@@ -305,24 +320,35 @@ function Module._flattenUnits(p1, Units, Into, Options, Node)
 		node = Node
 	}
 	
-	if p1._closed then
+	if p2._closed then
 		error("An adapter context schedules work only while its handler runs")
 	end
-	local Pending = p1._pending
+	local Pending = p2._pending
 	
 	if Pending == nil then
-		p1._pending = { FlattenInfo }
+		p2._pending = { config }
+		
+		return
 	else
-		table.insert(Pending, FlattenInfo)
+		table.insert(Pending, config)
 	end
 end
 
-local function callHandler(Run, Callback: (any, any) -> (), Block, Into, Token, Depth)
-	-- upvalues: Module (copy), newContext (copy)
-	local Context = newContext(Run, Into, Token, Depth)
-	Callback(Block, Context)
-	Context._closed = true
-	local Pending = Context._pending
+local function callHandler(Run, Callback: (any, any) -> (), Block, Parent, _token, Depth)
+	-- upvalues: Module (copy)
+	local self = setmetatable({
+		_pending = nil,
+		_closed = false,
+		parent = Parent,
+		depth = Depth,
+		isFirstTopLevel = Parent == Run.root and #Parent.children == 0,
+		options = Run.options,
+		_run = Run,
+		_token = _token
+	}, Module)
+	Callback(Block, self)
+	self._closed = true
+	local Pending = self._pending
 	
 	if Pending ~= nil then
 		for i = #Pending, 1, -1 do
@@ -331,172 +357,183 @@ local function callHandler(Run, Callback: (any, any) -> (), Block, Into, Token, 
 	end
 end
 
-local function adaptUnit(p1, Unit, Into)
-	-- upvalues: append (copy), childrenFrame (copy), callHandler (copy), newToken (copy)
+local function adaptUnit(Run, Unit, Into)
+	-- upvalues: append (copy), childrenFrame (copy), callHandler (copy)
 	local Block = Unit.block
 	
 	if Block == nil then
-		local Paragraph = append(p1, Into, "PARAGRAPH")
-		local Stack = p1.stack
+		local PARAGRAPH = append(Run, Into, "PARAGRAPH")
+		local Stack = Run.stack
 		local Inlines = Unit.inlines
+		Run.lastToken += 1
 		table.insert(Stack, {
 			kind = "inlines",
 			index = 0,
-			into = Paragraph,
+			into = PARAGRAPH,
 			list = Inlines,
-			token = newToken(p1),
-			depth = p1.depths[Paragraph]
+			token = Run.lastToken,
+			depth = Run.depths[PARAGRAPH]
 		})
 		
 		return
 	end
-	local Registry = p1.registry
+	local Registry = Run.registry
 	local BlockEntry = Registry.block[Block.kind] or Registry.unknownBlock
 	
 	if BlockEntry.form == "as" then
-		local AttributesResult = if BlockEntry.attributes == nil then nil else BlockEntry.attributes(Block)
-		local AppendResult = append(p1, Into, BlockEntry.as, AttributesResult)
-		table.insert(p1.stack, (childrenFrame(p1, Block, AppendResult, nil, p1.depths[AppendResult])))
-	elseif BlockEntry.form == "handler" then
-		callHandler(p1, BlockEntry.handler, Block, Into, nil, p1.depths[Into] or 0)
+		local AppendResult = append(Run, Into, BlockEntry.as, if BlockEntry.attributes == nil then nil else BlockEntry.attributes(Block))
+		table.insert(Run.stack, (childrenFrame(Run, Block, AppendResult, nil, Run.depths[AppendResult])))
+		
+		return
+	end
+	if BlockEntry.form == "handler" then
+		callHandler(Run, BlockEntry.handler, Block, Into, nil, Run.depths[Into] or 0)
 	end
 end
 
-local function adaptInline(p1, Cursor, InlinesInfo)
+local function adaptInline(Run, Cursor, p2)
 	-- upvalues: emitText (copy), append (copy), callHandler (copy)
-	local Registry = p1.registry
+	local Registry = Run.registry
 	local InlineEntry = Registry.inline[Cursor.kind] or Registry.unknownInline
 	local Form = InlineEntry.form
-	local Into = InlinesInfo.into
-	local Token = InlinesInfo.token
+	local Into = p2.into
+	local Token = p2.token
 	
 	if Form == "text" then
-		emitText(p1, Into, InlineEntry.text(Cursor), Token)
+		emitText(Run, Into, InlineEntry.text(Cursor), Token)
 		
 		return
 	end
 	if Form == "style" then
-		local StyledText = append(p1, Into, "STYLED_TEXT", { style = InlineEntry.style })
+		local STYLEDTEXT = append(Run, Into, "STYLED_TEXT", { style = InlineEntry.style })
 		local FirstChild = Cursor:getFirstChild()
 		
 		if FirstChild ~= nil then
-			table.insert(p1.stack, {
+			table.insert(Run.stack, {
 				kind = "inlines",
 				index = 0,
-				into = StyledText,
+				into = STYLEDTEXT,
 				cursor = FirstChild,
 				token = Token,
-				depth = InlinesInfo.depth
+				depth = p2.depth
 			})
+			
+			return
 		end
 	elseif Form == "children" then
 		local FirstChild = Cursor:getFirstChild()
 		
 		if FirstChild ~= nil then
-			table.insert(p1.stack, {
+			table.insert(Run.stack, {
 				kind = "inlines",
 				index = 0,
 				into = Into,
 				cursor = FirstChild,
 				token = Token,
-				depth = InlinesInfo.depth
+				depth = p2.depth
 			})
+			
+			return
 		end
 	elseif Form == "handler" then
-		callHandler(p1, InlineEntry.handler, Cursor, Into, Token, InlinesInfo.depth)
+		callHandler(Run, InlineEntry.handler, Cursor, Into, Token, p2.depth)
 	end
 end
 
 local Frozen = table.freeze({})
 
-local function startFlatten(p1, FlattenInfo)
+local function startFlatten(p2, p3)
 	-- upvalues: Frozen (copy), ChildrenModule (copy), FlattenBlocksModule (copy)
-	local Options = FlattenInfo.options or Frozen
-	local Units = FlattenInfo.units or ChildrenModule.units(FlattenInfo.node, p1.registry, false)
+	local Options = p3.options or Frozen
+	local Units = p3.units or ChildrenModule.units(p3.node, p2.registry, false)
 	local Except = Options.except
 	local Units1 = Units
 	
-	if Except ~= nil or FlattenInfo.inlineOnly then
+	if Except ~= nil or p3.inlineOnly then
 		local List = {}
 		local AfterExcept = {}
 		local Flag = false
 		
-		for _, Unit in Units do
-			if Except ~= nil and Unit.block == Except then
+		for _, unit in Units do
+			if Except ~= nil and unit.block == Except then
 				Flag = true
-			elseif not FlattenInfo.inlineOnly or Unit.block == nil then
-				table.insert(List, Unit)
-				AfterExcept[Unit] = Flag
+			elseif not p3.inlineOnly or unit.block == nil then
+				table.insert(List, unit)
+				AfterExcept[unit] = Flag
 			end
 		end
 		Units1 = List
-		FlattenInfo.afterExcept = AfterExcept
+		p3.afterExcept = AfterExcept
 	end
-	FlattenInfo.flattening = FlattenBlocksModule.start(Units1, FlattenInfo.into, p1.registry, Options.drop)
+	p3.flattening = FlattenBlocksModule.start(Units1, p3.into, p2.registry, Options.drop)
 end
 
-local function finishFlatten(p2, FlattenInfo)
+local function finishFlatten(p4, p5)
 	-- upvalues: Frozen (copy), FlattenBlocksModule (copy), ChildrenModule (copy)
-	local Gap = (FlattenInfo.options or Frozen).gap
+	local Gap = (p5.options or Frozen).gap
 	
 	if Gap == nil then return end
-	local DrawnUnitsResult = FlattenBlocksModule.drawnUnits(FlattenInfo.flattening)
-	local Enabled: boolean = #DrawnUnitsResult > 1 or #DrawnUnitsResult == 1 and not ChildrenModule.isParagraphLike(DrawnUnitsResult[1])
-	local AfterExcept = FlattenInfo.afterExcept
+	local DrawnUnitsResult = FlattenBlocksModule.drawnUnits(p5.flattening)
+	local v1: boolean = #DrawnUnitsResult > 1 or #DrawnUnitsResult == 1 and not ChildrenModule.isParagraphLike(DrawnUnitsResult[1])
+	local AfterExcept = p5.afterExcept
 	
 	if AfterExcept ~= nil then
-		for _, Value in DrawnUnitsResult do
-			Enabled = Enabled or AfterExcept[Value] == true
+		for _, value in DrawnUnitsResult do
+			v1 = v1 or AfterExcept[value] == true
 		end
 	end
-	if Enabled then
-		table.insert(p2.gaps, { kind = Gap, node = FlattenInfo.node })
+	if v1 then
+		table.insert(p4.gaps, { kind = Gap, node = p5.node })
 	end
 end
 
-local function stepFlatten(p3, p4)
-	-- upvalues: startFlatten (copy), FlattenBlocksModule (copy), finishFlatten (copy), newToken (copy)
-	if p4.flattening == nil then
-		startFlatten(p3, p4)
+local function stepFlatten(p6, p7)
+	-- upvalues: startFlatten (copy), FlattenBlocksModule (copy), finishFlatten (copy)
+	if p7.flattening == nil then
+		startFlatten(p6, p7)
 	end
-	local ResumeResult, ResumeResult2 = FlattenBlocksModule.resume(p4.flattening)
+	local ResumeResult, ResumeResult2 = FlattenBlocksModule.resume(p7.flattening)
 	
 	if ResumeResult == nil and ResumeResult2 == nil then
-		table.remove(p3.stack)
-		finishFlatten(p3, p4)
+		table.remove(p6.stack)
+		finishFlatten(p6, p7)
 		
 		return
 	end
-	local Into = p4.into
-	local Depth = p3.depths[Into] or 0
+	local Into = p7.into
+	local Depth = p6.depths[Into] or 0
 	
 	if ResumeResult == nil then
-		local Stack = p3.stack
+		local Stack = p6.stack
 		local FirstChild = ResumeResult2:getFirstChild()
+		p6.lastToken += 1
 		table.insert(Stack, {
 			kind = "inlines",
 			index = 0,
 			into = Into,
 			cursor = FirstChild,
-			token = newToken(p3),
+			token = p6.lastToken,
 			depth = Depth
 		})
+		
+		return
 	else
-		local Stack = p3.stack
+		local Stack = p6.stack
+		p6.lastToken += 1
 		table.insert(Stack, {
 			kind = "inlines",
 			index = 0,
 			into = Into,
 			list = ResumeResult,
-			token = newToken(p3),
+			token = p6.lastToken,
 			depth = Depth
 		})
 	end
 end
 
-local function drain(p3)
+local function drain(p6)
 	-- upvalues: adaptUnit (copy), adaptInline (copy), stepFlatten (copy)
-	local Stack = p3.stack
+	local Stack = p6.stack
 	while #Stack > 0 do
 		local StackEntry = Stack[#Stack]
 		local Kind = StackEntry.kind
@@ -508,30 +545,30 @@ local function drain(p3)
 			if Unit == nil then
 				table.remove(Stack)
 			else
-				adaptUnit(p3, Unit, StackEntry.into)
+				adaptUnit(p6, Unit, StackEntry.into)
 			end
 		else
 			if Kind ~= "inlines" then
-				stepFlatten(p3, StackEntry)
+				stepFlatten(p6, StackEntry)
 				continue
 			end
 			local List = StackEntry.list
-			local Item = nil
+			local Entry = nil
 			
 			if List == nil then
-				Item = StackEntry.cursor
+				Entry = StackEntry.cursor
 				
-				if Item ~= nil then
-					StackEntry.cursor = Item:getNext()
+				if Entry ~= nil then
+					StackEntry.cursor = Entry:getNext()
 				end
 			else
 				StackEntry.index += 1
-				Item = List[StackEntry.index]
+				Entry = List[StackEntry.index]
 			end
-			if Item == nil then
+			if Entry == nil then
 				Stack[#Stack] = nil
 			else
-				adaptInline(p3, Item, StackEntry)
+				adaptInline(p6, Entry, StackEntry)
 			end
 		end
 	end
@@ -540,28 +577,28 @@ end
 local Frozen1 = table.freeze({})
 
 return {
-	adapt = function(Registry, Node, p4)
+	adapt = function(Registry, Node, p7)
 		-- upvalues: RendererNodesModule (copy), Frozen1 (copy), childrenFrame (copy), drain (copy), PassesModule (copy)
-		local Root = RendererNodesModule.create("ROOT")
-		Root.index = 1
-		Root.offset = 1
-		local Data = {
+		local ROOT = RendererNodesModule.create("ROOT")
+		ROOT.index = 1
+		ROOT.offset = 1
+		local config = {
 			lastText = nil,
 			lastTextToken = 0,
 			lastToken = 0,
 			registry = Registry,
-			root = Root,
+			root = ROOT,
 			stack = {},
 			gaps = {},
-			options = p4 or Frozen1,
+			options = p7 or Frozen1,
 			textParts = {},
 			droppable = {},
-			depths = { [Root] = 0 }
+			depths = { [ROOT] = 0 }
 		}
-		table.insert(Data.stack, (childrenFrame(Data, Node, Root, nil, 0)))
-		drain(Data)
-		PassesModule.finish(Data.textParts, Data.droppable, Registry.passes)
+		table.insert(config.stack, (childrenFrame(config, Node, ROOT, nil, 0)))
+		drain(config)
+		PassesModule.finish(config.textParts, config.droppable, Registry.passes)
 		
-		return Root, Data.gaps
+		return ROOT, config.gaps
 	end
 }

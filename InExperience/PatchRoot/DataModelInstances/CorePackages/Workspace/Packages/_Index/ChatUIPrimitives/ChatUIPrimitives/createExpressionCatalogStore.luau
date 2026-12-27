@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
-local SignalsModule = require(ChatUIPrimitives.Parent.Signals)
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local FFlagExpChatUseExpressionCatalogNormalizerModule = require(ChatUIPrimitives.Flags.FFlagExpChatUseExpressionCatalogNormalizer)
 local NormalizeExpressionCatalogModule = require(ChatUIPrimitives.PresetChat.normalizeExpressionCatalog)
 local NormalizePresetCatalogModule = require(ChatUIPrimitives.PresetChat.normalizePresetCatalog)
 local PresetCatalogToExpressionCatalogModule = require(ChatUIPrimitives.PresetChat.presetCatalogToExpressionCatalog)
 local _ = require(ChatUIPrimitives.UniversalMessage.Types)
-local CreateSignalFunction = SignalsModule.createSignal
+local CreateSignalFunction = require(ChatUIPrimitives.Parent.Signals).createSignal
 
 return function(Callback)
 	-- upvalues: CreateSignalFunction (copy), FFlagExpChatUseExpressionCatalogNormalizerModule (copy), NormalizeExpressionCatalogModule (copy), NormalizePresetCatalogModule (copy), PresetCatalogToExpressionCatalogModule (copy)
@@ -17,7 +13,7 @@ return function(Callback)
 	local Signal, Signal2 = CreateSignalFunction({})
 	local Signal1, Signal2_1 = CreateSignalFunction(false)
 	local Count = 0
-	local Connections = {}
+	local List = {}
 	local Count1 = 0
 	
 	local function refresh()
@@ -41,6 +37,7 @@ return function(Callback)
 					
 					return
 				end
+				return
 			else
 				local v3 = if v1 == nil then nil else NormalizePresetCatalogModule(v1)
 				
@@ -48,6 +45,8 @@ return function(Callback)
 					local v4 = PresetCatalogToExpressionCatalogModule(v3)
 					Disabled2(v4.status)
 					Signal2(v4.categoryGroups)
+					
+					return
 				end
 			end
 		end)
@@ -58,7 +57,7 @@ return function(Callback)
 		getCategoryGroups = Signal,
 		getIsLoading = Signal1,
 		acquire = function()
-			-- upvalues: Count (ref), Count1 (ref), Signal2_1 (copy), Callback (copy), FFlagExpChatUseExpressionCatalogNormalizerModule (upval), NormalizeExpressionCatalogModule (upval), Disabled2 (copy), Signal2 (copy), NormalizePresetCatalogModule (upval), PresetCatalogToExpressionCatalogModule (upval), Connections (copy), GameSettings (copy), refresh (copy)
+			-- upvalues: Count (ref), Count1 (ref), Signal2_1 (copy), Callback (copy), FFlagExpChatUseExpressionCatalogNormalizerModule (upval), NormalizeExpressionCatalogModule (upval), Disabled2 (copy), Signal2 (copy), NormalizePresetCatalogModule (upval), PresetCatalogToExpressionCatalogModule (upval), List (copy), GameSettings (copy), refresh (copy)
 			Count += 1
 			
 			if Count == 1 then
@@ -81,6 +80,7 @@ return function(Callback)
 							
 							return
 						end
+						return
 					else
 						local v3 = if v1 == nil then nil else NormalizePresetCatalogModule(v1)
 						
@@ -88,34 +88,36 @@ return function(Callback)
 							local v4 = PresetCatalogToExpressionCatalogModule(v3)
 							Disabled2(v4.status)
 							Signal2(v4.categoryGroups)
+							
+							return
 						end
 					end
 				end)
-				table.insert(Connections, GameSettings:GetPropertyChangedSignal("ChatTranslationLocale"):Connect(refresh))
-				table.insert(Connections, GameSettings:GetPropertyChangedSignal("ChatTranslationEnabled"):Connect(refresh))
+				table.insert(List, GameSettings:GetPropertyChangedSignal("ChatTranslationLocale"):Connect(refresh))
+				table.insert(List, GameSettings:GetPropertyChangedSignal("ChatTranslationEnabled"):Connect(refresh))
 			end
 		end,
 		release = function()
-			-- upvalues: Count (ref), Connections (copy), Count1 (ref), Signal2_1 (copy)
+			-- upvalues: Count (ref), List (copy), Count1 (ref), Signal2_1 (copy)
 			Count -= 1
 			
 			if Count <= 0 then
 				Count = 0
 				
-				for _, Connection in Connections do
+				for _, Connection in List do
 					Connection:Disconnect()
 				end
-				table.clear(Connections)
+				table.clear(List)
 				Count1 += 1
 				Signal2_1(false)
 			end
 		end,
 		_resetForTesting = function()
-			-- upvalues: Connections (copy), Count (ref), Count1 (ref), Disabled2 (copy), Signal2 (copy), Signal2_1 (copy)
-			for _, Connection in Connections do
+			-- upvalues: List (copy), Count (ref), Count1 (ref), Disabled2 (copy), Signal2 (copy), Signal2_1 (copy)
+			for _, Connection in List do
 				Connection:Disconnect()
 			end
-			table.clear(Connections)
+			table.clear(List)
 			Count = 0
 			Count1 += 1
 			Disabled2("disabled")

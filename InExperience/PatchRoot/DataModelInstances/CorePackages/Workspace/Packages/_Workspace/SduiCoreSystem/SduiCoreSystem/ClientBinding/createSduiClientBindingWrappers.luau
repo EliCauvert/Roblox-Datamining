@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local FFlagSduiSignalStateNoStaleRead = require(Parent.SharedFlags).FFlagSduiSignalStateNoStaleRead
@@ -27,43 +24,43 @@ local function SduiErrorComponent(_)
 	})
 end
 
-local T = {}
+local t = {}
 
 local function useComponentSduiContext(p1)
-	-- upvalues: ReactModule (copy), CreateSduiErrorLoggerModule (copy), T (copy)
+	-- upvalues: ReactModule (copy), CreateSduiErrorLoggerModule (copy), t (copy)
 	local SduiContext = p1.sduiContext
 	local ErrorContext = p1.componentConfig.errorContext
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: SduiContext (copy), CreateSduiErrorLoggerModule (upval), ErrorContext (copy), T (upval)
+		-- upvalues: SduiContext (copy), CreateSduiErrorLoggerModule (upval), ErrorContext (copy), t (upval)
 		local Copy = table.clone(SduiContext)
 		Copy.dependencies = table.clone(SduiContext.dependencies)
-		Copy.dependencies.logger = CreateSduiErrorLoggerModule(SduiContext.dependencies.logger, ErrorContext or T)
+		Copy.dependencies.logger = CreateSduiErrorLoggerModule(SduiContext.dependencies.logger, ErrorContext or t)
 		
 		return Copy
 	end, { SduiContext, ErrorContext })
 end
 
 local function buildWrappedComponent(Callback, p1, SduiContext, List)
-	-- upvalues: T (copy), ReactModule (copy), GetSduiComponentRegistryModule (copy), SduiErrorType (copy), SduiErrorComponent (copy), ValidateInterfaceModule (copy)
+	-- upvalues: t (copy), ReactModule (copy), GetSduiComponentRegistryModule (copy), SduiErrorType (copy), SduiErrorComponent (copy), ValidateInterfaceModule (copy)
 	local ComponentType = p1.componentConfig.componentType
 	
 	if p1.localAnalyticsData then
 		p1.componentConfig.analyticsContext.setLocalAnalyticsData(p1.localAnalyticsData)
 	end
 	local Copy = if p1.componentConfig.props then table.clone(p1.componentConfig.props) else {}
-	local NestedComponentConfigListPropSignalNames = if p1.componentConfig.nestedComponentConfigListPropSignalNames then p1.componentConfig.nestedComponentConfigListPropSignalNames else T
+	local NestedComponentConfigListPropSignalNames = if p1.componentConfig.nestedComponentConfigListPropSignalNames then p1.componentConfig.nestedComponentConfigListPropSignalNames else t
 	
 	if List then
-		for i, Value in List do
-			if not Value.isNestedComponentConfig and not NestedComponentConfigListPropSignalNames[i] then
-				Copy[i] = Value.data
+		for i, value in List do
+			if not value.isNestedComponentConfig and not NestedComponentConfigListPropSignalNames[i] then
+				Copy[i] = value.data
 			end
 		end
 	end
 	if p1.extraLocalProps then
-		for i, ExtraLocalProp in p1.extraLocalProps do
-			Copy[i] = ExtraLocalProp
+		for i1, extraLocalProp in p1.extraLocalProps do
+			Copy[i1] = extraLocalProp
 		end
 	end
 	Copy.componentConfig = p1.componentConfig
@@ -73,46 +70,45 @@ local function buildWrappedComponent(Callback, p1, SduiContext, List)
 	local v1 = nil
 	
 	if List then
-		for i1, Value in List do
-			if Value.isNestedComponentConfig then
+		for i2, value1 in List do
+			if value1.isNestedComponentConfig then
 				if v1 == nil then
 					v1 = if p1.componentConfig.nestedComponentConfigs then table.clone(p1.componentConfig.nestedComponentConfigs) else {}
 				end
-				v1[i1] = Value.data
+				v1[i2] = value1.data
 			end
 		end
 	end
-	local v2 = v1 or p1.componentConfig.nestedComponentConfigs
+	local V27 = v1 or p1.componentConfig.nestedComponentConfigs
 	
-	if v2 then
-		for i2, ComponentConfig in v2 do
-			Copy[i2] = ReactModule.createElement(Callback(ComponentConfig), {
+	if V27 then
+		for i3, ComponentConfig in V27 do
+			Copy[i3] = ReactModule.createElement(Callback(ComponentConfig), {
 				sduiContext = SduiContext,
 				componentConfig = ComponentConfig,
-				debugName = `{p1.debugName}.{i2}`
+				debugName = `{p1.debugName}.{i3}`
 			})
 		end
 	end
 	if List and next(NestedComponentConfigListPropSignalNames) then
-		for NestedComponentConfigListPropSignalName in NestedComponentConfigListPropSignalNames do
-			local Item = List[NestedComponentConfigListPropSignalName]
+		for nestedComponentConfigListPropSignalName in NestedComponentConfigListPropSignalNames do
+			local Entry = List[nestedComponentConfigListPropSignalName]
 			
-			if Item then
-				local Data = Item.data
+			if Entry then
+				local Data = Entry.data
 				
 				if Data then
 					local Elements = {}
 					
-					for LayoutOrder, Entry in Data do
-						local CallbackResult = Callback(Entry)
-						Elements[`{NestedComponentConfigListPropSignalName}_{LayoutOrder}_{Entry.componentType}`] = ReactModule.createElement(CallbackResult, {
+					for LayoutOrder, entry in Data do
+						Elements[`{nestedComponentConfigListPropSignalName}_{LayoutOrder}_{entry.componentType}`] = ReactModule.createElement(Callback(entry), {
 							sduiContext = SduiContext,
-							componentConfig = Entry,
+							componentConfig = entry,
 							extraLocalProps = { layoutOrder = LayoutOrder },
-							debugName = `{p1.debugName}.{NestedComponentConfigListPropSignalName}[{LayoutOrder}]`
+							debugName = `{p1.debugName}.{nestedComponentConfigListPropSignalName}[{LayoutOrder}]`
 						})
 					end
-					Copy[NestedComponentConfigListPropSignalName] = Elements
+					Copy[nestedComponentConfigListPropSignalName] = Elements
 				end
 			end
 		end
@@ -124,13 +120,10 @@ local function buildWrappedComponent(Callback, p1, SduiContext, List)
 		SduiContext.dependencies.logger.reportError(SduiErrorType.NoComponentRegistered, { componentType = ComponentType, name = p1.debugName }, SduiContext.appPage)
 		
 		return ReactModule.createElement(SduiErrorComponent)
-	end
-	local PropInterface = ComponentDefinition and ComponentDefinition.propInterface
-	
-	if PropInterface and not ValidateInterfaceModule(Copy, PropInterface) then
-		return nil
 	else
-		return ReactModule.createElement(Component, Copy)
+		local PropInterface = ComponentDefinition and ComponentDefinition.propInterface
+		
+		return if PropInterface and not ValidateInterfaceModule(Copy, PropInterface) then nil else ReactModule.createElement(Component, Copy)
 	end
 end
 
@@ -153,22 +146,22 @@ return function(p2)
 				
 				return SignalsModule.createComputed(function(p4)
 					-- upvalues: PropSignals (upval), ExtraLocalPropSignals (upval), IsComponentFilteredSignalFunction (upval)
-					local T = {}
+					local t = {}
 					
 					if PropSignals then
-						for i, PropSignal in PropSignals do
-							T[i] = PropSignal(p4)
+						for i, propSignal in PropSignals do
+							t[i] = propSignal(p4)
 						end
 					end
 					if ExtraLocalPropSignals then
-						for i1, ExtraLocalPropSignal in ExtraLocalPropSignals do
-							T[i1] = { data = ExtraLocalPropSignal(p4) }
+						for i1, extraLocalPropSignal in ExtraLocalPropSignals do
+							t[i1] = { data = extraLocalPropSignal(p4) }
 						end
 					end
 					if IsComponentFilteredSignalFunction and IsComponentFilteredSignalFunction(p4).data == true then
-						T.__isComponentFiltered = true
+						t.__isComponentFiltered = true
 					end
-					return T
+					return t
 				end, TutilsModule.shallowEqual)
 			end, {
 				PropSignals,
@@ -178,11 +171,7 @@ return function(p2)
 			})
 			local UseCurrentSignalStateModuleResult = if FFlagSduiSignalStateNoStaleRead then UseCurrentSignalStateModule(UseMemoResult) else SignalsReactModule.useSignalState(UseMemoResult)
 			
-			if UseCurrentSignalStateModuleResult.__isComponentFiltered == true then
-				return nil
-			else
-				return buildWrappedComponent(p2, p3, UseComponentSduiContextResult, UseCurrentSignalStateModuleResult)
-			end
+			return if UseCurrentSignalStateModuleResult.__isComponentFiltered == true then nil else buildWrappedComponent(p2, p3, UseComponentSduiContextResult, UseCurrentSignalStateModuleResult)
 		end, CompareSduiPropsModule)
 	}
 end

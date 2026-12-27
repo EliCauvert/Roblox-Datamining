@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local EventIngestService = game:GetService("EventIngestService")
 local HttpService = game:GetService("HttpService")
 local SessionService = game:GetService("SessionService")
@@ -21,19 +18,19 @@ local GetAppPolicyStoreFunction = require(CorePackages.Workspace.Packages.Univer
 local SduiCoreSystemModule = require(CorePackages.Workspace.Packages.SduiCoreSystem)
 local SduiInstrumentation = SduiCoreSystemModule.SduiInstrumentation
 local SduiLogger = SduiCoreSystemModule.SduiLogger
-local Data = nil
+local Config = nil
 
 local function getServices()
-	-- upvalues: Data (ref), Analytics (copy), EventIngest (copy), EventIngestService (copy), RequestInternalWrapperFunction (copy), HttpService (copy), SessionService (copy)
-	if Data == nil then
-		Data = {
+	-- upvalues: Config (ref), Analytics (copy), EventIngest (copy), EventIngestService (copy), RequestInternalWrapperFunction (copy), HttpService (copy), SessionService (copy)
+	if Config == nil then
+		Config = {
 			appAnalytics = Analytics.new(),
 			eventIngest = EventIngest.new(EventIngestService),
 			networking = RequestInternalWrapperFunction(HttpService),
 			sessionService = SessionService
 		}
 	end
-	return Data
+	return Config
 end
 
 local function reportRoduxUnavailable(p1)
@@ -44,16 +41,16 @@ local function reportRoduxUnavailable(p1)
 	}, "unknown")
 end
 
-local function createUnavailableDependency(GameAnalyticsUnavailable, Str)
+local function createUnavailableDependency(GameAnalyticsUnavailable, p1)
 	-- upvalues: SduiLogger (copy)
 	return (setmetatable({}, {
-		__index = function(_, p1)
-			-- upvalues: SduiLogger (upval), GameAnalyticsUnavailable (copy), Str (copy)
+		__index = function(_, p2)
+			-- upvalues: SduiLogger (upval), GameAnalyticsUnavailable (copy), p1 (copy)
 			return function()
-				-- upvalues: SduiLogger (upval), GameAnalyticsUnavailable (upval), Str (upval), p1 (copy)
+				-- upvalues: SduiLogger (upval), GameAnalyticsUnavailable (upval), p1 (upval), p2 (copy)
 				SduiLogger.reportError(GameAnalyticsUnavailable, {
-					message = `{Str} is unavailable in experience`,
-					name = tostring(p1)
+					message = `{p1} is unavailable in experience`,
+					name = tostring(p2)
 				}, "unknown")
 				
 				return nil
@@ -126,6 +123,8 @@ local function useScopedDependencies()
 		-- upvalues: UseContextResult (copy), reportRoduxUnavailable (upval)
 		if UseContextResult then
 			UseContextResult:dispatch(p1)
+			
+			return
 		else
 			reportRoduxUnavailable(p1)
 		end

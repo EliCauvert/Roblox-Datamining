@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Frozen = table.freeze({
+﻿local Frozen = table.freeze({
 	Enum.BodyPart.Head, Enum.BodyPart.Torso, Enum.BodyPart.LeftArm,
 	Enum.BodyPart.RightArm, Enum.BodyPart.LeftLeg, Enum.BodyPart.RightLeg
 })
@@ -17,8 +14,8 @@ return {
 		-- upvalues: Frozen (copy), getColor (copy)
 		local Buffer = table.create(#Frozen)
 		
-		for _, Value in Frozen do
-			table.insert(Buffer, (getColor(p1, Value)))
+		for _, value in Frozen do
+			table.insert(Buffer, (getColor(p1, value)))
 		end
 		return Buffer
 	end,

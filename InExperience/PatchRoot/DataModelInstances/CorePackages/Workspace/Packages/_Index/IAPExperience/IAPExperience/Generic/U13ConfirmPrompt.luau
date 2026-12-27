@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -24,9 +21,7 @@ function ExtendResult:getMessage(p1, ModalType)
 		return p1.u13MonthlyThreshold1Modal
 	elseif ModalType == U13ConfirmTypeModule.U13MonthlyThreshold2Modal then
 		return p1.u13MonthlyThreshold2Modal
-	elseif ModalType ~= U13ConfirmTypeModule.ParentalConsentWarningPaymentModal13To17 then
-		return
-	end
+	elseif ModalType ~= U13ConfirmTypeModule.ParentalConsentWarningPaymentModal13To17 then return end
 	return p1.parentalConsentWarningPaymentModal13To17
 end
 

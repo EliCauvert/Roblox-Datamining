@@ -1,25 +1,23 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Signal = require(script:FindFirstAncestor("AmpUpsell").Parent.AppCommonLib).Signal
-local _ = require(script.Parent.Types)
-local NewSignal = Signal.new()
+﻿local _ = require(script.Parent.Types)
+local NewResult = require(script:FindFirstAncestor("AmpUpsell").Parent.AppCommonLib).Signal.new()
 
 return {
 	requestOpen = function(Params)
-		-- upvalues: NewSignal (copy)
-		local Data = { handled = false, params = Params }
-		NewSignal:fire(Data)
+		-- upvalues: NewResult (copy)
+		local config = { handled = false, params = Params }
+		NewResult:fire(config)
 		
-		return Data.handled
+		return config.handled
 	end,
 	subscribe = function(Callback)
-		-- upvalues: NewSignal (copy)
-		return NewSignal:connect(function(p1)
+		-- upvalues: NewResult (copy)
+		return NewResult:connect(function(p1)
 			-- upvalues: Callback (copy)
 			if not p1.handled then
 				p1.handled = true
 				Callback(p1.params)
+				
+				return
 			end
 		end)
 	end

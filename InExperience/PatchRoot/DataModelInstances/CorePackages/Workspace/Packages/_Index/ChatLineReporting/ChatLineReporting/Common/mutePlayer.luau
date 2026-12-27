@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
+﻿local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
 local Parent = ChatLineReporting.Parent
 local ChatMuteModule = require(Parent.ChatMute)
 local ExpChatSharedModule = require(Parent.ExpChatShared)
@@ -48,7 +45,7 @@ function mutePlayer(p1, Player: Player, p2)
 		}
 	else
 		local Context = ExpChatSharedModule.context
-		local Data = nil
+		local Config = nil
 		
 		if p2 then
 			if tonumber(p1.userId) then
@@ -61,49 +58,49 @@ function mutePlayer(p1, Player: Player, p2)
 						args = { RBX_NAME = p1.displayName }
 					}
 				else
-					Data = {
+					Config = {
 						key = "CoreScripts.TextChat.MessageStatus.Warning.Unknown",
 						metadata = "Roblox.GlobalMute.Error.ContextNotAvailable",
 						args = { RBX_NAME = p1.displayName }
 					}
 					
-					return Data
+					return Config
 				end
 			end
 		elseif p1.username == "" then
-			Data = {
+			Config = {
 				metadata = "Roblox.Mute.Error.PlayerNotFound",
 				key = ConstantsModule.ErrorDoesNotExistKey,
 				args = { RBX_NAME = p1.displayName }
 			}
 			
-			return Data
+			return Config
 		elseif tonumber(p1.userId) == Player.UserId then
-			Data = {
+			Config = {
 				metadata = "Roblox.Mute.Error.CannotMuteSelf",
 				key = ConstantsModule.ErrorSelfMuteKey,
 				args = { RBX_NAME = p1.displayName }
 			}
 			
-			return Data
+			return Config
 		elseif not tonumber(p1.userId) then
 			return RBXMuteCommand.clientRun(Context.store, Player.UserId, "/mute " .. p1.displayName, Context)
 		elseif Context.store then
 			if Context and Context.messagesStore then
 				Context.messagesStore.muteUser(p1.userId)
 				
-				return Data
+				return Config
 			else
-				Data = {
+				Config = {
 					key = "CoreScripts.TextChat.MessageStatus.Warning.Unknown",
 					metadata = "Roblox.Mute.Error.ContextNotAvailable",
 					args = { RBX_NAME = p1.displayName }
 				}
 				
-				return Data
+				return Config
 			end
 		end
-		return Data
+		return Config
 	end
 end
 

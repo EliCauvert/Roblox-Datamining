@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local GameOptions = settings():FindFirstChild("Game Options")
 local UserInputService = game:GetService("UserInputService")
@@ -38,16 +35,16 @@ local Edges = ReactModule.Component:extend("Edges")
 
 function Edges.init(p1)
 	-- upvalues: UtilityModule (copy), _Vector2 (copy), _Vector2_2 (copy), _Vector2_3 (copy), MigrateOverscanToGameBasicSettingsEngineFeature (copy), UserGameSettings (copy), GameOptions (copy), _Vector2_1 (copy), UserInputService (copy)
-	local function getCurrentEdgePercent(p2)
+	local function _(p2)
 		-- upvalues: UtilityModule (upval), _Vector2 (upval)
 		return UtilityModule.ClampVector2(_Vector2, Vector2.new(1, 1), p2)
 	end
 	
-	local function getCurrentEdgeSize(Scale)
+	local _ = function(p2)
 		-- upvalues: _Vector2_2 (upval), UtilityModule (upval), _Vector2_3 (upval)
-		local ScaledScale = Scale * _Vector2_2
+		local ScaledVector = p2 * _Vector2_2
 		
-		return UtilityModule.ClampVector2(_Vector2_3, _Vector2_2, Vector2.new(UtilityModule.Round(ScaledScale.X / 2), UtilityModule.Round(ScaledScale.Y / 2)) * 2)
+		return UtilityModule.ClampVector2(_Vector2_3, _Vector2_2, Vector2.new(UtilityModule.Round(ScaledVector.X / 2), UtilityModule.Round(ScaledVector.Y / 2)) * 2)
 	end
 	
 	function p1:onAdjustThumbstick(_, p2)
@@ -61,6 +58,8 @@ function Edges.init(p1)
 			-- upvalues: MigrateOverscanToGameBasicSettingsEngineFeature (upval), UserGameSettings (upval), p1 (upval), GameOptions (upval)
 			if MigrateOverscanToGameBasicSettingsEngineFeature then
 				UserGameSettings.Overscan = Vector2.new(math.min(1, p1._edgePercent.X), (math.min(1, p1._edgePercent.Y)))
+				
+				return
 			else
 				GameOptions.OverscanPX = math.min(1, p1._edgePercent.X)
 				GameOptions.OverscanPY = math.min(1, p1._edgePercent.Y)
@@ -98,6 +97,8 @@ function Edges.init(p1)
 			-- upvalues: MigrateOverscanToGameBasicSettingsEngineFeature (upval), UserGameSettings (upval), p1 (upval), GameOptions (upval)
 			if MigrateOverscanToGameBasicSettingsEngineFeature then
 				UserGameSettings.Overscan = Vector2.new(p1._lastSavedOverscan.X, p1._lastSavedOverscan.Y)
+				
+				return
 			else
 				GameOptions.OverscanPX = p1._lastSavedOverscan.X
 				GameOptions.OverscanPY = p1._lastSavedOverscan.Y
@@ -120,6 +121,8 @@ function Edges.init(p1)
 					ClampVector2Result1 = UtilityModule.ClampVector2(_Vector2_3, _Vector2_2, Vector2.new(UtilityModule.Round(ScaledClampVector2Result.X / 2), UtilityModule.Round(ScaledClampVector2Result.Y / 2)) * 2)
 					p1._lastSavedOverscan = Vector2.new(UserGameSettings.Overscan.x, UserGameSettings.Overscan.y)
 					UserGameSettings.Overscan = Vector2.new(1, 1)
+					
+					return
 				end
 			elseif GameOptions.OverscanPX > 0 and GameOptions.OverscanPY > 0 then
 				ClampVector2Result = Vector2.new(GameOptions.OverscanPX, GameOptions.OverscanPY)

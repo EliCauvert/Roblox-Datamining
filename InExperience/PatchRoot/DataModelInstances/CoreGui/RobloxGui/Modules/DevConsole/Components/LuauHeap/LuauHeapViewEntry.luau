@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.9ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local Components = script.Parent.Parent.Parent.Components
@@ -152,59 +149,51 @@ function LuauHeapViewEntry.renderChildren(p1, Children, Children1)
 	local NewDepth = p1.props.depth + 1
 	local NewTotalSize = 0
 	local NewTotalSize1 = 0
-	local Index = 0
+	local Count = 0
 	
-	local function getCompareInfo(p2)
+	local function _(p2)
 		-- upvalues: Children1 (copy)
 		if Children1 then
-			for _, Value in ipairs(Children1) do
-				if p2.Name == Value.Name then
-					return Value
+			for _, value in ipairs(Children1) do
+				if p2.Name == value.Name then
+					return value
 				end
 			end
 		end
 		return nil
 	end
-	local Flag = nil
-	local Compare = nil
 	
-	for _, Child in ipairs(Children) do
-		if Children1 then
-			Flag = false
-			
-			for _, Value in ipairs(Children1) do
-				if Child.Name == Value.Name then
-					Compare = Value
-					Flag = true
+	for _, child in ipairs(Children) do
+		repeat
+			if not Children1 then break end
+			for _, value in ipairs(Children1) do
+				if child.Name == value.Name then
+					local Compare = value
 					break
 				end
 			end
-			if not Flag then
-				Compare = nil
-			end
-		else
-			Compare = nil
-		end
-		if Child.TotalSize <= 128 and #Children > 4 and not p1.state.expandedEllipsis then
-			NewTotalSize += Child.TotalSize
+			local Compare = nil
+		until true
+		if child.TotalSize <= 128 and #Children > 4 and not p1.state.expandedEllipsis then
+			NewTotalSize += child.TotalSize
 			
 			if Compare then
 				NewTotalSize1 += Compare.TotalSize
 			end
 		else
-			Index += 1
-			Elements[Index] = RoactModule.createElement(LuauHeapViewEntry, {
+			Count += 1
+			Elements[Count] = RoactModule.createElement(LuauHeapViewEntry, {
 				tokens = p1.props.tokens,
-				layoutOrder = TotalSize - Child.TotalSize,
+				layoutOrder = TotalSize - child.TotalSize,
 				depth = NewDepth,
-				data = Child,
+				data = child,
 				compare = Compare
 			})
 		end
 	end
 	if NewTotalSize > 0 then
-		Index += 1
-		Elements[Index] = RoactModule.createElement(LuauHeapViewEntry, {
+		Count += 1
+		Elements[Count] = RoactModule.createElement(LuauHeapViewEntry, {
 			tokens = p1.props.tokens,
 			layoutOrder = TotalSize,
 			depth = NewDepth,
@@ -224,30 +213,30 @@ function LuauHeapViewEntry.renderChildren(p1, Children, Children1)
 		})
 	end
 	if Children1 then
-		local Flag1 = nil
-		for _, Compare1 in ipairs(Children1) do
-			Flag1 = false
+		local Flag = nil
+		for _, Compare in ipairs(Children1) do
+			Flag = false
 			
-			for _, Child in ipairs(Children) do
-				if Child.Name == Compare1.Name then
-					Flag1 = true
+			for _, child1 in ipairs(Children) do
+				if child1.Name == Compare.Name then
+					Flag = true
 					break
 				end
 			end
-			if not Flag1 then
-				Index += 1
-				Elements[Index] = RoactModule.createElement(LuauHeapViewEntry, {
+			if not Flag then
+				Count += 1
+				Elements[Count] = RoactModule.createElement(LuauHeapViewEntry, {
 					tokens = p1.props.tokens,
 					layoutOrder = TotalSize,
 					depth = NewDepth,
 					data = {
 						Size = 0,
 						TotalSize = 0,
-						Name = Compare1.Name,
-						Source = Compare1.Source,
+						Name = Compare.Name,
+						Source = Compare.Source,
 						Children = {}
 					},
-					compare = Compare1
+					compare = Compare
 				})
 			end
 		end
@@ -261,9 +250,9 @@ function LuauHeapViewEntry:renderValues(List)
 	local _UDim2 = UDim2.new(ValueCellWidth, -ValuePadding, 0, GraphEntryFrameHeight)
 	local _UDim2_1 = UDim2.new(1 - ValueCellWidth * #List, ValuePadding, 0, 0)
 	
-	for i, Value in ipairs(List) do
+	for i, value in ipairs(List) do
 		Elements[tostring(i)] = RoactModule.createElement(BorderedCellLabel, {
-			text = tostring(Value),
+			text = tostring(value),
 			size = _UDim2,
 			pos = _UDim2_1 + UDim2.fromScale(ValueCellWidth * (i - 1), 0)
 		})
@@ -309,13 +298,11 @@ function LuauHeapViewEntry.render(p3)
 		})
 	else
 		local Props = p3.props
-		local Size = Props.size or UDim2.new(1, 0, 0, GraphEntryFrameHeight)
 		local Depth = Props.depth
-		local LayoutOrder = Props.layoutOrder or 0
 		local ScaledDepth = Depth * DepthIndent
 		local Data = Props.data
 		local Compare = Props.compare
-		local List = {
+		local list = {
 			if Compare and Compare.TotalSize ~= Data.TotalSize then string.format("%d <font color=\"#%s\">(%s%d)</font>", Data.TotalSize, if Data.TotalSize < Compare.TotalSize then "0f0" else "f00", if Data.TotalSize < Compare.TotalSize then "" else "+", Data.TotalSize - Compare.TotalSize) else string.format("%.0f", Data.TotalSize),
 			if Compare and Compare.Size ~= Data.Size then string.format("%d <font color=\"#%s\">(%s%d)</font>", Data.Size, if Data.Size < Compare.Size then "0f0" else "f00", if Data.Size < Compare.Size then "" else "+", Data.Size - Compare.Size) else string.format("%.0f", Data.Size)
 		}
@@ -325,8 +312,8 @@ function LuauHeapViewEntry.render(p3)
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
-			Size = Size,
-			LayoutOrder = LayoutOrder,
+			Size = Props.size or UDim2.new(1, 0, 0, GraphEntryFrameHeight),
+			LayoutOrder = Props.layoutOrder or 0,
 			AutomaticSize = Enum.AutomaticSize.Y
 		}, {
 			tooltip = if p3.state.showTooltip then RoactModule.createElement(TooltipModule, { text = Source, pos = p3.state.tooltipPos }) else nil,
@@ -349,11 +336,11 @@ function LuauHeapViewEntry.render(p3)
 				name = RoactModule.createElement(CellLabelModule, {
 					textWrapped = false,
 					text = Name,
-					size = UDim2.new(UDim.new(1 - ValueCellWidth * #List, -(CellPadding + ScaledDepth)), UDim.new(1, 0)),
+					size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, -(CellPadding + ScaledDepth)), UDim.new(1, 0)),
 					pos = UDim2.new(0, CellPadding + ScaledDepth, 0, 0),
 					textTruncate = Enum.TextTruncate.SplitWord
 				}),
-				values = RoactModule.createFragment(p3:renderValues(List))
+				values = RoactModule.createFragment(p3:renderValues(list))
 			}),
 			children = RoactModule.createFragment(p3:renderChildren(Data.Children, if Compare then Compare.Children else nil))
 		})

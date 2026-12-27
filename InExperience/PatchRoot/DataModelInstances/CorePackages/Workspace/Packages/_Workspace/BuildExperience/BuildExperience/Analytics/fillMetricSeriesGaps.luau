@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+﻿local MetricGranularity = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAnalytics).MetricGranularity
 
-local MetricGranularity = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAnalytics).MetricGranularity
-
-local function toIsoDay(p1)
+local function _(p1)
 	return DateTime.fromUnixTimestamp(p1):ToIsoDate()
 end
 
@@ -18,24 +15,24 @@ return function(p1, p2)
 	if EndUnixDelta < NewEndUnixDelta or (EndUnixDelta - NewEndUnixDelta) / 86400 + 1 > 2000 then
 		return p1
 	end
-	local T = {}
+	local t = {}
 	
-	for _, DataPoint in p1.dataPoints do
-		local _DateTime = DateTime.fromIsoDate(DataPoint.time)
+	for _, dataPoint in p1.dataPoints do
+		local _DateTime = DateTime.fromIsoDate(dataPoint.time)
 		
 		if _DateTime ~= nil then
-			T[_DateTime.UnixTimestamp - _DateTime.UnixTimestamp % 86400] = DataPoint
+			t[_DateTime.UnixTimestamp - _DateTime.UnixTimestamp % 86400] = dataPoint
 		end
 	end
 	local DataPoints = {}
-	local NewLookbackSeconds: number = NewEndUnixDelta
-	while NewLookbackSeconds <= EndUnixDelta do
-		local Entry = T[NewLookbackSeconds]
+	local Count: number = NewEndUnixDelta
+	while Count <= EndUnixDelta do
+		local Entry = t[Count]
 		table.insert(DataPoints, if Entry == nil then {
 			value = 0,
-			time = DateTime.fromUnixTimestamp(NewLookbackSeconds):ToIsoDate()
+			time = DateTime.fromUnixTimestamp(Count):ToIsoDate()
 		} else Entry)
-		NewLookbackSeconds += 86400
+		Count += 86400
 	end
 	return { dataPoints = DataPoints, granularity = p1.granularity }
 end

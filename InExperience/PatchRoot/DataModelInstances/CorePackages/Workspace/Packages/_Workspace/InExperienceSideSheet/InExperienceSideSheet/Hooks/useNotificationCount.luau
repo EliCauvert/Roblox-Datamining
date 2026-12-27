@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("InExperienceSideSheet").Parent
+﻿local Parent = script:FindFirstAncestor("InExperienceSideSheet").Parent
 local _ = require(Parent.Chrome)
 local ReactModule = require(Parent.React)
 
@@ -15,6 +12,8 @@ return function(p1)
 			-- upvalues: p1 (upval), UseStateResult2 (upval), UseBindingResult2 (upval)
 			if p1:isEmpty() then
 				UseStateResult2(false)
+				
+				return
 			else
 				UseBindingResult2((math.min(p2.value, 99)))
 				UseStateResult2(true)

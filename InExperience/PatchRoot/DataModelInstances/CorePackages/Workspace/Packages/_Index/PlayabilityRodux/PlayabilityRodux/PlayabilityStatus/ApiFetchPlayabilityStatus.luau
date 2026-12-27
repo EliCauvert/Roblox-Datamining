@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local PlayabilityRodux = script:FindFirstAncestor("PlayabilityRodux")
+﻿local PlayabilityRodux = script:FindFirstAncestor("PlayabilityRodux")
 local Parent = PlayabilityRodux.Parent
 local PromiseModule = require(Parent.Promise)
 local ResultModule = require(Parent.Result)
@@ -29,27 +26,27 @@ return {
 				-- upvalues: p4 (copy), ResultModule (upval), PlayabilityStatusModelModule (upval), p3 (copy), SetPlayabilityStatusModule (upval), LoggerModule (upval), PromiseModule (upval)
 				local NewResults = {}
 				
-				for _, Value in ipairs(p4) do
-					NewResults["luaapp.gamesapi.playabilitystatus." .. Value] = ResultModule.new(false, nil)
+				for _, value in ipairs(p4) do
+					NewResults["luaapp.gamesapi.playabilitystatus." .. value] = ResultModule.new(false, nil)
 				end
 				local ResponseBody = Result and Result.responseBody
 				
 				if ResponseBody == nil then
 					LoggerModule:warning("Response from GameGetVotes is malformed!")
 				else
-					local T = {}
+					local t = {}
 					
-					for _, Value1 in pairs(ResponseBody) do
-						PlayabilityStatusModelModule.fromJsonData(Value1):match(function(p5)
-							-- upvalues: T (copy), NewResults (copy), Value1 (copy), ResultModule (upval)
-							T[p5.universeId] = p5
-							NewResults["luaapp.gamesapi.playabilitystatus." .. tostring(Value1.universeId)] = ResultModule.new(true, nil)
+					for _, value1 in pairs(ResponseBody) do
+						PlayabilityStatusModelModule.fromJsonData(value1):match(function(p5)
+							-- upvalues: t (copy), NewResults (copy), value1 (copy), ResultModule (upval)
+							t[p5.universeId] = p5
+							NewResults["luaapp.gamesapi.playabilitystatus." .. tostring(value1.universeId)] = ResultModule.new(true, nil)
 						end):matchError(function(p5)
 							warn(p5)
 						end)
 					end
-					if next(T) then
-						p3:dispatch(SetPlayabilityStatusModule(T))
+					if next(t) then
+						p3:dispatch(SetPlayabilityStatusModule(t))
 					end
 				end
 				return PromiseModule.resolve(NewResults)
@@ -57,8 +54,8 @@ return {
 				-- upvalues: p4 (copy), ResultModule (upval), PromiseModule (upval)
 				local NewResults = {}
 				
-				for _, Value in ipairs(p4) do
-					NewResults["luaapp.gamesapi.playabilitystatus." .. Value] = ResultModule.new(false, nil)
+				for _, value in ipairs(p4) do
+					NewResults["luaapp.gamesapi.playabilitystatus." .. value] = ResultModule.new(false, nil)
 				end
 				return PromiseModule.resolve(NewResults)
 			end)

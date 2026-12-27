@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Count = 0
+﻿local Count = 0
 
 return {
 	create = function(Callback, p1)
@@ -10,7 +7,7 @@ return {
 		local Message: string = `{p1}: keys must be strings`
 		local Message1: string = `{p1}: setItem must preserve the existing key`
 		
-		local function resolve(p2, p3) --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
+		local function _(p2, p3)
 			-- upvalues: Callback (copy), Count (upval), Message (copy)
 			local CallbackResult = nil
 			if Callback == nil then
@@ -43,10 +40,18 @@ return {
 				
 				return CallbackResult
 			end,
-			assertPreserved = function(p2, p3, p4)
-				-- upvalues: Callback (copy), Count (upval), Message (copy), Message1 (copy), resolve (copy)
+			assertPreserved = function(RecyclerName, p2, p3)
+				-- upvalues: Callback (copy), Count (upval), Message (copy), Message1 (copy)
 				if Callback ~= nil then
-					assert(resolve(p3, p4) == p2, Message1)
+					local CallbackResult = nil
+					if Callback == nil then
+						Count += 1
+						CallbackResult = `view-recycler:{Count}`
+					else
+						CallbackResult = Callback(p2, p3)
+					end
+					assert(type(CallbackResult) == "string", Message)
+					assert(CallbackResult == RecyclerName, Message1)
 				end
 			end,
 			release = function(Key)
@@ -86,25 +91,25 @@ return {
 			rebuild = function(List)
 				-- upvalues: Callback (copy), Count (upval), Message (copy), p1 (copy), Tbl (ref)
 				local Buffer = table.create(#List)
-				local T = {}
+				local t = {}
 				
-				for i, Value in List do
+				for i, value in List do
 					local CallbackResult = nil
 					if Callback == nil then
 						Count += 1
 						CallbackResult = `view-recycler:{Count}`
 					else
-						CallbackResult = Callback(Value, i)
+						CallbackResult = Callback(value, i)
 					end
 					assert(type(CallbackResult) == "string", Message)
 					
-					if T[CallbackResult] ~= nil then
+					if t[CallbackResult] ~= nil then
 						assert(false, `{p1}: duplicate key "{CallbackResult}"`)
 					end
 					Buffer[i] = CallbackResult
-					T[CallbackResult] = true
+					t[CallbackResult] = true
 				end
-				Tbl = T
+				Tbl = t
 				
 				return Buffer
 			end,

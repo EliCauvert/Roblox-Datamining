@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local CryoModule = require(VirtualEvents.Parent.Cryo)
 local ReactModule = require(VirtualEvents.Parent.React)
 local UIBloxModule = require(VirtualEvents.Parent.UIBlox)
@@ -14,13 +11,12 @@ local Cell = UIBloxModule.App.Table.Cell
 local CellHeadDetail = UIBloxModule.App.Table.CellHeadDetail
 local CellTailDescription = UIBloxModule.App.Table.CellTailDescription
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
-local Config = { size = UDim2.new(1, 0, 0, 52) }
+local config = { size = UDim2.new(1, 0, 0, 52) }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), UseCursorFunction (copy), FoundationModule (copy), ReactModule (copy), Cell (copy), CellHeadDetail (copy), CellTailDescription (copy), EventHostNameModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), UseCursorFunction (copy), FoundationModule (copy), ReactModule (copy), Cell (copy), CellHeadDetail (copy), CellTailDescription (copy), EventHostNameModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
-	local UseLocalizationResult = UseLocalizationFunction({ hostedBy = "Feature.VirtualEvents.HostedByLabel" })
 	
 	return ReactModule.createElement(Cell, {
 		userInteractionEnabled = true,
@@ -35,7 +31,7 @@ return function(p1)
 			end
 		end, { JoinResult }),
 		head = ReactModule.createElement(CellHeadDetail, {
-			labelText = UseLocalizationResult.hostedBy,
+			labelText = UseLocalizationFunction({ hostedBy = "Feature.VirtualEvents.HostedByLabel" }).hostedBy,
 			labelTextColor = UseStyleResult.Theme.TextDefault,
 			labelTextFont = UseStyleResult.Font.Body
 		}),

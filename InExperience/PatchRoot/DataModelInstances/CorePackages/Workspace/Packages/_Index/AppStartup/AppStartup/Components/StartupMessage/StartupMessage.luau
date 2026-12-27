@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("AppStartup").Parent
+﻿local Parent = script:FindFirstAncestor("AppStartup").Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -23,10 +20,10 @@ return function(p1)
 	local v1 = nil
 	
 	if StartupMessageActionButtonEnabledEngineFeature then
-		local Buttons = {}
+		local List = {}
 		
 		if ActionButtonText then
-			table.insert(Buttons, {
+			table.insert(List, {
 				buttonType = ButtonType.PrimaryContextual,
 				props = {
 					onActivated = OnActionButtonActivated,
@@ -35,7 +32,7 @@ return function(p1)
 			})
 		end
 		if not Message.isBlocking then
-			table.insert(Buttons, {
+			table.insert(List, {
 				buttonType = if ActionButtonText then ButtonType.Secondary else ButtonType.PrimarySystem,
 				props = {
 					onActivated = OnDismissed,
@@ -43,7 +40,7 @@ return function(p1)
 				}
 			})
 		end
-		v1 = if #Buttons > 0 then { buttons = Buttons } else nil
+		v1 = if #List > 0 then { buttons = List } else nil
 	end
 	local MapResult = DashModule.map(p1.localizedLinks, function(p2)
 		-- upvalues: ReactModule (upval), LinkButton (upval), p1 (copy)

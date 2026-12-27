@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -26,14 +23,10 @@ return ReactModule.memo(function(p1)
 		return ""
 	end, { p1.subtitle })
 	
-	if p1.subtitle then
-		return ReactModule.createElement(Text, {
-			RichText = true,
-			tag = "auto-xy text-body-medium content-default",
-			Text = `{UseMemoResult} {TranslateIntoStringFunction(p1.subtitle.text)}`,
-			LayoutOrder = p1.layoutOrder
-		})
-	else
-		return nil
-	end
+	return if p1.subtitle then ReactModule.createElement(Text, {
+		RichText = true,
+		tag = "auto-xy text-body-medium content-default",
+		Text = `{UseMemoResult} {TranslateIntoStringFunction(p1.subtitle.text)}`,
+		LayoutOrder = p1.layoutOrder
+	}) else nil
 end)

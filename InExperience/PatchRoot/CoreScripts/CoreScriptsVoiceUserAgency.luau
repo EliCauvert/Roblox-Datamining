@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local AppStorageService = game:GetService("AppStorageService")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
@@ -51,7 +48,7 @@ end
 
 local Flag = false
 
-local function resetHistory()
+local function _()
 	-- upvalues: Flag (ref), getAppStorageTable (copy), Text (copy), AppStorageService (copy), HttpService (copy), NewResult (copy)
 	if Flag then return end
 	local Success, Result = pcall(function()
@@ -162,9 +159,9 @@ local function showUserAgencyPrompt()
 	end
 	local Success1, Result1 = pcall(function()
 		-- upvalues: getAppStorageTable (upval), Text (upval)
-		for i, Value in pairs((getAppStorageTable())) do
-			if i == Text and Value ~= nil then
-				return Value
+		for i, value in pairs((getAppStorageTable())) do
+			if i == Text and value ~= nil then
+				return value
 			end
 		end
 	end)
@@ -370,6 +367,8 @@ local function showUserAgencyPrompt()
 			})
 			Tween:Play()
 		end)
+		
+		return
 	else
 		Default:MuteAll(Result1, ConstantsModule.VOICE_CONTEXT_TYPE.USER_AGENCY)
 		Default:FireUserAgencySelectedEvent(Result1)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.7ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local _ = require(Parent.HttpClient)
 local HttpModule = require(Parent.Http)
@@ -22,30 +19,32 @@ local InterfaceResult1 = TModule.interface({
 	field = TModule.optional(TModule.string),
 	hint = TModule.optional(TModule.string)
 })
-local InterfaceResult2 = TModule.interface({ productId = TModule.integer, error = InterfaceResult1 })
-local InterfaceResult3 = TModule.interface({ errors = TModule.array(InterfaceResult2) })
-local InterfaceResult4 = TModule.interface({
+local InterfaceResult2 = TModule.interface({
+	errors = TModule.array((TModule.interface({ productId = TModule.integer, error = InterfaceResult1 })))
+})
+local InterfaceResult3 = TModule.interface({
 	errors = TModule.array((TModule.interface({ gamePassId = TModule.integer, error = InterfaceResult1 })))
 })
-local InterfaceResult5 = TModule.interface({
-	shopId = TModule.integer,
-	entryPoints = TModule.array((TModule.interface({ name = TModule.string, isEnabled = TModule.boolean })))
-})
-local InterfaceResult6 = TModule.interface({
+local InterfaceResult4 = TModule.interface({
 	shopId = TModule.integer,
 	status = TModule.union(TModule.literal("Draft"), TModule.literal("Active"))
 })
-local InterfaceResult7 = TModule.interface({ shops = TModule.array(InterfaceResult5) })
-local InterfaceResult8 = TModule.interface({ createdCategories = TModule.array(TModule.table) })
-local InterfaceResult9 = TModule.interface({ monetizeExperience = TModule.boolean })
-local InterfaceResult10 = TModule.interface({
+local InterfaceResult5 = TModule.interface({
+	shops = TModule.array((TModule.interface({
+		shopId = TModule.integer,
+		entryPoints = TModule.array((TModule.interface({ name = TModule.string, isEnabled = TModule.boolean })))
+	})))
+})
+local InterfaceResult6 = TModule.interface({ createdCategories = TModule.array(TModule.table) })
+local InterfaceResult7 = TModule.interface({ monetizeExperience = TModule.boolean })
+local InterfaceResult8 = TModule.interface({
 	status = TModule.union(TModule.literal("Invalid"), TModule.literal("NotMigrated"), TModule.literal("Migrating"), TModule.literal("Migrated"))
 })
-local InterfaceResult11 = TModule.interface({
+local InterfaceResult9 = TModule.interface({
 	permissions = TModule.optional(TModule.map(TModule.string, TModule.boolean))
 })
 
-local function validateResponse(p1, Callback, p2)
+local function _(p1, Callback, p2)
 	local CallbackResult, CallbackResult2 = Callback(p2)
 	assert(CallbackResult, `Invalid {p1} response: {tostring(CallbackResult2)}`)
 	
@@ -61,62 +60,62 @@ local function decodeManagedPricingResponse(p1)
 end
 
 local function decodeBulkDeveloperProductUpdateResponse(p1)
-	-- upvalues: InterfaceResult3 (copy)
-	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult3(p1)
+	-- upvalues: InterfaceResult2 (copy)
+	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult2(p1)
 	assert(InterfaceResultResult, `Invalid bulk developer product update response: {tostring(InterfaceResultResult2)}`)
 	
 	return p1
 end
 
 local function decodeBulkGamePassUpdateResponse(p1, p2)
-	-- upvalues: InterfaceResult4 (copy)
-	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult4(p2)
+	-- upvalues: InterfaceResult3 (copy)
+	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult3(p2)
 	assert(InterfaceResultResult, `Invalid bulk Game Pass update response: {tostring(InterfaceResultResult2)}`)
-	local T = {}
+	local t = {}
 	
-	for _, Error in p2.errors do
-		assert(p1[Error.gamePassId], "Bulk Game Pass update error has an unexpected ID")
-		assert(not T[Error.gamePassId], "Bulk Game Pass update error has a duplicate ID")
-		T[Error.gamePassId] = true
+	for _, _error in p2.errors do
+		assert(p1[_error.gamePassId], "Bulk Game Pass update error has an unexpected ID")
+		assert(not t[_error.gamePassId], "Bulk Game Pass update error has a duplicate ID")
+		t[_error.gamePassId] = true
 	end
 	return p2
 end
 
 local function decodeCreatedShop(p3)
-	-- upvalues: InterfaceResult6 (copy)
-	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult6(p3)
+	-- upvalues: InterfaceResult4 (copy)
+	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult4(p3)
 	assert(InterfaceResultResult, `Invalid created Shop response: {tostring(InterfaceResultResult2)}`)
 	
 	return p3
 end
 
 local function decodeShopListResponse(p3)
-	-- upvalues: InterfaceResult7 (copy)
-	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult7(p3)
+	-- upvalues: InterfaceResult5 (copy)
+	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult5(p3)
 	assert(InterfaceResultResult, `Invalid Shop list response: {tostring(InterfaceResultResult2)}`)
 	
 	return p3
 end
 
 local function decodeUniversePermissionResponse(p3)
-	-- upvalues: InterfaceResult9 (copy)
-	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult9(p3)
+	-- upvalues: InterfaceResult7 (copy)
+	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult7(p3)
 	assert(InterfaceResultResult, `Invalid universe permission response: {tostring(InterfaceResultResult2)}`)
 	
 	return { canMonetize = p3.monetizeExperience }
 end
 
 local function decodeGroupMigrationResponse(p3)
-	-- upvalues: InterfaceResult10 (copy)
-	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult10(p3)
+	-- upvalues: InterfaceResult8 (copy)
+	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult8(p3)
 	assert(InterfaceResultResult, `Invalid group migration response: {tostring(InterfaceResultResult2)}`)
 	
 	return p3
 end
 
 local function decodeGroupPermissionResponse(p3)
-	-- upvalues: InterfaceResult11 (copy)
-	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult11(p3)
+	-- upvalues: InterfaceResult9 (copy)
+	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult9(p3)
 	assert(InterfaceResultResult, `Invalid group permission response: {tostring(InterfaceResultResult2)}`)
 	
 	return {
@@ -125,8 +124,8 @@ local function decodeGroupPermissionResponse(p3)
 end
 
 local function decodeBatchUpdateShopItemsResponse(p3)
-	-- upvalues: InterfaceResult8 (copy)
-	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult8(p3)
+	-- upvalues: InterfaceResult6 (copy)
+	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult6(p3)
 	assert(InterfaceResultResult, `Invalid Shop item update response: {tostring(InterfaceResultResult2)}`)
 	
 	return p3
@@ -137,18 +136,18 @@ local function decodeEmptyResponse(_)
 end
 
 local function transportOptions(p3)
-	local p4 = p3 or {}
+	local P13 = p3 or {}
 	
 	return {
 		retryReads = false,
-		network = p4.network,
-		readNetwork = p4.readNetwork,
-		mutatingNetwork = p4.mutatingNetwork,
-		baseUrl = p4.baseUrl
+		network = P13.network,
+		readNetwork = P13.readNetwork,
+		mutatingNetwork = P13.mutatingNetwork,
+		baseUrl = P13.baseUrl
 	}
 end
 
-local function resolveBase(p3)
+local _ = function(p3)
 	-- upvalues: CreatorApiHttpModule (copy), transportOptions (copy)
 	return CreatorApiHttpModule.baseUrl((transportOptions(p3)))
 end
@@ -167,7 +166,7 @@ local function bulkUpdateGamePasses(p3, Tbl, p4, ChangedProperties, Callback, p5
 	-- upvalues: CreatorApiHttpModule (copy), transportOptions (copy), PromiseModule (copy), FetchGamePassConfigModule (copy), decodeBulkGamePassUpdateResponse (copy), StatusCodes (copy)
 	local BaseUrlResult = CreatorApiHttpModule.baseUrl((transportOptions(p6)))
 	local Copy = table.clone(Tbl)
-	local Data = {
+	local config = {
 		baseUrl = BaseUrlResult,
 		network = CreatorApiHttpModule.readNetwork((transportOptions(p6)))
 	}
@@ -178,32 +177,32 @@ local function bulkUpdateGamePasses(p3, Tbl, p4, ChangedProperties, Callback, p5
 		errorMessage = "The local user changed while the bulk Game Pass request was running"
 	})
 	
-	local function isRequestCurrent() --[[ Line: 273 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: p6 (copy)
 		return p6 == nil or (p6.isRequestCurrent == nil or p6.isRequestCurrent())
 	end
 	
 	local function appendSessionChanged(GamePassIds, p7)
 		-- upvalues: List (copy), Frozen (copy)
-		for _, GamePassId in GamePassIds do
-			local v1 = if p7 == nil then nil else p7[GamePassId]
+		for _, gamePassId in GamePassIds do
+			local v1 = if p7 == nil then nil else p7[gamePassId]
 			table.insert(List, if v1 == nil then {
 				status = "unverified",
 				reason = "session_changed",
-				gamePassId = GamePassId,
+				gamePassId = gamePassId,
 				error = Frozen
 			} else {
 				status = "failed",
 				reason = "service_error",
-				gamePassId = GamePassId,
+				gamePassId = gamePassId,
 				error = v1.error
 			})
 		end
 	end
 	
 	local function updateNextBatch()
-		-- upvalues: p6 (copy), Total (ref), Copy (copy), appendSessionChanged (copy), PromiseModule (upval), Errors (copy), List (copy), p4 (copy), ChangedProperties (copy), updateNextBatch (copy), FetchGamePassConfigModule (upval), p3 (copy), Data (copy), Callback (copy), BaseUrlResult (copy), p5 (copy), decodeBulkGamePassUpdateResponse (upval), transportOptions (upval), CreatorApiHttpModule (upval), StatusCodes (upval), isRequestCurrent (copy)
-		if isRequestCurrent() then
+		-- upvalues: p6 (copy), Total (ref), Copy (copy), appendSessionChanged (copy), PromiseModule (upval), Errors (copy), List (copy), p4 (copy), ChangedProperties (copy), updateNextBatch (copy), FetchGamePassConfigModule (upval), p3 (copy), config (copy), Callback (copy), BaseUrlResult (copy), p5 (copy), decodeBulkGamePassUpdateResponse (upval), transportOptions (upval), CreatorApiHttpModule (upval), StatusCodes (upval)
+		if p6 == nil or (p6.isRequestCurrent == nil or p6.isRequestCurrent()) then
 			local GamePassUpdates = {}
 			local List2 = {}
 			
@@ -219,44 +218,44 @@ local function bulkUpdateGamePasses(p3, Tbl, p4, ChangedProperties, Callback, p5
 				return PromiseModule.resolve({ errors = Errors, results = List })
 			end
 			Total += #GamePassUpdates
-			local T = {}
+			local t = {}
 			
-			for _, GamePassUpdate in GamePassUpdates do
-				T[GamePassUpdate.gamePassId] = true
+			for _, gamePassUpdate in GamePassUpdates do
+				t[gamePassUpdate.gamePassId] = true
 			end
 			local function readBack(p8, MutationError)
-				-- upvalues: Errors (upval), GamePassUpdates (copy), p6 (upval), appendSessionChanged (upval), List2 (copy), updateNextBatch (upval), FetchGamePassConfigModule (upval), p3 (upval), Data (upval), List (upval), Callback (upval), isRequestCurrent (upval)
-				local T = {}
+				-- upvalues: Errors (upval), GamePassUpdates (copy), p6 (upval), appendSessionChanged (upval), List2 (copy), updateNextBatch (upval), FetchGamePassConfigModule (upval), p3 (upval), config (upval), List (upval), Callback (upval)
+				local t = {}
 				local GamePassIds = {}
 				
 				if p8 ~= nil then
-					for _, Error in p8.errors do
-						table.insert(Errors, Error)
-						T[Error.gamePassId] = Error
+					for _, _error in p8.errors do
+						table.insert(Errors, _error)
+						t[_error.gamePassId] = _error
 					end
 				end
-				for _, GamePassUpdate in GamePassUpdates do
-					if T[GamePassUpdate.gamePassId] == nil then
-						table.insert(GamePassIds, GamePassUpdate.gamePassId)
+				for _, gamePassUpdate in GamePassUpdates do
+					if t[gamePassUpdate.gamePassId] == nil then
+						table.insert(GamePassIds, gamePassUpdate.gamePassId)
 					end
 				end
-				if isRequestCurrent() then
-					return FetchGamePassConfigModule.batchGet(p3, GamePassIds, Data):andThen(function(Result)
-						-- upvalues: p6 (upval), appendSessionChanged (upval), List2 (upval), T (copy), updateNextBatch (upval), GamePassUpdates (upval), List (upval), MutationError (copy), Callback (upval)
+				if p6 == nil or (p6.isRequestCurrent == nil or p6.isRequestCurrent()) then
+					return FetchGamePassConfigModule.batchGet(p3, GamePassIds, config):andThen(function(Result)
+						-- upvalues: p6 (upval), appendSessionChanged (upval), List2 (upval), t (copy), updateNextBatch (upval), GamePassUpdates (upval), List (upval), MutationError (copy), Callback (upval)
 						if p6 ~= nil and (p6.isRequestCurrent ~= nil and not p6.isRequestCurrent()) then
-							appendSessionChanged(List2, T)
+							appendSessionChanged(List2, t)
 							
 							return updateNextBatch()
 						end
-						local T1 = {}
+						local t1 = {}
 						
-						for _, GamePass in Result.gamePasses do
-							T1[GamePass.gamePassId] = GamePass
+						for _, gamePass in Result.gamePasses do
+							t1[gamePass.gamePassId] = gamePass
 						end
-						for _, GamePassUpdate in GamePassUpdates do
-							local GamePassId = GamePassUpdate.gamePassId
-							local Entry = T[GamePassId]
-							local Entry1 = T1[GamePassId]
+						for _, gamePassUpdate in GamePassUpdates do
+							local GamePassId = gamePassUpdate.gamePassId
+							local Entry = t[GamePassId]
+							local Entry1 = t1[GamePassId]
 							
 							if Entry ~= nil then
 								table.insert(List, {
@@ -287,41 +286,39 @@ local function bulkUpdateGamePasses(p3, Tbl, p4, ChangedProperties, Callback, p5
 						end
 						return updateNextBatch()
 					end, function(p9)
-						-- upvalues: p6 (upval), appendSessionChanged (upval), List2 (upval), T (copy), updateNextBatch (upval), GamePassUpdates (upval), List (upval), MutationError (copy)
+						-- upvalues: p6 (upval), appendSessionChanged (upval), List2 (upval), t (copy), updateNextBatch (upval), GamePassUpdates (upval), List (upval), MutationError (copy)
 						if p6 ~= nil and (p6.isRequestCurrent ~= nil and not p6.isRequestCurrent()) then
-							appendSessionChanged(List2, T)
+							appendSessionChanged(List2, t)
 							
 							return updateNextBatch()
 						end
-						for _, GamePassUpdate in GamePassUpdates do
-							local Entry = T[GamePassUpdate.gamePassId]
+						for _, gamePassUpdate in GamePassUpdates do
+							local Entry = t[gamePassUpdate.gamePassId]
 							table.insert(List, if Entry == nil then {
 								status = "unverified",
 								reason = "readback_failed",
-								gamePassId = GamePassUpdate.gamePassId,
+								gamePassId = gamePassUpdate.gamePassId,
 								error = p9,
 								mutationError = MutationError
 							} else {
 								status = "failed",
 								reason = "service_error",
-								gamePassId = GamePassUpdate.gamePassId,
+								gamePassId = gamePassUpdate.gamePassId,
 								error = Entry.error
 							})
 						end
 						return updateNextBatch()
 					end)
 				else
-					appendSessionChanged(List2, T)
+					appendSessionChanged(List2, t)
 					
 					return updateNextBatch()
 				end
 			end
 			
-			local UniversesName: string = ("%s/game-passes/v1/game-passes/universes/%d/bulk-update"):format(BaseUrlResult, p3)
-			
-			return CreatorApiHttpModule.json(CreatorApiHttpModule.mutatingNetwork((transportOptions(p6))), "POST", UniversesName, { gamePassUpdates = GamePassUpdates }, p5, CreatorApiHttpModule.jsonDecoder(function(p9)
-				-- upvalues: decodeBulkGamePassUpdateResponse (upval), T (copy)
-				return (decodeBulkGamePassUpdateResponse(T, p9))
+			return CreatorApiHttpModule.json(CreatorApiHttpModule.mutatingNetwork((transportOptions(p6))), "POST", ("%s/game-passes/v1/game-passes/universes/%d/bulk-update"):format(BaseUrlResult, p3), { gamePassUpdates = GamePassUpdates }, p5, CreatorApiHttpModule.jsonDecoder(function(p9)
+				-- upvalues: decodeBulkGamePassUpdateResponse (upval), t (copy)
+				return (decodeBulkGamePassUpdateResponse(t, p9))
 			end)):andThen(function(Result)
 				-- upvalues: readBack (copy)
 				return readBack(Result, nil)
@@ -329,7 +326,7 @@ local function bulkUpdateGamePasses(p3, Tbl, p4, ChangedProperties, Callback, p5
 				-- upvalues: StatusCodes (upval), Copy (upval), Total (upval), GamePassUpdates (copy), List (upval), Errors (upval), updateNextBatch (upval), readBack (copy)
 				local ResponseCode = if typeof(MutationError) == "table" then MutationError.responseCode else nil
 				
-				if ResponseCode == nil or not (StatusCodes.BAD_REQUEST <= ResponseCode) or not (ResponseCode < StatusCodes.INTERNAL_SERVER_ERROR) or ResponseCode == StatusCodes.REQUEST_TIMEOUT then
+				if ResponseCode == nil or StatusCodes.BAD_REQUEST > ResponseCode or ResponseCode >= StatusCodes.INTERNAL_SERVER_ERROR or ResponseCode == StatusCodes.REQUEST_TIMEOUT then
 					return readBack(nil, MutationError)
 				end
 				local IsResponseCodeMatch: boolean = ResponseCode == StatusCodes.UNAUTHORIZED or (ResponseCode == StatusCodes.FORBIDDEN or ResponseCode == StatusCodes.TOO_MANY_REQUESTS)
@@ -342,11 +339,7 @@ local function bulkUpdateGamePasses(p3, Tbl, p4, ChangedProperties, Callback, p5
 						error = MutationError
 					})
 				end
-				if IsResponseCodeMatch then
-					return { errors = Errors, results = List }
-				else
-					return updateNextBatch()
-				end
+				return if IsResponseCodeMatch then { errors = Errors, results = List } else updateNextBatch()
 			end)
 		else
 			local List1 = {}
@@ -393,12 +386,12 @@ return {
 				return PromiseModule.resolve({ errors = Errors })
 			else
 				Total += #DeveloperProductUpdates
-				local DeveloperName: string = ("%s/developer-products/v1/universes/%d/developer-products"):format(BaseUrlResult, p9)
 				
-				return CreatorApiHttpModule.json(CreatorApiHttpModule.mutatingNetwork((transportOptions(p11))), "PATCH", DeveloperName, { developerProductUpdates = DeveloperProductUpdates }, "monetization-options.managed-pricing.update-products", CreatorApiHttpModule.jsonDecoder(decodeBulkDeveloperProductUpdateResponse)):andThen(function(Result)
+				return CreatorApiHttpModule.json(CreatorApiHttpModule.mutatingNetwork((transportOptions(p11))), "PATCH", ("%s/developer-products/v1/universes/%d/developer-products"):format(BaseUrlResult, p9), { developerProductUpdates = DeveloperProductUpdates }, "monetization-options.managed-pricing.update-products", CreatorApiHttpModule.jsonDecoder(decodeBulkDeveloperProductUpdateResponse)):andThen(function(Result)
 					-- upvalues: Errors (upval), updateNextBatch (upval)
-					for _, Value in Result.errors or {} do
-						table.insert(Errors, Value)
+					local Errors1 = Result.errors or {}
+					for _, value in Errors1 do
+						table.insert(Errors, value)
 					end
 					return updateNextBatch()
 				end)
@@ -463,22 +456,12 @@ return {
 				return get(("%s/orgs/v2/universes/%d/permissions/resolved"):format(BaseUrlResult, p12), "monetization-options.permission.universe", p15, decodeUniversePermissionResponse)
 			end
 			
-			local MigrationName: string = ("%sv1/groups/%d/migration"):format(GroupsBaseUrl, p14)
-			
-			return CreatorApiHttpModule.get(transportOptions(p15), MigrationName, "monetization-options.permission.group-migration", decodeGroupMigrationResponse):catch(function(Err)
+			return CreatorApiHttpModule.get(transportOptions(p15), ("%sv1/groups/%d/migration"):format(GroupsBaseUrl, p14), "monetization-options.permission.group-migration", decodeGroupMigrationResponse):catch(function(Err)
 				-- upvalues: PromiseModule (upval)
-				if type(Err) == "table" and Err.responseCode == 409 then
-					return { status = "NotMigrated" }
-				else
-					return PromiseModule.reject(Err)
-				end
+				return if type(Err) == "table" and Err.responseCode == 409 then { status = "NotMigrated" } else PromiseModule.reject(Err)
 			end):andThen(function(Result)
 				-- upvalues: getLegacyPermission (copy), get (upval), GroupsBaseUrl (copy), p14 (copy), p12 (copy), p15 (copy), decodeGroupPermissionResponse (upval)
-				if Result.status == "Migrated" then
-					return get(("%sv2/groups/%d/universes/%d/permissions/resolved"):format(GroupsBaseUrl, p14, p12), "monetization-options.permission.group", p15, decodeGroupPermissionResponse)
-				else
-					return getLegacyPermission()
-				end
+				return if Result.status == "Migrated" then get(("%sv2/groups/%d/universes/%d/permissions/resolved"):format(GroupsBaseUrl, p14, p12), "monetization-options.permission.group", p15, decodeGroupPermissionResponse) else getLegacyPermission()
 			end)
 		else
 			return get(("%s/orgs/v2/universes/%d/permissions/resolved"):format(BaseUrlResult, p12), "monetization-options.permission.universe", p15, decodeUniversePermissionResponse)

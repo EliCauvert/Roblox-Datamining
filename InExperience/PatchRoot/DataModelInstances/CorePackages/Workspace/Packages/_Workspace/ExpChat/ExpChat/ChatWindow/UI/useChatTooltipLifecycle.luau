@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -18,9 +15,8 @@ return function(p1)
 	local TransparencyStoreModule = GetTransparencyStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ChatTooltipStoreModule.getShouldShow(TooltipKey))
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(ChatTooltipStoreModule.getIsScreenWideEnough)
-	local GetIsFocused = TransparencyStoreModule.getIsFocused or TransparencyStoreModule.getIsTextBoxFocused
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(TransparencyStoreModule.getLastActivity)
-	local UseSignalStateResult3 = SignalsReactModule.useSignalState(GetIsFocused)
+	local UseSignalStateResult3 = SignalsReactModule.useSignalState(TransparencyStoreModule.getIsFocused or TransparencyStoreModule.getIsTextBoxFocused)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(true)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(false)

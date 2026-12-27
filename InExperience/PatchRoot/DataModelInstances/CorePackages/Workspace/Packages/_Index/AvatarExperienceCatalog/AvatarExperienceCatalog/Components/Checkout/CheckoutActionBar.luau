@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
-local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local ResponsiveModule = require(Parent.Responsive)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
-local Constants = AvatarExperienceCommonModule.Constants
+local Constants = require(Parent.AvatarExperienceCommon).Constants
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagStackedBottomNavMarketplaceCTA = SharedFlagsModule.FFlagStackedBottomNavMarketplaceCTA
 local FFlagAXFixBottomNavCTAHeight = SharedFlagsModule.FFlagAXFixBottomNavCTAHeight
@@ -41,27 +37,7 @@ return ReactModule.memo((ReactModule.forwardRef(function(p1, Ref)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseMemoResult = ReactModule.useMemo(function(): UDim2
 		-- upvalues: IsPortraitMatch (copy), FFlagEnableSplitPane (upval), UseSignalStateResult (copy), UseSignalStateResult1 (copy), Constants (upval)
-		if IsPortraitMatch then
-			return UDim2.fromScale(1, 0)
-		elseif FFlagEnableSplitPane then
-			return UDim2.fromScale(if UseSignalStateResult then UseSignalStateResult1 else Constants.LANDSCAPE_SCENE_WIDTH_PERCENTAGE, 0)
-		else
-			return UDim2.fromScale(Constants.LANDSCAPE_SCENE_WIDTH_PERCENTAGE, 0)
-		end
-	end, {
-		IsPortraitMatch,
-		UseSignalStateResult,
-		UseSignalStateResult1
-	})
-	local UseMemoResult1 = ReactModule.useMemo(function(): UDim2
-		-- upvalues: IsPortraitMatch (copy), FFlagEnableSplitPane (upval), UseSignalStateResult (copy), UseSignalStateResult1 (copy), Constants (upval)
-		if IsPortraitMatch then
-			return UDim2.fromScale(0, 1)
-		elseif FFlagEnableSplitPane then
-			return UDim2.fromScale(if UseSignalStateResult then 1 - UseSignalStateResult1 else Constants.LANDSCAPE_UI_WIDTH_PERCENTAGE, 1)
-		else
-			return UDim2.fromScale(Constants.LANDSCAPE_UI_WIDTH_PERCENTAGE, 1)
-		end
+		return if IsPortraitMatch then UDim2.fromScale(0, 1) elseif FFlagEnableSplitPane then UDim2.fromScale(if UseSignalStateResult then 1 - UseSignalStateResult1 else Constants.LANDSCAPE_UI_WIDTH_PERCENTAGE, 1) else UDim2.fromScale(Constants.LANDSCAPE_UI_WIDTH_PERCENTAGE, 1)
 	end, {
 		IsPortraitMatch,
 		UseSignalStateResult,
@@ -74,18 +50,25 @@ return ReactModule.memo((ReactModule.forwardRef(function(p1, Ref)
 		testId = if FFlagEnableSplitPane then "CheckoutActionBar" else nil,
 		ref = Ref,
 		Visible = p1.Visible,
-		Size = UseMemoResult,
-		Position = if FFlagStackedBottomNavMarketplaceCTA then ReactModule.useMemo(function()
-			-- upvalues: p1 (copy), FFlagAXFixBottomNavCTAHeight (upval), Constants1 (upval), UseMemoResult1 (copy), UseNavBarSizeResult (copy)
-			return if p1.footerVisibilityBinding then p1.footerVisibilityBinding:map(function(Scale): UDim2
-				-- upvalues: FFlagAXFixBottomNavCTAHeight (upval), Constants1 (upval), UseMemoResult1 (upval), UseNavBarSizeResult (upval)
-				return if FFlagAXFixBottomNavCTAHeight then UseMemoResult1 + UDim2.new(0, 0, 0, -math.max(0, Constants1.BOTTOM_BAR_SIZE * Scale - 8)) else UseMemoResult1 + UDim2.new(0, 0, 0, -(UseNavBarSizeResult - 8) * Scale)
-			end) else UseMemoResult1
+		Size = ReactModule.useMemo(function(): UDim2
+			-- upvalues: IsPortraitMatch (copy), FFlagEnableSplitPane (upval), UseSignalStateResult (copy), UseSignalStateResult1 (copy), Constants (upval)
+			return if IsPortraitMatch then UDim2.fromScale(1, 0) elseif FFlagEnableSplitPane then UDim2.fromScale(if UseSignalStateResult then UseSignalStateResult1 else Constants.LANDSCAPE_SCENE_WIDTH_PERCENTAGE, 0) else UDim2.fromScale(Constants.LANDSCAPE_SCENE_WIDTH_PERCENTAGE, 0)
 		end, {
-			UseMemoResult1,
+			IsPortraitMatch,
+			UseSignalStateResult,
+			UseSignalStateResult1
+		}),
+		Position = if FFlagStackedBottomNavMarketplaceCTA then ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), FFlagAXFixBottomNavCTAHeight (upval), Constants1 (upval), UseMemoResult (copy), UseNavBarSizeResult (copy)
+			return if p1.footerVisibilityBinding then p1.footerVisibilityBinding:map(function(p2): UDim2
+				-- upvalues: FFlagAXFixBottomNavCTAHeight (upval), Constants1 (upval), UseMemoResult (upval), UseNavBarSizeResult (upval)
+				return if FFlagAXFixBottomNavCTAHeight then UseMemoResult + UDim2.new(0, 0, 0, -math.max(0, Constants1.BOTTOM_BAR_SIZE * p2 - 8)) else UseMemoResult + UDim2.new(0, 0, 0, -(UseNavBarSizeResult - 8) * p2)
+			end) else UseMemoResult
+		end, {
+			UseMemoResult,
 			p1.footerVisibilityBinding,
 			UseNavBarSizeResult
-		}) else UseMemoResult1,
+		}) else UseMemoResult,
 		onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged
 	}, {
 		ActionButton = ReactModule.createElement(FoundationModule.Button, {

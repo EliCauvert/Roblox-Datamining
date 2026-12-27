@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local StarterGui = game:GetService("StarterGui")
+﻿local StarterGui = game:GetService("StarterGui")
 local LifecycleModule = require(script.Parent.Lifecycle)
 local FeatureNameModule = require(script.Parent.FeatureName)
 local Module = {}
@@ -9,7 +6,7 @@ Module.__index = Module
 
 function Module.new(p1)
 	-- upvalues: Module (copy), StarterGui (copy), LifecycleModule (copy)
-	local Meta = setmetatable({}, Module)
+	local self = setmetatable({}, Module)
 	local v1 = nil
 	local CoreGuiType = nil
 	
@@ -21,17 +18,17 @@ function Module.new(p1)
 		}
 	end
 	local NewLifecycle = LifecycleModule.new(v1)
-	Meta.lifecycle = NewLifecycle
+	self.lifecycle = NewLifecycle
 	
 	if CoreGuiType then
-		Meta._coreGuiConnection = StarterGui.CoreGuiChangedSignal:Connect(function(CoreGuiType1, Enabled)
+		self._coreGuiConnection = StarterGui.CoreGuiChangedSignal:Connect(function(CoreGuiType1, Enabled)
 			-- upvalues: CoreGuiType (ref), NewLifecycle (copy)
 			if CoreGuiType1 == CoreGuiType or CoreGuiType1 == Enum.CoreGuiType.All then
 				NewLifecycle.setEnabled(Enabled)
 			end
 		end)
 	end
-	return Meta
+	return self
 end
 
 function Module:dispose()
@@ -62,11 +59,7 @@ return {
 		-- upvalues: NewResults (copy)
 		local NewResult = NewResults[p1]
 		
-		if NewResult then
-			return NewResult.lifecycle.getVisible(false)
-		else
-			return false
-		end
+		return if NewResult then NewResult.lifecycle.getVisible(false) else false
 	end,
 	setVisibility = function(p1, p2)
 		-- upvalues: NewResults (copy)
@@ -96,20 +89,12 @@ return {
 		-- upvalues: NewResults (copy)
 		local NewResult = NewResults[p1]
 		
-		if NewResult then
-			return NewResult.lifecycle:onVisibilityChanged(p2)
-		else
-			return function() end
-		end
+		return if NewResult then NewResult.lifecycle:onVisibilityChanged(p2) else function() end
 	end,
 	onEnabledChanged = function(p1, p2)
 		-- upvalues: NewResults (copy)
 		local NewResult = NewResults[p1]
 		
-		if NewResult then
-			return NewResult.lifecycle:onEnabledChanged(p2)
-		else
-			return function() end
-		end
+		return if NewResult then NewResult.lifecycle:onEnabledChanged(p2) else function() end
 	end
 }

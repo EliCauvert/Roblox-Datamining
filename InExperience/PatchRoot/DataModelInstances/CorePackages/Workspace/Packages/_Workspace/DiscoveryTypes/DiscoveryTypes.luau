@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local _ = require(script.RoduxTypes)
+﻿local _ = require(script.RoduxTypes)
 local _ = require(script.EnumGameDetailErrorTypes)
 local FFlagEnableTopSongsSort = require(script.Parent.SharedFlags).FFlagEnableTopSongsSort
-local FFlagLuaAppUnifyPlayButtonMobileEdp = require(script.Parent.SharedFlags).FFlagLuaAppUnifyPlayButtonMobileEdp
 local GetFFlagUIBloxUseFoundationButtonFunction = require(script.Parent.SharedFlags).UIBlox.GetFFlagUIBloxUseFoundationButton
 
 return {
@@ -20,7 +16,7 @@ return {
 		GAME_GRID_CHILD_PADDING = 12,
 		GAME_GRID_PADDING = 15,
 		GAME_GRID_TILE_FOOTER_HEIGHT = 70,
-		GAME_DETAILS_ACTION_BAR_HEIGHT = if FFlagLuaAppUnifyPlayButtonMobileEdp or GetFFlagUIBloxUseFoundationButtonFunction() then 50 else 48,
+		GAME_DETAILS_ACTION_BAR_HEIGHT = if require(script.Parent.SharedFlags).FFlagLuaAppUnifyPlayButtonMobileEdp or GetFFlagUIBloxUseFoundationButtonFunction() then 50 else 48,
 		MAX_RECOMMENDED_GAMES_FETCH_COUNT = require(script.Flags.GetFIntLuaAppRecommendedGamesCount)()
 	},
 	DataSourceType = {

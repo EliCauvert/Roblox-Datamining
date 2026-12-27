@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local GamepadService = game:GetService("GamepadService")
 local GuiService = game:GetService("GuiService")
@@ -11,11 +8,11 @@ local ProcessThumbstickInputFunction = UtilModule.ProcessThumbstickInput
 local GetRectCenterFunction = UtilModule.GetRectCenter
 local GetThumbstickInputFromDirectionalInputFunction = UtilModule.GetThumbstickInputFromDirectionalInput
 local EnumsModule = require(Parent.Enums)
-local Module = {}
-Module.__index = Module
+local InputController = {}
+InputController.__index = InputController
 
-function Module.new(_cursorController)
-	-- upvalues: EnumsModule (copy), Module (copy)
+function InputController.new(_cursorController)
+	-- upvalues: EnumsModule (copy), InputController (copy)
 	return (setmetatable({
 		_enabled = false,
 		_previousSelection = nil,
@@ -29,10 +26,10 @@ function Module.new(_cursorController)
 		_scrollVector = Vector2.new(),
 		_behavior = EnumsModule.Behavior.SelectionPreview,
 		_activeDirections = {}
-	}, Module))
+	}, InputController))
 end
 
-function Module:Destroy()
+function InputController:Destroy()
 	if self._selectedObjectChangedConnection then
 		self._selectedObjectChangedConnection:Disconnect()
 	end
@@ -50,7 +47,7 @@ function Module:Destroy()
 	end
 end
 
-function Module:OnMove(_, p1)
+function InputController:OnMove(_, p1)
 	-- upvalues: EnumsModule (copy), GuiService (copy), ProcessThumbstickInputFunction (copy), GetRectCenterFunction (copy)
 	if self._behavior ~= EnumsModule.Behavior.SelectionPreview then
 		return Enum.ContextActionResult.Pass
@@ -92,7 +89,7 @@ function Module:OnMove(_, p1)
 	return Enum.ContextActionResult.Pass
 end
 
-function Module:OnScroll(Cancel, p1)
+function InputController:OnScroll(Cancel, p1)
 	-- upvalues: EnumsModule (copy)
 	if self._behavior == EnumsModule.Behavior.VirtualCursor then
 		if Cancel == Enum.UserInputState.Change and p1 then
@@ -105,7 +102,7 @@ function Module:OnScroll(Cancel, p1)
 	return Enum.ContextActionResult.Pass
 end
 
-function Module:OnActivate(UserInputState, _)
+function InputController:OnActivate(UserInputState, _)
 	-- upvalues: GuiService (copy)
 	if UserInputState == Enum.UserInputState.Begin then
 		if GuiService.SelectedObject or GuiService.SelectedCoreObject then
@@ -117,7 +114,7 @@ function Module:OnActivate(UserInputState, _)
 	return Enum.ContextActionResult.Pass
 end
 
-function Module:OnDirectionalButtons(UserInputState, Input)
+function InputController:OnDirectionalButtons(UserInputState, Input)
 	-- upvalues: EnumsModule (copy), GetThumbstickInputFromDirectionalInputFunction (copy), ProcessThumbstickInputFunction (copy)
 	if self._behavior ~= EnumsModule.Behavior.VirtualCursor or not Input then
 		return Enum.ContextActionResult.Pass
@@ -137,8 +134,8 @@ function Module:OnDirectionalButtons(UserInputState, Input)
 	end
 	local ZeroVector = Vector2.zero
 	
-	for i, ActiveDirection in self._activeDirections do
-		ZeroVector += GetThumbstickInputFromDirectionalInputFunction(i, ActiveDirection)
+	for i, activeDirection in self._activeDirections do
+		ZeroVector += GetThumbstickInputFromDirectionalInputFunction(i, activeDirection)
 	end
 	if ZeroVector.Magnitude > 1 then
 		ZeroVector = ZeroVector.Unit
@@ -148,15 +145,15 @@ function Module:OnDirectionalButtons(UserInputState, Input)
 	return Pass
 end
 
-function Module:GetMoveVector()
+function InputController:GetMoveVector()
 	return self._moveVector
 end
 
-function Module:GetScrollVector()
+function InputController:GetScrollVector()
 	return self._scrollVector
 end
 
-function Module:SetBehavior(_behavior)
+function InputController:SetBehavior(_behavior)
 	-- upvalues: EnumsModule (copy), ContextActionService (copy), GamepadService (copy), ProcessThumbstickInputFunction (copy), UserInputService (copy), GuiService (copy)
 	local Behavior = self._behavior
 	self._behavior = _behavior
@@ -226,6 +223,8 @@ function Module:SetBehavior(_behavior)
 				self:OnActivate(Enum.UserInputState.End, Input)
 			end
 		end)
+		
+		return
 	elseif self._behavior == EnumsModule.Behavior.SelectionPreview then
 		self._selectedObjectChangedConnection = GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
 			-- upvalues: self (copy), GuiService (upval)
@@ -239,4 +238,4 @@ function Module:SetBehavior(_behavior)
 	end
 end
 
-return Module
+return InputController

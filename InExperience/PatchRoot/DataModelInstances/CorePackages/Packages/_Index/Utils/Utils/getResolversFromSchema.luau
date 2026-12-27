@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local GraphQLModule = require(Parent.GraphQL)
@@ -21,8 +18,8 @@ return {
 		local NewResults = {}
 		local TypeMap = p1:getTypeMap()
 		
-		for _, Value in TypeMap do
-			local v1 = Value[1]
+		for _, value in TypeMap do
+			local v1 = value[1]
 			
 			if not String.startsWith(v1, "__") then
 				local GetResult = TypeMap:get(v1)
@@ -58,8 +55,8 @@ return {
 				elseif Boolean.toJSBoolean(IsEnumTypeFunction(GetResult)) then
 					NewResults[tostring(v1)] = {}
 					
-					for _, Value1 in GetResult:getValues() do
-						NewResults[tostring(v1)][tostring(Value1.name)] = Value1.value
+					for _, value1 in GetResult:getValues() do
+						NewResults[tostring(v1)][tostring(value1.name)] = value1.value
 					end
 				elseif Boolean.toJSBoolean(IsInterfaceTypeFunction(GetResult)) then
 					if GetResult.resolveType ~= nil then
@@ -74,8 +71,8 @@ return {
 						end
 						local Fields = GetResult:getFields()
 						
-						for _, Value2 in Fields do
-							local Entry = Value2[1]
+						for _, value2 in Fields do
+							local Entry = value2[1]
 							local GetResult1 = Fields:get(Entry)
 							
 							if GetResult1.subscribe ~= nil then

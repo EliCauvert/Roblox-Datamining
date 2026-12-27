@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
-
-local Parent = script:FindFirstAncestor("VrCommon").Parent
+﻿local Parent = script:FindFirstAncestor("VrCommon").Parent
 local StarterGui = game:GetService("StarterGui")
 local VRService = game:GetService("VRService")
 local RunService = game:GetService("RunService")
@@ -12,10 +9,10 @@ local LaserPointerModule = require(script.Parent.LaserPointer)
 local VRControllerModelModule = require(script.Parent.VRControllerModel)
 local SplashScreenManager = require(Parent.SplashScreenManager).SplashScreenManager
 local SafetyBubbleModule = require(script.Parent.SafetyBubble)
-local T = {}
-local T1 = {}
+local t = {}
+local t1 = {}
 local Guid = game:GetService("HttpService"):GenerateGUID(true)
-local Module = {
+local VRHubModule = {
 	LaserPointer = nil,
 	ControllerModelsEnabled = false,
 	LeftControllerModel = nil,
@@ -25,34 +22,38 @@ local Module = {
 	IsFirstPerson = false
 }
 StarterGui:RegisterSetCore("VRLaserPointerMode", function(p1)
-	-- upvalues: Module (copy), LaserPointerModule (copy)
-	if not Module.LaserPointer then return end
+	-- upvalues: VRHubModule (copy), LaserPointerModule (copy)
+	if not VRHubModule.LaserPointer then return end
 	if p1 and tostring(p1) then
-		Module.LaserPointer:setMode(LaserPointerModule.Mode[tostring(p1)] or LaserPointerModule.Mode.Disabled)
+		VRHubModule.LaserPointer:setMode(LaserPointerModule.Mode[tostring(p1)] or LaserPointerModule.Mode.Disabled)
+		
+		return
 	end
 end)
 
 local function enableControllerModels(IsControllerModelsMatch)
-	-- upvalues: Module (copy), VRControllerModelModule (copy)
-	if IsControllerModelsMatch ~= Module.ControllerModelsEnabled then
-		Module.ControllerModelsEnabled = IsControllerModelsMatch
+	-- upvalues: VRHubModule (copy), VRControllerModelModule (copy)
+	if IsControllerModelsMatch ~= VRHubModule.ControllerModelsEnabled then
+		VRHubModule.ControllerModelsEnabled = IsControllerModelsMatch
 		
 		if IsControllerModelsMatch then
-			if not Module.LeftControllerModel then
-				Module.LeftControllerModel = VRControllerModelModule.new(Enum.UserCFrame.LeftHand)
+			if not VRHubModule.LeftControllerModel then
+				VRHubModule.LeftControllerModel = VRControllerModelModule.new(Enum.UserCFrame.LeftHand)
 			end
-			Module.LeftControllerModel:setEnabled(true)
+			VRHubModule.LeftControllerModel:setEnabled(true)
 			
-			if not Module.RightControllerModel then
-				Module.RightControllerModel = VRControllerModelModule.new(Enum.UserCFrame.RightHand)
+			if not VRHubModule.RightControllerModel then
+				VRHubModule.RightControllerModel = VRControllerModelModule.new(Enum.UserCFrame.RightHand)
 			end
-			Module.RightControllerModel:setEnabled(true)
+			VRHubModule.RightControllerModel:setEnabled(true)
+			
+			return
 		else
-			if Module.LeftControllerModel then
-				Module.LeftControllerModel:setEnabled(false)
+			if VRHubModule.LeftControllerModel then
+				VRHubModule.LeftControllerModel:setEnabled(false)
 			end
-			if Module.RightControllerModel then
-				Module.RightControllerModel:setEnabled(false)
+			if VRHubModule.RightControllerModel then
+				VRHubModule.RightControllerModel:setEnabled(false)
 			end
 		end
 	end
@@ -62,6 +63,8 @@ StarterGui:RegisterSetCore("VREnableControllerModels", function(p1)
 	-- upvalues: VRService (copy)
 	if p1 then
 		VRService.ControllerModels = Enum.VRControllerModelMode.Transparent
+		
+		return
 	else
 		VRService.ControllerModels = Enum.VRControllerModelMode.Disabled
 	end
@@ -73,35 +76,35 @@ end)
 local CurrentTime = tick()
 
 local function onRenderSteppedLast()
-	-- upvalues: CurrentTime (ref), Module (copy)
+	-- upvalues: CurrentTime (ref), VRHubModule (copy)
 	local CurrentTime1 = tick()
 	local CurrentTimeDelta = CurrentTime1 - CurrentTime
 	CurrentTime = CurrentTime1
 	
-	if Module.LaserPointer then
-		Module.LaserPointer:update(CurrentTimeDelta)
+	if VRHubModule.LaserPointer then
+		VRHubModule.LaserPointer:update(CurrentTimeDelta)
 	end
-	if Module.LeftControllerModel then
-		Module.LeftControllerModel:update(CurrentTimeDelta)
+	if VRHubModule.LeftControllerModel then
+		VRHubModule.LeftControllerModel:update(CurrentTimeDelta)
 	end
-	if Module.RightControllerModel then
-		Module.RightControllerModel:update(CurrentTimeDelta)
+	if VRHubModule.RightControllerModel then
+		VRHubModule.RightControllerModel:update(CurrentTimeDelta)
 	end
-	if Module.SafetyBubble then
-		Module.SafetyBubble:update(CurrentTimeDelta)
+	if VRHubModule.SafetyBubble then
+		VRHubModule.SafetyBubble:update(CurrentTimeDelta)
 	end
 end
 
 local function onCameraCFrameChanged()
-	-- upvalues: Module (copy)
-	if Module.LaserPointer then
-		Module.LaserPointer:update(0)
+	-- upvalues: VRHubModule (copy)
+	if VRHubModule.LaserPointer then
+		VRHubModule.LaserPointer:update(0)
 	end
-	if Module.LeftControllerModel then
-		Module.LeftControllerModel:update(0)
+	if VRHubModule.LeftControllerModel then
+		VRHubModule.LeftControllerModel:update(0)
 	end
-	if Module.RightControllerModel then
-		Module.RightControllerModel:update(0)
+	if VRHubModule.RightControllerModel then
+		VRHubModule.RightControllerModel:update(0)
 	end
 end
 
@@ -123,60 +126,64 @@ if workspace.CurrentCamera then
 	Connection = workspace.CurrentCamera:GetPropertyChangedSignal("CFrame"):Connect(onCameraCFrameChanged)
 end
 local function onVREnabledChanged()
-	-- upvalues: VRService (copy), UserInputService (copy), Module (copy), LaserPointerModule (copy), enableControllerModels (copy), RunService (copy), Guid (copy), onRenderSteppedLast (copy), SafetyBubbleModule (copy), ContextActionService (copy)
+	-- upvalues: VRService (copy), UserInputService (copy), VRHubModule (copy), LaserPointerModule (copy), enableControllerModels (copy), RunService (copy), Guid (copy), onRenderSteppedLast (copy), SafetyBubbleModule (copy), ContextActionService (copy)
 	if VRService.VREnabled then
 		UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter
 		UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.ForceHide
 		
-		if not Module.LaserPointer then
-			Module.LaserPointer = LaserPointerModule.new()
+		if not VRHubModule.LaserPointer then
+			VRHubModule.LaserPointer = LaserPointerModule.new()
 		end
-		if Module.LaserPointer then
-			if Module.isFPSAtTarget then
-				Module.LaserPointer:setMode(LaserPointerModule.Mode.Navigation)
+		if VRHubModule.LaserPointer then
+			if VRHubModule.isFPSAtTarget then
+				VRHubModule.LaserPointer:setMode(LaserPointerModule.Mode.Navigation)
 			else
-				Module.LaserPointer:setMode(LaserPointerModule.Mode.Disabled)
+				VRHubModule.LaserPointer:setMode(LaserPointerModule.Mode.Disabled)
 			end
 		end
 		enableControllerModels(VRService.ControllerModels == Enum.VRControllerModelMode.Transparent)
 		RunService:BindToRenderStep(Guid, Enum.RenderPriority.Last.Value, onRenderSteppedLast)
 		
-		if Module.LaserPointer then
-			Module.LaserPointer:setForcePointer(true)
+		if VRHubModule.LaserPointer then
+			VRHubModule.LaserPointer:setForcePointer(true)
 		end
 		UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.ForceHide
-		Module.SafetyBubble = SafetyBubbleModule.new()
+		VRHubModule.SafetyBubble = SafetyBubbleModule.new()
 		ContextActionService:BindCoreActivate(Enum.UserInputType.Gamepad1, Enum.KeyCode.ButtonR2)
+		
+		return
 	else
-		if Module.LaserPointer then
-			Module.LaserPointer:setMode(LaserPointerModule.Mode.Disabled)
+		if VRHubModule.LaserPointer then
+			VRHubModule.LaserPointer:setMode(LaserPointerModule.Mode.Disabled)
 		end
 		RunService:UnbindFromRenderStep(Guid)
 	end
 end
 
 local function onVRSessionStateChanged()
-	-- upvalues: VRService (copy), Module (copy), LaserPointerModule (copy), enableControllerModels (copy)
+	-- upvalues: VRService (copy), VRHubModule (copy), LaserPointerModule (copy), enableControllerModels (copy)
 	if VRService.VRSessionState == Enum.VRSessionState.Focused then
-		if Module.LaserPointer and Module.LaserPointer.Mode.Disabled then
-			Module.LaserPointer:setMode(LaserPointerModule.Mode.Navigation)
+		if VRHubModule.LaserPointer and VRHubModule.LaserPointer.Mode.Disabled then
+			VRHubModule.LaserPointer:setMode(LaserPointerModule.Mode.Navigation)
 			enableControllerModels(VRService.ControllerModels == Enum.VRControllerModelMode.Transparent)
 		end
-		if not Module.ControllerModelsEnabled then
+		if not VRHubModule.ControllerModelsEnabled then
 			enableControllerModels(VRService.ControllerModels == Enum.VRControllerModelMode.Transparent)
+			
+			return
 		end
 	else
-		if Module.LaserPointer and Module.LaserPointer.Mode.Navigation then
-			Module.LaserPointer:setMode(LaserPointerModule.Mode.Disabled)
+		if VRHubModule.LaserPointer and VRHubModule.LaserPointer.Mode.Navigation then
+			VRHubModule.LaserPointer:setMode(LaserPointerModule.Mode.Disabled)
 		end
-		if Module.ControllerModelsEnabled and Module.ControllerModelsEnabled ~= false then
-			Module.ControllerModelsEnabled = false
+		if VRHubModule.ControllerModelsEnabled and VRHubModule.ControllerModelsEnabled ~= false then
+			VRHubModule.ControllerModelsEnabled = false
 			
-			if Module.LeftControllerModel then
-				Module.LeftControllerModel:setEnabled(false)
+			if VRHubModule.LeftControllerModel then
+				VRHubModule.LeftControllerModel:setEnabled(false)
 			end
-			if Module.RightControllerModel then
-				Module.RightControllerModel:setEnabled(false)
+			if VRHubModule.RightControllerModel then
+				VRHubModule.RightControllerModel:setEnabled(false)
 			end
 		end
 	end
@@ -197,120 +204,120 @@ end
 onVREnabledChanged()
 VRService.Changed:connect(onVRPropertyChanged)
 
-function Module:RegisterModule(p1)
-	-- upvalues: T (copy)
-	T[p1.ModuleName] = p1
+function VRHubModule:RegisterModule(p1)
+	-- upvalues: t (copy)
+	t[p1.ModuleName] = p1
 end
 
-function Module:GetModule(p1)
-	-- upvalues: T (copy)
-	return T[p1]
+function VRHubModule:GetModule(p1)
+	-- upvalues: t (copy)
+	return t[p1]
 end
 
-function Module:IsModuleOpened(p1): boolean
-	-- upvalues: T1 (copy)
-	return T1[p1] ~= nil
+function VRHubModule:IsModuleOpened(p1): boolean
+	-- upvalues: t1 (copy)
+	return t1[p1] ~= nil
 end
 
-function Module:GetOpenedModules()
-	-- upvalues: T1 (copy)
+function VRHubModule:GetOpenedModules()
+	-- upvalues: t1 (copy)
 	local List = {}
 	
-	for _, Value in pairs(T1) do
-		table.insert(List, Value)
+	for _, value in pairs(t1) do
+		table.insert(List, value)
 	end
 	return List
 end
 
-Module.ModuleOpened = CreateFunction("BindableEvent")({ Name = "VRModuleOpened" })
+VRHubModule.ModuleOpened = CreateFunction("BindableEvent")({ Name = "VRModuleOpened" })
 
-function Module:FireModuleOpened(Key)
-	-- upvalues: T (copy), T1 (copy), Module (copy)
-	if not T[Key] then
+function VRHubModule:FireModuleOpened(Key)
+	-- upvalues: t (copy), t1 (copy), VRHubModule (copy)
+	if not t[Key] then
 		error("Tried to open module that is not registered: " .. Key)
 	end
-	if T1[Key] ~= T[Key] then
-		T1[Key] = T[Key]
-		Module.ModuleOpened:Fire(Key)
+	if t1[Key] ~= t[Key] then
+		t1[Key] = t[Key]
+		VRHubModule.ModuleOpened:Fire(Key)
 	end
 end
 
-Module.ModuleClosed = CreateFunction("BindableEvent")({ Name = "VRModuleClosed" })
+VRHubModule.ModuleClosed = CreateFunction("BindableEvent")({ Name = "VRModuleClosed" })
 
-function Module:FireModuleClosed(Key)
-	-- upvalues: T (copy), T1 (copy), Module (copy)
-	if not T[Key] then
+function VRHubModule:FireModuleClosed(Key)
+	-- upvalues: t (copy), t1 (copy), VRHubModule (copy)
+	if not t[Key] then
 		error("Tried to close module that is not registered: " .. Key)
 	end
-	if T1[Key] ~= nil then
-		T1[Key] = nil
-		Module.ModuleClosed:Fire(Key)
+	if t1[Key] ~= nil then
+		t1[Key] = nil
+		VRHubModule.ModuleClosed:Fire(Key)
 	end
 end
 
-function Module:KeepVRTopbarOpen(): boolean
-	-- upvalues: T1 (copy)
-	for _, Value in pairs(T1) do
-		if Value.KeepVRTopbarOpen then
+function VRHubModule:KeepVRTopbarOpen(): boolean
+	-- upvalues: t1 (copy)
+	for _, value in pairs(t1) do
+		if value.KeepVRTopbarOpen then
 			return true
 		end
 	end
 	return false
 end
 
-Module.ShowHighlightedLeaveGameIcon = false
-Module.ShowHighlightedLeaveGameIconToggled = CreateFunction("BindableEvent")({ Name = "ShowHighlightedLeaveGameIconToggled" })
+VRHubModule.ShowHighlightedLeaveGameIcon = false
+VRHubModule.ShowHighlightedLeaveGameIconToggled = CreateFunction("BindableEvent")({ Name = "ShowHighlightedLeaveGameIconToggled" })
 
-function Module:SetShowHighlightedLeaveGameIconToggled(ShowHighlightedLeaveGameIcon)
-	-- upvalues: Module (copy)
-	if Module.ShowHighlightedLeaveGameIcon ~= ShowHighlightedLeaveGameIcon then
-		Module.ShowHighlightedLeaveGameIcon = ShowHighlightedLeaveGameIcon
-		Module.ShowHighlightedLeaveGameIconToggled:Fire()
+function VRHubModule:SetShowHighlightedLeaveGameIconToggled(ShowHighlightedLeaveGameIcon)
+	-- upvalues: VRHubModule (copy)
+	if VRHubModule.ShowHighlightedLeaveGameIcon ~= ShowHighlightedLeaveGameIcon then
+		VRHubModule.ShowHighlightedLeaveGameIcon = ShowHighlightedLeaveGameIcon
+		VRHubModule.ShowHighlightedLeaveGameIconToggled:Fire()
 	end
 end
 
-Module.ShowTopBar = true
-Module.ShowMoreMenu = false
-Module.ShowTopBarChanged = CreateFunction("BindableEvent")({ Name = "ShowTopBarChanged" })
-Module.ShowMoreMenuChanged = CreateFunction("BindableEvent")({ Name = "ShowMoreMenuChanged" })
+VRHubModule.ShowTopBar = true
+VRHubModule.ShowMoreMenu = false
+VRHubModule.ShowTopBarChanged = CreateFunction("BindableEvent")({ Name = "ShowTopBarChanged" })
+VRHubModule.ShowMoreMenuChanged = CreateFunction("BindableEvent")({ Name = "ShowMoreMenuChanged" })
 
-function Module:SetShowTopBar(ShowTopBar)
-	-- upvalues: Module (copy)
-	if Module.ShowTopBar ~= ShowTopBar then
-		Module.ShowTopBar = ShowTopBar
-		Module.ShowTopBarChanged:Fire()
+function VRHubModule:SetShowTopBar(ShowTopBar)
+	-- upvalues: VRHubModule (copy)
+	if VRHubModule.ShowTopBar ~= ShowTopBar then
+		VRHubModule.ShowTopBar = ShowTopBar
+		VRHubModule.ShowTopBarChanged:Fire()
 	end
 end
 
-function Module:SetShowMoreMenu(ShowMoreMenu)
-	-- upvalues: Module (copy)
-	if Module.ShowMoreMenu ~= ShowMoreMenu then
-		Module.ShowMoreMenu = ShowMoreMenu
-		Module.ShowMoreMenuChanged:Fire()
+function VRHubModule:SetShowMoreMenu(ShowMoreMenu)
+	-- upvalues: VRHubModule (copy)
+	if VRHubModule.ShowMoreMenu ~= ShowMoreMenu then
+		VRHubModule.ShowMoreMenu = ShowMoreMenu
+		VRHubModule.ShowMoreMenuChanged:Fire()
 	end
 end
 
-function Module:ToggleSafetyBubble()
-	-- upvalues: Module (copy)
-	if Module.SafetyBubble then
-		Module.SafetyBubble:ToggleEnabled()
+function VRHubModule:ToggleSafetyBubble()
+	-- upvalues: VRHubModule (copy)
+	if VRHubModule.SafetyBubble then
+		VRHubModule.SafetyBubble:ToggleEnabled()
 	end
 end
 
-function Module:GetControllerModel(UserCFrame)
-	-- upvalues: Module (copy)
-	return if UserCFrame == Enum.UserCFrame.LeftHand then Module.LeftControllerModel elseif UserCFrame == Enum.UserCFrame.RightHand then Module.RightControllerModel else nil
+function VRHubModule:GetControllerModel(UserCFrame)
+	-- upvalues: VRHubModule (copy)
+	return if UserCFrame == Enum.UserCFrame.LeftHand then VRHubModule.LeftControllerModel elseif UserCFrame == Enum.UserCFrame.RightHand then VRHubModule.RightControllerModel else nil
 end
 
-function Module:GetControllerButtonPosition(p1)
-	-- upvalues: Module (copy)
-	return Module.LeftControllerModel and Module.LeftControllerModel:getButtonPosition(p1), Module.RightControllerModel and Module.RightControllerModel:getButtonPosition(p1)
+function VRHubModule:GetControllerButtonPosition(p1)
+	-- upvalues: VRHubModule (copy)
+	return VRHubModule.LeftControllerModel and VRHubModule.LeftControllerModel:getButtonPosition(p1), VRHubModule.RightControllerModel and VRHubModule.RightControllerModel:getButtonPosition(p1)
 end
 
 SplashScreenManager.addStatusChangeListener(function(IsFPSAtTarget)
-	-- upvalues: Module (copy), onVREnabledChanged (copy)
-	Module.isFPSAtTarget = IsFPSAtTarget
+	-- upvalues: VRHubModule (copy), onVREnabledChanged (copy)
+	VRHubModule.isFPSAtTarget = IsFPSAtTarget
 	onVREnabledChanged()
 end)
 
-return Module
+return VRHubModule

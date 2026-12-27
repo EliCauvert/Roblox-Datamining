@@ -1,28 +1,25 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ConversationChannelsModule = require(Parent.AppChat.ConversationChannels)
 local ExpChatConversationListAdapterModule = require(script.Parent.Parent.ConversationList.ExpChatConversationListAdapter)
 
-local function toConversationModerationType(ModerationType) --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
+local function _(Invalid)
 	-- upvalues: ConversationChannelsModule (copy)
-	return if ModerationType == ConversationChannelsModule.ModerationType.TrustedComms or ModerationType == ConversationChannelsModule.ModerationType.Moderated or ModerationType == ConversationChannelsModule.ModerationType.Invalid or ModerationType == ConversationChannelsModule.ModerationType.UnknownType then ModerationType else nil
+	return if Invalid == ConversationChannelsModule.ModerationType.TrustedComms or Invalid == ConversationChannelsModule.ModerationType.Moderated or Invalid == ConversationChannelsModule.ModerationType.Invalid or Invalid == ConversationChannelsModule.ModerationType.UnknownType then Invalid else nil
 end
 
 return function(p1)
-	-- upvalues: ExpChatConversationListAdapterModule (copy), ReactModule (copy), SignalsModule (copy), ConversationChannelsModule (copy), SignalsReactModule (copy), toConversationModerationType (copy)
+	-- upvalues: ExpChatConversationListAdapterModule (copy), ReactModule (copy), SignalsModule (copy), ConversationChannelsModule (copy), SignalsReactModule (copy)
 	local ConversationId = p1.conversationId
 	local HasConversationId = p1.hasConversationId
 	local ConversationStore = ExpChatConversationListAdapterModule.getConversationStore()
 	
 	return (SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), HasConversationId (copy), ConversationStore (copy), ConversationId (copy), ConversationChannelsModule (upval), toConversationModerationType (upval)
+		-- upvalues: SignalsModule (upval), HasConversationId (copy), ConversationStore (copy), ConversationId (copy), ConversationChannelsModule (upval)
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: HasConversationId (upval), ConversationStore (upval), ConversationId (upval), ConversationChannelsModule (upval), toConversationModerationType (upval)
+			-- upvalues: HasConversationId (upval), ConversationStore (upval), ConversationId (upval), ConversationChannelsModule (upval)
 			if not HasConversationId then
 				return nil
 			end
@@ -33,7 +30,7 @@ return function(p1)
 			else
 				local ModerationType = Conversation.moderationType
 				
-				return toConversationModerationType(ModerationType)
+				return if ModerationType == ConversationChannelsModule.ModerationType.TrustedComms or ModerationType == ConversationChannelsModule.ModerationType.Moderated or ModerationType == ConversationChannelsModule.ModerationType.Invalid or ModerationType == ConversationChannelsModule.ModerationType.UnknownType then ModerationType else nil
 			end
 		end)
 	end, { ConversationStore, ConversationId, HasConversationId }))))

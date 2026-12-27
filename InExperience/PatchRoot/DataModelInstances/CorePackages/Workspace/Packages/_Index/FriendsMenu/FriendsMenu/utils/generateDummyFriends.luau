@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
-local Parent = FriendsMenu.Parent
+﻿local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
 local _ = require(FriendsMenu.friendsMenuModalType)
 local ConstantsModule = require(FriendsMenu.Constants)
-local GetFFlagFriendsMenuDummyLoadingFriendsFixFunction = require(Parent.SharedFlags).GetFFlagFriendsMenuDummyLoadingFriendsFix
+local GetFFlagFriendsMenuDummyLoadingFriendsFixFunction = require(FriendsMenu.Parent.SharedFlags).GetFFlagFriendsMenuDummyLoadingFriendsFix
 
-local function v4(FriendFrequentRank)
+local function v3(FriendFrequentRank)
 	-- upvalues: GetFFlagFriendsMenuDummyLoadingFriendsFixFunction (copy), ConstantsModule (copy)
 	return {
 		displayName = "",
@@ -26,11 +22,11 @@ local function v4(FriendFrequentRank)
 end
 
 return function(p1)
-	-- upvalues: v4 (copy)
-	local T = {}
+	-- upvalues: v3 (copy)
+	local t = {}
 	
 	for i = 1, p1 do
-		T[i] = v4(i)
+		t[i] = v3(i)
 	end
-	return T
+	return t
 end

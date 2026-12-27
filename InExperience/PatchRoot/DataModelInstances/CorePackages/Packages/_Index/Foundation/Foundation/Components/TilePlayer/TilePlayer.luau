@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local BaseTileModule = require(Foundation.Components.Tile.BaseTile)
 local ControlStateModule = require(Foundation.Enums.ControlState)
@@ -15,14 +12,14 @@ local _ = require(Foundation.Enums.UserPresence)
 local ViewModule = require(Foundation.Components.View)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Config = {
+local config = {
 	testId = "--foundation-tile-player",
 	Size = UDim2.fromScale(1, 0)
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), ReactModule (copy), ControlStateModule (copy), BaseTileModule (copy), TileAspectRatioModule (copy), TilePlayerAvatarModule (copy), TextModule (copy), ViewModule (copy), MetadataModule (copy), MetadataSizeModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ControlStateModule (copy), BaseTileModule (copy), TileAspectRatioModule (copy), TilePlayerAvatarModule (copy), TextModule (copy), ViewModule (copy), MetadataModule (copy), MetadataSizeModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlStateModule.Default)
 	
@@ -52,7 +49,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		onActivated = WithDefaultsModuleResult.onActivated,
 		onStateChanged = if WithDefaultsModuleResult.onActivated then UseBindingResult2 else nil,
 		Size = WithDefaultsModuleResult.Size,
-		maxSize = Vector2.new(UseTokensModuleResult.Size.Size_2400, math.huge),
+		maxSize = Vector2.new(UseTokensModuleResult.Size.Size_2400, 1e999),
 		AnchorPoint = WithDefaultsModuleResult.AnchorPoint,
 		LayoutOrder = WithDefaultsModuleResult.LayoutOrder,
 		Position = WithDefaultsModuleResult.Position,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -41,13 +38,6 @@ function NativeCloseEventConnector.render(p1)
 	})
 end
 
-local v1 = InGameMenuPolicyModule.connect(function(p1, _)
-	return {
-		isEducationalPopupEnabled = p1.enableEducationalPopup(),
-		maxDisplayCount = p1.educationalPopupMaxDisplayCount()
-	}
-end)(NativeCloseEventConnector)
-
 return RoactRodux.UNSTABLE_connect2(nil, function(Callback)
 	-- upvalues: OpenEducationalPopupModule (copy)
 	return {
@@ -56,4 +46,9 @@ return RoactRodux.UNSTABLE_connect2(nil, function(Callback)
 			return Callback(OpenEducationalPopupModule(p1, p2, p3))
 		end
 	}
-end)(v1)
+end)((InGameMenuPolicyModule.connect(function(p1, _)
+	return {
+		isEducationalPopupEnabled = p1.enableEducationalPopup(),
+		maxDisplayCount = p1.educationalPopupMaxDisplayCount()
+	}
+end)(NativeCloseEventConnector)))

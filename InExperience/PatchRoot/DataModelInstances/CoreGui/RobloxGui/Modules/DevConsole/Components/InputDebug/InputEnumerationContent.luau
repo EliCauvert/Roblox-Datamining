@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
 local InputDebugTableModule = require(script.Parent.InputDebugTable)
@@ -17,18 +14,18 @@ return function(p1)
 	local EnumerationDisplay = InputDebugUtilsModule.buildEnumerationDisplay(p1.devices)
 	local Elements = {}
 	
-	for LayoutOrder, Section in ipairs(EnumerationDisplay.sections) do
-		Elements[Section.title] = ReactModule.createElement(Item, {
+	for LayoutOrder, section in ipairs(EnumerationDisplay.sections) do
+		Elements[section.title] = ReactModule.createElement(Item, {
 			isExpanded = true,
-			id = Section.title,
-			text = string.format("%s (%d)", Section.title, #Section.devices),
+			id = section.title,
+			text = string.format("%s (%d)", section.title, #section.devices),
 			LayoutOrder = LayoutOrder
 		}, {
 			Table = ReactModule.createElement(InputDebugTableModule, {
-				headers = Section.headers,
-				cellWidths = if Section.showUsage then InputDebugConstantsModule.OtherDeviceCellWidths else InputDebugConstantsModule.DeviceCellWidths,
-				rows = Section.rows,
-				emptyText = Section.emptyText
+				headers = section.headers,
+				cellWidths = if section.showUsage then InputDebugConstantsModule.OtherDeviceCellWidths else InputDebugConstantsModule.DeviceCellWidths,
+				rows = section.rows,
+				emptyText = section.emptyText
 			})
 		})
 	end

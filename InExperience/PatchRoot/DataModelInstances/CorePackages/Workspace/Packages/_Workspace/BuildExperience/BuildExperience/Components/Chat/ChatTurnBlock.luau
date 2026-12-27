@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 34.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -60,9 +57,9 @@ local IconSize = FoundationModule.Enums.IconSize
 local IconVariant = FoundationModule.Enums.IconVariant
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local MarkdownViewer = MarkdownModule.Components.MarkdownViewer
-local T = {}
-local T1 = {}
-local Config = {
+local t = {}
+local t1 = {}
+local config = {
 	onAnswerSelectedByToolCallId = {},
 	onAnswerConfirmedByToolCallId = {},
 	onAnswerBackByToolCallId = {},
@@ -89,7 +86,7 @@ local function useReactiveValue(Callback)
 	end, { Callback }))))
 end
 
-local function useIsChatReadOnly(): boolean --[[ Line: 149 | Recovered 2 calls inlined by the compiler ]]
+local function _(): boolean
 	-- upvalues: FFlagBuildCheckGamePermissionsModule (copy), ReactModule (copy), ChatPermissionsContextModule (copy)
 	if FFlagBuildCheckGamePermissionsModule then
 		local UseContextResult = ReactModule.useContext(ChatPermissionsContextModule)
@@ -101,12 +98,23 @@ local function useIsChatReadOnly(): boolean --[[ Line: 149 | Recovered 2 calls i
 end
 
 local function PlanProposalSection(Frame: Frame)
-	-- upvalues: FFlagBuildCheckGamePermissionsModule (copy), ReactModule (copy), ChatPermissionsContextModule (copy), FFlagBuildExperienceStepListModule (copy), ChatUserMessageModule (copy), AgentPlanCardModule (copy), View (copy), useIsChatReadOnly (copy)
-	local UseIsChatReadOnlyResult: boolean = useIsChatReadOnly()
+	-- upvalues: FFlagBuildCheckGamePermissionsModule (copy), ReactModule (copy), ChatPermissionsContextModule (copy), FFlagBuildExperienceStepListModule (copy), ChatUserMessageModule (copy), AgentPlanCardModule (copy), View (copy)
+	local NoCanEditOnBuild = nil
+	if FFlagBuildCheckGamePermissionsModule then
+		local UseContextResult = ReactModule.useContext(ChatPermissionsContextModule)
+		NoCanEditOnBuild = UseContextResult ~= nil and not UseContextResult.canEditOnBuild
+	else
+		NoCanEditOnBuild = false
+	end
 	local PlanProposal = Frame.planProposal
 	local NoFeedbackText: boolean = PlanProposal.isAccepted ~= true and PlanProposal.feedbackText == nil
 	
-	if not FFlagBuildExperienceStepListModule or NoFeedbackText then
+	if FFlagBuildExperienceStepListModule and not NoFeedbackText then
+		return if PlanProposal.feedbackText == nil then nil else ReactModule.createElement(ChatUserMessageModule, {
+			LayoutOrder = Frame.LayoutOrder,
+			message = { kind = "user_message", text = PlanProposal.feedbackText }
+		})
+	else
 		local Element = ReactModule.createElement(AgentPlanCardModule, {
 			layoutOrder = 1,
 			testId = "ChatTurnBlock.PlanProposal",
@@ -114,32 +122,21 @@ local function PlanProposalSection(Frame: Frame)
 			textContent = PlanProposal.textContent,
 			summary = PlanProposal.summary,
 			onBuild = Frame.onPlanAccepted or function() end,
-			isBuildDisabled = not NoFeedbackText or UseIsChatReadOnlyResult
+			isBuildDisabled = not NoFeedbackText or NoCanEditOnBuild
 		})
 		
-		if PlanProposal.feedbackText == nil then
-			return ReactModule.createElement(View, {
-				tag = "col gap-medium size-full-0 auto-y",
-				LayoutOrder = Frame.LayoutOrder
-			}, { Plan = Element })
-		else
-			return ReactModule.createElement(View, {
-				tag = "col gap-medium size-full-0 auto-y",
-				LayoutOrder = Frame.LayoutOrder
-			}, {
-				Plan = Element,
-				Feedback = ReactModule.createElement(ChatUserMessageModule, {
-					LayoutOrder = 2,
-					message = { kind = "user_message", text = PlanProposal.feedbackText }
-				})
+		return if PlanProposal.feedbackText == nil then ReactModule.createElement(View, {
+			tag = "col gap-medium size-full-0 auto-y",
+			LayoutOrder = Frame.LayoutOrder
+		}, { Plan = Element }) else ReactModule.createElement(View, {
+			tag = "col gap-medium size-full-0 auto-y",
+			LayoutOrder = Frame.LayoutOrder
+		}, {
+			Plan = Element,
+			Feedback = ReactModule.createElement(ChatUserMessageModule, {
+				LayoutOrder = 2,
+				message = { kind = "user_message", text = PlanProposal.feedbackText }
 			})
-		end
-	elseif PlanProposal.feedbackText == nil then
-		return nil
-	else
-		return ReactModule.createElement(ChatUserMessageModule, {
-			LayoutOrder = Frame.LayoutOrder,
-			message = { kind = "user_message", text = PlanProposal.feedbackText }
 		})
 	end
 end
@@ -166,39 +163,33 @@ local function AgentMessageSegment(Frame: Frame)
 		return GetMarkdownRendererPropsModule(UseTokensResult, Frame.markdownTextStyle)
 	end, { UseTokensResult, Frame.markdownTextStyle })
 	
-	if AssistantResponseFailed == "" then
-		return nil
-	elseif Frame.segment.isError then
-		return ReactModule.createElement(View, {
-			tag = "row align-y-center gap-xsmall size-full-0 auto-y",
-			testId = "ChatTurnBlock.ErrorMessage",
+	return if AssistantResponseFailed == "" then nil elseif Frame.segment.isError then ReactModule.createElement(View, {
+		tag = "row align-y-center gap-xsmall size-full-0 auto-y",
+		testId = "ChatTurnBlock.ErrorMessage",
+		LayoutOrder = Frame.LayoutOrder
+	}, {
+		Icon = ReactModule.createElement(Icon, {
+			LayoutOrder = 1,
+			testId = "ChatTurnBlock.ErrorMessage.Icon",
+			name = IconName.CircleX,
+			variant = IconVariant.Filled,
+			size = IconSize.Small,
+			style = UseTokensResult.Color.System.Alert
+		}),
+		Text = ReactModule.createElement(Text, {
+			LayoutOrder = 2,
+			tag = "fill text-body-medium text-wrap text-align-x-left content-emphasis",
+			Text = AssistantResponseFailed
+		})
+	}) else ReactModule.createElement(MarkdownViewer, {
+		Markdown = AssistantResponseFailed,
+		WrapperProps = {
+			tag = "size-full-0 auto-y text-body-medium content-emphasis",
 			LayoutOrder = Frame.LayoutOrder
-		}, {
-			Icon = ReactModule.createElement(Icon, {
-				LayoutOrder = 1,
-				testId = "ChatTurnBlock.ErrorMessage.Icon",
-				name = IconName.CircleX,
-				variant = IconVariant.Filled,
-				size = IconSize.Small,
-				style = UseTokensResult.Color.System.Alert
-			}),
-			Text = ReactModule.createElement(Text, {
-				LayoutOrder = 2,
-				tag = "fill text-body-medium text-wrap text-align-x-left content-emphasis",
-				Text = AssistantResponseFailed
-			})
-		})
-	else
-		return ReactModule.createElement(MarkdownViewer, {
-			Markdown = AssistantResponseFailed,
-			WrapperProps = {
-				tag = "size-full-0 auto-y text-body-medium content-emphasis",
-				LayoutOrder = Frame.LayoutOrder
-			},
-			MarkdownRendererProps = UseMemoResult,
-			ParserProfile = if FFlagBuildExperienceMarkdownCommonMarkProfileModule then "CommonMark" else nil
-		})
-	end
+		},
+		MarkdownRendererProps = UseMemoResult,
+		ParserProfile = if FFlagBuildExperienceMarkdownCommonMarkProfileModule then "CommonMark" else nil
+	})
 end
 
 local function PlaytestCardSection(Frame)
@@ -214,8 +205,14 @@ local function PlaytestCardSection(Frame)
 end
 
 local function DevProductProposalSection(Frame)
-	-- upvalues: FFlagBuildCheckGamePermissionsModule (copy), ReactModule (copy), ChatPermissionsContextModule (copy), View (copy), AgentDevProductCardModule (copy), useIsChatReadOnly (copy)
-	local UseIsChatReadOnlyResult: boolean = useIsChatReadOnly()
+	-- upvalues: FFlagBuildCheckGamePermissionsModule (copy), ReactModule (copy), ChatPermissionsContextModule (copy), View (copy), AgentDevProductCardModule (copy)
+	local NoCanEditOnBuild = nil
+	if FFlagBuildCheckGamePermissionsModule then
+		local UseContextResult = ReactModule.useContext(ChatPermissionsContextModule)
+		NoCanEditOnBuild = UseContextResult ~= nil and not UseContextResult.canEditOnBuild
+	else
+		NoCanEditOnBuild = false
+	end
 	local DevProductProposal = Frame.devProductProposal
 	
 	return ReactModule.createElement(View, {
@@ -238,7 +235,7 @@ local function DevProductProposalSection(Frame)
 			onApprove = Frame.onApprove or function() end,
 			onReject = Frame.onReject or function() end,
 			isActionDisabled = not (DevProductProposal.isApproved ~= true and DevProductProposal.isRejected ~= true),
-			isReadOnly = UseIsChatReadOnlyResult,
+			isReadOnly = NoCanEditOnBuild,
 			isPending = DevProductProposal.isPending,
 			hasError = DevProductProposal.hasError,
 			errorCause = DevProductProposal.errorCause,
@@ -249,65 +246,43 @@ end
 
 local function renderClientToolSegment(Segment, LayoutOrder, p1)
 	-- upvalues: ReactModule (copy), AnswersCardContainerModule (copy), PlanProposalSection (copy), FFlagBuildExperienceManageDevProductModule (copy), DevProductProposalSection (copy)
-	if Segment.answeredPrompts ~= nil then
-		return ReactModule.createElement(AnswersCardContainerModule, {
-			LayoutOrder = LayoutOrder,
-			prompts = Segment.answeredPrompts
-		})
-	elseif Segment.answerStackPrompt ~= nil then
-		return nil
-	elseif Segment.planProposal ~= nil then
-		return ReactModule.createElement(PlanProposalSection, {
-			LayoutOrder = LayoutOrder,
-			planProposal = Segment.planProposal,
-			onPlanAccepted = if Segment.isActive then p1.onPlanAcceptedByToolCallId[Segment.toolCallId] else nil
-		})
-	elseif FFlagBuildExperienceManageDevProductModule and Segment.devProductProposal ~= nil then
-		return ReactModule.createElement(DevProductProposalSection, {
-			LayoutOrder = LayoutOrder,
-			devProductProposal = Segment.devProductProposal,
-			onApprove = if Segment.isActive then p1.onDevProductApprovedByToolCallId[Segment.toolCallId] else nil,
-			onReject = if Segment.isActive then p1.onDevProductRejectedByToolCallId[Segment.toolCallId] else nil
-		})
-	else
-		return nil
-	end
+	return if Segment.answeredPrompts == nil then if Segment.answerStackPrompt == nil then if Segment.planProposal == nil then if FFlagBuildExperienceManageDevProductModule and Segment.devProductProposal ~= nil then ReactModule.createElement(DevProductProposalSection, {
+		LayoutOrder = LayoutOrder,
+		devProductProposal = Segment.devProductProposal,
+		onApprove = if Segment.isActive then p1.onDevProductApprovedByToolCallId[Segment.toolCallId] else nil,
+		onReject = if Segment.isActive then p1.onDevProductRejectedByToolCallId[Segment.toolCallId] else nil
+	}) else nil else ReactModule.createElement(PlanProposalSection, {
+		LayoutOrder = LayoutOrder,
+		planProposal = Segment.planProposal,
+		onPlanAccepted = if Segment.isActive then p1.onPlanAcceptedByToolCallId[Segment.toolCallId] else nil
+	}) else nil else ReactModule.createElement(AnswersCardContainerModule, {
+		LayoutOrder = LayoutOrder,
+		prompts = Segment.answeredPrompts
+	})
 end
 
 local function renderWorkSegment(Segment, LayoutOrder, MarkdownTextStyle, ClockBinding, LocalToolActions, p1)
 	-- upvalues: ReactModule (copy), AgentMessageSegment (copy), FFlagBuildExperienceStepListModule (copy), TurnStepListContainerModule (copy), TurnActivitySummaryModule (copy), renderClientToolSegment (copy)
-	if Segment.kind == "agent_message" then
-		return ReactModule.createElement(AgentMessageSegment, {
-			LayoutOrder = LayoutOrder,
-			segment = Segment,
-			markdownTextStyle = MarkdownTextStyle
-		})
-	elseif Segment.kind == "activity_summary" then
-		if FFlagBuildExperienceStepListModule then
-			return ReactModule.createElement(TurnStepListContainerModule, {
-				LayoutOrder = LayoutOrder,
-				segment = Segment,
-				startIndex = if p1 == nil then nil else p1.startIndex,
-				isLastList = p1 == nil or p1.isLastList,
-				onRowCount = if p1 == nil then nil else p1.onRowCount,
-				openRows = if p1 == nil then nil else p1.openRows,
-				autoOpenRowId = if p1 == nil then nil else p1.autoOpenRowId,
-				loadingRowId = if p1 == nil then nil else p1.loadingRowId,
-				onToggleRow = if p1 == nil then nil else p1.onToggleRow,
-				onNewestSummary = if p1 == nil then nil else p1.onNewestSummary
-			})
-		else
-			return ReactModule.createElement(TurnActivitySummaryModule, {
-				LayoutOrder = LayoutOrder,
-				segment = Segment,
-				clockBinding = ClockBinding
-			})
-		end
-	elseif Segment.kind == "client_tool" then
-		return renderClientToolSegment(Segment, LayoutOrder, LocalToolActions)
-	else
-		return nil
-	end
+	return if Segment.kind == "agent_message" then ReactModule.createElement(AgentMessageSegment, {
+		LayoutOrder = LayoutOrder,
+		segment = Segment,
+		markdownTextStyle = MarkdownTextStyle
+	}) elseif Segment.kind == "activity_summary" then if FFlagBuildExperienceStepListModule then ReactModule.createElement(TurnStepListContainerModule, {
+		LayoutOrder = LayoutOrder,
+		segment = Segment,
+		startIndex = if p1 == nil then nil else p1.startIndex,
+		isLastList = p1 == nil or p1.isLastList,
+		onRowCount = if p1 == nil then nil else p1.onRowCount,
+		openRows = if p1 == nil then nil else p1.openRows,
+		autoOpenRowId = if p1 == nil then nil else p1.autoOpenRowId,
+		loadingRowId = if p1 == nil then nil else p1.loadingRowId,
+		onToggleRow = if p1 == nil then nil else p1.onToggleRow,
+		onNewestSummary = if p1 == nil then nil else p1.onNewestSummary
+	}) else ReactModule.createElement(TurnActivitySummaryModule, {
+		LayoutOrder = LayoutOrder,
+		segment = Segment,
+		clockBinding = ClockBinding
+	}) elseif Segment.kind == "client_tool" then renderClientToolSegment(Segment, LayoutOrder, LocalToolActions) else nil
 end
 
 local function renderStepCounters(List)
@@ -335,7 +310,7 @@ local function renderNamedSteps(List, OnNamedStep)
 end
 
 local function useStepListState(List, WasDone)
-	-- upvalues: ReactModule (copy), UseStepRowsModule (copy), useReactiveValue (copy), T1 (copy), StepSentencesModule (copy)
+	-- upvalues: ReactModule (copy), UseStepRowsModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsOpen = if UseStateResult == nil or UseStateResult.wasDone ~= WasDone then nil else UseStateResult.isOpen
 	local UseResult = ReactModule.useCallback(function(IsOpen)
@@ -417,38 +392,38 @@ local function useStepListState(List, WasDone)
 	local HeaderSegment = HeaderStretch.headerSegment
 	local AgentMessagesBeforeHeader = HeaderStretch.agentMessagesBeforeHeader
 	local OtherStep = HeaderStretch.otherStep
-	local Enabled = false
+	local v1 = false
 	local StartIndexByKey = {}
 	local Key = nil
 	local AutoOpenRowId: string? = nil
 	local Total = 0
 	
-	for _, Value in List do
-		if Value.kind == "activity_summary" then
-			Enabled = Enabled or Value.summaryKind == "completed"
-			StartIndexByKey[Value.key] = Total
-			local UseStateResultEntry = UseStateResult6[Value.key]
+	for _, value in List do
+		if value.kind == "activity_summary" then
+			v1 = v1 or value.summaryKind == "completed"
+			StartIndexByKey[value.key] = Total
+			local UseStateResultEntry = UseStateResult6[value.key]
 			
 			if UseStateResultEntry ~= nil then
-				AutoOpenRowId = `{Value.key}:{UseStateResultEntry}`
+				AutoOpenRowId = `{value.key}:{UseStateResultEntry}`
 			end
-			local UseStateResultEntry1 = UseStateResult3[Value.key] or 0
+			local UseStateResultEntry1 = UseStateResult3[value.key] or 0
 			
 			if UseStateResultEntry1 > 0 then
 				Total += UseStateResultEntry1
-				Key = Value.key
+				Key = value.key
 			end
 		end
 	end
-	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then T1 else HeaderSegment.activityItems)
-	local v1 = Enabled or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
+	local V115 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: v1 (copy), UseStateResult2_1 (copy)
-		if v1 then
+		-- upvalues: V115 (copy), UseStateResult2_1 (copy)
+		if V115 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { v1 })
+	end, { V115 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	
@@ -486,11 +461,14 @@ local function buildWorkChildren(List, IsDone, p1, Frame)
 	local Elements = {}
 	local ChildOrder = 1
 	
-	for _, Value in List do
-		if not IsDone or Value.kind == "client_tool" and Value.isActive then
-			local RenderWorkSegmentResult = renderWorkSegment(Value, ChildOrder, Frame.markdownTextStyle, Frame.clockBinding, Frame.localToolActions, if p1 == nil then nil else {
-				startIndex = p1.startIndexByKey[Value.key] or 0,
-				isLastList = Value.key == p1.lastListKey,
+	for _, value in List do
+		local IsNotClientTool: boolean = IsDone and (value.kind ~= "client_tool" or not value.isActive)
+		local RenderWorkSegmentResult = nil
+		
+		if not IsNotClientTool then
+			RenderWorkSegmentResult = renderWorkSegment(value, ChildOrder, Frame.markdownTextStyle, Frame.clockBinding, Frame.localToolActions, if p1 == nil then nil else {
+				startIndex = p1.startIndexByKey[value.key] or 0,
+				isLastList = value.key == p1.lastListKey,
 				onRowCount = p1.onRowCount,
 				openRows = p1.openRows,
 				autoOpenRowId = p1.autoOpenRowId,
@@ -498,11 +476,11 @@ local function buildWorkChildren(List, IsDone, p1, Frame)
 				onToggleRow = p1.onToggleRow,
 				onNewestSummary = p1.onNewestSummary
 			})
-			
-			if RenderWorkSegmentResult ~= nil then
-				Elements[Value.key] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, { childOrder = ChildOrder }, RenderWorkSegmentResult)
-				ChildOrder += 1
-			end
+			IsNotClientTool = RenderWorkSegmentResult == nil
+		end
+		if not IsNotClientTool then
+			Elements[value.key] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, { childOrder = ChildOrder }, RenderWorkSegmentResult)
+			ChildOrder += 1
 		end
 	end
 	return Elements
@@ -528,7 +506,7 @@ local function TurnWorkSegment(Frame)
 	local Largest = if WorkedDurationSeconds == nil then nil else math.max(0, (math.floor(WorkedDurationSeconds + 0.5)))
 	local ActionCount = Frame.segment.actionCount or 0
 	local UseLocalizationResult = UseLocalizationFunction({
-		summary = if Largest == nil or not (Largest < 60) then if Largest == nil then if ActionCount == 1 then LocalizationStringsModule.CHAT_ONE_TASK_COMPLETED elseif ActionCount > 1 then {
+		summary = if Largest == nil or Largest >= 60 then if Largest == nil then if ActionCount == 1 then LocalizationStringsModule.CHAT_ONE_TASK_COMPLETED elseif ActionCount > 1 then {
 			LocalizationStringsModule.CHAT_TASKS_COMPLETED,
 			NUM_COMPLETED_TASKS = ActionCount
 		} else nil else {
@@ -541,7 +519,7 @@ local function TurnWorkSegment(Frame)
 		},
 		turnActivity = LocalizationStringsModule.CHAT_TURN_ACTIVITY
 	})
-	local TurnActivity = if Largest == nil and not (ActionCount > 0) then if UseReactiveValueResult == LocalizationStringsModule.CHAT_TURN_ACTIVITY then UseLocalizationResult.turnActivity else UseReactiveValueResult else UseLocalizationResult.summary
+	local TurnActivity = if Largest == nil and ActionCount <= 0 then if UseReactiveValueResult == LocalizationStringsModule.CHAT_TURN_ACTIVITY then UseLocalizationResult.turnActivity else UseReactiveValueResult else UseLocalizationResult.summary
 	local UseReactiveValueResult1 = useReactiveValue(Frame.segment.segments)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = nil
@@ -677,7 +655,7 @@ local function TurnWorkSegment(Frame)
 end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: ReactModule (copy), TurnProjectionModule (copy), ReportTurnActivityGapModule (copy), useReactiveValue (copy), T (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignTurnCardsModule (copy), Config (copy), FoundationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule1 (copy), UseTurnWorkTelemetryModule (copy), renderWorkSegment (copy), TurnWorkSegment (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), PlaytestCardSection (copy), PlaytestCompletedCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), AdCampaignIsActiveCardModule (copy), AdUpsellCardModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy), AgentTurnFeedbackModule (copy), TurnWorkTelemetryContextModule (copy)
+	-- upvalues: ReactModule (copy), TurnProjectionModule (copy), ReportTurnActivityGapModule (copy), useReactiveValue (copy), t (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignTurnCardsModule (copy), config (copy), FoundationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule1 (copy), UseTurnWorkTelemetryModule (copy), renderWorkSegment (copy), TurnWorkSegment (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), PlaytestCardSection (copy), PlaytestCompletedCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), AdCampaignIsActiveCardModule (copy), AdUpsellCardModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy), AgentTurnFeedbackModule (copy), TurnWorkTelemetryContextModule (copy)
 	local Turn = Frame.turn
 	local TurnState = Turn.turnState
 	local TurnKey = Turn.turnKey
@@ -691,21 +669,15 @@ return ReactModule.memo(function(Frame: Frame)
 	local IsLatestPublishTurn = Turn.isLatestPublishTurn
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: TurnState (copy), TurnProjectionModule (upval), TurnKey (copy), UniverseId (copy), SessionId (copy), StartSequenceId (copy), EndSequenceId (copy), OptimisticLocalTools (copy), IsLatestPublishTurn (copy), SetupErrorText (copy)
-		if TurnState ~= nil then
-			return TurnProjectionModule.projectActiveTurnSegments(TurnState, {
-				turnKey = TurnKey,
-				universeId = UniverseId,
-				sessionId = SessionId,
-				startSequenceId = StartSequenceId,
-				endSequenceId = EndSequenceId,
-				optimisticLocalTools = OptimisticLocalTools,
-				showPlaytestCta = IsLatestPublishTurn
-			})
-		elseif SetupErrorText == nil then
-			return TurnProjectionModule.projectLoadingTurnSegments({ turnKey = TurnKey })
-		else
-			return TurnProjectionModule.projectSetupErrorSegments(SetupErrorText, { turnKey = TurnKey })
-		end
+		return if TurnState == nil then if SetupErrorText == nil then TurnProjectionModule.projectLoadingTurnSegments({ turnKey = TurnKey }) else TurnProjectionModule.projectSetupErrorSegments(SetupErrorText, { turnKey = TurnKey }) else TurnProjectionModule.projectActiveTurnSegments(TurnState, {
+			turnKey = TurnKey,
+			universeId = UniverseId,
+			sessionId = SessionId,
+			startSequenceId = StartSequenceId,
+			endSequenceId = EndSequenceId,
+			optimisticLocalTools = OptimisticLocalTools,
+			showPlaytestCta = IsLatestPublishTurn
+		})
 	end, {
 		TurnState, TurnKey, StartSequenceId, EndSequenceId, OptimisticLocalTools,
 		SetupErrorText, UniverseId, SessionId, IsLatestPublishTurn
@@ -715,13 +687,15 @@ return ReactModule.memo(function(Frame: Frame)
 		-- upvalues: IsDone (copy), UseRefResult (copy), ReportTurnActivityGapModule (upval), UniverseId (copy)
 		if IsDone then
 			UseRefResult.current = nil
+			
+			return
 		else
 			local ClockTime = os.clock()
 			ReportTurnActivityGapModule.log(if UseRefResult.current == nil then 0 else (ClockTime - UseRefResult.current) * 1000, UseRefResult.current == nil, UniverseId)
 			UseRefResult.current = ClockTime
 		end
 	end, { IsDone, UseMemoResult, UniverseId })
-	local UseReactiveValueResult = useReactiveValue(Turn.turnFeedbackIds or T)
+	local UseReactiveValueResult = useReactiveValue(Turn.turnFeedbackIds or t)
 	local UseAgentAdCampaignTurnCardsModuleResult = if FFlagBuildAgentAdCampaignCardModule then UseAgentAdCampaignTurnCardsModule({
 		segments = UseMemoResult,
 		sessionId = SessionId,
@@ -732,7 +706,7 @@ return ReactModule.memo(function(Frame: Frame)
 		isCreateDisabled = Frame.isAgentAdCampaignCreateDisabled,
 		onOfferSelected = Frame.onAgentAdCampaignOfferSelected
 	}) else {}
-	local LocalToolActions = Frame.localToolActions or Config
+	local LocalToolActions = Frame.localToolActions or config
 	local Emphasis = FoundationModule.Hooks.useTokens().Color.Content.Emphasis
 	local FinalAssistantMessageText = if TurnState == nil then nil else TurnProjectionModule.getFinalAssistantMessageText(TurnState)
 	local UseContextResult = if FFlagBuildCheckGamePermissionsModule then ReactModule.useContext(ChatPermissionsContextModule) else nil
@@ -758,8 +732,8 @@ return ReactModule.memo(function(Frame: Frame)
 		if UseRefResult1.current or OnPlaytestFunction == nil then return end
 		local Flag = false
 		
-		for _, Value in UseMemoResult do
-			if Value.kind == "playtest_cta" then
+		for _, value in UseMemoResult do
+			if value.kind == "playtest_cta" then
 				Flag = true
 				break
 			end
@@ -772,6 +746,8 @@ return ReactModule.memo(function(Frame: Frame)
 				conversationId = UseReactiveValueResult.sessionId,
 				messageId = UseReactiveValueResult.sequenceId
 			})
+			
+			return
 		end
 	end, {
 		UseMemoResult,
@@ -798,8 +774,8 @@ return ReactModule.memo(function(Frame: Frame)
 	if FFlagBuildExperienceTurnWorkTelemetryModule1 then
 		local Flag = false
 		
-		for _, Value in UseMemoResult do
-			if Value.kind == "turn_work" then
+		for _, value in UseMemoResult do
+			if value.kind == "turn_work" then
 				Flag = true
 			end
 		end
@@ -866,7 +842,7 @@ return ReactModule.memo(function(Frame: Frame)
 					})
 				end
 			else
-				local Data = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then {
+				local Config = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then {
 					context = "agent_card",
 					isInExperience = if game.GameId == 0 then "false" else "true",
 					toolCallId = Segment.toolCallId,
@@ -879,9 +855,9 @@ return ReactModule.memo(function(Frame: Frame)
 					campaignEndDate = State1.campaignEndDate,
 					isDisabled = Frame.onAgentAdCampaignActive == nil,
 					onActivated = function()
-						-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), Data (copy), SendBuildExperienceEventModule (upval), UniverseId (copy), SessionId (copy), Frame (copy)
-						if FFlagBuildExperienceAdsAndRobuxTelemetryModule and Data ~= nil then
-							SendBuildExperienceEventModule("AD_CAMPAIGN_VIEW_CLICK", { universeId = UniverseId, conversationId = SessionId }, Data)
+						-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), Config (copy), SendBuildExperienceEventModule (upval), UniverseId (copy), SessionId (copy), Frame (copy)
+						if FFlagBuildExperienceAdsAndRobuxTelemetryModule and Config ~= nil then
+							SendBuildExperienceEventModule("AD_CAMPAIGN_VIEW_CLICK", { universeId = UniverseId, conversationId = SessionId }, Config)
 						end
 						if Frame.onAgentAdCampaignActive ~= nil then
 							Frame.onAgentAdCampaignActive()
@@ -921,9 +897,5 @@ return ReactModule.memo(function(Frame: Frame)
 		})
 	})
 	
-	if UseTurnWorkTelemetryModuleResult == nil or TurnState == nil then
-		return Element
-	else
-		return ReactModule.createElement(TurnWorkTelemetryContextModule.Provider, { value = UseTurnWorkTelemetryModuleResult }, Element)
-	end
+	return if UseTurnWorkTelemetryModuleResult == nil or TurnState == nil then Element else ReactModule.createElement(TurnWorkTelemetryContextModule.Provider, { value = UseTurnWorkTelemetryModuleResult }, Element)
 end)

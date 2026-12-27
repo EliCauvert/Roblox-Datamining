@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local FoundationModule = require(Parent.Foundation)
@@ -13,7 +10,7 @@ local GetCreatorCreditStoreFunction = require(Parent.DataHydration.CreatorCredit
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local IconName = FoundationModule.Enums.IconName
 
-local function formatNumber(Value: number)
+local function _(Value: number)
 	-- upvalues: NumberLocalization (copy), LocalizationService (copy)
 	return NumberLocalization.localize(string.format("%.0f", (math.floor(Value))), LocalizationService.RobloxLocaleId)
 end
@@ -53,11 +50,11 @@ return {
 		return {
 			item = ReactModule.useMemo(function()
 				-- upvalues: UseSignalStateResult (copy), IconName (upval), UseLocalizationResult (copy), MenuItem (copy)
-				local BadgeInfo = nil
+				local Trailing = nil
 				
 				if UseSignalStateResult ~= nil then
 					local AdditionalUsageEnabled = UseSignalStateResult.freeTrialPctUsed >= 100 and UseSignalStateResult.limitSettings.additionalUsageEnabled
-					BadgeInfo = {
+					Trailing = {
 						type = "Badge",
 						icon = if AdditionalUsageEnabled then IconName.Robux else nil,
 						text = UseLocalizationResult.usage or ""
@@ -66,7 +63,7 @@ return {
 				return {
 					id = "creator-credit-ai-usage",
 					text = MenuItem,
-					trailing = BadgeInfo
+					trailing = Trailing
 				}
 			end, { UseSignalStateResult, UseLocalizationResult, MenuItem }),
 			activate = UseResult

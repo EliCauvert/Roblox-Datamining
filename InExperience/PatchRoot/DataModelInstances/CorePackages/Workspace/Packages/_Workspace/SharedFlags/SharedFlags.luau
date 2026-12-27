@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 201.9ms ]]
-
-local EnableBuildAdPromotion6 = game:DefineFastFlag("EnableBuildAdPromotion6", false)
+﻿local EnableBuildAdPromotion6 = game:DefineFastFlag("EnableBuildAdPromotion6", false)
 local BuildAppStorageKeyEngineFeature = game:DefineFastFlag("BuildAdUpsell4", false) and (EnableBuildAdPromotion6 and game:GetEngineFeature("BuildAppStorageKey"))
 local BuildExperienceInGameShell = game:DefineFastFlag("BuildExperienceInGameShell", false)
 local SduiHostedDependencies = game:DefineFastFlag("SduiHostedDependencies", false)

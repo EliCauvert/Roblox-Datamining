@@ -1,22 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
-local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
 local Localization = require(Parent.RobloxAppLocales).Localization
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local _ = require(Parent.AvatarExperienceCommon)
-local FFlagAXDurablesForMIS = AvatarExperienceFlagsModule.FFlagAXDurablesForMIS
+local FFlagAXDurablesForMIS = require(Parent.AvatarExperienceFlags).FFlagAXDurablesForMIS
 
-local function getPermanentPrice(List)
-	for _, Value in List do
-		if Value.days == 0 then
-			return Value.price
+local function _(List)
+	for _, value in List do
+		if value.days == 0 then
+			return value.price
 		end
 	end
 	return 0
@@ -37,8 +31,8 @@ return function(p1)
 			
 			return
 		end
-		for i, Option in p1.options do
-			if Option.selected then
+		for i, option in p1.options do
+			if option.selected then
 				UseStateResult2(i)
 				break
 			end
@@ -74,9 +68,9 @@ return function(p1)
 	else
 		Price = 0
 		
-		for _, Option1 in p1.options do
-			if Option1.days == 0 then
-				Price = Option1.price
+		for _, option in p1.options do
+			if option.days == 0 then
+				Price = option.price
 				break
 			end
 		end
@@ -118,17 +112,17 @@ return function(p1)
 		end, { p1.onOptionActivated }),
 		updatedOptions = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), UseStateResult (copy)
-			local T = {}
+			local t = {}
 			
-			for i, Option in p1.options do
-				T[i] = {
-					days = Option.days,
-					price = Option.price,
+			for i, option in p1.options do
+				t[i] = {
+					days = option.days,
+					price = option.price,
 					selected = i == UseStateResult,
-					discountInformation = Option.discountInformation
+					discountInformation = option.discountInformation
 				}
 			end
-			return T
+			return t
 		end, { p1.options, UseStateResult }),
 		disableOptionSelection = p1.disableOptionSelection
 	}

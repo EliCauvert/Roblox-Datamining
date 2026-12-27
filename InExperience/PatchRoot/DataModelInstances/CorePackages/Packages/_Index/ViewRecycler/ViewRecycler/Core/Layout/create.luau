@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataSourceChangeTypeModule = require(ViewRecycler.Core.Enums.DataSourceChangeType)
 local _ = require(ViewRecycler.Core.Layout.LayoutRuntime)
 local TypesModule = require(ViewRecycler.Core.Types)
@@ -32,19 +29,19 @@ return function(p1)
 			if CountKeys == 0 or p3 <= p2 then
 				return TypesModule.EMPTY_INDEX_RANGE
 			end
-			local A = 1
+			local v1 = 1
 			local CountKeys1: number = CountKeys
-			while A < CountKeys1 do
-				local CountKeysRatio = (A + CountKeys1) // 2
+			while v1 < CountKeys1 do
+				local CountKeysRatio = (v1 + CountKeys1) // 2
 				local ItemLayout = GetItemLayoutFunction(CountKeysRatio)
 				
 				if p2 < ItemLayout.startOffset + ItemLayout.length then
 					CountKeys1 = CountKeysRatio
 				else
-					A = CountKeysRatio + 1
+					v1 = CountKeysRatio + 1
 				end
 			end
-			local FirstIndex: number = A
+			local FirstIndex: number = v1
 			local ItemLayout = GetItemLayoutFunction(FirstIndex)
 			
 			if ItemLayout.startOffset + ItemLayout.length <= p2 then

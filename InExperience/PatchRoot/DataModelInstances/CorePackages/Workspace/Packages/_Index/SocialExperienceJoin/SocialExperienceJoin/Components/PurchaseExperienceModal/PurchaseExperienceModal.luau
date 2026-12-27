@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local SocialExperienceJoin = script:FindFirstAncestor("SocialExperienceJoin")
+﻿local SocialExperienceJoin = script:FindFirstAncestor("SocialExperienceJoin")
 local Parent = SocialExperienceJoin.Parent
 local ReactModule = require(Parent.React)
-local LocalizationModule = require(Parent.Localization)
 local UIBloxModule = require(Parent.UIBlox)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local TextKeysModule = require(SocialExperienceJoin.Common.TextKeys)

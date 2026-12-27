@@ -1,48 +1,64 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script:FindFirstAncestor("GamePlayButton").Parent
-local UserInputService = game:GetService("UserInputService")
-local ReactModule = require(Parent.React)
+﻿local UserInputService = game:GetService("UserInputService")
+local ReactModule = require(script:FindFirstAncestor("GamePlayButton").Parent.React)
 local PressCaptureUtilsModule = require(script.Parent.PressCaptureUtils)
 local IsPointInsideBoundsFunction = PressCaptureUtilsModule.isPointInsideBounds
 local GetInputPositionFunction = PressCaptureUtilsModule.getInputPosition
 local IsPressInputFunction = PressCaptureUtilsModule.isPressInput
 
-local function disconnectGlobalInputEnded(Current) --[[ Line: 21 | Recovered 5 calls inlined by the compiler ]]
-	if Current.inputEndedConnection then
-		Current.inputEndedConnection:Disconnect()
-		Current.inputEndedConnection = nil
+local function _(p1)
+	if p1.inputEndedConnection then
+		p1.inputEndedConnection:Disconnect()
+		p1.inputEndedConnection = nil
 	end
 end
 
-local function disconnectInstanceListeners(Current) --[[ Line: 28 | Recovered 10 calls inlined by the compiler ]]
-	if Current.destroyingConnection then
-		Current.destroyingConnection:Disconnect()
-		Current.destroyingConnection = nil
+local _ = function(p1)
+	if p1.destroyingConnection then
+		p1.destroyingConnection:Disconnect()
+		p1.destroyingConnection = nil
 	end
-	if Current.instanceInputEndedConnection then
-		Current.instanceInputEndedConnection:Disconnect()
-		Current.instanceInputEndedConnection = nil
+	if p1.instanceInputEndedConnection then
+		p1.instanceInputEndedConnection:Disconnect()
+		p1.instanceInputEndedConnection = nil
 	end
 end
 
-local function clearPressTracking(Current) --[[ Line: 39 | Recovered 6 calls inlined by the compiler ]]
-	-- upvalues: disconnectInstanceListeners (copy)
-	Current.isPressed = false
-	Current.boundsPosition = nil
-	Current.boundsSize = nil
-	disconnectInstanceListeners(Current)
+local _ = function(p1)
+	p1.isPressed = false
+	p1.boundsPosition = nil
+	p1.boundsSize = nil
+	
+	if p1.destroyingConnection then
+		p1.destroyingConnection:Disconnect()
+		p1.destroyingConnection = nil
+	end
+	if p1.instanceInputEndedConnection then
+		p1.instanceInputEndedConnection:Disconnect()
+		p1.instanceInputEndedConnection = nil
+	end
 end
 
-local function disconnectAllPressCapture(p1)
-	-- upvalues: disconnectGlobalInputEnded (copy), disconnectInstanceListeners (copy), clearPressTracking (copy)
-	clearPressTracking(p1)
-	disconnectGlobalInputEnded(p1)
+local _ = function(p1)
+	p1.isPressed = false
+	p1.boundsPosition = nil
+	p1.boundsSize = nil
+	
+	if p1.destroyingConnection then
+		p1.destroyingConnection:Disconnect()
+		p1.destroyingConnection = nil
+	end
+	if p1.instanceInputEndedConnection then
+		p1.instanceInputEndedConnection:Disconnect()
+		p1.instanceInputEndedConnection = nil
+	end
+	if p1.inputEndedConnection then
+		p1.inputEndedConnection:Disconnect()
+		p1.inputEndedConnection = nil
+	end
 end
 
 return function(Current)
-	-- upvalues: ReactModule (copy), GetInputPositionFunction (copy), IsPointInsideBoundsFunction (copy), UserInputService (copy), IsPressInputFunction (copy), disconnectGlobalInputEnded (copy), disconnectInstanceListeners (copy), clearPressTracking (copy)
+	-- upvalues: ReactModule (copy), GetInputPositionFunction (copy), IsPointInsideBoundsFunction (copy), UserInputService (copy), IsPressInputFunction (copy)
 	local UseRefResult = ReactModule.useRef(Current)
 	UseRefResult.current = Current
 	local UseRefResult1 = ReactModule.useRef({
@@ -57,21 +73,33 @@ return function(Current)
 	local UseRefResult3 = ReactModule.useRef(nil)
 	local UseRefResult4 = ReactModule.useRef(false)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), UseRefResult4 (copy), UseRefResult (copy), disconnectGlobalInputEnded (upval), disconnectInstanceListeners (upval), clearPressTracking (upval)
+		-- upvalues: UseRefResult1 (copy), UseRefResult4 (copy), UseRefResult (copy)
 		local Current = UseRefResult1.current
 		
 		if not Current.isPressed then
 			UseRefResult4.current = false
-		elseif UseRefResult4.current then
-			return
-		end
+		elseif UseRefResult4.current then return end
 		UseRefResult4.current = true
-		clearPressTracking(Current)
-		disconnectGlobalInputEnded(Current)
+		Current.isPressed = false
+		Current.boundsPosition = nil
+		Current.boundsSize = nil
+		
+		if Current.destroyingConnection then
+			Current.destroyingConnection:Disconnect()
+			Current.destroyingConnection = nil
+		end
+		if Current.instanceInputEndedConnection then
+			Current.instanceInputEndedConnection:Disconnect()
+			Current.instanceInputEndedConnection = nil
+		end
+		if Current.inputEndedConnection then
+			Current.inputEndedConnection:Disconnect()
+			Current.inputEndedConnection = nil
+		end
 		UseRefResult.current()
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function(p1)
-		-- upvalues: UseRefResult1 (copy), GetInputPositionFunction (upval), IsPointInsideBoundsFunction (upval), UseResult (copy), disconnectGlobalInputEnded (upval), disconnectInstanceListeners (upval), clearPressTracking (upval)
+		-- upvalues: UseRefResult1 (copy), GetInputPositionFunction (upval), IsPointInsideBoundsFunction (upval), UseResult (copy)
 		local Current = UseRefResult1.current
 		
 		if Current.isPressed and Current.boundsPosition and Current.boundsSize then
@@ -80,11 +108,40 @@ return function(Current)
 				
 				return
 			end
-			clearPressTracking(Current)
-			disconnectGlobalInputEnded(Current)
+			Current.isPressed = false
+			Current.boundsPosition = nil
+			Current.boundsSize = nil
+			
+			if Current.destroyingConnection then
+				Current.destroyingConnection:Disconnect()
+				Current.destroyingConnection = nil
+			end
+			if Current.instanceInputEndedConnection then
+				Current.instanceInputEndedConnection:Disconnect()
+				Current.instanceInputEndedConnection = nil
+			end
+			if Current.inputEndedConnection then
+				Current.inputEndedConnection:Disconnect()
+				Current.inputEndedConnection = nil
+			end
+			return
 		else
-			clearPressTracking(Current)
-			disconnectGlobalInputEnded(Current)
+			Current.isPressed = false
+			Current.boundsPosition = nil
+			Current.boundsSize = nil
+			
+			if Current.destroyingConnection then
+				Current.destroyingConnection:Disconnect()
+				Current.destroyingConnection = nil
+			end
+			if Current.instanceInputEndedConnection then
+				Current.instanceInputEndedConnection:Disconnect()
+				Current.instanceInputEndedConnection = nil
+			end
+			if Current.inputEndedConnection then
+				Current.inputEndedConnection:Disconnect()
+				Current.inputEndedConnection = nil
+			end
 		end
 	end, { UseResult })
 	local UseResult2 = ReactModule.useCallback(function()
@@ -96,40 +153,74 @@ return function(Current)
 				-- upvalues: IsPressInputFunction (upval), UseResult1 (upval)
 				if IsPressInputFunction(Input) then
 					UseResult1(Input)
+					
+					return
 				end
 			end)
+			
+			return
 		end
 	end, { UseResult1 })
 	local UseResult3 = ReactModule.useCallback(function(Frame: Frame)
-		-- upvalues: UseRefResult1 (copy), UseResult2 (copy), IsPressInputFunction (upval), UseRefResult4 (copy), disconnectInstanceListeners (upval), disconnectGlobalInputEnded (upval), clearPressTracking (upval)
+		-- upvalues: UseRefResult1 (copy), UseResult2 (copy), IsPressInputFunction (upval), UseRefResult4 (copy)
 		if Frame == nil then
 			return function() end
 		else
 			local function onPressInstanceDestroyed()
-				-- upvalues: UseRefResult1 (upval), UseResult2 (upval), disconnectInstanceListeners (upval)
+				-- upvalues: UseRefResult1 (upval), UseResult2 (upval)
 				if not UseRefResult1.current.isPressed then return end
 				local Current = UseRefResult1.current
-				disconnectInstanceListeners(Current)
+				
+				if Current.destroyingConnection then
+					Current.destroyingConnection:Disconnect()
+					Current.destroyingConnection = nil
+				end
+				if Current.instanceInputEndedConnection then
+					Current.instanceInputEndedConnection:Disconnect()
+					Current.instanceInputEndedConnection = nil
+				end
 				UseResult2()
 			end
 			
 			local InputBeganConnection = Frame.InputBegan:Connect(function(Input)
-				-- upvalues: IsPressInputFunction (upval), UseRefResult1 (upval), UseRefResult4 (upval), Frame (copy), onPressInstanceDestroyed (copy), disconnectInstanceListeners (upval), disconnectGlobalInputEnded (upval), clearPressTracking (upval)
+				-- upvalues: IsPressInputFunction (upval), UseRefResult1 (upval), UseRefResult4 (upval), Frame (copy), onPressInstanceDestroyed (copy)
 				if not IsPressInputFunction(Input) then return end
 				local Current = UseRefResult1.current
 				UseRefResult4.current = false
 				Current.isPressed = true
 				Current.boundsPosition = Frame.AbsolutePosition
 				Current.boundsSize = Frame.AbsoluteSize
-				disconnectInstanceListeners(Current)
+				
+				if Current.destroyingConnection then
+					Current.destroyingConnection:Disconnect()
+					Current.destroyingConnection = nil
+				end
+				if Current.instanceInputEndedConnection then
+					Current.instanceInputEndedConnection:Disconnect()
+					Current.instanceInputEndedConnection = nil
+				end
 				Current.destroyingConnection = Frame.Destroying:Connect(onPressInstanceDestroyed)
 				Current.instanceInputEndedConnection = Frame.InputEnded:Connect(function(Input)
-					-- upvalues: IsPressInputFunction (upval), UseRefResult1 (upval), disconnectGlobalInputEnded (upval), disconnectInstanceListeners (upval), clearPressTracking (upval)
+					-- upvalues: IsPressInputFunction (upval), UseRefResult1 (upval)
 					if not IsPressInputFunction(Input) then return end
 					if UseRefResult1.current.isPressed then
 						local Current = UseRefResult1.current
-						clearPressTracking(Current)
-						disconnectGlobalInputEnded(Current)
+						Current.isPressed = false
+						Current.boundsPosition = nil
+						Current.boundsSize = nil
+						
+						if Current.destroyingConnection then
+							Current.destroyingConnection:Disconnect()
+							Current.destroyingConnection = nil
+						end
+						if Current.instanceInputEndedConnection then
+							Current.instanceInputEndedConnection:Disconnect()
+							Current.instanceInputEndedConnection = nil
+						end
+						if Current.inputEndedConnection then
+							Current.inputEndedConnection:Disconnect()
+							Current.inputEndedConnection = nil
+						end
 					end
 				end)
 			end)
@@ -161,9 +252,9 @@ return function(Current)
 		end
 	end, { UseResult3 })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult1 (copy), UseResult2 (copy), disconnectInstanceListeners (upval), clearPressTracking (upval)
+		-- upvalues: UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult1 (copy), UseResult2 (copy)
 		return function()
-			-- upvalues: UseRefResult2 (upval), UseRefResult3 (upval), UseRefResult1 (upval), UseResult2 (upval), disconnectInstanceListeners (upval), clearPressTracking (upval)
+			-- upvalues: UseRefResult2 (upval), UseRefResult3 (upval), UseRefResult1 (upval), UseResult2 (upval)
 			if UseRefResult2.current then
 				UseRefResult2.current()
 				UseRefResult2.current = nil
@@ -175,11 +266,31 @@ return function(Current)
 			local Current = UseRefResult1.current
 			
 			if Current.isPressed and not Current.inputEndedConnection then
-				disconnectInstanceListeners(Current)
+				if Current.destroyingConnection then
+					Current.destroyingConnection:Disconnect()
+					Current.destroyingConnection = nil
+				end
+				if Current.instanceInputEndedConnection then
+					Current.instanceInputEndedConnection:Disconnect()
+					Current.instanceInputEndedConnection = nil
+				end
 				UseResult2()
+				
+				return
 			else
 				if not Current.inputEndedConnection then
-					clearPressTracking(Current)
+					Current.isPressed = false
+					Current.boundsPosition = nil
+					Current.boundsSize = nil
+					
+					if Current.destroyingConnection then
+						Current.destroyingConnection:Disconnect()
+						Current.destroyingConnection = nil
+					end
+					if Current.instanceInputEndedConnection then
+						Current.instanceInputEndedConnection:Disconnect()
+						Current.instanceInputEndedConnection = nil
+					end
 				end
 			end
 		end

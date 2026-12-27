@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("GameTile").Parent
+﻿local Parent = script:FindFirstAncestor("GameTile").Parent
 local ReactModule = require(Parent.React)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 local StyleModule = require(Parent.Style)
@@ -20,7 +17,7 @@ return function(Frame)
 		local FontSize300 = UseDesignTokensResult.FontSize.FontSize_300
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: GetTextSizeFunction (upval), Frame (copy), FontSize300 (copy), HeadingLargeFont (copy)
-			return GetTextSizeFunction(Frame.text, FontSize300, HeadingLargeFont, Vector2.new(math.huge, math.huge))
+			return GetTextSizeFunction(Frame.text, FontSize300, HeadingLargeFont, Vector2.new(1e999, 1e999))
 		end, { Frame.text, FontSize300, HeadingLargeFont })
 		
 		return ReactModule.createElement("Frame", {

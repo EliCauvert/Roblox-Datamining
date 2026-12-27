@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local SliderStepDirectionModule = require(script.Parent.SliderStepDirection)
+﻿local SliderStepDirectionModule = require(script.Parent.SliderStepDirection)
 local SliderStepSizeModule = require(script.Parent.SliderStepSize)
 
 return function(p1, Increment, p2, p3: number, Page): number

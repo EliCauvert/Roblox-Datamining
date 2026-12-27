@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local TextChatService = game:GetService("TextChatService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local GetTransparencyStoreModule = require(ExpChat.Stores.GetTransparencyStore)
@@ -18,7 +15,7 @@ local ConfigModule = require(ExpChat.Config)
 local DictationAnalyticsModule = require(ExpChat.ChatInput.UI.ChatInputBar.Dictation.DictationAnalytics)
 local ComputeEditDistanceModule = require(ExpChat.ChatInput.UI.ChatInputBar.Dictation.computeEditDistance)
 
-local function truncateToCharLimit(Text: string)
+local function _(Text: string)
 	-- upvalues: ConfigModule (copy)
 	if ConfigModule.MessageCharacterLimit < #Text then
 		return string.sub(Text, 1, ConfigModule.MessageCharacterLimit), true
@@ -57,6 +54,8 @@ return function(Callback)
 					-- upvalues: LoggerModule (upval)
 					LoggerModule:debug("Could not send autoCastCommand. Error: {}", Err)
 				end)
+				
+				return
 			end
 		end,
 		onToggleTranslation = function(p1)
@@ -105,7 +104,7 @@ return function(Callback)
 					else
 						TargetTextChannel1:SendAsync(Text)
 					end
-					local Data = {
+					local config = {
 						channelName = TargetTextChannel1.Name,
 						senderUserId = if Players.LocalPlayer then Players.LocalPlayer.UserId else nil,
 						numParticipants = List.count(TargetTextChannel1:GetChildren(), function(TextSource)
@@ -115,10 +114,10 @@ return function(Callback)
 					}
 					
 					if FFlagExpChatDictation and p1 then
-						Data[DictationAnalyticsModule.Properties.SttMode] = p1.mode
-						Data[DictationAnalyticsModule.Properties.SttOutcome] = p1.outcome
+						config[DictationAnalyticsModule.Properties.SttMode] = p1.mode
+						config[DictationAnalyticsModule.Properties.SttOutcome] = p1.outcome
 					end
-					Analytics.FireClientAnalyticsWithEventName("LuaMessageSent", Data)
+					Analytics.FireClientAnalyticsWithEventName("LuaMessageSent", config)
 					
 					if FFlagExpChatDictation and p1 then
 						local TextStt = p1.textStt or ""
@@ -176,6 +175,8 @@ return function(Callback)
 				-- upvalues: FFlagExpChatDictatedSpeechEnabledModule (upval), p1 (copy), TextChatService (upval), Text (copy)
 				if FFlagExpChatDictatedSpeechEnabledModule and p1 then
 					TextChatService:SendDictatedSpeechUniverseChatAsync(Text)
+					
+					return
 				else
 					TextChatService:SendUniverseChatMessageAsync(Text, "")
 				end

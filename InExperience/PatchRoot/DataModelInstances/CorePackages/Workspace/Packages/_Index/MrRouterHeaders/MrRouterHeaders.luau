@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local MrRouterEnvName = game:DefineFastString("MrRouterEnvName", "")
-local Module = {
+local MrRouterHeadersModule = {
 	generateTraceparent = function(): string
 		-- upvalues: HttpService (copy)
 		return string.format("00-%s-%s-01", HttpService:GenerateGUID(false):gsub("-", ""):lower(), (HttpService:GenerateGUID(false):gsub("-", ""):sub(1, 16):lower()))
@@ -17,14 +14,14 @@ local Module = {
 				table.insert(List, i)
 			end
 		end
-		local function isMrRouterEntry(Text: string): boolean --[[ Line: 33 | Recovered 2 calls inlined by the compiler ]]
+		local function _(Text: string): boolean
 			return Text:sub(1, 13) == "mrrouter-env="
 		end
 		
 		local v1 = nil
 		
-		for i1, Value in ipairs(List) do
-			if if isMrRouterEntry(Value) then true else false then
+		for i1, Text2 in ipairs(List) do
+			if Text2:sub(1, 13) == "mrrouter-env=" then
 				v1 = i1
 				break
 			end
@@ -36,9 +33,9 @@ local Module = {
 		end
 		local List1 = {}
 		
-		for _, Value1 in ipairs(List) do
-			if not (if isMrRouterEntry(Value1) then true else false) then
-				table.insert(List1, Value1)
+		for _, Text3 in ipairs(List) do
+			if Text3:sub(1, 13) ~= "mrrouter-env=" then
+				table.insert(List1, Text3)
 			end
 		end
 		table.insert(List1, v1, Text1)
@@ -47,21 +44,21 @@ local Module = {
 	end
 }
 
-function Module.injectMrRouterHeaders(Tbl)
-	-- upvalues: MrRouterEnvName (copy), Module (copy)
+function MrRouterHeadersModule.injectMrRouterHeaders(Tbl)
+	-- upvalues: MrRouterEnvName (copy), MrRouterHeadersModule (copy)
 	if #MrRouterEnvName == 0 then
 		return Tbl
 	end
 	local Copy = if Tbl then table.clone(Tbl) else {}
 	
 	if not Copy.Traceparent then
-		Copy.Traceparent = Module.generateTraceparent()
+		Copy.Traceparent = MrRouterHeadersModule.generateTraceparent()
 	end
-	Copy.Tracestate = Module.mergeMrRouterInTracestate(Copy.Tracestate, MrRouterEnvName)
+	Copy.Tracestate = MrRouterHeadersModule.mergeMrRouterInTracestate(Copy.Tracestate, MrRouterEnvName)
 	
 	return Copy
 end
 
-Module["jest.config"] = script["jest.config"]
+MrRouterHeadersModule["jest.config"] = script["jest.config"]
 
-return Module
+return MrRouterHeadersModule

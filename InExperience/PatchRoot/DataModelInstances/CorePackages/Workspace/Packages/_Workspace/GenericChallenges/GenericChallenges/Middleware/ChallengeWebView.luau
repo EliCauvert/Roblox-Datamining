@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
+﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local ChallengeHeadersModule = require(script.Parent.ChallengeHeaders)
 local BuildChallengeWebViewUrlModule = require(script.Parent.BuildChallengeWebViewUrl)
 local _ = require(script.Parent.BuildHybridCallback)
@@ -16,46 +13,46 @@ local UserInputService = game:GetService("UserInputService")
 local WebViewService = if GetFFlagEnableUnifiedWebViewsFunction() then game:GetService("WebViewService") else nil
 local WebViewHasHideHeaderEngineFeature = game:GetEngineFeature("WebViewHasHideHeader")
 local HiddenChallengeWebViewTimeoutSeconds = game:DefineFastInt("HiddenChallengeWebViewTimeoutSeconds", 3)
-local Module = {}
-Module.__index = Module
+local ChallengeWebViewModule = {}
+ChallengeWebViewModule.__index = ChallengeWebViewModule
 
-function Module.new(RawResponseHeaders)
-	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy), WebViewService (copy), BrowserService (copy), ChallengeHeadersModule (copy), FFlagHideChallengeWebViewsUntilDisplayedModule (copy), GenericTypeModule (copy), BuildChallengeWebViewUrlModule (copy), Module (copy)
-	local T = {}
+function ChallengeWebViewModule.new(RawResponseHeaders)
+	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy), WebViewService (copy), BrowserService (copy), ChallengeHeadersModule (copy), FFlagHideChallengeWebViewsUntilDisplayedModule (copy), GenericTypeModule (copy), BuildChallengeWebViewUrlModule (copy), ChallengeWebViewModule (copy)
+	local t = {}
 	
 	if GetFFlagEnableUnifiedWebViewsFunction() then
-		T.webViewService = RawResponseHeaders.webViewService or WebViewService
+		t.webViewService = RawResponseHeaders.webViewService or WebViewService
 	else
-		T.browserService = RawResponseHeaders.browserService or BrowserService
+		t.browserService = RawResponseHeaders.browserService or BrowserService
 	end
 	local NewChallengeHeaders = if RawResponseHeaders.rawResponseHeaders == nil then nil else ChallengeHeadersModule.new(RawResponseHeaders.rawResponseHeaders)
 	local Typed = if NewChallengeHeaders == nil then nil else NewChallengeHeaders.challengeType.typed
-	T.opensVisible = not (FFlagHideChallengeWebViewsUntilDisplayedModule and (Typed == GenericTypeModule.Captcha or (Typed == GenericTypeModule.CaptchaV2 or (Typed == GenericTypeModule.ProofOfWork or Typed == GenericTypeModule.Turnstile))))
-	T.visible = T.opensVisible
-	T.isOpen = false
-	T.openGeneration = 0
-	T.challengeUrl = BuildChallengeWebViewUrlModule(NewChallengeHeaders, RawResponseHeaders.challengeType, RawResponseHeaders.challengeParameters)
-	T.title = RawResponseHeaders.title
+	t.opensVisible = not (FFlagHideChallengeWebViewsUntilDisplayedModule and (Typed == GenericTypeModule.Captcha or (Typed == GenericTypeModule.CaptchaV2 or (Typed == GenericTypeModule.ProofOfWork or Typed == GenericTypeModule.Turnstile))))
+	t.visible = t.opensVisible
+	t.isOpen = false
+	t.openGeneration = 0
+	t.challengeUrl = BuildChallengeWebViewUrlModule(NewChallengeHeaders, RawResponseHeaders.challengeType, RawResponseHeaders.challengeParameters)
+	t.title = RawResponseHeaders.title
 	
 	if RawResponseHeaders.hybridCallback ~= nil then
-		T.hybridCallback = RawResponseHeaders.hybridCallback
+		t.hybridCallback = RawResponseHeaders.hybridCallback
 	end
 	if RawResponseHeaders.closeCallback ~= nil then
-		T.closeCallback = RawResponseHeaders.closeCallback
+		t.closeCallback = RawResponseHeaders.closeCallback
 	end
 	if RawResponseHeaders.openCallback ~= nil then
-		T.openCallback = RawResponseHeaders.openCallback
+		t.openCallback = RawResponseHeaders.openCallback
 	end
-	T.hybridCallbackConnection = nil
-	T.modal = false
+	t.hybridCallbackConnection = nil
+	t.modal = false
 	
 	if RawResponseHeaders.modal ~= nil then
-		T.modal = RawResponseHeaders.modal
+		t.modal = RawResponseHeaders.modal
 	end
-	return (setmetatable(T, Module))
+	return (setmetatable(t, ChallengeWebViewModule))
 end
 
-function Module:setCloseCallback(Callback)
+function ChallengeWebViewModule:setCloseCallback(Callback)
 	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy)
 	if GetFFlagEnableUnifiedWebViewsFunction() then
 		function self.closeCallback()
@@ -63,16 +60,18 @@ function Module:setCloseCallback(Callback)
 			self.webViewService:CloseWindow()
 			Callback()
 		end
+		
+		return
 	else
 		self.closeCallback = Callback
 	end
 end
 
-function Module:setOpenCallback(OpenCallback)
+function ChallengeWebViewModule:setOpenCallback(OpenCallback)
 	self.openCallback = OpenCallback
 end
 
-function Module:setHybridCallback(HybridCallback)
+function ChallengeWebViewModule:setHybridCallback(HybridCallback)
 	self.hybridCallback = HybridCallback
 end
 
@@ -80,12 +79,14 @@ local function openUnifiedWebView(WebViewService, ChallengeUrl, Title, IsVisible
 	-- upvalues: FFlagHideChallengeWebViewsUntilDisplayedModule (copy), WebViewHasHideHeaderEngineFeature (copy)
 	if FFlagHideChallengeWebViewsUntilDisplayedModule and WebViewHasHideHeaderEngineFeature and not IsVisible then
 		WebViewService:OpenWindowV2(ChallengeUrl, { Title = Title, IsVisible = IsVisible })
+		
+		return
 	else
 		WebViewService:OpenWindow(ChallengeUrl, Title, IsVisible)
 	end
 end
 
-local function releaseFocusedTextBox() --[[ Line: 167 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: UserInputService (copy)
 	local FocusedTextBox = UserInputService:GetFocusedTextBox()
 	
@@ -94,27 +95,33 @@ local function releaseFocusedTextBox() --[[ Line: 167 | Recovered 2 calls inline
 	end
 end
 
-local function mutateUnifiedWebViewVisibility(WebViewService, ChallengeUrl, Title, Visible) --[[ Line: 174 | Recovered 1 call inlined by the compiler ]]
-	WebViewService:MutateWindow(ChallengeUrl, Title, Visible, "")
+local _ = function(WebViewService, Url, Title, IsVisible)
+	WebViewService:MutateWindow(Url, Title, IsVisible, "")
 end
 
-function Module:setVisible(Visible)
-	-- upvalues: FFlagReleaseTextBoxFocusOnChallengeOpenModule (copy), UserInputService (copy), GetFFlagEnableUnifiedWebViewsFunction (copy), HttpService (copy), releaseFocusedTextBox (copy), mutateUnifiedWebViewVisibility (copy)
+function ChallengeWebViewModule:setVisible(Visible)
+	-- upvalues: FFlagReleaseTextBoxFocusOnChallengeOpenModule (copy), UserInputService (copy), GetFFlagEnableUnifiedWebViewsFunction (copy), HttpService (copy)
 	if self.visible == Visible or not self.isOpen then return end
 	self.visible = Visible
 	
 	if FFlagReleaseTextBoxFocusOnChallengeOpenModule and Visible then
-		releaseFocusedTextBox()
+		local FocusedTextBox = UserInputService:GetFocusedTextBox()
+		
+		if FocusedTextBox then
+			FocusedTextBox:ReleaseFocus()
+		end
 	end
 	if GetFFlagEnableUnifiedWebViewsFunction() then
-		mutateUnifiedWebViewVisibility(self.webViewService, self.challengeUrl, self.title, Visible)
+		self.webViewService:MutateWindow(self.challengeUrl, self.title, Visible, "")
+		
+		return
 	else
 		self.browserService:SendCommand(HttpService:JSONEncode({ command = "config", visible = Visible }))
 	end
 end
 
-function Module:open()
-	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy), FFlagReleaseTextBoxFocusOnChallengeOpenModule (copy), UserInputService (copy), openUnifiedWebView (copy), HttpService (copy), HiddenChallengeWebViewTimeoutSeconds (copy), releaseFocusedTextBox (copy)
+function ChallengeWebViewModule:open()
+	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy), FFlagReleaseTextBoxFocusOnChallengeOpenModule (copy), UserInputService (copy), openUnifiedWebView (copy), HttpService (copy), HiddenChallengeWebViewTimeoutSeconds (copy)
 	assert(self.hybridCallback ~= nil, "hybrid callback has not been initialized")
 	
 	if self.openCallback ~= nil then
@@ -146,7 +153,11 @@ function Module:open()
 	assert(self.hybridCallbackConnection ~= nil, "hybrid callback connection should be initialized")
 	
 	if FFlagReleaseTextBoxFocusOnChallengeOpenModule and self.visible then
-		releaseFocusedTextBox()
+		local FocusedTextBox = UserInputService:GetFocusedTextBox()
+		
+		if FocusedTextBox then
+			FocusedTextBox:ReleaseFocus()
+		end
 	end
 	self.isOpen = true
 	self.openGeneration += 1
@@ -180,7 +191,7 @@ function Module:open()
 	end
 end
 
-function Module:close()
+function ChallengeWebViewModule:close()
 	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy)
 	self.isOpen = false
 	self.visible = self.opensVisible
@@ -198,4 +209,4 @@ function Module:close()
 	end
 end
 
-return Module
+return ChallengeWebViewModule

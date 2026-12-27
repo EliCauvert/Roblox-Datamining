@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script:FindFirstAncestor("StartupStore").Parent
+﻿local Parent = script:FindFirstAncestor("StartupStore").Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
 
-local function isRetrievalStatus(Done): boolean
+local function _(Done): boolean
 	-- upvalues: RetrievalStatus (copy)
 	return Done == RetrievalStatus.NotStarted or (Done == RetrievalStatus.Fetching or (Done == RetrievalStatus.Failed or Done == RetrievalStatus.Done))
 end
@@ -22,7 +19,7 @@ local function joinRetrievalStatus(Done, Done1)
 	return if Done == nil then Done1 elseif Done1 == nil then Done elseif Done == RetrievalStatus.Failed or Done1 == RetrievalStatus.Failed then RetrievalStatus.Failed elseif Done == RetrievalStatus.NotStarted and Done1 == RetrievalStatus.NotStarted then RetrievalStatus.NotStarted elseif Done == RetrievalStatus.Done and Done1 == RetrievalStatus.Done then RetrievalStatus.Done else RetrievalStatus.Fetching
 end
 
-local function defaultGamesPageDataStatus()
+local _ = function()
 	-- upvalues: RetrievalStatus (copy)
 	return {
 		isRefreshFetch = false,
@@ -47,11 +44,7 @@ return SignalsModule.createComputed(function()
 		getFetchHomePageDataStatusAll = Signal4,
 		getAppLoadingStarted = SignalsModule.createComputed(function(p1): boolean
 			-- upvalues: Signal3 (copy), Signal1 (copy), Signal4 (copy), joinRetrievalStatus (upval), RetrievalStatus (upval)
-			local Status = Signal3(p1).status
-			local SignalResult = Signal1(p1)
-			local SignalResult1 = Signal4(p1)
-			
-			return joinRetrievalStatus(joinRetrievalStatus(Status, SignalResult), SignalResult1) ~= RetrievalStatus.NotStarted
+			return joinRetrievalStatus(joinRetrievalStatus(Signal3(p1).status, (Signal1(p1))), (Signal4(p1))) ~= RetrievalStatus.NotStarted
 		end),
 		setPreloading = Signal2,
 		setHomePageDataStatus = Signal2_1,

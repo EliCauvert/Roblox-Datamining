@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
 local AppNavBarModule = require(Parent.AppNavBar)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local FindAnalyticsFieldFunction = SduiCoreSystemModule.findAnalyticsField
@@ -12,13 +9,13 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSduiErrorPaths = SharedFlagsModule.FFlagSduiErrorPaths
 local FFlagSduiFeedDebugNameWithImpressionsTag = SharedFlagsModule.FFlagSduiFeedDebugNameWithImpressionsTag
 local FFlagSduiPageListContent = SharedFlagsModule.FFlagSduiPageListContent
-local T = {}
+local t = {}
 
 return {
 	DEFAULT_BOTTOM_PADDING = 80,
 	getChildComponentType = function(p1, p2)
-		-- upvalues: FindAnalyticsFieldFunction (copy), T (copy), FFlagSduiPageListContent (copy), SduiBuilder (copy)
-		local ComponentType = FindAnalyticsFieldFunction("componentType", p1.analyticsData or T)
+		-- upvalues: FindAnalyticsFieldFunction (copy), t (copy), FFlagSduiPageListContent (copy), SduiBuilder (copy)
+		local ComponentType = FindAnalyticsFieldFunction("componentType", p1.analyticsData or t)
 		
 		if not ComponentType then
 			if p2.templateRegistry ~= nil or not FFlagSduiPageListContent then
@@ -30,16 +27,16 @@ return {
 	end,
 	reportChildWithoutComponentType = function(p1, ComponentType, Name, p2, p3)
 		-- upvalues: FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiErrors (copy)
-		local Data = {
+		local config = {
 			componentType = ComponentType,
 			name = Name,
 			message = `Nil componentType in {ComponentType} at index {p2}`
 		}
 		
 		if FFlagSduiErrorPaths then
-			AddSduiErrorContextFieldsFunction(Data, p3.errorContext)
+			AddSduiErrorContextFieldsFunction(config, p3.errorContext)
 		end
-		p1.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, Data, p1.appPage)
+		p1.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, config, p1.appPage)
 	end,
 	getChildKey = function(p1, p2, p3): string
 		return `{p1}{p2}_{p3}`

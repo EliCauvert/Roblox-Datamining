@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.2ms ]]
-
-local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local ReactModule = require(Parent.React)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
@@ -83,22 +80,22 @@ local function getSuccessfulActions(ActionsTaken)
 	-- upvalues: ActionStatusEnum (copy)
 	local List = {}
 	
-	for i, Value in pairs(ActionsTaken) do
-		if Value == ActionStatusEnum.Success then
+	for i, value in pairs(ActionsTaken) do
+		if value == ActionStatusEnum.Success then
 			table.insert(List, i)
 		end
 	end
 	return List
 end
 
-local function shouldUseVpcV2(VpcV2Launcher, List, p1): boolean --[[ Line: 138 | Recovered 5 calls inlined by the compiler ]]
+local function _(p1, List, p2): boolean
 	-- upvalues: ActionTypeEnum (copy)
-	local Action = p1.action
+	local Action = p2.action
 	
-	if VpcV2Launcher == nil or Action ~= ActionTypeEnum.ParentConsent and Action ~= ActionTypeEnum.ParentLink then
+	if p1 == nil or Action ~= ActionTypeEnum.ParentConsent and Action ~= ActionTypeEnum.ParentLink then
 		return false
 	else
-		local ParentConsentTypes = p1.parentConsentTypes
+		local ParentConsentTypes = p2.parentConsentTypes
 		local Value = if ParentConsentTypes then ParentConsentTypes[1] else nil
 		
 		return Value == nil or (List == nil or table.find(List, Value) == nil)
@@ -106,7 +103,7 @@ local function shouldUseVpcV2(VpcV2Launcher, List, p1): boolean --[[ Line: 138 |
 end
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), FFlagAmpWizardEntryPointEventCtxFallback (copy), AmpApiProviderModule (copy), AnalyticsServiceModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), UseApolloClientFunction (copy), UseCompletionCallbackWithReturnPageModule (copy), FFlagEnableAmpWizardDeepLink (copy), ActionTypeEnum (copy), AppScreensModule (copy), CryoModule (copy), ActionStatusEnum (copy), AccessResponseEnum (copy), GetFFlagEnableAmpEmailUpsellSupportModule (copy), GetFFlagEnableAmpIDVUpsellSupportModule (copy), GetFFlagEnableAmpIDVUpsellPopOnCompletionModule (copy), GetFFlagEnableAmpWizardVPCNavigationFixModule (copy), LogEventOnceIfEnabledFunction (copy), GetFFlagEnableAmpSubscriptionUpsellModule (copy), UserSettingsSettingNameEnum (copy), GetFFlagEnableAmpVPCPrologueModule (copy), GetFFlagEnableAmpWizardInlineVPCForFAEModule (copy), AccountSettingsUpsellStringsFnFunction (copy), GetFFlagEnableAmpUpsellGqlModule (copy), getSuccessfulActions (copy), SendModalActionEventModule (copy), VPCRequestTypeEnum (copy), VPCApiProviderModule (copy), VPCPrologueController (copy), ErrorScreenModule (copy), FFlagAmpWizardRetryKeepsNameSpaceModule (copy), Loading (copy), IconSize (copy), shouldUseVpcV2 (copy)
+	-- upvalues: UseNavigationFunction (copy), FFlagAmpWizardEntryPointEventCtxFallback (copy), AmpApiProviderModule (copy), AnalyticsServiceModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), UseApolloClientFunction (copy), UseCompletionCallbackWithReturnPageModule (copy), FFlagEnableAmpWizardDeepLink (copy), ActionTypeEnum (copy), AppScreensModule (copy), CryoModule (copy), ActionStatusEnum (copy), AccessResponseEnum (copy), GetFFlagEnableAmpEmailUpsellSupportModule (copy), GetFFlagEnableAmpIDVUpsellSupportModule (copy), GetFFlagEnableAmpIDVUpsellPopOnCompletionModule (copy), GetFFlagEnableAmpWizardVPCNavigationFixModule (copy), LogEventOnceIfEnabledFunction (copy), GetFFlagEnableAmpSubscriptionUpsellModule (copy), UserSettingsSettingNameEnum (copy), GetFFlagEnableAmpVPCPrologueModule (copy), GetFFlagEnableAmpWizardInlineVPCForFAEModule (copy), AccountSettingsUpsellStringsFnFunction (copy), GetFFlagEnableAmpUpsellGqlModule (copy), getSuccessfulActions (copy), SendModalActionEventModule (copy), VPCRequestTypeEnum (copy), VPCApiProviderModule (copy), VPCPrologueController (copy), ErrorScreenModule (copy), FFlagAmpWizardRetryKeepsNameSpaceModule (copy), Loading (copy), IconSize (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local FeatureName = p1.featureName
 	local NameSpace = p1.nameSpace
@@ -131,9 +128,18 @@ return function(p1)
 	local UseCompletionCallbackWithReturnPageModuleResult = UseCompletionCallbackWithReturnPageModule(UseNavigationResult, CompletionCallback, Metadata)
 	local Callback = if FFlagEnableAmpWizardDeepLink then UseCompletionCallbackWithReturnPageModuleResult else CompletionCallback
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: VpcV2Launcher (copy), VpcExcludedRequestTypes (copy), ActionTypeEnum (upval), UseNavigationResult (copy), shouldUseVpcV2 (upval)
-		local ShouldUseVpcV: boolean = shouldUseVpcV2(VpcV2Launcher, VpcExcludedRequestTypes, p2)
-		if not ShouldUseVpcV then
+		-- upvalues: VpcV2Launcher (copy), VpcExcludedRequestTypes (copy), ActionTypeEnum (upval), UseNavigationResult (copy)
+		local Action = p2.action
+		local v1 = nil
+		
+		if VpcV2Launcher == nil or Action ~= ActionTypeEnum.ParentConsent and Action ~= ActionTypeEnum.ParentLink then
+			v1 = false
+		else
+			local ParentConsentTypes = p2.parentConsentTypes
+			local Value = if ParentConsentTypes then ParentConsentTypes[1] else nil
+			v1 = Value == nil or (VpcExcludedRequestTypes == nil or table.find(VpcExcludedRequestTypes, Value) == nil)
+		end
+		if not v1 then
 			UseNavigationResult.pop()
 		end
 	end, {
@@ -288,24 +294,33 @@ return function(p1)
 		} else {}
 	end, { UseStateResult, Callback, UseResult })
 	local UseResult2 = ReactModule.useCallback(function(p2)
-		-- upvalues: VpcV2Launcher (copy), VpcExcludedRequestTypes (copy), ActionTypeEnum (upval), UserSettingsSettingNameEnum (upval), OpenUpsells (copy), shouldUseVpcV2 (upval)
-		local ShouldUseVpcV: boolean = shouldUseVpcV2(VpcV2Launcher, VpcExcludedRequestTypes, p2)
-		if ShouldUseVpcV then
+		-- upvalues: VpcV2Launcher (copy), VpcExcludedRequestTypes (copy), ActionTypeEnum (upval), UserSettingsSettingNameEnum (upval), OpenUpsells (copy)
+		local Action = p2.action
+		local v1 = nil
+		
+		if VpcV2Launcher == nil or Action ~= ActionTypeEnum.ParentConsent and Action ~= ActionTypeEnum.ParentLink then
+			v1 = false
+		else
+			local ParentConsentTypes = p2.parentConsentTypes
+			local Value = if ParentConsentTypes then ParentConsentTypes[1] else nil
+			v1 = Value == nil or (VpcExcludedRequestTypes == nil or table.find(VpcExcludedRequestTypes, Value) == nil)
+		end
+		if v1 then
 			return VpcV2Launcher
 		end
-		local Action = p2.action
+		local Action1 = p2.action
 		
-		if Action == ActionTypeEnum.UserSettings then
+		if Action1 == ActionTypeEnum.UserSettings then
 			local UserSettings = p2.userSettings
 			
 			if UserSettings and UserSettings.settingName == UserSettingsSettingNameEnum.AllowFacialAgeEstimation then
 				return nil
 			end
 		end
-		return OpenUpsells[Action]
+		return OpenUpsells[Action1]
 	end, { OpenUpsells, VpcV2Launcher, VpcExcludedRequestTypes })
 	local UseResult3 = ReactModule.useCallback(function(_, Entry)
-		-- upvalues: UseStateResult2_1 (copy), UseResult2 (copy), UseResult1 (copy), ActionTypeEnum (upval), p1 (copy), GetFFlagEnableAmpVPCPrologueModule (upval), VpcV2Launcher (copy), VpcExcludedRequestTypes (copy), UseStateResult2_2 (copy), GetFFlagEnableAmpWizardInlineVPCForFAEModule (upval), UserSettingsSettingNameEnum (upval), UseStateResult2_3 (copy), Callback (copy), AccessResponseEnum (upval), UseStateResult (copy), AccountSettingsUpsellStringsFnFunction (upval), OpenAccountSettingsUpsell (copy), FeatureName (copy), UseNavigationResult (copy), CryoModule (upval), ActionStatusEnum (upval), shouldUseVpcV2 (upval)
+		-- upvalues: UseStateResult2_1 (copy), UseResult2 (copy), UseResult1 (copy), ActionTypeEnum (upval), p1 (copy), GetFFlagEnableAmpVPCPrologueModule (upval), VpcV2Launcher (copy), VpcExcludedRequestTypes (copy), UseStateResult2_2 (copy), GetFFlagEnableAmpWizardInlineVPCForFAEModule (upval), UserSettingsSettingNameEnum (upval), UseStateResult2_3 (copy), Callback (copy), AccessResponseEnum (upval), UseStateResult (copy), AccountSettingsUpsellStringsFnFunction (upval), OpenAccountSettingsUpsell (copy), FeatureName (copy), UseNavigationResult (copy), CryoModule (upval), ActionStatusEnum (upval)
 		if Entry == nil or #Entry == 0 then
 			UseStateResult2_1(true)
 			
@@ -342,16 +357,29 @@ return function(p1)
 						Callback(AccessResponseEnum.Denied, CryoModule.Dictionary.join(UseStateResult, { [Action] = ActionStatusEnum.Cancelled }))
 					end
 				})
+				
+				return
 			else
 				Callback(AccessResponseEnum.Error, UseStateResult)
+				
+				return
 			end
 		else
 			local UseResultResult1 = UseResult1(Action, Entry1)
 			local IsActionMatch: boolean = Action == ActionTypeEnum.ParentConsent or Action == ActionTypeEnum.ParentLink
 			
 			if p1.usePrologue and IsActionMatch and GetFFlagEnableAmpVPCPrologueModule() then
-				local ShouldUseVpcV: boolean = shouldUseVpcV2(VpcV2Launcher, VpcExcludedRequestTypes, Entry1)
-				if not ShouldUseVpcV then
+				local Action1 = Entry1.action
+				local v1 = nil
+				
+				if VpcV2Launcher == nil or Action1 ~= ActionTypeEnum.ParentConsent and Action1 ~= ActionTypeEnum.ParentLink then
+					v1 = false
+				else
+					local ParentConsentTypes = Entry1.parentConsentTypes
+					local Value = if ParentConsentTypes then ParentConsentTypes[1] else nil
+					v1 = Value == nil or (VpcExcludedRequestTypes == nil or table.find(VpcExcludedRequestTypes, Value) == nil)
+				end
+				if not v1 then
 					UseStateResult2_2({
 						action = Action,
 						actionProps = UseResultResult1,
@@ -394,6 +422,8 @@ return function(p1)
 		if UpsellFeatureAccessGqlResult.access == AccessResponseEnum.Denied then
 			LogEventOnceIfEnabledFunction("amp_feature_access_denied")
 			Callback(AccessResponseEnum.Denied, UseStateResult)
+			
+			return
 		else
 			Callback(AccessResponseEnum.Pending, UseStateResult)
 		end
@@ -407,9 +437,9 @@ return function(p1)
 		UseResult4(FeatureName, NameSpace)
 	end, { UseStateResult, FeatureName, UseResult4, NameSpace })
 	ReactModule.useEffect(function()
-		-- upvalues: GetFFlagEnableAmpWizardInlineVPCForFAEModule (upval), UseStateResult4 (copy), VPCRequestTypeEnum (upval), UseResult1 (copy), CryoModule (upval), RecourseData (copy), VPCApiProviderModule (upval), UseRoactServiceResult (copy), ActionTypeEnum (upval), UseResult2 (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), GetFFlagEnableAmpVPCPrologueModule (upval), VpcV2Launcher (copy), VpcExcludedRequestTypes (copy), UseStateResult2_2 (copy), shouldUseVpcV2 (upval)
+		-- upvalues: GetFFlagEnableAmpWizardInlineVPCForFAEModule (upval), UseStateResult4 (copy), VPCRequestTypeEnum (upval), UseResult1 (copy), CryoModule (upval), RecourseData (copy), VPCApiProviderModule (upval), UseRoactServiceResult (copy), ActionTypeEnum (upval), UseResult2 (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), GetFFlagEnableAmpVPCPrologueModule (upval), VpcV2Launcher (copy), VpcExcludedRequestTypes (copy), UseStateResult2_2 (copy)
 		if GetFFlagEnableAmpWizardInlineVPCForFAEModule() and UseStateResult4 ~= nil then
-			local function faeRecourse(Action)
+			local function _(Action)
 				-- upvalues: VPCRequestTypeEnum (upval)
 				return {
 					action = Action,
@@ -419,23 +449,21 @@ return function(p1)
 			
 			local function buildFAEProps(p2)
 				-- upvalues: UseResult1 (upval), CryoModule (upval), RecourseData (upval)
-				local UseResultResult = UseResult1(p2.action, p2)
-				
-				return CryoModule.Dictionary.join(UseResultResult, {
+				return CryoModule.Dictionary.join(UseResult1(p2.action, p2), {
 					recourseData = CryoModule.Dictionary.join(RecourseData or {}, { allowFacialAgeEstimation = "Enabled" })
 				})
 			end
 			
 			VPCApiProviderModule.getLinkedParentEmails(UseRoactServiceResult):andThen(function(Result)
-				-- upvalues: ActionTypeEnum (upval), VPCRequestTypeEnum (upval), buildFAEProps (copy), UseResult2 (upval), UseStateResult2_1 (upval), UseStateResult2_3 (upval), GetFFlagEnableAmpVPCPrologueModule (upval), VpcV2Launcher (upval), VpcExcludedRequestTypes (upval), UseStateResult2_2 (upval), shouldUseVpcV2 (upval)
+				-- upvalues: ActionTypeEnum (upval), VPCRequestTypeEnum (upval), buildFAEProps (copy), UseResult2 (upval), UseStateResult2_1 (upval), UseStateResult2_3 (upval), GetFFlagEnableAmpVPCPrologueModule (upval), VpcV2Launcher (upval), VpcExcludedRequestTypes (upval), UseStateResult2_2 (upval)
 				local CountParentEmails: number = Result.parentEmails and #Result.parentEmails or 0
 				local ParentConsent = if CountParentEmails > 0 then ActionTypeEnum.ParentConsent else ActionTypeEnum.ParentLink
-				local Data = {
+				local config = {
 					action = ParentConsent,
 					parentConsentTypes = { VPCRequestTypeEnum.UpdateUserSetting }
 				}
-				local FAEProps = buildFAEProps(Data)
-				local UseResultResult: (any) -> () = UseResult2(Data)
+				local FAEProps = buildFAEProps(config)
+				local UseResultResult: (any) -> () = UseResult2(config)
 				
 				if UseResultResult == nil then
 					UseStateResult2_1(true)
@@ -443,101 +471,106 @@ return function(p1)
 					
 					return
 				end
-				local Flag = false
-				
-				if GetFFlagEnableAmpVPCPrologueModule() then
-					local ShouldUseVpcV: boolean = shouldUseVpcV2(VpcV2Launcher, VpcExcludedRequestTypes, Data)
-					if ShouldUseVpcV then
-						Flag = true
-					else
-						UseStateResult2_2({
-							action = ParentConsent,
-							actionProps = FAEProps,
-							openUpsellFn = UseResultResult
-						})
+				repeat
+					if GetFFlagEnableAmpVPCPrologueModule() then
+						local Action = config.action
+						local v1 = nil
+						
+						if VpcV2Launcher == nil or Action ~= ActionTypeEnum.ParentConsent and Action ~= ActionTypeEnum.ParentLink then
+							v1 = false
+						else
+							local ParentConsentTypes = config.parentConsentTypes
+							local Value = if ParentConsentTypes then ParentConsentTypes[1] else nil
+							v1 = Value == nil or (VpcExcludedRequestTypes == nil or table.find(VpcExcludedRequestTypes, Value) == nil)
+						end
+						if not v1 then
+							UseStateResult2_2({
+								action = ParentConsent,
+								actionProps = FAEProps,
+								openUpsellFn = UseResultResult
+							})
+							break
+						end
 					end
-				else
-					Flag = true
-				end
-				if Flag then
 					UseResultResult(FAEProps)
-				end
+				until true
 				UseStateResult2_3(nil)
 			end):catch(function(_)
-				-- upvalues: ActionTypeEnum (upval), VPCRequestTypeEnum (upval), buildFAEProps (copy), UseResult2 (upval), UseStateResult2_1 (upval), GetFFlagEnableAmpVPCPrologueModule (upval), VpcV2Launcher (upval), VpcExcludedRequestTypes (upval), UseStateResult2_2 (upval), UseStateResult2_3 (upval), shouldUseVpcV2 (upval)
-				local Data = {
+				-- upvalues: ActionTypeEnum (upval), VPCRequestTypeEnum (upval), buildFAEProps (copy), UseResult2 (upval), UseStateResult2_1 (upval), GetFFlagEnableAmpVPCPrologueModule (upval), VpcV2Launcher (upval), VpcExcludedRequestTypes (upval), UseStateResult2_2 (upval), UseStateResult2_3 (upval)
+				local config = {
 					action = ActionTypeEnum.ParentLink,
 					parentConsentTypes = { VPCRequestTypeEnum.UpdateUserSetting }
 				}
-				local FAEProps = buildFAEProps(Data)
-				local UseResultResult: (any) -> () = UseResult2(Data)
-				
-				if UseResultResult == nil then
-					UseStateResult2_1(true)
-				else
-					local Flag = false
-					
+				local FAEProps = buildFAEProps(config)
+				local UseResultResult: (any) -> () = UseResult2(config)
+				repeat
+					if UseResultResult == nil then
+						UseStateResult2_1(true)
+						break
+					end
 					if GetFFlagEnableAmpVPCPrologueModule() then
-						local ShouldUseVpcV: boolean = shouldUseVpcV2(VpcV2Launcher, VpcExcludedRequestTypes, Data)
-						if ShouldUseVpcV then
-							Flag = true
+						local Action = config.action
+						local v1 = nil
+						
+						if VpcV2Launcher == nil or Action ~= ActionTypeEnum.ParentConsent and Action ~= ActionTypeEnum.ParentLink then
+							v1 = false
 						else
+							local ParentConsentTypes = config.parentConsentTypes
+							local Value = if ParentConsentTypes then ParentConsentTypes[1] else nil
+							v1 = Value == nil or (VpcExcludedRequestTypes == nil or table.find(VpcExcludedRequestTypes, Value) == nil)
+						end
+						if not v1 then
 							UseStateResult2_2({
 								action = ActionTypeEnum.ParentLink,
 								actionProps = FAEProps,
 								openUpsellFn = UseResultResult
 							})
+							break
 						end
-					else
-						Flag = true
 					end
-					if Flag then
-						UseResultResult(FAEProps)
-					end
-				end
+					UseResultResult(FAEProps)
+				until true
 				UseStateResult2_3(nil)
 			end)
+			
+			return
 		end
 	end, {
 		UseStateResult4, UseRoactServiceResult, UseResult1, OpenUpsells, RecourseData,
 		UseResult2, VpcV2Launcher, VpcExcludedRequestTypes
 	})
 	
-	if GetFFlagEnableAmpVPCPrologueModule() and UseStateResult3 then
-		return ReactModule.createElement(VPCPrologueController, {
-			request = UseStateResult3,
-			recourseData = RecourseData,
-			handleCompletion = Callback,
-			actionsTaken = UseStateResult,
-			options = p1.prologueOptions,
-			onDone = function()
-				-- upvalues: UseStateResult2_2 (copy)
-				UseStateResult2_2(nil)
-			end
-		})
-	elseif UseStateResult1 then
-		return ReactModule.createElement(ErrorScreenModule, {
-			featureName = FeatureName,
-			onRetry = function()
-				-- upvalues: UseStateResult2_1 (copy), FFlagAmpWizardRetryKeepsNameSpaceModule (upval), UseResult4 (copy), FeatureName (copy), NameSpace (copy)
-				UseStateResult2_1(false)
+	return if GetFFlagEnableAmpVPCPrologueModule() and UseStateResult3 then ReactModule.createElement(VPCPrologueController, {
+		request = UseStateResult3,
+		recourseData = RecourseData,
+		handleCompletion = Callback,
+		actionsTaken = UseStateResult,
+		options = p1.prologueOptions,
+		onDone = function()
+			-- upvalues: UseStateResult2_2 (copy)
+			UseStateResult2_2(nil)
+		end
+	}) elseif UseStateResult1 then ReactModule.createElement(ErrorScreenModule, {
+		featureName = FeatureName,
+		onRetry = function()
+			-- upvalues: UseStateResult2_1 (copy), FFlagAmpWizardRetryKeepsNameSpaceModule (upval), UseResult4 (copy), FeatureName (copy), NameSpace (copy)
+			UseStateResult2_1(false)
+			
+			if FFlagAmpWizardRetryKeepsNameSpaceModule then
+				UseResult4(FeatureName, NameSpace)
 				
-				if FFlagAmpWizardRetryKeepsNameSpaceModule then
-					UseResult4(FeatureName, NameSpace)
-				else
-					UseResult4(FeatureName)
-				end
-			end,
-			onCancel = function()
-				-- upvalues: Callback (copy), AccessResponseEnum (upval), UseStateResult (copy)
-				Callback(AccessResponseEnum.Denied, UseStateResult)
+				return
+			else
+				UseResult4(FeatureName)
 			end
-		})
-	else
-		return ReactModule.createElement(Loading, {
-			size = IconSize.Medium,
-			Position = UDim2.fromScale(0.5, 0.5),
-			AnchorPoint = Vector2.new(0.5, 0.5)
-		})
-	end
+		end,
+		onCancel = function()
+			-- upvalues: Callback (copy), AccessResponseEnum (upval), UseStateResult (copy)
+			Callback(AccessResponseEnum.Denied, UseStateResult)
+		end
+	}) else ReactModule.createElement(Loading, {
+		size = IconSize.Medium,
+		Position = UDim2.fromScale(0.5, 0.5),
+		AnchorPoint = Vector2.new(0.5, 0.5)
+	})
 end

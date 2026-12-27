@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local AdGuiInteractivity = script:FindFirstAncestor("AdGuiInteractivity")
 local Parent = AdGuiInteractivity.Parent
 local ReactModule = require(Parent.React)
@@ -69,33 +66,27 @@ return function(p1)
 		end
 	end, {})
 	
-	if UseStateResult == "whyThisAd" then
-		return ReactModule.createElement(ImmersiveBrandedAdWhyThisAdDialogModule, {
-			advertiserName = p1.advertiserName,
-			onDismiss = p1.onDismiss
+	return if UseStateResult == "whyThisAd" then ReactModule.createElement(ImmersiveBrandedAdWhyThisAdDialogModule, {
+		advertiserName = p1.advertiserName,
+		onDismiss = p1.onDismiss
+	}) elseif UseStateResult == "reportAd" then ReactModule.createElement(ImmersiveBrandedAdReportAdDialogModule, {
+		immersiveBrandedAdId = p1.immersiveBrandedAdId,
+		onDismiss = p1.onDismiss
+	}) else ReactModule.createElement(ReactModule.Fragment, nil, {
+		menu = ReactModule.createElement(Menu, {
+			isOpen = true,
+			items = UseMemoResult,
+			size = InputSize.Small,
+			side = PopoverSide.Right,
+			onActivated = UseResult,
+			onPressedOutside = p1.onDismiss,
+			anchorRef = UseMeasurableRefResult
+		}),
+		modal = ReactModule.createElement("TextButton", {
+			Text = "",
+			BackgroundTransparency = 1,
+			Modal = true,
+			Size = UDim2.new(0, 0, 0, 0)
 		})
-	elseif UseStateResult == "reportAd" then
-		return ReactModule.createElement(ImmersiveBrandedAdReportAdDialogModule, {
-			immersiveBrandedAdId = p1.immersiveBrandedAdId,
-			onDismiss = p1.onDismiss
-		})
-	else
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			menu = ReactModule.createElement(Menu, {
-				isOpen = true,
-				items = UseMemoResult,
-				size = InputSize.Small,
-				side = PopoverSide.Right,
-				onActivated = UseResult,
-				onPressedOutside = p1.onDismiss,
-				anchorRef = UseMeasurableRefResult
-			}),
-			modal = ReactModule.createElement("TextButton", {
-				Text = "",
-				BackgroundTransparency = 1,
-				Modal = true,
-				Size = UDim2.new(0, 0, 0, 0)
-			})
-		})
-	end
+	})
 end

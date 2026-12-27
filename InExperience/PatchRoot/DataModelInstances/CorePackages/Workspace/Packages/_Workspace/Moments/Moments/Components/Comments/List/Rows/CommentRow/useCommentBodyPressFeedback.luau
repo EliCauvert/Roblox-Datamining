@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -10,48 +7,48 @@ local FFlagMomentsCommentRowRedesignModule = require(Moments.Flags.FFlagMomentsC
 local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleWithTransparency)
 local ControlState = FoundationModule.Enums.ControlState
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Data = { duration = 0.08, easingStyle = Enum.EasingStyle.Quad }
-local Data1 = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
+local config = { duration = 0.08, easingStyle = Enum.EasingStyle.Quad }
+local config1 = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
 
-local function isFadingState(Current): boolean --[[ Line: 32 | Recovered 2 calls inlined by the compiler ]]
+local function _(Hover): boolean
 	-- upvalues: ControlState (copy)
-	return Current == ControlState.Hover or Current == ControlState.Pressed
+	return Hover == ControlState.Hover or Hover == ControlState.Pressed
 end
 
 return function(p1, Current)
-	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), ControlState (copy), Data (copy), Data1 (copy), FFlagMomentsCommentRowRedesignModule (copy), GetColorStyleWithTransparencyModule (copy), isFadingState (copy)
+	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), ControlState (copy), config (copy), config1 (copy), FFlagMomentsCommentRowRedesignModule (copy), GetColorStyleWithTransparencyModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	local UseRefResult = ReactModule.useRef(ControlState.Default)
 	local UseRefResult1 = ReactModule.useRef(Current)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseRefResult1 (copy), Current (copy), UseRefResult (copy), ControlState (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), isFadingState (upval)
+		-- upvalues: UseRefResult1 (copy), Current (copy), UseRefResult (copy), ControlState (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval)
 		UseRefResult1.current = Current
-		local Current1: boolean = Current
+		local IsHoverMatch: boolean = Current
 		
-		if Current1 then
-			local Current2 = UseRefResult.current
-			Current1 = isFadingState(Current2)
+		if IsHoverMatch then
+			local Current1 = UseRefResult.current
+			IsHoverMatch = Current1 == ControlState.Hover or Current1 == ControlState.Pressed
 		end
-		UseAnimatedBindingResult2((ReactOtterModule.instant(if Current1 then 1 else 0)))
+		UseAnimatedBindingResult2((ReactOtterModule.instant(if IsHoverMatch then 1 else 0)))
 	end, { p1, Current })
 	local Default = if FFlagMomentsCommentRowRedesignModule then UseTokensResult.Color.Content.Default else UseTokensResult.Color.Content.Emphasis
 	
 	return {
 		onStateChanged = ReactModule.useCallback(function(Current)
-			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), ControlState (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Data (upval), Data1 (upval), isFadingState (upval)
+			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), ControlState (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), config1 (upval)
 			UseRefResult.current = Current
 			
 			if UseRefResult1.current then
-				local IsFadingState: boolean = isFadingState(Current)
-				UseAnimatedBindingResult2(ReactOtterModule.ease(if IsFadingState then 1 else 0, if IsFadingState then Data else Data1))
+				local IsCurrentMatch: boolean = Current == ControlState.Hover or Current == ControlState.Pressed
+				UseAnimatedBindingResult2(ReactOtterModule.ease(if IsCurrentMatch then 1 else 0, if IsCurrentMatch then config else config1))
 			end
 		end, { UseAnimatedBindingResult2 }),
 		textStyle = ReactModule.useMemo(function()
 			-- upvalues: UseAnimatedBindingResult (copy), GetColorStyleWithTransparencyModule (upval), Default (copy)
-			return UseAnimatedBindingResult:map(function(Scale: number)
+			return UseAnimatedBindingResult:map(function(p2: number)
 				-- upvalues: GetColorStyleWithTransparencyModule (upval), Default (upval)
-				return GetColorStyleWithTransparencyModule(Default, Scale * 0.4)
+				return GetColorStyleWithTransparencyModule(Default, p2 * 0.4)
 			end)
 		end, { UseAnimatedBindingResult, Default })
 	}

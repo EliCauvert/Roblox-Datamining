@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -92,8 +89,6 @@ function Container.render(p1)
 		render = function(p2)
 			-- upvalues: View (copy), p1 (copy), RoactModule (upval), UseInspectAndBuyPanelResult (copy), ScaledScreenSideOffset (copy), ThemeModule (upval), ScaledTopBarHeight (copy), Visible (copy), ConstantsModule (upval), GuiService (upval), OverlayModule (upval), ColorsModule (upval), CloseButtonModule (upval), InitialViewModule (upval), AssetDetailsModule (upval), LocalPlayerModel (copy), NoInventoryNoticeModule (upval)
 			local v1 = p2[View]
-			local ContainerSizeResult = v1.ContainerSize(p1.state.UiScale)
-			local ContainerPositionResult = v1.ContainerPosition(p1.state.UiScale)
 			
 			return RoactModule.createElement("ImageButton", {
 				Size = UDim2.new(1, if UseInspectAndBuyPanelResult then ScaledScreenSideOffset * -2 else 0, 1, if UseInspectAndBuyPanelResult then ThemeModule.DefaultCornerRadius.Offset else ScaledTopBarHeight),
@@ -115,8 +110,8 @@ function Container.render(p1)
 				Overlay = RoactModule.createElement(OverlayModule),
 				MainContainer = RoactModule.createElement("ImageButton", {
 					AnchorPoint = v1.ContainerAnchorPoint,
-					Size = ContainerSizeResult,
-					Position = ContainerPositionResult,
+					Size = v1.ContainerSize(p1.state.UiScale),
+					Position = v1.ContainerPosition(p1.state.UiScale),
 					BackgroundColor3 = ColorsModule.Carbon,
 					BorderSizePixel = 0,
 					Active = true,

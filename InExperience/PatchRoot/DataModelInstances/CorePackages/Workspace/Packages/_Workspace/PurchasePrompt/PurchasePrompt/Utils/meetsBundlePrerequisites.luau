@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Players = game:GetService("Players")
-local ConstantsModule = require(Parent.Misc.Constants)
 local PurchaseErrorModule = require(Parent.Enums.PurchaseError)
-local SaleLocationType = ConstantsModule.SaleLocationType
+local SaleLocationType = require(Parent.Misc.Constants).SaleLocationType
 
 local function isSoldInUniverse(SaleLocation, Value): boolean
 	-- upvalues: SaleLocationType (copy)
@@ -56,10 +52,12 @@ return function(p1, p2, p3, p4, p5)
 		return false, PurchaseErrorModule.NotEnoughRobux
 	end
 	if p1.itemRestrictions ~= nil then
-		for _, ItemRestriction in p1.itemRestrictions do
-			if ItemRestriction == "ThirteenPlus" then
+		for _, itemRestriction in p1.itemRestrictions do
+			if itemRestriction == "ThirteenPlus" then
 				if not Players.LocalPlayer:GetUnder13() then break end
 				return false, PurchaseErrorModule.Under13
+			else
+				continue
 			end
 		end
 	end

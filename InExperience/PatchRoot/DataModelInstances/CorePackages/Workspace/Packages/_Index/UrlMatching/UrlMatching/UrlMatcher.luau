@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local MatchAllRegexModule = require(script.Parent.matchAllRegex)
 local CryoModule = require(Parent.Cryo)
 local RegExpModule = require(Parent.RegExp)
@@ -9,7 +6,7 @@ local StringTrimFunction = require(Parent.StringUtilities).StringTrim
 local RegexModule = require(script.Parent.Regex)
 local _ = require(script.Parent.Types)
 local ConstantsModule = require(script.Parent.Constants)
-local Data = {
+local config = {
 	protocolStrict = false,
 	subdomainStrict = true,
 	pathPatterns = nil,
@@ -18,12 +15,12 @@ local Data = {
 	subdomainPatterns = { "www" },
 	domainsPatterns = { ConstantsModule.ANY_DOMAIN_PATTERN }
 }
-local Module = {}
-Module.__index = Module
+local UrlMatcherModule = {}
+UrlMatcherModule.__index = UrlMatcherModule
 
-function Module.new(p1)
-	-- upvalues: CryoModule (copy), Data (copy), RegexModule (copy), ConstantsModule (copy), RegExpModule (copy), Module (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1 or {})
+function UrlMatcherModule.new(p1)
+	-- upvalues: CryoModule (copy), config (copy), RegexModule (copy), ConstantsModule (copy), RegExpModule (copy), UrlMatcherModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1 or {})
 	local Text = RegexModule.oneOf(UnionResult.protocolPatterns) .. RegexModule.COLON .. RegexModule.SLASH .. RegexModule.SLASH
 	local OneOfResult = RegexModule.oneOf({
 		RegexModule.negativeLookbehind(RegexModule.ALPHANUMERIC),
@@ -31,60 +28,54 @@ function Module.new(p1)
 	})
 	local NegativeLookaheadResult = RegexModule.negativeLookahead(Text)
 	local Text1 = RegexModule.oneOf(UnionResult.subdomainPatterns) .. RegexModule.DOT
-	local OneOfResult1 = RegexModule.oneOf(UnionResult.domainsPatterns)
-	local OneOfResult2 = if UnionResult.pathPatterns == nil then "" else RegexModule.oneOf(UnionResult.pathPatterns)
-	local Text2 = RegexModule.zeroOrMore({
-		RegexModule.SLASH .. RegexModule.oneOrMore(NegativeLookaheadResult .. ConstantsModule.PATH_CHAR)
-	}) .. RegexModule.zeroOrOneOf(RegexModule.SLASH)
-	local ZeroOrOneOfResult = RegexModule.zeroOrOneOf(RegexModule.QUESTION .. RegexModule.zeroOrMore(NegativeLookaheadResult .. ConstantsModule.QUERY_CHAR))
-	local ZeroOrOneOfResult1 = RegexModule.zeroOrOneOf(RegexModule.HASH .. RegexModule.zeroOrMore(NegativeLookaheadResult .. ConstantsModule.FRAGMENT_CHAR))
-	local OneOfResult3 = RegexModule.oneOf({
-		RegexModule.lookahead(Text),
-		RegexModule.negativeLookahead(RegexModule.ALPHANUMERIC),
-		RegexModule.STRING_END
-	})
-	local Data1 = {
-		_urlPattern = RegExpModule(RegexModule.capture(if UnionResult.protocolStrict then Text else OneOfResult) .. RegexModule.capture(if UnionResult.subdomainStrict then RegexModule.oneOf(Text1) else RegexModule.zeroOrOneOf(Text1)) .. RegexModule.capture(OneOfResult1) .. RegexModule.capture(RegexModule.capture(OneOfResult2) .. Text2) .. RegexModule.capture(ZeroOrOneOfResult) .. RegexModule.capture(ZeroOrOneOfResult1) .. OneOfResult3, "m"),
+	local config1 = {
+		_urlPattern = RegExpModule(RegexModule.capture(if UnionResult.protocolStrict then Text else OneOfResult) .. RegexModule.capture(if UnionResult.subdomainStrict then RegexModule.oneOf(Text1) else RegexModule.zeroOrOneOf(Text1)) .. RegexModule.capture((RegexModule.oneOf(UnionResult.domainsPatterns))) .. RegexModule.capture(RegexModule.capture(if UnionResult.pathPatterns == nil then "" else RegexModule.oneOf(UnionResult.pathPatterns)) .. (RegexModule.zeroOrMore({
+			RegexModule.SLASH .. RegexModule.oneOrMore(NegativeLookaheadResult .. ConstantsModule.PATH_CHAR)
+		}) .. RegexModule.zeroOrOneOf(RegexModule.SLASH))) .. RegexModule.capture((RegexModule.zeroOrOneOf(RegexModule.QUESTION .. RegexModule.zeroOrMore(NegativeLookaheadResult .. ConstantsModule.QUERY_CHAR)))) .. RegexModule.capture((RegexModule.zeroOrOneOf(RegexModule.HASH .. RegexModule.zeroOrMore(NegativeLookaheadResult .. ConstantsModule.FRAGMENT_CHAR)))) .. RegexModule.oneOf({
+			RegexModule.lookahead(Text),
+			RegexModule.negativeLookahead(RegexModule.ALPHANUMERIC),
+			RegexModule.STRING_END
+		}), "m"),
 		_trimPunctuation = UnionResult.trimPunctuation,
-		match = Module.match
+		match = UrlMatcherModule.match
 	}
-	setmetatable(Data1, Module)
+	setmetatable(config1, UrlMatcherModule)
 	
-	return Data1
+	return config1
 end
 
-function Module.default()
-	-- upvalues: Module (copy), Data (copy)
-	return Module.new(Data)
+function UrlMatcherModule.default()
+	-- upvalues: UrlMatcherModule (copy), config (copy)
+	return UrlMatcherModule.new(config)
 end
 
-function Module.match(p1, Text)
+function UrlMatcherModule.match(p1, Text)
 	-- upvalues: MatchAllRegexModule (copy), StringTrimFunction (copy)
 	local List = {}
-	local A = 0
+	local v1 = 0
 	local Success, Result = pcall(function()
-		-- upvalues: MatchAllRegexModule (upval), Text (copy), p1 (copy), A (ref), StringTrimFunction (upval), List (copy)
-		for _, Value in MatchAllRegexModule(Text:lower(), p1._urlPattern) do
-			local NewIndex = A + Value.index
-			local NewIndexDelta = NewIndex + #Value.matchedText - 1
-			A = NewIndexDelta
+		-- upvalues: MatchAllRegexModule (upval), Text (copy), p1 (copy), v1 (ref), StringTrimFunction (upval), List (copy)
+		for _, value in MatchAllRegexModule(Text:lower(), p1._urlPattern) do
+			local NewIndex = v1 + value.index
+			local NewIndexDelta = NewIndex + #value.matchedText - 1
+			v1 = NewIndexDelta
 			
-			if p1._trimPunctuation and not Value.matchedText:match("%b()$") then
-				local MatchedText = StringTrimFunction(Value.matchedText, "%?%.%!%,%;%:%(%)", { right = true })
+			if p1._trimPunctuation and not value.matchedText:match("%b()$") then
+				local MatchedText = StringTrimFunction(value.matchedText, "%?%.%!%,%;%:%(%)", { right = true })
 				
-				if MatchedText ~= Value.matchedText then
-					Value = MatchAllRegexModule(MatchedText, p1._urlPattern)[1]
+				if MatchedText ~= value.matchedText then
+					value = MatchAllRegexModule(MatchedText, p1._urlPattern)[1]
 				end
 				NewIndexDelta = NewIndex + #MatchedText - 1
 			end
-			local Unpacked, Unpacked2, Unpacked3, Unpacked4, Unpacked5, Unpacked6, Unpacked7 = unpack(Value.capturedGroups)
+			local Unpacked, Unpacked2, Unpacked3, Unpacked4, Unpacked5, Unpacked6, Unpacked7 = unpack(value.capturedGroups)
 			local Segment: string = Text:sub(NewIndex, NewIndexDelta)
-			local B = #Unpacked + 1 + #Unpacked2 + #Unpacked3
-			local C = B + #Unpacked4
-			local D = C + #Unpacked6
-			local Segment1: string = Segment:sub(B, C - 1)
-			local Segment2: string = Segment:sub(C, D - 1)
-			local Segment3: string = Segment:sub(D, D + #Unpacked7 - 1)
+			local v2 = #Unpacked + 1 + #Unpacked2 + #Unpacked3
+			local v3 = v2 + #Unpacked4
+			local v4 = v3 + #Unpacked6
+			local Segment1: string = Segment:sub(v2, v3 - 1)
+			local Segment2: string = Segment:sub(v3, v4 - 1)
+			local Segment3: string = Segment:sub(v4, v4 + #Unpacked7 - 1)
 			table.insert(List, {
 				startIndex = NewIndex,
 				endIndex = NewIndexDelta,
@@ -112,4 +103,4 @@ function Module.match(p1, Text)
 	end
 end
 
-return Module
+return UrlMatcherModule

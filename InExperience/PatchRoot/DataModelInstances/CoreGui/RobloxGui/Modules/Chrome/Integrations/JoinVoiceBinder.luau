@@ -1,20 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local ReactModule = require(CorePackages.Packages.React)
 local SignalsModule = require(CorePackages.Packages.Signals)
 local Default = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 local CrossExperienceVoiceModule = require(CorePackages.Workspace.Packages.CrossExperienceVoice)
-local CrossExperienceModule = require(CorePackages.Workspace.Packages.CrossExperience)
 local ServiceModule = if require(CorePackages.Workspace.Packages.Chrome).Enabled() then require(Chrome.ChromeShared.Service) else nil
-local IsVoiceFocusedFunction = CrossExperienceModule.Utils.isVoiceFocused
+local IsVoiceFocusedFunction = require(CorePackages.Workspace.Packages.CrossExperience).Utils.isVoiceFocused
 local UseIsVoiceFocusedFunction = CrossExperienceVoiceModule.Hooks.useIsVoiceFocused
 local UseIsVoiceConnectingFunction = CrossExperienceVoiceModule.Hooks.useIsVoiceConnecting
 local ConstantsModule = require(RobloxGui.Modules.VoiceChat.Constants)
-local VoiceJoinProgress = ConstantsModule.VOICE_JOIN_PROGRESS
+local VOICEJOINPROGRESS = ConstantsModule.VOICE_JOIN_PROGRESS
 local PromptTypeModule = require(RobloxGui.Modules.VoiceChatPrompt.PromptType)
 local GetFFlagIntegratePhoneUpsellJoinVoiceFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagIntegratePhoneUpsellJoinVoice
 local FFlagVoiceRewarmTelemetry = require(CorePackages.Workspace.Packages.SharedFlags).FFlagVoiceRewarmTelemetry
@@ -37,26 +33,26 @@ local function _(Callback)
 	end
 end
 
-local function v17()
+local function v16()
 	-- upvalues: Default (copy), FFlagVoiceRewarmTelemetry (copy)
 	Default:reportJoinVoiceUpsellEvent("Shown", if FFlagVoiceRewarmTelemetry then Default.joinVoiceButtonContext else nil)
 end
 
-local Enabled = false
+local v1 = false
 
-local function v19(...)
-	-- upvalues: Enabled (ref), v17 (copy)
-	if Enabled then
+local function v18(...)
+	-- upvalues: v1 (ref), v16 (copy)
+	if v1 then
 		return nil
 	else
-		Enabled = true
+		v1 = true
 		
-		return v17(...)
+		return v16(...)
 	end
 end
 
 return function()
-	-- upvalues: UseIsVoiceFocusedFunction (copy), UseIsVoiceConnectingFunction (copy), ReactModule (copy), ServiceModule (copy), FFlagProactiveVoiceRestrictionsUFR (copy), Default (copy), v19 (copy), FFlagVoiceRewarmGrafanaMetricsModule (copy), GetFFlagIntegratePhoneUpsellJoinVoiceFunction (copy), IsVoiceFocusedFunction (copy), VoiceJoinProgress (copy), ConstantsModule (copy), PromptTypeModule (copy), SignalsModule (copy), FFlagAgeCheckJoinIntentUnmutes (copy)
+	-- upvalues: UseIsVoiceFocusedFunction (copy), UseIsVoiceConnectingFunction (copy), ReactModule (copy), ServiceModule (copy), FFlagProactiveVoiceRestrictionsUFR (copy), Default (copy), v18 (copy), FFlagVoiceRewarmGrafanaMetricsModule (copy), GetFFlagIntegratePhoneUpsellJoinVoiceFunction (copy), IsVoiceFocusedFunction (copy), VOICEJOINPROGRESS (copy), ConstantsModule (copy), PromptTypeModule (copy), SignalsModule (copy), FFlagAgeCheckJoinIntentUnmutes (copy)
 	local UseIsVoiceFocusedResult = UseIsVoiceFocusedFunction()
 	local UseIsVoiceConnectingResult = UseIsVoiceConnectingFunction()
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -68,7 +64,7 @@ return function()
 		return if ServiceModule then ServiceModule:integrations().join_voice else nil
 	end, {})
 	local UseResult = ReactModule.useCallback(function(Available)
-		-- upvalues: UseMemoResult1 (copy), ServiceModule (upval), FFlagProactiveVoiceRestrictionsUFR (upval), Default (upval), UseIsVoiceFocusedResult (copy), v19 (upval), FFlagVoiceRewarmGrafanaMetricsModule (upval)
+		-- upvalues: UseMemoResult1 (copy), ServiceModule (upval), FFlagProactiveVoiceRestrictionsUFR (upval), Default (upval), UseIsVoiceFocusedResult (copy), v18 (upval), FFlagVoiceRewarmGrafanaMetricsModule (upval)
 		if not UseMemoResult1 or not ServiceModule then return end
 		if FFlagProactiveVoiceRestrictionsUFR and Default:GetVoiceRestrictionState(false) ~= "normal" then
 			UseMemoResult1.availability:unavailable()
@@ -77,12 +73,14 @@ return function()
 		end
 		if not UseIsVoiceFocusedResult then
 			if Available == ServiceModule.AvailabilitySignal.Available then
-				v19()
+				v18()
 				
 				if FFlagVoiceRewarmGrafanaMetricsModule then
 					Default:reportVoiceRewarmShown()
 				end
 				UseMemoResult1.availability:available()
+				
+				return
 			elseif Available == ServiceModule.AvailabilitySignal.Unavailable then
 				UseMemoResult1.availability:unavailable()
 			end
@@ -106,7 +104,7 @@ return function()
 		end
 	end, { UseMemoResult1, UseMemoResult })
 	local UseResult2 = ReactModule.useCallback(function(Idle)
-		-- upvalues: UseMemoResult1 (copy), FFlagProactiveVoiceRestrictionsUFR (upval), Default (upval), UseMemoResult (copy), IsVoiceFocusedFunction (upval), VoiceJoinProgress (upval), UseResult1 (copy), ConstantsModule (upval), PromptTypeModule (upval)
+		-- upvalues: UseMemoResult1 (copy), FFlagProactiveVoiceRestrictionsUFR (upval), Default (upval), UseMemoResult (copy), IsVoiceFocusedFunction (upval), VOICEJOINPROGRESS (upval), UseResult1 (copy), ConstantsModule (upval), PromptTypeModule (upval)
 		if not UseMemoResult1 then return end
 		if FFlagProactiveVoiceRestrictionsUFR and Default:GetVoiceRestrictionState(false) ~= "normal" then
 			UseMemoResult1.availability:unavailable()
@@ -118,12 +116,12 @@ return function()
 			
 			return
 		end
-		if Idle == VoiceJoinProgress.Idle then
+		if Idle == VOICEJOINPROGRESS.Idle then
 			UseResult1()
 			
 			return
 		end
-		if Idle == VoiceJoinProgress.Joined then
+		if Idle == VOICEJOINPROGRESS.Joined then
 			UseMemoResult1.availability:unavailable()
 			
 			if Default.inExpUpsellEntrypoint == ConstantsModule.IN_EXP_UPSELL_ENTRYPOINTS.JOIN_VOICE then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local _ = require(script.Parent.ProfilerDataFormatV2)
 local ProfilerUtilModule = require(script.Parent.ProfilerUtil)
 local GetDurationsFunction = ProfilerUtilModule.getDurations
@@ -32,14 +29,13 @@ function ProfilerView.renderChildren(p1)
 	local ShowGC = p1.props.showGC
 	local GcFunctionOffsets = p1.props.gcFunctionOffsets
 	local SessionLengthRatio = if p1.props.average > 0 and p1.props.sessionLength then p1.props.sessionLength / 1000 / p1.props.average else 1
-	
-	for FunctionId, Function in ipairs(Data.Functions) do
-		if (#SearchFilter <= 0 or SearchFilter[FunctionId]) and (ShowPlugins or not GetPluginFlagFunction(Data, Function)) then
+	for FunctionId, _function in ipairs(Data.Functions) do
+		if (#SearchFilter <= 0 or SearchFilter[FunctionId]) and (ShowPlugins or not GetPluginFlagFunction(Data, _function)) then
 			Elements[FunctionId] = RoactModule.createElement(ProfilerFunctionViewEntryModule, {
-				layoutOrder = (Durations - Function.TotalDuration) * 1000000,
+				layoutOrder = (Durations - _function.TotalDuration) * 1000000,
 				data = Data,
 				functionId = FunctionId,
-				nodeName = Function.Name,
+				nodeName = _function.Name,
 				average = SessionLengthRatio,
 				gcOffset = if ShowGC then nil else GcFunctionOffsets[FunctionId],
 				percentageRatio = if p1.props.showAsPercentages then Durations / 100 else nil

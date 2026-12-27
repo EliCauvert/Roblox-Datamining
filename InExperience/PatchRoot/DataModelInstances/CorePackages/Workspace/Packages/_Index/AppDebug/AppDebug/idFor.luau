@@ -1,20 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Count = 1
-local Meta = setmetatable({}, { __mode = "k" })
+﻿local Count = 1
+local self = setmetatable({}, { __mode = "k" })
 
 return function(Key)
-	-- upvalues: Meta (copy), Count (ref)
+	-- upvalues: self (copy), Count (ref)
 	if Key == nil then
 		return 0
 	end
-	local Entry = Meta[Key]
+	local SelfEntry = self[Key]
 	
-	if not Entry then
-		Entry = Count
+	if not SelfEntry then
+		SelfEntry = Count
 		Count += 1
-		Meta[Key] = Entry
+		self[Key] = SelfEntry
 	end
-	return Entry
+	return SelfEntry
 end

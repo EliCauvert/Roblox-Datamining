@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local ArgCheckModule = require(script:FindFirstAncestor("DiscoveryAnalytics").Parent.ArgCheck)
-local Map = {
+﻿local ArgCheckModule = require(script:FindFirstAncestor("DiscoveryAnalytics").Parent.ArgCheck)
+local config = {
 	[Enum.SwipeDirection.Up] = "up",
 	[Enum.SwipeDirection.Right] = "right",
 	[Enum.SwipeDirection.Down] = "down",
@@ -10,14 +7,14 @@ local Map = {
 }
 
 return function(p1, p2, Elt, p3, Cstm)
-	-- upvalues: ArgCheckModule (copy), Map (copy)
+	-- upvalues: ArgCheckModule (copy), config (copy)
 	ArgCheckModule.isType(p2, "string", "eventContext")
 	ArgCheckModule.isType(Elt, "string", "elementName")
-	local Data = { elt = Elt, dir = Map[p3] }
+	local config1 = { elt = Elt, dir = config[p3] }
 	
 	if Cstm ~= nil then
 		ArgCheckModule.isType(Cstm, "string", "extraData")
-		Data.cstm = Cstm
+		config1.cstm = Cstm
 	end
-	p1:setRBXEventStream(p2, "touchSwipe", Data)
+	p1:setRBXEventStream(p2, "touchSwipe", config1)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AdService = game:GetService("AdService")
+﻿local AdService = game:GetService("AdService")
 local CoreGui = game:GetService("CoreGui")
 local v1 = script
 local Parent = v1.Parent
@@ -26,10 +23,10 @@ return {
 		
 		function AdService.onDemandVideoPlayInUI(p1)
 			-- upvalues: Root (copy), AdService (upval), ReactModule (upval), BaseComponentModule (upval), AdPlayerComponentModule (upval)
-			local function onVideoCompleted(ShowCompleted) --[[ Line: 33 | Recovered 2 calls inlined by the compiler ]]
+			local function _(Result)
 				-- upvalues: Root (upval), AdService (upval), p1 (copy)
 				Root:render(nil)
-				AdService:OnDemandVideoCompleteFromUI(ShowCompleted, p1.encryptedAdTrackingData, p1.encryptionMetadata, p1.rewardDetails)
+				AdService:OnDemandVideoCompleteFromUI(Result, p1.encryptedAdTrackingData, p1.encryptionMetadata, p1.rewardDetails)
 			end
 			
 			local BindableEvent = Instance.new("BindableEvent")
@@ -47,14 +44,16 @@ return {
 						end
 					end,
 					onCancel = function()
-						-- upvalues: Root (upval), AdService (upval), p1 (copy), onVideoCompleted (copy)
+						-- upvalues: Root (upval), AdService (upval), p1 (copy)
 						local ShowInterrupted = Enum.ShowAdResult.ShowInterrupted
-						onVideoCompleted(ShowInterrupted)
+						Root:render(nil)
+						AdService:OnDemandVideoCompleteFromUI(ShowInterrupted, p1.encryptedAdTrackingData, p1.encryptionMetadata, p1.rewardDetails)
 					end,
 					onComplete = function()
-						-- upvalues: Root (upval), AdService (upval), p1 (copy), onVideoCompleted (copy)
+						-- upvalues: Root (upval), AdService (upval), p1 (copy)
 						local ShowCompleted = Enum.ShowAdResult.ShowCompleted
-						onVideoCompleted(ShowCompleted)
+						Root:render(nil)
+						AdService:OnDemandVideoCompleteFromUI(ShowCompleted, p1.encryptedAdTrackingData, p1.encryptionMetadata, p1.rewardDetails)
 					end,
 					showWhyThisAd = function()
 						-- upvalues: AdService (upval)

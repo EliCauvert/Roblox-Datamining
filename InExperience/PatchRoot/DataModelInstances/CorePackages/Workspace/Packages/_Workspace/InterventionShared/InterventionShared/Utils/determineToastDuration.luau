@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local NewResult = require(script:FindFirstAncestor("InterventionShared").Parent.RobloxAppLocales).Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
-local List = {
+﻿local NewResult = require(script:FindFirstAncestor("InterventionShared").Parent.RobloxAppLocales).Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
+local list = {
 	{
 		threshold = 1380,
 		unit = 1440,
@@ -24,17 +21,17 @@ local List = {
 }
 
 return function(p1)
-	-- upvalues: List (copy), NewResult (copy)
+	-- upvalues: list (copy), NewResult (copy)
 	local FormatResult = ""
 	
-	for _, Value in List do
-		if Value.threshold <= p1 then
-			local CeiledUnit = math.ceil(p1 / Value.unit)
+	for _, value in list do
+		if value.threshold <= p1 then
+			local Ceiled = math.ceil(p1 / value.unit)
 			
-			if CeiledUnit == 1 then
-				return (NewResult:Format(Value.headingSingle))
+			if Ceiled == 1 then
+				return (NewResult:Format(value.headingSingle))
 			else
-				FormatResult = NewResult:Format(Value.headingPlural, { number = CeiledUnit })
+				FormatResult = NewResult:Format(value.headingPlural, { number = Ceiled })
 				
 				return FormatResult
 			end

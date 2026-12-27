@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
+﻿local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
 local DependenciesModule = require(CrossExperienceVoice.dependencies)
 local Players = game:GetService("Players")
 local AnalyticsModule = require(CrossExperienceVoice.Analytics)
@@ -9,38 +6,38 @@ local FlagsModule = require(CrossExperienceVoice.Flags)
 local LoggingProtocol = DependenciesModule.LoggingProtocol
 local CrossExperience = DependenciesModule.CrossExperience
 local GetMemStorageKeyFunction = CrossExperience.Utils.getMemStorageKey
-local Module = {}
-Module.__index = Module
-local CevJoinAttemptIdKey = CrossExperience.Constants.CEV_JOIN_ATTEMPT_ID_KEY
+local CrossExperienceVoiceAnalyticsModule = {}
+CrossExperienceVoiceAnalyticsModule.__index = CrossExperienceVoiceAnalyticsModule
+local CEVJOINATTEMPTIDKEY = CrossExperience.Constants.CEV_JOIN_ATTEMPT_ID_KEY
 
-function Module.new()
-	-- upvalues: AnalyticsModule (copy), Module (copy)
-	local Config = {
+function CrossExperienceVoiceAnalyticsModule.new()
+	-- upvalues: AnalyticsModule (copy), CrossExperienceVoiceAnalyticsModule (copy)
+	local config = {
 		previousStatus = nil,
 		isInitialized = false,
 		eventManager = nil,
 		connections = {},
 		analytics = AnalyticsModule.Analytics()
 	}
-	setmetatable(Config, Module)
+	setmetatable(config, CrossExperienceVoiceAnalyticsModule)
 	
-	return Config
+	return config
 end
 
-function Module:initialize(EventManager)
+function CrossExperienceVoiceAnalyticsModule:initialize(EventManager)
 	self.eventManager = EventManager
 	self.isInitialized = true
 end
 
-function Module:fireCEVAnalyticsEvent(PartyVoiceStateChanged, p1)
-	-- upvalues: GetMemStorageKeyFunction (copy), CevJoinAttemptIdKey (copy)
-	local p2 = p1 or {}
-	p2.cevJoinAttemptId = GetMemStorageKeyFunction(CevJoinAttemptIdKey)
-	p2.clientTimeStamp = os.time()
-	self.analytics.fireAnalyticsEvent(PartyVoiceStateChanged, p2)
+function CrossExperienceVoiceAnalyticsModule:fireCEVAnalyticsEvent(PartyVoiceStateChanged, p1)
+	-- upvalues: GetMemStorageKeyFunction (copy), CEVJOINATTEMPTIDKEY (copy)
+	local P4 = p1 or {}
+	P4.cevJoinAttemptId = GetMemStorageKeyFunction(CEVJOINATTEMPTIDKEY)
+	P4.clientTimeStamp = os.time()
+	self.analytics.fireAnalyticsEvent(PartyVoiceStateChanged, P4)
 end
 
-function Module:logPartyVoiceTimeout(p1)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceTimeout(p1)
 	-- upvalues: AnalyticsModule (copy), CrossExperience (copy), Players (copy)
 	if self.isInitialized then
 		self:fireCEVAnalyticsEvent(AnalyticsModule.EventNames.PartyVoiceStateChanged, {
@@ -49,10 +46,12 @@ function Module:logPartyVoiceTimeout(p1)
 			previousStatus = self.previousStatus or "",
 			userId = if Players.LocalPlayer then Players.LocalPlayer.UserId else 0
 		})
+		
+		return
 	end
 end
 
-function Module:logPartyVoiceStatusChanged(p1, p2, p3)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceStatusChanged(p1, p2, p3)
 	-- upvalues: FlagsModule (copy), AnalyticsModule (copy)
 	if not self.isInitialized then return end
 	if self.previousStatus ~= p1.status then
@@ -94,7 +93,7 @@ function Module:logPartyVoiceStatusChanged(p1, p2, p3)
 	self.previousStatus = p1.status
 end
 
-function Module:logPartyVoiceConnectedState(p1, p2, p3)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceConnectedState(p1, p2, p3)
 	-- upvalues: FlagsModule (copy), AnalyticsModule (copy)
 	if not self.isInitialized then return end
 	if FlagsModule.FFlagPartyVoiceLogActiveDM then
@@ -125,7 +124,7 @@ function Module:logPartyVoiceConnectedState(p1, p2, p3)
 	self:logLaunchFlowEndEvent()
 end
 
-function Module:logPartyVoiceJoinAttempt(p1)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceJoinAttempt(p1)
 	-- upvalues: FlagsModule (copy), AnalyticsModule (copy)
 	if not self.isInitialized then return end
 	if FlagsModule.FFlagPartyVoiceLogActiveDM then
@@ -148,17 +147,17 @@ function Module:logPartyVoiceJoinAttempt(p1)
 	self:logLaunchFlowBeginEvent()
 end
 
-function Module:logLaunchFlowBeginEvent()
+function CrossExperienceVoiceAnalyticsModule:logLaunchFlowBeginEvent()
 	-- upvalues: LoggingProtocol (copy)
 	LoggingProtocol.default:logEvent("party_voice_launch_flow_begin")
 end
 
-function Module:logLaunchFlowEndEvent()
+function CrossExperienceVoiceAnalyticsModule:logLaunchFlowEndEvent()
 	-- upvalues: LoggingProtocol (copy)
 	LoggingProtocol.default:logEvent("party_voice_launch_flow_end")
 end
 
-function Module:logPartyVoiceJoinFailure(PartyId, p1, p2)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceJoinFailure(PartyId, p1, p2)
 	-- upvalues: AnalyticsModule (copy)
 	if self.isInitialized then
 		self:fireCEVAnalyticsEvent(AnalyticsModule.EventNames.PartyVoiceJoinFailure, {
@@ -166,48 +165,60 @@ function Module:logPartyVoiceJoinFailure(PartyId, p1, p2)
 			errorMessage = p1 or "",
 			userId = p2 or 0
 		})
+		
+		return
 	end
 end
 
-function Module:logPartyVoiceUnmuteParticipant(PartyId, p1)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceUnmuteParticipant(PartyId, p1)
 	-- upvalues: AnalyticsModule (copy)
 	if self.isInitialized then
 		self:fireCEVAnalyticsEvent(AnalyticsModule.EventNames.PartyVoiceUnmuteParticipant, { partyId = PartyId, userId = p1 or 0 })
+		
+		return
 	end
 end
 
-function Module:logPartyVoiceMuteParticipant(PartyId, p1)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceMuteParticipant(PartyId, p1)
 	-- upvalues: AnalyticsModule (copy)
 	if self.isInitialized then
 		self:fireCEVAnalyticsEvent(AnalyticsModule.EventNames.PartyVoiceMuteParticipant, { partyId = PartyId, userId = p1 or 0 })
+		
+		return
 	end
 end
 
-function Module:logPartyVoiceBlockParticipant(PartyId, p1)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceBlockParticipant(PartyId, p1)
 	-- upvalues: AnalyticsModule (copy)
 	if self.isInitialized then
 		self:fireCEVAnalyticsEvent(AnalyticsModule.EventNames.PartyVoiceBlockParticipant, { partyId = PartyId, userId = p1 or 0 })
+		
+		return
 	end
 end
 
-function Module:logPartyVoiceUnblockParticipant(PartyId, p1)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceUnblockParticipant(PartyId, p1)
 	-- upvalues: AnalyticsModule (copy)
 	if self.isInitialized then
 		self:fireCEVAnalyticsEvent(AnalyticsModule.EventNames.PartyVoiceUnblockParticipant, { partyId = PartyId, userId = p1 or 0 })
+		
+		return
 	end
 end
 
-function Module:logPartyVoiceOnCrossExperienceStartedSignalReceived(HasExperienceStarted, IsActiveDM)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceOnCrossExperienceStartedSignalReceived(HasExperienceStarted, IsActiveDM)
 	-- upvalues: AnalyticsModule (copy)
 	if self.isInitialized then
 		self:fireCEVAnalyticsEvent(AnalyticsModule.EventNames.PartyVoiceOnCrossExperienceStartedSignalReceived, {
 			hasExperienceStarted = HasExperienceStarted,
 			isActiveDM = IsActiveDM
 		})
+		
+		return
 	end
 end
 
-function Module:logPartyVoiceStateChangeHandlerRun(IsActiveDM, p1)
+function CrossExperienceVoiceAnalyticsModule:logPartyVoiceStateChangeHandlerRun(IsActiveDM, p1)
 	-- upvalues: AnalyticsModule (copy)
 	if self.isInitialized then
 		self:fireCEVAnalyticsEvent(AnalyticsModule.EventNames.PartyVoiceStateChangeHandlerRun, {
@@ -215,13 +226,15 @@ function Module:logPartyVoiceStateChangeHandlerRun(IsActiveDM, p1)
 			status = p1.status,
 			detail = p1.detail or ""
 		})
+		
+		return
 	end
 end
 
-function Module:reset()
+function CrossExperienceVoiceAnalyticsModule:reset()
 	self.previousStatus = nil
 end
 
-Module.default = Module.new()
+CrossExperienceVoiceAnalyticsModule.default = CrossExperienceVoiceAnalyticsModule.new()
 
-return Module
+return CrossExperienceVoiceAnalyticsModule

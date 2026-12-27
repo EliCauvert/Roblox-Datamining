@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("GameTile").Parent
+﻿local Parent = script:FindFirstAncestor("GameTile").Parent
 local ReactModule = require(Parent.React)
 local OtterModule = require(Parent.Otter)
 
@@ -26,17 +23,17 @@ function ZoomAnimatedFrame(p1)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		Position = UseBindingResult:map(function(A: number): UDim2
+		Position = UseBindingResult:map(function(p2: number): UDim2
 			-- upvalues: p1 (copy)
-			local B = if A > 0.9 then 1 else A
+			local v1 = if p2 > 0.9 then 1 else p2
 			
-			return UDim2.fromOffset(-p1.expansionOffsetX * B / 2, -p1.expansionOffsetTop * B)
+			return UDim2.fromOffset(-p1.expansionOffsetX * v1 / 2, -p1.expansionOffsetTop * v1)
 		end),
-		Size = UseBindingResult:map(function(A: number): UDim2
+		Size = UseBindingResult:map(function(p2: number): UDim2
 			-- upvalues: p1 (copy)
-			local B = if A > 0.9 then 1 else A
+			local v1 = if p2 > 0.9 then 1 else p2
 			
-			return UDim2.new(1, p1.expansionOffsetX * B, 1, p1.expansionOffsetTop * B + p1.expansionOffsetBottom * B)
+			return UDim2.new(1, p1.expansionOffsetX * v1, 1, p1.expansionOffsetTop * v1 + p1.expansionOffsetBottom * v1)
 		end)
 	}, p1.children)
 end

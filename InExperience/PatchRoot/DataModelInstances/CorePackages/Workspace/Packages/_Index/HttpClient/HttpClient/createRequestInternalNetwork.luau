@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.types)
 local FFlagHttpClientMrRouterHeadersModule = require(script.Parent.Flags.FFlagHttpClientMrRouterHeaders)
 local MrRouterHeadersModule = if FFlagHttpClientMrRouterHeadersModule then require(script:FindFirstAncestor("HttpClient").Parent.MrRouterHeaders) else nil
@@ -10,12 +7,12 @@ local function toLowerKeyedHeaders(Headers)
 	if typeof(Headers) ~= "table" then
 		return nil
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Header in Headers do
-		T[tostring(i):lower()] = tostring(Header)
+	for i, header in Headers do
+		t[tostring(i):lower()] = tostring(header)
 	end
-	return T
+	return t
 end
 
 return function(p1)
@@ -45,11 +42,11 @@ return function(p1)
 					if typeof(p4.Stats) == "table" then
 						Stats = {}
 						
-						for i, Stat in p4.Stats do
-							if typeof(i) == "string" and typeof(Stat) == "number" then
-								Stats[i] = Stat
-							elseif i == "WasRequestRetried" and typeof(Stat) == "boolean" then
-								Stats[i] = if Stat then 1 else 0
+						for i, stat in p4.Stats do
+							if typeof(i) == "string" and typeof(stat) == "number" then
+								Stats[i] = stat
+							elseif i == "WasRequestRetried" and typeof(stat) == "boolean" then
+								Stats[i] = if stat then 1 else 0
 							end
 						end
 					end
@@ -61,8 +58,12 @@ return function(p1)
 						stats = Stats,
 						wasTransportFailure = if TransportFailuresAsResponses then not p3 else nil
 					})
+					
+					return
 				elseif TransportFailuresAsResponses then
 					Callback(false, (tostring(p4 or "RequestInternal failed")))
+					
+					return
 				else
 					Callback(false, (tostring(p4 and p4.StatusMessage or "RequestInternal failed")))
 				end
@@ -76,6 +77,8 @@ return function(p1)
 						-- upvalues: RequestInternalResult (upval)
 						RequestInternalResult:Cancel()
 					end)
+					
+					return
 				end
 			end
 		end

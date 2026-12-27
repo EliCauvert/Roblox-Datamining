@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("SocialExperienceJoin").Parent.SocialLuaAnalytics)
+﻿local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("SocialExperienceJoin").Parent.SocialLuaAnalytics)
 local Contexts = SocialLuaAnalyticsModule.Analytics.Enums.Contexts
 local EventTypes = SocialLuaAnalyticsModule.Analytics.Enums.EventTypes
 local SubPages = SocialLuaAnalyticsModule.Analytics.Enums.SubPages

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local UserInputService = game:GetService("UserInputService")
 local SetPurchaseFlowModule = require(PurchasePrompt.Actions.SetPurchaseFlow)
@@ -47,7 +44,7 @@ local SelectPriceModule = require(PurchasePrompt.Selectors.selectPrice)
 local _ = require(Parent.RobloxSubscriptionPurchaseApp)
 local SetRobloxSubscriptionProductsModule = require(PurchasePrompt.Actions.SetRobloxSubscriptionProducts)
 local SelectCartPricingOverrideModule = require(PurchasePrompt.Selectors.selectCartPricingOverride)
-local List = {
+local list = {
 	ABTestModule,
 	AnalyticsModule,
 	ExternalSettingsModule,
@@ -60,6 +57,8 @@ local function handleSuccessfulUpsellSuggestions(p1, p2)
 	if HasPendingRequestModule(p1:getState()) then
 		p1:dispatch(PromptNativeUpsellSuggestionsModule(p2.products, 1, p2.virtualItemBadgeType, p2.experimentVariant))
 		p1:dispatch(SendCounterModule(CounterModule.UpsellModalShown))
+		
+		return
 	end
 end
 
@@ -69,6 +68,8 @@ local function handleFailedUpsellProduct(p1, _)
 	if p1:getState().purchaseFlow == PurchaseFlowModule.LargeRobuxUpsell then
 		p1:dispatch(SetPromptStateModule(PromptStateModule.LargeRobuxUpsell))
 		p1:dispatch(SendCounterModule(CounterModule.UpsellModalShown))
+		
+		return
 	else
 		p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.NotEnoughRobuxXbox))
 		p1:dispatch(SendCounterModule(CounterModule.UpsellGenericModalShown))
@@ -76,8 +77,8 @@ local function handleFailedUpsellProduct(p1, _)
 end
 
 return function(Player, p1, p2, p3, p4, p5, p6, p7)
-	-- upvalues: ThunkModule (copy), List (copy), ABTestModule (copy), AnalyticsModule (copy), ExternalSettingsModule (copy), NetworkModule (copy), ProductInfoReceivedModule (copy), AccountInfoReceivedModule (copy), BalanceInfoRecievedModule (copy), SetIsUserEligibleForUnifiedPurchaseFlowModule (copy), SetPurchaseAnalyticsMetadataModule (copy), GetPurchaseSurfaceModule (copy), GetProductTypeFromRequestTypeModule (copy), FFlagUpdatePriceTelemetry (copy), SelectPriceModule (copy), SetRobloxSubscriptionProductsModule (copy), MeetsPrerequisitesModule (copy), PurchaseErrorModule (copy), CompleteRequestModule (copy), ErrorOccurredModule (copy), GetPlayerProductInfoPriceModule (copy), UserInputService (copy), SelectCartPricingOverrideModule (copy), GetPaymentPlatformModule (copy), PaymentPlatformModule (copy), SetPurchaseFlowModule (copy), PurchaseFlowModule (copy), SetPostPurchaseActionsModule (copy), LargerRobuxUpsellTestModule (copy), GetFStringLargerRobuxUpsellIxpLayerFunction (copy), FFlagEnableUpsellSuggestionsAnalyticsId (copy), GetRobuxUpsellSuggestionsModule (copy), IsEligibleForRobuxUpsellPlusButtonModule (copy), handleSuccessfulUpsellSuggestions (copy), handleFailedUpsellProduct (copy), RequestTypeModule (copy), CompleteRequestModule1 (copy), SetPromptStateModule (copy), PromptStateModule (copy)
-	return ThunkModule.new(script.Name, List, function(p8, p9)
+	-- upvalues: ThunkModule (copy), list (copy), ABTestModule (copy), AnalyticsModule (copy), ExternalSettingsModule (copy), NetworkModule (copy), ProductInfoReceivedModule (copy), AccountInfoReceivedModule (copy), BalanceInfoRecievedModule (copy), SetIsUserEligibleForUnifiedPurchaseFlowModule (copy), SetPurchaseAnalyticsMetadataModule (copy), GetPurchaseSurfaceModule (copy), GetProductTypeFromRequestTypeModule (copy), FFlagUpdatePriceTelemetry (copy), SelectPriceModule (copy), SetRobloxSubscriptionProductsModule (copy), MeetsPrerequisitesModule (copy), PurchaseErrorModule (copy), CompleteRequestModule (copy), ErrorOccurredModule (copy), GetPlayerProductInfoPriceModule (copy), UserInputService (copy), SelectCartPricingOverrideModule (copy), GetPaymentPlatformModule (copy), PaymentPlatformModule (copy), SetPurchaseFlowModule (copy), PurchaseFlowModule (copy), SetPostPurchaseActionsModule (copy), LargerRobuxUpsellTestModule (copy), GetFStringLargerRobuxUpsellIxpLayerFunction (copy), FFlagEnableUpsellSuggestionsAnalyticsId (copy), GetRobuxUpsellSuggestionsModule (copy), IsEligibleForRobuxUpsellPlusButtonModule (copy), handleSuccessfulUpsellSuggestions (copy), handleFailedUpsellProduct (copy), RequestTypeModule (copy), CompleteRequestModule1 (copy), SetPromptStateModule (copy), PromptStateModule (copy)
+	return ThunkModule.new(script.Name, list, function(p8, p9)
 		-- upvalues: ABTestModule (upval), AnalyticsModule (upval), ExternalSettingsModule (upval), NetworkModule (upval), ProductInfoReceivedModule (upval), Player (copy), AccountInfoReceivedModule (upval), p1 (copy), BalanceInfoRecievedModule (upval), p2 (copy), p6 (copy), SetIsUserEligibleForUnifiedPurchaseFlowModule (upval), SetPurchaseAnalyticsMetadataModule (upval), GetPurchaseSurfaceModule (upval), GetProductTypeFromRequestTypeModule (upval), FFlagUpdatePriceTelemetry (upval), SelectPriceModule (upval), p5 (copy), p7 (copy), SetRobloxSubscriptionProductsModule (upval), p4 (copy), MeetsPrerequisitesModule (upval), p3 (copy), PurchaseErrorModule (upval), CompleteRequestModule (upval), ErrorOccurredModule (upval), GetPlayerProductInfoPriceModule (upval), UserInputService (upval), SelectCartPricingOverrideModule (upval), GetPaymentPlatformModule (upval), PaymentPlatformModule (upval), SetPurchaseFlowModule (upval), PurchaseFlowModule (upval), SetPostPurchaseActionsModule (upval), LargerRobuxUpsellTestModule (upval), GetFStringLargerRobuxUpsellIxpLayerFunction (upval), FFlagEnableUpsellSuggestionsAnalyticsId (upval), GetRobuxUpsellSuggestionsModule (upval), IsEligibleForRobuxUpsellPlusButtonModule (upval), handleSuccessfulUpsellSuggestions (upval), handleFailedUpsellProduct (upval), RequestTypeModule (upval), CompleteRequestModule1 (upval), SetPromptStateModule (upval), PromptStateModule (upval)
 		local State = p8:getState()
 		local v1 = p9[ABTestModule]
@@ -111,67 +112,57 @@ return function(Player, p1, p2, p3, p4, p5, p6, p7)
 		end
 		local MeetsPrerequisitesModuleResult, MeetsPrerequisitesModuleResult2 = MeetsPrerequisitesModule(Player, p3, if v3.getFlagBypassThirdPartySettingForRobloxPurchase() then not p4 and (v3.getLuaUseThirdPartyPermissions() or v3.getFlagRestrictSales2()) else v3.getLuaUseThirdPartyPermissions() or v3.getFlagRestrictSales2(), v3, p5)
 		
-		if MeetsPrerequisitesModuleResult then
-			local Robux = p2.robux
-			local HasFailed = p2.hasFailed
-			local PlayerProductInfoPriceModule = GetPlayerProductInfoPriceModule(Player, p1.isPremium)
-			
-			if p5 ~= nil then
-				PlayerProductInfoPriceModule = p5
+		if not MeetsPrerequisitesModuleResult then
+			return if v3.isStudio() or MeetsPrerequisitesModuleResult2 ~= PurchaseErrorModule.ThirdPartyDisabled then p8:dispatch(ErrorOccurredModule(MeetsPrerequisitesModuleResult2)) else p8:dispatch(CompleteRequestModule())
+		end
+		local Robux = p2.robux
+		local HasFailed = p2.hasFailed
+		local PlayerProductInfoPriceModule = if p5 == nil then GetPlayerProductInfoPriceModule(Player, p1.isPremium) else p5
+		local Platform = UserInputService:GetPlatform()
+		local SelectCartPricingOverrideModuleResult = SelectCartPricingOverrideModule((p8:getState()))
+		local PlayerProductInfoPriceModule1 = if SelectCartPricingOverrideModuleResult == nil then PlayerProductInfoPriceModule else SelectCartPricingOverrideModuleResult.priceInRobux
+		
+		if HasFailed or Robux >= PlayerProductInfoPriceModule1 then
+			if PlayerProductInfoPriceModule <= Robux and State.promptRequest.requestType == RequestTypeModule.RobuxUpsell then
+				return p8:dispatch(CompleteRequestModule1())
 			end
-			local Platform = UserInputService:GetPlatform()
-			local SelectCartPricingOverrideModuleResult = SelectCartPricingOverrideModule((p8:getState()))
-			local PlayerProductInfoPriceModule1 = if SelectCartPricingOverrideModuleResult == nil then PlayerProductInfoPriceModule else SelectCartPricingOverrideModuleResult.priceInRobux
+			if State.requestType ~= RequestTypeModule.AvatarCreationFee then
+				v2.signalProductPurchaseShown(Player.productId, State.requestType)
+			end
+			return p8:dispatch(SetPromptStateModule(PromptStateModule.PromptPurchase))
+		else
+			if v3.getFFlagDisableRobuxUpsell() then
+				return p8:dispatch(ErrorOccurredModule(PurchaseErrorModule.NotEnoughRobuxNoUpsell))
+			end
+			local PaymentPlatformModule1 = GetPaymentPlatformModule(Platform)
 			
-			if HasFailed or not (Robux < PlayerProductInfoPriceModule1) then
-				if PlayerProductInfoPriceModule <= Robux and State.promptRequest.requestType == RequestTypeModule.RobuxUpsell then
-					return p8:dispatch(CompleteRequestModule1())
-				end
-				if State.requestType ~= RequestTypeModule.AvatarCreationFee then
-					v2.signalProductPurchaseShown(Player.productId, State.requestType)
-				end
-				return p8:dispatch(SetPromptStateModule(PromptStateModule.PromptPurchase))
-			else
-				if v3.getFFlagDisableRobuxUpsell() then
-					return p8:dispatch(ErrorOccurredModule(PurchaseErrorModule.NotEnoughRobuxNoUpsell))
-				end
-				local PaymentPlatformModule1 = GetPaymentPlatformModule(Platform)
+			if p6 or PaymentPlatformModule1 ~= PaymentPlatformModule.Web then
+				p8:dispatch(SetPurchaseFlowModule(PurchaseFlowModule.RobuxUpsellV2))
+			end
+			if p6 then
+				p8:dispatch(SetPostPurchaseActionsModule({}))
+			end
+			if LargerRobuxUpsellTestModule.isEnabled() then
+				local FStringLargerRobuxUpsellIxpLayer = GetFStringLargerRobuxUpsellIxpLayerFunction()
+				local LayerData = v1.getLayerData(FStringLargerRobuxUpsellIxpLayer)
 				
-				if p6 or PaymentPlatformModule1 ~= PaymentPlatformModule.Web then
-					p8:dispatch(SetPurchaseFlowModule(PurchaseFlowModule.RobuxUpsellV2))
-				end
-				if p6 then
-					p8:dispatch(SetPostPurchaseActionsModule({}))
-				end
-				if LargerRobuxUpsellTestModule.isEnabled() then
-					local FStringLargerRobuxUpsellIxpLayer = GetFStringLargerRobuxUpsellIxpLayerFunction()
-					local LayerData = v1.getLayerData(FStringLargerRobuxUpsellIxpLayer)
+				if LayerData then
+					v1.logUserLayerExposure(FStringLargerRobuxUpsellIxpLayer)
 					
-					if LayerData then
-						v1.logUserLayerExposure(FStringLargerRobuxUpsellIxpLayer)
-						
-						if LargerRobuxUpsellTestModule.isUserEnrolled(LayerData) then
-							p8:dispatch(SetPurchaseFlowModule(PurchaseFlowModule.LargeRobuxUpsell))
-						end
+					if LargerRobuxUpsellTestModule.isUserEnrolled(LayerData) then
+						p8:dispatch(SetPurchaseFlowModule(PurchaseFlowModule.LargeRobuxUpsell))
 					end
 				end
-				local ProductId = Player.ProductId
-				local DisplayName = Player.DisplayName
-				local PurchaseFlowUUID = FFlagEnableUpsellSuggestionsAnalyticsId and State.purchaseFlowUUID or nil
-				local State2 = p8:getState()
-				
-				return GetRobuxUpsellSuggestionsModule(PlayerProductInfoPriceModule, Robux, PaymentPlatformModule1, IsEligibleForRobuxUpsellPlusButtonModule(State2.isUserEligibleForUnifiedPurchaseFlow, State2.robloxSubscriptionProducts, State2.productPayload, SelectPriceModule(State2), State2.promptRequest.requestType), ProductId, DisplayName, game.GameId, PurchaseFlowUUID):andThen(function(Result)
-					-- upvalues: handleSuccessfulUpsellSuggestions (upval), p8 (copy)
-					return handleSuccessfulUpsellSuggestions(p8, Result)
-				end, function()
-					-- upvalues: handleFailedUpsellProduct (upval), p8 (copy), State (copy)
-					return handleFailedUpsellProduct(p8, State)
-				end)
 			end
-		elseif v3.isStudio() or MeetsPrerequisitesModuleResult2 ~= PurchaseErrorModule.ThirdPartyDisabled then
-			return p8:dispatch(ErrorOccurredModule(MeetsPrerequisitesModuleResult2))
-		else
-			return p8:dispatch(CompleteRequestModule())
+			local State2 = p8:getState()
+			
+			return GetRobuxUpsellSuggestionsModule(PlayerProductInfoPriceModule, Robux, PaymentPlatformModule1, IsEligibleForRobuxUpsellPlusButtonModule(State2.isUserEligibleForUnifiedPurchaseFlow, State2.robloxSubscriptionProducts, State2.productPayload, SelectPriceModule(State2), State2.promptRequest.requestType), Player.ProductId, Player.DisplayName, game.GameId, FFlagEnableUpsellSuggestionsAnalyticsId and State.purchaseFlowUUID or nil):andThen(function(Result)
+				-- upvalues: handleSuccessfulUpsellSuggestions (upval), p8 (copy)
+				return handleSuccessfulUpsellSuggestions(p8, Result)
+			end, function()
+				-- upvalues: handleFailedUpsellProduct (upval), p8 (copy), State (copy)
+				return handleFailedUpsellProduct(p8, State)
+			end)
 		end
 	end)
 end

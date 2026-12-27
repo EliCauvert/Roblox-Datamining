@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local DataModelTraversalOptionsModule = require(script:FindFirstAncestor("SceneUnderstanding").options.DataModelTraversalOptions)
+﻿local DataModelTraversalOptionsModule = require(script:FindFirstAncestor("SceneUnderstanding").options.DataModelTraversalOptions)
 
 return function(p1, Callback, p2)
 	-- upvalues: DataModelTraversalOptionsModule (copy)
@@ -12,9 +9,9 @@ return function(p1, Callback, p2)
 	local List1 = {}
 	local SpawnedThread = nil
 	local List2 = {}
-	local T = {}
+	local t = {}
 	
-	local function getBatchCount(): number --[[ Line: 24 | Recovered 5 calls inlined by the compiler ]]
+	local function _(): number
 		-- upvalues: List2 (copy), NewDataModelTraversalOptions (copy)
 		return (math.min(#List2, NewDataModelTraversalOptions.instanceProcessingLimit))
 	end
@@ -31,10 +28,10 @@ return function(p1, Callback, p2)
 	end
 	
 	local function processStack(): boolean
-		-- upvalues: List2 (copy), NewDataModelTraversalOptions (copy), Callback (copy), List (copy), List1 (copy), onAncestryChanged (copy), Total (ref), T (ref), Flag (ref), getBatchCount (copy)
-		local BatchCount: number = getBatchCount()
+		-- upvalues: List2 (copy), NewDataModelTraversalOptions (copy), Callback (copy), List (copy), List1 (copy), onAncestryChanged (copy), Total (ref), t (ref), Flag (ref)
+		local Smallest = math.min(#List2, NewDataModelTraversalOptions.instanceProcessingLimit)
 		
-		for _ = 1, BatchCount do
+		for _ = 1, Smallest do
 			local Removed = table.remove(List2, #List2)
 			
 			if Removed then
@@ -42,14 +39,14 @@ return function(p1, Callback, p2)
 					table.insert(List, Removed)
 					table.insert(List1, Removed.AncestryChanged:Connect(onAncestryChanged))
 				end
-				for _, Child in Removed:GetChildren() do
-					table.insert(List2, Child)
+				for _, child in Removed:GetChildren() do
+					table.insert(List2, child)
 				end
 			end
 		end
-		Total += BatchCount
+		Total += Smallest
 		
-		for i in T do
+		for i in t do
 			task.spawn(function()
 				-- upvalues: i (copy), List (upval)
 				i(List)
@@ -68,9 +65,9 @@ return function(p1, Callback, p2)
 		end
 	end
 	
-	local function startProcessingLoop()
-		-- upvalues: Flag (ref), List2 (copy), NewDataModelTraversalOptions (copy), processStack (copy), SpawnedThread (ref), getBatchCount (copy)
-		if not Flag and getBatchCount() ~= 0 then
+	local _ = function()
+		-- upvalues: Flag (ref), List2 (copy), NewDataModelTraversalOptions (copy), processStack (copy), SpawnedThread (ref)
+		if not Flag and math.min(#List2, NewDataModelTraversalOptions.instanceProcessingLimit) ~= 0 then
 			Flag = true
 			processStack()
 			SpawnedThread = task.spawn(function()
@@ -84,15 +81,17 @@ return function(p1, Callback, p2)
 					end
 				end
 			end)
+			
+			return
 		end
 	end
 	
 	local function onDescendantAdded(Descendant)
-		-- upvalues: List2 (copy), Flag (ref), NewDataModelTraversalOptions (copy), processStack (copy), SpawnedThread (ref), getBatchCount (copy)
+		-- upvalues: List2 (copy), Flag (ref), NewDataModelTraversalOptions (copy), processStack (copy), SpawnedThread (ref)
 		table.insert(List2, Descendant)
 		
 		if not Flag and not Flag then
-			if getBatchCount() == 0 then return end
+			if math.min(#List2, NewDataModelTraversalOptions.instanceProcessingLimit) == 0 then return end
 			Flag = true
 			processStack()
 			SpawnedThread = task.spawn(function()
@@ -111,11 +110,11 @@ return function(p1, Callback, p2)
 	
 	return {
 		setInstancesProcessedPerFrame = function(Value: number)
-			-- upvalues: NewDataModelTraversalOptions (copy), Flag (ref), List2 (copy), processStack (copy), SpawnedThread (ref), getBatchCount (copy)
-			NewDataModelTraversalOptions.instanceProcessingLimit = math.clamp(Value, 0, math.huge)
+			-- upvalues: NewDataModelTraversalOptions (copy), Flag (ref), List2 (copy), processStack (copy), SpawnedThread (ref)
+			NewDataModelTraversalOptions.instanceProcessingLimit = math.clamp(Value, 0, 1e999)
 			
 			if not Flag then
-				if getBatchCount() == 0 then return end
+				if math.min(#List2, NewDataModelTraversalOptions.instanceProcessingLimit) == 0 then return end
 				Flag = true
 				processStack()
 				SpawnedThread = task.spawn(function()
@@ -132,16 +131,16 @@ return function(p1, Callback, p2)
 			end
 		end,
 		listen = function()
-			-- upvalues: p1 (copy), List1 (copy), onDescendantAdded (copy), List2 (copy), Flag (ref), NewDataModelTraversalOptions (copy), processStack (copy), SpawnedThread (ref), getBatchCount (copy)
-			for _, Value in p1 do
-				table.insert(List1, Value.DescendantAdded:Connect(onDescendantAdded))
+			-- upvalues: p1 (copy), List1 (copy), onDescendantAdded (copy), List2 (copy), Flag (ref), NewDataModelTraversalOptions (copy), processStack (copy), SpawnedThread (ref)
+			for _, value in p1 do
+				table.insert(List1, value.DescendantAdded:Connect(onDescendantAdded))
 				
-				for _, Child in Value:GetChildren() do
-					table.insert(List2, Child)
+				for _, child in value:GetChildren() do
+					table.insert(List2, child)
 				end
 			end
 			if not Flag then
-				if getBatchCount() == 0 then return end
+				if math.min(#List2, NewDataModelTraversalOptions.instanceProcessingLimit) == 0 then return end
 				Flag = true
 				processStack()
 				SpawnedThread = task.spawn(function()
@@ -162,25 +161,25 @@ return function(p1, Callback, p2)
 			return List
 		end,
 		destroy = function()
-			-- upvalues: Flag (ref), List1 (copy), T (ref), SpawnedThread (ref)
+			-- upvalues: Flag (ref), List1 (copy), t (ref), SpawnedThread (ref)
 			Flag = false
 			
 			for _, Connection in List1 do
 				Connection:Disconnect()
 			end
-			T = {}
+			t = {}
 			
 			if SpawnedThread then
 				task.cancel(SpawnedThread)
 			end
 		end,
 		onStepped = function(Key)
-			-- upvalues: T (ref)
-			T[Key] = true
+			-- upvalues: t (ref)
+			t[Key] = true
 			
 			return function()
-				-- upvalues: T (upval), Key (copy)
-				T[Key] = nil
+				-- upvalues: t (upval), Key (copy)
+				t[Key] = nil
 			end
 		end
 	}

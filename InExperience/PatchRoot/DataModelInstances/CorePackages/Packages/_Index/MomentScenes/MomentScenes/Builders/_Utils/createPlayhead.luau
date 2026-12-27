@@ -1,42 +1,39 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local _ = require(script.Parent.Parent.Parent.Types)
 
-local function defaultClipLength(Tracks) --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
+local function _(List)
 	local Length = 0
 	
-	for _, Track in Tracks do
-		if Length < Track.Length then
-			Length = Track.Length
+	for _, value in List do
+		if Length < value.Length then
+			Length = value.Length
 		end
 	end
 	return Length
 end
 
-local function wrapAction(p1, p2)
+local _ = function(p1, p2)
 	return if p2 == nil then p1 else function()
 		-- upvalues: p2 (copy), p1 (copy)
 		p2(p1)
 	end
 end
 
-local function wrapSeek(p1, p2)
+local _ = function(p1, p2)
 	return if p2 == nil then p1 else function(p3)
 		-- upvalues: p2 (copy), p1 (copy)
 		p2(p1, p3)
 	end
 end
 
-local function wrapBool(p1, p2)
+local _ = function(p1, p2)
 	return if p2 == nil then p1 else function()
 		-- upvalues: p2 (copy), p1 (copy)
 		return p2(p1)
 	end
 end
 
-local function wrapNumber(p1, p2)
+local _ = function(p1, p2)
 	return if p2 == nil then p1 else function()
 		-- upvalues: p2 (copy), p1 (copy)
 		return p2(p1)
@@ -44,12 +41,19 @@ local function wrapNumber(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: RunService (copy), defaultClipLength (copy)
+	-- upvalues: RunService (copy)
 	local Root = p1.root
 	local Tracks = p1.tracks or {}
 	local GetClipLength = p1.getClipLength or function()
-		-- upvalues: Tracks (copy), defaultClipLength (upval)
-		return defaultClipLength(Tracks)
+		-- upvalues: Tracks (copy)
+		local Length = 0
+		
+		for _, track in Tracks do
+			if Length < track.Length then
+				Length = track.Length
+			end
+		end
+		return Length
 	end
 	local GetDuration = p1.getDuration or GetClipLength
 	local SyncVisualsFunction = p1.syncVisuals
@@ -63,7 +67,7 @@ return function(p1)
 	local Flag1 = false
 	local HeartbeatConnection = nil
 	
-	local function stopClock() --[[ Line: 101 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: HeartbeatConnection (ref)
 		if HeartbeatConnection ~= nil then
 			HeartbeatConnection:Disconnect()
@@ -71,7 +75,7 @@ return function(p1)
 		end
 	end
 	
-	local function poseRig() --[[ Line: 117 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Animator (copy), RunService (upval)
 		if Animator ~= nil and not RunService:IsRunning() then
 			Animator:StepAnimations(0)
@@ -79,43 +83,53 @@ return function(p1)
 	end
 	
 	local function applyPlayhead(Value: number)
-		-- upvalues: GetDuration (copy), GetClipLength (copy), ClampedValue (ref), Animator (copy), RunService (upval), SyncVisualsFunction (copy), Tracks (copy), poseRig (copy)
+		-- upvalues: GetDuration (copy), GetClipLength (copy), ClampedValue (ref), Animator (copy), RunService (upval), SyncVisualsFunction (copy), Tracks (copy)
 		local Duration: number = GetDuration()
 		local ClipLength: number = GetClipLength()
 		
 		if Duration <= 0 then
 			ClampedValue = 0
-			poseRig()
+			
+			if Animator ~= nil and not RunService:IsRunning() then
+				Animator:StepAnimations(0)
+			end
 			if SyncVisualsFunction ~= nil then
 				SyncVisualsFunction(ClampedValue)
 			end
+			return
 		else
 			ClampedValue = math.clamp(Value, 0, Duration)
 			
 			if ClipLength > 0 then
-				for _, Track in Tracks do
-					Track.TimePosition = ClampedValue % ClipLength
+				for _, track in Tracks do
+					track.TimePosition = ClampedValue % ClipLength
 				end
 			end
-			poseRig()
+			if Animator ~= nil and not RunService:IsRunning() then
+				Animator:StepAnimations(0)
+			end
 			if SyncVisualsFunction ~= nil then
 				SyncVisualsFunction(ClampedValue)
 			end
 		end
 	end
 	
-	local function startClock()
+	local _ = function()
 		-- upvalues: HeartbeatConnection (ref), Flag1 (ref), RunService (upval), Flag (ref), GetDuration (copy), applyPlayhead (copy), ClampedValue (ref)
 		if HeartbeatConnection == nil and not Flag1 then
 			HeartbeatConnection = RunService.Heartbeat:Connect(function(DeltaTime)
 				-- upvalues: Flag1 (upval), Flag (upval), GetDuration (upval), applyPlayhead (upval), ClampedValue (upval)
 				if Flag1 or not Flag then return end
-				local A: number = GetDuration()
+				local v1: number = GetDuration()
 				
-				if not (A <= 0) then
-					applyPlayhead((ClampedValue + DeltaTime) % A)
+				if v1 > 0 then
+					applyPlayhead((ClampedValue + DeltaTime) % v1)
+					
+					return
 				end
 			end)
+			
+			return
 		end
 	end
 	
@@ -130,11 +144,11 @@ return function(p1)
 		if SyncVisualsFunction ~= nil then
 			SyncVisualsFunction(ClampedValue)
 		end
-		for _, Track in Tracks do
-			Track:AdjustSpeed(1)
+		for _, track in Tracks do
+			track:AdjustSpeed(1)
 			
-			if not Track.IsPlaying then
-				Track:Play(0)
+			if not track.IsPlaying then
+				track:Play(0)
 			end
 		end
 		applyPlayhead(ClampedValue)
@@ -145,21 +159,26 @@ return function(p1)
 			HeartbeatConnection = RunService.Heartbeat:Connect(function(DeltaTime)
 				-- upvalues: Flag1 (upval), Flag (upval), GetDuration (upval), applyPlayhead (upval), ClampedValue (upval)
 				if Flag1 or not Flag then return end
-				local A: number = GetDuration()
+				local v1: number = GetDuration()
 				
-				if not (A <= 0) then
-					applyPlayhead((ClampedValue + DeltaTime) % A)
+				if v1 > 0 then
+					applyPlayhead((ClampedValue + DeltaTime) % v1)
+					
+					return
 				end
 			end)
 		end
 	end
 	
 	local function v23()
-		-- upvalues: Flag1 (ref), HeartbeatConnection (ref), Tracks (copy), Flag (ref), stopClock (copy)
+		-- upvalues: Flag1 (ref), HeartbeatConnection (ref), Tracks (copy), Flag (ref)
 		if Flag1 then return end
-		stopClock()
-		for _, Track in Tracks do
-			Track:AdjustSpeed(0)
+		if HeartbeatConnection ~= nil then
+			HeartbeatConnection:Disconnect()
+			HeartbeatConnection = nil
+		end
+		for _, track in Tracks do
+			track:AdjustSpeed(0)
 		end
 		Flag = false
 	end
@@ -168,18 +187,24 @@ return function(p1)
 		-- upvalues: Flag1 (ref), applyPlayhead (copy)
 		if not Flag1 then
 			applyPlayhead(p2)
+			
+			return
 		end
 	end
 	
 	local function v25()
-		-- upvalues: Flag1 (ref), Flag (ref), HeartbeatConnection (ref), Tracks (copy), Root (copy), stopClock (copy)
+		-- upvalues: Flag1 (ref), Flag (ref), HeartbeatConnection (ref), Tracks (copy), Root (copy)
 		if Flag1 then return end
 		Flag1 = true
 		Flag = false
-		stopClock()
-		for _, Track in Tracks do
-			Track:AdjustSpeed(0)
-			Track:Stop(0)
+		
+		if HeartbeatConnection ~= nil then
+			HeartbeatConnection:Disconnect()
+			HeartbeatConnection = nil
+		end
+		for _, track in Tracks do
+			track:AdjustSpeed(0)
+			track:Stop(0)
 		end
 		table.clear(Tracks)
 		Root:Destroy()

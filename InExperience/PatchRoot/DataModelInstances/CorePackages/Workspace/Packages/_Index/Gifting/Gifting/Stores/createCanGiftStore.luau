@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Gifting = script:FindFirstAncestor("Gifting")
 local Parent = Gifting.Parent
 local DataHydrationModule = require(Parent.DataHydration)
@@ -23,8 +20,8 @@ local function buildRecipientsKey(p1)
 	-- upvalues: BuildItemGiftabilityKeyFunction (copy), HttpService (copy)
 	local List = {}
 	
-	for _, Item in p1.items do
-		table.insert(List, BuildItemGiftabilityKeyFunction(Item))
+	for _, item in p1.items do
+		table.insert(List, BuildItemGiftabilityKeyFunction(item))
 	end
 	return HttpService:JSONEncode({ List, p1.searchTerm or "", p1.cursor or "" })
 end
@@ -58,12 +55,12 @@ return function(p2)
 					eligibility = Result.eligibility,
 					requiredActions = Result.requiredActions
 				})
-				local T = {}
+				local t = {}
 				
-				for _, Item in Result.items do
-					T[BuildItemGiftabilityKeyFunction(Item.item)] = Item
+				for _, item in Result.items do
+					t[BuildItemGiftabilityKeyFunction(item.item)] = item
 				end
-				return T
+				return t
 			end):catch(function(Err)
 				-- upvalues: DataCache (upval), DataStatus (upval), PromiseModule (upval)
 				if DataCache.getItem("sender").status(false) ~= DataStatus.Ready then
@@ -74,12 +71,12 @@ return function(p2)
 		end
 	})
 	
-	local function isValidItem(p3) --[[ Line: 139 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p3)
 		-- upvalues: GiftModelUtilsModule (upval)
 		return p3 ~= nil and GiftModelUtilsModule.nonEmptyString(p3.itemId)
 	end
 	
-	local function invalidItemResult() --[[ Line: 144 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: DataCache1 (copy)
 		local InvalidItem = DataCache1.getItem("invalid")
 		DataCache1.markItemsAsFailed({ "invalid" })
@@ -105,7 +102,7 @@ return function(p2)
 		end
 	})
 	
-	local function recipientsKeyFor(p3) --[[ Line: 169 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p3)
 		-- upvalues: buildRecipientsKey (upval), T (ref)
 		local RecipientsKey = buildRecipientsKey(p3)
 		T[RecipientsKey] = p3
@@ -119,21 +116,24 @@ return function(p2)
 			return (DataCache.getItem("sender"))
 		end,
 		getAndFetchItemGiftability = function(p3)
-			-- upvalues: GiftModelUtilsModule (upval), DataCache1 (copy), DataResolver (copy), BuildItemGiftabilityKeyFunction (upval), invalidItemResult (copy), isValidItem (copy)
-			if isValidItem(p3) then
+			-- upvalues: GiftModelUtilsModule (upval), DataCache1 (copy), DataResolver (copy), BuildItemGiftabilityKeyFunction (upval)
+			if p3 ~= nil and GiftModelUtilsModule.nonEmptyString(p3.itemId) then
 				return (DataResolver.getAndFetchItem(BuildItemGiftabilityKeyFunction(p3)))
 			else
-				return invalidItemResult()
+				local InvalidItem = DataCache1.getItem("invalid")
+				DataCache1.markItemsAsFailed({ "invalid" })
+				
+				return InvalidItem
 			end
 		end,
 		getAndFetchItemGiftabilities = function(List)
-			-- upvalues: GiftModelUtilsModule (upval), BuildItemGiftabilityKeyFunction (upval), DataResolver (copy), DataCache1 (copy), invalidItemResult (copy), isValidItem (copy)
+			-- upvalues: GiftModelUtilsModule (upval), BuildItemGiftabilityKeyFunction (upval), DataResolver (copy), DataCache1 (copy)
 			local List1 = {}
 			local Flag = false
 			
-			for _, Value in List do
-				if isValidItem(Value) then
-					table.insert(List1, BuildItemGiftabilityKeyFunction(Value))
+			for _, value in List do
+				if value ~= nil and GiftModelUtilsModule.nonEmptyString(value.itemId) then
+					table.insert(List1, BuildItemGiftabilityKeyFunction(value))
 				else
 					Flag = true
 				end
@@ -141,15 +141,19 @@ return function(p2)
 			local AndFetchItems = DataResolver.getAndFetchItems(List1)
 			
 			if Flag then
-				AndFetchItems.invalid = invalidItemResult()
+				local InvalidItem = DataCache1.getItem("invalid")
+				DataCache1.markItemsAsFailed({ "invalid" })
+				AndFetchItems.invalid = InvalidItem
 			end
 			return AndFetchItems
 		end,
 		getAndFetchRecipients = function(p3)
-			-- upvalues: DataResolver1 (copy), buildRecipientsKey (upval), T (ref), recipientsKeyFor (copy)
+			-- upvalues: DataResolver1 (copy), buildRecipientsKey (upval), T (ref)
 			local GetAndFetchItemFunction = DataResolver1.getAndFetchItem
+			local RecipientsKey = buildRecipientsKey(p3)
+			T[RecipientsKey] = p3
 			
-			return (GetAndFetchItemFunction(recipientsKeyFor(p3)))
+			return (GetAndFetchItemFunction(RecipientsKey))
 		end,
 		clear = function()
 			-- upvalues: DataCache (copy), DataResolver (copy), T (ref), DataResolver1 (copy)

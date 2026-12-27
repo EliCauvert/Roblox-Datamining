@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -22,11 +19,11 @@ return function(p1)
 	local UseAttachmentPreviewModuleResult = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModule(TestId, if FFlagBuildChatAttachmentTelemetryModule then "Composer" else nil) else nil
 	local Elements = {}
 	
-	for LayoutOrder, Image in p1.images do
+	for LayoutOrder, image in p1.images do
 		Elements[`Image-{LayoutOrder}`] = ReactModule.createElement(CaptureTileModule, {
 			LayoutOrder = LayoutOrder,
-			image = Image,
-			onActivated = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModuleResult.getOpenImagePreview(Image) else nil,
+			image = image,
+			onActivated = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModuleResult.getOpenImagePreview(image) else nil,
 			onRetry = if OnRetryImageFunction == nil then nil else function()
 				-- upvalues: OnRetryImageFunction (copy), LayoutOrder (copy)
 				OnRetryImageFunction(LayoutOrder)

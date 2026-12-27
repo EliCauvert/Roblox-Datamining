@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local StatusIndicatorModule = require(Foundation.Components.StatusIndicator)
 local _ = require(Foundation.Components.Types)
@@ -28,27 +25,23 @@ return ReactModule.memo(function(p1)
 	local Type = Indicator.type or IconButtonIndicatorTypeModule.Activity
 	local Value = if Type == IconButtonIndicatorTypeModule.Activity and (p1.buttonSize == InputSizeModule.Medium or p1.buttonSize == InputSizeModule.Large) then Indicator.value else nil
 	local UseIconButtonIndicatorVariantsModuleResult = UseIconButtonIndicatorVariantsModule(UseTokensModuleResult, p1.buttonSize, IsNotButtonVariantMatch, p1.isCircular, Type, Value ~= nil, IsButtonVariantMatch)
-	local RoundedOffset = math.round(UseIconButtonIndicatorVariantsModuleResult.offset)
+	local Rounded = math.round(UseIconButtonIndicatorVariantsModuleResult.offset)
 	local NewStatusIndicatorSizeModule = GetStatusIndicatorSizeModule(UseTokensModuleResult, UseIconButtonIndicatorVariantsModuleResult.size, Value ~= nil) / 2 + GetStatusIndicatorMaskWidthModule(UseTokensModuleResult)
 	local Smallest = math.min(p1.buttonRadius, p1.buttonHalfSize)
-	local NewButtonHalfSize = (p1.buttonHalfSize - Smallest) * math.sqrt2 + Smallest
-	local IsNewButtonHalfSizeAbove: boolean = RoundedOffset + NewStatusIndicatorSizeModule <= p1.buttonHalfSize and NewButtonHalfSize >= RoundedOffset * math.sqrt2 + NewStatusIndicatorSizeModule
+	local NewButtonHalfSize = (p1.buttonHalfSize - Smallest) * 1.4142135623730951 + Smallest
+	local IsNewButtonHalfSizeAbove: boolean = Rounded + NewStatusIndicatorSizeModule <= p1.buttonHalfSize and NewButtonHalfSize >= Rounded * 1.4142135623730951 + NewStatusIndicatorSizeModule
 	local ControlState = if IsNotButtonVariantMatch or not IsNewButtonHalfSizeAbove then nil else p1.controlState
 	local Mask = if IsButtonVariantMatch then nil else Indicator.mask or UseTokensModuleResult.Color.Surface.Surface_0
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Mask (copy), ControlState (copy), JoinBindablesModule (upval), p1 (copy), BlendColorsModule (upval), GetStateLayerStyleModule (upval), UseTokensModuleResult (copy)
-		if Mask == nil or ControlState == nil then
-			return Mask
-		else
-			return JoinBindablesModule({
-				mask = Mask,
-				state = ControlState,
-				mode = p1.stateLayerMode
-			}, function(p2)
-				-- upvalues: BlendColorsModule (upval), GetStateLayerStyleModule (upval), UseTokensModuleResult (upval)
-				return BlendColorsModule(p2.mask, GetStateLayerStyleModule(UseTokensModuleResult, p2.mode, p2.state))
-			end)
-		end
+		return if Mask == nil or ControlState == nil then Mask else JoinBindablesModule({
+			mask = Mask,
+			state = ControlState,
+			mode = p1.stateLayerMode
+		}, function(p2)
+			-- upvalues: BlendColorsModule (upval), GetStateLayerStyleModule (upval), UseTokensModuleResult (upval)
+			return BlendColorsModule(p2.mask, GetStateLayerStyleModule(UseTokensModuleResult, p2.mode, p2.state))
+		end)
 	end, {
 		UseTokensModuleResult,
 		Mask,
@@ -56,7 +49,7 @@ return ReactModule.memo(function(p1)
 		p1.stateLayerMode
 	})
 	local _Vector2 = Vector2.new(0.5, 0.5)
-	local _UDim2 = UDim2.new(0.5, RoundedOffset, 0.5, RoundedOffset * UseIconButtonIndicatorVariantsModuleResult.verticalDirection)
+	local _UDim2 = UDim2.new(0.5, Rounded, 0.5, Rounded * UseIconButtonIndicatorVariantsModuleResult.verticalDirection)
 	local IndicatorName: string = `{p1.testId}--indicator`
 	
 	return if Value == nil then ReactModule.createElement(StatusIndicatorModule, {

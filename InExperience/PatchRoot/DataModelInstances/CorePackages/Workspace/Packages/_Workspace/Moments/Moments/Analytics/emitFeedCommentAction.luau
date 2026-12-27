@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local _ = require(Moments.Components.Feed.FeedTypes)
 local _ = require(Moments.Enums.MomentsFeedType)
-local Config = {
+local config = {
 	eventName = "FeedCommentActionEvent",
 	throttlingPercentage = 10000,
 	description = "Fires after a Moments comment reaction write succeeds",
@@ -13,8 +10,8 @@ local Config = {
 }
 
 return function(p1, FeedType)
-	-- upvalues: Config (copy)
-	game:GetService("TelemetryService"):LogEvent(Config, {
+	-- upvalues: config (copy)
+	game:GetService("TelemetryService"):LogEvent(config, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,
 			Enum.TelemetryStandardizedField.AddOsInfo

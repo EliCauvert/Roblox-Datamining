@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
 local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 
 return {
 	isOnScreen = function(p1, p2): boolean
-		return not (p2.Max.X < p1.Min.X or p1.Max.X < p2.Min.X or p2.Max.Y < p1.Min.Y or p1.Max.Y < p2.Min.Y)
+		return p2.Max.X >= p1.Min.X and p1.Max.X >= p2.Min.X and p2.Max.Y >= p1.Min.Y and p1.Max.Y >= p2.Min.Y
 	end,
 	clampRectToScreen = function(p1, p2): Rect
 		local MaxDelta = p1.Max - p1.Min
@@ -37,11 +34,11 @@ return {
 	calculatePositions = function(Top, p1: number, Center, p2: number, p3, p4, p5: number, Vector)
 		-- upvalues: PopoverSideModule (copy), PopoverAlignModule (copy)
 		local Vector1 = { X = 0, Y = 0 }
-		local Config = { X = 0, Y = 0 }
-		local Config1 = { X = 0, Y = 0 }
+		local config = { X = 0, Y = 0 }
+		local config1 = { X = 0, Y = 0 }
 		local IsTopMatch: boolean = Top == PopoverSideModule.Top or Top == PopoverSideModule.Left
-		local Str = "X"
-		local Str1 = "Y"
+		local v1 = "X"
+		local v2 = "Y"
 		local Height = p3.Height
 		local X = p3.Min.X
 		local Y = p3.Min.Y
@@ -55,8 +52,8 @@ return {
 		local X4 = p4.Max.X
 		
 		if Top == PopoverSideModule.Top or Top == PopoverSideModule.Bottom then
-			Str = "Y"
-			Str1 = "X"
+			v1 = "Y"
+			v2 = "X"
 			Height = p3.Width
 			X = p3.Min.Y
 			Y = p3.Min.X
@@ -69,43 +66,43 @@ return {
 			X3 = p4.Min.Y
 			X4 = p4.Max.Y
 		end
-		local A = p1 + p5
+		local v3 = p1 + p5
 		
 		if IsTopMatch then
-			Vector1[Str] = X - A - X1
-			Config[Str] = X1
+			Vector1[v1] = X - v3 - X1
+			config[v1] = X1
 		else
-			Vector1[Str] = X2 + A
-			Config[Str] = 0
+			Vector1[v1] = X2 + v3
+			config[v1] = 0
 		end
 		if Center == PopoverAlignModule.Start then
-			Vector1[Str1] = Y + p2
+			Vector1[v2] = Y + p2
 		elseif Center == PopoverAlignModule.Center then
-			Vector1[Str1] = Y + Height / 2 - Y1 / 2 + p2
+			Vector1[v2] = Y + Height / 2 - Y1 / 2 + p2
 		else
-			Vector1[Str1] = Y2 + -p2
-			Config1[Str1] = 1
+			Vector1[v2] = Y2 + -p2
+			config1[v2] = 1
 		end
-		local VectorEntryDelta = Vector1[Str1] - Config1[Str1] * Y1
+		local VectorEntryDelta = Vector1[v2] - config1[v2] * Y1
 		local NewVectorEntryDelta = VectorEntryDelta + Y1
 		
 		if VectorEntryDelta < Y3 then
-			Config1[Str1] = 0
-			Vector1[Str1] = Y3
+			config1[v2] = 0
+			Vector1[v2] = Y3
 		elseif Y4 < NewVectorEntryDelta then
-			Config1[Str1] = 1
-			Vector1[Str1] = Y4
+			config1[v2] = 1
+			Vector1[v2] = Y4
 		end
-		local VectorEntryDelta1 = Vector1[Str1] - Config1[Str1] * Y1
+		local VectorEntryDelta1 = Vector1[v2] - config1[v2] * Y1
 		local NewVectorEntryDelta1 = VectorEntryDelta1 + Y1
 		local Largest = math.max(Y, VectorEntryDelta1)
 		local Smallest = math.min(Y2, NewVectorEntryDelta1)
-		Config[Str1] = (if Largest <= Smallest then (Largest + Smallest) / 2 elseif NewVectorEntryDelta1 < Y then NewVectorEntryDelta1 - p5 else VectorEntryDelta1 + p5) - Vector1[Str1]
-		Vector1[Str] = math.clamp(Vector1[Str], X3, (math.max(X4 - X1 - A, X3)))
+		config[v2] = (if Largest <= Smallest then (Largest + Smallest) / 2 elseif NewVectorEntryDelta1 < Y then NewVectorEntryDelta1 - p5 else VectorEntryDelta1 + p5) - Vector1[v2]
+		Vector1[v1] = math.clamp(Vector1[v1], X3, (math.max(X4 - X1 - v3, X3)))
 		Vector1.X -= p4.Min.X
 		Vector1.Y -= p4.Min.Y
 		
-		return Vector2.new(Vector1.X, Vector1.Y), Vector2.new(Config.X, Config.Y), Vector2.new(Config1.X, Config1.Y)
+		return Vector2.new(Vector1.X, Vector1.Y), Vector2.new(config.X, config.Y), Vector2.new(config1.X, config1.Y)
 	end,
 	calculatePopoverBounds = function(Bottom, p1, X, p2, NewVector)
 		-- upvalues: PopoverSideModule (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local function normalizeType(p1, ValueType)
+﻿local function normalizeType(p1, ValueType)
 	if type(p1) == ValueType then
 		return p1
 	else
@@ -12,8 +9,8 @@ end
 local function prepareValuesForError(List): string
 	local List1 = {}
 	
-	for _, Value in List do
-		table.insert(List1, (tostring(Value)))
+	for _, value in List do
+		table.insert(List1, (tostring(value)))
 	end
 	return table.concat(List1, ", ")
 end
@@ -38,7 +35,7 @@ local function normalizeTable(p1, List)
 	if type(p1) ~= "table" then
 		return nil, `Type table required, got {type(p1)}.`
 	end
-	local T = {}
+	local t = {}
 	
 	for i, Required1 in List do
 		local Required = type(Required1) == "table" and Required1.required
@@ -54,10 +51,10 @@ local function normalizeTable(p1, List)
 			if FnResult2 and Required then
 				return nil, table.concat(List1, " ")
 			end
-			T[i] = FnResult
+			t[i] = FnResult
 		end
 	end
-	return T, if next(List1) then table.concat(List1, " ") else nil
+	return t, if next(List1) then table.concat(List1, " ") else nil
 end
 
 local function normalizeList(List, Callback)
@@ -67,8 +64,8 @@ local function normalizeList(List, Callback)
 	local List1 = {}
 	local List2 = {}
 	
-	for i, Value in List do
-		local CallbackResult, CallbackResult2 = Callback(Value)
+	for i, value in List do
+		local CallbackResult, CallbackResult2 = Callback(value)
 		
 		if CallbackResult2 then
 			table.insert(List1, `{i} normalization failed with: {CallbackResult2}`)
@@ -82,9 +79,9 @@ end
 
 local function normalizeUnion(p2, List)
 	local v2 = nil
-	for _, Value in List do
+	for _, value in List do
 		local _
-		v2, _ = Value(p2)
+		v2, _ = value(p2)
 		
 		if v2 then
 			return v2

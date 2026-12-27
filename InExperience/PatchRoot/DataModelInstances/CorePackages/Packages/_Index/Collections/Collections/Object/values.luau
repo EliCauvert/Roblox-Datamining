@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local _ = require(script.Parent.Parent.Parent.ES7Types)
+﻿local _ = require(script.Parent.Parent.Parent.ES7Types)
 
 return function(Text: string)
 	if Text == nil then
@@ -13,8 +10,8 @@ return function(Text: string)
 	if ValueType == "table" then
 		List = {}
 		
-		for _, Value in pairs(Text) do
-			table.insert(List, Value)
+		for _, value in pairs(Text) do
+			table.insert(List, value)
 		end
 		return List
 	else

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ButtonSize = FoundationModule.Enums.ButtonSize
@@ -9,8 +6,8 @@ local IconButton = FoundationModule.IconButton
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 
-local function formatTime(A: number): string
-	return string.format("%02d:%02d", math.floor(A / 60), (math.floor(A % 60)))
+local function _(p1: number): string
+	return string.format("%02d:%02d", math.floor(p1 / 60), (math.floor(p1 % 60)))
 end
 
 return function(p1)
@@ -50,6 +47,8 @@ return function(p1)
 				-- upvalues: UseRefResult (copy), p1 (copy), UseStateResult (copy)
 				if UseRefResult and UseRefResult.current then
 					p1.onProgressBarActivated((UseStateResult - UseRefResult.current.AbsolutePosition.X) / UseRefResult.current.AbsoluteSize.X)
+					
+					return
 				end
 			end, { UseStateResult, p1.onProgressBarActivated }),
 			ref = UseRefResult

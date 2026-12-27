@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -23,12 +20,12 @@ local FFlagAXShowFaeUpsell = AvatarExperienceFlagsModule.FFlagAXShowFaeUpsell
 local FFlagAXMarketplaceItemCardIndicatorStack = AvatarExperienceFlagsModule.FFlagAXMarketplaceItemCardIndicatorStack
 
 local function v17(Badge)
-	local TextInfos = { { type = "icon", icon = Badge.icon } }
+	local List = { { type = "icon", icon = Badge.icon } }
 	
 	if Badge.text then
-		table.insert(TextInfos, { type = "text", text = Badge.text })
+		table.insert(List, { type = "text", text = Badge.text })
 	end
-	return TextInfos
+	return List
 end
 
 return function(p1)

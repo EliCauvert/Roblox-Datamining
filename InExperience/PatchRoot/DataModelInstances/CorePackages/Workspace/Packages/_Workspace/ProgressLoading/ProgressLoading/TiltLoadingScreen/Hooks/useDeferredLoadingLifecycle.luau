@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local ReactModule = require(Parent.React)
 local RunService = game:GetService("RunService")
@@ -65,6 +62,8 @@ return function(p1, Object, Current, Current1)
 						StartResult.record(ConstantsModule.Milestone.DismissStarted)
 						StartResult.record(ConstantsModule.Milestone.ScreenHidden)
 						StartResult.complete()
+						
+						return
 					else
 						StartResult.abort(ConstantsModule.AbortReason.Unmounted)
 					end

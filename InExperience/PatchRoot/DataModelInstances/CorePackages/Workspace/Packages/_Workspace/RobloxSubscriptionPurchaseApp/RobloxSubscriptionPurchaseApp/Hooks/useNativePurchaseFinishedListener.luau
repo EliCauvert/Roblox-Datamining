@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
@@ -35,6 +32,8 @@ local function useNativePurchaseFinishedListenerLegacy(p1, p2, Callback1, Callba
 				if p3 then
 					Current.setDidTryPurchasing(true)
 					CompleteRobloxSubscriptionUpsellFlowModule()
+					
+					return
 				else
 					Current.setPromptState(PromptStateModule.SubscriptionPurchaseUIReady)
 				end
@@ -48,6 +47,8 @@ local function useNativePurchaseFinishedListenerLegacy(p1, p2, Callback1, Callba
 				if p3 then
 					Current.setDidTryPurchasing(true)
 					CompleteRobloxSubscriptionUpsellFlowModule()
+					
+					return
 				else
 					Current.setPromptState(PromptStateModule.SubscriptionPurchaseUIReady)
 				end
@@ -65,6 +66,8 @@ local function useNativePurchaseFinishedListenerLegacy(p1, p2, Callback1, Callba
 					if p3 then
 						Current.setDidTryPurchasing(true)
 						CompleteRobloxSubscriptionUpsellFlowModule()
+						
+						return
 					else
 						Current.setPromptState(PromptStateModule.SubscriptionPurchaseUIReady)
 					end
@@ -78,6 +81,8 @@ local function useNativePurchaseFinishedListenerLegacy(p1, p2, Callback1, Callba
 					if p3 then
 						Current.setDidTryPurchasing(true)
 						CompleteRobloxSubscriptionUpsellFlowModule()
+						
+						return
 					else
 						Current.setPromptState(PromptStateModule.SubscriptionPurchaseUIReady)
 					end
@@ -133,6 +138,8 @@ local function useNativePurchaseFinishedListenerWithCancelCallback(p1, p2, Curre
 		end
 		if UseRefResult1.current then
 			UseRefResult1.current()
+			
+			return
 		else
 			Current.setPromptState(PromptStateModule.SubscriptionPurchaseUIReady)
 		end
@@ -183,6 +190,8 @@ return function(p1, p2, Current, p3, p4)
 	-- upvalues: FFlagEnableHeadlessSubscriptionNativePurchaseCancelCallbackModule (copy), useNativePurchaseFinishedListenerWithCancelCallback (copy), useNativePurchaseFinishedListenerLegacy (copy)
 	if FFlagEnableHeadlessSubscriptionNativePurchaseCancelCallbackModule then
 		useNativePurchaseFinishedListenerWithCancelCallback(p1, p2, Current, p3, p4)
+		
+		return
 	else
 		useNativePurchaseFinishedListenerLegacy(p1, p2, p3, p4)
 	end

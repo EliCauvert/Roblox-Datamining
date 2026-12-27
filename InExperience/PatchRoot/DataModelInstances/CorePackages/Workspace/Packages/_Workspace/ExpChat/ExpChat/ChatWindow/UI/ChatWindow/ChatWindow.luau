@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
-
-local TextChatService = game:GetService("TextChatService")
+﻿local TextChatService = game:GetService("TextChatService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
@@ -15,10 +12,10 @@ local GetChatStatusStoreModule = require(ExpChat.Stores.GetChatStatusStore)
 local GetMessagesStoreModule = require(ExpChat.Stores.GetMessagesStore)
 local GetGlobalChatTooltipStoreModule = require(ExpChat.Stores.GetGlobalChatTooltipStore)
 local GetChatTooltipStoreModule = require(ExpChat.Stores.GetChatTooltipStore)
-local Ui = script:FindFirstAncestor("UI")
-local ScrollingViewModule = require(Ui.ScrollingView)
-local TopBannerModule = require(Ui.TopBanner)
-local GlobalChatTooltipModule = require(Ui.GlobalChatTooltip)
+local UI = script:FindFirstAncestor("UI")
+local ScrollingViewModule = require(UI.ScrollingView)
+local TopBannerModule = require(UI.TopBanner)
+local GlobalChatTooltipModule = require(UI.GlobalChatTooltip)
 local IsChatRegionLockedModule = require(ExpChat.isChatRegionLocked)
 local ShowChatEnabledUIModule = require(ExpChat.showChatEnabledUI)
 local UseUserExperimentFunction = require(Parent.RoactAppExperiment).useUserExperiment
@@ -36,7 +33,7 @@ local FFlagExpChatRewriteInlineModule = require(ExpChat.Flags.FFlagExpChatRewrit
 local GetFFlagTextChatEnableUniverseChatTabsFunction = ExpChatSharedModule.Flags.GetFFlagTextChatEnableUniverseChatTabs
 local FFlagExpChatUseUnifiedTooltipStore = ExpChatSharedModule.Flags.FFlagExpChatUseUnifiedTooltipStore
 local FFlagExpChatRenderHistoricalMessagesModule = require(ExpChat.Flags.FFlagExpChatRenderHistoricalMessages)
-local Data = {
+local config = {
 	LayoutOrder = 1,
 	showTranslationButton = false,
 	size = UDim2.fromScale(1, 1),
@@ -48,8 +45,8 @@ local Data = {
 }
 
 return (ReactModule.memo(function(p1)
-	-- upvalues: Dictionary (copy), Data (copy), UseInterpolatedClientSettingsModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), ShowChatEnabledUIModule (copy), FFlagExpChatUseUnifiedTooltipStore (copy), GetChatTooltipStoreModule (copy), GetGlobalChatTooltipStoreModule (copy), ReactModule (copy), GetFFlagMemoizeChatReportingMenuFunction (copy), FFlagExpChatEnableV2ChatWindowModule (copy), GetMessagesStoreModule (copy), List (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagEnableChatLineReportingFunction (copy), UseUserExperimentFunction (copy), FStringReportingIXPLayer (copy), GetFFlagChatWindowUseCallbackOptimizationsModule (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatPerfTracker (copy), FFlagExpChatRewriteInlineModule (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), ConfigModule (copy), IsChatRegionLockedModule (copy), TopBannerModule (copy), ScrollingViewModule (copy), TextChatService (copy), GlobalChatTooltipModule (copy)
-	local JoinResult = Dictionary.join(Data, p1)
+	-- upvalues: Dictionary (copy), config (copy), UseInterpolatedClientSettingsModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), ShowChatEnabledUIModule (copy), FFlagExpChatUseUnifiedTooltipStore (copy), GetChatTooltipStoreModule (copy), GetGlobalChatTooltipStoreModule (copy), ReactModule (copy), GetFFlagMemoizeChatReportingMenuFunction (copy), FFlagExpChatEnableV2ChatWindowModule (copy), GetMessagesStoreModule (copy), List (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagEnableChatLineReportingFunction (copy), UseUserExperimentFunction (copy), FStringReportingIXPLayer (copy), GetFFlagChatWindowUseCallbackOptimizationsModule (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatPerfTracker (copy), FFlagExpChatRewriteInlineModule (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), ConfigModule (copy), IsChatRegionLockedModule (copy), TopBannerModule (copy), ScrollingViewModule (copy), TextChatService (copy), GlobalChatTooltipModule (copy)
+	local JoinResult = Dictionary.join(config, p1)
 	local ChatWindowSettings = JoinResult.chatWindowSettings
 	local BackgroundTransparency = UseInterpolatedClientSettingsModule(ChatWindowSettings).BackgroundTransparency
 	local BackgroundColor3 = UseInterpolatedClientSettingsModule(ChatWindowSettings).BackgroundColor3
@@ -62,14 +59,8 @@ return (ReactModule.memo(function(p1)
 		UseSignalStateResult = SignalsReactModule.useSignalState(GetChatStatusStoreModule(false).getChatStatus)
 		ShowChatEnabledUIModuleResult = ShowChatEnabledUIModule(UseSignalStateResult)
 	end
-	local UseSignalStateResult1 = nil
-	if FFlagExpChatUseUnifiedTooltipStore then
-		local ChatTooltipStoreModule = GetChatTooltipStoreModule(false)
-		UseSignalStateResult1 = SignalsReactModule.useSignalState(ChatTooltipStoreModule.getIsEligible("GlobalChatTooltip"))
-	else
-		local GlobalChatTooltipStoreModule = GetGlobalChatTooltipStoreModule(false)
-		UseSignalStateResult1 = SignalsReactModule.useSignalState(GlobalChatTooltipStoreModule.getIsGlobalChatTooltipEligible)
-	end
+	local UseSignalStateResult1 = if FFlagExpChatUseUnifiedTooltipStore then SignalsReactModule.useSignalState(GetChatTooltipStoreModule(false).getIsEligible("GlobalChatTooltip")) else SignalsReactModule.useSignalState(GetGlobalChatTooltipStoreModule(false).getIsGlobalChatTooltipEligible)
+	
 	if FFlagExpChatUseUnifiedTooltipStore then
 		local SetIsChatWindowOpenFunction = GetChatTooltipStoreModule(false).setIsChatWindowOpen
 		ReactModule.useEffect(function()
@@ -102,35 +93,29 @@ return (ReactModule.memo(function(p1)
 		UseResult = ReactModule.useCallback(function()
 			-- upvalues: GetMessagesStoreModule (upval), JoinResult (copy), List (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval)
 			local MessagesStoreModule = GetMessagesStoreModule(false)
-			local Config = {
+			local config = {
 				windowMessagesInOrderByTabId = MessagesStoreModule.getWindowMessagesInOrderByTabId(false),
 				byMessageId = MessagesStoreModule.getByMessageId(false),
 				windowMessagesInOrder = MessagesStoreModule.getWindowMessagesInOrder(false)
 			}
 			
 			if not JoinResult.isChannelBarVisible then
-				return List.map(Config.windowMessagesInOrder, function(p2)
-					-- upvalues: Config (copy)
-					return Config.byMessageId[p2]
+				return List.map(config.windowMessagesInOrder, function(p2)
+					-- upvalues: config (copy)
+					return config.byMessageId[p2]
 				end)
 			elseif GetFFlagTextChatEnableUniverseChatTabsFunction() then
-				local Name = if JoinResult.targetTextChannel and Config.windowMessagesInOrderByTabId[JoinResult.targetTextChannel.Name] then JoinResult.targetTextChannel.Name else JoinResult.selectedChannelName
+				local Name = if JoinResult.targetTextChannel and config.windowMessagesInOrderByTabId[JoinResult.targetTextChannel.Name] then JoinResult.targetTextChannel.Name else JoinResult.selectedChannelName
 				
-				if Name then
-					return List.map(Config.windowMessagesInOrderByTabId[Name] or {}, function(p2)
-						-- upvalues: Config (copy)
-						return Config.byMessageId[p2]
-					end)
-				else
-					return {}
-				end
-			elseif JoinResult.targetTextChannel then
-				return List.map(Config.windowMessagesInOrderByTabId[JoinResult.targetTextChannel.Name] or {}, function(p2)
-					-- upvalues: Config (copy)
-					return Config.byMessageId[p2]
-				end)
+				return if Name then List.map(config.windowMessagesInOrderByTabId[Name] or {}, function(p2)
+					-- upvalues: config (copy)
+					return config.byMessageId[p2]
+				end) else {}
 			else
-				return {}
+				return if JoinResult.targetTextChannel then List.map(config.windowMessagesInOrderByTabId[JoinResult.targetTextChannel.Name] or {}, function(p2)
+					-- upvalues: config (copy)
+					return config.byMessageId[p2]
+				end) else {}
 			end
 		end, {
 			JoinResult.isChannelBarVisible,
@@ -144,14 +129,10 @@ return (ReactModule.memo(function(p1)
 	end) else false
 	local UseResult1 = ReactModule.useCallback(function(p2, p3)
 		-- upvalues: JoinResult (copy)
-		if type(p3) == "number" then
-			return JoinResult.transparencyValue
-		else
-			return p3:map(function(Alpha): number
-				-- upvalues: p2 (copy)
-				return p2 + Alpha * (1 - p2)
-			end)
-		end
+		return if type(p3) == "number" then JoinResult.transparencyValue else p3:map(function(p4): number
+			-- upvalues: p2 (copy)
+			return p2 + p4 * (1 - p2)
+		end)
 	end, if GetFFlagChatWindowUseCallbackOptimizationsModule() then { JoinResult.transparencyValue } else nil)
 	local UseResult2 = ReactModule.useCallback(function(p2)
 		-- upvalues: JoinResult (copy)
@@ -166,10 +147,10 @@ return (ReactModule.memo(function(p1)
 		JoinResult.activateWhisperMode
 	} else nil)
 	local SelectedChannelName = JoinResult.selectedChannelName or "UNKNOWN_TAB"
-	local Data1 = if FFlagExpChatPerfTrackerTabName then { tabName = SelectedChannelName } else nil
+	local Config = if FFlagExpChatPerfTrackerTabName then { tabName = SelectedChannelName } else nil
 	ReactModule.useEffect(function()
-		-- upvalues: ExpChatPerfTracker (upval), Data1 (copy)
-		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowMountTTI, {}, Data1)
+		-- upvalues: ExpChatPerfTracker (upval), Config (copy)
+		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowMountTTI, {}, Config)
 		
 		return function()
 			-- upvalues: ExpChatPerfTracker (upval)
@@ -177,10 +158,10 @@ return (ReactModule.memo(function(p1)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: ExpChatPerfTracker (upval), SelectedChannelName (copy), Data1 (copy)
-		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowTabSwitchTTI, { tabId = SelectedChannelName }, Data1)
+		-- upvalues: ExpChatPerfTracker (upval), SelectedChannelName (copy), Config (copy)
+		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowTabSwitchTTI, { tabId = SelectedChannelName }, Config)
 	end, { SelectedChannelName })
-	local Data2 = if FFlagExpChatEnableV2ChatWindowModule then {
+	local Config1 = if FFlagExpChatEnableV2ChatWindowModule then {
 		showTranslationButton = JoinResult.showTranslationButton,
 		chatWindowSettings = JoinResult.chatWindowSettings,
 		textTransparency = JoinResult.textTransparency,
@@ -191,28 +172,7 @@ return (ReactModule.memo(function(p1)
 		selectedChannelName = if GetFFlagTextChatEnableUniverseChatTabsFunction() then JoinResult.selectedChannelName else nil,
 		historicalMessageCountSignal = if FFlagExpChatRenderHistoricalMessagesModule then GetMessagesStoreModule(false).getHistoricalWindowMessageCount else nil
 	} else {}
-	Data2.messageComponentsSignal = JoinResult.messageComponentsSignal
-	local MapResult = JoinResult.textTransparency:map(function(p2): boolean
-		-- upvalues: ConfigModule (upval)
-		return p2 < ConfigModule.ChatWindowMessageHideRootFadeThreshold
-	end)
-	local Element = if JoinResult.disableLineReporting or IsChatRegionLockedModule() or not ShowChatEnabledUIModuleResult or not UseUserExperimentResult then nil else ReactModule.createElement(TopBannerModule, {
-		backgroundColor3 = BackgroundColor3,
-		backgroundTransparency = BackgroundTransparency,
-		iconTransparency = if GetFFlagMemoizeChatReportingMenuFunction() then JoinResult.transparencyValue else UseResult1(BackgroundTransparency, JoinResult.transparencyValue),
-		onFocus = JoinResult.onFocus,
-		onUnfocus = JoinResult.onUnfocus,
-		getMessages = if GetFFlagMemoizeChatReportingMenuFunction() then UseResult else nil,
-		messages = if GetFFlagMemoizeChatReportingMenuFunction() then nil else JoinResult.messages
-	})
-	local Element1 = ReactModule.createElement(ScrollingViewModule, Dictionary.join({
-		size = JoinResult.size,
-		isChannelBarVisible = JoinResult.isChannelBarVisible,
-		scrollResetKey = JoinResult.scrollResetKey,
-		scrollToTopOnReset = JoinResult.scrollToTopOnReset,
-		onCanvasPositionChanged = JoinResult.onCanvasPositionChanged,
-		contentTopPadding = JoinResult.contentTopPadding
-	}, Data2))
+	Config1.messageComponentsSignal = JoinResult.messageComponentsSignal
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundColor3 = BackgroundColor3,
@@ -259,13 +219,34 @@ return (ReactModule.memo(function(p1)
 			[ReactModule.Event.MouseLeave] = JoinResult.onUnhovered
 		}),
 		uiSizeConstraint = ReactModule.createElement("UISizeConstraint", {
-			MaxSize = if JoinResult.isSpatialUIEnabled then Vector2.new(math.huge, 400) else Vector2.new(ConfigModule.ChatWindowMaxWidth, ConfigModule.ChatWindowMaxHeight)
+			MaxSize = if JoinResult.isSpatialUIEnabled then Vector2.new(1e999, 400) else Vector2.new(ConfigModule.ChatWindowMaxWidth, ConfigModule.ChatWindowMaxHeight)
 		}),
 		contentFrame = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.fromScale(1, 1),
-			Visible = MapResult
-		}, { TopBanner = Element, scrollingView = Element1 }),
+			Visible = JoinResult.textTransparency:map(function(p2): boolean
+				-- upvalues: ConfigModule (upval)
+				return p2 < ConfigModule.ChatWindowMessageHideRootFadeThreshold
+			end)
+		}, {
+			TopBanner = if JoinResult.disableLineReporting or IsChatRegionLockedModule() or not ShowChatEnabledUIModuleResult or not UseUserExperimentResult then nil else ReactModule.createElement(TopBannerModule, {
+				backgroundColor3 = BackgroundColor3,
+				backgroundTransparency = BackgroundTransparency,
+				iconTransparency = if GetFFlagMemoizeChatReportingMenuFunction() then JoinResult.transparencyValue else UseResult1(BackgroundTransparency, JoinResult.transparencyValue),
+				onFocus = JoinResult.onFocus,
+				onUnfocus = JoinResult.onUnfocus,
+				getMessages = if GetFFlagMemoizeChatReportingMenuFunction() then UseResult else nil,
+				messages = if GetFFlagMemoizeChatReportingMenuFunction() then nil else JoinResult.messages
+			}),
+			scrollingView = ReactModule.createElement(ScrollingViewModule, Dictionary.join({
+				size = JoinResult.size,
+				isChannelBarVisible = JoinResult.isChannelBarVisible,
+				scrollResetKey = JoinResult.scrollResetKey,
+				scrollToTopOnReset = JoinResult.scrollToTopOnReset,
+				onCanvasPositionChanged = JoinResult.onCanvasPositionChanged,
+				contentTopPadding = JoinResult.contentTopPadding
+			}, Config1))
+		}),
 		GlobalChatTooltip = if UseSignalStateResult1 then ReactModule.createElement(GlobalChatTooltipModule, {
 			visible = JoinResult.visible,
 			targetTextChannel = JoinResult.targetTextChannel,

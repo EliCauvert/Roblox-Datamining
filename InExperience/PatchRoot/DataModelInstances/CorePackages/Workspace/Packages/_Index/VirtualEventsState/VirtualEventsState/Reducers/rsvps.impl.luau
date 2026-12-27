@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local VirtualEventsState = script:FindFirstAncestor("VirtualEventsState")
+﻿local VirtualEventsState = script:FindFirstAncestor("VirtualEventsState")
 local RoduxModule = require(VirtualEventsState.Parent.Rodux)
 local CryoModule = require(VirtualEventsState.Parent.Cryo)
 local _ = require(VirtualEventsState.Parent.NetworkingVirtualEvents)
@@ -35,7 +32,7 @@ return function(p1, p2)
 					
 					return CryoModule.Dictionary.join(p3, {
 						[Id] = CryoModule.Dictionary.join(v1, {
-							going = math.clamp(v1.going + (if RsvpStatus == "going" then 1 elseif RsvpStatus == "notGoing" then -1 else 0), 0, math.huge)
+							going = math.clamp(v1.going + (if RsvpStatus == "going" then 1 elseif RsvpStatus == "notGoing" then -1 else 0), 0, 1e999)
 						})
 					})
 				else
@@ -50,12 +47,12 @@ return function(p1, p2)
 			[p1.GetVirtualEventRsvps.Succeeded.name] = function(p3, p4)
 				-- upvalues: CryoModule (upval)
 				local Id = p4.ids[1]
-				local T = {}
+				local t = {}
 				
-				for _, Entry in p4.responseBody.data do
-					T[tostring(Entry.userId)] = Entry
+				for _, entry in p4.responseBody.data do
+					t[tostring(entry.userId)] = entry
 				end
-				return CryoModule.Dictionary.join(p3, { [Id] = CryoModule.Dictionary.join(p3[Id] or {}, T) })
+				return CryoModule.Dictionary.join(p3, { [Id] = CryoModule.Dictionary.join(p3[Id] or {}, t) })
 			end,
 			[p1.GetVirtualEventRsvps.Failed.name] = function(p5, _)
 				return p5

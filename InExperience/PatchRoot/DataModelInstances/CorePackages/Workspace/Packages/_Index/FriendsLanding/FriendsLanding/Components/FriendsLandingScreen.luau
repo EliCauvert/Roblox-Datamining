@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Roact = require(FriendsLanding.dependencies).Roact
 local FriendsLandingContextModule = require(FriendsLanding.FriendsLandingContext)
 local FriendsLandingContainerModule = require(FriendsLanding.Components.FriendsLandingContainer)

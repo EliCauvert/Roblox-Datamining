@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local MessageBus = require(script:FindFirstAncestor("CredentialsProtocol").Parent.MessageBus).MessageBus
-local Data = {
+﻿local MessageBus = require(script:FindFirstAncestor("CredentialsProtocol").Parent.MessageBus).MessageBus
+local config = {
 	mid = MessageBus.getMessageId("CredentialsProtocolTest", "flush"),
 	validateParams = function(): boolean
 		return true
@@ -10,14 +7,14 @@ local Data = {
 }
 
 return function()
-	-- upvalues: MessageBus (copy), Data (copy)
+	-- upvalues: MessageBus (copy), config (copy)
 	local BindableEvent = Instance.new("BindableEvent")
 	local NewResult = MessageBus.Subscriber.new()
-	NewResult:subscribe(Data, function()
+	NewResult:subscribe(config, function()
 		-- upvalues: BindableEvent (copy)
 		BindableEvent:Fire()
 	end, false)
-	MessageBus.publish(Data, {})
+	MessageBus.publish(config, {})
 	BindableEvent.Event:Wait()
 	NewResult:unsubscribeFromAllMessages()
 	BindableEvent:Destroy()

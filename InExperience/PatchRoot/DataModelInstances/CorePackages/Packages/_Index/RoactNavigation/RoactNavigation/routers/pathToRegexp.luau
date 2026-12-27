@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 17.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Array = require(Parent.LuauPolyfill).Array
 local RegExpModule = require(Parent.RegExp)
 
-local function TypeError(p1)
+local function _(p1)
 	return p1
 end
 
@@ -13,219 +10,293 @@ local Callback = nil
 local Callback1 = nil
 
 local function lexer(Text: string)
-	local List = {}
-	local Index1 = 1
+	local List1 = {}
+	local StartIndex2 = 1
 	
-	local function preIncrement_i(p1)
-		-- upvalues: Index1 (ref)
-		Index1 += 1
+	local function _(p1)
+		-- upvalues: StartIndex2 (ref)
+		StartIndex2 += 1
 		
 		return p1
 	end
 	
-	local function getChar(StartIndex: number): string --[[ Line: 77 | Recovered 15 calls inlined by the compiler ]]
+	local _ = function(StartIndex: number): string
 		-- upvalues: Text (copy)
 		return (string.sub(Text, StartIndex, StartIndex))
 	end
 	
 	local Length = string.len(Text)
-	local NewIndex = nil
-	while Index1 <= Length do
-		local Char: string = getChar(Index1)
+	local Count = nil
+	while StartIndex2 <= Length do
+		local Segment = string.sub(Text, StartIndex2, StartIndex2)
 		
-		if Char == "*" or Char == "+" or Char == "?" then
-			local Index2: number = Index1
-			Index1 += 1
-			table.insert(List, {
+		if Segment == "*" or Segment == "+" or Segment == "?" then
+			local StartIndex4: number = StartIndex2
+			StartIndex2 += 1
+			table.insert(List1, {
 				type = "MODIFIER",
-				index = Index1,
-				value = getChar(Index2)
+				index = StartIndex2,
+				value = string.sub(Text, StartIndex4, StartIndex4)
 			})
-		elseif Char == "\\" then
-			local Index3: number = Index1
-			Index1 += 1
-			local Index4: number = Index1
-			Index1 += 1
-			table.insert(List, {
+		elseif Segment == "\\" then
+			local Index: number = StartIndex2
+			StartIndex2 += 1
+			local StartIndex3: number = StartIndex2
+			StartIndex2 += 1
+			table.insert(List1, {
 				type = "ESCAPED_CHAR",
-				index = Index3,
-				value = getChar(Index4)
+				index = Index,
+				value = string.sub(Text, StartIndex3, StartIndex3)
 			})
-		elseif Char == "{" then
-			local Index5: number = Index1
-			Index1 += 1
-			table.insert(List, { type = "OPEN", index = Index1, value = getChar(Index5) })
-		elseif Char == "}" then
-			local Index6: number = Index1
-			Index1 += 1
-			table.insert(List, { type = "CLOSE", index = Index1, value = getChar(Index6) })
-		elseif Char == ":" then
+		elseif Segment == "{" then
+			local StartIndex5: number = StartIndex2
+			StartIndex2 += 1
+			table.insert(List1, {
+				type = "OPEN",
+				index = StartIndex2,
+				value = string.sub(Text, StartIndex5, StartIndex5)
+			})
+		elseif Segment == "}" then
+			local StartIndex: number = StartIndex2
+			StartIndex2 += 1
+			table.insert(List1, {
+				type = "CLOSE",
+				index = StartIndex2,
+				value = string.sub(Text, StartIndex, StartIndex)
+			})
+		elseif Segment == ":" then
 			local Text1 = ""
-			local Index = Index1 + 1
+			local NewStartIndex = StartIndex2 + 1
 			
-			local function preIncrement_j(p1)
-				-- upvalues: Index (ref)
-				Index += 1
+			local _ = function(p1)
+				-- upvalues: NewStartIndex (ref)
+				NewStartIndex += 1
 				
 				return p1
 			end
-			while Index <= Length do
-				local ByteValue = string.byte(Text, Index)
+			while NewStartIndex <= Length do
+				local ByteValue = string.byte(Text, NewStartIndex)
 				
-				if not (ByteValue >= 48 and ByteValue <= 57 or ByteValue >= 65 and ByteValue <= 90 or ByteValue >= 97 and ByteValue <= 122 or ByteValue == 95) then break end
-				local Index7: number = Index
-				Index += 1
-				Text1 ..= getChar(Index7)
+				if (ByteValue < 48 or ByteValue > 57) and (ByteValue < 65 or ByteValue > 90) and (ByteValue < 97 or ByteValue > 122) and ByteValue ~= 95 then break end
+				local StartIndex1: number = NewStartIndex
+				NewStartIndex += 1
+				Text1 ..= string.sub(Text, StartIndex1, StartIndex1)
 			end
 			if Text1 == "" then
-				error((("Missing parameter name at %d"):format(Index1)))
+				error((("Missing parameter name at %d"):format(StartIndex2)))
 			end
-			table.insert(List, { type = "NAME", index = Index1, value = Text1 })
-			Index1 = Index
-		elseif Char == "(" then
-			local Count = 1
-			local Text2 = ""
-			NewIndex = Index1 + 1
-			local NewIndex1: number = NewIndex
+			table.insert(List1, { type = "NAME", index = StartIndex2, value = Text1 })
+			StartIndex2 = NewStartIndex
+		elseif Segment == "(" then
+			local Count1 = 1
+			local NewStartIndex = ""
+			Count = StartIndex2 + 1
+			local StartIndex8: number = Count
 			
-			if getChar(NewIndex1) == "?" then
-				error((("Pattern cannot start with \"?\" at %d"):format(NewIndex)))
+			if string.sub(Text, StartIndex8, StartIndex8) == "?" then
+				error((("Pattern cannot start with \"?\" at %d"):format(Count)))
 			end
-			local function preIncrement_j1(p1)
-				-- upvalues: NewIndex (ref)
-				NewIndex += 1
+			local _ = function(p1)
+				-- upvalues: Count (ref)
+				Count += 1
 				
 				return p1
 			end
-			while NewIndex <= Length do
-				local NewIndex2: number = NewIndex
+			while Count <= Length do
+				local StartIndex11: number = Count
 				
-				if getChar(NewIndex2) == "\\" then
-					local NewIndex3: number = NewIndex
-					NewIndex += 1
-					local NewIndex4: number = NewIndex
-					NewIndex += 1
-					Text2 ..= getChar(NewIndex3) .. getChar(NewIndex4)
+				if string.sub(Text, StartIndex11, StartIndex11) == "\\" then
+					local StartIndex12: number = Count
+					Count += 1
+					local StartIndex13: number = Count
+					Count += 1
+					NewStartIndex ..= string.sub(Text, StartIndex12, StartIndex12) .. string.sub(Text, StartIndex13, StartIndex13)
 				end
-				local NewIndex5: number = NewIndex
+				local StartIndex9: number = Count
 				
-				if getChar(NewIndex5) == ")" then
-					Count -= 1
+				if string.sub(Text, StartIndex9, StartIndex9) == ")" then
+					Count1 -= 1
 					
-					if Count == 0 then
-						NewIndex += 1
+					if Count1 == 0 then
+						Count += 1
 						break
 					end
 				else
-					local A: number = NewIndex
+					local StartIndex6: number = Count
 					
-					if getChar(A) == "(" then
-						Count += 1
-						local NewNewIndex = NewIndex + 1
+					if string.sub(Text, StartIndex6, StartIndex6) == "(" then
+						Count1 += 1
+						local StartIndex14 = Count + 1
 						
-						if getChar(NewNewIndex) ~= "?" then
-							error((("Capturing groups are not allowed at %d"):format(NewIndex)))
+						if string.sub(Text, StartIndex14, StartIndex14) ~= "?" then
+							error((("Capturing groups are not allowed at %d"):format(Count)))
 						end
 					end
 				end
-				local NewIndex6: number = NewIndex
-				NewIndex += 1
-				Text2 ..= getChar(NewIndex6)
+				local StartIndex7: number = Count
+				Count += 1
+				NewStartIndex ..= string.sub(Text, StartIndex7, StartIndex7)
 			end
-			if Count ~= 0 then
-				error((("Unbalanced pattern at %d"):format(Index1)))
+			if Count1 ~= 0 then
+				error((("Unbalanced pattern at %d"):format(StartIndex2)))
 			end
-			if Text2 == "" then
-				error((("Missing pattern at %d"):format(Index1)))
+			if NewStartIndex == "" then
+				error((("Missing pattern at %d"):format(StartIndex2)))
 			end
-			table.insert(List, { type = "PATTERN", index = Index1, value = Text2 })
-			Index1 = NewIndex
+			table.insert(List1, {
+				type = "PATTERN",
+				index = StartIndex2,
+				value = NewStartIndex
+			})
+			StartIndex2 = Count
 		else
-			local Index8: number = Index1
-			Index1 += 1
-			table.insert(List, { type = "CHAR", index = Index1, value = getChar(Index8) })
+			local StartIndex10: number = StartIndex2
+			StartIndex2 += 1
+			Count = {
+				type = "CHAR",
+				index = StartIndex2,
+				value = string.sub(Text, StartIndex10, StartIndex10)
+			}
+			local NewStartIndex = List1
+			table.insert(NewStartIndex, Count)
 		end
 	end
-	table.insert(List, { type = "END", value = "", index = Index1 })
+	table.insert(List1, { type = "END", value = "", index = StartIndex2 })
 	
-	return List
+	return List1
 end
 
-local Module = {
+local PathToRegexpModule = {
 	parse = function(p1, p2)
 		-- upvalues: lexer (copy), Callback (ref)
-		local p3 = p2 or {}
+		local P5 = p2 or {}
 		local LexerResult = lexer(p1)
-		local Prefixes = if p3.prefixes == nil or p3.prefixes == "" then "./" else p3.prefixes
-		local Formatted = string.format("[^%s]+?", Callback(p3.delimiter or "/#?"))
+		local Prefixes = if P5.prefixes == nil or P5.prefixes == "" then "./" else P5.prefixes
+		local Formatted = string.format("[^%s]+?", Callback(P5.delimiter or "/#?"))
 		local List = {}
 		local Count = 0
-		local Index = 1
+		local Count1 = 1
 		local Text = ""
 		
-		local function preIncrement_i(p4)
-			-- upvalues: Index (ref)
-			Index += 1
+		local function _(p3)
+			-- upvalues: Count1 (ref)
+			Count1 += 1
 			
-			return p4
+			return p3
 		end
 		
-		local function preIncrement_key(p4)
+		local _ = function(p3)
 			-- upvalues: Count (ref)
 			Count += 1
 			
-			return p4
+			return p3
 		end
 		
-		local function tryConsume(Type1) --[[ Line: 282 | Recovered 14 calls inlined by the compiler ]]
-			-- upvalues: Index (ref), LexerResult (copy)
-			if Index <= #LexerResult and LexerResult[Index].type == Type1 then
-				local Index1: number = Index
-				Index += 1
+		local _ = function(Type1)
+			-- upvalues: Count1 (ref), LexerResult (copy)
+			if Count1 <= #LexerResult and LexerResult[Count1].type == Type1 then
+				local Count: number = Count1
+				Count1 += 1
 				
-				return LexerResult[Index1].value
+				return LexerResult[Count].value
 			else
 				return nil
 			end
 		end
 		
-		local function mustConsume(Str)
-			-- upvalues: Index (ref), LexerResult (copy), tryConsume (copy)
-			local TryConsumeResult = tryConsume(Str)
-			if TryConsumeResult ~= nil then
-				return TryConsumeResult
+		local function mustConsume(Type1)
+			-- upvalues: Count1 (ref), LexerResult (copy)
+			local v1 = nil
+			if Count1 <= #LexerResult and LexerResult[Count1].type == Type1 then
+				local Count: number = Count1
+				Count1 += 1
+				v1 = LexerResult[Count].value
+			else
+				v1 = nil
 			end
-			local LexerResultEntry = LexerResult[Index]
+			if v1 ~= nil then
+				return v1
+			end
+			local LexerResultEntry = LexerResult[Count1]
 			
 			if LexerResultEntry == nil then
-				error((("Expected token %s, got nil"):format(Str)))
+				error((("Expected token %s, got nil"):format(Type1)))
 			end
-			error((("Unexpected %s at %d, expected %s"):format(LexerResultEntry.type, LexerResultEntry.index, Str)))
+			error((("Unexpected %s at %d, expected %s"):format(LexerResultEntry.type, LexerResultEntry.index, Type1)))
 		end
 		
 		local function consumeText(): string
-			-- upvalues: Index (ref), LexerResult (copy), tryConsume (copy)
+			-- upvalues: Count1 (ref), LexerResult (copy)
 			local Text = ""
-			local Char = tryConsume("CHAR")
-			if not Char then
-				Char = tryConsume("ESCAPED_CHAR")
+			local Value = nil
+			
+			if Count1 <= #LexerResult and LexerResult[Count1].type == "CHAR" then
+				local Count: number = Count1
+				Count1 += 1
+				Value = LexerResult[Count].value
+			else
+				Value = nil
 			end
-			while Char and Char ~= "" do
-				Text ..= Char
-				local Char1 = tryConsume("CHAR")
-				if not Char1 then
-					Char1 = tryConsume("ESCAPED_CHAR")
+			if not Value then
+				if Count1 <= #LexerResult and LexerResult[Count1].type == "ESCAPED_CHAR" then
+					local Count: number = Count1
+					Count1 += 1
+					Value = LexerResult[Count].value
+				else
+					Value = nil
 				end
-				Char = Char1
+			end
+			while Value and Value ~= "" do
+				Text ..= Value
+				local Value1 = nil
+				
+				if Count1 <= #LexerResult and LexerResult[Count1].type == "CHAR" then
+					local Count: number = Count1
+					Count1 += 1
+					Value1 = LexerResult[Count].value
+				else
+					Value1 = nil
+				end
+				if not Value1 then
+					if Count1 <= #LexerResult and LexerResult[Count1].type == "ESCAPED_CHAR" then
+						local Count: number = Count1
+						Count1 += 1
+						Value1 = LexerResult[Count].value
+					else
+						Value1 = nil
+					end
+				end
+				Value = Value1
 			end
 			return Text
 		end
-		while Index <= #LexerResult do
-			local Char = tryConsume("CHAR")
-			local Name = tryConsume("NAME")
-			local Pattern1 = tryConsume("PATTERN")
-			if Name and Name ~= "" or Pattern1 and Pattern1 ~= "" then
-				local Pattern = Char or ""
+		while Count1 <= #LexerResult do
+			local v1 = nil
+			if Count1 <= #LexerResult and LexerResult[Count1].type == "CHAR" then
+				local Count2: number = Count1
+				Count1 += 1
+				v1 = LexerResult[Count2].value
+			else
+				v1 = nil
+			end
+			local v2 = nil
+			if Count1 <= #LexerResult and LexerResult[Count1].type == "NAME" then
+				local Count3: number = Count1
+				Count1 += 1
+				v2 = LexerResult[Count3].value
+			else
+				v2 = nil
+			end
+			local v3 = nil
+			if Count1 <= #LexerResult and LexerResult[Count1].type == "PATTERN" then
+				local Count4: number = Count1
+				Count1 += 1
+				v3 = LexerResult[Count4].value
+			else
+				v3 = nil
+			end
+			if v2 and v2 ~= "" or v3 and v3 ~= "" then
+				local Pattern = v1 or ""
 				
 				if string.find(Prefixes, Pattern) == nil then
 					Text ..= Pattern
@@ -235,60 +306,105 @@ local Module = {
 					table.insert(List, Text)
 					Text = ""
 				end
-				local Name1: number = Name
+				local Name: number = v2
 				
-				if Name == nil or Name == "" then
-					Name1 = Count
+				if v2 == nil or v2 == "" then
+					Name = Count
 					Count += 1
 				end
-				local Data = {
+				local config = {
 					suffix = "",
-					name = Name1,
+					name = Name,
 					prefix = Pattern,
-					pattern = if Pattern1 == nil or Pattern1 == "" then Formatted else Pattern1
+					pattern = if v3 == nil or v3 == "" then Formatted else v3
 				}
-				local Modifier = tryConsume("MODIFIER")
-				Data.modifier = Modifier or ""
-				table.insert(List, Data)
-			else
-				local EscapedChar = Char
+				local v4 = nil
 				
-				if not EscapedChar then
-					EscapedChar = tryConsume("ESCAPED_CHAR")
+				if Count1 <= #LexerResult and LexerResult[Count1].type == "MODIFIER" then
+					local Count5: number = Count1
+					Count1 += 1
+					v4 = LexerResult[Count5].value
+				else
+					v4 = nil
 				end
-				if EscapedChar and EscapedChar ~= "" then
-					Text ..= EscapedChar
+				config.modifier = v4 or ""
+				table.insert(List, config)
+			else
+				local v5 = v1
+				
+				if not v5 then
+					if Count1 <= #LexerResult and LexerResult[Count1].type == "ESCAPED_CHAR" then
+						local Count6: number = Count1
+						Count1 += 1
+						v5 = LexerResult[Count6].value
+					else
+						v5 = nil
+					end
+				end
+				if v5 and v5 ~= "" then
+					Text ..= v5
 				else
 					if Text and Text ~= "" then
 						table.insert(List, Text)
 						Text = ""
 					end
-					local Open = tryConsume("OPEN")
-					if Open and Open ~= "" then
+					local v6 = nil
+					if Count1 <= #LexerResult and LexerResult[Count1].type == "OPEN" then
+						local Count7: number = Count1
+						Count1 += 1
+						v6 = LexerResult[Count7].value
+					else
+						v6 = nil
+					end
+					if v6 and v6 ~= "" then
 						local ConsumeTextResult: string = consumeText()
-						local Name2 = tryConsume("NAME")
-						local Name21 = Name2 or ""
-						local Pattern2 = tryConsume("PATTERN")
-						local Pattern2_1 = Pattern2 or ""
+						local v7 = nil
+						
+						if Count1 <= #LexerResult and LexerResult[Count1].type == "NAME" then
+							local Count8: number = Count1
+							Count1 += 1
+							v7 = LexerResult[Count8].value
+						else
+							v7 = nil
+						end
+						local V49 = v7 or ""
+						local v8 = nil
+						
+						if Count1 <= #LexerResult and LexerResult[Count1].type == "PATTERN" then
+							local Count9: number = Count1
+							Count1 += 1
+							v8 = LexerResult[Count9].value
+						else
+							v8 = nil
+						end
+						local V52 = v8 or ""
 						local ConsumeTextResult1: string = consumeText()
 						mustConsume("CLOSE")
 						
-						if Name21 == "" and Pattern2_1 ~= "" then
-							Name21 = Count
+						if V49 == "" and V52 ~= "" then
+							V49 = Count
 							Count += 1
 						end
-						if Name21 ~= "" and Name21 ~= 0 and (Pattern2_1 == nil or Pattern2_1 == "") then
-							Pattern2_1 = Formatted
+						if V49 ~= "" and V49 ~= 0 and (V52 == nil or V52 == "") then
+							V52 = Formatted
 						end
-						local Data = {
-							name = Name21,
-							pattern = Pattern2_1,
+						local config = {
+							name = V49,
+							pattern = V52,
 							prefix = ConsumeTextResult,
 							suffix = ConsumeTextResult1
 						}
-						local Modifier = tryConsume("MODIFIER")
-						Data.modifier = Modifier or ""
-						table.insert(List, Data)
+						local v9 = nil
+						
+						if Count1 <= #LexerResult and LexerResult[Count1].type == "MODIFIER" then
+							local Count10: number = Count1
+							Count1 += 1
+							v9 = LexerResult[Count10].value
+						else
+							v9 = nil
+						end
+						config.modifier = v9 or ""
+						table.insert(List, config)
 					else
 						mustConsume("END")
 					end
@@ -299,78 +415,75 @@ local Module = {
 	end
 }
 
-function Module.compile(p4, p5)
-	-- upvalues: Module (copy)
-	return Module.tokensToFunction(Module.parse(p4, p5), p5)
+function PathToRegexpModule.compile(p3, p4)
+	-- upvalues: PathToRegexpModule (copy)
+	return PathToRegexpModule.tokensToFunction(PathToRegexpModule.parse(p3, p4), p4)
 end
 
-function Module.tokensToFunction(ParseResult, p4)
+function PathToRegexpModule.tokensToFunction(ParseResult, p3)
 	-- upvalues: Callback1 (ref), Array (copy), RegExpModule (copy)
-	if p4 == nil then
-		p4 = {}
+	if p3 == nil then
+		p3 = {}
 	end
-	local CallbackResult = Callback1(p4)
-	local Encode = p4.encode or function(p5)
-		return p5
+	local CallbackResult = Callback1(p3)
+	local Encode = p3.encode or function(p4)
+		return p4
 	end
-	local Validate = p4.validate
+	local Validate = p3.validate
 	
 	if Validate == nil then
 		Validate = true
 	end
-	local MapResult = Array.map(ParseResult, function(p5)
+	local MapResult = Array.map(ParseResult, function(p4)
 		-- upvalues: RegExpModule (upval), CallbackResult (copy)
-		if type(p5) == "table" then
-			return RegExpModule(("^(?:%s)$"):format(p5.pattern), CallbackResult)
-		else
-			return nil
-		end
+		return if type(p4) == "table" then RegExpModule(("^(?:%s)$"):format(p4.pattern), CallbackResult) else nil
 	end)
 	
-	return function(p5): string
+	return function(p4): string
 		-- upvalues: ParseResult (copy), Array (upval), Encode (copy), Validate (ref), MapResult (copy)
 		local Text = ""
 		
-		for i, Value in ParseResult do
-			if type(Value) == "string" then
-				Text ..= Value
+		for i, value in ParseResult do
+			if type(value) == "string" then
+				Text ..= value
 				continue
 			end
-			local v1 = if p5 then p5[tostring(Value.name)] else nil
-			local IsModifierMatch: boolean = Value.modifier == "?" or Value.modifier == "*"
-			local IsModifierMatch1: boolean = Value.modifier == "*" or Value.modifier == "+"
+			local v10 = if p4 then p4[tostring(value.name)] else nil
+			local IsModifierMatch: boolean = value.modifier == "?" or value.modifier == "*"
+			local IsModifierMatch1: boolean = value.modifier == "*" or value.modifier == "+"
 			
-			if Array.isArray(v1) then
+			if Array.isArray(v10) then
 				if not IsModifierMatch1 then
-					error((("Expected \"%s\" to not repeat, but got an array"):format(Value.name)))
+					error((("Expected \"%s\" to not repeat, but got an array"):format(value.name)))
 				end
-				if #v1 == 0 then
+				if #v10 == 0 then
 					if not IsModifierMatch then
-						error((("Expected \"%s\" to not be empty"):format(Value.name)))
+						error((("Expected \"%s\" to not be empty"):format(value.name)))
 					else
 						continue
 					end
 				end
-				for _, Value1 in v1 do
-					local EncodeResult = Encode(Value1, Value)
+				for _, value1 in v10 do
+					local EncodeResult = Encode(value1, value)
 					
 					if Validate and not MapResult[i]:test(EncodeResult) then
-						error((("Expected all \"%s\" to match \"%s\", but got \"%s\""):format(Value.name, Value.pattern, EncodeResult)))
+						error((("Expected all \"%s\" to match \"%s\", but got \"%s\""):format(value.name, value.pattern, EncodeResult)))
 					end
-					Text ..= Value.prefix .. EncodeResult .. Value.suffix
+					Text ..= value.prefix .. EncodeResult .. value.suffix
 				end
 			else
-				local ValueType = type(v1)
+				local ValueType = type(v10)
 				
 				if ValueType == "string" or ValueType == "number" then
-					local EncodeResult = Encode(tostring(v1), Value)
+					local EncodeResult = Encode(tostring(v10), value)
 					
 					if Validate and not MapResult[i]:test(EncodeResult) then
-						error((("Expected \"%s\" to match \"%s\", but got \"%s\""):format(Value.name, Value.pattern, EncodeResult)))
+						error((("Expected \"%s\" to match \"%s\", but got \"%s\""):format(value.name, value.pattern, EncodeResult)))
 					end
-					Text ..= Value.prefix .. EncodeResult .. Value.suffix
+					Text ..= value.prefix .. EncodeResult .. value.suffix
+					continue
 				elseif not IsModifierMatch then
-					error((("Expected \"%s\" to be %s"):format(tostring(Value.name), if IsModifierMatch1 then "an array" else "a string")))
+					error((("Expected \"%s\" to be %s"):format(tostring(value.name), if IsModifierMatch1 then "an array" else "a string")))
 				end
 			end
 		end
@@ -378,25 +491,25 @@ function Module.tokensToFunction(ParseResult, p4)
 	end
 end
 
-function Module.match(p6, p7)
-	-- upvalues: Module (copy)
-	local T = {}
+function PathToRegexpModule.match(p5, p6)
+	-- upvalues: PathToRegexpModule (copy)
+	local t = {}
 	
-	return Module.regexpToFunction(Module.pathToRegexp(p6, T, p7), T, p7)
+	return PathToRegexpModule.regexpToFunction(PathToRegexpModule.pathToRegexp(p5, t, p6), t, p6)
 end
 
-function Module.regexpToFunction(PathToRegexpResult, p6, p7)
+function PathToRegexpModule.regexpToFunction(PathToRegexpResult, p5, p6)
 	-- upvalues: Array (copy)
-	if p7 == nil then
-		p7 = {}
+	if p6 == nil then
+		p6 = {}
 	end
-	local Decode = p7.decode or function(p8)
-		return p8
+	local Decode = p6.decode or function(p7)
+		return p7
 	end
 	
-	return function(p8)
-		-- upvalues: PathToRegexpResult (copy), p6 (copy), Array (upval), Decode (copy)
-		local ExecResult = PathToRegexpResult:exec(p8)
+	return function(p7)
+		-- upvalues: PathToRegexpResult (copy), p5 (copy), Array (upval), Decode (copy)
+		local ExecResult = PathToRegexpResult:exec(p7)
 		
 		if not ExecResult then
 			return false
@@ -407,15 +520,15 @@ function Module.regexpToFunction(PathToRegexpResult, p6, p7)
 		
 		for i = 2, ExecResult.n do
 			if ExecResult[i] ~= nil then
-				local v2 = p6[i - 1]
+				local v11 = p5[i - 1]
 				
-				if v2.modifier == "*" or v2.modifier == "+" then
-					Params[v2.name] = Array.map(string.split(ExecResult[i], v2.prefix .. v2.suffix), function(p9)
-						-- upvalues: Decode (upval), v2 (copy)
-						return Decode(p9, v2)
+				if v11.modifier == "*" or v11.modifier == "+" then
+					Params[v11.name] = Array.map(string.split(ExecResult[i], v11.prefix .. v11.suffix), function(p8)
+						-- upvalues: Decode (upval), v11 (copy)
+						return Decode(p8, v11)
 					end)
 				else
-					Params[v2.name] = Decode(ExecResult[i], v2)
+					Params[v11.name] = Decode(ExecResult[i], v11)
 				end
 			end
 		end
@@ -429,26 +542,26 @@ Callback = function(Text: string): string
 	end)
 end
 
-Callback1 = function(p8): string
-	return if p8 and p8.sensitive then "" else "i"
+Callback1 = function(p7): string
+	return if p7 and p7.sensitive then "" else "i"
 end
 
-local function arrayToRegexp(p8, p9, p10)
-	-- upvalues: Array (copy), Module (copy), RegExpModule (copy), Callback1 (ref)
-	return RegExpModule(("(?:%s)"):format(table.concat(Array.map(p8, function(p11)
-		-- upvalues: Module (upval), p9 (copy), p10 (copy)
-		return Module.pathToRegexp(p11, p9, p10).source
-	end), "|")), Callback1(p10))
+local function arrayToRegexp(p7, p8, p9)
+	-- upvalues: Array (copy), PathToRegexpModule (copy), RegExpModule (copy), Callback1 (ref)
+	return RegExpModule(("(?:%s)"):format(table.concat(Array.map(p7, function(p10)
+		-- upvalues: PathToRegexpModule (upval), p8 (copy), p9 (copy)
+		return PathToRegexpModule.pathToRegexp(p10, p8, p9).source
+	end), "|")), Callback1(p9))
 end
 
-local function stringToRegexp(p8, p9, p10)
-	-- upvalues: Module (copy)
-	return Module.tokensToRegexp(Module.parse(p8, p10), p9, p10)
+local function stringToRegexp(p7, p8, p9)
+	-- upvalues: PathToRegexpModule (copy)
+	return PathToRegexpModule.tokensToRegexp(PathToRegexpModule.parse(p7, p9), p8, p9)
 end
 
-function Module.tokensToRegexp(ParseResult, List, p8)
+function PathToRegexpModule.tokensToRegexp(ParseResult, List, p7)
 	-- upvalues: Callback (ref), RegExpModule (copy), Callback1 (ref)
-	local T = if p8 == nil then {} else p8
+	local T = if p7 == nil then {} else p7
 	local Strict = T.strict
 	
 	if Strict == nil then
@@ -464,33 +577,32 @@ function Module.tokensToRegexp(ParseResult, List, p8)
 	if End == nil then
 		End = true
 	end
-	local Encode = T.encode or function(p9)
-		return p9
+	local Encode = T.encode or function(p8)
+		return p8
 	end
 	local Text: string = if T.endsWith then ("[%s]|$"):format(Callback(T.endsWith or "")) else "$"
 	local Text1: string = ("[%s]"):format(Callback(T.delimiter or "/#?"))
 	local Text2: string = if Start then "^" else ""
-	
-	for _, Value in ParseResult do
-		if type(Value) == "string" then
-			Text2 ..= Callback(Encode(Value))
+	for _, value in ParseResult do
+		if type(value) == "string" then
+			Text2 ..= Callback(Encode(value))
 		else
-			local CallbackResult = Callback(Encode(Value.prefix))
-			local CallbackResult1 = Callback(Encode(Value.suffix))
+			local CallbackResult = Callback(Encode(value.prefix))
+			local CallbackResult1 = Callback(Encode(value.suffix))
 			
-			if not Value.pattern or Value.pattern == "" then
-				Text2 ..= ("(?:%s%s)%s"):format(CallbackResult, CallbackResult1, Value.modifier)
+			if not value.pattern or value.pattern == "" then
+				Text2 ..= ("(?:%s%s)%s"):format(CallbackResult, CallbackResult1, value.modifier)
 				continue
 			end
 			if List then
-				table.insert(List, Value)
+				table.insert(List, value)
 			end
 			if (not CallbackResult or CallbackResult == "") and (not CallbackResult1 or CallbackResult1 == "") then
-				Text2 ..= ("(%s)%s"):format(Value.pattern, Value.modifier)
-			elseif Value.modifier == "+" or Value.modifier == "*" then
-				Text2 ..= ("(?:%s((?:%s)(?:%s%s(?:%s))*)%s)%s"):format(CallbackResult, Value.pattern, CallbackResult1, CallbackResult, Value.pattern, CallbackResult1, if Value.modifier == "*" then "?" else "")
+				Text2 ..= ("(%s)%s"):format(value.pattern, value.modifier)
+			elseif value.modifier == "+" or value.modifier == "*" then
+				Text2 ..= ("(?:%s((?:%s)(?:%s%s(?:%s))*)%s)%s"):format(CallbackResult, value.pattern, CallbackResult1, CallbackResult, value.pattern, CallbackResult1, if value.modifier == "*" then "?" else "")
 			else
-				Text2 ..= ("(?:%s(%s)%s)%s"):format(CallbackResult, Value.pattern, CallbackResult1, Value.modifier)
+				Text2 ..= ("(?:%s(%s)%s)%s"):format(CallbackResult, value.pattern, CallbackResult1, value.modifier)
 			end
 		end
 	end
@@ -517,13 +629,9 @@ function Module.tokensToRegexp(ParseResult, List, p8)
 	return RegExpModule(Text2, Callback1(T))
 end
 
-function Module.pathToRegexp(p9, p10, p11)
+function PathToRegexpModule.pathToRegexp(p8, p9, p10)
 	-- upvalues: Array (copy), arrayToRegexp (copy), stringToRegexp (copy)
-	if Array.isArray(p9) then
-		return arrayToRegexp(p9, p10, p11)
-	else
-		return stringToRegexp(p9, p10, p11)
-	end
+	return if Array.isArray(p8) then arrayToRegexp(p8, p9, p10) else stringToRegexp(p8, p9, p10)
 end
 
-return Module
+return PathToRegexpModule

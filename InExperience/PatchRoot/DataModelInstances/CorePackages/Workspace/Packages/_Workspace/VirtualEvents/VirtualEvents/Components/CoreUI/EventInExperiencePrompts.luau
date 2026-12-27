@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local CryoModule = require(Parent1.Cryo)
 local UseStateFunction = ReactModule.useState
 local PromptConnectionsModule = require(Parent.Components.CoreUI.PromptConnections)
-local RsvpPromptModule = require(Parent.Components.CoreUI.RsvpPrompt)
 local _ = require(Parent.Common.InGameRsvpPushUpsellTypes)
 local FocusNavigationUtilsModule = require(Parent1.FocusNavigationUtils)
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
@@ -19,37 +15,31 @@ local FIntInGameRsvpPushUpsellDelayMsModule = require(Parent.Flags.FIntInGameRsv
 local FetchInGameRsvpPushUpsellModule = if FFlagInGameRsvpPushUpsellEnabled then require(Parent.Common.fetchInGameRsvpPushUpsell) else nil
 local IsInGameMenuOpenModule = if FFlagInGameRsvpPushUpsellEnabled then require(Parent.Common.isInGameMenuOpen) else nil
 local PushUpsellPromptContainerModule = if FFlagInGameRsvpPushUpsellEnabled then require(Parent.Components.CoreUI.PushUpsellPrompt.PushUpsellPromptContainer) else nil
-local Data = { PromptRsvp = RsvpPromptModule }
+local config = {
+	PromptRsvp = require(Parent.Components.CoreUI.RsvpPrompt)
+}
 
 if FFlagInGameRsvpPushUpsellEnabled then
-	Data.PromptPushUpsell = PushUpsellPromptContainerModule
+	config.PromptPushUpsell = PushUpsellPromptContainerModule
 end
 local function enqueuePrompt(p1, p2)
 	-- upvalues: CryoModule (copy)
-	if p1.promptType == nil then
-		return {
-			promptType = p2.promptType,
-			promptData = p2.promptData,
-			promptQueue = {}
-		}
-	else
-		return CryoModule.Dictionary.join(p1, {
-			promptQueue = CryoModule.List.join(p1.promptQueue, { p2 })
-		})
-	end
+	return if p1.promptType == nil then {
+		promptType = p2.promptType,
+		promptData = p2.promptData,
+		promptQueue = {}
+	} else CryoModule.Dictionary.join(p1, {
+		promptQueue = CryoModule.List.join(p1.promptQueue, { p2 })
+	})
 end
 
 local function dequeuePrompt(p1)
 	-- upvalues: CryoModule (copy)
-	if CryoModule.isEmpty(p1.promptQueue) then
-		return { promptType = nil, promptData = {}, promptQueue = {} }
-	else
-		return CryoModule.Dictionary.join(p1, {
-			promptType = p1.promptQueue[1].promptType,
-			promptData = p1.promptQueue[1].promptData,
-			promptQueue = CryoModule.List.removeIndex(p1.promptQueue, 1)
-		})
-	end
+	return if CryoModule.isEmpty(p1.promptQueue) then { promptType = nil, promptData = {}, promptQueue = {} } else CryoModule.Dictionary.join(p1, {
+		promptType = p1.promptQueue[1].promptType,
+		promptData = p1.promptQueue[1].promptData,
+		promptQueue = CryoModule.List.removeIndex(p1.promptQueue, 1)
+	})
 end
 
 local function usePushUpsellPromptQueue(Callback)
@@ -73,6 +63,8 @@ local function usePushUpsellPromptQueue(Callback)
 				-- upvalues: enqueuePrompt (upval), PromptData (copy)
 				return enqueuePrompt(p1, { promptType = "PromptPushUpsell", promptData = PromptData })
 			end)
+			
+			return
 		end
 	end, { Callback })
 	
@@ -90,8 +82,12 @@ local function usePushUpsellPromptQueue(Callback)
 							translations = Result.translations,
 							eventId = EventId
 						})
+						
+						return
 					end
 				end)
+				
+				return
 			end
 		end)
 	end, { UseResult })
@@ -104,7 +100,7 @@ end
 local Callback = if FFlagInGameRsvpPushUpsellEnabled then usePushUpsellPromptQueue else usePushUpsellPromptQueueDisabled
 
 return function(p1)
-	-- upvalues: UseStateFunction (copy), ReactModule (copy), FFlagInGameRsvpPushUpsellEnabled (copy), dequeuePrompt (copy), CryoModule (copy), Callback (copy), Data (copy), enqueuePrompt (copy), FixFocusWhenInGameMenuIsOpen (copy), GuiService (copy), PromptConnectionsModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	-- upvalues: UseStateFunction (copy), ReactModule (copy), FFlagInGameRsvpPushUpsellEnabled (copy), dequeuePrompt (copy), CryoModule (copy), Callback (copy), config (copy), enqueuePrompt (copy), FixFocusWhenInGameMenuIsOpen (copy), GuiService (copy), PromptConnectionsModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseStateResult, UseStateResult2 = UseStateFunction({ promptType = nil, promptData = nil, promptQueue = {} })
 	local PromptData = UseStateResult.promptData
 	local PromptType = UseStateResult.promptType
@@ -117,6 +113,8 @@ return function(p1)
 		end
 		if CryoModule.isEmpty(UseStateResult.promptQueue) then
 			UseStateResult2({ promptType = nil, promptData = {}, promptQueue = {} })
+			
+			return
 		else
 			UseStateResult2(CryoModule.Dictionary.join(UseStateResult, {
 				promptType = UseStateResult.promptQueue[1].promptType,
@@ -129,7 +127,7 @@ return function(p1)
 	local Element = nil
 	
 	if PromptType then
-		local Entry = Data[PromptType]
+		local Entry = config[PromptType]
 		
 		if Entry then
 			Element = ReactModule.createElement(Entry, {
@@ -162,6 +160,8 @@ return function(p1)
 				promptData = { eventId = EventId, eventDetails = EventDetails },
 				promptQueue = {}
 			})
+			
+			return
 		else
 			UseStateResult2(CryoModule.Dictionary.join(UseStateResult, {
 				promptQueue = CryoModule.List.join(UseStateResult.promptQueue, {

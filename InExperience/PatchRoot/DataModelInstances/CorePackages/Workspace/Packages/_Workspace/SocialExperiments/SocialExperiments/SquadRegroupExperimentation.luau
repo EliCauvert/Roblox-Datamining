@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("SocialExperiments").Parent
+﻿local Parent = script:FindFirstAncestor("SocialExperiments").Parent
 local ExperimentCacheManager = require(Parent.ExperimentCacheManager).ExperimentCacheManager
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FStringSquadRegroupExpLayer = game:DefineFastString("FStringSquadRegroupExpLayer", "Party.Coordination.UnifyCoplay")
@@ -9,7 +6,7 @@ local SquadEnableRegroupVariant = game:DefineFastString("SquadEnableRegroupVaria
 local FFlagForceEnableSquadRegroup = SharedFlagsModule.FFlagForceEnableSquadRegroup
 local FFlagEnableSquadRegroupExperimentation = SharedFlagsModule.FFlagEnableSquadRegroupExperimentation
 
-local function getIsUserInTreatment(p1)
+local function _(p1)
 	-- upvalues: ExperimentCacheManager (copy), FStringSquadRegroupExpLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(FStringSquadRegroupExpLayer)
 	

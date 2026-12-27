@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local DiscoveryUtilsModule = require(Parent.DiscoveryUtils)
@@ -13,7 +10,7 @@ local _ = require(DataHydration.DataHydrationTypes)
 local _ = require(script.Parent.GameDeveloperProductStoreTypes)
 local FetchGameDeveloperProductStatusesModule = require(script.Parent.fetchGameDeveloperProductStatuses)
 
-local function buildStatusesKey(Text, Text1): string
+local function _(Text, Text1): string
 	return Text .. "|" .. Text1
 end
 
@@ -35,31 +32,27 @@ return function()
 			-- upvalues: PromiseModule (upval), FetchGameDeveloperProductStatusesModule (upval), DataCacheModule (copy)
 			local Match, Match2 = string.match(Text, "^(.-)|(.+)$")
 			
-			if Match == nil or Match2 == nil then
-				return PromiseModule.reject("Invalid developer product statuses key: " .. tostring(Text))
-			else
-				return FetchGameDeveloperProductStatusesModule.fetch(Match, Match2):andThen(function(Result)
-					-- upvalues: p1 (copy), DataCacheModule (upval)
-					local T = {}
-					
-					for i, Count in Result.counts do
-						T[i] = { pendingReceiptCount = Count }
-					end
-					local DataResult = p1 and p1.data(false)
-					
-					if DataResult and DataResult.counts then
-						for Count1 in DataResult.counts do
-							if Result.counts[Count1] == nil then
-								T[Count1] = { pendingReceiptCount = 0 }
-							end
+			return if Match == nil or Match2 == nil then PromiseModule.reject("Invalid developer product statuses key: " .. tostring(Text)) else FetchGameDeveloperProductStatusesModule.fetch(Match, Match2):andThen(function(Result)
+				-- upvalues: p1 (copy), DataCacheModule (upval)
+				local t = {}
+				
+				for i, count in Result.counts do
+					t[i] = { pendingReceiptCount = count }
+				end
+				local DataResult = p1 and p1.data(false)
+				
+				if DataResult and DataResult.counts then
+					for count1 in DataResult.counts do
+						if Result.counts[count1] == nil then
+							t[count1] = { pendingReceiptCount = 0 }
 						end
 					end
-					if next(T) ~= nil then
-						DataCacheModule.updateItems(T)
-					end
-					return Result
-				end)
-			end
+				end
+				if next(t) ~= nil then
+					DataCacheModule.updateItems(t)
+				end
+				return Result
+			end)
 		end
 	})
 	

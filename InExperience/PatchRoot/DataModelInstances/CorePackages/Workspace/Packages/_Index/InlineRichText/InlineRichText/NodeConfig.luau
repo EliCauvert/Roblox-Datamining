@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local InlineRichText = script:FindFirstAncestor("InlineRichText")
+﻿local InlineRichText = script:FindFirstAncestor("InlineRichText")
 local Parent = InlineRichText.Parent
 local _ = require(InlineRichText.Types)
 local NodeTypeModule = require(InlineRichText.Enums.NodeType)
@@ -11,7 +8,7 @@ local IsDescendantModule = require(InlineRichText.Utils.isDescendant)
 local ReactIsModule = require(Parent.ReactIs)
 local IsInlineElementFunction = require(Parent.InlineLayout).Utils.isInlineElement
 local IsStudio = game:GetService("RunService"):IsStudio()
-local Map = {
+local config = {
 	[NodeTypeModule.InlineCustom] = {
 		defaultParent = NodeTypeModule.Root,
 		getDefault = function()
@@ -61,7 +58,7 @@ local Map = {
 		end
 	}
 }
-local UnionResult = CryoModule.Dictionary.union(Map, {
+local UnionResult = CryoModule.Dictionary.union(config, {
 	[NodeTypeModule.Root] = {
 		getDefault = function()
 			-- upvalues: NodeTypeModule (copy)
@@ -119,21 +116,21 @@ local function IsDescendant(p3, p4)
 end
 
 if _G.__DEV__ or IsStudio then
-	for i, Value in Map do
+	for i, value in config do
 		if not IsDescendantModule(UnionResult, "InlineRichTextNodeConfigGraph", NodeTypeModule.Root, i) then
 			error(`NodeConfigNonRoot: Node type {i} does not descend from the root node`)
 		end
 		if IsDescendantModule(UnionResult, "InlineRichTextNodeConfigGraph", i, NodeTypeModule.Root) then
 			error(`NodeConfigNonRoot: Node type {i} descends from the root node`)
 		end
-		if Value.getDefault and Value.getDefault().type ~= i then
-			error(`NodeConfigNonRoot: Node type {i} getDefault function returns a node with type {Value.getDefault().type} instead of {i}`)
+		if value.getDefault and value.getDefault().type ~= i then
+			error(`NodeConfigNonRoot: Node type {i} getDefault function returns a node with type {value.getDefault().type} instead of {i}`)
 		end
-		if not Value.defaultParent then
+		if not value.defaultParent then
 			error(`NodeConfigNonRoot: Node type {i} has no defaultParent`)
 		end
-		if not UnionResult[Value.defaultParent].getDefault then
-			error(`NodeConfigNonRoot: Node type {Value.defaultParent} has no getDefault function, but {i} has it as its defaultParent`)
+		if not UnionResult[value.defaultParent].getDefault then
+			error(`NodeConfigNonRoot: Node type {value.defaultParent} has no getDefault function, but {i} has it as its defaultParent`)
 		end
 	end
 end

@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local AvatarExperienceUIKit = script:FindFirstAncestor("AvatarExperienceUIKit")
+﻿local AvatarExperienceUIKit = script:FindFirstAncestor("AvatarExperienceUIKit")
 local Parent = AvatarExperienceUIKit.Parent
 local ReactModule = require(Parent.React)
 local Badge = require(Parent.Foundation).Badge
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseRemainingTimeModule = require(AvatarExperienceUIKit.Utils.useRemainingTime)
 
-local function getTimerText(p1, p2) --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2)
 	local Unit = p1.unit
 	local IsNotValueMatch = p1.value ~= 1
 	
@@ -16,7 +13,7 @@ local function getTimerText(p1, p2) --[[ Line: 23 | Recovered 1 call inlined by 
 end
 
 return function(Frame)
-	-- upvalues: UseRemainingTimeModule (copy), UseLocalizationFunction (copy), ReactModule (copy), Badge (copy), getTimerText (copy)
+	-- upvalues: UseRemainingTimeModule (copy), UseLocalizationFunction (copy), ReactModule (copy), Badge (copy)
 	local UseRemainingTimeModuleResult = UseRemainingTimeModule(Frame.endTime)
 	local Value = if UseRemainingTimeModuleResult then UseRemainingTimeModuleResult.value else 0
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -39,13 +36,16 @@ return function(Frame)
 		}
 	})
 	
-	if not UseRemainingTimeModuleResult or UseRemainingTimeModuleResult.value < 0 then
-		return nil
-	else
+	if UseRemainingTimeModuleResult and UseRemainingTimeModuleResult.value >= 0 then
+		local Unit = UseRemainingTimeModuleResult.unit
+		local IsNotValueMatch = UseRemainingTimeModuleResult.value ~= 1
+		
 		return ReactModule.createElement(Badge, {
 			LayoutOrder = Frame.LayoutOrder,
-			text = getTimerText(UseRemainingTimeModuleResult, UseLocalizationResult),
+			text = if Unit == "days" then if IsNotValueMatch then UseLocalizationResult.dayPlural else UseLocalizationResult.daySingular elseif Unit == "hours" then if IsNotValueMatch then UseLocalizationResult.hourPlural else UseLocalizationResult.hourSingular elseif Unit == "minutes" then if IsNotValueMatch then UseLocalizationResult.minutePlural else UseLocalizationResult.minuteSingular elseif IsNotValueMatch then UseLocalizationResult.secondPlural else UseLocalizationResult.secondSingular,
 			variant = Frame.badgeVariant
 		})
+	else
+		return nil
 	end
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -12,13 +9,13 @@ local Object = LuauPolyfillModule.Object
 local LuauRegExpModule = require(Parent.LuauRegExp)
 local _01909 = nil
 
-local function isFinite(Value)
+local function _(Value)
 	-- upvalues: Number (copy)
 	local Success, Result = pcall(function(): boolean
 		-- upvalues: Value (copy), Number (upval)
-		local Number1: number? = tonumber(Value)
+		local Number: number? = tonumber(Value)
 		
-		return not Number.isNaN(Number1) and Number1 ~= math.huge and Number1 ~= -math.huge
+		return not Number.isNaN(Number) and Number ~= 1e999 and Number ~= -1e999
 	end)
 	
 	return if Success then Result else false
@@ -35,8 +32,8 @@ local function astFromValueUntyped(Value)
 	if Boolean.toJSBoolean(Array.isArray(Value)) then
 		local Values = {}
 		
-		for _, Value1 in Value do
-			local AstFromValueUntypedResult = astFromValueUntyped(Value1)
+		for _, value in Value do
+			local AstFromValueUntypedResult = astFromValueUntyped(value)
 			
 			if AstFromValueUntypedResult ~= nil then
 				table.insert(Values, AstFromValueUntypedResult)
@@ -46,13 +43,13 @@ local function astFromValueUntyped(Value)
 	elseif typeof(Value) == "table" then
 		local Fields = {}
 		
-		for Value2 in Value do
-			local AstFromValueUntypedResult = astFromValueUntyped(Value[tostring(Value2)])
+		for Value1 in Value do
+			local AstFromValueUntypedResult = astFromValueUntyped(Value[tostring(Value1)])
 			
 			if Boolean.toJSBoolean(AstFromValueUntypedResult) then
 				table.insert(Fields, {
 					kind = Kind.OBJECT_FIELD,
-					name = { kind = Kind.NAME, value = Value2 },
+					name = { kind = Kind.NAME, value = Value1 },
 					value = AstFromValueUntypedResult
 				})
 			end
@@ -68,9 +65,9 @@ local function astFromValueUntyped(Value)
 		if typeof(Value) == "number" then
 			local Success, Result = pcall(function(): boolean
 				-- upvalues: Value (copy), Number (upval)
-				local Number1: number? = tonumber(Value)
+				local Number: number? = tonumber(Value)
 				
-				return not Number.isNaN(Number1) and Number1 ~= math.huge and Number1 ~= -math.huge
+				return not Number.isNaN(Number) and Number ~= 1e999 and Number ~= -1e999
 			end)
 			v1 = if Success then Result else false
 		end
@@ -86,7 +83,7 @@ local function astFromValueUntyped(Value)
 	end
 end
 
-local Module = { astFromValueUntyped = astFromValueUntyped }
+local AstFromValueUntypedModule = { astFromValueUntyped = astFromValueUntyped }
 _01909 = LuauRegExpModule("^-?(?:0|[1-9][0-9]*)$")
 
-return Module
+return AstFromValueUntypedModule

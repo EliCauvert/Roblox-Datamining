@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.Models.ConversationChannels)
 local ReactModule = require(Parent.React)
@@ -27,13 +24,12 @@ return function(p1)
 		-- upvalues: UseDispatchResult (copy), NetworkingFriendsModule (upval), UseLocalUserIdResult (copy), List (upval), p1 (copy), UseStateResult2 (copy), CryoModule (upval), IsUserInConversationModule (upval), LoggerModule (upval)
 		UseDispatchResult(NetworkingFriendsModule.SearchFriendsByQuery.API(UseLocalUserIdResult, { limit = 20, query = Query })):andThen(function(Result)
 			-- upvalues: List (upval), p1 (upval), UseStateResult2 (upval), CryoModule (upval), IsUserInConversationModule (upval)
-			local MapResult = List.map(Result.responseBody.PageItems, function(p2): string
+			local P0 = p1 or { participants = {} }
+			UseStateResult2(CryoModule.List.filter(List.map(Result.responseBody.PageItems, function(p2): string
 				return (tostring(p2.id))
-			end)
-			local p2 = p1 or { participants = {} }
-			UseStateResult2(CryoModule.List.filter(MapResult, function(p3): boolean
-				-- upvalues: IsUserInConversationModule (upval), p2 (copy)
-				return not IsUserInConversationModule(p3, p2)
+			end), function(p2): boolean
+				-- upvalues: IsUserInConversationModule (upval), P0 (copy)
+				return not IsUserInConversationModule(p2, P0)
 			end))
 		end):catch(function(Err)
 			-- upvalues: LoggerModule (upval), UseStateResult2 (upval)
@@ -49,6 +45,8 @@ return function(p1)
 			-- upvalues: Current (copy), UseResult (upval), UseStateResult2 (upval)
 			if Current == "" then
 				UseStateResult2({})
+				
+				return
 			else
 				UseResult(Current)
 			end

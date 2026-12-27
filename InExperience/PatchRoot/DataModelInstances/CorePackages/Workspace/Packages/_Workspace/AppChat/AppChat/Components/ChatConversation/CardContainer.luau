@@ -1,25 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local SocialCardsModule = require(Parent.SocialCards)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
 local UseChatPlacementContextFunction = require(AppChat.Contexts.ChatPlacementContext).useChatPlacementContext
 local GetOtherParticipantsModule = require(AppChat.Conversations.getOtherParticipants)
 local UseGetConversationFromIdModule = require(AppChat.Hooks.useGetConversationFromId)
-local FFlagFriendsCallingClientGateDev = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
-local Cards = SocialCardsModule.Cards
+local FFlagFriendsCallingClientGateDEV = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
+local Cards = require(Parent.SocialCards).Cards
 local UserTile = require(Parent.UserTile).UserTile
 local LayoutMode = require(Parent.UserTile).LayoutMode
 local UserPresence = require(Parent.Foundation).Enums.UserPresence
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseChatPagePaddingModule (copy), UseChatPlacementContextFunction (copy), FFlagFriendsCallingClientGateDev (copy), UseGetConversationFromIdModule (copy), ReactModule (copy), GetOtherParticipantsModule (copy), FoundationModule (copy), UserTile (copy), LayoutMode (copy), UserPresence (copy), Cards (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseChatPagePaddingModule (copy), UseChatPlacementContextFunction (copy), FFlagFriendsCallingClientGateDEV (copy), UseGetConversationFromIdModule (copy), ReactModule (copy), GetOtherParticipantsModule (copy), FoundationModule (copy), UserTile (copy), LayoutMode (copy), UserPresence (copy), Cards (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local IsTextMatch = tostring(UseLocalUserIdResult) == p1.senderTargetId
 	local UseTokensResult = UseTokensFunction()
@@ -27,7 +23,7 @@ return function(p1)
 	local UseChatPlacementContextResult = UseChatPlacementContextFunction()
 	local UseMemoResult = nil
 	
-	if FFlagFriendsCallingClientGateDev then
+	if FFlagFriendsCallingClientGateDEV then
 		local UseGetConversationFromIdModuleResult = UseGetConversationFromIdModule(p1.conversationId)
 		UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: GetOtherParticipantsModule (upval), UseGetConversationFromIdModuleResult (copy), UseLocalUserIdResult (copy)

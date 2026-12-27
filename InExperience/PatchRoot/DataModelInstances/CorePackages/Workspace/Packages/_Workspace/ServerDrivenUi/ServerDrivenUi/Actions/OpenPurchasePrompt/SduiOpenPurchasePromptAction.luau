@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
-
-local Parent = script:FindFirstAncestor("OpenPurchasePrompt"):FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("OpenPurchasePrompt"):FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -33,17 +30,17 @@ local function mapPriceDiscountDetails(PriceDiscountDetails)
 	end
 	local List = {}
 	
-	for _, PriceDiscountDetail in PriceDiscountDetails do
+	for _, priceDiscountDetail in PriceDiscountDetails do
 		table.insert(List, {
-			Type = PriceDiscountDetail.type,
-			AmountInRobux = PriceDiscountDetail.amountInRobux,
-			Percent = PriceDiscountDetail.percent
+			Type = priceDiscountDetail.type,
+			AmountInRobux = priceDiscountDetail.amountInRobux,
+			Percent = priceDiscountDetail.percent
 		})
 	end
 	return List
 end
 
-local function buildFetchProductInfo(p1, p2)
+local function _(p1, p2)
 	-- upvalues: PromiseModule (copy), mapPriceDiscountDetails (copy)
 	return if p1 == nil then nil else function()
 		-- upvalues: PromiseModule (upval), p1 (copy), p2 (copy), mapPriceDiscountDetails (upval)
@@ -64,40 +61,56 @@ local function buildFetchProductInfo(p1, p2)
 	end
 end
 
-local function isExperienceStoreSurface(GameItemDetailsPage): boolean --[[ Line: 85 | Recovered 5 calls inlined by the compiler ]]
+local _ = function(EDP): boolean
 	-- upvalues: ProductPurchaseSurface (copy)
-	return GameItemDetailsPage == ProductPurchaseSurface.EDP or GameItemDetailsPage == ProductPurchaseSurface.ExperienceStore
+	return EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore
 end
 
-local function buildOnPurchaseSuccess(GameItemDetailsPage, Kind, Id, RootPlaceId)
-	-- upvalues: ProductKind (copy), ProductPurchaseSurface (copy), FFlagEnableSearchGameItemOwnershipUpdate (copy), FFlagAppIaHomeCampaignSubTab (copy), FFlagEnableEdpPreviewPurchaseSurface (copy), FFlagEnableGameItemDetailsSdui (copy), DataHydrationModule (copy), Players (copy), isExperienceStoreSurface (copy)
-	return if Id then if Kind == ProductKind.Gamepass and (isExperienceStoreSurface(GameItemDetailsPage) or GameItemDetailsPage == ProductPurchaseSurface.HomePageGameItemShop or FFlagEnableSearchGameItemOwnershipUpdate and GameItemDetailsPage == ProductPurchaseSurface.SearchPageGameItemShop or FFlagAppIaHomeCampaignSubTab and GameItemDetailsPage == ProductPurchaseSurface.CampaignPageGameItemShop or FFlagEnableEdpPreviewPurchaseSurface and GameItemDetailsPage == ProductPurchaseSurface.EDPPreview or FFlagEnableGameItemDetailsSdui and GameItemDetailsPage == ProductPurchaseSurface.GameItemDetailsPage) then function()
-		-- upvalues: DataHydrationModule (upval), Id (copy)
-		DataHydrationModule.Game.getGamePassStore(false).updateGamePassInfo(Id, { isOwned = true })
-	end elseif Kind == ProductKind.DeveloperSubscription and (isExperienceStoreSurface(GameItemDetailsPage) or FFlagEnableGameItemDetailsSdui and GameItemDetailsPage == ProductPurchaseSurface.GameItemDetailsPage) then function()
-		-- upvalues: DataHydrationModule (upval), Id (copy)
-		DataHydrationModule.Game.getGameSubscriptionStore(false).updateGameSubscriptionInfo(Id, { isSubscribed = true })
-	end elseif Kind == ProductKind.Product and RootPlaceId and (isExperienceStoreSurface(GameItemDetailsPage) or GameItemDetailsPage == ProductPurchaseSurface.HomePageGameItemShop or FFlagEnableSearchGameItemOwnershipUpdate and GameItemDetailsPage == ProductPurchaseSurface.SearchPageGameItemShop or FFlagAppIaHomeCampaignSubTab and GameItemDetailsPage == ProductPurchaseSurface.CampaignPageGameItemShop or FFlagEnableEdpPreviewPurchaseSurface and GameItemDetailsPage == ProductPurchaseSurface.EDPPreview or FFlagEnableGameItemDetailsSdui and GameItemDetailsPage == ProductPurchaseSurface.GameItemDetailsPage) then function()
-		-- upvalues: Players (upval), DataHydrationModule (upval), RootPlaceId (copy)
-		local LocalPlayer = Players.LocalPlayer
-		local UserId = LocalPlayer and LocalPlayer.UserId
-		
-		if UserId ~= nil then
-			DataHydrationModule.Game.getGameDeveloperProductStore(false).fetchStatuses(tostring(UserId), (tostring(RootPlaceId)))
+local function buildOnPurchaseSuccess(EDP, Kind, Id, RootPlaceId)
+	-- upvalues: ProductKind (copy), ProductPurchaseSurface (copy), FFlagEnableSearchGameItemOwnershipUpdate (copy), FFlagAppIaHomeCampaignSubTab (copy), FFlagEnableEdpPreviewPurchaseSurface (copy), FFlagEnableGameItemDetailsSdui (copy), DataHydrationModule (copy), Players (copy)
+	if not Id then
+		return nil
+	elseif Kind == ProductKind.Gamepass and (EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore or EDP == ProductPurchaseSurface.HomePageGameItemShop or FFlagEnableSearchGameItemOwnershipUpdate and EDP == ProductPurchaseSurface.SearchPageGameItemShop or FFlagAppIaHomeCampaignSubTab and EDP == ProductPurchaseSurface.CampaignPageGameItemShop or FFlagEnableEdpPreviewPurchaseSurface and EDP == ProductPurchaseSurface.EDPPreview or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then
+		return function()
+			-- upvalues: DataHydrationModule (upval), Id (copy)
+			DataHydrationModule.Game.getGamePassStore(false).updateGamePassInfo(Id, { isOwned = true })
 		end
-	end else nil else nil
+	elseif Kind == ProductKind.DeveloperSubscription and (EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then
+		return function()
+			-- upvalues: DataHydrationModule (upval), Id (copy)
+			DataHydrationModule.Game.getGameSubscriptionStore(false).updateGameSubscriptionInfo(Id, { isSubscribed = true })
+		end
+	elseif Kind == ProductKind.Product and RootPlaceId and (EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore or EDP == ProductPurchaseSurface.HomePageGameItemShop or FFlagEnableSearchGameItemOwnershipUpdate and EDP == ProductPurchaseSurface.SearchPageGameItemShop or FFlagAppIaHomeCampaignSubTab and EDP == ProductPurchaseSurface.CampaignPageGameItemShop or FFlagEnableEdpPreviewPurchaseSurface and EDP == ProductPurchaseSurface.EDPPreview or FFlagEnableGameItemDetailsSdui and EDP == ProductPurchaseSurface.GameItemDetailsPage) then
+		return function()
+			-- upvalues: Players (upval), DataHydrationModule (upval), RootPlaceId (copy)
+			local LocalPlayer = Players.LocalPlayer
+			local UserId = LocalPlayer and LocalPlayer.UserId
+			
+			if UserId ~= nil then
+				DataHydrationModule.Game.getGameDeveloperProductStore(false).fetchStatuses(tostring(UserId), (tostring(RootPlaceId)))
+				
+				return
+			end
+		end
+	else
+		return nil
+	end
 end
 
-local function buildOnPurchaseComplete(p1, PlaceId, p2)
-	-- upvalues: EnableJoinAfterBuyFromEDP (copy), ProductPurchaseSurface (copy), ExperienceService (copy), CloseCentralOverlayFunction (copy), isExperienceStoreSurface (copy)
-	return if EnableJoinAfterBuyFromEDP and (isExperienceStoreSurface(p1) and PlaceId) then function()
-		-- upvalues: ExperienceService (upval), PlaceId (copy), p2 (copy), CloseCentralOverlayFunction (upval)
-		ExperienceService:LaunchExperience({ placeId = tonumber(PlaceId) })
-		p2(CloseCentralOverlayFunction())
-	end else nil
+local _ = function(EDP, PlaceId, p1)
+	-- upvalues: EnableJoinAfterBuyFromEDP (copy), ProductPurchaseSurface (copy), ExperienceService (copy), CloseCentralOverlayFunction (copy)
+	if EnableJoinAfterBuyFromEDP and ((EDP == ProductPurchaseSurface.EDP or EDP == ProductPurchaseSurface.ExperienceStore) and PlaceId) then
+		return function()
+			-- upvalues: ExperienceService (upval), PlaceId (copy), p1 (copy), CloseCentralOverlayFunction (upval)
+			ExperienceService:LaunchExperience({ placeId = tonumber(PlaceId) })
+			p1(CloseCentralOverlayFunction())
+		end
+	else
+		return nil
+	end
 end
 
-local function buildOnLaunchAfterPurchase(SduiContext, AnalyticsContext, PlaceId)
+local _ = function(SduiContext, AnalyticsContext, PlaceId)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy), SduiCoreSystemModule (copy), SduiReportGamePlayIntentFunction (copy)
 	return function()
 		-- upvalues: SduiContext (copy), PlaceId (copy), SduiErrorType (upval), SduiActionType (upval), SduiCoreSystemModule (upval), AnalyticsContext (copy), SduiReportGamePlayIntentFunction (upval)
@@ -118,6 +131,8 @@ local function buildOnLaunchAfterPurchase(SduiContext, AnalyticsContext, PlaceId
 				message = "Missing universeId for launch-after-purchase play attribution",
 				name = SduiActionType.OpenPurchasePrompt
 			}, SduiContext.appPage)
+			
+			return
 		else
 			SduiReportGamePlayIntentFunction({
 				actionType = "PlayAfterPurchase",
@@ -131,7 +146,7 @@ local function buildOnLaunchAfterPurchase(SduiContext, AnalyticsContext, PlaceId
 	end
 end
 
-local function buildOnFlowComplete(p1)
+local _ = function(p1)
 	-- upvalues: CloseCentralOverlayFunction (copy)
 	return function()
 		-- upvalues: p1 (copy), CloseCentralOverlayFunction (upval)
@@ -161,7 +176,7 @@ local function normalizeProductPayload(ProductPayload, Kind)
 	end
 end
 
-local Map = {
+local config = {
 	[ProductPurchaseSurface.HomePageGameItemShop] = "homePageGameItemShop",
 	[ProductPurchaseSurface.SearchPageGameItemShop] = if FFlagEnableSearchGameItemOwnershipUpdate then "searchPageGameItemShop" else nil,
 	[ProductPurchaseSurface.EDPPreview] = if FFlagEnableEdpPreviewPurchaseSurface then "experienceDetailPagePreview" else nil,
@@ -181,7 +196,7 @@ local function buildPurchasePayload(LocationType)
 end
 
 return function(p1, AnalyticsContext, SduiContext)
-	-- upvalues: SduiErrorType (copy), SduiActionType (copy), normalizeProductPayload (copy), Map (copy), buildPurchasePayload (copy), PurchasePromptLiteModule (copy), TimeToInteractiveTracker (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), buildOnPurchaseSuccess (copy), PromiseModule (copy), mapPriceDiscountDetails (copy), CloseCentralOverlayFunction (copy), EnableJoinAfterBuyFromEDP (copy), ProductPurchaseSurface (copy), ExperienceService (copy), SduiCoreSystemModule (copy), SduiReportGamePlayIntentFunction (copy), isExperienceStoreSurface (copy)
+	-- upvalues: SduiErrorType (copy), SduiActionType (copy), normalizeProductPayload (copy), config (copy), buildPurchasePayload (copy), PurchasePromptLiteModule (copy), TimeToInteractiveTracker (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), buildOnPurchaseSuccess (copy), PromiseModule (copy), mapPriceDiscountDetails (copy), CloseCentralOverlayFunction (copy), EnableJoinAfterBuyFromEDP (copy), ProductPurchaseSurface (copy), ExperienceService (copy), SduiCoreSystemModule (copy), SduiReportGamePlayIntentFunction (copy)
 	local Logger = SduiContext.dependencies.logger
 	local AppPage = SduiContext.appPage
 	local DispatchFunction: (any) -> () = SduiContext.dependencies.dispatch
@@ -215,7 +230,7 @@ return function(p1, AnalyticsContext, SduiContext)
 	local Surface = PurchaseAnalyticsMetadata and PurchaseAnalyticsMetadata.surface
 	
 	if Surface ~= nil then
-		local Entry = Map[Surface]
+		local Entry = config[Surface]
 		
 		if Entry ~= nil then
 			ProductPayload.purchasePayload = buildPurchasePayload(Entry)
@@ -253,7 +268,7 @@ return function(p1, AnalyticsContext, SduiContext)
 				-- upvalues: DispatchFunction (copy), CloseCentralOverlayFunction (upval)
 				DispatchFunction(CloseCentralOverlayFunction())
 			end,
-			onPurchaseComplete = if EnableJoinAfterBuyFromEDP and (isExperienceStoreSurface(Surface) and RootPlaceId) then function()
+			onPurchaseComplete = if EnableJoinAfterBuyFromEDP and ((Surface == ProductPurchaseSurface.EDP or Surface == ProductPurchaseSurface.ExperienceStore) and RootPlaceId) then function()
 				-- upvalues: ExperienceService (upval), RootPlaceId (copy), DispatchFunction (copy), CloseCentralOverlayFunction (upval)
 				ExperienceService:LaunchExperience({ placeId = tonumber(RootPlaceId) })
 				DispatchFunction(CloseCentralOverlayFunction())
@@ -277,6 +292,8 @@ return function(p1, AnalyticsContext, SduiContext)
 						message = "Missing universeId for launch-after-purchase play attribution",
 						name = SduiActionType.OpenPurchasePrompt
 					}, SduiContext.appPage)
+					
+					return
 				else
 					SduiReportGamePlayIntentFunction({
 						actionType = "PlayAfterPurchase",

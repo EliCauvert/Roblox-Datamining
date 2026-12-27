@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local UserList = script:FindFirstAncestor("UserList")
+﻿local UserList = script:FindFirstAncestor("UserList")
 local ReactModule = require(UserList.Parent.React)
 local _ = require(UserList.Common.Types)
 local ConstantsModule = require(UserList.Common.Constants)
@@ -36,7 +33,7 @@ return function(p1)
 	
 	return ReactModule.useMemo(function()
 		-- upvalues: UseStateResult2 (copy), ClientCtaRegistryModule (upval), UseFriendingHandlersModuleResult (copy), UseRefResult (copy), UserId (copy), OnClientActionSuccessFunction (copy), UseRefResult1 (copy), UseStateResultEntry (copy), v6 (upval), ConstantsModule (upval), PrimaryClientAction (copy), SecondaryClientAction (copy)
-		local function setInFlightAction(p2, p3)
+		local function _(p2, p3)
 			-- upvalues: UseStateResult2 (upval)
 			UseStateResult2(function(Tbl)
 				-- upvalues: p2 (copy), p3 (copy)
@@ -81,6 +78,8 @@ return function(p1)
 						end)
 					end
 				end)
+				
+				return
 			end
 		end
 		

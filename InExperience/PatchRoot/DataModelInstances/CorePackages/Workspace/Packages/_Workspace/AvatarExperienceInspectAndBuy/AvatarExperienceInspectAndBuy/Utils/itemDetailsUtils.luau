@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local ItemRestrictions = require(Parent.AXCommon).Enums.ItemRestrictions
 local PriceStatusModule = require(AvatarExperienceInspectAndBuy.Enums.PriceStatus)
@@ -37,23 +34,17 @@ return {
 		-- upvalues: PriceStatusModule (copy)
 		return if p1 and PurchaseFromResale == PriceStatusModule.PurchaseFromResale and p1.collectibleItemDetails then p1.collectibleItemDetails.lowestResalePrice elseif p1 then p1.priceInRobux else nil
 	end,
-	getItemWidth = function(p1, p2: number, Scale): number
-		local FlooredScale = math.floor((p1 - (p2 - 1) * Scale) / p2)
+	getItemWidth = function(p1, p2: number, p3): number
+		local Floored = math.floor((p1 - (p2 - 1) * p3) / p2)
 		
-		return if FlooredScale < 0 then 0 else FlooredScale
+		return if Floored < 0 then 0 else Floored
 	end,
 	getCreatorName = function(p1)
 		-- upvalues: VerifiedBadgesModule (copy)
 		return if p1 and p1.creator and p1.creator.creatorHasVerifiedBadge and p1.creator.creatorName then `{p1.creator.creatorName}{VerifiedBadgesModule.emoji.verified}` elseif p1 and p1.creator and p1.creator.creatorName then p1.creator.creatorName else ""
 	end,
 	getOriginalPrice = function(p1, p2, Callback)
-		if p1 and p1.isOffSale then
-			return p2
-		elseif p1 and p1.priceInRobux then
-			return Callback(p1.priceInRobux)
-		else
-			return ""
-		end
+		return if p1 and p1.isOffSale then p2 elseif p1 and p1.priceInRobux then Callback(p1.priceInRobux) else ""
 	end,
 	getQuantitySold = function(p1, Callback): string
 		return if p1 and p1.collectibleItemDetails and p1.collectibleItemDetails.totalQuantity and p1.collectibleItemDetails.unitsAvailableForConsumption then Callback(p1.collectibleItemDetails.totalQuantity - p1.collectibleItemDetails.unitsAvailableForConsumption) .. "/" .. Callback(p1.collectibleItemDetails.totalQuantity) else ""

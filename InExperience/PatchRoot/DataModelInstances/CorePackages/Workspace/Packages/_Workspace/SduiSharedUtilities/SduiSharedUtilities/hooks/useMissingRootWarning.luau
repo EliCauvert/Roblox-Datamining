@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local ReactModule = require(SduiSharedUtilities.Parent.React)
 local GetSduiApiStoreModule = require(SduiSharedUtilities.getSduiApiStore)
 local SduiPageAnalyticsModule = require(SduiSharedUtilities.SduiPageAnalytics)

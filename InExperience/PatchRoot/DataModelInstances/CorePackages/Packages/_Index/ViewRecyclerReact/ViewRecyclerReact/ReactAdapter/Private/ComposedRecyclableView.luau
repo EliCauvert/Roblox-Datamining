@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
+﻿local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local _ = require(script.Parent.CompositionPlacement)
 local ReactModule = require(ViewRecyclerReact.Parent.React)
 local RecyclableViewContextModule = require(script.Parent.RecyclableViewContext)
@@ -69,14 +66,10 @@ local MemoResult = ReactModule.memo(function(p1)
 		end
 	end, { ViewTypeFunction })))
 	
-	if UseSignalStateResult == nil then
-		return nil
-	else
-		return ReactModule.createElement(InlineRecyclableView, {
-			metadata = UseSignalStateResult,
-			itemSignal = p1.itemSignal
-		})
-	end
+	return if UseSignalStateResult == nil then nil else ReactModule.createElement(InlineRecyclableView, {
+		metadata = UseSignalStateResult,
+		itemSignal = p1.itemSignal
+	})
 end)
 
 return function(p1)
@@ -153,16 +146,12 @@ return function(p1)
 		end
 	end, {})
 	
-	if IsNotUseContextResult then
-		return ReactModule.createElement(MemoResult, { viewType = ViewType, itemSignal = ItemSignal })
-	else
-		return ReactModule.createElement("Frame", {
-			Name = "RecyclableView",
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			AutomaticSize = Enum.AutomaticSize.XY,
-			Size = UDim2.new(),
-			ref = UseResult
-		})
-	end
+	return if IsNotUseContextResult then ReactModule.createElement(MemoResult, { viewType = ViewType, itemSignal = ItemSignal }) else ReactModule.createElement("Frame", {
+		Name = "RecyclableView",
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		AutomaticSize = Enum.AutomaticSize.XY,
+		Size = UDim2.new(),
+		ref = UseResult
+	})
 end

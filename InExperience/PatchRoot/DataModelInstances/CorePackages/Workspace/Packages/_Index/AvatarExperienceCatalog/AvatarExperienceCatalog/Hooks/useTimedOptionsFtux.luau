@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SafeAppStorageService = require(script:FindFirstAncestor("AvatarExperienceCatalog").Parent.AvatarExperienceCommon).Lib.SafeAppStorageService
 local AXTimedOptionsFtuxUseMemStorage = game:DefineFastFlag("AXTimedOptionsFtuxUseMemStorage", false)
 local AXDisableTimedOptionsFtux = game:DefineFastFlag("AXDisableTimedOptionsFtux", false)
@@ -13,16 +10,16 @@ local function getStorage()
 	if not AXSlotBasedEditorCustomizeFtuxItem or AXSlotBasedEditorCustomizeFtuxItem == "" then
 		AXSlotBasedEditorCustomizeFtuxItem = "{}"
 	end
-	local T = {}
+	local t = {}
 	pcall(function()
-		-- upvalues: T (ref), HttpService (upval), AXSlotBasedEditorCustomizeFtuxItem (ref)
-		T = HttpService:JSONDecode(AXSlotBasedEditorCustomizeFtuxItem)
+		-- upvalues: t (ref), HttpService (upval), AXSlotBasedEditorCustomizeFtuxItem (ref)
+		t = HttpService:JSONDecode(AXSlotBasedEditorCustomizeFtuxItem)
 	end)
 	
-	return T
+	return t
 end
 
-local function setStorage(p1)
+local function _(p1)
 	-- upvalues: HttpService (copy), SafeAppStorageService (copy), AXTimedOptionsFtuxUseMemStorage (copy)
 	pcall(function()
 		-- upvalues: HttpService (upval), p1 (copy), SafeAppStorageService (upval), AXTimedOptionsFtuxUseMemStorage (upval)

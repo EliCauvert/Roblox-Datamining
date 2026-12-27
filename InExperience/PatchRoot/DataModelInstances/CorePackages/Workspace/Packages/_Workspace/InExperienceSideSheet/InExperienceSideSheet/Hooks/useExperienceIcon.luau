@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -16,10 +13,6 @@ return function()
 	
 	return ReactModule.useMemo(function()
 		-- upvalues: UniverseIdModule (copy), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval)
-		if UniverseIdModule then
-			return GetRbxThumbFunction(ThumbnailType.GameIcon, UniverseIdModule, ThumbnailSize.Small)
-		else
-			return nil
-		end
+		return if UniverseIdModule then GetRbxThumbFunction(ThumbnailType.GameIcon, UniverseIdModule, ThumbnailSize.Small) else nil
 	end, { UniverseIdModule })
 end

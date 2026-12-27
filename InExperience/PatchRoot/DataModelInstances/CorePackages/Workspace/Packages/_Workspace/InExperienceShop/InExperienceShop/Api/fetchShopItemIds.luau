@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
@@ -17,12 +14,12 @@ local FIntExperienceShopWidgetRequestPriorityModule = require(InExperienceShop.F
 local RunService = game:GetService("RunService")
 local Text = Url.APIS_URL .. "marketplace-widgets/v1/widgets/shop-widgets"
 
-local function buildShopWidgetsUrl(RequestId): string --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
+local function _(RequestId): string
 	-- upvalues: Url (copy), Text (copy)
 	return `{Text}?{Url:makeQueryString({ requestId = RequestId, universeId = game.GameId })}`
 end
 
-local function logSuccess(p1)
+local _ = function(p1)
 	-- upvalues: ShopDebugLoggerModule (copy)
 	ShopDebugLoggerModule.logLazy(function(): string
 		-- upvalues: p1 (copy)
@@ -49,20 +46,20 @@ local function validateAndResolve(ResponseBody, Callback1: (any) -> (), Callback
 end
 
 local function fetchShopItemIdsViaGetAsyncFullUrl(RequestId)
-	-- upvalues: PromiseModule (copy), Url (copy), Text (copy), ShopDebugLoggerModule (copy), HttpRbxApiService (copy), ErrorsModule (copy), HttpService (copy), validateAndResolve (copy), buildShopWidgetsUrl (copy)
+	-- upvalues: PromiseModule (copy), Url (copy), Text (copy), ShopDebugLoggerModule (copy), HttpRbxApiService (copy), ErrorsModule (copy), HttpService (copy), validateAndResolve (copy)
 	return PromiseModule.new(function(p1, Callback)
-		-- upvalues: RequestId (copy), Url (upval), Text (upval), ShopDebugLoggerModule (upval), HttpRbxApiService (upval), ErrorsModule (upval), HttpService (upval), validateAndResolve (upval), buildShopWidgetsUrl (upval)
+		-- upvalues: RequestId (copy), Url (upval), Text (upval), ShopDebugLoggerModule (upval), HttpRbxApiService (upval), ErrorsModule (upval), HttpService (upval), validateAndResolve (upval)
 		task.spawn(function()
-			-- upvalues: RequestId (upval), Url (upval), Text (upval), ShopDebugLoggerModule (upval), HttpRbxApiService (upval), Callback (copy), ErrorsModule (upval), HttpService (upval), validateAndResolve (upval), p1 (copy), buildShopWidgetsUrl (upval)
-			local ShopWidgetsUrl: string = buildShopWidgetsUrl(RequestId)
+			-- upvalues: RequestId (upval), Url (upval), Text (upval), ShopDebugLoggerModule (upval), HttpRbxApiService (upval), Callback (copy), ErrorsModule (upval), HttpService (upval), validateAndResolve (upval), p1 (copy)
+			local Text1: string = `{Text}?{Url:makeQueryString({ requestId = RequestId, universeId = game.GameId })}`
 			ShopDebugLoggerModule.logLazy(function(): string
-				-- upvalues: ShopWidgetsUrl (copy)
-				return "fetchShopItemIds: GET " .. ShopWidgetsUrl
+				-- upvalues: Text1 (copy)
+				return "fetchShopItemIds: GET " .. Text1
 			end)
 			local StartTimerResult = ShopDebugLoggerModule.startTimer()
 			local Success, Result = pcall(function()
-				-- upvalues: HttpRbxApiService (upval), ShopWidgetsUrl (copy)
-				return HttpRbxApiService:GetAsyncFullUrl(ShopWidgetsUrl)
+				-- upvalues: HttpRbxApiService (upval), Text1 (copy)
+				return HttpRbxApiService:GetAsyncFullUrl(Text1)
 			end)
 			
 			if not Success then
@@ -83,6 +80,8 @@ local function fetchShopItemIdsViaGetAsyncFullUrl(RequestId)
 			
 			if Success1 then
 				validateAndResolve(Result1, p1, Callback)
+				
+				return
 			else
 				ShopDebugLoggerModule.logLazy(function(): string
 					-- upvalues: Result1 (copy)
@@ -95,15 +94,15 @@ local function fetchShopItemIdsViaGetAsyncFullUrl(RequestId)
 end
 
 local function fetchShopItemIdsViaRequestImpl(RequestId)
-	-- upvalues: Url (copy), Text (copy), ShopDebugLoggerModule (copy), RequestInternalWrapperFunction (copy), HttpService (copy), FIntExperienceShopWidgetRequestPriorityModule (copy), PromiseModule (copy), validateAndResolve (copy), ErrorsModule (copy), buildShopWidgetsUrl (copy)
-	local ShopWidgetsUrl: string = buildShopWidgetsUrl(RequestId)
+	-- upvalues: Url (copy), Text (copy), ShopDebugLoggerModule (copy), RequestInternalWrapperFunction (copy), HttpService (copy), FIntExperienceShopWidgetRequestPriorityModule (copy), PromiseModule (copy), validateAndResolve (copy), ErrorsModule (copy)
+	local Text1: string = `{Text}?{Url:makeQueryString({ requestId = RequestId, universeId = game.GameId })}`
 	ShopDebugLoggerModule.logLazy(function(): string
-		-- upvalues: ShopWidgetsUrl (copy)
-		return "fetchShopItemIds: GET " .. ShopWidgetsUrl
+		-- upvalues: Text1 (copy)
+		return "fetchShopItemIds: GET " .. Text1
 	end)
 	local StartTimerResult = ShopDebugLoggerModule.startTimer()
 	
-	return RequestInternalWrapperFunction(HttpService)(ShopWidgetsUrl, "GET", if FIntExperienceShopWidgetRequestPriorityModule == 0 then nil else { priority = FIntExperienceShopWidgetRequestPriorityModule }):andThen(function(Result)
+	return RequestInternalWrapperFunction(HttpService)(Text1, "GET", if FIntExperienceShopWidgetRequestPriorityModule == 0 then nil else { priority = FIntExperienceShopWidgetRequestPriorityModule }):andThen(function(Result)
 		-- upvalues: ShopDebugLoggerModule (upval), StartTimerResult (copy), PromiseModule (upval), validateAndResolve (upval)
 		ShopDebugLoggerModule.logElapsed("fetchShopItemIds: HTTP response received", StartTimerResult)
 		
@@ -134,28 +133,28 @@ local function fetchShopItemIdsViaRequestImpl(RequestId)
 	end)
 end
 
-return function(p1)
+return function(RequestId)
 	-- upvalues: RunService (copy), ShopDebugLoggerModule (copy), PromiseModule (copy), FFlagUseShopRequestImplModule (copy), FIntExperienceShopWidgetRequestPriorityModule (copy), fetchShopItemIdsViaRequestImpl (copy), fetchShopItemIdsViaGetAsyncFullUrl (copy)
 	if RunService:IsStudio() and game.GameId == 0 then
 		ShopDebugLoggerModule.logLazy(function(): string
-			-- upvalues: p1 (copy)
-			return "fetchShopItemIds: skipped unpublished Studio experience requestId=" .. p1
+			-- upvalues: RequestId (copy)
+			return "fetchShopItemIds: skipped unpublished Studio experience requestId=" .. RequestId
 		end)
 		
 		return PromiseModule.resolve({ categories = {} })
 	elseif FFlagUseShopRequestImplModule then
 		ShopDebugLoggerModule.logLazy(function(): string
-			-- upvalues: FIntExperienceShopWidgetRequestPriorityModule (upval), p1 (copy)
-			return `fetchShopItemIds: transport=requestInternalWrapper requestId={p1}{if FIntExperienceShopWidgetRequestPriorityModule == 0 then "" else ` priority={FIntExperienceShopWidgetRequestPriorityModule}`}`
+			-- upvalues: FIntExperienceShopWidgetRequestPriorityModule (upval), RequestId (copy)
+			return `fetchShopItemIds: transport=requestInternalWrapper requestId={RequestId}{if FIntExperienceShopWidgetRequestPriorityModule == 0 then "" else ` priority={FIntExperienceShopWidgetRequestPriorityModule}`}`
 		end)
 		
-		return fetchShopItemIdsViaRequestImpl(p1)
+		return fetchShopItemIdsViaRequestImpl(RequestId)
 	else
 		ShopDebugLoggerModule.logLazy(function(): string
-			-- upvalues: p1 (copy)
-			return `fetchShopItemIds: transport=GetAsyncFullUrl requestId={p1}`
+			-- upvalues: RequestId (copy)
+			return `fetchShopItemIds: transport=GetAsyncFullUrl requestId={RequestId}`
 		end)
 		
-		return fetchShopItemIdsViaGetAsyncFullUrl(p1)
+		return fetchShopItemIdsViaGetAsyncFullUrl(RequestId)
 	end
 end

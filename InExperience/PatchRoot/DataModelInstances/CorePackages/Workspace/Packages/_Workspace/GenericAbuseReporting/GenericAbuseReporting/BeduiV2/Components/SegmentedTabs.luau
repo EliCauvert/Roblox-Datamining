@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -19,22 +16,22 @@ return ReactModule.memo(function(p1)
 	local OnActivatedFunction = p1.onActivated
 	local Elements = {}
 	
-	for LayoutOrder, Tab in p1.tabs do
-		local IsIdMatch = Tab.id == p1.activeTabId
-		Elements[Tab.id] = ReactModule.createElement(View, {
+	for LayoutOrder, tab in p1.tabs do
+		local IsIdMatch = tab.id == p1.activeTabId
+		Elements[tab.id] = ReactModule.createElement(View, {
 			tag = "row align-x-center align-y-center fill size-0-full padding-small radius-small",
-			testId = `--trust-and-safety-generic-abuse-reporting-list-tab-{Tab.id}`,
+			testId = `--trust-and-safety-generic-abuse-reporting-list-tab-{tab.id}`,
 			LayoutOrder = LayoutOrder,
 			backgroundStyle = if IsIdMatch then UseTokensResult.Color.Shift.Shift_400 else nil,
 			stateLayer = if IsIdMatch then { affordance = StateLayerAffordance.None } else nil,
 			onActivated = function()
-				-- upvalues: OnActivatedFunction (copy), Tab (copy)
-				OnActivatedFunction(Tab.id)
+				-- upvalues: OnActivatedFunction (copy), tab (copy)
+				OnActivatedFunction(tab.id)
 			end
 		}, {
 			Label = ReactModule.createElement(Text, {
 				tag = "auto-xy text-body-medium text-truncate-end content-emphasis",
-				Text = TranslateIntoStringFunction(Tab.label)
+				Text = TranslateIntoStringFunction(tab.label)
 			})
 		})
 	end

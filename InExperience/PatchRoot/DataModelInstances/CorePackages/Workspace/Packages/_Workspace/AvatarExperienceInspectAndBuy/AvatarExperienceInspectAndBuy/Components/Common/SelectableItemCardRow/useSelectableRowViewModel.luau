@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -19,17 +16,9 @@ return function(Frame)
 	local UseTokensResult = UseTokensFunction()
 	local ItemData = Frame.itemData
 	local ItemCardWidthDelta = if Frame.isSelectionEnabled then Frame.itemCardWidth - (UseTokensResult.Size.Size_400 + UseTokensResult.Gap.Medium) else Frame.itemCardWidth
-	local UseMemoResult = ReactModule.useMemo(function(): boolean
-		-- upvalues: GetPriceStatusModule (upval), ItemData (copy), PriceStatusModule (upval)
-		return GetPriceStatusModule(ItemData) == PriceStatusModule.Owned
-	end, { ItemData })
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: ItemData (copy), GetItemThumbnailUrlModule (upval)
-		if ItemData.id == nil or ItemData.itemType == nil then
-			return nil
-		else
-			return GetItemThumbnailUrlModule({ id = ItemData.id, itemType = ItemData.itemType })
-		end
+		return if ItemData.id == nil or ItemData.itemType == nil then nil else GetItemThumbnailUrlModule({ id = ItemData.id, itemType = ItemData.itemType })
 	end, { ItemData })
 	local OnItemCardActivatedFunction = Frame.onItemCardActivated
 	local IsSelected = Frame.isSelected
@@ -39,7 +28,7 @@ return function(Frame)
 		cardProps = {
 			LayoutOrder = 2,
 			title = ItemData.name,
-			presentationSlot = if UseMemoResult1 then ReactModule.createElement(ItemCardThumbnail, { url = UseMemoResult1 }) else nil,
+			presentationSlot = if UseMemoResult then ReactModule.createElement(ItemCardThumbnail, { url = UseMemoResult }) else nil,
 			itemSubType = Frame.itemSubTypeLabel,
 			itemType = GetCatalogCardItemTypeModule(ItemData.itemRestrictions),
 			creator = if ItemData.creator then {
@@ -47,7 +36,10 @@ return function(Frame)
 				verified = ItemData.creator.creatorHasVerifiedBadge
 			} else nil,
 			priceLineContent = GetPriceLineContentModule(ItemData, UseTokensResult, Frame.priceStatusLabels, Frame.priceOptions),
-			isOwned = UseMemoResult,
+			isOwned = ReactModule.useMemo(function(): boolean
+				-- upvalues: GetPriceStatusModule (upval), ItemData (copy), PriceStatusModule (upval)
+				return GetPriceStatusModule(ItemData) == PriceStatusModule.Owned
+			end, { ItemData }),
 			onActivated = ReactModule.useCallback(function()
 				-- upvalues: OnItemCardActivatedFunction (copy), ItemData (copy)
 				OnItemCardActivatedFunction(ItemData)

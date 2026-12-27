@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.8ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local ReactModule = require(Parent.React)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -19,13 +15,13 @@ local MomentsHostContextModule = require(Moments.MomentsHostContext)
 local ObserveGuiOnScreenModule = require(script.Parent.observeGuiOnScreen)
 local VerticalPagerModule = require(Moments.Components.VerticalPager)
 local GetAvatarSceneStageModule = require(script.Parent.getAvatarSceneStage)
-local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
+local FFlagProfileRenderAvatarMoments = require(Parent.SharedFlags).FFlagProfileRenderAvatarMoments
 local FFlagMomentsAvatarSceneStageModule = require(Moments.Flags.FFlagMomentsAvatarSceneStage)
 local FFlagMomentsAvatarUnthrottleFramerateModule = require(Moments.Flags.FFlagMomentsAvatarUnthrottleFramerate)
 local UseAvatarMomentFramerateHoldModule = require(script.Parent.useAvatarMomentFramerateHold)
 local _CFrame = CFrame.new(0, 2000, 0)
 
-local function disposeMomentScene(p1)
+local function _(p1)
 	pcall(function()
 		-- upvalues: p1 (copy)
 		p1.root.Parent = nil
@@ -33,7 +29,7 @@ local function disposeMomentScene(p1)
 	pcall(p1.dispose)
 end
 
-local function saveCamera(Camera: Camera)
+local _ = function(Camera: Camera)
 	return {
 		instance = Camera,
 		cframe = Camera.CFrame,
@@ -44,7 +40,7 @@ local function saveCamera(Camera: Camera)
 	}
 end
 
-local function restoreCamera(p1) --[[ Line: 68 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: Workspace (copy)
 	if p1 ~= nil and p1.instance.Parent ~= nil and Workspace.CurrentCamera == p1.instance then
 		p1.instance.CFrame = p1.cframe
@@ -52,11 +48,13 @@ local function restoreCamera(p1) --[[ Line: 68 | Recovered 1 call inlined by the
 		p1.instance.FieldOfView = p1.fieldOfView
 		p1.instance.FieldOfViewMode = p1.fieldOfViewMode
 		p1.instance.CameraType = p1.cameraType
+		
+		return
 	end
 end
 
 return function(p1)
-	-- upvalues: FeedContextModule (copy), SignalsReactModule (copy), ReactModule (copy), MomentsCommonModule (copy), SignalsModule (copy), FFlagMomentsAvatarUnthrottleFramerateModule (copy), UseAvatarMomentFramerateHoldModule (copy), FFlagProfileRenderAvatarMoments (copy), FFlagMomentsAvatarSceneStageModule (copy), MomentsHostContextModule (copy), Workspace (copy), _CFrame (copy), RunService (copy), DecodeInlineMomentSceneModule (copy), Parent (copy), ObserveGuiOnScreenModule (copy), GetAvatarSceneStageModule (copy), VerticalPagerModule (copy), restoreCamera (copy)
+	-- upvalues: FeedContextModule (copy), SignalsReactModule (copy), ReactModule (copy), MomentsCommonModule (copy), SignalsModule (copy), FFlagMomentsAvatarUnthrottleFramerateModule (copy), UseAvatarMomentFramerateHoldModule (copy), FFlagProfileRenderAvatarMoments (copy), FFlagMomentsAvatarSceneStageModule (copy), MomentsHostContextModule (copy), Workspace (copy), _CFrame (copy), RunService (copy), DecodeInlineMomentSceneModule (copy), Parent (copy), ObserveGuiOnScreenModule (copy), GetAvatarSceneStageModule (copy), VerticalPagerModule (copy)
 	local UseFeedResult = FeedContextModule.useFeed()
 	local GetCurrentIndex = UseFeedResult.getCurrentIndex
 	assert(GetCurrentIndex ~= nil, "Avatar Moments require the flag-gated feed index")
@@ -99,7 +97,7 @@ return function(p1)
 	local NoUseMomentsHostResult: boolean = UseMomentsHostResult == nil or UseMomentsHostResult.isTopShell ~= false
 	local IsUseSignalStateResultMatch1: boolean = if FFlagProfileRenderAvatarMoments then NoUseMomentsHostResult and UseSignalStateResult == p1.index else IsUseSignalStateResultMatch
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagMomentsAvatarSceneStageModule (upval), IsUseSignalStateResultMatch1 (copy), UseMomentMediaControllerResult (copy), UseRefResult (copy), Workspace (upval), _CFrame (upval), RunService (upval), UseAvatarMomentFramerateHoldModuleResult (copy), p1 (copy), DecodeInlineMomentSceneModule (upval), Parent (upval), MomentsCommonModule (upval), UseFeedResult (copy), Moment (copy), FeedItemId (copy), UseRefResult3 (copy), FFlagProfileRenderAvatarMoments (upval), UseRefResult1 (copy), UseRefResult2 (copy), ObserveGuiOnScreenModule (upval), UseResult (copy), restoreCamera (upval)
+		-- upvalues: FFlagMomentsAvatarSceneStageModule (upval), IsUseSignalStateResultMatch1 (copy), UseMomentMediaControllerResult (copy), UseRefResult (copy), Workspace (upval), _CFrame (upval), RunService (upval), UseAvatarMomentFramerateHoldModuleResult (copy), p1 (copy), DecodeInlineMomentSceneModule (upval), Parent (upval), MomentsCommonModule (upval), UseFeedResult (copy), Moment (copy), FeedItemId (copy), UseRefResult3 (copy), FFlagProfileRenderAvatarMoments (upval), UseRefResult1 (copy), UseRefResult2 (copy), ObserveGuiOnScreenModule (upval), UseResult (copy)
 		if FFlagMomentsAvatarSceneStageModule then return end
 		if not IsUseSignalStateResultMatch1 or UseMomentMediaControllerResult == nil then return end
 		local SetExternalBaseReadinessFunction: (any) -> () = UseMomentMediaControllerResult.setExternalBaseReadiness
@@ -109,12 +107,12 @@ return function(p1)
 		local Current = UseRefResult.current
 		local v1 = nil
 		local Callback = nil
-		local Data = nil
+		local Config = nil
 		local RenderSteppedConnection = nil
 		local CurrentCamera = nil
 		
 		local function showScene()
-			-- upvalues: v1 (ref), RenderSteppedConnection (ref), Workspace (upval), CurrentCamera (ref), Data (ref), _CFrame (upval), RunService (upval), UseAvatarMomentFramerateHoldModuleResult (upval)
+			-- upvalues: v1 (ref), RenderSteppedConnection (ref), Workspace (upval), CurrentCamera (ref), Config (ref), _CFrame (upval), RunService (upval), UseAvatarMomentFramerateHoldModuleResult (upval)
 			local v2 = v1
 			
 			if v2 == nil or RenderSteppedConnection ~= nil then return end
@@ -129,7 +127,7 @@ return function(p1)
 				CurrentCamera1 = AvatarMomentCamera
 			end
 			local Camera = CurrentCamera1
-			Data = {
+			Config = {
 				instance = Camera,
 				cframe = Camera.CFrame,
 				focus = Camera.Focus,
@@ -140,7 +138,7 @@ return function(p1)
 			v2.root.Parent = Workspace
 			v2.root:PivotTo(_CFrame)
 			
-			local function updateCamera() --[[ Line: 170 | Recovered 1 call inlined by the compiler ]]
+			local function updateCamera()
 				-- upvalues: Workspace (upval), Camera (copy), v2 (copy), _CFrame (upval)
 				if Workspace.CurrentCamera == Camera then
 					Camera.CameraType = Enum.CameraType.Scriptable
@@ -148,11 +146,18 @@ return function(p1)
 					Camera.FieldOfView = v2.camera.FieldOfView
 					Camera.CFrame = _CFrame * v2.camera.CFrame
 					Camera.Focus = _CFrame * v2.camera.Focus
+					
+					return
 				end
 			end
 			
-			
-			updateCamera()
+			if Workspace.CurrentCamera == Camera then
+				Camera.CameraType = Enum.CameraType.Scriptable
+				Camera.FieldOfViewMode = v2.camera.FieldOfViewMode
+				Camera.FieldOfView = v2.camera.FieldOfView
+				Camera.CFrame = _CFrame * v2.camera.CFrame
+				Camera.Focus = _CFrame * v2.camera.Focus
+			end
 			RenderSteppedConnection = RunService.RenderStepped:Connect(updateCamera)
 			
 			if UseAvatarMomentFramerateHoldModuleResult ~= nil then
@@ -161,7 +166,7 @@ return function(p1)
 		end
 		
 		local function hideScene()
-			-- upvalues: v1 (ref), RenderSteppedConnection (ref), UseAvatarMomentFramerateHoldModuleResult (upval), Data (ref), Workspace (upval), CurrentCamera (ref), restoreCamera (upval)
+			-- upvalues: v1 (ref), RenderSteppedConnection (ref), UseAvatarMomentFramerateHoldModuleResult (upval), Config (ref), Workspace (upval), CurrentCamera (ref)
 			local v2 = v1
 			
 			if v2 == nil or RenderSteppedConnection == nil then return end
@@ -172,9 +177,16 @@ return function(p1)
 				UseAvatarMomentFramerateHoldModuleResult.setShown(false)
 			end
 			v2.root.Parent = nil
-			local Data1 = Data
-			restoreCamera(Data1)
-			Data = nil
+			local Config1 = Config
+			
+			if Config1 ~= nil and Config1.instance.Parent ~= nil and Workspace.CurrentCamera == Config1.instance then
+				Config1.instance.CFrame = Config1.cframe
+				Config1.instance.Focus = Config1.focus
+				Config1.instance.FieldOfView = Config1.fieldOfView
+				Config1.instance.FieldOfViewMode = Config1.fieldOfViewMode
+				Config1.instance.CameraType = Config1.cameraType
+			end
+			Config = nil
 			
 			if CurrentCamera ~= nil then
 				if Workspace.CurrentCamera == CurrentCamera then
@@ -244,6 +256,8 @@ return function(p1)
 						-- upvalues: showScene (upval), hideScene (upval)
 						if p2 then
 							showScene()
+							
+							return
 						else
 							hideScene()
 						end
@@ -253,6 +267,8 @@ return function(p1)
 				end
 				SetExternalBaseReadinessFunction("Ready")
 				UseResult(UseMomentMediaControllerResult.getState(false).isPlaying)
+				
+				return
 			elseif Success and Result ~= nil then
 				pcall(function()
 					-- upvalues: Result (copy)
@@ -300,11 +316,7 @@ return function(p1)
 			-- upvalues: UseRefResult3 (copy), GetAvatarSceneStageModule (upval)
 			local Current = if UseRefResult3 == nil then nil else UseRefResult3.current
 			
-			if Current == nil then
-				return nil
-			else
-				return GetAvatarSceneStageModule().trackPage(Current)
-			end
+			return if Current == nil then nil else GetAvatarSceneStageModule().trackPage(Current)
 		end, {})
 		local UseSignalStateResult2 = SignalsReactModule.useSignalState(VerticalPagerModule.usePagerItem().getIsVisible)
 		local UseRefResult6 = ReactModule.useRef({ readiness = "Loading", failureReason = nil })
@@ -405,6 +417,8 @@ return function(p1)
 					end
 					UseResult1("Ready")
 					UseResult(UseRefResult8.current)
+					
+					return
 				elseif Success and Result ~= nil then
 					pcall(function()
 						-- upvalues: Result (copy)

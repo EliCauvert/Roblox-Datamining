@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
-local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local PeopleServiceModule = require(Parent.PeopleService)
 local SignalsReactModule = require(Parent.SignalsReact)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local LazyPersonRowModule = require(PeopleReactView.Components.List.LazyPersonRow)
 local _ = require(PeopleReactView.Stores.GetScrollingFrameStore)
@@ -29,7 +25,7 @@ end
 local function buildPersonRows(List, Current, Current1, ScrollingFrameStore)
 	-- upvalues: ReactModule (copy), MemoizedPersonRow (copy)
 	local Elements = {}
-	local T = {}
+	local t = {}
 	local v1 = 0
 	
 	if not next(Current1) then
@@ -42,7 +38,7 @@ local function buildPersonRows(List, Current, Current1, ScrollingFrameStore)
 	for i1, Player1 in List do
 		if Current[Player1.UserId] then
 			Elements[Player1.UserId] = Current[Player1.UserId]
-			T[Player1.UserId] = Current1[Player1.UserId]
+			t[Player1.UserId] = Current1[Player1.UserId]
 			v1 = Current1[Player1.UserId]
 		else
 			local Floored = 0
@@ -67,23 +63,22 @@ local function buildPersonRows(List, Current, Current1, ScrollingFrameStore)
 				index = Floored,
 				scrollingFrameStore = ScrollingFrameStore
 			})
-			T[Player1.UserId] = Floored
+			t[Player1.UserId] = Floored
 			v1 = Floored
 		end
 	end
-	return Elements, T
+	return Elements, t
 end
 
 return ReactModule.memo(function(Frame)
 	-- upvalues: ReactModule (copy), PeopleServiceModule (copy), UseSignalStateFunction (copy), buildPersonRows (copy), View (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy)
-	local UseSignalStateResult = UseSignalStateFunction(ReactModule.useMemo(function()
-		-- upvalues: PeopleServiceModule (upval)
-		return PeopleServiceModule.getService("PeopleListStore")
-	end, {}).people)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef({})
 	local UseRefResult2 = ReactModule.useRef({})
-	UseRefResult1.current, UseRefResult2.current = buildPersonRows(UseSignalStateResult, UseRefResult1.current, UseRefResult2.current, Frame.scrollingFrameStore)
+	UseRefResult1.current, UseRefResult2.current = buildPersonRows(UseSignalStateFunction(ReactModule.useMemo(function()
+		-- upvalues: PeopleServiceModule (upval)
+		return PeopleServiceModule.getService("PeopleListStore")
+	end, {}).people), UseRefResult1.current, UseRefResult2.current, Frame.scrollingFrameStore)
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y col gap-small",

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -18,7 +15,7 @@ local UseBuildPageImpressionModule = require(BuildExperience.Telemetry.useBuildP
 local FFlagBuildExperiencePageImpressionsModule = require(BuildExperience.Flags.FFlagBuildExperiencePageImpressions)
 local _ = require(script.Parent.PrivateInvitesPickerView)
 local FFlagBuildExperiencePlaytesterAddTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperiencePlaytesterAddTelemetry)
-local Map = {
+local config = {
 	[1] = "invalid_universe",
 	[2] = "unauthorized",
 	[48] = "invalid_request",
@@ -28,23 +25,23 @@ local Map = {
 }
 
 local function getAddFailureParameters(p1, Count)
-	-- upvalues: Map (copy)
+	-- upvalues: config (copy)
 	local v1 = if type(p1) == "table" then p1 else nil
 	local Number = if v1 == nil then nil else tonumber(v1.responseCode)
 	local Response = if v1 == nil or type(v1.response) ~= "table" then nil else v1.response
 	local Number1 = if Response == nil then nil else tonumber(Response.statusCode)
-	local Data = {
+	local config1 = {
 		count = tostring(Count),
-		reason = if Number == nil then "unknown" else Map[Number] or "unknown"
+		reason = if Number == nil then "unknown" else config[Number] or "unknown"
 	}
 	
 	if Number ~= nil then
-		Data.errorCode = tostring(Number)
+		config1.errorCode = tostring(Number)
 	end
 	if Number1 ~= nil then
-		Data.httpStatus = tostring(Number1)
+		config1.httpStatus = tostring(Number1)
 	end
-	return Data
+	return config1
 end
 
 return function(p1)
@@ -73,6 +70,8 @@ return function(p1)
 		if not UseRefResult.current then
 			UseRefResult.current = true
 			SendBuildExperienceEventModule("PLAYTEST_PICKER_IMPRESSION", { universeId = UniverseId })
+			
+			return
 		end
 	end, { UniverseId })
 	
@@ -89,41 +88,39 @@ return function(p1)
 	local Largest: number = if UseSignalStateResult1 == "Ready" then math.max(0, PrivatePlaytestersStore.MAX_INVITES - #UseSignalStateResult) else 0
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (copy)
-		local T = {}
+		local t = {}
 		
-		for _, Value in UseSignalStateResult do
-			T[Value] = true
+		for _, value in UseSignalStateResult do
+			t[value] = true
 		end
-		return T
+		return t
 	end, { UseSignalStateResult })
 	local UseMemoResult11 = ReactModule.useMemo(function()
 		-- upvalues: FriendsStore (upval)
 		return FriendsStore.get()
 	end, {})
-	local UseMemoResult2 = ReactModule.useMemo(function()
+	local UseSignalStateResult2 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult11 (copy)
 		return UseMemoResult11.GetAllFriends()
-	end, { UseMemoResult11 })
-	local UseMemoResult3 = ReactModule.useMemo(function()
+	end, { UseMemoResult11 })))
+	local UseSignalStateResult3 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult11 (copy)
 		return UseMemoResult11.GetAllFriendsStatus()
-	end, { UseMemoResult11 })
-	local UseSignalStateResult2 = SignalsReactModule.useSignalState(UseMemoResult2)
-	local UseSignalStateResult3 = SignalsReactModule.useSignalState(UseMemoResult3)
-	local UseMemoResult4 = ReactModule.useMemo(function()
+	end, { UseMemoResult11 })))
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult2 (copy)
-		local Numbers = {}
+		local List = {}
 		
 		if UseSignalStateResult2 ~= nil then
-			for _, Friend in UseSignalStateResult2.friends do
-				local Number: number? = tonumber(Friend.id)
+			for _, friend in UseSignalStateResult2.friends do
+				local Number: number? = tonumber(friend.id)
 				
 				if Number ~= nil then
-					table.insert(Numbers, Number)
+					table.insert(List, Number)
 				end
 			end
 		end
-		return Numbers
+		return List
 	end, { UseSignalStateResult2 })
 	local IsNotReady = UseSignalStateResult3 == "NotReady"
 	local UseResult = ReactModule.useCallback(function()
@@ -165,11 +162,17 @@ return function(p1)
 			if #Added == 0 then
 				if #Rejected > 0 then
 					UseStateResult2_1({ navigateOnDismiss = false, userIds = Rejected })
+					
+					return
 				else
 					OnInvitesSentFunction()
+					
+					return
 				end
 			elseif #Rejected > 0 then
 				UseStateResult2_1({ navigateOnDismiss = true, userIds = Rejected })
+				
+				return
 			else
 				OnInvitesSentFunction()
 			end
@@ -202,9 +205,9 @@ return function(p1)
 		end
 	end, { UseStateResult1, OnInvitesSentFunction })
 	local UseUserPickerModuleResult = UseUserPickerModule((ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult4 (copy), IsNotReady (copy), UseResult (copy), UseResult1 (copy), UseResult2 (copy), Largest (copy), UseMemoResult1 (copy)
+		-- upvalues: UseMemoResult2 (copy), IsNotReady (copy), UseResult (copy), UseResult1 (copy), UseResult2 (copy), Largest (copy), UseMemoResult1 (copy)
 		return {
-			browseIds = UseMemoResult4,
+			browseIds = UseMemoResult2,
 			browseIsLoading = IsNotReady,
 			loadMoreBrowse = UseResult,
 			onSearch = UseResult1,
@@ -213,7 +216,7 @@ return function(p1)
 			excludeUserIds = UseMemoResult1
 		}
 	end, {
-		UseMemoResult4, IsNotReady, UseResult, UseResult1, UseResult2, Largest,
+		UseMemoResult2, IsNotReady, UseResult, UseResult1, UseResult2, Largest,
 		UseMemoResult1
 	})))
 	local HasFoundAt = if FFlagBuildExperiencePlaytesterAddTelemetryModule then string.find(UseUserPickerModuleResult.searchText, "%S") ~= nil else nil
@@ -230,24 +233,24 @@ return function(p1)
 	local SelectedCount = UseUserPickerModuleResult.selectedCount
 	local CountUserIds = if FFlagBuildExperiencePlaytesterAddTelemetryModule then #UseUserPickerModuleResult.userIds else nil
 	local UseResult5 = if FFlagBuildExperiencePlaytesterAddTelemetryModule then ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), UseMemoResult4 (copy), UseMemoResult1 (copy), UseSignalStateResult3 (copy), IsNotReady (copy), UseSignalStateResult1 (copy), SendBuildExperienceEventModule (upval), UniverseId (copy), UseSignalStateResult (copy), SelectedCount (copy), HasFoundAt (copy), CountUserIds (copy), OnCloseFunction (copy)
+		-- upvalues: UseRefResult1 (copy), UseMemoResult2 (copy), UseMemoResult1 (copy), UseSignalStateResult3 (copy), IsNotReady (copy), UseSignalStateResult1 (copy), SendBuildExperienceEventModule (upval), UniverseId (copy), UseSignalStateResult (copy), SelectedCount (copy), HasFoundAt (copy), CountUserIds (copy), OnCloseFunction (copy)
 		local Current = if UseRefResult1 == nil then nil else UseRefResult1.current
 		
 		if Current ~= nil and not Current.dismissReported then
 			Current.dismissReported = true
 			local Count = 0
 			
-			for _, Value in UseMemoResult4 do
-				if not UseMemoResult1[Value] then
+			for _, value in UseMemoResult2 do
+				if not UseMemoResult1[value] then
 					Count += 1
 				end
 			end
 			SendBuildExperienceEventModule("PLAYTEST_PICKER_DISMISSED", { universeId = UniverseId }, {
-				friendsLoaded = tostring(#UseMemoResult4),
+				friendsLoaded = tostring(#UseMemoResult2),
 				availableCount = tostring(Count),
 				invitedCount = tostring(#UseSignalStateResult),
 				selectedCount = tostring(SelectedCount),
-				emptyState = if UseSignalStateResult3 == "Failed" then "load_error" elseif IsNotReady then "loading" elseif UseSignalStateResult1 == "Failed" then "invited_load_error" elseif UseSignalStateResult1 == "Ready" then if #UseMemoResult4 == 0 then "no_friends" elseif Count == 0 then "all_added" else "none" else "invited_loading",
+				emptyState = if UseSignalStateResult3 == "Failed" then "load_error" elseif IsNotReady then "loading" elseif UseSignalStateResult1 == "Failed" then "invited_load_error" elseif UseSignalStateResult1 == "Ready" then if #UseMemoResult2 == 0 then "no_friends" elseif Count == 0 then "all_added" else "none" else "invited_loading",
 				searched = if Current.searched then "true" else "false",
 				searchActive = if HasFoundAt then "true" else "false",
 				visibleCount = tostring(CountUserIds),
@@ -258,7 +261,7 @@ return function(p1)
 		end
 		OnCloseFunction()
 	end, {
-		UseMemoResult4, UseMemoResult1, UseSignalStateResult3, IsNotReady,
+		UseMemoResult2, UseMemoResult1, UseSignalStateResult3, IsNotReady,
 		UseSignalStateResult1, UseSignalStateResult, SelectedCount, HasFoundAt,
 		CountUserIds, UniverseId, OnCloseFunction
 	}) else nil
@@ -276,7 +279,7 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult4 (copy), LoadMoreFunction (copy)
 		if UseStateResult4 == nil then return end
-		local function maybeLoadMore() --[[ Line: 400 | Recovered 1 call inlined by the compiler ]]
+		local function maybeLoadMore()
 			-- upvalues: UseStateResult4 (copy), LoadMoreFunction (upval)
 			local YDelta = UseStateResult4.AbsoluteCanvasSize.Y - (UseStateResult4.CanvasPosition.Y + UseStateResult4.AbsoluteWindowSize.Y)
 			
@@ -288,7 +291,11 @@ return function(p1)
 		local Connection = UseStateResult4:GetPropertyChangedSignal("CanvasPosition"):Connect(maybeLoadMore)
 		local Connection1 = UseStateResult4:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(maybeLoadMore)
 		local Connection2 = UseStateResult4:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(maybeLoadMore)
-		maybeLoadMore()
+		local YDelta = UseStateResult4.AbsoluteCanvasSize.Y - (UseStateResult4.CanvasPosition.Y + UseStateResult4.AbsoluteWindowSize.Y)
+		
+		if UseStateResult4.AbsoluteCanvasSize.Y > 0 and YDelta <= 240 then
+			LoadMoreFunction()
+		end
 		return function()
 			-- upvalues: Connection (copy), Connection1 (copy), Connection2 (copy)
 			Connection:Disconnect()
@@ -307,7 +314,7 @@ return function(p1)
 		searchPlaceholder = SearchPlaceholder,
 		userIds = UseUserPickerModuleResult.userIds,
 		isLoading = UseUserPickerModuleResult.isLoading,
-		emptyText = if UseSignalStateResult3 == "Failed" then FriendsLoadError elseif #UseMemoResult4 > 0 then AllFriendsAdded else NoFriends,
+		emptyText = if UseSignalStateResult3 == "Failed" then FriendsLoadError elseif #UseMemoResult2 > 0 then AllFriendsAdded else NoFriends,
 		isSelected = UseUserPickerModuleResult.isSelected,
 		canSelect = UseUserPickerModuleResult.canSelect,
 		toggleSelected = UseUserPickerModuleResult.toggleSelected,

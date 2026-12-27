@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local VirtualCursorModular = script:FindFirstAncestor("VirtualCursorModular")
+﻿local VirtualCursorModular = script:FindFirstAncestor("VirtualCursorModular")
 local _ = VirtualCursorModular.Parent
 local TweenService = game:GetService("TweenService")
 local VRService = game:GetService("VRService")
 local CoreGui = game:GetService("CoreGui")
 local PropertiesModule = require(VirtualCursorModular.Properties)
-local Module = {}
-Module.__index = Module
-local Config = { Default = 2, Hover = 2, Pressed = 1.7, Arrow = 2 }
+local CursorController = {}
+CursorController.__index = CursorController
+local config = { Default = 2, Hover = 2, Pressed = 1.7, Arrow = 2 }
 
-function Module.new()
-	-- upvalues: PropertiesModule (copy), CoreGui (copy), TweenService (copy), Module (copy)
+function CursorController.new()
+	-- upvalues: PropertiesModule (copy), CoreGui (copy), TweenService (copy), CursorController (copy)
 	local CursorContainer = Instance.new("ScreenGui")
 	CursorContainer.Enabled = false
 	CursorContainer.IgnoreGuiInset = true
-	CursorContainer.DisplayOrder = math.huge
+	CursorContainer.DisplayOrder = 1e999
 	CursorContainer.OnTopOfCoreBlur = true
 	CursorContainer.Name = "CursorContainer"
 	local Image = Instance.new("ImageLabel")
@@ -42,10 +39,10 @@ function Module.new()
 		_activeSelectionTweenOut = TweenService:Create(Image, _TweenInfo, {
 			Size = UDim2.fromOffset(2 * PropertiesModule.CursorRadius, 2 * PropertiesModule.CursorRadius)
 		})
-	}, Module))
+	}, CursorController))
 end
 
-function Module:Destroy()
+function CursorController:Destroy()
 	self._cursorContainer:Destroy()
 	self._activeSelectionTweenIn:Destroy()
 	self._activeSelectionTweenOut:Destroy()
@@ -61,43 +58,45 @@ function Module:Destroy()
 	end
 end
 
-function Module:SetCursorSize(p1)
-	-- upvalues: Config (copy), PropertiesModule (copy)
-	local ScaledSetting = Config[p1] * PropertiesModule.CursorRadius
-	self._cursor.Size = UDim2.fromOffset(ScaledSetting, ScaledSetting)
+function CursorController:SetCursorSize(p1)
+	-- upvalues: config (copy), PropertiesModule (copy)
+	local ScaledEntry = config[p1] * PropertiesModule.CursorRadius
+	self._cursor.Size = UDim2.fromOffset(ScaledEntry, ScaledEntry)
 end
 
-function Module:PlayTweenActivate()
+function CursorController:PlayTweenActivate()
 	self._activeSelectionTweenIn:Play()
 end
 
-function Module:PlayTweenDefault()
+function CursorController:PlayTweenDefault()
 	self._activeSelectionTweenOut:Play()
 end
 
-function Module:SetHighlight(p1)
+function CursorController:SetHighlight(p1)
 	if p1 then
 		self._cursor.Image = "rbxasset://textures/ui/VirtualCursor/cursorHover.png"
+		
+		return
 	else
 		self._cursor.Image = "rbxasset://textures/ui/VirtualCursor/cursorDefault.png"
 	end
 end
 
-function Module:SetPosition(Vector)
+function CursorController:SetPosition(Vector)
 	self._cursor.Position = UDim2.fromOffset(Vector.X, Vector.Y)
 end
 
-function Module:GetCursorScreenGuiOffset()
+function CursorController:GetCursorScreenGuiOffset()
 	return self._cursorContainer.AbsolutePosition
 end
 
-function Module:TweenPosition(Vector)
+function CursorController:TweenPosition(Vector)
 	-- upvalues: TweenService (copy)
 	self._activePreviewPositionTween = TweenService:Create(self._cursor, TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, false, 0), { Position = UDim2.fromOffset(Vector.X, Vector.Y) })
 	self._activePreviewPositionTween:Play()
 end
 
-function Module:TweenOpacity(Enabled)
+function CursorController:TweenOpacity(Enabled)
 	-- upvalues: TweenService (copy)
 	local ActiveOpacityTweenCompletedConnection = self._activeOpacityTweenCompletedConnection
 	
@@ -114,7 +113,7 @@ function Module:TweenOpacity(Enabled)
 	Tween:Play()
 end
 
-function Module:SetArrow(p1, p2)
+function CursorController:SetArrow(p1, p2)
 	if p1 == -1 and p2 == 0 then
 		self._cursor.Rotation = 90
 	elseif p2 == 0 then
@@ -128,11 +127,11 @@ function Module:SetArrow(p1, p2)
 	self._cursor.Image = "rbxasset://textures/ui/VirtualCursor/cursorArrow.png"
 end
 
-function Module:GetEnabled()
+function CursorController:GetEnabled()
 	return self._enabled
 end
 
-function Module:Enable(p1)
+function CursorController:Enable(p1)
 	-- upvalues: VRService (copy)
 	if not VRService.VREnabled then
 		local NoVREnabled = not VRService.VREnabled
@@ -142,13 +141,15 @@ function Module:Enable(p1)
 		self._cursor.Visible = NoVREnabled
 		self:TweenOpacity(true)
 		self._enabled = true
+		
+		return
 	end
 end
 
-function Module:Disable()
+function CursorController:Disable()
 	self:SetHighlight(false)
 	self:TweenOpacity(false)
 	self._enabled = false
 end
 
-return Module
+return CursorController

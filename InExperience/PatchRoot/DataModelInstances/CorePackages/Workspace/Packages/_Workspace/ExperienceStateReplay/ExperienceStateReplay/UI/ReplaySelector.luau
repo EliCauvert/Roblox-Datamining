@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local GetFStringPlaybackGuidModule = require(script.Parent.Parent.Flags.GetFStringPlaybackGuid)
+﻿local GetFStringPlaybackGuidModule = require(script.Parent.Parent.Flags.GetFStringPlaybackGuid)
 
 return {
 	create = function(p1, Callback)

@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local MemStorageService = game:GetService("MemStorageService")
+﻿local MemStorageService = game:GetService("MemStorageService")
 local HttpService = game:GetService("HttpService")
 
 return function(p1)
 	-- upvalues: MemStorageService (copy), HttpService (copy)
-	local Methods = {
+	local config = {
 		persist = function(_, Input)
 			-- upvalues: MemStorageService (upval), p1 (copy), HttpService (upval)
 			local Success, _ = pcall(function()
@@ -25,11 +22,7 @@ return function(p1)
 				-- upvalues: MemStorageService (upval), p1 (upval), HttpService (upval)
 				local Item = MemStorageService:GetItem(p1.storeKey)
 				
-				if Item and Item ~= "" then
-					return HttpService:JSONDecode(Item)
-				else
-					return nil
-				end
+				return if Item and Item ~= "" then HttpService:JSONDecode(Item) else nil
 			end)
 			
 			return if Success then Result else nil
@@ -48,13 +41,13 @@ return function(p1)
 		end
 	}
 	
-	function Methods:getMiddleware()
-		-- upvalues: Methods (copy)
+	function config:getMiddleware()
+		-- upvalues: config (copy)
 		return function(Callback, p2)
-			-- upvalues: Methods (upval)
+			-- upvalues: config (upval)
 			p2.changed:connect(function(Value, _)
-				-- upvalues: Methods (upval), p2 (copy)
-				Methods.persist(p2, Value)
+				-- upvalues: config (upval), p2 (copy)
+				config.persist(p2, Value)
 			end)
 			
 			return function(p3)
@@ -64,5 +57,5 @@ return function(p1)
 		end
 	end
 	
-	return Methods
+	return config
 end

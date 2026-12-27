@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local MomentContextModule = require(script.Parent.Parent.MomentContext)
@@ -14,14 +10,14 @@ local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsF
 local FFlagMomentsUseSharedReactionsModule = require(Moments.Flags.FFlagMomentsUseSharedReactions)
 local ApplyReactionTriggerModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.applyReactionTrigger) else nil
 local ReactionTriggerModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.ReactionTrigger) else nil
-local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapabilities
+local GetMomentsCapabilitiesFunction = require(Parent.MomentsCommon).Stores.GetMomentsCapabilities
 local UseReactionEffectsFunction = require(script.Parent.ReactionEffectsContext).useReactionEffects
-local Data = {
+local config = {
 	defaultReaction = ReactionTruthTableModule.DEFAULT_REACTION
 }
 
 local function decideWithSharedRules(NormalizeDisplayReactionResult, p1, p2)
-	-- upvalues: ApplyReactionTriggerModule (copy), ReactionTriggerModule (copy), FFlagMomentsFeedHeartReactionsModule (copy), Data (copy)
+	-- upvalues: ApplyReactionTriggerModule (copy), ReactionTriggerModule (copy), FFlagMomentsFeedHeartReactionsModule (copy), config (copy)
 	assert(ApplyReactionTriggerModule ~= nil and ReactionTriggerModule ~= nil, "expected the shared Reactions rules")
 	local SelectedReactions = {}
 	
@@ -31,7 +27,7 @@ local function decideWithSharedRules(NormalizeDisplayReactionResult, p1, p2)
 	local ApplyReactionTriggerModuleResult = ApplyReactionTriggerModule({
 		selectedReactions = SelectedReactions,
 		reactionCounts = {}
-	}, if p1 == "tapButton" then ReactionTriggerModule.ButtonTap elseif p1 == "doubleTap" then ReactionTriggerModule.DoubleTap else ReactionTriggerModule.PickerSelect, p2, if FFlagMomentsFeedHeartReactionsModule then Data else nil)
+	}, if p1 == "tapButton" then ReactionTriggerModule.ButtonTap elseif p1 == "doubleTap" then ReactionTriggerModule.DoubleTap else ReactionTriggerModule.PickerSelect, p2, if FFlagMomentsFeedHeartReactionsModule then config else nil)
 	
 	return {
 		action = if ApplyReactionTriggerModuleResult.added == nil then if ApplyReactionTriggerModuleResult.removed == nil then "none" else "clear" else "commit",
@@ -64,20 +60,20 @@ return function()
 			local FeedItemId = Data.feedItemId
 			
 			if FeedItemId ~= nil and FeedItemId ~= "" then
-				local Data1 = {
+				local config = {
 					itemId = FeedItemId,
 					tracingId = Data.feedSessionId,
 					contentType = Data.contentType
 				}
 				local Success, Result = pcall(function()
-					-- upvalues: DecideWithSharedRulesResult (copy), UseFeedOptionalResult (upval), SignalActionTypeModule (upval), Data1 (copy)
+					-- upvalues: DecideWithSharedRulesResult (copy), UseFeedOptionalResult (upval), SignalActionTypeModule (upval), config (copy)
 					if DecideWithSharedRulesResult.action == "commit" and DecideWithSharedRulesResult.reaction ~= nil then
-						UseFeedOptionalResult.logAction(SignalActionTypeModule.AddReaction, Data1, { reactionType = DecideWithSharedRulesResult.reaction })
+						UseFeedOptionalResult.logAction(SignalActionTypeModule.AddReaction, config, { reactionType = DecideWithSharedRulesResult.reaction })
 						
 						return
 					end
 					if DecideWithSharedRulesResult.action == "clear" then
-						UseFeedOptionalResult.logAction(SignalActionTypeModule.RemoveReaction, Data1, {})
+						UseFeedOptionalResult.logAction(SignalActionTypeModule.RemoveReaction, config, {})
 					end
 				end)
 				

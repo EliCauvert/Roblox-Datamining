@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.7ms ]]
-
-local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -21,7 +18,7 @@ local ScrollView = VirtualizedListModule.ScrollView
 local IsFeedContentScrollableModule = require(script.Parent.isFeedContentScrollable)
 local FFlagAXScrollTelemetryIntegration2 = require(Parent.SharedFlags).FFlagAXScrollTelemetryIntegration2
 local UseFlatListScrollPerformanceTrackerModule = require(script.Parent.useFlatListScrollPerformanceTracker)
-local Properties = { BackgroundTransparency = 1, BorderSizePixel = 0 }
+local ContentContainerStyle = { BackgroundTransparency = 1, BorderSizePixel = 0 }
 local Style = {
 	Selectable = false,
 	BackgroundTransparency = 1,
@@ -31,9 +28,9 @@ local Style = {
 	ElasticBehavior = Enum.ElasticBehavior.Always,
 	AutomaticCanvasSize = Enum.AutomaticSize.Y
 }
-local Config = { backToTop = "Feature.GamePage.Action.BackToTop" }
+local config = { backToTop = "Feature.GamePage.Action.BackToTop" }
 
-local function getNativeScrollingFrameRef(p1)
+local function _(p1)
 	if p1.current ~= nil then
 		local NativeScrollRef = p1.current:getNativeScrollRef()
 		
@@ -60,8 +57,8 @@ local function renderScrollViewSkippingScrollsWithoutContent(Tbl)
 end
 
 local function VirtualizedFeedBackToTopButton(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), Button (copy), ButtonVariant (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), Button (copy), ButtonVariant (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	
 	return ReactModule.createElement(Button, {
 		text = p1.text or UseLocalizationResult.backToTop,
@@ -79,13 +76,13 @@ local function VirtualizedFeedFooterLayout(p1)
 	}, p1.children)
 end
 
-local function createFooterComponent(p1) --[[ Line: 168 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: ReactModule (copy), VirtualizedFeedFooterLayout (copy)
 	return if p1.shouldWrap then ReactModule.createElement(VirtualizedFeedFooterLayout, {}, p1.footerContent) else p1.footerContent
 end
 
 return ReactModule.forwardRef(function(Frame, Ref)
-	-- upvalues: FFlagAXVirtualizedFeedVerticalPadding (copy), ReactModule (copy), FFlagAXScrollTelemetryIntegration2 (copy), UseFlatListScrollPerformanceTrackerModule (copy), FFlagAXSduiFeedBackToTopAndNavClearance (copy), FFlagAXFixVirtualizedFeedUpdateDepthModule (copy), IsFeedContentScrollableModule (copy), UserGameSettings (copy), VirtualizedFeedBackToTopButton (copy), Loading (copy), IconSize (copy), View (copy), VirtualizedFeedFooterLayout (copy), FlatList (copy), Properties (copy), Style (copy), FFlagAXSduiFeedSkipScrollWithoutContent (copy), renderScrollViewSkippingScrollsWithoutContent (copy), createFooterComponent (copy)
+	-- upvalues: FFlagAXVirtualizedFeedVerticalPadding (copy), ReactModule (copy), FFlagAXScrollTelemetryIntegration2 (copy), UseFlatListScrollPerformanceTrackerModule (copy), FFlagAXSduiFeedBackToTopAndNavClearance (copy), FFlagAXFixVirtualizedFeedUpdateDepthModule (copy), IsFeedContentScrollableModule (copy), UserGameSettings (copy), VirtualizedFeedBackToTopButton (copy), Loading (copy), IconSize (copy), View (copy), VirtualizedFeedFooterLayout (copy), FlatList (copy), ContentContainerStyle (copy), Style (copy), FFlagAXSduiFeedSkipScrollWithoutContent (copy), renderScrollViewSkippingScrollsWithoutContent (copy)
 	local HorizontalPadding = Frame.horizontalPadding or 0
 	local VerticalPadding = FFlagAXVirtualizedFeedVerticalPadding and Frame.verticalPadding or 0
 	local IsShouldWrapFooter = Frame.shouldWrapFooter ~= false
@@ -153,55 +150,56 @@ return ReactModule.forwardRef(function(Frame, Ref)
 			})
 		end
 	end, {})
-	
-	if not FFlagAXSduiFeedBackToTopAndNavClearance then
-		local Flag = false
-		local NativeRef = nil
-		
-		if UseRefResult.current == nil then
-			Flag = true
-		else
-			local NativeScrollRef = UseRefResult.current:getNativeScrollRef()
-			
-			if NativeScrollRef == nil then
-				Flag = true
-			else
-				NativeRef = NativeScrollRef._nativeRef
+	local NativeRef = nil
+	repeat
+		if FFlagAXSduiFeedBackToTopAndNavClearance then break end
+		repeat
+			if UseRefResult.current ~= nil then
+				local NativeScrollRef = UseRefResult.current:getNativeScrollRef()
+				
+				if NativeScrollRef ~= nil then
+					NativeRef = NativeScrollRef._nativeRef
+					break
+				end
 			end
-		end
-		if Flag then
 			NativeRef = nil
-		end
+		until true
 		ReactModule.useEffect(function()
 			-- upvalues: NativeRef (copy), UseStateResult2 (copy)
-			local Connections = {}
+			local List = {}
 			
-			local function sizeChangeHandler() --[[ Line: 259 | Recovered 1 call inlined by the compiler ]]
+			local function sizeChangeHandler()
 				-- upvalues: NativeRef (upval), UseStateResult2 (upval)
+				if NativeRef ~= nil and NativeRef.current ~= nil then
+					local Current = NativeRef.current
+					UseStateResult2(Current.AbsoluteWindowSize.Y < Current.AbsoluteCanvasSize.Y)
+					
+					return
+				end
+			end
+			
+			if NativeRef and NativeRef.current then
+				table.insert(List, NativeRef.current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(sizeChangeHandler))
+				table.insert(List, NativeRef.current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(sizeChangeHandler))
+				
 				if NativeRef ~= nil and NativeRef.current ~= nil then
 					local Current = NativeRef.current
 					UseStateResult2(Current.AbsoluteWindowSize.Y < Current.AbsoluteCanvasSize.Y)
 				end
 			end
-			
-			if NativeRef and NativeRef.current then
-				table.insert(Connections, NativeRef.current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(sizeChangeHandler))
-				table.insert(Connections, NativeRef.current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(sizeChangeHandler))
-				sizeChangeHandler()
-			end
 			return function()
-				-- upvalues: Connections (copy)
-				for _, Connection in Connections do
+				-- upvalues: List (copy)
+				for _, Connection in List do
 					Connection:Disconnect()
 				end
 			end
 		end, { NativeRef })
-	end
-	local ListFooterComponent = nil
+	until true
+	local Element = nil
 	
 	if FFlagAXSduiFeedBackToTopAndNavClearance then
 		local IsIsEndOfList: boolean = (if FFlagAXFixVirtualizedFeedUpdateDepthModule then UseStateResult else IsFeedContentScrollableModule(v1 or 0, v2 or 0, VerticalPadding)) and Frame.isEndOfList == true
-		local ListFooterComponent1 = if Frame.ListFooterComponent then Frame.ListFooterComponent elseif IsIsEndOfList then ReactModule.createElement(VirtualizedFeedBackToTopButton, { text = Frame.scrollToTopLabel, onActivated = UseResult2 }) elseif Frame.isLoading then ReactModule.createElement(Loading, { size = IconSize.Medium }) else nil
+		local ListFooterComponent = if Frame.ListFooterComponent then Frame.ListFooterComponent elseif IsIsEndOfList then ReactModule.createElement(VirtualizedFeedBackToTopButton, { text = Frame.scrollToTopLabel, onActivated = UseResult2 }) elseif Frame.isLoading then ReactModule.createElement(Loading, { size = IconSize.Medium }) else nil
 		local EndOfListBottomPadding = Frame.endOfListBottomPadding or 0
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: EndOfListBottomPadding (copy)
@@ -210,60 +208,41 @@ return ReactModule.forwardRef(function(Frame, Ref)
 		
 		if UseMemoResult then
 			local CreateElementFunction = ReactModule.createElement
-			local Data = { tag = "size-full-0 auto-y", padding = UseMemoResult }
-			local T = {}
-			local FooterComponent = nil
+			local config = { tag = "size-full-0 auto-y", padding = UseMemoResult }
+			local t = {}
+			local Element1 = nil
 			
-			if ListFooterComponent1 then
-				local Data1 = {
-					footerContent = ListFooterComponent1,
+			if ListFooterComponent then
+				local config1 = {
+					footerContent = ListFooterComponent,
 					shouldWrap = IsShouldWrapFooter
 				}
-				FooterComponent = createFooterComponent(Data1)
+				Element1 = if config1.shouldWrap then ReactModule.createElement(VirtualizedFeedFooterLayout, {}, config1.footerContent) else config1.footerContent
 			else
-				FooterComponent = nil
+				Element1 = nil
 			end
-			T.FooterContent = FooterComponent
-			ListFooterComponent = CreateElementFunction(View, Data, T)
-		elseif ListFooterComponent1 then
-			local Data = {
+			t.FooterContent = Element1
+			Element = CreateElementFunction(View, config, t)
+		elseif ListFooterComponent then
+			local config = {
+				footerContent = ListFooterComponent,
+				shouldWrap = IsShouldWrapFooter
+			}
+			Element = if config.shouldWrap then ReactModule.createElement(VirtualizedFeedFooterLayout, {}, config.footerContent) else config.footerContent
+		end
+	else
+		local ListFooterComponent1 = if Frame.ListFooterComponent then Frame.ListFooterComponent elseif Frame.isEndOfList and UseStateResult then ReactModule.createElement(VirtualizedFeedBackToTopButton, { text = Frame.scrollToTopLabel, onActivated = UseResult2 }) elseif Frame.isLoading then ReactModule.createElement(Loading, { size = IconSize.Medium }) else nil
+		
+		if ListFooterComponent1 then
+			local config = {
 				footerContent = ListFooterComponent1,
 				shouldWrap = IsShouldWrapFooter
 			}
-			ListFooterComponent = createFooterComponent(Data)
-		end
-	else
-		local ListFooterComponent2 = if Frame.ListFooterComponent then Frame.ListFooterComponent elseif Frame.isEndOfList and UseStateResult then ReactModule.createElement(VirtualizedFeedBackToTopButton, { text = Frame.scrollToTopLabel, onActivated = UseResult2 }) elseif Frame.isLoading then ReactModule.createElement(Loading, { size = IconSize.Medium }) else nil
-		
-		if ListFooterComponent2 then
-			local Data = {
-				footerContent = ListFooterComponent2,
-				shouldWrap = IsShouldWrapFooter
-			}
-			ListFooterComponent = createFooterComponent(Data)
+			Element = if config.shouldWrap then ReactModule.createElement(VirtualizedFeedFooterLayout, {}, config.footerContent) else config.footerContent
 		else
-			ListFooterComponent = nil
+			Element = nil
 		end
 	end
-	local UseResult4 = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: Frame (copy)
-		if Frame.onScroll then
-			Frame.onScroll(ScrollFrame.CanvasPosition.Y)
-		end
-	end, { Frame.onScroll })
-	local UseResult5 = ReactModule.useCallback(function(Frame1: Frame)
-		-- upvalues: Frame (copy), FFlagAXSduiFeedBackToTopAndNavClearance (upval), Callback (ref), FFlagAXFixVirtualizedFeedUpdateDepthModule (upval), Callback1 (ref)
-		if Frame.onContainerWidthChanged then
-			Frame.onContainerWidthChanged(Frame1.AbsoluteSize.X)
-		end
-		if FFlagAXSduiFeedBackToTopAndNavClearance and Callback then
-			Callback(Frame1.AbsoluteSize.Y)
-		end
-		if FFlagAXFixVirtualizedFeedUpdateDepthModule and Callback1 then
-			Callback1(Frame1.AbsoluteSize.Y)
-		end
-	end, { Frame.onContainerWidthChanged, Callback1 })
-	
 	return ReactModule.createElement("Frame", {
 		BackgroundColor3 = Frame.backgroundColor,
 		BackgroundTransparency = if Frame.backgroundTransparency == nil then if Frame.backgroundColor then 0 else 1 else Frame.backgroundTransparency,
@@ -271,7 +250,18 @@ return ReactModule.forwardRef(function(Frame, Ref)
 		Size = Frame.Size or UDim2.new(1, 0, 1, 0),
 		ClipsDescendants = Frame.clipsDescendants == nil or Frame.clipsDescendants,
 		LayoutOrder = Frame.LayoutOrder,
-		[ReactModule.Change.AbsoluteSize] = UseResult5,
+		[ReactModule.Change.AbsoluteSize] = ReactModule.useCallback(function(Frame1: Frame)
+			-- upvalues: Frame (copy), FFlagAXSduiFeedBackToTopAndNavClearance (upval), Callback (ref), FFlagAXFixVirtualizedFeedUpdateDepthModule (upval), Callback1 (ref)
+			if Frame.onContainerWidthChanged then
+				Frame.onContainerWidthChanged(Frame1.AbsoluteSize.X)
+			end
+			if FFlagAXSduiFeedBackToTopAndNavClearance and Callback then
+				Callback(Frame1.AbsoluteSize.Y)
+			end
+			if FFlagAXFixVirtualizedFeedUpdateDepthModule and Callback1 then
+				Callback1(Frame1.AbsoluteSize.Y)
+			end
+		end, { Frame.onContainerWidthChanged, Callback1 }),
 		ref = Ref
 	}, {
 		UIPadding = if HorizontalPadding > 0 or VerticalPadding > 0 then ReactModule.createElement("UIPadding", {
@@ -291,14 +281,19 @@ return ReactModule.forwardRef(function(Frame, Ref)
 			updateCellsBatchingPeriod = Frame.updateCellsBatchingPeriod or 30,
 			scrollEventThrottle = Frame.scrollEventThrottle or 0,
 			ref = UseResult,
-			contentContainerStyle = Properties,
+			contentContainerStyle = ContentContainerStyle,
 			style = Style,
-			onScroll = UseResult4,
+			onScroll = ReactModule.useCallback(function(ScrollFrame)
+				-- upvalues: Frame (copy)
+				if Frame.onScroll then
+					Frame.onScroll(ScrollFrame.CanvasPosition.Y)
+				end
+			end, { Frame.onScroll }),
 			onContentSizeChange = if FFlagAXSduiFeedBackToTopAndNavClearance then UseResult1 else nil,
 			onEndReachedThreshold = Frame.onEndReachedThreshold,
 			onEndReached = Frame.onEndReached,
 			ListHeaderComponent = Frame.ListHeaderComponent,
-			ListFooterComponent = ListFooterComponent,
+			ListFooterComponent = Element,
 			scrollEnabled = Frame.scrollEnabled,
 			renderScrollComponent = if FFlagAXSduiFeedSkipScrollWithoutContent and Frame.skipScrollWithoutContent then renderScrollViewSkippingScrollsWithoutContent else nil
 		})

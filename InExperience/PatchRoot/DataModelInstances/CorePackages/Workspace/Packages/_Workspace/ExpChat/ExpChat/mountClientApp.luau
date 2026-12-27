@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 58.4ms ]]
-
-local Chat = game:GetService("Chat")
+﻿local Chat = game:GetService("Chat")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
@@ -165,7 +162,7 @@ function getChatTranslationEnabled()
 	return Success and Result
 end
 
-local Data = {
+local config = {
 	eventName = "MessageResponse",
 	description = "When a client receives a text chat message through TextChatService.",
 	links = "https://github.rbx.com/Roblox/proto-schemas/blob/master/production/eventstream/social/message_response.proto",
@@ -190,13 +187,12 @@ local ChatEnabledSystemMessageModule = require(script.SystemMessages.ChatEnabled
 local function watchPlayersService(JoinResult, Store, MessagesStore)
 	-- upvalues: NewResult (copy), IsPlayerVerifiedModule (copy), PlayerAddedFunction (copy), Players (copy), LocalTeamChangedFunction (copy), FFlagExpChatUseAdorneeStore (copy), Context (copy), AdorneeAddedModule (copy), HumanoidDiedModule (copy), AtomicBindingModule (copy), WaitForFirstModule (copy), LocalCharacterLoadedFunction (copy), GetFFlagUseCharacterStoreFunction (copy), CharacterAddedFunction (copy), PromiseModule (copy), DisplaySystemMessageModule (copy), FFlagExpChatWindowStatusEventFixesModule (copy), GetChatWindowStatusStoreModule (copy), TextChatService (copy), PlayerRemovedFunction (copy)
 	NewResult:trace("Watching Players service")
-	local T = {}
+	local t = {}
 	
 	local function onPlayerAdded(Player: Player)
-		-- upvalues: NewResult (upval), IsPlayerVerifiedModule (upval), Store (copy), PlayerAddedFunction (upval), Players (upval), LocalTeamChangedFunction (upval), FFlagExpChatUseAdorneeStore (upval), Context (upval), AdorneeAddedModule (upval), HumanoidDiedModule (upval), AtomicBindingModule (upval), WaitForFirstModule (upval), LocalCharacterLoadedFunction (upval), GetFFlagUseCharacterStoreFunction (upval), CharacterAddedFunction (upval), T (copy)
+		-- upvalues: NewResult (upval), IsPlayerVerifiedModule (upval), Store (copy), PlayerAddedFunction (upval), Players (upval), LocalTeamChangedFunction (upval), FFlagExpChatUseAdorneeStore (upval), Context (upval), AdorneeAddedModule (upval), HumanoidDiedModule (upval), AtomicBindingModule (upval), WaitForFirstModule (upval), LocalCharacterLoadedFunction (upval), GetFFlagUseCharacterStoreFunction (upval), CharacterAddedFunction (upval), t (copy)
 		NewResult:trace("Player added: {} {}", Player.Name, (tostring(Player.UserId)))
-		local v1 = if IsPlayerVerifiedModule(Player) then true else nil
-		Store:dispatch(PlayerAddedFunction(Player.UserId, Player.Name, Player.DisplayName, v1))
+		Store:dispatch(PlayerAddedFunction(Player.UserId, Player.Name, Player.DisplayName, if IsPlayerVerifiedModule(Player) then true else nil))
 		
 		if Player == Players.LocalPlayer then
 			NewResult:trace("Found local player")
@@ -205,7 +201,7 @@ local function watchPlayersService(JoinResult, Store, MessagesStore)
 				Store:dispatch(LocalTeamChangedFunction(Player.Team))
 			end)
 		end
-		local function getHumanoidBinding()
+		local function _()
 			-- upvalues: Player (copy), FFlagExpChatUseAdorneeStore (upval), Context (upval), Store (upval), AdorneeAddedModule (upval), HumanoidDiedModule (upval), AtomicBindingModule (upval)
 			return (AtomicBindingModule.new({
 				humanoid = "Humanoid",
@@ -230,6 +226,8 @@ local function watchPlayersService(JoinResult, Store, MessagesStore)
 					-- upvalues: FFlagExpChatUseAdorneeStore (upval), Context (upval), Player (upval), Store (upval), HumanoidDiedModule (upval)
 					if FFlagExpChatUseAdorneeStore then
 						Context.adorneeStore.handleHumanoidDied(Player.UserId)
+						
+						return
 					else
 						Store:dispatch(HumanoidDiedModule(Player.UserId))
 					end
@@ -267,6 +265,8 @@ local function watchPlayersService(JoinResult, Store, MessagesStore)
 				-- upvalues: FFlagExpChatUseAdorneeStore (upval), Context (upval), Player (upval), Store (upval), HumanoidDiedModule (upval)
 				if FFlagExpChatUseAdorneeStore then
 					Context.adorneeStore.handleHumanoidDied(Player.UserId)
+					
+					return
 				else
 					Store:dispatch(HumanoidDiedModule(Player.UserId))
 				end
@@ -313,8 +313,8 @@ local function watchPlayersService(JoinResult, Store, MessagesStore)
 		local CharacterAddedConnection = Player.CharacterAdded:Connect(onCharacterAdded)
 		local CharacterRemovingConnection = Player.CharacterRemoving:Connect(onCharacterRemoving)
 		
-		if not T[Player.UserId] then
-			T[Player.UserId] = { CharacterAddedConnection, CharacterRemovingConnection }
+		if not t[Player.UserId] then
+			t[Player.UserId] = { CharacterAddedConnection, CharacterRemovingConnection }
 		end
 	end
 	
@@ -338,14 +338,14 @@ local function watchPlayersService(JoinResult, Store, MessagesStore)
 		end
 	end
 	
-	for _, Player in pairs(Players:GetPlayers()) do
-		if Player:IsA("Player") then
-			onPlayerAdded(Player)
+	for _, player in pairs(Players:GetPlayers()) do
+		if player:IsA("Player") then
+			onPlayerAdded(player)
 		end
 	end
 	Players.PlayerAdded:Connect(onNewPlayerAdded)
 	Players.PlayerRemoving:Connect(function(Player: Player)
-		-- upvalues: NewResult (upval), FFlagExpChatWindowStatusEventFixesModule (upval), Players (upval), GetChatWindowStatusStoreModule (upval), TextChatService (upval), Store (copy), PlayerRemovedFunction (upval), MessagesStore (copy), FFlagExpChatUseAdorneeStore (upval), Context (upval), GetFFlagUseCharacterStoreFunction (upval), T (copy)
+		-- upvalues: NewResult (upval), FFlagExpChatWindowStatusEventFixesModule (upval), Players (upval), GetChatWindowStatusStoreModule (upval), TextChatService (upval), Store (copy), PlayerRemovedFunction (upval), MessagesStore (copy), FFlagExpChatUseAdorneeStore (upval), Context (upval), GetFFlagUseCharacterStoreFunction (upval), t (copy)
 		NewResult:trace("Player removed: {} {}", Player.Name, (tostring(Player.UserId)))
 		
 		if FFlagExpChatWindowStatusEventFixesModule and Player == Players.LocalPlayer then
@@ -364,18 +364,18 @@ local function watchPlayersService(JoinResult, Store, MessagesStore)
 		if GetFFlagUseCharacterStoreFunction() then
 			Context.characterStore.handlePlayerRemoved(Player.UserId)
 		end
-		local Entry = T[Player.UserId]
+		local Entry = t[Player.UserId]
 		
 		if Entry then
 			for _, Connection in ipairs(Entry) do
 				Connection:Disconnect()
 			end
-			T[Player.UserId] = nil
+			t[Player.UserId] = nil
 		end
 	end)
 end
 
-local Methods = {
+local config1 = {
 	canUserChatAsync = function(UserId)
 		-- upvalues: Chat (copy)
 		return Chat:CanUserChatAsync(UserId)
@@ -397,9 +397,9 @@ local function OnIncomingMessage(TextChatMessage)
 end
 
 return function(p1)
-	-- upvalues: NewResult (copy), Dictionary (copy), Methods (copy), TextChatService (copy), CreateStoreModule (copy), CreateDispatchBindableEventModule (copy), BindableEventQueueModule (copy), WatchForErrorsFunction (copy), Context (copy), FFlagExpChatUseAdorneeStore (copy), GetAdorneeStoreModule (copy), FFlagExpChatUseProximityStore (copy), GetProximityStoreModule (copy), GetMessagesStoreModule (copy), FFlagExpChatUseChannelTabsStore (copy), GetChannelTabsStoreModule (copy), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (copy), ExpChatOnlyWakeTextForSelectedTab (copy), IsMessageForOpenChannelModule (copy), GetTransparencyStoreModule (copy), DisplaySystemMessageModule (copy), WriteVirtualSystemMessageModule (copy), FFlagExpChatUseChatConfigStore (copy), GetChatConfigurationStoreModule (copy), GetChatStatusStoreModule (copy), GetGlobalMutedUsersStoreModule (copy), GetFFlagUseCharacterStoreFunction (copy), GetCharacterStoreModule (copy), Analytics (copy), GetFFlagUnreduxLastInputTypeChangedModule (copy), UserInputService (copy), LastInputTypeChangedModule (copy), OnIncomingMessage (copy), Chat (copy), SetUpConfigurationObjectsModule (copy), SetUpClientSettingsModule (copy), FFlagExpChatInitializeWindowFromGameSettings (copy), ChatTopBarButtonActivatedModule (copy), Players (copy), FFlagExpChatRenderHistoricalMessages (copy), IsHistoricalMessageModule (copy), ShouldSkipHistoricalMessageModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), SelectSelectedTabNameModule (copy), ReportMessageReceivedModule (copy), HandleChannelWelcomeMessageModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (copy), MarkChannelUnreadForIncomingMessageModule (copy), FFlagExpChatDictationStopOnRateLimitModule (copy), DictationRateLimitModule (copy), ShouldSuppressUnreadForTabMetadataModule (copy), MarkChannelUnreadForSystemMessageModule (copy), SanitizeForRichTextModule (copy), ShouldSendHighFrequencyTelemetryModule (copy), ExpChatMessageResponseUserSamplePermyriad (copy), Data (copy), TextChannelCreatedFunction (copy), GetNameColorModule (copy), ExpChatRemoveSpaceFromTeamPrefix (copy), GetOtherDisplayNameInWhisperChannelModule (copy), FFlagExpChatDictationContinuousSafetyReminder (copy), DictationSafetyReminderModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), ExpChatNewSystemMessagesExperimentation (copy), SummaryMessageRichTextModule (copy), FFlagExpChatEnableGlobalChatSummarySystemMessageModule (copy), ExpChatSuppressGlobalSummaryTabUnread (copy), FFlagEnableInExpChatSummaryOnLuaModule (copy), FFlagEnableClientSummarySystemMessageOnLua (copy), TextChannelRemovedFunction (copy), TextChatMessageChatActionTypeModule (copy), FFlagEnableGlobalChat3pSummaryLuaAppsModule (copy), FFlagAIRephraseSettingEnabled (copy), FFlagChatSummariesSettingEnabled (copy), RobloxReplicatedStorage (copy), GetUserChatSettingsStoreModule (copy), GetChannelsWithKeptHistoryModule (copy), WhenFirstTrueModule (copy), FFlagExpChatReportHistoryReplayed (copy), CreateHistoryReplayReporterModule (copy), ConnectHistoryReplayModule (copy), FFlagExpChatHistoricalMessagesUnibarUnread (copy), CountParticipantsInTextChannelFunction (copy), FFlagExpChatGlobalTabDefaultModule (copy), FFlagExpChatFixOutgoingUniverseChatBubbleModule (copy), FFlagExpChatStickyTabs (copy), StickyTabObserverModule (copy), LocalTextChannelParticipantAddedModule (copy), LocalTextChannelParticipantRemovedFunction (copy), FFlagExpChatUseUnifiedTooltipStore (copy), GetChatTooltipStoreModule (copy), ExpChatGlobalTabDefaultExperimentation (copy), UniverseChatChannelAddedModule (copy), IsGlobalTabFirstModule (copy), HasUserSelectedTabModule (copy), UniverseChatChannelSelectedFunction (copy), GetGlobalWelcomeMessageKeyModule (copy), ShouldFilterGlobalMessageModule (copy), HttpService (copy), LegacyBubbleChatEnabledChangedModule (copy), LegacyBubbleChatSettingsChangedModule (copy), GetEngineFeatureFlagEnableDisplayBubbleModule (copy), Commands (copy), CommandAliasChangedFunction (copy), PromiseModule (copy), watchPlayersService (copy), UIBloxModule (copy), ColorMode (copy), RoactModule (copy), AppModule (copy), GetFFlagExpChatTelemetryEventTriggerModule (copy), ClientAppLoadedFunction (copy), StarterGui (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), ReportVersionLoadedModule (copy), Version (copy), ChatEnabledSystemMessageModule (copy), FFlagExpChatMEUpdatedSystemMessageModule (copy), FFlagExpChatPresetChatEnabled (copy), WhenPresetAccessKnownModule (copy), GetPresetChatStoreModule (copy), PrefixWithPresetIconModule (copy), IsChatRegionLockedModule (copy), CanPlatformEnableChatModule (copy), FFlagExpChatRefactorEnabledMessageLogicModule (copy), FStringExpChatChatWithTFAmpFeatureNameModule (copy), FStringExpChatChatWithTFAmpNameSpaceModule (copy), AmpApiProvider (copy), AccessResponseEnum (copy), CanOnlyChatInRegionModule (copy), ExpChatHiddenMessagesPromptThresholdLowerBound (copy), ExpChatHiddenMessagesPromptThresholdUpperBound (copy), IsUserChatEnabledModule (copy), FFlagExpChatEnableFOMOUpsellModule (copy), ShouldShowFOMOUpsellModule (copy), FFlagExpChatEnableCrossAgeChatActivityModule (copy), ShouldShowCrossAgeChatActivityModule (copy), FFlagEnableModerateChatRemoteEvent (copy), GetExperienceChatVisualConfigModule (copy), GetChatModerationStoreModule (copy), SignalsModule (copy), NotificationModalsManagerModule (copy), FFlagExpChatPresetChatLoadTestEnabled (copy), InitializePresetChatModule (copy), FFlagExpChatClearHiddenMessagesPostAgeCheckModule (copy)
+	-- upvalues: NewResult (copy), Dictionary (copy), config1 (copy), TextChatService (copy), CreateStoreModule (copy), CreateDispatchBindableEventModule (copy), BindableEventQueueModule (copy), WatchForErrorsFunction (copy), Context (copy), FFlagExpChatUseAdorneeStore (copy), GetAdorneeStoreModule (copy), FFlagExpChatUseProximityStore (copy), GetProximityStoreModule (copy), GetMessagesStoreModule (copy), FFlagExpChatUseChannelTabsStore (copy), GetChannelTabsStoreModule (copy), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (copy), ExpChatOnlyWakeTextForSelectedTab (copy), IsMessageForOpenChannelModule (copy), GetTransparencyStoreModule (copy), DisplaySystemMessageModule (copy), WriteVirtualSystemMessageModule (copy), FFlagExpChatUseChatConfigStore (copy), GetChatConfigurationStoreModule (copy), GetChatStatusStoreModule (copy), GetGlobalMutedUsersStoreModule (copy), GetFFlagUseCharacterStoreFunction (copy), GetCharacterStoreModule (copy), Analytics (copy), GetFFlagUnreduxLastInputTypeChangedModule (copy), UserInputService (copy), LastInputTypeChangedModule (copy), OnIncomingMessage (copy), Chat (copy), SetUpConfigurationObjectsModule (copy), SetUpClientSettingsModule (copy), FFlagExpChatInitializeWindowFromGameSettings (copy), ChatTopBarButtonActivatedModule (copy), Players (copy), FFlagExpChatRenderHistoricalMessages (copy), IsHistoricalMessageModule (copy), ShouldSkipHistoricalMessageModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), SelectSelectedTabNameModule (copy), ReportMessageReceivedModule (copy), HandleChannelWelcomeMessageModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (copy), MarkChannelUnreadForIncomingMessageModule (copy), FFlagExpChatDictationStopOnRateLimitModule (copy), DictationRateLimitModule (copy), ShouldSuppressUnreadForTabMetadataModule (copy), MarkChannelUnreadForSystemMessageModule (copy), SanitizeForRichTextModule (copy), ShouldSendHighFrequencyTelemetryModule (copy), ExpChatMessageResponseUserSamplePermyriad (copy), config (copy), TextChannelCreatedFunction (copy), GetNameColorModule (copy), ExpChatRemoveSpaceFromTeamPrefix (copy), GetOtherDisplayNameInWhisperChannelModule (copy), FFlagExpChatDictationContinuousSafetyReminder (copy), DictationSafetyReminderModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), ExpChatNewSystemMessagesExperimentation (copy), SummaryMessageRichTextModule (copy), FFlagExpChatEnableGlobalChatSummarySystemMessageModule (copy), ExpChatSuppressGlobalSummaryTabUnread (copy), FFlagEnableInExpChatSummaryOnLuaModule (copy), FFlagEnableClientSummarySystemMessageOnLua (copy), TextChannelRemovedFunction (copy), TextChatMessageChatActionTypeModule (copy), FFlagEnableGlobalChat3pSummaryLuaAppsModule (copy), FFlagAIRephraseSettingEnabled (copy), FFlagChatSummariesSettingEnabled (copy), RobloxReplicatedStorage (copy), GetUserChatSettingsStoreModule (copy), GetChannelsWithKeptHistoryModule (copy), WhenFirstTrueModule (copy), FFlagExpChatReportHistoryReplayed (copy), CreateHistoryReplayReporterModule (copy), ConnectHistoryReplayModule (copy), FFlagExpChatHistoricalMessagesUnibarUnread (copy), CountParticipantsInTextChannelFunction (copy), FFlagExpChatGlobalTabDefaultModule (copy), FFlagExpChatFixOutgoingUniverseChatBubbleModule (copy), FFlagExpChatStickyTabs (copy), StickyTabObserverModule (copy), LocalTextChannelParticipantAddedModule (copy), LocalTextChannelParticipantRemovedFunction (copy), FFlagExpChatUseUnifiedTooltipStore (copy), GetChatTooltipStoreModule (copy), ExpChatGlobalTabDefaultExperimentation (copy), UniverseChatChannelAddedModule (copy), IsGlobalTabFirstModule (copy), HasUserSelectedTabModule (copy), UniverseChatChannelSelectedFunction (copy), GetGlobalWelcomeMessageKeyModule (copy), ShouldFilterGlobalMessageModule (copy), HttpService (copy), LegacyBubbleChatEnabledChangedModule (copy), LegacyBubbleChatSettingsChangedModule (copy), GetEngineFeatureFlagEnableDisplayBubbleModule (copy), Commands (copy), CommandAliasChangedFunction (copy), PromiseModule (copy), watchPlayersService (copy), UIBloxModule (copy), ColorMode (copy), RoactModule (copy), AppModule (copy), GetFFlagExpChatTelemetryEventTriggerModule (copy), ClientAppLoadedFunction (copy), StarterGui (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), ReportVersionLoadedModule (copy), Version (copy), ChatEnabledSystemMessageModule (copy), FFlagExpChatMEUpdatedSystemMessageModule (copy), FFlagExpChatPresetChatEnabled (copy), WhenPresetAccessKnownModule (copy), GetPresetChatStoreModule (copy), PrefixWithPresetIconModule (copy), IsChatRegionLockedModule (copy), CanPlatformEnableChatModule (copy), FFlagExpChatRefactorEnabledMessageLogicModule (copy), FStringExpChatChatWithTFAmpFeatureNameModule (copy), FStringExpChatChatWithTFAmpNameSpaceModule (copy), AmpApiProvider (copy), AccessResponseEnum (copy), CanOnlyChatInRegionModule (copy), ExpChatHiddenMessagesPromptThresholdLowerBound (copy), ExpChatHiddenMessagesPromptThresholdUpperBound (copy), IsUserChatEnabledModule (copy), FFlagExpChatEnableFOMOUpsellModule (copy), ShouldShowFOMOUpsellModule (copy), FFlagExpChatEnableCrossAgeChatActivityModule (copy), ShouldShowCrossAgeChatActivityModule (copy), FFlagEnableModerateChatRemoteEvent (copy), GetExperienceChatVisualConfigModule (copy), GetChatModerationStoreModule (copy), SignalsModule (copy), NotificationModalsManagerModule (copy), FFlagExpChatPresetChatLoadTestEnabled (copy), InitializePresetChatModule (copy), FFlagExpChatClearHiddenMessagesPostAgeCheckModule (copy)
 	NewResult:trace("mountClientApp started")
-	local JoinResult = Dictionary.join(Methods, p1)
+	local JoinResult = Dictionary.join(config1, p1)
 	local TextChatService1 = JoinResult.textChatService or TextChatService
 	local StoreModule = CreateStoreModule()
 	CreateDispatchBindableEventModule(StoreModule)
@@ -417,7 +417,7 @@ return function(p1)
 	local MessagesStoreModule = GetMessagesStoreModule(false)
 	local ChannelTabsStoreModule = if FFlagExpChatUseChannelTabsStore then GetChannelTabsStoreModule(false) else nil
 	local HasMessagesStoreModule = MessagesStoreModule ~= nil
-	local Data1 = {
+	local config2 = {
 		messagesStore = MessagesStoreModule,
 		channelTabsStore = ChannelTabsStoreModule,
 		store = StoreModule,
@@ -431,7 +431,7 @@ return function(p1)
 	}
 	
 	local function showWelcomeSystemMessage(p2, TextChannel)
-		-- upvalues: HasMessagesStoreModule (copy), DisplaySystemMessageModule (upval), JoinResult (ref), WriteVirtualSystemMessageModule (upval), Data1 (copy)
+		-- upvalues: HasMessagesStoreModule (copy), DisplaySystemMessageModule (upval), JoinResult (ref), WriteVirtualSystemMessageModule (upval), config2 (copy)
 		if not HasMessagesStoreModule then
 			DisplaySystemMessageModule(p2.key, p2.args, p2.metadata, JoinResult.translator, TextChannel)
 			
@@ -444,17 +444,19 @@ return function(p1)
 		end)
 		
 		if Success and type(Result) == "string" and Result ~= "" then
-			WriteVirtualSystemMessageModule(Data1, {
+			WriteVirtualSystemMessageModule(config2, {
 				text = Result,
 				channelName = TextChannel.Name,
 				metadata = p2.metadata,
 				textChannel = TextChannel
 			})
+			
+			return
 		end
 	end
 	
 	local function showVirtualChatEnabledSystemMessage(p2, p3, p4)
-		-- upvalues: JoinResult (ref), WriteVirtualSystemMessageModule (upval), Data1 (copy)
+		-- upvalues: JoinResult (ref), WriteVirtualSystemMessageModule (upval), config2 (copy)
 		local DefaultSystemTextChannel = JoinResult.defaultSystemTextChannel
 		
 		if not DefaultSystemTextChannel then return end
@@ -466,7 +468,7 @@ return function(p1)
 		if not Success or type(Result) ~= "string" or Result == "" then
 			Result = p4
 		end
-		WriteVirtualSystemMessageModule(Data1, {
+		WriteVirtualSystemMessageModule(config2, {
 			channelName = "RBXGeneral",
 			metadata = "Roblox.ChatEnabled.Info",
 			text = Result,
@@ -522,7 +524,7 @@ return function(p1)
 			end
 		end)
 	end
-	local Map = {
+	local config3 = {
 		[Enum.TextChatMessageStatus.Floodchecked] = {
 			key = "CoreScripts.TextChat.MessageStatus.Warning.Floodchecked",
 			metadata = "Roblox.MessageStatus.Warning.Floodchecked"
@@ -549,15 +551,15 @@ return function(p1)
 		}
 	}
 	
-	local function processHistoricalMessage(TextChatMessage, ChildName, p2) --[[ Line: 625 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p2, p3, p4)
 		-- upvalues: LocalPlayer (copy), MessagesStoreModule (copy)
-		MessagesStoreModule.handleIncomingOrOutgoingMessage(TextChatMessage, LocalPlayer ~= nil and (TextChatMessage.TextSource ~= nil and TextChatMessage.TextSource.UserId == LocalPlayer.UserId), ChildName, p2, true)
+		MessagesStoreModule.handleIncomingOrOutgoingMessage(p2, LocalPlayer ~= nil and (p2.TextSource ~= nil and p2.TextSource.UserId == LocalPlayer.UserId), p3, p4, true)
 	end
 	
-	local function _processIncomingMessageCore(TextChatMessage, ChildName, IsUniverseChat)
-		-- upvalues: FFlagExpChatRenderHistoricalMessages (upval), IsHistoricalMessageModule (upval), LocalPlayer (copy), MessagesStoreModule (copy), ShouldSkipHistoricalMessageModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), SelectSelectedTabNameModule (upval), StoreModule (copy), ReportMessageReceivedModule (upval), HandleChannelWelcomeMessageModule (upval), showWelcomeSystemMessage (copy), ExpChatOnlyWakeTextForSelectedTab (upval), IsMessageForOpenChannelModule (upval), GetTransparencyStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), MarkChannelUnreadForIncomingMessageModule (upval), Map (copy), FFlagExpChatDictationStopOnRateLimitModule (upval), DictationRateLimitModule (upval), JoinResult (ref), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (upval), ShouldSuppressUnreadForTabMetadataModule (upval), MarkChannelUnreadForSystemMessageModule (upval), TextChatService1 (copy), SanitizeForRichTextModule (upval), DisplaySystemMessageModule (upval), ShouldSendHighFrequencyTelemetryModule (upval), ExpChatMessageResponseUserSamplePermyriad (upval), Analytics (upval), Data (upval), processHistoricalMessage (copy)
+	local function _processIncomingMessageCore(TextChatMessage, ChannelNameOverride, IsUniverseChat)
+		-- upvalues: FFlagExpChatRenderHistoricalMessages (upval), IsHistoricalMessageModule (upval), LocalPlayer (copy), MessagesStoreModule (copy), ShouldSkipHistoricalMessageModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), SelectSelectedTabNameModule (upval), StoreModule (copy), ReportMessageReceivedModule (upval), HandleChannelWelcomeMessageModule (upval), showWelcomeSystemMessage (copy), ExpChatOnlyWakeTextForSelectedTab (upval), IsMessageForOpenChannelModule (upval), GetTransparencyStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), MarkChannelUnreadForIncomingMessageModule (upval), config3 (copy), FFlagExpChatDictationStopOnRateLimitModule (upval), DictationRateLimitModule (upval), JoinResult (ref), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (upval), ShouldSuppressUnreadForTabMetadataModule (upval), MarkChannelUnreadForSystemMessageModule (upval), TextChatService1 (copy), SanitizeForRichTextModule (upval), DisplaySystemMessageModule (upval), ShouldSendHighFrequencyTelemetryModule (upval), ExpChatMessageResponseUserSamplePermyriad (upval), Analytics (upval), config (upval)
 		if FFlagExpChatRenderHistoricalMessages and IsHistoricalMessageModule(TextChatMessage) then
-			processHistoricalMessage(TextChatMessage, ChildName, IsUniverseChat)
+			MessagesStoreModule.handleIncomingOrOutgoingMessage(TextChatMessage, LocalPlayer ~= nil and (TextChatMessage.TextSource ~= nil and TextChatMessage.TextSource.UserId == LocalPlayer.UserId), ChannelNameOverride, IsUniverseChat, true)
 			
 			return
 		end
@@ -583,18 +585,18 @@ return function(p1)
 			end
 		end
 		local IsUserIdMatch: boolean = LocalPlayer and (TextChatMessage.TextSource and TextChatMessage.TextSource.UserId == LocalPlayer.UserId)
-		local NoExpChatOnlyWakeTextForSelectedTab = not ExpChatOnlyWakeTextForSelectedTab or IsMessageForOpenChannelModule(StoreModule:getState(), TextChatMessage, ChildName)
-		MessagesStoreModule.handleIncomingOrOutgoingMessage(TextChatMessage, IsUserIdMatch, ChildName, IsUniverseChat)
+		local NoExpChatOnlyWakeTextForSelectedTab = not ExpChatOnlyWakeTextForSelectedTab or IsMessageForOpenChannelModule(StoreModule:getState(), TextChatMessage, ChannelNameOverride)
+		MessagesStoreModule.handleIncomingOrOutgoingMessage(TextChatMessage, IsUserIdMatch, ChannelNameOverride, IsUniverseChat)
 		
 		if NoExpChatOnlyWakeTextForSelectedTab then
 			GetTransparencyStoreModule(false).resetTextTransparency()
 		end
 		if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule then
-			ChannelTabsStoreModule.handleIncomingOrOutgoingMessage(TextChatMessage, IsUserIdMatch, ChildName)
+			ChannelTabsStoreModule.handleIncomingOrOutgoingMessage(TextChatMessage, IsUserIdMatch, ChannelNameOverride)
 		elseif FFlagExpChatUnreadTabIndicatorV2WindowModule then
-			StoreModule:dispatch(MarkChannelUnreadForIncomingMessageModule(TextChatMessage, IsUserIdMatch, ChildName, IsUniverseChat))
+			StoreModule:dispatch(MarkChannelUnreadForIncomingMessageModule(TextChatMessage, IsUserIdMatch, ChannelNameOverride, IsUniverseChat))
 		end
-		local Entry = Map[TextChatMessage.Status]
+		local Entry = config3[TextChatMessage.Status]
 		local v1 = nil
 		
 		if FFlagExpChatDictationStopOnRateLimitModule and DictationRateLimitModule.onIncomingMessage(TextChatMessage, LocalPlayer and LocalPlayer.UserId) then
@@ -623,22 +625,22 @@ return function(p1)
 					return JoinResult.translator:FormatByKey(Entry.key)
 				end)
 			end
-			if ChildName and (Success and (Result and Result ~= "")) then
-				MessagesStoreModule.addSystemMessage(Result, ChildName, if GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() then Entry.metadata else nil)
+			if ChannelNameOverride and (Success and (Result and Result ~= "")) then
+				MessagesStoreModule.addSystemMessage(Result, ChannelNameOverride, if GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() then Entry.metadata else nil)
 				
 				if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule and (not GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() or not ShouldSuppressUnreadForTabMetadataModule(Entry.metadata)) then
-					ChannelTabsStoreModule.markChannelUnread(ChildName)
+					ChannelTabsStoreModule.markChannelUnread(ChannelNameOverride)
 				elseif FFlagExpChatUnreadTabIndicatorV2WindowModule then
-					StoreModule:dispatch(MarkChannelUnreadForSystemMessageModule(Result, ChildName, if GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() then Entry.metadata else nil))
+					StoreModule:dispatch(MarkChannelUnreadForSystemMessageModule(Result, ChannelNameOverride, if GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() then Entry.metadata else nil))
 				end
 			else
 				local DefaultSystemTextChannel = JoinResult.defaultSystemTextChannel
 				
-				if ChildName then
-					local ChildName1 = TextChatService1:FindFirstChild(ChildName)
+				if ChannelNameOverride then
+					local ChannelNameOverride1 = TextChatService1:FindFirstChild(ChannelNameOverride)
 					
-					if ChildName1 and ChildName1:IsA("TextChannel") then
-						DefaultSystemTextChannel = ChildName1
+					if ChannelNameOverride1 and ChannelNameOverride1:IsA("TextChannel") then
+						DefaultSystemTextChannel = ChannelNameOverride1
 					end
 				end
 				if FFlagExpChatDictationStopOnRateLimitModule then
@@ -653,7 +655,7 @@ return function(p1)
 			end
 		end
 		if ShouldSendHighFrequencyTelemetryModule(ExpChatMessageResponseUserSamplePermyriad) then
-			Analytics:TelemetryLogEvent(Data, { messageStatus = TextChatMessage.Status.Name }, {
+			Analytics:TelemetryLogEvent(config, { messageStatus = TextChatMessage.Status.Name }, {
 				Enum.TelemetryStandardizedField.AddOsInfo,
 				Enum.TelemetryStandardizedField.AddUniverseId,
 				Enum.TelemetryStandardizedField.AddPlaceId
@@ -661,18 +663,18 @@ return function(p1)
 		end
 	end
 	
-	local function processIncomingMessage(TextChatMessage, ChildName) --[[ Line: 804 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p2, ChildName)
 		-- upvalues: _processIncomingMessageCore (copy)
-		_processIncomingMessageCore(TextChatMessage, ChildName, nil)
+		_processIncomingMessageCore(p2, ChildName, nil)
 	end
 	
-	local function processIncomingMessageWithOptions(TextChatMessage, p2) --[[ Line: 810 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p2, p3)
 		-- upvalues: _processIncomingMessageCore (copy)
-		_processIncomingMessageCore(TextChatMessage, p2 and p2.channelNameOverride, p2 and p2.isUniverseChat)
+		_processIncomingMessageCore(p2, p3 and p3.channelNameOverride, p3 and p3.isUniverseChat)
 	end
 	
 	local function handleMessageReceived(p2)
-		-- upvalues: StoreModule (copy), TextChannelCreatedFunction (upval), TextChatService1 (copy), GetNameColorModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), Players (upval), ExpChatRemoveSpaceFromTeamPrefix (upval), LocalPlayer (copy), GetOtherDisplayNameInWhisperChannelModule (upval), JoinResult (ref), ShouldSkipHistoricalMessageModule (upval), FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), _processIncomingMessageCore (copy), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), SelectSelectedTabNameModule (upval), ReportMessageReceivedModule (upval), HandleChannelWelcomeMessageModule (upval), showWelcomeSystemMessage (copy), MessagesStoreModule (copy), GetTransparencyStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), MarkChannelUnreadForIncomingMessageModule (upval), FFlagExpChatDictationStopOnRateLimitModule (upval), DictationRateLimitModule (upval), SanitizeForRichTextModule (upval), DisplaySystemMessageModule (upval), ShouldSendHighFrequencyTelemetryModule (upval), ExpChatMessageResponseUserSamplePermyriad (upval), Analytics (upval), Data (upval), processIncomingMessage (copy)
+		-- upvalues: StoreModule (copy), TextChannelCreatedFunction (upval), TextChatService1 (copy), GetNameColorModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), Players (upval), ExpChatRemoveSpaceFromTeamPrefix (upval), LocalPlayer (copy), GetOtherDisplayNameInWhisperChannelModule (upval), JoinResult (ref), ShouldSkipHistoricalMessageModule (upval), FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), _processIncomingMessageCore (copy), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), SelectSelectedTabNameModule (upval), ReportMessageReceivedModule (upval), HandleChannelWelcomeMessageModule (upval), showWelcomeSystemMessage (copy), MessagesStoreModule (copy), GetTransparencyStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), MarkChannelUnreadForIncomingMessageModule (upval), FFlagExpChatDictationStopOnRateLimitModule (upval), DictationRateLimitModule (upval), SanitizeForRichTextModule (upval), DisplaySystemMessageModule (upval), ShouldSendHighFrequencyTelemetryModule (upval), ExpChatMessageResponseUserSamplePermyriad (upval), Analytics (upval), config (upval)
 		StoreModule:dispatch(TextChannelCreatedFunction(p2))
 		local Enabled = false
 		local ChannelTabsConfiguration = TextChatService1:FindFirstChildOfClass("ChannelTabsConfiguration")
@@ -689,8 +691,7 @@ return function(p1)
 					local NameColorModule = GetNameColorModule(TextChatMessage.TextSource.UserId)
 					
 					if not TextChatMessage.ChatWindowMessageProperties then
-						local PrefixTextInternal = if GetFFlagExpChatProtectedChatInternalAPIsFunction() then TextChatMessage.PrefixTextInternal else TextChatMessage.PrefixText
-						TextChatMessageProperties.PrefixText = string.format("<font color=\"#%s\">%s</font>", NameColorModule:ToHex(), PrefixTextInternal)
+						TextChatMessageProperties.PrefixText = string.format("<font color=\"#%s\">%s</font>", NameColorModule:ToHex(), if GetFFlagExpChatProtectedChatInternalAPIsFunction() then TextChatMessage.PrefixTextInternal else TextChatMessage.PrefixText)
 					end
 				end
 				return TextChatMessageProperties
@@ -734,13 +735,13 @@ return function(p1)
 			end
 		end
 		p2.MessageReceived:Connect(function(TextChatMessage)
-			-- upvalues: ShouldSkipHistoricalMessageModule (upval), FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), _processIncomingMessageCore (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), LocalPlayer (upval), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), SelectSelectedTabNameModule (upval), StoreModule (upval), ReportMessageReceivedModule (upval), HandleChannelWelcomeMessageModule (upval), showWelcomeSystemMessage (upval), MessagesStoreModule (upval), GetTransparencyStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (upval), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), MarkChannelUnreadForIncomingMessageModule (upval), FFlagExpChatDictationStopOnRateLimitModule (upval), DictationRateLimitModule (upval), JoinResult (upval), SanitizeForRichTextModule (upval), DisplaySystemMessageModule (upval), ShouldSendHighFrequencyTelemetryModule (upval), ExpChatMessageResponseUserSamplePermyriad (upval), Analytics (upval), Data (upval), processIncomingMessage (upval)
+			-- upvalues: ShouldSkipHistoricalMessageModule (upval), FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), _processIncomingMessageCore (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), LocalPlayer (upval), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), SelectSelectedTabNameModule (upval), StoreModule (upval), ReportMessageReceivedModule (upval), HandleChannelWelcomeMessageModule (upval), showWelcomeSystemMessage (upval), MessagesStoreModule (upval), GetTransparencyStoreModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (upval), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), MarkChannelUnreadForIncomingMessageModule (upval), FFlagExpChatDictationStopOnRateLimitModule (upval), DictationRateLimitModule (upval), JoinResult (upval), SanitizeForRichTextModule (upval), DisplaySystemMessageModule (upval), ShouldSendHighFrequencyTelemetryModule (upval), ExpChatMessageResponseUserSamplePermyriad (upval), Analytics (upval), config (upval)
 			if ShouldSkipHistoricalMessageModule(TextChatMessage) then return end
 			if FFlagExpChatDictationContinuousSafetyReminder then
 				DictationSafetyReminderModule.onIncomingMessage(TextChatMessage)
 			end
 			if GetFFlagTextChatEnableUniverseChatTabsFunction() then
-				processIncomingMessage(TextChatMessage, nil)
+				_processIncomingMessageCore(TextChatMessage, nil, nil)
 				
 				return
 			end
@@ -804,7 +805,7 @@ return function(p1)
 				DisplaySystemMessageModule("CoreScripts.TextChat.MessageStatus.Warning.Unknown", nil, "Roblox.MessageStatus.Warning.Unknown", JoinResult.translator, JoinResult.defaultSystemTextChannel)
 			end
 			if ShouldSendHighFrequencyTelemetryModule(ExpChatMessageResponseUserSamplePermyriad) then
-				Analytics:TelemetryLogEvent(Data, { messageStatus = TextChatMessage.Status.Name }, {
+				Analytics:TelemetryLogEvent(config, { messageStatus = TextChatMessage.Status.Name }, {
 					Enum.TelemetryStandardizedField.AddOsInfo,
 					Enum.TelemetryStandardizedField.AddUniverseId,
 					Enum.TelemetryStandardizedField.AddPlaceId
@@ -813,7 +814,7 @@ return function(p1)
 		end)
 	end
 	
-	local function watchTextChatCommand(Prompt)
+	local _ = function(Prompt)
 		-- upvalues: Analytics (upval)
 		Prompt.Triggered:Connect(function()
 			-- upvalues: Analytics (upval), Prompt (copy)
@@ -821,26 +822,28 @@ return function(p1)
 		end)
 	end
 	
-	for _, Descendant in pairs(TextChatService1:GetDescendants()) do
-		if Descendant:IsA("TextChannel") then
-			handleMessageReceived(Descendant)
-		elseif Descendant:IsA("TextChatCommand") then
-			Descendant.Triggered:Connect(function()
-				-- upvalues: Analytics (upval), Descendant (copy)
-				Analytics.FireClientAnalyticsWithEventName("CommandSent", { commandName = Descendant.Name })
+	for _, descendant in pairs(TextChatService1:GetDescendants()) do
+		if descendant:IsA("TextChannel") then
+			handleMessageReceived(descendant)
+		elseif descendant:IsA("TextChatCommand") then
+			descendant.Triggered:Connect(function()
+				-- upvalues: Analytics (upval), descendant (copy)
+				Analytics.FireClientAnalyticsWithEventName("CommandSent", { commandName = descendant.Name })
 			end)
 		end
 	end
 	local IsEnabled = false
 	local Flag = false
-	local T = {}
+	local t = {}
 	local Flag1 = false
 	
-	local function tryLogExposureNewSystemMessages()
+	local _ = function()
 		-- upvalues: ExpChatNewSystemMessagesExperimentation (upval), Flag1 (ref)
 		if ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and not Flag1 then
 			Flag1 = true
 			ExpChatNewSystemMessagesExperimentation.logExposure()
+			
+			return
 		end
 	end
 	
@@ -850,12 +853,12 @@ return function(p1)
 	end
 	
 	local function tryShowSummarySystemMessageOnChannel(TextChannel)
-		-- upvalues: IsEnabled (ref), T (copy), ExpChatNewSystemMessagesExperimentation (upval), Flag1 (ref), HasMessagesStoreModule (copy), JoinResult (ref), WriteVirtualSystemMessageModule (upval), Data1 (copy), postProcessSummarySystemMessage (copy), DisplaySystemMessageModule (upval)
+		-- upvalues: IsEnabled (ref), t (copy), ExpChatNewSystemMessagesExperimentation (upval), Flag1 (ref), HasMessagesStoreModule (copy), JoinResult (ref), WriteVirtualSystemMessageModule (upval), config2 (copy), postProcessSummarySystemMessage (copy), DisplaySystemMessageModule (upval)
 		if not TextChannel then return end
 		if not IsEnabled then return end
-		if T[TextChannel.Name] then return end
+		if t[TextChannel.Name] then return end
 		if TextChannel.Name ~= "RBXGeneral" then return end
-		T[TextChannel.Name] = true
+		t[TextChannel.Name] = true
 		
 		if ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and not Flag1 then
 			Flag1 = true
@@ -877,7 +880,7 @@ return function(p1)
 		if not Success or type(Result) ~= "string" or Result == "" then
 			Result = RobloxSummarizesMessagesFromPlayersOfAllAges
 		end
-		WriteVirtualSystemMessageModule(Data1, {
+		WriteVirtualSystemMessageModule(config2, {
 			metadata = "Roblox.Summary.Info",
 			text = Result,
 			channelName = TextChannel.Name,
@@ -889,9 +892,10 @@ return function(p1)
 	local function tryAddThirdPartySummaryGlobalSystemMessage()
 		-- upvalues: Flag (ref), IsEnabled (ref), FFlagExpChatEnableGlobalChatSummarySystemMessageModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), TextChatService1 (copy), JoinResult (ref), ExpChatSuppressGlobalSummaryTabUnread (upval), MessagesStoreModule (copy), postProcessSummarySystemMessage (copy)
 		if not Flag and IsEnabled and FFlagExpChatEnableGlobalChatSummarySystemMessageModule and GetFFlagTextChatEnableUniverseChatTabsFunction() and TextChatService1:HasAllocatedUniverseChatContext("global") then
-			local CoreScriptsTextChatChatWindowSummarySystemMessage = JoinResult.translator:FormatByKey("CoreScripts.TextChat.ChatWindow.SummarySystemMessage")
 			Flag = true
-			MessagesStoreModule.addSystemMessage(CoreScriptsTextChatChatWindowSummarySystemMessage, "RBXGlobal", if ExpChatSuppressGlobalSummaryTabUnread then "Roblox.Summary.GlobalChat" else nil, postProcessSummarySystemMessage)
+			MessagesStoreModule.addSystemMessage(JoinResult.translator:FormatByKey("CoreScripts.TextChat.ChatWindow.SummarySystemMessage"), "RBXGlobal", if ExpChatSuppressGlobalSummaryTabUnread then "Roblox.Summary.GlobalChat" else nil, postProcessSummarySystemMessage)
+			
+			return
 		end
 	end
 	
@@ -902,6 +906,8 @@ return function(p1)
 			
 			if FFlagEnableInExpChatSummaryOnLuaModule and FFlagEnableClientSummarySystemMessageOnLua then
 				tryShowSummarySystemMessageOnChannel(Descendant)
+				
+				return
 			end
 		elseif Descendant:IsA("TextChatCommand") then
 			Descendant.Triggered:Connect(function()
@@ -923,7 +929,7 @@ return function(p1)
 	
 	if FFlagEnableInExpChatSummaryOnLuaModule then
 		TextChatService1.ChatActionReceived:Connect(function(ChatActionMessage)
-			-- upvalues: GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), TextChatMessageChatActionTypeModule (upval), FFlagEnableGlobalChat3pSummaryLuaAppsModule (upval), _processIncomingMessageCore (copy), processIncomingMessageWithOptions (copy), processIncomingMessage (copy)
+			-- upvalues: GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), TextChatMessageChatActionTypeModule (upval), FFlagEnableGlobalChat3pSummaryLuaAppsModule (upval), _processIncomingMessageCore (copy)
 			if GetFFlagExpChatProtectedChatInternalAPIsFunction() then
 				NewResult:debug("Incoming ChatActionReceived ChatActionType: {}, TextInternal: {}", ChatActionMessage.ChatActionType, ChatActionMessage.TextInternal)
 			else
@@ -936,9 +942,11 @@ return function(p1)
 			end
 			if FFlagEnableGlobalChat3pSummaryLuaAppsModule then
 				local Config = if ChatActionMessage.TextChannel == nil then { channelNameOverride = "RBXGlobal", isUniverseChat = true } else nil
-				processIncomingMessageWithOptions(ChatActionMessage, Config)
+				_processIncomingMessageCore(ChatActionMessage, Config and Config.channelNameOverride, Config and Config.isUniverseChat)
+				
+				return
 			else
-				processIncomingMessage(ChatActionMessage, nil)
+				_processIncomingMessageCore(ChatActionMessage, nil, nil)
 			end
 		end)
 	end
@@ -973,9 +981,9 @@ return function(p1)
 							IsEnabled = p3 == "Enabled"
 							
 							if IsEnabled then
-								for _, TextChannel in TextChatService1:GetDescendants() do
-									if TextChannel:IsA("TextChannel") then
-										tryShowSummarySystemMessageOnChannel(TextChannel)
+								for _, TextChannel1 in TextChatService1:GetDescendants() do
+									if TextChannel1:IsA("TextChannel") then
+										tryShowSummarySystemMessageOnChannel(TextChannel1)
 									end
 								end
 								tryAddThirdPartySummaryGlobalSystemMessage()
@@ -989,19 +997,19 @@ return function(p1)
 	local function markChannelsUnreadForKeptHistory(p2)
 		-- upvalues: MessagesStoreModule (copy), GetChannelsWithKeptHistoryModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), StoreModule (copy), MarkChannelUnreadForIncomingMessageModule (upval)
 		local GetHistoricalWindowMessageCountFunction = MessagesStoreModule.getHistoricalWindowMessageCount
-		
-		for i, Value in GetChannelsWithKeptHistoryModule(p2, if GetHistoricalWindowMessageCountFunction then GetHistoricalWindowMessageCountFunction(false) else 0) do
+		local HistoricalWindowMessageCount = if GetHistoricalWindowMessageCountFunction then GetHistoricalWindowMessageCountFunction(false) else 0
+		for i, value in GetChannelsWithKeptHistoryModule(p2, HistoricalWindowMessageCount) do
 			if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule then
 				ChannelTabsStoreModule.markChannelUnread(i)
 			elseif FFlagExpChatUnreadTabIndicatorV2WindowModule then
-				StoreModule:dispatch(MarkChannelUnreadForIncomingMessageModule(Value, false))
+				StoreModule:dispatch(MarkChannelUnreadForIncomingMessageModule(value, false))
 			end
 		end
 	end
 	
 	if FFlagExpChatRenderHistoricalMessages then
 		WhenFirstTrueModule(MessagesStoreModule.getCanLocalUserChat, function()
-			-- upvalues: FFlagExpChatReportHistoryReplayed (upval), CreateHistoryReplayReporterModule (upval), MessagesStoreModule (copy), ConnectHistoryReplayModule (upval), LocalPlayer (copy), FFlagExpChatHistoricalMessagesUnibarUnread (upval), markChannelsUnreadForKeptHistory (copy), processHistoricalMessage (copy)
+			-- upvalues: FFlagExpChatReportHistoryReplayed (upval), CreateHistoryReplayReporterModule (upval), MessagesStoreModule (copy), ConnectHistoryReplayModule (upval), LocalPlayer (copy), FFlagExpChatHistoricalMessagesUnibarUnread (upval), markChannelsUnreadForKeptHistory (copy)
 			local HistoryReplayReporterModule = if FFlagExpChatReportHistoryReplayed then CreateHistoryReplayReporterModule({
 				getHistoricalCount = if MessagesStoreModule.getHistoricalWindowMessageCount then function()
 					-- upvalues: MessagesStoreModule (upval)
@@ -1009,11 +1017,11 @@ return function(p1)
 				end else nil
 			}) else nil
 			ConnectHistoryReplayModule(function(p3)
-				-- upvalues: MessagesStoreModule (upval), LocalPlayer (upval), FFlagExpChatHistoricalMessagesUnibarUnread (upval), markChannelsUnreadForKeptHistory (upval), HistoryReplayReporterModule (copy), processHistoricalMessage (upval)
+				-- upvalues: MessagesStoreModule (upval), LocalPlayer (upval), FFlagExpChatHistoricalMessagesUnibarUnread (upval), markChannelsUnreadForKeptHistory (upval), HistoryReplayReporterModule (copy)
 				MessagesStoreModule.batchWrites(function()
-					-- upvalues: p3 (copy), LocalPlayer (upval), MessagesStoreModule (upval), processHistoricalMessage (upval)
-					for _, Value in p3 do
-						processHistoricalMessage(Value, nil, nil)
+					-- upvalues: p3 (copy), LocalPlayer (upval), MessagesStoreModule (upval)
+					for _, value in p3 do
+						MessagesStoreModule.handleIncomingOrOutgoingMessage(value, LocalPlayer ~= nil and (value.TextSource ~= nil and value.TextSource.UserId == LocalPlayer.UserId), nil, nil, true)
 					end
 				end)
 				
@@ -1058,7 +1066,7 @@ return function(p1)
 		end
 	end)
 	
-	local function connectSendingUniverseChatMessage() --[[ Line: 1388 | Recovered 1 call inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (upval), TextChatService1 (copy), FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderModule (upval), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), SelectSelectedTabNameModule (upval), StoreModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), LocalPlayer (copy), HandleChannelWelcomeMessageModule (upval), showWelcomeSystemMessage (copy), FFlagExpChatGlobalTabDefaultModule (upval), MessagesStoreModule (copy), FFlagExpChatFixOutgoingUniverseChatBubbleModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), Analytics (upval), CountParticipantsInTextChannelFunction (upval)
 		if GetFFlagTextChatEnableUniverseChatTabsFunction() then
 			TextChatService1.SendingUniverseChatMessage:Connect(function(TextChatMessage)
@@ -1099,47 +1107,87 @@ return function(p1)
 					})
 				end
 			end)
+			
+			return
 		end
 	end
 	
-	
-	connectSendingUniverseChatMessage()
+	if GetFFlagTextChatEnableUniverseChatTabsFunction() then
+		TextChatService1.SendingUniverseChatMessage:Connect(function(TextChatMessage)
+			-- upvalues: FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderModule (upval), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), SelectSelectedTabNameModule (upval), StoreModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), NewResult (upval), LocalPlayer (copy), HandleChannelWelcomeMessageModule (upval), showWelcomeSystemMessage (copy), TextChatService1 (copy), FFlagExpChatGlobalTabDefaultModule (upval), MessagesStoreModule (copy), FFlagExpChatFixOutgoingUniverseChatBubbleModule (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), Analytics (upval), CountParticipantsInTextChannelFunction (upval)
+			if FFlagExpChatDictationContinuousSafetyReminder then
+				DictationSafetyReminderModule.onOutgoingMessage(TextChatMessage)
+			end
+			ExpChatPerfTracker.start(ExpChatPerfTracker.Events.MessageSendToWindowRenderInterval, { messageId = TextChatMessage.MessageId }, if FFlagExpChatPerfTrackerTabName then {
+				tabName = SelectSelectedTabNameModule(StoreModule:getState())
+			} else nil)
+			
+			if GetFFlagExpChatProtectedChatInternalAPIsFunction() then
+				NewResult:debug("Outgoing SendingMessage Status: {} TextInternal: {}", TextChatMessage.Status.Name, TextChatMessage.TextInternal)
+			else
+				NewResult:debug("Outgoing SendingMessage Status: {} Text: {}", TextChatMessage.Status.Name, TextChatMessage.Text)
+			end
+			if LocalPlayer then
+				local HandleChannelWelcomeMessageModuleResult = HandleChannelWelcomeMessageModule(TextChatMessage, LocalPlayer)
+				
+				if HandleChannelWelcomeMessageModuleResult and HandleChannelWelcomeMessageModuleResult.key then
+					showWelcomeSystemMessage(HandleChannelWelcomeMessageModuleResult, TextChatMessage.TextChannel)
+				end
+			end
+			local ChatInputBarConfiguration = TextChatService1:FindFirstChildOfClass("ChatInputBarConfiguration")
+			local TargetTextChannel = ChatInputBarConfiguration and ChatInputBarConfiguration.TargetTextChannel
+			local RBXGlobal = if FFlagExpChatGlobalTabDefaultModule and SelectSelectedTabNameModule(StoreModule:getState()) == "RBXGlobal" then "RBXGlobal" elseif TargetTextChannel then nil else "RBXGlobal"
+			MessagesStoreModule.handleIncomingOrOutgoingMessage(TextChatMessage, true, RBXGlobal, if FFlagExpChatFixOutgoingUniverseChatBubbleModule then true else nil)
+			
+			if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule then
+				ChannelTabsStoreModule.handleIncomingOrOutgoingMessage(TextChatMessage, true, RBXGlobal)
+			end
+			local TextChannel = TextChatMessage.TextChannel
+			
+			if TextChannel then
+				Analytics.FireClientAnalyticsWithEventName("MessageSent", {
+					channelName = TextChannel.Name,
+					totalParticipants = CountParticipantsInTextChannelFunction(TextChannel)
+				})
+			end
+		end)
+	end
 	if FFlagExpChatStickyTabs then
 		StickyTabObserverModule:start(StoreModule)
 	end
-	local function isInstanceALocalTextChannelParticipant(TextSource): boolean --[[ Line: 1459 | Recovered 4 calls inlined by the compiler ]]
+	local _ = function(TextSource): boolean
 		-- upvalues: Players (upval)
 		return TextSource and (TextSource:IsA("TextSource") and (Players.LocalPlayer and Players.LocalPlayer.UserId == TextSource.UserId))
 	end
 	
-	local function getChannelTabIndex(Name): number --[[ Line: 1466 | Recovered 1 call inlined by the compiler ]]
-		return if Name == "RBXGeneral" then 1 elseif Name == "RBXGlobal" then 2 else 3
+	local _ = function(p3): number
+		return if p3 == "RBXGeneral" then 1 elseif p3 == "RBXGlobal" then 2 else 3
 	end
 	
-	for _, Descendant1 in pairs(TextChatService1:GetDescendants()) do
-		if Descendant1.Parent and Descendant1.Parent:IsA("TextChannel") and isInstanceALocalTextChannelParticipant(Descendant1) then
+	for _, descendant1 in pairs(TextChatService1:GetDescendants()) do
+		if descendant1.Parent and descendant1.Parent:IsA("TextChannel") and (descendant1 and (descendant1:IsA("TextSource") and (Players.LocalPlayer and Players.LocalPlayer.UserId == descendant1.UserId))) then
 			if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule then
-				ChannelTabsStoreModule.handleLocalTextChannelParticipantAdded(Descendant1.Parent)
+				ChannelTabsStoreModule.handleLocalTextChannelParticipantAdded(descendant1.Parent)
 			else
-				StoreModule:dispatch(LocalTextChannelParticipantAddedModule(Descendant1.Parent))
+				StoreModule:dispatch(LocalTextChannelParticipantAddedModule(descendant1.Parent))
 			end
 		end
-		if Descendant1:IsA("TextChannel") then
-			Descendant1.DescendantRemoving:Connect(function(Descendant)
-				-- upvalues: Players (upval), StoreModule (copy), LocalTextChannelParticipantRemovedFunction (upval), Descendant1 (copy), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), isInstanceALocalTextChannelParticipant (copy)
-				if isInstanceALocalTextChannelParticipant(Descendant) then
-					StoreModule:dispatch(LocalTextChannelParticipantRemovedFunction(Descendant1))
+		if descendant1:IsA("TextChannel") then
+			descendant1.DescendantRemoving:Connect(function(Descendant)
+				-- upvalues: Players (upval), StoreModule (copy), LocalTextChannelParticipantRemovedFunction (upval), descendant1 (copy), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy)
+				if Descendant and (Descendant:IsA("TextSource") and (Players.LocalPlayer and Players.LocalPlayer.UserId == Descendant.UserId)) then
+					StoreModule:dispatch(LocalTextChannelParticipantRemovedFunction(descendant1))
 					
 					if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule then
-						ChannelTabsStoreModule.handleChannelRemoved(Descendant1.Name)
+						ChannelTabsStoreModule.handleChannelRemoved(descendant1.Name)
 					end
 				end
 			end)
 		end
 	end
 	TextChatService1.DescendantAdded:Connect(function(Descendant)
-		-- upvalues: Players (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), StoreModule (copy), LocalTextChannelParticipantAddedModule (upval), LocalTextChannelParticipantRemovedFunction (upval), isInstanceALocalTextChannelParticipant (copy)
-		if Descendant.Parent and Descendant.Parent:IsA("TextChannel") and isInstanceALocalTextChannelParticipant(Descendant) then
+		-- upvalues: Players (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), StoreModule (copy), LocalTextChannelParticipantAddedModule (upval), LocalTextChannelParticipantRemovedFunction (upval)
+		if Descendant.Parent and Descendant.Parent:IsA("TextChannel") and (Descendant and (Descendant:IsA("TextSource") and (Players.LocalPlayer and Players.LocalPlayer.UserId == Descendant.UserId))) then
 			if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule then
 				ChannelTabsStoreModule.handleLocalTextChannelParticipantAdded(Descendant.Parent)
 			else
@@ -1148,8 +1196,8 @@ return function(p1)
 		end
 		if Descendant:IsA("TextChannel") then
 			Descendant.DescendantRemoving:Connect(function(Descendant1)
-				-- upvalues: Players (upval), StoreModule (upval), LocalTextChannelParticipantRemovedFunction (upval), Descendant (copy), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (upval), isInstanceALocalTextChannelParticipant (upval)
-				if isInstanceALocalTextChannelParticipant(Descendant1) then
+				-- upvalues: Players (upval), StoreModule (upval), LocalTextChannelParticipantRemovedFunction (upval), Descendant (copy), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (upval)
+				if Descendant1 and (Descendant1:IsA("TextSource") and (Players.LocalPlayer and Players.LocalPlayer.UserId == Descendant1.UserId)) then
 					StoreModule:dispatch(LocalTextChannelParticipantRemovedFunction(Descendant))
 					
 					if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule then
@@ -1161,12 +1209,12 @@ return function(p1)
 	end)
 	
 	if GetFFlagTextChatEnableUniverseChatTabsFunction() then
-		local T1 = {}
+		local t1 = {}
 		
 		local function handleUniverseChatChannelAllocated(Context)
-			-- upvalues: T1 (copy), TextChatService1 (copy), FFlagExpChatUseUnifiedTooltipStore (upval), GetChatTooltipStoreModule (upval), FFlagExpChatGlobalTabDefaultModule (upval), ExpChatGlobalTabDefaultExperimentation (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), StoreModule (copy), UniverseChatChannelAddedModule (upval), IsGlobalTabFirstModule (upval), HasUserSelectedTabModule (upval), UniverseChatChannelSelectedFunction (upval), JoinResult (ref), GetGlobalWelcomeMessageKeyModule (upval), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (upval), MessagesStoreModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), MarkChannelUnreadForSystemMessageModule (upval), tryAddThirdPartySummaryGlobalSystemMessage (copy), getChannelTabIndex (copy)
-			if T1[Context] then return end
-			T1[Context] = true
+			-- upvalues: t1 (copy), TextChatService1 (copy), FFlagExpChatUseUnifiedTooltipStore (upval), GetChatTooltipStoreModule (upval), FFlagExpChatGlobalTabDefaultModule (upval), ExpChatGlobalTabDefaultExperimentation (upval), FFlagExpChatUseChannelTabsStore (upval), ChannelTabsStoreModule (copy), StoreModule (copy), UniverseChatChannelAddedModule (upval), IsGlobalTabFirstModule (upval), HasUserSelectedTabModule (upval), UniverseChatChannelSelectedFunction (upval), JoinResult (ref), GetGlobalWelcomeMessageKeyModule (upval), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (upval), MessagesStoreModule (copy), FFlagExpChatUnreadTabIndicatorV2WindowModule (upval), MarkChannelUnreadForSystemMessageModule (upval), tryAddThirdPartySummaryGlobalSystemMessage (copy)
+			if t1[Context] then return end
+			t1[Context] = true
 			local ChatWindowConfiguration = TextChatService1:FindFirstChildOfClass("ChatWindowConfiguration")
 			local ChatInputBarConfiguration = TextChatService1:FindFirstChildOfClass("ChatInputBarConfiguration")
 			local NoChatWindowConfiguration: boolean = not ChatWindowConfiguration or ChatWindowConfiguration.Enabled ~= false
@@ -1188,7 +1236,7 @@ return function(p1)
 			if FFlagExpChatUseChannelTabsStore and ChannelTabsStoreModule then
 				ChannelTabsStoreModule.addChannelTab({ type = "UniverseChat", name = Name }, nil)
 			else
-				StoreModule:dispatch(UniverseChatChannelAddedModule(Name, getChannelTabIndex(Name)))
+				StoreModule:dispatch(UniverseChatChannelAddedModule(Name, if Name == "RBXGeneral" then 1 elseif Name == "RBXGlobal" then 2 else 3))
 			end
 			if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() and Name == "RBXGlobal" and not HasUserSelectedTabModule(StoreModule) then
 				StoreModule:dispatch(UniverseChatChannelSelectedFunction(Name))
@@ -1200,11 +1248,7 @@ return function(p1)
 			if Name ~= "" then
 				local Success, Result = pcall(function()
 					-- upvalues: FFlagExpChatGlobalTabDefaultModule (upval), JoinResult (upval), GetGlobalWelcomeMessageKeyModule (upval)
-					if FFlagExpChatGlobalTabDefaultModule then
-						return JoinResult.translator:FormatByKey(GetGlobalWelcomeMessageKeyModule())
-					else
-						return JoinResult.translator:FormatByKey("CoreScripts.TextChat.ChatWindow.ChatEnabled.Global2")
-					end
+					return if FFlagExpChatGlobalTabDefaultModule then JoinResult.translator:FormatByKey(GetGlobalWelcomeMessageKeyModule()) else JoinResult.translator:FormatByKey("CoreScripts.TextChat.ChatWindow.ChatEnabled.Global2")
 				end)
 				
 				if Success and Result and Result ~= "" then
@@ -1228,13 +1272,15 @@ return function(p1)
 		end
 		TextChatService1.UniverseChatChannelAllocated:Connect(handleUniverseChatChannelAllocated)
 		TextChatService1.UniverseChatMessageReceived:Connect(function(TextChatMessage)
-			-- upvalues: FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderModule (upval), ShouldFilterGlobalMessageModule (upval), GetGlobalMutedUsersStoreModule (upval), LocalPlayer (copy), _processIncomingMessageCore (copy), processIncomingMessageWithOptions (copy)
+			-- upvalues: FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderModule (upval), ShouldFilterGlobalMessageModule (upval), GetGlobalMutedUsersStoreModule (upval), LocalPlayer (copy), _processIncomingMessageCore (copy)
 			if FFlagExpChatDictationContinuousSafetyReminder then
 				DictationSafetyReminderModule.onIncomingMessage(TextChatMessage)
 			end
 			if not ShouldFilterGlobalMessageModule(TextChatMessage, GetGlobalMutedUsersStoreModule(false), LocalPlayer and LocalPlayer.UserId) then
-				local Config = { channelNameOverride = "RBXGlobal", isUniverseChat = true }
-				processIncomingMessageWithOptions(TextChatMessage, Config)
+				local config = { channelNameOverride = "RBXGlobal", isUniverseChat = true }
+				_processIncomingMessageCore(TextChatMessage, config and config.channelNameOverride, config and config.isUniverseChat)
+				
+				return
 			end
 		end)
 	end
@@ -1303,19 +1349,19 @@ return function(p1)
 		return nil
 	end
 	
-	local T2 = {}
+	local t2 = {}
 	
 	local function setupTextChatCommands()
-		-- upvalues: Commands (upval), findCommandInstance (copy), T2 (copy), StoreModule (copy), Context (upval), DisplaySystemMessageModule (upval), JoinResult (ref), CommandAliasChangedFunction (upval)
-		for _, EnabledCommand in ipairs(Commands.enabledCommands) do
-			if EnabledCommand.clientRun then
-				local CommandInstance = findCommandInstance(EnabledCommand.name)
+		-- upvalues: Commands (upval), findCommandInstance (copy), t2 (copy), StoreModule (copy), Context (upval), DisplaySystemMessageModule (upval), JoinResult (ref), CommandAliasChangedFunction (upval)
+		for _, enabledCommand in ipairs(Commands.enabledCommands) do
+			if enabledCommand.clientRun then
+				local CommandInstance = findCommandInstance(enabledCommand.name)
 				
-				if CommandInstance and not T2[CommandInstance] then
-					T2[CommandInstance] = true
+				if CommandInstance and not t2[CommandInstance] then
+					t2[CommandInstance] = true
 					CommandInstance.Triggered:Connect(function(Player, ...)
-						-- upvalues: EnabledCommand (copy), StoreModule (upval), Context (upval), DisplaySystemMessageModule (upval), JoinResult (upval)
-						local ClientRunResult = EnabledCommand.clientRun(StoreModule, Player.UserId, (...), Context)
+						-- upvalues: enabledCommand (copy), StoreModule (upval), Context (upval), DisplaySystemMessageModule (upval), JoinResult (upval)
+						local ClientRunResult = enabledCommand.clientRun(StoreModule, Player.UserId, (...), Context)
 						
 						if ClientRunResult then
 							DisplaySystemMessageModule(ClientRunResult.key, ClientRunResult.args, ClientRunResult.metadata, JoinResult.translator, JoinResult.defaultSystemTextChannel)
@@ -1395,19 +1441,21 @@ return function(p1)
 		displayVirtualSystemMessage = if HasMessagesStoreModule then showVirtualChatEnabledSystemMessage else nil
 	})
 	
-	local function displayRegionUnavailableMessage() --[[ Line: 1866 | Recovered 1 call inlined by the compiler ]]
+	local function displayRegionUnavailableMessage()
 		-- upvalues: DisplaySystemMessageModule (upval), JoinResult (ref)
 		DisplaySystemMessageModule("CoreScripts.TextChat.ChatWindow.ChatDisabled.RegionUnavailable", nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, "You can only view system messages here. Chat is not available in your region.")
 	end
 	
 	local FFlagEnableClientSummarySystemMessageOnLua1 = FFlagExpChatMEUpdatedSystemMessageModule and (FFlagExpChatPresetChatEnabled and FFlagEnableClientSummarySystemMessageOnLua)
 	
-	local function displayQuickWordsMessageOr(p3, p4, p5)
+	local _ = function(p3, p4, p5)
 		-- upvalues: WhenPresetAccessKnownModule (upval), GetPresetChatStoreModule (upval), DisplaySystemMessageModule (upval), JoinResult (ref), PrefixWithPresetIconModule (upval)
 		WhenPresetAccessKnownModule(GetPresetChatStoreModule(false), function(p6)
 			-- upvalues: DisplaySystemMessageModule (upval), p3 (copy), JoinResult (upval), p4 (copy), PrefixWithPresetIconModule (upval), p5 (copy)
 			if p6 then
 				DisplaySystemMessageModule(p3, nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, p4, PrefixWithPresetIconModule)
+				
+				return
 			else
 				p5()
 			end
@@ -1419,12 +1467,14 @@ return function(p1)
 		ChatStatusStoreModule.setChatStatus(ChatAvailabilityStatus)
 		
 		if FFlagEnableClientSummarySystemMessageOnLua1 and ChatAvailabilityStatus == "GeoBlocked" then
-			local Str = "CoreScripts.TextChat.Description.UseQuickWordsChatIsntAvailableInYourRegion"
-			local Str1 = "Use Quick Words to coordinate gameplay. Chat isn’t available in your region."
+			local v1 = "CoreScripts.TextChat.Description.UseQuickWordsChatIsntAvailableInYourRegion"
+			local v2 = "Use Quick Words to coordinate gameplay. Chat isn’t available in your region."
 			WhenPresetAccessKnownModule(GetPresetChatStoreModule(false), function(p3)
-				-- upvalues: DisplaySystemMessageModule (upval), Str (copy), JoinResult (upval), Str1 (copy), PrefixWithPresetIconModule (upval), displayRegionUnavailableMessage (copy)
+				-- upvalues: DisplaySystemMessageModule (upval), v1 (copy), JoinResult (upval), v2 (copy), PrefixWithPresetIconModule (upval), displayRegionUnavailableMessage (copy)
 				if p3 then
-					DisplaySystemMessageModule(Str, nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, Str1, PrefixWithPresetIconModule)
+					DisplaySystemMessageModule(v1, nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, v2, PrefixWithPresetIconModule)
+					
+					return
 				else
 					displayRegionUnavailableMessage()
 				end
@@ -1433,7 +1483,7 @@ return function(p1)
 			return
 		end
 		if ChatAvailabilityStatus == "GeoBlocked" or ChatAvailabilityStatus ~= "Unknown" and IsChatRegionLockedModule() then
-			displayRegionUnavailableMessage()
+			DisplaySystemMessageModule("CoreScripts.TextChat.ChatWindow.ChatDisabled.RegionUnavailable", nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, "You can only view system messages here. Chat is not available in your region.")
 			
 			return
 		end
@@ -1448,18 +1498,24 @@ return function(p1)
 				ExpChatNewSystemMessagesExperimentation.logExposure()
 			end
 			DisplaySystemMessageModule(if ExpChatNewSystemMessagesExperimentation.getNewSystemMessagesEnabled() then "CoreScripts.TextChat.Description.TurnOnChatInSettings" else "CoreScripts.TextChat.ChatWindow.ChatDisabled.SettingOff", nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, if ExpChatNewSystemMessagesExperimentation.getNewSystemMessagesEnabled() then "Chat with people of similar age groups and trusted friends." else "You can only view system messages here. Update your Communication settings to turn on chat.")
+			
+			return
 		elseif ChatAvailabilityStatus == "SettingsDisabledVpc" then
 			if ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and not Flag1 then
 				Flag1 = true
 				ExpChatNewSystemMessagesExperimentation.logExposure()
 			end
 			DisplaySystemMessageModule(if ExpChatNewSystemMessagesExperimentation.getNewSystemMessagesEnabled() then "CoreScripts.TextChat.Description.AskYourParentForPermissionToChat" else "CoreScripts.TextChat.ChatWindow.ChatDisabled.AskForPermission", nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, if ExpChatNewSystemMessagesExperimentation.getNewSystemMessagesEnabled() then "Ask your parent for permission to chat in Privacy>Communication settings." else "You can only view system messages here. Ask your parent for permission to chat in Communication settings.")
+			
+			return
 		elseif ChatAvailabilityStatus == "AgeCheckVpc" then
 			if ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and not Flag1 then
 				Flag1 = true
 				ExpChatNewSystemMessagesExperimentation.logExposure()
 			end
 			DisplaySystemMessageModule(if ExpChatNewSystemMessagesExperimentation.getNewSystemMessagesEnabled() then "CoreScripts.TextChat.Description.AskYourParentForPermissionToChat" else "CoreScripts.TextChat.ChatWindow.ChatDisabled.AskForPermissionToAgeCheck", nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, if ExpChatNewSystemMessagesExperimentation.getNewSystemMessagesEnabled() then "Ask your parent for permission to chat in Privacy>Communication settings." else "You can only view system messages here. Ask your parent for permission to age check in Communication settings.")
+			
+			return
 		elseif (CanPlatformEnableChatModule() or ChatAvailabilityStatus ~= "AgeVerificationRequired") and ChatAvailabilityStatus ~= "IdVerificationRequired" then
 			if ChatAvailabilityStatus == "AgeVerificationRequired" then
 				if ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and ExpChatNewSystemMessagesExperimentation.isExperimentEnabled and not Flag1 then
@@ -1467,6 +1523,8 @@ return function(p1)
 					ExpChatNewSystemMessagesExperimentation.logExposure()
 				end
 				DisplaySystemMessageModule(if ExpChatNewSystemMessagesExperimentation.getNewSystemMessagesEnabled() then "CoreScripts.TextChat.Description.UnlockChatWithAnAgeCheck" else "CoreScripts.TextChat.ChatWindow.ChatDisabled.GetAnAgeCheck", nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, if ExpChatNewSystemMessagesExperimentation.getNewSystemMessagesEnabled() then "Unlock chat with an age check." else "You can only view system messages here. Get an age check to chat.")
+				
+				return
 			elseif FFlagExpChatRefactorEnabledMessageLogicModule and ChatAvailabilityStatus == "Enabled" then
 				coroutine.wrap(function()
 					-- upvalues: FStringExpChatChatWithTFAmpFeatureNameModule (upval), FStringExpChatChatWithTFAmpNameSpaceModule (upval), NewResult (upval), AmpApiProvider (upval), LocalPlayer (upval), AccessResponseEnum (upval), HasMessagesStoreModule (upval), showVirtualChatEnabledSystemMessage (upval), DisplaySystemMessageModule (upval), JoinResult (upval), CanOnlyChatInRegionModule (upval), ChatEnabledSystemMessageModuleResult (upval)
@@ -1488,28 +1546,44 @@ return function(p1)
 					if IsAccessMatch then
 						if HasMessagesStoreModule then
 							showVirtualChatEnabledSystemMessage("CoreScripts.TextChat.ChatWindow.ChatEnabled.ChatWithTF", nil, "Only your trusted friends can chat with you.")
+							
+							return
 						else
 							DisplaySystemMessageModule("CoreScripts.TextChat.ChatWindow.ChatEnabled.ChatWithTF", nil, "Roblox.ChatEnabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, "Only your trusted friends can chat with you.")
+							
+							return
 						end
 					elseif not CanOnlyChatInRegionModule() then
 						ChatEnabledSystemMessageModuleResult()
+						
+						return
 					else
 						if HasMessagesStoreModule then
 							showVirtualChatEnabledSystemMessage("CoreScripts.TextChat.ChatWindow.ChatEnabled.ChatInRegion", nil, "You can view system messages and chat with users in your region only.")
+							
+							return
 						else
 							DisplaySystemMessageModule("CoreScripts.TextChat.ChatWindow.ChatEnabled.ChatInRegion", nil, "Roblox.ChatEnabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, "You can view system messages and chat with users in your region only.")
 						end
 					end
 				end)()
+				
+				return
 			else
 				if ChatAvailabilityStatus == "EnabledBubble" or ChatAvailabilityStatus == "Enabled" and CanOnlyChatInRegionModule() then
 					if HasMessagesStoreModule then
 						showVirtualChatEnabledSystemMessage("CoreScripts.TextChat.ChatWindow.ChatEnabled.ChatInRegion", nil, "You can view system messages and chat with users in your region only.")
+						
+						return
 					else
 						DisplaySystemMessageModule("CoreScripts.TextChat.ChatWindow.ChatEnabled.ChatInRegion", nil, "Roblox.ChatEnabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, "You can view system messages and chat with users in your region only.")
+						
+						return
 					end
 				elseif ChatAvailabilityStatus == "Enabled" then
 					ChatEnabledSystemMessageModuleResult()
+					
+					return
 				else
 					if ChatAvailabilityStatus == "AllUsers" or ChatAvailabilityStatus == "NoOne" then
 						if getChatTranslationEnabled() then
@@ -1520,6 +1594,7 @@ return function(p1)
 					elseif ChatAvailabilityStatus == "Ineligible" or ChatAvailabilityStatus ~= "Unknown" then
 						DisplaySystemMessageModule("CoreScripts.TextChat.ChatWindow.ChatDisabled.OnlyViewSystemMessages", nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, "You can only view system messages here.")
 					end
+					return
 				end
 			end
 		else
@@ -1550,7 +1625,7 @@ return function(p1)
 		GetTransparencyStoreModule(false).resetTextTransparency()
 	end
 	
-	local function shouldConnectToUserMessageIntentSent() --[[ Line: 2174 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: FFlagExpChatEnableFOMOUpsellModule (upval), ShouldShowFOMOUpsellModule (upval), FFlagExpChatEnableCrossAgeChatActivityModule (upval), ShouldShowCrossAgeChatActivityModule (upval)
 		local ShouldShowFOMOUpsellModule1 = FFlagExpChatEnableFOMOUpsellModule and ShouldShowFOMOUpsellModule()
 		local ShouldShowCrossAgeChatActivityModule1 = FFlagExpChatEnableCrossAgeChatActivityModule and ShouldShowCrossAgeChatActivityModule()
@@ -1591,13 +1666,15 @@ return function(p1)
 		NewResult:debug("Local player's initial ChatAvailabilityStatus is {}", ChatAvailabilityStatus)
 		updateChatStatus(ChatAvailabilityStatus)
 		local UserMessageIntentSentConnection = nil
+		local ShouldShowFOMOUpsellModule1 = FFlagExpChatEnableFOMOUpsellModule and ShouldShowFOMOUpsellModule()
+		local ShouldShowCrossAgeChatActivityModule1 = FFlagExpChatEnableCrossAgeChatActivityModule and ShouldShowCrossAgeChatActivityModule()
 		
-		if shouldConnectToUserMessageIntentSent() then
+		if ShouldShowFOMOUpsellModule1 or ShouldShowCrossAgeChatActivityModule1 then
 			NewResult:debug("Connecting to UserMessageIntentSent")
 			UserMessageIntentSentConnection = TextChatService1.UserMessageIntentSent:Connect(handleUserMessageIntentSent)
 		end
 		LocalPlayer:GetPropertyChangedSignal("ChatAvailabilityStatus"):Connect(function()
-			-- upvalues: ChatAvailabilityStatus (ref), LocalPlayer (copy), NewResult (upval), updateChatStatus (copy), FFlagExpChatPresetChatEnabled (upval), FFlagExpChatPresetChatLoadTestEnabled (upval), IsUserChatEnabledModule (upval), InitializePresetChatModule (upval), GetPresetChatStoreModule (upval), FFlagExpChatEnableFOMOUpsellModule (upval), ShouldShowFOMOUpsellModule (upval), FFlagExpChatEnableCrossAgeChatActivityModule (upval), ShouldShowCrossAgeChatActivityModule (upval), UserMessageIntentSentConnection (ref), TextChatService1 (copy), handleUserMessageIntentSent (copy), FFlagExpChatClearHiddenMessagesPostAgeCheckModule (upval), MessagesStoreModule (copy), GetTransparencyStoreModule (upval), shouldConnectToUserMessageIntentSent (copy)
+			-- upvalues: ChatAvailabilityStatus (ref), LocalPlayer (copy), NewResult (upval), updateChatStatus (copy), FFlagExpChatPresetChatEnabled (upval), FFlagExpChatPresetChatLoadTestEnabled (upval), IsUserChatEnabledModule (upval), InitializePresetChatModule (upval), GetPresetChatStoreModule (upval), FFlagExpChatEnableFOMOUpsellModule (upval), ShouldShowFOMOUpsellModule (upval), FFlagExpChatEnableCrossAgeChatActivityModule (upval), ShouldShowCrossAgeChatActivityModule (upval), UserMessageIntentSentConnection (ref), TextChatService1 (copy), handleUserMessageIntentSent (copy), FFlagExpChatClearHiddenMessagesPostAgeCheckModule (upval), MessagesStoreModule (copy), GetTransparencyStoreModule (upval)
 			ChatAvailabilityStatus = LocalPlayer.ChatAvailabilityStatus
 			NewResult:debug("Local player's ChatAvailabilityStatus has changed to {}", ChatAvailabilityStatus)
 			updateChatStatus(ChatAvailabilityStatus)
@@ -1605,7 +1682,10 @@ return function(p1)
 			if (FFlagExpChatPresetChatEnabled or FFlagExpChatPresetChatLoadTestEnabled) and IsUserChatEnabledModule(ChatAvailabilityStatus) then
 				InitializePresetChatModule(GetPresetChatStoreModule(false), not FFlagExpChatPresetChatEnabled and FFlagExpChatPresetChatLoadTestEnabled)
 			end
-			if shouldConnectToUserMessageIntentSent() and not UserMessageIntentSentConnection then
+			local ShouldShowFOMOUpsellModule1 = FFlagExpChatEnableFOMOUpsellModule and ShouldShowFOMOUpsellModule()
+			local ShouldShowCrossAgeChatActivityModule1 = FFlagExpChatEnableCrossAgeChatActivityModule and ShouldShowCrossAgeChatActivityModule()
+			
+			if (ShouldShowFOMOUpsellModule1 or ShouldShowCrossAgeChatActivityModule1) and not UserMessageIntentSentConnection then
 				NewResult:debug("Connecting to UserMessageIntentSent")
 				UserMessageIntentSentConnection = TextChatService1.UserMessageIntentSent:Connect(handleUserMessageIntentSent)
 			end
@@ -1624,9 +1704,7 @@ return function(p1)
 		DisplaySystemMessageModule("CoreScripts.TextChat.ChatWindow.ChatDisabled.RegionUnavailable", nil, "Roblox.ChatDisabled.Info", JoinResult.translator, JoinResult.defaultSystemTextChannel, "You can only view system messages here. Chat is currently unavailable in your region.")
 	end
 	if FFlagExpChatPresetChatEnabled or FFlagExpChatPresetChatLoadTestEnabled then
-		local Callback: (any, any) -> () = InitializePresetChatModule
-		local PresetChatStoreModule = GetPresetChatStoreModule(false)
-		Callback(PresetChatStoreModule, not FFlagExpChatPresetChatEnabled and FFlagExpChatPresetChatLoadTestEnabled)
+		InitializePresetChatModule(GetPresetChatStoreModule(false), not FFlagExpChatPresetChatEnabled and FFlagExpChatPresetChatLoadTestEnabled)
 	end
 	return { roactInstance = ExperienceChat }
 end

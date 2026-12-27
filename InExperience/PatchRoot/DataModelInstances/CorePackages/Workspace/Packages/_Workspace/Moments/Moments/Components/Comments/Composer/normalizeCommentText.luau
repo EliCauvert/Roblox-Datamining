@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Set = {
+﻿local config = {
 	[10] = true,
 	[11] = true,
 	[12] = true,
@@ -10,7 +7,7 @@ local Set = {
 	[8232] = true,
 	[8233] = true
 }
-local Set1 = {
+local config1 = {
 	[9] = true,
 	[32] = true,
 	[160] = true,
@@ -30,7 +27,7 @@ local Set1 = {
 	[8287] = true,
 	[12288] = true
 }
-local Set2 = {
+local config2 = {
 	[6158] = true,
 	[8203] = true,
 	[8288] = true,
@@ -44,7 +41,7 @@ local function normalizeAsciiWhitespace(Text: string): string
 end
 
 return function(Text: string)
-	-- upvalues: normalizeAsciiWhitespace (copy), Set (copy), Set1 (copy), Set2 (copy)
+	-- upvalues: normalizeAsciiWhitespace (copy), config (copy), config1 (copy), config2 (copy)
 	if utf8.len(Text) == nil then
 		return (normalizeAsciiWhitespace(Text))
 	end
@@ -52,11 +49,11 @@ return function(Text: string)
 	local StartIndex: number? = nil
 	local v1: string? = nil
 	
-	for i, Value in utf8.codes(Text) do
-		local IsEntry = Set[Value] == true
-		local IsEntry1 = Set1[Value] == true
+	for i, value in utf8.codes(Text) do
+		local IsEntry = config[value] == true
+		local IsEntry1 = config1[value] == true
 		
-		if not IsEntry and not IsEntry1 and Set2[Value] ~= true then
+		if not IsEntry and not IsEntry1 and config2[value] ~= true then
 			if StartIndex == nil then
 				if v1 ~= nil and #List > 0 then
 					table.insert(List, v1)

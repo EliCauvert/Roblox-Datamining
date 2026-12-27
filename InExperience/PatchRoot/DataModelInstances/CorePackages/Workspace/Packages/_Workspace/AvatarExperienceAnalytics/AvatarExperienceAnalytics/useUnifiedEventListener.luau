@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Parent = AvatarExperienceAnalytics.Parent
 local CollectionService = game:GetService("CollectionService")
 local ReactModule = require(Parent.React)
@@ -36,8 +33,8 @@ local FFlagAXSkipTapDetection = AvatarExperienceFlagsModule.FFlagAXSkipTapDetect
 
 local function markLastActivated(p1)
 	-- upvalues: CollectionService (copy), UnifiedEventLogConstantsModule (copy)
-	for _, Value in CollectionService:GetTagged(UnifiedEventLogConstantsModule.LAST_ACTIVATED_TAG_NAME) do
-		CollectionService:RemoveTag(Value, UnifiedEventLogConstantsModule.LAST_ACTIVATED_TAG_NAME)
+	for _, value in CollectionService:GetTagged(UnifiedEventLogConstantsModule.LAST_ACTIVATED_TAG_NAME) do
+		CollectionService:RemoveTag(value, UnifiedEventLogConstantsModule.LAST_ACTIVATED_TAG_NAME)
 	end
 	CollectionService:AddTag(p1, UnifiedEventLogConstantsModule.LAST_ACTIVATED_TAG_NAME)
 end
@@ -47,11 +44,11 @@ local function markSelectionListStatus(Object, p2, p3)
 	local Attributes = Object:GetAttributes()
 	
 	if FFlagAXMISEnableMultiShoppingUnifiedEvents then
-		for i, Value in UnifiedEventLoggingUtilsModule.getScreenSize(Object) do
-			Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i] = Value
+		for i, value in UnifiedEventLoggingUtilsModule.getScreenSize(Object) do
+			Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i] = value
 		end
-		for i1, Value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(Object) do
-			Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1] = Value1
+		for i1, value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(Object) do
+			Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1] = value1
 		end
 	end
 	if FFlagAXFixSearchPurchaseSurface and not p2 then
@@ -67,6 +64,8 @@ local function markSelectionListStatus(Object, p2, p3)
 	end
 	if p2 then
 		UnifiedSelectionListStoreModule.removeFromSelectionList(Attributes)
+		
+		return
 	else
 		UnifiedSelectionListStoreModule.addToSelectionList(Attributes)
 	end
@@ -116,11 +115,11 @@ local function _(p4, p5)
 						local Object = GetDeferredPurchaseSourceTileModule(CollectionService:GetTagged(UnifiedEventLogConstantsModule.TAG_NAME), Tagged, Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemId"], Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemType"]) or Tagged
 						local Attributes1 = Object:GetAttributes()
 						
-						for i, Value in UnifiedEventLoggingUtilsModule.getScreenSize(Object) do
-							Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i] = Value
+						for i, value in UnifiedEventLoggingUtilsModule.getScreenSize(Object) do
+							Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i] = value
 						end
-						for i1, Value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(Object) do
-							Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1] = Value1
+						for i1, value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(Object) do
+							Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1] = value1
 						end
 						LastDeferredSingleItemStoreModule.setSnapshot(Attributes1)
 					end
@@ -168,8 +167,8 @@ local function _(p4, p5)
 		
 		return function()
 			-- upvalues: ActivatedConnections (ref)
-			for _, ActivatedConnection in ActivatedConnections do
-				ActivatedConnection:Disconnect()
+			for _, activatedConnection in ActivatedConnections do
+				activatedConnection:Disconnect()
 			end
 			ActivatedConnections = {}
 		end
@@ -187,20 +186,20 @@ return {
 			-- upvalues: UseRefResult (copy), UseAvatarRouteResult (copy)
 			UseRefResult.current = UseAvatarRouteResult
 		end, { UseAvatarRouteResult })
-		local Data = {
+		local config = {
 			getAnalyticsMetadata = UseSelectorSignalResult,
 			getSearchKeyword = UseSelectorSignalResult1
 		}
 		ReactModule.useEffect(function()
-			-- upvalues: CollectionService (upval), UnifiedEventLogConstantsModule (upval), getChildButton (upval), FFlagAXSkipTapDetection (upval), markLastActivated (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), markSelectionListStatus (upval), FFlagAXFixSearchPurchaseSurface (upval), UseRefResult (copy), FFlagAXFixSingleItemPurchaseWidgetLogging (upval), UnifiedEventLogEnumsModule (upval), GetDeferredPurchaseSourceTileModule (upval), UnifiedEventLoggingUtilsModule (upval), LastDeferredSingleItemStoreModule (upval), Data (copy), CryoModule (upval), FFlagAXUnifiedImpressionsOnThumbnail (upval), ResolveClickSurfaceModule (upval), UnifiedLoggingSurface (upval), AvatarScreenProperties (upval), CartIdServiceModule (upval), ApplyClickStampFieldOverridesModule (upval), SendUnifiedEventLogForInstanceModule (upval)
+			-- upvalues: CollectionService (upval), UnifiedEventLogConstantsModule (upval), getChildButton (upval), FFlagAXSkipTapDetection (upval), markLastActivated (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), markSelectionListStatus (upval), FFlagAXFixSearchPurchaseSurface (upval), UseRefResult (copy), FFlagAXFixSingleItemPurchaseWidgetLogging (upval), UnifiedEventLogEnumsModule (upval), GetDeferredPurchaseSourceTileModule (upval), UnifiedEventLoggingUtilsModule (upval), LastDeferredSingleItemStoreModule (upval), config (copy), CryoModule (upval), FFlagAXUnifiedImpressionsOnThumbnail (upval), ResolveClickSurfaceModule (upval), UnifiedLoggingSurface (upval), AvatarScreenProperties (upval), CartIdServiceModule (upval), ApplyClickStampFieldOverridesModule (upval), SendUnifiedEventLogForInstanceModule (upval)
 			local ActivatedConnections = {}
 			ActivatedConnections.instanceAdded = CollectionService:GetInstanceAddedSignal(UnifiedEventLogConstantsModule.TAG_NAME):Connect(function(Tagged)
-				-- upvalues: getChildButton (upval), FFlagAXSkipTapDetection (upval), UnifiedEventLogConstantsModule (upval), markLastActivated (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), markSelectionListStatus (upval), FFlagAXFixSearchPurchaseSurface (upval), UseRefResult (upval), FFlagAXFixSingleItemPurchaseWidgetLogging (upval), UnifiedEventLogEnumsModule (upval), GetDeferredPurchaseSourceTileModule (upval), CollectionService (upval), UnifiedEventLoggingUtilsModule (upval), LastDeferredSingleItemStoreModule (upval), Data (upval), CryoModule (upval), FFlagAXUnifiedImpressionsOnThumbnail (upval), ResolveClickSurfaceModule (upval), UnifiedLoggingSurface (upval), AvatarScreenProperties (upval), CartIdServiceModule (upval), ApplyClickStampFieldOverridesModule (upval), SendUnifiedEventLogForInstanceModule (upval), ActivatedConnections (ref)
+				-- upvalues: getChildButton (upval), FFlagAXSkipTapDetection (upval), UnifiedEventLogConstantsModule (upval), markLastActivated (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), markSelectionListStatus (upval), FFlagAXFixSearchPurchaseSurface (upval), UseRefResult (upval), FFlagAXFixSingleItemPurchaseWidgetLogging (upval), UnifiedEventLogEnumsModule (upval), GetDeferredPurchaseSourceTileModule (upval), CollectionService (upval), UnifiedEventLoggingUtilsModule (upval), LastDeferredSingleItemStoreModule (upval), config (upval), CryoModule (upval), FFlagAXUnifiedImpressionsOnThumbnail (upval), ResolveClickSurfaceModule (upval), UnifiedLoggingSurface (upval), AvatarScreenProperties (upval), CartIdServiceModule (upval), ApplyClickStampFieldOverridesModule (upval), SendUnifiedEventLogForInstanceModule (upval), ActivatedConnections (ref)
 				local v2 = getChildButton(Tagged)
 				
 				if v2 then
 					ActivatedConnections[Tagged] = v2.Activated:Connect(function()
-						-- upvalues: Tagged (copy), FFlagAXSkipTapDetection (upval), UnifiedEventLogConstantsModule (upval), markLastActivated (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), markSelectionListStatus (upval), FFlagAXFixSearchPurchaseSurface (upval), UseRefResult (upval), FFlagAXFixSingleItemPurchaseWidgetLogging (upval), UnifiedEventLogEnumsModule (upval), GetDeferredPurchaseSourceTileModule (upval), CollectionService (upval), UnifiedEventLoggingUtilsModule (upval), LastDeferredSingleItemStoreModule (upval), Data (upval), CryoModule (upval), FFlagAXUnifiedImpressionsOnThumbnail (upval), ResolveClickSurfaceModule (upval), UnifiedLoggingSurface (upval), AvatarScreenProperties (upval), CartIdServiceModule (upval), ApplyClickStampFieldOverridesModule (upval), SendUnifiedEventLogForInstanceModule (upval)
+						-- upvalues: Tagged (copy), FFlagAXSkipTapDetection (upval), UnifiedEventLogConstantsModule (upval), markLastActivated (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), markSelectionListStatus (upval), FFlagAXFixSearchPurchaseSurface (upval), UseRefResult (upval), FFlagAXFixSingleItemPurchaseWidgetLogging (upval), UnifiedEventLogEnumsModule (upval), GetDeferredPurchaseSourceTileModule (upval), CollectionService (upval), UnifiedEventLoggingUtilsModule (upval), LastDeferredSingleItemStoreModule (upval), config (upval), CryoModule (upval), FFlagAXUnifiedImpressionsOnThumbnail (upval), ResolveClickSurfaceModule (upval), UnifiedLoggingSurface (upval), AvatarScreenProperties (upval), CartIdServiceModule (upval), ApplyClickStampFieldOverridesModule (upval), SendUnifiedEventLogForInstanceModule (upval)
 						local Attributes = Tagged:GetAttributes()
 						
 						if FFlagAXSkipTapDetection and Attributes[UnifiedEventLogConstantsModule.SKIP_TAP_DETECTION] == true then return end
@@ -214,15 +213,15 @@ return {
 							local Object = GetDeferredPurchaseSourceTileModule(CollectionService:GetTagged(UnifiedEventLogConstantsModule.TAG_NAME), Tagged, Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemId"], Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemType"]) or Tagged
 							local Attributes1 = Object:GetAttributes()
 							
-							for i, Value in UnifiedEventLoggingUtilsModule.getScreenSize(Object) do
-								Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i] = Value
+							for i, value in UnifiedEventLoggingUtilsModule.getScreenSize(Object) do
+								Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i] = value
 							end
-							for i1, Value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(Object) do
-								Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1] = Value1
+							for i1, value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(Object) do
+								Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1] = value1
 							end
 							LastDeferredSingleItemStoreModule.setSnapshot(Attributes1)
 						end
-						local JoinResult = if Data then CryoModule.Dictionary.join(Data.getAnalyticsMetadata(false), { keyword = Data.getSearchKeyword(false) }) else {}
+						local JoinResult = if config then CryoModule.Dictionary.join(config.getAnalyticsMetadata(false), { keyword = config.getSearchKeyword(false) }) else {}
 						
 						if FFlagAXUnifiedImpressionsOnThumbnail then
 							local Attribute = Tagged:GetAttribute(UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "surface")
@@ -266,8 +265,8 @@ return {
 			
 			return function()
 				-- upvalues: ActivatedConnections (ref)
-				for _, ActivatedConnection in ActivatedConnections do
-					ActivatedConnection:Disconnect()
+				for _, activatedConnection in ActivatedConnections do
+					activatedConnection:Disconnect()
 				end
 				ActivatedConnections = {}
 			end
@@ -300,11 +299,11 @@ return {
 							local Object = GetDeferredPurchaseSourceTileModule(CollectionService:GetTagged(UnifiedEventLogConstantsModule.TAG_NAME), Tagged, Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemId"], Attributes[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemType"]) or Tagged
 							local Attributes1 = Object:GetAttributes()
 							
-							for i, Value in UnifiedEventLoggingUtilsModule.getScreenSize(Object) do
-								Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i] = Value
+							for i, value in UnifiedEventLoggingUtilsModule.getScreenSize(Object) do
+								Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i] = value
 							end
-							for i1, Value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(Object) do
-								Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1] = Value1
+							for i1, value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(Object) do
+								Attributes1[UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1] = value1
 							end
 							LastDeferredSingleItemStoreModule.setSnapshot(Attributes1)
 						end
@@ -352,8 +351,8 @@ return {
 			
 			return function()
 				-- upvalues: ActivatedConnections (ref)
-				for _, ActivatedConnection in ActivatedConnections do
-					ActivatedConnection:Disconnect()
+				for _, activatedConnection in ActivatedConnections do
+					activatedConnection:Disconnect()
 				end
 				ActivatedConnections = {}
 			end

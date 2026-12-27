@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
-local HttpService = game:GetService("HttpService")
-local Url = require(Parent.Http).Url
+﻿local HttpService = game:GetService("HttpService")
+local Url = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.Http).Url
 
 return function(Callback, Input)
 	-- upvalues: HttpService (copy), Url (copy)

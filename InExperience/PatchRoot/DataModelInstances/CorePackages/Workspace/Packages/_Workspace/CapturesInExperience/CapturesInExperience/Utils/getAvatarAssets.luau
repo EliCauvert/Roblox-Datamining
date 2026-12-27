@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local ConstantsModule = require(script.Parent.Parent.Constants)
 
-local function getLocalPlayerCharacter() --[[ Line: 9 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
@@ -12,12 +9,13 @@ local function getLocalPlayerCharacter() --[[ Line: 9 | Recovered 1 call inlined
 end
 
 return function(Object)
-	-- upvalues: Players (copy), ConstantsModule (copy), getLocalPlayerCharacter (copy)
+	-- upvalues: Players (copy), ConstantsModule (copy)
 	local List = {}
-	local T = {}
+	local t = {}
 	
 	if not Object then
-		Object = getLocalPlayerCharacter()
+		local LocalPlayer = Players.LocalPlayer
+		Object = if LocalPlayer then LocalPlayer.Character else nil
 	end
 	if not Object then
 		return List
@@ -32,22 +30,22 @@ return function(Object)
 	if not HumanoidDescription then
 		return List
 	end
-	for i, Value in ConstantsModule.AssetTypeIdStringToHumanoidDescriptionProp do
+	for i, value in ConstantsModule.AssetTypeIdStringToHumanoidDescriptionProp do
 		if ConstantsModule.AssetTypeIdToAccessoryTypeEnum[i] == nil then
-			for _, Value1 in string.split(HumanoidDescription[Value] or "") do
-				local Number: number? = tonumber(Value1)
+			for _, value1 in string.split(HumanoidDescription[value] or "") do
+				local Number: number? = tonumber(value1)
 				
-				if Number and Number ~= 0 and not T[Number] then
-					T[Number] = true
+				if Number and Number ~= 0 and not t[Number] then
+					t[Number] = true
 					table.insert(List, Number)
 				end
 			end
 		end
 	end
-	for _, Accessory in HumanoidDescription:GetAccessories(true) do
-		if Accessory.AssetId and Accessory.AssetId ~= 0 and not T[Accessory.AssetId] then
-			T[Accessory.AssetId] = true
-			table.insert(List, Accessory.AssetId)
+	for _, accessory in HumanoidDescription:GetAccessories(true) do
+		if accessory.AssetId and accessory.AssetId ~= 0 and not t[accessory.AssetId] then
+			t[accessory.AssetId] = true
+			table.insert(List, accessory.AssetId)
 		end
 	end
 	return List

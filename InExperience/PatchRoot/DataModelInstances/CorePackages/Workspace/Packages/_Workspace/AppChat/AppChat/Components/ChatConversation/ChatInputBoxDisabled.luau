@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -10,7 +7,7 @@ local UseCountdownBindingFunction = require(Parent.InterventionShared).Hooks.use
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Interactable = UIBloxModule.Core.Control.Interactable
-local Data = {
+local config = {
 	bodyText = "Chat Disabled",
 	defaultCountdownString = "",
 	onActivated = function() end,
@@ -18,8 +15,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), FoundationModule (copy), UseCountdownBindingFunction (copy), ReactModule (copy), Interactable (copy), ImageSetLabel (copy), Images (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), FoundationModule (copy), UseCountdownBindingFunction (copy), ReactModule (copy), Interactable (copy), ImageSetLabel (copy), Images (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseCountdownBindingResult = UseCountdownBindingFunction(UnionResult.endTimestamp, UnionResult.defaultCountdownString)
 	local Center = if UnionResult.contentVerticalAlignment == Enum.VerticalAlignment.Center then Enum.TextYAlignment.Center elseif UnionResult.contentVerticalAlignment == Enum.VerticalAlignment.Bottom then Enum.TextYAlignment.Bottom else Enum.TextYAlignment.Top

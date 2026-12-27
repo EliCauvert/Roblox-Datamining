@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.8ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
 local _ = require(Parent.React)
@@ -11,11 +8,11 @@ local ScrollingPickerDirectionModule = require(AuthCommon.Enums.ScrollingPickerD
 local OtterModule = require(Parent.Otter)
 local FitChildrenModule = require(AuthCommon.Components.FitChildren)
 local FFlagScrollingPickerWheelFixesModule = require(AuthCommon.Flags.FFlagScrollingPickerWheelFixes)
-local Map = {
+local config = {
 	[ScrollingPickerDirectionModule.Horizontal] = "X",
 	[ScrollingPickerDirectionModule.Vertical] = "Y"
 }
-local Map1 = {
+local config1 = {
 	[ScrollingPickerDirectionModule.Horizontal] = "Y",
 	[ScrollingPickerDirectionModule.Vertical] = "X"
 }
@@ -35,7 +32,7 @@ ScrollingPicker.defaultProps = {
 	entries = {},
 	scrollDirection = ScrollingPickerDirectionModule.Vertical
 }
-local Meta = setmetatable({
+local self = setmetatable({
 	[Enum.UserInputType.MouseButton1] = true,
 	[Enum.UserInputType.Touch] = true
 }, {
@@ -45,15 +42,15 @@ local Meta = setmetatable({
 })
 
 function ScrollingPicker.init(p1)
-	-- upvalues: Map (copy), Map1 (copy), RoactModule (copy), OtterModule (copy), Meta (copy), ScrollingPickerMaximumPickerChangePerInput (copy), ScrollingPicker (copy), ScrollingPickerSmallInputDecayFactor (copy), FFlagScrollingPickerWheelFixesModule (copy), ScrollingPickerSlowScrollStepWaitMs (copy)
+	-- upvalues: config (copy), config1 (copy), RoactModule (copy), OtterModule (copy), self (copy), ScrollingPickerMaximumPickerChangePerInput (copy), ScrollingPicker (copy), ScrollingPickerSmallInputDecayFactor (copy), FFlagScrollingPickerWheelFixesModule (copy), ScrollingPickerSlowScrollStepWaitMs (copy)
 	local Props = p1.props
 	local ParentSpecifiedTarget = Props.parentSpecifiedTarget
 	local ScrollDirection = Props.scrollDirection
 	local ShouldExpandTapTarget = Props.shouldExpandTapTarget
 	p1.state = {
 		scrollDirection = ScrollDirection,
-		scrollingAxis = Map[ScrollDirection],
-		subAxis = Map1[ScrollDirection]
+		scrollingAxis = config[ScrollDirection],
+		subAxis = config1[ScrollDirection]
 	}
 	p1.isMounted = false
 	p1.currentIndex = 1
@@ -157,11 +154,11 @@ function ScrollingPicker.init(p1)
 	end
 	
 	function p1:onInputBegan(Input)
-		-- upvalues: p1 (copy), Meta (upval)
+		-- upvalues: p1 (copy), self (upval)
 		local Entries = p1.props.entries
 		local ScrollingAxis = p1.state.scrollingAxis
 		
-		if p1.isMounted and Meta[Input.UserInputType] and #Entries > 0 and Input.UserInputState == Enum.UserInputState.Begin then
+		if p1.isMounted and self[Input.UserInputType] and #Entries > 0 and Input.UserInputState == Enum.UserInputState.Begin then
 			p1.recognizedInputBegan = true
 			p1.timeInputBegan = tick()
 			p1.inputPositionAtInputBegan = Input.Position[ScrollingAxis]
@@ -172,15 +169,15 @@ function ScrollingPicker.init(p1)
 	
 	function ScrollingPicker:restrictInputChangeDelta(Value: number)
 		-- upvalues: ScrollingPickerMaximumPickerChangePerInput (upval), ScrollingPicker (upval), ScrollingPickerSmallInputDecayFactor (upval), FFlagScrollingPickerWheelFixesModule (upval)
-		local A: number = if Value > 0 then 1 else -1
+		local v1: number = if Value > 0 then 1 else -1
 		local Smallest = math.min(math.abs(Value), ScrollingPickerMaximumPickerChangePerInput * ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD)
 		
 		if Smallest < ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD then
 			local ScaledPowered = math.pow(Smallest / ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD, ScrollingPickerSmallInputDecayFactor) * ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD
 			
-			return if FFlagScrollingPickerWheelFixesModule then ScaledPowered * A else ScaledPowered
+			return if FFlagScrollingPickerWheelFixesModule then ScaledPowered * v1 else ScaledPowered
 		else
-			return Smallest * A
+			return Smallest * v1
 		end
 	end
 	
@@ -195,21 +192,21 @@ function ScrollingPicker.init(p1)
 			local Z: number = Input.Position.Z
 			local RestrictInputChangeDeltaResult = ScrollingPicker:restrictInputChangeDelta(Z)
 			
-			if (Z < 0) ~= (p1.scrollDeltaAccumulator < 0) then
+			if Z < 0 ~= (p1.scrollDeltaAccumulator < 0) then
 				p1.scrollDeltaAccumulator = 0
 			end
 			p1.scrollDeltaAccumulator += RestrictInputChangeDeltaResult
-			local IsAbsoluteScrollDeltaAccumulatorBelow = math.abs(p1.scrollDeltaAccumulator) <= 4 * ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD
+			local IsMagnitudeBelow = math.abs(p1.scrollDeltaAccumulator) <= 4 * ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD
 			while ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD <= math.abs(p1.scrollDeltaAccumulator) do
-				local A: number = if p1.scrollDeltaAccumulator > 0 then 1 else -1
+				local v1: number = if p1.scrollDeltaAccumulator > 0 then 1 else -1
 				p1.updateTargetIndex({
 					isSetByUserInput = true,
 					otterAnimationType = "spring",
-					newTargetIndex = p1.targetIndex - A
+					newTargetIndex = p1.targetIndex - v1
 				})
-				p1.scrollDeltaAccumulator -= ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD * A
+				p1.scrollDeltaAccumulator -= ScrollingPicker.MOUSE_WHEEL_STEP_THRESHOLD * v1
 				
-				if not IsAbsoluteScrollDeltaAccumulatorBelow then continue end
+				if not IsMagnitudeBelow then continue end
 				if FFlagScrollingPickerWheelFixesModule then
 					task.wait(ScrollingPickerSlowScrollStepWaitMs / 1000)
 					
@@ -218,6 +215,7 @@ function ScrollingPicker.init(p1)
 					task.wait(ScrollingPickerSlowScrollStepWaitMs)
 				end
 			end
+			return
 		else
 			if p1.recognizedInputBegan then
 				local PositionEntryDelta = Input.Position[ScrollingAxis] - p1.inputPreviousPositionScrollingAxis
@@ -349,8 +347,8 @@ function ScrollingPicker.render(p2)
 		end
 		local List = {}
 		
-		for LayoutOrder1, Entry in ipairs(Entries) do
-			local Map = {
+		for LayoutOrder1, entry in ipairs(Entries) do
+			local JoinResult = {
 				Interactable = LayoutOrder1 == p2.targetIndex and p2.isEntrySelected,
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
@@ -366,10 +364,9 @@ function ScrollingPicker.render(p2)
 			}
 			
 			if GetEntryWrapperPropsFunction then
-				Map = CryoModule.Dictionary.join(Map, GetEntryWrapperPropsFunction(Entry))
+				JoinResult = CryoModule.Dictionary.join(JoinResult, GetEntryWrapperPropsFunction(entry))
 			end
-			local JoinResult = CryoModule.Dictionary.join(Map, { Size = _UDim2, LayoutOrder = LayoutOrder1 })
-			table.insert(List, RoactModule.createElement("TextButton", JoinResult, { Props.renderEntry(Entry) }))
+			table.insert(List, RoactModule.createElement("TextButton", CryoModule.Dictionary.join(JoinResult, { Size = _UDim2, LayoutOrder = LayoutOrder1 }), { Props.renderEntry(entry) }))
 		end
 		table.insert(List, RoactModule.createElement("UIListLayout", {
 			FillDirection = Horizontal,

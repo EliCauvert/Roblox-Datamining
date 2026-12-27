@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local LegallySensitiveContent = script:FindFirstAncestor("LegallySensitiveContent")
+﻿local LegallySensitiveContent = script:FindFirstAncestor("LegallySensitiveContent")
 local _ = require(LegallySensitiveContent.Parent.React)
 local UpdateUserSettingFunction = require(LegallySensitiveContent.Services.userSettingsService).updateUserSetting
 local GrantOneTimeUserConsentFunction = require(LegallySensitiveContent.Services.usersConsentsService).grantOneTimeUserConsent

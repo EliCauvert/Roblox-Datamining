@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local _ = require(script.Parent.buildSocialProofTextEventParams)
-local Data = {
+local config = {
 	eventName = "edpSocialProofTextClicked",
 	description = "The user tapped the EDP social proof text to open the full list of friends who played",
 	backends = { "EventIngest" },
@@ -12,8 +9,8 @@ local Data = {
 }
 
 return function(CustomFields)
-	-- upvalues: TelemetryService (copy), Data (copy)
-	TelemetryService:LogEvent(Data, {
+	-- upvalues: TelemetryService (copy), config (copy)
+	TelemetryService:LogEvent(config, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,
 			Enum.TelemetryStandardizedField.AddOsInfo

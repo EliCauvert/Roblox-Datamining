@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration.CreatorAgentChat)
 local _ = require(Parent.Signals)
@@ -14,16 +11,16 @@ return {
 	end,
 	hasEmbeddedResourceAttachment = function(List): boolean
 		-- upvalues: FFlagBuildChatAttachTextFilesModule (copy)
-		for _, Value in List do
-			if Value.type == "resource" and (not FFlagBuildChatAttachTextFilesModule or Value.loadStatus == nil) then
+		for _, value in List do
+			if value.type == "resource" and (not FFlagBuildChatAttachTextFilesModule or value.loadStatus == nil) then
 				return true
 			end
 		end
 		return false
 	end,
 	hasPendingResourceAttachment = function(List): boolean
-		for _, Value in List do
-			if Value.type == "resource" and Value.loadStatus ~= nil then
+		for _, value in List do
+			if value.type == "resource" and value.loadStatus ~= nil then
 				return true
 			end
 		end
@@ -33,8 +30,8 @@ return {
 		return p1 == "UploadFailed" or p1 == "ModerationTimedOut"
 	end,
 	makeAssistantTurnAnchorKey = function(p1, p2)
-		local p3 = p1 or "project"
+		local P4 = p1 or "project"
 		
-		return if p2 == nil then nil else `turn:{p3}:sequence:{p2}`
+		return if p2 == nil then nil else `turn:{P4}:sequence:{p2}`
 	end
 }

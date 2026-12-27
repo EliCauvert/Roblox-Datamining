@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Gifting = script:FindFirstAncestor("Gifting")
+﻿local Gifting = script:FindFirstAncestor("Gifting")
 local TModule = require(Gifting.Parent.t)
 local GiftModelUtilsModule = require(Gifting.Models.GiftModelUtils)
 local _ = require(Gifting.Types)
@@ -86,7 +83,7 @@ local function formatDiscountInformation(DiscountInformation)
 	end
 end
 
-local function formatRecipientInfo(p1)
+local function _(p1)
 	-- upvalues: InterfaceResult3 (copy)
 	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult3(p1)
 	
@@ -101,7 +98,7 @@ local function formatRecipientInfo(p1)
 	end
 end
 
-local function formatFreeAllowance(p1)
+local _ = function(p1)
 	-- upvalues: InterfaceResult4 (copy)
 	local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult4(p1)
 	

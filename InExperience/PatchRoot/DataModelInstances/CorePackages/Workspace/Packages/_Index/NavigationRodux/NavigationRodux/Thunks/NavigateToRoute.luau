@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
+﻿local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
 local Parent = NavigationRodux.Parent
 local FFlagSignalsNavP2NavigationPrimitives = require(Parent.SharedFlags).FFlagSignalsNavP2NavigationPrimitives
 local NavigationCommands = if FFlagSignalsNavP2NavigationPrimitives then require(Parent.RobloxAppNavigation).NavigationCommands else nil
@@ -16,22 +13,20 @@ return function(p1, p2)
 	ArgCheckModule.isType(p1, "table", "route")
 	ArgCheckModule.isTypeOrNil(p2, "boolean", "bypassNavigationLock")
 	
-	if FFlagSignalsNavP2NavigationPrimitives then
-		return function()
-			-- upvalues: NavigationCommands (upval), p1 (copy), p2 (copy)
-			NavigationCommands.to(NavigationCommands.fromLegacyPage(p1[#p1]), p2)
+	return if FFlagSignalsNavP2NavigationPrimitives then function()
+		-- upvalues: NavigationCommands (upval), p1 (copy), p2 (copy)
+		NavigationCommands.to(NavigationCommands.fromLegacyPage(p1[#p1]), p2)
+	end else RNAdapterThunkModule.new("NavigateToRoute", function(p3, Callback: (any) -> ())
+		-- upvalues: p2 (copy), SetNavigationLockedModule (upval), p1 (copy), RoactNavigationModule (upval), CryoModule (upval)
+		if not p3:getState().Navigation.lockNavigationActions or p2 then
+			p3:dispatch(SetNavigationLockedModule(true))
+			local v1 = p1[#p1]
+			Callback(RoactNavigationModule.Actions.navigate({
+				routeName = v1.name,
+				params = CryoModule.Dictionary.join(v1, { name = CryoModule.None, rnKey = CryoModule.None })
+			}))
+			
+			return
 		end
-	else
-		return RNAdapterThunkModule.new("NavigateToRoute", function(p3, Callback: (any) -> ())
-			-- upvalues: p2 (copy), SetNavigationLockedModule (upval), p1 (copy), RoactNavigationModule (upval), CryoModule (upval)
-			if not p3:getState().Navigation.lockNavigationActions or p2 then
-				p3:dispatch(SetNavigationLockedModule(true))
-				local v1 = p1[#p1]
-				Callback(RoactNavigationModule.Actions.navigate({
-					routeName = v1.name,
-					params = CryoModule.Dictionary.join(v1, { name = CryoModule.None, rnKey = CryoModule.None })
-				}))
-			end
-		end)
-	end
+	end)
 end

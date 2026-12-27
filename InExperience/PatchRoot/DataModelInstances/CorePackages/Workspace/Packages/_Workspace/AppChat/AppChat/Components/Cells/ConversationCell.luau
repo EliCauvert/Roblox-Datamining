@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -10,7 +7,6 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local EnumScreensModule = require(AppChat.EnumScreens)
-local TestStyle = require(AppChat.SocialLibraries).Components.TestStyle
 local UseIsUserPendingModule = require(AppChat.Hooks.useIsUserPending)
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
 local GetConversationTitleModule = require(AppChat.Conversations.getConversationTitle)
@@ -24,19 +20,19 @@ local UseGetOneToOneFriendIdFromConversationIdModule = require(AppChat.Hooks.use
 local UseConversationAvatarPresenceImageModule = require(AppChat.Hooks.useConversationAvatarPresenceImage)
 local PresenceBubbleCellStyledModule = require(script.Parent.PresenceBubbleCellStyled)
 local FFlagAppChatServerSideConversationSearchModule = require(AppChat.Flags.FFlagAppChatServerSideConversationSearch)
-local Data = {
+local config = {
 	messageUnavailableKey = "Feature.Chat.Message.MessageUnavailable",
 	boldTitle = true,
 	childWidth = 0,
 	isLoading = false,
 	hideLeftAvatarPadding = false,
 	Size = UDim2.new(1, 0, 1, 0),
-	style = CryoModule.Dictionary.join(TestStyle, { Tokens = { Color = { None = {} } } })
+	style = CryoModule.Dictionary.join(require(AppChat.SocialLibraries).Components.TestStyle, { Tokens = { Color = { None = {} } } })
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseIsUserPendingModule (copy), UseIsInExperienceModule (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UseConversationAvatarPresenceImageModule (copy), FocusNavigationUtilsModule (copy), UseNavigationFunction (copy), FFlagLuaAppEnablePageLoadTracker (copy), FFlagLuaAppEnableChatMilestones (copy), UsePageTrackerFunction (copy), ReactModule (copy), FFlagAppChatServerSideConversationSearchModule (copy), EnumScreensModule (copy), GetConversationTitleModule (copy), UseLocalizationFunction (copy), PresenceBubbleCellStyledModule (copy), Images (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseIsUserPendingModule (copy), UseIsInExperienceModule (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UseConversationAvatarPresenceImageModule (copy), FocusNavigationUtilsModule (copy), UseNavigationFunction (copy), FFlagLuaAppEnablePageLoadTracker (copy), FFlagLuaAppEnableChatMilestones (copy), UsePageTrackerFunction (copy), ReactModule (copy), FFlagAppChatServerSideConversationSearchModule (copy), EnumScreensModule (copy), GetConversationTitleModule (copy), UseLocalizationFunction (copy), PresenceBubbleCellStyledModule (copy), Images (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local Conversation = JoinResult.conversation
 	local UseIsUserPendingModuleResult = UseIsUserPendingModule(Conversation or {})
 	local UseIsInExperienceModuleResult = UseIsInExperienceModule()

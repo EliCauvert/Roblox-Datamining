@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
+﻿local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local T = InGameMenuDependenciesModule.t
 local UIBlox = InGameMenuDependenciesModule.UIBlox
@@ -20,29 +17,25 @@ local StrictInterfaceResult = T.strictInterface({
 	LayoutOrder = T.integer
 })
 
-local function renderHorizontalSpacer(Text, LayoutOrder, Enabled)
+local function renderHorizontalSpacer(Text, LayoutOrder, p1)
 	-- upvalues: Roact (copy), ThemedTextLabelModule (copy)
 	return Roact.createElement(ThemedTextLabelModule, {
 		themeKey = "TextEmphasis",
 		fontKey = "Header1",
 		Text = Text,
-		Size = Enabled and UDim2.new(0, 19, 0, 24) or UDim2.new(0, 19, 0, 16),
-		TextYAlignment = Enabled and Enum.TextYAlignment.Bottom,
+		Size = p1 and UDim2.new(0, 19, 0, 24) or UDim2.new(0, 19, 0, 16),
+		TextYAlignment = p1 and Enum.TextYAlignment.Bottom,
 		LayoutOrder = LayoutOrder
 	})
 end
 
 local function renderKey(Input, LayoutOrder)
 	-- upvalues: Roact (copy), KeyLabel (copy), PointerLabelModule (copy)
-	if Input.EnumType == Enum.KeyCode then
-		return Roact.createElement(KeyLabel, {
-			textThemeKey = "TextEmphasis",
-			keyCode = Input,
-			LayoutOrder = LayoutOrder
-		})
-	else
-		return Roact.createElement(PointerLabelModule, { input = Input, LayoutOrder = LayoutOrder })
-	end
+	return if Input.EnumType == Enum.KeyCode then Roact.createElement(KeyLabel, {
+		textThemeKey = "TextEmphasis",
+		keyCode = Input,
+		LayoutOrder = LayoutOrder
+	}) else Roact.createElement(PointerLabelModule, { input = Input, LayoutOrder = LayoutOrder })
 end
 
 local function renderInputIconContainer(Inputs, IsList)
@@ -58,14 +51,14 @@ local function renderInputIconContainer(Inputs, IsList)
 	}
 	local LayoutOrder = 1
 	
-	for i, Input in ipairs(Inputs) do
-		if typeof(Input) == "table" then
-			for i1, Value in ipairs(Input) do
+	for i, input in ipairs(Inputs) do
+		if typeof(input) == "table" then
+			for i1, value in ipairs(input) do
 				local Formatted = string.format("%d_%d", i, i1)
-				Elements["groupedInput" .. Formatted] = renderKey(Value, LayoutOrder)
+				Elements["groupedInput" .. Formatted] = renderKey(value, LayoutOrder)
 				LayoutOrder += 1
 				
-				if i1 < #Input then
+				if i1 < #input then
 					Elements["groupedDivider" .. Formatted] = Roact.createElement(ThemedTextLabelModule, {
 						themeKey = "TextEmphasis",
 						fontKey = "Header1",
@@ -78,7 +71,7 @@ local function renderInputIconContainer(Inputs, IsList)
 				end
 			end
 		else
-			Elements["input" .. i] = renderKey(Input, LayoutOrder)
+			Elements["input" .. i] = renderKey(input, LayoutOrder)
 			LayoutOrder += 1
 			
 			if IsList and i == #Inputs then

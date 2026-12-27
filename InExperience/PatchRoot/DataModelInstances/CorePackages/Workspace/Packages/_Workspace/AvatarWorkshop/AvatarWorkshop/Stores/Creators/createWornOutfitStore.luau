@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local AvatarInventoryModule = require(Parent.DataHydration.AvatarInventory)
 local SignalsModule = require(Parent.Signals)
@@ -20,55 +17,51 @@ local IsWearingOutfitModule = require(AvatarWorkshop.Utils.isWearingOutfit)
 
 return function(p1)
 	-- upvalues: GetAvatarStateStoreModule (copy), GetInventoryPageStoreModule (copy), InventoryPagesDataModule (copy), ScreensModule (copy), AvatarInventoryModule (copy), CreateComputedFunction (copy), IsWearingOutfitModule (copy), GetOutfitAvatarStateModule (copy), GetOutfitKindModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), CreateEffectFunction (copy)
-	local p2 = p1 or {}
-	local AvatarStateStore = p2.avatarStateStore or GetAvatarStateStoreModule(false)
-	local AvatarsPageStore = p2.avatarsPageStore or GetInventoryPageStoreModule(InventoryPagesDataModule[ScreensModule.Inventory.Avatars])
-	local InventoryStore = p2.inventoryStore or AvatarInventoryModule.getAvatarInventoryStore(false)
-	local Computed = CreateComputedFunction(function(p3)
+	local P0 = p1 or {}
+	local AvatarStateStore = P0.avatarStateStore or GetAvatarStateStoreModule(false)
+	local AvatarsPageStore = P0.avatarsPageStore or GetInventoryPageStoreModule(InventoryPagesDataModule[ScreensModule.Inventory.Avatars])
+	local InventoryStore = P0.inventoryStore or AvatarInventoryModule.getAvatarInventoryStore(false)
+	local Computed = CreateComputedFunction(function(p2)
 		-- upvalues: AvatarStateStore (copy), AvatarsPageStore (copy), InventoryStore (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), GetOutfitKindModule (upval)
-		local AvatarState = AvatarStateStore.getAvatarState(p3)
+		local AvatarState = AvatarStateStore.getAvatarState(p2)
 		
 		if AvatarState == nil then
 			return nil
 		end
 		local DataResult = nil
-		for _, Value in AvatarsPageStore.getEntries(p3) do
-			DataResult = InventoryStore.getOutfit(Value.itemId).data(p3)
+		for _, value in AvatarsPageStore.getEntries(p2) do
+			DataResult = InventoryStore.getOutfit(value.itemId).data(p2)
 			
-			if DataResult and DataResult.outfitDetail and IsWearingOutfitModule(GetOutfitAvatarStateModule(Value.itemId, DataResult.outfitDetail), GetOutfitKindModule(DataResult.itemCategory.itemSubType, DataResult.outfitDetail), AvatarState) then
+			if DataResult and DataResult.outfitDetail and IsWearingOutfitModule(GetOutfitAvatarStateModule(value.itemId, DataResult.outfitDetail), GetOutfitKindModule(DataResult.itemCategory.itemSubType, DataResult.outfitDetail), AvatarState) then
 				return DataResult
 			end
 		end
 		return nil
 	end)
-	local Computed1 = CreateComputedFunction(function(p4)
+	local Computed1 = CreateComputedFunction(function(p3)
 		-- upvalues: AvatarStateStore (copy), AvatarsPageStore (copy), InventoryStore (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), GetOutfitKindModule (upval)
 		local DataResults = {}
-		local AvatarState = AvatarStateStore.getAvatarState(p4)
+		local AvatarState = AvatarStateStore.getAvatarState(p3)
 		
 		if AvatarState == nil then
 			return DataResults
 		end
-		for _, Value in AvatarsPageStore.getEntries(p4) do
-			local DataResult = InventoryStore.getOutfit(Value.itemId).data(p4)
+		for _, value in AvatarsPageStore.getEntries(p3) do
+			local DataResult = InventoryStore.getOutfit(value.itemId).data(p3)
 			
-			if DataResult and DataResult.outfitDetail and IsWearingOutfitModule(GetOutfitAvatarStateModule(Value.itemId, DataResult.outfitDetail), GetOutfitKindModule(DataResult.itemCategory.itemSubType, DataResult.outfitDetail), AvatarState) then
+			if DataResult and DataResult.outfitDetail and IsWearingOutfitModule(GetOutfitAvatarStateModule(value.itemId, DataResult.outfitDetail), GetOutfitKindModule(DataResult.itemCategory.itemSubType, DataResult.outfitDetail), AvatarState) then
 				table.insert(DataResults, DataResult)
 			end
 		end
 		return DataResults
 	end)
-	local Computed2 = CreateComputedFunction(function(p5)
+	local Computed2 = CreateComputedFunction(function(p4)
 		-- upvalues: FFlagAXAvatarWorkshopPinningModule (upval), AvatarStateStore (copy), AvatarsPageStore (copy)
-		if FFlagAXAvatarWorkshopPinningModule then
-			return AvatarStateStore.getAvatarState(p5) ~= nil and (AvatarsPageStore.getLastPageReached(p5) or AvatarsPageStore.getHasFetchError(p5))
-		else
-			return AvatarsPageStore.getLastPageReached(p5)
-		end
+		return if FFlagAXAvatarWorkshopPinningModule then AvatarStateStore.getAvatarState(p4) ~= nil and (AvatarsPageStore.getLastPageReached(p4) or AvatarsPageStore.getHasFetchError(p4)) else AvatarsPageStore.getLastPageReached(p4)
 	end)
 	local v1 = nil
 	
-	local function stopFetchingRemainingPages() --[[ Line: 120 | Recovered 1 call inlined by the compiler ]]
+	local function stopFetchingRemainingPages()
 		-- upvalues: v1 (ref)
 		if v1 then
 			v1.isFinished = true
@@ -89,19 +82,26 @@ return function(p1)
 			if v1 and not v1.isFinished then
 				return stopFetchingRemainingPages
 			end
-			stopFetchingRemainingPages()
-			local Config = { isFinished = false, dispose = nil }
-			v1 = Config
-			Config.dispose = CreateEffectFunction(function(p5)
-				-- upvalues: Config (copy), AvatarStateStore (upval), Computed (upval), AvatarsPageStore (upval)
-				if Config.isFinished then return end
-				if AvatarStateStore.getAvatarState(p5) == nil then return end
-				if Computed(p5) ~= nil or AvatarsPageStore.getLastPageReached(p5) then
-					Config.isFinished = true
+			if v1 then
+				v1.isFinished = true
+				
+				if v1.dispose then
+					v1.dispose()
+				end
+				v1 = nil
+			end
+			local config = { isFinished = false, dispose = nil }
+			v1 = config
+			config.dispose = CreateEffectFunction(function(p4)
+				-- upvalues: config (copy), AvatarStateStore (upval), Computed (upval), AvatarsPageStore (upval)
+				if config.isFinished then return end
+				if AvatarStateStore.getAvatarState(p4) == nil then return end
+				if Computed(p4) ~= nil or AvatarsPageStore.getLastPageReached(p4) then
+					config.isFinished = true
 					
 					return
 				end
-				if not AvatarsPageStore.getHasFetchError(p5) and not AvatarsPageStore.getIsFetching(p5) then
+				if not AvatarsPageStore.getHasFetchError(p4) and not AvatarsPageStore.getIsFetching(p4) then
 					AvatarsPageStore.fetchNextPage()
 				end
 			end)

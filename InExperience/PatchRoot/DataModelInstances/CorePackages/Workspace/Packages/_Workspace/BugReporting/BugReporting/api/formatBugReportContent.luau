@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local _ = require(script.Parent.Parent.BugReporterTypes)
+﻿local _ = require(script.Parent.Parent.BugReporterTypes)
 local FFlagBugReportOmitMetadataFieldsModule = require(script.Parent.Parent.Flags.FFlagBugReportOmitMetadataFields)
 local FFlagBugReportOmitUserIdModule = require(script.Parent.Parent.Flags.FFlagBugReportOmitUserId)
 local FFlagBugReportOmitUserNameModule = require(script.Parent.Parent.Flags.FFlagBugReportOmitUserName)
@@ -43,7 +40,7 @@ return function(p1, EndIndex: number)
 	if not FFlagBugReportOmitLocaleModule then
 		table.insert(List, `- Locale: {p1.additionalInfo.locale}`)
 	end
-	for _, Value in {
+	for _, value in {
 		`- Client Channel: {p1.additionalInfo.clientChannel}`,
 		`- CoreScript Version: {p1.additionalInfo.coreScriptVersion}`,
 		`- Manufacturer: {p1.systemInfo.manufacturer}`,
@@ -53,7 +50,7 @@ return function(p1, EndIndex: number)
 		`- Network Type: {p1.systemInfo.networkType}`, "\n\n",
 		p1.logUrl and `[Backtrace Device Log|{p1.logUrl}]` or ""
 	} do
-		table.insert(List, Value)
+		table.insert(List, value)
 	end
 	return { title = Text, description = table.concat(List, "\n") }
 end

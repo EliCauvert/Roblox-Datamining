@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -25,52 +22,47 @@ local Callback2 = nil
 local Callback3 = nil
 local Callback1 = nil
 local SelectionSet = {}
-local T = {}
+local List = {}
 local NewMap = Map.new()
 
-local function addOperationVariable(p1) --[[ Line: 89 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: T (ref)
-	table.insert(T, p1)
+local function _(p1)
+	-- upvalues: List (ref)
+	table.insert(List, p1)
 end
 
-local function resetOperationVariables()
-	-- upvalues: T (ref)
-	T = {}
+local _ = function()
+	-- upvalues: List (ref)
+	List = {}
 end
 
-local function resetFieldMap()
+local _ = function()
 	-- upvalues: NewMap (ref), Map (copy)
 	NewMap = Map.new()
 end
 
 local Module = {
 	buildOperationNodeForField = function(p1)
-		-- upvalues: T (ref), NewMap (ref), Map (copy), GetRootTypeNamesFunction (copy), Callback (ref), Boolean (copy), Array (copy)
+		-- upvalues: List (ref), NewMap (ref), Map (copy), GetRootTypeNamesFunction (copy), Callback (ref), Boolean (copy), Array (copy)
 		local Schema = p1.schema
-		local Kind = p1.kind
-		local Field = p1.field
 		local Models = p1.models
-		local T1 = if p1.ignore == nil then {} else p1.ignore
 		local DepthLimit = p1.depthLimit
 		local CircularReferenceDepth = p1.circularReferenceDepth
-		local ArgNames = p1.argNames
-		local NoSelectedFields = p1.selectedFields == nil or p1.selectedFields
-		T = {}
+		List = {}
 		NewMap = Map.new()
 		local CallbackResult = Callback({
 			schema = Schema,
-			fieldName = Field,
-			kind = Kind,
+			fieldName = p1.field,
+			kind = p1.kind,
 			models = if Boolean.toJSBoolean(Models) then Models else {},
-			ignore = T1,
-			depthLimit = if Boolean.toJSBoolean(DepthLimit) then DepthLimit else math.huge,
+			ignore = if p1.ignore == nil then {} else p1.ignore,
+			depthLimit = if Boolean.toJSBoolean(DepthLimit) then DepthLimit else 1e999,
 			circularReferenceDepth = Boolean.toJSBoolean(CircularReferenceDepth) and CircularReferenceDepth or 1,
-			argNames = ArgNames,
-			selectedFields = NoSelectedFields,
+			argNames = p1.argNames,
+			selectedFields = p1.selectedFields == nil or p1.selectedFields,
 			rootTypeNames = GetRootTypeNamesFunction(Schema)
 		})
-		CallbackResult.variableDefinitions = Array.concat({}, T)
-		T = {}
+		CallbackResult.variableDefinitions = Array.concat({}, List)
+		List = {}
 		NewMap = Map.new()
 		
 		return CallbackResult
@@ -78,7 +70,7 @@ local Module = {
 }
 
 Callback = function(p1)
-	-- upvalues: GetDefinedRootTypeFunction (copy), Array (copy), Callback2 (ref), T (ref), Kind (copy), Callback1 (ref), addOperationVariable (copy)
+	-- upvalues: GetDefinedRootTypeFunction (copy), Array (copy), Callback2 (ref), List (ref), Kind (copy), Callback1 (ref)
 	local Schema = p1.schema
 	local FieldName = p1.fieldName
 	local Kind1 = p1.kind
@@ -94,11 +86,11 @@ Callback = function(p1)
 	local Text: string = ("%s_%s"):format(tostring(FieldName), (tostring(Kind1)))
 	
 	if GetResult and GetResult.args then
-		for _, Arg in GetResult.args do
-			local Name = Arg.name
+		for _, arg in GetResult.args do
+			local Name = arg.name
 			
 			if not ArgNames or Array.includes(ArgNames, Name) then
-				addOperationVariable(Callback2(Arg, Name))
+				table.insert(List, (Callback2(arg, Name)))
 			end
 		end
 	end
@@ -234,10 +226,9 @@ local function resolveSelectionSet(p2)
 		local IncludesResult = Array.includes(Ignore, Type.name)
 		local IncludesResult1 = Boolean.toJSBoolean(IncludesResult) and IncludesResult or Array.includes(Ignore, ("%s.%s"):format(Parent.name, (tostring(Path[#Path]))))
 		local IncludesResult2 = Array.includes(Models, Type.name)
-		local ToJSBooleanFunction1 = Boolean.toJSBoolean
 		local IncludesResult21 = not Boolean.toJSBoolean(FirstCall) and IncludesResult2
 		
-		if ToJSBooleanFunction1(if Boolean.toJSBoolean(IncludesResult21) then not Boolean.toJSBoolean(IncludesResult1) else IncludesResult21) then
+		if Boolean.toJSBoolean(if Boolean.toJSBoolean(IncludesResult21) then not Boolean.toJSBoolean(IncludesResult1) else IncludesResult21) then
 			return {
 				kind = Kind.SELECTION_SET,
 				selections = {
@@ -259,34 +250,24 @@ local function resolveSelectionSet(p2)
 					-- upvalues: SelectedFields (copy), Boolean (upval), Callback1 (upval), Type (copy), Fields (copy), Models (copy), Array (upval), Path (copy), Ancestors (copy), Ignore (copy), DepthLimit (copy), CircularReferenceDepth (copy), Schema (copy), Depth (copy), ArgNames (copy), RootTypeNames (copy), SelectionSet (upval)
 					local IsNotTable = typeof(SelectedFields) ~= "table" or SelectedFields[tostring(p3)]
 					
-					if Boolean.toJSBoolean(IsNotTable) then
-						return Callback1({
-							type = Type,
-							field = Fields:get(p3),
-							models = Models,
-							path = Array.concat({}, Path, { p3 }),
-							ancestors = Ancestors,
-							ignore = Ignore,
-							depthLimit = DepthLimit,
-							circularReferenceDepth = CircularReferenceDepth,
-							schema = Schema,
-							depth = Depth,
-							argNames = ArgNames,
-							selectedFields = IsNotTable,
-							rootTypeNames = RootTypeNames
-						})
-					else
-						return SelectionSet
-					end
+					return if Boolean.toJSBoolean(IsNotTable) then Callback1({
+						type = Type,
+						field = Fields:get(p3),
+						models = Models,
+						path = Array.concat({}, Path, { p3 }),
+						ancestors = Ancestors,
+						ignore = Ignore,
+						depthLimit = DepthLimit,
+						circularReferenceDepth = CircularReferenceDepth,
+						schema = Schema,
+						depth = Depth,
+						argNames = ArgNames,
+						selectedFields = IsNotTable,
+						rootTypeNames = RootTypeNames
+					}) else SelectionSet
 				end), function(SelectionSet1)
 					-- upvalues: SelectionSet (upval), Array (upval), Object (upval), Boolean (upval)
-					if SelectionSet1 == nil or SelectionSet1 == SelectionSet then
-						return false
-					elseif Array.indexOf(Object.keys(SelectionSet1), "selectionSet") == -1 then
-						return true
-					else
-						return Boolean.toJSBoolean(if typeof(SelectionSet1.selectionSet) == "table" and typeof(SelectionSet1.selectionSet.selections) == "table" then #SelectionSet1.selectionSet.selections else nil)
-					end
+					return SelectionSet1 ~= nil and SelectionSet1 ~= SelectionSet and (Array.indexOf(Object.keys(SelectionSet1), "selectionSet") == -1 or Boolean.toJSBoolean(if typeof(SelectionSet1.selectionSet) == "table" and typeof(SelectionSet1.selectionSet.selections) == "table" then #SelectionSet1.selectionSet.selections else nil))
 				end)
 			}
 		end
@@ -328,7 +309,7 @@ local function getArgumentName(Name, Path)
 end
 
 Callback1 = function(p2)
-	-- upvalues: GetNamedTypeFunction (copy), Boolean (copy), Array (copy), getArgumentName (copy), IsNonNullTypeFunction (copy), Callback2 (ref), T (ref), Kind (copy), NewMap (ref), IsScalarTypeFunction (copy), IsEnumTypeFunction (copy), resolveSelectionSet (copy), Object (copy), SelectionSet (copy), addOperationVariable (copy)
+	-- upvalues: GetNamedTypeFunction (copy), Boolean (copy), Array (copy), getArgumentName (copy), IsNonNullTypeFunction (copy), Callback2 (ref), List (ref), Kind (copy), NewMap (ref), IsScalarTypeFunction (copy), IsEnumTypeFunction (copy), resolveSelectionSet (copy), Object (copy), SelectionSet (copy)
 	local Type = p2.type
 	local Field = p2.field
 	local Models = p2.models
@@ -349,7 +330,7 @@ Callback1 = function(p2)
 	
 	if Boolean.toJSBoolean(Field.args) and #Field.args ~= 0 then
 		Arguments = Array.filter(Array.map(Field.args, function(p3)
-			-- upvalues: getArgumentName (upval), Path (copy), ArgNames (copy), Array (upval), Boolean (upval), IsNonNullTypeFunction (upval), Flag (ref), FirstCall (copy), Callback2 (upval), T (upval), Kind (upval), addOperationVariable (upval)
+			-- upvalues: getArgumentName (upval), Path (copy), ArgNames (copy), Array (upval), Boolean (upval), IsNonNullTypeFunction (upval), Flag (ref), FirstCall (copy), Callback2 (upval), List (upval), Kind (upval)
 			local ArgumentName = getArgumentName(p3.name, Path)
 			
 			if if ArgNames then not Array.includes(ArgNames, ArgumentName) else Boolean.toJSBoolean(ArgNames) then
@@ -359,7 +340,7 @@ Callback1 = function(p2)
 				return nil
 			else
 				if not Boolean.toJSBoolean(FirstCall) then
-					addOperationVariable(Callback2(p3, ArgumentName))
+					table.insert(List, (Callback2(p3, ArgumentName)))
 				end
 				return {
 					kind = Kind.ARGUMENT,
@@ -381,10 +362,9 @@ Callback1 = function(p2)
 	local ConcatResult = Array.concat({}, Path, { Field.name })
 	local v1 = Array.join(ConcatResult, ".")
 	local Name = Field.name
-	local ToJSBooleanFunction = Boolean.toJSBoolean
 	local HasResult = NewMap:has(v1)
 	
-	if ToJSBooleanFunction(if Boolean.toJSBoolean(HasResult) then NewMap:get(v1) ~= tostring(Field.type) else HasResult) then
+	if Boolean.toJSBoolean(if Boolean.toJSBoolean(HasResult) then NewMap:get(v1) ~= tostring(Field.type) else HasResult) then
 		Name ..= tostring(Field.type):gsub("!", "NonNull")
 	end
 	NewMap:set(v1, (tostring(Field.type)))
@@ -428,16 +408,10 @@ Callback3 = function(ConcatResult, p2): boolean
 	local Config = if p2 == nil then { depth = 1 } else p2
 	local ConcatResultEntry = ConcatResult[#ConcatResult]
 	
-	if Boolean.toJSBoolean(IsScalarTypeFunction(ConcatResultEntry)) then
-		return false
-	else
-		local Count = #Array.filter(ConcatResult, function(p3): boolean
-			-- upvalues: ConcatResultEntry (copy)
-			return p3.name == ConcatResultEntry.name
-		end)
-		
-		return Config.depth < Count
-	end
+	return not Boolean.toJSBoolean(IsScalarTypeFunction(ConcatResultEntry)) and Config.depth < #Array.filter(ConcatResult, function(p3): boolean
+		-- upvalues: ConcatResultEntry (copy)
+		return p3.name == ConcatResultEntry.name
+	end)
 end
 
 return Module

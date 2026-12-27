@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("Groups").Parent
+﻿local Parent = script:FindFirstAncestor("Groups").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Radius = FoundationModule.Enums.Radius
@@ -29,7 +26,7 @@ local function SkeletonRow(p1)
 		}, {
 			NameSkeleton = ReactModule.createElement(FoundationModule.View, {
 				Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_350),
-				sizeConstraint = { MaxSize = Vector2.new(200, math.huge) }
+				sizeConstraint = { MaxSize = Vector2.new(200, 1e999) }
 			}, {
 				Bar = ReactModule.createElement(FoundationModule.Skeleton, { Size = UDim2.fromScale(1, 1), radius = Radius.Small })
 			})

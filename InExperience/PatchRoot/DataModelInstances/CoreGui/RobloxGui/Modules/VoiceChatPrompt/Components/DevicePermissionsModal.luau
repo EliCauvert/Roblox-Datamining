@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local TModule = require(CorePackages.Packages.t)
 local ArgCheckModule = require(CorePackages.Workspace.Packages.ArgCheck)
@@ -10,7 +7,6 @@ local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local GetTextSizeFunction = require(CorePackages.Workspace.Packages.Style).GetTextSize
 local Button = UIBloxModule.App.Button.Button
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
-local Images = UIBloxModule.App.ImageSet.Images
 local AssetsModule = require(script.Parent.Parent.Parent.InGameMenu.Resources.Assets)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local GetMicDeeplinkDirectionsModule = require(script.Parent.Parent.Helpers.getMicDeeplinkDirections)
@@ -19,7 +15,7 @@ local GetFFlagSupportGamepadNavInVoiceModalsFunction = VoiceChatModule.Flags.Get
 local FeatureSettingsHubActionOpenSettings = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Action.OpenSettings")
 local FeatureSettingsHubActionOk = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Action.Ok")
 local FeatureSettingsHubActionNotNow = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Action.NotNow")
-local IconsControlsMicrophone = Images["icons/controls/microphone"]
+local IconsControlsMicrophone = UIBloxModule.App.ImageSet.Images["icons/controls/microphone"]
 local WrapResult = ArgCheckModule.wrap(TModule.strictInterface({
 	titleText = TModule.string,
 	bodyText = TModule.string,
@@ -37,10 +33,10 @@ local function DevicePermissionsModal(p1, p2)
 	assert(WrapResult(p1))
 	local MicDeeplinkDirectionsModule = GetMicDeeplinkDirectionsModule(p1.settingsAppAvailable, p1.UserInputService)
 	local PrimingTextModule = GetPrimingTextModule(p1.UserInputService)
-	local NewY = 20 + GetTextSizeFunction(p1.titleText, p1.promptStyle.Font.Header1.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Header1.Font, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y
-	local NewY1 = 20 + GetTextSizeFunction(p1.bodyText, p1.promptStyle.Font.Body.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Body.Font, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y
-	local NewY2: number = if PrimingTextModule then 10 + GetTextSizeFunction(PrimingTextModule, p1.promptStyle.Font.CaptionHeader.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.CaptionHeader.Font, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y else 0
-	local NewY3: number = if MicDeeplinkDirectionsModule then (if PrimingTextModule then 10 else 20) + GetTextSizeFunction(MicDeeplinkDirectionsModule, p1.promptStyle.Font.Body.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Body.Font, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y else 0
+	local NewY = 20 + GetTextSizeFunction(p1.titleText, p1.promptStyle.Font.Header1.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Header1.Font, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y
+	local NewY1 = 20 + GetTextSizeFunction(p1.bodyText, p1.promptStyle.Font.Body.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Body.Font, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y
+	local NewY2: number = if PrimingTextModule then 10 + GetTextSizeFunction(PrimingTextModule, p1.promptStyle.Font.CaptionHeader.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.CaptionHeader.Font, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y else 0
+	local NewY3: number = if MicDeeplinkDirectionsModule then (if PrimingTextModule then 10 else 20) + GetTextSizeFunction(MicDeeplinkDirectionsModule, p1.promptStyle.Font.Body.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Body.Font, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y else 0
 	local Stop = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then Enum.SelectionBehavior.Stop else nil
 	local Selectable = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then true else nil
 	

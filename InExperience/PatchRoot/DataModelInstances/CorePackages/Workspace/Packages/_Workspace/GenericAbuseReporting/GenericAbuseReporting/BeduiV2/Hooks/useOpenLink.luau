@@ -1,17 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local VRService = game:GetService("VRService")
 local AppLinking = require(Parent.RoactServiceTags).AppLinking
 local Default = require(Parent.LinkingProtocol).LinkingProtocol.default
-local NavigationRoduxModule = require(Parent.NavigationRodux)
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
@@ -30,17 +25,23 @@ return function()
 				Default:openURL(Detail)
 			elseif IsUsePreferredInputResultMatch or VRService.VREnabled then
 				UseRoactServiceResult:openURL(Detail)
+				
+				return
 			else
-				local Data = {
+				local config = {
 					name = AppPage.GenericWebPage,
 					detail = Detail,
 					extraProps = { title = Title }
 				}
 				
 				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+					NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+					
+					return
 				else
-					UseDispatchResult(NavigateDownFunction(Data))
+					UseDispatchResult(NavigateDownFunction(config))
+					
+					return
 				end
 			end
 		end

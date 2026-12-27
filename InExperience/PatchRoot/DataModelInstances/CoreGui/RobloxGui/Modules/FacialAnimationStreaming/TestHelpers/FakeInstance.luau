@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CreateFakeSignalModule = require(script.Parent.createFakeSignal)
-local Config = {
+﻿local CreateFakeSignalModule = require(script.Parent.createFakeSignal)
+local config = {
 	MeshPart = { "MeshPart", "BasePart", "Instance" },
 	Part = { "Part", "BasePart", "Instance" }
 }
-local Module = {}
-Module.__index = Module
+local FakeInstanceModule = {}
+FakeInstanceModule.__index = FakeInstanceModule
 
-function Module.new(ClassName, p1)
-	-- upvalues: CreateFakeSignalModule (copy), Module (copy)
+function FakeInstanceModule.new(ClassName, p1)
+	-- upvalues: CreateFakeSignalModule (copy), FakeInstanceModule (copy)
 	return (setmetatable({
 		Parent = nil,
 		_isDataModelRoot = false,
@@ -21,29 +18,29 @@ function Module.new(ClassName, p1)
 		DescendantAdded = CreateFakeSignalModule(),
 		DescendantRemoving = CreateFakeSignalModule(),
 		AncestryChanged = CreateFakeSignalModule()
-	}, Module))
+	}, FakeInstanceModule))
 end
 
-function Module.newDataModelRoot()
-	-- upvalues: Module (copy)
-	local Workspace = Module.new("Workspace")
+function FakeInstanceModule.newDataModelRoot()
+	-- upvalues: FakeInstanceModule (copy)
+	local Workspace = FakeInstanceModule.new("Workspace")
 	Workspace._isDataModelRoot = true
 	
 	return Workspace
 end
 
-function Module:IsA(Value): boolean
-	-- upvalues: Config (copy)
+function FakeInstanceModule:IsA(Value): boolean
+	-- upvalues: config (copy)
 	if self.ClassName == Value then
 		return true
 	else
-		local Setting = Config[self.ClassName]
+		local Entry = config[self.ClassName]
 		
-		return if Setting then table.find(Setting, Value) ~= nil else Value == "Instance"
+		return if Entry then table.find(Entry, Value) ~= nil else Value == "Instance"
 	end
 end
 
-function Module:IsDescendantOf(Parent): boolean
+function FakeInstanceModule:IsDescendantOf(Parent): boolean
 	local Parent1 = self.Parent
 	while Parent1 do
 		if Parent1 == Parent then
@@ -57,42 +54,43 @@ function Module:IsDescendantOf(Parent): boolean
 	return false
 end
 
-function Module:GetChildren()
+function FakeInstanceModule:GetChildren()
 	return table.clone(self._children)
 end
 
-function Module.GetDescendants(p1)
+function FakeInstanceModule.GetDescendants(p1)
 	local List = {}
 	
-	for _, Child in p1._children do
-		table.insert(List, Child)
+	for _, child in p1._children do
+		table.insert(List, child)
 		
-		for _, Descendant in Child:GetDescendants() do
-			table.insert(List, Descendant)
+		for _, descendant in child:GetDescendants() do
+			table.insert(List, descendant)
 		end
 	end
 	return List
 end
 
-function Module.FindFirstChildOfClass(p2, ClassName)
-	for _, Child in p2._children do
-		if Child.ClassName == ClassName then
-			return Child
+function FakeInstanceModule.FindFirstChildOfClass(p2, ClassName)
+	for _, child in p2._children do
+		if child.ClassName == ClassName then
+			return child
 		end
 	end
 	return nil
 end
 
-function Module.FindFirstChildWhichIsA(Object, ClassName, p3)
-	for _, Value in if p3 then Object:GetDescendants() else Object._children do
-		if Value:IsA(ClassName) then
-			return Value
+function FakeInstanceModule.FindFirstChildWhichIsA(Object, ClassName, p3)
+	local Descendants = if p3 then Object:GetDescendants() else Object._children
+	for _, descendant in Descendants do
+		if descendant:IsA(ClassName) then
+			return descendant
 		end
 	end
 	return nil
 end
 
-local function forEachAncestor(Parent, Callback: (any) -> ())
+local function _(Parent, Callback: (any) -> ())
 	local Parent1 = Parent
 	while Parent1 do
 		Callback(Parent1)
@@ -103,12 +101,12 @@ end
 local function fireAncestryChanged(Object, Parent)
 	Object.AncestryChanged:Fire(Object, Parent)
 	
-	for _, Descendant in Object:GetDescendants() do
-		Descendant.AncestryChanged:Fire(Object, Parent)
+	for _, descendant in Object:GetDescendants() do
+		descendant.AncestryChanged:Fire(Object, Parent)
 	end
 end
 
-function Module:setParent(Parent)
+function FakeInstanceModule:setParent(Parent)
 	-- upvalues: fireAncestryChanged (copy)
 	local Parent1 = self.Parent
 	
@@ -116,19 +114,21 @@ function Module:setParent(Parent)
 	if Parent1 then
 		local List = { self }
 		
-		for _, Descendant in self:GetDescendants() do
-			table.insert(List, Descendant)
+		for _, descendant in self:GetDescendants() do
+			table.insert(List, descendant)
 		end
-		local function v11(Parent) --[[ Line: 124 | Recovered 1 call inlined by the compiler ]]
+		local function _(p4)
 			-- upvalues: List (copy)
-			for _, Value in List do
-				Parent.DescendantRemoving:Fire(Value)
+			for _, value in List do
+				p4.DescendantRemoving:Fire(value)
 			end
 		end
 		
 		local Parent2 = Parent1
 		while Parent2 do
-			v11(Parent2)
+			for _, value in List do
+				Parent2.DescendantRemoving:Fire(value)
+			end
 			Parent2 = Parent2.Parent
 		end
 		local FoundIndex: number? = table.find(Parent1._children, self)
@@ -143,28 +143,30 @@ function Module:setParent(Parent)
 		table.insert(Parent._children, self)
 		local List1 = { self }
 		
-		for _, Descendant1 in self:GetDescendants() do
-			table.insert(List1, Descendant1)
+		for _, descendant1 in self:GetDescendants() do
+			table.insert(List1, descendant1)
 		end
-		local function v15(Parent) --[[ Line: 143 | Recovered 1 call inlined by the compiler ]]
+		local _ = function(p5)
 			-- upvalues: List1 (copy)
-			for _, Value in List1 do
-				Parent.DescendantAdded:Fire(Value)
+			for _, value in List1 do
+				p5.DescendantAdded:Fire(value)
 			end
 		end
 		
 		local Parent3 = Parent
 		while Parent3 do
-			v15(Parent3)
+			for _, value1 in List1 do
+				Parent3.DescendantAdded:Fire(value1)
+			end
 			Parent3 = Parent3.Parent
 		end
 	end
 	fireAncestryChanged(self, Parent)
 end
 
-function Module:Destroy()
+function FakeInstanceModule:Destroy()
 	self.Destroyed = true
 	self:setParent(nil)
 end
 
-return Module
+return FakeInstanceModule

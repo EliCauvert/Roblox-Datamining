@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -81,28 +78,28 @@ function ReportSentDialog.init(p1)
 	
 	function p1.getToastMessage(p2)
 		-- upvalues: p1 (copy)
-		local Data = {
+		local config = {
 			title = p2.toastDefaultTitle,
 			description = p2.toastDefaultDescription
 		}
 		
 		if p1.state.isMuteCheckBoxSelected and p1.state.isBlockCheckBoxSelected then
-			Data.title = p2.toastMutedAndBlockedTitle
-			Data.description = p2.toastMutedAndBlockedDescription
+			config.title = p2.toastMutedAndBlockedTitle
+			config.description = p2.toastMutedAndBlockedDescription
 			
-			return Data
+			return config
 		end
 		if p1.state.isMuteCheckBoxSelected then
-			Data.title = p2.toastMutedTitle
-			Data.description = p2.toastMutedDescription
+			config.title = p2.toastMutedTitle
+			config.description = p2.toastMutedDescription
 			
-			return Data
+			return config
 		end
 		if p1.state.isBlockCheckBoxSelected then
-			Data.title = p2.toastBlockedTitle
-			Data.description = p2.toastBlockedDescription
+			config.title = p2.toastBlockedTitle
+			config.description = p2.toastBlockedDescription
 		end
-		return Data
+		return config
 	end
 	
 	function p1.onConfirm(p2)
@@ -175,51 +172,47 @@ end
 
 function ReportSentDialog.renderBlockFrame(p1)
 	-- upvalues: WithLocalizationModule (copy), RoactModule (copy), DividerModule (copy), BlockPlayerItemModule (copy), AssetsModule (copy)
-	if p1:isReportingPlayer() then
-		return WithLocalizationModule({
-			mutePlayerText = "CoreScripts.InGameMenu.Report.Mute",
-			mutePlayerDescription = "CoreScripts.InGameMenu.Report.MuteDescription",
-			blockPlayerText = "CoreScripts.InGameMenu.Report.Block",
-			blockPlayerDescription = "CoreScripts.InGameMenu.Report.BlockDescription"
-		})(function(p2)
-			-- upvalues: RoactModule (upval), DividerModule (upval), p1 (copy), BlockPlayerItemModule (upval), AssetsModule (upval)
-			return RoactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				LayoutOrder = 2,
-				Size = UDim2.new(1, 0, 1, 0)
-			}, {
-				Layout = RoactModule.createElement("UIListLayout", {
-					FillDirection = Enum.FillDirection.Vertical,
-					HorizontalAlignment = Enum.HorizontalAlignment.Left,
-					SortOrder = Enum.SortOrder.LayoutOrder
-				}),
-				Divider = RoactModule.createElement(DividerModule, { LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 1) }),
-				MutePlayerItem = if p1:isVoiceReport() then RoactModule.createElement(BlockPlayerItemModule, {
-					layoutOrder = 2,
-					size = UDim2.new(1, 0, 0, 72),
-					text = p2.mutePlayerText,
-					description = p2.mutePlayerDescription,
-					icon = AssetsModule.Images.MuteIcon.Image,
-					iconSize = AssetsModule.Images.MuteIcon.Size,
-					isDisabled = p1.state.isBlockCheckBoxSelected,
-					isCheckBoxSelected = p1.state.isMuteCheckBoxSelected,
-					onCheckBoxActivated = p1.onMuteCheckBoxActivated
-				}) else nil,
-				BlockPlayerItem = RoactModule.createElement(BlockPlayerItemModule, {
-					layoutOrder = 3,
-					size = UDim2.new(1, 0, 0, 72),
-					text = p2.blockPlayerText,
-					description = p2.blockPlayerDescription,
-					icon = AssetsModule.Images.BlockIcon.Image,
-					iconSize = AssetsModule.Images.BlockIcon.Size,
-					isCheckBoxSelected = p1.state.isBlockCheckBoxSelected,
-					onCheckBoxActivated = p1.onBlockCheckBoxActivated
-				})
+	return if p1:isReportingPlayer() then WithLocalizationModule({
+		mutePlayerText = "CoreScripts.InGameMenu.Report.Mute",
+		mutePlayerDescription = "CoreScripts.InGameMenu.Report.MuteDescription",
+		blockPlayerText = "CoreScripts.InGameMenu.Report.Block",
+		blockPlayerDescription = "CoreScripts.InGameMenu.Report.BlockDescription"
+	})(function(p2)
+		-- upvalues: RoactModule (upval), DividerModule (upval), p1 (copy), BlockPlayerItemModule (upval), AssetsModule (upval)
+		return RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			LayoutOrder = 2,
+			Size = UDim2.new(1, 0, 1, 0)
+		}, {
+			Layout = RoactModule.createElement("UIListLayout", {
+				FillDirection = Enum.FillDirection.Vertical,
+				HorizontalAlignment = Enum.HorizontalAlignment.Left,
+				SortOrder = Enum.SortOrder.LayoutOrder
+			}),
+			Divider = RoactModule.createElement(DividerModule, { LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 1) }),
+			MutePlayerItem = if p1:isVoiceReport() then RoactModule.createElement(BlockPlayerItemModule, {
+				layoutOrder = 2,
+				size = UDim2.new(1, 0, 0, 72),
+				text = p2.mutePlayerText,
+				description = p2.mutePlayerDescription,
+				icon = AssetsModule.Images.MuteIcon.Image,
+				iconSize = AssetsModule.Images.MuteIcon.Size,
+				isDisabled = p1.state.isBlockCheckBoxSelected,
+				isCheckBoxSelected = p1.state.isMuteCheckBoxSelected,
+				onCheckBoxActivated = p1.onMuteCheckBoxActivated
+			}) else nil,
+			BlockPlayerItem = RoactModule.createElement(BlockPlayerItemModule, {
+				layoutOrder = 3,
+				size = UDim2.new(1, 0, 0, 72),
+				text = p2.blockPlayerText,
+				description = p2.blockPlayerDescription,
+				icon = AssetsModule.Images.BlockIcon.Image,
+				iconSize = AssetsModule.Images.BlockIcon.Size,
+				isCheckBoxSelected = p1.state.isBlockCheckBoxSelected,
+				onCheckBoxActivated = p1.onBlockCheckBoxActivated
 			})
-		end)
-	else
-		return nil
-	end
+		})
+	end) else nil
 end
 
 function ReportSentDialog.renderContents(p1)
@@ -287,53 +280,49 @@ end
 
 function ReportSentDialog.render(p1)
 	-- upvalues: WithLocalizationModule (copy), RoactModule (copy), ModalDialogModule (copy), Button (copy), ButtonType (copy)
-	if p1:isReportingPlayer() then
-		return WithLocalizationModule({
-			titleText = "CoreScripts.InGameMenu.Report.ThanksForReport",
-			toastDefaultTitle = "CoreScripts.InGameMenu.Report.Confirmation.ThanksForReport",
-			toastDefaultDescription = "CoreScripts.InGameMenu.Report.Confirmation.ThanksForReportDescription",
-			toastMutedTitle = "CoreScripts.InGameMenu.Report.Confirmation.Muted",
-			toastMutedAndBlockedTitle = "CoreScripts.InGameMenu.Report.Confirmation.MutedAndBlocked",
-			toastBlockedTitle = "CoreScripts.InGameMenu.Report.Confirmation.Blocked",
-			dismissText = if p1:doesRequireConfirmation() then "CoreScripts.InGameMenu.Report.Confirm" else "CoreScripts.InGameMenu.Report.Done",
-			toastMutedDescription = {
-				"CoreScripts.InGameMenu.Report.Confirmation.MutedDescriptionWithUser",
-				RBX_NAME = p1.props.targetPlayer.Name
-			},
-			toastMutedAndBlockedDescription = {
-				"CoreScripts.InGameMenu.Report.Confirmation.MutedAndBlockedDescriptionWithUser",
-				RBX_NAME = p1.props.targetPlayer.Name
-			},
-			toastBlockedDescription = {
-				"CoreScripts.InGameMenu.Report.Confirmation.MutedAndBlockedDescriptionWithUser",
-				RBX_NAME = p1.props.targetPlayer.Name
-			}
-		})(function(p2)
-			-- upvalues: RoactModule (upval), ModalDialogModule (upval), p1 (copy), Button (upval), ButtonType (upval)
-			return RoactModule.createFragment({
-				ModalDialog = RoactModule.createElement(ModalDialogModule, {
-					visible = p1.props.isReportSentOpen,
-					screenSize = p1.props.screenSize,
-					titleText = p2.titleText,
-					contents = p1:renderContents(),
-					actionButtons = RoactModule.createElement(Button, {
-						buttonType = ButtonType.PrimarySystem,
-						size = UDim2.new(1, 0, 1, 0),
-						onActivated = function()
-							-- upvalues: p1 (upval), p2 (copy)
-							return p1.onConfirm(p2)
-						end,
-						text = p2.dismissText,
-						[RoactModule.Ref] = p1.buttonRef
-					}),
-					onDismiss = p1.onCancel
+	return if p1:isReportingPlayer() then WithLocalizationModule({
+		titleText = "CoreScripts.InGameMenu.Report.ThanksForReport",
+		toastDefaultTitle = "CoreScripts.InGameMenu.Report.Confirmation.ThanksForReport",
+		toastDefaultDescription = "CoreScripts.InGameMenu.Report.Confirmation.ThanksForReportDescription",
+		toastMutedTitle = "CoreScripts.InGameMenu.Report.Confirmation.Muted",
+		toastMutedAndBlockedTitle = "CoreScripts.InGameMenu.Report.Confirmation.MutedAndBlocked",
+		toastBlockedTitle = "CoreScripts.InGameMenu.Report.Confirmation.Blocked",
+		dismissText = if p1:doesRequireConfirmation() then "CoreScripts.InGameMenu.Report.Confirm" else "CoreScripts.InGameMenu.Report.Done",
+		toastMutedDescription = {
+			"CoreScripts.InGameMenu.Report.Confirmation.MutedDescriptionWithUser",
+			RBX_NAME = p1.props.targetPlayer.Name
+		},
+		toastMutedAndBlockedDescription = {
+			"CoreScripts.InGameMenu.Report.Confirmation.MutedAndBlockedDescriptionWithUser",
+			RBX_NAME = p1.props.targetPlayer.Name
+		},
+		toastBlockedDescription = {
+			"CoreScripts.InGameMenu.Report.Confirmation.MutedAndBlockedDescriptionWithUser",
+			RBX_NAME = p1.props.targetPlayer.Name
+		}
+	})(function(p2)
+		-- upvalues: RoactModule (upval), ModalDialogModule (upval), p1 (copy), Button (upval), ButtonType (upval)
+		return RoactModule.createFragment({
+			ModalDialog = RoactModule.createElement(ModalDialogModule, {
+				visible = p1.props.isReportSentOpen,
+				screenSize = p1.props.screenSize,
+				titleText = p2.titleText,
+				contents = p1:renderContents(),
+				actionButtons = RoactModule.createElement(Button, {
+					buttonType = ButtonType.PrimarySystem,
+					size = UDim2.new(1, 0, 1, 0),
+					onActivated = function()
+						-- upvalues: p1 (upval), p2 (copy)
+						return p1.onConfirm(p2)
+					end,
+					text = p2.dismissText,
+					[RoactModule.Ref] = p1.buttonRef
 				}),
-				FocusHandler = p1:renderFocusHandler()
-			})
-		end)
-	else
-		return nil
-	end
+				onDismiss = p1.onCancel
+			}),
+			FocusHandler = p1:renderFocusHandler()
+		})
+	end) else nil
 end
 
 function ReportSentDialog.didUpdate(p1, p2, _)

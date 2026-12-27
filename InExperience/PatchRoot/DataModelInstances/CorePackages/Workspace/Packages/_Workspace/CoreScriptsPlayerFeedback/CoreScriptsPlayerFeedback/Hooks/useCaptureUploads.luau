@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
+﻿local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
 local ReactModule = require(CoreScriptsPlayerFeedback.Parent.React)
 local _ = require(CoreScriptsPlayerFeedback.CaptureTypes)
 local GetCaptureKeyModule = require(CoreScriptsPlayerFeedback.Utils.getCaptureKey)
@@ -18,8 +15,8 @@ return function()
 		uploadStatuses = UseStateResult,
 		anyUploading = ReactModule.useMemo(function(): boolean
 			-- upvalues: UseStateResult (copy)
-			for _, Value in UseStateResult do
-				if Value.status == "uploading" then
+			for _, value in UseStateResult do
+				if value.status == "uploading" then
 					return true
 				end
 			end
@@ -27,8 +24,8 @@ return function()
 		end, { UseStateResult }),
 		hasNonModerationFailure = ReactModule.useMemo(function(): boolean
 			-- upvalues: UseStateResult (copy)
-			for _, Value in UseStateResult do
-				if Value.status == "failed" and Value.failureReason ~= Enum.UploadCaptureResult.CaptureModerated then
+			for _, value in UseStateResult do
+				if value.status == "failed" and value.failureReason ~= Enum.UploadCaptureResult.CaptureModerated then
 					return true
 				end
 			end
@@ -36,92 +33,92 @@ return function()
 		end, { UseStateResult }),
 		onCapturesAdded = ReactModule.useCallback(function(List)
 			-- upvalues: GetCaptureKeyModule (upval), UseStateResult (copy), UseStateResult2 (copy), UseRefResult (copy), UseRefResult1 (copy), UseRefResult2 (copy), UploadCaptureAssetModule (upval)
-			local T = {}
+			local t = {}
 			
-			for _, Value in List do
-				T[GetCaptureKeyModule(Value)] = Value
+			for _, value in List do
+				t[GetCaptureKeyModule(value)] = value
 			end
 			local Captures = {}
 			
-			for i, Value1 in T do
+			for i, value1 in t do
 				if UseStateResult[i] == nil then
-					table.insert(Captures, Value1)
+					table.insert(Captures, value1)
 				end
 			end
 			UseStateResult2(function(List)
-				-- upvalues: T (copy), Captures (copy), GetCaptureKeyModule (upval), UseRefResult (upval)
-				local T1 = {}
+				-- upvalues: t (copy), Captures (copy), GetCaptureKeyModule (upval), UseRefResult (upval)
+				local t1 = {}
 				
-				for i, Value in List do
-					if T[i] then
-						T1[i] = Value
+				for i, value in List do
+					if t[i] then
+						t1[i] = value
 					end
 				end
 				local Order = 0
 				
-				for _, Value in List do
-					if Value.order and Order < Value.order then
-						Order = Value.order
+				for _, value1 in List do
+					if value1.order and Order < value1.order then
+						Order = value1.order
 					end
 				end
-				for _, Capture in Captures do
+				for _, capture in Captures do
 					Order += 1
-					local CaptureKeyModule = GetCaptureKeyModule(Capture)
+					local CaptureKeyModule = GetCaptureKeyModule(capture)
 					local CurrentEntry = UseRefResult.current[CaptureKeyModule]
 					
 					if CurrentEntry then
-						T1[CaptureKeyModule] = {
-							capture = Capture,
+						t1[CaptureKeyModule] = {
+							capture = capture,
 							status = CurrentEntry.status,
 							assetId = CurrentEntry.assetId,
 							failureReason = CurrentEntry.failureReason,
 							order = Order
 						}
 					else
-						T1[CaptureKeyModule] = {
+						t1[CaptureKeyModule] = {
 							status = "uploading",
 							assetId = nil,
-							capture = Capture,
+							capture = capture,
 							order = Order
 						}
 					end
 				end
-				return T1
+				return t1
 			end)
 			
-			for _, Capture in Captures do
-				local CaptureKeyModule = GetCaptureKeyModule(Capture)
+			for _, capture in Captures do
+				local CaptureKeyModule = GetCaptureKeyModule(capture)
 				
 				if not UseRefResult.current[CaptureKeyModule] and not UseRefResult1.current[CaptureKeyModule] then
 					UseRefResult2.current += 1
 					local Current = UseRefResult2.current
 					UseRefResult1.current[CaptureKeyModule] = Current
 					task.spawn(function()
-						-- upvalues: UploadCaptureAssetModule (upval), Capture (copy), UseRefResult1 (upval), CaptureKeyModule (copy), Current (copy), UseRefResult (upval), UseStateResult2 (upval)
-						local UploadCaptureAssetModuleResult, UploadCaptureAssetModuleResult2 = UploadCaptureAssetModule(Capture)
+						-- upvalues: UploadCaptureAssetModule (upval), capture (copy), UseRefResult1 (upval), CaptureKeyModule (copy), Current (copy), UseRefResult (upval), UseStateResult2 (upval)
+						local UploadCaptureAssetModuleResult, UploadCaptureAssetModuleResult2 = UploadCaptureAssetModule(capture)
 						
 						if UseRefResult1.current[CaptureKeyModule] ~= Current then return end
 						UseRefResult1.current[CaptureKeyModule] = nil
-						local Data = {
+						local config = {
 							order = nil,
-							capture = Capture,
+							capture = capture,
 							status = if UploadCaptureAssetModuleResult == nil then "failed" else "succeeded",
 							failureReason = UploadCaptureAssetModuleResult2,
 							assetId = UploadCaptureAssetModuleResult
 						}
 						
 						if UploadCaptureAssetModuleResult ~= nil or UploadCaptureAssetModuleResult2 == Enum.UploadCaptureResult.CaptureModerated then
-							UseRefResult.current[CaptureKeyModule] = Data
+							UseRefResult.current[CaptureKeyModule] = config
 						end
 						UseStateResult2(function(Tbl)
-							-- upvalues: CaptureKeyModule (upval), Capture (upval), Data (copy)
+							-- upvalues: CaptureKeyModule (upval), capture (upval), config (copy)
 							if Tbl[CaptureKeyModule] then
 								local Copy = table.clone(Tbl)
 								Copy[CaptureKeyModule] = {
-									capture = Capture,
-									status = Data.status,
-									failureReason = Data.failureReason,
-									assetId = Data.assetId,
+									capture = capture,
+									status = config.status,
+									failureReason = config.failureReason,
+									assetId = config.assetId,
 									order = Tbl[CaptureKeyModule] and Tbl[CaptureKeyModule].order
 								}
 								

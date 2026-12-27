@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local GuiService = game:GetService("GuiService")
@@ -36,7 +33,7 @@ local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeatur
 local GetFFlagAddMorePhoneUpsellEventsFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagAddMorePhoneUpsellEvents
 RobloxGui:WaitForChild("Modules"):WaitForChild("TenFootInterface")
 local ConstantsModule1 = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
-local function Initialize()
+local v1 = (function()
 	-- upvalues: RobloxGui (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), ConstantsModule1 (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UseAppPolicyFunction (copy), ReactModule (copy), StyledTextLabel (copy), Button (copy), ButtonType (copy), GetFFlagAddMorePhoneUpsellEventsFunction (copy), GetPlatformTargetFunction (copy), EventStreamConstants (copy), PhoneUpsellController (copy), Default (copy), GetFFlagDisablePVUpsellDataConsentFunction (copy), PhoneLegalDisclaimer (copy), Constants (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseInputTypeFunction (copy), InputTypeConstants (copy), GuiService (copy), ContextActionService (copy), PostPhoneUpsellDisplayedFunction (copy), UseEventConnectionFunction (copy), ButtonStack (copy), LeaveGameModule (copy), InExperienceProviderContainer (copy), RoactModule (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	NewPage.playsessionid = ""
@@ -364,15 +361,15 @@ local function Initialize()
 	NewPage.Page.AutomaticSize = Enum.AutomaticSize.Y
 	
 	return NewPage
-end
-
-local v1 = Initialize()
+end)()
 
 function v1.SetUpsellProp(p1, UpsellType)
 	-- upvalues: ConstantsModule (copy), RoactModule (copy), ReactModule (copy), InExperienceProviderContainer (copy)
 	if UpsellType ~= ConstantsModule.PHONE_UPSELL_VALUE_PROP.None then
 		p1.upsellType = UpsellType
 		p1.handle = RoactModule.update(p1.handle, ReactModule.createElement(InExperienceProviderContainer, {}, ReactModule.createElement(p1.LeaveGameComponent, { showWebpage = function() end }, {})))
+		
+		return
 	end
 end
 

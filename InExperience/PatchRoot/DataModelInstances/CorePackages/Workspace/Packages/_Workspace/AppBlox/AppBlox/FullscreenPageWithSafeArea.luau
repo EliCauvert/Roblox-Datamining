@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local RoactModule = require(Parent.Roact)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local GetSafeAreaSizeFunction = require(Parent.InputUi).getSafeAreaSize
@@ -25,27 +22,23 @@ function FullscreenPageWithSafeArea.render(p1)
 	local IncludeBottomBar = p1.props.includeBottomBar
 	local CountSystemBarsOnce = if FixFullscreenPageDeviceSafePadding then p1.props.countSystemBarsOnce else nil
 	local RenderFullscreenBackgroundFunction = p1.props.renderFullscreenBackground
-	local Property = p1.props[RoactModule.Children]
+	local Prop = p1.props[RoactModule.Children]
 	local ButtonRef = p1.props.buttonRef
 	local DeviceSafePadding = if FFlagExtendScrollingFramesBySafeInsets then p1.props.deviceSafePadding else nil
 	
 	if ScreenSize.X == 0 or ScreenSize.Y == 0 then
 		return nil
 	end
-	local SafeAreaSize = GetSafeAreaSizeFunction(ScreenSize, GlobalGuiInset)
-	
-	if FFlagExtendScrollingFramesBySafeInsets and FixFullscreenPageDeviceSafePadding and CountSystemBarsOnce and DisplayModule.shouldUseDeviceSafeInsets then
-		SafeAreaSize = UDim2.fromOffset(ScreenSize.X - GlobalGuiInset.left - DeviceSafePadding.left - DeviceSafePadding.right, ScreenSize.Y - GlobalGuiInset.top - DeviceSafePadding.top - DeviceSafePadding.bottom)
-	end
+	local _UDim2 = if FFlagExtendScrollingFramesBySafeInsets and FixFullscreenPageDeviceSafePadding and CountSystemBarsOnce and DisplayModule.shouldUseDeviceSafeInsets then UDim2.fromOffset(ScreenSize.X - GlobalGuiInset.left - DeviceSafePadding.left - DeviceSafePadding.right, ScreenSize.Y - GlobalGuiInset.top - DeviceSafePadding.top - DeviceSafePadding.bottom) else GetSafeAreaSizeFunction(ScreenSize, GlobalGuiInset)
 	local NewTop = GlobalGuiInset.top + (FFlagExtendScrollingFramesBySafeInsets and DeviceSafePadding.top or 0)
 	local UseFullScalePage = p1.props.useFullScalePage or IsVRAppBuildFunction()
 	
 	if IncludeStatusBar then
-		SafeAreaSize = UDim2.new(0, SafeAreaSize.X.Offset, 0, SafeAreaSize.Y.Offset - StatusBarHeight)
+		_UDim2 = UDim2.new(0, _UDim2.X.Offset, 0, _UDim2.Y.Offset - StatusBarHeight)
 		NewTop += StatusBarHeight
 	end
 	if IncludeBottomBar then
-		SafeAreaSize = UDim2.new(0, SafeAreaSize.X.Offset, 0, SafeAreaSize.Y.Offset - Constants.BOTTOM_BAR_SIZE)
+		_UDim2 = UDim2.new(0, _UDim2.X.Offset, 0, _UDim2.Y.Offset - Constants.BOTTOM_BAR_SIZE)
 	end
 	return RoactModule.createElement("Frame", {
 		Position = if UseFullScalePage then UDim2.new(0, 0, 0, 0) else UDim2.new(0, -GlobalGuiInset.left - (FFlagExtendScrollingFramesBySafeInsets and DeviceSafePadding.left or 0), 0, -GlobalGuiInset.top - (FFlagExtendScrollingFramesBySafeInsets and DeviceSafePadding.top or 0)),
@@ -61,9 +54,9 @@ function FullscreenPageWithSafeArea.render(p1)
 		SafeAreaFrame = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Position = if UseFullScalePage then UDim2.new(0, 0, 0, 0) else UDim2.new(0, GlobalGuiInset.left + (FFlagExtendScrollingFramesBySafeInsets and DeviceSafePadding.left or 0), 0, NewTop),
-			Size = if UseFullScalePage then UDim2.new(1, 0, 1, 0) else SafeAreaSize,
+			Size = if UseFullScalePage then UDim2.new(1, 0, 1, 0) else _UDim2,
 			ZIndex = if RenderFullscreenBackgroundFunction then 2 else 1
-		}, Property)
+		}, Prop)
 	})
 end
 
@@ -77,9 +70,7 @@ end)(FullscreenPageWithSafeArea)
 
 return if FFlagExtendScrollingFramesBySafeInsets then function(p1)
 	-- upvalues: UseSignalStateFunction (copy), DisplayModule (copy), CryoModule (copy), RoactModule (copy), v1 (copy)
-	local JoinResult = CryoModule.Dictionary.join(p1, {
+	return RoactModule.createElement(v1, (CryoModule.Dictionary.join(p1, {
 		deviceSafePadding = UseSignalStateFunction(DisplayModule.GetDisplayStore().getDeviceSafePadding)
-	})
-	
-	return RoactModule.createElement(v1, JoinResult)
+	})))
 end else v1

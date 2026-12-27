@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script:FindFirstAncestor("GameDetail").Parent
+﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
 local RunService = game:GetService("RunService")
 local TelemetryService = game:GetService("TelemetryService")
 local ReactModule = require(Parent.React)
 local Logger = require(Parent.Loggers).Logger
 local ExperienceDetailsMotionJitterHundredthsPercent = game:DefineFastInt("ExperienceDetailsMotionJitterHundredthsPercent", 0)
-local Data = {
+local config = {
 	eventName = "ExperienceDetailsMotionJitterPercent",
 	description = "Reverse movement as a percentage of total experience details surface motion",
 	backends = { "RobloxTelemetryStat" },
@@ -15,33 +12,35 @@ local Data = {
 	lastUpdated = { 2026, 6, 18 }
 }
 
-local function readPositionY(Current, p1) --[[ Line: 32 | Recovered 1 call inlined by the compiler ]]
-	return Current[p1].Y
+local function _(p1, p2)
+	return p1[p2].Y
 end
 
 local function logMotionJitter(p1, Surface, p2)
-	-- upvalues: Logger (copy), TelemetryService (copy), Data (copy)
+	-- upvalues: Logger (copy), TelemetryService (copy), config (copy)
 	Logger:info("[useMotionJitterMetric] Logging motion jitter")
 	
 	if p2 == "settled" then
-		TelemetryService:LogStat(Data, {
+		TelemetryService:LogStat(config, {
 			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo },
 			customFields = { surface = Surface }
 		}, p1.jitterPx * 100 / p1.travelPx)
+		
+		return
 	else
 		Logger:warning("[useMotionJitterMetric] Should only log motion jitter for reason: settled")
 	end
 end
 
 return function(p1, Surface, p2, p3)
-	-- upvalues: ReactModule (copy), ExperienceDetailsMotionJitterHundredthsPercent (copy), Logger (copy), logMotionJitter (copy), RunService (copy), readPositionY (copy)
+	-- upvalues: ReactModule (copy), ExperienceDetailsMotionJitterHundredthsPercent (copy), Logger (copy), logMotionJitter (copy), RunService (copy)
 	ReactModule.useEffect(function()
-		-- upvalues: ExperienceDetailsMotionJitterHundredthsPercent (upval), Logger (upval), logMotionJitter (upval), Surface (copy), RunService (upval), p1 (copy), p3 (copy), p2 (copy), readPositionY (upval)
+		-- upvalues: ExperienceDetailsMotionJitterHundredthsPercent (upval), Logger (upval), logMotionJitter (upval), Surface (copy), RunService (upval), p1 (copy), p3 (copy), p2 (copy)
 		if ExperienceDetailsMotionJitterHundredthsPercent <= 0 then return end
 		local v1 = nil
 		local Config = nil
 		
-		local function flushMotion(Text) --[[ Line: 66 | Recovered 1 call inlined by the compiler ]]
+		local function _(Text)
 			-- upvalues: Logger (upval), Config (ref), logMotionJitter (upval), Surface (upval)
 			Logger:info("[useMotionJitterMetric] Flushing motion metric for reason: " .. Text)
 			
@@ -53,15 +52,15 @@ return function(p1, Surface, p2, p3)
 		
 		local Connection = nil
 		Connection = RunService.RenderStepped:Connect(function()
-			-- upvalues: p1 (upval), Logger (upval), Config (ref), Surface (upval), v1 (ref), p3 (upval), logMotionJitter (upval), Connection (ref), p2 (upval), flushMotion (copy), readPositionY (upval)
+			-- upvalues: p1 (upval), Logger (upval), Config (ref), Surface (upval), v1 (ref), p3 (upval), logMotionJitter (upval), Connection (ref), p2 (upval)
 			local Current = p1.current
 			
 			if Current then
-				local PositionY: number = readPositionY(Current, p3)
+				local Y: number = Current[p3].Y
 				
 				if v1 ~= nil then
-					local Value = PositionY - v1
-					v1 = PositionY
+					local Value = Y - v1
+					v1 = Y
 					
 					if math.abs(Value) <= 0.5 then
 						if Config then
@@ -69,7 +68,12 @@ return function(p1, Surface, p2, p3)
 							Config1.settledFrames += 1
 							
 							if Config.settledFrames >= 6 then
-								flushMotion("settled")
+								Logger:info("[useMotionJitterMetric] Flushing motion metric for reason: settled")
+								
+								if Config then
+									logMotionJitter(Config, Surface, "settled")
+									Config = nil
+								end
 								if Connection then
 									Connection:Disconnect()
 								end
@@ -89,9 +93,10 @@ return function(p1, Surface, p2, p3)
 						end
 						return
 					end
-				elseif PositionY >= 0 then
-					v1 = PositionY
+				elseif Y >= 0 then
+					v1 = Y
 				end
+				return
 			else
 				Logger:info("[useMotionJitterMetric] Flushing motion metric for reason: missingContent")
 				

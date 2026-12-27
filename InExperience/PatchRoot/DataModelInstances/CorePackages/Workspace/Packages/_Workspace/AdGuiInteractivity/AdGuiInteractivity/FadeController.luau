@@ -1,51 +1,48 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
+﻿local RunService = game:GetService("RunService")
+local FadeController = {}
+FadeController.__index = FadeController
 
-local RunService = game:GetService("RunService")
-local Module = {}
-Module.__index = Module
-
-function Module.new()
-	-- upvalues: Module (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.lastInputTimeSec = -1
-	Meta.subscriptions = {}
-	Meta.lastProgress = -1
+function FadeController.new()
+	-- upvalues: FadeController (copy)
+	local self = setmetatable({}, FadeController)
+	self.lastInputTimeSec = -1
+	self.subscriptions = {}
+	self.lastProgress = -1
 	
-	return Meta
+	return self
 end
 
-function Module:getCurrentProgress(): number
+function FadeController:getCurrentProgress(): number
 	local Elapsed = os.clock() - self.lastInputTimeSec
 	
 	return if Elapsed < self.dwellTimeSec then 1 elseif Elapsed < self.dwellTimeSec + self.fadeDurationSec then 1 - (Elapsed - self.dwellTimeSec) / self.fadeDurationSec else 0
 end
 
-function Module:inProgress(): boolean
+function FadeController:inProgress(): boolean
 	return self:getCurrentProgress() > 0
 end
 
-function Module:isFading(): boolean
+function FadeController:isFading(): boolean
 	local Elapsed = os.clock() - self.lastInputTimeSec
 	
 	return self.dwellTimeSec <= Elapsed and Elapsed < self.dwellTimeSec + self.fadeDurationSec
 end
 
-function Module:updateLastInputTime()
+function FadeController:updateLastInputTime()
 	self.lastInputTimeSec = os.clock()
 end
 
-function Module:skipToFade()
+function FadeController:skipToFade()
 	if not self:isFading() then
 		self.lastInputTimeSec = os.clock() - self.dwellTimeSec
 	end
 end
 
-function Module:zeroOut()
+function FadeController:zeroOut()
 	self.lastInputTimeSec = -1
 end
 
-function Module:subscribe(p1)
+function FadeController:subscribe(p1)
 	-- upvalues: RunService (copy)
 	table.insert(self.subscriptions, p1)
 	
@@ -57,17 +54,17 @@ function Module:subscribe(p1)
 			if CurrentProgress ~= self.lastProgress then
 				self.lastProgress = CurrentProgress
 				
-				for _, Subscription in ipairs(self.subscriptions) do
-					Subscription(CurrentProgress)
+				for _, subscription in ipairs(self.subscriptions) do
+					subscription(CurrentProgress)
 				end
 			end
 		end)
 	end
 end
 
-function Module:unsubscribe(p2)
-	for i, Subscription in ipairs(self.subscriptions) do
-		if Subscription == p2 then
+function FadeController:unsubscribe(p2)
+	for i, subscription in ipairs(self.subscriptions) do
+		if subscription == p2 then
 			table.remove(self.subscriptions, i)
 			break
 		end
@@ -78,7 +75,7 @@ function Module:unsubscribe(p2)
 	end
 end
 
-Module.fadeDurationSec = 1
-Module.dwellTimeSec = 1
+FadeController.fadeDurationSec = 1
+FadeController.dwellTimeSec = 1
 
-return Module
+return FadeController

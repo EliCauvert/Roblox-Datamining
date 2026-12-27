@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -10,9 +7,9 @@ local Boolean = LuauPolyfillModule.Boolean
 local Set = LuauPolyfillModule.Set
 local WeakMap = LuauPolyfillModule.WeakMap
 local HttpService = game:GetService("HttpService")
-local Null = require(Parent.utilities).NULL
+local NULL = require(Parent.utilities).NULL
 local Callback = nil
-local Module = {}
+local ReadFromStore = {}
 local _ = require(Parent1.GraphQL)
 local WrapFunction = require(Parent.optimism).wrap
 local InvariantModule = require(Parent.jsutils.invariant)
@@ -52,7 +49,7 @@ local function missingFromInvariant(NewResult, Context)
 	return MissingFieldError.new(NewResult.message, Array.slice(Context.path), Context.query, Context.variables)
 end
 
-local function execSelectionSetKeyArgs(p1)
+local function _(p1)
 	return {
 		p1.selectionSet,
 		p1.objectOrReference,
@@ -61,21 +58,17 @@ local function execSelectionSetKeyArgs(p1)
 	}
 end
 
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1:resetCanon()
+function Module:resetCanon()
 	-- upvalues: ObjectCanon (copy)
 	self.canon = ObjectCanon.new()
 end
 
 local function makeSelectionSetCacheKey(_, p1, p2, p3, p4)
 	-- upvalues: SupportsResultCachingFunction (copy), IsReferenceFunction (copy)
-	if SupportsResultCachingFunction(p3.store) then
-		return p3.store:makeCacheKey(p1, IsReferenceFunction(p2) and p2.__ref or p2, p3.varString, p4)
-	else
-		return nil
-	end
+	return if SupportsResultCachingFunction(p3.store) then p3.store:makeCacheKey(p1, IsReferenceFunction(p2) and p2.__ref or p2, p3.varString, p4) else nil
 end
 
 local function makeSubSelectedCacheKey(_, p1)
@@ -84,23 +77,19 @@ local function makeSubSelectedCacheKey(_, p1)
 	local Array = p1.array
 	local Context = p1.context
 	
-	if SupportsResultCachingFunction(Context.store) then
-		return Context.store:makeCacheKey(Field, Array, Context.varString)
-	else
-		return nil
-	end
+	return if SupportsResultCachingFunction(Context.store) then Context.store:makeCacheKey(Field, Array, Context.varString) else nil
 end
 
-function Module1.new(Tbl)
-	-- upvalues: Module1 (copy), WeakMap (copy), Object (copy), ObjectCanon (copy), WrapFunction (copy), MaybeDependOnExistenceOfEntityFunction (copy), makeSelectionSetCacheKey (copy), makeSubSelectedCacheKey (copy)
-	local Meta = setmetatable({}, Module1)
-	Meta.knownResults = WeakMap.new()
-	Meta.config = Object.assign(table.clone(Tbl), { addTypename = Tbl.addTypename ~= false })
-	Meta.canon = Tbl.canon or ObjectCanon.new()
-	Meta.executeSelectionSet = WrapFunction(function(_, p1)
-		-- upvalues: Meta (copy), Object (upval), MaybeDependOnExistenceOfEntityFunction (upval)
+function Module.new(Tbl)
+	-- upvalues: Module (copy), WeakMap (copy), Object (copy), ObjectCanon (copy), WrapFunction (copy), MaybeDependOnExistenceOfEntityFunction (copy), makeSelectionSetCacheKey (copy), makeSubSelectedCacheKey (copy)
+	local self = setmetatable({}, Module)
+	self.knownResults = WeakMap.new()
+	self.config = Object.assign(table.clone(Tbl), { addTypename = Tbl.addTypename ~= false })
+	self.canon = Tbl.canon or ObjectCanon.new()
+	self.executeSelectionSet = WrapFunction(function(_, p1)
+		-- upvalues: self (copy), Object (upval), MaybeDependOnExistenceOfEntityFunction (upval)
 		local CanonizeResults = p1.context.canonizeResults
-		local PeekResult = Meta.executeSelectionSet:peek(table.unpack({
+		local PeekResult = self.executeSelectionSet:peek(table.unpack({
 			p1.selectionSet,
 			p1.objectOrReference,
 			p1.context,
@@ -111,14 +100,12 @@ function Module1.new(Tbl)
 		if PeekResult == nil then
 			MaybeDependOnExistenceOfEntityFunction(p1.context.store, p1.enclosingRef.__ref)
 			
-			return Meta:execSelectionSetImpl(p1)
-		elseif CanonizeResults then
-			return Object.assign(table.clone(PeekResult), { result = Meta.canon:admit(PeekResult.result) })
+			return self:execSelectionSetImpl(p1)
 		else
-			return PeekResult
+			return if CanonizeResults then Object.assign(table.clone(PeekResult), { result = self.canon:admit(PeekResult.result) }) else PeekResult
 		end
 	end, {
-		max = Meta.config.resultCacheMaxSize,
+		max = self.config.resultCacheMaxSize,
 		keyArgs = function(_, ...)
 			local v1 = (...)
 			
@@ -130,21 +117,21 @@ function Module1.new(Tbl)
 			}
 		end,
 		makeCacheKey = makeSelectionSetCacheKey
-	}, Meta)
-	Meta.executeSubSelectedArray = WrapFunction(function(_, p1)
-		-- upvalues: MaybeDependOnExistenceOfEntityFunction (upval), Meta (copy)
+	}, self)
+	self.executeSubSelectedArray = WrapFunction(function(_, p1)
+		-- upvalues: MaybeDependOnExistenceOfEntityFunction (upval), self (copy)
 		MaybeDependOnExistenceOfEntityFunction(p1.context.store, p1.enclosingRef.__ref)
 		
-		return Meta:execSubSelectedArrayImpl(p1)
+		return self:execSubSelectedArrayImpl(p1)
 	end, {
-		max = Meta.config.resultCacheMaxSize,
+		max = self.config.resultCacheMaxSize,
 		makeCacheKey = makeSubSelectedCacheKey
-	}, Meta)
+	}, self)
 	
-	return Meta
+	return self
 end
 
-function Module1:diffQueryAgainstStore(p1)
+function Module:diffQueryAgainstStore(p1)
 	-- upvalues: Object (copy), GetDefaultValuesFunction (copy), GetQueryDefinitionFunction (copy), MakeReferenceFunction (copy), GetMainDefinitionFunction (copy), CanonicalStringifyFunction (copy), CreateFragmentMapFunction (copy), GetFragmentDefinitionsFunction (copy)
 	local Store = p1.store
 	local Query = p1.query
@@ -180,19 +167,19 @@ function Module1:diffQueryAgainstStore(p1)
 			path = {}
 		}
 	})
-	local Enabled: boolean = ExecuteSelectionSetResult.missing and #ExecuteSelectionSetResult.missing > 0
+	local v1: boolean = ExecuteSelectionSetResult.missing and #ExecuteSelectionSetResult.missing > 0
 	
-	if Enabled and not ReturnPartialData then
+	if v1 and not ReturnPartialData then
 		error(ExecuteSelectionSetResult.missing[1])
 	end
 	return {
 		result = ExecuteSelectionSetResult.result,
 		missing = ExecuteSelectionSetResult.missing,
-		complete = not Enabled
+		complete = not v1
 	}
 end
 
-function Module1:isFresh(p1, p2, p3, p4): boolean
+function Module:isFresh(p1, p2, p3, p4): boolean
 	-- upvalues: SupportsResultCachingFunction (copy)
 	if SupportsResultCachingFunction(p4.store) and self.knownResults:get(p1) == p3 then
 		local PeekResult = self.executeSelectionSet:peek(p3, p2, p4, self.canon:isKnown(p1))
@@ -204,8 +191,8 @@ function Module1:isFresh(p1, p2, p3, p4): boolean
 	return false
 end
 
-function Module1:execSelectionSetImpl(p1)
-	-- upvalues: missingFromInvariant (copy), InvariantError (copy), Null (copy), Set (copy), ShouldIncludeFunction (copy), IsFieldFunction (copy), ResultKeyNameFromFieldFunction (copy), AddTypenameToDocument (copy), IsReferenceFunction (copy), HttpService (copy), Array (copy), InvariantFunction (copy), GetFragmentFromSelectionFunction (copy), MergeDeepArrayFunction (copy), MaybeDeepFreezeFunction (copy)
+function Module:execSelectionSetImpl(p1)
+	-- upvalues: missingFromInvariant (copy), InvariantError (copy), NULL (copy), Set (copy), ShouldIncludeFunction (copy), IsFieldFunction (copy), ResultKeyNameFromFieldFunction (copy), AddTypenameToDocument (copy), IsReferenceFunction (copy), HttpService (copy), Array (copy), InvariantFunction (copy), GetFragmentFromSelectionFunction (copy), MergeDeepArrayFunction (copy), MaybeDeepFreezeFunction (copy)
 	local SelectionSet = p1.selectionSet
 	local ObjectOrReference = p1.objectOrReference
 	local EnclosingRef = p1.enclosingRef
@@ -222,30 +209,33 @@ function Module1:execSelectionSetImpl(p1)
 	local Variables = Context.variables
 	local Policies = Context.policies
 	local List = {}
-	local Data = { result = Null }
+	local config = { result = NULL }
 	local TypenameFieldValue = Context.store:getFieldValue(ObjectOrReference, "__typename")
 	
 	if self.config.addTypename and type(TypenameFieldValue) == "string" and not Policies.rootIdsByTypename[TypenameFieldValue] then
 		table.insert(List, { __typename = TypenameFieldValue })
 	end
-	local function getMissing() --[[ Line: 412 | Recovered 4 calls inlined by the compiler ]]
-		-- upvalues: Data (copy)
-		if not Data.missing then
-			Data.missing = {}
+	local function _()
+		-- upvalues: config (copy)
+		if not config.missing then
+			config.missing = {}
 		end
-		return Data.missing
+		return config.missing
 	end
 	
-	local function handleMissing(ExecuteSelectionSetResult) --[[ Line: 421 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: Data (copy), getMissing (copy)
-		if ExecuteSelectionSetResult.missing then
-			local Missing = getMissing()
+	local _ = function(p2)
+		-- upvalues: config (copy)
+		if p2.missing then
+			if not config.missing then
+				config.missing = {}
+			end
+			local Missing = config.missing
 			
-			for _, Value in ExecuteSelectionSetResult.missing do
-				table.insert(Missing, Value)
+			for _, value in p2.missing do
+				table.insert(Missing, value)
 			end
 		end
-		return ExecuteSelectionSetResult.result
+		return p2.result
 	end
 	
 	local NewSet = Set.new(SelectionSet.selections)
@@ -257,6 +247,7 @@ function Module1:execSelectionSetImpl(p1)
 				
 				if FragmentFromSelection and Policies:fragmentMatches(FragmentFromSelection, TypenameFieldValue) then
 					Array.forEach(FragmentFromSelection.selectionSet.selections, NewSet.add, NewSet)
+					continue
 				end
 				continue
 			end
@@ -271,7 +262,10 @@ function Module1:execSelectionSetImpl(p1)
 			
 			if Field1 == nil then
 				if not AddTypenameToDocument:added(Field) then
-					table.insert(getMissing(), missingFromInvariant(InvariantError.new(("Can't find field '%s' on %s"):format(Field.name.value, IsReferenceFunction(ObjectOrReference) and ObjectOrReference.__ref .. " object" or "object " .. HttpService:JSONEncode(ObjectOrReference))), Context))
+					if not config.missing then
+						config.missing = {}
+					end
+					table.insert(config.missing, missingFromInvariant(InvariantError.new(("Can't find field '%s' on %s"):format(Field.name.value, IsReferenceFunction(ObjectOrReference) and ObjectOrReference.__ref .. " object" or "object " .. HttpService:JSONEncode(ObjectOrReference))), Context))
 				end
 			elseif Array.isArray(Field1) then
 				local ExecuteSubSelectedArrayResult = self:executeSubSelectedArray({
@@ -280,16 +274,38 @@ function Module1:execSelectionSetImpl(p1)
 					enclosingRef = EnclosingRef,
 					context = Context
 				})
-				Field1 = handleMissing(ExecuteSubSelectedArrayResult)
+				
+				if ExecuteSubSelectedArrayResult.missing then
+					if not config.missing then
+						config.missing = {}
+					end
+					local Missing = config.missing
+					
+					for _, value1 in ExecuteSubSelectedArrayResult.missing do
+						table.insert(Missing, value1)
+					end
+				end
+				Field1 = ExecuteSubSelectedArrayResult.result
 			elseif Field.selectionSet then
-				if Field1 ~= Null then
+				if Field1 ~= NULL then
 					local ExecuteSelectionSetResult = self:executeSelectionSet({
 						selectionSet = Field.selectionSet,
 						objectOrReference = Field1,
 						enclosingRef = IsReferenceFunction(Field1) and Field1 or EnclosingRef,
 						context = Context
 					})
-					Field1 = handleMissing(ExecuteSelectionSetResult)
+					
+					if ExecuteSelectionSetResult.missing then
+						if not config.missing then
+							config.missing = {}
+						end
+						local Missing = config.missing
+						
+						for _, value in ExecuteSelectionSetResult.missing do
+							table.insert(Missing, value)
+						end
+					end
+					Field1 = ExecuteSelectionSetResult.result
 				end
 			elseif Context.canonizeResults then
 				Field1 = self.canon:pass(Field1)
@@ -307,21 +323,21 @@ function Module1:execSelectionSetImpl(p1)
 	local MergeDeepArrayResult = MergeDeepArrayFunction(List)
 	
 	if Context.canonizeResults then
-		Data.result = self.canon:admit(MergeDeepArrayResult)
+		config.result = self.canon:admit(MergeDeepArrayResult)
 	else
-		Data.result = MaybeDeepFreezeFunction(MergeDeepArrayResult)
+		config.result = MaybeDeepFreezeFunction(MergeDeepArrayResult)
 	end
-	self.knownResults:set(Data.result, SelectionSet)
+	self.knownResults:set(config.result, SelectionSet)
 	
-	return Data
+	return config
 end
 
-function Module1.execSubSelectedArrayImpl(p2, p3)
-	-- upvalues: InvariantFunction (copy), Array (copy), Null (copy), Boolean (copy), IsReferenceFunction (copy), Callback (ref)
-	local Field = p3.field
-	local Array1 = p3.array
-	local EnclosingRef = p3.enclosingRef
-	local Context = p3.context
+function Module.execSubSelectedArrayImpl(p3, p4)
+	-- upvalues: InvariantFunction (copy), Array (copy), NULL (copy), Boolean (copy), IsReferenceFunction (copy), Callback (ref)
+	local Field = p4.field
+	local Array1 = p4.array
+	local EnclosingRef = p4.enclosingRef
+	local Context = p4.context
 	local List = nil
 	
 	local function handleMissing(ExecuteSelectionSetResult, Removed)
@@ -340,20 +356,20 @@ function Module1.execSubSelectedArrayImpl(p2, p3)
 	end
 	
 	if Field.selectionSet then
-		Array1 = Array.filter(Array1, function(p4)
+		Array1 = Array.filter(Array1, function(p5)
 			-- upvalues: Context (copy)
-			return Context.store:canRead(p4)
+			return Context.store:canRead(p5)
 		end)
 	end
 	local MapResult = Array.map(Array1, function(Array1, Removed)
-		-- upvalues: Null (upval), Context (copy), Array (upval), handleMissing (copy), p2 (copy), Field (copy), EnclosingRef (copy), Boolean (upval), IsReferenceFunction (upval), Callback (upval), InvariantFunction (upval)
-		if Array1 == Null then
-			return Null
+		-- upvalues: NULL (upval), Context (copy), Array (upval), handleMissing (copy), p3 (copy), Field (copy), EnclosingRef (copy), Boolean (upval), IsReferenceFunction (upval), Callback (upval), InvariantFunction (upval)
+		if Array1 == NULL then
+			return NULL
 		end
 		table.insert(Context.path, Removed)
 		
 		if Array.isArray(Array1) and #Array1 > 0 then
-			return (handleMissing(p2:executeSubSelectedArray({
+			return (handleMissing(p3:executeSubSelectedArray({
 				field = Field,
 				array = Array1,
 				enclosingRef = EnclosingRef,
@@ -361,7 +377,7 @@ function Module1.execSubSelectedArrayImpl(p2, p3)
 			}), Removed))
 		end
 		if Boolean.toJSBoolean(Field.selectionSet) then
-			return (handleMissing(p2:executeSelectionSet({
+			return (handleMissing(p3:executeSelectionSet({
 				selectionSet = Field.selectionSet,
 				objectOrReference = Array1,
 				enclosingRef = IsReferenceFunction(Array1) and Array1 or EnclosingRef,
@@ -380,25 +396,25 @@ function Module1.execSubSelectedArrayImpl(p2, p3)
 	end)
 	
 	return {
-		result = if Context.canonizeResults then p2.canon:admit(MapResult) else MapResult,
+		result = if Context.canonizeResults then p3.canon:admit(MapResult) else MapResult,
 		missing = List
 	}
 end
 
-Module.StoreReader = Module1
+ReadFromStore.StoreReader = Module
 
 Callback = function(Store, Field, Array1)
 	-- upvalues: Set (copy), IsNonNullObjectFunction (copy), InvariantFunction (copy), IsReferenceFunction (copy), GetTypenameFromStoreObjectFunction (copy), Array (copy), Object (copy)
 	if not Field.selectionSet then
 		local NewSet = Set.new({ Array1 })
 		
-		for _, Value in NewSet do
-			if IsNonNullObjectFunction(Value) then
-				InvariantFunction(not IsReferenceFunction(Value), ("Missing selection set for object of type %s returned for query field %s"):format(GetTypenameFromStoreObjectFunction(Store, Value) or "nil", Field.name.value))
-				Array.forEach(Object.values(Value), NewSet.add, NewSet)
+		for _, value in NewSet do
+			if IsNonNullObjectFunction(value) then
+				InvariantFunction(not IsReferenceFunction(value), ("Missing selection set for object of type %s returned for query field %s"):format(GetTypenameFromStoreObjectFunction(Store, value) or "nil", Field.name.value))
+				Array.forEach(Object.values(value), NewSet.add, NewSet)
 			end
 		end
 	end
 end
 
-return Module
+return ReadFromStore

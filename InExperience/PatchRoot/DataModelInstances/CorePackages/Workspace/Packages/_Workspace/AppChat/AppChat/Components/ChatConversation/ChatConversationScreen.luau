@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -23,7 +20,7 @@ local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
 local FFlagAppChatFixBackButtonOnRotationModule = require(AppChat.Flags.FFlagAppChatFixBackButtonOnRotation)
 local CanPopParentStackModule = require(AppChat.Utils.canPopParentStack)
 
-local function getBackButtonConfig(p1)
+local function _(p1)
 	-- upvalues: FFlagAppChatFixBackButtonOnRotationModule (copy), CanPopParentStackModule (copy)
 	local WideModeScreenProps = p1.getScreenProps("wideMode", false)
 	
@@ -76,8 +73,10 @@ function ChatConversationScreen.init(p1)
 	function p1.navigateToConversationOverlay()
 		-- upvalues: LoggerModule (upval), ConversationIdParam (copy), p1 (copy), Navigation (copy), EnumScreensModule (upval)
 		LoggerModule:info("Navigate To ConversationOverlay: {} from {screen}", ConversationIdParam)
-		local ConversationIdParam1 = p1.props.navigation.getParam and p1.props.navigation.getParam("conversationId", nil)
-		Navigation.navigate(EnumScreensModule.ConversationOverlay, { isOverlay = true, conversationId = ConversationIdParam1 })
+		Navigation.navigate(EnumScreensModule.ConversationOverlay, {
+			isOverlay = true,
+			conversationId = p1.props.navigation.getParam and p1.props.navigation.getParam("conversationId", nil)
+		})
 	end
 	
 	function p1.navigateToChatDetails()
@@ -127,7 +126,7 @@ function ChatConversationScreen.init(p1)
 			NoWideModeScreenProps1 = not WideModeScreenProps1
 			IsRoot = WideModeScreenProps1
 		end
-		local Data = {
+		local config = {
 			navigateToChatDetails = p1.navigateToChatDetails,
 			conversationId = ConversationIdParam,
 			backButtonEnabled = NoWideModeScreenProps1,
@@ -137,12 +136,12 @@ function ChatConversationScreen.init(p1)
 		}
 		
 		if p1.lastHeaderText ~= nil then
-			Data.headerText = p1.lastHeaderText
+			config.headerText = p1.lastHeaderText
 		end
 		if p1.lastIsPrivateConversation ~= nil then
-			Data.isPrivateConversation = p1.lastIsPrivateConversation
+			config.isPrivateConversation = p1.lastIsPrivateConversation
 		end
-		GetTopBarStoreModule(false).setScreenTopBar(EnumScreensModule.ChatConversation, Data)
+		GetTopBarStoreModule(false).setScreenTopBar(EnumScreensModule.ChatConversation, config)
 	end
 	
 	function p1.queueNavigationToToast(ToastProps)
@@ -150,6 +149,8 @@ function ChatConversationScreen.init(p1)
 		if p1.props.navigation.isFocused() then
 			p1.navigateToToast(ToastProps)
 			p1.toastProps = nil
+			
+			return
 		else
 			p1.toastProps = ToastProps
 		end
@@ -192,6 +193,8 @@ function ChatConversationScreen.init(p1)
 		if NavigateToLuaAppPagesScreenProp then
 			LoggerModule:info("Navigate To UserProfile from {screen}")
 			NavigateToLuaAppPagesScreenProp(p2, {})
+			
+			return
 		else
 			LoggerModule:warning("UserProfile page was not set in navigateToLuaAppPages screenProps")
 		end
@@ -204,6 +207,8 @@ function ChatConversationScreen.init(p1)
 		if NavigateToLuaAppPagesScreenProp then
 			LoggerModule:info("Navigate To GameDetail from " .. tostring(p3))
 			NavigateToLuaAppPagesScreenProp(p2, p3)
+			
+			return
 		else
 			LoggerModule:warning("GameDetail page was not set in navigateToLuaAppPages screenProps")
 		end
@@ -231,6 +236,8 @@ function ChatConversationScreen.init(p1)
 				conversationId = ConversationIdParam,
 				isOverlay = IsOverlay
 			}, p3))
+			
+			return
 		else
 			p1.props.navigation.navigate(p2, { conversationId = ConversationIdParam })
 		end
@@ -249,6 +256,8 @@ function ChatConversationScreen.init(p1)
 		
 		if p1.props.navigation.getScreenProps("wideMode", false) then
 			p1.props.navigation.navigate(EnumScreensModule.EmptyConversation)
+			
+			return
 		else
 			p1.props.navigation.navigate(EnumScreensModule.ChatLanding)
 		end
@@ -262,12 +271,12 @@ function ChatConversationScreen.init(p1)
 	
 	function p1.updateConversationTitle(Raw)
 		-- upvalues: p1 (copy), GetTopBarStoreModule (upval), EnumScreensModule (upval)
-		local Data = if Raw then { shouldLocalize = false, raw = Raw } else {
+		local Config = if Raw then { shouldLocalize = false, raw = Raw } else {
 			raw = "CommonUI.Features.Label.Chat",
 			shouldLocalize = true
 		}
-		p1.lastHeaderText = Data
-		GetTopBarStoreModule(false).setScreenTopBar(EnumScreensModule.ChatConversation, { headerText = Data })
+		p1.lastHeaderText = Config
+		GetTopBarStoreModule(false).setScreenTopBar(EnumScreensModule.ChatConversation, { headerText = Config })
 	end
 	
 	function p1.setInputBarCloseCallback(CloseInputBar)
@@ -289,21 +298,18 @@ end
 
 function ChatConversationScreen.didUpdate(p1, p2)
 	-- upvalues: GetTopBarStoreModule (copy), EnumScreensModule (copy)
-	local ConversationIdParam = p2.navigation and (p2.navigation.getParam and p2.navigation.getParam("conversationId", nil))
-	local ConversationIdParam1 = p1.props.navigation and (p1.props.navigation.getParam and p1.props.navigation.getParam("conversationId", nil))
+	local ConversationIdParam = p1.props.navigation and (p1.props.navigation.getParam and p1.props.navigation.getParam("conversationId", nil))
 	
-	if ConversationIdParam ~= ConversationIdParam1 then
+	if (p2.navigation and (p2.navigation.getParam and p2.navigation.getParam("conversationId", nil))) ~= ConversationIdParam then
 		p1.lastHeaderText = nil
 		p1.lastIsPrivateConversation = nil
-		GetTopBarStoreModule(false).setScreenTopBar(EnumScreensModule.ChatConversation, { conversationId = ConversationIdParam1 })
+		GetTopBarStoreModule(false).setScreenTopBar(EnumScreensModule.ChatConversation, { conversationId = ConversationIdParam })
 	end
 end
 
 function ChatConversationScreen.render(p1)
 	-- upvalues: ArgCheckModule (copy), FFlagAppChatMomentShareCardModule (copy), FFlagAppChatMomentShareCardNavigation (copy), RoactModule (copy), RoactNavigationModule (copy), ChatConversationContainerModule (copy)
 	local NavigationInChatConversationScreen = ArgCheckModule.isNotNil(p1.props.navigation, "navigation in ChatConversationScreen")
-	local OpenMomentsImmersive = if FFlagAppChatMomentShareCardModule and FFlagAppChatMomentShareCardNavigation then p1.getOpenMomentsImmersive() else nil
-	local Element = RoactModule.createElement(RoactNavigationModule.NavigationEvents, { onDidFocus = p1.onDidFocus, onWillBlur = p1.onWillBlur })
 	local ConversationIdParam = NavigationInChatConversationScreen.getParam("conversationId", nil)
 	
 	return RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
@@ -311,7 +317,7 @@ function ChatConversationScreen.render(p1)
 			topBarHeight = NavigationInChatConversationScreen.getScreenProps("topBarHeight", 0),
 			wideMode = NavigationInChatConversationScreen.getScreenProps("wideMode", false),
 			openGameDetailsPage = p1.openGameDetailsPage,
-			openMomentsDeepLink = OpenMomentsImmersive,
+			openMomentsDeepLink = if FFlagAppChatMomentShareCardModule and FFlagAppChatMomentShareCardNavigation then p1.getOpenMomentsImmersive() else nil,
 			getReadingMessagesIsEnabled = p1.getReadingMessagesIsEnabled,
 			conversationId = ConversationIdParam and tostring(ConversationIdParam) or nil,
 			inputBoxRef = p1.inputBoxRef,
@@ -328,7 +334,7 @@ function ChatConversationScreen.render(p1)
 			navigateToConversationOverlay = p1.navigateToConversationOverlay,
 			navigation = p1.props.navigation
 		}),
-		eventsAdapter = Element
+		eventsAdapter = RoactModule.createElement(RoactNavigationModule.NavigationEvents, { onDidFocus = p1.onDidFocus, onWillBlur = p1.onWillBlur })
 	})
 end
 

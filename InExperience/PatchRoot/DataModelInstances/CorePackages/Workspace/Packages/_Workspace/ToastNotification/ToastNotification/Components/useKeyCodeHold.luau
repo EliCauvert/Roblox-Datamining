@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local ReactModule = require(script:FindFirstAncestor("ToastNotification").Parent.React)
 
@@ -37,7 +34,7 @@ return function(KeyCode, p1, p2, Callback, p3)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult (copy), UseRefResult (copy), RunService (upval), p1 (copy), p2 (copy), Callback (copy), UseBindingResult2 (copy)
 		if not UseStateResult then return end
-		local function disconnect() --[[ Line: 58 | Recovered 3 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: UseRefResult (upval)
 			if UseRefResult.current then
 				UseRefResult.current:Disconnect()
@@ -47,27 +44,38 @@ return function(KeyCode, p1, p2, Callback, p3)
 		
 		local Total = 0
 		UseRefResult.current = RunService.Heartbeat:Connect(function(DeltaTime)
-			-- upvalues: Total (ref), p1 (upval), p2 (upval), UseRefResult (upval), Callback (upval), UseBindingResult2 (upval), disconnect (copy)
+			-- upvalues: Total (ref), p1 (upval), p2 (upval), UseRefResult (upval), Callback (upval), UseBindingResult2 (upval)
 			Total += DeltaTime
 			
 			if Total < p1 then return end
 			if p2 == 0 then
-				disconnect()
+				if UseRefResult.current then
+					UseRefResult.current:Disconnect()
+					UseRefResult.current = nil
+				end
 				Callback()
-			else
-				local ClampedTotal = math.clamp((Total - p1) / p2, 0, 1)
-				UseBindingResult2(ClampedTotal)
 				
-				if ClampedTotal >= 1 then
-					disconnect()
+				return
+			else
+				local ClampedValue = math.clamp((Total - p1) / p2, 0, 1)
+				UseBindingResult2(ClampedValue)
+				
+				if ClampedValue >= 1 then
+					if UseRefResult.current then
+						UseRefResult.current:Disconnect()
+						UseRefResult.current = nil
+					end
 					Callback()
 				end
 			end
 		end)
 		
 		return function()
-			-- upvalues: UseRefResult (upval), UseBindingResult2 (upval), disconnect (copy)
-			disconnect()
+			-- upvalues: UseRefResult (upval), UseBindingResult2 (upval)
+			if UseRefResult.current then
+				UseRefResult.current:Disconnect()
+				UseRefResult.current = nil
+			end
 			UseBindingResult2(0)
 		end
 	end, { UseStateResult, Callback, p1, p2 })

@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local PeekViewModule = require(Parent.PeekView)
 local PeekView = PeekViewModule.PeekView
 local PeekViewState = PeekViewModule.PeekViewState
-local RoactUtilsModule = require(Parent.RoactUtils)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local BackgroundStyleContext = FoundationModule.BackgroundStyleContext
@@ -17,8 +13,8 @@ local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagPr
 local FFlagProfilePlatformPeekDraggerContrast = require(Parent.SharedFlags).FFlagProfilePlatformPeekDraggerContrast
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local FFlagSduiMarkdownTextComponentEnabled = require(Parent.SharedFlags).FFlagSduiMarkdownTextComponentEnabled
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
-local A: number = if FFlagProfilePlatformNewProfileHeader then 0 else 25
+local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
+local v1: number = if FFlagProfilePlatformNewProfileHeader then 0 else 25
 
 local function SheetBackground(p1)
 	-- upvalues: UseStyleFunction (copy), ReactModule (copy), BackgroundStyleContext (copy)
@@ -36,7 +32,7 @@ local function SheetBackground(p1)
 end
 
 return function(p1)
-	-- upvalues: UseSelectorFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), UseStyleFunction (copy), ReactModule (copy), PeekViewState (copy), A (copy), FFlagProfilePlatformPeekDraggerContrast (copy), EnumsModule (copy), View (copy), PeekView (copy), FFlagProfilePlatformSeededPymk (copy), FFlagSduiMarkdownTextComponentEnabled (copy), SheetBackground (copy)
+	-- upvalues: UseSelectorFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), UseStyleFunction (copy), ReactModule (copy), PeekViewState (copy), v1 (copy), FFlagProfilePlatformPeekDraggerContrast (copy), EnumsModule (copy), View (copy), PeekView (copy), FFlagProfilePlatformSeededPymk (copy), FFlagSduiMarkdownTextComponentEnabled (copy), SheetBackground (copy)
 	local StatusBarHeight = p1.statusBarHeight or UseSelectorFunction(function(p2)
 		return p2.TopBar.statusBarHeight
 	end)
@@ -64,8 +60,8 @@ return function(p1)
 			Size = UDim2.new(1, 0, 0, StatusBarHeight)
 		}),
 		ProfileContent = ReactModule.createElement(View, {
-			Size = if FFlagProfilePlatformNewProfileHeader then UDim2.new(1, 0, 1, -StatusBarHeight) else UDim2.new(1, 0, 1, -StatusBarHeight + A),
-			Position = if FFlagProfilePlatformNewProfileHeader then UDim2.new(0, 0, 0, StatusBarHeight) else UDim2.new(0, 0, 0, StatusBarHeight - A)
+			Size = if FFlagProfilePlatformNewProfileHeader then UDim2.new(1, 0, 1, -StatusBarHeight) else UDim2.new(1, 0, 1, -StatusBarHeight + v1),
+			Position = if FFlagProfilePlatformNewProfileHeader then UDim2.new(0, 0, 0, StatusBarHeight) else UDim2.new(0, 0, 0, StatusBarHeight - v1)
 		}, {
 			PeekView = ReactModule.createElement(PeekView, {
 				hasScrim = true,
@@ -103,8 +99,8 @@ return function(p1)
 			ZIndex = 1000,
 			Position = UDim2.new(0, 0, 0, 0),
 			Size = UDim2.new(1, 0, 0, StatusBarHeight + 56),
-			GroupTransparency = UseBindingResult:map(function(A: number): number
-				return 1 - A
+			GroupTransparency = UseBindingResult:map(function(p2: number): number
+				return 1 - p2
 			end)
 		}, {
 			StatusBarBackground = ReactModule.createElement("Frame", {
@@ -126,8 +122,8 @@ return function(p1)
 			ZIndex = 1000,
 			Size = UDim2.new(1, 0, 0, 56),
 			Position = UDim2.new(0, 0, 0, StatusBarHeight),
-			GroupTransparency = UseBindingResult:map(function(A: number): number
-				return 1 - A
+			GroupTransparency = UseBindingResult:map(function(p2: number): number
+				return 1 - p2
 			end)
 		}, { TopBar = p1.topBarSlot })
 	})

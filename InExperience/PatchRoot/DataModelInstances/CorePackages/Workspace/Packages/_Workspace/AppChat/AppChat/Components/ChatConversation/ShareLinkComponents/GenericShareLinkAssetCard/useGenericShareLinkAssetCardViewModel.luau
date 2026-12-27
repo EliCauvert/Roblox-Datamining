@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -18,18 +15,18 @@ local LoadFoundationCloudAssetModule = require(AppChat.Utils.loadFoundationCloud
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
 local UseTelemetryModule = require(AppChat.Telemetry.useTelemetry)
 
-local function toAbsoluteUrl(Text: string): string --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string): string
 	return if string.match(Text, "^%a[%w+.-]*://") then Text else `https://{Text}`
 end
 
-local function openInApp(p1)
+local function openInApp(Url)
 	-- upvalues: Parent (copy)
 	local LinkingProtocolModule = require(Parent.LinkingProtocol)
 	local DeepLinkSource = LinkingProtocolModule.Enums.DeepLinkSource
 	local Default = LinkingProtocolModule.LinkingProtocol.default
 	
 	if Default:isInternalDlicEnabled() then
-		local InternalDlic = Default:createInternalDlic(p1, DeepLinkSource.LuaInternal)
+		local InternalDlic = Default:createInternalDlic(Url, DeepLinkSource.LuaInternal)
 		
 		if InternalDlic ~= nil and InternalDlic ~= "" then
 			Default:detectDeeplinkIntent(InternalDlic)
@@ -37,11 +34,11 @@ local function openInApp(p1)
 			return
 		end
 	end
-	Default:detectURL(p1)
+	Default:detectURL(Url)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), LoadFoundationCloudAssetModule (copy), UseLocalizationFunction (copy), UseIsInExperienceModule (copy), UseTelemetryModule (copy), AppTelemetryLayerModule (copy), ShareLinkV2EnumsModule (copy), GetShareLinkV2StoreModule (copy), GenericShareLinkTelemetryEventsModule (copy), Parent (copy), openInApp (copy), FFlagAppChatGenericShareLinkPreviewModule (copy), UseAssetFetchStatusFunction (copy), AssetCardTypesModule (copy), toAbsoluteUrl (copy)
+	-- upvalues: ReactModule (copy), LoadFoundationCloudAssetModule (copy), UseLocalizationFunction (copy), UseIsInExperienceModule (copy), UseTelemetryModule (copy), AppTelemetryLayerModule (copy), ShareLinkV2EnumsModule (copy), GetShareLinkV2StoreModule (copy), GenericShareLinkTelemetryEventsModule (copy), Parent (copy), openInApp (copy), FFlagAppChatGenericShareLinkPreviewModule (copy), UseAssetFetchStatusFunction (copy), AssetCardTypesModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: LoadFoundationCloudAssetModule (upval)
 		return Content.fromUri((LoadFoundationCloudAssetModule("pictograms/logo")))
@@ -61,10 +58,10 @@ return function(p1)
 		end
 	end, { LinkId, LinkType, Status })
 	local Url: string = p1.url
-	local AbsoluteUrl = toAbsoluteUrl(Url)
+	local Url1 = if string.match(Url, "^%a[%w+.-]*://") then Url else `https://{Url}`
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
-		-- upvalues: UseIsInExperienceModuleResult (copy), p1 (copy), UseStateResult2 (copy), Parent (upval), AbsoluteUrl (copy)
+		-- upvalues: UseIsInExperienceModuleResult (copy), p1 (copy), UseStateResult2 (copy), Parent (upval), Url1 (copy)
 		if UseIsInExperienceModuleResult or p1.isInvalid then
 			UseStateResult2(false)
 			
@@ -72,7 +69,7 @@ return function(p1)
 		else
 			local Flag = false
 			UseStateResult2(false)
-			require(Parent.LinkingProtocol).LinkingProtocol.default:isURLRegistered(AbsoluteUrl):catch(function(): boolean
+			require(Parent.LinkingProtocol).LinkingProtocol.default:isURLRegistered(Url1):catch(function(): boolean
 				return false
 			end):andThen(function(Enabled)
 				-- upvalues: Flag (ref), UseStateResult2 (upval)
@@ -86,19 +83,19 @@ return function(p1)
 				Flag = true
 			end
 		end
-	end, { UseIsInExperienceModuleResult, p1.isInvalid, AbsoluteUrl })
+	end, { UseIsInExperienceModuleResult, p1.isInvalid, Url1 })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseIsInExperienceModuleResult (copy), p1 (copy), UseStateResult (copy), UseRefResult (copy), GenericShareLinkTelemetryEventsModule (upval), LinkType (copy), openInApp (upval), AbsoluteUrl (copy)
+		-- upvalues: UseIsInExperienceModuleResult (copy), p1 (copy), UseStateResult (copy), UseRefResult (copy), GenericShareLinkTelemetryEventsModule (upval), LinkType (copy), openInApp (upval), Url1 (copy)
 		return if UseIsInExperienceModuleResult or p1.isInvalid or not UseStateResult then nil else function()
-			-- upvalues: UseRefResult (upval), GenericShareLinkTelemetryEventsModule (upval), LinkType (upval), openInApp (upval), AbsoluteUrl (upval)
+			-- upvalues: UseRefResult (upval), GenericShareLinkTelemetryEventsModule (upval), LinkType (upval), openInApp (upval), Url1 (upval)
 			UseRefResult.current.emit(GenericShareLinkTelemetryEventsModule.Tapped, { linkType = LinkType })
-			openInApp(AbsoluteUrl)
+			openInApp(Url1)
 		end
 	end, {
 		UseIsInExperienceModuleResult,
 		p1.isInvalid,
 		UseStateResult,
-		AbsoluteUrl,
+		Url1,
 		LinkType
 	})
 	local Preview = if FFlagAppChatGenericShareLinkPreviewModule then p1.preview else nil

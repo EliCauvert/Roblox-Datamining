@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 20.8ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local AppStorageService = game:GetService("AppStorageService")
 local IXPService = game:GetService("IXPService")
 local Parent = script:FindFirstAncestor("GameCollections").Parent
@@ -32,15 +29,15 @@ local FFlagLuaAppDiscoveryMomentVideoTelemetry = require(Parent.SharedFlags).FFl
 
 local function logSponsoredGamePreviewVideoExposureIfEligible(EntryIndexes, p1, PageContext)
 	-- upvalues: AppPage (copy), IXPService (copy), AppUserLayers (copy), DiscoveryEventErrorLogger (copy)
-	for _, EntryIndex in ipairs(EntryIndexes) do
-		local v1 = p1[EntryIndex]
+	for _, entryIndex in ipairs(EntryIndexes) do
+		local v1 = p1[entryIndex]
 		
 		if v1 and v1.isSponsored and v1.sponsoredGamePreviewVideoEligible == true then
 			if PageContext == AppPage.Home then
 				IXPService:LogUserLayerExposure(AppUserLayers.SponsoredGamePreviewVideo)
 				break
 			else
-				DiscoveryEventErrorLogger.reportError("SponsoredGamePreviewVideoEligibleImpressionOutsideHome", "A sponsored GPV-eligible tile was impressed outside Home; exposure was suppressed", { pageContext = PageContext, entryIndex = EntryIndex })
+				DiscoveryEventErrorLogger.reportError("SponsoredGamePreviewVideoEligibleImpressionOutsideHome", "A sponsored GPV-eligible tile was impressed outside Home; exposure was suppressed", { pageContext = PageContext, entryIndex = entryIndex })
 				break
 			end
 		end
@@ -67,16 +64,16 @@ local function addGameFields(EntryIndexes, p2, p3: number, p4, p5, GameSortId, p
 	local List14 = {}
 	local List15 = {}
 	local List16 = {}
-	local T1 = {}
+	local t = {}
 	local HasSponsoredContent = false
 	
-	for _, EntryIndex in ipairs(EntryIndexes) do
-		local v2 = p2[EntryIndex]
+	for _, entryIndex in ipairs(EntryIndexes) do
+		local v2 = p2[entryIndex]
 		
 		if v2 ~= nil then
 			if v2.gameCollectionItemTypeOverride == GameCollectionItemTypes.GameCollectionItemType.Blank then
 				DiscoveryEventErrorLogger.reportError("InvalidGameImpressionCollectionItemType", "An impression for a blank tile was attempted to be logged, which should not happen.", {
-					entryIndex = EntryIndex,
+					entryIndex = entryIndex,
 					pageContext = PageContext,
 					emphasisFlag = if p7 then p7.emphasisFlag else nil,
 					sortPos = if p7 then p7.sortPos else nil,
@@ -84,10 +81,10 @@ local function addGameFields(EntryIndexes, p2, p3: number, p4, p5, GameSortId, p
 				})
 				continue
 			end
-			local UiIndex = v2.uiIndex or EntryIndex
-			local TopicContentsIndex = v2.topicContentsIndex or EntryIndex
+			local UiIndex = v2.uiIndex or entryIndex
+			local TopicContentsIndex = v2.topicContentsIndex or entryIndex
 			table.insert(List, v2.placeId or 0)
-			table.insert(List1, EntryIndex)
+			table.insert(List1, entryIndex)
 			table.insert(List3, v2.universeId or 0)
 			table.insert(List2, TopicContentsIndex)
 			
@@ -126,8 +123,8 @@ local function addGameFields(EntryIndexes, p2, p3: number, p4, p5, GameSortId, p
 			elseif TileBadgeByPositionConfigFromEntry then
 				local List17 = {}
 				
-				for i, Value1 in GetValidTileBadgesFunction(TileBadgeByPositionConfigFromEntry) do
-					local MapResult = CryoModule.List.map(Value1, function(p8)
+				for i, value1 in GetValidTileBadgesFunction(TileBadgeByPositionConfigFromEntry) do
+					local MapResult = CryoModule.List.map(value1, function(p8)
 						return p8.analyticsId
 					end)
 					
@@ -193,8 +190,8 @@ local function addGameFields(EntryIndexes, p2, p3: number, p4, p5, GameSortId, p
 			local AnalyticsData = v2.analyticsData
 			
 			if AnalyticsData then
-				for i in AnalyticsData do
-					T1[i] = true
+				for i1 in AnalyticsData do
+					t[i1] = true
 				end
 			end
 			table.insert(List16, AnalyticsData or {})
@@ -216,7 +213,7 @@ local function addGameFields(EntryIndexes, p2, p3: number, p4, p5, GameSortId, p
 	if #List11 > 0 then
 		ArgCheckModule.assert(CountList == #List11)
 	end
-	local Data = {
+	local config = {
 		rootPlaceIds = table.concat(List, ","),
 		absPositions = table.concat(List1, ","),
 		topicDataPositions = table.concat(List2, ","),
@@ -224,85 +221,85 @@ local function addGameFields(EntryIndexes, p2, p3: number, p4, p5, GameSortId, p
 	}
 	
 	if HasSponsoredContent then
-		Data.adFlags = table.concat(List7, ",")
-		Data.adIds = table.concat(List8, ",")
+		config.adFlags = table.concat(List7, ",")
+		config.adIds = table.concat(List8, ",")
 	end
 	if FFlagLuaAppGameImpressionsAddUnifiedFields then
-		Data.hasSponsoredContent = HasSponsoredContent
+		config.hasSponsoredContent = HasSponsoredContent
 	end
 	if #List9 > 0 then
-		Data.rows = table.concat(List9, ",")
+		config.rows = table.concat(List9, ",")
 	end
 	if #List10 > 0 then
-		Data.rowsOnPage = table.concat(List10, ",")
+		config.rowsOnPage = table.concat(List10, ",")
 	end
 	if #List11 > 0 then
-		Data.positionsInRows = table.concat(List11, ",")
+		config.positionsInRows = table.concat(List11, ",")
 	end
 	if p4 and #List4 > 0 then
-		Data.thumbnailAssetIds = table.concat(List4, ",")
+		config.thumbnailAssetIds = table.concat(List4, ",")
 	end
 	if p4 and #List5 > 0 then
-		Data.thumbnailListIds = table.concat(List5, ",")
+		config.thumbnailListIds = table.concat(List5, ",")
 	end
 	if p4 and #List6 > 0 then
-		Data.videoThumbnailAssetIds = table.concat(List6, ",")
+		config.videoThumbnailAssetIds = table.concat(List6, ",")
 	end
-	if FFlagLuaAppDiscoveryMomentVideoTelemetry and #T > 0 and not T1.videoIsMoment then
-		Data.videoIsMoment_arr = table.concat(T, ",")
+	if FFlagLuaAppDiscoveryMomentVideoTelemetry and #T > 0 and not t.videoIsMoment then
+		config.videoIsMoment_arr = table.concat(T, ",")
 	end
 	if #List12 > 0 then
-		Data.tileBadgeContexts = table.concat(List12, ",")
+		config.tileBadgeContexts = table.concat(List12, ",")
 	end
 	if List13 and #List13 > 0 then
-		Data.footerTextLiterals = table.concat(List13, ",")
+		config.footerTextLiterals = table.concat(List13, ",")
 	end
 	if List14 and #List14 > 0 then
-		Data.footerLocalizationKeys = table.concat(List14, ",")
+		config.footerLocalizationKeys = table.concat(List14, ",")
 	end
 	if #List15 > 0 then
-		Data.tileTypes = table.concat(List15, ",")
+		config.tileTypes = table.concat(List15, ",")
 	end
-	local T2 = {}
+	local t1 = {}
 	
-	if next(T1) then
-		for i1 in T1 do
+	if next(t) then
+		for i2 in t do
 			local List18 = {}
 			
-			for _, Value in List16 do
-				table.insert(List18, Value[i1] or "0")
+			for _, value in List16 do
+				table.insert(List18, value[i2] or "0")
 			end
-			T2[`{i1}_arr`] = table.concat(List18, ",")
+			t1[`{i2}_arr`] = table.concat(List18, ",")
 		end
 	end
-	local JoinResult = CryoModule.Dictionary.join(T2, p6 or {})
+	local JoinResult = CryoModule.Dictionary.join(t1, p6 or {})
 	
 	if next(JoinResult) then
-		Data.analyticsData = JoinResult
+		config.analyticsData = JoinResult
 	end
-	return Data, CountList
+	return config, CountList
 end
 
-local function addMobileAdvertisingIdToEventParams(JoinResult) --[[ Line: 401 | Recovered 4 calls inlined by the compiler ]]
+local function _(p8)
 	-- upvalues: AppStorageService (copy)
 	local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
 	
 	if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then
-		JoinResult.mobileAdvertisingId = MobileAdvertisingIdItem
+		p8.mobileAdvertisingId = MobileAdvertisingIdItem
 	end
 end
 
-local function hasNoEntries(p8): boolean --[[ Line: 411 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(p8): boolean
 	-- upvalues: FFlagSduiFixSearchTelemetry (copy)
 	return if FFlagSduiFixSearchTelemetry then not p8 or next(p8) == nil else not p8 or #p8 == 0
 end
 
 return {
 	sendFromTopicContents = function(p8, p9, p10, p11, PageContext, GameSetTypeId, SortPos, p12, GameSetTargetId, PageId, p13, p14, ComponentType, AppliedFilters, LoadSource, Callback: (any) -> (), SortSubId, p15)
-		-- upvalues: FFlagSduiFixSearchTelemetry (copy), FFlagLuaAppSponsoredGamePreviewVideo (copy), logSponsoredGamePreviewVideoExposureIfEligible (copy), LoggingProtocolModule (copy), FeedItemRowDataHitCounterModule (copy), FeedItemRowDataMissingCounterModule (copy), addGameFields (copy), CryoModule (copy), LocalizationService (copy), FFlagLuaAppGameImpressionsMobileAdsId (copy), AppStorageService (copy), GameImpressionsEventModule (copy), ReportGameImpressionCountsModule (copy), addMobileAdvertisingIdToEventParams (copy), hasNoEntries (copy)
+		-- upvalues: FFlagSduiFixSearchTelemetry (copy), FFlagLuaAppSponsoredGamePreviewVideo (copy), logSponsoredGamePreviewVideoExposureIfEligible (copy), LoggingProtocolModule (copy), FeedItemRowDataHitCounterModule (copy), FeedItemRowDataMissingCounterModule (copy), addGameFields (copy), CryoModule (copy), LocalizationService (copy), FFlagLuaAppGameImpressionsMobileAdsId (copy), AppStorageService (copy), GameImpressionsEventModule (copy), ReportGameImpressionCountsModule (copy)
 		if p8 and p9 then
 			if p10 and #p10 ~= 0 then
-				if not hasNoEntries(p11) then
+				if not (if FFlagSduiFixSearchTelemetry then not p11 or next(p11) == nil else not p11 or #p11 == 0) then
 					if FFlagLuaAppSponsoredGamePreviewVideo then
 						logSponsoredGamePreviewVideoExposureIfEligible(p10, p11, PageContext)
 					end
@@ -325,7 +322,11 @@ return {
 					})
 					
 					if FFlagLuaAppGameImpressionsMobileAdsId then
-						addMobileAdvertisingIdToEventParams(JoinResult)
+						local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
+						
+						if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then
+							JoinResult.mobileAdvertisingId = MobileAdvertisingIdItem
+						end
 					end
 					GameImpressionsEventModule(p8, PageContext, JoinResult)
 					ReportGameImpressionCountsModule(p9, PageContext, AddGameFieldsResult2)
@@ -338,15 +339,16 @@ return {
 			elseif Callback then
 				Callback(`Missing impressionsToSend or impressionsToSend == 0 {p10}`)
 			end
+			return
 		elseif Callback then
 			Callback(`Missing analytics service eventIngest: {p8} appAnalytics: {p9}`)
 		end
 	end,
 	sendFromSearch = function(p8, p9, p10, p11, PageContext, p12, p13, p14, p15, ComponentType)
-		-- upvalues: FFlagSduiFixSearchTelemetry (copy), addGameFields (copy), CryoModule (copy), LocalizationService (copy), FFlagLuaAppGameImpressionsMobileAdsId (copy), AppStorageService (copy), GameImpressionsEventModule (copy), ReportGameImpressionCountsModule (copy), addMobileAdvertisingIdToEventParams (copy), hasNoEntries (copy)
+		-- upvalues: FFlagSduiFixSearchTelemetry (copy), addGameFields (copy), CryoModule (copy), LocalizationService (copy), FFlagLuaAppGameImpressionsMobileAdsId (copy), AppStorageService (copy), GameImpressionsEventModule (copy), ReportGameImpressionCountsModule (copy)
 		if not p8 or not p9 then return end
 		if not p10 or #p10 == 0 then return end
-		if hasNoEntries(p11) then return end
+		if if FFlagSduiFixSearchTelemetry then not p11 or next(p11) == nil else not p11 or #p11 == 0 then return end
 		local AddGameFieldsResult, AddGameFieldsResult2 = addGameFields(p10, p11, p13, p15, p14, nil, nil, p12, PageContext)
 		local JoinResult = CryoModule.Dictionary.join(AddGameFieldsResult, p12, {
 			locale = LocalizationService.RobloxLocaleId,
@@ -354,28 +356,36 @@ return {
 		})
 		
 		if FFlagLuaAppGameImpressionsMobileAdsId then
-			addMobileAdvertisingIdToEventParams(JoinResult)
+			local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
+			
+			if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then
+				JoinResult.mobileAdvertisingId = MobileAdvertisingIdItem
+			end
 		end
 		GameImpressionsEventModule(p8, PageContext, JoinResult)
 		ReportGameImpressionCountsModule(p9, PageContext, AddGameFieldsResult2)
 	end,
 	sendFromGameDetails = function(p8, p9, p10, p11, RefId)
-		-- upvalues: addGameFields (copy), LocalizationService (copy), FFlagLuaAppGameImpressionsMobileAdsId (copy), AppStorageService (copy), GameImpressionsEventModule (copy), ReportGameImpressionCountsModule (copy), addMobileAdvertisingIdToEventParams (copy)
+		-- upvalues: addGameFields (copy), LocalizationService (copy), FFlagLuaAppGameImpressionsMobileAdsId (copy), AppStorageService (copy), GameImpressionsEventModule (copy), ReportGameImpressionCountsModule (copy)
 		local AddGameFieldsResult, AddGameFieldsResult2 = addGameFields(p10, p11)
 		AddGameFieldsResult.locale = LocalizationService.RobloxLocaleId
 		AddGameFieldsResult.refId = RefId
 		
 		if FFlagLuaAppGameImpressionsMobileAdsId then
-			addMobileAdvertisingIdToEventParams(AddGameFieldsResult)
+			local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
+			
+			if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then
+				AddGameFieldsResult.mobileAdvertisingId = MobileAdvertisingIdItem
+			end
 		end
 		GameImpressionsEventModule(p8, "recommended", AddGameFieldsResult)
 		ReportGameImpressionCountsModule(p9, "recommended", AddGameFieldsResult2)
 	end,
 	sendFromSeeAll = function(p8, p9, p10, p11, PageContext, GameSetTypeId, GameSetTargetId, PageId, AppliedFilters, p12)
-		-- upvalues: FFlagSduiFixSearchTelemetry (copy), FFlagLuaAppSponsoredGamePreviewVideo (copy), logSponsoredGamePreviewVideoExposureIfEligible (copy), addGameFields (copy), CryoModule (copy), LocalizationService (copy), FFlagLuaAppGameImpressionsMobileAdsId (copy), AppStorageService (copy), GameImpressionsEventModule (copy), ReportGameImpressionCountsModule (copy), addMobileAdvertisingIdToEventParams (copy), hasNoEntries (copy)
+		-- upvalues: FFlagSduiFixSearchTelemetry (copy), FFlagLuaAppSponsoredGamePreviewVideo (copy), logSponsoredGamePreviewVideoExposureIfEligible (copy), addGameFields (copy), CryoModule (copy), LocalizationService (copy), FFlagLuaAppGameImpressionsMobileAdsId (copy), AppStorageService (copy), GameImpressionsEventModule (copy), ReportGameImpressionCountsModule (copy)
 		if not p8 or not p9 then return end
 		if not p10 or #p10 == 0 then return end
-		if hasNoEntries(p11) then return end
+		if if FFlagSduiFixSearchTelemetry then not p11 or next(p11) == nil else not p11 or #p11 == 0 then return end
 		if FFlagLuaAppSponsoredGamePreviewVideo then
 			logSponsoredGamePreviewVideoExposureIfEligible(p10, p11, PageContext)
 		end
@@ -390,7 +400,11 @@ return {
 		})
 		
 		if FFlagLuaAppGameImpressionsMobileAdsId then
-			addMobileAdvertisingIdToEventParams(JoinResult)
+			local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
+			
+			if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then
+				JoinResult.mobileAdvertisingId = MobileAdvertisingIdItem
+			end
 		end
 		GameImpressionsEventModule(p8, PageContext, JoinResult)
 		ReportGameImpressionCountsModule(p9, PageContext, AddGameFieldsResult2, 1)
@@ -401,6 +415,8 @@ return {
 			local AddGameFieldsResult, AddGameFieldsResult2 = addGameFields(p10, p11, p12, false, p13)
 			GameImpressionsEventModule(p8, "InExpHistoryPage", (CryoModule.Dictionary.join(AddGameFieldsResult, { locale = LocalizationService.RobloxLocaleId })))
 			ReportGameImpressionCountsModule(p9, "InExpHistoryPage", AddGameFieldsResult2)
+			
+			return
 		end
 	end else nil
 }

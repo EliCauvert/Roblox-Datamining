@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
@@ -9,7 +6,7 @@ local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
-local Config = {
+local config = {
 	addTopPadding = false,
 	addBottomPadding = false,
 	backgroundTransparency = 0.4,
@@ -20,11 +17,10 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseStyleFunction (copy), UseChatPagePaddingModule (copy), ReactModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseChatPagePaddingModule (copy), ReactModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
-	local Size600 = if JoinResult.addBottomPadding then Style.Tokens.Size.Size_600 else Style.Tokens.Size.Size_100
 	local Size900 = Style.Tokens.Size.Size_900
 	local Color = Style.Theme.UIDefault.Color
 	local UseChatPagePaddingModuleResult = UseChatPagePaddingModule()
@@ -45,7 +41,7 @@ return function(p1)
 		ContentPadding = ReactModule.createElement("UIPadding", {
 			PaddingLeft = UDim.new(0, UseChatPagePaddingModuleResult.left),
 			PaddingRight = UDim.new(0, UseChatPagePaddingModuleResult.right),
-			PaddingBottom = UDim.new(0, Size600),
+			PaddingBottom = UDim.new(0, if JoinResult.addBottomPadding then Style.Tokens.Size.Size_600 else Style.Tokens.Size.Size_100),
 			PaddingTop = if JoinResult.addTopPadding then UDim.new(0, Style.Tokens.Size.Size_600) else nil
 		}),
 		IncomingFrame = if JoinResult.isIncoming then ReactModule.createElement("Frame", {

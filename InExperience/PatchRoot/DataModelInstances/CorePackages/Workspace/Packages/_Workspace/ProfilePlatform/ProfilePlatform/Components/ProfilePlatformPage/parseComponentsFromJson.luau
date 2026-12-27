@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -61,12 +58,12 @@ local function orderWithAboutBeforeActions(Abouts)
 	local v2 = nil
 	local v3 = nil
 	
-	for i, About in ipairs(Abouts) do
-		if About == EnumsModule.Components.About then
+	for i, about in ipairs(Abouts) do
+		if about == EnumsModule.Components.About then
 			v1 = i
-		elseif About == EnumsModule.Components.Actions then
+		elseif about == EnumsModule.Components.Actions then
 			v2 = i
-		elseif FFlagProfilePlatformAddCurrentlyPlayingModule and About == EnumsModule.Components.CurrentlyPlaying then
+		elseif FFlagProfilePlatformAddCurrentlyPlayingModule and about == EnumsModule.Components.CurrentlyPlaying then
 			v3 = i
 		end
 	end
@@ -96,8 +93,8 @@ local function moveMomentsToTop(List)
 	-- upvalues: EnumsModule (copy), CryoModule (copy)
 	local Index = nil
 	
-	for i, Value in ipairs(List) do
-		if Value == EnumsModule.Components.Moments then
+	for i, value in ipairs(List) do
+		if value == EnumsModule.Components.Moments then
 			Index = i
 			break
 		end
@@ -107,20 +104,20 @@ local function moveMomentsToTop(List)
 	end
 	local JoinResult = CryoModule.List.join({}, List)
 	table.remove(JoinResult, Index)
-	local A = 1
+	local v4 = 1
 	
-	for i, Value1 in ipairs(JoinResult) do
-		if Value1 == EnumsModule.Components.CurrentlyWearing then
-			A = i
+	for i1, value1 in ipairs(JoinResult) do
+		if value1 == EnumsModule.Components.CurrentlyWearing then
+			v4 = i1
 			break
 		end
 	end
-	table.insert(JoinResult, A, EnumsModule.Components.Moments)
+	table.insert(JoinResult, v4, EnumsModule.Components.Moments)
 	
 	return JoinResult
 end
 
-local Map = {
+local config = {
 	[EnumsModule.Components.UserProfileHeader] = UserProfileHeaderModule,
 	[EnumsModule.Components.CurrentlyWearing] = CurrentlyWearingModule,
 	[EnumsModule.Components.Actions] = CTARowModule,
@@ -135,7 +132,7 @@ local Map = {
 	[EnumsModule.Components.Moments] = if FFlagProfilePlatformEnableMomentsModule then MomentsModule else nil,
 	[EnumsModule.Components.SeededPymk] = if FFlagProfilePlatformSeededPymk then SeededPymkCarouselContainerModule else nil
 }
-local Map1 = {
+local config1 = {
 	[EnumsModule.Components.CoverPhoto] = CoverPhotoModule,
 	[EnumsModule.Components.CommunityProfileHeader] = CommunityProfileHeaderModule,
 	[EnumsModule.Components.About] = AboutModule.About,
@@ -149,19 +146,19 @@ local Map1 = {
 	[EnumsModule.Components.Announcements] = if FFlagGroupAnnouncementsSdui then AnnouncementsModule else nil,
 	[EnumsModule.Components.GroupForumsDiscovery] = if FFlagGroupForumsDiscoverySdui then GroupForumsDiscoveryModule else nil
 }
-local Map2 = {
+local config2 = {
 	[EnumsModule.Components.ContactProfileHeader] = ContactProfileHeaderModule,
 	[EnumsModule.Components.ContactDescription] = ContactDescriptionModule,
 	[EnumsModule.Components.Actions] = CTARowModule
 }
-local JoinResult = if FFlagAXEnableProfileTab then CryoModule.Dictionary.join(Map, {
+local JoinResult = if FFlagAXEnableProfileTab then CryoModule.Dictionary.join(config, {
 	[EnumsModule.Components.UserProfileHeader] = MeTabUserProfileHeaderModule,
 	[EnumsModule.Components.Actions] = CryoModule.None
 }) else nil
 
 return function(p1, p2, User, MomentsFeed, p3)
-	-- upvalues: ReactModule (copy), ConstantsModule (copy), CryoModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), EnumsModule (copy), FFlagAXEnableProfileTab (copy), JoinResult (copy), Map (copy), Map1 (copy), Map2 (copy), FFlagAboutBeforeActionClientModule (copy), orderWithAboutBeforeActions (copy), FFlagProfilePlatformEnableMomentsModule (copy), moveMomentsToTop (copy), FFlagLuaProfileWebParity (copy), ProfileTemplateSectionsModule (copy), ProfileTemplateSectionModule (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (copy), ViewMoreModule (copy)
-	local p4 = p2 or {}
+	-- upvalues: ReactModule (copy), ConstantsModule (copy), CryoModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), EnumsModule (copy), FFlagAXEnableProfileTab (copy), JoinResult (copy), config (copy), config1 (copy), config2 (copy), FFlagAboutBeforeActionClientModule (copy), orderWithAboutBeforeActions (copy), FFlagProfilePlatformEnableMomentsModule (copy), moveMomentsToTop (copy), FFlagLuaProfileWebParity (copy), ProfileTemplateSectionsModule (copy), ProfileTemplateSectionModule (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (copy), ViewMoreModule (copy)
+	local P3 = p2 or {}
 	local Elements = {
 		Layout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -171,7 +168,7 @@ return function(p1, p2, User, MomentsFeed, p3)
 		})
 	}
 	
-	if CryoModule.isEmpty(p4) then
+	if CryoModule.isEmpty(P3) then
 		Elements.loadingView = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
@@ -180,8 +177,8 @@ return function(p1, p2, User, MomentsFeed, p3)
 		
 		return Elements
 	end
-	local JoinResult1 = if User == EnumsModule.ProfileTypes.User then if FFlagAXEnableProfileTab and p3 then JoinResult else Map elseif User == EnumsModule.ProfileTypes.Community then Map1 elseif User == EnumsModule.ProfileTypes.Contact then Map2 else {}
-	local OrderWithAboutBeforeActionsResult = if FFlagAboutBeforeActionClientModule and User == EnumsModule.ProfileTypes.User then orderWithAboutBeforeActions(p4) else p4
+	local JoinResult1 = if User == EnumsModule.ProfileTypes.User then if FFlagAXEnableProfileTab and p3 then JoinResult else config elseif User == EnumsModule.ProfileTypes.Community then config1 elseif User == EnumsModule.ProfileTypes.Contact then config2 else {}
+	local OrderWithAboutBeforeActionsResult = if FFlagAboutBeforeActionClientModule and User == EnumsModule.ProfileTypes.User then orderWithAboutBeforeActions(P3) else P3
 	
 	if FFlagProfilePlatformEnableMomentsModule and User == EnumsModule.ProfileTypes.User and MomentsFeed == EnumsModule.Sources.MomentsFeed then
 		OrderWithAboutBeforeActionsResult = moveMomentsToTop(OrderWithAboutBeforeActionsResult)
@@ -205,15 +202,15 @@ return function(p1, p2, User, MomentsFeed, p3)
 		local FoundIndex: number? = table.find(OrderWithAboutBeforeActionsResult, EnumsModule.Components.ViewMore)
 		
 		if FoundIndex then
-			local T = {}
+			local t = {}
 			
 			for i = FoundIndex + 1, #OrderWithAboutBeforeActionsResult do
 				local OrderWithAboutBeforeActionsResultEntry = OrderWithAboutBeforeActionsResult[i]
-				T[OrderWithAboutBeforeActionsResultEntry] = Elements[OrderWithAboutBeforeActionsResultEntry]
+				t[OrderWithAboutBeforeActionsResultEntry] = Elements[OrderWithAboutBeforeActionsResultEntry]
 				Elements[OrderWithAboutBeforeActionsResultEntry] = nil
 			end
-			if next(T) then
-				Elements[EnumsModule.Components.ViewMore] = ReactModule.createElement(ViewMoreModule, { layoutOrder = FoundIndex }, T)
+			if next(t) then
+				Elements[EnumsModule.Components.ViewMore] = ReactModule.createElement(ViewMoreModule, { layoutOrder = FoundIndex }, t)
 			end
 		end
 	end

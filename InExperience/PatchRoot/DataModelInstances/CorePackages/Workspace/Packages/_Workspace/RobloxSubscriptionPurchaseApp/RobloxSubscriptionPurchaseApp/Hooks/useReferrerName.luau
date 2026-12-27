@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp").Parent
+﻿local Parent = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -9,15 +6,11 @@ local UserProfilesModule = require(Parent.UserProfiles)
 
 return function(p1)
 	-- upvalues: ReactModule (copy), UserProfilesModule (copy), SignalsModule (copy), SignalsReactModule (copy)
-	local Enabled: boolean = p1 ~= nil and p1 ~= 0
+	local v1: boolean = p1 ~= nil and p1 ~= 0
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Enabled (copy), p1 (copy), UserProfilesModule (upval)
-		if Enabled and p1 then
-			return UserProfilesModule.Stores.UserProfileStore.get().fetchNamesByUserIds({ (tostring(p1)) })
-		else
-			return nil
-		end
-	end, { Enabled, p1 })
+		-- upvalues: v1 (copy), p1 (copy), UserProfilesModule (upval)
+		return if v1 and p1 then UserProfilesModule.Stores.UserProfileStore.get().fetchNamesByUserIds({ (tostring(p1)) }) else nil
+	end, { v1, p1 })
 	
 	return SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult (copy), SignalsModule (upval)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("FriendRequests").Parent
+﻿local Parent = script:FindFirstAncestor("FriendRequests").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -52,7 +49,7 @@ end
 
 return function(p1, FriendStatus)
 	-- upvalues: useFollowState (copy), useSentFromExperienceName (copy), FFlagAddFriendsAcceptedRequestUx (copy), ReactModule (copy), ContextInfoTypes (copy), FriendshipOriginSourceType (copy), FFlagAddFriendsClassmateFriendRequestSource (copy)
-	local Enabled = p1 ~= nil
+	local v1 = p1 ~= nil
 	local ContactName = if p1 then p1.contactName else nil
 	local OriginSourceType = if p1 then p1.originSourceType else nil
 	local CountMutualFriendsIds: number = if p1 and p1.mutualFriendsIds then #p1.mutualFriendsIds else 0
@@ -61,8 +58,8 @@ return function(p1, FriendStatus)
 	local IsFriendStatusMatch: boolean = FFlagAddFriendsAcceptedRequestUx and FriendStatus == Enum.FriendStatus.Friend
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: Enabled (copy), IsFriendStatusMatch (copy), ContextInfoTypes (upval), ContactName (copy), OriginSourceType (copy), FriendshipOriginSourceType (upval), FFlagAddFriendsClassmateFriendRequestSource (upval), CountMutualFriendsIds (copy), UseSentFromExperienceNameResult (copy), UseFollowStateResult (copy), UseFollowStateResult2 (copy)
-		if Enabled then
+		-- upvalues: v1 (copy), IsFriendStatusMatch (copy), ContextInfoTypes (upval), ContactName (copy), OriginSourceType (copy), FriendshipOriginSourceType (upval), FFlagAddFriendsClassmateFriendRequestSource (upval), CountMutualFriendsIds (copy), UseSentFromExperienceNameResult (copy), UseFollowStateResult (copy), UseFollowStateResult2 (copy)
+		if v1 then
 			local NewFriend = if IsFriendStatusMatch then ContextInfoTypes.NewFriend elseif ContactName and ContactName ~= "" then ContextInfoTypes.HaveContact elseif OriginSourceType == FriendshipOriginSourceType.PhoneContactImporter then ContextInfoTypes.FromCI elseif OriginSourceType == FriendshipOriginSourceType.QrCode then ContextInfoTypes.FromQR elseif FFlagAddFriendsClassmateFriendRequestSource and OriginSourceType == FriendshipOriginSourceType.SchoolMemberList then ContextInfoTypes.SchoolMemberList elseif CountMutualFriendsIds > 0 then ContextInfoTypes.MutualFriends elseif UseSentFromExperienceNameResult == nil then if UseFollowStateResult then ContextInfoTypes.FollowingUser elseif UseFollowStateResult2 then ContextInfoTypes.FollowingMe else nil else ContextInfoTypes.FromExperience
 			
 			return {
@@ -75,7 +72,7 @@ return function(p1, FriendStatus)
 			return nil
 		end
 	end, {
-		Enabled, ContactName, OriginSourceType, CountMutualFriendsIds,
+		v1, ContactName, OriginSourceType, CountMutualFriendsIds,
 		UseSentFromExperienceNameResult, UseFollowStateResult, UseFollowStateResult2,
 		IsFriendStatusMatch
 	})

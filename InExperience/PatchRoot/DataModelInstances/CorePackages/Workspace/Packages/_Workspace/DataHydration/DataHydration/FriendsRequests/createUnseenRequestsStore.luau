@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -12,9 +9,9 @@ local _ = require(Parent.Signals)
 local RequestsModule = require(script.Parent.Requests)
 local _ = require(script.Parent.FriendsRequestsStoreTypes)
 
-local function resolveLocalUserId(Enabled) --[[ Line: 35 | Recovered 4 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy)
-	local CurrentUserId = LocalUserIdStore.getCurrentUserId(Enabled)
+	local CurrentUserId = LocalUserIdStore.getCurrentUserId(p1)
 	
 	if CurrentUserId == "" then
 		local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
@@ -26,7 +23,7 @@ local function resolveLocalUserId(Enabled) --[[ Line: 35 | Recovered 4 calls inl
 end
 
 return function()
-	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), RequestsModule (copy), LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy), resolveLocalUserId (copy)
+	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), RequestsModule (copy), LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy)
 	local DataCacheModule = CreateDataCacheModule()
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
@@ -42,34 +39,62 @@ return function()
 	
 	return {
 		getUnseenRequestCount = function(p1)
-			-- upvalues: LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), DataResolverModule (copy), resolveLocalUserId (upval)
-			local ResolveLocalUserIdResult: string = resolveLocalUserId(false)
-			if p1 and p1.skipFetch then
-				return DataResolverModule.getCachedItem(ResolveLocalUserIdResult)
+			-- upvalues: LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), DataResolverModule (copy)
+			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+			local CurrentUserId1 = nil
+			
+			if CurrentUserId == "" then
+				local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+				CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
 			else
-				return DataResolverModule.getAndFetchItem(ResolveLocalUserIdResult)
+				CurrentUserId1 = CurrentUserId
 			end
+			return if p1 and p1.skipFetch then DataResolverModule.getCachedItem(CurrentUserId1) else DataResolverModule.getAndFetchItem(CurrentUserId1)
 		end,
 		refetchUnseenRequestCount = function()
-			-- upvalues: DataResolverModule (copy), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), resolveLocalUserId (upval)
+			-- upvalues: DataResolverModule (copy), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval)
 			local FetchItemFunction: (any) -> () = DataResolverModule.fetchItem
-			local ResolveLocalUserIdResult: string = resolveLocalUserId(false)
-			FetchItemFunction(ResolveLocalUserIdResult)
+			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+			local CurrentUserId1 = nil
+			
+			if CurrentUserId == "" then
+				local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+				CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+			else
+				CurrentUserId1 = CurrentUserId
+			end
+			FetchItemFunction(CurrentUserId1)
 		end,
 		clearUnseenRequest = function()
-			-- upvalues: RequestsModule (upval), DataCacheModule (copy), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), resolveLocalUserId (upval)
+			-- upvalues: RequestsModule (upval), DataCacheModule (copy), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval)
 			return RequestsModule.ClearNewFriendRequests():andThen(function()
-				-- upvalues: DataCacheModule (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), resolveLocalUserId (upval)
+				-- upvalues: DataCacheModule (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval)
 				local ReplaceItemFunction: (any, any) -> () = DataCacheModule.replaceItem
-				local ResolveLocalUserIdResult: string = resolveLocalUserId(false)
-				ReplaceItemFunction(ResolveLocalUserIdResult, 0)
+				local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+				local CurrentUserId1 = nil
+				
+				if CurrentUserId == "" then
+					local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+					CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+				else
+					CurrentUserId1 = CurrentUserId
+				end
+				ReplaceItemFunction(CurrentUserId1, 0)
 			end)
 		end,
 		clearUnseenRequestCount = function()
-			-- upvalues: DataCacheModule (copy), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), resolveLocalUserId (upval)
+			-- upvalues: DataCacheModule (copy), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval)
 			local ReplaceItemFunction: (any, any) -> () = DataCacheModule.replaceItem
-			local ResolveLocalUserIdResult: string = resolveLocalUserId(false)
-			ReplaceItemFunction(ResolveLocalUserIdResult, 0)
+			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+			local CurrentUserId1 = nil
+			
+			if CurrentUserId == "" then
+				local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+				CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+			else
+				CurrentUserId1 = CurrentUserId
+			end
+			ReplaceItemFunction(CurrentUserId1, 0)
 		end,
 		clear = function()
 			-- upvalues: DataResolverModule (copy)

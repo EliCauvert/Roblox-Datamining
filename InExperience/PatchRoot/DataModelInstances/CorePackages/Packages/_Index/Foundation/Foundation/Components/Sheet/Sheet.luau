@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
@@ -13,11 +10,11 @@ local GuiService = require(Foundation.Utility.Wrappers).Services.GuiService
 local _ = require(Foundation.Enums.DialogSize)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local _ = require(script.Parent.Types)
-local Config = { testId = "--foundation-sheet" }
+local config = { testId = "--foundation-sheet" }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), ReactModule (copy), UseScreenModule (copy), GuiService (copy), ReactUtilsModule (copy), BottomSheetModule (copy), CenterSheetModule (copy), SideSheetModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseScreenModule (copy), GuiService (copy), ReactUtilsModule (copy), BottomSheetModule (copy), CenterSheetModule (copy), SideSheetModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.isOpen == nil or WithDefaultsModuleResult.isOpen)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseScreenModuleResult = UseScreenModule()
@@ -67,28 +64,23 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end
 	end, { UseScreenModuleResult })
 	
-	if not UseStateResult then
-		return nil
-	end
-	local Copy = table.clone(WithDefaultsModuleResult)
-	Copy.isOpen = nil
-	Copy.ref = Ref
-	Copy.sheetRef = UseRefResult
-	Copy.displaySize = UseStateResult3
-	
-	function Copy.onClose()
-		-- upvalues: WithDefaultsModuleResult (copy), UseStateResult2 (copy)
-		if WithDefaultsModuleResult.onClose then
-			WithDefaultsModuleResult.onClose()
+	if UseStateResult then
+		local Copy = table.clone(WithDefaultsModuleResult)
+		Copy.isOpen = nil
+		Copy.ref = Ref
+		Copy.sheetRef = UseRefResult
+		Copy.displaySize = UseStateResult3
+		
+		function Copy.onClose()
+			-- upvalues: WithDefaultsModuleResult (copy), UseStateResult2 (copy)
+			if WithDefaultsModuleResult.onClose then
+				WithDefaultsModuleResult.onClose()
+			end
+			UseStateResult2(false)
 		end
-		UseStateResult2(false)
-	end
-	
-	if UseStateResult3 == Enum.DisplaySize.Small and not UseStateResult1 then
-		return ReactModule.createElement(BottomSheetModule, Copy)
-	elseif WithDefaultsModuleResult.preferCenterSheet then
-		return ReactModule.createElement(CenterSheetModule, Copy)
+		
+		return if UseStateResult3 == Enum.DisplaySize.Small and not UseStateResult1 then ReactModule.createElement(BottomSheetModule, Copy) elseif WithDefaultsModuleResult.preferCenterSheet then ReactModule.createElement(CenterSheetModule, Copy) else ReactModule.createElement(SideSheetModule, Copy)
 	else
-		return ReactModule.createElement(SideSheetModule, Copy)
+		return nil
 	end
 end))

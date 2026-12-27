@@ -1,35 +1,34 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+﻿local Signal = require(script:FindFirstAncestor("GameTile").Parent.AppCommonLib).Signal
+local HoverTileCoordinatorModule = {}
+HoverTileCoordinatorModule.__index = HoverTileCoordinatorModule
 
-local Signal = require(script:FindFirstAncestor("GameTile").Parent.AppCommonLib).Signal
-local Module = {}
-Module.__index = Module
-
-function Module.new()
-	-- upvalues: Signal (copy), Module (copy)
-	local Config = {
+function HoverTileCoordinatorModule.new()
+	-- upvalues: Signal (copy), HoverTileCoordinatorModule (copy)
+	local config = {
 		hoveredKey = nil,
 		waitingForHover = nil,
 		changed = Signal.new()
 	}
-	setmetatable(Config, Module)
+	setmetatable(config, HoverTileCoordinatorModule)
 	
-	return Config
+	return config
 end
 
-function Module:requestHover(HoveredKey)
+function HoverTileCoordinatorModule:requestHover(HoveredKey)
 	if self.hoveredKey == HoveredKey then return end
 	if self.waitingForHover == HoveredKey then return end
 	if self.hoveredKey == nil or self.waitingForHover ~= nil then
 		self.hoveredKey = HoveredKey
 		self.waitingForHover = nil
 		self.changed:fire(self.hoveredKey)
+		
+		return
 	else
 		self.waitingForHover = HoveredKey
 	end
 end
 
-function Module:cancelHover(HoveredKey)
+function HoverTileCoordinatorModule:cancelHover(HoveredKey)
 	if self.hoveredKey == HoveredKey then
 		if self.waitingForHover == nil then
 			self.hoveredKey = nil
@@ -38,21 +37,22 @@ function Module:cancelHover(HoveredKey)
 			self.waitingForHover = nil
 		end
 		self.changed:fire(self.hoveredKey)
+		
+		return
 	elseif self.waitingForHover == HoveredKey then
 		self.waitingForHover = nil
 	end
 end
 
-function Module:reset()
-	local HoveredKey = self.hoveredKey
+function HoverTileCoordinatorModule:reset()
 	self.waitingForHover = nil
 	self.hoveredKey = nil
 	
-	if HoveredKey ~= nil then
+	if self.hoveredKey ~= nil then
 		self.changed:fire(self.hoveredKey)
 	end
 end
 
-Module.default = Module.new()
+HoverTileCoordinatorModule.default = HoverTileCoordinatorModule.new()
 
-return Module
+return HoverTileCoordinatorModule

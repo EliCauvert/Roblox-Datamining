@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FlatList = require(Parent.VirtualizedList).FlatList
@@ -13,15 +10,15 @@ local function KeyExtractor(p1, p2): string
 	return (tostring(p1 or p2))
 end
 
-local Properties = {
+local Style = {
 	ScrollBarThickness = 0,
 	Name = "PaginatedChatMembers",
 	BackgroundTransparency = 1
 }
-local Properties1 = { BackgroundTransparency = 1 }
+local ContentContainerStyle = { BackgroundTransparency = 1 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), AppChatPerfChatMembersPaginationWindowSize (copy), AppChatPerfChatMembersPaginationInitialRender (copy), AppChatPerfChatMembersPaginationOnEndReachedUnits (copy), FoundationModule (copy), FlatList (copy), Properties (copy), Properties1 (copy), KeyExtractor (copy)
+	-- upvalues: ReactModule (copy), AppChatPerfChatMembersPaginationWindowSize (copy), AppChatPerfChatMembersPaginationInitialRender (copy), AppChatPerfChatMembersPaginationOnEndReachedUnits (copy), FoundationModule (copy), FlatList (copy), Style (copy), ContentContainerStyle (copy), KeyExtractor (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy)
@@ -33,12 +30,6 @@ return ReactModule.memo(function(p1)
 			end
 		end
 	end, {})
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy)
-		if p1.fetchMoreFriends then
-			p1.fetchMoreFriends()
-		end
-	end, { p1.fetchMoreFriends })
 	
 	return ReactModule.createElement(FoundationModule.View, { tag = "size-full col gap-small" }, {
 		Header = if p1.headerText then ReactModule.createElement(FoundationModule.Text, {
@@ -48,14 +39,19 @@ return ReactModule.memo(function(p1)
 		}) else nil,
 		ListContainer = ReactModule.createElement(FoundationModule.View, { LayoutOrder = 2, tag = "size-full-0 fill" }, {
 			List = ReactModule.createElement(FlatList, {
-				style = Properties,
-				contentContainerStyle = Properties1,
+				style = Style,
+				contentContainerStyle = ContentContainerStyle,
 				renderItem = p1.renderItem,
 				data = p1.userIds,
 				windowSize = AppChatPerfChatMembersPaginationWindowSize,
 				initialNumToRender = AppChatPerfChatMembersPaginationInitialRender,
 				onEndReachedThreshold = AppChatPerfChatMembersPaginationOnEndReachedUnits,
-				onEndReached = UseResult,
+				onEndReached = ReactModule.useCallback(function()
+					-- upvalues: p1 (copy)
+					if p1.fetchMoreFriends then
+						p1.fetchMoreFriends()
+					end
+				end, { p1.fetchMoreFriends }),
 				keyExtractor = KeyExtractor,
 				ref = UseRefResult
 			})

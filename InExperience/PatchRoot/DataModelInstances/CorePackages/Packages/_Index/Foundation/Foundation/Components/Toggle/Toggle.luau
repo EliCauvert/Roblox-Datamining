@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
@@ -22,31 +19,31 @@ local InputSizeModule = require(Foundation.Enums.InputSize)
 local _ = require(Foundation.Enums.InputLabelSize)
 local InputPlacementModule = require(Foundation.Enums.InputPlacement)
 local UseInputGroupDefaultsModule = require(Components.InternalInputGroup.useInputGroupDefaults)
-local Config = { frequency = 4 }
-local Data = {
+local config = { frequency = 4 }
+local config1 = {
 	Selectable = true,
 	testId = "--foundation-toggle",
 	size = InputSizeModule.Medium,
 	placement = InputPlacementModule.Start
 }
-local Data1 = { colorNamespace = ColorNamespaceModule.Color }
+local config2 = { colorNamespace = ColorNamespaceModule.Color }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseInputGroupDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseToggleVariantsModule (copy), UseUncontrolledStateModule (copy), InputSizeModule (copy), ReactModule (copy), OtterModule (copy), Config (copy), InternalInputModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), PresentationContextModule (copy), Data1 (copy), KnobModule (copy), BuilderIconsModule (copy)
-	local UseInputGroupDefaultsModuleResult = UseInputGroupDefaultsModule(p1, Data)
+	-- upvalues: UseInputGroupDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseToggleVariantsModule (copy), UseUncontrolledStateModule (copy), InputSizeModule (copy), ReactModule (copy), OtterModule (copy), config (copy), InternalInputModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), PresentationContextModule (copy), config2 (copy), KnobModule (copy), BuilderIconsModule (copy)
+	local UseInputGroupDefaultsModuleResult = UseInputGroupDefaultsModule(p1, config1)
 	local UseToggleVariantsModuleResult = UseToggleVariantsModule(UseTokensModule(), UseInputGroupDefaultsModuleResult.size)
 	local UseUncontrolledStateModuleResult, UseUncontrolledStateModuleResult2 = UseUncontrolledStateModule(UseInputGroupDefaultsModuleResult.isChecked, UseInputGroupDefaultsModuleResult.onActivated)
 	local Medium = if UseInputGroupDefaultsModuleResult.size == InputSizeModule.Large then InputSizeModule.Medium else UseInputGroupDefaultsModuleResult.size
-	local A: number = if UseUncontrolledStateModuleResult then 1 else 0
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(A)
+	local v1: number = if UseUncontrolledStateModuleResult then 1 else 0
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(v1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local MapResult = UseBindingResult:map(function(Alpha)
 		-- upvalues: UseToggleVariantsModuleResult (copy)
 		return UseToggleVariantsModuleResult.knob.offPosition:Lerp(UseToggleVariantsModuleResult.knob.onPosition, Alpha)
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: OtterModule (upval), A (copy), UseRefResult (copy), UseBindingResult2 (copy)
-		local SingleMotor = OtterModule.createSingleMotor(A)
+		-- upvalues: OtterModule (upval), v1 (copy), UseRefResult (copy), UseBindingResult2 (copy)
+		local SingleMotor = OtterModule.createSingleMotor(v1)
 		UseRefResult.current = SingleMotor
 		SingleMotor:start()
 		SingleMotor:onStep(function(p2)
@@ -60,11 +57,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: UseUncontrolledStateModuleResult (copy), UseRefResult (copy), OtterModule (upval), Config (upval)
-		local A: number = if UseUncontrolledStateModuleResult then 1 else 0
+		-- upvalues: UseUncontrolledStateModuleResult (copy), UseRefResult (copy), OtterModule (upval), config (upval)
+		local v2: number = if UseUncontrolledStateModuleResult then 1 else 0
 		
 		if UseRefResult.current then
-			UseRefResult.current:setGoal(OtterModule.spring(A, Config))
+			UseRefResult.current:setGoal(OtterModule.spring(v2, config))
 		end
 	end, { UseUncontrolledStateModuleResult })
 	
@@ -85,7 +82,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		NextSelectionLeft = UseInputGroupDefaultsModuleResult.NextSelectionLeft,
 		NextSelectionRight = UseInputGroupDefaultsModuleResult.NextSelectionRight,
 		ref = Ref
-	}), ReactModule.createElement(PresentationContextModule.Provider, { value = Data1 }, {
+	}), ReactModule.createElement(PresentationContextModule.Provider, { value = config2 }, {
 		Knob = ReactModule.createElement(KnobModule, {
 			hasShadow = false,
 			size = Medium,

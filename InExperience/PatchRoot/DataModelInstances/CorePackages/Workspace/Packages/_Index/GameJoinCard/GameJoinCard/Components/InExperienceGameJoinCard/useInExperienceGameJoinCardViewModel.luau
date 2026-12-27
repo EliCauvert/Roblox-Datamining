@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -28,13 +25,13 @@ local GetResult1 = UserProfileStore.get()
 
 local function noop() end
 
-local function isInGame(Presence): boolean --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: PresenceType (copy)
-	return Presence ~= nil and (Presence.userPresenceType == PresenceType.InGame and Presence.universeId ~= "")
+	return p1 ~= nil and (p1.userPresenceType == PresenceType.InGame and p1.universeId ~= "")
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SignalsModule (copy), GetResult (copy), DataStatus (copy), SignalsReactModule (copy), PresenceType (copy), GetResult1 (copy), UseExperienceBannerImageFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UserCtaAction (copy), ButtonVariant (copy), InputSize (copy), noop (copy), isInGame (copy)
+	-- upvalues: ReactModule (copy), SignalsModule (copy), GetResult (copy), DataStatus (copy), SignalsReactModule (copy), PresenceType (copy), GetResult1 (copy), UseExperienceBannerImageFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UserCtaAction (copy), ButtonVariant (copy), InputSize (copy), noop (copy)
 	local UserId = p1.userId
 	local OnJoinFunction = p1.onJoin
 	local OnCloseFunction = p1.onClose
@@ -52,7 +49,7 @@ return function(p1)
 		end)
 	end, { UserId })))
 	local Presence = UseSignalStateResult.presence
-	local IsInGame: boolean = isInGame(Presence)
+	local IsNotUniverseIdMatch: boolean = Presence ~= nil and (Presence.userPresenceType == PresenceType.InGame and Presence.universeId ~= "")
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: GetResult1 (upval), UserId (copy)
 		return GetResult1.fetchNamesByUserIds({ UserId })
@@ -73,24 +70,22 @@ return function(p1)
 	end, { UseMemoResult })))
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: IsInGame (copy), UseStateResult2 (copy), Presence (copy)
-		if IsInGame then
+		-- upvalues: IsNotUniverseIdMatch (copy), UseStateResult2 (copy), Presence (copy)
+		if IsNotUniverseIdMatch then
 			UseStateResult2(Presence)
 		end
-	end, { Presence, IsInGame })
-	local Presence1 = if IsInGame then Presence else UseStateResult
+	end, { Presence, IsNotUniverseIdMatch })
+	local Presence1 = if IsNotUniverseIdMatch then Presence else UseStateResult
 	local UniverseId = if Presence1 then Presence1.universeId else ""
-	local UseExperienceBannerImageResult = UseExperienceBannerImageFunction(UniverseId, if Presence1 and Presence1.rootPlaceId ~= "" then Presence1.rootPlaceId else nil)
-	local RbxThumb = if UniverseId == "" then nil else GetRbxThumbFunction(ThumbnailType.GameIcon, UniverseId, ThumbnailSize.Medium)
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: IsInGame (copy), Presence (copy), UserId (copy)
-		return if IsInGame and Presence ~= nil then {
+		-- upvalues: IsNotUniverseIdMatch (copy), Presence (copy), UserId (copy)
+		return if IsNotUniverseIdMatch and Presence ~= nil then {
 			userId = UserId,
 			placeId = Presence.placeId,
 			rootPlaceId = Presence.rootPlaceId,
 			universeId = Presence.universeId
 		} else nil
-	end, { UserId, Presence, IsInGame })
+	end, { UserId, Presence, IsNotUniverseIdMatch })
 	local UseRefResult = ReactModule.useRef(false)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), UseMemoResult1 (copy), OnJoinFunction (copy), OnCloseFunction (copy)
@@ -98,6 +93,8 @@ return function(p1)
 			UseRefResult.current = true
 			OnJoinFunction(UseMemoResult1)
 			OnCloseFunction()
+			
+			return
 		end
 	end, { UseMemoResult1, OnJoinFunction, OnCloseFunction })
 	local IsLoading = UseSignalStateResult.isLoading or UseSignalStateResult1.isLoading
@@ -115,11 +112,11 @@ return function(p1)
 		universeId = UniverseId,
 		playerName = UseSignalStateResult1.name,
 		experienceName = if Presence1 then Presence1.lastLocation else "",
-		bannerImageUrl = UseExperienceBannerImageResult.url,
-		thumbnailImageUrl = RbxThumb,
+		bannerImageUrl = UseExperienceBannerImageFunction(UniverseId, if Presence1 and Presence1.rootPlaceId ~= "" then Presence1.rootPlaceId else nil).url,
+		thumbnailImageUrl = if UniverseId == "" then nil else GetRbxThumbFunction(ThumbnailType.GameIcon, UniverseId, ThumbnailSize.Medium),
 		onChat = noop,
 		isLoading = IsLoading,
-		isInExperience = IsInGame,
+		isInExperience = IsNotUniverseIdMatch,
 		actions = {
 			{
 				keepOpenOnActivate = true,
@@ -129,7 +126,7 @@ return function(p1)
 				inputSize = InputSize.Medium,
 				width = UDim.new(1, 0),
 				isLoading = IsLoading,
-				isDisabled = not IsInGame,
+				isDisabled = not IsNotUniverseIdMatch,
 				onActivated = UseResult
 			}
 		}

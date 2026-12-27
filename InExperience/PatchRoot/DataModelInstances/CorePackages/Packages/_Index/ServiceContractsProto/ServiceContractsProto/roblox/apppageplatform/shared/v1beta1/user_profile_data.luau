@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -39,9 +36,9 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult4, WriteTagResult2_3, if self.is_verified then 1 else 0)
 	end
 	if self.previous_usernames ~= nil and #self.previous_usernames > 0 then
-		for _, PreviousUsername in self.previous_usernames do
+		for _, previousUsername in self.previous_usernames do
 			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, PreviousUsername)
+			Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, previousUsername)
 		end
 	end
 	local Buf1 = buffer.create(Count)
@@ -53,45 +50,45 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v17 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.user_id, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.user_id, v17 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 4 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v17 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_verified = VarInt ~= 0
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v17 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v17 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.username = buffer.tostring(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v17 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.display_name = buffer.tostring(Buffer2)
 			elseif Tag == 5 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v17 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.previous_usernames, buffer.tostring(Buffer3))
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v17 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v17 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -100,29 +97,29 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.user_id ~= nil then
-		T.userId = self.user_id
+		t.userId = self.user_id
 	end
 	if self.username ~= nil then
-		T.username = self.username
+		t.username = self.username
 	end
 	if self.display_name ~= nil then
-		T.displayName = self.display_name
+		t.displayName = self.display_name
 	end
 	if self.is_verified ~= nil then
-		T.isVerified = self.is_verified
+		t.isVerified = self.is_verified
 	end
 	if self.previous_usernames ~= nil and #self.previous_usernames > 0 then
 		local PreviousUsernames = {}
 		
-		for _, PreviousUsername in self.previous_usernames do
-			table.insert(PreviousUsernames, PreviousUsername)
+		for _, previousUsername in self.previous_usernames do
+			table.insert(PreviousUsernames, previousUsername)
 		end
-		T.previousUsernames = PreviousUsernames
+		t.previousUsernames = PreviousUsernames
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -153,16 +150,16 @@ function Module:jsonDecode()
 	if self.previous_usernames ~= nil then
 		local Previous_usernames = {}
 		
-		for _, PreviousUsername in self.previous_usernames do
-			table.insert(Previous_usernames, PreviousUsername)
+		for _, previousUsername in self.previous_usernames do
+			table.insert(Previous_usernames, previousUsername)
 		end
 		NewModule.previous_usernames = Previous_usernames
 	end
 	if self.previousUsernames ~= nil then
 		local Previous_usernames = {}
 		
-		for _, PreviousUsername1 in self.previousUsernames do
-			table.insert(Previous_usernames, PreviousUsername1)
+		for _, previousUsername1 in self.previousUsernames do
+			table.insert(Previous_usernames, previousUsername1)
 		end
 		NewModule.previous_usernames = Previous_usernames
 	end
@@ -173,7 +170,7 @@ Module.descriptor = {
 	name = "UserProfileData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.UserProfileData"
 }
-local Data = { UserProfileData = Module }
-TypeRegistryModule.default:register(Data.UserProfileData)
+local config = { UserProfileData = Module }
+TypeRegistryModule.default:register(config.UserProfileData)
 
-return { UserProfileData = Data.UserProfileData }
+return { UserProfileData = config.UserProfileData }

@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local CoreGui = game:GetService("CoreGui")
-local Methods = {
+local config = {
 	getGamepadConnected = function(GamepadNum)
 		-- upvalues: UserInputService (copy)
 		return UserInputService:GetGamepadConnected(GamepadNum)
@@ -51,7 +48,7 @@ local Methods = {
 		return UserInputService.InputEnded:Connect(Callback)
 	end
 }
-local Data = {
+local config1 = {
 	getSelection = function()
 		-- upvalues: GuiService (copy)
 		return GuiService.SelectedObject
@@ -64,23 +61,23 @@ local Data = {
 		-- upvalues: GuiService (copy)
 		return GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(Callback)
 	end,
-	getGamepadConnected = Methods.getGamepadConnected,
-	getGamepadState = Methods.getGamepadState,
-	getNavigationGamepads = Methods.getNavigationGamepads,
-	subscribeToRenderStepped = Methods.subscribeToRenderStepped,
-	subscribeToGamepadConnected = Methods.subscribeToGamepadConnected,
-	subscribeToGamepadDisconnected = Methods.subscribeToGamepadDisconnected,
-	subscribeToInputBegan = Methods.subscribeToInputBegan,
-	subscribeToInputEnded = Methods.subscribeToInputEnded
+	getGamepadConnected = config.getGamepadConnected,
+	getGamepadState = config.getGamepadState,
+	getNavigationGamepads = config.getNavigationGamepads,
+	subscribeToRenderStepped = config.subscribeToRenderStepped,
+	subscribeToGamepadConnected = config.subscribeToGamepadConnected,
+	subscribeToGamepadDisconnected = config.subscribeToGamepadDisconnected,
+	subscribeToInputBegan = config.subscribeToInputBegan,
+	subscribeToInputEnded = config.subscribeToInputEnded
 }
 
 return function(Object)
-	-- upvalues: CoreGui (copy), Methods (copy), Data (copy)
+	-- upvalues: CoreGui (copy), config (copy), config1 (copy)
 	if Object:IsDescendantOf(CoreGui) then
-		return Methods
+		return config
 	end
 	if Object:FindFirstAncestorWhichIsA("PlayerGui") == nil then
 		error("Gamepad navigation not supported. Must be a child of CoreGui or a PlayerGui")
 	end
-	return Data
+	return config1
 end

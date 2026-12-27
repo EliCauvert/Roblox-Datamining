@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.7ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local _ = require(Parent.Foundation)
@@ -30,7 +27,7 @@ local _ = require(script.Parent.Parent.CommentRowTypes)
 local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapabilities
 local FeedbackManagerInjectionContext = UIBloxModule.Core.Control.FeedbackManagerInjectionContext
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Data = {
+local config = {
 	info = SignalsModule.createComputed(function(_)
 		return nil
 	end),
@@ -39,31 +36,31 @@ local Data = {
 	end)
 }
 
-local function nonEmpty(DisplayName) --[[ Line: 83 | Recovered 5 calls inlined by the compiler ]]
-	return if DisplayName == nil or DisplayName == "" then nil else DisplayName
+local function _(p1)
+	return if p1 == nil or p1 == "" then nil else p1
 end
 
-local function getTranslationToggle(TranslationState, OnToggle) --[[ Line: 87 | Recovered 1 call inlined by the compiler ]]
-	return if TranslationState == nil or OnToggle == nil then nil else {
-		isShowingTranslation = TranslationState == "Translated",
+local _ = function(p1, OnToggle)
+	return if p1 == nil or OnToggle == nil then nil else {
+		isShowingTranslation = p1 == "Translated",
 		onToggle = OnToggle
 	}
 end
 
-local function countForEmote(p1, EmoteId)
+local _ = function(p1, EmoteId)
 	if p1 == nil or EmoteId == nil then
 		return 0
 	end
-	for _, Count in p1.counts do
-		if Count.emoteId == EmoteId then
-			return Count.count
+	for _, count in p1.counts do
+		if count.emoteId == EmoteId then
+			return count.count
 		end
 	end
 	return 0
 end
 
 return function(p2)
-	-- upvalues: ReactModule (copy), MomentsGetMomentsCommentsStoreModule (copy), SignalsReactModule (copy), UserProfileModule (copy), Data (copy), UseLocalizationFunction (copy), UseCommentTimestampModule (copy), GetCommentReactionsStoreModule (copy), SignalsModule (copy), LocalizationModule (copy), LocalizationService (copy), GetMomentsCapabilitiesFunction (copy), UsePreferredInputModule (copy), FeedbackManagerInjectionContext (copy), UseCommentActionsMenuModule (copy), UseCommentBodyClampModule (copy), UseCommentBodyToggleModule (copy), UseCommentBodyPressFeedbackModule (copy), UseCommentBodyTranslationFadeModule (copy), UseMomentGesturesModule (copy), CommentLongPressTimingModule (copy), FFlagMomentsEngagementToastsModule (copy), nonEmpty (copy), getTranslationToggle (copy)
+	-- upvalues: ReactModule (copy), MomentsGetMomentsCommentsStoreModule (copy), SignalsReactModule (copy), UserProfileModule (copy), config (copy), UseLocalizationFunction (copy), UseCommentTimestampModule (copy), GetCommentReactionsStoreModule (copy), SignalsModule (copy), LocalizationModule (copy), LocalizationService (copy), GetMomentsCapabilitiesFunction (copy), UsePreferredInputModule (copy), FeedbackManagerInjectionContext (copy), UseCommentActionsMenuModule (copy), UseCommentBodyClampModule (copy), UseCommentBodyToggleModule (copy), UseCommentBodyPressFeedbackModule (copy), UseCommentBodyTranslationFadeModule (copy), UseMomentGesturesModule (copy), CommentLongPressTimingModule (copy), FFlagMomentsEngagementToastsModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ReactModule.useMemo(function()
 		-- upvalues: MomentsGetMomentsCommentsStoreModule (upval), p2 (copy)
 		return MomentsGetMomentsCommentsStoreModule(false).getCachedComment(p2.commentId)
@@ -75,12 +72,8 @@ return function(p2)
 		Number = nil
 	end
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Number (ref), UserProfileModule (upval), Data (upval)
-		if Number == nil then
-			return Data
-		else
-			return UserProfileModule.getAndFetchUserInfo(Number)
-		end
+		-- upvalues: Number (ref), UserProfileModule (upval), config (upval)
+		return if Number == nil then config else UserProfileModule.getAndFetchUserInfo(Number)
 	end, { Number })
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseMemoResult.info)
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(UseMemoResult.status)
@@ -90,28 +83,28 @@ return function(p2)
 		v1 = nil
 	else
 		local Username = UseSignalStateResult.author.username
-		v1 = nonEmpty(Username)
+		v1 = if Username == nil or Username == "" then nil else Username
 	end
 	local v2 = nil
 	if UseSignalStateResult == nil or UseSignalStateResult.author == nil then
 		v2 = nil
 	else
 		local DisplayName = UseSignalStateResult.author.displayName
-		v2 = nonEmpty(DisplayName)
+		v2 = if DisplayName == nil or DisplayName == "" then nil else DisplayName
 	end
-	local NonEmptyResult = nil
+	local Username1 = nil
 	if UseSignalStateResult1 == nil then
-		NonEmptyResult = nil
+		Username1 = nil
 	else
 		local Username = UseSignalStateResult1.username
-		NonEmptyResult = nonEmpty(Username)
+		Username1 = if Username == nil or Username == "" then nil else Username
 	end
-	local NonEmptyResult1 = nil
+	local DisplayName1 = nil
 	if UseSignalStateResult1 == nil then
-		NonEmptyResult1 = nil
+		DisplayName1 = nil
 	else
 		local DisplayName = UseSignalStateResult1.displayName
-		NonEmptyResult1 = nonEmpty(DisplayName)
+		DisplayName1 = if DisplayName == nil or DisplayName == "" then nil else DisplayName
 	end
 	local Label = UseLocalizationFunction({
 		label = if UserId == nil then "Feature.Moments.Label.CommentAuthorUnknown" else {
@@ -120,9 +113,9 @@ return function(p2)
 		}
 	}).label
 	local ViewerUsername = p2.viewerUsername
-	local NonEmptyResult2 = nonEmpty(ViewerUsername)
-	local NonEmptyResult3 = if UseSignalStateResult == nil or not UseSignalStateResult.isAuthoredByViewer then nil else NonEmptyResult2
-	local v3 = v1 or (NonEmptyResult3 or v2)
+	local ViewerUsername1 = if ViewerUsername == nil or ViewerUsername == "" then nil else ViewerUsername
+	local ViewerUsername2 = if UseSignalStateResult == nil or not UseSignalStateResult.isAuthoredByViewer then nil else ViewerUsername1
+	local V37 = v1 or (ViewerUsername2 or v2)
 	local UseCommentTimestampModuleResult = UseCommentTimestampModule(if p2.createdAt == "" then if UseSignalStateResult == nil then "" else UseSignalStateResult.createdAt else p2.createdAt)
 	local Reactions = if UseSignalStateResult == nil then nil else UseSignalStateResult.reactions
 	local CommentReactionsStoreModule = GetCommentReactionsStoreModule(false)
@@ -152,9 +145,9 @@ return function(p2)
 	else
 		Count = 0
 		
-		for _, Count1 in Reactions1.counts do
-			if Count1.emoteId == ThumbsUpEmoteId then
-				Count = Count1.count
+		for _, count in Reactions1.counts do
+			if count.emoteId == ThumbsUpEmoteId then
+				Count = count.count
 				break
 			end
 		end
@@ -166,6 +159,8 @@ return function(p2)
 		-- upvalues: HasThumbsUpEmoteId (copy), NoCreatorEnabled (copy), Reactions (copy), ThumbsUpEmoteId (copy), p2 (copy), IsEmoteIdMatch (copy)
 		if HasThumbsUpEmoteId and not NoCreatorEnabled and Reactions ~= nil and ThumbsUpEmoteId ~= nil then
 			p2.onToggleReaction(p2.commentId, ThumbsUpEmoteId, Reactions, IsEmoteIdMatch)
+			
+			return
 		end
 	end, {
 		HasThumbsUpEmoteId, NoCreatorEnabled, Reactions, ThumbsUpEmoteId,
@@ -175,6 +170,8 @@ return function(p2)
 		-- upvalues: HasThumbsUpEmoteId (copy), NoCreatorEnabled (copy), IsEmoteIdMatch (copy), Reactions (copy), ThumbsUpEmoteId (copy), p2 (copy)
 		if HasThumbsUpEmoteId and not NoCreatorEnabled and not IsEmoteIdMatch and Reactions ~= nil and ThumbsUpEmoteId ~= nil then
 			p2.onAddReaction(p2.commentId, ThumbsUpEmoteId, Reactions)
+			
+			return
 		end
 	end, {
 		HasThumbsUpEmoteId, NoCreatorEnabled, IsEmoteIdMatch, Reactions,
@@ -190,14 +187,14 @@ return function(p2)
 		onBlockCommentAuthor = p2.onBlockCommentAuthor,
 		onDeleteComment = p2.onDeleteComment
 	})
-	local Enabled = #UseCommentActionsMenuModuleResult.items > 0
-	local Enabled1: boolean = IsUsePreferredInputModuleResultMatch and Enabled
+	local v3 = #UseCommentActionsMenuModuleResult.items > 0
+	local V70: boolean = IsUsePreferredInputModuleResultMatch and v3
 	local IsIsExpanded = p2.isExpanded == true
 	local UseCommentBodyClampModuleResult = UseCommentBodyClampModule(p2.text, IsIsExpanded)
 	local UseCommentBodyToggleModuleResult = UseCommentBodyToggleModule(UseCommentBodyClampModuleResult, p2.onToggleExpanded, p2.commentId, IsIsExpanded, NoIsEmoteIdMatch)
 	local UseCommentBodyPressFeedbackModuleResult = UseCommentBodyPressFeedbackModule(p2.commentId, UseCommentBodyToggleModuleResult.canToggle)
 	local UseCommentBodyTranslationFadeModuleResult = UseCommentBodyTranslationFadeModule(p2.commentId, p2.translationState, UseCommentBodyPressFeedbackModuleResult.textStyle)
-	local NoIsEmoteIdMatch1 = NoIsEmoteIdMatch or (Enabled1 or UseCommentBodyToggleModuleResult.isActive)
+	local NoIsEmoteIdMatch1 = NoIsEmoteIdMatch or (V70 or UseCommentBodyToggleModuleResult.isActive)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: UseStateResult2 (copy)
@@ -222,9 +219,9 @@ return function(p2)
 		onTap = UseCommentBodyToggleModuleResult.onTap,
 		onSingleTapConfirmed = UseCommentBodyToggleModuleResult.onSingleTapConfirmed,
 		onDoubleTap = UseResult1,
-		onLongPress = if Enabled1 then UseResult4 else nil,
-		onLongPressStart = if Enabled1 then UseResult2 else nil,
-		onLongPressCancel = if Enabled1 then UseResult3 else nil
+		onLongPress = if V70 then UseResult4 else nil,
+		onLongPressStart = if V70 then UseResult2 else nil,
+		onLongPressCancel = if V70 then UseResult3 else nil
 	}, nil, {
 		cancelWhenInactive = true,
 		cancelOnUserScroll = true,
@@ -237,8 +234,8 @@ return function(p2)
 	return {
 		commentId = p2.commentId,
 		avatarUserId = Number,
-		authorLabel = v1 or (NonEmptyResult3 or (NonEmptyResult or (v2 or (NonEmptyResult1 or Label)))),
-		isAuthorLoading = v3 == nil and UseSignalStateResult1 == nil and UseSignalStateResult2 == "NotReady",
+		authorLabel = v1 or (ViewerUsername2 or (Username1 or (v2 or (DisplayName1 or Label)))),
+		isAuthorLoading = V37 == nil and UseSignalStateResult1 == nil and UseSignalStateResult2 == "NotReady",
 		text = p2.text,
 		bodyText = UseCommentBodyClampModuleResult.bodyText,
 		bodyRef = UseCommentBodyClampModuleResult.bodyRef,
@@ -254,7 +251,7 @@ return function(p2)
 		reactionCountLabel = AbbreviateCountResult,
 		isReactionCountHidden = Inverted,
 		onReactionActivated = UseResult,
-		actionsMenu = if Enabled then {
+		actionsMenu = if v3 then {
 			items = UseCommentActionsMenuModuleResult.items,
 			isOpen = UseCommentActionsMenuModuleResult.isOpen,
 			anchorRef = if IsUsePreferredInputModuleResultMatch then UseMomentGesturesModuleResult.ref else nil,
@@ -262,9 +259,12 @@ return function(p2)
 			onClose = UseCommentActionsMenuModuleResult.closeMenu
 		} else nil,
 		deleteConfirmation = UseCommentActionsMenuModuleResult.deleteConfirmation,
-		translationToggle = getTranslationToggle(TranslationState, OnToggleTranslation),
+		translationToggle = if TranslationState == nil or OnToggleTranslation == nil then nil else {
+			isShowingTranslation = TranslationState == "Translated",
+			onToggle = OnToggleTranslation
+		},
 		isPinned = if FFlagMomentsEngagementToastsModule then p2.isPinned else nil,
-		isLongPressCharging = UseStateResult == p2.commentId and Enabled1,
+		isLongPressCharging = UseStateResult == p2.commentId and V70,
 		isGestureSurfaceActive = NoIsEmoteIdMatch1,
 		onContentStateChanged = UseCommentBodyPressFeedbackModuleResult.onStateChanged
 	}

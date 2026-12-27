@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
@@ -9,13 +6,12 @@ local MessageBusService = game:GetService("MessageBusService")
 local ReactModule = require(Parent1.React)
 local LifecycleEventsModule = require(script.Parent.utils.LifecycleEvents)
 local NotificationTypeEnum = require(Parent.type).NotificationTypeEnum
-local GuiObjectUtilsModule = require(Parent1.GuiObjectUtils)
 local LoggerModule = require(Parent.Logger)
 local FFlagEnablePresenceOnlineInviteReceiverModule = require(Parent.Flags.FFlagEnablePresenceOnlineInviteReceiver)
 local FFlagToastFriendRequestActionWithoutPlayerModule = require(Parent.Flags.FFlagToastFriendRequestActionWithoutPlayer)
 local RespondToFriendRequestModule = require(Parent.Requests.respondToFriendRequest)
 local LogFriendRequestToastActionModule = require(Parent.analytics.logFriendRequestToastAction)
-local UsePropertyFunction = GuiObjectUtilsModule.useProperty
+local UsePropertyFunction = require(Parent1.GuiObjectUtils).useProperty
 local ToastNotificationsMessageId = MessageBusService:GetMessageId("ToastNotifications", "PresenceOnlineToast")
 
 return function()
@@ -79,11 +75,10 @@ return function()
 				if type(p1) ~= "table" then return end
 				local SenderUserId = p1.senderUserId
 				
-				if SenderUserId and LocalPlayer and PlaceId and not (PlaceId <= 0) then
-					local PostSendExperienceInviteFunction = require(Parent1.GameInvite).PostSendExperienceInvite
+				if SenderUserId and LocalPlayer and PlaceId and PlaceId > 0 then
 					local GuiService = require(Parent1.MockableProxyServices).GuiService
 					local HttpRequestModule = require(Parent1.HttpRequest)
-					PostSendExperienceInviteFunction(HttpRequestModule.config({
+					require(Parent1.GameInvite).PostSendExperienceInvite(HttpRequestModule.config({
 						maxRetryCount = 0,
 						requestFunction = HttpRequestModule.requestFunctions.HttpRbxApi
 					}), tostring(SenderUserId), tostring(PlaceId), "OnlineFriendPresence"):andThen(function()
@@ -101,6 +96,8 @@ return function()
 							GuiService:SendNotification({ Title = InviteFailure })
 						end
 					end)
+					
+					return
 				end
 			end, false, false)
 			

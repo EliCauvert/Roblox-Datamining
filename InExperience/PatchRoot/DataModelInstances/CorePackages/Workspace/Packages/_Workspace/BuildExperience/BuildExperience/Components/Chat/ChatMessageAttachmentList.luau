@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -33,22 +30,22 @@ local function ignoreItemPress() end
 
 local function getHiddenImageNameStrings(CountImages)
 	-- upvalues: LocalizationStringsModule (copy)
-	local T = {}
+	local t = {}
 	
 	for i = 4, CountImages do
-		T[`Image-{i}`] = {
+		t[`Image-{i}`] = {
 			LocalizationStringsModule.CHAT_ATTACHMENT_IMAGE_NUMBER,
 			number = i
 		}
 	end
-	return T
+	return t
 end
 
-local function getItemText(ResourceAttachment) --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: PastedTextAttachmentModule (copy), CollapseWhitespaceModule (copy), PickedTextFileAttachmentModule (copy)
-	local PastedText = PastedTextAttachmentModule.getPastedText(ResourceAttachment)
+	local PastedText = PastedTextAttachmentModule.getPastedText(p1)
 	
-	return if PastedText == nil then if ResourceAttachment.type == "resource_link" then ResourceAttachment.name else PickedTextFileAttachmentModule.getFileName(ResourceAttachment) or ResourceAttachment.resource.uri else CollapseWhitespaceModule(PastedText)
+	return if PastedText == nil then if p1.type == "resource_link" then p1.name else PickedTextFileAttachmentModule.getFileName(p1) or p1.resource.uri else CollapseWhitespaceModule(PastedText)
 end
 
 local function Tile(Frame)
@@ -69,7 +66,7 @@ local function Tile(Frame)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildChatAttachmentOverflowMenuModule (copy), UseLocalizationFunction (copy), getHiddenImageNameStrings (copy), ReactModule (copy), Tile (copy), FFlagBuildChatPreviewImagesModule (copy), Image (copy), GetChatImageContentModule (copy), View (copy), Icon (copy), AttachmentIconModule (copy), IconSize (copy), IconName (copy), ignoreItemPress (copy), PastedTextAttachmentModule (copy), CollapseWhitespaceModule (copy), PickedTextFileAttachmentModule (copy), FFlagBuildChatAttachmentOverflowPreviewModule (copy), ChatAttachmentOverflowMenuModule (copy), Chip (copy), ChipSize (copy), ChipVariant (copy), getItemText (copy)
+	-- upvalues: UseTokensFunction (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildChatAttachmentOverflowMenuModule (copy), UseLocalizationFunction (copy), getHiddenImageNameStrings (copy), ReactModule (copy), Tile (copy), FFlagBuildChatPreviewImagesModule (copy), Image (copy), GetChatImageContentModule (copy), View (copy), Icon (copy), AttachmentIconModule (copy), IconSize (copy), IconName (copy), ignoreItemPress (copy), PastedTextAttachmentModule (copy), CollapseWhitespaceModule (copy), PickedTextFileAttachmentModule (copy), FFlagBuildChatAttachmentOverflowPreviewModule (copy), ChatAttachmentOverflowMenuModule (copy), Chip (copy), ChipSize (copy), ChipVariant (copy)
 	local TestId = Frame.testId or "ChatMessageAttachmentList"
 	local UseTokensResult = UseTokensFunction()
 	local UseAttachmentPreviewModuleResult = UseAttachmentPreviewModule(TestId, if FFlagBuildChatAttachmentTelemetryModule then "History" else nil)
@@ -92,11 +89,11 @@ return ReactModule.memo(function(Frame)
 			})
 		})
 	end
-	for i = 1, math.min(#Frame.resourceAttachments, 3 - #Frame.images) do
-		local ResourceAttachment = Frame.resourceAttachments[i]
-		local AttachmentName: string = `{TestId}.Attachment.{i}`
-		Elements[`Attachment-{i}`] = ReactModule.createElement(Tile, {
-			LayoutOrder = #Frame.images + i,
+	for i1 = 1, math.min(#Frame.resourceAttachments, 3 - #Frame.images) do
+		local ResourceAttachment = Frame.resourceAttachments[i1]
+		local AttachmentName: string = `{TestId}.Attachment.{i1}`
+		Elements[`Attachment-{i1}`] = ReactModule.createElement(Tile, {
+			LayoutOrder = #Frame.images + i1,
 			onActivated = UseAttachmentPreviewModuleResult.getOpenPreview(ResourceAttachment),
 			testId = AttachmentName
 		}, {
@@ -110,41 +107,42 @@ return ReactModule.memo(function(Frame)
 			})
 		})
 	end
-	local A = #Frame.images + #Frame.resourceAttachments - 3
+	local v1 = #Frame.images + #Frame.resourceAttachments - 3
 	
-	if FFlagBuildChatAttachmentOverflowMenuModule and A > 0 then
-		local Items = {}
+	if FFlagBuildChatAttachmentOverflowMenuModule and v1 > 0 then
+		local List = {}
 		
-		for i = 4, #Frame.images do
-			table.insert(Items, {
-				id = `Image-{i}`,
-				text = UseLocalizationResult[`Image-{i}`],
+		for i2 = 4, #Frame.images do
+			table.insert(List, {
+				id = `Image-{i2}`,
+				text = UseLocalizationResult[`Image-{i2}`],
 				icon = IconName.Image,
-				onActivated = FFlagBuildChatPreviewImagesModule and UseAttachmentPreviewModuleResult.getOpenImagePreview(Frame.images[i]) or ignoreItemPress
+				onActivated = FFlagBuildChatPreviewImagesModule and UseAttachmentPreviewModuleResult.getOpenImagePreview(Frame.images[i2]) or ignoreItemPress
 			})
 		end
-		for i = math.max(3 - #Frame.images, 0) + 1, #Frame.resourceAttachments do
-			local ResourceAttachment = Frame.resourceAttachments[i]
-			table.insert(Items, {
-				id = `Attachment-{i}`,
-				text = getItemText(ResourceAttachment),
+		for i3 = math.max(3 - #Frame.images, 0) + 1, #Frame.resourceAttachments do
+			local ResourceAttachment = Frame.resourceAttachments[i3]
+			local PastedText = PastedTextAttachmentModule.getPastedText(ResourceAttachment)
+			table.insert(List, {
+				id = `Attachment-{i3}`,
+				text = if PastedText == nil then if ResourceAttachment.type == "resource_link" then ResourceAttachment.name else PickedTextFileAttachmentModule.getFileName(ResourceAttachment) or ResourceAttachment.resource.uri else CollapseWhitespaceModule(PastedText),
 				icon = AttachmentIconModule.fromResourceAttachment(ResourceAttachment),
 				onActivated = FFlagBuildChatAttachmentOverflowPreviewModule and UseAttachmentPreviewModuleResult.getOpenPreview(ResourceAttachment) or ignoreItemPress
 			})
 		end
 		Elements.Overflow = ReactModule.createElement(ChatAttachmentOverflowMenuModule, {
 			LayoutOrder = 4,
-			items = Items,
-			text = `+{math.min(A, 999)}`,
+			items = List,
+			text = `+{math.min(v1, 999)}`,
 			testId = `{TestId}.Overflow`
 		})
-	elseif A > 0 then
+	elseif v1 > 0 then
 		Elements.Overflow = ReactModule.createElement(Chip, {
 			LayoutOrder = 4,
 			onActivated = nil,
 			Selectable = false,
 			size = ChipSize.Medium,
-			text = `+{math.min(A, 999)}`,
+			text = `+{math.min(v1, 999)}`,
 			variant = ChipVariant.Standard,
 			testId = `{TestId}.Overflow`
 		})

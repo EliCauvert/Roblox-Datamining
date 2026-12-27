@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Meta = setmetatable({}, { __mode = "k" })
+﻿local self = setmetatable({}, { __mode = "k" })
 
 return {
 	create = function()
@@ -13,18 +10,18 @@ return {
 		}
 	end,
 	get = function(Key)
-		-- upvalues: Meta (copy)
-		local Entry = Meta[Key]
+		-- upvalues: self (copy)
+		local SelfEntry = self[Key]
 		
-		if Entry == nil then
-			Entry = {
+		if SelfEntry == nil then
+			SelfEntry = {
 				dictatedText = nil,
 				dictatedCharCount = 0,
 				dictationCount = 0,
 				dictatedMs = 0
 			}
-			Meta[Key] = Entry
+			self[Key] = SelfEntry
 		end
-		return Entry
+		return SelfEntry
 	end
 }

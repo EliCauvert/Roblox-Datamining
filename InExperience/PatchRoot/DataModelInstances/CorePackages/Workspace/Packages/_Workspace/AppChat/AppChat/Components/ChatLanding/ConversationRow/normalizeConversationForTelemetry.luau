@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local function normalizeParticipants(Participants)
+﻿local function normalizeParticipants(Participants)
 	if type(Participants) ~= "table" then
 		return Participants
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Participant in Participants do
-		T[i] = if type(Participant) == "table" then Participant else { id = tostring(Participant) }
+	for i, participant in Participants do
+		t[i] = if type(participant) == "table" then participant else { id = tostring(participant) }
 	end
-	return T
+	return t
 end
 
 return function(Tbl)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local AppTopBanner = script:FindFirstAncestor("AppTopBanner")
+﻿local AppTopBanner = script:FindFirstAncestor("AppTopBanner")
 local Parent = AppTopBanner.Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
@@ -22,7 +19,7 @@ return function()
 		return p1.callback == p2.callback
 	end)
 	
-	local function collapseToDefaults()
+	local function _()
 		-- upvalues: SignalsExperimentalModule (upval), SessionScopedSignal2_1 (copy), SessionScopedSignal2_2 (copy), AppTopBannerTypeModule (upval), SessionScopedSignal2_3 (copy), SessionScopedSignal2_4 (copy), SessionScopedSignal2_5 (copy), defaultOnAppTopBannerClick (upval)
 		SignalsExperimentalModule.batch(function()
 			-- upvalues: SessionScopedSignal2_1 (upval), SessionScopedSignal2_2 (upval), AppTopBannerTypeModule (upval), SessionScopedSignal2_3 (upval), SessionScopedSignal2_4 (upval), SessionScopedSignal2_5 (upval), defaultOnAppTopBannerClick (upval)

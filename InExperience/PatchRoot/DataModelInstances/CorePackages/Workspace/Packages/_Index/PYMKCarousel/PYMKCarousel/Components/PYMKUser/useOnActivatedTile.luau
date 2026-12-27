@@ -1,28 +1,23 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script.Parent.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local Parent1 = Parent.Parent
 local React = DependenciesModule.React
 local ConstantsModule = require(Parent.Common.Constants)
-local SocialCommonModule = require(Parent1.SocialCommon)
 local _ = require(Parent1.UserList)
 local RecommendationContextType = DependenciesModule.RoduxFriends.Enums.RecommendationContextType
-local GetRecommendationContextualInfoTypeFunction = SocialCommonModule.Utils.getRecommendationContextualInfoType
-local AnalyticsModule = require(Parent.Analytics)
+local GetRecommendationContextualInfoTypeFunction = require(Parent1.SocialCommon).Utils.getRecommendationContextualInfoType
 local GetFriendStatusModule = require(Parent.Analytics.getFriendStatus)
-local EventNames = AnalyticsModule.EventNames
+local EventNames = require(Parent.Analytics).EventNames
 local _ = require(Parent.Analytics.AnalyticsTypes)
 local FFlagPymkCarouselExtendProps = require(Parent1.SharedFlags).FFlagPymkCarouselExtendProps
 local FFlagPYMKViewProfileAfterAcceptModule = require(Parent.Flags.FFlagPYMKViewProfileAfterAccept)
 local UseGetFriendshipStatusFunction = require(Parent1.FriendsHydrationReact).useGetFriendshipStatus
-local Flags = { skipFetch = true }
+local config = { skipFetch = true }
 
 return function(p1)
-	-- upvalues: FFlagPYMKViewProfileAfterAcceptModule (copy), UseGetFriendshipStatusFunction (copy), Flags (copy), React (copy), FFlagPymkCarouselExtendProps (copy), ConstantsModule (copy), GetRecommendationContextualInfoTypeFunction (copy), RecommendationContextType (copy), EventNames (copy), GetFriendStatusModule (copy), HttpService (copy)
-	local UseGetFriendshipStatusResult = if FFlagPYMKViewProfileAfterAcceptModule then UseGetFriendshipStatusFunction(p1.userId, Flags) else p1.friendshipStatus
+	-- upvalues: FFlagPYMKViewProfileAfterAcceptModule (copy), UseGetFriendshipStatusFunction (copy), config (copy), React (copy), FFlagPymkCarouselExtendProps (copy), ConstantsModule (copy), GetRecommendationContextualInfoTypeFunction (copy), RecommendationContextType (copy), EventNames (copy), GetFriendStatusModule (copy), HttpService (copy)
+	local UseGetFriendshipStatusResult = if FFlagPYMKViewProfileAfterAcceptModule then UseGetFriendshipStatusFunction(p1.userId, config) else p1.friendshipStatus
 	local UseMemoResult = React.useMemo(function()
 		-- upvalues: p1 (copy)
 		return if p1.recommendation.mutualFriendsCount then p1.recommendation.mutualFriendsCount elseif p1.recommendation.mutualFriendsList then #p1.recommendation.mutualFriendsList else nil

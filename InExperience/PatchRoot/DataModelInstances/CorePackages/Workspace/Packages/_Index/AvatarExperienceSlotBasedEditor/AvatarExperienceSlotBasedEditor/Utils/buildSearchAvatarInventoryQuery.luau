@@ -1,24 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
 local InventorySearchConstantsModule = require(AvatarExperienceSlotBasedEditor.InventorySearchConstants)
 local _ = require(AvatarExperienceSlotBasedEditor.Types)
 local InventorySearchSortOptionModule = require(AvatarExperienceSlotBasedEditor.Enums.InventorySearchSortOption)
 
-local function isSortOption(p1): boolean
+local function _(p1): boolean
 	-- upvalues: InventorySearchSortOptionModule (copy)
-	for _, Value in InventorySearchSortOptionModule do
-		if Value == p1 then
+	for _, value in InventorySearchSortOptionModule do
+		if value == p1 then
 			return true
 		end
 	end
 	return false
 end
 
-local function isPositiveInteger(A: number): boolean
-	return type(A) == "number" and A >= 1 and A % 1 == 0
+local _ = function(p2: number): boolean
+	return type(p2) == "number" and p2 >= 1 and p2 % 1 == 0
 end
 
 return function(ItemSubTypes)
@@ -37,8 +34,8 @@ return function(ItemSubTypes)
 	local SortOption = ItemSubTypes.sortOption or InventorySearchSortOptionModule.Relevance
 	local Flag = false
 	
-	for _, Value in InventorySearchSortOptionModule do
-		if Value == SortOption then
+	for _, value in InventorySearchSortOptionModule do
+		if value == SortOption then
 			Flag = true
 			break
 		end
@@ -46,40 +43,39 @@ return function(ItemSubTypes)
 	if not Flag then
 		return nil
 	end
-	local Data = { query = Match, sortOption = SortOption }
+	local config = { query = Match, sortOption = SortOption }
 	local ItemCategories = ItemSubTypes.itemCategories
 	
 	if ItemCategories ~= nil then
 		if #ItemCategories == 0 then
 			return nil
 		end
-		for i, ItemCategory in ItemCategories do
-			local SearchableSubtypesByItemTypeEntry = InventorySearchConstantsModule.SearchableSubtypesByItemType[ItemCategory.itemType]
+		for i, itemCategory in ItemCategories do
+			local SearchableSubtypesByItemTypeEntry = InventorySearchConstantsModule.SearchableSubtypesByItemType[itemCategory.itemType]
 			
-			if not SearchableSubtypesByItemTypeEntry or not SearchableSubtypesByItemTypeEntry[ItemCategory.itemSubType] then
+			if not SearchableSubtypesByItemTypeEntry or not SearchableSubtypesByItemTypeEntry[itemCategory.itemSubType] then
 				return nil
 			end
 			local IDelta = i - 1
-			Data[`itemCategories[{IDelta}].itemType`] = ItemCategory.itemType
-			Data[`itemCategories[{IDelta}].itemSubType`] = ItemCategory.itemSubType
+			config[`itemCategories[{IDelta}].itemType`] = itemCategory.itemType
+			config[`itemCategories[{IDelta}].itemSubType`] = itemCategory.itemSubType
 		end
 	end
 	if ItemSubTypes.pageLimit ~= nil then
 		local PageLimit: number = ItemSubTypes.pageLimit
 		
-		if type(PageLimit) == "number" and (PageLimit >= 1 and PageLimit % 1 == 0) and not (InventorySearchConstantsModule.MaxPageLimit < ItemSubTypes.pageLimit) then
-			Data.pageLimit = ItemSubTypes.pageLimit
-		else
+		if type(PageLimit) ~= "number" or (PageLimit < 1 or PageLimit % 1 ~= 0) or InventorySearchConstantsModule.MaxPageLimit < ItemSubTypes.pageLimit then
 			return nil
 		end
+		config.pageLimit = ItemSubTypes.pageLimit
 	end
 	if ItemSubTypes.pageToken ~= nil and ItemSubTypes.pageToken ~= "" then
-		Data.pageToken = ItemSubTypes.pageToken
+		config.pageToken = ItemSubTypes.pageToken
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Entry in Data do
-		T[i] = HttpService:UrlEncode((tostring(Entry)))
+	for i1, value1 in config do
+		t[i1] = HttpService:UrlEncode((tostring(value1)))
 	end
-	return T
+	return t
 end

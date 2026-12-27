@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -16,9 +13,9 @@ local GetGroupSduiPageConfigFunction = require(Groups.Common.getGroupSduiPageCon
 local FetchGroupSduiPageModule = require(Groups.Common.fetchGroupSduiPage)
 local GroupSidebarActionsModule = require(Groups.Navigation.groupSidebarActions)
 
-local function isFresh(DataUpdatedTimestamp): boolean --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: ConstantsModule (copy)
-	return DataUpdatedTimestamp ~= nil and os.clock() - DataUpdatedTimestamp < ConstantsModule.SIDEBAR_STALE_TIME_SEC
+	return p1 ~= nil and os.clock() - p1 < ConstantsModule.SIDEBAR_STALE_TIME_SEC
 end
 
 local function noRefreshes(): number
@@ -26,7 +23,7 @@ local function noRefreshes(): number
 end
 
 return function(p1, GroupId)
-	-- upvalues: UseGroupsWrapperContextModule (copy), ReactModule (copy), GroupSidebarContextModule (copy), GetGroupSduiPageConfigFunction (copy), SduiSharedUtilitiesModule (copy), SignalsReactModule (copy), FetchGroupSduiPageModule (copy), ConstantsModule (copy), GroupSidebarActionsModule (copy), noRefreshes (copy), UseOnChangeModule (copy), DataHydrationModule (copy), isFresh (copy)
+	-- upvalues: UseGroupsWrapperContextModule (copy), ReactModule (copy), GroupSidebarContextModule (copy), GetGroupSduiPageConfigFunction (copy), SduiSharedUtilitiesModule (copy), SignalsReactModule (copy), FetchGroupSduiPageModule (copy), ConstantsModule (copy), GroupSidebarActionsModule (copy), noRefreshes (copy), UseOnChangeModule (copy), DataHydrationModule (copy)
 	local UseGroupsWrapperContextModuleResult = UseGroupsWrapperContextModule()
 	local UseContextResult = ReactModule.useContext(GroupSidebarContextModule)
 	local ConfigKey = p1.configKey
@@ -37,15 +34,12 @@ return function(p1, GroupId)
 	local ConfigKey1 = if UseMemoResult then UseMemoResult.configKey else ""
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: ConfigKey (copy), SduiSharedUtilitiesModule (upval), GroupId (copy)
-		if not ConfigKey then
-			return nil
-		end
-		local SduiApiStore = SduiSharedUtilitiesModule.getSduiApiStore()
-		SduiApiStore.getData(ConfigKey).data(p2)
-		local GroupSidebarSectionInputData = SduiApiStore.getInputData(ConfigKey, "groupSidebarSection", p2)
-		
-		if GroupSidebarSectionInputData and GroupSidebarSectionInputData.group_id == GroupId then
-			return SduiApiStore.getRootConfig(ConfigKey, p2, `{ConfigKey}_groupSidebarSection`)
+		if ConfigKey then
+			local SduiApiStore = SduiSharedUtilitiesModule.getSduiApiStore()
+			SduiApiStore.getData(ConfigKey).data(p2)
+			local GroupSidebarSectionInputData = SduiApiStore.getInputData(ConfigKey, "groupSidebarSection", p2)
+			
+			return if GroupSidebarSectionInputData and GroupSidebarSectionInputData.group_id == GroupId then SduiApiStore.getRootConfig(ConfigKey, p2, `{ConfigKey}_groupSidebarSection`) else nil
 		else
 			return nil
 		end
@@ -57,11 +51,7 @@ return function(p1, GroupId)
 	end, { ConfigKey1 })))
 	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: ConfigKey (copy), UseResult (copy), SduiSharedUtilitiesModule (upval)
-		if ConfigKey and UseResult(p2) ~= nil then
-			return SduiSharedUtilitiesModule.getSduiApiStore().getDataUpdatedTimestamp(ConfigKey, p2, `{ConfigKey}_groupSidebarSection`)
-		else
-			return nil
-		end
+		return if ConfigKey and UseResult(p2) ~= nil then SduiSharedUtilitiesModule.getSduiApiStore().getDataUpdatedTimestamp(ConfigKey, p2, `{ConfigKey}_groupSidebarSection`) else nil
 	end, { ConfigKey, UseResult })
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState((ReactModule.useCallback(function(p2): boolean
 		-- upvalues: UseResult1 (copy), SduiSharedUtilitiesModule (upval), ConfigKey1 (copy)
@@ -97,14 +87,14 @@ return function(p1, GroupId)
 		end
 	end, { UseMemoResult, UseContextResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult (copy), UseRefResult (copy), UseContextResult (copy), SduiSharedUtilitiesModule (upval), ConfigKey (copy), UseResult (copy), ConstantsModule (upval), UseResult2 (copy), isFresh (upval)
+		-- upvalues: UseMemoResult (copy), UseRefResult (copy), UseContextResult (copy), SduiSharedUtilitiesModule (upval), ConfigKey (copy), UseResult (copy), ConstantsModule (upval), UseResult2 (copy)
 		if not UseMemoResult then return end
 		UseRefResult.current = os.clock()
 		local MissedRefreshResult = UseContextResult ~= nil and UseContextResult.missedRefresh(UseMemoResult.configKey)
 		local SduiApiStore = SduiSharedUtilitiesModule.getSduiApiStore()
 		local DataUpdatedTimestamp = if ConfigKey then SduiApiStore.getDataUpdatedTimestamp(ConfigKey, false, `{ConfigKey}_groupSidebarSection`) else nil
 		
-		if MissedRefreshResult or UseResult(false) == nil or not isFresh(DataUpdatedTimestamp) then
+		if MissedRefreshResult or UseResult(false) == nil or (DataUpdatedTimestamp == nil or os.clock() - DataUpdatedTimestamp >= ConstantsModule.SIDEBAR_STALE_TIME_SEC) then
 			UseResult2(MissedRefreshResult)
 			
 			return
@@ -121,11 +111,7 @@ return function(p1, GroupId)
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: UseMemoResult (copy), ConfigKey (copy), GroupSidebarActionsModule (upval)
-		if UseMemoResult and ConfigKey then
-			return GroupSidebarActionsModule.link(UseMemoResult.configKey, ConfigKey)
-		else
-			return function() end
-		end
+		return if UseMemoResult and ConfigKey then GroupSidebarActionsModule.link(UseMemoResult.configKey, ConfigKey) else function() end
 	end, { UseMemoResult, ConfigKey })
 	local UseSignalStateResult4 = SignalsReactModule.useSignalState(if UseContextResult then UseContextResult.sectionRefreshCount else noRefreshes)
 	UseOnChangeModule(UseSignalStateResult4, function()

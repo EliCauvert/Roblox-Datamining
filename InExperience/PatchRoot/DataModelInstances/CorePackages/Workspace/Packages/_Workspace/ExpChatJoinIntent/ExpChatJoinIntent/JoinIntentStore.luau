@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
 local Parent = script.Parent
 local GetGameLaunchPlaceIdModule = require(Parent.getGameLaunchPlaceId)
 local ParseNotificationTypesModule = require(Parent.parseNotificationTypes)
-local Module = {}
-Module.__index = Module
+local JoinIntentStore = {}
+JoinIntentStore.__index = JoinIntentStore
 
 local function toJoinIntent(JoinIntent)
 	if type(JoinIntent) ~= "table" then
@@ -30,16 +27,16 @@ local function toJoinIntent(JoinIntent)
 	end
 end
 
-function Module.new(p1)
-	-- upvalues: ParseNotificationTypesModule (copy), Module (copy)
+function JoinIntentStore.new(p1)
+	-- upvalues: ParseNotificationTypesModule (copy), JoinIntentStore (copy)
 	return (setmetatable({
 		cachedRead = nil,
 		notificationTypes = ParseNotificationTypesModule(p1.notificationTypes),
 		now = p1.now or os.time
-	}, Module))
+	}, JoinIntentStore))
 end
 
-function Module:handleDeeplinkTap(JoinIntent)
+function JoinIntentStore:handleDeeplinkTap(JoinIntent)
 	-- upvalues: GetGameLaunchPlaceIdModule (copy), MemStorageService (copy), HttpService (copy)
 	local NotificationType = JoinIntent.notificationType
 	
@@ -59,10 +56,12 @@ function Module:handleDeeplinkTap(JoinIntent)
 			placeId = GameLaunchPlaceIdModule,
 			createdAt = self.now()
 		}))
+		
+		return
 	end
 end
 
-function Module:read(PlaceId)
+function JoinIntentStore:read(PlaceId)
 	-- upvalues: MemStorageService (copy), HttpService (copy), toJoinIntent (copy)
 	local CachedRead = self.cachedRead
 	
@@ -85,10 +84,10 @@ function Module:read(PlaceId)
 	return CachedRead1
 end
 
-function Module:getIntent()
+function JoinIntentStore:getIntent()
 	local CachedRead = self.cachedRead
 	
 	return if CachedRead and CachedRead.result == "accepted" then CachedRead.intent else nil
 end
 
-return Module
+return JoinIntentStore

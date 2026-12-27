@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
-local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(Parent.MomentsTypes)
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local TextOverlayDisplayModule = require(MomentsCommon.Components.TextOverlayDisplay)
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
@@ -25,14 +21,13 @@ local function TextOverlayLayer(p1)
 	end, { GetResolutionFunction })
 	local UseSignalStateResult = UseSignalStateFunction(p1.getItemSize)
 	local UseSignalStateResult1 = UseSignalStateFunction(UseMemoResult)
-	local UseSignalStateResult2 = UseSignalStateFunction(p1.getScaleType or Signal)
 	
 	return ReactModule.createElement(TextOverlayDisplayModule, {
 		draggable = false,
 		editable = false,
 		itemResolution = if UseSignalStateResult1 == nil then UseSignalStateResult else UseSignalStateResult1,
 		itemSize = UseSignalStateResult,
-		scaleType = UseSignalStateResult2,
+		scaleType = UseSignalStateFunction(p1.getScaleType or Signal),
 		textOverlayEdits = { p1.overlay }
 	})
 end

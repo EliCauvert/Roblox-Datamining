@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 
 local function waitForFirst(...)
 	local BindableEvent = Instance.new("BindableEvent")
@@ -69,8 +66,8 @@ return {
 		
 		Players.PlayerAdded:Connect(playerAdded)
 		
-		for _, Player in pairs(Players:GetPlayers()) do
-			playerAdded(Player)
+		for _, player in pairs(Players:GetPlayers()) do
+			playerAdded(player)
 		end
 	end
 }

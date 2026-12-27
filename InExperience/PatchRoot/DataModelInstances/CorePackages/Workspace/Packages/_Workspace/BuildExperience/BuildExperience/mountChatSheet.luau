@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
@@ -17,7 +14,6 @@ local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local SignalsReactModule = if FFlagBuildExperienceInGameShell then require(Parent.SignalsReact) else nil
 local BuildExperienceCompositionStyleSheetModule = require(BuildExperience.Components.BuildExperienceCompositionStyleSheet)
 local _ = require(BuildExperience.Components.BuildPillMenu.BuildPillMenuPortal)
@@ -43,14 +39,14 @@ local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local LocalizationProvider = LocalizationModule.LocalizationProvider
 local AppInteractionFeedbackProvider = require(Parent.RobloxAppInteractionFeedbackConfig).AppInteractionFeedbackProvider
 
-local function createAppLocalization(p1)
+local function _(p1)
 	-- upvalues: Parent (copy)
 	return require(Parent.InExperienceLocales).Localization.new(p1)
 end
 
 local FIntInGameBuildChatSheetSnapPoint: number = game:DefineFastInt("FIntInGameBuildChatSheetSnapPoint", 50)
-local List = { FIntInGameBuildChatSheetSnapPoint / 100 }
-local List1 = { FIntInGameBuildChatSheetSnapPoint / 100, 1 }
+local list = { FIntInGameBuildChatSheetSnapPoint / 100 }
+local list1 = { FIntInGameBuildChatSheetSnapPoint / 100, 1 }
 
 local function beginInstanceSelection(p1, p2)
 	-- upvalues: InstanceSelectionProtocolModule (copy), GetPlayButtonStoreModule (copy), ClientDataModelCollectorModule (copy), LibraryTypesModule (copy)
@@ -74,6 +70,7 @@ local function beginInstanceSelection(p1, p2)
 			elseif p2 == true then
 				GetPlayButtonStoreModule().setIsActive(true)
 			end
+			return
 		elseif p2 == true then
 			GetPlayButtonStoreModule().setIsActive(true)
 		end
@@ -122,7 +119,7 @@ local function ComposerPreviewShell(p1)
 end
 
 local function ConnectedChatSheet(p1)
-	-- upvalues: GetPlayButtonStoreModule (copy), IsImageAttachmentSupportedModule1 (copy), UseCaptureToChatModule (copy), TeamCreateUtilsModule (copy), BuildModeLaunchModule (copy), FFlagReportBuildUIVisibilityModule (copy), TrackBuildOpenSafetyServiceModule (copy), ReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceInGameShell1 (copy), InstanceSelectionProtocolModule (copy), ClientDataModelCollectorModule (copy), LibraryTypesModule (copy), IsDictationSupportedModule (copy), BuildExperience (copy), ChatSheetModule (copy), List (copy), List1 (copy), FFlagBuildExperienceInGameShell (copy), GetAssistantBuildStoreModule (copy), DisplayModule (copy), SignalsReactModule (copy), InGameBuildShellModule (copy), FFlagBuildExperienceLibraryAppTheme (copy), FFlagBuildExperiencePlaytestAppThemeModule (copy), beginInstanceSelection (copy), ComposerPreviewShell (copy)
+	-- upvalues: GetPlayButtonStoreModule (copy), IsImageAttachmentSupportedModule1 (copy), UseCaptureToChatModule (copy), TeamCreateUtilsModule (copy), BuildModeLaunchModule (copy), FFlagReportBuildUIVisibilityModule (copy), TrackBuildOpenSafetyServiceModule (copy), ReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceInGameShell1 (copy), InstanceSelectionProtocolModule (copy), ClientDataModelCollectorModule (copy), LibraryTypesModule (copy), IsDictationSupportedModule (copy), BuildExperience (copy), ChatSheetModule (copy), list (copy), list1 (copy), FFlagBuildExperienceInGameShell (copy), GetAssistantBuildStoreModule (copy), DisplayModule (copy), SignalsReactModule (copy), InGameBuildShellModule (copy), FFlagBuildExperienceLibraryAppTheme (copy), FFlagBuildExperiencePlaytestAppThemeModule (copy), beginInstanceSelection (copy), ComposerPreviewShell (copy)
 	local PlayButtonStoreModule = GetPlayButtonStoreModule()
 	local UseIsActiveResult = PlayButtonStoreModule.useIsActive()
 	local UseCaptureToChatModuleResult = if IsImageAttachmentSupportedModule1 then UseCaptureToChatModule(function()
@@ -130,7 +127,7 @@ local function ConnectedChatSheet(p1)
 		PlayButtonStoreModule.setIsActive(true)
 	end, p1.takeCapture) else nil
 	local IsViewer = TeamCreateUtilsModule.isViewer()
-	local Data = {
+	local config = {
 		isNewGameTarget = false,
 		universeId = game.GameId,
 		placeId = game.PlaceId
@@ -149,7 +146,7 @@ local function ConnectedChatSheet(p1)
 			PlayButtonStoreModule.setIsDictationRequested(false)
 		end
 	end, { PlayButtonStoreModule })
-	local Enabled = false
+	local v1 = false
 	local OnComposerActivated: (() -> ())? = nil
 	local OnComposerSelectionActivated: (() -> ())? = nil
 	local OnComposerSelectionActivated1: (() -> ())? = nil
@@ -162,7 +159,7 @@ local function ConnectedChatSheet(p1)
 				UseStateResult2(false)
 			end
 		end, { UseIsActiveResult })
-		Enabled = UseStateResult
+		v1 = UseStateResult
 		
 		OnComposerActivated = function()
 			-- upvalues: UseStateResult2 (copy), PlayButtonStoreModule (copy)
@@ -174,30 +171,31 @@ local function ConnectedChatSheet(p1)
 			OnComposerSelectionActivated = function()
 				-- upvalues: PlayButtonStoreModule (copy), InstanceSelectionProtocolModule (upval), GetPlayButtonStoreModule (upval), ClientDataModelCollectorModule (upval), LibraryTypesModule (upval)
 				PlayButtonStoreModule.setIsActive(false)
-				local Enabled = true
-				local Enabled1 = true
+				local v2 = true
+				local v3 = true
 				
 				if not InstanceSelectionProtocolModule.beginSelection(function(p2)
-					-- upvalues: Enabled (copy), GetPlayButtonStoreModule (upval), ClientDataModelCollectorModule (upval), LibraryTypesModule (upval), Enabled1 (copy)
+					-- upvalues: v2 (copy), GetPlayButtonStoreModule (upval), ClientDataModelCollectorModule (upval), LibraryTypesModule (upval), v3 (copy)
 					if p2.status == "selected" and p2.path ~= nil and p2.className ~= nil then
 						local ResolveInstancePathResult = ClientDataModelCollectorModule.resolveInstancePath(p2.path, p2.className)
 						
 						if ResolveInstancePathResult ~= nil then
-							local v1 = GetPlayButtonStoreModule()
-							v1.setPendingResourceAttachment(LibraryTypesModule.toResourceAttachment({
+							local v4 = GetPlayButtonStoreModule()
+							v4.setPendingResourceAttachment(LibraryTypesModule.toResourceAttachment({
 								path = ResolveInstancePathResult,
 								displayName = p2.displayName or ResolveInstancePathResult,
 								className = p2.className
 							}))
 							
-							if Enabled1 ~= false then
-								v1.setIsActive(true)
+							if v3 ~= false then
+								v4.setIsActive(true)
 							end
 							return
-						elseif Enabled == true then
+						elseif v2 == true then
 							GetPlayButtonStoreModule().setIsActive(true)
 						end
-					elseif Enabled == true then
+						return
+					elseif v2 == true then
 						GetPlayButtonStoreModule().setIsActive(true)
 					end
 				end) then
@@ -215,20 +213,21 @@ local function ConnectedChatSheet(p1)
 						local ResolveInstancePathResult = ClientDataModelCollectorModule.resolveInstancePath(p2.path, p2.className)
 						
 						if ResolveInstancePathResult ~= nil then
-							local v1 = GetPlayButtonStoreModule()
-							v1.setPendingResourceAttachment(LibraryTypesModule.toResourceAttachment({
+							local v2 = GetPlayButtonStoreModule()
+							v2.setPendingResourceAttachment(LibraryTypesModule.toResourceAttachment({
 								path = ResolveInstancePathResult,
 								displayName = p2.displayName or ResolveInstancePathResult,
 								className = p2.className
 							}))
 							
 							if Enabled1 ~= false then
-								v1.setIsActive(true)
+								v2.setIsActive(true)
 							end
 							return
 						elseif Enabled == true then
 							GetPlayButtonStoreModule().setIsActive(true)
 						end
+						return
 					elseif Enabled == true then
 						GetPlayButtonStoreModule().setIsActive(true)
 					end
@@ -245,8 +244,8 @@ local function ConnectedChatSheet(p1)
 		defaultSnapPointIndex = 1,
 		isOpen = UseIsActiveResult,
 		onClose = UseResult,
-		snapPoints = if IsViewer then List else List1,
-		topBarPillMenuTarget = if UseIsActiveResult and not IsViewer then Data else nil,
+		snapPoints = if IsViewer then list else list1,
+		topBarPillMenuTarget = if UseIsActiveResult and not IsViewer then config else nil,
 		universeId = if UseResumeTargetResult then UseResumeTargetResult.universeId else nil,
 		placeId = if UseResumeTargetResult then UseResumeTargetResult.placeId else nil,
 		sessionId = ChatSessionId,
@@ -255,15 +254,14 @@ local function ConnectedChatSheet(p1)
 		onComposerTextChanged = if FFlagBuildExperienceInGameShellComposer then PlayButtonStoreModule.setComposerDraftText else nil,
 		onComposerAttachmentCountChanged = if FFlagBuildExperienceInGameShellComposer then PlayButtonStoreModule.setComposerAttachmentCount else nil,
 		onPromptQueueChanged = if FFlagBuildExperienceInGameShellComposer then PlayButtonStoreModule.setPromptQueue else nil,
-		autoFocusComposer = if FFlagBuildExperienceInGameShellComposer then Enabled else nil,
+		autoFocusComposer = if FFlagBuildExperienceInGameShellComposer then v1 else nil,
 		onComposerSelectionActivated = OnComposerSelectionActivated,
 		onComposerCaptureActivated = if FFlagBuildExperienceInGameShellComposer and UseCaptureToChatModuleResult ~= nil and not IsViewer then UseCaptureToChatModuleResult.onAutoAttachCaptureActivated else nil
 	})
 	
 	if FFlagBuildExperienceInGameShell then
-		local AssistantBuildStoreModule = GetAssistantBuildStoreModule()
 		local DisplayStore = DisplayModule.GetDisplayStore(false)
-		local UseSignalStateResult = SignalsReactModule.useSignalState(AssistantBuildStoreModule.getIsOverlayVisible)
+		local UseSignalStateResult = SignalsReactModule.useSignalState(GetAssistantBuildStoreModule().getIsOverlayVisible)
 		local UseResult1 = ReactModule.useCallback(function(Left, Right, Bottom)
 			-- upvalues: DisplayStore (copy)
 			DisplayStore.setGuiInset(function(p2)
@@ -311,7 +309,7 @@ local function ConnectedChatSheet(p1)
 	end
 end
 
-local LazyComponent = RoactUtilsModule.Components.createLazyComponent(function()
+local LazyComponent = require(Parent.RoactUtils).Components.createLazyComponent(function()
 	-- upvalues: ConnectedChatSheet (copy)
 	return ConnectedChatSheet
 end)
@@ -333,17 +331,19 @@ return function(p1)
 	BuildExperienceChatSheet.Parent = CoreGui
 	BuildExperienceChatSheet.DisplayOrder = 9
 	local Root = ReactRobloxModule.createRoot(BuildExperienceChatSheet)
-	local NewResult = require(Parent.InExperienceLocales).Localization.new(LocalizationService.RobloxLocaleId)
-	local Data = {
+	local config = {
 		CompositionStyleSheet = ReactModule.createElement(BuildExperienceCompositionStyleSheetModule),
 		Sheet = ReactModule.createElement(LazyComponent, p1)
 	}
-	local Element = if TeamCreateUtilsModule.isViewer() or FFlagBuildExperiencePlaytestAppThemeModule then ReactModule.createElement(LibraryThemeProviderModule, { displayOrder = 9 }, Data) else ReactModule.createElement(FoundationModule.FoundationProvider, {
-		colorMode = FoundationModule.Enums.ColorMode.Dark,
-		overlayGui = { DisplayOrder = 9 }
-	}, Data)
-	Root:render(ReactModule.createElement(LocalizationProvider, { localization = NewResult }, {
-		ChatSheet = ReactModule.createElement(AppInteractionFeedbackProvider, nil, { FoundationProvider = Element })
+	Root:render(ReactModule.createElement(LocalizationProvider, {
+		localization = require(Parent.InExperienceLocales).Localization.new(LocalizationService.RobloxLocaleId)
+	}, {
+		ChatSheet = ReactModule.createElement(AppInteractionFeedbackProvider, nil, {
+			FoundationProvider = if TeamCreateUtilsModule.isViewer() or FFlagBuildExperiencePlaytestAppThemeModule then ReactModule.createElement(LibraryThemeProviderModule, { displayOrder = 9 }, config) else ReactModule.createElement(FoundationModule.FoundationProvider, {
+				colorMode = FoundationModule.Enums.ColorMode.Dark,
+				overlayGui = { DisplayOrder = 9 }
+			}, config)
+		})
 	}))
 	
 	return Root

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -18,32 +15,32 @@ local UseFormFactorFunction = MomentsCommonModule.Hooks.useFormFactor
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FormFactor = MomentsCommonModule.Enums.FormFactor
-local Config = {
+local config = {
 	title = "Feature.Moments.Label.NonInfiniteScrollEndTitle",
 	description = "Feature.Moments.Description.NonInfiniteScrollEndBody",
 	loadMore = "Feature.Moments.Action.Continue"
 }
-local Config1 = {
+local config1 = {
 	title = "Feature.Moments.Label.FeedEndTitle",
 	description = "Feature.Moments.Label.FeedEndBody"
 }
 
-local function resolveLocalized(Description, Str) --[[ Line: 52 | Recovered 3 calls inlined by the compiler ]]
-	return if Description == nil or Description == "" then Str else Description
+local function _(p1, p2)
+	return if p1 == nil or p1 == "" then p2 else p1
 end
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseFormFactorFunction (copy), FormFactor (copy), UseLocalizationFunction (copy), Config1 (copy), Config (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy), Button (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy), resolveLocalized (copy)
+	-- upvalues: UseTokensFunction (copy), UseFormFactorFunction (copy), FormFactor (copy), UseLocalizationFunction (copy), config1 (copy), config (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy), Button (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsUseFormFactorResultMatch = UseFormFactorFunction() == FormFactor.Wide
 	local IsShowLoadMore = Frame.showLoadMore ~= false
-	local UseLocalizationResult = UseLocalizationFunction(if not IsShowLoadMore then Config1 else Config)
+	local UseLocalizationResult = UseLocalizationFunction(if not IsShowLoadMore then config1 else config)
 	local Title = UseLocalizationResult.title
-	local ThereAreMoreMomentsToWatch = resolveLocalized(Title, "There are more Moments to watch")
+	local ThereAreMoreMomentsToWatch = if Title == nil or Title == "" then "There are more Moments to watch" else Title
 	local Description = UseLocalizationResult.description
-	local WeVePausedYourFeedYouCanDecideIfYouDLikeToContinueWatching = resolveLocalized(Description, "We've paused your feed. You can decide if you'd like to continue watching.")
+	local WeVePausedYourFeedYouCanDecideIfYouDLikeToContinueWatching = if Description == nil or Description == "" then "We've paused your feed. You can decide if you'd like to continue watching." else Description
 	local LoadMore = UseLocalizationResult.loadMore
-	local Continue = resolveLocalized(LoadMore, "Continue")
+	local Continue = if LoadMore == nil or LoadMore == "" then "Continue" else LoadMore
 	
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-center gap-xxlarge size-full clip bg-surface-0",
@@ -52,7 +49,7 @@ return function(Frame)
 		Content = ReactModule.createElement(View, {
 			tag = "col align-x-center gap-xxlarge size-full-0 auto-y",
 			sizeConstraint = {
-				MaxSize = if IsUseFormFactorResultMatch then Vector2.new(420, math.huge) else nil
+				MaxSize = if IsUseFormFactorResultMatch then Vector2.new(420, 1e999) else nil
 			}
 		}, {
 			TextBlock = ReactModule.createElement(View, {

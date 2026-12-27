@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local AssetUserAuthModule = require(BuildExperience.Parent.DataHydration.AssetUserAuth)
 local _ = require(BuildExperience.Chat.chatTypes)
 local FIntBuildChatPhotoPollIntervalMillisecondsModule = require(BuildExperience.Flags.FIntBuildChatPhotoPollIntervalMilliseconds)
@@ -11,16 +8,16 @@ local CreateImageAttachmentAssetAsyncModule = require(script.Parent.createImageA
 local _ = require(script.Parent.getPhotoAttachmentFlow)
 local LoadPickedImageAsyncModule = require(script.Parent.loadPickedImageAsync)
 local ReadImageContentAsyncModule = require(script.Parent.readImageContentAsync)
-local Config = { status = "Cancelled" }
+local config = { status = "Cancelled" }
 
-local function getOperationId(p1): string --[[ Line: 90 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): string
 	return string.match(p1.path, "operations/(.+)$") or p1.path
 end
 
 return function(Object, p1, Callback)
-	-- upvalues: AssetUserAuthModule (copy), FIntBuildChatPhotoPollIntervalMillisecondsModule (copy), FIntBuildChatPhotoPollTimeoutSecondsModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), Config (copy), ReadImageContentAsyncModule (copy), CreateImageAttachmentAssetAsyncModule (copy), LoadPickedImageAsyncModule (copy), getOperationId (copy)
+	-- upvalues: AssetUserAuthModule (copy), FIntBuildChatPhotoPollIntervalMillisecondsModule (copy), FIntBuildChatPhotoPollTimeoutSecondsModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), config (copy), ReadImageContentAsyncModule (copy), CreateImageAttachmentAssetAsyncModule (copy), LoadPickedImageAsyncModule (copy)
 	local AssetUserAuthStore = AssetUserAuthModule.getAssetUserAuthStore()
-	local Data = {
+	local config1 = {
 		intervalSeconds = FIntBuildChatPhotoPollIntervalMillisecondsModule / 1000,
 		timeoutSeconds = FIntBuildChatPhotoPollTimeoutSecondsModule
 	}
@@ -53,14 +50,14 @@ return function(Object, p1, Callback)
 	end
 	
 	local function createAssetAsync(p2)
-		-- upvalues: Flag1 (ref), v1 (ref), AssetUserAuthStore (copy), Flag (ref), Config (upval), FFlagBuildChatAttachmentTelemetryModule (upval), v3 (ref), ReadImageContentAsyncModule (upval), Tbl (ref), CreateImageAttachmentAssetAsyncModule (upval), MimeType (ref), Data (copy), getOperationId (upval)
+		-- upvalues: Flag1 (ref), v1 (ref), AssetUserAuthStore (copy), Flag (ref), config (upval), FFlagBuildChatAttachmentTelemetryModule (upval), v3 (ref), ReadImageContentAsyncModule (upval), Tbl (ref), CreateImageAttachmentAssetAsyncModule (upval), MimeType (ref), config1 (copy)
 		local v4 = if Flag1 then v1 else nil
 		
 		if v4 ~= nil then
-			local v5, v6 = AssetUserAuthStore.refreshOperation(getOperationId(v4)):await()
+			local v5, v6 = AssetUserAuthStore.refreshOperation(string.match(v4.path, "operations/(.+)$") or v4.path):await()
 			
 			if Flag then
-				return Config
+				return config
 			end
 			if not v5 or v6 == nil then
 				return { status = "Failed", error = "UploadFailed" }
@@ -85,7 +82,7 @@ return function(Object, p1, Callback)
 				v3 = "Upload"
 			end
 			if Flag then
-				return Config
+				return config
 			end
 			if ImageContentAsyncModule == nil then
 				return { status = "Failed", error = "LoadFailed" }
@@ -93,7 +90,7 @@ return function(Object, p1, Callback)
 			local v9, v10 = CreateImageAttachmentAssetAsyncModule(ImageContentAsyncModule, MimeType):await()
 			
 			if Flag then
-				return Config
+				return config
 			end
 			if not v9 then
 				return { status = "Failed", error = "UploadFailed" }
@@ -104,10 +101,10 @@ return function(Object, p1, Callback)
 			v8 = v7
 		end
 		Flag1 = false
-		local v11, v12 = AssetUserAuthStore.pollUntilDone(v8, Data):await()
+		local v11, v12 = AssetUserAuthStore.pollUntilDone(v8, config1):await()
 		
 		if Flag then
-			return Config
+			return config
 		elseif not v11 then
 			Flag1 = true
 			
@@ -206,13 +203,13 @@ return function(Object, p1, Callback)
 	end
 	
 	local function pollModerationAsync(AssetId)
-		-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), v3 (ref), AssetUserAuthStore (copy), Data (copy), Callback1 (ref), Tbl (ref), Flag (ref), fail (copy), Flag2 (ref), Callback (copy), v2 (ref), Count (ref)
+		-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), v3 (ref), AssetUserAuthStore (copy), config1 (copy), Callback1 (ref), Tbl (ref), Flag (ref), fail (copy), Flag2 (ref), Callback (copy), v2 (ref), Count (ref)
 		local ClockTime = os.clock()
 		
 		if FFlagBuildChatAttachmentTelemetryModule then
 			v3 = "Moderation"
 		end
-		local PollModerationResult = AssetUserAuthStore.pollModeration(AssetId, Data)
+		local PollModerationResult = AssetUserAuthStore.pollModeration(AssetId, config1)
 		
 		Callback1 = function()
 			-- upvalues: PollModerationResult (copy)
@@ -236,6 +233,8 @@ return function(Object, p1, Callback)
 		end
 		if v5.status == "failed" then
 			fail("UploadFailed")
+			
+			return
 		else
 			Flag2 = true
 			Callback({
@@ -248,7 +247,7 @@ return function(Object, p1, Callback)
 		end
 	end
 	
-	local function run()
+	local function _()
 		-- upvalues: Content (ref), loadAsync (copy), AssetId (ref), uploadAsync (copy), pollModerationAsync (copy)
 		local Content1 = Content or loadAsync()
 		
@@ -257,6 +256,8 @@ return function(Object, p1, Callback)
 		
 		if AssetId1 ~= nil then
 			pollModerationAsync(AssetId1)
+			
+			return
 		end
 	end
 	
@@ -278,6 +279,8 @@ return function(Object, p1, Callback)
 			
 			if AssetId1 ~= nil then
 				pollModerationAsync(AssetId1)
+				
+				return
 			end
 		end)
 		
@@ -291,6 +294,8 @@ return function(Object, p1, Callback)
 				Object:Destroy()
 			end)
 			fail("LoadFailed")
+			
+			return
 		else
 			fail("UploadFailed")
 		end
@@ -304,6 +309,8 @@ return function(Object, p1, Callback)
 			if not Flag and IsUploadFailed then
 				IsUploadFailed = false
 				task.spawn(runProtected)
+				
+				return
 			end
 		end,
 		cancel = function()

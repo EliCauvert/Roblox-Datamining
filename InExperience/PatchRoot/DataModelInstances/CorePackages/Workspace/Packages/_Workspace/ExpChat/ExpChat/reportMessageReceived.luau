@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Analytics = require(script:FindFirstAncestor("ExpChat").Parent.ExpChatShared).Analytics
+﻿local Analytics = require(script:FindFirstAncestor("ExpChat").Parent.ExpChatShared).Analytics
 
 local function getCounterName(p1)
 	if p1.Status == Enum.TextChatMessageStatus.Success then

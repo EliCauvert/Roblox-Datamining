@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
+﻿local DsnUtilsModule = require(script.Parent.DsnUtils)
+local RobloxTransportModule = {}
+RobloxTransportModule.__index = RobloxTransportModule
 
-local DsnUtilsModule = require(script.Parent.DsnUtils)
-local Module = {}
-Module.__index = Module
-
-function Module:new(p1, HttpServiceImpl)
-	-- upvalues: DsnUtilsModule (copy), Module (copy)
+function RobloxTransportModule:new(p1, HttpServiceImpl)
+	-- upvalues: DsnUtilsModule (copy), RobloxTransportModule (copy)
 	local Parse_dsnResult, Parse_dsnResult2 = DsnUtilsModule.parse_dsn(p1 or "")
 	
 	if not Parse_dsnResult then
@@ -19,10 +16,10 @@ function Module:new(p1, HttpServiceImpl)
 		headers = {
 			["X-Sentry-Auth"] = DsnUtilsModule.build_auth_header(Parse_dsnResult)
 		}
-	}, Module))
+	}, RobloxTransportModule))
 end
 
-function Module:send(Input, Callback: (any, any) -> ())
+function RobloxTransportModule:send(Input, Callback: (any, any) -> ())
 	local Json = self.httpServiceImpl:JSONEncode(Input)
 	local Success, Result = pcall(function()
 		-- upvalues: self (copy), Json (copy), Callback (copy)
@@ -55,7 +52,7 @@ function Module:send(Input, Callback: (any, any) -> ())
 	end
 end
 
-function Module:send_attachments(Event_id, List, Callback: (any, any) -> ())
+function RobloxTransportModule:send_attachments(Event_id, List, Callback: (any, any) -> ())
 	-- upvalues: DsnUtilsModule (copy)
 	local HttpServiceImpl = self.httpServiceImpl
 	
@@ -67,14 +64,14 @@ function Module:send_attachments(Event_id, List, Callback: (any, any) -> ())
 			}))
 		}
 		
-		for _, Value in ipairs(List) do
+		for _, value in ipairs(List) do
 			table.insert(List1, (HttpServiceImpl:JSONEncode({
 				type = "attachment",
-				length = string.len(Value.data),
-				filename = Value.filename,
-				content_type = Value.content_type or "application/octet-stream"
+				length = string.len(value.data),
+				filename = value.filename,
+				content_type = value.content_type or "application/octet-stream"
 			})))
-			table.insert(List1, Value.data)
+			table.insert(List1, value.data)
 		end
 		local Joined = table.concat(List1, "\n")
 		local Envelope_url = DsnUtilsModule.build_envelope_url(self.dsn)
@@ -107,6 +104,7 @@ function Module:send_attachments(Event_id, List, Callback: (any, any) -> ())
 				error = "Failed to create HTTP request: " .. tostring(Result)
 			})
 		end
+		return
 	elseif Callback then
 		Callback(false, {
 			error = "eventId and attachments are required",
@@ -115,4 +113,4 @@ function Module:send_attachments(Event_id, List, Callback: (any, any) -> ())
 	end
 end
 
-return Module
+return RobloxTransportModule

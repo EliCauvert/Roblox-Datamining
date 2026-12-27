@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local GetPlayersFromStringModule = require(script.Parent.getPlayersFromString)
+﻿local GetPlayersFromStringModule = require(script.Parent.getPlayersFromString)
 local Parent = script:FindFirstAncestor("ExpChatShared").Parent
 local FFlagExpChatUseChatMuteStore = require(Parent.SharedFlags).FFlagExpChatUseChatMuteStore
 local ChatMuteModule = require(Parent.ChatMute)
-local Map = {
+local config = {
 	["CoreScripts.TextChat.Mute.Error.TargetDoesNotExist"] = "Roblox.Mute.Error.PlayerNotFound",
 	["CoreScripts.TextChat.Mute.Error.MultipleMatches"] = "Roblox.Mute.Error.MultipleMatches",
 	["CoreScripts.TextChat.Mute.Error.CannotMuteSelf"] = "Roblox.Mute.Error.CannotMuteSelf",
@@ -17,7 +14,7 @@ return {
 	name = script.Name,
 	alias = { "/mute", "/m" },
 	clientRun = function(p1, p2, Text: string, p3)
-		-- upvalues: FFlagExpChatUseChatMuteStore (copy), ChatMuteModule (copy), Map (copy), GetPlayersFromStringModule (copy)
+		-- upvalues: FFlagExpChatUseChatMuteStore (copy), ChatMuteModule (copy), config (copy), GetPlayersFromStringModule (copy)
 		if FFlagExpChatUseChatMuteStore then
 			local ResolveMuteTargetResult = ChatMuteModule.resolveMuteTarget(string.split(Text, " ")[2], (tostring(p2)))
 			
@@ -27,7 +24,7 @@ return {
 			return {
 				key = ResolveMuteTargetResult.key,
 				args = ResolveMuteTargetResult.args,
-				metadata = Map[ResolveMuteTargetResult.key]
+				metadata = config[ResolveMuteTargetResult.key]
 			}
 		else
 			local Part = string.split(Text, " ")[2]

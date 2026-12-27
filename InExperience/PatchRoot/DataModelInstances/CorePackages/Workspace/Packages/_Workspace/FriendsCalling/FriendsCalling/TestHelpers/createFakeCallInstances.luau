@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local function createFakeSignal()
+﻿local function createFakeSignal()
 	local Tbl = {}
 	local Count = 0
 	
@@ -21,8 +18,8 @@ local function createFakeSignal()
 		end,
 		fire = function(...)
 			-- upvalues: Tbl (copy)
-			for _, Value in table.clone(Tbl) do
-				Value(...)
+			for _, value in table.clone(Tbl) do
+				value(...)
 			end
 		end
 	}
@@ -77,7 +74,7 @@ local FriendsCallingPhase = Enum.FriendsCallingPhase
 return {
 	createFakeCall = function(List)
 		-- upvalues: FriendsCallingPhase (copy), FriendsCallingEndReason (copy), createFakeInstance (copy)
-		local Data = {
+		local config = {
 			CallId = "call-1",
 			InitiatorUserId = 1,
 			Volume = 1,
@@ -88,16 +85,16 @@ return {
 		}
 		
 		if List then
-			for i, Value in List do
-				Data[i] = Value
+			for i, value in List do
+				config[i] = value
 			end
 		end
-		return (createFakeInstance("FriendsCallingInstance", Data))
+		return (createFakeInstance("FriendsCallingInstance", config))
 	end,
 	createFakeInstance = createFakeInstance,
 	createFakeParticipant = function(UserId, List)
 		-- upvalues: FriendsCallingParticipantStatus (copy), createFakeInstance (copy)
-		local Data = {
+		local config = {
 			Volume = 1,
 			IsLocalMuted = false,
 			IsSpeaking = false,
@@ -108,11 +105,11 @@ return {
 		}
 		
 		if List then
-			for i, Value in List do
-				Data[i] = Value
+			for i, value in List do
+				config[i] = value
 			end
 		end
-		return (createFakeInstance("FriendsCallingParticipant", Data))
+		return (createFakeInstance("FriendsCallingParticipant", config))
 	end,
 	enumItem = function(Name)
 		return { Name = Name }

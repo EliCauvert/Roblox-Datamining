@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local DictationCore = script:FindFirstAncestor("DictationCore")
+﻿local DictationCore = script:FindFirstAncestor("DictationCore")
 local Parent = DictationCore.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -34,6 +31,8 @@ return ReactModule.memo(function(p1)
 		-- upvalues: GetDictationStateFunction (copy), DictationState (upval), OnStartFunction (copy), Continuous (copy), OnStopFunction (copy)
 		if GetDictationStateFunction(false) == DictationState.Idle then
 			OnStartFunction(Continuous)
+			
+			return
 		else
 			OnStopFunction()
 		end
@@ -53,7 +52,7 @@ return ReactModule.memo(function(p1)
 		onLongPress = if InputMode == DictationInputModeModule.Hybrid then UseResult1 else nil,
 		onTap = UseResult
 	})
-	local Data = {
+	local config = {
 		isRecording = UseSignalStateResult == DictationState.Recording,
 		isTranscribing = UseSignalStateResult == DictationState.Transcribing,
 		isListening = UseSignalStateResult == DictationState.Listening,
@@ -63,7 +62,7 @@ return ReactModule.memo(function(p1)
 		dictation = { cancel = UseResult },
 		micGestureHandlers = UseLongPressModuleResult
 	}
-	local DeriveMicSendButtonResult = DictationAffordancesModule.deriveMicSendButton(Data, {
+	local DeriveMicSendButtonResult = DictationAffordancesModule.deriveMicSendButton(config, {
 		hasEmptyInputText = true,
 		idleSendActivated = nil,
 		idleSendIcon = FoundationModule.Enums.IconName.Microphone,
@@ -72,28 +71,22 @@ return ReactModule.memo(function(p1)
 	})
 	local UseLongPressOverlay = DeriveMicSendButtonResult.useLongPressOverlay
 	
-	if not FFlagDictationMicKeepsFocusModule and Data.isRecording then
-		return ReactModule.createElement(StopCountdownButtonModule, {
-			countdownProgress = p1.countdownProgress,
-			onActivated = OnStopFunction
+	if FFlagDictationMicKeepsFocusModule or not config.isRecording then
+		local IsRecording = FFlagDictationMicKeepsFocusModule and config.isRecording
+		local CountdownProgress = p1.countdownProgress
+		local Element = ReactModule.createElement(FoundationModule.IconButton, {
+			isCircular = true,
+			icon = if IsRecording then FoundationModule.Enums.IconName.StopSmall else DeriveMicSendButtonResult.icon,
+			size = p1.size or FoundationModule.Enums.InputSize.Small,
+			variant = if IsRecording then FoundationModule.Enums.ButtonVariant.Utility else DeriveMicSendButtonResult.variant,
+			testId = p1.testId,
+			isDisabled = DeriveMicSendButtonResult.isDisabled,
+			Selectable = not UseLongPressOverlay and nil,
+			onActivated = if UseLongPressOverlay then noop else DeriveMicSendButtonResult.onActivated or noop,
+			tag = p1.tag
 		})
-	end
-	local IsRecording = FFlagDictationMicKeepsFocusModule and Data.isRecording
-	local CountdownProgress = p1.countdownProgress
-	local Element = ReactModule.createElement(FoundationModule.IconButton, {
-		isCircular = true,
-		icon = if IsRecording then FoundationModule.Enums.IconName.StopSmall else DeriveMicSendButtonResult.icon,
-		size = p1.size or FoundationModule.Enums.InputSize.Small,
-		variant = if IsRecording then FoundationModule.Enums.ButtonVariant.Utility else DeriveMicSendButtonResult.variant,
-		testId = p1.testId,
-		isDisabled = DeriveMicSendButtonResult.isDisabled,
-		Selectable = not UseLongPressOverlay and nil,
-		onActivated = if UseLongPressOverlay then noop else DeriveMicSendButtonResult.onActivated or noop,
-		tag = p1.tag
-	})
-	
-	if FFlagDictationMicKeepsFocusModule or UseLongPressModuleResult ~= nil then
-		return ReactModule.createElement("Frame", {
+		
+		return if FFlagDictationMicKeepsFocusModule or UseLongPressModuleResult ~= nil then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.XY,
 			Size = UDim2.new()
@@ -111,8 +104,11 @@ return ReactModule.memo(function(p1)
 				[ReactModule.Event.InputBegan] = UseLongPressModuleResult[ReactModule.Event.InputBegan],
 				[ReactModule.Event.InputEnded] = UseLongPressModuleResult[ReactModule.Event.InputEnded]
 			}) else nil
-		})
+		}) else Element
 	else
-		return Element
+		return ReactModule.createElement(StopCountdownButtonModule, {
+			countdownProgress = p1.countdownProgress,
+			onActivated = OnStopFunction
+		})
 	end
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local TextChatService = game:GetService("TextChatService")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
@@ -134,7 +131,7 @@ return ReactModule.memo(function(p1)
 		ref = p1.autocompleteDropdownRef
 	}, {
 		UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-			MaxSize = Vector2.new(ConfigModule.ChatWindowMaxWidth, ChatWindow and not NoEnabled and ChatWindow.AbsoluteSize.Y or math.huge)
+			MaxSize = Vector2.new(ConfigModule.ChatWindowMaxWidth, ChatWindow and not NoEnabled and ChatWindow.AbsoluteSize.Y or 1e999)
 		}),
 		ScrollBarFrame = ReactModule.createElement("Frame", {
 			ZIndex = 2,

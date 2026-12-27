@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local ReactModule = require(CorePackages.Packages.React)
 local CryoModule = require(CorePackages.Packages.Cryo)
@@ -89,13 +86,7 @@ return function(p1)
 		p1.reportAnythingAnalytics.incrementAnnotationBack()
 		p1.backAction()
 	end, { p1.backAction, p1.reportAnythingAnalytics })
-	local UseResult2 = ReactModule.useCallback(function(_)
-		-- upvalues: p1 (copy), UseResult (copy), UseStateResult2_1 (copy)
-		p1.reportAnythingAnalytics.incrementAnnotationPlace()
-		UseResult()
-		UseStateResult2_1({})
-	end, { UseStateResult2_1, UseResult, p1.reportAnythingAnalytics })
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult (copy), p1 (copy), UseStateResult1 (copy), UseResult (copy)
 		if #UseStateResult > 0 then
 			p1.reportAnythingAnalytics.incrementAnnotationUndo()
@@ -109,7 +100,7 @@ return function(p1)
 		UseStateResult1,
 		p1.reportAnythingAnalytics
 	})
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult1 (copy), p1 (copy), UseStateResult (copy), UseResult (copy)
 		if #UseStateResult1 > 0 then
 			p1.reportAnythingAnalytics.incrementAnnotationRedo()
@@ -123,7 +114,7 @@ return function(p1)
 		UseStateResult1,
 		p1.reportAnythingAnalytics
 	})
-	local UseResult5 = ReactModule.useCallback(function(p2)
+	local UseResult4 = ReactModule.useCallback(function(p2)
 		-- upvalues: p1 (copy)
 		p1.reportAnythingAnalytics.setAnnotationNext()
 		p1.finishAnnotationAction(p2)
@@ -165,17 +156,17 @@ return function(p1)
 				Header = if p1.isSmallPortraitMode then ReactModule.createElement(ScreenshotDialogPortraitModeHeaderModule, {
 					titleText = p1.titleText,
 					backAction = UseResult1,
-					undoAnnotationPoints = UseResult3,
-					redoAnnotationPoints = UseResult4,
+					undoAnnotationPoints = UseResult2,
+					redoAnnotationPoints = UseResult3,
 					isRedoEnabled = IsRedoEnabled,
 					isUndoEnabled = IsUndoEnabled,
 					annotationPoints = UseStateResult
 				}) else ReactModule.createElement(ScreenshotDialogLandscapeModeHeaderModule, {
 					titleText = p1.titleText,
 					backAction = UseResult1,
-					finishAnnotationAction = UseResult5,
-					undoAnnotationPoints = UseResult3,
-					redoAnnotationPoints = UseResult4,
+					finishAnnotationAction = UseResult4,
+					undoAnnotationPoints = UseResult2,
+					redoAnnotationPoints = UseResult3,
 					isRedoEnabled = IsRedoEnabled,
 					isUndoEnabled = IsUndoEnabled,
 					annotationPoints = UseStateResult
@@ -219,7 +210,12 @@ return function(p1)
 							Highlighter = ReactModule.createElement(ScreenshotHighlighterModule, {
 								ZIndex = 3,
 								annotationPoints = UseStateResult,
-								handleAnnotationPoints = UseResult2,
+								handleAnnotationPoints = ReactModule.useCallback(function(_)
+									-- upvalues: p1 (copy), UseResult (copy), UseStateResult2_1 (copy)
+									p1.reportAnythingAnalytics.incrementAnnotationPlace()
+									UseResult()
+									UseStateResult2_1({})
+								end, { UseStateResult2_1, UseResult, p1.reportAnythingAnalytics }),
 								setAnnotationCircleRadius = p1.setAnnotationCircleRadius,
 								setAnnotationAreaDimensions = p1.setAnnotationAreaDimensions
 							}, {})
@@ -228,7 +224,7 @@ return function(p1)
 				})
 			}),
 			Footer = if p1.isSmallPortraitMode then ReactModule.createElement(PortraitModeFooter, {
-				finishAnnotationAction = UseResult5,
+				finishAnnotationAction = UseResult4,
 				annotationPoints = UseStateResult
 			}) else nil
 		})

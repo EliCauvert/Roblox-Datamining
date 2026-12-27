@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -63,6 +60,8 @@ return function(p1)
 			ActiveSession.update({
 				DashModule.joinDeep(DraftEntry, { stickerSize = StickerSize })
 			})
+			
+			return
 		end
 	end, { Controller })
 	local UseCallbackResult1 = UseCallbackFunction(function()
@@ -88,41 +87,20 @@ return function(p1)
 			
 			return
 		end
-		local DraftEntry1 = DraftEntry or MakeDefaultStickerOverlayEditModule()
 		ActiveSession.update({
-			DashModule.join(DraftEntry1, { stickerURI = StickerURI })
+			DashModule.join(DraftEntry or MakeDefaultStickerOverlayEditModule(), { stickerURI = StickerURI })
 		})
-		local Data = { stickerURI = StickerURI }
+		local config = { stickerURI = StickerURI }
 		
-		for i, Value in MakeCreationEventFieldsModule.makeToolFieldFromKind("sticker") do
-			Data[i] = Value
+		for i, value in MakeCreationEventFieldsModule.makeToolFieldFromKind("sticker") do
+			config[i] = value
 		end
-		for i1, Value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
-			Data[i1] = Value1
+		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
+			config[i1] = value1
 		end
-		FireAnalyticsEventModule(EventNames.EditingFlowStickerSelected, Data)
+		FireAnalyticsEventModule(EventNames.EditingFlowStickerSelected, config)
 	end, { Controller })
 	local IsUseFormFactorResultMatch = UseFormFactorFunction() == FormFactor.Wide
-	local UseMemoResult = UseMemoFunction(function()
-		-- upvalues: ReactionType (upval), ReactionAssets (upval), ReactModule (upval), StickerPickerItemModule (upval), UseCallbackResult3 (copy)
-		local Elements = {}
-		local LayoutOrder = 0
-		
-		for _, Key in ReactionType do
-			local StickerImageUri = ReactionAssets.getStickerImageUri(Key)
-			
-			if StickerImageUri ~= nil then
-				LayoutOrder += 1
-				table.insert(Elements, ReactModule.createElement(StickerPickerItemModule, {
-					key = Key,
-					layoutOrder = LayoutOrder,
-					stickerURI = StickerImageUri,
-					onStickerSelected = UseCallbackResult3
-				}))
-			end
-		end
-		return Elements
-	end, { UseCallbackResult3 })
 	
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-bottom gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y",
@@ -173,7 +151,26 @@ return function(p1)
 					CanvasSize = UDim2.fromOffset(0, 0),
 					scrollBarVisibility = if IsUseFormFactorResultMatch then FoundationModule.Enums.Visibility.None else FoundationModule.Enums.Visibility.Auto
 				}
-			}, UseMemoResult),
+			}, (UseMemoFunction(function()
+				-- upvalues: ReactionType (upval), ReactionAssets (upval), ReactModule (upval), StickerPickerItemModule (upval), UseCallbackResult3 (copy)
+				local Elements = {}
+				local LayoutOrder = 0
+				
+				for _, Key in ReactionType do
+					local StickerImageUri = ReactionAssets.getStickerImageUri(Key)
+					
+					if StickerImageUri ~= nil then
+						LayoutOrder += 1
+						table.insert(Elements, ReactModule.createElement(StickerPickerItemModule, {
+							key = Key,
+							layoutOrder = LayoutOrder,
+							stickerURI = StickerImageUri,
+							onStickerSelected = UseCallbackResult3
+						}))
+					end
+				end
+				return Elements
+			end, { UseCallbackResult3 }))),
 			DoneButton = ReactModule.createElement(Button, {
 				LayoutOrder = 3,
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,

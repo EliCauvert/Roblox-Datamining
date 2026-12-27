@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
-local Data = {
+﻿local TelemetryService = game:GetService("TelemetryService")
+local config = {
 	eventName = "PromptModalSkipped",
 	description = "Sent when a served prompt modal is not shown",
 	links = "",
@@ -14,8 +11,8 @@ local Data = {
 }
 
 return function(CustomFields)
-	-- upvalues: TelemetryService (copy), Data (copy)
-	TelemetryService:LogEvent(Data, {
+	-- upvalues: TelemetryService (copy), config (copy)
+	TelemetryService:LogEvent(config, {
 		standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
 		customFields = CustomFields
 	})

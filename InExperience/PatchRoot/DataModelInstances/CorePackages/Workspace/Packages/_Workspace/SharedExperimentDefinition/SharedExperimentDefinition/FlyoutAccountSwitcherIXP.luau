@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local FFlagFlyoutKeepSwitchAccountBottomButton = require(script.Parent.Parent.SharedFlags).FFlagFlyoutKeepSwitchAccountBottomButton
+﻿local FFlagFlyoutKeepSwitchAccountBottomButton = require(script.Parent.Parent.SharedFlags).FFlagFlyoutKeepSwitchAccountBottomButton
 local EnableFlyoutUsernameAccountSwitcher = game:DefineFastFlag("EnableFlyoutUsernameAccountSwitcher", false)
 local FlyoutEnableSwitchAccountTooltip = game:DefineFastFlag("FlyoutEnableSwitchAccountTooltip", false)
 local FlyoutUsernameAccountSwitcherVariant = game:DefineFastInt("FlyoutUsernameAccountSwitcherVariant", 0)

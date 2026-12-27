@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script:FindFirstAncestor("HttpClient").Parent
+﻿local Parent = script:FindFirstAncestor("HttpClient").Parent
 local ResourcesModule = require(Parent.Resources)
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.types)
@@ -10,7 +7,7 @@ local AnalyticsModule = require(script.Parent.analytics)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateResourceFunction = ResourcesModule.createResource
 
-local function safeDecode(p1, p2)
+local function _(p1, p2)
 	local Success, Result, Result3, Result4 = pcall(p1, p2)
 	
 	if Success then
@@ -28,8 +25,8 @@ return function(p1)
 	local Headers = { Accept = "application/json" }
 	
 	if p1.headers then
-		for i, Header in p1.headers do
-			Headers[i] = Header
+		for i, header in p1.headers do
+			Headers[i] = header
 		end
 	end
 	local Body = nil
@@ -53,6 +50,8 @@ return function(p1)
 					local ScaledClockTime = (os.clock() - ClockTime) * 1000
 					Signal2({ status = "failed", error = `transport error: {p2}` })
 					Analytics(p1.analyticsKey, p1.method, p1.url, nil, ScaledClockTime, "failed")
+					
+					return
 				end
 			end
 			
@@ -66,8 +65,8 @@ return function(p1)
 					local StatusCodeAction = p1.statusCodeActions[Response.statusCode]
 					
 					if StatusCodeAction ~= nil then
-						for _, Value in StatusCodeAction do
-							local Success1, Result1 = pcall(Value, Response)
+						for _, value in StatusCodeAction do
+							local Success1, Result1 = pcall(value, Response)
 							
 							if not Success1 then
 								warn(`[HttpClient] {p1.analyticsKey} status code action threw: {tostring(Result1)}`)
@@ -121,6 +120,8 @@ return function(p1)
 					-- upvalues: settleResponse (upval), settleFailed (upval)
 					if p2 then
 						settleResponse(Response)
+						
+						return
 					else
 						settleFailed((tostring(Response)))
 					end
@@ -130,6 +131,8 @@ return function(p1)
 					if not Flag then
 						Flag = true
 						RequestResult()
+						
+						return
 					end
 				end)
 			end)

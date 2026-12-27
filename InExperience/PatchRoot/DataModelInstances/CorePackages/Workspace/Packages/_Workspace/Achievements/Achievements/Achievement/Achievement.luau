@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("Achievements").Parent
+﻿local Parent = script:FindFirstAncestor("Achievements").Parent
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local _ = require(Parent.Signal)
 local AchievementRulesModule = require(script.Parent.AchievementRules)
 local AchievementTelemetryModule = require(script.Parent.AchievementTelemetry)
-local Module = {
+local AchievementModule = {
 	NAMES = require(script.Parent.AchievementConstants).ACHIEVEMENT_NAMES,
 	_init = function(p1, AchievementName, p2, AchievementService)
 		-- upvalues: AchievementRulesModule (copy)
@@ -49,8 +46,8 @@ local Module = {
 				p1.hasAchieved = true
 				p1.achievementDataSubscription:unsubscribe()
 				
-				for _, AchievementAwardedCallback in p1.achievementAwardedCallbacks do
-					AchievementAwardedCallback(AchievementName)
+				for _, achievementAwardedCallback in p1.achievementAwardedCallbacks do
+					achievementAwardedCallback(AchievementName)
 				end
 			end
 		end
@@ -67,27 +64,27 @@ local Module = {
 	end
 }
 
-function Module.new(AchievementName, p2, AchievementService)
-	-- upvalues: Module (copy)
-	local T = {}
-	setmetatable(T, { __index = Module })
-	T:_init(AchievementName, p2, AchievementService)
+function AchievementModule.new(AchievementName, p2, AchievementService)
+	-- upvalues: AchievementModule (copy)
+	local t = {}
+	setmetatable(t, { __index = AchievementModule })
+	t:_init(AchievementName, p2, AchievementService)
 	
-	return T
+	return t
 end
 
-function Module.newWithRefresher(p2, p3, p4, p5)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new(p2, p3, p5)
+function AchievementModule.newWithRefresher(p2, p3, p4, p5)
+	-- upvalues: AchievementModule (copy)
+	local NewAchievement = AchievementModule.new(p2, p3, p5)
 	
-	if NewModule.hasAchieved == false then
+	if NewAchievement.hasAchieved == false then
 		p4:start()
-		NewModule:registerOnAchievementAwardedListener(function()
+		NewAchievement:registerOnAchievementAwardedListener(function()
 			-- upvalues: p4 (copy)
 			p4:stop()
 		end)
 	end
-	return NewModule
+	return NewAchievement
 end
 
-return Module
+return AchievementModule

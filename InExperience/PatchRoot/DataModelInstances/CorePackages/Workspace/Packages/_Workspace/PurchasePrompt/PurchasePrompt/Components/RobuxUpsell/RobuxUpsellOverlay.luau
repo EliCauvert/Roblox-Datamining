@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
@@ -112,6 +109,8 @@ function ExtendResult.init(p1)
 		if PromptState ~= PromptStateModule.Error then return end
 		if PurchaseError == PurchaseErrorModule.TwoFactorNeeded or PurchaseError == PurchaseErrorModule.TwoFactorNeededSettings then
 			Props.openSecuritySettings()
+			
+			return
 		else
 			Props.endPurchase()
 		end
@@ -194,11 +193,7 @@ end
 
 function ExtendResult.getVPCModalType(p1)
 	-- upvalues: PromptStateModule (copy), VPCModalTypeModule (copy)
-	if p1.props.promptState == PromptStateModule.EnablePurchaseVPCModal then
-		return VPCModalTypeModule.toRawValue(VPCModalTypeModule.EnablePurchase)
-	else
-		return VPCModalTypeModule.toRawValue(VPCModalTypeModule.None)
-	end
+	return if p1.props.promptState == PromptStateModule.EnablePurchaseVPCModal then VPCModalTypeModule.toRawValue(VPCModalTypeModule.EnablePurchase) else VPCModalTypeModule.toRawValue(VPCModalTypeModule.None)
 end
 
 function ExtendResult.emitUnifiedPurchaseTelemetry(p1, Event_name)

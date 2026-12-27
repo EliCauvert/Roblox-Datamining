@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
+﻿local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
 local OffersDebugLoggerModule = require(InExperienceOffers.Internal.OffersDebugLogger)
 local FeatureKeyModule = require(InExperienceOffers.Enums.FeatureKey)
 local OfferStatusModule = require(InExperienceOffers.Enums.OfferStatus)
@@ -16,13 +13,13 @@ return function(p1): number?
 	if v2 == nil then
 		return nil
 	end
-	for _, Value in v2 do
-		if Value.offerStatus == OfferStatusModule.Available then
-			local ExpirationTimeInUTC = Value.expirationTimeInUTC
+	for _, value in v2 do
+		if value.offerStatus == OfferStatusModule.Available then
+			local ExpirationTimeInUTC = value.expirationTimeInUTC
 			local _DateTime = if ExpirationTimeInUTC == nil then nil else DateTime.fromIsoDate(ExpirationTimeInUTC)
 			OffersDebugLoggerModule.logLazy(function(): string
-				-- upvalues: Value (copy), ExpirationTimeInUTC (copy), _DateTime (copy)
-				return string.format("getSecondsUntilNextExpiration parse offerId=%s expirationTimeInUTC=%s parsedUnixMillis=%s", tostring(Value.offerId), tostring(ExpirationTimeInUTC), if _DateTime == nil then "nil" else tostring(_DateTime.UnixTimestampMillis))
+				-- upvalues: value (copy), ExpirationTimeInUTC (copy), _DateTime (copy)
+				return string.format("getSecondsUntilNextExpiration parse offerId=%s expirationTimeInUTC=%s parsedUnixMillis=%s", tostring(value.offerId), tostring(ExpirationTimeInUTC), if _DateTime == nil then "nil" else tostring(_DateTime.UnixTimestampMillis))
 			end)
 			
 			if _DateTime ~= nil then

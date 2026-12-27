@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -10,10 +7,10 @@ local ProviderContainer = require(Parent.RoactUtils).Components.ProviderContaine
 local GroupOSADialogModule = require(AppChat.Components.OSA.GroupOSADialog)
 local GetOverlayStoreModule = require(AppChat.Stores.GetOverlayStore)
 local FFlagAppChatShowOSAOnPageEntry = require(Parent.SharedFlags).FFlagAppChatShowOSAOnPageEntry
-local Data = { GroupOSADialog = GroupOSADialogModule }
+local config = { GroupOSADialog = GroupOSADialogModule }
 
 return function(p1)
-	-- upvalues: GetOverlayStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), Data (copy), CryoModule (copy), FFlagAppChatShowOSAOnPageEntry (copy), ProviderContainer (copy)
+	-- upvalues: GetOverlayStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), config (copy), CryoModule (copy), FFlagAppChatShowOSAOnPageEntry (copy), ProviderContainer (copy)
 	local OverlayStoreModule = GetOverlayStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(OverlayStoreModule.getCurrentOverlay)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(OverlayStoreModule.getOverlayDefaultProps)
@@ -22,7 +19,7 @@ return function(p1)
 		OverlayStoreModule.dismissOverlay()
 	end, {})
 	local OverlayType = UseSignalStateResult and UseSignalStateResult.overlayType
-	local Entry = OverlayType and Data[OverlayType]
+	local Entry = OverlayType and config[OverlayType]
 	
 	if not Entry then
 		return nil
@@ -46,9 +43,5 @@ return function(p1)
 	UnionResult.disablePortal = false
 	local Element = ReactModule.createElement(Entry, UnionResult)
 	
-	if p1.providers and #p1.providers > 0 then
-		return ReactModule.createElement(ProviderContainer, { providers = p1.providers }, { Overlay = Element })
-	else
-		return Element
-	end
+	return if p1.providers and #p1.providers > 0 then ReactModule.createElement(ProviderContainer, { providers = p1.providers }, { Overlay = Element }) else Element
 end

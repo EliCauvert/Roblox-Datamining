@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataSourceChangeTypeModule = require(ViewRecycler.Core.Enums.DataSourceChangeType)
 local _ = require(ViewRecycler.Core.Types)
 local ItemKeyRegistryModule = require(script.Parent.ItemKeyRegistry)
@@ -12,13 +9,13 @@ return function(p1, p2)
 	local Copy = table.clone(p1 or {})
 	local DataSourceSequence = ItemKeyRegistryModule.create(p2, "DataSource.sequence")
 	local RebuildResult = DataSourceSequence.rebuild(Copy)
-	local Tbl = {}
+	local List = {}
 	local Count = 0
 	
-	local function record(ReplaceInfo) --[[ Line: 42 | Recovered 7 calls inlined by the compiler ]]
-		-- upvalues: Count (ref), Tbl (copy)
+	local function _(p3)
+		-- upvalues: Count (ref), List (copy)
 		if Count > 0 then
-			table.insert(Tbl, ReplaceInfo)
+			table.insert(List, p3)
 		end
 	end
 	
@@ -34,19 +31,21 @@ return function(p1, p2)
 			return
 		end
 		if Kind == "remove" then
-			for i, Key in p3.keys do
+			for i, key in p3.keys do
 				table.insert(Copy, p3.index + i - 1, p3.values[i])
-				table.insert(RebuildResult, p3.index + i - 1, Key)
-				DataSourceSequence.adopt(Key)
+				table.insert(RebuildResult, p3.index + i - 1, key)
+				DataSourceSequence.adopt(key)
 			end
+			return
 		elseif Kind == "set" then
 			Copy[p3.index] = p3.value
+			
+			return
 		else
 			if Kind == "move" then
-				local Removed = table.remove(Copy, p3.toIndex)
-				local Removed1 = table.remove(RebuildResult, p3.toIndex)
-				table.insert(Copy, p3.fromIndex, Removed)
-				table.insert(RebuildResult, p3.fromIndex, Removed1)
+				local Removed = table.remove(RebuildResult, p3.toIndex)
+				table.insert(Copy, p3.fromIndex, (table.remove(Copy, p3.toIndex)))
+				table.insert(RebuildResult, p3.fromIndex, Removed)
 				
 				return
 			end
@@ -63,70 +62,73 @@ return function(p1, p2)
 		-- upvalues: Copy (ref)
 		return #Copy
 	end, function(): number
-		-- upvalues: Count (ref), Tbl (copy)
+		-- upvalues: Count (ref), List (copy)
 		Count += 1
 		
-		return #Tbl
-	end, function(A: number)
-		-- upvalues: Tbl (copy), undo (copy), Count (ref)
-		for i = #Tbl, A + 1, -1 do
-			undo(Tbl[i])
-			Tbl[i] = nil
+		return #List
+	end, function(p4: number)
+		-- upvalues: List (copy), undo (copy), Count (ref)
+		for i = #List, p4 + 1, -1 do
+			undo(List[i])
+			List[i] = nil
 		end
 		Count -= 1
 		
 		if Count == 0 then
-			table.clear(Tbl)
+			table.clear(List)
 		end
 	end, function()
-		-- upvalues: Count (ref), Tbl (copy)
+		-- upvalues: Count (ref), List (copy)
 		Count -= 1
 		
 		if Count == 0 then
-			table.clear(Tbl)
+			table.clear(List)
 		end
 	end)
-	local Data = nil
-	Data = {
+	local config = nil
+	config = {
 		getItemCount = function(): number
 			-- upvalues: Copy (ref)
 			return #Copy
 		end,
-		getItem = function(p4)
+		getItem = function(p5)
 			-- upvalues: Copy (ref)
-			return Copy[p4]
+			return Copy[p5]
 		end,
-		getItemKey = function(p4)
+		getItemKey = function(p5)
 			-- upvalues: RebuildResult (ref)
-			return RebuildResult[p4]
+			return RebuildResult[p5]
 		end,
-		getItems = function(p4, p5)
+		getItems = function(p5, p6)
 			-- upvalues: Copy (ref)
-			return table.move(Copy, p4, p5, 1, {})
+			return table.move(Copy, p5, p6, 1, {})
 		end,
 		subscribe = MutationControllerModuleResult.subscribe,
 		transaction = MutationControllerModuleResult.transaction
 	}
 	
-	function Data.append(p4)
-		-- upvalues: Data (ref), Copy (ref)
-		Data.insert(#Copy + 1, p4)
+	function config.append(p5)
+		-- upvalues: config (ref), Copy (ref)
+		config.insert(#Copy + 1, p5)
 	end
 	
-	function Data.prepend(p4)
-		-- upvalues: Data (ref)
-		Data.insert(1, p4)
+	function config.prepend(p5)
+		-- upvalues: config (ref)
+		config.insert(1, p5)
 	end
 	
-	function Data.insert(Index: number, p4)
-		-- upvalues: Copy (ref), DataSourceSequence (copy), RebuildResult (ref), Count (ref), Tbl (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), record (copy)
+	function config.insert(Index: number, p5)
+		-- upvalues: Copy (ref), DataSourceSequence (copy), RebuildResult (ref), Count (ref), List (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
 		local CountCopy = #Copy
 		assert(Index >= 1 and Index <= CountCopy + 1, "DataSource.sequence: insert index out of range")
-		local ClaimResult = DataSourceSequence.claim(p4, Index)
-		table.insert(Copy, Index, p4)
+		local ClaimResult = DataSourceSequence.claim(p5, Index)
+		table.insert(Copy, Index, p5)
 		table.insert(RebuildResult, Index, ClaimResult)
-		local InsertInfo = { kind = "insert", index = Index, key = ClaimResult }
-		record(InsertInfo)
+		local config = { kind = "insert", index = Index, key = ClaimResult }
+		
+		if Count > 0 then
+			table.insert(List, config)
+		end
 		MutationControllerModuleResult.emit({
 			type = DataSourceChangeTypeModule.Insert,
 			index = Index,
@@ -134,27 +136,30 @@ return function(p1, p2)
 		}, CountCopy)
 	end
 	
-	function Data.remove(Index: number, p4)
-		-- upvalues: Copy (ref), RebuildResult (ref), DataSourceSequence (copy), Count (ref), Tbl (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), record (copy)
+	function config.remove(Index: number, p5)
+		-- upvalues: Copy (ref), RebuildResult (ref), DataSourceSequence (copy), Count (ref), List (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
 		local CountCopy = #Copy
-		local p5 = p4 or 1
-		assert(p5 > 0 and Index >= 1 and Index + p5 - 1 <= CountCopy, "DataSource.sequence: remove range out of range")
-		local Buffer = table.create(p5)
-		local Buffer1 = table.create(p5)
+		local P13 = p5 or 1
+		assert(P13 > 0 and Index >= 1 and Index + P13 - 1 <= CountCopy, "DataSource.sequence: remove range out of range")
+		local Buffer = table.create(P13)
+		local Buffer1 = table.create(P13)
 		
-		for i = 1, p5 do
+		for i = 1, P13 do
 			Buffer1[i] = table.remove(Copy, Index)
 			local Removed = table.remove(RebuildResult, Index)
 			Buffer[i] = Removed
 			DataSourceSequence.release(Removed)
 		end
-		local RemoveInfo = {
+		local config = {
 			kind = "remove",
 			index = Index,
 			keys = Buffer,
 			values = Buffer1
 		}
-		record(RemoveInfo)
+		
+		if Count > 0 then
+			table.insert(List, config)
+		end
 		MutationControllerModuleResult.emit({
 			type = DataSourceChangeTypeModule.Remove,
 			index = Index,
@@ -162,14 +167,17 @@ return function(p1, p2)
 		}, CountCopy)
 	end
 	
-	function Data.setItem(Index: number, p6)
-		-- upvalues: Copy (ref), RebuildResult (ref), DataSourceSequence (copy), Count (ref), Tbl (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), record (copy)
+	function config.setItem(Index: number, p6)
+		-- upvalues: Copy (ref), RebuildResult (ref), DataSourceSequence (copy), Count (ref), List (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
 		local CountCopy = #Copy
 		assert(Index >= 1 and Index <= CountCopy, "DataSource.sequence: setItem index out of range")
 		local RebuildResultEntry = RebuildResult[Index]
 		DataSourceSequence.assertPreserved(RebuildResultEntry, p6, Index)
-		local SetInfo = { kind = "set", index = Index, value = Copy[Index] }
-		record(SetInfo)
+		local config = { kind = "set", index = Index, value = Copy[Index] }
+		
+		if Count > 0 then
+			table.insert(List, config)
+		end
 		Copy[Index] = p6
 		MutationControllerModuleResult.emit({
 			type = DataSourceChangeTypeModule.Update,
@@ -177,8 +185,8 @@ return function(p1, p2)
 		}, CountCopy)
 	end
 	
-	function Data.moveItem(Index: number, ToIndex: number)
-		-- upvalues: Copy (ref), RebuildResult (ref), Count (ref), Tbl (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), record (copy)
+	function config.moveItem(Index: number, ToIndex: number)
+		-- upvalues: Copy (ref), RebuildResult (ref), Count (ref), List (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
 		local CountCopy = #Copy
 		assert(Index >= 1 and Index <= CountCopy, "DataSource.sequence: moveItem source index out of range")
 		assert(ToIndex >= 1 and ToIndex <= CountCopy, "DataSource.sequence: moveItem destination index out of range")
@@ -187,8 +195,11 @@ return function(p1, p2)
 		local Removed = table.remove(RebuildResult, Index)
 		table.insert(Copy, ToIndex, (table.remove(Copy, Index)))
 		table.insert(RebuildResult, ToIndex, Removed)
-		local MoveInfo = { kind = "move", fromIndex = Index, toIndex = ToIndex }
-		record(MoveInfo)
+		local config = { kind = "move", fromIndex = Index, toIndex = ToIndex }
+		
+		if Count > 0 then
+			table.insert(List, config)
+		end
 		MutationControllerModuleResult.emit({
 			type = DataSourceChangeTypeModule.Move,
 			fromIndex = Index,
@@ -197,27 +208,30 @@ return function(p1, p2)
 		}, CountCopy)
 	end
 	
-	function Data.reorder(List)
-		-- upvalues: Copy (ref), RebuildResult (ref), Count (ref), Tbl (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), record (copy)
+	function config.reorder(List1)
+		-- upvalues: Copy (ref), RebuildResult (ref), Count (ref), List (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
 		local CountCopy = #Copy
-		assert(#List == CountCopy, "DataSource.sequence: reorder must contain every key")
-		local T = {}
+		assert(#List1 == CountCopy, "DataSource.sequence: reorder must contain every key")
+		local t = {}
 		
-		for i, Value in RebuildResult do
-			T[Value] = Copy[i]
+		for i, value in RebuildResult do
+			t[value] = Copy[i]
 		end
 		local Buffer = table.create(CountCopy)
 		local Buffer1 = table.create(CountCopy)
-		local T1 = {}
+		local t1 = {}
 		
-		for i1, Value1 in List do
-			assert(T[Value1] ~= nil and T1[Value1] == nil, "DataSource.sequence: reorder must contain every key once")
-			T1[Value1] = true
-			Buffer[i1] = T[Value1]
-			Buffer1[i1] = Value1
+		for i1, value1 in List1 do
+			assert(t[value1] ~= nil and t1[value1] == nil, "DataSource.sequence: reorder must contain every key once")
+			t1[value1] = true
+			Buffer[i1] = t[value1]
+			Buffer1[i1] = value1
 		end
-		local ReplaceInfo = { kind = "replace", values = Copy, keys = RebuildResult }
-		record(ReplaceInfo)
+		local config = { kind = "replace", values = Copy, keys = RebuildResult }
+		
+		if Count > 0 then
+			table.insert(List, config)
+		end
 		Copy = Buffer
 		RebuildResult = Buffer1
 		MutationControllerModuleResult.emit({
@@ -226,26 +240,29 @@ return function(p1, p2)
 		}, CountCopy)
 	end
 	
-	function Data.replaceItems(Index: number, p6, p7)
-		-- upvalues: Copy (ref), MutationControllerModuleResult (copy), Data (ref), RebuildResult (ref), DataSourceSequence (copy), Count (ref), Tbl (copy), DataSourceChangeTypeModule (upval), record (copy)
+	function config.replaceItems(Index: number, p6, p7)
+		-- upvalues: Copy (ref), MutationControllerModuleResult (copy), config (ref), RebuildResult (ref), DataSourceSequence (copy), Count (ref), List (copy), DataSourceChangeTypeModule (upval)
 		assert(Index >= 1 and Index <= p6 and p6 <= #Copy, "DataSource.sequence: replaceItems range out of range")
 		MutationControllerModuleResult.transaction(function()
-			-- upvalues: Data (upval), Index (copy), p6 (copy), p7 (copy), Copy (upval), RebuildResult (upval), DataSourceSequence (upval), Count (upval), Tbl (upval), MutationControllerModuleResult (upval), DataSourceChangeTypeModule (upval), record (upval)
-			Data.remove(Index, p6 - Index + 1)
+			-- upvalues: config (upval), Index (copy), p6 (copy), p7 (copy), Copy (upval), RebuildResult (upval), DataSourceSequence (upval), Count (upval), List (upval), MutationControllerModuleResult (upval), DataSourceChangeTypeModule (upval)
+			config.remove(Index, p6 - Index + 1)
 			
 			if #p7 == 0 then return end
 			local CountCopy = #Copy
-			local ReplaceInfo = {
+			local config1 = {
 				kind = "replace",
 				values = Copy,
 				keys = RebuildResult,
 				keyRegistry = DataSourceSequence.snapshot()
 			}
-			record(ReplaceInfo)
+			
+			if Count > 0 then
+				table.insert(List, config1)
+			end
 			local Buffer = table.create(#p7)
 			
-			for i, Value in p7 do
-				Buffer[i] = DataSourceSequence.claim(Value, Index + i - 1)
+			for i, value in p7 do
+				Buffer[i] = DataSourceSequence.claim(value, Index + i - 1)
 			end
 			local Buffer1 = table.create(CountCopy + #p7)
 			local Buffer2 = table.create(CountCopy + #p7)
@@ -254,9 +271,9 @@ return function(p1, p2)
 				table.move(Copy, 1, Index - 1, 1, Buffer1)
 				table.move(RebuildResult, 1, Index - 1, 1, Buffer2)
 			end
-			for i1, Value1 in p7 do
+			for i1, value1 in p7 do
 				local IndexDelta = Index + i1 - 1
-				Buffer1[IndexDelta] = Value1
+				Buffer1[IndexDelta] = value1
 				Buffer2[IndexDelta] = Buffer[i1]
 			end
 			if Index <= CountCopy then
@@ -273,19 +290,21 @@ return function(p1, p2)
 		end)
 	end
 	
-	function Data.reset(Tbl1)
-		-- upvalues: Copy (ref), Count (ref), DataSourceSequence (copy), RebuildResult (ref), Tbl (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), record (copy)
+	function config.reset(Tbl)
+		-- upvalues: Copy (ref), Count (ref), DataSourceSequence (copy), RebuildResult (ref), List (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
 		local CountCopy = #Copy
-		local Copy1 = table.clone(Tbl1)
-		local SnapshotResult = if Count > 0 then DataSourceSequence.snapshot() else nil
+		local Copy1 = table.clone(Tbl)
 		local RebuildResult1 = DataSourceSequence.rebuild(Copy1)
-		local ReplaceInfo = {
+		local config = {
 			kind = "replace",
 			values = Copy,
 			keys = RebuildResult,
-			keyRegistry = SnapshotResult
+			keyRegistry = if Count > 0 then DataSourceSequence.snapshot() else nil
 		}
-		record(ReplaceInfo)
+		
+		if Count > 0 then
+			table.insert(List, config)
+		end
 		Copy = Copy1
 		RebuildResult = RebuildResult1
 		MutationControllerModuleResult.emit({
@@ -294,5 +313,5 @@ return function(p1, p2)
 		}, CountCopy)
 	end
 	
-	return Data
+	return config
 end

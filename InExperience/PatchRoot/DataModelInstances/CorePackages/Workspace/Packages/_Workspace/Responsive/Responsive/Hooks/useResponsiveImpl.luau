@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("Responsive").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("Responsive").Parent.React)
 local ResponsiveModule = require(script.Parent.Parent.Responsive)
 local ContainerRefModule = require(script.Parent.Parent.Context.ContainerRef)
 local LuaAppResponsiveFixHookDeps = game:DefineFastFlag("LuaAppResponsiveFixHookDeps", false)
@@ -22,8 +19,8 @@ function useResponsiveImpl(List, p1, p2)
 	if typeof(List) == "table" then
 		v1 = {}
 		
-		for _, Value in List do
-			v1[Value] = true
+		for _, value in List do
+			v1[value] = true
 		end
 	end
 	ReactModule.useEffect(function()

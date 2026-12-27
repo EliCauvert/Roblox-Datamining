@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
 local _ = game:GetService("CorePackages")
 while not Players.LocalPlayer do
@@ -13,16 +10,16 @@ local HeartbeatConnection = nil
 local ChangedConnection = nil
 local RobloxGui = game:GetService("CoreGui").RobloxGui
 local IsEnabled = require(RobloxGui.Modules.TenFootInterface):IsEnabled()
-local A: number = if IsEnabled then 100 else 70
+local v2: number = if IsEnabled then 100 else 70
 
-local function createImageLabel(Name, Size, Position, Image, Frame) --[[ Line: 34 | Recovered 3 calls inlined by the compiler ]]
+local function _(Name, Size, Position, Image, Parent)
 	local Image1 = Instance.new("ImageLabel")
 	Image1.Name = Name
 	Image1.Size = Size
 	Image1.Position = Position
 	Image1.BackgroundTransparency = 1
 	Image1.Image = Image
-	Image1.Parent = Frame
+	Image1.Parent = Parent
 	
 	return Image1
 end
@@ -49,7 +46,7 @@ end
 local VehicleHudFrame = Instance.new("Frame")
 VehicleHudFrame.Name = "VehicleHudFrame"
 VehicleHudFrame.Size = UDim2.new(0, if IsEnabled then 316 else 158, 0, if IsEnabled then 50 else 14)
-VehicleHudFrame.Position = UDim2.new(0.5, -(VehicleHudFrame.Size.X.Offset / 2), 1, -A - VehicleHudFrame.Size.Y.Offset)
+VehicleHudFrame.Position = UDim2.new(0.5, -(VehicleHudFrame.Size.X.Offset / 2), 1, -v2 - VehicleHudFrame.Size.Y.Offset)
 VehicleHudFrame.BackgroundTransparency = 1
 VehicleHudFrame.Visible = false
 VehicleHudFrame.Parent = RobloxGui
@@ -62,13 +59,36 @@ SpeedBarClippingFrame.ClipsDescendants = true
 SpeedBarClippingFrame.ZIndex = 2
 SpeedBarClippingFrame.Parent = VehicleHudFrame
 local _UDim2 = UDim2.new(0, 0, 0, 1)
-local _ = createImageLabel("HudBG", UDim2.new(1, 0, 1, 0), _UDim2, "rbxasset://textures/ui/Vehicle/SpeedBarBKG.png", VehicleHudFrame)
-local SpeedBG = createImageLabel("SpeedBG", UDim2.new(0, if IsEnabled then 284 else 142, 0, if IsEnabled then 24 else 4), UDim2.new(0.5, if IsEnabled then -142 else -71, 0.5, if IsEnabled then -13 else -2), "rbxasset://textures/ui/Vehicle/SpeedBarEmpty.png", VehicleHudFrame)
-local _ = createImageLabel("SpeedBarImage", UDim2.new(0, if IsEnabled then 284 else 142, 1, 0), UDim2.new(0, 0, 0, 0), "rbxasset://textures/ui/Vehicle/SpeedBar.png", SpeedBarClippingFrame)
+local HudBG = Instance.new("ImageLabel")
+HudBG.Name = "HudBG"
+HudBG.Size = UDim2.new(1, 0, 1, 0)
+HudBG.Position = _UDim2
+HudBG.BackgroundTransparency = 1
+HudBG.Image = "rbxasset://textures/ui/Vehicle/SpeedBarBKG.png"
+HudBG.Parent = VehicleHudFrame
+local NewFunction = UDim2.new
+local v3 = 0.5
+local v4: number = if IsEnabled then -142 else -71
+local v5 = 0.5
+local v6: number = if IsEnabled then -13 else -2
+local SpeedBG = Instance.new("ImageLabel")
+SpeedBG.Name = "SpeedBG"
+SpeedBG.Size = UDim2.new(0, if IsEnabled then 284 else 142, 0, if IsEnabled then 24 else 4)
+SpeedBG.Position = NewFunction(v3, v4, v5, v6)
+SpeedBG.BackgroundTransparency = 1
+SpeedBG.Image = "rbxasset://textures/ui/Vehicle/SpeedBarEmpty.png"
+SpeedBG.Parent = VehicleHudFrame
+local SpeedBarImage = Instance.new("ImageLabel")
+SpeedBarImage.Name = "SpeedBarImage"
+SpeedBarImage.Size = UDim2.new(0, if IsEnabled then 284 else 142, 1, 0)
+SpeedBarImage.Position = UDim2.new(0, 0, 0, 0)
+SpeedBarImage.BackgroundTransparency = 1
+SpeedBarImage.Image = "rbxasset://textures/ui/Vehicle/SpeedBar.png"
+SpeedBarImage.Parent = SpeedBarClippingFrame
 createTextLabel("SpeedLabel", Enum.TextXAlignment.Left, "Speed", VehicleHudFrame)
 local SpeedText = createTextLabel("SpeedText", Enum.TextXAlignment.Right, "0", VehicleHudFrame)
 
-local function getHumanoid()
+local _ = function()
 	-- upvalues: LocalPlayer (copy)
 	local Character = LocalPlayer and LocalPlayer.Character
 	
@@ -118,13 +138,15 @@ local function onSeated(Active, SeatPart)
 		VehicleHudFrame.Visible = v1.HeadsUpDisplay
 		HeartbeatConnection = RunService.Heartbeat:connect(onHeartbeat)
 		ChangedConnection = v1.Changed:connect(onVehicleSeatChanged)
+		
+		return
 	end
 end
 
 local SeatedConnection = nil
 local ChildAddedConnection = nil
 
-local function disconnectSeatedConnection() --[[ Line: 143 | Recovered 2 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: SeatedConnection (ref)
 	if SeatedConnection then
 		SeatedConnection:Disconnect()
@@ -132,7 +154,7 @@ local function disconnectSeatedConnection() --[[ Line: 143 | Recovered 2 calls i
 	end
 end
 
-local function disconnectChildAddedConnection() --[[ Line: 150 | Recovered 2 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: ChildAddedConnection (ref)
 	if ChildAddedConnection then
 		ChildAddedConnection:Disconnect()
@@ -141,19 +163,33 @@ local function disconnectChildAddedConnection() --[[ Line: 150 | Recovered 2 cal
 end
 
 local function characterAdded(Character)
-	-- upvalues: SeatedConnection (ref), ChildAddedConnection (ref), onSeated (copy), disconnectSeatedConnection (copy), disconnectChildAddedConnection (copy)
-	disconnectSeatedConnection()
-	disconnectChildAddedConnection()
+	-- upvalues: SeatedConnection (ref), ChildAddedConnection (ref), onSeated (copy)
+	if SeatedConnection then
+		SeatedConnection:Disconnect()
+		SeatedConnection = nil
+	end
+	if ChildAddedConnection then
+		ChildAddedConnection:Disconnect()
+		ChildAddedConnection = nil
+	end
 	local Humanoid = Character:FindFirstChildWhichIsA("Humanoid")
 	
 	if Humanoid then
 		SeatedConnection = Humanoid.Seated:connect(onSeated)
+		
+		return
 	else
 		ChildAddedConnection = Character.ChildAdded:Connect(function(Child: Humanoid)
-			-- upvalues: SeatedConnection (upval), ChildAddedConnection (upval), onSeated (upval), disconnectSeatedConnection (upval), disconnectChildAddedConnection (upval)
+			-- upvalues: SeatedConnection (upval), ChildAddedConnection (upval), onSeated (upval)
 			if Child:IsA("Humanoid") then
-				disconnectSeatedConnection()
-				disconnectChildAddedConnection()
+				if SeatedConnection then
+					SeatedConnection:Disconnect()
+					SeatedConnection = nil
+				end
+				if ChildAddedConnection then
+					ChildAddedConnection:Disconnect()
+					ChildAddedConnection = nil
+				end
 				SeatedConnection = Child.Seated:connect(onSeated)
 			end
 		end)

@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Cryo = require(script:FindFirstAncestor("PurchasePrompt").Parent.PurchasePromptDeps).Cryo
-local Module = {}
-Module.__index = Module
+local ClickScamDetectorModule = {}
+ClickScamDetectorModule.__index = ClickScamDetectorModule
 
-function Module.new(p1)
-	-- upvalues: Cryo (copy), Module (copy), UserInputService (copy)
-	local Data = {
+function ClickScamDetectorModule.new(p1)
+	-- upvalues: Cryo (copy), ClickScamDetectorModule (copy), UserInputService (copy)
+	local config = {
 		_inputConnection = nil,
 		_clickCount = 0,
 		_startTime = tick(),
@@ -19,16 +16,16 @@ function Module.new(p1)
 			buttonInput = nil
 		}, p1 or {})
 	}
-	setmetatable(Data, Module)
-	Data._inputConnection = UserInputService.InputBegan:Connect(function(Input)
-		-- upvalues: Data (copy)
-		Data:_onInput(Input)
+	setmetatable(config, ClickScamDetectorModule)
+	config._inputConnection = UserInputService.InputBegan:Connect(function(Input)
+		-- upvalues: config (copy)
+		config:_onInput(Input)
 	end)
 	
-	return Data
+	return config
 end
 
-function Module:_onInput(Input)
+function ClickScamDetectorModule:_onInput(Input)
 	local UserInputType = Input.UserInputType
 	local IsUserInputTypeMatch: boolean = UserInputType == Enum.UserInputType.MouseButton1 or UserInputType == Enum.UserInputType.Touch
 	
@@ -41,13 +38,13 @@ function Module:_onInput(Input)
 	end
 end
 
-function Module:isClickValid(): boolean
+function ClickScamDetectorModule:isClickValid(): boolean
 	-- upvalues: UserInputService (copy)
-	return UserInputService.MouseBehavior ~= Enum.MouseBehavior.LockCurrentPosition and (not (tick() - self._startTime < self._options.initialDelay) and self._clickCount / self._options.clickTimeWindow < self._options.clickSpeedThreshold)
+	return UserInputService.MouseBehavior ~= Enum.MouseBehavior.LockCurrentPosition and (tick() - self._startTime >= self._options.initialDelay and self._clickCount / self._options.clickTimeWindow < self._options.clickSpeedThreshold)
 end
 
-function Module:destroy()
+function ClickScamDetectorModule:destroy()
 	self._inputConnection:Disconnect()
 end
 
-return Module
+return ClickScamDetectorModule

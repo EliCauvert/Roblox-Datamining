@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
@@ -14,7 +11,7 @@ local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local FlexIconWithTextCellModule = require(AppChat.Components.Cells.FlexIconWithTextCell)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
-local Data = {
+local config = {
 	bodyText = "Placeholder body",
 	subTitleText = "Placeholder subtitle",
 	iconImage = nil,
@@ -23,8 +20,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseIsInExperienceModule (copy), UseTelemetryModule (copy), ChatDetailsTelemetryLayerModule (copy), UseEffectOnMountFunction (copy), ChatDetailsTelemetryEventsModule (copy), ReactModule (copy), FlexIconWithTextCellModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseIsInExperienceModule (copy), UseTelemetryModule (copy), ChatDetailsTelemetryLayerModule (copy), UseEffectOnMountFunction (copy), ChatDetailsTelemetryEventsModule (copy), ReactModule (copy), FlexIconWithTextCellModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
 	local UseTokensResult = UseTokensFunction()

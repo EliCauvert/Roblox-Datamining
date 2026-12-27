@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -15,7 +12,7 @@ local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFl
 local UseCallbackFunction = ReactModule.useCallback
 local UseMemoFunction = ReactModule.useMemo
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local Config = {
+local config = {
 	original = "ReframeModeOriginal",
 	follow = "ReframeModeFollow",
 	front = "ReframeModeFront",
@@ -26,7 +23,7 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: UseCreationFlowStringsModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseSignalStateFunction (copy), ReframeModesModule (copy), UseCallbackFunction (copy), DialogTypeModule (copy), Config (copy)
+	-- upvalues: UseCreationFlowStringsModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseSignalStateFunction (copy), ReframeModesModule (copy), UseCallbackFunction (copy), DialogTypeModule (copy), config (copy)
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
 	local Playback = p1.preview.playback
 	local UseSignalStateResult = UseSignalStateFunction((UseMemoFunction(function()
@@ -46,6 +43,8 @@ return function(p1)
 		
 		if ActiveSession ~= nil then
 			ActiveSession.update(Callback(ActiveSession.getDraft(false) or ReframeModesModule.DEFAULT_DRAFT))
+			
+			return
 		end
 	end, { p1 })
 	local UseCallbackResult1 = UseCallbackFunction(function(Value)
@@ -60,6 +59,8 @@ return function(p1)
 					reverse = p2.reverse
 				}
 			end)
+			
+			return
 		end
 	end, { UseCallbackResult })
 	local UseCallbackResult2 = UseCallbackFunction(function(p2)
@@ -103,6 +104,8 @@ return function(p1)
 		
 		if ActiveSession == nil or ReframeModesModule.framesTheSame(ActiveSession.getDraft(false), ActiveSession.getBaseline()) then
 			p1.discardActiveTool()
+			
+			return
 		else
 			p1.showModal({
 				modalType = DialogTypeModule.ReframeDiscard,
@@ -128,17 +131,17 @@ return function(p1)
 	end, { p1 })
 	local Crops = {}
 	
-	for _, Crop in ReframeModesModule.CROPS do
-		table.insert(Crops, { id = Crop, label = Crop })
+	for _, cROP in ReframeModesModule.CROPS do
+		table.insert(Crops, { id = cROP, label = cROP })
 	end
 	local Modes = {}
 	
-	for _, Mode in ReframeModesModule.MODES do
+	for _, mODE in ReframeModesModule.MODES do
 		table.insert(Modes, {
-			id = Mode.id,
-			label = UseCreationFlowStringsModuleResult[Config[Mode.id]],
-			icon = Mode.icon,
-			isDisabled = not ReframeModesModule.isModeEnabled(Mode.id, UseSignalStateResult2) or nil
+			id = mODE.id,
+			label = UseCreationFlowStringsModuleResult[config[mODE.id]],
+			icon = mODE.icon,
+			isDisabled = not ReframeModesModule.isModeEnabled(mODE.id, UseSignalStateResult2) or nil
 		})
 	end
 	local HasAdjustments = ReframeModesModule.hasAdjustments(UseSignalStateResult.mode)

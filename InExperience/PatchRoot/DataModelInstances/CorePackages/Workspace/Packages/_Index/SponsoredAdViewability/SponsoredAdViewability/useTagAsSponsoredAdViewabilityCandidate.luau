@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("SponsoredAdViewability").Parent
+﻿local Parent = script:FindFirstAncestor("SponsoredAdViewability").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.DiscoveryTypes)
 local SponsoredAdViewabilityRegistryModule = require(script.Parent.sponsoredAdViewabilityRegistry)

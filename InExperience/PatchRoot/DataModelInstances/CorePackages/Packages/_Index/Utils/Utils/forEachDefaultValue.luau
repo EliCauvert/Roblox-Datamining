@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local GraphQLModule = require(Parent.GraphQL)
@@ -16,16 +13,16 @@ return {
 		-- upvalues: String (copy), GetNamedTypeFunction (copy), Boolean (copy), IsObjectTypeFunction (copy), IsInputObjectTypeFunction (copy)
 		local TypeMap = p1:getTypeMap()
 		
-		for _, Value in TypeMap do
-			local GetResult = TypeMap:get(Value[1])
+		for _, value in TypeMap do
+			local GetResult = TypeMap:get(value[1])
 			
 			if not String.startsWith(GetNamedTypeFunction(GetResult).name, "__") then
 				if not Boolean.toJSBoolean(IsObjectTypeFunction(GetResult)) then
 					if Boolean.toJSBoolean(IsInputObjectTypeFunction(GetResult)) then
 						local Fields = GetResult:getFields()
 						
-						for _, Field1 in Fields do
-							local GetResult1 = Fields:get(Field1[1])
+						for _, field1 in Fields do
+							local GetResult1 = Fields:get(field1[1])
 							GetResult1.defaultValue = Callback(GetResult1.type, GetResult1.defaultValue)
 						end
 					end
@@ -33,9 +30,9 @@ return {
 				end
 				local Fields = GetResult:getFields()
 				
-				for _, Field in Fields do
-					for _, Arg in Fields:get(Field[1]).args do
-						Arg.defaultValue = Callback(Arg.type, Arg.defaultValue)
+				for _, field in Fields do
+					for _, arg in Fields:get(field[1]).args do
+						arg.defaultValue = Callback(arg.type, arg.defaultValue)
 					end
 				end
 			end

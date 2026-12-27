@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local Parent1 = Parent.Parent
 local NetworkingUserSettings = DependenciesModule.NetworkingUserSettings
@@ -28,16 +25,18 @@ return function(Callback)
 		end,
 		openLearnMoreLink = function()
 			-- upvalues: AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), Callback (copy), NavigateDownFunction (upval)
-			local Data = {
+			local config = {
 				detail = "https://en.help.roblox.com/hc/articles/7416652004884",
 				name = AppPage.GenericWebPage,
 				extraProps = { title = "" }
 			}
 			
 			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+				
+				return
 			else
-				Callback(NavigateDownFunction(Data, nil))
+				Callback(NavigateDownFunction(config, nil))
 			end
 		end,
 		showToast = function(ToastMessage)

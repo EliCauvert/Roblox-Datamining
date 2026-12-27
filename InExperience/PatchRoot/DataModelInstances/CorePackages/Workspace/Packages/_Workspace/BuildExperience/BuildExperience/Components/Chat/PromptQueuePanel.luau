@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 33.0ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -16,60 +13,39 @@ local View = FoundationModule.View
 
 local function noop() end
 
-local function oneLine(Text: string): string --[[ Line: 85 | Recovered 4 calls inlined by the compiler ]]
+local function _(Text: string): string
 	return (string.gsub(Text, "%s*\n%s*", " "))
 end
 
-local function rowLabel(Item): string --[[ Line: 90 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: oneLine (copy)
-	local OneLineResult: string = oneLine(Item.text)
-	local AttachmentCount = Item.attachmentCount or 0
+local _ = function(p1): string
+	local Replaced = string.gsub(p1.text, "%s*\n%s*", " ")
+	local AttachmentCount = p1.attachmentCount or 0
 	
-	return if string.match(OneLineResult, "^%s*$") == nil or not (AttachmentCount > 0) then OneLineResult elseif AttachmentCount == 1 then "1 attachment" else `{AttachmentCount} attachments`
+	return if string.match(Replaced, "^%s*$") == nil or AttachmentCount <= 0 then Replaced elseif AttachmentCount == 1 then "1 attachment" else `{AttachmentCount} attachments`
 end
 
-local function defaultMaxVisibleRows(): number --[[ Line: 100 | Recovered 1 call inlined by the compiler ]]
+local _ = function(): number
 	-- upvalues: UserInputService (copy)
 	local NoTouchEnabled: boolean = UserInputService.MouseEnabled and not UserInputService.TouchEnabled
 	
 	return if NoTouchEnabled then 8 else 5
 end
 
-local function isPointerStart(Input): boolean
+local _ = function(Input): boolean
 	return Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch
 end
 
 local function itemRow(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), View (copy), Menu (copy), oneLine (copy), rowLabel (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), View (copy), Menu (copy)
 	local Enums = FoundationModule.Enums
 	local Item = p1.item
 	local PromptQueuePanelName: string = `PromptQueuePanel.Item.{Item.id}`
 	local AttachmentCount = Item.attachmentCount or 0
 	local NoMatch = string.match(Item.text, "^%s*$") == nil
-	local RowLabelResult: string = rowLabel(Item)
-	local Element = if NoMatch and AttachmentCount > 0 then ReactModule.createElement(View, {
-		LayoutOrder = 2,
-		tag = "row align-y-center gap-xxsmall auto-xy",
-		testId = `{PromptQueuePanelName}.Attachments`
-	}, {
-		Icon = ReactModule.createElement(FoundationModule.Icon, {
-			LayoutOrder = 1,
-			name = Enums.IconName.Image,
-			size = Enums.IconSize.XSmall
-		}),
-		Count = ReactModule.createElement(FoundationModule.Text, {
-			LayoutOrder = 2,
-			tag = "auto-xy text-caption-medium content-muted",
-			Text = tostring(AttachmentCount),
-			testId = `{PromptQueuePanelName}.AttachmentCount`
-		})
-	}) else nil
-	local Element1 = if NoMatch or not (AttachmentCount > 0) then nil else ReactModule.createElement(FoundationModule.Icon, {
-		LayoutOrder = 0,
-		name = Enums.IconName.Image,
-		size = Enums.IconSize.XSmall
-	})
-	local Element2 = ReactModule.createElement(View, {
+	local Replaced = string.gsub(Item.text, "%s*\n%s*", " ")
+	local AttachmentCount1 = Item.attachmentCount or 0
+	local Replaced1: string = if string.match(Replaced, "^%s*$") == nil or AttachmentCount1 <= 0 then Replaced elseif AttachmentCount1 == 1 then "1 attachment" else `{AttachmentCount1} attachments`
+	local Element = ReactModule.createElement(View, {
 		LayoutOrder = 1,
 		tag = "row align-y-center gap-xsmall padding-x-medium",
 		ref = p1.anchorRef,
@@ -82,7 +58,11 @@ local function itemRow(p1)
 			Size = UDim2.new(0, 0, 0, 32),
 			testId = `{PromptQueuePanelName}.Body`
 		}, {
-			Leading = Element1,
+			Leading = if NoMatch or AttachmentCount <= 0 then nil else ReactModule.createElement(FoundationModule.Icon, {
+				LayoutOrder = 0,
+				name = Enums.IconName.Image,
+				size = Enums.IconSize.XSmall
+			}),
 			Text = if p1.isLoading then ReactModule.createElement(FoundationModule.Skeleton, {
 				LayoutOrder = 1,
 				Size = UDim2.new(0.6, 0, 0, 12),
@@ -90,12 +70,28 @@ local function itemRow(p1)
 				testId = `{PromptQueuePanelName}.Loading`
 			}) else ReactModule.createElement(FoundationModule.Text, {
 				LayoutOrder = 1,
-				Text = RowLabelResult,
+				Text = Replaced1,
 				tag = "fill auto-y text-body-small text-truncate-end text-align-x-left " .. (if p1.isBusy then "content-muted" else "content-default"),
 				testId = `{PromptQueuePanelName}.Text`
 			})
 		}),
-		Attachments = Element,
+		Attachments = if NoMatch and AttachmentCount > 0 then ReactModule.createElement(View, {
+			LayoutOrder = 2,
+			tag = "row align-y-center gap-xxsmall auto-xy",
+			testId = `{PromptQueuePanelName}.Attachments`
+		}, {
+			Icon = ReactModule.createElement(FoundationModule.Icon, {
+				LayoutOrder = 1,
+				name = Enums.IconName.Image,
+				size = Enums.IconSize.XSmall
+			}),
+			Count = ReactModule.createElement(FoundationModule.Text, {
+				LayoutOrder = 2,
+				tag = "auto-xy text-caption-medium content-muted",
+				Text = tostring(AttachmentCount),
+				testId = `{PromptQueuePanelName}.AttachmentCount`
+			})
+		}) else nil,
 		Actions = if p1.isHovered and not p1.isDragged and not p1.isBusy then ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			ZIndex = 3,
@@ -146,7 +142,7 @@ local function itemRow(p1)
 			end
 			local Current = p1.actionsRef.current
 			
-			if not (Current ~= nil and (Current.AbsolutePosition.X <= Input.Position.X and Input.Position.X <= Current.AbsolutePosition.X + Current.AbsoluteSize.X)) then
+			if Current == nil or (Current.AbsolutePosition.X > Input.Position.X or Input.Position.X > Current.AbsolutePosition.X + Current.AbsoluteSize.X) then
 				p1.onInputBegan(Input)
 			end
 		end,
@@ -157,7 +153,7 @@ local function itemRow(p1)
 			end
 		end
 	})
-	local Element3 = ReactModule.createElement(Menu, {
+	local Element1 = ReactModule.createElement(Menu, {
 		LayoutOrder = 2,
 		ref = p1.menuFocusRootRef,
 		testId = `--build-experience-menu-prompt-queue-item-{p2.item.id}`,
@@ -171,25 +167,21 @@ local function itemRow(p1)
 		size = Enums.InputSize.Medium
 	})
 	
-	if p1.dragTop == nil then
-		return ReactModule.createElement(View, {
-			LayoutOrder = p1.layoutOrder,
-			Size = UDim2.new(1, 0, 0, 32),
-			tag = if p1.isHeld then "radius-medium bg-shift-300" elseif p1.isPressed or p1.isMenuOpen then "radius-medium bg-shift-200" elseif p1.isHovered then "radius-medium bg-shift-100" else nil,
-			testId = PromptQueuePanelName
-		}, { Line = Element2, Surface = Frame, Menu = Element3 })
-	else
-		return ReactModule.createElement(View, {
-			Position = UDim2.fromOffset(0, p1.dragTop),
-			Size = UDim2.new(1, 0, 0, 32),
-			ZIndex = if p1.isDragged then 10 else 1,
-			tag = if p1.isDragged then "radius-medium bg-shift-300" else nil,
-			testId = PromptQueuePanelName
-		}, { Line = Element2, Surface = Frame, Menu = Element3 })
-	end
+	return if p1.dragTop == nil then ReactModule.createElement(View, {
+		LayoutOrder = p1.layoutOrder,
+		Size = UDim2.new(1, 0, 0, 32),
+		tag = if p1.isHeld then "radius-medium bg-shift-300" elseif p1.isPressed or p1.isMenuOpen then "radius-medium bg-shift-200" elseif p1.isHovered then "radius-medium bg-shift-100" else nil,
+		testId = PromptQueuePanelName
+	}, { Line = Element, Surface = Frame, Menu = Element1 }) else ReactModule.createElement(View, {
+		Position = UDim2.fromOffset(0, p1.dragTop),
+		Size = UDim2.new(1, 0, 0, 32),
+		ZIndex = if p1.isDragged then 10 else 1,
+		tag = if p1.isDragged then "radius-medium bg-shift-300" else nil,
+		testId = PromptQueuePanelName
+	}, { Line = Element, Surface = Frame, Menu = Element1 })
 end
 
-local function menuItemsOf(IsNotIsPending, Enabled, IsDisabled, Enabled1)
+local function menuItemsOf(IsNotIsPending, p1, IsDisabled, p2)
 	-- upvalues: FoundationModule (copy)
 	local List = {}
 	
@@ -200,7 +192,7 @@ local function menuItemsOf(IsNotIsPending, Enabled, IsDisabled, Enabled1)
 			icon = FoundationModule.Enums.IconName.CircleArrowUp
 		})
 	end
-	if Enabled then
+	if p1 then
 		table.insert(List, {
 			id = "edit",
 			text = "Edit",
@@ -208,7 +200,7 @@ local function menuItemsOf(IsNotIsPending, Enabled, IsDisabled, Enabled1)
 			isDisabled = IsDisabled
 		})
 	end
-	if Enabled1 then
+	if p2 then
 		table.insert(List, {
 			id = "remove",
 			text = "Remove",
@@ -218,102 +210,89 @@ local function menuItemsOf(IsNotIsPending, Enabled, IsDisabled, Enabled1)
 	return List
 end
 
-local function isHeaderLoadingOf(Busy, IsOpen, Item): boolean --[[ Line: 370 | Recovered 1 call inlined by the compiler ]]
-	return Busy ~= nil and (not IsOpen and (Item ~= nil and Busy.itemId == Item.id))
+local _ = function(p1, p2, p3): boolean
+	return p1 ~= nil and (not p2 and (p3 ~= nil and p1.itemId == p3.id))
 end
 
-local function headerTextOf(IsOpen, HasPaused, Item): string --[[ Line: 375 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: oneLine (copy), rowLabel (copy)
-	if IsOpen then
-		return if HasPaused then "Tasks (Paused)" else "Tasks"
-	elseif Item == nil then
+local _ = function(p1, p2, p3): string
+	if p1 then
+		return if p2 then "Tasks (Paused)" else "Tasks"
+	elseif p3 == nil then
 		return ""
 	else
-		return rowLabel(Item)
+		local Replaced = string.gsub(p3.text, "%s*\n%s*", " ")
+		local AttachmentCount = p3.attachmentCount or 0
+		
+		return if string.match(Replaced, "^%s*$") == nil or AttachmentCount <= 0 then Replaced elseif AttachmentCount == 1 then "1 attachment" else `{AttachmentCount} attachments`
 	end
 end
 
 local function headerLabelNode(p1)
 	-- upvalues: ReactModule (copy), FoundationModule (copy)
-	if p1.notice ~= nil then
-		return ReactModule.createElement(FoundationModule.Text, {
-			LayoutOrder = 1,
-			tag = "fill auto-y text-truncate-end text-align-x-left text-body-small content-muted",
-			testId = "PromptQueuePanel.Notice",
-			Text = p1.notice
-		})
-	elseif p1.isLoading then
-		return ReactModule.createElement(FoundationModule.Skeleton, {
-			LayoutOrder = 1,
-			testId = "PromptQueuePanel.Header.Loading",
-			Size = UDim2.new(0.6, 0, 0, 12),
-			radius = FoundationModule.Enums.Radius.Small
-		})
-	else
-		return ReactModule.createElement(FoundationModule.Text, {
-			LayoutOrder = 1,
-			testId = "PromptQueuePanel.Header",
-			Text = p1.text,
-			tag = "fill auto-y text-truncate-end text-align-x-left " .. (if p1.isOpen then "text-title-small content-emphasis" else "text-body-small content-default")
-		})
-	end
+	return if p1.notice == nil then if p1.isLoading then ReactModule.createElement(FoundationModule.Skeleton, {
+		LayoutOrder = 1,
+		testId = "PromptQueuePanel.Header.Loading",
+		Size = UDim2.new(0.6, 0, 0, 12),
+		radius = FoundationModule.Enums.Radius.Small
+	}) else ReactModule.createElement(FoundationModule.Text, {
+		LayoutOrder = 1,
+		testId = "PromptQueuePanel.Header",
+		Text = p1.text,
+		tag = "fill auto-y text-truncate-end text-align-x-left " .. (if p1.isOpen then "text-title-small content-emphasis" else "text-body-small content-default")
+	}) else ReactModule.createElement(FoundationModule.Text, {
+		LayoutOrder = 1,
+		tag = "fill auto-y text-truncate-end text-align-x-left text-body-small content-muted",
+		testId = "PromptQueuePanel.Notice",
+		Text = p1.notice
+	})
 end
 
 local function trailingNode(p1)
 	-- upvalues: FoundationModule (copy), ReactModule (copy), View (copy)
 	local Enums = FoundationModule.Enums
 	
-	if p1.isPaused then
-		if p1.onResume == nil then
-			return ReactModule.createElement(FoundationModule.Text, {
-				LayoutOrder = 2,
-				Text = "Paused",
-				tag = "auto-xy text-caption-medium content-muted",
-				testId = "PromptQueuePanel.PausedLabel"
-			})
-		else
-			return ReactModule.createElement(View, {
-				LayoutOrder = 2,
-				tag = "auto-xy row align-y-center",
-				testId = "PromptQueuePanel.Resume",
-				onActivated = if p1.isBusy then nil else p1.onResume
-			}, {
-				Label = if p1.busy == nil or p1.busy.kind ~= "resume" then ReactModule.createElement(FoundationModule.Text, {
-					Text = "Resume",
-					testId = "PromptQueuePanel.Resume.Label",
-					tag = "auto-xy text-title-small " .. (if p1.isBusy then "content-muted" else "content-emphasis")
-				}) else ReactModule.createElement(FoundationModule.Skeleton, {
-					testId = "PromptQueuePanel.Resume.Loading",
-					Size = UDim2.fromOffset(48, 12),
-					radius = Enums.Radius.Small
-				})
-			})
-		end
-	elseif p1.isDispatching then
-		return ReactModule.createElement(FoundationModule.Skeleton, {
-			LayoutOrder = 2,
-			testId = "PromptQueuePanel.Count.Loading",
-			Size = UDim2.fromOffset(40, 12),
+	return if p1.isPaused then if p1.onResume == nil then ReactModule.createElement(FoundationModule.Text, {
+		LayoutOrder = 2,
+		Text = "Paused",
+		tag = "auto-xy text-caption-medium content-muted",
+		testId = "PromptQueuePanel.PausedLabel"
+	}) else ReactModule.createElement(View, {
+		LayoutOrder = 2,
+		tag = "auto-xy row align-y-center",
+		testId = "PromptQueuePanel.Resume",
+		onActivated = if p1.isBusy then nil else p1.onResume
+	}, {
+		Label = if p1.busy == nil or p1.busy.kind ~= "resume" then ReactModule.createElement(FoundationModule.Text, {
+			Text = "Resume",
+			testId = "PromptQueuePanel.Resume.Label",
+			tag = "auto-xy text-title-small " .. (if p1.isBusy then "content-muted" else "content-emphasis")
+		}) else ReactModule.createElement(FoundationModule.Skeleton, {
+			testId = "PromptQueuePanel.Resume.Loading",
+			Size = UDim2.fromOffset(48, 12),
 			radius = Enums.Radius.Small
 		})
-	else
-		return ReactModule.createElement(FoundationModule.Text, {
-			LayoutOrder = 2,
-			tag = "auto-xy text-caption-medium content-muted",
-			testId = "PromptQueuePanel.Count",
-			Text = p1.countLabel
-		})
-	end
+	}) elseif p1.isDispatching then ReactModule.createElement(FoundationModule.Skeleton, {
+		LayoutOrder = 2,
+		testId = "PromptQueuePanel.Count.Loading",
+		Size = UDim2.fromOffset(40, 12),
+		radius = Enums.Radius.Small
+	}) else ReactModule.createElement(FoundationModule.Text, {
+		LayoutOrder = 2,
+		tag = "auto-xy text-caption-medium content-muted",
+		testId = "PromptQueuePanel.Count",
+		Text = p1.countLabel
+	})
 end
 
 return function(Frame: Frame)
-	-- upvalues: FoundationModule (copy), UserInputService (copy), ReactModule (copy), UseMeasurableRefFunction (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), PromptQueueDragModule (copy), menuItemsOf (copy), itemRow (copy), trailingNode (copy), View (copy), headerLabelNode (copy), noop (copy), defaultMaxVisibleRows (copy), oneLine (copy), isHeaderLoadingOf (copy), rowLabel (copy), headerTextOf (copy)
+	-- upvalues: FoundationModule (copy), UserInputService (copy), ReactModule (copy), UseMeasurableRefFunction (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy), PromptQueueDragModule (copy), menuItemsOf (copy), itemRow (copy), trailingNode (copy), View (copy), headerLabelNode (copy), noop (copy)
 	local PromptQueue = Frame.promptQueue
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local MaxVisibleRows = Frame.maxVisibleRows
 	
 	if not MaxVisibleRows then
-		MaxVisibleRows = defaultMaxVisibleRows()
+		local NoTouchEnabled: boolean = UserInputService.MouseEnabled and not UserInputService.TouchEnabled
+		MaxVisibleRows = if NoTouchEnabled then 8 else 5
 	end
 	local XXSmall = UseTokensResult.Gap.XXSmall
 	local NewMaxVisibleRows = 32 * MaxVisibleRows + XXSmall * (MaxVisibleRows - 1)
@@ -326,13 +305,13 @@ return function(Frame: Frame)
 	local UseRefResult = ReactModule.useRef(false)
 	local UseRefResult1 = ReactModule.useRef(0)
 	
-	local function setMenuItemId(ItemId) --[[ Line: 489 | Recovered 1 call inlined by the compiler ]]
+	local function _(p1)
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStateResult2_4 (copy)
-		if ItemId == nil and UseRefResult.current then
+		if p1 == nil and UseRefResult.current then
 			UseRefResult1.current = os.clock()
 		end
-		UseRefResult.current = ItemId ~= nil
-		UseStateResult2_4(ItemId)
+		UseRefResult.current = p1 ~= nil
+		UseStateResult2_4(p1)
 	end
 	
 	local UseStateResult6, UseStateResult2_5 = ReactModule.useState(nil)
@@ -358,21 +337,21 @@ return function(Frame: Frame)
 	local UseRefResult7 = ReactModule.useRef(nil)
 	local UseRefResult8 = ReactModule.useRef({})
 	local UseRefResult9 = ReactModule.useRef({})
-	local Items = {}
-	local Current = {}
-	local A = 0
+	local List = {}
+	local List1 = {}
+	local v1 = 0
 	
-	for i, Item in PromptQueue.items do
-		table.insert(Items, Item)
-		table.insert(Current, Item.id)
+	for i, item in PromptQueue.items do
+		table.insert(List, item)
+		table.insert(List1, item.id)
 		
-		if Item.isPinned == true then
-			A = i
+		if item.isPinned == true then
+			v1 = i
 		end
 	end
-	local Joined = table.concat(Current, ",")
-	local UseRefResult10 = ReactModule.useRef(Current)
-	UseRefResult10.current = Current
+	local Joined = table.concat(List1, ",")
+	local UseRefResult10 = ReactModule.useRef(List1)
+	UseRefResult10.current = List1
 	local UseRefResult11 = ReactModule.useRef(OnMove)
 	UseRefResult11.current = OnMove
 	local UseRefResult12 = ReactModule.useRef(false)
@@ -380,7 +359,7 @@ return function(Frame: Frame)
 	UseRefResult13.current = PromptQueue.busy ~= nil
 	UseRefResult12.current = PromptQueue.onSteer ~= nil or PromptQueue.onEdit ~= nil or PromptQueue.onRemove ~= nil
 	
-	local function endPress() --[[ Line: 541 | Recovered 4 calls inlined by the compiler ]]
+	local function endPress()
 		-- upvalues: UseRefResult6 (copy), UseRefResult5 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult4 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseStateResult2_5 (copy), UseStateResult2_3 (copy)
 		UseRefResult6.current += 1
 		UseRefResult5.current = nil
@@ -394,16 +373,32 @@ return function(Frame: Frame)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult2 (copy), PromptQueueDragModule (upval), UseRefResult10 (copy), UseRefResult6 (copy), UseRefResult5 (copy), UseRefResult3 (copy), UseRefResult4 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseStateResult2_5 (copy), UseStateResult2_3 (copy), UseStateResult5 (copy), UseRefResult (copy), UseRefResult1 (copy), UseStateResult2_4 (copy), endPress (copy)
+		-- upvalues: UseRefResult2 (copy), PromptQueueDragModule (upval), UseRefResult10 (copy), UseRefResult6 (copy), UseRefResult5 (copy), UseRefResult3 (copy), UseRefResult4 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseStateResult2_5 (copy), UseStateResult2_3 (copy), UseStateResult5 (copy), UseRefResult (copy), UseRefResult1 (copy), UseStateResult2_4 (copy)
 		local Current = UseRefResult2.current
 		
 		if Current ~= nil and not PromptQueueDragModule.matchesList(Current, UseRefResult10.current) then
-			endPress()
+			UseRefResult6.current += 1
+			UseRefResult5.current = nil
+			UseRefResult2.current = nil
+			UseRefResult3.current = nil
+			UseRefResult4.current = false
+			UseStateResult2_1(nil)
+			UseStateResult2_2(false)
+			UseStateResult2_5(nil)
+			UseStateResult2_3(nil)
 		end
 		local Current1 = UseRefResult5.current
 		
 		if Current1 ~= nil and not table.find(UseRefResult10.current, Current1.itemId) then
-			endPress()
+			UseRefResult6.current += 1
+			UseRefResult5.current = nil
+			UseRefResult2.current = nil
+			UseRefResult3.current = nil
+			UseRefResult4.current = false
+			UseStateResult2_1(nil)
+			UseStateResult2_2(false)
+			UseStateResult2_5(nil)
+			UseStateResult2_3(nil)
 		end
 		if UseStateResult5 ~= nil and not table.find(UseRefResult10.current, UseStateResult5) then
 			if UseRefResult.current then
@@ -415,19 +410,21 @@ return function(Frame: Frame)
 	end, { Joined, UseStateResult5 })
 	
 	local function beginDrag(ItemId, Input)
-		-- upvalues: UseRefResult11 (copy), UseRefResult2 (copy), UseRefResult10 (copy), PromptQueueDragModule (upval), XXSmall (copy), A (ref), UseRefResult3 (copy), UseRefResult4 (copy)
+		-- upvalues: UseRefResult11 (copy), UseRefResult2 (copy), UseRefResult10 (copy), PromptQueueDragModule (upval), XXSmall (copy), v1 (ref), UseRefResult3 (copy), UseRefResult4 (copy)
 		if UseRefResult11.current == nil or UseRefResult2.current ~= nil then return end
-		local T = {}
+		local t = {}
 		
 		for i = 1, #UseRefResult10.current do
-			T[i] = 32
+			t[i] = 32
 		end
-		local StartDragResult = PromptQueueDragModule.startDrag(UseRefResult10.current, T, XXSmall, ItemId, Input.Position.Y, A + 1)
+		local StartDragResult = PromptQueueDragModule.startDrag(UseRefResult10.current, t, XXSmall, ItemId, Input.Position.Y, v1 + 1)
 		
 		if StartDragResult ~= nil then
 			UseRefResult2.current = StartDragResult
 			UseRefResult3.current = Input
 			UseRefResult4.current = false
+			
+			return
 		end
 	end
 	
@@ -478,10 +475,10 @@ return function(Frame: Frame)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UserInputService (upval), UseRefResult5 (copy), UseRefResult6 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult4 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseStateResult2_5 (copy), UseStateResult2_3 (copy), PromptQueueDragModule (upval), UseRefResult7 (copy), UseRefResult11 (copy), UseRefResult10 (copy), UseRefResult12 (copy), UseRefResult8 (copy), UseMeasurableRefResult (copy), UseStateResult2_6 (copy), UseRefResult (copy), UseRefResult1 (copy), UseStateResult2_4 (copy), endPress (copy), setMenuItemId (copy)
+		-- upvalues: UserInputService (upval), UseRefResult5 (copy), UseRefResult6 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult4 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseStateResult2_5 (copy), UseStateResult2_3 (copy), PromptQueueDragModule (upval), UseRefResult7 (copy), UseRefResult11 (copy), UseRefResult10 (copy), UseRefResult12 (copy), UseRefResult8 (copy), UseMeasurableRefResult (copy), UseStateResult2_6 (copy), UseRefResult (copy), UseRefResult1 (copy), UseStateResult2_4 (copy), endPress (copy)
 		local List = {}
 		table.insert(List, UserInputService.InputChanged:Connect(function(Input)
-			-- upvalues: UseRefResult5 (upval), UseRefResult6 (upval), UseRefResult2 (upval), UseRefResult3 (upval), UseRefResult4 (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), UseStateResult2_5 (upval), UseStateResult2_3 (upval), PromptQueueDragModule (upval), endPress (upval)
+			-- upvalues: UseRefResult5 (upval), UseRefResult6 (upval), UseRefResult2 (upval), UseRefResult3 (upval), UseRefResult4 (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), UseStateResult2_5 (upval), UseStateResult2_3 (upval), PromptQueueDragModule (upval)
 			local Current = UseRefResult5.current
 			
 			if Current == nil then return end
@@ -501,12 +498,22 @@ return function(Frame: Frame)
 				local MoveDragResult = PromptQueueDragModule.moveDrag(Current1, Y)
 				UseRefResult2.current = MoveDragResult
 				UseStateResult2_1(MoveDragResult)
+				
+				return
 			elseif math.abs(Y - Current.startY) >= 6 then
-				endPress()
+				UseRefResult6.current += 1
+				UseRefResult5.current = nil
+				UseRefResult2.current = nil
+				UseRefResult3.current = nil
+				UseRefResult4.current = false
+				UseStateResult2_1(nil)
+				UseStateResult2_2(false)
+				UseStateResult2_5(nil)
+				UseStateResult2_3(nil)
 			end
 		end))
 		table.insert(List, UserInputService.InputEnded:Connect(function(Input)
-			-- upvalues: UseRefResult5 (upval), UseRefResult4 (upval), UseRefResult7 (upval), PromptQueueDragModule (upval), UseRefResult2 (upval), UseRefResult11 (upval), UseRefResult10 (upval), UseRefResult6 (upval), UseRefResult3 (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), UseStateResult2_5 (upval), UseStateResult2_3 (upval), UseRefResult12 (upval), UseRefResult8 (upval), UseMeasurableRefResult (upval), UseStateResult2_6 (upval), UseRefResult (upval), UseRefResult1 (upval), UseStateResult2_4 (upval), setMenuItemId (upval), endPress (upval)
+			-- upvalues: UseRefResult5 (upval), UseRefResult4 (upval), UseRefResult7 (upval), PromptQueueDragModule (upval), UseRefResult2 (upval), UseRefResult11 (upval), UseRefResult10 (upval), UseRefResult6 (upval), UseRefResult3 (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), UseStateResult2_5 (upval), UseStateResult2_3 (upval), UseRefResult12 (upval), UseRefResult8 (upval), UseMeasurableRefResult (upval), UseStateResult2_6 (upval), UseRefResult (upval), UseRefResult1 (upval), UseStateResult2_4 (upval)
 			local Current = UseRefResult5.current
 			
 			if Current == nil then return end
@@ -528,7 +535,15 @@ return function(Frame: Frame)
 			end
 			local IsUserInputTypeMatch1 = Current.input.UserInputType == Enum.UserInputType.Touch
 			local ItemId = if Current1 or IsUserInputStateMatch then nil else Current.itemId
-			endPress()
+			UseRefResult6.current += 1
+			UseRefResult5.current = nil
+			UseRefResult2.current = nil
+			UseRefResult3.current = nil
+			UseRefResult4.current = false
+			UseStateResult2_1(nil)
+			UseStateResult2_2(false)
+			UseStateResult2_5(nil)
+			UseStateResult2_3(nil)
 			
 			if ItemId ~= nil and IsUserInputTypeMatch1 and UseRefResult12.current then
 				local CurrentEntry = UseRefResult8.current[ItemId]
@@ -537,11 +552,15 @@ return function(Frame: Frame)
 				if Current4 ~= nil then
 					local X: number = Current4.AbsolutePosition.X
 					local X1: number = Current4.AbsoluteSize.X
-					local ClampedX = math.clamp(Input.Position.X, X, X + X1)
-					UseMeasurableRefResult.current:SetPosition(Vector2.new(ClampedX, Current4.AbsolutePosition.Y + Current4.AbsoluteSize.Y))
-					UseStateResult2_6(X + X1 / 2 < ClampedX)
+					local ClampedValue = math.clamp(Input.Position.X, X, X + X1)
+					UseMeasurableRefResult.current:SetPosition(Vector2.new(ClampedValue, Current4.AbsolutePosition.Y + Current4.AbsoluteSize.Y))
+					UseStateResult2_6(X + X1 / 2 < ClampedValue)
 				end
-				setMenuItemId(ItemId)
+				if ItemId == nil and UseRefResult.current then
+					UseRefResult1.current = os.clock()
+				end
+				UseRefResult.current = ItemId ~= nil
+				UseStateResult2_4(ItemId)
 			end
 		end))
 		table.insert(List, UserInputService.WindowFocusReleased:Connect(endPress))
@@ -565,16 +584,16 @@ return function(Frame: Frame)
 	end
 	local Busy = PromptQueue.busy
 	local HasBusy = Busy ~= nil
-	local UseStateResult8 = if UseStateResult1 == nil or not PromptQueueDragModule.matchesList(UseStateResult1, Current) then nil else UseStateResult1
+	local UseStateResult8 = if UseStateResult1 == nil or not PromptQueueDragModule.matchesList(UseStateResult1, List1) then nil else UseStateResult1
 	local DragLayout = if UseStateResult8 == nil then nil else PromptQueueDragModule.computeDragLayout(UseStateResult8.heights, UseStateResult8.gap, UseStateResult8.draggedIndex, UseStateResult8.targetIndex, UseStateResult8.draggedTop)
 	local OnEditFunction = PromptQueue.onEdit
 	local OnSteerFunction = PromptQueue.onSteer
 	local HasPaused = PromptQueue.paused ~= nil
-	local T = {}
+	local t = {}
 	
-	for LayoutOrder, Item1 in Items do
-		local Id = Item1.id
-		local IsNotIsPending: boolean = OnSteerFunction ~= nil and (Item1.isPinned ~= true and Item1.isPending ~= true)
+	for LayoutOrder, Item in List do
+		local Id = Item.id
+		local IsNotIsPending: boolean = OnSteerFunction ~= nil and (Item.isPinned ~= true and Item.isPending ~= true)
 		local OnRemoveFunction = PromptQueue.onRemove
 		local MenuItemsOfResult = menuItemsOf(IsNotIsPending, OnEditFunction ~= nil, PromptQueue.isEditDisabled == true, OnRemoveFunction ~= nil)
 		
@@ -597,11 +616,11 @@ return function(Frame: Frame)
 			CurrentEntry1 = { current = nil }
 			UseRefResult9.current[Id] = CurrentEntry1
 		end
-		T[`Item-{Id}`] = itemRow({
+		t[`Item-{Id}`] = itemRow({
 			anchorRef = CurrentEntry,
 			actionsRef = CurrentEntry1,
 			layoutOrder = LayoutOrder,
-			item = Item1,
+			item = Item,
 			isEditDisabled = PromptQueue.isEditDisabled == true,
 			isBusy = HasBusy,
 			isLoading = Busy ~= nil and Busy.itemId == Id,
@@ -684,9 +703,19 @@ return function(Frame: Frame)
 		name = if UseStateResult then Enums.IconName.ChevronSmallDown else Enums.IconName.ChevronSmallUp,
 		size = Enums.IconSize.XSmall
 	})
-	local Item2 = PromptQueue.items[1]
-	local IsHeaderLoadingOf: boolean = isHeaderLoadingOf(Busy, UseStateResult, Item2)
-	local HeaderTextOfResult: string = headerTextOf(UseStateResult, HasPaused, Item2)
+	local Item1 = PromptQueue.items[1]
+	local IsItemIdMatch: boolean = Busy ~= nil and (not UseStateResult and (Item1 ~= nil and Busy.itemId == Item1.id))
+	local Replaced1 = nil
+	
+	if UseStateResult then
+		Replaced1 = if HasPaused then "Tasks (Paused)" else "Tasks"
+	elseif Item1 == nil then
+		Replaced1 = ""
+	else
+		local Replaced = string.gsub(Item1.text, "%s*\n%s*", " ")
+		local AttachmentCount = Item1.attachmentCount or 0
+		Replaced1 = if string.match(Replaced, "^%s*$") == nil or AttachmentCount <= 0 then Replaced elseif AttachmentCount == 1 then "1 attachment" else `{AttachmentCount} attachments`
+	end
 	local TrailingNodeResult = trailingNode({
 		isPaused = HasPaused,
 		isDispatching = IsIsDispatching,
@@ -704,17 +733,17 @@ return function(Frame: Frame)
 	}, {
 		Label = headerLabelNode({
 			notice = Notice,
-			isLoading = IsHeaderLoadingOf,
-			text = HeaderTextOfResult,
+			isLoading = IsItemIdMatch,
+			text = Replaced1,
 			isOpen = UseStateResult
 		}),
 		Count = TrailingNodeResult,
 		Chevron = Element
 	})
-	local Data = { Header = if NoNotice then nil else Element1 }
+	local config = { Header = if NoNotice then nil else Element1 }
 	
 	if CountItems == 0 then
-		Data.Dispatching = ReactModule.createElement(View, {
+		config.Dispatching = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "row align-y-center padding-x-medium",
 			testId = "PromptQueuePanel.Dispatching",
@@ -728,9 +757,9 @@ return function(Frame: Frame)
 		})
 	end
 	if (UseStateResult or NoNotice) and CountItems > 0 then
-		local TotalHeight: number = PromptQueueDragModule.computeTotalHeight(table.create(#Current, 32), XXSmall)
+		local TotalHeight: number = PromptQueueDragModule.computeTotalHeight(table.create(#List1, 32), XXSmall)
 		local IsNewMaxVisibleRowsBelow = NewMaxVisibleRows < TotalHeight
-		Data.Scroller = ReactModule.createElement("ScrollingFrame", {
+		config.Scroller = ReactModule.createElement("ScrollingFrame", {
 			LayoutOrder = 2,
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
@@ -747,38 +776,34 @@ return function(Frame: Frame)
 				ref = UseRefResult7,
 				Size = UDim2.new(1, 0, 0, TotalHeight),
 				tag = if UseStateResult8 == nil then "col gap-xxsmall" else nil
-			}, T)
+			}, t)
 		})
 	end
-	if Frame.opensUpward == true then
-		return ReactModule.createElement(View, {
-			testId = "PromptQueuePanel",
-			LayoutOrder = Frame.LayoutOrder,
-			Size = UDim2.new(1, 0, 0, 32 + UseTokensResult.Padding.XXSmall * 2),
-			ZIndex = if UseStateResult then 2 else 1
-		}, {
-			List = ReactModule.createElement(View, {
-				tag = "col size-full-0 auto-y padding-y-xxsmall radius-large stroke-standard stroke-default bg-surface-100",
-				testId = "PromptQueuePanel.List",
-				AnchorPoint = Vector2.new(0, 1),
-				Position = UDim2.fromScale(0, 1),
-				onActivated = noop,
-				stateLayer = {
-					affordance = FoundationModule.Enums.StateLayerAffordance.None
-				}
-			}, Data)
-		})
-	else
-		return ReactModule.createElement(View, {
-			tag = "col gap-xsmall size-full-0 auto-y",
-			testId = "PromptQueuePanel",
-			LayoutOrder = Frame.LayoutOrder
-		}, {
-			List = ReactModule.createElement(View, {
-				LayoutOrder = 1,
-				tag = "col size-full-0 auto-y padding-y-xxsmall radius-large stroke-standard stroke-default",
-				testId = "PromptQueuePanel.List"
-			}, Data)
-		})
-	end
+	return if Frame.opensUpward == true then ReactModule.createElement(View, {
+		testId = "PromptQueuePanel",
+		LayoutOrder = Frame.LayoutOrder,
+		Size = UDim2.new(1, 0, 0, 32 + UseTokensResult.Padding.XXSmall * 2),
+		ZIndex = if UseStateResult then 2 else 1
+	}, {
+		List = ReactModule.createElement(View, {
+			tag = "col size-full-0 auto-y padding-y-xxsmall radius-large stroke-standard stroke-default bg-surface-100",
+			testId = "PromptQueuePanel.List",
+			AnchorPoint = Vector2.new(0, 1),
+			Position = UDim2.fromScale(0, 1),
+			onActivated = noop,
+			stateLayer = {
+				affordance = FoundationModule.Enums.StateLayerAffordance.None
+			}
+		}, config)
+	}) else ReactModule.createElement(View, {
+		tag = "col gap-xsmall size-full-0 auto-y",
+		testId = "PromptQueuePanel",
+		LayoutOrder = Frame.LayoutOrder
+	}, {
+		List = ReactModule.createElement(View, {
+			LayoutOrder = 1,
+			tag = "col size-full-0 auto-y padding-y-xxsmall radius-large stroke-standard stroke-default",
+			testId = "PromptQueuePanel.List"
+		}, config)
+	})
 end

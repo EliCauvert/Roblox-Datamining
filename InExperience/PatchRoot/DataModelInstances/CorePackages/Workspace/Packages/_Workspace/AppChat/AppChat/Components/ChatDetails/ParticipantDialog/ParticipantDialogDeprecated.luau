@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local UIBloxModule = require(Parent.UIBlox)
@@ -13,7 +10,7 @@ local UseTelemetryModule = require(AppChat.Telemetry.useTelemetry)
 local ChatDetailsTelemetryEventsModule = require(AppChat.Components.ChatDetails.ChatDetailsTelemetryEvents)
 local ChatDialogTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatDialogTelemetryLayer)
 local ModalBottomSheet = UIBloxModule.ModalBottomSheet
-local Data = {
+local config = {
 	conversationId = nil,
 	participantId = nil,
 	showRemoveUserButton = false,
@@ -47,8 +44,8 @@ local Data = {
 }
 
 function ParticipantDialogDeprecated(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseTelemetryModule (copy), ChatDialogTelemetryLayerModule (copy), LoggerModule (copy), ChatDetailsTelemetryEventsModule (copy), ReactModule (copy), ModalBottomSheet (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTelemetryModule (copy), ChatDialogTelemetryLayerModule (copy), LoggerModule (copy), ChatDetailsTelemetryEventsModule (copy), ReactModule (copy), ModalBottomSheet (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTelemetryModuleResult = UseTelemetryModule(ChatDialogTelemetryLayerModule.Context)
 	local ConversationId = JoinResult.conversationId
 	local ParticipantId = JoinResult.participantId
@@ -56,7 +53,7 @@ function ParticipantDialogDeprecated(p1)
 	local OnDismiss = JoinResult.onDismiss or function() end
 	local List = {}
 	
-	local function insertAction(Text, p2, p3)
+	local function _(Text, p2, p3)
 		-- upvalues: List (copy)
 		table.insert(List, {
 			text = Text,

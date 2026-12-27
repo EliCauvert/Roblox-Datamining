@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)

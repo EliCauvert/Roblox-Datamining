@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
 local BuildSduiRequestHeadersModule = require(SduiSharedUtilities.buildSduiRequestHeaders)
 local FFlagSduiMrRouterHeadersModule = require(SduiSharedUtilities.Flags.FFlagSduiMrRouterHeaders)
 
-local function deadlineRejection(p1)
+local function _(p1)
 	return {
 		stats = {},
 		statusMessage = `SDUI request exceeded its {p1}s deadline`
@@ -28,15 +25,13 @@ return function(p1)
 	local OnMessage: (any) -> () = if Delivery.mode == "streaming" then Delivery.onMessage else nil
 	
 	if OnMessage ~= nil and DeadlineSec ~= nil then
-		local Callback = OnMessage
-		
 		OnMessage = function(p2)
-			-- upvalues: Flag (ref), Callback (copy)
+			-- upvalues: Flag (ref), OnMessage (copy)
 			Flag = true
-			Callback(p2)
+			OnMessage(p2)
 		end
 	end
-	local Request = HttpClientModule.createRequest({
+	local v1 = HttpClientModule.asPromise((HttpClientModule.createRequest({
 		networkImpl = Network,
 		method = p1.method,
 		url = p1.url,
@@ -53,29 +48,22 @@ return function(p1)
 		analyticsKey = p1.analyticsKey,
 		onMessage = OnMessage,
 		priority = p1.priority
-	})
-	local v1 = HttpClientModule.asPromise(Request):catch(function(Err)
+	}))):catch(function(Err)
 		-- upvalues: PromiseModule (upval)
 		return PromiseModule.reject(Err.response or { stats = {}, statusMessage = Err.errorMessage })
 	end)
 	
-	if DeadlineSec == nil then
-		return v1
-	elseif Delivery.mode == "streaming" then
-		return PromiseModule.race({
-			PromiseModule.delay(DeadlineSec):andThen(function()
-				-- upvalues: Flag (ref), v1 (copy), PromiseModule (upval), DeadlineSec (copy)
-				return if Flag then v1 else PromiseModule.reject({
-					stats = {},
-					statusMessage = `SDUI request exceeded its {DeadlineSec}s deadline`
-				})
-			end),
-			v1
-		})
-	else
-		return v1:timeout(DeadlineSec, {
-			stats = {},
-			statusMessage = `SDUI request exceeded its {DeadlineSec}s deadline`
-		})
-	end
+	return if DeadlineSec == nil then v1 elseif Delivery.mode == "streaming" then PromiseModule.race({
+		PromiseModule.delay(DeadlineSec):andThen(function()
+			-- upvalues: Flag (ref), v1 (copy), PromiseModule (upval), DeadlineSec (copy)
+			return if Flag then v1 else PromiseModule.reject({
+				stats = {},
+				statusMessage = `SDUI request exceeded its {DeadlineSec}s deadline`
+			})
+		end),
+		v1
+	}) else v1:timeout(DeadlineSec, {
+		stats = {},
+		statusMessage = `SDUI request exceeded its {DeadlineSec}s deadline`
+	})
 end

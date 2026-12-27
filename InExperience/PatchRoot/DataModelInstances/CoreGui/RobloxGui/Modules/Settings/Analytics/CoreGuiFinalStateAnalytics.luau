@@ -1,38 +1,35 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local StarterGui = game:GetService("StarterGui")
+﻿local StarterGui = game:GetService("StarterGui")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local EventStream = require(game:GetService("CorePackages").Workspace.Packages.Analytics).AnalyticsReporters.EventStream
-local Module = {}
-Module.__index = Module
+local CoreGuiFinalStateAnalyticsModule = {}
+CoreGuiFinalStateAnalyticsModule.__index = CoreGuiFinalStateAnalyticsModule
 
-function Module.new()
-	-- upvalues: EventStream (copy), RbxAnalyticsService (copy), Module (copy)
-	local Data = { evenStream = EventStream.new(RbxAnalyticsService) }
-	setmetatable(Data, Module)
+function CoreGuiFinalStateAnalyticsModule.new()
+	-- upvalues: EventStream (copy), RbxAnalyticsService (copy), CoreGuiFinalStateAnalyticsModule (copy)
+	local config = { evenStream = EventStream.new(RbxAnalyticsService) }
+	setmetatable(config, CoreGuiFinalStateAnalyticsModule)
 	
-	return Data
+	return config
 end
 
-function Module:sendCoreGuiFinalAnalytic()
+function CoreGuiFinalStateAnalyticsModule:sendCoreGuiFinalAnalytic()
 	-- upvalues: RbxAnalyticsService (copy), StarterGui (copy)
-	local Data = {
+	local config = {
 		placeid = tostring(game.PlaceId),
 		universeid = tostring(game.GameId),
 		sessionid = RbxAnalyticsService:GetSessionId()
 	}
 	
-	for _, EnumItem in Enum.CoreGuiType:GetEnumItems() do
-		Data[EnumItem.Name] = tostring(StarterGui:GetCoreGuiEnabled(EnumItem))
+	for _, enumItem in Enum.CoreGuiType:GetEnumItems() do
+		config[enumItem.Name] = tostring(StarterGui:GetCoreGuiEnabled(enumItem))
 	end
 	local Text = ""
 	pcall(function()
 		-- upvalues: Text (ref), StarterGui (upval)
 		Text = tostring(StarterGui:GetCore("ResetButtonCallback"))
 	end)
-	Data.ResetButtonCallback = Text
-	self.evenStream:sendEventDeferred("core_gui_final_state", "core_gui_final_state", Data)
+	config.ResetButtonCallback = Text
+	self.evenStream:sendEventDeferred("core_gui_final_state", "core_gui_final_state", config)
 end
 
-return Module
+return CoreGuiFinalStateAnalyticsModule

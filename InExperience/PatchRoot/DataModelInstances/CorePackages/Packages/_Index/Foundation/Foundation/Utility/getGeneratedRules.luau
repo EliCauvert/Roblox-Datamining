@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Enums.ColorMode)
 local DeviceModule = require(Foundation.Enums.Device)
 local FlagsModule = require(Foundation.Utility.Flags)
 local FontNameModule = require(Foundation.Enums.FontName)
 local ThemeNameModule = require(Foundation.Enums.ThemeName)
 local TypographyVariantsModule = require(Foundation.Generated.StyleRules.TypographyVariants)
-local Methods = {
+local config = {
 	Common = function()
 		-- upvalues: Foundation (copy)
 		return require(Foundation.Generated.StyleRules.CommonAttribute)
@@ -22,7 +19,7 @@ local Methods = {
 		return require(Foundation.Generated.StyleRules.DesktopAttribute)
 	end
 }
-local Map = {
+local config1 = {
 	[ThemeNameModule.Christmas2026] = {
 		Dark = function()
 			-- upvalues: Foundation (copy)
@@ -215,7 +212,7 @@ local Map = {
 	}
 }
 local BuilderSans = FontNameModule.BuilderSans
-local Map1 = {
+local config2 = {
 	[FontNameModule.BuilderSans] = {
 		Desktop = function()
 			-- upvalues: Foundation (copy)
@@ -239,31 +236,31 @@ local Map1 = {
 }
 
 return function(p1, p2, Console)
-	-- upvalues: ThemeNameModule (copy), Methods (copy), Map (copy), DeviceModule (copy), FlagsModule (copy), TypographyVariantsModule (copy), BuilderSans (copy), Map1 (copy)
-	local p3 = p1 or ThemeNameModule.Default
-	local CommonResult = Methods.Common()
-	local v1 = (Map[p3] or Map[ThemeNameModule.Default])[p2]()
-	local Tbl = if Console == DeviceModule.Console and not FlagsModule.FoundationDisableTokenScaling then Methods[DeviceModule.Console]() else Methods[DeviceModule.Desktop]()
+	-- upvalues: ThemeNameModule (copy), config (copy), config1 (copy), DeviceModule (copy), FlagsModule (copy), TypographyVariantsModule (copy), BuilderSans (copy), config2 (copy)
+	local P0 = p1 or ThemeNameModule.Default
+	local CommonResult = config.Common()
+	local v1 = (config1[P0] or config1[ThemeNameModule.Default])[p2]()
+	local Tbl = if Console == DeviceModule.Console and not FlagsModule.FoundationDisableTokenScaling then config[DeviceModule.Console]() else config[DeviceModule.Desktop]()
 	
 	if not v1 or not Tbl or not CommonResult then
 		return {}
 	end
 	local Copy = table.clone(Tbl)
 	
-	for i, Value in CommonResult do
-		Copy[i] = Value
+	for i, value in CommonResult do
+		Copy[i] = value
 	end
-	for i1, Value1 in v1 do
-		Copy[i1] = Value1
+	for i1, value1 in v1 do
+		Copy[i1] = value1
 	end
-	local Entry = (Map1[TypographyVariantsModule[p3] or BuilderSans] or Map1[BuilderSans])[if Console == DeviceModule.Console and not FlagsModule.FoundationDisableTokenScaling then DeviceModule.Console else DeviceModule.Desktop]
+	local Entry = (config2[TypographyVariantsModule[P0] or BuilderSans] or config2[BuilderSans])[if Console == DeviceModule.Console and not FlagsModule.FoundationDisableTokenScaling then DeviceModule.Console else DeviceModule.Desktop]
 	
 	if Entry then
 		local EntryResult = Entry()
 		
 		if EntryResult then
-			for i2, Value2 in EntryResult do
-				Copy[i2] = Value2
+			for i2, value2 in EntryResult do
+				Copy[i2] = value2
 			end
 		end
 	end

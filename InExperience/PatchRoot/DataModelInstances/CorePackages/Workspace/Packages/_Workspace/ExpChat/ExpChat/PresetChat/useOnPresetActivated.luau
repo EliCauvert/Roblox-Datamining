@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local TextChatService = game:GetService("TextChatService")
+﻿local TextChatService = game:GetService("TextChatService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ExpChatSharedModule = require(Parent.ExpChatShared)
@@ -14,7 +11,7 @@ local FFlagExpChatPresetTrayDismissAnalyticsModule = require(ExpChat.Flags.FFlag
 local FIntPresetChatCooldownLuaMsRatio = ExpChatSharedModule.Flags.FIntPresetChatCooldownLuaMs / 1000
 local UseOnPresetActivated = ExpChatSharedModule.Logger:new("ExpChat/PresetChat/useOnPresetActivated")
 
-local function getRBXGeneralChannel() --[[ Line: 31 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: TextChatService (copy)
 	local RBXGeneral = TextChatService:FindFirstChild("RBXGeneral", true)
 	
@@ -22,13 +19,13 @@ local function getRBXGeneralChannel() --[[ Line: 31 | Recovered 1 call inlined b
 end
 
 return function(p1)
-	-- upvalues: GetPresetChatStoreModule (copy), ReactModule (copy), FFlagExpChatPresetTrayDismissAnalyticsModule (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (copy), FIntPresetChatCooldownLuaMsRatio (copy), SendPresetModule (copy), UseOnPresetActivated (copy), TextChatService (copy), FFlagExpChatUniverseChatPresetEnabledModule (copy), getRBXGeneralChannel (copy)
+	-- upvalues: GetPresetChatStoreModule (copy), ReactModule (copy), FFlagExpChatPresetTrayDismissAnalyticsModule (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (copy), FIntPresetChatCooldownLuaMsRatio (copy), SendPresetModule (copy), UseOnPresetActivated (copy), TextChatService (copy), FFlagExpChatUniverseChatPresetEnabledModule (copy)
 	local PresetChatStoreModule = GetPresetChatStoreModule(false)
 	local TextChannel = p1.textChannel
 	local ClosePresetTrayFunction = p1.closePresetTray
 	
 	return ReactModule.useCallback(function(PresetId)
-		-- upvalues: FFlagExpChatPresetTrayDismissAnalyticsModule (upval), PresetChatStoreModule (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (upval), FIntPresetChatCooldownLuaMsRatio (upval), SendPresetModule (upval), TextChannel (copy), UseOnPresetActivated (upval), ClosePresetTrayFunction (copy), TextChatService (upval), FFlagExpChatUniverseChatPresetEnabledModule (upval), getRBXGeneralChannel (upval)
+		-- upvalues: FFlagExpChatPresetTrayDismissAnalyticsModule (upval), PresetChatStoreModule (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (upval), FIntPresetChatCooldownLuaMsRatio (upval), SendPresetModule (upval), TextChannel (copy), UseOnPresetActivated (upval), ClosePresetTrayFunction (copy), TextChatService (upval), FFlagExpChatUniverseChatPresetEnabledModule (upval)
 		if FFlagExpChatPresetTrayDismissAnalyticsModule and PresetChatStoreModule.getIsTrayOpen(false) then
 			PresetChatStoreModule.incrementPresetClickCount(PresetId)
 		end
@@ -49,11 +46,14 @@ return function(p1)
 				PresetChatStoreModule.incrementPresetClickCount(PresetId)
 			end
 			ClosePresetTrayFunction()
+			
+			return
 		else
 			local TextChannel1 = TextChannel
 			
 			if TextChannel1 ~= nil and TextChannel1.Name ~= "RBXGeneral" then
-				TextChannel1 = getRBXGeneralChannel()
+				local RBXGeneral = TextChatService:FindFirstChild("RBXGeneral", true)
+				TextChannel1 = if RBXGeneral and RBXGeneral:IsA("TextChannel") then RBXGeneral else nil
 			end
 			PresetChatStoreModule.setPresetCooldownEndsAt(os.clock() + FIntPresetChatCooldownLuaMsRatio)
 			

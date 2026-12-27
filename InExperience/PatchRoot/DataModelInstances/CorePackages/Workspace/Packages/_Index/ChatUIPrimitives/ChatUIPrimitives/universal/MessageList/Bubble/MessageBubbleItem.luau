@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -24,14 +21,14 @@ local MessageRenderedContextModule = require(script.Parent.Parent.MessageRendere
 local FFlagExpChatMessageListScrollParityModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListScrollParity)
 local FFlagExpChatMessageListFinishIntervalsModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListFinishIntervals)
 local WithMessageContentModule = require(script.Parent.Parent.Parent.ContentKinds.withMessageContent)
-local Data = {
+local config = {
 	plainText = WithMessageContentModule(require(script.Parent.Parent.Parent.ContentKinds.PlainText.PlainTextBubble), require(script.Parent.Parent.Parent.ContentKinds.PlainText.PlainTextContentModel).getDetail),
 	preset = WithMessageContentModule(require(script.Parent.Parent.Parent.ContentKinds.Preset.PresetBubble), require(script.Parent.Parent.Parent.ContentKinds.Preset.PresetContentModel).getDetail),
 	emoji = WithMessageContentModule(require(script.Parent.Parent.Parent.ContentKinds.Emoji.EmojiBubble), require(script.Parent.Parent.Parent.ContentKinds.Emoji.EmojiContentModel).getDetail)
 }
 
 return function(p1)
-	-- upvalues: UseMessageBubbleViewModelModule (copy), FFlagExpChatMessageListFinishIntervalsModule (copy), ReactModule (copy), MessageRenderedContextModule (copy), FFlagExpChatMessageListScrollParityModule (copy), UseFinishMessageRenderIntervalsModule (copy), FoundationModule (copy), SizingModule (copy), CreateNextOrderFunction (copy), GetBubbleToneModule (copy), Data (copy), ReplyQuoteModule (copy), BubbleUsernameModule (copy), BubbleViewModule (copy), FFlagExpChatMessageAvatarAdornmentModule (copy), MessageAvatarModule (copy), BubbleAvatarModule (copy), BubbleStyleContextModule (copy), FinishMessageRenderIntervalsModule (copy)
+	-- upvalues: UseMessageBubbleViewModelModule (copy), FFlagExpChatMessageListFinishIntervalsModule (copy), ReactModule (copy), MessageRenderedContextModule (copy), FFlagExpChatMessageListScrollParityModule (copy), UseFinishMessageRenderIntervalsModule (copy), FoundationModule (copy), SizingModule (copy), CreateNextOrderFunction (copy), GetBubbleToneModule (copy), config (copy), ReplyQuoteModule (copy), BubbleUsernameModule (copy), BubbleViewModule (copy), FFlagExpChatMessageAvatarAdornmentModule (copy), MessageAvatarModule (copy), BubbleAvatarModule (copy), BubbleStyleContextModule (copy), FinishMessageRenderIntervalsModule (copy)
 	local UseMessageBubbleViewModelModuleResult = UseMessageBubbleViewModelModule(p1.itemSignal)
 	local UseContextResult = if FFlagExpChatMessageListFinishIntervalsModule then ReactModule.useContext(MessageRenderedContextModule) else nil
 	
@@ -58,12 +55,12 @@ return function(p1)
 	})
 	local Elements = {}
 	
-	for LayoutOrder, Content in UseMessageBubbleViewModelModuleResult.contents do
-		local Entry = Data[Content.kind]
+	for LayoutOrder, content in UseMessageBubbleViewModelModuleResult.contents do
+		local Entry = config[content.kind]
 		
 		if Entry then
 			Elements["content" .. LayoutOrder] = ReactModule.createElement(Entry, {
-				getContent = Content.getContent,
+				getContent = content.getContent,
 				getMessageId = UseMessageBubbleViewModelModuleResult.getMessageId,
 				LayoutOrder = LayoutOrder
 			})
@@ -72,10 +69,10 @@ return function(p1)
 	local IsRight = UseMessageBubbleViewModelModuleResult.alignment == "right"
 	local IsFirst = UseMessageBubbleViewModelModuleResult.groupPosition.isFirst
 	local NextOrder1 = CreateNextOrderFunction()
-	local T = {}
+	local t = {}
 	
 	if UseMessageBubbleViewModelModuleResult.replyText ~= nil then
-		T.Reply = ReactModule.createElement(ReplyQuoteModule.Bubble, {
+		t.Reply = ReactModule.createElement(ReplyQuoteModule.Bubble, {
 			text = UseMessageBubbleViewModelModuleResult.replyText,
 			label = UseMessageBubbleViewModelModuleResult.replyLabel,
 			isObservingUser = UseMessageBubbleViewModelModuleResult.isObservingUser,
@@ -83,23 +80,23 @@ return function(p1)
 		})
 	end
 	if UseMessageBubbleViewModelModuleResult.showUsername then
-		T.Username = ReactModule.createElement(BubbleUsernameModule, {
+		t.Username = ReactModule.createElement(BubbleUsernameModule, {
 			testId = "bubble-username",
 			getIdentity = UseMessageBubbleViewModelModuleResult.getIdentity,
 			LayoutOrder = NextOrder1()
 		})
 	end
-	T.Bubble = ReactModule.createElement(BubbleViewModule, {
+	t.Bubble = ReactModule.createElement(BubbleViewModule, {
 		testId = "message-bubble",
 		backgroundStyle = UseMemoResult.backgroundStyle,
 		cornerRadii = UseMessageBubbleViewModelModuleResult.cornerRadii,
 		LayoutOrder = NextOrder1()
 	}, Elements)
-	local T1 = {}
+	local t1 = {}
 	
 	if not UseMessageBubbleViewModelModuleResult.isObservingUser then
 		if FFlagExpChatMessageAvatarAdornmentModule then
-			T1.Avatar = ReactModule.createElement(MessageAvatarModule, {
+			t1.Avatar = ReactModule.createElement(MessageAvatarModule, {
 				testId = "bubble-avatar",
 				getIdentity = UseMessageBubbleViewModelModuleResult.getIdentity,
 				visible = UseMessageBubbleViewModelModuleResult.showAvatar,
@@ -107,7 +104,7 @@ return function(p1)
 				LayoutOrder = NextOrder()
 			})
 		else
-			T1.Avatar = ReactModule.createElement(BubbleAvatarModule, {
+			t1.Avatar = ReactModule.createElement(BubbleAvatarModule, {
 				testId = "bubble-avatar",
 				getIdentity = UseMessageBubbleViewModelModuleResult.getIdentity,
 				visible = UseMessageBubbleViewModelModuleResult.showAvatar,
@@ -115,13 +112,13 @@ return function(p1)
 			})
 		end
 	end
-	T1.Stack = ReactModule.createElement(FoundationModule.View, {
+	t1.Stack = ReactModule.createElement(FoundationModule.View, {
 		tag = {
 			["col align-x-right gap-xxsmall auto-xy"] = IsRight,
 			["col align-x-left gap-xxsmall auto-xy"] = not IsRight
 		},
 		LayoutOrder = NextOrder()
-	}, T)
+	}, t)
 	
 	return ReactModule.createElement(BubbleStyleContextModule.Context.Provider, { value = UseMemoResult.style }, {
 		Row = ReactModule.createElement(FoundationModule.View, {
@@ -135,7 +132,7 @@ return function(p1)
 				["padding-top-small"] = IsFirst,
 				["padding-top-xxsmall"] = not IsFirst
 			}
-		}, T1),
+		}, t1),
 		Finish = if FFlagExpChatMessageListFinishIntervalsModule and (FFlagExpChatMessageListScrollParityModule or UseContextResult ~= nil) then ReactModule.createElement(FinishMessageRenderIntervalsModule, { itemSignal = p1.itemSignal }) else nil
 	})
 end

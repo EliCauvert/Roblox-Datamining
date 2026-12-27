@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local PeopleService = script:FindFirstAncestor("PeopleService")
+﻿local PeopleService = script:FindFirstAncestor("PeopleService")
 local Parent = PeopleService.Parent
 local Players = game:GetService("Players")
 local SignalsModule = require(Parent.Signals)
@@ -11,50 +8,50 @@ local PeopleBlockingModalManagerModule = require(PeopleService.Integration.Peopl
 local PeopleAnalyticsManagerModule = require(PeopleService.Analytics.PeopleAnalyticsManager)
 local GetFFlagAddPeoplePageCardLayoutFunction = require(PeopleService.Flags).GetFFlagAddPeoplePageCardLayout
 
-local function createPeopleBlockStatusStore()
+return ((function()
 	-- upvalues: SignalsModule (copy), BlockingUtilityModule (copy), PeopleBlockingModalManagerModule (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), ConstantsModule (copy), Players (copy), PeopleAnalyticsManagerModule (copy)
-	local T = {}
+	local t = {}
 	local Connection = nil
 	
 	local function onBlockStatusChanged(p1, p2)
-		-- upvalues: T (ref)
-		if T[p1] then
-			T[p1].setter(p2)
+		-- upvalues: t (ref)
+		if t[p1] then
+			t[p1].setter(p2)
 		end
 	end
 	
-	local function initializeBlockStatusListener()
+	local function _()
 		-- upvalues: BlockingUtilityModule (upval), Connection (ref), onBlockStatusChanged (copy)
 		Connection = BlockingUtilityModule:GetBlockedStatusChangedEvent():Connect(onBlockStatusChanged)
 	end
 	
 	local function cleanup()
-		-- upvalues: Connection (ref), T (ref)
+		-- upvalues: Connection (ref), t (ref)
 		if Connection then
 			Connection:Disconnect()
 			Connection = nil
 		end
-		T = {}
+		t = {}
 	end
 	
 	Connection = BlockingUtilityModule:GetBlockedStatusChangedEvent():Connect(onBlockStatusChanged)
 	
 	return {
 		getPlayerBlockStatus = function(Key)
-			-- upvalues: SignalsModule (upval), T (ref), BlockingUtilityModule (upval)
+			-- upvalues: SignalsModule (upval), t (ref), BlockingUtilityModule (upval)
 			if not Key then
 				return SignalsModule.createSignal(false)
-			elseif T[Key] then
-				return T[Key].getter
+			elseif t[Key] then
+				return t[Key].getter
 			else
 				local Signal, Signal2 = SignalsModule.createSignal((BlockingUtilityModule:IsPlayerBlockedByUserId(Key)))
-				T[Key] = { getter = Signal, setter = Signal2 }
+				t[Key] = { getter = Signal, setter = Signal2 }
 				
 				return Signal
 			end
 		end,
 		unblockPlayer = function(Player: Player, p1)
-			-- upvalues: BlockingUtilityModule (upval), Players (upval), PeopleAnalyticsManagerModule (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), T (ref)
+			-- upvalues: BlockingUtilityModule (upval), Players (upval), PeopleAnalyticsManagerModule (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), t (ref)
 			if not Player then return end
 			if BlockingUtilityModule:UnblockPlayerAsync(Player) then
 				local LocalPlayer = Players.LocalPlayer
@@ -62,18 +59,18 @@ local function createPeopleBlockStatusStore()
 				if LocalPlayer then
 					PeopleAnalyticsManagerModule:trackUnblockUser(Player.UserId, LocalPlayer.UserId, if GetFFlagAddPeoplePageCardLayoutFunction() then p1 else nil)
 				end
-				if T[Player.UserId] then
-					T[Player.UserId].setter(false)
+				if t[Player.UserId] then
+					t[Player.UserId].setter(false)
 				end
 			end
 		end,
 		blockPlayer = function(Player: Player, p1)
-			-- upvalues: T (ref), PeopleBlockingModalManagerModule (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), ConstantsModule (upval)
+			-- upvalues: t (ref), PeopleBlockingModalManagerModule (upval), GetFFlagAddPeoplePageCardLayoutFunction (upval), ConstantsModule (upval)
 			local OpenModalResult = PeopleBlockingModalManagerModule.openModal(Player, if GetFFlagAddPeoplePageCardLayoutFunction() then p1 else ConstantsModule.ANALYTICS.IN_GAME_MENU_NAME, {
 				onBlockingSuccess = function()
-					-- upvalues: T (upval), Player (copy)
-					if T[Player.UserId] then
-						T[Player.UserId].setter(true)
+					-- upvalues: t (upval), Player (copy)
+					if t[Player.UserId] then
+						t[Player.UserId].setter(true)
 					end
 				end
 			})
@@ -86,6 +83,4 @@ local function createPeopleBlockStatusStore()
 		end,
 		cleanup = cleanup
 	}
-end
-
-return (createPeopleBlockStatusStore())
+end)())

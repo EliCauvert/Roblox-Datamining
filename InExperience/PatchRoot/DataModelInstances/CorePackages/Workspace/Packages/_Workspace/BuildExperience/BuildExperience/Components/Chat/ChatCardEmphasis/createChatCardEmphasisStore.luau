@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
+﻿local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
 local _ = require(script.Parent.ChatCardEmphasisPositionContext)
 
 local function outranks(p1, p2): boolean
@@ -22,7 +19,7 @@ return function()
 	return {
 		register = function(p1, Priority, MessageOrder, p2)
 			-- upvalues: Signal2 (copy)
-			local Data = {
+			local config = {
 				priority = Priority,
 				order = MessageOrder,
 				position = p2 or {
@@ -32,9 +29,9 @@ return function()
 				}
 			}
 			Signal2(function(Tbl)
-				-- upvalues: p1 (copy), Data (copy)
+				-- upvalues: p1 (copy), config (copy)
 				local Copy = table.clone(Tbl)
-				Copy[p1] = Data
+				Copy[p1] = config
 				
 				return Copy
 			end)
@@ -58,10 +55,10 @@ return function()
 			local v1 = nil
 			local v2 = nil
 			
-			for i, Value in Signal(p1) do
-				if v2 == nil or outranks(Value, v2) then
+			for i, value in Signal(p1) do
+				if v2 == nil or outranks(value, v2) then
 					v1 = i
-					v2 = Value
+					v2 = value
 				end
 			end
 			return v1

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
@@ -51,16 +48,16 @@ local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationE
 local View = FoundationModule.View
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
-local function getSnapPoints(p1)
+local function _(p1)
 	return if p1.showsOnlyComposer then nil else p1.snapPoints
 end
 
-local function getIsContentReversed(p1): boolean --[[ Line: 135 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1): boolean
 	return not p1.showsOnlyComposer
 end
 
@@ -99,7 +96,7 @@ local function ChatSheetContent(p1)
 end
 
 return function(p1)
-	-- upvalues: Sheet (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseTokensFunction (copy), ReactModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), ReactUtilsModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), FFlagBuildExperienceModelPickerModule (copy), BuyMoreRobuxCardModule (copy), AnswerFormContainerModule (copy), ChatConstantsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildExperienceLibrary (copy), ChatActionsModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), DialogSize (copy), ChatSheetContent (copy), BuildPillMenuPageHostModule (copy), FFlagBuildExperienceInGameShell (copy), BuildPillMenuPortalModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), ChatSessionTelemetryGranularityContextModule (copy), ChatCardEmphasisProviderModule (copy), getIsContentReversed (copy)
+	-- upvalues: Sheet (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseTokensFunction (copy), ReactModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), ReactUtilsModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), FFlagBuildExperienceModelPickerModule (copy), BuyMoreRobuxCardModule (copy), AnswerFormContainerModule (copy), ChatConstantsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildExperienceLibrary (copy), ChatActionsModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), DialogSize (copy), ChatSheetContent (copy), BuildPillMenuPageHostModule (copy), FFlagBuildExperienceInGameShell (copy), BuildPillMenuPortalModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), ChatSessionTelemetryGranularityContextModule (copy), ChatCardEmphasisProviderModule (copy)
 	local HasAnswerForm = p1.answerForm ~= nil
 	local SheetComponent = p1.sheetComponent or Sheet
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -111,10 +108,10 @@ return function(p1)
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule then
 		local OnCloseFunction = p1.onClose
-		local UseFocusRootResult = UseFocusRootFunction({
+		UseComposedRefResult = ReactUtilsModule.useComposedRef(UseStateResult2, (UseFocusRootFunction({
 			isAutoFocusRoot = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventMap = Map,
+			eventMap = EventMap,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCloseFunction (copy)
 				return {
@@ -128,8 +125,7 @@ return function(p1)
 				}
 			end, { OnCloseFunction }),
 			isFocusable = p1.isOpen
-		})
-		UseComposedRefResult = ReactUtilsModule.useComposedRef(UseStateResult2, UseFocusRootResult)
+		})))
 	end
 	local ChatMessageListModuleResult = ChatMessageListModule({
 		messages = p1.messages,
@@ -235,7 +231,7 @@ return function(p1)
 			sheet = UseStateResult,
 			onFramesChanged = p1.onFramesChanged,
 			key = if FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule and p1.showsOnlyComposer then "ComposerOnlyContent" else nil,
-			isReversed = if FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule then getIsContentReversed(p1) else nil
+			isReversed = if FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule then not p1.showsOnlyComposer else nil
 		}, {
 			MessageList = if FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule and p1.showsOnlyComposer then nil else Element1
 		}),

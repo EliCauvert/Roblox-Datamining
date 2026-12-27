@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -10,11 +7,11 @@ local UseSignalStateFunction = SignalsReactModule.useSignalState
 
 return function(p1)
 	-- upvalues: GetBuildUserHistoryStoreModule (copy), ReactModule (copy), UseSignalStateFunction (copy)
-	local p2 = p1 or GetBuildUserHistoryStoreModule()
+	local P0 = p1 or GetBuildUserHistoryStoreModule()
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy)
-		p2.refresh()
-	end, { p2 })
+		-- upvalues: P0 (copy)
+		P0.refresh()
+	end, { P0 })
 	
-	return UseSignalStateFunction(p2.getIsNewBuildUser)
+	return UseSignalStateFunction(P0.getIsNewBuildUser)
 end

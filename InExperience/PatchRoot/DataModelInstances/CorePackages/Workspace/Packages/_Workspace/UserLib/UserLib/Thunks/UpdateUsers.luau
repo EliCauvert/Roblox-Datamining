@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local UserLib = script:FindFirstAncestor("UserLib")
+﻿local UserLib = script:FindFirstAncestor("UserLib")
 local Parent = UserLib.Parent
 local UserModule = require(UserLib.Models.User)
 local AddUsersModule = require(UserLib.Actions.AddUsers)
@@ -13,35 +10,37 @@ return function(p1)
 	return function(p2)
 		-- upvalues: p1 (copy), UserModule (upval), AddUsersModule (upval), FFlagRemoveUnusedFriendCountRoduxSlice (upval), SetFriendCountFunction (upval)
 		local Total = 0
-		local T = {}
+		local t = {}
 		
-		for _, Value in pairs(p1) do
+		for _, value in pairs(p1) do
 			local Flag = false
-			local Id = Value.id
-			local IsFriend = Value.isFriend
-			local A = 0
+			local Id = value.id
+			local IsFriend = value.isFriend
+			local Amount = 0
 			assert(typeof(IsFriend) == "boolean", "Expected isFriend to be a string")
 			local User = p2:getState().Users[Id]
 			
 			if User then
-				if not UserModule.compare(User, Value) then
+				local CompareResult = UserModule.compare(User, value)
+				
+				if not CompareResult then
 					Flag = true
-					
-					if User.isFriend ~= IsFriend then
-						A = if IsFriend then 1 else -1
-					end
+					CompareResult = User.isFriend == IsFriend
+				end
+				if not CompareResult then
+					Amount = if IsFriend then 1 else -1
 				end
 			else
 				Flag = true
-				A = if IsFriend then 1 else 0
+				Amount = if IsFriend then 1 else 0
 			end
 			if Flag then
-				Total += A
-				T[Id] = Value
+				Total += Amount
+				t[Id] = value
 			end
 		end
-		if next(T) then
-			p2:dispatch(AddUsersModule(T))
+		if next(t) then
+			p2:dispatch(AddUsersModule(t))
 		end
 		if not FFlagRemoveUnusedFriendCountRoduxSlice and Total ~= 0 then
 			p2:dispatch(SetFriendCountFunction(p2:getState().FriendCount + Total))

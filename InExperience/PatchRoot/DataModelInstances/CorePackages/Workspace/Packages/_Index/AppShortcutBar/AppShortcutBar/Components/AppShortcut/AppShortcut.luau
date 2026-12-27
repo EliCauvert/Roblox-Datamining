@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local AppShortcutBar = script:FindFirstAncestor("AppShortcutBar")
+﻿local AppShortcutBar = script:FindFirstAncestor("AppShortcutBar")
 local Parent = AppShortcutBar.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -20,12 +17,12 @@ local IconWithHoldAnimationModule = require(script.Parent.IconWithHoldAnimation)
 local FFlagShortcutBarPlatformGamepadIcons = require(AppShortcutBar.Flags).FFlagShortcutBarPlatformGamepadIcons
 local ShortcutUseDispatchSyntheticEvent = game:DefineFastFlag("ShortcutUseDispatchSyntheticEvent", false)
 
-local function getKeyLabelsWidth(Icon, p1): number --[[ Line: 26 | Recovered 1 call inlined by the compiler ]]
+local function _(List, p1): number
 	-- upvalues: KeyLabelUtilities (copy)
 	local NewKeyLabelWidth = 0
 	
-	for _, Value in Icon do
-		NewKeyLabelWidth += KeyLabelUtilities.getKeyLabelWidth(Value, p1)
+	for _, value in List do
+		NewKeyLabelWidth += KeyLabelUtilities.getKeyLabelWidth(value, p1)
 	end
 	return NewKeyLabelWidth
 end
@@ -45,6 +42,8 @@ local function useOnShortcutActivated(Item)
 					KeyCode = Item.inputKeyCode,
 					UserInputType = Enum.UserInputType.None
 				})
+				
+				return
 			else
 				UseDispatchSyntheticEventResult(Item.eventName, UseContextResult.focusedGuiObject:getValue(), {
 					immediateDispatch = true,
@@ -82,6 +81,8 @@ local function useOnShortcutActivated(Item)
 						KeyCode = Item.inputKeyCode,
 						UserInputState = Enum.UserInputState.End
 					}, false)
+					
+					return
 				end
 			end
 		end, { UseContextResult1, Item.inputKeyCode, Item.eventName }))
@@ -89,7 +90,7 @@ local function useOnShortcutActivated(Item)
 end
 
 function AppShortcut(p2)
-	-- upvalues: UseStyleFunction (copy), UseTokensFunction (copy), KeyLabelUtilities (copy), ReactModule (copy), GetTextSizeFunction (copy), KeyLabel (copy), IconWithHoldAnimationModule (copy), FFlagShortcutBarPlatformGamepadIcons (copy), Image (copy), Icon (copy), useOnShortcutActivated (copy), Shortcut (copy), StateLayer (copy), getKeyLabelsWidth (copy)
+	-- upvalues: UseStyleFunction (copy), UseTokensFunction (copy), KeyLabelUtilities (copy), ReactModule (copy), GetTextSizeFunction (copy), KeyLabel (copy), IconWithHoldAnimationModule (copy), FFlagShortcutBarPlatformGamepadIcons (copy), Image (copy), Icon (copy), useOnShortcutActivated (copy), Shortcut (copy), StateLayer (copy)
 	local LayoutOrder = p2.layoutOrder
 	local Item = p2.item
 	local UseStyleResult = UseStyleFunction()
@@ -103,7 +104,12 @@ function AppShortcut(p2)
 		SizeRatio1 = UseTokensResult.Size.Size_1300 / 2
 	elseif IsTable then
 		local UseStyleResultFont = UseStyleResult.Font
-		SizeRatio = getKeyLabelsWidth(Item.icon, UseStyleResultFont)
+		local NewKeyLabelWidth = 0
+		
+		for _, value in Item.icon do
+			NewKeyLabelWidth += KeyLabelUtilities.getKeyLabelWidth(value, UseStyleResultFont)
+		end
+		SizeRatio = NewKeyLabelWidth
 		SizeRatio1 = UseTokensResult.Size.Size_900
 	else
 		SizeRatio = UseTokensResult.Size.Size_600
@@ -113,18 +119,14 @@ function AppShortcut(p2)
 		-- upvalues: UseTokensResult (copy), GetTextSizeFunction (upval), Item (copy), SizeRatio (ref)
 		local LabelMedium = UseTokensResult.Typography.LabelMedium
 		
-		return UDim2.new(0, SizeRatio + UseTokensResult.Gap.XSmall + GetTextSizeFunction(Item.text, math.floor(LabelMedium.FontSize), LabelMedium.Font, Vector2.new(math.huge, math.huge), { addTemporaryPadding = false }).X, 1, 0)
+		return UDim2.new(0, SizeRatio + UseTokensResult.Gap.XSmall + GetTextSizeFunction(Item.text, math.floor(LabelMedium.FontSize), LabelMedium.Font, Vector2.new(1e999, 1e999), { addTemporaryPadding = false }).X, 1, 0)
 	end, { UseTokensResult, SizeRatio, Item.text })
-	local UseMemoResult1 = ReactModule.useMemo(function(): UDim2
-		-- upvalues: UseMemoResult (copy), UseTokensResult (copy)
-		return UseMemoResult + UDim2.fromOffset(UseTokensResult.Size.Size_100 * 2, 0)
-	end, { UseMemoResult, UseTokensResult })
-	local UseMemoResult2 = ReactModule.useMemo(function()
+	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: IsTable (copy), ReactModule (upval), Item (copy), KeyLabel (upval)
 		if not IsTable then
 			return nil
 		end
-		local Data = {
+		local config = {
 			ListLayout = ReactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -133,49 +135,14 @@ function AppShortcut(p2)
 		}
 		
 		for LayoutOrder, KeyCode in Item.icon do
-			Data["KeyLabel_" .. tostring(LayoutOrder)] = ReactModule.createElement(KeyLabel, {
+			config["KeyLabel_" .. tostring(LayoutOrder)] = ReactModule.createElement(KeyLabel, {
 				iconThemeKey = "IconEmphasis",
 				LayoutOrder = LayoutOrder,
 				keyCode = KeyCode
 			})
 		end
-		return Data
+		return config
 	end, { IsTable, Item.icon, UseTokensResult })
-	local UseResult = ReactModule.useCallback(function(p3)
-		-- upvalues: Item (copy), ReactModule (upval), IconWithHoldAnimationModule (upval), SizeRatio (ref), SizeRatio1 (ref), UseTokensResult (copy), IsTable (copy), UseMemoResult2 (copy), FFlagShortcutBarPlatformGamepadIcons (upval), Image (upval), Icon (upval)
-		if Item.hasProgress then
-			return ReactModule.createElement(IconWithHoldAnimationModule, {
-				layoutOrder = p3.layoutOrder,
-				size = UDim2.fromOffset(SizeRatio, SizeRatio1),
-				progress = Item.progress,
-				icon = Item.icon,
-				iconSize = UseTokensResult.Size.Size_900 / 2
-			})
-		else
-			return ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				LayoutOrder = p3.layoutOrder,
-				Size = UDim2.fromOffset(SizeRatio, SizeRatio1)
-			}, if IsTable then UseMemoResult2 elseif FFlagShortcutBarPlatformGamepadIcons and Item.isPlatformIcon then {
-				Icon = ReactModule.createElement(Image, {
-					tag = "size-full",
-					Image = Item.icon,
-					imageStyle = UseTokensResult.Color.Content.Default
-				})
-			} else {
-				Icon = ReactModule.createElement(Icon, {
-					name = Item.icon,
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.fromScale(0.5, 0.5)
-				})
-			})
-		end
-	end, {
-		Item.hasProgress, Item.progress, Item.icon,
-		if FFlagShortcutBarPlatformGamepadIcons then Item.isPlatformIcon else nil,
-		if FFlagShortcutBarPlatformGamepadIcons then UseTokensResult else nil,
-		SizeRatio, SizeRatio1, IsTable, UseMemoResult2, UseTokensResult.Size.Size_900
-	})
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -195,14 +162,47 @@ function AppShortcut(p2)
 				labelTextSize = UseTokensResult.Typography.LabelMedium.FontSize,
 				labelColorStyle = UseTokensResult.Color.Label,
 				labelFontStyle = UseTokensResult.Typography.LabelMedium,
-				renderIcon = UseResult
+				renderIcon = ReactModule.useCallback(function(p3)
+					-- upvalues: Item (copy), ReactModule (upval), IconWithHoldAnimationModule (upval), SizeRatio (ref), SizeRatio1 (ref), UseTokensResult (copy), IsTable (copy), UseMemoResult1 (copy), FFlagShortcutBarPlatformGamepadIcons (upval), Image (upval), Icon (upval)
+					return if Item.hasProgress then ReactModule.createElement(IconWithHoldAnimationModule, {
+						layoutOrder = p3.layoutOrder,
+						size = UDim2.fromOffset(SizeRatio, SizeRatio1),
+						progress = Item.progress,
+						icon = Item.icon,
+						iconSize = UseTokensResult.Size.Size_900 / 2
+					}) else ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						LayoutOrder = p3.layoutOrder,
+						Size = UDim2.fromOffset(SizeRatio, SizeRatio1)
+					}, if IsTable then UseMemoResult1 elseif FFlagShortcutBarPlatformGamepadIcons and Item.isPlatformIcon then {
+						Icon = ReactModule.createElement(Image, {
+							tag = "size-full",
+							Image = Item.icon,
+							imageStyle = UseTokensResult.Color.Content.Default
+						})
+					} else {
+						Icon = ReactModule.createElement(Icon, {
+							name = Item.icon,
+							AnchorPoint = Vector2.new(0.5, 0.5),
+							Position = UDim2.fromScale(0.5, 0.5)
+						})
+					})
+				end, {
+					Item.hasProgress, Item.progress, Item.icon,
+					if FFlagShortcutBarPlatformGamepadIcons then Item.isPlatformIcon else nil,
+					if FFlagShortcutBarPlatformGamepadIcons then UseTokensResult else nil,
+					SizeRatio, SizeRatio1, IsTable, UseMemoResult1, UseTokensResult.Size.Size_900
+				})
 			})
 		}),
 		StateLayer = ReactModule.createElement(StateLayer, {
 			selectable = false,
 			zIndex = 1,
 			cornerRadius = UDim.new(0, UseTokensResult.Radius.Medium),
-			size = UseMemoResult1,
+			size = ReactModule.useMemo(function(): UDim2
+				-- upvalues: UseMemoResult (copy), UseTokensResult (copy)
+				return UseMemoResult + UDim2.fromOffset(UseTokensResult.Size.Size_100 * 2, 0)
+			end, { UseMemoResult, UseTokensResult }),
 			onActivated = useOnShortcutActivated(Item)
 		})
 	})

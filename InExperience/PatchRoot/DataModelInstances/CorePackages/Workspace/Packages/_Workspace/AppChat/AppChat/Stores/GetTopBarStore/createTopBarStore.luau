@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
 
 return function()
 	-- upvalues: SignalsModule (copy), CryoModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
-	local T = {}
+	local t = {}
 	
 	return {
 		getScreenTopBar = function(Key)
-			-- upvalues: T (copy), SignalsModule (upval), Signal (copy)
-			if T[Key] == nil then
-				T[Key] = SignalsModule.createComputed(function(p1)
+			-- upvalues: t (copy), SignalsModule (upval), Signal (copy)
+			if t[Key] == nil then
+				t[Key] = SignalsModule.createComputed(function(p1)
 					-- upvalues: Signal (upval), Key (copy)
 					return Signal(p1)[Key] or {}
 				end)
 			end
-			return T[Key]
+			return t[Key]
 		end,
 		setScreenTopBar = function(p1, p2)
 			-- upvalues: Signal2 (copy), CryoModule (upval)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -14,10 +11,10 @@ local _ = require(Parent1.ImageSet.ImagesTypes)
 local UseStyleModule = require(Parent2.Core.Style.useStyle)
 local UseCursorModule = require(Parent2.App.SelectionCursor.useCursor)
 local UIBloxConfigModule = require(Parent2.UIBloxConfig)
-local Config = { width = UDim.new(0, 400) }
+local config = { width = UDim.new(0, 400) }
 
 return function(Frame)
-	-- upvalues: UseStyleModule (copy), ReactModule (copy), UseCursorModule (copy), Config (copy), InputLabelModule (copy), ImageSetComponentModule (copy), NormalizeFontFaceFunction (copy), UIBloxConfigModule (copy), HelperTextModule (copy)
+	-- upvalues: UseStyleModule (copy), ReactModule (copy), UseCursorModule (copy), config (copy), InputLabelModule (copy), ImageSetComponentModule (copy), NormalizeFontFaceFunction (copy), UIBloxConfigModule (copy), HelperTextModule (copy)
 	local Tokens = UseStyleModule().Tokens
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -25,13 +22,13 @@ return function(Frame)
 	local Thick = Tokens.Stroke.Thick
 	local Size400: number = Tokens.Size.Size_400
 	local Standard: number = Tokens.Stroke.Standard
-	local ScaledCeiledStandard = math.ceil(Standard) * 2
+	local ScaledCeiled = math.ceil(Standard) * 2
 	local Thick1: number = Tokens.Stroke.Thick
-	local ScaledCeiledThick = math.ceil(Thick1) * 2
+	local ScaledCeiled1 = math.ceil(Thick1) * 2
 	local UseCursorModuleResult = UseCursorModule(UDim.new(0, Tokens.Radius.Medium), Thick, Thick)
 	local UseCursorModuleResult1 = UseCursorModule(UDim.new(0.5), Size400 / 2, Thick)
 	
-	local function canUseTextInputType(): boolean
+	local function _(): boolean
 		local Success, Result = pcall(function()
 			local CoreGui = game:GetService("CoreGui")
 			local _ = CoreGui.Name
@@ -42,23 +39,25 @@ return function(Frame)
 		return Success and Result ~= nil
 	end
 	
-	local function getTextBoxWidthOffset(): number --[[ Line: 88 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(): number
 		-- upvalues: Frame (copy), Size400 (copy), Tokens (copy)
-		local A = 0
+		local v1 = 0
 		
 		if Frame.iconLeading then
-			A = A - Size400 - Tokens.Gap.Small * 2
+			v1 = v1 - Size400 - Tokens.Gap.Small * 2
 		end
 		if Frame.iconButton then
-			A = A - Size400 - Tokens.Gap.Small * 2
+			v1 = v1 - Size400 - Tokens.Gap.Small * 2
 		end
-		return A
+		return v1
 	end
 	
 	local function onTextChange(p1)
 		-- upvalues: Frame (copy)
 		if p1 == nil then
 			Frame.onChange("")
+			
+			return
 		else
 			Frame.onChange(p1.Text)
 		end
@@ -84,14 +83,14 @@ return function(Frame)
 	end
 	
 	local CreateElementFunction3 = ReactModule.createElement
-	local Str = "Frame"
-	local Data = {
+	local v1 = "Frame"
+	local config1 = {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(if Frame.width == nil then Config.width else Frame.width, UDim.new(0, 0)),
+		Size = UDim2.new(if Frame.width == nil then config.width else Frame.width, UDim.new(0, 0)),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = Frame.LayoutOrder
 	}
-	local Data1 = {
+	local config2 = {
 		Layout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -104,19 +103,19 @@ return function(Frame)
 		}) else nil
 	}
 	local CreateElementFunction = ReactModule.createElement
-	local Str1 = "CanvasGroup"
-	local Properties = {
+	local v2 = "CanvasGroup"
+	local config3 = {
 		BackgroundTransparency = 1,
 		LayoutOrder = 2,
 		Size = UDim2.new(1, 0, 0, Tokens.Size.Size_1200),
 		GroupTransparency = if Frame.disabled then 0.68 else 0
 	}
-	local T = {}
+	local t = {}
 	local CreateElementFunction4 = ReactModule.createElement
-	local Str2 = "ImageButton"
-	local Map = {
-		Size = UDim2.new(1, -ScaledCeiledStandard, 1, -ScaledCeiledStandard),
-		Position = UDim2.new(0, ScaledCeiledStandard / 2, 0, ScaledCeiledStandard / 2),
+	local v3 = "ImageButton"
+	local config4 = {
+		Size = UDim2.new(1, -ScaledCeiled, 1, -ScaledCeiled),
+		Position = UDim2.new(0, ScaledCeiled / 2, 0, ScaledCeiled / 2),
 		BackgroundTransparency = 1,
 		Selectable = not Frame.disabled,
 		Image = "",
@@ -136,7 +135,7 @@ return function(Frame)
 			UseStateResult2(false)
 		end
 	}
-	local Data2 = {
+	local config5 = {
 		Corner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, Tokens.Radius.Medium) }),
 		Border = ReactModule.createElement("UIStroke", {
 			Color = if Frame.error then Tokens.Color.ActionAlert.Border.Color3 else Tokens.Color.Stroke.Emphasis.Color3,
@@ -145,15 +144,15 @@ return function(Frame)
 		})
 	}
 	local CreateElementFunction2 = ReactModule.createElement
-	local Str3 = "Frame"
-	local Properties1 = {
+	local v4 = "Frame"
+	local config6 = {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, -ScaledCeiledThick, 1, -ScaledCeiledThick),
-		Position = UDim2.new(0, ScaledCeiledThick / 2, 0, ScaledCeiledThick / 2)
+		Size = UDim2.new(1, -ScaledCeiled1, 1, -ScaledCeiled1),
+		Position = UDim2.new(0, ScaledCeiled1 / 2, 0, ScaledCeiled1 / 2)
 	}
-	local Data3 = {
+	local config7 = {
 		Corner = ReactModule.createElement("UICorner", {
-			CornerRadius = UDim.new(0, Tokens.Radius.Medium - ScaledCeiledThick / 2)
+			CornerRadius = UDim.new(0, Tokens.Radius.Medium - ScaledCeiled1 / 2)
 		}),
 		Focus = if Frame.disabled or not UseStateResult and not UseStateResult1 then nil else ReactModule.createElement("UIStroke", {
 			Transparency = 0.88,
@@ -180,7 +179,7 @@ return function(Frame)
 		}) else nil
 	}
 	local CreateElementFunction1 = ReactModule.createElement
-	local Str4 = "TextBox"
+	local v5 = "TextBox"
 	local Label = { ref = UseRefResult, Text = Frame.text }
 	local Success, Result = pcall(function()
 		local CoreGui = game:GetService("CoreGui")
@@ -195,8 +194,16 @@ return function(Frame)
 	Label.TextInputType = Success and Frame.textInputType or nil
 	Label.ClearTextOnFocus = false
 	local NewFunction = UDim2.new
-	local A = 1
-	Label.Size = NewFunction(A, getTextBoxWidthOffset(), 1, 0)
+	local v6 = 1
+	local v7 = 0
+	
+	if Frame.iconLeading then
+		v7 = v7 - Size400 - Tokens.Gap.Small * 2
+	end
+	if Frame.iconButton then
+		v7 = v7 - Size400 - Tokens.Gap.Small * 2
+	end
+	Label.Size = NewFunction(v6, v7, 1, 0)
 	Label.TextEditable = not Frame.disabled
 	Label.BackgroundTransparency = 1
 	Label.TextXAlignment = Enum.TextXAlignment.Left
@@ -215,8 +222,8 @@ return function(Frame)
 	Label[ReactModule.Event.Focused] = onFocusGained
 	Label[ReactModule.Event.FocusLost] = onFocusLost
 	Label[ReactModule.Change.Text] = onTextChange
-	Data3.TextBox = CreateElementFunction1(Str4, Label)
-	Data3.IconButton = if Frame.iconButton then ReactModule.createElement(ImageSetComponentModule.Button, {
+	config7.TextBox = CreateElementFunction1(v5, Label)
+	config7.IconButton = if Frame.iconButton then ReactModule.createElement(ImageSetComponentModule.Button, {
 		BackgroundTransparency = 1,
 		Image = Frame.iconButton,
 		Size = UDim2.new(0, Size400, 0, Size400),
@@ -226,10 +233,10 @@ return function(Frame)
 		LayoutOrder = 3,
 		[ReactModule.Event.Activated] = if Frame.disabled then nil else Frame.onButtonPress
 	}) else nil
-	Data2.BorderFrame = CreateElementFunction2(Str3, Properties1, Data3)
-	T.Input = CreateElementFunction4(Str2, Map, Data2)
-	Data1.InputCanvas = CreateElementFunction(Str1, Properties, T)
-	Data1.HelperText = if Frame.hint then ReactModule.createElement(HelperTextModule, { LayoutOrder = 3, text = Frame.hint, error = Frame.error }) else nil
+	config5.BorderFrame = CreateElementFunction2(v4, config6, config7)
+	t.Input = CreateElementFunction4(v3, config4, config5)
+	config2.InputCanvas = CreateElementFunction(v2, config3, t)
+	config2.HelperText = if Frame.hint then ReactModule.createElement(HelperTextModule, { LayoutOrder = 3, text = Frame.hint, error = Frame.error }) else nil
 	
-	return CreateElementFunction3(Str, Data, Data1)
+	return CreateElementFunction3(v1, config1, config2)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-return function(p1, p2, p3)
+﻿return function(p1, p2, p3)
 	if p1 == nil or p2 == nil then
 		return false, nil
 	end

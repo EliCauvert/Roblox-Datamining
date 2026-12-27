@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local GenerateStringIdFunction = require(Parent.AppCommonLib).GenerateStringId
 local OrderedMap = require(Parent.AppCommonLib).OrderedMap
@@ -22,7 +19,7 @@ local function sendingMessageSortPredicate(p1, p2): boolean
 	return p1.order < p2.order
 end
 
-local Module = {
+local ConversationModule = {
 	Type = {
 		MULTI_USER_CONVERSATION = "MultiUserConversation",
 		ONE_TO_ONE_CONVERSATION = "OneToOneConversation"
@@ -31,103 +28,103 @@ local Module = {
 	UserOptedIntoChatMessagesStatus = AppChatNetworkingModule.Constants.UserOptedIntoChatMessagesStatusResponse
 }
 
-function Module.IdForFakeOneOnOne(List)
-	-- upvalues: Module (copy)
-	local OneToOneConversation = Module.Type.ONE_TO_ONE_CONVERSATION
+function ConversationModule.IdForFakeOneOnOne(List)
+	-- upvalues: ConversationModule (copy)
+	local ONETOONECONVERSATION = ConversationModule.Type.ONE_TO_ONE_CONVERSATION
 	table.sort(List)
 	
-	for _, Value in ipairs(List) do
-		OneToOneConversation ..= "-" .. tostring(Value)
+	for _, value in ipairs(List) do
+		ONETOONECONVERSATION ..= "-" .. tostring(value)
 	end
-	return OneToOneConversation
+	return ONETOONECONVERSATION
 end
 
-function Module.new()
+function ConversationModule.new()
 	return {}
 end
 
-function Module.fromUser(p1)
-	-- upvalues: Module (copy), OrderedMap (copy), getMessageId (copy), messageSortPredicate (copy), sendingMessageSortPredicate (copy), GenerateStringIdFunction (copy), Players (copy), ConstantsModule (copy)
-	local NewModule = Module.new()
-	NewModule.messages = OrderedMap.new(getMessageId, messageSortPredicate)
-	NewModule.sendingMessages = OrderedMap.new(getMessageId, sendingMessageSortPredicate)
-	NewModule.clientId = GenerateStringIdFunction()
-	NewModule.initiator = nil
-	NewModule.hasUnreadMessages = false
-	NewModule.conversationType = Module.Type.ONE_TO_ONE_CONVERSATION
-	NewModule.participants = { tostring(Players.LocalPlayer.UserId), p1.id }
-	NewModule.usersTyping = {}
-	NewModule.isUserLeaving = false
-	NewModule.fetchingOlderMessages = false
-	NewModule.fetchedOldestMessage = false
-	NewModule.serverState = ConstantsModule.ServerState.NONE
-	NewModule.id = Module.IdForFakeOneOnOne(NewModule.participants)
-	NewModule.lastUpdated = nil
-	NewModule.isDefaultTitle = true
-	NewModule.title = p1.displayName or p1.name
+function ConversationModule.fromUser(p1)
+	-- upvalues: ConversationModule (copy), OrderedMap (copy), getMessageId (copy), messageSortPredicate (copy), sendingMessageSortPredicate (copy), GenerateStringIdFunction (copy), Players (copy), ConstantsModule (copy)
+	local NewConversation = ConversationModule.new()
+	NewConversation.messages = OrderedMap.new(getMessageId, messageSortPredicate)
+	NewConversation.sendingMessages = OrderedMap.new(getMessageId, sendingMessageSortPredicate)
+	NewConversation.clientId = GenerateStringIdFunction()
+	NewConversation.initiator = nil
+	NewConversation.hasUnreadMessages = false
+	NewConversation.conversationType = ConversationModule.Type.ONE_TO_ONE_CONVERSATION
+	NewConversation.participants = { tostring(Players.LocalPlayer.UserId), p1.id }
+	NewConversation.usersTyping = {}
+	NewConversation.isUserLeaving = false
+	NewConversation.fetchingOlderMessages = false
+	NewConversation.fetchedOldestMessage = false
+	NewConversation.serverState = ConstantsModule.ServerState.NONE
+	NewConversation.id = ConversationModule.IdForFakeOneOnOne(NewConversation.participants)
+	NewConversation.lastUpdated = nil
+	NewConversation.isDefaultTitle = true
+	NewConversation.title = p1.displayName or p1.name
 	
-	return NewModule
+	return NewConversation
 end
 
-function Module.empty(List)
-	-- upvalues: Module (copy), OrderedMap (copy), getMessageId (copy), messageSortPredicate (copy), sendingMessageSortPredicate (copy), ConstantsModule (copy), _DateTime (copy)
-	local NewModule = Module.new()
-	NewModule.id = "-1"
-	NewModule.messages = OrderedMap.new(getMessageId, messageSortPredicate)
-	NewModule.sendingMessages = OrderedMap.new(getMessageId, sendingMessageSortPredicate)
-	NewModule.title = ""
-	NewModule.initiator = "0"
-	NewModule.hasUnreadMessages = false
-	NewModule.conversationType = Module.Type.MULTI_USER_CONVERSATION
-	NewModule.participants = {}
-	NewModule.usersTyping = {}
-	NewModule.isUserLeaving = false
-	NewModule.fetchingOlderMessages = false
-	NewModule.serverState = ConstantsModule.ServerState.NONE
-	NewModule.pinnedGame = {}
-	NewModule.lastUpdated = _DateTime.now()
-	NewModule.isDefaultTitle = true
-	NewModule.osaAcknowledgementStatus = Module.OsaAcknowledgementStatus.NotApplicable
-	NewModule.userOptedIntoChatMessages = Module.UserOptedIntoChatMessagesStatus.NotApplicable
+function ConversationModule.empty(List)
+	-- upvalues: ConversationModule (copy), OrderedMap (copy), getMessageId (copy), messageSortPredicate (copy), sendingMessageSortPredicate (copy), ConstantsModule (copy), _DateTime (copy)
+	local NewConversation = ConversationModule.new()
+	NewConversation.id = "-1"
+	NewConversation.messages = OrderedMap.new(getMessageId, messageSortPredicate)
+	NewConversation.sendingMessages = OrderedMap.new(getMessageId, sendingMessageSortPredicate)
+	NewConversation.title = ""
+	NewConversation.initiator = "0"
+	NewConversation.hasUnreadMessages = false
+	NewConversation.conversationType = ConversationModule.Type.MULTI_USER_CONVERSATION
+	NewConversation.participants = {}
+	NewConversation.usersTyping = {}
+	NewConversation.isUserLeaving = false
+	NewConversation.fetchingOlderMessages = false
+	NewConversation.serverState = ConstantsModule.ServerState.NONE
+	NewConversation.pinnedGame = {}
+	NewConversation.lastUpdated = _DateTime.now()
+	NewConversation.isDefaultTitle = true
+	NewConversation.osaAcknowledgementStatus = ConversationModule.OsaAcknowledgementStatus.NotApplicable
+	NewConversation.userOptedIntoChatMessages = ConversationModule.UserOptedIntoChatMessagesStatus.NotApplicable
 	
 	if List ~= nil then
-		for i, Value in pairs(List) do
-			NewModule[i] = Value
+		for i, value in pairs(List) do
+			NewConversation[i] = value
 		end
 	end
-	return NewModule
+	return NewConversation
 end
 
-function Module.fromWeb(p1, p2)
-	-- upvalues: Module (copy), OrderedMap (copy), getMessageId (copy), messageSortPredicate (copy), sendingMessageSortPredicate (copy), GenerateStringIdFunction (copy), ConstantsModule (copy), _DateTime (copy)
-	local NewModule = Module.new()
-	NewModule.messages = OrderedMap.new(getMessageId, messageSortPredicate)
-	NewModule.sendingMessages = OrderedMap.new(getMessageId, sendingMessageSortPredicate)
-	NewModule.id = tostring(p1.id)
-	NewModule.clientId = p2 or GenerateStringIdFunction()
-	NewModule.title = p1.title
-	NewModule.initiator = tostring(p1.initiator.targetId)
-	NewModule.hasUnreadMessages = p1.hasUnreadMessages
-	NewModule.conversationType = p1.conversationType
-	NewModule.participants = {}
-	NewModule.usersTyping = {}
-	NewModule.isUserLeaving = false
-	NewModule.fetchingOlderMessages = false
-	NewModule.serverState = ConstantsModule.ServerState.CREATED
-	NewModule.pinnedGame = {}
+function ConversationModule.fromWeb(p1, p2)
+	-- upvalues: ConversationModule (copy), OrderedMap (copy), getMessageId (copy), messageSortPredicate (copy), sendingMessageSortPredicate (copy), GenerateStringIdFunction (copy), ConstantsModule (copy), _DateTime (copy)
+	local NewConversation = ConversationModule.new()
+	NewConversation.messages = OrderedMap.new(getMessageId, messageSortPredicate)
+	NewConversation.sendingMessages = OrderedMap.new(getMessageId, sendingMessageSortPredicate)
+	NewConversation.id = tostring(p1.id)
+	NewConversation.clientId = p2 or GenerateStringIdFunction()
+	NewConversation.title = p1.title
+	NewConversation.initiator = tostring(p1.initiator.targetId)
+	NewConversation.hasUnreadMessages = p1.hasUnreadMessages
+	NewConversation.conversationType = p1.conversationType
+	NewConversation.participants = {}
+	NewConversation.usersTyping = {}
+	NewConversation.isUserLeaving = false
+	NewConversation.fetchingOlderMessages = false
+	NewConversation.serverState = ConstantsModule.ServerState.CREATED
+	NewConversation.pinnedGame = {}
 	
 	if p1.conversationUniverse ~= nil then
-		NewModule.pinnedGame.universeId = tostring(p1.conversationUniverse.universeId)
-		NewModule.pinnedGame.rootPlaceId = tostring(p1.conversationUniverse.rootPlaceId)
+		NewConversation.pinnedGame.universeId = tostring(p1.conversationUniverse.universeId)
+		NewConversation.pinnedGame.rootPlaceId = tostring(p1.conversationUniverse.rootPlaceId)
 	end
-	NewModule.lastUpdated = _DateTime.fromIsoDate(p1.lastUpdated)
-	NewModule.titleForViewer = p1.conversationTitle.titleForViewer
-	NewModule.isDefaultTitle = p1.conversationTitle.isDefaultTitle
+	NewConversation.lastUpdated = _DateTime.fromIsoDate(p1.lastUpdated)
+	NewConversation.titleForViewer = p1.conversationTitle.titleForViewer
+	NewConversation.isDefaultTitle = p1.conversationTitle.isDefaultTitle
 	
-	for _, Participant in ipairs(p1.participants) do
-		table.insert(NewModule.participants, (tostring(Participant.targetId)))
+	for _, participant in ipairs(p1.participants) do
+		table.insert(NewConversation.participants, (tostring(participant.targetId)))
 	end
-	return NewModule
+	return NewConversation
 end
 
-return Module
+return ConversationModule

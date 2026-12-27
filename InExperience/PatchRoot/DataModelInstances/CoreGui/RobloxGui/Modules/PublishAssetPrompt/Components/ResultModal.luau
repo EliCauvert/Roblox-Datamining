@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
 local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
 local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
@@ -25,38 +22,26 @@ ResultModal.validateProps = TModule.strictInterface({
 	closeResultModal = TModule.callback
 })
 
-local function isGamepadInput(LastInputType): boolean --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: GetInputGroupFunction (copy), InputTypeModule (copy)
-	return GetInputGroupFunction(LastInputType) == InputTypeModule.InputTypeConstants.Gamepad
+	return GetInputGroupFunction(p1) == InputTypeModule.InputTypeConstants.Gamepad
 end
 
 function ResultModal.init(p1)
-	-- upvalues: UserInputService (copy), GetInputGroupFunction (copy), InputTypeModule (copy), isGamepadInput (copy)
+	-- upvalues: UserInputService (copy), GetInputGroupFunction (copy), InputTypeModule (copy)
 	p1:setState({
-		isGamepad = isGamepadInput(UserInputService:GetLastInputType())
+		isGamepad = GetInputGroupFunction((UserInputService:GetLastInputType())) == InputTypeModule.InputTypeConstants.Gamepad
 	})
 end
 
 function ResultModal:getLocalizedStringForResultPrompt(ResultModalType)
 	-- upvalues: PromptCreatePlatformContentResult (copy), RobloxTranslatorModule (copy)
-	if ResultModalType == PromptCreatePlatformContentResult.Success then
-		return RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PublishSuccessMessage")
-	elseif ResultModalType == PromptCreatePlatformContentResult.UploadFailed then
-		return RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PublishFailed")
-	elseif ResultModalType == PromptCreatePlatformContentResult.NoUserInput then
-		return RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.NoUserInput")
-	else
-		return RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.UndefinedError", { RESULT_TYPE = tostring(ResultModalType) })
-	end
+	return if ResultModalType == PromptCreatePlatformContentResult.Success then RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PublishSuccessMessage") elseif ResultModalType == PromptCreatePlatformContentResult.UploadFailed then RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PublishFailed") elseif ResultModalType == PromptCreatePlatformContentResult.NoUserInput then RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.NoUserInput") else RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.UndefinedError", { RESULT_TYPE = tostring(ResultModalType) })
 end
 
 function ResultModal:getLocalizedTitleForResultPrompt(ResultModalType)
 	-- upvalues: PromptCreatePlatformContentResult (copy), RobloxTranslatorModule (copy)
-	if ResultModalType == PromptCreatePlatformContentResult.Success then
-		return RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PublishSuccessTitle")
-	else
-		return RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PublishFailedTitle")
-	end
+	return if ResultModalType == PromptCreatePlatformContentResult.Success then RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PublishSuccessTitle") else RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.PublishFailedTitle")
 end
 
 function ResultModal.render(p1)

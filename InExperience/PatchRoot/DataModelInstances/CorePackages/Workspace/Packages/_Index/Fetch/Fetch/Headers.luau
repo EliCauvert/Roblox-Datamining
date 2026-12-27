@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Array = require(script.Parent.Parent.LuauPolyfill).Array
+﻿local Array = require(script.Parent.Parent.LuauPolyfill).Array
 local Module = {}
 Module.__index = Module
 
 function Module.new(List)
 	-- upvalues: Array (copy), Module (copy)
-	local T = {}
+	local t = {}
 	local HeaderList = nil
 	
 	if Array.isArray(List) then
 		HeaderList = {}
 		
-		for _, Value in List do
-			HeaderList[Value[1]] = Value[2]
+		for _, value in List do
+			HeaderList[value[1]] = value[2]
 		end
 	else
 		HeaderList = List or {}
 	end
-	T.headerList = HeaderList
-	T.guard = "none"
-	setmetatable(T, Module)
+	t.headerList = HeaderList
+	t.guard = "none"
+	setmetatable(t, Module)
 	
-	return T
+	return t
 end
 
 function Module:append(p1, p2)
@@ -39,6 +36,8 @@ function Module:delete(p1)
 	end
 	if self:has(p1) then
 		self.headerList[p1] = nil
+		
+		return
 	end
 end
 

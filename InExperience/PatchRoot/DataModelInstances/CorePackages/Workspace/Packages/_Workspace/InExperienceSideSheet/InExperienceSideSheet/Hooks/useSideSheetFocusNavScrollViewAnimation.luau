@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local ReactModule = require(Parent.React)
 local TweenDuration = require(InExperienceSideSheet.Common.Constants).TweenDuration
@@ -34,6 +31,8 @@ return function()
 			UseResult()
 			UseRefResult2.current = Current
 			UseRefResult.current, UseRefResult1.current = AnimateScrollViewToSelectionHelperFunction(Current, TweenDuration, GetDrawerAnimating)
+			
+			return
 		else
 			UseRefResult2.current = nil
 			UseResult()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
+﻿local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
 local Parent = SponsoredTiles.Parent
 local GameCollectionItemTypes = require(Parent.DiscoveryTypes).GameCollectionItemTypes
 local ReactModule = require(Parent.React)

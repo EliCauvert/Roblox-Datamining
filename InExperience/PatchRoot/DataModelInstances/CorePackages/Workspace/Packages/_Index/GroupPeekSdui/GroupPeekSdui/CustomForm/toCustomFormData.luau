@@ -1,43 +1,40 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Config = {
+﻿local config = {
 	Radio = "CUSTOM_FORM_FIELD_TYPE_RADIO",
 	Checkbox = "CUSTOM_FORM_FIELD_TYPE_CHECKBOX"
 }
 
-local function list(p1)
+local function _(p1)
 	return if type(p1) == "table" then p1 else {}
 end
 
 local function toDefinition(Form_id, Form)
-	-- upvalues: Config (copy)
+	-- upvalues: config (copy)
 	local Sections = {}
 	local List = {}
 	local FormSpecs = if type(Form) == "table" then Form.formSpecs else nil
 	local Sections1 = if type(FormSpecs) == "table" then FormSpecs.sections else nil
-	
-	for _, Value in if type(Sections1) == "table" then Sections1 else {} do
+	local Sections2 = if type(Sections1) == "table" then Sections1 else {}
+	for _, value in Sections2 do
 		local Fields = {}
-		local FieldSpecs = Value.fieldSpecs
-		
-		for _, Value1 in if type(FieldSpecs) == "table" then FieldSpecs else {} do
+		local FieldSpecs = value.fieldSpecs
+		local FieldSpecs1 = if type(FieldSpecs) == "table" then FieldSpecs else {}
+		for _, value1 in FieldSpecs1 do
 			local Options = {}
-			local Options1 = Value1.options
-			
-			for _, Value2 in if type(Options1) == "table" then Options1 else {} do
-				table.insert(Options, { option_id = Value2.optionId, label = Value2.label })
+			local Options1 = value1.options
+			local Options2 = if type(Options1) == "table" then Options1 else {}
+			for _, value2 in Options2 do
+				table.insert(Options, { option_id = value2.optionId, label = value2.label })
 			end
-			local Data = {
-				field_id = Value1.fieldId,
-				field_type = Config[Value1.type],
-				label = Value1.label,
+			local config1 = {
+				field_id = value1.fieldId,
+				field_type = config[value1.type],
+				label = value1.label,
 				options = Options
 			}
-			table.insert(Fields, Data)
-			table.insert(List, Data)
+			table.insert(Fields, config1)
+			table.insert(List, config1)
 		end
-		table.insert(Sections, { id = Value.id, header = Value.header, fields = Fields })
+		table.insert(Sections, { id = value.id, header = value.header, fields = Fields })
 	end
 	return {
 		form_id = Form_id,
@@ -53,20 +50,20 @@ local function toResults(Results)
 	end
 	local Field_results = {}
 	local FieldResults = Results.fieldResults
-	
-	for _, Value in if type(FieldResults) == "table" then FieldResults else {} do
+	local FieldResults1 = if type(FieldResults) == "table" then FieldResults else {}
+	for _, value in FieldResults1 do
 		local Option_results = {}
-		local OptionResults = Value.optionResults
-		
-		for _, Value1 in if type(OptionResults) == "table" then OptionResults else {} do
+		local OptionResults = value.optionResults
+		local OptionResults1 = if type(OptionResults) == "table" then OptionResults else {}
+		for _, value1 in OptionResults1 do
 			table.insert(Option_results, {
-				option_id = Value1.optionId,
-				vote_count = Value1.voteCount,
-				percentage = Value1.percentage
+				option_id = value1.optionId,
+				vote_count = value1.voteCount,
+				percentage = value1.percentage
 			})
 		end
 		table.insert(Field_results, {
-			field_id = Value.fieldId,
+			field_id = value.fieldId,
 			option_results = Option_results
 		})
 	end
@@ -84,29 +81,29 @@ local function toViewerResponse(UserResponse, List)
 	end
 	local Answers = {}
 	
-	for _, Value1 in List do
-		local Value = Values[Value1.field_id]
+	for _, value in List do
+		local Value = Values[value.field_id]
 		
 		if type(Value) == "table" then
-			local T = {}
+			local t = {}
 			
 			if type(Value.choiceOptionId) == "string" then
-				T[Value.choiceOptionId] = true
+				t[Value.choiceOptionId] = true
 			end
 			local MultiChoiceOptionIds = Value.multiChoiceOptionIds
-			
-			for _, Value2 in if type(MultiChoiceOptionIds) == "table" then MultiChoiceOptionIds else {} do
-				T[Value2] = true
+			local MultiChoiceOptionIds1 = if type(MultiChoiceOptionIds) == "table" then MultiChoiceOptionIds else {}
+			for _, value1 in MultiChoiceOptionIds1 do
+				t[value1] = true
 			end
 			local Option_ids = {}
 			
-			for _, Option in Value1.options do
-				if T[Option.option_id] then
-					table.insert(Option_ids, Option.option_id)
+			for _, option in value.options do
+				if t[option.option_id] then
+					table.insert(Option_ids, option.option_id)
 				end
 			end
 			if #Option_ids > 0 then
-				table.insert(Answers, { field_id = Value1.field_id, option_ids = Option_ids })
+				table.insert(Answers, { field_id = value.field_id, option_ids = Option_ids })
 			end
 		end
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
+﻿local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
 local Parent = UiShellEvents.Parent
 local ReactModule = require(Parent.React)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
@@ -16,17 +13,17 @@ return function(p1)
 	local UseRoactServiceResult = UseRoactServiceFunction(AppEventIngestService)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppUserInputService)
 	local CurrentRouteState = GetCurrentRouteStateFunction((UseNavigationFunction())) or {}
-	local p2 = p1 or (CurrentRouteState.name or "Unknown")
+	local P0 = p1 or (CurrentRouteState.name or "Unknown")
 	ReactModule.useEffect(function()
-		-- upvalues: UseRoactServiceResult1 (copy), UiStatusBarTappedEventModule (upval), UseRoactServiceResult (copy), p2 (copy)
+		-- upvalues: UseRoactServiceResult1 (copy), UiStatusBarTappedEventModule (upval), UseRoactServiceResult (copy), P0 (copy)
 		local StatusBarTappedConnection = UseRoactServiceResult1.StatusBarTapped:Connect(function()
-			-- upvalues: UiStatusBarTappedEventModule (upval), UseRoactServiceResult (upval), p2 (upval)
-			UiStatusBarTappedEventModule(UseRoactServiceResult, "StatusBar", { page = p2 })
+			-- upvalues: UiStatusBarTappedEventModule (upval), UseRoactServiceResult (upval), P0 (upval)
+			UiStatusBarTappedEventModule(UseRoactServiceResult, "StatusBar", { page = P0 })
 		end)
 		
 		return function()
 			-- upvalues: StatusBarTappedConnection (copy)
 			StatusBarTappedConnection:Disconnect()
 		end
-	end, { UseRoactServiceResult, UseRoactServiceResult1, p2 })
+	end, { UseRoactServiceResult, UseRoactServiceResult1, P0 })
 end

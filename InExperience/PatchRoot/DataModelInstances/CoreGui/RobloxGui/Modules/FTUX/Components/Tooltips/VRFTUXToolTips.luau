@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local VRHub = require(CorePackages.Workspace.Packages.VrCommon).VRHub
 local IsVRAppBuildFunction = require(CorePackages.Workspace.Packages.AppCommonLib).IsVRAppBuild
 local ReactModule = require(CorePackages.Packages.React)
 local RunService = game:GetService("RunService")
 local ToolTipModule = require(script.Parent.ToolTip)
 local LuauPolyfillModule = require(CorePackages.Packages.LuauPolyfill)
-local T = {}
+local t = {}
 
 local function onRenderStepped(_)
-	-- upvalues: IsVRAppBuildFunction (copy), T (copy), VRHub (copy)
+	-- upvalues: IsVRAppBuildFunction (copy), t (copy), VRHub (copy)
 	if IsVRAppBuildFunction() then
-		for _, Value in pairs(T) do
-			local ControllerModel = VRHub:GetControllerModel(Value.Button.Controller)
-			local ButtonPosition = if ControllerModel then ControllerModel:getButtonPosition(Value.Button.ButtonKeycode) else nil
+		for _, value in pairs(t) do
+			local ControllerModel = VRHub:GetControllerModel(value.Button.Controller)
+			local ButtonPosition = if ControllerModel then ControllerModel:getButtonPosition(value.Button.ButtonKeycode) else nil
 			
-			if Value.Part then
+			if value.Part then
 				if ControllerModel == nil or ButtonPosition == nil then
-					Value.Part.Position = Vector3.new(-99999, -99999, -99999)
+					value.Part.Position = vector.create(-99999, -99999, -99999)
 				else
-					Value.Part.Position = ButtonPosition
+					value.Part.Position = ButtonPosition
 				end
 			end
 		end
@@ -31,11 +28,11 @@ end
 function spawnTooltipPart()
 	local TooltipPart = Instance.new("Part")
 	TooltipPart.Name = "TooltipPart"
-	TooltipPart.Position = Vector3.new(0, -100, 0)
+	TooltipPart.Position = vector.create(0, -100, 0)
 	TooltipPart.Anchored = true
 	TooltipPart.CanCollide = false
 	TooltipPart.Transparency = 1
-	TooltipPart.Size = Vector3.new(0.10000000149011612, 0.10000000149011612, 0.10000000149011612)
+	TooltipPart.Size = vector.create(0.10000000149011612, 0.10000000149011612, 0.10000000149011612)
 	TooltipPart.Parent = game.Workspace
 	local Billboard = Instance.new("BillboardGui")
 	Billboard.Parent = TooltipPart
@@ -56,19 +53,19 @@ function showTooltipText(p1)
 end
 
 function Tooltips(p2)
-	-- upvalues: T (copy), ReactModule (copy), RunService (copy), onRenderStepped (copy), LuauPolyfillModule (copy), ToolTipModule (copy)
-	for i, TooltipButton in pairs(p2.tooltipButtons) do
-		T[i] = { Button = TooltipButton, Part = spawnTooltipPart() }
+	-- upvalues: t (copy), ReactModule (copy), RunService (copy), onRenderStepped (copy), LuauPolyfillModule (copy), ToolTipModule (copy)
+	for i, tooltipButton in pairs(p2.tooltipButtons) do
+		t[i] = { Button = tooltipButton, Part = spawnTooltipPart() }
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: T (upval)
-		for _, Value in pairs(T) do
-			showTooltipText(Value)
+		-- upvalues: t (upval)
+		for _, value in pairs(t) do
+			showTooltipText(value)
 		end
 	end, {})
 	RunService.RenderStepped:Connect(onRenderStepped)
 	
-	return ReactModule.createElement("Frame", {}, (LuauPolyfillModule.Array.map(T, function(p3, p4)
+	return ReactModule.createElement("Frame", {}, (LuauPolyfillModule.Array.map(t, function(p3, p4)
 		-- upvalues: ReactModule (upval), ToolTipModule (upval), p2 (copy)
 		return (ReactModule.createElement(ToolTipModule, {
 			controllerPart = p3.Part,

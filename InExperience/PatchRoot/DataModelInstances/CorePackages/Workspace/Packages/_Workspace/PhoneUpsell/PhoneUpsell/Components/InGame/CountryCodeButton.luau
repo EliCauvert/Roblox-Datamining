@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("PhoneUpsell").Parent
+﻿local Parent = script:FindFirstAncestor("PhoneUpsell").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
@@ -14,7 +11,7 @@ return function(p1)
 	-- upvalues: UseStyleFunction (copy), ReactModule (copy), ImageSetLabel (copy), GetImageDataFunction (copy), NormalizeFontFaceFunction (copy), RoactModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local Tokens = UseStyleResult.Tokens
-	local Data = {
+	local config = {
 		Base = {
 			Field = { Typography = Tokens.Typography.BodyLarge },
 			FieldValue = { ContentColor = Tokens.Color.Content.Emphasis }
@@ -36,10 +33,10 @@ return function(p1)
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 1, 0),
 			Text = p1.countryPrefix,
-			FontFace = NormalizeFontFaceFunction(p1.font or Data.Base.Field.Typography.Font),
-			TextSize = p1.textSize or Data.Base.Field.Typography.FontSize,
-			TextColor3 = Data.Base.FieldValue.ContentColor.Color3,
-			TextTransparency = Data.Base.FieldValue.ContentColor.Transparency,
+			FontFace = NormalizeFontFaceFunction(p1.font or config.Base.Field.Typography.Font),
+			TextSize = p1.textSize or config.Base.Field.Typography.FontSize,
+			TextColor3 = config.Base.FieldValue.ContentColor.Color3,
+			TextTransparency = config.Base.FieldValue.ContentColor.Transparency,
 			[RoactModule.Event.Activated] = p1.onButtonClick,
 			[RoactModule.Ref] = p1.forwardRef
 		})

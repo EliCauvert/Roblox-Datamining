@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local GetFFlagDebugUGCValidationPrintNewStructureResultsModule = require(Parent.flags.getFFlagDebugUGCValidationPrintNewStructureResults)
@@ -20,43 +17,43 @@ local function getRelativePath(RootInstance, Object): string
 	end
 end
 
-local Module = {}
-Module.__index = Module
+local ValidationReporterModule = {}
+ValidationReporterModule.__index = ValidationReporterModule
 
-function Module.new(_testEnum, p1)
-	-- upvalues: Module (copy), ValidationEnumsModule (copy)
-	local Meta = setmetatable({}, Module)
-	Meta._testEnum = _testEnum
-	Meta._status = ValidationEnumsModule.Status.CANNOT_START
-	Meta._telemetryContext = ""
-	Meta._currentInstance = nil
+function ValidationReporterModule.new(_testEnum, p1)
+	-- upvalues: ValidationReporterModule (copy), ValidationEnumsModule (copy)
+	local self = setmetatable({}, ValidationReporterModule)
+	self._testEnum = _testEnum
+	self._status = ValidationEnumsModule.Status.CANNOT_START
+	self._telemetryContext = ""
+	self._currentInstance = nil
 	assert(p1, "ValidationReporter.new requires sharedData")
-	Meta._rootInstance = p1.rootInstance
-	Meta._failures = {}
-	Meta._warnings = {}
+	self._rootInstance = p1.rootInstance
+	self._failures = {}
+	self._warnings = {}
 	
-	return Meta
+	return self
 end
 
-function Module:begin()
+function ValidationReporterModule:begin()
 	-- upvalues: ValidationEnumsModule (copy)
 	self._startTime = os.clock()
 	self._status = ValidationEnumsModule.Status.IN_PROGRESS
 end
 
-function Module:setReportingInstance(_currentInstance)
+function ValidationReporterModule:setReportingInstance(_currentInstance)
 	self._currentInstance = _currentInstance
 end
 
-function Module:setReportingRoot(_rootInstance)
+function ValidationReporterModule:setReportingRoot(_rootInstance)
 	self._rootInstance = _rootInstance
 end
 
-function Module:setTelemetryContext(_telemetryContext)
+function ValidationReporterModule:setTelemetryContext(_telemetryContext)
 	self._telemetryContext = _telemetryContext
 end
 
-function Module:fail(FailureStringKey, p1, p2)
+function ValidationReporterModule:fail(FailureStringKey, p1, p2)
 	-- upvalues: ValidationEnumsModule (copy), getRelativePath (copy)
 	self._status = ValidationEnumsModule.Status.FAIL
 	table.insert(self._failures, {
@@ -66,7 +63,7 @@ function Module:fail(FailureStringKey, p1, p2)
 	})
 end
 
-function Module:warn(FailureStringKey, p1, p2)
+function ValidationReporterModule:warn(FailureStringKey, p1, p2)
 	-- upvalues: getRelativePath (copy)
 	table.insert(self._warnings, {
 		failureStringKey = FailureStringKey,
@@ -75,15 +72,15 @@ function Module:warn(FailureStringKey, p1, p2)
 	})
 end
 
-function Module:forceError(Message)
+function ValidationReporterModule:forceError(Message)
 	error({ __forceError = true, message = Message })
 end
 
-function Module:fetchError(Message)
+function ValidationReporterModule:fetchError(Message)
 	error({ __fetchError = true, message = Message })
 end
 
-function Module:err(_telemetryContext)
+function ValidationReporterModule:err(_telemetryContext)
 	-- upvalues: GetFFlagDebugUGCValidationPrintNewStructureResultsModule (copy), ValidationEnumsModule (copy)
 	if GetFFlagDebugUGCValidationPrintNewStructureResultsModule() then
 		print("Reporting:", self._testEnum, "has error:", _telemetryContext)
@@ -94,7 +91,7 @@ function Module:err(_telemetryContext)
 	self._warnings = {}
 end
 
-function Module:complete()
+function ValidationReporterModule:complete()
 	-- upvalues: ValidationEnumsModule (copy), GetFFlagDebugUGCValidationPrintNewStructureResultsModule (copy), GetFFlagUGCValidationLogFailureInfoModule (copy), UGCValidationLogFailureLength (copy)
 	local ScaledClockTime: number = if self._startTime then 1000 * (os.clock() - self._startTime) else 0
 	
@@ -105,12 +102,12 @@ function Module:complete()
 		print("Reporting:", self._testEnum, "has status", self._status, "in", ScaledClockTime)
 	end
 	if GetFFlagUGCValidationLogFailureInfoModule() and self._status == ValidationEnumsModule.Status.FAIL then
-		for _, Failure in self._failures do
-			self._telemetryContext ..= Failure.failureStringKey .. ";"
+		for _, failure in self._failures do
+			self._telemetryContext ..= failure.failureStringKey .. ";"
 			
-			if Failure.failureStringParams then
-				for _, FailureStringParam in Failure.failureStringParams do
-					self._telemetryContext ..= tostring(FailureStringParam) .. ";"
+			if failure.failureStringParams then
+				for _, failureStringParam in failure.failureStringParams do
+					self._telemetryContext ..= tostring(failureStringParam) .. ";"
 				end
 			end
 		end
@@ -126,4 +123,4 @@ function Module:complete()
 	}
 end
 
-return Module
+return ValidationReporterModule

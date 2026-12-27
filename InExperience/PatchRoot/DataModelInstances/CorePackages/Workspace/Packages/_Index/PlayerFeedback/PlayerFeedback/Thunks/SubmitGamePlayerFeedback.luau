@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local PlayerFeedback = script:FindFirstAncestor("PlayerFeedback")
+﻿local PlayerFeedback = script:FindFirstAncestor("PlayerFeedback")
 local Parent = PlayerFeedback.Parent
 local PromiseModule = require(Parent.Promise)
 local PerformFetch = require(Parent.Http).PerformFetch
 local PostGamePlayerFeedbackModule = require(PlayerFeedback.Utils.PostGamePlayerFeedback)
 local FeedbackChannelModule = require(PlayerFeedback.Enums.FeedbackChannel)
 
-local function fetchKeymapper(Text): string
+local function _(Text): string
 	return "luaapp.asset-review-api.channels.reviews" .. Text
 end
 

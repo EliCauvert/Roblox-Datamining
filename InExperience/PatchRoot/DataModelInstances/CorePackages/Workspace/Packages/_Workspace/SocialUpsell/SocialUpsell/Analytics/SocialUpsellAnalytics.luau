@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
 local _ = require(SocialUpsell.Types)
 local Parent = SocialUpsell.Parent
@@ -11,7 +8,7 @@ local UpsellComponentModule = require(SocialUpsell.Analytics.Enum.UpsellComponen
 local UpsellStageModule = require(SocialUpsell.Analytics.Enum.UpsellStage)
 local _ = require(Parent.SocialLuaAnalytics).Analytics.Enums.EventTypes
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
-local Data = {
+local config = {
 	description = "Upsell Banner Analytics Event",
 	backends = { "EventIngest" },
 	throttlingPercentage = game:DefineFastInt("FIntSocialUpsellEventThrottleHunderedthsPercent", 10000),
@@ -23,34 +20,34 @@ function evaluateUpsellStage(Homepage, Modal, Modal1)
 	return if Modal == UpsellComponentModule.Modal then if Modal1 == UpsellComponentModule.Modal and (Homepage == UpsellEntrySurfaceTypeModule.Homepage or Homepage == UpsellEntrySurfaceTypeModule.InExperienceChatInputBar or Homepage == UpsellEntrySurfaceTypeModule.InExperienceVoiceChatIcon) then UpsellStageModule.Fae else UpsellStageModule.FaeDetails else UpsellStageModule.Fae
 end
 
-local function generateUpsellIdentifier(UpsellPurpose, UpsellEntrySurface, UpsellComponent) --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
-	return if UpsellPurpose and UpsellEntrySurface and UpsellComponent then UpsellPurpose .. UpsellEntrySurface .. UpsellComponent else nil
+local function _(Text, Text1, Text2)
+	return if Text and Text1 and Text2 then Text .. Text1 .. Text2 else nil
 end
 
-function logUpsellEvent(EventName, UpsellInfo)
-	-- upvalues: CryoModule (copy), Data (copy), RbxAnalyticsService (copy), TelemetryService (copy), generateUpsellIdentifier (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, { eventName = EventName })
+function logUpsellEvent(EventName, CustomFields)
+	-- upvalues: CryoModule (copy), config (copy), RbxAnalyticsService (copy), TelemetryService (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, { eventName = EventName })
 	local PlaySessionId = RbxAnalyticsService:GetPlaySessionId()
-	local UpsellPurpose = UpsellInfo.upsellPurpose
-	local UpsellEntrySurface = UpsellInfo.upsellEntrySurface
-	local UpsellComponent = UpsellInfo.upsellComponent
-	local UpsellInfo1 = {
-		upsellEntrySurface = UpsellInfo.upsellEntrySurface,
-		upsellStage = UpsellInfo.upsellStage,
-		upsellImpressionId = UpsellInfo.upsellImpressionId,
-		upsellComponent = UpsellInfo.upsellComponent,
-		btn = UpsellInfo.btn or nil,
-		conversationId = UpsellInfo.conversationId or nil,
+	local UpsellPurpose = CustomFields.upsellPurpose
+	local UpsellEntrySurface = CustomFields.upsellEntrySurface
+	local UpsellComponent = CustomFields.upsellComponent
+	local CustomFields1 = {
+		upsellEntrySurface = CustomFields.upsellEntrySurface,
+		upsellStage = CustomFields.upsellStage,
+		upsellImpressionId = CustomFields.upsellImpressionId,
+		upsellComponent = CustomFields.upsellComponent,
+		btn = CustomFields.btn or nil,
+		conversationId = CustomFields.conversationId or nil,
 		playSessionId = if PlaySessionId == "" then nil else PlaySessionId,
 		clientTimeStamp = os.time(),
-		upsellEntryComponent = UpsellInfo.upsellEntryComponent,
-		upsellIdentifier = generateUpsellIdentifier(UpsellPurpose, UpsellEntrySurface, UpsellComponent),
-		upsellPurpose = UpsellInfo.upsellPurpose
+		upsellEntryComponent = CustomFields.upsellEntryComponent,
+		upsellIdentifier = if UpsellPurpose and UpsellEntrySurface and UpsellComponent then UpsellPurpose .. UpsellEntrySurface .. UpsellComponent else nil,
+		upsellPurpose = CustomFields.upsellPurpose
 	}
 	local List = { Enum.TelemetryStandardizedField.AddSessionInfo }
 	table.insert(List, Enum.TelemetryStandardizedField.AddPlaceId)
 	table.insert(List, Enum.TelemetryStandardizedField.AddUniverseId)
-	TelemetryService:LogEvent(JoinResult, { customFields = UpsellInfo1, standardizedFields = List })
+	TelemetryService:LogEvent(JoinResult, { customFields = CustomFields1, standardizedFields = List })
 end
 
 return {

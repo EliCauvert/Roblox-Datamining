@@ -1,12 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local HttpService = game:GetService("HttpService")
-local PurchasePromptDepsModule = require(Parent.PurchasePromptDeps)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local Rodux = PurchasePromptDepsModule.Rodux
 local RequestAssetPurchaseModule = require(PurchasePrompt.Actions.RequestAssetPurchase)
 local RequestBundlePurchaseModule = require(PurchasePrompt.Actions.RequestBundlePurchase)
 local RequestGamepassPurchaseModule = require(PurchasePrompt.Actions.RequestGamepassPurchase)
@@ -26,9 +21,9 @@ local RequestTypeModule = require(PurchasePrompt.Enums.RequestType)
 local FFlagAXMISWithBlackbird = SharedFlagsModule.FFlagAXMISWithBlackbird
 local FFlagLuaAppsEnablePromptVIPServerPurchase = SharedFlagsModule.FFlagLuaAppsEnablePromptVIPServerPurchase
 local FFlagStableIdempotencyKeyForProductAndGamePassModule = require(PurchasePrompt.Flags.FFlagStableIdempotencyKeyForProductAndGamePass)
-local Data = { requestType = RequestTypeModule.None }
+local config = { requestType = RequestTypeModule.None }
 
-return (Rodux.createReducer(Data, {
+return (require(Parent.PurchasePromptDeps).Rodux.createReducer(config, {
 	[RequestAssetPurchaseModule.name] = function(_, p1)
 		-- upvalues: HttpService (copy), RequestTypeModule (copy)
 		local IdempotencyKey = p1.idempotencyKey
@@ -52,7 +47,7 @@ return (Rodux.createReducer(Data, {
 	end,
 	[RequestGamepassPurchaseModule.name] = function(_, p1)
 		-- upvalues: RequestTypeModule (copy), FFlagStableIdempotencyKeyForProductAndGamePassModule (copy), HttpService (copy)
-		local Data = {
+		local config = {
 			isRobloxPurchase = false,
 			id = p1.id,
 			infoType = Enum.InfoType.GamePass,
@@ -65,13 +60,13 @@ return (Rodux.createReducer(Data, {
 			if IdempotencyKey == nil or IdempotencyKey == "" then
 				IdempotencyKey = HttpService:GenerateGUID(false)
 			end
-			Data.idempotencyKey = IdempotencyKey
+			config.idempotencyKey = IdempotencyKey
 		end
-		return Data
+		return config
 	end,
 	[RequestProductPurchaseModule.name] = function(_, p1)
 		-- upvalues: RequestTypeModule (copy), FFlagStableIdempotencyKeyForProductAndGamePassModule (copy), HttpService (copy)
-		local Data = {
+		local config = {
 			isRobloxPurchase = false,
 			id = p1.id,
 			infoType = Enum.InfoType.Product,
@@ -84,9 +79,9 @@ return (Rodux.createReducer(Data, {
 			if IdempotencyKey == nil or IdempotencyKey == "" then
 				IdempotencyKey = HttpService:GenerateGUID(false)
 			end
-			Data.idempotencyKey = IdempotencyKey
+			config.idempotencyKey = IdempotencyKey
 		end
-		return Data
+		return config
 	end,
 	[RequestBundlePurchaseModule.name] = function(_, p1)
 		-- upvalues: HttpService (copy), RequestTypeModule (copy)
@@ -148,12 +143,12 @@ return (Rodux.createReducer(Data, {
 	end,
 	[RequestVIPServerPurchaseModule.name] = function(_, _)
 		-- upvalues: RequestTypeModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), HttpService (copy)
-		local Data = { requestType = RequestTypeModule.VIPServer }
+		local config = { requestType = RequestTypeModule.VIPServer }
 		
 		if FFlagLuaAppsEnablePromptVIPServerPurchase then
-			Data.idempotencyKey = HttpService:GenerateGUID(false)
+			config.idempotencyKey = HttpService:GenerateGUID(false)
 		end
-		return Data
+		return config
 	end,
 	[RefreshExpectedPriceModule.name] = function(Tbl, p1)
 		local Copy = table.clone(Tbl)
@@ -176,7 +171,7 @@ return (Rodux.createReducer(Data, {
 		return Copy
 	end else nil,
 	[CompleteRequestModule.name] = function(_, _)
-		-- upvalues: Data (copy)
-		return Data
+		-- upvalues: config (copy)
+		return config
 	end
 }))

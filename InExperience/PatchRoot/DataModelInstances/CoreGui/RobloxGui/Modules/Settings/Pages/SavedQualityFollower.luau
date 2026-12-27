@@ -1,24 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+﻿local SavedQualityFollowerModule = {}
+SavedQualityFollowerModule.__index = SavedQualityFollowerModule
 
-local Module = {}
-Module.__index = Module
-
-function Module.new(_enabler, _slider)
-	-- upvalues: Module (copy)
+function SavedQualityFollowerModule.new(_enabler, _slider)
+	-- upvalues: SavedQualityFollowerModule (copy)
 	return (setmetatable({
 		_isShowing = false,
 		_showCount = 0,
 		_enabler = _enabler,
 		_slider = _slider
-	}, Module))
+	}, SavedQualityFollowerModule))
 end
 
-function Module:isShowing()
+function SavedQualityFollowerModule:isShowing()
 	return self._isShowing
 end
 
-function Module:show(SavedQualitySetting)
+function SavedQualityFollowerModule:show(SavedQualitySetting)
 	local IsSavedQualitySettingMatch = SavedQualitySetting == Enum.SavedQualitySetting.Automatic
 	local SelectedIndex: number = if IsSavedQualitySettingMatch then 1 else 2
 	local IsNotSelectedIndexMatch = self._enabler:GetSelectedIndex() ~= SelectedIndex
@@ -43,4 +40,4 @@ function Module:show(SavedQualitySetting)
 	end)
 end
 
-return Module
+return SavedQualityFollowerModule

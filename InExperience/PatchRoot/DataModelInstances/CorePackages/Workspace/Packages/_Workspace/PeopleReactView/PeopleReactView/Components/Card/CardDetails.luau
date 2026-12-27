@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local GuiService = game:GetService("GuiService")
 local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
@@ -91,25 +88,6 @@ return ReactModule.memo(function(p1)
 			})
 		end
 	end, {}) else nil
-	local Element = if FFlagSideSheetOpenPeoplePage then if p1.isCompactCardLayout then nil else ReactModule.createElement(ConnectButtonModule, {
-		layoutOrder = 2,
-		person = p1.person,
-		onStateChanged = UseResult
-	}) else ReactModule.createElement(View, {
-		LayoutOrder = 2,
-		AutomaticSize = Enum.AutomaticSize.XY,
-		stateLayer = { affordance = StateLayerAffordance.None },
-		onStateChanged = UseResult
-	}, {
-		ConnectButton = ReactModule.createElement(IconButton, {
-			icon = UseMemoResult1,
-			variant = if UseSignalStateResult then ButtonVariant.Utility else ButtonVariant.Standard,
-			size = InputSize.Medium,
-			isDisabled = UseSignalStateResult,
-			Visible = UseMemoResult.shouldShow(),
-			onActivated = UseResult1
-		})
-	})
 	
 	return ReactModule.createElement(View, {
 		tag = "row size-full-1400 align-y-center padding-x-small radius-medium",
@@ -132,6 +110,24 @@ return ReactModule.memo(function(p1)
 				Text = FormatUsernameFunction(p1.person.Name)
 			})
 		}),
-		ConnectButtonBackground = Element
+		ConnectButtonBackground = if FFlagSideSheetOpenPeoplePage then if p1.isCompactCardLayout then nil else ReactModule.createElement(ConnectButtonModule, {
+			layoutOrder = 2,
+			person = p1.person,
+			onStateChanged = UseResult
+		}) else ReactModule.createElement(View, {
+			LayoutOrder = 2,
+			AutomaticSize = Enum.AutomaticSize.XY,
+			stateLayer = { affordance = StateLayerAffordance.None },
+			onStateChanged = UseResult
+		}, {
+			ConnectButton = ReactModule.createElement(IconButton, {
+				icon = UseMemoResult1,
+				variant = if UseSignalStateResult then ButtonVariant.Utility else ButtonVariant.Standard,
+				size = InputSize.Medium,
+				isDisabled = UseSignalStateResult,
+				Visible = UseMemoResult.shouldShow(),
+				onActivated = UseResult1
+			})
+		})
 	})
 end)

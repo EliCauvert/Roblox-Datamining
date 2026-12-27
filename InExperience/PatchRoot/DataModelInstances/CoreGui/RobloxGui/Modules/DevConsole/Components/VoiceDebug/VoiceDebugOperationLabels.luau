@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Config = {
+﻿local config = {
 	ice = "ICE",
 	sdp = "SDP",
 	ssrc = "SSRC",
@@ -12,60 +9,59 @@ local Segments = { "State", "Operation", "Event" }
 
 local function stripTrailingSuffix(Text: string): string
 	-- upvalues: Segments (copy)
-	local A = nil
-	for _, Segment in Segments do
-		A = #Text - #Segment
+	local v1 = nil
+	for _, segment in Segments do
+		v1 = #Text - #segment
 		
-		if A > 0 and Text:sub(A + 1) == Segment then
-			return Text:sub(1, A)
+		if v1 > 0 and Text:sub(v1 + 1) == segment then
+			return Text:sub(1, v1)
 		end
 	end
 	return Text
 end
 
 local function splitPascalCase(Text: string)
-	local T = {}
+	local t = {}
 	local Text1 = ""
 	
 	for i = 1, #Text do
 		local Segment = Text:sub(i, i)
-		local Segment1: string = Text:sub(i + 1, i + 1)
 		Text1 ..= Segment
 		local HasU = Segment:match("%u") ~= nil
-		local HasU1 = Segment1:match("%u") ~= nil
+		local HasU1 = Text:sub(i + 1, i + 1):match("%u") ~= nil
 		
 		if HasU or not HasU1 then
 			if HasU and HasU1 and Text:sub(i + 2, i + 2):match("%l") then
-				T[#T + 1] = Text1
+				t[#t + 1] = Text1
 				Text1 = ""
 			end
 		else
-			T[#T + 1] = Text1
+			t[#t + 1] = Text1
 			Text1 = ""
 		end
 	end
 	if Text1 ~= "" then
-		T[#T + 1] = Text1
+		t[#t + 1] = Text1
 	end
-	return T
+	return t
 end
 
-local function canonicalizeWord(Text: string) --[[ Line: 48 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Config (copy)
-	return Config[Text:lower()] or Text
+local function _(Text: string)
+	-- upvalues: config (copy)
+	return config[Text:lower()] or Text
 end
 
 local function humanizeName(p1): string
-	-- upvalues: splitPascalCase (copy), stripTrailingSuffix (copy), Config (copy), canonicalizeWord (copy)
+	-- upvalues: splitPascalCase (copy), stripTrailingSuffix (copy), config (copy)
 	local SplitPascalCaseResult = splitPascalCase(stripTrailingSuffix(p1))
 	
-	for i, Value in SplitPascalCaseResult do
-		SplitPascalCaseResult[i] = canonicalizeWord(Value)
+	for i, Text in SplitPascalCaseResult do
+		SplitPascalCaseResult[i] = config[Text:lower()] or Text
 	end
 	return table.concat(SplitPascalCaseResult, " ")
 end
 
-local ClientConfig = {
+local OperationTypeLabels = {
 	ClientJoinOperation = "Join",
 	ClientLeaveOperation = "Leave",
 	ClientPublishOperation = "Publish",
@@ -131,12 +127,12 @@ local EventNameLabels = {
 }
 
 return {
-	operationTypeLabels = ClientConfig,
+	operationTypeLabels = OperationTypeLabels,
 	eventNameLabels = EventNameLabels,
 	humanizeName = humanizeName,
 	labelForOperationType = function(p2)
-		-- upvalues: ClientConfig (copy), humanizeName (copy)
-		return ClientConfig[p2] or humanizeName(p2)
+		-- upvalues: OperationTypeLabels (copy), humanizeName (copy)
+		return OperationTypeLabels[p2] or humanizeName(p2)
 	end,
 	labelForEventName = function(p2)
 		-- upvalues: EventNameLabels (copy), humanizeName (copy)

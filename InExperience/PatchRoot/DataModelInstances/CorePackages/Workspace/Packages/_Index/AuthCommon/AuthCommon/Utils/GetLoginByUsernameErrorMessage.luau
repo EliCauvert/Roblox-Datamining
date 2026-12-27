@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
-local GetAppFeaturePoliciesFunction = require(AuthCommon.Parent.UniversalAppPolicy).getAppFeaturePolicies
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local LoginErrorCodesModule = require(AuthCommon.Enums.LoginErrorCodes)
 local LoginErrorCodeSSOModule = require(AuthCommon.Enums.LoginErrorCodeSSO)
 local FFlagEnableIllegalChildAccountLinkingErrorMessageOnSSOModule = require(AuthCommon.Flags.FFlagEnableIllegalChildAccountLinkingErrorMessageOnSSO)
 local FFlagEnableQuickLoginNetworkChangedErrorModule = require(AuthCommon.Flags.FFlagEnableQuickLoginNetworkChangedError)
-local PlatformAccountName = GetAppFeaturePoliciesFunction().getPlatformAccountName()
-local Map = {
+local PlatformAccountName = require(AuthCommon.Parent.UniversalAppPolicy).getAppFeaturePolicies().getPlatformAccountName()
+local config = {
 	[LoginErrorCodeSSOModule.AuthError] = "Authentication.Login.Response.SomethingWentWrong",
 	[LoginErrorCodeSSOModule.ExternalIdentityAlreadyConnected] = {
 		"Authentication.Login.Response.PlatformAlreadyLinked",
@@ -34,12 +30,12 @@ local Map = {
 }
 
 if FFlagEnableIllegalChildAccountLinkingErrorMessageOnSSOModule then
-	Map[LoginErrorCodesModule.IllegalChildAccountLinking] = "Authentication.Login.LinkIllegalChildAccountLinking"
+	config[LoginErrorCodesModule.IllegalChildAccountLinking] = "Authentication.Login.LinkIllegalChildAccountLinking"
 end
 if FFlagEnableQuickLoginNetworkChangedErrorModule then
-	Map[LoginErrorCodesModule.NetworkChanged] = "Authentication.CrossDevice.Label.InvalidLocationError"
+	config[LoginErrorCodesModule.NetworkChanged] = "Authentication.CrossDevice.Label.InvalidLocationError"
 end
 return function(p1)
-	-- upvalues: Map (copy)
-	return if Map[p1] then Map[p1] else "Authentication.Login.Response.SomethingWentWrong"
+	-- upvalues: config (copy)
+	return if config[p1] then config[p1] else "Authentication.Login.Response.SomethingWentWrong"
 end

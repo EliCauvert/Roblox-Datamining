@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Parent = script:FindFirstAncestor("AppBlox").Parent
 local RoactModule = require(Parent.Roact)
 local UIBloxModule = require(Parent.UIBlox)
@@ -15,7 +12,7 @@ local Images = UIBloxModule.App.ImageSet.Images
 local AXFixScrollingCarouselShowRightButton = game:DefineFastFlag("AXFixScrollingCarouselShowRightButton", false)
 local IconsActionsCycleLeft = Images["icons/actions/cycleLeft"]
 local IconsActionsCycleRight = Images["icons/actions/cycleRight"]
-local Config = {
+local config = {
 	frequency = 2,
 	dampingRatio = 0.9,
 	restingPositionLimit = 0.5,
@@ -56,6 +53,8 @@ function ScrollingAppCarousel.handleScroll(p1, p2)
 		local Index = p1.props.index
 		local MaxNumOfItemsVisible = p1.state.maxNumOfItemsVisible
 		p1:scrollToIndex(Index, Index + (p2 and MaxNumOfItemsVisible or -MaxNumOfItemsVisible))
+		
+		return
 	end
 end
 
@@ -71,7 +70,7 @@ function ScrollingAppCarousel.handleResize(p1, Frame: Frame)
 end
 
 function ScrollingAppCarousel.scrollToIndex(p1, Index: number, Index1: number)
-	-- upvalues: ArgCheckModule (copy), UserGameSettings (copy), OtterModule (copy), Config (copy)
+	-- upvalues: ArgCheckModule (copy), UserGameSettings (copy), OtterModule (copy), config (copy)
 	ArgCheckModule.assert(not p1.props.isScrollingDisabled, "scrolling should be disabled")
 	local NewItemWidth = p1.props.itemWidth + p1.props.itemPadding
 	local ScaledIndex = (Index - 1) * NewItemWidth
@@ -81,8 +80,10 @@ function ScrollingAppCarousel.scrollToIndex(p1, Index: number, Index1: number)
 	
 	if UserGameSettings.ReducedMotion then
 		p1.carouselMotor:setGoal(OtterModule.instant(ScaledLargest))
+		
+		return
 	else
-		p1.carouselMotor:setGoal(OtterModule.spring(ScaledLargest, Config))
+		p1.carouselMotor:setGoal(OtterModule.spring(ScaledLargest, config))
 	end
 end
 

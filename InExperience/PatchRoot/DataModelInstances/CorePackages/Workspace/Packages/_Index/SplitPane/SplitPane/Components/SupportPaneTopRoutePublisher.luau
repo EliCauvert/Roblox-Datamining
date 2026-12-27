@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("SplitPane").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("SplitPane").Parent.React)
 local SplitPaneStoreModule = require(script.Parent.Parent.Stores.SplitPaneStore)
 local RouteIdentityMatchesModule = require(script.Parent.Parent.Utils.routeIdentityMatches)
 

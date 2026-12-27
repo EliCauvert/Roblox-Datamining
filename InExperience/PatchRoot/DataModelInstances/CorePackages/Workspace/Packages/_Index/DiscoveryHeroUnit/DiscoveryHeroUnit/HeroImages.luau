@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
-
-local DiscoveryHeroUnit = script:FindFirstAncestor("DiscoveryHeroUnit")
+﻿local DiscoveryHeroUnit = script:FindFirstAncestor("DiscoveryHeroUnit")
 local Parent = DiscoveryHeroUnit.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Foundation)
@@ -13,22 +10,22 @@ local GetYPositionOffsetForMotionFunction = ParallaxUtilsModule.getYPositionOffs
 local GetNormalizedTopPositionFunction = ParallaxUtilsModule.getNormalizedTopPosition
 local _ = require(DiscoveryHeroUnit.HeroUnitTypes)
 
-local function calculateModifiedNormalizedPosition(NormalizedPosition: number, Current: number, p1: number): number --[[ Line: 71 | Recovered 2 calls inlined by the compiler ]]
-	return if NormalizedPosition < 0 and p1 and p1 > 0 then math.clamp(NormalizedPosition / p1, -1, 0) elseif Current == nil or Current <= 0 or Current >= 1 then NormalizedPosition else math.clamp(NormalizedPosition / Current, 0, 1)
+local function _(p1: number, p2: number, p3: number): number
+	return if p1 < 0 and p3 and p3 > 0 then math.clamp(p1 / p3, -1, 0) elseif p2 == nil or p2 <= 0 or p2 >= 1 then p1 else math.clamp(p1 / p2, 0, 1)
 end
 
-local function computeNormalizedHeroUnitHeight(Current, Y) --[[ Line: 87 | Recovered 2 calls inlined by the compiler ]]
-	if Current == nil then
+local _ = function(p1, p2)
+	if p1 == nil then
 		return nil
 	else
-		local Y1: number = Current.AbsoluteWindowSize.Y
+		local Y: number = p1.AbsoluteWindowSize.Y
 		
-		return if Y1 <= 0 then nil else Y / Y1
+		return if Y <= 0 then nil else p2 / Y
 	end
 end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: ArgCheckModule (copy), ReactModule (copy), GetNormalizedTopPositionFunction (copy), UseNormalizedVerticalProgressFunction (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), GetYPositionOffsetForMotionFunction (copy), computeNormalizedHeroUnitHeight (copy), calculateModifiedNormalizedPosition (copy)
+	-- upvalues: ArgCheckModule (copy), ReactModule (copy), GetNormalizedTopPositionFunction (copy), UseNormalizedVerticalProgressFunction (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), GetYPositionOffsetForMotionFunction (copy)
 	ArgCheckModule.assert(Frame.foregroundAspectRatio > 0, "HeroImages: foregroundAspectRatio must be > 0")
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -48,13 +45,13 @@ return ReactModule.memo(function(Frame: Frame)
 	end, { Frame.verticalScrollingFrameRef })
 	local UseNormalizedVerticalProgressResult = UseNormalizedVerticalProgressFunction(Frame.verticalScrollingFrameRef, UseRefResult)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(Vector2.new(0, 0))
-	local UseResult1 = ReactModule.useCallback(function(p1, p2, Scale: number, p3: number, p4: number): Vector2
+	local UseResult1 = ReactModule.useCallback(function(p1, p2, p3: number, p4: number, p5: number): Vector2
 		-- upvalues: ArgCheckModule (upval)
-		ArgCheckModule.assert(p3 > 0)
 		ArgCheckModule.assert(p4 > 0)
-		local Y = p1 - p2 + Scale * 2
+		ArgCheckModule.assert(p5 > 0)
+		local Y = p1 - p2 + p3 * 2
 		
-		return Vector2.new(p3 / p4 * Y, Y)
+		return Vector2.new(p4 / p5 * Y, Y)
 	end, {})
 	local NewForegroundOverflow = if Frame.foregroundAspectRatio == 1 then Frame.foregroundOverflow + Frame.tokens.Padding.Small else Frame.foregroundOverflow - Frame.tokens.Padding.Small
 	local ScaledBackgroundOverflow = Frame.backgroundOverflow * 2
@@ -87,16 +84,23 @@ return ReactModule.memo(function(Frame: Frame)
 				imageSize = UseBindingResult1,
 				frameSize = UseBindingResult
 			}):map(function(p1): Vector2
-				-- upvalues: UseRefResult1 (copy), GetNormalizedTopPositionFunction (upval), Frame (copy), UseRefResult (copy), GetYPositionOffsetForMotionFunction (upval), ScaledBackgroundOverflow (copy), BackgroundOverflow (copy), UseResult1 (copy), computeNormalizedHeroUnitHeight (upval), calculateModifiedNormalizedPosition (upval)
+				-- upvalues: UseRefResult1 (copy), GetNormalizedTopPositionFunction (upval), Frame (copy), UseRefResult (copy), GetYPositionOffsetForMotionFunction (upval), ScaledBackgroundOverflow (copy), BackgroundOverflow (copy), UseResult1 (copy)
 				if UseRefResult1.current == nil then
 					UseRefResult1.current = GetNormalizedTopPositionFunction(Frame.verticalScrollingFrameRef.current, UseRefResult.current)
 				end
 				local Current = Frame.verticalScrollingFrameRef.current
 				local Y = p1.frameSize.Y
-				local NormalizedHeroUnitHeight = computeNormalizedHeroUnitHeight(Current, Y)
+				local v1 = nil
+				
+				if Current == nil then
+					v1 = nil
+				else
+					local Y1: number = Current.AbsoluteWindowSize.Y
+					v1 = if Y1 <= 0 then nil else Y / Y1
+				end
 				local NormalizedPosition: number = p1.normalizedPosition
 				local Current1: number = UseRefResult1.current
-				local YPositionOffsetForMotion = GetYPositionOffsetForMotionFunction(calculateModifiedNormalizedPosition(NormalizedPosition, Current1, NormalizedHeroUnitHeight), 0, ScaledBackgroundOverflow, BackgroundOverflow)
+				local YPositionOffsetForMotion = GetYPositionOffsetForMotionFunction(if NormalizedPosition < 0 and v1 and v1 > 0 then math.clamp(NormalizedPosition / v1, -1, 0) elseif Current1 == nil or Current1 <= 0 or Current1 >= 1 then NormalizedPosition else math.clamp(NormalizedPosition / Current1, 0, 1), 0, ScaledBackgroundOverflow, BackgroundOverflow)
 				local ImageSize = p1.imageSize
 				
 				if ImageSize.X > 0 and ImageSize.Y > 0 and UseRefResult and UseRefResult.current then
@@ -141,23 +145,30 @@ return ReactModule.memo(function(Frame: Frame)
 				normalizedPosition = UseNormalizedVerticalProgressResult,
 				frameSize = UseBindingResult
 			}):map(function(p1): UDim2
-				-- upvalues: UseRefResult1 (copy), GetNormalizedTopPositionFunction (upval), Frame (copy), UseRefResult (copy), GetYPositionOffsetForMotionFunction (upval), NewForegroundOverflow (copy), computeNormalizedHeroUnitHeight (upval), calculateModifiedNormalizedPosition (upval)
+				-- upvalues: UseRefResult1 (copy), GetNormalizedTopPositionFunction (upval), Frame (copy), UseRefResult (copy), GetYPositionOffsetForMotionFunction (upval), NewForegroundOverflow (copy)
 				if UseRefResult1.current == nil then
 					UseRefResult1.current = GetNormalizedTopPositionFunction(Frame.verticalScrollingFrameRef.current, UseRefResult.current)
 				end
 				local Current = Frame.verticalScrollingFrameRef.current
 				local Y = p1.frameSize.Y
-				local NormalizedHeroUnitHeight = computeNormalizedHeroUnitHeight(Current, Y)
+				local v1 = nil
+				
+				if Current == nil then
+					v1 = nil
+				else
+					local Y1: number = Current.AbsoluteWindowSize.Y
+					v1 = if Y1 <= 0 then nil else Y / Y1
+				end
 				local NormalizedPosition: number = p1.normalizedPosition
 				local Current1: number = UseRefResult1.current
-				local ModifiedNormalizedPosition = calculateModifiedNormalizedPosition(NormalizedPosition, Current1, NormalizedHeroUnitHeight)
-				local Y1 = p1.frameSize.Y
-				local Negated = -((Y1 - Frame.foregroundOverflow) / Frame.foregroundAspectRatio - Y1)
+				local ClampedValue = if NormalizedPosition < 0 and v1 and v1 > 0 then math.clamp(NormalizedPosition / v1, -1, 0) elseif Current1 == nil or Current1 <= 0 or Current1 >= 1 then NormalizedPosition else math.clamp(NormalizedPosition / Current1, 0, 1)
+				local Y2 = p1.frameSize.Y
+				local Negated = -((Y2 - Frame.foregroundOverflow) / Frame.foregroundAspectRatio - Y2)
 				
 				if Frame.foregroundAspectRatio == 1 then
 					Negated -= Frame.tokens.Size.Size_1500
 				end
-				return UDim2.new(0.5, 0, 0, (GetYPositionOffsetForMotionFunction(ModifiedNormalizedPosition, Negated, NewForegroundOverflow, 0)))
+				return UDim2.new(0.5, 0, 0, (GetYPositionOffsetForMotionFunction(ClampedValue, Negated, NewForegroundOverflow, 0)))
 			end) else UDim2.new(0.5, 0, 0, 0),
 			Image = Frame.foregroundImage,
 			ZIndex = 1,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local StyleWidgetsModule = require(CoreGui.RobloxGui.Modules.StyleWidgets)
 local StatsUtilsModule = require(CoreGui.RobloxGui.Modules.Stats.StatsUtils)
 local StatsMiniTextPanelModule = require(CoreGui.RobloxGui.Modules.Stats.StatsMiniTextPanel)
@@ -10,32 +7,32 @@ local _UDim2 = UDim2.new(0, 0, 0, 0)
 local _UDim2_1 = UDim2.new(0.5, 0, 1, -StyleWidgetsModule.TabSelectionHeight)
 local _UDim2_2 = UDim2.new(0.5, 0, 0, 0)
 local _UDim2_3 = UDim2.new(0.5, 0, 1, -StyleWidgetsModule.TabSelectionHeight)
-local Module = {}
-Module.__index = Module
+local StatsButtonModule = {}
+StatsButtonModule.__index = StatsButtonModule
 
-function Module.new(StatType)
-	-- upvalues: Module (copy), StatsUtilsModule (copy), StatsMiniTextPanelModule (copy), _UDim2_1 (copy), _UDim2 (copy), StatsAnnotatedGraphModule (copy), _UDim2_3 (copy), _UDim2_2 (copy), StyleWidgetsModule (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T._statType = StatType
-	T._button = Instance.new("TextButton")
-	T._button.Name = "PS_Button"
-	T._button.Text = ""
-	StatsUtilsModule.StyleButton(T._button)
-	T._textPanel = StatsMiniTextPanelModule.new(StatType)
-	T._textPanel:PlaceInParent(T._button, _UDim2_1, _UDim2)
-	T._graph = StatsAnnotatedGraphModule.new(StatType, false)
-	T._graph:PlaceInParent(T._button, _UDim2_3, _UDim2_2)
-	T._textPanel:SetZIndex(StatsUtilsModule.TextZIndex)
-	T._graph:SetZIndex(StatsUtilsModule.GraphZIndex)
-	T._tabSelection = StyleWidgetsModule.MakeTabSelectionWidget(T._button)
-	T._isSelected = false
-	T:_updateTabSelectionState()
+function StatsButtonModule.new(StatType)
+	-- upvalues: StatsButtonModule (copy), StatsUtilsModule (copy), StatsMiniTextPanelModule (copy), _UDim2_1 (copy), _UDim2 (copy), StatsAnnotatedGraphModule (copy), _UDim2_3 (copy), _UDim2_2 (copy), StyleWidgetsModule (copy)
+	local t = {}
+	setmetatable(t, StatsButtonModule)
+	t._statType = StatType
+	t._button = Instance.new("TextButton")
+	t._button.Name = "PS_Button"
+	t._button.Text = ""
+	StatsUtilsModule.StyleButton(t._button)
+	t._textPanel = StatsMiniTextPanelModule.new(StatType)
+	t._textPanel:PlaceInParent(t._button, _UDim2_1, _UDim2)
+	t._graph = StatsAnnotatedGraphModule.new(StatType, false)
+	t._graph:PlaceInParent(t._button, _UDim2_3, _UDim2_2)
+	t._textPanel:SetZIndex(StatsUtilsModule.TextZIndex)
+	t._graph:SetZIndex(StatsUtilsModule.GraphZIndex)
+	t._tabSelection = StyleWidgetsModule.MakeTabSelectionWidget(t._button)
+	t._isSelected = false
+	t:_updateTabSelectionState()
 	
-	return T
+	return t
 end
 
-function Module:OnPerformanceStatsShouldBeVisibleChanged()
+function StatsButtonModule:OnPerformanceStatsShouldBeVisibleChanged()
 	if self._graph then
 		self._graph:OnPerformanceStatsShouldBeVisibleChanged()
 	end
@@ -44,34 +41,34 @@ function Module:OnPerformanceStatsShouldBeVisibleChanged()
 	end
 end
 
-function Module:SetToggleCallbackFunction(Callback)
+function StatsButtonModule:SetToggleCallbackFunction(Callback)
 	self._button.MouseButton1Click:connect(function()
 		-- upvalues: Callback (copy), self (copy)
 		Callback(self._statType)
 	end)
 end
 
-function Module:SetSizeAndPosition(Size, Position)
+function StatsButtonModule:SetSizeAndPosition(Size, Position)
 	self._button.Size = Size
 	self._button.Position = Position
 end
 
-function Module:SetIsSelected(_isSelected)
+function StatsButtonModule:SetIsSelected(_isSelected)
 	self._isSelected = _isSelected
 	self:_updateTabSelectionState()
 end
 
-function Module:_updateTabSelectionState()
+function StatsButtonModule:_updateTabSelectionState()
 	self._tabSelection.Visible = self._isSelected
 end
 
-function Module:SetParent(Parent)
+function StatsButtonModule:SetParent(Parent)
 	self._button.Parent = Parent
 end
 
-function Module:SetStatsAggregator(p1)
+function StatsButtonModule:SetStatsAggregator(p1)
 	self._textPanel:SetStatsAggregator(p1)
 	self._graph:SetStatsAggregator(p1)
 end
 
-return Module
+return StatsButtonModule

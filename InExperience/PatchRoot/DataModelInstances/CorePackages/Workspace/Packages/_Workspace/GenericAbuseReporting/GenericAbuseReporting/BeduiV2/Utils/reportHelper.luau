@@ -1,40 +1,36 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local GetHumanoidDescriptionModule = require(Parent.GetHumanoidDescription)
 local PromiseModule = require(Parent.Promise)
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.AbuseSheetFlowTypes)
-local AppendReportAnythingTagsModule = require(GenericAbuseReporting.BeduiV2.Utils.appendReportAnythingTags)
 local FFlagEnableChatReportingTextChannelTag = require(Parent.SharedFlags).FFlagEnableChatReportingTextChannelTag
 local GetFFlagGetHumanoidDescriptionUpdatesV2EFunction = require(Parent.SharedFlags).GetFFlagGetHumanoidDescriptionUpdatesV2E
 local FFlagAbuseReportForwardCustomTagFieldsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportForwardCustomTagFields)
 local FFlagGenericAbuseReportingAvatarHumanoidDescriptionModule = require(GenericAbuseReporting.Flags.FFlagGenericAbuseReportingAvatarHumanoidDescription)
-local AppendReportAnythingTagsFunction = AppendReportAnythingTagsModule.appendReportAnythingTags
+local AppendReportAnythingTagsFunction = require(GenericAbuseReporting.BeduiV2.Utils.appendReportAnythingTags).appendReportAnythingTags
 local GetHumanoidDescriptionFunction = GetHumanoidDescriptionModule.getHumanoidDescription
 
 local function tag(AbuseVector)
 	return if AbuseVector then { valueList = { { data = AbuseVector } } } else nil
 end
 
-local function isAllCapsKey(Text: string): boolean --[[ Line: 62 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string): boolean
 	return typeof(Text) == "string" and string.match(Text, "^[A-Z_][A-Z0-9_]*$") ~= nil
 end
 
 local function appendCustomTagFields(Tags, p1)
-	-- upvalues: tag (copy), isAllCapsKey (copy)
+	-- upvalues: tag (copy)
 	local Custom = p1.data.custom
 	
 	if not Custom then return end
-	for i, Value in pairs(Custom) do
-		if isAllCapsKey(i) then
-			local ValueType = typeof(Value)
+	for i, value in pairs(Custom) do
+		if typeof(i) == "string" and string.match(i, "^[A-Z_][A-Z0-9_]*$") ~= nil then
+			local ValueType = typeof(value)
 			
 			if ValueType == "string" or ValueType == "number" or ValueType == "boolean" then
-				Tags[i] = tag((tostring(Value)))
+				Tags[i] = tag((tostring(value)))
 			end
 		end
 	end
@@ -45,8 +41,8 @@ local function buildVoiceReport(p2, p3)
 	local ValueList = {}
 	
 	if p3 then
-		for _, SortedPlayerListUserId in ipairs(p3.sortedPlayerListUserIds) do
-			table.insert(ValueList, { data = tostring(SortedPlayerListUserId) })
+		for _, sortedPlayerListUserId in ipairs(p3.sortedPlayerListUserIds) do
+			table.insert(ValueList, { data = tostring(sortedPlayerListUserId) })
 		end
 	end
 	local LocalPlayer = Players.LocalPlayer
@@ -74,7 +70,7 @@ end
 local function buildChatReport(p4, p5)
 	-- upvalues: Players (copy), tag (copy), FFlagEnableChatReportingTextChannelTag (copy), FFlagAbuseReportForwardCustomTagFieldsModule (copy), appendCustomTagFields (copy)
 	local LocalPlayer = Players.LocalPlayer
-	local Data = {
+	local config = {
 		tags = {
 			ENTRY_POINT = tag("in-experience"),
 			SUBMITTER_USER_ID = tag((tostring(LocalPlayer and LocalPlayer.UserId or 0))),
@@ -91,15 +87,15 @@ local function buildChatReport(p4, p5)
 	
 	if FFlagEnableChatReportingTextChannelTag then
 		local Channel = p5.targetMessages and (p5.targetMessages[1] and p5.targetMessages[1].channel)
-		Data.tags.IN_GAME_CHAT_TEXT_CHANNEL = tag(if Channel then Channel.Name else "RBXGlobal")
+		config.tags.IN_GAME_CHAT_TEXT_CHANNEL = tag(if Channel then Channel.Name else "RBXGlobal")
 	end
 	if FFlagAbuseReportForwardCustomTagFieldsModule then
-		appendCustomTagFields(Data.tags, p4)
+		appendCustomTagFields(config.tags, p4)
 	end
-	return Data
+	return config
 end
 
-local function getTargetHumanoidDescription(p4, p5)
+local _ = function(p4, p5)
 	-- upvalues: GetFFlagGetHumanoidDescriptionUpdatesV2EFunction (copy), GetHumanoidDescriptionFunction (copy)
 	if GetFFlagGetHumanoidDescriptionUpdatesV2EFunction() and p5 then
 		local IdentifiedAvatar = p5.identificationResults.identifiedAvatars[p4]
@@ -114,7 +110,7 @@ end
 local function buildAvatarReport(p4, p5)
 	-- upvalues: Players (copy), tag (copy), AppendReportAnythingTagsFunction (copy), FFlagGenericAbuseReportingAvatarHumanoidDescriptionModule (copy), GetFFlagGetHumanoidDescriptionUpdatesV2EFunction (copy), GetHumanoidDescriptionFunction (copy), HttpService (copy), FFlagAbuseReportForwardCustomTagFieldsModule (copy), appendCustomTagFields (copy)
 	local LocalPlayer = Players.LocalPlayer
-	local ReportInfo = {
+	local Tags = {
 		ENTRY_POINT = tag("in-experience"),
 		SUBMITTER_USER_ID = tag((tostring(LocalPlayer and LocalPlayer.UserId or 0))),
 		REPORT_TARGET_USER_ID = tag(p4.data.targetIdStr),
@@ -122,36 +118,31 @@ local function buildAvatarReport(p4, p5)
 		REPORTER_COMMENT = tag(p4.data.comment or ""),
 		REPORTED_ABUSE_VECTOR = tag(p4.data.abuseVector)
 	}
-	AppendReportAnythingTagsFunction(ReportInfo, p5)
+	AppendReportAnythingTagsFunction(Tags, p5)
 	local Number: number? = tonumber(p4.data.targetIdStr)
-	
-	if FFlagGenericAbuseReportingAvatarHumanoidDescriptionModule and Number then
-		local Flag = false
-		local HumanoidDescription2 = nil
-		local HumanoidDescription = nil
-		
-		if GetFFlagGetHumanoidDescriptionUpdatesV2EFunction() and p5 then
-			local IdentifiedAvatar = p5.identificationResults.identifiedAvatars[Number]
-			
-			if IdentifiedAvatar and IdentifiedAvatar.humanoidDescription and IdentifiedAvatar.humanoidDescriptionStatus == "OK" then
-				HumanoidDescription = IdentifiedAvatar.humanoidDescription
-				HumanoidDescription2 = IdentifiedAvatar.humanoidDescriptionStatus
-			else
-				Flag = true
+	local HumanoidDescription = nil
+	local HumanoidDescription2 = nil
+	repeat
+		if not FFlagGenericAbuseReportingAvatarHumanoidDescriptionModule or not Number then break end
+		repeat
+			if GetFFlagGetHumanoidDescriptionUpdatesV2EFunction() and p5 then
+				local IdentifiedAvatar = p5.identificationResults.identifiedAvatars[Number]
+				
+				if IdentifiedAvatar and IdentifiedAvatar.humanoidDescription and IdentifiedAvatar.humanoidDescriptionStatus == "OK" then
+					HumanoidDescription = IdentifiedAvatar.humanoidDescription
+					HumanoidDescription2 = IdentifiedAvatar.humanoidDescriptionStatus
+					break
+				end
 			end
-		else
-			Flag = true
-		end
-		if Flag then
 			HumanoidDescription, HumanoidDescription2 = GetHumanoidDescriptionFunction(Number)
-		end
-		ReportInfo.REPORT_TARGET_HUMANOID_DESCRIPTION = tag(HttpService:JSONEncode(HumanoidDescription))
-		ReportInfo.REPORT_TARGET_HUMANOID_DESCRIPTION_STATUS = tag(HumanoidDescription2)
-	end
+		until true
+		Tags.REPORT_TARGET_HUMANOID_DESCRIPTION = tag(HttpService:JSONEncode(HumanoidDescription))
+		Tags.REPORT_TARGET_HUMANOID_DESCRIPTION_STATUS = tag(HumanoidDescription2)
+	until true
 	if FFlagAbuseReportForwardCustomTagFieldsModule then
-		appendCustomTagFields(ReportInfo, p4)
+		appendCustomTagFields(Tags, p4)
 	end
-	return { tags = ReportInfo }
+	return { tags = Tags }
 end
 
 local function buildPlaceReport(p4, p5)

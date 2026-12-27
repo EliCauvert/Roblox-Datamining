@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local GenerateStringIdFunction = require(script:FindFirstAncestor("PlaceInfoRodux").Parent.AppCommonLib).GenerateStringId
+﻿local GenerateStringIdFunction = require(script:FindFirstAncestor("PlaceInfoRodux").Parent.AppCommonLib).GenerateStringId
 local PlaceInfoModelModule = require(script.Parent.PlaceInfoModel)
-local Module = {
+local MockPlaceInfoModelModule = {
 	mock = function()
 		-- upvalues: PlaceInfoModelModule (copy), GenerateStringIdFunction (copy)
 		local NewPlaceInfoModel = PlaceInfoModelModule.new()
@@ -23,6 +20,6 @@ local Module = {
 		return NewPlaceInfoModel
 	end
 }
-setmetatable(Module, { __index = PlaceInfoModelModule })
+setmetatable(MockPlaceInfoModelModule, { __index = PlaceInfoModelModule })
 
-return Module
+return MockPlaceInfoModelModule

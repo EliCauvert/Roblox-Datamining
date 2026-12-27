@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
@@ -36,9 +33,7 @@ function SaveAvatarPrompt.init(p1)
 		itemListScrollable = false
 	})
 	p1.middleContentRef = RoactModule.createRef()
-	local Binding, Binding2 = RoactModule.createBinding(UDim2.new(1, 0, 0, 200))
-	p1.contentSize = Binding
-	p1.updateContentSize = Binding2
+	p1.contentSize, p1.updateContentSize = RoactModule.createBinding(UDim2.new(1, 0, 0, 200))
 	
 	function p1.onAlertSizeChanged(Frame)
 		-- upvalues: p1 (copy)
@@ -151,11 +146,15 @@ function SaveAvatarPrompt.getConformedHumanoidDescription(p1, HumanoidDescriptio
 		-- upvalues: p1 (copy)
 		if p1.mounted then
 			p1:setState({ conformedHumanoidDescription = Result })
+			
+			return
 		end
 	end, function(_)
 		-- upvalues: p1 (copy)
 		if p1.mounted then
 			p1:setState({ getConformedDescriptionFailed = true })
+			
+			return
 		end
 	end)
 end

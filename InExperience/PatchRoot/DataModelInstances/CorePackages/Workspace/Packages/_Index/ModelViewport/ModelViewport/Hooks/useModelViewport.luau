@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local ModelViewport = script:FindFirstAncestor("ModelViewport")
 local ReactModule = require(ModelViewport.Parent.React)
 local ConstantsModule = require(ModelViewport.Constants)
@@ -11,8 +8,8 @@ local CreateCameraControllerModule = require(ModelViewport.createCameraControlle
 local UseModelViewportSceneModule = require(ModelViewport.Hooks.useModelViewportScene)
 local UseViewportGamepadInputModule = require(ModelViewport.Hooks.useViewportGamepadInput)
 local UseViewportPointerInputModule = require(ModelViewport.Hooks.useViewportPointerInput)
-local T = {}
-local T1 = {}
+local t = {}
+local t1 = {}
 
 local function applyCameraToScene(SceneRefs, UseStateResult)
 	local Current = SceneRefs.camera.current
@@ -31,9 +28,9 @@ local function applyCameraToScene(SceneRefs, UseStateResult)
 end
 
 return function(p1)
-	-- upvalues: T (copy), T1 (copy), UseModelViewportSceneModule (copy), ReactModule (copy), applyCameraToScene (copy), RunService (copy), CreateCameraControllerModule (copy), RotationModeModule (copy), ConstantsModule (copy), UseViewportPointerInputModule (copy), UseViewportGamepadInputModule (copy)
-	local Framing = p1.framing or T
-	local Interaction = p1.interaction or T1
+	-- upvalues: t (copy), t1 (copy), UseModelViewportSceneModule (copy), ReactModule (copy), applyCameraToScene (copy), RunService (copy), CreateCameraControllerModule (copy), RotationModeModule (copy), ConstantsModule (copy), UseViewportPointerInputModule (copy), UseViewportGamepadInputModule (copy)
+	local Framing = p1.framing or t
+	local Interaction = p1.interaction or t1
 	local UseModelViewportSceneModuleResult = UseModelViewportSceneModule()
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(Framing)
@@ -54,6 +51,8 @@ return function(p1)
 				if v1.isTransitioning() then
 					if not Current then
 						UseRefResult.current = RunService.RenderStepped:Connect(v1.step)
+						
+						return
 					end
 				elseif Current then
 					Current:Disconnect()
@@ -75,6 +74,8 @@ return function(p1)
 		
 		if Focus == UseRefResult3.current then
 			UseStateResult.setModel(p1.model, true)
+			
+			return
 		else
 			UseRefResult3.current = Focus
 			UseStateResult.setModel(p1.model, false)

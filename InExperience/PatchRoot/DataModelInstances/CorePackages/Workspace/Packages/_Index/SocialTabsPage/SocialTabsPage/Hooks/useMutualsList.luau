@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
+﻿local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local ReactModule = require(Parent.React)
 local UseSignalProfileInsightsByUserIdFunction = require(Parent.ProfileInsights).useSignalProfileInsightsByUserId

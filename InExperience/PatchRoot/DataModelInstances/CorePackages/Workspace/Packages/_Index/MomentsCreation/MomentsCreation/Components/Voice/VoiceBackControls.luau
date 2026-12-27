@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -35,7 +32,7 @@ return function()
 		{ id = "keep", text = UseLocalizationResult.keep }
 	}
 	
-	local function fireContinueEditing() --[[ Line: 55 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval)
 		FireAnalyticsEventModule(EventNames.EditingFlowVoiceContinueEditingPressed, MakeCreationEventFieldsModule.makeVoiceEventFields())
 	end
@@ -53,14 +50,16 @@ return function()
 			side = FoundationModule.Enums.PopoverSide.Bottom,
 			align = FoundationModule.Enums.PopoverAlign.Start,
 			onPressedOutside = function()
-				-- upvalues: UseToggleStateResult (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), fireContinueEditing (copy)
+				-- upvalues: UseToggleStateResult (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval)
 				if UseToggleStateResult.enabled then
 					UseToggleStateResult.disable()
-					fireContinueEditing()
+					FireAnalyticsEventModule(EventNames.EditingFlowVoiceContinueEditingPressed, MakeCreationEventFieldsModule.makeVoiceEventFields())
+					
+					return
 				end
 			end,
 			onActivated = function(p1)
-				-- upvalues: UseToggleStateResult (copy), UseCreationControllerResult (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), fireContinueEditing (copy)
+				-- upvalues: UseToggleStateResult (copy), UseCreationControllerResult (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval)
 				UseToggleStateResult.disable()
 				
 				if p1 == "discard" then
@@ -69,7 +68,7 @@ return function()
 					return
 				end
 				if p1 == "keep" then
-					fireContinueEditing()
+					FireAnalyticsEventModule(EventNames.EditingFlowVoiceContinueEditingPressed, MakeCreationEventFieldsModule.makeVoiceEventFields())
 				end
 			end,
 			items = Items
@@ -83,6 +82,8 @@ return function()
 					
 					if ActiveSession ~= nil and ActiveSession.getIsDirty(false) then
 						UseToggleStateResult.toggle()
+						
+						return
 					else
 						UseCreationControllerResult.commitActiveTool()
 					end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Achievements = script:FindFirstAncestor("Achievements")
+﻿local Achievements = script:FindFirstAncestor("Achievements")
 local Parent = Achievements.Parent
 local _ = require(Parent.Signal)
 local LoggerModule = require(Achievements.Logger)
@@ -33,34 +30,32 @@ return {
 	end,
 	_checkPollster = function(p1, LastUniverseId)
 		-- upvalues: PromiseModule (copy), DashModule (copy), GetUserVoteCountModule (copy), LoggerModule (copy)
-		if p1.platformCloudStorageService and p1.platformCloudStorageService:IsUserDataAvailable() then
-			return PromiseModule.new(function()
-				-- upvalues: p1 (copy), DashModule (upval), LastUniverseId (copy)
-				local Data = p1.platformCloudStorageService:GetUserDataAsync("UniversesVoted").data or {}
+		return if p1.platformCloudStorageService and p1.platformCloudStorageService:IsUserDataAvailable() then PromiseModule.new(function()
+			-- upvalues: p1 (copy), DashModule (upval), LastUniverseId (copy)
+			local Data = p1.platformCloudStorageService:GetUserDataAsync("UniversesVoted").data or {}
+			
+			if #Data < 5 and not DashModule.includes(Data, LastUniverseId) then
+				table.insert(Data, LastUniverseId)
+				p1.platformCloudStorageService:SetUserDataAsync("UniversesVoted", { data = Data })
+			end
+			p1.fireVoteCountChanged(#Data)
+		end) else GetUserVoteCountModule(p1.requestImpl):andThen(function(Result)
+			-- upvalues: LoggerModule (upval), p1 (copy)
+			if Result.responseBody == nil then
+				LoggerModule:warning("Response has no body.")
 				
-				if #Data < 5 and not DashModule.includes(Data, LastUniverseId) then
-					table.insert(Data, LastUniverseId)
-					p1.platformCloudStorageService:SetUserDataAsync("UniversesVoted", { data = Data })
-				end
-				p1.fireVoteCountChanged(#Data)
-			end)
-		else
-			return GetUserVoteCountModule(p1.requestImpl):andThen(function(Result)
-				-- upvalues: LoggerModule (upval), p1 (copy)
-				if Result.responseBody == nil then
-					LoggerModule:warning("Response has no body.")
-					
-					return
-				end
-				local VoteCount = Result.responseBody.voteCount
+				return
+			end
+			local VoteCount = Result.responseBody.voteCount
+			
+			if VoteCount == nil then
+				LoggerModule:warning("Response has no voteCount field.")
 				
-				if VoteCount == nil then
-					LoggerModule:warning("Response has no voteCount field.")
-				else
-					p1.fireVoteCountChanged(VoteCount)
-				end
-			end)
-		end
+				return
+			else
+				p1.fireVoteCountChanged(VoteCount)
+			end
+		end)
 	end,
 	stop = function(p1)
 		if p1.storeChangedConnection then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local Players = game:GetService("Players")
 local CreateDataCacheModule = require(DataHydration.createDataCache)
@@ -36,17 +33,18 @@ return function(p1)
 	Callback = function()
 		-- upvalues: FFlagBuildAgentAdCampaignRefreshEligibility (upval), T (copy), Effects (copy)
 		if FFlagBuildAgentAdCampaignRefreshEligibility then
-			for i, Value in T do
+			for i, value in T do
 				T[i] = nil
 				
-				if Value.dispose ~= nil then
-					Value.dispose()
+				if value.dispose ~= nil then
+					value.dispose()
 				end
 			end
+			return
 		else
-			for i1, Effect in Effects do
+			for i1, effect in Effects do
 				Effects[i1] = nil
-				Effect()
+				effect()
 			end
 		end
 	end
@@ -78,42 +76,42 @@ return function(p1)
 				local Entry = T[Text]
 				
 				if Entry == nil then
-					local Data = {
+					local config = {
 						pending = IsRequestInQueueOrInFlight,
 						callbacks = {},
 						nextCallbacks = {}
 					}
 					
 					if p3 ~= nil then
-						table.insert(if IsRequestInQueueOrInFlight then Data.nextCallbacks else Data.callbacks, p3)
+						table.insert(if IsRequestInQueueOrInFlight then config.nextCallbacks else config.callbacks, p3)
 					end
-					T[Text] = Data
+					T[Text] = config
 					
 					if not IsRequestInQueueOrInFlight then
 						DataResolverModule.fetchItem(Text)
 					end
-					Data.dispose = SignalsModule.createEffect(function(p4)
-						-- upvalues: CachedItem (copy), DataResolverModule (upval), Text (copy), Data (copy), T (upval)
+					config.dispose = SignalsModule.createEffect(function(p4)
+						-- upvalues: CachedItem (copy), DataResolverModule (upval), Text (copy), config (copy), T (upval)
 						local DataResult = CachedItem.data(p4)
 						local StatusResult = CachedItem.status(p4)
 						
 						if StatusResult == "NotReady" or DataResolverModule.isRequestInQueueOrInFlight(Text) then return end
-						local Callbacks = Data.callbacks
-						Data.callbacks = Data.nextCallbacks
-						Data.nextCallbacks = {}
+						local Callbacks = config.callbacks
+						config.callbacks = config.nextCallbacks
+						config.nextCallbacks = {}
 						
-						if Data.pending then
-							Data.pending = false
+						if config.pending then
+							config.pending = false
 							DataResolverModule.fetchItem(Text)
 						else
 							T[Text] = nil
 							
-							if Data.dispose ~= nil then
-								Data.dispose()
+							if config.dispose ~= nil then
+								config.dispose()
 							end
 						end
-						for _, Callback in Callbacks do
-							Callback(if StatusResult == "Ready" then DataResult else nil)
+						for _, callback in Callbacks do
+							callback(if StatusResult == "Ready" then DataResult else nil)
 						end
 					end)
 					

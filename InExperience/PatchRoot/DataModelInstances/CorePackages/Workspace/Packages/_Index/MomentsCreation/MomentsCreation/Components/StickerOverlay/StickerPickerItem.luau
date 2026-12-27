@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script:FindFirstAncestor("MomentsCreation").Parent
-local FoundationModule = require(Parent.Foundation)
+﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
 local ReactModule = require(Parent.React)
-local Image = FoundationModule.Image
+local Image = require(Parent.Foundation).Image
 local UseCallbackFunction = ReactModule.useCallback
 
 return function(p1)

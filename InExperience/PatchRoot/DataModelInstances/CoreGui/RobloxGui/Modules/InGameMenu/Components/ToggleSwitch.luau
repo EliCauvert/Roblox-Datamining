@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local UIBlox = InGameMenuDependenciesModule.UIBlox
@@ -16,7 +13,7 @@ local DivideTransparencyModule = require(script.Parent.Parent.Utility.divideTran
 local AssetImageModule = require(script.Parent.AssetImage)
 local _UDim2 = UDim2.new(0, -3, 0.5, 0)
 local _UDim2_1 = UDim2.new(1, -39, 0.5, 0)
-local Config = { frequency = 4 }
+local config = { frequency = 4 }
 local ToggleSwitch = Roact.PureComponent:extend("ToggleSwitch")
 ToggleSwitch.validateProps = T.strictInterface({
 	checked = T.boolean,
@@ -33,19 +30,17 @@ ToggleSwitch.validateProps = T.strictInterface({
 
 function ToggleSwitch.init(p1)
 	-- upvalues: Roact (copy), DivideTransparencyModule (copy), _UDim2 (copy), _UDim2_1 (copy), Otter (copy)
-	local A: number = if p1.props.checked then 1 else 0
-	local Binding, Binding2 = Roact.createBinding(A)
-	p1.progress = Binding
-	p1.setProgress = Binding2
-	p1.fillTransparency = p1.progress:map(function(A: number)
+	local v1: number = if p1.props.checked then 1 else 0
+	p1.progress, p1.setProgress = Roact.createBinding(v1)
+	p1.fillTransparency = p1.progress:map(function(p2: number)
 		-- upvalues: DivideTransparencyModule (upval), p1 (copy)
-		return DivideTransparencyModule(1 - A, if p1.props.disabled then 4 else 1)
+		return DivideTransparencyModule(1 - p2, if p1.props.disabled then 4 else 1)
 	end)
 	p1.knobPosition = p1.progress:map(function(p2)
 		-- upvalues: _UDim2 (upval), _UDim2_1 (upval)
 		return _UDim2:lerp(_UDim2_1, p2)
 	end)
-	p1.motor = Otter.createSingleMotor(A)
+	p1.motor = Otter.createSingleMotor(v1)
 	p1.motor:onStep(p1.setProgress)
 end
 
@@ -111,8 +106,8 @@ function ToggleSwitch.render(p1)
 end
 
 function ToggleSwitch.didUpdate(p1)
-	-- upvalues: Otter (copy), Config (copy)
-	p1.motor:setGoal(Otter.spring(if p1.props.checked then 1 else 0, Config))
+	-- upvalues: Otter (copy), config (copy)
+	p1.motor:setGoal(Otter.spring(if p1.props.checked then 1 else 0, config))
 end
 
 function ToggleSwitch.willUnmount(p1)

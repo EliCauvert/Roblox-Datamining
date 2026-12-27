@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local _ = require(ProfilePlatform.Components.CTARow.Types)
 local FoundationModule = require(Parent.Foundation)
@@ -48,23 +45,24 @@ end
 local function contextualMenuItemsFromJsonActions(Contextual, p1, ProfileType)
 	-- upvalues: profileMenuItemFromResolvedAction (copy)
 	local List = {}
-	
-	for _, Value in ipairs(Contextual or {}) do
-		local Config = { items = {} }
-		
-		for _, Value1 in ipairs(if type(Value) == "table" then Value else { Value }) do
-			local v1 = p1[Value1]
+	local Iterator = ipairs
+	local Contextual1 = Contextual or {}
+	for _, value in Iterator(Contextual1) do
+		local config = { items = {} }
+		local List1 = if type(value) == "table" then value else { value }
+		for _, value1 in ipairs(List1) do
+			local v1 = p1[value1]
 			
 			if v1 then
-				local ProfileMenuItemFromResolvedActionResult = profileMenuItemFromResolvedAction(Value1, v1, ProfileType)
+				local ProfileMenuItemFromResolvedActionResult = profileMenuItemFromResolvedAction(value1, v1, ProfileType)
 				
 				if ProfileMenuItemFromResolvedActionResult then
-					table.insert(Config.items, ProfileMenuItemFromResolvedActionResult)
+					table.insert(config.items, ProfileMenuItemFromResolvedActionResult)
 				end
 			end
 		end
-		if #Config.items > 0 then
-			table.insert(List, Config)
+		if #config.items > 0 then
+			table.insert(List, config)
 		end
 	end
 	return List
@@ -72,10 +70,10 @@ end
 
 local function hasJoinExperience(Buttons): boolean
 	-- upvalues: EnumsModule (copy), FFlagJoinabilityCTARefactor (copy)
-	for _, Button in Buttons do
-		if Button.type == EnumsModule.ProfileActions.JoinExperience then
+	for _, button in Buttons do
+		if button.type == EnumsModule.ProfileActions.JoinExperience then
 			return true
-		elseif FFlagJoinabilityCTARefactor and Button.type == EnumsModule.ProfileActions.PlayExperience then
+		elseif FFlagJoinabilityCTARefactor and button.type == EnumsModule.ProfileActions.PlayExperience then
 			return true
 		end
 	end
@@ -110,42 +108,39 @@ return function(p2)
 	return (ReactModule.useMemo(function()
 		-- upvalues: UseProfileJsonComponentModuleResult (copy), UseProfileActionsModuleResult (copy), contextualMenuItemsFromJsonActions (upval), ProfileType (copy), FFlagEnableProfilePlatformDisabledActions (upval), FFlagEnableCommunityVerificationModalModule (upval), EnumsModule (upval), FFlagPortEnableCommunityVerificationModalModule (upval), IconName (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), FFlagEnableProfilePlatformDisabledReasonTextModule (upval), ButtonVariant (upval), profileMenuItemFromResolvedAction (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval)
 		local List = {}
-		
-		for _, Value in ipairs(UseProfileJsonComponentModuleResult.buttons or {}) do
-			local UseProfileActionsModuleResultEntry = UseProfileActionsModuleResult[Value.type]
+		local Iterator = ipairs
+		local Buttons = UseProfileJsonComponentModuleResult.buttons or {}
+		for _, value in Iterator(Buttons) do
+			local UseProfileActionsModuleResultEntry = UseProfileActionsModuleResult[value.type]
 			
 			if not UseProfileActionsModuleResultEntry then
-				warn("useMapJsonToButtonList: unrecognized action type", Value.type)
+				warn("useMapJsonToButtonList: unrecognized action type", value.type)
 				continue
 			end
 			local Copy = table.clone(UseProfileActionsModuleResultEntry)
-			local ContextualMenuItemsFromJsonActionsResult = contextualMenuItemsFromJsonActions(Value.subActions, UseProfileActionsModuleResult, ProfileType)
+			local ContextualMenuItemsFromJsonActionsResult = contextualMenuItemsFromJsonActions(value.subActions, UseProfileActionsModuleResult, ProfileType)
 			
-			if FFlagEnableProfilePlatformDisabledActions and Value.disabledReason then
-				if FFlagEnableCommunityVerificationModalModule and Value.type == EnumsModule.ProfileActions.JoinCommunity and (Value.disabledReason == EnumsModule.DisabledReasons.InsufficientVerificationLevelLow or Value.disabledReason == EnumsModule.DisabledReasons.InsufficientVerificationLevelMedium or Value.disabledReason == EnumsModule.DisabledReasons.InsufficientVerificationLevelHigh) then
+			if FFlagEnableProfilePlatformDisabledActions and value.disabledReason then
+				if FFlagEnableCommunityVerificationModalModule and value.type == EnumsModule.ProfileActions.JoinCommunity and (value.disabledReason == EnumsModule.DisabledReasons.InsufficientVerificationLevelLow or value.disabledReason == EnumsModule.DisabledReasons.InsufficientVerificationLevelMedium or value.disabledReason == EnumsModule.DisabledReasons.InsufficientVerificationLevelHigh) then
 					Copy.icon = if FFlagEnableCommunityVerificationModalModule and FFlagPortEnableCommunityVerificationModalModule then IconName.LockClosed else nil
 					Copy.onActivated = {
 						[ProfileType] = function()
-							-- upvalues: EnumsModule (upval), Value (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateDownFunction (upval)
-							local Data = {
+							-- upvalues: EnumsModule (upval), value (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateDownFunction (upval)
+							local config = {
 								name = EnumsModule.Screens.CommunityVerificationModal,
-								extraProps = { disabledReason = Value.disabledReason }
+								extraProps = { disabledReason = value.disabledReason }
 							}
 							
-							if FFlagSignalsNavP3Dispatch then
-								return NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
-							else
-								return UseDispatchResult(NavigateDownFunction(Data))
-							end
+							return if FFlagSignalsNavP3Dispatch then NavigationCommands.down(NavigationCommands.fromLegacyPage(config)) else UseDispatchResult(NavigateDownFunction(config))
 						end
 					}
 				else
 					Copy.isDisabled = true
-					Copy.disabledReason = if FFlagEnableProfilePlatformDisabledReasonTextModule then Value.disabledReason else nil
+					Copy.disabledReason = if FFlagEnableProfilePlatformDisabledReasonTextModule then value.disabledReason else nil
 				end
 			end
 			local Variant = if #List == 0 and not Copy.isDisabled then Copy.variant or ButtonVariant.Emphasis else ButtonVariant.Standard
-			local ProfileMenuItemFromResolvedActionResult = profileMenuItemFromResolvedAction(Value.type, Copy, ProfileType)
+			local ProfileMenuItemFromResolvedActionResult = profileMenuItemFromResolvedAction(value.type, Copy, ProfileType)
 			
 			if ProfileMenuItemFromResolvedActionResult then
 				table.insert(List, {

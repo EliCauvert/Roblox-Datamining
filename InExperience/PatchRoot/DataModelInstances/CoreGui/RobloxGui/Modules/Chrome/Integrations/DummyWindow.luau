@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ServiceModule = require(Chrome.Service)
@@ -45,6 +42,8 @@ return (ServiceModule:register({
 						if Flag then
 							NewWindowSizeSignal:requestSize(ConstantsModule.DEFAULT_WIDTH, ConstantsModule.DEFAULT_HEIGHT)
 							Flag = false
+							
+							return
 						else
 							NewWindowSizeSignal:requestSize(ConstantsModule.DEFAULT_WIDTH_LARGE, ConstantsModule.DEFAULT_HEIGHT_LARGE)
 							Flag = true

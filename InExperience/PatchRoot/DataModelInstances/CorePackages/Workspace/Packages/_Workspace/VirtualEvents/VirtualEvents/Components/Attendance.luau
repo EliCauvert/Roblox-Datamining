@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local Players = game:GetService("Players")
 local _ = require(VirtualEvents.Parent.GraphQLServer)
 local ReactModule = require(VirtualEvents.Parent.React)
@@ -18,9 +15,9 @@ return function(p1)
 		local List = {}
 		
 		if p1.virtualEvent.rsvps then
-			for _, Rsvp in p1.virtualEvent.rsvps do
-				if Rsvp.rsvpStatus == "going" then
-					table.insert(List, (tostring(Rsvp.userId)))
+			for _, rsvp in p1.virtualEvent.rsvps do
+				if rsvp.rsvpStatus == "going" then
+					table.insert(List, (tostring(rsvp.userId)))
 				end
 			end
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
-
-local _ = game:GetService("ContextActionService")
+﻿local _ = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
 local _ = game:GetService("GuiService")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -38,7 +35,7 @@ local Provider = UIBloxModule.Core.Style.Provider
 local WithStyleFunction = UIBloxModule.Core.Style.withStyle
 local Colors = UIBloxModule.App.Style.Colors
 local FFlagTopBarSignalizeScreenSize = require(CorePackages.Workspace.Packages.CoreGuiCommon).Flags.FFlagTopBarSignalizeScreenSize
-local BackgroundInfo = {
+local config = {
 	BackgroundDefault = { Transparency = 1, Color = Colors.Flint },
 	BackgroundOnHover = { Transparency = 0.666, Color = Colors.Graphite },
 	BackgroundOnPress = { Transparency = 0, Color = Colors.Graphite }
@@ -164,7 +161,7 @@ function ReportCategoryDialog.willUnmount(p1)
 end
 
 function ReportCategoryDialog.renderContents(p1, VoiceEnabled, p2)
-	-- upvalues: RoactModule (copy), Default (copy), CryoModule (copy), CategoryCell (copy), AssetsModule (copy), ConstantsModule (copy), Divider (copy), GameIconModule (copy), WithStyleFunction (copy), BackgroundInfo (copy), Provider (copy), BarOnTopScrollingFrameModule (copy)
+	-- upvalues: RoactModule (copy), Default (copy), CryoModule (copy), CategoryCell (copy), AssetsModule (copy), ConstantsModule (copy), Divider (copy), GameIconModule (copy), WithStyleFunction (copy), config (copy), Provider (copy), BarOnTopScrollingFrameModule (copy)
 	local _ = p1.props
 	local Elements = {
 		ListLayout = RoactModule.createElement("UIListLayout", {
@@ -240,11 +237,9 @@ function ReportCategoryDialog.renderContents(p1, VoiceEnabled, p2)
 	table.insert(Elements, RoactModule.createElement(Divider, { LayoutOrder = #Elements + 1 }))
 	
 	return WithStyleFunction(function(p3)
-		-- upvalues: CryoModule (upval), BackgroundInfo (upval), RoactModule (upval), Provider (upval), BarOnTopScrollingFrameModule (upval), p1 (copy), Elements (copy)
+		-- upvalues: CryoModule (upval), config (upval), RoactModule (upval), Provider (upval), BarOnTopScrollingFrameModule (upval), p1 (copy), Elements (copy)
 		return RoactModule.createElement(Provider, {
-			style = CryoModule.Dictionary.join(p3, {
-				Theme = CryoModule.Dictionary.join(p3.Theme, BackgroundInfo)
-			})
+			style = CryoModule.Dictionary.join(p3, { Theme = CryoModule.Dictionary.join(p3.Theme, config) })
 		}, {
 			RoactModule.createElement(BarOnTopScrollingFrameModule, {
 				Size = UDim2.fromScale(1, 1),

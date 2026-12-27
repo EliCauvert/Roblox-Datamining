@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local CryoModule = require(Parent.Cryo)
@@ -9,7 +6,6 @@ local _ = require(Parent.Signals)
 local BuildInputsForNestedComponentModule = require(SduiCoreSystem.ClientBinding.PropBuilder.buildInputsForNestedComponent)
 local _ = require(SduiCoreSystem.SduiBuilderTypes)
 local _ = require(SduiCoreSystem.ClientBinding.SduiClientBindingTypes)
-local SduiClientBindingBuilderModule = require(SduiCoreSystem.ClientBinding.SduiClientBindingBuilder)
 local SduiPropUtilsModule = require(SduiCoreSystem.ClientBinding.PropBuilder.SduiPropUtils)
 local SduiLoggerModule = require(SduiCoreSystem.SduiLogger)
 local SduiErrorsModule = require(SduiCoreSystem.SduiErrors)
@@ -17,9 +13,9 @@ local AddSduiErrorContextFieldsModule = require(SduiCoreSystem.addSduiErrorConte
 local _ = require(SduiCoreSystem.SduiComponentType)
 local SduiParseHelpersModule = require(SduiCoreSystem.SduiParseHelpers)
 local _ = require(SduiCoreSystem.ClientBinding.PropBuilder.SduiListEntryNormalizer)
-local BuildConfigForComponentFunction = SduiClientBindingBuilderModule.buildConfigForComponent
+local BuildConfigForComponentFunction = require(SduiCoreSystem.ClientBinding.SduiClientBindingBuilder).buildConfigForComponent
 local SduiDeferredItemStubModule = require(SduiCoreSystem.ClientBinding.PropBuilder.SduiDeferredItemStub)
-local T = {}
+local t = {}
 
 local function unwrapEntryData(Tbl)
 	if typeof(Tbl) ~= "table" then
@@ -30,14 +26,14 @@ local function unwrapEntryData(Tbl)
 	if not InputData or not InputData.kind or not InputData.kind.value then
 		return table.clone(Tbl)
 	end
-	local T = {}
+	local t = {}
 	
 	if typeof(InputData.kind.value) == "table" then
-		for i, Value in InputData.kind.value do
-			T[i] = Value
+		for i, value in InputData.kind.value do
+			t[i] = value
 		end
 	end
-	return T
+	return t
 end
 
 local function fillInputs(p1, Inputs, p2, p3, p4, p5, p6)
@@ -49,7 +45,7 @@ local function fillInputs(p1, Inputs, p2, p3, p4, p5, p6)
 	end)
 	
 	if not Success then
-		local Data = {
+		local config = {
 			message = `Failed to build inputs for ComponentList item: {SduiParseHelpersModule.stringifyValue(Result)}`,
 			name = p6.name,
 			componentType = p6.componentType,
@@ -57,9 +53,9 @@ local function fillInputs(p1, Inputs, p2, p3, p4, p5, p6)
 		}
 		
 		if FFlagSduiErrorPaths then
-			AddSduiErrorContextFieldsModule(Data, p6.nodeContext)
+			AddSduiErrorContextFieldsModule(config, p6.nodeContext)
 		end
-		SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p6.appPage)
+		SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p6.appPage)
 	end
 end
 
@@ -75,23 +71,23 @@ return {
 		}
 	end,
 	createInputSlicer = function(Callback, p7, p8, p9, Callback1)
-		-- upvalues: fillInputs (copy), CryoModule (copy), T (copy), unwrapEntryData (copy)
+		-- upvalues: fillInputs (copy), CryoModule (copy), t (copy), unwrapEntryData (copy)
 		local function rawSlice(p10, p11)
-			-- upvalues: Callback (copy), fillInputs (upval), p7 (copy), p8 (copy), p9 (copy), CryoModule (upval), T (upval), unwrapEntryData (upval)
+			-- upvalues: Callback (copy), fillInputs (upval), p7 (copy), p8 (copy), p9 (copy), CryoModule (upval), t (upval), unwrapEntryData (upval)
 			if p10.sourceMode == "literal" then
 				return if p11 then Callback else function(p12)
 					-- upvalues: fillInputs (upval), p10 (copy), Callback (upval), p7 (upval), p8 (upval), p9 (upval)
-					local T = {}
-					fillInputs(T, p10.inputs, Callback, p7, p12, p8, p9)
+					local t = {}
+					fillInputs(t, p10.inputs, Callback, p7, p12, p8, p9)
 					
-					return T
+					return t
 				end
 			else
 				local Item = p10.item
 				
 				return if p11 then function(p12)
-					-- upvalues: CryoModule (upval), Callback (upval), Item (copy), T (upval)
-					return CryoModule.Dictionary.join(Callback(p12), if typeof(Item) == "table" then Item else T)
+					-- upvalues: CryoModule (upval), Callback (upval), Item (copy), t (upval)
+					return CryoModule.Dictionary.join(Callback(p12), if typeof(Item) == "table" then Item else t)
 				end else function(p12)
 					-- upvalues: unwrapEntryData (upval), Item (copy), fillInputs (upval), p10 (copy), Callback (upval), p7 (upval), p8 (upval), p9 (upval)
 					local UnwrapEntryDataResult = unwrapEntryData(Item)
@@ -110,11 +106,7 @@ return {
 				-- upvalues: Callback1 (upval), p10 (copy), RawSliceResult (copy), CryoModule (upval)
 				local CallbackResult = Callback1(p10)
 				
-				if CallbackResult == nil then
-					return RawSliceResult(p12)
-				else
-					return CryoModule.Dictionary.join(RawSliceResult(p12), CallbackResult)
-				end
+				return if CallbackResult == nil then RawSliceResult(p12) else CryoModule.Dictionary.join(RawSliceResult(p12), CallbackResult)
 			end
 		end
 	end,
@@ -123,66 +115,67 @@ return {
 		local List1 = {}
 		local List2 = {}
 		local HasCallback = Callback1 ~= nil
-		
-		for i, Value in List do
+		for i, value in List do
 			if p7 and p7[i] then
 				local v1 = p7[i]
 				
 				if SduiPropUtilsModule.isComponentVisible(v1, p12) then
 					if HasCallback then
-						local CallbackResult = Callback1(Value, p12)
+						local CallbackResult = Callback1(value, p12)
 						
 						if CallbackResult ~= nil then
-							for i1, Value1 in CallbackResult do
-								v1[i1] = Value1
+							for i1, value1 in CallbackResult do
+								v1[i1] = value1
 							end
 						end
 					end
 					table.insert(List1, v1)
 					table.insert(List2, i)
+					continue
 				end
 				continue
 			end
-			if Value.template == nil then
-				local Data = {
-					message = `No template found for ComponentList item (identifier: {Value.identifier or tostring(i)})`,
+			if value.template == nil then
+				local config = {
+					message = `No template found for ComponentList item (identifier: {value.identifier or tostring(i)})`,
 					name = p9.name,
 					componentType = p9.componentType,
 					parserName = p9.parserName
 				}
 				
 				if FFlagSduiErrorPaths then
-					AddSduiErrorContextFieldsModule(Data, p9.nodeContext)
+					AddSduiErrorContextFieldsModule(config, p9.nodeContext)
 				end
-				SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p9.appPage)
+				SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p9.appPage)
 			else
-				local CallbackResult = Callback(Value, Value.isInline)
-				local v2 = if Value.isInline then p11 else nil
+				local CallbackResult = Callback(value, value.isInline)
+				local v2 = if value.isInline then p11 else nil
 				
-				if p13 and (not Value.template or (not Value.template.kind or (not Value.template.kind.value or (not Value.template.kind.value.shared or Value.template.kind.value.shared.is_component_filtered == nil)))) then
-					local Stub = SduiDeferredItemStubModule.makeStub(Value.template, CallbackResult, p8, p10, v2, p9, if FFlagSduiErrorPaths then Value.robloxComponent else nil, if FFlagSduiErrorPaths then Value.identifier else nil)
+				if p13 and (not value.template or (not value.template.kind or (not value.template.kind.value or (not value.template.kind.value.shared or value.template.kind.value.shared.is_component_filtered == nil)))) then
+					local Stub = SduiDeferredItemStubModule.makeStub(value.template, CallbackResult, p8, p10, v2, p9, if FFlagSduiErrorPaths then value.robloxComponent else nil, if FFlagSduiErrorPaths then value.identifier else nil)
 					
 					if HasCallback then
-						local CallbackResult1 = Callback1(Value, p12)
+						local CallbackResult1 = Callback1(value, p12)
 						
 						if CallbackResult1 ~= nil then
-							for i2, Value2 in CallbackResult1 do
-								Stub[i2] = Value2
+							for i2, value2 in CallbackResult1 do
+								Stub[i2] = value2
 							end
 						end
 					end
 					table.insert(List1, Stub)
 					table.insert(List2, i)
+					continue
 				else
-					local ConfigForComponent = BuildConfigForComponentFunction(Value.template, CallbackResult, p8, p10, nil, v2, nil, if FFlagSduiErrorPaths then Value.robloxComponent else nil, if FFlagSduiErrorPaths then Value.identifier else nil)
+					local ConfigForComponent = BuildConfigForComponentFunction(value.template, CallbackResult, p8, p10, nil, v2, nil, if FFlagSduiErrorPaths then value.robloxComponent else nil, if FFlagSduiErrorPaths then value.identifier else nil)
 					
 					if ConfigForComponent and SduiPropUtilsModule.isComponentVisible(ConfigForComponent, p12) then
 						if HasCallback then
-							local CallbackResult2 = Callback1(Value, p12)
+							local CallbackResult2 = Callback1(value, p12)
 							
 							if CallbackResult2 ~= nil then
-								for i3, Value3 in CallbackResult2 do
-									ConfigForComponent[i3] = Value3
+								for i3, value3 in CallbackResult2 do
+									ConfigForComponent[i3] = value3
 								end
 							end
 						end

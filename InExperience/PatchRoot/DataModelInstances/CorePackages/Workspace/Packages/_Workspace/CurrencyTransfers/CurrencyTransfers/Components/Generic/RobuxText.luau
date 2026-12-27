@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
@@ -24,12 +21,12 @@ return function(p1)
 	if GetFFlagCurrencyTransferCenterRobuxIconModule() then
 		local UseTokensResult = UseTokensFunction()
 		local FontSize: number = UseTokensResult.Typography.HeadingLarge.FontSize
-		local RoundedFontSize = math.round(UseTokensResult.Typography.DisplaySmall.FontSize)
+		local Rounded = math.round(UseTokensResult.Typography.DisplaySmall.FontSize)
 		
 		return (ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.X,
-			Size = UDim2.fromOffset(0, RoundedFontSize),
+			Size = UDim2.fromOffset(0, Rounded),
 			LayoutOrder = p1.layoutOrder
 		}, {
 			Layout = ReactModule.createElement("UIListLayout", {
@@ -41,7 +38,7 @@ return function(p1)
 			IconWrapper = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 1,
-				Size = UDim2.fromOffset(math.round(FontSize), RoundedFontSize)
+				Size = UDim2.fromOffset(math.round(FontSize), Rounded)
 			}, {
 				RobuxIcon = ReactModule.createElement(Icon, {
 					name = "robux",
@@ -56,7 +53,7 @@ return function(p1)
 				Text = UseMemoResult,
 				fontStyle = UseTokensResult.Typography.DisplaySmall,
 				textStyle = UseTokensResult.Color.Content.Emphasis,
-				Size = UDim2.fromOffset(0, RoundedFontSize),
+				Size = UDim2.fromOffset(0, Rounded),
 				AutomaticSize = Enum.AutomaticSize.X,
 				TextXAlignment = Enum.TextXAlignment.Center
 			})

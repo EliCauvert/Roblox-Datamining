@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.5ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactRoduxModule = require(Parent.RoactRodux)
@@ -145,10 +142,9 @@ PasswordBox.defaultProps = {
 
 function PasswordBox.didMount(p1)
 	-- upvalues: UserInputService (copy)
-	local Props = p1.props
 	p1.isMounted = true
 	
-	if Props.IsKeyboardOverlayUsed then
+	if p1.props.IsKeyboardOverlayUsed then
 		p1.inputBeganConnection = UserInputService.InputBegan:Connect(function(Input, GameProcessed)
 			-- upvalues: p1 (copy)
 			if p1.shouldTakeInput(Input) then
@@ -165,10 +161,9 @@ function PasswordBox.didMount(p1)
 end
 
 function PasswordBox.willUnmount(p1)
-	local Props = p1.props
 	p1.isMounted = false
 	
-	if Props.IsKeyboardOverlayUsed then
+	if p1.props.IsKeyboardOverlayUsed then
 		if p1.inputBeganConnection then
 			p1.inputBeganConnection:disconnect()
 		end
@@ -180,14 +175,10 @@ end
 
 function PasswordBox.render(p1)
 	-- upvalues: GetFFlagLuaAppFixSelectionCursorFunction (copy), WithSelectionCursorProviderFunction (copy)
-	if GetFFlagLuaAppFixSelectionCursorFunction() then
-		return WithSelectionCursorProviderFunction(function(p2)
-			-- upvalues: p1 (copy)
-			return p1:renderWithSelectionCursor(p2)
-		end)
-	else
-		return p1:renderWithSelectionCursor(nil)
-	end
+	return if GetFFlagLuaAppFixSelectionCursorFunction() then WithSelectionCursorProviderFunction(function(p2)
+		-- upvalues: p1 (copy)
+		return p1:renderWithSelectionCursor(p2)
+	end) else p1:renderWithSelectionCursor(nil)
 end
 
 function PasswordBox.renderWithSelectionCursor(p1, Callback)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local FoundationModule = require(Parent.Foundation)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -58,31 +55,27 @@ local function WorkshopLayout(p1)
 	local IsStateMatch: boolean = FFlagAvatarWorkshopCompatibilityWarningsModule and (UseAvatarCompatibilityModuleResult ~= nil and UseAvatarCompatibilityModuleResult.state == AvatarCompatibilityStateModule.PresetAvatars)
 	local Element2 = if ActionBar and not IsStateMatch then ReactModule.createElement(ActionBar) else nil
 	
-	if UseContextResult.verticalLayout then
-		return ReactModule.createElement(VerticalLayoutModule, {
-			headerSlot = Element,
-			topItemSlot = ReactModule.createElement(CurrentAvatarPreviewModule, v1),
-			bottomItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full padding-top-xlarge" }, { Content = Element1 }),
-			footerSlot = if Element2 then ReactModule.createElement(FoundationModule.View, {
-				tag = "size-full-0 auto-y padding-top-medium padding-x-xlarge padding-bottom-large"
+	return if UseContextResult.verticalLayout then ReactModule.createElement(VerticalLayoutModule, {
+		headerSlot = Element,
+		topItemSlot = ReactModule.createElement(CurrentAvatarPreviewModule, v1),
+		bottomItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full padding-top-xlarge" }, { Content = Element1 }),
+		footerSlot = if Element2 then ReactModule.createElement(FoundationModule.View, {
+			tag = "size-full-0 auto-y padding-top-medium padding-x-xlarge padding-bottom-large"
+		}, { ActionBar = Element2 }) else nil
+	}) else ReactModule.createElement(HorizontalLayoutModule, {
+		headerSlot = Element,
+		onClose = if IsRouteNameMatch then UseContextResult.onClose else nil,
+		leftItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full" }, { Content = Element1 }),
+		rightItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "col size-full-full" }, {
+			Preview = ReactModule.createElement(FoundationModule.View, { tag = "fill size-full-0", LayoutOrder = 1 }, {
+				AvatarPreview = ReactModule.createElement(CurrentAvatarPreviewModule, v1)
+			}),
+			ActionBar = if Element2 then ReactModule.createElement(FoundationModule.View, {
+				tag = "size-full-0 auto-y padding-medium",
+				LayoutOrder = 2
 			}, { ActionBar = Element2 }) else nil
 		})
-	else
-		return ReactModule.createElement(HorizontalLayoutModule, {
-			headerSlot = Element,
-			onClose = if IsRouteNameMatch then UseContextResult.onClose else nil,
-			leftItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full" }, { Content = Element1 }),
-			rightItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "col size-full-full" }, {
-				Preview = ReactModule.createElement(FoundationModule.View, { tag = "fill size-full-0", LayoutOrder = 1 }, {
-					AvatarPreview = ReactModule.createElement(CurrentAvatarPreviewModule, v1)
-				}),
-				ActionBar = if Element2 then ReactModule.createElement(FoundationModule.View, {
-					tag = "size-full-0 auto-y padding-medium",
-					LayoutOrder = 2
-				}, { ActionBar = Element2 }) else nil
-			})
-		})
-	end
+	})
 end
 
 return function(p1)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local BlockingUtilityModule = require(Parent.BlockingUtility)
 local SignalsModule = require(Parent.Signals)
@@ -9,7 +6,7 @@ local GetLocalUserIdModule = require(FriendsChat.Utils.getLocalUserId)
 local CreateInServerPlayersStoreModule = require(script.createInServerPlayersStore)
 local Players = game:GetService("Players")
 
-local function connectUserIds(Signal, p1)
+local function _(Signal, p1)
 	local Connection = Signal:Connect(function(Player)
 		-- upvalues: p1 (copy)
 		p1(Player.UserId)
@@ -27,12 +24,12 @@ return SignalsModule.createComputed(function()
 		getLocalUserId = GetLocalUserIdModule,
 		getPlayerUserIds = function()
 			-- upvalues: Players (upval)
-			local UserIds = {}
+			local List = {}
 			
-			for _, Player in Players:GetPlayers() do
-				table.insert(UserIds, Player.UserId)
+			for _, player in Players:GetPlayers() do
+				table.insert(List, player.UserId)
 			end
-			return UserIds
+			return List
 		end,
 		onPlayerAdded = function(p1)
 			-- upvalues: Players (upval)

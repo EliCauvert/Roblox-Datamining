@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -14,7 +11,7 @@ local GetMeshInfoModule = require(Parent.util.getMeshInfo)
 
 local function calculateMeshSizeForPart(Object, p1)
 	-- upvalues: GetEditableMeshFromContextModule (copy), GetMeshSizeModule (copy)
-	local Data = {
+	local config = {
 		fieldName = "MeshId",
 		fullName = Object:GetFullName(),
 		contentId = Object.MeshId,
@@ -23,9 +20,9 @@ local function calculateMeshSizeForPart(Object, p1)
 	local MeshId, MeshId2 = GetEditableMeshFromContextModule(Object, "MeshId", p1)
 	
 	if MeshId then
-		Data.editableMesh = MeshId2
+		config.editableMesh = MeshId2
 		
-		return true, (GetMeshSizeModule(Data))
+		return true, (GetMeshSizeModule(config))
 	else
 		return false, nil
 	end
@@ -102,11 +99,11 @@ return {
 			local Descendants = RootInstance:GetDescendants()
 			table.insert(Descendants, RootInstance)
 			
-			for _, Descendant in Descendants do
-				local RenderMeshes = p2.renderMeshesData[Descendant.Name]
+			for _, descendant in Descendants do
+				local RenderMeshes = p2.renderMeshesData[descendant.Name]
 				
 				if RenderMeshes and RenderMeshes.editable then
-					EditableMeshes[Descendant] = {
+					EditableMeshes[descendant] = {
 						MeshId = {
 							instance = RenderMeshes.editable,
 							created = RenderMeshes.createdInValidation
@@ -134,7 +131,7 @@ return {
 				end
 			end
 		end
-		local Data = {
+		local config = {
 			assetTypeEnum = AssetType,
 			isServer = IsValidationEnvMatch,
 			editableMeshes = EditableMeshes,
@@ -142,26 +139,28 @@ return {
 		}
 		
 		local function validateSingleMeshPart(RootInstance)
-			-- upvalues: calculateMeshSizeForPart (upval), Data (copy), p1 (copy), ErrorSourceStringsModule (upval), GetExpectedPartSizeModule (upval), validateWrapTargetComparison (upval)
-			local MeshSizeForPart, MeshSizeForPart2 = calculateMeshSizeForPart(RootInstance, Data)
+			-- upvalues: calculateMeshSizeForPart (upval), config (copy), p1 (copy), ErrorSourceStringsModule (upval), GetExpectedPartSizeModule (upval), validateWrapTargetComparison (upval)
+			local MeshSizeForPart, MeshSizeForPart2 = calculateMeshSizeForPart(RootInstance, config)
 			
 			if MeshSizeForPart and MeshSizeForPart2 then
-				validateWrapTargetComparison(GetExpectedPartSizeModule(RootInstance, Data) / MeshSizeForPart2, RootInstance, Data, p1)
+				validateWrapTargetComparison(GetExpectedPartSizeModule(RootInstance, config) / MeshSizeForPart2, RootInstance, config, p1)
+				
+				return
 			else
 				p1:fail(ErrorSourceStringsModule.Keys.BodyMesh_LoadFailed, { meshName = RootInstance:GetFullName() }, RootInstance)
 			end
 		end
 		
-		local AssetType1 = ConstantsModule.ASSET_TYPE_INFO[AssetType]
+		local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[AssetType]
 		
 		if Enum.AssetType.DynamicHead == AssetType then
 			validateSingleMeshPart(RootInstance)
 			
 			return
 		end
-		if not AssetType1 then return end
-		for SubPart in pairs(AssetType1.subParts) do
-			local Child = RootInstance:FindFirstChild(SubPart)
+		if not ASSETTYPE then return end
+		for subPart in pairs(ASSETTYPE.subParts) do
+			local Child = RootInstance:FindFirstChild(subPart)
 			
 			if Child then
 				validateSingleMeshPart(Child)

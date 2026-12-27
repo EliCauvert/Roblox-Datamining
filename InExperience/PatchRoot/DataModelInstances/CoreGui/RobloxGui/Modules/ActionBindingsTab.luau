@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.1ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local TweenService = game:GetService("TweenService")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CreateFunction = require(game:GetService("CorePackages").Workspace.Packages.AppCommonLib).Create
@@ -14,12 +11,12 @@ local _TweenInfo1 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirect
 local Parent = nil
 local BoundInputTypes = {}
 local Keys = {}
-local T = {}
-local T1 = {}
+local t = {}
+local t1 = {}
 local Keys1 = {}
 local Keys2 = {}
 local TableHeaders = {}
-local T2 = {}
+local t2 = {}
 local Flag = true
 
 local function sortInputTypeRows(A, B): boolean
@@ -28,9 +25,9 @@ local function sortInputTypeRows(A, B): boolean
 end
 
 local function sortActionRows(A, B): boolean
-	-- upvalues: T1 (copy), Keys1 (copy)
-	local Entry = T1[A]
-	local Entry1 = T1[B]
+	-- upvalues: t1 (copy), Keys1 (copy)
+	local Entry = t1[A]
+	local Entry1 = t1[B]
 	
 	if not Entry or not Entry1 then
 		return true
@@ -52,13 +49,13 @@ local function sortActionRows(A, B): boolean
 	end
 end
 
-local function createEmptyRow(Name, A)
+local function createEmptyRow(Name, p1)
 	-- upvalues: CreateFunction (copy)
 	local Parent = CreateFunction("Frame")({
 		BackgroundTransparency = 1,
 		ZIndex = 6,
 		Name = Name,
-		Size = UDim2.new(1, 0, 0, A or 0)
+		Size = UDim2.new(1, 0, 0, p1 or 0)
 	})
 	local _ = CreateFunction("UIListLayout")({
 		FillDirection = Enum.FillDirection.Horizontal,
@@ -70,14 +67,14 @@ local function createEmptyRow(Name, A)
 	return Parent
 end
 
-local function createButtonRow(Name, A)
+local function createButtonRow(Name, p1)
 	-- upvalues: CreateFunction (copy)
 	local Parent = CreateFunction("TextButton")({
 		BackgroundTransparency = 1,
 		ZIndex = 6,
 		Text = "",
 		Name = Name,
-		Size = UDim2.new(1, 0, 0, A or 0)
+		Size = UDim2.new(1, 0, 0, p1 or 0)
 	})
 	local _ = CreateFunction("UIListLayout")({
 		FillDirection = Enum.FillDirection.Horizontal,
@@ -103,16 +100,16 @@ local function createEmptyColumn(Parent, Name)
 	}))
 end
 
-local function createImageColumn(BoundInputType, Name, Image, A, B)
+local function createImageColumn(BoundInputType, Name, Image, p1, p2)
 	-- upvalues: createEmptyColumn (copy), CreateFunction (copy)
 	local EmptyColumn = createEmptyColumn(BoundInputType, Name)
-	local _ = CreateFunction("UIAspectRatioConstraint")({ AspectRatio = A or 1, Parent = EmptyColumn })
+	local _ = CreateFunction("UIAspectRatioConstraint")({ AspectRatio = p1 or 1, Parent = EmptyColumn })
 	local _ = CreateFunction("ImageLabel")({
 		Name = "ColumnImage",
 		BackgroundTransparency = 1,
 		ZIndex = 6,
 		Position = UDim2.new(0.5, 0, 0.5, 0),
-		Size = UDim2.new(B or 1, 0, B or 1, 0),
+		Size = UDim2.new(p2 or 1, 0, p2 or 1, 0),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Image = Image,
 		Parent = EmptyColumn
@@ -148,17 +145,17 @@ local function createActionColumns(BoundAction, BackgroundColor3)
 	Inset.LayoutOrder = 0
 	Inset.BackgroundTransparency = 1
 	Inset.Size = UDim2.new(0, 30, 1, 0)
-	local A = 0 + 30 + 5
+	local v1 = 0 + 30 + 5
 	local Priority = createTextColumn(BoundAction, "Priority", "Priority")
 	Priority.LayoutOrder = 1
 	Priority.BackgroundColor3 = BackgroundColor3
 	Priority.Size = UDim2.new(0, 80, 1, 0)
-	local B = A + 80 + 5
+	local v2 = v1 + 80 + 5
 	local Security = createTextColumn(BoundAction, "Security", "Security")
 	Security.LayoutOrder = 2
 	Security.BackgroundColor3 = BackgroundColor3
 	Security.Size = UDim2.new(0, 80, 1, 0)
-	local C = B + 80 + 5
+	local v3 = v2 + 80 + 5
 	local ActionName = createTextColumn(BoundAction, "ActionName", "Action Name")
 	ActionName.LayoutOrder = 3
 	ActionName.BackgroundColor3 = BackgroundColor3
@@ -166,13 +163,13 @@ local function createActionColumns(BoundAction, BackgroundColor3)
 	local InputTypes = createTextColumn(BoundAction, "InputTypes", "Input Types")
 	InputTypes.LayoutOrder = 4
 	InputTypes.BackgroundColor3 = BackgroundColor3
-	InputTypes.Size = UDim2.new(0.75, -C - 5, 1, 0)
+	InputTypes.Size = UDim2.new(0.75, -v3 - 5, 1, 0)
 	
 	return Inset, Priority, Security, ActionName, InputTypes
 end
 
 local function updateContainerCanvas()
-	-- upvalues: Flag (ref), BoundInputTypes (copy), sortInputTypeRows (copy), Keys (copy), TableHeaders (copy), T (copy), sortActionRows (copy)
+	-- upvalues: Flag (ref), BoundInputTypes (copy), sortInputTypeRows (copy), Keys (copy), TableHeaders (copy), t (copy), sortActionRows (copy)
 	debug.profilebegin("updateContainerCanvas")
 	
 	if Flag then
@@ -180,14 +177,14 @@ local function updateContainerCanvas()
 		local LayoutOrder = 1
 		local List = {}
 		
-		for _, BoundInputType in pairs(BoundInputTypes) do
-			table.insert(List, BoundInputType)
+		for _, boundInputType in pairs(BoundInputTypes) do
+			table.insert(List, boundInputType)
 		end
 		table.sort(List, sortInputTypeRows)
 		
-		for _, Value in pairs(List) do
-			local Key = Keys[Value]
-			Value.LayoutOrder = LayoutOrder
+		for _, value in pairs(List) do
+			local Key = Keys[value]
+			value.LayoutOrder = LayoutOrder
 			LayoutOrder += 1
 			local TableHeader = TableHeaders[Key]
 			
@@ -195,18 +192,18 @@ local function updateContainerCanvas()
 				TableHeader.LayoutOrder = LayoutOrder
 				LayoutOrder += 1
 			end
-			local Entry = T[Key]
+			local Entry = t[Key]
 			
 			if Entry then
 				local List1 = {}
 				
-				for _, Value1 in pairs(Entry) do
-					table.insert(List1, Value1)
+				for _, value1 in pairs(Entry) do
+					table.insert(List1, value1)
 				end
 				table.sort(List1, sortActionRows)
 				
-				for _, Value2 in pairs(List1) do
-					Value2.LayoutOrder = LayoutOrder
+				for _, value2 in pairs(List1) do
+					value2.LayoutOrder = LayoutOrder
 					LayoutOrder += 1
 				end
 			end
@@ -222,10 +219,10 @@ local function scrollContainerToRow(Frame)
 	}):Play()
 end
 
-local Module = {}
+local ActionBindingsTabModule = {}
 
-function Module.initializeGui(Parent1)
-	-- upvalues: CreateFunction (copy), Parent (ref), Module (copy), ContextActionService (copy), Flag (ref), updateContainerCanvas (copy)
+function ActionBindingsTabModule.initializeGui(Parent1)
+	-- upvalues: CreateFunction (copy), Parent (ref), ActionBindingsTabModule (copy), ContextActionService (copy), Flag (ref), updateContainerCanvas (copy)
 	local Parent2 = CreateFunction("ScrollingFrame")({
 		BorderSizePixel = 0,
 		ScrollBarThickness = 4,
@@ -243,25 +240,25 @@ function Module.initializeGui(Parent1)
 		-- upvalues: Parent (upval), Object (copy)
 		Parent.CanvasSize = UDim2.new(0, 0, 0, Object.AbsoluteContentSize.Y)
 	end)
-	Module.updateGuis()
+	ActionBindingsTabModule.updateGuis()
 	ContextActionService.BoundActionAdded:connect(function(ActionAdded, _, FunctionInfoTable, IsCore)
-		-- upvalues: Module (upval), Flag (upval), updateContainerCanvas (upval)
+		-- upvalues: ActionBindingsTabModule (upval), Flag (upval), updateContainerCanvas (upval)
 		FunctionInfoTable.isCore = IsCore
-		Module.updateActionRows(ActionAdded, FunctionInfoTable)
+		ActionBindingsTabModule.updateActionRows(ActionAdded, FunctionInfoTable)
 		Flag = true
 		updateContainerCanvas()
 	end)
 	ContextActionService.BoundActionRemoved:connect(function(ActionRemoved, FunctionInfoTable, IsCore)
-		-- upvalues: Module (upval), Flag (upval), updateContainerCanvas (upval)
+		-- upvalues: ActionBindingsTabModule (upval), Flag (upval), updateContainerCanvas (upval)
 		FunctionInfoTable.isCore = IsCore
-		Module.removeActionRows(ActionRemoved, FunctionInfoTable)
+		ActionBindingsTabModule.removeActionRows(ActionRemoved, FunctionInfoTable)
 		Flag = true
 		updateContainerCanvas()
 	end)
 end
 
-function Module.updateBoundInputTypeRow(Key)
-	-- upvalues: BoundInputTypes (copy), createButtonRow (copy), createImageColumn (copy), createTextColumn (copy), createEmptyRow (copy), createActionColumns (copy), _Color3_1 (copy), Keys (copy), Keys2 (copy), TableHeaders (copy), Parent (ref), TweenService (copy), _TweenInfo (copy), T2 (copy), T (copy), updateContainerCanvas (copy), scrollContainerToRow (copy)
+function ActionBindingsTabModule.updateBoundInputTypeRow(Key)
+	-- upvalues: BoundInputTypes (copy), createButtonRow (copy), createImageColumn (copy), createTextColumn (copy), createEmptyRow (copy), createActionColumns (copy), _Color3_1 (copy), Keys (copy), Keys2 (copy), TableHeaders (copy), Parent (ref), TweenService (copy), _TweenInfo (copy), t2 (copy), t (copy), updateContainerCanvas (copy), scrollContainerToRow (copy)
 	if not BoundInputTypes[Key] then
 		local BoundInputType = createButtonRow("BoundInputType", 30)
 		local ExpandImage = createImageColumn(BoundInputType, "ExpandImage", "rbxasset://textures/ui/ExpandArrowSheet.png", 1, 0.35)
@@ -284,19 +281,19 @@ function Module.updateBoundInputTypeRow(Key)
 		TableHeader.Parent = Parent
 		BoundInputType.Parent = Parent
 		TweenService:Create(InputType, _TweenInfo, { BackgroundColor3 = Color3.new(0.5, 0.5, 0.5) }):Play()
-		T2[Key] = false
+		t2[Key] = false
 		BoundInputType.MouseButton1Click:connect(function()
-			-- upvalues: T2 (upval), Key (copy), T (upval), ExpandImage (copy), TableHeader (copy), updateContainerCanvas (upval), TweenService (upval), InputType (copy), _TweenInfo (upval), scrollContainerToRow (upval), BoundInputType (copy)
-			T2[Key] = not T2[Key]
-			local Entry = T[Key]
+			-- upvalues: t2 (upval), Key (copy), t (upval), ExpandImage (copy), TableHeader (copy), updateContainerCanvas (upval), TweenService (upval), InputType (copy), _TweenInfo (upval), scrollContainerToRow (upval), BoundInputType (copy)
+			t2[Key] = not t2[Key]
+			local Entry = t[Key]
 			
-			if T2[Key] then
+			if t2[Key] then
 				ExpandImage.ColumnImage.ImageRectOffset = Vector2.new(21, 0)
 				TableHeader.Visible = true
 				
 				if Entry then
-					for _, Value1 in pairs(Entry) do
-						Value1.Visible = true
+					for _, value1 in pairs(Entry) do
+						value1.Visible = true
 					end
 				end
 			else
@@ -304,14 +301,14 @@ function Module.updateBoundInputTypeRow(Key)
 				TableHeader.Visible = false
 				
 				if Entry then
-					for _, Value in pairs(Entry) do
-						Value.Visible = false
+					for _, value in pairs(Entry) do
+						value.Visible = false
 					end
 				end
 			end
 			updateContainerCanvas()
 			
-			if T2[Key] then
+			if t2[Key] then
 				TweenService:Create(InputType, _TweenInfo, { BackgroundColor3 = Color3.new(0.5, 0.5, 0.5) }):Play()
 				scrollContainerToRow(BoundInputType)
 			end
@@ -319,21 +316,21 @@ function Module.updateBoundInputTypeRow(Key)
 	end
 end
 
-function Module.updateActionRowForInputType(Text, p1, Key)
-	-- upvalues: T (copy), createEmptyRow (copy), T2 (copy), createActionColumns (copy), _Color3 (copy), _Color3_1 (copy), Keys1 (copy), T1 (copy), Parent (ref), TweenService (copy), _TweenInfo (copy), BoundInputTypes (copy)
-	local Entry = T[Key]
+function ActionBindingsTabModule.updateActionRowForInputType(Text, p1, Key)
+	-- upvalues: t (copy), createEmptyRow (copy), t2 (copy), createActionColumns (copy), _Color3 (copy), _Color3_1 (copy), Keys1 (copy), t1 (copy), Parent (ref), TweenService (copy), _TweenInfo (copy), BoundInputTypes (copy)
+	local Entry = t[Key]
 	
 	if not Entry then
 		Entry = {}
-		T[Key] = Entry
+		t[Key] = Entry
 	end
 	if not Entry[Text] then
 		local BoundAction = createEmptyRow("BoundAction", 20)
-		BoundAction.Visible = T2[Key]
+		BoundAction.Visible = t2[Key]
 		local List = {}
 		
-		for i, InputType in pairs(p1.inputTypes) do
-			List[i] = tostring(InputType)
+		for i, inputType in pairs(p1.inputTypes) do
+			List[i] = tostring(inputType)
 		end
 		local _, ActionColumns2, ActionColumns3, ActionColumns4, ActionColumns5 = createActionColumns(BoundAction, p1.isCore and _Color3 or _Color3_1)
 		ActionColumns2.ColumnText.Text = p1.priorityLevel or "Default"
@@ -349,7 +346,7 @@ function Module.updateActionRowForInputType(Text, p1, Key)
 		end
 		Entry[Text] = BoundAction
 		Keys1[BoundAction] = Key
-		T1[BoundAction] = p1
+		t1[BoundAction] = p1
 		BoundAction.Parent = Parent
 		
 		if BoundAction.Visible then
@@ -364,19 +361,19 @@ function Module.updateActionRowForInputType(Text, p1, Key)
 	end
 end
 
-function Module.updateActionRows(p2, p3)
-	-- upvalues: Module (copy)
-	for _, InputType in pairs(p3.inputTypes) do
-		Module.updateBoundInputTypeRow(InputType)
-		Module.updateActionRowForInputType(p2, p3, InputType)
+function ActionBindingsTabModule.updateActionRows(p2, p3)
+	-- upvalues: ActionBindingsTabModule (copy)
+	for _, inputType in pairs(p3.inputTypes) do
+		ActionBindingsTabModule.updateBoundInputTypeRow(inputType)
+		ActionBindingsTabModule.updateActionRowForInputType(p2, p3, inputType)
 	end
 end
 
-function Module.removeActionRows(Key, p4)
-	-- upvalues: T (copy), BoundInputTypes (copy), TableHeaders (copy), updateContainerCanvas (copy), Parent (ref)
+function ActionBindingsTabModule.removeActionRows(Key, p4)
+	-- upvalues: t (copy), BoundInputTypes (copy), TableHeaders (copy), updateContainerCanvas (copy), Parent (ref)
 	local Flag = nil
-	for _, InputType in pairs(p4.inputTypes) do
-		local Entry = T[InputType]
+	for _, inputType in pairs(p4.inputTypes) do
+		local Entry = t[inputType]
 		
 		if Entry then
 			Entry[Key]:Destroy()
@@ -388,18 +385,18 @@ function Module.removeActionRows(Key, p4)
 				break
 			end
 			if Flag then
-				local BoundInputType = BoundInputTypes[InputType]
+				local BoundInputType = BoundInputTypes[inputType]
 				
 				if BoundInputType then
 					BoundInputType:Destroy()
-					BoundInputTypes[InputType] = nil
+					BoundInputTypes[inputType] = nil
 				end
-				local TableHeader = TableHeaders[InputType]
+				local TableHeader = TableHeaders[inputType]
 				
 				if TableHeader then
 					TableHeaders[TableHeader] = nil
 					TableHeader:Destroy()
-					TableHeaders[InputType] = nil
+					TableHeaders[inputType] = nil
 				end
 			end
 		end
@@ -408,18 +405,18 @@ function Module.removeActionRows(Key, p4)
 	Parent.UIListLayout:ApplyLayout()
 end
 
-function Module.updateGuis()
-	-- upvalues: ContextActionService (copy), Module (copy), Flag (ref), updateContainerCanvas (copy)
-	for i, Value in pairs((ContextActionService:GetAllBoundCoreActionInfo())) do
-		Value.isCore = true
-		Module.updateActionRows(i, Value)
+function ActionBindingsTabModule.updateGuis()
+	-- upvalues: ContextActionService (copy), ActionBindingsTabModule (copy), Flag (ref), updateContainerCanvas (copy)
+	for i, value in pairs((ContextActionService:GetAllBoundCoreActionInfo())) do
+		value.isCore = true
+		ActionBindingsTabModule.updateActionRows(i, value)
 	end
-	for i1, Value1 in pairs((ContextActionService:GetAllBoundActionInfo())) do
-		Value1.isCore = false
-		Module.updateActionRows(i1, Value1)
+	for i1, value1 in pairs((ContextActionService:GetAllBoundActionInfo())) do
+		value1.isCore = false
+		ActionBindingsTabModule.updateActionRows(i1, value1)
 	end
 	Flag = true
 	updateContainerCanvas()
 end
 
-return Module
+return ActionBindingsTabModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local UserList = script:FindFirstAncestor("UserList")
+﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -23,39 +20,37 @@ return function(p1)
 			
 			return
 		end
-		local Data = {
+		local config = {
 			name = AppPage.ProfilePlatform,
 			detail = Detail,
 			extraProps = { profileType = ConstantsModule.PROFILE_TYPE }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end, { p1.onUserSelected, UseDispatchResult })
 	
-	if #p1.userIds == 0 then
-		return nil
-	else
-		return ReactModule.createElement(View, {
-			tag = "size-full-0 auto-y col gap-large",
-			LayoutOrder = p1.layoutOrder or 0
-		}, {
-			UserRows = ReactModule.createElement(ReactModule.Fragment, {}, unpack(ReactModule.useMemo(function()
-				-- upvalues: p1 (copy), ReactModule (upval), UserRowWrapperModule (upval), UseResult (copy)
-				local Elements = {}
-				
-				for LayoutOrder, UserId in ipairs(p1.userIds) do
-					Elements[LayoutOrder] = ReactModule.createElement(UserRowWrapperModule, {
-						userId = UserId,
-						LayoutOrder = LayoutOrder,
-						onActivated = UseResult
-					})
-				end
-				return Elements
-			end, { p1.userIds })))
-		})
-	end
+	return if #p1.userIds == 0 then nil else ReactModule.createElement(View, {
+		tag = "size-full-0 auto-y col gap-large",
+		LayoutOrder = p1.layoutOrder or 0
+	}, {
+		UserRows = ReactModule.createElement(ReactModule.Fragment, {}, unpack(ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), ReactModule (upval), UserRowWrapperModule (upval), UseResult (copy)
+			local Elements = {}
+			
+			for LayoutOrder, userId in ipairs(p1.userIds) do
+				Elements[LayoutOrder] = ReactModule.createElement(UserRowWrapperModule, {
+					userId = userId,
+					LayoutOrder = LayoutOrder,
+					onActivated = UseResult
+				})
+			end
+			return Elements
+		end, { p1.userIds })))
+	})
 end

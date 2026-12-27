@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GameSettings = UserSettings().GameSettings
 local LuauPolyfillModule = require(CorePackages.Packages.LuauPolyfill)
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
@@ -15,7 +12,7 @@ local ExternalEventConnectionModule = require(Parent.Utility.ExternalEventConnec
 local WithLocalizationModule = require(Parent.Localization.withLocalization)
 local SendAnalyticsModule = require(Parent.Utility.SendAnalytics)
 local ConstantsModule = require(Parent.Resources.Constants)
-local Map = {
+local config = {
 	Description = "CoreScripts.InGameMenu.GameSettings.ComfortSettingsDescription",
 	["Enum.VRComfortSetting.Comfort"] = "CoreScripts.InGameMenu.GameSettings.ComfortSettingComfort",
 	["Enum.VRComfortSetting.Normal"] = "CoreScripts.InGameMenu.GameSettings.ComfortSettingNormal",
@@ -24,12 +21,12 @@ local Map = {
 }
 local EnumItems = Enum.VRComfortSetting:GetEnumItems()
 
-local function getComfortSettingIndex(p1)
+local function _(p1)
 	-- upvalues: LuauPolyfillModule (copy), EnumItems (copy)
 	return LuauPolyfillModule.Array.indexOf(EnumItems, p1)
 end
 
-local function setComfortSettingByIndex(p1) --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: EnumItems (copy), GameSettings (copy), SendAnalyticsModule (copy), ConstantsModule (copy)
 	local EnumItem = EnumItems[p1]
 	GameSettings.VRComfortSetting = EnumItem
@@ -47,9 +44,9 @@ function ComfortSettingsEntry.init(p1)
 end
 
 function ComfortSettingsEntry.render(p1)
-	-- upvalues: WithLocalizationModule (copy), Map (copy), RoactModule (copy), ExternalEventConnectionModule (copy), VRComfortSettingPropertyChangedSignal (copy), GameSettings (copy), LuauPolyfillModule (copy), EnumItems (copy), ThemedTextLabelModule (copy), SegmentedControl (copy), SendAnalyticsModule (copy), ConstantsModule (copy), setComfortSettingByIndex (copy)
-	return WithLocalizationModule(Map)(function(p2)
-		-- upvalues: RoactModule (upval), ExternalEventConnectionModule (upval), VRComfortSettingPropertyChangedSignal (upval), p1 (copy), GameSettings (upval), LuauPolyfillModule (upval), EnumItems (upval), ThemedTextLabelModule (upval), SegmentedControl (upval), SendAnalyticsModule (upval), ConstantsModule (upval), setComfortSettingByIndex (upval)
+	-- upvalues: WithLocalizationModule (copy), config (copy), RoactModule (copy), ExternalEventConnectionModule (copy), VRComfortSettingPropertyChangedSignal (copy), GameSettings (copy), LuauPolyfillModule (copy), EnumItems (copy), ThemedTextLabelModule (copy), SegmentedControl (copy), SendAnalyticsModule (copy), ConstantsModule (copy)
+	return WithLocalizationModule(config)(function(p2)
+		-- upvalues: RoactModule (upval), ExternalEventConnectionModule (upval), VRComfortSettingPropertyChangedSignal (upval), p1 (copy), GameSettings (upval), LuauPolyfillModule (upval), EnumItems (upval), ThemedTextLabelModule (upval), SegmentedControl (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
 		return RoactModule.createFragment({
 			VRComfortSettingListener = RoactModule.createElement(ExternalEventConnectionModule, {
 				event = VRComfortSettingPropertyChangedSignal,
@@ -99,8 +96,10 @@ function ComfortSettingsEntry.render(p1)
 						width = UDim.new(1, 0),
 						selectedTabIndex = p1.state.selectedMode,
 						onTabActivated = function(p3)
-							-- upvalues: EnumItems (upval), GameSettings (upval), SendAnalyticsModule (upval), ConstantsModule (upval), setComfortSettingByIndex (upval)
-							setComfortSettingByIndex(p3)
+							-- upvalues: EnumItems (upval), GameSettings (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
+							local EnumItem = EnumItems[p3]
+							GameSettings.VRComfortSetting = EnumItem
+							SendAnalyticsModule(ConstantsModule.AnalyticsSettingsChangeName, ConstantsModule.AnalyticsSettingsVRComfortSettingChangeName, { mode = tostring(EnumItem) })
 						end,
 						tabs = LuauPolyfillModule.Array.map(EnumItems, function(p3, _)
 							-- upvalues: p2 (copy)

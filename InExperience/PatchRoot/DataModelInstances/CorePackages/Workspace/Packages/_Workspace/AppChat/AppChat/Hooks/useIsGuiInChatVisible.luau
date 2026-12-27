@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
@@ -20,7 +17,7 @@ local function getGuiObjectIsObscuredAtPosition(Frame, XDelta, YDelta): boolean
 			
 			if Frame1 == Frame then
 				return false
-			elseif not (Frame1.Visible == false or GuiObjectBackgroundTransparencyModule > 0.95 or Frame1:IsDescendantOf(Frame)) then
+			elseif Frame1.Visible ~= false and GuiObjectBackgroundTransparencyModule <= 0.95 and not Frame1:IsDescendantOf(Frame) then
 				return true
 			end
 			continue
@@ -63,18 +60,20 @@ return function(p1, p2)
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), getGuiObjectIsObscured (upval), UseStateResult2 (copy), UseRefResult (copy), SetTimeoutFunction (upval), AppChatGuiVisibleBatchUpdateIntervalMs (upval), UseChatIsVisibleModuleResult (copy)
-		local function updateIsGuiVisible()
+		local function _()
 			-- upvalues: p1 (upval), getGuiObjectIsObscured (upval), UseStateResult2 (upval)
 			if p1.current and p1.current:IsA("GuiObject") then
 				local IsNotOccluded = p1.current.IsNotOccluded
 				local GuiObjectIsObscured = getGuiObjectIsObscured(p1.current)
 				UseStateResult2(IsNotOccluded and not GuiObjectIsObscured)
+				
+				return
 			else
 				UseStateResult2(false)
 			end
 		end
 		
-		local function queueUpdateIsGuiVisible() --[[ Line: 109 | Recovered 1 call inlined by the compiler ]]
+		local function queueUpdateIsGuiVisible()
 			-- upvalues: UseRefResult (upval), SetTimeoutFunction (upval), p1 (upval), getGuiObjectIsObscured (upval), UseStateResult2 (upval), AppChatGuiVisibleBatchUpdateIntervalMs (upval)
 			if not UseRefResult.current then
 				UseRefResult.current = SetTimeoutFunction(function()
@@ -85,10 +84,14 @@ return function(p1, p2)
 						local IsNotOccluded = p1.current.IsNotOccluded
 						local v1 = getGuiObjectIsObscured(p1.current)
 						UseStateResult2(IsNotOccluded and not v1)
+						
+						return
 					else
 						UseStateResult2(false)
 					end
 				end, AppChatGuiVisibleBatchUpdateIntervalMs)
+				
+				return
 			end
 		end
 		
@@ -104,15 +107,33 @@ return function(p1, p2)
 						local IsNotOccluded = p1.current.IsNotOccluded
 						local v1 = getGuiObjectIsObscured(p1.current)
 						UseStateResult2(IsNotOccluded and not v1)
+						
+						return
 					else
 						UseStateResult2(false)
 					end
 				end, AppChatGuiVisibleBatchUpdateIntervalMs)
+				
+				return
 			end
 		end
 		
-		
-		queueUpdateIsGuiVisible()
+		if not UseRefResult.current then
+			UseRefResult.current = SetTimeoutFunction(function()
+				-- upvalues: UseRefResult (upval), p1 (upval), getGuiObjectIsObscured (upval), UseStateResult2 (upval)
+				UseRefResult.current = nil
+				
+				if p1.current and p1.current:IsA("GuiObject") then
+					local IsNotOccluded = p1.current.IsNotOccluded
+					local v1 = getGuiObjectIsObscured(p1.current)
+					UseStateResult2(IsNotOccluded and not v1)
+					
+					return
+				else
+					UseStateResult2(false)
+				end
+			end, AppChatGuiVisibleBatchUpdateIntervalMs)
+		end
 		local List = {}
 		
 		if p1.current and p1.current:IsA("GuiObject") and UseChatIsVisibleModuleResult then

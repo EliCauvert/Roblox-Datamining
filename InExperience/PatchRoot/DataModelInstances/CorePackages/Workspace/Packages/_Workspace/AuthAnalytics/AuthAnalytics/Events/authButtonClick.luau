@@ -1,32 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local CheckAndSendEventModule = require(script.Parent.Parent.Utils.checkAndSendEvent)
+﻿local CheckAndSendEventModule = require(script.Parent.Parent.Utils.checkAndSendEvent)
 
 return function(p1, Btn, State, Url, Is_alt_attempt, Origin, Ctype, AssociatedText)
 	-- upvalues: CheckAndSendEventModule (copy)
-	local T = {}
+	local t = {}
 	
 	if Btn then
-		T.btn = Btn
+		t.btn = Btn
 	end
 	if State then
-		T.state = State
+		t.state = State
 	end
 	if Url then
-		T.url = Url
+		t.url = Url
 	end
 	if Is_alt_attempt ~= nil then
-		T.is_alt_attempt = Is_alt_attempt
+		t.is_alt_attempt = Is_alt_attempt
 	end
 	if Origin then
-		T.origin = Origin
+		t.origin = Origin
 	end
 	if Ctype then
-		T.ctype = Ctype
+		t.ctype = Ctype
 	end
 	if AssociatedText then
-		T.associatedText = AssociatedText
+		t.associatedText = AssociatedText
 	end
-	CheckAndSendEventModule(p1, "authButtonClick", T)
+	CheckAndSendEventModule(p1, "authButtonClick", t)
 end

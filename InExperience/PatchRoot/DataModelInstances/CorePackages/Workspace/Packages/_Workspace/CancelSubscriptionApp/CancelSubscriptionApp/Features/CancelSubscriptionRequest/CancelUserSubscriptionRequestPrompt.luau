@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("CancelSubscriptionApp").Parent
+﻿local Parent = script:FindFirstAncestor("CancelSubscriptionApp").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseScreenSizeFunction = require(Parent.EconomyCommonCoreScriptHooks).useScreenSize
-local Config = {
+local config = {
 	heading = "CoreScripts.CancelUserSubscriptionPrompt.RequestPrompt.Heading",
 	bodyText = "CoreScripts.CancelUserSubscriptionPrompt.RequestPrompt.Body",
 	noButtonText = "CoreScripts.CancelUserSubscriptionPrompt.RequestPrompt.DontCancelButton",
@@ -16,8 +13,8 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), InteractiveAlert (copy), ButtonType (copy), UseScreenSizeFunction (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), InteractiveAlert (copy), ButtonType (copy), UseScreenSizeFunction (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	
 	return ReactModule.createElement(InteractiveAlert, {
 		title = UseLocalizationResult.heading,

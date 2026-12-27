@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local AppTopBannerModule = require(Parent.AppTopBanner)
 local AppTopBannerType = AppTopBannerModule.Enums.AppTopBannerType
@@ -88,15 +85,21 @@ return function()
 						parentChannelType = Type,
 						parentChannelParticipants = Participants
 					} else nil, UseResult)
+					
+					return
 				else
 					UseDispatchResult(SetAppTopBannerFunction(true, AppTopBannerType.ActiveSquad, if FFlagIntroduceTopBannerPartyStatesModule then {
 						squadMemberList = UseMemoResult,
 						parentChannelType = Type,
 						parentChannelParticipants = Participants
 					} else nil, UseResult))
+					
+					return
 				end
 			elseif FFlagUseSignalsForAppTopBanner then
 				GetAppTopBannerStoreFunction(false).setAppTopBanner(false, AppTopBannerType.None, nil)
+				
+				return
 			else
 				UseDispatchResult(SetAppTopBannerFunction(false, AppTopBannerType.None, nil))
 			end
@@ -122,15 +125,21 @@ return function()
 						parentChannelType = Type,
 						parentChannelParticipants = Participants
 					} else nil, UseResult)
+					
+					return
 				else
 					UseDispatchResult(SetAppTopBannerFunction(true, AppTopBannerType.ActiveSquad, if FFlagIntroduceTopBannerPartyStatesModule then {
 						squadMemberList = UseMemoResult,
 						parentChannelType = Type,
 						parentChannelParticipants = Participants
 					} else nil, UseResult))
+					
+					return
 				end
 			elseif FFlagUseSignalsForAppTopBanner then
 				GetAppTopBannerStoreFunction(false).setAppTopBanner(false, AppTopBannerType.None, nil)
+				
+				return
 			else
 				UseDispatchResult(SetAppTopBannerFunction(false, AppTopBannerType.None, nil))
 			end

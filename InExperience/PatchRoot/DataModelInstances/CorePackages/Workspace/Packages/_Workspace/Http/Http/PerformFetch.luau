@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Http = script:FindFirstAncestor("Http")
+﻿local Http = script:FindFirstAncestor("Http")
 local Parent = Http.Parent
 local ResultModule = require(Parent.Result)
 local PromiseModule = require(Parent.Promise)
@@ -14,7 +11,7 @@ local function singleFetchKeymapper(p1)
 	return p1
 end
 
-local Module = {
+local PerformFetchModule = {
 	ClearOutstandingPromiseStatus = function()
 		-- upvalues: NewResults (ref)
 		NewResults = {}
@@ -29,15 +26,15 @@ local Module = {
 	end
 }
 
-function Module.Single(p1, Callback)
-	-- upvalues: Module (copy), singleFetchKeymapper (copy), PromiseModule (copy), ResultModule (copy)
+function PerformFetchModule.Single(p1, Callback)
+	-- upvalues: PerformFetchModule (copy), singleFetchKeymapper (copy), PromiseModule (copy), ResultModule (copy)
 	assert(typeof(p1) == "string")
 	assert(typeof(Callback) == "function")
 	assert(#p1 > 0)
 	
 	return function(p2)
-		-- upvalues: Module (upval), p1 (copy), singleFetchKeymapper (upval), Callback (copy), PromiseModule (upval), ResultModule (upval)
-		return Module.Batch({ p1 }, singleFetchKeymapper, function(p3, p4)
+		-- upvalues: PerformFetchModule (upval), p1 (copy), singleFetchKeymapper (upval), Callback (copy), PromiseModule (upval), ResultModule (upval)
+		return PerformFetchModule.Batch({ p1 }, singleFetchKeymapper, function(p3, p4)
 			-- upvalues: Callback (upval), PromiseModule (upval), p1 (upval), ResultModule (upval)
 			assert(#p4 == 1)
 			local CallbackResult = Callback(p3)
@@ -58,16 +55,12 @@ function Module.Single(p1, Callback)
 			-- upvalues: p1 (upval), PromiseModule (upval)
 			local UnwrapResult, UnwrapResult2 = Result[p1]:unwrap()
 			
-			if UnwrapResult then
-				return PromiseModule.resolve(UnwrapResult2)
-			else
-				return PromiseModule.reject(UnwrapResult2)
-			end
+			return if UnwrapResult then PromiseModule.resolve(UnwrapResult2) else PromiseModule.reject(UnwrapResult2)
 		end)
 	end
 end
 
-function Module.Batch(p1, Callback1, Callback)
+function PerformFetchModule.Batch(p1, Callback1, Callback)
 	-- upvalues: NewResults (ref), PromiseModule (copy), RetrievalStatus (copy), BatchUpdateFetchingStatusFunction (copy), PromiseUtilities (copy), ResultModule (copy)
 	assert(typeof(p1) == "table")
 	assert(typeof(Callback1) == "function")
@@ -77,17 +70,17 @@ function Module.Batch(p1, Callback1, Callback)
 		-- upvalues: p1 (copy), Callback1 (copy), NewResults (upval), PromiseModule (upval), RetrievalStatus (upval), BatchUpdateFetchingStatusFunction (upval), Callback (copy), PromiseUtilities (upval), ResultModule (upval)
 		local List = {}
 		local Keys = {}
-		local T = {}
+		local t = {}
 		
-		for _, Value in ipairs(p1) do
-			local CallbackResult = Callback1(Value)
+		for _, value in ipairs(p1) do
+			local CallbackResult = Callback1(value)
 			local NewResult = NewResults[CallbackResult]
 			
 			if NewResult then
-				T[CallbackResult] = NewResult
+				t[CallbackResult] = NewResult
 			else
-				table.insert(List, Value)
-				Keys[Value] = CallbackResult
+				table.insert(List, value)
+				Keys[value] = CallbackResult
 			end
 		end
 		local Callback2 = nil
@@ -100,9 +93,9 @@ function Module.Batch(p1, Callback1, Callback)
 		if #List > 0 then
 			local List1 = {}
 			
-			for _, Key in pairs(Keys) do
-				table.insert(List1, { key = Key, status = RetrievalStatus.Fetching })
-				NewResults[Key] = NewPromise
+			for _, key in pairs(Keys) do
+				table.insert(List1, { key = key, status = RetrievalStatus.Fetching })
+				NewResults[key] = NewPromise
 			end
 			if #List1 > 0 then
 				p2:dispatch(BatchUpdateFetchingStatusFunction(List1))
@@ -113,18 +106,18 @@ function Module.Batch(p1, Callback1, Callback)
 			ResolveResult = PromiseModule.resolve({})
 		end
 		ResolveResult:andThen(function(Result)
-			-- upvalues: PromiseUtilities (upval), T (copy)
+			-- upvalues: PromiseUtilities (upval), t (copy)
 			local Result1 = Result or {}
 			
-			return PromiseUtilities.Batch(T):andThen(function(Result)
+			return PromiseUtilities.Batch(t):andThen(function(Result)
 				-- upvalues: Result1 (ref)
-				local T = {}
+				local t = {}
 				
-				for i, Value in pairs(Result) do
-					local _, UnwrapResult2 = Value:unwrap()
-					T[i] = UnwrapResult2[i]
+				for i, value in pairs(Result) do
+					local _, UnwrapResult2 = value:unwrap()
+					t[i] = UnwrapResult2[i]
 				end
-				return Result1, T
+				return Result1, t
 			end)
 		end, function()
 			assert(false, "PerformFetch fetchFunctor should never reject")
@@ -132,19 +125,19 @@ function Module.Batch(p1, Callback1, Callback)
 			-- upvalues: Keys (copy), ResultModule (upval), RetrievalStatus (upval), NewResults (upval), p2 (copy), BatchUpdateFetchingStatusFunction (upval)
 			local List = {}
 			
-			for _, Key in pairs(Keys) do
-				local Entry = Result[Key]
+			for _, key in pairs(Keys) do
+				local Entry = Result[key]
 				
 				if ResultModule.is(Entry) then
-					p3[Key] = Entry
+					p3[key] = Entry
 				else
-					p3[Key] = ResultModule.error()
+					p3[key] = ResultModule.error()
 				end
 				table.insert(List, {
-					key = Key,
-					status = p3[Key]:unwrap() and RetrievalStatus.Done or RetrievalStatus.Failed
+					key = key,
+					status = p3[key]:unwrap() and RetrievalStatus.Done or RetrievalStatus.Failed
 				})
-				NewResults[Key] = nil
+				NewResults[key] = nil
 			end
 			if #List > 0 then
 				p2:dispatch(BatchUpdateFetchingStatusFunction(List))
@@ -159,4 +152,4 @@ function Module.Batch(p1, Callback1, Callback)
 	end
 end
 
-return Module
+return PerformFetchModule

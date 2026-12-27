@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -33,7 +30,7 @@ return function(p1)
 			testId = `{p1.testId}--rating`
 		}, p1.rating)
 	}) else nil
-	local Data = {
+	local config = {
 		text = p1.joinText,
 		variant = ButtonVariant.Emphasis,
 		onActivated = p1.onJoin
@@ -97,13 +94,13 @@ return function(p1)
 				LayoutOrder = 3,
 				orientation = Orientation.Vertical,
 				actions = if p1.viewProfileText and p1.onViewProfile then {
-					Data,
+					config,
 					{
 						text = p1.viewProfileText,
 						variant = ButtonVariant.Standard,
 						onActivated = p1.onViewProfile
 					}
-				} else { Data }
+				} else { config }
 			})
 		})
 	})

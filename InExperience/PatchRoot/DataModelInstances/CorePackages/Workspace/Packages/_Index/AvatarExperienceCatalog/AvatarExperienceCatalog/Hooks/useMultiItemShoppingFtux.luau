@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local SafeAppStorageService = require(Parent.AvatarExperienceCommon).Lib.SafeAppStorageService
 local FFlagAXDisableMultiItemShoppingFtux = require(Parent.AvatarExperienceFlags).FFlagAXDisableMultiItemShoppingFtux
@@ -15,16 +12,16 @@ local function getStorage()
 	if not AXCatalogMultiItemShoppingFTUXItem or AXCatalogMultiItemShoppingFTUXItem == "" then
 		AXCatalogMultiItemShoppingFTUXItem = "{}"
 	end
-	local T = {}
+	local t = {}
 	pcall(function()
-		-- upvalues: T (ref), HttpService (upval), AXCatalogMultiItemShoppingFTUXItem (ref)
-		T = HttpService:JSONDecode(AXCatalogMultiItemShoppingFTUXItem)
+		-- upvalues: t (ref), HttpService (upval), AXCatalogMultiItemShoppingFTUXItem (ref)
+		t = HttpService:JSONDecode(AXCatalogMultiItemShoppingFTUXItem)
 	end)
 	
-	return T
+	return t
 end
 
-local function setStorage(p1)
+local function _(p1)
 	-- upvalues: HttpService (copy), SafeAppStorageService (copy), AXCatalogMultiItemShoppingFtuxUseMemStorage (copy)
 	pcall(function()
 		-- upvalues: HttpService (upval), p1 (copy), SafeAppStorageService (upval), AXCatalogMultiItemShoppingFtuxUseMemStorage (upval)

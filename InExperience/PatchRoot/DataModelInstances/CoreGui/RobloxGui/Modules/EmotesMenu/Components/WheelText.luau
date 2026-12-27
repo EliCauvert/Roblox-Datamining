@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local StarterPlayer = game:GetService("StarterPlayer")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -14,18 +11,12 @@ function WheelText.getWheelText(p1)
 	local CurrentEmotes = p1.props.emotesPage.currentEmotes
 	local Locale = p1.props.locale
 	
-	if next(CurrentEmotes) ~= nil then
+	if next(CurrentEmotes) == nil then
+		return if StarterPlayer.UserEmotesEnabled then RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.NoEmotesEquipped, Locale) else RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.EmotesDisabled, Locale)
+	else
 		local CurrentEmote = CurrentEmotes[p1.props.emotesWheel.focusedSegmentIndex]
 		
-		if CurrentEmote then
-			return CurrentEmote
-		else
-			return RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.SelectAnEmote, Locale)
-		end
-	elseif StarterPlayer.UserEmotesEnabled then
-		return RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.NoEmotesEquipped, Locale)
-	else
-		return RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.EmotesDisabled, Locale)
+		return if CurrentEmote then CurrentEmote else RobloxTranslatorModule:FormatByKeyForLocale(ConstantsModule.LocalizationKeys.SelectAnEmote, Locale)
 	end
 end
 

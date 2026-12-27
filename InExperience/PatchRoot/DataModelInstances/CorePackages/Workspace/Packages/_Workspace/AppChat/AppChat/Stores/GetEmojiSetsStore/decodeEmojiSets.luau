@@ -1,21 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local function asTable(EmojiPage) --[[ Line: 9 | Recovered 5 calls inlined by the compiler ]]
-	return if type(EmojiPage) == "table" then EmojiPage else nil
+﻿local function _(p1)
+	return if type(p1) == "table" then p1 else nil
 end
 
 local function decodeEmoji(p1)
-	-- upvalues: asTable (copy)
-	local AsTableResult = asTable(p1)
+	local v1 = if type(p1) == "table" then p1 else nil
 	
-	if AsTableResult == nil then
+	if v1 == nil then
 		return nil
 	end
-	local Id = AsTableResult.id
+	local Id = v1.id
 	
 	if type(Id) == "string" and Id ~= "" then
-		local Name = AsTableResult.name
+		local Name = v1.name
 		
 		return if type(Name) == "string" and Name ~= "" then { id = Id, name = Name } else nil
 	else
@@ -24,33 +20,33 @@ local function decodeEmoji(p1)
 end
 
 return function(p1)
-	-- upvalues: decodeEmoji (copy), asTable (copy)
+	-- upvalues: decodeEmoji (copy)
 	local List = {}
-	local AsTableResult = asTable(p1)
-	local AsTableResult1 = nil
+	local v1 = if type(p1) == "table" then p1 else nil
+	local EmojiSets1 = nil
 	
-	if AsTableResult == nil then
-		AsTableResult1 = nil
+	if v1 == nil then
+		EmojiSets1 = nil
 	else
-		local EmojiSets = AsTableResult.emoji_sets
-		AsTableResult1 = asTable(EmojiSets)
+		local EmojiSets = v1.emoji_sets
+		EmojiSets1 = if type(EmojiSets) == "table" then EmojiSets else nil
 	end
-	if AsTableResult1 == nil then
+	if EmojiSets1 == nil then
 		return List
 	end
-	for _, Value in AsTableResult1 do
-		local AsTableResult2 = asTable(Value)
-		local AsTableResult3 = nil
+	for _, value in EmojiSets1 do
+		local v2 = if type(value) == "table" then value else nil
+		local EmojiPage1 = nil
 		
-		if AsTableResult2 == nil then
-			AsTableResult3 = nil
+		if v2 == nil then
+			EmojiPage1 = nil
 		else
-			local EmojiPage = AsTableResult2.emoji_page
-			AsTableResult3 = asTable(EmojiPage)
+			local EmojiPage = v2.emoji_page
+			EmojiPage1 = if type(EmojiPage) == "table" then EmojiPage else nil
 		end
-		if AsTableResult3 ~= nil then
-			for _, Value1 in AsTableResult3 do
-				local DecodeEmojiResult = decodeEmoji(Value1)
+		if EmojiPage1 ~= nil then
+			for _, value1 in EmojiPage1 do
+				local DecodeEmojiResult = decodeEmoji(value1)
 				
 				if DecodeEmojiResult ~= nil then
 					table.insert(List, DecodeEmojiResult)

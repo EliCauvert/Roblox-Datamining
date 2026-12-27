@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local _ = require(script.Types.RoduxTypes)
+﻿local _ = require(script.Types.RoduxTypes)
 local _ = require(script.Types.AssetMetadata)
 local _ = require(script.Types.AssetInfo)
 local _ = require(script.Types.OutfitTryOn)
@@ -9,7 +6,6 @@ local _ = require(script.Types.BodyColors)
 local _ = require(script.Types.HydratedWidgetData)
 local _ = require(script.Types.AXCommonState)
 local SetSpecialFeaturesFilterModule = require(script.Actions.SetSpecialFeaturesFilter)
-local FFlagAXCatalogSpecialFeaturesFilter = require(script.Parent.AvatarExperienceFlags).FFlagAXCatalogSpecialFeaturesFilter
 
 return {
 	Actions = {
@@ -52,7 +48,7 @@ return {
 		TryOnColorUpdated = require(script.Actions.TryOnColorUpdated),
 		TryOnClassicHeadShape = require(script.Actions.TryOnClassicHeadShape),
 		TryOnLooksOutfit = require(script.Actions.TryOnLooksOutfit),
-		SetSpecialFeaturesFilter = if FFlagAXCatalogSpecialFeaturesFilter then SetSpecialFeaturesFilterModule else nil
+		SetSpecialFeaturesFilter = if require(script.Parent.AvatarExperienceFlags).FFlagAXCatalogSpecialFeaturesFilter then SetSpecialFeaturesFilterModule else nil
 	},
 	Reducers = {
 		CurrentCharacter = require(script.Reducers.CurrentCharacter),

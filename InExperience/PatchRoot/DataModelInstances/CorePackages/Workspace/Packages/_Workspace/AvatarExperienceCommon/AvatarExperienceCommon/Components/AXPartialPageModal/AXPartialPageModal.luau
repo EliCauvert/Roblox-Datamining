@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
 local ModalWindow = require(Parent.UIBlox).App.Dialog.Modal.ModalWindow
@@ -24,7 +21,7 @@ local function selectDeviceOrientation(p1)
 	return p1.DeviceOrientation
 end
 
-local function getScreenSize(p1)
+local function v16(p1)
 	return p1.ScreenSize
 end
 
@@ -33,9 +30,9 @@ local function v17(p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseSelectorFunction (copy), getScreenSize (copy), ReactModule (copy), FFlagAXFixAvatarScreenVR (copy), v17 (copy), UseIsSpatialFunction (copy), UseAXPartialPageModalFocusHandlerModule (copy), AXPartialPageModalDockedPadding (copy), AXCatalogPartialPageModalBottomInsetMultiplier (copy), selectDeviceOrientation (copy), ResponsiveModule (copy), View (copy), Button (copy), FillBehavior (copy), FFlagAXPartialPageModalBackgroundShim (copy), ModalWindow (copy), WrapForReactPortalModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseSelectorFunction (copy), v16 (copy), ReactModule (copy), FFlagAXFixAvatarScreenVR (copy), v17 (copy), UseIsSpatialFunction (copy), UseAXPartialPageModalFocusHandlerModule (copy), AXPartialPageModalDockedPadding (copy), AXCatalogPartialPageModalBottomInsetMultiplier (copy), selectDeviceOrientation (copy), ResponsiveModule (copy), View (copy), Button (copy), FillBehavior (copy), FFlagAXPartialPageModalBackgroundShim (copy), ModalWindow (copy), WrapForReactPortalModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseSelectorResult = UseSelectorFunction(getScreenSize)
+	local UseSelectorResult = UseSelectorFunction(v16)
 	local Medium = UseTokensResult.Margin.Medium
 	local _UDim = UDim.new(0, UseTokensResult.Margin.Medium)
 	local UseRefResult = ReactModule.useRef(nil)
@@ -60,12 +57,12 @@ return function(p1)
 			local SurfaceGui = Current:FindFirstAncestorOfClass("SurfaceGui")
 			
 			if SurfaceGui == nil then return end
-			local function syncSize() --[[ Line: 98 | Recovered 1 call inlined by the compiler ]]
+			local function syncSize()
 				-- upvalues: Callback (upval), SurfaceGui (copy)
 				Callback(SurfaceGui.AbsoluteSize)
 			end
 			
-			syncSize()
+			Callback(SurfaceGui.AbsoluteSize)
 			local Connection = SurfaceGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncSize)
 			
 			return function()
@@ -250,9 +247,5 @@ return function(p1)
 			})
 		})
 	end
-	if UseAXPartialPageModalFocusHandlerModuleResult == nil then
-		return Frame
-	else
-		return WrapForReactPortalModule(Frame, UseAXPartialPageModalFocusHandlerModuleResult, UseRefResult)
-	end
+	return if UseAXPartialPageModalFocusHandlerModuleResult == nil then Frame else WrapForReactPortalModule(Frame, UseAXPartialPageModalFocusHandlerModuleResult, UseRefResult)
 end

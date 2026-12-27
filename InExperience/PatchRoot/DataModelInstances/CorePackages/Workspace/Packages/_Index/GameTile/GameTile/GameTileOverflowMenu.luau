@@ -1,22 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.3ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local AppBloxModule = require(Parent.AppBlox)
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
-local LoggersModule = require(Parent.Loggers)
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
-local RoactServiceTagsModule = require(Parent.RoactServiceTags)
 local RoactUtilsModule = require(Parent.RoactUtils)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
-local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local Selectors = require(Parent.NavigationRodux).Selectors
 local GetOverflowMenuSignalStoreFunction = AppBloxModule.getOverflowMenuSignalStore
 local OverflowMenu = AppBloxModule.OverflowMenu
@@ -27,15 +18,15 @@ local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local AbuseVectorModule = require(Parent.GenericAbuseReporting.AbuseVector)
 local OpenDynamicAbuseReportModule = require(Parent.GenericAbuseReporting.OpenDynamicAbuseReport)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local FlaggedMutedErrorFunction = LoggersModule.flaggedMutedError
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local FlaggedMutedErrorFunction = require(Parent.Loggers).flaggedMutedError
 local UseLastInputFunction = ResponsiveModule.useLastInput
-local RoactNetworking = RoactServiceTagsModule.RoactNetworking
+local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
-local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
-local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
-local GameTileOverflowMenuActionFunction = DiscoveryAnalyticsModule.Events.gameTileOverflowMenuAction
+local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
+local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
+local GameTileOverflowMenuActionFunction = require(Parent.DiscoveryAnalytics).Events.gameTileOverflowMenuAction
 local ActivateGameNotInterestedModule = require(GameTile.activateGameNotInterested)
 local UseGameTileActionsModule = require(GameTile.useGameTileActions)
 local UseGameTileOverflowMenuFocusNavigationModule = require(GameTile.useGameTileOverflowMenuFocusNavigation)
@@ -74,7 +65,8 @@ return ReactModule.memo(function(p1)
 				p1.onMenuOpenChanged(p2, Joined)
 			end
 		end, { p1.onMenuOpenChanged, Joined })
-		local UseResult1 = ReactModule.useCallback(function(MenuItem)
+		local UseGameTileOverflowMenuFocusNavigationModuleResult = if FFlagLuaAppFixExplicitFeedbackConsoleTelemetry then nil else UseGameTileOverflowMenuFocusNavigationModule(MenuKey, p1.isSelected, p1.parentRef)
+		local UseGameTileActionsModuleResult = UseGameTileActionsModule(p1, (ReactModule.useCallback(function(MenuItem)
 			-- upvalues: p1 (copy), CollectionId (copy), Joined (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GameTileOverflowMenuActionFunction (upval)
 			GameTileOverflowMenuActionFunction({
 				actionType = "GameTileOverflowMenuItemActivated",
@@ -90,12 +82,10 @@ return ReactModule.memo(function(p1)
 			CollectionId,
 			Joined,
 			if FFlagLuaAppEnableNxMRoduxApportioning then p1.contentType else nil
-		})
-		local UseGameTileOverflowMenuFocusNavigationModuleResult1 = if FFlagLuaAppFixExplicitFeedbackConsoleTelemetry then nil else UseGameTileOverflowMenuFocusNavigationModule(MenuKey, p1.isSelected, p1.parentRef)
-		local UseGameTileActionsModuleResult = UseGameTileActionsModule(p1, UseResult1)
+		})))
 		
 		if FFlagLuaAppFixExplicitFeedbackConsoleTelemetry then
-			UseGameTileOverflowMenuFocusNavigationModuleResult1 = UseGameTileOverflowMenuFocusNavigationModule(MenuKey, p1.isSelected, p1.parentRef, UseResult)
+			UseGameTileOverflowMenuFocusNavigationModuleResult = UseGameTileOverflowMenuFocusNavigationModule(MenuKey, p1.isSelected, p1.parentRef, UseResult)
 		end
 		local UseSignalStateResult = nil
 		UseSignalStateResult = if FFlagSignalsNavP3fGameDetails then UseSignalStateFunction(GetLegacyNavigationStore(false).getCurrentRouteKey) else UseSelectorFunction(function(p2)
@@ -143,7 +133,7 @@ return ReactModule.memo(function(p1)
 			shouldShowAnchor = p1.isHovered,
 			buttonIconBackgroundStyle = UseTokensResult.Color.OverMedia.OverMedia_0,
 			menuKey = MenuKey,
-			setFocusRef = UseGameTileOverflowMenuFocusNavigationModuleResult1,
+			setFocusRef = UseGameTileOverflowMenuFocusNavigationModuleResult,
 			onMenuOpenChanged = UseResult,
 			buttonIconSize = IconSize.Small
 		})
@@ -171,51 +161,60 @@ return ReactModule.memo(function(p1)
 		local CollectionId1 = p1.collectionId or ""
 		local MenuKey1 = p1.menuKey
 		local _Vector2_1 = Vector2.new(1, 0)
-		local _UDim2_1 = UDim2.new(1, -UseTokensResult1.Padding.Medium, 0, UseTokensResult1.Padding.Medium)
+		local UseSignalStateResult = UseTokensResult1.Padding
+		UseSignalStateResult = UseSignalStateResult.Medium
+		local _UDim2_1 = UDim2.new(1, -UseTokensResult1.Padding.Medium, 0, UseSignalStateResult)
 		local OverflowMenuSignalStore1 = GetOverflowMenuSignalStoreFunction()
-		local UseGameTileOverflowMenuFocusNavigationModuleResult = if FFlagLuaAppFixExplicitFeedbackConsoleTelemetry then nil else UseGameTileOverflowMenuFocusNavigationModule(MenuKey1, p1.isSelected, p1.parentRef)
-		local List1 = {}
+		local SetFocusRef = nil
 		
-		for i1, _ in p1.availableMenuItems do
-			table.insert(List1, i1)
+		if not FFlagLuaAppFixExplicitFeedbackConsoleTelemetry then
+			UseSignalStateResult = MenuKey1
+			SetFocusRef = UseGameTileOverflowMenuFocusNavigationModule(UseSignalStateResult, p1.isSelected, p1.parentRef)
 		end
-		local Joined1 = table.concat(List1, ",")
+		local List = {}
+		UseSignalStateResult = p1.availableMenuItems
+		
+		for i1, _ in UseSignalStateResult do
+			table.insert(List, i1)
+		end
+		UseSignalStateResult = table.concat
+		UseSignalStateResult = UseSignalStateResult(List, ",")
 		local UseResult = ReactModule.useCallback(function(p2)
-			-- upvalues: p1 (copy), Joined1 (copy)
+			-- upvalues: p1 (copy), UseSignalStateResult (copy)
 			if p1.onMenuOpenChanged then
-				p1.onMenuOpenChanged(p2, Joined1)
+				p1.onMenuOpenChanged(p2, UseSignalStateResult)
 			end
-		end, { p1.onMenuOpenChanged, Joined1 })
-		local UseResult2 = ReactModule.useCallback(function(MenuItem)
-			-- upvalues: p1 (copy), CollectionId1 (copy), Joined1 (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GameTileOverflowMenuActionFunction (upval)
+		end, { p1.onMenuOpenChanged, UseSignalStateResult })
+		local UseResult1 = ReactModule.useCallback(function(MenuItem)
+			-- upvalues: p1 (copy), CollectionId1 (copy), UseSignalStateResult (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), GameTileOverflowMenuActionFunction (upval)
 			GameTileOverflowMenuActionFunction({
 				actionType = "GameTileOverflowMenuItemActivated",
 				universeId = p1.universeId,
 				sortId = CollectionId1,
 				menuItem = MenuItem,
-				availableMenuItems = Joined1,
+				availableMenuItems = UseSignalStateResult,
 				contentType = if FFlagLuaAppEnableNxMRoduxApportioning then p1.contentType else nil
 			}, p1.appPage)
 		end, {
 			p1.appPage,
 			p1.universeId,
 			CollectionId1,
-			Joined1,
+			UseSignalStateResult,
 			if FFlagLuaAppEnableNxMRoduxApportioning then p1.contentType else nil
 		})
 		
 		if FFlagLuaAppFixExplicitFeedbackConsoleTelemetry then
-			UseGameTileOverflowMenuFocusNavigationModuleResult = UseGameTileOverflowMenuFocusNavigationModule(MenuKey1, p1.isSelected, p1.parentRef, UseResult)
+			SetFocusRef = UseGameTileOverflowMenuFocusNavigationModule(MenuKey1, p1.isSelected, p1.parentRef, UseResult)
 		end
-		local UseResult3 = if FFlagLuaAppContinueSortInstantPlay then ReactModule.useCallback(function()
-			-- upvalues: p1 (copy), UseResult2 (copy), TileOverflowMenuItems (upval)
+		local UseResult2 = if FFlagLuaAppContinueSortInstantPlay then ReactModule.useCallback(function()
+			-- upvalues: p1 (copy), UseResult1 (copy), TileOverflowMenuItems (upval)
 			if p1.onGameDetailsActivated then
 				p1.onGameDetailsActivated()
 			end
-			UseResult2(TileOverflowMenuItems.GameDetails)
-		end, { p1.onGameDetailsActivated, UseResult2 }) else nil
-		local UseResult4 = ReactModule.useCallback(function()
-			-- upvalues: ActivateGameNotInterestedModule (upval), p1 (copy), CollectionId1 (copy), UseDispatchResult (copy), UseLocalizationResult (copy), UseRoactServiceResult (copy), UseResult2 (copy), TileOverflowMenuItems (upval)
+			UseResult1(TileOverflowMenuItems.GameDetails)
+		end, { p1.onGameDetailsActivated, UseResult1 }) else nil
+		local UseResult3 = ReactModule.useCallback(function()
+			-- upvalues: ActivateGameNotInterestedModule (upval), p1 (copy), CollectionId1 (copy), UseDispatchResult (copy), UseLocalizationResult (copy), UseRoactServiceResult (copy), UseResult1 (copy), TileOverflowMenuItems (upval)
 			if ActivateGameNotInterestedModule({
 				appPage = p1.appPage,
 				collectionId = CollectionId1,
@@ -227,29 +226,29 @@ return ReactModule.memo(function(p1)
 				setGameHidden = p1.setGameHidden,
 				universeId = p1.universeId
 			}) then
-				UseResult2(TileOverflowMenuItems.NotInterested)
+				UseResult1(TileOverflowMenuItems.NotInterested)
 			end
 		end, {
 			CollectionId1, UseDispatchResult, UseLocalizationResult, UseRoactServiceResult,
-			UseResult2, p1.appPage, p1.isSponsored, p1.placeId, p1.setGameHidden,
+			UseResult1, p1.appPage, p1.isSponsored, p1.placeId, p1.setGameHidden,
 			p1.universeId
 		})
-		local UseResult5 = ReactModule.useCallback(function()
-			-- upvalues: UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), p1 (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), UseResult2 (copy), TileOverflowMenuItems (upval)
+		local UseResult4 = ReactModule.useCallback(function()
+			-- upvalues: UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), p1 (copy), FFlagLuaAppEnableNxMRoduxApportioning (upval), UseResult1 (copy), TileOverflowMenuItems (upval)
 			UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.WhyThisAdModal, {
 				universeId = p1.universeId,
 				payerName = p1.payerName,
 				sponsoredUserCohort = p1.sponsoredUserCohort,
 				contentType = if FFlagLuaAppEnableNxMRoduxApportioning then p1.contentType else nil
 			}))
-			UseResult2(TileOverflowMenuItems.WhyThisAd)
+			UseResult1(TileOverflowMenuItems.WhyThisAd)
 		end, {
 			UseDispatchResult, p1.universeId, p1.payerName, p1.sponsoredUserCohort,
 			if FFlagLuaAppEnableNxMRoduxApportioning then p1.contentType else nil,
-			UseResult2
+			UseResult1
 		})
-		local UseResult6 = ReactModule.useCallback(function()
-			-- upvalues: p1 (copy), FlaggedMutedErrorFunction (upval), UseDispatchResult (copy), OpenDynamicAbuseReportModule (upval), AbuseVectorModule (upval), CloseCentralOverlayFunction (upval), UseResult2 (copy), TileOverflowMenuItems (upval)
+		local UseResult5 = ReactModule.useCallback(function()
+			-- upvalues: p1 (copy), FlaggedMutedErrorFunction (upval), UseDispatchResult (copy), OpenDynamicAbuseReportModule (upval), AbuseVectorModule (upval), CloseCentralOverlayFunction (upval), UseResult1 (copy), TileOverflowMenuItems (upval)
 			if p1.adId then
 				UseDispatchResult(OpenDynamicAbuseReportModule({
 					abuseVector = AbuseVectorModule.AdV2,
@@ -259,13 +258,15 @@ return ReactModule.memo(function(p1)
 						UseDispatchResult(CloseCentralOverlayFunction())
 					end
 				}))
-				UseResult2(TileOverflowMenuItems.ReportAd)
+				UseResult1(TileOverflowMenuItems.ReportAd)
+				
+				return
 			else
 				FlaggedMutedErrorFunction("ReportSponsoredAdError", "Report ad clicked without valid target ad id")
 			end
-		end, { UseDispatchResult, p1.adId, UseResult2 })
-		local UseResult7 = if FFlagLuaAppEnableReportExperience then ReactModule.useCallback(function()
-			-- upvalues: p1 (copy), FlaggedMutedErrorFunction (upval), UseDispatchResult (copy), OpenDynamicAbuseReportModule (upval), AbuseVectorModule (upval), FFlagAddThumbnailSelectorReport (upval), CloseCentralOverlayFunction (upval), UseResult2 (copy), TileOverflowMenuItems (upval)
+		end, { UseDispatchResult, p1.adId, UseResult1 })
+		local UseResult6 = if FFlagLuaAppEnableReportExperience then ReactModule.useCallback(function()
+			-- upvalues: p1 (copy), FlaggedMutedErrorFunction (upval), UseDispatchResult (copy), OpenDynamicAbuseReportModule (upval), AbuseVectorModule (upval), FFlagAddThumbnailSelectorReport (upval), CloseCentralOverlayFunction (upval), UseResult1 (copy), TileOverflowMenuItems (upval)
 			if p1.placeId then
 				UseDispatchResult(OpenDynamicAbuseReportModule({
 					abuseVector = AbuseVectorModule.GameTile,
@@ -276,13 +277,15 @@ return ReactModule.memo(function(p1)
 						UseDispatchResult(CloseCentralOverlayFunction())
 					end
 				}))
-				UseResult2(TileOverflowMenuItems.ReportExperience)
+				UseResult1(TileOverflowMenuItems.ReportExperience)
+				
+				return
 			else
 				FlaggedMutedErrorFunction("ReportExperienceError", "Report experience clicked without valid target place id")
 			end
-		end, { UseDispatchResult, p1.placeId, p1.universeId, UseResult2 }) else nil
+		end, { UseDispatchResult, p1.placeId, p1.universeId, UseResult1 }) else nil
 		local UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: FFlagLuaAppContinueSortInstantPlay (upval), p1 (copy), TileOverflowMenuItems (upval), UseLocalizationResult (copy), UseResult3 (copy), UseResult4 (copy), UseResult5 (copy), IconName (upval), UseResult6 (copy), FFlagLuaAppEnableReportExperience (upval), UseResult7 (copy)
+			-- upvalues: FFlagLuaAppContinueSortInstantPlay (upval), p1 (copy), TileOverflowMenuItems (upval), UseLocalizationResult (copy), UseResult2 (copy), UseResult3 (copy), UseResult4 (copy), IconName (upval), UseResult5 (copy), FFlagLuaAppEnableReportExperience (upval), UseResult6 (copy)
 			local List = {}
 			
 			if FFlagLuaAppContinueSortInstantPlay and p1.availableMenuItems[TileOverflowMenuItems.GameDetails] then
@@ -290,7 +293,7 @@ return ReactModule.memo(function(p1)
 					icon = "icons/actions/info",
 					id = TileOverflowMenuItems.GameDetails,
 					text = UseLocalizationResult.gameDetails,
-					onActivated = UseResult3
+					onActivated = UseResult2
 				})
 			end
 			if p1.availableMenuItems[TileOverflowMenuItems.NotInterested] then
@@ -298,7 +301,7 @@ return ReactModule.memo(function(p1)
 					icon = "icons/actions/block",
 					id = TileOverflowMenuItems.NotInterested,
 					text = UseLocalizationResult.notInterested,
-					onActivated = UseResult4
+					onActivated = UseResult3
 				})
 			end
 			if p1.availableMenuItems[TileOverflowMenuItems.WhyThisAd] then
@@ -306,7 +309,7 @@ return ReactModule.memo(function(p1)
 					icon = "icons/actions/info",
 					id = TileOverflowMenuItems.WhyThisAd,
 					text = UseLocalizationResult.whyThisAd,
-					onActivated = UseResult5
+					onActivated = UseResult4
 				})
 			end
 			if p1.availableMenuItems[TileOverflowMenuItems.ReportAd] then
@@ -314,7 +317,7 @@ return ReactModule.memo(function(p1)
 					icon = IconName.Flag,
 					id = TileOverflowMenuItems.ReportAd,
 					text = UseLocalizationResult.reportAd,
-					onActivated = UseResult6
+					onActivated = UseResult5
 				})
 			end
 			if FFlagLuaAppEnableReportExperience and p1.availableMenuItems[TileOverflowMenuItems.ReportExperience] then
@@ -322,15 +325,15 @@ return ReactModule.memo(function(p1)
 					icon = IconName.Flag,
 					id = TileOverflowMenuItems.ReportExperience,
 					text = UseLocalizationResult.reportExperience,
-					onActivated = UseResult7
+					onActivated = UseResult6
 				})
 			end
 			return List
 		end, {
-			if FFlagLuaAppContinueSortInstantPlay then UseResult3 else nil, UseResult4,
-			UseLocalizationResult, UseResult5,
-			FFlagLuaAppEnableReportExperience and UseResult6 or nil,
-			FFlagLuaAppEnableReportExperience and UseResult7 or nil, p1.isSponsored,
+			if FFlagLuaAppContinueSortInstantPlay then UseResult2 else nil, UseResult3,
+			UseLocalizationResult, UseResult4,
+			FFlagLuaAppEnableReportExperience and UseResult5 or nil,
+			FFlagLuaAppEnableReportExperience and UseResult6 or nil, p1.isSponsored,
 			p1.availableMenuItems
 		})
 		local UseSignalStateResult1 = nil
@@ -370,7 +373,7 @@ return ReactModule.memo(function(p1)
 			shouldShowAnchor = p1.isHovered,
 			buttonIconBackgroundStyle = UseTokensResult1.Color.OverMedia.OverMedia_0,
 			menuKey = MenuKey1,
-			setFocusRef = UseGameTileOverflowMenuFocusNavigationModuleResult,
+			setFocusRef = SetFocusRef,
 			onMenuOpenChanged = UseResult,
 			buttonIconSize = IconSize.Small
 		})

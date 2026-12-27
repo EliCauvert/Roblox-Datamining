@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Number = require(script.Parent.Parent.Parent.LuauPolyfill).Number
+﻿local Number = require(script.Parent.Parent.Parent.LuauPolyfill).Number
 local NullModule = require(script.Parent.null)
 
 local function deepEqual(List, List1)
@@ -18,27 +15,29 @@ local function deepEqual(List, List1)
 	if List == NullModule or List1 == NullModule or typeof(List) ~= "table" then
 		return false, string.format("{1} (%s) ~= {2} (%s)", tostring(List), (tostring(List1)))
 	end
-	local T = {}
+	local t = {}
 	local DeepEqualResult2 = nil
 	
-	for i, Value in pairs(List) do
-		T[i] = true
+	for i, value in pairs(List) do
+		t[i] = true
 		local DeepEqualResult
-		DeepEqualResult, DeepEqualResult2 = deepEqual(Value, List1[i])
+		DeepEqualResult, DeepEqualResult2 = deepEqual(value, List1[i])
 		
 		if not DeepEqualResult then
 			return false, (DeepEqualResult2:gsub("{1}", ("{1}[%s]"):format((tostring(i)))):gsub("{2}", ("{2}[%s]"):format((tostring(i)))))
 		end
 	end
 	local DeepEqualResult2_1 = nil
-	for i, Value1 in pairs(List1) do
-		if not T[i] then
+	for i1, value1 in pairs(List1) do
+		local Entry = t[i1]
+		
+		if not Entry then
 			local DeepEqualResult1
-			DeepEqualResult1, DeepEqualResult2_1 = deepEqual(List[i], Value1)
-			
-			if not DeepEqualResult1 then
-				return false, (DeepEqualResult2_1:gsub("{1}", ("{1}[%s]"):format((tostring(i)))):gsub("{2}", ("{2}[%s]"):format((tostring(i)))))
-			end
+			DeepEqualResult1, DeepEqualResult2_1 = deepEqual(List[i1], value1)
+			Entry = DeepEqualResult1
+		end
+		if not Entry then
+			return false, (DeepEqualResult2_1:gsub("{1}", ("{1}[%s]"):format((tostring(i1)))):gsub("{2}", ("{2}[%s]"):format((tostring(i1)))))
 		end
 	end
 	return true

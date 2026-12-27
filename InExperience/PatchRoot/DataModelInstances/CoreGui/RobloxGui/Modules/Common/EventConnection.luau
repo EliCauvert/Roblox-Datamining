@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local EventConnection = RoactModule.Component:extend("EventConnection")
 
 function EventConnection.init(p1)

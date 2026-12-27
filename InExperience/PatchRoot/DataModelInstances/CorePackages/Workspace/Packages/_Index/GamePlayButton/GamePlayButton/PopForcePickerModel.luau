@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Config = {
+﻿local config = {
 	AMS = "Amsterdam",
 	ATL = "Atlanta",
 	BOM = "Mumbai",
@@ -23,34 +20,34 @@ local Config = {
 	SYD = "Sydney"
 }
 
-local function isReachablePing(A: number): boolean
-	return type(A) == "number" and A >= 0 and A < math.huge
+local function _(p1: number): boolean
+	return type(p1) == "number" and p1 >= 0 and p1 < 1e999
 end
 
 return {
 	buildRoster = function(List, PopCode)
-		local T = {}
+		local t = {}
 		local List1 = {}
 		
-		for _, Value in ipairs(List) do
-			local PopCode1 = Value.popCode
+		for _, value in ipairs(List) do
+			local PopCode1 = value.popCode
 			
 			if type(PopCode1) == "string" and PopCode1 ~= "" then
-				local Entry = T[PopCode1]
+				local Entry = t[PopCode1]
 				local Entry1 = Entry or { popCode = PopCode1 }
 				
 				if not Entry then
-					T[PopCode1] = Entry1
+					t[PopCode1] = Entry1
 					table.insert(List1, Entry1)
 				end
-				local RttMs: number = Value.rttMs
+				local RttMs: number = value.rttMs
 				
-				if type(RttMs) == "number" and (RttMs >= 0 and RttMs < math.huge) and (Entry1.rttMs == nil or RttMs < Entry1.rttMs) then
+				if type(RttMs) == "number" and (RttMs >= 0 and RttMs < 1e999) and (Entry1.rttMs == nil or RttMs < Entry1.rttMs) then
 					Entry1.rttMs = RttMs
 				end
 			end
 		end
-		if PopCode ~= "" and T[PopCode] == nil then
+		if PopCode ~= "" and t[PopCode] == nil then
 			table.insert(List1, { popCode = PopCode })
 		end
 		table.sort(List1, function(A, B): boolean
@@ -63,14 +60,18 @@ return {
 		return string.upper(Text)
 	end,
 	getLocationName = function(Text: string)
-		-- upvalues: Config (copy)
+		-- upvalues: config (copy)
 		local Uppered = string.upper(Text)
 		local Match: string? = string.match(Uppered, "^([A-Z][A-Z][A-Z])%d*$")
 		
-		return Match and Config[Match] or Uppered
+		return Match and config[Match] or Uppered
 	end,
-	formatPing = function(A: number): string
-		return if A == nil or not (type(A) == "number" and (A >= 0 and A < math.huge)) then "Ping unavailable" else string.format("%.0f ms", (math.floor(A + 0.5)))
+	formatPing = function(p1: number): string
+		if p1 == nil or (type(p1) ~= "number" or (p1 < 0 or p1 >= 1e999)) then
+			return "Ping unavailable"
+		else
+			return (string.format("%.0f ms", (math.floor(p1 + 0.5))))
+		end
 	end,
 	getVisibleRoster = function(Tbl, PopCode, p1)
 		if p1 then
@@ -78,9 +79,9 @@ return {
 		end
 		local List = {}
 		
-		for i, Value in ipairs(Tbl) do
-			if i <= 5 or Value.popCode == PopCode then
-				table.insert(List, Value)
+		for i, value in ipairs(Tbl) do
+			if i <= 5 or value.popCode == PopCode then
+				table.insert(List, value)
 			end
 		end
 		return List

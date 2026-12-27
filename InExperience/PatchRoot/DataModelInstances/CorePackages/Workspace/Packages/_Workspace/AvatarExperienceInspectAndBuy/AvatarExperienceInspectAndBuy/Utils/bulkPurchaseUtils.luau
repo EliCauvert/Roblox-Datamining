@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local ItemTypeEnum = require(AvatarExperienceInspectAndBuy.Parent.AvatarExperienceModel).Enums.ItemTypeEnum
 local _ = require(AvatarExperienceInspectAndBuy.Types)
 local ConvertAssetInfoToItemDataModule = require(AvatarExperienceInspectAndBuy.Utils.convertAssetInfoToItemData)
@@ -25,21 +22,13 @@ return {
 		if BulkPurchaseRequestItem.itemType == ItemTypeEnum.Asset then
 			local Asset = p1.assets[BulkPurchaseRequestItem.id]
 			
-			if Asset then
-				return ConvertAssetInfoToItemDataModule(Asset)
-			else
-				return nil
-			end
-		elseif BulkPurchaseRequestItem.itemType ~= ItemTypeEnum.Bundle then
-			return nil
-		else
+			return if Asset then ConvertAssetInfoToItemDataModule(Asset) else nil
+		elseif BulkPurchaseRequestItem.itemType == ItemTypeEnum.Bundle then
 			local Bundle = p1.bundles[BulkPurchaseRequestItem.id]
 			
-			if Bundle then
-				return ConvertBundleInfoToItemDataModule(Bundle)
-			else
-				return nil
-			end
+			return if Bundle then ConvertBundleInfoToItemDataModule(Bundle) else nil
+		else
+			return nil
 		end
 	end,
 	isPurchasableItem = function(Free): boolean
@@ -77,17 +66,17 @@ return {
 					local v1 = p2[ConvertAssetInfoToItemDataModuleResult.id]
 					
 					if v1 and v1.timedOptions then
-						for _, TimedOption in v1.timedOptions do
-							if TimedOption.selected then
+						for _, timedOption in v1.timedOptions do
+							if timedOption.selected then
 								Price = GetPriceInRobuxFunction(ConvertAssetInfoToItemDataModuleResult, PriceStatusModule1)
 								local BulkPurchaseRequestItem1 = createBulkPurchaseRequestItem(ConvertAssetInfoToItemDataModuleResult)
 								
-								if TimedOption.days > 0 then
-									Price = TimedOption.price
+								if timedOption.days > 0 then
+									Price = timedOption.price
 									BulkPurchaseRequestItem1.PurchaseOptions = {
 										{
 											Type = Enum.PurchaseOption.TimedOption,
-											Value = TimedOption.days * 86400
+											Value = timedOption.days * 86400
 										}
 									}
 								end

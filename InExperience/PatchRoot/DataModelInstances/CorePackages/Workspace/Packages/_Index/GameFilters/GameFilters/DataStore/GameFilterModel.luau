@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("GameFilters").Parent
+﻿local Parent = script:FindFirstAncestor("GameFilters").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local _ = require(Parent.DiscoveryTypes)
 local FFlagLuaAppChartsFilterOptionTextTag = require(Parent.SharedFlags).FFlagLuaAppChartsFilterOptionTextTag
-local Module = {
+local GameFilterModelModule = {
 	new = function()
 		return {}
 	end
 }
 
-function Module.mockFromExploreApi(Text, p1)
-	-- upvalues: Module (copy), FFlagLuaAppChartsFilterOptionTextTag (copy)
-	local FromExploreJsonDataResult = Module.fromExploreJsonData({
+function GameFilterModelModule.mockFromExploreApi(Text, p1)
+	-- upvalues: GameFilterModelModule (copy), FFlagLuaAppChartsFilterOptionTextTag (copy)
+	local FromExploreJsonDataResult = GameFilterModelModule.fromExploreJsonData({
 		filterType = "",
 		filterDisplayName = "",
 		filterId = Text,
@@ -33,40 +30,40 @@ function Module.mockFromExploreApi(Text, p1)
 	return FromExploreJsonDataResult
 end
 
-function Module.fromExploreJsonData(p1)
-	-- upvalues: Module (copy), FFlagLuaAppChartsFilterOptionTextTag (copy), ArgCheckModule (copy)
-	local NewModule = Module.new()
-	NewModule.filterId = p1.filterId
-	NewModule.filterType = p1.filterType
-	NewModule.filterDisplayName = p1.filterDisplayName
-	NewModule.defaultOptionId = p1.defaultOptionId
-	NewModule.selectedOptionId = p1.selectedOptionId
+function GameFilterModelModule.fromExploreJsonData(p1)
+	-- upvalues: GameFilterModelModule (copy), FFlagLuaAppChartsFilterOptionTextTag (copy), ArgCheckModule (copy)
+	local NewGameFilterModel = GameFilterModelModule.new()
+	NewGameFilterModel.filterId = p1.filterId
+	NewGameFilterModel.filterType = p1.filterType
+	NewGameFilterModel.filterDisplayName = p1.filterDisplayName
+	NewGameFilterModel.defaultOptionId = p1.defaultOptionId
+	NewGameFilterModel.selectedOptionId = p1.selectedOptionId
 	
 	if p1.inactiveOptionIds then
 		local InactiveOptionIds = {}
 		
-		for _, InactiveOptionId in p1.inactiveOptionIds do
-			InactiveOptionIds[InactiveOptionId] = true
+		for _, inactiveOptionId in p1.inactiveOptionIds do
+			InactiveOptionIds[inactiveOptionId] = true
 		end
-		NewModule.inactiveOptionIds = InactiveOptionIds
+		NewGameFilterModel.inactiveOptionIds = InactiveOptionIds
 	end
 	local FilterOptions = {}
 	
-	for _, FilterOption in ipairs(p1.filterOptions) do
+	for _, filterOption in ipairs(p1.filterOptions) do
 		table.insert(FilterOptions, {
-			optionId = FilterOption.optionId,
-			optionDisplayName = FilterOption.optionDisplayName,
-			optionContextTag = if FFlagLuaAppChartsFilterOptionTextTag then FilterOption.optionContextTag else nil
+			optionId = filterOption.optionId,
+			optionDisplayName = filterOption.optionDisplayName,
+			optionContextTag = if FFlagLuaAppChartsFilterOptionTextTag then filterOption.optionContextTag else nil
 		})
 		
-		if FilterOption.optionId == p1.selectedOptionId then
-			ArgCheckModule.assert(NewModule.selectedOptionDisplayName == nil, "Multiple selected options found")
-			NewModule.selectedOptionDisplayName = FilterOption.optionDisplayName
+		if filterOption.optionId == p1.selectedOptionId then
+			ArgCheckModule.assert(NewGameFilterModel.selectedOptionDisplayName == nil, "Multiple selected options found")
+			NewGameFilterModel.selectedOptionDisplayName = filterOption.optionDisplayName
 		end
 	end
-	NewModule.filterOptions = FilterOptions
+	NewGameFilterModel.filterOptions = FilterOptions
 	
-	return NewModule
+	return NewGameFilterModel
 end
 
-return Module
+return GameFilterModelModule

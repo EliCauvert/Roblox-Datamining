@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
+﻿local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
 local Parent = SponsoredTiles.Parent
 local GameCollectionItemTypes = require(Parent.DiscoveryTypes).GameCollectionItemTypes
 local ReactModule = require(Parent.React)
-local GameTileModule = require(Parent.GameTile)
 local OneByTwoTileModule = require(SponsoredTiles.OneByTwoTile)
-local GetTileBadgeByPositionConfigFromEntryFunction = GameTileModule.getTileBadgeByPositionConfigFromEntry
+local GetTileBadgeByPositionConfigFromEntryFunction = require(Parent.GameTile).getTileBadgeByPositionConfigFromEntry
 local _ = require(Parent.VideoUtils)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagLuaAppEnableReportExperience = SharedFlagsModule.FFlagLuaAppEnableReportExperience
@@ -15,7 +11,6 @@ local FFlagLuaAppEnableOneByTwoTileFunnelTelemetry = SharedFlagsModule.FFlagLuaA
 local FFlagLuaAppSponsoredTileFootnoteText = SharedFlagsModule.FFlagLuaAppSponsoredTileFootnoteText
 local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: GetTileBadgeByPositionConfigFromEntryFunction (copy), ReactModule (copy), OneByTwoTileModule (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy)
-	local TileBadgeByPositionConfigFromEntry = GetTileBadgeByPositionConfigFromEntryFunction(p1.item)
 	local Negated = -((p1.maxItemIndex or 0) + 1)
 	
 	return ReactModule.createElement(OneByTwoTileModule, {
@@ -33,7 +28,7 @@ local MemoResult = ReactModule.memo(function(p1)
 		reportExperienceLaunched = p1.reportExperienceLaunched,
 		launchExperienceEventContext = p1.launchExperienceEventContext,
 		topicId = p1.topicId,
-		badgeOverride = TileBadgeByPositionConfigFromEntry,
+		badgeOverride = GetTileBadgeByPositionConfigFromEntryFunction(p1.item),
 		primaryImageAssetId = p1.item.primaryImageAssetId,
 		primaryVideoAssetId = p1.item.primaryVideoAssetId,
 		attributionThumbnailAssetId = p1.item.attributionThumbnailAssetId,

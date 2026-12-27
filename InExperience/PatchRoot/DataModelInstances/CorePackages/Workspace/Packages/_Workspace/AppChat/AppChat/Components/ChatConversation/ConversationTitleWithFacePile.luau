@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -16,10 +13,9 @@ local ConversationModule = require(AppChat.Models.Conversation)
 local ConversationChannelsModule = require(AppChat.Models.ConversationChannels)
 local GetOtherParticipantsModule = require(AppChat.Conversations.getOtherParticipants)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
-local DataHydrationModule = require(Parent.DataHydration)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local GetResult = DataHydrationModule.TrustedConnections.TrustedConnectionsStore.get()
+local GetResult = require(Parent.DataHydration).TrustedConnections.TrustedConnectionsStore.get()
 
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), ReactModule (copy), ChatConversationTelemetryEventsModule (copy), UseGetConversationFromIdModule (copy), UseLocalUserIdFunction (copy), ConversationModule (copy), GetOtherParticipantsModule (copy), UseGetUserFromIdModule (copy), SignalsModule (copy), GetResult (copy), SignalsReactModule (copy), FoundationModule (copy), ConversationFacePileModule (copy), ConversationChannelsModule (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local RealtimeDelivery = script:FindFirstAncestor("RealtimeDelivery")
 local HttpClientModule = require(RealtimeDelivery.Parent.HttpClient)
 local UrlBase = require(RealtimeDelivery.Parent.UrlBuilder).UrlBase
@@ -9,23 +6,23 @@ local _ = require(script.Parent.RealtimeTypes)
 local TopicSourceModule = require(script.Parent.TopicSource)
 local Frozen = table.freeze({ maxRetries = 3, firstDelaySeconds = 1 })
 
-local function getRetryDelaySeconds(RetryAttempts: number) --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
+local function _(p1: number)
 	-- upvalues: Frozen (copy)
-	return Frozen.firstDelaySeconds * 2 ^ (RetryAttempts - 1) * (0.5 + math.random() / 2)
+	return Frozen.firstDelaySeconds * 2 ^ (p1 - 1) * (0.5 + math.random() / 2)
 end
 
-local function cancelPendingRetry(Topic) --[[ Line: 55 | Recovered 5 calls inlined by the compiler ]]
-	if Topic.retryThread then
-		task.cancel(Topic.retryThread)
-		Topic.retryThread = nil
+local _ = function(p1)
+	if p1.retryThread then
+		task.cancel(p1.retryThread)
+		p1.retryThread = nil
 	end
 end
 
-local Module = {}
-Module.__index = Module
-local Methods = { disconnect = function() end }
+local TopicEventReceiverModule = {}
+TopicEventReceiverModule.__index = TopicEventReceiverModule
+local config = { disconnect = function() end }
 
-local function getTopicId(Text: string) --[[ Line: 78 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(Text: string)
 	if type(Text) == "string" then
 		local Match: string? = string.match(Text, "^([^%.]+)%.")
 		
@@ -35,7 +32,7 @@ local function getTopicId(Text: string) --[[ Line: 78 | Recovered 2 calls inline
 	end
 end
 
-local function decodeDetail(p1) --[[ Line: 91 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: HttpService (copy)
 	if p1 == "" then
 		return {}
@@ -60,7 +57,7 @@ local function requestExchange(Token, Network)
 	}))
 end
 
-local function callObserver(p1, p2, p3) --[[ Line: 113 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1, p2, p3)
 	local Success, Result = pcall(p2.callback, p3)
 	
 	if not Success then
@@ -68,7 +65,7 @@ local function callObserver(p1, p2, p3) --[[ Line: 113 | Recovered 1 call inline
 	end
 end
 
-local function callErrorHandler(p4, p5, p6) --[[ Line: 120 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p4, p5, p6)
 	local OnError = p5.onError
 	
 	if OnError == nil then return end
@@ -79,45 +76,56 @@ local function callErrorHandler(p4, p5, p6) --[[ Line: 120 | Recovered 1 call in
 	end
 end
 
-function Module.new(p7, p8)
-	-- upvalues: TopicSourceModule (copy), Module (copy)
+function TopicEventReceiverModule.new(p7, p8)
+	-- upvalues: TopicSourceModule (copy), TopicEventReceiverModule (copy)
 	return (setmetatable({
 		_source = TopicSourceModule.new(p7),
 		_topics = {},
 		_network = if p8 then p8.network else nil
-	}, Module))
+	}, TopicEventReceiverModule))
 end
 
-function Module:observeTopic(Token: string, Callback, p7)
-	-- upvalues: Methods (copy), cancelPendingRetry (copy), getTopicId (copy)
+function TopicEventReceiverModule:observeTopic(Text: string, Callback, p7)
+	-- upvalues: config (copy)
 	assert(type(Callback) == "function", "Expected a topic callback")
-	local TopicId = getTopicId(Token)
-	if TopicId == nil then
+	local v1 = nil
+	
+	if type(Text) == "string" then
+		local Match: string? = string.match(Text, "^([^%.]+)%.")
+		v1 = if Match == nil or string.find(Match, "!", 1, true) == nil then nil else Match
+	else
+		v1 = nil
+	end
+	if v1 == nil then
 		warn("TopicEventReceiver: ignoring a malformed topic token")
 		
-		return Methods
+		return config
 	end
 	if next(self._topics) == nil then
 		self:_startListening()
 	end
-	local TrackTokenResult, TrackTokenResult2 = self:_trackToken(TopicId, Token)
-	local Data = {
+	local TrackTokenResult, TrackTokenResult2 = self:_trackToken(v1, Text)
+	local config1 = {
 		callback = Callback,
 		onError = if p7 then p7.onError else nil
 	}
-	table.insert(TrackTokenResult.observers, Data)
-	cancelPendingRetry(TrackTokenResult)
+	table.insert(TrackTokenResult.observers, config1)
+	
+	if TrackTokenResult.retryThread then
+		task.cancel(TrackTokenResult.retryThread)
+		TrackTokenResult.retryThread = nil
+	end
 	self._source:subscribe(TrackTokenResult.token, TrackTokenResult2)
 	
 	return {
 		disconnect = function()
-			-- upvalues: self (copy), TopicId (copy), TrackTokenResult (copy), Data (copy)
-			self:_removeObserver(TopicId, TrackTokenResult, Data)
+			-- upvalues: self (copy), v1 (copy), TrackTokenResult (copy), config1 (copy)
+			self:_removeObserver(v1, TrackTokenResult, config1)
 		end
 	}
 end
 
-function Module:_startListening()
+function TopicEventReceiverModule:_startListening()
 	self._source:startListening({
 		onNotification = function(p7, p8)
 			-- upvalues: self (copy)
@@ -138,7 +146,7 @@ function Module:_startListening()
 	})
 end
 
-function Module:_trackToken(p7, Token)
+function TopicEventReceiverModule:_trackToken(p7, Token)
 	local Topic = self._topics[p7]
 	
 	if Topic == nil then
@@ -157,7 +165,7 @@ function Module:_trackToken(p7, Token)
 	end
 end
 
-function Module:_removeObserver(p7, Topic, Value)
+function TopicEventReceiverModule:_removeObserver(p7, Topic, Value)
 	local FoundIndex: number? = table.find(Topic.observers, Value)
 	
 	if FoundIndex == nil then return end
@@ -172,80 +180,109 @@ function Module:_removeObserver(p7, Topic, Value)
 	end
 end
 
-function Module:_dispatch(p7, p8)
-	-- upvalues: HttpService (copy), decodeDetail (copy), callObserver (copy)
+function TopicEventReceiverModule:_dispatch(p7, p8)
+	-- upvalues: HttpService (copy)
 	local Topic = self._topics[p7]
 	
 	if Topic == nil then return end
-	local DecodeDetailResult = decodeDetail(p8)
-	if DecodeDetailResult == nil then
+	local t = nil
+	if p8 == "" then
+		t = {}
+	else
+		local Success, Result = pcall(HttpService.JSONDecode, HttpService, p8)
+		t = if Success then Result else nil
+	end
+	if t == nil then
 		warn(`TopicEventReceiver: dropped a notification for {p7} whose detail is not valid JSON`)
 		
 		return
 	end
-	for _, Value in table.clone(Topic.observers) do
-		if table.find(Topic.observers, Value) then
-			callObserver(p7, Value, DecodeDetailResult)
+	for _, value in table.clone(Topic.observers) do
+		if table.find(Topic.observers, value) then
+			local Success1, Result1 = pcall(value.callback, t)
+			
+			if not Success1 then
+				warn(`TopicEventReceiver: a callback for {p7} failed: {Result1}`)
+			end
 		end
 	end
 end
 
-function Module:_resubscribeAll()
-	-- upvalues: cancelPendingRetry (copy)
-	for _, Topic in self._topics do
-		Topic.previousToken = nil
-		cancelPendingRetry(Topic)
-		self._source:subscribe(Topic.token)
+function TopicEventReceiverModule:_resubscribeAll()
+	for _, topic in self._topics do
+		topic.previousToken = nil
+		
+		if topic.retryThread then
+			task.cancel(topic.retryThread)
+			topic.retryThread = nil
+		end
+		self._source:subscribe(topic.token)
 	end
 end
 
-function Module._findCurrentTopic(p9, Token: string)
-	-- upvalues: getTopicId (copy)
-	local TopicId = getTopicId(Token)
-	local Topic = if TopicId then p9._topics[TopicId] else nil
+function TopicEventReceiverModule._findCurrentTopic(p9, Text: string)
+	local v1 = nil
+	if type(Text) == "string" then
+		local Match: string? = string.match(Text, "^([^%.]+)%.")
+		v1 = if Match == nil or string.find(Match, "!", 1, true) == nil then nil else Match
+	else
+		v1 = nil
+	end
+	local Topic = if v1 then p9._topics[v1] else nil
 	
-	if Topic == nil or Topic.token ~= Token then
+	if Topic == nil or Topic.token ~= Text then
 		return nil, nil
 	else
-		return TopicId, Topic
+		return v1, Topic
 	end
 end
 
-function Module:_onTokenExpiry(p9, ShouldExchange, p10, p11)
-	-- upvalues: cancelPendingRetry (copy)
+function TopicEventReceiverModule:_onTokenExpiry(p9, ShouldExchange, p10, p11)
 	local CurrentTopic, CurrentTopic2 = self:_findCurrentTopic(p9)
 	
 	if CurrentTopic == nil or CurrentTopic2 == nil then return end
 	CurrentTopic2.previousToken = nil
 	
 	if p10 then
-		cancelPendingRetry(CurrentTopic2)
+		if CurrentTopic2.retryThread then
+			task.cancel(CurrentTopic2.retryThread)
+			CurrentTopic2.retryThread = nil
+		end
 		self._source:subscribe(p9)
+		
+		return
 	else
 		if not p11 then
 			self:_endTopic(CurrentTopic, CurrentTopic2, { type = "expired", shouldExchange = ShouldExchange })
 			
 			return
 		end
-		cancelPendingRetry(CurrentTopic2)
+		if CurrentTopic2.retryThread then
+			task.cancel(CurrentTopic2.retryThread)
+			CurrentTopic2.retryThread = nil
+		end
 		if ShouldExchange then
 			self:_exchange(CurrentTopic, CurrentTopic2)
 		end
 	end
 end
 
-function Module:_exchange(p9, Topic)
-	-- upvalues: requestExchange (copy), cancelPendingRetry (copy)
+function TopicEventReceiverModule:_exchange(p9, Topic)
+	-- upvalues: requestExchange (copy)
 	local Token = Topic.token
 	requestExchange(Token, self._network):andThen(function(Result)
-		-- upvalues: self (copy), p9 (copy), Topic (copy), Token (copy), cancelPendingRetry (upval)
+		-- upvalues: self (copy), p9 (copy), Topic (copy), Token (copy)
 		local Token1 = Result.token
 		
 		if self._topics[p9] ~= Topic or Topic.token ~= Token then return end
 		if type(Token1) ~= "string" or Token1 == Token then return end
 		Topic.token = Token1
 		Topic.previousToken = Token
-		cancelPendingRetry(Topic)
+		
+		if Topic.retryThread then
+			task.cancel(Topic.retryThread)
+			Topic.retryThread = nil
+		end
 		self._source:subscribe(Token1, Token)
 	end):catch(function(Err)
 		-- upvalues: p9 (copy)
@@ -253,7 +290,7 @@ function Module:_exchange(p9, Topic)
 	end)
 end
 
-function Module:_onSubscriptionError(p10, ErrorCode, ShouldRetry)
+function TopicEventReceiverModule:_onSubscriptionError(p10, ErrorCode, ShouldRetry)
 	local CurrentTopic, CurrentTopic2 = self:_findCurrentTopic(p10)
 	
 	if CurrentTopic == nil or CurrentTopic2 == nil then return end
@@ -263,19 +300,21 @@ function Module:_onSubscriptionError(p10, ErrorCode, ShouldRetry)
 		
 		return
 	end
-	local ErrorInfo = {
+	local config = {
 		type = "error",
 		errorCode = ErrorCode,
 		shouldRetry = ShouldRetry
 	}
 	
 	if not ShouldRetry or not self:_retrySubscribe(CurrentTopic, CurrentTopic2) then
-		self:_endTopic(CurrentTopic, CurrentTopic2, ErrorInfo)
+		self:_endTopic(CurrentTopic, CurrentTopic2, config)
+		
+		return
 	end
 end
 
-function Module._retrySubscribe(p10, p11, Topic): boolean
-	-- upvalues: Frozen (copy), getRetryDelaySeconds (copy)
+function TopicEventReceiverModule._retrySubscribe(p10, p11, Topic): boolean
+	-- upvalues: Frozen (copy)
 	if Topic.retryThread then
 		return true
 	end
@@ -285,7 +324,7 @@ function Module._retrySubscribe(p10, p11, Topic): boolean
 		return false
 	else
 		Topic.retryAttempts = RetryAttempts
-		Topic.retryThread = task.delay(getRetryDelaySeconds(RetryAttempts), function()
+		Topic.retryThread = task.delay(Frozen.firstDelaySeconds * 2 ^ (RetryAttempts - 1) * (0.5 + math.random() / 2), function()
 			-- upvalues: Topic (copy), p10 (copy), p11 (copy)
 			Topic.retryThread = nil
 			
@@ -298,18 +337,28 @@ function Module._retrySubscribe(p10, p11, Topic): boolean
 	end
 end
 
-function Module:_endTopic(p10, p11, ErrorInfo)
-	-- upvalues: callErrorHandler (copy)
+function TopicEventReceiverModule:_endTopic(p10, p11, p12)
 	self._topics[p10] = nil
 	
 	if next(self._topics) == nil then
 		self._source:stopListening()
 	end
-	for _, Value in table.clone(p11.observers) do
-		if table.find(p11.observers, Value) then
-			callErrorHandler(p10, Value, ErrorInfo)
+	for _, value in table.clone(p11.observers) do
+		if table.find(p11.observers, value) then
+			local OnError = value.onError
+			local NoOnError = OnError == nil
+			local Result = nil
+			
+			if not NoOnError then
+				local Success
+				Success, Result = pcall(OnError, p12)
+				NoOnError = Success
+			end
+			if not NoOnError then
+				warn(`TopicEventReceiver: an error handler for {p10} failed: {Result}`)
+			end
 		end
 	end
 end
 
-return Module
+return TopicEventReceiverModule

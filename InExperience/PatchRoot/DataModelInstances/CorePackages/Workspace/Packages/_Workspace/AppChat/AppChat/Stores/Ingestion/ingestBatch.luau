@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local _ = require(AppChat.MessageData.Types)
 local GetConversationMessageStoreModule = require(AppChat.Stores.GetConversationMessageStore)
 local GetConversationMessageListStoreModule = require(AppChat.Stores.GetConversationMessageListStore)
@@ -11,17 +8,17 @@ return function(p1, List, Append, p2)
 	-- upvalues: GetConversationMessageStoreModule (copy), GetConversationMessageListStoreModule (copy), IngestOperationModule (copy)
 	local ConversationMessageStoreModule = GetConversationMessageStoreModule(false)
 	local ConversationMessageListStoreModule = GetConversationMessageListStoreModule(false)
-	local T = {}
+	local t = {}
 	local Ids = {}
 	
-	for _, Value in List do
-		if Value and Value.id then
-			T[Value.id] = Value
-			table.insert(Ids, Value.id)
+	for _, value in List do
+		if value and value.id then
+			t[value.id] = value
+			table.insert(Ids, value.id)
 		end
 	end
-	if next(T) ~= nil then
-		ConversationMessageStoreModule.upsertMessages(T)
+	if next(t) ~= nil then
+		ConversationMessageStoreModule.upsertMessages(t)
 	end
 	if Append == IngestOperationModule.AppendAndAdvanceCursor then
 		ConversationMessageListStoreModule.receivePage(p1, Ids, p2)

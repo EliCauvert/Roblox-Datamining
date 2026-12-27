@@ -1,56 +1,55 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local CryoModule = require(script:FindFirstAncestor("AppChat").Parent.Cryo)
-local Module = {}
-Module.__index = Module
-Module.DiagCounters = {
+﻿local CryoModule = require(script:FindFirstAncestor("AppChat").Parent.Cryo)
+local RoactChatAnalyticsModule = {}
+RoactChatAnalyticsModule.__index = RoactChatAnalyticsModule
+RoactChatAnalyticsModule.DiagCounters = {
 	FetchedOlderConversation = game:DefineFastString("RoactChatFetchedOlderConversationCounter", "RoactChatFetchedOlderConversation"),
 	UserLoadedChat = game:DefineFastString("RoactChatUserLoadedCounter", "RoactChatUserLoaded")
 }
-Module.DiagCounters.ChatDetailsProfile = game:DefineFastString("RoactChatNavigationChatDetailsProfileCounter", "RoactChatNavigationChatDetailsProfile")
-Module.DiagCounters.ChatConversationProfile = game:DefineFastString("RoactChatNavigationChatConversationProfileCounter", "RoactChatNavigationChatConversationProfile")
-Module.NavigationEvents = {
+RoactChatAnalyticsModule.DiagCounters.ChatDetailsProfile = game:DefineFastString("RoactChatNavigationChatDetailsProfileCounter", "RoactChatNavigationChatDetailsProfile")
+RoactChatAnalyticsModule.DiagCounters.ChatConversationProfile = game:DefineFastString("RoactChatNavigationChatConversationProfileCounter", "RoactChatNavigationChatConversationProfile")
+RoactChatAnalyticsModule.NavigationEvents = {
 	ChatDetailsProfile = "ChatDetailsProfile",
 	ChatConversationProfile = "ChatConversationProfile"
 }
-local Map = {
-	[Module.NavigationEvents.ChatConversationProfile] = {
+local config = {
+	[RoactChatAnalyticsModule.NavigationEvents.ChatConversationProfile] = {
 		subpage = "peekView",
 		page = "playerProfile",
 		btn = "chatIcon"
 	},
-	[Module.NavigationEvents.ChatDetailsProfile] = {
+	[RoactChatAnalyticsModule.NavigationEvents.ChatDetailsProfile] = {
 		subpage = "peekView",
 		page = "playerProfile",
 		btn = "chatDetailsMenu"
 	}
 }
 
-function Module.new(p1, LocalUserId)
-	-- upvalues: Module (copy)
+function RoactChatAnalyticsModule.new(p1, LocalUserId)
+	-- upvalues: RoactChatAnalyticsModule (copy)
 	assert(LocalUserId, "RoactChatAnalytics must be passed the ID of the local user")
-	local Data = {
+	local config = {
 		hasAlreadyFetchedOlderConversations = false,
 		_diagImpl = p1.Diag,
 		_eventStreamImpl = p1.EventStream,
 		localUserId = LocalUserId
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, RoactChatAnalyticsModule)
 	
-	return Data
+	return config
 end
 
-function Module:userFetchedOlderConversations()
-	-- upvalues: Module (copy)
+function RoactChatAnalyticsModule:userFetchedOlderConversations()
+	-- upvalues: RoactChatAnalyticsModule (copy)
 	if not self.hasAlreadyFetchedOlderConversations then
 		self.hasAlreadyFetchedOlderConversations = true
 		self._eventStreamImpl:setRBXEventStream("roactChat", "userFetchedOlderConversations", { uid = self.localUserId })
-		self._diagImpl:reportCounter(Module.DiagCounters.FetchedOlderConversation, 1)
+		self._diagImpl:reportCounter(RoactChatAnalyticsModule.DiagCounters.FetchedOlderConversation, 1)
+		
+		return
 	end
 end
 
-function Module:loadGameLinkCardInChat(p1, p2)
+function RoactChatAnalyticsModule:loadGameLinkCardInChat(p1, p2)
 	self._eventStreamImpl:setRBXEventStream("roactChat", "loadGameLinkCardInChat", {
 		uid = self.localUserId,
 		cid = tostring(p1),
@@ -58,17 +57,17 @@ function Module:loadGameLinkCardInChat(p1, p2)
 	})
 end
 
-function Module:userLoadedChat()
-	-- upvalues: Module (copy)
+function RoactChatAnalyticsModule:userLoadedChat()
+	-- upvalues: RoactChatAnalyticsModule (copy)
 	self._eventStreamImpl:setRBXEventStream("roactChat", "userLoadedChat", { uid = self.localUserId })
-	self._diagImpl:reportCounter(Module.DiagCounters.UserLoadedChat, 1)
+	self._diagImpl:reportCounter(RoactChatAnalyticsModule.DiagCounters.UserLoadedChat, 1)
 end
 
-function Module:navigate(p1)
-	-- upvalues: Map (copy), Module (copy), CryoModule (copy)
-	assert(Map[p1], "Invalid navigation option given")
-	self._diagImpl:reportCounter(Module.DiagCounters[p1], 1)
-	self._eventStreamImpl:setRBXEventStream("chat", "buttonClick", CryoModule.Dictionary.join({ uid = self.localUserId }, Map[p1]))
+function RoactChatAnalyticsModule:navigate(p1)
+	-- upvalues: config (copy), RoactChatAnalyticsModule (copy), CryoModule (copy)
+	assert(config[p1], "Invalid navigation option given")
+	self._diagImpl:reportCounter(RoactChatAnalyticsModule.DiagCounters[p1], 1)
+	self._eventStreamImpl:setRBXEventStream("chat", "buttonClick", CryoModule.Dictionary.join({ uid = self.localUserId }, config[p1]))
 end
 
-return Module
+return RoactChatAnalyticsModule

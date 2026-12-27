@@ -1,28 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
-local Parent = CurrencyTransfers.Parent
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local _ = require(CurrencyTransfers.types)
-local TModule = require(Parent.t)
-local Module = {}
+local TModule = require(CurrencyTransfers.Parent.t)
+local AcceptTransferModelModule = {}
 
-function Module.new(p1)
-	-- upvalues: Module (copy)
-	assert(Module.isValid(p1))
-	Module.__index = Module
-	setmetatable(p1, Module)
+function AcceptTransferModelModule.new(p1)
+	-- upvalues: AcceptTransferModelModule (copy)
+	assert(AcceptTransferModelModule.isValid(p1))
+	AcceptTransferModelModule.__index = AcceptTransferModelModule
+	setmetatable(p1, AcceptTransferModelModule)
 	
 	return p1
 end
 
-function Module.mock(p1)
-	-- upvalues: CurrencyTransfers (copy), Module (copy)
-	local p2 = p1 or {}
+function AcceptTransferModelModule.mock(p1)
+	-- upvalues: CurrencyTransfers (copy), AcceptTransferModelModule (copy)
+	local P1 = p1 or {}
 	local TransferStatusModule = require(CurrencyTransfers.Enums.TransferStatus)
 	
-	return (Module.new({
-		robuxTransfer = p2.robuxTransfer or {
+	return (AcceptTransferModelModule.new({
+		robuxTransfer = P1.robuxTransfer or {
 			transferId = 123456,
 			transferAmount = 100,
 			creationTime = "2025-01-01T00:00:00Z",
@@ -41,12 +37,12 @@ function Module.mock(p1)
 			},
 			status = TransferStatusModule.Completed
 		},
-		isAlreadyAccepted = p2.isAlreadyAccepted ~= nil and p2.isAlreadyAccepted
+		isAlreadyAccepted = P1.isAlreadyAccepted ~= nil and P1.isAlreadyAccepted
 	}))
 end
 
-function Module.format(p1)
-	-- upvalues: CurrencyTransfers (copy), Module (copy)
+function AcceptTransferModelModule.format(p1)
+	-- upvalues: CurrencyTransfers (copy), AcceptTransferModelModule (copy)
 	local RobuxTransfer = p1.robuxTransfer or p1.RobuxTransfer
 	local IsIsAlreadyAccepted = if p1.isAlreadyAccepted == nil then p1.IsAlreadyAccepted == true else p1.isAlreadyAccepted
 	local TransferStatusModule = require(CurrencyTransfers.Enums.TransferStatus)
@@ -54,7 +50,7 @@ function Module.format(p1)
 	if not RobuxTransfer then
 		error("AcceptTransferModel.format: robuxTransfer is missing from response")
 	end
-	return (Module.new({
+	return (AcceptTransferModelModule.new({
 		isAlreadyAccepted = IsIsAlreadyAccepted,
 		robuxTransfer = {
 			transferId = RobuxTransfer.transferId or RobuxTransfer.TransferId,
@@ -79,9 +75,9 @@ function Module.format(p1)
 	}))
 end
 
-Module.isValid = TModule.strictInterface({
+AcceptTransferModelModule.isValid = TModule.strictInterface({
 	robuxTransfer = TModule.table,
 	isAlreadyAccepted = TModule.boolean
 })
 
-return Module
+return AcceptTransferModelModule

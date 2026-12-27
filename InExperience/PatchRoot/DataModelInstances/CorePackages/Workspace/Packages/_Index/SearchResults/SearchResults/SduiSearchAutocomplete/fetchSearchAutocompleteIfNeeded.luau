@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("SearchResults").Parent
+﻿local Parent = script:FindFirstAncestor("SearchResults").Parent
 local HttpService = game:GetService("HttpService")
 local DataStatus = require(Parent.DataHydration).DataStatus
 local Url = require(Parent.Http).Url
@@ -14,7 +11,7 @@ local PrewarmSearchAutocompleteTemplatesModule = require(script.Parent.prewarmSe
 local SearchAutocompleteInputDataIdentifierModule = require(script.Parent.SearchAutocompleteInputDataIdentifier)
 local SearchAutocompleteSurfaceModule = require(script.Parent.SearchAutocompleteSurface)
 
-local function getSearchAutocompleteUrl(Input): string
+local function _(Input): string
 	-- upvalues: Url (copy), HttpService (copy)
 	return string.format("%sgames-autocomplete/v2/get-suggestion/%s", Url.APIS_URL, HttpService:UrlEncode(Input))
 end

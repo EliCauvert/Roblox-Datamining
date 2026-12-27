@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+﻿local TableDifferenceModule = require(script.Parent.tableDifference)
 
-local TableDifferenceModule = require(script.Parent.tableDifference)
-
-local function membershipTable(p1) --[[ Line: 8 | Recovered 2 calls inlined by the compiler ]]
-	local T = {}
+local function _(p1)
+	local t = {}
 	
 	for i = 1, #p1 do
-		T[p1[i]] = true
+		t[p1[i]] = true
 	end
-	return T
+	return t
 end
 
-local function listOfKeys(List) --[[ Line: 20 | Recovered 1 call inlined by the compiler ]]
+local _ = function(List)
 	local List1 = {}
 	
 	for i, _ in pairs(List) do
@@ -22,6 +19,21 @@ local function listOfKeys(List) --[[ Line: 20 | Recovered 1 call inlined by the 
 end
 
 return function(p2, p3)
-	-- upvalues: TableDifferenceModule (copy), listOfKeys (copy), membershipTable (copy)
-	return listOfKeys(TableDifferenceModule(membershipTable(p2), membershipTable(p3)))
+	-- upvalues: TableDifferenceModule (copy)
+	local t = {}
+	
+	for i = 1, #p2 do
+		t[p2[i]] = true
+	end
+	local t1 = {}
+	
+	for i1 = 1, #p3 do
+		t1[p3[i1]] = true
+	end
+	local List = {}
+	
+	for i2, _ in pairs((TableDifferenceModule(t, t1))) do
+		table.insert(List, i2)
+	end
+	return List
 end

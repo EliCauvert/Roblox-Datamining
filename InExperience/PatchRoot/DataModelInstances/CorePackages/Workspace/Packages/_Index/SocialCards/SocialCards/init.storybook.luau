@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local SocialCards = script:FindFirstAncestor("SocialCards")
+﻿local SocialCards = script:FindFirstAncestor("SocialCards")
 local Parent = SocialCards.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.Dev.ReactRoblox)
 local AppStyleProvider = require(Parent.Dev.UIBlox).App.Style.AppStyleProvider
-local Data = {
+local config = {
 	Default = FoundationModule.Enums.ColorMode.Dark,
 	Light = FoundationModule.Enums.ColorMode.Light,
 	Dark = FoundationModule.Enums.ColorMode.Dark
 }
-local Config = {
+local config1 = {
 	Default = "Desktop",
 	Desktop = "Desktop",
 	Console = "Console"
@@ -24,14 +21,14 @@ return {
 	reactRoblox = ReactRobloxModule,
 	storyRoot = SocialCards,
 	mapStory = function(p1)
-		-- upvalues: Data (copy), ReactModule (copy), FoundationModule (copy), Config (copy), AppStyleProvider (copy)
+		-- upvalues: config (copy), ReactModule (copy), FoundationModule (copy), config1 (copy), AppStyleProvider (copy)
 		return function(p2)
-			-- upvalues: Data (upval), ReactModule (upval), FoundationModule (upval), Config (upval), AppStyleProvider (upval), p1 (copy)
-			local Entry = p2 and Data[p2.theme] or Data.Default
+			-- upvalues: config (upval), ReactModule (upval), FoundationModule (upval), config1 (upval), AppStyleProvider (upval), p1 (copy)
+			local Entry = p2 and config[p2.theme] or config.Default
 			
 			return ReactModule.createElement(FoundationModule.FoundationProvider, {
 				colorMode = Entry,
-				device = p2 and Config[p2.platform] or "Desktop"
+				device = p2 and config1[p2.platform] or "Desktop"
 			}, {
 				AppStyleProvider = ReactModule.createElement(AppStyleProvider, {
 					style = { fontName = "Gotham", themeName = Entry.themeName }

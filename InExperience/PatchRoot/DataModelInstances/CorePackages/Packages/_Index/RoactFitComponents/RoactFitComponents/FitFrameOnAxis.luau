@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local CryoModule = require(Parent1.Cryo)
 local RoactModule = require(Parent1.Roact)
@@ -37,6 +34,8 @@ function FitFrameOnAxis.init(p1)
 		
 		if Current1 and Current then
 			Current1.Size = p1:__getSize(Current)
+			
+			return
 		end
 	end
 end
@@ -44,10 +43,9 @@ end
 function FitFrameOnAxis.render(p1)
 	-- upvalues: RoactModule (copy), CryoModule (copy)
 	assert(p1.props.Size == nil, "Size is not a valid property of FitFrameOnAxis. Did you mean `minimumSize`?")
-	local Property = p1.props[RoactModule.Children] or {}
 	local FilteredProps = p1:__getFilteredProps()
 	local ImageButton: string = if p1.props.onActivated then "ImageButton" else "ImageLabel"
-	local JoinResult = CryoModule.Dictionary.join(Property, {
+	local JoinResult = CryoModule.Dictionary.join(p1.props[RoactModule.Children] or {}, {
 		["$layout"] = RoactModule.createElement("UIListLayout", {
 			FillDirection = p1.props.FillDirection,
 			HorizontalAlignment = p1.props.HorizontalAlignment,
@@ -65,14 +63,10 @@ function FitFrameOnAxis.render(p1)
 		})
 	})
 	
-	if p1.props.textProps then
-		return RoactModule.createElement(ImageButton, FilteredProps, {
-			TextLabel = RoactModule.createElement("TextLabel", CryoModule.Dictionary.join(p1.props.textProps, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) })),
-			ChildFrame = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, JoinResult)
-		})
-	else
-		return RoactModule.createElement(ImageButton, FilteredProps, JoinResult)
-	end
+	return if p1.props.textProps then RoactModule.createElement(ImageButton, FilteredProps, {
+		TextLabel = RoactModule.createElement("TextLabel", CryoModule.Dictionary.join(p1.props.textProps, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) })),
+		ChildFrame = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, JoinResult)
+	}) else RoactModule.createElement(ImageButton, FilteredProps, JoinResult)
 end
 
 function FitFrameOnAxis.didMount(p1)
@@ -112,9 +106,7 @@ function FitFrameOnAxis.__getSize(p2, Current)
 	
 	if p2.props.axis == Axis.Vertical then
 		return UDim2.new(OtherUDim, AxisUDim)
-	elseif p2.props.axis ~= Axis.Horizontal then
-		return
-	end
+	elseif p2.props.axis ~= Axis.Horizontal then return end
 	return UDim2.new(AxisUDim, OtherUDim)
 end
 
@@ -155,9 +147,7 @@ function FitFrameOnAxis.__getOtherUDim(p2)
 	
 	if p2.props.axis == Axis.Vertical then
 		return MinimumSize.X
-	elseif p2.props.axis ~= Axis.Horizontal then
-		return
-	end
+	elseif p2.props.axis ~= Axis.Horizontal then return end
 	return MinimumSize.Y
 end
 

@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local RoactModule = require(Parent1.Roact)
-local UIBloxModule = require(Parent1.UIBlox)
 local AdsDisplayOrderModule = require(Parent.AdsDisplayOrder)
-local AppStyleProvider = UIBloxModule.App.Style.AppStyleProvider
+local AppStyleProvider = require(Parent1.UIBlox).App.Style.AppStyleProvider
 local LocalizationService = game:GetService("LocalizationService")
 local LocalizationProvider = require(Parent1.Localization).LocalizationProvider
 local Localization = require(Parent1.RobloxAppLocales).Localization
@@ -69,65 +65,6 @@ function ReportAdPopup(p1)
 		local ShowIllegalContentReportingUI = AppFeaturePolicies.getShowIllegalContentReportingUI()
 		v1 = ShowIllegalContentReportingUI ~= nil and ShowIllegalContentReportingUI
 	end
-	local UseResult = ReactModule.useCallback(function(p2, p3): boolean
-		-- upvalues: EnableHideReportAdModalDuringScreenshot (upval), p1 (copy), ScreenshotManager (upval), Players (upval), Report (ref), Json (copy), AdsInteractivityTelemetryModule (upval)
-		if EnableHideReportAdModalDuringScreenshot then
-			p1.onClose()
-		end
-		ScreenshotManager:TakeScreenshotWithCallback(function(p4)
-			-- upvalues: Players (upval), Report (upval), p2 (copy), p3 (copy), Json (upval), AdsInteractivityTelemetryModule (upval)
-			local LocalPlayer = Players.LocalPlayer
-			
-			if LocalPlayer ~= nil then
-				Report = buildReport(LocalPlayer.UserId, p4, p2, p3, Json)
-				Players:ReportAbuseV3(LocalPlayer, Report)
-				AdsInteractivityTelemetryModule.logReportAdEvent("submit")
-			end
-		end, nil)
-		
-		if EnableHideReportAdModalDuringScreenshot and p1.onOpen then
-			p1.onOpen()
-		end
-		return true
-	end, {})
-	local Element = RoactModule.createElement(LocalizationProvider, {
-		localization = Localization.new(LocalizationService.RobloxLocaleId)
-	}, {
-		RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 20) }),
-		RoactModule.createElement(AppStyleProvider, { style = { themeName = "Dark", fontName = "Gotham" } }, {
-			AbuseReportFlow = RoactModule.createElement(DefaultTwoStepReportFlowModule, {
-				analyticsContext = "Ad",
-				isReportCategoryReadonly = true,
-				onCloseProps = {
-					hasPreviousSteps = false,
-					onAbandon = function()
-						-- upvalues: AdsInteractivityTelemetryModule (upval), p1 (copy)
-						AdsInteractivityTelemetryModule.logReportAdEvent("close")
-						p1.onClose()
-					end
-				},
-				onSubmitProps = { hasNextSteps = false, onSubmit = UseResult },
-				onComplete = p1.onClose,
-				reportCategories = ReportCategories,
-				reportCategoryDefaultKey = ReportCategories[1].value,
-				localizationKeys = {
-					formTitle = "CoreScripts.Ads.Label.ReportAd",
-					completeTitle = "Feature.ReportAbuse.Title.SelectInSceneThankYou",
-					completeDescription = "Feature.ReportAbuse.Label.SelectInSceneComplete"
-				},
-				scaleDialog = { X = 0.8, Y = 1 },
-				footerContent = function()
-					-- upvalues: v1 (ref), RoactModule (upval), ReportAdFooterModule (upval), Input (copy)
-					if v1 then
-						return RoactModule.createElement(ReportAdFooterModule, { assetId = Input[1].assetId })
-					else
-						return nil
-					end
-				end
-			})
-		})
-	})
-	
 	return RoactModule.createElement("ScreenGui", {
 		ResetOnSpawn = false,
 		IgnoreGuiInset = true,
@@ -148,7 +85,64 @@ function ReportAdPopup(p1)
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Size = UDim2.new(0.8, 0, 0.6, 0),
 			AutomaticSize = Enum.AutomaticSize.Y
-		}, { Element })
+		}, {
+			(RoactModule.createElement(LocalizationProvider, {
+				localization = Localization.new(LocalizationService.RobloxLocaleId)
+			}, {
+				RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 20) }),
+				RoactModule.createElement(AppStyleProvider, { style = { themeName = "Dark", fontName = "Gotham" } }, {
+					AbuseReportFlow = RoactModule.createElement(DefaultTwoStepReportFlowModule, {
+						analyticsContext = "Ad",
+						isReportCategoryReadonly = true,
+						onCloseProps = {
+							hasPreviousSteps = false,
+							onAbandon = function()
+								-- upvalues: AdsInteractivityTelemetryModule (upval), p1 (copy)
+								AdsInteractivityTelemetryModule.logReportAdEvent("close")
+								p1.onClose()
+							end
+						},
+						onSubmitProps = {
+							hasNextSteps = false,
+							onSubmit = ReactModule.useCallback(function(p2, p3): boolean
+								-- upvalues: EnableHideReportAdModalDuringScreenshot (upval), p1 (copy), ScreenshotManager (upval), Players (upval), Report (ref), Json (copy), AdsInteractivityTelemetryModule (upval)
+								if EnableHideReportAdModalDuringScreenshot then
+									p1.onClose()
+								end
+								ScreenshotManager:TakeScreenshotWithCallback(function(p4)
+									-- upvalues: Players (upval), Report (upval), p2 (copy), p3 (copy), Json (upval), AdsInteractivityTelemetryModule (upval)
+									local LocalPlayer = Players.LocalPlayer
+									
+									if LocalPlayer ~= nil then
+										Report = buildReport(LocalPlayer.UserId, p4, p2, p3, Json)
+										Players:ReportAbuseV3(LocalPlayer, Report)
+										AdsInteractivityTelemetryModule.logReportAdEvent("submit")
+									end
+								end, nil)
+								
+								if EnableHideReportAdModalDuringScreenshot and p1.onOpen then
+									p1.onOpen()
+								end
+								return true
+							end, {})
+						},
+						onComplete = p1.onClose,
+						reportCategories = ReportCategories,
+						reportCategoryDefaultKey = ReportCategories[1].value,
+						localizationKeys = {
+							formTitle = "CoreScripts.Ads.Label.ReportAd",
+							completeTitle = "Feature.ReportAbuse.Title.SelectInSceneThankYou",
+							completeDescription = "Feature.ReportAbuse.Label.SelectInSceneComplete"
+						},
+						scaleDialog = { X = 0.8, Y = 1 },
+						footerContent = function()
+							-- upvalues: v1 (ref), RoactModule (upval), ReportAdFooterModule (upval), Input (copy)
+							return if v1 then RoactModule.createElement(ReportAdFooterModule, { assetId = Input[1].assetId }) else nil
+						end
+					})
+				})
+			}))
+		})
 	}))
 end
 

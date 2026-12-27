@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
-local Parent = AppChat.Parent
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local EnumScreensModule = require(AppChat.EnumScreens)
-local RoactModule = require(Parent.Roact)
+local RoactModule = require(AppChat.Parent.Roact)
 local ChatDetailsContainerModule = require(script.Parent.ChatDetailsContainer)
 local ChatDetailsNavigationOptionsModule = require(script.Parent.ChatDetailsNavigationOptions)
 local LoggerModule = require(script.Parent.Logger)
@@ -87,6 +83,8 @@ function ChatDetailsScreen.init(p1)
 		end
 		if p1.props.navigation.getScreenProps("wideMode", false) then
 			p1.props.navigation.navigate(EnumScreensModule.EmptyConversation)
+			
+			return
 		else
 			p1.props.navigation.navigate(EnumScreensModule.ChatLanding)
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local VRService = game:GetService("VRService")
 local Symbol = require(CorePackages.Workspace.Packages.AppCommonLib).Symbol
@@ -50,8 +47,12 @@ function MouseOverrideManager.updateMouseIconOverride(p1)
 		
 		if p1.props.inputType == InputType.Gamepad or VRService.VREnabled then
 			MouseIconOverrideService.push(InGameMenuCursorOverride, Enum.OverrideMouseIconBehavior.ForceHide)
+			
+			return
 		else
 			MouseIconOverrideService.push(InGameMenuCursorOverride, Enum.OverrideMouseIconBehavior.ForceShow)
+			
+			return
 		end
 	elseif p1.didOverrideMouse then
 		p1.didOverrideMouse = false

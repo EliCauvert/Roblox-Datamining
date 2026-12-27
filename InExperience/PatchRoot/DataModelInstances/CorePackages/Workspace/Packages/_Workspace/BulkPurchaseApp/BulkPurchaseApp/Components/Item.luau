@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("BulkPurchaseApp").Parent
+﻿local Parent = script:FindFirstAncestor("BulkPurchaseApp").Parent
 local ReactModule = require(Parent.React)
 local StyledTextLabel = require(Parent.UIBlox).App.Text.StyledTextLabel
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens

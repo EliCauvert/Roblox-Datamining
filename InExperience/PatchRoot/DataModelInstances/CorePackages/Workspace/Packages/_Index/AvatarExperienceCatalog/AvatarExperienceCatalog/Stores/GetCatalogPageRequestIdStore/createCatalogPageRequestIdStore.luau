@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local SignalsModule = require(Parent.Signals)
@@ -13,29 +10,25 @@ local FFlagAXSduiBracedPageRequestId = AvatarExperienceFlagsModule.FFlagAXSduiBr
 local FFlagAXSduiPageVariantRequestId = AvatarExperienceFlagsModule.FFlagAXSduiPageVariantRequestId
 local FFlagAXSduiPublishRequestIdWithResponse = AvatarExperienceFlagsModule.FFlagAXSduiPublishRequestIdWithResponse
 
-local function getVariantKey(Key, p1): string --[[ Line: 60 | Recovered 8 calls inlined by the compiler ]]
+local function _(p1, p2): string
 	-- upvalues: NormalizeScreenSizeForWireFunction (copy)
-	return `{Key}|{NormalizeScreenSizeForWireFunction(p1)}`
+	return `{p1}|{NormalizeScreenSizeForWireFunction(p2)}`
 end
 
 return function()
-	-- upvalues: SignalsModule (copy), FFlagAXSduiBracedPageRequestId (copy), HttpService (copy), SendAXCounterV2Function (copy), ConstantsModule (copy), NormalizeScreenSizeForWireFunction (copy), FFlagAXSduiPageVariantRequestId (copy), FFlagAXSduiPublishRequestIdWithResponse (copy), getVariantKey (copy)
+	-- upvalues: SignalsModule (copy), FFlagAXSduiBracedPageRequestId (copy), HttpService (copy), SendAXCounterV2Function (copy), ConstantsModule (copy), NormalizeScreenSizeForWireFunction (copy), FFlagAXSduiPageVariantRequestId (copy), FFlagAXSduiPublishRequestIdWithResponse (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
 	local Guids = {}
 	local Keys = {}
-	local T = {}
+	local t = {}
 	local Guids1 = {}
 	
-	local function generateRequestId()
+	local function _()
 		-- upvalues: FFlagAXSduiBracedPageRequestId (upval), HttpService (upval)
-		if FFlagAXSduiBracedPageRequestId then
-			return HttpService:GenerateGUID(true)
-		else
-			return HttpService:GenerateGUID(false)
-		end
+		return if FFlagAXSduiBracedPageRequestId then HttpService:GenerateGUID(true) else HttpService:GenerateGUID(false)
 	end
 	
-	local function setIdentifierRequestId(Key, p1)
+	local _ = function(Key, p1)
 		-- upvalues: Signal (copy), Signal2 (copy)
 		local SignalResult = Signal(false)
 		
@@ -43,16 +36,18 @@ return function()
 			local Copy = table.clone(SignalResult)
 			Copy[Key] = p1
 			Signal2(Copy)
+			
+			return
 		end
 	end
 	
 	local function recordFetchedVariant(Key, Key1, p1)
-		-- upvalues: T (copy), SendAXCounterV2Function (upval), ConstantsModule (upval), NormalizeScreenSizeForWireFunction (upval)
-		local Entry = T[Key]
+		-- upvalues: t (copy), SendAXCounterV2Function (upval), ConstantsModule (upval), NormalizeScreenSizeForWireFunction (upval)
+		local Entry = t[Key]
 		
 		if Entry == nil then
 			Entry = {}
-			T[Key] = Entry
+			t[Key] = Entry
 		end
 		if Entry[Key1] then return end
 		if next(Entry) ~= nil then
@@ -107,14 +102,14 @@ return function()
 		local SignalResult = Signal(false)
 		
 		if SignalResult[p1] == nil then return end
-		local T = {}
+		local t = {}
 		
-		for i, Value in SignalResult do
+		for i, value in SignalResult do
 			if i ~= p1 then
-				T[i] = Value
+				t[i] = value
 			end
 		end
-		Signal2(T)
+		Signal2(t)
 	end
 	
 	return {
@@ -153,14 +148,14 @@ return function()
 		end,
 		resetPageRequestId = resetPageRequestId,
 		getOrCreatePageVariantRequestId = function(Key, p2)
-			-- upvalues: getOrCreateVariantRequestIdForKey (copy), NormalizeScreenSizeForWireFunction (upval), getVariantKey (upval)
-			return (getOrCreateVariantRequestIdForKey(Key, getVariantKey(Key, p2), p2))
+			-- upvalues: getOrCreateVariantRequestIdForKey (copy), NormalizeScreenSizeForWireFunction (upval)
+			return (getOrCreateVariantRequestIdForKey(Key, `{Key}|{NormalizeScreenSizeForWireFunction(p2)}`, p2))
 		end,
 		activatePageVariant = function(Key, p2)
-			-- upvalues: NormalizeScreenSizeForWireFunction (upval), getOrCreateVariantRequestIdForKey (copy), Keys (copy), Signal (copy), Signal2 (copy), getVariantKey (upval)
-			local VariantKey: string = getVariantKey(Key, p2)
-			local OrCreateVariantRequestIdForKey = getOrCreateVariantRequestIdForKey(Key, VariantKey, p2)
-			Keys[Key] = VariantKey
+			-- upvalues: NormalizeScreenSizeForWireFunction (upval), getOrCreateVariantRequestIdForKey (copy), Keys (copy), Signal (copy), Signal2 (copy)
+			local Text: string = `{Key}|{NormalizeScreenSizeForWireFunction(p2)}`
+			local OrCreateVariantRequestIdForKey = getOrCreateVariantRequestIdForKey(Key, Text, p2)
+			Keys[Key] = Text
 			local SignalResult = Signal(false)
 			
 			if SignalResult[Key] == OrCreateVariantRequestIdForKey then
@@ -174,46 +169,46 @@ return function()
 			end
 		end,
 		resetPageVariantRequestId = function(p2, p3)
-			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Keys (copy), Guids (copy), FFlagAXSduiPublishRequestIdWithResponse (upval), Guids1 (copy), resetPageRequestId (copy), getVariantKey (upval)
-			local VariantKey: string = getVariantKey(p2, p3)
+			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Keys (copy), Guids (copy), FFlagAXSduiPublishRequestIdWithResponse (upval), Guids1 (copy), resetPageRequestId (copy)
+			local Text: string = `{p2}|{NormalizeScreenSizeForWireFunction(p3)}`
 			local Key = Keys[p2]
-			Guids[VariantKey] = nil
+			Guids[Text] = nil
 			
 			if FFlagAXSduiPublishRequestIdWithResponse then
-				Guids1[VariantKey] = nil
+				Guids1[Text] = nil
 			end
-			if Key == nil or Key == VariantKey then
+			if Key == nil or Key == Text then
 				resetPageRequestId(p2)
 			end
 		end,
 		beginPageVariantRefresh = function(Key, p2)
-			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Guids (copy), getOrCreateVariantRequestIdForKey (copy), FFlagAXSduiBracedPageRequestId (upval), HttpService (upval), Guids1 (copy), getVariantKey (upval)
-			local VariantKey: string = getVariantKey(Key, p2)
+			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Guids (copy), getOrCreateVariantRequestIdForKey (copy), FFlagAXSduiBracedPageRequestId (upval), HttpService (upval), Guids1 (copy)
+			local Text: string = `{Key}|{NormalizeScreenSizeForWireFunction(p2)}`
 			
-			if Guids[VariantKey] == nil then
-				return (getOrCreateVariantRequestIdForKey(Key, VariantKey, p2))
+			if Guids[Text] == nil then
+				return (getOrCreateVariantRequestIdForKey(Key, Text, p2))
 			else
 				local Guid = if FFlagAXSduiBracedPageRequestId then HttpService:GenerateGUID(true) else HttpService:GenerateGUID(false)
-				Guids1[VariantKey] = Guid
+				Guids1[Text] = Guid
 				
 				return Guid
 			end
 		end,
 		getPageVariantRequestIdToSend = function(Key, p2)
-			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Guids1 (copy), getOrCreateVariantRequestIdForKey (copy), getVariantKey (upval)
-			local VariantKey: string = getVariantKey(Key, p2)
+			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Guids1 (copy), getOrCreateVariantRequestIdForKey (copy)
+			local Text: string = `{Key}|{NormalizeScreenSizeForWireFunction(p2)}`
 			
-			return Guids1[VariantKey] or getOrCreateVariantRequestIdForKey(Key, VariantKey, p2)
+			return Guids1[Text] or getOrCreateVariantRequestIdForKey(Key, Text, p2)
 		end,
 		commitPageVariantRequestId = function(Key, p2, p3)
-			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Guids1 (copy), Guids (copy), Keys (copy), Signal (copy), Signal2 (copy), getVariantKey (upval)
-			local VariantKey: string = getVariantKey(Key, p2)
+			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Guids1 (copy), Guids (copy), Keys (copy), Signal (copy), Signal2 (copy)
+			local Text: string = `{Key}|{NormalizeScreenSizeForWireFunction(p2)}`
 			
-			if Guids1[VariantKey] ~= p3 then return end
-			Guids1[VariantKey] = nil
-			Guids[VariantKey] = p3
+			if Guids1[Text] ~= p3 then return end
+			Guids1[Text] = nil
+			Guids[Text] = p3
 			
-			if Keys[Key] == VariantKey then
+			if Keys[Key] == Text then
 				local SignalResult = Signal(false)
 				
 				if SignalResult[Key] == p3 then return end
@@ -223,16 +218,16 @@ return function()
 			end
 		end,
 		discardPageVariantRequestId = function(p2, p3, p4)
-			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Guids1 (copy), getVariantKey (upval)
-			local VariantKey: string = getVariantKey(p2, p3)
+			-- upvalues: NormalizeScreenSizeForWireFunction (upval), Guids1 (copy)
+			local Text: string = `{p2}|{NormalizeScreenSizeForWireFunction(p3)}`
 			
-			if Guids1[VariantKey] == p4 then
-				Guids1[VariantKey] = nil
+			if Guids1[Text] == p4 then
+				Guids1[Text] = nil
 			end
 		end,
 		getPageVariantRequestId = function(p2, p3)
-			-- upvalues: Guids (copy), NormalizeScreenSizeForWireFunction (upval), getVariantKey (upval)
-			return Guids[getVariantKey(p2, p3)]
+			-- upvalues: Guids (copy), NormalizeScreenSizeForWireFunction (upval)
+			return Guids[`{p2}|{NormalizeScreenSizeForWireFunction(p3)}`]
 		end
 	}
 end

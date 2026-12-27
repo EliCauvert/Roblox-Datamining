@@ -1,16 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local AppPageShell = script:FindFirstAncestor("AppPageShell")
+﻿local AppPageShell = script:FindFirstAncestor("AppPageShell")
 local Parent = AppPageShell.Parent
-local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local ResponsiveModule = require(Parent.Responsive)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local View = FoundationModule.View
-local UseDeviceInsetsFunction = ResponsiveModule.useDeviceInsets
-local PageConstantsModule = require(AppPageShell.PageConstants)
+local View = require(Parent.Foundation).View
+local UseDeviceInsetsFunction = require(Parent.Responsive).useDeviceInsets
 local PageContextModule = require(AppPageShell.PageContext)
 local PageStickyHeaderModule = require(AppPageShell.PageStickyHeader)
 local _ = require(AppPageShell.PageTypes)
@@ -23,13 +17,13 @@ local ComputeStickyOffsetModule = require(AppPageShell.computeStickyOffset)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagAppPageShellScrollTelemetry = SharedFlagsModule.FFlagAppPageShellScrollTelemetry
 local FFlagSduiPageListContent = SharedFlagsModule.FFlagSduiPageListContent
-local PageContentMode = PageConstantsModule.PageContentMode
+local PageContentMode = require(AppPageShell.PageConstants).PageContentMode
 local Frozen = table.freeze({
 	contentMode = PageContentMode.Scroll,
 	content = table.freeze({})
 })
 
-local function buildTag(p1, p2)
+local function _(p1, p2)
 	return if p2 then `{p1} {p2}` else p1
 end
 
@@ -49,14 +43,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local Top = UseDeviceInsetsFunction().top
 	UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: LiveHeightBinding (copy), Height (copy), ComputeStickyOffsetModule (upval), ScrollAwayHeight (copy), Top (copy)
-		if LiveHeightBinding == nil or Height <= 0 then
-			return nil
-		else
-			return LiveHeightBinding:map(function(p2): number
-				-- upvalues: ComputeStickyOffsetModule (upval), ScrollAwayHeight (upval), Top (upval), Height (upval)
-				return (math.clamp(-ComputeStickyOffsetModule(p2, ScrollAwayHeight, Top), 0, Height))
-			end)
-		end
+		return if LiveHeightBinding == nil or Height <= 0 then nil else LiveHeightBinding:map(function(p2): number
+			-- upvalues: ComputeStickyOffsetModule (upval), ScrollAwayHeight (upval), Top (upval), Height (upval)
+			return (math.clamp(-ComputeStickyOffsetModule(p2, ScrollAwayHeight, Top), 0, Height))
+		end)
 	end, { LiveHeightBinding, Height, ScrollAwayHeight, Top })
 	local UseRefResult = ReactModule.useRef(OnScrollToEnd)
 	UseRefResult.current = OnScrollToEnd
@@ -106,18 +96,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	end, { UseMemoResult1 })
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: Height (copy), UseMemoResult (ref)
-		if Height <= 0 then
-			return nil
-		elseif UseMemoResult == nil then
-			return table.freeze({ top = UDim.new(0, Height) })
-		else
-			return table.freeze({
-				top = UseMemoResult:map(function(p2): UDim
-					-- upvalues: Height (upval)
-					return UDim.new(0, Height - p2)
-				end)
-			})
-		end
+		return if Height <= 0 then nil elseif UseMemoResult == nil then table.freeze({ top = UDim.new(0, Height) }) else table.freeze({
+			top = UseMemoResult:map(function(p2): UDim
+				-- upvalues: Height (upval)
+				return UDim.new(0, Height - p2)
+			end)
+		})
 	end, { Height, UseMemoResult })
 	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult2 (copy), UseMemoResult1 (copy), ContentMode (copy)
@@ -178,18 +162,18 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	}) else nil
 	local CreateElementFunction2 = ReactModule.createElement
 	local Provider = PageContextModule.Provider
-	local Data = { value = UseMemoResult4 }
-	local T = {}
+	local config = { value = UseMemoResult4 }
+	local t = {}
 	local CreateElementFunction1 = ReactModule.createElement
-	local Data1 = { tag = "col size-full", padding = UseMemoResult3 }
-	local T1 = {}
+	local config1 = { tag = "col size-full", padding = UseMemoResult3 }
+	local t1 = {}
 	local CreateElementFunction = ReactModule.createElement
 	local Root = UseMemoResult5.root
-	local Data2 = {
+	local config2 = {
 		tag = if Root then `col size-full {Root}` else "col size-full",
 		ref = Ref
 	}
-	local T2 = {}
+	local t2 = {}
 	local Element = nil
 	
 	if StickyHeaderSlot ~= nil and next(StickyHeaderSlot) ~= nil then
@@ -204,11 +188,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	else
 		Element = nil
 	end
-	T2.Sticky = Element
-	T2.Refresh = Element2
-	T2.Content = Element1
-	T1.Root = CreateElementFunction(View, Data2, T2)
-	T.ChromeInset = CreateElementFunction1(View, Data1, T1)
+	t2.Sticky = Element
+	t2.Refresh = Element2
+	t2.Content = Element1
+	t1.Root = CreateElementFunction(View, config2, t2)
+	t.ChromeInset = CreateElementFunction1(View, config1, t1)
 	
-	return CreateElementFunction2(Provider, Data, T)
+	return CreateElementFunction2(Provider, config, t)
 end))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
@@ -14,16 +11,16 @@ local GetNavigationModule = require(Parent.getNavigation)
 local Callback = assert
 local UrlToPathAndParamsFunction = require(Parent.routers.pathUtils).urlToPathAndParams
 
-local function isStateful(Props): boolean --[[ Line: 20 | Recovered 2 calls inlined by the compiler ]]
-	return not Props.navigation
+local function _(p1): boolean
+	return not p1.navigation
 end
 
 local function validateProps(Tbl)
-	-- upvalues: Object (copy), Callback (copy), isStateful (copy)
+	-- upvalues: Object (copy), Callback (copy)
 	if Tbl.persistenceKey then
 		warn("You passed persistenceKey prop to a navigator. The persistenceKey prop was replaced by a more flexible persistence mechanism, please see the navigation state persistence docs for more information. Passing the persistenceKey prop is a no-op.")
 	end
-	if isStateful(Tbl) then return end
+	if not Tbl.navigation then return end
 	local AssignResult = Object.assign(table.clone(Tbl), {
 		navigation = Object.None,
 		screenProps = Object.None,
@@ -44,7 +41,7 @@ local Count = 0
 
 return {
 	createAppContainer = function(p1, p2)
-		-- upvalues: Callback (copy), ReactModule (copy), validateProps (copy), NavigationActionsModule (copy), UrlToPathAndParamsFunction (copy), Console (copy), Count (ref), EventsModule (copy), GetNavigationModule (copy), NavigationContextModule (copy), Object (copy), isStateful (copy)
+		-- upvalues: Callback (copy), ReactModule (copy), validateProps (copy), NavigationActionsModule (copy), UrlToPathAndParamsFunction (copy), Console (copy), Count (ref), EventsModule (copy), GetNavigationModule (copy), NavigationContextModule (copy), Object (copy)
 		Callback(type(p1) == "table" and p1.router ~= nil, "AppComponent must be a navigator or a stateful Roact component with a 'router' field")
 		local ExtendResult = ReactModule.Component:extend((string.format("NavigationContainer(%s)", (tostring(p1)))))
 		ExtendResult.router = p1.router
@@ -76,11 +73,7 @@ return {
 			if ExternalDispatchConnectorFunction ~= nil then
 				p3._disconnectExternalDispatch = ExternalDispatchConnectorFunction(function(...)
 					-- upvalues: p3 (copy)
-					if p3._isMounted then
-						return p3:dispatch(...)
-					else
-						return false
-					end
+					return if p3._isMounted then p3:dispatch(...) else false
 				end)
 			end
 		end
@@ -90,8 +83,7 @@ return {
 		end
 		
 		function ExtendResult._isStateful(p3): boolean
-			-- upvalues: isStateful (upval)
-			return isStateful(p3.props)
+			return not p3.props.navigation
 		end
 		
 		function ExtendResult._handleOpenURL(p3, p4)
@@ -121,6 +113,8 @@ return {
 				Console.log("New State: ", Nav)
 				Console.log("Last State: ", NavState)
 				Console.groupEnd()
+				
+				return
 			elseif type(OnNavigationStateChangeFunction) == "function" then
 				OnNavigationStateChangeFunction(NavState, Nav, Action)
 			end
@@ -161,23 +155,20 @@ return {
 				UserProvidedStartupState = StartupParams.userProvidedStartupState
 			end
 			local InitialAction = p3._initialAction
-			local Nav = p3.state.nav or p1.router.getStateForAction(InitialAction)
+			local UserProvidedStartupState1 = if UserProvidedStartupState then UserProvidedStartupState else p3.state.nav or p1.router.getStateForAction(InitialAction)
 			
-			if UserProvidedStartupState then
-				Nav = UserProvidedStartupState
-			end
 			if ParsedUrl then
 				local ActionForPathAndParams = p1.router.getActionForPathAndParams(ParsedUrl.path, ParsedUrl.params)
 				
 				if ActionForPathAndParams then
 					InitialAction = ActionForPathAndParams
-					Nav = p1.router.getStateForAction(ActionForPathAndParams, Nav)
+					UserProvidedStartupState1 = p1.router.getStateForAction(ActionForPathAndParams, UserProvidedStartupState1)
 				end
 			end
 			local function dispatchAction()
 				-- upvalues: p3 (copy), EventsModule (upval), InitialAction (ref)
-				for ActionEventSubscriber in p3._actionEventSubscribers do
-					ActionEventSubscriber({
+				for actionEventSubscriber in p3._actionEventSubscribers do
+					actionEventSubscriber({
 						lastState = nil,
 						type = EventsModule.Action,
 						action = InitialAction,
@@ -186,10 +177,12 @@ return {
 				end
 			end
 			
-			if Nav == p3.state.nav then
+			if UserProvidedStartupState1 == p3.state.nav then
 				spawn(dispatchAction)
+				
+				return
 			else
-				p3:setState({ nav = Nav }, dispatchAction)
+				p3:setState({ nav = UserProvidedStartupState1 }, dispatchAction)
 			end
 		end
 		
@@ -260,8 +253,8 @@ return {
 			
 			local function dispatchActionEvents()
 				-- upvalues: p4 (copy), EventsModule (upval), Action (copy), NavState1 (ref), NavState (copy)
-				for ActionEventSubscriber in p4._actionEventSubscribers do
-					ActionEventSubscriber({
+				for actionEventSubscriber in p4._actionEventSubscribers do
+					actionEventSubscriber({
 						type = EventsModule.Action,
 						action = Action,
 						state = NavState1,

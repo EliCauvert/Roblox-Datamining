@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local ReactModule = require(CorePackages.Packages.React)
 
@@ -66,7 +63,7 @@ return function(p1)
 		Active = true,
 		BorderSizePixel = 0,
 		ScrollBarThickness = 6,
-		Size = UDim2.new(1 / 3, 0, if UseStateResult then 1 / 3 else 0, if UseStateResult then 0 else 25),
+		Size = UDim2.new(0.3333333333333333, 0, if UseStateResult then 0.3333333333333333 else 0, if UseStateResult then 0 else 25),
 		Position = UDim2.new(0, 0, 1, 0),
 		AnchorPoint = Vector2.new(0, 1),
 		AutomaticCanvasSize = Enum.AutomaticSize.XY,

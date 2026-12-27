@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Lib = Parent.lib
 local Src = Parent.src
 local NocasetableModule = require(Lib.nocasetable)
@@ -9,46 +6,46 @@ local HtmlModule = require(Lib.html)
 local JsonModule = require(Src.json)
 local CookiesModule = require(Src.cookies)
 local List = { "text/html", "application/xhtml+xml" }
-local Module = {}
-Module.__index = Module
+local ResponseModule = {}
+ResponseModule.__index = ResponseModule
 
-function Module.new(Request, p1, Response_time)
-	-- upvalues: Module (copy), NocasetableModule (copy), CookiesModule (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.request = Request
-	Meta.response_time = Response_time
-	Meta.timestamp = Meta.request.timestamp
-	Meta.url = Request.url
-	Meta.method = Request.method
-	Meta.code = p1.StatusCode
-	Meta.status_code = p1.StatusCode
-	Meta.success = p1.Success
-	Meta.ok = Meta.status_code >= 200 and Meta.status_code < 300
-	Meta.message = p1.StatusMessage
-	Meta.headers = NocasetableModule(p1.Headers)
-	Meta.content = p1.Body
-	Meta.text = p1.Body
-	Meta.headers["content-type"] = Meta.headers["content-type"] or "text/plain"
-	Meta.from_cache = false
-	local v1 = Meta.headers["content-type"]:split(";")
-	Meta.content_type = v1[1]:lower()
-	Meta.encoding = v1[2] and v1[2]:split("=")[2] or ""
-	Meta.content_length = #Meta.text
-	Meta.cookies = CookiesModule.new()
+function ResponseModule.new(Request, p1, Response_time)
+	-- upvalues: ResponseModule (copy), NocasetableModule (copy), CookiesModule (copy)
+	local self = setmetatable({}, ResponseModule)
+	self.request = Request
+	self.response_time = Response_time
+	self.timestamp = self.request.timestamp
+	self.url = Request.url
+	self.method = Request.method
+	self.code = p1.StatusCode
+	self.status_code = p1.StatusCode
+	self.success = p1.Success
+	self.ok = self.status_code >= 200 and self.status_code < 300
+	self.message = p1.StatusMessage
+	self.headers = NocasetableModule(p1.Headers)
+	self.content = p1.Body
+	self.text = p1.Body
+	self.headers["content-type"] = self.headers["content-type"] or "text/plain"
+	self.from_cache = false
+	local v1 = self.headers["content-type"]:split(";")
+	self.content_type = v1[1]:lower()
+	self.encoding = v1[2] and v1[2]:split("=")[2] or ""
+	self.content_length = #self.text
+	self.cookies = CookiesModule.new()
 	
-	if Meta.headers["set-cookie"] then
-		Meta.cookies:SetCookie(Meta.headers["set-cookie"])
+	if self.headers["set-cookie"] then
+		self.cookies:SetCookie(self.headers["set-cookie"])
 	end
-	return Meta
+	return self
 end
 
-function Module:expand() end
+function ResponseModule:expand() end
 
-function Module:__tostring()
+function ResponseModule:__tostring()
 	return self.text
 end
 
-function Module:json()
+function ResponseModule:json()
 	-- upvalues: JsonModule (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: JsonModule (upval), self (copy)
@@ -61,7 +58,7 @@ function Module:json()
 	return Result
 end
 
-function Module:html(p1)
+function ResponseModule:html(p1)
 	-- upvalues: List (copy), HtmlModule (copy)
 	if p1 or table.find(List, self.content_type) then
 		return HtmlModule.parse(self.text, 100000, (tostring(self.url)))
@@ -70,7 +67,7 @@ function Module:html(p1)
 	end
 end
 
-function Module:xml(p1)
+function ResponseModule:xml(p1)
 	-- upvalues: HtmlModule (copy)
 	if p1 or self.content_type:find("+xml") or self.content_type:find("/xml") then
 		return HtmlModule.parse(self.text, 100000)
@@ -79,4 +76,4 @@ function Module:xml(p1)
 	end
 end
 
-return Module
+return ResponseModule

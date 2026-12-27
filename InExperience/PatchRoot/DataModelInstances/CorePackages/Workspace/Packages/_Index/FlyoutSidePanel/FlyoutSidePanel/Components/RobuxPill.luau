@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -24,7 +21,7 @@ local FFlagEnableSharedFlyoutRobuxPill = SharedFlagsModule.FFlagEnableSharedFlyo
 local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
 local RobuxPill = if FFlagEnableSharedFlyoutRobuxPill then require(Parent.RobuxPill).RobuxPill else nil
 
-local function numWithCommas(p1)
+local function _(p1)
 	return tostring(p1):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
 end
 
@@ -36,12 +33,12 @@ return ReactModule.memo(function(p1)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), FlyoutContentSettingsModule (upval), FlyoutAnalyticsModule (upval)
 		p1.closeDrawer()
-		local Data = { name = AppPage.PurchaseRobux }
+		local config = { name = AppPage.PurchaseRobux }
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 		FlyoutAnalyticsModule.onFlyoutContentItemClicked({
 			source = "click",
@@ -49,54 +46,50 @@ return ReactModule.memo(function(p1)
 		})
 	end, { p1.closeDrawer, UseDispatchResult })
 	
-	if FFlagEnableSharedFlyoutRobuxPill then
-		return ReactModule.createElement(RobuxPill, {
-			layoutOrder = p1.layoutOrder,
-			robuxBalance = p1.robuxBalance,
-			buyButtonText = UseLocalizationResult.buyRobux,
-			onBuyActivated = UseResult,
-			showBorder = not FFlagEnableFlyoutMenuRobuxCardRefactor,
-			buyButtonTestId = if FFlagLuaAppAddTestIdsForArrow then "--core-ui-flyout-button-buy-robux" else nil
-		})
-	else
-		return ReactModule.createElement(FoundationModule.View, {
-			testId = "--core-ui-flyout-robux-pill",
-			tag = if FFlagEnableFlyoutMenuRobuxCardRefactor then "size-full-0 auto-y padding-x-medium padding-y-xlarge" else "size-full-0 auto-y padding-xlarge",
-			onActivated = UseResult,
-			LayoutOrder = p1.layoutOrder
+	return if FFlagEnableSharedFlyoutRobuxPill then ReactModule.createElement(RobuxPill, {
+		layoutOrder = p1.layoutOrder,
+		robuxBalance = p1.robuxBalance,
+		buyButtonText = UseLocalizationResult.buyRobux,
+		onBuyActivated = UseResult,
+		showBorder = not FFlagEnableFlyoutMenuRobuxCardRefactor,
+		buyButtonTestId = if FFlagLuaAppAddTestIdsForArrow then "--core-ui-flyout-button-buy-robux" else nil
+	}) else ReactModule.createElement(FoundationModule.View, {
+		testId = "--core-ui-flyout-robux-pill",
+		tag = if FFlagEnableFlyoutMenuRobuxCardRefactor then "size-full-0 auto-y padding-x-medium padding-y-xlarge" else "size-full-0 auto-y padding-xlarge",
+		onActivated = UseResult,
+		LayoutOrder = p1.layoutOrder
+	}, {
+		RobuxContainer = ReactModule.createElement(FoundationModule.View, {
+			tag = "position-center-left anchor-center-left auto-xy align-y-center row gap-small"
 		}, {
-			RobuxContainer = ReactModule.createElement(FoundationModule.View, {
-				tag = "position-center-left anchor-center-left auto-xy align-y-center row gap-small"
-			}, {
-				RobuxIcon = ReactModule.createElement(Icon, {
-					name = "icons/common/goldrobux",
-					LayoutOrder = 1,
-					size = IconSize.Medium
-				}),
-				RobuxAmount = ReactModule.createElement(Text, {
-					tag = "text-title-large text-align-x-left content-emphasis text-truncate-end",
-					LayoutOrder = 2,
-					Size = UDim2.new(0.5, 0, 0, 0),
-					AutomaticSize = Enum.AutomaticSize.Y,
-					Text = tostring(p1.robuxBalance):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
-				})
+			RobuxIcon = ReactModule.createElement(Icon, {
+				name = "icons/common/goldrobux",
+				LayoutOrder = 1,
+				size = IconSize.Medium
 			}),
-			BuyRobuxButton = ReactModule.createElement(Button, {
-				testId = "--core-ui-flyout-button-buy-robux",
-				AnchorPoint = Vector2.new(1, 0.5),
-				Position = UDim2.new(1, 0, 0.5, 0),
-				text = UseLocalizationResult.buyRobux,
-				size = InputSize.Small,
-				onActivated = UseResult
-			}),
-			UIStroke = if FFlagEnableFlyoutMenuRobuxCardRefactor then nil else ReactModule.createElement("UIStroke", {
-				Color = UseTokensResult.Color.Stroke.Default.Color3,
-				Transparency = UseTokensResult.Color.Stroke.Default.Transparency,
-				Thickness = UseTokensResult.Stroke.Standard
-			}),
-			UICorner = if FFlagEnableFlyoutMenuRobuxCardRefactor then nil else ReactModule.createElement("UICorner", {
-				CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
+			RobuxAmount = ReactModule.createElement(Text, {
+				tag = "text-title-large text-align-x-left content-emphasis text-truncate-end",
+				LayoutOrder = 2,
+				Size = UDim2.new(0.5, 0, 0, 0),
+				AutomaticSize = Enum.AutomaticSize.Y,
+				Text = tostring(p1.robuxBalance):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
 			})
+		}),
+		BuyRobuxButton = ReactModule.createElement(Button, {
+			testId = "--core-ui-flyout-button-buy-robux",
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, 0, 0.5, 0),
+			text = UseLocalizationResult.buyRobux,
+			size = InputSize.Small,
+			onActivated = UseResult
+		}),
+		UIStroke = if FFlagEnableFlyoutMenuRobuxCardRefactor then nil else ReactModule.createElement("UIStroke", {
+			Color = UseTokensResult.Color.Stroke.Default.Color3,
+			Transparency = UseTokensResult.Color.Stroke.Default.Transparency,
+			Thickness = UseTokensResult.Stroke.Standard
+		}),
+		UICorner = if FFlagEnableFlyoutMenuRobuxCardRefactor then nil else ReactModule.createElement("UICorner", {
+			CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
 		})
-	end
+	})
 end)

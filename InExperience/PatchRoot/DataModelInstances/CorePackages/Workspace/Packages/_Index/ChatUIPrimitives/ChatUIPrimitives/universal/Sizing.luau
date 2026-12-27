@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local ResponsiveModule = require(Parent.Responsive)
-local FFlagExpChatIdentityDisplayColorModule = require(ChatUIPrimitives.Flags.FFlagExpChatIdentityDisplayColor)
 local FFlagExpChatMessageListScrollParityModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListScrollParity)
-local ContentDefault: string = if FFlagExpChatIdentityDisplayColorModule then "" else " content-default"
+local ContentDefault: string = if require(ChatUIPrimitives.Flags.FFlagExpChatIdentityDisplayColor) then "" else " content-default"
 local Keys = ResponsiveModule.Keys
 local GetMinWidthForFunction = ResponsiveModule.BreakpointConfig.getMinWidthFor
-local List = {
+local list = {
 	{
 		Key = Keys.Large,
 		minWidth = GetMinWidthForFunction(Keys.Large)
@@ -23,7 +19,7 @@ local List = {
 	{ Key = "Regular", minWidth = 480 },
 	{ Key = "Compact", minWidth = 1 }
 }
-local Map = {
+local config = {
 	[Keys.Large] = { density = "regular", widthUnits = 3 },
 	[Keys.Medium] = { density = "regular", widthUnits = 2 },
 	Regular = { density = "regular", widthUnits = 1 },
@@ -31,7 +27,7 @@ local Map = {
 }
 local Context = ReactModule.createContext(nil)
 
-local function toFontStyle(FontStyle)
+local function _(FontStyle)
 	return {
 		Font = FontStyle.Font,
 		FontSize = FontStyle.FontSize,
@@ -39,12 +35,12 @@ local function toFontStyle(FontStyle)
 	}
 end
 
-local function getLineHeight(FontStyle): number --[[ Line: 137 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(FontStyle): number
 	return (math.round(FontStyle.FontSize * FontStyle.LineHeight))
 end
 
 local function resolve(Density, p1, UseTokensResult)
-	-- upvalues: ContentDefault (copy), FFlagExpChatMessageListScrollParityModule (copy), getLineHeight (copy)
+	-- upvalues: ContentDefault (copy), FFlagExpChatMessageListScrollParityModule (copy)
 	local IsCompact = Density == "compact"
 	local Small = if IsCompact then UseTokensResult.Padding.Small else UseTokensResult.Padding.Medium
 	local ScaledSize = UseTokensResult.Size.Size_3000 * (if IsCompact then 2 else p1)
@@ -58,13 +54,13 @@ local function resolve(Density, p1, UseTokensResult)
 	local Size100: number = UseTokensResult.Size.Size_100
 	local BodySmall = if IsCompact then UseTokensResult.Typography.BodySmall else UseTokensResult.Typography.BodyLarge
 	local CaptionSmall1 = if IsCompact then UseTokensResult.Typography.CaptionSmall else UseTokensResult.Typography.CaptionLarge
-	local Data = {
+	local config = {
 		Font = CaptionSmall1.Font,
 		FontSize = CaptionSmall1.FontSize,
 		LineHeight = CaptionSmall1.LineHeight
 	}
 	local BodyLarge = UseTokensResult.Typography.BodyLarge
-	local Data1 = {
+	local config1 = {
 		Font = BodyLarge.Font,
 		FontSize = BodyLarge.FontSize,
 		LineHeight = BodyLarge.LineHeight
@@ -139,7 +135,7 @@ local function resolve(Density, p1, UseTokensResult)
 			avatarTag = if IsCompact then "size-600-600" else "size-800-800",
 			nameTag = if IsCompact then "auto-xy text-align-x-left text-caption-small" .. ContentDefault else "auto-xy text-align-x-left text-caption-large" .. ContentDefault,
 			timestampTag = if IsCompact then "auto-xy padding-x-xsmall text-caption-small content-muted" else "auto-xy padding-x-xsmall text-body-small content-muted",
-			estimatedRowHeight = (if IsCompact then UseTokensResult.Padding.Medium else UseTokensResult.Padding.Large) + getLineHeight(Data) + UseTokensResult.Gap.XSmall + getLineHeight(Data1)
+			estimatedRowHeight = (if IsCompact then UseTokensResult.Padding.Medium else UseTokensResult.Padding.Large) + math.round(config.FontSize * config.LineHeight) + UseTokensResult.Gap.XSmall + math.round(config1.FontSize * config1.LineHeight)
 		},
 		list = {
 			scrollBarThickness = if IsCompact then if FFlagExpChatMessageListScrollParityModule then 8 else 4 else 12,
@@ -170,10 +166,9 @@ return {
 	end,
 	resolve = resolve,
 	useMeasured = function()
-		-- upvalues: ResponsiveModule (copy), List (copy), ReactModule (copy), Map (copy)
-		local UseResponsiveResult = ResponsiveModule.useResponsive(List)
+		-- upvalues: ResponsiveModule (copy), list (copy), ReactModule (copy), config (copy)
 		local UseRefResult = ReactModule.useRef(nil)
-		local Entry = Map[UseResponsiveResult]
+		local Entry = config[ResponsiveModule.useResponsive(list)]
 		
 		if Entry ~= nil then
 			UseRefResult.current = Entry

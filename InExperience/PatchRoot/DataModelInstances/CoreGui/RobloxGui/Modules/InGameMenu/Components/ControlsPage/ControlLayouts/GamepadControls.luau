@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -22,7 +19,7 @@ local function verticalControlsList(Label)
 	-- upvalues: WithLocalizationModule (copy), Roact (copy), ThemedTextLabelModule (copy)
 	return WithLocalizationModule(Label.controls)(function(List)
 		-- upvalues: Roact (upval), ThemedTextLabelModule (upval), Label (copy)
-		local Data = {
+		local config = {
 			ListLayout = Roact.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				Padding = UDim.new(0, 21)
@@ -30,7 +27,7 @@ local function verticalControlsList(Label)
 		}
 		
 		for LayoutOrder, Text in ipairs(List) do
-			Data["controlLabel_" .. LayoutOrder] = Roact.createElement(ThemedTextLabelModule, {
+			config["controlLabel_" .. LayoutOrder] = Roact.createElement(ThemedTextLabelModule, {
 				fontKey = "Header2",
 				themeKey = "TextEmphasis",
 				TextXAlignment = Label.TextXAlignment,
@@ -43,7 +40,7 @@ local function verticalControlsList(Label)
 			BackgroundTransparency = 1,
 			Position = Label.Position,
 			Size = UDim2.new(0, 0, 1, 0)
-		}, Data)
+		}, config)
 	end)
 end
 

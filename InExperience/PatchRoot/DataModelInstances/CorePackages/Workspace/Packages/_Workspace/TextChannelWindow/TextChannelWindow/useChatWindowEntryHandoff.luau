@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local ReactModule = require(script.Parent.Parent.React)
 local UseSelectionActivateActionModule = require(script.Parent.FocusNavigation.useSelectionActivateAction)
 

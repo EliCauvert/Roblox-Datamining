@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ReactModule = require(VirtualEvents.Parent.React)
 local FoundationModule = require(VirtualEvents.Parent.Foundation)
 local UIBloxModule = require(VirtualEvents.Parent.UIBlox)

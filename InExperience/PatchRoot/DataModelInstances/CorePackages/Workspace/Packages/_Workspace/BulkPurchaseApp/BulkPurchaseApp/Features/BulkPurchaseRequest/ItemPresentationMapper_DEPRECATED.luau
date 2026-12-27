@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local StyledTextLabel = require(Parent.UIBlox).App.Text.StyledTextLabel
-local PriceDeprecatedModule = require(BulkPurchaseApp.Components.Price_DEPRECATED)
+local PriceDEPRECATEDModule = require(BulkPurchaseApp.Components.Price_DEPRECATED)
 local ItemStatusModule = require(BulkPurchaseApp.Components.ItemStatus)
 
 return {
 	mapItemsToPresentation_DEPRECATED = function(List, FontStyle, ColorStyle)
-		-- upvalues: ReactModule (copy), PriceDeprecatedModule (copy)
+		-- upvalues: ReactModule (copy), PriceDEPRECATEDModule (copy)
 		local List1 = {}
 		
-		for _, Value in List do
+		for _, value in List do
 			table.insert(List1, {
-				id = Value.id,
-				name = Value.name,
-				image = Value.image,
-				endSlot = ReactModule.createElement(PriceDeprecatedModule, {
-					amount = Value.cost,
+				id = value.id,
+				name = value.name,
+				image = value.image,
+				endSlot = ReactModule.createElement(PriceDEPRECATEDModule, {
+					amount = value.cost,
 					fontStyle = FontStyle,
 					colorStyle = ColorStyle
 				})
@@ -31,11 +28,11 @@ return {
 		-- upvalues: ReactModule (copy), StyledTextLabel (copy)
 		local List1 = {}
 		
-		for _, Value in List do
+		for _, value in List do
 			table.insert(List1, {
-				id = Value.id,
-				name = Value.name,
-				image = Value.image,
+				id = value.id,
+				name = value.name,
+				image = value.image,
 				endSlot = ReactModule.createElement(StyledTextLabel, {
 					fontStyle = FontStyle,
 					colorStyle = ColorStyle,
@@ -43,7 +40,7 @@ return {
 					textYAlignment = Enum.TextYAlignment.Top,
 					lineHeight = FontStyle.LineHeight,
 					size = UDim2.fromScale(1, 1),
-					text = p1.itemOwned:gsub("{.*}", (tostring(Value.ownedCount)))
+					text = p1.itemOwned:gsub("{.*}", (tostring(value.ownedCount)))
 				})
 			})
 		end
@@ -53,12 +50,12 @@ return {
 		-- upvalues: ReactModule (copy), ItemStatusModule (copy)
 		local List1 = {}
 		
-		for _, Value in List do
+		for _, value in List do
 			table.insert(List1, {
-				id = Value.id,
-				name = Value.name,
-				image = Value.image,
-				endSlot = ReactModule.createElement(ItemStatusModule, { status = Value.status })
+				id = value.id,
+				name = value.name,
+				image = value.image,
+				endSlot = ReactModule.createElement(ItemStatusModule, { status = value.status })
 			})
 		end
 		return List1

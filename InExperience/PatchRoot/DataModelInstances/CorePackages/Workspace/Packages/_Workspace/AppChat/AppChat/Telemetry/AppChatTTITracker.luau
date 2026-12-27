@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatPerf = require(AppChat.Logger):new("AppChatPerf")
 local TimeToInteractiveTracker = require(Parent.TimeToInteractiveTracker).TimeToInteractiveTracker
@@ -12,24 +9,24 @@ local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.SocialCommon)
 local AppChatPerfEventInfoModule = require(AppChat.Telemetry.AppChatPerfEventInfo)
 local _ = require(AppChat.Contexts.ChatPlacementContext)
-local Config = {
+local Tbl = {
 	started = false,
 	interactive = false,
 	interactiveTimestamp = nil,
 	eventName = nil
 }
-local T = {}
+local t = {}
 
-local function getTTIState(Key) --[[ Line: 62 | Recovered 9 calls inlined by the compiler ]]
-	-- upvalues: T (copy), Config (copy)
-	if not T[Key] then
-		T[Key] = table.clone(Config)
+local function _(Key)
+	-- upvalues: t (copy), Tbl (copy)
+	if not t[Key] then
+		t[Key] = table.clone(Tbl)
 	end
-	return T[Key]
+	return t[Key]
 end
 
 local ConversationId = nil
-local T1 = {}
+local t1 = {}
 local JoinResult = { category = AppChatPerfEventInfoModule.TTI_CATEGORY }
 local Callback = nil
 
@@ -50,7 +47,7 @@ local MessageReceiveTTI = {
 	end,
 	isContextMatching = matchConversation
 }
-local Data = {
+local config = {
 	ChatLandingTTI = {
 		getColdStart = function(p1): boolean
 			return p1.coldStart == true
@@ -61,12 +58,12 @@ local Data = {
 	},
 	ChatConversationTTI = {
 		getColdStart = function(p1): boolean
-			-- upvalues: T1 (copy)
+			-- upvalues: t1 (copy)
 			local ConversationId = p1.conversationId
-			local Inverted: boolean = ConversationId ~= nil and not T1[ConversationId]
+			local Inverted: boolean = ConversationId ~= nil and not t1[ConversationId]
 			
 			if ConversationId then
-				T1[ConversationId] = true
+				t1[ConversationId] = true
 			end
 			return Inverted
 		end,
@@ -110,22 +107,22 @@ return {
 		Callback = Value
 	end,
 	start = function(Key, p1): boolean
-		-- upvalues: T (copy), AppChatPerf (copy), Data (copy), AppChatPerfEventInfoModule (copy), JoinResult (ref), TimeToInteractiveTracker (copy), buildTTIMetadata (copy), CryoModule (copy)
-		local Entry = T[Key]
+		-- upvalues: t (copy), AppChatPerf (copy), config (copy), AppChatPerfEventInfoModule (copy), JoinResult (ref), TimeToInteractiveTracker (copy), buildTTIMetadata (copy), CryoModule (copy)
+		local Entry = t[Key]
 		
 		if Entry and Entry.started then
 			AppChatPerf:debug("TTI Start ignored: {} (reason=already_started, eventName={})", Key, Entry.eventName)
 			
 			return false
 		end
-		local Entry1 = Data[Key]
+		local Entry1 = config[Key]
 		
 		if Entry1.onStart then
 			Entry1.onStart(p1)
 		end
 		local ColdStart = Entry1.getColdStart(p1)
 		local TTIBaseName = if Entry1.useBaseName then AppChatPerfEventInfoModule.getTTIBaseName(Key) else AppChatPerfEventInfoModule.buildTTIEventName(Key, JoinResult.placement, ColdStart)
-		T[Key] = {
+		t[Key] = {
 			started = true,
 			interactive = false,
 			interactiveTimestamp = nil,
@@ -137,94 +134,109 @@ return {
 		
 		return true
 	end,
-	finish = function(p1, p2): boolean
-		-- upvalues: Data (copy), T (copy), Config (copy), AppChatPerf (copy), TimeToInteractiveTracker (copy), buildTTIMetadata (copy), Milestone (copy), FFlagEnablePLTPrefetchCallbacks (copy), PageGateModule (copy), getTTIState (copy)
-		local Entry = Data[p1]
-		local TTIState = getTTIState(p1)
+	finish = function(Key, p1): boolean
+		-- upvalues: config (copy), t (copy), Tbl (copy), AppChatPerf (copy), TimeToInteractiveTracker (copy), buildTTIMetadata (copy), Milestone (copy), FFlagEnablePLTPrefetchCallbacks (copy), PageGateModule (copy)
+		local Entry = config[Key]
 		
-		if not TTIState.started then
-			AppChatPerf:debug("TTI End ignored: {} (reason=not_started)", p1)
+		if not t[Key] then
+			t[Key] = table.clone(Tbl)
+		end
+		local Entry1 = t[Key]
+		
+		if not Entry1.started then
+			AppChatPerf:debug("TTI End ignored: {} (reason=not_started)", Key)
 			
 			return false
 		end
-		local IsContextMatching, IsContextMatching2 = Entry.isContextMatching(p2)
+		local IsContextMatching, IsContextMatching2 = Entry.isContextMatching(p1)
 		
 		if not IsContextMatching then
-			AppChatPerf:debug("TTI End ignored: {} (reason={})", p1, IsContextMatching2 or "unknown")
+			AppChatPerf:debug("TTI End ignored: {} (reason={})", Key, IsContextMatching2 or "unknown")
 			
 			return false
 		end
-		local EventName = TTIState.eventName
+		local EventName = Entry1.eventName
 		
 		if EventName == nil then
-			AppChatPerf:debug("TTI End ignored: {} (reason=missing_event_name)", p1)
+			AppChatPerf:debug("TTI End ignored: {} (reason=missing_event_name)", Key)
 			
 			return false
 		end
-		AppChatPerf:debug("TTI End: {} (numElementsRendered={})", EventName, p2.numElementsRendered)
-		TimeToInteractiveTracker.updateMetadata(EventName, buildTTIMetadata(p1, p2))
+		AppChatPerf:debug("TTI End: {} (numElementsRendered={})", EventName, p1.numElementsRendered)
+		TimeToInteractiveTracker.updateMetadata(EventName, buildTTIMetadata(Key, p1))
 		
 		if TimeToInteractiveTracker.trackMilestone then
 			TimeToInteractiveTracker.trackMilestone(EventName, Milestone.SurfaceReady)
 		end
-		if FFlagEnablePLTPrefetchCallbacks and p1 == "ChatLandingTTI" then
+		if FFlagEnablePLTPrefetchCallbacks and Key == "ChatLandingTTI" then
 			PageGateModule.signal(PageGateModule.Page.Party, PageGateModule.Milestone.SurfaceReady)
 		end
 		TimeToInteractiveTracker.trackEnd(EventName)
-		TTIState.started = false
+		Entry1.started = false
 		
 		if not Entry.noInteractiveState then
-			TTIState.interactive = true
-			TTIState.interactiveTimestamp = os.clock()
+			Entry1.interactive = true
+			Entry1.interactiveTimestamp = os.clock()
 		end
-		TTIState.eventName = nil
+		Entry1.eventName = nil
 		
 		return true
 	end,
-	cancel = function(p1, _): boolean
-		-- upvalues: T (copy), Config (copy), AppChatPerf (copy), TimeToInteractiveTracker (copy), getTTIState (copy)
-		local TTIState = getTTIState(p1)
+	cancel = function(Key, _): boolean
+		-- upvalues: t (copy), Tbl (copy), AppChatPerf (copy), TimeToInteractiveTracker (copy)
+		if not t[Key] then
+			t[Key] = table.clone(Tbl)
+		end
+		local Entry = t[Key]
 		
-		if not TTIState.started then
-			AppChatPerf:debug("TTI Cancel ignored: {} (reason=not_started)", p1)
+		if not Entry.started then
+			AppChatPerf:debug("TTI Cancel ignored: {} (reason=not_started)", Key)
 			
 			return false
 		end
-		local EventName = TTIState.eventName
+		local EventName = Entry.eventName
 		
 		if EventName == nil then
-			AppChatPerf:debug("TTI Cancel ignored: {} (reason=missing_event_name)", p1)
+			AppChatPerf:debug("TTI Cancel ignored: {} (reason=missing_event_name)", Key)
 			
 			return false
 		else
 			AppChatPerf:debug("TTI Cancel: {}", EventName)
 			TimeToInteractiveTracker.resetEvent(EventName)
-			TTIState.started = false
-			TTIState.interactive = false
-			TTIState.interactiveTimestamp = nil
-			TTIState.eventName = nil
+			Entry.started = false
+			Entry.interactive = false
+			Entry.interactiveTimestamp = nil
+			Entry.eventName = nil
 			
 			return true
 		end
 	end,
-	isActive = function(p1, p2)
-		-- upvalues: Data (copy), T (copy), Config (copy), getTTIState (copy)
-		local Entry = Data[p1]
-		return if getTTIState(p1).started then Entry.isContextMatching(p2) else false
+	isActive = function(Key, p1)
+		-- upvalues: config (copy), t (copy), Tbl (copy)
+		local Entry = config[Key]
+		
+		if not t[Key] then
+			t[Key] = table.clone(Tbl)
+		end
+		return if t[Key].started then Entry.isContextMatching(p1) else false
 	end,
 	trackMilestone = function(EventName, SurfaceReady, p1): boolean
-		-- upvalues: TimeToInteractiveTracker (copy), Data (copy), T (copy), Config (copy), AppChatPerf (copy), getTTIState (copy)
+		-- upvalues: TimeToInteractiveTracker (copy), config (copy), t (copy), Tbl (copy), AppChatPerf (copy)
 		if not TimeToInteractiveTracker.trackMilestone then
 			return false
 		end
-		local Entry = Data[EventName]
-		local TTIState = getTTIState(EventName)
+		local Entry = config[EventName]
 		
-		if not TTIState.started or not TTIState.eventName then
+		if not t[EventName] then
+			t[EventName] = table.clone(Tbl)
+		end
+		local Entry1 = t[EventName]
+		
+		if not Entry1.started or not Entry1.eventName then
 			return false
 		elseif Entry.isContextMatching(p1) then
-			AppChatPerf:debug("TTI Milestone: {} -> {}", TTIState.eventName, SurfaceReady)
-			TimeToInteractiveTracker.trackMilestone(TTIState.eventName, SurfaceReady)
+			AppChatPerf:debug("TTI Milestone: {} -> {}", Entry1.eventName, SurfaceReady)
+			TimeToInteractiveTracker.trackMilestone(Entry1.eventName, SurfaceReady)
 			
 			return true
 		else
@@ -232,18 +244,22 @@ return {
 		end
 	end,
 	trackSubphase = function(EventName, p1, p2, p3): boolean
-		-- upvalues: TimeToInteractiveTracker (copy), Data (copy), T (copy), Config (copy), AppChatPerf (copy), getTTIState (copy)
+		-- upvalues: TimeToInteractiveTracker (copy), config (copy), t (copy), Tbl (copy), AppChatPerf (copy)
 		if not TimeToInteractiveTracker.trackSubphase then
 			return false
 		end
-		local Entry = Data[EventName]
-		local TTIState = getTTIState(EventName)
+		local Entry = config[EventName]
 		
-		if not TTIState.started or not TTIState.eventName then
+		if not t[EventName] then
+			t[EventName] = table.clone(Tbl)
+		end
+		local Entry1 = t[EventName]
+		
+		if not Entry1.started or not Entry1.eventName then
 			return false
 		elseif Entry.isContextMatching(p3) then
-			AppChatPerf:debug("TTI Subphase: {} -> {}.{}", TTIState.eventName, p1, p2)
-			TimeToInteractiveTracker.trackSubphase(TTIState.eventName, p1, p2)
+			AppChatPerf:debug("TTI Subphase: {} -> {}.{}", Entry1.eventName, p1, p2)
+			TimeToInteractiveTracker.trackSubphase(Entry1.eventName, p1, p2)
 			
 			return true
 		else
@@ -251,38 +267,51 @@ return {
 		end
 	end,
 	trackRequest = function(EventName, p1, p2, p3): boolean
-		-- upvalues: TimeToInteractiveTracker (copy), Data (copy), T (copy), Config (copy), AppChatPerf (copy), getTTIState (copy)
+		-- upvalues: TimeToInteractiveTracker (copy), config (copy), t (copy), Tbl (copy), AppChatPerf (copy)
 		if not TimeToInteractiveTracker.trackRequest then
 			return false
 		end
-		local Entry = Data[EventName]
-		local TTIState = getTTIState(EventName)
+		local Entry = config[EventName]
 		
-		if not TTIState.started or not TTIState.eventName then
+		if not t[EventName] then
+			t[EventName] = table.clone(Tbl)
+		end
+		local Entry1 = t[EventName]
+		
+		if not Entry1.started or not Entry1.eventName then
 			return false
 		elseif Entry.isContextMatching(p3) then
-			AppChatPerf:debug("TTI Request: {} -> {}.{}", TTIState.eventName, p1, p2)
-			TimeToInteractiveTracker.trackRequest(TTIState.eventName, p1, p2)
+			AppChatPerf:debug("TTI Request: {} -> {}.{}", Entry1.eventName, p1, p2)
+			TimeToInteractiveTracker.trackRequest(Entry1.eventName, p1, p2)
 			
 			return true
 		else
 			return false
 		end
 	end,
-	getEventName = function(p1)
-		-- upvalues: T (copy), Config (copy), getTTIState (copy)
-		local TTIState = getTTIState(p1)
+	getEventName = function(Key)
+		-- upvalues: t (copy), Tbl (copy)
+		if not t[Key] then
+			t[Key] = table.clone(Tbl)
+		end
+		local Entry = t[Key]
 		
-		return if TTIState.started then TTIState.eventName else nil
+		return if Entry.started then Entry.eventName else nil
 	end,
 	Milestone = Milestone,
 	Hooks = TimeToInteractiveTracker.Hooks,
-	isInteractive = function(p1)
-		-- upvalues: T (copy), Config (copy), getTTIState (copy)
-		return getTTIState(p1).interactive
+	isInteractive = function(Key)
+		-- upvalues: t (copy), Tbl (copy)
+		if not t[Key] then
+			t[Key] = table.clone(Tbl)
+		end
+		return t[Key].interactive
 	end,
-	getInteractiveTimestamp = function(p1)
-		-- upvalues: T (copy), Config (copy), getTTIState (copy)
-		return getTTIState(p1).interactiveTimestamp
+	getInteractiveTimestamp = function(Key)
+		-- upvalues: t (copy), Tbl (copy)
+		if not t[Key] then
+			t[Key] = table.clone(Tbl)
+		end
+		return t[Key].interactiveTimestamp
 	end
 }

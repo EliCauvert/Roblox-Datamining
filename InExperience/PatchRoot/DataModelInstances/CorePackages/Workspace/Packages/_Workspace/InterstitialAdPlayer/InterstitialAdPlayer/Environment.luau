@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.5ms ]]
-
-local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local VideoPlayerModule = require(Parent.VideoPlayer)
 local FoundationModule = require(Parent.Foundation)
@@ -21,37 +18,37 @@ local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Fla
 local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local FFlagLuaAppInterstitialAdPlusUpsellSheetModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsellSheet)
 local Text = HttpModule.Url.APIS_URL .. "abuse-reporting/v1/abuse-report"
-local Config = {
+local config = {
 	eventName = "InterstitialAdReportSentCounter",
 	description = "\t\tCounts the interstitial ad's abuse reports the user submitted, so InterstitialAdReportFailedCounter gives a rate.\n\t",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 11, 17 }
 }
-local Config1 = {
+local config1 = {
 	eventName = "InterstitialAdReportFailedCounter",
 	description = "\t\tCounts the interstitial ad's abuse reports that could not be filed.\n\t\tCustom field \"stage\" is where it failed: user (not signed in), encode or http.\n\t",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 11, 19 }
 }
-local Config2 = if FFlagLuaAppInterstitialAdEndCardImageModule then {
+local Config = if FFlagLuaAppInterstitialAdEndCardImageModule then {
 	eventName = "InterstitialAdEndCardImageCounter",
 	description = "\t\t\tCounts the interstitial ad's end card images, the advertiser's own: shown, then how they loaded.\n\t\t\tCustom field \"outcome\": shown (the end card shows one), loaded, or failed (it failed or timed out, and the\n\t\t\tend card dims the last frame). shown less loaded and failed is the users who left before it settled.\n\t\t",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 12, 7 }
 } else nil
-local Config3 = {
+local config2 = {
 	eventName = "InterstitialAdPlusUpsellCounter",
 	description = "\t\tCounts what the interstitial ad's Plus upsell did, so each place it is offered gets its own rates.\n\t\tCustom field \"action\": shown (the chip, once per ad), tapped or subscribed.\n\t\tCustom field \"source\": where it was offered: chip, menu (the player's) or end_card (the end card's menu).\n\t",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 12, 4 }
 }
-local Config4 = {
+local config3 = {
 	eventName = "InterstitialAdPlusUpsellUnexpectedCounter",
 	description = "\t\tCounts what the interstitial ad's Plus upsell did that the player doesn't expect.\n\t\tCustom field \"outcome\": open_failed (the upsell couldn't open) or the flow's complete reason when it isn't one the\n\t\tplayer handles (UpsellPurchaseFailed, which skipping the purchase result rules out, or a new reason).\n\t",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 12, 2 }
 }
-local Data = if FFlagLuaAppInterstitialAdPlusUpsellSheetModule then {
+local Config1 = if FFlagLuaAppInterstitialAdPlusUpsellSheetModule then {
 	title = "Subscribe to Plus",
 	showTitleIcon = false,
 	description = "Subscribe to Plus to explore benefits like no pre-roll ads, and more.",
@@ -66,10 +63,10 @@ local Data = if FFlagLuaAppInterstitialAdPlusUpsellSheetModule then {
 	},
 	sheetSize = FoundationModule.Enums.DialogSize.Large
 } else nil
-local Module = {
+local EnvironmentModule = {
 	plusUpsellSheetOptions = function(FFlagRobloxPlusSheetLayoutOptions)
-		-- upvalues: Data (copy)
-		return if FFlagRobloxPlusSheetLayoutOptions then Data else nil
+		-- upvalues: Config1 (copy)
+		return if FFlagRobloxPlusSheetLayoutOptions then Config1 else nil
 	end
 }
 
@@ -89,7 +86,7 @@ local function readAppPolicy(MemStorageService, HttpService, p1)
 end
 
 local function plusUpsellDeps(HttpService, TelemetryService)
-	-- upvalues: HttpModule (copy), Parent (copy), FFlagLuaAppInterstitialAdPlusUpsellSheetModule (copy), Module (copy), Config3 (copy), Config4 (copy)
+	-- upvalues: HttpModule (copy), Parent (copy), FFlagLuaAppInterstitialAdPlusUpsellSheetModule (copy), EnvironmentModule (copy), config2 (copy), config3 (copy)
 	local RequestInternalWrapperResult = HttpModule.NetworkLayers.requestInternalWrapper(HttpService)
 	
 	return {
@@ -100,20 +97,20 @@ local function plusUpsellDeps(HttpService, TelemetryService)
 			return if v1 then v2 else nil
 		end,
 		openUpsell = function(p1, Callback)
-			-- upvalues: Parent (upval), FFlagLuaAppInterstitialAdPlusUpsellSheetModule (upval), Module (upval)
+			-- upvalues: Parent (upval), FFlagLuaAppInterstitialAdPlusUpsellSheetModule (upval), EnvironmentModule (upval)
 			local RobloxSubscriptionPurchaseAppModule = require(Parent.RobloxSubscriptionPurchaseApp)
 			local RobloxSubscriptionFlowCompleteReason = RobloxSubscriptionPurchaseAppModule.RobloxSubscriptionFlowCompleteReason
-			local Map = {
+			local config = {
 				[RobloxSubscriptionFlowCompleteReason.UpsellPurchaseSucceeded] = "Succeeded",
 				[RobloxSubscriptionFlowCompleteReason.UpsellDismissed] = "Dismissed",
 				[RobloxSubscriptionFlowCompleteReason.UpsellPurchaseAttempted] = "Attempted"
 			}
-			local PlusUpsellSheetOptionsResult = if FFlagLuaAppInterstitialAdPlusUpsellSheetModule then Module.plusUpsellSheetOptions(RobloxSubscriptionPurchaseAppModule.Flags.FFlagRobloxPlusSheetLayoutOptions) else nil
+			local PlusUpsellSheetOptionsResult = if FFlagLuaAppInterstitialAdPlusUpsellSheetModule then EnvironmentModule.plusUpsellSheetOptions(RobloxSubscriptionPurchaseAppModule.Flags.FFlagRobloxPlusSheetLayoutOptions) else nil
 			
 			return RobloxSubscriptionPurchaseAppModule.initiateRobloxSubscriptionPurchase(PlusUpsellSheetOptionsResult, {
 				onFlowComplete = function(p2)
-					-- upvalues: Callback (copy), Map (copy)
-					Callback(Map[p2] or tostring(p2))
+					-- upvalues: Callback (copy), config (copy)
+					Callback(config[p2] or tostring(p2))
 				end
 			}, p1, if PlusUpsellSheetOptionsResult then RobloxSubscriptionPurchaseAppModule.SurfaceName.InterstitialAd else RobloxSubscriptionPurchaseAppModule.SurfaceName.Unspecified, RobloxSubscriptionPurchaseAppModule.SurfaceContext.InGame, { skipWaitingForPurchaseResult = true })
 		end,
@@ -124,17 +121,17 @@ local function plusUpsellDeps(HttpService, TelemetryService)
 			task.spawn(Callback)
 		end,
 		count = function(Action, Source)
-			-- upvalues: TelemetryService (copy), Config3 (upval)
+			-- upvalues: TelemetryService (copy), config2 (upval)
 			pcall(function()
-				-- upvalues: TelemetryService (upval), Config3 (upval), Action (copy), Source (copy)
-				TelemetryService:LogCounter(Config3, { customFields = { action = Action, source = Source } }, 1)
+				-- upvalues: TelemetryService (upval), config2 (upval), Action (copy), Source (copy)
+				TelemetryService:LogCounter(config2, { customFields = { action = Action, source = Source } }, 1)
 			end)
 		end,
 		countUnexpected = function(Outcome)
-			-- upvalues: TelemetryService (copy), Config4 (upval)
+			-- upvalues: TelemetryService (copy), config3 (upval)
 			pcall(function()
-				-- upvalues: TelemetryService (upval), Config4 (upval), Outcome (copy)
-				TelemetryService:LogCounter(Config4, { customFields = { outcome = Outcome } }, 1)
+				-- upvalues: TelemetryService (upval), config3 (upval), Outcome (copy)
+				TelemetryService:LogCounter(config3, { customFields = { outcome = Outcome } }, 1)
 			end)
 		end
 	}
@@ -144,8 +141,8 @@ local function nowMs()
 	return DateTime.now().UnixTimestampMillis
 end
 
-function Module.default()
-	-- upvalues: HttpModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), plusUpsellDeps (copy), LuaAppInterstitialAdLearnMoreUrl (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdEndCardImageModule (copy), Config2 (copy), Config (copy), Config1 (copy), AbuseReportModule (copy), Text (copy), readAppPolicy (copy), UniversalAppPolicyModule (copy), nowMs (copy), PlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), MeasurementTelemetryModule (copy), FFlagLuaAppInterstitialAdPlayerEventsModule (copy), InterstitialAdPlayerTelemetryModule (copy), VideoPlayerModule (copy)
+function EnvironmentModule.default()
+	-- upvalues: HttpModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), plusUpsellDeps (copy), LuaAppInterstitialAdLearnMoreUrl (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdEndCardImageModule (copy), Config (copy), config (copy), config1 (copy), AbuseReportModule (copy), Text (copy), readAppPolicy (copy), UniversalAppPolicyModule (copy), nowMs (copy), PlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), MeasurementTelemetryModule (copy), FFlagLuaAppInterstitialAdPlayerEventsModule (copy), InterstitialAdPlayerTelemetryModule (copy), VideoPlayerModule (copy)
 	local BrowserService = game:GetService("BrowserService")
 	local ContentProvider = game:GetService("ContentProvider")
 	local HttpService = game:GetService("HttpService")
@@ -179,11 +176,13 @@ function Module.default()
 						Callback()
 					end)
 					WebViewService:OpenWindow(Url, nil, true, nil, nil, true)
+					
+					return
 				else
-					local Connection1 = nil
-					Connection1 = BrowserService.BrowserWindowClosed:Connect(function()
-						-- upvalues: Connection1 (ref), Callback (upval)
-						Connection1:Disconnect()
+					local Connection = nil
+					Connection = BrowserService.BrowserWindowClosed:Connect(function()
+						-- upvalues: Connection (ref), Callback (upval)
+						Connection:Disconnect()
 						Callback()
 					end)
 					BrowserService:SendCommand(HttpService:JSONEncode({
@@ -202,6 +201,8 @@ function Module.default()
 				-- upvalues: WebViewServiceEngineFeature (upval), WebViewService (upval), BrowserService (upval)
 				if WebViewServiceEngineFeature then
 					WebViewService:CloseWindow()
+					
+					return
 				else
 					BrowserService:CloseBrowserWindow()
 				end
@@ -230,19 +231,19 @@ function Module.default()
 			end)
 		end else nil,
 		countEndCardImage = if FFlagLuaAppInterstitialAdEndCardImageModule then function(Outcome)
-			-- upvalues: TelemetryService (copy), Config2 (upval)
+			-- upvalues: TelemetryService (copy), Config (upval)
 			pcall(function()
-				-- upvalues: TelemetryService (upval), Config2 (upval), Outcome (copy)
-				TelemetryService:LogCounter(Config2, { customFields = { outcome = Outcome } }, 1)
+				-- upvalues: TelemetryService (upval), Config (upval), Outcome (copy)
+				TelemetryService:LogCounter(Config, { customFields = { outcome = Outcome } }, 1)
 			end)
 		end else nil,
 		reportAd = function(p1, p2: number, p3, p4): boolean
-			-- upvalues: TelemetryService (copy), Config (upval), Config1 (upval), HttpService (copy), AbuseReportModule (upval), RequestInternalWrapperResult (copy), Text (upval)
-			TelemetryService:LogCounter(Config, {}, 1)
+			-- upvalues: TelemetryService (copy), config (upval), config1 (upval), HttpService (copy), AbuseReportModule (upval), RequestInternalWrapperResult (copy), Text (upval)
+			TelemetryService:LogCounter(config, {}, 1)
 			
 			local function failed(Stage)
-				-- upvalues: TelemetryService (upval), Config1 (upval)
-				TelemetryService:LogCounter(Config1, { customFields = { stage = Stage } }, 1)
+				-- upvalues: TelemetryService (upval), config1 (upval)
+				TelemetryService:LogCounter(config1, { customFields = { stage = Stage } }, 1)
 			end
 			
 			if p2 <= 0 then
@@ -272,12 +273,12 @@ function Module.default()
 			return if AppPolicy == nil or UniversalAppPolicyModule.AppFeaturePolicies(AppPolicy).getShowIllegalContentReportingUI() then `{HttpModule.Url.BASE_URL}illegal-content-reporting?contentURL={HttpService:UrlEncode(`{HttpModule.Url.CREATOR_HUB_URL}store/asset/{p1}`)}` else nil
 		end,
 		nowMs = nowMs,
-		offersPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then function(A: number): boolean
+		offersPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then function(p1: number): boolean
 			-- upvalues: readAppPolicy (upval), MemStorageService (copy), HttpService (copy), UniversalAppPolicyModule (upval), PlusUpsellModule (upval), PlusUpsellDepsResult (copy)
-			if A <= 0 then
+			if p1 <= 0 then
 				return false
 			else
-				local AppPolicy = readAppPolicy(MemStorageService, HttpService, A)
+				local AppPolicy = readAppPolicy(MemStorageService, HttpService, p1)
 				
 				return (AppPolicy == nil or not UniversalAppPolicyModule.AppFeaturePolicies(AppPolicy).getDisableBlackbirdEntrypoints()) and PlusUpsellModule.isSubscriber(PlusUpsellDepsResult) == false
 			end
@@ -290,12 +291,14 @@ function Module.default()
 		ensureLocalPlayer = if FFlagLuaAppInterstitialAdPlusUpsellModule then function(UserId: number)
 			local Players = game:GetService("Players")
 			
-			if not (UserId <= 0 or Players.LocalPlayer ~= nil) then
+			if UserId > 0 and Players.LocalPlayer == nil then
 				pcall(function()
 					-- upvalues: Players (copy), UserId (copy)
 					local LocalPlayer = Players:CreateLocalPlayer()
 					Players:SetLocalPlayerInfo(UserId, LocalPlayer.Name, LocalPlayer.DisplayName, LocalPlayer.MembershipType, LocalPlayer:GetUnder13())
 				end)
+				
+				return
 			end
 		end else nil,
 		gameName = if FFlagLuaAppInterstitialAdEndCardModule then function(AssetId)
@@ -312,4 +315,4 @@ function Module.default()
 	}
 end
 
-return Module
+return EnvironmentModule

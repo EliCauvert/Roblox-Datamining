@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local UserInputService = game:GetService("UserInputService")
-local Parent = script:FindFirstAncestor("AppCommonLib").Parent
+﻿local UserInputService = game:GetService("UserInputService")
 local IsVRAppBuildModule = require(script.Parent.IsVRAppBuild)
 local IsTenFootInterfaceModule = require(script.Parent.isTenFootInterface)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
+local RobloxAppEnumsModule = require(script:FindFirstAncestor("AppCommonLib").Parent.RobloxAppEnums)
 local DeviceOrientationMode = RobloxAppEnumsModule.DeviceOrientationMode
 local DeviceType = RobloxAppEnumsModule.DeviceType
 

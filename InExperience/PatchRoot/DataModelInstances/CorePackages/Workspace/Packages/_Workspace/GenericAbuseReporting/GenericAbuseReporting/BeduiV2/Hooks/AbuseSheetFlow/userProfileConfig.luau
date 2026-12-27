@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-return {
+﻿return {
 	name = "user_profile",
 	version = 2,
 	attributes = { isUkRegionUser = false, isEuRegionUser = false },

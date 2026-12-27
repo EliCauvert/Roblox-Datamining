@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-return function(Text: string)
-	local SAZaZ09S = Text:gmatch("%s*([A-Za-z0-9_-]+)=\"([^\"]*)\"%s*")
-	local SAZaZ09S1 = Text:gmatch("%s*([A-Za-z0-9_-]+)='([^']*)'%s*")
-	local T = {}
+﻿return function(Text: string)
+	local SAZaZ09S = Text:gmatch("%s*([A-Za-z0-9_-]+)='([^']*)'%s*")
+	local t = {}
 	
-	for i, SAZaZ09 in SAZaZ09S do
-		T[i] = SAZaZ09 or ""
+	for i, value in Text:gmatch("%s*([A-Za-z0-9_-]+)=\"([^\"]*)\"%s*") do
+		t[i] = value or ""
 	end
-	for i1, Value in SAZaZ09S1 do
-		T[i1] = Value or ""
+	for i1, sAZaZ09 in SAZaZ09S do
+		t[i1] = sAZaZ09 or ""
 	end
-	return T
+	return t
 end

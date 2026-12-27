@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.5ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local CrossExperienceVoiceModule = require(Parent.CrossExperienceVoice)
 local UIBloxModule = require(Parent.UIBlox)
@@ -13,7 +10,6 @@ local GameSettings = UserSettings().GameSettings
 local PartyVoiceVolumeEngineFeature = game:GetEngineFeature("PartyVoiceVolume")
 local CryoModule = require(Parent.Cryo)
 local Flags = Squads.Flags
-local SharedFlagsModule = require(Parent.SharedFlags)
 local ContextualSlider = UIBloxModule.App.Slider.ContextualSlider
 local CrossExperienceVoiceManager = CrossExperienceVoiceModule.CrossExperienceVoiceManager
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
@@ -26,18 +22,18 @@ local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalCont
 local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
 local FFlagSquadVoiceMenuFoundationRefactorModule = require(Flags.FFlagSquadVoiceMenuFoundationRefactor)
 local FFlagSquadsEnableFoundationTestIdsModule = require(Flags.FFlagSquadsEnableFoundationTestIds)
-local FFlagEnablePartyVoiceChangersInLua = SharedFlagsModule.FFlagEnablePartyVoiceChangersInLua
+local FFlagEnablePartyVoiceChangersInLua = require(Parent.SharedFlags).FFlagEnablePartyVoiceChangersInLua
 local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 local PresenceType = require(Parent.DataHydration).Presence.PresenceEnums.PresenceType
 local ComponentAssetsCircle24Stroke1 = Images["component_assets/circle_24_stroke_1"]
 local ComponentAssetsCircle16 = Images["component_assets/circle_16"]
-local Data = {
+local config = {
 	forceEnableAudioFocusToggle = false,
 	forceShowVoiceChangerSection = false,
 	openSquadVoiceChangers = function() end
 }
 
-local function v24(Frame: Frame)
+local function v23(Frame: Frame)
 	-- upvalues: UseTokensFunction (copy), React (copy), Foundation (copy), FFlagSquadVoiceMenuFoundationRefactorModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), ContextualSlider (copy)
 	local UseTokensResult = UseTokensFunction()
 	
@@ -93,7 +89,7 @@ local function v24(Frame: Frame)
 	})
 end
 
-local function v25(Frame: Frame)
+local function v24(Frame: Frame)
 	-- upvalues: UseTokensFunction (copy), React (copy), Foundation (copy), FFlagSquadVoiceMenuFoundationRefactorModule (copy), ImageSetLabel (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), ComponentAssetsCircle24Stroke1 (copy), ComponentAssetsCircle16 (copy)
 	local UseTokensResult = UseTokensFunction()
 	local EmphasisColor3 = UseTokensResult.Color.Content.Emphasis.Color3
@@ -182,8 +178,8 @@ local function v25(Frame: Frame)
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseTokensFunction (copy), UseLocalUserIdFunction (copy), UseIsVoiceFocusedFunction (copy), UseEnableAudioFocusToggleFunction (copy), React (copy), SquadExternalContractContext (copy), UseGetPresenceByUserIdFunction (copy), PresenceType (copy), UseCurrentSquadParentChannelIdFunction (copy), CrossExperienceVoiceManager (copy), PartyVoiceVolumeEngineFeature (copy), GameSettings (copy), UseLocalizationFunction (copy), Foundation (copy), FFlagSquadVoiceMenuFoundationRefactorModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), v24 (copy), v25 (copy), Images (copy), FFlagEnablePartyVoiceChangersInLua (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseLocalUserIdFunction (copy), UseIsVoiceFocusedFunction (copy), UseEnableAudioFocusToggleFunction (copy), React (copy), SquadExternalContractContext (copy), UseGetPresenceByUserIdFunction (copy), PresenceType (copy), UseCurrentSquadParentChannelIdFunction (copy), CrossExperienceVoiceManager (copy), PartyVoiceVolumeEngineFeature (copy), GameSettings (copy), UseLocalizationFunction (copy), Foundation (copy), FFlagSquadVoiceMenuFoundationRefactorModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), v23 (copy), v24 (copy), Images (copy), FFlagEnablePartyVoiceChangersInLua (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseIsVoiceFocusedResult = UseIsVoiceFocusedFunction()
@@ -281,7 +277,7 @@ return function(p1)
 				Text = UseLocalizationResult.volumeLabelText,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-chat-menu--volume-label" else nil
 			}),
-			PartySliderGroup = PartyVoiceVolumeEngineFeature and React.createElement(v24, {
+			PartySliderGroup = PartyVoiceVolumeEngineFeature and React.createElement(v23, {
 				LayoutOrder = 2,
 				labelText = PartyLabelText,
 				sliderValue = UseStateResult,
@@ -292,7 +288,7 @@ return function(p1)
 					UseStateResult2(PartyVoiceVolume)
 				end
 			}),
-			ExperienceSliderGroup = UseMemoResult2 and React.createElement(v24, {
+			ExperienceSliderGroup = UseMemoResult2 and React.createElement(v23, {
 				LayoutOrder = 3,
 				labelText = ExperienceLabelText,
 				sliderValue = UseStateResult1,
@@ -344,7 +340,7 @@ return function(p1)
 				Text = UseLocalizationResult.voiceChatsLabelText,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-chat-menu--voice-chats-label" else nil
 			}),
-			PartySelector = React.createElement(v25, {
+			PartySelector = React.createElement(v24, {
 				LayoutOrder = 2,
 				icon = Images["icons/menu/platformChatOff"],
 				labelText = UseParentChannelTitleSelectorResult or "",
@@ -352,7 +348,7 @@ return function(p1)
 				onActivated = UseResult1,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-chat-menu--party-voice-selector" else nil
 			}),
-			ExperienceSelector = React.createElement(v25, {
+			ExperienceSelector = React.createElement(v24, {
 				LayoutOrder = 3,
 				icon = Images["icons/menu/publicChatOff"],
 				labelText = UseMemoResult1 or "",

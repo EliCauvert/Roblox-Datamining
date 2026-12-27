@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
@@ -31,7 +27,7 @@ local GetFFlagMomentsCoachmarkPersistenceFunction = MomentsCommonModule.Flags.Ge
 local GetFIntMomentsCoachmarkMaxImpressionsFunction = MomentsCommonModule.Flags.GetFIntMomentsCoachmarkMaxImpressions
 local GetFIntMomentsCoachmarkAutoDismissSecondsFunction = MomentsCommonModule.Flags.GetFIntMomentsCoachmarkAutoDismissSeconds
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseCreationControllerFunction = require(MomentsCreation.CreationController).useCreationController
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
@@ -53,24 +49,20 @@ local function VoiceCoachmark(p1)
 		end
 	end, { UseStateResult })
 	
-	if UseStateResult then
-		return ReactModule.createElement(EducationalTooltip, {
-			LayoutOrder = p1.layoutOrder,
-			isOpen = not p1.hidden,
-			onClose = function()
-				-- upvalues: fireVoiceCoachmarkFtuxEvent (upval), EventNames (upval), UseCreationControllerResult (copy), UseStateResult2 (copy)
-				fireVoiceCoachmarkFtuxEvent(EventNames.FTUXTooltipDismissed)
-				UseCreationControllerResult.dismissVoiceCoachmark()
-				UseStateResult2(false)
-			end,
-			side = FoundationModule.Enums.PopoverSide.Bottom,
-			align = FoundationModule.Enums.PopoverAlign.End,
-			title = UseLocalizationResult.title,
-			text = UseLocalizationResult.text
-		}, p1.children)
-	else
-		return p1.children
-	end
+	return if UseStateResult then ReactModule.createElement(EducationalTooltip, {
+		LayoutOrder = p1.layoutOrder,
+		isOpen = not p1.hidden,
+		onClose = function()
+			-- upvalues: fireVoiceCoachmarkFtuxEvent (upval), EventNames (upval), UseCreationControllerResult (copy), UseStateResult2 (copy)
+			fireVoiceCoachmarkFtuxEvent(EventNames.FTUXTooltipDismissed)
+			UseCreationControllerResult.dismissVoiceCoachmark()
+			UseStateResult2(false)
+		end,
+		side = FoundationModule.Enums.PopoverSide.Bottom,
+		align = FoundationModule.Enums.PopoverAlign.End,
+		title = UseLocalizationResult.title,
+		text = UseLocalizationResult.text
+	}, p1.children) else p1.children
 end
 
 local function PersistentToolCoachmark(p1)
@@ -110,8 +102,8 @@ return function(p1)
 	local SizeRatio = UseTokensResult.Size.Size_600 / UseTokensResult.Size.Size_1200
 	local LocalizationKeys = {}
 	
-	for _, Tool in p1.tools do
-		LocalizationKeys[Tool.cta.localizationKey] = Tool.cta.localizationKey
+	for _, tool in p1.tools do
+		LocalizationKeys[tool.cta.localizationKey] = tool.cta.localizationKey
 	end
 	local UseLocalizationResult = UseLocalizationFunction(LocalizationKeys)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UDim2.fromScale(1, 0))
@@ -122,13 +114,13 @@ return function(p1)
 	local Elements = {}
 	local Coachmark = p1.coachmark
 	
-	for i, Tool1 in p1.tools do
-		local Kind = Tool1.kind
+	for i, tool1 in p1.tools do
+		local Kind = tool1.kind
 		local IsIsLoading: boolean = IsLoadingMap ~= nil and IsLoadingMap[Kind] == true
 		local IsIsDisabled: boolean = IsDisabledMap ~= nil and IsDisabledMap[Kind] == true
 		local Element = ReactModule.createElement(View, {
 			tag = "row align-x-right align-y-center gap-medium auto-xy padding-xsmall radius-medium",
-			LayoutOrder = Tool1.cta.order or i,
+			LayoutOrder = tool1.cta.order or i,
 			onActivated = if IsIsLoading then nil elseif IsIsDisabled then if p1.onDisabledToolActivated == nil then nil else function()
 				-- upvalues: p1 (copy), Kind (copy)
 				p1.onDisabledToolActivated(Kind)
@@ -144,13 +136,13 @@ return function(p1)
 				size = FoundationModule.Enums.IconSize.Small
 			}) else ReactModule.createElement(Icon, {
 				LayoutOrder = 2,
-				name = Tool1.cta.icon,
+				name = tool1.cta.icon,
 				size = FoundationModule.Enums.IconSize.Large
 			}),
 			Text = if p1.showText then ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				tag = "auto-xy text-label-medium content-emphasis",
-				Text = UseLocalizationResult[Tool1.cta.localizationKey]
+				Text = UseLocalizationResult[tool1.cta.localizationKey]
 			}) else nil
 		})
 		
@@ -160,7 +152,7 @@ return function(p1)
 		end
 		if GetFFlagMomentsCoachmarkPersistenceFunction() and Coachmark.impressionCache ~= nil then
 			Elements["Tool_" .. Kind] = ReactModule.createElement(PersistentToolCoachmark, {
-				layoutOrder = Tool1.cta.order or i,
+				layoutOrder = tool1.cta.order or i,
 				titleKey = Coachmark.titleKey,
 				textKey = Coachmark.textKey,
 				impressionCache = Coachmark.impressionCache,
@@ -170,7 +162,7 @@ return function(p1)
 			}, Element)
 		else
 			Elements["Tool_" .. Kind] = ReactModule.createElement(VoiceCoachmark, {
-				layoutOrder = Tool1.cta.order or i,
+				layoutOrder = tool1.cta.order or i,
 				titleKey = Coachmark.titleKey,
 				textKey = Coachmark.textKey,
 				hidden = p1.hidden

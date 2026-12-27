@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.0ms ]]
-
-local Parent = script:FindFirstAncestor("ErrorReporters").Parent
+﻿local Parent = script:FindFirstAncestor("ErrorReporters").Parent
 local Client = require(Parent.SentrySdk).Client
 local RunService = game:GetService("RunService")
 local CryoModule = require(Parent.Cryo)
@@ -20,21 +17,21 @@ local IAnnotationsFunction = ErrorReportModule.IAnnotations
 local IsDevelopmentModeModule = require(script.Parent.isDevelopmentMode)
 local SentryReportBreadcrumbs = game:DefineFastFlag("SentryReportBreadcrumbs", false)
 
-local function latestBreadcrumbs(Breadcrumbs) --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
-	local CountBreadcrumbs = #Breadcrumbs
+local function _(p1)
+	local CountP0 = #p1
 	
-	if CountBreadcrumbs <= 100 then
-		return Breadcrumbs
+	if CountP0 <= 100 then
+		return p1
 	end
 	local List = {}
 	
-	for i = CountBreadcrumbs - 100 + 1, CountBreadcrumbs do
-		table.insert(List, Breadcrumbs[i])
+	for i = CountP0 - 100 + 1, CountP0 do
+		table.insert(List, p1[i])
 	end
 	return List
 end
 
-local function truncateLog(Text: string)
+local _ = function(Text: string)
 	local Length = string.len(Text)
 	
 	if Length <= 20971520 then
@@ -46,16 +43,16 @@ local function truncateLog(Text: string)
 	end
 end
 
-local Module = {}
-Module.__index = Module
+local SentryReporterModule = {}
+SentryReporterModule.__index = SentryReporterModule
 
-local function createSentryClient(Dsn, Environment, Release, p1)
+local _ = function(Dsn, Environment, Release, p2)
 	-- upvalues: Client (copy)
-	return Client:new({ dsn = Dsn, environment = Environment, release = Release }, p1)
+	return Client:new({ dsn = Dsn, environment = Environment, release = Release }, p2)
 end
 
-local function buildErrorKey(p1, p2): string
-	return string.format("%s | %s", p1 or "", p2 or "")
+local _ = function(p2, p3): string
+	return string.format("%s | %s", p2 or "", p3 or "")
 end
 
 local StrictInterfaceResult = TModule.strictInterface({
@@ -85,8 +82,8 @@ local StrictInterfaceResult = TModule.strictInterface({
 	})))
 })
 
-function Module.new(ReportQueuedError)
-	-- upvalues: StrictInterfaceResult (copy), IsDevelopmentModeModule (copy), FFlagLuaAppSentryReportIxpLayersAsFeatureFlagsModule (copy), Client (copy), Module (copy), CryoModule (copy), FIntSentryDebugLevelQueueTimeLimitSecondsModule (copy), ErrorQueueModule (copy), FIntSentryErrorLevelQueueTimeLimitSecondsModule (copy)
+function SentryReporterModule.new(ReportQueuedError)
+	-- upvalues: StrictInterfaceResult (copy), IsDevelopmentModeModule (copy), FFlagLuaAppSentryReportIxpLayersAsFeatureFlagsModule (copy), Client (copy), SentryReporterModule (copy), CryoModule (copy), FIntSentryDebugLevelQueueTimeLimitSecondsModule (copy), ErrorQueueModule (copy), FIntSentryErrorLevelQueueTimeLimitSecondsModule (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(ReportQueuedError)
 	
 	if not StrictInterfaceResultResult then
@@ -95,7 +92,7 @@ function Module.new(ReportQueuedError)
 		end
 		error("invalid arguments for SentryReporter: " .. StrictInterfaceResultResult2)
 	end
-	local Data = {
+	local config = {
 		_isEnabled = true,
 		_debugLevelQueue = nil,
 		_errorLevelQueue = nil,
@@ -123,39 +120,38 @@ function Module.new(ReportQueuedError)
 		_logAttachmentFailureCallback = ReportQueuedError.logAttachmentFailureCallback or nil,
 		_shouldLogDevelopmentInfo = IsDevelopmentModeModule and ReportQueuedError.disableDevelopmentLogging ~= true
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, SentryReporterModule)
 	
-	local function reportQueuedError(_, p1, p2)
-		-- upvalues: Data (copy)
-		if Data:sendErrorReport(p1.errorReport, p1.log) and Data._errorFlushedCallback ~= nil then
-			Data._errorFlushedCallback(p2)
+	local function reportQueuedError(_, p2, p3)
+		-- upvalues: config (copy)
+		if config:sendErrorReport(p2.errorReport, p2.log) and config._errorFlushedCallback ~= nil then
+			config._errorFlushedCallback(p3)
 		end
 	end
 	
-	local JoinResult = CryoModule.Dictionary.join({
+	local NewErrorQueue = ErrorQueueModule.new(reportQueuedError, (CryoModule.Dictionary.join({
 		queueTimeLimit = FIntSentryDebugLevelQueueTimeLimitSecondsModule
-	}, ReportQueuedError.debugQueueOptions or {})
-	local NewErrorQueue = ErrorQueueModule.new(reportQueuedError, JoinResult)
-	Data._debugLevelQueue = NewErrorQueue
+	}, ReportQueuedError.debugQueueOptions or {})))
+	config._debugLevelQueue = NewErrorQueue
 	NewErrorQueue:startTimer()
 	local NewErrorQueue1 = ErrorQueueModule.new(reportQueuedError, CryoModule.Dictionary.join({
 		flushImmediately = true,
 		queueTimeLimit = FIntSentryErrorLevelQueueTimeLimitSecondsModule
 	}, ReportQueuedError.errorQueueOptions or {}))
-	Data._errorLevelQueue = NewErrorQueue1
+	config._errorLevelQueue = NewErrorQueue1
 	NewErrorQueue1:startTimer()
 	
-	return Data
+	return config
 end
 
-function Module:isTooOldToReportErrors(): boolean
+function SentryReporterModule:isTooOldToReportErrors(): boolean
 	-- upvalues: RunService (copy), FIntOldestUAVersionToReportErrorsModule (copy)
 	local Number: number? = tonumber(string.match(RunService:GetRobloxVersion(), ".(%d+)."))
 	
 	return Number and Number < FIntOldestUAVersionToReportErrorsModule or false
 end
 
-function Module:_sendLogAttachment(p1, Text: string)
+function SentryReporterModule:_sendLogAttachment(p2, Text: string)
 	local Length = string.len(Text)
 	local Length1 = string.len(Text)
 	local Data = nil
@@ -172,7 +168,7 @@ function Module:_sendLogAttachment(p1, Text: string)
 	if Flag and self._shouldLogDevelopmentInfo then
 		print("[Sentry] " .. string.format("Log attachment truncated: original %.2f MB, sending latest %.2f MB", Length / 1048576, 20))
 	end
-	local List = {
+	local list = {
 		{
 			filename = "app.log",
 			content_type = "text/plain",
@@ -181,51 +177,55 @@ function Module:_sendLogAttachment(p1, Text: string)
 	}
 	
 	if self._shouldLogDevelopmentInfo and not Flag then
-		print("[Sentry] " .. string.format("Sending log attachment for event: %s (%.2f KB)", p1, Length / 1024))
+		print("[Sentry] " .. string.format("Sending log attachment for event: %s (%.2f KB)", p2, Length / 1024))
 	end
-	self._sentryClient:send_event_with_attachments(p1, List, function(p2, p3, _)
-		-- upvalues: self (copy), p1 (copy)
-		if p2 then
+	self._sentryClient:send_event_with_attachments(p2, list, function(p3, p4, _)
+		-- upvalues: self (copy), p2 (copy)
+		if p3 then
 			if self._shouldLogDevelopmentInfo then
-				print("[Sentry] Successfully attached log to event:", p1)
+				print("[Sentry] Successfully attached log to event:", p2)
 			end
 			if self._logAttachmentSuccessCallback ~= nil then
 				self._logAttachmentSuccessCallback()
+				
+				return
 			end
 		else
 			if self._shouldLogDevelopmentInfo then
-				warn("[Sentry] Failed to attach log:", if type(p3) == "table" then p3.error or "unknown error" else tostring(p3))
+				warn("[Sentry] Failed to attach log:", if type(p4) == "table" then p4.error or "unknown error" else tostring(p4))
 			end
 			if self._logAttachmentFailureCallback ~= nil then
-				self._logAttachmentFailureCallback(p3)
+				self._logAttachmentFailureCallback(p4)
 			end
 		end
 	end)
 end
 
-function Module:_handleSentryExceptionCallback(p1, p2, p3, p4)
-	if p1 then
+function SentryReporterModule:_handleSentryExceptionCallback(p2, p3, p4, p5)
+	if p2 then
 		if self._shouldLogDevelopmentInfo then
-			print("[Sentry] Successfully reported error to Sentry:", p3)
+			print("[Sentry] Successfully reported error to Sentry:", p4)
 		end
 		if self._sentryClientSuccessCallback ~= nil then
 			self._sentryClientSuccessCallback()
 		end
-		if p4 and p3 then
-			self:_sendLogAttachment(p3, p4)
+		if p5 and p4 then
+			self:_sendLogAttachment(p4, p5)
+			
+			return
 		end
 	else
 		if self._shouldLogDevelopmentInfo then
-			warn("[Sentry] Failed to report error to Sentry:", if type(p2) == "table" then p2.error or "unknown error" else tostring(p2))
+			warn("[Sentry] Failed to report error to Sentry:", if type(p3) == "table" then p3.error or "unknown error" else tostring(p3))
 		end
 		if self._sentryClientFailureCallback ~= nil then
-			self._sentryClientFailureCallback(p2)
+			self._sentryClientFailureCallback(p3)
 		end
 	end
 end
 
-function Module:sendErrorReport(ErrorReport, Log): boolean
-	-- upvalues: IsDevelopmentModeModule (copy), ConstantsModule (copy), SentryReporterUtilityModule (copy), FFlagLuaAppSentryReportIxpLayersAsFeatureFlagsModule (copy), BuildIxpFeatureFlagsContextModule (copy), SentryReportBreadcrumbs (copy), latestBreadcrumbs (copy)
+function SentryReporterModule:sendErrorReport(ErrorReport, Log): boolean
+	-- upvalues: IsDevelopmentModeModule (copy), ConstantsModule (copy), SentryReporterUtilityModule (copy), FFlagLuaAppSentryReportIxpLayersAsFeatureFlagsModule (copy), BuildIxpFeatureFlagsContextModule (copy), SentryReportBreadcrumbs (copy)
 	if not self._isEnabled then
 		return false
 	end
@@ -246,9 +246,9 @@ function Module:sendErrorReport(ErrorReport, Log): boolean
 	local Stacktrace = nil
 	
 	if ParseThreadsToSentryResult and ParseThreadsToSentryResult.values then
-		for _, Value in ipairs(ParseThreadsToSentryResult.values) do
-			if Value.main == true or Value.crashed == true then
-				Stacktrace = Value.stacktrace
+		for _, value in ipairs(ParseThreadsToSentryResult.values) do
+			if value.main == true or value.crashed == true then
+				Stacktrace = value.stacktrace
 				break
 			end
 		end
@@ -257,7 +257,18 @@ function Module:sendErrorReport(ErrorReport, Log): boolean
 	
 	if SentryReportBreadcrumbs and ErrorReport.breadcrumbs and #ErrorReport.breadcrumbs > 0 then
 		local Breadcrumbs = ErrorReport.breadcrumbs
-		v1 = latestBreadcrumbs(Breadcrumbs)
+		local CountBreadcrumbs = #Breadcrumbs
+		
+		if CountBreadcrumbs <= 100 then
+			v1 = Breadcrumbs
+		else
+			local List = {}
+			
+			for i = CountBreadcrumbs - 100 + 1, CountBreadcrumbs do
+				table.insert(List, Breadcrumbs[i])
+			end
+			v1 = List
+		end
 	end
 	if self._shouldLogDevelopmentInfo then
 		print("[Sentry] Report Context:", ParseErrorToContextResult)
@@ -270,21 +281,23 @@ function Module:sendErrorReport(ErrorReport, Log): boolean
 		type = "LuaError",
 		message = Message,
 		stacktrace = Stacktrace
-	}, Level, ParseErrorToContextResult, ParseThreadsToSentryResult, function(p1, p2, p3)
+	}, Level, ParseErrorToContextResult, ParseThreadsToSentryResult, function(p2, p3, p4)
 		-- upvalues: self (copy), Log (copy)
-		self:_handleSentryExceptionCallback(p1, p2, p3, Log)
+		self:_handleSentryExceptionCallback(p2, p3, p4, Log)
 	end, v1, ErrorReport.timestamp, ErrorReport.tags)
 	
 	return true
 end
 
-function Module:_sendLogToReport(_, p1)
-	if type(p1) == "string" and #p1 ~= 0 then
+function SentryReporterModule:_sendLogToReport(_, p2)
+	if type(p2) == "string" and #p2 ~= 0 then
 		pcall(function() end)
+		
+		return
 	end
 end
 
-function Module:_generateLog()
+function SentryReporterModule:_generateLog()
 	if self._generateLogMethod ~= nil and self._logIntervalInSeconds < tick() - self._lastLogTime then
 		self._lastLogTime = tick()
 		local Success, Result = pcall(function()
@@ -299,14 +312,13 @@ function Module:_generateLog()
 	return nil
 end
 
-function Module:_generateErrorReport(p1, p2, StackDetails, p3, Level)
+function SentryReporterModule:_generateErrorReport(p2, p3, StackDetails, p4, Level)
 	-- upvalues: CryoModule (copy), ErrorReportModule (copy)
 	local FromDetailsResult = nil
 	if type(StackDetails) == "table" then
-		local StackDetails1 = if Level == nil then StackDetails else CryoModule.Dictionary.join(StackDetails, { level = Level })
-		FromDetailsResult = ErrorReportModule.fromDetails(StackDetails1)
+		FromDetailsResult = ErrorReportModule.fromDetails(if Level == nil then StackDetails else CryoModule.Dictionary.join(StackDetails, { level = Level }))
 	else
-		FromDetailsResult = ErrorReportModule.fromMessageAndStack(p1, p2, Level)
+		FromDetailsResult = ErrorReportModule.fromMessageAndStack(p2, p3, Level)
 		
 		if type(StackDetails) == "string" then
 			FromDetailsResult:addAnnotations({ stackDetails = StackDetails })
@@ -314,8 +326,8 @@ function Module:_generateErrorReport(p1, p2, StackDetails, p3, Level)
 	end
 	FromDetailsResult.timestamp = os.time()
 	
-	if p3 ~= nil then
-		FromDetailsResult:addCustomMetadata(p3)
+	if p4 ~= nil then
+		FromDetailsResult:addCustomMetadata(p4)
 	end
 	FromDetailsResult:addAttributes(self._sharedAttributes)
 	
@@ -328,35 +340,41 @@ function Module:_generateErrorReport(p1, p2, StackDetails, p3, Level)
 	return FromDetailsResult, (self:_generateLog())
 end
 
-function Module:reportErrorImmediately(p1, p2, StackDetails, p3, Level)
+function SentryReporterModule:reportErrorImmediately(p2, p3, StackDetails, p4, Level)
 	if self._isEnabled then
-		local ErrorReport, ErrorReport2 = self:_generateErrorReport(p1, p2, StackDetails, p3, Level)
+		local ErrorReport, ErrorReport2 = self:_generateErrorReport(p2, p3, StackDetails, p4, Level)
 		self:sendErrorReport(ErrorReport, ErrorReport2)
+		
+		return
 	end
 end
 
-function Module._getQueueForLevel(p1, p2)
+function SentryReporterModule:_getQueueForLevel(p2)
 	-- upvalues: ConstantsModule (copy)
-	return if p1._errorLevelQueue == nil or (p2 or ConstantsModule.DEFAULT_ERROR_LEVEL) ~= "error" then p1._debugLevelQueue else p1._errorLevelQueue
+	if self._errorLevelQueue == nil or (p2 or ConstantsModule.DEFAULT_ERROR_LEVEL) ~= "error" then
+		return self._debugLevelQueue
+	else
+		return self._errorLevelQueue
+	end
 end
 
-function Module:reportErrorDeferred(p1, p2, StackDetails, p3, Level)
+function SentryReporterModule:reportErrorDeferred(p2, p3, StackDetails, p4, Level)
 	if not self._isEnabled then return end
-	local Formatted = string.format("%s | %s", p1 or "", p2 or "")
+	local Formatted = string.format("%s | %s", p2 or "", p3 or "")
 	local QueueForLevel = self:_getQueueForLevel(Level)
-	local Config = { errorReport = nil, log = nil }
+	local config = { errorReport = nil, log = nil }
 	
 	if not QueueForLevel:hasError(Formatted) then
-		local ErrorReport, ErrorReport2 = self:_generateErrorReport(p1, p2, StackDetails, p3, Level)
-		Config = { errorReport = ErrorReport, log = ErrorReport2 }
+		local ErrorReport, ErrorReport2 = self:_generateErrorReport(p2, p3, StackDetails, p4, Level)
+		config = { errorReport = ErrorReport, log = ErrorReport2 }
 	end
 	if self._errorQueuedCallback ~= nil then
 		self._errorQueuedCallback()
 	end
-	QueueForLevel:addError(Formatted, Config)
+	QueueForLevel:addError(Formatted, config)
 end
 
-function Module:reportAllErrors()
+function SentryReporterModule:reportAllErrors()
 	if self._debugLevelQueue ~= nil then
 		self._debugLevelQueue:reportAllErrors()
 	end
@@ -365,7 +383,7 @@ function Module:reportAllErrors()
 	end
 end
 
-function Module:stop()
+function SentryReporterModule:stop()
 	self._isEnabled = false
 	
 	if self._debugLevelQueue ~= nil then
@@ -377,9 +395,9 @@ function Module:stop()
 	end
 end
 
-function Module:updateSharedAttributes(p1)
+function SentryReporterModule:updateSharedAttributes(p2)
 	-- upvalues: CryoModule (copy), IAttributesFunction (copy), IsDevelopmentModeModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(self._sharedAttributes, p1)
+	local JoinResult = CryoModule.Dictionary.join(self._sharedAttributes, p2)
 	local IAttributesResult, IAttributesResult2 = IAttributesFunction(JoinResult)
 	
 	if not IAttributesResult then
@@ -389,17 +407,17 @@ function Module:updateSharedAttributes(p1)
 	self._sharedAttributes = JoinResult
 end
 
-function Module:setTag(p1, p2)
-	self._sentryClient:set_tag(p1, p2)
+function SentryReporterModule:setTag(p2, p3)
+	self._sentryClient:set_tag(p2, p3)
 end
 
-function Module:setUser(p1)
-	self._sentryClient:set_user(p1)
+function SentryReporterModule:setUser(p2)
+	self._sentryClient:set_user(p2)
 end
 
-function Module:updateSharedAnnotations(p1)
+function SentryReporterModule:updateSharedAnnotations(p2)
 	-- upvalues: CryoModule (copy), IAnnotationsFunction (copy), IsDevelopmentModeModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(self._sharedAnnotations, p1)
+	local JoinResult = CryoModule.Dictionary.join(self._sharedAnnotations, p2)
 	local IAnnotationsResult, IAnnotationsResult2 = IAnnotationsFunction(JoinResult)
 	
 	if not IAnnotationsResult then
@@ -409,4 +427,4 @@ function Module:updateSharedAnnotations(p1)
 	self._sharedAnnotations = JoinResult
 end
 
-return Module
+return SentryReporterModule

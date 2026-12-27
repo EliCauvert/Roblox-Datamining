@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Parent = AvatarExperienceAnalytics.Parent
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.UnifiedEventEnums)
@@ -24,17 +21,17 @@ return function(List, p1, p2)
 	local Text1 = UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemType"
 	local v1 = nil
 	
-	for i, Value in List do
+	for i, value in List do
 		v1 = nil
 		
-		for _, Value1 in SelectionList do
-			if tostring(Value1[Text]) == tostring(Value.itemId) and tostring(Value1[Text1]) == tostring(Value.itemType) then
-				v1 = Value1
+		for _, value1 in SelectionList do
+			if tostring(value1[Text]) == tostring(value.itemId) and tostring(value1[Text1]) == tostring(value.itemType) then
+				v1 = value1
 				break
 			end
 		end
 		local FieldsToSendFromInstanceAttributes = UnifiedEventLoggingUtilsModule.getFieldsToSendFromInstanceAttributes(v1)
-		local JoinResult = CryoModule.Dictionary.join(FieldsToSendFromInstanceAttributes, Value)
+		local JoinResult = CryoModule.Dictionary.join(FieldsToSendFromInstanceAttributes, value)
 		local JoinResult1 = CryoModule.Dictionary.join(JoinResult, {
 			surface = if FFlagAXUnifiedEventStrictPayloads and FFlagAXFixSearchPurchaseSurface and FieldsToSendFromInstanceAttributes.surface ~= nil then FieldsToSendFromInstanceAttributes.surface elseif FFlagAXFixSearchPurchaseSurface and JoinResult.surface ~= nil then JoinResult.surface else p1
 		})

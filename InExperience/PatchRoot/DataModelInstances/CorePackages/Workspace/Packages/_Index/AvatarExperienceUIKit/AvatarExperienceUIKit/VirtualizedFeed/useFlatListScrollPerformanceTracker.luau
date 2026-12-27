@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local CreateScrollIntervalPerformanceTrackerFunction = require(Parent.IntervalPerformanceTracker).createScrollIntervalPerformanceTracker
 
-local function getNativeScrollingFrame(p1) --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	local Current = p1.current
 	
 	if Current == nil then
@@ -18,14 +15,22 @@ local function getNativeScrollingFrame(p1) --[[ Line: 23 | Recovered 1 call inli
 end
 
 return function(p1, p2, p3)
-	-- upvalues: ReactModule (copy), CreateScrollIntervalPerformanceTrackerFunction (copy), getNativeScrollingFrame (copy)
+	-- upvalues: ReactModule (copy), CreateScrollIntervalPerformanceTrackerFunction (copy)
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), p2 (copy), CreateScrollIntervalPerformanceTrackerFunction (upval), getNativeScrollingFrame (upval)
+		-- upvalues: p1 (copy), p2 (copy), CreateScrollIntervalPerformanceTrackerFunction (upval)
 		if p1 == nil then return end
-		local NativeScrollingFrame = getNativeScrollingFrame(p2)
-		if NativeScrollingFrame == nil then return end
-		local ScrollIntervalPerformanceTracker = CreateScrollIntervalPerformanceTrackerFunction(p1, NativeScrollingFrame)
-		local Connection = NativeScrollingFrame:GetPropertyChangedSignal("CanvasPosition"):Connect(ScrollIntervalPerformanceTracker.onScrollTick)
+		local Current = p2.current
+		local Current1 = nil
+		
+		if Current == nil then
+			Current1 = nil
+		else
+			local NativeScrollRef = Current:getNativeScrollRef()
+			Current1 = if NativeScrollRef == nil or NativeScrollRef._nativeRef == nil then nil else NativeScrollRef._nativeRef.current
+		end
+		if Current1 == nil then return end
+		local ScrollIntervalPerformanceTracker = CreateScrollIntervalPerformanceTrackerFunction(p1, Current1)
+		local Connection = Current1:GetPropertyChangedSignal("CanvasPosition"):Connect(ScrollIntervalPerformanceTracker.onScrollTick)
 		
 		return function()
 			-- upvalues: Connection (copy), ScrollIntervalPerformanceTracker (copy)

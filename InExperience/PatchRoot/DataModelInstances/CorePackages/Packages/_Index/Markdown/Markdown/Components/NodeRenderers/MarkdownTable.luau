@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local Parent = Markdown.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -13,7 +10,7 @@ local TableAlignmentModule = require(Markdown.Enums.TableAlignment)
 local _ = require(Markdown.Types)
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Map = {
+local config = {
 	[TableAlignmentModule.Left] = Enum.HorizontalAlignment.Left,
 	[TableAlignmentModule.Center] = Enum.HorizontalAlignment.Center,
 	[TableAlignmentModule.Right] = Enum.HorizontalAlignment.Right
@@ -54,7 +51,7 @@ end
 local function TableRow(p1)
 	-- upvalues: ReactModule (copy), View (copy), TableDivider (copy), renderTableRowCells (copy)
 	local Node = p1.node
-	local IsTableHeader = Node.name == "TABLE_HEADER"
+	local IsTABLEHEADER = Node.name == "TABLE_HEADER"
 	local IsIndexMatch = Node.index == p1.context.tableRowCount
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.zero)
@@ -63,11 +60,11 @@ local function TableRow(p1)
 		UseStateResult2(Frame.AbsoluteSize)
 	end, {})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: IsTableHeader (copy), UseRefResult (copy), UseStateResult2 (copy)
-		if IsTableHeader and UseRefResult.current then
+		-- upvalues: IsTABLEHEADER (copy), UseRefResult (copy), UseStateResult2 (copy)
+		if IsTABLEHEADER and UseRefResult.current then
 			UseStateResult2(UseRefResult.current.AbsoluteSize)
 		end
-	end, { IsTableHeader })
+	end, { IsTABLEHEADER })
 	
 	return ReactModule.createElement(View, {
 		tag = "auto-xy col items-stretch",
@@ -75,7 +72,7 @@ local function TableRow(p1)
 	}, {
 		Divider = if Node.index > 1 then ReactModule.createElement(TableDivider, { LayoutOrder = 1, isVertical = false }) else nil,
 		Content = ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 2 }, {
-			Background = if IsTableHeader then ReactModule.createElement(View, {
+			Background = if IsTABLEHEADER then ReactModule.createElement(View, {
 				ZIndex = 0,
 				tag = {
 					["bg-shift-100"] = true,
@@ -84,7 +81,7 @@ local function TableRow(p1)
 				},
 				Size = UDim2.fromOffset(UseStateResult.X, UseStateResult.Y)
 			}) else nil,
-			Cells = renderTableRowCells(Node, p1.context, UseRefResult, if IsTableHeader then UseResult else nil)
+			Cells = renderTableRowCells(Node, p1.context, UseRefResult, if IsTABLEHEADER then UseResult else nil)
 		})
 	})
 end
@@ -110,7 +107,7 @@ return {
 		})
 	end,
 	renderTableCell = function(p1, p2)
-		-- upvalues: ReactModule (copy), View (copy), RenderInlineModule (copy), Map (copy)
+		-- upvalues: ReactModule (copy), View (copy), RenderInlineModule (copy), config (copy)
 		local Index = p1.index or 1
 		local Alignment = p1.attributes and p1.attributes.alignment
 		local TableCellPadding = p2.tableCellPadding or { x = 0, y = 0, text = 0 }
@@ -132,7 +129,7 @@ return {
 					PaddingTop = UDim.new(0, TableCellPadding.text),
 					PaddingBottom = UDim.new(0, TableCellPadding.text)
 				}),
-				InlineLayout = RenderInlineModule(p1, p2, if Alignment then Map[Alignment] else nil)
+				InlineLayout = RenderInlineModule(p1, p2, if Alignment then config[Alignment] else nil)
 			})
 		})
 	end

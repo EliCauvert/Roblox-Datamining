@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-return {
+﻿return {
 	ScreenshotMusicDuration = 10,
 	RadialFillImage = "rbxasset://textures/ui/Controls/RadialFill.png",
 	AudioWaveform = {
@@ -12,7 +9,7 @@ return {
 		SegmentSelectorWidth = 150
 	},
 	SearchMusicCreatorDenylist = {},
-	BottomBarSizeConstraint = Vector2.new(400, math.huge),
+	BottomBarSizeConstraint = Vector2.new(400, 1e999),
 	TextOverlay = {
 		MinFontSize = 10,
 		MaxFontSize = 32,

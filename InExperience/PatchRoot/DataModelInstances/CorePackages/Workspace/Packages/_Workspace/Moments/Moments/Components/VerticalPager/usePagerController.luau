@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.5ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -137,6 +134,8 @@ return function(p1)
 					UseResult("Idle")
 				end
 			end)
+			
+			return
 		end
 	end, { ScrollingFrame, UseResult3, UseResult })
 	local UseResult5 = ReactModule.useCallback(function(p2, Current, p3)
@@ -149,7 +148,7 @@ return function(p1)
 		local OnTargetCommitted: (any, any, any) -> () = if ClampIndexResult == CurrentIndex or Current2 == nil then nil else Current2.onTargetCommitted
 		local OnUserStep: (any, any) -> () = if p3 and ClampIndexResult ~= CurrentIndex and Current2 ~= nil then Current2.onUserStep else nil
 		
-		local function commitTarget() --[[ Line: 269 | Recovered 3 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: OnTargetCommitted (copy), CurrentIndex (copy), ClampIndexResult (copy), Current1 (copy), OnUserStep (copy)
 			if OnTargetCommitted ~= nil then
 				OnTargetCommitted(CurrentIndex, ClampIndexResult, Current1.getItems(false)[ClampIndexResult])
@@ -163,21 +162,43 @@ return function(p1)
 		UseRefResult16.current = ClampIndexResult
 		
 		if UseRefResult1.current <= 0 then
-			commitTarget()
+			if OnTargetCommitted ~= nil then
+				OnTargetCommitted(CurrentIndex, ClampIndexResult, Current1.getItems(false)[ClampIndexResult])
+			end
+			if OnUserStep ~= nil then
+				OnUserStep(CurrentIndex, ClampIndexResult)
+			end
+			Current1.goToItem(ClampIndexResult)
+			
+			return
 		else
 			local OffsetForIndexResult = SnapMathModule.offsetForIndex(ClampIndexResult, UseRefResult2.current)
 			
 			if UseRefResult7.current then
-				commitTarget()
+				if OnTargetCommitted ~= nil then
+					OnTargetCommitted(CurrentIndex, ClampIndexResult, Current1.getItems(false)[ClampIndexResult])
+				end
+				if OnUserStep ~= nil then
+					OnUserStep(CurrentIndex, ClampIndexResult)
+				end
+				Current1.goToItem(ClampIndexResult)
 				UseResult3()
 				ScrollingFrame.CanvasPosition = Vector2.new(0, OffsetForIndexResult)
 				UseResult1(ClampIndexResult)
 				UseResult("Idle")
+				
+				return
 			else
 				if OnTargetCommitted ~= nil then
 					UseResult("Settling")
 				end
-				commitTarget()
+				if OnTargetCommitted ~= nil then
+					OnTargetCommitted(CurrentIndex, ClampIndexResult, Current1.getItems(false)[ClampIndexResult])
+				end
+				if OnUserStep ~= nil then
+					OnUserStep(CurrentIndex, ClampIndexResult)
+				end
+				Current1.goToItem(ClampIndexResult)
 				UseRefResult10.current = Current
 				UseResult4(OffsetForIndexResult)
 			end
@@ -243,13 +264,15 @@ return function(p1)
 		local NeighborForRemovalResult = SnapMathModule.neighborForRemoval(CurrentIndex, Count)
 		local Current2: number = UseRefResult1.current
 		
-		if not ScrollingFrame or Current2 <= 0 or UseRefResult7.current then
-			Current1.removeItem(Current)
-		else
+		if ScrollingFrame and Current2 > 0 and not UseRefResult7.current then
 			UseRefResult16.current = NeighborForRemovalResult
 			UseRefResult10.current = 0
 			UseResult4(SnapMathModule.offsetForIndex(NeighborForRemovalResult, UseRefResult2.current))
 			UseRefResult21.current = Current
+			
+			return
+		else
+			Current1.removeItem(Current)
 		end
 	end, { ScrollingFrame, UseResult4 })
 	ReactModule.useEffect(function()
@@ -285,23 +308,15 @@ return function(p1)
 					local Y = ScrollingFrame.CanvasPosition.Y
 					local CurrentIndex = UseRefResult.current.getCurrentIndex(false)
 					local ResolveSettleIndexResult = SnapMathModule.resolveSettleIndex(CurrentIndex, Y, Current, UseRefResult.current.getCount(false), ConstantsModule.WHEEL_PAGE_TURN_FRACTION, 1)
-					local Flag = false
 					
-					if ResolveSettleIndexResult == CurrentIndex then
-						local AbsoluteY = math.abs(Y - SnapMathModule.offsetForIndex(CurrentIndex, Current))
-						
-						if ConstantsModule.POSITION_THRESHOLD < AbsoluteY then
-							Flag = true
-						end
-					else
-						Flag = true
-					end
-					if Flag then
+					if ResolveSettleIndexResult ~= CurrentIndex or ConstantsModule.POSITION_THRESHOLD < math.abs(Y - SnapMathModule.offsetForIndex(CurrentIndex, Current)) then
 						UseResult5(ResolveSettleIndexResult, 0, true)
 					end
 				end
 				
 				task.delay(ConstantsModule.SETTLE_DEBOUNCE_SECONDS, runSettle)
+				
+				return
 			end
 		end)
 		
@@ -314,14 +329,14 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: ScrollingFrame (copy), Active (copy), PagerNavigationModule (upval), NativeScrollEnabled (copy), UseRefResult13 (copy), UserInputService (upval), FFlagMomentsEngagementToastSwipeModule (upval), PagerPressBlockersModule (upval), UseRefResult12 (copy), UseRefResult14 (copy), UseResult3 (copy), UseResult (copy), UseMemoResult2 (ref), ConstantsModule (upval), UseResult6 (copy), UseRefResult15 (copy), UseResult5 (copy), UseRefResult (copy)
 		if not ScrollingFrame or not Active then return end
-		local function isDragInput(Input): boolean --[[ Line: 492 | Recovered 1 call inlined by the compiler ]]
+		local function _(Input): boolean
 			return Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1
 		end
 		
 		local ShouldTrackDrag = PagerNavigationModule.shouldTrackDrag(true, NativeScrollEnabled)
 		UseRefResult13.current = {}
 		
-		local function isWithinFrame(p2): boolean
+		local _ = function(p2): boolean
 			-- upvalues: ScrollingFrame (copy)
 			local Position = p2.Position
 			local AbsolutePosition = ScrollingFrame.AbsolutePosition
@@ -331,18 +346,17 @@ return function(p1)
 		end
 		
 		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
-			-- upvalues: FFlagMomentsEngagementToastSwipeModule (upval), PagerPressBlockersModule (upval), ShouldTrackDrag (copy), UseRefResult13 (upval), ScrollingFrame (copy), UseRefResult12 (upval), UseRefResult14 (upval), UseResult3 (upval), UseResult (upval), UseMemoResult2 (upval), isDragInput (copy)
+			-- upvalues: FFlagMomentsEngagementToastSwipeModule (upval), PagerPressBlockersModule (upval), ShouldTrackDrag (copy), UseRefResult13 (upval), ScrollingFrame (copy), UseRefResult12 (upval), UseRefResult14 (upval), UseResult3 (upval), UseResult (upval), UseMemoResult2 (upval)
 			if FFlagMomentsEngagementToastSwipeModule and PagerPressBlockersModule.isBlocked(Input.Position) then return end
-			if ShouldTrackDrag and (isDragInput(Input) and not UseRefResult13.current[Input]) then
+			if ShouldTrackDrag and ((Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1) and not UseRefResult13.current[Input]) then
 				local Position = Input.Position
 				local AbsolutePosition = ScrollingFrame.AbsolutePosition
 				local AbsoluteSize = ScrollingFrame.AbsoluteSize
 				
 				if AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y)) then
-					local NoNextEntry = next(UseRefResult13.current) == nil
 					UseRefResult13.current[Input] = true
 					
-					if NoNextEntry then
+					if next(UseRefResult13.current) == nil then
 						UseRefResult12.current = true
 						UseRefResult14.current = ScrollingFrame.CanvasPosition.Y
 						UseResult3()
@@ -352,6 +366,7 @@ return function(p1)
 							UseMemoResult2.began(Input)
 						end
 					end
+					return
 				end
 			end
 		end)
@@ -368,27 +383,29 @@ return function(p1)
 			UseRefResult12.current = false
 			local Y: number = ScrollingFrame:GetScrollVelocity().Y
 			
-			if math.abs(ScrollingFrame.CanvasPosition.Y - UseRefResult14.current) > ConstantsModule.POSITION_THRESHOLD or not (math.abs(Y) < ConstantsModule.VELOCITY_THRESHOLD) then
+			if math.abs(ScrollingFrame.CanvasPosition.Y - UseRefResult14.current) > ConstantsModule.POSITION_THRESHOLD or math.abs(Y) >= ConstantsModule.VELOCITY_THRESHOLD then
 				UseResult6(Y)
+				
+				return
 			else
 				UseResult("Idle")
 			end
 		end)
 		local Connection = nil
 		
-		local function onWheel(A) --[[ Line: 590 | Recovered 1 call inlined by the compiler ]]
+		local _ = function(p2)
 			-- upvalues: PagerNavigationModule (upval), UseRefResult15 (upval), ConstantsModule (upval), UseResult5 (upval), UseRefResult (upval)
 			local ResolveWheelGestureResult, ResolveWheelGestureResult2 = PagerNavigationModule.resolveWheelGesture(os.clock(), UseRefResult15.current, ConstantsModule.WHEEL_COOLDOWN_SECONDS)
 			UseRefResult15.current = ResolveWheelGestureResult2
 			
 			if ResolveWheelGestureResult then
-				UseResult5(UseRefResult.current.getCurrentIndex(false) + A, 0, true)
+				UseResult5(UseRefResult.current.getCurrentIndex(false) + p2, 0, true)
 			end
 		end
 		
 		if not NativeScrollEnabled then
 			Connection = UserInputService.InputChanged:Connect(function(Input)
-				-- upvalues: ScrollingFrame (copy), PagerNavigationModule (upval), UseRefResult15 (upval), ConstantsModule (upval), UseResult5 (upval), UseRefResult (upval), onWheel (copy)
+				-- upvalues: ScrollingFrame (copy), PagerNavigationModule (upval), UseRefResult15 (upval), ConstantsModule (upval), UseResult5 (upval), UseRefResult (upval)
 				if Input.UserInputType == Enum.UserInputType.MouseWheel then
 					local Position = Input.Position
 					local AbsolutePosition = ScrollingFrame.AbsolutePosition
@@ -407,8 +424,14 @@ return function(p1)
 								return
 							end
 						elseif Z < 0 then
-							onWheel(1)
+							local ResolveWheelGestureResult1, ResolveWheelGestureResult2_1 = PagerNavigationModule.resolveWheelGesture(os.clock(), UseRefResult15.current, ConstantsModule.WHEEL_COOLDOWN_SECONDS)
+							UseRefResult15.current = ResolveWheelGestureResult2_1
+							
+							if ResolveWheelGestureResult1 then
+								UseResult5(UseRefResult.current.getCurrentIndex(false) + 1, 0, true)
+							end
 						end
+						return
 					end
 				end
 			end)

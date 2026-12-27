@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
@@ -16,11 +13,10 @@ end
 
 return function(TestComponent, Callback)
 	-- upvalues: RoactModule (copy), TestApp (copy), FoundationProvider (copy), HttpService (copy), CoreGui (copy), DumpInstanceTreeModule (copy)
-	local Element = RoactModule.createElement(TestApp, nil, {
-		FoundationProvider = RoactModule.createElement(FoundationProvider, { theme = "Dark" }, { TestComponent = TestComponent })
-	})
 	local TestAppName: string = ("TestApp-%s"):format(HttpService:GenerateGUID(false))
-	local MountResult = RoactModule.mount(Element, CoreGui, TestAppName)
+	local MountResult = RoactModule.mount(RoactModule.createElement(TestApp, nil, {
+		FoundationProvider = RoactModule.createElement(FoundationProvider, { theme = "Dark" }, { TestComponent = TestComponent })
+	}), CoreGui, TestAppName)
 	local TestComponentName: string = ("game.CoreGui.%s.TestComponent"):format(TestAppName)
 	local Success, Result = pcall(function()
 		-- upvalues: Callback (copy), TestComponentName (copy)

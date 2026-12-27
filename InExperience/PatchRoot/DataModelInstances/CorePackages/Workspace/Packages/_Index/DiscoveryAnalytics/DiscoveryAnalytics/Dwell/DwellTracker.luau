@@ -1,70 +1,73 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-return {
+﻿return {
 	new = function(p1)
-		local Tbl = {}
+		local Views = {}
 		local v1 = nil
 		
-		local function finish(View, Reason, NowResult, WallNowResult) --[[ Line: 33 | Recovered 2 calls inlined by the compiler ]]
-			View.maxGap = math.max(View.maxGap, NowResult - View.lastPresent)
+		local function _(View, Reason, p2, Timestamp)
+			View.maxGap = math.max(View.maxGap, p2 - View.lastPresent)
 			
 			return {
 				view = View,
-				timestamp = WallNowResult,
-				duration = NowResult - View.start,
+				timestamp = Timestamp,
+				duration = p2 - View.start,
 				reason = Reason
 			}
 		end
 		
 		return {
 			sample = function(Cells)
-				-- upvalues: p1 (copy), Tbl (copy), v1 (ref), finish (copy)
+				-- upvalues: p1 (copy), Views (copy), v1 (ref)
 				local NowResult = p1.now()
 				local WallNowResult = p1.wallNow()
-				local T = {}
+				local t = {}
 				local List = {}
 				local List1 = {}
 				
-				for i, Cell in Cells do
-					local Item = p1.getItem(Cell)
+				for i, cell in Cells do
+					local Item = p1.getItem(cell)
 					
 					if Item then
 						local IdentityResult = p1.identity(Item)
 						
-						if not T[IdentityResult] then
-							T[IdentityResult] = true
-							local Entry = Tbl[IdentityResult]
+						if not t[IdentityResult] then
+							t[IdentityResult] = true
+							local View = Views[IdentityResult]
 							
-							if Entry then
-								Entry.maxGap = math.max(Entry.maxGap, NowResult - Entry.lastPresent)
-								Entry.lastPresent = NowResult
-								Entry.count += 1
-								Entry.cell = Cell
+							if View then
+								View.maxGap = math.max(View.maxGap, NowResult - View.lastPresent)
+								View.lastPresent = NowResult
+								View.count += 1
+								View.cell = cell
 							else
-								local Data = {
+								local config = {
 									count = 1,
 									maxGap = 0,
 									item = Item,
-									cell = Cell,
+									cell = cell,
 									uuid = p1.newUuid(),
 									start = NowResult,
 									startTimestamp = WallNowResult,
 									precedingGap = if v1 then NowResult - v1 else -1,
 									lastPresent = NowResult
 								}
-								Tbl[IdentityResult] = Data
-								table.insert(List, Data)
+								Views[IdentityResult] = config
+								table.insert(List, config)
 							end
 						end
 					end
 				end
-				for i, Value in Tbl do
-					if not T[i] then
-						local Item = p1.getItem(Value.cell)
+				for i, view in Views do
+					if not t[i] then
+						local Item = p1.getItem(view.cell)
 						local IdentityChanged: string = if Item and p1.identity(Item) ~= i then "identityChanged" else "notVisible"
-						table.insert(List1, finish(Value, IdentityChanged, NowResult, WallNowResult))
-						Tbl[i] = nil
+						view.maxGap = math.max(view.maxGap, NowResult - view.lastPresent)
+						table.insert(List1, {
+							view = view,
+							timestamp = WallNowResult,
+							duration = NowResult - view.start,
+							reason = IdentityChanged
+						})
+						Views[i] = nil
 					end
 				end
 				v1 = NowResult
@@ -77,15 +80,21 @@ return {
 				end
 			end,
 			close = function(Reason)
-				-- upvalues: p1 (copy), Tbl (copy), v1 (ref), finish (copy)
+				-- upvalues: p1 (copy), Views (copy), v1 (ref)
 				local List = {}
 				local NowResult = p1.now()
 				local WallNowResult = p1.wallNow()
 				
-				for _, Value in Tbl do
-					table.insert(List, finish(Value, Reason, NowResult, WallNowResult))
+				for _, view in Views do
+					view.maxGap = math.max(view.maxGap, NowResult - view.lastPresent)
+					table.insert(List, {
+						view = view,
+						timestamp = WallNowResult,
+						duration = NowResult - view.start,
+						reason = Reason
+					})
 				end
-				table.clear(Tbl)
+				table.clear(Views)
 				v1 = nil
 				
 				if #List > 0 then

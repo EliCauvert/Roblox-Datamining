@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local CreateButtonsTimeModule = require(script.Parent.CreateButtonsTime)
+﻿local CreateButtonsTimeModule = require(script.Parent.CreateButtonsTime)
 
 return {
 	createHelpText = function(p1)

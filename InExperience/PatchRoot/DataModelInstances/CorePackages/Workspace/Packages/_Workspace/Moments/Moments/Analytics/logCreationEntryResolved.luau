@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local MomentsCommonModule = require(script:FindFirstAncestor("Moments").Parent.MomentsCommon)
+﻿local MomentsCommonModule = require(script:FindFirstAncestor("Moments").Parent.MomentsCommon)
 local FFlagMomentsCreationGalleryExitAnalytics = MomentsCommonModule.Flags.FFlagMomentsCreationGalleryExitAnalytics
 local Analytics = MomentsCommonModule.Analytics
 local Outcome = {
@@ -21,15 +18,15 @@ return {
 	end,
 	log = function(EntryOutcome, CreationSessionId, p1)
 		-- upvalues: FFlagMomentsCreationGalleryExitAnalytics (copy), Analytics (copy)
-		local Data = { entryOutcome = EntryOutcome }
+		local config = { entryOutcome = EntryOutcome }
 		
 		if CreationSessionId ~= nil then
-			Data.creationSessionId = CreationSessionId
+			config.creationSessionId = CreationSessionId
 		end
 		if FFlagMomentsCreationGalleryExitAnalytics and p1 ~= nil then
-			Data.eligibleCaptureCount = tostring(p1.eligible)
-			Data.totalCaptureCount = tostring(p1.total)
+			config.eligibleCaptureCount = tostring(p1.eligible)
+			config.totalCaptureCount = tostring(p1.total)
 		end
-		Analytics.fireAnalyticsEvent(Analytics.EventNames.MomentCreationEntryResolved, Data)
+		Analytics.fireAnalyticsEvent(Analytics.EventNames.MomentCreationEntryResolved, config)
 	end
 }

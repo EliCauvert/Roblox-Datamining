@@ -1,15 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
-local NavigationRoduxModule = require(Parent.NavigationRodux)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local NavigateBackFunction = NavigationRoduxModule.Thunks.NavigateBack
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local NavigateBackFunction = require(Parent.NavigationRodux).Thunks.NavigateBack
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local ShareQRTileModule = require(script.Parent.ShareQRTile)
 local UseSocialCarouselAnalyticsModule = require(SocialCarousel.Analytics.useSocialCarouselAnalytics)

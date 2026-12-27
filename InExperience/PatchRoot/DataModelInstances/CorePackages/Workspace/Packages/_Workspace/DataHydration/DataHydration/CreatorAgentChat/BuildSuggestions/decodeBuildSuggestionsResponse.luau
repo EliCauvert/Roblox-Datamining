@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local FFlagBuildFTUXChipInfiniteScroll = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildFTUXChipInfiniteScroll
+﻿local FFlagBuildFTUXChipInfiniteScroll = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildFTUXChipInfiniteScroll
 
 return function(p1)
 	-- upvalues: FFlagBuildFTUXChipInfiniteScroll (copy)
@@ -13,11 +10,11 @@ return function(p1)
 	end
 	local Chips1 = {}
 	
-	for _, Option in Options do
-		if typeof(Option) == "table" and typeof(Option.value) == "string" and Option.value ~= "" then
+	for _, option in Options do
+		if typeof(option) == "table" and typeof(option.value) == "string" and option.value ~= "" then
 			table.insert(Chips1, {
-				value = Option.value,
-				id = if typeof(Option.id) == "string" and Option.id ~= "" then Option.id else nil
+				value = option.value,
+				id = if typeof(option.id) == "string" and option.id ~= "" then option.id else nil
 			})
 		end
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local DependenciesModule = require(Squads.dependencies)
 local Parent = Squads.Parent
 local ReactModule = require(Parent.React)
@@ -78,12 +75,12 @@ return function(p1)
 			})
 		end
 		
-		for i, User in ipairs(p1.users) do
-			if User.partyStatus ~= SquadUserPartyStatusModule.Inactive then
-				if User.userId == Number then
-					table.insert(List, v30(0, User, User.partyStatus == SquadUserPartyStatusModule.Connecting))
+		for i, user in ipairs(p1.users) do
+			if user.partyStatus ~= SquadUserPartyStatusModule.Inactive then
+				if user.userId == Number then
+					table.insert(List, v30(0, user, user.partyStatus == SquadUserPartyStatusModule.Connecting))
 				else
-					table.insert(List, v30(i, User, User.partyStatus == SquadUserPartyStatusModule.Connecting))
+					table.insert(List, v30(i, user, user.partyStatus == SquadUserPartyStatusModule.Connecting))
 				end
 			end
 		end
@@ -97,27 +94,27 @@ return function(p1)
 		end
 		local Frames = {}
 		
-		for i = 1, UseMemoResult2 do
-			local T = {}
+		for i1 = 1, UseMemoResult2 do
+			local t = {}
 			
-			for i1 = 1, UseMemoResult3 do
-				local NewI = (i - 1) * UseMemoResult3 + i1
+			for i2 = 1, UseMemoResult3 do
+				local NewI = (i1 - 1) * UseMemoResult3 + i2
 				
 				if List[NewI] then
-					T["Card" .. NewI] = List[NewI]
+					t["Card" .. NewI] = List[NewI]
 				end
 			end
-			T.UIListLayout = ReactModule.createElement("UIListLayout", {
+			t.UIListLayout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal,
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				Padding = UDim.new(0, Medium)
 			})
-			Frames["Row" .. i] = ReactModule.createElement("Frame", {
+			Frames["Row" .. i1] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, UseMemoResult.Y),
-				LayoutOrder = i
-			}, T)
+				LayoutOrder = i1
+			}, t)
 		end
 		return Frames
 	end, {

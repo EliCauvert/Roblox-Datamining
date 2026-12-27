@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Http = script:FindFirstAncestor("Http")
+﻿local Http = script:FindFirstAncestor("Http")
 local UpdateFetchingStatus = require(Http.Actions).UpdateFetchingStatus
 local BatchUpdateFetchingStatusFunction = require(Http.Actions).BatchUpdateFetchingStatus
 
@@ -13,33 +10,54 @@ return function(p1)
 	
 	return function(Callback, p2)
 		-- upvalues: Flag (ref), Delay (copy), List (ref), BatchUpdateFetchingStatusFunction (upval), UpdateFetchingStatus (upval)
-		local function runBatchDispatcher() --[[ Line: 11 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: Flag (upval), Delay (upval), List (upval), p2 (copy), BatchUpdateFetchingStatusFunction (upval)
 			if not Flag then
 				Flag = true
 				task.delay(Delay, function()
 					-- upvalues: List (upval), Flag (upval), p2 (upval), BatchUpdateFetchingStatusFunction (upval)
-					local List1 = List
+					local v1 = List
 					List = {}
 					Flag = false
-					p2:dispatch(BatchUpdateFetchingStatusFunction(List1, true))
+					p2:dispatch(BatchUpdateFetchingStatusFunction(v1, true))
 				end)
+				
+				return
 			end
 		end
 		
 		return function(p3)
-			-- upvalues: UpdateFetchingStatus (upval), List (upval), Flag (upval), Delay (upval), p2 (copy), BatchUpdateFetchingStatusFunction (upval), Callback (copy), runBatchDispatcher (copy)
+			-- upvalues: UpdateFetchingStatus (upval), List (upval), Flag (upval), Delay (upval), p2 (copy), BatchUpdateFetchingStatusFunction (upval), Callback (copy)
 			if p3.type == UpdateFetchingStatus.name then
 				table.insert(List, p3)
-				runBatchDispatcher()
+				
+				if not Flag then
+					Flag = true
+					task.delay(Delay, function()
+						-- upvalues: List (upval), Flag (upval), p2 (upval), BatchUpdateFetchingStatusFunction (upval)
+						local v1 = List
+						List = {}
+						Flag = false
+						p2:dispatch(BatchUpdateFetchingStatusFunction(v1, true))
+					end)
+				end
 			else
 				if p3.type ~= BatchUpdateFetchingStatusFunction.name or p3.shouldImmediatelyDispatch then
 					return Callback(p3)
 				end
-				for _, FetchingStatus in pairs(p3.fetchingStatuses) do
-					table.insert(List, FetchingStatus)
+				for _, fetchingStatus in pairs(p3.fetchingStatuses) do
+					table.insert(List, fetchingStatus)
 				end
-				runBatchDispatcher()
+				if not Flag then
+					Flag = true
+					task.delay(Delay, function()
+						-- upvalues: List (upval), Flag (upval), p2 (upval), BatchUpdateFetchingStatusFunction (upval)
+						local v1 = List
+						List = {}
+						Flag = false
+						p2:dispatch(BatchUpdateFetchingStatusFunction(v1, true))
+					end)
+				end
 			end
 			return nil
 		end

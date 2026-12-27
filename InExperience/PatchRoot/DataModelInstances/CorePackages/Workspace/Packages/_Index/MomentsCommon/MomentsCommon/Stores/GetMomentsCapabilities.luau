@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+﻿local CreateMomentsCapabilitiesModule = require(script.createMomentsCapabilities)
 
-local SignalsModule = require(script:FindFirstAncestor("MomentsCommon").Parent.Signals)
-local CreateMomentsCapabilitiesModule = require(script.createMomentsCapabilities)
-
-return SignalsModule.createComputed(function(_)
+return require(script:FindFirstAncestor("MomentsCommon").Parent.Signals).createComputed(function(_)
 	-- upvalues: CreateMomentsCapabilitiesModule (copy)
 	return CreateMomentsCapabilitiesModule()
 end)

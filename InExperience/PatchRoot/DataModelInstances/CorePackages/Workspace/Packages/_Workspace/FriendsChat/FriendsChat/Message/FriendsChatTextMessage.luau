@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -15,20 +12,20 @@ local _ = require(script.Parent.MessageDisplayStore.useMessageDisplayStore)
 local FFlagFriendsChatMessageSendPerfTrackingModule = require(FriendsChat.Flags.FFlagFriendsChatMessageSendPerfTracking)
 local FFlagFriendsChatLazyMountMessageSkeletonModule = require(FriendsChat.Flags.FFlagFriendsChatLazyMountMessageSkeleton)
 
-local function fadeTransparency(TextStrokeTransparency: number, Alpha): number --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
-	return TextStrokeTransparency + Alpha * (1 - TextStrokeTransparency)
+local function _(p1: number, p2): number
+	return p1 + p2 * (1 - p1)
 end
 
-local function isSystemDisplay(p1): boolean --[[ Line: 66 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1): boolean
 	return p1 ~= nil and p1.displayStyle == "system"
 end
 
-local function displayWantsSkeleton(Display): boolean --[[ Line: 72 | Recovered 2 calls inlined by the compiler ]]
-	return Display ~= nil and (Display.skeletonWidth == "prefix" or Display.skeletonWidth == "full")
+local _ = function(p1): boolean
+	return p1 ~= nil and (p1.skeletonWidth == "prefix" or p1.skeletonWidth == "full")
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), NormalizeFontFaceFunction (copy), GetMessageTextSizeFunction (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagFriendsChatMessageSendPerfTrackingModule (copy), UseFinishChatWindowMessageRenderIntervalsFunction (copy), GetTextBoundsAsyncFunction (copy), FFlagFriendsChatLazyMountMessageSkeletonModule (copy), isSystemDisplay (copy), fadeTransparency (copy), displayWantsSkeleton (copy)
+	-- upvalues: FoundationModule (copy), NormalizeFontFaceFunction (copy), GetMessageTextSizeFunction (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagFriendsChatMessageSendPerfTrackingModule (copy), UseFinishChatWindowMessageRenderIntervalsFunction (copy), GetTextBoundsAsyncFunction (copy), FFlagFriendsChatLazyMountMessageSkeletonModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ChatWindowSettings = p1.chatWindowSettings
 	local NormalizeFontFaceResult = NormalizeFontFaceFunction((if ChatWindowSettings then ChatWindowSettings.FontFace else nil) or UseTokensResult.Typography.BodySmall.Font)
@@ -63,11 +60,7 @@ return ReactModule.memo(function(p1)
 	local GetMessageIdFromDisplayIdFunction = p1.getMessageIdFromDisplayId
 	local UseFinishChatWindowMessageRenderIntervalsResult = UseFinishChatWindowMessageRenderIntervalsFunction((ReactModule.useCallback(function()
 		-- upvalues: FFlagFriendsChatMessageSendPerfTrackingModule (upval), GetMessageIdFromDisplayIdFunction (copy), GetDisplayIdFunction (copy)
-		if FFlagFriendsChatMessageSendPerfTrackingModule and GetMessageIdFromDisplayIdFunction then
-			return GetMessageIdFromDisplayIdFunction(GetDisplayIdFunction(false))
-		else
-			return GetDisplayIdFunction(false)
-		end
+		return if FFlagFriendsChatMessageSendPerfTrackingModule and GetMessageIdFromDisplayIdFunction then GetMessageIdFromDisplayIdFunction(GetDisplayIdFunction(false)) else GetDisplayIdFunction(false)
 	end, { GetDisplayIdFunction, GetMessageIdFromDisplayIdFunction })))
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(p2)
@@ -103,6 +96,8 @@ return ReactModule.memo(function(p1)
 			
 			if not Flag and Vector ~= nil then
 				UseBindingResult2(UDim2.fromOffset(Vector.X, Vector.Y))
+				
+				return
 			end
 		end)
 		
@@ -114,21 +109,21 @@ return ReactModule.memo(function(p1)
 	local MapResult = UseSignalBindingResult:map(function(p2)
 		return if p2 == nil then "" elseif p2.skeletonWidth == "prefix" then `          {p2.content}` else p2.content
 	end)
-	local Data = {
+	local config = {
 		font = NormalizeFontFaceResult,
 		textSize = MessageTextSize,
 		textColor = TextColor3
 	}
-	local Data1 = {
+	local config1 = {
 		font = _Font,
 		textSize = Largest,
 		textColor = MutedColor3
 	}
 	local MapResult1 = UseSignalBindingResult:map(function(p2)
-		-- upvalues: Data1 (copy), Data (copy), isSystemDisplay (upval)
-		local IsSystemDisplay: boolean = isSystemDisplay(p2)
+		-- upvalues: config1 (copy), config (copy)
+		local IsSystem: boolean = p2 ~= nil and p2.displayStyle == "system"
 		
-		return if IsSystemDisplay then Data1 else Data
+		return if IsSystem then config1 else config
 	end)
 	local MapResult2 = MapResult1:map(function(p2)
 		return p2.font
@@ -140,20 +135,19 @@ return ReactModule.memo(function(p1)
 		return p2.textColor
 	end)
 	local MapResult5 = TextTransparency:map(function(p2): number
-		-- upvalues: TextStrokeTransparency (copy), fadeTransparency (upval)
-		return fadeTransparency(TextStrokeTransparency, p2)
+		-- upvalues: TextStrokeTransparency (copy)
+		return TextStrokeTransparency + p2 * (1 - TextStrokeTransparency)
 	end)
 	local MapResult6 = ReactModule.joinBindings({
 		display = UseSignalBindingResult,
 		textTransparency = TextTransparency
 	}):map(function(p2): boolean
-		-- upvalues: displayWantsSkeleton (upval)
 		if p2.textTransparency >= 0.9 then
 			return false
 		else
 			local Display = p2.display
 			
-			return displayWantsSkeleton(Display)
+			return Display ~= nil and (Display.skeletonWidth == "prefix" or Display.skeletonWidth == "full")
 		end
 	end)
 	local MapResult7 = ReactModule.joinBindings({
@@ -162,22 +156,18 @@ return ReactModule.memo(function(p1)
 	}):map(function(p2)
 		local Display = p2.display
 		
-		if Display == nil or Display.skeletonWidth ~= "full" then
-			return p2.placeholder
-		else
-			return UDim2.new(1, 0, 0, p2.placeholder.Y.Offset)
-		end
+		return if Display == nil or Display.skeletonWidth ~= "full" then p2.placeholder else UDim2.new(1, 0, 0, p2.placeholder.Y.Offset)
 	end)
 	local MapResult8 = UseSignalBindingResult:map(function(p2): boolean
 		return p2 ~= nil
 	end)
 	local NoFFlagFriendsChatLazyMountMessageSkeletonModule = not FFlagFriendsChatLazyMountMessageSkeletonModule or SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), UseMemoResult1 (copy), displayWantsSkeleton (upval)
+		-- upvalues: SignalsModule (upval), UseMemoResult1 (copy)
 		return SignalsModule.createComputed(function(p2): boolean
-			-- upvalues: UseMemoResult1 (upval), displayWantsSkeleton (upval)
+			-- upvalues: UseMemoResult1 (upval)
 			local UseMemoResultResult = UseMemoResult1(p2)
 			
-			return displayWantsSkeleton(UseMemoResultResult)
+			return UseMemoResultResult ~= nil and (UseMemoResultResult.skeletonWidth == "prefix" or UseMemoResultResult.skeletonWidth == "full")
 		end)
 	end, { UseMemoResult1 })))
 	

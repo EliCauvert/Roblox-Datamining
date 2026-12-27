@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.9ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -102,32 +99,28 @@ function ExtendResult.render(p1)
 	local IAPExperienceRobuxUpsellTextBuyRobuxQuestionWithWarning: string = if p1.props.isLuobu then "IAPExperience.RobuxUpsell.Text.BuyRobuxQuestionWithWarning" else "IAPExperience.RobuxUpsell.Text.BuyRobuxQuestion"
 	local IAPExperienceRobuxUpsellTextVNGDisclosureTerms: string = if p1.props.isVng then "IAPExperience.RobuxUpsell.Text.VNGDisclosureTerms" else "IAPExperience.RobuxUpsell.Text.DisclosureTerms"
 	
-	if SharedFlagsModule.FFlagLowCogsBannerExperiment then
-		return RoactModule.createElement(LocalizationProvider, {
-			localization = Localization.new(LocalizationService.RobloxLocaleId)
-		}, { Alert = p1:renderNewAlert() })
-	else
-		return RoactModule.createElement(MultiTextLocalizerModule, {
-			keys = {
-				InsufficientFundsTitle = {
-					key = "IAPExperience.RobuxUpsell.Title.InsufficientFunds"
-				},
-				BuyRobuxQuestion = {
-					key = IAPExperienceRobuxUpsellTextBuyRobuxQuestionWithWarning
-				},
-				DisclosurePayment = { key = "IAPExperience.RobuxUpsell.Text.DisclosurePayment" },
-				DisclosureTerms = { key = IAPExperienceRobuxUpsellTextVNGDisclosureTerms },
-				RemainingBalance = { key = "IAPExperience.RobuxUpsell.Text.RemainingBalance" },
-				BuyRobuxButton = { key = "IAPExperience.RobuxUpsell.Action.BuyRobux" },
-				ButtonCancel = { key = "IAPExperience.RobuxUpsell.Action.Cancel" },
-				LoadingText = { key = "IAPExperience.RobuxUpsell.Text.Loading" }
+	return if SharedFlagsModule.FFlagLowCogsBannerExperiment then RoactModule.createElement(LocalizationProvider, {
+		localization = Localization.new(LocalizationService.RobloxLocaleId)
+	}, { Alert = p1:renderNewAlert() }) else RoactModule.createElement(MultiTextLocalizerModule, {
+		keys = {
+			InsufficientFundsTitle = {
+				key = "IAPExperience.RobuxUpsell.Title.InsufficientFunds"
 			},
-			render = function(p2)
-				-- upvalues: p1 (copy)
-				return p1:renderAlert(p2)
-			end
-		})
-	end
+			BuyRobuxQuestion = {
+				key = IAPExperienceRobuxUpsellTextBuyRobuxQuestionWithWarning
+			},
+			DisclosurePayment = { key = "IAPExperience.RobuxUpsell.Text.DisclosurePayment" },
+			DisclosureTerms = { key = IAPExperienceRobuxUpsellTextVNGDisclosureTerms },
+			RemainingBalance = { key = "IAPExperience.RobuxUpsell.Text.RemainingBalance" },
+			BuyRobuxButton = { key = "IAPExperience.RobuxUpsell.Action.BuyRobux" },
+			ButtonCancel = { key = "IAPExperience.RobuxUpsell.Action.Cancel" },
+			LoadingText = { key = "IAPExperience.RobuxUpsell.Text.Loading" }
+		},
+		render = function(p2)
+			-- upvalues: p1 (copy)
+			return p1:renderAlert(p2)
+		end
+	})
 end
 
 function ExtendResult.renderAlert(p1, p2)
@@ -472,56 +465,52 @@ function ExtendResult.renderFooterExperiment(p1, p2, Text, Text1)
 	local _Font = p2.Font
 	local Flint = Colors.Flint
 	
-	if Text == "" then
-		return nil
-	else
-		return RoactModule.createElement(FitFrameVertical, {
+	return if Text == "" then nil else RoactModule.createElement(FitFrameVertical, {
+		BackgroundTransparency = 1,
+		width = UDim.new(1, 0),
+		margin = { top = 0, bottom = -24, left = -24, right = -24 },
+		[RoactModule.Ref] = p1.footerRef,
+		[RoactModule.Change.AbsoluteSize] = p1.changeFooterSize
+	}, {
+		Banner = RoactModule.createElement("ImageLabel", {
 			BackgroundTransparency = 1,
-			width = UDim.new(1, 0),
-			margin = { top = 0, bottom = -24, left = -24, right = -24 },
-			[RoactModule.Ref] = p1.footerRef,
-			[RoactModule.Change.AbsoluteSize] = p1.changeFooterSize
+			LayoutOrder = 2,
+			Image = "rbxasset://textures/ui/BottomRoundedRect8px.png",
+			ImageColor3 = Color3.fromRGB(239, 215, 140),
+			Size = UDim2.new(1, 0, 0, 40),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			ScaleType = Enum.ScaleType.Slice,
+			SliceCenter = Rect.new(8, 0, 24, 16)
 		}, {
-			Banner = RoactModule.createElement("ImageLabel", {
-				BackgroundTransparency = 1,
+			BannerContent = RoactModule.createElement(FitFrameVertical, {
 				LayoutOrder = 2,
-				Image = "rbxasset://textures/ui/BottomRoundedRect8px.png",
-				ImageColor3 = Color3.fromRGB(239, 215, 140),
-				Size = UDim2.new(1, 0, 0, 40),
-				AutomaticSize = Enum.AutomaticSize.Y,
-				ScaleType = Enum.ScaleType.Slice,
-				SliceCenter = Rect.new(8, 0, 24, 16)
+				BackgroundTransparency = 1,
+				width = UDim.new(1, 0),
+				margin = { top = 12, bottom = 0, left = 0, right = 0 },
+				FillDirection = Enum.FillDirection.Horizontal,
+				HorizontalAlignment = Enum.HorizontalAlignment.Center,
+				VerticalAlignment = Enum.VerticalAlignment.Center
 			}, {
-				BannerContent = RoactModule.createElement(FitFrameVertical, {
-					LayoutOrder = 2,
+				BonusBefore = RoactModule.createElement("TextLabel", {
+					LayoutOrder = 1,
 					BackgroundTransparency = 1,
-					width = UDim.new(1, 0),
-					margin = { top = 12, bottom = 0, left = 0, right = 0 },
-					FillDirection = Enum.FillDirection.Horizontal,
-					HorizontalAlignment = Enum.HorizontalAlignment.Center,
-					VerticalAlignment = Enum.VerticalAlignment.Center
-				}, {
-					BonusBefore = RoactModule.createElement("TextLabel", {
-						LayoutOrder = 1,
-						BackgroundTransparency = 1,
-						RichText = true,
-						TextWrap = true,
-						AutomaticSize = Enum.AutomaticSize.XY,
-						FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.CaptionSmall.Font),
-						Text = Text,
-						TextSize = _Font.BaseSize * _Font.Footer.RelativeSize,
-						TextColor3 = Flint
-					}),
-					InfoIcon = if FFlagLowCogsBannerInfoIconModule then InfoIconWithTooltipModule({
-						layoutOrder = 2,
-						text = Text1,
-						color = Flint,
-						eventActivated = p1.bonusBannerInfoIconStateChange
-					}) else nil
-				})
+					RichText = true,
+					TextWrap = true,
+					AutomaticSize = Enum.AutomaticSize.XY,
+					FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.CaptionSmall.Font),
+					Text = Text,
+					TextSize = _Font.BaseSize * _Font.Footer.RelativeSize,
+					TextColor3 = Flint
+				}),
+				InfoIcon = if FFlagLowCogsBannerInfoIconModule then InfoIconWithTooltipModule({
+					layoutOrder = 2,
+					text = Text1,
+					color = Flint,
+					eventActivated = p1.bonusBannerInfoIconStateChange
+				}) else nil
 			})
 		})
-	end
+	})
 end
 
 return ExtendResult

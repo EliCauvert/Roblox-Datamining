@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -37,14 +34,13 @@ return function(p1)
 	local TriggerOnCloseFunction = UseTransferStoreModuleResult.triggerOnClose
 	local SelectedAmount = UseTransferStoreModuleResult.getSelectedAmount(false)
 	local TransferRetryOrigin = UseTransferStoreModuleResult.getTransferRetryOrigin(false)
-	local InGame = if UseTransferStoreModuleResult.getTransferOrigination(false) == TransferOriginationModule.InExperience then SurfaceContext.InGame else SurfaceContext.InApp
 	local FreeTransfersExhausted = UseTransferStoreModuleResult.getFreeTransfersExhausted(false)
 	local FreeTransfersExhaustedTitle = if FFlagCurrencyTransferNoFreeTransfersRemainingUpsellModule and FreeTransfersExhausted then UseLocalizationResult.FreeTransfersExhaustedTitle else UseLocalizationResult.UpsellSubscriptionTitle or ""
 	local TransferClientSessionId = UseTransferStoreModuleResult.getTransferClientSessionId(false)
-	local Data = {
+	local config = {
 		purchaseUIOptions = { title = FreeTransfersExhaustedTitle },
 		surfaceName = SurfaceName.RobuxTransferUpsell,
-		surfaceContext = InGame,
+		surfaceContext = if UseTransferStoreModuleResult.getTransferOrigination(false) == TransferOriginationModule.InExperience then SurfaceContext.InGame else SurfaceContext.InApp,
 		analyticsContext = if SharedFlagsModule.FFlagEnableRobuxTransferFlowEventIngest and TransferClientSessionId ~= "" then {
 			clientSessionId = {
 				clientSessionIdType = RobloxSubscriptionPurchaseAppModule.PurchaseClientSessionIdType.CurrencyTransferSessionId,
@@ -53,7 +49,7 @@ return function(p1)
 		} else nil
 	}
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), TriggerOnCloseFunction (copy), LogCurrencyTransferCounterModule (upval), UseTransferStoreModuleResult (copy), CurrencyTransferTelemetryModule (upval), SharedFlagsModule (upval), LogRobuxTransferFlowEventModule (upval), RobuxTransferFlowEventNameModule (upval), PromptStateModule (upval), GetCounterUserIdModule (upval), Direction (copy), InExpAmpWizardController (upval), AccessResponseEnum (upval), TransferRetryOrigin (copy), TransferRetryOriginModule (upval), AcceptTransferModule (upval), InitiateTransferModule (upval), ProcessTransferModule (upval), SelectedAmount (copy), TransferDirectionModule (upval), Data (copy), AmpWizardTransferConstantsModule (upval)
+		-- upvalues: p1 (copy), TriggerOnCloseFunction (copy), LogCurrencyTransferCounterModule (upval), UseTransferStoreModuleResult (copy), CurrencyTransferTelemetryModule (upval), SharedFlagsModule (upval), LogRobuxTransferFlowEventModule (upval), RobuxTransferFlowEventNameModule (upval), PromptStateModule (upval), GetCounterUserIdModule (upval), Direction (copy), InExpAmpWizardController (upval), AccessResponseEnum (upval), TransferRetryOrigin (copy), TransferRetryOriginModule (upval), AcceptTransferModule (upval), InitiateTransferModule (upval), ProcessTransferModule (upval), SelectedAmount (copy), TransferDirectionModule (upval), config (copy), AmpWizardTransferConstantsModule (upval)
 		if not p1.ampFeatureCheck then
 			TriggerOnCloseFunction()
 			
@@ -97,8 +93,12 @@ return function(p1)
 				end
 				if Direction == TransferDirectionModule.Receive then
 					AcceptTransferModule(UseTransferStoreModuleResult)
+					
+					return
 				else
 					ProcessTransferModule(UseTransferStoreModuleResult, SelectedAmount or 0)
+					
+					return
 				end
 			else
 				LogCurrencyTransferCounterModule(UseTransferStoreModuleResult, CurrencyTransferTelemetryModule.CurrencyTransferSubscriptionUpsellWizardResultDeniedCounter, { recourseSurface = "subscription" })
@@ -108,7 +108,7 @@ return function(p1)
 				end
 				TriggerOnCloseFunction()
 			end
-		end, Data, AmpWizardTransferConstantsModule.ENTRY_POINT_EVENT_CTX, if CounterUserIdModule then {
+		end, config, AmpWizardTransferConstantsModule.ENTRY_POINT_EVENT_CTX, if CounterUserIdModule then {
 			{
 				name = "targetUser",
 				type = "UserId",

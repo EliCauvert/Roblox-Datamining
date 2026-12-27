@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
-local T = {}
+local t = {}
 local NewButtons = {}
 local ScreenGui = nil
 local Frame = nil
-local Map = {
+local config = {
 	[1] = UDim2.new(0, 123, 0, 70),
 	[2] = UDim2.new(0, 30, 0, 60),
 	[3] = UDim2.new(0, 180, 0, 160),
@@ -18,7 +15,7 @@ local Map = {
 	[6] = UDim2.new(0, 185, 0, 260),
 	[7] = UDim2.new(0, 216, 0, 65)
 }
-local CountMap = #Map
+local CountConfig = #config
 game:GetService("ContentProvider"):Preload("https://www.roblox.com/asset/?id=97166756")
 game:GetService("ContentProvider"):Preload("https://www.roblox.com/asset/?id=97166444")
 local _ = game:GetService("CorePackages")
@@ -43,14 +40,14 @@ function createContextActionGui()
 		Frame.Name = "ContextButtonFrame"
 		Frame.Parent = ScreenGui
 		
-		local function Callback() --[[ Line: 69 | Recovered 1 call inlined by the compiler ]]
+		local function Callback()
 			-- upvalues: Frame (upval), UserInputService (upval), GuiService (upval)
 			Frame.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and GuiService.TouchControlsEnabled
 		end
 		
 		GuiService:GetPropertyChangedSignal("TouchControlsEnabled"):Connect(Callback)
 		UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(Callback)
-		Callback()
+		Frame.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and GuiService.TouchControlsEnabled
 	end
 end
 
@@ -135,6 +132,8 @@ function createNewButton(p1, p2)
 			Input = nil
 			Flag = false
 			contextActionButtonUp(ContextActionButton, Input1, p1)
+			
+			return
 		elseif Input1.UserInputState == Enum.UserInputState.Change then
 			Flag = true
 		end
@@ -144,6 +143,8 @@ function createNewButton(p1, p2)
 		if Input1.UserInputType ~= Enum.UserInputType.Touch then return end
 		if Input == Input1 then
 			contextActionButtonMoved(ContextActionButton, Input1, p1)
+			
+			return
 		end
 	end)
 	local ActionIcon = Instance.new("ImageLabel")
@@ -176,7 +177,7 @@ function createNewButton(p1, p2)
 end
 
 function createButton(Text, p1)
-	-- upvalues: NewButtons (copy), CountMap (copy), T (copy), Map (copy), Frame (ref), ScreenGui (ref), PlayerGui (copy)
+	-- upvalues: NewButtons (copy), CountConfig (copy), t (copy), config (copy), Frame (ref), ScreenGui (ref), PlayerGui (copy)
 	local v1: number? = nil
 	
 	for i = 1, #NewButtons do
@@ -189,15 +190,15 @@ function createButton(Text, p1)
 	if not v1 then
 		v1 = #NewButtons + 1
 	end
-	if CountMap < v1 then
+	if CountConfig < v1 then
 		warn("Maximum of 7 allowed touch buttons, new touch button not created for " .. Text .. ".")
 		
 		return
 	end
 	local NewButton = createNewButton(Text, p1)
 	NewButtons[v1] = NewButton
-	T[Text].button = NewButton
-	NewButton.Position = Map[v1]
+	t[Text].button = NewButton
+	NewButton.Position = config[v1]
 	NewButton.Parent = Frame
 	
 	if ScreenGui and ScreenGui.Parent == nil then
@@ -210,9 +211,9 @@ function createButton(Text, p1)
 end
 
 function removeAction(Key)
-	-- upvalues: T (copy), NewButtons (copy)
-	if not T[Key] then return end
-	local Button = T[Key].button
+	-- upvalues: t (copy), NewButtons (copy)
+	if not t[Key] then return end
+	local Button = t[Key].button
 	
 	if Button then
 		Button.Parent = nil
@@ -226,15 +227,15 @@ function removeAction(Key)
 		end
 		Button:Destroy()
 	end
-	T[Key] = nil
+	t[Key] = nil
 end
 
 function addAction(Key, p2, p3)
-	-- upvalues: T (copy)
-	if T[Key] then
+	-- upvalues: t (copy)
+	if t[Key] then
 		removeAction(Key)
 	end
-	T[Key] = { p3 }
+	t[Key] = { p3 }
 	
 	if p2 then
 		createContextActionGui()
@@ -243,9 +244,9 @@ function addAction(Key, p2, p3)
 end
 
 ContextActionService.BoundActionChanged:connect(function(ActionChanged, ChangeName, ChangeTable)
-	-- upvalues: T (copy)
-	if T[ActionChanged] and ChangeTable then
-		local Button = T[ActionChanged].button
+	-- upvalues: t (copy)
+	if t[ActionChanged] and ChangeTable then
+		local Button = t[ActionChanged].button
 		local Change = ChangeTable[ChangeName]
 		
 		if not Change and (ChangeName == "image" or ChangeName == "title" or ChangeName == "description") then
@@ -276,16 +277,16 @@ ContextActionService.BoundActionRemoved:connect(function(ActionRemoved, _)
 	removeAction(ActionRemoved)
 end)
 ContextActionService.GetActionButtonEvent:connect(function(ActionName)
-	-- upvalues: T (copy), ContextActionService (copy)
-	if T[ActionName] then
-		ContextActionService:FireActionButtonFoundSignal(ActionName, T[ActionName].button)
+	-- upvalues: t (copy), ContextActionService (copy)
+	if t[ActionName] then
+		ContextActionService:FireActionButtonFoundSignal(ActionName, t[ActionName].button)
 	end
 end)
 
-for i, Value in pairs((ContextActionService:GetAllBoundActionInfo())) do
-	addAction(i, Value.createTouchButton, Value)
+for i, value in pairs((ContextActionService:GetAllBoundActionInfo())) do
+	addAction(i, value.createTouchButton, value)
 	
-	if T[i] and T[i].button then
-		ContextActionService:FireActionButtonFoundSignal(i, T[i].button)
+	if t[i] and t[i].button then
+		ContextActionService:FireActionButtonFoundSignal(i, t[i].button)
 	end
 end

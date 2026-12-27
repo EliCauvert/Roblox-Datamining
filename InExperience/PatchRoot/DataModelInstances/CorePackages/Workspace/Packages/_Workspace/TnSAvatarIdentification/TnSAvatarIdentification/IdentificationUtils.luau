@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local GetFFlagReportAnythingFixConvexHullCalculationModule = require(script:FindFirstAncestor("TnSAvatarIdentification").Flags.GetFFlagReportAnythingFixConvexHullCalculation)
+﻿local GetFFlagReportAnythingFixConvexHullCalculationModule = require(script:FindFirstAncestor("TnSAvatarIdentification").Flags.GetFFlagReportAnythingFixConvexHullCalculation)
 local CoreGui = game:GetService("CoreGui")
 
 local function getViewportInfo()
@@ -39,18 +36,17 @@ local function getViewportInfo()
 end
 
 local _Vector2 = Vector2.new(0, 0)
-local _Vector2_1 = Vector2.new(math.huge, math.huge)
+local _Vector2_1 = Vector2.new(1e999, 1e999)
 
-local function v5(Vector): boolean --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
+local function _(Vector): boolean
 	return Vector.Y < 0 or (Vector.Y > 1 or (Vector.X < 0 or Vector.X > 1))
 end
 
 function worldToFullViewportPointNormalized(Position, Camera: Camera, ViewportInfo)
-	-- upvalues: v5 (copy)
 	local ViewportPosition, _ = Camera:WorldToViewportPoint(Position)
 	local _Vector2 = Vector2.new((ViewportPosition.X + ViewportInfo.insets.left) / ViewportInfo.width, (ViewportPosition.Y + ViewportInfo.insets.top) / ViewportInfo.height)
 	
-	return _Vector2, ViewportPosition.Z, not v5(_Vector2) and ViewportPosition.Z > 0
+	return _Vector2, ViewportPosition.Z, not (_Vector2.Y < 0 or (_Vector2.Y > 1 or (_Vector2.X < 0 or _Vector2.X > 1))) and ViewportPosition.Z > 0
 end
 
 function getViewportCorners(List, p1, p2)
@@ -59,9 +55,9 @@ function getViewportCorners(List, p1, p2)
 	local MaxResult = _Vector2
 	local Count = 0
 	
-	for _, Value in ipairs(List) do
+	for _, value in ipairs(List) do
 		assert(p2, "getViewportCorners requires viewportInfo")
-		local WorldToFullViewportPointNormalizedResult, _, WorldToFullViewportPointNormalizedResult3 = worldToFullViewportPointNormalized(Value, p1, p2)
+		local WorldToFullViewportPointNormalizedResult, _, WorldToFullViewportPointNormalizedResult3 = worldToFullViewportPointNormalized(value, p1, p2)
 		
 		if not WorldToFullViewportPointNormalizedResult3 then
 			WorldToFullViewportPointNormalizedResult = Vector2.new(math.clamp(WorldToFullViewportPointNormalizedResult.X, 0, 1), (math.clamp(WorldToFullViewportPointNormalizedResult.Y, 0, 1)))

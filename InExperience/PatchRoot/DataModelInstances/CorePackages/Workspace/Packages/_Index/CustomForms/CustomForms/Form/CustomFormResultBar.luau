@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script:FindFirstAncestor("CustomForms").Parent
+﻿local Parent = script:FindFirstAncestor("CustomForms").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local ReactOtterModule = require(Parent.ReactOtter)
-local Config = { dampingRatio = 1, frequency = 2.5 }
+local config = { dampingRatio = 1, frequency = 2.5 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), UseLocalizationFunction (copy), ReactOtterModule (copy), ReactModule (copy), Config (copy)
+	-- upvalues: FoundationModule (copy), UseLocalizationFunction (copy), ReactOtterModule (copy), ReactModule (copy), config (copy)
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -21,8 +18,8 @@ return ReactModule.memo(function(p1)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	local IsIsSelected = p1.isSelected == true
 	ReactModule.useEffect(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReducedMotion (copy), ReactOtterModule (upval), p1 (copy), Config (upval)
-		UseAnimatedBindingResult2(if ReducedMotion then ReactOtterModule.instant(p1.percentage) else ReactOtterModule.spring(p1.percentage, Config))
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReducedMotion (copy), ReactOtterModule (upval), p1 (copy), config (upval)
+		UseAnimatedBindingResult2(if ReducedMotion then ReactOtterModule.instant(p1.percentage) else ReactOtterModule.spring(p1.percentage, config))
 	end, { p1.percentage, ReducedMotion })
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -36,8 +33,8 @@ return ReactModule.memo(function(p1)
 	}, {
 		Fill = ReactModule.createElement(FoundationModule.View, {
 			ZIndex = 1,
-			Size = UseAnimatedBindingResult:map(function(A: number): UDim2
-				return UDim2.fromScale(math.clamp(A / 100, 0, 1), 1)
+			Size = UseAnimatedBindingResult:map(function(p2: number): UDim2
+				return UDim2.fromScale(math.clamp(p2 / 100, 0, 1), 1)
 			end),
 			tag = {
 				["radius-medium"] = true,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local SocialCommonModule = require(Parent.SocialCommon)
 local CryoModule = require(Parent.Cryo)
@@ -23,13 +20,13 @@ local FFlagProfilePlatformRefreshActionsRespectPoliciesModule = require(ProfileP
 local FFlagProfilePlatformGracefulVisibilityModule = require(ProfilePlatform.Flags.FFlagProfilePlatformGracefulVisibility)
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local FFlagLuaProfileWebParity = require(Parent.SharedFlags).FFlagLuaProfileWebParity
-local Map = {
+local config = {
 	[SocialCommonModule.Enums.ContextualInfoTypes.MutualFriends] = EnumsModule.ContextualTypes.MutualFriends,
 	[SocialCommonModule.Enums.ContextualInfoTypes.Frequents] = EnumsModule.ContextualTypes.PlayedTogether
 }
 
 return function(OffNetworkFriendRequest, p1)
-	-- upvalues: FFlagLuaProfileWebParity (copy), FFlagProfilePlatformEnableVRModule (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), BuildUserActionsComponentModule (copy), GetSupportedActionsForProfileTypeModule (copy), EnumsModule (copy), CryoModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), SocialCommonModule (copy), Map (copy), FFlagProfilePlatformEnableFavoriteExperiencesModule (copy), FFlagProfilePlatformEnableInventory (copy), FFlagProfilePlatformEnableStore (copy), FFlagExperiencesOnProfile (copy), FFlagEnableProfileCompletion (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), FFlagProfilePlatformGracefulVisibilityModule (copy), FFlagProfilePlatformEnableMomentsModule (copy), FFlagProfilePlatformSeededPymk (copy)
+	-- upvalues: FFlagLuaProfileWebParity (copy), FFlagProfilePlatformEnableVRModule (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), BuildUserActionsComponentModule (copy), GetSupportedActionsForProfileTypeModule (copy), EnumsModule (copy), CryoModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), SocialCommonModule (copy), config (copy), FFlagProfilePlatformEnableFavoriteExperiencesModule (copy), FFlagProfilePlatformEnableInventory (copy), FFlagProfilePlatformEnableStore (copy), FFlagExperiencesOnProfile (copy), FFlagEnableProfileCompletion (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), FFlagProfilePlatformGracefulVisibilityModule (copy), FFlagProfilePlatformEnableMomentsModule (copy), FFlagProfilePlatformSeededPymk (copy)
 	local Inverted: boolean = FFlagLuaProfileWebParity and not (p1 and p1.isInExperienceProfile)
 	local List = nil
 	
@@ -37,7 +34,7 @@ return function(OffNetworkFriendRequest, p1)
 		List = {
 			{
 				component = EnumsModule.Components.UserProfileHeader,
-				context = Map[OffNetworkFriendRequest]
+				context = config[OffNetworkFriendRequest]
 			},
 			{ component = EnumsModule.Components.SocialLinks },
 			{ component = EnumsModule.Components.About },

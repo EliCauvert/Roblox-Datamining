@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local ReactModule = require(Parent.React)
@@ -28,19 +25,19 @@ return ReactModule.memo(function(p1)
 	ArgCheckModule.assert(p1.collectionIndex ~= nil, "collectionIndex id must exist")
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		-- upvalues: SduiConfigReducerModule (upval), p1 (copy)
-		local T = {}
+		local t = {}
 		local PersonalizationEntry = p2.Personalization[SduiConfigReducerModule.key][p1.appPage]
 		
 		if PersonalizationEntry then
-			for _, ItemCollection in PersonalizationEntry.itemCollections do
-				if tostring(p1.collectionId) == tostring(ItemCollection.sduiConfig.analyticsData.collectionId) then
-					T.feedItemData = ItemCollection
+			for _, itemCollection in PersonalizationEntry.itemCollections do
+				if tostring(p1.collectionId) == tostring(itemCollection.sduiConfig.analyticsData.collectionId) then
+					t.feedItemData = itemCollection
 					break
 				end
 			end
-			T.templates = PersonalizationEntry.rootConfig and PersonalizationEntry.rootConfig.templates or nil
+			t.templates = PersonalizationEntry.rootConfig and PersonalizationEntry.rootConfig.templates or nil
 		end
-		return T
+		return t
 	end, TutilsModule.shallowEqual)
 	local UseCollectionLayoutConfigResult = if FFlagLuaAppLayoutParamsInContext then UseCollectionLayoutConfigFunction(p1.contentFrame, 0) else nil
 	local UseSduiContextModuleResult = UseSduiContextModule({
@@ -146,7 +143,7 @@ return ReactModule.memo(function(p1)
 					layoutOverrides = if FFlagLuaAppLayoutParamsInContext then nil else {
 						sideMargin = 0,
 						fractionalItemAmount = 0,
-						overrideLoadMoreThreshold = math.huge
+						overrideLoadMoreThreshold = 1e999
 					},
 					impressionsTag = p1.impressionsTag,
 					setLogImpressions = p1.setLogImpressions,

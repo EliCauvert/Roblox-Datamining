@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -87,7 +84,7 @@ end
 function InviteFriendsPage.render(p1)
 	-- upvalues: Roact (copy), PageNavigationWatcherModule (copy), RootedConnectionModule (copy), FocusHandlerModule (copy), GetFFlagIGMGamepadSelectionHistoryModule (copy), GuiService (copy), PageModule (copy)
 	local State = p1.state
-	local Data = {
+	local config = {
 		Watcher = Roact.createElement(PageNavigationWatcherModule, {
 			desiredPage = "InviteFriends",
 			onNavigateTo = function()
@@ -98,17 +95,17 @@ function InviteFriendsPage.render(p1)
 	}
 	
 	if State.loadingFriends then
-		Data.Loading = p1:renderLoadingPage()
+		config.Loading = p1:renderLoadingPage()
 	elseif State.loadingFriendsError then
-		Data.ErrorLoading = p1:renderError()
+		config.ErrorLoading = p1:renderError()
 	elseif #State.friends == 0 then
-		Data.NoFriends = p1:renderNoFriends()
+		config.NoFriends = p1:renderNoFriends()
 	else
-		Data.FriendsList = p1:renderFriends()
+		config.FriendsList = p1:renderFriends()
 	end
 	return Roact.createElement(RootedConnectionModule, {
 		render = function(p2)
-			-- upvalues: Roact (upval), FocusHandlerModule (upval), GetFFlagIGMGamepadSelectionHistoryModule (upval), p1 (copy), State (copy), GuiService (upval), PageModule (upval), Data (copy)
+			-- upvalues: Roact (upval), FocusHandlerModule (upval), GetFFlagIGMGamepadSelectionHistoryModule (upval), p1 (copy), State (copy), GuiService (upval), PageModule (upval), config (copy)
 			return Roact.createElement(FocusHandlerModule, {
 				shouldForgetPreviousSelection = GetFFlagIGMGamepadSelectionHistoryModule() and p1.props.menuPage ~= "InviteFriends" or nil,
 				isFocused = p1.props.canCaptureFocus and (State.loadingFriends and p2),
@@ -121,7 +118,7 @@ function InviteFriendsPage.render(p1)
 					pageTitle = p1.props.pageTitle,
 					buttonRef = p1.backButtonRef,
 					NextSelectionDown = p1.searchBoxRef
-				}, Data)
+				}, config)
 			})
 		end
 	})
@@ -149,10 +146,10 @@ function InviteFriendsPage.loadFriends(p1)
 				
 				return
 			end
-			local T = {}
+			local t = {}
 			while true do
 				for _, Player in ipairs(Result:GetCurrentPage()) do
-					T[#T + 1] = {
+					t[#t + 1] = {
 						itemRef = nil,
 						IsOnline = Player.IsOnline,
 						Id = Player.Id,
@@ -166,7 +163,7 @@ function InviteFriendsPage.loadFriends(p1)
 					Result:AdvanceToNextPageAsync()
 				end) then continue end
 			end
-			Callback((Cryo.List.sort(T, sortFriends)))
+			Callback((Cryo.List.sort(t, sortFriends)))
 		end)()
 	end):andThen(function(Result)
 		-- upvalues: p1 (copy)

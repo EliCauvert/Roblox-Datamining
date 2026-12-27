@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -24,13 +21,13 @@ return {
 			
 			return
 		end
-		for PartName, Value in MeasureMeshManifold do
+		for PartName, value in MeasureMeshManifold do
 			if PartName ~= "measurement_score" then
-				if Value == nil or Value.score == nil then
+				if value == nil or value.score == nil then
 					p1:warn(ErrorSourceStringsModule.Keys.AQSWarn_MissingData, { measureName = "Measure_Mesh_Manifold" })
 					break
 				end
-				if tonumber(Value.score) ~= 100 then
+				if tonumber(value.score) ~= 100 then
 					p1:warn(ErrorSourceStringsModule.Keys.AQSWarn_MeshManifold, { partName = PartName })
 				end
 			end

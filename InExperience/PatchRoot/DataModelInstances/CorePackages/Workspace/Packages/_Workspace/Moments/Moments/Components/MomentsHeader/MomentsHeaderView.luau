@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local HeaderBar = require(Parent.UIBlox).App.Bar.HeaderBar
 local Chip = FoundationModule.Chip
@@ -21,7 +17,7 @@ local InputSize = FoundationModule.Enums.InputSize
 local PlusLarge = BuilderIconsModule.Icon.PlusLarge
 local ChevronLargeLeft = BuilderIconsModule.Icon.ChevronLargeLeft
 local CirclePerson = BuilderIconsModule.Icon.CirclePerson
-local GradientBackdrop = MomentsCommonModule.Components.GradientBackdrop
+local GradientBackdrop = require(Parent.MomentsCommon).Components.GradientBackdrop
 local FlyoutLeftHeader = require(Parent.FlyoutSidePanel).Components.FlyoutLeftHeader
 local FlyoutSidePanelIXP = require(Parent.SharedExperimentDefinition).FlyoutSidePanelIXP
 local CreationMenuContainerModule = require(Moments.Components.CreationMenuContainer)
@@ -35,15 +31,15 @@ local function renderFeedTypeChips(FeedTypeChips)
 	-- upvalues: ReactModule (copy), Chip (copy), ChipSize (copy), ChipVariant (copy), View (copy)
 	local Elements = {}
 	
-	for LayoutOrder, FeedTypeChip in FeedTypeChips do
-		Elements[`Chip_{FeedTypeChip.id}`] = ReactModule.createElement(Chip, {
+	for LayoutOrder, feedTypeChip in FeedTypeChips do
+		Elements[`Chip_{feedTypeChip.id}`] = ReactModule.createElement(Chip, {
 			LayoutOrder = LayoutOrder,
-			text = FeedTypeChip.text,
-			isChecked = FeedTypeChip.isChecked,
-			onActivated = FeedTypeChip.onActivated,
+			text = feedTypeChip.text,
+			isChecked = feedTypeChip.isChecked,
+			onActivated = feedTypeChip.onActivated,
 			size = ChipSize.Medium,
 			variant = ChipVariant.Standard,
-			testId = `--moments-header--feed-chip--{FeedTypeChip.id}`
+			testId = `--moments-header--feed-chip--{feedTypeChip.id}`
 		})
 	end
 	return ReactModule.createElement(View, {
@@ -53,7 +49,7 @@ local function renderFeedTypeChips(FeedTypeChips)
 	}, Elements)
 end
 
-local function renderAction(Str, Icon, OnActivated, LayoutOrder)
+local function renderAction(p1, Icon, OnActivated, LayoutOrder)
 	-- upvalues: ReactModule (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy)
 	return ReactModule.createElement(IconButton, {
 		isCircular = true,
@@ -63,25 +59,21 @@ local function renderAction(Str, Icon, OnActivated, LayoutOrder)
 		onActivated = OnActivated,
 		variant = ButtonVariant.Utility,
 		size = InputSize.Medium,
-		testId = `--moments-header--actions--{Str}`
+		testId = `--moments-header--actions--{p1}`
 	})
 end
 
 local function renderCreateAction(p1, LayoutOrder)
 	-- upvalues: ReactModule (copy), CreationMenuContainerModule (copy), ButtonVariant (copy), renderAction (copy), PlusLarge (copy)
-	if p1.onCreateAvatarMomentPressed == nil then
-		return renderAction("create", PlusLarge, p1.onCreateMomentButtonPressed, LayoutOrder)
-	else
-		return ReactModule.createElement(CreationMenuContainerModule, {
-			testId = "--moments-menu-creation",
-			buttonTestId = "--moments-header--actions--create",
-			layoutOrder = LayoutOrder,
-			buttonVariant = ButtonVariant.Utility,
-			onCreateFromCaptures = p1.onCreateMomentButtonPressed,
-			onCreateFromAvatar = p1.onCreateAvatarMomentPressed,
-			onTriggerActivated = if p1.showFtuxTooltip then p1.onFtuxTooltipClosed else nil
-		})
-	end
+	return if p1.onCreateAvatarMomentPressed == nil then renderAction("create", PlusLarge, p1.onCreateMomentButtonPressed, LayoutOrder) else ReactModule.createElement(CreationMenuContainerModule, {
+		testId = "--moments-menu-creation",
+		buttonTestId = "--moments-header--actions--create",
+		layoutOrder = LayoutOrder,
+		buttonVariant = ButtonVariant.Utility,
+		onCreateFromCaptures = p1.onCreateMomentButtonPressed,
+		onCreateFromAvatar = p1.onCreateAvatarMomentPressed,
+		onTriggerActivated = if p1.showFtuxTooltip then p1.onFtuxTooltipClosed else nil
+	})
 end
 
 return function(p1)
@@ -97,10 +89,10 @@ return function(p1)
 		end
 		
 		if p1.showInteractiveButtons and p1.showNavigationMenu then
-			local T = {}
+			local t = {}
 			
 			if p1.showCreateButton then
-				T.CreateMomentButton = if FFlagMomentsCreateAvatarPosts then renderCreateAction(p1, 1) else ReactModule.createElement(IconButton, {
+				t.CreateMomentButton = if FFlagMomentsCreateAvatarPosts then renderCreateAction(p1, 1) else ReactModule.createElement(IconButton, {
 					LayoutOrder = 1,
 					isCircular = true,
 					Selectable = true,
@@ -111,7 +103,7 @@ return function(p1)
 					size = InputSize.Medium
 				})
 			end
-			T.NavigationMenu = ReactModule.createElement(NavigationMenuModule, {
+			t.NavigationMenu = ReactModule.createElement(NavigationMenuModule, {
 				layoutOrder = 2,
 				buttonTestId = "--moments-header--actions--more",
 				buttonVariant = ButtonVariant.Utility,
@@ -120,8 +112,8 @@ return function(p1)
 			})
 			
 			RenderRight = function()
-				-- upvalues: ReactModule (upval), View (upval), T (copy)
-				return ReactModule.createElement(View, { tag = "row align-y-center gap-xsmall auto-xy" }, T)
+				-- upvalues: ReactModule (upval), View (upval), t (copy)
+				return ReactModule.createElement(View, { tag = "row align-y-center gap-xsmall auto-xy" }, t)
 			end
 		elseif p1.showInteractiveButtons and p1.showCreateButton then
 			RenderRight = function()
@@ -147,22 +139,18 @@ return function(p1)
 		
 		RenderLeft = function()
 			-- upvalues: IsFlyoutSidePanelEnabled1 (copy), ReactModule (upval), FlyoutLeftHeader (upval), p1 (copy), IsFlyoutSidePanelEnabled (copy), FlyoutSidePanelIXP (upval), View (upval), Text (upval)
-			if IsFlyoutSidePanelEnabled1 then
-				return ReactModule.createElement(FlyoutLeftHeader, {
-					isRobloxLogoEnabled = false,
-					titleText = p1.title,
-					isFlyoutEntrypointEnabled = IsFlyoutSidePanelEnabled,
-					isAlternateEntryPointEnabled = FlyoutSidePanelIXP.isAlternateEntryPointEnabled()
+			return if IsFlyoutSidePanelEnabled1 then ReactModule.createElement(FlyoutLeftHeader, {
+				isRobloxLogoEnabled = false,
+				titleText = p1.title,
+				isFlyoutEntrypointEnabled = IsFlyoutSidePanelEnabled,
+				isAlternateEntryPointEnabled = FlyoutSidePanelIXP.isAlternateEntryPointEnabled()
+			}) else ReactModule.createElement(View, { tag = "row align-x-left align-y-center auto-xy" }, {
+				Title = ReactModule.createElement(Text, {
+					tag = "auto-xy text-heading-large",
+					Text = p1.title,
+					textStyle = p1.titleTextStyle
 				})
-			else
-				return ReactModule.createElement(View, { tag = "row align-x-left align-y-center auto-xy" }, {
-					Title = ReactModule.createElement(Text, {
-						tag = "auto-xy text-heading-large",
-						Text = p1.title,
-						textStyle = p1.titleTextStyle
-					})
-				})
-			end
+			})
 		end
 		
 		local Element = if FFlagMomentsSearchInterfaceModule and p1.onSearch ~= nil then ReactModule.createElement(IconButton, {
@@ -236,7 +224,7 @@ return function(p1)
 			return renderAction("close", "icons/navigation/close_small", p1.onClose, 1)
 		end
 	end
-	local Data = {
+	local config = {
 		HeaderContent = ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y",
 			testId = "--moments-header-content",
@@ -274,7 +262,7 @@ return function(p1)
 	}
 	
 	if p1.showTopScrim then
-		Data.GradientScrim = ReactModule.createElement(GradientBackdrop, {
+		config.GradientScrim = ReactModule.createElement(GradientBackdrop, {
 			startingTransparency = 0.4,
 			endingTransparency = 1,
 			rotation = 90,
@@ -289,5 +277,5 @@ return function(p1)
 		testId = "--moments-header-root",
 		LayoutOrder = p1.layoutOrder,
 		ZIndex = ConstantsModule.DisplayOrder.FeedTopBar
-	}, Data)
+	}, config)
 end

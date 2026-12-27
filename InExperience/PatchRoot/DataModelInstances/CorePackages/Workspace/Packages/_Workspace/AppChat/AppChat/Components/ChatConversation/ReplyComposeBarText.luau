@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
-local Config = { layoutOrder = 2, userText = "", contentText = "" }
+local config = { layoutOrder = 2, userText = "", contentText = "" }
 
 function ReplyComposeBarText(p1)
-	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy), View (copy), Text (copy)
-	local UnionResult = CryoModule.Dictionary.union(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), View (copy), Text (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	
 	return ReactModule.createElement(View, {
 		tag = "col fill auto-y align-x-left clip",

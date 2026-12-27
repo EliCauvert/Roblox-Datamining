@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local MessageBusService = game:GetService("MessageBusService")
 local FFlagMomentsPostOutcomeShareAnalyticsModule = require(Moments.Flags.FFlagMomentsPostOutcomeShareAnalytics)
 local ToastNotificationsMessageId = MessageBusService:GetMessageId("ToastNotifications", "MomentPostOutcomeShare")
@@ -12,15 +9,15 @@ return function(p1)
 	local Callback = nil
 	
 	if FFlagMomentsPostOutcomeShareAnalyticsModule then
-		local T = {}
-		v1 = T
+		local t = {}
+		v1 = t
 		local SendrPostOutcomeToastModule = require(Moments.Components.PostFeedback.PostOutcome.sendrPostOutcomeToast)
 		Callback = SendrPostOutcomeToastModule.listen(function(p2)
-			-- upvalues: SendrPostOutcomeToastModule (copy), T (copy)
+			-- upvalues: SendrPostOutcomeToastModule (copy), t (copy)
 			local ParseResult = SendrPostOutcomeToastModule.parse(p2)
 			
 			if ParseResult ~= nil and ParseResult.feedItemId ~= nil then
-				T[string.lower(ParseResult.feedItemId)] = {
+				t[string.lower(ParseResult.feedItemId)] = {
 					notificationId = p2.notificationId,
 					correlationId = ParseResult.correlationId
 				}
@@ -44,6 +41,8 @@ return function(p1)
 				correlationId = if v2 == nil then nil else v2.correlationId,
 				universeId = if p1.getUniverseId == nil then nil else p1.getUniverseId()
 			})
+			
+			return
 		else
 			ShareMomentFromDeepLinkModule({
 				feedItemId = if type(FeedItemId) == "string" then FeedItemId else nil,

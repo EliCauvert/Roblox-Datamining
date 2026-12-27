@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local UrlBuilderModule = require(Parent.UrlBuilder)
@@ -14,14 +11,14 @@ local AsPromiseFunction = HttpClientModule.asPromise
 
 return function(p1, p2)
 	-- upvalues: UrlBase (copy), FFlagBuildWithGroups (copy), FetchFunction (copy), WithCsrfRetryModule (copy), HttpClientModule (copy), AsPromiseFunction (copy), UrlBuilderModule (copy)
-	local p3 = p2 or {}
-	local BaseUrl = p3.baseUrl or UrlBase.APIS
+	local P1 = p2 or {}
+	local BaseUrl = P1.baseUrl or UrlBase.APIS
 	
 	if FFlagBuildWithGroups and p1.creators ~= nil then
 		return AsPromiseFunction((FetchFunction({
 			method = "POST",
 			analyticsKey = "universes-search.multi-creator-search",
-			network = WithCsrfRetryModule(p3.network or HttpClientModule.createRequestInternalNetwork()),
+			network = WithCsrfRetryModule(P1.network or HttpClientModule.createRequestInternalNetwork()),
 			url = BaseUrl .. "/universes/v1/search",
 			body = {
 				creators = p1.creators,
@@ -37,59 +34,59 @@ return function(p1, p2)
 				limit = p1.pageSize,
 				cursor = p1.cursor
 			},
-			decode = function(p4)
-				return p4
+			decode = function(p3)
+				return p3
 			end
 		})))
 	end
-	local T = {}
+	local t = {}
 	
 	if p1.creatorType ~= nil then
-		T.CreatorType = p1.creatorType
+		t.CreatorType = p1.creatorType
 	end
 	if p1.creatorTargetId ~= nil then
-		T.CreatorTargetId = p1.creatorTargetId
+		t.CreatorTargetId = p1.creatorTargetId
 	end
 	if p1.surface ~= nil then
-		T.Surface = p1.surface
+		t.Surface = p1.surface
 	end
 	if p1.search ~= nil then
-		T.Search = p1.search
+		t.Search = p1.search
 	end
 	if p1.isArchived ~= nil then
-		T.IsArchived = tostring(p1.isArchived)
+		t.IsArchived = tostring(p1.isArchived)
 	end
 	if p1.isPublic ~= nil then
-		T.IsPublic = tostring(p1.isPublic)
+		t.IsPublic = tostring(p1.isPublic)
 	end
 	if p1.isShared ~= nil then
-		T.IsShared = tostring(p1.isShared)
+		t.IsShared = tostring(p1.isShared)
 	end
 	if p1.isTeamCreateEnabled ~= nil then
-		T.IsTeamCreateEnabled = tostring(p1.isTeamCreateEnabled)
+		t.IsTeamCreateEnabled = tostring(p1.isTeamCreateEnabled)
 	end
 	if p1.sortParam ~= nil then
-		T.SortParam = p1.sortParam
+		t.SortParam = p1.sortParam
 	end
 	if p1.sortOrder ~= nil then
-		T.SortOrder = p1.sortOrder
+		t.SortOrder = p1.sortOrder
 	end
 	if p1.needsAssetOptions ~= nil then
-		T.NeedsAssetOptions = tostring(p1.needsAssetOptions)
+		t.NeedsAssetOptions = tostring(p1.needsAssetOptions)
 	end
 	if p1.pageIndex ~= nil then
-		T.PageIndex = p1.pageIndex
+		t.PageIndex = p1.pageIndex
 	end
 	if p1.pageSize ~= nil then
-		T.PageSize = p1.pageSize
+		t.PageSize = p1.pageSize
 	end
 	return AsPromiseFunction((FetchFunction({
 		method = "GET",
 		analyticsKey = "universes-search.search",
-		network = p3.network,
-		url = UrlBuilderModule.UrlBuilder.addQueryString(BaseUrl .. "/universes/v1/search", T),
-		decode = function(p4)
-			return p4
+		network = P1.network,
+		url = UrlBuilderModule.UrlBuilder.addQueryString(BaseUrl .. "/universes/v1/search", t),
+		decode = function(p3)
+			return p3
 		end
 	})))
 end

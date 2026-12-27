@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.5ms ]]
-
-local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local ReactModule = require(Parent.React)
-local AvatarExperienceUIKitModule = require(Parent.AvatarExperienceUIKit)
 local ResponsiveModule = require(Parent.Responsive)
-local ItemCardComponents = AvatarExperienceUIKitModule.ItemCardComponents
+local ItemCardComponents = require(Parent.AvatarExperienceUIKit).ItemCardComponents
 local ItemCardFooter = ItemCardComponents.ItemCardFooter
 local ItemCardHeader = ItemCardComponents.ItemCardHeader
 local ItemCard = ItemCardComponents.ItemCard
@@ -41,8 +37,8 @@ local FFlagAXMarketplaceItemCardIndicatorStack = AvatarExperienceFlagsModule.FFl
 local FFlagAXMarketplaceLicensingItemCards = AvatarExperienceFlagsModule.FFlagAXMarketplaceLicensingItemCards
 local FFlagAXEnableInventorySearch = AvatarExperienceFlagsModule.FFlagAXEnableInventorySearch
 local _ = require(Parent.AvatarExperienceModel)
-local DurableIcon = CatalogItemCardBadgeMapsModule.DURABLE_ICON
-local FaeIcon = CatalogItemCardBadgeMapsModule.FAE_ICON
+local DURABLEICON = CatalogItemCardBadgeMapsModule.DURABLE_ICON
+local FAEICON = CatalogItemCardBadgeMapsModule.FAE_ICON
 local ItemTypeToContentMap = CatalogItemCardBadgeMapsModule.itemTypeToContentMap
 local ItemInfoIconMap = CatalogItemCardBadgeMapsModule.itemInfoIconMap
 local ItemStatusIconTypeToIconMap = CatalogItemCardBadgeMapsModule.itemStatusIconTypeToIconMap
@@ -53,16 +49,16 @@ local function selectIsPortrait(p1): boolean
 end
 
 local function buildBadgeStatusContent(Icon, Text)
-	local TextInfos = { { type = "icon", icon = Icon } }
+	local List = { { type = "icon", icon = Icon } }
 	
 	if Text then
-		table.insert(TextInfos, { type = "text", text = Text })
+		table.insert(List, { type = "text", text = Text })
 	end
-	return TextInfos
+	return List
 end
 
 local function buildItemStatusContent(ItemStatus, Icon, Text, IsSelected)
-	-- upvalues: ItemStatusTypeEnumModule (copy), FFlagAXFixBadgeStatusConfigOptions (copy), FFlagAXShowFaeUpsell (copy), buildBadgeStatusContent (copy), CatalogItemCardStatusIconTypeEnumModule (copy), FFlagAXInventoryDurablesSupport (copy), DurableIcon (copy)
+	-- upvalues: ItemStatusTypeEnumModule (copy), FFlagAXFixBadgeStatusConfigOptions (copy), FFlagAXShowFaeUpsell (copy), buildBadgeStatusContent (copy), CatalogItemCardStatusIconTypeEnumModule (copy), FFlagAXInventoryDurablesSupport (copy), DURABLEICON (copy)
 	if ItemStatus then
 		local BadgeStatusContent = if ItemStatus.type == ItemStatusTypeEnumModule.Badge then if FFlagAXFixBadgeStatusConfigOptions or FFlagAXShowFaeUpsell then buildBadgeStatusContent(Icon, ItemStatus.text) else {
 			{ type = "icon", icon = Icon },
@@ -87,18 +83,18 @@ local function buildItemStatusContent(ItemStatus, Icon, Text, IsSelected)
 		type = "badge",
 		displayBorder = true,
 		content = {
-			{ type = "icon", icon = DurableIcon },
+			{ type = "icon", icon = DURABLEICON },
 			{ type = "text", text = Text }
 		}
 	} else nil
 end
 
 local function buildSelectedOverlayBadge(ItemStatus, Icon, Text)
-	-- upvalues: FFlagAXShowFaeUpsell (copy), CatalogItemCardStatusIconTypeEnumModule (copy), FaeIcon (copy), FFlagAXInventoryDurablesSupport (copy), DurableIcon (copy)
+	-- upvalues: FFlagAXShowFaeUpsell (copy), CatalogItemCardStatusIconTypeEnumModule (copy), FAEICON (copy), FFlagAXInventoryDurablesSupport (copy), DURABLEICON (copy)
 	local IconType = ItemStatus and ItemStatus.iconType
 	local Text1 = ItemStatus and ItemStatus.text
 	
-	return if FFlagAXShowFaeUpsell and IconType == CatalogItemCardStatusIconTypeEnumModule.FAE then { icon = FaeIcon } elseif Icon and Text1 then { icon = Icon, text = Text1 } elseif FFlagAXInventoryDurablesSupport and Text and IconType ~= CatalogItemCardStatusIconTypeEnumModule.Moderated then { icon = DurableIcon, text = Text } else nil
+	return if FFlagAXShowFaeUpsell and IconType == CatalogItemCardStatusIconTypeEnumModule.FAE then { icon = FAEICON } elseif Icon and Text1 then { icon = Icon, text = Text1 } elseif FFlagAXInventoryDurablesSupport and Text and IconType ~= CatalogItemCardStatusIconTypeEnumModule.Moderated then { icon = DURABLEICON, text = Text } else nil
 end
 
 local function SelectedIndicatorCorners(p1)
@@ -114,16 +110,16 @@ local function SelectedIndicatorCorners(p1)
 end
 
 return (ReactModule.forwardRef(function(Frame: Frame, Ref)
-	-- upvalues: FFlagAXModeratedItemIconUpdates (copy), FFlagAXMarketplaceLicensingItemCards (copy), UseTokensFunction (copy), ReactModule (copy), ItemInfoIconMap (copy), ItemTypeToContentMap (copy), UseSelectorFunction (copy), selectIsPortrait (copy), ItemStatusTypeEnumModule (copy), ItemStatusIconTypeToIconMap (copy), LicensingBadgeModule (copy), BadgeSize (copy), FFlagAXMarketplaceItemCardIndicatorStack (copy), buildItemStatusContent (copy), ShouldRenderIndicatorStackModule (copy), IndicatorStackModule (copy), FoundationModule (copy), Icon (copy), IconSize (copy), ItemCard (copy), ItemCardHeader (copy), SelectedIndicatorCorners (copy), ItemCardHeaderCornersOverlay (copy), CatalogItemCardSelectedOverlayModule (copy), FFlagAXFixBadgeStatusConfigOptions (copy), buildSelectedOverlayBadge (copy), FFlagAXShowFaeUpsell (copy), CatalogItemCardStatusIconTypeEnumModule (copy), FaeIcon (copy), FFlagAXInventoryDurablesSupport (copy), DurableIcon (copy), ItemCardStatus (copy), ItemCardBadge (copy), buildBadgeStatusContent (copy), ItemCardIcon (copy), FFlagAXRemoveDynamicHeadBadge (copy), ItemCardFooter (copy), FFlagAXEnableInventorySearch (copy)
+	-- upvalues: FFlagAXModeratedItemIconUpdates (copy), FFlagAXMarketplaceLicensingItemCards (copy), UseTokensFunction (copy), ReactModule (copy), ItemInfoIconMap (copy), ItemTypeToContentMap (copy), UseSelectorFunction (copy), selectIsPortrait (copy), ItemStatusTypeEnumModule (copy), ItemStatusIconTypeToIconMap (copy), LicensingBadgeModule (copy), BadgeSize (copy), FFlagAXMarketplaceItemCardIndicatorStack (copy), buildItemStatusContent (copy), ShouldRenderIndicatorStackModule (copy), IndicatorStackModule (copy), FoundationModule (copy), Icon (copy), IconSize (copy), ItemCard (copy), ItemCardHeader (copy), SelectedIndicatorCorners (copy), ItemCardHeaderCornersOverlay (copy), CatalogItemCardSelectedOverlayModule (copy), FFlagAXFixBadgeStatusConfigOptions (copy), buildSelectedOverlayBadge (copy), FFlagAXShowFaeUpsell (copy), CatalogItemCardStatusIconTypeEnumModule (copy), FAEICON (copy), FFlagAXInventoryDurablesSupport (copy), DURABLEICON (copy), ItemCardStatus (copy), ItemCardBadge (copy), buildBadgeStatusContent (copy), ItemCardIcon (copy), FFlagAXRemoveDynamicHeadBadge (copy), ItemCardFooter (copy), FFlagAXEnableInventorySearch (copy)
 	local UseTokensResult = if FFlagAXModeratedItemIconUpdates or FFlagAXMarketplaceLicensingItemCards then UseTokensFunction() else nil
-	local Enabled = false
+	local v1 = false
 	local Ref1 = Ref
 	local OnAbsoluteSizeChanged = nil
 	
 	if FFlagAXMarketplaceLicensingItemCards then
 		local Size3000 = UseTokensResult.Size.Size_3000
 		local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-		Enabled = UseStateResult
+		v1 = UseStateResult
 		local UseRefResult = ReactModule.useRef(UseStateResult)
 		local UseRefResult1 = ReactModule.useRef(nil)
 		Ref1 = UseRefResult1
@@ -161,7 +157,7 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 	local Element = if FFlagAXMarketplaceLicensingItemCards and Frame.itemLicensingInfo then ReactModule.createElement(LicensingBadgeModule, {
 		isInteractive = false,
 		itemLicensingInfo = Frame.itemLicensingInfo,
-		passiveSize = if Enabled then BadgeSize.XSmall else BadgeSize.Small
+		passiveSize = if v1 then BadgeSize.XSmall else BadgeSize.Small
 	}) else nil
 	local BottomRightSlot = nil
 	
@@ -172,28 +168,6 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 			itemTypeContent = ItemTypeToContent
 		}) else nil
 	end
-	local function renderPresentationSlot()
-		-- upvalues: Frame (copy), ItemStatusTypeEnumModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAXModeratedItemIconUpdates (upval), Icon (upval), ItemStatusIconTypeToIconMap (upval), UseTokensResult (copy), UseSelectorResult (copy), IconSize (upval)
-		if not Frame.itemStatus or Frame.itemStatus.type ~= ItemStatusTypeEnumModule.Placeholder then
-			return Frame.presentationSlot
-		elseif Frame.itemStatus.iconType then
-			return ReactModule.createElement(FoundationModule.View, {
-				tag = "size-full clip radius-medium row align-x-center align-y-center"
-			}, {
-				icon = if FFlagAXModeratedItemIconUpdates then ReactModule.createElement(Icon, {
-					name = ItemStatusIconTypeToIconMap[Frame.itemStatus.iconType],
-					style = UseTokensResult.Color.Content.Muted,
-					size = if UseSelectorResult then IconSize.Large else 40
-				}) else ReactModule.createElement(FoundationModule.Image, {
-					Image = ItemStatusIconTypeToIconMap[Frame.itemStatus.iconType],
-					Size = UDim2.fromScale(0.33, 0.33)
-				})
-			})
-		else
-			return nil
-		end
-	end
-	
 	return ReactModule.createElement(ItemCard, {
 		onActivated = Frame.onActivated,
 		isDisabled = Frame.isDisabled,
@@ -228,10 +202,10 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 				onActivated = Frame.onOverlayButtonActivated,
 				buttonText = Frame.overlayButtonText,
 				suppressBorder = SuppressBorder,
-				badge = if FFlagAXFixBadgeStatusConfigOptions then buildSelectedOverlayBadge(Frame.itemStatus, ItemStatusIconTypeToIcon, Frame.expirationTime) elseif FFlagAXShowFaeUpsell and Frame.itemStatus and Frame.itemStatus.iconType == CatalogItemCardStatusIconTypeEnumModule.FAE then { icon = FaeIcon } elseif ItemStatusIconTypeToIcon and Frame.itemStatus and Frame.itemStatus.text then {
+				badge = if FFlagAXFixBadgeStatusConfigOptions then buildSelectedOverlayBadge(Frame.itemStatus, ItemStatusIconTypeToIcon, Frame.expirationTime) elseif FFlagAXShowFaeUpsell and Frame.itemStatus and Frame.itemStatus.iconType == CatalogItemCardStatusIconTypeEnumModule.FAE then { icon = FAEICON } elseif ItemStatusIconTypeToIcon and Frame.itemStatus and Frame.itemStatus.text then {
 					icon = ItemStatusIconTypeToIcon,
 					text = Frame.itemStatus.text
-				} elseif FFlagAXInventoryDurablesSupport and Frame.expirationTime and (not Frame.itemStatus or Frame.itemStatus.iconType ~= CatalogItemCardStatusIconTypeEnumModule.Moderated) then { icon = DurableIcon, text = Frame.expirationTime } else nil
+				} elseif FFlagAXInventoryDurablesSupport and Frame.expirationTime and (not Frame.itemStatus or Frame.itemStatus.iconType ~= CatalogItemCardStatusIconTypeEnumModule.Moderated) then { icon = DURABLEICON, text = Frame.expirationTime } else nil
 			} elseif FFlagAXInventoryDurablesSupport and ItemStatusIconTypeToIcon then {
 				itemStatusIcon = ItemStatusIconTypeToIcon,
 				suppressBorder = SuppressBorder
@@ -245,7 +219,7 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 				}) elseif ItemStatusIconTypeToIcon then ReactModule.createElement(ItemCardIcon, { icon = ItemStatusIconTypeToIcon }) else nil elseif FFlagAXInventoryDurablesSupport and Frame.expirationTime then ReactModule.createElement(ItemCardBadge, {
 					displayBorder = true,
 					content = {
-						{ type = "icon", icon = DurableIcon },
+						{ type = "icon", icon = DURABLEICON },
 						{ type = "text", text = Frame.expirationTime }
 					}
 				}) elseif ItemTypeToContent then ReactModule.createElement(ItemCardBadge, { content = ItemTypeToContent }) else nil,
@@ -253,7 +227,21 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 			}),
 			BackgroundTransparency = if BackgroundLayers then 1 else nil,
 			Size = Frame.headerSize
-		}, renderPresentationSlot()),
+		}, (function()
+			-- upvalues: Frame (copy), ItemStatusTypeEnumModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAXModeratedItemIconUpdates (upval), Icon (upval), ItemStatusIconTypeToIconMap (upval), UseTokensResult (copy), UseSelectorResult (copy), IconSize (upval)
+			return if Frame.itemStatus and Frame.itemStatus.type == ItemStatusTypeEnumModule.Placeholder then if Frame.itemStatus.iconType then ReactModule.createElement(FoundationModule.View, {
+				tag = "size-full clip radius-medium row align-x-center align-y-center"
+			}, {
+				icon = if FFlagAXModeratedItemIconUpdates then ReactModule.createElement(Icon, {
+					name = ItemStatusIconTypeToIconMap[Frame.itemStatus.iconType],
+					style = UseTokensResult.Color.Content.Muted,
+					size = if UseSelectorResult then IconSize.Large else 40
+				}) else ReactModule.createElement(FoundationModule.Image, {
+					Image = ItemStatusIconTypeToIconMap[Frame.itemStatus.iconType],
+					Size = UDim2.fromScale(0.33, 0.33)
+				})
+			}) else nil else Frame.presentationSlot
+		end)()),
 		footerSlot = if Title then ReactModule.createElement(ItemCardFooter, {
 			LayoutOrder = 2,
 			title = Frame.title,

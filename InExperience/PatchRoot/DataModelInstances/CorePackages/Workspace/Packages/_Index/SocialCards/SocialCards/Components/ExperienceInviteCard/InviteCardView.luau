@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script:FindFirstAncestor("SocialCards").Parent
+﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local View = FoundationModule.View
@@ -67,21 +64,17 @@ end
 
 local function Title(Frame: Frame)
 	-- upvalues: ReactModule (copy), SkeletonRow (copy), Text (copy)
-	if Frame.isLoading then
-		return ReactModule.createElement(SkeletonRow, {
-			heightTag = "size-full-500",
-			width = 0.6,
-			testId = "InviteCardTitleSkeleton",
-			LayoutOrder = Frame.LayoutOrder
-		})
-	else
-		return ReactModule.createElement(Text, {
-			tag = "size-full-0 auto-y text-title-medium text-no-wrap text-align-x-left text-truncate-end content-emphasis",
-			testId = "InviteCardTitle",
-			Text = Frame.text,
-			LayoutOrder = Frame.LayoutOrder
-		})
-	end
+	return if Frame.isLoading then ReactModule.createElement(SkeletonRow, {
+		heightTag = "size-full-500",
+		width = 0.6,
+		testId = "InviteCardTitleSkeleton",
+		LayoutOrder = Frame.LayoutOrder
+	}) else ReactModule.createElement(Text, {
+		tag = "size-full-0 auto-y text-title-medium text-no-wrap text-align-x-left text-truncate-end content-emphasis",
+		testId = "InviteCardTitle",
+		Text = Frame.text,
+		LayoutOrder = Frame.LayoutOrder
+	})
 end
 
 local function Description(Frame: Frame)
@@ -93,22 +86,18 @@ local function Description(Frame: Frame)
 		end)
 	end, { Frame.text })
 	
-	if Frame.isLoading then
-		return ReactModule.createElement(SkeletonRow, {
-			heightTag = "size-full-500",
-			width = 0.8,
-			testId = "InviteCardDescriptionSkeleton",
-			LayoutOrder = Frame.LayoutOrder
-		})
-	else
-		return ReactModule.createElement(Text, {
-			tag = "size-full-0 auto-y text-body-medium text-no-wrap text-align-x-left text-truncate-end content-default",
-			testId = "InviteCardDescription",
-			Text = Frame.text,
-			Visible = UseMemoResult,
-			LayoutOrder = Frame.LayoutOrder
-		})
-	end
+	return if Frame.isLoading then ReactModule.createElement(SkeletonRow, {
+		heightTag = "size-full-500",
+		width = 0.8,
+		testId = "InviteCardDescriptionSkeleton",
+		LayoutOrder = Frame.LayoutOrder
+	}) else ReactModule.createElement(Text, {
+		tag = "size-full-0 auto-y text-body-medium text-no-wrap text-align-x-left text-truncate-end content-default",
+		testId = "InviteCardDescription",
+		Text = Frame.text,
+		Visible = UseMemoResult,
+		LayoutOrder = Frame.LayoutOrder
+	})
 end
 
 return ReactModule.memo(function(Frame)

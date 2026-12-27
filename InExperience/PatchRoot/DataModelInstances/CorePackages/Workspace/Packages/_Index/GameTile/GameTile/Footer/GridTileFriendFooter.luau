@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local GameTile = script:FindFirstAncestor("GameTile")
+﻿local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
@@ -55,10 +52,10 @@ local function useFetchSortedDisplayNames(List)
 		})
 		
 		if UseUserProfilesFetchResult and UseUserProfilesFetchResult.data and List then
-			for _, UserId in List do
+			for _, UserId1 in List do
 				table.insert(List1, {
-					userId = UserId,
-					displayName = UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, UserId)
+					userId = UserId1,
+					displayName = UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, UserId1)
 				})
 			end
 		end
@@ -85,8 +82,8 @@ return {
 		if FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix then
 			local UseFetchSortedDisplayNamesResult = useFetchSortedDisplayNames(p1.friendUserIds or {})
 			local CreateElementFunction2 = ReactModule.createElement
-			local Str = "TextButton"
-			local Map = {
+			local v1 = "TextButton"
+			local config = {
 				Size = UDim2.new(1, 0, 0, Size.Size_500 + UseTextSizeOffsetResult),
 				BackgroundTransparency = 1,
 				Text = "",
@@ -94,20 +91,20 @@ return {
 				[ReactModule.Event.Activated] = p1.onFriendFooterActivated,
 				Selectable = false
 			}
-			local T = {}
+			local t = {}
 			local CreateElementFunction1 = ReactModule.createElement
-			local Config = { faceGroupCount = 2 }
+			local config1 = { faceGroupCount = 2 }
 			local Users = {}
 			
 			for i = 1, #UseFetchSortedDisplayNamesResult do
 				Users[i] = UseFetchSortedDisplayNamesResult[i].userId
 			end
-			Config.users = Users
-			Config.labelText = Array.join(Array.map(UseFetchSortedDisplayNamesResult, function(p2)
+			config1.users = Users
+			config1.labelText = Array.join(Array.map(UseFetchSortedDisplayNamesResult, function(p2)
 				return p2.displayName
 			end), UseLocalizationResult.friendsSeparator)
-			Config.showEmphasisBorder = p1.showOnlineBorder
-			Config.styleProps = {
+			config1.showEmphasisBorder = p1.showOnlineBorder
+			config1.styleProps = {
 				badgeBorderWidth = 3,
 				faceWidth = Size.Size_500,
 				faceHeight = Size.Size_500,
@@ -120,31 +117,31 @@ return {
 				badgeBackgroundColor = { Transparency = 0, Color = Colors.Smoke },
 				badgeContentColor = { Transparency = 0, Color = Colors.White }
 			}
-			T.OnlineFriends = CreateElementFunction1(CoPlayFooter, Config)
+			t.OnlineFriends = CreateElementFunction1(CoPlayFooter, config1)
 			
-			return (CreateElementFunction2(Str, Map, T))
+			return (CreateElementFunction2(v1, config, t))
 		else
 			local CreateElementFunction3 = ReactModule.createElement
-			local Str1 = "Frame"
-			local Properties = {
+			local v2 = "Frame"
+			local config2 = {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, Size.Size_500 + UseTextSizeOffsetResult)
 			}
-			local T1 = {}
+			local t1 = {}
 			local CreateElementFunction = ReactModule.createElement
-			local Config1 = { faceGroupCount = 2 }
+			local config3 = { faceGroupCount = 2 }
 			local Friends = p1.friends or {}
 			local Users1 = {}
 			
 			for i1 = 1, #Friends do
 				Users1[i1] = Friends[i1].userId
 			end
-			Config1.users = Users1
-			Config1.labelText = Array.join(Array.map(p1.friends or {}, function(p2)
+			config3.users = Users1
+			config3.labelText = Array.join(Array.map(p1.friends or {}, function(p2)
 				return p2.displayName
 			end), UseLocalizationResult.friendsSeparator)
-			Config1.showEmphasisBorder = p1.showOnlineBorder
-			Config1.styleProps = {
+			config3.showEmphasisBorder = p1.showOnlineBorder
+			config3.styleProps = {
 				badgeBorderWidth = 3,
 				faceWidth = Size.Size_500,
 				faceHeight = Size.Size_500,
@@ -157,9 +154,9 @@ return {
 				badgeBackgroundColor = { Transparency = 0, Color = Colors.Smoke },
 				badgeContentColor = { Transparency = 0, Color = Colors.White }
 			}
-			T1.OnlineFriends = CreateElementFunction(CoPlayFooter, Config1)
+			t1.OnlineFriends = CreateElementFunction(CoPlayFooter, config3)
 			
-			return CreateElementFunction3(Str1, Properties, T1)
+			return CreateElementFunction3(v2, config2, t1)
 		end
 	end,
 	getUserIdsForFacePile = function(p2)

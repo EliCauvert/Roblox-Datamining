@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -43,6 +40,8 @@ return ReactModule.forwardRef(function(p1, Callback)
 						p1.onLoaded(CurrentTime)
 					end
 					Connection:Disconnect()
+					
+					return
 				elseif not Current.Parent then
 					Connection:Disconnect()
 				end
@@ -50,49 +49,45 @@ return ReactModule.forwardRef(function(p1, Callback)
 		end
 	end, { p1.onLoaded, p1.url })
 	
-	if FFlagAXTestSkeletonInCatalog and p1.inSkeletonExperiment then
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			ItemCardThumbnailSkeleton = if FFlagAXTestSkeletonInCatalog1 or UseStateResult then nil else ReactModule.createElement(ItemCardThumbnailSkeletonModule, {
-				ZIndex = 2,
-				Size = UDim2.fromScale(1, 1),
-				testId = `item-card-thumbnail-skeleton-{p1.url}`,
-				radius = Radius.Medium
-			}),
-			ItemCardThumbnailImage = ReactModule.createElement(Image, {
-				imageRect = p1.imageRect,
-				Image = p1.url,
-				Size = UDim2.fromScale(1, 1),
-				ScaleType = Enum.ScaleType.Crop,
-				ref = UseResult,
-				testId = `item-card-thumbnail-image-{p1.url}`,
-				tag = p1.tag
-			}, {
-				CornerRadius = ReactModule.createElement("UICorner", {
-					CornerRadius = UDim.new(0, UseDesignTokensResult.Radius.Medium)
-				})
+	return if FFlagAXTestSkeletonInCatalog and p1.inSkeletonExperiment then ReactModule.createElement(ReactModule.Fragment, nil, {
+		ItemCardThumbnailSkeleton = if FFlagAXTestSkeletonInCatalog1 or UseStateResult then nil else ReactModule.createElement(ItemCardThumbnailSkeletonModule, {
+			ZIndex = 2,
+			Size = UDim2.fromScale(1, 1),
+			testId = `item-card-thumbnail-skeleton-{p1.url}`,
+			radius = Radius.Medium
+		}),
+		ItemCardThumbnailImage = ReactModule.createElement(Image, {
+			imageRect = p1.imageRect,
+			Image = p1.url,
+			Size = UDim2.fromScale(1, 1),
+			ScaleType = Enum.ScaleType.Crop,
+			ref = UseResult,
+			testId = `item-card-thumbnail-image-{p1.url}`,
+			tag = p1.tag
+		}, {
+			CornerRadius = ReactModule.createElement("UICorner", {
+				CornerRadius = UDim.new(0, UseDesignTokensResult.Radius.Medium)
 			})
 		})
-	else
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			ItemCardThumbnailSkeleton = if UseStateResult then nil else ReactModule.createElement(Skeleton, {
-				ZIndex = 2,
-				Size = UDim2.fromScale(1, 1),
-				testId = `item-card-thumbnail-skeleton-{p1.url}`,
-				radius = Radius.Medium
-			}),
-			ItemCardThumbnailImage = ReactModule.createElement(Image, {
-				imageRect = p1.imageRect,
-				Image = p1.url,
-				Size = UDim2.fromScale(1, 1),
-				ScaleType = Enum.ScaleType.Crop,
-				ref = UseResult,
-				testId = `item-card-thumbnail-image-{p1.url}`,
-				tag = ObservedName
-			}, {
-				CornerRadius = ReactModule.createElement("UICorner", {
-					CornerRadius = UDim.new(0, UseDesignTokensResult.Radius.Medium)
-				})
+	}) else ReactModule.createElement(ReactModule.Fragment, nil, {
+		ItemCardThumbnailSkeleton = if UseStateResult then nil else ReactModule.createElement(Skeleton, {
+			ZIndex = 2,
+			Size = UDim2.fromScale(1, 1),
+			testId = `item-card-thumbnail-skeleton-{p1.url}`,
+			radius = Radius.Medium
+		}),
+		ItemCardThumbnailImage = ReactModule.createElement(Image, {
+			imageRect = p1.imageRect,
+			Image = p1.url,
+			Size = UDim2.fromScale(1, 1),
+			ScaleType = Enum.ScaleType.Crop,
+			ref = UseResult,
+			testId = `item-card-thumbnail-image-{p1.url}`,
+			tag = ObservedName
+		}, {
+			CornerRadius = ReactModule.createElement("UICorner", {
+				CornerRadius = UDim.new(0, UseDesignTokensResult.Radius.Medium)
 			})
 		})
-	end
+	})
 end)

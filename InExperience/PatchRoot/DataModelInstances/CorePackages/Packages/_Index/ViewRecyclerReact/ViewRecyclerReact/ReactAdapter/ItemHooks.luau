@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.9ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ReactModule = require(ViewRecyclerReact.Parent.React)
 local RecyclableViewContextModule = require(ViewRecyclerReact.ReactAdapter.Private.RecyclableViewContext)
 local SignalsModule = require(ViewRecyclerReact.Parent.Signals)
 
-local function initialize(Callback) --[[ Line: 38 | Recovered 6 calls inlined by the compiler ]]
+local function _(Callback)
 	return if type(Callback) == "function" then Callback() else Callback
 end
 
-local function useRecyclableViewContext() --[[ Line: 42 | Recovered 5 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy)
 	local UseContextResult = ReactModule.useContext(RecyclableViewContextModule)
 	assert(type(UseContextResult) == "table", "Recycling hooks must be called within a Recyclable view")
@@ -19,27 +16,36 @@ local function useRecyclableViewContext() --[[ Line: 42 | Recovered 5 calls inli
 	return UseContextResult
 end
 
-local UseRecyclingMethods = {
+local config = {
 	useRecyclingItem = function()
-		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy), useRecyclableViewContext (copy)
-		return useRecyclableViewContext().itemSignal
+		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy)
+		local UseContextResult = ReactModule.useContext(RecyclableViewContextModule)
+		assert(type(UseContextResult) == "table", "Recycling hooks must be called within a Recyclable view")
+		
+		return UseContextResult.itemSignal
 	end,
 	useRecyclingAssignment = function()
-		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy), useRecyclableViewContext (copy)
-		return useRecyclableViewContext().assignmentSignal
+		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy)
+		local UseContextResult = ReactModule.useContext(RecyclableViewContextModule)
+		assert(type(UseContextResult) == "table", "Recycling hooks must be called within a Recyclable view")
+		
+		return UseContextResult.assignmentSignal
 	end,
 	useRecyclingIndex = function()
-		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy), useRecyclableViewContext (copy)
-		return useRecyclableViewContext().indexSignal
+		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy)
+		local UseContextResult = ReactModule.useContext(RecyclableViewContextModule)
+		assert(type(UseContextResult) == "table", "Recycling hooks must be called within a Recyclable view")
+		
+		return UseContextResult.indexSignal
 	end
 }
 
-local function sameValues(p1, List): boolean
+local _ = function(p1, List): boolean
 	if #p1 ~= #List then
 		return false
 	end
-	for i, Value in List do
-		if p1[i] ~= Value then
+	for i, value in List do
+		if p1[i] ~= value then
 			return false
 		end
 	end
@@ -52,13 +58,15 @@ local Callback2: ((any) -> any)? = nil
 
 if FFlagViewRecyclerReact084 then
 	Callback = function(List)
-		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy), useRecyclableViewContext (copy)
+		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy)
 		local Buffer = table.create(#(List or {}) + 1)
-		Buffer[1] = useRecyclableViewContext().itemKeySignal
+		local UseContextResult = ReactModule.useContext(RecyclableViewContextModule)
+		assert(type(UseContextResult) == "table", "Recycling hooks must be called within a Recyclable view")
+		Buffer[1] = UseContextResult.itemKeySignal
 		
 		if List ~= nil then
-			for _, Value in List do
-				table.insert(Buffer, Value)
+			for _, value in List do
+				table.insert(Buffer, value)
 			end
 		end
 		return Buffer
@@ -67,27 +75,28 @@ if FFlagViewRecyclerReact084 then
 	Callback1 = function(List, p2)
 		local Buffer = table.create(#List)
 		
-		for i, Value in List do
-			Buffer[i] = Value(p2)
+		for i, value in List do
+			Buffer[i] = value(p2)
 		end
 		return Buffer
 	end
 else
 	Callback2 = function(List)
-		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy), SignalsModule (copy), useRecyclableViewContext (copy)
-		local ItemKeySignal = useRecyclableViewContext().itemKeySignal
+		-- upvalues: ReactModule (copy), RecyclableViewContextModule (copy), SignalsModule (copy)
+		local UseContextResult = ReactModule.useContext(RecyclableViewContextModule)
+		assert(type(UseContextResult) == "table", "Recycling hooks must be called within a Recyclable view")
 		local Buffer = table.create(#(List or {}) + 1)
-		Buffer[1] = ItemKeySignal
+		Buffer[1] = UseContextResult.itemKeySignal
 		
 		if List ~= nil then
-			for _, Value in List do
-				table.insert(Buffer, Value)
+			for _, value in List do
+				table.insert(Buffer, value)
 			end
 		end
 		local Buffer1 = table.create(#Buffer)
 		
-		for i, Value1 in Buffer do
-			Buffer1[i] = Value1(false)
+		for i, value1 in Buffer do
+			Buffer1[i] = value1(false)
 		end
 		local UseStateResult, UseStateResult2 = ReactModule.useState(function()
 			-- upvalues: Buffer1 (copy)
@@ -99,8 +108,8 @@ else
 		if #Values == #Buffer1 then
 			Flag = true
 			
-			for i1, Value2 in Buffer1 do
-				if Values[i1] ~= Value2 then
+			for i1, value2 in Buffer1 do
+				if Values[i1] ~= value2 then
 					Flag = false
 					break
 				end
@@ -118,8 +127,8 @@ else
 				-- upvalues: Buffer (upval), UseStateResult2 (upval)
 				local Buffer1 = table.create(#Buffer)
 				
-				for i, Value in Buffer do
-					Buffer1[i] = Value(p3)
+				for i, value in Buffer do
+					Buffer1[i] = value(p3)
 				end
 				UseStateResult2(function(p4)
 					-- upvalues: Buffer1 (copy)
@@ -129,8 +138,8 @@ else
 					if #Values == #Buffer1 then
 						Flag = true
 						
-						for i, Value in Buffer1 do
-							if Values[i] ~= Value then
+						for i, value in Buffer1 do
+							if Values[i] ~= value then
 								Flag = false
 								break
 							end
@@ -146,8 +155,8 @@ else
 		return UseStateResult.token
 	end
 end
-function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
-	-- upvalues: FFlagViewRecyclerReact084 (copy), Callback (ref), Callback1 (ref), Callback2 (ref), ReactModule (copy), SignalsModule (copy), initialize (copy)
+function config.useRecyclingState(Callback3, p3, ResetCallback)
+	-- upvalues: FFlagViewRecyclerReact084 (copy), Callback (ref), Callback1 (ref), Callback2 (ref), ReactModule (copy), SignalsModule (copy)
 	local v1 = nil
 	local v2 = nil
 	local Token = nil
@@ -159,11 +168,11 @@ function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
 		Token = Callback2(p3)
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function()
-		-- upvalues: FFlagViewRecyclerReact084 (upval), Token (ref), v2 (ref), InitialState (copy), initialize (upval)
+		-- upvalues: FFlagViewRecyclerReact084 (upval), Token (ref), v2 (ref), Callback3 (copy)
 		return {
 			token = if FFlagViewRecyclerReact084 then {} else Token,
 			values = if FFlagViewRecyclerReact084 then v2 else nil,
-			value = initialize(InitialState)
+			value = if type(Callback3) == "function" then Callback3() else Callback3
 		}
 	end)
 	local IsNotTokenMatch = nil
@@ -176,8 +185,8 @@ function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
 		if #Values == #v3 then
 			Flag = true
 			
-			for i, Value in v3 do
-				if Values[i] ~= Value then
+			for i, value in v3 do
+				if Values[i] ~= value then
 					Flag = false
 					break
 				end
@@ -193,39 +202,33 @@ function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
 		UseStateResult = {
 			token = if FFlagViewRecyclerReact084 then {} else Token,
 			values = if FFlagViewRecyclerReact084 then v2 else nil,
-			value = initialize(InitialState)
+			value = if type(Callback3) == "function" then Callback3() else Callback3
 		}
 		UseStateResult2(UseStateResult)
 	end
 	local UseRefResult = nil
 	
 	if FFlagViewRecyclerReact084 then
-		UseRefResult = ReactModule.useRef({
-			initialState = InitialState,
-			resetCallback = ResetCallback
-		})
+		UseRefResult = ReactModule.useRef({ initialState = Callback3, resetCallback = ResetCallback })
 		ReactModule.useLayoutEffect(function()
-			-- upvalues: UseRefResult (ref), InitialState (copy), ResetCallback (copy)
-			UseRefResult.current = {
-				initialState = InitialState,
-				resetCallback = ResetCallback
-			}
+			-- upvalues: UseRefResult (ref), Callback3 (copy), ResetCallback (copy)
+			UseRefResult.current = { initialState = Callback3, resetCallback = ResetCallback }
 		end)
 		ReactModule.useLayoutEffect(function()
-			-- upvalues: SignalsModule (upval), Callback1 (upval), v1 (ref), UseStateResult2 (copy), UseRefResult (ref), initialize (upval)
+			-- upvalues: SignalsModule (upval), Callback1 (upval), v1 (ref), UseStateResult2 (copy), UseRefResult (ref)
 			return SignalsModule.createEffect(function(p4)
-				-- upvalues: Callback1 (upval), v1 (upval), UseStateResult2 (upval), UseRefResult (upval), initialize (upval)
+				-- upvalues: Callback1 (upval), v1 (upval), UseStateResult2 (upval), UseRefResult (upval)
 				local CallbackResult = Callback1(v1, p4)
 				UseStateResult2(function(p5)
-					-- upvalues: CallbackResult (copy), UseRefResult (upval), initialize (upval)
+					-- upvalues: CallbackResult (copy), UseRefResult (upval)
 					local Values = p5.values
 					local Flag = nil
 					
 					if #Values == #CallbackResult then
 						Flag = true
 						
-						for i, Value in CallbackResult do
-							if Values[i] ~= Value then
+						for i, value in CallbackResult do
+							if Values[i] ~= value then
 								Flag = false
 								break
 							end
@@ -236,12 +239,12 @@ function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
 					if Flag then
 						return p5
 					else
-						local InitialState = UseRefResult.current.initialState
+						local InitialStateFunction = UseRefResult.current.initialState
 						
 						return {
 							token = {},
 							values = CallbackResult,
-							value = initialize(InitialState)
+							value = if type(InitialStateFunction) == "function" then InitialStateFunction() else InitialStateFunction
 						}
 					end
 				end)
@@ -257,11 +260,15 @@ function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
 			UseRefResult2.current = ResetCallback
 		elseif not UseRefResult1.current then
 			UseRefResult1.current = true
+			
+			return
 		else
 			local ResetCallbackFunction: () -> () = UseRefResult.current.resetCallback
 			
 			if ResetCallbackFunction ~= nil then
 				ResetCallbackFunction()
+				
+				return
 			end
 		end
 	end, {
@@ -277,6 +284,8 @@ function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
 				
 				if CurrentFunction ~= nil then
 					CurrentFunction()
+					
+					return
 				end
 			else
 				UseRefResult1.current = true
@@ -284,7 +293,7 @@ function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
 		end, { Token })
 		v4 = Token
 	end
-	local UseResult = ReactModule.useCallback(function(Callback)
+	return UseStateResult.value, (ReactModule.useCallback(function(Callback)
 		-- upvalues: UseStateResult2 (copy), FFlagViewRecyclerReact084 (upval), Token (ref), v4 (ref)
 		UseStateResult2(function(p4)
 			-- upvalues: FFlagViewRecyclerReact084 (upval), Token (upval), v4 (upval), Callback (copy)
@@ -294,13 +303,11 @@ function UseRecyclingMethods.useRecyclingState(InitialState, p3, ResetCallback)
 				value = if type(Callback) == "function" then Callback(p4.value) else Callback
 			} else p4
 		end)
-	end, { if FFlagViewRecyclerReact084 then Token else v4 })
-	
-	return UseStateResult.value, UseResult
+	end, { if FFlagViewRecyclerReact084 then Token else v4 }))
 end
 
-function UseRecyclingMethods.useRecyclingSignal(InitialState, p4, Callback3)
-	-- upvalues: FFlagViewRecyclerReact084 (copy), Callback (ref), Callback2 (ref), ReactModule (copy), SignalsModule (copy), Callback1 (ref), initialize (copy)
+function config.useRecyclingSignal(Callback3, p4, Callback4)
+	-- upvalues: FFlagViewRecyclerReact084 (copy), Callback (ref), Callback2 (ref), ReactModule (copy), SignalsModule (copy), Callback1 (ref)
 	local v5 = nil
 	local CommittedToken = nil
 	
@@ -310,8 +317,8 @@ function UseRecyclingMethods.useRecyclingSignal(InitialState, p4, Callback3)
 		CommittedToken = Callback2(p4)
 	end
 	local UseStateResult = ReactModule.useState(function()
-		-- upvalues: SignalsModule (upval), InitialState (copy), FFlagViewRecyclerReact084 (upval), Callback1 (upval), v5 (ref), CommittedToken (ref), initialize (upval)
-		local Signal, Signal2 = SignalsModule.createSignal(initialize(InitialState))
+		-- upvalues: SignalsModule (upval), Callback3 (copy), FFlagViewRecyclerReact084 (upval), Callback1 (upval), v5 (ref), CommittedToken (ref)
+		local Signal, Signal2 = SignalsModule.createSignal(if type(Callback3) == "function" then Callback3() else Callback3)
 		
 		return {
 			getter = Signal,
@@ -326,10 +333,10 @@ function UseRecyclingMethods.useRecyclingSignal(InitialState, p4, Callback3)
 	local CommittedToken1 = nil
 	
 	if FFlagViewRecyclerReact084 then
-		UseRefResult = ReactModule.useRef({ initialState = InitialState, resetCallback = Callback3 })
+		UseRefResult = ReactModule.useRef({ initialState = Callback3, resetCallback = Callback4 })
 		ReactModule.useLayoutEffect(function()
-			-- upvalues: UseRefResult (ref), InitialState (copy), Callback3 (copy)
-			UseRefResult.current = { initialState = InitialState, resetCallback = Callback3 }
+			-- upvalues: UseRefResult (ref), Callback3 (copy), Callback4 (copy)
+			UseRefResult.current = { initialState = Callback3, resetCallback = Callback4 }
 		end)
 		ReactModule.useLayoutEffect(function()
 			-- upvalues: UseStateResult (copy)
@@ -341,9 +348,9 @@ function UseRecyclingMethods.useRecyclingSignal(InitialState, p4, Callback3)
 			end
 		end, { UseStateResult })
 		ReactModule.useLayoutEffect(function()
-			-- upvalues: SignalsModule (upval), Callback1 (upval), v5 (ref), UseStateResult (copy), UseRefResult (ref), initialize (upval)
+			-- upvalues: SignalsModule (upval), Callback1 (upval), v5 (ref), UseStateResult (copy), UseRefResult (ref)
 			return SignalsModule.createEffect(function(p5)
-				-- upvalues: Callback1 (upval), v5 (upval), UseStateResult (upval), UseRefResult (upval), initialize (upval)
+				-- upvalues: Callback1 (upval), v5 (upval), UseStateResult (upval), UseRefResult (upval)
 				local CallbackResult = Callback1(v5, p5)
 				local Values = UseStateResult.values
 				local Flag = nil
@@ -351,8 +358,8 @@ function UseRecyclingMethods.useRecyclingSignal(InitialState, p4, Callback3)
 				if #Values == #CallbackResult then
 					Flag = true
 					
-					for i, Value in CallbackResult do
-						if Values[i] ~= Value then
+					for i, value in CallbackResult do
+						if Values[i] ~= value then
 							Flag = false
 							break
 						end
@@ -362,8 +369,8 @@ function UseRecyclingMethods.useRecyclingSignal(InitialState, p4, Callback3)
 				end
 				if Flag then return end
 				UseStateResult.values = CallbackResult
-				local InitialState = UseRefResult.current.initialState
-				UseStateResult.setter(initialize(InitialState))
+				local InitialStateFunction = UseRefResult.current.initialState
+				UseStateResult.setter(if type(InitialStateFunction) == "function" then InitialStateFunction() else InitialStateFunction)
 				local ResetCallbackFunction: () -> () = UseRefResult.current.resetCallback
 				
 				if ResetCallbackFunction ~= nil then
@@ -374,13 +381,15 @@ function UseRecyclingMethods.useRecyclingSignal(InitialState, p4, Callback3)
 	else
 		UseRefResult1 = ReactModule.useRef(false)
 		ReactModule.useLayoutEffect(function()
-			-- upvalues: UseRefResult1 (ref), UseStateResult (copy), CommittedToken (ref), InitialState (copy), Callback3 (copy), initialize (upval)
+			-- upvalues: UseRefResult1 (ref), UseStateResult (copy), CommittedToken (ref), Callback3 (copy), Callback4 (copy)
 			if UseRefResult1.current then
 				UseStateResult.committedToken = CommittedToken
-				UseStateResult.setter(initialize(InitialState))
+				UseStateResult.setter(if type(Callback3) == "function" then Callback3() else Callback3)
 				
-				if Callback3 ~= nil then
-					Callback3()
+				if Callback4 ~= nil then
+					Callback4()
+					
+					return
 				end
 			else
 				UseRefResult1.current = true
@@ -388,14 +397,12 @@ function UseRecyclingMethods.useRecyclingSignal(InitialState, p4, Callback3)
 		end, { CommittedToken })
 		CommittedToken1 = CommittedToken
 	end
-	local UseResult = ReactModule.useCallback(function(p5)
+	return UseStateResult.getter, (ReactModule.useCallback(function(p5)
 		-- upvalues: FFlagViewRecyclerReact084 (upval), UseStateResult (copy), CommittedToken1 (ref)
 		if if FFlagViewRecyclerReact084 then not UseStateResult.unmounted else UseStateResult.committedToken == CommittedToken1 then
 			UseStateResult.setter(p5)
 		end
-	end, if FFlagViewRecyclerReact084 then { UseStateResult } else { CommittedToken1, UseStateResult })
-	
-	return UseStateResult.getter, UseResult
+	end, if FFlagViewRecyclerReact084 then { UseStateResult } else { CommittedToken1, UseStateResult }))
 end
 
-return table.freeze(UseRecyclingMethods)
+return table.freeze(config)

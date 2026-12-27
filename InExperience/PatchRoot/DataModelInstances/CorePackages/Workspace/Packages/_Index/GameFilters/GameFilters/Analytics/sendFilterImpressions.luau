@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local GameFilters = script:FindFirstAncestor("GameFilters")
+﻿local GameFilters = script:FindFirstAncestor("GameFilters")
 local Parent = GameFilters.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local _ = require(Parent.DiscoveryTypes)
@@ -14,7 +11,7 @@ return function(p1, List, p2, p3, p4)
 	if not p1 then return end
 	if not List or #List == 0 then return end
 	if not p2 or #p2 == 0 then return end
-	local Data = {
+	local config = {
 		gameSetTypeId = p4.gameSetTypeId,
 		gameSetTargetId = p4.gameSetTargetId,
 		sortPos = p4.sortPos
@@ -23,12 +20,11 @@ return function(p1, List, p2, p3, p4)
 	local List2 = {}
 	local List3 = {}
 	local T = if FFlagLuaAppChartsFilterOptionTextTag then {} else nil
-	
-	for _, Value in List do
-		local v1 = p2[Value]
+	for _, value in List do
+		local v1 = p2[value]
 		
 		if v1 then
-			table.insert(List1, Value)
+			table.insert(List1, value)
 			table.insert(List2, v1.filterId)
 			table.insert(List3, v1.selectedOptionId)
 			
@@ -44,9 +40,9 @@ return function(p1, List, p2, p3, p4)
 	if FFlagLuaAppChartsFilterOptionTextTag then
 		ArgCheckModule.assert(CountList2 == #T)
 	end
-	Data.absPositions = table.concat(List1, ",")
-	Data.filterIds = table.concat(List2, ",")
-	Data.selectedOptionIds = table.concat(List3, ",")
-	Data.selectedOptionContextTags = if FFlagLuaAppChartsFilterOptionTextTag then table.concat(T, ",") else nil
-	FilterImpressionsEventModule(p1, p3, Data)
+	config.absPositions = table.concat(List1, ",")
+	config.filterIds = table.concat(List2, ",")
+	config.selectedOptionIds = table.concat(List3, ",")
+	config.selectedOptionContextTags = if FFlagLuaAppChartsFilterOptionTextTag then table.concat(T, ",") else nil
+	FilterImpressionsEventModule(p1, p3, config)
 end

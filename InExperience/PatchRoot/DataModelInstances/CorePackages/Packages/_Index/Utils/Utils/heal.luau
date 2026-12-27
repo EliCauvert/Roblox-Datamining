@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -31,28 +28,31 @@ end
 
 Callback = function(List, Directives)
 	-- upvalues: Boolean (copy), IsObjectTypeFunction (copy), IsInterfaceTypeFunction (copy), IsUnionTypeFunction (copy), IsInputObjectTypeFunction (copy), IsLeafTypeFunction (copy), Error1 (copy), Array (copy), IsListTypeFunction (copy), GraphQLList (copy), IsNonNullTypeFunction (copy), GraphQLNonNull (copy), IsNamedTypeFunction (copy), Map (copy), String (copy), Console (copy)
-	local Callback1 = nil
-	local Callback2 = nil
-	local Callback3 = nil
 	local Callback = nil
+	local Callback1 = nil
+	local Callback3 = nil
+	local Callback2 = nil
 	local Callback4 = nil
 	
 	local function healNamedType(GetResult)
-		-- upvalues: Boolean (upval), IsObjectTypeFunction (upval), Callback1 (ref), Callback2 (ref), IsInterfaceTypeFunction (upval), IsUnionTypeFunction (upval), Callback (ref), IsInputObjectTypeFunction (upval), Callback3 (ref), IsLeafTypeFunction (upval), Error1 (upval)
+		-- upvalues: Boolean (upval), IsObjectTypeFunction (upval), Callback (ref), Callback1 (ref), IsInterfaceTypeFunction (upval), IsUnionTypeFunction (upval), Callback2 (ref), IsInputObjectTypeFunction (upval), Callback3 (ref), IsLeafTypeFunction (upval), Error1 (upval)
 		if Boolean.toJSBoolean(IsObjectTypeFunction(GetResult)) then
+			Callback(GetResult)
 			Callback1(GetResult)
-			Callback2(GetResult)
 			
 			return
 		end
 		if Boolean.toJSBoolean(IsInterfaceTypeFunction(GetResult)) then
-			Callback1(GetResult)
+			Callback(GetResult)
 			
 			if GetResult.getInterfaces ~= nil then
-				Callback2(GetResult)
+				Callback1(GetResult)
 			end
+			return
 		elseif Boolean.toJSBoolean(IsUnionTypeFunction(GetResult)) then
-			Callback(GetResult)
+			Callback2(GetResult)
+			
+			return
 		else
 			if Boolean.toJSBoolean(IsInputObjectTypeFunction(GetResult)) then
 				Callback3(GetResult)
@@ -61,17 +61,19 @@ Callback = function(List, Directives)
 			end
 			if not Boolean.toJSBoolean(IsLeafTypeFunction(GetResult)) then
 				error(Error1.new(("Unexpected schema type: %s"):format((tostring(GetResult)))))
+				
+				return
 			end
 		end
 	end
 	
-	Callback1 = function(p1)
+	Callback = function(p1)
 		-- upvalues: Array (upval), Callback4 (ref), Boolean (upval)
 		local Fields = p1:getFields()
 		
-		for _, Value in Fields:entries() do
-			local v1 = Value[1]
-			local v2 = Value[2]
+		for _, value in Fields:entries() do
+			local v1 = value[1]
+			local v2 = value[2]
 			Array.filter(Array.map(v2.args, function(p2)
 				-- upvalues: Callback4 (upval)
 				p2.type = Callback4(p2.type)
@@ -86,7 +88,7 @@ Callback = function(List, Directives)
 		end
 	end
 	
-	Callback2 = function(p2)
+	Callback1 = function(p2)
 		-- upvalues: Array (upval), Callback4 (ref), Boolean (upval)
 		if p2.getInterfaces ~= nil then
 			local Interfaces = p2:getInterfaces()
@@ -101,9 +103,9 @@ Callback = function(List, Directives)
 		-- upvalues: Callback4 (ref)
 		local Fields = p2:getFields()
 		
-		for _, Value in Fields:entries() do
-			local v3 = Value[1]
-			local v4 = Value[2]
+		for _, value in Fields:entries() do
+			local v3 = value[1]
+			local v4 = value[2]
 			v4.type = Callback4(v4.type)
 			
 			if v4.type == nil then
@@ -112,7 +114,7 @@ Callback = function(List, Directives)
 		end
 	end
 	
-	Callback = function(p3)
+	Callback2 = function(p3)
 		-- upvalues: Array (upval), Callback4 (ref), Boolean (upval)
 		local Types = p3:getTypes()
 		local _ = Array.concat(Types, Array.filter(Array.map(Array.splice(Types, 1), function(p4)
@@ -145,44 +147,46 @@ Callback = function(List, Directives)
 	
 	local NewMap = Map.new()
 	
-	for _, Value in List do
-		local Unpacked = table.unpack(Value)
+	for _, value in List do
+		local Unpacked = table.unpack(value)
 		local GetResult = List:get(Unpacked)
+		local NoGetResult = GetResult == nil or String.startsWith(Unpacked, "__")
+		local Name = nil
 		
-		if GetResult ~= nil and not String.startsWith(Unpacked, "__") then
-			local Name = GetResult.name
-			
-			if not String.startsWith(Name, "__") then
-				if NewMap:get(Name) == nil then
-					NewMap:set(Name, GetResult)
-				else
-					Console.warn(("Duplicate schema type name %s found; keeping the existing one found in the schema"):format(Name))
-				end
+		if not NoGetResult then
+			Name = GetResult.name
+			NoGetResult = String.startsWith(Name, "__")
+		end
+		if not NoGetResult then
+			if NewMap:get(Name) == nil then
+				NewMap:set(Name, GetResult)
+			else
+				Console.warn(("Duplicate schema type name %s found; keeping the existing one found in the schema"):format(Name))
 			end
 		end
 	end
-	for _, Value1 in NewMap do
-		local Unpacked = table.unpack(Value1)
+	for _, value1 in NewMap do
+		local Unpacked = table.unpack(value1)
 		List:set(Unpacked, (NewMap:get(Unpacked)))
 	end
-	for _, Directive in Directives do
-		Directive.args = Array.filter(Directive.args, function(p3): boolean
+	for _, directive in Directives do
+		directive.args = Array.filter(directive.args, function(p3): boolean
 			-- upvalues: Callback4 (ref)
 			p3.type = Callback4(p3.type)
 			
 			return p3.type ~= nil
 		end)
 	end
-	for _, Value2 in List do
-		local Unpacked = table.unpack(Value2)
+	for _, value2 in List do
+		local Unpacked = table.unpack(value2)
 		local GetResult = List:get(Unpacked)
 		
 		if not String.startsWith(Unpacked, "__") and Array.indexOf(NewMap:keys(), Unpacked) ~= -1 and GetResult ~= nil then
 			healNamedType(GetResult)
 		end
 	end
-	for _, Value3 in List do
-		local Unpacked = table.unpack(Value3)
+	for _, value3 in List do
+		local Unpacked = table.unpack(value3)
 		
 		if not String.startsWith(Unpacked, "__") and Array.indexOf(NewMap:keys(), Unpacked) == -1 then
 			List:set(Unpacked, nil)

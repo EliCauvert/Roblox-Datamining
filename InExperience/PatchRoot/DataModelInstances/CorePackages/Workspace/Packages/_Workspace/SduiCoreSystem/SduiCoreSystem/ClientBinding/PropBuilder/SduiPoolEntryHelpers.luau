@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.9ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local _ = require(Parent.Signals)
@@ -42,16 +39,17 @@ local function getOneByTwoTileFlowIdsFromPools(List)
 	if List == nil then
 		return List1
 	end
-	for i, Value in List do
-		if typeof(Value) == "table" then
-			for i1, Value1 in Value.items or {} do
-				if typeof(Value1) == "table" then
-					local Kind = Value1.kind
-					local Value11 = Kind and Kind.value
-					local Layout = Value1.layout
+	for i, value in List do
+		if typeof(value) == "table" then
+			local Items = value.items or {}
+			for i1, item in Items do
+				if typeof(item) == "table" then
+					local Kind = item.kind
+					local Value = Kind and Kind.value
+					local Layout = item.layout
 					
-					if typeof(Value11) == "table" and typeof(Layout) == "table" and (Layout.col_span or (Layout.colSpan or 1)) == 1 and (Layout.row_span or (Layout.rowSpan or 1)) == 2 then
-						local OneByTwoTileFlowId, OneByTwoTileFlowId2, OneByTwoTileFlowId3 = getOneByTwoTileFlowId(i, i1, Value11, Kind)
+					if typeof(Value) == "table" and typeof(Layout) == "table" and (Layout.col_span or (Layout.colSpan or 1)) == 1 and (Layout.row_span or (Layout.rowSpan or 1)) == 2 then
+						local OneByTwoTileFlowId, OneByTwoTileFlowId2, OneByTwoTileFlowId3 = getOneByTwoTileFlowId(i, i1, Value, Kind)
 						table.insert(List1, {
 							oneByTwoTileFlowId = OneByTwoTileFlowId,
 							contentType = OneByTwoTileFlowId3,
@@ -86,23 +84,23 @@ local function normalizePoolData(List)
 	if List == nil or next(List) == nil then
 		return nil
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in List do
+	for i, value in List do
 		local Items = {}
-		local T1 = {}
+		local t1 = {}
 		local Flag = false
 		
-		if typeof(Value.items) == "table" then
-			for i1, Item in Value.items do
-				if typeof(Item) == "table" then
-					local Kind = Item.kind
-					local Value1 = if typeof(Kind) == "table" then Kind.value else nil
+		if typeof(value.items) == "table" then
+			for i1, item in value.items do
+				if typeof(item) == "table" then
+					local Kind = item.kind
+					local Value = if typeof(Kind) == "table" then Kind.value else nil
 					
-					if typeof(Value1) == "table" then
-						Items[i1] = Value1
+					if typeof(Value) == "table" then
+						Items[i1] = Value
 					end
-					local Layout = Item.layout
+					local Layout = item.layout
 					
 					if typeof(Layout) == "table" then
 						local ColSpan = Layout.colSpan or Layout.col_span
@@ -111,7 +109,7 @@ local function normalizePoolData(List)
 						local Number: number? = tonumber(Layout.minRowPadding or Layout.min_row_padding)
 						
 						if if ColSpan == nil then if RowSpan == nil then if AlignmentType == nil then Number ~= nil and Number > 0 else AlignmentType ~= "" or Number ~= nil and Number > 0 else RowSpan ~= 1 or (if AlignmentType == nil then Number ~= nil and Number > 0 else AlignmentType ~= "" or Number ~= nil and Number > 0) else ColSpan ~= 1 or (if RowSpan == nil then if AlignmentType == nil then Number ~= nil and Number > 0 else AlignmentType ~= "" or Number ~= nil and Number > 0 else RowSpan ~= 1 or (if AlignmentType == nil then Number ~= nil and Number > 0 else AlignmentType ~= "" or Number ~= nil and Number > 0)) then
-							T1[i1] = {
+							t1[i1] = {
 								colSpan = ColSpan,
 								rowSpan = RowSpan,
 								alignmentType = AlignmentType,
@@ -119,9 +117,9 @@ local function normalizePoolData(List)
 							}
 							Flag = true
 							
-							if FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui and typeof(Value1) == "table" and (ColSpan or 1) == 1 and (RowSpan or 1) == 2 then
-								local OneByTwoTileFlowId, OneByTwoTileFlowId2, OneByTwoTileFlowId3 = getOneByTwoTileFlowId(i, i1, Value1, Kind)
-								local Copy = table.clone(Value1)
+							if FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui and typeof(Value) == "table" and (ColSpan or 1) == 1 and (RowSpan or 1) == 2 then
+								local OneByTwoTileFlowId, OneByTwoTileFlowId2, OneByTwoTileFlowId3 = getOneByTwoTileFlowId(i, i1, Value, Kind)
+								local Copy = table.clone(Value)
 								Copy.oneByTwoTileFlowId = OneByTwoTileFlowId
 								
 								if OneByTwoTileFlowId2 ~= nil then
@@ -137,14 +135,14 @@ local function normalizePoolData(List)
 				end
 			end
 		end
-		local CollectionItemSize = Value.collection_item_size
-		T[i] = {
+		local CollectionItemSize = value.collection_item_size
+		t[i] = {
 			items = Items,
-			layouts = if Flag then T1 else nil,
+			layouts = if Flag then t1 else nil,
 			collectionItemSize = if typeof(CollectionItemSize) == "string" and CollectionItemSize ~= "" then CollectionItemSize else nil
 		}
 	end
-	return T
+	return t
 end
 
 local function poolSectionFromEntry(p1, p2)
@@ -203,11 +201,11 @@ end
 local function applyPoolEntryConfigs(p1, List)
 	-- upvalues: FFlagSduiPerSectionPoolSizing (copy)
 	if FFlagSduiPerSectionPoolSizing or List == nil then return end
-	for i, Value in List do
+	for i, value in List do
 		local v1 = p1[i]
 		
-		if v1 ~= nil and v1.collectionItemSize == nil and Value.collectionItemSize ~= nil then
-			v1.collectionItemSize = Value.collectionItemSize
+		if v1 ~= nil and v1.collectionItemSize == nil and value.collectionItemSize ~= nil then
+			v1.collectionItemSize = value.collectionItemSize
 		end
 	end
 end
@@ -253,21 +251,21 @@ return {
 		if typeof(Entries) ~= "table" then
 			return nil
 		end
-		local T = {}
+		local t = {}
 		local Flag = false
 		
-		for i, Entry in Entries do
-			if typeof(i) == "string" and typeof(Entry) == "table" then
-				local CollectionItemSize = Entry.collection_item_size
+		for i, entry in Entries do
+			if typeof(i) == "string" and typeof(entry) == "table" then
+				local CollectionItemSize = entry.collection_item_size
 				local CollectionItemSize1 = if typeof(CollectionItemSize) == "string" and CollectionItemSize ~= "" then CollectionItemSize else nil
 				
 				if CollectionItemSize1 ~= nil then
-					T[i] = { collectionItemSize = CollectionItemSize1 }
+					t[i] = { collectionItemSize = CollectionItemSize1 }
 					Flag = true
 				end
 			end
 		end
-		return if Flag then T else nil
+		return if Flag then t else nil
 	end,
 	applyPoolEntryConfigs = applyPoolEntryConfigs,
 	normalizePoolData = normalizePoolData,
@@ -277,8 +275,8 @@ return {
 		-- upvalues: poolSectionFromEntry (copy), FFlagSduiPerSectionPoolSizing (copy)
 		local List1 = {}
 		
-		for _, Value in List do
-			local PoolSectionFromEntryResult = poolSectionFromEntry(Value, if FFlagSduiPerSectionPoolSizing then p3 else nil)
+		for _, value in List do
+			local PoolSectionFromEntryResult = poolSectionFromEntry(value, if FFlagSduiPerSectionPoolSizing then p3 else nil)
 			
 			if PoolSectionFromEntryResult ~= nil then
 				table.insert(List1, PoolSectionFromEntryResult)
@@ -287,8 +285,8 @@ return {
 		return List1
 	end,
 	sectionsHaveMultiRow = function(List): boolean
-		for _, Value in List do
-			if Value.numberOfRows ~= 1 then
+		for _, value in List do
+			if value.numberOfRows ~= 1 then
 				return true
 			end
 		end
@@ -302,27 +300,27 @@ return {
 		local EntryConfigExtrasFn: ((any, any) -> any)? = nil
 		
 		if IngestPoolSectionsResult ~= nil then
-			local T = {}
+			local t = {}
 			
-			for _, Value in List do
-				if Value.poolId ~= nil then
-					T[Value.sectionId] = true
+			for _, value in List do
+				if value.poolId ~= nil then
+					t[value.sectionId] = true
 				end
 			end
-			local T1 = {}
+			local t2 = {}
 			
 			if FFlagSduiSamePoolFeedItemSpacing then
-				for _, Value in List do
-					if Value.continuesPreviousSection then
-						T1[Value.sectionId] = true
+				for _, value1 in List do
+					if value1.continuesPreviousSection then
+						t2[value1.sectionId] = true
 					end
 				end
 			end
 			v2 = function(p10)
-				-- upvalues: T (copy), IngestPoolSectionsResult (copy)
+				-- upvalues: t (copy), IngestPoolSectionsResult (copy)
 				local Identifier = p10.identifier
 				
-				return if typeof(Identifier) == "string" and T[Identifier] then {
+				return if typeof(Identifier) == "string" and t[Identifier] then {
 					_section = {
 						cells = IngestPoolSectionsResult.getSectionCells(Identifier)
 					}
@@ -330,7 +328,7 @@ return {
 			end
 			
 			EntryConfigExtrasFn = function(p10, _)
-				-- upvalues: IngestPoolSectionsResult (copy), FFlagSduiCollectionGridRevealRows (upval), FFlagSduiSamePoolFeedItemSpacing (upval), T1 (copy)
+				-- upvalues: IngestPoolSectionsResult (copy), FFlagSduiCollectionGridRevealRows (upval), FFlagSduiSamePoolFeedItemSpacing (upval), t2 (copy)
 				local Identifier = p10.identifier
 				
 				return if typeof(Identifier) == "string" then {
@@ -341,7 +339,7 @@ return {
 						-- upvalues: IngestPoolSectionsResult (upval), Identifier (copy)
 						IngestPoolSectionsResult.setSectionDisplayedRowCount(Identifier, p11)
 					end else nil,
-					continuesPreviousSection = if FFlagSduiSamePoolFeedItemSpacing then T1[Identifier] else nil
+					continuesPreviousSection = if FFlagSduiSamePoolFeedItemSpacing then t2[Identifier] else nil
 				} else nil
 			end
 		end

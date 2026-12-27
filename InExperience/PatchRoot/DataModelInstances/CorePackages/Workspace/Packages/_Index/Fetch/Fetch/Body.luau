@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script.Parent.Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.LuauPolyfill)
@@ -10,19 +7,19 @@ Module.__index = Module
 
 function Module.new(Body)
 	-- upvalues: Module (copy)
-	local T = {}
+	local t = {}
 	
 	if type(Body) == "string" then
-		T.body = Body
+		t.body = Body
 	elseif Body == nil then
-		T.body = nil
+		t.body = nil
 	else
 		error(string.format("Expected string or nil as the first argument to Body.new(), but got: %s", (type(Body))))
 	end
-	T.bodyUsed = false
-	setmetatable(T, Module)
+	t.bodyUsed = false
+	setmetatable(t, Module)
 	
-	return T
+	return t
 end
 
 function Module:arrayBuffer()
@@ -63,6 +60,8 @@ function Module.json(p1)
 		if Success then
 			p1._json = Result
 			Callback(Result)
+			
+			return
 		else
 			Callback1("Failed to decode response body as JSON. JSON decoding is only supported for Content-Type = application/json")
 		end

@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
-local ColorMode = require(CorePackages.Packages.Foundation).Enums.ColorMode
 local TModule = require(CorePackages.Packages.t)
 local Parent = script.Parent.Parent
 local WithStyleFunction = UIBloxModule.Core.Style.withStyle
 local AppStyleProvider = UIBloxModule.App.Style.AppStyleProvider
-local Dark = ColorMode.Dark
+local Dark = require(CorePackages.Packages.Foundation).Enums.ColorMode.Dark
 local SetFeedbackFlowStateModule = require(Parent.Actions.SetFeedbackFlowState)
 local SetScreenSizeModule = require(Parent.Actions.SetScreenSize)
 local WithLocalizationFunction = require(CorePackages.Workspace.Packages.Localization).withLocalization

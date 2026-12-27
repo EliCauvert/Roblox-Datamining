@@ -1,17 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local TutilsModule = require(Parent.tutils)
-local RoactUtilsModule = require(Parent.RoactUtils)
-local CollectionViewsModule = require(Parent.CollectionViews)
 local GameTileModule = require(Parent.GameTile)
 local GameTileLayoutType = GameTileModule.GameTileTypes.GameTileLayoutType
 local TopicContentsReducer = require(Parent.TopicContentsRodux).TopicContentsReducer
 local DiscoveryTypesModule = require(Parent.DiscoveryTypes)
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local GetGameTileCollectionItemSizeFunction = GameTileModule.getGameTileCollectionItemSize
 local OmniFeedTypes = DiscoveryTypesModule.OmniFeedTypes
 local OmniFeedConstants = DiscoveryTypesModule.OmniFeedConstants
@@ -20,7 +15,7 @@ local ApportioningPreprocessingHelpersModule = require(ServerDrivenUi.DataStore.
 local FFlagLuaAppUseEffectInSignalPreprocessing = require(Parent.SharedFlags).FFlagLuaAppUseEffectInSignalPreprocessing
 local FFlagLuaAppAddRequestIdToRfySignalApportioning = require(Parent.SharedFlags).FFlagLuaAppAddRequestIdToRfySignalApportioning
 local FFlagLuaAppCompositionAlways = require(Parent.SharedFlags).FFlagLuaAppCompositionAlways
-local GetMainCollectionLayoutStoreFunction = CollectionViewsModule.getMainCollectionLayoutStore
+local GetMainCollectionLayoutStoreFunction = require(Parent.CollectionViews).getMainCollectionLayoutStore
 
 return function(p1, p2, p3)
 	-- upvalues: FFlagLuaAppCompositionAlways (copy), UseSelectorFunction (copy), TutilsModule (copy), FFlagLuaAppAddRequestIdToRfySignalApportioning (copy), TopicContentsReducer (copy), FFlagLuaAppUseEffectInSignalPreprocessing (copy), ReactModule (copy), GetSduiFeedStoreModule (copy), GetMainCollectionLayoutStoreFunction (copy), OmniFeedTypes (copy), GameTileLayoutType (copy), OmniFeedConstants (copy), GetGameTileCollectionItemSizeFunction (copy), ApportioningPreprocessingHelpersModule (copy)
@@ -46,15 +41,14 @@ return function(p1, p2, p3)
 		local SduiFeedStoreModule = GetSduiFeedStoreModule(p1)
 		local ApportioningData = {}
 		local NumItemsForAllCategories = if FFlagLuaAppCompositionAlways1 then GetMainCollectionLayoutStoreFunction(false).getNumItemsForAllCategories(false) else nil
-		
-		for i, Value in UseSelectorResult do
-			local TopicId = Value.topicId
+		for i, value in UseSelectorResult do
+			local TopicId = value.topicId
 			
-			if TopicId and Value.treatmentType == OmniFeedTypes.HomeGameGrid then
+			if TopicId and value.treatmentType == OmniFeedTypes.HomeGameGrid then
 				local Narrow = GameTileLayoutType.Narrow
 				
-				if Value.topicLayoutData then
-					local TopicLayout = Value.topicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.ComponentType]
+				if value.topicLayoutData then
+					local TopicLayout = value.topicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.ComponentType]
 					
 					if TopicLayout then
 						if TopicLayout == OmniFeedConstants.ComponentTypeDataKeys.EventTile then
@@ -66,7 +60,7 @@ return function(p1, p2, p3)
 				end
 				local GameTileCollectionItemSize = GetGameTileCollectionItemSizeFunction(Narrow)
 				local NumItemsForAllCategory = if FFlagLuaAppCompositionAlways1 then NumItemsForAllCategories[GameTileCollectionItemSize] else p2[GameTileCollectionItemSize](false).numColumns
-				local NumberOfRows = Value.numberOfRows or 99999
+				local NumberOfRows = value.numberOfRows or 99999
 				
 				if NumberOfRows == -1 then
 					NumberOfRows = 99999
@@ -76,9 +70,9 @@ return function(p1, p2, p3)
 		end
 		ApportioningPreprocessingHelpersModule.populateStartingItemIndices(ApportioningData)
 		
-		for i, Value in ApportioningData do
-			local UseSelectorResultEntry = i and (UseSelectorResult2 and UseSelectorResult2[i]) or nil
-			Value.items = UseSelectorResultEntry and UseSelectorResultEntry.entries or {}
+		for i1, value1 in ApportioningData do
+			local UseSelectorResultEntry = i1 and (UseSelectorResult2 and UseSelectorResult2[i1]) or nil
+			value1.items = UseSelectorResultEntry and UseSelectorResultEntry.entries or {}
 		end
 		SduiFeedStoreModule.updateData({ apportioningData = ApportioningData }, if FFlagLuaAppAddRequestIdToRfySignalApportioning then UseSelectorResult1 else nil)
 		

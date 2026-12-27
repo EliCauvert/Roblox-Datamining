@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local CalendarGrid = require(script.Parent.CalendarGrid).CalendarGrid
 local CalendarHeaderModule = require(script.Parent.CalendarHeader)
@@ -15,7 +12,7 @@ local UseSingleMonthCalendarStateModule = require(script.Parent.useSingleMonthCa
 local UseScaledValueModule = require(Foundation.Utility.useScaledValue)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Config = { testId = "--foundation-calendar" }
+local config = { testId = "--foundation-calendar" }
 
 local function CalendarPane(Frame)
 	-- upvalues: ReactModule (copy), ViewModule (copy), CalendarHeaderModule (copy), CalendarGrid (copy)
@@ -57,8 +54,8 @@ local function CalendarPane(Frame)
 end
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), UseScaledValueModule (copy), DateTimeLayoutUtilitiesModule (copy), UseSingleMonthCalendarStateModule (copy), DateTimeCalendarConstantsModule (copy), ReactModule (copy), ViewModule (copy), CalendarPane (copy), TimeListModule (copy), DateTimeCalendarViewUtilitiesModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseScaledValueModule (copy), DateTimeLayoutUtilitiesModule (copy), UseSingleMonthCalendarStateModule (copy), DateTimeCalendarConstantsModule (copy), ReactModule (copy), ViewModule (copy), CalendarPane (copy), TimeListModule (copy), DateTimeCalendarViewUtilitiesModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseScaledValueModuleResult = UseScaledValueModule(DateTimeLayoutUtilitiesModule.CALENDAR_WIDTH)
 	local UseScaledValueModuleResult1 = UseScaledValueModule(DateTimeLayoutUtilitiesModule.TIME_LIST_WIDTH)

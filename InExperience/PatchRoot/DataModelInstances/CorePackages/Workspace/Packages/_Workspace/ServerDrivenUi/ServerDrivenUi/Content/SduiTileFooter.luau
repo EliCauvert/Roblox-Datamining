@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
-local UIBloxModule = require(Parent.UIBlox)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
-local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
+local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
 local TextSizeModule = require(Parent.TextSize)
 
 return ReactModule.memo(function(p1)
@@ -26,7 +22,7 @@ return ReactModule.memo(function(p1)
 	local TextColor = p1.textColor or UseTokensResult.Color.Content.Default.Color3
 	local _UDim2: UDim2 = if p1.iconWidth then UDim2.new(0, p1.iconWidth, 0, p1.iconWidth) else UDim2.new(0, UseTokensResult.Size.Size_350, 0, UseTokensResult.Size.Size_350)
 	local IconColor = p1.iconColor or TextColor
-	local CeiledLineHeight = math.ceil(FontStyle.LineHeight * FontStyle.FontSize + TextSizeOffset)
+	local Ceiled = math.ceil(FontStyle.LineHeight * FontStyle.FontSize + TextSizeOffset)
 	local TextIconGap = p1.textIconGap or UseTokensResult.Gap.XSmall
 	local SectionGap = p1.sectionGap or UseTokensResult.Gap.Small
 	local HasOnActivated = p1.onActivated ~= nil
@@ -37,7 +33,7 @@ return ReactModule.memo(function(p1)
 			Position = Position,
 			AnchorPoint = AnchorPoint,
 			AutomaticSize = AutomaticSize or Enum.AutomaticSize.X,
-			Size = Size or UDim2.new(0, 0, 0, CeiledLineHeight),
+			Size = Size or UDim2.new(0, 0, 0, Ceiled),
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			LayoutOrder = LayoutOrder,
@@ -61,7 +57,7 @@ return ReactModule.memo(function(p1)
 			Position = Position,
 			AnchorPoint = AnchorPoint,
 			AutomaticSize = AutomaticSize or Enum.AutomaticSize.X,
-			Size = Size or UDim2.new(0, 0, 0, CeiledLineHeight),
+			Size = Size or UDim2.new(0, 0, 0, Ceiled),
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			LayoutOrder = LayoutOrder,
@@ -95,7 +91,7 @@ return ReactModule.memo(function(p1)
 				LayoutOrder = 2,
 				Text = p1.leftText or "",
 				AutomaticSize = Enum.AutomaticSize.X,
-				Size = UDim2.new(0, 0, 0, CeiledLineHeight),
+				Size = UDim2.new(0, 0, 0, Ceiled),
 				FontFace = NormalizeFontFaceResult,
 				TextSize = FontStyle.FontSize,
 				TextColor3 = TextColor,
@@ -120,7 +116,7 @@ return ReactModule.memo(function(p1)
 				LayoutOrder = 4,
 				Text = p1.rightText or "",
 				AutomaticSize = Enum.AutomaticSize.X,
-				Size = UDim2.new(0, 0, 0, CeiledLineHeight),
+				Size = UDim2.new(0, 0, 0, Ceiled),
 				FontFace = NormalizeFontFaceResult,
 				TextSize = FontStyle.FontSize,
 				TextColor3 = TextColor,

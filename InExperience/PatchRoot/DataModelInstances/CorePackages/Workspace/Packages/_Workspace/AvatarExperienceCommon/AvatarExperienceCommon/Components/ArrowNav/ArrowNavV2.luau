@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -18,9 +15,6 @@ return function(Frame)
 		onPressHoldInputEnded = Frame.onPressHoldInputEnded,
 		defaultUseProps = Frame.defaultUseProps
 	})
-	local HandleInputBegan = UseArrowNavScrollBehaviorModuleResult.handleInputBegan
-	local HandleInputEnded = UseArrowNavScrollBehaviorModuleResult.handleInputEnded
-	local UseResult = ReactModule.useCallback(function() end, {})
 	local ActionStandard = Frame.tokens.Color.ActionStandard
 	local SurfaceColor3 = Frame.tokens.Color.Surface.Surface_0.Color3
 	local Size900 = Frame.tokens.Size.Size_900
@@ -59,7 +53,7 @@ return function(Frame)
 			Size = UDim2.fromOffset(Size900, Size900),
 			backgroundStyle = ActionStandard.Background,
 			cornerRadius = UDim.new(0.5, 0),
-			onActivated = UseResult
+			onActivated = ReactModule.useCallback(function() end, {})
 		}, {
 			ArrowIcon = ReactModule.createElement(Icon, {
 				name = if Frame.navDirection == ConstantsModule.NAVIGATION_DIRECTION.IS_LEFT then "chevron-small-left" else "chevron-small-right",
@@ -76,8 +70,8 @@ return function(Frame)
 				Size = UDim2.new(1, 0, 1, 0),
 				Text = "",
 				ZIndex = 0,
-				[ReactModule.Event.InputBegan] = HandleInputBegan,
-				[ReactModule.Event.InputEnded] = HandleInputEnded
+				[ReactModule.Event.InputBegan] = UseArrowNavScrollBehaviorModuleResult.handleInputBegan,
+				[ReactModule.Event.InputEnded] = UseArrowNavScrollBehaviorModuleResult.handleInputEnded
 			})
 		})
 	})

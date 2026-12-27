@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local MessageBus = require(Parent.MessageBus).MessageBus
 local TModule = require(Parent.t)
 local _ = require(script.Parent.ExternalContentSharingProtocolTypes)
 local _ = require(Parent.MessageBus)
-local Module = {
+local ExternalContentSharingProtocolModule = {
 	EXTERNAL_CONTENT_SHARING_SHARE_TEXT_DESCRIPTOR = {
 		mid = MessageBus.getMessageId("ExternalContentSharing", "shareText"),
 		validateParams = TModule.strictInterface({
@@ -47,33 +44,33 @@ local Module = {
 		})
 	}
 }
-Module.__index = Module
+ExternalContentSharingProtocolModule.__index = ExternalContentSharingProtocolModule
 
-function Module.new(p1)
-	-- upvalues: MessageBus (copy), Module (copy)
-	return (setmetatable({ messageBus = p1 or MessageBus }, Module))
+function ExternalContentSharingProtocolModule.new(p1)
+	-- upvalues: MessageBus (copy), ExternalContentSharingProtocolModule (copy)
+	return (setmetatable({ messageBus = p1 or MessageBus }, ExternalContentSharingProtocolModule))
 end
 
-function Module:shareText(p1)
+function ExternalContentSharingProtocolModule:shareText(p1)
 	self.messageBus.publish(self.EXTERNAL_CONTENT_SHARING_SHARE_TEXT_DESCRIPTOR, p1)
 end
 
-function Module:shareUrl(p1)
+function ExternalContentSharingProtocolModule:shareUrl(p1)
 	self.messageBus.publish(self.EXTERNAL_CONTENT_SHARING_SHARE_URL_DESCRIPTOR, p1)
 end
 
-function Module:shareImage(p1)
+function ExternalContentSharingProtocolModule:shareImage(p1)
 	self.messageBus.publish(self.EXTERNAL_CONTENT_SHARING_SHARE_IMAGE_DESCRIPTOR, p1)
 end
 
-function Module:shareVideo(p1)
+function ExternalContentSharingProtocolModule:shareVideo(p1)
 	self.messageBus.publish(self.EXTERNAL_CONTENT_SHARING_SHARE_VIDEO_DESCRIPTOR, p1)
 end
 
-function Module:setClipboardText(p1)
+function ExternalContentSharingProtocolModule:setClipboardText(p1)
 	self.messageBus.publish(self.EXTERNAL_CONTENT_SHARING_SET_CLIPBOARD_TEXT_DESCRIPTOR, p1)
 end
 
-Module.default = Module.new()
+ExternalContentSharingProtocolModule.default = ExternalContentSharingProtocolModule.new()
 
-return Module
+return ExternalContentSharingProtocolModule

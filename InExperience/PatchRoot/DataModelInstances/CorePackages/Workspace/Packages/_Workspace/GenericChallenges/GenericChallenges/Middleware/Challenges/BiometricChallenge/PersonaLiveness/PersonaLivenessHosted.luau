@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script:FindFirstAncestor("GenericChallenges").Parent
+﻿local Parent = script:FindFirstAncestor("GenericChallenges").Parent
 local ReactModule = require(Parent.React)
 local AppLinking = require(Parent.RoactServiceTags).AppLinking
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService

@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-return function(p1)
-	local T = {}
+﻿return function(p1)
+	local t = {}
 	
 	for i = 1, #p1 do
-		T[p1[i]] = true
+		t[p1[i]] = true
 	end
-	return T
+	return t
 end

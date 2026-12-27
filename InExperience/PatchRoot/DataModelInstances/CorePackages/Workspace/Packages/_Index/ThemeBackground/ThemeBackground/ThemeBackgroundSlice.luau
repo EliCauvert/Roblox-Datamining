@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsReactModule = require(Parent1.SignalsReact)
@@ -19,20 +16,6 @@ return function(p1)
 			UseBindingResult2(Frame.AbsolutePosition)
 		end
 	end, {})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: ReactModule (upval), UseSignalBindingResult (copy), UseBindingResult (copy)
-		return ReactModule.joinBindings({ UseSignalBindingResult, UseBindingResult }):map(function(Entry): UDim2
-			local PositionDelta = Entry[1].position - Entry[2]
-			
-			return UDim2.fromOffset(PositionDelta.X, PositionDelta.Y)
-		end)
-	end, { UseSignalBindingResult })
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseSignalBindingResult (copy)
-		return UseSignalBindingResult:map(function(p2): UDim2
-			return UDim2.fromOffset(p2.size.X, p2.size.Y)
-		end)
-	end, { UseSignalBindingResult })
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundColor3 = p1.baseColor,
@@ -46,8 +29,20 @@ return function(p1)
 	}, {
 		Image = ReactModule.createElement(ThemeBackgroundImageModule, {
 			image = p1.image,
-			Position = UseMemoResult,
-			Size = UseMemoResult1
+			Position = ReactModule.useMemo(function()
+				-- upvalues: ReactModule (upval), UseSignalBindingResult (copy), UseBindingResult (copy)
+				return ReactModule.joinBindings({ UseSignalBindingResult, UseBindingResult }):map(function(Entry): UDim2
+					local PositionDelta = Entry[1].position - Entry[2]
+					
+					return UDim2.fromOffset(PositionDelta.X, PositionDelta.Y)
+				end)
+			end, { UseSignalBindingResult }),
+			Size = ReactModule.useMemo(function()
+				-- upvalues: UseSignalBindingResult (copy)
+				return UseSignalBindingResult:map(function(p2): UDim2
+					return UDim2.fromOffset(p2.size.X, p2.size.Y)
+				end)
+			end, { UseSignalBindingResult })
 		})
 	})
 end

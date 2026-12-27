@@ -1,27 +1,32 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
-local _ = require(script.Parent.FeedTypes)
+﻿local _ = require(script.Parent.FeedTypes)
 local EndStateModule = require(script.Parent.Items.EndState)
 local CaughtUpModule = require(script.Parent.Items.CaughtUp)
 local UnavailableMomentModule = require(script.Parent.Items.UnavailableMoment)
-local FFlagMomentsRenderAvatarPostsInFeed = require(Parent.SharedFlags).FFlagMomentsRenderAvatarPostsInFeed
-local Module = {}
+local FFlagMomentsRenderAvatarPostsInFeed = require(script:FindFirstAncestor("Moments").Parent.SharedFlags).FFlagMomentsRenderAvatarPostsInFeed
+local t = {}
 
-local function register(AvatarMomentModule) --[[ Line: 24 | Recovered 5 calls inlined by the compiler ]]
-	-- upvalues: Module (copy)
-	for _, Value in AvatarMomentModule do
-		Module[Value.kind] = Value
+local function _(List)
+	-- upvalues: t (copy)
+	for _, value in List do
+		t[value.kind] = value
 	end
 end
 
-
-register(require(script.Parent.Items.Moment))
-register(EndStateModule)
-register(CaughtUpModule)
-register(UnavailableMomentModule)
-if FFlagMomentsRenderAvatarPostsInFeed then
-	register(require(script.Parent.Items.AvatarMoment))
+for _, value in require(script.Parent.Items.Moment) do
+	t[value.kind] = value
 end
-return Module
+for _, value1 in EndStateModule do
+	t[value1.kind] = value1
+end
+for _, value2 in CaughtUpModule do
+	t[value2.kind] = value2
+end
+for _, value3 in UnavailableMomentModule do
+	t[value3.kind] = value3
+end
+if FFlagMomentsRenderAvatarPostsInFeed then
+	for _, value4 in require(script.Parent.Items.AvatarMoment) do
+		t[value4.kind] = value4
+	end
+end
+return t

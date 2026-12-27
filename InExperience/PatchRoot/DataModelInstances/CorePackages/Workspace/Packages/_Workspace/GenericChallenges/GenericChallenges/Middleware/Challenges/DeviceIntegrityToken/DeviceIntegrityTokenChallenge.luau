@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local Parent = GenericChallenges.Parent
 local ReactModule = require(Parent.React)
@@ -68,6 +65,8 @@ return function(p1)
 				integrityType = Data.integrityType,
 				result = Data1.result
 			})
+			
+			return
 		elseif GetFFlagEnableNewDeviceIntegrityFailureHandlingModule() then
 			UseRoactServiceResult:logRobloxTelemetryEvent(DeviceIntegrityChallengeEventModule, {}, {
 				context = ChallengeEventConstantsModule.ChallengeLifecycleEventConstants.ChallengeInvalidated,
@@ -75,6 +74,8 @@ return function(p1)
 				integrityType = Data.integrityType
 			})
 			p1.onChallengeCompleted(HttpService:JSONEncode({ redemptionToken = "", integrityType = Data.integrityType }))
+			
+			return
 		else
 			p1.onChallengeFailed()
 			UseRoactServiceResult:logRobloxTelemetryEvent(DeviceIntegrityChallengeEventModule, {}, {
@@ -89,25 +90,21 @@ return function(p1)
 	end)
 	local _UDim2 = UDim2.fromOffset(UseSelectorResult.screenSize.X, UseSelectorResult.screenSize.Y)
 	
-	if GetFFlagEnableTransparentDeviceIntegrityChallengeSpinnerModule() then
-		return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Active = true, Size = _UDim2 }, {
-			Spinner = ReactModule.createElement(Loading, {
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5),
-				size = IconSize.Large
-			})
+	return if GetFFlagEnableTransparentDeviceIntegrityChallengeSpinnerModule() then ReactModule.createElement("Frame", { BackgroundTransparency = 1, Active = true, Size = _UDim2 }, {
+		Spinner = ReactModule.createElement(Loading, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			size = IconSize.Large
 		})
-	else
-		return ReactModule.createElement("Frame", {
-			BackgroundTransparency = 0.2,
-			Active = true,
-			Size = _UDim2
-		}, {
-			Spinner = ReactModule.createElement(Loading, {
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(0.5, 0.5),
-				size = IconSize.Large
-			})
+	}) else ReactModule.createElement("Frame", {
+		BackgroundTransparency = 0.2,
+		Active = true,
+		Size = _UDim2
+	}, {
+		Spinner = ReactModule.createElement(Loading, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			size = IconSize.Large
 		})
-	end
+	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local BuildGameCardsModule = require(Parent.DataHydration.BuildGameCards)
 local FoundationModule = require(Parent.Foundation)
@@ -17,13 +14,13 @@ local Skeleton = FoundationModule.Skeleton
 local View = FoundationModule.View
 local BuildGameCardsStatus = BuildGameCardsModule.BuildGameCardsStatus
 
-local function readTelemetryGranularity(p1) --[[ Line: 35 | Recovered 4 calls inlined by the compiler ]]
+local function _(p1)
 	local Current = if p1 == nil then nil else p1.current
 	
 	return if Current == nil then {} else Current()
 end
 
-local function createGameCardsLoadCallback(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: SendBuildExperienceEventModule (copy)
 	local ClockTime = os.clock()
 	
@@ -40,26 +37,26 @@ end
 
 local function reportSwipe(p1, p2, p3: number, p4, p5)
 	-- upvalues: BuildGameCardsStatus (copy), SendBuildExperienceEventModule (copy)
-	local Data = {
+	local config = {
 		index = tostring(p3),
 		previousIndex = tostring(p5),
 		cardCount = tostring(p4)
 	}
 	
 	if p3 == 1 then
-		Data.cardType = "intro"
+		config.cardType = "intro"
 	elseif p2.getStatus(false) == BuildGameCardsStatus.Loading then
-		Data.cardType = "loading"
+		config.cardType = "loading"
 	else
-		Data.cardType = "game"
+		config.cardType = "game"
 		local Card = p2.getCards(false)[p3 - 1]
 		
 		if Card ~= nil then
-			Data.template = Card.template
-			Data.variant = Card.variant
+			config.template = Card.template
+			config.variant = Card.variant
 		end
 	end
-	SendBuildExperienceEventModule("CHAT_CAROUSEL_SWIPE", p1, Data)
+	SendBuildExperienceEventModule("CHAT_CAROUSEL_SWIPE", p1, config)
 end
 
 local function renderIntroCard()
@@ -100,8 +97,8 @@ local function createGameCard(p1, p2, Callback, p3)
 end
 
 return function(p1, Current, Enabled, Enabled1, Current1)
-	-- upvalues: BuildGameCardsModule (copy), FFlagBuildChatCardCarouselTelemetryModule (copy), ReactModule (copy), SignalsReactModule (copy), SendBuildExperienceEventModule (copy), BuildGameCardsStatus (copy), renderIntroCard (copy), renderLoadingCard (copy), createGameCard (copy), reportSwipe (copy), readTelemetryGranularity (copy)
-	local p2 = p1 or BuildGameCardsModule.getBuildGameCardsStore(false)
+	-- upvalues: BuildGameCardsModule (copy), FFlagBuildChatCardCarouselTelemetryModule (copy), ReactModule (copy), SignalsReactModule (copy), SendBuildExperienceEventModule (copy), BuildGameCardsStatus (copy), renderIntroCard (copy), renderLoadingCard (copy), createGameCard (copy), reportSwipe (copy)
+	local P14 = p1 or BuildGameCardsModule.getBuildGameCardsStore(false)
 	local IsEnabled = Enabled ~= false
 	local IsEnabled1 = Enabled1 ~= false
 	local v1 = nil
@@ -113,80 +110,83 @@ return function(p1, Current, Enabled, Enabled1, Current1)
 	end
 	local UseRefResult = ReactModule.useRef(Current)
 	UseRefResult.current = Current
-	local UseResult = ReactModule.useCallback(function(p3)
+	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: UseRefResult (copy)
 		local CurrentFunction: (any) -> () = UseRefResult.current
 		
 		if CurrentFunction ~= nil then
-			CurrentFunction(p3)
+			CurrentFunction(p2)
 		end
 	end, {})
-	local UseSignalStateResult = SignalsReactModule.useSignalState(p2.getCards)
-	local UseSignalStateResult1 = SignalsReactModule.useSignalState(p2.getStatus)
+	local UseSignalStateResult = SignalsReactModule.useSignalState(P14.getCards)
+	local UseSignalStateResult1 = SignalsReactModule.useSignalState(P14.getStatus)
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy)
+		-- upvalues: P14 (copy)
 		return function()
-			-- upvalues: p2 (upval)
-			p2.reset()
+			-- upvalues: P14 (upval)
+			P14.reset()
 		end
-	end, { p2 })
+	end, { P14 })
 	local UseRefResult1 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
-		-- upvalues: IsEnabled1 (copy), UseRefResult1 (copy), p2 (copy), FFlagBuildChatCardCarouselTelemetryModule (upval), v1 (ref), SendBuildExperienceEventModule (upval), UseSignalStateResult1 (copy), BuildGameCardsStatus (upval), readTelemetryGranularity (upval)
+		-- upvalues: IsEnabled1 (copy), UseRefResult1 (copy), P14 (copy), FFlagBuildChatCardCarouselTelemetryModule (upval), v1 (ref), SendBuildExperienceEventModule (upval), UseSignalStateResult1 (copy), BuildGameCardsStatus (upval)
 		if not IsEnabled1 then return end
 		if UseRefResult1.current then
 			if UseSignalStateResult1 == BuildGameCardsStatus.Idle then
-				local EnsureLoadedFunction: (any) -> () = p2.ensureLoaded
-				local Methods = nil
+				local EnsureLoadedFunction: (any) -> () = P14.ensureLoaded
+				local config = nil
 				
 				if FFlagBuildChatCardCarouselTelemetryModule then
 					local v2 = v1
-					local TelemetryGranularity1 = readTelemetryGranularity(v2)
+					local Current = if v2 == nil then nil else v2.current
+					local T1 = if Current == nil then {} else Current()
 					local ClockTime1 = os.clock()
-					local Enabled1 = false
-					Methods = {
-						onSettled = function(p3, p4)
-							-- upvalues: ClockTime1 (copy), SendBuildExperienceEventModule (upval), TelemetryGranularity1 (copy), Enabled1 (copy)
-							SendBuildExperienceEventModule("GAME_CARDS_LOAD", TelemetryGranularity1, {
+					local v3 = false
+					config = {
+						onSettled = function(p2, p3)
+							-- upvalues: ClockTime1 (copy), SendBuildExperienceEventModule (upval), T1 (copy), v3 (copy)
+							SendBuildExperienceEventModule("GAME_CARDS_LOAD", T1, {
 								elapsedMs = tostring((math.max(0, (math.round((os.clock() - ClockTime1) * 1000))))),
-								succeeded = tostring(p3),
-								isNextPage = tostring(Enabled1),
-								cardCount = if p4 == nil then nil else tostring(#p4.gameCards)
+								succeeded = tostring(p2),
+								isNextPage = tostring(v3),
+								cardCount = if p3 == nil then nil else tostring(#p3.gameCards)
 							})
 						end
 					}
 				else
-					Methods = nil
+					config = nil
 				end
-				EnsureLoadedFunction(Methods)
+				EnsureLoadedFunction(config)
 			end
+			return
 		else
 			UseRefResult1.current = true
-			local FetchInitialPageFunction: (any) -> () = p2.fetchInitialPage
-			local Methods = nil
+			local FetchInitialPageFunction: (any) -> () = P14.fetchInitialPage
+			local config = nil
 			
 			if FFlagBuildChatCardCarouselTelemetryModule then
-				local v3 = v1
-				local TelemetryGranularity = readTelemetryGranularity(v3)
+				local v4 = v1
+				local Current = if v4 == nil then nil else v4.current
+				local T = if Current == nil then {} else Current()
 				local ClockTime = os.clock()
-				local Enabled = false
-				Methods = {
-					onSettled = function(p3, p4)
-						-- upvalues: ClockTime (copy), SendBuildExperienceEventModule (upval), TelemetryGranularity (copy), Enabled (copy)
-						SendBuildExperienceEventModule("GAME_CARDS_LOAD", TelemetryGranularity, {
+				local v5 = false
+				config = {
+					onSettled = function(p2, p3)
+						-- upvalues: ClockTime (copy), SendBuildExperienceEventModule (upval), T (copy), v5 (copy)
+						SendBuildExperienceEventModule("GAME_CARDS_LOAD", T, {
 							elapsedMs = tostring((math.max(0, (math.round((os.clock() - ClockTime) * 1000))))),
-							succeeded = tostring(p3),
-							isNextPage = tostring(Enabled),
-							cardCount = if p4 == nil then nil else tostring(#p4.gameCards)
+							succeeded = tostring(p2),
+							isNextPage = tostring(v5),
+							cardCount = if p3 == nil then nil else tostring(#p3.gameCards)
 						})
 					end
 				}
 			else
-				Methods = nil
+				config = nil
 			end
-			FetchInitialPageFunction(Methods)
+			FetchInitialPageFunction(config)
 		end
-	end, { p2, IsEnabled1, UseSignalStateResult1, v1 })
+	end, { P14, IsEnabled1, UseSignalStateResult1, v1 })
 	
 	return {
 		cards = ReactModule.useMemo(function()
@@ -206,8 +206,8 @@ return function(p1, Current, Enabled, Enabled1, Current1)
 			if UseSignalStateResult1 == BuildGameCardsStatus.Loading then
 				table.insert(List, { key = "loading", render = renderLoadingCard })
 			end
-			for i, Value in UseSignalStateResult do
-				table.insert(List, (createGameCard(Value, i, UseResult, IsEnabled)))
+			for i, value in UseSignalStateResult do
+				table.insert(List, (createGameCard(value, i, UseResult, IsEnabled)))
 			end
 			return List
 		end, {
@@ -216,37 +216,39 @@ return function(p1, Current, Enabled, Enabled1, Current1)
 			UseResult,
 			IsEnabled
 		}),
-		onSelectedIndexChanged = ReactModule.useCallback(function(p3, p4, p5)
-			-- upvalues: FFlagBuildChatCardCarouselTelemetryModule (upval), reportSwipe (upval), v1 (ref), p2 (copy), SendBuildExperienceEventModule (upval), readTelemetryGranularity (upval)
-			if FFlagBuildChatCardCarouselTelemetryModule and p5 ~= nil then
+		onSelectedIndexChanged = ReactModule.useCallback(function(p2, p3, p4)
+			-- upvalues: FFlagBuildChatCardCarouselTelemetryModule (upval), reportSwipe (upval), v1 (ref), P14 (copy), SendBuildExperienceEventModule (upval)
+			if FFlagBuildChatCardCarouselTelemetryModule and p4 ~= nil then
 				local v2 = v1
-				reportSwipe(readTelemetryGranularity(v2), p2, p3, p4, p5)
+				local Current = if v2 == nil then nil else v2.current
+				reportSwipe(if Current == nil then {} else Current(), P14, p2, p3, p4)
 			end
-			if p4 - p3 <= 5 then
-				local LoadNextPageFunction: (any) -> () = p2.loadNextPage
-				local Methods = nil
+			if p3 - p2 <= 5 then
+				local LoadNextPageFunction: (any) -> () = P14.loadNextPage
+				local config = nil
 				
 				if FFlagBuildChatCardCarouselTelemetryModule then
 					local v3 = v1
-					local TelemetryGranularity = readTelemetryGranularity(v3)
+					local Current = if v3 == nil then nil else v3.current
+					local T = if Current == nil then {} else Current()
 					local ClockTime = os.clock()
-					local Enabled = true
-					Methods = {
-						onSettled = function(p6, p7)
-							-- upvalues: ClockTime (copy), SendBuildExperienceEventModule (upval), TelemetryGranularity (copy), Enabled (copy)
-							SendBuildExperienceEventModule("GAME_CARDS_LOAD", TelemetryGranularity, {
+					local v4 = true
+					config = {
+						onSettled = function(p5, p6)
+							-- upvalues: ClockTime (copy), SendBuildExperienceEventModule (upval), T (copy), v4 (copy)
+							SendBuildExperienceEventModule("GAME_CARDS_LOAD", T, {
 								elapsedMs = tostring((math.max(0, (math.round((os.clock() - ClockTime) * 1000))))),
-								succeeded = tostring(p6),
-								isNextPage = tostring(Enabled),
-								cardCount = if p7 == nil then nil else tostring(#p7.gameCards)
+								succeeded = tostring(p5),
+								isNextPage = tostring(v4),
+								cardCount = if p6 == nil then nil else tostring(#p6.gameCards)
 							})
 						end
 					}
 				else
-					Methods = nil
+					config = nil
 				end
-				LoadNextPageFunction(Methods)
+				LoadNextPageFunction(config)
 			end
-		end, { p2, v1 })
+		end, { P14, v1 })
 	}
 end

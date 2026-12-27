@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -16,7 +13,7 @@ local _ = require(ChatUIPrimitives.Types)
 local FFlagExpChatLatestUsernameWithoutRenderModule = require(ChatUIPrimitives.Flags.FFlagExpChatLatestUsernameWithoutRender)
 local FFlagExpChatTCWMessageRowsSubscriptionModule = require(ChatUIPrimitives.Flags.FFlagExpChatTCWMessageRowsSubscription)
 
-local function createSlotElementFactory(p1, p2, FontFace, SelectableRows, SelectionCursor, IsTranslationSettingEnabled, p3, ReportLatestUsername)
+local function _(p1, p2, FontFace, SelectableRows, SelectionCursor, IsTranslationSettingEnabled, p3, ReportLatestUsername)
 	-- upvalues: ReactModule (copy)
 	return function(p4)
 		-- upvalues: ReactModule (upval), p1 (copy), p2 (copy), FontFace (copy), SelectableRows (copy), SelectionCursor (copy), IsTranslationSettingEnabled (copy), p3 (copy), ReportLatestUsername (copy)
@@ -35,12 +32,13 @@ local function createSlotElementFactory(p1, p2, FontFace, SelectableRows, Select
 end
 
 local Signal = SignalsModule.createSignal({})
-local Config = { left = UDim.new(0, 8), right = UDim.new(0, 8) }
+local config = { left = UDim.new(0, 8), right = UDim.new(0, 8) }
 
 local function MessageRows(p1)
 	-- upvalues: SignalsReactModule (copy), ReactModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.getChildComponents)
-	local UseMemoResult = ReactModule.useMemo(function()
+	
+	return ReactModule.createElement(ReactModule.Fragment, nil, (ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (copy), ReactModule (upval)
 		local Copy = table.clone(UseSignalStateResult)
 		Copy["$layout"] = ReactModule.createElement("UIListLayout", {
@@ -49,13 +47,11 @@ local function MessageRows(p1)
 		})
 		
 		return Copy
-	end, { UseSignalStateResult })
-	
-	return ReactModule.createElement(ReactModule.Fragment, nil, UseMemoResult)
+	end, { UseSignalStateResult })))
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: Signal (copy), ReactModule (copy), SignalsModule (copy), FFlagExpChatLatestUsernameWithoutRenderModule (copy), UseMessagesMapModule (copy), BubbleEntryModule (copy), TextLineEntryModule (copy), UseMessagePoolModule (copy), FFlagExpChatTCWMessageRowsSubscriptionModule (copy), MessageRows (copy), FoundationModule (copy), BottomLockedScrollViewModule (copy), Config (copy), SignalsReactModule (copy)
+	-- upvalues: Signal (copy), ReactModule (copy), SignalsModule (copy), FFlagExpChatLatestUsernameWithoutRenderModule (copy), UseMessagesMapModule (copy), BubbleEntryModule (copy), TextLineEntryModule (copy), UseMessagePoolModule (copy), FFlagExpChatTCWMessageRowsSubscriptionModule (copy), MessageRows (copy), FoundationModule (copy), BottomLockedScrollViewModule (copy), config (copy), SignalsReactModule (copy)
 	local MessagesSignal = p1.messagesSignal or Signal
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), MessagesSignal (copy)
@@ -63,40 +59,32 @@ return ReactModule.memo(function(p1)
 			-- upvalues: MessagesSignal (upval)
 			local MessageIds = {}
 			
-			for _, Value in MessagesSignal(p2) do
-				MessageIds[#MessageIds + 1] = Value.messageId
+			for _, value in MessagesSignal(p2) do
+				MessageIds[#MessageIds + 1] = value.messageId
 			end
 			return MessageIds
 		end)
 	end, { MessagesSignal })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), SignalsModule (upval), UseMemoResult (copy)
-		if p1.selectableRows then
-			return SignalsModule.createComputed(function(p2)
-				-- upvalues: UseMemoResult (upval)
-				local UseMemoResultResult = UseMemoResult(p2)
-				
-				return UseMemoResultResult[#UseMemoResultResult]
-			end)
-		else
-			return nil
-		end
+		return if p1.selectableRows then SignalsModule.createComputed(function(p2)
+			-- upvalues: UseMemoResult (upval)
+			local UseMemoResultResult = UseMemoResult(p2)
+			
+			return UseMemoResultResult[#UseMemoResultResult]
+		end) else nil
 	end, { UseMemoResult, p1.selectableRows })
 	
 	if FFlagExpChatLatestUsernameWithoutRenderModule then
 		local OnLatestUsernameChangedFunction = p1.onLatestUsernameChanged
 		ReactModule.useEffect(function()
 			-- upvalues: UseMemoResult1 (copy), OnLatestUsernameChangedFunction (copy), SignalsModule (upval)
-			if UseMemoResult1 == nil or OnLatestUsernameChangedFunction == nil then
-				return nil
-			else
-				return SignalsModule.createEffect(function(p2)
-					-- upvalues: UseMemoResult1 (upval), OnLatestUsernameChangedFunction (upval)
-					if UseMemoResult1(p2) == nil then
-						OnLatestUsernameChangedFunction(nil)
-					end
-				end)
-			end
+			return if UseMemoResult1 == nil or OnLatestUsernameChangedFunction == nil then nil else SignalsModule.createEffect(function(p2)
+				-- upvalues: UseMemoResult1 (upval), OnLatestUsernameChangedFunction (upval)
+				if UseMemoResult1(p2) == nil then
+					OnLatestUsernameChangedFunction(nil)
+				end
+			end)
 		end, { UseMemoResult1, OnLatestUsernameChangedFunction })
 	end
 	local UseMessagesMapModuleResult = UseMessagesMapModule(MessagesSignal)
@@ -134,37 +122,25 @@ return ReactModule.memo(function(p1)
 	})
 	
 	if FFlagExpChatTCWMessageRowsSubscriptionModule then
-		local UseMemoResult2 = ReactModule.useMemo(function()
-			-- upvalues: ReactModule (upval), MessageRows (upval), UseMessagePoolModuleResult (copy)
-			return {
-				rows = ReactModule.createElement(MessageRows, { getChildComponents = UseMessagePoolModuleResult })
-			}
-		end, { UseMessagePoolModuleResult })
-		
 		return ReactModule.createElement(FoundationModule.View, {
 			tag = "fill padding-y-xsmall",
 			Size = p1.Size or UDim2.fromScale(1, 1)
 		}, {
 			scrollView = ReactModule.createElement(BottomLockedScrollViewModule, {
 				Size = UDim2.fromScale(1, 1),
-				contentPadding = p1.contentPadding or Config,
-				children = UseMemoResult2,
+				contentPadding = p1.contentPadding or config,
+				children = ReactModule.useMemo(function()
+					-- upvalues: ReactModule (upval), MessageRows (upval), UseMessagePoolModuleResult (copy)
+					return {
+						rows = ReactModule.createElement(MessageRows, { getChildComponents = UseMessagePoolModuleResult })
+					}
+				end, { UseMessagePoolModuleResult }),
 				onScroll = p1.onScroll,
 				selectableRows = p1.selectableRows
 			})
 		})
 	else
 		local UseSignalStateResult = SignalsReactModule.useSignalState(UseMessagePoolModuleResult)
-		local UseMemoResult3 = ReactModule.useMemo(function()
-			-- upvalues: UseSignalStateResult (copy), ReactModule (upval)
-			local Copy = table.clone(UseSignalStateResult)
-			Copy["$layout"] = ReactModule.createElement("UIListLayout", {
-				SortOrder = Enum.SortOrder.LayoutOrder,
-				Padding = UDim.new(0, 2)
-			})
-			
-			return Copy
-		end, { UseSignalStateResult })
 		
 		return ReactModule.createElement(FoundationModule.View, {
 			tag = "fill padding-y-xsmall",
@@ -172,8 +148,17 @@ return ReactModule.memo(function(p1)
 		}, {
 			scrollView = ReactModule.createElement(BottomLockedScrollViewModule, {
 				Size = UDim2.fromScale(1, 1),
-				contentPadding = p1.contentPadding or Config,
-				children = UseMemoResult3,
+				contentPadding = p1.contentPadding or config,
+				children = ReactModule.useMemo(function()
+					-- upvalues: UseSignalStateResult (copy), ReactModule (upval)
+					local Copy = table.clone(UseSignalStateResult)
+					Copy["$layout"] = ReactModule.createElement("UIListLayout", {
+						SortOrder = Enum.SortOrder.LayoutOrder,
+						Padding = UDim.new(0, 2)
+					})
+					
+					return Copy
+				end, { UseSignalStateResult }),
 				onScroll = p1.onScroll,
 				selectableRows = p1.selectableRows
 			})

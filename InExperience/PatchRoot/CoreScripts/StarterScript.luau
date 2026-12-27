@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 42.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ScriptContext = game:GetService("ScriptContext")
 local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
@@ -41,7 +38,7 @@ local GetFFlagEnableCrossExpVoiceFunction = require(CorePackages.Workspace.Packa
 local FStringReactSchedulingContext = require(CorePackages.Workspace.Packages.SharedFlags).FStringReactSchedulingContext
 local FFlagInAppBugReporterReportMenuEntry = require(CorePackages.Workspace.Packages.SharedFlags).FFlagInAppBugReporterReportMenuEntry
 local GetFFlagEnableInAppBugReportingFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagEnableInAppBugReporting
-local FFlagFriendsCallingClientGateDev = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingClientGateDEV = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFriendsCallingClientGate_DEV
 local LuaAppEnableToastNotificationsCoreScripts4 = game:DefineFastFlag("LuaAppEnableToastNotificationsCoreScripts4", false)
 local DisableLuobuWarningToast = game:DefineFastFlag("DisableLuobuWarningToast", false)
 local FFlagDebugDisableExperienceChatMainModule = require(RobloxGui.Modules.Flags.FFlagDebugDisableExperienceChatMain)
@@ -92,10 +89,9 @@ if require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableSchedulerFlag
 	end
 end
 local FFlagEnableAEGIS2CommsFAEUpsell = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableAEGIS2CommsFAEUpsell
-local FFlagInitializeSduiForInExperience = require(CorePackages.Workspace.Packages.SharedFlags).FFlagInitializeSduiForInExperience
 local FFlagEdpGameLeavePromptsPassIsCoplaySession = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEdpGameLeavePromptsPassIsCoplaySession
 
-if FFlagInitializeSduiForInExperience then
+if require(CorePackages.Workspace.Packages.SharedFlags).FFlagInitializeSduiForInExperience then
 	require(Modules.ServerDrivenUi.initializeSduiForInExperience)()
 end
 local LocalPlayer = Players.LocalPlayer
@@ -114,7 +110,7 @@ end
 if GetFFlagEnableAppChatInExperienceFunction() then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/AppChatMain", RobloxGui)
 end
-if FFlagFriendsCallingClientGateDev then
+if FFlagFriendsCallingClientGateDEV then
 	ScriptContext:AddCoreScriptLocal("CoreScripts/FriendsCallingMain", RobloxGui)
 end
 if GetFFlagEnableCrossExpVoiceFunction() then
@@ -232,6 +228,8 @@ if game:GetEngineFeature("LuobuModerationStatus") then
 		
 		if not Success then
 			warn("Failure to Start CoreScript module " .. Watermark.Name .. ".\n" .. Result)
+			
+			return
 		end
 	end)()
 end
@@ -397,6 +395,8 @@ coroutine.wrap(function()
 	
 	if not Success2 then
 		warn("Failure to Start CoreScript module " .. UserGui.Name .. ".\n" .. Result2)
+		
+		return
 	end
 end)()
 coroutine.wrap(safeRequire)(RobloxGui.Modules.VR.VRAvatarGestures.VRAvatarGesturesClient)

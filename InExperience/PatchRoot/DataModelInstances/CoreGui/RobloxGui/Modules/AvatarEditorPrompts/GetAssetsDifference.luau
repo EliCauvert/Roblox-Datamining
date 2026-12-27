@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local _ = require(CorePackages.Packages.Promise)
 local GetCurrentHumanoidDescriptionModule = require(script.Parent.GetCurrentHumanoidDescription)
@@ -32,13 +29,13 @@ return function(p1)
 			-- upvalues: AddedAndRemovedIds (copy), AddedAndRemovedIds2 (copy)
 			local AddedNames = {}
 			
-			for _, AddedAndRemovedId in ipairs(AddedAndRemovedIds) do
-				table.insert(AddedNames, Result[AddedAndRemovedId])
+			for _, addedAndRemovedId in ipairs(AddedAndRemovedIds) do
+				table.insert(AddedNames, Result[addedAndRemovedId])
 			end
 			local RemovedNames = {}
 			
-			for _, Value in ipairs(AddedAndRemovedIds2) do
-				table.insert(RemovedNames, Result[Value])
+			for _, value in ipairs(AddedAndRemovedIds2) do
+				table.insert(RemovedNames, Result[value])
 			end
 			return {
 				addedNames = AddedNames,

@@ -1,20 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local PromiseModule = require(Parent.Parent.Promise)
 local CallProtocolConstantsModule = require(Parent.CallProtocolConstants)
 local _ = require(Parent.CallProtocolTypes)
 local MessageBusService = game:GetService("MessageBusService")
-local Module = {}
-Module.__index = Module
+local CallProtocolModule = {}
+CallProtocolModule.__index = CallProtocolModule
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function CallProtocolModule.new()
+	-- upvalues: CallProtocolModule (copy)
+	return (setmetatable({}, CallProtocolModule))
 end
 
-function Module:initCall(CallerId, CalleeId, CallerCombinedName, CalleeCombinedName, Muted, CamEnabled, CallerUniqueIdentifier, p1)
+function CallProtocolModule:initCall(CallerId, CalleeId, CallerCombinedName, CalleeCombinedName, Muted, CamEnabled, CallerUniqueIdentifier, p1)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_INIT_CALL, {
 		callerId = CallerId,
@@ -28,37 +25,37 @@ function Module:initCall(CallerId, CalleeId, CallerCombinedName, CalleeCombinedN
 	})
 end
 
-function Module:answerCall(CallId)
+function CallProtocolModule:answerCall(CallId)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_ANSWER_CALL, { callId = CallId })
 end
 
-function Module:answerSuccessCall(CallId)
+function CallProtocolModule:answerSuccessCall(CallId)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_ANSWER_SUCCESS_CALL, { callId = CallId })
 end
 
-function Module:rejectCall(CallId)
+function CallProtocolModule:rejectCall(CallId)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_REJECT_CALL, { callId = CallId })
 end
 
-function Module:cancelCall(CallId)
+function CallProtocolModule:cancelCall(CallId)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_CANCEL_CALL, { callId = CallId })
 end
 
-function Module:teleportSuccessCall(CallId)
+function CallProtocolModule:teleportSuccessCall(CallId)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_TELEPORT_SUCCESS_CALL, { callId = CallId })
 end
 
-function Module:finishCall(CallId)
+function CallProtocolModule:finishCall(CallId)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_FINISH_CALL, { callId = CallId })
 end
 
-function Module:getCallState()
+function CallProtocolModule:getCallState()
 	-- upvalues: PromiseModule (copy), MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return (PromiseModule.new(function(Callback, _)
 		-- upvalues: MessageBusService (upval), CallProtocolConstantsModule (upval)
@@ -69,64 +66,64 @@ function Module:getCallState()
 	end))
 end
 
-function Module:updateMicAndCamState(Muted, CamEnabled)
+function CallProtocolModule:updateMicAndCamState(Muted, CamEnabled)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
-	local T = {}
+	local t = {}
 	
 	if Muted ~= nil then
-		T.muted = Muted
+		t.muted = Muted
 	end
 	if CamEnabled ~= nil then
-		T.camEnabled = CamEnabled
+		t.camEnabled = CamEnabled
 	end
-	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_UDPATE_MIC_AND_CAM_STATE, T)
+	MessageBusService:Publish(CallProtocolConstantsModule.MESSAGE_UDPATE_MIC_AND_CAM_STATE, t)
 end
 
-function Module:listenToHandleInitCall(Callback)
+function CallProtocolModule:listenToHandleInitCall(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_INIT_CALL, Callback, false, true)
 end
 
-function Module:listenToHandleConnectingCall(Callback)
+function CallProtocolModule:listenToHandleConnectingCall(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_CONNECTING_CALL, Callback, false, true)
 end
 
-function Module:listenToHandleTeleportingCall(Callback)
+function CallProtocolModule:listenToHandleTeleportingCall(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_TELEPORTING_CALL, Callback, false, true)
 end
 
-function Module:listenToHandleActiveCall(Callback)
+function CallProtocolModule:listenToHandleActiveCall(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_ACTIVE_CALL, Callback, false, true)
 end
 
-function Module:listenToHandleEndCall(Callback)
+function CallProtocolModule:listenToHandleEndCall(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_END_CALL, Callback, false, true)
 end
 
-function Module:listenToHandleCallMessage(Callback)
+function CallProtocolModule:listenToHandleCallMessage(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_CALL_MESSAGE, Callback, false, true)
 end
 
-function Module:listenToHandleMicAndCamChanged(Callback)
+function CallProtocolModule:listenToHandleMicAndCamChanged(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_MIC_AND_CAM_CHANGED, Callback, false, true)
 end
 
-function Module:listenToHandleTransferCallTeleportLeave(Callback)
+function CallProtocolModule:listenToHandleTransferCallTeleportLeave(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_TRANSFER_CALL_TELEPORT_LEAVE, Callback, false, true)
 end
 
-function Module:listenToHandleTransferCallTeleportJoin(Callback)
+function CallProtocolModule:listenToHandleTransferCallTeleportJoin(Callback)
 	-- upvalues: MessageBusService (copy), CallProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(CallProtocolConstantsModule.MESSAGE_HANDLE_TRANSFER_CALL_TELEPORT_JOIN, Callback, false, true)
 end
 
-Module.default = Module.new()
+CallProtocolModule.default = CallProtocolModule.new()
 
-return Module
+return CallProtocolModule

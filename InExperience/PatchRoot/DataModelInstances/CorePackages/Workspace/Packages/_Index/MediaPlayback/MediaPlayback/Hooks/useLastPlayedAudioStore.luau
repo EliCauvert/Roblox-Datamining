@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local MediaPlayback = script:FindFirstAncestor("MediaPlayback")
-local SignalsReactModule = require(MediaPlayback.Parent.SignalsReact)
+﻿local MediaPlayback = script:FindFirstAncestor("MediaPlayback")
 local _ = require(MediaPlayback.Stores.getAudioPlaybackStore.types)
 local GetAudioPlaybackStoreModule = require(MediaPlayback.Stores.getAudioPlaybackStore)
 local UseAudioStoreModule = require(MediaPlayback.Hooks.useAudioStore)
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(MediaPlayback.Parent.SignalsReact).useSignalState
 
 return function()
 	-- upvalues: UseSignalStateFunction (copy), GetAudioPlaybackStoreModule (copy), UseAudioStoreModule (copy)

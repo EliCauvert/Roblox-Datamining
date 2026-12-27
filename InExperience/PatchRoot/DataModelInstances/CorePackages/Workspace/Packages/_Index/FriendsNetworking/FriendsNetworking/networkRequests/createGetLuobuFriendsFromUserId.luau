@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local FriendsUrlModule = require(script.Parent.Parent.FRIENDS_URL)
+﻿local FRIENDSURLModule = require(script.Parent.Parent.FRIENDS_URL)
 local _ = require(script.Parent.Parent.networkingFriendsTypes)
 
 return function(p1)
-	-- upvalues: FriendsUrlModule (copy)
+	-- upvalues: FRIENDSURLModule (copy)
 	return p1.roduxNetworking.GET("GetLuobuFriendsFromUserId", function(Callback, p2, p3)
-		-- upvalues: FriendsUrlModule (upval)
-		return Callback(FriendsUrlModule):path("v1"):path("users"):id(p2):path("luobu-friends"):queryArgs({
+		-- upvalues: FRIENDSURLModule (upval)
+		return Callback(FRIENDSURLModule):path("v1"):path("users"):id(p2):path("luobu-friends"):queryArgs({
 			userOpenId = p3.userOpenId,
 			userAccessToken = p3.userAccessToken,
 			type = p3.type,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local App = script:FindFirstAncestor("App")
+﻿local App = script:FindFirstAncestor("App")
 local Parent = App.Parent
 local Core = Parent.Core
 local Parent1 = Parent.Parent
@@ -103,8 +100,6 @@ function LinkButton.renderWithSelectionCursorProvider(p1, _, SelectionImageObjec
 			ContentStyleModule.Transparency = 0.3
 		end
 		local ScaledRelativeSize = FontStyle.RelativeSize * p2.Font.BaseSize
-		local X = p1.props.debugGetTextSize(CleanRichTextTagsModule(p1.props.text), ScaledRelativeSize, FontStyle.Font, Vector2.new(10000, 0)).X
-		local ApplyRichTextUnderlineResult = if p1.props.underlineAlwaysEnabled or DebugControlState == ControlStateModule.Hover or DebugControlState == ControlStateModule.Pressed then p1.applyRichTextUnderline(p1.props.text) else p1.props.text
 		
 		return RoactModule.createElement(Focusable[InteractableModule], {
 			AnchorPoint = p1.props.anchorPoint,
@@ -125,14 +120,14 @@ function LinkButton.renderWithSelectionCursorProvider(p1, _, SelectionImageObjec
 			NextSelectionDown = p1.props.NextSelectionDown
 		}, {
 			sizeConstraint = RoactModule.createElement("UISizeConstraint", {
-				MinSize = Vector2.new(X + p1.props.minPaddingX * 2, ScaledRelativeSize + p1.props.minPaddingY * 2)
+				MinSize = Vector2.new(p1.props.debugGetTextSize(CleanRichTextTagsModule(p1.props.text), ScaledRelativeSize, FontStyle.Font, Vector2.new(10000, 0)).X + p1.props.minPaddingX * 2, ScaledRelativeSize + p1.props.minPaddingY * 2)
 			}),
 			textLabel = RoactModule.createElement(GenericTextLabelModule, {
 				BackgroundTransparency = 1,
 				RichText = true,
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.fromScale(0.5, 0.5),
-				Text = ApplyRichTextUnderlineResult,
+				Text = if p1.props.underlineAlwaysEnabled or DebugControlState == ControlStateModule.Hover or DebugControlState == ControlStateModule.Pressed then p1.applyRichTextUnderline(p1.props.text) else p1.props.text,
 				fontStyle = FontStyle,
 				colorStyle = ContentStyleModule
 			}),

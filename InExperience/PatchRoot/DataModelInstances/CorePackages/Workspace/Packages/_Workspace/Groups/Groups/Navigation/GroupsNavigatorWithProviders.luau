@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local GroupsPageModule = require(Groups.Components.GroupsPage)
@@ -50,43 +47,44 @@ local function GroupsWithContext(p1)
 			UseIsCompactTouchModuleResult
 		})
 	end
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: InitializeGroupsAnalyticsModule (upval), UseGroupsWrapperContextModuleResult (copy)
-		local InitializeGroupsAnalyticsModuleResult = InitializeGroupsAnalyticsModule()
-		InitializeGroupsAnalyticsModuleResult.updateInfoForAllEvents({ userId = UseGroupsWrapperContextModuleResult.userId })
-		
-		return InitializeGroupsAnalyticsModuleResult
-	end, { UseGroupsWrapperContextModuleResult.userId })
-	local UseMemoResult1 = if FFlagEnableGroupSidebarSdui then ReactModule.useMemo(function()
+	local UseMemoResult = if FFlagEnableGroupSidebarSdui then ReactModule.useMemo(function()
 		-- upvalues: Callback (upval), UseGroupsWrapperContextModuleResult (copy)
 		if not Callback(UseGroupsWrapperContextModuleResult.groupId) then
 			return nil
 		end
-		local Map = {
+		local config = {
 			[`group:{UseGroupsWrapperContextModuleResult.groupId}`] = true
 		}
 		
 		if UseGroupsWrapperContextModuleResult.expandedBranch == "posts" then
-			Map[`forums:{UseGroupsWrapperContextModuleResult.groupId}`] = true
+			config[`forums:{UseGroupsWrapperContextModuleResult.groupId}`] = true
 		end
-		return Map
+		return config
 	end, {
 		UseGroupsWrapperContextModuleResult.expandedBranch,
 		UseGroupsWrapperContextModuleResult.groupId
 	}) else nil
-	local Data = if FFlagEnableGroupOverviewPane then {
+	local Config = if FFlagEnableGroupOverviewPane then {
 		GroupsContent = ReactModule.createElement(GroupsNavigatorModule, p1)
 	} else {
 		GroupsPage = ReactModule.createElement(GroupsPageModule, p1)
 	}
 	
-	return ReactModule.createElement(GroupsAnalyticsContextModule.Provider, { value = UseMemoResult }, if FFlagEnableGroupSidebarSdui then ReactModule.createElement(v1, {
+	return ReactModule.createElement(GroupsAnalyticsContextModule.Provider, {
+		value = ReactModule.useMemo(function()
+			-- upvalues: InitializeGroupsAnalyticsModule (upval), UseGroupsWrapperContextModuleResult (copy)
+			local InitializeGroupsAnalyticsModuleResult = InitializeGroupsAnalyticsModule()
+			InitializeGroupsAnalyticsModuleResult.updateInfoForAllEvents({ userId = UseGroupsWrapperContextModuleResult.userId })
+			
+			return InitializeGroupsAnalyticsModuleResult
+		end, { UseGroupsWrapperContextModuleResult.userId })
+	}, if FFlagEnableGroupSidebarSdui then ReactModule.createElement(v1, {
 		resetKey = `{UseGroupsWrapperContextModuleResult.userId}:{UseGroupsWrapperContextModuleResult.groupId or "primary"}:{UseGroupsWrapperContextModuleResult.expandedBranch or ""}`,
 		initialGroupId = if UseGroupsWrapperContextModuleResult.expandedBranch then nil else UseGroupsWrapperContextModuleResult.groupId,
-		initialExpanded = UseMemoResult1,
+		initialExpanded = UseMemoResult,
 		revealGroupId = UseGroupsWrapperContextModuleResult.groupId,
 		enterFrom = UseGroupsWrapperContextModuleResult.enterFrom
-	}, Data) else Data)
+	}, Config) else Config)
 end
 
 if FFlagEnableGroupOverviewPane then

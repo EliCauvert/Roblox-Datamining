@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local _ = require(script.Analytics.VideoAnalyticsTypes)
-local FFlagPromptsVideoSheetSupport = require(script.Parent.SharedFlags).FFlagPromptsVideoSheetSupport
+﻿local _ = require(script.Analytics.VideoAnalyticsTypes)
 
 return {
 	FeedVideoPlaybackContext = require(script.FeedVideoPlaybackContext),
@@ -20,7 +16,7 @@ return {
 	isVideoEligibleForPlayability = require(script.isVideoEligibleForPlayability),
 	RoundIconButton = require(script.RoundIconButton),
 	useCanDevicePlayVideoPreview = require(script.useCanDevicePlayVideoPreview),
-	useExclusiveVideoPlayback = if FFlagPromptsVideoSheetSupport then require(script.useExclusiveVideoPlayback) else nil,
+	useExclusiveVideoPlayback = if require(script.Parent.SharedFlags).FFlagPromptsVideoSheetSupport then require(script.useExclusiveVideoPlayback) else nil,
 	useFeedVideoPlaybackContext = require(script.useFeedVideoPlaybackContext),
 	useTagAsViewportAutoplayCandidate = require(script.useTagAsViewportAutoplayCandidate),
 	ReadingOrderPosition = require(script.ReadingOrderPosition),

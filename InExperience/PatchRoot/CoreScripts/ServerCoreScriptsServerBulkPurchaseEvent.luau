@@ -1,31 +1,27 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local CorePackages = game:GetService("CorePackages")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local Url = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Url
-local FFlagAXEnableInspectAndBuyBulkPurchase = require(CorePackages.Workspace.Packages.SharedFlags).FFlagAXEnableInspectAndBuyBulkPurchase
 local FIntBulkPurchaseRequestLimit = require(CorePackages.Workspace.Packages.SharedFlags).FIntBulkPurchaseRequestLimit
 local FIntBulkPurchaseThrottleLimit = require(CorePackages.Workspace.Packages.SharedFlags).FIntBulkPurchaseThrottleLimit
 local FFlagFilterOutShopOnlyItemsOnBulkPurchase = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFilterOutShopOnlyItemsOnBulkPurchase
 local FFlagAXEnableTimedOptionsServerScript = require(CorePackages.Workspace.Packages.SharedFlags).FFlagAXEnableTimedOptionsServerScript
 
-if FFlagAXEnableInspectAndBuyBulkPurchase then
+if require(CorePackages.Workspace.Packages.SharedFlags).FFlagAXEnableInspectAndBuyBulkPurchase then
 	local ServerSideBulkPurchaseEvent = Instance.new("RemoteEvent")
 	ServerSideBulkPurchaseEvent.Name = "ServerSideBulkPurchaseEvent"
 	ServerSideBulkPurchaseEvent.Parent = RobloxReplicatedStorage
 	local NewCurrentTimes = {}
 	local Config = if FFlagFilterOutShopOnlyItemsOnBulkPurchase then { ShopOnly = "ShopOnly" } else nil
-	local Data = {
+	local config = {
 		Bundle = Enum.MarketplaceProductType.AvatarBundle,
 		Asset = Enum.MarketplaceProductType.AvatarAsset
 	}
 	
-	local function getBatchItemDetailsServerSide(Items)
+	local function _(Items)
 		-- upvalues: Url (copy), FFlagAXEnableTimedOptionsServerScript (copy), HttpService (copy), HttpRbxApiService (copy)
 		local Success, Result = pcall(function()
 			-- upvalues: Url (upval), FFlagAXEnableTimedOptionsServerScript (upval), Items (copy), HttpService (upval), HttpRbxApiService (upval)
@@ -33,12 +29,12 @@ if FFlagAXEnableInspectAndBuyBulkPurchase then
 			local Json = nil
 			
 			if FFlagAXEnableTimedOptionsServerScript then
-				local Items1 = {}
+				local Items = {}
 				
-				for _, Value in Items do
-					table.insert(Items1, { id = Value.id, itemType = Value.itemType })
+				for _, value in Items do
+					table.insert(Items, { id = value.id, itemType = value.itemType })
 				end
-				Json = HttpService:JSONEncode({ items = Items1 })
+				Json = HttpService:JSONEncode({ items = Items })
 			else
 				Json = HttpService:JSONEncode({ items = Items })
 			end
@@ -56,8 +52,8 @@ if FFlagAXEnableInspectAndBuyBulkPurchase then
 		return (ItemRestrictions and table.find(ItemRestrictions, "Limited")) ~= nil or FoundIndex ~= nil or FoundIndex1 ~= nil
 	end
 	
-	local function validatePlayer(Player: Player): boolean
-		return Player.UserId and not (Player.UserId <= 0) or false
+	local _ = function(Player: Player): boolean
+		return Player.UserId and Player.UserId > 0 or false
 	end
 	
 	local function validateItem(p1): boolean
@@ -79,13 +75,13 @@ if FFlagAXEnableInspectAndBuyBulkPurchase then
 		end
 		local Count = 0
 		
-		for _, Value in List do
+		for _, value in List do
 			if FIntBulkPurchaseRequestLimit <= Count then break end
-			if validateItem(Value) then
+			if validateItem(value) then
 				table.insert(List1, {
-					id = Value.id,
-					itemType = Value.itemType,
-					PurchaseOptions = if FFlagAXEnableTimedOptionsServerScript then Value.PurchaseOptions else nil
+					id = value.id,
+					itemType = value.itemType,
+					PurchaseOptions = if FFlagAXEnableTimedOptionsServerScript then value.PurchaseOptions else nil
 				})
 				Count += 1
 			end
@@ -93,14 +89,14 @@ if FFlagAXEnableInspectAndBuyBulkPurchase then
 		return List1
 	end
 	
-	local function isThrottled(Player): boolean --[[ Line: 195 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(Key): boolean
 		-- upvalues: NewCurrentTimes (copy), FIntBulkPurchaseThrottleLimit (copy)
-		local NewCurrentTime = NewCurrentTimes[Player]
+		local NewCurrentTime = NewCurrentTimes[Key]
 		
 		if NewCurrentTime and tick() < NewCurrentTime then
 			return true
 		else
-			NewCurrentTimes[Player] = tick() + FIntBulkPurchaseThrottleLimit
+			NewCurrentTimes[Key] = tick() + FIntBulkPurchaseThrottleLimit
 			
 			return false
 		end
@@ -111,10 +107,18 @@ if FFlagAXEnableInspectAndBuyBulkPurchase then
 		NewCurrentTimes[Player] = nil
 	end)
 	ServerSideBulkPurchaseEvent.OnServerEvent:Connect(function(Player: Player, p1)
-		-- upvalues: NewCurrentTimes (copy), FIntBulkPurchaseThrottleLimit (copy), validateIncomingItems (copy), Url (copy), FFlagAXEnableTimedOptionsServerScript (copy), HttpService (copy), HttpRbxApiService (copy), isLimited (copy), FFlagFilterOutShopOnlyItemsOnBulkPurchase (copy), Config (copy), Data (copy), MarketplaceService (copy), isThrottled (copy)
+		-- upvalues: NewCurrentTimes (copy), FIntBulkPurchaseThrottleLimit (copy), validateIncomingItems (copy), Url (copy), FFlagAXEnableTimedOptionsServerScript (copy), HttpService (copy), HttpRbxApiService (copy), isLimited (copy), FFlagFilterOutShopOnlyItemsOnBulkPurchase (copy), Config (copy), config (copy), MarketplaceService (copy)
 		if (not Player.UserId or Player.UserId <= 0) and true then return end
-		local IsThrottled: boolean = isThrottled(Player)
-		if IsThrottled then return end
+		local NewCurrentTime = NewCurrentTimes[Player]
+		local Flag = nil
+		
+		if NewCurrentTime and tick() < NewCurrentTime then
+			Flag = true
+		else
+			NewCurrentTimes[Player] = tick() + FIntBulkPurchaseThrottleLimit
+			Flag = false
+		end
+		if Flag then return end
 		local ValidateIncomingItemsResult = validateIncomingItems(p1)
 		
 		if ValidateIncomingItemsResult == nil or #ValidateIncomingItemsResult == 0 then return end
@@ -124,12 +128,12 @@ if FFlagAXEnableInspectAndBuyBulkPurchase then
 			local Json = nil
 			
 			if FFlagAXEnableTimedOptionsServerScript then
-				local Items1 = {}
+				local Items = {}
 				
-				for _, Value in ValidateIncomingItemsResult do
-					table.insert(Items1, { id = Value.id, itemType = Value.itemType })
+				for _, value in ValidateIncomingItemsResult do
+					table.insert(Items, { id = value.id, itemType = value.itemType })
 				end
-				Json = HttpService:JSONEncode({ items = Items1 })
+				Json = HttpService:JSONEncode({ items = Items })
 			else
 				Json = HttpService:JSONEncode({ items = ValidateIncomingItemsResult })
 			end
@@ -139,21 +143,21 @@ if FFlagAXEnableInspectAndBuyBulkPurchase then
 		local T = if FFlagAXEnableTimedOptionsServerScript then {} else nil
 		
 		if FFlagAXEnableTimedOptionsServerScript then
-			for _, Value in ValidateIncomingItemsResult do
-				if Value.PurchaseOptions and T then
-					T[Value.id] = Value.PurchaseOptions
+			for _, value in ValidateIncomingItemsResult do
+				if value.PurchaseOptions and T then
+					T[value.id] = value.PurchaseOptions
 				end
 			end
 		end
 		local List = {}
 		
 		if Result1 ~= nil then
-			for _, Entry in Result1.data do
-				if (Entry.saleLocationType ~= "MyExperiencesOnly" and Entry.saleLocationType ~= "ExperiencesById" and Entry.saleLocationType ~= "ExperiencesDevApiOnly" or Entry.unitsAvailableForConsumption == 0 and isLimited(Entry)) and (not FFlagFilterOutShopOnlyItemsOnBulkPurchase or not Config or Entry.saleLocationType ~= Config.ShopOnly or Entry.unitsAvailableForConsumption == 0 and isLimited(Entry)) then
+			for _, entry in Result1.data do
+				if (entry.saleLocationType ~= "MyExperiencesOnly" and entry.saleLocationType ~= "ExperiencesById" and entry.saleLocationType ~= "ExperiencesDevApiOnly" or entry.unitsAvailableForConsumption == 0 and isLimited(entry)) and (not FFlagFilterOutShopOnlyItemsOnBulkPurchase or not Config or entry.saleLocationType ~= Config.ShopOnly or entry.unitsAvailableForConsumption == 0 and isLimited(entry)) then
 					table.insert(List, {
-						Id = tostring(Entry.id),
-						Type = Data[Entry.itemType],
-						PurchaseOptions = if FFlagAXEnableTimedOptionsServerScript and T and T[Entry.id] then T[Entry.id] else nil
+						Id = tostring(entry.id),
+						Type = config[entry.itemType],
+						PurchaseOptions = if FFlagAXEnableTimedOptionsServerScript and T and T[entry.id] then T[entry.id] else nil
 					})
 				end
 			end

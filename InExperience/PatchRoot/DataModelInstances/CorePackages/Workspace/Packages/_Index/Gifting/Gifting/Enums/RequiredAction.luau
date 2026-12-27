@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Module = {
+﻿local RequiredActionModule = {
 	Unknown = "Unknown",
 	PlusMembershipRequired = "PlusMembershipRequired"
 }
-local T = {}
+local t = {}
 
-for _, Value in pairs(Module) do
-	T[Value] = true
+for _, value in pairs(RequiredActionModule) do
+	t[value] = true
 end
-function Module.fromValue(p1)
-	-- upvalues: T (copy)
-	return if p1 == nil or not T[p1] then nil else p1
+function RequiredActionModule.fromValue(p1)
+	-- upvalues: t (copy)
+	return if p1 == nil or not t[p1] then nil else p1
 end
 
-function Module.fromValues(List)
-	-- upvalues: Module (copy)
+function RequiredActionModule.fromValues(List)
+	-- upvalues: RequiredActionModule (copy)
 	if type(List) ~= "table" then
 		return nil
 	end
 	local FromValueResults = {}
 	
-	for _, Value in List do
-		local FromValueResult = Module.fromValue(Value)
+	for _, value in List do
+		local FromValueResult = RequiredActionModule.fromValue(value)
 		
 		if FromValueResult == nil then
 			return nil
@@ -33,4 +30,4 @@ function Module.fromValues(List)
 	return FromValueResults
 end
 
-return Module
+return RequiredActionModule

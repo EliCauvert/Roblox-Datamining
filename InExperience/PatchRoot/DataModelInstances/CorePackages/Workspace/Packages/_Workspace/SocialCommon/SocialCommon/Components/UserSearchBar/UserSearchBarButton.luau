@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local SocialCommon = script:FindFirstAncestor("SocialCommon")
+﻿local SocialCommon = script:FindFirstAncestor("SocialCommon")
 local Parent = SocialCommon.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -13,9 +10,6 @@ local UserSearchBarModule = require(SocialCommon.Components.UserSearchBar.UserSe
 return function(p1)
 	-- upvalues: UseIsWideModeModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ImageSetButton (copy), UserSearchBarModule (copy)
 	local UseIsWideModeModuleResult = UseIsWideModeModule()
-	local UseLocalizationResult = UseLocalizationFunction({
-		searchPlaceholderText = "Feature.AddFriends.Label.InputPlaceholder.SearchForPeopleAltCapitalization"
-	})
 	
 	return ReactModule.createElement(ImageSetButton, {
 		BackgroundTransparency = 1,
@@ -25,7 +19,9 @@ return function(p1)
 	}, {
 		SearchBar = ReactModule.createElement(UserSearchBarModule, {
 			isDisabled = true,
-			searchPlaceholderText = UseLocalizationResult.searchPlaceholderText
+			searchPlaceholderText = UseLocalizationFunction({
+				searchPlaceholderText = "Feature.AddFriends.Label.InputPlaceholder.SearchForPeopleAltCapitalization"
+			}).searchPlaceholderText
 		})
 	})
 end

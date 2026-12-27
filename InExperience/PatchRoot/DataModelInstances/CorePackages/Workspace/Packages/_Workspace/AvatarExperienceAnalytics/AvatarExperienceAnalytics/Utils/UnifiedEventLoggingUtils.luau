@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local CoreGui = game:GetService("CoreGui")
 local DashModule = require(Parent.Dash)
 local UnifiedEventLogConstantsModule = require(script.Parent.Parent.UnifiedEventLogConstants)
@@ -22,7 +19,7 @@ local function getParentScrollingFrames(ScrollingFrame, List)
 	end
 end
 
-local Module = {
+local UnifiedEventLoggingUtils = {
 	getUnifiedLoggingFieldName = function(Text: string)
 		-- upvalues: UnifiedEventLogConstantsModule (copy)
 		return Text.sub(Text, string.len(UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX) + 1, (string.len(Text)))
@@ -37,26 +34,25 @@ local Module = {
 }
 
 if require(Parent.AvatarExperienceFlags).FFlagAXMISEnableMultiShoppingUnifiedEvents then
-	function Module.getFieldsToSendFromInstanceAttributes(List)
-		-- upvalues: Module (copy)
-		local T = {}
+	function UnifiedEventLoggingUtils.getFieldsToSendFromInstanceAttributes(List)
+		-- upvalues: UnifiedEventLoggingUtils (copy)
+		local t = {}
 		
 		if List then
-			for i, Value in List do
-				if Module.isUnifiedLoggingAttribute(i) then
-					T[Module.getUnifiedLoggingFieldName(i)] = Value
+			for i, value in List do
+				if UnifiedEventLoggingUtils.isUnifiedLoggingAttribute(i) then
+					t[UnifiedEventLoggingUtils.getUnifiedLoggingFieldName(i)] = value
 				end
 			end
 		end
-		return T
+		return t
 	end
 end
-function Module.getElementSizeAndPosition(Frame: Frame)
+function UnifiedEventLoggingUtils.getElementSizeAndPosition(Frame: Frame)
 	-- upvalues: getParentScrollingFrames (copy)
 	local X = Frame.AbsolutePosition.X
 	local Y = Frame.AbsolutePosition.Y
-	local List = nil
-	List = {}
+	local List = {}
 	local ScrollingFrame = Frame:FindFirstAncestorWhichIsA("ScrollingFrame")
 	local ScrollFrames = nil
 	
@@ -67,9 +63,9 @@ function Module.getElementSizeAndPosition(Frame: Frame)
 		ScrollFrames = List
 	end
 	if ScrollFrames then
-		for _, ScrollFrame in ScrollFrames do
-			X += ScrollFrame.CanvasPosition.X
-			Y += ScrollFrame.CanvasPosition.Y
+		for _, scrollFrame in ScrollFrames do
+			X += scrollFrame.CanvasPosition.X
+			Y += scrollFrame.CanvasPosition.Y
 		end
 	end
 	return {
@@ -82,7 +78,7 @@ function Module.getElementSizeAndPosition(Frame: Frame)
 	}
 end
 
-function Module.getScreenSize(p1)
+function UnifiedEventLoggingUtils.getScreenSize(p1)
 	-- upvalues: CoreGui (copy)
 	local Frame = nil
 	local ScreenGui = p1:FindFirstAncestorOfClass("ScreenGui")
@@ -103,4 +99,4 @@ function Module.getScreenSize(p1)
 	}
 end
 
-return Module
+return UnifiedEventLoggingUtils

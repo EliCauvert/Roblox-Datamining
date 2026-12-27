@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -10,12 +7,12 @@ local Signal = require(Parent.AppCommonLib).Signal
 local LocalizationProvider = require(Parent.Localization).LocalizationProvider
 local FoundationProvider = FoundationModule.FoundationProvider
 local UseStyleSheetFunction = FoundationModule.Hooks.useStyleSheet
-local Config = {
+local config = {
 	Default = "Desktop",
 	Desktop = "Desktop",
 	Console = "Console"
 }
-local Map = {
+local config1 = {
 	["Feature.SettingsHub.Action.Block"] = "Block",
 	["Feature.SettingsHub.Action.Unblock"] = "Unblock",
 	["Feature.SettingsHub.Label.Mute"] = "Mute",
@@ -31,8 +28,8 @@ local Map = {
 }
 local Localization = {
 	Format = function(_, p1)
-		-- upvalues: Map (copy)
-		return Map[p1] or p1
+		-- upvalues: config1 (copy)
+		return config1[p1] or p1
 	end,
 	changed = Signal.new(),
 	GetLocale = function(): string
@@ -51,9 +48,9 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: ReactModule (copy), LocalizationProvider (copy), Localization (copy), FoundationProvider (copy), FoundationModule (copy), Config (copy), StyleLinkPortal (copy)
+		-- upvalues: ReactModule (copy), LocalizationProvider (copy), Localization (copy), FoundationProvider (copy), FoundationModule (copy), config (copy), StyleLinkPortal (copy)
 		return function(p2)
-			-- upvalues: ReactModule (upval), LocalizationProvider (upval), Localization (upval), FoundationProvider (upval), FoundationModule (upval), Config (upval), p1 (copy), StyleLinkPortal (upval)
+			-- upvalues: ReactModule (upval), LocalizationProvider (upval), Localization (upval), FoundationProvider (upval), FoundationModule (upval), config (upval), p1 (copy), StyleLinkPortal (upval)
 			local UseRefResult = ReactModule.useRef(Instance.new("Frame"))
 			
 			if UseRefResult.current.Parent ~= p2.focus then
@@ -68,7 +65,7 @@ return {
 			return ReactModule.createElement(LocalizationProvider, { localization = Localization }, {
 				FoundationProvider = ReactModule.createElement(FoundationProvider, {
 					colorMode = FoundationModule.Enums.ColorMode.Dark,
-					device = p2 and Config[p2.platform] or "Desktop",
+					device = p2 and config[p2.platform] or "Desktop",
 					overlayGui = UseRefResult.current
 				}, {
 					Child = ReactModule.createElement(p1, p2),

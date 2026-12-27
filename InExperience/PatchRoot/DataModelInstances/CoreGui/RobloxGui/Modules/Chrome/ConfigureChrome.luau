@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 
 if not require(CorePackages.Workspace.Packages.Chrome).Enabled() then
@@ -11,7 +8,7 @@ local ServiceModule = require(Chrome.Service)
 local ConstantsModule = require(Chrome.Integrations.Party.Constants)
 local IsConnectUnibarEnabledModule = require(Chrome.Integrations.Connect.isConnectUnibarEnabled)
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
-local ConfigureShortcutsModule = require(Chrome.ChromeShared.Shortcuts.ConfigureShortcuts)
+local ConfigureShortcutsModule: () -> () = require(Chrome.ChromeShared.Shortcuts.ConfigureShortcuts)
 local BuildMenuOrderModule = require(Chrome.ChromeShared.Unibar.buildMenuOrder)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local GetFFlagDebugEnableUnibarDummyIntegrationsFunction = SharedFlagsModule.GetFFlagDebugEnableUnibarDummyIntegrations
@@ -21,12 +18,12 @@ local FFlagUnibarCapturesToggleModule = require(Chrome.Flags.FFlagUnibarCaptures
 local IsPioneerLaunchFunction = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
 local IsSpatialFunction = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 
-local function initializeIntegrations() --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: Chrome (copy)
 	require(Chrome.Integrations)
 end
 
-local function v13() --[[ Line: 31 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: ConfigureShortcutsModule (copy)
 	ConfigureShortcutsModule()
 end
@@ -67,10 +64,10 @@ local function configureUnibar()
 	ServiceModule:configureSubMenu("nine_dot", MenuOrderModule)
 end
 
-initializeIntegrations()
+require(Chrome.Integrations)
 
 if FFlagEnableConsoleExpControls then
-	v13()
+	ConfigureShortcutsModule()
 end
 configureUnibar()
 

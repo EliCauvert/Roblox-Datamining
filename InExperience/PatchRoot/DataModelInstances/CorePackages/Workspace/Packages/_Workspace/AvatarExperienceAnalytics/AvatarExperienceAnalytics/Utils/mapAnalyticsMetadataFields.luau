@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local FFlagAXUnifiedEventStrictPayloads = require(Parent.AvatarExperienceFlags).FFlagAXUnifiedEventStrictPayloads
 local _ = require(Parent.UnifiedEventEnums)
-local List = {
+local list = {
 	{ protoKey = "sort", aliases = { "sortEnumValue" } },
 	{
 		protoKey = "filterSalesType",
@@ -23,37 +20,37 @@ local List = {
 		aliases = { "filterUnavailableItemsEnumValue" }
 	}
 }
-local T = {}
+local t = {}
 
-for _, Value in List do
-	for _, Alias in Value.aliases do
-		T[Alias] = true
+for _, value in list do
+	for _, alias in value.aliases do
+		t[alias] = true
 	end
 end
-return function(List1, p1)
-	-- upvalues: FFlagAXUnifiedEventStrictPayloads (copy), T (copy), List (copy)
-	local T1 = {}
+return function(List, p1)
+	-- upvalues: FFlagAXUnifiedEventStrictPayloads (copy), t (copy), list (copy)
+	local t1 = {}
 	
-	if List1 == nil then
-		return T1
+	if List == nil then
+		return t1
 	end
-	for i, Value in List1 do
-		if FFlagAXUnifiedEventStrictPayloads and p1 and T[i] then
-			T1[i] = Value
+	for i, value in List do
+		if FFlagAXUnifiedEventStrictPayloads and p1 and t[i] then
+			t1[i] = value
 		end
-		if not T[i] then
-			T1[i] = Value
+		if not t[i] then
+			t1[i] = value
 		end
 	end
-	for _, Value in List do
-		if T1[Value.protoKey] == nil then
-			for _, Alias in Value.aliases do
-				if List1[Alias] ~= nil then
-					T1[Value.protoKey] = List1[Alias]
+	for _, value1 in list do
+		if t1[value1.protoKey] == nil then
+			for _, alias in value1.aliases do
+				if List[alias] ~= nil then
+					t1[value1.protoKey] = List[alias]
 					break
 				end
 			end
 		end
 	end
-	return T1
+	return t1
 end

@@ -1,59 +1,56 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local AnalyticsModule = require(script.Parent.Analytics)
+﻿local AnalyticsModule = require(script.Parent.Analytics)
 local Delays = { 2, 10 }
-local T = {}
+local t = {}
 
-local function createDelayedTask(Delay, p1, p2)
-	local Enabled = false
+local function _(Delay, p1, p2)
+	local v1 = false
 	task.delay(Delay, function()
-		-- upvalues: Enabled (ref), p2 (copy), p1 (copy)
-		if not Enabled then
+		-- upvalues: v1 (ref), p2 (copy), p1 (copy)
+		if not v1 then
 			p2(p1)
 		end
 	end)
 	
 	return function()
-		-- upvalues: Enabled (ref)
-		Enabled = true
+		-- upvalues: v1 (ref)
+		v1 = true
 	end
 end
 
 local function cancelTasks()
-	-- upvalues: T (ref)
-	for _, Value in ipairs(T) do
-		if Value ~= nil then
-			Value()
+	-- upvalues: t (ref)
+	for _, value in ipairs(t) do
+		if value ~= nil then
+			value()
 		end
 	end
-	T = {}
+	t = {}
 end
 
 return {
 	onPageChanged = function(p1)
-		-- upvalues: cancelTasks (copy), Delays (copy), T (ref), AnalyticsModule (copy)
+		-- upvalues: cancelTasks (copy), Delays (copy), t (ref), AnalyticsModule (copy)
 		cancelTasks()
 		
-		for i, Delay in ipairs(Delays) do
-			local T1 = T
+		for i, delay in ipairs(Delays) do
+			local t1 = t
 			
 			local function v7(p2)
 				-- upvalues: AnalyticsModule (upval), p1 (copy)
 				AnalyticsModule.reportPageHeartbeat(p2, p1)
 			end
 			
-			local Enabled = false
-			task.delay(Delay, function()
-				-- upvalues: Enabled (ref), v7 (copy), i (copy)
-				if not Enabled then
+			local v1 = false
+			task.delay(delay, function()
+				-- upvalues: v1 (ref), v7 (copy), i (copy)
+				if not v1 then
 					v7(i)
 				end
 			end)
 			
-			T1[i] = function()
-				-- upvalues: Enabled (ref)
-				Enabled = true
+			t1[i] = function()
+				-- upvalues: v1 (ref)
+				v1 = true
 			end
 		end
 	end

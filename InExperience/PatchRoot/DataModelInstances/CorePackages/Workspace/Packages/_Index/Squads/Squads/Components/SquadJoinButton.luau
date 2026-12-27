@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local IXPService = game:GetService("IXPService")
+﻿local IXPService = game:GetService("IXPService")
 local UserInputService = game:GetService("UserInputService")
 local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
@@ -87,6 +84,8 @@ return function(p1)
 		
 		if UseMemoResult or not UseSelectorResult then
 			p1.onActivated(p1.conversationId)
+			
+			return
 		else
 			UseDispatchResult(LeaveSquadFunction(SquadPromptType.JoinAnotherSquad, UseContextResult.setSquadPrompt, function()
 				-- upvalues: p1 (upval)

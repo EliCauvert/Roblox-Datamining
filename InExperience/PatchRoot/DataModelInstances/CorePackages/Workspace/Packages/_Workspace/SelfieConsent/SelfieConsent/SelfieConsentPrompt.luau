@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local ReactModule = require(script.Parent.Parent.React)
+﻿local ReactModule = require(script.Parent.Parent.React)
 local FoundationModule = require(script.Parent.Parent.Foundation)
 local LegallySensitiveContentModule = require(script.Parent.Parent.LegallySensitiveContent)
 local Button = FoundationModule.Button
@@ -40,6 +37,8 @@ return function(p1)
 						-- upvalues: UserInputService (upval), BrowserService (upval), LinkingProtocol (upval)
 						if UserInputService:GetPlatform() == Enum.Platform.Android then
 							BrowserService:OpenBrowserWindow("https://en.help.roblox.com/hc/en-us/articles/115004630823-Roblox-Privacy-and-Cookie-Policy")
+							
+							return
 						else
 							LinkingProtocol.default:openURL("https://en.help.roblox.com/hc/en-us/articles/115004630823-Roblox-Privacy-and-Cookie-Policy")
 						end

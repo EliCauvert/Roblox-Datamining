@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local PublishAssetPrompt = script:FindFirstAncestor("PublishAssetPrompt")
 local FFlagUseSignalsForPublishAssetPromptModule = require(PublishAssetPrompt.Flags.FFlagUseSignalsForPublishAssetPrompt)
 local ConnectIECPromptWrapperModule = require(PublishAssetPrompt.connectIECPromptWrapper)
@@ -65,10 +62,12 @@ function PublishAvatarPrompt.init(p1)
 	function p1.onSubmit()
 		-- upvalues: PublishAssetAnalytics (upval), p1 (copy), PurchasePromptModule (upval), MutedErrorFunction (upval)
 		PublishAssetAnalytics.sendButtonClicked(PublishAssetAnalytics.Section.BuyCreationPage, PublishAssetAnalytics.Element.Buy)
-		local Data = { name = p1.state.name, description = p1.state.description }
+		local config = { name = p1.state.name, description = p1.state.description }
 		
 		if PurchasePromptModule.initiateAvatarCreationFeePurchase then
-			PurchasePromptModule.initiateAvatarCreationFeePurchase(Data, p1.props.guid, p1.props.humanoidModel, p1.props.priceInRobux)
+			PurchasePromptModule.initiateAvatarCreationFeePurchase(config, p1.props.guid, p1.props.humanoidModel, p1.props.priceInRobux)
+			
+			return
 		else
 			MutedErrorFunction("PurchasePrompt.initiateAvatarCreationFeePurchase is not available")
 		end
@@ -141,6 +140,8 @@ function PublishAvatarPrompt.willUnmount(p1)
 	end
 	if p1.promptStateSetToNoneConnection then
 		p1.promptStateSetToNoneConnection:Disconnect()
+		
+		return
 	else
 		MutedErrorFunction("promptStateSetToNoneConnection was not established")
 	end

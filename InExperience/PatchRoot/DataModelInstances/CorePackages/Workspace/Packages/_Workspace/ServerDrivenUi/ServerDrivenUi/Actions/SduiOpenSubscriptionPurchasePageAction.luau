@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local DataHydrationModule = require(Parent.DataHydration)
 local FFlagSduiSubscriptionCellPostPurchaseSync = require(Parent.SharedFlags).FFlagSduiSubscriptionCellPostPurchaseSync
@@ -67,6 +64,8 @@ return function(p1, _, p2)
 				end else nil
 			}
 		})
+		
+		return
 	else
 		Logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "Missing or invalid universeId",

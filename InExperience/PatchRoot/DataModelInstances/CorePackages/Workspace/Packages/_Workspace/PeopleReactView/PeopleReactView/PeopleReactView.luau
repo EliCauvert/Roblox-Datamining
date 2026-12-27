@@ -1,19 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local RobloxAppEnumsModule = require(Parent1.RobloxAppEnums)
-local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
-local FoundationModule = require(Parent1.Foundation)
 local PeopleServiceModule = require(Parent1.PeopleService)
 local SwitchServerModule = require(Parent1.SwitchServer)
-local UseDeviceOrientationFunction = RobloxAppHooksModule.useDeviceOrientation
+local UseDeviceOrientationFunction = require(Parent1.RobloxAppHooks).useDeviceOrientation
 local UseGetPeopleServiceModule = require(Parent.Hooks.useGetPeopleService)
 local UseScrollingFrameStoreModule = require(Parent.Hooks.useScrollingFrameStore)
 local UsePeopleWindowWidthModule = require(Parent.Hooks.usePeopleWindowWidth)
-local View = FoundationModule.View
+local View = require(Parent1.Foundation).View
 local PeopleListModule = require(Parent.Components.PeopleList)
 local PeopleCardsModule = require(Parent.Components.PeopleCards)
 local CoreButtonRowModule = require(Parent.Components.CoreButtonRow)
@@ -28,11 +23,10 @@ local SwitchServerTelemetry = SwitchServerModule.SwitchServerTelemetry
 local SharedFlagsModule = require(Parent1.SharedFlags)
 local IsSideSheetEnabledModule = require(Parent1.InExperienceSideSheetUtils.isSideSheetEnabled)
 local FFlagShowSwitchServerButton = SharedFlagsModule.FFlagShowSwitchServerButton
-local FFlagPeopleTabSkipSwitchServerInSideSheetModule = require(Parent.Flags.FFlagPeopleTabSkipSwitchServerInSideSheet)
 local FFlagSideSheetOpenPeoplePage = SharedFlagsModule.FFlagSideSheetOpenPeoplePage
 local FFlagPeopleListButtonOverflowModule = require(Parent.Flags.FFlagPeopleListButtonOverflow)
 local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
-local IsSideSheetEnabledModule1 = FFlagPeopleTabSkipSwitchServerInSideSheetModule and IsSideSheetEnabledModule
+local IsSideSheetEnabledModule1 = require(Parent.Flags.FFlagPeopleTabSkipSwitchServerInSideSheet) and IsSideSheetEnabledModule
 
 return function(p1)
 	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), UseGetPeopleServiceModule (copy), ReactModule (copy), PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UsePeopleWindowWidthModule (copy), IsPeoplePageCompactModule (copy), GameSettings (copy), UseScrollingFrameStoreModule (copy), PeopleCardsModule (copy), FFlagSideSheetOpenPeoplePage (copy), PeopleListModule (copy), FFlagShowSwitchServerButton (copy), IsSideSheetEnabledModule1 (copy), View (copy), IsSideSheetEnabledModule (copy), MenuButtonsWrapperModule (copy), CoreButtonRowModule (copy), ConstantsModule (copy), SwitchServerTelemetry (copy), TitleBarModule (copy), SwitchServerConfirmation (copy), PeoplePageLayoutContextModule (copy)
@@ -134,9 +128,5 @@ return function(p1)
 		SwitchServerConfirmation = if FFlagShowSwitchServerButton and (not IsSideSheetEnabledModule1 and v2) then ReactModule.createElement(SwitchServerConfirmation, { setSwitchServerConfirmationOpen = Callback1 }) else nil
 	})
 	
-	if FFlagPeopleListButtonOverflowModule then
-		return ReactModule.createElement(PeoplePageLayoutContextModule.Provider, { value = UseMemoResult1 }, { Page = Element1 })
-	else
-		return Element1
-	end
+	return if FFlagPeopleListButtonOverflowModule then ReactModule.createElement(PeoplePageLayoutContextModule.Provider, { value = UseMemoResult1 }, { Page = Element1 }) else Element1
 end

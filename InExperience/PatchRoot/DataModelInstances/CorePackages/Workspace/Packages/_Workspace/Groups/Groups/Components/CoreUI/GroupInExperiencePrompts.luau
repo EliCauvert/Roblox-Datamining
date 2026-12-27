@@ -1,21 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local CryoModule = require(Parent1.Cryo)
 local UseStateFunction = ReactModule.useState
 local PromptConnectionsModule = require(Parent.Components.CoreUI.PromptConnections)
-local GroupJoinPromptModule = require(Parent.Components.CoreUI.GroupJoinPrompt)
 local FocusNavigationUtilsModule = require(Parent1.FocusNavigationUtils)
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local _ = require(Parent.Common.Types)
-local Data = { PromptJoinGroup = GroupJoinPromptModule }
+local config = {
+	PromptJoinGroup = require(Parent.Components.CoreUI.GroupJoinPrompt)
+}
 
 return function(p1)
-	-- upvalues: UseStateFunction (copy), ReactModule (copy), CryoModule (copy), Data (copy), PromptConnectionsModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	-- upvalues: UseStateFunction (copy), ReactModule (copy), CryoModule (copy), config (copy), PromptConnectionsModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseStateResult, UseStateResult2 = UseStateFunction({
 		promptType = nil,
 		promptData = nil,
@@ -25,7 +23,7 @@ return function(p1)
 	})
 	local PromptData = UseStateResult.promptData
 	local PromptType = UseStateResult.promptType
-	local Data1 = UseStateResult.data
+	local Data = UseStateResult.data
 	local Callbacks = UseStateResult.callbacks
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: CryoModule (upval), UseStateResult (copy), UseStateResult2 (copy)
@@ -37,6 +35,8 @@ return function(p1)
 				callbacks = nil,
 				promptQueue = {}
 			})
+			
+			return
 		else
 			UseStateResult2(CryoModule.Dictionary.join(UseStateResult, {
 				promptType = UseStateResult.promptQueue[1].promptType,
@@ -50,13 +50,13 @@ return function(p1)
 	local Element = nil
 	
 	if PromptType then
-		local Entry = Data[PromptType]
+		local Entry = config[PromptType]
 		
 		if Entry then
 			Element = ReactModule.createElement(Entry, {
 				enableInputDelayed = p1.enableInputDelayed,
 				groupId = if PromptData then PromptData.groupId else nil,
-				data = Data1,
+				data = Data,
 				onJoin = if Callbacks then Callbacks.onJoin else nil,
 				onClose = if Callbacks then Callbacks.onClose else nil
 			})
@@ -76,6 +76,8 @@ return function(p1)
 						callbacks = Callbacks,
 						promptQueue = {}
 					})
+					
+					return
 				else
 					UseStateResult2(CryoModule.Dictionary.join(UseStateResult, {
 						promptQueue = CryoModule.List.join(UseStateResult.promptQueue, {

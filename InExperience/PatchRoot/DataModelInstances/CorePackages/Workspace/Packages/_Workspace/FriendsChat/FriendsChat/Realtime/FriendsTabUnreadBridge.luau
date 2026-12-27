@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -21,7 +18,7 @@ return function(p1)
 	local FriendsChatRealtimeStoreModule = GetFriendsChatRealtimeStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetFriendsChatNavigationStoreModule(false).getEffectiveConversationId)
 	
-	local function readHasLocalUnread(): boolean --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
+	local function _(): boolean
 		-- upvalues: FriendsChatRealtimeStoreModule (copy)
 		return next(FriendsChatRealtimeStoreModule.getLocalUnreadConversationIds(false)) ~= nil
 	end
@@ -29,9 +26,9 @@ return function(p1)
 	local IsSelectedTabNameMatch: boolean = IsChatWindowVisible == true and SelectedTabName == FriendsChatTabNameModule
 	local NoUseSignalStateResult: boolean = IsSelectedTabNameMatch and UseSignalStateResult == nil
 	ReactModule.useEffect(function()
-		-- upvalues: IsSelectedTabNameMatch (copy), InExperienceAppChatModalModule (upval), AppChatNetworkingModule (upval), NewResult (upval), SetTabUnreadFunction (copy), FriendsChatRealtimeStoreModule (copy), readHasLocalUnread (copy)
+		-- upvalues: IsSelectedTabNameMatch (copy), InExperienceAppChatModalModule (upval), AppChatNetworkingModule (upval), NewResult (upval), SetTabUnreadFunction (copy), FriendsChatRealtimeStoreModule (copy)
 		local function onGlobalCount()
-			-- upvalues: IsSelectedTabNameMatch (upval), InExperienceAppChatModalModule (upval), AppChatNetworkingModule (upval), NewResult (upval), SetTabUnreadFunction (upval), FriendsChatRealtimeStoreModule (upval), readHasLocalUnread (upval)
+			-- upvalues: IsSelectedTabNameMatch (upval), InExperienceAppChatModalModule (upval), AppChatNetworkingModule (upval), NewResult (upval), SetTabUnreadFunction (upval), FriendsChatRealtimeStoreModule (upval)
 			if IsSelectedTabNameMatch and (InExperienceAppChatModalModule.default.unreadCount or 0) > 0 then
 				InExperienceAppChatModalModule:setUnreadCount(0)
 				AppChatNetworkingModule.http.ClearGlobalUnreadCount():catch(function(Err)
@@ -39,7 +36,7 @@ return function(p1)
 					NewResult:warning(`Failed to clear global unread count: {tostring(Err)}`)
 				end)
 			end
-			SetTabUnreadFunction((InExperienceAppChatModalModule.default.unreadCount or 0) > 0 or readHasLocalUnread())
+			SetTabUnreadFunction((InExperienceAppChatModalModule.default.unreadCount or 0) > 0 or next(FriendsChatRealtimeStoreModule.getLocalUnreadConversationIds(false)) ~= nil)
 		end
 		
 		onGlobalCount()

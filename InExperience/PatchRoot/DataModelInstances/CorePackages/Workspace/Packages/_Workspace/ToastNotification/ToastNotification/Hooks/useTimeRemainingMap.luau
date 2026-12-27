@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
-local Utils = Parent.utils
 local _ = require(Parent.type)
-local ToastNotificationHelperModule = require(Utils.toastNotificationHelper)
+local ToastNotificationHelperModule = require(Parent.utils.toastNotificationHelper)
 local GetNearestWholeNumberFunction = ToastNotificationHelperModule.getNearestWholeNumber
 local CalculateTimeRemainingFunction = ToastNotificationHelperModule.calculateTimeRemaining
 local LuauPolyfill = DependenciesModule.LuauPolyfill
@@ -19,8 +15,8 @@ return function(List, p1)
 	local Largests = {}
 	local Flag = true
 	
-	for i, Value in pairs(List) do
-		local NearestWholeNumber: number = GetNearestWholeNumberFunction(CalculateTimeRemainingFunction(Value, p1.notificationReceivedTimestampMs, p1.displayTimestampMs) / 1000)
+	for i, value in pairs(List) do
+		local NearestWholeNumber: number = GetNearestWholeNumberFunction(CalculateTimeRemainingFunction(value, p1.notificationReceivedTimestampMs, p1.displayTimestampMs) / 1000)
 		
 		if NearestWholeNumber > 0 then
 			Flag = false

@@ -1,6 +1,3 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-local FFlagBuildAgentAdCampaignCardModule = require(script.Parent.FFlagBuildAgentAdCampaignCard)
+﻿local FFlagBuildAgentAdCampaignCardModule = require(script.Parent.FFlagBuildAgentAdCampaignCard)
 
 return require(script:FindFirstAncestor("BuildExperience").Parent.SharedFlags).FFlagBuildAgentAdCampaignToolCallStatusFallback and FFlagBuildAgentAdCampaignCardModule

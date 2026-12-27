@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local DependenciesModule = require(script.dependencies)
+﻿local DependenciesModule = require(script.dependencies)
 local GetTokenGeneratorsFunction = DependenciesModule.GetTokenGenerators
 local GetFoundationTokensFunction = DependenciesModule.GetFoundationTokens
 local UIBloxConfigModule = require(script.Parent.Parent.Parent.UIBloxConfig)
 local ConstantsModule = require(script.Parent.Constants)
-local T = {}
+local t = {}
 
-local function getPlatformScale(Console, Value: number): number
+local function _(Console, Value: number): number
 	-- upvalues: UIBloxConfigModule (copy), ConstantsModule (copy)
 	if UIBloxConfigModule.disableTokenScaling then
 		return 1
@@ -16,7 +13,7 @@ local function getPlatformScale(Console, Value: number): number
 	if Value == nil then
 		Value = 1
 	end
-	return (if Console == ConstantsModule.DeviceType.Console then 1.5 else 1) * math.clamp(Value, 0, math.huge)
+	return (if Console == ConstantsModule.DeviceType.Console then 1.5 else 1) * math.clamp(Value, 0, 1e999)
 end
 
 return {
@@ -32,7 +29,7 @@ return {
 			if Value == nil then
 				Value = 1
 			end
-			ScaledClampedValue = (if Console == ConstantsModule.DeviceType.Console then 1.5 else 1) * math.clamp(Value, 0, math.huge)
+			ScaledClampedValue = (if Console == ConstantsModule.DeviceType.Console then 1.5 else 1) * math.clamp(Value, 0, 1e999)
 		end
 		return {
 			Global = TokenGenerators.Global(ScaledClampedValue),
@@ -42,7 +39,7 @@ return {
 	end,
 	Types = require(script.Types),
 	getFoundationTokens = function(Console, p1, p2)
-		-- upvalues: UIBloxConfigModule (copy), ConstantsModule (copy), T (copy), GetFoundationTokensFunction (copy)
+		-- upvalues: UIBloxConfigModule (copy), ConstantsModule (copy), t (copy), GetFoundationTokensFunction (copy)
 		local Value: number = p2
 		local ScaledClampedValue = nil
 		
@@ -52,17 +49,17 @@ return {
 			if Value == nil then
 				Value = 1
 			end
-			ScaledClampedValue = (if Console == ConstantsModule.DeviceType.Console then 1.5 else 1) * math.clamp(Value, 0, math.huge)
+			ScaledClampedValue = (if Console == ConstantsModule.DeviceType.Console then 1.5 else 1) * math.clamp(Value, 0, 1e999)
 		end
 		if not UIBloxConfigModule.shareDerivedStyleTokens then
 			return (GetFoundationTokensFunction(p1) or GetFoundationTokensFunction(ConstantsModule.DefaultThemeName))(ScaledClampedValue)
 		end
 		local Text: string = `{p1}|{ScaledClampedValue}`
-		local Entry = T[Text]
+		local Entry = t[Text]
 		
 		if Entry == nil then
 			Entry = (GetFoundationTokensFunction(p1) or GetFoundationTokensFunction(ConstantsModule.DefaultThemeName))(ScaledClampedValue)
-			T[Text] = Entry
+			t[Text] = Entry
 		end
 		return Entry
 	end,

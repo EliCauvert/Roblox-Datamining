@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
@@ -37,6 +34,8 @@ function ExtendResult.reportPurchaseEvent(p1, p2, p3)
 	
 	if Props.onAnalyticEvent then
 		Props.onAnalyticEvent("SubscriptionPurchase", (FormatSubscriptionPurchaseEventDataModule(p1.state.analyticId, p2, SubscriptionPurchaseFlowStateModule.toRawValue(Props.purchaseState), p3, Props.subscriptionProviderId, Props.subscriptionId, Props.name, Props.description, Props.period, Props.priceTier, Props.displayPrice)))
+		
+		return
 	end
 end
 

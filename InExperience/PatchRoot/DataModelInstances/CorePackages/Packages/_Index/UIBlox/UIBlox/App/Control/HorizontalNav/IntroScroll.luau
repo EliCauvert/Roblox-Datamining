@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local TModule = require(Parent.t)
 local OtterModule = require(Parent.Otter)
-local Config = { dampingRatio = 1, frequency = 3.5 }
+local config = { dampingRatio = 1, frequency = 3.5 }
 local IntroScroll = RoactModule.PureComponent:extend("IntroScroll")
 IntroScroll.validateProps = TModule.strictInterface({
 	childWidgetIndex = TModule.number,
@@ -33,8 +30,8 @@ function IntroScroll.didUpdate(p1, p2, _)
 end
 
 function IntroScroll:getGoal(_)
-	-- upvalues: OtterModule (copy), Config (copy)
-	return OtterModule.spring(0, Config)
+	-- upvalues: OtterModule (copy), config (copy)
+	return OtterModule.spring(0, config)
 end
 
 function IntroScroll:render()

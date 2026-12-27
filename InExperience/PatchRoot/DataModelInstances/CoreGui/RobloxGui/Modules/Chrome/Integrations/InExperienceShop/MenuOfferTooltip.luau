@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local ReactModule = require(CorePackages.Packages.React)
@@ -51,9 +48,9 @@ local function MenuOfferTooltipContent(p1)
 		end
 		local List = {}
 		
-		for _, Value in UseOffersForKeyResult do
-			if IsNotificationEligibleFunction(Value, UseSignalStateResult) then
-				table.insert(List, Value)
+		for _, value in UseOffersForKeyResult do
+			if IsNotificationEligibleFunction(value, UseSignalStateResult) then
+				table.insert(List, value)
 			end
 		end
 		return SelectActiveOfferFunction(List, "tooltip")
@@ -71,18 +68,19 @@ local function MenuOfferTooltipContent(p1)
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseResult (copy), ConstantsModule (upval), ServiceModule (upval), FFlagLogFreeTrialDotAndMenuItemClickModule (upval), Chrome (upval), ToggleInExperienceShopWindowFunction (upval), GetOffersStoreFunction (upval)
 		UseResult()
-		local InExperienceShopId = ConstantsModule.IN_EXPERIENCE_SHOP_ID
+		local INEXPERIENCESHOPID = ConstantsModule.IN_EXPERIENCE_SHOP_ID
 		
-		if ServiceModule:isWindowOpen(InExperienceShopId) then return end
-		if ServiceModule:isIntegrationValid(InExperienceShopId) then
+		if ServiceModule:isWindowOpen(INEXPERIENCESHOPID) then return end
+		if ServiceModule:isIntegrationValid(INEXPERIENCESHOPID) then
 			if FFlagLogFreeTrialDotAndMenuItemClickModule then
 				require(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen).beginOutsideTrialIndicator()
 			end
-			ServiceModule:activate(InExperienceShopId)
+			ServiceModule:activate(INEXPERIENCESHOPID)
 			
 			if FFlagLogFreeTrialDotAndMenuItemClickModule then
 				require(Chrome.Integrations.InExperienceShop.trialIndicatorShopOpen).finishOutsideTrialIndicator()
 			end
+			return
 		elseif ToggleInExperienceShopWindowFunction and GetOffersStoreFunction(false).getIsInExperienceShopGlobalIconAvailable(false) then
 			ToggleInExperienceShopWindowFunction()
 		end
@@ -90,7 +88,7 @@ local function MenuOfferTooltipContent(p1)
 	local Tooltip = if UseMemoResult == nil then nil else UseMemoResult.presentationData.tooltip
 	local OfferId = if UseMemoResult == nil then nil else UseMemoResult.offerId
 	local UseContextResult = ReactModule.useContext(TooltipContextModule)
-	local MenuOfferTooltip = UseIsTooltipTurnModule("MENU_OFFER_TOOLTIP") or false
+	local MENUOFFERTOOLTIP = UseIsTooltipTurnModule("MENU_OFFER_TOOLTIP") or false
 	local UseRefResult = ReactModule.useRef(UseContextResult)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), UseContextResult (copy)
@@ -116,7 +114,7 @@ local function MenuOfferTooltipContent(p1)
 			return nil
 		end
 	end, { NoUseSignalStateResult1, OfferId })
-	local MenuOfferTooltip1 = NoUseSignalStateResult1 and MenuOfferTooltip
+	local MENUOFFERTOOLTIP1 = NoUseSignalStateResult1 and MENUOFFERTOOLTIP
 	ReactModule.useEffect(function()
 		-- upvalues: NoUseSignalStateResult1 (ref), ServiceModule (upval), UseResult (copy), GuiService (upval)
 		if NoUseSignalStateResult1 then
@@ -139,29 +137,25 @@ local function MenuOfferTooltipContent(p1)
 		end
 	end, { NoUseSignalStateResult1, UseResult })
 	
-	if Tooltip == nil or not MenuOfferTooltip1 then
-		return nil
-	else
-		return ReactModule.createElement(OverlayProvider, nil, {
-			Tooltip = ReactModule.createElement(EducationalTooltip, {
-				isOpen = true,
-				testId = "menu-offer-tooltip",
-				anchorRef = p1.anchorRef,
-				title = Tooltip.title .. string.rep(" ", 10),
-				side = PopoverSide.Bottom,
-				align = PopoverAlign.Start,
-				actions = {
-					{
-						text = Tooltip.buttonText,
-						variant = ButtonVariant.Emphasis,
-						onActivated = UseResult1
-					}
-				},
-				onClose = UseResult,
-				onPressedOutside = UseResult
-			})
+	return if Tooltip == nil or not MENUOFFERTOOLTIP1 then nil else ReactModule.createElement(OverlayProvider, nil, {
+		Tooltip = ReactModule.createElement(EducationalTooltip, {
+			isOpen = true,
+			testId = "menu-offer-tooltip",
+			anchorRef = p1.anchorRef,
+			title = Tooltip.title .. string.rep(" ", 10),
+			side = PopoverSide.Bottom,
+			align = PopoverAlign.Start,
+			actions = {
+				{
+					text = Tooltip.buttonText,
+					variant = ButtonVariant.Emphasis,
+					onActivated = UseResult1
+				}
+			},
+			onClose = UseResult,
+			onPressedOutside = UseResult
 		})
-	end
+	})
 end
 
 return ReactModule.memo(function(p2)
@@ -180,11 +174,7 @@ return ReactModule.memo(function(p2)
 		UseRefResult.current = UseSignalStateResult1
 		
 		if UseSignalStateResult then
-			if UseRefResult.current == nil then
-				return nil
-			else
-				return ReactModule.createElement(MenuOfferTooltipContent, { visible = true, anchorRef = UseRefResult })
-			end
+			return if UseRefResult.current == nil then nil else ReactModule.createElement(MenuOfferTooltipContent, { visible = true, anchorRef = UseRefResult })
 		elseif not IsUseMappedSignalResultMatch then
 			return nil
 		end

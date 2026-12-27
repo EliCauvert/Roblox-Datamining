@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("SocialExperiments").Parent
+﻿local Parent = script:FindFirstAncestor("SocialExperiments").Parent
 local ExperimentCacheManager = require(Parent.ExperimentCacheManager).ExperimentCacheManager
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FStringLuckyRecommendationExpLayer = game:DefineFastString("FStringLuckyRecommendationExpLayer", "Party.Coordination.ExperienceJoin3")
@@ -9,7 +6,7 @@ local LuckyRecommendationEnableVariant = game:DefineFastString("LuckyRecommendat
 local FFlagForceEnableLuckyRecommendation = SharedFlagsModule.FFlagForceEnableLuckyRecommendation
 local FFlagEnableLuckyRecommendationExperimentation = SharedFlagsModule.FFlagEnableLuckyRecommendationExperimentation
 
-local function getIsUserInTreatment(p1)
+local function _(p1)
 	-- upvalues: ExperimentCacheManager (copy), FStringLuckyRecommendationExpLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(FStringLuckyRecommendationExpLayer)
 	

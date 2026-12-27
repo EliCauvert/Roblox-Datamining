@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local PromiseModule = require(script:FindFirstAncestor("CredentialsProtocol").Parent.Promise)
+﻿local PromiseModule = require(script:FindFirstAncestor("CredentialsProtocol").Parent.Promise)
 
 return function()
 	-- upvalues: PromiseModule (copy)
 	local Total = 0
 	local Tbl = {}
-	local Methods = {
+	local config = {
 		Connect = function(_, Key)
 			-- upvalues: Tbl (copy)
 			Tbl[Key] = true
@@ -25,22 +22,22 @@ return function()
 	
 	return {
 		install = function()
-			-- upvalues: PromiseModule (upval), Total (ref), Methods (copy)
+			-- upvalues: PromiseModule (upval), Total (ref), config (copy)
 			function PromiseModule._getTime()
 				-- upvalues: Total (upval)
 				return Total
 			end
 			
-			PromiseModule._timeEvent = Methods
+			PromiseModule._timeEvent = config
 		end,
 		restore = function()
 			-- upvalues: PromiseModule (upval), GetTime (copy), TimeEvent (copy)
 			PromiseModule._getTime = GetTime
 			PromiseModule._timeEvent = TimeEvent
 		end,
-		advance = function(p1)
+		advance = function(Amount)
 			-- upvalues: Total (ref), Tbl (copy)
-			Total += p1
+			Total += Amount
 			
 			for i in table.clone(Tbl) do
 				i()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local RoactRodux = InGameMenuDependenciesModule.RoactRodux
@@ -15,23 +12,19 @@ FocusHighlightManager.validateProps = T.strictInterface({ menuOpen = T.boolean, 
 
 function FocusHighlightManager.render(p1)
 	-- upvalues: GetFFlagIGMGamepadSelectionHistoryModule (copy), Roact (copy), FocusHandlerModule (copy), InputType (copy), GuiService (copy)
-	if GetFFlagIGMGamepadSelectionHistoryModule() then
-		return Roact.createElement(FocusHandlerModule, {
-			isFocused = not p1.props.menuOpen or p1.props.inputType ~= InputType.Gamepad,
-			didFocus = function()
-				-- upvalues: GuiService (upval)
-				GuiService.SelectedCoreObject = nil
-			end
-		})
-	else
-		return Roact.createElement(FocusHandlerModule, {
-			isFocused = p1.props.menuOpen and p1.props.inputType == InputType.Gamepad,
-			didBlur = function()
-				-- upvalues: GuiService (upval)
-				GuiService.SelectedCoreObject = nil
-			end
-		})
-	end
+	return if GetFFlagIGMGamepadSelectionHistoryModule() then Roact.createElement(FocusHandlerModule, {
+		isFocused = not p1.props.menuOpen or p1.props.inputType ~= InputType.Gamepad,
+		didFocus = function()
+			-- upvalues: GuiService (upval)
+			GuiService.SelectedCoreObject = nil
+		end
+	}) else Roact.createElement(FocusHandlerModule, {
+		isFocused = p1.props.menuOpen and p1.props.inputType == InputType.Gamepad,
+		didBlur = function()
+			-- upvalues: GuiService (upval)
+			GuiService.SelectedCoreObject = nil
+		end
+	})
 end
 
 return RoactRodux.UNSTABLE_connect2(function(p1)

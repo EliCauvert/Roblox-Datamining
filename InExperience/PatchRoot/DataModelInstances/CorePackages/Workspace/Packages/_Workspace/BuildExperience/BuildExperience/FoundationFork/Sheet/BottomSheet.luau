@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.8ms ]]
-
-local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
+﻿local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
-local ReactOtterModule = require(Parent.ReactOtter)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local ReactUtilsModule = require(Parent.ReactUtils)
-local UseAnimatedBindingFunction = ReactOtterModule.useAnimatedBinding
+local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local UseOverlayModule = require(Foundation.Providers.Overlay.useOverlay)
@@ -31,17 +27,17 @@ local ViewModule = require(Foundation.Components.View)
 local UsePreferencesModule = require(Foundation.Providers.Preferences.usePreferences)
 local FoundationBottomSheetIOSInsetWorkaroundDelayMs = game:DefineFastInt("FoundationBottomSheetIOSInsetWorkaroundDelayMs", 100)
 local FoundationBottomSheetIOSInsetWorkaround = game:DefineFastFlag("FoundationBottomSheetIOSInsetWorkaround", false)
-local Config = { defaultSnapPointIndex = 1, testId = "--foundation-sheet" }
-local ShadowImage = ConstantsModule.SHADOW_IMAGE
-local ShadowSize = ConstantsModule.SHADOW_SIZE
+local config = { defaultSnapPointIndex = 1, testId = "--foundation-sheet" }
+local SHADOWIMAGE = ConstantsModule.SHADOW_IMAGE
+local SHADOWSIZE = ConstantsModule.SHADOW_SIZE
 
-local function advanceCriticalDampedSpring(p1, p2, p3, Scale: number)
-	local A = p1 - p3
-	local ScaledScale = 25.132741228718345 * Scale
-	local Exponential = math.exp(-ScaledScale)
-	local B = p2 + 25.132741228718345 * A
+local function _(p1, p2, p3, p4: number)
+	local v1 = p1 - p3
+	local v2 = 25.132741228718345 * p4
+	local Exponential = math.exp(-v2)
+	local v3 = p2 + 25.132741228718345 * v1
 	
-	return p3 + (A + B * Scale) * Exponential, (p2 - B * ScaledScale) * Exponential
+	return p3 + (v1 + v3 * p4) * Exponential, (p2 - v3 * v2) * Exponential
 end
 
 local function useStableGuiHeight(Frame: Frame)
@@ -55,6 +51,8 @@ local function useStableGuiHeight(Frame: Frame)
 		if UseRefResult.current ~= Current then
 			UseRefResult.current = Current
 			UseStateResult2(Current)
+			
+			return
 		end
 	end, {})
 	ReactModule.useLayoutEffect(function()
@@ -69,6 +67,8 @@ local function useStableGuiHeight(Frame: Frame)
 				if UseRefResult.current <= 0 or Y <= UseRefResult.current then
 					UseRefResult1.current += 1
 					UseResult(Y)
+					
+					return
 				else
 					UseRefResult1.current += 1
 					local Current = UseRefResult1.current
@@ -76,6 +76,8 @@ local function useStableGuiHeight(Frame: Frame)
 						-- upvalues: UseRefResult1 (upval), Current (copy), Frame (upval), Y (copy), UseResult (upval)
 						if UseRefResult1.current == Current and Frame.AbsoluteSize.Y == Y then
 							UseResult(Y)
+							
+							return
 						end
 					end)
 				end
@@ -102,7 +104,7 @@ local function useStableGuiHeight(Frame: Frame)
 	return UseStateResult
 end
 
-local function useStableScreenHeight() --[[ Line: 137 | Recovered 2 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: UseScreenModule (copy), useStableGuiHeight (copy)
 	return (useStableGuiHeight((UseScreenModule())))
 end
@@ -118,6 +120,8 @@ local function useStableBottomSafeAreaPadding(Frame)
 		if UseRefResult.current ~= Current then
 			UseRefResult.current = Current
 			UseStateResult2(Current)
+			
+			return
 		end
 	end, {})
 	ReactModule.useEffect(function()
@@ -132,6 +136,8 @@ local function useStableBottomSafeAreaPadding(Frame)
 				if UseRefResult.current <= Bottom then
 					UseRefResult1.current += 1
 					UseResult(Bottom)
+					
+					return
 				else
 					UseRefResult1.current += 1
 					local Current = UseRefResult1.current
@@ -141,6 +147,8 @@ local function useStableBottomSafeAreaPadding(Frame)
 						
 						if UseRefResult1.current == Current and Bottom1 == Bottom then
 							UseResult(Bottom)
+							
+							return
 						end
 					end)
 				end
@@ -165,28 +173,33 @@ local function useStableBottomSafeAreaPadding(Frame)
 	return UseStateResult
 end
 
-local function getIOSInsetWorkaroundValues(Frame)
-	-- upvalues: UseScreenModule (copy), useStableGuiHeight (copy), useStableBottomSafeAreaPadding (copy), useStableScreenHeight (copy)
-	return useStableScreenHeight(), useStableGuiHeight(Frame), (useStableBottomSafeAreaPadding(Frame))
+local _ = function(Frame)
+	-- upvalues: UseScreenModule (copy), useStableGuiHeight (copy), useStableBottomSafeAreaPadding (copy)
+	return useStableGuiHeight((UseScreenModule())), useStableGuiHeight(Frame), (useStableBottomSafeAreaPadding(Frame))
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), FoundationBottomSheetIOSInsetWorkaround (copy), UseScreenModule (copy), useStableGuiHeight (copy), useStableBottomSafeAreaPadding (copy), UseScreenHeightModule (copy), ReactModule (copy), UseHardwareInsetsModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), ReactUtilsModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), ReactRobloxModule (copy), TypesModule (copy), DashModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), ImageModule (copy), ShadowImage (copy), ShadowSize (copy), useStableScreenHeight (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseOverlayModule (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UsePreferencesModule (copy), FoundationBottomSheetIOSInsetWorkaround (copy), UseScreenModule (copy), useStableGuiHeight (copy), useStableBottomSafeAreaPadding (copy), UseScreenHeightModule (copy), ReactModule (copy), UseHardwareInsetsModule (copy), UseAnimatedBindingFunction (copy), ChildrenHasFullBleedModule (copy), OtterModule (copy), ReactUtilsModule (copy), SheetTypeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), ReactRobloxModule (copy), TypesModule (copy), DashModule (copy), SheetContextModule (copy), ElevationOwnerScope (copy), ImageModule (copy), SHADOWIMAGE (copy), SHADOWSIZE (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
 	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Sheet, { stackAboveOwner = false })
 	local ReducedMotion = UsePreferencesModule().reducedMotion
-	local A = nil
-	local Current = nil
+	local UseStableGuiHeightResult2 = nil
+	local YOffset = nil
 	local Callback = nil
 	local Bottom = nil
 	
 	if FoundationBottomSheetIOSInsetWorkaround then
-		A, Current, Bottom = useStableScreenHeight(), useStableGuiHeight(UseOverlayModuleResult), useStableBottomSafeAreaPadding(UseOverlayModuleResult)
+		local UseStableGuiHeightResult = useStableGuiHeight((UseScreenModule()))
+		local UseStableGuiHeightResult1 = useStableGuiHeight(UseOverlayModuleResult)
+		local UseStableBottomSafeAreaPaddingResult = useStableBottomSafeAreaPadding(UseOverlayModuleResult)
+		UseStableGuiHeightResult2 = UseStableGuiHeightResult
+		YOffset = UseStableGuiHeightResult1
+		Bottom = UseStableBottomSafeAreaPaddingResult
 	else
-		A = UseScreenHeightModule()
-		Current, Callback = ReactModule.useState(if UseOverlayModuleResult then UseOverlayModuleResult.AbsoluteSize.Y else 0)
+		UseStableGuiHeightResult2 = UseScreenHeightModule()
+		YOffset, Callback = ReactModule.useState(if UseOverlayModuleResult then UseOverlayModuleResult.AbsoluteSize.Y else 0)
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -194,23 +207,23 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		return { UseStateResult }
 	end, { UseStateResult })
 	local SnapPoints = WithDefaultsModuleResult.snapPoints or UseMemoResult
-	local UseResult = ReactModule.useCallback(function(B: number)
-		-- upvalues: A (ref)
-		return if B > 1 then B else B * A
-	end, { A })
+	local UseResult = ReactModule.useCallback(function(p3: number)
+		-- upvalues: UseStableGuiHeightResult2 (ref)
+		return if p3 > 1 then p3 else p3 * UseStableGuiHeightResult2
+	end, { UseStableGuiHeightResult2 })
 	local Smallest1 = 0
 	
-	for _, SnapPoint in SnapPoints do
-		local UseResultResult = UseResult(SnapPoint)
+	for _, snapPoint in SnapPoints do
+		local UseResultResult = UseResult(snapPoint)
 		
 		if Smallest1 < UseResultResult then
 			Smallest1 = UseResultResult
 		end
 	end
-	Smallest1 = math.min(Smallest1, A)
+	Smallest1 = math.min(Smallest1, UseStableGuiHeightResult2)
 	
-	if Current > 0 then
-		Smallest1 = math.min(Smallest1, Current)
+	if YOffset > 0 then
+		Smallest1 = math.min(Smallest1, YOffset)
 	end
 	if not FoundationBottomSheetIOSInsetWorkaround then
 		Bottom = UseHardwareInsetsModule(UseOverlayModuleResult).bottom
@@ -221,12 +234,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				
 				return
 			end
-			local function updateOverlayAvailableHeight() --[[ Line: 260 | Recovered 1 call inlined by the compiler ]]
+			local function updateOverlayAvailableHeight()
 				-- upvalues: Callback (upval), UseOverlayModuleResult (upval)
 				Callback(UseOverlayModuleResult.AbsoluteSize.Y)
 			end
 			
-			updateOverlayAvailableHeight()
+			Callback(UseOverlayModuleResult.AbsoluteSize.Y)
 			local Connection = UseOverlayModuleResult:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateOverlayAvailableHeight)
 			
 			return function()
@@ -317,24 +330,26 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	end, { UseResult1, UseResult3, SnapPoints })
 	local UseRefResult9 = ReactModule.useRef(0)
 	ReactModule.useEffect(function()
-		-- upvalues: UseOverlayModuleResult (copy), UseRefResult9 (copy), Current (ref), UseRefResult (copy), SnapPoints (copy), WithDefaultsModuleResult (copy), ReducedMotion (copy), UseResult5 (copy), UseResult4 (copy)
+		-- upvalues: UseOverlayModuleResult (copy), UseRefResult9 (copy), YOffset (ref), UseRefResult (copy), SnapPoints (copy), WithDefaultsModuleResult (copy), ReducedMotion (copy), UseResult5 (copy), UseResult4 (copy)
 		if not UseOverlayModuleResult then return end
-		local Current1: number = UseRefResult9.current
-		UseRefResult9.current = Current
+		local Current: number = UseRefResult9.current
+		UseRefResult9.current = YOffset
 		
-		if Current1 <= 0 or Current1 == Current then return end
-		local Current2 = UseRefResult.current
+		if Current <= 0 or Current == YOffset then return end
+		local Current1 = UseRefResult.current
 		
-		if Current2 <= 0 or #SnapPoints < Current2 then
-			Current2 = WithDefaultsModuleResult.defaultSnapPointIndex
+		if Current1 <= 0 or #SnapPoints < Current1 then
+			Current1 = WithDefaultsModuleResult.defaultSnapPointIndex
 		end
 		if ReducedMotion then
-			UseResult5(Current2)
+			UseResult5(Current1)
+			
+			return
 		else
-			UseResult4(Current2)
+			UseResult4(Current1)
 		end
 	end, {
-		UseOverlayModuleResult, Current, UseResult4, UseResult5, ReducedMotion,
+		UseOverlayModuleResult, YOffset, UseResult4, UseResult5, ReducedMotion,
 		WithDefaultsModuleResult.defaultSnapPointIndex, SnapPoints
 	})
 	local UseResult6 = ReactModule.useCallback(function(p3)
@@ -376,24 +391,24 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		local CurrentDelta = UseRefResult2.current - Current / 2.35
 		local List = { { index = 0, position = 0 } }
 		
-		for Index, SnapPoint in SnapPoints do
-			table.insert(List, { index = Index, position = UseResult3(SnapPoint) })
+		for Index, snapPoint in SnapPoints do
+			table.insert(List, { index = Index, position = UseResult3(snapPoint) })
 		end
 		table.sort(List, function(A, B): boolean
 			-- upvalues: CurrentDelta (copy)
 			return math.abs(A.position - CurrentDelta) < math.abs(B.position - CurrentDelta)
 		end)
-		local Item = List[1]
+		local Entry = List[1]
 		
 		if not UseRefResult4.current then
 			UseRefResult8.current = -Current
 			
-			if Item.index == 0 then
+			if Entry.index == 0 then
 				UseResult6(true)
 				
 				return
 			end
-			UseResult4(Item.index)
+			UseResult4(Entry.index)
 		end
 	end, { SnapPoints, UseResult4, UseResult3, UseResult6 })
 	ReactModule.useEffect(function()
@@ -440,6 +455,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			
 			if math.floor(Smallest1 + Bottom) <= UseRefResult2.current or UseRefResult1.current then
 				UseBindingResult2_6(true)
+				
+				return
 			else
 				UseResult8()
 			end
@@ -527,6 +544,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 					end
 					if math.min(UseResult(SnapPoints[NewCurrent]), Smallest1) == Smallest1 then
 						UseBindingResult2_6(true)
+						
+						return
 					end
 				else
 					UseResult6()
@@ -540,11 +559,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		ref = UseComposedRefResult,
 		selection = TypesModule.nonSelectable,
 		selectionGroup = TypesModule.isolatedSelectionGroup,
-		Size = if FoundationBottomSheetIOSInsetWorkaround then UDim2.new(1, 0, 0, Current) else nil,
+		Size = if FoundationBottomSheetIOSInsetWorkaround then UDim2.new(1, 0, 0, YOffset) else nil,
 		tag = if FoundationBottomSheetIOSInsetWorkaround then nil else "size-full",
 		testId = `{WithDefaultsModuleResult.testId}--surface`
 	}, ReactModule.createElement("ScrollingFrame", {
-		Size = if FoundationBottomSheetIOSInsetWorkaround then UDim2.new(1, 0, 0, Current) else UDim2.fromScale(1, 1),
+		Size = if FoundationBottomSheetIOSInsetWorkaround then UDim2.new(1, 0, 0, YOffset) else UDim2.fromScale(1, 1),
 		CanvasSize = UDim2.new(1, 0, 1, Smallest1 + Bottom),
 		ClipsDescendants = false,
 		BackgroundTransparency = 1,
@@ -588,12 +607,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		}),
 		Shadow = ReactModule.createElement(ImageModule, {
 			ZIndex = 2,
-			Image = ShadowImage,
-			Size = UDim2.new(1, ShadowSize * 2, 0, Smallest1 + 200 + ShadowSize * 2),
-			Position = UDim2.new(-ShadowSize, 0, 1, -Smallest1 - ShadowSize),
+			Image = SHADOWIMAGE,
+			Size = UDim2.new(1, SHADOWSIZE * 2, 0, Smallest1 + 200 + SHADOWSIZE * 2),
+			Position = UDim2.new(-SHADOWSIZE, 0, 1, -Smallest1 - SHADOWSIZE),
 			slice = {
 				scale = 2,
-				center = Rect.new(ShadowSize, ShadowSize, ShadowSize + 1, ShadowSize + 1)
+				center = Rect.new(SHADOWSIZE, SHADOWSIZE, SHADOWSIZE + 1, SHADOWSIZE + 1)
 			},
 			imageStyle = UseTokensModuleResult.Color.Extended.Black.Black_10
 		}),

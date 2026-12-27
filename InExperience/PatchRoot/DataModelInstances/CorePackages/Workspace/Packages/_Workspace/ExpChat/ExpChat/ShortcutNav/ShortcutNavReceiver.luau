@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -43,20 +40,20 @@ local function getActiveTabState(p1)
 	if ChannelTabs == nil or ChannelTabs.allChannelTabs == nil then
 		return nil, {}
 	end
-	local T = {}
+	local t = {}
 	
-	for Name, AllChannelTab in ChannelTabs.allChannelTabs do
-		T[Name] = {
+	for Name, allChannelTab in ChannelTabs.allChannelTabs do
+		t[Name] = {
 			name = Name,
-			tabIndex = AllChannelTab.TabIndex,
-			type = AllChannelTab.Type
+			tabIndex = allChannelTab.TabIndex,
+			type = allChannelTab.Type
 		}
 	end
-	return ChannelTabs.selectedTabName, T
+	return ChannelTabs.selectedTabName, t
 end
 
 local Tab = Enum.KeyCode.Tab
-local Map = {
+local config = {
 	[Enum.KeyCode.ButtonR1] = 1,
 	[Enum.KeyCode.ButtonL1] = -1
 }
@@ -71,7 +68,7 @@ local function selectDevDefinedFocusKeyCode(p2)
 end
 
 return function(p2)
-	-- upvalues: ContextActionService (copy), UseSelectorFunction (copy), selectIsChatHotkeyEnabled (copy), UseSelectedTabTypeModule (copy), selectDevDefinedFocusKeyCode (copy), UseDispatchFunction (copy), UseStoreFunction (copy), FocusNavigationExperimentModule (copy), ReactModule (copy), ConfigModule (copy), GetTabShortcutBehaviorModule (copy), FocusChatHotKeyActivatedModule (copy), FFlagExpChatGenericChatFocusModule (copy), ChatFocusRequestSignalModule (copy), FFlagExpChatTabShortcutNav (copy), getActiveTabState (copy), GetFocusNavigationStoreModule (copy), ShouldNavigateTabsModule (copy), GetAdjacentTabNameModule (copy), FFlagExpChatStickyTabs (copy), FFlagExpChatStickyTabsLogExposureModule (copy), LogStickyTabsExposureModule (copy), SelectTabByTypeModule (copy), Tab (copy), Map (copy), Value (copy), ChatTabNavigationSignal (copy), GuiService (copy)
+	-- upvalues: ContextActionService (copy), UseSelectorFunction (copy), selectIsChatHotkeyEnabled (copy), UseSelectedTabTypeModule (copy), selectDevDefinedFocusKeyCode (copy), UseDispatchFunction (copy), UseStoreFunction (copy), FocusNavigationExperimentModule (copy), ReactModule (copy), ConfigModule (copy), GetTabShortcutBehaviorModule (copy), FocusChatHotKeyActivatedModule (copy), FFlagExpChatGenericChatFocusModule (copy), ChatFocusRequestSignalModule (copy), FFlagExpChatTabShortcutNav (copy), getActiveTabState (copy), GetFocusNavigationStoreModule (copy), ShouldNavigateTabsModule (copy), GetAdjacentTabNameModule (copy), FFlagExpChatStickyTabs (copy), FFlagExpChatStickyTabsLogExposureModule (copy), LogStickyTabsExposureModule (copy), SelectTabByTypeModule (copy), Tab (copy), config (copy), Value (copy), ChatTabNavigationSignal (copy), GuiService (copy)
 	local ContextActionService1 = p2.contextActionService or ContextActionService
 	local UseSelectorResult = UseSelectorFunction(selectIsChatHotkeyEnabled)
 	local UseSelectedTabTypeModuleResult = UseSelectedTabTypeModule()
@@ -136,7 +133,7 @@ return function(p2)
 		end
 	end, { UseSelectedTabTypeModuleResult })
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagExpChatTabShortcutNav (upval), getActiveTabState (upval), UseStoreResult (copy), GetFocusNavigationStoreModule (upval), ShouldNavigateTabsModule (upval), GetAdjacentTabNameModule (upval), UseRefResult (ref), FocusNavigationExperimentModule (upval), FFlagExpChatStickyTabs (upval), FFlagExpChatStickyTabsLogExposureModule (upval), LogStickyTabsExposureModule (upval), SelectTabByTypeModule (upval), UseDispatchResult (copy), GetTabShortcutBehaviorModule (upval), Tab (upval), Map (upval), ContextActionService1 (copy), Value (upval), ChatTabNavigationSignal (upval)
+		-- upvalues: FFlagExpChatTabShortcutNav (upval), getActiveTabState (upval), UseStoreResult (copy), GetFocusNavigationStoreModule (upval), ShouldNavigateTabsModule (upval), GetAdjacentTabNameModule (upval), UseRefResult (ref), FocusNavigationExperimentModule (upval), FFlagExpChatStickyTabs (upval), FFlagExpChatStickyTabsLogExposureModule (upval), LogStickyTabsExposureModule (upval), SelectTabByTypeModule (upval), UseDispatchResult (copy), GetTabShortcutBehaviorModule (upval), Tab (upval), config (upval), ContextActionService1 (copy), Value (upval), ChatTabNavigationSignal (upval)
 		if not FFlagExpChatTabShortcutNav then return end
 		local function tryNavigateTabs(p3, Enabled): boolean
 			-- upvalues: getActiveTabState (upval), UseStoreResult (upval), GetFocusNavigationStoreModule (upval), ShouldNavigateTabsModule (upval), GetAdjacentTabNameModule (upval), UseRefResult (upval), FocusNavigationExperimentModule (upval), FFlagExpChatStickyTabs (upval), FFlagExpChatStickyTabsLogExposureModule (upval), LogStickyTabsExposureModule (upval), SelectTabByTypeModule (upval), UseDispatchResult (upval), GetTabShortcutBehaviorModule (upval), Tab (upval)
@@ -151,8 +148,8 @@ return function(p2)
 			local FocusNavigationStoreModule = GetFocusNavigationStoreModule(false)
 			local List = {}
 			
-			for _, Value in ActiveTabState2 do
-				table.insert(List, { name = Value.name, tabIndex = Value.tabIndex })
+			for _, value in ActiveTabState2 do
+				table.insert(List, { name = value.name, tabIndex = value.tabIndex })
 			end
 			if not ShouldNavigateTabsModule({
 				isTabBarVisible = FocusNavigationStoreModule.getIsTabBarVisible(false),
@@ -191,9 +188,9 @@ return function(p2)
 		end
 		
 		ContextActionService1:BindCoreActionAtPriority("ExpChatTabShortcutNav", function(_, UserInputState, Input)
-			-- upvalues: Map (upval), Tab (upval), tryNavigateTabs (copy)
+			-- upvalues: config (upval), Tab (upval), tryNavigateTabs (copy)
 			if UserInputState == Enum.UserInputState.Begin and Input ~= nil then
-				local Entry = if Input.KeyCode == Tab then if Input:IsModifierKeyDown(Enum.ModifierKey.Shift) then -1 else 1 else Map[Input.KeyCode]
+				local Entry = if Input.KeyCode == Tab then if Input:IsModifierKeyDown(Enum.ModifierKey.Shift) then -1 else 1 else config[Input.KeyCode]
 				
 				return if Entry == nil then Enum.ContextActionResult.Pass elseif tryNavigateTabs(Entry) then Enum.ContextActionResult.Sink else Enum.ContextActionResult.Pass
 			else

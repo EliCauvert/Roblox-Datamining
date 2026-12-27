@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local List = {
+﻿local list = {
 	{
 		limitMs = 3600000,
 		unitMs = 60000,
@@ -33,21 +30,17 @@ local List = {
 }
 
 return function(p1, p2, Callback, Callback1)
-	-- upvalues: List (copy)
+	-- upvalues: list (copy)
 	local Largest = math.max(p2 - p1, 0)
 	
 	if Largest < 60000 then
 		return Callback("Feature.Chat.Label.TimestampNow")
 	end
-	for _, Value in List do
-		if Largest < Value.limitMs then
-			local LargestRatio = Largest // Value.unitMs
+	for _, value in list do
+		if Largest < value.limitMs then
+			local LargestRatio = Largest // value.unitMs
 			
-			if LargestRatio == 1 then
-				return Callback("Feature.Chat.Label." .. Value.oneKey)
-			else
-				return Callback("Feature.Chat.Label." .. Value.pluralKey, { [Value.argName] = LargestRatio })
-			end
+			return if LargestRatio == 1 then Callback("Feature.Chat.Label." .. value.oneKey) else Callback("Feature.Chat.Label." .. value.pluralKey, { [value.argName] = LargestRatio })
 		end
 	end
 	return Callback1(p1, p2)

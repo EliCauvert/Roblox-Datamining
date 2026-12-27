@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.Signals)
@@ -12,13 +9,13 @@ local MessageAvatarModule = require(script.Parent.Parent.Parent.Adornments.Messa
 local DiscussionTopLineModule = require(script.Parent.DiscussionTopLine)
 local UseMessageDiscussionViewModelModule = require(script.Parent.useMessageDiscussionViewModel)
 local WithMessageContentModule = require(script.Parent.Parent.Parent.ContentKinds.withMessageContent)
-local Data = {
+local config = {
 	plainText = WithMessageContentModule(require(script.Parent.Parent.Parent.ContentKinds.PlainText.PlainTextInline), require(script.Parent.Parent.Parent.ContentKinds.PlainText.PlainTextContentModel).getDetail),
 	emoji = WithMessageContentModule(require(script.Parent.Parent.Parent.ContentKinds.Emoji.EmojiInline), require(script.Parent.Parent.Parent.ContentKinds.Emoji.EmojiContentModel).getDetail)
 }
 
 return function(p1)
-	-- upvalues: UseMessageDiscussionViewModelModule (copy), SizingModule (copy), CreateNextOrderFunction (copy), ReactModule (copy), DiscussionTopLineModule (copy), Data (copy), FoundationModule (copy), MessageAvatarModule (copy)
+	-- upvalues: UseMessageDiscussionViewModelModule (copy), SizingModule (copy), CreateNextOrderFunction (copy), ReactModule (copy), DiscussionTopLineModule (copy), config (copy), FoundationModule (copy), MessageAvatarModule (copy)
 	local UseMessageDiscussionViewModelModuleResult = UseMessageDiscussionViewModelModule(p1.itemSignal)
 	local Discussion = SizingModule.useSizing().discussion
 	local NextOrder = CreateNextOrderFunction()
@@ -36,12 +33,12 @@ return function(p1)
 			LayoutOrder = NextOrder1()
 		})
 	end
-	for i, Content in UseMessageDiscussionViewModelModuleResult.contents do
-		local Entry = Data[Content.kind]
+	for i, content in UseMessageDiscussionViewModelModuleResult.contents do
+		local Entry = config[content.kind]
 		
 		if Entry then
 			Elements["content" .. i] = ReactModule.createElement(Entry, {
-				getContent = Content.getContent,
+				getContent = content.getContent,
 				getMessageId = UseMessageDiscussionViewModelModuleResult.getMessageId,
 				LayoutOrder = NextOrder1()
 			})

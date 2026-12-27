@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local HttpRequestModule = require(Parent.HttpRequest)
@@ -15,7 +12,7 @@ local UserAvatarConfigurationsApiModule = require(AvatarExperienceProfilePicture
 local UserAvatarConfigurationsCacheModule = require(AvatarExperienceProfilePictureEditor.Api.userAvatarConfigurationsCache)
 local ProfileRefreshSignal = ProfilePlatformCommonModule.Signals.ProfileRefreshSignal
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local Data = {
+local config = {
 	emoteAssetId = nil,
 	distanceScale = ConstantsModule.DefaultDistanceScale,
 	yRotDeg = ConstantsModule.DefaultYRotDeg,
@@ -29,7 +26,7 @@ local ConfigResult = HttpRequestModule.config({
 })
 
 return function(Current, p1)
-	-- upvalues: UserAvatarConfigurationsApiModule (copy), UseSignalStateFunction (copy), ProfileRefreshSignal (copy), ReactModule (copy), Data (copy), FFlagRobloxSubscriptionOnboardingSheet (copy), UserAvatarConfigurationsCacheModule (copy), ConfigResult (copy)
+	-- upvalues: UserAvatarConfigurationsApiModule (copy), UseSignalStateFunction (copy), ProfileRefreshSignal (copy), ReactModule (copy), config (copy), FFlagRobloxSubscriptionOnboardingSheet (copy), UserAvatarConfigurationsCacheModule (copy), ConfigResult (copy)
 	local NoP4: boolean = not p1 or p1.listenToProfileRefreshSignal ~= false
 	local SelectionTypes = if p1 then p1.selectionTypes else UserAvatarConfigurationsApiModule.DEFAULT_SELECTION_TYPES
 	local UseSignalStateResult = UseSignalStateFunction(ProfileRefreshSignal.getProfileRefreshSignal)
@@ -40,12 +37,12 @@ return function(Current, p1)
 		if not NoP4 then return end
 		if UseRefResult.current < UseSignalStateResult then
 			UseRefResult.current = UseSignalStateResult
-			UseStateResult2(function(A: number): number
-				return A + 1
+			UseStateResult2(function(p2: number): number
+				return p2 + 1
 			end)
 		end
 	end, { NoP4, UseSignalStateResult })
-	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Data)
+	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(config)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(true)
 	local UseStateResult2_4 = nil
@@ -62,14 +59,14 @@ return function(Current, p1)
 	local UseRefResult2 = ReactModule.useRef(nil)
 	local UseRefResult3 = ReactModule.useRef(UseStateResult)
 	ReactModule.useEffect(function()
-		-- upvalues: Current (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseStateResult (copy), UseStateResult2_1 (copy), Data (upval), UseStateResult2_2 (copy), UseStateResult2_4 (ref), UseStateResult2_3 (copy), UserAvatarConfigurationsCacheModule (upval), ConfigResult (upval), SelectionTypes (copy)
+		-- upvalues: Current (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseStateResult (copy), UseStateResult2_1 (copy), config (upval), UseStateResult2_2 (copy), UseStateResult2_4 (ref), UseStateResult2_3 (copy), UserAvatarConfigurationsCacheModule (upval), ConfigResult (upval), SelectionTypes (copy)
 		local Flag = false
 		
 		if Current == nil then
 			UseRefResult1.current = false
 			UseRefResult2.current = nil
 			UseRefResult3.current = UseStateResult
-			UseStateResult2_1(Data)
+			UseStateResult2_1(config)
 			UseStateResult2_2(nil)
 			UseStateResult2_4(false)
 			UseStateResult2_3(false)
@@ -79,7 +76,7 @@ return function(Current, p1)
 		if UseRefResult2.current ~= Current then
 			UseRefResult1.current = false
 			UseRefResult2.current = Current
-			UseStateResult2_1(Data)
+			UseStateResult2_1(config)
 			UseStateResult2_2(nil)
 			UseStateResult2_4(false)
 		end
@@ -98,6 +95,8 @@ return function(Current, p1)
 				UseStateResult2_4(false)
 				UseRefResult1.current = true
 				UseStateResult2_3(false)
+				
+				return
 			end
 		end):catch(function(_)
 			-- upvalues: Flag (ref), UseStateResult2_4 (upval), UseRefResult1 (upval), UseStateResult2_3 (upval)
@@ -105,6 +104,8 @@ return function(Current, p1)
 				UseStateResult2_4(true)
 				UseRefResult1.current = true
 				UseStateResult2_3(false)
+				
+				return
 			end
 		end)
 		

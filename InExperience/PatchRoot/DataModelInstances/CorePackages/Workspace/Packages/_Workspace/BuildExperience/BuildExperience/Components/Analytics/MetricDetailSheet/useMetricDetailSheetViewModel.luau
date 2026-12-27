@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -43,33 +40,33 @@ return function(p1)
 		local UseStateResult, UseStateResult2 = ReactModule.useState(1)
 		local Metrics = p1.metrics
 		local CountMetrics: number = if Metrics == nil then 0 else #Metrics
-		local ClampedUseStateResult = math.clamp(UseStateResult, 1, (math.max(1, CountMetrics)))
+		local ClampedValue = math.clamp(UseStateResult, 1, (math.max(1, CountMetrics)))
 		ReactModule.useEffect(function()
 			-- upvalues: UseStateResult2 (copy)
 			UseStateResult2(1)
 		end, { Metrics })
 		
 		if Metrics ~= nil and CountMetrics > 0 then
-			DailyActiveUsers = Metrics[ClampedUseStateResult]
+			DailyActiveUsers = Metrics[ClampedValue]
 			LatestAvailableTime = if p1.latestByMetric == nil then nil else p1.latestByMetric[DailyActiveUsers.id]
 		end
 		if CountMetrics > 1 then
 			Navigation = {
-				index = ClampedUseStateResult,
+				index = ClampedValue,
 				count = CountMetrics,
 				onPrevious = function()
-					-- upvalues: UseStateResult2 (copy), ClampedUseStateResult (copy)
-					UseStateResult2((math.max(1, ClampedUseStateResult - 1)))
+					-- upvalues: UseStateResult2 (copy), ClampedValue (copy)
+					UseStateResult2((math.max(1, ClampedValue - 1)))
 				end,
 				onNext = function()
-					-- upvalues: UseStateResult2 (copy), CountMetrics (copy), ClampedUseStateResult (copy)
-					UseStateResult2((math.min(CountMetrics, ClampedUseStateResult + 1)))
+					-- upvalues: UseStateResult2 (copy), CountMetrics (copy), ClampedValue (copy)
+					UseStateResult2((math.min(CountMetrics, ClampedValue + 1)))
 				end
 			}
 		end
 	end
 	local UseOpenWebViewResult = UseOpenWebViewFunction()
-	local Data = {
+	local config = {
 		analyze = if FFlagBuildAnalyticsGoalsModule then AnalyticsKeysModule.ANALYTICS_SHEET_ASK_ABOUT_THIS else AnalyticsKeysModule.ANALYTICS_SHEET_ANALYZE,
 		viewInOverview = if FFlagBuildAnalyticsGoalsModule then AnalyticsKeysModule.ANALYTICS_SHEET_VIEW_MORE_STATS else AnalyticsKeysModule.ANALYTICS_SHEET_VIEW_IN_OVERVIEW,
 		title = FFlagBuildAnalyticsGoalsModule and p1.titleKey or DailyActiveUsers.titleKey,
@@ -80,18 +77,18 @@ return function(p1)
 	local ImprovementKey = if FFlagBuildAnalyticsGoalsModule then DailyActiveUsers.improvementKey else nil
 	
 	if ImprovementKey ~= nil then
-		Data.howToImprove = AnalyticsKeysModule.ANALYTICS_HOW_TO_IMPROVE
-		Data.improvement = ImprovementKey
+		config.howToImprove = AnalyticsKeysModule.ANALYTICS_HOW_TO_IMPROVE
+		config.improvement = ImprovementKey
 	end
-	local UseLocalizationResult = UseLocalizationFunction(Data)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	
-	local function copy(Str) --[[ Line: 111 | Recovered 8 calls inlined by the compiler ]]
-		-- upvalues: Data (copy), UseLocalizationResult (copy)
-		return if Data[Str] == nil then "" else UseLocalizationResult[Str]
+	local function _(p2)
+		-- upvalues: config (copy), UseLocalizationResult (copy)
+		return if config[p2] == nil then "" else UseLocalizationResult[p2]
 	end
 	
 	local OnCloseFunction = p1.onClose
-	local AnalyzeName = copy("analyzeName")
+	local AnalyzeName = if config.analyzeName == nil then "" else UseLocalizationResult.analyzeName
 	local AnalyzePrompt = UseLocalizationFunction({
 		analyzePrompt = {
 			AnalyticsKeysModule.ANALYTICS_ANALYZE_CHAT_PROMPT,
@@ -128,13 +125,13 @@ return function(p1)
 		latestAvailableTime = LatestAvailableTime,
 		navigation = Navigation,
 		metadataStatus = p1.metadataStatus,
-		titleText = copy("title"),
-		summaryText = copy("summary"),
-		descriptionText = copy("description"),
-		improvementTitleText = copy("howToImprove"),
-		improvementText = copy("improvement"),
-		analyzeText = copy("analyze"),
-		viewInOverviewText = copy("viewInOverview"),
+		titleText = if config.title == nil then "" else UseLocalizationResult.title,
+		summaryText = if config.summary == nil then "" else UseLocalizationResult.summary,
+		descriptionText = if config.description == nil then "" else UseLocalizationResult.description,
+		improvementTitleText = if config.howToImprove == nil then "" else UseLocalizationResult.howToImprove,
+		improvementText = if config.improvement == nil then "" else UseLocalizationResult.improvement,
+		analyzeText = if config.analyze == nil then "" else UseLocalizationResult.analyze,
+		viewInOverviewText = if config.viewInOverview == nil then "" else UseLocalizationResult.viewInOverview,
 		onAnalyze = UseResult,
 		isAnalyzeDisabled = FFlagBuildCheckGamePermissionsModule and OnOpenChatFunction == nil,
 		onViewInOverview = ReactModule.useCallback(function()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.7ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local HttpService = game:GetService("HttpService")
 local GuiService = game:GetService("GuiService")
@@ -13,19 +10,17 @@ local ActOnPartyNudgeModule = require(SquadsCore.Thunks.actOnPartyNudge)
 local CreateConversationModule = require(SquadsCore.Thunks.createConversation)
 local ReactModule = require(Parent.React)
 local ToastNotificationModule = require(Parent.ToastNotification)
-local ToastNotificationsProtocolModule = require(Parent.ToastNotificationsProtocol)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
-local UserProfilesModule = require(Parent.UserProfiles)
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local LifecycleEvents = ToastNotificationModule.LifecycleEvents
 local NotificationTypeEnum = ToastNotificationModule.ToastNotificationTypeModule.NotificationTypeEnum
 local ShowNotificationSnoozeMenuSignal = ToastNotificationModule.Signals.ShowNotificationSnoozeMenuSignal
 local NotificationGroups = ToastNotificationModule.NotificationGroups
-local Default = ToastNotificationsProtocolModule.ToastNotificationProtocol.default
-local UserProfileStore = UserProfilesModule.Stores.UserProfileStore
+local Default = require(Parent.ToastNotificationsProtocol).ToastNotificationProtocol.default
+local UserProfileStore = require(Parent.UserProfiles).Stores.UserProfileStore
 local FFlagEnablePartyInvitePromptToast = require(Parent.SharedFlags).FFlagEnablePartyInvitePromptToast
 
 return function(p1)
@@ -112,27 +107,27 @@ return function(p1)
 					local ToastType = CurrentEntry.toastType
 					
 					if NudgeType == ConstantsModule.ONE_TO_ONE_NUDGE_IN_EXPERIENCE_TYPE then
-						local RejectPartyInviteAction = nil
+						local REJECTPARTYINVITEACTION = nil
 						
 						if ToastType == NotificationTypeEnum.SquadNudgeInvite then
-							RejectPartyInviteAction = ConstantsModule.REJECT_PARTY_INVITE_ACTION
+							REJECTPARTYINVITEACTION = ConstantsModule.REJECT_PARTY_INVITE_ACTION
 						elseif ToastType == NotificationTypeEnum.SquadStartPartyPrompt then
-							RejectPartyInviteAction = ConstantsModule.REJECT_START_PARTY_REQUEST_ACTION
+							REJECTPARTYINVITEACTION = ConstantsModule.REJECT_START_PARTY_REQUEST_ACTION
 						end
-						if RejectPartyInviteAction then
-							UseDispatchResult(ActOnPartyNudgeModule(RejectPartyInviteAction, CurrentEntry.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult))
+						if REJECTPARTYINVITEACTION then
+							UseDispatchResult(ActOnPartyNudgeModule(REJECTPARTYINVITEACTION, CurrentEntry.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult))
 						end
 					end
 					if FFlagEnablePartyInvitePromptToast and NudgeType == ConstantsModule.PARTY_INVITE_NUDGE_IN_EXPERIENCE_TYPE then
-						local RejectInvitePromptAction = nil
+						local REJECTINVITEPROMPTACTION = nil
 						
 						if ToastType == NotificationTypeEnum.SquadNudgeInvite then
-							RejectInvitePromptAction = ConstantsModule.REJECT_PARTY_INVITE_ACTION
+							REJECTINVITEPROMPTACTION = ConstantsModule.REJECT_PARTY_INVITE_ACTION
 						elseif ToastType == NotificationTypeEnum.SquadPartyInvitePrompt then
-							RejectInvitePromptAction = ConstantsModule.REJECT_INVITE_PROMPT_ACTION
+							REJECTINVITEPROMPTACTION = ConstantsModule.REJECT_INVITE_PROMPT_ACTION
 						end
-						if RejectInvitePromptAction then
-							UseDispatchResult(ActOnPartyNudgeModule(RejectInvitePromptAction, CurrentEntry.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult))
+						if REJECTINVITEPROMPTACTION then
+							UseDispatchResult(ActOnPartyNudgeModule(REJECTINVITEPROMPTACTION, CurrentEntry.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult))
 						end
 					end
 				end
@@ -230,22 +225,22 @@ return function(p1)
 				local Data = HttpService:JSONDecode(p2.visualItem.actionEventParams)
 				
 				if Data.nudgeType == ConstantsModule.ONE_TO_ONE_NUDGE_IN_EXPERIENCE_TYPE or FFlagEnablePartyInvitePromptToast and Data.nudgeType == ConstantsModule.PARTY_INVITE_NUDGE_IN_EXPERIENCE_TYPE then
-					local AcceptPartyInviteAction = nil
+					local ACCEPTPARTYINVITEACTION = nil
 					local IsNotSquadIdMatch = false
 					
 					if p2.visualItem.visualItemName == ConstantsModule.JOIN_SQUAD_FROM_NUDGE_BUTTON_TYPE then
-						AcceptPartyInviteAction = ConstantsModule.ACCEPT_PARTY_INVITE_ACTION
+						ACCEPTPARTYINVITEACTION = ConstantsModule.ACCEPT_PARTY_INVITE_ACTION
 						Default:dismissNotification(Id)
 						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeAccept)
 						IsNotSquadIdMatch = p1.currentSquadId ~= "" and Data.squadId ~= p1.currentSquadId
 					elseif p2.visualItem.visualItemName == ConstantsModule.DISMISS_SQUAD_NUDGE_BUTTON_TYPE then
-						AcceptPartyInviteAction = ConstantsModule.REJECT_PARTY_INVITE_ACTION
+						ACCEPTPARTYINVITEACTION = ConstantsModule.REJECT_PARTY_INVITE_ACTION
 						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeButtonDismiss)
 					end
-					if AcceptPartyInviteAction then
-						UseDispatchResult(ActOnPartyNudgeModule(AcceptPartyInviteAction, Data.nudgeId, IsNotSquadIdMatch, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if UseRefResult.current[Id] then UseRefResult.current[Id].partyAttemptId else nil)):andThen(function()
-							-- upvalues: AcceptPartyInviteAction (ref), ConstantsModule (upval), UseResult (upval), Data (copy)
-							if AcceptPartyInviteAction == ConstantsModule.ACCEPT_PARTY_INVITE_ACTION then
+					if ACCEPTPARTYINVITEACTION then
+						UseDispatchResult(ActOnPartyNudgeModule(ACCEPTPARTYINVITEACTION, Data.nudgeId, IsNotSquadIdMatch, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if UseRefResult.current[Id] then UseRefResult.current[Id].partyAttemptId else nil)):andThen(function()
+							-- upvalues: ACCEPTPARTYINVITEACTION (ref), ConstantsModule (upval), UseResult (upval), Data (copy)
+							if ACCEPTPARTYINVITEACTION == ConstantsModule.ACCEPT_PARTY_INVITE_ACTION then
 								UseResult(tonumber(Data.inviterUserId) or 0, tonumber(Data.inviteeUserId) or 0)
 							end
 						end)
@@ -326,6 +321,8 @@ return function(p1)
 			
 			if (Data.nudgeType == ConstantsModule.ONE_TO_ONE_NUDGE_IN_EXPERIENCE_TYPE or FFlagEnablePartyInvitePromptToast and Data.nudgeType == ConstantsModule.PARTY_INVITE_NUDGE_IN_EXPERIENCE_TYPE) and p1.currentSquadId ~= "" and p1.currentSquadId == Data.squadId then
 				Default:dismissNotification(Id)
+				
+				return
 			else
 				UseRefResult.current[Id] = {
 					shouldActWhenDismiss = true,
@@ -410,17 +407,17 @@ return function(p1)
 						return
 					end
 					local Data = HttpService:JSONDecode(p2.visualItem.actionEventParams)
-					local AcceptInvitePromptAction = nil
+					local ACCEPTINVITEPROMPTACTION = nil
 					
 					if p2.visualItem.visualItemName == ConstantsModule.INVITE_FROM_PARTY_INVITE_PROMPT_BUTTON_TYPE then
-						AcceptInvitePromptAction = ConstantsModule.ACCEPT_INVITE_PROMPT_ACTION
+						ACCEPTINVITEPROMPTACTION = ConstantsModule.ACCEPT_INVITE_PROMPT_ACTION
 						Default:dismissNotification(Id)
 						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeAccept)
 					else
-						AcceptInvitePromptAction = ConstantsModule.REJECT_INVITE_PROMPT_ACTION
+						ACCEPTINVITEPROMPTACTION = ConstantsModule.REJECT_INVITE_PROMPT_ACTION
 						UseResult1(Id, SquadToastActionsAndStatesModule.PartyNudgeButtonDismiss)
 					end
-					UseDispatchResult(ActOnPartyNudgeModule(AcceptInvitePromptAction, Data.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if CurrentEntry then CurrentEntry.partyAttemptId else nil))
+					UseDispatchResult(ActOnPartyNudgeModule(ACCEPTINVITEPROMPTACTION, Data.nudgeId, false, UseContextResult.setSquadPrompt, UseContextResult.fireSquadAnalytics, UseContextResult.squadLocation, UseIsChatEnabledResult, if CurrentEntry then CurrentEntry.partyAttemptId else nil))
 				end
 			end)
 			
@@ -439,8 +436,8 @@ return function(p1)
 		ReactModule.useEffect(function()
 			-- upvalues: p1 (copy), UseRefResult (copy), NotificationTypeEnum (upval), Default (upval)
 			if p1.currentSquadId == "" then
-				for i, Value in UseRefResult.current do
-					if Value and Value.toastType == NotificationTypeEnum.SquadPartyInvitePrompt then
+				for i, value in UseRefResult.current do
+					if value and value.toastType == NotificationTypeEnum.SquadPartyInvitePrompt then
 						Default:dismissNotification(i)
 					end
 				end
@@ -450,8 +447,8 @@ return function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseRefResult (copy), ConstantsModule (upval), NotificationTypeEnum (upval), Default (upval)
 		if p1.currentSquadId ~= "" then
-			for i, Value in UseRefResult.current do
-				if Value and Value.nudgeType == ConstantsModule.ONE_TO_ONE_NUDGE_IN_EXPERIENCE_TYPE and Value.toastType == NotificationTypeEnum.SquadStartPartyPrompt then
+			for i, value in UseRefResult.current do
+				if value and value.nudgeType == ConstantsModule.ONE_TO_ONE_NUDGE_IN_EXPERIENCE_TYPE and value.toastType == NotificationTypeEnum.SquadStartPartyPrompt then
 					Default:dismissNotification(i)
 				end
 			end

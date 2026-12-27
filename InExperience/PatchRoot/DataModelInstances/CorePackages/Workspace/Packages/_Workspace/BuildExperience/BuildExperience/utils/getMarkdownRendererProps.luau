@@ -1,60 +1,56 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local _ = require(script:FindFirstAncestor("BuildExperience").Parent.Foundation)
+﻿local _ = require(script:FindFirstAncestor("BuildExperience").Parent.Foundation)
 local _Font = Font.new("rbxasset://fonts/families/BuilderMono.json", Enum.FontWeight.Regular)
 
-local function colorToHex(Emphasis): string --[[ Line: 44 | Recovered 3 calls inlined by the compiler ]]
-	return `#{Emphasis.Color3:ToHex()}`
+local function _(p1): string
+	return `#{p1.Color3:ToHex()}`
 end
 
 local function typographyToTextStyles(TitleMedium, Emphasis)
-	-- upvalues: colorToHex (copy)
 	local TitleMediumFont = TitleMedium.Font
-	local Data = {
+	local config = {
 		textSize = TitleMedium.FontSize,
-		color = colorToHex(Emphasis),
+		color = `#{Emphasis.Color3:ToHex()}`,
 		transparency = Emphasis.Transparency
 	}
 	
 	if typeof(TitleMediumFont) == "EnumItem" then
-		Data.font = TitleMediumFont
+		config.font = TitleMediumFont
 		
-		return Data
+		return config
 	end
 	if typeof(TitleMediumFont) == "Font" then
-		Data.fontFace = TitleMediumFont
+		config.fontFace = TitleMediumFont
 		
-		return Data
+		return config
 	end
 	if typeof(TitleMediumFont) == "table" then
-		Data.fontFace = Font.new(TitleMediumFont.Family, TitleMediumFont.Weight, TitleMediumFont.Style)
+		config.fontFace = Font.new(TitleMediumFont.Family, TitleMediumFont.Weight, TitleMediumFont.Style)
 	end
-	return Data
+	return config
 end
 
-local function getTextSize(p1)
+local _ = function(p1)
 	return p1.FontSize
 end
 
-local function getLineHeight(p1)
+local _ = function(p1)
 	return p1.LineHeight
 end
 
-local function getColor3(p1)
+local _ = function(p1)
 	return p1.Color3
 end
 
-local function getTransparency(p1)
+local _ = function(p1)
 	return p1.Transparency
 end
 
-local function getSize(p1)
+local _ = function(p1)
 	return p1
 end
 
 return function(p1, p2)
-	-- upvalues: typographyToTextStyles (copy), _Font (copy), colorToHex (copy)
+	-- upvalues: typographyToTextStyles (copy), _Font (copy)
 	local Typography = p1.Typography
 	local Content = p1.Color.Content
 	local Surface = p1.DarkMode.Surface
@@ -73,14 +69,14 @@ return function(p1, p2)
 			fontFace = _Font,
 			textSize = Typography.BodyMedium.FontSize,
 			lineHeight = Typography.BodyMedium.LineHeight,
-			color = colorToHex(Content.Emphasis),
+			color = `#{Content.Emphasis.Color3:ToHex()}`,
 			transparency = Content.Emphasis.Transparency
 		},
 		codeBackgroundStyles = {
 			backgroundColor3 = Surface.Surface_300.Color3,
 			backgroundTransparency = Surface.Surface_300.Transparency
 		},
-		linkStyles = { linkColor = colorToHex(Content.Link) },
+		linkStyles = { linkColor = `#{Content.Link.Color3:ToHex()}` },
 		imageStyles = {
 			size = UDim2.fromOffset(p1.Size.Size_400, p1.Size.Size_400)
 		}

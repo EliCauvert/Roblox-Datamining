@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ShareGame = RobloxGui.Modules.Settings.Pages.ShareGame
 local ThemeModule = require(RobloxGui.Modules.Settings.Theme)
@@ -20,7 +17,7 @@ function Header.render(p1)
 	local IconType = p1.props.iconType
 	local LayoutSpecificEntry = ConstantsModule.LayoutSpecific[DeviceLayout]
 	local IsDeviceLayoutMatch = DeviceLayout == ConstantsModule.DeviceLayout.DESKTOP
-	local BackButtonWidth = if IconType == BackButtonModule.IconType.None then LayoutSpecificEntry.BACK_BUTTON_WIDTH else LayoutSpecificEntry.BACK_BUTTON_MODAL_WIDTH
+	local BACKBUTTONWIDTH = if IconType == BackButtonModule.IconType.None then LayoutSpecificEntry.BACK_BUTTON_WIDTH else LayoutSpecificEntry.BACK_BUTTON_MODAL_WIDTH
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -44,7 +41,7 @@ function Header.render(p1)
 			visible = true,
 			iconType = IconType,
 			position = UDim2.new(0, 0, 0.5, 0),
-			size = UDim2.new(0, BackButtonWidth or LayoutSpecificEntry.BACK_BUTTON_WIDTH, 0, LayoutSpecificEntry.BACK_BUTTON_HEIGHT),
+			size = UDim2.new(0, BACKBUTTONWIDTH or LayoutSpecificEntry.BACK_BUTTON_WIDTH, 0, LayoutSpecificEntry.BACK_BUTTON_HEIGHT),
 			anchorPoint = Vector2.new(0, 0.5),
 			zIndex = ZIndex,
 			onClick = p1.props.closePage
@@ -54,7 +51,7 @@ function Header.render(p1)
 			searchBoxMargin = LayoutSpecificEntry.SEARCH_BOX_MARGIN,
 			anchorPoint = Vector2.new(1, 0.5),
 			position = UDim2.new(1, 0, 0.5, 0),
-			size = UDim2.new(1, -BackButtonWidth, 1, 0),
+			size = UDim2.new(1, -BACKBUTTONWIDTH, 1, 0),
 			zIndex = ZIndex,
 			analytics = p1.props.analytics
 		})

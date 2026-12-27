@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local ReactModule = require(Parent.React)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -18,12 +15,12 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
 local IconSize = FoundationModule.Enums.IconSize
 
-local function v14(ItemId, ThumbType): string --[[ Line: 34 | Recovered 2 calls inlined by the compiler ]]
-	return `rbxthumb://type={ThumbType}&id={ItemId}&w=150&h=150`
+local function _(p1, p2): string
+	return `rbxthumb://type={p2}&id={p1}&w=150&h=150`
 end
 
 return (WithMappedNavigationParamsFunction(function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), RoactNavigationModule (copy), View (copy), CatalogItemCard (copy), ItemCardThumbnail (copy), FoundationModule (copy), BuilderIconsModule (copy), IconSize (copy), Text (copy), AXPartialPageModal (copy), ButtonVariant (copy), InputSize (copy), v14 (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), RoactNavigationModule (copy), View (copy), CatalogItemCard (copy), ItemCardThumbnail (copy), FoundationModule (copy), BuilderIconsModule (copy), IconSize (copy), Text (copy), AXPartialPageModal (copy), ButtonVariant (copy), InputSize (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		confirmButtonText = "CommonUI.Controls.Action.OK",
 		titleText = "Feature.Catalog.Title.Checkout.ItemReplacedOnAvatarTitle",
@@ -55,7 +52,7 @@ return (WithMappedNavigationParamsFunction(function(p1)
 			}
 		}
 	}, ((function()
-		-- upvalues: ReactModule (upval), View (upval), CatalogItemCard (upval), ItemCardThumbnail (upval), p1 (copy), FoundationModule (upval), BuilderIconsModule (upval), IconSize (upval), Text (upval), UseLocalizationResult (copy), v14 (upval)
+		-- upvalues: ReactModule (upval), View (upval), CatalogItemCard (upval), ItemCardThumbnail (upval), p1 (copy), FoundationModule (upval), BuilderIconsModule (upval), IconSize (upval), Text (upval), UseLocalizationResult (copy)
 		return {
 			ViewFrame = ReactModule.createElement(View, {
 				tag = "auto-y size-full-0 padding-bottom-xxlarge col align-x-left align-y-top"
@@ -68,7 +65,9 @@ return (WithMappedNavigationParamsFunction(function(p1)
 						LayoutOrder = 1,
 						Selectable = false,
 						AutomaticSize = Enum.AutomaticSize.XY,
-						presentationSlot = ReactModule.createElement(View, { Size = UDim2.fromOffset(80, 80) }, ReactModule.createElement(ItemCardThumbnail, { url = v14(p1.beforeItem.itemId, p1.beforeItem.thumbType) }))
+						presentationSlot = ReactModule.createElement(View, { Size = UDim2.fromOffset(80, 80) }, ReactModule.createElement(ItemCardThumbnail, {
+							url = `rbxthumb://type={p1.beforeItem.thumbType}&id={p1.beforeItem.itemId}&w=150&h=150`
+						}))
 					}),
 					ReplaceIcon = ReactModule.createElement(View, {
 						LayoutOrder = 2,
@@ -83,7 +82,9 @@ return (WithMappedNavigationParamsFunction(function(p1)
 						LayoutOrder = 3,
 						Selectable = false,
 						AutomaticSize = Enum.AutomaticSize.XY,
-						presentationSlot = ReactModule.createElement(View, { Size = UDim2.fromOffset(80, 80) }, ReactModule.createElement(ItemCardThumbnail, { url = v14(p1.afterItem.itemId, p1.afterItem.thumbType) }))
+						presentationSlot = ReactModule.createElement(View, { Size = UDim2.fromOffset(80, 80) }, ReactModule.createElement(ItemCardThumbnail, {
+							url = `rbxthumb://type={p1.afterItem.thumbType}&id={p1.afterItem.itemId}&w=150&h=150`
+						}))
 					})
 				}),
 				PromptBodyTitle = ReactModule.createElement(Text, {

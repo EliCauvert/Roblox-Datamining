@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local TextChatService = game:GetService("TextChatService")
 local SharedFlagsModule = require(game:GetService("CorePackages").Workspace.Packages.SharedFlags)
 local FFlagEnableGlobalChatAbuseReporting = SharedFlagsModule.FFlagEnableGlobalChatAbuseReporting
 local FFlagAbuseReportAttributedRBXSystemMessages = SharedFlagsModule.FFlagAbuseReportAttributedRBXSystemMessages
-local Module = {
+local ExpChatMessageHelpersModule = {
 	CHANNEL_GENERAL = "RBXGeneral",
 	CHANNEL_GLOBAL = "RBXGlobal",
 	areChannelTabsEnabled = function()
@@ -83,23 +80,23 @@ local Module = {
 	end
 }
 
-function Module.collectItems(p1, List)
-	-- upvalues: Module (copy)
+function ExpChatMessageHelpersModule.collectItems(p1, List)
+	-- upvalues: ExpChatMessageHelpersModule (copy)
 	local List1 = {}
 	
-	for _, Value in ipairs(List) do
-		local v1 = p1[Value]
+	for _, value in ipairs(List) do
+		local v1 = p1[value]
 		
-		if v1 and not Module.isSystemMessage(v1) then
+		if v1 and not ExpChatMessageHelpersModule.isSystemMessage(v1) then
 			table.insert(List1, {
 				id = v1.messageId,
-				label = Module.formatMessageLabel(v1),
+				label = ExpChatMessageHelpersModule.formatMessageLabel(v1),
 				meta = {
 					textChannel = v1.textChannel,
 					userId = tostring(v1.userId),
 					presetId = v1.presetId,
 					presetChatVersion = v1.presetChatVersion,
-					username = Module.getMessageUsername(v1)
+					username = ExpChatMessageHelpersModule.getMessageUsername(v1)
 				}
 			})
 		end
@@ -107,14 +104,14 @@ function Module.collectItems(p1, List)
 	return List1
 end
 
-function Module.annotateWhisperItems(List, p2, p3)
-	for _, Value in ipairs(List) do
-		local v2 = p2[Value.id]
+function ExpChatMessageHelpersModule.annotateWhisperItems(List, p2, p3)
+	for _, value in ipairs(List) do
+		local v2 = p2[value.id]
 		
 		if v2 and v2.textChannel and typeof(v2.textChannel.Name) == "string" and string.sub(v2.textChannel.Name, 1, 10) == "RBXWhisper" then
-			Value.label = string.format("[%s] %s", p3, Value.label)
+			value.label = string.format("[%s] %s", p3, value.label)
 		end
 	end
 end
 
-return Module
+return ExpChatMessageHelpersModule

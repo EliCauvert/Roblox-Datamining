@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local GameTile = script:FindFirstAncestor("GameTile")
+﻿local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local RoactModule = require(Parent.Roact)
 local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
@@ -49,17 +46,17 @@ function UserIconList.render(p1)
 	if CountUsers <= 0 then
 		return nil
 	end
-	local function GetMaxNumberOfIconsInWidth(ItemSize: number, Width: number): number --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
-		return (math.floor((Width + 3) / (ItemSize + 3)))
+	local function _(p2: number, p3: number): number
+		return (math.floor((p3 + 3) / (p2 + 3)))
 	end
 	
 	local Height1 = if Height >= 32 and math.floor((Width + 3) / 35) >= 3 then 32 elseif Height >= 24 then 24 else Height
 	local Elements = {}
-	local MaxNumberOfIconsInWidth: number = GetMaxNumberOfIconsInWidth(Height1, Width)
+	local Floored = math.floor((Width + 3) / (Height1 + 3))
 	
-	if MaxNumberOfIconsInWidth > 0 then
-		if MaxNumberOfIconsInWidth < CountUsers then
-			Count = CountUsers - (MaxNumberOfIconsInWidth - 1)
+	if Floored > 0 then
+		if Floored < CountUsers then
+			Count = CountUsers - (Floored - 1)
 		end
 		Elements.ListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
@@ -68,8 +65,8 @@ function UserIconList.render(p1)
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, 3)
 		})
-		local MaxNumberOfIconsInWidthDelta: number = Count > 0 and MaxNumberOfIconsInWidth - 1 or math.min(MaxNumberOfIconsInWidth, CountUsers)
-		for i = 1, MaxNumberOfIconsInWidthDelta do
+		local FlooredDelta: number = Count > 0 and Floored - 1 or math.min(Floored, CountUsers)
+		for i = 1, FlooredDelta do
 			Elements["UserIcon" .. i] = RoactModule.createElement(FriendIconModule, {
 				user = Users[i],
 				itemSize = Height1,
@@ -77,11 +74,7 @@ function UserIconList.render(p1)
 				maskColor = MaskColor
 			})
 		end
-		Elements.NumberedIcon = Count > 0 and RoactModule.createElement(NumberedIcon, {
-			size = Height1,
-			layoutOrder = MaxNumberOfIconsInWidth,
-			count = Count
-		})
+		Elements.NumberedIcon = Count > 0 and RoactModule.createElement(NumberedIcon, { size = Height1, layoutOrder = Floored, count = Count })
 	end
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

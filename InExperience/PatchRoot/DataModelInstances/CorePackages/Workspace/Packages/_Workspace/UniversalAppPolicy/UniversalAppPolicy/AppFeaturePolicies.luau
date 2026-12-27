@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 24.9ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local IsVRAppBuildFunction = require(Parent.AppCommonLib).IsVRAppBuild
 local IsTenFootInterfaceFunction = require(Parent.AppCommonLib).isTenFootInterface
@@ -74,7 +71,7 @@ local GetFFlagNotificationsComplianceShouldRestrictStreamFunction = SharedFlagsM
 
 return function(p1)
 	-- upvalues: IsVRAppBuildFunction (copy), LuaAppEnableRecommendedCarouselForDesktop (copy), IsSubjectToDesktopPoliciesFunction (copy), UseOriginalPlatformChatPolicy (copy), FFlagAppChatOnConsoles (copy), FFlagAppIaScrollAwayGuac (copy), IsTenFootInterfaceFunction (copy), IsRunningInStudioFunction (copy), DisableWebViewSupportInStudio (copy), GetFFlagLuafiedReportEntryPointsFunction (copy), GetFFlagEnableAbuseReport10ftFunction (copy), GetFFlagSeamlessVoiceConsentToastPolicyFunction (copy), FFlagAEGIS2UseGuacToShowEnabledMessage (copy), FFlagAEGIS2UseGuacToShowFAEUpsell (copy), FFlagExpChatUseGuacForFOMOUpsell (copy), FFlagExpChatUseGuacForCrossAgeChat (copy), GetFFlagDisableCDLQrCodeForMaquettesFunction (copy), CryoModule (copy), ValuesResult (copy), DebugUseLegacyCrossPlayApi (copy), DebugCrossPlaySystemUi (copy), DebugOverrideCrossPlayUri (copy), CrossPlayCapabilitiesModule (copy), DebugOverrideCrossPlaySettingsKey (copy), DebugOverrideCrossPlayQueryParam (copy), GetFFlagUseEnablePremiumUserFeaturesAppPolicyFunction (copy), GetFFlagUseExternalBrowserForAgeGuidelines10ftFunction (copy), FFlagEnableRadar (copy), FFlagGuacCanRenderTransferOnProfile (copy), GetFFlagEnableGateNotificationPreferencesTabFunction (copy), UserInputService (copy), FFlagLuaAppHomeVngAppUpsell (copy), FFlagVngAppUpsellPcLayout (copy), FFlagLuaAppParentUpsellPolicy (copy), FFlagLuaAppSupportDisablePlayableWhenLoading (copy), GetFFlagNotificationsComplianceShouldRestrictStreamFunction (copy), DebugForceShowIllegalContentReportingUI (copy), FFlagRenameParentEmailForVerificationUpsellFunction (copy), FFlagFriendsChatDiscloseUpdateSecondVersion (copy), FFlagFriendsChatEnableConversationConsent (copy), FFlagFriendsChatHasFriendsGate (copy), FFlagFriendsChatSuggestedUsers (copy), FFlagEnableAndroidTvAppPolicies (copy), GetFFlagEnableMultiPageSignupFunction (copy), GetFIntExclusiveFallbackExclusiveUnderageCutoffForMultiPageSignupFunction (copy), FFlagEnableMicrosoftStorePaymentsPlatform (copy), FFlagEnableFriendsRenamingForAll (copy), FFlagEnableMilkyWayPaymentsPlatformV2 (copy), FFlagEnableScreentimeMoreTimeOption (copy), FlyoutDisablePremiumEntrypoint1 (copy), GuacDisableBlackbirdEntrypoints (copy), GuacAppPolicyDisableSignupCheckbox (copy), FFlagEnableFaceIDTextOnAddAuthMethodPage (copy), FFlagEnableMorePageExitButtonSupport (copy), FFlagEnableMorePageDirectionalLayoutRolloutFix (copy), DebugMomentsFeatureList (copy), FFlagSduiConditionalPropsAppPolicyCondition (copy), FFlagAXPersonalizedRecommendationsMenu (copy), GetFFlagEnableSupportCenterFunction (copy), FFlagEnableCoreContentAccountType (copy), FFlagEnableFlyoutUncheckedBadge (copy), FFlagEnableNonFlyoutUncheckedBadge (copy), FFlagMacMenuBarContentUpdates (copy), FFlagUsesCancelSearchAppPolicy (copy), FFlagAppNavMyStatsTab (copy), FFlagAddPinExperienceTargetDestinationGUACPolicy (copy)
-	local function getVRDefaultPolicy(p2, p3)
+	local function _(p2, p3)
 		-- upvalues: p1 (copy), IsVRAppBuildFunction (upval)
 		return if p1[p2] == nil then if IsVRAppBuildFunction() then p3 else not p3 else p1[p2]
 	end
@@ -350,13 +347,7 @@ return function(p1)
 		end,
 		useGridPageLayout = function()
 			-- upvalues: IsVRAppBuildFunction (upval), p1 (copy), IsSubjectToDesktopPoliciesFunction (upval)
-			if IsVRAppBuildFunction() then
-				return if p1.UseGridPageLayout == nil then if IsVRAppBuildFunction() then true else false else p1.UseGridPageLayout
-			elseif p1.UseGridPageLayout == nil then
-				return IsSubjectToDesktopPoliciesFunction()
-			else
-				return p1.UseGridPageLayout
-			end
+			return if IsVRAppBuildFunction() then if p1.UseGridPageLayout == nil then if IsVRAppBuildFunction() then true else false else p1.UseGridPageLayout elseif p1.UseGridPageLayout == nil then IsSubjectToDesktopPoliciesFunction() else p1.UseGridPageLayout
 		end,
 		usePhoneSearchDiscoverEntry = function()
 			-- upvalues: p1 (copy), IsSubjectToDesktopPoliciesFunction (upval)
@@ -463,7 +454,9 @@ return function(p1)
 		end,
 		getUrlAuthRoutes = function()
 			-- upvalues: p1 (copy)
-			return (p1.Routes or {}).auth or {}
+			local Routes = p1.Routes or {}
+			
+			return if Routes then Routes.auth or {} else {}
 		end,
 		getShowDisconnectButton = function()
 			-- upvalues: p1 (copy)
@@ -521,11 +514,7 @@ return function(p1)
 			-- upvalues: CryoModule (upval), p1 (copy), CrossPlayCapabilitiesModule (upval)
 			return CryoModule.List.foldLeft(p1.crossPlayCapabilities or {}, function(p2, p3)
 				-- upvalues: CryoModule (upval), CrossPlayCapabilitiesModule (upval)
-				if CryoModule.List.find(p2, p3) then
-					return p2
-				else
-					return CryoModule.List.join(p2, { CrossPlayCapabilitiesModule[p3] })
-				end
+				return if CryoModule.List.find(p2, p3) then p2 else CryoModule.List.join(p2, { CrossPlayCapabilitiesModule[p3] })
 			end, {})
 		end,
 		getCrossPlaySettingsKey = function()
@@ -827,7 +816,7 @@ return function(p1)
 		end,
 		getCanSeeFriendsTab = function(): boolean
 			-- upvalues: FFlagFriendsChatDiscloseUpdateSecondVersion (upval), FFlagFriendsChatEnableConversationConsent (upval), FFlagFriendsChatHasFriendsGate (upval), FFlagFriendsChatSuggestedUsers (upval), p1 (copy)
-			local Data = {
+			local config = {
 				ContextCard = true,
 				VR = false,
 				Console = false,
@@ -836,9 +825,9 @@ return function(p1)
 				ConversationConsent = FFlagFriendsChatEnableConversationConsent,
 				FriendCountGate = FFlagFriendsChatHasFriendsGate and not FFlagFriendsChatSuggestedUsers
 			}
-			
-			for _, Value in p1.FriendsTabRequiredCapabilities or {} do
-				if not Data[Value] then
+			local FriendsTabRequiredCapabilities = p1.FriendsTabRequiredCapabilities or {}
+			for _, friendsTabRequiredCapability in FriendsTabRequiredCapabilities do
+				if not config[friendsTabRequiredCapability] then
 					return false
 				end
 			end
@@ -1028,11 +1017,7 @@ return function(p1)
 		end,
 		getMomentsFeatureList = function()
 			-- upvalues: DebugMomentsFeatureList (upval), p1 (copy)
-			if DebugMomentsFeatureList and DebugMomentsFeatureList ~= "" then
-				return string.split(DebugMomentsFeatureList, ",")
-			else
-				return if p1.MomentsFeatureList == nil then {} else p1.MomentsFeatureList
-			end
+			return if DebugMomentsFeatureList and DebugMomentsFeatureList ~= "" then string.split(DebugMomentsFeatureList, ",") elseif p1.MomentsFeatureList == nil then {} else p1.MomentsFeatureList
 		end,
 		getShowInContextPersonalizedRecommendationsMomentsFeed = function()
 			-- upvalues: p1 (copy)

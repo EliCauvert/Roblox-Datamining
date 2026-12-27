@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local Chat = game:GetService("Chat")
+﻿local Chat = game:GetService("Chat")
 local RunService = game:GetService("RunService")
 local TextChatService = game:GetService("TextChatService")
 local ClientChatModules = Chat:WaitForChild("ClientChatModules")
-local ChatModules = Chat:WaitForChild("ChatModules")
 local ChatConstantsModule = require(ClientChatModules:WaitForChild("ChatConstants"))
 local ChatSettingsModule = require(ClientChatModules:WaitForChild("ChatSettings"))
-local DisplayNameHelpersModule = require(ChatModules.Utility.DisplayNameHelpers)
+local DisplayNameHelpersModule = require(Chat:WaitForChild("ChatModules").Utility.DisplayNameHelpers)
 local ChatLocalizationModule = nil
 pcall(function()
 	-- upvalues: ChatLocalizationModule (ref)
@@ -23,31 +19,31 @@ if not ChatLocalizationModule.FormatMessageToSend or not ChatLocalizationModule.
 		return Formatted
 	end
 end
-local Data = {
+local config = {
 	ChatColor = ChatSettingsModule.ErrorMessageTextColor or Color3.fromRGB(245, 50, 50)
 }
-local Enabled = false
+local v1 = false
 local Success, Result = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserUseNewDirectChatAPI")
 end)
 
 if Success then
-	Enabled = Result
+	v1 = Result
 end
-local function GetWhisperChannelPrefix() --[[ Line: 35 | Recovered 5 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: ChatConstantsModule (copy)
 	return if ChatConstantsModule.WhisperChannelPrefix then ChatConstantsModule.WhisperChannelPrefix else "To "
 end
 
-local function GetWhisperChannelId(Text): string --[[ Line: 42 | Recovered 4 calls inlined by the compiler ]]
-	-- upvalues: ChatConstantsModule (copy), GetWhisperChannelPrefix (copy)
-	return GetWhisperChannelPrefix() .. Text
+local _ = function(Text): string
+	-- upvalues: ChatConstantsModule (copy)
+	return (if ChatConstantsModule.WhisperChannelPrefix then ChatConstantsModule.WhisperChannelPrefix else "To ") .. Text
 end
 
 return function(p1)
-	-- upvalues: RunService (copy), Enabled (ref), TextChatService (copy), Chat (copy), ChatSettingsModule (copy), DisplayNameHelpersModule (copy), ChatLocalizationModule (ref), Data (copy), ChatConstantsModule (copy), GetWhisperChannelPrefix (copy), GetWhisperChannelId (copy)
+	-- upvalues: RunService (copy), v1 (ref), TextChatService (copy), Chat (copy), ChatSettingsModule (copy), DisplayNameHelpersModule (copy), ChatLocalizationModule (ref), config (copy), ChatConstantsModule (copy)
 	local function CanCommunicate(Speaker, Speaker1)
-		-- upvalues: RunService (upval), Enabled (upval), TextChatService (upval), Chat (upval)
+		-- upvalues: RunService (upval), v1 (upval), TextChatService (upval), Chat (upval)
 		if RunService:IsStudio() then
 			return true
 		end
@@ -56,7 +52,7 @@ return function(p1)
 		
 		if not Player or not Player1 then
 			return false
-		elseif Enabled then
+		elseif v1 then
 			local Success, Result = pcall(function()
 				-- upvalues: TextChatService (upval), Player (copy), Player1 (copy)
 				return TextChatService:CanUsersDirectChatAsync(Player.UserId, { Player1.UserId })
@@ -74,7 +70,7 @@ return function(p1)
 	end
 	
 	local function DoWhisperCommand(p2, Text: string, p3)
-		-- upvalues: p1 (copy), ChatSettingsModule (upval), DisplayNameHelpersModule (upval), ChatLocalizationModule (upval), Data (upval), ChatConstantsModule (upval), CanCommunicate (copy), GetWhisperChannelPrefix (upval), GetWhisperChannelId (upval)
+		-- upvalues: p1 (copy), ChatSettingsModule (upval), DisplayNameHelpersModule (upval), ChatLocalizationModule (upval), config (upval), ChatConstantsModule (upval), CanCommunicate (copy)
 		local Speaker = p1:GetSpeaker(p2)
 		local Text1: string = Text
 		local Text2: string? = nil
@@ -104,28 +100,28 @@ return function(p1)
 		local Speaker1 = p1:GetSpeaker(UserNameFromChattedName)
 		
 		if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.ChattingToSelf then
-			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_PrivateMessaging_CannotWhisperToSelf", "You cannot whisper to yourself."), p3, Data)
+			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_PrivateMessaging_CannotWhisperToSelf", "You cannot whisper to yourself."), p3, config)
 			
 			return
 		end
 		if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.NoMatches then
-			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_MuteSpeaker_SpeakerDoesNotExist", string.format("Speaker '%s' does not exist.", (tostring(Text1))), "RBX_NAME", (tostring(UserNameFromChattedName))), p3, Data)
+			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_MuteSpeaker_SpeakerDoesNotExist", string.format("Speaker '%s' does not exist.", (tostring(Text1))), "RBX_NAME", (tostring(UserNameFromChattedName))), p3, config)
 			
 			return
 		end
 		if UserNameFromChattedName2 == DisplayNameHelpersModule.CommandErrorCodes.MultipleMatches then
 			local UsersWithDisplayNameString = DisplayNameHelpersModule.getUsersWithDisplayNameString(Text1, p2)
-			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("InGame.Chat.Response.DisplayNameMultipleMatches", "Warning: The following users have this display name: "), p3, Data)
-			Speaker:SendSystemMessage(UsersWithDisplayNameString, p3, Data)
+			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("InGame.Chat.Response.DisplayNameMultipleMatches", "Warning: The following users have this display name: "), p3, config)
+			Speaker:SendSystemMessage(UsersWithDisplayNameString, p3, config)
 			
 			return
 		end
 		if Speaker1 then
-			local Channel = p1:GetChannel(GetWhisperChannelId(UserNameFromChattedName))
+			local Channel = p1:GetChannel((if ChatConstantsModule.WhisperChannelPrefix then ChatConstantsModule.WhisperChannelPrefix else "To ") .. UserNameFromChattedName)
 			
 			if Channel then
 				if not CanCommunicate(Speaker, Speaker1) then
-					Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_PrivateMessaging_CannotChat", "You are not able to chat with this player."), p3, Data)
+					Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_PrivateMessaging_CannotChat", "You are not able to chat with this player."), p3, config)
 					
 					return
 				end
@@ -136,25 +132,27 @@ return function(p1)
 					Speaker:SayMessage(Text2, Channel.Name)
 				end
 				Speaker:SetMainChannel(Channel.Name)
+				
+				return
 			else
-				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_MuteSpeaker_SpeakerDoesNotExist", string.format("Speaker '%s' does not exist.", (tostring(Text1))), "RBX_NAME", (tostring(UserNameFromChattedName))), p3, Data)
+				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_MuteSpeaker_SpeakerDoesNotExist", string.format("Speaker '%s' does not exist.", (tostring(Text1))), "RBX_NAME", (tostring(UserNameFromChattedName))), p3, config)
 			end
 		end
 	end
 	
-	local function PrivateMessageReplicationFunction(p2, p3, Text: string): boolean
-		-- upvalues: p1 (copy), ChatConstantsModule (upval), GetWhisperChannelPrefix (upval), GetWhisperChannelId (upval)
-		local Speaker = p1:GetSpeaker(p2)
+	local function PrivateMessageReplicationFunction(Text1, p2, Text: string): boolean
+		-- upvalues: p1 (copy), ChatConstantsModule (upval)
+		local Speaker = p1:GetSpeaker(Text1)
 		local ExtraData = Speaker.ExtraData
-		Speaker:SendMessage(p3, Text, p2, ExtraData)
+		Speaker:SendMessage(p2, Text, Text1, ExtraData)
 		local Speaker1 = p1:GetSpeaker((string.sub(Text, 4)))
-		local WhisperChannelId: string = GetWhisperChannelId(p2)
+		local Text2 = (if ChatConstantsModule.WhisperChannelPrefix then ChatConstantsModule.WhisperChannelPrefix else "To ") .. Text1
 		
 		if Speaker1 then
-			if not Speaker1:IsInChannel(WhisperChannelId) then
-				Speaker1:JoinChannel(WhisperChannelId)
+			if not Speaker1:IsInChannel(Text2) then
+				Speaker1:JoinChannel(Text2)
 			end
-			Speaker1:SendMessage(p3, WhisperChannelId, p2, ExtraData)
+			Speaker1:SendMessage(p2, Text2, Text1, ExtraData)
 		end
 		return true
 	end
@@ -183,25 +181,21 @@ return function(p1)
 		return Flag
 	end, ChatConstantsModule.StandardPriority)
 	
-	local function GetWhisperChanneNameColor()
+	local function _()
 		-- upvalues: ChatSettingsModule (upval)
-		if ChatSettingsModule.WhisperChannelNameColor then
-			return ChatSettingsModule.WhisperChannelNameColor
-		else
-			return Color3.fromRGB(102, 14, 102)
-		end
+		return if ChatSettingsModule.WhisperChannelNameColor then ChatSettingsModule.WhisperChannelNameColor else Color3.fromRGB(102, 14, 102)
 	end
 	
 	p1.SpeakerAdded:connect(function(Text)
-		-- upvalues: p1 (copy), ChatSettingsModule (upval), ChatConstantsModule (upval), ChatLocalizationModule (upval), PrivateMessageReplicationFunction (copy), PrivateMessageAddTypeFunction (copy), GetWhisperChannelPrefix (upval), GetWhisperChannelId (upval)
+		-- upvalues: p1 (copy), ChatSettingsModule (upval), ChatConstantsModule (upval), ChatLocalizationModule (upval), PrivateMessageReplicationFunction (copy), PrivateMessageAddTypeFunction (copy)
 		local Speaker = p1:GetSpeaker(Text)
 		local Text1 = if ChatSettingsModule.PlayerDisplayNamesEnabled and Speaker:GetPlayer() then Speaker:GetNameForDisplay() .. "(@" .. Text .. ")" else Text
-		local WhisperChannelId: string = GetWhisperChannelId(Text)
+		local Text2 = (if ChatConstantsModule.WhisperChannelPrefix then ChatConstantsModule.WhisperChannelPrefix else "To ") .. Text
 		
-		if p1:GetChannel(WhisperChannelId) then
-			p1:RemoveChannel(WhisperChannelId)
+		if p1:GetChannel(Text2) then
+			p1:RemoveChannel(Text2)
 		end
-		local AddChannelResult = p1:AddChannel(WhisperChannelId)
+		local AddChannelResult = p1:AddChannel(Text2)
 		AddChannelResult.Joinable = false
 		AddChannelResult.Leavable = true
 		AddChannelResult.AutoJoin = false
@@ -211,12 +205,12 @@ return function(p1)
 		AddChannelResult:RegisterProcessCommandsFunction("replication_function", PrivateMessageReplicationFunction, ChatConstantsModule.LowPriority)
 		AddChannelResult:RegisterFilterMessageFunction("message_type_function", PrivateMessageAddTypeFunction)
 	end)
-	p1.SpeakerRemoved:connect(function(p2)
-		-- upvalues: ChatConstantsModule (upval), p1 (copy), GetWhisperChannelPrefix (upval), GetWhisperChannelId (upval)
-		local Str: string = GetWhisperChannelId(p2)
+	p1.SpeakerRemoved:connect(function(Text)
+		-- upvalues: ChatConstantsModule (upval), p1 (copy)
+		local Text1 = (if ChatConstantsModule.WhisperChannelPrefix then ChatConstantsModule.WhisperChannelPrefix else "To ") .. Text
 		
-		if p1:GetChannel(Str) then
-			p1:RemoveChannel(Str)
+		if p1:GetChannel(Text1) then
+			p1:RemoveChannel(Text1)
 		end
 	end)
 end

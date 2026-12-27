@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Localization = script:FindFirstAncestor("Localization")
+﻿local Localization = script:FindFirstAncestor("Localization")
 local Parent = Localization.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
@@ -13,22 +10,17 @@ return function(p1)
 	-- upvalues: ReactModule (copy), LocalizationRoactContextModule (copy), LocalizationService (copy), UseSignalFunction (copy), AbbreviateCountModule (copy)
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContextModule)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(LocalizationService.RobloxLocaleId)
-	local UseResult = ReactModule.useCallback(function(_)
+	UseSignalFunction(UseContextResult.changed, (ReactModule.useCallback(function(_)
 		-- upvalues: UseContextResult (copy), UseStateResult (copy), UseStateResult2 (copy)
 		local Locale = UseContextResult:GetLocale()
 		
 		if Locale ~= UseStateResult then
 			UseStateResult2(Locale)
 		end
-	end, { UseContextResult })
-	UseSignalFunction(UseContextResult.changed, UseResult)
+	end, { UseContextResult })))
 	
 	return ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), AbbreviateCountModule (upval), UseStateResult (copy)
-		if p1 == nil then
-			return nil
-		else
-			return AbbreviateCountModule(p1, UseStateResult)
-		end
+		return if p1 == nil then nil else AbbreviateCountModule(p1, UseStateResult)
 	end, { p1, UseStateResult })
 end

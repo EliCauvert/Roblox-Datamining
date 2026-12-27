@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
-local SignalsReactModule = require(Parent.SignalsReact)
 local CampaignStatsModule = require(Parent.DataHydration.CampaignStats)
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local CreateComputedFunction = SignalsModule.createComputed
-local Flags = {
+local config = {
 	plays = false,
 	adClicks = false,
 	adViews = false,
@@ -32,8 +28,8 @@ local function hasFailedMetric(p1)
 end
 
 return function(UniverseId, p1)
-	-- upvalues: CampaignStatsModule (copy), ReactModule (copy), hasFailedMetric (copy), UseSignalStateFunction (copy), Computed (copy), Computed1 (copy), Flags (copy)
-	local p2 = p1 or CampaignStatsModule.getCampaignStatsStore(false)
+	-- upvalues: CampaignStatsModule (copy), ReactModule (copy), hasFailedMetric (copy), UseSignalStateFunction (copy), Computed (copy), Computed1 (copy), config (copy)
+	local P2 = p1 or CampaignStatsModule.getCampaignStatsStore(false)
 	local IsNotUniverseIdMatch: boolean = UniverseId ~= nil and UniverseId ~= 0
 	local UseRefResult = ReactModule.useRef(nil)
 	local v1 = nil
@@ -41,20 +37,20 @@ return function(UniverseId, p1)
 	if IsNotUniverseIdMatch then
 		local Current = UseRefResult.current
 		
-		if Current == nil or Current.store ~= p2 or Current.universeId ~= UniverseId then
+		if Current == nil or Current.store ~= P2 or Current.universeId ~= UniverseId then
 			v1 = hasFailedMetric
-			UseRefResult.current = { store = p2, universeId = UniverseId }
+			UseRefResult.current = { store = P2, universeId = UniverseId }
 		end
 	else
 		UseRefResult.current = nil
 	end
-	local AndFetchCampaignStats = if IsNotUniverseIdMatch then p2.getAndFetchCampaignStats(UniverseId, v1) else nil
+	local AndFetchCampaignStats = if IsNotUniverseIdMatch then P2.getAndFetchCampaignStats(UniverseId, v1) else nil
 	local UseSignalStateResult = UseSignalStateFunction(if AndFetchCampaignStats == nil then Computed else AndFetchCampaignStats.data)
 	local UseSignalStateResult1 = UseSignalStateFunction(if AndFetchCampaignStats == nil then Computed1 else AndFetchCampaignStats.status)
 	local ByCampaign = if UseSignalStateResult == nil then nil else UseSignalStateResult.byCampaign
 	
 	if UseSignalStateResult == nil then
-		return ByCampaign, UseSignalStateResult1, Flags
+		return ByCampaign, UseSignalStateResult1, config
 	else
 		return ByCampaign, UseSignalStateResult1, UseSignalStateResult.failedMetrics
 	end

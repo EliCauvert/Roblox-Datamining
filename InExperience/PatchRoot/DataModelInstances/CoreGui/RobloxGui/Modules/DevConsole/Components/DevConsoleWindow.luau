@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui").RobloxGui
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -132,7 +129,7 @@ function DevConsoleWindow.render(p1)
 	local _ = p1.state.resizing
 	local Size1: UDim2 = Size
 	local _UDim2 = UDim2.new()
-	local T = {}
+	local t = {}
 	local XOffset = 16
 	
 	if FormFactor ~= ConstantsModule.FormFactor.Large then
@@ -143,7 +140,7 @@ function DevConsoleWindow.render(p1)
 		Size1 = Size + UDim2.new(0, -32, 0, 0)
 		XOffset = 0
 	end
-	T.UIListLayout = RoactModule.createElement("UIListLayout", {
+	t.UIListLayout = RoactModule.createElement("UIListLayout", {
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		HorizontalAlignment = Enum.HorizontalAlignment.Left,
 		VerticalAlignment = Enum.VerticalAlignment.Top,
@@ -151,7 +148,7 @@ function DevConsoleWindow.render(p1)
 	})
 	
 	if IsMinimized then
-		T.TopBar = RoactModule.createElement(DevConsoleTopBarModule, {
+		t.TopBar = RoactModule.createElement(DevConsoleTopBarModule, {
 			LayoutOrder = 1,
 			isMinimized = true,
 			formFactor = FormFactor,
@@ -180,9 +177,9 @@ function DevConsoleWindow.render(p1)
 			Selectable = true,
 			BorderColor3 = ConstantsModule.Color.BaseGray,
 			[RoactModule.Ref] = p1.ref
-		}, T)
+		}, t)
 	end
-	T.TopBar = RoactModule.createElement(DevConsoleTopBarModule, {
+	t.TopBar = RoactModule.createElement(DevConsoleTopBarModule, {
 		LayoutOrder = 1,
 		isMinimized = false,
 		formFactor = FormFactor,
@@ -205,7 +202,7 @@ function DevConsoleWindow.render(p1)
 		local Tab = TabList[CurrTabIndex]
 		
 		if Tab then
-			T.MainView = RoactModule.createElement(Tab.tab, {
+			t.MainView = RoactModule.createElement(Tab.tab, {
 				size = SizeDelta,
 				formFactor = FormFactor,
 				isDeveloperView = IsDeveloperView,
@@ -230,7 +227,7 @@ function DevConsoleWindow.render(p1)
 			BackgroundTransparency = 1,
 			Size = Size1,
 			Position = _UDim2
-		}, T),
+		}, t),
 		ResizeButton = RoactModule.createElement("ImageButton", {
 			Position = UDim2.new(1, 0, 1, 0),
 			Size = UDim2.new(0, XOffset, 0, XOffset),

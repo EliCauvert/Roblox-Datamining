@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
@@ -13,14 +10,14 @@ local Computed = SignalsModule.createComputed(function()
 	return { cardStates = {}, pendingToolCallIds = {} }
 end)
 
-local function toolCallIdsKey(List): string
+local function _(List): string
 	return table.concat(List, "\0")
 end
 
 return function(List, p1)
 	-- upvalues: Players (copy), AdCampaignToolCallStatusModule (copy), ReactModule (copy), Computed (copy), SignalsModule (copy), SignalsReactModule (copy)
 	local LocalPlayer = Players.LocalPlayer
-	local p2 = p1 or (if LocalPlayer == nil or not (LocalPlayer.UserId > 0) then nil else LocalPlayer.UserId)
+	local P0 = p1 or (if LocalPlayer == nil or LocalPlayer.UserId <= 0 then nil else LocalPlayer.UserId)
 	local AdCampaignToolCallStatusStore = AdCampaignToolCallStatusModule.getAdCampaignToolCallStatusStore(false)
 	local Joined = table.concat(List, "\0")
 	local UseRefResult = ReactModule.useRef({ key = "", value = {} })
@@ -30,46 +27,42 @@ return function(List, p1)
 	end
 	local Value = UseRefResult.current.value
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: p2 (copy), Value (copy), Computed (upval), SignalsModule (upval), AdCampaignToolCallStatusStore (copy)
-		if p2 == nil or #Value == 0 then
-			return Computed
-		else
-			return SignalsModule.createComputed(function(p3)
-				-- upvalues: Value (upval), AdCampaignToolCallStatusStore (upval), p2 (upval)
-				local CardStates = {}
-				local PendingToolCallIds = {}
+		-- upvalues: P0 (copy), Value (copy), Computed (upval), SignalsModule (upval), AdCampaignToolCallStatusStore (copy)
+		return if P0 == nil or #Value == 0 then Computed else SignalsModule.createComputed(function(p2)
+			-- upvalues: Value (upval), AdCampaignToolCallStatusStore (upval), P0 (upval)
+			local CardStates = {}
+			local PendingToolCallIds = {}
+			
+			for _, value in Value do
+				local AndFetchToolCallStatus = AdCampaignToolCallStatusStore.getAndFetchToolCallStatus(P0, value)
+				local DataResult = AndFetchToolCallStatus.data(p2)
+				local StatusResult = AndFetchToolCallStatus.status(p2)
 				
-				for _, Value1 in Value do
-					local AndFetchToolCallStatus = AdCampaignToolCallStatusStore.getAndFetchToolCallStatus(p2, Value1)
-					local DataResult = AndFetchToolCallStatus.data(p3)
-					local StatusResult = AndFetchToolCallStatus.status(p3)
-					
-					if StatusResult == "NotReady" then
-						PendingToolCallIds[Value1] = true
-					elseif StatusResult == "Ready" and DataResult ~= nil then
-						if DataResult.campaignId ~= nil then
-							CardStates[Value1] = {
-								variant = nil,
-								campaignStartDate = nil,
-								campaignEndDate = nil,
-								campaignId = DataResult.campaignId
-							}
-						elseif DataResult.status == "processing" or DataResult.status == "created" then
-							PendingToolCallIds[Value1] = true
-						end
+				if StatusResult == "NotReady" then
+					PendingToolCallIds[value] = true
+				elseif StatusResult == "Ready" and DataResult ~= nil then
+					if DataResult.campaignId ~= nil then
+						CardStates[value] = {
+							variant = nil,
+							campaignStartDate = nil,
+							campaignEndDate = nil,
+							campaignId = DataResult.campaignId
+						}
+					elseif DataResult.status == "processing" or DataResult.status == "created" then
+						PendingToolCallIds[value] = true
 					end
 				end
-				return {
-					cardStates = CardStates,
-					pendingToolCallIds = PendingToolCallIds
-				}
-			end)
-		end
-	end, { AdCampaignToolCallStatusStore, p2, Value })))
+			end
+			return {
+				cardStates = CardStates,
+				pendingToolCallIds = PendingToolCallIds
+			}
+		end)
+	end, { AdCampaignToolCallStatusStore, P0, Value })))
 	local UseRefResult1 = ReactModule.useRef({})
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), UseSignalStateResult (copy), UseRefResult1 (copy), AdCampaignToolCallStatusStore (copy)
-		if p2 == nil or next(UseSignalStateResult.pendingToolCallIds) == nil then return end
+		-- upvalues: P0 (copy), UseSignalStateResult (copy), UseRefResult1 (copy), AdCampaignToolCallStatusStore (copy)
+		if P0 == nil or next(UseSignalStateResult.pendingToolCallIds) == nil then return end
 		local Current = UseRefResult1.current
 		
 		for i in Current do
@@ -77,42 +70,41 @@ return function(List, p1)
 				Current[i] = nil
 			end
 		end
-		local T = {}
+		local t = {}
 		
-		for PendingToolCallId in UseSignalStateResult.pendingToolCallIds do
-			local CurrentEntry = Current[PendingToolCallId] or 0
-			
-			if CurrentEntry >= 3 then continue end
+		for pendingToolCallId in UseSignalStateResult.pendingToolCallIds do
+			local CurrentEntry = Current[pendingToolCallId] or 0
+			local IsCurrentEntryAbove = CurrentEntry >= 3
 			local DelayedThread = nil
-			DelayedThread = task.delay(5 * 2 ^ CurrentEntry, function()
-				-- upvalues: DelayedThread (ref), T (copy), AdCampaignToolCallStatusStore (upval), p2 (upval), PendingToolCallId (copy), Current (copy), CurrentEntry (copy)
-				if DelayedThread ~= nil then
-					T[DelayedThread] = nil
-				end
-				local ToolCallStatus = AdCampaignToolCallStatusStore.getToolCallStatus(p2, PendingToolCallId)
-				local DataResult = ToolCallStatus.data(false)
-				
-				if ToolCallStatus.status(false) == "Ready" and DataResult ~= nil and DataResult.campaignId == nil and (DataResult.status == "processing" or DataResult.status == "created") then
-					Current[PendingToolCallId] = CurrentEntry + 1
-					AdCampaignToolCallStatusStore.fetchToolCallStatus(p2, PendingToolCallId)
-				end
-			end)
 			
-			if DelayedThread ~= nil then
-				T[DelayedThread] = true
+			if not IsCurrentEntryAbove then
+				DelayedThread = nil
+				DelayedThread = task.delay(5 * 2 ^ CurrentEntry, function()
+					-- upvalues: DelayedThread (ref), t (copy), AdCampaignToolCallStatusStore (upval), P0 (upval), pendingToolCallId (copy), Current (copy), CurrentEntry (copy)
+					if DelayedThread ~= nil then
+						t[DelayedThread] = nil
+					end
+					local ToolCallStatus = AdCampaignToolCallStatusStore.getToolCallStatus(P0, pendingToolCallId)
+					local DataResult = ToolCallStatus.data(false)
+					
+					if ToolCallStatus.status(false) == "Ready" and DataResult ~= nil and DataResult.campaignId == nil and (DataResult.status == "processing" or DataResult.status == "created") then
+						Current[pendingToolCallId] = CurrentEntry + 1
+						AdCampaignToolCallStatusStore.fetchToolCallStatus(P0, pendingToolCallId)
+					end
+				end)
+				IsCurrentEntryAbove = DelayedThread == nil
+			end
+			if not IsCurrentEntryAbove then
+				t[DelayedThread] = true
 			end
 		end
 		return function()
-			-- upvalues: T (copy)
-			for i in T do
+			-- upvalues: t (copy)
+			for i in t do
 				task.cancel(i)
 			end
 		end
-	end, {
-		UseSignalStateResult,
-		p2,
-		AdCampaignToolCallStatusStore
-	})
+	end, { UseSignalStateResult, P0, AdCampaignToolCallStatusStore })
 	
 	return UseSignalStateResult
 end

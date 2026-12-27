@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
-
-local GameTile = script:FindFirstAncestor("GameTile")
+﻿local GameTile = script:FindFirstAncestor("GameTile")
 local GridTileGameStatsModule = require(GameTile.Footer.GridTileGameStats)
 local GridTileIconTextFooterModule = require(GameTile.Footer.GridTileIconTextFooter)
 local GetGameStatsRatingPercentageTextModule = require(GameTile.Footer.getGameStatsRatingPercentageText)
@@ -27,21 +24,21 @@ local FFlagLuaAppGenreRatingFooter = require(Parent.SharedFlags).FFlagLuaAppGenr
 local IconsStatusGamesRatingSmall = Images["icons/status/games/rating_small"]
 local IconsStatusGamesPeoplePlayingSmall = Images["icons/status/games/people-playing_small"]
 local GameStats = RoactModule.PureComponent:extend("GameStats")
-local Callback = if FFlagLuaAppGenreRatingFooter then nil else function(A: number, B: number): string
-	local Str = "--"
+local Callback = if FFlagLuaAppGenreRatingFooter then nil else function(p1: number, p2: number): string
+	local v1 = "--"
 	
-	if A == nil or A < 0 then
-		A = 0
+	if p1 == nil or p1 < 0 then
+		p1 = 0
 	end
-	if B == nil or B < 0 then
-		B = 0
+	if p2 == nil or p2 < 0 then
+		p2 = 0
 	end
-	local C = A + B
+	local v2 = p1 + p2
 	
-	if C > 0 then
-		Str = tostring((math.floor(A / C * 100)))
+	if v2 > 0 then
+		v1 = tostring((math.floor(p1 / v2 * 100)))
 	end
-	return Str
+	return v1
 end
 
 function GameStats.renderSponsored(p1, p2)
@@ -52,39 +49,6 @@ function GameStats.renderSponsored(p1, p2)
 	
 	return WithLocalizationFunction({ sponsoredText = "Feature.GamePage.Label.Sponsored" })(function(p3)
 		-- upvalues: RoactModule (upval), ScaledRelativeSize (copy), Theme (copy), NormalizeFontFaceFunction (upval), p1 (copy), p2 (copy), SponsoredTooltipHover (upval), TooltipOrientation (upval), GetUserInputIsSelectionOnlyModule (upval), Interactable (upval)
-		local Frame = RoactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Size = UDim2.new(1, 0, 1, 0)
-		}, {
-			Layout = RoactModule.createElement("UIListLayout", {
-				SortOrder = Enum.SortOrder.LayoutOrder,
-				FillDirection = Enum.FillDirection.Horizontal,
-				VerticalAlignment = Enum.VerticalAlignment.Center,
-				HorizontalAlignment = Enum.HorizontalAlignment.Center,
-				Padding = UDim.new(0, 4)
-			}),
-			SponsoredText = RoactModule.createElement("TextLabel", {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				LayoutOrder = 1,
-				TextSize = ScaledRelativeSize,
-				TextColor3 = Theme.TextEmphasis.Color,
-				TextTransparency = Theme.TextEmphasis.Transparency,
-				FontFace = NormalizeFontFaceFunction(if p1.props.useLargerFont then p2.Tokens.Typography.BodyLarge.Font else p2.Tokens.Typography.CaptionLarge.Font),
-				Text = p3.sponsoredText,
-				AutomaticSize = Enum.AutomaticSize.XY
-			}),
-			SponsoredTooltip = RoactModule.createElement(SponsoredTooltipHover, {
-				layoutOrder = 2,
-				tooltipOrientation = TooltipOrientation.Bottom,
-				onActivateTooltip = p1.props.onActivateSponsoredTooltip,
-				size = UDim2.new(0, 16, 0, 16),
-				color = Theme.TextEmphasis.Color,
-				selectable = GetUserInputIsSelectionOnlyModule()
-			})
-		})
-		
 		return RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = UDim2.new(1, 0, 0, (math.ceil(ScaledRelativeSize))),
@@ -98,7 +62,40 @@ function GameStats.renderSponsored(p1, p2)
 				BackgroundTransparency = 1,
 				onStateChanged = function() end,
 				[RoactModule.Event.Activated] = p1.props.onActivateSponsoredTooltip
-			}, { SponsoredBlockFrame = Frame })
+			}, {
+				SponsoredBlockFrame = RoactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					Size = UDim2.new(1, 0, 1, 0)
+				}, {
+					Layout = RoactModule.createElement("UIListLayout", {
+						SortOrder = Enum.SortOrder.LayoutOrder,
+						FillDirection = Enum.FillDirection.Horizontal,
+						VerticalAlignment = Enum.VerticalAlignment.Center,
+						HorizontalAlignment = Enum.HorizontalAlignment.Center,
+						Padding = UDim.new(0, 4)
+					}),
+					SponsoredText = RoactModule.createElement("TextLabel", {
+						BackgroundTransparency = 1,
+						BorderSizePixel = 0,
+						LayoutOrder = 1,
+						TextSize = ScaledRelativeSize,
+						TextColor3 = Theme.TextEmphasis.Color,
+						TextTransparency = Theme.TextEmphasis.Transparency,
+						FontFace = NormalizeFontFaceFunction(if p1.props.useLargerFont then p2.Tokens.Typography.BodyLarge.Font else p2.Tokens.Typography.CaptionLarge.Font),
+						Text = p3.sponsoredText,
+						AutomaticSize = Enum.AutomaticSize.XY
+					}),
+					SponsoredTooltip = RoactModule.createElement(SponsoredTooltipHover, {
+						layoutOrder = 2,
+						tooltipOrientation = TooltipOrientation.Bottom,
+						onActivateTooltip = p1.props.onActivateSponsoredTooltip,
+						size = UDim2.new(0, 16, 0, 16),
+						color = Theme.TextEmphasis.Color,
+						selectable = GetUserInputIsSelectionOnlyModule()
+					})
+				})
+			})
 		})
 	end)
 end
@@ -128,21 +125,17 @@ function GameStats.renderGameStats(p1, p2, Props, p3)
 	if Stats.totalUpVotes + Stats.totalDownVotes > 0 then
 		GameStatsRatingPercentageTextModule ..= "%"
 	end
-	if Props.isGridTile or Props.isUnifiedGameTile then
-		return RoactModule.createElement(GridTileGameStatsModule, {
-			playerCountText = Props.playerCountText,
-			ratingText = GameStatsRatingPercentageTextModule,
-			useLargerFont = p1.props.useLargerFont,
-			isUnifiedGameTile = Props.isUnifiedGameTile,
-			gameTileLayoutType = Props.gameTileLayoutType,
-			LayoutOrder = p1.props.LayoutOrder,
-			compactMetadataFormat = Props.compactMetadataFormat,
-			hideRating = if FFlagLuaAppNarrowTileHideRating then Props.hideRating else nil,
-			hidePlayerCount = if FFlagLuaAppNarrowTileHidePlayerCount then Props.hidePlayerCount else nil
-		})
-	else
-		return p1:renderFullGameStats(p2, Props, GameStatsRatingPercentageTextModule, p3)
-	end
+	return if Props.isGridTile or Props.isUnifiedGameTile then RoactModule.createElement(GridTileGameStatsModule, {
+		playerCountText = Props.playerCountText,
+		ratingText = GameStatsRatingPercentageTextModule,
+		useLargerFont = p1.props.useLargerFont,
+		isUnifiedGameTile = Props.isUnifiedGameTile,
+		gameTileLayoutType = Props.gameTileLayoutType,
+		LayoutOrder = p1.props.LayoutOrder,
+		compactMetadataFormat = Props.compactMetadataFormat,
+		hideRating = if FFlagLuaAppNarrowTileHideRating then Props.hideRating else nil,
+		hidePlayerCount = if FFlagLuaAppNarrowTileHidePlayerCount then Props.hidePlayerCount else nil
+	}) else p1:renderFullGameStats(p2, Props, GameStatsRatingPercentageTextModule, p3)
 end
 
 function GameStats:renderFullGameStats(p1, p2, Text, p3)
@@ -273,24 +266,18 @@ function GameStats.render(p1)
 	if Stats == nil then
 		return nil
 	else
-		local function v38(p2, p3)
+		local function v37(p2, p3)
 			-- upvalues: Stats (copy), p1 (copy)
-			if Stats.isSponsored and Stats.isShowSponsoredLabel then
-				return p1:renderSponsored(p2)
-			elseif Stats.displayConcurrentUsersPill then
-				return p1:renderConcurrentUsersPill(p2, p1.props)
-			elseif p1.props.hideGameStats then
-				return nil
-			else
-				return p1:renderGameStats(p2, p1.props, p3)
-			end
+			local IsShowSponsoredLabel = Stats.isSponsored and Stats.isShowSponsoredLabel
+			
+			return if IsShowSponsoredLabel then p1:renderSponsored(p2) elseif Stats.displayConcurrentUsersPill then p1:renderConcurrentUsersPill(p2, p1.props) elseif p1.props.hideGameStats then nil else p1:renderGameStats(p2, p1.props, p3)
 		end
 		
 		return WithTextSizeOffsetFunction(function(p2)
-			-- upvalues: WithStyleFunction (upval), v38 (copy)
+			-- upvalues: WithStyleFunction (upval), v37 (copy)
 			return WithStyleFunction(function(p3)
-				-- upvalues: v38 (upval), p2 (copy)
-				return v38(p3, p2)
+				-- upvalues: v37 (upval), p2 (copy)
+				return v37(p3, p2)
 			end)
 		end)
 	end

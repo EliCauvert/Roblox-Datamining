@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
@@ -9,90 +6,88 @@ local _ = require(DataHydration.DataHydrationTypes)
 
 return function()
 	-- upvalues: SignalsModule (copy), CryoModule (copy)
-	local T = {}
-	local T1 = {}
-	local T2 = {}
-	local T3 = {}
+	local t = {}
+	local t1 = {}
+	local t2 = {}
+	local t3 = {}
 	
-	local function getOrCreateMutationSignal(p1)
-		-- upvalues: T (copy), T1 (copy), SignalsModule (upval)
-		if not T[p1] then
-			T[p1], T1[p1] = SignalsModule.createSignal(nil)
+	local function _(p1)
+		-- upvalues: t (copy), t1 (copy), SignalsModule (upval)
+		if not t[p1] then
+			t[p1], t1[p1] = SignalsModule.createSignal(nil)
 		end
-		return T[p1], T1[p1]
+		return t[p1], t1[p1]
 	end
 	
 	return {
 		set = function(p1, p2)
-			-- upvalues: T (copy), T1 (copy), SignalsModule (upval), CryoModule (upval)
-			if not T[p1] then
-				T[p1], T1[p1] = SignalsModule.createSignal(nil)
+			-- upvalues: t (copy), t1 (copy), SignalsModule (upval), CryoModule (upval)
+			if not t[p1] then
+				t[p1], t1[p1] = SignalsModule.createSignal(nil)
 			end
-			local Entry: (any) -> () = T1[p1]
-			local v1 = T[p1](false)
+			local Entry: (any) -> () = t1[p1]
+			local v1 = t[p1](false)
 			
 			if type(v1) == "table" and type(p2) == "table" then
 				Entry((CryoModule.Dictionary.union(v1, p2)))
+				
+				return
 			else
 				Entry(p2)
 			end
 		end,
 		clear = function(Key)
-			-- upvalues: T1 (copy), T3 (ref)
-			if T1[Key] then
-				T1[Key](nil)
+			-- upvalues: t1 (copy), t3 (ref)
+			if t1[Key] then
+				t1[Key](nil)
 			end
-			T3[Key] = nil
+			t3[Key] = nil
 		end,
 		has = function(p1): boolean
-			-- upvalues: T (copy)
-			return if T[p1] then T[p1](false) ~= nil else false
+			-- upvalues: t (copy)
+			return if t[p1] then t[p1](false) ~= nil else false
 		end,
 		get = function(p1)
-			-- upvalues: T (copy)
-			if T[p1] then
-				return T[p1](false)
-			else
-				return nil
-			end
+			-- upvalues: t (copy)
+			return if t[p1] then t[p1](false) else nil
 		end,
 		markCommitted = function(Key)
-			-- upvalues: T (copy), T3 (ref)
-			if if T[Key] then T[Key](false) ~= nil else false then
-				T3[Key] = true
+			-- upvalues: t (copy), t3 (ref)
+			if if t[Key] then t[Key](false) ~= nil else false then
+				t3[Key] = true
 			end
 		end,
 		isCommitted = function(p1): boolean
-			-- upvalues: T3 (ref)
-			return T3[p1] == true
+			-- upvalues: t3 (ref)
+			return t3[p1] == true
 		end,
 		drainCommitted = function(List, Callback: (any, any) -> ())
-			-- upvalues: T3 (ref), T (copy), T1 (copy)
-			for _, Value in List do
-				if T3[Value] then
-					local v1 = T[Value] and T[Value](false) or nil
+			-- upvalues: t3 (ref), t (copy), t1 (copy)
+			for _, value in List do
+				if t3[value] then
+					local v1 = t[value] and t[value](false) or nil
 					
 					if v1 ~= nil then
-						Callback(Value, v1)
+						Callback(value, v1)
 					end
-					if T1[Value] then
-						T1[Value](nil)
+					if t1[value] then
+						t1[value](nil)
 					end
-					T3[Value] = nil
+					t3[value] = nil
 				end
 			end
 		end,
 		getMergedResult = function(Key, p1)
-			-- upvalues: T2 (ref), T (copy), T1 (copy), SignalsModule (upval), CryoModule (upval)
-			if T2[Key] then
-				return T2[Key]
+			-- upvalues: t2 (ref), t (copy), t1 (copy), SignalsModule (upval), CryoModule (upval)
+			if t2[Key] then
+				return t2[Key]
 			end
-			if not T[Key] then
-				T[Key], T1[Key] = SignalsModule.createSignal(nil)
+			if not t[Key] then
+				t[Key], t1[Key] = SignalsModule.createSignal(nil)
 			end
-			local Entry = T[Key]
-			local _ = T1[Key]
-			T2[Key] = {
+			local Entry = t[Key]
+			local _ = t1[Key]
+			t2[Key] = {
 				data = SignalsModule.createComputed(function(p2)
 					-- upvalues: Entry (copy), p1 (copy), CryoModule (upval)
 					local EntryResult = Entry(p2)
@@ -103,15 +98,15 @@ return function()
 				status = p1.status
 			}
 			
-			return T2[Key]
+			return t2[Key]
 		end,
 		clearAll = function()
-			-- upvalues: T1 (copy), T3 (ref), T2 (ref)
-			for _, Value in T1 do
-				Value(nil)
+			-- upvalues: t1 (copy), t3 (ref), t2 (ref)
+			for _, value in t1 do
+				value(nil)
 			end
-			T3 = {}
-			T2 = {}
+			t3 = {}
+			t2 = {}
 		end
 	}
 end

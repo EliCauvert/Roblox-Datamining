@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local TextKeysModule = require(Parent.Common.TextKeys)
@@ -65,7 +62,6 @@ return function(p1)
 	})
 	local UseAnalyticsResult = UseAnalyticsFunction()
 	local UseRefResult1 = React.useRef(false)
-	local NoHasSaveAliasError = not p1.hasSaveAliasError
 	local UseResult = React.useCallback(function(Frame: Frame)
 		-- upvalues: UseStateResult (copy), UseStateResult2 (copy)
 		if UseStateResult.X ~= Frame.AbsoluteSize.X then
@@ -73,7 +69,7 @@ return function(p1)
 		end
 	end, { UseStateResult })
 	
-	local function OnActivated() --[[ Line: 107 | Recovered 1 call inlined by the compiler ]]
+	local function OnActivated()
 		-- upvalues: UseAnalyticsResult (copy), EventNames (upval), p1 (copy)
 		if UseAnalyticsResult then
 			UseAnalyticsResult.fireAnalyticsEvent(EventNames.CustomizeNameModalClosed)
@@ -116,12 +112,15 @@ return function(p1)
 	end
 	
 	local UseMemoResult = if FFlagSetAliasFixFocusNavigationModule then React.useMemo(function()
-		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseAnalyticsResult (copy), EventNames (upval), p1 (copy), OnActivated (copy)
+		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseAnalyticsResult (copy), EventNames (upval), p1 (copy)
 		return {
 			[FocusNavigationEventNameEnum.NavigateBack] = {
 				handler = InputHandlersModule.onRelease(function(p2)
-					-- upvalues: UseAnalyticsResult (upval), EventNames (upval), p1 (upval), OnActivated (upval)
-					OnActivated()
+					-- upvalues: UseAnalyticsResult (upval), EventNames (upval), p1 (upval)
+					if UseAnalyticsResult then
+						UseAnalyticsResult.fireAnalyticsEvent(EventNames.CustomizeNameModalClosed)
+					end
+					p1.cancelOnActivated()
 					p2:cancel()
 				end)
 			}
@@ -255,7 +254,7 @@ return function(p1)
 						Position = if p1.hasSaveAliasError then nil else UDim2.fromScale(1, 0)
 					}, {
 						UISizeConstraint = React.createElement("UISizeConstraint", {
-							MaxSize = Vector2.new(math.huge, UseStyleResultFont.BaseSize * UseStyleResultFont.CaptionBody.RelativeSize * 2)
+							MaxSize = Vector2.new(1e999, UseStyleResultFont.BaseSize * UseStyleResultFont.CaptionBody.RelativeSize * 2)
 						})
 					})
 				})
@@ -280,7 +279,7 @@ return function(p1)
 							p1.saveOnActivated(UseStateResult1)
 						end,
 						text = UseLocalizationResult.saveButtonText,
-						isDisabled = not NoHasSaveAliasError
+						isDisabled = not not p1.hasSaveAliasError
 					}
 				}
 			},
@@ -288,14 +287,10 @@ return function(p1)
 		}
 	})
 	
-	if FFlagSetAliasFixFocusNavigationModule then
-		return React.createElement(FocusRoot, {
-			isAutoFocusRoot = true,
-			isIsolated = true,
-			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventHandlers = UseMemoResult
-		}, { Alert = Element })
-	else
-		return Element
-	end
+	return if FFlagSetAliasFixFocusNavigationModule then React.createElement(FocusRoot, {
+		isAutoFocusRoot = true,
+		isIsolated = true,
+		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
+		eventHandlers = UseMemoResult
+	}, { Alert = Element }) else Element
 end

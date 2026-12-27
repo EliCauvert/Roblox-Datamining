@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local SocialLibrariesModule = require(AppChat.SocialLibraries)
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local TextInput = SocialLibrariesModule.Components.AlertViews.TextInput
+local TextInput = require(AppChat.SocialLibraries).Components.AlertViews.TextInput
 local UsePositionOffsetForVirtualKeyboardModule = require(AppChat.Hooks.usePositionOffsetForVirtualKeyboard)
-local Config = {
+local config = {
 	titleText = "Placeholder",
 	cancelText = "CancelText",
 	confirmText = "ConfirmText",
@@ -23,8 +19,8 @@ local Config = {
 }
 
 function EditChatGroupNameDialog(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UsePositionOffsetForVirtualKeyboardModule (copy), ReactModule (copy), TextInput (copy)
-	return ReactModule.createElement(TextInput, CryoModule.Dictionary.join(CryoModule.Dictionary.join(Config, p1), {
+	-- upvalues: CryoModule (copy), config (copy), UsePositionOffsetForVirtualKeyboardModule (copy), ReactModule (copy), TextInput (copy)
+	return ReactModule.createElement(TextInput, CryoModule.Dictionary.join(CryoModule.Dictionary.join(config, p1), {
 		shouldAdjustForKeyboard = UsePositionOffsetForVirtualKeyboardModule({ isNearBottomOfScreen = false }) == nil
 	}))
 end

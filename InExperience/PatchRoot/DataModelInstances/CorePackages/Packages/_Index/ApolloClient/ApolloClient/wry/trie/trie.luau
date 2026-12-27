@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local _ = require(script.Parent.Parent.Parent.Parent.LuauPolyfill)
+﻿local _ = require(script.Parent.Parent.Parent.Parent.LuauPolyfill)
 
 local function defaultMakeData()
 	return {}
@@ -21,11 +18,11 @@ function Module.new(Weakness, MakeData)
 	if MakeData1 == nil then
 		MakeData1 = defaultMakeData
 	end
-	local Meta = setmetatable({}, Module)
-	Meta.weakness = Weakness1
-	Meta.makeData = MakeData1
+	local self = setmetatable({}, Module)
+	self.weakness = Weakness1
+	self.makeData = MakeData1
 	
-	return Meta
+	return self
 end
 
 function Module:lookup(...)
@@ -35,8 +32,8 @@ end
 function Module:lookupArray(Tbl)
 	local ChildTrie1 = self
 	
-	for _, Value in Tbl do
-		ChildTrie1 = ChildTrie1:getChildTrie(Value)
+	for _, value in Tbl do
+		ChildTrie1 = ChildTrie1:getChildTrie(value)
 	end
 	if not ChildTrie1.data then
 		ChildTrie1.data = self.makeData(table.clone(Tbl))

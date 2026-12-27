@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsHydrationReact").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsHydrationReact").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local SignalsModule = require(Parent.Signals)
@@ -14,26 +11,20 @@ return function(p1)
 	local Text: string = if p1 then tostring(p1) else ""
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Text (copy), GetResult (upval)
-		if Text == "" then
-			return nil
-		else
-			return GetResult.GetIsFriendWith(Text)
-		end
+		return if Text == "" then nil else GetResult.GetIsFriendWith(Text)
 	end, { Text })
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	
+	return SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), UseMemoResult (copy)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: UseMemoResult (upval)
 			return if UseMemoResult then UseMemoResult.data(p2) else nil
 		end)
-	end, { UseMemoResult })
-	local UseMemoResult2 = ReactModule.useMemo(function()
+	end, { UseMemoResult }))), (SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), UseMemoResult (copy), DataStatus (upval)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: UseMemoResult (upval), DataStatus (upval)
 			return if UseMemoResult then UseMemoResult.status(p2) else DataStatus.NotReady
 		end)
-	end, { UseMemoResult })
-	
-	return SignalsReactModule.useSignalState(UseMemoResult1), (SignalsReactModule.useSignalState(UseMemoResult2))
+	end, { UseMemoResult }))))
 end

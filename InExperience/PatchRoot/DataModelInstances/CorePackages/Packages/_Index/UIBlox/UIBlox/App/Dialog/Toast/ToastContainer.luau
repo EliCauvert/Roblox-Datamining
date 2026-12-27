@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -18,9 +15,9 @@ local UIBloxConfigModule = require(Parent1.UIBloxConfig)
 local _Vector2 = Vector2.new(36, 36)
 local Small = StandardButtonSizeModule.Small
 
-local function getTextHeight(ToastSubtitle, p1, ScaledRelativeSize, X) --[[ Line: 47 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1, p2, p3, X)
 	-- upvalues: GetTextSizeModule (copy)
-	return GetTextSizeModule(ToastSubtitle, ScaledRelativeSize, p1, (Vector2.new(X, 10000))).Y
+	return GetTextSizeModule(p1, p3, p2, (Vector2.new(X, 10000))).Y
 end
 
 local ToastContainer = RoactModule.PureComponent:extend("ToastContainer")
@@ -52,13 +49,13 @@ ToastContainer.defaultProps = {
 	position = UDim2.new(0, 0, 0, 0),
 	size = UDim2.new(1, -24, 0, 0),
 	sizeConstraint = {
-		MaxSize = Vector2.new(400, math.huge),
+		MaxSize = Vector2.new(400, 1e999),
 		MinSize = Vector2.new(24, 60)
 	}
 }
 
 function ToastContainer.init(p1)
-	-- upvalues: RoactModule (copy), ImagesModule (copy), _Vector2 (copy), GetTextSizeModule (copy), UIBloxConfigModule (copy), MemoizeModule (copy), FoundationButtonUtilsModule (copy), Small (copy), getTextHeight (copy)
+	-- upvalues: RoactModule (copy), ImagesModule (copy), _Vector2 (copy), GetTextSizeModule (copy), UIBloxConfigModule (copy), MemoizeModule (copy), FoundationButtonUtilsModule (copy), Small (copy)
 	p1.containerRef = RoactModule.createRef()
 	p1.isMounted = false
 	p1.state = {
@@ -74,11 +71,7 @@ function ToastContainer.init(p1)
 		local IconImage = p1.props.iconImage
 		local ImagesResolutionScale: number = ImagesModule.ImagesResolutionScale
 		
-		if IconImage then
-			return if IconSize then IconSize elseif IconImage.ImageRectSize and ImagesResolutionScale and ImagesResolutionScale > 0 then IconImage.ImageRectSize / ImagesResolutionScale else _Vector2
-		else
-			return Vector2.new(0, 0)
-		end
+		return if IconImage then if IconSize then IconSize elseif IconImage.ImageRectSize and ImagesResolutionScale and ImagesResolutionScale > 0 then IconImage.ImageRectSize / ImagesResolutionScale else _Vector2 else Vector2.new(0, 0)
 	end
 	
 	function p1:onButtonInputBegan(Input)
@@ -96,8 +89,7 @@ function ToastContainer.init(p1)
 	end
 	
 	function p1.getTextHeights(p2)
-		-- upvalues: p1 (copy), GetTextSizeModule (upval), getTextHeight (upval)
-		local IconImage = p1.props.iconImage
+		-- upvalues: p1 (copy), GetTextSizeModule (upval)
 		local IconSize = p1.getIconSize()
 		local ButtonText = p1.props.buttonText
 		local OnActivated = p1.props.onActivated
@@ -109,15 +101,13 @@ function ToastContainer.init(p1)
 		local CaptionBody = _Font.CaptionBody
 		local ContainerWidthDelta = p1.state.containerWidth - Padding * 2
 		
-		if IconImage then
+		if p1.props.iconImage then
 			ContainerWidthDelta = ContainerWidthDelta - IconSize.X - Padding
 		end
 		if ButtonText and OnActivated and not p1.showCompactToast() then
 			ContainerWidthDelta = ContainerWidthDelta - p1.getButtonDimensions(p2).X - p1.getButtonGap()
 		end
-		local Largest = math.max(0, getTextHeight(ToastTitle, Header2.Font, Header2.RelativeSize * _Font.BaseSize, ContainerWidthDelta))
-		
-		return if ToastSubtitle then math.max(0, getTextHeight(ToastSubtitle, CaptionBody.Font, CaptionBody.RelativeSize * _Font.BaseSize, ContainerWidthDelta)) else 0, Largest
+		return if ToastSubtitle then math.max(0, GetTextSizeModule(ToastSubtitle, CaptionBody.RelativeSize * _Font.BaseSize, CaptionBody.Font, (Vector2.new(ContainerWidthDelta, 10000))).Y) else 0, (math.max(0, GetTextSizeModule(ToastTitle, Header2.RelativeSize * _Font.BaseSize, Header2.Font, (Vector2.new(ContainerWidthDelta, 10000))).Y))
 	end
 	
 	function p1.showCompactToast(): boolean
@@ -140,16 +130,13 @@ function ToastContainer.init(p1)
 		local ButtonText = p1.props.buttonText
 		local OnActivated = p1.props.onActivated
 		
-		if not ButtonText or not OnActivated then
-			return Vector2.new(0, 0)
-		end
-		local UseFoundationButton = UIBloxConfigModule.useFoundationToastButtonSizing and UIBloxConfigModule.useFoundationButton
-		local FitContentSize = (if UseFoundationButton then FoundationButtonUtilsModule.getFitContentSize(ButtonText, Small, p2.Tokens) else nil) or (if UIBloxConfigModule.useFoundationToastButtonSizing then Vector2.new(32, 16) else Vector2.new(40, 40)) + GetTextSizeModule(ButtonText, p2.Font.Header2.RelativeSize * p2.Font.BaseSize, p2.Font.Header2.Font, Vector2.new(1000, 1000))
-		
-		if p1.showCompactToast() then
-			return Vector2.new(math.min(FitContentSize.X, 200), FitContentSize.Y)
+		if ButtonText and OnActivated then
+			local UseFoundationButton = UIBloxConfigModule.useFoundationToastButtonSizing and UIBloxConfigModule.useFoundationButton
+			local FitContentSize = (if UseFoundationButton then FoundationButtonUtilsModule.getFitContentSize(ButtonText, Small, p2.Tokens) else nil) or (if UIBloxConfigModule.useFoundationToastButtonSizing then Vector2.new(32, 16) else Vector2.new(40, 40)) + GetTextSizeModule(ButtonText, p2.Font.Header2.RelativeSize * p2.Font.BaseSize, p2.Font.Header2.Font, Vector2.new(1000, 1000))
+			
+			return if p1.showCompactToast() then Vector2.new(math.min(FitContentSize.X, 200), FitContentSize.Y) else FitContentSize
 		else
-			return FitContentSize
+			return Vector2.new(0, 0)
 		end
 	end)
 end
@@ -170,9 +157,7 @@ function ToastContainer.render(p1)
 		local Size = p1.props.size
 		
 		if p1.props.fitHeight then
-			local NewLargest = math.max(IconSize.Y, YOffset) + Padding * 2
-			local NewY = if p1.showCompactToast() and p1.props.buttonText and p1.props.onActivated then Y + p1.getButtonGap() else 0
-			Size = UDim2.new(Size.X.Scale, Size.X.Offset, 0, NewLargest + NewY)
+			Size = UDim2.new(Size.X.Scale, Size.X.Offset, 0, math.max(IconSize.Y, YOffset) + Padding * 2 + (if p1.showCompactToast() and p1.props.buttonText and p1.props.onActivated then Y + p1.getButtonGap() else 0))
 		end
 		local Theme = p2.Theme
 		local _Font = p2.Font

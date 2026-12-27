@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local AnalyticsModule = require(Parent.Analytics)
 local ConstantsModule = require(Parent.Constants)
@@ -34,14 +31,14 @@ return function(p1)
 			string.format("Asset type '%s' is not a rigid accessory category. It can only be used with layered clothing.", AssetTypeEnum.Name)
 		}
 	end
-	local AssetType = ConstantsModule.ASSET_TYPE_INFO[AssetTypeEnum]
+	local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[AssetTypeEnum]
 	local ValidateSingleInstanceModuleResult, ValidateSingleInstanceModuleResult2 = ValidateSingleInstanceModule(Instances, p1)
 	
 	if not ValidateSingleInstanceModuleResult then
 		return false, ValidateSingleInstanceModuleResult2
 	end
 	local InstancesEntry = Instances[1]
-	local ValidateInstanceTreeModuleResult, ValidateInstanceTreeModuleResult2 = ValidateInstanceTreeModule(CreateMeshPartAccessorySchemaModule(AssetType.attachmentNames), InstancesEntry, p1)
+	local ValidateInstanceTreeModuleResult, ValidateInstanceTreeModuleResult2 = ValidateInstanceTreeModule(CreateMeshPartAccessorySchemaModule(ASSETTYPE.attachmentNames), InstancesEntry, p1)
 	
 	if not ValidateInstanceTreeModuleResult then
 		return false, ValidateInstanceTreeModuleResult2
@@ -59,7 +56,7 @@ return function(p1)
 		return false, ValidateDependenciesModuleResult2
 	end
 	local Handle = InstancesEntry:FindFirstChild("Handle")
-	local Data = {
+	local config = {
 		fieldName = "MeshId",
 		fullName = Handle:GetFullName(),
 		contentId = Handle.MeshId,
@@ -76,7 +73,7 @@ return function(p1)
 	local MeshId, MeshId2 = GetEditableMeshFromContextModule(Handle, "MeshId", p1)
 	
 	if not MeshId then
-		if Data.contentId then
+		if config.contentId then
 			AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validateMeshPartAccessory_FailedToLoadMesh, nil, p1)
 			
 			return false, {
@@ -88,19 +85,19 @@ return function(p1)
 			string.format("Accessory MeshPart '%s' must contain a valid meshId. Make sure the mesh referred to by the meshId exists and try again.", Handle:GetFullName())
 		})
 	end
-	Data.editableMesh = MeshId2
+	config.editableMesh = MeshId2
 	local _ = Handle.TextureID
 	local _ = Handle:GetFullName()
 	local _, _ = GetEditableImageFromContextModule(Handle, "TextureID", p1)
 	local PcallDeferredModuleResult, _ = PcallDeferredModule(function()
-		-- upvalues: GetMeshSizeModule (upval), Data (copy)
-		return GetMeshSizeModule(Data)
+		-- upvalues: GetMeshSizeModule (upval), config (copy)
+		return GetMeshSizeModule(config)
 	end, p1)
 	
 	if PcallDeferredModuleResult then
-		local AttachmentModule = GetAttachmentModule(Handle, AssetType.attachmentNames)
+		local AttachmentModule = GetAttachmentModule(Handle, ASSETTYPE.attachmentNames)
 		assert(AttachmentModule)
-		assert(AssetType.bounds[AttachmentModule.Name], "Could not find bounds for " .. AttachmentModule.Name)
+		assert(ASSETTYPE.bounds[AttachmentModule.Name], "Could not find bounds for " .. AttachmentModule.Name)
 		NewFailureReasonsAccumulator:updateReasons(ValidateTagsModule(InstancesEntry, p1))
 		NewFailureReasonsAccumulator:updateReasons(ValidateMeshSizePropertyModule.validateSingleMeshPart(Handle, p1))
 		

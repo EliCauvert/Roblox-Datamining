@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -20,9 +17,9 @@ return ReactModule.memo(function(Frame)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(Transparency)
 	ReactModule.useEffect(function()
 		-- upvalues: UseBindingResult2 (copy), NavigationBarColor3 (copy), SurfaceColor3 (copy), UseBindingResult2_1 (copy), Transparency (copy), Transparency1 (copy), GetScrollAwayEnabledModule (upval), Frame (copy), VisibilityControlModule (upval), ReactModule (upval)
-		local function update(A: number) --[[ Line: 30 | Recovered 2 calls inlined by the compiler ]]
+		local function update(p1: number)
 			-- upvalues: UseBindingResult2 (upval), NavigationBarColor3 (upval), SurfaceColor3 (upval), UseBindingResult2_1 (upval), Transparency (upval), Transparency1 (upval)
-			local Alpha = 1 - A
+			local Alpha = 1 - p1
 			UseBindingResult2(NavigationBarColor3:Lerp(SurfaceColor3, Alpha))
 			UseBindingResult2_1(Transparency + (Transparency1 - Transparency) * Alpha)
 		end
@@ -30,11 +27,15 @@ return ReactModule.memo(function(Frame)
 		if GetScrollAwayEnabledModule() then
 			local FooterBinding = VisibilityControlModule.getFooterBinding()
 			local SubscribeToBindingResult = ReactModule.__subscribeToBinding(FooterBinding, update)
-			update(FooterBinding:getValue())
+			local Alpha = 1 - FooterBinding:getValue()
+			UseBindingResult2(NavigationBarColor3:Lerp(SurfaceColor3, Alpha))
+			UseBindingResult2_1(Transparency + (Transparency1 - Transparency) * Alpha)
 			
 			return SubscribeToBindingResult
 		else
-			update(if Frame.isVisible then 1 else 0)
+			local Alpha = 1 - (if Frame.isVisible then 1 else 0)
+			UseBindingResult2(NavigationBarColor3:Lerp(SurfaceColor3, Alpha))
+			UseBindingResult2_1(Transparency + (Transparency1 - Transparency) * Alpha)
 			
 			return nil
 		end

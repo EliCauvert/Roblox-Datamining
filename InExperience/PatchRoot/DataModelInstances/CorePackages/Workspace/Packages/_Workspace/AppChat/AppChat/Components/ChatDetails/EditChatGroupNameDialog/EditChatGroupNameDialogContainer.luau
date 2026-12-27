@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local SocialLibrariesModule = require(AppChat.SocialLibraries)
 local MemoFunction = ReactModule.memo
 local UseCallbackFunction = ReactModule.useCallback
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -16,7 +12,7 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local _ = require(Parent.ReactFocusNavigation)
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local ResponseStatus = AppChatNetworkingModule.Constants.ResponseStatus
-local ResponseIndicator = SocialLibrariesModule.Components.ResponseIndicator
+local ResponseIndicator = require(AppChat.SocialLibraries).Components.ResponseIndicator
 local EditChatGroupNameDialogModule = require(script.Parent.EditChatGroupNameDialog)
 local InputDialogContainerModule = require(AppChat.Components.Common.InputDialog.InputDialogContainer)
 local FFlagAppChatFoundationGroupNameDialogModule = require(AppChat.Flags.FFlagAppChatFoundationGroupNameDialog)
@@ -28,16 +24,18 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local InputHandlersModule = require(Parent.InputHandlers)
 
-local function logRenameError(Str) --[[ Line: 42 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: FFlagAppChatFoundationGroupNameDialogModule (copy), LoggerModule (copy)
 	if FFlagAppChatFoundationGroupNameDialogModule then
-		LoggerModule:error(Str)
+		LoggerModule:error(p1)
+		
+		return
 	else
-		LoggerModule.error(Str)
+		LoggerModule.error(p1)
 	end
 end
 
-local Methods = {
+local config = {
 	Success = function()
 		return { visible = false, isLoading = false, warningTextKey = nil }
 	end,
@@ -65,7 +63,7 @@ local Methods = {
 		return { visible = true, isLoading = true }
 	end
 }
-local Data = {
+local config1 = {
 	cancelTitleKey = "Feature.Chat.Action.Cancel",
 	confirmationTitleKey = "Feature.Chat.Action.Save",
 	onModalClose = function() end,
@@ -74,8 +72,8 @@ local Data = {
 }
 
 function EditChatGroupNameDialogContainer(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseStateFunction (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), UseSelectorFunction (copy), FFlagAppChatFoundationGroupNameDialogModule (copy), LoggerModule (copy), Methods (copy), ResponseStatus (copy), GetFFlagIsSquadEnabledFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseLocalizationFunction (copy), InputDialogContainerModule (copy), ResponseIndicator (copy), EditChatGroupNameDialogModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), logRenameError (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config1 (copy), UseStateFunction (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), UseSelectorFunction (copy), FFlagAppChatFoundationGroupNameDialogModule (copy), LoggerModule (copy), config (copy), ResponseStatus (copy), GetFFlagIsSquadEnabledFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseLocalizationFunction (copy), InputDialogContainerModule (copy), ResponseIndicator (copy), EditChatGroupNameDialogModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	local JoinResult = CryoModule.Dictionary.join(config1, p1)
 	local UseStateResult, UseStateResult2 = UseStateFunction({ visible = true, isLoading = false })
 	local UseDispatchResult = UseDispatchFunction()
 	local UseCallbackResult = UseCallbackFunction(function(p2, p3)
@@ -89,11 +87,11 @@ function EditChatGroupNameDialogContainer(p1)
 		return if Conversation and not Conversation.isDefaultTitle then Conversation.title else ""
 	end)
 	local UseCallbackResult1 = UseCallbackFunction(function(p2): boolean
-		-- upvalues: JoinResult (copy), UseStateResult2 (copy), UseCallbackResult (copy), FFlagAppChatFoundationGroupNameDialogModule (upval), LoggerModule (upval), Methods (upval), UseSelectorResult (copy), ResponseStatus (upval), GetFFlagIsSquadEnabledFunction (upval), logRenameError (upval)
+		-- upvalues: JoinResult (copy), UseStateResult2 (copy), UseCallbackResult (copy), FFlagAppChatFoundationGroupNameDialogModule (upval), LoggerModule (upval), config (upval), UseSelectorResult (copy), ResponseStatus (upval), GetFFlagIsSquadEnabledFunction (upval)
 		if JoinResult.conversationId then
 			UseStateResult2({ visible = true, isLoading = true })
 			UseCallbackResult(JoinResult.conversationId, p2.InputBox):andThen(function(Result)
-				-- upvalues: FFlagAppChatFoundationGroupNameDialogModule (upval), LoggerModule (upval), UseStateResult2 (upval), Methods (upval), UseSelectorResult (upval), p2 (copy), ResponseStatus (upval), JoinResult (upval), GetFFlagIsSquadEnabledFunction (upval), logRenameError (upval)
+				-- upvalues: FFlagAppChatFoundationGroupNameDialogModule (upval), LoggerModule (upval), UseStateResult2 (upval), config (upval), UseSelectorResult (upval), p2 (copy), ResponseStatus (upval), JoinResult (upval), GetFFlagIsSquadEnabledFunction (upval)
 				if Result and Result.responseBody and Result.responseBody.conversations and Result.responseBody.conversations[1] then
 					if Result.responseBody.conversations[1].status == ResponseStatus.SUCCESS then
 						UseStateResult2({ visible = false, isLoading = false, warningTextKey = nil })
@@ -102,23 +100,39 @@ function EditChatGroupNameDialogContainer(p1)
 						return
 					end
 					if Result.responseBody and Result.responseBody.conversations[1].status == ResponseStatus.MODERATED then
-						logRenameError("Conversation rename was moderated.")
+						if FFlagAppChatFoundationGroupNameDialogModule then
+							LoggerModule:error("Conversation rename was moderated.")
+						else
+							LoggerModule.error("Conversation rename was moderated.")
+						end
 						UseStateResult2({
 							visible = true,
 							isLoading = false,
 							warningTextKey = if GetFFlagIsSquadEnabledFunction() then "Feature.Chat.Response.ChatNameFullyModerated.V2" else "Feature.Chat.Response.ChatNameFullyModerated"
 						})
+						
+						return
 					else
-						logRenameError("Conversation rename request failed.")
-						UseStateResult2((Methods.Default(UseSelectorResult, p2.InputBox)))
+						if FFlagAppChatFoundationGroupNameDialogModule then
+							LoggerModule:error("Conversation rename request failed.")
+						else
+							LoggerModule.error("Conversation rename request failed.")
+						end
+						UseStateResult2((config.Default(UseSelectorResult, p2.InputBox)))
+						
+						return
 					end
 				else
-					logRenameError("Conversation rename response is invalid.")
-					UseStateResult2((Methods.Default(UseSelectorResult, p2.InputBox)))
+					if FFlagAppChatFoundationGroupNameDialogModule then
+						LoggerModule:error("Conversation rename response is invalid.")
+					else
+						LoggerModule.error("Conversation rename response is invalid.")
+					end
+					UseStateResult2((config.Default(UseSelectorResult, p2.InputBox)))
 				end
 			end):catch(function(_)
-				-- upvalues: UseStateResult2 (upval), Methods (upval), UseSelectorResult (upval), p2 (copy)
-				UseStateResult2((Methods.Default(UseSelectorResult, p2.InputBox)))
+				-- upvalues: UseStateResult2 (upval), config (upval), UseSelectorResult (upval), p2 (copy)
+				UseStateResult2((config.Default(UseSelectorResult, p2.InputBox)))
 			end)
 		end
 		return true
@@ -143,43 +157,35 @@ function EditChatGroupNameDialogContainer(p1)
 		warningText = UseStateResult.warningTextKey
 	})
 	
-	if not FFlagAppChatFoundationGroupNameDialogModule then
-		local Element = ReactModule.createElement(ReactModule.Fragment, nil, {
-			responseIndicator = UseStateResult.isLoading and ReactModule.createElement(ResponseIndicator, {
-				soakAreaTransparency = 0.8,
-				soakAreaColor3 = Color3.fromRGB(25, 25, 25)
-			}),
-			dialog = UseStateResult.visible and ReactModule.createElement(EditChatGroupNameDialogModule, CryoModule.Dictionary.join(JoinResult, UseLocalizationResult, {
-				onActivated = UseCallbackResult1,
-				inputText = UseSelectorResult,
-				conversationTitle = UseSelectorResult
-			}))
-		})
-		
-		return ReactModule.createElement(AppFocusRoot, {
-			isIsolated = true,
-			isAutoFocusRoot = true,
-			isFocusable = true,
-			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			customEventHandlers = UseMemoResult
-		}, Element)
-	elseif UseStateResult.visible then
-		return ReactModule.createElement(InputDialogContainerModule, {
-			maxCharacters = 150,
-			maxUtf16Units = 300,
-			titleText = UseLocalizationResult.titleText,
-			placeholderText = UseLocalizationResult.placeholderText,
-			cancelText = UseLocalizationResult.cancelText,
-			confirmText = UseLocalizationResult.confirmText,
-			warningText = UseLocalizationResult.warningText,
-			inputText = UseSelectorResult,
-			isLoading = UseStateResult.isLoading,
+	return if FFlagAppChatFoundationGroupNameDialogModule then if UseStateResult.visible then ReactModule.createElement(InputDialogContainerModule, {
+		maxCharacters = 150,
+		maxUtf16Units = 300,
+		titleText = UseLocalizationResult.titleText,
+		placeholderText = UseLocalizationResult.placeholderText,
+		cancelText = UseLocalizationResult.cancelText,
+		confirmText = UseLocalizationResult.confirmText,
+		warningText = UseLocalizationResult.warningText,
+		inputText = UseSelectorResult,
+		isLoading = UseStateResult.isLoading,
+		onActivated = UseCallbackResult1,
+		onModalClose = JoinResult.onModalClose
+	}) else nil else ReactModule.createElement(AppFocusRoot, {
+		isIsolated = true,
+		isAutoFocusRoot = true,
+		isFocusable = true,
+		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
+		customEventHandlers = UseMemoResult
+	}, (ReactModule.createElement(ReactModule.Fragment, nil, {
+		responseIndicator = UseStateResult.isLoading and ReactModule.createElement(ResponseIndicator, {
+			soakAreaTransparency = 0.8,
+			soakAreaColor3 = Color3.fromRGB(25, 25, 25)
+		}),
+		dialog = UseStateResult.visible and ReactModule.createElement(EditChatGroupNameDialogModule, CryoModule.Dictionary.join(JoinResult, UseLocalizationResult, {
 			onActivated = UseCallbackResult1,
-			onModalClose = JoinResult.onModalClose
-		})
-	else
-		return nil
-	end
+			inputText = UseSelectorResult,
+			conversationTitle = UseSelectorResult
+		}))
+	})))
 end
 
 return MemoFunction(EditChatGroupNameDialogContainer)

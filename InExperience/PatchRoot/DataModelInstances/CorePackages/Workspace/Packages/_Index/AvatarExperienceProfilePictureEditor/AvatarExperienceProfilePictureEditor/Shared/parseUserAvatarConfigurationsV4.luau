@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ParseCloseupCameraConfigModule = require(script.Parent.parseCloseupCameraConfig)
+﻿local ParseCloseupCameraConfigModule = require(script.Parent.parseCloseupCameraConfig)
 local ParseProfileFrameAssetIdModule = require(script.Parent.parseProfileFrameAssetId)
 
 local function parseProfileFrameAssetIdFromV4(ProfileFrame)
@@ -11,15 +8,12 @@ local function parseProfileFrameAssetIdFromV4(ProfileFrame)
 	end
 	local FrameAsset = ProfileFrame.frameAsset or (ProfileFrame.profileFrameAsset or ProfileFrame)
 	
-	if typeof(FrameAsset) ~= "table" then
-		return nil
-	end
-	local Id = FrameAsset.id or (FrameAsset.assetId or FrameAsset.FrameAssetId)
-	
-	if typeof(Id) == "number" and Id ~= 0 then
-		return (tostring(Id))
+	if typeof(FrameAsset) == "table" then
+		local Id = FrameAsset.id or (FrameAsset.assetId or FrameAsset.FrameAssetId)
+		
+		return if typeof(Id) == "number" and Id ~= 0 then tostring(Id) else ParseProfileFrameAssetIdModule({ FrameAssetId = Id })
 	else
-		return ParseProfileFrameAssetIdModule({ FrameAssetId = Id })
+		return nil
 	end
 end
 

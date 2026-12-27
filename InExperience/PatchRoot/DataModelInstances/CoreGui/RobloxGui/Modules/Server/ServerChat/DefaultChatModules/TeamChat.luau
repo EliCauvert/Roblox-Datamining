@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local ClientChatModules = game:GetService("Chat"):WaitForChild("ClientChatModules")
+﻿local ClientChatModules = game:GetService("Chat"):WaitForChild("ClientChatModules")
 local ChatSettingsModule = require(ClientChatModules:WaitForChild("ChatSettings"))
 local ChatConstantsModule = require(ClientChatModules:WaitForChild("ChatConstants"))
 local ChatLocalizationModule = nil
@@ -18,12 +15,12 @@ if not ChatLocalizationModule.FormatMessageToSend or not ChatLocalizationModule.
 		return Formatted
 	end
 end
-local Data = {
+local config = {
 	ChatColor = ChatSettingsModule.ErrorMessageTextColor or Color3.fromRGB(245, 50, 50)
 }
 
 return function(p1)
-	-- upvalues: ChatLocalizationModule (ref), ChatConstantsModule (copy), Data (copy), ChatSettingsModule (copy)
+	-- upvalues: ChatLocalizationModule (ref), ChatConstantsModule (copy), config (copy), ChatSettingsModule (copy)
 	local Players = game:GetService("Players")
 	local Team = p1:AddChannel("Team")
 	Team.WelcomeMessage = ChatLocalizationModule:FormatMessageToSend("GameChat_TeamChat_WelcomeMessage", "This is a private channel between you and your team members.")
@@ -40,8 +37,8 @@ return function(p1)
 			local Player = Speaker:GetPlayer()
 			
 			if Player then
-				for _, Value in pairs(Channel:GetSpeakerList()) do
-					local Speaker1 = p1:GetSpeaker(Value)
+				for _, value in pairs(Channel:GetSpeakerList()) do
+					local Speaker1 = p1:GetSpeaker(value)
 					
 					if Speaker1 then
 						local Player1 = Speaker1:GetPlayer()
@@ -61,7 +58,7 @@ return function(p1)
 	end, ChatConstantsModule.LowPriority)
 	
 	local function DoTeamCommand(p5, Text: string, p6)
-		-- upvalues: p1 (copy), ChatLocalizationModule (upval), Data (upval)
+		-- upvalues: p1 (copy), ChatLocalizationModule (upval), config (upval)
 		if Text == nil then
 			Text = ""
 		end
@@ -72,7 +69,7 @@ return function(p1)
 			
 			if Player then
 				if Player.Team == nil then
-					Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_TeamChat_CannotTeamChatIfNotInTeam", "You cannot team chat if you are not on a team!"), p6, Data)
+					Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_TeamChat_CannotTeamChatIfNotInTeam", "You cannot team chat if you are not on a team!"), p6, config)
 					
 					return
 				end
@@ -122,11 +119,7 @@ return function(p1)
 	
 	local function GetDefaultChannelNameColor()
 		-- upvalues: ChatSettingsModule (upval)
-		if ChatSettingsModule.DefaultChannelNameColor then
-			return ChatSettingsModule.DefaultChannelNameColor
-		else
-			return Color3.fromRGB(35, 76, 142)
-		end
+		return if ChatSettingsModule.DefaultChannelNameColor then ChatSettingsModule.DefaultChannelNameColor else Color3.fromRGB(35, 76, 142)
 	end
 	
 	local function PutSpeakerInCorrectTeamChatState(Speaker, Player: Player)
@@ -136,6 +129,8 @@ return function(p1)
 			
 			if Speaker:IsInChannel(Team.Name) then
 				Speaker:LeaveChannel(Team.Name)
+				
+				return
 			end
 		elseif not Player.Neutral and Player.Team then
 			Speaker:UpdateChannelNameColor(Team.Name, Player.Team.TeamColor.Color)

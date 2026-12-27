@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local LoggerModule = require(game.LoadedCode.Packages.Lumberyak.Logger)
+﻿local LoggerModule = require(game.LoadedCode.Packages.Lumberyak.Logger)
 
 local function timeit(Callback, Callback1: (any) -> ()): number
 	local CallbackResult = Callback()
@@ -24,7 +21,7 @@ end
 local function simple()
 	-- upvalues: LoggerModule (copy)
 	local NewNumber = 0
-	local Data = {
+	local config = {
 		maxLevel = LoggerModule.Levels.Info,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
@@ -33,7 +30,7 @@ local function simple()
 	}
 	local NewLogger = LoggerModule.new()
 	NewLogger:setContext({ number = 1 })
-	NewLogger:addSink(Data)
+	NewLogger:addSink(config)
 	
 	return NewLogger
 end
@@ -45,7 +42,7 @@ end
 local function off()
 	-- upvalues: LoggerModule (copy)
 	local NewNumber = 0
-	local Data = {
+	local config = {
 		maxLevel = LoggerModule.Levels.Error,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
@@ -54,7 +51,7 @@ local function off()
 	}
 	local NewLogger = LoggerModule.new()
 	NewLogger:setContext({ number = 1 })
-	NewLogger:addSink(Data)
+	NewLogger:addSink(config)
 	
 	return NewLogger
 end
@@ -62,7 +59,7 @@ end
 local function short()
 	-- upvalues: LoggerModule (copy)
 	local NewNumber = 0
-	local Data = {
+	local config = {
 		maxLevel = LoggerModule.Levels.Info,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
@@ -72,7 +69,7 @@ local function short()
 	local NewLogger = LoggerModule.new()
 	local NewResult = NewLogger:new()
 	NewLogger:setContext({ number = 1 })
-	NewLogger:addSink(Data)
+	NewLogger:addSink(config)
 	
 	return NewResult
 end
@@ -80,7 +77,7 @@ end
 local function long()
 	-- upvalues: LoggerModule (copy)
 	local NewNumber = 0
-	local Data = {
+	local config = {
 		maxLevel = LoggerModule.Levels.Info,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
@@ -89,7 +86,7 @@ local function long()
 	}
 	local NewLogger = LoggerModule.new()
 	NewLogger:setContext({ number = 1 })
-	NewLogger:addSink(Data)
+	NewLogger:addSink(config)
 	
 	return (NewLogger:new():new():new():new())
 end
@@ -97,35 +94,35 @@ end
 local function many()
 	-- upvalues: LoggerModule (copy)
 	local NewNumber = 0
-	local Data = {
+	local config = {
 		maxLevel = LoggerModule.Levels.Error,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
 			NewNumber += p1.number
 		end
 	}
-	local Data1 = {
+	local config1 = {
 		maxLevel = LoggerModule.Levels.Warning,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
 			NewNumber += p1.number
 		end
 	}
-	local Data2 = {
+	local config2 = {
 		maxLevel = LoggerModule.Levels.Info,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
 			NewNumber += p1.number
 		end
 	}
-	local Data3 = {
+	local config3 = {
 		maxLevel = LoggerModule.Levels.Debug,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
 			NewNumber += p1.number
 		end
 	}
-	local Data4 = {
+	local config4 = {
 		maxLevel = LoggerModule.Levels.Trace,
 		log = function(_, _, p1)
 			-- upvalues: NewNumber (ref)
@@ -134,18 +131,18 @@ local function many()
 	}
 	local NewLogger = LoggerModule.new()
 	NewLogger:setContext({ number = 1 })
-	NewLogger:addSink(Data)
-	NewLogger:addSink(Data1)
-	NewLogger:addSink(Data2)
-	NewLogger:addSink(Data3)
-	NewLogger:addSink(Data4)
+	NewLogger:addSink(config)
+	NewLogger:addSink(config1)
+	NewLogger:addSink(config2)
+	NewLogger:addSink(config3)
+	NewLogger:addSink(config4)
 	
 	return NewLogger
 end
 
 local TimeitResult: number = timeit(empty, callSimple)
 local TimeitResult1: number = timeit(empty, callInterp)
-local Map = {
+local config = {
 	["Log level off"] = off,
 	["Simple logger"] = simple,
 	["Short chain"] = short,
@@ -153,7 +150,7 @@ local Map = {
 	["Many sinks"] = many
 }
 
-local function fmt(Text, Text1, p1) --[[ Line: 148 | Recovered 2 calls inlined by the compiler ]]
+local function _(Text, Text1, p1)
 	-- upvalues: TimeitResult (copy)
 	print(string.format("%-40s %0.3e [%0.4fx]", Text .. " - " .. Text1, p1, p1 / TimeitResult))
 end
@@ -161,7 +158,9 @@ end
 print(string.format("%-40s %0.3e [%0.4fx]", "Empty function - Simple", TimeitResult, TimeitResult / TimeitResult))
 print(string.format("%-40s %0.3e [%0.4fx]", "Empty function - Interpolation", TimeitResult1, TimeitResult1 / TimeitResult))
 
-for i, Value in pairs(Map) do
-	fmt(i, "Simple", (timeit(Value, callSimple)))
-	fmt(i, "Interpolation", (timeit(Value, callInterp)))
+for i, value in pairs(config) do
+	local TimeitResult2: number = timeit(value, callSimple)
+	print(string.format("%-40s %0.3e [%0.4fx]", i .. " - " .. "Simple", TimeitResult2, TimeitResult2 / TimeitResult))
+	local TimeitResult3: number = timeit(value, callInterp)
+	print(string.format("%-40s %0.3e [%0.4fx]", i .. " - " .. "Interpolation", TimeitResult3, TimeitResult3 / TimeitResult))
 end

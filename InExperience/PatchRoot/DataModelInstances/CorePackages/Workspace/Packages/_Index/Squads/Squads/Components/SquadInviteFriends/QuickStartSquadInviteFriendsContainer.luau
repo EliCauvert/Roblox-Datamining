@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local DependenciesModule = require(Squads.dependencies)
 local SquadButtonSourceEnumModule = require(Squads.Enums.SquadButtonSourceEnum)
 local SquadButtonClickIntentionEnumModule = require(Squads.Enums.SquadButtonClickIntentionEnum)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local Cryo = DependenciesModule.Cryo
 local CreateConversationFunction = require(Parent.SquadsCore.Thunks).createConversation
@@ -20,7 +16,7 @@ local UseDispatchFunction = DependenciesModule.Hooks.useDispatch
 local UseLocalizationFunction = DependenciesModule.Hooks.useLocalization
 local UseStoreFunction = DependenciesModule.Hooks.useStore
 local SquadInviteFriendsModule = require(script.Parent.SquadInviteFriends)
-local FFlagPartyDevAPIToRespectThirdPartySettingsEnabled = SharedFlagsModule.FFlagPartyDevAPIToRespectThirdPartySettingsEnabled
+local FFlagPartyDevAPIToRespectThirdPartySettingsEnabled = require(Parent.SharedFlags).FFlagPartyDevAPIToRespectThirdPartySettingsEnabled
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
 
 return function(p1)
@@ -33,7 +29,6 @@ return function(p1)
 	local UseGetConversationFromIdResult = UseContextResult.useGetConversationFromId(UseCurrentSquadParentChannelIdResult)
 	local NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled = not FFlagPartyDevAPIToRespectThirdPartySettingsEnabled or UseContextResult.useIsChatEnabled()
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
-	local UseLocalizationResult = UseLocalizationFunction({ startPartyText = "Feature.Squads.Action.Start" })
 	local UseRefResult = React.useRef(false)
 	local UseResult = React.useCallback(function(p2)
 		-- upvalues: UseRefResult (copy), p1 (copy)
@@ -74,8 +69,8 @@ return function(p1)
 			if UseCurrentSquadSelectorResult and UseGetConversationFromIdResult.type == "one_to_one" and #KeysResult == 1 then
 				local KeysResultEntry = KeysResult[1]
 				
-				for _, Participant in ipairs(UseGetConversationFromIdResult.participants) do
-					if Participant == KeysResultEntry then
+				for _, participant in ipairs(UseGetConversationFromIdResult.participants) do
+					if participant == KeysResultEntry then
 						UseResult(UseCurrentSquadParentChannelIdResult)
 						
 						return
@@ -87,6 +82,8 @@ return function(p1)
 					-- upvalues: UseResult1 (upval), KeysResult (copy)
 					UseResult1(KeysResult)
 				end, UseContextResult.squadLocation, not FFlagPartyDevAPIToRespectThirdPartySettingsEnabled or NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled))
+				
+				return
 			else
 				UseResult1(KeysResult)
 			end
@@ -97,7 +94,7 @@ return function(p1)
 			UseContextResult.squadLocation,
 			if FFlagPartyDevAPIToRespectThirdPartySettingsEnabled then NoFFlagPartyDevAPIToRespectThirdPartySettingsEnabled else nil
 		}),
-		buttonText = UseLocalizationResult.startPartyText,
+		buttonText = UseLocalizationFunction({ startPartyText = "Feature.Squads.Action.Start" }).startPartyText,
 		participants = if UseLocalUserIdResult and UseLocalUserIdResult ~= "" then { UseLocalUserIdResult } else nil,
 		partyStartedRef = UseRefResult,
 		analyticsInfo = React.useMemo(function()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script:FindFirstAncestor("GameCollections").Parent
+﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
 local ReactModule = require(Parent.React)
 local Signal = require(Parent.AppCommonLib).Signal
 local UseRouteNameFunction = require(Parent.Navigation).useRouteName
@@ -105,6 +102,8 @@ return function(p1)
 			-- upvalues: UseStateResult2 (copy)
 			if p2 and #p2 ~= 0 then
 				UseStateResult2(p2)
+				
+				return
 			end
 		end, {}),
 		impressionsTag = p1.impressionsTag

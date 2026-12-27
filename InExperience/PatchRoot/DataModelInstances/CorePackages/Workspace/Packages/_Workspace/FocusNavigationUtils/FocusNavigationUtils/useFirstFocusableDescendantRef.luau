@@ -1,30 +1,33 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("FocusNavigationUtils").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("FocusNavigationUtils").Parent.React)
 local GetFirstFocusableDescendantModule = require(script.Parent.getFirstFocusableDescendant)
 
-local function safeDisconnect(Connection) --[[ Line: 6 | Recovered 5 calls inlined by the compiler ]]
+local function _(Connection)
 	if Connection then
 		Connection:Disconnect()
 	end
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GetFirstFocusableDescendantModule (copy), safeDisconnect (copy)
+	-- upvalues: ReactModule (copy), GetFirstFocusableDescendantModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: GetFirstFocusableDescendantModule (upval), UseRefResult (copy), p1 (copy), safeDisconnect (upval)
+		-- upvalues: GetFirstFocusableDescendantModule (upval), UseRefResult (copy), p1 (copy)
 		local Connection = nil
 		local DescendantAddedConnection = nil
 		local AncestryChangedConnection = nil
 		
 		local function updateFirstFocusable(p2)
-			-- upvalues: Connection (ref), AncestryChangedConnection (ref), GetFirstFocusableDescendantModule (upval), updateFirstFocusable (copy), UseRefResult (upval), safeDisconnect (upval)
+			-- upvalues: Connection (ref), AncestryChangedConnection (ref), GetFirstFocusableDescendantModule (upval), updateFirstFocusable (copy), UseRefResult (upval)
 			local Connection1 = Connection
-			safeDisconnect(Connection1)
+			
+			if Connection1 then
+				Connection1:Disconnect()
+			end
 			local Connection2 = AncestryChangedConnection
-			safeDisconnect(Connection2)
+			
+			if Connection2 then
+				Connection2:Disconnect()
+			end
 			local FirstFocusableDescendantModule = GetFirstFocusableDescendantModule(p2)
 			
 			if FirstFocusableDescendantModule then
@@ -50,13 +53,22 @@ return function(p1)
 			UseRefResult.current = nil
 		end
 		return function()
-			-- upvalues: Connection (ref), DescendantAddedConnection (ref), AncestryChangedConnection (ref), safeDisconnect (upval)
+			-- upvalues: Connection (ref), DescendantAddedConnection (ref), AncestryChangedConnection (ref)
 			local Connection1 = Connection
-			safeDisconnect(Connection1)
+			
+			if Connection1 then
+				Connection1:Disconnect()
+			end
 			local Connection2 = DescendantAddedConnection
-			safeDisconnect(Connection2)
+			
+			if Connection2 then
+				Connection2:Disconnect()
+			end
 			local Connection3 = AncestryChangedConnection
-			safeDisconnect(Connection3)
+			
+			if Connection3 then
+				Connection3:Disconnect()
+			end
 		end
 	end, { p1 })
 	

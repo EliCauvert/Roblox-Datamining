@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
@@ -100,6 +97,8 @@ return function(p1)
 		-- upvalues: UseStateResult (copy), UseNavigationResult (copy)
 		if not UseStateResult then
 			UseNavigationResult.goBack()
+			
+			return
 		end
 	end, { UseStateResult, UseNavigationResult })
 	local UseResult2 = ReactModule.useCallback(function()
@@ -137,6 +136,8 @@ return function(p1)
 			-- upvalues: GetIsInsufficientRobuxErrorFunction (upval), UseResult (upval), UseDispatchResult (upval), SetCurrentToastMessageFunction (upval), UseLocalizationResult (upval), UseNavigationResult (upval)
 			if GetIsInsufficientRobuxErrorFunction(Err) then
 				UseResult()
+				
+				return
 			else
 				UseDispatchResult(SetCurrentToastMessageFunction({
 					isLocalized = true,
@@ -158,12 +159,6 @@ return function(p1)
 		FFlagProfileInspectAvatarSpin and Source or false,
 		if FFlagProfileUnifiedPurchaseLoggingModule then PurchasedItems else nil
 	})
-	local UseMemoResult1 = ReactModule.useMemo(function(): string
-		-- upvalues: NumberLocalization (upval), TotalPrice (copy), LocalizationService (upval), GetIconRichTextFunction (upval), IconName (upval)
-		local LocalizeResult = NumberLocalization.localize(TotalPrice, LocalizationService.RobloxLocaleId)
-		
-		return `{GetIconRichTextFunction(IconName.Robux)} {LocalizeResult}`
-	end, { TotalPrice, LocalizationService.RobloxLocaleId })
 	local Element = ReactModule.createElement(View, {
 		LayoutOrder = 1,
 		tag = "size-full-1300 padding-left-xxsmall padding-right-xxsmall padding-top-small padding-bottom-large"
@@ -191,12 +186,15 @@ return function(p1)
 					LayoutOrder = 1,
 					tag = "auto-xy text-title-medium content-emphasis text-align-x-right padding-y-xsmall",
 					RichText = true,
-					Text = UseMemoResult1
+					Text = ReactModule.useMemo(function(): string
+						-- upvalues: NumberLocalization (upval), TotalPrice (copy), LocalizationService (upval), GetIconRichTextFunction (upval), IconName (upval)
+						return `{GetIconRichTextFunction(IconName.Robux)} {NumberLocalization.localize(TotalPrice, LocalizationService.RobloxLocaleId)}`
+					end, { TotalPrice, LocalizationService.RobloxLocaleId })
 				})
 			})
 		})
 	})
-	local UseMemoResult2 = if FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav then ReactModule.useMemo(function()
+	local UseMemoResult1 = if FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav then ReactModule.useMemo(function()
 		-- upvalues: InputHandlersModule (upval), UseResult1 (copy)
 		return InputHandlersModule.onRelease(function(p2)
 			-- upvalues: UseResult1 (upval)
@@ -208,7 +206,7 @@ return function(p1)
 	local v2 = nil
 	
 	if FFlagProfileInspectAndBuyAutoFocusModule then
-		v1, v65 = ReactFocusNavigationModule.useDefaultFocusBehavior()
+		v1, v64 = ReactFocusNavigationModule.useDefaultFocusBehavior()
 	end
 	local Element1 = ReactModule.createElement(Dialog.Root, {
 		size = DialogSize.Small,
@@ -247,16 +245,12 @@ return function(p1)
 		})
 	})
 	
-	if FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav then
-		return ReactModule.createElement(AppFocusRoot, {
-			isAutoFocusRoot = true,
-			isIsolated = true,
-			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
-			customEventHandlers = {
-				[FocusNavigationEventNameEnum.NavigateBack] = { handler = UseMemoResult2 }
-			}
-		}, { Dialog = Element1 })
-	else
-		return Element1
-	end
+	return if FFlagSocialEnableProfileInspectAndBuyConsoleFocusNav then ReactModule.createElement(AppFocusRoot, {
+		isAutoFocusRoot = true,
+		isIsolated = true,
+		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
+		customEventHandlers = {
+			[FocusNavigationEventNameEnum.NavigateBack] = { handler = UseMemoResult1 }
+		}
+	}, { Dialog = Element1 }) else Element1
 end

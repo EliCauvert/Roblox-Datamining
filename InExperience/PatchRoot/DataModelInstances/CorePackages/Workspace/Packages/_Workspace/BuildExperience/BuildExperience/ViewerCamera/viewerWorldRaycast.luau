@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-return function(Camera: Camera, World, Vector)
+﻿return function(Camera: Camera, World, Vector)
 	local v1 = Camera:ScreenPointToRay(Vector.X, Vector.Y)
-	local FilterDescendantsInstances = {}
+	local List = {}
 	local Terrain = World:FindFirstChildWhichIsA("Terrain")
 	
 	if Terrain ~= nil then
-		table.insert(FilterDescendantsInstances, Terrain)
+		table.insert(List, Terrain)
 	end
 	local RaycastParams1 = RaycastParams.new()
 	RaycastParams1.FilterType = Enum.RaycastFilterType.Exclude
@@ -15,7 +12,7 @@ return function(Camera: Camera, World, Vector)
 	local RaycastResult = nil
 	
 	for _ = 1, 50 do
-		RaycastParams1.FilterDescendantsInstances = FilterDescendantsInstances
+		RaycastParams1.FilterDescendantsInstances = List
 		RaycastResult = World:Raycast(v1.Origin, v1.Direction * 1000, RaycastParams1)
 		
 		if RaycastResult == nil then
@@ -26,7 +23,7 @@ return function(Camera: Camera, World, Vector)
 		if Hit:IsA("BasePart") and Hit.Transparency < 1 then
 			return RaycastResult
 		end
-		table.insert(FilterDescendantsInstances, Hit)
+		table.insert(List, Hit)
 	end
 	return nil
 end

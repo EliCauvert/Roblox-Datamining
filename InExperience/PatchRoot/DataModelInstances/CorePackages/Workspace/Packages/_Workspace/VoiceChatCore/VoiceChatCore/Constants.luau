@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
-local function parseBaseUrlInformation()
+﻿local ContentProvider = game:GetService("ContentProvider")
+local _, _, v1 = (function()
 	-- upvalues: ContentProvider (copy)
 	local BaseUrl = ContentProvider.BaseUrl
 	
@@ -13,9 +10,7 @@ local function parseBaseUrlInformation()
 	local StartIndex, EndIndex1 = BaseUrl:find("%.", EndIndex + 1)
 	
 	return BaseUrl, BaseUrl:sub(EndIndex + 1, StartIndex - 1), (BaseUrl:sub(EndIndex1 + 1))
-end
-
-local _, _, v1 = parseBaseUrlInformation()
+end)()
 
 return {
 	MIN_VOICE_CHAT_API_VERSION = 3,

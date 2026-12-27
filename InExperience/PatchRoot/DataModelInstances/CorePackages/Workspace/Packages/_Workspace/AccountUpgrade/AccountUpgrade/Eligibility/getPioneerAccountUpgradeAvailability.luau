@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local AmpUpsellModule = require(AccountUpgrade.Parent.AmpUpsell)
 local AmpApiProvider = AmpUpsellModule.AmpApiProvider
 local AccessResponseEnum = AmpUpsellModule.AmpEnums.AccessResponseEnum
@@ -9,7 +6,7 @@ local FFlagAccountUpgradeInExpGateModule = require(AccountUpgrade.Flags.FFlagAcc
 local FStringAccountUpgradeAmpFeatureNameModule = require(AccountUpgrade.Flags.FStringAccountUpgradeAmpFeatureName)
 local FStringAccountUpgradeAmpNameSpaceModule = require(AccountUpgrade.Flags.FStringAccountUpgradeAmpNameSpace)
 
-local function malformedAvailability(p1)
+local function _(p1)
 	return {
 		granted = false,
 		access = if type(p1) == "table" and type(p1.access) == "string" then p1.access else "Malformed"

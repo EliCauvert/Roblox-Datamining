@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local CreatorAnalyticsModule = require(BuildExperience.Parent.DataHydration.CreatorAnalytics)
 local DeriveMetricSummaryModule = require(BuildExperience.Analytics.deriveMetricSummary)
 local _ = require(BuildExperience.Analytics.Goals.GoalTypes)
@@ -10,23 +7,23 @@ local MetricGranularity = CreatorAnalyticsModule.MetricGranularity
 local function retentionRatio(p1, DurationSeconds, EndUnixDelta, EndUnix)
 	local NewValue: number? = nil
 	local NewValue1 = nil
-	
-	for _, Value in p1.values or {} do
-		local BreakdownValue = Value.breakdownValues[1]
+	local Values = p1.values or {}
+	for _, value in Values do
+		local BreakdownValue = value.breakdownValues[1]
 		
 		if BreakdownValue ~= nil and BreakdownValue.dimension == "SessionTimeBucket" then
 			local Number: number? = tonumber(BreakdownValue.value)
 			
 			if Number == 0 or Number == DurationSeconds then
-				for _, DataPoint in Value.dataPoints do
-					local _DateTime = DateTime.fromIsoDate(DataPoint.time)
+				for _, dataPoint in value.dataPoints do
+					local _DateTime = DateTime.fromIsoDate(dataPoint.time)
 					
-					if not (_DateTime == nil or _DateTime.UnixTimestamp <= EndUnixDelta or EndUnix < _DateTime.UnixTimestamp) then
+					if _DateTime ~= nil and _DateTime.UnixTimestamp > EndUnixDelta and EndUnix >= _DateTime.UnixTimestamp then
 						if Number == 0 then
-							NewValue = (NewValue or 0) + DataPoint.value
+							NewValue = (NewValue or 0) + dataPoint.value
 						end
 						if Number == DurationSeconds then
-							NewValue1 = (NewValue1 or 0) + DataPoint.value
+							NewValue1 = (NewValue1 or 0) + dataPoint.value
 						end
 					end
 				end
@@ -74,21 +71,23 @@ return {
 			derive = function(p3, _)
 				-- upvalues: Dimension (copy), p2 (copy)
 				local Breakdown = nil
-				local A = -math.huge
+				local v1 = -1e999
 				local NewValue = nil
 				
-				for _, Value in p3.values or {} do
-					for _, BreakdownValue in Value.breakdownValues do
-						if BreakdownValue.dimension == Dimension then
+				for _, value in p3.values or {} do
+					for _, breakdownValue in value.breakdownValues do
+						if breakdownValue.dimension == Dimension then
 							NewValue = 0
 							
-							for _, DataPoint in Value.dataPoints do
-								NewValue += DataPoint.value
+							for _, dataPoint in value.dataPoints do
+								NewValue += dataPoint.value
 							end
-							if not (A <= NewValue) then break end
-							A = NewValue
-							Breakdown = BreakdownValue
+							if v1 > NewValue then break end
+							v1 = NewValue
+							Breakdown = breakdownValue
 							break
+						else
+							continue
 						end
 					end
 				end
@@ -132,7 +131,7 @@ return {
 						kind = "number",
 						value = RetentionRatioResult,
 						priorValue = RetentionRatioResult1,
-						trendPct = if RetentionRatioResult1 == nil or not (RetentionRatioResult1 > 0) then nil else (RetentionRatioResult - RetentionRatioResult1) / RetentionRatioResult1
+						trendPct = if RetentionRatioResult1 == nil or RetentionRatioResult1 <= 0 then nil else (RetentionRatioResult - RetentionRatioResult1) / RetentionRatioResult1
 					}
 				end
 			end

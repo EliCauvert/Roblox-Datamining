@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local StarterGui = game:GetService("StarterGui")
+﻿local StarterGui = game:GetService("StarterGui")
 local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui").RobloxGui
@@ -22,13 +19,13 @@ local AvatarThumbnail = Enum.ThumbnailType.AvatarThumbnail
 
 function createFetchImageFunction(...)
 	-- upvalues: SocialUtilModule (copy)
-	local List = { ... }
+	local list = { ... }
 	
 	return function(p1)
-		-- upvalues: SocialUtilModule (upval), List (copy)
+		-- upvalues: SocialUtilModule (upval), list (copy)
 		spawn(function()
-			-- upvalues: SocialUtilModule (upval), List (upval), p1 (copy)
-			local PlayerImage = SocialUtilModule.GetPlayerImage(unpack(List))
+			-- upvalues: SocialUtilModule (upval), list (upval), p1 (copy)
+			local PlayerImage = SocialUtilModule.GetPlayerImage(unpack(list))
 			
 			if p1 and p1.Parent then
 				p1.Image = PlayerImage
@@ -41,6 +38,8 @@ function DoPromptBlockPlayer(Player)
 	-- upvalues: BlockingUtilityModule (copy), OnBlockButtonActivatedModule (copy)
 	if not BlockingUtilityModule:IsPlayerBlockedByUserId(Player.UserId) then
 		OnBlockButtonActivatedModule(Player)
+		
+		return
 	end
 end
 

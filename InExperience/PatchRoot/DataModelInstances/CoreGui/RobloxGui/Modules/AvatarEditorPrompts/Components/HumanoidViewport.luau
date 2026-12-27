@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
-local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local Skeleton = require(CorePackages.Packages.Foundation).Skeleton
 local PromiseModule = require(CorePackages.Packages.Promise)
-local EmptyState = UIBloxModule.App.Indicator.EmptyState
+local EmptyState = require(CorePackages.Packages.UIBlox).App.Indicator.EmptyState
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local _CFrame = CFrame.fromEulerAnglesXYZ(0.3490658503988659, 0.2617993877991494, 0.6981317007977318)
@@ -26,12 +22,8 @@ function HumanoidViewport.init(p1)
 	p1:setState({ loading = true, loadingFailed = false })
 	p1.cameraRef = RoactModule.createRef()
 	p1.worldModelRef = RoactModule.createRef()
-	local Binding, Binding2 = RoactModule.createBinding(CFrame.new())
-	p1.cameraCFrameBinding = Binding
-	p1.updateCameraCFrameBinding = Binding2
-	local Binding1, Binding2_1 = RoactModule.createBinding(CFrame.new())
-	p1.cameraFocusBinding = Binding1
-	p1.updateCameraFocusBinding = Binding2_1
+	p1.cameraCFrameBinding, p1.updateCameraCFrameBinding = RoactModule.createBinding(CFrame.new())
+	p1.cameraFocusBinding, p1.updateCameraFocusBinding = RoactModule.createBinding(CFrame.new())
 	p1.humanoidModel = nil
 	p1.mounted = false
 	
@@ -41,30 +33,31 @@ function HumanoidViewport.init(p1)
 		
 		if p1.props.humanoidDescription then
 			p1:loadHumanoidModel()
+			
+			return
 		else
 			p1.props.retryLoadDescription()
 		end
 	end
 end
 
-local function rotateLookVector(LookVector) --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
+local function _(Vector)
 	-- upvalues: _CFrame (copy)
-	return (CFrame.new(Vector3.new(0, 0, 0), if math.abs(LookVector.Y) > 0.95 then Vector3.new(0, 0, -1) else Vector3.new(LookVector.X, 0, LookVector.Z).unit) * _CFrame).lookVector
+	return (CFrame.new(vector.create(0, 0, 0), if math.abs(Vector.Y) > 0.95 then vector.create(0, 0, -1) else Vector3.new(Vector.X, 0, Vector.Z).unit) * _CFrame).lookVector
 end
 
-local function getCameraOffset(Degrees: number, Vector): number
+local _ = function(Degrees: number, Vector): number
 	return math.max(Vector.X, Vector.Y) / 2 * (1 / math.tan(math.rad(Degrees) / 2)) + Vector.Z / 2
 end
 
-local function zoomExtents(Model: Model, Scale, p1) --[[ Line: 87 | Recovered 1 call inlined by the compiler ]]
-	local P = Model:GetModelCFrame().p
+local _ = function(Model: Model, p1, p2)
 	local ExtentsSize = Model:GetExtentsSize()
 	
-	return p1 - p1.p + P + Scale * ((math.max(ExtentsSize.X, ExtentsSize.Y) / 2 * 1.4281480067421146 + ExtentsSize.Z / 2) * 1)
+	return p2 - p2.p + Model:GetModelCFrame().p + p1 * ((math.max(ExtentsSize.X, ExtentsSize.Y) / 2 * 1.4281480067421146 + ExtentsSize.Z / 2) * 1)
 end
 
 function HumanoidViewport.positionCamera(p1)
-	-- upvalues: _CFrame (copy), zoomExtents (copy), rotateLookVector (copy)
+	-- upvalues: _CFrame (copy)
 	local HumanoidModel = p1.humanoidModel
 	local ModelCFrame = HumanoidModel:GetModelCFrame()
 	local LookVector = ModelCFrame.lookVector
@@ -73,9 +66,10 @@ function HumanoidViewport.positionCamera(p1)
 	if HumanoidRootPart then
 		LookVector = HumanoidRootPart.CFrame.lookVector
 	end
-	local RotateLookVectorResult: number = rotateLookVector(LookVector)
-	local _CFrame1 = CFrame.new(ModelCFrame.p + RotateLookVectorResult * 5, ModelCFrame.p)
-	p1.updateCameraCFrameBinding(zoomExtents(HumanoidModel, RotateLookVectorResult, _CFrame1))
+	local LookVector1: number = (CFrame.new(vector.create(0, 0, 0), if math.abs(LookVector.Y) > 0.95 then vector.create(0, 0, -1) else Vector3.new(LookVector.X, 0, LookVector.Z).unit) * _CFrame).lookVector
+	local _CFrame1 = CFrame.new(ModelCFrame.p + LookVector1 * 5, ModelCFrame.p)
+	local ExtentsSize = HumanoidModel:GetExtentsSize()
+	p1.updateCameraCFrameBinding(_CFrame1 - _CFrame1.p + HumanoidModel:GetModelCFrame().p + LookVector1 * ((math.max(ExtentsSize.X, ExtentsSize.Y) / 2 * 1.4281480067421146 + ExtentsSize.Z / 2) * 1))
 	p1.updateCameraFocusBinding(ModelCFrame)
 end
 
@@ -95,6 +89,8 @@ function HumanoidViewport:loadIdleAnimation(Object)
 		local AnimationTrack = Humanoid:LoadAnimation(Animation)
 		AnimationTrack.Looped = true
 		AnimationTrack:Play()
+		
+		return
 	end
 end
 
@@ -133,6 +129,8 @@ function HumanoidViewport.loadHumanoidModel(p1)
 			p1:positionCamera()
 			p1:loadIdleAnimation(HumanoidModelFromDescriptionAsync)
 			p1:setState({ loading = false, loadingFailed = false })
+			
+			return
 		end
 	end)()
 end

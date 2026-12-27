@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.1ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
@@ -19,7 +16,7 @@ local AppFonts = require(CorePackages.Workspace.Packages.Style).AppFonts
 
 if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 	local ScreenshotHud = GuiService:WaitForChild("ScreenshotHud")
-	local Config = {
+	local config = {
 		Default = {
 			BackgroundTransparency = 0,
 			BackgroundColor3 = Color3.fromRGB(0, 180, 109)
@@ -38,7 +35,7 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 	local List = {}
 	local List1 = {}
 	local ActivatedConnection = nil
-	local Enabled = false
+	local HasGamepad = false
 	
 	local function createFrame(List, ScreenshotHudFrame)
 		local Frame = Instance.new("Frame")
@@ -48,8 +45,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		Frame.Position = UDim2.new(0, 0, 0, 0)
 		Frame.Size = UDim2.new(1, 0, 1, 0)
 		
-		for i, Value in pairs(List) do
-			Frame[i] = Value
+		for i, value in pairs(List) do
+			Frame[i] = value
 		end
 		Frame.Parent = ScreenshotHudFrame
 		
@@ -64,8 +61,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		Image1.Position = UDim2.new(0, 0, 0, 0)
 		Image1.Size = UDim2.new(1, 0, 1, 0)
 		
-		for i, Value in pairs(List) do
-			Image1[i] = Value
+		for i, value in pairs(List) do
+			Image1[i] = value
 		end
 		Image1.Parent = Parent
 		
@@ -80,8 +77,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		ImageButton.Position = UDim2.new(0, 0, 0, 0)
 		ImageButton.Size = UDim2.new(1, 0, 1, 0)
 		
-		for i, Value in pairs(List) do
-			ImageButton[i] = Value
+		for i, value in pairs(List) do
+			ImageButton[i] = value
 		end
 		ImageButton.Parent = Parent
 		
@@ -100,8 +97,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		Label.TextColor3 = Color3.new(1, 1, 1)
 		Label.TextSize = 20
 		
-		for i, Value in pairs(List) do
-			Label[i] = Value
+		for i, value in pairs(List) do
+			Label[i] = value
 		end
 		Label.Parent = Parent
 		
@@ -135,8 +132,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 	Corner.Parent = ImageButton
 	local ImageLabel = createImageLabel("", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		BackgroundColor3 = Config.Default.BackgroundColor3,
-		BackgroundTransparency = Config.Default.BackgroundTransparency,
+		BackgroundColor3 = config.Default.BackgroundColor3,
+		BackgroundTransparency = config.Default.BackgroundTransparency,
 		Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromOffset(52, 52)
 	}, ImageButton)
@@ -228,23 +225,23 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 	
 	local function getEnabledPlayerScreenGuis()
 		-- upvalues: Players (copy)
-		local ScreenGuis = {}
+		local List = {}
 		
 		for _, ScreenGui in ipairs((Players.LocalPlayer.PlayerGui:GetDescendants())) do
 			if ScreenGui:IsA("ScreenGui") and ScreenGui.Enabled then
-				table.insert(ScreenGuis, ScreenGui)
+				table.insert(List, ScreenGui)
 			end
 		end
-		return ScreenGuis
+		return List
 	end
 	
 	local function getEnabledCoreGuiTypes()
 		-- upvalues: StarterGui (copy)
 		local CoreGuiTypes = {}
 		
-		for _, EnumItem in ipairs(Enum.CoreGuiType:GetEnumItems()) do
-			if StarterGui:GetCoreGuiEnabled(EnumItem) then
-				table.insert(CoreGuiTypes, EnumItem)
+		for _, enumItem in ipairs(Enum.CoreGuiType:GetEnumItems()) do
+			if StarterGui:GetCoreGuiEnabled(enumItem) then
+				table.insert(CoreGuiTypes, enumItem)
 			end
 		end
 		return CoreGuiTypes
@@ -259,6 +256,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 				-- upvalues: CaptureMasterModule (upval)
 				CaptureMasterModule:ShowPermissionToast()
 			end)
+			
+			return
 		else
 			v51()
 		end
@@ -279,8 +278,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		if ScreenshotHud.HidePlayerGuiForCaptures then
 			v3 = getEnabledPlayerScreenGuis()
 			
-			for _, Value in ipairs(v3) do
-				Value.Enabled = false
+			for _, value in ipairs(v3) do
+				value.Enabled = false
 			end
 			Flag1 = true
 		end
@@ -289,8 +288,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		if ScreenshotHud.HideCoreGuiForCaptures then
 			CoreGuiTypes = getEnabledCoreGuiTypes()
 			
-			for _, CoreGuiType in ipairs(CoreGuiTypes) do
-				StarterGui:SetCoreGuiEnabled(CoreGuiType, false)
+			for _, coreGuiType in ipairs(CoreGuiTypes) do
+				StarterGui:SetCoreGuiEnabled(coreGuiType, false)
 			end
 			Flag = true
 		end
@@ -300,8 +299,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		wait(0.2)
 		local DisplayDistanceTypes = {}
 		
-		for _, Player in pairs(Players:GetPlayers()) do
-			local Humanoid = Player.Character and Player.Character:WaitForChild("Humanoid")
+		for _, player in pairs(Players:GetPlayers()) do
+			local Humanoid = player.Character and player.Character:WaitForChild("Humanoid")
 			
 			if Humanoid then
 				DisplayDistanceTypes[Humanoid] = Humanoid.DisplayDistanceType
@@ -320,21 +319,21 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		end
 		ProximityPromptService.Enabled = Enabled
 		
-		for _, Player1 in pairs(Players:GetPlayers()) do
-			local Humanoid = Player1.Character and Player1.Character:WaitForChild("Humanoid")
+		for _, player1 in pairs(Players:GetPlayers()) do
+			local Humanoid = player1.Character and player1.Character:WaitForChild("Humanoid")
 			
 			if Humanoid and DisplayDistanceTypes[Humanoid] then
 				Humanoid.DisplayDistanceType = DisplayDistanceTypes[Humanoid]
 			end
 		end
 		if Flag1 then
-			for _, Value1 in ipairs(v3) do
-				Value1.Enabled = true
+			for _, value1 in ipairs(v3) do
+				value1.Enabled = true
 			end
 		end
 		if Flag then
-			for _, CoreGuiType1 in ipairs(CoreGuiTypes) do
-				StarterGui:SetCoreGuiEnabled(CoreGuiType1, true)
+			for _, coreGuiType1 in ipairs(CoreGuiTypes) do
+				StarterGui:SetCoreGuiEnabled(coreGuiType1, true)
 			end
 		end
 		if ScreenshotHud.CloseWhenScreenshotTaken then
@@ -343,20 +342,20 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		RbxAnalyticsService:SendEventDeferred("client", "screenshotHud", "TakeScreenshot", { pid = tostring(game.PlaceId) })
 	end
 	
-	local function isGamepad(LastInputType): boolean --[[ Line: 424 | Recovered 4 calls inlined by the compiler ]]
-		return LastInputType.Name:match("^Gamepad*") ~= nil
+	local function _(p1): boolean
+		return p1.Name:match("^Gamepad*") ~= nil
 	end
 	
 	local function updateGamepadButtons()
-		-- upvalues: v1 (ref), v2 (ref), Enabled (ref), ImageButton2 (copy), ImageButton (copy), ImageButton3 (copy), ImageButton1 (copy), ScreenshotHudContent (copy), ScreenshotHud (copy)
+		-- upvalues: v1 (ref), v2 (ref), HasGamepad (ref), ImageButton2 (copy), ImageButton (copy), ImageButton3 (copy), ImageButton1 (copy), ScreenshotHudContent (copy), ScreenshotHud (copy)
 		if v1 then
 			v1.Parent = nil
 		end
 		if v2 then
 			v2.Parent = nil
 		end
-		v1 = if Enabled then ImageButton2 else ImageButton
-		v2 = if Enabled then ImageButton3 else ImageButton1
+		v1 = if HasGamepad then ImageButton2 else ImageButton
+		v2 = if HasGamepad then ImageButton3 else ImageButton1
 		v1.Parent = ScreenshotHudContent
 		v2.Parent = ScreenshotHudContent
 		
@@ -369,34 +368,34 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 	end
 	
 	local function onLastInputTypeChanged(LastInputType)
-		-- upvalues: UserInputService (copy), Enabled (ref), updateGamepadButtons (copy), isGamepad (copy)
-		local IsGamepad: boolean = isGamepad(if LastInputType then LastInputType else UserInputService:GetLastInputType())
+		-- upvalues: UserInputService (copy), HasGamepad (ref), updateGamepadButtons (copy)
+		local HasGamepad1 = (if LastInputType then LastInputType else UserInputService:GetLastInputType()).Name:match("^Gamepad*") ~= nil
 		
-		if Enabled ~= IsGamepad then
-			Enabled = IsGamepad
+		if HasGamepad ~= HasGamepad1 then
+			HasGamepad = HasGamepad1
 			updateGamepadButtons()
 		end
 	end
 	
 	local function setupConnections()
-		-- upvalues: ImageButton (copy), ImageLabel (copy), Config (copy), List (ref), ActivatedConnection (ref), onCameraButtonActivated (copy), ImageButton1 (copy), ScreenshotHud (copy), ContextActionService (copy), List1 (ref), UserInputService (copy), Enabled (ref), updateGamepadButtons (copy), onLastInputTypeChanged (copy), isGamepad (copy)
+		-- upvalues: ImageButton (copy), ImageLabel (copy), config (copy), List (ref), ActivatedConnection (ref), onCameraButtonActivated (copy), ImageButton1 (copy), ScreenshotHud (copy), ContextActionService (copy), List1 (ref), UserInputService (copy), HasGamepad (ref), updateGamepadButtons (copy), onLastInputTypeChanged (copy)
 		table.insert(List, (ImageButton.InputBegan:Connect(function(Input)
-			-- upvalues: ImageLabel (upval), Config (upval)
+			-- upvalues: ImageLabel (upval), config (upval)
 			if Input.UserInputType == Enum.UserInputType.MouseMovement then
-				ImageLabel.BackgroundColor3 = Config.Hovered.BackgroundColor3
-				ImageLabel.BackgroundTransparency = Config.Hovered.BackgroundTransparency
+				ImageLabel.BackgroundColor3 = config.Hovered.BackgroundColor3
+				ImageLabel.BackgroundTransparency = config.Hovered.BackgroundTransparency
 				
 				return
 			end
 			if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-				ImageLabel.BackgroundColor3 = Config.Pressed.BackgroundColor3
-				ImageLabel.BackgroundTransparency = Config.Pressed.BackgroundTransparency
+				ImageLabel.BackgroundColor3 = config.Pressed.BackgroundColor3
+				ImageLabel.BackgroundTransparency = config.Pressed.BackgroundTransparency
 			end
 		end)))
 		table.insert(List, (ImageButton.InputEnded:Connect(function()
-			-- upvalues: ImageLabel (upval), Config (upval)
-			ImageLabel.BackgroundColor3 = Config.Default.BackgroundColor3
-			ImageLabel.BackgroundTransparency = Config.Default.BackgroundTransparency
+			-- upvalues: ImageLabel (upval), config (upval)
+			ImageLabel.BackgroundColor3 = config.Default.BackgroundColor3
+			ImageLabel.BackgroundTransparency = config.Default.BackgroundTransparency
 		end)))
 		
 		if ActivatedConnection then
@@ -410,23 +409,23 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 			ScreenshotHud.Visible = false
 		end)))
 		ContextActionService:BindAction("ScreenshotHudGamepadClose", function(_, InputState, InputObject)
-			-- upvalues: ScreenshotHud (upval), isGamepad (upval)
-			if InputState == Enum.UserInputState.End and isGamepad(InputObject.UserInputType) then
+			-- upvalues: ScreenshotHud (upval)
+			if InputState == Enum.UserInputState.End and InputObject.UserInputType.Name:match("^Gamepad*") ~= nil then
 				ScreenshotHud.Visible = false
 			end
 		end, false, Enum.KeyCode.ButtonB)
 		table.insert(List1, "ScreenshotHudGamepadClose")
 		ContextActionService:BindAction("ScreenshotHudGamepadCamera", function(_, InputState, InputObject)
-			-- upvalues: onCameraButtonActivated (upval), isGamepad (upval)
-			if InputState == Enum.UserInputState.End and isGamepad(InputObject.UserInputType) then
+			-- upvalues: onCameraButtonActivated (upval)
+			if InputState == Enum.UserInputState.End and InputObject.UserInputType.Name:match("^Gamepad*") ~= nil then
 				onCameraButtonActivated()
 			end
 		end, false, Enum.KeyCode.ButtonY)
 		table.insert(List1, "ScreenshotHudGamepadCamera")
-		local IsGamepad: boolean = isGamepad(UserInputService:GetLastInputType())
+		local HasGamepad1 = UserInputService:GetLastInputType().Name:match("^Gamepad*") ~= nil
 		
-		if Enabled ~= IsGamepad then
-			Enabled = IsGamepad
+		if HasGamepad ~= HasGamepad1 then
+			HasGamepad = HasGamepad1
 			updateGamepadButtons()
 		end
 		table.insert(List, (UserInputService.LastInputTypeChanged:Connect(onLastInputTypeChanged)))
@@ -439,8 +438,8 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 		end
 		List = {}
 		
-		for _, Value in ipairs(List1) do
-			ContextActionService:UnbindAction(Value)
+		for _, value in ipairs(List1) do
+			ContextActionService:UnbindAction(value)
 		end
 		List1 = {}
 	end
@@ -489,4 +488,6 @@ if require(RobloxGui.Modules.Flags.GetFFlagScreenshotHudApi)() then
 	end)
 	updateGamepadButtons()
 	screenshotHudEnabled(ScreenshotHud.Visible)
+	
+	return
 end

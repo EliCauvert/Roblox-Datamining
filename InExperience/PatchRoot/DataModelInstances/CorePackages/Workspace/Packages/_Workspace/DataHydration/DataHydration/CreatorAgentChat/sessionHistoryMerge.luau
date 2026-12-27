@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+﻿local _ = require(script.Parent.types)
 
-local _ = require(script.Parent.types)
-
-local function getSequenceId(p1) --[[ Line: 7 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1)
 	local SequenceId: number = p1.sequenceId
 	
 	return if typeof(SequenceId) == "number" and SequenceId >= 0 then SequenceId else nil
@@ -11,43 +8,44 @@ end
 
 return {
 	mergeHistoryIntoMap = function(p1, List, p2)
-		-- upvalues: getSequenceId (copy)
-		for _, Value in List do
-			local SequenceId = getSequenceId(Value)
+		for _, value in List do
+			local SequenceId: number = value.sequenceId
+			local SequenceId1 = if typeof(SequenceId) == "number" and SequenceId >= 0 then SequenceId else nil
 			
-			if SequenceId ~= nil and p2[SequenceId] == nil then
-				p1[SequenceId] = Value
+			if SequenceId1 ~= nil and p2[SequenceId1] == nil then
+				p1[SequenceId1] = value
 			end
 		end
 	end,
 	orderMergedHistoryItems = function(Tbl, List)
-		-- upvalues: getSequenceId (copy)
 		local Copy = table.clone(Tbl)
 		
-		for i, Value in List do
-			Copy[i] = Value
+		for i, value in List do
+			Copy[i] = value
 		end
 		local List1 = {}
 		
-		for _, Value1 in Copy do
-			table.insert(List1, Value1)
+		for _, value1 in Copy do
+			table.insert(List1, value1)
 		end
 		table.sort(List1, function(A, B): boolean
-			-- upvalues: getSequenceId (upval)
-			return (getSequenceId(A) or -1) < (getSequenceId(B) or -1)
+			local SequenceId: number = A.sequenceId
+			local SequenceId1: number = B.sequenceId
+			
+			return ((if typeof(SequenceId) == "number" and SequenceId >= 0 then SequenceId else nil) or -1) < ((if typeof(SequenceId1) == "number" and SequenceId1 >= 0 then SequenceId1 else nil) or -1)
 		end)
 		
 		return List1
 	end,
 	ingestOverlayUpdate = function(p3, _, Tbl, SequenceId: number): boolean
-		if typeof(SequenceId) ~= "number" or SequenceId < 0 then
-			return false
-		else
+		if typeof(SequenceId) == "number" and SequenceId >= 0 then
 			local Copy = table.clone(Tbl)
 			Copy.sequenceId = SequenceId
 			p3[SequenceId] = Copy
 			
 			return true
+		else
+			return false
 		end
 	end
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
+﻿local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
 local Parent = script.Parent.Parent
 local ThunkModule = require(Parent.Thunk)
 local NetworkModule = require(Parent.Services.Network)
@@ -12,12 +9,12 @@ local GetExperiencePlayabilityModule = require(Parent.Thunks.GetExperiencePlayab
 local GetExperienceInfoModule = require(Parent.Thunks.GetExperienceInfo)
 local SendCounterModule = require(Parent.Thunks.SendCounter)
 local ConstantsModule = require(Parent.Constants)
-local List = { NetworkModule }
+local list = { NetworkModule }
 local GetVersionInfo = CreateInspectAndBuyKeyMapperModule("getVersionInfo")
 
 return function(p1)
-	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), GetVersionInfo (copy), PerformFetch (copy), AssetInfoModule (copy), SetAssetsModule (copy), GetExperiencePlayabilityModule (copy), GetExperienceInfoModule (copy), SendCounterModule (copy), ConstantsModule (copy)
-	return ThunkModule.new(script.Name, List, function(p2, p3)
+	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), GetVersionInfo (copy), PerformFetch (copy), AssetInfoModule (copy), SetAssetsModule (copy), GetExperiencePlayabilityModule (copy), GetExperienceInfoModule (copy), SendCounterModule (copy), ConstantsModule (copy)
+	return ThunkModule.new(script.Name, list, function(p2, p3)
 		-- upvalues: NetworkModule (upval), GetVersionInfo (upval), p1 (copy), PerformFetch (upval), AssetInfoModule (upval), SetAssetsModule (upval), GetExperiencePlayabilityModule (upval), GetExperienceInfoModule (upval), SendCounterModule (upval), ConstantsModule (upval)
 		local v1 = p3[NetworkModule]
 		

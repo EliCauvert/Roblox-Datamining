@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local SquareCollectionGridViewModule = require(ProfilePlatform.BaseComponents.CollectionGridViews.SquareCollectionGridView)
@@ -21,8 +18,8 @@ local FFlagProfileStoreShowLimitedResalePriceModule = require(ProfilePlatform.Fl
 local Asset = Constants.RbxthumbTypes.Asset
 local BundleThumbnail = Constants.RbxthumbTypes.BundleThumbnail
 
-local function GetItemHeight(A: number): number
-	return A + 49
+local function GetItemHeight(p1: number): number
+	return p1 + 49
 end
 
 local function isLimitedItem(p1): boolean
@@ -32,15 +29,15 @@ local function isLimitedItem(p1): boolean
 	if not ItemRestrictions1 then
 		return false
 	end
-	for _, Value in ItemRestrictions1 do
-		if Value == ItemRestrictions.Limited or Value == ItemRestrictions.LimitedUnique or Value == ItemRestrictions.Collectible then
+	for _, value in ItemRestrictions1 do
+		if value == ItemRestrictions.Limited or value == ItemRestrictions.LimitedUnique or value == ItemRestrictions.Collectible then
 			return true
 		end
 	end
 	return false
 end
 
-local function isOnlyAvailableFromResale(p2): boolean --[[ Line: 60 | Recovered 1 call inlined by the compiler ]]
+local function _(p2): boolean
 	-- upvalues: isLimitedItem (copy)
 	if p2.hasResellers and p2.lowestResalePrice and p2.lowestResalePrice > 0 then
 		local Inverted: boolean = not isLimitedItem(p2) or p2.unitsAvailableForConsumption ~= nil and p2.unitsAvailableForConsumption > 0
@@ -52,7 +49,7 @@ local function isOnlyAvailableFromResale(p2): boolean --[[ Line: 60 | Recovered 
 end
 
 return function(p2)
-	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), EnumsModule (copy), BundleThumbnail (copy), Asset (copy), FFlagProfileStoreEnableFreeItemPriceLabelFixModule (copy), FFlagProfileStoreShowLimitedResalePriceModule (copy), isLimitedItem (copy), CatalogItemCard (copy), ItemCardThumbnail (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), SquareCollectionGridViewModule (copy), GetItemHeight (copy), isOnlyAvailableFromResale (copy)
+	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), EnumsModule (copy), BundleThumbnail (copy), Asset (copy), FFlagProfileStoreEnableFreeItemPriceLabelFixModule (copy), FFlagProfileStoreShowLimitedResalePriceModule (copy), isLimitedItem (copy), CatalogItemCard (copy), ItemCardThumbnail (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), SquareCollectionGridViewModule (copy), GetItemHeight (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		store = TextKeysModule.Store,
 		free = TextKeysModule.CatalogLabelFree
@@ -62,9 +59,9 @@ return function(p2)
 		layoutOrder = p2.layoutOrder,
 		items = p2.assets,
 		renderItem = ReactModule.useCallback(function(p3, LayoutOrder)
-			-- upvalues: EnumsModule (upval), BundleThumbnail (upval), Asset (upval), FFlagProfileStoreEnableFreeItemPriceLabelFixModule (upval), UseLocalizationResult (copy), FFlagProfileStoreShowLimitedResalePriceModule (upval), isLimitedItem (upval), ReactModule (upval), CatalogItemCard (upval), ItemCardThumbnail (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), p2 (copy), isOnlyAvailableFromResale (upval)
+			-- upvalues: EnumsModule (upval), BundleThumbnail (upval), Asset (upval), FFlagProfileStoreEnableFreeItemPriceLabelFixModule (upval), UseLocalizationResult (copy), FFlagProfileStoreShowLimitedResalePriceModule (upval), isLimitedItem (upval), ReactModule (upval), CatalogItemCard (upval), ItemCardThumbnail (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), p2 (copy)
 			local BundleThumbnail1 = if p3.itemType == EnumsModule.ItemTypes.Bundle then BundleThumbnail else Asset
-			local Data = if FFlagProfileStoreEnableFreeItemPriceLabelFixModule and p3.price and p3.price == 0 then {
+			local Config = if FFlagProfileStoreEnableFreeItemPriceLabelFixModule and p3.price and p3.price == 0 then {
 				type = EnumsModule.PriceLineContentType.Text,
 				text = UseLocalizationResult.free
 			} else p3.price and {
@@ -73,9 +70,15 @@ return function(p2)
 			}
 			
 			if FFlagProfileStoreShowLimitedResalePriceModule and p3.lowestResalePrice then
-				local IsOnlyAvailableFromResale: boolean = isOnlyAvailableFromResale(p3)
-				if IsOnlyAvailableFromResale then
-					Data = {
+				local IsIsOffSale = nil
+				if p3.hasResellers and p3.lowestResalePrice and p3.lowestResalePrice > 0 then
+					local Inverted: boolean = not isLimitedItem(p3) or p3.unitsAvailableForConsumption ~= nil and p3.unitsAvailableForConsumption > 0
+					IsIsOffSale = p3.isOffSale == true or not Inverted
+				else
+					IsIsOffSale = false
+				end
+				if IsIsOffSale then
+					Config = {
 						type = EnumsModule.PriceLineContentType.Price,
 						price = p3.lowestResalePrice
 					}
@@ -91,7 +94,7 @@ return function(p2)
 					-- upvalues: p2 (upval), p3 (copy), LayoutOrder (copy)
 					p2.openItemDetails(p3.id, p3.itemType, LayoutOrder)
 				end,
-				priceLineContent = if FFlagProfileStoreEnableFreeItemPriceLabelFixModule or FFlagProfileStoreShowLimitedResalePriceModule then Data else p3.price and {
+				priceLineContent = if FFlagProfileStoreEnableFreeItemPriceLabelFixModule or FFlagProfileStoreShowLimitedResalePriceModule then Config else p3.price and {
 					type = EnumsModule.PriceLineContentType.Price,
 					price = p3.price
 				},

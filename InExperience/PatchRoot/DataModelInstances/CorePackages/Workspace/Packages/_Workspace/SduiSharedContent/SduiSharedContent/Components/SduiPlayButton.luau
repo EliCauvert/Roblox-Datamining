@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -51,11 +48,7 @@ return ReactModule.memo(function(p1)
 			-- upvalues: p1 (copy), GetSduiFocusActivationStoreFunction (upval)
 			local Tag = p1.tag
 			
-			if Tag == nil then
-				return function() end
-			else
-				return GetSduiFocusActivationStoreFunction().register(Tag, p2)
-			end
+			return if Tag == nil then function() end else GetSduiFocusActivationStoreFunction().register(Tag, p2)
 		end, { p1.tag }),
 		fetchDelayInSeconds = p1.fetchDelayInSeconds or 0.1,
 		universeId = p1.universeId,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local _ = require(DataHydration.Parent.HttpClient)
 local CreatorApiHttpModule = require(DataHydration.creatorApiHttp)
 local _ = require(script.Parent.DeveloperProductStoreTypes)
@@ -10,16 +7,16 @@ local function collectionUrl(BaseUrlResult, p1): string
 	return ("%s/developer-products/v2/universes/%d/developer-products"):format(BaseUrlResult, p1)
 end
 
-local function listUrl(p1, p2): string
+local function _(p1, p2): string
 	-- upvalues: collectionUrl (copy)
 	return ("%s/creator"):format(collectionUrl(p1, p2))
 end
 
-local function getUrl(p1, p2, p3): string
+local _ = function(p1, p2, p3): string
 	return ("%s/%d/creator"):format(("%s/developer-products/v2/universes/%d/developer-products"):format(p1, p2), p3)
 end
 
-local function productUrl(p1, p2, p3): string
+local _ = function(p1, p2, p3): string
 	return ("%s/%d"):format(("%s/developer-products/v2/universes/%d/developer-products"):format(p1, p2), p3)
 end
 
@@ -74,28 +71,24 @@ local function listPage(p1, PageToken, p2)
 	end)
 end
 
-local Module = {
+local FetchDeveloperProductModule = {
 	list = function(p1, p2)
 		-- upvalues: listPage (copy)
 		local DeveloperProducts = {}
 		
-		local function fetchNext(NextPageToken, A)
+		local function fetchNext(NextPageToken, p3)
 			-- upvalues: listPage (upval), p1 (copy), p2 (copy), DeveloperProducts (copy), fetchNext (copy)
 			return listPage(p1, NextPageToken, p2):andThen(function(Result)
-				-- upvalues: DeveloperProducts (upval), A (copy), fetchNext (upval)
-				for _, DeveloperProduct in Result.developerProducts do
-					table.insert(DeveloperProducts, DeveloperProduct)
+				-- upvalues: DeveloperProducts (upval), p3 (copy), fetchNext (upval)
+				for _, developerProduct in Result.developerProducts do
+					table.insert(DeveloperProducts, developerProduct)
 				end
 				local NextPageToken = Result.nextPageToken
 				
-				if NextPageToken ~= nil and NextPageToken ~= "" and A < 50 then
-					return fetchNext(NextPageToken, A + 1)
-				else
-					return {
-						developerProducts = DeveloperProducts,
-						nextPageToken = if A >= 50 then NextPageToken else nil
-					}
-				end
+				return if NextPageToken == nil or NextPageToken == "" or p3 >= 50 then {
+					developerProducts = DeveloperProducts,
+					nextPageToken = if p3 >= 50 then NextPageToken else nil
+				} else fetchNext(NextPageToken, p3 + 1)
 			end)
 		end
 		
@@ -109,31 +102,25 @@ local Module = {
 	end,
 	create = function(p3, p4, p5)
 		-- upvalues: CreatorApiHttpModule (copy), requestParts (copy), JsonDecoderResult (copy)
-		local BaseUrlResult = CreatorApiHttpModule.baseUrl(p5)
-		local RequestPartsResult = requestParts({
+		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p5), "POST", ("%s/developer-products/v2/universes/%d/developer-products"):format(CreatorApiHttpModule.baseUrl(p5), p3), requestParts({
 			name = p4.name,
 			description = p4.description,
 			priceInRobux = p4.priceInRobux,
 			isForSale = p4.isForSale ~= nil and p4.isForSale,
 			isManagedPricingEnabled = p4.isManagedPricingEnabled,
 			imageFile = p4.imageFile
-		})
-		
-		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p5), "POST", ("%s/developer-products/v2/universes/%d/developer-products"):format(BaseUrlResult, p3), RequestPartsResult, "developer-product.create", JsonDecoderResult)
+		}), "developer-product.create", JsonDecoderResult)
 	end,
 	update = function(p3, ProductId, p4, p5)
 		-- upvalues: CreatorApiHttpModule (copy), requestParts (copy), synthesizedDecoder (copy)
-		local BaseUrlResult = CreatorApiHttpModule.baseUrl(p5)
-		local RequestPartsResult = requestParts({
+		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p5), "PATCH", ("%s/%d"):format(("%s/developer-products/v2/universes/%d/developer-products"):format(CreatorApiHttpModule.baseUrl(p5), p3), ProductId), requestParts({
 			imageFile = nil,
 			name = p4.name,
 			description = p4.description,
 			priceInRobux = p4.priceInRobux,
 			isForSale = p4.isForSale,
 			isManagedPricingEnabled = p4.isManagedPricingEnabled
-		})
-		
-		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p5), "PATCH", ("%s/%d"):format(("%s/developer-products/v2/universes/%d/developer-products"):format(BaseUrlResult, p3), ProductId), RequestPartsResult, "developer-product.update", synthesizedDecoder(function()
+		}), "developer-product.update", synthesizedDecoder(function()
 			-- upvalues: ProductId (copy), p4 (copy)
 			return {
 				productId = ProductId,
@@ -147,23 +134,21 @@ local Module = {
 	end,
 	setForSale = function(p3, ProductId, IsForSale, p4)
 		-- upvalues: CreatorApiHttpModule (copy), synthesizedDecoder (copy)
-		local BaseUrlResult = CreatorApiHttpModule.baseUrl(p4)
-		
-		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p4), "PATCH", ("%s/%d"):format(("%s/developer-products/v2/universes/%d/developer-products"):format(BaseUrlResult, p3), ProductId), { { name = "isForSale", value = tostring(IsForSale) } }, "developer-product.set-for-sale", synthesizedDecoder(function()
+		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p4), "PATCH", ("%s/%d"):format(("%s/developer-products/v2/universes/%d/developer-products"):format(CreatorApiHttpModule.baseUrl(p4), p3), ProductId), { { name = "isForSale", value = tostring(IsForSale) } }, "developer-product.set-for-sale", synthesizedDecoder(function()
 			-- upvalues: ProductId (copy), IsForSale (copy)
 			return { productId = ProductId, isForSale = IsForSale }
 		end))
 	end
 }
 
-function Module.activate(p3, ProductId, p4)
-	-- upvalues: Module (copy)
-	return Module.setForSale(p3, ProductId, true, p4)
+function FetchDeveloperProductModule.activate(p3, ProductId, p4)
+	-- upvalues: FetchDeveloperProductModule (copy)
+	return FetchDeveloperProductModule.setForSale(p3, ProductId, true, p4)
 end
 
-function Module.deactivate(p3, ProductId, p4)
-	-- upvalues: Module (copy)
-	return Module.setForSale(p3, ProductId, false, p4)
+function FetchDeveloperProductModule.deactivate(p3, ProductId, p4)
+	-- upvalues: FetchDeveloperProductModule (copy)
+	return FetchDeveloperProductModule.setForSale(p3, ProductId, false, p4)
 end
 
-return Module
+return FetchDeveloperProductModule

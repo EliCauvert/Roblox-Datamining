@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
+﻿local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
 local Parent = InExperienceIntervention.Parent
 local Chat = game:GetService("Chat")
 local FeatureRestrictionManager = game:GetService("FeatureRestrictionManager")
@@ -37,15 +34,15 @@ function InExperienceInterventionEventReceiver(p1)
 				end)
 				
 				if not Success then return end
-				for _, Value in InterventionTreatmentConfigListModule do
-					if Value.shouldTriggerEventReceived(Result) then
-						Value.onTriggerEventReceived(Result)
+				for _, value in InterventionTreatmentConfigListModule do
+					if value.shouldTriggerEventReceived(Result) then
+						value.onTriggerEventReceived(Result)
 					end
-					if Value.shouldTriggerVisualTreatment(Result) then
-						Value.onTriggerVisualTreatment(p1.uiStateDispatch, Result)
+					if value.shouldTriggerVisualTreatment(Result) then
+						value.onTriggerVisualTreatment(p1.uiStateDispatch, Result)
 					end
-					if Value.shouldTriggerBehavioralTreatment(Result) then
-						Value.onTriggerBehavioralTreatment(Result)
+					if value.shouldTriggerBehavioralTreatment(Result) then
+						value.onTriggerBehavioralTreatment(Result)
 					end
 				end
 			end
@@ -168,6 +165,8 @@ function InExperienceInterventionEventReceiver(p1)
 						abuseVector = AbuseVector
 					}
 				})
+				
+				return
 			end
 		end)
 		local Connection2 = FeatureRestrictionDisplayDirectSignalModule:connect(function(p2)

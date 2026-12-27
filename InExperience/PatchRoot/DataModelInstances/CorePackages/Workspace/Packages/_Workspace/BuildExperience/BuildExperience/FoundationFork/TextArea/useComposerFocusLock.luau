@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local ReactModule = require(game:GetService("CorePackages").Packages._Index.Foundation.Foundation.Parent.React)
+﻿local ReactModule = require(game:GetService("CorePackages").Packages._Index.Foundation.Foundation.Parent.React)
 
 return function(p1, p2)
 	-- upvalues: ReactModule (copy)
 	ReactModule.useEffect(function()
 		-- upvalues: p2 (copy), p1 (copy)
-		for _, Value in p2 do
-			local Current = Value.current
+		for _, value in p2 do
+			local Current = value.current
 			
 			if Current ~= nil then
 				if p1 then

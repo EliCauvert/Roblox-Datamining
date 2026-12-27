@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -17,14 +14,14 @@ local _ = require(AmpV2Wizard.Types)
 local OdpAnalyticsModule = require(AmpV2Wizard.OdpAnalytics)
 local FullPageChromeModule = require(AmpV2Wizard.FullPageChrome)
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
-local Config = {
+local config = {
 	FAE = "square-person",
 	IDV = "rectangle-person-with-three-horizontal-lines",
 	CCV = "credit-card"
 }
 
 return function(p1)
-	-- upvalues: OdpAnalyticsModule (copy), ReactModule (copy), OptionSelectorGroup (copy), Config (copy), View (copy), Text (copy), FFlagLuaAppAddTestIdsForArrow (copy), InputLabel (copy), ScrollView (copy), Button (copy), ButtonVariant (copy), InputSize (copy), FullPageChromeModule (copy)
+	-- upvalues: OdpAnalyticsModule (copy), ReactModule (copy), OptionSelectorGroup (copy), config (copy), View (copy), Text (copy), FFlagLuaAppAddTestIdsForArrow (copy), InputLabel (copy), ScrollView (copy), Button (copy), ButtonVariant (copy), InputSize (copy), FullPageChromeModule (copy)
 	local Props = p1.props
 	local ReportFunction = p1.report
 	local Methods = Props.methods or {}
@@ -56,12 +53,12 @@ return function(p1)
 	end, { UseStateResult2, UseOdpAnalyticsResult })
 	local Elements = {}
 	
-	for LayoutOrder, Method in Methods do
-		Elements[Method.id] = ReactModule.createElement(OptionSelectorGroup.Item, {
-			value = Method.id,
-			label = Method.label,
-			description = Method.description,
-			icon = Config[Method.id],
+	for LayoutOrder, method in Methods do
+		Elements[method.id] = ReactModule.createElement(OptionSelectorGroup.Item, {
+			value = method.id,
+			label = method.label,
+			description = method.description,
+			icon = config[method.id],
 			LayoutOrder = LayoutOrder
 		})
 	end
@@ -98,38 +95,39 @@ return function(p1)
 		})
 	})
 	local HasBack: boolean = p1.transitions ~= nil and p1.transitions.Back ~= nil
-	local Element1 = ReactModule.createElement(View, { tag = "col size-full" }, {
-		Body = ReactModule.createElement(ScrollView, {
-			LayoutOrder = 1,
-			flexItem = { FlexMode = Enum.UIFlexMode.Fill },
-			Size = UDim2.fromScale(1, 0),
-			scroll = {
-				ScrollingDirection = Enum.ScrollingDirection.Y,
-				AutomaticCanvasSize = Enum.AutomaticSize.Y,
-				CanvasSize = UDim2.fromScale(0, 1)
-			}
-		}, {
-			Content = ReactModule.createElement(View, {
-				tag = "col gap-none size-full-0 auto-y padding-x-xlarge padding-y-xlarge"
-			}, { Body = Element })
-		}),
-		Footer = if UseStateResult == nil then nil else ReactModule.createElement(View, {
-			tag = "col gap-small size-full-0 auto-y padding-x-xlarge padding-bottom-large",
-			LayoutOrder = 2
-		}, {
-			Continue = ReactModule.createElement(Button, {
-				LayoutOrder = 1,
-				text = Props.continueLabel,
-				onActivated = UseResult,
-				variant = ButtonVariant.Emphasis,
-				size = InputSize.Medium,
-				width = UDim.new(1, 0)
-			})
-		})
-	})
 	
 	return ReactModule.createElement(FullPageChromeModule, {
 		title = Props.headerTitle,
 		onBack = if HasBack then UseResult1 else nil
-	}, { Content = Element1 })
+	}, {
+		Content = ReactModule.createElement(View, { tag = "col size-full" }, {
+			Body = ReactModule.createElement(ScrollView, {
+				LayoutOrder = 1,
+				flexItem = { FlexMode = Enum.UIFlexMode.Fill },
+				Size = UDim2.fromScale(1, 0),
+				scroll = {
+					ScrollingDirection = Enum.ScrollingDirection.Y,
+					AutomaticCanvasSize = Enum.AutomaticSize.Y,
+					CanvasSize = UDim2.fromScale(0, 1)
+				}
+			}, {
+				Content = ReactModule.createElement(View, {
+					tag = "col gap-none size-full-0 auto-y padding-x-xlarge padding-y-xlarge"
+				}, { Body = Element })
+			}),
+			Footer = if UseStateResult == nil then nil else ReactModule.createElement(View, {
+				tag = "col gap-small size-full-0 auto-y padding-x-xlarge padding-bottom-large",
+				LayoutOrder = 2
+			}, {
+				Continue = ReactModule.createElement(Button, {
+					LayoutOrder = 1,
+					text = Props.continueLabel,
+					onActivated = UseResult,
+					variant = ButtonVariant.Emphasis,
+					size = InputSize.Medium,
+					width = UDim.new(1, 0)
+				})
+			})
+		})
+	})
 end

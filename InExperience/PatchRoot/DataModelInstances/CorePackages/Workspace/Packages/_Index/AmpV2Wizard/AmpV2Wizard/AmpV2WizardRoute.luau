@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
@@ -15,12 +12,12 @@ local FlowApiProviderModule = require(AmpV2Wizard.FlowApiProvider)
 local ComponentRegistryModule = require(AmpV2Wizard.ComponentRegistry)
 local BuildEntrypointRequestModule = require(AmpV2Wizard.buildEntrypointRequest)
 
-local function rootFlowOf(Flow) --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
-	return if Flow == nil or Flow.name == "" then nil else Flow.name
+local function _(p1)
+	return if p1 == nil or p1.name == "" then nil else p1.name
 end
 
 return function(_)
-	-- upvalues: UseNavigationFunction (copy), UseNavigationPropsFunction (copy), FlowApiProviderModule (copy), ComponentRegistryModule (copy), ReactModule (copy), UrlBase (copy), AppPage (copy), BuildEntrypointRequestModule (copy), WizardSpinnerModule (copy), OverlayWizardHostModule (copy), rootFlowOf (copy)
+	-- upvalues: UseNavigationFunction (copy), UseNavigationPropsFunction (copy), FlowApiProviderModule (copy), ComponentRegistryModule (copy), ReactModule (copy), UrlBase (copy), AppPage (copy), BuildEntrypointRequestModule (copy), WizardSpinnerModule (copy), OverlayWizardHostModule (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseNavigationPropsResult = UseNavigationPropsFunction(function(_, p1)
 		return {
@@ -115,7 +112,7 @@ return function(_)
 		return ReactModule.createElement(WizardSpinnerModule)
 	end
 	local CreateElementFunction = ReactModule.createElement
-	local Data = {
+	local config = {
 		initialFragment = InitialFragment1,
 		onTerminalRedirect = if IsOdpCheckpointResume then UseResult else nil,
 		target = UseNavigationPropsResult.target
@@ -124,17 +121,17 @@ return function(_)
 	
 	if not ResumeRootFlow then
 		local Flow = UseNavigationPropsResult.flow
-		ResumeRootFlow = rootFlowOf(Flow)
+		ResumeRootFlow = if Flow == nil or Flow.name == "" then nil else Flow.name
 	end
-	Data.rootFlow = ResumeRootFlow
-	Data.flowProps = if UseNavigationPropsResult.flow then UseNavigationPropsResult.flow.props else nil
-	Data.surface = InitialFragment1.resumeSurface or UseNavigationPropsResult.surface
-	Data.odpEventContext = UseNavigationPropsResult.odpEventContext
-	Data.odpEventUniverseId = UseNavigationPropsResult.odpEventUniverseId
-	Data.api = Api
-	Data.registry = Registry
-	Data.onExit = UseResult1
-	Data.onEvent = UseNavigationPropsResult.onEvent
+	config.rootFlow = ResumeRootFlow
+	config.flowProps = if UseNavigationPropsResult.flow then UseNavigationPropsResult.flow.props else nil
+	config.surface = InitialFragment1.resumeSurface or UseNavigationPropsResult.surface
+	config.odpEventContext = UseNavigationPropsResult.odpEventContext
+	config.odpEventUniverseId = UseNavigationPropsResult.odpEventUniverseId
+	config.api = Api
+	config.registry = Registry
+	config.onExit = UseResult1
+	config.onEvent = UseNavigationPropsResult.onEvent
 	
-	return CreateElementFunction(OverlayWizardHostModule, Data)
+	return CreateElementFunction(OverlayWizardHostModule, config)
 end

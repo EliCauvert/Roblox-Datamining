@@ -1,50 +1,47 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local ButtonAssetsModule = require(Parent.ButtonAssets)
 local SecondsToTimeStrModule = require(Parent.SecondsToTimeStr)
-local Module = {
+local CreateButtonsTimeModule = {
 	regularColor = Color3.fromRGB(255, 255, 255),
 	hoverColor = Color3.fromRGB(200, 200, 200),
 	clickColor = Color3.fromRGB(150, 150, 150)
 }
 
-function Module.createButtonsTime(p1)
-	-- upvalues: Module (copy), ButtonAssetsModule (copy), SecondsToTimeStrModule (copy)
+function CreateButtonsTimeModule.createButtonsTime(p1)
+	-- upvalues: CreateButtonsTimeModule (copy), ButtonAssetsModule (copy), SecondsToTimeStrModule (copy)
 	function p1.createControlBarButton(Image, p2)
-		-- upvalues: p1 (copy), Module (upval)
+		-- upvalues: p1 (copy), CreateButtonsTimeModule (upval)
 		local ControlBarButton = Instance.new("ImageButton")
 		ControlBarButton.Name = "ControlBarButton"
 		ControlBarButton.Parent = p1.ButtonsTimeControlBar
 		ControlBarButton.BackgroundTransparency = 1
 		ControlBarButton.Image = Image
-		ControlBarButton.ImageColor3 = Module.regularColor
+		ControlBarButton.ImageColor3 = CreateButtonsTimeModule.regularColor
 		ControlBarButton.AnchorPoint = Vector2.new(0, 0.5)
 		ControlBarButton.Size = UDim2.new(0.1, 0, 0.9, 0)
 		ControlBarButton.SizeConstraint = Enum.SizeConstraint.RelativeXY
 		ControlBarButton:SetAttribute("useHoverColor", true)
 		ControlBarButton.MouseEnter:Connect(function()
-			-- upvalues: ControlBarButton (copy), Module (upval)
+			-- upvalues: ControlBarButton (copy), CreateButtonsTimeModule (upval)
 			if ControlBarButton:GetAttribute("useHoverColor") then
-				ControlBarButton.ImageColor3 = Module.hoverColor
+				ControlBarButton.ImageColor3 = CreateButtonsTimeModule.hoverColor
 			end
 		end)
 		ControlBarButton.MouseLeave:Connect(function()
-			-- upvalues: ControlBarButton (copy), Module (upval)
+			-- upvalues: ControlBarButton (copy), CreateButtonsTimeModule (upval)
 			if ControlBarButton:GetAttribute("useHoverColor") then
-				ControlBarButton.ImageColor3 = Module.regularColor
+				ControlBarButton.ImageColor3 = CreateButtonsTimeModule.regularColor
 			end
 		end)
 		ControlBarButton.MouseButton1Down:Connect(function()
-			-- upvalues: ControlBarButton (copy), Module (upval)
-			ControlBarButton.ImageColor3 = Module.clickColor
+			-- upvalues: ControlBarButton (copy), CreateButtonsTimeModule (upval)
+			ControlBarButton.ImageColor3 = CreateButtonsTimeModule.clickColor
 		end)
 		
 		if p2 then
 			ControlBarButton.MouseButton1Up:Connect(function()
-				-- upvalues: ControlBarButton (copy), Module (upval)
-				ControlBarButton.ImageColor3 = Module.hoverColor
+				-- upvalues: ControlBarButton (copy), CreateButtonsTimeModule (upval)
+				ControlBarButton.ImageColor3 = CreateButtonsTimeModule.hoverColor
 			end)
 		end
 		local SizeConstraint = Instance.new("UISizeConstraint")
@@ -79,4 +76,4 @@ function Module.createButtonsTime(p1)
 	Padding.Parent = p1.CurrentTimeLabel
 end
 
-return Module
+return CreateButtonsTimeModule

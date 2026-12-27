@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local EnableAudioPlaybackInAppFunction = require(Parent.MediaPlayback).enableAudioPlaybackInApp
-local FeedPlaybackSuspension = MomentsCommonModule.Media.feedPlaybackSuspension
+local FeedPlaybackSuspension = require(Parent.MomentsCommon).Media.feedPlaybackSuspension
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 
 return function(p1)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local ErrorModule = require(Parent.Error)
 local FormatModule = require(Parent.format)
 local ReadonlyKey = ErrorModule.new("ReadonlyKey", "Attempted to write to readonly key {key:?} of frozen object {objectName:?}")
@@ -9,9 +6,9 @@ local MissingKey = ErrorModule.new("MissingKey", "Attempted to read missing key 
 
 return function(ObjectName, Callback, p1)
 	-- upvalues: MissingKey (copy), ReadonlyKey (copy), FormatModule (copy)
-	local T = {}
+	local t = {}
 	assert(type(Callback) == "table", `Attempted to call Dash.freeze with argument #2 of type {type(Callback)}, but it should be table `)
-	setmetatable(T, {
+	setmetatable(t, {
 		__index = function(_, Key)
 			-- upvalues: Callback (copy), p1 (copy), MissingKey (upval), ObjectName (copy)
 			local CallbackEntry = Callback[Key]
@@ -39,5 +36,5 @@ return function(ObjectName, Callback, p1)
 		end
 	})
 	
-	return T
+	return t
 end

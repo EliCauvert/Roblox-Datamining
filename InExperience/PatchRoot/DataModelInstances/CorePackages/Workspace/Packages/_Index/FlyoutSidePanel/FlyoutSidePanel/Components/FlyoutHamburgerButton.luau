@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local ReactModule = require(Parent.React)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -28,22 +25,22 @@ local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAdd
 local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = require(Parent.SharedFlags).FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
 local UseFriendRequestsBadgeCountModule = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then require(script.Parent.Parent.Hooks.useFriendRequestsBadgeCount) else nil
 
-local function getTotalNotificationCount(p1, p2: number, p3: number, p4: number): number
+local function getTotalNotificationCount(p1, Amount: number, Amount1: number, Amount2: number): number
 	-- upvalues: FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy)
 	local Total = 0
 	
 	if p1.MorePageSettings and p1.MorePageSettings > 0 then
 		Total += p1.MorePageSettings
 	end
-	if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore and p4 and p4 > 0 then
-		Total += p4
+	if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore and Amount2 and Amount2 > 0 then
+		Total += Amount2
 	end
 	if FFlagLuaAppFixNotificationBadgeCountsSync then
-		if not FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore and p2 > 0 then
-			Total += p2
+		if not FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore and Amount > 0 then
+			Total += Amount
 		end
-		if p3 > 0 then
-			Total += p3
+		if Amount1 > 0 then
+			Total += Amount1
 			
 			return Total
 		end

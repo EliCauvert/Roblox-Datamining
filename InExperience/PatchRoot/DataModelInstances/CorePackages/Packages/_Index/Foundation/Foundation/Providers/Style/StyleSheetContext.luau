@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Parent = script:FindFirstAncestor("Foundation").Parent
-local DashModule = require(Parent.Dash)
+﻿local Parent = script:FindFirstAncestor("Foundation").Parent
 local ReactModule = require(Parent.React)
-local None = DashModule.None
+local None = require(Parent.Dash).None
 local Context = ReactModule.createContext(None)
 
 return {

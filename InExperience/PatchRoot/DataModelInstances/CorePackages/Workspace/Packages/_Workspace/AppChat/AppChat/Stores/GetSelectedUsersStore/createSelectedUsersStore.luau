@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local SignalsModule = require(Parent.Signals)
 local Signal = require(Parent.AppCommonLib).Signal
@@ -13,10 +10,7 @@ return function()
 	local Signal3, Signal2_1 = SignalsModule.createSignal(ArraySet.new({}))
 	local Computed = SignalsModule.createComputed(function(p1): boolean
 		-- upvalues: Signal3 (copy), Signal1 (copy)
-		local SignalResult = Signal3(p1)
-		local SignalResult1 = Signal1(p1)
-		
-		return SignalResult:size() < SignalResult1
+		return Signal3(p1):size() < Signal1(p1)
 	end)
 	local Computed1 = SignalsModule.createComputed(function(p1)
 		-- upvalues: Signal3 (copy)
@@ -27,16 +21,16 @@ return function()
 		return Signal3(p1):toArray()
 	end)
 	local NewSignal = Signal.new()
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
-	local function emitMaxSizeExceeded() --[[ Line: 66 | Recovered 1 call inlined by the compiler ]]
+	local function _()
 		-- upvalues: NewSignal (ref)
 		NewSignal:fire()
 	end
 	
 	local function addUserId(p1): boolean
-		-- upvalues: Signal3 (copy), Computed (copy), NewSignal (ref), Signal2_1 (copy), emitMaxSizeExceeded (copy)
+		-- upvalues: Signal3 (copy), Computed (copy), NewSignal (ref), Signal2_1 (copy)
 		if Signal3(false):has(p1) then
 			return true
 		elseif Computed(false) then
@@ -50,7 +44,7 @@ return function()
 			
 			return true
 		else
-			emitMaxSizeExceeded()
+			NewSignal:fire()
 			
 			return false
 		end
@@ -69,24 +63,24 @@ return function()
 			return Computed1
 		end,
 		getSelectedUserIdAtIndex = function(Key)
-			-- upvalues: T (ref), SignalsModule (upval), Signal3 (copy)
-			if not T[Key] then
-				T[Key] = SignalsModule.createComputed(function(p1)
+			-- upvalues: t (ref), SignalsModule (upval), Signal3 (copy)
+			if not t[Key] then
+				t[Key] = SignalsModule.createComputed(function(p1)
 					-- upvalues: Signal3 (upval), Key (copy)
 					return Signal3(p1):at(Key)
 				end)
 			end
-			return T[Key]
+			return t[Key]
 		end,
 		getIsUserSelected = function(Key)
-			-- upvalues: T1 (ref), SignalsModule (upval), Signal3 (copy)
-			if not T1[Key] then
-				T1[Key] = SignalsModule.createComputed(function(p1)
+			-- upvalues: t1 (ref), SignalsModule (upval), Signal3 (copy)
+			if not t1[Key] then
+				t1[Key] = SignalsModule.createComputed(function(p1)
 					-- upvalues: Signal3 (upval), Key (copy)
 					return Signal3(p1):has(Key)
 				end)
 			end
-			return T1[Key]
+			return t1[Key]
 		end,
 		getMaxSize = function()
 			-- upvalues: Signal1 (copy)
@@ -132,10 +126,10 @@ return function()
 			end
 		end,
 		clearStore = function()
-			-- upvalues: NewSignal (ref), Signal (upval), T (ref), T1 (ref), Signal2_1 (copy), ArraySet (upval)
+			-- upvalues: NewSignal (ref), Signal (upval), t (ref), t1 (ref), Signal2_1 (copy), ArraySet (upval)
 			NewSignal = Signal.new()
-			T = {}
-			T1 = {}
+			t = {}
+			t1 = {}
 			Signal2_1(function(_)
 				-- upvalues: ArraySet (upval)
 				return ArraySet.new({})

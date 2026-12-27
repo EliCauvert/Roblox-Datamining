@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local TextService = game:GetService("TextService")
+﻿local TextService = game:GetService("TextService")
 local UserInputService = game:GetService("UserInputService")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -13,7 +10,7 @@ local AssetsModule = require(Parent.Resources.Assets)
 local GlobalConfigModule = require(Parent.GlobalConfig)
 local ThemedTextLabelModule = require(Parent.Components.ThemedTextLabel)
 local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
-local Map = {
+local config = {
 	[Enum.KeyCode.Escape] = { text = "ESC", fontKey = "Footer", width = 36 },
 	[Enum.KeyCode.Space] = { text = "Space", width = 92 },
 	[Enum.KeyCode.LeftShift] = {
@@ -48,8 +45,8 @@ local StrictInterfaceResult = T.strictInterface({
 })
 
 local function getLabelWidthAndContent(Input, p1, TextThemeKey)
-	-- upvalues: Map (copy), Roact (copy), ImageSetLabel (copy), UserInputService (copy), TextService (copy), ThemedTextLabelModule (copy)
-	local Entry = Map[Input]
+	-- upvalues: config (copy), Roact (copy), ImageSetLabel (copy), UserInputService (copy), TextService (copy), ThemedTextLabelModule (copy)
+	local Entry = config[Input]
 	
 	if Entry and Entry.image then
 		return 36, (Roact.createElement(ImageSetLabel, {
@@ -75,7 +72,7 @@ local function getLabelWidthAndContent(Input, p1, TextThemeKey)
 		Width = 36
 	else
 		local v1 = p1.Font[FontKey]
-		Width = TextService:GetTextSize(Text, v1.RelativeSize * p1.Font.BaseSize, v1.Font, Vector2.new(math.huge, 36)).X + 28
+		Width = TextService:GetTextSize(Text, v1.RelativeSize * p1.Font.BaseSize, v1.Font, Vector2.new(1e999, 36)).X + 28
 	end
 	if Entry and Entry.alignment then
 		Alignment = Entry.alignment

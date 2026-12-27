@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
 local ReactModule = require(Parent.React)
 local View = require(Parent.Foundation).View
 local _ = require(Parent.AvatarExperienceCommon)
@@ -11,11 +8,11 @@ return function(Frame)
 	-- upvalues: ReactModule (copy), WearTimeListItemModule (copy), View (copy)
 	local Elements = {}
 	
-	for LayoutOrder, Option in Frame.options do
+	for LayoutOrder, option in Frame.options do
 		Elements["WearTimeListItem_" .. tostring(LayoutOrder)] = ReactModule.createElement(WearTimeListItemModule, {
-			days = Option.days,
-			price = Option.price,
-			isActive = Option.selected ~= nil and Option.selected,
+			days = option.days,
+			price = option.price,
+			isActive = option.selected ~= nil and option.selected,
 			onActivated = if Frame.onOptionActivated then function()
 				-- upvalues: Frame (copy), LayoutOrder (copy)
 				Frame.onOptionActivated(LayoutOrder)

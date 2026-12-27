@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
+﻿local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
 local Parent = UiShellEvents.Parent
 local LoggerModule = require(UiShellEvents.Logger)
 local TModule = require(Parent.t)
@@ -21,7 +18,7 @@ local StrictInterfaceResult = TModule.strictInterface({
 	l2b_session_tag = TModule.optional(TModule.string)
 })
 game:DefineFastInt("UiShellOrientationChangedThrottleHundredthsPercent", 10000)
-local Data = {
+local config = {
 	eventName = "uiShellOrientationChanged",
 	description = "Fired when device or app orientation changes on mobile.",
 	links = "",
@@ -31,14 +28,14 @@ local Data = {
 }
 
 return function(p1, EventContext, CustomFields)
-	-- upvalues: StrictInterfaceResult (copy), LoggerModule (copy), OrientationUseTelemetryService (copy), TelemetryService (copy), Data (copy)
+	-- upvalues: StrictInterfaceResult (copy), LoggerModule (copy), OrientationUseTelemetryService (copy), TelemetryService (copy), config (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(CustomFields)
 	
 	if not StrictInterfaceResultResult then
 		LoggerModule:error(StrictInterfaceResultResult2)
 	end
 	if OrientationUseTelemetryService and TelemetryService then
-		TelemetryService:LogEvent(Data, {
+		TelemetryService:LogEvent(config, {
 			eventContext = EventContext,
 			customFields = CustomFields,
 			standardizedFields = {
@@ -46,6 +43,8 @@ return function(p1, EventContext, CustomFields)
 				Enum.TelemetryStandardizedField.AddOsInfo
 			}
 		})
+		
+		return
 	else
 		p1:sendEventDeferred(EventContext, "uiShellOrientationChanged", CustomFields)
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local Components = Foundation.Components
@@ -26,7 +23,7 @@ local InputVariantModule = require(Foundation.Enums.InputVariant)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ChevronLargeUp = BuilderIconsModule.Icon.ChevronLargeUp
 local ChevronLargeDown = BuilderIconsModule.Icon.ChevronLargeDown
-local Data = {
+local config = {
 	isMenuOpen = false,
 	placeholder = "",
 	Selectable = true,
@@ -34,8 +31,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), ControlStateModule (copy), UseDropdownVariantsModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), GetInputTextSizeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), TextModule (copy), IconModule (copy), ChevronLargeUp (copy), ChevronLargeDown (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ControlStateModule (copy), UseDropdownVariantsModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), GetInputTextSizeModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), TextModule (copy), IconModule (copy), ChevronLargeUp (copy), ChevronLargeDown (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(ControlStateModule.Initialize)
 	local UseDropdownVariantsModuleResult = UseDropdownVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant, UseStateResult, WithDefaultsModuleResult.item == nil, WithDefaultsModuleResult.hasError or false, WithDefaultsModuleResult.isMenuOpen, UseStateResult == ControlStateModule.Hover)

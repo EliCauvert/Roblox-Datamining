@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local RoactUtilsModule = require(VirtualEvents.Parent.RoactUtils)
-local LuaSocialLibrariesDepsModule = require(VirtualEvents.Parent.LuaSocialLibrariesDeps)
 local UseLocalizationFunction = require(VirtualEvents.Parent.Localization).Hooks.useLocalization
-local GetDeepValueFunction = LuaSocialLibrariesDepsModule.SocialLibraries.config({}).Dictionary.getDeepValue
+local GetDeepValueFunction = require(VirtualEvents.Parent.LuaSocialLibrariesDeps).SocialLibraries.config({}).Dictionary.getDeepValue
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 
 return function(p1)

@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local ConstantsModule = require(Parent.Constants)
 local GetFFlagIBEnableCollectiblesSystemSupportModule = require(Parent.Flags.GetFFlagIBEnableCollectiblesSystemSupport)
-local Module = {
+local UtilityFunctionsModule = {
 	getBundleId = function(p1)
 		return if p1.parentBundleId == nil then nil else p1.parentBundleId
 	end,
@@ -15,11 +12,10 @@ local Module = {
 	hasLimitedQuantity = function(p1)
 		-- upvalues: GetFFlagIBEnableCollectiblesSystemSupportModule (copy)
 		if p1 then
-			local IsLimited = p1.isLimited
 			local IsLimitedUnique = if GetFFlagIBEnableCollectiblesSystemSupportModule() then p1.isLimitedUnique else nil
 			local CollectibleIsLimited = p1.collectibleIsLimited
 			
-			return IsLimited or (IsLimitedUnique or CollectibleIsLimited)
+			return p1.isLimited or (IsLimitedUnique or CollectibleIsLimited)
 		else
 			return nil
 		end
@@ -35,19 +31,19 @@ local Module = {
 	end
 }
 
-function Module.isUnlimitedCollectibleAsset(Asset, p1): boolean?
-	-- upvalues: Module (copy), ConstantsModule (copy)
+function UtilityFunctionsModule.isUnlimitedCollectibleAsset(Asset, p1): boolean?
+	-- upvalues: UtilityFunctionsModule (copy), ConstantsModule (copy)
 	if Asset and p1 then
 		local IsProductTypeMatch = p1.productType == ConstantsModule.ProductType.CollectibleItem
 		local IsAssetMatch = Asset == ConstantsModule.ItemType.Asset
 		
-		return not Module.hasLimitedQuantity(p1) and (IsProductTypeMatch and IsAssetMatch)
+		return not UtilityFunctionsModule.hasLimitedQuantity(p1) and (IsProductTypeMatch and IsAssetMatch)
 	else
 		return nil
 	end
 end
 
-function Module.isLimitedBundle(Bundle, p1): boolean?
+function UtilityFunctionsModule.isLimitedBundle(Bundle, p1): boolean?
 	-- upvalues: ConstantsModule (copy)
 	if Bundle and p1 then
 		local IsBundleMatch = Bundle == ConstantsModule.ItemType.Bundle
@@ -58,7 +54,7 @@ function Module.isLimitedBundle(Bundle, p1): boolean?
 	end
 end
 
-function Module.isUnlimitedCollectibleBundle(Bundle, p1): boolean?
+function UtilityFunctionsModule.isUnlimitedCollectibleBundle(Bundle, p1): boolean?
 	-- upvalues: ConstantsModule (copy)
 	if Bundle and p1 then
 		local IsProductTypeMatch = p1.productType == ConstantsModule.ProductType.CollectibleItem
@@ -70,15 +66,15 @@ function Module.isUnlimitedCollectibleBundle(Bundle, p1): boolean?
 	end
 end
 
-function Module.isLimitedCollectible(p1): boolean?
-	-- upvalues: Module (copy), ConstantsModule (copy)
+function UtilityFunctionsModule.isLimitedCollectible(p1): boolean?
+	-- upvalues: UtilityFunctionsModule (copy), ConstantsModule (copy)
 	if p1 then
 		local IsProductTypeMatch = p1.productType == ConstantsModule.ProductType.CollectibleItem
 		
-		return Module.hasLimitedQuantity(p1) and IsProductTypeMatch
+		return UtilityFunctionsModule.hasLimitedQuantity(p1) and IsProductTypeMatch
 	else
 		return nil
 	end
 end
 
-return Module
+return UtilityFunctionsModule

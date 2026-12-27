@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(Parent.DictationCore.Constants)
@@ -31,6 +28,7 @@ return function(p1)
 			if OnEmptyTranscriptFunction ~= nil then
 				OnEmptyTranscriptFunction()
 			end
+			return
 		else
 			if OnTranscriptFunction == nil or not OnTranscriptFunction(Text) then
 				local Text1: string = GetTextFunction()
@@ -52,6 +50,7 @@ return function(p1)
 					Telemetry.markDictatedText(JoinDictatedPhraseModuleResult, CountText, CountText1)
 					Telemetry.logTranscription("inserted", #Text)
 				end
+				return
 			elseif Telemetry ~= nil then
 				Telemetry.logTranscription("chip_picked", #Text)
 			end
@@ -68,7 +67,7 @@ return function(p1)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(0)
 	
-	local function setIsStarting(Current)
+	local function _(Current)
 		-- upvalues: UseRefResult2 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult1 (copy)
 		UseRefResult2.current += 1
 		UseRefResult.current = Current
@@ -108,12 +107,12 @@ return function(p1)
 	local OnNoSpeechFunction = p1.onNoSpeech
 	local MinRecordingSeconds = if FFlagBuildExperienceComposerDictationLongRecordingModule then p1.minRecordingSeconds or 0.8 else 0
 	
-	local function reportNoSpeech(Enabled) --[[ Line: 159 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p2)
 		-- upvalues: Telemetry (copy), OnNoSpeechFunction (copy)
 		if Telemetry ~= nil then
 			Telemetry.logTranscription("no_speech", 0)
 		end
-		if OnNoSpeechFunction ~= nil and not Enabled then
+		if OnNoSpeechFunction ~= nil and not p2 then
 			OnNoSpeechFunction()
 		end
 	end
@@ -170,7 +169,7 @@ return function(p1)
 			end
 		end,
 		onRecordingStop = function(_, p2, p3, _, Enabled)
-			-- upvalues: UseRefResult2 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult3 (copy), UseRefResult4 (copy), Telemetry (copy), UseRefResult6 (copy), UseRefResult7 (copy), DictationState (upval), OnNoSpeechFunction (copy), reportNoSpeech (copy)
+			-- upvalues: UseRefResult2 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult3 (copy), UseRefResult4 (copy), Telemetry (copy), UseRefResult6 (copy), UseRefResult7 (copy), DictationState (upval), OnNoSpeechFunction (copy)
 			UseRefResult2.current += 1
 			UseRefResult.current = false
 			UseStateResult2(false)
@@ -186,7 +185,13 @@ return function(p1)
 			
 			if not UseRefResult6.current and CurrentFunction ~= nil and CurrentFunction(false) == DictationState.Idle then
 				local IsEnabled = Enabled == true
-				reportNoSpeech(IsEnabled)
+				
+				if Telemetry ~= nil then
+					Telemetry.logTranscription("no_speech", 0)
+				end
+				if OnNoSpeechFunction ~= nil and not IsEnabled then
+					OnNoSpeechFunction()
+				end
 			end
 		end,
 		onNoSpeech = if FFlagBuildExperienceComposerDictationLongRecordingModule then function()

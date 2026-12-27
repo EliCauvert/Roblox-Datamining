@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local MemoFunction = ReactModule.memo
 local UseCallbackFunction = ReactModule.useCallback
 local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local BidirectionalFlatList = require(Parent.VirtualizedList).BidirectionalFlatList
 local PendingShimmerBubbleModule = require(script.Parent.PendingShimmerBubble)
-local Config = {
+local config = {
 	minTransparency = 0.5,
 	maxTransparency = 0.9,
 	itemList = {
@@ -90,9 +86,9 @@ local Config = {
 	size = UDim2.new(1, 0, 1, 0)
 }
 
-return MemoFunction(function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseStyleFunction (copy), UseCallbackFunction (copy), ReactModule (copy), PendingShimmerBubbleModule (copy), BidirectionalFlatList (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+return ReactModule.memo(function(p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseCallbackFunction (copy), ReactModule (copy), PendingShimmerBubbleModule (copy), BidirectionalFlatList (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
 	

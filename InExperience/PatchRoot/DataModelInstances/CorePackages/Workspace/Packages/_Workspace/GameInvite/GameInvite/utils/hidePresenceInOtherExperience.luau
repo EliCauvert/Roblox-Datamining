@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("GameInvite").Parent
+﻿local Parent = script:FindFirstAncestor("GameInvite").Parent
 local _ = require(Parent.FriendsMenu)
 local UserModel = require(Parent.UserLib).Models.UserModel
 
-local function isFriendInCurrentExperience(p1, p2): boolean --[[ Line: 9 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2): boolean
 	-- upvalues: UserModel (copy)
 	if p2 == "" or p2 == "0" then
 		return false
@@ -17,15 +14,21 @@ local function isFriendInCurrentExperience(p1, p2): boolean --[[ Line: 9 | Recov
 end
 
 return function(List, p1)
-	-- upvalues: UserModel (copy), isFriendInCurrentExperience (copy)
+	-- upvalues: UserModel (copy)
 	local Buffer = table.create(#List)
 	
-	for _, Value in List do
-		local IsFriendInCurrentExperience: boolean = isFriendInCurrentExperience(Value, p1)
-		if IsFriendInCurrentExperience then
-			table.insert(Buffer, Value)
+	for _, value in List do
+		local v1 = nil
+		if p1 == "" or p1 == "0" then
+			v1 = false
 		else
-			local Copy = table.clone(Value)
+			local Text = if value.universeId == nil then nil else tostring(value.universeId)
+			v1 = value.presence == UserModel.PresenceType.IN_GAME and Text == p1
+		end
+		if v1 then
+			table.insert(Buffer, value)
+		else
+			local Copy = table.clone(value)
 			Copy.presence = UserModel.PresenceType.OFFLINE
 			Copy.lastLocation = ""
 			table.insert(Buffer, Copy)

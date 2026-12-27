@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local UserSearch = script:FindFirstAncestor("UserSearch")
+﻿local UserSearch = script:FindFirstAncestor("UserSearch")
 local Parent = UserSearch.Parent
 local ReactModule = require(Parent.React)
 local GameJoinCardModule = require(Parent.GameJoinCard)
@@ -10,10 +7,9 @@ local Enums = require(Parent.FriendsNetworking).Enums
 local PlayerContextualMenuModule = require(Parent.PlayerContextualMenu)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local RoactUtilsModule = require(Parent.RoactUtils)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local SocialCommonModule = require(Parent.SocialCommon)
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
-local FFlagSocialPlayIarcRatingLogo = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo
+local FFlagSocialPlayIarcRatingLogo = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo
 local _ = require(UserSearch.Common.LocalTypes)
 local PresenceHelpersModule = require(UserSearch.Utils.PresenceHelpers)
 local ToJoinCardPresenceModule = require(UserSearch.Utils.toJoinCardPresence)
@@ -113,6 +109,8 @@ return function(p1)
 					robloxFriendshipStatus = Enum.FriendStatus.Friend,
 					friendshipOriginSourceType = Enums.FriendshipOriginSourceType.PlayerSearch.rawValue()
 				}))
+				
+				return
 			else
 				UseStateResult2(function(p2): boolean
 					return not p2

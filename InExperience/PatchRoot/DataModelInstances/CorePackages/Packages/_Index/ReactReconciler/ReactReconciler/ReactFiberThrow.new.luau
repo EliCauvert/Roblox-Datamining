@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Object = require(Parent.LuauPolyfill).Object
 local Console = require(Parent.Shared).console
@@ -152,22 +149,22 @@ end
 local function attachPingListener(p1, Promise, Lanes)
 	-- upvalues: v38 (copy)
 	local PingCache = p1.pingCache
-	local T = nil
+	local t = nil
 	
 	if PingCache == nil then
-		T = {}
-		p1.pingCache = { [Promise] = T }
+		t = {}
+		p1.pingCache = { [Promise] = t }
 		local _ = p1.pingCache
 	else
-		T = PingCache[Promise]
+		t = PingCache[Promise]
 		
-		if T == nil then
-			T = {}
-			PingCache[Promise] = T
+		if t == nil then
+			t = {}
+			PingCache[Promise] = t
 		end
 	end
-	if not T[Lanes] then
-		T[Lanes] = true
+	if not t[Lanes] then
+		t[Lanes] = true
 		
 		local function v51()
 			-- upvalues: v38 (upval), p1 (copy), Promise (copy), Lanes (copy)
@@ -210,38 +207,37 @@ function throwException(p1, Return, p2, p3: string, Lanes, p4, Callback: () -> (
 				Return2 = Return2.return_
 				continue
 			end
-			local UpdateQueue = Return2.updateQueue
-			
-			if UpdateQueue == nil then
-				Return2.updateQueue = { [Promise] = true }
-			else
-				UpdateQueue[Promise] = true
-			end
-			if bit32.band(Return2.mode, BlockingMode) ~= NoMode then
-				attachPingListener(p1, Promise, Lanes)
-				Return2.flags = bit32.bor(Return2.flags, ShouldCapture)
-				Return2.lanes = Lanes
-				
-				return
-			end
-			Return2.flags = bit32.bor(Return2.flags, DidCapture)
-			p2.flags = bit32.bor(p2.flags, ForceUpdateForLegacySuspense)
-			p2.flags = bit32.band(p2.flags, (bit32.bnot((bit32.bor(LifecycleEffectMask, Incomplete)))))
-			
-			if p2.tag == ClassComponent then
-				if p2.alternate == nil then
-					p2.tag = IncompleteClassComponent
-				else
-					local Update = CreateUpdateFunction(NoTimestamp, SyncLane)
-					Update.tag = ForceUpdate
-					EnqueueUpdateFunction(p2, Update)
-				end
-			end
-			p2.lanes = MergeLanesFunction(p2.lanes, SyncLane)
+		until Return2 == nil
+		local UpdateQueue = Return2.updateQueue
+		
+		if UpdateQueue == nil then
+			Return2.updateQueue = { [Promise] = true }
+		else
+			UpdateQueue[Promise] = true
+		end
+		if bit32.band(Return2.mode, BlockingMode) ~= NoMode then
+			attachPingListener(p1, Promise, Lanes)
+			Return2.flags = bit32.bor(Return2.flags, ShouldCapture)
+			Return2.lanes = Lanes
 			
 			return
-		until Return2 == nil
-		p3 = (GetComponentNameFunction(p2.type) or "A React component") .. " suspended while rendering, but no fallback UI was specified.\n" .. "\n" .. "Add a <Suspense fallback=...> component higher in the tree to " .. "provide a loading indicator or placeholder to display."
+		end
+		Return2.flags = bit32.bor(Return2.flags, DidCapture)
+		p2.flags = bit32.bor(p2.flags, ForceUpdateForLegacySuspense)
+		p2.flags = bit32.band(p2.flags, (bit32.bnot((bit32.bor(LifecycleEffectMask, Incomplete)))))
+		
+		if p2.tag == ClassComponent then
+			if p2.alternate == nil then
+				p2.tag = IncompleteClassComponent
+			else
+				local Update = CreateUpdateFunction(NoTimestamp, SyncLane)
+				Update.tag = ForceUpdate
+				EnqueueUpdateFunction(p2, Update)
+			end
+		end
+		p2.lanes = MergeLanesFunction(p2.lanes, SyncLane)
+		
+		return
 	end
 	Callback()
 	local CapturedValue = CreateCapturedValueFunction(p3, p2)

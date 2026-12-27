@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
@@ -17,15 +14,15 @@ local PaginationSlotsUtilsModule = require(script.Parent.Parent.paginationSlotsU
 local PaginationUtilsModule = require(script.Parent.Parent.paginationUtils)
 local UsePaginationAnimatedHighlightModule = require(script.Parent.Parent.usePaginationAnimatedHighlight)
 local UsePaginationNavModule = require(script.Parent.Parent.usePaginationNav)
-local Data = {
+local config = {
 	hasFirstLastButtons = false,
 	testId = "--foundation-pagination",
 	size = PaginationSizeModule.Medium
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), PaginationSlotsUtilsModule (copy), UsePaginationNavModule (copy), UsePaginationAnimatedHighlightModule (copy), PaginationSizeModule (copy), ChipSizeModule (copy), UseChipVariantsModule (copy), ChipVariantModule (copy), EllipsisModule (copy), PageNumberSlotModule (copy), ViewModule (copy), PaginationUtilsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), PaginationSlotsUtilsModule (copy), UsePaginationNavModule (copy), UsePaginationAnimatedHighlightModule (copy), PaginationSizeModule (copy), ChipSizeModule (copy), UseChipVariantsModule (copy), ChipVariantModule (copy), EllipsisModule (copy), PageNumberSlotModule (copy), ViewModule (copy), PaginationUtilsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local Size = WithDefaultsModuleResult.size
 	local UseTokensModuleResult = UseTokensModule()
 	local IsPageBelow = WithDefaultsModuleResult.page <= 1
@@ -58,9 +55,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		-- upvalues: UseMemoResult (copy), PaginationSlotsUtilsModule (upval), UsePaginationNavModuleResult (copy)
 		local Refs = {}
 		
-		for _, Value in UseMemoResult do
-			if Value ~= "ellipsis" then
-				local PageSlotId = PaginationSlotsUtilsModule.getPageSlotId(Value)
+		for _, value in UseMemoResult do
+			if value ~= "ellipsis" then
+				local PageSlotId = PaginationSlotsUtilsModule.getPageSlotId(value)
 				Refs[PageSlotId] = UsePaginationNavModuleResult.selection.getSlotBindings(PageSlotId).ref
 			end
 		end
@@ -69,54 +66,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	local PageSlotId = PaginationSlotsUtilsModule.getPageSlotId(WithDefaultsModuleResult.page)
 	local UsePaginationAnimatedHighlightModuleResult = UsePaginationAnimatedHighlightModule(PageSlotId, UseRefResult, UseMemoResult1, Size, UseMemoResult)
 	local UseChipVariantsModuleResult = UseChipVariantsModule(UseTokensModuleResult, if Size == PaginationSizeModule.Small then ChipSizeModule.Small else ChipSizeModule.Medium, ChipVariantModule.Utility, true, false, false)
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult (copy), ReactModule (upval), EllipsisModule (upval), Size (copy), WithDefaultsModuleResult (copy), PaginationSlotsUtilsModule (upval), UsePaginationNavModuleResult (copy), PageNumberSlotModule (upval)
-		local Elements = {}
-		
-		for LayoutOrder, Page in UseMemoResult do
-			if Page == "ellipsis" then
-				Elements[if LayoutOrder == 2 then "ellipsis-leading" else "ellipsis-trailing"] = ReactModule.createElement(EllipsisModule, {
-					slotSize = Size,
-					LayoutOrder = LayoutOrder,
-					testId = `{WithDefaultsModuleResult.testId}--ellipsis-{LayoutOrder}`
-				})
-			else
-				local PageSlotId = PaginationSlotsUtilsModule.getPageSlotId(Page)
-				local SlotBindings = UsePaginationNavModuleResult.selection.getSlotBindings(PageSlotId)
-				Elements[`Page-{Page}`] = ReactModule.createElement(PageNumberSlotModule, {
-					slotSize = Size,
-					isChecked = Page == WithDefaultsModuleResult.page,
-					LayoutOrder = LayoutOrder,
-					onPageActivated = WithDefaultsModuleResult.onActivated,
-					page = Page,
-					testId = `{WithDefaultsModuleResult.testId}--page-{Page}`,
-					ref = UsePaginationNavModuleResult.selection.getSlotRef(PageSlotId),
-					Selectable = SlotBindings.Selectable,
-					NextSelectionLeft = SlotBindings.NextSelectionLeft,
-					NextSelectionRight = SlotBindings.NextSelectionRight,
-					NextSelectionUp = SlotBindings.NextSelectionUp,
-					NextSelectionDown = SlotBindings.NextSelectionDown
-				})
-			end
-		end
-		return Elements
-	end, {
-		UseMemoResult, WithDefaultsModuleResult.page, Size,
-		WithDefaultsModuleResult.testId, WithDefaultsModuleResult.onActivated,
-		UsePaginationNavModuleResult.selection
-	})
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult1 (copy), PageSlotId (copy), UseRefResult (copy), UsePaginationAnimatedHighlightModuleResult (copy)
-		local UseMemoResultEntry = UseMemoResult1[PageSlotId]
-		
-		if UseMemoResultEntry and UseMemoResultEntry.current and UseRefResult.current then
-			UsePaginationAnimatedHighlightModuleResult.updateHighlight(UseMemoResultEntry, true)
-		end
-	end, {
-		PageSlotId,
-		UseMemoResult1,
-		UsePaginationAnimatedHighlightModuleResult.updateHighlight
-	})
 	
 	return UsePaginationNavModuleResult.createLayout(ReactModule.createElement(ViewModule, {
 		LayoutOrder = 2,
@@ -146,7 +95,53 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			tag = "row gap-xsmall auto-xy",
 			LayoutOrder = 1,
 			ZIndex = 2,
-			onAbsoluteSizeChanged = UseResult
-		}, UseMemoResult2)
+			onAbsoluteSizeChanged = ReactModule.useCallback(function()
+				-- upvalues: UseMemoResult1 (copy), PageSlotId (copy), UseRefResult (copy), UsePaginationAnimatedHighlightModuleResult (copy)
+				local UseMemoResultEntry = UseMemoResult1[PageSlotId]
+				
+				if UseMemoResultEntry and UseMemoResultEntry.current and UseRefResult.current then
+					UsePaginationAnimatedHighlightModuleResult.updateHighlight(UseMemoResultEntry, true)
+				end
+			end, {
+				PageSlotId,
+				UseMemoResult1,
+				UsePaginationAnimatedHighlightModuleResult.updateHighlight
+			})
+		}, (ReactModule.useMemo(function()
+			-- upvalues: UseMemoResult (copy), ReactModule (upval), EllipsisModule (upval), Size (copy), WithDefaultsModuleResult (copy), PaginationSlotsUtilsModule (upval), UsePaginationNavModuleResult (copy), PageNumberSlotModule (upval)
+			local Elements = {}
+			
+			for LayoutOrder, Page in UseMemoResult do
+				if Page == "ellipsis" then
+					Elements[if LayoutOrder == 2 then "ellipsis-leading" else "ellipsis-trailing"] = ReactModule.createElement(EllipsisModule, {
+						slotSize = Size,
+						LayoutOrder = LayoutOrder,
+						testId = `{WithDefaultsModuleResult.testId}--ellipsis-{LayoutOrder}`
+					})
+				else
+					local PageSlotId = PaginationSlotsUtilsModule.getPageSlotId(Page)
+					local SlotBindings = UsePaginationNavModuleResult.selection.getSlotBindings(PageSlotId)
+					Elements[`Page-{Page}`] = ReactModule.createElement(PageNumberSlotModule, {
+						slotSize = Size,
+						isChecked = Page == WithDefaultsModuleResult.page,
+						LayoutOrder = LayoutOrder,
+						onPageActivated = WithDefaultsModuleResult.onActivated,
+						page = Page,
+						testId = `{WithDefaultsModuleResult.testId}--page-{Page}`,
+						ref = UsePaginationNavModuleResult.selection.getSlotRef(PageSlotId),
+						Selectable = SlotBindings.Selectable,
+						NextSelectionLeft = SlotBindings.NextSelectionLeft,
+						NextSelectionRight = SlotBindings.NextSelectionRight,
+						NextSelectionUp = SlotBindings.NextSelectionUp,
+						NextSelectionDown = SlotBindings.NextSelectionDown
+					})
+				end
+			end
+			return Elements
+		end, {
+			UseMemoResult, WithDefaultsModuleResult.page, Size,
+			WithDefaultsModuleResult.testId, WithDefaultsModuleResult.onActivated,
+			UsePaginationNavModuleResult.selection
+		})))
 	}), nil)
 end))

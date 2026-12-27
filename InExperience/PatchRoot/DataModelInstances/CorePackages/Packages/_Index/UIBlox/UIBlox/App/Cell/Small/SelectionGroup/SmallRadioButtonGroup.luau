@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -12,13 +9,12 @@ local CursorTypeModule = require(Parent.SelectionCursor.CursorType)
 local UseCursorByTypeModule = require(Parent.SelectionCursor.useCursorByType)
 local SmallRadioButtonCellModule = require(Parent1.App.Cell.Small.SelectionGroup.SmallRadioButtonCell)
 local SmallRadioButtonGroup = RoactModule.PureComponent:extend("SmallRadioButtonGroup")
-local StrictInterfaceResult = TModule.strictInterface({
-	text = TModule.string,
-	id = TModule.string,
-	isDisabled = TModule.optional(TModule.boolean)
-})
 SmallRadioButtonGroup.validateProps = TModule.strictInterface({
-	items = TModule.optional(TModule.array(TModule.tuple(StrictInterfaceResult))),
+	items = TModule.optional(TModule.array(TModule.tuple((TModule.strictInterface({
+		text = TModule.string,
+		id = TModule.string,
+		isDisabled = TModule.optional(TModule.boolean)
+	}))))),
 	selectedValue = TModule.optional(TModule.string),
 	cursor = TModule.optional(TModule.table),
 	onActivated = TModule.callback,
@@ -58,7 +54,7 @@ end
 function SmallRadioButtonGroup.render(p1)
 	-- upvalues: RoactModule (copy), RoactGamepadModule (copy)
 	assert(p1.validateProps(p1.props))
-	local Data = {
+	local config = {
 		layout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, 1)
@@ -66,16 +62,16 @@ function SmallRadioButtonGroup.render(p1)
 	}
 	local IsRoactGamepadEnabled = p1.props.isRoactGamepadEnabled
 	
-	for i, Item in ipairs(p1.props.items) do
+	for i, item in ipairs(p1.props.items) do
 		if not IsRoactGamepadEnabled then
 			p1.gamepadRefs[i] = p1.gamepadRefs[i] or RoactModule.createRef()
 		end
-		Data["smallRadioButtonCell" .. Item.id] = p1:renderButtonCell(Item, i, IsRoactGamepadEnabled)
+		config["smallRadioButtonCell" .. item.id] = p1:renderButtonCell(item, i, IsRoactGamepadEnabled)
 	end
-	local Enabled: boolean = IsRoactGamepadEnabled and (p1.props.items and #p1.props.items > 0)
+	local v1: boolean = IsRoactGamepadEnabled and (p1.props.items and #p1.props.items > 0)
 	
-	return RoactModule.createElement(if Enabled then RoactGamepadModule.Focusable.Frame else "Frame", {
-		defaultChild = if Enabled then p1.gamepadRefs[1] else nil,
+	return RoactModule.createElement(if v1 then RoactGamepadModule.Focusable.Frame else "Frame", {
+		defaultChild = if v1 then p1.gamepadRefs[1] else nil,
 		Size = UDim2.new(1, 0, 1, 0),
 		BackgroundTransparency = 1,
 		LayoutOrder = p1.props.layoutOrder,
@@ -84,7 +80,7 @@ function SmallRadioButtonGroup.render(p1)
 		NextSelectionDown = p1.props.NextSelectionDown,
 		NextSelectionUp = p1.props.NextSelectionUp,
 		[RoactModule.Ref] = p1.props.frameRef
-	}, Data)
+	}, config)
 end
 
 return RoactModule.forwardRef(function(p2, FrameRef)

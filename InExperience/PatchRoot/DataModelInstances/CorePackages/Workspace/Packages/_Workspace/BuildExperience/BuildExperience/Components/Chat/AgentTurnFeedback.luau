@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
-local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -23,7 +19,7 @@ local AgentRollbackSnackbarModule = require(BuildExperience.Components.VersionHi
 local RestoreVersionDialogModule = require(BuildExperience.Components.VersionHistory.RestoreVersionDialog)
 local GetAgentRollbackRequestStoreModule = require(BuildExperience.Stores.GetAgentRollbackRequestStore)
 local GetPlaytestLoadingStoreModule = require(Parent.BuildExperiencePlaytestLaunch.GetPlaytestLoadingStore)
-local IconName = FoundationModule.Enums.IconName
+local IconName = require(Parent.Foundation).Enums.IconName
 local FFlagEnableTeamTestLua = SharedFlagsModule.FFlagEnableTeamTestLua
 local Signal = SignalsModule.createSignal(false)
 
@@ -122,60 +118,60 @@ return function(Frame)
 		if p1.action == FeedbackActionModule.COPY then
 			UseAgentMessageCopyResult2()
 			SendAgentTurnFeedbackModule(p1.action, TurnFeedbackIds)
+			
+			return
 		else
 			UseStateResult2_2(p1.action)
 			SendAgentTurnFeedbackModule(p1.action, TurnFeedbackIds)
 		end
 	end, { TurnFeedbackIds, UseAgentMessageCopyResult2 })
 	
-	if TurnFeedbackIds == nil or TurnFeedbackIds.sequenceId == nil then
-		return nil
-	else
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			Feedback = ReactModule.createElement(UserFeedbackModule, {
-				layoutOrder = Frame.LayoutOrder,
-				icons = FeedbackIconsModule.getFeedbackIcons({
-					includeCopy = Frame.messageText ~= nil and Frame.messageText ~= "",
-					copyIconName = UseAgentMessageCopyResult,
-					copyTestId = `{Frame.testId}-copy`,
-					includeRevert = FeedbackIconsModule.canRevert(TurnFeedbackIds),
-					isRevertDisabled = UseSignalStateResult or (UseSignalStateResult1 or NoCanEditOnBuild),
-					isRatingDisabled = NoCanEditOnBuild
-				}),
-				onActivated = UseResult2,
-				selectedAction = UseStateResult3,
-				testId = Frame.testId
+	return if TurnFeedbackIds == nil or TurnFeedbackIds.sequenceId == nil then nil else ReactModule.createElement(ReactModule.Fragment, nil, {
+		Feedback = ReactModule.createElement(UserFeedbackModule, {
+			layoutOrder = Frame.LayoutOrder,
+			icons = FeedbackIconsModule.getFeedbackIcons({
+				includeCopy = Frame.messageText ~= nil and Frame.messageText ~= "",
+				copyIconName = UseAgentMessageCopyResult,
+				copyTestId = `{Frame.testId}-copy`,
+				includeRevert = FeedbackIconsModule.canRevert(TurnFeedbackIds),
+				isRevertDisabled = UseSignalStateResult or (UseSignalStateResult1 or NoCanEditOnBuild),
+				isRatingDisabled = NoCanEditOnBuild
 			}),
-			RevertSnackbar = if UseStateResult4 == "" then nil else ReactModule.createElement(AgentRollbackSnackbarModule, { title = UseStateResult4, onClose = UseResult1 }),
-			RevertDialog = if UseStateResult and RollbackTargetVersionNumber ~= nil then ReactModule.createElement(RestoreVersionDialogModule, {
-				isOpen = true,
-				isLoading = UseStateResult1,
-				title = RevertConfirmationTitle,
-				description = RevertConfirmationDescription,
-				onRestore = function()
-					-- upvalues: UseResult (copy), Signal1 (copy), UseStateResult2_2 (copy), FeedbackActionModule (upval), SendAgentTurnFeedbackModule (upval), TurnFeedbackIds (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), FeedbackIconsModule (upval), UseStateResult2 (copy), RevertFailure (ref)
-					if UseResult(false) then return end
-					if not Signal1(false) then
-						UseStateResult2_2(FeedbackActionModule.REVERT)
-						SendAgentTurnFeedbackModule(FeedbackActionModule.REVERT, TurnFeedbackIds)
-						UseStateResult2_1(true)
-						UseStateResult2_3("")
-						FeedbackIconsModule.requestAgentRollback(TurnFeedbackIds):andThen(function()
-							-- upvalues: UseStateResult2_1 (upval), UseStateResult2 (upval)
-							UseStateResult2_1(false)
-							UseStateResult2(false)
-						end):catch(function()
-							-- upvalues: UseStateResult2_1 (upval), UseStateResult2_3 (upval), RevertFailure (upval)
-							UseStateResult2_1(false)
-							UseStateResult2_3(RevertFailure)
-						end)
-					end
-				end,
-				onCancel = function()
-					-- upvalues: UseStateResult2 (copy)
-					UseStateResult2(false)
+			onActivated = UseResult2,
+			selectedAction = UseStateResult3,
+			testId = Frame.testId
+		}),
+		RevertSnackbar = if UseStateResult4 == "" then nil else ReactModule.createElement(AgentRollbackSnackbarModule, { title = UseStateResult4, onClose = UseResult1 }),
+		RevertDialog = if UseStateResult and RollbackTargetVersionNumber ~= nil then ReactModule.createElement(RestoreVersionDialogModule, {
+			isOpen = true,
+			isLoading = UseStateResult1,
+			title = RevertConfirmationTitle,
+			description = RevertConfirmationDescription,
+			onRestore = function()
+				-- upvalues: UseResult (copy), Signal1 (copy), UseStateResult2_2 (copy), FeedbackActionModule (upval), SendAgentTurnFeedbackModule (upval), TurnFeedbackIds (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), FeedbackIconsModule (upval), UseStateResult2 (copy), RevertFailure (ref)
+				if UseResult(false) then return end
+				if not Signal1(false) then
+					UseStateResult2_2(FeedbackActionModule.REVERT)
+					SendAgentTurnFeedbackModule(FeedbackActionModule.REVERT, TurnFeedbackIds)
+					UseStateResult2_1(true)
+					UseStateResult2_3("")
+					FeedbackIconsModule.requestAgentRollback(TurnFeedbackIds):andThen(function()
+						-- upvalues: UseStateResult2_1 (upval), UseStateResult2 (upval)
+						UseStateResult2_1(false)
+						UseStateResult2(false)
+					end):catch(function()
+						-- upvalues: UseStateResult2_1 (upval), UseStateResult2_3 (upval), RevertFailure (upval)
+						UseStateResult2_1(false)
+						UseStateResult2_3(RevertFailure)
+					end)
+					
+					return
 				end
-			}) else nil
-		})
-	end
+			end,
+			onCancel = function()
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(false)
+			end
+		}) else nil
+	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -27,10 +24,6 @@ return function(p1)
 			AuthModalShownFunction(EntryPointEventCtx or "", nil, "userMismatch")
 		end
 	end, { EntryPointEventCtx })
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: Navigation (copy)
-		Navigation.goBack()
-	end, { Navigation })
 	
 	return ReactModule.createElement(Dialog.Root, { size = DialogSize.Medium }, {
 		Title = ReactModule.createElement(Dialog.Title, {
@@ -47,7 +40,10 @@ return function(p1)
 				{
 					text = AmpErrorScreenUserMismatchTitle.ok,
 					variant = ButtonVariant.Emphasis,
-					onActivated = UseResult
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: Navigation (copy)
+						Navigation.goBack()
+					end, { Navigation })
 				}
 			}
 		})

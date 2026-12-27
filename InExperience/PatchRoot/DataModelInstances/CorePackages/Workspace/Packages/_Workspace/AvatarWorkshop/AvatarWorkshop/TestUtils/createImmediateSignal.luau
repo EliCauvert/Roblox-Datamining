@@ -1,42 +1,39 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-return function()
+﻿return function()
 	local Tbl = {}
-	local CurrentThreads = {}
+	local List = {}
 	
 	return {
 		Event = {
 			Connect = function(_, p1)
 				-- upvalues: Tbl (copy)
-				local T = {}
+				local t = {}
 				
-				function T.Disconnect()
-					-- upvalues: Tbl (upval), T (copy)
-					Tbl[T] = nil
+				function t.Disconnect()
+					-- upvalues: Tbl (upval), t (copy)
+					Tbl[t] = nil
 				end
 				
-				Tbl[T] = p1
+				Tbl[t] = p1
 				
-				return T
+				return t
 			end,
 			Wait = function()
-				-- upvalues: CurrentThreads (ref)
-				table.insert(CurrentThreads, coroutine.running())
+				-- upvalues: List (ref)
+				table.insert(List, coroutine.running())
 				
 				return coroutine.yield()
 			end
 		},
 		Fire = function(_, ...)
-			-- upvalues: Tbl (copy), CurrentThreads (ref)
-			for _, Value in table.clone(Tbl) do
-				task.spawn(Value, ...)
+			-- upvalues: Tbl (copy), List (ref)
+			for _, value in table.clone(Tbl) do
+				task.spawn(value, ...)
 			end
-			local Callbacks = CurrentThreads
-			CurrentThreads = {}
+			local Callbacks = List
+			List = {}
 			
-			for _, Callback in Callbacks do
-				task.spawn(Callback, ...)
+			for _, callback in Callbacks do
+				task.spawn(callback, ...)
 			end
 		end
 	}

@@ -1,34 +1,30 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
-local ConstantsModule = require(InExperienceShop.Constants)
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local _ = require(InExperienceShop.Types)
-local RobuxCategoryName = ConstantsModule.ROBUX_CATEGORY_NAME
+local ROBUXCATEGORYNAME = require(InExperienceShop.Constants).ROBUX_CATEGORY_NAME
 
-local function isRobuxNamed(p1): boolean --[[ Line: 12 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: RobuxCategoryName (copy)
-	return p1.name == RobuxCategoryName
+local function _(p1): boolean
+	-- upvalues: ROBUXCATEGORYNAME (copy)
+	return p1.name == ROBUXCATEGORYNAME
 end
 
-local function findRobux(List)
-	-- upvalues: RobuxCategoryName (copy), isRobuxNamed (copy)
-	for _, Value in ipairs(List) do
-		if isRobuxNamed(Value) then
-			return Value
+local _ = function(List)
+	-- upvalues: ROBUXCATEGORYNAME (copy)
+	for _, value in ipairs(List) do
+		if value.name == ROBUXCATEGORYNAME then
+			return value
 		end
 	end
 	return nil
 end
 
 local function replaceOrRemoveRobux(List, p1)
-	-- upvalues: RobuxCategoryName (copy)
+	-- upvalues: ROBUXCATEGORYNAME (copy)
 	local Buffer = table.create(#List)
 	local Flag = false
 	
-	for _, Value in ipairs(List) do
-		if Value.name ~= RobuxCategoryName then
-			table.insert(Buffer, Value)
+	for _, value in ipairs(List) do
+		if value.name ~= ROBUXCATEGORYNAME then
+			table.insert(Buffer, value)
 			continue
 		end
 		if p1 ~= nil then
@@ -43,12 +39,12 @@ local function replaceOrRemoveRobux(List, p1)
 end
 
 return function(p2, p3, p4)
-	-- upvalues: RobuxCategoryName (copy), replaceOrRemoveRobux (copy), isRobuxNamed (copy)
+	-- upvalues: ROBUXCATEGORYNAME (copy), replaceOrRemoveRobux (copy)
 	local v1 = nil
 	
-	for _, Section in ipairs(p4.sections) do
-		if isRobuxNamed(Section) then
-			v1 = Section
+	for _, section in ipairs(p4.sections) do
+		if section.name == ROBUXCATEGORYNAME then
+			v1 = section
 			break
 		end
 	end
@@ -58,9 +54,9 @@ return function(p2, p3, p4)
 	else
 		v2 = nil
 		
-		for _, Category in ipairs(p4.categories) do
-			if isRobuxNamed(Category) then
-				v2 = Category
+		for _, category in ipairs(p4.categories) do
+			if category.name == ROBUXCATEGORYNAME then
+				v2 = category
 				break
 			end
 		end

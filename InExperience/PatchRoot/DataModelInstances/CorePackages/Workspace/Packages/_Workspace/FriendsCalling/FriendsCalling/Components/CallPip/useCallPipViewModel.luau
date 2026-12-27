@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
 local Parent = FriendsCalling.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -21,7 +18,7 @@ local FriendsCallingParticipantStatus = Enum.FriendsCallingParticipantStatus
 local FriendsCallingPhase = Enum.FriendsCallingPhase
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 
-local function isBeingRung(p1): boolean --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: FriendsCallingParticipantStatus (copy)
 	return p1.status == FriendsCallingParticipantStatus.Ringing
 end
@@ -43,35 +40,35 @@ local function toCard(p1, Card, p2)
 end
 
 local function toCards(p1, p2)
-	-- upvalues: GetLocalUserIdModule (copy), toCard (copy), FriendsCallingParticipantStatus (copy), isBeingRung (copy)
+	-- upvalues: GetLocalUserIdModule (copy), toCard (copy), FriendsCallingParticipantStatus (copy)
 	local LocalUserIdModule = GetLocalUserIdModule()
 	local List = {}
 	local List1 = {}
 	
-	for _, Participant in p1.participants do
-		if Participant.userId ~= LocalUserIdModule then
-			local Card = toCard(p1, Participant, p2)
+	for _, participant in p1.participants do
+		if participant.userId ~= LocalUserIdModule then
+			local Card = toCard(p1, participant, p2)
 			
-			if isBeingRung(Participant) then
+			if participant.status == FriendsCallingParticipantStatus.Ringing then
 				table.insert(List, Card)
 			else
 				table.insert(List1, Card)
 			end
 		end
 	end
-	for _, Value in List1 do
-		table.insert(List, Value)
+	for _, value in List1 do
+		table.insert(List, value)
 	end
 	return List
 end
 
-local function getSelfParticipant(p3)
+local _ = function(p3)
 	-- upvalues: GetLocalUserIdModule (copy)
 	local LocalUserIdModule = GetLocalUserIdModule()
 	
-	for _, Participant in p3.participants do
-		if Participant.userId == LocalUserIdModule then
-			return Participant
+	for _, participant in p3.participants do
+		if participant.userId == LocalUserIdModule then
+			return participant
 		end
 	end
 	return nil
@@ -92,8 +89,8 @@ return function(p4)
 			-- upvalues: NamesByUserIds (copy)
 			local CombinedNames = {}
 			
-			for _, Entry in NamesByUserIds(p5).data do
-				CombinedNames[Entry.userId] = Entry.names.getCombinedName(p5)
+			for _, entry in NamesByUserIds(p5).data do
+				CombinedNames[entry.userId] = entry.names.getCombinedName(p5)
 			end
 			return CombinedNames
 		end)
@@ -126,6 +123,8 @@ return function(p4)
 			-- upvalues: UseStateResult1 (copy), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy)
 			if UseStateResult1 ~= nil then
 				LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.PipConnected, FriendsCallingTelemetryEventTypeModule.CheckPoint, CallId, { connectedAt = UseStateResult1 })
+				
+				return
 			end
 		end, { CallId, UseStateResult1 })
 		Expand = ReactModule.useCallback(function()
@@ -139,7 +138,7 @@ return function(p4)
 			FriendsCallingStoreModule.collapse()
 		end, { CallId, FriendsCallingStoreModule.collapse })
 	end
-	local Data = {
+	local config = {
 		isExpanded = UseSignalStateResult,
 		onExpand = Expand,
 		onCollapse = Collapse,
@@ -150,13 +149,13 @@ return function(p4)
 	local LocalUserIdModule = GetLocalUserIdModule()
 	local SelfParticipant = nil
 	
-	for _, Participant in p4.participants do
-		if Participant.userId == LocalUserIdModule then
-			SelfParticipant = Participant
+	for _, participant in p4.participants do
+		if participant.userId == LocalUserIdModule then
+			SelfParticipant = participant
 			break
 		end
 	end
-	Data.selfParticipant = SelfParticipant
+	config.selfParticipant = SelfParticipant
 	
-	return Data
+	return config
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
@@ -62,13 +59,7 @@ return {
 		end
 		local Title1 = if Title == LocalizationStringsModule.CHAT_TOOL then p4 else Title
 		
-		if p2.status == "completed" and not HasCallback then
-			return p5:Format(LocalizationStringsModule.CHAT_TOOL_FINISHED, { TITLE = Title1 })
-		elseif p2.status == "failed" then
-			return p5:Format(LocalizationStringsModule.CHAT_TOOL_FAILED, { TITLE = Title1 })
-		else
-			return p5:Format(LocalizationStringsModule.CHAT_TOOL_RUNNING, { title = Title1 })
-		end
+		return if p2.status == "completed" and not HasCallback then p5:Format(LocalizationStringsModule.CHAT_TOOL_FINISHED, { TITLE = Title1 }) elseif p2.status == "failed" then p5:Format(LocalizationStringsModule.CHAT_TOOL_FAILED, { TITLE = Title1 }) else p5:Format(LocalizationStringsModule.CHAT_TOOL_RUNNING, { title = Title1 })
 	end,
 	useStallState = function(Segment, Label, ActivityCount)
 		-- upvalues: ReactModule (copy)

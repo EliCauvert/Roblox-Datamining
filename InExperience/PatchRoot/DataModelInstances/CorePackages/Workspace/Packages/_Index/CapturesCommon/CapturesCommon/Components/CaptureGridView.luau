@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local DashModule = require(Parent1.Dash)
 local FoundationModule = require(Parent1.Foundation)
@@ -14,34 +11,32 @@ local MenuButtonModule = require(Parent.Components.MenuButton)
 local _ = require(Parent.Types)
 local UseScreenSizeModule = require(Parent.Hooks.useScreenSize)
 
-local function getItemsPerRow(XDelta: number): number --[[ Line: 41 | Recovered 3 calls inlined by the compiler ]]
-	return (math.clamp(math.floor(XDelta / 120), 1, 4))
+local function _(p1: number): number
+	return (math.clamp(math.floor(p1 / 120), 1, 4))
 end
 
-local function getGalleryItemSize(ClampedY, XDelta: number): Vector2
-	-- upvalues: getItemsPerRow (copy)
-	local ItemsPerRow: number = getItemsPerRow(XDelta)
-	local XDeltaDelta = XDelta - 4 * (ItemsPerRow - 1)
-	local Smallest = math.min(XDeltaDelta / ItemsPerRow, XDeltaDelta)
+local function getGalleryItemSize(ClampedValue, XDelta: number): Vector2
+	local ClampedValue1 = math.clamp(math.floor(XDelta / 120), 1, 4)
+	local XDeltaDelta = XDelta - 4 * (ClampedValue1 - 1)
+	local Smallest = math.min(XDeltaDelta / ClampedValue1, XDeltaDelta)
 	
-	return Vector2.new(math.floor(Smallest), (math.floor(Smallest * ClampedY)))
+	return Vector2.new(math.floor(Smallest), (math.floor(Smallest * ClampedValue)))
 end
 
-local function getItemsPerPage(A: number, B: number, Vector): number
-	-- upvalues: getItemsPerRow (copy)
-	if A <= 0 then
+local _ = function(p1: number, p2: number, Vector): number
+	if p1 <= 0 then
 		return 0
 	end
-	local FlooredY = math.floor(A / Vector.Y)
+	local Floored = math.floor(p1 / Vector.Y)
 	
-	if A < Vector.Y * FlooredY + (FlooredY - 1) * 4 then
-		FlooredY -= 1
+	if p1 < Vector.Y * Floored + (Floored - 1) * 4 then
+		Floored -= 1
 	end
-	return (math.max(FlooredY * getItemsPerRow(B), 8))
+	return (math.max(Floored * math.clamp(math.floor(p2 / 120), 1, 4), 8))
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseScreenSizeModule (copy), getGalleryItemSize (copy), DashModule (copy), View (copy), ScrollView (copy), ScrollBarVisibility (copy), GridView (copy), MenuButtonModule (copy), getItemsPerRow (copy)
+	-- upvalues: ReactModule (copy), UseScreenSizeModule (copy), getGalleryItemSize (copy), DashModule (copy), View (copy), ScrollView (copy), ScrollBarVisibility (copy), GridView (copy), MenuButtonModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(0, 0))
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
 	local UseScreenSizeModuleResult = UseScreenSizeModule()
@@ -51,24 +46,24 @@ return function(p1)
 	end, {})
 	local IsYAbove: boolean = UseStateResult.X > 0 and UseStateResult.Y > 0
 	local IsUseStateResultBelow: boolean = p1.shouldShowShowMoreButton and UseStateResult1 < #p1.captures
-	local ClampedY = math.clamp(UseScreenSizeModuleResult.Y / UseScreenSizeModuleResult.X, 0.42857142857142855, 1)
+	local ClampedValue = math.clamp(UseScreenSizeModuleResult.Y / UseScreenSizeModuleResult.X, 0.42857142857142855, 1)
 	local YDelta = UseStateResult.Y - 12 - 40 - 36
 	local XDelta = UseStateResult.X - 12 - 8
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: getGalleryItemSize (upval), ClampedY (ref), XDelta (copy)
-		return getGalleryItemSize(ClampedY, XDelta)
-	end, { ClampedY, XDelta })
+		-- upvalues: getGalleryItemSize (upval), ClampedValue (ref), XDelta (copy)
+		return getGalleryItemSize(ClampedValue, XDelta)
+	end, { ClampedValue, XDelta })
 	local UseMemoResult1 = ReactModule.useMemo(function(): number
-		-- upvalues: YDelta (copy), XDelta (copy), UseMemoResult (copy), getItemsPerRow (upval)
+		-- upvalues: YDelta (copy), XDelta (copy), UseMemoResult (copy)
 		if YDelta <= 0 then
 			return 0
 		end
-		local FlooredYDelta = math.floor(YDelta / UseMemoResult.Y)
+		local Floored = math.floor(YDelta / UseMemoResult.Y)
 		
-		if YDelta < UseMemoResult.Y * FlooredYDelta + (FlooredYDelta - 1) * 4 then
-			FlooredYDelta -= 1
+		if YDelta < UseMemoResult.Y * Floored + (Floored - 1) * 4 then
+			Floored -= 1
 		end
-		return (math.max(FlooredYDelta * getItemsPerRow(XDelta), 8))
+		return (math.max(Floored * math.clamp(math.floor(XDelta / 120), 1, 4), 8))
 	end, { YDelta, XDelta, UseMemoResult })
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult1 (copy), UseMemoResult1 (copy), UseStateResult2_1 (copy)
@@ -82,11 +77,7 @@ return function(p1)
 	end, { UseStateResult1, UseMemoResult1 })
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: IsUseStateResultBelow (copy), p1 (copy), UseStateResult1 (copy), DashModule (upval)
-		if IsUseStateResultBelow then
-			return DashModule.slice(p1.captures, 1, (math.min(#p1.captures, UseStateResult1)))
-		else
-			return p1.captures
-		end
+		return if IsUseStateResultBelow then DashModule.slice(p1.captures, 1, (math.min(#p1.captures, UseStateResult1))) else p1.captures
 	end, { p1.captures, IsUseStateResultBelow, UseStateResult1 })
 	
 	return ReactModule.createElement(View, {

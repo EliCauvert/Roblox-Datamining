@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local UserInputService = require(Foundation.Utility.Wrappers.Services).UserInputService
 local InputPlatformModule = require(Foundation.Enums.InputPlatform)
 
-local function hasConnectedGamepad(): boolean
+local function _(): boolean
 	-- upvalues: UserInputService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: UserInputService (upval)
@@ -15,7 +12,7 @@ local function hasConnectedGamepad(): boolean
 	return Success and (typeof(Result) == "table" and #Result > 0)
 end
 
-local List = {
+local list = {
 	Enum.KeyCode.ButtonStart,
 	Enum.KeyCode.ButtonSelect,
 	Enum.KeyCode.ButtonA,
@@ -39,11 +36,11 @@ local function getPlatformFromImage(KeyCode)
 	end
 end
 
-local function getPlatformFromGamepadAssets()
-	-- upvalues: List (copy), getPlatformFromImage (copy)
+local _ = function()
+	-- upvalues: list (copy), getPlatformFromImage (copy)
 	local PlatformFromImage = nil
-	for _, Value in List do
-		PlatformFromImage = getPlatformFromImage(Value)
+	for _, value in list do
+		PlatformFromImage = getPlatformFromImage(value)
 		
 		if PlatformFromImage ~= nil then
 			return PlatformFromImage
@@ -52,7 +49,7 @@ local function getPlatformFromGamepadAssets()
 	return nil
 end
 
-local function isPlaystation(): boolean
+local _ = function(): boolean
 	-- upvalues: UserInputService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: UserInputService (upval)
@@ -63,7 +60,7 @@ local function isPlaystation(): boolean
 end
 
 return function()
-	-- upvalues: UserInputService (copy), InputPlatformModule (copy), List (copy), getPlatformFromImage (copy)
+	-- upvalues: UserInputService (copy), InputPlatformModule (copy), list (copy), getPlatformFromImage (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: UserInputService (upval)
 		return UserInputService:GetConnectedGamepads()
@@ -78,8 +75,8 @@ return function()
 	local v1 = nil
 	local PlatformFromImage = nil
 	
-	for _, Value in List do
-		PlatformFromImage = getPlatformFromImage(Value)
+	for _, value in list do
+		PlatformFromImage = getPlatformFromImage(value)
 		
 		if PlatformFromImage ~= nil then
 			v1 = PlatformFromImage

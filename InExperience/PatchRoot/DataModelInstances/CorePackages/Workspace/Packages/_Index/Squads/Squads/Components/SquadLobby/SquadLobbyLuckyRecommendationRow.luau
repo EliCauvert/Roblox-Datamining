@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
@@ -40,19 +37,6 @@ return function(_)
 		UseContextResult.fireSquadAnalytics(EventNamesModule.LuckyRecommendationRowImpression, { localUserId = Number, clientTimestamp = os.time() })
 	end, true)
 	local UseResult = React.useCallback(function()
-		-- upvalues: HttpService (upval), UseRefResult1 (copy), UseRefResult (copy), UseContextResult (copy), EventNamesModule (upval), Number (copy), UseStateResult2 (copy)
-		local Guid = HttpService:GenerateGUID(false)
-		UseRefResult1.current = Guid
-		local Current = UseRefResult.current
-		UseContextResult.fireSquadAnalytics(EventNamesModule.LuckyRecommendationInvoked, {
-			luckyRecommendationSessionId = Guid,
-			localUserId = Number,
-			squadMemberCount = if Current then #Current else 0,
-			clientTimestamp = os.time()
-		})
-		UseStateResult2(true)
-	end, { Number, UseContextResult })
-	local UseResult1 = React.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(false)
 	end, {})
@@ -67,7 +51,19 @@ return function(_)
 					top = UDim.new(0, UseTokensResult.Padding.Large),
 					bottom = UDim.new(0, UseTokensResult.Padding.Large)
 				},
-				onActivated = UseResult,
+				onActivated = React.useCallback(function()
+					-- upvalues: HttpService (upval), UseRefResult1 (copy), UseRefResult (copy), UseContextResult (copy), EventNamesModule (upval), Number (copy), UseStateResult2 (copy)
+					local Guid = HttpService:GenerateGUID(false)
+					UseRefResult1.current = Guid
+					local Current = UseRefResult.current
+					UseContextResult.fireSquadAnalytics(EventNamesModule.LuckyRecommendationInvoked, {
+						luckyRecommendationSessionId = Guid,
+						localUserId = Number,
+						squadMemberCount = if Current then #Current else 0,
+						clientTimestamp = os.time()
+					})
+					UseStateResult2(true)
+				end, { Number, UseContextResult }),
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-lucky-recommendation-row" else nil
 			}, {
 				Content = React.createElement(View, { tag = "col fill gap-xsmall auto-y", LayoutOrder = 1 }, {
@@ -91,6 +87,6 @@ return function(_)
 				})
 			})
 		}),
-		Modal = if UseStateResult then React.createElement(SquadLobbyLuckyRecommendationModalModule, { onClose = UseResult1, sessionId = UseRefResult1.current }) else nil
+		Modal = if UseStateResult then React.createElement(SquadLobbyLuckyRecommendationModalModule, { onClose = UseResult, sessionId = UseRefResult1.current }) else nil
 	})
 end

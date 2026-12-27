@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
+﻿local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)

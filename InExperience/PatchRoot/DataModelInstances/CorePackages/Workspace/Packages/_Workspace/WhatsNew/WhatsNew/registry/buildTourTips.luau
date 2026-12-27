@@ -1,19 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
-
-local WhatsNew = script:FindFirstAncestor("WhatsNew")
+﻿local WhatsNew = script:FindFirstAncestor("WhatsNew")
 local ConstantsModule = require(WhatsNew.Constants)
 local FFlagWhatsNewCompleteOnOpenActionModule = require(WhatsNew.Flags.FFlagWhatsNewCompleteOnOpenAction)
 local _ = require(WhatsNew.Types)
 local DeriveResolvedFieldsModule = require(script.Parent.DeriveResolvedFields)
 
-local function appendWarning(List, TourTipsTruncated, ScreenScopeId) --[[ Line: 34 | Recovered 4 calls inlined by the compiler ]]
+local function _(List, p1, p2)
 	if List ~= nil then
-		table.insert(List, `{TourTipsTruncated}:{ScreenScopeId}`)
+		table.insert(List, `{p1}:{p2}`)
+		
+		return
 	end
 end
 
-local function createBuildContext(BuildContext, Deps, ScreenScopeId, TourType, Warnings)
+local _ = function(BuildContext, Deps, ScreenScopeId, TourType, Warnings)
 	return {
 		document = BuildContext,
 		deps = Deps,
@@ -29,37 +28,37 @@ local function filterEntriesInSubtree(List, BuildContext)
 	-- upvalues: DeriveResolvedFieldsModule (copy)
 	local List1 = {}
 	
-	for _, Value in List do
-		if DeriveResolvedFieldsModule.isEntryInScopeSubtree(Value, BuildContext.screenScopeId, BuildContext.scopeTours) then
-			table.insert(List1, Value)
+	for _, value in List do
+		if DeriveResolvedFieldsModule.isEntryInScopeSubtree(value, BuildContext.screenScopeId, BuildContext.scopeTours) then
+			table.insert(List1, value)
 		end
 	end
 	return List1
 end
 
 local function groupEntriesByScopeId(List1)
-	local T = {}
+	local t = {}
 	
-	for _, Value in List1 do
-		local List = T[Value.scopeId]
+	for _, value in List1 do
+		local List = t[value.scopeId]
 		
 		if List == nil then
 			List = {}
-			T[Value.scopeId] = List
+			t[value.scopeId] = List
 		end
-		table.insert(List, Value)
+		table.insert(List, value)
 	end
-	return T
+	return t
 end
 
 local function collectRelevantScopeIds(ScreenScopeId, List, ScopeTours)
-	local Map = { [ScreenScopeId] = true }
+	local config = { [ScreenScopeId] = true }
 	
 	local function addAncestorChain(ParentScopeId)
-		-- upvalues: Map (copy), ScreenScopeId (copy), ScopeTours (copy)
+		-- upvalues: config (copy), ScreenScopeId (copy), ScopeTours (copy)
 		local ParentScopeId1 = ParentScopeId
-		while ParentScopeId1 ~= nil and not Map[ParentScopeId1] do
-			Map[ParentScopeId1] = true
+		while ParentScopeId1 ~= nil and not config[ParentScopeId1] do
+			config[ParentScopeId1] = true
 			
 			if ParentScopeId1 == ScreenScopeId then break end
 			local ScopeTour = ScopeTours[ParentScopeId1]
@@ -72,27 +71,27 @@ local function collectRelevantScopeIds(ScreenScopeId, List, ScopeTours)
 	end
 	local List1 = {}
 	
-	for i1 in Map do
+	for i1 in config do
 		table.insert(List1, i1)
 	end
 	return List1
 end
 
 local function buildEmptyScopeTree(Ids, ScopeTours)
-	local T = {}
+	local t = {}
 	
-	for _, Id in Ids do
-		local ScopeTour = ScopeTours[Id]
-		T[Id] = {
-			id = Id,
+	for _, id in Ids do
+		local ScopeTour = ScopeTours[id]
+		t[id] = {
+			id = id,
 			parentScopeId = if ScopeTour then ScopeTour.parentScopeId else nil,
 			tourTips = {}
 		}
 	end
-	return T
+	return t
 end
 
-local function tryConsumeSteps(p1, p2): boolean --[[ Line: 135 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(p1, p2): boolean
 	if p1.globalRemaining < p2 then
 		return false
 	else
@@ -102,28 +101,30 @@ local function tryConsumeSteps(p1, p2): boolean --[[ Line: 135 | Recovered 3 cal
 	end
 end
 
-local function markTruncated(p1, List, p2)
+local _ = function(p1, List, p2)
 	-- upvalues: ConstantsModule (copy)
 	if p1.truncated then return end
 	p1.truncated = true
-	local TourTipsTruncated = ConstantsModule.WarningCodes.TOUR_TIPS_TRUNCATED
+	local TOURTIPSTRUNCATED = ConstantsModule.WarningCodes.TOUR_TIPS_TRUNCATED
 	
 	if List ~= nil then
-		table.insert(List, `{TourTipsTruncated}:{p2}`)
+		table.insert(List, `{TOURTIPSTRUNCATED}:{p2}`)
+		
+		return
 	end
 end
 
 local function getScopePathFromScreen(ParentScopeId, ScreenScopeId, ScopeTours)
-	local ParentScopeIds = {}
+	local List = {}
 	local ParentScopeId1 = ParentScopeId
 	while ParentScopeId1 ~= nil do
-		table.insert(ParentScopeIds, 1, ParentScopeId1)
+		table.insert(List, 1, ParentScopeId1)
 		
 		if ParentScopeId1 == ScreenScopeId then break end
 		local ScopeTour = ScopeTours[ParentScopeId1]
 		ParentScopeId1 = if ScopeTour then ScopeTour.parentScopeId else nil
 	end
-	return ParentScopeIds
+	return List
 end
 
 local function entryToTourTip(NestedGatewayTip, NestedGatewayTip1)
@@ -177,10 +178,16 @@ local function buildNestedGatewayTip(NestedGatewayTip, Scope, NestedGatewayTip1)
 	}
 end
 
-local function addPlainTipToScope(p1, p2, p3, _, p4, BuildContext): boolean
-	-- upvalues: ConstantsModule (copy), appendWarning (copy), tryConsumeSteps (copy)
-	local TryConsumeStepsResult: boolean = tryConsumeSteps(p4, 1)
-	if TryConsumeStepsResult then
+local _ = function(p1, p2, p3, _, p4, BuildContext): boolean
+	-- upvalues: ConstantsModule (copy)
+	local Flag = nil
+	if p4.globalRemaining < 1 then
+		Flag = false
+	else
+		p4.globalRemaining -= 1
+		Flag = true
+	end
+	if Flag then
 		table.insert(p3[p1].tourTips, p2)
 		
 		return true
@@ -190,14 +197,17 @@ local function addPlainTipToScope(p1, p2, p3, _, p4, BuildContext): boolean
 	
 	if not p4.truncated then
 		p4.truncated = true
-		local TourTipsTruncated = ConstantsModule.WarningCodes.TOUR_TIPS_TRUNCATED
-		appendWarning(Warnings, TourTipsTruncated, ScreenScopeId)
+		local TOURTIPSTRUNCATED = ConstantsModule.WarningCodes.TOUR_TIPS_TRUNCATED
+		
+		if Warnings ~= nil then
+			table.insert(Warnings, `{TOURTIPSTRUNCATED}:{ScreenScopeId}`)
+		end
 	end
 	return false
 end
 
 local function ensureNestedGateway(ParentScopeId, Key, p1, p2, p3, BuildContext): boolean
-	-- upvalues: ConstantsModule (copy), DeriveResolvedFieldsModule (copy), buildNestedGatewayTip (copy), appendWarning (copy), tryConsumeSteps (copy)
+	-- upvalues: ConstantsModule (copy), DeriveResolvedFieldsModule (copy), buildNestedGatewayTip (copy)
 	if p2[Key] ~= nil then
 		return true
 	end
@@ -206,14 +216,23 @@ local function ensureNestedGateway(ParentScopeId, Key, p1, p2, p3, BuildContext)
 	if ScopeTour == nil then
 		return false
 	end
-	local TryConsumeStepsResult: boolean = tryConsumeSteps(p3, 1)
-	if TryConsumeStepsResult then
+	local Flag = nil
+	if p3.globalRemaining < 1 then
+		Flag = false
+	else
+		p3.globalRemaining -= 1
+		Flag = true
+	end
+	if Flag then
 		local Labels = DeriveResolvedFieldsModule.getLabels(ScopeTour, BuildContext.tourType)
 		
 		if not DeriveResolvedFieldsModule.hasLabels(Labels) then
 			local Warnings = BuildContext.warnings
-			local GatewayCopyFallback = ConstantsModule.WarningCodes.GATEWAY_COPY_FALLBACK
-			appendWarning(Warnings, GatewayCopyFallback, Key)
+			local GATEWAYCOPYFALLBACK = ConstantsModule.WarningCodes.GATEWAY_COPY_FALLBACK
+			
+			if Warnings ~= nil then
+				table.insert(Warnings, `{GATEWAYCOPYFALLBACK}:{Key}`)
+			end
 		end
 		local NestedGatewayTip = buildNestedGatewayTip(ScopeTour, p1[Key], Labels)
 		table.insert(p1[ParentScopeId].tourTips, NestedGatewayTip)
@@ -226,8 +245,11 @@ local function ensureNestedGateway(ParentScopeId, Key, p1, p2, p3, BuildContext)
 		
 		if not p3.truncated then
 			p3.truncated = true
-			local TourTipsTruncated = ConstantsModule.WarningCodes.TOUR_TIPS_TRUNCATED
-			appendWarning(Warnings, TourTipsTruncated, ScreenScopeId)
+			local TOURTIPSTRUNCATED = ConstantsModule.WarningCodes.TOUR_TIPS_TRUNCATED
+			
+			if Warnings ~= nil then
+				table.insert(Warnings, `{TOURTIPSTRUNCATED}:{ScreenScopeId}`)
+			end
 		end
 		return false
 	end
@@ -246,32 +268,44 @@ local function ensureScopeChainForEntry(ScopeId, p1, p2, p3, BuildContext): bool
 end
 
 local function buildScopeTourForScreen(BuildContext, p4)
-	-- upvalues: filterEntriesInSubtree (copy), groupEntriesByScopeId (copy), collectRelevantScopeIds (copy), buildEmptyScopeTree (copy), DeriveResolvedFieldsModule (copy), ensureScopeChainForEntry (copy), entryToTourTip (copy), ConstantsModule (copy), appendWarning (copy), tryConsumeSteps (copy)
+	-- upvalues: filterEntriesInSubtree (copy), groupEntriesByScopeId (copy), collectRelevantScopeIds (copy), buildEmptyScopeTree (copy), DeriveResolvedFieldsModule (copy), ensureScopeChainForEntry (copy), entryToTourTip (copy), ConstantsModule (copy)
 	local ScopeTour = BuildContext.scopeTours[BuildContext.screenScopeId]
 	local ParentScopeId = if ScopeTour then ScopeTour.parentScopeId else nil
 	local MaxTourTips = BuildContext.constants.maxTourTips
 	local FilterEntriesInSubtreeResult = filterEntriesInSubtree(p4, BuildContext)
 	local EmptyScopeTree = buildEmptyScopeTree(collectRelevantScopeIds(BuildContext.screenScopeId, groupEntriesByScopeId(FilterEntriesInSubtreeResult), BuildContext.scopeTours), BuildContext.scopeTours)
-	local Data = { truncated = false, globalRemaining = MaxTourTips }
-	local T = {}
+	local config = { truncated = false, globalRemaining = MaxTourTips }
+	local t = {}
 	
-	for _, Value in FilterEntriesInSubtreeResult do
-		local DeriveEntryDisplayResult = DeriveResolvedFieldsModule.deriveEntryDisplay(Value, BuildContext.tourType, BuildContext.deps)
+	for _, value in FilterEntriesInSubtreeResult do
+		local DeriveEntryDisplayResult = DeriveResolvedFieldsModule.deriveEntryDisplay(value, BuildContext.tourType, BuildContext.deps)
 		
-		if DeriveEntryDisplayResult.toShow and ensureScopeChainForEntry(Value.scopeId, EmptyScopeTree, T, Data, BuildContext) then
-			local EntryToTourTipResult = entryToTourTip(DeriveEntryDisplayResult, Value)
-			local ScopeId = Value.scopeId
-			local TryConsumeStepsResult: boolean = tryConsumeSteps(Data, 1)
-			if TryConsumeStepsResult then
+		if DeriveEntryDisplayResult.toShow and ensureScopeChainForEntry(value.scopeId, EmptyScopeTree, t, config, BuildContext) then
+			local EntryToTourTipResult = entryToTourTip(DeriveEntryDisplayResult, value)
+			local ScopeId = value.scopeId
+			local Flag = nil
+			
+			if config.globalRemaining < 1 then
+				Flag = false
+			else
+				config.globalRemaining -= 1
+				Flag = true
+			end
+			if Flag then
 				table.insert(EmptyScopeTree[ScopeId].tourTips, EntryToTourTipResult)
 			else
 				local Warnings = BuildContext.warnings
 				local ScreenScopeId = BuildContext.screenScopeId
+				local Truncated = config.truncated
+				local TOURTIPSTRUNCATED = nil
 				
-				if not Data.truncated then
-					Data.truncated = true
-					local TourTipsTruncated = ConstantsModule.WarningCodes.TOUR_TIPS_TRUNCATED
-					appendWarning(Warnings, TourTipsTruncated, ScreenScopeId)
+				if not Truncated then
+					config.truncated = true
+					TOURTIPSTRUNCATED = ConstantsModule.WarningCodes.TOUR_TIPS_TRUNCATED
+					Truncated = Warnings == nil
+				end
+				if not Truncated then
+					table.insert(Warnings, `{TOURTIPSTRUNCATED}:{ScreenScopeId}`)
 				end
 			end
 		end
@@ -288,7 +322,7 @@ local function buildScopeTourForScreen(BuildContext, p4)
 		}
 	} else {
 		scope = EmptyScopeTreeEntry,
-		truncated = Data.truncated,
+		truncated = config.truncated,
 		globalTotalSteps = DeriveResolvedFieldsModule.countScopeSteps(EmptyScopeTreeEntry)
 	}
 end

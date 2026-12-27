@@ -1,54 +1,51 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local _ = require(script.Parent.types)
-local T = {}
+﻿local _ = require(script.Parent.types)
+local t = {}
 
 return {
 	add = function(Key, p1)
-		-- upvalues: T (ref)
-		local Entry = T[Key]
+		-- upvalues: t (ref)
+		local Entry = t[Key]
 		
 		if Entry == nil then
 			Entry = {}
-			T[Key] = Entry
+			t[Key] = Entry
 		end
 		table.insert(Entry, p1)
 	end,
 	remove = function(Key, p1)
-		-- upvalues: T (ref)
-		local Entry = T[Key]
+		-- upvalues: t (ref)
+		local Entry = t[Key]
 		
 		if Entry == nil then return end
-		for i, Value in Entry do
-			if Value == p1 then
+		for i, value in Entry do
+			if value == p1 then
 				table.remove(Entry, i)
 				break
 			end
 		end
 		if #Entry == 0 then
-			T[Key] = nil
+			t[Key] = nil
 		end
 	end,
 	clear = function()
-		-- upvalues: T (ref)
-		T = {}
+		-- upvalues: t (ref)
+		t = {}
 	end,
 	snapshot = function()
-		-- upvalues: T (ref)
-		if next(T) == nil then
+		-- upvalues: t (ref)
+		if next(t) == nil then
 			return nil
 		end
-		local T1 = {}
+		local t1 = {}
 		
-		for i1, Value in T do
+		for i1, value in t do
 			local List = {}
 			
-			for i = #Value, 1, -1 do
-				table.insert(List, Value[i])
+			for i = #value, 1, -1 do
+				table.insert(List, value[i])
 			end
-			T1[i1] = List
+			t1[i1] = List
 		end
-		return T1
+		return t1
 	end
 }

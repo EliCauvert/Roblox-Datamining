@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local PromiseModule = require(InExperienceShop.Parent.Promise)
 local _ = require(InExperienceShop.Types)
-local T = {}
-local T1 = {}
-local T2 = {}
+local t = {}
+local t1 = {}
+local t2 = {}
 
 return {
 	fetchGamePassTrialAvailabilities = function(_)
-		-- upvalues: T (copy), T1 (copy), T2 (copy), PromiseModule (copy)
-		local Config = { available = {}, active = {}, redeemed = {} }
+		-- upvalues: t (copy), t1 (copy), t2 (copy), PromiseModule (copy)
+		local config = { available = {}, active = {}, redeemed = {} }
 		
-		for _, Value in T do
-			Config.available[Value] = true
+		for _, value in t do
+			config.available[value] = true
 		end
-		for _, Value1 in T1 do
-			Config.active[Value1] = true
+		for _, value1 in t1 do
+			config.active[value1] = true
 		end
-		for _, Value2 in T2 do
-			Config.redeemed[Value2.gamePassId] = { gamePassId = Value2.gamePassId, endTime = Value2.endTime }
+		for _, value2 in t2 do
+			config.redeemed[value2.gamePassId] = { gamePassId = value2.gamePassId, endTime = value2.endTime }
 		end
-		return PromiseModule.resolve(Config)
+		return PromiseModule.resolve(config)
 	end
 }

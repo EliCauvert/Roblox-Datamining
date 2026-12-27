@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -11,21 +8,21 @@ local GetConversationStoreModule = require(Parent.AppChat.GetConversationStore)
 local FetchConversationDetailsToSignalsModule = require(Parent.AppChat.fetchConversationDetailsToSignals)
 local UseIsGuiInChatVisibleModule = require(Parent.AppChat.useIsGuiInChatVisible)
 local NewResult = require(Parent.ExpChatShared).Logger:new(script.Name)
-local T = {}
+local t = {}
 local RecordModalSequenceResponseResults = {}
-local T1 = {}
-local T2 = {}
+local t1 = {}
+local t2 = {}
 
-local function getSubmissionKey(ConversationId): string --[[ Line: 31 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1): string
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
-	return `{if LocalPlayer then LocalPlayer.UserId else 0}:{ConversationId}`
+	return `{if LocalPlayer then LocalPlayer.UserId else 0}:{p1}`
 end
 
-local function isRetryable(p1): boolean --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
-	if typeof(p1) == "table" then
-		local StatusCode = p1.StatusCode or (p1.statusCode or p1.responseCode)
+local _ = function(p2): boolean
+	if typeof(p2) == "table" then
+		local StatusCode = p2.StatusCode or (p2.statusCode or p2.responseCode)
 		
 		return StatusCode == nil or (StatusCode <= 0 or (StatusCode == 408 or (StatusCode == 429 or StatusCode >= 500)))
 	else
@@ -46,46 +43,56 @@ local function markAcknowledged(ConversationId)
 end
 
 return {
-	useAcknowledgement = function(p1)
-		-- upvalues: ReactModule (copy), SignalsModule (copy), GetConversationStoreModule (copy), SignalsReactModule (copy), AppChatNetworkingModule (copy), UseIsGuiInChatVisibleModule (copy), Players (copy), T (copy), T2 (copy), T1 (copy), RecordModalSequenceResponseResults (copy), markAcknowledged (copy), FetchConversationDetailsToSignalsModule (copy), NewResult (copy), getSubmissionKey (copy), isRetryable (copy)
+	useAcknowledgement = function(p2)
+		-- upvalues: ReactModule (copy), SignalsModule (copy), GetConversationStoreModule (copy), SignalsReactModule (copy), AppChatNetworkingModule (copy), UseIsGuiInChatVisibleModule (copy), Players (copy), t (copy), t2 (copy), t1 (copy), RecordModalSequenceResponseResults (copy), markAcknowledged (copy), FetchConversationDetailsToSignalsModule (copy), NewResult (copy)
 		local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-			-- upvalues: SignalsModule (upval), GetConversationStoreModule (upval), p1 (copy)
-			return SignalsModule.createComputed(function(p2)
-				-- upvalues: GetConversationStoreModule (upval), p1 (upval)
-				return GetConversationStoreModule(p2).getConversation(p1.conversationId, p2)
+			-- upvalues: SignalsModule (upval), GetConversationStoreModule (upval), p2 (copy)
+			return SignalsModule.createComputed(function(p3)
+				-- upvalues: GetConversationStoreModule (upval), p2 (upval)
+				return GetConversationStoreModule(p3).getConversation(p2.conversationId, p3)
 			end)
-		end, { p1.conversationId })))
+		end, { p2.conversationId })))
 		local IsOsaAcknowledgementStatusMatch: boolean = UseSignalStateResult ~= nil and UseSignalStateResult.osaAcknowledgementStatus == AppChatNetworkingModule.Constants.OsaAcknowledgementStatusResponse.Unacknowledged
 		local Source = if UseSignalStateResult then UseSignalStateResult.source else nil
-		local UseIsGuiInChatVisibleModuleResult = UseIsGuiInChatVisibleModule(p1.guiObjectRef, { p1.guiObjectRef.current })
+		local UseIsGuiInChatVisibleModuleResult = UseIsGuiInChatVisibleModule(p2.guiObjectRef, { p2.guiObjectRef.current })
 		local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), Players (upval), IsOsaAcknowledgementStatusMatch (copy), UseIsGuiInChatVisibleModuleResult (copy), T (upval), T2 (upval), T1 (upval), UseStateResult2 (copy), RecordModalSequenceResponseResults (upval), Source (copy), AppChatNetworkingModule (upval), markAcknowledged (upval), FetchConversationDetailsToSignalsModule (upval), NewResult (upval), getSubmissionKey (upval), isRetryable (upval)
-			local ConversationId = p1.conversationId
-			local SubmissionKey: string = getSubmissionKey(ConversationId)
+			-- upvalues: p2 (copy), Players (upval), IsOsaAcknowledgementStatusMatch (copy), UseIsGuiInChatVisibleModuleResult (copy), t (upval), t2 (upval), t1 (upval), UseStateResult2 (copy), RecordModalSequenceResponseResults (upval), Source (copy), AppChatNetworkingModule (upval), markAcknowledged (upval), FetchConversationDetailsToSignalsModule (upval), NewResult (upval)
+			local ConversationId = p2.conversationId
+			local LocalPlayer = Players.LocalPlayer
+			local Text: string = `{if LocalPlayer then LocalPlayer.UserId else 0}:{ConversationId}`
 			
-			if ConversationId == "" or not IsOsaAcknowledgementStatusMatch or not UseIsGuiInChatVisibleModuleResult or T[SubmissionKey] or T2[SubmissionKey] then return end
+			if ConversationId == "" or not IsOsaAcknowledgementStatusMatch or not UseIsGuiInChatVisibleModuleResult or t[Text] or t2[Text] then return end
 			local Flag = false
 			
 			local function scheduleRetry(Err)
-				-- upvalues: T1 (upval), SubmissionKey (copy), T2 (upval), Flag (ref), UseStateResult2 (upval), isRetryable (upval)
-				local Entry = T1[SubmissionKey] or 0
-				local IsRetryable: boolean = isRetryable(Err)
-				if not IsRetryable or Entry >= 4 then
-					T2[SubmissionKey] = true
+				-- upvalues: t1 (upval), Text (copy), t2 (upval), Flag (ref), UseStateResult2 (upval)
+				local Entry = t1[Text] or 0
+				local v1 = nil
+				
+				if typeof(Err) == "table" then
+					local StatusCode = Err.StatusCode or (Err.statusCode or Err.responseCode)
+					v1 = StatusCode == nil or (StatusCode <= 0 or (StatusCode == 408 or (StatusCode == 429 or StatusCode >= 500)))
 				else
+					v1 = true
+				end
+				if v1 and Entry < 4 then
 					task.delay(2 ^ math.max(Entry - 1, 0) * 1, function()
 						-- upvalues: Flag (upval), UseStateResult2 (upval)
 						if not Flag then
-							UseStateResult2(function(A: number): number
-								return A + 1
+							UseStateResult2(function(p3: number): number
+								return p3 + 1
 							end)
 						end
 					end)
+					
+					return
+				else
+					t2[Text] = true
 				end
 			end
 			
-			local RecordModalSequenceResponseResult = RecordModalSequenceResponseResults[SubmissionKey]
+			local RecordModalSequenceResponseResult = RecordModalSequenceResponseResults[Text]
 			
 			if RecordModalSequenceResponseResult then
 				RecordModalSequenceResponseResult:catch(scheduleRetry)
@@ -101,15 +108,15 @@ return {
 					modalSequence = "conversation_inline_top_modal",
 					modalVariant = "OsaContextCard",
 					conversationId = if IsFriends then nil else ConversationId,
-					friendId = if IsFriends then p1.userId else nil
+					friendId = if IsFriends then p2.userId else nil
 				})
-				T1[SubmissionKey] = (T1[SubmissionKey] or 0) + 1
-				RecordModalSequenceResponseResults[SubmissionKey] = RecordModalSequenceResponseResult1
+				t1[Text] = (t1[Text] or 0) + 1
+				RecordModalSequenceResponseResults[Text] = RecordModalSequenceResponseResult1
 				RecordModalSequenceResponseResult1:andThen(function()
-					-- upvalues: RecordModalSequenceResponseResults (upval), SubmissionKey (copy), T1 (upval), T (upval), markAcknowledged (upval), ConversationId (copy), IsFriends (copy), FetchConversationDetailsToSignalsModule (upval), NewResult (upval)
-					RecordModalSequenceResponseResults[SubmissionKey] = nil
-					T1[SubmissionKey] = nil
-					T[SubmissionKey] = true
+					-- upvalues: RecordModalSequenceResponseResults (upval), Text (copy), t1 (upval), t (upval), markAcknowledged (upval), ConversationId (copy), IsFriends (copy), FetchConversationDetailsToSignalsModule (upval), NewResult (upval)
+					RecordModalSequenceResponseResults[Text] = nil
+					t1[Text] = nil
+					t[Text] = true
 					markAcknowledged(ConversationId)
 					
 					if not IsFriends then
@@ -122,8 +129,8 @@ return {
 						end)
 					end
 				end):catch(function(Err)
-					-- upvalues: RecordModalSequenceResponseResults (upval), SubmissionKey (copy), NewResult (upval), scheduleRetry (copy)
-					RecordModalSequenceResponseResults[SubmissionKey] = nil
+					-- upvalues: RecordModalSequenceResponseResults (upval), Text (copy), NewResult (upval), scheduleRetry (copy)
+					RecordModalSequenceResponseResults[Text] = nil
 					NewResult:error(`Failed to record Friends Chat OSA acknowledgement: {tostring(Err)}`)
 					scheduleRetry(Err)
 				end)
@@ -134,12 +141,14 @@ return {
 				end
 			end
 		end, {
-			p1.conversationId, p1.userId, IsOsaAcknowledgementStatusMatch,
+			p2.conversationId, p2.userId, IsOsaAcknowledgementStatusMatch,
 			UseIsGuiInChatVisibleModuleResult, Source, UseStateResult
 		})
 	end,
-	hasSubmitted = function(p1): boolean
-		-- upvalues: T (copy), Players (copy), getSubmissionKey (copy)
-		return T[getSubmissionKey(p1)] == true
+	hasSubmitted = function(p3): boolean
+		-- upvalues: t (copy), Players (copy)
+		local LocalPlayer = Players.LocalPlayer
+		
+		return t[`{if LocalPlayer then LocalPlayer.UserId else 0}:{p3}`] == true
 	end
 }

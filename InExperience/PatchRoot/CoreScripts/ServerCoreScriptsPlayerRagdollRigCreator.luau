@@ -1,20 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local _ = game:GetService("StarterPlayer")
 local Common = game:GetService("CoreGui"):FindFirstChild("RobloxGui"):FindFirstChild("Modules"):FindFirstChild("Common")
 local AvatarJointUpgradeFeatureEngineFeature = game:GetEngineFeature("AvatarJointUpgradeFeature")
 local AvatarJointUpgradeDefaultOnFeatureEngineFeature = game:GetEngineFeature("AvatarJointUpgradeDefaultOnFeature")
 
-local function jointUpgradeActive()
+local function _()
 	-- upvalues: AvatarJointUpgradeFeatureEngineFeature (copy), AvatarJointUpgradeDefaultOnFeatureEngineFeature (copy)
 	return AvatarJointUpgradeFeatureEngineFeature and AvatarJointUpgradeDefaultOnFeatureEngineFeature
 end
 
 local RagdollRiggingModule = require(Common:FindFirstChild("RagdollRigging"))
 local HumanoidReadyUtilModule = require(Common:FindFirstChild("HumanoidReadyUtil"))
-local function getDefaultDeathType()
+local Value = (function()
 	if not game:GetEngineFeature("PolicyInfoForServerRobloxOnlyAsyncEnabled") then
 		return game:DefineFastString("DeathTypeValue", "Classic")
 	end
@@ -24,9 +21,7 @@ local function getDefaultDeathType()
 		error("PolicyService did not have death type policy")
 	end
 	return DefaultAvatarDeathType
-end
-
-local Value = getDefaultDeathType()
+end)()
 local DeathType = Instance.new("StringValue")
 DeathType.Name = "DeathType"
 DeathType.Value = Value
@@ -63,7 +58,7 @@ HumanoidReadyUtilModule.registerHumanoidReady(function(Player, p1, Humanoid: Hum
 	if Value ~= "Ragdoll" then return end
 	local Connection = nil
 	
-	local function disconnect() --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
+	local function _()
 		-- upvalues: Connection (ref), Humanoids (upval), Player (copy), Humanoid (copy)
 		Connection:Disconnect()
 		
@@ -73,9 +68,13 @@ HumanoidReadyUtilModule.registerHumanoidReady(function(Player, p1, Humanoid: Hum
 	end
 	
 	Connection = Player.CharacterRemoving:Connect(function(Character)
-		-- upvalues: p1 (copy), Connection (ref), Humanoids (upval), Player (copy), Humanoid (copy), disconnect (copy)
+		-- upvalues: p1 (copy), Connection (ref), Humanoids (upval), Player (copy), Humanoid (copy)
 		if Character == p1 then
-			disconnect()
+			Connection:Disconnect()
+			
+			if Humanoids[Player] == Humanoid then
+				Humanoids[Player] = nil
+			end
 		end
 	end)
 	Humanoid.BreakJointsOnDeath = false

@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+﻿local CreateBugBashReportStoreModule = require(script.createBugBashReportStore)
 
-local SignalsModule = require(script:FindFirstAncestor("FriendsCalling").Parent.Signals)
-local CreateBugBashReportStoreModule = require(script.createBugBashReportStore)
-
-return SignalsModule.createComputed(function()
+return require(script:FindFirstAncestor("FriendsCalling").Parent.Signals).createComputed(function()
 	-- upvalues: CreateBugBashReportStoreModule (copy)
 	return CreateBugBashReportStoreModule()
 end)

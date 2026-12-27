@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+﻿local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local WebViewService = game:GetService("WebViewService")
 local BrowserService = game:GetService("BrowserService")
 local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
-local LoggersModule = require(Parent1.Loggers)
 local ClickoutTelemetryModule = require(Parent.ClickoutTelemetry)
-local FlaggedMutedErrorFunction = LoggersModule.flaggedMutedError
+local FlaggedMutedErrorFunction = require(Parent1.Loggers).flaggedMutedError
 local LuaAppIsClickoutEnabledUniverse = game:DefineFastFlag("LuaAppIsClickoutEnabledUniverse", false)
 local InExperienceClickoutAvoidInfiniteYield = game:DefineFastFlag("InExperienceClickoutAvoidInfiniteYield", false)
 local GetFFlagEnableUnifiedWebViewsFunction = require(Parent1.SharedFlags).GetFFlagEnableUnifiedWebViews

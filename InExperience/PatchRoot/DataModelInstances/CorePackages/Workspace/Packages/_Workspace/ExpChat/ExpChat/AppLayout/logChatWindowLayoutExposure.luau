@@ -1,20 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
-local Parent = ExpChat.Parent
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Players = game:GetService("Players")
-local IXPServiceWrapper = require(Parent.IxpServiceWrapper).IXPServiceWrapper
+local IXPServiceWrapper = require(ExpChat.Parent.IxpServiceWrapper).IXPServiceWrapper
 local IsUserChatEnabledModule = require(ExpChat.isUserChatEnabled)
-local T = {}
+local t = {}
 
 return function(Key)
-	-- upvalues: T (copy), Players (copy), IsUserChatEnabledModule (copy), IXPServiceWrapper (copy)
-	if T[Key] then return end
+	-- upvalues: t (copy), Players (copy), IsUserChatEnabledModule (copy), IXPServiceWrapper (copy)
+	if t[Key] then return end
 	local LocalPlayer = Players.LocalPlayer
 	
 	if LocalPlayer ~= nil and IsUserChatEnabledModule(LocalPlayer.ChatAvailabilityStatus) then
-		T[Key] = true
+		t[Key] = true
 		IXPServiceWrapper:LogFlagLinkedUserLayerExposure(Key)
+		
+		return
 	end
 end

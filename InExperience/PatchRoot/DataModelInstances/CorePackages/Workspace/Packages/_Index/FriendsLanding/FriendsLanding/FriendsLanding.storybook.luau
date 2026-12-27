@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local LoggerModule = require(FriendsLanding.Logger)
 local DependenciesModule = require(FriendsLanding.dependencies)
 local AppStyleProvider = DependenciesModule.UIBlox.App.Style.AppStyleProvider
@@ -21,30 +18,30 @@ NewResult:addSink({
 	end
 })
 LoggerModule:setParent(NewResult)
-local Config = {
+local config = {
 	Default = { themeName = "Light", fontName = "Gotham" },
 	Light = { themeName = "Light", fontName = "Gotham" },
 	Dark = { themeName = "Dark", fontName = "Gotham" }
 }
-local Data = { Light = ColorMode.Light, Dark = ColorMode.Dark }
-local Config1 = { language = "en-us" }
+local config1 = { Light = ColorMode.Light, Dark = ColorMode.Dark }
+local config2 = { language = "en-us" }
 
 return {
 	mapDefinition = function(p1)
-		-- upvalues: Llama (copy), Config1 (copy)
+		-- upvalues: Llama (copy), config2 (copy)
 		return Llama.Dictionary.join(p1, {
-			controls = Llama.Dictionary.join(Config1, p1.controls or {})
+			controls = Llama.Dictionary.join(config2, p1.controls or {})
 		})
 	end,
 	roact = Roact,
 	mapStory = function(p1)
-		-- upvalues: Config (copy), Roact (copy), FoundationProvider (copy), Data (copy), AppStyleProvider (copy), UniversalAppPolicy (copy), MockLocaleFunction (copy)
+		-- upvalues: config (copy), Roact (copy), FoundationProvider (copy), config1 (copy), AppStyleProvider (copy), UniversalAppPolicy (copy), MockLocaleFunction (copy)
 		return function(p2)
-			-- upvalues: Config (upval), Roact (upval), FoundationProvider (upval), Data (upval), AppStyleProvider (upval), UniversalAppPolicy (upval), MockLocaleFunction (upval), p1 (copy)
-			local Setting = p2 and Config[p2.theme] or Config.Default
+			-- upvalues: config (upval), Roact (upval), FoundationProvider (upval), config1 (upval), AppStyleProvider (upval), UniversalAppPolicy (upval), MockLocaleFunction (upval), p1 (copy)
+			local Entry = p2 and config[p2.theme] or config.Default
 			
-			return Roact.createElement(FoundationProvider, { colorMode = Data[Setting.themeName] }, {
-				AppStyle = Roact.createElement(AppStyleProvider, { style = Setting }, {
+			return Roact.createElement(FoundationProvider, { colorMode = config1[Entry.themeName] }, {
+				AppStyle = Roact.createElement(AppStyleProvider, { style = Entry }, {
 					Roact.createElement(UniversalAppPolicy.Provider, {
 						policy = {
 							function()

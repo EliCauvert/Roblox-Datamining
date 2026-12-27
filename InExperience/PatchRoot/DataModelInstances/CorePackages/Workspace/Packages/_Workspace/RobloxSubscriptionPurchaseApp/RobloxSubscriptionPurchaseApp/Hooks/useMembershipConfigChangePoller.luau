@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -31,16 +28,16 @@ return function()
 		else
 			local Flag = false
 			
-			local function isStillPolling(): boolean --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+			local function _(): boolean
 				-- upvalues: Flag (ref), Current (copy), PromptStateModule (upval)
 				return not Flag and Current.getPromptState() == PromptStateModule.SubscriptionStatusPolling
 			end
 			
 			local function scheduleCheck()
-				-- upvalues: FIntPlusUpgradePollingIntervalMsModule (upval), Flag (ref), Current (copy), PromptStateModule (upval), GetRobloxSubscriptionMembershipConfigModule (upval), MembershipConfigChangeCheckModule (upval), MembershipConfigSnapshot (copy), RobloxSubscriptionSignalsModule (upval), FinalizeRobloxSubscriptionUpsellFlowModule (upval), scheduleCheck (copy), isStillPolling (copy)
+				-- upvalues: FIntPlusUpgradePollingIntervalMsModule (upval), Flag (ref), Current (copy), PromptStateModule (upval), GetRobloxSubscriptionMembershipConfigModule (upval), MembershipConfigChangeCheckModule (upval), MembershipConfigSnapshot (copy), RobloxSubscriptionSignalsModule (upval), FinalizeRobloxSubscriptionUpsellFlowModule (upval), scheduleCheck (copy)
 				task.delay(FIntPlusUpgradePollingIntervalMsModule / 1000, function()
-					-- upvalues: Flag (upval), Current (upval), PromptStateModule (upval), GetRobloxSubscriptionMembershipConfigModule (upval), MembershipConfigChangeCheckModule (upval), MembershipConfigSnapshot (upval), RobloxSubscriptionSignalsModule (upval), FinalizeRobloxSubscriptionUpsellFlowModule (upval), scheduleCheck (upval), isStillPolling (upval)
-					if isStillPolling() then
+					-- upvalues: Flag (upval), Current (upval), PromptStateModule (upval), GetRobloxSubscriptionMembershipConfigModule (upval), MembershipConfigChangeCheckModule (upval), MembershipConfigSnapshot (upval), RobloxSubscriptionSignalsModule (upval), FinalizeRobloxSubscriptionUpsellFlowModule (upval), scheduleCheck (upval)
+					if not Flag and Current.getPromptState() == PromptStateModule.SubscriptionStatusPolling then
 						GetRobloxSubscriptionMembershipConfigModule():andThen(function(Result)
 							-- upvalues: Flag (upval), Current (upval), PromptStateModule (upval), MembershipConfigChangeCheckModule (upval), MembershipConfigSnapshot (upval), RobloxSubscriptionSignalsModule (upval), FinalizeRobloxSubscriptionUpsellFlowModule (upval), scheduleCheck (upval)
 							if Flag or Current.getPromptState() ~= PromptStateModule.SubscriptionStatusPolling then return end
@@ -57,13 +54,15 @@ return function()
 							end
 							FinalizeRobloxSubscriptionUpsellFlowModule(true)
 						end)
+						
+						return
 					end
 				end)
 			end
 			
 			task.delay(FIntPlusUpgradePollingIntervalMsModule / 1000, function()
 				-- upvalues: Flag (ref), Current (copy), PromptStateModule (upval), GetRobloxSubscriptionMembershipConfigModule (upval), MembershipConfigChangeCheckModule (upval), MembershipConfigSnapshot (copy), RobloxSubscriptionSignalsModule (upval), FinalizeRobloxSubscriptionUpsellFlowModule (upval), scheduleCheck (copy)
-				if isStillPolling() then
+				if not Flag and Current.getPromptState() == PromptStateModule.SubscriptionStatusPolling then
 					GetRobloxSubscriptionMembershipConfigModule():andThen(function(Result)
 						-- upvalues: Flag (upval), Current (upval), PromptStateModule (upval), MembershipConfigChangeCheckModule (upval), MembershipConfigSnapshot (upval), RobloxSubscriptionSignalsModule (upval), FinalizeRobloxSubscriptionUpsellFlowModule (upval), scheduleCheck (upval)
 						if Flag or Current.getPromptState() ~= PromptStateModule.SubscriptionStatusPolling then return end
@@ -80,6 +79,8 @@ return function()
 						end
 						FinalizeRobloxSubscriptionUpsellFlowModule(true)
 					end)
+					
+					return
 				end
 			end)
 			

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
 local CFrameUtility = require(Parent.Thumbnailing).CFrameUtility
 local CameraUtility = require(Parent.Thumbnailing).CameraUtility
 local CharacterUtility = require(Parent.Thumbnailing).CharacterUtility

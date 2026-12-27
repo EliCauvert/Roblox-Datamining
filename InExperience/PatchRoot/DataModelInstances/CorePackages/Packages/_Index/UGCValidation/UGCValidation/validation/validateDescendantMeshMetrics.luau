@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent
 local AnalyticsModule = require(Parent.Analytics)
 local ConstantsModule = require(Parent.Constants)
@@ -76,46 +73,47 @@ return function(p2, p3)
 	local AllowEditableInstances = p3.allowEditableInstances
 	local NewFailureReasonsAccumulator = FailureReasonsAccumulatorModule.new()
 	
-	for _, Value in ParseContentIdsModule.parse(p2, ConstantsModule.MESH_CONTENT_ID_FIELDS, p3) do
-		local Data = {
-			fullName = Value.instance:GetFullName(),
-			fieldName = Value.fieldName,
-			contentId = Value.instance[Value.fieldName],
-			context = Value.instance.Name
+	for _, value in ParseContentIdsModule.parse(p2, ConstantsModule.MESH_CONTENT_ID_FIELDS, p3) do
+		local config = {
+			fullName = value.instance:GetFullName(),
+			fieldName = value.fieldName,
+			contentId = value.instance[value.fieldName],
+			context = value.instance.Name
 		}
-		local EditableMeshFromContextModule, EditableMeshFromContextModule2 = GetEditableMeshFromContextModule(Value.instance, Value.fieldName, p3)
+		local EditableMeshFromContextModule, EditableMeshFromContextModule2 = GetEditableMeshFromContextModule(value.instance, value.fieldName, p3)
 		
 		if not EditableMeshFromContextModule then
 			return false, {
-				string.format("Failed to load mesh for '%s'. Make sure mesh exists and try again.", Value.instance.Name)
+				string.format("Failed to load mesh for '%s'. Make sure mesh exists and try again.", value.instance.Name)
 			}
 		end
-		Data.editableMesh = EditableMeshFromContextModule2
+		config.editableMesh = EditableMeshFromContextModule2
 		
-		if Value.instance.ClassName ~= "MeshPart" then
-			if Value.instance.ClassName == "WrapTarget" then
-				assert(Value.fieldName == "CageMeshId")
-				Data.fullName ..= "OuterCage"
+		if value.instance.ClassName ~= "MeshPart" then
+			if value.instance.ClassName == "WrapTarget" then
+				assert(value.fieldName == "CageMeshId")
+				config.fullName ..= "OuterCage"
+				continue
 			end
 			continue
 		end
-		assert(Value.fieldName == "MeshId")
-		local MeshMinMaxModule, MeshMinMaxModule2, MeshMinMaxModule3, MeshMinMaxModule4 = GetMeshMinMaxModule(Data, p3)
+		assert(value.fieldName == "MeshId")
+		local MeshMinMaxModule, MeshMinMaxModule2, MeshMinMaxModule3, MeshMinMaxModule4 = GetMeshMinMaxModule(config, p3)
 		
 		if not MeshMinMaxModule then
 			NewFailureReasonsAccumulator:updateReasons(false, MeshMinMaxModule2)
 		end
 		if MeshMinMaxModule then
 			local CurrentTime = tick()
-			NewFailureReasonsAccumulator:updateReasons(validateMeshIsAtOrigin(Data, MeshMinMaxModule3, MeshMinMaxModule4, p3))
+			NewFailureReasonsAccumulator:updateReasons(validateMeshIsAtOrigin(config, MeshMinMaxModule3, MeshMinMaxModule4, p3))
 			AnalyticsModule.recordScriptTime("validateMeshIsAtOrigin", CurrentTime, p3)
 		end
 		local CurrentTime = tick()
-		NewFailureReasonsAccumulator:updateReasons(validateIsSkinned(Value.instance, IsServer, AllowEditableInstances, p3))
+		NewFailureReasonsAccumulator:updateReasons(validateIsSkinned(value.instance, IsServer, AllowEditableInstances, p3))
 		AnalyticsModule.recordScriptTime("validateIsSkinned", CurrentTime, p3)
 		
 		if not GetEngineFeatureEngineUGCValidationConsolidateAccessorySkinningModule() then
-			NewFailureReasonsAccumulator:updateReasons(ValidateSkinningTransferModule(Value.instance, p3))
+			NewFailureReasonsAccumulator:updateReasons(ValidateSkinningTransferModule(value.instance, p3))
 		end
 	end
 	return NewFailureReasonsAccumulator:getFinalResults()

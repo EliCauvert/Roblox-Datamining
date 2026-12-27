@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Module = {}
-local Config = {
+﻿local EnumNetworkStatusModule = {}
+local config = {
 	NotStarted = "NotStarted",
 	Fetching = "Fetching",
 	Done = "Done",
 	Failed = "Failed"
 }
-setmetatable(Module, {
+setmetatable(EnumNetworkStatusModule, {
 	__newindex = function(_, _, _) end,
 	__index = function(_, p1)
-		-- upvalues: Config (copy)
-		assert(Config[p1] ~= nil, "EnumNetworkStatus has no value: " .. tostring(p1))
+		-- upvalues: config (copy)
+		assert(config[p1] ~= nil, "EnumNetworkStatus has no value: " .. tostring(p1))
 		
-		return Config[p1]
+		return config[p1]
 	end
 })
 
-return Module
+return EnumNetworkStatusModule

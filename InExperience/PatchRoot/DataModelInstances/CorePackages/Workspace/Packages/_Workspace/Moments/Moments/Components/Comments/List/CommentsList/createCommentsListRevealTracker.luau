@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local _ = require(script:FindFirstAncestor("Moments").Parent.ViewRecycler)
+﻿local _ = require(script:FindFirstAncestor("Moments").Parent.ViewRecycler)
 
 return function(p1)
 	local Schedule = p1.schedule or function(Callback)
 		task.defer(Callback)
 	end
-	local T = {}
+	local t = {}
 	local v1 = nil
 	local Flag = false
 	local Flag1 = false
@@ -17,11 +14,13 @@ return function(p1)
 		if not Flag then
 			Flag = true
 			p1.onReady()
+			
+			return
 		end
 	end
 	
 	local function isVisibleRangeMeasured(): boolean
-		-- upvalues: v1 (ref), p1 (copy), T (copy)
+		-- upvalues: v1 (ref), p1 (copy), t (copy)
 		local v2 = v1
 		
 		if v2 == nil or v2.lastIndex < v2.firstIndex then
@@ -30,7 +29,7 @@ return function(p1)
 		for i = v2.firstIndex, v2.lastIndex do
 			local ItemKey = p1.getItemKey(i)
 			
-			if ItemKey == nil or not T[ItemKey] then
+			if ItemKey == nil or not t[ItemKey] then
 				return false
 			end
 		end
@@ -48,11 +47,13 @@ return function(p1)
 		end
 	end
 	
-	local function scheduleCheck()
+	local function _()
 		-- upvalues: Flag (ref), Flag1 (ref), Schedule (copy), check (copy)
 		if not Flag and not Flag1 then
 			Flag1 = true
 			Schedule(check)
+			
+			return
 		end
 	end
 	
@@ -60,11 +61,11 @@ return function(p1)
 	local UpdateItemMeasurementFunction = Layout.updateItemMeasurement
 	
 	function Layout.updateItemMeasurement(p2)
-		-- upvalues: UpdateItemMeasurementFunction (copy), Flag (ref), T (copy), Flag1 (ref), Schedule (copy), check (copy)
+		-- upvalues: UpdateItemMeasurementFunction (copy), Flag (ref), t (copy), Flag1 (ref), Schedule (copy), check (copy)
 		local UpdateItemMeasurementResult = UpdateItemMeasurementFunction(p2)
 		
 		if UpdateItemMeasurementResult.accepted and not Flag then
-			T[p2.itemKey] = true
+			t[p2.itemKey] = true
 			
 			if not Flag then
 				if Flag1 then

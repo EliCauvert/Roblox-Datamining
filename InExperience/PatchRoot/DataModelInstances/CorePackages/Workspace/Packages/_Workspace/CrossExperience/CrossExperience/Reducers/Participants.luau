@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local CrossExperience = script:FindFirstAncestor("CrossExperience")
+﻿local CrossExperience = script:FindFirstAncestor("CrossExperience")
 local DependenciesModule = require(CrossExperience.dependencies)
 local Rodux = DependenciesModule.Rodux
 local Cryo = DependenciesModule.Cryo
@@ -24,26 +21,32 @@ local MuteParticipant = require(CrossExperience.Actions).MuteParticipant
 local UnmuteParticipant = require(CrossExperience.Actions).UnmuteParticipant
 local _ = require(CrossExperience.Types)
 local UtilsModule = require(CrossExperience.Utils)
-local Config = {
+local config = {
 	participants = {},
 	activeUserIds = {},
 	publicVoiceFocusedUserIds = {}
 }
 
-local function v24(p1) --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Config (copy), UtilsModule (copy)
+local function _(p1)
+	-- upvalues: config (copy), UtilsModule (copy)
 	if p1 then
-		Config.participants = UtilsModule.stringMapToNumberMap(p1.participants)
-		Config.activeUserIds = p1.activeUserIds
-		Config.publicVoiceFocusedUserIds = UtilsModule.stringMapToNumberMap(p1.publicVoiceFocusedUserIds)
+		config.participants = UtilsModule.stringMapToNumberMap(p1.participants)
+		config.activeUserIds = p1.activeUserIds
+		config.publicVoiceFocusedUserIds = UtilsModule.stringMapToNumberMap(p1.publicVoiceFocusedUserIds)
 	end
-	return Config
+	return config
 end
 
 return function(p1)
-	-- upvalues: Rodux (copy), Config (copy), UtilsModule (copy), ParticipantAdded (copy), Cryo (copy), ParticipantRemoved (copy), ParticipantWasMuted (copy), ParticipantWasUnmuted (copy), VoiceChangerWasEnabled (copy), VoiceChangerWasDisabled (copy), VoicePackWasSet (copy), VoiceChangerFeedbackWasEnabled (copy), VoiceChangerFeedbackWasDisabled (copy), ParticipantIsActive (copy), ParticipantIsInactive (copy), ExperienceJoined (copy), RestoreState (copy), ParticipantAudioFocusChanged (copy), MuteParticipant (copy), UnmuteParticipant (copy), ExperienceLeft (copy), v24 (copy)
+	-- upvalues: Rodux (copy), config (copy), UtilsModule (copy), ParticipantAdded (copy), Cryo (copy), ParticipantRemoved (copy), ParticipantWasMuted (copy), ParticipantWasUnmuted (copy), VoiceChangerWasEnabled (copy), VoiceChangerWasDisabled (copy), VoicePackWasSet (copy), VoiceChangerFeedbackWasEnabled (copy), VoiceChangerFeedbackWasDisabled (copy), ParticipantIsActive (copy), ParticipantIsInactive (copy), ExperienceJoined (copy), RestoreState (copy), ParticipantAudioFocusChanged (copy), MuteParticipant (copy), UnmuteParticipant (copy), ExperienceLeft (copy)
 	local CreateReducerFunction = Rodux.createReducer
-	return CreateReducerFunction(v24(p1), {
+	
+	if p1 then
+		config.participants = UtilsModule.stringMapToNumberMap(p1.participants)
+		config.activeUserIds = p1.activeUserIds
+		config.publicVoiceFocusedUserIds = UtilsModule.stringMapToNumberMap(p1.publicVoiceFocusedUserIds)
+	end
+	return CreateReducerFunction(config, {
 		[ParticipantAdded.name] = function(p2, p3)
 			-- upvalues: Cryo (upval)
 			local Participant = p3.payload.participant
@@ -228,23 +231,15 @@ return function(p1)
 			-- upvalues: Cryo (upval)
 			local Payload = p3.payload
 			
-			if Payload.participants and Payload.activeUserIds then
-				return Cryo.Dictionary.join(p2, {
-					participants = Payload.participants,
-					activeUserIds = Payload.activeUserIds,
-					publicVoiceFocusedUserIds = Payload.publicVoiceFocusedUserIds
-				})
-			else
-				return p2
-			end
+			return if Payload.participants and Payload.activeUserIds then Cryo.Dictionary.join(p2, {
+				participants = Payload.participants,
+				activeUserIds = Payload.activeUserIds,
+				publicVoiceFocusedUserIds = Payload.publicVoiceFocusedUserIds
+			}) else p2
 		end,
 		[RestoreState.name] = function(p2, p3)
 			-- upvalues: Cryo (upval)
-			if p3.payload.Participants then
-				return Cryo.Dictionary.join({}, p3.payload.Participants)
-			else
-				return p2
-			end
+			return if p3.payload.Participants then Cryo.Dictionary.join({}, p3.payload.Participants) else p2
 		end,
 		[ParticipantAudioFocusChanged.name] = function(p2, p3)
 			-- upvalues: Cryo (upval)
@@ -252,11 +247,11 @@ return function(p1)
 			local Copy = table.clone(p2.publicVoiceFocusedUserIds)
 			
 			if ContextIds then
-				for i, ContextId in pairs(ContextIds) do
+				for i, contextId in pairs(ContextIds) do
 					local Number: number? = tonumber(i)
 					
 					if Number then
-						if ContextId == 1 then
+						if contextId == 1 then
 							Copy[Number] = true
 						else
 							Copy[Number] = nil

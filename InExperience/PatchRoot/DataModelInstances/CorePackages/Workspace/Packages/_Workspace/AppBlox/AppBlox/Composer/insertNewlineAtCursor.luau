@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-return function(Text: string, A: number)
-	if A < 1 then
+﻿return function(Text: string, p1: number)
+	if p1 < 1 then
 		local Length = utf8.len(Text)
 		local Text1 = Text .. "\n"
 		
@@ -12,10 +9,10 @@ return function(Text: string, A: number)
 			return Text1, 1
 		end
 	else
-		local OffsetResult = utf8.offset(Text, A)
+		local OffsetResult = utf8.offset(Text, p1)
 		
 		if OffsetResult ~= nil then
-			return string.sub(Text, 1, OffsetResult - 1) .. "\n" .. string.sub(Text, OffsetResult), A + 1
+			return string.sub(Text, 1, OffsetResult - 1) .. "\n" .. string.sub(Text, OffsetResult), p1 + 1
 		end
 		local Length = utf8.len(Text)
 		local Text2 = Text .. "\n"

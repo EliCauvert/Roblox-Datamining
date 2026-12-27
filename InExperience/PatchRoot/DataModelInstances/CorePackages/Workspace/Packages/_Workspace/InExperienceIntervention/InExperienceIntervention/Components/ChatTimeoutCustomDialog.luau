@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
+﻿local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
 local Parent = InExperienceIntervention.Parent
 local ReactModule = require(Parent.React)
 local InterventionContestFeedbackFooterModule = require(InExperienceIntervention.Components.InterventionContestFeedbackFooter)
@@ -51,12 +48,6 @@ function ChatTimeoutCustomDialog(p1)
 		-- upvalues: AbsoluteSize (copy), UseLayerCollectorResult (copy), Constants (upval), UseStateResult2 (copy)
 		UseStateResult2((math.min(UseLayerCollectorResult.absoluteSize.Y - Constants.UNIBAR_HEIGHT - Constants.DIALOG_HEADER_HEIGHT, if AbsoluteSize then AbsoluteSize.Y else 0)))
 	end, { UseLayerCollectorResult.absoluteSize.Y, AbsoluteSize })
-	local CannotSend1MinText = if p1.duration <= 60 then UseLocalizationResult.CannotSend1MinText else UseLocalizationFunction({
-		value = {
-			Constants.localizationKeys.CannotSendText,
-			number = math.ceil(p1.duration / 60)
-		}
-	}).value
 	
 	return ReactModule.createElement(PartialPageModal, {
 		title = UseLocalizationResult.TextChatSuspensionText,
@@ -90,7 +81,12 @@ function ChatTimeoutCustomDialog(p1)
 						ChatDisabledText = ReactModule.createElement(Text, {
 							LayoutOrder = 1,
 							TextWrapped = true,
-							Text = CannotSend1MinText,
+							Text = if p1.duration <= 60 then UseLocalizationResult.CannotSend1MinText else UseLocalizationFunction({
+								value = {
+									Constants.localizationKeys.CannotSendText,
+									number = math.ceil(p1.duration / 60)
+								}
+							}).value,
 							textStyle = UseStyleResult.Theme.TextEmphasis,
 							fontStyle = UseTokensResult.Typography.LabelLarge,
 							Size = UDim2.new(1, 0, 0, 0),

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -10,7 +7,6 @@ local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
 local OtterModule = require(CorePackages.Packages.Otter)
 local ReactFocusNavigationModule = require(CorePackages.Packages.ReactFocusNavigation)
-local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local UseLayoutValuesFunction = require(CorePackages.Workspace.Packages.PlayerList).Common.useLayoutValues
 local Parent = script.Parent.Parent
 local WithLayoutValuesFunction = require(Parent.Connection.LayoutValues).WithLayoutValues
@@ -21,7 +17,7 @@ local LocalPlayer = game:GetService("Players").LocalPlayer
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local OnBlockButtonActivatedModule = require(RobloxGui.Modules.Settings.onBlockButtonActivated)
-local Images = UIBloxModule.App.ImageSet.Images
+local Images = require(CorePackages.Packages.UIBlox).App.ImageSet.Images
 local IsNewInGameMenuEnabledModule = require(RobloxGui.Modules.isNewInGameMenuEnabled)
 local Parent1 = Parent.Parent
 local ClosePlayerDropDownModule = require(Parent1.Actions.ClosePlayerDropDown)
@@ -56,38 +52,32 @@ PlayerDropDown.validateProps = TModule.strictInterface({
 	focusedGuiObject = TModule.optional(TModule.instanceIsA("GuiObject")),
 	layoutValues = TModule.optional(TModule.table)
 })
-local Config = { dampingRatio = 1, frequency = 4 }
+local config = { dampingRatio = 1, frequency = 4 }
 
 function PlayerDropDown.init(p1)
 	-- upvalues: ReactModule (copy), RoactModule (copy), OtterModule (copy)
 	p1.state = { allVisible = false, contentVisible = false }
 	p1.buttonsContainerRef = ReactModule.createRef()
-	local Binding, Binding2 = RoactModule.createBinding(1)
-	p1.containerScale = Binding
-	p1.updateContainerScale = Binding2
+	p1.containerScale, p1.updateContainerScale = RoactModule.createBinding(1)
 	p1.containerScaleMotor = OtterModule.createSingleMotor(0)
 	p1.containerScaleMotor:onStep(function(p2)
 		-- upvalues: p1 (copy)
 		p1.updateContainerScale(p2)
 	end)
-	local Binding1, Binding2_1 = RoactModule.createBinding(1)
-	p1.transparency = Binding1
-	p1.updateTransparency = Binding2_1
+	p1.transparency, p1.updateTransparency = RoactModule.createBinding(1)
 	p1.transparencyMotor = OtterModule.createSingleMotor(0)
-	p1.transparencyMotor:onStep(function(A: number)
+	p1.transparencyMotor:onStep(function(p2: number)
 		-- upvalues: p1 (copy)
-		p1.updateTransparency(A)
+		p1.updateTransparency(p2)
 		
-		if A < 0.5 and p1.props.isVisible and p1.props.contentsVisible then
+		if p2 < 0.5 and p1.props.isVisible and p1.props.contentsVisible then
 			p1:setState({ contentVisible = true })
 		else
 			p1:setState({ contentVisible = false })
 		end
-		p1:setState({ allVisible = A < 1 })
+		p1:setState({ allVisible = p2 < 1 })
 	end)
-	local Binding3, Binding2_2 = RoactModule.createBinding(1)
-	p1.buttonTransparency = Binding3
-	p1.updateButtonTransparency = Binding2_2
+	p1.buttonTransparency, p1.updateButtonTransparency = RoactModule.createBinding(1)
 	p1.buttonTransparencyMotor = OtterModule.createSingleMotor(0)
 	p1.buttonTransparencyMotor:onStep(function(p2)
 		-- upvalues: p1 (copy)
@@ -126,6 +116,8 @@ function PlayerDropDown.createBlockButton(p1, PlayerRelationship)
 			-- upvalues: PlayerRelationship (copy), p1 (copy), SelectedPlayer (copy), OnBlockButtonActivatedModule (upval)
 			if PlayerRelationship.isBlocked then
 				p1.props.unblockPlayer(SelectedPlayer)
+				
+				return
 			else
 				OnBlockButtonActivatedModule(SelectedPlayer, nil, p1.__componentName, {
 					onBlockingSuccess = function()
@@ -160,6 +152,8 @@ function PlayerDropDown.createReportButton(p1)
 			-- upvalues: IsNewInGameMenuEnabledModule (upval), RobloxGui (upval), SelectedPlayer (copy), p1 (copy)
 			if IsNewInGameMenuEnabledModule() then
 				require(RobloxGui.Modules.InGameMenuInit).openReportDialog(SelectedPlayer, p1.__componentName)
+				
+				return
 			else
 				require(RobloxGui.Modules.Settings.Pages.ReportAbuseMenuContainerPage):ReportPlayer(SelectedPlayer, p1.__componentName)
 				p1.props.closeDropDown()
@@ -199,7 +193,7 @@ function PlayerDropDown.render(p1)
 		if not SelectedPlayer or p1.props.isTenFootInterface then
 			return nil
 		end
-		local Data = {
+		local config = {
 			UIScale = RoactModule.createElement("UIScale", { Scale = p1.containerScale }),
 			UIListLayout = RoactModule.createElement("UIListLayout", {
 				Padding = UDim.new(0, LayoutValues.DropDownButtonPadding),
@@ -217,16 +211,16 @@ function PlayerDropDown.render(p1)
 		
 		if SelectedPlayer ~= LocalPlayer then
 			if not PlayerRelationship.isBlocked then
-				Data.FriendButton = p1:createFriendButton(PlayerRelationship)
+				config.FriendButton = p1:createFriendButton(PlayerRelationship)
 				NewDropDownButtonPadding = NewDropDownButtonPadding + LayoutValues.DropDownButtonPadding + LayoutValues.DropDownButtonSizeY
 			end
-			Data.BlockButton = p1:createBlockButton(PlayerRelationship)
+			config.BlockButton = p1:createBlockButton(PlayerRelationship)
 			local NewNewDropDownButtonPadding = NewDropDownButtonPadding + LayoutValues.DropDownButtonPadding + LayoutValues.DropDownButtonSizeY
-			Data.ReportButton = p1:createReportButton()
+			config.ReportButton = p1:createReportButton()
 			NewDropDownButtonPadding = NewNewDropDownButtonPadding + LayoutValues.DropDownButtonPadding + LayoutValues.DropDownButtonSizeY
 		end
 		if p1.props.inspectMenuEnabled then
-			Data.InspectButton = p1:createInspectButton()
+			config.InspectButton = p1:createInspectButton()
 			NewDropDownButtonPadding = NewDropDownButtonPadding + LayoutValues.DropDownButtonPadding + LayoutValues.DropDownButtonSizeY
 		end
 		return RoactModule.createElement("ImageButton", {
@@ -256,7 +250,7 @@ function PlayerDropDown.render(p1)
 				BackgroundTransparency = 1,
 				ClipsDescendants = true,
 				[RoactModule.Ref] = p1.buttonsContainerRef
-			}, Data)
+			}, config)
 		})
 	end)
 end
@@ -274,10 +268,10 @@ function PlayerDropDown.getButtonTransparency(p1)
 end
 
 function PlayerDropDown.didUpdate(p1, _, p2)
-	-- upvalues: OtterModule (copy), Config (copy)
-	p1.containerScaleMotor:setGoal(OtterModule.spring(p1:getScale(), Config))
-	p1.transparencyMotor:setGoal(OtterModule.spring(p1:getTransparency(), Config))
-	p1.buttonTransparencyMotor:setGoal(OtterModule.spring(p1:getButtonTransparency(), Config))
+	-- upvalues: OtterModule (copy), config (copy)
+	p1.containerScaleMotor:setGoal(OtterModule.spring(p1:getScale(), config))
+	p1.transparencyMotor:setGoal(OtterModule.spring(p1:getTransparency(), config))
+	p1.buttonTransparencyMotor:setGoal(OtterModule.spring(p1:getButtonTransparency(), config))
 	
 	if p1.props.isUsingGamepad and (p2.contentVisible ~= p1.state.contentVisible or not p1.props.focusedGuiObject) and p1.state.contentVisible and p1.buttonsContainerRef.current then
 		p1.props.focusGuiObject(p1.buttonsContainerRef.current)
@@ -345,8 +339,4 @@ local function PlayerDropDownWrapper(p1)
 	}))
 end
 
-if FFlagPlayerListReduceRerendersModule then
-	return ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PlayerDropDownWrapper))
-else
-	return RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PlayerDropDownWrapper)
-end
+return if FFlagPlayerListReduceRerendersModule then ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PlayerDropDownWrapper)) else RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PlayerDropDownWrapper)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -18,7 +15,7 @@ local Default = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).def
 local MicTalkingUpdateFrequency = game:DefineFastInt("MicTalkingUpdateFrequency", 3)
 local _UDim2 = UDim2.fromOffset(28, 28)
 
-local function useJoinBinding(p1, p2)
+local function _(p1, p2)
 	-- upvalues: ReactModule (copy), RoactModule (copy)
 	return ReactModule.useMemo(function()
 		-- upvalues: RoactModule (upval), p1 (copy), p2 (copy)
@@ -26,32 +23,18 @@ local function useJoinBinding(p1, p2)
 	end, { p1, p2 })
 end
 
-local function mapLevelToIcon(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: ConstantsModule (copy), Default (copy)
 	return function(Entry)
 		-- upvalues: ConstantsModule (upval), Default (upval), p1 (copy), p2 (copy)
 		local Entry1 = Entry[1]
 		local Entry2: number = Entry[2]
 		
-		if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then
-			return Default:GetIcon("Muted", p1)
-		elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING or Entry1 == ConstantsModule.VOICE_STATE.HIDDEN then
-			if p2 and p1 == "MicLight" then
-				return Default:GetIcon("Connecting", "MicDark")
-			else
-				return Default:GetIcon("Connecting", p1)
-			end
-		elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then
-			return Default:GetIcon("Unmuted0", p1)
-		elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then
-			return Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * Entry2) * 20), p1)
-		else
-			return Default:GetIcon("Error", p1)
-		end
+		return if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then Default:GetIcon("Muted", p1) elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING or Entry1 == ConstantsModule.VOICE_STATE.HIDDEN then if p2 and p1 == "MicLight" then Default:GetIcon("Connecting", "MicDark") else Default:GetIcon("Connecting", p1) elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then Default:GetIcon("Unmuted0", p1) elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * Entry2) * 20), p1) else Default:GetIcon("Error", p1)
 	end
 end
 
-local Set = {
+local config = {
 	[ConstantsModule.VOICE_STATE.ERROR] = true,
 	[ConstantsModule.VOICE_STATE.HIDDEN] = true
 }
@@ -67,7 +50,7 @@ local function createTweenShimmeringEffect(UseRefResult)
 end
 
 return function(p1)
-	-- upvalues: UseVoiceStateModule (copy), ReactModule (copy), RoactModule (copy), GenerateGUID (copy), ConstantsModule (copy), createTweenShimmeringEffect (copy), RunService (copy), MicTalkingUpdateFrequency (copy), Set (copy), ReactIsModule (copy), Default (copy), UseSelectionCursorFunction (copy), CursorKind (copy), _UDim2 (copy)
+	-- upvalues: UseVoiceStateModule (copy), ReactModule (copy), RoactModule (copy), GenerateGUID (copy), ConstantsModule (copy), createTweenShimmeringEffect (copy), RunService (copy), MicTalkingUpdateFrequency (copy), config (copy), ReactIsModule (copy), Default (copy), UseSelectionCursorFunction (copy), CursorKind (copy), _UDim2 (copy)
 	local UseVoiceStateModuleResult = UseVoiceStateModule(p1.userId, p1.disable or false)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local NoSelectable = p1.selectable == nil or p1.selectable
@@ -119,13 +102,13 @@ return function(p1)
 			RunService:UnbindFromRenderStep(Current)
 		end
 	end, { Current })
-	local Inverted = not (p1.hideOnError and (not UseVoiceStateModuleResult or Set[UseVoiceStateModuleResult]))
+	local Inverted = not (p1.hideOnError and (not UseVoiceStateModuleResult or config[UseVoiceStateModuleResult]))
 	local MapResult = if UseVoiceStateModuleResult == ConstantsModule.VOICE_STATE.LOCAL_MUTED then 0.5 else 0
 	
 	if p1.iconTransparency then
-		MapResult = if ReactIsModule.isBinding(p1.iconTransparency) then p1.iconTransparency:map(function(A: number): number
+		MapResult = if ReactIsModule.isBinding(p1.iconTransparency) then p1.iconTransparency:map(function(p2: number): number
 			-- upvalues: MapResult (copy)
-			return 1 - (1 - A) * (1 - MapResult)
+			return 1 - (1 - p2) * (1 - MapResult)
 		end) else 1 - (1 - p1.iconTransparency) * (1 - MapResult)
 	end
 	return RoactModule.createElement("ImageButton", {
@@ -141,21 +124,7 @@ return function(p1)
 				local Entry1 = Entry[1]
 				local Entry2: number = Entry[2]
 				
-				if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then
-					return Default:GetIcon("Muted", IconStyle)
-				elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING or Entry1 == ConstantsModule.VOICE_STATE.HIDDEN then
-					if IsShowConnectingShimmer and IconStyle == "MicLight" then
-						return Default:GetIcon("Connecting", "MicDark")
-					else
-						return Default:GetIcon("Connecting", IconStyle)
-					end
-				elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then
-					return Default:GetIcon("Unmuted0", IconStyle)
-				elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then
-					return Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * Entry2) * 20), IconStyle)
-				else
-					return Default:GetIcon("Error", IconStyle)
-				end
+				return if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then Default:GetIcon("Muted", IconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING or Entry1 == ConstantsModule.VOICE_STATE.HIDDEN then if IsShowConnectingShimmer and IconStyle == "MicLight" then Default:GetIcon("Connecting", "MicDark") else Default:GetIcon("Connecting", IconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then Default:GetIcon("Unmuted0", IconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then Default:GetIcon("Unmuted" .. tostring(math.floor(0.5 + 5 * Entry2) * 20), IconStyle) else Default:GetIcon("Error", IconStyle)
 			end)
 		end, { p1.iconStyle, IsShowConnectingShimmer }),
 		ImageTransparency = MapResult,

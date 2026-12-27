@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.SduiCoreSystem)
 local SendSduiFeedItemImpressionsModule = require(SduiSharedContent.Components.sendSduiFeedItemImpressions)
 
-local function overlaps(AbsolutePosition, Vector, Vector1, Vector2): boolean --[[ Line: 31 | Recovered 1 call inlined by the compiler ]]
-	return Vector2.X > 0 and (Vector2.Y > 0 and (Vector1.X < Vector.X and (Vector1.Y < Vector.Y and AbsolutePosition.X < Vector1.X + Vector2.X))) and AbsolutePosition.Y < Vector1.Y + Vector2.Y
+local function _(Vector, Vector1, Vector2, Vector3): boolean
+	return Vector3.X > 0 and (Vector3.Y > 0 and (Vector2.X < Vector1.X and (Vector2.Y < Vector1.Y and Vector.X < Vector2.X + Vector3.X))) and Vector.Y < Vector2.Y + Vector3.Y
 end
 
 local function isFeedOnScreen(Frame: Frame): boolean
-	-- upvalues: overlaps (copy)
 	if Frame == nil then
 		return false
 	end
@@ -41,7 +37,7 @@ local function isFeedOnScreen(Frame: Frame): boolean
 				local AbsolutePosition1 = Parent.AbsolutePosition
 				local AbsoluteSize1 = Parent.AbsoluteSize
 				
-				if not (AbsoluteSize1.X > 0 and (AbsoluteSize1.Y > 0 and (AbsolutePosition1.X < NewAbsolutePosition.X and (AbsolutePosition1.Y < NewAbsolutePosition.Y and (AbsolutePosition.X < AbsolutePosition1.X + AbsoluteSize1.X and AbsolutePosition.Y < AbsolutePosition1.Y + AbsoluteSize1.Y))))) then
+				if AbsoluteSize1.X <= 0 or (AbsoluteSize1.Y <= 0 or (AbsolutePosition1.X >= NewAbsolutePosition.X or (AbsolutePosition1.Y >= NewAbsolutePosition.Y or (AbsolutePosition.X >= AbsolutePosition1.X + AbsoluteSize1.X or AbsolutePosition.Y >= AbsolutePosition1.Y + AbsoluteSize1.Y)))) then
 					return false
 				end
 			end
@@ -64,7 +60,7 @@ local function isFeedOnScreen(Frame: Frame): boolean
 	else
 		local AbsolutePosition2 = Frame1.AbsolutePosition
 		
-		return overlaps(AbsolutePosition, NewAbsolutePosition, AbsolutePosition2, AbsoluteSize2)
+		return AbsoluteSize2.X > 0 and (AbsoluteSize2.Y > 0 and (AbsolutePosition2.X < NewAbsolutePosition.X and (AbsolutePosition2.Y < NewAbsolutePosition.Y and AbsolutePosition.X < AbsolutePosition2.X + AbsoluteSize2.X))) and AbsolutePosition.Y < AbsolutePosition2.Y + AbsoluteSize2.Y
 	end
 end
 
@@ -104,6 +100,8 @@ return function(Current)
 			UseRefResult1.current[Current] = true
 			local SduiContext = Current1.sduiContext
 			SendSduiFeedItemImpressionsModule(SduiContext, Current1.feedItems, { Current }, SduiContext.configKey or SduiContext.appPage)
+			
+			return
 		elseif UseRefResult4.current == nil then
 			UseRefResult4.current = task.delay(0.25, function()
 				-- upvalues: UseRefResult4 (upval), UseRefResult6 (upval), UseRefResult5 (upval)

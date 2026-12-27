@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local FoundationModule = require(Parent.Foundation)
 local MotionModule = require(Parent.Motion)
@@ -47,6 +44,8 @@ local function AnimatedIcon(p1)
 					end
 				end
 			})
+			
+			return
 		end
 	end, { UseMotionResult2, p1.shouldAnimate, UseMemoResult })
 	

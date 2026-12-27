@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local _ = require(Parent.Signals)
 local PromiseModule = require(Parent.Promise)
@@ -20,20 +17,20 @@ end
 
 return function(p1)
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), UserSettingsRequestsModule (copy), resolveLocalUserId (copy), LocalUserIdStore (copy), PromiseModule (copy)
-	local Data = { network = (p1 or {}).network }
+	local config = { network = (p1 or {}).network }
 	local DataCacheModule = CreateDataCacheModule()
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		cache = DataCacheModule,
 		fetchFn = function(_, _)
-			-- upvalues: UserSettingsRequestsModule (upval), Data (copy)
-			return UserSettingsRequestsModule.fetchSettingsAndOptions(Data)
+			-- upvalues: UserSettingsRequestsModule (upval), config (copy)
+			return UserSettingsRequestsModule.fetchSettingsAndOptions(config)
 		end
 	})
 	
-	local function writeAccountThemeToCache(CurrentUserId, CurrentValue) --[[ Line: 74 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p2, CurrentValue)
 		-- upvalues: DataCacheModule (copy)
-		DataCacheModule.updateItem(CurrentUserId, { accountTheme = { currentValue = CurrentValue } })
+		DataCacheModule.updateItem(p2, { accountTheme = { currentValue = CurrentValue } })
 	end
 	
 	return {
@@ -68,22 +65,22 @@ return function(p1)
 			return DataResolverModule.getCachedItem(resolveLocalUserId(p2)).status(p2)
 		end,
 		updateAccountTheme = function(AccountTheme)
-			-- upvalues: LocalUserIdStore (upval), DataResolverModule (copy), resolveLocalUserId (upval), DataCacheModule (copy), UserSettingsRequestsModule (upval), Data (copy), PromiseModule (upval), writeAccountThemeToCache (copy)
+			-- upvalues: LocalUserIdStore (upval), DataResolverModule (copy), resolveLocalUserId (upval), DataCacheModule (copy), UserSettingsRequestsModule (upval), config (copy), PromiseModule (upval)
 			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
 			local DataResult = DataResolverModule.getCachedItem(resolveLocalUserId(false)).data(false)
 			local AccountTheme1 = DataResult and DataResult.accountTheme
 			local CurrentValue = AccountTheme1 and AccountTheme1.currentValue
-			writeAccountThemeToCache(CurrentUserId, AccountTheme)
+			DataCacheModule.updateItem(CurrentUserId, { accountTheme = { currentValue = AccountTheme } })
 			
-			return UserSettingsRequestsModule.postUserSettings({ accountTheme = AccountTheme }, Data):catch(function(Err)
-				-- upvalues: LocalUserIdStore (upval), CurrentUserId (copy), PromiseModule (upval), CurrentValue (copy), DataCacheModule (upval), DataResolverModule (upval), resolveLocalUserId (upval), writeAccountThemeToCache (upval)
+			return UserSettingsRequestsModule.postUserSettings({ accountTheme = AccountTheme }, config):catch(function(Err)
+				-- upvalues: LocalUserIdStore (upval), CurrentUserId (copy), PromiseModule (upval), CurrentValue (copy), DataCacheModule (upval), DataResolverModule (upval), resolveLocalUserId (upval)
 				if LocalUserIdStore.getCurrentUserId(false) ~= CurrentUserId then
 					return PromiseModule.reject(Err)
 				end
 				if CurrentValue == nil then
 					local _ = DataResolverModule.fetchItem(resolveLocalUserId(false))
 				else
-					writeAccountThemeToCache(CurrentUserId, CurrentValue)
+					DataCacheModule.updateItem(CurrentUserId, { accountTheme = { currentValue = CurrentValue } })
 				end
 				return PromiseModule.reject(Err)
 			end)

@@ -1,47 +1,46 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+﻿local _ = require(script.Parent.Parent.Types)
 
-local _ = require(script.Parent.Parent.Types)
-
-local function getItemSlotCost(p1, Count, Callback): number --[[ Line: 8 | Recovered 1 call inlined by the compiler ]]
-	return if Callback(p1, Count) then 2 else 1
+local function _(p1, p2, Callback): number
+	return if Callback(p1, p2) then 2 else 1
 end
 
 local function buildUniformRows(p1, p2: number)
 	local List = {}
 	
 	for i = 1, #p1, p2 do
-		local T = {}
-		table.move(p1, i, math.min(i + p2 - 1, #p1), 1, T)
-		table.insert(List, T)
+		local t = {}
+		table.move(p1, i, math.min(i + p2 - 1, #p1), 1, t)
+		table.insert(List, t)
 	end
 	return List
 end
 
 return {
 	ROBUX_TILE_SLOT_COST = 2,
-	buildItemGridRows = function(p3, p4, p5)
-		-- upvalues: buildUniformRows (copy), getItemSlotCost (copy)
-		if p5 == nil then
+	buildItemGridRows = function(p3, p4, Callback)
+		-- upvalues: buildUniformRows (copy)
+		if Callback == nil then
 			return (buildUniformRows(p3, p4))
 		end
 		local List = {}
-		local Index = 1
-		while Index <= #p3 do
+		local Count = 1
+		while Count <= #p3 do
 			local List1 = {}
 			local Total = 0
-			local Count = 1
-			while Index <= #p3 do
-				local v1 = p3[Index]
-				local ItemSlotCost: number = getItemSlotCost(v1, Count, p5)
+			local Count1 = 1
+			while Count <= #p3 do
+				local v1 = p3[Count]
+				local Amount: number = if Callback(v1, Count1) then 2 else 1
+				local v2: boolean = p4 < Total + Amount and #List1 > 0
 				
-				if p4 < Total + ItemSlotCost and #List1 > 0 then break end
-				table.insert(List1, v1)
-				Total += ItemSlotCost
-				Index += 1
-				Count += 1
-				
-				if p4 <= Total then break end
+				if not v2 then
+					table.insert(List1, v1)
+					Total += Amount
+					Count += 1
+					Count1 += 1
+					v2 = p4 <= Total
+				end
+				if v2 then break end
 			end
 			table.insert(List, List1)
 		end

@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
+﻿local UtilsModule = require(script:FindFirstAncestor("VrSpatialUi").Utils)
+local DragBarModule = {}
+DragBarModule.__index = DragBarModule
 
-local UtilsModule = require(script:FindFirstAncestor("VrSpatialUi").Utils)
-local Module = {}
-Module.__index = Module
-
-function Module:getCFrame()
+function DragBarModule:getCFrame()
 	return self.part.CFrame
 end
 
-function Module:setCFrame(p1)
+function DragBarModule:setCFrame(p1)
 	self.part.CFrame = p1
 end
 
-function Module:updateTransparency()
+function DragBarModule:updateTransparency()
 	if self.dragBarState == "Hovering" then
 		self.dragBarImage.ImageTransparency = 0.2
 		
@@ -21,12 +18,14 @@ function Module:updateTransparency()
 	end
 	if self.dragBarState == "Dragging" then
 		self.dragBarImage.ImageTransparency = 0
+		
+		return
 	else
 		self.dragBarImage.ImageTransparency = 0.6
 	end
 end
 
-function Module:updateState()
+function DragBarModule:updateState()
 	if self.dragging then
 		self.dragBarState = "Dragging"
 	elseif self.hovering and not self.dragging then
@@ -37,41 +36,41 @@ function Module:updateState()
 	self:updateTransparency()
 end
 
-function Module:startDrag(UiGroupOffSet)
+function DragBarModule:startDrag(UiGroupOffSet)
 	self.everDragged = true
 	self.dragging = true
 	self.uiGroupOffSet = UiGroupOffSet
 	self:updateState()
 end
 
-function Module:isEverDragged()
+function DragBarModule:isEverDragged()
 	return self.everDragged
 end
 
-function Module:dragEnd()
+function DragBarModule:dragEnd()
 	self.dragging = false
 	self:updateState()
 end
 
-function Module:startHover()
+function DragBarModule:startHover()
 	self.hovering = true
 	self:updateState()
 end
 
-function Module:hoverEnd()
+function DragBarModule:hoverEnd()
 	self.hovering = false
 	self:updateState()
 end
 
-function Module:show()
+function DragBarModule:show()
 	self.part.Parent = self.partsParent
 end
 
-function Module:hide()
+function DragBarModule:hide()
 	self.part.Parent = nil
 end
 
-function Module:rescale(p1)
+function DragBarModule:rescale(p1)
 	-- upvalues: UtilsModule (copy)
 	self.part.Size *= p1
 	
@@ -80,9 +79,9 @@ function Module:rescale(p1)
 	end
 end
 
-function Module.new(Part, DragBarImage)
-	-- upvalues: Module (copy)
-	local Data = {
+function DragBarModule.new(Part, DragBarImage)
+	-- upvalues: DragBarModule (copy)
+	local config = {
 		hovering = false,
 		dragging = false,
 		everDragged = false,
@@ -92,10 +91,10 @@ function Module.new(Part, DragBarImage)
 		dragBarImage = DragBarImage,
 		partsParent = Part.Parent
 	}
-	setmetatable(Data, Module)
-	Data.dragBarImage.ImageTransparency = 0.6
+	setmetatable(config, DragBarModule)
+	config.dragBarImage.ImageTransparency = 0.6
 	
-	return Data
+	return config
 end
 
-return Module
+return DragBarModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local HttpClientModule = require(Parent.HttpClient)
 local HttpModule = require(Parent.Http)
 local TModule = require(Parent.t)
@@ -33,13 +30,13 @@ end
 return {
 	fetchUniversePermissions = function(p1, p2)
 		-- upvalues: HttpModule (copy), FetchFunction (copy), decodeUniversePermissions (copy), AsPromiseFunction (copy)
-		local p3 = p2 or {}
+		local P2 = p2 or {}
 		
 		return AsPromiseFunction((FetchFunction({
 			method = "GET",
 			analyticsKey = "groups.universe-permissions",
-			network = p3.network,
-			url = `{p3.baseUrl or HttpModule.Url.GROUPS_URL}v2/universes/{p1}/permissions/resolved`,
+			network = P2.network,
+			url = `{P2.baseUrl or HttpModule.Url.GROUPS_URL}v2/universes/{p1}/permissions/resolved`,
 			decode = decodeUniversePermissions
 		})))
 	end

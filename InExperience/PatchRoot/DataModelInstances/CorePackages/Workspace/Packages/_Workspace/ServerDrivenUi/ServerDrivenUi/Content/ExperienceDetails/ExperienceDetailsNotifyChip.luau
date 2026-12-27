@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local Game1 = require(Parent.DataHydration).Game
-local RoactUtilsModule = require(Parent.RoactUtils)
 local LocalizationModule = require(Parent.Localization)
 local SduiChip = require(Parent.SduiFoundation).SduiChip
 local ToastRoduxModule = require(Parent.ToastRodux)
@@ -17,7 +13,7 @@ local SetCurrentToastMessageFunction = ToastRoduxModule.Actions.SetCurrentToastM
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local GameFollowFunction = require(Parent.DiscoveryAnalytics).Events.gameFollow
 local FFlagLuaAppAddUniverseIdToEngagementEvents = require(Parent.SharedFlags).FFlagLuaAppAddUniverseIdToEngagementEvents
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
 local UseOptimisticUpdateStatusModule = require(ServerDrivenUi.Content.ExperienceDetails.Hooks.useOptimisticUpdateStatus)
@@ -86,17 +82,13 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UseDispatchResult, Name, UseLocalizationResult })))
 	
-	if UseAppPolicyFunction(function(p2)
+	return if UseAppPolicyFunction(function(p2)
 		return p2.getNotificationsCanReceiveExperience()
-	end) then
-		return ReactModule.createElement(SduiChip, {
-			text = UseLocalizationResult.notifications,
-			leadingIconName = FoundationModule.Enums.IconName.Bell,
-			leadingIconVariant = if IsFollowing then FoundationModule.Enums.IconVariant.Filled else nil,
-			onActivated = UseOptimisticUpdateStatusModuleResult,
-			layoutOrder = LayoutOrder
-		})
-	else
-		return nil
-	end
+	end) then ReactModule.createElement(SduiChip, {
+		text = UseLocalizationResult.notifications,
+		leadingIconName = FoundationModule.Enums.IconName.Bell,
+		leadingIconVariant = if IsFollowing then FoundationModule.Enums.IconVariant.Filled else nil,
+		onActivated = UseOptimisticUpdateStatusModuleResult,
+		layoutOrder = LayoutOrder
+	}) else nil
 end)

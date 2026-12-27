@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local CommentTimestampModule = require(script.Parent.commentTimestamp)
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Config = {
+local config = {
 	minutes = "Feature.Moments.Label.CommentTimestampMinutes",
 	hours = "Feature.Moments.Label.CommentTimestampHours",
 	days = "Feature.Moments.Label.CommentTimestampDays",
@@ -16,7 +13,7 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), CommentTimestampModule (copy), UseLocalizationFunction (copy), Config (copy)
+	-- upvalues: ReactModule (copy), CommentTimestampModule (copy), UseLocalizationFunction (copy), config (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CommentTimestampModule (upval), p1 (copy)
 		return CommentTimestampModule.parseTimestamp(p1)
@@ -39,6 +36,8 @@ return function(p1)
 			
 			if NextChangeTimestamp == nil then
 				DelayedThread = nil
+				
+				return
 			else
 				DelayedThread = task.delay(math.max(0, NextChangeTimestamp - UnixTimestampMillis) / 1000, function()
 					-- upvalues: DelayedThread (upval), Flag (upval), UseStateResult2 (upval), scheduleUpdate (upval)
@@ -47,6 +46,8 @@ return function(p1)
 					if not Flag then
 						UseStateResult2(DateTime.now().UnixTimestampMillis)
 						scheduleUpdate()
+						
+						return
 					end
 				end)
 			end
@@ -66,7 +67,7 @@ return function(p1)
 	end, { UseMemoResult })
 	local RelativeAge = CommentTimestampModule.getRelativeAge(UseMemoResult, UseStateResult)
 	local UseLocalizationResult = UseLocalizationFunction({
-		timestamp = if RelativeAge == nil then nil elseif RelativeAge.unit == "now" then "Feature.Moments.Label.CommentTimestampNow" else { Config[RelativeAge.unit], count = RelativeAge.count }
+		timestamp = if RelativeAge == nil then nil elseif RelativeAge.unit == "now" then "Feature.Moments.Label.CommentTimestampNow" else { config[RelativeAge.unit], count = RelativeAge.count }
 	})
 	
 	return if RelativeAge == nil then nil else UseLocalizationResult.timestamp

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local ScriptContext = game:GetService("ScriptContext")
 local ReactModule = require(CorePackages.Packages.React)
@@ -24,10 +21,10 @@ return function(p1)
 		local Unstable_parseReactErrorResult, Unstable_parseReactErrorResult2 = ReactModule.unstable_parseReactError(p2)
 		local Message = Unstable_parseReactErrorResult.message
 		local Stack = Unstable_parseReactErrorResult.stack or p3
-		local p6 = p5 or Unstable_parseReactErrorResult2
+		local P5 = p5 or Unstable_parseReactErrorResult2
 		local CleanPiiResult = PiiFilter:cleanPii(Message)
 		local CleanPiiResult1 = PiiFilter:cleanPii(Stack)
-		local CleanPiiResult2 = if p6 == nil then nil else PiiFilter:cleanPii(p6)
+		local CleanPiiResult2 = if P5 == nil then nil else PiiFilter:cleanPii(P5)
 		
 		if RateLimiter ~= nil then
 			local Text = CleanPiiResult .. CleanPiiResult1
@@ -35,8 +32,8 @@ return function(p1)
 			if RateLimiter:isRateLimited(Text) then return end
 			RateLimiter:increment(Text)
 		end
-		for _, Reporter in p1.reporters do
-			Reporter:reportErrorDeferred(CleanPiiResult, CleanPiiResult1, CleanPiiResult2)
+		for _, reporter in p1.reporters do
+			reporter:reportErrorDeferred(CleanPiiResult, CleanPiiResult1, CleanPiiResult2)
 		end
 		if p1.onErrorReported ~= nil then
 			p1.onErrorReported()

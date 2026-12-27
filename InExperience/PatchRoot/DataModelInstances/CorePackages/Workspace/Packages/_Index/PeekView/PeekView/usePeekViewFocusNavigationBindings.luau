@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("PeekView").Parent
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
-local ReactModule = require(Parent.React)
+local ReactModule = require(script:FindFirstAncestor("PeekView").Parent.React)
 
 return function(Callback)
 	-- upvalues: ReactModule (copy), RunService (copy), UserInputService (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local VoiceChatService = game:GetService("VoiceChatService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -124,31 +121,31 @@ function BubbleChatApp.getCameraPermissionWithoutRequest(p1)
 end
 
 function BubbleChatApp.updateTrackedAncestryConnections(p1)
-	local T = {}
+	local t = {}
 	
 	if p1.props.characters then
-		for _, Character in pairs(p1.props.characters) do
-			if Character then
-				T[Character] = true
+		for _, character in pairs(p1.props.characters) do
+			if character then
+				t[character] = true
 			end
 		end
 	end
 	if p1.props.mockUserIdToPartOrModel then
-		for _, Value in pairs(p1.props.mockUserIdToPartOrModel) do
-			if Value then
-				T[Value] = true
+		for _, value in pairs(p1.props.mockUserIdToPartOrModel) do
+			if value then
+				t[value] = true
 			end
 		end
 	end
-	for i in pairs(T) do
+	for i in pairs(t) do
 		if not p1.ancestryConnections[i] then
 			p1.ancestryConnections[i] = i.AncestryChanged:Connect(p1.onTrackedAncestryChanged)
 		end
 	end
-	for i, AncestryConnection in pairs(p1.ancestryConnections) do
-		if not T[i] then
-			AncestryConnection:Disconnect()
-			p1.ancestryConnections[i] = nil
+	for i1, ancestryConnection in pairs(p1.ancestryConnections) do
+		if not t[i1] then
+			ancestryConnection:Disconnect()
+			p1.ancestryConnections[i1] = nil
 		end
 	end
 end
@@ -177,11 +174,7 @@ function BubbleChatApp.didMount(p2)
 		-- upvalues: Players (upval), VoiceChatService (upval), NewResult (upval), p2 (copy), IXPServiceWrapperModule (upval), GetFStringVoicePerformanceIXPLayerNameModule (upval)
 		local Success, Result = pcall(function()
 			-- upvalues: Players (upval), VoiceChatService (upval)
-			if Players.LocalPlayer then
-				return VoiceChatService:IsVoiceEnabledForUserIdAsync(Players.LocalPlayer.UserId)
-			else
-				return false
-			end
+			return if Players.LocalPlayer then VoiceChatService:IsVoiceEnabledForUserIdAsync(Players.LocalPlayer.UserId) else false
 		end)
 		
 		if not Success then
@@ -208,8 +201,8 @@ function BubbleChatApp.willUnmount(p2)
 	if ExpChatBubbleChatRerenderOnAncestryChange then
 		p2.isMounted = false
 		
-		for i, AncestryConnection in pairs(p2.ancestryConnections) do
-			AncestryConnection:Disconnect()
+		for i, ancestryConnection in pairs(p2.ancestryConnections) do
+			ancestryConnection:Disconnect()
 			p2.ancestryConnections[i] = nil
 		end
 	end
@@ -217,33 +210,33 @@ end
 
 function BubbleChatApp.render(p3)
 	-- upvalues: GlobalFlagsModule (copy), Players (copy), RoactModule (copy), Dictionary (copy), BillboardGuiModule (copy)
-	local T = {}
+	local t = {}
 	
 	if p3.props.characters then
-		for i, Character in pairs(p3.props.characters) do
-			if Character and Character:IsDescendantOf(workspace) then
-				T[i] = false
+		for i, character in pairs(p3.props.characters) do
+			if character and character:IsDescendantOf(workspace) then
+				t[i] = false
 			end
 		end
 	end
 	if p3.props.mockUserIdToPartOrModel then
-		for i, Value in pairs(p3.props.mockUserIdToPartOrModel) do
-			if Value and Value:IsDescendantOf(workspace) then
-				T[i] = false
+		for i1, value in pairs(p3.props.mockUserIdToPartOrModel) do
+			if value and value:IsDescendantOf(workspace) then
+				t[i1] = false
 			end
 		end
 	end
 	if p3.props.voiceParticipants then
-		for i, VoiceParticipant in pairs(p3.props.voiceParticipants) do
-			if VoiceParticipant ~= "Hidden" then
-				T[i] = true
+		for i2, voiceParticipant in pairs(p3.props.voiceParticipants) do
+			if voiceParticipant ~= "Hidden" then
+				t[i2] = true
 			end
 		end
 	end
 	if GlobalFlagsModule.AvatarChatEnabled and p3.state.hasCameraPermissions and Players.LocalPlayer then
-		T[tostring(Players.LocalPlayer.UserId)] = true
+		t[tostring(Players.LocalPlayer.UserId)] = true
 	end
-	return RoactModule.createElement("ScreenGui", { ResetOnSpawn = false }, Dictionary.map(T, function(p4, UserId)
+	return RoactModule.createElement("ScreenGui", { ResetOnSpawn = false }, Dictionary.map(t, function(p4, UserId)
 		-- upvalues: RoactModule (upval), BillboardGuiModule (upval), p3 (copy)
 		return RoactModule.createElement(BillboardGuiModule, {
 			userId = UserId,

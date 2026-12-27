@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -15,7 +12,7 @@ local _ = require(Chrome.ChromeShared.Unibar.Tooltips.TooltipProvider)
 local UseIsTooltipTurnModule = require(Chrome.ChromeShared.Unibar.Tooltips.useIsTooltipTurn)
 local MenuIconHoveredSignalModule = require(Chrome.Parent.TopBar.Components.Presentation.menuIconHoveredSignal)
 local FtuxTooltipAnchorModule = require(Chrome.Integrations.FtuxTooltipAnchor)
-local Data = {
+local config = {
 	id = nil,
 	priority = 1,
 	showDelay = 3000,
@@ -24,7 +21,7 @@ local Data = {
 }
 
 local function v14(p1)
-	-- upvalues: ReactModule (copy), TooltipContextModule (copy), UseIsTooltipTurnModule (copy), LocalStoreModule (copy), UseLocalizationFunction (copy), UserInputService (copy), Data (copy), ServiceModule (copy), GuiService (copy), MenuIconHoveredSignalModule (copy), FtuxTooltipAnchorModule (copy)
+	-- upvalues: ReactModule (copy), TooltipContextModule (copy), UseIsTooltipTurnModule (copy), LocalStoreModule (copy), UseLocalizationFunction (copy), UserInputService (copy), config (copy), ServiceModule (copy), GuiService (copy), MenuIconHoveredSignalModule (copy), FtuxTooltipAnchorModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult, _ = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2 = ReactModule.useState(false)
@@ -57,7 +54,7 @@ local function v14(p1)
 				local AbsolutePosition = UseRefResult.current.AbsolutePosition
 				local AbsoluteSize = UseRefResult.current.AbsoluteSize
 				
-				if NoUseStateResult1 and not (AbsolutePosition.X <= Position.X and Position.X <= AbsolutePosition.X + AbsoluteSize.X and AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y) then
+				if NoUseStateResult1 and (AbsolutePosition.X > Position.X or Position.X > AbsolutePosition.X + AbsoluteSize.X or AbsolutePosition.Y > Position.Y or Position.Y > AbsolutePosition.Y + AbsoluteSize.Y) then
 					UseResult("outsideInput")
 				end
 			end
@@ -72,9 +69,9 @@ local function v14(p1)
 		end
 	end, { UseStateResult1, UseStateResult, NoUseStateResult1 })
 	ReactModule.useEffect(function()
-		-- upvalues: UseContextResult (copy), p1 (copy), NoUseStateResult1 (copy), Data (upval)
+		-- upvalues: UseContextResult (copy), p1 (copy), NoUseStateResult1 (copy), config (upval)
 		if UseContextResult and p1.id and NoUseStateResult1 then
-			UseContextResult.registerTooltip(p1.id, p1.priority, p1.showDelay or Data.showDelay, p1.dismissDelay or Data.dismissDelay)
+			UseContextResult.registerTooltip(p1.id, p1.priority, p1.showDelay or config.showDelay, p1.dismissDelay or config.dismissDelay)
 		end
 		return function()
 			-- upvalues: UseContextResult (upval), p1 (upval), NoUseStateResult1 (upval)
@@ -114,11 +111,11 @@ local function v14(p1)
 		
 		return function()
 			-- upvalues: Connections (copy)
-			for _, Connection in Connections do
-				if Connection.disconnect then
-					Connection:disconnect()
-				elseif Connection.Disconnect then
-					Connection:Disconnect()
+			for _, connection in Connections do
+				if connection.disconnect then
+					connection:disconnect()
+				elseif connection.Disconnect then
+					connection:Disconnect()
 				end
 			end
 		end
@@ -145,6 +142,6 @@ local function v14(p1)
 end
 
 return function(p2)
-	-- upvalues: CryoModule (copy), Data (copy), ReactModule (copy), v14 (copy)
-	return ReactModule.createElement(v14, (CryoModule.Dictionary.union(Data, p2)))
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), v14 (copy)
+	return ReactModule.createElement(v14, (CryoModule.Dictionary.union(config, p2)))
 end

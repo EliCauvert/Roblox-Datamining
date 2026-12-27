@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local ModelViewport = script:FindFirstAncestor("ModelViewport")
+﻿local ModelViewport = script:FindFirstAncestor("ModelViewport")
 local ReactModule = require(ModelViewport.Parent.React)
 local ConstantsModule = require(ModelViewport.Constants)
 local MouseDragKindModule = require(ModelViewport.Enums.MouseDragKind)
@@ -47,6 +44,8 @@ return function(Current)
 			if Current1.canPan then
 				UseRefResult12.current = true
 				Current1.onPan(_Vector2)
+				
+				return
 			end
 		elseif Current1.canRotate then
 			UseRefResult12.current = true
@@ -78,6 +77,7 @@ return function(Current)
 			if ViewportInputTypesModule.isMouseMovement(Current) then
 				UseResult1(Current1 == MouseDragKindModule.Pan, Current)
 			end
+			return
 		elseif UseRefResult3.current and UseRefResult5.current == 1 and Current == UseRefResult8.current then
 			UseResult1(false, Current)
 		end
@@ -192,9 +192,7 @@ return function(Current)
 				UseRefResult4.current = Input.Position
 			end
 			return
-		elseif not ViewportInputTypesModule.isTouch(Input) then
-			return
-		end
+		elseif not ViewportInputTypesModule.isTouch(Input) then return end
 		if UseRefResult1.current then
 			UseRefResult7.current[Input] = true
 			
@@ -206,6 +204,8 @@ return function(Current)
 		
 		if UseRefResult5.current > 1 then
 			UseResult2()
+			
+			return
 		else
 			UseRefResult3.current = true
 			UseRefResult8.current = Input
@@ -259,6 +259,7 @@ return function(Current)
 				
 				return
 			end
+			return
 		else
 			if not UseRefResult9.current then return end
 			local DistanceDelta = Distance - UseRefResult10.current

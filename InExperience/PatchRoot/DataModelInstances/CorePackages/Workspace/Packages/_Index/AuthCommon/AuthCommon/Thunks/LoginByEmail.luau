@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local HttpService = game:GetService("HttpService")
 local PromiseModule = require(Parent.Promise)
@@ -31,11 +28,7 @@ local FFlagEnableEmailSsoConnectModule = require(AuthCommon.Flags.FFlagEnableEma
 
 local function loginRequest(p1, Cvalue, p2, p3, p4, p5)
 	-- upvalues: FFlagEnableEmailSsoConnectModule (copy), GetAppFeaturePoliciesFunction (copy), LoginRequestsModule (copy)
-	if FFlagEnableEmailSsoConnectModule and GetAppFeaturePoliciesFunction().getUseSingleSignOn() then
-		return LoginRequestsModule.singleSignOnConnectWithCredential(p1, Cvalue, p2, "Email")
-	else
-		return LoginRequestsModule.logByEmail(p1, Cvalue, p2, p3, p4, p5)
-	end
+	return if FFlagEnableEmailSsoConnectModule and GetAppFeaturePoliciesFunction().getUseSingleSignOn() then LoginRequestsModule.singleSignOnConnectWithCredential(p1, Cvalue, p2, "Email") else LoginRequestsModule.logByEmail(p1, Cvalue, p2, p3, p4, p5)
 end
 
 return function(p1, Cvalue, p2, CaptchaCallback, p3, SecurityQuestionsCallback, p4, p5, p6)
@@ -86,7 +79,7 @@ return function(p1, Cvalue, p2, CaptchaCallback, p3, SecurityQuestionsCallback, 
 					ssoErrorCode = Code,
 					msgShown = if type(Entry) == "table" then Entry[1] else Entry
 				})
-				local Data1 = {
+				local config = {
 					errorKey = Entry,
 					errorCode = GetLoginByCredentialSsoErrorMessageModule.getUiErrorCode(Code),
 					securityQuestionsCallback = SecurityQuestionsCallback,
@@ -94,17 +87,17 @@ return function(p1, Cvalue, p2, CaptchaCallback, p3, SecurityQuestionsCallback, 
 				}
 				
 				if p6 and GetLoginByCredentialSsoErrorMessageModule.isMultipleAccountsError(Code) then
-					Data1.errorCode = Code
-					Data1.usersData = GetMultipleUsersPerCredentialErrorDataModule(Data)
+					config.errorCode = Code
+					config.usersData = GetMultipleUsersPerCredentialErrorDataModule(Data)
 				end
-				return PromiseModule.reject(Data1)
+				return PromiseModule.reject(config)
 			else
 				if Code == LoginErrorCodesModule.IncorrectCValueOrPassword then
 					Entry = "Authentication.Login.Response.IncorrectEmailOrPassword"
 				elseif Code == LoginErrorCodesModule.Captcha then
 					local _ = GetDxBlobModule(Data)
 					local CaptchaDataJsonModule, CaptchaDataJsonModule2 = GetCaptchaDataJsonModule(Data)
-					local Data2 = {
+					local config = {
 						detail = "",
 						name = AppPage.CaptchaNative,
 						extraProps = {
@@ -119,18 +112,18 @@ return function(p1, Cvalue, p2, CaptchaCallback, p3, SecurityQuestionsCallback, 
 					}
 					
 					if FFlagSignalsNavP3Dispatch then
-						NavigationCommands.down(NavigationCommands.fromLegacyPage(Data2))
+						NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 					else
-						p7:dispatch(NavigateDownFunction(Data2))
+						p7:dispatch(NavigateDownFunction(config))
 					end
 				elseif GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction() and Code == LoginErrorCodesModule.SecurityQuestions then
 					Entry = "Authentication.Login.Response.SomethingWentWrong"
 					
 					if Data.errors[1].fieldData then
-						local Data3 = HttpService:JSONDecode(Data.errors[1].fieldData)
+						local Data1 = HttpService:JSONDecode(Data.errors[1].fieldData)
 						
-						if Data3.sessionId and Data3.userId then
-							SecurityQuestionsData = Data3
+						if Data1.sessionId and Data1.userId then
+							SecurityQuestionsData = Data1
 							Entry = nil
 						end
 					end

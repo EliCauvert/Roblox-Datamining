@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
 
 return function(p1)
 	-- upvalues: ReactModule (copy)
@@ -21,6 +18,8 @@ return function(p1)
 				UseStateResult2(function(p2): number
 					return (p2 or 0) + 1
 				end)
+				
+				return
 			end
 		end, { p1 }),
 		dismiss = ReactModule.useCallback(function()

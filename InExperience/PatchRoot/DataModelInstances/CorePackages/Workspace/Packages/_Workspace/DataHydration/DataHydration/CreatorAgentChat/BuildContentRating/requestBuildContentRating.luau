@@ -1,30 +1,27 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local HttpClientModule = require(DataHydration.Parent.HttpClient)
 local GetDefaultAuthHeadersModule = require(script.Parent.Parent.Acp.getDefaultAuthHeaders)
 local ResolveCasApiUrlModule = require(script.Parent.Parent.Env.resolveCasApiUrl)
 local WithCsrfRetryModule = require(DataHydration.withCsrfRetry)
-local Set = { ready = true, applying = true, applied = true }
+local config = { ready = true, applying = true, applied = true }
 
-local function toEgsLocaleCode(LocaleCode): string --[[ Line: 57 | Recovered 1 call inlined by the compiler ]]
-	return (string.gsub(string.lower(if LocaleCode == "" then "en-us" else LocaleCode), "-", "_"))
+local function _(p1): string
+	return (string.gsub(string.lower(if p1 == "" then "en-us" else p1), "-", "_"))
 end
 
 local function decodeContentRating(p1)
-	-- upvalues: Set (copy)
+	-- upvalues: config (copy)
 	if typeof(p1) ~= "table" then
 		error("content rating response is not an object")
 	end
 	local State = p1.state
 	
-	if State ~= "none" and State ~= "rating" and (typeof(State) ~= "string" or not Set[State]) then
+	if State ~= "none" and State ~= "rating" and (typeof(State) ~= "string" or not config[State]) then
 		error(`content rating response has an unknown state: {tostring(State)}`)
 	end
 	local IsViewed = p1.viewed == true
 	
-	if Set[State] ~= true then
+	if config[State] ~= true then
 		return { state = State, viewed = IsViewed }
 	end
 	local RunId = p1.runId
@@ -61,12 +58,12 @@ end
 
 return {
 	requestGet = function(p1)
-		-- upvalues: post (copy), decodeContentRating (copy), toEgsLocaleCode (copy)
+		-- upvalues: post (copy), decodeContentRating (copy)
 		local LocaleCode = p1.localeCode
 		
 		return post(p1, "/creator-agents-service/v1/build/content-rating/get", {
 			universeId = p1.universeId,
-			localeCode = toEgsLocaleCode(LocaleCode),
+			localeCode = string.gsub(string.lower(if LocaleCode == "" then "en-us" else LocaleCode), "-", "_"),
 			markViewed = p1.markViewed
 		}, "cas.content-rating.get", decodeContentRating)
 	end,

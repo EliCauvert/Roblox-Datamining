@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactModule = require(Parent.Parent.React)
 local _ = require(Parent.Configs.ConfigTypes)
 local KeybindContextModule = require(Parent.Context.KeybindContext)
@@ -18,13 +15,13 @@ return function()
 	end
 	local Controls = {}
 	
-	for i, Control in UseContextResult.controls do
+	for i, control in UseContextResult.controls do
 		if i ~= "Jump" then
-			Controls[i] = Control
+			Controls[i] = control
 		end
 	end
-	for i, Value in UseAbilitiesModuleResult do
-		Controls[i] = Value
+	for i1, value in UseAbilitiesModuleResult do
+		Controls[i1] = value
 	end
 	return {
 		abilitiesAvailable = true,

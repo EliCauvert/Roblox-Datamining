@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local SlideTransitionContextModule = require(GenericAbuseReporting.BeduiV2.Components.SlideTransitionContext)
 local View = FoundationModule.View
-local Config = {
+local config = {
 	stiffness = 400,
 	damping = 40,
 	mass = 1,
 	restingPositionLimit = 0.5,
 	restingVelocityLimit = 0.1
 }
-local Set = { inExpChatSelection = true, inExpSceneSelection = true }
+local config1 = { inExpChatSelection = true, inExpSceneSelection = true }
 
 local function SlidePane(p1)
 	-- upvalues: ReactModule (copy), View (copy)
@@ -40,8 +37,8 @@ local function SlidePane(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: Set (copy), ReactModule (copy), ReactOtterModule (copy), Config (copy), SlidePane (copy), SlideTransitionContextModule (copy), View (copy)
-	local Entry = Set[p1.nodeType] or false
+	-- upvalues: config1 (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), SlidePane (copy), SlideTransitionContextModule (copy), View (copy)
+	local Entry = config1[p1.nodeType] or false
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(false)
 	local UseRefResult = ReactModule.useRef({
@@ -62,6 +59,8 @@ return ReactModule.memo(function(p1)
 			Current.outgoing = nil
 			UseStateResult2(false)
 			UseBindingResult2(false)
+			
+			return
 		end
 	end, {})))
 	local Current = UseRefResult.current
@@ -97,7 +96,7 @@ return ReactModule.memo(function(p1)
 		Current.prevContent = p1.nodeContent
 	end
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseRefResult (copy), UseStateResult2 (copy), UseBindingResult2 (copy), Config (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval)
+		-- upvalues: UseRefResult (copy), UseStateResult2 (copy), UseBindingResult2 (copy), config (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval)
 		local Current = UseRefResult.current
 		
 		if Current.needsAnimationCancel then
@@ -110,7 +109,7 @@ return ReactModule.memo(function(p1)
 			Current.springId = Current.transitionId
 			UseStateResult2(true)
 			UseBindingResult2(true)
-			local Copy = table.clone(Config)
+			local Copy = table.clone(config)
 			Copy.startingValue = 0
 			UseAnimatedBindingResult2(ReactOtterModule.spring(1, Copy))
 		end
@@ -120,24 +119,22 @@ return ReactModule.memo(function(p1)
 	local NeedsAnimationStart = HasOutgoing and (Current.needsAnimationStart or not UseStateResult)
 	
 	if Current.outgoing then
-		local _UDim2 = if NeedsAnimationStart then UDim2.new(0, 0, 0, 0) else UseAnimatedBindingResult:map(function(Scale): UDim2
-			-- upvalues: UseRefResult (copy)
-			return UDim2.new(Scale * (if UseRefResult.current.direction == "forward" then -1 else 1), 0, 0, 0)
-		end)
 		Elements[Current.outgoing.nodeId] = ReactModule.createElement(SlidePane, {
 			withInputSink = true,
 			content = Current.outgoing.content,
-			position = _UDim2
+			position = if NeedsAnimationStart then UDim2.new(0, 0, 0, 0) else UseAnimatedBindingResult:map(function(p2): UDim2
+				-- upvalues: UseRefResult (copy)
+				return UDim2.new(p2 * (if UseRefResult.current.direction == "forward" then -1 else 1), 0, 0, 0)
+			end)
 		})
 	end
-	local _UDim2 = if NeedsAnimationStart then UDim2.new(if Current.direction == "forward" then 1 else -1, 0, 0, 0) elseif HasOutgoing then UseAnimatedBindingResult:map(function(A: number): UDim2
-		-- upvalues: UseRefResult (copy)
-		return UDim2.new((1 - A) * (if UseRefResult.current.direction == "forward" then 1 else -1), 0, 0, 0)
-	end) else nil
 	Elements[p1.nodeId] = ReactModule.createElement(SlidePane, {
 		withInputSink = false,
 		content = p1.nodeContent,
-		position = _UDim2
+		position = if NeedsAnimationStart then UDim2.new(if Current.direction == "forward" then 1 else -1, 0, 0, 0) elseif HasOutgoing then UseAnimatedBindingResult:map(function(p2: number): UDim2
+			-- upvalues: UseRefResult (copy)
+			return UDim2.new((1 - p2) * (if UseRefResult.current.direction == "forward" then 1 else -1), 0, 0, 0)
+		end) else nil
 	})
 	
 	return ReactModule.createElement(SlideTransitionContextModule.Provider, { value = UseBindingResult }, ReactModule.createElement(View, { tag = "fill size-full-0", ClipsDescendants = true }, Elements))

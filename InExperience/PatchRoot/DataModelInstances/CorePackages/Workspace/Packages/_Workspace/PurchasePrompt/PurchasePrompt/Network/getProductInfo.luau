@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local PurchaseErrorModule = require(Parent.Enums.PurchaseError)
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.Parent.LuauPolyfill)
@@ -45,11 +42,7 @@ local function fetchRefreshedPrice(p1, p2, p3, p4)
 		end) else PromiseModule.resolve(nil)
 	}):andThen(function(Result)
 		-- upvalues: FFlagFixTimedOptionRefreshModule (upval), ResolveRefreshedProductInfoModule (upval), CollectibleItemInstanceId (copy), p4 (copy), ResolveRefreshedExpectedPriceModule (upval)
-		if FFlagFixTimedOptionRefreshModule then
-			return ResolveRefreshedProductInfoModule(Result.catalogItemDetails, Result.resellersData, CollectibleItemInstanceId, p4.timedOptionDays)
-		else
-			return (ResolveRefreshedExpectedPriceModule(Result.catalogItemDetails, Result.resellersData, CollectibleItemInstanceId, p4.timedOptionDays))
-		end
+		return if FFlagFixTimedOptionRefreshModule then ResolveRefreshedProductInfoModule(Result.catalogItemDetails, Result.resellersData, CollectibleItemInstanceId, p4.timedOptionDays) else ResolveRefreshedExpectedPriceModule(Result.catalogItemDetails, Result.resellersData, CollectibleItemInstanceId, p4.timedOptionDays)
 	end)
 end
 
@@ -68,84 +61,70 @@ return function(p1, p2, InfoType, p3, p4, Callback)
 			end
 			local Type = FromAssetResult and FromAssetResult.type or ""
 			
-			if IsCreatorStoreAssetTypeModule(Type) then
-				return GetCreatorStoreProductInfoModule(p1, p2, Type):andThen(function(Result)
-					-- upvalues: GetCreatorStoreProductInfoUtilModule (upval), FromAssetResult (ref), Type (copy)
-					local FromProductResult = GetCreatorStoreProductInfoUtilModule.fromProduct(Result)
-					
-					return {
-						PriceInRobux = 0,
-						AssetId = FromAssetResult.id,
-						AssetType = Type,
-						AssetTypeId = FromAssetResult.typeId,
-						Creator = {
-							CreatorTargetId = FromAssetResult.creator.targetId,
-							CreatorType = FromAssetResult.creator.type
-						},
-						Description = FromAssetResult.description,
-						IsFiatPriced = FromProductResult.basePrice and (FromProductResult.basePrice.quantity and FromProductResult.basePrice.quantity.significand ~= 0),
-						IsForSale = FromProductResult.purchasable,
-						IsPublicDomain = FromAssetResult.isPublicDomainEnabled,
-						Name = FromAssetResult.name,
-						ProductId = FromAssetResult.id
-					}
-				end)
-			elseif FFlagEnableFetchCartPricingDuringInExperience then
-				return p1.getProductInfo(p2, InfoType):andThen(function(Result)
-					-- upvalues: Callback (upval)
-					if Result.CollectibleItemId and Callback then
-						return Callback(Result.CollectibleItemId):andThen(function()
-							-- upvalues: Result (copy)
-							return Result
-						end):catch(function()
-							-- upvalues: Result (copy)
-							return Result
-						end)
-					else
-						return Result
-					end
-				end):catch(function(_)
-					-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
-					return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
-				end)
-			else
-				return p1.getProductInfo(p2, InfoType):catch(function(_)
-					-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
-					return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
-				end)
-			end
+			return if IsCreatorStoreAssetTypeModule(Type) then GetCreatorStoreProductInfoModule(p1, p2, Type):andThen(function(Result)
+				-- upvalues: GetCreatorStoreProductInfoUtilModule (upval), FromAssetResult (ref), Type (copy)
+				local FromProductResult = GetCreatorStoreProductInfoUtilModule.fromProduct(Result)
+				
+				return {
+					PriceInRobux = 0,
+					AssetId = FromAssetResult.id,
+					AssetType = Type,
+					AssetTypeId = FromAssetResult.typeId,
+					Creator = {
+						CreatorTargetId = FromAssetResult.creator.targetId,
+						CreatorType = FromAssetResult.creator.type
+					},
+					Description = FromAssetResult.description,
+					IsFiatPriced = FromProductResult.basePrice and (FromProductResult.basePrice.quantity and FromProductResult.basePrice.quantity.significand ~= 0),
+					IsForSale = FromProductResult.purchasable,
+					IsPublicDomain = FromAssetResult.isPublicDomainEnabled,
+					Name = FromAssetResult.name,
+					ProductId = FromAssetResult.id
+				}
+			end) elseif FFlagEnableFetchCartPricingDuringInExperience then p1.getProductInfo(p2, InfoType):andThen(function(Result)
+				-- upvalues: Callback (upval)
+				return if Result.CollectibleItemId and Callback then Callback(Result.CollectibleItemId):andThen(function()
+					-- upvalues: Result (copy)
+					return Result
+				end):catch(function()
+					-- upvalues: Result (copy)
+					return Result
+				end) else Result
+			end):catch(function(_)
+				-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
+				return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
+			end) else p1.getProductInfo(p2, InfoType):catch(function(_)
+				-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
+				return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
+			end)
 		end):catch(function(_)
 			-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
 			return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
 		end)
 		
-		if FFlagRefreshPriceOnRetryAfterUpsellModule and p4 then
-			return PromiseModule.all({
-				productInfo = ProductInfo,
-				refreshedPrice = fetchRefreshedPrice(p1, p2, "asset", p4)
-			}):andThen(function(Result)
-				-- upvalues: FFlagFixTimedOptionRefreshModule (upval)
-				local ProductInfo = Result.productInfo
+		return if FFlagRefreshPriceOnRetryAfterUpsellModule and p4 then PromiseModule.all({
+			productInfo = ProductInfo,
+			refreshedPrice = fetchRefreshedPrice(p1, p2, "asset", p4)
+		}):andThen(function(Result)
+			-- upvalues: FFlagFixTimedOptionRefreshModule (upval)
+			local ProductInfo = Result.productInfo
+			
+			if FFlagFixTimedOptionRefreshModule then
+				local RefreshedPrice = Result.refreshedPrice
 				
-				if FFlagFixTimedOptionRefreshModule then
-					local RefreshedPrice = Result.refreshedPrice
-					
-					if RefreshedPrice ~= nil then
-						for i, Value in pairs(RefreshedPrice) do
-							ProductInfo[i] = Value
-						end
-						return ProductInfo
+				if RefreshedPrice ~= nil then
+					for i, value in pairs(RefreshedPrice) do
+						ProductInfo[i] = value
 					end
-				elseif Result.refreshedPrice ~= nil then
-					ProductInfo.refreshedExpectedPrice = Result.refreshedPrice
+					return ProductInfo
 				end
-				return ProductInfo
-			end)
-		else
+			elseif Result.refreshedPrice ~= nil then
+				ProductInfo.refreshedExpectedPrice = Result.refreshedPrice
+			end
 			return ProductInfo
-		end
-	elseif InfoType == ProductTypeEnum.Experience then
-		return p1.getExperienceProductInfo(p2):andThen(function(Result)
+		end) else ProductInfo
+	else
+		return if InfoType == ProductTypeEnum.Experience then p1.getExperienceProductInfo(p2):andThen(function(Result)
 			-- upvalues: p3 (copy), FFlagExperiencePurchaseFallbackToGameIconModule (upval), GetExperienceProductInfoUtilModule (upval), GetExperienceProductImageUrlModule (upval), p2 (copy), PromiseModule (upval), PurchaseErrorModule (upval)
 			if Result and Result.data and Result.data[1] and p3.name and (FFlagExperiencePurchaseFallbackToGameIconModule or p3.imageUrl) then
 				local FromProductResult = GetExperienceProductInfoUtilModule.fromProduct(Result.data[1])
@@ -164,33 +143,25 @@ return function(p1, p2, InfoType, p3, p4, Callback)
 		end):catch(function(_)
 			-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
 			return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
-		end)
-	elseif InfoType == ProductTypeEnum.Look then
-		if FFlagUnifiedPurchaseSupportRefetchingLooksAfterUpsellModule then
-			return p1.GetLookDetailsV2ProductInfo(p2):andThen(function(Result)
-				-- upvalues: HandleLooksProductInfoResultModule (upval), p3 (copy), PromiseModule (upval), PurchaseErrorModule (upval), FFlagRefreshLookPriceOnRetryAfterUpsellModule (upval)
-				local HandleLooksProductInfoResultModuleResult = HandleLooksProductInfoResultModule(Result, p3)
-				
-				if not HandleLooksProductInfoResultModuleResult then
-					return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
-				end
-				if FFlagRefreshLookPriceOnRetryAfterUpsellModule then
-					HandleLooksProductInfoResultModuleResult.refreshedExpectedPrice = HandleLooksProductInfoResultModuleResult.PriceInRobux
-				end
-				return HandleLooksProductInfoResultModuleResult
-			end):catch(function()
-				-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
+		end) elseif InfoType == ProductTypeEnum.Look then if FFlagUnifiedPurchaseSupportRefetchingLooksAfterUpsellModule then p1.GetLookDetailsV2ProductInfo(p2):andThen(function(Result)
+			-- upvalues: HandleLooksProductInfoResultModule (upval), p3 (copy), PromiseModule (upval), PurchaseErrorModule (upval), FFlagRefreshLookPriceOnRetryAfterUpsellModule (upval)
+			local HandleLooksProductInfoResultModuleResult = HandleLooksProductInfoResultModule(Result, p3)
+			
+			if not HandleLooksProductInfoResultModuleResult then
 				return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
-			end)
-		else
-			return PromiseModule.resolve({
-				IsForSale = true,
-				Name = "Looks",
-				PriceInRobux = p3.expectedPrice
-			})
-		end
-	elseif FFlagEnableUnifiedPurchaseFlowForDevSubs and InfoType == ProductTypeEnum.DeveloperSubscription then
-		return p1.getSubscriptionProductInfo(p2):andThen(function(Result)
+			end
+			if FFlagRefreshLookPriceOnRetryAfterUpsellModule then
+				HandleLooksProductInfoResultModuleResult.refreshedExpectedPrice = HandleLooksProductInfoResultModuleResult.PriceInRobux
+			end
+			return HandleLooksProductInfoResultModuleResult
+		end):catch(function()
+			-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
+			return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
+		end) else PromiseModule.resolve({
+			IsForSale = true,
+			Name = "Looks",
+			PriceInRobux = p3.expectedPrice
+		}) elseif FFlagEnableUnifiedPurchaseFlowForDevSubs and InfoType == ProductTypeEnum.DeveloperSubscription then p1.getSubscriptionProductInfo(p2):andThen(function(Result)
 			-- upvalues: GetFFlagDiscountInfoForSubscriptionPurchaseModalLuaFunction (upval), ProductTypeEnum (upval), PromiseModule (upval), PurchaseErrorModule (upval)
 			if Result and Result.Name then
 				local FFlagDiscountInfoForSubscriptionPurchaseModalLua = GetFFlagDiscountInfoForSubscriptionPurchaseModalLuaFunction()
@@ -214,16 +185,14 @@ return function(p1, p2, InfoType, p3, p4, Callback)
 		end):catch(function(_)
 			-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
 			return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
-		end)
-	elseif FFlagLuaAppsEnablePromptVIPServerPurchase and InfoType == ProductTypeEnum.VIPServer then
-		return GetUniversePrivateServerSettingsModule(p1, p2):andThen(function(Result)
+		end) elseif FFlagLuaAppsEnablePromptVIPServerPurchase and InfoType == ProductTypeEnum.VIPServer then GetUniversePrivateServerSettingsModule(p1, p2):andThen(function(Result)
 			-- upvalues: IAPExperienceModule (upval), p1 (copy), GetExperienceProductImageUrlModule (upval), p2 (copy), PromiseModule (upval), PurchaseErrorModule (upval)
 			local PrivateServerData = Result.privateServerData
 			local NewRobux = 0
-			
-			for _, Value in PrivateServerData.discounts or {} do
-				if Value.source == "RobloxSubscription" and Value.robux > 0 then
-					NewRobux += Value.robux
+			local Discounts = PrivateServerData.discounts or {}
+			for _, discount in Discounts do
+				if discount.source == "RobloxSubscription" and discount.robux > 0 then
+					NewRobux += discount.robux
 				end
 			end
 			local Price = PrivateServerData.price or 0
@@ -263,9 +232,7 @@ return function(p1, p2, InfoType, p3, p4, Callback)
 				-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
 				return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
 			end)
-		end)
-	else
-		return p1.getProductInfo(p2, InfoType):catch(function(_)
+		end) else p1.getProductInfo(p2, InfoType):catch(function(_)
 			-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
 			return PromiseModule.reject(PurchaseErrorModule.UnknownFailureNoItemName)
 		end)

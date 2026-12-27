@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 21.6ms ]]
-
-local Config = {
+﻿local config = {
 	Visible = nil,
 	IsCoreGuiEnabled = nil,
 	TopbarEnabled = nil,
 	VisibilityStateChanged = nil
 }
-local Enabled = false
+local v1 = false
 local Success, Result = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserHandleFriendJoinNotifierOnClient")
 end)
 
 if Success then
-	Enabled = Result
+	v1 = Result
 end
 local Result1_1 = false
 local Success1, Result1 = pcall(function()
@@ -65,7 +62,7 @@ if Result1_1 then
 	end
 end
 local Count = 10
-local Config1 = {
+local config1 = {
 	OnNewMessage = "RemoteEvent",
 	OnMessageDoneFiltering = "RemoteEvent",
 	OnNewSystemMessage = "RemoteEvent",
@@ -77,20 +74,20 @@ local Config1 = {
 	SayMessageRequest = "RemoteEvent",
 	GetInitDataRequest = "RemoteFunction"
 }
-local T = {}
+local t = {}
 local BindableEvent = Instance.new("BindableEvent")
 
 function TryRemoveChildWithVerifyingIsCorrectType(Object)
-	-- upvalues: Config1 (copy), T (copy), Count (ref)
-	if Config1[Object.Name] and Object:IsA(Config1[Object.Name]) then
-		Config1[Object.Name] = nil
-		T[Object.Name] = Object
+	-- upvalues: config1 (copy), t (copy), Count (ref)
+	if config1[Object.Name] and Object:IsA(config1[Object.Name]) then
+		config1[Object.Name] = nil
+		t[Object.Name] = Object
 		Count -= 1
 	end
 end
 
-for _, Child in pairs(DefaultChatSystemChatEvents1:GetChildren()) do
-	TryRemoveChildWithVerifyingIsCorrectType(Child)
+for _, child in pairs(DefaultChatSystemChatEvents1:GetChildren()) do
+	TryRemoveChildWithVerifyingIsCorrectType(child)
 end
 if Count > 0 then
 	local ChildAddedConnection = DefaultChatSystemChatEvents1.ChildAdded:connect(function(Child)
@@ -114,11 +111,10 @@ while not LocalPlayer do
 	LocalPlayer = Players.LocalPlayer
 end
 local IsStudio = true
-local ScreenGuiDisplayOrder = if ChatSettingsModule.ScreenGuiDisplayOrder == nil then 6 else ChatSettingsModule.ScreenGuiDisplayOrder
 local Chat1 = Instance.new("ScreenGui")
 Chat1.Name = "Chat"
 Chat1.ResetOnSpawn = false
-Chat1.DisplayOrder = ScreenGuiDisplayOrder
+Chat1.DisplayOrder = if ChatSettingsModule.ScreenGuiDisplayOrder == nil then 6 else ChatSettingsModule.ScreenGuiDisplayOrder
 Chat1.Parent = LocalPlayer:WaitForChild("PlayerGui")
 
 if Result2_1 and game:GetService("GuiService"):IsTenFootInterface() then
@@ -126,44 +122,40 @@ if Result2_1 and game:GetService("GuiService"):IsTenFootInterface() then
 end
 local Flag = false
 local Object = script
-local ChatWindowModule = require(Object:WaitForChild("ChatWindow"))
-local ChatBarModule = require(Object:WaitForChild("ChatBar"))
-local ChannelsBarModule = require(Object:WaitForChild("ChannelsBar"))
 local _ = require(Object:WaitForChild("MessageLabelCreator"))
 local MessageLogDisplayModule = require(Object:WaitForChild("MessageLogDisplay"))
 local _ = require(Object:WaitForChild("ChatChannel"))
-local CommandProcessorModule = require(Object:WaitForChild("CommandProcessor"))
-local NewChatWindow = ChatWindowModule.new()
-local NewChannelsBar = ChannelsBarModule.new()
+local NewResult = require(Object:WaitForChild("ChatWindow")).new()
+local NewResult1 = require(Object:WaitForChild("ChannelsBar")).new()
 local NewMessageLogDisplay = MessageLogDisplayModule.new()
-local NewCommandProcessor = CommandProcessorModule.new()
-local NewChatBar = ChatBarModule.new(NewCommandProcessor, NewChatWindow)
-NewChatWindow:CreateGuiObjects(Chat1)
-NewChatWindow:RegisterChatBar(NewChatBar)
-NewChatWindow:RegisterChannelsBar(NewChannelsBar)
-NewChatWindow:RegisterMessageLogDisplay(NewMessageLogDisplay)
-UtilModule:RegisterChatWindow(NewChatWindow)
+local NewResult2 = require(Object:WaitForChild("CommandProcessor")).new()
+local NewResult3 = require(Object:WaitForChild("ChatBar")).new(NewResult2, NewResult)
+NewResult:CreateGuiObjects(Chat1)
+NewResult:RegisterChatBar(NewResult3)
+NewResult:RegisterChannelsBar(NewResult1)
+NewResult:RegisterMessageLogDisplay(NewMessageLogDisplay)
+UtilModule:RegisterChatWindow(NewResult)
 local MessageSenderModule = require(Object:WaitForChild("MessageSender"))
-MessageSenderModule:RegisterSayMessageFunction(T.SayMessageRequest)
+MessageSenderModule:RegisterSayMessageFunction(t.SayMessageRequest)
 
 if UserInputService.TouchEnabled then
-	NewChatBar:SetTextLabelText(ChatLocalizationModule:Get("GameChat_ChatMain_ChatBarTextTouch", "Tap here to chat"))
+	NewResult3:SetTextLabelText(ChatLocalizationModule:Get("GameChat_ChatMain_ChatBarTextTouch", "Tap here to chat"))
 else
-	NewChatBar:SetTextLabelText(ChatLocalizationModule:Get("GameChat_ChatMain_ChatBarText", "To chat click here or press \"/\" key"))
+	NewResult3:SetTextLabelText(ChatLocalizationModule:Get("GameChat_ChatMain_ChatBarText", "To chat click here or press \"/\" key"))
 end
 spawn(function()
-	-- upvalues: Object (copy), ChatSettingsModule (copy), NewChatWindow (copy)
+	-- upvalues: Object (copy), ChatSettingsModule (copy), NewResult (copy)
 	local CurveUtilModule = require(Object:WaitForChild("CurveUtil"))
-	local v1 = 1 / (ChatSettingsModule.ChatAnimationFPS or 20)
+	local v2 = 1 / (ChatSettingsModule.ChatAnimationFPS or 20)
 	local CurrentTime = tick()
 	while true do
 		local CurrentTime1 = tick()
 		local DeltaTimeToTimescaleResult = CurveUtilModule:DeltaTimeToTimescale(CurrentTime1 - CurrentTime)
 		if DeltaTimeToTimescaleResult ~= 0 then
-			NewChatWindow:Update(DeltaTimeToTimescaleResult)
+			NewResult:Update(DeltaTimeToTimescaleResult)
 		end
 		CurrentTime = CurrentTime1
-		wait(v1)
+		wait(v2)
 	end
 end)
 
@@ -180,13 +172,13 @@ local BindableEvent2 = Instance.new("BindableEvent")
 local BindableEvent3 = Instance.new("BindableEvent")
 
 function DoBackgroundFadeIn(p1)
-	-- upvalues: CurrentTime1 (ref), Flag1 (ref), BindableEvent1 (copy), NewChatWindow (copy), ChatSettingsModule (copy), NewMessageLogDisplay (copy), MessageLogDisplayModule (copy)
+	-- upvalues: CurrentTime1 (ref), Flag1 (ref), BindableEvent1 (copy), NewResult (copy), ChatSettingsModule (copy), NewMessageLogDisplay (copy), MessageLogDisplayModule (copy)
 	CurrentTime1 = tick()
 	Flag1 = false
 	BindableEvent1:Fire()
-	NewChatWindow:FadeInBackground(p1 or ChatSettingsModule.ChatDefaultFadeDuration)
+	NewResult:FadeInBackground(p1 or ChatSettingsModule.ChatDefaultFadeDuration)
 	
-	if NewChatWindow:GetCurrentChannel() then
+	if NewResult:GetCurrentChannel() then
 		local Scroller = NewMessageLogDisplay.Scroller
 		Scroller.ScrollingEnabled = true
 		Scroller.ScrollBarThickness = MessageLogDisplayModule.ScrollBarThickness
@@ -194,13 +186,13 @@ function DoBackgroundFadeIn(p1)
 end
 
 function DoBackgroundFadeOut(p1)
-	-- upvalues: CurrentTime1 (ref), Flag1 (ref), BindableEvent1 (copy), NewChatWindow (copy), ChatSettingsModule (copy), NewMessageLogDisplay (copy)
+	-- upvalues: CurrentTime1 (ref), Flag1 (ref), BindableEvent1 (copy), NewResult (copy), ChatSettingsModule (copy), NewMessageLogDisplay (copy)
 	CurrentTime1 = tick()
 	Flag1 = true
 	BindableEvent1:Fire()
-	NewChatWindow:FadeOutBackground(p1 or ChatSettingsModule.ChatDefaultFadeDuration)
+	NewResult:FadeOutBackground(p1 or ChatSettingsModule.ChatDefaultFadeDuration)
 	
-	if NewChatWindow:GetCurrentChannel() then
+	if NewResult:GetCurrentChannel() then
 		local Scroller = NewMessageLogDisplay.Scroller
 		Scroller.ScrollingEnabled = false
 		Scroller.ScrollBarThickness = 0
@@ -208,19 +200,19 @@ function DoBackgroundFadeOut(p1)
 end
 
 function DoTextFadeIn(p1)
-	-- upvalues: CurrentTime (ref), Flag2 (ref), BindableEvent1 (copy), NewChatWindow (copy), ChatSettingsModule (copy)
+	-- upvalues: CurrentTime (ref), Flag2 (ref), BindableEvent1 (copy), NewResult (copy), ChatSettingsModule (copy)
 	CurrentTime = tick()
 	Flag2 = false
 	BindableEvent1:Fire()
-	NewChatWindow:FadeInText((p1 or ChatSettingsModule.ChatDefaultFadeDuration) * 0)
+	NewResult:FadeInText((p1 or ChatSettingsModule.ChatDefaultFadeDuration) * 0)
 end
 
 function DoTextFadeOut(p1)
-	-- upvalues: CurrentTime (ref), Flag2 (ref), BindableEvent1 (copy), NewChatWindow (copy), ChatSettingsModule (copy)
+	-- upvalues: CurrentTime (ref), Flag2 (ref), BindableEvent1 (copy), NewResult (copy), ChatSettingsModule (copy)
 	CurrentTime = tick()
 	Flag2 = true
 	BindableEvent1:Fire()
-	NewChatWindow:FadeOutText(p1 or ChatSettingsModule.ChatDefaultFadeDuration)
+	NewResult:FadeOutText(p1 or ChatSettingsModule.ChatDefaultFadeDuration)
 end
 
 function DoFadeInFromNewInformation()
@@ -242,31 +234,33 @@ function InstantFadeOut()
 	DoTextFadeOut(0)
 end
 
-local v2 = nil
+local v3 = nil
 
 function UpdateFadingForMouseState(p1)
-	-- upvalues: v2 (ref), BindableEvent2 (copy), NewChatBar (copy)
-	v2 = p1
+	-- upvalues: v3 (ref), BindableEvent2 (copy), NewResult3 (copy)
+	v3 = p1
 	BindableEvent2:Fire()
 	
-	if NewChatBar:IsFocused() then return end
+	if NewResult3:IsFocused() then return end
 	if p1 then
 		DoBackgroundFadeIn()
 		DoTextFadeIn()
+		
+		return
 	else
 		DoBackgroundFadeIn()
 	end
 end
 
 spawn(function()
-	-- upvalues: RunService (copy), v2 (ref), NewChatBar (copy), BindableEvent2 (copy), BindableEvent3 (copy), Flag1 (ref), CurrentTime1 (ref), ChatSettingsModule (copy), Flag2 (ref), CurrentTime (ref), BindableEvent1 (copy)
+	-- upvalues: RunService (copy), v3 (ref), NewResult3 (copy), BindableEvent2 (copy), BindableEvent3 (copy), Flag1 (ref), CurrentTime1 (ref), ChatSettingsModule (copy), Flag2 (ref), CurrentTime (ref), BindableEvent1 (copy)
 	while true do
 		RunService.RenderStepped:wait()
-		while v2 or NewChatBar:IsFocused() do
-			if v2 then
+		while v3 or NewResult3:IsFocused() do
+			if v3 then
 				BindableEvent2.Event:wait()
 			end
-			if NewChatBar:IsFocused() then
+			if NewResult3:IsFocused() then
 				BindableEvent3.Event:wait()
 			end
 		end
@@ -297,13 +291,13 @@ function bubbleChatOnly()
 end
 
 function UpdateMousePosition(p1)
-	-- upvalues: Config (copy), ChatSettingsModule (copy), NewChatWindow (copy), v2 (ref)
-	if not Config.Visible or not Config.IsCoreGuiEnabled or not Config.TopbarEnabled and not ChatSettingsModule.ChatOnWithTopBarOff then return end
+	-- upvalues: config (copy), ChatSettingsModule (copy), NewResult (copy), v3 (ref)
+	if not config.Visible or not config.IsCoreGuiEnabled or not config.TopbarEnabled and not ChatSettingsModule.ChatOnWithTopBarOff then return end
 	if bubbleChatOnly() then return end
-	local AbsolutePosition = NewChatWindow.GuiObject.AbsolutePosition
-	local CheckIfPointIsInSquareResult = CheckIfPointIsInSquare(p1, AbsolutePosition, AbsolutePosition + NewChatWindow.GuiObject.AbsoluteSize)
+	local AbsolutePosition = NewResult.GuiObject.AbsolutePosition
+	local CheckIfPointIsInSquareResult = CheckIfPointIsInSquare(p1, AbsolutePosition, AbsolutePosition + NewResult.GuiObject.AbsoluteSize)
 	
-	if CheckIfPointIsInSquareResult ~= v2 then
+	if CheckIfPointIsInSquareResult ~= v3 then
 		UpdateFadingForMouseState(CheckIfPointIsInSquareResult)
 	end
 end
@@ -320,18 +314,18 @@ UserInputService.TouchMoved:connect(function(Touch, _)
 	UpdateMousePosition((Vector2.new(Touch.Position.X, Touch.Position.Y)))
 end)
 UserInputService.Changed:connect(function(Property)
-	-- upvalues: UserInputService (copy), NewChatWindow (copy), Chat1 (copy)
+	-- upvalues: UserInputService (copy), NewResult (copy), Chat1 (copy)
 	if Property == "MouseBehavior" and UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then
-		local AbsolutePosition = NewChatWindow.GuiObject.AbsolutePosition
+		local AbsolutePosition = NewResult.GuiObject.AbsolutePosition
 		
-		if CheckIfPointIsInSquare(Chat1.AbsoluteSize / 2, AbsolutePosition, AbsolutePosition + NewChatWindow.GuiObject.AbsoluteSize) then
+		if CheckIfPointIsInSquare(Chat1.AbsoluteSize / 2, AbsolutePosition, AbsolutePosition + NewResult.GuiObject.AbsoluteSize) then
 			UserInputService.MouseBehavior = Enum.MouseBehavior.Default
 		end
 	end
 end)
 UpdateFadingForMouseState(true)
 UpdateFadingForMouseState(false)
-local Methods = {
+local config2 = {
 	Signal = function()
 		local BindableEvent = Instance.new("BindableEvent")
 		local List = nil
@@ -366,12 +360,12 @@ local Methods = {
 }
 
 function SetVisibility(Visible)
-	-- upvalues: NewChatWindow (copy), Config (copy)
-	NewChatWindow:SetVisible(Visible)
-	Config.VisibilityStateChanged:fire(Visible)
-	Config.Visible = Visible
+	-- upvalues: NewResult (copy), config (copy)
+	NewResult:SetVisible(Visible)
+	config.VisibilityStateChanged:fire(Visible)
+	config.Visible = Visible
 	
-	if Config.IsCoreGuiEnabled then
+	if config.IsCoreGuiEnabled then
 		if Visible then
 			InstantFadeIn()
 			
@@ -382,94 +376,96 @@ function SetVisibility(Visible)
 end
 
 local Callback = nil
-Config.TopbarEnabled = true
-Config.MessageCount = 0
-Config.Visible = true
-Config.IsCoreGuiEnabled = true
+config.TopbarEnabled = true
+config.MessageCount = 0
+config.Visible = true
+config.IsCoreGuiEnabled = true
 
-function Config:ToggleVisibility()
-	-- upvalues: NewChatWindow (copy)
-	SetVisibility(not NewChatWindow:GetVisible())
+function config:ToggleVisibility()
+	-- upvalues: NewResult (copy)
+	SetVisibility(not NewResult:GetVisible())
 end
 
-function Config:SetVisible(Visible)
-	-- upvalues: NewChatWindow (copy)
-	if NewChatWindow:GetVisible() ~= Visible then
+function config:SetVisible(Visible)
+	-- upvalues: NewResult (copy)
+	if NewResult:GetVisible() ~= Visible then
 		SetVisibility(Visible)
 	end
 end
 
-function Config:FocusChatBar()
-	-- upvalues: NewChatBar (copy)
-	NewChatBar:CaptureFocus()
+function config:FocusChatBar()
+	-- upvalues: NewResult3 (copy)
+	NewResult3:CaptureFocus()
 end
 
-function Config:EnterWhisperState(p1)
-	-- upvalues: NewChatBar (copy)
-	NewChatBar:EnterWhisperState(p1)
+function config:EnterWhisperState(p1)
+	-- upvalues: NewResult3 (copy)
+	NewResult3:EnterWhisperState(p1)
 end
 
-function Config:GetVisibility()
-	-- upvalues: NewChatWindow (copy)
-	return NewChatWindow:GetVisible()
+function config:GetVisibility()
+	-- upvalues: NewResult (copy)
+	return NewResult:GetVisible()
 end
 
-function Config.GetMessageCount(p1)
+function config.GetMessageCount(p1)
 	return p1.MessageCount
 end
 
-function Config.TopbarEnabledChanged(p1, TopbarEnabled)
+function config.TopbarEnabledChanged(p1, TopbarEnabled)
 	p1.TopbarEnabled = TopbarEnabled
 	p1.CoreGuiEnabled:fire(game:GetService("StarterGui"):GetCoreGuiEnabled(Enum.CoreGuiType.Chat))
 end
 
-function Config:IsFocused(_)
-	-- upvalues: NewChatBar (copy)
-	return NewChatBar:IsFocused()
+function config:IsFocused(_)
+	-- upvalues: NewResult3 (copy)
+	return NewResult3:IsFocused()
 end
 
-Config.ChatBarFocusChanged = Methods.Signal()
-Config.VisibilityStateChanged = Methods.Signal()
-Config.MessagesChanged = Methods.Signal()
-Config.MessagePosted = Methods.Signal()
-Config.CoreGuiEnabled = Methods.Signal()
-Config.ChatMakeSystemMessageEvent = Methods.Signal()
-Config.ChatWindowPositionEvent = Methods.Signal()
-Config.ChatWindowSizeEvent = Methods.Signal()
-Config.ChatBarDisabledEvent = Methods.Signal()
+config.ChatBarFocusChanged = config2.Signal()
+config.VisibilityStateChanged = config2.Signal()
+config.MessagesChanged = config2.Signal()
+config.MessagePosted = config2.Signal()
+config.CoreGuiEnabled = config2.Signal()
+config.ChatMakeSystemMessageEvent = config2.Signal()
+config.ChatWindowPositionEvent = config2.Signal()
+config.ChatWindowSizeEvent = config2.Signal()
+config.ChatBarDisabledEvent = config2.Signal()
 
-function Config:fChatWindowPosition()
-	-- upvalues: NewChatWindow (copy)
-	return NewChatWindow.GuiObject.Position
+function config:fChatWindowPosition()
+	-- upvalues: NewResult (copy)
+	return NewResult.GuiObject.Position
 end
 
-function Config:fChatWindowSize()
-	-- upvalues: NewChatWindow (copy)
-	return NewChatWindow.GuiObject.Size
+function config:fChatWindowSize()
+	-- upvalues: NewResult (copy)
+	return NewResult.GuiObject.Size
 end
 
-function Config:fChatBarDisabled(): boolean
-	-- upvalues: NewChatBar (copy)
-	return not NewChatBar:GetEnabled()
+function config:fChatBarDisabled(): boolean
+	-- upvalues: NewResult3 (copy)
+	return not NewResult3:GetEnabled()
 end
 
-function Config:SpecialKeyPressed(SpecialKey, _)
+function config:SpecialKeyPressed(SpecialKey, _)
 	-- upvalues: IsStudio (ref), Callback (ref)
 	if SpecialKey == Enum.SpecialKey.ChatHotkey and IsStudio then
 		Callback()
 	end
 end
 
-Config.CoreGuiEnabled:connect(function(IsCoreGuiEnabled)
-	-- upvalues: Config (copy), ChatSettingsModule (copy), NewChatWindow (copy), NewChatBar (copy)
-	Config.IsCoreGuiEnabled = IsCoreGuiEnabled
-	local TopbarEnabled = IsCoreGuiEnabled and (Config.TopbarEnabled or ChatSettingsModule.ChatOnWithTopBarOff)
-	NewChatWindow:SetCoreGuiEnabled(TopbarEnabled)
+config.CoreGuiEnabled:connect(function(IsCoreGuiEnabled)
+	-- upvalues: config (copy), ChatSettingsModule (copy), NewResult (copy), NewResult3 (copy)
+	config.IsCoreGuiEnabled = IsCoreGuiEnabled
+	local TopbarEnabled = IsCoreGuiEnabled and (config.TopbarEnabled or ChatSettingsModule.ChatOnWithTopBarOff)
+	NewResult:SetCoreGuiEnabled(TopbarEnabled)
 	
 	if TopbarEnabled then
 		InstantFadeIn()
+		
+		return
 	else
-		NewChatBar:ReleaseFocus()
+		NewResult3:ReleaseFocus()
 		InstantFadeOut()
 	end
 end)
@@ -482,14 +478,14 @@ function trimTrailingSpaces(Text: string): string
 	return Text:sub(1, CountText)
 end
 
-Config.ChatMakeSystemMessageEvent:connect(function(ExtraData)
-	-- upvalues: Flag (ref), ChatSettingsModule (copy), NewChatWindow (copy), ChatConstantsModule (copy), NewChannelsBar (copy), Config (copy)
+config.ChatMakeSystemMessageEvent:connect(function(ExtraData)
+	-- upvalues: Flag (ref), ChatSettingsModule (copy), NewResult (copy), ChatConstantsModule (copy), NewResult1 (copy), config (copy)
 	if ExtraData.Text and type(ExtraData.Text) == "string" then
 		while not Flag do
 			wait()
 		end
 		local GeneralChannelName = ChatSettingsModule.GeneralChannelName
-		local Channel = NewChatWindow:GetChannel(GeneralChannelName)
+		local Channel = NewResult:GetChannel(GeneralChannelName)
 		
 		if Channel then
 			Channel:AddMessageToChannel({
@@ -505,58 +501,58 @@ Config.ChatMakeSystemMessageEvent:connect(function(ExtraData)
 				Time = os.time(),
 				ExtraData = ExtraData
 			})
-			NewChannelsBar:UpdateMessagePostedInChannel(GeneralChannelName)
-			Config.MessageCount += 1
-			Config.MessagesChanged:fire(Config.MessageCount)
+			NewResult1:UpdateMessagePostedInChannel(GeneralChannelName)
+			config.MessageCount += 1
+			config.MessagesChanged:fire(config.MessageCount)
 		end
 	end
 end)
-Config.ChatBarDisabledEvent:connect(function(p1)
-	-- upvalues: IsStudio (ref), NewChatBar (copy)
+config.ChatBarDisabledEvent:connect(function(p1)
+	-- upvalues: IsStudio (ref), NewResult3 (copy)
 	if IsStudio then
-		NewChatBar:SetEnabled(not p1)
+		NewResult3:SetEnabled(not p1)
 		
 		if p1 then
-			NewChatBar:ReleaseFocus()
+			NewResult3:ReleaseFocus()
 		end
 	end
 end)
-Config.ChatWindowSizeEvent:connect(function(Size)
-	-- upvalues: NewChatWindow (copy)
-	NewChatWindow.GuiObject.Size = Size
+config.ChatWindowSizeEvent:connect(function(Size)
+	-- upvalues: NewResult (copy)
+	NewResult.GuiObject.Size = Size
 end)
-Config.ChatWindowPositionEvent:connect(function(Position)
-	-- upvalues: NewChatWindow (copy)
-	NewChatWindow.GuiObject.Position = Position
+config.ChatWindowPositionEvent:connect(function(Position)
+	-- upvalues: NewResult (copy)
+	NewResult.GuiObject.Position = Position
 end)
 
 Callback = function()
-	-- upvalues: NewChatWindow (copy), NewChatBar (copy), Config (copy)
-	if not NewChatWindow:GetCoreGuiEnabled() then return end
-	if not NewChatBar:GetEnabled() then return end
-	if not NewChatBar:IsFocused() and NewChatBar:GetVisible() then
-		Config:SetVisible(true)
+	-- upvalues: NewResult (copy), NewResult3 (copy), config (copy)
+	if not NewResult:GetCoreGuiEnabled() then return end
+	if not NewResult3:GetEnabled() then return end
+	if not NewResult3:IsFocused() and NewResult3:GetVisible() then
+		config:SetVisible(true)
 		InstantFadeIn()
-		NewChatBar:CaptureFocus()
-		Config.ChatBarFocusChanged:fire(true)
+		NewResult3:CaptureFocus()
+		config.ChatBarFocusChanged:fire(true)
 	end
 end
 
 BindableEvent3.Event:connect(function(p1)
-	-- upvalues: Config (copy)
-	Config.ChatBarFocusChanged:fire(p1)
+	-- upvalues: config (copy)
+	config.ChatBarFocusChanged:fire(p1)
 end)
 
 function DoSwitchCurrentChannel(p1)
-	-- upvalues: NewChatWindow (copy)
-	if NewChatWindow:GetChannel(p1) then
-		NewChatWindow:SwitchCurrentChannel(p1)
+	-- upvalues: NewResult (copy)
+	if NewResult:GetChannel(p1) then
+		NewResult:SwitchCurrentChannel(p1)
 	end
 end
 
 function SendMessageToSelfInTargetChannel(Text: string, OriginalChannel, ExtraData)
-	-- upvalues: NewChatWindow (copy), ChatConstantsModule (copy)
-	local Channel = NewChatWindow:GetChannel(OriginalChannel)
+	-- upvalues: NewResult (copy), ChatConstantsModule (copy)
+	local Channel = NewResult:GetChannel(OriginalChannel)
 	
 	if Channel then
 		Channel:AddMessageToChannel({
@@ -576,8 +572,8 @@ function SendMessageToSelfInTargetChannel(Text: string, OriginalChannel, ExtraDa
 end
 
 function chatBarFocused()
-	-- upvalues: v2 (ref), Flag2 (ref), BindableEvent3 (copy)
-	if not v2 then
+	-- upvalues: v3 (ref), Flag2 (ref), BindableEvent3 (copy)
+	if not v3 then
 		DoBackgroundFadeIn()
 		
 		if Flag2 then
@@ -588,30 +584,30 @@ function chatBarFocused()
 end
 
 function chatBarFocusLost(p1, _)
-	-- upvalues: BindableEvent3 (copy), NewChatBar (copy), Config (copy), NewCommandProcessor (copy), NewChatWindow (copy), ChatSettingsModule (copy), MessageSenderModule (copy)
+	-- upvalues: BindableEvent3 (copy), NewResult3 (copy), config (copy), NewResult2 (copy), NewResult (copy), ChatSettingsModule (copy), MessageSenderModule (copy)
 	DoBackgroundFadeIn()
 	BindableEvent3:Fire(false)
 	
 	if p1 then
-		local Text = NewChatBar:GetTextBox().Text
+		local Text = NewResult3:GetTextBox().Text
 		
-		if NewChatBar:IsInCustomState() then
-			local CustomMessage = NewChatBar:GetCustomMessage()
+		if NewResult3:IsInCustomState() then
+			local CustomMessage = NewResult3:GetCustomMessage()
 			
 			if CustomMessage then
 				Text = CustomMessage
 			end
-			local CustomStateProcessCompletedMessageResult = NewChatBar:CustomStateProcessCompletedMessage(Text)
-			NewChatBar:ResetCustomState()
+			local CustomStateProcessCompletedMessageResult = NewResult3:CustomStateProcessCompletedMessage(Text)
+			NewResult3:ResetCustomState()
 			
 			if CustomStateProcessCompletedMessageResult then return end
 		end
-		NewChatBar:GetTextBox().Text = ""
+		NewResult3:GetTextBox().Text = ""
 		
 		if Text ~= "" then
-			Config.MessagePosted:fire(Text)
+			config.MessagePosted:fire(Text)
 			
-			if not NewCommandProcessor:ProcessCompletedChatMessage(Text, NewChatWindow) then
+			if not NewResult2:ProcessCompletedChatMessage(Text, NewResult) then
 				if ChatSettingsModule.DisallowedWhiteSpace then
 					for i = 1, #ChatSettingsModule.DisallowedWhiteSpace do
 						if ChatSettingsModule.DisallowedWhiteSpace[i] == "\t" then
@@ -622,7 +618,7 @@ function chatBarFocusLost(p1, _)
 					end
 				end
 				local Replaced = string.gsub(string.gsub(Text, "\n", ""), "[ ]+", " ")
-				local TargetMessageChannel = NewChatWindow:GetTargetMessageChannel()
+				local TargetMessageChannel = NewResult:GetTargetMessageChannel()
 				
 				if TargetMessageChannel then
 					MessageSenderModule:SendMessage(Replaced, TargetMessageChannel)
@@ -638,118 +634,120 @@ end
 local List = {}
 
 function setupChatBarConnections()
-	-- upvalues: List (ref), NewChatBar (copy)
+	-- upvalues: List (ref), NewResult3 (copy)
 	for i = 1, #List do
 		List[i]:Disconnect()
 	end
 	List = {}
-	table.insert(List, (NewChatBar:GetTextBox().FocusLost:connect(chatBarFocusLost)))
-	table.insert(List, (NewChatBar:GetTextBox().Focused:connect(chatBarFocused)))
+	table.insert(List, (NewResult3:GetTextBox().FocusLost:connect(chatBarFocusLost)))
+	table.insert(List, (NewResult3:GetTextBox().Focused:connect(chatBarFocused)))
 end
 
 setupChatBarConnections()
-NewChatBar.GuiObjectsChanged:connect(setupChatBarConnections)
+NewResult3.GuiObjectsChanged:connect(setupChatBarConnections)
 
 function getEchoMessagesInGeneral()
 	-- upvalues: ChatSettingsModule (copy)
 	return ChatSettingsModule.EchoMessagesInGeneralChannel == nil or ChatSettingsModule.EchoMessagesInGeneralChannel
 end
 
-T.OnMessageDoneFiltering.OnClientEvent:connect(function(p2)
-	-- upvalues: ChatSettingsModule (copy), LocalPlayer (ref), NewChatWindow (copy)
+t.OnMessageDoneFiltering.OnClientEvent:connect(function(p2)
+	-- upvalues: ChatSettingsModule (copy), LocalPlayer (ref), NewResult (copy)
 	if not ChatSettingsModule.ShowUserOwnFilteredMessage and p2.FromSpeaker == LocalPlayer.Name then return end
 	local OriginalChannel = p2.OriginalChannel
-	local Channel = NewChatWindow:GetChannel(OriginalChannel)
+	local Channel = NewResult:GetChannel(OriginalChannel)
 	
 	if Channel then
 		Channel:UpdateMessageFiltered(p2)
 	end
 	if getEchoMessagesInGeneral() and ChatSettingsModule.GeneralChannelName and OriginalChannel ~= ChatSettingsModule.GeneralChannelName then
-		local Channel1 = NewChatWindow:GetChannel(ChatSettingsModule.GeneralChannelName)
+		local Channel1 = NewResult:GetChannel(ChatSettingsModule.GeneralChannelName)
 		
 		if Channel1 then
 			Channel1:UpdateMessageFiltered(p2)
 		end
 	end
 end)
-T.OnNewMessage.OnClientEvent:connect(function(p2, GeneralChannelName)
-	-- upvalues: NewChatWindow (copy), LocalPlayer (ref), NewChannelsBar (copy), ChatSettingsModule (copy), Config (copy)
-	local Channel = NewChatWindow:GetChannel(GeneralChannelName)
+t.OnNewMessage.OnClientEvent:connect(function(p2, GeneralChannelName)
+	-- upvalues: NewResult (copy), LocalPlayer (ref), NewResult1 (copy), ChatSettingsModule (copy), config (copy)
+	local Channel = NewResult:GetChannel(GeneralChannelName)
 	
 	if Channel then
 		Channel:AddMessageToChannel(p2)
 		
 		if p2.FromSpeaker ~= LocalPlayer.Name then
-			NewChannelsBar:UpdateMessagePostedInChannel(GeneralChannelName)
+			NewResult1:UpdateMessagePostedInChannel(GeneralChannelName)
 		end
 		if getEchoMessagesInGeneral() and ChatSettingsModule.GeneralChannelName and GeneralChannelName ~= ChatSettingsModule.GeneralChannelName then
-			local Channel1 = NewChatWindow:GetChannel(ChatSettingsModule.GeneralChannelName)
+			local Channel1 = NewResult:GetChannel(ChatSettingsModule.GeneralChannelName)
 			
 			if Channel1 then
 				Channel1:AddMessageToChannel(p2)
 			end
 		end
-		Config.MessageCount += 1
-		Config.MessagesChanged:fire(Config.MessageCount)
+		config.MessageCount += 1
+		config.MessagesChanged:fire(config.MessageCount)
 		DoFadeInFromNewInformation()
 	end
 end)
-T.OnNewSystemMessage.OnClientEvent:connect(function(p2, p3)
-	-- upvalues: NewChatWindow (copy), NewChannelsBar (copy), Config (copy), ChatSettingsModule (copy)
-	local p4 = p3 or "System"
-	local Channel = NewChatWindow:GetChannel(p4)
+t.OnNewSystemMessage.OnClientEvent:connect(function(p2, p3)
+	-- upvalues: NewResult (copy), NewResult1 (copy), config (copy), ChatSettingsModule (copy)
+	local P59 = p3 or "System"
+	local Channel = NewResult:GetChannel(P59)
 	
 	if Channel then
 		Channel:AddMessageToChannel(p2)
-		NewChannelsBar:UpdateMessagePostedInChannel(p4)
-		Config.MessageCount += 1
-		Config.MessagesChanged:fire(Config.MessageCount)
+		NewResult1:UpdateMessagePostedInChannel(P59)
+		config.MessageCount += 1
+		config.MessagesChanged:fire(config.MessageCount)
 		DoFadeInFromNewInformation()
 		
-		if getEchoMessagesInGeneral() and ChatSettingsModule.GeneralChannelName and p4 ~= ChatSettingsModule.GeneralChannelName then
-			local Channel1 = NewChatWindow:GetChannel(ChatSettingsModule.GeneralChannelName)
+		if getEchoMessagesInGeneral() and ChatSettingsModule.GeneralChannelName and P59 ~= ChatSettingsModule.GeneralChannelName then
+			local Channel1 = NewResult:GetChannel(ChatSettingsModule.GeneralChannelName)
 			
 			if Channel1 then
 				Channel1:AddMessageToChannel(p2)
+				
+				return
 			end
 		end
 	else
-		warn(string.format("Just received system message for channel I'm not in [%s]", p4))
+		warn(string.format("Just received system message for channel I'm not in [%s]", P59))
 	end
 end)
 
 function HandleChannelJoined(GeneralChannelName, Text: string, p2, p3, p4, p5)
-	-- upvalues: NewChatWindow (copy), ChatSettingsModule (copy), Flag (ref), NewChatBar (copy), ChatConstantsModule (copy), ChatLocalizationModule (ref), Result1_1 (ref), ChatTranslationEnabled (ref)
-	if NewChatWindow:GetChannel(GeneralChannelName) then
-		NewChatWindow:RemoveChannel(GeneralChannelName)
+	-- upvalues: NewResult (copy), ChatSettingsModule (copy), Flag (ref), NewResult3 (copy), ChatConstantsModule (copy), ChatLocalizationModule (ref), Result1_1 (ref), ChatTranslationEnabled (ref)
+	if NewResult:GetChannel(GeneralChannelName) then
+		NewResult:RemoveChannel(GeneralChannelName)
 	end
 	if GeneralChannelName == ChatSettingsModule.GeneralChannelName then
 		Flag = true
 	end
 	if p3 then
-		NewChatBar:SetChannelNameColor(GeneralChannelName, p3)
+		NewResult3:SetChannelNameColor(GeneralChannelName, p3)
 	end
-	local AddChannelResult = NewChatWindow:AddChannel(GeneralChannelName)
+	local AddChannelResult = NewResult:AddChannel(GeneralChannelName)
 	
 	if AddChannelResult then
 		if GeneralChannelName == ChatSettingsModule.GeneralChannelName then
 			DoSwitchCurrentChannel(GeneralChannelName)
 		end
 		if p2 then
-			local A: number = if ChatSettingsModule.MessageHistoryLengthPerChannel < #p2 then #p2 - ChatSettingsModule.MessageHistoryLengthPerChannel else 1
-			for i = A, #p2 do
+			local v4: number = if ChatSettingsModule.MessageHistoryLengthPerChannel < #p2 then #p2 - ChatSettingsModule.MessageHistoryLengthPerChannel else 1
+			for i = v4, #p2 do
 				AddChannelResult:AddMessageToChannel(p2[i])
 			end
 			if getEchoMessagesInGeneral() and p4 and ChatSettingsModule.GeneralChannelName and GeneralChannelName ~= ChatSettingsModule.GeneralChannelName then
-				local Channel = NewChatWindow:GetChannel(ChatSettingsModule.GeneralChannelName)
+				local Channel = NewResult:GetChannel(ChatSettingsModule.GeneralChannelName)
 				
 				if Channel then
-					Channel:AddMessagesToChannelByTimeStamp(p2, A)
+					Channel:AddMessagesToChannelByTimeStamp(p2, v4)
 				end
 			end
 		end
 		if Text ~= "" then
-			local Data = {
+			local config = {
 				ID = -1,
 				FromSpeaker = nil,
 				SpeakerUserId = 0,
@@ -762,13 +760,13 @@ function HandleChannelJoined(GeneralChannelName, Text: string, p2, p3, p4, p5)
 				MessageType = ChatConstantsModule.MessageTypeWelcome,
 				Time = os.time()
 			}
-			AddChannelResult:AddMessageToChannel(Data)
+			AddChannelResult:AddMessageToChannel(config)
 			
 			if getEchoMessagesInGeneral() and p5 and not ChatSettingsModule.ShowChannelsBar and GeneralChannelName ~= ChatSettingsModule.GeneralChannelName then
-				local Channel = NewChatWindow:GetChannel(ChatSettingsModule.GeneralChannelName)
+				local Channel = NewResult:GetChannel(ChatSettingsModule.GeneralChannelName)
 				
 				if Channel then
-					Channel:AddMessageToChannel(Data)
+					Channel:AddMessageToChannel(config)
 				end
 			end
 		end
@@ -793,27 +791,27 @@ function HandleChannelJoined(GeneralChannelName, Text: string, p2, p3, p4, p5)
 	end
 end
 
-T.OnChannelJoined.OnClientEvent:connect(function(p6, p7, p8, p9)
+t.OnChannelJoined.OnClientEvent:connect(function(p6, p7, p8, p9)
 	HandleChannelJoined(p6, p7, p8, p9, false, true)
 end)
-T.OnChannelLeft.OnClientEvent:connect(function(p6)
-	-- upvalues: NewChatWindow (copy)
-	NewChatWindow:RemoveChannel(p6)
+t.OnChannelLeft.OnClientEvent:connect(function(p6)
+	-- upvalues: NewResult (copy)
+	NewResult:RemoveChannel(p6)
 	DoFadeInFromNewInformation()
 end)
-T.OnMuted.OnClientEvent:connect(function(_) end)
-T.OnUnmuted.OnClientEvent:connect(function(_) end)
-T.OnMainChannelSet.OnClientEvent:connect(function(p6)
+t.OnMuted.OnClientEvent:connect(function(_) end)
+t.OnUnmuted.OnClientEvent:connect(function(_) end)
+t.OnMainChannelSet.OnClientEvent:connect(function(p6)
 	DoSwitchCurrentChannel(p6)
 end)
 coroutine.wrap(function()
-	-- upvalues: DefaultChatSystemChatEvents (copy), NewChatBar (copy)
+	-- upvalues: DefaultChatSystemChatEvents (copy), NewResult3 (copy)
 	local ChannelNameColorUpdated = DefaultChatSystemChatEvents:WaitForChild("ChannelNameColorUpdated", 5)
 	
 	if ChannelNameColorUpdated then
 		ChannelNameColorUpdated.OnClientEvent:connect(function(p6, p7)
-			-- upvalues: NewChatBar (upval)
-			NewChatBar:SetChannelNameColor(p6, p7)
+			-- upvalues: NewResult3 (upval)
+			NewResult3:SetChannelNameColor(p6, p7)
 		end)
 	end
 end)()
@@ -830,8 +828,8 @@ pcall(function()
 end)
 
 function SendSystemMessageToSelf(Text: string)
-	-- upvalues: NewChatWindow (copy), ChatConstantsModule (copy)
-	local CurrentChannel = NewChatWindow:GetCurrentChannel()
+	-- upvalues: NewResult (copy), ChatConstantsModule (copy)
+	local CurrentChannel = NewResult:GetCurrentChannel()
 	
 	if CurrentChannel then
 		CurrentChannel:AddMessageToChannel({
@@ -854,11 +852,7 @@ function MutePlayer(p6)
 	-- upvalues: DefaultChatSystemChatEvents (copy)
 	local MutePlayerRequest = DefaultChatSystemChatEvents:FindFirstChild("MutePlayerRequest")
 	
-	if MutePlayerRequest then
-		return MutePlayerRequest:InvokeServer(p6.Name)
-	else
-		return false
-	end
+	return if MutePlayerRequest then MutePlayerRequest:InvokeServer(p6.Name) else false
 end
 
 if PlayerBlockedEventCore then
@@ -870,13 +864,13 @@ if PlayerBlockedEventCore then
 		end
 	end)
 end
-if Enabled then
-	local function ShowFriendJoinNotification() --[[ Line: 1029 | Recovered 1 call inlined by the compiler ]]
+if v1 then
+	local function _()
 		-- upvalues: ChatSettingsModule (copy)
 		return ChatSettingsModule.ShowFriendJoinNotification ~= nil and ChatSettingsModule.ShowFriendJoinNotification
 	end
 	
-	if ShowFriendJoinNotification() then
+	if ChatSettingsModule.ShowFriendJoinNotification ~= nil and ChatSettingsModule.ShowFriendJoinNotification then
 		Players.PlayerAdded:Connect(function(Player: Player)
 			-- upvalues: LocalPlayer (ref), ChatSettingsModule (copy), ChatLocalizationModule (ref)
 			local Success, Result = pcall(function()
@@ -904,11 +898,7 @@ function UnmutePlayer(p6)
 	-- upvalues: DefaultChatSystemChatEvents (copy)
 	local UnMutePlayerRequest = DefaultChatSystemChatEvents:FindFirstChild("UnMutePlayerRequest")
 	
-	if UnMutePlayerRequest then
-		return UnMutePlayerRequest:InvokeServer(p6.Name)
-	else
-		return false
-	end
+	return if UnMutePlayerRequest then UnMutePlayerRequest:InvokeServer(p6.Name) else false
 end
 
 if PlayerUnblockedEventCore then
@@ -957,16 +947,16 @@ spawn(function()
 		IsStudio = RunService:IsStudio() or Result
 	end
 end)
-local ServerResult = T.GetInitDataRequest:InvokeServer()
+local ServerResult = t.GetInitDataRequest:InvokeServer()
 
-for _, Channel in pairs(ServerResult.Channels) do
-	if Channel[1] == ChatSettingsModule.GeneralChannelName then
-		HandleChannelJoined(Channel[1], Channel[2], Channel[3], Channel[4], true, false)
+for _, channel in pairs(ServerResult.Channels) do
+	if channel[1] == ChatSettingsModule.GeneralChannelName then
+		HandleChannelJoined(channel[1], channel[2], channel[3], channel[4], true, false)
 	end
 end
-for _, Channel in pairs(ServerResult.Channels) do
-	if Channel[1] ~= ChatSettingsModule.GeneralChannelName then
-		HandleChannelJoined(Channel[1], Channel[2], Channel[3], Channel[4], true, false)
+for _, channel1 in pairs(ServerResult.Channels) do
+	if channel1[1] ~= ChatSettingsModule.GeneralChannelName then
+		HandleChannelJoined(channel1[1], channel1[2], channel1[3], channel1[4], true, false)
 	end
 end
-return Config
+return config

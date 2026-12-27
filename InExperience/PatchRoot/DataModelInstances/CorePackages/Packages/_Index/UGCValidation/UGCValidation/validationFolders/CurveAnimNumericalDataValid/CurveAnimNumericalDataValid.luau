@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -20,18 +17,18 @@ local PrereqTests = {
 }
 
 local function areNumbersGood(...): boolean
-	local function isNaN(p1): boolean
+	local function _(p1): boolean
 		return p1 ~= p1
 	end
 	
-	local function isInfinite(p1): boolean --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
-		return p1 == math.huge or p1 == -math.huge
+	local _ = function(p1): boolean
+		return p1 == 1e999 or p1 == -1e999
 	end
 	
-	for _, Value in { ... } do
-		if Value ~= Value then
+	for _, value in { ... } do
+		if value ~= value then
 			return false
-		elseif isInfinite(Value) then
+		elseif value == 1e999 or value == -1e999 then
 			return false
 		end
 	end
@@ -47,14 +44,14 @@ return {
 		-- upvalues: GetFIntUGCValidateMaxAnimationFPSModule (copy), GetFStringUGCValidateFrameDeltaKeyTimeTolModule (copy), GetFStringUGCValidationMaxAnimationLengthModule (copy), GetFIntUGCValidateMaxTotalInternalMarkersModule (copy), ErrorSourceStringsModule (copy), areNumbersGood (copy), GetFIntUGCValidateMaxMarkerCurveValueLengthModule (copy)
 		local ScaledFIntUGCValidateMaxAnimationFPSModule = 1 / GetFIntUGCValidateMaxAnimationFPSModule() * GetFStringUGCValidateFrameDeltaKeyTimeTolModule.asNumber()
 		local Ceiled = math.ceil(1 / ScaledFIntUGCValidateMaxAnimationFPSModule * GetFStringUGCValidationMaxAnimationLengthModule.asNumber())
-		local Markers = nil
-		local Smallest = nil
 		
-		for _, CurveAnimation in p2.curveAnimations do
-			for _, Descendant in CurveAnimation:GetDescendants() do
-				if not Descendant:IsA("MarkerCurve") then
-					if Descendant:IsA("FloatCurve") then
-						local Keys = Descendant:GetKeys()
+		for _, curveAnimation in p2.curveAnimations do
+			local Markers = nil
+			local Smallest = nil
+			for _, descendant in curveAnimation:GetDescendants() do
+				if not descendant:IsA("MarkerCurve") then
+					if descendant:IsA("FloatCurve") then
+						local Keys = descendant:GetKeys()
 						
 						if Ceiled < #Keys then
 							p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_TooManyKeys, { maxAllowed = tostring(Ceiled) })
@@ -62,31 +59,31 @@ return {
 						end
 						local Time = nil
 						
-						for _, Key in Keys do
-							if not Key.Time or not areNumbersGood(Key.Time) or not Key.Value or not areNumbersGood(Key.Value) then
+						for _, key in Keys do
+							if not key.Time or not areNumbersGood(key.Time) or not key.Value or not areNumbersGood(key.Value) then
 								p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_InvalidCurveData)
 								break
 							end
 							if Time then
-								if Key.Time < Time + ScaledFIntUGCValidateMaxAnimationFPSModule then
+								if key.Time < Time + ScaledFIntUGCValidateMaxAnimationFPSModule then
 									p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_KeysTooClose, {
-										curvePath = `{if Descendant.Parent.Parent then Descendant.Parent.Parent.Name else "-"}.{Descendant.Parent.Name}.{Descendant.Name}`,
+										curvePath = `{if descendant.Parent.Parent then descendant.Parent.Parent.Name else "-"}.{descendant.Parent.Name}.{descendant.Name}`,
 										maxFPS = tostring(GetFIntUGCValidateMaxAnimationFPSModule())
 									})
 									break
 								end
-							elseif Key.Time < 0 then
+							elseif key.Time < 0 then
 								p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_NegativeKeyTime, {
-									curvePath = `{if Descendant.Parent.Parent then Descendant.Parent.Parent.Name else "-"}.{Descendant.Parent.Name}.{Descendant.Name}`
+									curvePath = `{if descendant.Parent.Parent then descendant.Parent.Parent.Name else "-"}.{descendant.Parent.Name}.{descendant.Name}`
 								})
 								break
 							end
-							Time = Key.Time
+							Time = key.Time
 						end
 					end
 					continue
 				end
-				Markers = Descendant:GetMarkers()
+				Markers = descendant:GetMarkers()
 				Smallest = math.min(GetFIntUGCValidateMaxTotalInternalMarkersModule(), Ceiled)
 				
 				if Smallest < #Markers then
@@ -96,8 +93,8 @@ return {
 					})
 					break
 				end
-				for _, Marker in Markers do
-					if not Marker.Time or not areNumbersGood(Marker.Time) or not Marker.Value or GetFIntUGCValidateMaxMarkerCurveValueLengthModule() < #Marker.Value then
+				for _, marker in Markers do
+					if not marker.Time or not areNumbersGood(marker.Time) or not marker.Value or GetFIntUGCValidateMaxMarkerCurveValueLengthModule() < #marker.Value then
 						p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_InvalidMarkerData)
 						break
 					end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -21,10 +18,10 @@ local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
-local CircleSize = PlaybackToggleIndicatorLayoutModule.CIRCLE_SIZE
-local Config = { frequency = 4, dampingRatio = 1 }
-local Data = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
-local Zindex = PlaybackToggleIndicatorLayoutModule.ZINDEX
+local CIRCLESIZE = PlaybackToggleIndicatorLayoutModule.CIRCLE_SIZE
+local config = { frequency = 4, dampingRatio = 1 }
+local config1 = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
+local ZINDEX = PlaybackToggleIndicatorLayoutModule.ZINDEX
 
 local function defaultSchedule(p1: number, p2)
 	local DelayedThread = task.delay(p1 / 1000, p2)
@@ -36,7 +33,7 @@ local function defaultSchedule(p1: number, p2)
 end
 
 return function(p1)
-	-- upvalues: MomentContextModule (copy), UseTokensFunction (copy), UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), UseIsPlayingModule (copy), SignalsModule (copy), UseSignalStateFunction (copy), Config (copy), Data (copy), defaultSchedule (copy), PlaybackToggleIndicatorMachineModule (copy), View (copy), CircleSize (copy), Zindex (copy), Icon (copy), IconName (copy), IconSize (copy), GetFeedMuteVariantModule (copy), PlayButtonMuteToggleModule (copy)
+	-- upvalues: MomentContextModule (copy), UseTokensFunction (copy), UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), UseIsPlayingModule (copy), SignalsModule (copy), UseSignalStateFunction (copy), config (copy), config1 (copy), defaultSchedule (copy), PlaybackToggleIndicatorMachineModule (copy), View (copy), CIRCLESIZE (copy), ZINDEX (copy), Icon (copy), IconName (copy), IconSize (copy), GetFeedMuteVariantModule (copy), PlayButtonMuteToggleModule (copy)
 	local Controller = MomentContextModule.useMoment().controller
 	local UseTokensResult = UseTokensFunction()
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
@@ -53,8 +50,8 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	
 	function UseRefResult.current(p2)
-		-- upvalues: ReducedMotion (copy), ReactOtterModule (upval), Config (upval), Data (upval), UseAnimatedBindingResult2 (copy)
-		UseAnimatedBindingResult2(if ReducedMotion then ReactOtterModule.instant(if p2 == "enter" then 1 else 0) elseif p2 == "enter" then ReactOtterModule.spring(1, Config) else ReactOtterModule.ease(0, Data))
+		-- upvalues: ReducedMotion (copy), ReactOtterModule (upval), config (upval), config1 (upval), UseAnimatedBindingResult2 (copy)
+		UseAnimatedBindingResult2(if ReducedMotion then ReactOtterModule.instant(if p2 == "enter" then 1 else 0) elseif p2 == "enter" then ReactOtterModule.spring(1, config) else ReactOtterModule.ease(0, config1))
 	end
 	
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -97,38 +94,36 @@ return function(p1)
 			if UserToggleNonce1 ~= UserToggleNonce then
 				UserToggleNonce = UserToggleNonce1
 				UseMemoResult.notifyUserToggle()
+				
+				return
 			end
 		end))
 	end, { Controller, UseMemoResult })
 	local NoUseIsPlayingModuleResult: boolean = UseSignalStateResult == "Ready" and not UseIsPlayingModuleResult
 	
-	if UseStateResult or NoUseIsPlayingModuleResult then
-		return ReactModule.createElement(View, {
-			tag = "position-center-center anchor-center-center",
-			BackgroundTransparency = 1,
-			Size = UDim2.fromOffset(CircleSize, CircleSize),
-			scale = UseAnimatedBindingResult:map(function(Scale: number): number
+	return if UseStateResult or NoUseIsPlayingModuleResult then ReactModule.createElement(View, {
+		tag = "position-center-center anchor-center-center",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromOffset(CIRCLESIZE, CIRCLESIZE),
+		scale = UseAnimatedBindingResult:map(function(p2: number): number
+			-- upvalues: NoUseIsPlayingModuleResult (copy)
+			return if NoUseIsPlayingModuleResult then 1 else p2 * 0.25 + 0.75
+		end),
+		ZIndex = ZINDEX
+	}, {
+		Circle = ReactModule.createElement(View, {
+			tag = "row align-x-center align-y-center size-full radius-circle clip bg-over-media-0",
+			GroupTransparency = UseAnimatedBindingResult:map(function(p2: number): number
 				-- upvalues: NoUseIsPlayingModuleResult (copy)
-				return if NoUseIsPlayingModuleResult then 1 else Scale * 0.25 + 0.75
-			end),
-			ZIndex = Zindex
+				return if NoUseIsPlayingModuleResult then 0 else 1 - p2
+			end)
 		}, {
-			Circle = ReactModule.createElement(View, {
-				tag = "row align-x-center align-y-center size-full radius-circle clip bg-over-media-0",
-				GroupTransparency = UseAnimatedBindingResult:map(function(A: number): number
-					-- upvalues: NoUseIsPlayingModuleResult (copy)
-					return if NoUseIsPlayingModuleResult then 0 else 1 - A
-				end)
-			}, {
-				Glyph = ReactModule.createElement(Icon, {
-					name = if UseIsPlayingModuleResult then IconName.PauseLarge else IconName.PlayLarge,
-					size = IconSize.Large,
-					style = UseTokensResult.Color.Content.Emphasis
-				})
-			}),
-			MuteToggle = if GetFeedMuteVariantModule() == "PlayButton" and NoUseIsPlayingModuleResult then ReactModule.createElement(PlayButtonMuteToggleModule) else nil
-		})
-	else
-		return nil
-	end
+			Glyph = ReactModule.createElement(Icon, {
+				name = if UseIsPlayingModuleResult then IconName.PauseLarge else IconName.PlayLarge,
+				size = IconSize.Large,
+				style = UseTokensResult.Color.Content.Emphasis
+			})
+		}),
+		MuteToggle = if GetFeedMuteVariantModule() == "PlayButton" and NoUseIsPlayingModuleResult then ReactModule.createElement(PlayButtonMuteToggleModule) else nil
+	}) else nil
 end

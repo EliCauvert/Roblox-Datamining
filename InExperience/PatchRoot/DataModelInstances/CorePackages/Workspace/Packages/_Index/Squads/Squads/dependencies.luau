@@ -1,9 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("Squads").Parent
-local ReactModule = require(Parent.React)
-local RoduxSquadsModule = require(Parent.RoduxSquads)
+﻿local Parent = script:FindFirstAncestor("Squads").Parent
 local HttpModule = require(Parent.SquadsCore.Http)
 
 return {
@@ -11,7 +6,7 @@ return {
 	Foundation = require(Parent.Foundation),
 	Hooks = {
 		dependencyArray = require(Parent.RoactUtils).Hooks.dependencyArray,
-		useCurrentSquadSelector = RoduxSquadsModule.Hooks.useCurrentSquadSelector,
+		useCurrentSquadSelector = require(Parent.RoduxSquads).Hooks.useCurrentSquadSelector,
 		useDispatch = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch,
 		useEffectOnce = require(Parent.RoactUtils).Hooks.useEffectOnce,
 		useLocalization = require(Parent.Localization).Hooks.useLocalization,
@@ -20,7 +15,7 @@ return {
 		useStore = require(Parent.RoactUtils).Hooks.RoactRodux.useStore
 	},
 	LuauPolyfill = require(Parent.LuauPolyfill),
-	React = ReactModule,
+	React = require(Parent.React),
 	Roact = require(Parent.Roact),
 	RoactRodux = require(Parent.RoactRodux),
 	Rodux = require(Parent.Rodux),

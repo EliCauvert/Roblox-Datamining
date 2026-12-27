@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local SendBuildExperienceEventModule = require(script:FindFirstAncestor("BuildExperience").Telemetry.sendBuildExperienceEvent)
-local Config = {
+﻿local SendBuildExperienceEventModule = require(script:FindFirstAncestor("BuildExperience").Telemetry.sendBuildExperienceEvent)
+local config = {
 	mode = "SERVER_QUEUE_MODE",
 	enqueued = "SERVER_QUEUE_ENQUEUED",
 	edited = "SERVER_QUEUE_EDITED",
@@ -18,7 +15,7 @@ local Config = {
 	send_now_gave_up = "SERVER_QUEUE_SEND_NOW_GAVE_UP",
 	outbox_dropped = "SERVER_QUEUE_OUTBOX_DROPPED"
 }
-local Set = {
+local config1 = {
 	text = true,
 	prompt = true,
 	content = true,
@@ -27,29 +24,29 @@ local Set = {
 }
 
 return function(p1)
-	-- upvalues: SendBuildExperienceEventModule (copy), Config (copy), Set (copy)
+	-- upvalues: SendBuildExperienceEventModule (copy), config (copy), config1 (copy)
 	local Send = p1.send or SendBuildExperienceEventModule
 	
 	return {
 		track = function(p2, List)
-			-- upvalues: Config (upval), Set (upval), p1 (copy), Send (copy)
-			local Setting = Config[p2]
+			-- upvalues: config (upval), config1 (upval), p1 (copy), Send (copy)
+			local Entry = config[p2]
 			
-			if Setting == nil then return end
-			local T = {}
+			if Entry == nil then return end
+			local t = {}
 			
 			if List ~= nil then
-				for i, Value in List do
-					if Set[string.lower(i)] ~= true then
-						T[i] = tostring(Value)
+				for i, value in List do
+					if config1[string.lower(i)] ~= true then
+						t[i] = tostring(value)
 					end
 				end
 			end
-			Send(Setting, {
+			Send(Entry, {
 				universeId = p1.universeId,
 				placeId = p1.placeId,
 				conversationId = p1.conversationId()
-			}, if next(T) == nil then nil else T)
+			}, if next(t) == nil then nil else t)
 		end
 	}
 end

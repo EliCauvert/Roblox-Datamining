@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local LinkingProtocol = require(CorePackages.Workspace.Packages.LinkingProtocol).LinkingProtocol
 local Components = script.Parent.Parent.Parent.Components
@@ -29,20 +26,20 @@ local MainWindow1 = ConstantsModule.Font.MainWindow
 local SlimDevConsole2 = game:DefineFastFlag("SlimDevConsole2", false)
 local TextService = SlimDevConsole2 and game:GetService("TextService") or nil
 
-local function getDescriptionWidth(XOffset, LearnMoreUrl): number --[[ Line: 37 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1, p2): number
 	-- upvalues: LearnMoreWidth (copy), CellPadding (copy)
-	return if LearnMoreUrl == nil then XOffset - CellPadding * 2 else XOffset - LearnMoreWidth - CellPadding * 2
+	return if p2 == nil then p1 - CellPadding * 2 else p1 - LearnMoreWidth - CellPadding * 2
 end
 
-local function getDescriptionHeight(String1, X): number --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+local _ = function(String1, X): number
 	-- upvalues: TextService (copy), MainWindow (copy), MainWindow1 (copy), EntryFrameHeight (copy)
-	return (math.max(TextService:GetTextSize(String1, MainWindow, MainWindow1, Vector2.new(X, math.huge)).Y, EntryFrameHeight))
+	return (math.max(TextService:GetTextSize(String1, MainWindow, MainWindow1, Vector2.new(X, 1e999)).Y, EntryFrameHeight))
 end
 
 local Total = 0
 
-for _, ChartCellWidth in ipairs(ChartCellWidths) do
-	Total += ChartCellWidth
+for _, chartCellWidth in ipairs(ChartCellWidths) do
+	Total += chartCellWidth
 end
 local List = {}
 local List1 = {}
@@ -52,11 +49,11 @@ table.insert(List, UDim2.fromOffset(CellPadding, 0))
 table.insert(List1, UDim2.new(0.5, Total1 - CellPadding, 0, HeaderFrameHeight))
 table.insert(List2, UDim2.new(0.5, Total1 - CellPadding, 0, EntryFrameHeight))
 
-for _, ChartCellWidth1 in ipairs(ChartCellWidths) do
+for _, chartCellWidth1 in ipairs(ChartCellWidths) do
 	table.insert(List, UDim2.new(0.5, Total1 + CellPadding, 0, 0))
-	table.insert(List1, UDim2.fromOffset(ChartCellWidth1 - CellPadding, HeaderFrameHeight))
-	table.insert(List2, UDim2.fromOffset(ChartCellWidth1 - CellPadding, EntryFrameHeight))
-	Total1 += ChartCellWidth1
+	table.insert(List1, UDim2.fromOffset(chartCellWidth1 - CellPadding, HeaderFrameHeight))
+	table.insert(List2, UDim2.fromOffset(chartCellWidth1 - CellPadding, EntryFrameHeight))
+	Total1 += chartCellWidth1
 end
 table.insert(List, UDim2.new(0.5, Total1 + CellPadding, 0, 0))
 table.insert(List1, UDim2.new(0.5, -Total / 2 - CellPadding, 0, HeaderFrameHeight))
@@ -65,20 +62,20 @@ assert(#ChartCellWidths == 2, "DebugVisualizationsChart expected DebugVisualizat
 assert(#List == 4, "DebugVisualizationsChart expected cellOffset to have length " .. 4)
 assert(#List1 == 4, "DebugVisualizationsChart expected headerCellSize to have length " .. 4)
 assert(#List2 == 4, "DebugVisualizationsChart expected entryCellSize to have length " .. 4)
-local T = {}
+local t = {}
 
 for i, Vector in ipairs(List) do
-	T[i] = UDim2.new(Vector.X.Scale, Vector.X.Offset - CellPadding, Vector.Y.Scale, Vector.Y.Offset)
+	t[i] = UDim2.new(Vector.X.Scale, Vector.X.Offset - CellPadding, Vector.Y.Scale, Vector.Y.Offset)
 end
 local DebugVisualizationsChart = RoactModule.Component:extend("DebugVisualizationsChart")
 
 local function constructHeader(Sortfunction, XOffset)
-	-- upvalues: ChartHeaderNames (copy), RoactModule (copy), HeaderButtonModule (copy), List1 (copy), List (copy), LineWidth (copy), LineColor (copy), T (copy), HeaderFrameHeight (copy)
+	-- upvalues: ChartHeaderNames (copy), RoactModule (copy), HeaderButtonModule (copy), List1 (copy), List (copy), LineWidth (copy), LineColor (copy), t (copy), HeaderFrameHeight (copy)
 	local Elements = {}
 	
-	for i, ChartHeaderName in ipairs(ChartHeaderNames) do
-		Elements[ChartHeaderName] = RoactModule.createElement(HeaderButtonModule, {
-			text = ChartHeaderName,
+	for i, chartHeaderName in ipairs(ChartHeaderNames) do
+		Elements[chartHeaderName] = RoactModule.createElement(HeaderButtonModule, {
+			text = chartHeaderName,
 			size = List1[i],
 			pos = List[i],
 			sortfunction = Sortfunction
@@ -97,11 +94,11 @@ local function constructHeader(Sortfunction, XOffset)
 		BackgroundColor3 = LineColor
 	})
 	
-	for i1 = 2, #T do
+	for i1 = 2, #t do
 		Elements[string.format("VerticalLine_%d", i1)] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, LineWidth, 1, 0),
-			Position = T[i1],
+			Position = t[i1],
 			BackgroundColor3 = LineColor
 		})
 	end
@@ -112,17 +109,17 @@ local function constructHeader(Sortfunction, XOffset)
 end
 
 local function constructEntry(p1, XOffset, YOffset, YOffset1, LayoutOrder, IsExpanded, Callback, Callback1)
-	-- upvalues: T (copy), RoactModule (copy), LineWidth (copy), LineColor (copy), CellLabelModule (copy), List2 (copy), List (copy), SlimDevConsole2 (copy), DropDownModule (copy), CellPadding (copy), EntryFrameHeight (copy), CellCheckboxModule (copy), LearnMoreWidth (copy), BannerButtonModule (copy), BoxButtonModule (copy), getDescriptionWidth (copy)
+	-- upvalues: t (copy), RoactModule (copy), LineWidth (copy), LineColor (copy), CellLabelModule (copy), List2 (copy), List (copy), SlimDevConsole2 (copy), DropDownModule (copy), CellPadding (copy), EntryFrameHeight (copy), CellCheckboxModule (copy), LearnMoreWidth (copy), BannerButtonModule (copy), BoxButtonModule (copy)
 	local Name = p1.name
 	local SettingInfo = p1.settingInfo
 	local Text = tostring(SettingInfo.Name)
 	local Elements = {}
 	
-	for i = 2, #T do
+	for i = 2, #t do
 		Elements[string.format("line_%d", i)] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, LineWidth, 1, 0),
-			Position = T[i],
+			Position = t[i],
 			BackgroundColor3 = LineColor
 		})
 	end
@@ -132,9 +129,9 @@ local function constructEntry(p1, XOffset, YOffset, YOffset1, LayoutOrder, IsExp
 		local EnumItems = SettingInfo.EnumItems
 		local SelectedIndex = 1
 		
-		for i, EnumItem in ipairs(EnumItems) do
-			if EnumItem == SettingInfo.Value then
-				SelectedIndex = i
+		for i1, enumItem in ipairs(EnumItems) do
+			if enumItem == SettingInfo.Value then
+				SelectedIndex = i1
 				break
 			end
 		end
@@ -177,14 +174,14 @@ local function constructEntry(p1, XOffset, YOffset, YOffset1, LayoutOrder, IsExp
 	})
 	local LearnMoreUrl = nil
 	local _UDim2 = nil
-	local Enabled = nil
+	local v1 = nil
 	
 	if SlimDevConsole2 then
 		LearnMoreUrl = SettingInfo.LearnMoreUrl
-		Enabled = LearnMoreUrl ~= nil
-		_UDim2 = UDim2.new(0, getDescriptionWidth(XOffset, LearnMoreUrl), 0, YOffset1)
+		v1 = LearnMoreUrl ~= nil
+		_UDim2 = UDim2.new(0, if LearnMoreUrl == nil then XOffset - CellPadding * 2 else XOffset - LearnMoreWidth - CellPadding * 2, 0, YOffset1)
 	else
-		Enabled = true
+		v1 = true
 		_UDim2 = UDim2.new(0, XOffset - LearnMoreWidth - CellPadding * 2, 0, EntryFrameHeight)
 	end
 	return RoactModule.createElement("Frame", {
@@ -203,7 +200,7 @@ local function constructEntry(p1, XOffset, YOffset, YOffset1, LayoutOrder, IsExp
 			size = _UDim2,
 			text = tostring(SettingInfo.Description)
 		}),
-		LearnMoreButton = IsExpanded and (Enabled and RoactModule.createElement(BoxButtonModule, {
+		LearnMoreButton = IsExpanded and (v1 and RoactModule.createElement(BoxButtonModule, {
 			text = "Learn More",
 			size = UDim2.new(0, LearnMoreWidth, 0, EntryFrameHeight),
 			pos = UDim2.new(0, XOffset - LearnMoreWidth - CellPadding, 0, EntryFrameHeight + CellPadding),
@@ -213,8 +210,8 @@ local function constructEntry(p1, XOffset, YOffset, YOffset1, LayoutOrder, IsExp
 end
 
 function populateEntries(Text, List, List1, p2, p3, p4, p5, Name, p6, p7)
-	-- upvalues: RoactModule (copy), EntryFrameHeight (copy), SlimDevConsole2 (copy), LearnMoreWidth (copy), CellPadding (copy), TextService (copy), MainWindow (copy), MainWindow1 (copy), constructEntry (copy), LineColor (copy), getDescriptionHeight (copy), getDescriptionWidth (copy)
-	local Data = {
+	-- upvalues: RoactModule (copy), EntryFrameHeight (copy), SlimDevConsole2 (copy), LearnMoreWidth (copy), CellPadding (copy), TextService (copy), MainWindow (copy), MainWindow1 (copy), constructEntry (copy), LineColor (copy)
+	local config = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			VerticalAlignment = Enum.VerticalAlignment.Top,
@@ -223,8 +220,8 @@ function populateEntries(Text, List, List1, p2, p3, p4, p5, Name, p6, p7)
 	}
 	local List2 = {}
 	
-	for i, Value in pairs(List) do
-		if Value then
+	for i, value in pairs(List) do
+		if value then
 			table.insert(List2, i)
 		end
 	end
@@ -237,14 +234,14 @@ function populateEntries(Text, List, List1, p2, p3, p4, p5, Name, p6, p7)
 		local Count = 0
 		local Flag = nil
 		
-		for i, Value1 in ipairs(List1) do
-			local HasFoundAt: boolean = if Text then string.find(tostring(Value1.settingInfo.Name):lower(), Text:lower()) ~= nil or string.find(Value1.name:lower(), Text:lower()) ~= nil else false
+		for i1, value1 in ipairs(List1) do
+			local HasFoundAt: boolean = if Text then string.find(tostring(value1.settingInfo.Name):lower(), Text:lower()) ~= nil or string.find(value1.name:lower(), Text:lower()) ~= nil else false
 			
 			if #List2 > 0 then
 				Flag = false
 				
-				for _, Value2 in pairs(List2) do
-					if table.find(Value1.settingInfo.Tags, Value2) ~= nil then
+				for _, value2 in pairs(List2) do
+					if table.find(value1.settingInfo.Tags, value2) ~= nil then
 						Flag = true
 						break
 					end
@@ -257,14 +254,14 @@ function populateEntries(Text, List, List1, p2, p3, p4, p5, Name, p6, p7)
 				end
 			end
 			if not Text or HasFoundAt then
-				local IsNameMatch = Name == Value1.name
-				local EntryFrameHeight1: number = EntryFrameHeight
+				local IsNameMatch = Name == value1.name
+				local Largest: number = EntryFrameHeight
 				local NewEntryFrameHeight = nil
 				
 				if SlimDevConsole2 then
 					if IsNameMatch then
-						EntryFrameHeight1 = getDescriptionHeight(tostring(Value1.settingInfo.Description), getDescriptionWidth(p5, Value1.settingInfo.LearnMoreUrl))
-						NewEntryFrameHeight = EntryFrameHeight + EntryFrameHeight1 + CellPadding * 2
+						Largest = math.max(TextService:GetTextSize(tostring(value1.settingInfo.Description), MainWindow, MainWindow1, Vector2.new(if value1.settingInfo.LearnMoreUrl == nil then p5 - CellPadding * 2 else p5 - LearnMoreWidth - CellPadding * 2, 1e999)).Y, EntryFrameHeight)
+						NewEntryFrameHeight = EntryFrameHeight + Largest + CellPadding * 2
 					else
 						NewEntryFrameHeight = EntryFrameHeight
 					end
@@ -273,7 +270,7 @@ function populateEntries(Text, List, List1, p2, p3, p4, p5, Name, p6, p7)
 				end
 				if p3.Y <= Total + EntryFrameHeight then
 					if Total1 < p4.Y then
-						Data[i] = constructEntry(Value1, p5, NewEntryFrameHeight, EntryFrameHeight1, (p2 and CountList1 - i or i) + 1, IsNameMatch, p6, p7)
+						config[i1] = constructEntry(value1, p5, NewEntryFrameHeight, Largest, (p2 and CountList1 - i1 or i1) + 1, IsNameMatch, p6, p7)
 					end
 					if YOffset < 0 then
 						YOffset = Total
@@ -286,7 +283,7 @@ function populateEntries(Text, List, List1, p2, p3, p4, p5, Name, p6, p7)
 			end
 		end
 		if Count == 0 then
-			Data.NoneFound = RoactModule.createElement("TextLabel", {
+			config.NoneFound = RoactModule.createElement("TextLabel", {
 				Text = "No DebugVisualizations Found",
 				BackgroundTransparency = 1,
 				LayoutOrder = 1,
@@ -294,14 +291,14 @@ function populateEntries(Text, List, List1, p2, p3, p4, p5, Name, p6, p7)
 				TextColor3 = LineColor
 			})
 		else
-			Data.WindowingPadding = RoactModule.createElement("Frame", {
+			config.WindowingPadding = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 1,
 				Size = UDim2.new(1, 0, 0, YOffset)
 			})
 		end
 	end
-	return Data, Total
+	return config, Total
 end
 
 function DebugVisualizationsChart.init(p8, p9)
@@ -332,6 +329,8 @@ function DebugVisualizationsChart.init(p8, p9)
 			p8:setState(function(p10)
 				return { reverseSort = not p10.reverseSort }
 			end)
+			
+			return
 		else
 			p9.DebugVisualizationsData:setSortType(SortType)
 			p8:setState({ reverseSort = false })

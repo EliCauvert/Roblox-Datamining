@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
+﻿local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local String1 = LuauPolyfillModule.String
 
 function dedent(p1, ...)
 	-- upvalues: Array (copy)
-	local List = { ... }
+	local list = { ... }
 	local Text = ""
 	
 	if Array.isArray(p1) then
 		for i = 1, #p1 do
 			Text ..= p1[i]
 			
-			if i <= #List then
-				Text ..= List[i]
+			if i <= #list then
+				Text ..= list[i]
 			end
 		end
 	else

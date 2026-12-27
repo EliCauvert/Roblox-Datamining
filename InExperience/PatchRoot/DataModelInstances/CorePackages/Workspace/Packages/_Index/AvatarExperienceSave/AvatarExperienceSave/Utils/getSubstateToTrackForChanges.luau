@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local AvatarExperienceSave = script:FindFirstAncestor("AvatarExperienceSave")
+﻿local AvatarExperienceSave = script:FindFirstAncestor("AvatarExperienceSave")
 local Parent = AvatarExperienceSave.Parent
 local DashModule = require(Parent.Dash)
 local _ = require(AvatarExperienceSave.Context.AvatarSaveContext)
@@ -12,18 +9,18 @@ return function(p1, p2)
 	local TryOnItems = {}
 	
 	if p1.tryOn.OutfitTryOn.TryOnItems then
-		for i, TryOnItem in p1.tryOn.OutfitTryOn.TryOnItems do
-			TryOnItems[i] = if p2 then DashModule.omit(TryOnItem, { "order" }) else TryOnItem
+		for i, tryOnItem in p1.tryOn.OutfitTryOn.TryOnItems do
+			TryOnItems[i] = if p2 then DashModule.omit(tryOnItem, { "order" }) else tryOnItem
 		end
 	end
 	local EquippedAssets = {}
 	
 	if p1.equipped.EquippedAssets then
-		for i1, EquippedAsset in p1.equipped.EquippedAssets do
+		for i1, equippedAsset in p1.equipped.EquippedAssets do
 			EquippedAssets[i1] = {}
 			
-			for i2, Value in EquippedAsset do
-				EquippedAssets[i1][i2] = if p2 then DashModule.omit(Value, { "order" }) else Value
+			for i2, value in equippedAsset do
+				EquippedAssets[i1][i2] = if p2 then DashModule.omit(value, { "order" }) else value
 			end
 		end
 	end

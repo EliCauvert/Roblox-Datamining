@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local MediaGallery = script:FindFirstAncestor("MediaGallery")
+﻿local MediaGallery = script:FindFirstAncestor("MediaGallery")
 local Parent = MediaGallery.Parent
 local OtterModule = require(Parent.Otter)
 local ReactModule = require(Parent.React)
@@ -20,11 +17,7 @@ return function(p1)
 	local UseRefResult3 = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(p2): Vector2
 		-- upvalues: UseBindingResult (copy), p1 (copy)
-		if p2 == 1 then
-			return Vector2.new(0, 0)
-		else
-			return Vector2.new(UseBindingResult:getValue().X + p1.itemPadding, 0)
-		end
+		return if p2 == 1 then Vector2.new(0, 0) else Vector2.new(UseBindingResult:getValue().X + p1.itemPadding, 0)
 	end, { p1.itemPadding })
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(UseResult(UseStateResult))
 	ReactModule.useEffect(function()

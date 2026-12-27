@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local GuiService = game:GetService("GuiService")
 local ReactModule = require(Parent.React)
@@ -48,31 +45,30 @@ return ReactModule.memo(function(p1)
 		-- upvalues: p1 (copy), GetIsInExpSceneSelectionAvailableModule (upval)
 		return p1.isReportTabVisible and GetIsInExpSceneSelectionAvailableModule()
 	end, { p1.isReportTabVisible })
-	local UseMemoResult2 = ReactModule.useMemo(function()
+	local UseDynamicInExpConfigResult = UseDynamicInExpConfigFunction(p1.isReportTabVisible, (ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult (copy), UseIsVoiceChatReportableResult (copy), UseMemoResult1 (copy), FFlagAbuseReportListTabsV6Module (upval), IsIsInAppBugReportAvailable (copy), PreselectedPlayer (copy)
-		local Data = {
+		local config = {
 			experienceTargetId = UseMemoResult,
 			isVoiceChatReportable = UseIsVoiceChatReportableResult,
 			isSceneSelectionAvailable = UseMemoResult1
 		}
 		
 		if FFlagAbuseReportListTabsV6Module and IsIsInAppBugReportAvailable then
-			Data.isInAppBugReportAvailable = true
+			config.isInAppBugReportAvailable = true
 		end
 		if PreselectedPlayer then
-			Data.preselectedAbuserId = tostring(PreselectedPlayer.UserId)
-			Data.preselectedAbuserDisplayName = PreselectedPlayer.DisplayName
-			Data.preselectedAbuserUsername = PreselectedPlayer.Name
+			config.preselectedAbuserId = tostring(PreselectedPlayer.UserId)
+			config.preselectedAbuserDisplayName = PreselectedPlayer.DisplayName
+			config.preselectedAbuserUsername = PreselectedPlayer.Name
 		end
-		return Data
+		return config
 	end, {
 		UseMemoResult,
 		PreselectedPlayer,
 		UseIsVoiceChatReportableResult,
 		UseMemoResult1,
 		IsIsInAppBugReportAvailable
-	})
-	local UseDynamicInExpConfigResult = UseDynamicInExpConfigFunction(p1.isReportTabVisible, UseMemoResult2)
+	})))
 	local Config = UseDynamicInExpConfigResult.config
 	local HasError = UseDynamicInExpConfigResult.hasError
 	local SetHasErrorFunction = UseDynamicInExpConfigResult.setHasError
@@ -82,17 +78,17 @@ return ReactModule.memo(function(p1)
 	local IsLandscape: boolean = UseDeviceOrientationFunction() == "Landscape" or not IsViewportDisplaySizeMatch
 	local NoHasError: boolean = p1.isReportTabVisible and (Config == nil and not HasError)
 	local UseInExpConfigLoadingSkeletonResult = if FFlagAbuseReportInExpShowConfigLoadingSkeletonModule then UseInExpConfigLoadingSkeletonFunction(p1.isReportTabVisible, NoHasError) else false
-	local UseMemoResult3 = ReactModule.useMemo(function()
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: GetUsersModule (upval), p1 (copy)
-		local Data = { users = { type = "listItem", fetch = GetUsersModule } }
+		local config = { users = { type = "listItem", fetch = GetUsersModule } }
 		
 		if p1.inExpChatMessagesLoader then
-			Data.inExpChatMessages = p1.inExpChatMessagesLoader
+			config.inExpChatMessages = p1.inExpChatMessagesLoader
 		end
 		if p1.inExpVoiceUsersLoader then
-			Data.voiceUsers = p1.inExpVoiceUsersLoader
+			config.voiceUsers = p1.inExpVoiceUsersLoader
 		end
-		return Data
+		return config
 	end, { p1.inExpChatMessagesLoader, p1.inExpVoiceUsersLoader })
 	local UseRefResult = ReactModule.useRef(DateTime.now().UnixTimestampMillis)
 	ReactModule.useEffect(function()
@@ -110,7 +106,7 @@ return ReactModule.memo(function(p1)
 	end
 	local UseRefResult1 = if FFlagAbuseReportListTabsV6Module then ReactModule.useRef(false) else nil
 	local OpenInAppBugReport = if FFlagAbuseReportListTabsV6Module then p1.openInAppBugReport else nil
-	local UseMemoResult4 = if FFlagAbuseReportListTabsV6Module then ReactModule.useMemo(function()
+	local UseMemoResult3 = if FFlagAbuseReportListTabsV6Module then ReactModule.useMemo(function()
 		-- upvalues: OpenInAppBugReport (copy), UseRefResult1 (copy)
 		return if OpenInAppBugReport then function()
 			-- upvalues: UseRefResult1 (upval), OpenInAppBugReport (upval)
@@ -130,20 +126,20 @@ return ReactModule.memo(function(p1)
 			end
 		end
 	end, { p1.isReportTabVisible, UseStateResult2 })
-	local Data = {
+	local config = {
 		voiceChatServiceManager = p1.voiceChatServiceManager,
 		inExpChatMessagesLoader = p1.inExpChatMessagesLoader,
 		menuOpenTimeRef = UseRefResult,
 		reportAnythingSnapshotRef = p1.reportAnythingSnapshotRef,
-		openInAppBugReport = UseMemoResult4
+		openInAppBugReport = UseMemoResult3
 	}
 	local v1 = nil
 	local v2 = nil
 	
 	if FFlagAbuseReportSubmissionTargetV4 then
-		v2 = UseInExpClientActionHandlersFunction(Data)
+		v2 = UseInExpClientActionHandlersFunction(config)
 	else
-		v1 = UseInExpCustomSubmitFunction(Data)
+		v1 = UseInExpCustomSubmitFunction(config)
 	end
 	local v3 = nil
 	local UseStateResult2_1 = nil
@@ -184,7 +180,7 @@ return ReactModule.memo(function(p1)
 		SendBoundaryErrorTelemetryModule(p2, { abuse_vector = AbuseVector, target_id = UseMemoResult })
 		SetHasErrorFunction(true)
 	end, { AbuseVector, UseMemoResult, SetHasErrorFunction })
-	local UseMemoResult5 = ReactModule.useMemo(function()
+	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), UseStateResult2 (copy)
 		return {
 			pendingInlineAlert = UseStateResult,
@@ -213,19 +209,13 @@ return ReactModule.memo(function(p1)
 				onFinish = if FFlagInlineSurveyOnInExpReportModule then UseResult else p1.onReportFinish,
 				onResolveError = UseResult2,
 				shouldUseOverlaidControls = IsLandscape,
-				loaders = UseMemoResult3,
+				loaders = UseMemoResult2,
 				attemptTrigger = if PreselectedPlayer then "onOpen" else "onFirstAction",
-				inlineAlertController = UseMemoResult5,
+				inlineAlertController = UseMemoResult4,
 				voiceChatServiceManager = if FFlagAbuseReportInExpPlayerListV3 or FFlagAbuseReportVoiceMute then p1.voiceChatServiceManager else nil
 			})
 		}) else nil
 		
-		if not FFlagInlineSurveyOnInExpReportModule then
-			return Element1
-		elseif Element1 == nil and Element == nil then
-			return nil
-		else
-			return ReactModule.createElement(ReactModule.Fragment, nil, { Content = Element1, Survey = Element })
-		end
+		return if FFlagInlineSurveyOnInExpReportModule then if Element1 == nil and Element == nil then nil else ReactModule.createElement(ReactModule.Fragment, nil, { Content = Element1, Survey = Element }) else Element1
 	end
 end)

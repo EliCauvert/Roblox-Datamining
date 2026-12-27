@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-return function(List, Callback)
-	for i, Value in ipairs(List) do
-		if Callback(Value, i) then
+﻿return function(List, Callback)
+	for i, value in ipairs(List) do
+		if Callback(value, i) then
 			return i
 		end
 	end

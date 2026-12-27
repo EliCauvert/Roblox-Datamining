@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Console = LuauPolyfillModule.console
 local Array = LuauPolyfillModule.Array
@@ -10,15 +7,15 @@ local ReactModule = require(Parent.React)
 local Change = ReactModule.Change
 local Event = ReactModule.Event
 local OtterModule = require(Parent.Otter)
-local Config = { restingPositionLimit = 1, restingVelocityLimit = 10 }
+local config = { restingPositionLimit = 1, restingVelocityLimit = 10 }
 local ScrollViewNativeComponent = ReactModule.Component:extend("ScrollViewNativeComponent")
 
 function ScrollViewNativeComponent.init(p1, Props)
-	-- upvalues: ReactModule (copy), Config (copy), OtterModule (copy)
+	-- upvalues: ReactModule (copy), config (copy), OtterModule (copy)
 	p1.props = Props
 	p1._nativeRef = ReactModule.createRef()
 	p1.lastScrollEventTime = 0
-	p1.animationConfig = if p1.props.animationConfig then p1.props.animationConfig else Config
+	p1.animationConfig = if p1.props.animationConfig then p1.props.animationConfig else config
 	p1.motor = OtterModule.createGroupMotor({ x = 0, y = 0 })
 	p1.motorStepDisconnect = p1.motor:onStep(function(Vector)
 		-- upvalues: p1 (copy)
@@ -44,9 +41,13 @@ function ScrollViewNativeComponent._validateAnimatedScrollInputs(p1, p2: number,
 		end
 		if p2 < 0 then
 			Console.warn("scrollTo animation goal out of bounds, setting X goal to: 0")
+			
+			return
 		end
 	elseif p1._nativeRef.current.AbsoluteCanvasSize.Y < p3 then
 		Console.warn("scrollTo animation goal out of bounds, setting Y goal to: " .. tostring(p1._nativeRef.current.AbsoluteCanvasSize.Y - p1._nativeRef.current.AbsoluteWindowSize.Y))
+		
+		return
 	else
 		if p3 < 0 then
 			Console.warn("scrollTo animation goal out of bounds, setting Y goal to: 0")
@@ -73,11 +74,7 @@ end
 
 function ScrollViewNativeComponent.render(p1)
 	-- upvalues: Array (copy), Object (copy), Change (copy), Event (copy), ReactModule (copy)
-	local ReduceResult = if Array.isArray(p1.props.style) then Array.reduce(p1.props.style, function(p2, p3)
-		-- upvalues: Object (upval)
-		return Object.assign(p2, p3)
-	end, {}) else p1.props.style
-	local RCTScrollView = Object.assign({
+	return ReactModule.createElement("ScrollingFrame", Object.assign({
 		Name = "RCTScrollView",
 		ScrollingEnabled = p1.props.scrollEnabled == nil or p1.props.scrollEnabled,
 		Size = UDim2.new(1, 0, 1, 0),
@@ -121,9 +118,10 @@ function ScrollViewNativeComponent.render(p1)
 			-- upvalues: p1 (copy)
 			p1.props.onSelectionChanged(p2, p3, p4, p5)
 		end else nil
-	}, ReduceResult)
-	
-	return ReactModule.createElement("ScrollingFrame", RCTScrollView, {
+	}, if Array.isArray(p1.props.style) then Array.reduce(p1.props.style, function(p2, p3)
+		-- upvalues: Object (upval)
+		return Object.assign(p2, p3)
+	end, {}) else p1.props.style), {
 		Layout = if p1.props.inverted and not p1.props.getItemLayout then ReactModule.createElement("UIListLayout", {
 			HorizontalAlignment = if p1.props.horizontal then Enum.HorizontalAlignment.Right else Enum.HorizontalAlignment.Center,
 			VerticalAlignment = if p1.props.horizontal then Enum.VerticalAlignment.Center else Enum.VerticalAlignment.Bottom

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script:FindFirstAncestor("InExperienceShop").Parent
+﻿local Parent = script:FindFirstAncestor("InExperienceShop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -15,7 +12,7 @@ local LinkElement = InlineLayoutModule.Components.InlineLayoutElements.LinkEleme
 local TextElement = InlineLayoutModule.Components.InlineLayoutElements.TextElement
 local RecycledInlineLayoutModule = require(Parent.RecycledInlineLayout)
 local IsSupported = require(Parent.SharedFlags).FFlagRecycledInlineLayoutLinkedText and RecycledInlineLayoutModule.isSupported
-local Config = {
+local config = {
 	disclosure = {
 		"Feature.InExperienceShop.Description.RobuxPurchaseLegalDisclosure",
 		termsLinkStart = "<a>",
@@ -24,10 +21,10 @@ local Config = {
 }
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseOpenWebViewFunction (copy), UseLocalizationFunction (copy), Config (copy), ReactModule (copy), UrlBuilder (copy), IsSupported (copy), RecycledInlineLayoutModule (copy), TextElement (copy), LinkElement (copy), View (copy), InlineLayout (copy)
+	-- upvalues: UseTokensFunction (copy), UseOpenWebViewFunction (copy), UseLocalizationFunction (copy), config (copy), ReactModule (copy), UrlBuilder (copy), IsSupported (copy), RecycledInlineLayoutModule (copy), TextElement (copy), LinkElement (copy), View (copy), InlineLayout (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseOpenWebViewResult = UseOpenWebViewFunction()
-	local Disclosure = UseLocalizationFunction(Config).disclosure
+	local Disclosure = UseLocalizationFunction(config).disclosure
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseOpenWebViewResult (copy), UrlBuilder (upval)
 		UseOpenWebViewResult(UrlBuilder.static.about.terms(), "")

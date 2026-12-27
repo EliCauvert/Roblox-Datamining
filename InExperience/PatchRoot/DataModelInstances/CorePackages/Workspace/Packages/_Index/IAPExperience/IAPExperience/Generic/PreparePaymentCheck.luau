@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local UserInputService = game:GetService("UserInputService")
@@ -53,24 +50,10 @@ function ConsolePreparePaymentCheck(p1)
 	local Platform = UserInputService:GetPlatform()
 	local Payment = GetPaymentMethod(Platform)
 	
-	if UsePlaystationPaymentsProtocolCommonFunctions and (Platform == Enum.Platform.PS4 or Platform == Enum.Platform.PS5) then
-		return true
-	elseif Payment == "" or Platform == Enum.Platform.XBoxOne then
-		return true
-	else
-		return IsPreparePaymentSuccessful(Payment, p1)
-	end
+	return UsePlaystationPaymentsProtocolCommonFunctions and (Platform == Enum.Platform.PS4 or Platform == Enum.Platform.PS5) or (Payment == "" or Platform == Enum.Platform.XBoxOne or IsPreparePaymentSuccessful(Payment, p1))
 end
 
 return function(p1)
 	-- upvalues: IsVRAppBuildFunction (copy), IsTenFootInterfaceFunction (copy), GetBlockingConsolePreparePaymentCheckModule (copy)
-	if not IsVRAppBuildFunction() and not IsTenFootInterfaceFunction() then
-		return true
-	end
-	local ConsolePreparePaymentCheckResult = ConsolePreparePaymentCheck(p1)
-	
-	if not GetBlockingConsolePreparePaymentCheckModule() then
-		ConsolePreparePaymentCheckResult = true
-	end
-	return ConsolePreparePaymentCheckResult
+	return not IsVRAppBuildFunction() and not IsTenFootInterfaceFunction() or (not GetBlockingConsolePreparePaymentCheckModule() or ConsolePreparePaymentCheck(p1))
 end

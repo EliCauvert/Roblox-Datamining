@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("MomentsCommon").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("MomentsCommon").Parent.React)
 local UseStoreModule = require(script.Parent.useStore)
 
 local function v2(p1, p2): boolean
@@ -10,8 +7,8 @@ end
 
 function useSelectorWithStore(Callback, Callback1, p1)
 	-- upvalues: ReactModule (copy)
-	local _, UseReducerResult2 = ReactModule.useReducer(function(A: number): number
-		return A + 1
+	local _, UseReducerResult2 = ReactModule.useReducer(function(p2: number): number
+		return p2 + 1
 	end, 0)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -30,6 +27,8 @@ function useSelectorWithStore(Callback, Callback1, p1)
 		
 		if UseRefResult3.current == nil or not Callback1(CallbackResult, UseRefResult3.current) then
 			Current = CallbackResult
+			
+			return
 		else
 			Current = UseRefResult3.current
 		end

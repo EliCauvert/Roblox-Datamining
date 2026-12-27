@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
@@ -76,6 +73,8 @@ return ReactModule.memo(function(p1)
 					-- upvalues: NewResult (upval)
 					NewResult:error("Failure in ClearGlobalUnreadCount. Error: {}", (tostring(Err)))
 				end)
+				
+				return
 			else
 				UseDispatchResult(AppChatNetworkingModule.rodux.GetConversationMetadata.API()):catch(function(Err)
 					-- upvalues: NewResult (upval)
@@ -95,6 +94,8 @@ return ReactModule.memo(function(p1)
 					-- upvalues: NewResult (upval)
 					NewResult:error("Failure in ClearGlobalUnreadCount. Error: {}", (tostring(Err)))
 				end)
+				
+				return
 			else
 				UseDispatchResult(AppChatNetworkingModule.rodux.GetConversationMetadata.API()):catch(function(Err)
 					-- upvalues: NewResult (upval)

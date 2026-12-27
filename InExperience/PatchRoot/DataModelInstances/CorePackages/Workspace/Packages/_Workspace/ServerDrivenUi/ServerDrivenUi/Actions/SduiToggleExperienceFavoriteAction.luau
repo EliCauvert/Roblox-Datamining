@@ -1,18 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
-local DataHydrationModule = require(Parent.DataHydration)
-local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local FoundationModule = require(Parent.Foundation)
-local Game1 = DataHydrationModule.Game
+local Game1 = require(Parent.DataHydration).Game
 local SignalsModule = require(Parent.Signals)
 local FFlagLuaAppAddUniverseIdToEngagementEvents = require(Parent.SharedFlags).FFlagLuaAppAddUniverseIdToEngagementEvents
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
-local GameFavoriteFunction = DiscoveryAnalyticsModule.Events.gameFavorite
+local GameFavoriteFunction = require(Parent.DiscoveryAnalytics).Events.gameFavorite
 local GetSduiPageEntrySnackbarStoreFunction = require(Parent.SduiSharedUtilities).getSduiPageEntrySnackbarStore
 
 return function(p1, _, p2, _)
@@ -34,6 +29,8 @@ return function(p1, _, p2, _)
 			message = "Missing universeId",
 			name = SduiActionType.ToggleExperienceFavorite
 		}, p2.appPage)
+		
+		return
 	else
 		local PlaceId = ActionParams.placeId
 		local Ctx = ActionParams.ctx or ""
@@ -48,9 +45,9 @@ return function(p1, _, p2, _)
 			targetId = if FFlagLuaAppAddUniverseIdToEngagementEvents then UniverseId else nil
 		}, Ctx)
 		local UpdateFavoriteResult = FavoritesStore.updateFavorite(UniverseId, Inverted)
-		local T = {}
-		T.dispose = SignalsModule.createEffect(function(p3)
-			-- upvalues: UpdateFavoriteResult (copy), p2 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), T (copy)
+		local t = {}
+		t.dispose = SignalsModule.createEffect(function(p3)
+			-- upvalues: UpdateFavoriteResult (copy), p2 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), t (copy)
 			local UpdateFavoriteResultResult = UpdateFavoriteResult(p3)
 			
 			if UpdateFavoriteResultResult == nil then return end
@@ -64,11 +61,11 @@ return function(p1, _, p2, _)
 					})
 				end
 			end
-			local DisposeFunction: () -> () = T.dispose
+			local DisposeFunction: () -> () = t.dispose
 			
 			if DisposeFunction then
 				DisposeFunction()
-				T.dispose = nil
+				t.dispose = nil
 			end
 		end)
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local _ = require(AmpUpsell.Common.Types)
@@ -24,7 +21,7 @@ return function(FeatureName, Callback, RecourseData, EntryPointEventCtx, ExtraPa
 	
 	return function(p1)
 		-- upvalues: AppPage (upval), FeatureName (copy), RecourseData (copy), EntryPointEventCtx (copy), NameSpace (copy), ExtraParameters (copy), Metadata (copy), FFlagLuaAppPlayButtonWizardCloseDelay (upval), Callback1 (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), FFlagLuaAppWizardContainerBypassNavigationLock (upval), NavigateBackFunction (upval), Callback (copy), SkipFacialAgeEstimationWebLinkModal (copy), UsePrologue (copy), PrologueOptions (copy), FFlagAmpWizardDeepLinkReplaceOnlyWebViewModule (upval), HasReturnPage (ref), GetLegacyNavigationStore (upval), Selectors (upval), NavigateFromWebViewFunction (upval), NavigateDownFunction (upval)
-		local Data = {
+		local config = {
 			name = AppPage.AmpWizardContainer,
 			extraProps = {
 				featureName = FeatureName,
@@ -59,14 +56,20 @@ return function(FeatureName, Callback, RecourseData, EntryPointEventCtx, ExtraPa
 		end
 		if HasReturnPage then
 			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.fromWebView(NavigationCommands.fromLegacyPage(Data), true)
+				NavigationCommands.fromWebView(NavigationCommands.fromLegacyPage(config), true)
+				
+				return
 			else
-				p1:dispatch(NavigateFromWebViewFunction(Data, true))
+				p1:dispatch(NavigateFromWebViewFunction(config, true))
+				
+				return
 			end
 		elseif FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data), true)
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config), true)
+			
+			return
 		else
-			p1:dispatch(NavigateDownFunction(Data, true))
+			p1:dispatch(NavigateDownFunction(config, true))
 		end
 	end
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -76,23 +73,6 @@ function CheckboxRow.render(p1)
 			TextMuted = p2.Theme.TextEmphasis
 			IconDefault = p2.Theme.IconEmphasis
 		end
-		local Element = if FFlagCoreUiMigrateUIBloxToFoundation then RoactModule.createElement(FoundationModule.Icon, {
-			LayoutOrder = 1,
-			name = p1.props.image,
-			size = FoundationModule.Enums.IconSize.Medium,
-			style = {
-				Color3 = IconDefault.Color,
-				Transparency = IconDefault.Transparency
-			}
-		}) else RoactModule.createElement(ImageSetLabel, {
-			BackgroundTransparency = 1,
-			LayoutOrder = 1,
-			Size = UDim2.fromOffset(p1.props.height, p1.props.height),
-			Image = Images[p1.props.image],
-			ImageColor3 = IconDefault.Color,
-			ImageTransparency = IconDefault.Transparency
-		})
-		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, p1.props.height),
@@ -105,7 +85,22 @@ function CheckboxRow.render(p1)
 				FillDirection = Enum.FillDirection.Horizontal,
 				SortOrder = Enum.SortOrder.LayoutOrder
 			}),
-			image = Element,
+			image = if FFlagCoreUiMigrateUIBloxToFoundation then RoactModule.createElement(FoundationModule.Icon, {
+				LayoutOrder = 1,
+				name = p1.props.image,
+				size = FoundationModule.Enums.IconSize.Medium,
+				style = {
+					Color3 = IconDefault.Color,
+					Transparency = IconDefault.Transparency
+				}
+			}) else RoactModule.createElement(ImageSetLabel, {
+				BackgroundTransparency = 1,
+				LayoutOrder = 1,
+				Size = UDim2.fromOffset(p1.props.height, p1.props.height),
+				Image = Images[p1.props.image],
+				ImageColor3 = IconDefault.Color,
+				ImageTransparency = IconDefault.Transparency
+			}),
 			text = RoactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 2,

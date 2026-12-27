@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.FriendRequests)
@@ -15,25 +12,25 @@ local UseSuggestedUserRowSizeModule = require(FriendsChat.ConversationList.Sugge
 local FFlagFriendsChatSuggestedUsersXSmallRowsModule = require(FriendsChat.Flags.FFlagFriendsChatSuggestedUsersXSmallRows)
 local ButtonTypes = UserListModule.Enums.ButtonTypes
 local RowSize = UserListModule.Enums.RowSize
-local Data = {
+local config = {
 	subpage = "SuggestedUsers_friendsrequest",
 	surface = UserListModule.Enums.CtaSurfaces.FriendsChat
 }
-local Flags = { skipFetch = true }
+local config1 = { skipFetch = true }
 
 return function(p1)
-	-- upvalues: FFlagFriendsChatSuggestedUsersXSmallRowsModule (copy), UseSuggestedUserRowSizeModule (copy), FriendsHydrationReactModule (copy), Flags (copy), UseFriendChatCtaModule (copy), ReactModule (copy), ButtonTypes (copy), FFlagFriendsChatSuggestedUsersCtaAnalyticsModule (copy), Data (copy), RowSize (copy), ShowSuggestedUserToastModule (copy)
+	-- upvalues: FFlagFriendsChatSuggestedUsersXSmallRowsModule (copy), UseSuggestedUserRowSizeModule (copy), FriendsHydrationReactModule (copy), config1 (copy), UseFriendChatCtaModule (copy), ReactModule (copy), ButtonTypes (copy), FFlagFriendsChatSuggestedUsersCtaAnalyticsModule (copy), config (copy), RowSize (copy), ShowSuggestedUserToastModule (copy)
 	local Request = p1.request
 	local Id = Request.id
 	local UseSuggestedUserRowSizeModuleResult = if FFlagFriendsChatSuggestedUsersXSmallRowsModule then UseSuggestedUserRowSizeModule() else nil
-	local IsUseGetFriendshipStatusResultMatch = FriendsHydrationReactModule.useGetFriendshipStatus(Id, Flags) == Enum.FriendStatus.Friend
+	local IsUseGetFriendshipStatusResultMatch = FriendsHydrationReactModule.useGetFriendshipStatus(Id, config1) == Enum.FriendStatus.Friend
 	local _, UseFriendChatCtaModuleResult2 = UseFriendChatCtaModule(Id, IsUseGetFriendshipStatusResultMatch, p1.onConversationActivated)
 	
 	return {
 		hideDeclineCta = true,
 		hidePresence = true,
 		request = Request,
-		analytics = if FFlagFriendsChatSuggestedUsersCtaAnalyticsModule then Data else nil,
+		analytics = if FFlagFriendsChatSuggestedUsersCtaAnalyticsModule then config else nil,
 		rowSize = if FFlagFriendsChatSuggestedUsersXSmallRowsModule then UseSuggestedUserRowSizeModuleResult else RowSize.Small,
 		acceptedCta = ReactModule.useMemo(function()
 			-- upvalues: ButtonTypes (upval), UseFriendChatCtaModuleResult2 (copy)

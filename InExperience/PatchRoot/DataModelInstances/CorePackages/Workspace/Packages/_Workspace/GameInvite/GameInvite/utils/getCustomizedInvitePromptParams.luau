@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local GameInvite = script:FindFirstAncestor("GameInvite")
-local Parent = GameInvite.Parent
+﻿local GameInvite = script:FindFirstAncestor("GameInvite")
 local GetCustomizedInvitePromptUserIdModule = require(script.Parent.getCustomizedInvitePromptUserId)
 local _ = require(GameInvite.gameInviteModalType)
-local FFlagFixPromptGameInviteUIMissingDisplayName = require(Parent.SharedFlags).FFlagFixPromptGameInviteUIMissingDisplayName
+local FFlagFixPromptGameInviteUIMissingDisplayName = require(GameInvite.Parent.SharedFlags).FFlagFixPromptGameInviteUIMissingDisplayName
 
 return function(ExperienceInviteOptions, Trigger, Callback)
 	-- upvalues: GetCustomizedInvitePromptUserIdModule (copy), FFlagFixPromptGameInviteUIMissingDisplayName (copy)
@@ -15,24 +11,24 @@ return function(ExperienceInviteOptions, Trigger, Callback)
 	if not CallbackResult then
 		return nil
 	end
-	local Data = { trigger = Trigger }
+	local config = { trigger = Trigger }
 	
 	if FFlagFixPromptGameInviteUIMissingDisplayName and CustomizedInvitePromptUserIdModule then
-		Data.inviteUserId = CustomizedInvitePromptUserIdModule
+		config.inviteUserId = CustomizedInvitePromptUserIdModule
 	end
 	if CallbackResult2 and ExperienceInviteOptions then
 		if ExperienceInviteOptions.InviteMessageId ~= "" then
-			Data.inviteMessageId = ExperienceInviteOptions.InviteMessageId
+			config.inviteMessageId = ExperienceInviteOptions.InviteMessageId
 		end
 		if CustomizedInvitePromptUserIdModule then
-			Data.inviteUserId = CustomizedInvitePromptUserIdModule
+			config.inviteUserId = CustomizedInvitePromptUserIdModule
 		end
 		if ExperienceInviteOptions.PromptMessage ~= "" then
-			Data.promptMessage = ExperienceInviteOptions.PromptMessage
+			config.promptMessage = ExperienceInviteOptions.PromptMessage
 		end
 		if ExperienceInviteOptions.LaunchData ~= "" then
-			Data.launchData = ExperienceInviteOptions.LaunchData
+			config.launchData = ExperienceInviteOptions.LaunchData
 		end
 	end
-	return Data
+	return config
 end

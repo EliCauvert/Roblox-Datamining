@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local UserInputService = game:GetService("UserInputService")
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -43,14 +40,10 @@ return function(Frame)
 	if IsEnabled then
 		ReactModule.useEffect(function()
 			-- upvalues: NoIsDisabled (copy), SignalsModule (upval), CreatorAgentChatModule (upval)
-			if NoIsDisabled then
-				return SignalsModule.createEffect(function(p1)
-					-- upvalues: CreatorAgentChatModule (upval)
-					CreatorAgentChatModule.PreviewSpecs.getPreviewSpecsStore(false).getAndFetchPreviewSpecs(p1)
-				end)
-			else
-				return nil
-			end
+			return if NoIsDisabled then SignalsModule.createEffect(function(p1)
+				-- upvalues: CreatorAgentChatModule (upval)
+				CreatorAgentChatModule.PreviewSpecs.getPreviewSpecsStore(false).getAndFetchPreviewSpecs(p1)
+			end) else nil
 		end, { NoIsDisabled })
 	end
 	if FFlagBuildExperienceModelPickerModule then
@@ -119,8 +112,8 @@ return function(Frame)
 	local UseResult7 = ReactModule.useCallback(function(Id)
 		-- upvalues: NoIsDisabled (copy), Frame (copy), UseStateResult2 (copy)
 		if not NoIsDisabled or Frame.isDisabled then return end
-		for _, Option in Frame.data.options do
-			if Option.id == Id and Option.isAvailable then
+		for _, option in Frame.data.options do
+			if option.id == Id and option.isAvailable then
 				UseStateResult2(nil)
 				Frame.onSelect(Id)
 				break
@@ -140,21 +133,21 @@ return function(Frame)
 	local UsePreferredInputResult = ResponsiveModule.usePreferredInput()
 	local Options = {}
 	
-	for _, Option in Frame.data.options do
+	for _, option in Frame.data.options do
 		local DefaultLabel = UseLocalizationResult.unavailable
 		local DefaultDescription = nil
 		
-		if Option.model == "Default" then
+		if option.model == "Default" then
 			DefaultLabel = UseLocalizationResult.defaultLabel
 			DefaultDescription = UseLocalizationResult.defaultDescription
-		elseif Option.model == "Advanced" then
+		elseif option.model == "Advanced" then
 			DefaultLabel = UseLocalizationResult.advancedLabel
 			DefaultDescription = UseLocalizationResult.advancedDescription
 		end
 		table.insert(Options, {
-			id = Option.id,
-			model = Option.model,
-			isAvailable = Option.isAvailable,
+			id = option.id,
+			model = option.model,
+			isAvailable = option.isAvailable,
 			label = DefaultLabel,
 			description = DefaultDescription
 		})
@@ -164,9 +157,9 @@ return function(Frame)
 	if Frame.selectedId ~= nil then
 		InternalLabel = UseLocalizationResult.unavailable
 		
-		for _, Option1 in Options do
-			if Option1.id == Frame.selectedId then
-				InternalLabel = Option1.label
+		for _, option1 in Options do
+			if option1.id == Frame.selectedId then
+				InternalLabel = option1.label
 				break
 			end
 		end

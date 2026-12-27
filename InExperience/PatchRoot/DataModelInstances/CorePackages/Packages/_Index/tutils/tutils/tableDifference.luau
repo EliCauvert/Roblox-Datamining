@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-return function(List, List1)
-	local T = {}
+﻿return function(List, List1)
+	local t = {}
 	
-	for i, Value in pairs(List) do
+	for i, value in pairs(List) do
 		if List1[i] ~= List[i] then
-			T[i] = Value
+			t[i] = value
 		end
 	end
-	for i, Value in pairs(List1) do
-		if List1[i] ~= List[i] then
-			T[i] = Value
+	for i1, value1 in pairs(List1) do
+		if List1[i1] ~= List[i1] then
+			t[i1] = value1
 		end
 	end
-	return T
+	return t
 end

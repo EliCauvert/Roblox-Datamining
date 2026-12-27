@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local AvatarExperienceUIKit = script:FindFirstAncestor("AvatarExperienceUIKit")
+﻿local AvatarExperienceUIKit = script:FindFirstAncestor("AvatarExperienceUIKit")
 local Parent = AvatarExperienceUIKit.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -151,8 +148,7 @@ local function ItemCardPriceLine(Frame: Frame)
 			})
 		})
 	end
-	local Content = Frame.content
-	local Data = {
+	local config = {
 		ItemCardPriceLineLayout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Horizontal,
@@ -161,30 +157,31 @@ local function ItemCardPriceLine(Frame: Frame)
 			Padding = UDim.new(0, UseTokensResult.Gap.XXSmall)
 		})
 	}
-	local LayoutOrder = 1
+	local Count = 1
 	
-	for i, Content1 in Content.contents do
+	for i, content in Frame.content.contents do
 		if i > 1 then
-			Data[`priceLineSpacer{i}`] = ReactModule.createElement("Frame", {
+			config[`priceLineSpacer{i}`] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.fromOffset(UseTokensResult.Gap.XSmall, 0),
-				LayoutOrder = LayoutOrder
+				LayoutOrder = Count
 			})
-			LayoutOrder += 1
+			Count += 1
 		end
-		if Content1.type == "badge" then
-			Data[`priceLine{i}Badge`] = ReactModule.createElement(Badge, {
-				text = Content1.text,
+		if content.type == "badge" then
+			config[`priceLine{i}Badge`] = ReactModule.createElement(Badge, {
+				text = content.text,
 				variant = BadgeVariant.Neutral,
 				Position = UDim2.new(0, 0, 0, -UseTokensResult.Gap.XXSmall)
 			})
-			LayoutOrder += 1
-		else
-			for i1, Value in renderContentChildren(Content1, `priceLine{i}`, LayoutOrder, LayoutOrder + 1, if Content1.colorStyle then Content1.colorStyle else UseTokensResult.Color.Content.Emphasis, UseTokensResult, UseDesignTokensResult) do
-				Data[i1] = Value
-			end
-			LayoutOrder += 2
+			Count += 1
+			continue
 		end
+		local ColorStyle1 = if content.colorStyle then content.colorStyle else UseTokensResult.Color.Content.Emphasis
+		for i1, value in renderContentChildren(content, `priceLine{i}`, Count, Count + 1, ColorStyle1, UseTokensResult, UseDesignTokensResult) do
+			config[i1] = value
+		end
+		Count += 2
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -192,7 +189,7 @@ local function ItemCardPriceLine(Frame: Frame)
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = UDim2.fromScale(1, 0),
 		LayoutOrder = Frame.LayoutOrder
-	}, Data)
+	}, config)
 end
 
 return if FFlagAXItemCardComponentsMemo then ReactModule.memo(ItemCardPriceLine) else ItemCardPriceLine

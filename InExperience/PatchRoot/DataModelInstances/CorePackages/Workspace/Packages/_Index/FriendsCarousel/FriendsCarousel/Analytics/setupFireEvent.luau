@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local DependenciesModule = require(script.Parent.Parent.dependencies)
+﻿local DependenciesModule = require(script.Parent.Parent.dependencies)
 local SocialLuaAnalytics = DependenciesModule.SocialLuaAnalytics
 local DiagActionListModule = require(script.Parent.DiagActionList)
 local FireEventStreamFunction = SocialLuaAnalytics.Analytics.FireEvent.fireEventStream

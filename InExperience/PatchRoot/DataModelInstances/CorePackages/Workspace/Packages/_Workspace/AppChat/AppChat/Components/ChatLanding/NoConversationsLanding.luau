@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FoundationModule = require(Parent.Foundation)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
-local Data = {
+local config = {
 	friends = {
 		icon = "rbxasset://textures/ui/LuaChat/icons/ic-friends.png",
 		cta = "Feature.SettingsHub.Label.NoFriendsScreen",
@@ -34,25 +31,25 @@ local Data = {
 	}
 }
 
-local function getEmptyStateFromProps(p1): string --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): string
 	return if p1.chatEnabled then "friends" elseif p1.globalRulesEnabled then if p1.privacySettingsEnabled then if p1.thirdPartyPrivacySettingsEnabled then "fallback" else "thirdParty" else "privacy" else "regional"
 end
 
 return function(p1)
-	-- upvalues: Data (copy), UseLocalizationFunction (copy), ReactModule (copy), FoundationModule (copy), getEmptyStateFromProps (copy)
-	local EmptyStateFromProps: string = getEmptyStateFromProps(p1)
-	local Entry = Data[EmptyStateFromProps]
-	local HasCta: boolean = (EmptyStateFromProps ~= "friends" or p1.canNavigateToAddFriends) and ((EmptyStateFromProps ~= "privacy" or p1.canNavigateToPrivacySettings) and Entry.cta ~= nil)
+	-- upvalues: config (copy), UseLocalizationFunction (copy), ReactModule (copy), FoundationModule (copy)
+	local Friends: string = if p1.chatEnabled then "friends" elseif p1.globalRulesEnabled then if p1.privacySettingsEnabled then if p1.thirdPartyPrivacySettingsEnabled then "fallback" else "thirdParty" else "privacy" else "regional"
+	local Entry = config[Friends]
+	local HasCta: boolean = (Friends ~= "friends" or p1.canNavigateToAddFriends) and ((Friends ~= "privacy" or p1.canNavigateToPrivacySettings) and Entry.cta ~= nil)
 	local UseLocalizationResult = UseLocalizationFunction({
 		callToAction = Entry.cta or "Feature.Chat.Label.PrivacySettings",
 		copy = Entry.copy
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), EmptyStateFromProps (copy)
+		-- upvalues: p1 (copy), Friends (copy)
 		if p1.fireRenderEvent then
-			p1.fireRenderEvent(EmptyStateFromProps)
+			p1.fireRenderEvent(Friends)
 		end
-	end, { p1.fireRenderEvent, EmptyStateFromProps })
+	end, { p1.fireRenderEvent, Friends })
 	
 	return ReactModule.createElement(FoundationModule.Empty, {
 		icon = { size = "XLarge", name = Entry.icon },
@@ -61,8 +58,8 @@ return function(p1)
 			icon = "icons/navigation/externallink_medium",
 			text = UseLocalizationResult.callToAction,
 			onActivated = function()
-				-- upvalues: p1 (copy), EmptyStateFromProps (copy)
-				p1.onCallToAction(EmptyStateFromProps)
+				-- upvalues: p1 (copy), Friends (copy)
+				p1.onCallToAction(Friends)
 			end
 		} else nil
 	})

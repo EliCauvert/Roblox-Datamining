@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local ChartHeaderNames = require(script.Parent.Parent.Parent.Constants).ActionBindingsFormatting.ChartHeaderNames
-local Methods = {
+local config = {
 	[ChartHeaderNames[1]] = function(p1, p2): boolean
 		return p1.counter < p2.counter
 	end,
@@ -21,58 +18,63 @@ local Methods = {
 		return tostring(p1.actionInfo.inputTypes[1]) < tostring(p2.actionInfo.inputTypes[1])
 	end
 }
-local Module = {}
-Module.__index = Module
+local ActionBindingsDataModule = {}
+ActionBindingsDataModule.__index = ActionBindingsDataModule
 
-function Module.new()
-	-- upvalues: Module (copy), SignalModule (copy), ChartHeaderNames (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T._bindingsUpdated = SignalModule.new()
-	T._bindingsData = {}
-	T._bindingCounter = 0
-	T._sortedBindingData = {}
-	T._sortType = ChartHeaderNames[1]
-	T._isRunning = false
+function ActionBindingsDataModule.new()
+	-- upvalues: ActionBindingsDataModule (copy), SignalModule (copy), ChartHeaderNames (copy)
+	local t = {}
+	setmetatable(t, ActionBindingsDataModule)
+	t._bindingsUpdated = SignalModule.new()
+	t._bindingsData = {}
+	t._bindingCounter = 0
+	t._sortedBindingData = {}
+	t._sortType = ChartHeaderNames[1]
+	t._isRunning = false
 	
-	return T
+	return t
 end
 
-function Module:setSortType(_sortType)
-	-- upvalues: Methods (copy)
-	if Methods[_sortType] then
+function ActionBindingsDataModule:setSortType(_sortType)
+	-- upvalues: config (copy)
+	if config[_sortType] then
 		self._sortType = _sortType
-		table.sort(self._sortedBindingData, Methods[self._sortType])
+		table.sort(self._sortedBindingData, config[self._sortType])
 		self._bindingsUpdated:Fire(self._sortedBindingData)
+		
+		return
 	else
 		error(string.format("attempted to pass invalid sortType: %s", (tostring(_sortType))), 2)
 	end
 end
 
-function Module:getSortType()
+function ActionBindingsDataModule:getSortType()
 	return self._sortType
 end
 
-function Module:Signal()
+function ActionBindingsDataModule:Signal()
 	return self._bindingsUpdated
 end
 
-function Module:getCurrentData()
+function ActionBindingsDataModule:getCurrentData()
 	return self._sortedBindingData
 end
 
-function Module:updateBindingDataEntry(Name, p1)
+function ActionBindingsDataModule:updateBindingDataEntry(Name, p1)
 	if p1 == nil then
 		self._bindingsData[Name] = nil
 		
-		for i, Value in pairs(self._sortedBindingData) do
-			if Value.name == Name then
+		for i, value in pairs(self._sortedBindingData) do
+			if value.name == Name then
 				table.remove(self._sortedBindingData, i)
 				break
 			end
 		end
+		return
 	elseif self._bindingsData[Name] then
 		self._bindingsData[Name] = p1
+		
+		return
 	else
 		self._bindingCounter += 1
 		self._bindingsData[Name] = p1
@@ -84,19 +86,19 @@ function Module:updateBindingDataEntry(Name, p1)
 	end
 end
 
-function Module:isRunning()
+function ActionBindingsDataModule:isRunning()
 	return self._isRunning
 end
 
-function Module:start()
+function ActionBindingsDataModule:start()
 	-- upvalues: ContextActionService (copy)
-	for i, Value in pairs((ContextActionService:GetAllBoundActionInfo())) do
-		Value.isCore = false
-		self:updateBindingDataEntry(i, Value)
+	for i, value in pairs((ContextActionService:GetAllBoundActionInfo())) do
+		value.isCore = false
+		self:updateBindingDataEntry(i, value)
 	end
-	for i1, Value1 in pairs((ContextActionService:GetAllBoundCoreActionInfo())) do
-		Value1.isCore = true
-		self:updateBindingDataEntry(i1, Value1)
+	for i1, value1 in pairs((ContextActionService:GetAllBoundCoreActionInfo())) do
+		value1.isCore = true
+		self:updateBindingDataEntry(i1, value1)
 	end
 	if not self._actionChangedConnection then
 		self._actionChangedConnection = ContextActionService.BoundActionChanged:connect(function(ActionChanged, ChangeName, ChangeTable)
@@ -124,7 +126,7 @@ function Module:start()
 	self._isRunning = true
 end
 
-function Module:stop()
+function ActionBindingsDataModule:stop()
 	if self.actionChangedConnector then
 		self.actionChangedConnector:Disconnect()
 		self.actionChangedConnector = nil
@@ -140,4 +142,4 @@ function Module:stop()
 	self._isRunning = false
 end
 
-return Module
+return ActionBindingsDataModule

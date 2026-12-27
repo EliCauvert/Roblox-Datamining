@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.7ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local FoundationModule = require(Parent.Foundation)
 local Loading = FoundationModule.Loading
-local SnackbarDeprecated = FoundationModule.Snackbar_DEPRECATED
+local SnackbarDEPRECATED = FoundationModule.Snackbar_DEPRECATED
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -40,7 +37,7 @@ local FFlagSduiImageShare = require(Parent.SharedFlags).FFlagSduiImageShare
 local PageEntryImageShareModule = require(SduiSharedUtilities.ImageShare.PageEntryImageShare)
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), UseComponentConfigModule (copy), UseUiStatusModule (copy), UiStatus (copy), UseLocalAnalyticsDataModule (copy), ReactModule (copy), Signal (copy), UseStatefulRefModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), ReactFocusNavigationModule (copy), UseCloseWithBackButtonFunction (copy), FFlagAppPageShellScrollToTopFocus (copy), UsePageEntrySnackbarModule (copy), UseDataUpdatedTimestampModule (copy), UseCreateClientBindingSduiContextModule (copy), FFlagSduiPageListContent (copy), UseEntrySurfacingModule (copy), UseSduiPageContentModule (copy), GetSduiComponentWrapperFunction (copy), FoundationModule (copy), Loading (copy), SduiPageErrorStateModule (copy), VisibilityControl (copy), FFlagAppPageShellScrollTelemetry (copy), SduiListPageModule (copy), Page (copy), FFlagSduiImageShare (copy), PageEntryImageShareModule (copy), ReactRobloxModule (copy), SnackbarDeprecated (copy), CoreGui (copy)
+	-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), UseComponentConfigModule (copy), UseUiStatusModule (copy), UiStatus (copy), UseLocalAnalyticsDataModule (copy), ReactModule (copy), Signal (copy), UseStatefulRefModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), ReactFocusNavigationModule (copy), UseCloseWithBackButtonFunction (copy), FFlagAppPageShellScrollToTopFocus (copy), UsePageEntrySnackbarModule (copy), UseDataUpdatedTimestampModule (copy), UseCreateClientBindingSduiContextModule (copy), FFlagSduiPageListContent (copy), UseEntrySurfacingModule (copy), UseSduiPageContentModule (copy), GetSduiComponentWrapperFunction (copy), FoundationModule (copy), Loading (copy), SduiPageErrorStateModule (copy), VisibilityControl (copy), FFlagAppPageShellScrollTelemetry (copy), SduiListPageModule (copy), Page (copy), FFlagSduiImageShare (copy), PageEntryImageShareModule (copy), ReactRobloxModule (copy), SnackbarDEPRECATED (copy), CoreGui (copy)
 	local AppPage = p1.appPage
 	local ConfigKey = p1.configKey or AppPage
 	local SduiPageWrapperEntryPointName: string = `SduiPageWrapperEntryPoint-{ConfigKey}`
@@ -60,11 +57,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		-- upvalues: UseMemoResult (copy), RefreshFunction (copy)
 		UseMemoResult:fire()
 		
-		if RefreshFunction then
-			return RefreshFunction()
-		else
-			return nil
-		end
+		return if RefreshFunction then RefreshFunction() else nil
 	end, { UseMemoResult, RefreshFunction })
 	local _, UseStatefulRefModuleResult2 = UseStatefulRefModule(p2)
 	local UseResult1 = ReactModule.useCallback(function()
@@ -76,6 +69,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		end
 		if FFlagSignalsNavP3Dispatch then
 			NavigationCommands.back()
+			
+			return
 		else
 			UseDispatchResult(NavigateBackFunction())
 		end
@@ -91,17 +86,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		local FullPage = UseEntrySurfacingModule(ConfigKey, p1.contentIdentifier, "fullPage")
 		ListContent = FullPage and FullPage.listContent
 	end
-	local UseSduiPageContentModuleResult = UseSduiPageContentModule({
-		configKey = ConfigKey,
-		contentIdentifier = p1.contentIdentifier,
-		contentMode = p1.contentMode,
-		sduiContext = UseCreateClientBindingSduiContextModuleResult,
-		localAnalyticsData = UseLocalAnalyticsDataModuleResult,
-		debugName = SduiPageWrapperEntryPointName,
-		pageTimer = p1.pageTimer,
-		refreshSignal = UseMemoResult,
-		defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
-	})
 	local LocalStickyHeaderSlot = p1.localStickyHeaderSlot
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), UseComponentConfigModuleResult (copy), GetSduiComponentWrapperFunction (upval), ReactModule (upval), SduiPageWrapperEntryPointName (copy), UseCreateClientBindingSduiContextModuleResult (copy), UseLocalAnalyticsDataModuleResult (copy), LocalStickyHeaderSlot (copy)
@@ -118,8 +102,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		local List = {}
 		
 		if LocalStickyHeaderSlot ~= nil then
-			for _, Value in LocalStickyHeaderSlot do
-				table.insert(List, Value)
+			for _, value in LocalStickyHeaderSlot do
+				table.insert(List, value)
 			end
 		end
 		if Element ~= nil then
@@ -143,7 +127,17 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	local ScrollAway = p1.scrollAway
 	local PageTopPadding = p1.pageTopPadding
 	local PageProps = {
-		contentConfig = UseSduiPageContentModuleResult,
+		contentConfig = UseSduiPageContentModule({
+			configKey = ConfigKey,
+			contentIdentifier = p1.contentIdentifier,
+			contentMode = p1.contentMode,
+			sduiContext = UseCreateClientBindingSduiContextModuleResult,
+			localAnalyticsData = UseLocalAnalyticsDataModuleResult,
+			debugName = SduiPageWrapperEntryPointName,
+			pageTimer = p1.pageTimer,
+			refreshSignal = UseMemoResult,
+			defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
+		}),
 		stickyHeaderSlot = UseMemoResult1,
 		composition = p1.composition,
 		chrome = ReactModule.useMemo(function()
@@ -157,9 +151,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			
 			if HeaderHeightBinding == nil and ScrollAway and ScrollAway.scrollAwayHeight then
 				local ScrollAwayHeight = ScrollAway.scrollAwayHeight
-				HeaderHeightBinding = VisibilityControl.getHeaderBinding():map(function(Scale)
+				HeaderHeightBinding = VisibilityControl.getHeaderBinding():map(function(p3)
 					-- upvalues: ScrollAwayHeight (copy)
-					return Scale * ScrollAwayHeight
+					return p3 * ScrollAwayHeight
 				end)
 			end
 			return {
@@ -177,26 +171,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		stickyTopPadding = StickyTopPadding,
 		scrollPerformanceIntervalName = if FFlagAppPageShellScrollTelemetry then p1.scrollPerformanceIntervalName else nil
 	}
-	local Element = if FFlagSduiPageListContent then ReactModule.createElement(SduiListPageModule, {
-		pageProps = PageProps,
-		listContent = ListContent,
-		configKey = ConfigKey,
-		contentIdentifier = p1.contentIdentifier,
-		sduiContext = UseCreateClientBindingSduiContextModuleResult,
-		localAnalyticsData = UseLocalAnalyticsDataModuleResult,
-		refreshSignal = UseMemoResult,
-		defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
-	}) else ReactModule.createElement(Page, PageProps)
-	local Frame = ReactModule.createElement("Frame", {
-		BorderSizePixel = 0,
-		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 1, 0),
-		ref = UseStateResult2
-	}, {
-		UIFlexItem = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
-		Content = Element,
-		StateOverlay = LoadingSlot
-	})
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -211,7 +185,25 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center
 		}),
-		PageBody = Frame,
+		PageBody = ReactModule.createElement("Frame", {
+			BorderSizePixel = 0,
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 1, 0),
+			ref = UseStateResult2
+		}, {
+			UIFlexItem = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
+			Content = if FFlagSduiPageListContent then ReactModule.createElement(SduiListPageModule, {
+				pageProps = PageProps,
+				listContent = ListContent,
+				configKey = ConfigKey,
+				contentIdentifier = p1.contentIdentifier,
+				sduiContext = UseCreateClientBindingSduiContextModuleResult,
+				localAnalyticsData = UseLocalAnalyticsDataModuleResult,
+				refreshSignal = UseMemoResult,
+				defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
+			}) else ReactModule.createElement(Page, PageProps),
+			StateOverlay = LoadingSlot
+		}),
 		PageEntryImageShare = if FFlagSduiImageShare then ReactModule.createElement(PageEntryImageShareModule, { configKey = ConfigKey, appPage = AppPage }) else nil,
 		SnackbarPortal = if UsePageEntrySnackbarModuleResult and UsePageEntrySnackbarModuleResult.snackbarConfig then ReactRobloxModule.createPortal({
 			SduiSnackbarScreenGui = ReactModule.createElement("ScreenGui", {
@@ -219,7 +211,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				DisplayOrder = p1.snackbarPortalLayoutOrder,
 				ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 			}, {
-				Snackbar = ReactModule.createElement(SnackbarDeprecated, {
+				Snackbar = ReactModule.createElement(SnackbarDEPRECATED, {
 					title = UsePageEntrySnackbarModuleResult.snackbarConfig.title,
 					icon = UsePageEntrySnackbarModuleResult.snackbarConfig.icon,
 					Position = UDim2.new(0.5, 0, 1, -UseTokensResult.Padding.XLarge),

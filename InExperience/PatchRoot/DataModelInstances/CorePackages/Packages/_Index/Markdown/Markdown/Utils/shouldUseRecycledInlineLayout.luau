@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local function hasCustomRenderers(p1): boolean
+﻿local function hasCustomRenderers(p1): boolean
 	return next(p1.Renderers or {}) ~= nil or next(p1.AdditionalFeatureRenderers or {}) ~= nil
 end
 

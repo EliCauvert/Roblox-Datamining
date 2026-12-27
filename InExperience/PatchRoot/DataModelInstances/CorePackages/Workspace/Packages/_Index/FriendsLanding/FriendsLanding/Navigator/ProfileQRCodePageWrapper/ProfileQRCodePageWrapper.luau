@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local DependenciesModule = require(FriendsLanding.dependencies)
 local Roact = DependenciesModule.Roact
 local React = DependenciesModule.React
@@ -13,7 +10,6 @@ local FFlagProfileQRCodeGamepadBackFix = ProfileQRCode.FFlagProfileQRCodeGamepad
 
 return function(p1)
 	-- upvalues: FriendsLandingContextModule (copy), FFlagProfileQRCodeGamepadBackFix (copy), React (copy), Roact (copy), ProfileQRCode (copy), Llama (copy), Contexts (copy)
-	local UseContextResult = FriendsLandingContextModule.useContext()
 	local UseResult = if FFlagProfileQRCodeGamepadBackFix then React.useCallback(function()
 		-- upvalues: p1 (copy)
 		p1.navigation.goBack()
@@ -25,6 +21,6 @@ return function(p1)
 			p1.navigation.goBack()
 		end,
 		source = Contexts.AddFriends,
-		robloxEventReceiver = UseContextResult.robloxEventReceiver
+		robloxEventReceiver = FriendsLandingContextModule.useContext().robloxEventReceiver
 	}))
 end

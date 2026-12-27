@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Parent = script:FindFirstAncestor("ServerTriggeredModals").Parent
+﻿local Parent = script:FindFirstAncestor("ServerTriggeredModals").Parent
 local ReactModule = require(Parent.React)
 local NotificationsUpsellModule = require(Parent.NotificationsUpsell)
 local UsePushPermissionClientAttributesFunction = NotificationsUpsellModule.usePushPermissionClientAttributes
@@ -14,12 +11,8 @@ return function()
 	local UsePushPermissionClientAttributesResult = UsePushPermissionClientAttributesFunction()
 	UseOpenPendingLegacyUpsellFunction()
 	
-	if UsePushPermissionClientAttributesResult == nil then
-		return nil
-	else
-		return ReactModule.createElement(PromptsHandler, {
-			entryPoint = PromptsEntryPointModule.ChatLandingOpen,
-			clientAttributes = UsePushPermissionClientAttributesResult
-		})
-	end
+	return if UsePushPermissionClientAttributesResult == nil then nil else ReactModule.createElement(PromptsHandler, {
+		entryPoint = PromptsEntryPointModule.ChatLandingOpen,
+		clientAttributes = UsePushPermissionClientAttributesResult
+	})
 end

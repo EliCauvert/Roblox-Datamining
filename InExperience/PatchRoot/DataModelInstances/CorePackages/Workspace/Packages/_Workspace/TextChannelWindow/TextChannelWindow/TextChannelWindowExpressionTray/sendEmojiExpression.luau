@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local TextChannelWindow = script:FindFirstAncestor("TextChannelWindow")
+﻿local TextChannelWindow = script:FindFirstAncestor("TextChannelWindow")
 local LoggerModule = require(TextChannelWindow.Logger)
 local FFlagExpChatTextChannelWindowExpressionTrayEmojiModule = require(TextChannelWindow.Flags.FFlagExpChatTextChannelWindowExpressionTrayEmoji)
 local SendTextToChannelModule = require(TextChannelWindow.sendTextToChannel)

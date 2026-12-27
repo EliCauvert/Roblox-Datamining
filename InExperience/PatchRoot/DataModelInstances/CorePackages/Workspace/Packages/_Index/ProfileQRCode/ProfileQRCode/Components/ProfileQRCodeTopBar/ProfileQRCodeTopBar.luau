@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
+﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local Parent = ProfileQRCode.Parent
 local AppStorageService = game:GetService("AppStorageService")
 local CoreGui = game:GetService("CoreGui")
@@ -9,7 +6,6 @@ local UserInputService = game:GetService("UserInputService")
 local IXPService = game:GetService("IXPService")
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local SocialCommonModule = require(Parent.SocialCommon)
 local UIBloxModule = require(Parent.UIBlox)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
@@ -22,7 +18,7 @@ local Images = UIBloxModule.App.ImageSet.Images
 local TooltipOrientation = UIBloxModule.App.Dialog.Enum.TooltipOrientation
 local WithTooltipFunction = UIBloxModule.App.Dialog.TooltipV2.withTooltip
 local MakeBackButtonFunction = require(Parent.AppHeaderBar).makeBackButton
-local ExternalEventConnection = RoactUtilsModule.ExternalEventConnection
+local ExternalEventConnection = require(Parent.RoactUtils).ExternalEventConnection
 local InputUtilities = SocialCommonModule.Utils.InputUtilities
 local EventNamesModule = require(ProfileQRCode.Analytics.EventNames)
 local TextKeysModule = require(ProfileQRCode.Common.TextKeys)
@@ -33,26 +29,26 @@ local UseLastInputModeFunction = FocusNavigationUtilsModule.useLastInputMode
 local FFlagProfileQRCodeFixFocusNavigationModule = require(ProfileQRCode.Flags.FFlagProfileQRCodeFixFocusNavigation)
 local FFlagProfileQRCodeGamepadBackFixModule = require(ProfileQRCode.Flags.FFlagProfileQRCodeGamepadBackFix)
 
-local function getTooltipWasShown(p1): boolean
+local function _(p1): boolean
 	-- upvalues: AppStorageService (copy)
-	local p2 = p1 or AppStorageService
-	assert(p2 ~= nil, "AppStorageService is not nil")
+	local P0 = p1 or AppStorageService
+	assert(P0 ~= nil, "AppStorageService is not nil")
 	local Success, Result = pcall(function()
-		-- upvalues: p2 (ref)
-		return p2:GetItem("QrCodeScannerTooltipSeen")
+		-- upvalues: P0 (ref)
+		return P0:GetItem("QrCodeScannerTooltipSeen")
 	end)
 	
 	return if Success and Result ~= nil then Result == "true" else false
 end
 
-local function setTooltipWasShown(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: AppStorageService (copy)
-	local p3 = p1 or AppStorageService
-	assert(p3 ~= nil, "AppStorageService is not nil")
+	local P1 = p1 or AppStorageService
+	assert(P1 ~= nil, "AppStorageService is not nil")
 	pcall(function()
-		-- upvalues: p3 (ref), p2 (copy)
-		p3:SetItem("QrCodeScannerTooltipSeen", (tostring(p2)))
-		p3:Flush()
+		-- upvalues: P1 (ref), p2 (copy)
+		P1:SetItem("QrCodeScannerTooltipSeen", (tostring(p2)))
+		P1:Flush()
 	end)
 end
 
@@ -90,10 +86,10 @@ return function(p1)
 			UseStateResult2(false)
 			local AppStorageService1 = p1.appStorageService or AppStorageService
 			assert(AppStorageService1 ~= nil, "AppStorageService is not nil")
-			local Enabled = true
+			local v1 = true
 			pcall(function()
-				-- upvalues: AppStorageService1 (ref), Enabled (copy)
-				AppStorageService1:SetItem("QrCodeScannerTooltipSeen", (tostring(Enabled)))
+				-- upvalues: AppStorageService1 (ref), v1 (copy)
+				AppStorageService1:SetItem("QrCodeScannerTooltipSeen", (tostring(v1)))
 				AppStorageService1:Flush()
 			end)
 		end

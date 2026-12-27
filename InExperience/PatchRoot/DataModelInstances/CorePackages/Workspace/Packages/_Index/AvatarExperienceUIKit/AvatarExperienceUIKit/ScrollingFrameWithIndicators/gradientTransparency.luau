@@ -1,67 +1,64 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local function fitKeypoints(Keypoints)
-	local Keypoints1 = {}
+﻿local function fitKeypoints(List)
+	local List1 = {}
 	
-	for _, Keypoint1 in Keypoints do
-		local ClampedTime = math.clamp(Keypoint1.Time, 0, 1)
-		local Value = Keypoint1.Value
-		local Keypoint = Keypoints1[#Keypoints1]
+	for _, value in List do
+		local ClampedValue = math.clamp(value.Time, 0, 1)
+		local Value = value.Value
+		local Entry = List1[#List1]
 		
-		if Keypoint == nil then
-			table.insert(Keypoints1, NumberSequenceKeypoint.new(0, Value))
-		elseif Keypoint.Time < ClampedTime then
-			table.insert(Keypoints1, NumberSequenceKeypoint.new(ClampedTime, Value))
+		if Entry == nil then
+			table.insert(List1, NumberSequenceKeypoint.new(0, Value))
+		elseif Entry.Time < ClampedValue then
+			table.insert(List1, NumberSequenceKeypoint.new(ClampedValue, Value))
 		end
 	end
-	local Keypoint = Keypoints1[#Keypoints1]
+	local Entry = List1[#List1]
 	
-	if Keypoint == nil then
+	if Entry == nil then
 		return {
 			NumberSequenceKeypoint.new(0, 1),
 			NumberSequenceKeypoint.new(1, 1)
 		}
 	end
-	if Keypoint.Time < 1 then
-		table.insert(Keypoints1, NumberSequenceKeypoint.new(1, Keypoint.Value))
+	if Entry.Time < 1 then
+		table.insert(List1, NumberSequenceKeypoint.new(1, Entry.Value))
 	end
-	return Keypoints1
+	return List1
 end
 
 return {
 	fittedGradientTransparency = function(Entry, p1, p2: number): NumberSequence?
 		-- upvalues: fitKeypoints (copy)
-		local A = 1 - p2
-		local ClampedValue = math.clamp(A * Entry[1], 0, 1)
-		local ClampedValue1 = math.clamp(A * Entry[2], 0, 1)
+		local v1 = 1 - p2
+		local ClampedValue = math.clamp(v1 * Entry[1], 0, 1)
+		local ClampedValue1 = math.clamp(v1 * Entry[2], 0, 1)
 		local Entry1: number = Entry[3]
 		
 		if Entry1 < 1 then
 			return nil
 		end
-		local v1 = if Entry1 < p1 then 1 else p1 / Entry1
-		local B = (if ClampedValue > 0 then v1 * (ClampedValue + 1) else 0) + (if ClampedValue1 > 0 then v1 * (ClampedValue1 + 1) else 0)
+		local v2 = if Entry1 < p1 then 1 else p1 / Entry1
+		local v3 = (if ClampedValue > 0 then v2 * (ClampedValue + 1) else 0) + (if ClampedValue1 > 0 then v2 * (ClampedValue1 + 1) else 0)
 		
-		if B > 1 then
-			v1 /= B
+		if v3 > 1 then
+			v2 /= v3
 		end
-		local Keypoints = {}
+		local List = {}
 		
 		if ClampedValue > 0 then
-			table.insert(Keypoints, NumberSequenceKeypoint.new(0, 1 - ClampedValue))
-			table.insert(Keypoints, NumberSequenceKeypoint.new(v1, 1 - ClampedValue))
-			table.insert(Keypoints, NumberSequenceKeypoint.new(v1 + v1 * ClampedValue, 1))
+			table.insert(List, NumberSequenceKeypoint.new(0, 1 - ClampedValue))
+			table.insert(List, NumberSequenceKeypoint.new(v2, 1 - ClampedValue))
+			table.insert(List, NumberSequenceKeypoint.new(v2 + v2 * ClampedValue, 1))
 		else
-			table.insert(Keypoints, NumberSequenceKeypoint.new(0, 1))
+			table.insert(List, NumberSequenceKeypoint.new(0, 1))
 		end
 		if ClampedValue1 > 0 then
-			table.insert(Keypoints, NumberSequenceKeypoint.new(1 - v1 * ClampedValue1 - v1, 1))
-			table.insert(Keypoints, NumberSequenceKeypoint.new(1 - v1, 1 - ClampedValue1))
-			table.insert(Keypoints, NumberSequenceKeypoint.new(1, 1 - ClampedValue1))
+			table.insert(List, NumberSequenceKeypoint.new(1 - v2 * ClampedValue1 - v2, 1))
+			table.insert(List, NumberSequenceKeypoint.new(1 - v2, 1 - ClampedValue1))
+			table.insert(List, NumberSequenceKeypoint.new(1, 1 - ClampedValue1))
 		else
-			table.insert(Keypoints, NumberSequenceKeypoint.new(1, 1))
+			table.insert(List, NumberSequenceKeypoint.new(1, 1))
 		end
-		return NumberSequence.new((fitKeypoints(Keypoints)))
+		return NumberSequence.new((fitKeypoints(List)))
 	end
 }

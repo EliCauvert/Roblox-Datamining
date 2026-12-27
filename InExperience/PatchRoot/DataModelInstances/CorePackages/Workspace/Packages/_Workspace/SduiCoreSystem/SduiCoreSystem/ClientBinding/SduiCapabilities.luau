@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local SduiCapabilityFlagsModule = require(SduiCoreSystem.ClientBinding.SduiCapabilityFlags)
 local ResolveRuntimeFlagValuesModule = require(SduiCoreSystem.ClientBinding.resolveRuntimeFlagValues)
@@ -13,21 +10,21 @@ local function resolveNamesToNumbers(List)
 		return {}
 	end
 	local Capability = require(Parent.ServiceContractsProto).apppageplatform.shared.capability.Capability
-	local Numbers = {}
+	local List1 = {}
 	
-	for _, Value in List do
-		local FromNameResult = Capability.fromName(Value)
+	for _, value in List do
+		local FromNameResult = Capability.fromName(value)
 		
 		if FromNameResult == nil then
-			warn(`SduiCapabilities: unknown capability name {Value}`)
+			warn(`SduiCapabilities: unknown capability name {value}`)
 		else
-			table.insert(Numbers, Capability.toNumber(FromNameResult))
+			table.insert(List1, Capability.toNumber(FromNameResult))
 		end
 	end
-	return Numbers
+	return List1
 end
 
-local Module = {
+local SduiCapabilitiesModule = {
 	isEnabled = function(p1): boolean
 		-- upvalues: SduiCapabilityFlagsModule (copy)
 		return SduiCapabilityFlagsModule[p1] == true
@@ -36,8 +33,8 @@ local Module = {
 		-- upvalues: SduiCapabilityFlagsModule (copy)
 		local List = {}
 		
-		for i, Value in SduiCapabilityFlagsModule do
-			if Value then
+		for i, value in SduiCapabilityFlagsModule do
+			if value then
 				table.insert(List, i)
 			end
 		end
@@ -53,36 +50,36 @@ local Module = {
 		table.sort(ResolveNamesToNumbersResult)
 		local Buffer = table.create(#ResolveNamesToNumbersResult)
 		
-		for _, Value in ResolveNamesToNumbersResult do
-			table.insert(Buffer, (tostring(Value)))
+		for _, value in ResolveNamesToNumbersResult do
+			table.insert(Buffer, (tostring(value)))
 		end
 		return table.concat(Buffer, ",")
 	end
 }
 
-function Module.addToQueryParams(p1, List)
-	-- upvalues: Module (copy)
+function SduiCapabilitiesModule.addToQueryParams(p1, List)
+	-- upvalues: SduiCapabilitiesModule (copy)
 	local List1 = {}
 	
-	for _, Value in List do
-		if Module.isEnabled(Value) then
-			table.insert(List1, Value)
+	for _, value in List do
+		if SduiCapabilitiesModule.isEnabled(value) then
+			table.insert(List1, value)
 		end
 	end
-	local QueryValue = Module.createQueryValue(List1)
+	local QueryValue = SduiCapabilitiesModule.createQueryValue(List1)
 	
 	if QueryValue ~= nil then
 		p1.enabledCapabilities = QueryValue
 	end
 end
 
-function Module.getEnabledCapabilityNumbers(EnabledCapabilities)
-	-- upvalues: Module (copy), resolveNamesToNumbers (copy)
+function SduiCapabilitiesModule.getEnabledCapabilityNumbers(EnabledCapabilities)
+	-- upvalues: SduiCapabilitiesModule (copy), resolveNamesToNumbers (copy)
 	local List = {}
 	
-	for _, EnabledCapability in EnabledCapabilities do
-		if Module.isEnabled(EnabledCapability) then
-			table.insert(List, EnabledCapability)
+	for _, enabledCapability in EnabledCapabilities do
+		if SduiCapabilitiesModule.isEnabled(enabledCapability) then
+			table.insert(List, enabledCapability)
 		end
 	end
 	local ResolveNamesToNumbersResult = resolveNamesToNumbers(List)
@@ -91,41 +88,43 @@ function Module.getEnabledCapabilityNumbers(EnabledCapabilities)
 	return ResolveNamesToNumbersResult
 end
 
-function Module.getEnabledCapabilityNumbersWithoutExtendedMarker()
-	-- upvalues: Module (copy)
+function SduiCapabilitiesModule.getEnabledCapabilityNumbersWithoutExtendedMarker()
+	-- upvalues: SduiCapabilitiesModule (copy)
 	local List = {}
 	
-	for _, Value in Module.getEnabledCapabilities() do
-		if Value ~= "CAPABILITY_SUPPORTS_EXTENDED_CLIENT_CAPABILITIES" then
-			table.insert(List, Value)
+	for _, value in SduiCapabilitiesModule.getEnabledCapabilities() do
+		if value ~= "CAPABILITY_SUPPORTS_EXTENDED_CLIENT_CAPABILITIES" then
+			table.insert(List, value)
 		end
 	end
-	return Module.getEnabledCapabilityNumbers(List)
+	return SduiCapabilitiesModule.getEnabledCapabilityNumbers(List)
 end
 
-function Module.addAllToQueryParams(p2)
-	-- upvalues: Module (copy)
-	local QueryValue = Module.createQueryValue(Module.getEnabledCapabilities())
+function SduiCapabilitiesModule.addAllToQueryParams(p2)
+	-- upvalues: SduiCapabilitiesModule (copy)
+	local QueryValue = SduiCapabilitiesModule.createQueryValue(SduiCapabilitiesModule.getEnabledCapabilities())
 	
 	if QueryValue ~= nil then
 		p2.enabledCapabilities = QueryValue
 	end
 end
 
-local function resolveRuntimeSupportNumbers(RegisteredActionTypes, ActionType, Str)
+local function resolveRuntimeSupportNumbers(RegisteredActionTypes, ActionType, p2)
 	-- upvalues: SduiCoreSystem (copy)
 	local ProtoVariableMapperModule = require(SduiCoreSystem.ClientBinding.ProtoVariableMapper)
 	local List = {}
 	
-	for _, RegisteredActionType in RegisteredActionTypes do
-		local MapLuaEnumFormatToProtoResult = ProtoVariableMapperModule.mapLuaEnumFormatToProto(RegisteredActionType, Str, ActionType)
+	for _, registeredActionType in RegisteredActionTypes do
+		local MapLuaEnumFormatToProtoResult = ProtoVariableMapperModule.mapLuaEnumFormatToProto(registeredActionType, p2, ActionType)
+		local NoMapLuaEnumFormatToProtoResult = MapLuaEnumFormatToProtoResult == nil
+		local Number = nil
 		
-		if MapLuaEnumFormatToProtoResult ~= nil then
-			local Number = ActionType.toNumber(MapLuaEnumFormatToProtoResult)
-			
-			if Number ~= 0 then
-				table.insert(List, Number)
-			end
+		if not NoMapLuaEnumFormatToProtoResult then
+			Number = ActionType.toNumber(MapLuaEnumFormatToProtoResult)
+			NoMapLuaEnumFormatToProtoResult = Number == 0
+		end
+		if not NoMapLuaEnumFormatToProtoResult then
+			table.insert(List, Number)
 		end
 	end
 	table.sort(List)
@@ -135,20 +134,20 @@ end
 
 local Flag = false
 
-local function readRuntimeFlag(p2)
-	local Success, Result = pcall(game.GetFastFlag, game, p2)
+local function readRuntimeFlag(p3)
+	local Success, Result = pcall(game.GetFastFlag, game, p3)
 	
 	if Success and type(Result) == "boolean" then
 		return true, Result
 	else
-		return pcall(game.DefineFastFlag, game, p2, false)
+		return pcall(game.DefineFastFlag, game, p3, false)
 	end
 end
 
 local function getRuntimeFlagValues()
 	-- upvalues: ResolveRuntimeFlagValuesModule (copy), FFlagSduiDefineUnreadRuntimeFlags (copy), readRuntimeFlag (copy), Flag (ref)
-	local ResolveRuntimeFlagValuesModuleResult, ResolveRuntimeFlagValuesModuleResult2, ResolveRuntimeFlagValuesModuleResult3 = ResolveRuntimeFlagValuesModule(if FFlagSduiDefineUnreadRuntimeFlags then readRuntimeFlag else function(p2)
-		return pcall(game.GetFastFlag, game, p2)
+	local ResolveRuntimeFlagValuesModuleResult, ResolveRuntimeFlagValuesModuleResult2, ResolveRuntimeFlagValuesModuleResult3 = ResolveRuntimeFlagValuesModule(if FFlagSduiDefineUnreadRuntimeFlags then readRuntimeFlag else function(p3)
+		return pcall(game.GetFastFlag, game, p3)
 	end)
 	
 	if not Flag and ResolveRuntimeFlagValuesModuleResult2 + ResolveRuntimeFlagValuesModuleResult3 > 0 then
@@ -169,19 +168,19 @@ local function getRuntimeSupportFields()
 	}
 end
 
-function Module.buildClientCapabilities()
-	-- upvalues: Parent (copy), Module (copy), getRuntimeSupportFields (copy)
+function SduiCapabilitiesModule.buildClientCapabilities()
+	-- upvalues: Parent (copy), SduiCapabilitiesModule (copy), getRuntimeSupportFields (copy)
 	local ServiceContractsProtoModule = require(Parent.ServiceContractsProto)
 	local ClientCapabilities = ServiceContractsProtoModule.apppageplatform.shared.client_capabilities.ClientCapabilities
-	local Config = {
-		enabled_capabilities = Module.getEnabledCapabilityNumbers(Module.getEnabledCapabilities()),
+	local config = {
+		enabled_capabilities = SduiCapabilitiesModule.getEnabledCapabilityNumbers(SduiCapabilitiesModule.getEnabledCapabilities()),
 		platform = ServiceContractsProtoModule.apppageplatform.shared.client_capabilities.Platform.toNumber("PLATFORM_APP")
 	}
 	
-	for i, Value in getRuntimeSupportFields() do
-		Config[i] = Value
+	for i, value in getRuntimeSupportFields() do
+		config[i] = value
 	end
-	return ClientCapabilities.new(Config)
+	return ClientCapabilities.new(config)
 end
 
-return Module
+return SduiCapabilitiesModule

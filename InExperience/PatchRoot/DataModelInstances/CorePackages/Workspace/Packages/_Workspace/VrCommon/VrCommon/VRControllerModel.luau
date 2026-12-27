@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local VRService = game:GetService("VRService")
+﻿local VRService = game:GetService("VRService")
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local VrCommon = script:FindFirstAncestor("VrCommon")
@@ -20,21 +17,21 @@ Module.__index = Module
 
 function Module.new(UserCFrame)
 	-- upvalues: Module (copy), VRService (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.userCFrame = UserCFrame
-	Meta.enabled = false
-	Meta.currentModel = nil
-	Meta.currentVRDeviceName = VRService.VRDeviceName
-	Meta.modelIsInWorkspace = false
-	Meta.onVRDeviceChangedConn = nil
-	Meta.onCurrentCameraChangedConn = nil
-	Meta.onUserCFrameEnabledChangedConn = nil
-	Meta.onInputBeganConn = nil
-	Meta.onInputChangedConn = nil
-	Meta.onInputEndedConn = nil
-	Meta.controllerModel = nil
+	local self = setmetatable({}, Module)
+	self.userCFrame = UserCFrame
+	self.enabled = false
+	self.currentModel = nil
+	self.currentVRDeviceName = VRService.VRDeviceName
+	self.modelIsInWorkspace = false
+	self.onVRDeviceChangedConn = nil
+	self.onCurrentCameraChangedConn = nil
+	self.onUserCFrameEnabledChangedConn = nil
+	self.onInputBeganConn = nil
+	self.onInputChangedConn = nil
+	self.onInputEndedConn = nil
+	self.controllerModel = nil
 	
-	return Meta
+	return self
 end
 
 function Module:createControllerModel()
@@ -58,6 +55,8 @@ function Module:createControllerModel()
 	end
 	if CurrentControllerType == "Touch" then
 		self.controllerModel = TouchControllerModule.new(self.userCFrame)
+		
+		return
 	else
 		self.controllerModel = RiftControllerModule.new(self.userCFrame)
 	end
@@ -87,8 +86,12 @@ function Module:setModelInWorkspace(ModelIsInWorkspace)
 			self.currentModel:setInWorkspace(ModelIsInWorkspace)
 		elseif self.modelIsInWorkspace then
 			self.currentModel.model.Parent = workspace
+			
+			return
 		else
 			self.currentModel.model.Parent = nil
+			
+			return
 		end
 	end
 end

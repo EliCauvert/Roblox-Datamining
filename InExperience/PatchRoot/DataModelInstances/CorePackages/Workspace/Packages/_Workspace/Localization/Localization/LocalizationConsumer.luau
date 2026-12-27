@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("Localization").Parent
+﻿local Parent = script:FindFirstAncestor("Localization").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -32,8 +29,8 @@ function LocalizationConsumer.init(p1)
 end
 
 function LocalizationConsumer.willUnmount(p1)
-	for _, Connection in pairs(p1.connections) do
-		Connection:disconnect()
+	for _, connection in pairs(p1.connections) do
+		connection:disconnect()
 	end
 end
 

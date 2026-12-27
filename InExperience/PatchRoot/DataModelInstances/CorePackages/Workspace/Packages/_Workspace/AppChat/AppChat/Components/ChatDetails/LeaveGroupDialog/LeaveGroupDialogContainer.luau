@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local SocialLibrariesModule = require(AppChat.SocialLibraries)
 local _ = require(AppChat.types)
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local CryoModule = require(Parent.Cryo)
@@ -18,11 +14,11 @@ local UseStateFunction = ReactModule.useState
 local UseTelemetryModule = require(AppChat.Telemetry.useTelemetry)
 local ChatDetailsTelemetryEventsModule = require(AppChat.Components.ChatDetails.ChatDetailsTelemetryEvents)
 local ChatDialogTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatDialogTelemetryLayer)
-local ResponseIndicator = SocialLibrariesModule.Components.ResponseIndicator
+local ResponseIndicator = require(AppChat.SocialLibraries).Components.ResponseIndicator
 local LeaveGroupDialogModule = require(script.Parent.LeaveGroupDialog)
 local RemovedConversationModule = require(AppChat.Conversations.Actions.RemovedConversation)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
-local Data = {
+local config = {
 	isRooted = false,
 	titleKey = "Feature.Chat.Heading.LeaveGroup",
 	cancelKey = "Feature.Chat.Action.Stay",
@@ -36,8 +32,8 @@ local Data = {
 }
 
 function LeaveGroupDialogContainer(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseStateFunction (copy), UseTelemetryModule (copy), ChatDialogTelemetryLayerModule (copy), UseEffectOnMountFunction (copy), ChatDetailsTelemetryEventsModule (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), UseSelectorFunction (copy), GetFFlagIsSquadEnabledFunction (copy), RemovedConversationModule (copy), UseLocalizationFunction (copy), ReactModule (copy), LeaveGroupDialogModule (copy), ResponseIndicator (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStateFunction (copy), UseTelemetryModule (copy), ChatDialogTelemetryLayerModule (copy), UseEffectOnMountFunction (copy), ChatDetailsTelemetryEventsModule (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), AppChatNetworkingModule (copy), UseSelectorFunction (copy), GetFFlagIsSquadEnabledFunction (copy), RemovedConversationModule (copy), UseLocalizationFunction (copy), ReactModule (copy), LeaveGroupDialogModule (copy), ResponseIndicator (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStateResult, UseStateResult2 = UseStateFunction(true)
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction(false)
 	local UseStateResult3, UseStateResult2_2 = UseStateFunction(false)

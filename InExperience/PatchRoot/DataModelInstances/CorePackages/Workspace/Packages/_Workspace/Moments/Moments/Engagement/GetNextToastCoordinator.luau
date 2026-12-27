@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local SignalsModule = require(Parent.Signals)
 local MomentsPostNextToastModule = require(Parent.DataHydration.MomentsPostNextToast)
@@ -31,11 +28,10 @@ local function createSessionCoordinator()
 		postNextToast = MomentsPostNextToastModule,
 		getHasOtherToast = function(p1)
 			-- upvalues: ToastStoreModule (copy), FFlagMomentsLinkCopiedOnceModule (upval), PostStatusCardStoreModule (copy)
-			local Enabled = #ToastStoreModule.getToasts(p1) > 0
 			local HasPendingReplacement = FFlagMomentsLinkCopiedOnceModule and ToastStoreModule.getHasPendingReplacement(p1)
-			local Enabled1: boolean = PostStatusCardStoreModule ~= nil and #PostStatusCardStoreModule.getCards(p1) > 0
+			local v1: boolean = PostStatusCardStoreModule ~= nil and #PostStatusCardStoreModule.getCards(p1) > 0
 			
-			return Enabled or (HasPendingReplacement or Enabled1)
+			return #ToastStoreModule.getToasts(p1) > 0 or (HasPendingReplacement or v1)
 		end,
 		getIsUploading = function(p1): boolean
 			-- upvalues: UploadStoreModule (copy)
@@ -43,11 +39,10 @@ local function createSessionCoordinator()
 		end,
 		getIsCoveringSheetOpen = function(p1)
 			-- upvalues: CommentsSheetStoreModule (copy), ExperienceDetailsSheetStoreModule (copy), PostInsightsPageStoreModule (copy)
-			local IsOpen = CommentsSheetStoreModule.getIsOpen(p1)
-			local IsOpen1 = ExperienceDetailsSheetStoreModule.getIsOpen(p1)
-			local IsOpen2 = PostInsightsPageStoreModule ~= nil and PostInsightsPageStoreModule.getIsOpen(p1)
+			local IsOpen = ExperienceDetailsSheetStoreModule.getIsOpen(p1)
+			local IsOpen1 = PostInsightsPageStoreModule ~= nil and PostInsightsPageStoreModule.getIsOpen(p1)
 			
-			return IsOpen or (IsOpen1 or IsOpen2)
+			return CommentsSheetStoreModule.getIsOpen(p1) or (IsOpen or IsOpen1)
 		end,
 		onAppHidden = if Success then Result.OnHide else nil,
 		onAppShown = if Success then Result.OnUnhide else nil

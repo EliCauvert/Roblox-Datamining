@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
-local NavigationModule = require(Parent.Navigation)
 local SignalsReactModule = require(Parent.SignalsReact)
-local UseNavigationFocusFunction = NavigationModule.useNavigationFocus
+local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local UseMomentsTabIsVisibleModule = require(Moments.Hooks.useMomentsTabIsVisible)
 local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)

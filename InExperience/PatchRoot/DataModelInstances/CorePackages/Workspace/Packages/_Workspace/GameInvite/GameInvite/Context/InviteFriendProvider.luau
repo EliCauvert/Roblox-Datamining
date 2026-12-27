@@ -1,16 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local Parent = script.Parent.Parent
-local Actions = Parent.State.Actions
 local Parent1 = Parent.Parent
 local FriendsMenuModule = require(Parent1.FriendsMenu)
 local ReactModule = require(Parent1.React)
 local RoactUtilsModule = require(Parent1.RoactUtils)
 local InviteFriendContext = FriendsMenuModule.InviteFriendContext
 local InviteStatus = FriendsMenuModule.InviteStatus
-local GameInviteDependenciesModule = require(Parent.GameInviteDependencies)
 local GameInviteAnalyticsManagerModule = require(Parent.analytics.GameInviteAnalyticsManager)
 local SpacedSenderModule = require(Parent.utils.spacedSender)
 local ThrottleFunction = require(Parent1.NotificationsCommon).Throttle
@@ -18,8 +13,8 @@ local GetOwnedVipServerIdModule = require(Parent.utils.getOwnedVipServerId)
 local GetVipServerFriendsAllowedStoreModule = require(Parent.Stores.getVipServerFriendsAllowedStore)
 local AddPrivateServerMemberConfirmationContainerModule = require(Parent.Components.AddPrivateServerMemberConfirmation.AddPrivateServerMemberConfirmationContainer)
 local InGamePrivateServersInvitesExperimentation = require(Parent1.SocialExperiments).InGamePrivateServersInvitesExperimentation
-local ReceivedUserInviteStatusModule = require(Actions.ReceivedUserInviteStatus)
-local NetworkImpl = GameInviteDependenciesModule.networkImpl
+local ReceivedUserInviteStatusModule = require(Parent.State.Actions.ReceivedUserInviteStatus)
+local NetworkImpl = require(Parent.GameInviteDependencies).networkImpl
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local PostSendExperienceInviteModule = require(Parent.Requests.PostSendExperienceInvite)
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
@@ -59,6 +54,7 @@ return function(p1)
 			else
 				UseDispatchResult(ReceivedUserInviteStatusModule(Recipient_user_id, InviteStatus.Failed))
 			end
+			return
 		else
 			local IsNotLaunchDataMatch: boolean = p1.launchData ~= nil and p1.launchData ~= ""
 			local IsNotPromptMessageMatch: boolean = p1.promptMessage ~= nil and p1.promptMessage ~= ""
@@ -86,6 +82,8 @@ return function(p1)
 				
 				if FFlagUseSignalsForGameInvitesStatus then
 					GetGameInvitesStatusStore(false).receivedUserInviteStatus(Recipient_user_id, InviteStatus.Success)
+					
+					return
 				else
 					UseDispatchResult(ReceivedUserInviteStatusModule(Recipient_user_id, InviteStatus.Success))
 				end
@@ -102,6 +100,8 @@ return function(p1)
 				
 				if FFlagUseSignalsForGameInvitesStatus then
 					GetGameInvitesStatusStore(false).receivedUserInviteStatus(Recipient_user_id, InviteStatus.Failed)
+					
+					return
 				else
 					UseDispatchResult(ReceivedUserInviteStatusModule(Recipient_user_id, InviteStatus.Failed))
 				end
@@ -139,7 +139,7 @@ return function(p1)
 			UseStateResult2_1(nil)
 		end
 	})
-	local Data = {
+	local config = {
 		inviteSingleFriend = function(UserId, RowNum)
 			-- upvalues: UseStateResult (copy), GetVipServerFriendsAllowedStoreModule (upval), UseStateResult1 (copy), UseStateResult2_1 (copy), ThrottleResult (copy)
 			local Number: number? = tonumber(UserId)
@@ -160,9 +160,5 @@ return function(p1)
 		getMaxRecipientRowNum = GetMaxRecipientRowNum
 	}
 	
-	if InGamePrivateServersInvitesExperimentation.isInTreatment() then
-		return ReactModule.createElement(InviteFriendContext.Provider, { value = Data }, p1.children, Element)
-	else
-		return ReactModule.createElement(InviteFriendContext.Provider, { value = Data }, p1.children)
-	end
+	return if InGamePrivateServersInvitesExperimentation.isInTreatment() then ReactModule.createElement(InviteFriendContext.Provider, { value = config }, p1.children, Element) else ReactModule.createElement(InviteFriendContext.Provider, { value = config }, p1.children)
 end

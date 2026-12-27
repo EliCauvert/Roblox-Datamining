@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
-local SignalsReactModule = require(Parent.SignalsReact)
 local AdCampaignsModule = require(Parent.DataHydration.AdCampaigns)
 local CampaignStatsModule = require(Parent.DataHydration.CampaignStats)
 local AdCampaignEligibilityModule = require(Parent.DataHydration.AdCampaignEligibility)
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local Computed = SignalsModule.createComputed(function(): string
 	return "NotReady"
 end)
@@ -18,14 +14,14 @@ end)
 
 return function(Current, p1)
 	-- upvalues: AdCampaignsModule (copy), CampaignStatsModule (copy), ReactModule (copy), AdCampaignEligibilityModule (copy), UseSignalStateFunction (copy), Computed (copy), Computed1 (copy)
-	local p2 = p1 or {}
-	local IsIncludeEligibility = p2.includeEligibility == true
+	local P1 = p1 or {}
+	local IsIncludeEligibility = P1.includeEligibility == true
 	local IsNotCurrentMatch: boolean = Current ~= nil and Current ~= 0
-	local AdCampaignsStore = p2.adCampaignsStore or AdCampaignsModule.getAdCampaignsStore(false)
-	local CampaignStatsStore = p2.campaignStatsStore or CampaignStatsModule.getCampaignStatsStore(false)
+	local AdCampaignsStore = P1.adCampaignsStore or AdCampaignsModule.getAdCampaignsStore(false)
+	local CampaignStatsStore = P1.campaignStatsStore or CampaignStatsModule.getCampaignStatsStore(false)
 	local UseRefResult = ReactModule.useRef(false)
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local AdCampaignEligibilityStore = if IsIncludeEligibility then p2.adCampaignEligibilityStore or AdCampaignEligibilityModule.getAdCampaignEligibilityStore(false) else nil
+	local AdCampaignEligibilityStore = if IsIncludeEligibility then P1.adCampaignEligibilityStore or AdCampaignEligibilityModule.getAdCampaignEligibilityStore(false) else nil
 	local AdCampaigns = AdCampaignsStore.getAdCampaigns()
 	local CampaignStats = if IsNotCurrentMatch then CampaignStatsStore.getCampaignStats(Current) else nil
 	local UseSignalStateResult = UseSignalStateFunction(AdCampaigns.status)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local FFlagExpChatUseChannelTabsStore = require(ExpChat.Parent.SharedFlags).FFlagExpChatUseChannelTabsStore
 local GetChannelTabsStoreModule = if FFlagExpChatUseChannelTabsStore then require(ExpChat.Stores.GetChannelTabsStore) else nil
 
@@ -24,7 +21,7 @@ local function getOpenChannelName(p1)
 	end
 end
 
-local function getMessageChannelName(p1, p2)
+local function _(p1, p2)
 	local Name = nil
 	
 	if p2 == nil then
@@ -44,22 +41,22 @@ end
 return function(p1, p2, Name): boolean
 	-- upvalues: getOpenChannelName (copy)
 	local OpenChannelName = getOpenChannelName(p1)
-	local Name1 = nil
 	local v1 = nil
-	
-	if Name == nil then
-		if p2.TextChannel == nil then
-			v1 = nil
-			return OpenChannelName == nil or v1 == nil or v1 == OpenChannelName
-		else
+	local Name1 = nil
+	repeat
+		if Name == nil then
+			if p2.TextChannel == nil then
+				v1 = nil
+				break
+			end
 			Name1 = p2.TextChannel.Name
+		else
+			Name1 = Name
 		end
-	else
-		Name1 = Name
-	end
-	if Name1 == "RBXSystem" then
-		Name1 = "RBXGeneral"
-	end
-	v1 = Name1
+		if Name1 == "RBXSystem" then
+			Name1 = "RBXGeneral"
+		end
+		v1 = Name1
+	until true
 	return OpenChannelName == nil or v1 == nil or v1 == OpenChannelName
 end

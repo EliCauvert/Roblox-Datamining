@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local _ = require(script.Parent.types)
+﻿local _ = require(script.Parent.types)
 local Array = require(script:FindFirstAncestor("Navigation").Parent.LuauPolyfill).Array
 
-local function isStackRoute(p1): boolean --[[ Line: 15 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	return p1.index ~= nil and (p1.routes ~= nil and p1.isTransitioning ~= nil)
 end
 
 local function getActiveRoutes(p1)
-	-- upvalues: Array (copy), getActiveRoutes (copy), isStackRoute (copy)
+	-- upvalues: Array (copy), getActiveRoutes (copy)
 	local ConcatResult = {}
 	
 	if p1 == nil then
@@ -22,7 +19,7 @@ local function getActiveRoutes(p1)
 		local Routes = p1.routes
 		local Index: number = p1.index
 		
-		if isStackRoute(p1) then
+		if p1.index ~= nil and (p1.routes ~= nil and p1.isTransitioning ~= nil) then
 			for i = 1, Index - 1 do
 				ConcatResult = Array.concat(ConcatResult, getActiveRoutes(Routes[i]))
 			end

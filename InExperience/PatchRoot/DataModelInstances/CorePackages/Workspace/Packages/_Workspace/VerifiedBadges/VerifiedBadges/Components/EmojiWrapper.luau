@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local VerifiedBadges = script:FindFirstAncestor("VerifiedBadges")
+﻿local VerifiedBadges = script:FindFirstAncestor("VerifiedBadges")
 local CryoModule = require(VerifiedBadges.Parent.Cryo)
-local FoundationModule = require(VerifiedBadges.Parent.Foundation)
 local ReactModule = require(VerifiedBadges.Parent.React)
 local ReactRobloxModule = require(VerifiedBadges.Parent.ReactRoblox)
-local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
-local Data = {
+local NormalizeFontFaceFunction = require(VerifiedBadges.Parent.Foundation).Utility.normalizeFontFace
+local config = {
 	anchorPoint = Vector2.new(),
 	position = UDim2.new(),
 	color = Color3.fromHex("#fff"),
@@ -18,8 +14,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), ReactModule (copy), ReactRobloxModule (copy), NormalizeFontFaceFunction (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), ReactRobloxModule (copy), NormalizeFontFaceFunction (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	
 	if JoinResult.children then
 		assert(ReactModule.Children.count(JoinResult.children) <= 1, "EmojiWrapper can only contain one child")
@@ -29,15 +25,6 @@ return function(p1)
 	else
 		local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 		local UseStateResult1, UseStateResult2_1 = ReactModule.useState(-1)
-		local UseResult = ReactModule.useCallback(function(Frame: Frame)
-			-- upvalues: JoinResult (copy), UseStateResult1 (copy), UseStateResult2_1 (copy), UseStateResult (copy), UseStateResult2 (copy)
-			local Smallest = if JoinResult.maximumEmojiSize then math.min(Frame.AbsoluteSize.Y, JoinResult.maximumEmojiSize) else Frame.AbsoluteSize.Y
-			
-			if Smallest ~= UseStateResult1 then
-				UseStateResult2_1(UseStateResult)
-				UseStateResult2(Smallest)
-			end
-		end, { UseStateResult, UseStateResult1 })
 		
 		return ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -58,7 +45,15 @@ return function(p1)
 				AutomaticSize = Enum.AutomaticSize.XY,
 				BackgroundTransparency = 1,
 				LayoutOrder = 1,
-				[ReactRobloxModule.Change.AbsoluteSize] = UseResult
+				[ReactRobloxModule.Change.AbsoluteSize] = ReactModule.useCallback(function(Frame: Frame)
+					-- upvalues: JoinResult (copy), UseStateResult1 (copy), UseStateResult2_1 (copy), UseStateResult (copy), UseStateResult2 (copy)
+					local Smallest = if JoinResult.maximumEmojiSize then math.min(Frame.AbsoluteSize.Y, JoinResult.maximumEmojiSize) else Frame.AbsoluteSize.Y
+					
+					if Smallest ~= UseStateResult1 then
+						UseStateResult2_1(UseStateResult)
+						UseStateResult2(Smallest)
+					end
+				end, { UseStateResult, UseStateResult1 })
 			}, {
 				Padding = ReactModule.createElement("UIPadding", { PaddingRight = UDim.new(0, UseStateResult) }),
 				Children = ReactModule.createElement(ReactModule.Fragment, nil, JoinResult.children)

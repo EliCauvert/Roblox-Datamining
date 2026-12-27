@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -11,29 +8,29 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local DialogSize = FoundationModule.Enums.DialogSize
 local _ = require(AmpV2Wizard.Types)
 
-local function formatValue(Input) --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: HttpService (copy)
-	if type(Input) == "table" then
+	if type(p1) == "table" then
 		local Success, Result = pcall(function()
-			-- upvalues: HttpService (upval), Input (copy)
-			return HttpService:JSONEncode(Input)
+			-- upvalues: HttpService (upval), p1 (copy)
+			return HttpService:JSONEncode(p1)
 		end)
 		
-		return if Success then Result else tostring(Input)
+		return if Success then Result else tostring(p1)
 	else
-		return (tostring(Input))
+		return (tostring(p1))
 	end
 end
 
 local function formatDetails(Details): string
-	-- upvalues: HttpService (copy), formatValue (copy)
+	-- upvalues: HttpService (copy)
 	if Details == nil then
 		return "(no details)"
 	end
 	local List = {}
 	
-	for Detail in Details do
-		table.insert(List, Detail)
+	for detail in Details do
+		table.insert(List, detail)
 	end
 	if #List == 0 then
 		return "(no details)"
@@ -41,16 +38,26 @@ local function formatDetails(Details): string
 	table.sort(List)
 	local List1 = {}
 	
-	for _, Value in List do
-		local Str = "%*: %*"
-		local Detail1 = Details[Value]
-		local FormatValueResult = formatValue(Detail1)
-		table.insert(List1, (Str:format(Value, FormatValueResult)))
+	for _, value in List do
+		local v1 = "%*: %*"
+		local Detail = Details[value]
+		local Result1 = nil
+		
+		if type(Detail) == "table" then
+			local Success, Result = pcall(function()
+				-- upvalues: HttpService (upval), Detail (copy)
+				return HttpService:JSONEncode(Detail)
+			end)
+			Result1 = if Success then Result else tostring(Detail)
+		else
+			Result1 = tostring(Detail)
+		end
+		table.insert(List1, (v1:format(value, Result1)))
 	end
 	return table.concat(List1, "\n")
 end
 
-local function sortedOutcomes(List)
+local _ = function(List)
 	local List1 = {}
 	
 	if List ~= nil then
@@ -69,36 +76,37 @@ return function(p1)
 	local List = {}
 	
 	if Transitions ~= nil then
-		for Transition in Transitions do
-			table.insert(List, Transition)
+		for transition in Transitions do
+			table.insert(List, transition)
 		end
 		table.sort(List)
 	end
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: List (copy), p1 (copy), ButtonVariant (upval), ReportFunction (copy)
-		local List1 = {}
-		
-		for i, Value in List do
-			table.insert(List1, {
-				text = `{Value} ({p1.transitions[Value].kind})`,
-				variant = if i == 1 then ButtonVariant.Emphasis else ButtonVariant.Standard,
-				onActivated = function()
-					-- upvalues: ReportFunction (upval), Value (copy)
-					if ReportFunction ~= nil then
-						ReportFunction(Value)
-					end
-				end
-			})
-		end
-		return List1
-	end, { table.concat(List, ","), p1.transitions, ReportFunction })
-	
 	return ReactModule.createElement(Dialog.Root, { size = DialogSize.Medium }, {
 		Title = ReactModule.createElement(Dialog.Title, { text = `Unrenderable node: {p1.nodeType}` }),
 		Content = ReactModule.createElement(Dialog.Content, { LayoutOrder = 2 }, {
 			Details = ReactModule.createElement(Dialog.Text, { LayoutOrder = 1, Text = formatDetails(p1.details) }),
 			NoOutcomes = if #List == 0 then ReactModule.createElement(Dialog.Text, { Text = "(no outcomes declared)", LayoutOrder = 2 }) else nil
 		}),
-		Actions = ReactModule.createElement(Dialog.Actions, { LayoutOrder = 3, actions = UseMemoResult })
+		Actions = ReactModule.createElement(Dialog.Actions, {
+			LayoutOrder = 3,
+			actions = ReactModule.useMemo(function()
+				-- upvalues: List (copy), p1 (copy), ButtonVariant (upval), ReportFunction (copy)
+				local List1 = {}
+				
+				for i, value in List do
+					table.insert(List1, {
+						text = `{value} ({p1.transitions[value].kind})`,
+						variant = if i == 1 then ButtonVariant.Emphasis else ButtonVariant.Standard,
+						onActivated = function()
+							-- upvalues: ReportFunction (upval), value (copy)
+							if ReportFunction ~= nil then
+								ReportFunction(value)
+							end
+						end
+					})
+				end
+				return List1
+			end, { table.concat(List, ","), p1.transitions, ReportFunction })
+		})
 	})
 end

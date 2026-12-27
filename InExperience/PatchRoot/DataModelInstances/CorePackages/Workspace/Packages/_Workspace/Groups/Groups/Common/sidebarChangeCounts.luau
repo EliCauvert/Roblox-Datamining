@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script:FindFirstAncestor("Groups").Parent
+﻿local Parent = script:FindFirstAncestor("Groups").Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local PromiseModule = require(Parent.Promise)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -19,7 +16,7 @@ local Computed = SignalsModule.createComputed(function(p1)
 end)
 local Tbl2 = {}
 
-local function readCount()
+local function _()
 	-- upvalues: DataHydrationModule (copy)
 	return DataHydrationModule.Group.getGroupInfoStore(false).membershipChangeCount(false)
 end
@@ -42,11 +39,10 @@ local function fetchCounted(p1, LoadTimer, p2, p3, Callback)
 end
 
 local function settleWaiters(p1, Promise)
-	local Waiters = p1.waiters
 	p1.waiters = {}
 	
-	for _, Waiter in Waiters do
-		Promise:finally(Waiter)
+	for _, waiter in p1.waiters do
+		Promise:finally(waiter)
 	end
 end
 
@@ -78,44 +74,45 @@ return {
 		local Entry = Tbl2[Key]
 		
 		if not Entry then
-			local Data = {
+			local config = {
 				changeCount = DataHydrationModule.Group.getGroupInfoStore(false).membershipChangeCount(false),
 				promise = PromiseModule.resolve(),
 				refreshes = {},
 				waiters = {},
 				dispose = function() end
 			}
-			Data.dispose = SignalsModule.createEffect(function(p2)
-				-- upvalues: Computed (upval), Data (copy), settleWaiters (upval)
+			config.dispose = SignalsModule.createEffect(function(p2)
+				-- upvalues: Computed (upval), config (copy), settleWaiters (upval)
 				local ComputedResult = Computed(p2)
 				
-				if ComputedResult ~= Data.changeCount then
-					Data.changeCount = ComputedResult
-					Data.promise = Data.refreshes[#Data.refreshes]()
-					settleWaiters(Data, Data.promise)
+				if ComputedResult ~= config.changeCount then
+					config.changeCount = ComputedResult
+					config.promise = config.refreshes[#config.refreshes]()
+					settleWaiters(config, config.promise)
+					
+					return
 				end
 			end)
-			Tbl2[Key] = Data
-			Entry = Data
+			Tbl2[Key] = config
+			Entry = config
 		end
-		local Entry1 = Entry
-		table.insert(Entry1.refreshes, Callback)
+		table.insert(Entry.refreshes, Callback)
 		
 		return function()
-			-- upvalues: Entry1 (copy), Callback (copy), Tbl2 (upval), Key (copy), settleWaiters (upval)
-			local FoundIndex: number? = table.find(Entry1.refreshes, Callback)
+			-- upvalues: Entry (copy), Callback (copy), Tbl2 (upval), Key (copy), settleWaiters (upval)
+			local FoundIndex: number? = table.find(Entry.refreshes, Callback)
 			
 			if FoundIndex then
-				table.remove(Entry1.refreshes, FoundIndex)
+				table.remove(Entry.refreshes, FoundIndex)
 			end
-			if #Entry1.refreshes > 0 then return end
-			Entry1.dispose()
+			if #Entry.refreshes > 0 then return end
+			Entry.dispose()
 			
-			if Tbl2[Key] == Entry1 then
+			if Tbl2[Key] == Entry then
 				Tbl2[Key] = nil
 			end
-			if #Entry1.waiters > 0 then
-				settleWaiters(Entry1, Callback())
+			if #Entry.waiters > 0 then
+				settleWaiters(Entry, Callback())
 			end
 		end
 	end,
@@ -123,16 +120,10 @@ return {
 		-- upvalues: Tbl2 (copy), PromiseModule (copy)
 		local Entry = Tbl2[p2]
 		
-		if not Entry then
-			return Callback()
-		elseif p3 < Entry.changeCount then
-			return Entry.promise
-		else
-			return PromiseModule.new(function(p4)
-				-- upvalues: Entry (copy)
-				table.insert(Entry.waiters, p4)
-			end)
-		end
+		return if Entry then if p3 < Entry.changeCount then Entry.promise else PromiseModule.new(function(p4)
+			-- upvalues: Entry (copy)
+			table.insert(Entry.waiters, p4)
+		end) else Callback()
 	end,
 	getRefreshCount = Signal,
 	markRefreshed = function()
@@ -160,8 +151,8 @@ return {
 	end,
 	resetForTests = function()
 		-- upvalues: Tbl2 (copy), MembershipChangeCountResults (copy), Tbl (copy), Tbl1 (copy), Signal2 (copy)
-		for _, Value in Tbl2 do
-			Value.dispose()
+		for _, value in Tbl2 do
+			value.dispose()
 		end
 		table.clear(Tbl2)
 		table.clear(MembershipChangeCountResults)

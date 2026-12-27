@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -56,6 +53,8 @@ local function renderAmpWizard(p1, Client)
 	
 	if Client then
 		Root:render(ReactModule.createElement(ApolloProvider, { client = Client }, Element))
+		
+		return
 	else
 		Root:render(Element)
 	end
@@ -70,7 +69,7 @@ return {
 				if Callback then
 					local DummyAMPWizardAccessResponseFastString = game:GetFastString("DummyAMPWizardAccessResponse")
 					local DummyAMPWizardActionsTakenJSONFastString = game:GetFastString("DummyAMPWizardActionsTakenJSON")
-					local T = {}
+					local t = {}
 					
 					if not pcall(function()
 						-- upvalues: HttpService (upval), DummyAMPWizardActionsTakenJSONFastString (copy)
@@ -80,8 +79,8 @@ return {
 						
 						return
 					end
-					T = HttpService:JSONDecode(DummyAMPWizardActionsTakenJSONFastString)
-					Callback(DummyAMPWizardAccessResponseFastString, T)
+					t = HttpService:JSONDecode(DummyAMPWizardActionsTakenJSONFastString)
+					Callback(DummyAMPWizardAccessResponseFastString, t)
 				end
 			end)
 			
@@ -119,6 +118,8 @@ return {
 				displayOrder = DisplayOrder,
 				onTopOfCoreBlur = OnTopOfCoreBlur
 			}, Client)
+			
+			return
 		else
 			print("InExpAmpWizardController: OpenAmpWizardContainerInExp called without necessary flags")
 		end

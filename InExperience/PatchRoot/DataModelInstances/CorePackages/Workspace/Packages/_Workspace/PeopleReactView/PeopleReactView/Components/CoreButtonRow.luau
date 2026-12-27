@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
-local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local PeopleServiceModule = require(Parent.PeopleService)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local CoreButtonModule = require(PeopleReactView.Components.Buttons.CoreButton)
 local CoreButtonConfigsModule = require(PeopleReactView.Configs.CoreButtonConfigs)
 local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
@@ -55,6 +51,8 @@ return function(Frame)
 		-- upvalues: UseRefResult1 (copy)
 		if p1 then
 			UseRefResult1.current[p2] = p1
+			
+			return
 		else
 			UseRefResult1.current[p2] = nil
 		end
@@ -78,9 +76,9 @@ return function(Frame)
 		-- upvalues: CoreButtonConfigsModuleResult (copy), UseRefResult1 (copy), UseMemoResult (copy)
 		local List = {}
 		
-		for _, Value in ipairs(CoreButtonConfigsModuleResult) do
-			if Value.shouldShow() then
-				local CurrentEntry = UseRefResult1.current[Value.id]
+		for _, value in ipairs(CoreButtonConfigsModuleResult) do
+			if value.shouldShow() then
+				local CurrentEntry = UseRefResult1.current[value.id]
 				
 				if CurrentEntry then
 					table.insert(List, CurrentEntry)
@@ -99,9 +97,9 @@ return function(Frame)
 			-- upvalues: CoreButtonConfigsModuleResult (copy)
 			local List = {}
 			
-			for _, Value in ipairs(CoreButtonConfigsModuleResult) do
-				if Value.shouldShow() then
-					table.insert(List, Value.id)
+			for _, value in ipairs(CoreButtonConfigsModuleResult) do
+				if value.shouldShow() then
+					table.insert(List, value.id)
 				end
 			end
 			table.sort(List)
@@ -136,29 +134,29 @@ return function(Frame)
 	if #UseMemoResult1 == 0 then
 		return nil
 	end
-	local function getButtonElements()
+	local function _()
 		-- upvalues: UseMemoResult1 (copy)
-		local T = {}
+		local t = {}
 		
-		for i, Value in ipairs(UseMemoResult1) do
-			T["Button" .. i] = Value
+		for i, value in ipairs(UseMemoResult1) do
+			t["Button" .. i] = value
 		end
-		return T
+		return t
 	end
 	
 	local CreateElementFunction = ReactModule.createElement
-	local Data = {
+	local config = {
 		tag = "size-full-0 auto-y row gap-large",
 		LayoutOrder = if GetFFlagAddPeoplePageCardLayoutFunction() then Frame.LayoutOrder else 1,
 		ref = UseResult1
 	}
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
-	for i, Value in ipairs(UseMemoResult1) do
-		T1["Button" .. i] = Value
+	for i, value in ipairs(UseMemoResult1) do
+		t1["Button" .. i] = value
 	end
-	T[1] = T1
+	t[1] = t1
 	
-	return CreateElementFunction(View, Data, T)
+	return CreateElementFunction(View, config, t)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Modules = RobloxGui:WaitForChild("Modules")
 local Settings = Modules:WaitForChild("Settings")
@@ -51,7 +48,7 @@ function Module.CreateLeaveMenuButton(p1, Parent, Frame)
 	return CloseMenuButton
 end
 
-local function listenToViewportChange(Callback: () -> ()) --[[ Line: 71 | Recovered 1 call inlined by the compiler ]]
+local function _(Callback: () -> ())
 	if Callback == nil then return end
 	local Connection = nil
 	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
@@ -74,7 +71,7 @@ local function listenToViewportChange(Callback: () -> ()) --[[ Line: 71 | Recove
 end
 
 function Module:CreateMenuFrame(Frame: Frame)
-	-- upvalues: GuiService (copy), listenToViewportChange (copy)
+	-- upvalues: GuiService (copy)
 	local ContextMenuHolder = self:CreateContextMenuHolder()
 	local Menu = Instance.new("ImageButton")
 	Menu.Name = "Menu"
@@ -101,8 +98,37 @@ function Module:CreateMenuFrame(Frame: Frame)
 	MenuAspectRatio.AspectRatio = Frame.AspectRatio
 	MenuAspectRatio.Parent = Menu
 	
-	local function updateAspectRatioForViewport() --[[ Line: 120 | Recovered 1 call inlined by the compiler ]]
+	local function updateAspectRatioForViewport()
 		-- upvalues: MenuAspectRatio (copy)
+		local ViewportSize = workspace.CurrentCamera.ViewportSize
+		
+		if ViewportSize.x < ViewportSize.y then
+			MenuAspectRatio.DominantAxis = Enum.DominantAxis.Width
+			
+			return
+		else
+			MenuAspectRatio.DominantAxis = Enum.DominantAxis.Height
+		end
+	end
+	
+	if updateAspectRatioForViewport ~= nil then
+		local Connection = nil
+		workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+			-- upvalues: Connection (ref), updateAspectRatioForViewport (copy)
+			local CurrentCamera = workspace.CurrentCamera
+			
+			if Connection then
+				Connection:Disconnect()
+			end
+			Connection = CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateAspectRatioForViewport)
+			updateAspectRatioForViewport()
+		end)
+		local CurrentCamera = workspace.CurrentCamera
+		
+		if Connection then
+			Connection:Disconnect()
+		end
+		Connection = CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(updateAspectRatioForViewport)
 		local ViewportSize = workspace.CurrentCamera.ViewportSize
 		
 		if ViewportSize.x < ViewportSize.y then
@@ -111,9 +137,6 @@ function Module:CreateMenuFrame(Frame: Frame)
 			MenuAspectRatio.DominantAxis = Enum.DominantAxis.Height
 		end
 	end
-	
-	
-	listenToViewportChange(updateAspectRatioForViewport)
 	local MenuSizeConstraint = Instance.new("UISizeConstraint")
 	MenuSizeConstraint.Name = "MenuSizeConstraint"
 	MenuSizeConstraint.MaxSize = Frame.MaxSize
@@ -240,6 +263,8 @@ function Module:RemovePlayerEntry(p3)
 	-- upvalues: NewResult (ref)
 	if NewResult then
 		NewResult:RemovePlayerEntry(p3)
+		
+		return
 	end
 end
 
@@ -255,6 +280,8 @@ function Module:SwitchToPlayerEntry(p3, p4)
 	-- upvalues: NewResult (ref)
 	if NewResult then
 		NewResult:SwitchToPlayerEntry(p3, p4)
+		
+		return
 	end
 end
 
@@ -262,28 +289,26 @@ function Module:OffsetPlayerEntry(p3)
 	-- upvalues: NewResult (ref)
 	if NewResult then
 		NewResult:OffsetPlayerEntry(p3)
+		
+		return
 	end
 end
 
 function Module:GetSelectedPlayer()
 	-- upvalues: NewResult (ref)
-	if NewResult then
-		return NewResult:GetSelectedPlayer()
-	else
-		return nil
-	end
+	return if NewResult then NewResult:GetSelectedPlayer() else nil
 end
 
 function Module.new()
 	-- upvalues: Module (copy), BindableEvent (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.CloseMenuFunc = nil
-	Meta.ContextMenuFrame = nil
-	Meta.LastSetPlayerIcon = nil
-	Meta.PlayerChangedConnection = nil
-	Meta.SelectedPlayerChanged = BindableEvent.Event
+	local self = setmetatable({}, Module)
+	self.CloseMenuFunc = nil
+	self.ContextMenuFrame = nil
+	self.LastSetPlayerIcon = nil
+	self.PlayerChangedConnection = nil
+	self.SelectedPlayerChanged = BindableEvent.Event
 	
-	return Meta
+	return self
 end
 
 return Module.new()

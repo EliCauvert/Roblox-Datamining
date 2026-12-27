@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Components = script.Parent.Parent.Parent.Components
@@ -37,6 +34,8 @@ function MainViewNetwork.init(p1)
 		-- upvalues: p1 (copy)
 		if p1.props.isClientView then
 			p1.props.dispatchClientNetworkUpdateSearchFilter(p2, {})
+			
+			return
 		else
 			p1.props.dispatchServerNetworkUpdateSearchFilter(p2, {})
 		end
@@ -64,7 +63,7 @@ function MainViewNetwork.render(p1)
 	local IsClientView = p1.props.isClientView
 	local UtilTabHeight: number = p1.state.utilTabHeight
 	local ClientSearchTerm = IsClientView and p1.props.clientSearchTerm or p1.props.serverSearchTerm
-	local Data = {
+	local config = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, MainRowPadding)
@@ -86,13 +85,13 @@ function MainViewNetwork.render(p1)
 	
 	if UtilTabHeight > 0 then
 		if IsClientView then
-			Data.ClientNetwork = RoactModule.createElement(ClientNetworkModule, {
+			config.ClientNetwork = RoactModule.createElement(ClientNetworkModule, {
 				layoutOrder = 2,
 				size = UDim2.new(1, 0, 1, -UtilTabHeight),
 				searchTerm = ClientSearchTerm
 			})
 		else
-			Data.ServerNetwork = RoactModule.createElement(ServerNetworkModule, {
+			config.ServerNetwork = RoactModule.createElement(ServerNetworkModule, {
 				layoutOrder = 2,
 				size = UDim2.new(1, 0, 1, -UtilTabHeight),
 				searchTerm = ClientSearchTerm
@@ -104,7 +103,7 @@ function MainViewNetwork.render(p1)
 		LayoutOrder = 3,
 		Size = Size,
 		BackgroundColor3 = ConstantsModule.Color.BaseGray
-	}, Data)
+	}, config)
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(function(p1, _)

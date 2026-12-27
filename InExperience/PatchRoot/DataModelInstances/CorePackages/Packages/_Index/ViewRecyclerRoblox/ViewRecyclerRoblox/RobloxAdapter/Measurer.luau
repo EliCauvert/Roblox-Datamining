@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local AxisMapModule = require(script:FindFirstAncestor("ViewRecyclerRoblox").RobloxAdapter.axisMap)
 
 return {
@@ -12,7 +9,7 @@ return {
 		local GetStateFunction = p1.getState
 		local OnItemMeasuredFunction = p1.onItemMeasured
 		local IsRenderedFunction = p1.isRendered
-		local Connections = {}
+		local Tbl = {}
 		local v1 = nil
 		local v2 = nil
 		local HeartbeatConnections = {}
@@ -37,14 +34,14 @@ return {
 		end
 		
 		local function Callback()
-			-- upvalues: GetStateFunction (copy), HeartbeatConnections (copy), RunService (upval), Connections (copy), publish (copy), Callback (ref)
+			-- upvalues: GetStateFunction (copy), HeartbeatConnections (copy), RunService (upval), Tbl (copy), publish (copy), Callback (ref)
 			local State = GetStateFunction()
 			
 			if State ~= nil and HeartbeatConnections[State] == nil then
 				local HeartbeatConnection = nil
 				HeartbeatConnection = RunService.Heartbeat:Once(function()
-					-- upvalues: Connections (upval), HeartbeatConnection (ref), HeartbeatConnections (upval), State (copy), GetStateFunction (upval), publish (upval), Callback (upval)
-					Connections[HeartbeatConnection] = nil
+					-- upvalues: Tbl (upval), HeartbeatConnection (ref), HeartbeatConnections (upval), State (copy), GetStateFunction (upval), publish (upval), Callback (upval)
+					Tbl[HeartbeatConnection] = nil
 					
 					if HeartbeatConnections[State] == HeartbeatConnection then
 						HeartbeatConnections[State] = nil
@@ -56,8 +53,10 @@ return {
 						Callback()
 					end
 				end)
-				Connections[HeartbeatConnection] = true
+				Tbl[HeartbeatConnection] = true
 				HeartbeatConnections[State] = HeartbeatConnection
+				
+				return
 			end
 		end
 		
@@ -74,22 +73,22 @@ return {
 				end
 			end,
 			getPendingCount = function(): number
-				-- upvalues: Connections (copy)
+				-- upvalues: Tbl (copy)
 				local Count = 0
 				
-				for _ in Connections do
+				for _ in Tbl do
 					Count += 1
 				end
 				return Count
 			end,
 			disconnect = function()
-				-- upvalues: Connection (copy), Connections (copy), HeartbeatConnections (copy)
+				-- upvalues: Connection (copy), Tbl (copy), HeartbeatConnections (copy)
 				Connection:Disconnect()
 				
-				for Connection1 in Connections do
+				for Connection1 in Tbl do
 					Connection1:Disconnect()
 				end
-				table.clear(Connections)
+				table.clear(Tbl)
 				table.clear(HeartbeatConnections)
 			end
 		}

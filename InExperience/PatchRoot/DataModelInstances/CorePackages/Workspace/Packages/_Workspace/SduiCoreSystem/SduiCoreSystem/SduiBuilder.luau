@@ -1,23 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local CryoModule = require(Parent.Cryo)
 local TutilsModule = require(Parent.tutils)
 local SduiBuilderProcessingPhase = require(SduiCoreSystem.SduiBuilderTypes).SduiBuilderProcessingPhase
 local _ = require(SduiCoreSystem.SduiComponentType)
-local SduiConfigTypesModule = require(SduiCoreSystem.SduiConfigTypes)
 local SduiErrorType = require(SduiCoreSystem.SduiErrors).SduiErrorType
 local ParsePropsModule = require(SduiCoreSystem.parseProps)
 local ValidateInterfaceModule = require(SduiCoreSystem.validateInterface)
-local UiComponentInterface = SduiConfigTypesModule.UiComponentInterface
+local UiComponentInterface = require(SduiCoreSystem.SduiConfigTypes).UiComponentInterface
 local SduiCompatModule = require(Parent.SduiCompat)
 local MapServerBindingPropsFunction = SduiCompatModule.mapServerBindingProps
 local ServerBindingPropMap = SduiCompatModule.ServerBindingPropMap
 local SduiUsageRecorderModule = require(SduiCoreSystem.Analytics.SduiUsageRecorder)
 local RecordV1ComponentUsageModule = require(SduiCoreSystem.Analytics.recordV1ComponentUsage)
-local T = {}
+local t = {}
 
 return {
 	getComponentType = function(p1, p2)
@@ -27,11 +23,11 @@ return {
 		return p1.componentType
 	end,
 	buildAnalyticsContext = function(p1, p2, p3)
-		-- upvalues: T (copy), CryoModule (copy)
-		local p4 = p2 or T
-		local AnalyticsData = p1.analyticsData or T
-		local JoinResult = CryoModule.Dictionary.join(p4.ancestorAnalyticsData or T, p4.analyticsData or T)
-		local GetCollectionData = p4.getCollectionData
+		-- upvalues: t (copy), CryoModule (copy)
+		local P3 = p2 or t
+		local AnalyticsData = p1.analyticsData or t
+		local JoinResult = CryoModule.Dictionary.join(P3.ancestorAnalyticsData or t, P3.analyticsData or t)
+		local GetCollectionData = P3.getCollectionData
 		
 		if p3 then
 			AnalyticsData = CryoModule.Dictionary.join(AnalyticsData, p3)
@@ -72,9 +68,9 @@ return {
 			
 			if Props and Props.itemTemplateKey then
 				if Props.items then
-					for _, Item in Props.items do
-						if Item.templateKey == nil then
-							Item.templateKey = Props.itemTemplateKey
+					for _, item in Props.items do
+						if item.templateKey == nil then
+							item.templateKey = Props.itemTemplateKey
 						end
 					end
 				elseif Props.item and Props.item.templateKey == nil then
@@ -112,8 +108,8 @@ return {
 			local MapServerBindingPropsResult, MapServerBindingPropsResult2 = MapServerBindingPropsFunction(DeepCopyResult.props, ServerBindingPropMap)
 			
 			if MapServerBindingPropsResult then
-				for i1, Value1 in MapServerBindingPropsResult do
-					DeepCopyResult.props[i1] = Value1
+				for i1, value1 in MapServerBindingPropsResult do
+					DeepCopyResult.props[i1] = value1
 				end
 			end
 			if MapServerBindingPropsResult2 then
@@ -133,12 +129,12 @@ return {
 			ParsePropsModule(ComponentType, DeepCopyResult.props, Name, p2, p3, nil, SduiBuilderProcessingPhase.Eager)
 		end
 		if DeepCopyResult.conditionalProps then
-			for _, ConditionalProp in DeepCopyResult.conditionalProps do
-				local MapServerBindingPropsResult1, MapServerBindingPropsResult2_1 = MapServerBindingPropsFunction(ConditionalProp.propOverrides, ServerBindingPropMap)
+			for _, conditionalProp in DeepCopyResult.conditionalProps do
+				local MapServerBindingPropsResult1, MapServerBindingPropsResult2_1 = MapServerBindingPropsFunction(conditionalProp.propOverrides, ServerBindingPropMap)
 				
 				if MapServerBindingPropsResult1 then
-					for i, Value in MapServerBindingPropsResult1 do
-						ConditionalProp.propOverrides[i] = Value
+					for i, value in MapServerBindingPropsResult1 do
+						conditionalProp.propOverrides[i] = value
 					end
 				end
 				if MapServerBindingPropsResult2_1 then
@@ -148,7 +144,7 @@ return {
 						message = `Unmapped PascalCase conditional props detected: {table.concat(MapServerBindingPropsResult2_1, ", ")}. These props will not reach the camelCase component.`
 					}, p2.appPage)
 				end
-				ParsePropsModule(ComponentType, ConditionalProp.propOverrides, Name, p2, p3, nil, SduiBuilderProcessingPhase.Eager)
+				ParsePropsModule(ComponentType, conditionalProp.propOverrides, Name, p2, p3, nil, SduiBuilderProcessingPhase.Eager)
 			end
 		end
 		local PropInterface = p2.componentDefinitions:getPropInterface(ComponentType)

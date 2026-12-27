@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local ReactModule = require(game:GetService("CorePackages").Packages.React)
+﻿local ReactModule = require(game:GetService("CorePackages").Packages.React)
 local TooltipContextModule = require(script.Parent.TooltipContext)
 
 function TooltipProvider(p1)
@@ -30,9 +27,9 @@ function TooltipProvider(p1)
 		end
 		local v1 = nil
 		
-		for _, Value in pairs(UseRefResult3.current) do
-			if Value.id == Id then
-				v1 = Value
+		for _, value in pairs(UseRefResult3.current) do
+			if value.id == Id then
+				v1 = value
 				break
 			end
 		end
@@ -45,32 +42,34 @@ function TooltipProvider(p1)
 		if UseRefResult.current or UseRefResult1.current then return end
 		local List = {}
 		
-		for _, Value in pairs(UseRefResult3.current) do
-			table.insert(List, Value)
+		for _, value in pairs(UseRefResult3.current) do
+			table.insert(List, value)
 		end
 		table.sort(List, function(A, B): boolean
 			return B.priority < A.priority
 		end)
-		local Item = List[1]
+		local Entry = List[1]
 		
-		if Item then
-			UseRefResult1.current = Item
-			task.delay(Item.showDelay / 1000, function()
-				-- upvalues: UseResult (upval), Item (copy), UseResult1 (upval), UseRefResult2 (upval)
-				UseResult(Item)
-				task.delay(Item.dismissDelay / 1000, function()
-					-- upvalues: UseResult1 (upval), Item (upval), UseRefResult2 (upval)
-					UseResult1(Item.id)
+		if Entry then
+			UseRefResult1.current = Entry
+			task.delay(Entry.showDelay / 1000, function()
+				-- upvalues: UseResult (upval), Entry (copy), UseResult1 (upval), UseRefResult2 (upval)
+				UseResult(Entry)
+				task.delay(Entry.dismissDelay / 1000, function()
+					-- upvalues: UseResult1 (upval), Entry (upval), UseRefResult2 (upval)
+					UseResult1(Entry.id)
 					
 					if UseRefResult2.current then
 						UseRefResult2.current()
 					end
 				end)
 			end)
+			
+			return
 		end
 	end, { UseStateResult })
 	
-	local function v10() --[[ Line: 108 | Recovered 3 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: UseRefResult2 (copy)
 		if UseRefResult2.current then
 			UseRefResult2.current()
@@ -79,10 +78,10 @@ function TooltipProvider(p1)
 	
 	return ReactModule.createElement(TooltipContextModule.Provider, {
 		value = ReactModule.useMemo(function()
-			-- upvalues: UseRefResult3 (copy), UseRefResult2 (copy), UseResult1 (copy), UseStateResult (copy), v10 (copy)
+			-- upvalues: UseRefResult3 (copy), UseRefResult2 (copy), UseResult1 (copy), UseStateResult (copy)
 			return {
 				registerTooltip = function(Id, Priority, ShowDelay, DismissDelay)
-					-- upvalues: UseRefResult3 (upval), UseRefResult2 (upval), v10 (upval)
+					-- upvalues: UseRefResult3 (upval), UseRefResult2 (upval)
 					if not UseRefResult3.current[Priority] then
 						table.insert(UseRefResult3.current, Priority, {
 							id = Id,
@@ -90,18 +89,27 @@ function TooltipProvider(p1)
 							showDelay = ShowDelay,
 							dismissDelay = DismissDelay
 						})
-						v10()
+						
+						if UseRefResult2.current then
+							UseRefResult2.current()
+						end
 					end
 				end,
 				unregisterTooltip = function(p2)
-					-- upvalues: UseResult1 (upval), UseRefResult2 (upval), v10 (upval)
+					-- upvalues: UseResult1 (upval), UseRefResult2 (upval)
 					UseResult1(p2)
-					v10()
+					
+					if UseRefResult2.current then
+						UseRefResult2.current()
+					end
 				end,
 				dismissTooltip = function(p2, _)
-					-- upvalues: UseResult1 (upval), UseRefResult2 (upval), v10 (upval)
+					-- upvalues: UseResult1 (upval), UseRefResult2 (upval)
 					UseResult1(p2)
-					v10()
+					
+					if UseRefResult2.current then
+						UseRefResult2.current()
+					end
 				end,
 				isCurrentTooltip = function(Id): boolean
 					-- upvalues: UseStateResult (upval)

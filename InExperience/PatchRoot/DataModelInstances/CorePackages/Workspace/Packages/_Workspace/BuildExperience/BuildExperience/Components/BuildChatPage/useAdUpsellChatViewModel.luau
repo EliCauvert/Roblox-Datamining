@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.9ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -56,11 +53,7 @@ return function(p1)
 		end
 		UseStateResult2_1(function(p3)
 			-- upvalues: FFlagEnablePaidAdsModule (upval), UseCreateAdCampaignModuleResult (upval), AdCampaignEligibilityUtilsModule (upval), p2 (copy)
-			if FFlagEnablePaidAdsModule and UseCreateAdCampaignModuleResult.hasCreateError and p3 ~= nil then
-				return p3
-			else
-				return AdCampaignEligibilityUtilsModule.campaignSheetTerms(p2, DateTime.now().UnixTimestampMillis)
-			end
+			return if FFlagEnablePaidAdsModule and UseCreateAdCampaignModuleResult.hasCreateError and p3 ~= nil then p3 else AdCampaignEligibilityUtilsModule.campaignSheetTerms(p2, DateTime.now().UnixTimestampMillis)
 		end)
 		UseStateResult2(true)
 	end, {
@@ -113,6 +106,7 @@ return function(p1)
 				UseRefResult3.current = nil
 				UseStateResult2_3(false)
 			end
+			return
 		elseif UseStateResult4 and UseGetAdCampaignEligibilityModuleResult2 == "Ready" and UseGetAdCampaignEligibilityModuleResult ~= nil and FreeCreditsRemainingResult ~= UseRefResult2.current then
 			UseRefResult2.current = nil
 			UseStateResult2_3(false)
@@ -136,13 +130,12 @@ return function(p1)
 	local UseRefResult4 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult4 (copy), IsCreatePending (copy), UseRefResult1 (copy), UseAdsCampaignDeepLinkModuleResult (ref), p1 (copy), UseCreateAdCampaignModuleResult (copy), AdUpsellEventStoreModule (copy), UseStateResult2_3 (copy), FFlagEnablePaidAdsModule (upval), UseRefResult3 (copy), UseRefResult2 (copy), UseStateResult2 (copy), UseStateResult2_2 (copy)
-		local Current = UseRefResult4.current
 		UseRefResult4.current = IsCreatePending
 		
-		if Current and not IsCreatePending then
-			local Current1 = UseRefResult1.current
+		if UseRefResult4.current and not IsCreatePending then
+			local Current = UseRefResult1.current
 			UseRefResult1.current = nil
-			local IsSessionIdMatch = if UseAdsCampaignDeepLinkModuleResult == nil then Current1 ~= nil and (Current1.universeId == p1.universeId and Current1.sessionId == p1.sessionId) else UseAdsCampaignDeepLinkModuleResult.finishCreate()
+			local IsSessionIdMatch = if UseAdsCampaignDeepLinkModuleResult == nil then Current ~= nil and (Current.universeId == p1.universeId and Current.sessionId == p1.sessionId) else UseAdsCampaignDeepLinkModuleResult.finishCreate()
 			
 			if not UseCreateAdCampaignModuleResult.hasCreateError and IsSessionIdMatch then
 				if p1.universeId ~= nil then
@@ -188,6 +181,8 @@ return function(p1)
 		-- upvalues: p1 (copy), FFlagBuildAdUpsellPinnedModule (upval), UseMemoResult1 (copy), UseMemoResult11 (copy), AdUpsellEventStoreModule (copy)
 		if p1.universeId ~= nil and p1.sessionId ~= nil and (FFlagBuildAdUpsellPinnedModule or UseMemoResult1 ~= nil) and (UseMemoResult11 ~= nil and UseMemoResult11.pendingMilestoneCount ~= 0) then
 			AdUpsellEventStoreModule.attachPendingMilestones(p1.universeId, p1.sessionId, if FFlagBuildAdUpsellPinnedModule then nil else UseMemoResult1)
+			
+			return
 		end
 	end, {
 		AdUpsellEventStoreModule,
@@ -196,7 +191,7 @@ return function(p1)
 		UseMemoResult1,
 		if UseMemoResult11 == nil then 0 else UseMemoResult11.pendingMilestoneCount or 0
 	})
-	local AdUpsellCards = {}
+	local List = {}
 	local AdUpsellCongratsAnchorIndex = nil
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: AdUpsellPublishUtilsModule (upval), p1 (copy)
@@ -211,12 +206,12 @@ return function(p1)
 			UseRefResult.current = nil
 		end
 		if not p1.isHistoryExhausted or Text == nil or UseRefResult.current == Text then return end
-		local T = {}
+		local t = {}
 		
 		for i in UseMemoResult2 do
-			T[i] = true
+			t[i] = true
 		end
-		if AdUpsellEventStoreModule.pruneAnchors(p1.universeId, p1.sessionId, T) then
+		if AdUpsellEventStoreModule.pruneAnchors(p1.universeId, p1.sessionId, t) then
 			UseRefResult.current = Text
 		end
 	end, {
@@ -225,38 +220,40 @@ return function(p1)
 	})
 	
 	if UseMemoResult11 ~= nil and UseMemoResult11.isAvailable and NoUseStateResult4 then
-		for _, Anchor in UseMemoResult11.anchors do
+		for _, anchor in UseMemoResult11.anchors do
 			if FFlagBuildAdUpsellPinnedModule then
-				table.insert(AdUpsellCards, {
-					id = Anchor.id,
-					order = Anchor.order,
-					isImpressed = Anchor.impressed
+				table.insert(List, {
+					id = anchor.id,
+					order = anchor.order,
+					isImpressed = anchor.impressed
 				})
-				local TransientCongratsMessageKey = AdUpsellEventStoreModule.getTransientCongratsMessageKey(Anchor.id)
+				local TransientCongratsMessageKey = AdUpsellEventStoreModule.getTransientCongratsMessageKey(anchor.id)
 				
 				if TransientCongratsMessageKey ~= nil then
 					AdUpsellCongratsAnchorIndex = UseMemoResult2[TransientCongratsMessageKey]
 				end
 			else
-				local AfterMessageKey = Anchor.afterMessageKey
+				local AfterMessageKey = anchor.afterMessageKey
+				local NoAfterMessageKey = AfterMessageKey == nil
+				local UseMemoResultEntry = nil
 				
-				if AfterMessageKey ~= nil then
-					local UseMemoResultEntry = UseMemoResult2[AfterMessageKey]
-					
-					if UseMemoResultEntry ~= nil then
-						table.insert(AdUpsellCards, {
-							id = Anchor.id,
-							order = Anchor.order,
-							anchorIndex = UseMemoResultEntry,
-							isImpressed = Anchor.impressed
-						})
-					end
+				if not NoAfterMessageKey then
+					UseMemoResultEntry = UseMemoResult2[AfterMessageKey]
+					NoAfterMessageKey = UseMemoResultEntry == nil
+				end
+				if not NoAfterMessageKey then
+					table.insert(List, {
+						id = anchor.id,
+						order = anchor.order,
+						anchorIndex = UseMemoResultEntry,
+						isImpressed = anchor.impressed
+					})
 				end
 			end
 		end
 	end
 	return {
-		adUpsellCards = AdUpsellCards,
+		adUpsellCards = List,
 		adUpsellCongratsAnchorIndex = AdUpsellCongratsAnchorIndex,
 		adUpsellFreePromotionsRemaining = FreeCreditsRemainingResult,
 		isAdUpsellCreatePending = IsCreatePending,
@@ -299,6 +296,8 @@ return function(p1)
 					universeId = p1.universeId,
 					conversationId = p1.sessionId
 				})
+				
+				return
 			end
 		end, {
 			AdUpsellEventStoreModule,
@@ -342,15 +341,15 @@ return function(p1)
 		onAdCampaignSheetCreate = ReactModule.useCallback(function(p2)
 			-- upvalues: FFlagBuildAdUpsellModule (upval), UseAdsCampaignDeepLinkModuleResult (ref), p1 (copy), SendBuildExperienceEventModule (upval), UseRefResult1 (copy), UseRefResult2 (copy), FreeCreditsRemainingResult (copy), FFlagEnablePaidAdsModule (upval), UseRefResult3 (copy), UseGetAdCampaignEligibilityModuleResult (copy), UseCreateAdCampaignModuleResult (copy)
 			local PresentedRequestId = if FFlagBuildAdUpsellModule then UseAdsCampaignDeepLinkModuleResult.getPresentedRequestId() else nil
-			local Data = {
+			local config = {
 				universeId = p1.universeId,
 				conversationId = p1.sessionId
 			}
 			
 			if PresentedRequestId == nil then
-				SendBuildExperienceEventModule("AD_UPSELL_CREATE_CONFIRM_CLICK", Data)
+				SendBuildExperienceEventModule("AD_UPSELL_CREATE_CONFIRM_CLICK", config)
 			else
-				SendBuildExperienceEventModule("AD_CAMPAIGN_DEEP_LINK_CONFIRM_CLICK", Data, { requestId = PresentedRequestId })
+				SendBuildExperienceEventModule("AD_CAMPAIGN_DEEP_LINK_CONFIRM_CLICK", config, { requestId = PresentedRequestId })
 			end
 			if UseAdsCampaignDeepLinkModuleResult == nil then
 				UseRefResult1.current = { universeId = p1.universeId, sessionId = p1.sessionId }

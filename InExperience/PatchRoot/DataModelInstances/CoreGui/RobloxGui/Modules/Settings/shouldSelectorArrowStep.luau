@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local FFlagSettingsSelectorStepOnPressOnlyModule = require(script.Parent.Flags.FFlagSettingsSelectorStepOnPressOnly)
+﻿local FFlagSettingsSelectorStepOnPressOnlyModule = require(script.Parent.Flags.FFlagSettingsSelectorStepOnPressOnly)
 
 return function(UserInputType, p1, p2)
 	-- upvalues: FFlagSettingsSelectorStepOnPressOnlyModule (copy)

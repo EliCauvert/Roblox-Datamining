@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Config = {
+﻿local config = {
 	title = "Feature.InExperienceShop.GenericTransactionErrorTitle",
 	body = "Feature.InExperienceShop.GenericTransactionErrorBody"
 }
-local GamePassConfig = {
+local config1 = {
 	ActiveFreeTrialExists = {
 		title = "Feature.InExperienceShop.Description.ActiveFreeTrialExistsTitle",
 		body = "Feature.InExperienceShop.Description.ActiveFreeTrialExistsBody"
@@ -33,6 +30,6 @@ local GamePassConfig = {
 }
 
 return function(p1)
-	-- upvalues: Config (copy), GamePassConfig (copy)
-	return if p1 == nil then Config else GamePassConfig[p1] or Config
+	-- upvalues: config (copy), config1 (copy)
+	return if p1 == nil then config else config1[p1] or config
 end

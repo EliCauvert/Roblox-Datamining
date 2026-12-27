@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local PlayerListContextMenuTelemetryThrottleHundredthsPercent = game:DefineFastInt("PlayerListContextMenuTelemetryThrottleHundredthsPercent", 10000)
 local _ = require(script.Parent.PlayerListContextMenuTelemetryAction)
 local LastUpdated = { 2026, 8, 4 }
-local Data = {
+local config = {
 	eventName = "coreui_playerlist_context_menu_action",
 	description = "Fired when the PlayerList contextual menu is opened, closed, or an action row is activated.",
 	backends = { "EventIngest" },
 	throttlingPercentage = PlayerListContextMenuTelemetryThrottleHundredthsPercent,
 	lastUpdated = LastUpdated
 }
-local Data1 = {
+local config1 = {
 	eventName = "coreui_playerlist_context_menu_action",
 	description = "Counter for PlayerList contextual menu open / close / action activations.",
 	backends = { "RobloxTelemetryCounter" },
@@ -22,7 +19,7 @@ local Data1 = {
 
 return {
 	logAction = function(Action, p1)
-		-- upvalues: TelemetryService (ref), Data (copy), Data1 (copy)
+		-- upvalues: TelemetryService (ref), config (copy), config1 (copy)
 		local StandardizedFields = {
 			Enum.TelemetryStandardizedField.AddPlaceId,
 			Enum.TelemetryStandardizedField.AddUniverseId,
@@ -39,12 +36,12 @@ return {
 				CustomFields.friend_status = p1.friendStatus
 			end
 		end
-		local Data2 = {
+		local config2 = {
 			standardizedFields = StandardizedFields,
 			customFields = CustomFields
 		}
-		TelemetryService:LogEvent(Data, Data2)
-		TelemetryService:LogCounter(Data1, Data2, 1)
+		TelemetryService:LogEvent(config, config2)
+		TelemetryService:LogCounter(config1, config2, 1)
 	end,
 	_setServicesForTesting = function(p1)
 		-- upvalues: TelemetryService (ref)

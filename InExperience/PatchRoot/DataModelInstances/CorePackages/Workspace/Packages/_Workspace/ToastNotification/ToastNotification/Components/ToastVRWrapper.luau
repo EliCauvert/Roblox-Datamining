@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -26,24 +23,16 @@ return function(p1)
 		PositionLockedPanelName = UseRefResult.current
 	end
 	local Y = if PositionLockedPanelName then PositionLockedPanelName.Size.Y else 2.45
-	local Data = {
-		panelName = "ToastNotifications",
-		partSize = VRConstants.ToastSize,
-		offset = CFrame.lookAt(VRConstants.ToastPosition, VRConstants.DefaultCameraPosition),
-		virtualScreenSize = VRConstants.ToastResolution,
-		curvature = VRConstants.ToastCurvature,
-		hidden = not IsToastOpen
-	}
 	
-	if IsCoreScript then
-		Data = {
+	return ReactModule.createElement(ReactModule.Fragment, nil, {
+		ReactModule.createElement(Panel3D, if IsCoreScript then {
 			panelName = "ToastNotifications",
 			lerp = false,
 			tilt = 0,
 			faceCamera = true,
 			curvature = 0,
 			alwaysOnTop = true,
-			partSize = if RepositionInExperienceVRToasts then Vector3.new(1, 0.5, 0) else Vector3.new(1.2000000476837158, 0.6000000238418579, 0),
+			partSize = if RepositionInExperienceVRToasts then vector.create(1, 0.5, 0) else vector.create(1.2000000476837158, 0.6000000238418579, 0),
 			virtualScreenSize = Vector2.new(300, 150),
 			anchoring = Constants.AnchoringTypes.Head,
 			parent = GuiService.CoreGuiFolder,
@@ -52,18 +41,17 @@ return function(p1)
 				-- upvalues: PositionLockedPanelName (ref), RepositionInExperienceVRToasts (upval), Y (copy)
 				return if PositionLockedPanelName then if RepositionInExperienceVRToasts then PositionLockedPanelName.CFrame * CFrame.new(0, Y * -0.53, Y * -0.15) * CFrame.Angles(0.25, 0, 0) else PositionLockedPanelName.CFrame * CFrame.new(0, Y * -0.45, Y * -0.15) * CFrame.Angles(0.2, 0, 0) else p2.panelCFrame
 			end, { PositionLockedPanelName, Y })
-		}
-	end
-	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: PositionLockedPanelName (ref)
-		return if PositionLockedPanelName then PositionLockedPanelName.CFrame * CFrame.new(0, 0, -0.1) else p2.panelCFrame
-	end, { PositionLockedPanelName })
-	
-	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		ReactModule.createElement(Panel3D, Data, { Toast = ToastComponent }),
+		} else {
+			panelName = "ToastNotifications",
+			partSize = VRConstants.ToastSize,
+			offset = CFrame.lookAt(VRConstants.ToastPosition, VRConstants.DefaultCameraPosition),
+			virtualScreenSize = VRConstants.ToastResolution,
+			curvature = VRConstants.ToastCurvature,
+			hidden = not IsToastOpen
+		}, { Toast = ToastComponent }),
 		ReactModule.createElement(Panel3D, {
 			panelName = "ConfirmationModal",
-			partSize = Vector3.new(3, 3, 0),
+			partSize = vector.create(3, 3, 0),
 			lerp = false,
 			tilt = 0,
 			faceCamera = true,
@@ -73,7 +61,10 @@ return function(p1)
 			anchoring = Constants.AnchoringTypes.Head,
 			parent = GuiService.CoreGuiFolder,
 			hidden = not IsConfirmModalOpen,
-			tiltCallback = UseResult
+			tiltCallback = ReactModule.useCallback(function(p2)
+				-- upvalues: PositionLockedPanelName (ref)
+				return if PositionLockedPanelName then PositionLockedPanelName.CFrame * CFrame.new(0, 0, -0.1) else p2.panelCFrame
+			end, { PositionLockedPanelName })
 		}, { DeeplinkConfirmationModal = ConfirmationModalComponent })
 	})
 end

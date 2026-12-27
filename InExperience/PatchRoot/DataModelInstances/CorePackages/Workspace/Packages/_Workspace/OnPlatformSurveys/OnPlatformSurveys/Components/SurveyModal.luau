@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
+﻿local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
 local Parent = OnPlatformSurveys.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -28,8 +25,7 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(Frame.AbsoluteSize.Y)
 	end, {})
-	local UseScaledValueResult = UseScaledValueFunction(116)
-	local NewUseScaledValueResult = (if p1.children then UseStateResult else 0) + UseScaledValueResult + (if p1.footer then UseStateResult1 else 0)
+	local NewUseScaledValueResult = (if p1.children then UseStateResult else 0) + UseScaledValueFunction(116) + (if p1.footer then UseStateResult1 else 0)
 	
 	return ReactModule.createElement(Sheet.Root, {
 		preferCenterSheet = true,

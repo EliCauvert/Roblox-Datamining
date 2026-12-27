@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local ReactModule = require(AvatarExperienceCatalog.Parent.React)
 local _ = require(AvatarExperienceCatalog.Api.GetMarketplaceOffersBanner.MarketplaceOffersBannerTypes)
 local _ = require(AvatarExperienceCatalog.Stores.createCatalogOffersBannerStore)
@@ -14,6 +11,8 @@ return function(p1, p2)
 		if p2 == nil then return end
 		if CatalogOffersBannerAppStorageModule.shouldHydrateDismissed(p2) then
 			p1.setDismissed(true)
+			
+			return
 		else
 			p1.setDismissed(false)
 		end

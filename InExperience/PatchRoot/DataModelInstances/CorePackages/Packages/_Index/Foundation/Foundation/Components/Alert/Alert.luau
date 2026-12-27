@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -34,45 +31,44 @@ local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local UseAlertVariantsModule = require(script.Parent.useAlertVariants)
 local IconVariant = BuilderIconsModule.IconVariant
-local Data = {
+local config = {
 	testId = "--foundation-alert",
 	variant = AlertVariantModule.Feedback,
 	severity = AlertSeverityModule.Info
 }
-local Map = {
+local config1 = {
 	[AlertVariantModule.Standard] = AlertVariantModule.Feedback,
 	[AlertVariantModule.Emphasis] = AlertVariantModule.Feedback
 }
 local Width = BreakpointConfigModule.widths[BreakpointModule.XSmall]
 
-local function getTrailingLabels(Link, Actions) --[[ Line: 106 | Recovered 1 call inlined by the compiler ]]
-	return if Link then Link.text elseif Actions then `{Actions.primary.text}|{if Actions.secondary then Actions.secondary.text else ""}` else ""
+local function _(p1, p2)
+	return if p1 then p1.text elseif p2 then `{p2.primary.text}|{if p2.secondary then p2.secondary.text else ""}` else ""
 end
 
 local function WrappingRichText(Frame)
 	-- upvalues: ReactModule (copy), TextModule (copy), ViewModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local AlertWidth = Frame.alertWidth
-	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: AlertWidth (copy), UseStateResult2 (copy)
-		local X = Frame.AbsoluteSize.X
-		
-		if AlertWidth <= 0 or X <= AlertWidth then
-			UseStateResult2(X)
-		end
-	end, { AlertWidth })
 	
 	return ReactModule.createElement(ViewModule, {
 		tag = Frame.slot.tag,
 		LayoutOrder = Frame.LayoutOrder,
-		onAbsoluteSizeChanged = UseResult
+		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+			-- upvalues: AlertWidth (copy), UseStateResult2 (copy)
+			local X = Frame.AbsoluteSize.X
+			
+			if AlertWidth <= 0 or X <= AlertWidth then
+				UseStateResult2(X)
+			end
+		end, { AlertWidth })
 	}, {
 		[`Label-{math.floor(UseStateResult)}`] = ReactModule.createElement(TextModule, {
 			RichText = true,
 			Text = Frame.text,
 			tag = { ["size-full-0"] = true, [Frame.slot.tag] = true },
 			padding = Frame.slot.padding,
-			sizeConstraint = if UseStateResult > 0 then { MaxSize = Vector2.new(UseStateResult, math.huge) } else nil,
+			sizeConstraint = if UseStateResult > 0 then { MaxSize = Vector2.new(UseStateResult, 1e999) } else nil,
 			stateLayer = Frame.stateLayer,
 			onActivated = Frame.onActivated,
 			testId = Frame.testId
@@ -80,11 +76,11 @@ local function WrappingRichText(Frame)
 	})
 end
 
-return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), Map (copy), ReactModule (copy), Width (copy), UseAlertVariantsModule (copy), ButtonVariantModule (copy), AlertConstantsModule (copy), IconVariant (copy), AlertSeverityModule (copy), IsBuilderIconModule (copy), IconModule (copy), IconSizeModule (copy), ViewModule (copy), WrappingRichText (copy), TextModule (copy), FlagsModule (copy), LinkModule (copy), TextOverflowModule (copy), EscapeRichTextModule (copy), StateLayerAffordanceModule (copy), ButtonGroupModule (copy), InputSizeModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), WithCommonPropsModule (copy), AlertVariantModule (copy), getTrailingLabels (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+return ReactModule.memo(ReactModule.forwardRef(function(p3, Ref)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), config1 (copy), ReactModule (copy), Width (copy), UseAlertVariantsModule (copy), ButtonVariantModule (copy), AlertConstantsModule (copy), IconVariant (copy), AlertSeverityModule (copy), IsBuilderIconModule (copy), IconModule (copy), IconSizeModule (copy), ViewModule (copy), WrappingRichText (copy), TextModule (copy), FlagsModule (copy), LinkModule (copy), TextOverflowModule (copy), EscapeRichTextModule (copy), StateLayerAffordanceModule (copy), ButtonGroupModule (copy), InputSizeModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), WithCommonPropsModule (copy), AlertVariantModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p3, config)
 	local UseTokensModuleResult = UseTokensModule()
-	local Entry = Map[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant
+	local Entry = config1[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.zero)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseStateResult2 (copy), WithDefaultsModuleResult (copy)
@@ -101,7 +97,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	end, {})
 	local Link = WithDefaultsModuleResult.link
 	local Actions = WithDefaultsModuleResult.actions
-	local TrailingLabels = getTrailingLabels(Link, Actions)
+	local Text = if Link then Link.text elseif Actions then `{Actions.primary.text}|{if Actions.secondary then Actions.secondary.text else ""}` else ""
 	local UseRefResult = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), UseStateResult2_1 (copy)
@@ -109,7 +105,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			UseStateResult2_1(0)
 		end
 		UseRefResult.current = true
-	end, { TrailingLabels })
+	end, { Text })
 	local ScaledX = UseStateResult.X * 0.3
 	local IsXBelow: boolean = UseStateResult.X > 0 and UseStateResult.X <= Width or ScaledX > 0 and ScaledX < UseStateResult1
 	local UseAlertVariantsModuleResult = UseAlertVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.severity, Entry, IsXBelow)
@@ -135,7 +131,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end
 		return List
 	end, { WithDefaultsModuleResult.actions })
-	local SeverityToIconEntry = AlertConstantsModule.SEVERITY_TO_ICON[WithDefaultsModuleResult.severity]
+	local SEVERITYTOICONEntry = AlertConstantsModule.SEVERITY_TO_ICON[WithDefaultsModuleResult.severity]
 	local Filled = IconVariant.Filled
 	local IconBackplate = UseAlertVariantsModuleResult.iconBackplate
 	local Icon = WithDefaultsModuleResult.icon
@@ -144,7 +140,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		local Icon1 = if typeof(Icon) == "string" then Icon else Icon.name
 		
 		if IsBuilderIconModule(Icon1) then
-			SeverityToIconEntry = Icon1
+			SEVERITYTOICONEntry = Icon1
 			Filled = if typeof(Icon) == "table" and Icon.variant then Icon.variant else IconVariant.Filled
 			IconBackplate = nil
 		end
@@ -152,7 +148,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local Element = ReactModule.createElement(IconModule, {
 		LayoutOrder = 2,
 		ZIndex = 2,
-		name = SeverityToIconEntry,
+		name = SEVERITYTOICONEntry,
 		size = IconSizeModule.Medium,
 		variant = Filled,
 		style = UseAlertVariantsModuleResult.icon.style,
@@ -244,7 +240,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		variant = CloseAffordanceVariantModule.Utility,
 		testId = `{WithDefaultsModuleResult.testId}--close`
 	}) else nil
-	local Data1 = if IsXBelow then {
+	local Config = if IsXBelow then {
 		Icon = Element1,
 		Stack = ReactModule.createElement(ViewModule, {
 			LayoutOrder = 2,
@@ -275,12 +271,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		Main = ReactModule.createElement(ViewModule, {
 			LayoutOrder = 2,
 			tag = UseAlertVariantsModuleResult.main.tag
-		}, Data1),
+		}, Config),
 		BottomBorder = ReactModule.createElement(ViewModule, {
 			LayoutOrder = 3,
 			Size = UseAlertVariantsModuleResult.border.Size,
 			backgroundStyle = UseAlertVariantsModuleResult.border.backgroundStyle,
 			testId = `{WithDefaultsModuleResult.testId}--bottom-border`
 		})
-	} else Data1)
+	} else Config)
 end))

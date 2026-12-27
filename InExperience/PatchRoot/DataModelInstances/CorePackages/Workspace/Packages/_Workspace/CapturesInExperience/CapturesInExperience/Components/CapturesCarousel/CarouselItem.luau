@@ -1,17 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
-local AppCommonLibModule = require(Parent1.AppCommonLib)
 local CapturesCommonModule = require(Parent1.CapturesCommon)
 local ReactModule = require(Parent1.React)
-local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
-local UIBloxModule = require(Parent1.UIBlox)
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
-local MemoizeFunction = AppCommonLibModule.memoize
-local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
-local UseStyleFunction = UIBloxModule.Core.Style.useStyle
+local MemoizeFunction = require(Parent1.AppCommonLib).memoize
+local UseScreenSizeFunction = require(Parent1.RobloxAppHooks).useScreenSize
+local UseStyleFunction = require(Parent1.UIBlox).Core.Style.useStyle
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local GetContentFromObjectFunction = CapturesCommonModule.Utils.getContentFromObject
 local GetCaptureSizeModule = require(Parent.Utils.getCaptureSize)
@@ -24,16 +18,16 @@ local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags
 local MemoizeResult = MemoizeFunction(function(Vector, Vector1): Vector2
 	local XRatio = Vector.X / Vector.Y
 	local X = Vector1.X
-	local FlooredX = math.floor(X / XRatio)
+	local Floored = math.floor(X / XRatio)
 	
-	if Vector1.Y < FlooredX then
-		FlooredX = Vector1.Y
-		X = math.floor(FlooredX * XRatio)
+	if Vector1.Y < Floored then
+		Floored = Vector1.Y
+		X = math.floor(Floored * XRatio)
 	end
-	return Vector2.new(X, FlooredX)
+	return Vector2.new(X, Floored)
 end)
 
-local function getDeleteTransitionSize(XScale): UDim2
+local function _(XScale): UDim2
 	return UDim2.fromScale(XScale, XScale)
 end
 
@@ -47,15 +41,11 @@ local function getCapturesItemSize(XScale): UDim2
 	return if UserGameSettings.ReducedMotion then UDim2.fromScale(1, 1) else UDim2.fromScale(XScale, XScale)
 end
 
-local function getFullScreenSize(Vector, Vector1): UDim2
+local _ = function(Vector, Vector1): UDim2
 	local XRatio = Vector.X / Vector.Y
 	local XRatio1 = Vector1.X / XRatio
 	
-	if XRatio1 <= Vector1.Y then
-		return UDim2.fromOffset(Vector1.X, XRatio1)
-	else
-		return UDim2.fromOffset(Vector1.Y * XRatio, Vector1.Y)
-	end
+	return if XRatio1 <= Vector1.Y then UDim2.fromOffset(Vector1.X, XRatio1) else UDim2.fromOffset(Vector1.Y * XRatio, Vector1.Y)
 end
 
 return function(p1)
@@ -89,6 +79,7 @@ return function(p1)
 			if p1.capture.CaptureType == Enum.CaptureType.Screenshot then
 				UseStateResult2(ItemSize)
 			end
+			return
 		elseif p1.capture.type ~= CaptureTypeModule.Video then
 			task.spawn(function()
 				-- upvalues: GetCaptureSizeModule (upval), p1 (upval), UseStateResult2 (upval), ItemSize (upval)
@@ -96,10 +87,15 @@ return function(p1)
 				
 				if CaptureSizeModule then
 					UseStateResult2(CaptureSizeModule)
+					
+					return
 				else
 					UseStateResult2(ItemSize)
 				end
 			end)
+			
+			return
+		else
 		end
 	end, { ItemSize, p1.capture })
 	local UseResult1 = ReactModule.useCallback(function(Current)
@@ -112,9 +108,9 @@ return function(p1)
 		-- upvalues: ItemSize (copy), UseScreenSizeResult (copy)
 		local XRatio = UseScreenSizeResult.X / 2
 		local NewX = p2 + ItemSize.X / 2
-		local AbsoluteXRatio = math.abs(XRatio - NewX)
+		local Magnitude = math.abs(XRatio - NewX)
 		
-		return math.sign(XRatio - NewX), (math.min(1, (if AbsoluteXRatio < 25 then 0 else AbsoluteXRatio - 25) / (ItemSize.X - 25)))
+		return math.sign(XRatio - NewX), (math.min(1, (if Magnitude < 25 then 0 else Magnitude - 25) / (ItemSize.X - 25)))
 	end, { ItemSize, ItemIndex, UseScreenSizeResult })
 	local UseResult3 = ReactModule.useCallback(function(p2): UDim2
 		-- upvalues: UseResult2 (copy), MemoizeResult (upval), UseStateResult (copy), ItemSize (copy), p1 (copy)
@@ -124,9 +120,9 @@ return function(p1)
 		if UseResultResult2 == 0 then
 			return UDim2.fromOffset(MemoizeResultResult.X, MemoizeResultResult.Y)
 		else
-			local A = 1 - UseResultResult2 * (1 - p1.unfocusedSizeMultiplier)
+			local v1 = 1 - UseResultResult2 * (1 - p1.unfocusedSizeMultiplier)
 			
-			return UDim2.fromOffset(math.floor(MemoizeResultResult.X * A), (math.floor(MemoizeResultResult.Y * A)))
+			return UDim2.fromOffset(math.floor(MemoizeResultResult.X * v1), (math.floor(MemoizeResultResult.Y * v1)))
 		end
 	end, {
 		UseStateResult,
@@ -138,11 +134,7 @@ return function(p1)
 		-- upvalues: UseResult2 (copy), UseResult3 (copy), ItemSize (copy), ImagePadding (copy)
 		local UseResultResult, UseResultResult2 = UseResult2(p2)
 		
-		if UseResultResult2 == 0 then
-			return UDim2.fromScale(0.5, 0.5)
-		else
-			return UDim2.new(0.5, (ItemSize.X / 2 - ImagePadding - UseResult3(p2).X.Offset / 2) * UseResultResult2 * UseResultResult, 0.5, 0)
-		end
+		return if UseResultResult2 == 0 then UDim2.fromScale(0.5, 0.5) else UDim2.new(0.5, (ItemSize.X / 2 - ImagePadding - UseResult3(p2).X.Offset / 2) * UseResultResult2 * UseResultResult, 0.5, 0)
 	end, {
 		UseStateResult, ImagePadding, ItemSize, UseScreenSizeResult, UseResult2,
 		UseResult3
@@ -159,13 +151,7 @@ return function(p1)
 		local AbsoluteXPosition = p2.absoluteXPosition
 		local FadeOutBinding: number = p2.fadeOutBinding
 		
-		if UserGameSettings.ReducedMotion and FadeOutBinding then
-			return 1
-		elseif FadeOutBinding then
-			return (math.min(UseResult5(AbsoluteXPosition), FadeOutBinding))
-		else
-			return UseResult5(AbsoluteXPosition)
-		end
+		return if UserGameSettings.ReducedMotion and FadeOutBinding then 1 elseif FadeOutBinding then math.min(UseResult5(AbsoluteXPosition), FadeOutBinding) else UseResult5(AbsoluteXPosition)
 	end, { UseResult5 })
 	local UseResult7 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), UseStateResult2_1 (copy), UseStateResult1 (copy)
@@ -240,22 +226,22 @@ return function(p1)
 	local ContentFromObject = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then GetContentFromObjectFunction(p1.capture) else p1.capture.contentId
 	local Capture = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then p1.capture else p1.capture.videoCapture
 	local CreateElementFunction = ReactModule.createElement
-	local Str = "Frame"
-	local Map = {
+	local v1 = "Frame"
+	local config = {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		BackgroundTransparency = 1,
 		Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromScale(1, 1),
 		[ReactModule.Change.AbsolutePosition] = UseResult
 	}
-	local Data = {
+	local config1 = {
 		FullScreenOffset = ReactModule.createElement("UIPadding", {
 			PaddingTop = UDim.new(0, if UseStateResult1 then 16 else 0)
 		})
 	}
 	local CreateElementFunction1 = ReactModule.createElement
-	local Str1 = "Frame"
-	local Properties = {
+	local v2 = "Frame"
+	local config2 = {
 		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = if UseStateResult1 then UDim2.fromScale(0.5, 0.5) else UseBindingResult:map(UseResult4)
@@ -269,8 +255,8 @@ return function(p1)
 	else
 		_UDim2 = UseBindingResult:map(UseResult3)
 	end
-	Properties.Size = _UDim2
-	Data.CaptureContainer = CreateElementFunction1(Str1, Properties, {
+	config2.Size = _UDim2
+	config1.CaptureContainer = CreateElementFunction1(v2, config2, {
 		CaptureImage = if IsCaptureTypeMatch then ReactModule.createElement("ImageLabel", {
 			BorderSizePixel = 0,
 			ZIndex = 1,
@@ -357,5 +343,5 @@ return function(p1)
 		}) else nil
 	})
 	
-	return CreateElementFunction(Str, Map, Data)
+	return CreateElementFunction(v1, config, config1)
 end

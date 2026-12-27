@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("GroupPeekSdui").Parent
+﻿local Parent = script:FindFirstAncestor("GroupPeekSdui").Parent
 local HttpService = game:GetService("HttpService")
 local HttpModule = require(Parent.Http)
 local PromiseModule = require(Parent.Promise)
@@ -13,8 +10,8 @@ return function(p1)
 	-- upvalues: GroupsFetchModule (copy), GetGroupCustomFormUrlModule (copy), HttpService (copy), HttpModule (copy), PromiseModule (copy)
 	local Values = {}
 	
-	for _, Answer in p1.answers do
-		Values[Answer.fieldId] = if Answer.fieldType == "Radio" then { choiceOptionId = Answer.optionIds[1] } else { multiChoiceOptionIds = Answer.optionIds }
+	for _, answer in p1.answers do
+		Values[answer.fieldId] = if answer.fieldType == "Radio" then { choiceOptionId = answer.optionIds[1] } else { multiChoiceOptionIds = answer.optionIds }
 	end
 	return GroupsFetchModule(GetGroupCustomFormUrlModule.responses(p1.entityId, p1.formId), "POST", {
 		postBody = HttpService:JSONEncode({
@@ -25,10 +22,6 @@ return function(p1)
 		return nil
 	end, function(p2)
 		-- upvalues: HttpModule (upval), PromiseModule (upval)
-		if type(p2) == "table" and p2.StatusCode == HttpModule.StatusCodes.CONFLICT then
-			return nil
-		else
-			return PromiseModule.reject(p2)
-		end
+		return if type(p2) == "table" and p2.StatusCode == HttpModule.StatusCodes.CONFLICT then nil else PromiseModule.reject(p2)
 	end)
 end

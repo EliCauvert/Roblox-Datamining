@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddPlaceId,
 	Enum.TelemetryStandardizedField.AddUniverseId,
 	Enum.TelemetryStandardizedField.AddSessionInfo,
 	Enum.TelemetryStandardizedField.AddPlaySessionId
 }
-local Data = {
+local config = {
 	eventName = "PlayerSupportPromptAction",
 	description = "Funnel events for the player support ticket prompt.",
 	backends = { "EventIngest" },
@@ -30,36 +27,36 @@ local TicketResult = {
 	Failed = "failed",
 	Rejected = "rejected"
 }
-local TicketCreationInfo = {
+local config1 = {
 	TICKET_CREATION_SUBMITTED = TicketResult.Submitted,
 	TICKET_CREATION_FAILED = TicketResult.Failed,
 	TICKET_CREATION_TEXT_FILTER_ERROR = TicketResult.Rejected,
 	TICKET_CREATION_GIBBERISH_ERROR = TicketResult.Rejected
 }
 
-local function fieldString(DescriptionLength): string --[[ Line: 75 | Recovered 3 calls inlined by the compiler ]]
-	return if DescriptionLength == nil then "" else tostring(DescriptionLength)
+local function _(p1): string
+	return if p1 == nil then "" else tostring(p1)
 end
 
-local Module = {
+local PlayerSupportPromptTelemetryModule = {
 	Action = Action,
 	DismissMethod = { Escape = "escape", DialogClose = "dialog_close" },
 	TicketResult = TicketResult,
 	log = function(p1)
-		-- upvalues: TelemetryService (ref), Data (copy), StandardizedFields (copy), fieldString (copy)
+		-- upvalues: TelemetryService (ref), config (copy), StandardizedFields (copy)
 		pcall(function()
-			-- upvalues: p1 (copy), TelemetryService (upval), Data (upval), StandardizedFields (upval), fieldString (upval)
+			-- upvalues: p1 (copy), TelemetryService (upval), config (upval), StandardizedFields (upval)
 			local ShareUserId = p1.shareUserId
-			local FieldStringResult: string = fieldString(ShareUserId)
+			local Text: string = if ShareUserId == nil then "" else tostring(ShareUserId)
 			local ShareUserIdRequired = p1.shareUserIdRequired
-			local FieldStringResult1: string = fieldString(ShareUserIdRequired)
+			local Text1: string = if ShareUserIdRequired == nil then "" else tostring(ShareUserIdRequired)
 			local DescriptionLength = p1.descriptionLength
 			local CustomFields = {
 				action = p1.action,
 				category = p1.category or "",
-				share_user_id = FieldStringResult,
-				share_user_id_required = FieldStringResult1,
-				description_length = fieldString(DescriptionLength),
+				share_user_id = Text,
+				share_user_id_required = Text1,
+				description_length = if DescriptionLength == nil then "" else tostring(DescriptionLength),
 				dismiss_method = p1.dismissMethod or "",
 				reason = p1.reason or "",
 				result = p1.result or ""
@@ -68,7 +65,7 @@ local Module = {
 			if p1.repliesDisabled ~= nil then
 				CustomFields.replies_disabled = tostring(p1.repliesDisabled)
 			end
-			TelemetryService:LogEvent(Data, {
+			TelemetryService:LogEvent(config, {
 				eventContext = "PlayerSupportPrompt",
 				standardizedFields = StandardizedFields,
 				customFields = CustomFields
@@ -77,36 +74,40 @@ local Module = {
 	end
 }
 
-function Module.logTicketResult(Reason, p1)
-	-- upvalues: TicketCreationInfo (copy), Module (copy), Action (copy)
-	local TicketCreation = TicketCreationInfo[Reason]
+function PlayerSupportPromptTelemetryModule.logTicketResult(Reason, p1)
+	-- upvalues: config1 (copy), PlayerSupportPromptTelemetryModule (copy), Action (copy)
+	local Entry = config1[Reason]
 	
-	if TicketCreation then
-		local p2 = p1 or {}
-		Module.log({
+	if Entry then
+		local P3 = p1 or {}
+		PlayerSupportPromptTelemetryModule.log({
 			action = Action.TicketResult,
-			result = TicketCreation,
+			result = Entry,
 			reason = Reason,
-			category = p2.category,
-			shareUserId = p2.shareUserId,
-			descriptionLength = p2.descriptionLength
+			category = P3.category,
+			shareUserId = P3.shareUserId,
+			descriptionLength = P3.descriptionLength
 		})
+		
+		return
 	end
 end
 
-function Module.logUnavailableShown(Text: string)
-	-- upvalues: TicketCreationInfo (copy), Action (copy), Module (copy)
-	if not TicketCreationInfo[Text] then
-		Module.log({
+function PlayerSupportPromptTelemetryModule.logUnavailableShown(Text: string)
+	-- upvalues: config1 (copy), Action (copy), PlayerSupportPromptTelemetryModule (copy)
+	if not config1[Text] then
+		PlayerSupportPromptTelemetryModule.log({
 			action = if string.sub(Text, 1, 43) == "TICKET_CREATION_ELIGIBILITY_FAILURE_REASON_" then Action.EligibilityBlocked else Action.ErrorShown,
 			reason = Text
 		})
+		
+		return
 	end
 end
 
-function Module._setServicesForTesting(p1)
+function PlayerSupportPromptTelemetryModule._setServicesForTesting(p1)
 	-- upvalues: TelemetryService (ref)
 	TelemetryService = p1
 end
 
-return Module
+return PlayerSupportPromptTelemetryModule

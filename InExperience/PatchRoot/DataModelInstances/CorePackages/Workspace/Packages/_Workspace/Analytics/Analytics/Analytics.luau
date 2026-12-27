@@ -1,34 +1,31 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local AnalyticsReporters = script.Parent.AnalyticsReporters
 local DiagModule = require(AnalyticsReporters.Diag)
 local EventStreamModule = require(AnalyticsReporters.EventStream)
 local GoogleAnalyticsModule = require(AnalyticsReporters.GoogleAnalytics)
 local InfluxModule = require(AnalyticsReporters.Influx)
-local Module = {}
-Module.__index = Module
+local AnalyticsModule = {}
+AnalyticsModule.__index = AnalyticsModule
 
-function Module.new(RbxAnalyticsService1)
-	-- upvalues: RbxAnalyticsService (copy), DiagModule (copy), EventStreamModule (copy), GoogleAnalyticsModule (copy), InfluxModule (copy), Module (copy)
+function AnalyticsModule.new(RbxAnalyticsService1)
+	-- upvalues: RbxAnalyticsService (copy), DiagModule (copy), EventStreamModule (copy), GoogleAnalyticsModule (copy), InfluxModule (copy), AnalyticsModule (copy)
 	if not RbxAnalyticsService1 then
 		RbxAnalyticsService1 = RbxAnalyticsService
 	end
-	local Data = {
+	local config = {
 		Diag = DiagModule.new(RbxAnalyticsService1),
 		EventStream = EventStreamModule.new(RbxAnalyticsService1),
 		GoogleAnalytics = GoogleAnalyticsModule.new(RbxAnalyticsService1),
 		InfluxDb = InfluxModule.new(RbxAnalyticsService1)
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, AnalyticsModule)
 	
-	return Data
+	return config
 end
 
-function Module.mock()
-	-- upvalues: Module (copy)
-	return Module.new({
+function AnalyticsModule.mock()
+	-- upvalues: AnalyticsModule (copy)
+	return AnalyticsModule.new({
 		ReportCounter = function() end,
 		ReportInfluxSeries = function() end,
 		ReportStats = function() end,
@@ -40,4 +37,4 @@ function Module.mock()
 	})
 end
 
-return Module
+return AnalyticsModule

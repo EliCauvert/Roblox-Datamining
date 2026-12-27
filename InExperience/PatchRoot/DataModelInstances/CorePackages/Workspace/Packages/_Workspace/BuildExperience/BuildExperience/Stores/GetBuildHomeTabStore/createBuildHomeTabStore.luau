@@ -1,20 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
-local Config = {
+local config = {
 	Games = "Games",
 	Previews = "Previews",
 	Inspiration = "Inspiration"
 }
 
 return {
-	BUILD_HOME_TAB = Config,
+	BUILD_HOME_TAB = config,
 	createBuildHomeTabStore = function()
-		-- upvalues: SignalsModule (copy), Config (copy), SignalsReactModule (copy)
-		local Signal, Signal2 = SignalsModule.createSignal(Config.Games)
+		-- upvalues: SignalsModule (copy), config (copy), SignalsReactModule (copy)
+		local Signal, Signal2 = SignalsModule.createSignal(config.Games)
 		
 		return {
 			getTab = Signal,

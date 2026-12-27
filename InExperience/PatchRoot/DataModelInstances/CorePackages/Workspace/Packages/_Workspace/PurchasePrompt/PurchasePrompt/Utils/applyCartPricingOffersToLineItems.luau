@@ -1,42 +1,39 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local _ = require(PurchasePrompt.Parent.IAPExperience)
 local _ = require(PurchasePrompt.types)
 
 return function(List, p1, List1)
-	local T = {}
+	local t = {}
 	
-	for _, Value in List1 do
-		T[Value] = true
+	for _, value in List1 do
+		t[value] = true
 	end
-	local T1 = {}
-	
-	for _, Value1 in p1.items or {} do
-		local DiscountInformation = Value1.discountInformation
+	local t1 = {}
+	local Items = p1.items or {}
+	for _, item in Items do
+		local DiscountInformation = item.discountInformation
 		local OfferIds = {}
-		
-		for _, Value2 in DiscountInformation and DiscountInformation.discounts or {} do
-			local DiscountId = Value2.discountId
+		local Discounts = DiscountInformation and DiscountInformation.discounts or {}
+		for _, discount in Discounts do
+			local DiscountId = discount.discountId
 			
-			if DiscountId ~= nil and T[DiscountId] then
+			if DiscountId ~= nil and t[DiscountId] then
 				table.insert(OfferIds, DiscountId)
 			end
 		end
 		if #OfferIds > 0 then
-			T1[Value1.collectibleItemId] = { offerIds = OfferIds, priceInRobux = Value1.priceInRobux }
+			t1[item.collectibleItemId] = { offerIds = OfferIds, priceInRobux = item.priceInRobux }
 		end
 	end
 	local List2 = {}
 	
-	for _, Value3 in List do
-		local Entry = T1[Value3.collectibleItemId]
+	for _, value1 in List do
+		local Entry = t1[value1.collectibleItemId]
 		
 		if Entry == nil then
-			table.insert(List2, Value3)
+			table.insert(List2, value1)
 		else
-			local Copy = table.clone(Value3)
+			local Copy = table.clone(value1)
 			Copy.offerIds = Entry.offerIds
 			
 			if Entry.priceInRobux ~= nil then

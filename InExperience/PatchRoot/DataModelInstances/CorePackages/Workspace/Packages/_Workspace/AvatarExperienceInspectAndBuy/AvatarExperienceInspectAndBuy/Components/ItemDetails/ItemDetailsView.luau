@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local LocalizationService = game:GetService("LocalizationService")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local ReactModule = require(Parent.React)
@@ -68,20 +65,16 @@ end
 
 local function v29(View, p1, p2): UDim2
 	-- upvalues: ViewTypeModule (copy)
-	if View == ViewTypeModule.Compact then
-		return UDim2.new(1, 0, 1, -p1.buyActionBarOffset - p1.backButtonOffset - p2.Padding.Small)
-	else
-		return UDim2.new(1, 0, 1, -p1.backButtonOffset - p2.Padding.Small)
-	end
+	return if View == ViewTypeModule.Compact then UDim2.new(1, 0, 1, -p1.buyActionBarOffset - p1.backButtonOffset - p2.Padding.Small) else UDim2.new(1, 0, 1, -p1.backButtonOffset - p2.Padding.Small)
 end
 
-local function v30(View): number --[[ Line: 133 | Recovered 2 calls inlined by the compiler ]]
+local function _(Wide): number
 	-- upvalues: ViewTypeModule (copy)
-	return if View == ViewTypeModule.Wide then 2.5 else 2
+	return if Wide == ViewTypeModule.Wide then 2.5 else 2
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseConvertedItemDataModule (copy), UseItemExperienceInfoModule (copy), GetPriceStatusModule (copy), ViewTypeModule (copy), UseItemStatusLocalizationModule (copy), v27 (copy), IsCollectibleFunction (copy), GetQuantitySoldFunction (copy), GetOriginalPriceFunction (copy), IsTradeableFunction (copy), IsInExperienceCreationPlayableFunction (copy), ReactModule (copy), FoundationModule (copy), Enums (copy), BackButtonModule (copy), v29 (copy), ViewportLayoutModule (copy), GetItemThumbnailUrlModule (copy), ItemHeaderModule (copy), v28 (copy), SubheaderLabelPriceModule (copy), GetCreatorNameFunction (copy), FormatNumberModule (copy), GetPriceInRobuxFunction (copy), ControlBarModule (copy), NumberLocalization (copy), LocalizationService (copy), IsItemAvailableForTryOnModule (copy), ResellableInstancesLabelModule (copy), ItemInfoLabelsModule (copy), BundleAssetsListModule (copy), v30 (copy)
+	-- upvalues: UseTokensFunction (copy), UseConvertedItemDataModule (copy), UseItemExperienceInfoModule (copy), GetPriceStatusModule (copy), ViewTypeModule (copy), UseItemStatusLocalizationModule (copy), v27 (copy), IsCollectibleFunction (copy), GetQuantitySoldFunction (copy), GetOriginalPriceFunction (copy), IsTradeableFunction (copy), IsInExperienceCreationPlayableFunction (copy), ReactModule (copy), FoundationModule (copy), Enums (copy), BackButtonModule (copy), v29 (copy), ViewportLayoutModule (copy), GetItemThumbnailUrlModule (copy), ItemHeaderModule (copy), v28 (copy), SubheaderLabelPriceModule (copy), GetCreatorNameFunction (copy), FormatNumberModule (copy), GetPriceInRobuxFunction (copy), ControlBarModule (copy), NumberLocalization (copy), LocalizationService (copy), IsItemAvailableForTryOnModule (copy), ResellableInstancesLabelModule (copy), ItemInfoLabelsModule (copy), BundleAssetsListModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseConvertedItemDataModuleResult = UseConvertedItemDataModule(p1.item)
 	local UseItemExperienceInfoModuleResult = UseItemExperienceInfoModule(if UseConvertedItemDataModuleResult then UseConvertedItemDataModuleResult.creatingUniverseId else nil)
@@ -194,7 +187,7 @@ return function(p1)
 				view = p1.view,
 				thumbnailUrl = GetItemThumbnailUrlModule(p1.item) or "",
 				viewportProps = {
-					Size = UDim2.new(0, UseTokensResult.Size.Size_3000 * v30(p1.view), 0, UseTokensResult.Size.Size_3000 * v30(p1.view))
+					Size = UDim2.new(0, UseTokensResult.Size.Size_3000 * (if p1.view == ViewTypeModule.Wide then 2.5 else 2), 0, UseTokensResult.Size.Size_3000 * (if p1.view == ViewTypeModule.Wide then 2.5 else 2))
 				},
 				Size = UDim2.new(1, 0, 0, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,

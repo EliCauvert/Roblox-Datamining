@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local UserInputService = game:GetService("UserInputService")
-local Methods = {
+﻿local UserInputService = game:GetService("UserInputService")
+local config = {
 	getInstance = function(p1)
 		if not p1._initialized then
 			p1:initialize()
@@ -33,7 +30,7 @@ local Methods = {
 
 return {
 	getInstance = function()
-		-- upvalues: Methods (copy)
-		return Methods:getInstance()
+		-- upvalues: config (copy)
+		return config:getInstance()
 	end
 }

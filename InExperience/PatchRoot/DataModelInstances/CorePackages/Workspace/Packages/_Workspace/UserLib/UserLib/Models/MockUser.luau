@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local UserModule = require(script.Parent.User)
+﻿local UserModule = require(script.Parent.User)
 local Count = 0
 
 local function _(): string
@@ -11,10 +8,10 @@ local function _(): string
 	return (tostring(Count))
 end
 
-local Module = {}
-Module.__index = Module
+local MockUserModule = {}
+MockUserModule.__index = MockUserModule
 
-function Module.new()
+function MockUserModule.new()
 	-- upvalues: UserModule (copy), Count (ref)
 	local NewUser = UserModule.new()
 	Count += 1
@@ -41,7 +38,7 @@ function Module.new()
 	return NewUser
 end
 
-function Module.mockEndpointResponse()
+function MockUserModule.mockEndpointResponse()
 	return {
 		created = "0001-01-01T06:00:00Z",
 		displayName = "DN+12345",
@@ -57,4 +54,4 @@ function Module.mockEndpointResponse()
 	}
 end
 
-return Module
+return MockUserModule

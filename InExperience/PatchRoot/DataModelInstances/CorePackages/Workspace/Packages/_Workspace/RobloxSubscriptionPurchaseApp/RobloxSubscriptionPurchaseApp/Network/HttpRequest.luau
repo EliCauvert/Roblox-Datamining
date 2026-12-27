@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+﻿local PromiseModule = require(script:FindFirstAncestor("RobloxSubscriptionPurchaseApp").Parent.Promise)
+local HttpRequestModule = {}
+HttpRequestModule.__index = HttpRequestModule
 
-local PromiseModule = require(script:FindFirstAncestor("RobloxSubscriptionPurchaseApp").Parent.Promise)
-local Module = {}
-Module.__index = Module
-
-function Module.new(p1)
-	-- upvalues: Module (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.http = p1 or game:GetService("HttpService")
+function HttpRequestModule.new(p1)
+	-- upvalues: HttpRequestModule (copy)
+	local self = setmetatable({}, HttpRequestModule)
+	self.http = p1 or game:GetService("HttpService")
 	
-	return Meta
+	return self
 end
 
-function Module.get(p1, Url)
+function HttpRequestModule.get(p1, Url)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.new(function(Callback, Callback1)
 		-- upvalues: p1 (copy), Url (copy)
@@ -25,6 +22,8 @@ function Module.get(p1, Url)
 			-- upvalues: Callback (copy), p1 (upval), Callback1 (copy)
 			if p2.StatusCode == 200 then
 				Callback(p1.http:JSONDecode(p2.Body))
+				
+				return
 			else
 				Callback1({ status = p2.StatusCode, body = p2.Body })
 			end
@@ -32,7 +31,7 @@ function Module.get(p1, Url)
 	end)
 end
 
-function Module.post(p1, Url, Input)
+function HttpRequestModule.post(p1, Url, Input)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.new(function(Callback1, Callback)
 		-- upvalues: p1 (copy), Url (copy), Input (copy)
@@ -48,6 +47,8 @@ function Module.post(p1, Url, Input)
 			-- upvalues: Callback1 (copy), p1 (upval), Callback (copy)
 			if p2.StatusCode == 200 then
 				Callback1(p1.http:JSONDecode(p2.Body))
+				
+				return
 			else
 				Callback({ status = p2.StatusCode, body = p2.Body })
 			end
@@ -55,4 +56,4 @@ function Module.post(p1, Url, Input)
 	end)
 end
 
-return Module
+return HttpRequestModule

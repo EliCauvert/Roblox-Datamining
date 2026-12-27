@@ -1,23 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
-local RoduxModule = require(CorePackages.Packages.Rodux)
 local Parent = script.Parent.Parent
-local SetAvatarPreviewDetailsModule = require(Parent.Actions.SetAvatarPreviewDetails)
-local UpdateBulkPuchaseResultsModule = require(Parent.Actions.UpdateBulkPuchaseResults)
-local AvatarExperienceModelModule = require(CorePackages.Workspace.Packages.AvatarExperienceModel)
 local _ = require(CorePackages.Workspace.Packages.AvatarExperienceInspectAndBuy)
-local ItemTypeEnum = AvatarExperienceModelModule.Enums.ItemTypeEnum
+local ItemTypeEnum = require(CorePackages.Workspace.Packages.AvatarExperienceModel).Enums.ItemTypeEnum
 local FFlagAXEnableFetchAvatarPreviewModule = require(Parent.Flags.FFlagAXEnableFetchAvatarPreview)
 
-return RoduxModule.createReducer({}, {
-	[UpdateBulkPuchaseResultsModule.name] = if require(CorePackages.Workspace.Packages.SharedFlags).FFlagAXEnableInspectAndBuyBulkPurchase then function(p1, p2)
+return require(CorePackages.Packages.Rodux).createReducer({}, {
+	[require(Parent.Actions.UpdateBulkPuchaseResults).name] = if require(CorePackages.Workspace.Packages.SharedFlags).FFlagAXEnableInspectAndBuyBulkPurchase then function(p1, p2)
 		-- upvalues: CryoModule (copy)
 		return CryoModule.Dictionary.join(p1, { totalPrice = p1.totalPrice - p2.result.RobuxSpent })
 	end else nil,
-	[SetAvatarPreviewDetailsModule.name] = if FFlagAXEnableFetchAvatarPreviewModule then function(p1, p2)
+	[require(Parent.Actions.SetAvatarPreviewDetails).name] = if FFlagAXEnableFetchAvatarPreviewModule then function(p1, p2)
 		-- upvalues: CryoModule (copy), ItemTypeEnum (copy)
 		local MapResult = {}
 		local TotalPrice = nil

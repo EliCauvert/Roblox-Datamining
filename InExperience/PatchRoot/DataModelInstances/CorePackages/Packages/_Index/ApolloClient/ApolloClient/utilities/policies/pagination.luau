@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local LuauPolyfillModule = require(script.Parent.Parent.Parent.Parent.LuauPolyfill)
+﻿local LuauPolyfillModule = require(script.Parent.Parent.Parent.Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
@@ -23,7 +20,7 @@ local MergeDeepFunction = require(script.Parent.Parent.common.mergeDeep).mergeDe
 local Callback = nil
 local Callback1 = nil
 local v1 = nil
-local Module = {
+local PaginationModule = {
 	concatPagination = function(KeyArgs: boolean)
 		-- upvalues: Array (copy)
 		if KeyArgs == nil then
@@ -174,13 +171,12 @@ local Module = {
 					local HasNextPage = PageInfo.hasNextPage
 					local StartCursor = PageInfo.startCursor
 					local EndCursor = PageInfo.endCursor
-					local AssignResult1 = Object.assign({}, PageInfo, {
+					Object.assign(AssignResult, (Object.assign({}, PageInfo, {
 						hasPreviousPage = Object.None,
 						hasNextPage = Object.None,
 						startCursor = Object.None,
 						endCursor = Object.None
-					})
-					Object.assign(AssignResult, AssignResult1)
+					})))
 					
 					if not Boolean.toJSBoolean(#Edges) then
 						if HasPreviousPage ~= nil then
@@ -224,4 +220,4 @@ Callback1 = function()
 	}
 end
 
-return Module
+return PaginationModule

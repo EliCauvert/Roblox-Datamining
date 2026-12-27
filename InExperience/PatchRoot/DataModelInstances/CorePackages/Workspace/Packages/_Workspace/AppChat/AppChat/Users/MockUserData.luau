@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local SignalsModule = require(Parent.Signals)
 local CryoModule = require(Parent.Cryo)
 local PresenceType = require(AppChat.Http.RoduxPresence).Enums.PresenceType
-local Map = {
+local config = {
 	["1"] = {
 		id = "1",
 		username = "username1",
@@ -115,23 +112,23 @@ function createMockUserProfile(p1)
 end
 
 function createMockUserProfileStore()
-	-- upvalues: Map (copy), CryoModule (copy), SignalsModule (copy)
+	-- upvalues: config (copy), CryoModule (copy), SignalsModule (copy)
 	local MockUserProfiles = {}
 	
-	for i, Value in pairs(Map) do
-		MockUserProfiles[i] = createMockUserProfile(Value)
+	for i, value in pairs(config) do
+		MockUserProfiles[i] = createMockUserProfile(value)
 	end
 	return {
 		fetchNamesByUserIds = function(p1)
-			-- upvalues: CryoModule (upval), MockUserProfiles (copy), Map (upval), SignalsModule (upval)
+			-- upvalues: CryoModule (upval), MockUserProfiles (copy), config (upval), SignalsModule (upval)
 			return SignalsModule.createSignal({
 				status = "success",
 				data = CryoModule.List.filterMap(p1, function(Key)
-					-- upvalues: MockUserProfiles (upval), Map (upval)
+					-- upvalues: MockUserProfiles (upval), config (upval)
 					local MockUserProfile = MockUserProfiles[Key]
 					
-					if not MockUserProfile and Map[Key] then
-						MockUserProfile = createMockUserProfile(Map[Key])
+					if not MockUserProfile and config[Key] then
+						MockUserProfile = createMockUserProfile(config[Key])
 						MockUserProfiles[Key] = MockUserProfile
 					end
 					return MockUserProfile
@@ -143,12 +140,12 @@ function createMockUserProfileStore()
 end
 
 function useMockProfileNames(List)
-	-- upvalues: Map (copy)
+	-- upvalues: config (copy)
 	local NamesByUserId = {}
 	local Flag = false
 	
-	for _, Value in List do
-		local Entry = Map[tostring(Value)]
+	for _, value in List do
+		local Entry = config[tostring(value)]
 		
 		if Entry then
 			NamesByUserId[Entry.id] = {
@@ -166,43 +163,43 @@ function useMockProfileNames(List)
 end
 
 function createMockPresenceData()
-	-- upvalues: Map (copy)
-	local T = {}
+	-- upvalues: config (copy)
+	local t = {}
 	
-	for i, Value in pairs(Map) do
-		T[i] = {
-			userPresenceType = Value.presenceType,
-			lastLocation = Value.lastLocation
+	for i, value in pairs(config) do
+		t[i] = {
+			userPresenceType = value.presenceType,
+			lastLocation = value.lastLocation
 		}
 	end
-	return T
+	return t
 end
 
 function createMockApolloProfiles()
-	-- upvalues: Map (copy)
-	local T = {}
+	-- upvalues: config (copy)
+	local t = {}
 	
-	for i, Value in pairs(Map) do
-		T[i] = {
-			combinedName = Value.combinedName,
-			alias = Value.alias,
-			displayName = Value.displayName,
-			username = Value.username,
-			platformName = Value.combinedName
+	for i, value in pairs(config) do
+		t[i] = {
+			combinedName = value.combinedName,
+			alias = value.alias,
+			displayName = value.displayName,
+			username = value.username,
+			platformName = value.combinedName
 		}
 	end
-	return T
+	return t
 end
 
 function getUserProfilesFetchData()
-	-- upvalues: CryoModule (copy), Map (copy)
-	return CryoModule.List.map(Map, function(p1)
+	-- upvalues: CryoModule (copy), config (copy)
+	return CryoModule.List.map(config, function(p1)
 		return p1
 	end)
 end
 
 return {
-	USERS = Map,
+	USERS = config,
 	createMockUserProfile = createMockUserProfile,
 	createMockUserProfileStore = createMockUserProfileStore,
 	useMockProfileNames = useMockProfileNames,

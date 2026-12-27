@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local NotificationService = game:GetService("NotificationService")
+﻿local NotificationService = game:GetService("NotificationService")
 local RealtimeDeliveryModule = require(script:FindFirstAncestor("DataHydration").Parent.RealtimeDelivery)
 local AcpProtocolModule = require(script.Parent.AcpProtocol)
 local DebugModule = require(script.Parent.Parent.debug)
@@ -13,39 +10,38 @@ local Count = 0
 local Callback = nil
 local FramesReceivedCount = 0
 
-local function isConnectionState(p1): boolean --[[ Line: 29 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1): boolean
 	return typeof(p1) == "EnumItem" and p1.EnumType == Enum.ConnectionState
 end
 
-local function previewString(Text: string): string --[[ Line: 33 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(Text: string): string
 	return if #Text <= 4000 then Text else string.sub(Text, 1, 4000) .. "…"
 end
 
-local function summarizeDetail(List: string, DetailType)
-	-- upvalues: previewString (copy)
-	if typeof(List) == "string" then
+local function summarizeDetail(Text: string, DetailType)
+	if typeof(Text) == "string" then
 		return {
 			shape = "string",
-			length = #List,
-			preview = previewString(List),
+			length = #Text,
+			preview = if #Text <= 4000 then Text else string.sub(Text, 1, 4000) .. "…",
 			detailType = DetailType
 		}
 	end
-	if typeof(List) ~= "table" then
+	if typeof(Text) ~= "table" then
 		return {
-			shape = typeof(List),
-			value = tostring(List),
+			shape = typeof(Text),
+			value = tostring(Text),
 			detailType = DetailType
 		}
 	end
-	local Keys = {}
+	local List = {}
 	
-	for i in List do
-		table.insert(Keys, i)
+	for i in Text do
+		table.insert(List, i)
 	end
-	table.sort(Keys)
+	table.sort(List)
 	
-	return { shape = "table", keys = Keys, detailType = DetailType }
+	return { shape = "table", keys = List, detailType = DetailType }
 end
 
 local function extractRawFrame(p1)
@@ -56,14 +52,14 @@ local function extractRawFrame(p1)
 		return nil
 	end
 	local v1 = nil
-	for _, Value in {
+	for _, value in {
 		"frame",
 		"payload",
 		"message",
 		"data",
 		"body"
 	} do
-		v1 = p1[Value]
+		v1 = p1[value]
 		
 		if typeof(v1) == "string" and v1 ~= "" then
 			return v1
@@ -72,7 +68,7 @@ local function extractRawFrame(p1)
 	return nil
 end
 
-local function extractRtnSequenceNumber(p2) --[[ Line: 86 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p2)
 	return if typeof(p2) == "table" then p2.sequence_number else nil
 end
 
@@ -87,24 +83,24 @@ local function describeParsedFrame(p2)
 			hasError = typeof(p2.response.error) == "table"
 		} else { kind = p2.kind }
 	end
-	local NotificationInfo = { kind = "notification", method = p2.notification.method }
+	local config = { kind = "notification", method = p2.notification.method }
 	local Params = p2.notification.params
 	
 	if typeof(Params) == "table" then
-		NotificationInfo.sessionId = Params.sessionId
+		config.sessionId = Params.sessionId
 		local Update = Params.update
 		
 		if typeof(Update) == "table" then
 			if typeof(Update.sessionUpdate) == "string" then
-				NotificationInfo.sessionUpdate = Update.sessionUpdate
+				config.sessionUpdate = Update.sessionUpdate
 			end
 			if Update.sessionUpdate == "state_change" then
-				NotificationInfo.state = Update.state
-				NotificationInfo.stopReason = Update.stop_reason
+				config.state = Update.state
+				config.stopReason = Update.stop_reason
 			end
 		end
 	end
-	return NotificationInfo
+	return config
 end
 
 local function onCapConnectionState(p2, p3, SequenceNumber, SeqByNamespace)
@@ -131,13 +127,13 @@ local function onSignalRConnectionState(p2, SequenceNumber, p3)
 end
 
 local function onCapEvent(p2, p3, DetailType)
-	-- upvalues: FramesReceivedCount (ref), DebugModule (copy), AcpProtocolModule (copy), summarizeDetail (copy), extractRawFrame (copy), ParseFrameModule (copy), describeParsedFrame (copy), extractRtnSequenceNumber (copy), previewString (copy)
+	-- upvalues: FramesReceivedCount (ref), DebugModule (copy), AcpProtocolModule (copy), summarizeDetail (copy), extractRawFrame (copy), ParseFrameModule (copy), describeParsedFrame (copy)
 	FramesReceivedCount += 1
 	local MessageIndex: number = FramesReceivedCount
 	DebugModule.log("info", "CAP RTN message received", {
 		namespace = AcpProtocolModule.CapRtnNamespace,
 		messageIndex = MessageIndex,
-		sequenceNumber = extractRtnSequenceNumber(p3),
+		sequenceNumber = if typeof(p3) == "table" then p3.sequence_number else nil,
 		summary = summarizeDetail(p3, DetailType)
 	})
 	local ExtractRawFrameResult: string = extractRawFrame(p3)
@@ -156,7 +152,7 @@ local function onCapEvent(p2, p3, DetailType)
 		namespace = AcpProtocolModule.CapRtnNamespace,
 		messageIndex = MessageIndex,
 		length = #ExtractRawFrameResult,
-		preview = previewString(ExtractRawFrameResult)
+		preview = if #ExtractRawFrameResult <= 4000 then ExtractRawFrameResult else string.sub(ExtractRawFrameResult, 1, 4000) .. "…"
 	})
 	local ParseFrameModuleResult = ParseFrameModule(ExtractRawFrameResult)
 	
@@ -164,7 +160,7 @@ local function onCapEvent(p2, p3, DetailType)
 		DebugModule.log("warn", "CAP frame dropped (parseFrame returned nil)", {
 			hint = "Expected JSON-RPC notification or response",
 			messageIndex = MessageIndex,
-			preview = previewString(ExtractRawFrameResult)
+			preview = if #ExtractRawFrameResult <= 4000 then ExtractRawFrameResult else string.sub(ExtractRawFrameResult, 1, 4000) .. "…"
 		})
 		
 		return
@@ -174,7 +170,9 @@ local function onCapEvent(p2, p3, DetailType)
 		messageIndex = MessageIndex,
 		parsed = DescribeParsedFrameResult
 	})
-	p2.ingestFrame(ParseFrameModuleResult, { sequenceNumber = extractRtnSequenceNumber(p3) })
+	p2.ingestFrame(ParseFrameModuleResult, {
+		sequenceNumber = if typeof(p3) == "table" then p3.sequence_number else nil
+	})
 	
 	if ParseFrameModuleResult.kind == "response" then
 		DebugModule.log("info", "CAP response ingested", {
@@ -196,6 +194,8 @@ local function onCapEvent(p2, p3, DetailType)
 				messageIndex = MessageIndex,
 				turn = DebugModule.formatTurnState(ActiveTurnHandle.state(false))
 			})
+			
+			return
 		end
 	end
 	
@@ -204,16 +204,18 @@ local function onCapEvent(p2, p3, DetailType)
 	end
 end
 
-local function onNamespaceSignal(p2, p3, DetailType, SeqByNamespace)
-	-- upvalues: onCapConnectionState (copy), onCapEvent (copy), isConnectionState (copy)
-	if isConnectionState(p3) then
+local _ = function(p2, p3, DetailType, SeqByNamespace)
+	-- upvalues: onCapConnectionState (copy), onCapEvent (copy)
+	if typeof(p3) == "EnumItem" and p3.EnumType == Enum.ConnectionState then
 		onCapConnectionState(p2, p3, DetailType, SeqByNamespace)
+		
+		return
 	else
 		onCapEvent(p2, p3, DetailType)
 	end
 end
 
-local function ensureReceiver() --[[ Line: 247 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: NewResult (ref), RealtimeDeliveryModule (copy), NotificationService (copy)
 	if NewResult == nil then
 		NewResult = RealtimeDeliveryModule.RobloxEventReceiver.new(NotificationService)
@@ -221,23 +223,25 @@ local function ensureReceiver() --[[ Line: 247 | Recovered 1 call inlined by the
 end
 
 local function subscribeCapNamespace(p2)
-	-- upvalues: AcpProtocolModule (copy), DebugModule (copy), NewResult (ref), onCapConnectionState (copy), onCapEvent (copy), onSignalRConnectionState (copy), isConnectionState (copy)
+	-- upvalues: AcpProtocolModule (copy), DebugModule (copy), NewResult (ref), onCapConnectionState (copy), onCapEvent (copy), onSignalRConnectionState (copy)
 	local CapRtnNamespace = AcpProtocolModule.CapRtnNamespace
 	DebugModule.log("info", "listening on CAP RTN namespace (SignalR topic)", {
 		via = "NotificationService.RobloxEventReceived + RobloxConnectionChanged",
 		namespace = CapRtnNamespace
 	})
 	local ObserveEventResult = NewResult:observeEvent(CapRtnNamespace, function(p3, DetailType, SeqByNamespace)
-		-- upvalues: p2 (copy), onCapConnectionState (upval), onCapEvent (upval), isConnectionState (upval)
-		if isConnectionState(p3) then
+		-- upvalues: p2 (copy), onCapConnectionState (upval), onCapEvent (upval)
+		if typeof(p3) == "EnumItem" and p3.EnumType == Enum.ConnectionState then
 			onCapConnectionState(p2, p3, DetailType, SeqByNamespace)
+			
+			return
 		else
 			onCapEvent(p2, p3, DetailType)
 		end
 	end)
 	local SignalR = NewResult:observeEvent("signalR", function(p3, SequenceNumber, p4)
-		-- upvalues: onSignalRConnectionState (upval), isConnectionState (upval)
-		if isConnectionState(p3) then
+		-- upvalues: onSignalRConnectionState (upval)
+		if typeof(p3) == "EnumItem" and p3.EnumType == Enum.ConnectionState then
 			onSignalRConnectionState(p3, SequenceNumber, p4)
 		end
 	end)
@@ -250,8 +254,10 @@ local function subscribeCapNamespace(p2)
 end
 
 return function(p2)
-	-- upvalues: NewResult (ref), RealtimeDeliveryModule (copy), NotificationService (copy), Count (ref), Callback (ref), FramesReceivedCount (ref), subscribeCapNamespace (copy), DebugModule (copy), AcpProtocolModule (copy), ensureReceiver (copy)
-	ensureReceiver()
+	-- upvalues: NewResult (ref), RealtimeDeliveryModule (copy), NotificationService (copy), Count (ref), Callback (ref), FramesReceivedCount (ref), subscribeCapNamespace (copy), DebugModule (copy), AcpProtocolModule (copy)
+	if NewResult == nil then
+		NewResult = RealtimeDeliveryModule.RobloxEventReceiver.new(NotificationService)
+	end
 	Count += 1
 	
 	if Callback == nil then

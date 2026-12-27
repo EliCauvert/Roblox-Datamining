@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local GraphQLError = require(Parent.error.GraphQLError).GraphQLError
 local Language = Parent.language
 local Kind = require(Language.kinds).Kind
@@ -15,44 +12,44 @@ return {
 		-- upvalues: SpecifiedDirectives (copy), Kind (copy), IsTypeDefinitionNodeFunction (copy), IsTypeExtensionNodeFunction (copy), GraphQLError (copy)
 		local NoIsRepeatables = {}
 		local Schema = p1:getSchema()
-		
-		for _, Value in ipairs(if Schema then Schema:getDirectives() else SpecifiedDirectives) do
-			NoIsRepeatables[Value.name] = not Value.isRepeatable
+		local Directives = if Schema then Schema:getDirectives() else SpecifiedDirectives
+		for _, directive in ipairs(Directives) do
+			NoIsRepeatables[directive.name] = not directive.isRepeatable
 		end
-		for _, Definition in ipairs(p1:getDocument().definitions) do
-			if Definition.kind == Kind.DIRECTIVE_DEFINITION then
-				NoIsRepeatables[Definition.name.value] = not Definition.repeatable
+		for _, definition in ipairs(p1:getDocument().definitions) do
+			if definition.kind == Kind.DIRECTIVE_DEFINITION then
+				NoIsRepeatables[definition.name.value] = not definition.repeatable
 			end
 		end
-		local T = {}
-		local T1 = {}
+		local t = {}
+		local t1 = {}
 		
 		return {
 			enter = function(_, p2)
-				-- upvalues: Kind (upval), T (copy), IsTypeDefinitionNodeFunction (upval), IsTypeExtensionNodeFunction (upval), T1 (copy), NoIsRepeatables (copy), p1 (copy), GraphQLError (upval)
+				-- upvalues: Kind (upval), t (copy), IsTypeDefinitionNodeFunction (upval), IsTypeExtensionNodeFunction (upval), t1 (copy), NoIsRepeatables (copy), p1 (copy), GraphQLError (upval)
 				if p2.directives == nil then return end
-				local T2 = nil
+				local T = nil
 				if p2.kind == Kind.SCHEMA_DEFINITION or p2.kind == Kind.SCHEMA_EXTENSION then
-					T2 = T
+					T = t
 				elseif IsTypeDefinitionNodeFunction(p2) or IsTypeExtensionNodeFunction(p2) then
 					local Value = p2.name.value
-					T2 = T1[Value]
+					T = t1[Value]
 					
-					if T2 == nil then
-						T2 = {}
-						T1[Value] = T2
+					if T == nil then
+						T = {}
+						t1[Value] = T
 					end
 				else
-					T2 = {}
+					T = {}
 				end
-				for _, Directive in ipairs(p2.directives) do
-					local Value = Directive.name.value
+				for _, directive in ipairs(p2.directives) do
+					local Value = directive.name.value
 					
 					if NoIsRepeatables[Value] then
-						if T2[Value] then
-							p1:reportError(GraphQLError.new(("The directive \"@%s\" can only be used once at this location."):format(Value), { T2[Value], Directive }))
+						if T[Value] then
+							p1:reportError(GraphQLError.new(("The directive \"@%s\" can only be used once at this location."):format(Value), { T[Value], directive }))
 						else
-							T2[Value] = Directive
+							T[Value] = directive
 						end
 					end
 				end

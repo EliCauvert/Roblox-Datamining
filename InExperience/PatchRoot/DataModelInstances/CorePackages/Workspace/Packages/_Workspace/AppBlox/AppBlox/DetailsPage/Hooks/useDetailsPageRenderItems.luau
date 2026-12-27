@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("AppBlox").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("AppBlox").Parent.React)
 local _ = require(script.Parent.Parent.Types)
 
 return function(p1, HeaderContainer, Vector, Vector1)
@@ -10,12 +7,12 @@ return function(p1, HeaderContainer, Vector, Vector1)
 		-- upvalues: p1 (copy)
 		local List = {}
 		
-		for Key, Value in p1 do
+		for Key, value in p1 do
 			table.insert(List, {
-				index = Value.portraitLayoutOrder + 1,
-				renderComponent = Value.renderComponent,
-				showCornerGradient = Value.showCornerGradient,
-				useSelectionBumper = Value.useSelectionBumper,
+				index = value.portraitLayoutOrder + 1,
+				renderComponent = value.renderComponent,
+				showCornerGradient = value.showCornerGradient,
+				useSelectionBumper = value.useSelectionBumper,
 				key = Key
 			})
 		end

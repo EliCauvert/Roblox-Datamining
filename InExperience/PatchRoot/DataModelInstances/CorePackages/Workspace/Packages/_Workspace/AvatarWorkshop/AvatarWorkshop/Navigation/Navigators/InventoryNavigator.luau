@@ -1,17 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local ScreensModule = require(AvatarWorkshop.Navigation.Screens)
-local TabsNavigatorViewModule = require(AvatarWorkshop.Navigation.NavigatorViews.TabsNavigatorView)
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local SlotsNavigatorViewModule = require(AvatarWorkshop.Navigation.NavigatorViews.SlotsNavigatorView)
 local InventoryGridContainerModule = require(AvatarWorkshop.Components.Inventory.InventoryGrid.InventoryGridContainer)
-local EmotesPageContainerModule = require(AvatarWorkshop.Components.Emotes.EmotesPageContainer)
 local CreateInventoryPageRouteModule = require(script.Parent.createInventoryPageRoute)
 local CreatePageGroupRouteModule = require(script.Parent.createPageGroupRoute)
-local Inventory = ScreensModule.Inventory
+local Inventory = require(AvatarWorkshop.Navigation.Screens).Inventory
 
-return require(script.Parent.createPagesNavigator)(TabsNavigatorViewModule, {
+return require(script.Parent.createPagesNavigator)(require(AvatarWorkshop.Navigation.NavigatorViews.TabsNavigatorView), {
 	CreateInventoryPageRouteModule(Inventory.Avatars, InventoryGridContainerModule),
 	CreatePageGroupRouteModule(Inventory.Body.Root, SlotsNavigatorViewModule, {
 		CreateInventoryPageRouteModule(Inventory.Body.FullBody, InventoryGridContainerModule),
@@ -50,7 +44,7 @@ return require(script.Parent.createPagesNavigator)(TabsNavigatorViewModule, {
 		CreateInventoryPageRouteModule(Inventory.Animations.Climb, InventoryGridContainerModule),
 		CreateInventoryPageRouteModule(Inventory.Animations.Swim, InventoryGridContainerModule)
 	}),
-	CreateInventoryPageRouteModule(Inventory.Emotes, EmotesPageContainerModule),
+	CreateInventoryPageRouteModule(Inventory.Emotes, (require(AvatarWorkshop.Components.Emotes.EmotesPageContainer))),
 	CreatePageGroupRouteModule(Inventory.Makeup.Root, SlotsNavigatorViewModule, {
 		CreateInventoryPageRouteModule(Inventory.Makeup.Looks, InventoryGridContainerModule),
 		CreateInventoryPageRouteModule(Inventory.Makeup.Eyes, InventoryGridContainerModule),

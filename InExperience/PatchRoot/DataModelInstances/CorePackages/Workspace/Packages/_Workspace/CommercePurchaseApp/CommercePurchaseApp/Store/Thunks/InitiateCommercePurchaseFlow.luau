@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local CommercePurchaseApp = script:FindFirstAncestor("CommercePurchaseApp")
+﻿local CommercePurchaseApp = script:FindFirstAncestor("CommercePurchaseApp")
 local CommerceService = game:GetService("CommerceService")
 local CommercePurchaseFailedModule = require(CommercePurchaseApp.Store.Actions.CommercePurchaseFailed)
 local CommercePurchaseStartedModule = require(CommercePurchaseApp.Store.Actions.CommercePurchaseStarted)
@@ -28,6 +25,8 @@ local function handleError(p1, p2, ToastTitle)
 			toastTitle = ToastTitle
 		}))
 		p2:dispatch(CommercePurchaseEndedModule())
+		
+		return
 	else
 		p2:dispatch(CommercePurchaseFailedModule(ConvertErrorMessageToErrorCodeResult))
 	end
@@ -45,6 +44,8 @@ return function(CommerceProductId, ToastTitle)
 		
 		if Success then
 			p1:dispatch(CommercePurchaseCheckoutModule(Result.CheckoutSessionId))
+			
+			return
 		else
 			handleError(Result, p1, ToastTitle)
 		end

@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+﻿local CreateSearchQueryStoreModule = require(script.createSearchQueryStore)
 
-local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
-local CreateSearchQueryStoreModule = require(script.createSearchQueryStore)
-
-return SignalsModule.createComputed(function()
+return require(script:FindFirstAncestor("BuildExperience").Parent.Signals).createComputed(function()
 	-- upvalues: CreateSearchQueryStoreModule (copy)
 	return CreateSearchQueryStoreModule()
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local InstanceofFunction = LuauPolyfillModule.instanceof
@@ -11,13 +8,7 @@ local Kind = GraphQLModule.Kind
 
 local function printTypeNode(Type)
 	-- upvalues: Boolean (copy), Kind (copy), printTypeNode (copy)
-	if Boolean.toJSBoolean(Type.kind == Kind.LIST_TYPE) then
-		return ("[%s]"):format(printTypeNode(Type.type))
-	elseif Boolean.toJSBoolean(Type.kind == Kind.NON_NULL_TYPE) then
-		return ("%s!"):format(printTypeNode(Type.type))
-	else
-		return Type.name.value
-	end
+	return if Boolean.toJSBoolean(Type.kind == Kind.LIST_TYPE) then ("[%s]"):format(printTypeNode(Type.type)) elseif Boolean.toJSBoolean(Type.kind == Kind.NON_NULL_TYPE) then ("%s!"):format(printTypeNode(Type.type)) else Type.name.value
 end
 
 local CompareVal = {

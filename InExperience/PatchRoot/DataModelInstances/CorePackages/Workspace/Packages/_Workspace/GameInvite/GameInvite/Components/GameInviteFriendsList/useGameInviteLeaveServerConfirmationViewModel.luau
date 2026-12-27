@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local GameInvite = script:FindFirstAncestor("GameInvite")
+﻿local GameInvite = script:FindFirstAncestor("GameInvite")
 local Parent = GameInvite.Parent
 local ReactModule = require(Parent.React)
 local DataHydrationModule = require(Parent.DataHydration)
@@ -16,7 +13,7 @@ local IsInThisServerModule = require(GameInvite.utils.isInThisServer)
 local _ = require(script.Parent.joinFriendFromExperience)
 local NavigateBack = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
 local InGame = DataHydrationModule.Presence.PresenceEnums.PresenceType.InGame
-local Flags = { skipFetch = true }
+local config = { skipFetch = true }
 
 local function getJoinTarget(UserId, p1)
 	-- upvalues: NotificationsCommonModule (copy), FFlagGameInviteHidePresenceInOtherExperienceModule (copy), IsInCurrentExperienceModule (copy), InGame (copy), IsInThisServerModule (copy)
@@ -31,11 +28,11 @@ local function getJoinTarget(UserId, p1)
 end
 
 return function(p1)
-	-- upvalues: UseGetPresenceByUserIdFunction (copy), Flags (copy), ReactModule (copy), getJoinTarget (copy), NavigateBack (copy), InputHandlersModule (copy)
+	-- upvalues: UseGetPresenceByUserIdFunction (copy), config (copy), ReactModule (copy), getJoinTarget (copy), NavigateBack (copy), InputHandlersModule (copy)
 	local UserId = p1.userId
 	local OnJoinFunction = p1.onJoin
 	local OnCloseFunction = p1.onClose
-	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(UserId, Flags)
+	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(UserId, config)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: getJoinTarget (upval), UserId (copy), UseGetPresenceByUserIdResult (copy)
 		return (getJoinTarget(UserId, UseGetPresenceByUserIdResult))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
 local AdCampaignEligibilityToolModule = require(BuildExperience.Chat.adCampaignEligibilityTool)
@@ -16,10 +13,10 @@ local function areUserImagesEqual(Images, Images1): boolean
 	if #Images2 ~= #Images1_1 then
 		return false
 	end
-	for i, Value in Images2 do
+	for i, value in Images2 do
 		local Image = Images1_1[i]
 		
-		if Image == nil or Value.capture ~= Image.capture or Value.uri ~= Image.uri then
+		if Image == nil or value.capture ~= Image.capture or value.uri ~= Image.uri then
 			return false
 		end
 	end
@@ -34,12 +31,12 @@ local function areResourceAttachmentsEqual(ResourceAttachments, ResourceAttachme
 	if #ResourceAttachments2 ~= #ResourceAttachments1_1 then
 		return false
 	end
-	for i, Value in ResourceAttachments2 do
+	for i, value in ResourceAttachments2 do
 		local ResourceAttachment = ResourceAttachments1_1[i]
 		
-		if ResourceAttachment == nil or Value.type ~= ResourceAttachment.type or ChatTypesModule.getResourceAttachmentUri(Value) ~= ChatTypesModule.getResourceAttachmentUri(ResourceAttachment) then
+		if ResourceAttachment == nil or value.type ~= ResourceAttachment.type or ChatTypesModule.getResourceAttachmentUri(value) ~= ChatTypesModule.getResourceAttachmentUri(ResourceAttachment) then
 			return false
-		elseif Value.type == "resource_link" and ResourceAttachment.type == "resource_link" and Value.name ~= ResourceAttachment.name then
+		elseif value.type == "resource_link" and ResourceAttachment.type == "resource_link" and value.name ~= ResourceAttachment.name then
 			return false
 		end
 	end
@@ -49,8 +46,8 @@ end
 local function hasCampaignCard(Message): boolean
 	-- upvalues: AdCampaignEligibilityToolModule (copy)
 	if Message.turnState ~= nil and Message.turnState.toolCalls ~= nil then
-		for _, ToolCall in Message.turnState.toolCalls do
-			if AdCampaignEligibilityToolModule.isCompletedEligibilityToolCall(ToolCall) then
+		for _, toolCall in Message.turnState.toolCalls do
+			if AdCampaignEligibilityToolModule.isCompletedEligibilityToolCall(toolCall) then
 				return true
 			end
 		end
@@ -62,25 +59,21 @@ return ReactModule.memo(function(Frame: Frame)
 	-- upvalues: ReactModule (copy), ChatUserMessageModule (copy), ChatTurnBlockModule (copy), FFlagBuildAgentAdCampaignCardModule (copy)
 	local Message = Frame.message
 	
-	if Message.kind == "user_message" then
-		return ReactModule.createElement(ChatUserMessageModule, { message = Message, LayoutOrder = Frame.LayoutOrder })
-	else
-		return ReactModule.createElement(ChatTurnBlockModule, {
-			turn = Message,
-			LayoutOrder = Frame.LayoutOrder,
-			clockBinding = Frame.clockBinding,
-			localToolActions = Frame.localToolActions,
-			onPlaytest = Frame.onPlaytest,
-			onPublish = Frame.onPublish,
-			isPlaytestLoading = Frame.isPlaytestLoading,
-			onAgentAdCampaignOfferSelected = if FFlagBuildAgentAdCampaignCardModule then Frame.onAgentAdCampaignOfferSelected else nil,
-			isPageVisible = Frame.isPageVisible,
-			scrollingFrameRef = Frame.scrollingFrameRef,
-			isAgentAdCampaignCreateDisabled = Frame.isAgentAdCampaignCreateDisabled,
-			getAgentAdCampaignCardState = if FFlagBuildAgentAdCampaignCardModule then Frame.getAgentAdCampaignCardState else nil,
-			onAgentAdCampaignActive = if FFlagBuildAgentAdCampaignCardModule then Frame.onAgentAdCampaignActive else nil
-		})
-	end
+	return if Message.kind == "user_message" then ReactModule.createElement(ChatUserMessageModule, { message = Message, LayoutOrder = Frame.LayoutOrder }) else ReactModule.createElement(ChatTurnBlockModule, {
+		turn = Message,
+		LayoutOrder = Frame.LayoutOrder,
+		clockBinding = Frame.clockBinding,
+		localToolActions = Frame.localToolActions,
+		onPlaytest = Frame.onPlaytest,
+		onPublish = Frame.onPublish,
+		isPlaytestLoading = Frame.isPlaytestLoading,
+		onAgentAdCampaignOfferSelected = if FFlagBuildAgentAdCampaignCardModule then Frame.onAgentAdCampaignOfferSelected else nil,
+		isPageVisible = Frame.isPageVisible,
+		scrollingFrameRef = Frame.scrollingFrameRef,
+		isAgentAdCampaignCreateDisabled = Frame.isAgentAdCampaignCreateDisabled,
+		getAgentAdCampaignCardState = if FFlagBuildAgentAdCampaignCardModule then Frame.getAgentAdCampaignCardState else nil,
+		onAgentAdCampaignActive = if FFlagBuildAgentAdCampaignCardModule then Frame.onAgentAdCampaignActive else nil
+	})
 end, function(Frame, Frame1)
 	-- upvalues: areUserImagesEqual (copy), areResourceAttachmentsEqual (copy), FFlagBuildAgentAdCampaignCardModule (copy), hasCampaignCard (copy)
 	local Message = Frame.message

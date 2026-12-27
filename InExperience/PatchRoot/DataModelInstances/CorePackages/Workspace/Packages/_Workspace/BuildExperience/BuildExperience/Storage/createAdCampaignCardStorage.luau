@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.0ms ]]
-
-local FFlagBuildAgentAdCampaignCardModule = require(script:FindFirstAncestor("BuildExperience").Flags.FFlagBuildAgentAdCampaignCard)
-local Set = {
+﻿local FFlagBuildAgentAdCampaignCardModule = require(script:FindFirstAncestor("BuildExperience").Flags.FFlagBuildAgentAdCampaignCard)
+local config = {
 	creating = true,
 	processing = true,
 	created = true,
@@ -13,150 +10,117 @@ local Set = {
 	failed = true
 }
 
-local function isNonemptyString(CampaignId): boolean --[[ Line: 95 | Recovered 6 calls inlined by the compiler ]]
-	return type(CampaignId) == "string" and CampaignId ~= ""
+local function _(p1): boolean
+	return type(p1) == "string" and p1 ~= ""
 end
 
-local function isCount(A: number): boolean
-	return type(A) == "number" and (A >= 0 and A < math.huge) and A % 1 == 0
+local _ = function(p1: number): boolean
+	return type(p1) == "number" and (p1 >= 0 and p1 < 1e999) and p1 % 1 == 0
 end
 
 local function isRecord(p1, SessionId, ToolCallId): boolean
-	-- upvalues: Set (copy), isNonemptyString (copy)
+	-- upvalues: config (copy)
 	if type(p1) ~= "table" then
 		return false
 	end
 	local Flag = false
-	
-	if p1.sessionId == SessionId then
+	repeat
+		if p1.sessionId ~= SessionId then break end
 		Flag = false
 		
-		if p1.toolCallId == ToolCallId then
-			Flag = isNonemptyString(SessionId)
-			
-			if Flag then
-				Flag = isNonemptyString(ToolCallId)
-				
-				if Flag then
-					local UniverseId: number = p1.universeId
-					Flag = type(UniverseId) == "number" and (UniverseId >= 0 and (UniverseId < math.huge and UniverseId % 1 == 0))
-					
-					if Flag then
-						Flag = false
-						
-						if p1.universeId > 0 then
-							local IdempotencyKey = p1.idempotencyKey
-							Flag = isNonemptyString(IdempotencyKey)
-							
-							if Flag then
-								local NoCampaignOption = p1.campaignOption == nil
-								
-								if not NoCampaignOption then
-									local CampaignOption = p1.campaignOption
-									Flag = isNonemptyString(CampaignOption)
-									NoCampaignOption = Flag
-								end
-								if NoCampaignOption then
-									local IsFree = p1.fundingType == "free"
-									
-									if not IsFree then
-										Flag = false
-										IsFree = p1.fundingType == "paid"
-									end
-									if IsFree then
-										local Flag1 = false
-										
-										if p1.durationDays == nil and p1.displayAmountRobux == nil then
-											Flag1 = true
-										else
-											local DurationDays: number = p1.durationDays
-											Flag = type(DurationDays) == "number" and (DurationDays >= 0 and (DurationDays < math.huge and DurationDays % 1 == 0))
-											
-											if Flag then
-												Flag = false
-												
-												if p1.durationDays > 0 then
-													local DisplayAmountRobux: number = p1.displayAmountRobux
-													Flag = type(DisplayAmountRobux) == "number" and (DisplayAmountRobux >= 0 and (DisplayAmountRobux < math.huge and DisplayAmountRobux % 1 == 0))
-													
-													if Flag then
-														Flag1 = true
-													end
-												end
-											end
-										end
-										if Flag1 then
-											Flag = false
-											
-											if type(p1.phase) == "string" then
-												Flag = false
-												
-												if Set[p1.phase] == true then
-													if p1.phase == "active" or p1.phase == "created" then
-														local CampaignId = p1.campaignId
-														Flag = isNonemptyString(CampaignId)
-													else
-														Flag = p1.campaignId == nil
-													end
-													if Flag then
-														local NoCampaignStatus = p1.campaignStatus == nil
-														
-														if not NoCampaignStatus then
-															local CampaignStatus = p1.campaignStatus
-															Flag = isNonemptyString(CampaignStatus)
-															NoCampaignStatus = Flag
-														end
-														if NoCampaignStatus then
-															local Flag2 = false
-															
-															if p1.lastErrorCode == nil or type(p1.lastErrorCode) == "string" then
-																Flag2 = true
-															else
-																Flag = false
-																
-																if type(p1.lastErrorCode) == "number" then
-																	Flag = false
-																	
-																	if math.abs(p1.lastErrorCode) < math.huge then
-																		Flag2 = true
-																	end
-																end
-															end
-															if Flag2 then
-																local NoLastErrorMessage = p1.lastErrorMessage == nil
-																
-																if not NoLastErrorMessage then
-																	Flag = false
-																	NoLastErrorMessage = type(p1.lastErrorMessage) == "string"
-																end
-																if NoLastErrorMessage then
-																	local CreatedAtMs: number = p1.createdAtMs
-																	Flag = type(CreatedAtMs) == "number" and (CreatedAtMs >= 0 and (CreatedAtMs < math.huge and CreatedAtMs % 1 == 0))
-																	
-																	if Flag then
-																		local UpdatedAtMs: number = p1.updatedAtMs
-																		Flag = type(UpdatedAtMs) == "number" and (UpdatedAtMs >= 0 and (UpdatedAtMs < math.huge and UpdatedAtMs % 1 == 0) and p1.createdAtMs <= p1.updatedAtMs)
-																	end
-																end
-															end
-														end
-													end
-												end
-											end
-										end
-									end
-								end
-							end
-						end
-					end
-				end
-			end
+		if p1.toolCallId ~= ToolCallId then break end
+		Flag = type(SessionId) == "string" and SessionId ~= ""
+		
+		if not Flag then break end
+		Flag = type(ToolCallId) == "string" and ToolCallId ~= ""
+		
+		if not Flag then break end
+		local UniverseId: number = p1.universeId
+		Flag = type(UniverseId) == "number" and (UniverseId >= 0 and (UniverseId < 1e999 and UniverseId % 1 == 0))
+		
+		if not Flag then break end
+		Flag = false
+		
+		if p1.universeId <= 0 then break end
+		local IdempotencyKey = p1.idempotencyKey
+		Flag = type(IdempotencyKey) == "string" and IdempotencyKey ~= ""
+		
+		if not Flag then break end
+		local NoCampaignOption = p1.campaignOption == nil
+		
+		if not NoCampaignOption then
+			local CampaignOption = p1.campaignOption
+			Flag = type(CampaignOption) == "string" and CampaignOption ~= ""
+			NoCampaignOption = Flag
 		end
-	end
+		if not NoCampaignOption then break end
+		local IsFree = p1.fundingType == "free"
+		
+		if not IsFree then
+			Flag = false
+			IsFree = p1.fundingType == "paid"
+		end
+		if not IsFree then break end
+		if p1.durationDays ~= nil or p1.displayAmountRobux ~= nil then
+			local DurationDays: number = p1.durationDays
+			Flag = type(DurationDays) == "number" and (DurationDays >= 0 and (DurationDays < 1e999 and DurationDays % 1 == 0))
+			
+			if not Flag then break end
+			Flag = false
+			
+			if p1.durationDays <= 0 then break end
+			local DisplayAmountRobux: number = p1.displayAmountRobux
+			Flag = type(DisplayAmountRobux) == "number" and (DisplayAmountRobux >= 0 and (DisplayAmountRobux < 1e999 and DisplayAmountRobux % 1 == 0))
+			
+			if not Flag then break end
+		end
+		Flag = false
+		
+		if type(p1.phase) ~= "string" then break end
+		Flag = false
+		
+		if config[p1.phase] ~= true then break end
+		if p1.phase == "active" or p1.phase == "created" then
+			local CampaignId = p1.campaignId
+			Flag = type(CampaignId) == "string" and CampaignId ~= ""
+		else
+			Flag = p1.campaignId == nil
+		end
+		if not Flag then break end
+		local NoCampaignStatus = p1.campaignStatus == nil
+		
+		if not NoCampaignStatus then
+			local CampaignStatus = p1.campaignStatus
+			Flag = type(CampaignStatus) == "string" and CampaignStatus ~= ""
+			NoCampaignStatus = Flag
+		end
+		if not NoCampaignStatus then break end
+		if p1.lastErrorCode ~= nil and type(p1.lastErrorCode) ~= "string" then
+			Flag = false
+			
+			if type(p1.lastErrorCode) ~= "number" then break end
+			Flag = false
+			
+			if math.abs(p1.lastErrorCode) >= 1e999 then break end
+		end
+		local NoLastErrorMessage = p1.lastErrorMessage == nil
+		
+		if not NoLastErrorMessage then
+			Flag = false
+			NoLastErrorMessage = type(p1.lastErrorMessage) == "string"
+		end
+		if not NoLastErrorMessage then break end
+		local CreatedAtMs: number = p1.createdAtMs
+		Flag = type(CreatedAtMs) == "number" and (CreatedAtMs >= 0 and (CreatedAtMs < 1e999 and CreatedAtMs % 1 == 0))
+		
+		if not Flag then break end
+		local UpdatedAtMs: number = p1.updatedAtMs
+		Flag = type(UpdatedAtMs) == "number" and (UpdatedAtMs >= 0 and (UpdatedAtMs < 1e999 and UpdatedAtMs % 1 == 0) and p1.createdAtMs <= p1.updatedAtMs)
+	until true
 	return Flag
 end
 
-local function readRecord(Tbl) --[[ Line: 134 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(Tbl)
 	local Copy = table.clone(Tbl)
 	
 	if Copy.phase == "active" then
@@ -167,14 +131,14 @@ end
 
 local function isDurableAttempt(p1): boolean
 	local UserId: number = p1.userId
-	local IsUserIdMatch: boolean = type(UserId) == "number" and (UserId >= 0 and (UserId < math.huge and UserId % 1 == 0))
+	local IsUserIdMatch: boolean = type(UserId) == "number" and (UserId >= 0 and (UserId < 1e999 and UserId % 1 == 0))
 	
 	if IsUserIdMatch then
 		IsUserIdMatch = false
 		
 		if p1.userId > 0 then
 			local AttemptStartedAtMs: number = p1.attemptStartedAtMs
-			IsUserIdMatch = type(AttemptStartedAtMs) == "number" and (AttemptStartedAtMs >= 0 and (AttemptStartedAtMs < math.huge and AttemptStartedAtMs % 1 == 0) and (type(p1.hasAmbiguousFailure) == "boolean" and (if p1.campaignOption == "feedback" then p1.durationDays ~= nil and p1.displayAmountRobux ~= nil else p1.campaignOption == "plays" and (p1.durationDays ~= nil and p1.displayAmountRobux ~= nil))))
+			IsUserIdMatch = type(AttemptStartedAtMs) == "number" and (AttemptStartedAtMs >= 0 and (AttemptStartedAtMs < 1e999 and AttemptStartedAtMs % 1 == 0) and (type(p1.hasAmbiguousFailure) == "boolean" and (if p1.campaignOption == "feedback" then p1.durationDays ~= nil and p1.displayAmountRobux ~= nil else p1.campaignOption == "plays" and (p1.durationDays ~= nil and p1.displayAmountRobux ~= nil))))
 		end
 	end
 	return IsUserIdMatch
@@ -197,8 +161,8 @@ local function readNamespace(p1)
 end
 
 return function(p1)
-	-- upvalues: sameAttempt (copy), readNamespace (copy), isRecord (copy), FFlagBuildAgentAdCampaignCardModule (copy), isDurableAttempt (copy), readRecord (copy)
-	local function readData()
+	-- upvalues: sameAttempt (copy), readNamespace (copy), isRecord (copy), FFlagBuildAgentAdCampaignCardModule (copy), isDurableAttempt (copy)
+	local function _()
 		-- upvalues: p1 (copy)
 		local Success, Result, Result3 = pcall(p1.readData)
 		
@@ -208,7 +172,7 @@ return function(p1)
 		return Success, Result3
 	end
 	
-	local function writeData(p2): boolean
+	local _ = function(p2): boolean
 		-- upvalues: p1 (copy)
 		local Success, Result = pcall(p1.writeData, p2)
 		
@@ -234,7 +198,7 @@ return function(p1)
 		return p2, false
 	end
 	
-	local function load()
+	local _ = function()
 		-- upvalues: v1 (ref), p1 (copy), readNamespace (upval)
 		if v1 ~= nil then
 			return v1, nil
@@ -255,7 +219,7 @@ return function(p1)
 	end
 	
 	local function get(SessionId, ToolCallId)
-		-- upvalues: Tbl (copy), Tbl1 (copy), v1 (ref), p1 (copy), readNamespace (upval), isRecord (upval), FFlagBuildAgentAdCampaignCardModule (upval), isDurableAttempt (upval), beforeUnsentPreflight (copy), readRecord (upval)
+		-- upvalues: Tbl (copy), Tbl1 (copy), v1 (ref), p1 (copy), readNamespace (upval), isRecord (upval), FFlagBuildAgentAdCampaignCardModule (upval), isDurableAttempt (upval), beforeUnsentPreflight (copy)
 		local Entry = if Tbl[SessionId] == nil then nil else Tbl[SessionId][ToolCallId]
 		
 		if Entry == nil then
@@ -308,12 +272,12 @@ return function(p1)
 						errorCode = "malformed_record"
 					}
 				end
-				local Enabled = false
+				local v4 = false
 				
 				if FFlagBuildAgentAdCampaignCardModule then
-					Tbl2, Enabled = beforeUnsentPreflight(SessionId, ToolCallId, Tbl2)
+					Tbl2, v65 = beforeUnsentPreflight(SessionId, ToolCallId, Tbl2)
 				end
-				local Data = { isAvailable = true, isPersisted = not Enabled }
+				local config = { isAvailable = true, isPersisted = not v4 }
 				local Copy = nil
 				
 				if Tbl2 == nil then
@@ -325,20 +289,30 @@ return function(p1)
 						Copy.phase = "created"
 					end
 				end
-				Data.record = Copy
+				config.record = Copy
 				
-				return Data
+				return config
 			else
-				local Flags = { isAvailable = true, isPersisted = false }
-				Flags.record = readRecord(Entry1)
+				local config = { isAvailable = true, isPersisted = false }
+				local Copy = table.clone(Entry1)
 				
-				return Flags
+				if Copy.phase == "active" then
+					Copy.phase = "created"
+				end
+				config.record = Copy
+				
+				return config
 			end
 		else
-			local Flags = { isAvailable = true, isPersisted = false }
-			Flags.record = readRecord(Entry)
+			local config = { isAvailable = true, isPersisted = false }
+			local Copy = table.clone(Entry)
 			
-			return Flags
+			if Copy.phase == "active" then
+				Copy.phase = "created"
+			end
+			config.record = Copy
+			
+			return config
 		end
 	end
 	
@@ -362,53 +336,52 @@ return function(p1)
 		end
 		local Copy = table.clone(Namespace)
 		Copy.sessions = table.clone(Namespace.sessions)
-		local T = {}
+		local t = {}
 		local Flag = false
 		
-		for i, Value in Tbl do
+		for i, value in Tbl do
 			local Session = Copy.sessions[i]
 			
 			if Session == nil or type(Session) == "table" then
-				local T1 = if Session == nil then {} else table.clone(Session)
-				
-				for i2, Value1 in Value do
-					local Entry = T1[i2]
+				local T = if Session == nil then {} else table.clone(Session)
+				for i2, value1 in value do
+					local Entry = T[i2]
 					
 					if Entry ~= nil and not isRecord(Entry, i, i2) then
-						T[i] = T[i] or {}
-						T[i][i2] = true
+						t[i] = t[i] or {}
+						t[i][i2] = true
 						continue
 					end
-					if Entry ~= nil and (Entry.universeId ~= Value1.universeId or Value1.updatedAtMs < Entry.updatedAtMs or Entry.campaignId ~= nil and Entry.campaignId ~= Value1.campaignId or FFlagBuildAgentAdCampaignCardModule and Value1.userId ~= nil and not sameAttempt(Entry, Value1)) then
-						T[i] = T[i] or {}
-						T[i][i2] = true
-					else
-						T1[i2] = table.clone(Value1)
+					if Entry == nil or Entry.universeId == value1.universeId and value1.updatedAtMs >= Entry.updatedAtMs and (Entry.campaignId == nil or Entry.campaignId == value1.campaignId) and (not FFlagBuildAgentAdCampaignCardModule or value1.userId == nil or sameAttempt(Entry, value1)) then
+						T[i2] = table.clone(value1)
 						Flag = true
+					else
+						t[i] = t[i] or {}
+						t[i][i2] = true
 					end
 				end
-				Copy.sessions[i] = T1
+				Copy.sessions[i] = T
 			else
-				T[i] = {}
+				t[i] = {}
 				
-				for i1 in Value do
-					T[i][i1] = true
+				for i1 in value do
+					t[i][i1] = true
 				end
 			end
 		end
-		for i, Value in T do
-			for i3 in Value do
-				local Entry = Tbl1[i] or {}
-				Entry[i3] = table.clone(Tbl[i][i3])
-				Tbl1[i] = Entry
-				Tbl[i][i3] = nil
+		for i3, value2 in t do
+			for i4 in value2 do
+				local Entry = Tbl1[i3] or {}
+				Entry[i4] = table.clone(Tbl[i3][i4])
+				Tbl1[i3] = Entry
+				Tbl[i3][i4] = nil
 			end
-			if next(Tbl[i]) == nil then
-				Tbl[i] = nil
+			if next(Tbl[i3]) == nil then
+				Tbl[i3] = nil
 			end
 		end
 		if not Flag then
-			return next(T) == nil
+			return next(t) == nil
 		end
 		local Copy1 = table.clone(Result3)
 		Copy1.adCampaignCards = Copy
@@ -421,7 +394,7 @@ return function(p1)
 			v1 = Copy
 			table.clear(Tbl)
 			
-			return next(T) == nil
+			return next(t) == nil
 		else
 			return false
 		end
@@ -443,7 +416,7 @@ return function(p1)
 	return {
 		get = get,
 		list = function(p2)
-			-- upvalues: v1 (ref), p1 (copy), readNamespace (upval), Tbl1 (copy), Tbl (copy), isRecord (upval), FFlagBuildAgentAdCampaignCardModule (upval), isDurableAttempt (upval), beforeUnsentPreflight (copy), readRecord (upval)
+			-- upvalues: v1 (ref), p1 (copy), readNamespace (upval), Tbl1 (copy), Tbl (copy), isRecord (upval), FFlagBuildAgentAdCampaignCardModule (upval), isDurableAttempt (upval), beforeUnsentPreflight (copy)
 			if type(p2) ~= "string" or p2 == "" then
 				return {
 					isAvailable = false,
@@ -479,21 +452,27 @@ return function(p1)
 				Session = nil
 			end
 			local T = if Session == nil then {} else table.clone(Session)
-			
-			for i, Value in Tbl1[p2] or {} do
-				T[i] = Value
+			local Entry = Tbl1[p2] or {}
+			for i, value in Entry do
+				T[i] = value
 			end
-			for i1, Value1 in Tbl[p2] or {} do
-				T[i1] = Value1
+			local Entry1 = Tbl[p2] or {}
+			for i1, value1 in Entry1 do
+				T[i1] = value1
 			end
 			local List = {}
 			
-			for i2, Value2 in T do
-				if isRecord(Value2, p2, i2) and (not FFlagBuildAgentAdCampaignCardModule or Value2.userId == nil or isDurableAttempt(Value2)) then
-					local BeforeUnsentPreflightResult = if FFlagBuildAgentAdCampaignCardModule then beforeUnsentPreflight(p2, i2, Value2) else Value2
+			for i2, value2 in T do
+				if isRecord(value2, p2, i2) and (not FFlagBuildAgentAdCampaignCardModule or value2.userId == nil or isDurableAttempt(value2)) then
+					local BeforeUnsentPreflightResult = if FFlagBuildAgentAdCampaignCardModule then beforeUnsentPreflight(p2, i2, value2) else value2
 					
 					if BeforeUnsentPreflightResult ~= nil then
-						table.insert(List, readRecord(BeforeUnsentPreflightResult))
+						local Copy = table.clone(BeforeUnsentPreflightResult)
+						
+						if Copy.phase == "active" then
+							Copy.phase = "created"
+						end
+						table.insert(List, Copy)
 					end
 				end
 			end
@@ -619,13 +598,13 @@ return function(p1)
 			if next(Tbl) == nil then
 				local NowMs: number = p3.nowMs
 				
-				if type(NowMs) == "number" and (NowMs >= 0 and (NowMs < math.huge and NowMs % 1 == 0)) then
+				if type(NowMs) == "number" and (NowMs >= 0 and (NowMs < 1e999 and NowMs % 1 == 0)) then
 					local RetentionMs: number = p3.retentionMs
 					
-					if type(RetentionMs) == "number" and (RetentionMs >= 0 and (RetentionMs < math.huge and RetentionMs % 1 == 0)) then
+					if type(RetentionMs) == "number" and (RetentionMs >= 0 and (RetentionMs < 1e999 and RetentionMs % 1 == 0)) then
 						local MaxRecords: number = p3.maxRecords
 						
-						if type(MaxRecords) == "number" and (MaxRecords >= 0 and (MaxRecords < math.huge and MaxRecords % 1 == 0)) then
+						if type(MaxRecords) == "number" and (MaxRecords >= 0 and (MaxRecords < 1e999 and MaxRecords % 1 == 0)) then
 							local Success, Result, Result3 = pcall(p1.readData)
 							
 							if Success then
@@ -642,17 +621,17 @@ return function(p1)
 							local List = {}
 							local Count = 0
 							
-							for i, Session in Namespace.sessions do
-								if type(Session) == "table" then
+							for i, session in Namespace.sessions do
+								if type(session) == "table" then
 									local LoadedToolCallIdsBySessionEntry = p3.loadedToolCallIdsBySession[i]
 									
-									for i1, Value in Session do
-										if isRecord(Value, i, i1) and Value.universeId == p3.universeId then
+									for i1, value in session do
+										if isRecord(value, i, i1) and value.universeId == p3.universeId then
 											Count += 1
-											local Inverted: boolean = Value.campaignId ~= nil and (p3.settledCampaignIds[Value.campaignId] == true and (LoadedToolCallIdsBySessionEntry ~= nil and not LoadedToolCallIdsBySessionEntry[i1]))
+											local Inverted: boolean = value.campaignId ~= nil and (p3.settledCampaignIds[value.campaignId] == true and (LoadedToolCallIdsBySessionEntry ~= nil and not LoadedToolCallIdsBySessionEntry[i1]))
 											
-											if p3.retentionMs < p3.nowMs - Value.updatedAtMs and Inverted then
-												table.insert(List, Value)
+											if p3.retentionMs < p3.nowMs - value.updatedAtMs and Inverted then
+												table.insert(List, value)
 											end
 										end
 									end
@@ -667,20 +646,20 @@ return function(p1)
 							local Copy = table.clone(Namespace)
 							Copy.sessions = table.clone(Namespace.sessions)
 							
-							for i = 1, math.min(Count - p3.maxRecords, #List) do
-								local Item = List[i]
-								local Copy1 = table.clone(Copy.sessions[Item.sessionId])
-								Copy1[Item.toolCallId] = nil
-								Copy.sessions[Item.sessionId] = Copy1
+							for i2 = 1, math.min(Count - p3.maxRecords, #List) do
+								local Entry = List[i2]
+								local Copy1 = table.clone(Copy.sessions[Entry.sessionId])
+								Copy1[Entry.toolCallId] = nil
+								Copy.sessions[Entry.sessionId] = Copy1
 							end
 							local Copy2 = table.clone(Result3)
 							Copy2.adCampaignCards = Copy
-							local Enabled, Result1 = pcall(p1.writeData, Copy2)
+							local v3, Result1 = pcall(p1.writeData, Copy2)
 							
-							if Enabled then
-								Enabled = Result1 == true
+							if v3 then
+								v3 = Result1 == true
 							end
-							if Enabled then
+							if v3 then
 								v1 = Copy
 								
 								return true, true

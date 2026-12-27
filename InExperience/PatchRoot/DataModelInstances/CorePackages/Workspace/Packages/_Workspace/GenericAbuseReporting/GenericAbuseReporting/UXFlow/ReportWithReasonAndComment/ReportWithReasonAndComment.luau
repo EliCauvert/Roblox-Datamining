@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local ReactModule = require(GenericAbuseReporting.Parent.React)
 local FrameModule = require(GenericAbuseReporting.Common.Frame)
 local SimpleSubmitDialogModule = require(GenericAbuseReporting.Dialogs.SimpleSubmitDialog)
@@ -28,26 +25,6 @@ return function(p1)
 			accumulated_time_ms = workspace:GetServerTimeNow() * 1000
 		}))
 	end, { UseAnalyticsDispatchModuleResult, p1.analyticsContext })
-	local UseResult = ReactModule.useCallback(function(p2, p3)
-		-- upvalues: p1 (copy), UseAnalyticsSubmitDispatchModuleResult (copy)
-		if (if p1.onSubmitProps.hasNextSteps then p1.onSubmitProps.onProceedToNextStep(p2, p3) else p1.onSubmitProps.onSubmit(p2, p3)) and not p1.onSubmitProps.hasNextSteps then
-			UseAnalyticsSubmitDispatchModuleResult("Submit")
-		end
-	end, { UseAnalyticsSubmitDispatchModuleResult, p1.onSubmitProps })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), UseAnalyticsSubmitDispatchModuleResult (copy)
-		if not p1.onCloseProps then
-			UseAnalyticsSubmitDispatchModuleResult("Abandon")
-			
-			return
-		end
-		if p1.onCloseProps.hasPreviousSteps then
-			p1.onCloseProps.onBackToPreviousStep()
-		else
-			p1.onCloseProps.onAbandon()
-			UseAnalyticsSubmitDispatchModuleResult("Abandon")
-		end
-	end, { UseAnalyticsSubmitDispatchModuleResult, p1.onCloseProps })
 	
 	return ReactModule.createElement(FrameModule, { Size = UDim2.fromScale(1, 1) }, {
 		submitDialog = ReactModule.createElement(SimpleSubmitDialogModule, {
@@ -56,8 +33,28 @@ return function(p1)
 			localizationKeys = p1.localizationKeys,
 			reportCategories = p1.reportCategories,
 			reportCategoryDefaultKey = p1.reportCategoryDefaultKey,
-			onSubmit = UseResult,
-			onAbandon = UseResult1,
+			onSubmit = ReactModule.useCallback(function(p2, p3)
+				-- upvalues: p1 (copy), UseAnalyticsSubmitDispatchModuleResult (copy)
+				if (if p1.onSubmitProps.hasNextSteps then p1.onSubmitProps.onProceedToNextStep(p2, p3) else p1.onSubmitProps.onSubmit(p2, p3)) and not p1.onSubmitProps.hasNextSteps then
+					UseAnalyticsSubmitDispatchModuleResult("Submit")
+				end
+			end, { UseAnalyticsSubmitDispatchModuleResult, p1.onSubmitProps }),
+			onAbandon = ReactModule.useCallback(function()
+				-- upvalues: p1 (copy), UseAnalyticsSubmitDispatchModuleResult (copy)
+				if not p1.onCloseProps then
+					UseAnalyticsSubmitDispatchModuleResult("Abandon")
+					
+					return
+				end
+				if p1.onCloseProps.hasPreviousSteps then
+					p1.onCloseProps.onBackToPreviousStep()
+					
+					return
+				else
+					p1.onCloseProps.onAbandon()
+					UseAnalyticsSubmitDispatchModuleResult("Abandon")
+				end
+			end, { UseAnalyticsSubmitDispatchModuleResult, p1.onCloseProps }),
 			isDisabled = p1.isDisabled,
 			isReportCategoryReadonly = p1.isReportCategoryReadonly,
 			useBackButton = HasPreviousSteps,

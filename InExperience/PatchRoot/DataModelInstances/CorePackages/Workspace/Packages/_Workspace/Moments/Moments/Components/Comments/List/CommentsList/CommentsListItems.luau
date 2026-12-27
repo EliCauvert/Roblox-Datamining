@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -18,7 +15,7 @@ local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEng
 local UseCommentsListRowFunction = require(script.Parent.CommentsListRowContext).useCommentsListRow
 local SizeFull0AutoYPaddingXMedium: string = if FFlagMomentsCommentsAttachSheetScrollerModule then "size-full-0 auto-y padding-x-medium" else "size-full-0 auto-y padding-x-small"
 local SizeFull0AutoYPaddingXXlarge: string = if FFlagMomentsCommentsAttachSheetScrollerModule then "size-full-0 auto-y padding-x-xlarge" else "size-full-0 auto-y padding-x-large"
-local Data = {
+local config = {
 	readiness = ViewRecyclerModule.RecyclableViewReadiness.ReadyOnCommit
 }
 local Frozen = table.freeze({
@@ -27,35 +24,31 @@ local Frozen = table.freeze({
 		local UseSignalStateResult = SignalsReactModule.useSignalState(p1.itemSignal)
 		local UseCommentsListRowResult = UseCommentsListRowFunction()
 		
-		if UseSignalStateResult.type == "comment" then
-			return ReactModule.createElement(FoundationModule.View, { tag = SizeFull0AutoYPaddingXMedium }, {
-				Row = ReactModule.createElement(CommentRowContainerModule, {
-					feedItemId = UseCommentsListRowResult.feedItemId,
-					commentId = UseSignalStateResult.commentId,
-					text = UseSignalStateResult.text,
-					createdAt = UseSignalStateResult.createdAt,
-					viewerUsername = UseCommentsListRowResult.viewerUsername,
-					thumbsUpEmoteId = UseCommentsListRowResult.thumbsUpEmoteId,
-					creatorEnabled = UseCommentsListRowResult.creatorEnabled,
-					viewerCanWrite = UseCommentsListRowResult.viewerCanWrite,
-					scrollingFrameRef = UseCommentsListRowResult.scrollingFrameRef,
-					avatarBackgroundStyle = UseCommentsListRowResult.avatarBackgroundStyle,
-					onToggleReaction = UseCommentsListRowResult.onToggleReaction,
-					onAddReaction = UseCommentsListRowResult.onAddReaction,
-					onReportComment = UseCommentsListRowResult.onReportComment,
-					onBlockCommentAuthor = UseCommentsListRowResult.onBlockCommentAuthor,
-					onDeleteComment = UseCommentsListRowResult.onDeleteComment,
-					isExpanded = UseSignalStateResult.isExpanded,
-					onToggleExpanded = UseCommentsListRowResult.onToggleCommentExpanded,
-					translationState = UseSignalStateResult.translationState,
-					onToggleTranslation = UseCommentsListRowResult.onToggleCommentTranslation,
-					isPinned = if FFlagMomentsEngagementToastsModule then UseSignalStateResult.isPinned else nil
-				})
+		return if UseSignalStateResult.type == "comment" then ReactModule.createElement(FoundationModule.View, { tag = SizeFull0AutoYPaddingXMedium }, {
+			Row = ReactModule.createElement(CommentRowContainerModule, {
+				feedItemId = UseCommentsListRowResult.feedItemId,
+				commentId = UseSignalStateResult.commentId,
+				text = UseSignalStateResult.text,
+				createdAt = UseSignalStateResult.createdAt,
+				viewerUsername = UseCommentsListRowResult.viewerUsername,
+				thumbsUpEmoteId = UseCommentsListRowResult.thumbsUpEmoteId,
+				creatorEnabled = UseCommentsListRowResult.creatorEnabled,
+				viewerCanWrite = UseCommentsListRowResult.viewerCanWrite,
+				scrollingFrameRef = UseCommentsListRowResult.scrollingFrameRef,
+				avatarBackgroundStyle = UseCommentsListRowResult.avatarBackgroundStyle,
+				onToggleReaction = UseCommentsListRowResult.onToggleReaction,
+				onAddReaction = UseCommentsListRowResult.onAddReaction,
+				onReportComment = UseCommentsListRowResult.onReportComment,
+				onBlockCommentAuthor = UseCommentsListRowResult.onBlockCommentAuthor,
+				onDeleteComment = UseCommentsListRowResult.onDeleteComment,
+				isExpanded = UseSignalStateResult.isExpanded,
+				onToggleExpanded = UseCommentsListRowResult.onToggleCommentExpanded,
+				translationState = UseSignalStateResult.translationState,
+				onToggleTranslation = UseCommentsListRowResult.onToggleCommentTranslation,
+				isPinned = if FFlagMomentsEngagementToastsModule then UseSignalStateResult.isPinned else nil
 			})
-		else
-			return nil
-		end
-	end, Data),
+		}) else nil
+	end, config),
 	pending = ViewRecyclerModule.createRecyclableView(function(p1)
 		-- upvalues: SignalsReactModule (copy), UseCommentsListRowFunction (copy), ReactModule (copy), FoundationModule (copy), SizeFull0AutoYPaddingXMedium (copy), PendingCommentRowViewModule (copy)
 		local UseSignalStateResult = SignalsReactModule.useSignalState(p1.itemSignal)
@@ -78,22 +71,18 @@ local Frozen = table.freeze({
 		else
 			return nil
 		end
-	end, Data),
+	end, config),
 	loadMore = ViewRecyclerModule.createRecyclableView(function(p1)
 		-- upvalues: SignalsReactModule (copy), UseCommentsListRowFunction (copy), ReactModule (copy), FoundationModule (copy), SizeFull0AutoYPaddingXXlarge (copy), CommentsListFooterViewModule (copy)
 		local UseSignalStateResult = SignalsReactModule.useSignalState(p1.itemSignal)
 		local UseCommentsListRowResult = UseCommentsListRowFunction()
 		
-		if UseSignalStateResult.type == "loadMore" then
-			return ReactModule.createElement(FoundationModule.View, { tag = SizeFull0AutoYPaddingXXlarge }, {
-				Footer = ReactModule.createElement(CommentsListFooterViewModule, {
-					status = UseSignalStateResult.status,
-					onRetry = UseCommentsListRowResult.onRetryLoadMore
-				})
+		return if UseSignalStateResult.type == "loadMore" then ReactModule.createElement(FoundationModule.View, { tag = SizeFull0AutoYPaddingXXlarge }, {
+			Footer = ReactModule.createElement(CommentsListFooterViewModule, {
+				status = UseSignalStateResult.status,
+				onRetry = UseCommentsListRowResult.onRetryLoadMore
 			})
-		else
-			return nil
-		end
+		}) else nil
 	end),
 	readOnlyNotice = ViewRecyclerModule.createRecyclableView(function(_)
 		-- upvalues: ReactModule (copy), FoundationModule (copy), SizeFull0AutoYPaddingXXlarge (copy), CommentsReadOnlyNoticeViewModule (copy)
@@ -115,33 +104,33 @@ local function getItemKey(p1, _)
 	return p1.key
 end
 
-local LoadMoreInfos = {}
-local ReadOnlyNoticeInfo = { type = "readOnlyNotice", key = "footer:read-only-notice" }
-table.freeze(ReadOnlyNoticeInfo)
+local t = {}
+local config1 = { type = "readOnlyNotice", key = "footer:read-only-notice" }
+table.freeze(config1)
 
 return table.freeze({
 	getItemType = getItemType,
 	getItemKey = getItemKey,
 	loadMore = function(Status)
-		-- upvalues: LoadMoreInfos (copy)
-		local LoadMoreInfo = LoadMoreInfos[Status]
+		-- upvalues: t (copy)
+		local Entry = t[Status]
 		
-		if LoadMoreInfo == nil then
-			local LoadMoreInfo1 = {
+		if Entry == nil then
+			local config = {
 				type = "loadMore",
 				key = "footer:load-more",
 				status = Status
 			}
-			table.freeze(LoadMoreInfo1)
-			LoadMoreInfos[Status] = LoadMoreInfo1
+			table.freeze(config)
+			t[Status] = config
 			
-			return LoadMoreInfo1
+			return config
 		else
-			return LoadMoreInfo
+			return Entry
 		end
 	end,
 	readOnlyNotice = function()
-		-- upvalues: ReadOnlyNoticeInfo (copy)
-		return ReadOnlyNoticeInfo
+		-- upvalues: config1 (copy)
+		return config1
 	end
 })

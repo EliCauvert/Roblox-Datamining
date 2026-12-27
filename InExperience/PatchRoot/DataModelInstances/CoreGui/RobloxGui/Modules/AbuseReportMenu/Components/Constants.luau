@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local _ = require(script:FindFirstAncestor("AbuseReportMenu").Components.Types)
-local Module = {
+﻿local _ = require(script:FindFirstAncestor("AbuseReportMenu").Components.Types)
+local ConstantsModule = {
 	LegacyAbuseReportMenuRootName = "LegacyAbuseReportMenuRoot",
 	AbuseReportMenuPlaceholderFrame = "AbuseReportMenuPlaceholderFrame",
 	ModalBaseSelectorDialogRootName = "ModalBaseSelectorDialog",
@@ -35,31 +32,31 @@ local Module = {
 		Avatar = "Avatar"
 	}
 }
-Module.AbuseMethodToVectorMapping = {
-	[Module.AbuseMethods.TextChat] = "chat",
-	[Module.AbuseMethods.VoiceChat] = "voice",
-	[Module.AbuseMethods.Other] = "other",
-	[Module.AbuseMethods.Avatar] = "avatar"
+ConstantsModule.AbuseMethodToVectorMapping = {
+	[ConstantsModule.AbuseMethods.TextChat] = "chat",
+	[ConstantsModule.AbuseMethods.VoiceChat] = "voice",
+	[ConstantsModule.AbuseMethods.Other] = "other",
+	[ConstantsModule.AbuseMethods.Avatar] = "avatar"
 }
-Module.AnalyticsAbuseMethods = {
+ConstantsModule.AnalyticsAbuseMethods = {
 	Chat = "Chat",
 	Voice = "Voice",
 	Other = "Other",
 	Game = "Game"
 }
-Module.AbuseMethodToAnalyticsMapping = {
-	[Module.AbuseMethods.TextChat] = Module.AnalyticsAbuseMethods.Chat,
-	[Module.AbuseMethods.VoiceChat] = Module.AnalyticsAbuseMethods.Voice,
-	[Module.AbuseMethods.Other] = Module.AnalyticsAbuseMethods.Other,
-	[Module.AbuseMethods.Avatar] = Module.AnalyticsAbuseMethods.Other
+ConstantsModule.AbuseMethodToAnalyticsMapping = {
+	[ConstantsModule.AbuseMethods.TextChat] = ConstantsModule.AnalyticsAbuseMethods.Chat,
+	[ConstantsModule.AbuseMethods.VoiceChat] = ConstantsModule.AnalyticsAbuseMethods.Voice,
+	[ConstantsModule.AbuseMethods.Other] = ConstantsModule.AnalyticsAbuseMethods.Other,
+	[ConstantsModule.AbuseMethods.Avatar] = ConstantsModule.AnalyticsAbuseMethods.Other
 }
-Module.AbuseMethodSublabel = {
+ConstantsModule.AbuseMethodSublabel = {
 	TextChat = "This person typed a mean word in text chat",
 	VoiceChat = "This person was screaming on top of their lungs",
 	Other = "This person is following me, wearing a bad shirt, etc.",
 	Avatar = "This person's avatar is wearing offensive clothing"
 }
-Module.PlayerMenuActions = {
+ConstantsModule.PlayerMenuActions = {
 	UpdateAbuseReason = "UpdateAbuseReason",
 	UpdateComment = "UpdateComment",
 	UpdateMethodOfAbuse = "UpdateMethodOfAbuse",
@@ -71,7 +68,7 @@ Module.PlayerMenuActions = {
 	SetMenuOpenTimestamp = "SetMenuOpenTimestamp",
 	SetPreselectedPlayer = "SetPreselectedPlayer"
 }
-Module.ReportAnythingActions = {
+ConstantsModule.ReportAnythingActions = {
 	ClearAll = "ClearAll",
 	ClearAnnotationFlowProperties = "ClearAnnotationFlowProperties",
 	SetScreenshotId = "SetScreenshotId",
@@ -83,7 +80,7 @@ Module.ReportAnythingActions = {
 	SetAnnotationCircleRadius = "SetAnnotationCircleRadius",
 	SetAnnotationOptionSeen = "SetAnnotationOptionSeen"
 }
-Module.AnalyticsActions = {
+ConstantsModule.AnalyticsActions = {
 	Reset = "Reset",
 	SetMenuOpenedTimestamp = "SetMenuOpenedTimestamp",
 	IncrementExperiencePersonChanged = "IncrementExperiencePersonChanged",
@@ -101,39 +98,39 @@ Module.AnalyticsActions = {
 	SwitchToExperienceInitialSelections = "SwitchToExperienceInitialSelections",
 	SwitchToPersonInitialSelections = "SwitchToPersonInitialSelections"
 }
-Module.ReportSuccessToast = {
+ConstantsModule.ReportSuccessToast = {
 	ReportAnythingGeneric = "We’ve received your report and will take action soon if needed. Your feedback helps keep our community safe.",
 	ChatGeneric = "Thanks for your report! Our moderators will review the chat logs and evaluate what happened.",
 	Cheating = "Thanks for your report! We've recorded your report for evaluation.",
 	BadUserName = "Thanks for your report! Our moderators will evaluate the username.",
 	Place = "Thanks for your report! Our moderators will review the place and make a determination."
 }
-Module.localizationKeys = {
+ConstantsModule.localizationKeys = {
 	ReportType = "Feature.ReportAbuse.Label.ReportType",
 	Person = "Feature.ReportAbuse.Label.Person",
 	Experience = "Feature.ReportAbuse.Label.Experience",
 	SelectInScene = "Feature.ReportAbuse.Action.SelectInScene",
 	BuildAReport = "Feature.ReportAbuse.Action.BuildAReport",
-	[Module.AbuseMethods.TextChat] = "Feature.ReportAbuse.Label.TextChat",
-	[Module.AbuseMethods.VoiceChat] = "Feature.SettingsHub.MethodOfAbuse.VoiceChat.Title",
-	[Module.AbuseMethods.Other] = "Feature.SettingsHub.MethodOfAbuse.Other.Title",
-	[Module.AbuseMethods.Avatar] = "Feature.ReportAbuse.Label.Avatar",
-	[Module.InappropriateContentAbuseReason] = "Feature.ReportAbuse.Label.Content",
-	[Module.PlayerAbuseTypes.Swearing] = "Feature.ReportAbuse.Problem.Swearing",
-	[Module.PlayerAbuseTypes.Username] = "Feature.ReportAbuse.ProblemSurface.Username",
-	[Module.PlayerAbuseTypes.Bullying] = "Feature.ReportAbuse.Problem.Bullying",
-	[Module.PlayerAbuseTypes.Scamming] = "Feature.ReportAbuse.Problem.Scamming",
-	[Module.PlayerAbuseTypes.Dating] = "Feature.ReportAbuse.Problem.Dating",
-	[Module.PlayerAbuseTypes.Cheating] = "Feature.ReportAbuse.Problem.Cheating",
-	[Module.PlayerAbuseTypes.Personal] = "Feature.ReportAbuse.Problem.Personal",
-	[Module.PlayerAbuseTypes.Links] = "Feature.ReportAbuse.Problem.Links",
-	[Module.PlayerVoiceAbuseTypes.Swearing] = "Feature.ReportAbuse.Problem.Swearing",
-	[Module.PlayerVoiceAbuseTypes.Username] = "Feature.ReportAbuse.ProblemSurface.Username",
-	[Module.PlayerVoiceAbuseTypes.Bullying] = "Feature.ReportAbuse.Problem.Bullying",
-	[Module.PlayerVoiceAbuseTypes.Scamming] = "Feature.ReportAbuse.Problem.Scamming",
-	[Module.PlayerVoiceAbuseTypes.Dating] = "Feature.ReportAbuse.Problem.Dating",
-	[Module.PlayerVoiceAbuseTypes.Cheating] = "Feature.ReportAbuse.Problem.Cheating",
-	[Module.PlayerVoiceAbuseTypes.Personal] = "Feature.ReportAbuse.Problem.Personal",
+	[ConstantsModule.AbuseMethods.TextChat] = "Feature.ReportAbuse.Label.TextChat",
+	[ConstantsModule.AbuseMethods.VoiceChat] = "Feature.SettingsHub.MethodOfAbuse.VoiceChat.Title",
+	[ConstantsModule.AbuseMethods.Other] = "Feature.SettingsHub.MethodOfAbuse.Other.Title",
+	[ConstantsModule.AbuseMethods.Avatar] = "Feature.ReportAbuse.Label.Avatar",
+	[ConstantsModule.InappropriateContentAbuseReason] = "Feature.ReportAbuse.Label.Content",
+	[ConstantsModule.PlayerAbuseTypes.Swearing] = "Feature.ReportAbuse.Problem.Swearing",
+	[ConstantsModule.PlayerAbuseTypes.Username] = "Feature.ReportAbuse.ProblemSurface.Username",
+	[ConstantsModule.PlayerAbuseTypes.Bullying] = "Feature.ReportAbuse.Problem.Bullying",
+	[ConstantsModule.PlayerAbuseTypes.Scamming] = "Feature.ReportAbuse.Problem.Scamming",
+	[ConstantsModule.PlayerAbuseTypes.Dating] = "Feature.ReportAbuse.Problem.Dating",
+	[ConstantsModule.PlayerAbuseTypes.Cheating] = "Feature.ReportAbuse.Problem.Cheating",
+	[ConstantsModule.PlayerAbuseTypes.Personal] = "Feature.ReportAbuse.Problem.Personal",
+	[ConstantsModule.PlayerAbuseTypes.Links] = "Feature.ReportAbuse.Problem.Links",
+	[ConstantsModule.PlayerVoiceAbuseTypes.Swearing] = "Feature.ReportAbuse.Problem.Swearing",
+	[ConstantsModule.PlayerVoiceAbuseTypes.Username] = "Feature.ReportAbuse.ProblemSurface.Username",
+	[ConstantsModule.PlayerVoiceAbuseTypes.Bullying] = "Feature.ReportAbuse.Problem.Bullying",
+	[ConstantsModule.PlayerVoiceAbuseTypes.Scamming] = "Feature.ReportAbuse.Problem.Scamming",
+	[ConstantsModule.PlayerVoiceAbuseTypes.Dating] = "Feature.ReportAbuse.Problem.Dating",
+	[ConstantsModule.PlayerVoiceAbuseTypes.Cheating] = "Feature.ReportAbuse.Problem.Cheating",
+	[ConstantsModule.PlayerVoiceAbuseTypes.Personal] = "Feature.ReportAbuse.Problem.Personal",
 	ReasonForAbuse = "Feature.SettingsHub.Label.ReasonForAbuse",
 	AttachScreenshot = "Feature.SettingsHub.Label.AttachScreenshot",
 	SceneCaptured = "Feature.SettingsHub.Label.SceneCaptured",
@@ -146,20 +143,20 @@ Module.localizationKeys = {
 	FooterInformation1 = "Feature.ReportAbuse.Message.OSACopy1",
 	FooterInformation2 = "Feature.ReportAbuse.Message.ReportInformationCopy"
 }
-Module.InitialIdentificationResults = {
+ConstantsModule.InitialIdentificationResults = {
 	identifiedAvatars = {},
 	identifiedAds = {},
 	avatarIDStats = { totalPlayers = 0, checkedPlayers = 0, duration = 0 },
 	adIDStats = { totalPlayers = 0, checkedPlayers = 0, duration = 0 }
 }
-Module.ReportAnythingInitialState = {
+ConstantsModule.ReportAnythingInitialState = {
 	screenshotId = "",
 	screenshotContentId = "",
 	attachCompleted = false,
-	identificationResults = Module.InitialIdentificationResults,
+	identificationResults = ConstantsModule.InitialIdentificationResults,
 	annotationPoints = {}
 }
-Module.AnalyticsInitialState = {
+ConstantsModule.AnalyticsInitialState = {
 	menuEverShown = false,
 	menuOpenedUnixTimestampMilliseconds = 0,
 	experiencePersonChangeCount = 0,
@@ -177,34 +174,34 @@ Module.AnalyticsInitialState = {
 	experiencePersonSelection = nil,
 	memoryRequirementMet = -1
 }
-Module.AnalyticsPersonInitialSelections = {
+ConstantsModule.AnalyticsPersonInitialSelections = {
 	typeofabuseSelection = nil,
 	reasonSelection = nil,
 	commentAdded = false,
-	experiencePersonSelection = string.lower(Module.ReportTypes.Person)
+	experiencePersonSelection = string.lower(ConstantsModule.ReportTypes.Person)
 }
-Module.AnalyticsExpeirenceInitialSelections = {
+ConstantsModule.AnalyticsExpeirenceInitialSelections = {
 	commentAdded = false,
-	typeofabuseSelection = Module.AnalyticsAbuseMethods.Game,
-	reasonSelection = Module.InappropriateContentAbuseReason,
-	experiencePersonSelection = string.lower(Module.ReportTypes.Experience)
+	typeofabuseSelection = ConstantsModule.AnalyticsAbuseMethods.Game,
+	reasonSelection = ConstantsModule.InappropriateContentAbuseReason,
+	experiencePersonSelection = string.lower(ConstantsModule.ReportTypes.Experience)
 }
-Module.AbuseVector = { Voice = "voice" }
-Module.MenuItemHeight = 42
-Module.MenuItemHeightTight = 36
-Module.FreeCommentsMenuItemHeight = 60
-Module.FieldLabelSize = 18
-Module.LeftContainerWidth = 240
-Module.RightContainerWidth = 300
-Module.MenuItemDynamicWidthOffset = 100
-Module.FieldLabelSizeSmall = 16
-Module.LeftContainerWidthSmall = 100
-Module.RightContainerWidthSmall = 180
-Module.SmallLayoutThreshold = 540
-Module.ReportMenuFontStyle = "Header1"
-Module.ReportMenuButtonSize = 36
-Module.ReportMenuButtonSizeConsole = 48
-Module.InitPersonUIState = {
+ConstantsModule.AbuseVector = { Voice = "voice" }
+ConstantsModule.MenuItemHeight = 42
+ConstantsModule.MenuItemHeightTight = 36
+ConstantsModule.FreeCommentsMenuItemHeight = 60
+ConstantsModule.FieldLabelSize = 18
+ConstantsModule.LeftContainerWidth = 240
+ConstantsModule.RightContainerWidth = 300
+ConstantsModule.MenuItemDynamicWidthOffset = 100
+ConstantsModule.FieldLabelSizeSmall = 16
+ConstantsModule.LeftContainerWidthSmall = 100
+ConstantsModule.RightContainerWidthSmall = 180
+ConstantsModule.SmallLayoutThreshold = 540
+ConstantsModule.ReportMenuFontStyle = "Header1"
+ConstantsModule.ReportMenuButtonSize = 36
+ConstantsModule.ReportMenuButtonSizeConsole = 48
+ConstantsModule.InitPersonUIState = {
 	comment = "",
 	menuContainerWidth = 0,
 	allegedAbuserId = nil,
@@ -216,14 +213,14 @@ Module.InitPersonUIState = {
 	modalSelectorCellData = nil,
 	isModalSelectorShown = nil,
 	preselectedPlayer = nil,
-	reportType = Module.ReportTypes.Person,
+	reportType = ConstantsModule.ReportTypes.Person,
 	playerObjects = {}
 }
-Module.InitExperienceUIState = {
+ConstantsModule.InitExperienceUIState = {
 	comment = "",
 	menuContainerWidth = 0,
-	reportType = Module.ReportTypes.Experience,
-	abuseReason = Module.InappropriateContentAbuseReason
+	reportType = ConstantsModule.ReportTypes.Experience,
+	abuseReason = ConstantsModule.InappropriateContentAbuseReason
 }
 
-return Module
+return ConstantsModule

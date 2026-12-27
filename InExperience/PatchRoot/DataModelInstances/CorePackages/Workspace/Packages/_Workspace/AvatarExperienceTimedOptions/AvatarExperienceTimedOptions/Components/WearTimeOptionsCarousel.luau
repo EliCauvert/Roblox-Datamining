@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FoundationModule = require(Parent.Foundation)
@@ -35,8 +32,8 @@ return function(Frame)
 	end, {})
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(function()
 		-- upvalues: Frame (copy)
-		for i, Option in Frame.options do
-			if Option.selected then
+		for i, option in Frame.options do
+			if option.selected then
 				return i
 			end
 		end
@@ -46,11 +43,11 @@ return function(Frame)
 		-- upvalues: Frame (copy), ReactModule (upval), WearTimeOptionButtonModule (upval), UseStateResult1 (copy), UseStateResult2_1 (copy)
 		local Elements = {}
 		
-		for LayoutOrder, Option in Frame.options do
+		for LayoutOrder, option in Frame.options do
 			Elements[LayoutOrder] = ReactModule.createElement(WearTimeOptionButtonModule, {
 				option = {
-					days = Option.days,
-					price = Option.price,
+					days = option.days,
+					price = option.price,
 					selected = LayoutOrder == UseStateResult1
 				},
 				onActivated = function()
@@ -68,28 +65,6 @@ return function(Frame)
 	end, { Frame.options, UseStateResult1, Frame.onOptionActivated })
 	local Element = ReactModule.createElement(View, { tag = "row gap-medium align-y-center auto-xy" }, {
 		Options = ReactModule.createElement(ReactModule.Fragment, nil, UseMemoResult)
-	})
-	local Element1 = if Frame.useWrapping then ReactModule.createElement(View, {
-		tag = "row wrap gap-medium align-y-center size-full-0 auto-y",
-		LayoutOrder = 2,
-		wrap = true
-	}, UseMemoResult) else ReactModule.createElement(View, {
-		tag = "size-full-0",
-		LayoutOrder = 2,
-		Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1200)
-	}, {
-		ScrollingFrame = ReactModule.createElement("ScrollingFrame", {
-			ScrollBarThickness = 0,
-			BorderSizePixel = 0,
-			BackgroundTransparency = 1,
-			ClipsDescendants = false,
-			Selectable = false,
-			Size = UDim2.new(1, 0, 1, 0),
-			CanvasSize = UDim2.new(0, 0, 0, UseTokensResult.Size.Size_1200),
-			AutomaticCanvasSize = Enum.AutomaticSize.X,
-			ScrollingDirection = Enum.ScrollingDirection.X,
-			ElasticBehavior = Enum.ElasticBehavior.Always
-		}, Element)
 	})
 	
 	return ReactModule.createElement(View, {
@@ -131,6 +106,27 @@ return function(Frame)
 				})
 			})
 		}),
-		CarouselContainer = Element1
+		CarouselContainer = if Frame.useWrapping then ReactModule.createElement(View, {
+			tag = "row wrap gap-medium align-y-center size-full-0 auto-y",
+			LayoutOrder = 2,
+			wrap = true
+		}, UseMemoResult) else ReactModule.createElement(View, {
+			tag = "size-full-0",
+			LayoutOrder = 2,
+			Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1200)
+		}, {
+			ScrollingFrame = ReactModule.createElement("ScrollingFrame", {
+				ScrollBarThickness = 0,
+				BorderSizePixel = 0,
+				BackgroundTransparency = 1,
+				ClipsDescendants = false,
+				Selectable = false,
+				Size = UDim2.new(1, 0, 1, 0),
+				CanvasSize = UDim2.new(0, 0, 0, UseTokensResult.Size.Size_1200),
+				AutomaticCanvasSize = Enum.AutomaticSize.X,
+				ScrollingDirection = Enum.ScrollingDirection.X,
+				ElasticBehavior = Enum.ElasticBehavior.Always
+			}, Element)
+		})
 	})
 end

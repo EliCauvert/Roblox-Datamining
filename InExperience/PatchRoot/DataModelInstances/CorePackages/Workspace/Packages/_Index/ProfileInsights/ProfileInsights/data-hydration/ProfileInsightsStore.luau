@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local Parent = script:FindFirstAncestor("ProfileInsights").Parent
+﻿local Parent = script:FindFirstAncestor("ProfileInsights").Parent
 local SignalsModule = require(Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
@@ -37,19 +34,19 @@ local function makeHttpCall(UserIds, Count, RankingStrategy, Callback)
 	}):Start(function(p1, p2)
 		-- upvalues: HttpService (upval), Callback (copy)
 		local v1 = nil
-		local Enabled = false
+		local v2 = false
 		
 		if p2 and p2.Body then
-			Enabled, v11 = pcall(function()
+			v2, v11 = pcall(function()
 				-- upvalues: HttpService (upval), p2 (copy)
 				return HttpService:JSONDecode(p2.Body)
 			end)
 		end
-		Callback(if p1 then Enabled else false, v1)
+		Callback(if p1 then v2 else false, v1)
 	end)
 end
 
-local function createFetchResult(Status, Data)
+local function _(Status, Data)
 	return { status = Status, data = Data }
 end
 
@@ -59,8 +56,8 @@ return CreateComputedFunction(function(_)
 	local ProfileInsightsSignalLists1 = {}
 	local ProfileInsightsSignalList = ProfileInsightsModelModule.createProfileInsightsSignalList()
 	
-	local function getCacheKey(List, Count, RankingStrategy): string --[[ Line: 109 | Recovered 2 calls inlined by the compiler ]]
-		return table.concat(List, ",") .. tostring(Count) .. tostring(RankingStrategy)
+	local function _(List, p1, p2): string
+		return table.concat(List, ",") .. tostring(p1) .. tostring(p2)
 	end
 	
 	local function mergeWithExisting(PageId, ProfileInsights)
@@ -70,19 +67,19 @@ return CreateComputedFunction(function(_)
 		if not ProfileInsightsSignalList then
 			return ProfileInsights
 		end
-		local T = {}
+		local t = {}
 		local List = {
 			table.unpack(ProfileInsightsSignalList.getProfileInsights(false))
 		}
 		local Flag = false
 		
-		for _, Value in List do
-			T[Value.targetUserId] = true
+		for _, value in List do
+			t[value.targetUserId] = true
 		end
-		for _, ProfileInsight in ProfileInsights do
-			if not T[ProfileInsight.targetUserId] then
-				T[ProfileInsight.targetUserId] = true
-				table.insert(List, ProfileInsight)
+		for _, profileInsight in ProfileInsights do
+			if not t[profileInsight.targetUserId] then
+				t[profileInsight.targetUserId] = true
+				table.insert(List, profileInsight)
 				Flag = true
 			end
 		end
@@ -91,7 +88,7 @@ return CreateComputedFunction(function(_)
 	
 	return {
 		getProfileInsightsByUserId = function(p1)
-			-- upvalues: CreateSignalFunction (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), ProfileInsightsSignalLists (copy), ProfileInsightsSignalList (copy), ProfileInsightsModelModule (upval), makeHttpCall (upval), getCacheKey (copy)
+			-- upvalues: CreateSignalFunction (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), ProfileInsightsSignalLists (copy), ProfileInsightsSignalList (copy), ProfileInsightsModelModule (upval), makeHttpCall (upval)
 			local UserIds = p1.userIds
 			local Count = p1.count
 			local RankingStrategy = p1.rankingStrategy
@@ -99,42 +96,44 @@ return CreateComputedFunction(function(_)
 			if not UserIds or #UserIds == 0 then
 				return CreateSignalFunction({ status = "success", data = {} })
 			end
-			local CacheKey: string = getCacheKey(UserIds, Count, RankingStrategy)
+			local Text = table.concat(UserIds, ",") .. tostring(Count) .. tostring(RankingStrategy)
 			
-			if FFlagAddFriendsPageTrustedFriendRequestSection and p1.skipFetch and not ProfileInsightsSignalLists[CacheKey] then
+			if FFlagAddFriendsPageTrustedFriendRequestSection and p1.skipFetch and not ProfileInsightsSignalLists[Text] then
 				return CreateSignalFunction({ status = "success", data = ProfileInsightsSignalList })
 			end
-			if ProfileInsightsSignalLists[CacheKey] and not p1.forceFetch then
+			if ProfileInsightsSignalLists[Text] and not p1.forceFetch then
 				return CreateSignalFunction({
 					status = "success",
-					data = ProfileInsightsSignalLists[CacheKey]
+					data = ProfileInsightsSignalLists[Text]
 				})
 			end
-			if not ProfileInsightsSignalLists[CacheKey] then
-				ProfileInsightsSignalLists[CacheKey] = ProfileInsightsModelModule.createProfileInsightsSignalList()
+			if not ProfileInsightsSignalLists[Text] then
+				ProfileInsightsSignalLists[Text] = ProfileInsightsModelModule.createProfileInsightsSignalList()
 			end
 			if FFlagAddFriendsPageTrustedFriendRequestSection and p1.skipFetch then
 				return CreateSignalFunction({
 					status = "success",
-					data = ProfileInsightsSignalLists[CacheKey]
+					data = ProfileInsightsSignalLists[Text]
 				})
 			else
 				local Signal, Signal2 = CreateSignalFunction({
 					status = "fetching",
-					data = ProfileInsightsSignalLists[CacheKey]
+					data = ProfileInsightsSignalLists[Text]
 				})
 				makeHttpCall(UserIds, Count, RankingStrategy, function(p2, p3)
-					-- upvalues: ProfileInsightsSignalLists (upval), CacheKey (copy), ProfileInsightsModelModule (upval), Signal2 (copy)
+					-- upvalues: ProfileInsightsSignalLists (upval), Text (copy), ProfileInsightsModelModule (upval), Signal2 (copy)
 					if p2 and p3.userInsights then
-						ProfileInsightsSignalLists[CacheKey].setProfileInsights(ProfileInsightsModelModule.createProfileInsightsList(p3.userInsights))
+						ProfileInsightsSignalLists[Text].setProfileInsights(ProfileInsightsModelModule.createProfileInsightsList(p3.userInsights))
 						Signal2({
 							status = "success",
-							data = ProfileInsightsSignalLists[CacheKey]
+							data = ProfileInsightsSignalLists[Text]
 						})
+						
+						return
 					else
 						Signal2({
 							status = "failed",
-							data = ProfileInsightsSignalLists[CacheKey]
+							data = ProfileInsightsSignalLists[Text]
 						})
 					end
 				end)
@@ -143,7 +142,7 @@ return CreateComputedFunction(function(_)
 			end
 		end,
 		getProfileInsightsByPage = function(p1)
-			-- upvalues: HttpService (upval), ProfileInsightsSignalLists1 (copy), ProfileInsightsModelModule (upval), CreateSignalFunction (upval), ProfileInsightsSignalLists (copy), mergeWithExisting (copy), makeHttpCall (upval), getCacheKey (copy)
+			-- upvalues: HttpService (upval), ProfileInsightsSignalLists1 (copy), ProfileInsightsModelModule (upval), CreateSignalFunction (upval), ProfileInsightsSignalLists (copy), mergeWithExisting (copy), makeHttpCall (upval)
 			local PageId = if p1.pageId then p1.pageId else HttpService:GenerateGUID(false)
 			local UserIds = p1.userIds
 			local Count = p1.count
@@ -158,31 +157,33 @@ return CreateComputedFunction(function(_)
 					data = ProfileInsightsSignalLists1[PageId]
 				})
 			end
-			local CacheKey: string = getCacheKey(UserIds, Count, RankingStrategy)
+			local Text = table.concat(UserIds, ",") .. tostring(Count) .. tostring(RankingStrategy)
 			
-			if ProfileInsightsSignalLists[CacheKey] then
-				ProfileInsightsSignalLists1[PageId].setProfileInsights((mergeWithExisting(PageId, ProfileInsightsSignalLists[CacheKey].getProfileInsights(false))))
+			if ProfileInsightsSignalLists[Text] then
+				ProfileInsightsSignalLists1[PageId].setProfileInsights((mergeWithExisting(PageId, ProfileInsightsSignalLists[Text].getProfileInsights(false))))
 				
 				return CreateSignalFunction({
 					status = "success",
 					data = ProfileInsightsSignalLists1[PageId]
 				})
 			else
-				ProfileInsightsSignalLists[CacheKey] = ProfileInsightsModelModule.createProfileInsightsSignalList()
+				ProfileInsightsSignalLists[Text] = ProfileInsightsModelModule.createProfileInsightsSignalList()
 				local Signal, Signal2 = CreateSignalFunction({
 					status = "success",
 					data = ProfileInsightsSignalLists1[PageId]
 				})
 				makeHttpCall(UserIds, Count, RankingStrategy, function(p2, p3)
-					-- upvalues: ProfileInsightsModelModule (upval), ProfileInsightsSignalLists (upval), CacheKey (copy), ProfileInsightsSignalLists1 (upval), PageId (copy), mergeWithExisting (upval), Signal2 (copy)
+					-- upvalues: ProfileInsightsModelModule (upval), ProfileInsightsSignalLists (upval), Text (copy), ProfileInsightsSignalLists1 (upval), PageId (copy), mergeWithExisting (upval), Signal2 (copy)
 					if p2 and p3.userInsights then
 						local ProfileInsightsList = ProfileInsightsModelModule.createProfileInsightsList(p3.userInsights)
-						ProfileInsightsSignalLists[CacheKey].setProfileInsights(ProfileInsightsList)
+						ProfileInsightsSignalLists[Text].setProfileInsights(ProfileInsightsList)
 						ProfileInsightsSignalLists1[PageId].setProfileInsights((mergeWithExisting(PageId, ProfileInsightsList)))
 						Signal2({
 							status = "success",
 							data = ProfileInsightsSignalLists1[PageId]
 						})
+						
+						return
 					else
 						Signal2({ status = "failed", data = {} })
 					end

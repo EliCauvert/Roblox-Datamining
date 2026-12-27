@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local DataConsumerModule = require(Components.DataConsumer)
 local HeaderButtonModule = require(Components.HeaderButton)
@@ -19,8 +16,8 @@ local CellPadding = ActionBindingsFormatting.CellPadding
 local MinFrameWidth = ActionBindingsFormatting.MinFrameWidth
 local Total = 0
 
-for _, ChartCellWidth in ipairs(ChartCellWidths) do
-	Total += ChartCellWidth
+for _, chartCellWidth in ipairs(ChartCellWidths) do
+	Total += chartCellWidth
 end
 local List = {}
 local List1 = {}
@@ -30,29 +27,29 @@ table.insert(List, UDim2.new(0, CellPadding, 0, 0))
 table.insert(List1, UDim2.new(0.5, Total1 - CellPadding, 0, HeaderFrameHeight))
 table.insert(List2, UDim2.new(0.5, Total1 - CellPadding, 0, EntryFrameHeight))
 
-for _, ChartCellWidth1 in ipairs(ChartCellWidths) do
+for _, chartCellWidth1 in ipairs(ChartCellWidths) do
 	table.insert(List, UDim2.new(0.5, Total1 + CellPadding, 0, 0))
-	table.insert(List1, UDim2.new(0, ChartCellWidth1 - CellPadding, 0, HeaderFrameHeight))
-	table.insert(List2, UDim2.new(0, ChartCellWidth1 - CellPadding, 0, EntryFrameHeight))
-	Total1 += ChartCellWidth1
+	table.insert(List1, UDim2.new(0, chartCellWidth1 - CellPadding, 0, HeaderFrameHeight))
+	table.insert(List2, UDim2.new(0, chartCellWidth1 - CellPadding, 0, EntryFrameHeight))
+	Total1 += chartCellWidth1
 end
 table.insert(List, UDim2.new(0.5, Total1 + CellPadding, 0, 0))
 table.insert(List1, UDim2.new(0.5, -Total / 2 - CellPadding, 0, HeaderFrameHeight))
 table.insert(List2, UDim2.new(0.5, -Total / 2 - CellPadding, 0, EntryFrameHeight))
-local T = {}
+local t = {}
 
 for i, Vector in ipairs(List) do
-	T[i] = UDim2.new(Vector.X.Scale, Vector.X.Offset - CellPadding, Vector.Y.Scale, Vector.Y.Offset)
+	t[i] = UDim2.new(Vector.X.Scale, Vector.X.Offset - CellPadding, Vector.Y.Scale, Vector.Y.Offset)
 end
 local ActionBindingsChart = RoactModule.Component:extend("ActionBindingsChart")
 
 local function constructHeader(Sortfunction, XOffset)
-	-- upvalues: ChartHeaderNames (copy), RoactModule (copy), HeaderButtonModule (copy), List1 (copy), List (copy), LineWidth (copy), LineColor (copy), T (copy), HeaderFrameHeight (copy)
+	-- upvalues: ChartHeaderNames (copy), RoactModule (copy), HeaderButtonModule (copy), List1 (copy), List (copy), LineWidth (copy), LineColor (copy), t (copy), HeaderFrameHeight (copy)
 	local Elements = {}
 	
-	for i, ChartHeaderName in ipairs(ChartHeaderNames) do
-		Elements[ChartHeaderName] = RoactModule.createElement(HeaderButtonModule, {
-			text = ChartHeaderName,
+	for i, chartHeaderName in ipairs(ChartHeaderNames) do
+		Elements[chartHeaderName] = RoactModule.createElement(HeaderButtonModule, {
+			text = chartHeaderName,
 			size = List1[i],
 			pos = List[i],
 			sortfunction = Sortfunction
@@ -71,11 +68,11 @@ local function constructHeader(Sortfunction, XOffset)
 		BackgroundColor3 = LineColor
 	})
 	
-	for i1 = 2, #T do
+	for i1 = 2, #t do
 		Elements[string.format("VerticalLine_%d", i1)] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, LineWidth, 1, 0),
-			Position = T[i1],
+			Position = t[i1],
 			BackgroundColor3 = LineColor
 		})
 	end
@@ -86,18 +83,18 @@ local function constructHeader(Sortfunction, XOffset)
 end
 
 local function constructEntry(p1, XOffset, LayoutOrder)
-	-- upvalues: T (copy), RoactModule (copy), LineWidth (copy), LineColor (copy), CellLabelModule (copy), List2 (copy), List (copy), EntryFrameHeight (copy)
+	-- upvalues: t (copy), RoactModule (copy), LineWidth (copy), LineColor (copy), CellLabelModule (copy), List2 (copy), List (copy), EntryFrameHeight (copy)
 	local Name = p1.name
 	local ActionInfo = p1.actionInfo
 	local Text = tostring(ActionInfo.inputTypes[1])
 	local Core: string = if ActionInfo.isCore then "Core" else "Developer"
 	local Elements = {}
 	
-	for i = 2, #T do
+	for i = 2, #t do
 		Elements[string.format("line_%d", i)] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = UDim2.new(0, LineWidth, 1, 0),
-			Position = T[i],
+			Position = t[i],
 			BackgroundColor3 = LineColor
 		})
 	end
@@ -132,6 +129,8 @@ function ActionBindingsChart.init(p2, p3)
 		-- upvalues: p3 (copy), p2 (copy)
 		if SortType == p3.ActionBindingsData:getSortType() then
 			p2:setState({ reverseSort = not p2.state.reverseSort })
+			
+			return
 		else
 			p3.ActionBindingsData:setSortType(SortType)
 			p2:setState({ reverseSort = false })
@@ -193,7 +192,7 @@ end
 
 function ActionBindingsChart.render(p2)
 	-- upvalues: MinFrameWidth (copy), RoactModule (copy), EntryFrameHeight (copy), constructEntry (copy), LineColor (copy), constructHeader (copy), HeaderFrameHeight (copy), ConstantsModule (copy)
-	local Data = {
+	local config = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			VerticalAlignment = Enum.VerticalAlignment.Top,
@@ -216,13 +215,13 @@ function ActionBindingsChart.render(p2)
 		local Total = 0
 		local Count = 0
 		
-		for i, ActionBindingEntry in ipairs(ActionBindingEntries) do
-			local HasFoundAt: boolean = if SearchTerm then string.find(tostring(ActionBindingEntry.actionInfo.inputTypes[1]):lower(), SearchTerm:lower()) ~= nil or string.find(ActionBindingEntry.name:lower(), SearchTerm:lower()) ~= nil else false
+		for i, actionBindingEntry in ipairs(ActionBindingEntries) do
+			local HasFoundAt: boolean = if SearchTerm then string.find(tostring(actionBindingEntry.actionInfo.inputTypes[1]):lower(), SearchTerm:lower()) ~= nil or string.find(actionBindingEntry.name:lower(), SearchTerm:lower()) ~= nil else false
 			
 			if not SearchTerm or HasFoundAt then
 				if CanvasPos.Y <= YOffset + EntryFrameHeight then
 					if Total < AbsScrollSize.Y then
-						Data[i] = constructEntry(ActionBindingEntry, Largest, (ReverseSort and CountActionBindingEntries - i or i) + 1)
+						config[i] = constructEntry(actionBindingEntry, Largest, (ReverseSort and CountActionBindingEntries - i or i) + 1)
 					end
 					if YOffset1 < 0 then
 						YOffset1 = YOffset
@@ -235,7 +234,7 @@ function ActionBindingsChart.render(p2)
 			end
 		end
 		if Count == 0 then
-			Data.NoneFound = RoactModule.createElement("TextLabel", {
+			config.NoneFound = RoactModule.createElement("TextLabel", {
 				Text = "No ActionBindings Found",
 				BackgroundTransparency = 1,
 				LayoutOrder = 1,
@@ -243,7 +242,7 @@ function ActionBindingsChart.render(p2)
 				TextColor3 = LineColor
 			})
 		else
-			Data.WindowingPadding = RoactModule.createElement("Frame", {
+			config.WindowingPadding = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 1,
 				Size = UDim2.new(1, 0, 0, YOffset1)
@@ -265,7 +264,7 @@ function ActionBindingsChart.render(p2)
 			BackgroundColor3 = ConstantsModule.Color.BaseGray,
 			BackgroundTransparency = 1,
 			[RoactModule.Ref] = p2.scrollingRef
-		}, Data)
+		}, config)
 	})
 end
 

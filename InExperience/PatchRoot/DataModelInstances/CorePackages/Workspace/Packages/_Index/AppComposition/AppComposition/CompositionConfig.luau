@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AppComposition = script:FindFirstAncestor("AppComposition")
+﻿local AppComposition = script:FindFirstAncestor("AppComposition")
 local Parent = AppComposition.Parent
 local Breakpoint = require(Parent.Foundation).Enums.Breakpoint
 local _ = require(AppComposition.AppCompositionTypes)
-local AppCompositionEnumsModule = require(AppComposition.AppCompositionEnums)
 local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
-local RegionName = AppCompositionEnumsModule.RegionName
+local RegionName = require(AppComposition.AppCompositionEnums).RegionName
 
-local function getRegionOverrides(SupportRegion) --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
+local function getRegionOverrides(SupportRegion)
 	-- upvalues: RegionName (copy)
 	return if SupportRegion == RegionName.SupportRegion then { widthScale = 0.33, minWidth = 355 } else nil
 end
@@ -59,23 +55,23 @@ local function getBaseConfig(Large, p1)
 	end
 end
 
-local function resolveLayout(p1, p2) --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
+local function resolveLayout(p1, p2)
 	-- upvalues: getBaseConfig (copy)
 	return (getBaseConfig(p1, p2))
 end
 
-local function getRegionLayout(p1, p2, p3)
-	-- upvalues: getBaseConfig (copy), RegionName (copy), resolveLayout (copy), getRegionOverrides (copy)
-	local ResolveLayoutResult = resolveLayout(p2, p3)
-	local RegionOverrides = getRegionOverrides(p1)
+local function getRegionLayout(SupportRegion, p1, p2)
+	-- upvalues: getBaseConfig (copy), RegionName (copy)
+	local BaseConfig = getBaseConfig(p1, p2)
+	local Config = if SupportRegion == RegionName.SupportRegion then { widthScale = 0.33, minWidth = 355 } else nil
 	
-	if RegionOverrides then
-		ResolveLayoutResult.width = RegionOverrides.width
-		ResolveLayoutResult.widthScale = RegionOverrides.widthScale
-		ResolveLayoutResult.minWidth = RegionOverrides.minWidth
-		ResolveLayoutResult.maxWidth = RegionOverrides.maxWidth
+	if Config then
+		BaseConfig.width = Config.width
+		BaseConfig.widthScale = Config.widthScale
+		BaseConfig.minWidth = Config.minWidth
+		BaseConfig.maxWidth = Config.maxWidth
 	end
-	return ResolveLayoutResult
+	return BaseConfig
 end
 
 return {

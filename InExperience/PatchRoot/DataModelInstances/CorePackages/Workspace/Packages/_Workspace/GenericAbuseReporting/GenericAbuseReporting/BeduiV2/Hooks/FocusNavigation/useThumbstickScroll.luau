@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
@@ -23,6 +20,8 @@ return function(p1)
 			
 			if ResolveScrollTargetResult ~= nil then
 				ScrollFrameUtilsModule.scrollByAnalogInput(ResolveScrollTargetResult, Input, DeltaTime)
+				
+				return
 			end
 		end)
 		local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input1, _)

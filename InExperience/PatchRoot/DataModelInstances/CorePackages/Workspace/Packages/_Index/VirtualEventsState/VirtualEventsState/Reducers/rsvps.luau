@@ -1,6 +1,1 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-local NetworkingVirtualEvents = require(script:FindFirstAncestor("VirtualEventsState").network).NetworkingVirtualEvents
-
-return require(script.Parent["rsvps.impl"])(NetworkingVirtualEvents, (game:GetService("Players")))
+﻿return require(script.Parent["rsvps.impl"])(require(script:FindFirstAncestor("VirtualEventsState").network).NetworkingVirtualEvents, (game:GetService("Players")))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("SearchResults").Parent
+﻿local Parent = script:FindFirstAncestor("SearchResults").Parent
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local PromiseModule = require(Parent.Promise)
@@ -38,6 +35,8 @@ return function()
 			-- upvalues: hasAutocompleteTemplates (upval), PromiseModule (upval), Flag (upval)
 			if hasAutocompleteTemplates() then
 				Flag = false
+				
+				return
 			else
 				return PromiseModule.reject("Autocomplete templates or mapping are missing")
 			end

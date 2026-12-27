@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local AvatarExperienceNavigation = script:FindFirstAncestor("AvatarExperienceNavigation")
+﻿local AvatarExperienceNavigation = script:FindFirstAncestor("AvatarExperienceNavigation")
 local ReactModule = require(AvatarExperienceNavigation.Parent.React)
 local _ = require(AvatarExperienceNavigation.AvatarRoute.Types)
 local AvatarScreenModule = require(AvatarExperienceNavigation.Enums.AvatarScreen)

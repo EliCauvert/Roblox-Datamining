@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ComposedRecyclableViewModule = require(ViewRecyclerReact.ReactAdapter.Private.ComposedRecyclableView)
@@ -83,11 +80,7 @@ if not FFlagViewRecyclerReact084 then
 		
 		MemoResult = ReactModule.memo(function(p1)
 			-- upvalues: SignalsReactModule (copy), ReactModule (copy), InlineRecyclableView (ref)
-			if SignalsReactModule.useSignalState(p1.active) then
-				return ReactModule.createElement(InlineRecyclableView, p1)
-			else
-				return nil
-			end
+			return if SignalsReactModule.useSignalState(p1.active) then ReactModule.createElement(InlineRecyclableView, p1) else nil
 		end)
 		
 		RecyclableViewComponent = function(p1)
@@ -165,29 +158,25 @@ if not FFlagViewRecyclerReact084 then
 				end
 			end, {})
 			
-			if IsNotUseContextResult then
-				return ReactModule.createElement(MemoResult, {
-					active = Active,
-					itemSignal = ItemSignal,
-					viewType = ViewType
-				})
-			else
-				return ReactModule.createElement("Frame", {
-					Name = "RecyclableView",
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					AutomaticSize = Enum.AutomaticSize.XY,
-					Size = UDim2.new(),
-					ref = UseResult
-				})
-			end
+			return if IsNotUseContextResult then ReactModule.createElement(MemoResult, {
+				active = Active,
+				itemSignal = ItemSignal,
+				viewType = ViewType
+			}) else ReactModule.createElement("Frame", {
+				Name = "RecyclableView",
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				AutomaticSize = Enum.AutomaticSize.XY,
+				Size = UDim2.new(),
+				ref = UseResult
+			})
 		end
 	end
 end
 return function(SignalComponent, p1)
 	-- upvalues: RecyclableViewReadinessModule (copy), FFlagViewRecyclerReact084 (copy), FFlagViewRecyclerReact08 (copy), ReactModule (copy), SelectViewTypeModule (copy), Signal1 (ref), Signal (ref), ComposedRecyclableViewModule (copy), RecyclableViewComponent (ref), RecyclableViewRegistryModule (copy)
-	local p2 = p1 or {}
-	local Readiness = p2.readiness or RecyclableViewReadinessModule.ReadyOnAssignment
+	local P7 = p1 or {}
+	local Readiness = P7.readiness or RecyclableViewReadinessModule.ReadyOnAssignment
 	local v1: boolean = Readiness == RecyclableViewReadinessModule.ReadyOnAssignment or Readiness == RecyclableViewReadinessModule.ReadyOnCommit
 	assert(v1, "createRecyclableView: readiness must be ReadyOnAssignment or ReadyOnCommit")
 	local v2 = nil
@@ -199,9 +188,9 @@ return function(SignalComponent, p1)
 		v2 = nil
 		v1 = if FFlagViewRecyclerReact08 then nil else {}
 	end
-	local function RecyclableViewFacade(p3)
+	local function RecyclableViewFacade(p2)
 		-- upvalues: FFlagViewRecyclerReact084 (upval), ReactModule (upval), SelectViewTypeModule (upval), v2 (ref), FFlagViewRecyclerReact08 (upval), Signal1 (upval), Signal (upval), ComposedRecyclableViewModule (upval), RecyclableViewComponent (upval), RecyclableViewFacade (copy), v1 (ref)
-		local ActiveFunction = p3.active
+		local ActiveFunction = p2.active
 		local v3 = nil
 		local UseMemoResult = nil
 		
@@ -225,26 +214,26 @@ return function(SignalComponent, p1)
 		end
 		return ReactModule.createElement(if FFlagViewRecyclerReact084 then ComposedRecyclableViewModule elseif FFlagViewRecyclerReact08 then ComposedRecyclableViewModule else RecyclableViewComponent, {
 			viewType = if FFlagViewRecyclerReact084 then UseMemoResult elseif FFlagViewRecyclerReact08 then UseMemoResult else RecyclableViewFacade,
-			itemSignal = p3.itemSignal,
+			itemSignal = p2.itemSignal,
 			_definitionIdentity = if FFlagViewRecyclerReact084 then nil elseif FFlagViewRecyclerReact08 then nil else v1,
 			active = if FFlagViewRecyclerReact084 then nil elseif FFlagViewRecyclerReact08 then nil else v3
 		})
 	end
 	
 	if FFlagViewRecyclerReact084 then
-		v2 = function(p3)
+		v2 = function(p2)
 			-- upvalues: RecyclableViewFacade (copy)
-			return if p3 then RecyclableViewFacade else nil
+			return if p2 then RecyclableViewFacade else nil
 		end
 	elseif FFlagViewRecyclerReact08 then
-		v2 = function(p3)
+		v2 = function(p2)
 			-- upvalues: RecyclableViewFacade (copy)
-			return if p3 then RecyclableViewFacade else nil
+			return if p2 then RecyclableViewFacade else nil
 		end
 	end
 	RecyclableViewRegistryModule.register(RecyclableViewFacade, {
 		readiness = Readiness,
-		hideWhilePending = p2.hideWhilePending ~= false,
+		hideWhilePending = P7.hideWhilePending ~= false,
 		signalComponent = SignalComponent
 	})
 	

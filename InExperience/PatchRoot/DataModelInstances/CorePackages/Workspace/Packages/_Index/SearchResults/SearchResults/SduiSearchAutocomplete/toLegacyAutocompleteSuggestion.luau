@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local DiscoveryEventErrorLogger = require(script:FindFirstAncestor("SearchResults").Parent.DiscoveryUtils).DiscoveryEventErrorLogger
+﻿local DiscoveryEventErrorLogger = require(script:FindFirstAncestor("SearchResults").Parent.DiscoveryUtils).DiscoveryEventErrorLogger
 
 return function(p1)
 	-- upvalues: DiscoveryEventErrorLogger (copy)
@@ -13,43 +10,42 @@ return function(p1)
 		
 		return nil
 	end
-	local Entries = {}
+	local List = {}
 	local SuggestionType = nil
 	
-	for _, Suggestion in p1.suggestions do
-		local SearchQuery = Suggestion.search_query
+	for _, suggestion in p1.suggestions do
+		local SearchQuery = suggestion.search_query
 		
 		if typeof(SearchQuery) ~= "string" or SearchQuery == "" then
 			DiscoveryEventErrorLogger.reportError("SearchAutocomplete", "toLegacyAutocompleteSuggestion: row has no search_query")
 			
 			return nil
 		end
-		SuggestionType = Suggestion.suggestion_type
+		SuggestionType = suggestion.suggestion_type
 		
 		if SuggestionType == "SUGGESTION_TYPE_RICH" then
-			table.insert(Entries, {
+			table.insert(List, {
 				type = 0,
 				searchQuery = SearchQuery,
-				canonicalTitle = if Suggestion.canonical_title and Suggestion.canonical_title ~= "" then Suggestion.canonical_title else SearchQuery,
-				universeId = Suggestion.universe_id,
-				position = Suggestion.position
+				canonicalTitle = if suggestion.canonical_title and suggestion.canonical_title ~= "" then suggestion.canonical_title else SearchQuery,
+				universeId = suggestion.universe_id,
+				position = suggestion.position
 			})
 		elseif SuggestionType ~= "SUGGESTION_TYPE_QUERY" and SuggestionType ~= "SUGGESTION_TYPE_TRENDING_QUERY" then
 			DiscoveryEventErrorLogger.reportError("SearchAutocomplete", "toLegacyAutocompleteSuggestion: unsupported suggestion_type", { suggestionType = tostring(SuggestionType) })
 			
 			return nil
 		else
-			table.insert(Entries, {
+			table.insert(List, {
 				type = 1,
 				searchQuery = SearchQuery,
-				position = Suggestion.position
+				position = suggestion.position
 			})
-			continue
 		end
 	end
 	return {
 		prefix = p1.prefix,
 		algorithmName = p1.algorithm_name or "",
-		entries = Entries
+		entries = List
 	}
 end

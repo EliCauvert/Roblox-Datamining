@@ -1,19 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script:FindFirstAncestor("PeekView").Parent
+﻿local Parent = script:FindFirstAncestor("PeekView").Parent
 local TModule = require(Parent.t)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
-local StrictInterfaceResult = TModule.strictInterface({ page = TModule.string, dismissMethod = TModule.string })
-local StrictInterfaceResult1 = TModule.strictInterface({
+local UnionResult = TModule.union(TModule.strictInterface({ page = TModule.string, dismissMethod = TModule.string }), (TModule.strictInterface({
 	page = TModule.string,
 	dismissMethod = TModule.string,
 	locale = TModule.optional(TModule.string),
 	universeId = TModule.string,
 	source = TModule.string,
 	index = TModule.number
-})
-local UnionResult = TModule.union(StrictInterfaceResult, StrictInterfaceResult1)
+})))
 
 return {
 	dismissMethodEnum = {

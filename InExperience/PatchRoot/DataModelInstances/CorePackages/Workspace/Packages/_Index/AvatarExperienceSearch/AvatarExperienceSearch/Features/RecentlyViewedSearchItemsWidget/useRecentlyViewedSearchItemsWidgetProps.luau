@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local AXCommonModule = require(Parent.AXCommon)
 local PerformFetch = require(Parent.Http).PerformFetch
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
 local AvatarScreen = require(Parent.AvatarExperienceNavigation).Enums.AvatarScreen
 local IxpUtilsModule = require(Parent.IxpUtils)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local SearchLandingPageWidgetEnumModule = require(AvatarExperienceSearch.Enums.SearchLandingPageWidgetEnum)
 local CounterModule = require(AvatarExperienceSearch.Enums.Counter)
 local RecentlyViewedSearchItemsAppStorageModule = require(AvatarExperienceSearch.Utils.RecentlyViewedSearchItemsAppStorage)
@@ -20,11 +16,11 @@ local FindItemInTryOnItemsFunction = AXCommonModule.Utils.findItemInTryOnItems
 local GetFIntAXMaxRecentlyViewedSearchItemsInCarouselModule = require(AvatarExperienceSearch.Flags.GetFIntAXMaxRecentlyViewedSearchItemsInCarousel)
 local AXRecentlyViewedSearchItemsIXPTest = AXCommonModule.Experiments.AXRecentlyViewedSearchItemsIXPTest
 
-local function v15(p1)
+local function v14(p1)
 	return p1.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems
 end
 
-local function v16(p1)
+local function v15(p1)
 	return p1.AvatarExperience.Common
 end
 
@@ -33,13 +29,13 @@ local function _(p1, p2): boolean
 	return p2 and FindItemInTryOnItemsFunction(p1, p2) ~= nil
 end
 
-local function v18(p1, Id, Type) --[[ Line: 62 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1, p2, p3)
 	local Tbl = nil
 	
-	if Type == "Asset" then
-		Tbl = p1.AssetInfos[Id]
-	elseif Type == "Bundle" then
-		Tbl = p1.BundleInfos[Id]
+	if p3 == "Asset" then
+		Tbl = p1.AssetInfos[p2]
+	elseif p3 == "Bundle" then
+		Tbl = p1.BundleInfos[p2]
 	end
 	if Tbl then
 		Tbl = table.clone(Tbl)
@@ -47,7 +43,7 @@ local function v18(p1, Id, Type) --[[ Line: 62 | Recovered 1 call inlined by the
 	return Tbl
 end
 
-local function v19(p1)
+local function v18(p1)
 	-- upvalues: SearchLandingPageWidgetEnumModule (copy)
 	local ContextWidget = p1.AvatarExperience.Common.Widgets.ContextWidgetInfo[SearchLandingPageWidgetEnumModule.RecentlyViewedItems]
 	
@@ -55,16 +51,16 @@ local function v19(p1)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), HttpService (copy), UseNavigationFunction (copy), UseSelectorFunction (copy), PerformFetch (copy), v16 (copy), v15 (copy), v19 (copy), IxpUtilsModule (copy), AXRecentlyViewedSearchItemsIXPTest (copy), CounterModule (copy), RecentlyViewedSearchItemsAppStorageModule (copy), RetrievalStatus (copy), FindItemInTryOnItemsFunction (copy), AvatarScreen (copy), SearchLandingPageWidgetEnumModule (copy), GetFIntAXMaxRecentlyViewedSearchItemsInCarouselModule (copy), v18 (copy)
+	-- upvalues: ReactModule (copy), HttpService (copy), UseNavigationFunction (copy), UseSelectorFunction (copy), PerformFetch (copy), v15 (copy), v14 (copy), v18 (copy), IxpUtilsModule (copy), AXRecentlyViewedSearchItemsIXPTest (copy), CounterModule (copy), RecentlyViewedSearchItemsAppStorageModule (copy), RetrievalStatus (copy), FindItemInTryOnItemsFunction (copy), AvatarScreen (copy), SearchLandingPageWidgetEnumModule (copy), GetFIntAXMaxRecentlyViewedSearchItemsInCarouselModule (copy)
 	local UseRefResult = ReactModule.useRef(HttpService:GenerateGUID(true))
 	local UseNavigationResult = UseNavigationFunction()
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		-- upvalues: PerformFetch (upval), UseRefResult (copy)
 		return PerformFetch.GetStatus(p2, UseRefResult.current)
 	end)
-	local UseSelectorResult1 = UseSelectorFunction(v16)
-	local UseSelectorResult2 = UseSelectorFunction(v15)
-	local UseSelectorResult3 = UseSelectorFunction(v19)
+	local UseSelectorResult1 = UseSelectorFunction(v15)
+	local UseSelectorResult2 = UseSelectorFunction(v14)
+	local UseSelectorResult3 = UseSelectorFunction(v18)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: IxpUtilsModule (upval), AXRecentlyViewedSearchItemsIXPTest (upval)
 		return {
@@ -130,22 +126,32 @@ return function(p1)
 		UseResult
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseSelectorResult3 (copy), GetFIntAXMaxRecentlyViewedSearchItemsInCarouselModule (upval), UseSelectorResult1 (copy), UseResult1 (copy), v18 (upval)
-		local List = {}
+		-- upvalues: UseSelectorResult3 (copy), GetFIntAXMaxRecentlyViewedSearchItemsInCarouselModule (upval), UseSelectorResult1 (copy), UseResult1 (copy)
+		local AssetInfos = {}
 		
-		for i, Value in UseSelectorResult3 do
-			if GetFIntAXMaxRecentlyViewedSearchItemsInCarouselModule() <= #List then break end
-			local Id = Value.id
-			local Type = Value.type
-			local v1 = v18(UseSelectorResult1, Id, Type)
+		for i, value in UseSelectorResult3 do
+			if GetFIntAXMaxRecentlyViewedSearchItemsInCarouselModule() <= #AssetInfos then break end
+			local Id = value.id
+			local Type = value.type
+			local Tbl = nil
 			
-			if v1 then
-				v1.itemType = Value.type
-				v1.onActivated = UseResult1(v1, i)
-				table.insert(List, v1)
+			if Type == "Asset" then
+				Tbl = UseSelectorResult1.AssetInfos[Id]
+			elseif Type == "Bundle" then
+				Tbl = UseSelectorResult1.BundleInfos[Id]
+			end
+			if Tbl then
+				Tbl = table.clone(Tbl)
+			end
+			local AssetInfo = Tbl
+			
+			if AssetInfo then
+				AssetInfo.itemType = value.type
+				AssetInfo.onActivated = UseResult1(AssetInfo, i)
+				table.insert(AssetInfos, AssetInfo)
 			end
 		end
-		return List
+		return AssetInfos
 	end, { UseSelectorResult1, UseResult1, UseSelectorResult3 })
 	ReactModule.useEffect(function()
 		-- upvalues: UseMemoResult1 (copy), IxpUtilsModule (upval), AXRecentlyViewedSearchItemsIXPTest (upval)

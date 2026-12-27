@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script:FindFirstAncestor("ExperienceStoreServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ExperienceStoreServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local FFlagSduiLocalFeedFilter = require(Parent.SharedFlags).FFlagSduiLocalFeedFilter
 local FoundationModule = require(Parent.Foundation)
@@ -16,7 +13,7 @@ local Scroll = {
 	ScrollingDirection = Enum.ScrollingDirection.X,
 	scrollBarVisibility = FoundationModule.Enums.Visibility.None
 }
-local Flags = { Selectable = false }
+local Selection = { Selectable = false }
 local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), Chip (copy)
 	local OptionId = p1.optionId
@@ -35,7 +32,7 @@ local MemoResult = ReactModule.memo(function(p1)
 end)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ChipSize (copy), FFlagSduiLocalFeedFilter (copy), ReactModule (copy), MemoResult (copy), ScrollView (copy), Scroll (copy), Flags (copy), View (copy)
+	-- upvalues: ChipSize (copy), FFlagSduiLocalFeedFilter (copy), ReactModule (copy), MemoResult (copy), ScrollView (copy), Scroll (copy), Selection (copy), View (copy)
 	local Options = p1.options
 	local OnOptionActivated = p1.onOptionActivated
 	local ChipSize1 = p1.chipSize or ChipSize.Medium
@@ -80,11 +77,11 @@ return ReactModule.memo(function(p1)
 		if not Options then
 			return Elements
 		end
-		for LayoutOrder, Option in Options do
-			local OptionId = Option.optionId
+		for LayoutOrder, option in Options do
+			local OptionId = option.optionId
 			Elements["Pill_" .. OptionId] = ReactModule.createElement(MemoResult, {
 				optionId = OptionId,
-				displayName = Option.displayName,
+				displayName = option.displayName,
 				isChecked = OptionId == SelectedOption,
 				chipSize = ChipSize1,
 				layoutOrder = LayoutOrder,
@@ -95,24 +92,20 @@ return ReactModule.memo(function(p1)
 	end, { Options, SelectedOption, UseResult, ChipSize1 })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
-		local Map = { ["size-full-0 auto-y"] = true }
+		local config = { ["size-full-0 auto-y"] = true }
 		
 		if p1.tag then
-			Map[p1.tag] = true
+			config[p1.tag] = true
 		end
-		return Map
+		return config
 	end, { p1.tag })
 	
-	if Options and #Options ~= 0 then
-		return ReactModule.createElement(ScrollView, {
-			LayoutOrder = p1.layoutOrder,
-			tag = UseMemoResult1,
-			scroll = Scroll,
-			selection = Flags
-		}, {
-			Row = ReactModule.createElement(View, { tag = "row gap-small auto-xy" }, UseMemoResult)
-		})
-	else
-		return nil
-	end
+	return if Options and #Options ~= 0 then ReactModule.createElement(ScrollView, {
+		LayoutOrder = p1.layoutOrder,
+		tag = UseMemoResult1,
+		scroll = Scroll,
+		selection = Selection
+	}, {
+		Row = ReactModule.createElement(View, { tag = "row gap-small auto-xy" }, UseMemoResult)
+	}) else nil
 end)

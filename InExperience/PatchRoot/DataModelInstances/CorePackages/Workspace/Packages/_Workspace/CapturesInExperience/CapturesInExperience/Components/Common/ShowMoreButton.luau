@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
-local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
 local EventNamesModule = require(Parent.Analytics.EventNames)
 local MenuButtonModule = require(Parent.Components.Common.MenuButton)
 local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)

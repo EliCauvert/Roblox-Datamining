@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local ConstantsModule = require(script.Parent.Constants)
+﻿local ConstantsModule = require(script.Parent.Constants)
 local _ = require(script.Parent.Types)
-local Module = {
+local CameraMathModule = {
 	getPartsBounds = function(List)
 		local MinResult = nil
 		local MaxResult = nil
 		
-		for _, Value in List do
-			local _CFrame = Value.CFrame
-			local SizeRatio = Value.Size / 2
+		for _, value in List do
+			local _CFrame = value.CFrame
+			local SizeRatio = value.Size / 2
 			local NewAbsResult = (_CFrame.XVector * SizeRatio.X):Abs() + (_CFrame.YVector * SizeRatio.Y):Abs() + (_CFrame.ZVector * SizeRatio.Z):Abs()
 			local PositionDelta = _CFrame.Position - NewAbsResult
 			local NewPosition = _CFrame.Position + NewAbsResult
@@ -31,13 +28,13 @@ local Module = {
 			size = MaxResult - MinResult
 		} else nil
 	end,
-	getBoundsRadius = function(A: number, Padding)
-		return (A / 2).Magnitude * Padding
+	getBoundsRadius = function(p1: number, Padding)
+		return (p1 / 2).Magnitude * Padding
 	end,
 	getFitDistance = function(Radius, Degrees: number, AspectRatio)
-		local RadiansDegreesRatio = math.rad(Degrees) / 2
+		local RadiansRatio = math.rad(Degrees) / 2
 		
-		return Radius / math.sin((math.min(RadiansDegreesRatio, (math.atan(math.tan(RadiansDegreesRatio) * AspectRatio)))))
+		return Radius / math.sin((math.min(RadiansRatio, (math.atan(math.tan(RadiansRatio) * AspectRatio)))))
 	end,
 	wrapDeg = function(YawDegDelta: number): number
 		local YawDegDeltaRemainder = YawDegDelta % 360
@@ -49,79 +46,72 @@ local Module = {
 	end
 }
 
-function Module.clampYawDeg(Value: number, p1)
-	-- upvalues: Module (copy)
-	if p1 then
-		return (math.clamp(Value, p1.min, p1.max))
-	else
-		return Module.wrapDeg(Value)
-	end
+function CameraMathModule.clampYawDeg(Value: number, p1)
+	-- upvalues: CameraMathModule (copy)
+	return if p1 then math.clamp(Value, p1.min, p1.max) else CameraMathModule.wrapDeg(Value)
 end
 
-function Module.clampPitchDeg(Value: number, p1): number
+function CameraMathModule.clampPitchDeg(Value: number, p1): number
 	-- upvalues: ConstantsModule (copy)
 	local PitchHardLimitDeg: number = ConstantsModule.PitchHardLimitDeg
 	
 	return (math.clamp(if p1 then math.clamp(Value, p1.min, p1.max) else Value, -PitchHardLimitDeg, PitchHardLimitDeg))
 end
 
-function Module.clampPan(Direction, Scale, Scale1)
-	local ScaledScale = Scale * Scale1
+function CameraMathModule.clampPan(Direction, p1, p2)
+	local v1 = p1 * p2
 	
-	return if Direction.Magnitude <= ScaledScale then Direction elseif ScaledScale <= 0 then Vector2.zero else Direction.Unit * ScaledScale
+	return if Direction.Magnitude <= v1 then Direction elseif v1 <= 0 then Vector2.zero else Direction.Unit * v1
 end
 
-function Module.applyZoomSteps(Scale, p1)
+function CameraMathModule.applyZoomSteps(p1, p2)
 	-- upvalues: ConstantsModule (copy)
-	return Scale * ConstantsModule.ZoomBasePerStep ^ -p1
+	return p1 * ConstantsModule.ZoomBasePerStep ^ -p2
 end
 
-function Module.getStudsPerPixel(p1, Degrees: number, p2, p3)
-	-- upvalues: Module (copy)
-	return 2 * (Module.getFitDistance(p1.radius, Degrees, p2) * p1.zoomScale) * math.tan(math.rad(Degrees) / 2) / p3
+function CameraMathModule.getStudsPerPixel(p1, Degrees: number, p2, p3)
+	-- upvalues: CameraMathModule (copy)
+	return 2 * (CameraMathModule.getFitDistance(p1.radius, Degrees, p2) * p1.zoomScale) * math.tan(math.rad(Degrees) / 2) / p3
 end
 
-function Module.getCameraCFrame(p1, FieldOfViewDeg, AspectRatio): CFrame
-	-- upvalues: Module (copy)
-	local ScaledFitDistance = Module.getFitDistance(p1.radius, FieldOfViewDeg, AspectRatio) * p1.zoomScale
-	
-	return CFrame.new(p1.target) * CFrame.Angles(0, math.rad(p1.yawDeg) + math.pi, 0) * CFrame.Angles(math.rad(-p1.pitchDeg), 0, 0) * CFrame.new(p1.pan.X, p1.pan.Y, ScaledFitDistance)
+function CameraMathModule.getCameraCFrame(p1, FieldOfViewDeg, AspectRatio): CFrame
+	-- upvalues: CameraMathModule (copy)
+	return CFrame.new(p1.target) * CFrame.Angles(0, math.rad(p1.yawDeg) + 3.141592653589793, 0) * CFrame.Angles(math.rad(-p1.pitchDeg), 0, 0) * CFrame.new(p1.pan.X, p1.pan.Y, CameraMathModule.getFitDistance(p1.radius, FieldOfViewDeg, AspectRatio) * p1.zoomScale)
 end
 
-function Module.lerpState(p1, p2, Alpha, p3)
-	-- upvalues: Module (copy)
+function CameraMathModule.lerpState(p1, p2, Alpha, p3)
+	-- upvalues: CameraMathModule (copy)
 	local YawDegDelta = p2.yawDeg - p1.yawDeg
 	
 	if p3 then
-		YawDegDelta = Module.wrapDeg(YawDegDelta)
+		YawDegDelta = CameraMathModule.wrapDeg(YawDegDelta)
 	end
 	local NewYawDeg = p1.yawDeg + YawDegDelta * Alpha
 	
 	return {
 		target = p1.target:Lerp(p2.target, Alpha),
 		radius = p1.radius + (p2.radius - p1.radius) * Alpha,
-		yawDeg = if p3 then Module.wrapDeg(NewYawDeg) else NewYawDeg,
+		yawDeg = if p3 then CameraMathModule.wrapDeg(NewYawDeg) else NewYawDeg,
 		pitchDeg = p1.pitchDeg + (p2.pitchDeg - p1.pitchDeg) * Alpha,
 		zoomScale = p1.zoomScale + (p2.zoomScale - p1.zoomScale) * Alpha,
 		pan = p1.pan:Lerp(p2.pan, Alpha)
 	}
 end
 
-function Module.fitCameraToBounds(p1, p2, p3)
-	-- upvalues: ConstantsModule (copy), Module (copy)
+function CameraMathModule.fitCameraToBounds(p1, p2, p3)
+	-- upvalues: ConstantsModule (copy), CameraMathModule (copy)
 	local FieldOfViewDeg = p3 and p3.fieldOfViewDeg or ConstantsModule.DefaultFieldOfViewDeg
 	local AspectRatio = p3 and p3.aspectRatio or 1
-	local Data = {
+	local config = {
 		zoomScale = 1,
 		target = p1.Position,
-		radius = Module.getBoundsRadius(p2, p3 and p3.padding or ConstantsModule.DefaultPadding),
+		radius = CameraMathModule.getBoundsRadius(p2, p3 and p3.padding or ConstantsModule.DefaultPadding),
 		yawDeg = p3 and p3.yawDeg or 0,
 		pitchDeg = p3 and p3.pitchDeg or 0,
 		pan = Vector2.zero
 	}
-	local FitDistance = Module.getFitDistance(Data.radius, FieldOfViewDeg, AspectRatio)
 	
-	return Module.getCameraCFrame(Data, FieldOfViewDeg, AspectRatio), FitDistance
+	return CameraMathModule.getCameraCFrame(config, FieldOfViewDeg, AspectRatio), (CameraMathModule.getFitDistance(config.radius, FieldOfViewDeg, AspectRatio))
 end
 
-return Module
+return CameraMathModule

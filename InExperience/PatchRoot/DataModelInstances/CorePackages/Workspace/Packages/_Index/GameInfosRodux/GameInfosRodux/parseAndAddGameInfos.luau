@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local GameInfosRodux = script:FindFirstAncestor("GameInfosRodux")
+﻿local GameInfosRodux = script:FindFirstAncestor("GameInfosRodux")
 local GameInfosReducerModule = require(GameInfosRodux.GameInfosReducer)
 local AddGamesModule = require(GameInfosRodux.AddGames)
 local SyncGameInfosToStoreModule = require(GameInfosRodux.syncGameInfosToStore)
@@ -13,37 +10,37 @@ local _ = require(Parent.DiscoveryTypes)
 return function(_, p1, List, Callback, Callback1, Callback2)
 	-- upvalues: GameInfosReducerModule (copy), TutilsModule (copy), AddGamesModule (copy), SyncGameInfosToStoreModule (copy), DataHydrationModule (copy)
 	local PersonalizationEntry = p1:getState().Personalization[GameInfosReducerModule.key]
-	local T = {}
-	local UniverseIds = {}
-	local T1 = {}
+	local t = {}
+	local List1 = {}
+	local t1 = {}
 	
-	for _, Value in List do
-		Callback(Value):match(function(p2)
-			-- upvalues: T1 (copy), TutilsModule (upval), PersonalizationEntry (copy), T (copy), Callback2 (copy), UniverseIds (copy), Callback1 (copy), Value (copy)
+	for _, value in List do
+		Callback(value):match(function(p2)
+			-- upvalues: t1 (copy), TutilsModule (upval), PersonalizationEntry (copy), t (copy), Callback2 (copy), List1 (copy), Callback1 (copy), value (copy)
 			local UniverseId = p2.universeId
-			T1[UniverseId] = p2
+			t1[UniverseId] = p2
 			
 			if not TutilsModule.shallowEqual(p2, PersonalizationEntry[UniverseId]) then
-				T[UniverseId] = p2
+				t[UniverseId] = p2
 				
 				if not Callback2 or Callback2(UniverseId) then
-					table.insert(UniverseIds, UniverseId)
+					table.insert(List1, UniverseId)
 				end
 			end
 			if Callback1 then
-				Callback1(Value, p2)
+				Callback1(value, p2)
 			end
 		end):matchError(function(p2)
 			warn(`parseAndAddGameInfos could not parse gameInfo: {p2}`)
 		end)
 	end
-	if next(T) then
-		p1:dispatch(AddGamesModule(T))
+	if next(t) then
+		p1:dispatch(AddGamesModule(t))
 	end
-	if next(T1) then
-		SyncGameInfosToStoreModule(T1)
+	if next(t1) then
+		SyncGameInfosToStoreModule(t1)
 	end
-	if #UniverseIds > 0 then
-		DataHydrationModule.Game.getGameIconStore(false).getAndFetchGameIcons(UniverseIds)
+	if #List1 > 0 then
+		DataHydrationModule.Game.getGameIconStore(false).getAndFetchGameIcons(List1)
 	end
 end

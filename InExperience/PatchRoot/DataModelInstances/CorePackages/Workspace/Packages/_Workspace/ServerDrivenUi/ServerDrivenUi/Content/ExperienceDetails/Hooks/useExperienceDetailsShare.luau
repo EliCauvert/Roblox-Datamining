@@ -1,27 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
-local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
 local UrlBuilderModule = require(Parent.UrlBuilder)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
-local NavigationRoduxModule = require(Parent.NavigationRodux)
 local ToastRoduxModule = require(Parent.ToastRodux)
 local HttpRequestModule = require(Parent.HttpRequest)
 local _ = require(Parent.LuauPolyfill)
 local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local DiscoveryUtilsModule = require(Parent.DiscoveryUtils)
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
 local UrlBuilder = UrlBuilderModule.UrlBuilder
 local UrlBase = UrlBuilderModule.UrlBase
-local AppPage = RobloxAppEnumsModule.AppPage
-local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
+local AppPage = require(Parent.RobloxAppEnums).AppPage
+local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local ToastType = ToastRoduxModule.Enums.ToastType
@@ -34,11 +27,7 @@ local FFlagLuaAppAddUniverseIdToEngagementEvents = require(Parent.SharedFlags).F
 
 local function fetchShareLinkId(UniverseId)
 	-- upvalues: UrlBuilder (copy), UrlBase (copy), HttpService (copy), HttpRequestModule (copy), DiscoveryEventErrorLogger (copy), LogResponseErrorFunction (copy)
-	local v1 = UrlBuilder.new({
-		path = "sharelinks/v1/get-or-create-link",
-		base = UrlBase.APIS
-	})()
-	local Data = {
+	local config = {
 		linkType = "ExperienceDetails",
 		data = { universeId = UniverseId }
 	}
@@ -48,10 +37,13 @@ local function fetchShareLinkId(UniverseId)
 			-- upvalues: HttpRequestModule (upval)
 			return HttpRequestModule.requestFunctions.RequestInternal(p1, p2, p3)
 		end
-	})(v1, "POST", {
+	})(UrlBuilder.new({
+		path = "sharelinks/v1/get-or-create-link",
+		base = UrlBase.APIS
+	})(), "POST", {
 		postBody = HttpService:JSONEncode({
-			linkType = Data.linkType,
-			data = HttpService:JSONEncode(Data.data)
+			linkType = config.linkType,
+			data = HttpService:JSONEncode(config.data)
 		})
 	}):andThen(function(Result)
 		-- upvalues: DiscoveryEventErrorLogger (upval), UniverseId (copy)
@@ -176,7 +168,7 @@ return function(UniverseId, PlaceId, Ctx)
 			
 			return
 		end
-		local Data = {
+		local config = {
 			name = AppPage.SdkShare,
 			extraProps = {
 				context = "GameDetailsMoreWebURL",
@@ -185,9 +177,11 @@ return function(UniverseId, PlaceId, Ctx)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end, {
 		UniverseId,

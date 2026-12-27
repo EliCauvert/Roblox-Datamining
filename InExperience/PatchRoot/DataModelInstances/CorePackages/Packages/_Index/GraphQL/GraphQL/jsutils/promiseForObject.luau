@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local PromiseModule = require(Parent.Promise)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -17,11 +14,7 @@ return {
 			-- upvalues: p1 (copy), PromiseModule (upval)
 			local v1 = p1[p2]
 			
-			if PromiseModule.is(v1) then
-				return v1
-			else
-				return PromiseModule.resolve(v1)
-			end
+			return if PromiseModule.is(v1) then v1 else PromiseModule.resolve(v1)
 		end))):andThen(function(Result)
 			-- upvalues: Array (upval), KeysResult (copy)
 			return Array.reduce(Result, function(p2, p3, p4)

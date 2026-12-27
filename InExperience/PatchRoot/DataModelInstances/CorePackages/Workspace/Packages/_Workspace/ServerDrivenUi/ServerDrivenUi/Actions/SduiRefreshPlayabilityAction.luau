@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local FetchGamePlayabilityAndProductInfo = require(Parent.GameDetailRodux).FetchGamePlayabilityAndProductInfo
 local GamePlayButtonModule = require(Parent.GamePlayButton)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -31,6 +28,8 @@ return function(p1, _, p2)
 			message = "RefreshPlayability requires networking dependency",
 			name = SduiActionType.RefreshPlayability
 		}, p2.appPage)
+		
+		return
 	else
 		p2.dependencies.dispatch(FetchGamePlayabilityAndProductInfo.Fetch(Networking, UniverseId))
 	end

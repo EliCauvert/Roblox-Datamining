@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 
-local function getSelectedGuiObject()
+local function _()
 	-- upvalues: GuiService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: GuiService (upval)
@@ -16,12 +13,12 @@ local function getSelectedGuiObject()
 	return if Success and Result ~= nil then Result else GuiService.SelectedObject
 end
 
-local function getSelectionScope(GetResult, Object): string --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
-	return if Object == nil or not Object:IsDescendantOf(game) then "none" elseif Object == GetResult then "self" elseif Object:IsDescendantOf(GetResult) then "descendant" else "none"
+local _ = function(Ancestor, Object): string
+	return if Object == nil or not Object:IsDescendantOf(game) then "none" elseif Object == Ancestor then "self" elseif Object:IsDescendantOf(Ancestor) then "descendant" else "none"
 end
 
 return function()
-	-- upvalues: ReactModule (copy), SignalsModule (copy), GuiService (copy), getSelectionScope (copy)
+	-- upvalues: ReactModule (copy), SignalsModule (copy), GuiService (copy)
 	local None, None2 = ReactModule.useState("none")
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval)
@@ -36,21 +33,24 @@ return function()
 		}
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: SignalsModule (upval), UseMemoResult (copy), None2 (copy), GuiService (upval), getSelectionScope (upval)
+		-- upvalues: SignalsModule (upval), UseMemoResult (copy), None2 (copy), GuiService (upval)
 		local SelectionChangedConnection = nil
-		local Connection = nil
+		local AncestryChangedConnection = nil
 		
-		local function disconnectAncestry() --[[ Line: 50 | Recovered 4 calls inlined by the compiler ]]
-			-- upvalues: Connection (ref)
-			if Connection then
-				Connection:Disconnect()
-				Connection = nil
+		local function _()
+			-- upvalues: AncestryChangedConnection (ref)
+			if AncestryChangedConnection then
+				AncestryChangedConnection:Disconnect()
+				AncestryChangedConnection = nil
 			end
 		end
 		
-		local function disconnectAll() --[[ Line: 57 | Recovered 2 calls inlined by the compiler ]]
-			-- upvalues: Connection (ref), SelectionChangedConnection (ref), disconnectAncestry (copy)
-			disconnectAncestry()
+		local _ = function()
+			-- upvalues: AncestryChangedConnection (ref), SelectionChangedConnection (ref)
+			if AncestryChangedConnection then
+				AncestryChangedConnection:Disconnect()
+				AncestryChangedConnection = nil
+			end
 			if SelectionChangedConnection then
 				SelectionChangedConnection:Disconnect()
 				SelectionChangedConnection = nil
@@ -58,8 +58,15 @@ return function()
 		end
 		
 		local Effect = SignalsModule.createEffect(function(p1)
-			-- upvalues: Connection (ref), SelectionChangedConnection (ref), UseMemoResult (upval), None2 (upval), GuiService (upval), disconnectAncestry (copy), disconnectAll (copy), getSelectionScope (upval)
-			disconnectAll()
+			-- upvalues: AncestryChangedConnection (ref), SelectionChangedConnection (ref), UseMemoResult (upval), None2 (upval), GuiService (upval)
+			if AncestryChangedConnection then
+				AncestryChangedConnection:Disconnect()
+				AncestryChangedConnection = nil
+			end
+			if SelectionChangedConnection then
+				SelectionChangedConnection:Disconnect()
+				SelectionChangedConnection = nil
+			end
 			local GetResult = UseMemoResult.get(p1)
 			
 			if not GetResult then
@@ -67,31 +74,55 @@ return function()
 				
 				return
 			end
-			local function syncSelectionScope() --[[ Line: 73 | Recovered 1 call inlined by the compiler ]]
-				-- upvalues: Connection (upval), GuiService (upval), GetResult (copy), syncSelectionScope (copy), None2 (upval), disconnectAncestry (upval), getSelectionScope (upval)
-				disconnectAncestry()
+			local function syncSelectionScope()
+				-- upvalues: AncestryChangedConnection (upval), GuiService (upval), GetResult (copy), syncSelectionScope (copy), None2 (upval)
+				if AncestryChangedConnection then
+					AncestryChangedConnection:Disconnect()
+					AncestryChangedConnection = nil
+				end
 				local Success, Result = pcall(function()
 					-- upvalues: GuiService (upval)
 					return GuiService.SelectedCoreObject
 				end)
 				local Result1 = if Success and Result ~= nil then Result else GuiService.SelectedObject
-				local SelectionScope: string = getSelectionScope(GetResult, Result1)
+				local None: string = if Result1 == nil or not Result1:IsDescendantOf(game) then "none" elseif Result1 == GetResult then "self" elseif Result1:IsDescendantOf(GetResult) then "descendant" else "none"
 				
-				if SelectionScope ~= "none" and Result1 ~= nil then
-					Connection = Result1.AncestryChanged:Connect(syncSelectionScope)
+				if None ~= "none" and Result1 ~= nil then
+					AncestryChangedConnection = Result1.AncestryChanged:Connect(syncSelectionScope)
 				end
-				None2(SelectionScope)
+				None2(None)
 			end
 			
+			if AncestryChangedConnection then
+				AncestryChangedConnection:Disconnect()
+				AncestryChangedConnection = nil
+			end
+			local Success, Result = pcall(function()
+				-- upvalues: GuiService (upval)
+				return GuiService.SelectedCoreObject
+			end)
+			local Result1 = if Success and Result ~= nil then Result else GuiService.SelectedObject
+			local None: string = if Result1 == nil or not Result1:IsDescendantOf(game) then "none" elseif Result1 == GetResult then "self" elseif Result1:IsDescendantOf(GetResult) then "descendant" else "none"
 			
-			syncSelectionScope()
+			if None ~= "none" and Result1 ~= nil then
+				AncestryChangedConnection = Result1.AncestryChanged:Connect(syncSelectionScope)
+			end
+			None2(None)
 			SelectionChangedConnection = GetResult.SelectionChanged:Connect(syncSelectionScope)
 		end)
 		
 		return function()
-			-- upvalues: Effect (copy), Connection (ref), SelectionChangedConnection (ref), disconnectAncestry (copy), disconnectAll (copy)
+			-- upvalues: Effect (copy), AncestryChangedConnection (ref), SelectionChangedConnection (ref)
 			Effect()
-			disconnectAll()
+			
+			if AncestryChangedConnection then
+				AncestryChangedConnection:Disconnect()
+				AncestryChangedConnection = nil
+			end
+			if SelectionChangedConnection then
+				SelectionChangedConnection:Disconnect()
+				SelectionChangedConnection = nil
+			end
 		end
 	end, { UseMemoResult })
 	

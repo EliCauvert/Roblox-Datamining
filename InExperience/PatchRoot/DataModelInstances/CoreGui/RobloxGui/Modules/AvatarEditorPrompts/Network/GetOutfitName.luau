@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local HttpRequestModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Common.httpRequest)
-local Url = require(game:GetService("CorePackages").Workspace.Packages.Http).Url
-local Callback = HttpRequestModule((game:GetService("HttpRbxApiService")))
+﻿local Url = require(game:GetService("CorePackages").Workspace.Packages.Http).Url
+local Callback = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Common.httpRequest)((game:GetService("HttpRbxApiService")))
 
 return function(p1)
 	-- upvalues: Url (copy), Callback (copy)

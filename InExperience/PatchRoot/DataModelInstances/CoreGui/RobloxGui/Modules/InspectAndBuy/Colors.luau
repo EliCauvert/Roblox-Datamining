@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Color = require(game:GetService("CorePackages").Workspace.Packages.AppCommonLib).Color
-local Module = {
+﻿local Color = require(game:GetService("CorePackages").Workspace.Packages.AppCommonLib).Color
+local ColorsModule = {
 	Obsidian = Color.Color3FromHex(1579291),
 	Carbon = Color.Color3FromHex(2040099),
 	Slate = Color.Color3FromHex(2303271),
@@ -18,11 +15,11 @@ local Module = {
 	Green = Color.Color3FromHex(45167),
 	DisabledGreen = Color.Color3FromHex(10273956)
 }
-setmetatable(Module, {
+setmetatable(ColorsModule, {
 	__newindex = function(_, _, _) end,
 	__index = function(_, p1)
 		error("Colors table has no value: " .. tostring(p1))
 	end
 })
 
-return Module
+return ColorsModule

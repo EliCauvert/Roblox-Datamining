@@ -1,39 +1,36 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Config = {
+local config = {
 	seeTranslation = "Feature.Moments.Action.CommentSeeTranslation",
 	seeOriginal = "Feature.Moments.Action.CommentSeeOriginal"
 }
 
-local function nonEmpty(SeeOriginal) --[[ Line: 20 | Recovered 2 calls inlined by the compiler ]]
-	return if SeeOriginal == nil or SeeOriginal == "" then nil else SeeOriginal
+local function _(p1)
+	return if p1 == nil or p1 == "" then nil else p1
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), FoundationModule (copy), InputSize (copy), ButtonVariant (copy), nonEmpty (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
-	local NonEmptyResult = nil
+	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), FoundationModule (copy), InputSize (copy), ButtonVariant (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
+	local SeeOriginal1 = nil
 	
 	if Frame.isShowingTranslation then
 		local SeeOriginal = UseLocalizationResult.seeOriginal
-		NonEmptyResult = nonEmpty(SeeOriginal) or "See original"
+		SeeOriginal1 = (if SeeOriginal == nil or SeeOriginal == "" then nil else SeeOriginal) or "See original"
 	else
 		local SeeTranslation = UseLocalizationResult.seeTranslation
-		NonEmptyResult = nonEmpty(SeeTranslation) or "See translation"
+		SeeOriginal1 = (if SeeTranslation == nil or SeeTranslation == "" then nil else SeeTranslation) or "See translation"
 	end
 	local OnToggleFunction = Frame.onToggle
 	local CommentId = Frame.commentId
 	
 	return ReactModule.createElement(FoundationModule.Button, {
-		text = NonEmptyResult,
+		text = SeeOriginal1,
 		size = InputSize.XSmall,
 		variant = ButtonVariant.Utility,
 		onActivated = ReactModule.useCallback(function()

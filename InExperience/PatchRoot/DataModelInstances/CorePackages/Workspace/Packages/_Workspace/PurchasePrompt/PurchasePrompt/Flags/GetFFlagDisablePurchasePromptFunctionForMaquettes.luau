@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-game:DefineFastFlag("DisablePurchasePromptFunctionForMaquettes", false)
+﻿game:DefineFastFlag("DisablePurchasePromptFunctionForMaquettes", false)
 
 return function()
 	return game:GetFastFlag("DisablePurchasePromptFunctionForMaquettes") or not game:GetEngineFeature("MaquettesPurchaseFeature")

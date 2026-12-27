@@ -1,80 +1,77 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script:FindFirstAncestor("ExpChat").Parent
+﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
 local SignalsModule = require(Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
-local VoiceState = require(Parent.VoiceChat).Constants.VOICE_STATE
+local VOICESTATE = require(Parent.VoiceChat).Constants.VOICE_STATE
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), VoiceState (copy)
+	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), VOICESTATE (copy)
 	local Signal, Signal2 = CreateSignalFunction({})
-	local T = {}
+	local t = {}
 	
-	local function getKey(p1): string --[[ Line: 32 | Recovered 5 calls inlined by the compiler ]]
+	local function _(p1): string
 		return (tostring(p1))
 	end
 	
 	return {
 		getOrCreateVoiceState = function(p1)
-			-- upvalues: T (copy), CreateComputedFunction (upval), Signal (copy), getKey (copy)
-			local Key: string = getKey(p1)
+			-- upvalues: t (copy), CreateComputedFunction (upval), Signal (copy)
+			local Text = tostring(p1)
 			
-			if not T[Key] then
-				T[Key] = CreateComputedFunction(function(p2)
-					-- upvalues: Signal (upval), Key (copy)
-					return Signal(p2)[Key]
+			if not t[Text] then
+				t[Text] = CreateComputedFunction(function(p2)
+					-- upvalues: Signal (upval), Text (copy)
+					return Signal(p2)[Text]
 				end)
 			end
-			return T[Key]
+			return t[Text]
 		end,
 		getVoiceParticipants = Signal,
 		handleVoiceParticipantAdded = function(p1)
-			-- upvalues: Signal2 (copy), VoiceState (upval), getKey (copy)
-			local Key: string = getKey(p1)
+			-- upvalues: Signal2 (copy), VOICESTATE (upval)
+			local Text = tostring(p1)
 			Signal2(function(Tbl)
-				-- upvalues: Key (copy), VoiceState (upval)
+				-- upvalues: Text (copy), VOICESTATE (upval)
 				local Copy = table.clone(Tbl)
-				Copy[Key] = Copy[Key] or VoiceState.HIDDEN
+				Copy[Text] = Copy[Text] or VOICESTATE.HIDDEN
 				
 				return Copy
 			end)
 		end,
 		handleVoiceParticipantRemoved = function(p1)
-			-- upvalues: Signal2 (copy), T (copy), getKey (copy)
-			local Key: string = getKey(p1)
+			-- upvalues: Signal2 (copy), t (copy)
+			local Text = tostring(p1)
 			Signal2(function(Tbl)
-				-- upvalues: T (upval), Key (copy)
-				if T[Key] then
-					T[Key] = nil
+				-- upvalues: t (upval), Text (copy)
+				if t[Text] then
+					t[Text] = nil
 				end
 				local Copy = table.clone(Tbl)
-				Copy[Key] = nil
+				Copy[Text] = nil
 				
 				return Copy
 			end)
 		end,
 		handleVoiceParticipantsChanged = function(p1)
-			-- upvalues: Signal2 (copy), VoiceState (upval), getKey (copy)
+			-- upvalues: Signal2 (copy), VOICESTATE (upval)
 			Signal2(function(Tbl)
-				-- upvalues: p1 (copy), VoiceState (upval), getKey (upval)
+				-- upvalues: p1 (copy), VOICESTATE (upval)
 				local Copy = table.clone(Tbl)
 				
-				for i, Value in p1 do
-					Copy[getKey(i)] = if Value.subscriptionCompleted then if Value.isMutedLocally then VoiceState.LOCAL_MUTED elseif Value.isMuted then VoiceState.MUTED elseif Value.isSignalActive then VoiceState.TALKING else VoiceState.INACTIVE else VoiceState.CONNECTING
+				for i, value in p1 do
+					Copy[tostring(i)] = if value.subscriptionCompleted then if value.isMutedLocally then VOICESTATE.LOCAL_MUTED elseif value.isMuted then VOICESTATE.MUTED elseif value.isSignalActive then VOICESTATE.TALKING else VOICESTATE.INACTIVE else VOICESTATE.CONNECTING
 				end
 				return Copy
 			end)
 		end,
 		handleVoiceStateChanged = function(p2, p3)
-			-- upvalues: Signal2 (copy), getKey (copy)
-			local Key: string = getKey(p2)
+			-- upvalues: Signal2 (copy)
+			local Text = tostring(p2)
 			Signal2(function(Tbl)
-				-- upvalues: Key (copy), p3 (copy)
-				if Tbl[Key] then
+				-- upvalues: Text (copy), p3 (copy)
+				if Tbl[Text] then
 					local Copy = table.clone(Tbl)
-					Copy[Key] = p3
+					Copy[Text] = p3
 					
 					return Copy
 				else

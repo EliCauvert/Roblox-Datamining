@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AvatarExperienceAnalyticsModule = require(script:FindFirstAncestor("InExperienceShop").Parent.AvatarExperienceAnalytics)
 local UnifiedEventLogEnums = AvatarExperienceAnalyticsModule.UnifiedEventLogEnums
 local MarketplaceUnifiedActionNumbers = UnifiedEventLogEnums.MarketplaceUnifiedActionNumbers
@@ -14,7 +11,7 @@ return {
 	trialElement = "GAME_PASS_TRIAL",
 	send = function(p1)
 		-- upvalues: GetShopUnifiedLoggingSurfaceModule (copy), MarketplaceUnifiedItemType (copy), HttpService (copy), AvatarExperienceAnalyticsModule (copy), SendPassthroughUnifiedEventLogFunction (copy), SendUnifiedEventLogFunction (copy)
-		local Data = {
+		local config = {
 			action = p1.action,
 			surface = GetShopUnifiedLoggingSurfaceModule(p1.shopPageType),
 			itemId = p1.itemId,
@@ -24,15 +21,17 @@ return {
 		}
 		
 		if p1.trialStatus ~= nil then
-			Data.trialStatus = p1.trialStatus
+			config.trialStatus = p1.trialStatus
 		end
 		if p1.metadata ~= nil then
-			Data.elementMetadata = HttpService:JSONEncode(p1.metadata)
+			config.elementMetadata = HttpService:JSONEncode(p1.metadata)
 		end
 		if AvatarExperienceAnalyticsModule.Flags.FFlagAXUnifiedEventStrictPayloads then
-			SendPassthroughUnifiedEventLogFunction(Data)
+			SendPassthroughUnifiedEventLogFunction(config)
+			
+			return
 		else
-			SendUnifiedEventLogFunction(Data)
+			SendUnifiedEventLogFunction(config)
 		end
 	end,
 	clickAction = MarketplaceUnifiedActionNumbers.UI_ELEMENT_CLICK,

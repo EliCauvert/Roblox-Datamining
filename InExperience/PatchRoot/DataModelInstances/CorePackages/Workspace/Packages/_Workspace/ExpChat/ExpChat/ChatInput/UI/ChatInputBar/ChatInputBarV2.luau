@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -128,8 +125,8 @@ return ReactModule.memo(function(p1)
 						Font = ConfigModule.ChatInputBarFont,
 						Text = p1.disabledChatPlaceholderText,
 						Position = UDim2.fromScale(1, 0),
-						Size = TargetChannelWidth:map(function(A: number): UDim2
-							return UDim2.new(1, -(A + 8), 0, 0)
+						Size = TargetChannelWidth:map(function(p2: number): UDim2
+							return UDim2.new(1, -(p2 + 8), 0, 0)
 						end),
 						TextColor3 = ShowPlaceholderText and ChatInputBarSettings.PlaceholderColor3 or ChatInputBarSettings.TextColor3,
 						TextSize = if IsSpatialUIEnabled then ChatInputBarSettings.SpatialPanelTextSize else ChatInputBarSettings.TextSize,
@@ -146,8 +143,8 @@ return ReactModule.memo(function(p1)
 						AnchorPoint = Vector2.new(1, 0),
 						AutomaticSize = Enum.AutomaticSize.Y,
 						Position = UDim2.fromScale(1, 0),
-						Size = TargetChannelWidth:map(function(A: number): UDim2
-							return UDim2.new(1, -(A + 8), 0, 0)
+						Size = TargetChannelWidth:map(function(p2: number): UDim2
+							return UDim2.new(1, -(p2 + 8), 0, 0)
 						end)
 					}, {
 						TextBox = CanLocalUserChatDerived and ReactModule.createElement("TextBox", {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local Images = UIBloxModule.App.ImageSet.Images
@@ -37,27 +34,23 @@ end
 
 function LuobuWarningToastComponent.render(p1)
 	-- upvalues: RoactModule (copy), Toast (copy), RenderWithCoreScriptsStyleProviderModule (copy)
-	if p1.state.isLoaded then
-		return RenderWithCoreScriptsStyleProviderModule({
-			RobloxCaptureNotificationGui = RoactModule.createElement("ScreenGui", {
-				AutoLocalize = false,
-				DisplayOrder = 9,
-				IgnoreGuiInset = true,
-				OnTopOfCoreBlur = true,
-				ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-			}, {
-				Content = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
-					WarningToast = RoactModule.createElement(Toast, {
-						duration = 5,
-						show = true,
-						toastContent = p1.getToastContent()
-					})
+	return if p1.state.isLoaded then RenderWithCoreScriptsStyleProviderModule({
+		RobloxCaptureNotificationGui = RoactModule.createElement("ScreenGui", {
+			AutoLocalize = false,
+			DisplayOrder = 9,
+			IgnoreGuiInset = true,
+			OnTopOfCoreBlur = true,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+		}, {
+			Content = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
+				WarningToast = RoactModule.createElement(Toast, {
+					duration = 5,
+					show = true,
+					toastContent = p1.getToastContent()
 				})
 			})
 		})
-	else
-		return nil
-	end
+	}) else nil
 end
 
 return LuobuWarningToastComponent

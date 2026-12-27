@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local HttpClientModule = require(Parent1.HttpClient)
 local UrlBase = require(Parent1.UrlBuilder).UrlBase
@@ -10,7 +7,7 @@ local VerificationName: string = `{UrlBase.APIS}/school-verification-api/v1/scho
 
 return function(Network)
 	-- upvalues: HttpClientModule (copy), VerificationName (copy)
-	local FetchResult = HttpClientModule.fetch({
+	return HttpClientModule.asPromise((HttpClientModule.fetch({
 		method = "GET",
 		analyticsKey = "school-verification.get-invite-candidates",
 		url = VerificationName,
@@ -21,12 +18,10 @@ return function(Network)
 			end
 			local List = {}
 			
-			for _, Entry in p1.data do
-				table.insert(List, { userId = tostring(Entry.userId), invited = Entry.invited })
+			for _, entry in p1.data do
+				table.insert(List, { userId = tostring(entry.userId), invited = entry.invited })
 			end
 			return List
 		end
-	})
-	
-	return HttpClientModule.asPromise(FetchResult)
+	})))
 end

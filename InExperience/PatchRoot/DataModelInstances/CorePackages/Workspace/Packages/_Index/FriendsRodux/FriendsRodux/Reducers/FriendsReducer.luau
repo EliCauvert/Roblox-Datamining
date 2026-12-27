@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ByUserIdModule = require(script.Parent.Friends.byUserId)
+﻿local ByUserIdModule = require(script.Parent.Friends.byUserId)
 local CountsByUserIdModule = require(script.Parent.Friends.countsByUserId)
 local RequestsModule = require(script.Parent.Friends.requests)
 local RecommendationsModule = require(script.Parent.Friends.recommendations)
@@ -9,7 +6,7 @@ local FollowingsModule = require(script.Parent.Friends.followings)
 local FriendshipStatusModule = require(script.Parent.Friends.friendshipStatus)
 local FriendsRankByUserIdModule = require(script.Parent.Friends.friendsRankByUserId)
 local ContactNamesByUserIdModule = require(script.Parent.Friends.contactNamesByUserId)
-local Config = {
+local config = {
 	countsByUserId = {},
 	byUserId = {},
 	requests = { receivedCount = 0, newFriendRequestsCount = 0 },
@@ -21,7 +18,7 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: ByUserIdModule (copy), CountsByUserIdModule (copy), RequestsModule (copy), RecommendationsModule (copy), FollowingsModule (copy), FriendshipStatusModule (copy), FriendsRankByUserIdModule (copy), ContactNamesByUserIdModule (copy), Config (copy)
+	-- upvalues: ByUserIdModule (copy), CountsByUserIdModule (copy), RequestsModule (copy), RecommendationsModule (copy), FollowingsModule (copy), FriendshipStatusModule (copy), FriendsRankByUserIdModule (copy), ContactNamesByUserIdModule (copy), config (copy)
 	local ByUserIdModuleResult = ByUserIdModule(p1)
 	local CountsByUserIdModuleResult = CountsByUserIdModule(p1)
 	local RequestsModuleResult = RequestsModule(p1)
@@ -32,18 +29,18 @@ return function(p1)
 	local ContactNamesByUserIdModuleResult = ContactNamesByUserIdModule(p1)
 	
 	return function(p2, p3)
-		-- upvalues: Config (upval), ByUserIdModuleResult (copy), CountsByUserIdModuleResult (copy), RequestsModuleResult (copy), RecommendationsModuleResult (copy), FollowingsModuleResult (copy), FriendshipStatusModuleResult (copy), FriendsRankByUserIdModuleResult (copy), ContactNamesByUserIdModuleResult (copy)
-		local p4 = p2 or Config
+		-- upvalues: config (upval), ByUserIdModuleResult (copy), CountsByUserIdModuleResult (copy), RequestsModuleResult (copy), RecommendationsModuleResult (copy), FollowingsModuleResult (copy), FriendshipStatusModuleResult (copy), FriendsRankByUserIdModuleResult (copy), ContactNamesByUserIdModuleResult (copy)
+		local P1 = p2 or config
 		
 		return {
-			byUserId = ByUserIdModuleResult(p4.byUserId, p3),
-			countsByUserId = CountsByUserIdModuleResult(p4.countsByUserId, p3),
-			requests = RequestsModuleResult(p4.requests, p3),
-			recommendations = RecommendationsModuleResult(p4.recommendations, p3),
-			followings = FollowingsModuleResult(p4.followings, p3),
-			friendshipStatus = FriendshipStatusModuleResult(p4.friendshipStatus, p3),
-			friendsRankByUserId = FriendsRankByUserIdModuleResult(p4.friendsRankByUserId, p3),
-			contactNamesByUserId = ContactNamesByUserIdModuleResult(p4.contactNamesByUserId, p3)
+			byUserId = ByUserIdModuleResult(P1.byUserId, p3),
+			countsByUserId = CountsByUserIdModuleResult(P1.countsByUserId, p3),
+			requests = RequestsModuleResult(P1.requests, p3),
+			recommendations = RecommendationsModuleResult(P1.recommendations, p3),
+			followings = FollowingsModuleResult(P1.followings, p3),
+			friendshipStatus = FriendshipStatusModuleResult(P1.friendshipStatus, p3),
+			friendsRankByUserId = FriendsRankByUserIdModuleResult(P1.friendsRankByUserId, p3),
+			contactNamesByUserId = ContactNamesByUserIdModuleResult(P1.contactNamesByUserId, p3)
 		}
 	end
 end

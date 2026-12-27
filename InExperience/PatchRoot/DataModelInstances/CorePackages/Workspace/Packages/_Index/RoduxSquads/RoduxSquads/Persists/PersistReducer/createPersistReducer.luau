@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local RoduxSquads = script:FindFirstAncestor("RoduxSquads")
+﻿local RoduxSquads = script:FindFirstAncestor("RoduxSquads")
 local RoduxModule = require(RoduxSquads.Parent.Rodux)
 local CreateInternalPersistManagerFunction = require(RoduxSquads.Persists.PersistManager).createInternalPersistManager
 local CreatePersistManagerFunction = require(RoduxSquads.Persists.PersistManager).createPersistManager
 local CreatePauseFunction = require(RoduxSquads.Persists.Actions).createPause
 local CreatePersistAndUpdateStateFunction = require(RoduxSquads.Persists.Actions).createPersistAndUpdateState
-local Flags = { isPaused = false }
+local config = { isPaused = false }
 
 return function(p1, Callback)
-	-- upvalues: CreatePauseFunction (copy), CreatePersistAndUpdateStateFunction (copy), CreateInternalPersistManagerFunction (copy), CreatePersistManagerFunction (copy), Flags (copy), RoduxModule (copy)
+	-- upvalues: CreatePauseFunction (copy), CreatePersistAndUpdateStateFunction (copy), CreateInternalPersistManagerFunction (copy), CreatePersistManagerFunction (copy), config (copy), RoduxModule (copy)
 	local Flag = false
 	local Pause = CreatePauseFunction(p1)
 	local PersistAndUpdateState = CreatePersistAndUpdateStateFunction(p1)
 	local InternalPersistManager = CreateInternalPersistManagerFunction(p1)
 	local PersistManager = CreatePersistManagerFunction(p1, InternalPersistManager)
-	local IsPaused = Flags.isPaused
+	local IsPaused = config.isPaused
 	local GetResult = nil
 	
 	if InternalPersistManager then
@@ -47,7 +44,7 @@ return function(p1, Callback)
 			end
 		end
 		return v1
-	end, RoduxModule.createReducer(Flags, {
+	end, RoduxModule.createReducer(config, {
 		[PersistAndUpdateState.name] = function(_, _)
 			-- upvalues: IsPaused (ref)
 			IsPaused = false

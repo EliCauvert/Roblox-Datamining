@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
@@ -11,13 +8,13 @@ local WrapTargetCageUVReferenceValuesModule = require(Parent.WrapTargetCageUVRef
 local CreateEditableInstancesForContextModule = require(Parent.util.createEditableInstancesForContext)
 local GetFFlagUGCValidationAllowFullVaasModule = require(Parent.flags.getFFlagUGCValidationAllowFullVaas)
 local GetFFlagUGCValidateTransitionMakeupBoundsModule = require(Parent.flags.getFFlagUGCValidateTransitionMakeupBounds)
-local Set = {
+local config = {
 	Publish = true,
 	Backend = true,
 	Internal = true,
 	InExpServer = true
 }
-local Set1 = { InExpServer = true, InExpClient = true }
+local config1 = { InExpServer = true, InExpClient = true }
 local _Vector2 = Vector2.new(3.28941798, 0.313124001)
 local _Vector2_1 = Vector2.new(3.71058202, 0.734287024)
 
@@ -29,7 +26,7 @@ return {
 	},
 	expectedFailures = {},
 	run = function(p1, p2)
-		-- upvalues: GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), Set (copy), Set1 (copy), CreateEditableInstancesForContextModule (copy), ErrorSourceStringsModule (copy), UGCValidationService (copy), WrapTargetCageUVReferenceValuesModule (copy), ConstantsModule (copy), GetFFlagUGCValidateTransitionMakeupBoundsModule (copy), _Vector2 (copy), _Vector2_1 (copy)
+		-- upvalues: GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), config (copy), config1 (copy), CreateEditableInstancesForContextModule (copy), ErrorSourceStringsModule (copy), UGCValidationService (copy), WrapTargetCageUVReferenceValuesModule (copy), ConstantsModule (copy), GetFFlagUGCValidateTransitionMakeupBoundsModule (copy), _Vector2 (copy), _Vector2_1 (copy)
 		local RootInstance = p2.rootInstance
 		local WrapTextureTransfer = RootInstance:FindFirstChildOfClass("WrapTextureTransfer")
 		
@@ -38,8 +35,8 @@ return {
 		end
 		local ConsumerConfig = p2.consumerConfig
 		local IsVaaS = GetFFlagUGCValidationAllowFullVaasModule() and ConsumerConfig.isVaaS
-		local IsValidationEnvMatch: boolean = if IsVaaS then ConsumerConfig.validationEnv == ValidationEnumsModule.ValidationEnv.Backend else Set[ConsumerConfig.source] == true
-		local IsEntry = Set1[ConsumerConfig.source] == true
+		local IsValidationEnvMatch: boolean = if IsVaaS then ConsumerConfig.validationEnv == ValidationEnumsModule.ValidationEnv.Backend else config[ConsumerConfig.source] == true
+		local IsEntry = config1[ConsumerConfig.source] == true
 		p1:setReportingInstance(WrapTextureTransfer)
 		local ReferenceCageMeshContent = WrapTextureTransfer.ReferenceCageMeshContent
 		local IsNotUriMatch: boolean = ReferenceCageMeshContent.Uri ~= nil and ReferenceCageMeshContent.Uri ~= ""
@@ -58,24 +55,24 @@ return {
 					
 					return
 				end
-				local MakeupInfo = ConstantsModule.MAKEUP_INFO
+				local MAKEUPINFO = ConstantsModule.MAKEUP_INFO
 				local v1 = if GetFFlagUGCValidateTransitionMakeupBoundsModule() then WrapTextureTransfer.UVMinBound:FuzzyEq(_Vector2) and WrapTextureTransfer.UVMaxBound:FuzzyEq(_Vector2_1) else false
 				
 				if not v1 then
-					if not WrapTextureTransfer.UVMinBound:FuzzyEq(MakeupInfo.WrapTextureTransferUVBounds.MinBound) then
+					if not WrapTextureTransfer.UVMinBound:FuzzyEq(MAKEUPINFO.WrapTextureTransferUVBounds.MinBound) then
 						p1:fail(ErrorSourceStringsModule.Keys.WrapTexture_InvalidMinBound, {
 							instanceName = WrapTextureTransfer:GetFullName(),
 							actual = tostring(WrapTextureTransfer.UVMinBound),
-							expected = tostring(MakeupInfo.WrapTextureTransferUVBounds.MinBound)
+							expected = tostring(MAKEUPINFO.WrapTextureTransferUVBounds.MinBound)
 						})
 						
 						return
 					end
-					if not WrapTextureTransfer.UVMaxBound:FuzzyEq(MakeupInfo.WrapTextureTransferUVBounds.MaxBound) then
+					if not WrapTextureTransfer.UVMaxBound:FuzzyEq(MAKEUPINFO.WrapTextureTransferUVBounds.MaxBound) then
 						p1:fail(ErrorSourceStringsModule.Keys.WrapTexture_InvalidMaxBound, {
 							instanceName = WrapTextureTransfer:GetFullName(),
 							actual = tostring(WrapTextureTransfer.UVMaxBound),
-							expected = tostring(MakeupInfo.WrapTextureTransferUVBounds.MaxBound)
+							expected = tostring(MAKEUPINFO.WrapTextureTransferUVBounds.MaxBound)
 						})
 						
 						if GetFFlagUGCValidateTransitionMakeupBoundsModule() then return end
@@ -89,11 +86,14 @@ return {
 					end
 					p1:setTelemetryContext("makeupBounds=New")
 				end
+				return
 			else
 				if IsValidationEnvMatch then
 					p1:forceError(string.format("Failed to load UVs for '%s'. Make sure the UV map exists and try again.", WrapTextureTransfer:GetFullName()))
 				end
 				p1:fail(ErrorSourceStringsModule.Keys.WrapTexture_FailedToLoadUV, { instanceName = WrapTextureTransfer:GetFullName() })
+				
+				return
 			end
 		else
 			if not IsNotUriMatch then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local TextService = game:GetService("TextService")
 local DashModule = require(Parent.Dash)
@@ -51,6 +48,8 @@ return function(p1)
 			p1.onTextOverlayUpdated({
 				(DashModule.joinDeep(TextOverlayEdit, { textOverlayStyle = { fontSize = FontSize } }))
 			})
+			
+			return
 		end
 	end, { p1.onTextOverlayUpdated, TextOverlayEdit })
 	local UseCallbackResult3 = UseCallbackFunction(function(Frame)
@@ -66,6 +65,8 @@ return function(p1)
 		if not TextOverlayEdit then return end
 		if UseOnScreenKeyboardHeightModuleResult == 0 then
 			UseBindingResult2(UDim2.fromOffset(0, 0))
+			
+			return
 		else
 			local WTextSize = TextService:GetTextSize("W", TextOverlayEdit.textOverlayStyle.fontSize, TextOverlayEdit.textOverlayStyle.font, Vector2.new(UseStateResult.X, UseStateResult.Y))
 			UseBindingResult2(UDim2.fromOffset(math.min(WTextSize.X * 30, UseStateResult.X / 2), (math.min(WTextSize.Y * 5, UseStateResult.Y / 2))))
@@ -76,49 +77,45 @@ return function(p1)
 		UseOnScreenKeyboardHeightModuleResult
 	})
 	
-	if p1.textOverlayEdits then
-		return ReactModule.createElement(View, {
-			tag = "bg-over-media-0 size-full",
-			onAbsoluteSizeChanged = UseCallbackResult3,
-			stateLayer = {
-				affordance = FoundationModule.Enums.StateLayerAffordance.None
-			},
-			ZIndex = p1.zIndex or 1
+	return if p1.textOverlayEdits then ReactModule.createElement(View, {
+		tag = "bg-over-media-0 size-full",
+		onAbsoluteSizeChanged = UseCallbackResult3,
+		stateLayer = {
+			affordance = FoundationModule.Enums.StateLayerAffordance.None
+		},
+		ZIndex = p1.zIndex or 1
+	}, {
+		Controls = if UseOnScreenKeyboardHeightModuleResult == 0 then ReactModule.createElement(View, {
+			tag = "auto-y anchor-bottom-center col gap-large position-bottom-center size-full-0"
 		}, {
-			Controls = if UseOnScreenKeyboardHeightModuleResult == 0 then ReactModule.createElement(View, {
-				tag = "auto-y anchor-bottom-center col gap-large position-bottom-center size-full-0"
-			}, {
-				Padding = ReactModule.createElement("UIPadding", {
-					PaddingTop = UDim.new(0, UseTokensResult.Padding.XLarge),
-					PaddingBottom = UDim.new(0, UseTokensResult.Padding.XLarge),
-					PaddingLeft = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.XLarge))),
-					PaddingRight = UDim.new(0, (math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge)))
-				}),
-				FontSizeSlider = ReactModule.createElement(Slider, {
-					LayoutOrder = 2,
-					knob = ReactModule.createElement(Knob, { size = FoundationModule.Enums.InputSize.Large }),
-					knobVisibility = FoundationModule.Enums.Visibility.Always,
-					onValueChanged = UseCallbackResult2,
-					size = FoundationModule.Enums.InputSize.XSmall,
-					range = NumberRange.new(10, 32),
-					value = p1.textOverlayEdits[1].textOverlayStyle.fontSize,
-					variant = FoundationModule.Enums.SliderVariant.Standard
-				})
-			}) else nil,
-			TextOverlay = ReactModule.createElement(TextOverlay, {
-				editable = true,
-				onActivated = UseCallbackResult,
-				size = UseBindingResult,
-				textOverlayEdit = DashModule.joinDeep(TextOverlayEdit, {
-					rotation = 0,
-					scale = 1,
-					position = UDim2.fromScale(0.5, 0.5)
-				}),
-				onTextChanged = UseCallbackResult1,
-				textBoxRef = UseRefResult
+			Padding = ReactModule.createElement("UIPadding", {
+				PaddingTop = UDim.new(0, UseTokensResult.Padding.XLarge),
+				PaddingBottom = UDim.new(0, UseTokensResult.Padding.XLarge),
+				PaddingLeft = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.XLarge))),
+				PaddingRight = UDim.new(0, (math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge)))
+			}),
+			FontSizeSlider = ReactModule.createElement(Slider, {
+				LayoutOrder = 2,
+				knob = ReactModule.createElement(Knob, { size = FoundationModule.Enums.InputSize.Large }),
+				knobVisibility = FoundationModule.Enums.Visibility.Always,
+				onValueChanged = UseCallbackResult2,
+				size = FoundationModule.Enums.InputSize.XSmall,
+				range = NumberRange.new(10, 32),
+				value = p1.textOverlayEdits[1].textOverlayStyle.fontSize,
+				variant = FoundationModule.Enums.SliderVariant.Standard
 			})
+		}) else nil,
+		TextOverlay = ReactModule.createElement(TextOverlay, {
+			editable = true,
+			onActivated = UseCallbackResult,
+			size = UseBindingResult,
+			textOverlayEdit = DashModule.joinDeep(TextOverlayEdit, {
+				rotation = 0,
+				scale = 1,
+				position = UDim2.fromScale(0.5, 0.5)
+			}),
+			onTextChanged = UseCallbackResult1,
+			textBoxRef = UseRefResult
 		})
-	else
-		return nil
-	end
+	}) else nil
 end

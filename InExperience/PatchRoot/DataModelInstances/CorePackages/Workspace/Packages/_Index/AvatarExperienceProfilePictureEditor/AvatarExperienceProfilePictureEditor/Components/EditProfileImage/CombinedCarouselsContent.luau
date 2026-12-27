@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -27,12 +24,6 @@ return function(p1)
 	})
 	local AssetPickerStatusModule = GetAssetPickerStatusModule(p1.emotesLoading, p1.emotesError)
 	local ShowFrames = p1.showFrames
-	local Element = if AssetPickerStatusModule == "ready" then ReactModule.createElement(ShopMoreCarouselTileModule, {
-		label = UseLocalizationResult.shopForMore,
-		tileSize = p1.tileSize,
-		layoutOrder = #p1.emoteItems + 1,
-		onActivated = UseEditProfileImageActionsResult.onShopForMoreEmotes
-	}) else nil
 	
 	return ReactModule.createElement(ScrollSectionModule, {
 		pinHeader = false,
@@ -50,7 +41,12 @@ return function(p1)
 				onSelect = p1.onSelectEmote,
 				onDetailsActivated = UseEditProfileImageActionsResult.onOpenEmoteDetails,
 				onTitleActivated = p1.onExpandEmotes,
-				trailingCarouselComponent = Element,
+				trailingCarouselComponent = if AssetPickerStatusModule == "ready" then ReactModule.createElement(ShopMoreCarouselTileModule, {
+					label = UseLocalizationResult.shopForMore,
+					tileSize = p1.tileSize,
+					layoutOrder = #p1.emoteItems + 1,
+					onActivated = UseEditProfileImageActionsResult.onShopForMoreEmotes
+				}) else nil,
 				tileSize = p1.tileSize
 			}),
 			Frames = if ShowFrames then ReactModule.createElement(AssetPickerCarouselModule, {

@@ -1,9 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local FFlagSduiExperienceDetailsSocialProof = require(script:FindFirstAncestor("DiscoveryAnalytics").Parent.SharedFlags).FFlagSduiExperienceDetailsSocialProof
-
-return {
+﻿return {
 	gameDetailReferral = require(script.gameDetailReferral),
 	gameCopyExperienceLink = require(script.gameCopyExperienceLink),
 	gameCreatePrivateGame = require(script.gameCreatePrivateGame),
@@ -18,7 +13,7 @@ return {
 	sendPlayButtonLoadingDuration = require(script.sendPlayButtonLoadingDuration),
 	unlockPlayIntent = require(script.unlockPlayIntent),
 	sortDeeplinkFailureCounter = require(script.sortDeeplinkFailureCounter),
-	gameConnectionsPlayedChipClicked = if FFlagSduiExperienceDetailsSocialProof then require(script.gameConnectionsPlayedChipClicked) else nil,
+	gameConnectionsPlayedChipClicked = if require(script:FindFirstAncestor("DiscoveryAnalytics").Parent.SharedFlags).FFlagSduiExperienceDetailsSocialProof then require(script.gameConnectionsPlayedChipClicked) else nil,
 	gameTileOverflowMenuAction = require(script.gameTileOverflowMenuAction),
 	sendGameDwellEvent = require(script.sendGameDwellEvent),
 	discoveryVideoEndEvent = require(script.Video.discoveryVideoEndEvent),

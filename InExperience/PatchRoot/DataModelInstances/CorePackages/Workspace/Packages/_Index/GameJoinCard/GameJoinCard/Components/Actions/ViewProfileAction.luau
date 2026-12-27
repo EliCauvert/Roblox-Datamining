@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -74,14 +71,14 @@ return {
 			end,
 			onActivated = function(p2)
 				-- upvalues: ViewProfileSourceValues (upval), p1 (copy), GetTelemetryFieldsModule (upval), UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), FFlagEnableSplitPane (upval), AppPage (upval)
-				local p3 = p2 or ViewProfileSourceValues.ViewProfileButton
+				local P5 = p2 or ViewProfileSourceValues.ViewProfileButton
 				
 				if p1.userId ~= "" then
 					local TelemetryFieldsModule = GetTelemetryFieldsModule(p1)
 					
-					if p3 == ViewProfileSourceValues.UserTile then
+					if P5 == ViewProfileSourceValues.UserTile then
 						UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(GameJoinCardButtonAction.OpenProfileFromUserTile, TelemetryFieldsModule)
-					elseif p3 == ViewProfileSourceValues.ViewProfileButton then
+					elseif P5 == ViewProfileSourceValues.ViewProfileButton then
 						UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(GameJoinCardButtonAction.OpenProfileFromViewProfile, TelemetryFieldsModule)
 					end
 				end;

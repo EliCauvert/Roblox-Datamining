@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
-local Context = Parent1.context
 local DependenciesModule = require(Parent1.dependencies)
 local React = DependenciesModule.React
 local UIBlox = DependenciesModule.UIBlox
 local NotificationContentFrameModule = require(Parent.NotificationContentFrame)
 local UseStyleFunction = UIBlox.Core.Style.useStyle
 local ConstantsModule = require(Parent1.constants)
-local UseNotificationCardDataModule = require(Context.useNotificationCardData)
+local UseNotificationCardDataModule = require(Parent1.context.useNotificationCardData)
 local DefaultCardPadding = ConstantsModule.Padding.DefaultCardPadding
 local DefaultContentPadding = ConstantsModule.DefaultContentPadding
 local DefaultCardCornerRadius = ConstantsModule.DefaultCardCornerRadius

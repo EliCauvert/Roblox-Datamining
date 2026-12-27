@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Parent = script.Parent
-local Parent1 = script:FindFirstAncestor("Foundation").Parent
+﻿local Parent = script.Parent
 local _ = require(Parent.Tokens)
 local TokensContextModule = require(Parent.TokensContext)
-local ReactModule = require(Parent1.React)
+local ReactModule = require(script:FindFirstAncestor("Foundation").Parent.React)
 
 return function()
 	-- upvalues: ReactModule (copy), TokensContextModule (copy)

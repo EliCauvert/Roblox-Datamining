@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local DisplayModule = require(Parent.Display)
 local SignalsModule = require(Parent.Signals)
@@ -19,6 +16,8 @@ return function()
 		
 		if WindowShownBesideSideSheet == nil then
 			SideSheetStoreModule.setClaimedWindowArea(nil)
+			
+			return
 		else
 			GetSideSheetVisibilityModule(p1)
 			GetSideSheetDrawerWidthModule(p1)

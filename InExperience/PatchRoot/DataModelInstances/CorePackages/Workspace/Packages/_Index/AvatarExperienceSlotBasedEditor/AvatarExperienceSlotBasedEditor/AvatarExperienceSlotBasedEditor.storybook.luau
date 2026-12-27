@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
+﻿local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
 local Parent = AvatarExperienceSlotBasedEditor.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -23,9 +20,9 @@ local function createStore()
 	return RoduxModule.Store.new(RoduxModule.createReducer({}, {}), nil, { RoduxModule.makeThunkMiddleware({}) })
 end
 
-local Data = { Light = ColorMode.Light, Dark = ColorMode.Dark }
-local Data1 = { Console = Device.Console, Desktop = Device.Desktop }
-local Config = {
+local config = { Light = ColorMode.Light, Dark = ColorMode.Dark }
+local config1 = { Console = Device.Console, Desktop = Device.Desktop }
+local config2 = {
 	Default = { themeName = "Dark", fontName = "Gotham" },
 	Light = { themeName = "Light", fontName = "Gotham" },
 	Dark = { themeName = "Dark", fontName = "Gotham" }
@@ -37,16 +34,16 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: Data (copy), ReactModule (copy), LocalizationProvider (copy), Localization (copy), AppStyleProvider (copy), Config (copy), RoactRoduxModule (copy), createStore (copy), DesignTokenProvider (copy), FoundationProvider (copy), Data1 (copy)
+		-- upvalues: config (copy), ReactModule (copy), LocalizationProvider (copy), Localization (copy), AppStyleProvider (copy), config2 (copy), RoactRoduxModule (copy), createStore (copy), DesignTokenProvider (copy), FoundationProvider (copy), config1 (copy)
 		return function(p2)
-			-- upvalues: Data (upval), ReactModule (upval), LocalizationProvider (upval), Localization (upval), AppStyleProvider (upval), Config (upval), RoactRoduxModule (upval), createStore (upval), DesignTokenProvider (upval), FoundationProvider (upval), Data1 (upval), p1 (copy)
+			-- upvalues: config (upval), ReactModule (upval), LocalizationProvider (upval), Localization (upval), AppStyleProvider (upval), config2 (upval), RoactRoduxModule (upval), createStore (upval), DesignTokenProvider (upval), FoundationProvider (upval), config1 (upval), p1 (copy)
 			return ReactModule.createElement(LocalizationProvider, { localization = Localization.new("en-us") }, {
-				AppStyleProvider = ReactModule.createElement(AppStyleProvider, { style = p2 and Config[p2.theme] or Config.Default }, {
+				AppStyleProvider = ReactModule.createElement(AppStyleProvider, { style = p2 and config2[p2.theme] or config2.Default }, {
 					StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = createStore() }, {
 						DesignTokenProvider = ReactModule.createElement(DesignTokenProvider, { tokenMappers = {} }, {
 							FoundationProvider = ReactModule.createElement(FoundationProvider, {
-								colorMode = Data[p2.theme],
-								device = Data1[p2.platform],
+								colorMode = config[p2.theme],
+								device = config1[p2.platform],
 								preferences = p2.settings
 							}, { Child = ReactModule.createElement(p1, p2) })
 						})

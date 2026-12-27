@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Config = {
+﻿local config = {
 	eventName = "followSuccess",
 	throttlingPercentage = 10000,
 	description = "Fires after a user successfully follows another user",
@@ -10,10 +7,10 @@ local Config = {
 }
 
 return function(Callback)
-	-- upvalues: Config (copy)
+	-- upvalues: config (copy)
 	return function(p1)
-		-- upvalues: Callback (copy), Config (upval)
-		Callback(Config, {
+		-- upvalues: Callback (copy), config (upval)
+		Callback(config, {
 			eventContext = "SocialFollow",
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddSessionInfo,

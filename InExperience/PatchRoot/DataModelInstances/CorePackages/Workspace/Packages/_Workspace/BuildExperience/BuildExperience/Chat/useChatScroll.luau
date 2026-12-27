@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local ChatScrollModule = require(script.Parent.chatScroll)
 local FFlagBuildExperienceChatAccordionScrollAnchorModule = require(BuildExperience.Flags.FFlagBuildExperienceChatAccordionScrollAnchor)
@@ -171,7 +168,7 @@ return function(p1)
 			UseResult6()
 			task.defer(UseResult6)
 		end
-		local function onScrollViewportChanged() --[[ Line: 228 | Recovered 1 call inlined by the compiler ]]
+		local function onScrollViewportChanged()
 			-- upvalues: UseRefResult6 (upval), UseResult7 (upval), UseResult6 (upval), UseResult2 (upval), UseResult (upval)
 			if UseRefResult6.current then
 				UseResult7()
@@ -187,9 +184,17 @@ return function(p1)
 			canvasPosition = Current:GetPropertyChangedSignal("CanvasPosition"):Connect(UseResult3),
 			canvasSize = Current:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(onScrollViewportChanged),
 			windowSize = Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(if FFlagBuildExperienceChatAccordionScrollAnchorModule then function()
-				-- upvalues: UseRefResult12 (upval), UseRefResult6 (upval), UseResult7 (upval), UseResult6 (upval), UseResult2 (upval), UseResult (upval), onScrollViewportChanged (copy)
+				-- upvalues: UseRefResult12 (upval), UseRefResult6 (upval), UseResult7 (upval), UseResult6 (upval), UseResult2 (upval), UseResult (upval)
 				UseRefResult12.current = nil
-				onScrollViewportChanged()
+				
+				if UseRefResult6.current then
+					UseResult7()
+				else
+					UseResult6()
+					task.defer(UseResult6)
+				end
+				UseResult2()
+				UseResult()
 			end else onScrollViewportChanged)
 		}
 		UseResult()
@@ -214,6 +219,8 @@ return function(p1)
 					UseRefResult12.current = nil
 				end
 			end)
+			
+			return
 		end
 	end, {})
 	local UseResult12 = ReactModule.useCallback(function()

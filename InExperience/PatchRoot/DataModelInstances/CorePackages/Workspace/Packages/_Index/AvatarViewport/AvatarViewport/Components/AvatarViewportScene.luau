@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local AvatarViewport = script:FindFirstAncestor("AvatarViewport")
+﻿local AvatarViewport = script:FindFirstAncestor("AvatarViewport")
 local ReactModule = require(AvatarViewport.Parent.React)
 local ConstantsModule = require(AvatarViewport.Constants)
 local _ = require(AvatarViewport.Types)
 
-local function bindCurrentCamera(Current, Current1) --[[ Line: 24 | Recovered 2 calls inlined by the compiler ]]
-	if Current and Current1 then
-		Current.CurrentCamera = Current1
+local function _(p1, CurrentCamera)
+	if p1 and CurrentCamera then
+		p1.CurrentCamera = CurrentCamera
 	end
 end
 
 return function(p1)
-	-- upvalues: ConstantsModule (copy), ReactModule (copy), bindCurrentCamera (copy)
+	-- upvalues: ConstantsModule (copy), ReactModule (copy)
 	local Refs = p1.refs
 	local InputHandlers = p1.inputHandlers
 	local Lighting = p1.lighting or {
@@ -21,18 +18,6 @@ return function(p1)
 		lightColor = ConstantsModule.DefaultLightColor,
 		lightDirection = ConstantsModule.DefaultLightDirection
 	}
-	local UseResult = ReactModule.useCallback(function(Current)
-		-- upvalues: Refs (copy), bindCurrentCamera (upval)
-		Refs.viewportFrame.current = Current
-		local Current1 = Refs.camera.current
-		bindCurrentCamera(Current, Current1)
-	end, { Refs })
-	local UseResult1 = ReactModule.useCallback(function(Current)
-		-- upvalues: Refs (copy), bindCurrentCamera (upval)
-		Refs.camera.current = Current
-		local Current1 = Refs.viewportFrame.current
-		bindCurrentCamera(Current1, Current)
-	end, { Refs })
 	
 	return ReactModule.createElement("ViewportFrame", {
 		Size = p1.size,
@@ -48,12 +33,28 @@ return function(p1)
 		[ReactModule.Event.InputChanged] = InputHandlers and InputHandlers.onInputChanged,
 		[ReactModule.Event.InputEnded] = InputHandlers and InputHandlers.onInputEnded,
 		[ReactModule.Event.TouchPinch] = InputHandlers and InputHandlers.onTouchPinch,
-		ref = UseResult
+		ref = ReactModule.useCallback(function(Current)
+			-- upvalues: Refs (copy)
+			Refs.viewportFrame.current = Current
+			local Current1 = Refs.camera.current
+			
+			if Current and Current1 then
+				Current.CurrentCamera = Current1
+			end
+		end, { Refs })
 	}, {
 		WorldModel = ReactModule.createElement("WorldModel", { ref = Refs.worldModel }),
 		Camera = ReactModule.createElement("Camera", {
 			CameraType = Enum.CameraType.Scriptable,
-			ref = UseResult1
+			ref = ReactModule.useCallback(function(Current)
+				-- upvalues: Refs (copy)
+				Refs.camera.current = Current
+				local Current1 = Refs.viewportFrame.current
+				
+				if Current1 and Current then
+					Current1.CurrentCamera = Current
+				end
+			end, { Refs })
 		})
 	})
 end

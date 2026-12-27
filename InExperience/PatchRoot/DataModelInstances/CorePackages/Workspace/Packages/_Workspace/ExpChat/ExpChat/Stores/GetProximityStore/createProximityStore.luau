@@ -1,56 +1,53 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local CreateSignalFunction = require(script:FindFirstAncestor("ExpChat").Parent.Signals).createSignal
+﻿local CreateSignalFunction = require(script:FindFirstAncestor("ExpChat").Parent.Signals).createSignal
 
 return function()
 	-- upvalues: CreateSignalFunction (copy)
-	local T = {}
-	local Flags = {
+	local t = {}
+	local config = {
 		isInsideRenderDistance = false,
 		isInsideMaximizeDistance = false
 	}
 	
-	local function getKey(p1): string --[[ Line: 38 | Recovered 4 calls inlined by the compiler ]]
+	local function _(p1): string
 		return (tostring(p1))
 	end
 	
 	return {
 		getUserProximityState = function(p1)
-			-- upvalues: T (copy), CreateSignalFunction (upval), Flags (copy), getKey (copy)
-			local Key: string = getKey(p1)
+			-- upvalues: t (copy), CreateSignalFunction (upval), config (copy)
+			local Text = tostring(p1)
 			
-			if not T[Key] then
-				local Signal, Signal2 = CreateSignalFunction(Flags)
-				T[Key] = { getter = Signal, setter = Signal2 }
+			if not t[Text] then
+				local Signal, Signal2 = CreateSignalFunction(config)
+				t[Text] = { getter = Signal, setter = Signal2 }
 			end
-			return T[Key].getter
+			return t[Text].getter
 		end,
 		updateProximity = function(p1, IsInsideRenderDistance, IsInsideMaximizeDistance)
-			-- upvalues: T (copy), CreateSignalFunction (upval), Flags (copy), getKey (copy)
-			local Key: string = getKey(p1)
+			-- upvalues: t (copy), CreateSignalFunction (upval), config (copy)
+			local Text = tostring(p1)
 			
-			if not T[Key] then
-				local Key1: string = getKey(p1)
+			if not t[Text] then
+				local Text1 = tostring(p1)
 				
-				if not T[Key1] then
-					local Signal, Signal2 = CreateSignalFunction(Flags)
-					T[Key1] = { getter = Signal, setter = Signal2 }
+				if not t[Text1] then
+					local Signal, Signal2 = CreateSignalFunction(config)
+					t[Text1] = { getter = Signal, setter = Signal2 }
 				end
-				local _ = T[Key1].getter
+				local _ = t[Text1].getter
 			end
-			T[Key].setter({
+			t[Text].setter({
 				isInsideRenderDistance = IsInsideRenderDistance,
 				isInsideMaximizeDistance = IsInsideMaximizeDistance
 			})
 		end,
 		removeUser = function(p1)
-			-- upvalues: T (copy), Flags (copy), getKey (copy)
-			local Key: string = getKey(p1)
+			-- upvalues: t (copy), config (copy)
+			local Text = tostring(p1)
 			
-			if T[Key] then
-				T[Key].setter(Flags)
-				T[Key] = nil
+			if t[Text] then
+				t[Text].setter(config)
+				t[Text] = nil
 			end
 		end
 	}

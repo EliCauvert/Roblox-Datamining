@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local TouchControlIconModule = require(script.Parent.TouchControlIcon)
@@ -14,16 +11,16 @@ return ReactModule.memo(function(p1)
 	local XXSmallRatio = UseTokensResult.Gap.XXSmall / (if p1.scale > 0 then p1.scale else 1)
 	local Elements = {}
 	
-	for i, Slot in ipairs(p1.slots) do
+	for i, slot in ipairs(p1.slots) do
 		local NewCenterButtonPosition = Layout.centerButtonPosition + Layout.slotOffsets[i]
-		Elements[Slot.id] = ReactModule.createElement(TouchControlIconModule, {
-			name = Slot.icon,
-			assetId = Slot.assetId,
+		Elements[slot.id] = ReactModule.createElement(TouchControlIconModule, {
+			name = slot.icon,
+			assetId = slot.assetId,
 			diameter = Layout.smallButtonSize,
-			disabled = Slot.disabled,
+			disabled = slot.disabled,
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromOffset(NewCenterButtonPosition.X, NewCenterButtonPosition.Y),
-			testId = "TouchMockIcon-" .. Slot.id
+			testId = "TouchMockIcon-" .. slot.id
 		})
 	end
 	for i1 = 1, 3 do

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -25,11 +22,11 @@ return function(p1, AppPage, p2)
 			local DataUpdatedTimestamp = SduiFeedStoreModule.getDataUpdatedTimestamp(p3)
 			local UnprocessedItemCollections = {}
 			
-			for _, Value in if SduiFeedStoreModule.getItemCollectionKeys then SduiFeedStoreModule.getItemCollectionKeys(p3) else {} do
-				local ItemCollection = SduiFeedStoreModule.getItemCollection(Value)
+			for _, value in if SduiFeedStoreModule.getItemCollectionKeys then SduiFeedStoreModule.getItemCollectionKeys(p3) else {} do
+				local ItemCollection = SduiFeedStoreModule.getItemCollection(value)
 				
 				if ItemCollection then
-					UnprocessedItemCollections[Value] = ItemCollection(p3)
+					UnprocessedItemCollections[value] = ItemCollection(p3)
 				end
 			end
 			return {
@@ -51,9 +48,9 @@ return function(p1, AppPage, p2)
 		local ItemCollections = {}
 		
 		if UseSignalStateResult.unprocessedItemCollections then
-			for _, UnprocessedItemCollection in UseSignalStateResult.unprocessedItemCollections do
-				ItemCollections[GetItemCollectionKeyModule(UnprocessedItemCollection.topicId, UnprocessedItemCollection.sortIndex)] = {
-					sduiConfig = ProcessCollectionConfigModule(UnprocessedItemCollection.componentConfig, UnprocessedItemCollection.topicId, UseSduiContextModuleResult),
+			for _, unprocessedItemCollection in UseSignalStateResult.unprocessedItemCollections do
+				ItemCollections[GetItemCollectionKeyModule(unprocessedItemCollection.topicId, unprocessedItemCollection.sortIndex)] = {
+					sduiConfig = ProcessCollectionConfigModule(unprocessedItemCollection.componentConfig, unprocessedItemCollection.topicId, UseSduiContextModuleResult),
 					dataUpdatedTimestamp = UseSignalStateResult.dataUpdatedTimestamp
 				}
 			end

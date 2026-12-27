@@ -1,27 +1,23 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Songbird = script:FindFirstAncestor("Songbird")
+﻿local Songbird = script:FindFirstAncestor("Songbird")
 local ConstantsModule = require(Songbird.constants)
 local CryoModule = require(Songbird.Parent.Cryo)
 local FoundationModule = require(Songbird.Parent.Foundation)
 local ReactModule = require(Songbird.Parent.React)
 local ReactUtilsModule = require(Songbird.Parent.ReactUtils)
-local LocalizationModule = require(Songbird.Parent.Localization)
 local ChromeWindowFrameModule = require(Songbird.Components.ChromeWindowFrame)
 local MarqueeScrollerModule = require(Songbird.Components.MarqueeScroller)
 local MusicIconModule = require(Songbird.Components.MusicIcon)
 local LikeButtonModule = require(Songbird.Components.LikeButton)
 local TrackingAudioIconModule = require(Songbird.Components.TrackingAudioIcon)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Songbird.Parent.Localization).Hooks.useLocalization
 local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
 local UseCallbackFunction = ReactModule.useCallback
 local UseMemoFunction = ReactModule.useMemo
-local Config = { isLoading = false, maxSize = Vector2.new(300, math.huge) }
+local config = { isLoading = false, maxSize = Vector2.new(300, 1e999) }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), CreateNextOrderFunction (copy), UseMemoFunction (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), ReactModule (copy), FoundationModule (copy), LikeButtonModule (copy), ChromeWindowFrameModule (copy), ConstantsModule (copy), TrackingAudioIconModule (copy), MusicIconModule (copy), MarqueeScrollerModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), CreateNextOrderFunction (copy), UseMemoFunction (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), ReactModule (copy), FoundationModule (copy), LikeButtonModule (copy), ChromeWindowFrameModule (copy), ConstantsModule (copy), TrackingAudioIconModule (copy), MusicIconModule (copy), MarqueeScrollerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local NextOrder = CreateNextOrderFunction()
 	local UseMemoResult = UseMemoFunction(function(): string
 		-- upvalues: JoinResult (copy)
@@ -39,13 +35,9 @@ return function(p1)
 			JoinResult.onToggleLike()
 		end
 	end, { JoinResult.onToggleLike })
-	local UseMemoResult1 = UseMemoFunction(function(): string?
+	local UseMemoResult1 = UseMemoFunction(function()
 		-- upvalues: JoinResult (copy)
-		if JoinResult.song then
-			return table.concat(JoinResult.song.artists, ", ")
-		else
-			return nil
-		end
+		return if JoinResult.song then table.concat(JoinResult.song.artists, ", ") else nil
 	end, { JoinResult.song })
 	
 	return ReactModule.createElement(ChromeWindowFrameModule, {

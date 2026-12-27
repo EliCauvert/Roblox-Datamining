@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local _ = require(script:FindFirstAncestor("ChatUIPrimitives").UniversalMessage.Types)
-local Module = {
+﻿local _ = require(script:FindFirstAncestor("ChatUIPrimitives").UniversalMessage.Types)
+local ExpressionTrayFixturesModule = {
 	quickWordsGroup = {
 		categoryGroupId = "quick-words",
 		name = "Quick Words",
@@ -97,18 +94,21 @@ local Module = {
 		}
 	}
 }
-Module.enabledCatalog = {
+ExpressionTrayFixturesModule.enabledCatalog = {
 	status = "enabled",
-	categoryGroups = { Module.quickWordsGroup, Module.emojisGroup }
+	categoryGroups = {
+		ExpressionTrayFixturesModule.quickWordsGroup,
+		ExpressionTrayFixturesModule.emojisGroup
+	}
 }
-Module.disabledCatalog = { status = "disabled", categoryGroups = {} }
-Module.quickWordsOnlyCatalog = {
+ExpressionTrayFixturesModule.disabledCatalog = { status = "disabled", categoryGroups = {} }
+ExpressionTrayFixturesModule.quickWordsOnlyCatalog = {
 	status = "enabled",
-	categoryGroups = { Module.quickWordsGroup }
+	categoryGroups = { ExpressionTrayFixturesModule.quickWordsGroup }
 }
-Module.emojisOnlyCatalog = {
+ExpressionTrayFixturesModule.emojisOnlyCatalog = {
 	status = "enabled",
-	categoryGroups = { Module.emojisGroup }
+	categoryGroups = { ExpressionTrayFixturesModule.emojisGroup }
 }
 
-return Module
+return ExpressionTrayFixturesModule

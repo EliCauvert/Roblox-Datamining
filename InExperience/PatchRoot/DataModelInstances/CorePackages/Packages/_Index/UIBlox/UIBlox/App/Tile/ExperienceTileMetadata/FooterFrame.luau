@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
-local Config = { size = UDim2.fromScale(1, 1) }
+local config = { size = UDim2.fromScale(1, 1) }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,

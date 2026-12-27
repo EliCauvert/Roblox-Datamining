@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local SocialService = game:GetService("SocialService")
 local ContextActionService = game:GetService("ContextActionService")
 local GameInvite = script:FindFirstAncestor("GameInvite")
@@ -152,6 +149,8 @@ function Module:openModal(p1, p2)
 				self:closeModal()
 			end
 		end, false, Enum.KeyCode.ButtonB, Enum.KeyCode.Backspace)
+		
+		return
 	elseif IsTriggerDDIFunction(p1.trigger) then
 		self:invokeGameInvitePromptClosed()
 	end

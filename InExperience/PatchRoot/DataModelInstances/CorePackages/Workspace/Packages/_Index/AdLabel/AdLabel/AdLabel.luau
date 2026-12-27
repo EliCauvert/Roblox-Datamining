@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -32,16 +29,16 @@ return ReactModule.memo(function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	
-	local function toggleMenu(Enabled) --[[ Line: 37 | Recovered 3 calls inlined by the compiler ]]
+	local function _(p2)
 		-- upvalues: AdDisclosureTelemetryModule (upval), UseStateResult2 (copy)
-		AdDisclosureTelemetryModule.logAdDisclosureMenuToggled(Enabled)
-		UseStateResult2(Enabled)
+		AdDisclosureTelemetryModule.logAdDisclosureMenuToggled(p2)
+		UseStateResult2(p2)
 	end
 	
-	local function toggleWhyThisAdModal(Enabled) --[[ Line: 42 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p2)
 		-- upvalues: AdDisclosureTelemetryModule (upval), UseStateResult2_1 (copy)
-		AdDisclosureTelemetryModule.logAdDisclosureWhyThisAdToggled(Enabled)
-		UseStateResult2_1(Enabled)
+		AdDisclosureTelemetryModule.logAdDisclosureWhyThisAdToggled(p2)
+		UseStateResult2_1(p2)
 	end
 	
 	return ReactModule.createElement(View, { tag = "size-full margin-bottom-medium" }, {
@@ -54,14 +51,17 @@ return ReactModule.memo(function(p1)
 			align = Enums.PopoverAlign.End,
 			width = UDim.new(0, 180),
 			onPressedOutside = function()
-				-- upvalues: AdDisclosureTelemetryModule (upval), UseStateResult2 (copy), toggleMenu (copy)
-				toggleMenu(false)
+				-- upvalues: AdDisclosureTelemetryModule (upval), UseStateResult2 (copy)
+				AdDisclosureTelemetryModule.logAdDisclosureMenuToggled(false)
+				UseStateResult2(false)
 			end,
 			onActivated = function(p2)
-				-- upvalues: AdDisclosureTelemetryModule (upval), UseStateResult2 (copy), UseStateResult2_1 (copy), p1 (copy), toggleMenu (copy), toggleWhyThisAdModal (copy)
+				-- upvalues: AdDisclosureTelemetryModule (upval), UseStateResult2 (copy), UseStateResult2_1 (copy), p1 (copy)
 				if p2 == "whyThisAd" then
-					toggleMenu(false)
-					toggleWhyThisAdModal(true)
+					AdDisclosureTelemetryModule.logAdDisclosureMenuToggled(false)
+					UseStateResult2(false)
+					AdDisclosureTelemetryModule.logAdDisclosureWhyThisAdToggled(true)
+					UseStateResult2_1(true)
 					p1.sendPauseEvent()
 				end
 			end
@@ -69,9 +69,10 @@ return ReactModule.memo(function(p1)
 			AdLabel = ReactModule.createElement(View, {
 				tag = "row align-x-center align-y-center size-1300-600 stroke-standard stroke-default radius-small bg-over-media-100",
 				onActivated = function()
-					-- upvalues: UseStateResult (copy), AdDisclosureTelemetryModule (upval), UseStateResult2 (copy), toggleMenu (copy)
+					-- upvalues: UseStateResult (copy), AdDisclosureTelemetryModule (upval), UseStateResult2 (copy)
 					local NoUseStateResult = not UseStateResult
-					toggleMenu(NoUseStateResult)
+					AdDisclosureTelemetryModule.logAdDisclosureMenuToggled(NoUseStateResult)
+					UseStateResult2(NoUseStateResult)
 				end
 			}, {
 				AdText = ReactModule.createElement(Text, {
@@ -91,8 +92,9 @@ return ReactModule.memo(function(p1)
 			adDisclosureBody = if p1.adDisclosureText == nil or p1.adDisclosureText == "" then UseLocalizationResult.errorAdDisclosureText else p1.adDisclosureText,
 			showAdPreferencesUrl = p1.showAdPreferencesUrl,
 			onClose = function()
-				-- upvalues: AdDisclosureTelemetryModule (upval), UseStateResult2_1 (copy), toggleWhyThisAdModal (copy)
-				toggleWhyThisAdModal(false)
+				-- upvalues: AdDisclosureTelemetryModule (upval), UseStateResult2_1 (copy)
+				AdDisclosureTelemetryModule.logAdDisclosureWhyThisAdToggled(false)
+				UseStateResult2_1(false)
 			end
 		}) else nil
 	})

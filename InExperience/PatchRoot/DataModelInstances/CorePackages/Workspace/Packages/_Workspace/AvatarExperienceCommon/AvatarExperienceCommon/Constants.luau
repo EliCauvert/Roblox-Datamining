@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
 local LabelAbuseTypeMappingModule = require(script.Parent.LabelAbuseTypeMapping)
 local _ = require(script.Parent.Types.CategoryTypes.CategoryTypes)
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
@@ -17,7 +14,7 @@ local Frozen = table.freeze({
 	bodyType = 0,
 	proportion = 0
 })
-local Map = {
+local config = {
 	["1"] = "Body",
 	["2"] = "AvatarAnimations",
 	["3"] = "Shoes",
@@ -26,11 +23,11 @@ local Map = {
 local HumanoidDescription = {}
 local Names = {}
 
-for _, EnumItem in Enum.AvatarAssetType:GetEnumItems() do
-	HumanoidDescription[EnumItem.Name] = tostring(EnumItem.Value)
-	Names[tostring(EnumItem.Value)] = EnumItem.Name
+for _, enumItem in Enum.AvatarAssetType:GetEnumItems() do
+	HumanoidDescription[enumItem.Name] = tostring(enumItem.Value)
+	Names[tostring(enumItem.Value)] = enumItem.Name
 end
-local Map1 = {
+local config1 = {
 	[tostring(Enum.AssetType.Hat.Value)] = Enum.AccessoryType.Hat,
 	[tostring(Enum.AssetType.HairAccessory.Value)] = Enum.AccessoryType.Hair,
 	[tostring(Enum.AssetType.FaceAccessory.Value)] = Enum.AccessoryType.Face,
@@ -51,10 +48,10 @@ local Map1 = {
 	[tostring(Enum.AssetType.EyebrowAccessory.Value)] = Enum.AccessoryType.Eyebrow,
 	[tostring(Enum.AssetType.EyelashAccessory.Value)] = Enum.AccessoryType.Eyelash
 }
-local T = {}
+local t = {}
 
-for i, Value in Map1 do
-	T[Value] = i
+for i, value in config1 do
+	t[value] = i
 end
 return {
 	BODY_BUNDLE_TYPE_ID = "1",
@@ -63,9 +60,9 @@ return {
 	SHOES_BUNDLE_TYPE_ID = "3",
 	DYNAMIC_HEAD_BUNDLE_TYPE_ID = "4",
 	DEFAULT_AVATAR_SCALES = Frozen,
-	BUNDLE_TYPE_ID_STRING_TO_NAME_FOR_BACKEND = Map,
-	ASSET_TYPE_TO_ACCESSORY_TYPE = Map1,
-	ACCESSORY_TYPE_TO_ASSET_TYPE = T,
+	BUNDLE_TYPE_ID_STRING_TO_NAME_FOR_BACKEND = config,
+	ASSET_TYPE_TO_ACCESSORY_TYPE = config1,
+	ACCESSORY_TYPE_TO_ASSET_TYPE = t,
 	ASSET_TYPE_ID_STRING_TO_HUMANOID_DESCRIPTION_PROP = {
 		[tostring(Enum.AssetType.TShirt.Value)] = "GraphicTShirt",
 		[tostring(Enum.AssetType.Hat.Value)] = "HatAccessory",

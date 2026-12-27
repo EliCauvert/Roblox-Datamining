@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
@@ -21,20 +18,16 @@ end
 
 return function(p1)
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), HttpClientModule (copy), GetEmojiSetsModule (copy), ValidateMomentsEmojiCatalogModule (copy), PromiseModule (copy), shouldRefreshCachedEmojiSets (copy), ResolveMomentsEmojiCatalogModule (copy), DecodeEmojiSetsModule (copy)
-	local p2 = p1 or {}
+	local P1 = p1 or {}
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		replaceItems = true,
 		cache = CreateDataCacheModule(),
 		fetchFn = function(_, _)
-			-- upvalues: HttpClientModule (upval), GetEmojiSetsModule (upval), p2 (copy), ValidateMomentsEmojiCatalogModule (upval), PromiseModule (upval)
-			return HttpClientModule.asPromise(GetEmojiSetsModule(p2.network)):andThen(function(Result)
+			-- upvalues: HttpClientModule (upval), GetEmojiSetsModule (upval), P1 (copy), ValidateMomentsEmojiCatalogModule (upval), PromiseModule (upval)
+			return HttpClientModule.asPromise(GetEmojiSetsModule(P1.network)):andThen(function(Result)
 				-- upvalues: ValidateMomentsEmojiCatalogModule (upval), PromiseModule (upval)
-				if ValidateMomentsEmojiCatalogModule.isValidCachedGetEmojiSetsResponse(Result) then
-					return Result
-				else
-					return PromiseModule.reject("Moments emoji-api returned an invalid or empty catalog")
-				end
+				return if ValidateMomentsEmojiCatalogModule.isValidCachedGetEmojiSetsResponse(Result) then Result else PromiseModule.reject("Moments emoji-api returned an invalid or empty catalog")
 			end)
 		end
 	})
@@ -44,23 +37,23 @@ return function(p1)
 			-- upvalues: DataResolverModule (copy), shouldRefreshCachedEmojiSets (upval)
 			return DataResolverModule.getAndFetchItem("emoji-sets", shouldRefreshCachedEmojiSets)
 		end,
-		getEmojis = function(p3)
+		getEmojis = function(p2)
 			-- upvalues: DataResolverModule (copy), ResolveMomentsEmojiCatalogModule (upval)
-			return ResolveMomentsEmojiCatalogModule.resolveMomentsEmojiCatalog((DataResolverModule.getCachedItem("emoji-sets").data(p3))).emojis
+			return ResolveMomentsEmojiCatalogModule.resolveMomentsEmojiCatalog((DataResolverModule.getCachedItem("emoji-sets").data(p2))).emojis
 		end,
-		getCachedEmojiCatalog = function(p3)
+		getCachedEmojiCatalog = function(p2)
 			-- upvalues: DataResolverModule (copy), ValidateMomentsEmojiCatalogModule (upval), DecodeEmojiSetsModule (upval)
 			local EmojiSetsCachedItem = DataResolverModule.getCachedItem("emoji-sets")
-			local DataResult = EmojiSetsCachedItem.data(p3)
+			local DataResult = EmojiSetsCachedItem.data(p2)
 			
 			return if ValidateMomentsEmojiCatalogModule.isValidCachedGetEmojiSetsResponse(DataResult) then {
 				source = "cache",
 				emojis = DecodeEmojiSetsModule.flattenEmojis(DataResult),
-				status = EmojiSetsCachedItem.status(p3)
+				status = EmojiSetsCachedItem.status(p2)
 			} else {
 				source = "unavailable",
 				emojis = {},
-				status = EmojiSetsCachedItem.status(p3)
+				status = EmojiSetsCachedItem.status(p2)
 			}
 		end,
 		dispose = function()

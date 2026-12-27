@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
@@ -24,7 +21,7 @@ local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Stor
 local FFlagSubscriptionPurchaseFollowsAppTheme = require(Parent.SharedFlags).FFlagSubscriptionPurchaseFollowsAppTheme
 local FFlagAppClassicThemeGreenButtonColors = StyleModule.FFlagAppClassicThemeGreenButtonColors
 local Callback: (() -> ())? = nil
-local List = { RoduxModule.thunkMiddleware }
+local list = { RoduxModule.thunkMiddleware }
 
 local function close()
 	-- upvalues: Callback (ref)
@@ -35,38 +32,13 @@ local function close()
 end
 
 local function ThemedOverlay(p1)
-	-- upvalues: UseSelectedThemeFunction (copy), FFlagSubscriptionPurchaseFollowsAppTheme (copy), SignalsReactModule (copy), StyleModule (copy), ReactModule (copy), RoduxModule (copy), List (copy), RoactRoduxModule (copy), StyleProviderWithDefaultTheme (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), SelectionCursorProvider (copy), CursorProvider (copy), FFlagAppClassicThemeGreenButtonColors (copy), FoundationProvider (copy), ProviderContainer (copy), RobloxSubscriptionContainerModule (copy)
+	-- upvalues: UseSelectedThemeFunction (copy), FFlagSubscriptionPurchaseFollowsAppTheme (copy), SignalsReactModule (copy), StyleModule (copy), ReactModule (copy), RoduxModule (copy), list (copy), RoactRoduxModule (copy), StyleProviderWithDefaultTheme (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), SelectionCursorProvider (copy), CursorProvider (copy), FFlagAppClassicThemeGreenButtonColors (copy), FoundationProvider (copy), ProviderContainer (copy), RobloxSubscriptionContainerModule (copy)
 	local UseSelectedThemeResult = UseSelectedThemeFunction()
 	local UseSignalStateResult = if FFlagSubscriptionPurchaseFollowsAppTheme then SignalsReactModule.useSignalState(StyleModule.AppFoundationThemeName.getAppFoundationThemeName) else nil
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: RoduxModule (upval), List (upval)
-		return RoduxModule.Store.new(RoduxModule.combineReducers({}), nil, List)
+		-- upvalues: RoduxModule (upval), list (upval)
+		return RoduxModule.Store.new(RoduxModule.combineReducers({}), nil, list)
 	end, {})
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: RoactRoduxModule (upval), UseMemoResult (copy), StyleProviderWithDefaultTheme (upval), UseSelectedThemeResult (copy), LocalizationProvider (upval), Localization (upval), LocalizationService (upval), SelectionCursorProvider (upval), CursorProvider (upval)
-		local List = {}
-		table.insert(List, {
-			class = RoactRoduxModule.StoreProvider,
-			props = { store = UseMemoResult }
-		})
-		table.insert(List, {
-			class = StyleProviderWithDefaultTheme,
-			props = {
-				withUiModeSupport = false,
-				withDarkTheme = UseSelectedThemeResult ~= "light"
-			}
-		})
-		table.insert(List, {
-			class = LocalizationProvider,
-			props = {
-				localization = Localization.new(LocalizationService.RobloxLocaleId)
-			}
-		})
-		table.insert(List, { class = SelectionCursorProvider, props = {} })
-		table.insert(List, { class = CursorProvider, props = {} })
-		
-		return List
-	end, { UseSelectedThemeResult, UseMemoResult })
 	local Light: string = if UseSelectedThemeResult == "light" then "Light" else "Dark"
 	
 	return ReactModule.createElement(FoundationProvider, {
@@ -74,7 +46,33 @@ local function ThemedOverlay(p1)
 		themeName = UseSignalStateResult,
 		tokenOverrides = if FFlagSubscriptionPurchaseFollowsAppTheme and FFlagAppClassicThemeGreenButtonColors then StyleModule.getClassicThemeTokenOverrides(UseSignalStateResult, Light) else nil
 	}, {
-		Providers = ReactModule.createElement(ProviderContainer, { providers = UseMemoResult1 }, {
+		Providers = ReactModule.createElement(ProviderContainer, {
+			providers = ReactModule.useMemo(function()
+				-- upvalues: RoactRoduxModule (upval), UseMemoResult (copy), StyleProviderWithDefaultTheme (upval), UseSelectedThemeResult (copy), LocalizationProvider (upval), Localization (upval), LocalizationService (upval), SelectionCursorProvider (upval), CursorProvider (upval)
+				local List = {}
+				table.insert(List, {
+					class = RoactRoduxModule.StoreProvider,
+					props = { store = UseMemoResult }
+				})
+				table.insert(List, {
+					class = StyleProviderWithDefaultTheme,
+					props = {
+						withUiModeSupport = false,
+						withDarkTheme = UseSelectedThemeResult ~= "light"
+					}
+				})
+				table.insert(List, {
+					class = LocalizationProvider,
+					props = {
+						localization = Localization.new(LocalizationService.RobloxLocaleId)
+					}
+				})
+				table.insert(List, { class = SelectionCursorProvider, props = {} })
+				table.insert(List, { class = CursorProvider, props = {} })
+				
+				return List
+			end, { UseSelectedThemeResult, UseMemoResult })
+		}, {
 			Sheet = ReactModule.createElement(RobloxSubscriptionContainerModule, {
 				title = p1.params and p1.params.title or nil,
 				message = p1.params and p1.params.message or nil,

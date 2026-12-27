@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local _ = require(Parent.HttpClient)
 local SignalsModule = require(Parent.Signals)
@@ -11,8 +8,8 @@ local BuildGameCardsStatus = require(script.Parent.BuildGameCardsStoreTypes).Bui
 
 return function(p1)
 	-- upvalues: RequestBuildGameCardsModule (copy), BuildGameCardsStatus (copy), SignalsUtilsModule (copy), SignalsModule (copy)
-	local p2 = p1 or {}
-	local RequestBuildGameCardsModule1 = if p2.requestGameCards == nil then RequestBuildGameCardsModule else p2.requestGameCards
+	local P0 = p1 or {}
+	local RequestBuildGameCardsModule1 = if P0.requestGameCards == nil then RequestBuildGameCardsModule else P0.requestGameCards
 	local SessionId = 0
 	local SessionScopedSignal, SessionScopedSignal2 = SignalsUtilsModule.createSessionScopedSignal(function()
 		-- upvalues: SessionId (ref), BuildGameCardsStatus (upval)
@@ -31,7 +28,7 @@ return function(p1)
 	local v1 = nil
 	local Count = 0
 	
-	local function cancel() --[[ Line: 80 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: Count (ref), v1 (ref)
 		Count += 1
 		
@@ -42,23 +39,29 @@ return function(p1)
 		end
 	end
 	
-	local function startRequest(p3, Callback: (any) -> ())
-		-- upvalues: Count (ref), v1 (ref), SessionScopedSignal (copy), RequestBuildGameCardsModule1 (copy), p2 (copy), SignalsModule (upval), cancel (copy)
-		cancel()
+	local function startRequest(p2, Callback2: (any) -> ())
+		-- upvalues: Count (ref), v1 (ref), SessionScopedSignal (copy), RequestBuildGameCardsModule1 (copy), P0 (copy), SignalsModule (upval)
+		Count += 1
+		
+		if v1 ~= nil then
+			local Callback: () -> () = v1
+			v1 = nil
+			Callback()
+		end
 		local Count1: number = Count
 		local SessionId = SessionScopedSignal(false).sessionId
 		local RequestBuildGameCardsModuleResult = RequestBuildGameCardsModule1({
-			limit = p3.limit,
-			seed = p3.seed,
-			cursor = p3.cursor,
-			url = p2.url,
-			network = p2.network,
-			getAuthHeaders = p2.getAuthHeaders
+			limit = p2.limit,
+			seed = p2.seed,
+			cursor = p2.cursor,
+			url = P0.url,
+			network = P0.network,
+			getAuthHeaders = P0.getAuthHeaders
 		})
 		local Flag = false
 		local Effect = nil
 		
-		local function cleanup() --[[ Line: 105 | Recovered 4 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: Effect (ref), RequestBuildGameCardsModuleResult (copy)
 			if Effect ~= nil then
 				local Callback: () -> () = Effect
@@ -68,17 +71,25 @@ return function(p1)
 			RequestBuildGameCardsModuleResult.dispose()
 		end
 		
-		local function settle(p4)
-			-- upvalues: Flag (ref), Count1 (copy), Count (upval), v1 (upval), Effect (ref), RequestBuildGameCardsModuleResult (copy), SessionScopedSignal (upval), SessionId (copy), Callback (copy), cleanup (copy)
-			if Flag or p4.status == "pending" then return end
+		local _ = function(p3)
+			-- upvalues: Flag (ref), Count1 (copy), Count (upval), v1 (upval), Effect (ref), RequestBuildGameCardsModuleResult (copy), SessionScopedSignal (upval), SessionId (copy), Callback2 (copy)
+			if Flag or p3.status == "pending" then return end
 			Flag = true
 			
 			if Count1 == Count then
 				v1 = nil
 			end
-			cleanup()
+			if Effect ~= nil then
+				local Callback: () -> () = Effect
+				Effect = nil
+				Callback()
+			end
+			RequestBuildGameCardsModuleResult.dispose()
+			
 			if Count1 == Count and SessionScopedSignal(false).sessionId == SessionId then
-				Callback(p4)
+				Callback2(p3)
+				
+				return
 			end
 		end
 		
@@ -86,14 +97,20 @@ return function(p1)
 		
 		if StateResult.status == "pending" then
 			v1 = function()
-				-- upvalues: Flag (ref), Effect (ref), RequestBuildGameCardsModuleResult (copy), cleanup (copy)
+				-- upvalues: Flag (ref), Effect (ref), RequestBuildGameCardsModuleResult (copy)
 				Flag = true
-				cleanup()
+				
+				if Effect ~= nil then
+					local Callback: () -> () = Effect
+					Effect = nil
+					Callback()
+				end
+				RequestBuildGameCardsModuleResult.dispose()
 			end
 			
-			Effect = SignalsModule.createEffect(function(p4)
-				-- upvalues: RequestBuildGameCardsModuleResult (copy), Flag (ref), Count1 (copy), Count (upval), v1 (upval), Effect (ref), SessionScopedSignal (upval), SessionId (copy), Callback (copy), cleanup (copy)
-				local StateResult = RequestBuildGameCardsModuleResult.state(p4)
+			Effect = SignalsModule.createEffect(function(p3)
+				-- upvalues: RequestBuildGameCardsModuleResult (copy), Flag (ref), Count1 (copy), Count (upval), v1 (upval), Effect (ref), SessionScopedSignal (upval), SessionId (copy), Callback2 (copy)
+				local StateResult = RequestBuildGameCardsModuleResult.state(p3)
 				
 				if not Flag then
 					if StateResult.status == "pending" then return end
@@ -102,10 +119,16 @@ return function(p1)
 					if Count1 == Count then
 						v1 = nil
 					end
-					cleanup()
+					if Effect ~= nil then
+						local Callback: () -> () = Effect
+						Effect = nil
+						Callback()
+					end
+					RequestBuildGameCardsModuleResult.dispose()
+					
 					if Count1 == Count then
 						if SessionScopedSignal(false).sessionId ~= SessionId then return end
-						Callback(StateResult)
+						Callback2(StateResult)
 					end
 				end
 			end)
@@ -118,17 +141,23 @@ return function(p1)
 			if Count1 == Count then
 				v1 = nil
 			end
-			cleanup()
+			if Effect ~= nil then
+				local Callback1: () -> () = Effect
+				Effect = nil
+				Callback1()
+			end
+			RequestBuildGameCardsModuleResult.dispose()
+			
 			if Count1 == Count and SessionScopedSignal(false).sessionId == SessionId then
-				Callback(StateResult)
+				Callback2(StateResult)
 			end
 		end
 	end
 	
-	local function fetchInitialPage(p3)
+	local function fetchInitialPage(p2)
 		-- upvalues: SessionScopedSignal (copy), SessionScopedSignal2 (copy), BuildGameCardsStatus (upval), startRequest (copy)
-		local Limit = if p3 == nil then nil else p3.limit
-		local OnSettled = if p3 == nil then nil else p3.onSettled
+		local Limit = if p2 == nil then nil else p2.limit
+		local OnSettled = if p2 == nil then nil else p2.onSettled
 		SessionScopedSignal2({
 			isLoadingMore = false,
 			seed = nil,
@@ -138,12 +167,12 @@ return function(p1)
 			status = BuildGameCardsStatus.Loading,
 			pageLimit = Limit
 		})
-		startRequest({ limit = Limit }, function(p4)
+		startRequest({ limit = Limit }, function(p3)
 			-- upvalues: SessionScopedSignal (upval), SessionScopedSignal2 (upval), BuildGameCardsStatus (upval), Limit (copy), OnSettled (copy)
 			local SessionScopedSignalResult = SessionScopedSignal(false)
-			local Result = p4.result
+			local Result = p3.result
 			
-			if p4.status == "succeeded" and Result ~= nil then
+			if p3.status == "succeeded" and Result ~= nil then
 				SessionScopedSignal2({
 					isLoadingMore = false,
 					sessionId = SessionScopedSignalResult.sessionId,
@@ -156,6 +185,8 @@ return function(p1)
 				
 				if OnSettled ~= nil then
 					OnSettled(true, Result)
+					
+					return
 				end
 			else
 				SessionScopedSignal2({
@@ -176,8 +207,14 @@ return function(p1)
 	end
 	
 	local function reset()
-		-- upvalues: Count (ref), v1 (ref), SessionScopedSignal (copy), SessionScopedSignal2 (copy), BuildGameCardsStatus (upval), cancel (copy)
-		cancel()
+		-- upvalues: Count (ref), v1 (ref), SessionScopedSignal (copy), SessionScopedSignal2 (copy), BuildGameCardsStatus (upval)
+		Count += 1
+		
+		if v1 ~= nil then
+			local Callback: () -> () = v1
+			v1 = nil
+			Callback()
+		end
 		SessionScopedSignal2({
 			isLoadingMore = false,
 			seed = nil,
@@ -190,52 +227,52 @@ return function(p1)
 	end
 	
 	return {
-		getCards = SignalsModule.createComputed(function(p3)
+		getCards = SignalsModule.createComputed(function(p2)
 			-- upvalues: SessionScopedSignal (copy)
-			return SessionScopedSignal(p3).cards
+			return SessionScopedSignal(p2).cards
 		end),
-		getStatus = SignalsModule.createComputed(function(p3)
+		getStatus = SignalsModule.createComputed(function(p2)
 			-- upvalues: SessionScopedSignal (copy)
-			return SessionScopedSignal(p3).status
+			return SessionScopedSignal(p2).status
 		end),
-		getIsLoadingMore = SignalsModule.createComputed(function(p3)
+		getIsLoadingMore = SignalsModule.createComputed(function(p2)
 			-- upvalues: SessionScopedSignal (copy)
-			return SessionScopedSignal(p3).isLoadingMore
+			return SessionScopedSignal(p2).isLoadingMore
 		end),
-		getHasMore = SignalsModule.createComputed(function(p3): boolean
+		getHasMore = SignalsModule.createComputed(function(p2): boolean
 			-- upvalues: SessionScopedSignal (copy)
-			local SessionScopedSignalResult = SessionScopedSignal(p3)
+			local SessionScopedSignalResult = SessionScopedSignal(p2)
 			
 			return SessionScopedSignalResult.cursor ~= nil and SessionScopedSignalResult.seed ~= nil
 		end),
-		getSeed = SignalsModule.createComputed(function(p3)
+		getSeed = SignalsModule.createComputed(function(p2)
 			-- upvalues: SessionScopedSignal (copy)
-			return SessionScopedSignal(p3).seed
+			return SessionScopedSignal(p2).seed
 		end),
-		getCursor = SignalsModule.createComputed(function(p3)
+		getCursor = SignalsModule.createComputed(function(p2)
 			-- upvalues: SessionScopedSignal (copy)
-			return SessionScopedSignal(p3).cursor
+			return SessionScopedSignal(p2).cursor
 		end),
-		ensureLoaded = function(p3): boolean
+		ensureLoaded = function(p2): boolean
 			-- upvalues: SessionScopedSignal (copy), BuildGameCardsStatus (upval), fetchInitialPage (copy)
 			local Status = SessionScopedSignal(false).status
 			
 			if Status == BuildGameCardsStatus.Loading or Status == BuildGameCardsStatus.Succeeded then
 				return false
 			else
-				fetchInitialPage(p3)
+				fetchInitialPage(p2)
 				
 				return true
 			end
 		end,
 		fetchInitialPage = fetchInitialPage,
-		loadNextPage = function(p3): boolean
+		loadNextPage = function(p2): boolean
 			-- upvalues: SessionScopedSignal (copy), BuildGameCardsStatus (upval), SessionScopedSignal2 (copy), startRequest (copy)
 			local SessionScopedSignalResult = SessionScopedSignal(false)
 			
 			if SessionScopedSignalResult.status == BuildGameCardsStatus.Succeeded and not SessionScopedSignalResult.isLoadingMore and SessionScopedSignalResult.seed ~= nil and SessionScopedSignalResult.cursor ~= nil then
-				local PageLimit = if p3 == nil or p3.limit == nil then SessionScopedSignalResult.pageLimit else p3.limit
-				local OnSettled = if p3 == nil then nil else p3.onSettled
+				local PageLimit = if p2 == nil or p2.limit == nil then SessionScopedSignalResult.pageLimit else p2.limit
+				local OnSettled = if p2 == nil then nil else p2.onSettled
 				local Seed = SessionScopedSignalResult.seed
 				local Cursor = SessionScopedSignalResult.cursor
 				SessionScopedSignal2({
@@ -247,19 +284,19 @@ return function(p1)
 					cursor = Cursor,
 					pageLimit = SessionScopedSignalResult.pageLimit
 				})
-				startRequest({ limit = PageLimit, seed = Seed, cursor = Cursor }, function(p4)
+				startRequest({ limit = PageLimit, seed = Seed, cursor = Cursor }, function(p3)
 					-- upvalues: SessionScopedSignal (upval), SessionScopedSignal2 (upval), BuildGameCardsStatus (upval), OnSettled (copy)
 					local SessionScopedSignalResult = SessionScopedSignal(false)
-					local Result = p4.result
+					local Result = p3.result
 					
-					if p4.status == "succeeded" and Result ~= nil then
+					if p3.status == "succeeded" and Result ~= nil then
 						local Cards = SessionScopedSignalResult.cards
 						
 						if #Result.gameCards > 0 then
 							Cards = table.clone(SessionScopedSignalResult.cards)
 							
-							for _, GameCard in Result.gameCards do
-								table.insert(Cards, GameCard)
+							for _, gameCard in Result.gameCards do
+								table.insert(Cards, gameCard)
 							end
 						end
 						SessionScopedSignal2({
@@ -274,9 +311,11 @@ return function(p1)
 						
 						if OnSettled ~= nil then
 							OnSettled(true, Result)
+							
+							return
 						end
 					else
-						local StatusCode = if p4.response == nil then nil else p4.response.statusCode
+						local StatusCode = if p3.response == nil then nil else p3.response.statusCode
 						local IsNotStatusCodeMatch: boolean = StatusCode ~= nil and (StatusCode >= 400 and StatusCode < 500 and (StatusCode ~= 408 and StatusCode ~= 429))
 						SessionScopedSignal2({
 							isLoadingMore = false,

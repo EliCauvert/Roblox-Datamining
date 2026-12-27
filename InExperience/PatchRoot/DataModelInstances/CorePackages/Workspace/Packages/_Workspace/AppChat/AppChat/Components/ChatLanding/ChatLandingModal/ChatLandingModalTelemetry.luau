@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local SocialLuaAnalyticsModule = require(AppChat.Parent.SocialLuaAnalytics)
 local _ = require(AppChat.Telemetry.Layers.ChatLandingTelemetryLayer)
 local TelemetryModule = require(AppChat.Telemetry.Telemetry)
 local ModalTelemetryModule = require(AppChat.Components.ModalTelemetry)
 local DefaultTelemetryEventsModule = require(AppChat.Telemetry.DefaultTelemetryEvents)
 
-local function eventIngestWithFormatFunction(Format)
+local function _(Format)
 	-- upvalues: SocialLuaAnalyticsModule (copy), DefaultTelemetryEventsModule (copy)
 	return {
 		overrideName = nil,
@@ -19,7 +16,7 @@ local function eventIngestWithFormatFunction(Format)
 	}
 end
 
-local Module = {
+local ChatLandingModalTelemetryModule = {
 	Constants = {
 		FaeModalShownField = "fae",
 		ConfirmFaeBtn = "confirmFae",
@@ -27,7 +24,7 @@ local Module = {
 		EventStreamCtx = SocialLuaAnalyticsModule.Analytics.Enums.Contexts.Party
 	}
 }
-Module.Events = {
+ChatLandingModalTelemetryModule.Events = {
 	FaeModalShown = TelemetryModule.new({
 		name = "authModalShown",
 		description = "",
@@ -40,16 +37,16 @@ Module.Events = {
 				type = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends.EventIngest,
 				standardizedFields = DefaultTelemetryEventsModule.STANDARDIZED_FIELDS,
 				format = function(_, _)
-					-- upvalues: Module (copy)
+					-- upvalues: ChatLandingModalTelemetryModule (copy)
 					return {
-						field = Module.Constants.FaeModalShownField,
+						field = ChatLandingModalTelemetryModule.Constants.FaeModalShownField,
 						os_time = os.time(),
 						os_clock = os.clock()
 					}
 				end
 			}
 		},
-		eventStreamCtx = Module.Constants.EventStreamCtx
+		eventStreamCtx = ChatLandingModalTelemetryModule.Constants.EventStreamCtx
 	}),
 	TelemetryFaeButtonClick = TelemetryModule.new({
 		name = "authButtonClick",
@@ -74,7 +71,7 @@ Module.Events = {
 				end
 			}
 		},
-		eventStreamCtx = Module.Constants.EventStreamCtx
+		eventStreamCtx = ChatLandingModalTelemetryModule.Constants.EventStreamCtx
 	}),
 	ModalRendered = ModalTelemetryModule.Events.modalRenderedWithSequence({
 		modalSequence = ModalTelemetryModule.Enums.ModalSequence.ChatLandingModal,
@@ -100,4 +97,4 @@ Module.Events = {
 	})
 }
 
-return Module
+return ChatLandingModalTelemetryModule

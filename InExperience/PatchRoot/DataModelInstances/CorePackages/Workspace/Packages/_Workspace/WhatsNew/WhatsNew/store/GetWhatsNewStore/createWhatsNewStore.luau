@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 25.1ms ]]
-
-local v1 = DateTime
+﻿local v1 = DateTime
 local WhatsNew = script:FindFirstAncestor("WhatsNew")
-local Parent = WhatsNew.Parent
 local EnumsModule = require(WhatsNew.Enums)
 local EntryStorageModule = require(WhatsNew.storage.EntryStorage)
 local FFlagWhatsNewCompleteOnOpenActionModule = require(WhatsNew.Flags.FFlagWhatsNewCompleteOnOpenAction)
-local SignalsModule = require(Parent.Signals)
+local SignalsModule = require(WhatsNew.Parent.Signals)
 local _ = require(WhatsNew.Types)
 local WhatsNewTelemetryModule = require(WhatsNew.telemetry.WhatsNewTelemetry)
 local LoadWhatsNewRegistryModule = require(WhatsNew.registry.LoadWhatsNewRegistry)
@@ -28,56 +24,75 @@ local function createIdleState(ScreenScopeId)
 	}
 end
 
-local function hasBeenSeen(Id): boolean --[[ Line: 46 | Recovered 12 calls inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: EntryStorageModule (copy)
-	local Entry = EntryStorageModule.getEntries()[Id]
+	local Entry = EntryStorageModule.getEntries()[p1]
 	
 	return Entry ~= nil and Entry.seen ~= nil
 end
 
-local function isEligibleForNewSession(p1) --[[ Line: 52 | Recovered 11 calls inlined by the compiler ]]
-	-- upvalues: EntryStorageModule (copy), hasBeenSeen (copy)
+local _ = function(p1)
+	-- upvalues: EntryStorageModule (copy)
 	local ToShow = p1.toShow
 	
 	if ToShow then
-		ToShow = not hasBeenSeen(p1.id)
+		local Entry = EntryStorageModule.getEntries()[p1.id]
+		ToShow = not (Entry ~= nil and Entry.seen ~= nil)
 	end
 	return ToShow
 end
 
-local function countEligibleTips(p1): number
-	-- upvalues: EntryStorageModule (copy), hasBeenSeen (copy), isEligibleForNewSession (copy)
+local _ = function(p1): number
+	-- upvalues: EntryStorageModule (copy)
 	local NewStepCount = 0
 	
-	for _, TourTip in p1.tourTips do
-		if isEligibleForNewSession(TourTip) then
-			NewStepCount += TourTip.stepCount
+	for _, tourTip in p1.tourTips do
+		local ToShow = tourTip.toShow
+		
+		if ToShow then
+			local Entry = EntryStorageModule.getEntries()[tourTip.id]
+			ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+		end
+		if ToShow then
+			NewStepCount += tourTip.stepCount
 		end
 	end
 	return NewStepCount
 end
 
-local function tourHasEligibleRootTips(p2): boolean
-	-- upvalues: EntryStorageModule (copy), hasBeenSeen (copy), isEligibleForNewSession (copy)
-	for _, TourTip in p2.tourTips do
-		if isEligibleForNewSession(TourTip) then
+local _ = function(p2): boolean
+	-- upvalues: EntryStorageModule (copy)
+	for _, tourTip in p2.tourTips do
+		local ToShow = tourTip.toShow
+		
+		if ToShow then
+			local Entry = EntryStorageModule.getEntries()[tourTip.id]
+			ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+		end
+		if ToShow then
 			return true
 		end
 	end
 	return false
 end
 
-local function findFirstEligibleTipIndex(p3)
-	-- upvalues: EntryStorageModule (copy), hasBeenSeen (copy), isEligibleForNewSession (copy)
-	for i, TourTip in p3.tourTips do
-		if isEligibleForNewSession(TourTip) then
+local _ = function(p3)
+	-- upvalues: EntryStorageModule (copy)
+	for i, tourTip in p3.tourTips do
+		local ToShow = tourTip.toShow
+		
+		if ToShow then
+			local Entry = EntryStorageModule.getEntries()[tourTip.id]
+			ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+		end
+		if ToShow then
 			return i
 		end
 	end
 	return nil
 end
 
-local function findNextVisibleTipIndexFrom(p4, p5): number?
+local _ = function(p4, p5): number?
 	for i = p5, #p4.tourTips do
 		if p4.tourTips[i].toShow then
 			return i
@@ -86,7 +101,7 @@ local function findNextVisibleTipIndexFrom(p4, p5): number?
 	return nil
 end
 
-local function findPreviousVisibleTipIndexFrom(p6, p7): number?
+local _ = function(p6, p7): number?
 	for i = p7, 1, -1 do
 		if p6.tourTips[i].toShow then
 			return i
@@ -98,17 +113,20 @@ end
 local function findGatewayTipByOpenActionKey(Scope, OpenActionKey)
 	-- upvalues: findGatewayTipByOpenActionKey (copy)
 	local GatewayTipByOpenActionKey = nil
-	for _, TourTip in Scope.tourTips do
-		local Gateway = TourTip.gateway
+	for _, tourTip in Scope.tourTips do
+		local Gateway = tourTip.gateway
 		
 		if Gateway ~= nil and Gateway.openActionKey == OpenActionKey then
-			return TourTip
-		elseif Gateway ~= nil then
+			return tourTip
+		end
+		local NoGateway = Gateway == nil
+		
+		if not NoGateway then
 			GatewayTipByOpenActionKey = findGatewayTipByOpenActionKey(Gateway.scope, OpenActionKey)
-			
-			if GatewayTipByOpenActionKey ~= nil then
-				return GatewayTipByOpenActionKey
-			end
+			NoGateway = GatewayTipByOpenActionKey == nil
+		end
+		if not NoGateway then
+			return GatewayTipByOpenActionKey
 		end
 	end
 	return nil
@@ -118,8 +136,8 @@ local function findCloseActionKeyForScope(ScopeTree, Id)
 	-- upvalues: findCloseActionKeyForScope (copy)
 	local Gateway = nil
 	local CloseActionKeyForScope = nil
-	for _, TourTip in ScopeTree.tourTips do
-		Gateway = TourTip.gateway
+	for _, tourTip in ScopeTree.tourTips do
+		Gateway = tourTip.gateway
 		
 		if Gateway ~= nil then
 			if Gateway.scope.id == Id then
@@ -135,7 +153,7 @@ local function findCloseActionKeyForScope(ScopeTree, Id)
 	return nil
 end
 
-local function getCloseActionKeyForFrame(p8) --[[ Line: 136 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(p8)
 	local TourTip = p8.parentScopeTour.tourTips[p8.parentTipIndex]
 	local Gateway = TourTip.gateway
 	assert(Gateway ~= nil, `parent tip '{TourTip.id}' is missing gateway for scope stack frame`)
@@ -143,7 +161,7 @@ local function getCloseActionKeyForFrame(p8) --[[ Line: 136 | Recovered 3 calls 
 	return Gateway.closeActionKey
 end
 
-local function popScopeStack(Tbl)
+local _ = function(Tbl)
 	local Entry = Tbl[#Tbl]
 	local Copy = table.clone(Tbl)
 	table.remove(Copy)
@@ -151,16 +169,16 @@ local function popScopeStack(Tbl)
 	return Entry, Copy
 end
 
-local function markEntrySeen(Id) --[[ Line: 151 | Recovered 4 calls inlined by the compiler ]]
+local _ = function(p9)
 	-- upvalues: EntryStorageModule (copy), v1 (copy)
-	EntryStorageModule.markSeen(Id, v1.now():ToIsoDate())
+	EntryStorageModule.markSeen(p9, v1.now():ToIsoDate())
 end
 
 local function markTipsSeenFromCurrent(CurrentScopeTour, Id, Tbl)
-	-- upvalues: EntryStorageModule (copy), v1 (copy), WhatsNewTelemetryModule (copy), markEntrySeen (copy)
+	-- upvalues: EntryStorageModule (copy), v1 (copy), WhatsNewTelemetryModule (copy)
 	local Flag = false
 	
-	local function runtimeStateForTip(CurrentEntry) --[[ Line: 162 | Recovered 1 call inlined by the compiler ]]
+	local function _(CurrentEntry)
 		-- upvalues: Tbl (copy)
 		local Copy = table.clone(Tbl)
 		Copy.currentEntry = CurrentEntry
@@ -168,36 +186,38 @@ local function markTipsSeenFromCurrent(CurrentScopeTour, Id, Tbl)
 		return Copy
 	end
 	
-	for _, TourTip in CurrentScopeTour.tourTips do
-		local IsIdMatch = TourTip.id == Id
+	for _, tourTip in CurrentScopeTour.tourTips do
+		local IsIdMatch = tourTip.id == Id
 		
 		if IsIdMatch then
 			Flag = true
 		end
 		if Flag then
-			markEntrySeen(TourTip.id)
+			EntryStorageModule.markSeen(tourTip.id, v1.now():ToIsoDate())
 			
 			if not IsIdMatch then
-				WhatsNewTelemetryModule.logTourtipInteraction(WhatsNewTelemetryModule.InteractionType.SKIP, TourTip.id, nil, runtimeStateForTip(TourTip), WhatsNewTelemetryModule.SkipReason.TOUR_ENDED_EARLY)
+				local Copy = table.clone(Tbl)
+				Copy.currentEntry = tourTip
+				WhatsNewTelemetryModule.logTourtipInteraction(WhatsNewTelemetryModule.InteractionType.SKIP, tourTip.id, nil, Copy, WhatsNewTelemetryModule.SkipReason.TOUR_ENDED_EARLY)
 			end
 		end
 	end
 end
 
 return function()
-	-- upvalues: SignalsModule (copy), createIdleState (copy), EnumsModule (copy), WhatsNewTelemetryModule (copy), markTipsSeenFromCurrent (copy), LoadWhatsNewRegistryModule (copy), findCloseActionKeyForScope (copy), EntryStorageModule (copy), findGatewayTipByOpenActionKey (copy), FFlagWhatsNewCompleteOnOpenActionModule (copy), v1 (copy), getCloseActionKeyForFrame (copy), hasBeenSeen (copy), markEntrySeen (copy), isEligibleForNewSession (copy)
+	-- upvalues: SignalsModule (copy), createIdleState (copy), EnumsModule (copy), WhatsNewTelemetryModule (copy), markTipsSeenFromCurrent (copy), LoadWhatsNewRegistryModule (copy), findCloseActionKeyForScope (copy), EntryStorageModule (copy), findGatewayTipByOpenActionKey (copy), FFlagWhatsNewCompleteOnOpenActionModule (copy), v1 (copy)
 	local RootTourMap = nil
 	local ScopeActions = nil
 	local Flag = false
 	
-	local function assertInitialized() --[[ Line: 193 | Recovered 9 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref)
 		assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 	end
 	
-	local function getRootTourAndScopeActions()
-		-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref), assertInitialized (copy)
-		assertInitialized()
+	local _ = function()
+		-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref)
+		assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 		
 		return RootTourMap, ScopeActions
 	end
@@ -205,19 +225,20 @@ return function()
 	local Tbl = {}
 	local Signal, Signal2 = SignalsModule.createSignal((createIdleState("")))
 	
-	local function resolveSurfaceForAnchor(AnchorId) --[[ Line: 205 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p9)
 		-- upvalues: Tbl (copy), EnumsModule (upval)
-		local Entry = Tbl[AnchorId]
+		local Entry = Tbl[p9]
 		
 		return if Entry == nil or not Entry.isReady then EnumsModule.WhatsNewSurface.WaitingForAnchor else EnumsModule.WhatsNewSurface.TourTip
 	end
 	
 	local function refreshSurfaceForCurrentEntry()
-		-- upvalues: Signal (copy), Signal2 (copy), Tbl (copy), EnumsModule (upval), resolveSurfaceForAnchor (copy)
+		-- upvalues: Signal (copy), Signal2 (copy), Tbl (copy), EnumsModule (upval)
 		local SignalResult = Signal(false)
 		local CurrentEntry = SignalResult.currentEntry
 		
 		if CurrentEntry ~= nil then
+			local Entry = Tbl[CurrentEntry.anchorId]
 			Signal2({
 				scopeStack = SignalResult.scopeStack,
 				screenScopeId = SignalResult.screenScopeId,
@@ -227,14 +248,17 @@ return function()
 				currentScopeTour = SignalResult.currentScopeTour,
 				currentEntry = CurrentEntry,
 				currentTipIndex = SignalResult.currentTipIndex,
-				surface = resolveSurfaceForAnchor(CurrentEntry.anchorId)
+				surface = if Entry == nil or not Entry.isReady then EnumsModule.WhatsNewSurface.WaitingForAnchor else EnumsModule.WhatsNewSurface.TourTip
 			})
+			
+			return
 		end
 	end
 	
 	local function showTipAt(CurrentScopeTour, CurrentTipIndex, TourTip, IdleState)
-		-- upvalues: Signal (copy), Signal2 (copy), Tbl (copy), EnumsModule (upval), resolveSurfaceForAnchor (copy)
+		-- upvalues: Signal (copy), Signal2 (copy), Tbl (copy), EnumsModule (upval)
 		local SignalResult = Signal(false)
+		local Entry = Tbl[TourTip.anchorId]
 		Signal2({
 			screenScopeId = IdleState.screenScopeId or SignalResult.screenScopeId,
 			activeTourType = if IdleState.activeTourType == nil then SignalResult.activeTourType else IdleState.activeTourType,
@@ -244,23 +268,23 @@ return function()
 			currentEntry = TourTip,
 			currentTipIndex = CurrentTipIndex,
 			scopeStack = IdleState.scopeStack or SignalResult.scopeStack,
-			surface = resolveSurfaceForAnchor(TourTip.anchorId)
+			surface = if Entry == nil or not Entry.isReady then EnumsModule.WhatsNewSurface.WaitingForAnchor else EnumsModule.WhatsNewSurface.TourTip
 		})
 	end
 	
-	local function resetToIdle() --[[ Line: 258 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Signal2 (copy), createIdleState (upval), Signal (copy)
 		Signal2((createIdleState(Signal(false).screenScopeId)))
 	end
 	
 	local Flag1 = false
 	
-	local function invokeCloseAction(ScopeActions, p9) --[[ Line: 278 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function(p9, p10)
 		-- upvalues: Flag1 (ref)
 		Flag1 = true
 		local Success, Result = pcall(function()
-			-- upvalues: ScopeActions (copy), p9 (copy)
-			ScopeActions:invoke(p9)
+			-- upvalues: p9 (copy), p10 (copy)
+			p9:invoke(p10)
 		end)
 		Flag1 = false
 		
@@ -269,13 +293,25 @@ return function()
 		end
 	end
 	
-	local function exitNestedScope(p9, Tbl)
-		-- upvalues: Flag1 (ref), invokeCloseAction (copy), getCloseActionKeyForFrame (upval)
+	local _ = function(p9, Tbl)
+		-- upvalues: Flag1 (ref)
 		local Entry = Tbl[#Tbl]
 		local Copy = table.clone(Tbl)
 		table.remove(Copy)
-		local CloseActionKeyForFrame = getCloseActionKeyForFrame(Entry)
-		invokeCloseAction(p9, CloseActionKeyForFrame)
+		local TourTip = Entry.parentScopeTour.tourTips[Entry.parentTipIndex]
+		local Gateway = TourTip.gateway
+		assert(Gateway ~= nil, `parent tip '{TourTip.id}' is missing gateway for scope stack frame`)
+		local CloseActionKey = Gateway.closeActionKey
+		Flag1 = true
+		local Success, Result = pcall(function()
+			-- upvalues: p9 (copy), CloseActionKey (copy)
+			p9:invoke(CloseActionKey)
+		end)
+		Flag1 = false
+		
+		if not Success then
+			error(Result)
+		end
 		return Entry, Copy
 	end
 	
@@ -293,18 +329,18 @@ return function()
 		WhatsNewTelemetryModule.logTourLifecycle(WhatsNewTelemetryModule.LifecycleType.TOUR_STOPPED, IdleState, WhatsNewTelemetryModule.StopReason.DISMISS)
 	end
 	
-	local function completeTour(p9)
-		-- upvalues: Signal (copy), EnumsModule (upval), markActiveScopeEndedEarly (copy), Flag (ref), RootTourMap (ref), ScopeActions (ref), WhatsNewTelemetryModule (upval), Flag1 (ref), showTipAt (copy), Signal2 (copy), createIdleState (upval), LoadWhatsNewRegistryModule (upval), findCloseActionKeyForScope (upval), invokeCloseAction (copy), assertInitialized (copy), resetToIdle (copy), getCloseActionKeyForFrame (upval)
+	local function completeTour(p10)
+		-- upvalues: Signal (copy), EnumsModule (upval), markActiveScopeEndedEarly (copy), Flag (ref), RootTourMap (ref), ScopeActions (ref), WhatsNewTelemetryModule (upval), Flag1 (ref), showTipAt (copy), Signal2 (copy), createIdleState (upval), LoadWhatsNewRegistryModule (upval), findCloseActionKeyForScope (upval)
 		local SignalResult = Signal(false)
 		
 		if SignalResult.surface == EnumsModule.WhatsNewSurface.Idle then return end
-		local IsEarlyDismiss: boolean = p9 ~= nil and p9.earlyDismiss == true
+		local IsEarlyDismiss: boolean = p10 ~= nil and p10.earlyDismiss == true
 		
 		if IsEarlyDismiss then
 			markActiveScopeEndedEarly(SignalResult)
 		end
 		local ScopeStack = SignalResult.scopeStack
-		assertInitialized()
+		assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 		local ScopeActions1 = ScopeActions
 		
 		if #ScopeStack > 0 then
@@ -317,8 +353,20 @@ return function()
 				ScopeStackEntry = ScopeStack[#ScopeStack]
 				local Copy = table.clone(ScopeStack)
 				table.remove(Copy)
-				local CloseActionKeyForFrame = getCloseActionKeyForFrame(ScopeStackEntry)
-				invokeCloseAction(ScopeActions1, CloseActionKeyForFrame)
+				local TourTip = ScopeStackEntry.parentScopeTour.tourTips[ScopeStackEntry.parentTipIndex]
+				local Gateway = TourTip.gateway
+				assert(Gateway ~= nil, `parent tip '{TourTip.id}' is missing gateway for scope stack frame`)
+				local CloseActionKey = Gateway.closeActionKey
+				Flag1 = true
+				local Success, Result = pcall(function()
+					-- upvalues: ScopeActions1 (copy), CloseActionKey (copy)
+					ScopeActions1:invoke(CloseActionKey)
+				end)
+				Flag1 = false
+				
+				if not Success then
+					error(Result)
+				end
 				ScopeStack = Copy
 				local ParentScopeTour = ScopeStackEntry.parentScopeTour
 				CurrentTipIndex = nil
@@ -351,7 +399,9 @@ return function()
 					surface = SignalResult.surface
 				})
 			end
-			resetToIdle()
+			Signal2((createIdleState(Signal(false).screenScopeId)))
+			
+			return
 		else
 			if not IsEarlyDismiss then
 				WhatsNewTelemetryModule.logTourLifecycle(WhatsNewTelemetryModule.LifecycleType.TOUR_COMPLETED, SignalResult)
@@ -359,31 +409,46 @@ return function()
 			local CurrentScopeTour = SignalResult.currentScopeTour
 			
 			if CurrentScopeTour ~= nil and SignalResult.activeTourType ~= nil and SignalResult.screenScopeId ~= "" then
-				assertInitialized()
+				assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 				local RootTour = RootTourMap[LoadWhatsNewRegistryModule.makeRootTourKey(SignalResult.screenScopeId, SignalResult.activeTourType)]
 				
 				if RootTour ~= nil then
 					local CloseActionKeyForScope = findCloseActionKeyForScope(RootTour.scopeTree, CurrentScopeTour.id)
 					
 					if CloseActionKeyForScope ~= nil then
-						invokeCloseAction(ScopeActions1, CloseActionKeyForScope)
+						Flag1 = true
+						local Success1, Result1 = pcall(function()
+							-- upvalues: ScopeActions1 (copy), CloseActionKeyForScope (copy)
+							ScopeActions1:invoke(CloseActionKeyForScope)
+						end)
+						Flag1 = false
+						
+						if not Success1 then
+							error(Result1)
+						end
 					end
 				end
 			end
-			resetToIdle()
+			Signal2((createIdleState(Signal(false).screenScopeId)))
 		end
 	end
 	
 	local function startTour(ScreenScopeId, ActiveTourType)
-		-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref), LoadWhatsNewRegistryModule (upval), EntryStorageModule (upval), showTipAt (copy), WhatsNewTelemetryModule (upval), Signal (copy), assertInitialized (copy), hasBeenSeen (upval), isEligibleForNewSession (upval)
-		assertInitialized()
+		-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref), LoadWhatsNewRegistryModule (upval), EntryStorageModule (upval), showTipAt (copy), WhatsNewTelemetryModule (upval), Signal (copy)
+		assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 		local RootTour = RootTourMap[LoadWhatsNewRegistryModule.makeRootTourKey(ScreenScopeId, ActiveTourType)]
 		
 		if RootTour == nil then return end
 		local v2 = nil
 		
-		for i, TourTip in RootTour.scopeTree.tourTips do
-			if isEligibleForNewSession(TourTip) then
+		for i, tourTip in RootTour.scopeTree.tourTips do
+			local ToShow = tourTip.toShow
+			
+			if ToShow then
+				local Entry = EntryStorageModule.getEntries()[tourTip.id]
+				ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+			end
+			if ToShow then
 				v2 = i
 				break
 			end
@@ -392,34 +457,46 @@ return function()
 		local ScopeTree = RootTour.scopeTree
 		local CurrentTipIndex = v2
 		local TourTip = RootTour.scopeTree.tourTips[v2]
-		local Data = {
+		local config = {
 			globalStepIndex = 0,
 			screenScopeId = ScreenScopeId,
 			activeTourType = ActiveTourType
 		}
 		local NewStepCount = 0
 		
-		for _, TourTip1 in RootTour.scopeTree.tourTips do
-			if isEligibleForNewSession(TourTip1) then
-				NewStepCount += TourTip1.stepCount
+		for _, tourTip1 in RootTour.scopeTree.tourTips do
+			local ToShow = tourTip1.toShow
+			
+			if ToShow then
+				local Entry = EntryStorageModule.getEntries()[tourTip1.id]
+				ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+			end
+			if ToShow then
+				NewStepCount += tourTip1.stepCount
 			end
 		end
-		Data.globalTotalSteps = NewStepCount
-		Data.scopeStack = {}
-		showTipAt(ScopeTree, CurrentTipIndex, TourTip, Data)
+		config.globalTotalSteps = NewStepCount
+		config.scopeStack = {}
+		showTipAt(ScopeTree, CurrentTipIndex, TourTip, config)
 		WhatsNewTelemetryModule.logTourLifecycle(WhatsNewTelemetryModule.LifecycleType.TOUR_STARTED, Signal(false), nil, WhatsNewTelemetryModule.StartContext.ROOT)
 	end
 	
-	local function tryStartTour(ScreenScopeId, ActiveTourType): boolean --[[ Line: 425 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref), LoadWhatsNewRegistryModule (upval), EntryStorageModule (upval), startTour (copy), assertInitialized (copy), hasBeenSeen (upval), isEligibleForNewSession (upval)
-		assertInitialized()
+	local _ = function(ScreenScopeId, ActiveTourType): boolean
+		-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref), LoadWhatsNewRegistryModule (upval), EntryStorageModule (upval), startTour (copy)
+		assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 		local RootTour = RootTourMap[LoadWhatsNewRegistryModule.makeRootTourKey(ScreenScopeId, ActiveTourType)]
 		
 		if RootTour ~= nil then
 			local Flag1 = false
 			
-			for _, TourTip in RootTour.scopeTree.tourTips do
-				if isEligibleForNewSession(TourTip) then
+			for _, tourTip in RootTour.scopeTree.tourTips do
+				local ToShow = tourTip.toShow
+				
+				if ToShow then
+					local Entry = EntryStorageModule.getEntries()[tourTip.id]
+					ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+				end
+				if ToShow then
 					Flag1 = true
 					break
 				end
@@ -435,8 +512,8 @@ return function()
 	
 	local Flag2 = false
 	
-	local function tryEnterNestedScope(p10): boolean
-		-- upvalues: Flag2 (ref), Signal (copy), EnumsModule (upval), EntryStorageModule (upval), showTipAt (copy), WhatsNewTelemetryModule (upval), hasBeenSeen (upval), isEligibleForNewSession (upval)
+	local function tryEnterNestedScope(p11): boolean
+		-- upvalues: Flag2 (ref), Signal (copy), EnumsModule (upval), EntryStorageModule (upval), showTipAt (copy), WhatsNewTelemetryModule (upval)
 		if Flag2 then
 			return false
 		end
@@ -448,14 +525,20 @@ return function()
 		local CurrentScopeTour = SignalResult.currentScopeTour
 		local Gateway = SignalResult.currentEntry.gateway
 		
-		if Gateway == nil or p10.openActionKey ~= nil and Gateway.openActionKey ~= p10.openActionKey then
+		if Gateway == nil or p11.openActionKey ~= nil and Gateway.openActionKey ~= p11.openActionKey then
 			return false
 		end
 		local Scope = Gateway.scope
 		local CurrentTipIndex = nil
 		
-		for i, TourTip in Scope.tourTips do
-			if isEligibleForNewSession(TourTip) then
+		for i, tourTip in Scope.tourTips do
+			local ToShow = tourTip.toShow
+			
+			if ToShow then
+				local Entry = EntryStorageModule.getEntries()[tourTip.id]
+				ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+			end
+			if ToShow then
 				CurrentTipIndex = i
 				break
 			end
@@ -465,7 +548,7 @@ return function()
 		end
 		Flag2 = true
 		local Success, Result = pcall(function()
-			-- upvalues: SignalResult (copy), CurrentScopeTour (copy), Scope (copy), CurrentTipIndex (copy), showTipAt (upval), EntryStorageModule (upval), WhatsNewTelemetryModule (upval), Signal (upval), hasBeenSeen (upval), isEligibleForNewSession (upval)
+			-- upvalues: SignalResult (copy), CurrentScopeTour (copy), Scope (copy), CurrentTipIndex (copy), showTipAt (upval), EntryStorageModule (upval), WhatsNewTelemetryModule (upval), Signal (upval)
 			local Copy = table.clone(SignalResult.scopeStack)
 			table.insert(Copy, {
 				parentTipIndex = SignalResult.currentTipIndex,
@@ -474,16 +557,22 @@ return function()
 				parentGlobalTotalSteps = SignalResult.globalTotalSteps
 			})
 			local TourTip = Scope.tourTips[CurrentTipIndex]
-			local Data = { globalStepIndex = 0, scopeStack = Copy }
+			local config = { globalStepIndex = 0, scopeStack = Copy }
 			local NewStepCount = 0
 			
-			for _, TourTip1 in Scope.tourTips do
-				if isEligibleForNewSession(TourTip1) then
-					NewStepCount += TourTip1.stepCount
+			for _, tourTip in Scope.tourTips do
+				local ToShow = tourTip.toShow
+				
+				if ToShow then
+					local Entry = EntryStorageModule.getEntries()[tourTip.id]
+					ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+				end
+				if ToShow then
+					NewStepCount += tourTip.stepCount
 				end
 			end
-			Data.globalTotalSteps = NewStepCount
-			showTipAt(Scope, CurrentTipIndex, TourTip, Data)
+			config.globalTotalSteps = NewStepCount
+			showTipAt(Scope, CurrentTipIndex, TourTip, config)
 			WhatsNewTelemetryModule.logTourLifecycle(WhatsNewTelemetryModule.LifecycleType.TOUR_STARTED, Signal(false), nil, WhatsNewTelemetryModule.StartContext.GATEWAY)
 		end)
 		Flag2 = false
@@ -495,56 +584,70 @@ return function()
 	end
 	
 	local function tryStartNestedFromIdle(OpenActionKey): boolean
-		-- upvalues: Signal (copy), Flag (ref), RootTourMap (ref), ScopeActions (ref), EnumsModule (upval), LoadWhatsNewRegistryModule (upval), findGatewayTipByOpenActionKey (upval), EntryStorageModule (upval), showTipAt (copy), WhatsNewTelemetryModule (upval), assertInitialized (copy), hasBeenSeen (upval), isEligibleForNewSession (upval)
+		-- upvalues: Signal (copy), Flag (ref), RootTourMap (ref), ScopeActions (ref), EnumsModule (upval), LoadWhatsNewRegistryModule (upval), findGatewayTipByOpenActionKey (upval), EntryStorageModule (upval), showTipAt (copy), WhatsNewTelemetryModule (upval)
 		local ScreenScopeId = Signal(false).screenScopeId
 		
 		if ScreenScopeId == "" then
 			return false
 		end
-		assertInitialized()
+		assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 		local RootTourMap1 = RootTourMap
 		local v3 = nil
 		local Scope = nil
 		
 		for _, ActiveTourType in EnumsModule.TourTypeList do
 			local RootTour = RootTourMap1[LoadWhatsNewRegistryModule.makeRootTourKey(ScreenScopeId, ActiveTourType)]
+			local NoRootTour = RootTour == nil
+			local Gateway = nil
 			
-			if RootTour ~= nil then
+			if not NoRootTour then
 				local GatewayTipByOpenActionKey = findGatewayTipByOpenActionKey(RootTour.scopeTree, OpenActionKey)
-				local Gateway = if GatewayTipByOpenActionKey == nil then nil else GatewayTipByOpenActionKey.gateway
+				Gateway = if GatewayTipByOpenActionKey == nil then nil else GatewayTipByOpenActionKey.gateway
+				NoRootTour = Gateway == nil
+			end
+			if not NoRootTour then
+				Scope = Gateway.scope
+				v3 = nil
 				
-				if Gateway ~= nil then
-					Scope = Gateway.scope
-					v3 = nil
+				for i, tourTip in Scope.tourTips do
+					local ToShow = tourTip.toShow
 					
-					for i, TourTip in Scope.tourTips do
-						if isEligibleForNewSession(TourTip) then
-							v3 = i
-							break
+					if ToShow then
+						local Entry = EntryStorageModule.getEntries()[tourTip.id]
+						ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+					end
+					if ToShow then
+						v3 = i
+						break
+					end
+				end
+				if v3 ~= nil then
+					local CurrentTipIndex = v3
+					local TourTip = Scope.tourTips[v3]
+					local config = {
+						globalStepIndex = 0,
+						screenScopeId = ScreenScopeId,
+						activeTourType = ActiveTourType,
+						scopeStack = {}
+					}
+					local NewStepCount = 0
+					
+					for _, tourTip1 in Scope.tourTips do
+						local ToShow = tourTip1.toShow
+						
+						if ToShow then
+							local Entry = EntryStorageModule.getEntries()[tourTip1.id]
+							ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+						end
+						if ToShow then
+							NewStepCount += tourTip1.stepCount
 						end
 					end
-					if v3 ~= nil then
-						local CurrentTipIndex = v3
-						local TourTip = Scope.tourTips[v3]
-						local Data = {
-							globalStepIndex = 0,
-							screenScopeId = ScreenScopeId,
-							activeTourType = ActiveTourType,
-							scopeStack = {}
-						}
-						local NewStepCount = 0
-						
-						for _, TourTip1 in Scope.tourTips do
-							if isEligibleForNewSession(TourTip1) then
-								NewStepCount += TourTip1.stepCount
-							end
-						end
-						Data.globalTotalSteps = NewStepCount
-						showTipAt(Scope, CurrentTipIndex, TourTip, Data)
-						WhatsNewTelemetryModule.logTourLifecycle(WhatsNewTelemetryModule.LifecycleType.TOUR_STARTED, Signal(false), nil, WhatsNewTelemetryModule.StartContext.IDLE)
-						
-						return true
-					end
+					config.globalTotalSteps = NewStepCount
+					showTipAt(Scope, CurrentTipIndex, TourTip, config)
+					WhatsNewTelemetryModule.logTourLifecycle(WhatsNewTelemetryModule.LifecycleType.TOUR_STARTED, Signal(false), nil, WhatsNewTelemetryModule.StartContext.IDLE)
+					
+					return true
 				end
 			end
 		end
@@ -552,7 +655,7 @@ return function()
 	end
 	
 	local function notifyScopeOpened(OpenActionKey)
-		-- upvalues: Signal (copy), EnumsModule (upval), tryStartNestedFromIdle (copy), FFlagWhatsNewCompleteOnOpenActionModule (upval), EntryStorageModule (upval), v1 (upval), showTipAt (copy), completeTour (copy), tryEnterNestedScope (copy), markEntrySeen (upval), hasBeenSeen (upval), isEligibleForNewSession (upval)
+		-- upvalues: Signal (copy), EnumsModule (upval), tryStartNestedFromIdle (copy), FFlagWhatsNewCompleteOnOpenActionModule (upval), EntryStorageModule (upval), v1 (upval), showTipAt (copy), completeTour (copy), tryEnterNestedScope (copy)
 		local SignalResult = Signal(false)
 		
 		if SignalResult.surface == EnumsModule.WhatsNewSurface.Idle then
@@ -564,7 +667,7 @@ return function()
 		local CurrentEntry = SignalResult.currentEntry
 		
 		if FFlagWhatsNewCompleteOnOpenActionModule and CurrentEntry.completeOnOpenActionKey == OpenActionKey then
-			markEntrySeen(CurrentEntry.id)
+			EntryStorageModule.markSeen(CurrentEntry.id, v1.now():ToIsoDate())
 			local CurrentScopeTour = SignalResult.currentScopeTour
 			local NewGlobalStepIndex = if SignalResult.globalStepIndex == nil then nil else SignalResult.globalStepIndex + 1
 			
@@ -585,6 +688,8 @@ return function()
 				end
 			end
 			completeTour()
+			
+			return
 		else
 			local Gateway = CurrentEntry.gateway
 			
@@ -592,21 +697,29 @@ return function()
 			if SignalResult.currentScopeTour ~= nil and SignalResult.currentScopeTour.id == Gateway.scope.id then return end
 			local v4 = nil
 			
-			for i, TourTip in Gateway.scope.tourTips do
-				if isEligibleForNewSession(TourTip) then
-					v4 = i
+			for i1, tourTip in Gateway.scope.tourTips do
+				local ToShow = tourTip.toShow
+				
+				if ToShow then
+					local Entry = EntryStorageModule.getEntries()[tourTip.id]
+					ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+				end
+				if ToShow then
+					v4 = i1
 					break
 				end
 			end
 			if v4 ~= nil then
-				markEntrySeen(CurrentEntry.id)
+				EntryStorageModule.markSeen(CurrentEntry.id, v1.now():ToIsoDate())
 				tryEnterNestedScope({ openActionKey = OpenActionKey })
+				
+				return
 			end
 		end
 	end
 	
-	local function notifyScopeClosed(p11)
-		-- upvalues: Signal (copy), Flag1 (ref), Flag2 (ref), EnumsModule (upval), completeTour (copy), Flag (ref), RootTourMap (ref), ScopeActions (ref), LoadWhatsNewRegistryModule (upval), findCloseActionKeyForScope (upval), assertInitialized (copy), getCloseActionKeyForFrame (upval)
+	local function notifyScopeClosed(CloseActionKey)
+		-- upvalues: Signal (copy), Flag1 (ref), Flag2 (ref), EnumsModule (upval), completeTour (copy), Flag (ref), RootTourMap (ref), ScopeActions (ref), LoadWhatsNewRegistryModule (upval), findCloseActionKeyForScope (upval)
 		local SignalResult = Signal(false)
 		
 		if Flag1 or Flag2 or SignalResult.surface == EnumsModule.WhatsNewSurface.Idle then return end
@@ -617,28 +730,35 @@ return function()
 			local CurrentScopeTour = SignalResult.currentScopeTour
 			
 			if CurrentScopeTour == nil or SignalResult.activeTourType == nil or SignalResult.screenScopeId == "" then return end
-			assertInitialized()
+			assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 			local RootTour = RootTourMap[LoadWhatsNewRegistryModule.makeRootTourKey(SignalResult.screenScopeId, SignalResult.activeTourType)]
 			
 			if RootTour == nil then return end
-			if findCloseActionKeyForScope(RootTour.scopeTree, CurrentScopeTour.id) == p11 then
+			if findCloseActionKeyForScope(RootTour.scopeTree, CurrentScopeTour.id) == CloseActionKey then
 				completeTour({ earlyDismiss = true })
 				
 				return
 			end
+			return
 		else
-			if getCloseActionKeyForFrame(ScopeStackEntry) == p11 then
+			local TourTip = ScopeStackEntry.parentScopeTour.tourTips[ScopeStackEntry.parentTipIndex]
+			local Gateway = TourTip.gateway
+			assert(Gateway ~= nil, `parent tip '{TourTip.id}' is missing gateway for scope stack frame`)
+			
+			if Gateway.closeActionKey == CloseActionKey then
 				completeTour({ earlyDismiss = true })
+				
+				return
 			end
 		end
 	end
 	
 	return {
-		initialize = function(p11)
+		initialize = function(p12)
 			-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref), notifyScopeOpened (copy), notifyScopeClosed (copy), Signal (copy)
 			if not Flag then
-				RootTourMap = p11.rootTourMap
-				ScopeActions = p11.scopeActions
+				RootTourMap = p12.rootTourMap
+				ScopeActions = p12.scopeActions
 				assert(ScopeActions ~= nil, "scopeActions is required")
 				Flag = true
 				ScopeActions:startOpenStateWiring({
@@ -646,6 +766,8 @@ return function()
 					notifyScopeClosed = notifyScopeClosed,
 					getRuntimeStateSignal = Signal
 				})
+				
+				return
 			end
 		end,
 		resetForTests = function()
@@ -697,9 +819,9 @@ return function()
 				refreshSurfaceForCurrentEntry()
 			end
 		end,
-		getAnchorRef = function(p11)
+		getAnchorRef = function(p12)
 			-- upvalues: Tbl (copy)
-			local Entry = Tbl[p11]
+			local Entry = Tbl[p12]
 			
 			return if Entry == nil then nil else Entry.ref
 		end,
@@ -730,35 +852,61 @@ return function()
 			end
 		end,
 		startEligibleTour = function(ScreenScopeId)
-			-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref), Signal (copy), EnumsModule (upval), Signal2 (copy), createIdleState (upval), LoadWhatsNewRegistryModule (upval), EntryStorageModule (upval), startTour (copy), assertInitialized (copy), tryStartTour (copy)
-			assertInitialized()
+			-- upvalues: Flag (ref), RootTourMap (ref), ScopeActions (ref), Signal (copy), EnumsModule (upval), Signal2 (copy), createIdleState (upval), LoadWhatsNewRegistryModule (upval), EntryStorageModule (upval), startTour (copy)
+			assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
 			
 			if Signal(false).surface == EnumsModule.WhatsNewSurface.Idle then
 				Signal2((createIdleState(ScreenScopeId)))
 			end
-			for _, Value in EnumsModule.TourTypeList do
-				local TryStartTourResult: boolean = tryStartTour(ScreenScopeId, Value)
-				if TryStartTourResult then break end
+			local Flag1 = nil
+			for _, value in EnumsModule.TourTypeList do
+				assert(Flag and (RootTourMap ~= nil and ScopeActions ~= nil), "WhatsNew store not initialized. Call initialize first.")
+				local RootTour = RootTourMap[LoadWhatsNewRegistryModule.makeRootTourKey(ScreenScopeId, value)]
+				local Flag2 = nil
+				
+				if RootTour ~= nil then
+					Flag1 = false
+					
+					for _, tourTip in RootTour.scopeTree.tourTips do
+						local ToShow = tourTip.toShow
+						
+						if ToShow then
+							local Entry = EntryStorageModule.getEntries()[tourTip.id]
+							ToShow = not (Entry ~= nil and Entry.seen ~= nil)
+						end
+						if ToShow then
+							Flag1 = true
+							break
+						end
+					end
+					if Flag1 then
+						startTour(ScreenScopeId, value)
+						Flag2 = true
+						if Flag2 then break end
+						continue
+					end
+				end
+				Flag2 = false
 			end
 		end,
 		startTour = startTour,
 		stopTour = function()
-			-- upvalues: Signal (copy), EnumsModule (upval), WhatsNewTelemetryModule (upval), Signal2 (copy), createIdleState (upval), resetToIdle (copy)
+			-- upvalues: Signal (copy), EnumsModule (upval), WhatsNewTelemetryModule (upval), Signal2 (copy), createIdleState (upval)
 			local SignalResult = Signal(false)
 			
 			if SignalResult.surface ~= EnumsModule.WhatsNewSurface.Idle then
 				WhatsNewTelemetryModule.logTourLifecycle(WhatsNewTelemetryModule.LifecycleType.TOUR_STOPPED, SignalResult, WhatsNewTelemetryModule.StopReason.ABORT)
 			end
-			resetToIdle()
+			Signal2((createIdleState(Signal(false).screenScopeId)))
 		end,
 		next = function()
-			-- upvalues: Signal (copy), EnumsModule (upval), EntryStorageModule (upval), v1 (upval), WhatsNewTelemetryModule (upval), completeTour (copy), showTipAt (copy), markEntrySeen (upval)
+			-- upvalues: Signal (copy), EnumsModule (upval), EntryStorageModule (upval), v1 (upval), WhatsNewTelemetryModule (upval), completeTour (copy), showTipAt (copy)
 			local SignalResult = Signal(false)
 			
 			if SignalResult.surface == EnumsModule.WhatsNewSurface.Idle then return end
 			assert(SignalResult.currentEntry ~= nil and (SignalResult.currentScopeTour ~= nil and SignalResult.globalStepIndex ~= nil), "next() called with inconsistent active tour state")
 			local CurrentEntry = SignalResult.currentEntry
-			markEntrySeen(CurrentEntry.id)
+			EntryStorageModule.markSeen(CurrentEntry.id, v1.now():ToIsoDate())
 			WhatsNewTelemetryModule.logTourtipInteraction(WhatsNewTelemetryModule.InteractionType.CLICK, CurrentEntry.id, WhatsNewTelemetryModule.Button.NEXT, SignalResult)
 			local CurrentScopeTour = SignalResult.currentScopeTour
 			local NewGlobalStepIndex = SignalResult.globalStepIndex + 1
@@ -779,6 +927,8 @@ return function()
 			end
 			if CurrentTipIndex == nil then
 				completeTour()
+				
+				return
 			else
 				showTipAt(CurrentScopeTour, CurrentTipIndex, CurrentScopeTour.tourTips[CurrentTipIndex], { globalStepIndex = NewGlobalStepIndex })
 			end
@@ -805,6 +955,8 @@ return function()
 			end
 			if CurrentTipIndex == nil then
 				assert(false, "back() cannot resolve previous tip at globalStepIndex > 0 within current scope")
+				
+				return
 			else
 				showTipAt(CurrentScopeTour, CurrentTipIndex, CurrentScopeTour.tourTips[CurrentTipIndex], { globalStepIndex = GlobalStepIndexDelta })
 			end

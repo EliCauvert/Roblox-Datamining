@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
@@ -33,7 +30,6 @@ return ReactModule.forwardRef(function(Frame, Ref)
 	local LoadTimer = if Frame.loadTimer then Frame.loadTimer else UseMemoResult
 	local AppPage = if Frame.appPage then Frame.appPage else AvatarScreen.Catalog
 	local CatalogPageRequestIdStoreModule = GetCatalogPageRequestIdStoreModule(false)
-	local UseSignalStateResultEntry = UseSignalStateFunction(CatalogPageRequestIdStoreModule.getPageRequestIdMap)[Frame.identifier]
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: Frame (copy), FFlagAXScrollTelemetryIntegration2 (upval), FFlagAXSduiFeedMaintainScrollOnSeeAll (upval)
 		return {
@@ -63,7 +59,9 @@ return ReactModule.forwardRef(function(Frame, Ref)
 		}, LoadTimer)
 	end, {
 		LoadTimer, UseComponentBreakpointSizeModuleResult, Frame.context,
-		Frame.identifier, UseSignalStateResultEntry, CatalogPageRequestIdStoreModule
+		Frame.identifier,
+		UseSignalStateFunction(CatalogPageRequestIdStoreModule.getPageRequestIdMap)[Frame.identifier],
+		CatalogPageRequestIdStoreModule
 	})
 	
 	return ReactModule.createElement(CatalogSduiPageContextModule.Provider, { value = UseMemoResult1 }, ReactModule.createElement(SduiFeatureEntryPoint, {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local _ = require(ProfilePlatform.Components.CTARow.Types)
 local CoreGui = game:GetService("CoreGui")
@@ -14,7 +11,7 @@ local OverlayProvider = FoundationModule.OverlayProvider
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local InputSize = FoundationModule.Enums.InputSize
 
-local function getVROverlaySurfaceGui() --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: CoreGui (copy)
 	local LuaAppScreenGui = CoreGui:FindFirstChild("LuaAppScreenGui")
 	
@@ -47,14 +44,16 @@ local function convertToMenuItems(MenuItems, Callback)
 end
 
 return function(p1)
-	-- upvalues: UseIsSpatialFunction (copy), ReactModule (copy), CoreGui (copy), convertToMenuItems (copy), OverlayProvider (copy), Menu (copy), PopoverAlign (copy), InputSize (copy), getVROverlaySurfaceGui (copy)
+	-- upvalues: UseIsSpatialFunction (copy), ReactModule (copy), CoreGui (copy), convertToMenuItems (copy), OverlayProvider (copy), Menu (copy), PopoverAlign (copy), InputSize (copy)
 	local UseIsSpatialResult = UseIsSpatialFunction()
 	
 	return (ReactModule.createElement(OverlayProvider, {
 		gui = ReactModule.useMemo(function()
-			-- upvalues: UseIsSpatialResult (copy), CoreGui (upval), getVROverlaySurfaceGui (upval)
+			-- upvalues: UseIsSpatialResult (copy), CoreGui (upval)
 			if UseIsSpatialResult then
-				return getVROverlaySurfaceGui()
+				local LuaAppScreenGui = CoreGui:FindFirstChild("LuaAppScreenGui")
+				
+				return if LuaAppScreenGui then LuaAppScreenGui:FindFirstChild("MainAppScreen_SurfaceGui") else nil
 			else
 				return nil
 			end

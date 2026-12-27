@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
-local Parent = AppChat.Parent
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local TelemetryModule = require(AppChat.Telemetry.Telemetry)
 local _ = require(AppChat.Telemetry.Layers.ChatConversationTelemetryLayer)
 local _ = require(AppChat.Analytics.Enums.ConversationActionType)
-local _ = require(Parent.SocialLuaAnalytics)
+local _ = require(AppChat.Parent.SocialLuaAnalytics)
 local DefaultTelemetryEventsModule = require(AppChat.Telemetry.DefaultTelemetryEvents)
 local FFlagAppChatEnableMessageContextMenuModule = require(AppChat.Flags.FFlagAppChatEnableMessageContextMenu)
 local _ = require(script.Parent.MessageReactions.ReactionTelemetryConstants)

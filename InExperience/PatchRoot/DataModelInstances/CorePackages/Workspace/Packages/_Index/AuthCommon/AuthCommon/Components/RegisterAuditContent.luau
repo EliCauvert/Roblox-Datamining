@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local UseMemoFunction = require(AuthCommon.Parent.React).useMemo
 local UseCapturedAuditContentFunction = require(AuthCommon.Stores.AuditContentContext.AuditContentContext).useCapturedAuditContent
 local GetFFlagEnableAuditSystemModule = require(AuthCommon.Flags.GetFFlagEnableAuditSystem)

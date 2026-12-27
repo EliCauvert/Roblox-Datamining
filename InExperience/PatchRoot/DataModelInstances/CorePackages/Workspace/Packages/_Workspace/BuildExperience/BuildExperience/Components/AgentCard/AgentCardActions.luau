@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
-local FoundationModule = require(Parent.Foundation)
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 
 return function(p1)
 	-- upvalues: ReactModule (copy), View (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -31,11 +28,6 @@ return function(p1)
 	local UseOverlayResult = UseOverlayFunction()
 	local Bottom = UseHardwareInsetsModule(UseOverlayResult).bottom
 	local Small = UseTokensResult.Margin.Small
-	local UseResult = if FFlagBuildExperienceInExperienceEntryTelemetryModule then ReactModule.useCallback(function()
-		-- upvalues: SendBuildExperienceEventModule (upval), GetInExperienceEventIdsModule (upval), p1 (copy)
-		SendBuildExperienceEventModule("CHAT_OPEN", GetInExperienceEventIdsModule(), { context = "chat_sheet_launcher", isInExperience = "true" })
-		p1.onActivated()
-	end, { p1.onActivated }) else nil
 	local Element = ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
 		AnchorPoint = Vector2.new(0, 1),
@@ -86,16 +78,16 @@ return function(p1)
 			ZIndex = 2,
 			Position = UDim2.fromScale(0, 0),
 			Size = UDim2.fromScale(1, 1),
-			onActivated = UseResult or p1.onActivated,
+			onActivated = (if FFlagBuildExperienceInExperienceEntryTelemetryModule then ReactModule.useCallback(function()
+				-- upvalues: SendBuildExperienceEventModule (upval), GetInExperienceEventIdsModule (upval), p1 (copy)
+				SendBuildExperienceEventModule("CHAT_OPEN", GetInExperienceEventIdsModule(), { context = "chat_sheet_launcher", isInExperience = "true" })
+				p1.onActivated()
+			end, { p1.onActivated }) else nil) or p1.onActivated,
 			testId = p1.testId or "chat-sheet-launcher",
 			selection = { Selectable = false },
 			stateLayer = { affordance = StateLayerAffordance.None }
 		})
 	})
 	
-	if UseOverlayResult == nil then
-		return Element
-	else
-		return ReactRobloxModule.createPortal(Element, UseOverlayResult)
-	end
+	return if UseOverlayResult == nil then Element else ReactRobloxModule.createPortal(Element, UseOverlayResult)
 end

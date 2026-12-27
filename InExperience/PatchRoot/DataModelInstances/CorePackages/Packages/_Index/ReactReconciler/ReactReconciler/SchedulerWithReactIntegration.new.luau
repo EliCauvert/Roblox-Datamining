@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Array = require(Parent.LuauPolyfill).Array
 local _ = require(script.Parent.ReactInternalTypes)
@@ -34,7 +31,7 @@ local LowPriority = ReactFiberSchedulerPrioritiesRobloxModule.LowPriority
 local IdlePriority = ReactFiberSchedulerPrioritiesRobloxModule.IdlePriority
 local NoPriority = ReactFiberSchedulerPrioritiesRobloxModule.NoPriority
 local Callback = nil
-local T = {}
+local t = {}
 local UnstableRequestPaint1 = if UnstableRequestPaint == nil then function() end else UnstableRequestPaint
 local List = nil
 local v1 = nil
@@ -92,14 +89,14 @@ local function runWithPriority(p1, p2)
 end
 
 local function scheduleSyncCallback(p1)
-	-- upvalues: List (ref), v1 (ref), UnstableScheduleCallbackFunction (copy), UnstableImmediatePriority (copy), Callback (ref), T (copy)
+	-- upvalues: List (ref), v1 (ref), UnstableScheduleCallbackFunction (copy), UnstableImmediatePriority (copy), Callback (ref), t (copy)
 	if List == nil then
 		List = { p1 }
 		v1 = UnstableScheduleCallbackFunction(UnstableImmediatePriority, Callback)
 	else
 		table.insert(List, p1)
 	end
-	return T
+	return t
 end
 
 local function flushSyncCallbackQueue()
@@ -115,14 +112,16 @@ end
 Callback = function(): boolean
 	-- upvalues: Flag (ref), List (ref), DecoupleUpdatePriorityFromScheduler (copy), GetCurrentUpdateLanePriorityFunction (copy), ReactGlobalsModule (copy), SetCurrentUpdateLanePriorityFunction (copy), SyncLanePriority (copy), runWithPriority (copy), DescribeError (copy), ImmediatePriority (copy), ReactFeatureFlags (copy), UnstableRunWithPriorityFunction (copy), Array (copy), UnstableScheduleCallbackFunction (copy), UnstableImmediatePriority (copy), flushSyncCallbackQueue (copy)
 	if Flag or List == nil then
-		return false
+		local Count = false
+		
+		return Count
 	end
 	Flag = true
-	local v2 = 1
+	local Count = 1
 	
 	if DecoupleUpdatePriorityFromScheduler then
 		local CurrentUpdateLanePriority = GetCurrentUpdateLanePriorityFunction()
-		local v3 = nil
+		local v2 = nil
 		local Success = nil
 		
 		if ReactGlobalsModule.__YOLO__ then
@@ -130,23 +129,23 @@ Callback = function(): boolean
 			local SliceResult1 = List
 			SetCurrentUpdateLanePriorityFunction(SyncLanePriority)
 			local _ = UnstableRunWithPriorityFunction(reactPriorityToSchedulerPriority(ImmediatePriority), function()
-				-- upvalues: SliceResult1 (copy), v2 (ref)
+				-- upvalues: SliceResult1 (copy), Count (ref)
 				for i, Callback in SliceResult1 do
-					v2 = i
+					Count = i
 					repeat
 						Callback = Callback(true)
 					until Callback == nil
-					v2 += 1
+					Count += 1
 				end
 			end)
 			List = nil
 		else
 			local SliceResult = List
 			SetCurrentUpdateLanePriorityFunction(SyncLanePriority)
-			Success, v39 = xpcall(runWithPriority, DescribeError, ImmediatePriority, function()
-				-- upvalues: SliceResult (copy), v2 (ref)
+			Success, v40 = xpcall(runWithPriority, DescribeError, ImmediatePriority, function()
+				-- upvalues: SliceResult (copy), Count (ref)
 				for i, Callback in SliceResult do
-					v2 = i
+					Count = i
 					repeat
 						Callback = Callback(true)
 					until Callback == nil
@@ -166,22 +165,22 @@ Callback = function(): boolean
 		
 		if not Success then
 			if List ~= nil then
-				List = Array.slice(List, v2 + 1)
+				List = Array.slice(List, Count + 1)
 			end
 			UnstableScheduleCallbackFunction(UnstableImmediatePriority, flushSyncCallbackQueue)
-			error(v3)
+			error(v2)
 		end
 	else
-		local v4 = nil
+		local v3 = nil
 		local Success1 = nil
 		
 		if ReactGlobalsModule.__YOLO__ then
 			Success1 = true
 			local SliceResult3 = List
 			local _ = UnstableRunWithPriorityFunction(reactPriorityToSchedulerPriority(ImmediatePriority), function()
-				-- upvalues: SliceResult3 (copy), v2 (ref)
+				-- upvalues: SliceResult3 (copy), Count (ref)
 				for i, Callback in SliceResult3 do
-					v2 = i
+					Count = i
 					repeat
 						Callback = Callback(true)
 					until Callback == nil
@@ -190,10 +189,10 @@ Callback = function(): boolean
 			List = nil
 		else
 			local SliceResult2 = List
-			Success1, v40 = xpcall(runWithPriority, DescribeError, ImmediatePriority, function()
-				-- upvalues: SliceResult2 (copy), v2 (ref)
+			Success1, v41 = xpcall(runWithPriority, DescribeError, ImmediatePriority, function()
+				-- upvalues: SliceResult2 (copy), Count (ref)
 				for i, Callback in SliceResult2 do
-					v2 = i
+					Count = i
 					repeat
 						Callback = Callback(true)
 					until Callback == nil
@@ -212,10 +211,10 @@ Callback = function(): boolean
 		
 		if not Success1 then
 			if List ~= nil then
-				List = Array.slice(List, v2 + 1)
+				List = Array.slice(List, Count + 1)
 			end
 			UnstableScheduleCallbackFunction(UnstableImmediatePriority, flushSyncCallbackQueue)
-			error(v4)
+			error(v3)
 		end
 	end
 	return true
@@ -237,8 +236,8 @@ return {
 	end,
 	scheduleSyncCallback = scheduleSyncCallback,
 	cancelCallback = function(p1)
-		-- upvalues: T (copy), UnstableCancelCallbackFunction (copy)
-		if p1 ~= T then
+		-- upvalues: t (copy), UnstableCancelCallbackFunction (copy)
+		if p1 ~= t then
 			UnstableCancelCallbackFunction(p1)
 		end
 	end,

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local Parent = RecycledInlineLayout.Parent
 local ReactModule = require(Parent.React)
 local ViewRecyclerReactModule = require(Parent.ViewRecyclerReact)
 local ViewTypesModule = require(RecycledInlineLayout.Adapter.ViewTypes)
 
-local function usePoolDiagnostics(p1)
+local function _(p1)
 	-- upvalues: ReactModule (copy), ViewTypesModule (copy)
 	return ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ViewTypesModule (upval)

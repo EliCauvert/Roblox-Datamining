@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local IsPluginSecurityModule = require(Foundation.Utility.isPluginSecurity)
@@ -29,7 +26,7 @@ local function IconSpinner(p1)
 	})
 end
 
-local List = {
+local list = {
 	Path2DControlPoint.new(UDim2.fromScale(1, 0.5), UDim2.fromScale(0, 0.25), UDim2.fromScale(0, -0.25)),
 	Path2DControlPoint.new(UDim2.fromScale(0.5, 0), UDim2.fromScale(0.25, 0), UDim2.fromScale(-0.25, 0)),
 	Path2DControlPoint.new(UDim2.fromScale(0, 0.5), UDim2.fromScale(0, -0.33), UDim2.fromScale(0, 0.33)),
@@ -37,15 +34,15 @@ local List = {
 }
 
 local function Path2DSpinner(p1)
-	-- upvalues: ReactModule (copy), UseRotationModule (copy), List (copy), ViewModule (copy), IsPluginSecurityModule (copy)
+	-- upvalues: ReactModule (copy), UseRotationModule (copy), list (copy), ViewModule (copy), IsPluginSecurityModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRotationModuleResult = UseRotationModule(2)
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), List (upval)
+		-- upvalues: UseRefResult (copy), list (upval)
 		local Current = UseRefResult.current
 		
 		if Current ~= nil then
-			Current:SetControlPoints(List)
+			Current:SetControlPoints(list)
 		end
 	end, {})
 	
@@ -69,11 +66,11 @@ local function Path2DSpinner(p1)
 	})
 end
 
-local Config = { style = {} }
+local config = { style = {} }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseSpinnerMotionStatesModule (copy), UseMotionFunction (copy), UsePresenceFunction (copy), ReactModule (copy), ViewModule (copy), FlagsModule (copy), Path2DSpinner (copy), IconSpinner (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseSpinnerMotionStatesModule (copy), UseMotionFunction (copy), UsePresenceFunction (copy), ReactModule (copy), ViewModule (copy), FlagsModule (copy), Path2DSpinner (copy), IconSpinner (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseSpinnerMotionStatesModuleResult = UseSpinnerMotionStatesModule()
 	local UseMotionResult, UseMotionResult2 = UseMotionFunction(UseSpinnerMotionStatesModuleResult.Default)
 	local UsePresenceResult = UsePresenceFunction()
@@ -81,6 +78,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: UsePresenceResult (copy), UseMotionResult2 (copy), UseSpinnerMotionStatesModuleResult (copy)
 		if UsePresenceResult.isPresent then
 			UseMotionResult2(UseSpinnerMotionStatesModuleResult.Loading)
+			
+			return
 		else
 			UseMotionResult2(UseSpinnerMotionStatesModuleResult.Default, { onAnimationComplete = UsePresenceResult.onExitComplete })
 		end

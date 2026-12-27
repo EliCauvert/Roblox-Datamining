@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("GraphQLServer").Parent
+﻿local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local _ = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
 local GraphQLError = require(Parent.GraphQL).GraphQLError
@@ -37,6 +34,8 @@ return {
 			
 			if v2 then
 				Callback1(v2.data[1].imageUrl)
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to parse avatarHeadshot HttpResponse for user %s.", UserIds)))
 			end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -15,7 +12,6 @@ local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 return function(p1)
 	-- upvalues: FFlagTrustedFriendStarEnabled (copy), FFlagProfileAboutDetailsUseSheet (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), View (copy), Text (copy)
-	local TextTitleMedium: string = if FFlagTrustedFriendStarEnabled and FFlagProfileAboutDetailsUseSheet and p1.isUserProfile then "text-title-medium" else "text-heading-small"
 	local UseLocalizationResult = UseLocalizationFunction({
 		previousNames = TextKeysModule.PreviousNames,
 		noPreviousName = TextKeysModule.NoPreviousName
@@ -27,7 +23,7 @@ return function(p1)
 	}, {
 		Title = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
-			tag = `size-full-0 auto-y text-align-x-left {TextTitleMedium}`,
+			tag = `size-full-0 auto-y text-align-x-left {if FFlagTrustedFriendStarEnabled and FFlagProfileAboutDetailsUseSheet and p1.isUserProfile then "text-title-medium" else "text-heading-small"}`,
 			Text = UseLocalizationResult.previousNames
 		}),
 		Content = ReactModule.createElement(Text, {

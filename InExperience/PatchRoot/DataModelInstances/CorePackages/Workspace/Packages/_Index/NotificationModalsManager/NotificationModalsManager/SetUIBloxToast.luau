@@ -1,19 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local ReactModule = require(Parent.React)
-local UIBloxModule = require(Parent.UIBlox)
 local FFlagKeepSideSheetOpenBesideMenuModule = require(Parent.SharedFlags.FFlagKeepSideSheetOpenBesideMenu)
-local Toast = UIBloxModule.App.Dialog.Toast
+local Toast = require(Parent.UIBlox).App.Dialog.Toast
 local LocalizationService = game:GetService("LocalizationService")
 local Localization = require(Parent.InExperienceLocales).Localization
 local LocalizationProvider = require(Parent.Localization).LocalizationProvider
 local StyleProviderWithDefaultTheme = require(Parent.Style).StyleProviderWithDefaultTheme
 local Root = nil
 
-local function v11(ToastContent)
+local function v10(ToastContent)
 	-- upvalues: ReactModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), StyleProviderWithDefaultTheme (copy), Toast (copy)
 	return ReactModule.createElement(LocalizationProvider, {
 		localization = Localization.new(LocalizationService.RobloxLocaleId)
@@ -31,7 +27,7 @@ local function v11(ToastContent)
 	})
 end
 
-local function v12(p1)
+local function v11(p1)
 	-- upvalues: ReactModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), StyleProviderWithDefaultTheme (copy), Toast (copy)
 	return ReactModule.createElement(LocalizationProvider, {
 		localization = Localization.new(LocalizationService.RobloxLocaleId)
@@ -50,7 +46,7 @@ local function v12(p1)
 end
 
 return function(ToastContent, DisplayOrder)
-	-- upvalues: Root (ref), ReactRobloxModule (copy), FFlagKeepSideSheetOpenBesideMenuModule (copy), ReactModule (copy), v12 (copy), v11 (copy)
+	-- upvalues: Root (ref), ReactRobloxModule (copy), FFlagKeepSideSheetOpenBesideMenuModule (copy), ReactModule (copy), v11 (copy), v10 (copy)
 	if not Root then
 		local UIBloxToast = Instance.new("Folder")
 		UIBloxToast.Name = "UIBloxToast"
@@ -58,8 +54,10 @@ return function(ToastContent, DisplayOrder)
 		Root = ReactRobloxModule.createRoot(UIBloxToast)
 	end
 	if FFlagKeepSideSheetOpenBesideMenuModule then
-		Root:render(ReactModule.createElement(v12, { toastContent = ToastContent, displayOrder = DisplayOrder }))
+		Root:render(ReactModule.createElement(v11, { toastContent = ToastContent, displayOrder = DisplayOrder }))
+		
+		return
 	else
-		Root:render(ReactModule.createElement(v11, ToastContent))
+		Root:render(ReactModule.createElement(v10, ToastContent))
 	end
 end

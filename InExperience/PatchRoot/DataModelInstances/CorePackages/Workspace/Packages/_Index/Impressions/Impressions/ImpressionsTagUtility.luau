@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local CollectionService = game:GetService("CollectionService")
+﻿local CollectionService = game:GetService("CollectionService")
 local ConstantsModule = require(script.Parent.Constants)
 
 return {
@@ -15,6 +12,8 @@ return {
 				
 				if not CollectionService:HasTag(Current, Tag) then
 					CollectionService:AddTag(Current, Tag)
+					
+					return
 				end
 			else
 				warn("addTag: impression instance not tagged, missing index")

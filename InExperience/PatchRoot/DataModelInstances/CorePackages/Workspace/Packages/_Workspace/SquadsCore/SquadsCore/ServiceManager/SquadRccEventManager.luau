@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
-local Parent = SquadsCore.Parent
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local SocialService = game:GetService("SocialService")
-local SharedFlagsModule = require(Parent.SharedFlags)
+local SharedFlagsModule = require(SquadsCore.Parent.SharedFlags)
 local ValidateSquadIdModule = require(SquadsCore.Common.validateSquadId)
 local Module = {}
 Module.__index = Module
@@ -23,15 +19,15 @@ end
 
 function Module:fireSquadChangeEvent(p1, p2)
 	-- upvalues: ValidateSquadIdModule (copy), SocialService (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy)
-	local p3 = p1 or ""
-	assert(p3 == "" or ValidateSquadIdModule(p3), "Try to fire with wrong squadId")
+	local P4 = p1 or ""
+	assert(P4 == "" or ValidateSquadIdModule(P4), "Try to fire with wrong squadId")
 	
-	if p3 ~= "" then
+	if P4 ~= "" then
 		self:_setLeaveSquadPending(false)
 	end
-	if (not self.isLeaveSquadPending or p3 ~= "") and self.lastFiredSquadId ~= p3 then
-		self.lastFiredSquadId = p3
-		SocialService:UpdatePlayerPartyData(p3, if FFlagPartyDevAPIToRespectThirdPartySettingsEnabled then not p2 else nil)
+	if (not self.isLeaveSquadPending or P4 ~= "") and self.lastFiredSquadId ~= P4 then
+		self.lastFiredSquadId = P4
+		SocialService:UpdatePlayerPartyData(P4, if FFlagPartyDevAPIToRespectThirdPartySettingsEnabled then not p2 else nil)
 	end
 end
 

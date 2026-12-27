@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
-local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
-local Normalize = AvatarExperienceCommonModule.Utils.normalize
+local Normalize = require(Parent.AvatarExperienceCommon).Utils.normalize
 local NormalizeBoolean = Normalize.normalizeBoolean
 local NormalizeNumber = Normalize.normalizeNumber
 local NormalizeNotEmptyStringFunction = Normalize.normalizeNotEmptyString
@@ -52,7 +48,7 @@ return function(p1)
 	if type(p1) ~= "table" then
 		return nil, "CartPricingForOffers: unexpected response body type"
 	end
-	local Config = { items = {} }
+	local config = { items = {} }
 	local List = {}
 	
 	if p1.items ~= nil then
@@ -61,7 +57,7 @@ return function(p1)
 		if v1 then
 			table.insert(List, `items normalization failed with: {v1}`)
 		end
-		Config.items = Items
+		config.items = Items
 	end
 	if p1.availableOffers ~= nil then
 		local AvailableOffers, v2 = MakeNormalizeListFnFunction(NormalizeTableFn1)(p1.availableOffers)
@@ -69,9 +65,9 @@ return function(p1)
 		if v2 then
 			table.insert(List, `availableOffers normalization failed with: {v2}`)
 		end
-		Config.availableOffers = AvailableOffers
+		config.availableOffers = AvailableOffers
 	end
-	Config.savingsSummary = NormalizeNotEmptyStringFunction(p1.savingsSummary)
+	config.savingsSummary = NormalizeNotEmptyStringFunction(p1.savingsSummary)
 	
-	return Config, if next(List) then table.concat(List, " ") else nil
+	return config, if next(List) then table.concat(List, " ") else nil
 end

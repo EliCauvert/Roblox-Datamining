@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local CampaignLocalizationsModule = require(RobloxSubscriptionPurchaseApp.Store.CampaignLocalizations)
 local FFlagSubscriptionSheetCampaignLocalizations = require(Parent.SharedFlags).FFlagSubscriptionSheetCampaignLocalizations
-local Map = {
+local config = {
 	["Feature.RobloxSubscription.Heading.TTGrant"] = "Lorem ipsum dolor sit amet",
 	["Feature.RobloxSubscription.Description.TTGrant"] = "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
 	["Feature.RobloxSubscription.Action.TTClaim"] = "Lorem ipsum",
@@ -16,25 +13,25 @@ local Map = {
 	["Feature.RobloxSubscription.Label.TTBenefitPrivateServer"] = "Adipiscing elit sed",
 	["Feature.RobloxSubscription.Label.TTBenefitRobux"] = "Eiusmod tempor incididunt"
 }
-local T = {}
+local t = {}
 
 return function(p1)
-	-- upvalues: FFlagSubscriptionSheetCampaignLocalizations (copy), SignalsReactModule (copy), CampaignLocalizationsModule (copy), T (copy), ReactModule (copy), Map (copy)
-	local UseSignalStateResult = if FFlagSubscriptionSheetCampaignLocalizations then SignalsReactModule.useSignalState(CampaignLocalizationsModule.getCampaignLocalizations) else T
+	-- upvalues: FFlagSubscriptionSheetCampaignLocalizations (copy), SignalsReactModule (copy), CampaignLocalizationsModule (copy), t (copy), ReactModule (copy), config (copy)
+	local UseSignalStateResult = if FFlagSubscriptionSheetCampaignLocalizations then SignalsReactModule.useSignalState(CampaignLocalizationsModule.getCampaignLocalizations) else t
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), UseSignalStateResult (copy), FFlagSubscriptionSheetCampaignLocalizations (upval), Map (upval)
-		local T = {}
+		-- upvalues: p1 (copy), UseSignalStateResult (copy), FFlagSubscriptionSheetCampaignLocalizations (upval), config (upval)
+		local t = {}
 		
-		for i, Value in p1 do
-			local UseSignalStateResultEntry = UseSignalStateResult[Value]
+		for i, value in p1 do
+			local UseSignalStateResultEntry = UseSignalStateResult[value]
 			
 			if FFlagSubscriptionSheetCampaignLocalizations and UseSignalStateResultEntry then
-				T[i] = UseSignalStateResultEntry
+				t[i] = UseSignalStateResultEntry
 			else
-				T[i] = Map[Value] or Value
+				t[i] = config[value] or value
 			end
 		end
-		return T
+		return t
 	end, { p1, UseSignalStateResult })
 end

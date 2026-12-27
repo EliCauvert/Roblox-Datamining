@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local PromiseModule = require(Parent.Promise)
 local GetAssetUserAuthStoreFunction = require(Parent.DataHydration.AssetUserAuth).getAssetUserAuthStore
@@ -23,11 +20,7 @@ return function(p1)
 			return GetAssetUserAuthStoreFunction().pollUntilDone(Result)
 		end):andThen(function(Result)
 			-- upvalues: PromiseModule (upval)
-			if typeof(Result) == "table" and Result.status == "timed_out" then
-				return PromiseModule.reject("Operation did not complete in time")
-			else
-				return if Result.status == "done" then Result.operation else Result
-			end
+			return if typeof(Result) == "table" and Result.status == "timed_out" then PromiseModule.reject("Operation did not complete in time") elseif Result.status == "done" then Result.operation else Result
 		end)
 		UseRefResult.current = Promise:catch(function()
 			return nil
@@ -94,8 +87,8 @@ return function(p1)
 						-- upvalues: Asset (upval), PromiseModule (upval), Result (copy), AssetUserAuthStore (upval), p2 (upval)
 						local v1 = nil
 						
-						for i, Value in Tbl do
-							if Value.asset == Asset then
+						for i, value in Tbl do
+							if value.asset == Asset then
 								v1 = i
 								break
 							end
@@ -124,8 +117,8 @@ return function(p1)
 					-- upvalues: Asset (upval), PromiseModule (upval), AssetUserAuthStore (copy), p4 (upval)
 					local Index = nil
 					
-					for i, Value in Tbl do
-						if Value.asset == Asset then
+					for i, value in Tbl do
+						if value.asset == Asset then
 							Index = i
 							break
 						end

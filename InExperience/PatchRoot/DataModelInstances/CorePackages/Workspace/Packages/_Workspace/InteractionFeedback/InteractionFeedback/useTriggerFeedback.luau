@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("InteractionFeedback").Parent
+﻿local Parent = script:FindFirstAncestor("InteractionFeedback").Parent
 local TriggerFeedbackModule = require(script.Parent.triggerFeedback)
 local InteractionFeedbackContextModule = require(script.Parent.InteractionFeedbackContext)
 local RoactUtilsModule = require(Parent.RoactUtils)
@@ -17,7 +14,7 @@ local function useHapticPositionAndRadius()
 	
 	return (ReactModule.useMemo(function()
 		-- upvalues: IsSpatialFunction (upval), UseLaserPointerHandResult (copy)
-		return if IsSpatialFunction() then if UseLaserPointerHandResult == "Right" then { Vector3.new(1, 0, 0), 0.1 } else { Vector3.new(-1, 0, 0), 0.1 } else { Vector3.new(0, 0, 0), 100 }
+		return if IsSpatialFunction() then if UseLaserPointerHandResult == "Right" then { vector.create(1, 0, 0), 0.1 } else { vector.create(-1, 0, 0), 0.1 } else { vector.create(0, 0, 0), 100 }
 	end, { UseInputTypeResult, UseLaserPointerHandResult }))
 end
 

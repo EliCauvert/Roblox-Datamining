@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local SignalsModule = require(SquadsCore.Parent.Signals)
 local GetLuckyRecommendationFunction = require(SquadsCore.NetworkRequests).getLuckyRecommendation
@@ -22,22 +19,22 @@ return function()
 			Callback()
 			Callback = nil
 		end
-		local Data = {
+		local config = {
 			result = nil,
 			pickRequestId = PickRequestId,
 			squadId = SquadId,
 			revealType = SquadLuckyRecommendationRevealTypeModule.Default
 		}
-		AnalyticsContext = Data
+		AnalyticsContext = config
 		Signal2({ phase = SquadLuckyRecommendationPhaseModule.Rolling })
 		Callback = GetLuckyRecommendationFunction(PickRequestId, function(Recommendation)
-			-- upvalues: Callback (upval), Data (copy)
+			-- upvalues: Callback (upval), config (copy)
 			Callback = nil
-			Data.result = { isSuccess = true, recommendation = Recommendation }
+			config.result = { isSuccess = true, recommendation = Recommendation }
 		end, function(p1)
-			-- upvalues: Callback (upval), Data (copy)
+			-- upvalues: Callback (upval), config (copy)
 			Callback = nil
-			Data.result = { isSuccess = false, error = p1 }
+			config.result = { isSuccess = false, error = p1 }
 		end)
 	end
 	
@@ -88,6 +85,8 @@ return function()
 					phase = SquadLuckyRecommendationPhaseModule.Revealed,
 					recommendation = Result.recommendation
 				})
+				
+				return
 			else
 				Signal2({
 					phase = SquadLuckyRecommendationPhaseModule.Errored,

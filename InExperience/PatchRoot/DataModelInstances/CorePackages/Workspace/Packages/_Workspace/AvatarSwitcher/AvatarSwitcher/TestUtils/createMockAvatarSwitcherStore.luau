@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
+﻿local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
 local Parent = AvatarSwitcher.Parent
 local Jest = require(Parent.Dev.JestGlobals).jest
 local SignalsModule = require(Parent.Signals)

@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
+﻿local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
 local PromiseModule = require(CloudClientOffer.Parent.Promise)
 local _ = require(CloudClientOffer.CloudClientServiceAdapter)
 
-local function createDeferred()
+local function _()
 	-- upvalues: PromiseModule (copy)
-	local T = {}
+	local t = {}
 	
 	return PromiseModule.new(function(Resolve, Reject)
-		-- upvalues: T (copy)
-		T.resolve = Resolve
-		T.reject = Reject
-	end), T
+		-- upvalues: t (copy)
+		t.resolve = Resolve
+		t.reject = Reject
+	end), t
 end
 
 return function()
@@ -28,29 +25,29 @@ return function()
 		adapter = {
 			checkEligibility = function(p1)
 				-- upvalues: PromiseModule (upval), EligibilityChecks (copy)
-				local T = {}
+				local t = {}
 				local NewPromise = PromiseModule.new(function(Resolve, Reject)
-					-- upvalues: T (copy)
-					T.resolve = Resolve
-					T.reject = Reject
+					-- upvalues: t (copy)
+					t.resolve = Resolve
+					t.reject = Reject
 				end)
-				table.insert(EligibilityChecks, { kind = p1.kind, resolve = T.resolve, reject = T.reject })
+				table.insert(EligibilityChecks, { kind = p1.kind, resolve = t.resolve, reject = t.reject })
 				
 				return NewPromise
 			end,
 			makeReservation = function(PlaceId, p1)
 				-- upvalues: PromiseModule (upval), Reservations (copy)
-				local T = {}
+				local t = {}
 				local NewPromise = PromiseModule.new(function(Resolve, Reject)
-					-- upvalues: T (copy)
-					T.resolve = Resolve
-					T.reject = Reject
+					-- upvalues: t (copy)
+					t.resolve = Resolve
+					t.reject = Reject
 				end)
 				table.insert(Reservations, {
 					placeId = PlaceId,
 					kind = p1.kind,
-					resolve = T.resolve,
-					reject = T.reject
+					resolve = t.resolve,
+					reject = t.reject
 				})
 				
 				return NewPromise

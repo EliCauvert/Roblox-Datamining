@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ThumbnailTypeModule = require(Foundation.Enums.ThumbnailType)
 local ThumbnailSizeModule = require(Foundation.Enums.ThumbnailSize)
 local GetAssetIdAsNumericModule = require(Foundation.Utility.getAssetIdAsNumeric)
-local Map = {
+local config = {
 	[ThumbnailTypeModule.Asset] = {
 		[ThumbnailSizeModule.Medium] = Vector2.new(150, 150),
 		[ThumbnailSizeModule.Large] = Vector2.new(420, 420)
@@ -54,13 +51,13 @@ local Map = {
 }
 
 return function(AvatarHeadShot, p1, p2, p3): string
-	-- upvalues: Map (copy), ThumbnailSizeModule (copy), GetAssetIdAsNumericModule (copy), ThumbnailTypeModule (copy)
-	local Entry = Map[AvatarHeadShot][p2 or ThumbnailSizeModule.Medium]
+	-- upvalues: config (copy), ThumbnailSizeModule (copy), GetAssetIdAsNumericModule (copy), ThumbnailTypeModule (copy)
+	local Entry = config[AvatarHeadShot][p2 or ThumbnailSizeModule.Medium]
 	local AssetIdAsNumericModule = GetAssetIdAsNumericModule(p1)
 	
 	if not Entry then
 		warn(`Unsupported size {p2} for media type: {AvatarHeadShot}, defaulting to {ThumbnailSizeModule.Medium}`)
-		Entry = Map[AvatarHeadShot][ThumbnailSizeModule.Medium]
+		Entry = config[AvatarHeadShot][ThumbnailSizeModule.Medium]
 	end
 	local RbxthumbName: string = `rbxthumb://type={AvatarHeadShot}&id={AssetIdAsNumericModule}&w={Entry.X}&h={Entry.Y}`
 	

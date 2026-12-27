@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
@@ -31,7 +28,7 @@ function AvatarViewport.init(p1)
 	p1.mouseOrTouchDown = false
 	p1.delta = 0
 	p1.keys = {}
-	p1.lastPosition = Vector3.new(0, 0, 0)
+	p1.lastPosition = vector.create(0, 0, 0)
 	p1.viewportCamera = Instance.new("Camera")
 	p1.viewportCamera.CameraType = Enum.CameraType.Scriptable
 	p1.model = p1.props.model
@@ -132,16 +129,6 @@ function AvatarViewport.render(p1)
 				else
 					SetScrollingEnabledFunction(false)
 				end
-				local InputChangedConnection = UserInputService.InputChanged:connect(function(Input, _)
-					-- upvalues: p1 (upval)
-					if Input.UserInputType == Enum.UserInputType.MouseMovement and p1.mouseOrTouchDown or Input.UserInputType == Enum.UserInputType.Touch then
-						local PositionDelta = Input.Position - p1.lastPosition
-						p1.lastPosition = Input.Position
-						p1.yRotation += PositionDelta.x * 0.0065
-						p1.xRotation += PositionDelta.y * 0.0065
-						p1.lastInputTime = tick()
-					end
-				end)
 				local InputEndedConnection = UserInputService.InputEnded:connect(function(Input, _)
 					-- upvalues: p1 (upval), FFlagEnableNewAvatarViewportPropsModule (upval), SetScrollingEnabledFunction (upval)
 					if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
@@ -154,10 +141,21 @@ function AvatarViewport.render(p1)
 							SetScrollingEnabledFunction(true)
 						elseif SetScrollingEnabledFunction then
 							SetScrollingEnabledFunction(true)
+							
+							return
 						end
 					end
 				end)
-				table.insert(p1.connections, InputChangedConnection)
+				table.insert(p1.connections, (UserInputService.InputChanged:connect(function(Input, _)
+					-- upvalues: p1 (upval)
+					if Input.UserInputType == Enum.UserInputType.MouseMovement and p1.mouseOrTouchDown or Input.UserInputType == Enum.UserInputType.Touch then
+						local PositionDelta = Input.Position - p1.lastPosition
+						p1.lastPosition = Input.Position
+						p1.yRotation += PositionDelta.x * 0.0065
+						p1.xRotation += PositionDelta.y * 0.0065
+						p1.lastInputTime = tick()
+					end
+				end)))
 				table.insert(p1.connections, InputEndedConnection)
 			end
 		end
@@ -179,17 +177,17 @@ function AvatarViewport.handleSpin(p1)
 			else
 				Flag = false
 			end
-			local function returnToDefaultPosition(A: number, B: number): number
-				local Total = A % math.tau
+			local function _(p2: number, Amount: number): number
+				local Total = p2 % 6.283185307179586
 				
-				if Total > math.pi then
-					Total += B
+				if Total > 3.141592653589793 then
+					Total += Amount
 					
-					if Total > math.tau then
+					if Total > 6.283185307179586 then
 						return 0
 					end
 				else
-					Total -= B
+					Total -= Amount
 					
 					if Total < 0 then
 						return 0
@@ -197,38 +195,35 @@ function AvatarViewport.handleSpin(p1)
 				end
 				return Total
 			end
-			repeat
-				if Flag then
-					local XRotationRemainder = p1.xRotation % math.tau
-					local XRotation = nil
-					local NewXRotationRemainder = nil
-					repeat
-						if XRotationRemainder > math.pi then
-							NewXRotationRemainder = XRotationRemainder + 0.03490658503988659
-							
-							if NewXRotationRemainder > math.tau then
-								XRotation = 0
-								break
-							end
-						else
-							NewXRotationRemainder = XRotationRemainder - 0.03490658503988659
-							
-							if NewXRotationRemainder < 0 then
-								XRotation = 0
-								break
-							end
+			
+			if Flag then
+				local XRotationRemainder = p1.xRotation % 6.283185307179586
+				local XRotation = nil
+				local NewXRotationRemainder = nil
+				repeat
+					if XRotationRemainder > 3.141592653589793 then
+						NewXRotationRemainder = XRotationRemainder + 0.03490658503988659
+						
+						if NewXRotationRemainder > 6.283185307179586 then
+							XRotation = 0
+							break
 						end
-						XRotation = NewXRotationRemainder
-					until true
-					p1.xRotation = XRotation
-					p1.yRotation += 0.012217304763960306
-					break
-				else
-					if not p1.gamepadRotating then break end
-					p1.yRotation += p1.delta * p1.rotationDeltaY
-					p1.xRotation += p1.delta * p1.rotationDeltaX
-				end
-			until true
+					else
+						NewXRotationRemainder = XRotationRemainder - 0.03490658503988659
+						
+						if NewXRotationRemainder < 0 then
+							XRotation = 0
+							break
+						end
+					end
+					XRotation = NewXRotationRemainder
+				until true
+				p1.xRotation = XRotation
+				p1.yRotation += 0.012217304763960306
+			elseif p1.gamepadRotating then
+				p1.yRotation += p1.delta * p1.rotationDeltaY
+				p1.xRotation += p1.delta * p1.rotationDeltaX
+			end
 			p1:setRotation()
 			p1.delta = RunService.RenderStepped:wait()
 		end
@@ -267,8 +262,8 @@ function AvatarViewport:unbindActions()
 end
 
 function AvatarViewport.removeConnections(p2)
-	for _, Connection in pairs(p2.connections) do
-		Connection:disconnect()
+	for _, connection in pairs(p2.connections) do
+		connection:disconnect()
 	end
 end
 
@@ -293,9 +288,7 @@ end)(function(p3)
 	return RoactModule.createElement(InspectAndBuyContextModule.Consumer, {
 		render = function(Views)
 			-- upvalues: CryoModule (upval), p3 (copy), RoactModule (upval), AvatarViewport (upval)
-			local JoinResult = CryoModule.Dictionary.join(p3, { views = Views })
-			
-			return RoactModule.createElement(AvatarViewport, JoinResult)
+			return RoactModule.createElement(AvatarViewport, (CryoModule.Dictionary.join(p3, { views = Views })))
 		end
 	})
 end)

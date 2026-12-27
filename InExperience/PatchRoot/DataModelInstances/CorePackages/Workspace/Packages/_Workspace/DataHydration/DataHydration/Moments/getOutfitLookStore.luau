@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+﻿local CreateOutfitLookStoreModule = require(script.Parent.createOutfitLookStore)
 
-local SignalsModule = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
-local CreateOutfitLookStoreModule = require(script.Parent.createOutfitLookStore)
-
-return SignalsModule.createComputed(function(_)
+return require(script:FindFirstAncestor("DataHydration").Parent.Signals).createComputed(function(_)
 	-- upvalues: CreateOutfitLookStoreModule (copy)
 	return CreateOutfitLookStoreModule()
 end)

@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
+﻿local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
 local Parent = script.Parent.Parent
 local ThunkModule = require(Parent.Thunk)
 local NetworkModule = require(Parent.Services.Network)
 local CreateInspectAndBuyKeyMapperModule = require(Parent.createInspectAndBuyKeyMapper)
 local SendCounterModule = require(Parent.Thunks.SendCounter)
 local ConstantsModule = require(Parent.Constants)
-local List = { NetworkModule }
+local list = { NetworkModule }
 local GetPlayerModel = CreateInspectAndBuyKeyMapperModule("getPlayerModel")
 
 return function(p1, p2, Callback)
-	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), GetPlayerModel (copy), PerformFetch (copy), SendCounterModule (copy), ConstantsModule (copy)
-	return ThunkModule.new(script.Name, List, function(p3, p4)
+	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), GetPlayerModel (copy), PerformFetch (copy), SendCounterModule (copy), ConstantsModule (copy)
+	return ThunkModule.new(script.Name, list, function(p3, p4)
 		-- upvalues: NetworkModule (upval), GetPlayerModel (upval), p1 (copy), p2 (copy), PerformFetch (upval), Callback (copy), SendCounterModule (upval), ConstantsModule (upval)
 		local v1 = p4[NetworkModule]
 		

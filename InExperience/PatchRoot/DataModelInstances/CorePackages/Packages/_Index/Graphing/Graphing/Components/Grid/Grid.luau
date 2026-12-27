@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Graphing = script:FindFirstAncestor("Graphing")
+﻿local Graphing = script:FindFirstAncestor("Graphing")
 local Parent = Graphing.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -22,10 +19,10 @@ function Grid(p1)
 	local Values3 = if p1.YAxisMinor then GridUtilModule.getValues(TypesModule.AXIS_Y, p1.YAxisMinor, UseContextResult, Values1) else {}
 	local Elements = {}
 	
-	for _, Value in Values do
-		Elements[`X{Value}`] = ReactModule.createElement(GridLineModule, {
+	for _, value in Values do
+		Elements[`X{value}`] = ReactModule.createElement(GridLineModule, {
 			Orientation = "Vertical",
-			Position = Value,
+			Position = value,
 			Tag = p1.Tag,
 			Color3 = StyleUtilModule.GRID_COLOR3,
 			Thickness = StyleUtilModule.GRID_THICKNESS,

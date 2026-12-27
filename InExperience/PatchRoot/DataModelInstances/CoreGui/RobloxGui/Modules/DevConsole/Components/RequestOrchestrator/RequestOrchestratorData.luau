@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
-
-local function closeAttempt(p1) --[[ Line: 9 | Recovered 3 calls inlined by the compiler ]]
+﻿local function _(p1)
 	local Attempts = p1.attempts
 	local Attempt = Attempts and Attempts[#Attempts]
 	
@@ -10,7 +7,7 @@ local function closeAttempt(p1) --[[ Line: 9 | Recovered 3 calls inlined by the 
 	end
 end
 
-local Module = {
+local RequestOrchestratorDataModule = {
 	new = function()
 		return {
 			now = tick(),
@@ -35,30 +32,30 @@ local Module = {
 	end
 }
 
-function Module.observeTypes(p1, List)
-	-- upvalues: Module (copy)
-	local ObserveTypeResults = {}
+function RequestOrchestratorDataModule.observeTypes(p1, List)
+	-- upvalues: RequestOrchestratorDataModule (copy)
+	local List1 = {}
 	
-	for _, Value in ipairs(List) do
-		local ObserveTypeResult = Module.observeType(p1, Value)
+	for _, value in ipairs(List) do
+		local ObserveTypeResult = RequestOrchestratorDataModule.observeType(p1, value)
 		
 		if ObserveTypeResult then
-			table.insert(ObserveTypeResults, ObserveTypeResult)
+			table.insert(List1, ObserveTypeResult)
 		end
 	end
-	return ObserveTypeResults
+	return List1
 end
 
-function Module.batchesFor(p2, p3)
+function RequestOrchestratorDataModule.batchesFor(p2, p3)
 	if not p2.batchesByType[p3] then
 		p2.batchesByType[p3] = {}
 	end
 	return p2.batchesByType[p3]
 end
 
-function Module.registerBatch(p2, p3, p4)
-	-- upvalues: Module (copy)
-	Module.batchesFor(p2, p3)[tostring(p4.batchId)] = {
+function RequestOrchestratorDataModule.registerBatch(p2, p3, p4)
+	-- upvalues: RequestOrchestratorDataModule (copy)
+	RequestOrchestratorDataModule.batchesFor(p2, p3)[tostring(p4.batchId)] = {
 		state = "pending",
 		sentTime = nil,
 		settleTime = nil,
@@ -67,9 +64,9 @@ function Module.registerBatch(p2, p3, p4)
 	}
 end
 
-function Module.openSendAttempt(p2, p3, p4)
-	-- upvalues: Module (copy)
-	local BatchesForResult = Module.batchesFor(p2, p3)
+function RequestOrchestratorDataModule.openSendAttempt(p2, p3, p4)
+	-- upvalues: RequestOrchestratorDataModule (copy)
+	local BatchesForResult = RequestOrchestratorDataModule.batchesFor(p2, p3)
 	local Text = tostring(p4.batchId)
 	local BatchesForResultEntry = BatchesForResult[Text]
 	
@@ -85,29 +82,37 @@ function Module.openSendAttempt(p2, p3, p4)
 	BatchesForResultEntry.operationCount = p4.operationCount or 0
 end
 
-function Module.settleBatch(p2, p3, p4)
-	-- upvalues: closeAttempt (copy)
+function RequestOrchestratorDataModule.settleBatch(p2, p3, p4)
 	local BatchesByTypeEntry = p2.batchesByType[p3]
 	
 	if not BatchesByTypeEntry then return end
 	local BatchesByTypeEntry1 = BatchesByTypeEntry[tostring(p4.batchId)]
 	
 	if not BatchesByTypeEntry1 then return end
-	closeAttempt(BatchesByTypeEntry1)
+	local Attempts = BatchesByTypeEntry1.attempts
+	local Attempt = Attempts and Attempts[#Attempts]
+	
+	if Attempt and not Attempt.finish then
+		Attempt.finish = tick()
+	end
 	BatchesByTypeEntry1.settleTime = tick()
 	BatchesByTypeEntry1.state = if p4.success then "success" else "failure"
 	BatchesByTypeEntry1.httpStatus = p4.httpStatus
 end
 
-function Module.reclassifyOnRetry(p2, p3, p4)
-	-- upvalues: closeAttempt (copy)
+function RequestOrchestratorDataModule.reclassifyOnRetry(p2, p3, p4)
 	local BatchesByTypeEntry = p2.batchesByType[p3]
 	
 	if not BatchesByTypeEntry then return end
 	local BatchesByTypeEntry1 = BatchesByTypeEntry[tostring(p4.batchId)]
 	
 	if not BatchesByTypeEntry1 then return end
-	closeAttempt(BatchesByTypeEntry1)
+	local Attempts = BatchesByTypeEntry1.attempts
+	local Attempt = Attempts and Attempts[#Attempts]
+	
+	if Attempt and not Attempt.finish then
+		Attempt.finish = tick()
+	end
 	if BatchesByTypeEntry1.state == "pending" and not BatchesByTypeEntry1.sentTime then
 		local BatchesByTypeEntry2 = BatchesByTypeEntry[tostring(p4.batchId - 1)]
 		
@@ -119,21 +124,25 @@ function Module.reclassifyOnRetry(p2, p3, p4)
 	BatchesByTypeEntry1.attemptNumber = p4.attemptNumber
 end
 
-function Module.markExhausted(p2, p3, p4)
-	-- upvalues: closeAttempt (copy)
+function RequestOrchestratorDataModule.markExhausted(p2, p3, p4)
 	local BatchesByTypeEntry = p2.batchesByType[p3]
 	
 	if not BatchesByTypeEntry then return end
 	local BatchesByTypeEntry1 = BatchesByTypeEntry[tostring(p4.batchId)]
 	
 	if BatchesByTypeEntry1 then
-		closeAttempt(BatchesByTypeEntry1)
+		local Attempts = BatchesByTypeEntry1.attempts
+		local Attempt = Attempts and Attempts[#Attempts]
+		
+		if Attempt and not Attempt.finish then
+			Attempt.finish = tick()
+		end
 		BatchesByTypeEntry1.state = "exhausted"
 		BatchesByTypeEntry1.settleTime = tick()
 	end
 end
 
-function Module.trackQueueOnCreated(p2, p3, p4)
+function RequestOrchestratorDataModule.trackQueueOnCreated(p2, p3, p4)
 	if p4.maxBatchSize then
 		p2.observedMaxByType[p3] = p4.maxBatchSize
 	end
@@ -141,6 +150,8 @@ function Module.trackQueueOnCreated(p2, p3, p4)
 	
 	if Queue then
 		Queue.batchId = p4.batchId
+		
+		return
 	else
 		p2.queues[p3] = {
 			batchId = p4.batchId,
@@ -151,7 +162,7 @@ function Module.trackQueueOnCreated(p2, p3, p4)
 	end
 end
 
-function Module.drainQueueOnSent(p2, p3, p4)
+function RequestOrchestratorDataModule.drainQueueOnSent(p2, p3, p4)
 	local Queue = p2.queues[p3]
 	local OperationCount = p4.operationCount or (Queue and #Queue.retryOps + #Queue.ops or 0)
 	p2.lastBatchSizeByType[p3] = OperationCount
@@ -171,7 +182,7 @@ function Module.drainQueueOnSent(p2, p3, p4)
 	end
 end
 
-function Module.requeueRetryOps(p5, p6, p7)
+function RequestOrchestratorDataModule.requeueRetryOps(p5, p6, p7)
 	local Queue = p5.queues[p6]
 	
 	if not Queue then
@@ -183,15 +194,14 @@ function Module.requeueRetryOps(p5, p6, p7)
 		}
 		p5.queues[p6] = Queue
 	end
-	local LastBatchSizeByTypeEntry = p5.lastBatchSizeByType[p6] or (p7.operationCount or 0)
 	Queue.retryOps = {}
 	
-	for i = 1, LastBatchSizeByTypeEntry do
+	for i = 1, p5.lastBatchSizeByType[p6] or (p7.operationCount or 0) do
 		table.insert(Queue.retryOps, "retry-" .. i)
 	end
 end
 
-function Module.clearQueueOnExhausted(p8, p9)
+function RequestOrchestratorDataModule.clearQueueOnExhausted(p8, p9)
 	local Queue = p8.queues[p9]
 	
 	if Queue then
@@ -203,7 +213,7 @@ function Module.clearQueueOnExhausted(p8, p9)
 	end
 end
 
-function Module.enqueueOperation(p8, p9, p10)
+function RequestOrchestratorDataModule.enqueueOperation(p8, p9, p10)
 	local Queue = p8.queues[p9]
 	
 	if not Queue then
@@ -218,7 +228,7 @@ function Module.enqueueOperation(p8, p9, p10)
 	table.insert(Queue.ops, p10.message or "?")
 end
 
-function Module.recordCacheItemAdded(p8, p9, p10)
+function RequestOrchestratorDataModule.recordCacheItemAdded(p8, p9, p10)
 	local CacheByTypeEntry = p8.cacheByType[p9]
 	
 	if not CacheByTypeEntry then
@@ -227,8 +237,8 @@ function Module.recordCacheItemAdded(p8, p9, p10)
 	end
 	local Message = p10.message or ""
 	
-	for _, Item in ipairs(CacheByTypeEntry.items) do
-		if Item.key == Message then return end
+	for _, item in ipairs(CacheByTypeEntry.items) do
+		if item.key == Message then return end
 	end
 	table.insert(CacheByTypeEntry.items, { lastHitTime = nil, key = Message })
 	
@@ -237,7 +247,7 @@ function Module.recordCacheItemAdded(p8, p9, p10)
 	end
 end
 
-function Module.recordCacheHit(p11, p12, p13)
+function RequestOrchestratorDataModule.recordCacheHit(p11, p12, p13)
 	local CacheByTypeEntry = p11.cacheByType[p12]
 	
 	if not CacheByTypeEntry then
@@ -260,17 +270,17 @@ function Module.recordCacheHit(p11, p12, p13)
 	end
 end
 
-function Module.advanceTime(p14)
+function RequestOrchestratorDataModule.advanceTime(p14)
 	p14.now = tick()
 	local NowDelta = p14.now - 30
 	
-	for _, Value in pairs(p14.batchesByType) do
-		for i, Value1 in pairs(Value) do
-			if Value1.settleTime and Value1.settleTime < NowDelta then
-				Value[i] = nil
+	for _, value in pairs(p14.batchesByType) do
+		for i, value1 in pairs(value) do
+			if value1.settleTime and value1.settleTime < NowDelta then
+				value[i] = nil
 			end
 		end
 	end
 end
 
-return Module
+return RequestOrchestratorDataModule

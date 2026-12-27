@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local UserInputService = game:GetService("UserInputService")
-local Set = {
+local config = {
 	[Enum.Platform.XBoxOne] = true,
 	[Enum.Platform.XBox360] = true,
 	[Enum.Platform.WiiU] = true,
@@ -17,7 +14,7 @@ local Flag = false
 local NewResult = require(script.Parent.Parent.AppCommonLib).Signal.new()
 local ScreenGui = nil
 local ScreenGui1 = nil
-local Config = { left = 0, top = 0, right = 0, bottom = 0 }
+local config1 = { left = 0, top = 0, right = 0, bottom = 0 }
 
 function diffInsets(p1, p2): boolean
 	return p1.top ~= p2.top or (p1.bottom ~= p2.bottom or p1.left ~= p2.left) or p1.right ~= p2.right
@@ -26,11 +23,11 @@ end
 local DeferredThread = nil
 
 function handleSizeChange()
-	-- upvalues: Config (ref), DeferredThread (ref), NewResult (copy)
+	-- upvalues: config1 (ref), DeferredThread (ref), NewResult (copy)
 	local HardwareSafeAreaInsets = getHardwareSafeAreaInsets()
 	
-	if diffInsets(HardwareSafeAreaInsets, Config) then
-		Config = HardwareSafeAreaInsets
+	if diffInsets(HardwareSafeAreaInsets, config1) then
+		config1 = HardwareSafeAreaInsets
 		
 		if DeferredThread then
 			task.cancel(DeferredThread)
@@ -67,14 +64,14 @@ function init()
 end
 
 function getHardwareSafeAreaInsets()
-	-- upvalues: ScreenGui (ref), ScreenGui1 (ref), Set (copy), UserInputService (copy)
+	-- upvalues: ScreenGui (ref), ScreenGui1 (ref), config (copy), UserInputService (copy)
 	local AbsolutePosition = ScreenGui.AbsolutePosition
 	local AbsoluteSize: number = ScreenGui.AbsoluteSize
 	local AbsolutePosition1 = ScreenGui1.AbsolutePosition
 	local AbsolutePositionDelta = AbsolutePosition1 - AbsolutePosition
 	local AbsolutePositionDelta1 = AbsolutePosition + ScreenGui.AbsoluteSize - (AbsolutePosition1 + ScreenGui1.AbsoluteSize)
 	
-	if Set[UserInputService:GetPlatform()] then
+	if config[UserInputService:GetPlatform()] then
 		local ScaledAbsoluteSize = AbsoluteSize * 0.05
 		AbsolutePositionDelta += ScaledAbsoluteSize
 		AbsolutePositionDelta1 += ScaledAbsoluteSize
@@ -95,10 +92,10 @@ return {
 		return NewResult:connect(p1)
 	end,
 	deviceInsets = function()
-		-- upvalues: Config (ref)
+		-- upvalues: config1 (ref)
 		init()
 		
-		return Config
+		return config1
 	end,
 	diffInsets = diffInsets,
 	hasExtraPlatformInset = function(): boolean

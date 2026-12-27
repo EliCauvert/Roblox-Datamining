@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local ReactModule = require(Parent.React)
-local NavigationModule = require(Parent.Navigation)
 local RoactAppExperimentModule = require(Parent.RoactAppExperiment)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UnseenRequestsStore = require(Parent.DataHydration.FriendsRequests).UnseenRequestsStore
-local UseNavigationFocusFunction = NavigationModule.useNavigationFocus
+local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
 local UseSocialCarouselAnalyticsModule = require(SocialCarousel.Analytics.useSocialCarouselAnalytics)
 local GetBadgeAnalyticsFieldsModule = require(SocialCarousel.Analytics.getBadgeAnalyticsFields)
 local FStringNewFriendRequestsBadgeLayer = require(Parent.SharedFlags).FStringNewFriendRequestsBadgeLayer
@@ -52,6 +48,8 @@ return function(AbsolutePosition)
 			})
 			UseRefResult.current = UseSignalStateResult1
 			UseRefResult1.current = BadgeAnalyticsFieldsModule.badgeShown
+			
+			return
 		end
 	end, {
 		AbsolutePosition, UseNavigationFocusResult, UseSignalStateResult1,

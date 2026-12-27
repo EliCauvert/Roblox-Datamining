@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
-local Parent = FriendsLanding.Parent
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local DependenciesModule = require(FriendsLanding.dependencies)
 local EnumScreensModule = require(FriendsLanding.EnumScreens)
-local AppPage = require(Parent.RobloxAppEnums).AppPage
+local AppPage = require(FriendsLanding.Parent.RobloxAppEnums).AppPage
 local Llama = DependenciesModule.llama
 local Tutils = DependenciesModule.tutils
 local ButtonClickEventsModule = require(script.Parent.ButtonClickEvents)
@@ -13,57 +9,59 @@ local ImpressionEventsModule = require(script.Parent.ImpressionEvents)
 local NavigatedFromPagesEnumModule = require(script.Parent.NavigatedFromPagesEnum)
 local ShowMoreSectionTypeEnumModule = require(FriendsLanding.Enums.ShowMoreSectionTypeEnum)
 local LoggerModule = require(script.Parent.Logger)
-local Module = {}
-Module.__index = Module
-Module.DiagCounters = {
+local FriendsLandingAnalyticsModule = {}
+FriendsLandingAnalyticsModule.__index = FriendsLandingAnalyticsModule
+FriendsLandingAnalyticsModule.DiagCounters = {
 	UserLoadedPage = game:DefineFastString("FriendsLandingUserLoadedPageCounter", "FriendsLandingUserLoadedPage"),
 	ShowMoreButtonPressedFriends = game:DefineFastString("ShowMoreButtonPressedFriends", "ShowMoreButtonPressedFriends"),
 	ShowMoreButtonPressedFriendRequests = game:DefineFastString("ShowMoreButtonPressedFriendRequests", "ShowMoreButtonPressedFriendRequests")
 }
-Module.Navigation = {
+FriendsLandingAnalyticsModule.Navigation = {
 	[EnumScreensModule.AddFriends] = game:DefineFastString("FriendsLandingNavigationAddFriendsCounter", "FriendsLandingNavigationAddFriends"),
 	[EnumScreensModule.ViewUserProfile] = game:DefineFastString("FriendsLandingNavigationViewUserProfileCounter", "FriendsLandingNavigationViewUserProfile"),
 	[EnumScreensModule.GameDetailsPeekView] = game:DefineFastString("FriendsLandingNavigationGameDetailsPeekViewCounter", "FriendsLandingNavigationGameDetailsPeekView"),
 	[EnumScreensModule.SearchFriends] = game:DefineFastString("FriendsLandingSearchFriendsCounter", "FriendsLandingSearchFriends")
 }
-Module.Navigation[AppPage.Home] = game:DefineFastString("AddFriendsHomeEntryCounter", "AddFriendsHomeEntry")
-Module.Navigation.ViewUserProfileAddFriends = game:DefineFastString("FriendsLandingViewUserProfileAddFriendsCounter", "FriendsLandingViewUserProfileAddFriends")
-Module.Navigation.ConnectWithFriends = game:DefineFastString("AddFriendsConnectWithFriendsCounter", "AddFriendsConnectWithFriends")
-Module.DiagStats = {
+FriendsLandingAnalyticsModule.Navigation[AppPage.Home] = game:DefineFastString("AddFriendsHomeEntryCounter", "AddFriendsHomeEntry")
+FriendsLandingAnalyticsModule.Navigation.ViewUserProfileAddFriends = game:DefineFastString("FriendsLandingViewUserProfileAddFriendsCounter", "FriendsLandingViewUserProfileAddFriends")
+FriendsLandingAnalyticsModule.Navigation.ConnectWithFriends = game:DefineFastString("AddFriendsConnectWithFriendsCounter", "AddFriendsConnectWithFriends")
+FriendsLandingAnalyticsModule.DiagStats = {
 	LoadingPageTime = game:DefineFastString("FriendsLandingLoadingPageTimeStats", "FriendsLandingLoadingPageTime"),
 	MountingPageTime = game:DefineFastString("FriendsLandingMountingPageTimeStats", "FriendsLandingMountingPageTime")
 }
-Module.BASE_CONTEXT = "friendsLanding"
+FriendsLandingAnalyticsModule.BASE_CONTEXT = "friendsLanding"
 
-function Module.new(p1, LocalUserId, _getLoadingTimeInfo)
-	-- upvalues: Module (copy)
+function FriendsLandingAnalyticsModule.new(p1, LocalUserId, _getLoadingTimeInfo)
+	-- upvalues: FriendsLandingAnalyticsModule (copy)
 	assert(LocalUserId, "FriendsLanding must be passed the ID of the local user")
-	local Data = {
+	local config = {
 		_diagImpl = p1.Diag,
 		_eventStreamImpl = p1.EventStream,
 		localUserId = LocalUserId,
 		_getLoadingTimeInfo = _getLoadingTimeInfo,
 		_reportedPagePerformanceOnce = {}
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, FriendsLandingAnalyticsModule)
 	
-	return Data
+	return config
 end
 
-function Module:navigate(p1)
-	-- upvalues: LoggerModule (copy), Module (copy)
+function FriendsLandingAnalyticsModule:navigate(p1)
+	-- upvalues: LoggerModule (copy), FriendsLandingAnalyticsModule (copy)
 	LoggerModule:info("navigate to {}", p1)
-	local NavigationEntry = Module.Navigation[p1]
+	local NavigationEntry = FriendsLandingAnalyticsModule.Navigation[p1]
 	
 	if NavigationEntry then
 		self._diagImpl:reportCounter(NavigationEntry, 1)
+		
+		return
 	else
 		LoggerModule:error("Error from navigate: Invalid destination '{}'", p1)
 	end
 end
 
-function Module:buttonClick(LoadMoreUsers, p1)
-	-- upvalues: ButtonClickEventsModule (copy), LoggerModule (copy), Llama (copy), ShowMoreSectionTypeEnumModule (copy), Module (copy)
+function FriendsLandingAnalyticsModule:buttonClick(LoadMoreUsers, p1)
+	-- upvalues: ButtonClickEventsModule (copy), LoggerModule (copy), Llama (copy), ShowMoreSectionTypeEnumModule (copy), FriendsLandingAnalyticsModule (copy)
 	assert(ButtonClickEventsModule.isEnumValue(LoadMoreUsers), "invalid button name used")
 	LoggerModule:info("eventName: buttonClick btn: {}{}", LoadMoreUsers, self:_toStringAdditionalArgs(p1))
 	local ContextOverride = if p1 and p1.contextOverride then p1.contextOverride else self.BASE_CONTEXT
@@ -77,9 +75,9 @@ function Module:buttonClick(LoadMoreUsers, p1)
 	
 	if LoadMoreUsers == ButtonClickEventsModule.LoadMoreUsers then
 		if JoinResult.sectionType == ShowMoreSectionTypeEnumModule.FriendRequests then
-			ShowMoreButtonPressedFriendRequests = Module.DiagCounters.ShowMoreButtonPressedFriendRequests
+			ShowMoreButtonPressedFriendRequests = FriendsLandingAnalyticsModule.DiagCounters.ShowMoreButtonPressedFriendRequests
 		elseif JoinResult.sectionType == ShowMoreSectionTypeEnumModule.Friends then
-			ShowMoreButtonPressedFriendRequests = Module.DiagCounters.ShowMoreButtonPressedFriends
+			ShowMoreButtonPressedFriendRequests = FriendsLandingAnalyticsModule.DiagCounters.ShowMoreButtonPressedFriends
 		end
 	end
 	if ShowMoreButtonPressedFriendRequests then
@@ -87,7 +85,7 @@ function Module:buttonClick(LoadMoreUsers, p1)
 	end
 end
 
-function Module:_toStringAdditionalArgs(p1)
+function FriendsLandingAnalyticsModule:_toStringAdditionalArgs(p1)
 	-- upvalues: Tutils (copy)
 	if p1 then
 		local Replaced, _ = string.gsub(" args: " .. Tutils.toString(p1), "%s+", " ")
@@ -98,41 +96,43 @@ function Module:_toStringAdditionalArgs(p1)
 	end
 end
 
-function Module:pageLoaded()
-	-- upvalues: LoggerModule (copy), Module (copy)
+function FriendsLandingAnalyticsModule:pageLoaded()
+	-- upvalues: LoggerModule (copy), FriendsLandingAnalyticsModule (copy)
 	LoggerModule:info("pageLoaded")
-	self._diagImpl:reportCounter(Module.DiagCounters.UserLoadedPage, 1)
+	self._diagImpl:reportCounter(FriendsLandingAnalyticsModule.DiagCounters.UserLoadedPage, 1)
 end
 
-function Module:pageLoadedWithArgs(p1, p2)
+function FriendsLandingAnalyticsModule:pageLoadedWithArgs(p1, p2)
 	self._eventStreamImpl:setRBXEventStream(p1 or self.BASE_CONTEXT, "luaPageLoad", p2)
 end
 
-function Module:_pagePerformanceReport(LoadingPageTime, p1, p2)
+function FriendsLandingAnalyticsModule:_pagePerformanceReport(LoadingPageTime, p1, p2)
 	-- upvalues: NavigatedFromPagesEnumModule (copy), LoggerModule (copy)
-	local p3 = p2 or os.clock()
+	local P17 = p2 or os.clock()
 	local LoadingTimeInfo = self._getLoadingTimeInfo and self._getLoadingTimeInfo() or {}
 	local StartPage = LoadingTimeInfo.startPage
 	local StartTime = LoadingTimeInfo.startTime
 	
 	if NavigatedFromPagesEnumModule.fromRawValue(StartPage) and type(StartTime) == "number" then
-		local ScaledP = (p3 - StartTime) * 1000
+		local ScaledP = (P17 - StartTime) * 1000
 		local RawValueResult = NavigatedFromPagesEnumModule[StartPage].rawValue()
 		local Text = LoadingPageTime .. "_" .. RawValueResult
-		local Data = {
+		local config = {
 			startPage = RawValueResult,
 			loadingTime = ScaledP,
 			uid = self.localUserId
 		}
 		LoggerModule:info("pageLoaded in " .. ScaledP .. "ms")
 		self._diagImpl:reportStats(Text, ScaledP)
-		self._eventStreamImpl:setRBXEventStream(self.BASE_CONTEXT, p1, Data)
+		self._eventStreamImpl:setRBXEventStream(self.BASE_CONTEXT, p1, config)
+		
+		return
 	else
 		LoggerModule:warning("Cannot report loading time: incorrect startPage or startTime")
 	end
 end
 
-function Module:_reportPagePerformanceOnceCheck(p1): boolean
+function FriendsLandingAnalyticsModule:_reportPagePerformanceOnceCheck(p1): boolean
 	if self._reportedPagePerformanceOnce[p1] then
 		return true
 	else
@@ -142,23 +142,27 @@ function Module:_reportPagePerformanceOnceCheck(p1): boolean
 	end
 end
 
-function Module:pageMountingTimeReport(p1)
-	-- upvalues: Module (copy)
+function FriendsLandingAnalyticsModule:pageMountingTimeReport(p1)
+	-- upvalues: FriendsLandingAnalyticsModule (copy)
 	if not self:_reportPagePerformanceOnceCheck("pageMountingTime") then
-		self:_pagePerformanceReport(Module.DiagStats.MountingPageTime, "pageMountingTime", p1)
+		self:_pagePerformanceReport(FriendsLandingAnalyticsModule.DiagStats.MountingPageTime, "pageMountingTime", p1)
+		
+		return
 	end
 end
 
-function Module:pageLoadingTimeReport(p1)
-	-- upvalues: Module (copy)
+function FriendsLandingAnalyticsModule:pageLoadingTimeReport(p1)
+	-- upvalues: FriendsLandingAnalyticsModule (copy)
 	if not self:_reportPagePerformanceOnceCheck("pageLoadingTime") then
-		self:_pagePerformanceReport(Module.DiagStats.LoadingPageTime, "pageLoadingTime", p1)
+		self:_pagePerformanceReport(FriendsLandingAnalyticsModule.DiagStats.LoadingPageTime, "pageLoadingTime", p1)
+		
+		return
 	end
 end
 
-function Module:reportAddFriendsEntrypoint(Home, p1)
-	-- upvalues: Module (copy), AppPage (copy)
-	assert(Module.Navigation[Home] ~= nil, "invalid screen")
+function FriendsLandingAnalyticsModule:reportAddFriendsEntrypoint(Home, p1)
+	-- upvalues: FriendsLandingAnalyticsModule (copy), AppPage (copy)
+	assert(FriendsLandingAnalyticsModule.Navigation[Home] ~= nil, "invalid screen")
 	
 	if Home == AppPage.Home then
 		self._eventStreamImpl:setRBXEventStream("addUniversalFriends", "buttonClick", {
@@ -167,14 +171,14 @@ function Module:reportAddFriendsEntrypoint(Home, p1)
 			showContactImporterModal = if p1 then p1.showContactImporterModal else nil
 		})
 	end
-	self._diagImpl:reportCounter(Module.Navigation[Home], 1)
+	self._diagImpl:reportCounter(FriendsLandingAnalyticsModule.Navigation[Home], 1)
 end
 
-function Module:impressionEvent(p1, p2)
+function FriendsLandingAnalyticsModule:impressionEvent(p1, p2)
 	-- upvalues: ImpressionEventsModule (copy)
 	assert(ImpressionEventsModule.isEnumValue(p1), "invalid impression name used")
 	self._eventStreamImpl:setRBXEventStream("addUniversalFriends", p1:rawValue(), p2)
 	self._diagImpl:reportCounter(p1:rawValue(), 1)
 end
 
-return Module
+return FriendsLandingAnalyticsModule

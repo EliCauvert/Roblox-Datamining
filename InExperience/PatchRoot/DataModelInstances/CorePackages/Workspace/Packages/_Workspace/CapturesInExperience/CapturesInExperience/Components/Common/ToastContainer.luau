@@ -1,23 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local DashModule = require(Parent1.Dash)
-local FoundationModule = require(Parent1.Foundation)
-local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
 local RoactUtilsModule = require(Parent1.RoactUtils)
 local SocialStopwatchModule = require(Parent1.SocialStopwatch)
 local UIBloxModule = require(Parent1.UIBlox)
-local IconName = FoundationModule.Enums.IconName
+local IconName = require(Parent1.Foundation).Enums.IconName
 local Images = UIBloxModule.App.ImageSet.Images
 local Toast = UIBloxModule.App.Dialog.Toast
 local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local CapturesToastTypeModule = require(Parent.Enums.CapturesToastType)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
@@ -42,7 +37,7 @@ local FFlagCapturesCarouselMomentsButtonModule = require(Parent.Flags.FFlagCaptu
 local Captures = require(Parent1.MomentsCommon).Analytics.FunnelEventNames.CreationIntentSource.Captures
 local IsPlatformMatch: boolean = UserInputService:GetPlatform() == Enum.Platform.Windows or UserInputService:GetPlatform() == Enum.Platform.OSX
 
-local function isVideoCapture(p1): boolean --[[ Line: 90 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: FFlagCapturesInExpMomentsToastDownloadButtonModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy)
 	if p1 then
 		local CaptureInfo = p1.captureInfo
@@ -53,16 +48,25 @@ local function isVideoCapture(p1): boolean --[[ Line: 90 | Recovered 2 calls inl
 	end
 end
 
-local Map = {
+local config = {
 	[CapturesToastTypeModule.CaptureSavedToDevice] = {
 		toastTitleKey = "captureSavedToDevice",
 		iconImage = Images["icons/status/success"],
 		onActivated = if IsPlatformMatch then function(p1, _, p2)
-			-- upvalues: EventNamesModule (copy), FFlagCapturesInExpMomentsToastDownloadButtonModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), isVideoCapture (copy)
+			-- upvalues: EventNamesModule (copy), FFlagCapturesInExpMomentsToastDownloadButtonModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy)
 			p1.fireEvent(EventNamesModule.CapturesSavedToDeviceToastOpenButtonActivated)
-			local IsVideoCapture: boolean = isVideoCapture(p2)
-			if IsVideoCapture then
+			local IsCaptureTypeMatch = nil
+			
+			if p2 then
+				local CaptureInfo = p2.captureInfo
+				IsCaptureTypeMatch = if CaptureInfo then if FFlagCapturesInExpMomentsToastDownloadButtonModule and typeof(CaptureInfo) ~= "table" then CaptureInfo.CaptureType == Enum.CaptureType.Video elseif FFlagEnableCapturesGalleryRetrievalCoreScriptModule then CaptureInfo.CaptureType == Enum.CaptureType.Video else CaptureInfo.type == CaptureTypeModule.Video else false
+			else
+				IsCaptureTypeMatch = false
+			end
+			if IsCaptureTypeMatch then
 				game:OpenVideosFolder()
+				
+				return
 			else
 				game:OpenScreenshotsFolder()
 			end
@@ -75,10 +79,17 @@ local Map = {
 		toastTitleKey = "captureSaved",
 		iconImage = Images["icons/controls/screenshot"],
 		onActivated = function(p1, Callback: (any) -> (), p2)
-			-- upvalues: EventNamesModule (copy), FFlagCapturesInExpMomentsToastDownloadButtonModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), SocialStopwatchModule (copy), ShareCaptureModule (copy), ExternalShareSourceTypeModule (copy), isVideoCapture (copy)
+			-- upvalues: EventNamesModule (copy), FFlagCapturesInExpMomentsToastDownloadButtonModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), SocialStopwatchModule (copy), ShareCaptureModule (copy), ExternalShareSourceTypeModule (copy)
 			p1.fireEvent(EventNamesModule.CapturesShareToastButtonActivated)
-			local IsVideoCapture: boolean = isVideoCapture(p2)
-			if IsVideoCapture then
+			local IsCaptureTypeMatch = nil
+			
+			if p2 then
+				local CaptureInfo = p2.captureInfo
+				IsCaptureTypeMatch = if CaptureInfo then if FFlagCapturesInExpMomentsToastDownloadButtonModule and typeof(CaptureInfo) ~= "table" then CaptureInfo.CaptureType == Enum.CaptureType.Video elseif FFlagEnableCapturesGalleryRetrievalCoreScriptModule then CaptureInfo.CaptureType == Enum.CaptureType.Video else CaptureInfo.type == CaptureTypeModule.Video else false
+			else
+				IsCaptureTypeMatch = false
+			end
+			if IsCaptureTypeMatch then
 				p1.fireEvent(EventNamesModule.CapturesVideoShareToastButtonActivated)
 			end
 			if p2 and p2.captureInfo then
@@ -147,8 +158,8 @@ local Map = {
 	}
 }
 
-local function v38(p1)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), ReactModule (copy), CapturesToastTypeModule (copy), Map (copy), ToastVanishedModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), DashModule (copy), FFlagCapturesOmitToastContentDurationModule (copy), GetMomentsCapabilitiesFunction (copy), FFlagCreateMomentsToastModule (copy), FFlagCapturesInExpMomentsToastShareButtonModule (copy), IconName (copy), SocialStopwatchModule (copy), ShareCaptureModule (copy), ExternalShareSourceTypeModule (copy), EventNamesModule (copy), ToastControllerModule (copy), HttpService (copy), StartMomentsCreationFlowModule (copy), FFlagCapturesCarouselMomentsButtonModule (copy), Captures (copy), FFlagCapturesInExpMomentsToastDownloadButtonModule (copy), GetSaveToStoragePermissionModule (copy), Toast (copy)
+local function v36(p1)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), ReactModule (copy), CapturesToastTypeModule (copy), config (copy), ToastVanishedModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), DashModule (copy), FFlagCapturesOmitToastContentDurationModule (copy), GetMomentsCapabilitiesFunction (copy), FFlagCreateMomentsToastModule (copy), FFlagCapturesInExpMomentsToastShareButtonModule (copy), IconName (copy), SocialStopwatchModule (copy), ShareCaptureModule (copy), ExternalShareSourceTypeModule (copy), EventNamesModule (copy), ToastControllerModule (copy), HttpService (copy), StartMomentsCreationFlowModule (copy), FFlagCapturesCarouselMomentsButtonModule (copy), Captures (copy), FFlagCapturesInExpMomentsToastDownloadButtonModule (copy), GetSaveToStoragePermissionModule (copy), Toast (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -190,52 +201,40 @@ local function v38(p1)
 		return if p2 then UseLocalizationResult[p2] else nil
 	end)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseSelectorResult (copy), CapturesToastTypeModule (upval), Map (upval), UseDispatchResult (copy), ToastVanishedModule (upval), UseAnalyticsModuleResult (copy), UseSelectorResult1 (copy), ConstantsModule (upval), UseResult (copy), FFlagBuildExperienceInGameCaptureToChat (upval), DashModule (upval)
+		-- upvalues: UseSelectorResult (copy), CapturesToastTypeModule (upval), config (upval), UseDispatchResult (copy), ToastVanishedModule (upval), UseAnalyticsModuleResult (copy), UseSelectorResult1 (copy), ConstantsModule (upval), UseResult (copy), FFlagBuildExperienceInGameCaptureToChat (upval), DashModule (upval)
 		if UseSelectorResult == CapturesToastTypeModule.None then
 			return nil
-		end
-		local Entry = Map[UseSelectorResult]
-		
-		local function OnDismissed()
-			-- upvalues: UseSelectorResult (copy), UseSelectorResult (upval), UseDispatchResult (upval), ToastVanishedModule (upval)
-			if UseSelectorResult == UseSelectorResult then
-				UseDispatchResult(ToastVanishedModule())
-			end
-		end
-		
-		local OnActivated = if Entry.onActivated then function()
-			-- upvalues: Entry (copy), UseAnalyticsModuleResult (upval), UseDispatchResult (upval), UseSelectorResult1 (upval), UseSelectorResult (copy), UseSelectorResult (upval), ToastVanishedModule (upval)
-			Entry.onActivated(UseAnalyticsModuleResult, UseDispatchResult, UseSelectorResult1)
+		else
+			local Entry = config[UseSelectorResult]
 			
-			if UseSelectorResult == UseSelectorResult then
-				UseDispatchResult(ToastVanishedModule())
-			end
-		end else nil
-		local Duration = Entry.duration or ConstantsModule.ToastDuration
-		local UseResultResult = UseResult(Entry.toastCTAKey)
-		
-		if FFlagBuildExperienceInGameCaptureToChat and UseSelectorResult1 and UseSelectorResult1.toastAction then
-			UseResultResult = UseSelectorResult1.toastAction.text
+			return DashModule.join(Entry, {
+				buttonText = if FFlagBuildExperienceInGameCaptureToChat and UseSelectorResult1 and UseSelectorResult1.toastAction then UseSelectorResult1.toastAction.text else UseResult(Entry.toastCTAKey),
+				duration = Entry.duration or ConstantsModule.ToastDuration,
+				onActivated = if Entry.onActivated then function()
+					-- upvalues: Entry (copy), UseAnalyticsModuleResult (upval), UseDispatchResult (upval), UseSelectorResult1 (upval), UseSelectorResult (copy), UseSelectorResult (upval), ToastVanishedModule (upval)
+					Entry.onActivated(UseAnalyticsModuleResult, UseDispatchResult, UseSelectorResult1)
+					
+					if UseSelectorResult == UseSelectorResult then
+						UseDispatchResult(ToastVanishedModule())
+					end
+				end else nil,
+				onDismissed = function()
+					-- upvalues: UseSelectorResult (copy), UseSelectorResult (upval), UseDispatchResult (upval), ToastVanishedModule (upval)
+					if UseSelectorResult == UseSelectorResult then
+						UseDispatchResult(ToastVanishedModule())
+					end
+				end,
+				toastCTAKey = DashModule.None,
+				toastSubtitle = UseResult(Entry.toastSubtitleKey),
+				toastSubtitleKey = DashModule.None,
+				toastTitle = UseResult(Entry.toastTitleKey),
+				toastTitleKey = DashModule.None
+			})
 		end
-		return DashModule.join(Entry, {
-			buttonText = UseResultResult,
-			duration = Duration,
-			onActivated = OnActivated,
-			onDismissed = OnDismissed,
-			toastCTAKey = DashModule.None,
-			toastSubtitle = UseResult(Entry.toastSubtitleKey),
-			toastSubtitleKey = DashModule.None,
-			toastTitle = UseResult(Entry.toastTitleKey),
-			toastTitleKey = DashModule.None
-		})
 	end, { UseSelectorResult, UseSelectorResult1 })
 	local UseMemoResult1 = if FFlagCapturesOmitToastContentDurationModule then ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult (copy), DashModule (upval)
-		if UseMemoResult == nil then
-			return nil
-		else
-			return DashModule.join(UseMemoResult, { duration = DashModule.None })
-		end
+		return if UseMemoResult == nil then nil else DashModule.join(UseMemoResult, { duration = DashModule.None })
 	end, { UseMemoResult }) else nil
 	
 	if not UseMemoResult then
@@ -251,7 +250,7 @@ local function v38(p1)
 			})
 		})
 	elseif UseSelectorResult == CapturesToastTypeModule.CaptureTakenWithMomentsCTA then
-		local Data = if FFlagCapturesInExpMomentsToastShareButtonModule and p1.enableShareCaptureCTA then {
+		local Config = if FFlagCapturesInExpMomentsToastShareButtonModule and p1.enableShareCaptureCTA then {
 			icon = IconName.ArrowUpFromLandscapeRectangle,
 			onActivated = function()
 				-- upvalues: UseSelectorResult1 (copy), SocialStopwatchModule (upval), UseDispatchResult (copy), ShareCaptureModule (upval), ExternalShareSourceTypeModule (upval), UseAnalyticsModuleResult (copy), EventNamesModule (upval)
@@ -282,7 +281,7 @@ local function v38(p1)
 				end
 				UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesCreateMomentToastButtonActivated)
 			end,
-			iconAction = if Data then Data elseif FFlagCapturesInExpMomentsToastDownloadButtonModule then {
+			iconAction = if Config then Config elseif FFlagCapturesInExpMomentsToastDownloadButtonModule then {
 				icon = IconName.ArrowDownToLine,
 				onActivated = function()
 					-- upvalues: UseSelectorResult1 (copy), GetSaveToStoragePermissionModule (upval), UseDispatchResult (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval)
@@ -299,8 +298,8 @@ local function v38(p1)
 			duration = UseMemoResult.duration,
 			show = not UseSelectorResult2
 		})
-	elseif UseSelectorResult == CapturesToastTypeModule.MomentProcessing then
-		return ReactModule.createElement(ToastControllerModule, {
+	else
+		return if UseSelectorResult == CapturesToastTypeModule.MomentProcessing then ReactModule.createElement(ToastControllerModule, {
 			icon = "icons/brands/moments_large",
 			title = UseResult("momentProcessingTitle"),
 			text = UseResult("momentProcessingDescription"),
@@ -310,9 +309,7 @@ local function v38(p1)
 			end,
 			duration = UseMemoResult.duration,
 			show = not UseSelectorResult2
-		})
-	elseif UseSelectorResult == CapturesToastTypeModule.MomentFailed then
-		return ReactModule.createElement(ReactModule.Fragment, {}, {
+		}) elseif UseSelectorResult == CapturesToastTypeModule.MomentFailed then ReactModule.createElement(ReactModule.Fragment, {}, {
 			[UseSelectorResult] = ReactModule.createElement(ToastControllerModule, {
 				icon = "icons/brands/moments_large",
 				title = UseResult("momentFailedTitle"),
@@ -324,9 +321,7 @@ local function v38(p1)
 				duration = UseMemoResult.duration,
 				show = not UseSelectorResult2
 			})
-		})
-	else
-		return ReactModule.createElement(ReactModule.Fragment, {}, {
+		}) else ReactModule.createElement(ReactModule.Fragment, {}, {
 			[UseSelectorResult] = ReactModule.createElement(Toast, {
 				duration = UseMemoResult.duration,
 				show = not UseSelectorResult2,
@@ -337,8 +332,8 @@ local function v38(p1)
 end
 
 if FFlagCapturesInExpMomentsToastShareButtonModule then
-	v38 = require(Parent.App.CapturesPolicy).connect(function(p1)
+	v36 = require(Parent.App.CapturesPolicy).connect(function(p1)
 		return { enableShareCaptureCTA = p1.enableShareCaptureCTA() }
-	end)(v38)
+	end)(v36)
 end
-return v38
+return v36

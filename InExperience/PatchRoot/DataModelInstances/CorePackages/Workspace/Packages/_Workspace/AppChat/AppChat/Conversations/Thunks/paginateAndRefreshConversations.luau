@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local AppChatNetworkingModule = require(AppChat.Parent.AppChatNetworking)
 local GetDeepValueModule = require(AppChat.Utils.getDeepValue)
 local ConversationChannelsModule = require(AppChat.Models.ConversationChannels)
@@ -18,9 +15,9 @@ local function paginateAndRefreshConversations(NextCursor)
 		
 		return p1:dispatch(AppChatNetworkingModule.rodux.GetUserConversations.API(NextCursor)):andThen(function(Result)
 			-- upvalues: GetDeepValueModule (upval), State (copy), ConversationChannelsModule (upval), HasConversationChangedModule (upval), GetShouldRefetchMessagesModule (upval), PaginateAndRefreshConversations (upval), p1 (copy), PaginateForNewerMessagesModule (upval), paginateAndRefreshConversations (upval)
-			for _, Conversation in Result.responseBody.conversations do
-				local Existing = GetDeepValueModule(State, `ChatAppReducer.Conversations.{tostring(Conversation.id)}`)
-				local FromChannelsApiResult = ConversationChannelsModule.fromChannelsApi(Conversation)
+			for _, conversation in Result.responseBody.conversations do
+				local Existing = GetDeepValueModule(State, `ChatAppReducer.Conversations.{tostring(conversation.id)}`)
+				local FromChannelsApiResult = ConversationChannelsModule.fromChannelsApi(conversation)
 				
 				if not HasConversationChangedModule({ new = FromChannelsApiResult, existing = Existing }) then return end
 				if GetShouldRefetchMessagesModule({ new = FromChannelsApiResult, existing = Existing }) then
@@ -52,9 +49,9 @@ return function()
 			
 			return p2:dispatch(AppChatNetworkingModule.rodux.GetUserConversations.API(v1)):andThen(function(Result)
 				-- upvalues: GetDeepValueModule (upval), State (copy), ConversationChannelsModule (upval), HasConversationChangedModule (upval), GetShouldRefetchMessagesModule (upval), PaginateAndRefreshConversations (upval), p2 (copy), PaginateForNewerMessagesModule (upval), paginateAndRefreshConversations (upval)
-				for _, Conversation in Result.responseBody.conversations do
-					local Existing = GetDeepValueModule(State, `ChatAppReducer.Conversations.{tostring(Conversation.id)}`)
-					local FromChannelsApiResult = ConversationChannelsModule.fromChannelsApi(Conversation)
+				for _, conversation in Result.responseBody.conversations do
+					local Existing = GetDeepValueModule(State, `ChatAppReducer.Conversations.{tostring(conversation.id)}`)
+					local FromChannelsApiResult = ConversationChannelsModule.fromChannelsApi(conversation)
 					
 					if not HasConversationChangedModule({ new = FromChannelsApiResult, existing = Existing }) then return end
 					if GetShouldRefetchMessagesModule({ new = FromChannelsApiResult, existing = Existing }) then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local StarterGui = game:GetService("StarterGui")
+﻿local StarterGui = game:GetService("StarterGui")
 local Players = game:GetService("Players")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local CorePackages = game:GetService("CorePackages")
@@ -26,7 +23,7 @@ local Size352x352 = Enum.ThumbnailSize.Size352x352
 local HeadShot = Enum.ThumbnailType.HeadShot
 local AvatarThumbnail = Enum.ThumbnailType.AvatarThumbnail
 
-local function LocalizedGetString(p1, p2)
+local function _(p1, p2)
 	-- upvalues: RobloxTranslatorModule (copy)
 	pcall(function()
 		-- upvalues: p2 (ref), RobloxTranslatorModule (upval), p1 (copy)
@@ -38,13 +35,13 @@ end
 
 function createFetchImageFunction(...)
 	-- upvalues: SocialUtilModule (copy)
-	local List = { ... }
+	local list = { ... }
 	
 	return function(p1)
-		-- upvalues: SocialUtilModule (upval), List (copy)
+		-- upvalues: SocialUtilModule (upval), list (copy)
 		spawn(function()
-			-- upvalues: SocialUtilModule (upval), List (upval), p1 (copy)
-			local PlayerImage = SocialUtilModule.GetPlayerImage(unpack(List))
+			-- upvalues: SocialUtilModule (upval), list (upval), p1 (copy)
+			local PlayerImage = SocialUtilModule.GetPlayerImage(unpack(list))
 			
 			if p1 and p1.Parent then
 				p1.Image = PlayerImage
@@ -76,6 +73,8 @@ function DoPromptRequestFriendPlayer(Player: Player)
 	-- upvalues: LocalPlayer (ref), UserRelationshipModalsModule (copy)
 	if not LocalPlayer:IsFriendsWithAsync(Player.UserId) then
 		UserRelationshipModalsModule.launchPromptFriendRequestModal(Player.UserId)
+		
+		return
 	end
 end
 
@@ -139,6 +138,8 @@ function DoPromptUnfriendPlayer(Player: Player)
 				end
 			end
 		})
+		
+		return
 	end
 end
 

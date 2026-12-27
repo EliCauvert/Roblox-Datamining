@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
@@ -10,7 +7,7 @@ local CredentialsProtocolModule = require(Parent.CredentialsProtocol)
 local _ = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
 local CredentialsProtocolErrorCodes = CredentialsProtocolModule.CredentialsProtocolErrorCodes
-local CredentialsprotocolGetcredentialsDefaulttimeout = CredentialsProtocolModule.Constants.Defaults.CREDENTIALSPROTOCOL_GETCREDENTIALS_DEFAULTTIMEOUT
+local CREDENTIALSPROTOCOLGETCREDENTIALSDEFAULTTIMEOUT = CredentialsProtocolModule.Constants.Defaults.CREDENTIALSPROTOCOL_GETCREDENTIALS_DEFAULTTIMEOUT
 
 local function parseCredentialsResult(SessionId, Input)
 	-- upvalues: HttpService (copy), CredentialsProtocolErrorCodes (copy), Base64Module (copy)
@@ -51,13 +48,13 @@ local function parseCredentialsResult(SessionId, Input)
 end
 
 return function(p1)
-	-- upvalues: CredentialsProtocolModule (copy), UserInputService (copy), PromiseModule (copy), HttpService (copy), CredentialsprotocolGetcredentialsDefaulttimeout (copy), Base64Module (copy), parseCredentialsResult (copy)
+	-- upvalues: CredentialsProtocolModule (copy), UserInputService (copy), PromiseModule (copy), HttpService (copy), CREDENTIALSPROTOCOLGETCREDENTIALSDEFAULTTIMEOUT (copy), Base64Module (copy), parseCredentialsResult (copy)
 	local CredentialsProtocol = p1.credentialsProtocol or CredentialsProtocolModule.CredentialsProtocol.default
 	local Platform = p1.platform or UserInputService:GetPlatform()
 	
-	return PromiseModule.new(function(Callback)
-		-- upvalues: p1 (copy), HttpService (upval), CredentialsprotocolGetcredentialsDefaulttimeout (upval), Platform (copy), Base64Module (upval), CredentialsProtocol (copy), parseCredentialsResult (upval)
-		local function settle(p2) --[[ Line: 105 | Recovered 6 calls inlined by the compiler ]]
+	return PromiseModule.new(function(Callback: (any) -> ())
+		-- upvalues: p1 (copy), HttpService (upval), CREDENTIALSPROTOCOLGETCREDENTIALSDEFAULTTIMEOUT (upval), Platform (copy), Base64Module (upval), CredentialsProtocol (copy), parseCredentialsResult (upval)
+		local function _(p2)
 			-- upvalues: Callback (copy)
 			Callback(p2)
 		end
@@ -68,12 +65,12 @@ return function(p1)
 		end)
 		
 		if not Success then
-			settle({ status = "startFailed" })
+			Callback({ status = "startFailed" })
 			
 			return
 		end
 		if not Result then
-			settle({
+			Callback({
 				status = "startFailed",
 				errorCode = if typeof(Result3) == "table" then Result3.errorCode else nil
 			})
@@ -83,15 +80,15 @@ return function(p1)
 		local SessionId = if typeof(Result3) == "table" then Result3.sessionId else nil
 		
 		if typeof(SessionId) ~= "string" or SessionId == "" then
-			settle({ status = "startFailed" })
+			Callback({ status = "startFailed" })
 			
 			return
 		end
 		local Success1, Result1 = pcall(function()
-			-- upvalues: HttpService (upval), Result3 (copy), CredentialsprotocolGetcredentialsDefaulttimeout (upval), p1 (upval), Platform (upval), Base64Module (upval), CredentialsProtocol (upval), parseCredentialsResult (upval), SessionId (copy), Callback (copy), settle (copy)
+			-- upvalues: HttpService (upval), Result3 (copy), CREDENTIALSPROTOCOLGETCREDENTIALSDEFAULTTIMEOUT (upval), p1 (upval), Platform (upval), Base64Module (upval), CredentialsProtocol (upval), parseCredentialsResult (upval), SessionId (copy), Callback (copy)
 			local Data = HttpService:JSONDecode(Result3.authenticationOptions)
 			local Number: number? = tonumber(Data.publicKey.timeout)
-			local NumberRatio = if Number then Number / 1000 else CredentialsprotocolGetcredentialsDefaulttimeout
+			local NumberRatio = if Number then Number / 1000 else CREDENTIALSPROTOCOLGETCREDENTIALSDEFAULTTIMEOUT
 			Data.keyType = "platform"
 			Data.deviceBoundOnly = p1.deviceBoundOnly
 			
@@ -100,22 +97,24 @@ return function(p1)
 				PublicKey.challenge = Base64Module.FromUrlSafeBase64(PublicKey.challenge)
 				
 				if PublicKey.allowCredentials then
-					for _, AllowCredential in ipairs(PublicKey.allowCredentials) do
-						AllowCredential.id = Base64Module.FromUrlSafeBase64(AllowCredential.id)
+					for _, allowCredential in ipairs(PublicKey.allowCredentials) do
+						allowCredential.id = Base64Module.FromUrlSafeBase64(allowCredential.id)
 					end
 				end
 			end
 			local v1, v2 = CredentialsProtocol:getCredentials(CredentialsProtocol.CredentialsTypes.FIDO2, HttpService:JSONEncode(Data), NumberRatio):await()
 			
 			if v1 then
-				settle(parseCredentialsResult(SessionId, v2))
+				Callback((parseCredentialsResult(SessionId, v2)))
+				
+				return
 			else
-				settle({ status = "failed", error = v2 })
+				Callback({ status = "failed", error = v2 })
 			end
 		end)
 		
 		if not Success1 then
-			settle({ status = "failed", error = Result1 })
+			Callback({ status = "failed", error = Result1 })
 		end
 	end)
 end

@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local GamepadService = game:GetService("GamepadService")
+﻿local GamepadService = game:GetService("GamepadService")
 local GuiService = game:GetService("GuiService")
 local CoreGuiCommon = script:FindFirstAncestor("CoreGuiCommon")
 local Parent = CoreGuiCommon.Parent
 local ChromeModule = require(Parent.Chrome)
 local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FocusOnChromeFunction = ChromeModule.FocusUtils.FocusOnChrome
 local FFlagUseSelectModeToggleLabel = require(CoreGuiCommon.Flags).FFlagUseSelectModeToggleLabel
 local GetUiSelectorSignalStore = require(CoreGuiCommon.Stores).GetUiSelectorSignalStore

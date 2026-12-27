@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local UseEffectOnceFunction = require(Parent.RoactUtils).Hooks.useEffectOnce
@@ -43,41 +40,42 @@ return function(_)
 			isLoading = UseGroupsListDataResult.isLoading,
 			loadFailure = UseGroupsListDataResult.loadFailure
 		})
-		local Element1 = if FFlagEnableGroupOverviewPane and not UseIsCompactTouchModuleResult then ReactModule.createElement(View, {
-			testId = "GroupsPage.DesktopLayout",
-			tag = "row size-full-full"
-		}, {
-			Sidebar = ReactModule.createElement(View, {
-				LayoutOrder = 1,
-				tag = "col padding-xlarge",
-				testId = "GroupsPage.Sidebar",
-				Size = UDim2.new(0, 327, 1, 0)
-			}, { GroupsList = Element }),
-			Divider = ReactModule.createElement(View, {
-				LayoutOrder = 2,
-				testId = "GroupsPage.Divider",
-				Size = UDim2.new(0, 1, 1, 0),
-				backgroundStyle = UseTokensResult.Color.Surface.Surface_300
-			}),
-			MainPage = ReactModule.createElement(View, {
-				LayoutOrder = 3,
-				tag = "fill size-0-full clip",
-				testId = "GroupsPage.Overview"
-			}, {
-				GroupOverviewPane = ReactModule.createElement(GroupOverviewPaneModule, {
-					groupId = UseGroupsWrapperContextModuleResult.groupId,
-					source = UseGroupsWrapperContextModuleResult.groupOverviewPaneSource
-				})
-			})
-		}) else ReactModule.createElement(View, {
-			tag = "col size-full-full padding-x-xlarge padding-y-xxlarge",
-			testId = "GroupsPage.SinglePane"
-		}, { Content = Element })
 		
 		return ReactModule.createElement(FullscreenPageWithSafeArea, {
 			includeStatusBar = true,
 			BackgroundColor3 = UseTokensResult.Color.Surface.Surface_0.Color3,
 			BackgroundTransparency = UseTokensResult.Color.Surface.Surface_0.Transparency
-		}, { GroupsPageContent = Element1 })
+		}, {
+			GroupsPageContent = if FFlagEnableGroupOverviewPane and not UseIsCompactTouchModuleResult then ReactModule.createElement(View, {
+				testId = "GroupsPage.DesktopLayout",
+				tag = "row size-full-full"
+			}, {
+				Sidebar = ReactModule.createElement(View, {
+					LayoutOrder = 1,
+					tag = "col padding-xlarge",
+					testId = "GroupsPage.Sidebar",
+					Size = UDim2.new(0, 327, 1, 0)
+				}, { GroupsList = Element }),
+				Divider = ReactModule.createElement(View, {
+					LayoutOrder = 2,
+					testId = "GroupsPage.Divider",
+					Size = UDim2.new(0, 1, 1, 0),
+					backgroundStyle = UseTokensResult.Color.Surface.Surface_300
+				}),
+				MainPage = ReactModule.createElement(View, {
+					LayoutOrder = 3,
+					tag = "fill size-0-full clip",
+					testId = "GroupsPage.Overview"
+				}, {
+					GroupOverviewPane = ReactModule.createElement(GroupOverviewPaneModule, {
+						groupId = UseGroupsWrapperContextModuleResult.groupId,
+						source = UseGroupsWrapperContextModuleResult.groupOverviewPaneSource
+					})
+				})
+			}) else ReactModule.createElement(View, {
+				tag = "col size-full-full padding-x-xlarge padding-y-xxlarge",
+				testId = "GroupsPage.SinglePane"
+			}, { Content = Element })
+		})
 	end
 end

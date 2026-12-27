@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local SessionTypeModule = require(script.Parent.SessionType)
+﻿local SessionTypeModule = require(script.Parent.SessionType)
 
 return function(SessionService, ChildSid, p1)
 	-- upvalues: SessionTypeModule (copy)

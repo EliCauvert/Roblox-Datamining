@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.networkingPresenceTypes)
-local PresenceUrlModule = require(Parent.PRESENCE_URL)
+local PRESENCEURLModule = require(Parent.PRESENCE_URL)
 
 return function(p1)
-	-- upvalues: PresenceUrlModule (copy)
+	-- upvalues: PRESENCEURLModule (copy)
 	return p1.roduxNetworking.POST({ Name = "GetPresencesFromUserIds" }, function(Callback, UserIds)
-		-- upvalues: PresenceUrlModule (upval)
-		return Callback(PresenceUrlModule):path("v1"):path("presence"):path("users"):body({ userIds = UserIds }):setStatusIds(UserIds)
+		-- upvalues: PRESENCEURLModule (upval)
+		return Callback(PRESENCEURLModule):path("v1"):path("presence"):path("users"):body({ userIds = UserIds }):setStatusIds(UserIds)
 	end)
 end

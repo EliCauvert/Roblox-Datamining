@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local TextService = game:GetService("TextService")
+﻿local TextService = game:GetService("TextService")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Components
 local LabeledCheckboxModule = require(Components.LabeledCheckbox)
@@ -41,8 +38,8 @@ function CheckboxContainer.init(p1)
 	local NewX = 0
 	local NumCheckboxes = 0
 	
-	for i, Value in ipairs(p1.props.orderedCheckboxState) do
-		local TextSize = TextService:GetTextSize(Value.name, ConstantsModule.DefaultFontSize.UtilBar, ConstantsModule.Font.UtilBar, Vector2.new(0, 0))
+	for i, value in ipairs(p1.props.orderedCheckboxState) do
+		local TextSize = TextService:GetTextSize(value.name, ConstantsModule.DefaultFontSize.UtilBar, ConstantsModule.Font.UtilBar, Vector2.new(0, 0))
 		TextWidths[i] = TextSize.X
 		NewX = NewX + TextSize.X + CheckboxHeight + ScaledCheckboxInnerPadding
 		NumCheckboxes += 1
@@ -68,53 +65,22 @@ function CheckboxContainer.render(p2)
 	local NumCheckboxes = p2.state.numCheckboxes
 	local v1 = false
 	
-	for LayoutOrder1, Value in ipairs(p2.props.orderedCheckboxState) do
-		Elements[Value.name] = RoactModule.createElement(LabeledCheckboxModule, {
-			name = Value.name,
+	for LayoutOrder1, value in ipairs(p2.props.orderedCheckboxState) do
+		Elements[value.name] = RoactModule.createElement(LabeledCheckboxModule, {
+			name = value.name,
 			font = ConstantsModule.Font.UtilBar,
 			fontSize = ConstantsModule.DefaultFontSize.UtilBar,
 			checkboxHeight = CheckboxHeight,
 			frameHeight = FrameHeight,
 			layoutOrder = LayoutOrder1,
-			isSelected = Value.state,
+			isSelected = value.state,
 			selectedColor = ConstantsModule.Color.SelectedBlue,
 			unselectedColor = ConstantsModule.Color.UnselectedGray,
 			onCheckboxClicked = p2.onCheckboxClicked
 		})
-		v1 = v1 or Value.state
+		v1 = v1 or value.state
 	end
-	if FrameWidth < MinFullLength then
-		Elements.CheckboxLayout = RoactModule.createElement("UIListLayout", {
-			HorizontalAlignment = Enum.HorizontalAlignment.Left,
-			SortOrder = Enum.SortOrder.LayoutOrder,
-			VerticalAlignment = Enum.VerticalAlignment.Top,
-			FillDirection = Enum.FillDirection.Vertical
-		})
-		local Expanded1 = p2.ref.current and Expanded
-		local AbsolutePosition: UDim2? = nil
-		
-		if Expanded1 then
-			local AbsolutePosition1 = p2.ref.current.AbsolutePosition
-			AbsolutePosition = UDim2.new(0, AbsolutePosition1.X, 0, AbsolutePosition1.Y + FrameHeight + 3)
-		end
-		return RoactModule.createElement("ImageButton", {
-			Size = UDim2.new(0, FrameHeight, 0, FrameHeight),
-			LayoutOrder = LayoutOrder,
-			Image = Expanded1 and FilterFilled or FilterUnfilled,
-			BackgroundTransparency = 1,
-			BorderColor3 = ConstantsModule.Color.Text,
-			[RoactModule.Event.InputEnded] = p2.onCheckboxExpanded,
-			[RoactModule.Ref] = p2.ref
-		}, {
-			DropDown = Expanded1 and RoactModule.createElement(CheckboxDropdownModule, {
-				absolutePosition = AbsolutePosition,
-				frameWidth = FrameWidth,
-				elementHeight = FrameHeight,
-				numElements = NumCheckboxes,
-				onCloseCheckbox = p2.onCloseCheckbox
-			}, Elements)
-		})
-	else
+	if FrameWidth >= MinFullLength then
 		Elements.CheckboxLayout = RoactModule.createElement("UIListLayout", {
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -129,6 +95,36 @@ function CheckboxContainer.render(p2)
 			LayoutOrder = LayoutOrder
 		}, Elements)
 	end
+	Elements.CheckboxLayout = RoactModule.createElement("UIListLayout", {
+		HorizontalAlignment = Enum.HorizontalAlignment.Left,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		VerticalAlignment = Enum.VerticalAlignment.Top,
+		FillDirection = Enum.FillDirection.Vertical
+	})
+	local Expanded1 = p2.ref.current and Expanded
+	local AbsolutePosition: UDim2? = nil
+	
+	if Expanded1 then
+		local AbsolutePosition1 = p2.ref.current.AbsolutePosition
+		AbsolutePosition = UDim2.new(0, AbsolutePosition1.X, 0, AbsolutePosition1.Y + FrameHeight + 3)
+	end
+	return RoactModule.createElement("ImageButton", {
+		Size = UDim2.new(0, FrameHeight, 0, FrameHeight),
+		LayoutOrder = LayoutOrder,
+		Image = Expanded1 and FilterFilled or FilterUnfilled,
+		BackgroundTransparency = 1,
+		BorderColor3 = ConstantsModule.Color.Text,
+		[RoactModule.Event.InputEnded] = p2.onCheckboxExpanded,
+		[RoactModule.Ref] = p2.ref
+	}, {
+		DropDown = Expanded1 and RoactModule.createElement(CheckboxDropdownModule, {
+			absolutePosition = AbsolutePosition,
+			frameWidth = FrameWidth,
+			elementHeight = FrameHeight,
+			numElements = NumCheckboxes,
+			onCloseCheckbox = p2.onCloseCheckbox
+		}, Elements)
+	})
 end
 
 return CheckboxContainer

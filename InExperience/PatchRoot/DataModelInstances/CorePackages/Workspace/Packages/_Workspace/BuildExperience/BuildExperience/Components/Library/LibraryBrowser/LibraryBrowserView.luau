@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -67,22 +64,21 @@ local function renderCategory(p1, LayoutOrder, Offset, XOffset, UseTokensResult)
 	local NewXOffset = XOffset + UseTokensResult.Size.Size_1000
 	local Elements = {}
 	local CategoryKey = p1.categoryKey or p1.itemKind
-	
-	for LayoutOrder1, Item in p1.items do
-		Elements[Item.tileKey or (Item.itemId or tostring(LayoutOrder1))] = ReactModule.createElement(LibraryTileModule, {
+	for LayoutOrder1, item in p1.items do
+		Elements[item.tileKey or (item.itemId or tostring(LayoutOrder1))] = ReactModule.createElement(LibraryTileModule, {
 			compact = true,
-			tileKey = Item.tileKey,
-			itemId = Item.itemId,
-			itemKind = Item.itemKind,
-			isFolder = Item.isFolder,
-			folderPreview = Item.folderPreview,
-			displayName = Item.displayName,
-			unavailableText = Item.unavailableText,
-			thumbnail = Item.thumbnail,
-			model = Item.model,
-			onActivated = Item.onActivated,
-			isSoundPlaying = Item.isSoundPlaying,
-			onTogglePlayback = Item.onTogglePlayback,
+			tileKey = item.tileKey,
+			itemId = item.itemId,
+			itemKind = item.itemKind,
+			isFolder = item.isFolder,
+			folderPreview = item.folderPreview,
+			displayName = item.displayName,
+			unavailableText = item.unavailableText,
+			thumbnail = item.thumbnail,
+			model = item.model,
+			onActivated = item.onActivated,
+			isSoundPlaying = item.isSoundPlaying,
+			onTogglePlayback = item.onTogglePlayback,
 			LayoutOrder = LayoutOrder1,
 			Size = UDim2.fromOffset(XOffset, NewXOffset),
 			mediaSize = UDim2.fromOffset(XOffset, XOffset)
@@ -90,24 +86,6 @@ local function renderCategory(p1, LayoutOrder, Offset, XOffset, UseTokensResult)
 	end
 	local IsReady = p1.status == "Ready"
 	local OnOpenCategory = if IsReady then p1.onOpenCategory else nil
-	local RenderLoadingTilesResult = if p1.status == "Loading" or p1.status == "NotReady" then renderLoadingTiles(CategoryKey, Offset, XOffset, UseTokensResult) else ReactModule.createElement(ScrollView, {
-		onCanvasPositionChanged = p1.onScrollChanged,
-		onAbsoluteCanvasSizeChanged = p1.onScrollChanged,
-		onAbsoluteWindowSizeChanged = p1.onScrollChanged,
-		Size = UDim2.new(1, 0, 0, NewXOffset),
-		scroll = {
-			AutomaticCanvasSize = Enum.AutomaticSize.X,
-			CanvasSize = UDim2.fromOffset(0, 0),
-			ScrollingDirection = Enum.ScrollingDirection.X,
-			scrollBarVisibility = ScrollBarVisibility.None
-		},
-		testId = `Library.Section.{CategoryKey}.Carousel`
-	}, {
-		Content = ReactModule.createElement(View, {
-			tag = "row gap-small size-0-full auto-x",
-			padding = { left = UDim.new(0, Offset), right = UDim.new(0, Offset) }
-		}, Elements)
-	})
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-large size-full-0 auto-y",
@@ -143,7 +121,26 @@ local function renderCategory(p1, LayoutOrder, Offset, XOffset, UseTokensResult)
 			LayoutOrder = 2,
 			Size = UDim2.new(1, 0, 0, NewXOffset),
 			testId = `Library.Category.{CategoryKey}.Cells`
-		}, { Content = RenderLoadingTilesResult })
+		}, {
+			Content = if p1.status == "Loading" or p1.status == "NotReady" then renderLoadingTiles(CategoryKey, Offset, XOffset, UseTokensResult) else ReactModule.createElement(ScrollView, {
+				onCanvasPositionChanged = p1.onScrollChanged,
+				onAbsoluteCanvasSizeChanged = p1.onScrollChanged,
+				onAbsoluteWindowSizeChanged = p1.onScrollChanged,
+				Size = UDim2.new(1, 0, 0, NewXOffset),
+				scroll = {
+					AutomaticCanvasSize = Enum.AutomaticSize.X,
+					CanvasSize = UDim2.fromOffset(0, 0),
+					ScrollingDirection = Enum.ScrollingDirection.X,
+					scrollBarVisibility = ScrollBarVisibility.None
+				},
+				testId = `Library.Section.{CategoryKey}.Carousel`
+			}, {
+				Content = ReactModule.createElement(View, {
+					tag = "row gap-small size-0-full auto-x",
+					padding = { left = UDim.new(0, Offset), right = UDim.new(0, Offset) }
+				}, Elements)
+			})
+		})
 	})
 end
 
@@ -156,17 +153,17 @@ return function(p2)
 	local Size2400 = if SignalsReactModule.useSignalState(DisplayModule.GetDisplayStore(false).getDisplaySize) == Enum.DisplaySize.Small then UseTokensResult.Size.Size_2400 else UseScaledValueResult
 	local Elements = {}
 	
-	for i, Category in p2.categories do
-		Elements[Category.categoryKey or Category.itemKind] = renderCategory(Category, i, Margin, Size2400, UseTokensResult)
+	for i, category in p2.categories do
+		Elements[category.categoryKey or category.itemKind] = renderCategory(category, i, Margin, Size2400, UseTokensResult)
 	end
 	if p2.status == "Loading" or p2.status == "NotReady" then
 		Elements = {}
 		
-		for LayoutOrder, Value in { "Model", "Image", "Sound" } do
-			Elements[Value] = ReactModule.createElement(View, {
+		for LayoutOrder, value in { "Model", "Image", "Sound" } do
+			Elements[value] = ReactModule.createElement(View, {
 				tag = "col gap-large size-full-0 auto-y",
 				LayoutOrder = LayoutOrder,
-				testId = `Library.Section.{Value}.Skeleton`
+				testId = `Library.Section.{value}.Skeleton`
 			}, {
 				Heading = ReactModule.createElement(View, {
 					LayoutOrder = 1,
@@ -176,11 +173,11 @@ return function(p2)
 					Skeleton = ReactModule.createElement(Skeleton, {
 						Size = UDim2.fromOffset(UseTokensResult.Size.Size_2800, UseTokensResult.Size.Size_600),
 						radius = Radius.Small,
-						testId = `Library.Section.{Value}.HeadingSkeleton`
+						testId = `Library.Section.{value}.HeadingSkeleton`
 					})
 				}),
 				Cards = ReactModule.createElement(View, { LayoutOrder = 2, tag = "size-full-0 auto-y" }, {
-					Content = renderLoadingTiles(Value, Margin, Size2400, UseTokensResult)
+					Content = renderLoadingTiles(value, Margin, Size2400, UseTokensResult)
 				})
 			})
 		end
@@ -202,19 +199,6 @@ return function(p2)
 			onRectChanged = WorldCutout.onRectChanged
 		})
 	end
-	local Element = ReactModule.createElement(View, {
-		tag = "col size-full-0 auto-y padding-top-medium",
-		testId = "Library.Browser.Content",
-		padding = {
-			bottom = UDim.new(0, UseTokensResult.Padding.Small + Bottom)
-		}
-	}, {
-		Categories = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "col gap-large size-full-0 auto-y"
-		}, Elements)
-	})
-	
 	return ReactModule.createElement(View, { tag = "col size-full", testId = "Library.Browser" }, {
 		Body = ReactModule.createElement(ScrollView, {
 			LayoutOrder = 1,
@@ -224,6 +208,19 @@ return function(p2)
 				CanvasSize = UDim2.fromOffset(0, 0),
 				ScrollingDirection = Enum.ScrollingDirection.Y
 			}
-		}, { Content = Element })
+		}, {
+			Content = ReactModule.createElement(View, {
+				tag = "col size-full-0 auto-y padding-top-medium",
+				testId = "Library.Browser.Content",
+				padding = {
+					bottom = UDim.new(0, UseTokensResult.Padding.Small + Bottom)
+				}
+			}, {
+				Categories = ReactModule.createElement(View, {
+					LayoutOrder = 1,
+					tag = "col gap-large size-full-0 auto-y"
+				}, Elements)
+			})
+		})
 	})
 end

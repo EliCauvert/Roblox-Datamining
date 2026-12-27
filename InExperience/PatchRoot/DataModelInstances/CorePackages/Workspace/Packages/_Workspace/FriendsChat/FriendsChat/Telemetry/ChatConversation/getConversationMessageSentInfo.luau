@@ -1,46 +1,43 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local SendMessageErrorModule = require(script:FindFirstAncestor("FriendsChat").Parent.AppChat.SendMessageError)
+﻿local SendMessageErrorModule = require(script:FindFirstAncestor("FriendsChat").Parent.AppChat.SendMessageError)
 
 return function(p1, RecipientIds)
 	-- upvalues: SendMessageErrorModule (copy)
-	local Data = {
+	local config = {
 		messageSentResult = SendMessageErrorModule.OtherFailure,
 		recipientIds = RecipientIds
 	}
 	
 	if p1 == nil then
-		Data.messageSentResult = SendMessageErrorModule.NoResponse
+		config.messageSentResult = SendMessageErrorModule.NoResponse
 		
-		return Data
+		return config
 	elseif (p1.StatusCode or p1.responseCode) == 409 then
-		Data.messageSentResult = SendMessageErrorModule.Conflict
+		config.messageSentResult = SendMessageErrorModule.Conflict
 		
-		return Data
+		return config
 	elseif p1.responseBody == nil then
-		Data.messageSentResult = SendMessageErrorModule.NoResponseBody
+		config.messageSentResult = SendMessageErrorModule.NoResponseBody
 		
-		return Data
+		return config
 	else
 		local Messages = p1.responseBody.messages
 		
 		if Messages == nil or #Messages == 0 then
-			Data.messageSentResult = SendMessageErrorModule.NoMessages
+			config.messageSentResult = SendMessageErrorModule.NoMessages
 			
-			return Data
+			return config
 		end
 		local Message = Messages[1]
 		
 		if Message.status == nil then
-			Data.messageSentResult = SendMessageErrorModule.NoMessageStatus
+			config.messageSentResult = SendMessageErrorModule.NoMessageStatus
 			
-			return Data
+			return config
 		else
-			Data.messageSentResult = Message.status
-			Data.messageId = Message.id
+			config.messageSentResult = Message.status
+			config.messageId = Message.id
 			
-			return Data
+			return config
 		end
 	end
 end

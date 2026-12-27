@@ -1,17 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.ViewRecycler)
 
-local function restoreDistanceFromEnd(p1, p2: number)
+local function _(p1, p2: number)
 	if p1 == nil or p2 == nil then return end
 	local DistanceFromEnd: number = p1.getScrollState().distanceFromEnd
 	
 	if math.abs(DistanceFromEnd - p2) <= 1 then return end
 	if p2 <= 1 then
 		p1.scrollToEnd()
+		
+		return
 	else
 		p1.scrollBy(DistanceFromEnd - p2)
 	end
@@ -75,7 +74,7 @@ return function(p1, Object)
 					if Current2 ~= nil and Current3 ~= nil then
 						local DistanceFromEnd: number = Current2.getScrollState().distanceFromEnd
 						
-						if not (math.abs(DistanceFromEnd - Current3) <= 1) then
+						if math.abs(DistanceFromEnd - Current3) > 1 then
 							if Current3 <= 1 then
 								Current2.scrollToEnd()
 							else

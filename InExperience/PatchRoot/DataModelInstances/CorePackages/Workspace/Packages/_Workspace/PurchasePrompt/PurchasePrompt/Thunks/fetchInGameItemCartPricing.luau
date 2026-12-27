@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
-local Parent = PurchasePrompt.Parent
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
-local InExperienceOffersModule = require(Parent.InExperienceOffers)
+local InExperienceOffersModule = require(PurchasePrompt.Parent.InExperienceOffers)
 local PromiseModule = require(PurchasePrompt.Promise)
 local NetworkModule = require(PurchasePrompt.Services.Network)
 local ExternalSettingsModule = require(PurchasePrompt.Services.ExternalSettings)
@@ -29,11 +25,7 @@ local function resolveProductIdentifier(State)
 	-- upvalues: GetInGameItemProductIdentifierModule (copy)
 	local PromptRequest = State.promptRequest
 	
-	if PromptRequest == nil then
-		return nil
-	else
-		return GetInGameItemProductIdentifierModule(PromptRequest.infoType, PromptRequest.id)
-	end
+	return if PromptRequest == nil then nil else GetInGameItemProductIdentifierModule(PromptRequest.infoType, PromptRequest.id)
 end
 
 return function(p1)
@@ -59,7 +51,7 @@ return function(p1)
 			local Guid = HttpService:GenerateGUID(false)
 			p2:dispatch(SetCartPricingFetchingModule(Guid))
 			
-			local function isCurrentRequest(): boolean --[[ Line: 93 | Recovered 1 call inlined by the compiler ]]
+			local function _(): boolean
 				-- upvalues: p2 (copy), Guid (copy)
 				local CartPricing = p2:getState().cartPricing
 				
@@ -82,10 +74,11 @@ return function(p1)
 					return Result
 				end
 			end):catch(function()
-				-- upvalues: LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), Surface (copy), ProductTypeFromRequestTypeModule (copy), p2 (copy), Guid (copy), SetCartPricingFetchFailedModule (upval), isCurrentRequest (copy)
+				-- upvalues: LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), Surface (copy), ProductTypeFromRequestTypeModule (copy), p2 (copy), Guid (copy), SetCartPricingFetchFailedModule (upval)
 				LogUnifiedPurchaseTelemetryCounterModule(UnifiedPurchaseTelemetryModule.UnifiedCartPricingHandlerErrorCounter, Surface, ProductTypeFromRequestTypeModule)
+				local CartPricing = p2:getState().cartPricing
 				
-				if isCurrentRequest() then
+				if CartPricing ~= nil and CartPricing.requestId == Guid then
 					p2:dispatch(SetCartPricingFetchFailedModule())
 				end
 			end)

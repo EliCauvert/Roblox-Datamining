@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local UserSearch = script:FindFirstAncestor("UserSearch")
+﻿local UserSearch = script:FindFirstAncestor("UserSearch")
 local Parent = UserSearch.Parent
 local DashModule = require(Parent.Dash)
 local UIBloxModule = require(Parent.UIBlox)
@@ -10,10 +7,9 @@ local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local _ = require(UserSearch.Common.LocalTypes)
 local UseRelationshipSelectorModule = require(script.Parent.useRelationshipSelector)
 local EventNamesModule = require(UserSearch.Analytics.EventNames)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local UseJoinUserInExperienceFunction = require(Parent.SocialExperienceJoin).useJoinUserInExperience
 local Contexts = require(Parent.SocialLuaAnalytics).Analytics.Enums.Contexts
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local PresenceHelpersModule = require(UserSearch.Utils.PresenceHelpers)
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
@@ -48,6 +44,8 @@ return function(p1, Callback)
 				-- upvalues: FFlagSocialPlayIarcRatingLogo (upval), p1 (copy), UseJoinUserInExperienceResult (copy)
 				if FFlagSocialPlayIarcRatingLogo and p1.onPlayActivated then
 					p1.onPlayActivated()
+					
+					return
 				else
 					UseJoinUserInExperienceResult.joinExperience()
 				end

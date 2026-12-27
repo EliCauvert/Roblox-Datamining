@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules
 local HelpPageModule = require(CorePackages.Workspace.Packages.HelpPage)
 local HelpReactView = HelpPageModule.HelpReactView
@@ -43,10 +40,10 @@ local function v25(p1)
 	}) else nil
 end
 
-local function createReactTree(Page, ScrollingFrame) --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, ScrollingFrame)
 	-- upvalues: Root (ref), ReactRobloxModule (copy), ReactModule (copy), v25 (copy)
 	if Root then return end
-	Root = ReactRobloxModule.createRoot(Page)
+	Root = ReactRobloxModule.createRoot(p1)
 	
 	if Root then
 		Root:render(ReactModule.createElement(v25, { scrollingFrame = ScrollingFrame }))
@@ -54,7 +51,7 @@ local function createReactTree(Page, ScrollingFrame) --[[ Line: 67 | Recovered 1
 end
 
 local function createHelpPage()
-	-- upvalues: SettingsPageFactoryModule (copy), Constants (ref), FFlagRenameHelpToControls (copy), IconName (copy), BuilderIconsModule (copy), IconVariant (copy), Uiblox (copy), NewResult (copy), FFlagHelpPageGamepadScroll (copy), Root (ref), ReactRobloxModule (copy), ReactModule (copy), v25 (copy), Signal2 (copy), createReactTree (copy)
+	-- upvalues: SettingsPageFactoryModule (copy), Constants (ref), FFlagRenameHelpToControls (copy), IconName (copy), BuilderIconsModule (copy), IconVariant (copy), Uiblox (copy), NewResult (copy), FFlagHelpPageGamepadScroll (copy), Root (ref), ReactRobloxModule (copy), ReactModule (copy), v25 (copy), Signal2 (copy)
 	local NewPage = SettingsPageFactoryModule:CreateNewPage()
 	NewPage.TabHeader.Name = Constants.HELP_PAGE.TAB_HEADER.NAME
 	NewPage.Page.Name = "Help"
@@ -70,10 +67,17 @@ local function createHelpPage()
 	NewPage.TabHeader.TabLabel.Title.Text = NewResult:Format(Constants.HELP_PAGE.TAB_HEADER.TEXT)
 	NewPage.Page:ClearAllChildren()
 	NewPage.Displayed.Event:Connect(function()
-		-- upvalues: NewPage (copy), FFlagHelpPageGamepadScroll (upval), Root (upval), ReactRobloxModule (upval), ReactModule (upval), v25 (upval), Signal2 (upval), createReactTree (upval)
+		-- upvalues: NewPage (copy), FFlagHelpPageGamepadScroll (upval), Root (upval), ReactRobloxModule (upval), ReactModule (upval), v25 (upval), Signal2 (upval)
 		local Page = NewPage.Page
 		local ScrollingFrame = if FFlagHelpPageGamepadScroll then NewPage.Page:FindFirstAncestorWhichIsA("ScrollingFrame") else nil
-		createReactTree(Page, ScrollingFrame)
+		
+		if not Root then
+			Root = ReactRobloxModule.createRoot(Page)
+			
+			if Root then
+				Root:render(ReactModule.createElement(v25, { scrollingFrame = ScrollingFrame }))
+			end
+		end
 		Signal2(true)
 		
 		if NewPage.HubRef.VersionContainer then
@@ -94,8 +98,4 @@ local function createHelpPage()
 	return NewPage
 end
 
-if FFlagRefactorHelpPage then
-	return (createHelpPage())
-else
-	return require(Modules.Settings.Pages.Help)
-end
+return if FFlagRefactorHelpPage then createHelpPage() else require(Modules.Settings.Pages.Help)

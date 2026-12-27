@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local GetInstancePropertiesModule = require(script.Parent.getInstanceProperties)
 
@@ -36,8 +33,8 @@ local function getDataModelNode(Object, p1)
 	end
 	local Children = {}
 	
-	for _, Child in Object:GetChildren() do
-		local DataModelNode = getDataModelNode(Child, p1)
+	for _, child in Object:GetChildren() do
+		local DataModelNode = getDataModelNode(child, p1)
 		
 		if DataModelNode ~= nil then
 			table.insert(Children, DataModelNode)
@@ -62,8 +59,8 @@ return function(p2)
 	end
 	local Children = {}
 	
-	for _, Child in CoreGui:GetChildren() do
-		local DataModelNode = getDataModelNode(Child, p2)
+	for _, child in CoreGui:GetChildren() do
+		local DataModelNode = getDataModelNode(child, p2)
 		
 		if DataModelNode ~= nil then
 			table.insert(Children, DataModelNode)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent:FindFirstAncestor("SocialCards").Parent
 local AnalyticsReporters = require(Parent1.Analytics).AnalyticsReporters
 local ExperienceServiceModule = require(Parent1.ExperienceService)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local _ = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
 local List = {}
@@ -9,7 +6,7 @@ local Flag = false
 local Generation = 0
 local Callback = nil
 
-local function completeRequest()
+local function _()
 	-- upvalues: Flag (ref), Callback (ref)
 	Flag = false
 	Callback()
@@ -24,19 +21,20 @@ Callback = function()
 		Removed = table.remove(List, 1)
 	end
 	if Removed then
-		local Removed1 = Removed
 		Flag = true
-		PromiseModule.try(Removed1.request):andThen(function(Result)
-			-- upvalues: Removed1 (copy), Flag (upval), Callback (upval)
-			Removed1.resolve(Result)
+		PromiseModule.try(Removed.request):andThen(function(Result)
+			-- upvalues: Removed (copy), Flag (upval), Callback (upval)
+			Removed.resolve(Result)
 			Flag = false
 			Callback()
 		end, function(p1)
-			-- upvalues: Removed1 (copy), Flag (upval), Callback (upval)
-			Removed1.reject(p1)
+			-- upvalues: Removed (copy), Flag (upval), Callback (upval)
+			Removed.reject(p1)
 			Flag = false
 			Callback()
 		end)
+		
+		return
 	end
 end
 

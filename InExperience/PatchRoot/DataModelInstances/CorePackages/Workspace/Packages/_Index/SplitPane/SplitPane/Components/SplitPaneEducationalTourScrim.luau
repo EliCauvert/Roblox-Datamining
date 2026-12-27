@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local UseDeviceInsetsFunction = require(Parent.Responsive).useDeviceInsets
 
@@ -69,14 +66,14 @@ return function(p1)
 	-- upvalues: UseDeviceInsetsFunction (copy), dimPanel (copy), cornerDim (copy), spotlightRing (copy), ReactModule (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local _Rect = if p1.targetRect == nil then nil else Rect.new(p1.targetRect.Min.X + UseDeviceInsetsResult.left, p1.targetRect.Min.Y + UseDeviceInsetsResult.top, p1.targetRect.Max.X + UseDeviceInsetsResult.left, p1.targetRect.Max.Y + UseDeviceInsetsResult.top)
-	local Data = nil
+	local config = nil
 	
 	if _Rect == nil and p1.dimEndX ~= nil then
-		Data = {
+		config = {
 			HomeDim = dimPanel("HomeDim", UDim2.fromScale(0, 0), UDim2.new(0, p1.dimEndX + UseDeviceInsetsResult.left, 1, 0))
 		}
 	elseif _Rect == nil then
-		Data = {
+		config = {
 			Dim = dimPanel("Dim", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), if p1.isTransparent then 1 else nil)
 		}
 	else
@@ -85,7 +82,7 @@ return function(p1)
 		local X1 = _Rect.Max.X
 		local Y1 = _Rect.Max.Y
 		local SmallestRatio = math.min(X1 - X, Y1 - Y) / 2
-		Data = {
+		config = {
 			Top = dimPanel("Top", UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, Y)),
 			Bottom = dimPanel("Bottom", UDim2.new(0, 0, 0, Y1), UDim2.new(1, 0, 1, -Y1)),
 			Left = dimPanel("Left", UDim2.new(0, 0, 0, Y), UDim2.new(0, X, 0, Y1 - Y)),
@@ -102,5 +99,5 @@ return function(p1)
 		BackgroundTransparency = 1,
 		Position = UDim2.fromOffset(-UseDeviceInsetsResult.left, -UseDeviceInsetsResult.top),
 		Size = UDim2.new(1, UseDeviceInsetsResult.left + UseDeviceInsetsResult.right, 1, UseDeviceInsetsResult.top + UseDeviceInsetsResult.bottom)
-	}, Data)
+	}, config)
 end

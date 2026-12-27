@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
-local Modules = game:GetService("CoreGui").RobloxGui.Modules
+﻿local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
-local ShareGame = Modules.Settings.Pages.ShareGame
+local ShareGame = game:GetService("CoreGui").RobloxGui.Modules.Settings.Pages.ShareGame
 local ConstantsModule = require(ShareGame.Constants)
 local SetDeviceOrientationFunction = require(CorePackages.Workspace.Packages.DeviceOrientationRodux).Actions.SetDeviceOrientation
 local SetIsSmallTouchScreenModule = require(ShareGame.Actions.SetIsSmallTouchScreen)
@@ -43,19 +39,21 @@ function LayoutProvider.setObservedCamera(p1, Camera: Camera)
 		-- upvalues: Camera (copy), p1 (copy)
 		local ViewportSize = Camera.ViewportSize
 		
-		if not (ViewportSize.X <= 1 or ViewportSize.Y <= 1) then
+		if ViewportSize.X > 1 and ViewportSize.Y > 1 then
 			p1:checkAllDeviceInfo(ViewportSize)
+			
+			return
 		end
 	end)
 end
 
 function LayoutProvider.checkDeviceOrientation(p1, Vector)
 	-- upvalues: ConstantsModule (copy)
-	local Landscape = Vector.X > Vector.Y and ConstantsModule.DeviceOrientation.LANDSCAPE or ConstantsModule.DeviceOrientation.PORTRAIT
+	local LANDSCAPE = Vector.X > Vector.Y and ConstantsModule.DeviceOrientation.LANDSCAPE or ConstantsModule.DeviceOrientation.PORTRAIT
 	
-	if p1._deviceOrientation ~= Landscape then
-		p1._deviceOrientation = Landscape
-		p1.props.setDeviceOrientation(Landscape)
+	if p1._deviceOrientation ~= LANDSCAPE then
+		p1._deviceOrientation = LANDSCAPE
+		p1.props.setDeviceOrientation(LANDSCAPE)
 	end
 end
 
@@ -71,10 +69,10 @@ end
 
 function LayoutProvider.checkDeviceLayout(p1)
 	-- upvalues: ConstantsModule (copy), UserInputService (copy)
-	local PhoneLandscape = if p1._isSmallTouchScreen then if p1._deviceOrientation == ConstantsModule.DeviceOrientation.LANDSCAPE then ConstantsModule.DeviceLayout.PHONE_LANDSCAPE else ConstantsModule.DeviceLayout.PHONE_PORTRAIT elseif UserInputService.TouchEnabled then if p1._deviceOrientation == ConstantsModule.DeviceOrientation.LANDSCAPE then ConstantsModule.DeviceLayout.TABLET_LANDSCAPE else ConstantsModule.DeviceLayout.TABLET_PORTRAIT else ConstantsModule.DeviceLayout.DESKTOP
+	local PHONELANDSCAPE = if p1._isSmallTouchScreen then if p1._deviceOrientation == ConstantsModule.DeviceOrientation.LANDSCAPE then ConstantsModule.DeviceLayout.PHONE_LANDSCAPE else ConstantsModule.DeviceLayout.PHONE_PORTRAIT elseif UserInputService.TouchEnabled then if p1._deviceOrientation == ConstantsModule.DeviceOrientation.LANDSCAPE then ConstantsModule.DeviceLayout.TABLET_LANDSCAPE else ConstantsModule.DeviceLayout.TABLET_PORTRAIT else ConstantsModule.DeviceLayout.DESKTOP
 	
-	if p1._deviceLayout ~= PhoneLandscape then
-		p1._deviceLayout = PhoneLandscape
+	if p1._deviceLayout ~= PHONELANDSCAPE then
+		p1._deviceLayout = PHONELANDSCAPE
 		p1.props.setDeviceLayout(p1._deviceLayout)
 	end
 end

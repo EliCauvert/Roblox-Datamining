@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
+﻿local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
 local Parent = SocialUpsell.Parent
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
@@ -12,31 +9,45 @@ local v1 = nil
 
 local function createUpsellSignalStore()
 	-- upvalues: SignalsModule (copy), CryoModule (copy)
-	local T = {}
+	local t = {}
 	
-	local function getOrCreateUpsellBannerDataStore(Key) --[[ Line: 40 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: T (copy), SignalsModule (upval)
-		local Entry = T[Key]
+	local function _(Key)
+		-- upvalues: t (copy), SignalsModule (upval)
+		local Entry = t[Key]
 		
 		if Entry == nil then
 			local Signal, Signal2 = SignalsModule.createSignal(nil)
 			Entry = { getBannerData = Signal, setBannerData = Signal2 }
-			T[Key] = Entry
+			t[Key] = Entry
 		end
 		return Entry
 	end
 	
 	return {
-		getUpsellBannerDataGetter = function(p1)
-			-- upvalues: T (copy), SignalsModule (upval), getOrCreateUpsellBannerDataStore (copy)
-			return getOrCreateUpsellBannerDataStore(p1).getBannerData
+		getUpsellBannerDataGetter = function(Key)
+			-- upvalues: t (copy), SignalsModule (upval)
+			local Entry = t[Key]
+			
+			if Entry == nil then
+				local Signal, Signal2 = SignalsModule.createSignal(nil)
+				Entry = { getBannerData = Signal, setBannerData = Signal2 }
+				t[Key] = Entry
+			end
+			return Entry.getBannerData
 		end,
-		setUpsellBannerData = function(p1, p2, p3)
-			-- upvalues: T (copy), SignalsModule (upval), CryoModule (upval), getOrCreateUpsellBannerDataStore (copy)
-			getOrCreateUpsellBannerDataStore(p1).setBannerData(function(p4)
-				-- upvalues: p3 (copy), CryoModule (upval), p2 (copy)
-				local JoinResult = CryoModule.Dictionary.join(p4 or {}, {
-					[p2] = if p3 == nil then CryoModule.None else { isVisible = true }
+		setUpsellBannerData = function(Key, p1, p2)
+			-- upvalues: t (copy), SignalsModule (upval), CryoModule (upval)
+			local Entry = t[Key]
+			
+			if Entry == nil then
+				local Signal, Signal2 = SignalsModule.createSignal(nil)
+				Entry = { getBannerData = Signal, setBannerData = Signal2 }
+				t[Key] = Entry
+			end
+			Entry.setBannerData(function(p3)
+				-- upvalues: p2 (copy), CryoModule (upval), p1 (copy)
+				local JoinResult = CryoModule.Dictionary.join(p3 or {}, {
+					[p1] = if p2 == nil then CryoModule.None else { isVisible = true }
 				})
 				
 				return if next(JoinResult) == nil then nil else JoinResult

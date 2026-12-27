@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration.ExperienceGuidelines)
 local _ = require(Parent.DataHydration.UniverseActivation)
 local UniverseConfigurationModule = require(Parent.DataHydration.UniverseConfiguration)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local PrivacyType = UniverseConfigurationModule.PrivacyType
-local GameConfigurationAudienceUnknown = LocalizationStringsModule.GAME_CONFIGURATION_AUDIENCE_UNKNOWN
-local Map = {
+local GAMECONFIGURATIONAUDIENCEUNKNOWN = LocalizationStringsModule.GAME_CONFIGURATION_AUDIENCE_UNKNOWN
+local AudienceTextByPrivacyType = {
 	[PrivacyType.Public] = LocalizationStringsModule.GAME_CONFIGURATION_AUDIENCE_PUBLIC,
 	[PrivacyType.FriendsOnly] = LocalizationStringsModule.GAME_CONFIGURATION_AUDIENCE_FRIENDS_ONLY,
 	[PrivacyType.Private] = LocalizationStringsModule.GAME_CONFIGURATION_AUDIENCE_PRIVATE
 }
-local Map1 = {
+local config = {
 	[PrivacyType.Public] = PrivacyType.Public,
 	[PrivacyType.FriendsOnly] = PrivacyType.FriendsOnly,
 	[PrivacyType.Private] = PrivacyType.Private
 }
 
-local function getDescriptorDisplayName(AgeRecommendationDetails) --[[ Line: 60 | Recovered 1 call inlined by the compiler ]]
-	local ExperienceDescriptorUsages = AgeRecommendationDetails and AgeRecommendationDetails.experienceDescriptorUsages
+local function _(p1)
+	local ExperienceDescriptorUsages = p1 and p1.experienceDescriptorUsages
 	local Items = ExperienceDescriptorUsages and ExperienceDescriptorUsages.items
 	local Item = Items and Items[1]
 	local DescriptorDisplayName = Item and Item.descriptorDisplayName
@@ -30,7 +27,6 @@ local function getDescriptorDisplayName(AgeRecommendationDetails) --[[ Line: 60 
 end
 
 local function getContentRatingText(p1)
-	-- upvalues: getDescriptorDisplayName (copy)
 	local AgeRecommendationDetails = p1 and p1.ageRecommendationDetails
 	local AgeRecommendationSummary = AgeRecommendationDetails and AgeRecommendationDetails.ageRecommendationSummary
 	local AgeRecommendation = AgeRecommendationSummary and AgeRecommendationSummary.ageRecommendation
@@ -46,29 +42,33 @@ local function getContentRatingText(p1)
 	if DisplayName == nil or DisplayName == "" then
 		return DisplayName
 	else
-		local DescriptorDisplayName = getDescriptorDisplayName(AgeRecommendationDetails)
+		local ExperienceDescriptorUsages = AgeRecommendationDetails and AgeRecommendationDetails.experienceDescriptorUsages
+		local Items = ExperienceDescriptorUsages and ExperienceDescriptorUsages.items
+		local Item = Items and Items[1]
+		local DescriptorDisplayName = Item and Item.descriptorDisplayName
+		local DescriptorDisplayName1 = if DescriptorDisplayName == nil or DescriptorDisplayName == "" then nil else DescriptorDisplayName
 		
-		return if DescriptorDisplayName == nil then DisplayName else `{DisplayName} - {DescriptorDisplayName}`
+		return if DescriptorDisplayName1 == nil then DisplayName else `{DisplayName} - {DescriptorDisplayName1}`
 	end
 end
 
 return {
-	AudienceTextByPrivacyType = Map,
-	UNKNOWN_AUDIENCE_TEXT = GameConfigurationAudienceUnknown,
+	AudienceTextByPrivacyType = AudienceTextByPrivacyType,
+	UNKNOWN_AUDIENCE_TEXT = GAMECONFIGURATIONAUDIENCEUNKNOWN,
 	getAudience = function(p1)
-		-- upvalues: Map1 (copy), UniverseConfigurationModule (copy)
+		-- upvalues: config (copy), UniverseConfigurationModule (copy)
 		if p1 == nil then
 			return nil
 		elseif p1.audiences == nil then
 			local PrivacyType = p1.privacyType
 			
-			return if PrivacyType == nil then nil else Map1[PrivacyType]
+			return if PrivacyType == nil then nil else config[PrivacyType]
 		else
 			return UniverseConfigurationModule.getPrivacyTypeForAudiences(p1.audiences)
 		end
 	end,
 	getAudienceText = function(p1)
-		-- upvalues: Map1 (copy), UniverseConfigurationModule (copy), Map (copy)
+		-- upvalues: config (copy), UniverseConfigurationModule (copy), AudienceTextByPrivacyType (copy)
 		if p1 == nil then
 			return nil
 		end
@@ -77,11 +77,11 @@ return {
 			PrivacyTypeForAudiences = nil
 		elseif p1.audiences == nil then
 			local PrivacyType = p1.privacyType
-			PrivacyTypeForAudiences = if PrivacyType == nil then nil else Map1[PrivacyType]
+			PrivacyTypeForAudiences = if PrivacyType == nil then nil else config[PrivacyType]
 		else
 			PrivacyTypeForAudiences = UniverseConfigurationModule.getPrivacyTypeForAudiences(p1.audiences)
 		end
-		return if PrivacyTypeForAudiences == nil then nil else Map[PrivacyTypeForAudiences]
+		return if PrivacyTypeForAudiences == nil then nil else AudienceTextByPrivacyType[PrivacyTypeForAudiences]
 	end,
 	getContentRatingText = getContentRatingText,
 	getContentMaturityText = function(p1, p2, p3)

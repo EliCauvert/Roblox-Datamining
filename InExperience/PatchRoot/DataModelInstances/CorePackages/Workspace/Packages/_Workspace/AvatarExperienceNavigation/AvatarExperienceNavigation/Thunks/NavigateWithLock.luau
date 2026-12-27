@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceNavigation").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceNavigation").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local ApplySetNavigationLockedFunction = NavigationRoduxModule.Actions.ApplySetNavigationLocked
@@ -30,9 +27,7 @@ return function(Callback)
 			return
 		elseif FFlagSignalsNavPendingLock then
 			if AppNavigationRegistry.isNavigationLocked(false) then return end
-		elseif AppNavigationRegistry.get().getIsNavigating(false) then
-			return
-		end
+		elseif AppNavigationRegistry.get().getIsNavigating(false) then return end
 		Callback()
 	end
 end

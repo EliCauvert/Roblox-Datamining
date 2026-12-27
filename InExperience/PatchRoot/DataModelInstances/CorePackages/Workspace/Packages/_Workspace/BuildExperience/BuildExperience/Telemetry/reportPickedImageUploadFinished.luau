@@ -1,25 +1,31 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Chat.chatTypes)
 local SendBuildExperienceEventModule = require(script.Parent.sendBuildExperienceEvent)
 local _ = require(BuildExperience.FilePicker.startPickedImageUpload)
 
-local function setMilliseconds(p1, Key, LoadSeconds: number) --[[ Line: 12 | Recovered 3 calls inlined by the compiler ]]
-	if LoadSeconds ~= nil then
-		p1[Key] = tostring((math.round(LoadSeconds * 1000)))
+local function _(p1, Key, p2: number)
+	if p2 ~= nil then
+		p1[Key] = tostring((math.round(p2 * 1000)))
 	end
 end
 
 return function(p1, Outcome, p2)
-	-- upvalues: SendBuildExperienceEventModule (copy), setMilliseconds (copy)
-	local Data = { outcome = Outcome }
+	-- upvalues: SendBuildExperienceEventModule (copy)
+	local config = { outcome = Outcome }
 	local LoadSeconds: number = p2.loadSeconds
-	setMilliseconds(Data, "loadMs", LoadSeconds)
+	
+	if LoadSeconds ~= nil then
+		config.loadMs = tostring((math.round(LoadSeconds * 1000)))
+	end
 	local UploadSeconds: number = p2.uploadSeconds
-	setMilliseconds(Data, "uploadMs", UploadSeconds)
+	
+	if UploadSeconds ~= nil then
+		config.uploadMs = tostring((math.round(UploadSeconds * 1000)))
+	end
 	local ModerationSeconds: number = p2.moderationSeconds
-	setMilliseconds(Data, "moderationMs", ModerationSeconds)
-	SendBuildExperienceEventModule("CHAT_PHOTO_UPLOAD_FINISHED", p1, Data)
+	
+	if ModerationSeconds ~= nil then
+		config.moderationMs = tostring((math.round(ModerationSeconds * 1000)))
+	end
+	SendBuildExperienceEventModule("CHAT_PHOTO_UPLOAD_FINISHED", p1, config)
 end

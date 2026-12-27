@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -70,12 +67,12 @@ function InteractiveAlert.render(p1)
 				})
 			})
 		end else p1.props.titleContent
-		local ClampedXDelta = math.clamp(p1.props.screenSize.X - 48, MinValue, MaxValue) - 48
+		local ClampedValueDelta = math.clamp(p1.props.screenSize.X - 48, MinValue, MaxValue) - 48
 		local FooterContent: () -> any = p1.props.footerContent
 		
 		if p1.props.footerText then
 			local ScaledBaseSize1 = _Font.BaseSize * _Font.Footer.RelativeSize
-			local TextHeightModule = p1.props.footerText and GetTextHeightModule(p1.props.footerText, GetFontFromFontStyleModule(_Font.Footer), _Font.BaseSize * _Font.Footer.RelativeSize, ClampedXDelta, 100) or 0
+			local TextHeightModule = p1.props.footerText and GetTextHeightModule(p1.props.footerText, GetFontFromFontStyleModule(_Font.Footer), _Font.BaseSize * _Font.Footer.RelativeSize, ClampedValueDelta, 100) or 0
 			
 			FooterContent = function()
 				-- upvalues: RoactModule (upval), GenericTextLabelModule (upval), Theme (copy), _Font (copy), p1 (upval), ScaledBaseSize1 (copy), TextHeightModule (copy)
@@ -91,7 +88,7 @@ function InteractiveAlert.render(p1)
 				})
 			end
 		end
-		local TextHeightModule1 = p1.props.bodyText and GetTextHeightModule(p1.props.bodyText, FontFromFontStyleModule, ScaledBaseSize, ClampedXDelta, 200) or 0
+		local TextHeightModule1 = p1.props.bodyText and GetTextHeightModule(p1.props.bodyText, FontFromFontStyleModule, ScaledBaseSize, ClampedValueDelta, 200) or 0
 		
 		return RoactModule.createElement(AlertModule, {
 			anchorPoint = p1.props.anchorPoint,

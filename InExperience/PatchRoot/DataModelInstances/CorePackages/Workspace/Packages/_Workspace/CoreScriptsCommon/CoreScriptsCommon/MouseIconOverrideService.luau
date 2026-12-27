@@ -1,15 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local List = {}
 
-local function update()
+local function _()
 	-- upvalues: List (copy), UserInputService (copy)
-	local Item = List[#List]
+	local Entry = List[#List]
 	
-	if Item then
-		UserInputService.OverrideMouseIconBehavior = Item[2]
+	if Entry then
+		UserInputService.OverrideMouseIconBehavior = Entry[2]
+		
+		return
 	else
 		UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.None
 	end
@@ -22,17 +21,19 @@ return {
 		assert(typeof(p2) == "EnumItem", "behavior")
 		assert(p2.EnumType == Enum.OverrideMouseIconBehavior, "behavior.EnumType")
 		
-		for i, Value in ipairs(List) do
-			if Value[1] == p1 then
+		for i, value in ipairs(List) do
+			if value[1] == p1 then
 				table.remove(List, i)
 				break
 			end
 		end
 		table.insert(List, { p1, p2 })
-		local Item = List[#List]
+		local Entry = List[#List]
 		
-		if Item then
-			UserInputService.OverrideMouseIconBehavior = Item[2]
+		if Entry then
+			UserInputService.OverrideMouseIconBehavior = Entry[2]
+			
+			return
 		else
 			UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.None
 		end
@@ -42,8 +43,8 @@ return {
 		assert(type(p3) == "userdata" or type(p3) == "string", "key")
 		local Index = nil
 		
-		for i, Value in ipairs(List) do
-			if Value[1] == p3 then
+		for i, value in ipairs(List) do
+			if value[1] == p3 then
 				Index = i
 				break
 			end
@@ -51,10 +52,12 @@ return {
 		if Index then
 			table.remove(List, Index)
 		end
-		local Item = List[#List]
+		local Entry = List[#List]
 		
-		if Item then
-			UserInputService.OverrideMouseIconBehavior = Item[2]
+		if Entry then
+			UserInputService.OverrideMouseIconBehavior = Entry[2]
+			
+			return
 		else
 			UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.None
 		end

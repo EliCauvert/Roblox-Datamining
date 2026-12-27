@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 19.9ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local Normalize = require(Parent.AvatarExperienceCommon).Utils.normalize
 local NormalizeBooleanFunction = Normalize.normalizeBoolean
@@ -13,7 +10,7 @@ local HttpService = game:GetService("HttpService")
 local _ = require(AvatarExperienceCatalog.Models.CatalogCategories)
 local FFlagAXCatalogCategoriesSDUI = require(Parent.AvatarExperienceFlags).FFlagAXCatalogCategoriesSDUI
 
-local function SearchUuid()
+local function _()
 	-- upvalues: HttpService (copy)
 	return HttpService:GenerateGUID(true)
 end
@@ -22,9 +19,9 @@ local function extractShowCatalogContentActionRequestParams(p1)
 	local RequestParams = nil
 	
 	if p1.props and p1.props.OnActivated then
-		for _, Value in p1.props.OnActivated do
-			if Value.componentType == "ShowCatalogContentAction" then
-				RequestParams = Value.props and Value.props.requestParams
+		for _, value in p1.props.OnActivated do
+			if value.componentType == "ShowCatalogContentAction" then
+				RequestParams = value.props and value.props.requestParams
 				
 				return RequestParams
 			end
@@ -37,9 +34,9 @@ local function extractWidgetContext(p2)
 	local Context = nil
 	
 	if p2.props and p2.props.OnActivated then
-		for _, Value in p2.props.OnActivated do
-			if Value.componentType == "ShowWidgetContentAction" then
-				Context = Value.props and (Value.props.requestParams and Value.props.requestParams.context)
+		for _, value in p2.props.OnActivated do
+			if value.componentType == "ShowWidgetContentAction" then
+				Context = value.props and (value.props.requestParams and value.props.requestParams.context)
 				
 				return Context
 			end
@@ -48,7 +45,7 @@ local function extractWidgetContext(p2)
 	return Context
 end
 
-local function stringToBoolean(p3)
+local _ = function(p3)
 	if type(p3) == "boolean" then
 		return p3, nil
 	elseif type(p3) ~= "string" then
@@ -68,15 +65,15 @@ local function splitCommaSeparatedString(Text: string)
 	end
 	local List = {}
 	
-	for _, Value in string.split(Text, ",") do
-		if Value ~= "" then
-			table.insert(List, Value)
+	for _, value in string.split(Text, ",") do
+		if value ~= "" then
+			table.insert(List, value)
 		end
 	end
 	return #List > 0 and List or nil
 end
 
-local function normalizeAssetTypeIdStrings(p3)
+local _ = function(p3)
 	-- upvalues: extractShowCatalogContentActionRequestParams (copy), NormalizeStringFunction (copy), splitCommaSeparatedString (copy)
 	local ExtractShowCatalogContentActionRequestParamsResult = extractShowCatalogContentActionRequestParams(p3)
 	local AssetTypeIds = ExtractShowCatalogContentActionRequestParamsResult and ExtractShowCatalogContentActionRequestParamsResult.assetTypeIds
@@ -93,7 +90,7 @@ local function normalizeAssetTypeIdStrings(p3)
 	end
 end
 
-local function normalizeBundleTypes(p3)
+local _ = function(p3)
 	-- upvalues: extractShowCatalogContentActionRequestParams (copy), NormalizeStringFunction (copy), splitCommaSeparatedString (copy)
 	local ExtractShowCatalogContentActionRequestParamsResult = extractShowCatalogContentActionRequestParams(p3)
 	local BundleTypeIds = ExtractShowCatalogContentActionRequestParamsResult and ExtractShowCatalogContentActionRequestParamsResult.bundleTypeIds
@@ -110,7 +107,7 @@ local function normalizeBundleTypes(p3)
 	end
 end
 
-local function normalizeTaxonomy(p3)
+local _ = function(p3)
 	-- upvalues: extractShowCatalogContentActionRequestParams (copy), NormalizeNotEmptyStringFunction (copy)
 	local ExtractShowCatalogContentActionRequestParamsResult = extractShowCatalogContentActionRequestParams(p3)
 	local NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2 = NormalizeNotEmptyStringFunction(ExtractShowCatalogContentActionRequestParamsResult and ExtractShowCatalogContentActionRequestParamsResult.taxonomyId)
@@ -118,17 +115,17 @@ local function normalizeTaxonomy(p3)
 	return NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2
 end
 
-local function normalizeWidgetContext(p3)
+local _ = function(p3)
 	-- upvalues: extractWidgetContext (copy)
 	return extractWidgetContext(p3), nil
 end
 
-local function normalizeSearchUuid()
+local _ = function()
 	-- upvalues: HttpService (copy)
 	return HttpService:GenerateGUID(true), nil
 end
 
-local function normalizePillTitle(p3)
+local _ = function(p3)
 	-- upvalues: FFlagAXCatalogCategoriesSDUI (copy), NormalizeNotEmptyStringFunction (copy), NormalizeStringFunction (copy)
 	local PillTitle = p3.props and p3.props.pillTitle
 	
@@ -143,7 +140,7 @@ local function normalizePillTitle(p3)
 	end
 end
 
-local function normalizePillId(p3)
+local _ = function(p3)
 	-- upvalues: FFlagAXCatalogCategoriesSDUI (copy), NormalizeNotEmptyStringFunction (copy), NormalizeStringFunction (copy)
 	local PillId = p3.props and p3.props.pillId
 	
@@ -158,7 +155,7 @@ local function normalizePillId(p3)
 	end
 end
 
-local function normalizeTimeToRefresh(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeNumberFunction (copy)
 	local TimeToRefresh = p3.props and p3.props.timeToRefresh
 	
@@ -177,14 +174,14 @@ local function normalizeTimeToRefresh(p3)
 	end
 end
 
-local function normalizeCameraFocus(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeNotEmptyStringFunction (copy)
 	local NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2 = NormalizeNotEmptyStringFunction(p3.props and p3.props.cameraFocus)
 	
 	return NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2
 end
 
-local function normalizeCameraZoomRadius(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeNumberFunction (copy)
 	local CameraZoomRadius = p3.props and p3.props.cameraZoomRadius
 	
@@ -203,7 +200,7 @@ local function normalizeCameraZoomRadius(p3)
 	end
 end
 
-local function normalizeCanAnimateCameraBasedMood(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeBooleanFunction (copy)
 	local CanAnimateCameraBasedMood = p3.props and p3.props.canAnimateCameraBasedMood
 	
@@ -239,7 +236,7 @@ local function normalizeCanAnimateCameraBasedMood(p3)
 	end
 end
 
-local function normalizeDisableFilters(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeBooleanFunction (copy)
 	local DisableFilters = p3.props and p3.props.disableFilters
 	
@@ -275,14 +272,14 @@ local function normalizeDisableFilters(p3)
 	end
 end
 
-local function normalizePageType(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeNotEmptyStringFunction (copy)
 	local NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2 = NormalizeNotEmptyStringFunction(p3.props and p3.props.pageType)
 	
 	return NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2
 end
 
-local function normalizeLooksWidgetContextForOrganicContent(p3)
+local _ = function(p3)
 	-- upvalues: extractShowCatalogContentActionRequestParams (copy), NormalizeStringFunction (copy)
 	local ExtractShowCatalogContentActionRequestParamsResult = extractShowCatalogContentActionRequestParams(p3)
 	local Context = ExtractShowCatalogContentActionRequestParamsResult and ExtractShowCatalogContentActionRequestParamsResult.context
@@ -296,21 +293,21 @@ local function normalizeLooksWidgetContextForOrganicContent(p3)
 	end
 end
 
-local function normalizeTooltipKey(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeNotEmptyStringFunction (copy)
 	local NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2 = NormalizeNotEmptyStringFunction(p3.props and p3.props.tooltipKey)
 	
 	return NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2
 end
 
-local function normalizeTooltipBody(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeNotEmptyStringFunction (copy)
 	local NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2 = NormalizeNotEmptyStringFunction(p3.props and p3.props.tooltipBody)
 	
 	return NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2
 end
 
-local function normalizeTileType(p3)
+local _ = function(p3)
 	-- upvalues: NormalizeNotEmptyStringFunction (copy)
 	local NormalizeNotEmptyStringResult, NormalizeNotEmptyStringResult2 = NormalizeNotEmptyStringFunction(p3.props and p3.props.tileType)
 	
@@ -328,8 +325,8 @@ v1 = function(p3)
 	local List = {}
 	local List1 = {}
 	
-	for _, Config in p3.props.Configs do
-		local CallbackResult, CallbackResult2 = Callback(Config)
+	for _, config in p3.props.Configs do
+		local CallbackResult, CallbackResult2 = Callback(config)
 		
 		if CallbackResult2 then
 			table.insert(List1, CallbackResult2)
@@ -408,82 +405,92 @@ local function normalizeCategoryOrSubcategory(p4, p5)
 		table.insert(List, "Title: " .. NormalizeNotEmptyStringResult8)
 	end
 	local Guid = HttpService:GenerateGUID(true)
+	local v2 = nil
+	
+	if v2 then
+		table.insert(List, "SearchUuid: " .. v2)
+	end
 	local ExtractShowCatalogContentActionRequestParamsResult = extractShowCatalogContentActionRequestParams(p4)
 	local AssetTypeIds = ExtractShowCatalogContentActionRequestParamsResult and ExtractShowCatalogContentActionRequestParamsResult.assetTypeIds
 	local AssetTypeIdStrings = nil
-	local v2 = nil
+	local v3 = nil
 	
 	if AssetTypeIds == nil or AssetTypeIds == "" then
 		AssetTypeIdStrings = nil
-		v2 = nil
+		v3 = nil
 	else
 		local NormalizeStringResult, NormalizeStringResult2 = NormalizeStringFunction(AssetTypeIds)
 		
 		if NormalizeStringResult2 then
 			AssetTypeIdStrings = nil
-			v2 = NormalizeStringResult2
+			v3 = NormalizeStringResult2
 		else
 			AssetTypeIdStrings = splitCommaSeparatedString(NormalizeStringResult)
-			v2 = nil
+			v3 = nil
 		end
 	end
-	if v2 then
-		table.insert(List, "AssetTypeIdStrings: " .. v2)
+	if v3 then
+		table.insert(List, "AssetTypeIdStrings: " .. v3)
 	end
 	local ExtractShowCatalogContentActionRequestParamsResult1 = extractShowCatalogContentActionRequestParams(p4)
 	local BundleTypeIds = ExtractShowCatalogContentActionRequestParamsResult1 and ExtractShowCatalogContentActionRequestParamsResult1.bundleTypeIds
-	local v3 = nil
+	local v4 = nil
 	local BundleTypes = nil
 	
 	if BundleTypeIds == nil or BundleTypeIds == "" then
 		BundleTypes = nil
-		v3 = nil
+		v4 = nil
 	else
 		local NormalizeStringResult1, NormalizeStringResult2_1 = NormalizeStringFunction(BundleTypeIds)
 		
 		if NormalizeStringResult2_1 then
 			BundleTypes = nil
-			v3 = NormalizeStringResult2_1
+			v4 = NormalizeStringResult2_1
 		else
 			BundleTypes = splitCommaSeparatedString(NormalizeStringResult1)
-			v3 = nil
+			v4 = nil
 		end
 	end
-	if v3 then
-		table.insert(List, "BundleTypes: " .. v3)
+	if v4 then
+		table.insert(List, "BundleTypes: " .. v4)
 	end
-	local v4 = nil
+	local v5 = nil
 	
 	if FFlagAXCatalogCategoriesSDUI then
 		local ExtractShowCatalogContentActionRequestParamsResult2 = extractShowCatalogContentActionRequestParams(p4)
 		local NormalizeNotEmptyStringResult2_4
-		v4, NormalizeNotEmptyStringResult2_4 = NormalizeNotEmptyStringFunction(ExtractShowCatalogContentActionRequestParamsResult2 and ExtractShowCatalogContentActionRequestParamsResult2.taxonomyId)
+		v5, NormalizeNotEmptyStringResult2_4 = NormalizeNotEmptyStringFunction(ExtractShowCatalogContentActionRequestParamsResult2 and ExtractShowCatalogContentActionRequestParamsResult2.taxonomyId)
 		
 		if NormalizeNotEmptyStringResult2_4 then
 			table.insert(List, "Taxonomy: " .. NormalizeNotEmptyStringResult2_4)
 		end
 	end
 	local ExtractWidgetContextResult = extractWidgetContext(p4)
+	local v6 = nil
+	
+	if v6 then
+		table.insert(List, "WidgetContext: " .. v6)
+	end
 	local TimeToRefresh = p4.props and p4.props.timeToRefresh
 	local TimeToRefresh1 = nil
-	local v5 = nil
+	local v7 = nil
 	
 	if TimeToRefresh == nil or TimeToRefresh == "" then
 		TimeToRefresh1 = nil
-		v5 = nil
+		v7 = nil
 	else
 		if type(TimeToRefresh) == "string" then
 			TimeToRefresh = tonumber(TimeToRefresh)
 		end
 		if TimeToRefresh == nil then
 			TimeToRefresh1 = nil
-			v5 = nil
+			v7 = nil
 		else
-			TimeToRefresh1, v132 = NormalizeNumberFunction(TimeToRefresh)
+			TimeToRefresh1, v134 = NormalizeNumberFunction(TimeToRefresh)
 		end
 	end
-	if v5 then
-		table.insert(List, "TimeToRefresh: " .. v5)
+	if v7 then
+		table.insert(List, "TimeToRefresh: " .. v7)
 	end
 	local NormalizeNotEmptyStringResult9, NormalizeNotEmptyStringResult2_5 = NormalizeNotEmptyStringFunction(p4.props and p4.props.cameraFocus)
 	
@@ -492,110 +499,110 @@ local function normalizeCategoryOrSubcategory(p4, p5)
 	end
 	local CameraZoomRadius = p4.props and p4.props.cameraZoomRadius
 	local CameraZoomRadius1 = nil
-	local v6 = nil
+	local v8 = nil
 	
 	if CameraZoomRadius == nil or CameraZoomRadius == "" then
 		CameraZoomRadius1 = nil
-		v6 = nil
+		v8 = nil
 	else
 		if type(CameraZoomRadius) == "string" then
 			CameraZoomRadius = tonumber(CameraZoomRadius)
 		end
 		if CameraZoomRadius == nil then
 			CameraZoomRadius1 = nil
-			v6 = nil
+			v8 = nil
 		else
-			CameraZoomRadius1, v139 = NormalizeNumberFunction(CameraZoomRadius)
+			CameraZoomRadius1, v141 = NormalizeNumberFunction(CameraZoomRadius)
 		end
 	end
-	if v6 then
-		table.insert(List, "CameraZoomRadius: " .. v6)
+	if v8 then
+		table.insert(List, "CameraZoomRadius: " .. v8)
 	end
 	local Subcategories = nil
 	
 	if not p5.isSubcategory then
-		local v7
-		Subcategories, v143 = v1(p4)
+		local v9
+		Subcategories, v145 = v1(p4)
 		
-		if v7 then
-			table.insert(List, "Subcategories: " .. v7)
+		if v9 then
+			table.insert(List, "Subcategories: " .. v9)
 		end
 	end
 	local CanAnimateCameraBasedMood = p4.props and p4.props.canAnimateCameraBasedMood
 	local CanAnimateCameraBasedMood1 = nil
-	local v8 = nil
+	local v10 = nil
 	
 	if CanAnimateCameraBasedMood == nil or CanAnimateCameraBasedMood == "" then
 		CanAnimateCameraBasedMood1 = nil
-		v8 = nil
+		v10 = nil
 	else
-		local v9 = nil
+		local v11 = nil
 		local Flag1 = nil
 		if type(CanAnimateCameraBasedMood) == "boolean" then
 			Flag1 = CanAnimateCameraBasedMood
-			v9 = nil
+			v11 = nil
 		elseif type(CanAnimateCameraBasedMood) == "string" then
 			if CanAnimateCameraBasedMood == "True" then
 				Flag1 = true
-				v9 = nil
+				v11 = nil
 			elseif CanAnimateCameraBasedMood == "False" then
 				Flag1 = false
-				v9 = nil
+				v11 = nil
 			else
 				Flag1 = nil
-				v9 = "Invalid boolean string value, expected \"True\" or \"False\""
+				v11 = "Invalid boolean string value, expected \"True\" or \"False\""
 			end
 		else
 			Flag1 = nil
-			v9 = "Expected boolean or string"
+			v11 = "Expected boolean or string"
 		end
-		if v9 then
+		if v11 then
 			CanAnimateCameraBasedMood1 = nil
-			v8 = v9
+			v10 = v11
 		else
-			CanAnimateCameraBasedMood1, v146 = NormalizeBooleanFunction(Flag1)
+			CanAnimateCameraBasedMood1, v148 = NormalizeBooleanFunction(Flag1)
 		end
 	end
-	if v8 then
-		table.insert(List, "CanAnimateCameraBasedMood: " .. v8)
+	if v10 then
+		table.insert(List, "CanAnimateCameraBasedMood: " .. v10)
 	end
 	local DisableFilters = p4.props and p4.props.disableFilters
-	local v10 = nil
+	local v12 = nil
 	local DisableFilters1 = nil
 	
 	if DisableFilters == nil or DisableFilters == "" then
 		DisableFilters1 = nil
-		v10 = nil
+		v12 = nil
 	else
 		local Flag = nil
-		local v11 = nil
+		local v13 = nil
 		if type(DisableFilters) == "boolean" then
 			Flag = DisableFilters
-			v11 = nil
+			v13 = nil
 		elseif type(DisableFilters) == "string" then
 			if DisableFilters == "True" then
 				Flag = true
-				v11 = nil
+				v13 = nil
 			elseif DisableFilters == "False" then
 				Flag = false
-				v11 = nil
+				v13 = nil
 			else
 				Flag = nil
-				v11 = "Invalid boolean string value, expected \"True\" or \"False\""
+				v13 = "Invalid boolean string value, expected \"True\" or \"False\""
 			end
 		else
 			Flag = nil
-			v11 = "Expected boolean or string"
+			v13 = "Expected boolean or string"
 		end
-		if v11 then
+		if v13 then
 			DisableFilters1 = nil
-			v10 = v11
+			v12 = v13
 		else
-			DisableFilters1, v151 = NormalizeBooleanFunction(Flag)
+			DisableFilters1, v153 = NormalizeBooleanFunction(Flag)
 		end
 	end
-	if v10 then
-		table.insert(List, "DisableFilters: " .. v10)
+	if v12 then
+		table.insert(List, "DisableFilters: " .. v12)
 	end
 	local NormalizeNotEmptyStringResult10, NormalizeNotEmptyStringResult2_6 = NormalizeNotEmptyStringFunction(p4.props and p4.props.pageType)
 	
@@ -604,17 +611,17 @@ local function normalizeCategoryOrSubcategory(p4, p5)
 	end
 	local ExtractShowCatalogContentActionRequestParamsResult3 = extractShowCatalogContentActionRequestParams(p4)
 	local Context = ExtractShowCatalogContentActionRequestParamsResult3 and ExtractShowCatalogContentActionRequestParamsResult3.context
-	local v12 = nil
+	local v14 = nil
 	local LooksWidgetContextForOrganicContent = nil
 	
 	if Context == nil or Context == "" then
 		LooksWidgetContextForOrganicContent = nil
-		v12 = nil
+		v14 = nil
 	else
-		LooksWidgetContextForOrganicContent, v141 = NormalizeStringFunction(Context)
+		LooksWidgetContextForOrganicContent, v143 = NormalizeStringFunction(Context)
 	end
-	if v12 then
-		table.insert(List, "LooksWidgetContextForOrganicContent: " .. v12)
+	if v14 then
+		table.insert(List, "LooksWidgetContextForOrganicContent: " .. v14)
 	end
 	local NormalizeNotEmptyStringResult11, NormalizeNotEmptyStringResult2_7 = NormalizeNotEmptyStringFunction(p4.props and p4.props.tooltipKey)
 	
@@ -634,7 +641,7 @@ local function normalizeCategoryOrSubcategory(p4, p5)
 	if #List > 0 then
 		return nil, (if p5.isSubcategory then "Subcategory" else "Category") .. " normalization failed: " .. table.concat(List, "; ")
 	end
-	local Data = {
+	local config = {
 		Id = Id,
 		Name = Name,
 		LocalizedTitle = LocalizedTitle,
@@ -642,7 +649,7 @@ local function normalizeCategoryOrSubcategory(p4, p5)
 		SearchUuid = Guid,
 		AssetTypeIdStrings = AssetTypeIdStrings,
 		BundleTypes = BundleTypes,
-		TaxonomyUuid = if FFlagAXCatalogCategoriesSDUI then v4 else nil,
+		TaxonomyUuid = if FFlagAXCatalogCategoriesSDUI then v5 else nil,
 		WidgetContext = ExtractWidgetContextResult,
 		TimeToRefresh = TimeToRefresh1,
 		CameraFocus = NormalizeNotEmptyStringResult9,
@@ -657,11 +664,11 @@ local function normalizeCategoryOrSubcategory(p4, p5)
 	}
 	
 	if p5.isSubcategory then
-		Data.isSubcategory = true
+		config.isSubcategory = true
 	elseif Subcategories and #Subcategories > 0 then
-		Data.Subcategories = Subcategories
+		config.Subcategories = Subcategories
 	end
-	return Data, nil
+	return config, nil
 end
 
 Callback = function(p4)
@@ -686,8 +693,8 @@ local NormalizeTableFn = MakeNormalizeTableFnFunction({
 			local List1 = {}
 			local List2 = {}
 			
-			for _, Value in List do
-				local v3, v4 = v2(Value)
+			for _, value in List do
+				local v3, v4 = v2(value)
 				
 				if v4 then
 					table.insert(List2, v4)

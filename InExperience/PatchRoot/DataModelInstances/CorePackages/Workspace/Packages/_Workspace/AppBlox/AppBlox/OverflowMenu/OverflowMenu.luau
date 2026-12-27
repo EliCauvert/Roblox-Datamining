@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local AppBlox = script:FindFirstAncestor("AppBlox")
+﻿local AppBlox = script:FindFirstAncestor("AppBlox")
 local Parent = AppBlox.Parent
-local BuilderIconsModule = require(Parent.BuilderIcons)
 local CryoModule = require(Parent.Cryo)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local ThreeDotsHorizontal = BuilderIconsModule.Icon.ThreeDotsHorizontal
+local ThreeDotsHorizontal = require(Parent.BuilderIcons).Icon.ThreeDotsHorizontal
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local UseFocusNavigableSurfaceRegistryConnectionFunction = FocusNavigationUtilsModule.useFocusNavigableSurfaceRegistryConnection
 local ButtonVariant = FoundationModule.Enums.ButtonVariant

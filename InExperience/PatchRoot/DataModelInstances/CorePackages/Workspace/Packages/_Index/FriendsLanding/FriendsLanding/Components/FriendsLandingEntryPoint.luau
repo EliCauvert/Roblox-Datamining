@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local DependenciesModule = require(FriendsLanding.dependencies)
 local Roact = DependenciesModule.Roact
@@ -63,6 +60,8 @@ function FriendsLandingEntryPoint.init(p1)
 		
 		if FFlagFriendsDeepLinkScrollToCandidates and Filter ~= p1.state.filter then
 			p1:setState({ filter = Filter, initialSection = Roact.None })
+			
+			return
 		else
 			p1:setState({ filter = Filter })
 		end

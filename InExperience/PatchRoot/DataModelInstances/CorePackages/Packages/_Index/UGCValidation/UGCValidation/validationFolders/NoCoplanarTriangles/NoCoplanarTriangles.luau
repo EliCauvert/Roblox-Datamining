@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -25,19 +22,19 @@ return {
 		local UploadCategory = p2.uploadCategory
 		
 		if (UploadCategory == ValidationEnumsModule.UploadCategory.TORSO_AND_LIMBS or UploadCategory == ValidationEnumsModule.UploadCategory.DYNAMIC_HEAD) and not GetFFlagUGCValidateCoplanarTriTestBodyModule() then return end
-		for MeshName, Value in p2.renderMeshesData do
-			local Editable = Value.editable
-			local Scale = Value.scale
-			local OriginalSize = Value.originalSize
+		for MeshName, value in p2.renderMeshesData do
+			local Editable = value.editable
+			local Scale = value.scale
+			local OriginalSize = value.originalSize
 			
 			if not FloatEqualsModule(OriginalSize.X, 0) and not FloatEqualsModule(OriginalSize.Y, 0) and not FloatEqualsModule(OriginalSize.Z, 0) then
 				local EditableMeshTriCount = UGCValidationService:GetEditableMeshTriCount(Editable)
-				local FlooredEditableMeshTriCount = math.floor(GetFIntMaxCoplanarIntersectionsPercentageModule() / 100 * EditableMeshTriCount)
+				local Floored = math.floor(GetFIntMaxCoplanarIntersectionsPercentageModule() / 100 * EditableMeshTriCount)
 				
-				if UGCValidationService:IsEditableMeshNumCoplanarIntersectionsOverLimit(Editable, FlooredEditableMeshTriCount, Scale, true) then
+				if UGCValidationService:IsEditableMeshNumCoplanarIntersectionsOverLimit(Editable, Floored, Scale, true) then
 					p1:fail(ErrorSourceStringsModule.Keys.CoplanarTri_TooMany, {
 						MeshName = MeshName,
-						MaxIntersections = tostring(FlooredEditableMeshTriCount),
+						MaxIntersections = tostring(Floored),
 						TriangleCount = tostring(EditableMeshTriCount)
 					})
 				end

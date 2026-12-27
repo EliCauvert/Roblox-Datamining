@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -28,7 +25,7 @@ local function BulkPurchaseErrorText(p1)
 	})
 end
 
-local Map = {
+local config = {
 	[ErrorCodeEnumModule.InsufficientRobux] = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorPrompt.ErrorReasonInsufficientRobux",
 	[ErrorCodeEnumModule.QuotaExceeded] = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorPrompt.ErrorReasonQuotaExceeded",
 	[ErrorCodeEnumModule.NotForSale] = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorPrompt.ErrorReasonNotForSale",
@@ -43,7 +40,7 @@ local Map = {
 	[ErrorCodeEnumModule.TwoStepVerificationRequired] = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorPrompt.ErrorReason2SV",
 	[ErrorCodeEnumModule.PlaceInvalid] = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorPrompt.ErrorReasonNotAvailableInExperience"
 }
-local Map1 = {
+local config1 = {
 	[ErrorCodeEnumModule.InsufficientRobux] = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorPrompt.TryAgainMoreRobux",
 	[ErrorCodeEnumModule.QuotaExceeded] = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorPrompt.TryAgainWait",
 	[ErrorCodeEnumModule.NotForSale] = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorPrompt.TryAgainOtherItems",
@@ -60,17 +57,17 @@ local Map1 = {
 }
 
 return function(p1)
-	-- upvalues: UseDesignTokensFunction (copy), Map (copy), Map1 (copy), AddEconomicRestrictionKeysToLocalizationFunction (copy), UseLocalizationFunction (copy), ErrorCodeEnumModule (copy), FormatEconomicRestrictionTextFunction (copy), ReactModule (copy), BulkPurchaseErrorText (copy), AlertPromptModule (copy)
+	-- upvalues: UseDesignTokensFunction (copy), config (copy), config1 (copy), AddEconomicRestrictionKeysToLocalizationFunction (copy), UseLocalizationFunction (copy), ErrorCodeEnumModule (copy), FormatEconomicRestrictionTextFunction (copy), ReactModule (copy), BulkPurchaseErrorText (copy), AlertPromptModule (copy)
 	local UseDesignTokensResult = UseDesignTokensFunction()
 	local UseLocalizationResult = nil
-	local Data = {
+	local config2 = {
 		title = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.ErrorHeading",
 		dismissCTA = "CoreScripts.BulkPurchasePrompt.CompletedPrompt.DismissCTA",
-		errorReason = Map[p1.errorCode],
-		tryAgain = Map1[p1.errorCode]
+		errorReason = config[p1.errorCode],
+		tryAgain = config1[p1.errorCode]
 	}
-	AddEconomicRestrictionKeysToLocalizationFunction(Data)
-	UseLocalizationResult = UseLocalizationFunction(Data)
+	AddEconomicRestrictionKeysToLocalizationFunction(config2)
+	UseLocalizationResult = UseLocalizationFunction(config2)
 	
 	if p1.errorCode == ErrorCodeEnumModule.EconomicRestriction and p1.errorMetadata then
 		UseLocalizationResult.errorReason = FormatEconomicRestrictionTextFunction(UseLocalizationResult, p1.errorMetadata, true)

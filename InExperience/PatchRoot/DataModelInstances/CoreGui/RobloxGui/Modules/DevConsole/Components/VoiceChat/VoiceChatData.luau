@@ -1,35 +1,32 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local SignalModule = require(script.Parent.Parent.Parent.Signal)
+﻿local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local VoiceChatService = game:GetService("VoiceChatService")
-local Module = {}
-Module.__index = Module
+local VoiceChatDataModule = {}
+VoiceChatDataModule.__index = VoiceChatDataModule
 
-function Module.new()
-	-- upvalues: Module (copy), SignalModule (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T._statsUpdated = SignalModule.new()
-	T._statsData = {}
-	T._isRunning = false
+function VoiceChatDataModule.new()
+	-- upvalues: VoiceChatDataModule (copy), SignalModule (copy)
+	local t = {}
+	setmetatable(t, VoiceChatDataModule)
+	t._statsUpdated = SignalModule.new()
+	t._statsData = {}
+	t._isRunning = false
 	
-	return T
+	return t
 end
 
-function Module:Signal()
+function VoiceChatDataModule:Signal()
 	return self._statsUpdated
 end
 
-function Module:getCurrentData()
+function VoiceChatDataModule:getCurrentData()
 	return self._statsData
 end
 
-function Module:isRunning()
+function VoiceChatDataModule:isRunning()
 	return self._isRunning
 end
 
-function Module:start()
+function VoiceChatDataModule:start()
 	-- upvalues: VoiceChatService (copy)
 	if VoiceChatService and not self._statsListenerConnection then
 		self._statsListenerConnection = VoiceChatService.VoiceChatStatsCollected:Connect(function()
@@ -41,7 +38,7 @@ function Module:start()
 	end
 end
 
-function Module:stop()
+function VoiceChatDataModule:stop()
 	self._isRunning = false
 	
 	if self._statsListenerConnection then
@@ -49,4 +46,4 @@ function Module:stop()
 	end
 end
 
-return Module
+return VoiceChatDataModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 25.9ms ]]
-
-local Module = {}
+﻿local QueryManager = {}
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
@@ -56,11 +53,11 @@ local QueryInfo = QueryInfoModule.QueryInfo
 local ShouldWriteResultFunction = QueryInfoModule.shouldWriteResult
 local CacheWriteBehavior = QueryInfoModule.CacheWriteBehavior
 local HasOwnPropertyModule = require(Parent.luaUtils.hasOwnProperty)
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1.new(Cache)
-	-- upvalues: Module1 (copy), Map (copy), WeakMap (copy), LocalState (copy), Boolean (copy)
+function Module.new(Cache)
+	-- upvalues: Module (copy), Map (copy), WeakMap (copy), LocalState (copy), Boolean (copy)
 	local Cache1 = Cache.cache
 	local Link = Cache.link
 	local QueryDeduplication = Cache.queryDeduplication
@@ -79,31 +76,31 @@ function Module1.new(Cache)
 	if ClientAwareness == nil then
 		ClientAwareness = {}
 	end
-	local Meta = setmetatable({}, Module1)
-	Meta.clientAwareness = {}
-	Meta.queries = Map.new()
-	Meta.fetchCancelFns = Map.new()
-	Meta.transformCache = WeakMap.new()
-	Meta.queryIdCounter = 1
-	Meta.requestIdCounter = 1
-	Meta.mutationIdCounter = 1
-	Meta.inFlightLinkObservables = Map.new()
-	Meta.cache = Cache1
-	Meta.link = Link
-	Meta.queryDeduplication = QueryDeduplication
-	Meta.clientAwareness = ClientAwareness
-	Meta.localState = LocalState1 or LocalState.new({ cache = Cache1 })
-	Meta.ssrMode = SsrMode
-	Meta.assumeImmutableResults = Boolean.toJSBoolean(AssumeImmutableResults)
-	Meta.onBroadcast = OnBroadcast
+	local self = setmetatable({}, Module)
+	self.clientAwareness = {}
+	self.queries = Map.new()
+	self.fetchCancelFns = Map.new()
+	self.transformCache = WeakMap.new()
+	self.queryIdCounter = 1
+	self.requestIdCounter = 1
+	self.mutationIdCounter = 1
+	self.inFlightLinkObservables = Map.new()
+	self.cache = Cache1
+	self.link = Link
+	self.queryDeduplication = QueryDeduplication
+	self.clientAwareness = ClientAwareness
+	self.localState = LocalState1 or LocalState.new({ cache = Cache1 })
+	self.ssrMode = SsrMode
+	self.assumeImmutableResults = Boolean.toJSBoolean(AssumeImmutableResults)
+	self.onBroadcast = OnBroadcast
 	
-	if Boolean.toJSBoolean(Meta.onBroadcast) then
-		Meta.mutationStore = {}
+	if Boolean.toJSBoolean(self.onBroadcast) then
+		self.mutationStore = {}
 	end
-	return Meta
+	return self
 end
 
-function Module1:stop()
+function Module:stop()
 	-- upvalues: InvariantError (copy)
 	self.queries:forEach(function(_, p1)
 		-- upvalues: self (copy)
@@ -112,7 +109,7 @@ function Module1:stop()
 	self:cancelPendingFetches(InvariantError.new("QueryManager stopped while query was in flight"))
 end
 
-function Module1:cancelPendingFetches(QueryManagerStoppedWhileQueryWasInFlight)
+function Module:cancelPendingFetches(QueryManagerStoppedWhileQueryWasInFlight)
 	self.fetchCancelFns:forEach(function(Callback)
 		-- upvalues: QueryManagerStoppedWhileQueryWasInFlight (copy)
 		return Callback(QueryManagerStoppedWhileQueryWasInFlight)
@@ -120,7 +117,7 @@ function Module1:cancelPendingFetches(QueryManagerStoppedWhileQueryWasInFlight)
 	self.fetchCancelFns:clear()
 end
 
-function Module1.mutate(p1, p2)
+function Module.mutate(p1, p2)
 	-- upvalues: PromiseModule (copy), InvariantFunction (copy), Boolean (copy), AsyncMapFunction (copy), Object (copy), GraphQLResultHasErrorFunction (copy), ApolloError (copy), IsCallableModule (copy), InstanceofFunction (copy)
 	return PromiseModule.resolve():andThen(function()
 		-- upvalues: p2 (copy), InvariantFunction (upval), Boolean (upval), p1 (copy), PromiseModule (upval), AsyncMapFunction (upval), Object (upval), GraphQLResultHasErrorFunction (upval), ApolloError (upval), IsCallableModule (upval), InstanceofFunction (upval)
@@ -239,7 +236,7 @@ function Module1.mutate(p1, p2)
 	end)
 end
 
-function Module1:markMutationResult(AssignResult, p1)
+function Module:markMutationResult(AssignResult, p1)
 	-- upvalues: ShouldWriteResultFunction (copy), Boolean (copy), HasOwnPropertyModule (copy), GetOperationNameFunction (copy), Array (copy), Object (copy), PromiseModule (copy), ToJSBooleanFunction (copy)
 	if p1 == nil then
 		p1 = self.cache
@@ -277,7 +274,7 @@ function Module1:markMutationResult(AssignResult, p1)
 				local Result1 = DiffResult.result
 				
 				if DiffResult.complete and Boolean.toJSBoolean(Result1) then
-					local Data = { mutationResult = Result }
+					local config = { mutationResult = Result }
 					local OperationName1 = nil
 					
 					if Boolean.toJSBoolean(Document) then
@@ -286,9 +283,9 @@ function Module1:markMutationResult(AssignResult, p1)
 					else
 						OperationName1 = nil
 					end
-					Data.queryName = OperationName1
-					Data.queryVariables = Variables
-					local UpdateQueryResult = UpdateQuery(UpdateQueries, Result1, Data)
+					config.queryName = OperationName1
+					config.queryVariables = Variables
+					local UpdateQueryResult = UpdateQuery(UpdateQueries, Result1, config)
 					
 					if Boolean.toJSBoolean(UpdateQueryResult) then
 						table.insert(List, {
@@ -339,9 +336,9 @@ function Module1:markMutationResult(AssignResult, p1)
 					p2:modify({
 						id = "ROOT_MUTATION",
 						fields = function(_, p3, p4)
-							local Delete = p4.DELETE
+							local DELETE = p4.DELETE
 							
-							return if p4.fieldName == "__typename" then p3 else Delete
+							return if p4.fieldName == "__typename" then p3 else DELETE
 						end
 					})
 				end
@@ -364,7 +361,7 @@ function Module1:markMutationResult(AssignResult, p1)
 	return PromiseModule.resolve(Result)
 end
 
-function Module1:markMutationOptimistic(Callback, p1)
+function Module:markMutationOptimistic(Callback, p1)
 	-- upvalues: IsCallableModule (copy), Object (copy), InvariantFunction (copy)
 	local CallbackResult = nil
 	CallbackResult = if IsCallableModule(Callback) then Callback(p1.variables) else Callback
@@ -382,15 +379,15 @@ function Module1:markMutationOptimistic(Callback, p1)
 	end, p1.mutationId)
 end
 
-function Module1:fetchQuery(QueryId, p1, p2)
+function Module:fetchQuery(QueryId, p1, p2)
 	return self:fetchQueryObservable(QueryId, p1, p2).promise
 end
 
-function Module1:getQueryStore()
-	local T = {}
+function Module:getQueryStore()
+	local t = {}
 	self.queries:forEach(function(p1, Key)
-		-- upvalues: T (copy)
-		T[Key] = {
+		-- upvalues: t (copy)
+		t[Key] = {
 			variables = p1.variables,
 			networkStatus = p1.networkStatus,
 			networkError = p1.networkError,
@@ -398,10 +395,10 @@ function Module1:getQueryStore()
 		}
 	end)
 	
-	return T
+	return t
 end
 
-function Module1:resetErrors(p1)
+function Module:resetErrors(p1)
 	-- upvalues: Boolean (copy)
 	local GetResult = self.queries:get(p1)
 	
@@ -411,7 +408,7 @@ function Module1:resetErrors(p1)
 	end
 end
 
-function Module1:transform(Query)
+function Module:transform(Query)
 	-- upvalues: RemoveConnectionDirectiveFromDocumentFunction (copy), Boolean (copy), HasClientExportsFunction (copy), GetDefaultValuesFunction (copy), GetOperationDefinitionFunction (copy), Object (copy), Array (copy)
 	local TransformCache = self.transformCache
 	
@@ -420,7 +417,7 @@ function Module1:transform(Query)
 		local RemoveConnectionDirectiveFromDocumentResult = RemoveConnectionDirectiveFromDocumentFunction(self.cache:transformForLink(TransformDocumentResult))
 		local ClientQueryResult = self.localState:clientQuery(TransformDocumentResult)
 		local ServerQueryResult = if Boolean.toJSBoolean(RemoveConnectionDirectiveFromDocumentResult) then self.localState:serverQuery(RemoveConnectionDirectiveFromDocumentResult) else RemoveConnectionDirectiveFromDocumentResult
-		local Data = {
+		local config = {
 			document = TransformDocumentResult,
 			hasClientExports = HasClientExportsFunction(TransformDocumentResult),
 			hasForcedResolvers = self.localState:shouldForceResolvers(TransformDocumentResult),
@@ -435,28 +432,35 @@ function Module1:transform(Query)
 			})
 		}
 		
-		local function add(ClientQueryResult) --[[ Line: 851 | Recovered 4 calls inlined by the compiler ]]
-			-- upvalues: TransformCache (copy), Data (copy)
-			if ClientQueryResult ~= nil and not TransformCache:has(ClientQueryResult) then
-				TransformCache:set(ClientQueryResult, Data)
+		local function _(p1)
+			-- upvalues: TransformCache (copy), config (copy)
+			if p1 ~= nil and not TransformCache:has(p1) then
+				TransformCache:set(p1, config)
 			end
 		end
 		
-		
-		add(Query)
-		add(TransformDocumentResult)
-		add(ClientQueryResult)
-		add(ServerQueryResult)
+		if Query ~= nil and not TransformCache:has(Query) then
+			TransformCache:set(Query, config)
+		end
+		if TransformDocumentResult ~= nil and not TransformCache:has(TransformDocumentResult) then
+			TransformCache:set(TransformDocumentResult, config)
+		end
+		if ClientQueryResult ~= nil and not TransformCache:has(ClientQueryResult) then
+			TransformCache:set(ClientQueryResult, config)
+		end
+		if ServerQueryResult ~= nil and not TransformCache:has(ServerQueryResult) then
+			TransformCache:set(ServerQueryResult, config)
+		end
 	end
 	return TransformCache:get(Query)
 end
 
-function Module1:getVariables(Document, Variables)
+function Module:getVariables(Document, Variables)
 	-- upvalues: Object (copy)
 	return Object.assign({}, self:transform(Document).defaultVars, Variables)
 end
 
-function Module1:watchQuery(p1)
+function Module:watchQuery(p1)
 	-- upvalues: Object (copy), QueryInfo (copy), ObservableQuery (copy)
 	local AssignResult = Object.assign({}, p1, { variables = self:getVariables(p1.query, p1.variables) })
 	
@@ -479,7 +483,7 @@ function Module1:watchQuery(p1)
 	return NewObservableQuery
 end
 
-function Module1:query(p1, p2)
+function Module:query(p1, p2)
 	-- upvalues: InvariantFunction (copy), Boolean (copy)
 	if p2 == nil then
 		p2 = self:generateQueryId()
@@ -501,33 +505,33 @@ function Module1:query(p1, p2)
 	end)
 end
 
-function Module1:generateQueryId(): string
+function Module:generateQueryId(): string
 	local QueryIdCounter = self.queryIdCounter
 	self.queryIdCounter += 1
 	
 	return (tostring(QueryIdCounter))
 end
 
-function Module1:generateRequestId()
+function Module:generateRequestId()
 	local RequestIdCounter = self.requestIdCounter
 	self.requestIdCounter += 1
 	
 	return RequestIdCounter
 end
 
-function Module1:generateMutationId(): string
+function Module:generateMutationId(): string
 	local MutationIdCounter = self.mutationIdCounter
 	self.mutationIdCounter += 1
 	
 	return (tostring(MutationIdCounter))
 end
 
-function Module1:stopQueryInStore(p1)
+function Module:stopQueryInStore(p1)
 	self:stopQueryInStoreNoBroadcast(p1)
 	self:broadcastQueries()
 end
 
-function Module1:stopQueryInStoreNoBroadcast(p1)
+function Module:stopQueryInStoreNoBroadcast(p1)
 	-- upvalues: Boolean (copy)
 	local GetResult = self.queries:get(p1)
 	
@@ -536,13 +540,15 @@ function Module1:stopQueryInStoreNoBroadcast(p1)
 	end
 end
 
-function Module1:clearStore()
+function Module:clearStore()
 	-- upvalues: InvariantError (copy), Boolean (copy), NetworkStatus (copy)
 	self:cancelPendingFetches(InvariantError.new("Store reset while query was in flight (not completed in link chain)"))
 	self.queries:forEach(function(p1, _)
 		-- upvalues: Boolean (upval), NetworkStatus (upval)
 		if Boolean.toJSBoolean(p1.observableQuery) then
 			p1.networkStatus = NetworkStatus.loading
+			
+			return
 		else
 			p1:stop()
 		end
@@ -554,14 +560,14 @@ function Module1:clearStore()
 	return self.cache:reset()
 end
 
-function Module1:resetStore()
+function Module:resetStore()
 	return self:clearStore():andThen(function()
 		-- upvalues: self (copy)
 		return self:reFetchObservableQueries()
 	end)
 end
 
-function Module1:getObservableQueries(All: string)
+function Module:getObservableQueries(All: string)
 	-- upvalues: Map (copy), Set (copy), Array (copy), IsDocumentNodeFunction (copy), IsNonNullObjectFunction (copy), Boolean (copy), MakeUniqueIdFunction (copy), ObservableQuery (copy), Object (copy), InvariantFunction (copy), HttpService (copy)
 	if All == nil then
 		All = "active"
@@ -616,13 +622,13 @@ function Module1:getObservableQueries(All: string)
 	end)
 	
 	if Boolean.toJSBoolean(NewSet.size) then
-		for _, Value in NewSet do
+		for _, value in NewSet do
 			local LegacyOneTimeQuery = MakeUniqueIdFunction("legacyOneTimeQuery")
-			local InitResult = self:getQuery(LegacyOneTimeQuery):init({ document = Value.query, variables = Value.variables })
+			local InitResult = self:getQuery(LegacyOneTimeQuery):init({ document = value.query, variables = value.variables })
 			local NewObservableQuery = ObservableQuery.new({
 				queryManager = self,
 				queryInfo = InitResult,
-				options = Object.assign({}, Value, { fetchPolicy = "network-only" })
+				options = Object.assign({}, value, { fetchPolicy = "network-only" })
 			})
 			InitResult:setObservableQuery(NewObservableQuery)
 			NewMap:set(LegacyOneTimeQuery, NewObservableQuery)
@@ -639,39 +645,38 @@ function Module1:getObservableQueries(All: string)
 	return NewMap
 end
 
-function Module1:reFetchObservableQueries(p1: boolean)
+function Module:reFetchObservableQueries(p1: boolean)
 	-- upvalues: Boolean (copy), PromiseModule (copy), Array (copy), ToJSBooleanFunction (copy)
 	if p1 == nil then
 		p1 = false
 	end
-	local RefetchResults = {}
+	local List = {}
 	self:getObservableQueries(if Boolean.toJSBoolean(p1) then "all" else "active"):forEach(function(p2, p3)
-		-- upvalues: Boolean (upval), p1 (ref), RefetchResults (copy), self (copy)
+		-- upvalues: Boolean (upval), p1 (ref), List (copy), self (copy)
 		local FetchPolicy = p2.options.fetchPolicy
 		p2:resetLastResults()
 		
 		if Boolean.toJSBoolean(p1) or FetchPolicy ~= "standby" and FetchPolicy ~= "cache-only" then
-			table.insert(RefetchResults, p2:refetch())
+			table.insert(List, p2:refetch())
 		end
 		self:getQuery(p3):setDiff(nil)
 	end)
 	self:broadcastQueries()
 	
-	return PromiseModule.all(Array.filter(RefetchResults, ToJSBooleanFunction))
+	return PromiseModule.all(Array.filter(List, ToJSBooleanFunction))
 end
 
-function Module1:setObservableQuery(NewResult)
+function Module:setObservableQuery(NewResult)
 	self:getQuery(NewResult.queryId):setObservableQuery(NewResult)
 end
 
-function Module1:startGraphQLSubscription(p1)
+function Module:startGraphQLSubscription(p1)
 	-- upvalues: ShouldWriteResultFunction (copy), GraphQLResultHasErrorFunction (copy), ApolloError (copy), Observable (copy)
 	local FetchPolicy = p1.fetchPolicy
 	local ErrorPolicy = p1.errorPolicy
-	local Variables = p1.variables
 	local T = if p1.context == nil then {} else p1.context
 	local Document = self:transform(p1.query).document
-	local Variables1 = self:getVariables(Document, Variables)
+	local Variables = self:getVariables(Document, p1.variables)
 	
 	local function makeObservable(Result)
 		-- upvalues: self (copy), Document (ref), T (ref), FetchPolicy (copy), ShouldWriteResultFunction (upval), ErrorPolicy (copy), GraphQLResultHasErrorFunction (upval), ApolloError (upval)
@@ -696,7 +701,7 @@ function Module1:startGraphQLSubscription(p1)
 	end
 	
 	if self:transform(Document).hasClientExports then
-		local Promise = self.localState:addExportedVariables(Document, Variables1, T):andThen(makeObservable)
+		local Promise = self.localState:addExportedVariables(Document, Variables, T):andThen(makeObservable)
 		
 		return Observable.new(function(p2)
 			-- upvalues: Promise (copy)
@@ -710,35 +715,31 @@ function Module1:startGraphQLSubscription(p1)
 			
 			return function()
 				-- upvalues: SubscribeResult (ref)
-				if SubscribeResult == nil then
-					return SubscribeResult
-				else
-					return SubscribeResult:unsubscribe()
-				end
+				return if SubscribeResult == nil then SubscribeResult else SubscribeResult:unsubscribe()
 			end
 		end)
 	else
-		return makeObservable(Variables1)
+		return makeObservable(Variables)
 	end
 end
 
-function Module1:stopQuery(QueryId)
+function Module:stopQuery(QueryId)
 	self:stopQueryNoBroadcast(QueryId)
 	self:broadcastQueries()
 end
 
-function Module1:stopQueryNoBroadcast(p1)
+function Module:stopQueryNoBroadcast(p1)
 	self:stopQueryInStoreNoBroadcast(p1)
 	self:removeQuery(p1)
 end
 
-function Module1:removeQuery(p1)
+function Module:removeQuery(p1)
 	self.fetchCancelFns:delete(p1)
 	self:getQuery(p1):stop()
 	self.queries:delete(p1)
 end
 
-function Module1:broadcastQueries()
+function Module:broadcastQueries()
 	-- upvalues: Boolean (copy)
 	if Boolean.toJSBoolean(self.onBroadcast) then
 		self:onBroadcast()
@@ -748,11 +749,11 @@ function Module1:broadcastQueries()
 	end)
 end
 
-function Module1:getLocalState()
+function Module:getLocalState()
 	return self.localState
 end
 
-function Module1:getObservableFromLink(Document, AssignResult, Variables, p1)
+function Module:getObservableFromLink(Document, AssignResult, Variables, p1)
 	-- upvalues: Boolean (copy), GetOperationNameFunction (copy), Object (copy), Map (copy), CanonicalStringifyFunction (copy), Concast (copy), ExecuteFunction (copy), Observable (copy), ToJSBooleanFunction (copy), AsyncMapFunction (copy)
 	if p1 == nil then
 		p1 = if Boolean.toJSBoolean(AssignResult) then if AssignResult.queryDeduplication == nil then self.queryDeduplication else AssignResult.queryDeduplication else self.queryDeduplication
@@ -764,13 +765,13 @@ function Module1:getObservableFromLink(Document, AssignResult, Variables, p1)
 	if Boolean.toJSBoolean(ServerQuery) then
 		local InFlightLinkObservables = self.inFlightLinkObservables
 		local Link = self.link
-		local Data = {
+		local config = {
 			query = ServerQuery,
 			variables = Variables,
 			operationName = Boolean.toJSBoolean(GetOperationNameFunction(ServerQuery)) and GetOperationNameFunction(ServerQuery) or nil,
 			context = self:prepareContext(Object.assign({}, AssignResult, { forceFetch = not p1 }))
 		}
-		Context = Data.context
+		Context = config.context
 		
 		if p1 then
 			local GetResult = InFlightLinkObservables:get(ServerQuery)
@@ -780,7 +781,7 @@ function Module1:getObservableFromLink(Document, AssignResult, Variables, p1)
 			NewConcast = GetResult1:get(CanonicalStringifyResult)
 			
 			if not Boolean.toJSBoolean(NewConcast) then
-				local NewConcast1 = Concast.new({ (ExecuteFunction(Link, Data)) })
+				local NewConcast1 = Concast.new({ (ExecuteFunction(Link, config)) })
 				NewConcast = NewConcast1
 				GetResult1:set(CanonicalStringifyResult, NewConcast)
 				NewConcast1:cleanup(function()
@@ -791,7 +792,7 @@ function Module1:getObservableFromLink(Document, AssignResult, Variables, p1)
 				end)
 			end
 		else
-			NewConcast = Concast.new({ (ExecuteFunction(Link, Data)) })
+			NewConcast = Concast.new({ (ExecuteFunction(Link, config)) })
 		end
 	else
 		NewConcast = Concast.new({ Observable.of({ data = {} }) })
@@ -813,32 +814,32 @@ function Module1:getObservableFromLink(Document, AssignResult, Variables, p1)
 	return NewConcast
 end
 
-function Module1:getResultsFromLink(p1, Forbid, p2)
+function Module:getResultsFromLink(p1, FORBID, p2)
 	-- upvalues: AsyncMapFunction (copy), IsNonEmptyArrayFunction (copy), ApolloError (copy), Boolean (copy), NetworkStatus (copy), IsApolloErrorFunction (copy)
 	p1.lastRequestId = self:generateRequestId()
 	local LastRequestId = p1.lastRequestId
 	
 	return AsyncMapFunction(self:getObservableFromLink(p1.document, p2.context, p2.variables), function(p3)
-		-- upvalues: IsNonEmptyArrayFunction (upval), LastRequestId (copy), p1 (copy), p2 (copy), ApolloError (upval), Forbid (copy), Boolean (upval), NetworkStatus (upval)
+		-- upvalues: IsNonEmptyArrayFunction (upval), LastRequestId (copy), p1 (copy), p2 (copy), ApolloError (upval), FORBID (copy), Boolean (upval), NetworkStatus (upval)
 		local IsNonEmptyArray = IsNonEmptyArrayFunction(p3.errors)
 		
 		if p1.lastRequestId <= LastRequestId then
 			if IsNonEmptyArray and p2.errorPolicy == "none" then
 				error(p1:markError(ApolloError.new({ graphQLErrors = p3.errors })))
 			end
-			p1:markResult(p3, p2, Forbid)
+			p1:markResult(p3, p2, FORBID)
 			p1:markReady()
 		end
-		local Data = {
+		local config = {
 			loading = false,
 			data = p3.data,
 			networkStatus = Boolean.toJSBoolean(p1.networkStatus) and p1.networkStatus or NetworkStatus.ready
 		}
 		
 		if IsNonEmptyArray and p2.errorPolicy ~= "ignore" then
-			Data.errors = p3.errors
+			config.errors = p3.errors
 		end
-		return Data
+		return config
 	end, function(NetworkError)
 		-- upvalues: IsApolloErrorFunction (upval), ApolloError (upval), LastRequestId (copy), p1 (copy)
 		local NetworkError1 = if IsApolloErrorFunction(NetworkError) then NetworkError else ApolloError.new({ networkError = NetworkError })
@@ -850,7 +851,7 @@ function Module1:getResultsFromLink(p1, Forbid, p2)
 	end)
 end
 
-function Module1:fetchQueryObservable(p1, p2, NetworkStatus1)
+function Module:fetchQueryObservable(p1, p2, NetworkStatus1)
 	-- upvalues: NetworkStatus (copy), Object (copy), PromiseModule (copy), Concast (copy), ApplyNextFetchPolicyFunction (copy)
 	if NetworkStatus1 == nil then
 		NetworkStatus1 = NetworkStatus.loading
@@ -906,11 +907,7 @@ function Module1:fetchQueryObservable(p1, p2, NetworkStatus1)
 	end)
 	NewResult = Concast.new((function()
 		-- upvalues: self (copy), AssignResult (copy), fromVariables (copy)
-		if self:transform(AssignResult.query).hasClientExports then
-			return self.localState:addExportedVariables(AssignResult.query, AssignResult.variables, AssignResult.context):andThen(fromVariables)
-		else
-			return fromVariables(AssignResult.variables)
-		end
+		return if self:transform(AssignResult.query).hasClientExports then self.localState:addExportedVariables(AssignResult.query, AssignResult.variables, AssignResult.context):andThen(fromVariables) else fromVariables(AssignResult.variables)
 	end)())
 	NewResult:cleanup(function()
 		-- upvalues: self (copy), p1 (copy), ApplyNextFetchPolicyFunction (upval), p2 (copy)
@@ -921,7 +918,7 @@ function Module1:fetchQueryObservable(p1, p2, NetworkStatus1)
 	return NewResult
 end
 
-function Module1:refetchQueries(p1)
+function Module:refetchQueries(p1)
 	-- upvalues: Boolean (copy), MakeUniqueIdFunction (copy), Map (copy), InstanceofFunction (copy), QueryInfo (copy)
 	local UpdateCache = p1.updateCache
 	local Include = p1.include
@@ -1009,7 +1006,7 @@ function Module1:refetchQueries(p1)
 	return NewMap1
 end
 
-function Module1.fetchQueryByPolicy(p1, Query, AssignResult, NetworkStatus1)
+function Module.fetchQueryByPolicy(p1, Query, AssignResult, NetworkStatus1)
 	-- upvalues: Boolean (copy), NetworkStatus (copy), IsNonEmptyArrayFunction (copy), EqualModule (copy), InvariantFunction (copy), Array (copy), Observable (copy), Object (copy), IsNetworkRequestInFlightFunction (copy), CacheWriteBehavior (copy)
 	local Query1 = AssignResult.query
 	local Variables = AssignResult.variables
@@ -1053,28 +1050,24 @@ function Module1.fetchQueryByPolicy(p1, Query, AssignResult, NetworkStatus1)
 			}, if Boolean.toJSBoolean(Diff.complete) then nil else { partial = true })))
 		end
 		
-		if Boolean.toJSBoolean(Result) and p1:transform(Query1).hasForcedResolvers then
-			return p1.localState:runResolvers({
-				onlyRunForcedResolvers = true,
-				document = Query1,
-				remoteResult = { data = Result },
-				context = Context,
-				variables = Variables
-			}):andThen(function(Result)
-				-- upvalues: fromData (copy), Boolean (upval)
-				return fromData(Boolean.toJSBoolean(Result.data) and Result.data or nil)
-			end)
-		else
-			return fromData(Result)
-		end
+		return if Boolean.toJSBoolean(Result) and p1:transform(Query1).hasForcedResolvers then p1.localState:runResolvers({
+			onlyRunForcedResolvers = true,
+			document = Query1,
+			remoteResult = { data = Result },
+			context = Context,
+			variables = Variables
+		}):andThen(function(Result)
+			-- upvalues: fromData (copy), Boolean (upval)
+			return fromData(Boolean.toJSBoolean(Result.data) and Result.data or nil)
+		end) else fromData(Result)
 	end
 	
-	local Forbid = nil
-	Forbid = if FetchPolicy == "no-cache" then CacheWriteBehavior.FORBID elseif NetworkStatus1 == NetworkStatus.refetch and RefetchWritePolicy ~= "merge" then CacheWriteBehavior.OVERWRITE else CacheWriteBehavior.MERGE
+	local FORBID = nil
+	FORBID = if FetchPolicy == "no-cache" then CacheWriteBehavior.FORBID elseif NetworkStatus1 == NetworkStatus.refetch and RefetchWritePolicy ~= "merge" then CacheWriteBehavior.OVERWRITE else CacheWriteBehavior.MERGE
 	
 	local function resultsFromLink()
-		-- upvalues: p1 (copy), Query (copy), Forbid (ref), Variables (copy), Context (copy), FetchPolicy (copy), ErrorPolicy (copy)
-		return p1:getResultsFromLink(Query, Forbid, {
+		-- upvalues: p1 (copy), Query (copy), FORBID (ref), Variables (copy), Context (copy), FetchPolicy (copy), ErrorPolicy (copy)
+		return p1:getResultsFromLink(Query, FORBID, {
 			variables = Variables,
 			context = Context,
 			fetchPolicy = FetchPolicy,
@@ -1109,7 +1102,7 @@ function Module1.fetchQueryByPolicy(p1, Query, AssignResult, NetworkStatus1)
 	end
 end
 
-function Module1:getQuery(LegacyOneTimeQuery)
+function Module:getQuery(LegacyOneTimeQuery)
 	-- upvalues: Boolean (copy), QueryInfo (copy)
 	if Boolean.toJSBoolean(LegacyOneTimeQuery) and not self.queries:has(LegacyOneTimeQuery) then
 		self.queries:set(LegacyOneTimeQuery, QueryInfo.new(self.cache))
@@ -1117,7 +1110,7 @@ function Module1:getQuery(LegacyOneTimeQuery)
 	return self.queries:get(LegacyOneTimeQuery)
 end
 
-function Module1:prepareContext(AssignResult)
+function Module:prepareContext(AssignResult)
 	-- upvalues: Object (copy)
 	if AssignResult == nil then
 		AssignResult = {}
@@ -1125,6 +1118,6 @@ function Module1:prepareContext(AssignResult)
 	return Object.assign({}, self.localState:prepareContext(AssignResult), { clientAwareness = self.clientAwareness })
 end
 
-Module.QueryManager = Module1
+QueryManager.QueryManager = Module
 
-return Module
+return QueryManager

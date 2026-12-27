@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local ExperienceService = game:GetService("ExperienceService")
+﻿local ExperienceService = game:GetService("ExperienceService")
 local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent
@@ -58,23 +55,33 @@ return function(p1)
 	local SuppressDetectorsDuringScroll = if FFlagLuaAppSuppressVideoDetectorDuringScroll or FFlagLuaAppSduiSuppressVideoDetectorDuringScroll then p1.viewportVideoAutoplayController ~= nil and p1.viewportVideoAutoplayController.suppressDetectorsDuringScroll else nil
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseStateResult (copy), UseStateResult2 (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (upval), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (upval), SuppressDetectorsDuringScroll (copy), VideoPlaybackCoordinator (copy)
-		local function checkAndUpdateState(PlayingVideoKey) --[[ Line: 120 | Recovered 2 calls inlined by the compiler ]]
+		local function _(VideoKey)
 			-- upvalues: p1 (upval), UseStateResult (upval), UseStateResult2 (upval)
-			local IsPlayingVideoKeyMatch = PlayingVideoKey == p1.videoKey
+			local IsVideoKeyMatch = VideoKey == p1.videoKey
 			
-			if IsPlayingVideoKeyMatch ~= UseStateResult then
-				p1.onPlaybackChange(IsPlayingVideoKeyMatch)
-				UseStateResult2(IsPlayingVideoKeyMatch)
+			if IsVideoKeyMatch ~= UseStateResult then
+				p1.onPlaybackChange(IsVideoKeyMatch)
+				UseStateResult2(IsVideoKeyMatch)
 			end
 		end
 		
 		if (FFlagLuaAppSuppressVideoDetectorDuringScroll or FFlagLuaAppSduiSuppressVideoDetectorDuringScroll) and (SuppressDetectorsDuringScroll and VideoPlaybackCoordinator.playingVideoKey ~= p1.videoKey) then
 			p1.onPlaybackChange(false)
 		end
-		checkAndUpdateState(VideoPlaybackCoordinator.playingVideoKey)
-		local ChangedConnection = VideoPlaybackCoordinator.changed:connect(function(Value)
-			-- upvalues: p1 (upval), UseStateResult (upval), UseStateResult2 (upval), checkAndUpdateState (copy)
-			checkAndUpdateState(Value)
+		local IsPlayingVideoKeyMatch = VideoPlaybackCoordinator.playingVideoKey == p1.videoKey
+		
+		if IsPlayingVideoKeyMatch ~= UseStateResult then
+			p1.onPlaybackChange(IsPlayingVideoKeyMatch)
+			UseStateResult2(IsPlayingVideoKeyMatch)
+		end
+		local ChangedConnection = VideoPlaybackCoordinator.changed:connect(function(VideoKey)
+			-- upvalues: p1 (upval), UseStateResult (upval), UseStateResult2 (upval)
+			local IsVideoKeyMatch = VideoKey == p1.videoKey
+			
+			if IsVideoKeyMatch ~= UseStateResult then
+				p1.onPlaybackChange(IsVideoKeyMatch)
+				UseStateResult2(IsVideoKeyMatch)
+			end
 		end)
 		
 		return function()
@@ -99,6 +106,8 @@ return function(p1)
 			-- upvalues: ViewportVideoAutoplayController (copy), VideoEndReason (upval), UseResult1 (upval)
 			if ViewportVideoAutoplayController then
 				ViewportVideoAutoplayController:reset(VideoEndReason.AppBackgrounded)
+				
+				return
 			else
 				UseResult1(VideoEndReason.AppBackgrounded)
 			end
@@ -107,6 +116,8 @@ return function(p1)
 			-- upvalues: ViewportVideoAutoplayController (copy), VideoEndReason (upval), UseResult1 (upval)
 			if ViewportVideoAutoplayController then
 				ViewportVideoAutoplayController:reset(VideoEndReason.ExperienceLaunched)
+				
+				return
 			else
 				UseResult1(VideoEndReason.ExperienceLaunched)
 			end
@@ -138,26 +149,22 @@ return function(p1)
 	
 	if FFlagLuaAppOneByTwoHoverIdleAutoplay then
 		if p1.playbackDetectionMethod == VideoPlaybackDetectionMethodModule.Hover then
-			if p1.viewportVideoAutoplayController == nil or not p1.viewportVideoAutoplayController:isUserIntentWithSelectiveAutoplay() then
-				return ReactModule.createElement(VideoHoverPlaybackDetectorModule, {
-					videoPlaybackCoordinator = VideoPlaybackCoordinator,
-					requestVideoPlayback = UseResult,
-					cancelVideoPlayback = UseResult1,
-					isHovered = p1.isHovered
-				})
-			else
-				return ReactModule.createElement(VideoViewportPlaybackDetectorModule, {
-					videoKey = p1.videoKey,
-					videoPlaybackCoordinator = VideoPlaybackCoordinator,
-					requestVideoPlayback = UseResult,
-					cancelVideoPlayback = UseResult1,
-					itemFrameRef = p1.itemFrameRef,
-					isItemOccluded = p1.isItemOccluded,
-					videoVisiblePercent = p1.videoVisiblePercent,
-					viewportVideoAutoplayController = p1.viewportVideoAutoplayController,
-					hasVideoPlaybackUserIntent = p1.hasVideoPlaybackUserIntent
-				})
-			end
+			return if p1.viewportVideoAutoplayController == nil or not p1.viewportVideoAutoplayController:isUserIntentWithSelectiveAutoplay() then ReactModule.createElement(VideoHoverPlaybackDetectorModule, {
+				videoPlaybackCoordinator = VideoPlaybackCoordinator,
+				requestVideoPlayback = UseResult,
+				cancelVideoPlayback = UseResult1,
+				isHovered = p1.isHovered
+			}) else ReactModule.createElement(VideoViewportPlaybackDetectorModule, {
+				videoKey = p1.videoKey,
+				videoPlaybackCoordinator = VideoPlaybackCoordinator,
+				requestVideoPlayback = UseResult,
+				cancelVideoPlayback = UseResult1,
+				itemFrameRef = p1.itemFrameRef,
+				isItemOccluded = p1.isItemOccluded,
+				videoVisiblePercent = p1.videoVisiblePercent,
+				viewportVideoAutoplayController = p1.viewportVideoAutoplayController,
+				hasVideoPlaybackUserIntent = p1.hasVideoPlaybackUserIntent
+			})
 		elseif p1.playbackDetectionMethod == VideoPlaybackDetectionMethodModule.Viewport then
 			return ReactModule.createElement(VideoViewportPlaybackDetectorModule, {
 				videoKey = p1.videoKey,

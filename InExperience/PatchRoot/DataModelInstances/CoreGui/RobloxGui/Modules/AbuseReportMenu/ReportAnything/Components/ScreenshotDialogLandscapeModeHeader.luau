@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
 local ReactModule = require(CorePackages.Packages.React)
@@ -14,7 +11,7 @@ local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize
 local Images = UIBloxModule.App.ImageSet.Images
 local WithStyleFunction = UIBloxModule.Style.withStyle
 
-local function renderWrappingCenter(Text)
+local function _(Text)
 	-- upvalues: WithStyleFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
 	return function()
 		-- upvalues: WithStyleFunction (upval), ReactModule (upval), Text (copy), NormalizeFontFaceFunction (upval)
@@ -38,12 +35,12 @@ local function renderWrappingCenter(Text)
 	end
 end
 
-local function renderHeaderBarLeft(OnActivated, OnActivated1, OnActivated2, p1, p2)
+local _ = function(OnActivated, OnActivated1, OnActivated2, p1, p2)
 	-- upvalues: ReactModule (copy), IconButton (copy), IconSize (copy), Images (copy)
-	local p3 = p1 or p2
+	local P5 = p1 or p2
 	
 	return function()
-		-- upvalues: ReactModule (upval), IconButton (upval), IconSize (upval), Images (upval), OnActivated (copy), p3 (copy), p2 (copy), OnActivated1 (copy), p1 (copy), OnActivated2 (copy)
+		-- upvalues: ReactModule (upval), IconButton (upval), IconSize (upval), Images (upval), OnActivated (copy), P5 (copy), p2 (copy), OnActivated1 (copy), p1 (copy), OnActivated2 (copy)
 		return ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(0, 120, 1, 0)
@@ -60,14 +57,14 @@ local function renderHeaderBarLeft(OnActivated, OnActivated1, OnActivated2, p1, 
 				icon = Images["icons/navigation/pushBack"],
 				onActivated = OnActivated
 			}),
-			UndoButton = p3 and ReactModule.createElement(IconButton, {
+			UndoButton = P5 and ReactModule.createElement(IconButton, {
 				layoutOrder = 2,
 				iconSize = IconSize.Medium,
 				icon = Images["icons/actions/edit/undo"],
 				isDisabled = not p2,
 				onActivated = OnActivated1
 			}),
-			RedoButton = p3 and ReactModule.createElement(IconButton, {
+			RedoButton = P5 and ReactModule.createElement(IconButton, {
 				layoutOrder = 3,
 				iconSize = IconSize.Medium,
 				icon = Images["icons/actions/edit/redo"],
@@ -78,7 +75,7 @@ local function renderHeaderBarLeft(OnActivated, OnActivated1, OnActivated2, p1, 
 	end
 end
 
-local function renderHeaderBarRight(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: ReactModule (copy), ButtonStack (copy), ButtonType (copy), RobloxTranslatorModule (copy)
 	return function()
 		-- upvalues: ReactModule (upval), ButtonStack (upval), ButtonType (upval), p1 (copy), p2 (copy), RobloxTranslatorModule (upval)

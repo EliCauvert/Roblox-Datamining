@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local DataHydrationModule = require(Parent.DataHydration)
@@ -9,13 +6,12 @@ local ProfileCTAStore = DataHydrationModule.Profile.ProfileCTAStore
 local FriendsStoreChallengeNetworkModule = require(SocialTabsPage.Networking.friendsStoreChallengeNetwork)
 local GetResult = DataHydrationModule.Friends.FriendsStore.get()
 local FriendingErrorCodesModule = require(SocialTabsPage.Enums.FriendingErrorCodes)
-local Images = require(Parent.UIBlox).App.ImageSet.Images
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
-local IconsActionsFriendsFriendAdd = Images["icons/actions/friends/friendAdd"]
+local IconsActionsFriendsFriendAdd = require(Parent.UIBlox).App.ImageSet.Images["icons/actions/friends/friendAdd"]
 
-local function refreshCTA(TargetUserId) --[[ Line: 60 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: ProfileCTAStore (copy)
-	ProfileCTAStore.get().getCTA(TargetUserId, true)
+	ProfileCTAStore.get().getCTA(p1, true)
 end
 
 local function getErrorToastMessage(p1, StatusCode, Code)
@@ -53,10 +49,10 @@ end
 
 return {
 	executeAddFriend = function(p1)
-		-- upvalues: GetResult (copy), FriendsStoreChallengeNetworkModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy), refreshCTA (copy)
+		-- upvalues: GetResult (copy), FriendsStoreChallengeNetworkModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
 		return GetResult.RequestFriendship(p1.targetUserId, p1.friendshipOriginSourceType, nil, FriendsStoreChallengeNetworkModule):andThen(function()
-			-- upvalues: p1 (copy), ProfileCTAStore (upval), SetCurrentToastMessageFunction (upval), IconsActionsFriendsFriendAdd (upval), refreshCTA (upval)
-			refreshCTA(p1.targetUserId)
+			-- upvalues: p1 (copy), ProfileCTAStore (upval), SetCurrentToastMessageFunction (upval), IconsActionsFriendsFriendAdd (upval)
+			ProfileCTAStore.get().getCTA(p1.targetUserId, true)
 			p1.dispatch(SetCurrentToastMessageFunction({
 				isLocalized = true,
 				toastMessage = p1.localized.friendRequestSent,
@@ -68,10 +64,10 @@ return {
 		end)
 	end,
 	executeAcceptFriendRequest = function(p1)
-		-- upvalues: GetResult (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy), refreshCTA (copy)
+		-- upvalues: GetResult (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
 		return GetResult.AcceptFriendRequest(p1.targetUserId):andThen(function()
-			-- upvalues: p1 (copy), ProfileCTAStore (upval), SetCurrentToastMessageFunction (upval), IconsActionsFriendsFriendAdd (upval), refreshCTA (upval)
-			refreshCTA(p1.targetUserId)
+			-- upvalues: p1 (copy), ProfileCTAStore (upval), SetCurrentToastMessageFunction (upval), IconsActionsFriendsFriendAdd (upval)
+			ProfileCTAStore.get().getCTA(p1.targetUserId, true)
 			p1.dispatch(SetCurrentToastMessageFunction({
 				isLocalized = true,
 				toastMessage = p1.localized.friendAdded,

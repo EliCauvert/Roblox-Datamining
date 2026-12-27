@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local GetDeepValueModule = require(AppChat.Utils.getDeepValue)
 local CryoModule = require(Parent.Cryo)
@@ -45,17 +42,16 @@ return function(p1, p2)
 			previousMessagesResult = p2.previousMessagesResult
 		}
 	end
-	local Values = GetDeepValueModule(Messages, "values")
-	local Values1 = if SendingMessages then GetDeepValueModule(SendingMessages, "values") else {}
-	local SortResult = CryoModule.List.sort(CryoModule.Dictionary.values((CryoModule.Dictionary.join(Values, Values1))), MessageSortPredicateModule)
+	local Values = if SendingMessages then GetDeepValueModule(SendingMessages, "values") else {}
+	local SortResult = CryoModule.List.sort(CryoModule.Dictionary.values((CryoModule.Dictionary.join(GetDeepValueModule(Messages, "values"), Values))), MessageSortPredicateModule)
 	local List = {}
 	
-	for i, Value in SortResult do
-		local Inverted = not not Values1[Value.id]
-		local FilterForLinksWithPolicyModuleResult = FilterForLinksWithPolicyModule(Value)
+	for i, value in SortResult do
+		local Inverted = not not Values[value.id]
+		local FilterForLinksWithPolicyModuleResult = FilterForLinksWithPolicyModule(value)
 		
-		for i1, Value1 in FilterForLinksWithPolicyModuleResult do
-			local PopulateMessageWithStateModuleResult = PopulateMessageWithStateModule({ Users = p1.Users, LocalUserId = p1.localUserId }, Value1, Value.id, Conversation, List[#List], Inverted, FilterForLinksWithPolicyModuleResult[i1 + 1] or SortResult[i + 1])
+		for i1, value1 in FilterForLinksWithPolicyModuleResult do
+			local PopulateMessageWithStateModuleResult = PopulateMessageWithStateModule({ Users = p1.Users, LocalUserId = p1.localUserId }, value1, value.id, Conversation, List[#List], Inverted, FilterForLinksWithPolicyModuleResult[i1 + 1] or SortResult[i + 1])
 			PopulateMessageWithStateModuleResult.stable_key = `{PopulateMessageWithStateModuleResult.stableKey or PopulateMessageWithStateModuleResult.messageId}_{i1}`
 			table.insert(List, PopulateMessageWithStateModuleResult)
 		end

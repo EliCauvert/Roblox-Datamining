@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("BulkPurchaseApp").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("BulkPurchaseApp").Parent.React)
 
 return function(Tbl)
 	-- upvalues: ReactModule (copy)
@@ -10,7 +7,7 @@ return function(Tbl)
 	Copy1.cornerRadius = nil
 	Copy1.padding = nil
 	Copy1.children = nil
-	local PaddingInfo = if typeof(Tbl.padding) == "number" then {
+	local Config = if typeof(Tbl.padding) == "number" then {
 		PaddingBottom = UDim.new(0, Tbl.padding),
 		PaddingLeft = UDim.new(0, Tbl.padding),
 		PaddingRight = UDim.new(0, Tbl.padding),
@@ -22,8 +19,8 @@ return function(Tbl)
 		PaddingLeft = UDim.new(0, if Tbl.padding and Tbl.padding[4] then Tbl.padding[4] else 0)
 	} else nil
 	
-	if PaddingInfo then
-		Copy.Padding = ReactModule.createElement("UIPadding", PaddingInfo)
+	if Config then
+		Copy.Padding = ReactModule.createElement("UIPadding", Config)
 	end
 	if Tbl.cornerRadius then
 		Copy.Radius = ReactModule.createElement("UICorner", { CornerRadius = Tbl.cornerRadius })

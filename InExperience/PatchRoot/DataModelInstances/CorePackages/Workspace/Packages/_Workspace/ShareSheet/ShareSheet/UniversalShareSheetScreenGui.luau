@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("ShareSheet").Parent
+﻿local Parent = script:FindFirstAncestor("ShareSheet").Parent
 local AppCommonLibModule = require(Parent.AppCommonLib)
 local FoundationModule = require(Parent.Foundation)
 local InExperienceLocalesModule = require(Parent.InExperienceLocales)
@@ -19,10 +16,6 @@ local function UniversalShareSheetScreenGui()
 	-- upvalues: ReactModule (copy), GetLocalizationServiceStoreFunction (copy), SignalsReactModule (copy), Localization (copy), FoundationModule (copy), FFlagShareSheetFoundationDeviceModule (copy), AppCommonLibModule (copy), LocalizationProvider (copy), UniversalShareSheetHostModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetLocalizationServiceStoreFunction().getRobloxLocaleId)
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Localization (upval), UseSignalStateResult (copy)
-		return Localization.new(UseSignalStateResult)
-	end, { UseSignalStateResult })
 	
 	return ReactModule.createElement("ScreenGui", {
 		DisplayOrder = 15,
@@ -36,7 +29,12 @@ local function UniversalShareSheetScreenGui()
 			colorMode = FoundationModule.Enums.ColorMode.Dark,
 			device = if FFlagShareSheetFoundationDeviceModule then AppCommonLibModule.getDeviceType() else nil
 		}, {
-			LocalizationProvider = ReactModule.createElement(LocalizationProvider, { localization = UseMemoResult }, {
+			LocalizationProvider = ReactModule.createElement(LocalizationProvider, {
+				localization = ReactModule.useMemo(function()
+					-- upvalues: Localization (upval), UseSignalStateResult (copy)
+					return Localization.new(UseSignalStateResult)
+				end, { UseSignalStateResult })
+			}, {
 				OverlayProvider = if UseStateResult == nil then nil else ReactModule.createElement(FoundationModule.OverlayProvider, { gui = UseStateResult }, {
 					Host = ReactModule.createElement(UniversalShareSheetHostModule)
 				})

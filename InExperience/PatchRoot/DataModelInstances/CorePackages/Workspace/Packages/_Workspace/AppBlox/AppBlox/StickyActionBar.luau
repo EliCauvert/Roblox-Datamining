@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local UIBloxModule = require(Parent.UIBlox)
 local TModule = require(Parent.t)
 local RoactModule = require(Parent.Roact)
@@ -54,7 +51,7 @@ function StickyActionBar.init(p1)
 		return UDim2.fromOffset(p1.props.actionBarWidth, 48)
 	end
 	
-	local function getInfoSectionWidth(p2: number, p3, p4) --[[ Line: 93 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p2: number, p3, p4)
 		-- upvalues: p1 (copy)
 		if p4 and p4.infoSectionWidth then
 			return p4.infoSectionWidth
@@ -65,9 +62,9 @@ function StickyActionBar.init(p1)
 		end
 	end
 	
-	local function v15(p2: number, p3: number, p4, p5)
+	local function v15(p2: number, NewX: number, p3, p4)
 		-- upvalues: p1 (copy)
-		if p5 or not p4 then
+		if p4 or not p3 then
 			return {
 				left = 24,
 				right = 24,
@@ -78,31 +75,38 @@ function StickyActionBar.init(p1)
 			
 			return {
 				right = 24,
-				left = math.max(Offset + (if p2 < 1280 then 24 else 80), (p2 - p3) / 2) - Offset
+				left = math.max(Offset + (if p2 < 1280 then 24 else 80), (p2 - NewX) / 2) - Offset
 			}
 		end
 	end
 	
-	local function v16(p2, p3, p4) --[[ Line: 128 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p2, p3, p4)
 		-- upvalues: GetTextSizeFunction (upval)
 		return GetTextSizeFunction(p2, p3.RelativeSize * p4.Font.BaseSize, p3.Font, (Vector2.new(10000, 10000))).X
 	end
 	
 	function p1.getLayoutConfig(p2: number, HasActionBarProps, InfoProps, XOffset: number, Title, Header, p3)
-		-- upvalues: p1 (copy), GetTextSizeFunction (upval), v15 (copy), getInfoSectionWidth (copy), v16 (copy)
-		local Enabled: boolean = if p1.props.infoProps and p1.props.infoProps.enableInfoAtStart then true else false
-		local NewXOffset = v16(Title, Header, p3) + XOffset + (if XOffset > 0 then 12 else 0)
-		local Data = {
-			layoutOrder = Enabled and { infoSection = 1, actionBarSection = 2 } or { infoSection = 2, actionBarSection = 1 },
+		-- upvalues: p1 (copy), GetTextSizeFunction (upval), v15 (copy)
+		local v1: boolean = if p1.props.infoProps and p1.props.infoProps.enableInfoAtStart then true else false
+		local NewX = GetTextSizeFunction(Title, Header.RelativeSize * p3.Font.BaseSize, Header.Font, (Vector2.new(10000, 10000))).X + XOffset + (if XOffset > 0 then 12 else 0)
+		local config = {
+			layoutOrder = v1 and { infoSection = 1, actionBarSection = 2 } or { infoSection = 2, actionBarSection = 1 },
 			infoHorizontalAlignment = Enum.HorizontalAlignment.Left
 		}
-		local InfoSectionWidth = getInfoSectionWidth(p2, HasActionBarProps, InfoProps)
-		Data.infoSectionWidth = InfoSectionWidth
-		Data.infoSectionPadding = v15(p2, NewXOffset, HasActionBarProps, Enabled)
-		Data.actionBarSectionSize = UDim2.fromOffset(p1.props.actionBarWidth, 48)
-		Data.actionBarSectionMarginOverride = { left = 0, right = 0, top = 0, bottom = 0 }
+		local InfoSectionWidth = nil
 		
-		return Data
+		if InfoProps and InfoProps.infoSectionWidth then
+			InfoSectionWidth = InfoProps.infoSectionWidth
+		else
+			local Offset = UDim2.fromOffset(p1.props.actionBarWidth, 48).X.Offset
+			InfoSectionWidth = HasActionBarProps and p2 - 80 - Offset or p2 - 80
+		end
+		config.infoSectionWidth = InfoSectionWidth
+		config.infoSectionPadding = v15(p2, NewX, HasActionBarProps, v1)
+		config.actionBarSectionSize = UDim2.fromOffset(p1.props.actionBarWidth, 48)
+		config.actionBarSectionMarginOverride = { left = 0, right = 0, top = 0, bottom = 0 }
+		
+		return config
 	end
 end
 

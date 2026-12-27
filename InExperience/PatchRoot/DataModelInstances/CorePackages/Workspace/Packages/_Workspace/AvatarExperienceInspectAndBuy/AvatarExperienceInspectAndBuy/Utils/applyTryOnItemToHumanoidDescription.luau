@@ -1,30 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
-local AXCommonModule = require(Parent.AXCommon)
 local AvatarExperienceModelModule = require(Parent.AvatarExperienceModel)
 local CryoModule = require(Parent.Cryo)
-local Constants = AXCommonModule.Constants
+local Constants = require(Parent.AXCommon).Constants
 local ItemTypeEnum = AvatarExperienceModelModule.Enums.ItemTypeEnum
-local AssetTypeToAccessoryType = Constants.ASSET_TYPE_TO_ACCESSORY_TYPE
-local AssetTypeNameToIdString = Constants.ASSET_TYPE_NAME_TO_ID_STRING
-local AssetTypeIdStringToHumanoidDescriptionProp = Constants.ASSET_TYPE_ID_STRING_TO_HUMANOID_DESCRIPTION_PROP
-local LayeredClothingOrder = Constants.LAYERED_CLOTHING_ORDER
-local LayeredAssetTypes = Constants.LAYERED_ASSET_TYPES
-local BodyBundleTypeId = Constants.BODY_BUNDLE_TYPE_ID
-local ShoesBundleTypeId = Constants.SHOES_BUNDLE_TYPE_ID
-local DynamicHeadBundleTypeId = Constants.DYNAMIC_HEAD_BUNDLE_TYPE_ID
+local ASSETTYPETOACCESSORYTYPE = Constants.ASSET_TYPE_TO_ACCESSORY_TYPE
+local ASSETTYPENAMETOIDSTRING = Constants.ASSET_TYPE_NAME_TO_ID_STRING
+local ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROP = Constants.ASSET_TYPE_ID_STRING_TO_HUMANOID_DESCRIPTION_PROP
+local LAYEREDCLOTHINGORDER = Constants.LAYERED_CLOTHING_ORDER
+local LAYEREDASSETTYPES = Constants.LAYERED_ASSET_TYPES
+local BODYBUNDLETYPEID = Constants.BODY_BUNDLE_TYPE_ID
+local SHOESBUNDLETYPEID = Constants.SHOES_BUNDLE_TYPE_ID
+local DYNAMICHEADBUNDLETYPEID = Constants.DYNAMIC_HEAD_BUNDLE_TYPE_ID
 local _ = require(AvatarExperienceInspectAndBuy.Types)
 
 local function _(p1, p2)
-	-- upvalues: LayeredClothingOrder (copy), AssetTypeToAccessoryType (copy), LayeredAssetTypes (copy)
+	-- upvalues: LAYEREDCLOTHINGORDER (copy), ASSETTYPETOACCESSORYTYPE (copy), LAYEREDASSETTYPES (copy)
 	return {
 		AssetId = tonumber(p2) or 0,
-		Order = LayeredClothingOrder[p1],
-		AccessoryType = AssetTypeToAccessoryType[p1],
-		IsLayered = LayeredAssetTypes[p1] ~= nil
+		Order = LAYEREDCLOTHINGORDER[p1],
+		AccessoryType = ASSETTYPETOACCESSORYTYPE[p1],
+		IsLayered = LAYEREDASSETTYPES[p1] ~= nil
 	}
 end
 
@@ -32,8 +28,8 @@ local _ = function(p1, AccessoryTypes)
 	-- upvalues: CryoModule (copy)
 	return CryoModule.List.filter(p1, function(p2): boolean
 		-- upvalues: AccessoryTypes (copy)
-		for _, Value in AccessoryTypes do
-			if p2.AccessoryType == Value then
+		for _, value in AccessoryTypes do
+			if p2.AccessoryType == value then
 				return false
 			end
 		end
@@ -41,35 +37,35 @@ local _ = function(p1, AccessoryTypes)
 	end)
 end
 
-local function v18(AssetsInBundle, List)
-	-- upvalues: AssetTypeToAccessoryType (copy), LayeredClothingOrder (copy), LayeredAssetTypes (copy)
+local function v17(AssetsInBundle, List)
+	-- upvalues: ASSETTYPETOACCESSORYTYPE (copy), LAYEREDCLOTHINGORDER (copy), LAYEREDASSETTYPES (copy)
 	local List1 = {}
 	local Flag = nil
 	
-	for _, Value in AssetsInBundle do
-		local AssetType = Value.assetType
-		local Id = Value.id
+	for _, value in AssetsInBundle do
+		local AssetType = value.assetType
+		local Id = value.id
 		
 		if AssetType and Id then
-			local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[AssetType]
+			local ASSETTYPETOACCESSORYTYPEEntry = ASSETTYPETOACCESSORYTYPE[AssetType]
 			Flag = true
 			
 			if List then
 				Flag = false
 				
-				for _, Value1 in List do
-					if AssetTypeToAccessoryTypeEntry == Value1 then
+				for _, value1 in List do
+					if ASSETTYPETOACCESSORYTYPEEntry == value1 then
 						Flag = true
 						break
 					end
 				end
 			end
-			if Flag and AssetTypeToAccessoryTypeEntry then
+			if Flag and ASSETTYPETOACCESSORYTYPEEntry then
 				table.insert(List1, {
 					AssetId = tonumber(Id) or 0,
-					Order = LayeredClothingOrder[AssetType],
-					AccessoryType = AssetTypeToAccessoryType[AssetType],
-					IsLayered = LayeredAssetTypes[AssetType] ~= nil
+					Order = LAYEREDCLOTHINGORDER[AssetType],
+					AccessoryType = ASSETTYPETOACCESSORYTYPE[AssetType],
+					IsLayered = LAYEREDASSETTYPES[AssetType] ~= nil
 				})
 			end
 		end
@@ -77,18 +73,18 @@ local function v18(AssetsInBundle, List)
 	return List1
 end
 
-local function v19(Humanoid: Humanoid, List)
+local function v18(Humanoid: Humanoid, List)
 	-- upvalues: CryoModule (copy)
 	local Accessories = Humanoid:GetAccessories(true)
 	local AccessoryTypes = {}
 	
-	for _, Value in List do
-		table.insert(AccessoryTypes, Value.AccessoryType)
+	for _, value in List do
+		table.insert(AccessoryTypes, value.AccessoryType)
 	end
 	Humanoid:SetAccessories(CryoModule.List.join(CryoModule.List.filter(Accessories, function(p2): boolean
 		-- upvalues: AccessoryTypes (copy)
-		for _, Value in AccessoryTypes do
-			if p2.AccessoryType == Value then
+		for _, value in AccessoryTypes do
+			if p2.AccessoryType == value then
 				return false
 			end
 		end
@@ -97,63 +93,63 @@ local function v19(Humanoid: Humanoid, List)
 end
 
 return function(p2, Humanoid: Humanoid)
-	-- upvalues: ItemTypeEnum (copy), AssetTypeToAccessoryType (copy), AssetTypeIdStringToHumanoidDescriptionProp (copy), AssetTypeNameToIdString (copy), LayeredClothingOrder (copy), LayeredAssetTypes (copy), v19 (copy), BodyBundleTypeId (copy), v18 (copy), ShoesBundleTypeId (copy), DynamicHeadBundleTypeId (copy)
-	if p2.itemType == ItemTypeEnum.Asset and (AssetTypeToAccessoryType[p2.itemSubType] or AssetTypeIdStringToHumanoidDescriptionProp[p2.itemSubType]) then
+	-- upvalues: ItemTypeEnum (copy), ASSETTYPETOACCESSORYTYPE (copy), ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROP (copy), ASSETTYPENAMETOIDSTRING (copy), LAYEREDCLOTHINGORDER (copy), LAYEREDASSETTYPES (copy), v18 (copy), BODYBUNDLETYPEID (copy), v17 (copy), SHOESBUNDLETYPEID (copy), DYNAMICHEADBUNDLETYPEID (copy)
+	if p2.itemType == ItemTypeEnum.Asset and (ASSETTYPETOACCESSORYTYPE[p2.itemSubType] or ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROP[p2.itemSubType]) then
 		local ItemSubType = p2.itemSubType
 		local ItemId = p2.itemId
-		local AssetTypeIdStringToHumanoidDescriptionPropEntry = AssetTypeIdStringToHumanoidDescriptionProp[ItemSubType]
+		local ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry = ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROP[ItemSubType]
 		
-		if ItemId and ItemSubType ~= AssetTypeNameToIdString.Gear and AssetTypeToAccessoryType[ItemSubType] then
-			v19(Humanoid, {
+		if ItemId and ItemSubType ~= ASSETTYPENAMETOIDSTRING.Gear and ASSETTYPETOACCESSORYTYPE[ItemSubType] then
+			v18(Humanoid, {
 				{
 					AssetId = tonumber(ItemId) or 0,
-					Order = LayeredClothingOrder[ItemSubType],
-					AccessoryType = AssetTypeToAccessoryType[ItemSubType],
-					IsLayered = LayeredAssetTypes[ItemSubType] ~= nil
+					Order = LAYEREDCLOTHINGORDER[ItemSubType],
+					AccessoryType = ASSETTYPETOACCESSORYTYPE[ItemSubType],
+					IsLayered = LAYEREDASSETTYPES[ItemSubType] ~= nil
 				}
 			})
-		elseif AssetTypeIdStringToHumanoidDescriptionPropEntry and ItemId then
-			Humanoid[AssetTypeIdStringToHumanoidDescriptionPropEntry] = ItemId
+		elseif ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry and ItemId then
+			Humanoid[ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry] = ItemId
 		end
 	end
-	if p2.itemType == ItemTypeEnum.Bundle and p2.assetsInBundle and p2.itemSubType == BodyBundleTypeId then
-		local v1 = v18(p2.assetsInBundle, { Enum.AccessoryType.Hair })
+	if p2.itemType == ItemTypeEnum.Bundle and p2.assetsInBundle and p2.itemSubType == BODYBUNDLETYPEID then
+		local v1 = v17(p2.assetsInBundle, { Enum.AccessoryType.Hair })
 		
 		if #v1 > 0 then
-			v19(Humanoid, v1)
+			v18(Humanoid, v1)
 		end
-		for _, Value in p2.assetsInBundle do
-			local AssetType = Value.assetType
+		for _, value in p2.assetsInBundle do
+			local AssetType = value.assetType
 			
 			if AssetType then
-				local AssetTypeIdStringToHumanoidDescriptionPropEntry = AssetTypeIdStringToHumanoidDescriptionProp[AssetType]
+				local ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry = ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROP[AssetType]
 				
-				if AssetTypeToAccessoryType[AssetType] ~= Enum.AccessoryType.Hair and AssetTypeIdStringToHumanoidDescriptionPropEntry and Value.id then
-					Humanoid[AssetTypeIdStringToHumanoidDescriptionPropEntry] = Value.id
+				if ASSETTYPETOACCESSORYTYPE[AssetType] ~= Enum.AccessoryType.Hair and ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry and value.id then
+					Humanoid[ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry] = value.id
 				end
 			end
 		end
 	end
-	if p2.itemSubType == ShoesBundleTypeId and p2.assetsInBundle then
-		local v2 = v18(p2.assetsInBundle, {
+	if p2.itemSubType == SHOESBUNDLETYPEID and p2.assetsInBundle then
+		local v2 = v17(p2.assetsInBundle, {
 			Enum.AccessoryType.LeftShoe,
 			Enum.AccessoryType.RightShoe
 		})
 		
 		if #v2 > 0 then
-			v19(Humanoid, v2)
+			v18(Humanoid, v2)
 		end
 	end
-	if p2.itemSubType == DynamicHeadBundleTypeId and p2.assetsInBundle then
-		for _, Value in p2.assetsInBundle do
-			local AssetType = Value.assetType
-			local Id = Value.id
+	if p2.itemSubType == DYNAMICHEADBUNDLETYPEID and p2.assetsInBundle then
+		for _, value1 in p2.assetsInBundle do
+			local AssetType = value1.assetType
+			local Id = value1.id
 			
 			if AssetType then
-				local AssetTypeIdStringToHumanoidDescriptionPropEntry = AssetTypeIdStringToHumanoidDescriptionProp[AssetType]
+				local ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry = ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROP[AssetType]
 				
-				if AssetTypeIdStringToHumanoidDescriptionPropEntry and Id then
-					Humanoid[AssetTypeIdStringToHumanoidDescriptionPropEntry] = Id
+				if ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry and Id then
+					Humanoid[ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry] = Id
 				end
 			end
 		end

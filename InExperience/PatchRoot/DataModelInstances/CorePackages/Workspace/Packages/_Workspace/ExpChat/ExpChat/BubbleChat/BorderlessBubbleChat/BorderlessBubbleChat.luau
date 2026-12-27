@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoactModule = require(Parent.Roact)
 local ReactIsModule = require(Parent.ReactIs)
@@ -14,14 +11,14 @@ local GetSpringFromSettingsModule = require(BubbleChat.Helpers.getSpringFromSett
 local SendBubbleChatRenderedTelemetryModule = require(BubbleChat.Helpers.sendBubbleChatRenderedTelemetry)
 local GetBorderlessBubbleChatAnimationModule = require(BubbleChat.Helpers.getBorderlessBubbleChatAnimation)
 local GetServerTimeNowMillisModule = require(BubbleChat.Helpers.getServerTimeNowMillis)
-local List = { MessageEffectModule.BorderlessBubbleChat }
+local list = { MessageEffectModule.BorderlessBubbleChat }
 
 local function getScale(p1): number
 	return if p1 then 0.75 else 1
 end
 
-local function combineTransparencies(p1: number, DistanceTransparency: number): number --[[ Line: 27 | Recovered 3 calls inlined by the compiler ]]
-	return 1 - (1 - p1) * (1 - DistanceTransparency)
+local function _(p1: number, p2: number): number
+	return 1 - (1 - p1) * (1 - p2)
 end
 
 local BorderlessBubbleChat = RoactModule.Component:extend("BorderlessBubbleChat")
@@ -33,15 +30,14 @@ BorderlessBubbleChat.defaultProps = {
 }
 
 function BorderlessBubbleChat.init(p1)
-	-- upvalues: RoactModule (copy), OtterModule (copy), combineTransparencies (copy)
+	-- upvalues: RoactModule (copy), OtterModule (copy)
 	p1.animation, p1.updateAnimation = RoactModule.createBinding(p1:getAnimation())
 	p1.animationConnection = nil
 	p1.transparency, p1.updateTransparency = RoactModule.createBinding(0)
 	p1.transparencyMotor = OtterModule.createSingleMotor(0)
 	p1.transparencyMotor:onStep(p1.updateTransparency)
 	p1.animatedTransparency = RoactModule.joinBindings({ p1.transparency, p1.animation }):map(function(Entry): number
-		-- upvalues: combineTransparencies (upval)
-		return combineTransparencies(Entry[1], Entry[2].transparency)
+		return 1 - (1 - Entry[1]) * (1 - Entry[2].transparency)
 	end)
 	p1.textPosition = p1.animation:map(function(p2): UDim2
 		return UDim2.new(0.5, 0, 1, p2.yOffset)
@@ -70,18 +66,11 @@ function BorderlessBubbleChat.stopAnimating(p1)
 end
 
 function BorderlessBubbleChat.render(p1)
-	-- upvalues: SendBubbleChatRenderedTelemetryModule (copy), List (copy), ReactIsModule (copy), RoactModule (copy), getScale (copy), combineTransparencies (copy)
+	-- upvalues: SendBubbleChatRenderedTelemetryModule (copy), list (copy), ReactIsModule (copy), RoactModule (copy), getScale (copy)
 	if p1.props.textChatMessageInstance then
-		SendBubbleChatRenderedTelemetryModule(p1.props.textChatMessageInstance, List)
+		SendBubbleChatRenderedTelemetryModule(p1.props.textChatMessageInstance, list)
 	end
 	local DistanceTransparency = p1.props.distanceTransparency
-	local MapResult = if ReactIsModule.isBinding(DistanceTransparency) then RoactModule.joinBindings({ p1.animatedTransparency, DistanceTransparency }):map(function(Entry): number
-		-- upvalues: combineTransparencies (upval)
-		return combineTransparencies(Entry[1], Entry[2])
-	end) else p1.animatedTransparency:map(function(A: number): number
-		-- upvalues: DistanceTransparency (copy), combineTransparencies (upval)
-		return combineTransparencies(A, DistanceTransparency)
-	end)
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -104,7 +93,12 @@ function BorderlessBubbleChat.render(p1)
 			AutomaticSize = Enum.AutomaticSize.XY,
 			Size = UDim2.fromOffset(0, 0),
 			Text = p1.props.text,
-			TextTransparency = MapResult
+			TextTransparency = if ReactIsModule.isBinding(DistanceTransparency) then RoactModule.joinBindings({ p1.animatedTransparency, DistanceTransparency }):map(function(Entry): number
+				return 1 - (1 - Entry[1]) * (1 - Entry[2])
+			end) else p1.animatedTransparency:map(function(p2: number): number
+				-- upvalues: DistanceTransparency (copy)
+				return 1 - (1 - p2) * (1 - DistanceTransparency)
+			end)
 		}, {
 			AnimationScale = RoactModule.createElement("UIScale", { Scale = p1.animationScale })
 		})
@@ -124,6 +118,8 @@ function BorderlessBubbleChat.fadeOut(p1)
 	
 	if p1:getAnimation().isComplete then
 		p1:reportFadeOut()
+		
+		return
 	else
 		p1.transparencyMotor:onComplete(function()
 			-- upvalues: p1 (copy)

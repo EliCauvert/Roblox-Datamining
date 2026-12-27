@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
 local SetCentralOverlayFunction = require(Parent.CentralOverlay).Actions.SetCentralOverlay
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
@@ -23,15 +20,17 @@ return function(ExtraProps, p1, p2)
 			
 			return
 		end
-		local Data = {
+		local config = {
 			name = AppPage.AccountSelectorPeekView,
 			extraProps = ExtraProps
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			p3:dispatch(NavigateDownFunction(Data))
+			p3:dispatch(NavigateDownFunction(config))
 		end
 	end
 end

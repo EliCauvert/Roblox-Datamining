@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local _ = nil
+﻿local _ = nil
 
 local function createStructValue(Entry)
 	-- upvalues: createStructValue (ref)
@@ -25,8 +22,8 @@ local function createStructValue(Entry)
 	if next(Entry) == nil or Entry[1] ~= nil then
 		local Values = {}
 		
-		for i, Value in Entry do
-			Values[i] = createStructValue(Value)
+		for i, value in Entry do
+			Values[i] = createStructValue(value)
 		end
 		return {
 			kind = { type = "list_value", value = { values = Values } }
@@ -34,8 +31,8 @@ local function createStructValue(Entry)
 	else
 		local Fields = {}
 		
-		for i1, Value1 in Entry do
-			Fields[i1] = createStructValue(Value1)
+		for i1, value1 in Entry do
+			Fields[i1] = createStructValue(value1)
 		end
 		return {
 			kind = { type = "struct_value", value = { fields = Fields } }
@@ -55,8 +52,8 @@ return {
 		-- upvalues: createStructValue (ref)
 		local Fields = {}
 		
-		for i, Value in List do
-			Fields[i] = createStructValue(Value)
+		for i, value in List do
+			Fields[i] = createStructValue(value)
 		end
 		return { fields = Fields }
 	end,

@@ -1,12 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
-local NavigationModule = require(Parent.Navigation)
-local NavigationRoduxModule = require(Parent.NavigationRodux)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -19,9 +13,9 @@ local EnumsModule = require(ProfilePlatform.Common.Enums)
 local MakeProfileTileFieldsModule = require(ProfilePlatform.Analytics.makeProfileTileFields)
 local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
 local EventNames = MomentsCommonModule.Analytics.EventNames
-local UseNavigationFunction = NavigationModule.useNavigation
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
+local UseNavigationFunction = require(Parent.Navigation).useNavigation
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local FFlagProfileMomentsFeedRootRoute = SharedFlagsModule.FFlagProfileMomentsFeedRootRoute
@@ -81,15 +75,17 @@ return function(p1)
 			
 			return
 		end
-		local Data = {
+		local config = {
 			name = if FFlagProfileRenderAvatarMoments1 then AppPage.MomentsImmersive else AppPage.ProfileMomentsFeed,
 			extraProps = ExtraProps
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end, {
 		UseProfileAnalyticsContextModuleResult,
@@ -111,15 +107,11 @@ return function(p1)
 		end
 	end, { ProfileId, Moments })
 	
-	if #Moments == 0 then
-		return ReactModule.None
-	else
-		return ReactModule.createElement(MomentsCarouselModule, {
-			layoutOrder = p1.layoutOrder,
-			moments = Moments,
-			onActivateHeader = UseResult,
-			onSelectMoment = UseResult1,
-			onTileImpression = UseResult2
-		})
-	end
+	return if #Moments == 0 then ReactModule.None else ReactModule.createElement(MomentsCarouselModule, {
+		layoutOrder = p1.layoutOrder,
+		moments = Moments,
+		onActivateHeader = UseResult,
+		onSelectMoment = UseResult1,
+		onTileImpression = UseResult2
+	})
 end

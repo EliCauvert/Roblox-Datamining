@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
-
-local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
+﻿local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
 local ExperienceService = game:GetService("ExperienceService")
 local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
@@ -17,9 +14,8 @@ local ConstantsModule = require(CrossExperienceVoice.Common.Constants)
 local CrossExperienceVoiceAnalyticsModule = require(CrossExperienceVoice.CrossExperienceVoiceAnalytics)
 local LoggerModule = require(CrossExperienceVoice.Logger)
 local FlagsModule = require(CrossExperienceVoice.Flags)
-local CreatePersistenceMiddlewareFunction = CrossExperience.Middlewares.createPersistenceMiddleware
-local Module = {}
-Module.__index = Module
+local CrossExperienceVoiceManager = {}
+CrossExperienceVoiceManager.__index = CrossExperienceVoiceManager
 local GetFFlagJoinCrossExpVoiceWithPartyIdFunction = SharedFlags.getFFlagJoinCrossExpVoiceWithPartyId
 local GetFFlagEnableCrossExpVoiceMemoryCheckFunction = SharedFlags.getFFlagEnableCrossExpVoiceMemoryCheck
 local GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction = SharedFlags.GetFFlagEnableCrossExperienceVoiceCaptureMute
@@ -27,11 +23,11 @@ local FStringTimeoutLoadingLocalPlayerInBackgroundDM = SharedFlags.FStringTimeou
 local AudioFocusManagementEngineFeature = game:GetEngineFeature("AudioFocusManagement")
 local RecordJoinAttemptIdForCEVEngineFeature = game:GetEngineFeature("RecordJoinAttemptIdForCEV")
 local FIntPartyVoiceJoinRequestPulseCheckTimeout = SharedFlags.FIntPartyVoiceJoinRequestPulseCheckTimeout
-local BackgroundDmStatus = CrossExperience.Constants.BACKGROUND_DM_STATUS
-local AudioFocusManagement = CrossExperience.Constants.AUDIO_FOCUS_MANAGEMENT
-local LocalPlayerLoadingTimeoutEnum = CrossExperience.Constants.LOCAL_PLAYER_LOADING_TIMEOUT_ENUM
-local CevJoinAttemptIdKey = CrossExperience.Constants.CEV_JOIN_ATTEMPT_ID_KEY
-local PersistenceMiddleware = CreatePersistenceMiddlewareFunction({
+local BACKGROUNDDMSTATUS = CrossExperience.Constants.BACKGROUND_DM_STATUS
+local AUDIOFOCUSMANAGEMENT = CrossExperience.Constants.AUDIO_FOCUS_MANAGEMENT
+local LOCALPLAYERLOADINGTIMEOUTENUM = CrossExperience.Constants.LOCAL_PLAYER_LOADING_TIMEOUT_ENUM
+local CEVJOINATTEMPTIDKEY = CrossExperience.Constants.CEV_JOIN_ATTEMPT_ID_KEY
+local PersistenceMiddleware = CrossExperience.Middlewares.createPersistenceMiddleware({
 	storeKey = CrossExperience.Constants.STORAGE_CEV_STORE_KEY
 })
 local SetTimeoutFunction = LuauPolyfill.setTimeout
@@ -41,14 +37,14 @@ local CrossExpVoicePlaceId = game:DefineFastString("CrossExpVoicePlaceId", (tost
 
 local function v27() end
 
-local function v28() --[[ Line: 132 | Recovered 3 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: CrossExperience (copy)
 	return if game.PlaceId == 0 then CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP else CrossExperience.Constants.EXPERIENCE_TYPE_UGC
 end
 
-function Module.new()
-	-- upvalues: CrossExperience (copy), CrossExperienceVoiceAnalyticsModule (copy), Module (copy), v28 (copy)
-	local Data = {
+function CrossExperienceVoiceManager.new()
+	-- upvalues: CrossExperience (copy), CrossExperienceVoiceAnalyticsModule (copy), CrossExperienceVoiceManager (copy)
+	local config = {
 		joinRequestPulseCheckId = nil,
 		isInitialized = false,
 		isConnected = false,
@@ -68,37 +64,37 @@ function Module.new()
 		MemoryLow = Instance.new("BindableEvent"),
 		VoiceEuModalConsented = Instance.new("BindableEvent"),
 		VoiceEuModalRefused = Instance.new("BindableEvent"),
-		cevEventManager = CrossExperience.EventManager.new(v28(), false),
+		cevEventManager = CrossExperience.EventManager.new(if game.PlaceId == 0 then CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP else CrossExperience.Constants.EXPERIENCE_TYPE_UGC, false),
 		voiceAnalytics = CrossExperienceVoiceAnalyticsModule.default
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, CrossExperienceVoiceManager)
 	
-	return Data
+	return config
 end
 
-function Module:logPartyVoiceTimeout()
+function CrossExperienceVoiceManager:logPartyVoiceTimeout()
 	self.voiceAnalytics:logPartyVoiceTimeout(self.currentPartyId)
 end
 
-function Module:initialize()
-	-- upvalues: ExperienceService (copy), CrossExperience (copy), LoggerModule (copy), FlagsModule (copy), FStringTimeoutLoadingLocalPlayerInBackgroundDM (copy), LocalPlayerLoadingTimeoutEnum (copy), Players (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (copy), NotificationService (copy), v28 (copy)
+function CrossExperienceVoiceManager:initialize()
+	-- upvalues: ExperienceService (copy), CrossExperience (copy), LoggerModule (copy), FlagsModule (copy), FStringTimeoutLoadingLocalPlayerInBackgroundDM (copy), LOCALPLAYERLOADINGTIMEOUTENUM (copy), Players (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (copy), NotificationService (copy)
 	self.voiceAnalytics:initialize(self.cevEventManager)
 	
 	if self.isInitialized ~= true then
 		table.insert(self.connections, ExperienceService:RegisterForExperienceJoin(function()
-			-- upvalues: CrossExperience (upval), self (copy), v28 (upval)
-			if v28() == CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP then
+			-- upvalues: CrossExperience (upval), self (copy)
+			if (if game.PlaceId == 0 then CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP else CrossExperience.Constants.EXPERIENCE_TYPE_UGC) == CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP then
 				self.isActiveDM = false
 			end
 		end))
 		table.insert(self.connections, ExperienceService:RegisterForExperienceLeave(function()
-			-- upvalues: CrossExperience (upval), self (copy), v28 (upval)
-			if v28() == CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP then
+			-- upvalues: CrossExperience (upval), self (copy)
+			if (if game.PlaceId == 0 then CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP else CrossExperience.Constants.EXPERIENCE_TYPE_UGC) == CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP then
 				self.isActiveDM = true
 			end
 		end))
 		table.insert(self.connections, ExperienceService.OnCrossExperienceStarted:Connect(function(_, _)
-			-- upvalues: self (copy), LoggerModule (upval), CrossExperience (upval), FlagsModule (upval), FStringTimeoutLoadingLocalPlayerInBackgroundDM (upval), LocalPlayerLoadingTimeoutEnum (upval), Players (upval), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (upval)
+			-- upvalues: self (copy), LoggerModule (upval), CrossExperience (upval), FlagsModule (upval), FStringTimeoutLoadingLocalPlayerInBackgroundDM (upval), LOCALPLAYERLOADINGTIMEOUTENUM (upval), Players (upval), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (upval)
 			self.voiceAnalytics:logPartyVoiceOnCrossExperienceStartedSignalReceived(self.hasExperienceStarted, self.isActiveDM)
 			
 			if self.hasExperienceStarted then return end
@@ -110,26 +106,26 @@ function Module:initialize()
 			self.observersInitialized = true
 			LoggerModule:info("Initializing observers for the first time")
 			self.cevEventManager:addObserver(CrossExperience.Constants.EVENTS.PARTY_VOICE_STATUS_CHANGED, function(p1)
-				-- upvalues: self (upval), FlagsModule (upval), CrossExperience (upval), FStringTimeoutLoadingLocalPlayerInBackgroundDM (upval), LocalPlayerLoadingTimeoutEnum (upval)
+				-- upvalues: self (upval), FlagsModule (upval), CrossExperience (upval), FStringTimeoutLoadingLocalPlayerInBackgroundDM (upval), LOCALPLAYERLOADINGTIMEOUTENUM (upval)
 				self.voiceAnalytics:logPartyVoiceStateChangeHandlerRun(self.isActiveDM, p1)
 				
 				if not self.isActiveDM then return end
 				if FlagsModule.FFlagFireErrorRCCTimeoutSignal and p1.status == CrossExperience.Constants.VOICE_STATUS.ERROR_RCC_TIMEOUT then
 					self.voiceAnalytics:logPartyVoiceTimeout(self.currentPartyId)
 				elseif FlagsModule.FFlagPartyVoiceLogActiveDM then
-					local ExperienceTypeLuaapp = if self.isActiveDM then CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP else CrossExperience.Constants.EXPERIENCE_TYPE_UGC
+					local EXPERIENCETYPELUAAPP = if self.isActiveDM then CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP else CrossExperience.Constants.EXPERIENCE_TYPE_UGC
 					
 					if p1.status == CrossExperience.Constants.VOICE_STATUS.VOICE_CONNECTED then
-						self.voiceAnalytics:logPartyVoiceConnectedState(p1, self.currentPartyId, ExperienceTypeLuaapp)
+						self.voiceAnalytics:logPartyVoiceConnectedState(p1, self.currentPartyId, EXPERIENCETYPELUAAPP)
 					end
-					self.voiceAnalytics:logPartyVoiceStatusChanged(p1, self.currentPartyId, ExperienceTypeLuaapp)
+					self.voiceAnalytics:logPartyVoiceStatusChanged(p1, self.currentPartyId, EXPERIENCETYPELUAAPP)
 				else
 					if p1.status == CrossExperience.Constants.VOICE_STATUS.VOICE_CONNECTED then
 						self.voiceAnalytics:logPartyVoiceConnectedState(p1, self.currentPartyId, "")
 					end
 					self.voiceAnalytics:logPartyVoiceStatusChanged(p1, self.currentPartyId, "")
 				end
-				if FStringTimeoutLoadingLocalPlayerInBackgroundDM ~= LocalPlayerLoadingTimeoutEnum.Disable and p1.status == CrossExperience.Constants.VOICE_STATUS.ERROR_BACKGROUND_DM_LOAD_LOCALPLAYER_TIMEOUT or (p1.status == CrossExperience.Constants.VOICE_STATUS.ERROR_VOICE_DISCONNECTED or FlagsModule.FFlagFireErrorRCCTimeoutSignal and p1.status == CrossExperience.Constants.VOICE_STATUS.ERROR_RCC_TIMEOUT) then
+				if FStringTimeoutLoadingLocalPlayerInBackgroundDM ~= LOCALPLAYERLOADINGTIMEOUTENUM.Disable and p1.status == CrossExperience.Constants.VOICE_STATUS.ERROR_BACKGROUND_DM_LOAD_LOCALPLAYER_TIMEOUT or (p1.status == CrossExperience.Constants.VOICE_STATUS.ERROR_VOICE_DISCONNECTED or FlagsModule.FFlagFireErrorRCCTimeoutSignal and p1.status == CrossExperience.Constants.VOICE_STATUS.ERROR_RCC_TIMEOUT) then
 					self:leave()
 				end
 			end)
@@ -166,10 +162,12 @@ function Module:initialize()
 			end
 		end))
 		self.isInitialized = true
+		
+		return
 	end
 end
 
-function Module:onUserLogout()
+function CrossExperienceVoiceManager:onUserLogout()
 	if self.hasExperienceStarted then
 		self:leave()
 	end
@@ -180,11 +178,11 @@ function Module:onUserLogout()
 	end
 end
 
-function Module:getIsConnected()
+function CrossExperienceVoiceManager:getIsConnected()
 	return self.isConnected
 end
 
-function Module:setAsDisconnected()
+function CrossExperienceVoiceManager:setAsDisconnected()
 	self.isConnected = false
 	self.hasExperienceStarted = false
 	
@@ -193,7 +191,7 @@ function Module:setAsDisconnected()
 	end
 end
 
-function Module:setAsConnected()
+function CrossExperienceVoiceManager:setAsConnected()
 	if not self.isInitialized then
 		self:initialize()
 	end
@@ -202,13 +200,13 @@ function Module:setAsConnected()
 	self.ExperienceJoined:Fire()
 end
 
-function Module:getIsBackgroundDMActive()
-	-- upvalues: Promise (copy), Communication (copy), CrossExperience (copy), BackgroundDmStatus (copy)
+function CrossExperienceVoiceManager:getIsBackgroundDMActive()
+	-- upvalues: Promise (copy), Communication (copy), CrossExperience (copy), BACKGROUNDDMSTATUS (copy)
 	return Promise.new(function(Callback, Callback1)
-		-- upvalues: Communication (upval), CrossExperience (upval), BackgroundDmStatus (upval)
+		-- upvalues: Communication (upval), CrossExperience (upval), BACKGROUNDDMSTATUS (upval)
 		Communication.execute(CrossExperience.Constants.COMMUNICATIONS.EXECUTE_GET_BACKGROUND_DM_STATE, {}, function(p1)
-			-- upvalues: Callback (copy), BackgroundDmStatus (upval)
-			Callback(p1.status == BackgroundDmStatus.ACTIVE or p1.status == BackgroundDmStatus.BACKGROUND)
+			-- upvalues: Callback (copy), BACKGROUNDDMSTATUS (upval)
+			Callback(p1.status == BACKGROUNDDMSTATUS.ACTIVE or p1.status == BACKGROUNDDMSTATUS.BACKGROUND)
 		end, function()
 			-- upvalues: Callback1 (copy)
 			Callback1()
@@ -216,25 +214,21 @@ function Module:getIsBackgroundDMActive()
 	end)
 end
 
-function Module:getPartyVoiceDebugStats()
+function CrossExperienceVoiceManager:getPartyVoiceDebugStats()
 	-- upvalues: Promise (copy), Communication (copy), CrossExperience (copy)
-	if game:GetEngineFeature("VoiceChatDevConsoleTab2Enabled") then
-		return Promise.new(function(Callback1, Callback)
-			-- upvalues: Communication (upval), CrossExperience (upval)
-			Communication.execute(CrossExperience.Constants.COMMUNICATIONS.EXECUTE_GET_PARTY_VOICE_DEBUG_STATS, {}, function(p1)
-				-- upvalues: Callback1 (copy)
-				Callback1(p1)
-			end, function()
-				-- upvalues: Callback (copy)
-				Callback()
-			end)
+	return if game:GetEngineFeature("VoiceChatDevConsoleTab2Enabled") then Promise.new(function(Callback1, Callback)
+		-- upvalues: Communication (upval), CrossExperience (upval)
+		Communication.execute(CrossExperience.Constants.COMMUNICATIONS.EXECUTE_GET_PARTY_VOICE_DEBUG_STATS, {}, function(p1)
+			-- upvalues: Callback1 (copy)
+			Callback1(p1)
+		end, function()
+			-- upvalues: Callback (copy)
+			Callback()
 		end)
-	else
-		return Promise.resolve({})
-	end
+	end) else Promise.resolve({})
 end
 
-function Module:performJoinFeasibilityCheck()
+function CrossExperienceVoiceManager:performJoinFeasibilityCheck()
 	-- upvalues: GetFFlagEnableCrossExpVoiceMemoryCheckFunction (copy), CrossExperience (copy), FFlagFixCrossExperienceVoiceExecutePrint (copy), LoggerModule (copy)
 	if not GetFFlagEnableCrossExpVoiceMemoryCheckFunction() then
 		return true
@@ -268,15 +262,17 @@ function Module:performJoinFeasibilityCheck()
 	return false
 end
 
-function Module:ignoreMemoryWarning()
+function CrossExperienceVoiceManager:ignoreMemoryWarning()
 	-- upvalues: GetFFlagEnableCrossExpVoiceMemoryCheckFunction (copy), Communication (copy), CrossExperience (copy), v27 (copy)
 	if GetFFlagEnableCrossExpVoiceMemoryCheckFunction() then
 		Communication.execute(CrossExperience.Constants.COMMUNICATIONS.EXECUTE_PARTY_VOICE_IGNORE_LOW_MEMORY, {}, v27, v27)
+		
+		return
 	end
 end
 
-function Module:join(p1)
-	-- upvalues: CrossExpVoicePlaceId (copy), FFlagFixCrossExperienceVoiceExecutePrint (copy), LoggerModule (copy), HttpService (copy), MemStorageService (copy), CevJoinAttemptIdKey (copy), Players (copy), CrossExperience (copy), FIntPartyVoiceJoinRequestPulseCheckTimeout (copy), ClearTimeoutFunction (copy), SetTimeoutFunction (copy), GetFFlagJoinCrossExpVoiceWithPartyIdFunction (copy), ExperienceService (copy), RecordJoinAttemptIdForCEVEngineFeature (copy)
+function CrossExperienceVoiceManager:join(p1)
+	-- upvalues: CrossExpVoicePlaceId (copy), FFlagFixCrossExperienceVoiceExecutePrint (copy), LoggerModule (copy), HttpService (copy), MemStorageService (copy), CEVJOINATTEMPTIDKEY (copy), Players (copy), CrossExperience (copy), FIntPartyVoiceJoinRequestPulseCheckTimeout (copy), ClearTimeoutFunction (copy), SetTimeoutFunction (copy), GetFFlagJoinCrossExpVoiceWithPartyIdFunction (copy), ExperienceService (copy), RecordJoinAttemptIdForCEVEngineFeature (copy)
 	if p1.shouldIgnoreMemoryWarning then
 		self.shouldIgnoreMemoryWarning = true
 	end
@@ -292,6 +288,8 @@ function Module:join(p1)
 			print("CrossExperienceVoiceManager:join() - already connected, returning early.")
 		end
 		self.JoinRequestSubmitted:Fire(true)
+		
+		return
 	else
 		if game:GetEngineFeature("CEVGetBackgroundState") then
 			local v1, v2 = self:getIsBackgroundDMActive():await()
@@ -305,8 +303,8 @@ function Module:join(p1)
 		end
 		self.currentCevJoinAttemptId = HttpService:GenerateGUID(false)
 		pcall(function()
-			-- upvalues: MemStorageService (upval), CevJoinAttemptIdKey (upval), self (copy)
-			MemStorageService:SetItem(CevJoinAttemptIdKey, self.currentCevJoinAttemptId)
+			-- upvalues: MemStorageService (upval), CEVJOINATTEMPTIDKEY (upval), self (copy)
+			MemStorageService:SetItem(CEVJOINATTEMPTIDKEY, self.currentCevJoinAttemptId)
 		end)
 		self.voiceAnalytics:logPartyVoiceJoinAttempt({
 			isConnected = self.isConnected,
@@ -387,54 +385,54 @@ function Module:join(p1)
 	end
 end
 
-function Module:changeInputDevice(DeviceName, DeviceGuid)
+function CrossExperienceVoiceManager:changeInputDevice(DeviceName, DeviceGuid)
 	-- upvalues: Communication (copy), CrossExperience (copy), v27 (copy)
 	Communication.execute(CrossExperience.Constants.COMMUNICATIONS.EXECUTE_CHANGE_PARTY_VOICE_INPUT_DEVICE, { deviceName = DeviceName, deviceGuid = DeviceGuid }, v27, v27)
 end
 
-function Module:changeOutputDevice(DeviceName, DeviceGuid)
+function CrossExperienceVoiceManager:changeOutputDevice(DeviceName, DeviceGuid)
 	-- upvalues: Communication (copy), CrossExperience (copy), v27 (copy)
 	Communication.execute(CrossExperience.Constants.COMMUNICATIONS.EXECUTE_CHANGE_PARTY_VOICE_OUTPUT_DEVICE, { deviceName = DeviceName, deviceGuid = DeviceGuid }, v27, v27)
 end
 
-function Module:muteVoiceParticipant(UserId)
+function CrossExperienceVoiceManager:muteVoiceParticipant(UserId)
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.MUTE_PARTY_VOICE_PARTICIPANT, { userId = UserId })
 	self.voiceAnalytics:logPartyVoiceMuteParticipant(self.currentPartyId, UserId)
 end
 
-function Module:unmuteVoiceParticipant(UserId)
+function CrossExperienceVoiceManager:unmuteVoiceParticipant(UserId)
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.UNMUTE_PARTY_VOICE_PARTICIPANT, { userId = UserId })
 	self.voiceAnalytics:logPartyVoiceUnmuteParticipant(self.currentPartyId, UserId)
 end
 
-function Module:enableVoiceChanger(UserId)
+function CrossExperienceVoiceManager:enableVoiceChanger(UserId)
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.ENABLE_PARTY_VOICE_CHANGER, { userId = UserId })
 end
 
-function Module:disableVoiceChanger(UserId)
+function CrossExperienceVoiceManager:disableVoiceChanger(UserId)
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.DISABLE_PARTY_VOICE_CHANGER, { userId = UserId })
 end
 
-function Module:setVoicePack(VoicePackName)
+function CrossExperienceVoiceManager:setVoicePack(VoicePackName)
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.SET_PARTY_VOICE_PACK, { voicePackName = VoicePackName })
 end
 
-function Module:enableHearMyself(UserId)
+function CrossExperienceVoiceManager:enableHearMyself(UserId)
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.ENABLE_PARTY_VOICE_CHANGER_FEEDBACK, { userId = UserId })
 end
 
-function Module:disableHearMyself(UserId)
+function CrossExperienceVoiceManager:disableHearMyself(UserId)
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.DISABLE_PARTY_VOICE_CHANGER_FEEDBACK, { userId = UserId })
 end
 
-function Module:blockVoiceParticipant(UserId)
+function CrossExperienceVoiceManager:blockVoiceParticipant(UserId)
 	-- upvalues: CrossExperience (copy)
 	if self.isConnected then
 		self.cevEventManager:notify(CrossExperience.Constants.EVENTS.PARTY_VOICE_BLOCK_PARTICIPANT, { userId = UserId })
@@ -442,7 +440,7 @@ function Module:blockVoiceParticipant(UserId)
 	end
 end
 
-function Module:unblockVoiceParticipant(UserId)
+function CrossExperienceVoiceManager:unblockVoiceParticipant(UserId)
 	-- upvalues: CrossExperience (copy)
 	if self.isConnected then
 		self.cevEventManager:notify(CrossExperience.Constants.EVENTS.PARTY_VOICE_UNBLOCK_PARTICIPANT, { userId = UserId })
@@ -450,12 +448,12 @@ function Module:unblockVoiceParticipant(UserId)
 	end
 end
 
-function Module:dumpDebugData()
+function CrossExperienceVoiceManager:dumpDebugData()
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.DEBUG_COMMAND, { name = "dump_session" })
 end
 
-function Module:leave()
+function CrossExperienceVoiceManager:leave()
 	-- upvalues: ExperienceService (copy), CrossExperience (copy), ClearTimeoutFunction (copy)
 	ExperienceService:StopCrossExperience(CrossExperience.Constants.EXPERIENCE_TYPE_VOICE, {})
 	
@@ -466,21 +464,21 @@ function Module:leave()
 	self.voiceAnalytics:reset()
 end
 
-function Module:rejoinVoice()
+function CrossExperienceVoiceManager:rejoinVoice()
 	-- upvalues: CrossExperience (copy)
 	self.cevEventManager:notify(CrossExperience.Constants.EVENTS.PARTY_VOICE_RECONNECT_REQUESTED, {})
 end
 
-function Module:resetCEVMemStorage()
-	-- upvalues: MemStorageService (copy), CevJoinAttemptIdKey (copy)
+function CrossExperienceVoiceManager:resetCEVMemStorage()
+	-- upvalues: MemStorageService (copy), CEVJOINATTEMPTIDKEY (copy)
 	self.currentCevJoinAttemptId = nil
 	pcall(function()
-		-- upvalues: MemStorageService (upval), CevJoinAttemptIdKey (upval)
-		MemStorageService:RemoveItem(CevJoinAttemptIdKey)
+		-- upvalues: MemStorageService (upval), CEVJOINATTEMPTIDKEY (upval)
+		MemStorageService:RemoveItem(CEVJOINATTEMPTIDKEY)
 	end)
 end
 
-function Module:disconnect()
+function CrossExperienceVoiceManager:disconnect()
 	-- upvalues: LoggerModule (copy), ClearTimeoutFunction (copy), PersistenceMiddleware (copy)
 	self.isConnected = false
 	self.currentPartyId = nil
@@ -496,7 +494,7 @@ function Module:disconnect()
 	PersistenceMiddleware.clean()
 end
 
-function Module:getAudioFocusService()
+function CrossExperienceVoiceManager:getAudioFocusService()
 	-- upvalues: AudioFocusManagementEngineFeature (copy)
 	if AudioFocusManagementEngineFeature then
 		local Success, Result = pcall(function()
@@ -509,38 +507,36 @@ function Module:getAudioFocusService()
 	end
 end
 
-function Module:getCurrentAudioContext()
+function CrossExperienceVoiceManager:getCurrentAudioContext()
 	local AudioFocusService = self:getAudioFocusService()
 	
-	if AudioFocusService == nil then
-		return -1
-	else
-		return AudioFocusService:GetFocusedContextId()
-	end
+	return if AudioFocusService == nil then -1 else AudioFocusService:GetFocusedContextId()
 end
 
-function Module:toggleAudioFocus()
-	-- upvalues: AudioFocusManagement (copy)
+function CrossExperienceVoiceManager:toggleAudioFocus()
+	-- upvalues: AUDIOFOCUSMANAGEMENT (copy)
 	local AudioFocusService = self:getAudioFocusService()
 	
 	if AudioFocusService == nil then return end
 	local Flag = false
 	local Flag1 = false
 	
-	for ContextId, _ in pairs((AudioFocusService:GetRegisteredContexts())) do
-		if ContextId == AudioFocusManagement.CEV.CONTEXT_ID then
+	for CONTEXTID, _ in pairs((AudioFocusService:GetRegisteredContexts())) do
+		if CONTEXTID == AUDIOFOCUSMANAGEMENT.CEV.CONTEXT_ID then
 			Flag = true
 		end
-		if ContextId == AudioFocusManagement.UGC.CONTEXT_ID then
+		if CONTEXTID == AUDIOFOCUSMANAGEMENT.UGC.CONTEXT_ID then
 			Flag1 = true
 		end
 	end
 	if Flag and Flag1 then
-		AudioFocusService:AcquireFocus(AudioFocusService:GetFocusedContextId() == AudioFocusManagement.CEV.CONTEXT_ID and AudioFocusManagement.UGC.CONTEXT_ID or AudioFocusManagement.CEV.CONTEXT_ID)
+		AudioFocusService:AcquireFocus(AudioFocusService:GetFocusedContextId() == AUDIOFOCUSMANAGEMENT.CEV.CONTEXT_ID and AUDIOFOCUSMANAGEMENT.UGC.CONTEXT_ID or AUDIOFOCUSMANAGEMENT.CEV.CONTEXT_ID)
+		
+		return
 	end
 end
 
-function Module:muteAll(Context)
+function CrossExperienceVoiceManager:muteAll(Context)
 	-- upvalues: GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (copy), CrossExperience (copy)
 	if not GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction() then return end
 	if self.isConnected then
@@ -548,7 +544,7 @@ function Module:muteAll(Context)
 	end
 end
 
-function Module:unmuteAll(Context)
+function CrossExperienceVoiceManager:unmuteAll(Context)
 	-- upvalues: GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (copy), CrossExperience (copy)
 	if not GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction() then return end
 	if self.isConnected then
@@ -556,13 +552,15 @@ function Module:unmuteAll(Context)
 	end
 end
 
-function Module:signalCevReadinessSync()
+function CrossExperienceVoiceManager:signalCevReadinessSync()
 	-- upvalues: CrossExperience (copy)
 	if game:GetEngineFeature("CevReadinessSync") then
 		self.cevEventManager:notify(CrossExperience.Constants.EVENTS.FOREGROUND_UI_READY, {})
+		
+		return
 	end
 end
 
-Module.default = Module.new()
+CrossExperienceVoiceManager.default = CrossExperienceVoiceManager.new()
 
-return Module
+return CrossExperienceVoiceManager

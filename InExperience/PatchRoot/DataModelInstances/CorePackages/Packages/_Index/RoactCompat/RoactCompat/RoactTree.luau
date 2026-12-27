@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local InspectFunction = require(Parent.LuauPolyfill).util.inspect
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -16,11 +13,7 @@ return {
 		if Folder ~= nil and typeof(Folder) ~= "Instance" then
 			error(string.format("Cannot mount element (`%s`) into a parent that is not a Roblox Instance (got type `%s`) \n%s", if p1 then tostring(p1.type) else "<unknown>", typeof(Folder), (function()
 				-- upvalues: Folder (ref), InspectFunction (upval)
-				if Folder == nil then
-					return ""
-				else
-					return InspectFunction(Folder)
-				end
+				return if Folder == nil then "" else InspectFunction(Folder)
 			end)()))
 		end
 		local LegacyRoot = nil
@@ -75,6 +68,8 @@ return {
 				-- upvalues: p1 (copy)
 				p1.root:unmount()
 			end)
+			
+			return
 		else
 			p1.root:unmount()
 		end

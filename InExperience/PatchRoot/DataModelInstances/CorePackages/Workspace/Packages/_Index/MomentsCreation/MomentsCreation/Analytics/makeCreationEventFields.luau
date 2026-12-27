@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Parent = script:FindFirstAncestor("MomentsCreation").Parent
+﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local EventNames = MomentsCommonModule.Analytics.EventNames
@@ -9,7 +6,7 @@ local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
 local CreationFlowSteps = FunnelEventNames.CreationFlowSteps
-local Map = {
+local config = {
 	[EventNames.MomentsEditingFlowContinueToEditButtonPressed] = CreationFlowSteps.GalleryItemSelectedContinuePressed,
 	[EventNames.MomentsEditingFlowContinueToDescriptionButtonPressed] = CreationFlowSteps.EditingScreenContinuePressed,
 	[EventNames.MomentsEditingFlowPublished] = CreationFlowSteps.Published,
@@ -18,7 +15,7 @@ local Map = {
 	[EventNames.EditingFlowPreviewPageAppear] = CreationFlowSteps.EditingScreenContinuePressed,
 	[EventNames.MomentsEditingFlowExited] = CreationFlowSteps.CreateIntent
 }
-local Data = {
+local config1 = {
 	Gallery = CreationFlowSteps.GalleryItemSelectedContinuePressed,
 	Preview = CreationFlowSteps.EditingScreenContinuePressed,
 	Description = CreationFlowSteps.EditingScreenContinuePressed
@@ -26,14 +23,14 @@ local Data = {
 
 return {
 	makeStepField = function(p1)
-		-- upvalues: Map (copy)
-		local Entry = Map[p1]
+		-- upvalues: config (copy)
+		local Entry = config[p1]
 		
 		return if Entry == nil then {} else { step = Entry }
 	end,
 	makeStepFieldFromState = function(p1)
-		-- upvalues: Data (copy)
-		local Entry = if p1 == nil then nil else Data[p1]
+		-- upvalues: config1 (copy)
+		local Entry = if p1 == nil then nil else config1[p1]
 		
 		return if Entry == nil then {} else { step = Entry }
 	end,
@@ -48,114 +45,114 @@ return {
 	end,
 	makeVoiceEventFields = function(List)
 		-- upvalues: SessionManager (copy), FunnelEventNames (copy)
-		local Config = { tool = "voice" }
+		local config = { tool = "voice" }
 		local SessionId = SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
 		local v1 = nil
-		local T = nil
+		local t = nil
 		local v2 = nil
 		
 		if SessionId == nil then
-			T = {}
+			t = {}
 			v1 = nil
 			v2 = nil
 		else
-			T = { creationSessionId = SessionId }
+			t = { creationSessionId = SessionId }
 			v1 = nil
 			v2 = nil
 		end
-		for i, Value in T, v1, v2 do
-			Config[i] = Value
+		for i, value in t, v1, v2 do
+			config[i] = value
 		end
 		if List ~= nil then
-			for i1, Value1 in List do
-				Config[i1] = Value1
+			for i1, value1 in List do
+				config[i1] = value1
 			end
 		end
-		return Config
+		return config
 	end,
 	makeTextOverlayEventFields = function(List)
 		-- upvalues: SessionManager (copy), FunnelEventNames (copy)
-		local Config = { tool = "text" }
+		local config = { tool = "text" }
 		local SessionId = SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
 		local v3 = nil
-		local T = nil
+		local t = nil
 		local v4 = nil
 		
 		if SessionId == nil then
-			T = {}
+			t = {}
 			v3 = nil
 			v4 = nil
 		else
-			T = { creationSessionId = SessionId }
+			t = { creationSessionId = SessionId }
 			v3 = nil
 			v4 = nil
 		end
-		for i, Value in T, v3, v4 do
-			Config[i] = Value
+		for i, value in t, v3, v4 do
+			config[i] = value
 		end
 		if List ~= nil then
-			for i1, Value1 in List do
-				Config[i1] = Value1
+			for i1, value1 in List do
+				config[i1] = value1
 			end
 		end
-		return Config
+		return config
 	end,
 	makeTextOverlayPublishSummaryFields = function(p1)
 		if p1 == nil then
 			return {}
 		end
-		local T = {}
+		local t = {}
 		local TextOverlayStyle = p1.textOverlayStyle
 		
 		if TextOverlayStyle ~= nil then
 			if TextOverlayStyle.font ~= nil then
-				T.font = TextOverlayStyle.font.Name
+				t.font = TextOverlayStyle.font.Name
 			end
 			if TextOverlayStyle.fontSize ~= nil then
-				T.fontSize = tostring(TextOverlayStyle.fontSize)
+				t.fontSize = tostring(TextOverlayStyle.fontSize)
 			end
 			if TextOverlayStyle.fontColor ~= nil then
-				T.color = "#" .. TextOverlayStyle.fontColor:ToHex()
+				t.color = "#" .. TextOverlayStyle.fontColor:ToHex()
 			end
 			if TextOverlayStyle.textXAlignment ~= nil then
-				T.alignment = TextOverlayStyle.textXAlignment.Name
+				t.alignment = TextOverlayStyle.textXAlignment.Name
 			end
 		end
 		if p1.rotation ~= nil then
-			T.rotation = tostring(p1.rotation)
+			t.rotation = tostring(p1.rotation)
 		end
 		if typeof(p1.position) == "UDim2" then
-			T.positionX = tostring(p1.position.X.Scale)
-			T.positionY = tostring(p1.position.Y.Scale)
+			t.positionX = tostring(p1.position.X.Scale)
+			t.positionY = tostring(p1.position.Y.Scale)
 		end
 		if p1.scale ~= nil then
-			T.scale = tostring(p1.scale)
+			t.scale = tostring(p1.scale)
 		end
-		return if next(T) == nil then {} else T
+		return if next(t) == nil then {} else t
 	end,
 	makeVoicePublishSummaryFields = function(p1, p2: number, p3: number)
 		if p1 == nil then
 			return {}
 		end
-		local T = {}
+		local t = {}
 		
 		if p1.voiceId ~= nil then
-			T.ttsVoiceId = tostring(p1.voiceId)
+			t.ttsVoiceId = tostring(p1.voiceId)
 		end
 		if p1.text ~= nil then
-			T.ttsCharCount = tostring(utf8.len(p1.text) or #p1.text)
+			t.ttsCharCount = tostring(utf8.len(p1.text) or #p1.text)
 		end
 		if p3 ~= nil and p3 > 0 then
-			T.ttsDuration = tostring(p3)
+			t.ttsDuration = tostring(p3)
 		end
 		local StartTime = p1.startTime or 0
-		T.ttsStartTimeSeconds = tostring(StartTime)
+		t.ttsStartTimeSeconds = tostring(StartTime)
 		
 		if p2 ~= nil then
-			T.ttsVideoDurationSeconds = tostring(p2)
-			T.ttsStartTimeFraction = tostring(if p2 > 0 then StartTime / p2 else 0)
+			t.ttsVideoDurationSeconds = tostring(p2)
+			t.ttsStartTimeFraction = tostring(if p2 > 0 then StartTime / p2 else 0)
 		end
-		return T
+		return t
 	end,
 	makeCaptureDescriptorFields = function(Capture)
 		local CaptureType = Capture.CaptureType

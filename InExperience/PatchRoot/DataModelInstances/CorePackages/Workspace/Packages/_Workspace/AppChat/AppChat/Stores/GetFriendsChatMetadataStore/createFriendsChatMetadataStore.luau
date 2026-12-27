@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local DataHydrationModule = require(Parent.DataHydration)
@@ -22,11 +19,11 @@ local function createSessionFriendsChatMetadataStore()
 	local Signal, Signal2 = SignalsModule.createSignal(nil)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(DataStatus.NotReady)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(0)
-	local Data = { data = Signal, status = Signal1 }
+	local config = { data = Signal, status = Signal1 }
 	local Count = 0
 	local Flag = false
 	
-	local function setResult(p1, p2)
+	local function _(p1, p2)
 		-- upvalues: SignalsExperimentalModule (upval), Signal2 (copy), Signal2_1 (copy)
 		SignalsExperimentalModule.batch(function()
 			-- upvalues: Signal2 (upval), p1 (copy), Signal2_1 (upval), p2 (copy)
@@ -35,7 +32,7 @@ local function createSessionFriendsChatMetadataStore()
 		end)
 	end
 	
-	local function ignorePendingResponse()
+	local _ = function()
 		-- upvalues: Count (ref), Flag (ref)
 		Count += 1
 		Flag = false
@@ -57,6 +54,8 @@ local function createSessionFriendsChatMetadataStore()
 				Flag = false
 				NewResult:warning(`Failed to fetch Friends Chat metadata: {tostring(Err)}`)
 				Signal2_1(DataStatus.Failed)
+				
+				return
 			end
 		end
 		
@@ -82,6 +81,8 @@ local function createSessionFriendsChatMetadataStore()
 					Flag = false
 					NewResult:warning(`Failed to fetch Friends Chat metadata: {tostring("Missing Friends Chat metadata response body")}`)
 					Signal2_1(DataStatus.Failed)
+					
+					return
 				end
 			end):catch(onFetchFailed):finally(function()
 				-- upvalues: Count1 (copy), Count (upval), Flag (upval)
@@ -96,28 +97,30 @@ local function createSessionFriendsChatMetadataStore()
 			Flag = false
 			NewResult:warning(`Failed to fetch Friends Chat metadata: {tostring(Result)}`)
 			Signal2_1(DataStatus.Failed)
+			
+			return
 		end
 	end
 	
 	return {
 		getFriendsChatMetadata = function(p1)
-			-- upvalues: Signal3 (copy), Flag (ref), Signal (copy), Signal1 (copy), DataStatus (upval), startFetch (copy), Data (copy)
+			-- upvalues: Signal3 (copy), Flag (ref), Signal (copy), Signal1 (copy), DataStatus (upval), startFetch (copy), config (copy)
 			Signal3(p1)
 			
 			if not Flag and Signal(false) == nil and Signal1(false) == DataStatus.NotReady then
 				startFetch()
 			end
-			return Data
+			return config
 		end,
 		getCachedFriendsChatMetadata = function(_)
-			-- upvalues: Data (copy)
-			return Data
+			-- upvalues: config (copy)
+			return config
 		end,
 		fetchFriendsChatMetadata = function()
-			-- upvalues: startFetch (copy), Data (copy)
+			-- upvalues: startFetch (copy), config (copy)
 			startFetch()
 			
-			return Data
+			return config
 		end,
 		updateFriendsChatMetadata = function(p1)
 			-- upvalues: Count (ref), Flag (ref), DataStatus (upval), SignalsExperimentalModule (upval), Signal2 (copy), Signal2_1 (copy)
@@ -138,8 +141,8 @@ local function createSessionFriendsChatMetadataStore()
 				-- upvalues: Signal2 (upval), Signal2_1 (upval), DataStatus (upval), Signal2_2 (upval)
 				Signal2(nil)
 				Signal2_1(DataStatus.NotReady)
-				Signal2_2(function(A: number): number
-					return A + 1
+				Signal2_2(function(p1: number): number
+					return p1 + 1
 				end)
 			end)
 		end,

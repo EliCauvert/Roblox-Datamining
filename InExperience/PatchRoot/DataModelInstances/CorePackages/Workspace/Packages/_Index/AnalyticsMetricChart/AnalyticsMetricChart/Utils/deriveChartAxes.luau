@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local _ = require(script:FindFirstAncestor("AnalyticsMetricChart").Components.MetricChart.MetricChartTypes)
-local Config = {
+﻿local _ = require(script:FindFirstAncestor("AnalyticsMetricChart").Components.MetricChart.MetricChartTypes)
+local config = {
 	minX = 0,
 	maxX = 1,
 	minY = 0,
@@ -11,14 +8,14 @@ local Config = {
 	yTicks = {}
 }
 
-local function niceNum(p1: number, p2): number
+local function _(p1: number, p2): number
 	if p1 <= 0 then
 		return 1
 	else
 		local Floored = math.floor((math.log(p1, 10)))
-		local A = p1 / 10 ^ Floored
+		local v1 = p1 / 10 ^ Floored
 		
-		return (if p2 then if A < 1.5 then 1 elseif A < 3 then 2 elseif A < 7 then 5 else 10 elseif A <= 1 then 1 elseif A <= 2 then 2 elseif A <= 5 then 5 else 10) * 10 ^ Floored
+		return (if p2 then if v1 < 1.5 then 1 elseif v1 < 3 then 2 elseif v1 < 7 then 5 else 10 elseif v1 <= 1 then 1 elseif v1 <= 2 then 2 elseif v1 <= 5 then 5 else 10) * 10 ^ Floored
 	end
 end
 
@@ -29,41 +26,41 @@ local function computeYAxis(Value: number, Largest: number)
 		return Value - ScaledMagnitude, Value + ScaledMagnitude, { Value }
 	end
 	local LargestRatio = (Largest - Value) / 2
-	local A = nil
+	local v1 = nil
 	
 	if LargestRatio <= 0 then
-		A = 1
+		v1 = 1
 	else
 		local Floored = math.floor((math.log(LargestRatio, 10)))
 		local LargestRatioRatio = LargestRatio / 10 ^ Floored
-		A = (if LargestRatioRatio < 1.5 then 1 elseif LargestRatioRatio < 3 then 2 elseif LargestRatioRatio < 7 then 5 else 10) * 10 ^ Floored
+		v1 = (if LargestRatioRatio < 1.5 then 1 elseif LargestRatioRatio < 3 then 2 elseif LargestRatioRatio < 7 then 5 else 10) * 10 ^ Floored
 	end
-	local ScaledFloored = math.floor(Value / A) * A
-	local ScaledCeiledLargest = math.ceil(Largest / A) * A
+	local ScaledFloored = math.floor(Value / v1) * v1
+	local ScaledCeiled = math.ceil(Largest / v1) * v1
 	
-	if ScaledCeiledLargest - ScaledFloored < A * 2 then
-		ScaledCeiledLargest = ScaledFloored + A * 2
+	if ScaledCeiled - ScaledFloored < v1 * 2 then
+		ScaledCeiled = ScaledFloored + v1 * 2
 	end
-	return ScaledFloored, ScaledCeiledLargest, {
+	return ScaledFloored, ScaledCeiled, {
 		ScaledFloored,
-		(ScaledFloored + ScaledCeiledLargest) / 2,
-		ScaledCeiledLargest
+		(ScaledFloored + ScaledCeiled) / 2,
+		ScaledCeiled
 	}
 end
 
 return function(Entry)
-	-- upvalues: Config (copy), computeYAxis (copy)
+	-- upvalues: config (copy), computeYAxis (copy)
 	if Entry == nil or #Entry == 0 then
-		return Config
+		return config
 	end
 	local Points = {}
 	local Value = Entry[1].value
 	local Value1 = Entry[1].value
 	
-	for i, Value2 in Entry do
-		Points[i] = Vector2.new(i - 1, Value2.value)
-		Value = math.min(Value, Value2.value)
-		Value1 = math.max(Value1, Value2.value)
+	for i, value in Entry do
+		Points[i] = Vector2.new(i - 1, value.value)
+		Value = math.min(Value, value.value)
+		Value1 = math.max(Value1, value.value)
 	end
 	local CountEntry = #Entry
 	local YAxis, YAxis2, YAxis3 = computeYAxis(Value, Value1)

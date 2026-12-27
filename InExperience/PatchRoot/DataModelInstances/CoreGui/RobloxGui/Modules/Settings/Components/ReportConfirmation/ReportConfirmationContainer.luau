@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
@@ -36,7 +33,7 @@ ReportConfirmationContainer.validateProps = TModule.interface({
 	reportAbuseAnalytics = TModule.optional(TModule.table)
 })
 
-local function getIsPlayerBlockedByUserId(p1, p2)
+local function _(p1, p2)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), _)
 		-- upvalues: p1 (copy), p2 (copy)
@@ -107,6 +104,8 @@ function ReportConfirmationContainer.init(p1)
 		
 		if (BlockFlipped or MuteFlipped) and (MuteFlipped ~= p1.state.targetInitiallyVoiceMuted or BlockFlipped ~= p1.state.targetInitiallyBlocked) then
 			p1:setState({ currentPage = ReportPages.ConfirmAction })
+			
+			return
 		else
 			p1.processMuteAndBlocking()
 		end
@@ -199,14 +198,10 @@ end
 
 function ReportConfirmationContainer.render(p1)
 	-- upvalues: FFlagCoreUiMigrateUIBloxToFoundation (copy), WithStyleFunction (copy)
-	if FFlagCoreUiMigrateUIBloxToFoundation then
+	return if FFlagCoreUiMigrateUIBloxToFoundation then p1:renderContent() else WithStyleFunction(function(_)
+		-- upvalues: p1 (copy)
 		return p1:renderContent()
-	else
-		return WithStyleFunction(function(_)
-			-- upvalues: p1 (copy)
-			return p1:renderContent()
-		end)
-	end
+	end)
 end
 
 return ReportConfirmationContainer

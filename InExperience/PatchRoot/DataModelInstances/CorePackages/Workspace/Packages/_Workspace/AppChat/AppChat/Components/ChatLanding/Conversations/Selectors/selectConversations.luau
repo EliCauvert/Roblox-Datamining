@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local GetDeepValueModule = require(AppChat.Utils.getDeepValue)
 local PopulateConversationWithStateModule = require(AppChat.Conversations.populateConversationWithState)
 
@@ -24,8 +21,8 @@ return function(p1)
 	end
 	local List = {}
 	
-	for _, Value in pairs(ChatAppReducerConversations1) do
-		table.insert(List, (PopulateConversationWithStateModule(p1, Value)))
+	for _, value in pairs(ChatAppReducerConversations1) do
+		table.insert(List, (PopulateConversationWithStateModule(p1, value)))
 	end
 	table.sort(List, conversationSortPredicate)
 	ChatAppReducerConversations = ChatAppReducerConversations1

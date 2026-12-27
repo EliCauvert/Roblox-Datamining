@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local SignalsReactModule = require(Parent.SignalsReact)
 local SocialExperimentsModule = require(Parent.SocialExperiments)
 local ExpChatOpenChatWindowHasChatAccessExperimentation = SocialExperimentsModule.ExpChatOpenChatWindowHasChatAccessExperimentation
@@ -14,7 +10,7 @@ local GetChatStatusStoreModule = require(ExpChat.Stores.GetChatStatusStore)
 local IsUserChatEnabledModule = require(ExpChat.isUserChatEnabled)
 local FFlagExpChatOpenChatWindowHasChatAccessExposureModule = require(ExpChat.Flags.FFlagExpChatOpenChatWindowHasChatAccessExposure)
 local FFlagExpChatFriendsTabFewFriendsUserExposure = require(Parent.SharedFlags).FFlagExpChatFriendsTabFewFriendsUserExposure
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 
 local function selectIsChatWindowVisible(p1)
 	return p1.ChatVisibility.isChatWindowEnabled.value

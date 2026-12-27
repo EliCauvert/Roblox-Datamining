@@ -1,81 +1,90 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SimpleTimerModule = require(script.Parent.SimpleTimer)
 local LoggerModule = require(script.Parent.Parent.Logger)
 
 return function(p1)
 	-- upvalues: LoggerModule (copy), HttpService (copy), SimpleTimerModule (copy)
-	local T = {}
+	local t = {}
 	
-	local function v4(Key) --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: T (copy), LoggerModule (upval)
-		if T[Key] then
-			T[Key].clear()
-			T[Key] = nil
+	local function _(Key)
+		-- upvalues: t (copy), LoggerModule (upval)
+		if t[Key] then
+			t[Key].clear()
+			t[Key] = nil
+			
+			return
 		else
 			LoggerModule:warning("(Clear) Timer with this key doesn't exist: " .. tostring(Key))
 		end
 	end
 	
-	local function _(p2, p3)
-		-- upvalues: T (copy), LoggerModule (upval), v4 (copy)
+	local _ = function(p2, p3)
+		-- upvalues: t (copy), LoggerModule (upval)
 		return if p3 then function()
-			-- upvalues: p2 (copy), T (upval), LoggerModule (upval), p3 (copy), v4 (upval)
-			v4(p2)
+			-- upvalues: p2 (copy), t (upval), LoggerModule (upval), p3 (copy)
+			if t[p2] then
+				t[p2].clear()
+				t[p2] = nil
+			else
+				LoggerModule:warning("(Clear) Timer with this key doesn't exist: " .. tostring(p2))
+			end
 			p3()
 		end else nil
 	end
 	
 	local function v6(p2)
-		-- upvalues: HttpService (upval), T (copy), SimpleTimerModule (upval), p1 (copy), LoggerModule (upval)
-		local p3 = p2 or HttpService:GenerateGUID(false)
+		-- upvalues: HttpService (upval), t (copy), SimpleTimerModule (upval), p1 (copy), LoggerModule (upval)
+		local P4 = p2 or HttpService:GenerateGUID(false)
 		
-		if T[p3] then
-			LoggerModule:warning("(Start) Timer with this key already exists: " .. tostring(p3))
+		if t[P4] then
+			LoggerModule:warning("(Start) Timer with this key already exists: " .. tostring(P4))
 			
-			return p3
+			return P4
 		end
-		local Data = { timeoutThreshold = p1 and p1.timeoutThreshold or nil }
+		local config = { timeoutThreshold = p1 and p1.timeoutThreshold or nil }
 		local OnReachingThreshold = nil
 		
 		if p1 then
 			local OnReachingThresholdFunction = p1.onReachingThreshold
 			OnReachingThreshold = (if OnReachingThresholdFunction then function()
-				-- upvalues: p3 (copy), T (upval), LoggerModule (upval), OnReachingThresholdFunction (copy)
-				v4(p3)
+				-- upvalues: P4 (copy), t (upval), LoggerModule (upval), OnReachingThresholdFunction (copy)
+				if t[P4] then
+					t[P4].clear()
+					t[P4] = nil
+				else
+					LoggerModule:warning("(Clear) Timer with this key doesn't exist: " .. tostring(P4))
+				end
 				OnReachingThresholdFunction()
 			end else nil) or nil
 		else
 			OnReachingThreshold = nil
 		end
-		Data.onReachingThreshold = OnReachingThreshold
-		T[p3] = SimpleTimerModule(Data)
+		config.onReachingThreshold = OnReachingThreshold
+		t[P4] = SimpleTimerModule(config)
 		
-		return p3
+		return P4
 	end
 	
 	return {
 		start = function(p2, p3)
-			-- upvalues: v6 (copy), T (copy)
+			-- upvalues: v6 (copy), t (copy)
 			local v1 = v6(p2)
-			T[v1].start(p3)
+			t[v1].start(p3)
 			
 			return v1
 		end,
 		stop = function(Key)
-			-- upvalues: T (copy), LoggerModule (upval)
-			if not T[Key] then
+			-- upvalues: t (copy), LoggerModule (upval)
+			if not t[Key] then
 				LoggerModule:warning("(Stop) Timer with this key doesn't exist: " .. tostring(Key))
 				
 				return -1
 			end
-			local StopResult = T[Key].stop()
+			local StopResult = t[Key].stop()
 			
-			if T[Key] then
-				T[Key].clear()
-				T[Key] = nil
+			if t[Key] then
+				t[Key].clear()
+				t[Key] = nil
 				
 				return StopResult
 			else
@@ -85,9 +94,9 @@ return function(p1)
 			end
 		end,
 		getTime = function(p2)
-			-- upvalues: T (copy), LoggerModule (upval)
-			if T[p2] then
-				return T[p2].getTime()
+			-- upvalues: t (copy), LoggerModule (upval)
+			if t[p2] then
+				return t[p2].getTime()
 			else
 				LoggerModule:warning("(getTime) Timer with this key doesn't exist: " .. tostring(p2))
 				
@@ -95,9 +104,9 @@ return function(p1)
 			end
 		end,
 		getStartTimestamp = function(p2)
-			-- upvalues: T (copy), LoggerModule (upval)
-			if T[p2] then
-				return T[p2].getStartTimestamp()
+			-- upvalues: t (copy), LoggerModule (upval)
+			if t[p2] then
+				return t[p2].getStartTimestamp()
 			else
 				LoggerModule:warning("(startTimeStamp) Timer with this key doesn't exist: " .. tostring(p2))
 				

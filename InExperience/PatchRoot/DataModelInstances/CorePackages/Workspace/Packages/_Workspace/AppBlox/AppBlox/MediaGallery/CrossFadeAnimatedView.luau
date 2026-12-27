@@ -1,24 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local _ = require(script.Parent.MediaGalleryTypes)
-local Config = {
+local config = {
 	zIndex = 1,
 	overlayTransparency = 0.5,
 	animationConfig = { dampingRatio = 1, frequency = 6.666666666666667 }
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseStyleFunction (copy), ReactModule (copy), ReactOtterModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), ReactModule (copy), ReactOtterModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local CountItems = #JoinResult.items
 	local UseStyleResult = UseStyleFunction()
-	local UseResult = ReactModule.useCallback(function()
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, (ReactModule.useCallback(function()
 		-- upvalues: JoinResult (copy)
 		if JoinResult.crossAnim.isCrossFade then
 			JoinResult.crossAnim.setCrossFade(false)
@@ -29,13 +26,14 @@ return function(p1)
 		JoinResult.crossAnim.nextIndex,
 		JoinResult.crossAnim.setCrossFade,
 		JoinResult.crossAnim.setCurrentIndex
-	})
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, UseResult)
+	})))
 	ReactModule.useEffect(function()
 		-- upvalues: CountItems (copy), JoinResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval)
 		if CountItems < 2 then return end
 		if JoinResult.crossAnim.isCrossFade then
 			UseAnimatedBindingResult2(ReactOtterModule.spring(1, JoinResult.animationConfig))
+			
+			return
 		else
 			UseAnimatedBindingResult2((ReactOtterModule.instant(0)))
 		end
@@ -59,8 +57,8 @@ return function(p1)
 			Size = UDim2.fromScale(1, 1),
 			Image = JoinResult.items[JoinResult.crossAnim.nextIndex].imageId,
 			ScaleType = Enum.ScaleType.Crop,
-			ImageTransparency = UseAnimatedBindingResult:map(function(A: number): number
-				return 1 - A
+			ImageTransparency = UseAnimatedBindingResult:map(function(p2: number): number
+				return 1 - p2
 			end)
 		}) else nil,
 		Overlay = ReactModule.createElement("Frame", {

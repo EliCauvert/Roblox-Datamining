@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local DisplayModule = require(Parent.Display)
 local _ = require(EditProfile.Common.Enums)
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local GetDisplayStoreFunction = DisplayModule.GetDisplayStore
+local GetDisplayStoreFunction = require(Parent.Display).GetDisplayStore
 local UseEditProfileScreenConfigModule = require(EditProfile.Hooks.useEditProfileScreenConfig)
 local EditProfileModalModule = require(EditProfile.BaseComponents.EditProfileModal)
 local EditProfileScreenModule = require(EditProfile.BaseComponents.EditProfileScreen)
@@ -63,15 +59,15 @@ return function(p1)
 	end, { UseRefResult.current })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseEditProfileScreenConfigModuleResult (copy), UseRefResult (copy), ReactModule (upval)
-		local Data = {
+		local config = {
 			registerSaveHandler = UseEditProfileScreenConfigModuleResult.registerSaveHandler,
 			textBoxRef = UseRefResult
 		}
 		
 		if UseEditProfileScreenConfigModuleResult.updateErrorState then
-			Data.updateErrorState = UseEditProfileScreenConfigModuleResult.updateErrorState
+			config.updateErrorState = UseEditProfileScreenConfigModuleResult.updateErrorState
 		end
-		return (ReactModule.createElement(UseEditProfileScreenConfigModuleResult.component, Data))
+		return (ReactModule.createElement(UseEditProfileScreenConfigModuleResult.component, config))
 	end, {
 		UseEditProfileScreenConfigModuleResult.component,
 		UseEditProfileScreenConfigModuleResult.registerSaveHandler,
@@ -106,22 +102,18 @@ return function(p1)
 	local IsDisplaySizeMatch = DisplayStore.getDisplaySize(false) == Enum.DisplaySize.Small
 	local Element1 = if IsDisplaySizeMatch or IsFullBleed then ReactModule.createElement(EditProfileScreenModule, JoinResult) else ReactModule.createElement(EditProfileModalModule, JoinResult)
 	
-	if IsFullBleed then
-		return FocusNavigatorWrapperModule({ onClose = UseEditProfileScreenConfigModuleResult.onClose }, {
-			Content = Element1,
-			Editor = if FFlagSplitPaneFullBleedEditProfile then Portal else nil
-		})
-	else
-		return FocusNavigatorWrapperModule({ onClose = UseEditProfileScreenConfigModuleResult.onClose }, {
-			ReactModule.createElement("ImageButton", {
-				Size = UDim2.new(1, 0, 1, 0),
-				BackgroundTransparency = UseTokensResult.Color.Common.Scrim.Transparency,
-				BackgroundColor3 = UseTokensResult.Color.Common.Scrim.Color3,
-				Active = true,
-				AutoButtonColor = false,
-				[ReactModule.Event.Activated] = if IsDisplaySizeMatch then nil else UseEditProfileScreenConfigModuleResult.onClose
-			}, { Content = Element1 }),
-			Editor = if FFlagSplitPaneFullBleedEditProfile then Portal else nil
-		})
-	end
+	return if IsFullBleed then FocusNavigatorWrapperModule({ onClose = UseEditProfileScreenConfigModuleResult.onClose }, {
+		Content = Element1,
+		Editor = if FFlagSplitPaneFullBleedEditProfile then Portal else nil
+	}) else FocusNavigatorWrapperModule({ onClose = UseEditProfileScreenConfigModuleResult.onClose }, {
+		ReactModule.createElement("ImageButton", {
+			Size = UDim2.new(1, 0, 1, 0),
+			BackgroundTransparency = UseTokensResult.Color.Common.Scrim.Transparency,
+			BackgroundColor3 = UseTokensResult.Color.Common.Scrim.Color3,
+			Active = true,
+			AutoButtonColor = false,
+			[ReactModule.Event.Activated] = if IsDisplaySizeMatch then nil else UseEditProfileScreenConfigModuleResult.onClose
+		}, { Content = Element1 }),
+		Editor = if FFlagSplitPaneFullBleedEditProfile then Portal else nil
+	})
 end

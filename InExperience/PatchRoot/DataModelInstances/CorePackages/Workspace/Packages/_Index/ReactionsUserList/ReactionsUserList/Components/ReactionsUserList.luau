@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("ReactionsUserList").Parent
+﻿local Parent = script:FindFirstAncestor("ReactionsUserList").Parent
 local ReactModule = require(Parent.React)
 local ReactionsModule = require(Parent.Reactions)
 local UserListModule = require(Parent.UserList)
@@ -9,10 +6,10 @@ local Reaction = ReactionsModule.Reaction
 local ReactionSize = ReactionsModule.Enums.ReactionSize
 local VerticalUserList = UserListModule.VerticalUserList.VerticalUserList
 local EntityType = UserListModule.Enums.EntityType
-local Flags = { showPresence = false, showSubtitle = false }
+local Configs = { showPresence = false, showSubtitle = false }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), EntityType (copy), Reaction (copy), ReactionSize (copy), VerticalUserList (copy), Flags (copy)
+	-- upvalues: ReactModule (copy), EntityType (copy), Reaction (copy), ReactionSize (copy), VerticalUserList (copy), Configs (copy)
 	local LocalUserId = p1.localUserId
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), EntityType (upval), LocalUserId (copy)
@@ -20,17 +17,17 @@ return function(p1)
 		local ReactionTypes = {}
 		local v1 = nil
 		
-		for _, UserReaction in p1.userReactions do
-			local UserId = UserReaction.userId
+		for _, userReaction in p1.userReactions do
+			local UserId = userReaction.userId
 			
 			if ReactionTypes[UserId] == nil then
-				ReactionTypes[UserId] = UserReaction.reactionType
-				local Data = { id = UserId, type = EntityType.User }
+				ReactionTypes[UserId] = userReaction.reactionType
+				local config = { id = UserId, type = EntityType.User }
 				
 				if UserId == LocalUserId then
-					v1 = Data
+					v1 = config
 				else
-					table.insert(List, Data)
+					table.insert(List, config)
 				end
 			end
 		end
@@ -67,16 +64,12 @@ return function(p1)
 		end
 	end, { p1.onUserSelected })
 	
-	if #UseMemoResult == 0 then
-		return nil
-	else
-		return ReactModule.createElement(VerticalUserList, {
-			entities = UseMemoResult,
-			renderRow = UseResult,
-			onRowSelected = UseResult1,
-			configs = Flags,
-			isScrollEnabled = p1.isScrollEnabled,
-			layoutOrder = p1.layoutOrder
-		})
-	end
+	return if #UseMemoResult == 0 then nil else ReactModule.createElement(VerticalUserList, {
+		entities = UseMemoResult,
+		renderRow = UseResult,
+		onRowSelected = UseResult1,
+		configs = Configs,
+		isScrollEnabled = p1.isScrollEnabled,
+		layoutOrder = p1.layoutOrder
+	})
 end

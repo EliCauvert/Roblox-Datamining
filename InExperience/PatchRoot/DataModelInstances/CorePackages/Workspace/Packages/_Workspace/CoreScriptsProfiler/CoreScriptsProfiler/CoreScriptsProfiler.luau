@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ScriptProfilerService = game:GetService("ScriptProfilerService")
+﻿local ScriptProfilerService = game:GetService("ScriptProfilerService")
 local Players = game:GetService("Players")
-local Module = {}
-Module.__index = Module
+local CoreScriptsProfilerModule = {}
+CoreScriptsProfilerModule.__index = CoreScriptsProfilerModule
 
-function Module.new(Callback)
-	-- upvalues: Module (copy), Players (copy), ScriptProfilerService (copy)
-	local Meta = setmetatable({}, Module)
-	Meta._isProfiling = false
-	Meta._isClient = false
-	Meta._player = Players.LocalPlayer
-	Meta._connection = if Callback then ScriptProfilerService.OnNewData:Connect(function(Player, JsonString)
+function CoreScriptsProfilerModule.new(Callback)
+	-- upvalues: CoreScriptsProfilerModule (copy), Players (copy), ScriptProfilerService (copy)
+	local self = setmetatable({}, CoreScriptsProfilerModule)
+	self._isProfiling = false
+	self._isClient = false
+	self._player = Players.LocalPlayer
+	self._connection = if Callback then ScriptProfilerService.OnNewData:Connect(function(Player, JsonString)
 		-- upvalues: Callback (copy)
 		local HasPlayer = Player ~= nil
 		
@@ -21,55 +18,63 @@ function Module.new(Callback)
 		end
 	end) else nil
 	
-	return Meta
+	return self
 end
 
-function Module:ClientStart(Player)
+function CoreScriptsProfilerModule:ClientStart(Player)
 	-- upvalues: ScriptProfilerService (copy)
 	if not self._isProfiling then
 		ScriptProfilerService:ClientStart(self._player, Player or 1000)
 		self._isProfiling = true
 		self._isClient = true
+		
+		return
 	end
 end
 
-function Module:ClientStop()
+function CoreScriptsProfilerModule:ClientStop()
 	-- upvalues: ScriptProfilerService (copy)
 	if self._isProfiling and self._isClient then
 		ScriptProfilerService:ClientStop(self._player)
 		ScriptProfilerService:ClientRequestData(self._player)
 		self._isProfiling = false
 		self._isClient = false
+		
+		return
 	end
 end
 
-function Module:ServerStart(p1)
+function CoreScriptsProfilerModule:ServerStart(p1)
 	-- upvalues: ScriptProfilerService (copy)
 	if not self._isProfiling then
 		ScriptProfilerService:ServerStart(p1 or 1000)
 		self._isProfiling = true
 		self._isClient = false
+		
+		return
 	end
 end
 
-function Module:ServerStop()
+function CoreScriptsProfilerModule:ServerStop()
 	-- upvalues: ScriptProfilerService (copy)
 	if self._isProfiling and not self._isClient then
 		ScriptProfilerService:ServerStop()
 		ScriptProfilerService:ServerRequestData()
 		self._isProfiling = false
+		
+		return
 	end
 end
 
-function Module:IsProfiling()
+function CoreScriptsProfilerModule:IsProfiling()
 	return self._isProfiling
 end
 
-function Module:Disconnect()
+function CoreScriptsProfilerModule:Disconnect()
 	if self._connection then
 		self._connection:Disconnect()
 		self._connection = nil
 	end
 end
 
-return Module
+return CoreScriptsProfilerModule

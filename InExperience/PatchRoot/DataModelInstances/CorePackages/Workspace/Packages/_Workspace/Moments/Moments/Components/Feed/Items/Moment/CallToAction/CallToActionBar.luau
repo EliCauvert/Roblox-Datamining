@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local Button = FoundationModule.Button
 local Image = FoundationModule.Image
@@ -16,7 +12,7 @@ local Radius = FoundationModule.Enums.Radius
 local GetRbxThumbFunction = FoundationModule.Utility.getRbxThumb
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseExperienceDetailsModule = require(Moments.Hooks.useExperienceDetails)
 local UseIsTvRemoteDeviceFunction = require(Parent.RoactUtils).Hooks.useIsTvRemoteDevice
@@ -41,31 +37,27 @@ local FFlagMomentsShowIarcRatingModule = require(Moments.Flags.FFlagMomentsShowI
 local FFlagExperienceGuidelinesRatingDisplayStoreModule = require(Parent.DataHydration.FFlagExperienceGuidelinesRatingDisplayStore)
 local UseGetRatingDisplayByUniverseIdModule = if FFlagMomentsShowIarcRatingModule and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon.useGetRatingDisplayByUniverseId) else nil
 local VerifiedBadgeModule = if MomentsFixExperienceHandleVerifiedSpacing then require(Parent.VerifiedBadges.VerifiedBadge) else nil
-local Config = { join = "Feature.Moments.Action.Play" }
+local config = { join = "Feature.Moments.Action.Play" }
 local Character = utf8.char(57344)
 
-local function useIarcRatingIconElement(UniverseId: number, IsIsPending, Enabled, YOffset)
+local function useIarcRatingIconElement(UniverseId: number, IsIsPending, p1, YOffset)
 	-- upvalues: UseGetRatingDisplayByUniverseIdModule (copy), ReactModule (copy), Image (copy)
 	local UseGetRatingDisplayByUniverseIdModuleResult = UseGetRatingDisplayByUniverseIdModule(if UniverseId > 0 and not IsIsPending then UniverseId else nil)
 	local FullIconVariant = if type(UseGetRatingDisplayByUniverseIdModuleResult) == "table" then UseGetRatingDisplayByUniverseIdModuleResult.fullIconVariant else nil
 	local ContentId = if type(FullIconVariant) == "table" then FullIconVariant.contentId else nil
 	local AspectRatio = if type(FullIconVariant) == "table" then FullIconVariant.aspectRatio else nil
 	
-	if not Enabled and type(ContentId) == "string" and ContentId ~= "" and type(AspectRatio) == "number" and AspectRatio > 0 then
-		return ReactModule.createElement(Image, {
-			LayoutOrder = 2,
-			tag = "no-flex",
-			testId = "moments-experience-iarc-rating-icon",
-			Image = ContentId,
-			Size = UDim2.fromOffset(YOffset * AspectRatio, YOffset),
-			ScaleType = Enum.ScaleType.Fit
-		})
-	else
-		return nil
-	end
+	return if p1 or type(ContentId) ~= "string" or ContentId == "" or type(AspectRatio) ~= "number" or AspectRatio <= 0 then nil else ReactModule.createElement(Image, {
+		LayoutOrder = 2,
+		tag = "no-flex",
+		testId = "moments-experience-iarc-rating-icon",
+		Image = ContentId,
+		Size = UDim2.fromOffset(YOffset * AspectRatio, YOffset),
+		ScaleType = Enum.ScaleType.Fit
+	})
 end
 
-local function withIarcRatingIcon(p1, IarcRatingIcon) --[[ Line: 116 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, IarcRatingIcon)
 	if IarcRatingIcon ~= nil then
 		p1.IarcRatingIcon = IarcRatingIcon
 	end
@@ -73,8 +65,8 @@ local function withIarcRatingIcon(p1, IarcRatingIcon) --[[ Line: 116 | Recovered
 end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseTokensFunction (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsPreferencesStoreModule (copy), GetFFlagMomentsAndroidTvEnabledModule (copy), UseIsTvRemoteDeviceFunction (copy), UseExperienceDetailsModule (copy), FFlagMomentsServeEDPVideos (copy), UseScaledValueFunction (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), FFlagMomentsFollowingFeedModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), FeedContextModule (copy), FFlagMomentsPostFeedbackFeedStatus (copy), UsePendingMomentRecordModule (copy), FFlagMomentsShowIarcRatingModule (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), useIarcRatingIconElement (copy), GetRbxThumbFunction (copy), FoundationModule (copy), ReactModule (copy), PostStatusRowContainerModule (copy), MomentsFixExperienceHandleVerifiedSpacing (copy), Character (copy), ImageWithSkeletonModule (copy), Radius (copy), View (copy), Text (copy), Skeleton (copy), VerifiedBadgeModule (copy), IconSize (copy), GetExperienceDetailsSheetStoreModule (copy), Button (copy), JoinButtonModule (copy), FFlagMomentsJoinImpressionModule (copy), withIarcRatingIcon (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsPreferencesStoreModule (copy), GetFFlagMomentsAndroidTvEnabledModule (copy), UseIsTvRemoteDeviceFunction (copy), UseExperienceDetailsModule (copy), FFlagMomentsServeEDPVideos (copy), UseScaledValueFunction (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), FFlagMomentsFollowingFeedModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), FeedContextModule (copy), FFlagMomentsPostFeedbackFeedStatus (copy), UsePendingMomentRecordModule (copy), FFlagMomentsShowIarcRatingModule (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), useIarcRatingIconElement (copy), GetRbxThumbFunction (copy), FoundationModule (copy), ReactModule (copy), PostStatusRowContainerModule (copy), MomentsFixExperienceHandleVerifiedSpacing (copy), Character (copy), ImageWithSkeletonModule (copy), Radius (copy), View (copy), Text (copy), Skeleton (copy), VerifiedBadgeModule (copy), IconSize (copy), GetExperienceDetailsSheetStoreModule (copy), Button (copy), JoinButtonModule (copy), FFlagMomentsJoinImpressionModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseTokensResult = UseTokensFunction()
 	local Store = MomentContextModule.useMoment().store
 	local Data = Store.getData(false)
@@ -111,48 +103,7 @@ return ReactModule.memo(function(Frame: Frame)
 	local CtaText = if IsAd and Advertiser then Advertiser.ctaText else UseLocalizationResult.join
 	local Subtitle1 = if MomentsFixExperienceHandleVerifiedSpacing or not Subtitle or not IsVerified then Subtitle else `{Subtitle} {Character}`
 	local Size1000 = UseTokensResult.Size.Size_1000
-	local Element = ReactModule.createElement(ImageWithSkeletonModule, {
-		LayoutOrder = 1,
-		Image = IconImage,
-		Size = UDim2.fromOffset(Size1000, Size1000),
-		radius = Radius.Medium,
-		backgroundStyle = UseTokensResult.Color.Shift.Shift_300
-	})
-	local Element1 = ReactModule.createElement(View, {
-		LayoutOrder = 2,
-		tag = "col align-x-left align-y-center grow gap-xsmall auto-y"
-	}, {
-		Title = if Title then ReactModule.createElement(Text, {
-			LayoutOrder = 1,
-			tag = "size-full-0 auto-y text-title-medium text-align-x-left text-align-y-top text-truncate-end content-emphasis",
-			Text = Title
-		}) else ReactModule.createElement(Skeleton, {
-			LayoutOrder = 1,
-			Size = UDim2.fromOffset(UseScaledValueResult, UseTokensResult.Size.Size_400),
-			testId = if FFlagMomentsServeEDPVideos then "moments-experience-title-skeleton" else nil
-		}),
-		Subtitle = if MomentsFixExperienceHandleVerifiedSpacing and Subtitle1 then ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			tag = "row align-x-left align-y-center gap-xsmall size-full-0 auto-y",
-			testId = "moments-experience-handle"
-		}, {
-			Handle = ReactModule.createElement(Text, {
-				LayoutOrder = 1,
-				tag = "shrink auto-xy text-body-medium text-align-x-left text-align-y-center text-truncate-end content-default",
-				Text = Subtitle1
-			}),
-			VerifiedBadge = if IsVerified then ReactModule.createElement(VerifiedBadgeModule, {
-				LayoutOrder = 2,
-				testId = "moments-experience-verified-badge",
-				size = IconSize.XSmall
-			}) else nil
-		}) elseif Subtitle1 then ReactModule.createElement(Text, {
-			LayoutOrder = 2,
-			tag = "auto-xy text-body-medium text-align-x-left text-align-y-center text-truncate-end content-default",
-			Text = Subtitle1
-		}) else nil
-	})
-	local Element2 = ReactModule.createElement(View, {
+	local Element = ReactModule.createElement(View, {
 		LayoutOrder = 1,
 		tag = "row align-x-left align-y-center grow gap-medium auto-y",
 		testId = "moments-experience-row",
@@ -172,10 +123,52 @@ return ReactModule.memo(function(Frame: Frame)
 			affordance = FoundationModule.Enums.StateLayerAffordance.None
 		},
 		selection = if FFlagMomentsAndroidTvEnabledModule and UseIsTvRemoteDeviceResult then { Selectable = false } else nil
-	}, { Thumbnail = Element, Metadata = Element1 })
+	}, {
+		Thumbnail = ReactModule.createElement(ImageWithSkeletonModule, {
+			LayoutOrder = 1,
+			Image = IconImage,
+			Size = UDim2.fromOffset(Size1000, Size1000),
+			radius = Radius.Medium,
+			backgroundStyle = UseTokensResult.Color.Shift.Shift_300
+		}),
+		Metadata = ReactModule.createElement(View, {
+			LayoutOrder = 2,
+			tag = "col align-x-left align-y-center grow gap-xsmall auto-y"
+		}, {
+			Title = if Title then ReactModule.createElement(Text, {
+				LayoutOrder = 1,
+				tag = "size-full-0 auto-y text-title-medium text-align-x-left text-align-y-top text-truncate-end content-emphasis",
+				Text = Title
+			}) else ReactModule.createElement(Skeleton, {
+				LayoutOrder = 1,
+				Size = UDim2.fromOffset(UseScaledValueResult, UseTokensResult.Size.Size_400),
+				testId = if FFlagMomentsServeEDPVideos then "moments-experience-title-skeleton" else nil
+			}),
+			Subtitle = if MomentsFixExperienceHandleVerifiedSpacing and Subtitle1 then ReactModule.createElement(View, {
+				LayoutOrder = 2,
+				tag = "row align-x-left align-y-center gap-xsmall size-full-0 auto-y",
+				testId = "moments-experience-handle"
+			}, {
+				Handle = ReactModule.createElement(Text, {
+					LayoutOrder = 1,
+					tag = "shrink auto-xy text-body-medium text-align-x-left text-align-y-center text-truncate-end content-default",
+					Text = Subtitle1
+				}),
+				VerifiedBadge = if IsVerified then ReactModule.createElement(VerifiedBadgeModule, {
+					LayoutOrder = 2,
+					testId = "moments-experience-verified-badge",
+					size = IconSize.XSmall
+				}) else nil
+			}) elseif Subtitle1 then ReactModule.createElement(Text, {
+				LayoutOrder = 2,
+				tag = "auto-xy text-body-medium text-align-x-left text-align-y-center text-truncate-end content-default",
+				Text = Subtitle1
+			}) else nil
+		})
+	})
 	local LayoutOrder: number = if FFlagMomentsShowIarcRatingModule then 3 else 2
-	local Data1 = {
-		MediaAndMetadata = Element2,
+	local config1 = {
+		MediaAndMetadata = Element,
 		CtaButton = if FFlagMomentsAndroidTvEnabledModule and UseIsTvRemoteDeviceResult then nil elseif IsAd then ReactModule.createElement(Button, {
 			LayoutOrder = LayoutOrder,
 			isDisabled = UseSignalStateResult or UseSignalStateResult1,
@@ -199,16 +192,19 @@ return ReactModule.memo(function(Frame: Frame)
 		})
 	}
 	local CreateElementFunction = ReactModule.createElement
-	local Data2 = {
+	local config2 = {
 		tag = "row align-x-left align-y-center gap-medium size-full-0 auto-y",
 		LayoutOrder = Frame.LayoutOrder
 	}
-	local WithIarcRatingIconResult = nil
+	local config3 = nil
 	
 	if FFlagMomentsShowIarcRatingModule then
-		WithIarcRatingIconResult = withIarcRatingIcon(Data1, UseIarcRatingIconElementResult)
+		if UseIarcRatingIconElementResult ~= nil then
+			config1.IarcRatingIcon = UseIarcRatingIconElementResult
+		end
+		config3 = config1
 	else
-		WithIarcRatingIconResult = Data1
+		config3 = config1
 	end
-	return CreateElementFunction(View, Data2, WithIarcRatingIconResult)
+	return CreateElementFunction(View, config2, config3)
 end)

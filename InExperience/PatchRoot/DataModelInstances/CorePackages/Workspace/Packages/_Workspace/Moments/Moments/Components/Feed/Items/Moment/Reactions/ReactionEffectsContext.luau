@@ -1,19 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
-local FoundationModule = require(Parent.Foundation)
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local _ = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
-local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
-local MaxConcurrentExplosions = require(script.Parent.reactionsConstants).MAX_CONCURRENT_EXPLOSIONS
+local UsePreferencesFunction = require(Parent.Foundation).Hooks.usePreferences
+local MAXCONCURRENTEXPLOSIONS = require(script.Parent.reactionsConstants).MAX_CONCURRENT_EXPLOSIONS
 local Context = ReactModule.createContext(nil)
 
 return {
 	Context = Context,
 	Provider = function(p1)
-		-- upvalues: UsePreferencesFunction (copy), ReactModule (copy), SignalsModule (copy), MaxConcurrentExplosions (copy), Context (copy)
+		-- upvalues: UsePreferencesFunction (copy), ReactModule (copy), SignalsModule (copy), MAXCONCURRENTEXPLOSIONS (copy), Context (copy)
 		local ReducedMotion = UsePreferencesFunction().reducedMotion
 		local UseRefResult = ReactModule.useRef(0)
 		local UseRefResult1 = ReactModule.useRef(nil)
@@ -28,26 +24,28 @@ return {
 		
 		return ReactModule.createElement(Context.Provider, {
 			value = ReactModule.useMemo(function()
-				-- upvalues: UseRefResult1 (copy), UseRefResult2 (copy), UseMemoResult (copy), MaxConcurrentExplosions (upval), UseRefResult (copy)
+				-- upvalues: UseRefResult1 (copy), UseRefResult2 (copy), UseMemoResult (copy), MAXCONCURRENTEXPLOSIONS (upval), UseRefResult (copy)
 				return {
 					spawnExplosion = function(ReactionType, p2)
-						-- upvalues: UseRefResult1 (upval), UseRefResult2 (upval), UseMemoResult (upval), MaxConcurrentExplosions (upval), UseRefResult (upval)
+						-- upvalues: UseRefResult1 (upval), UseRefResult2 (upval), UseMemoResult (upval), MAXCONCURRENTEXPLOSIONS (upval), UseRefResult (upval)
 						local Current = UseRefResult1.current
 						
 						if UseRefResult2.current or Current == nil then return end
 						local GetResult = UseMemoResult.get(false)
 						
-						if MaxConcurrentExplosions > #GetResult then
+						if MAXCONCURRENTEXPLOSIONS > #GetResult then
 							local AbsoluteSizeRatio = if p2 == nil then Current.AbsoluteSize / 2 else p2 - Current.AbsolutePosition
 							UseRefResult.current += 1
-							local Data = {
+							local config = {
 								id = UseRefResult.current,
 								reactionType = ReactionType,
 								originLocal = AbsoluteSizeRatio
 							}
 							local Copy = table.clone(GetResult)
-							table.insert(Copy, Data)
+							table.insert(Copy, config)
 							UseMemoResult.set(Copy)
+							
+							return
 						end
 					end,
 					getExplosions = UseMemoResult.get,
@@ -55,9 +53,9 @@ return {
 						-- upvalues: UseMemoResult (upval)
 						local List = {}
 						
-						for _, Value in UseMemoResult.get(false) do
-							if Value.id ~= Id then
-								table.insert(List, Value)
+						for _, value in UseMemoResult.get(false) do
+							if value.id ~= Id then
+								table.insert(List, value)
 							end
 						end
 						UseMemoResult.set(List)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local EducationalTooltip = FoundationModule.EducationalTooltip
@@ -18,18 +15,14 @@ return ReactModule.memo(function(p1)
 		body = "Feature.RobloxSubscription.ToolTip.EarlyAccess.Body"
 	})
 	
-	if SignalsReactModule.useSignalState(RobloxSubscriptionPurchaseAppModule.RobloxSubscriptionSignals.get().getHasRobloxSubscription) then
-		return ReactModule.createElement(EducationalTooltip, {
-			isOpen = p1.isOpen,
-			onClose = p1.onRequestClose,
-			onPressedOutside = p1.onRequestClose,
-			anchorRef = p1.anchorRef,
-			title = UseLocalizationResult.title,
-			text = UseLocalizationResult.body,
-			side = PopoverSide.Top,
-			align = PopoverAlign.Center
-		})
-	else
-		return nil
-	end
+	return if SignalsReactModule.useSignalState(RobloxSubscriptionPurchaseAppModule.RobloxSubscriptionSignals.get().getHasRobloxSubscription) then ReactModule.createElement(EducationalTooltip, {
+		isOpen = p1.isOpen,
+		onClose = p1.onRequestClose,
+		onPressedOutside = p1.onRequestClose,
+		anchorRef = p1.anchorRef,
+		title = UseLocalizationResult.title,
+		text = UseLocalizationResult.body,
+		side = PopoverSide.Top,
+		align = PopoverAlign.Center
+	}) else nil
 end)

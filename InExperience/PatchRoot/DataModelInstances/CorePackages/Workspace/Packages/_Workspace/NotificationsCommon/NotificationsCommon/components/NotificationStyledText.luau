@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local Parent = script:FindFirstAncestor("NotificationsCommon").Parent
+﻿local Parent = script:FindFirstAncestor("NotificationsCommon").Parent
 local Parent1 = script.Parent.Parent
 local DependenciesModule = require(Parent1.dependencies)
 local UseStyleFunction = DependenciesModule.UIBlox.Core.Style.useStyle
@@ -10,7 +7,7 @@ local Text = require(Parent.AppCommonLib).Text
 local React = DependenciesModule.React
 local _ = require(Parent.Foundation)
 local EnableNotificationStyledTextUtf16Offsets = game:DefineFastFlag("EnableNotificationStyledTextUtf16Offsets", false)
-local Methods = {
+local config = {
 	highlight = function(Text): string
 		return "<b>" .. Text .. "</b>"
 	end,
@@ -30,16 +27,16 @@ local function utf16IndexToCodepointIndex(p1, Offset): number
 	local Total = 0
 	local Count = 0
 	
-	for _, Value in utf8.codes(p1) do
+	for _, value in utf8.codes(p1) do
 		if Offset <= Total then break end
-		Total += if Value > 65535 then 2 else 1
+		Total += if value > 65535 then 2 else 1
 		Count += 1
 	end
 	return Count
 end
 
 local function formatString(p2)
-	-- upvalues: EnableNotificationStyledTextUtf16Offsets (copy), Methods (copy), Text (copy), utf16IndexToCodepointIndex (copy)
+	-- upvalues: EnableNotificationStyledTextUtf16Offsets (copy), config (copy), Text (copy), utf16IndexToCodepointIndex (copy)
 	if EnableNotificationStyledTextUtf16Offsets then
 		local Text2 = p2.text
 		local Length = utf8.len(Text2)
@@ -58,16 +55,16 @@ local function formatString(p2)
 		}
 		
 		if StyledElements then
-			for _, StyledElement1 in pairs(StyledElements) do
+			for _, styledElement1 in pairs(StyledElements) do
 				table.insert(List, {
 					ReferenceCount = 1,
-					Position = utf16IndexToCodepointIndex(Text2, StyledElement1.offset),
-					Format = StyledElement1.styledElementType
+					Position = utf16IndexToCodepointIndex(Text2, styledElement1.offset),
+					Format = styledElement1.styledElementType
 				})
 				table.insert(List, {
 					ReferenceCount = -1,
-					Position = utf16IndexToCodepointIndex(Text2, StyledElement1.offset + StyledElement1.length),
-					Format = StyledElement1.styledElementType
+					Position = utf16IndexToCodepointIndex(Text2, styledElement1.offset + styledElement1.length),
+					Format = styledElement1.styledElementType
 				})
 			end
 		end
@@ -76,25 +73,25 @@ local function formatString(p2)
 		end)
 		local NewReferenceCounts = {}
 		
-		for Method3 in pairs(Methods) do
-			NewReferenceCounts[Method3] = 0
+		for i4 in pairs(config) do
+			NewReferenceCounts[i4] = 0
 		end
 		local Text4 = ""
 		
-		for i2 = 1, #List - 1 do
-			local Item = List[i2]
-			local Item2 = List[i2 + 1]
+		for i5 = 1, #List - 1 do
+			local Entry = List[i5]
+			local Entry2 = List[i5 + 1]
 			
-			if Item.Format then
-				local Format = Item.Format
-				NewReferenceCounts[Format] += Item.ReferenceCount
+			if Entry.Format then
+				local Format = Entry.Format
+				NewReferenceCounts[Format] += Entry.ReferenceCount
 			end
-			if Item.Position ~= Item2.Position then
-				local Utf8SubResult = utf8Sub(Text2, Item.Position + 1, Item2.Position)
+			if Entry.Position ~= Entry2.Position then
+				local Utf8SubResult = utf8Sub(Text2, Entry.Position + 1, Entry2.Position)
 				
-				for i1, Method2 in pairs(Methods) do
-					if NewReferenceCounts[i1] > 0 then
-						Utf8SubResult = Method2(Utf8SubResult)
+				for i3, value1 in pairs(config) do
+					if NewReferenceCounts[i3] > 0 then
+						Utf8SubResult = value1(Utf8SubResult)
 					end
 				end
 				Text4 ..= Utf8SubResult
@@ -114,16 +111,16 @@ local function formatString(p2)
 		}
 		
 		if StyledElements then
-			for _, StyledElement in pairs(StyledElements) do
+			for _, styledElement in pairs(StyledElements) do
 				table.insert(List, {
 					ReferenceCount = 1,
-					Position = StyledElement.offset,
-					Format = StyledElement.styledElementType
+					Position = styledElement.offset,
+					Format = styledElement.styledElementType
 				})
 				table.insert(List, {
 					ReferenceCount = -1,
-					Position = StyledElement.offset + StyledElement.length,
-					Format = StyledElement.styledElementType
+					Position = styledElement.offset + styledElement.length,
+					Format = styledElement.styledElementType
 				})
 			end
 		end
@@ -132,25 +129,25 @@ local function formatString(p2)
 		end)
 		local NewReferenceCounts = {}
 		
-		for Method in pairs(Methods) do
-			NewReferenceCounts[Method] = 0
+		for i in pairs(config) do
+			NewReferenceCounts[i] = 0
 		end
 		local Text3 = ""
 		
-		for i = 1, #List - 1 do
-			local Item = List[i]
-			local Item1 = List[i + 1]
+		for i1 = 1, #List - 1 do
+			local Entry = List[i1]
+			local Entry1 = List[i1 + 1]
 			
-			if Item.Format then
-				local Format = Item.Format
-				NewReferenceCounts[Format] += Item.ReferenceCount
+			if Entry.Format then
+				local Format = Entry.Format
+				NewReferenceCounts[Format] += Entry.ReferenceCount
 			end
-			if Item.Position ~= Item1.Position then
-				local Utf8SubResult = utf8Sub(Text1, Item.Position + 1, Item1.Position)
+			if Entry.Position ~= Entry1.Position then
+				local Utf8SubResult = utf8Sub(Text1, Entry.Position + 1, Entry1.Position)
 				
-				for i3, Method1 in pairs(Methods) do
-					if NewReferenceCounts[i3] > 0 then
-						Utf8SubResult = Method1(Utf8SubResult)
+				for i2, value in pairs(config) do
+					if NewReferenceCounts[i2] > 0 then
+						Utf8SubResult = value(Utf8SubResult)
 					end
 				end
 				Text3 ..= Utf8SubResult

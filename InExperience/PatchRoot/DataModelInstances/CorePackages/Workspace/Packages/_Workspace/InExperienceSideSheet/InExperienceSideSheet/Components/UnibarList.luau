@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
-local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local GetIntegrationsStoreModule = require(InExperienceSideSheet.Stores.GetIntegrationsStore)
 local UnibarItemModule = require(InExperienceSideSheet.Components.UnibarItem)
 
@@ -24,13 +20,13 @@ return ReactModule.memo(function(p1)
 	end
 	local Elements = {}
 	
-	for LayoutOrder, Value in UseSignalStateResult do
-		Elements[Value.id] = ReactModule.createElement(UnibarItemModule, {
-			label = Value.integration.label,
+	for LayoutOrder, value in UseSignalStateResult do
+		Elements[value.id] = ReactModule.createElement(UnibarItemModule, {
+			label = value.integration.label,
 			layoutOrder = LayoutOrder,
-			onActivated = Value.activated,
-			icon = Value.component,
-			notification = Value.integration.notification,
+			onActivated = value.activated,
+			icon = value.component,
+			notification = value.integration.notification,
 			disableGamepadDirections = if LayoutOrder == 1 then { left = true } else nil
 		})
 	end

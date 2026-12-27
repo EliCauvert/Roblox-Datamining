@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local CryoModule = require(Parent2.Cryo)
@@ -10,7 +7,7 @@ local ReactOtterModule = require(Parent2.ReactOtter)
 local _ = require(Parent.Style.StyleTypes)
 local UseStyleModule = require(Parent1.Core.Style.useStyle)
 local NavigationBarAlignmentModule = require(Parent.Navigation.Enum.NavigationBarAlignment)
-local Config = {
+local config = {
 	visible = true,
 	zIndex = 1,
 	animated = false,
@@ -19,9 +16,9 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseStyleModule (copy), ReactModule (copy), NavigationBarAlignmentModule (copy), ReactOtterModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleModule (copy), ReactModule (copy), NavigationBarAlignmentModule (copy), ReactOtterModule (copy)
 	assert(#p1.items > 0, "At least one item should be present!")
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleModuleResult = UseStyleModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(if JoinResult.size then JoinResult.size.Y.Offset else 0)
 	local Top = if JoinResult.paddings and JoinResult.paddings.Top then JoinResult.paddings.Top else UseStyleModuleResult.Tokens.Size.Size_150
@@ -63,8 +60,8 @@ return function(p1)
 		UseStateResult,
 		JoinResult.animationConfig
 	})
-	local Data = {
-		Constraint = if JoinResult.maxWidth == nil then nil else ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(JoinResult.maxWidth, math.huge) }),
+	local config1 = {
+		Constraint = if JoinResult.maxWidth == nil then nil else ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(JoinResult.maxWidth, 1e999) }),
 		UIPadding = ReactModule.createElement("UIPadding", {
 			PaddingTop = UDim.new(0, Top),
 			PaddingBottom = UDim.new(0, Bottom),
@@ -81,8 +78,8 @@ return function(p1)
 		})
 	}
 	
-	for i, Item in ipairs(JoinResult.items) do
-		Data[tostring(i)] = JoinResult.renderItem(Item, i == JoinResult.selection)
+	for i, item in ipairs(JoinResult.items) do
+		config1[tostring(i)] = JoinResult.renderItem(item, i == JoinResult.selection)
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -97,11 +94,11 @@ return function(p1)
 			BorderSizePixel = 0,
 			Selectable = false,
 			Active = JoinResult.active,
-			Position = if JoinResult.visibility then JoinResult.visibility:map(function(A: number): UDim2
+			Position = if JoinResult.visibility then JoinResult.visibility:map(function(p2: number): UDim2
 				-- upvalues: UseStateResult (copy)
-				return UDim2.new(0, 0, 0, (math.floor((1 - A) * UseStateResult + 0.5)))
-			end) else UseAnimatedBindingResult:map(function(A: number): UDim2
-				return UDim2.new(0, 0, 0, (math.floor(A + 0.5)))
+				return UDim2.new(0, 0, 0, (math.floor((1 - p2) * UseStateResult + 0.5)))
+			end) else UseAnimatedBindingResult:map(function(p2: number): UDim2
+				return UDim2.new(0, 0, 0, (math.floor(p2 + 0.5)))
 			end),
 			Size = UDim2.fromScale(1, 1),
 			AutomaticSize = JoinResult.automaticSize,
@@ -119,7 +116,7 @@ return function(p1)
 				BackgroundTransparency = 1,
 				Size = UDim2.fromScale(1, 1),
 				AutomaticSize = JoinResult.automaticSize
-			}, Data)
+			}, config1)
 		})
 	})
 end

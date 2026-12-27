@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Config = {
+﻿local config = {
 	GuiBase2d = {
 		"AbsolutePosition", "AbsoluteRotation", "AbsoluteSize", "AutoLocalize",
 		"ClippedRect", "IsNotOccluded", "RawRect2D", "ReplicatedInsertionOrder",
@@ -82,21 +79,28 @@ local function getProperty(p1, p2)
 	if not Success or Result == nil then
 		return nil
 	end
-	local function handleInf(X) --[[ Line: 226 | Recovered 13 calls inlined by the compiler ]]
-		return if X == math.huge then "inf" elseif X == -math.huge then "-inf" else X
+	local function _(p3)
+		return if p3 == 1e999 then "inf" elseif p3 == -1e999 then "-inf" else p3
 	end
 	
 	if typeof(Result) == "Vector2" then
 		local X = Result.X
 		local Y = Result.Y
 		
-		return { handleInf(X), handleInf(Y) }
+		return {
+			if X == 1e999 then "inf" elseif X == -1e999 then "-inf" else X,
+			if Y == 1e999 then "inf" elseif Y == -1e999 then "-inf" else Y
+		}
 	elseif typeof(Result) == "Vector3" then
 		local X = Result.X
 		local Y = Result.Y
 		local Z = Result.Z
 		
-		return { handleInf(X), handleInf(Y), handleInf(Z) }
+		return {
+			if X == 1e999 then "inf" elseif X == -1e999 then "-inf" else X,
+			if Y == 1e999 then "inf" elseif Y == -1e999 then "-inf" else Y,
+			if Z == 1e999 then "inf" elseif Z == -1e999 then "-inf" else Z
+		}
 	elseif typeof(Result) == "Color3" then
 		return { Result.R, Result.G, Result.B }
 	elseif typeof(Result) == "UDim2" then
@@ -106,10 +110,10 @@ local function getProperty(p1, p2)
 		local Offset1 = Result.Y.Offset
 		
 		return {
-			handleInf(Scale),
-			handleInf(Offset),
-			handleInf(Scale1),
-			handleInf(Offset1)
+			if Scale == 1e999 then "inf" elseif Scale == -1e999 then "-inf" else Scale,
+			if Offset == 1e999 then "inf" elseif Offset == -1e999 then "-inf" else Offset,
+			if Scale1 == 1e999 then "inf" elseif Scale1 == -1e999 then "-inf" else Scale1,
+			if Offset1 == 1e999 then "inf" elseif Offset1 == -1e999 then "-inf" else Offset1
 		}
 	elseif typeof(Result) == "Rect" then
 		local X = Result.Min.X
@@ -117,36 +121,41 @@ local function getProperty(p1, p2)
 		local X1 = Result.Max.X
 		local Y1 = Result.Max.Y
 		
-		return { handleInf(X), handleInf(Y), handleInf(X1), handleInf(Y1) }
+		return {
+			if X == 1e999 then "inf" elseif X == -1e999 then "-inf" else X,
+			if Y == 1e999 then "inf" elseif Y == -1e999 then "-inf" else Y,
+			if X1 == 1e999 then "inf" elseif X1 == -1e999 then "-inf" else X1,
+			if Y1 == 1e999 then "inf" elseif Y1 == -1e999 then "-inf" else Y1
+		}
 	else
 		return if typeof(Result) == "number" or typeof(Result) == "boolean" then Result else tostring(Result)
 	end
 end
 
 return function(Object, List)
-	-- upvalues: Config (copy), getProperty (copy)
+	-- upvalues: config (copy), getProperty (copy)
 	if not Object then
 		return {}
 	end
-	local Data = { ClassName = Object.ClassName, Name = Object.Name }
+	local config1 = { ClassName = Object.ClassName, Name = Object.Name }
 	
-	for ClassName, Value in Config do
+	for ClassName, value in config do
 		if Object:IsA(ClassName) then
-			for _, Value1 in Value do
-				if List == nil or table.find(List, Value1) then
-					local Property = getProperty(Object, Value1)
+			for _, value1 in value do
+				if List == nil or table.find(List, value1) then
+					local Property = getProperty(Object, value1)
 					
 					if Property ~= nil then
-						Data[Value1] = Property
+						config1[value1] = Property
 					end
 				end
 			end
 		end
 	end
-	for _, Tag in Object:GetTags() do
-		if string.sub(Tag, 1, 12) == "data-testid=" then
-			Data.TestId = string.sub(Tag, 13)
+	for _, tag in Object:GetTags() do
+		if string.sub(tag, 1, 12) == "data-testid=" then
+			config1.TestId = string.sub(tag, 13)
 		end
 	end
-	return Data
+	return config1
 end

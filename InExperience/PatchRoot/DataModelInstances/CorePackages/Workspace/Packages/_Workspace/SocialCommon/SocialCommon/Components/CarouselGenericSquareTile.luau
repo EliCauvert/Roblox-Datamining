@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("SocialCommon").Parent
+﻿local Parent = script:FindFirstAncestor("SocialCommon").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local DashModule = require(Parent.Dash)
@@ -14,7 +11,7 @@ local IconSize = UIBloxModule.App.Constant.IconSize
 local Badge = UIBloxModule.App.Indicator.Badge
 local Colors = UIBloxModule.App.Style.Colors
 local UseImpressionsTaggerFunction = require(Parent.Impressions).useImpressionsTagger
-local Data = {
+local config = {
 	badgeValue = nil,
 	icon = "",
 	labelText = "",
@@ -30,8 +27,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: DashModule (copy), Data (copy), UseStyleFunction (copy), Text (copy), ReactModule (copy), UseImpressionsTaggerFunction (copy), ImageSetButton (copy), ImageSetLabel (copy), Colors (copy), Badge (copy), StyledTextLabel (copy)
-	local JoinResult = DashModule.join(Data, p1 or {})
+	-- upvalues: DashModule (copy), config (copy), UseStyleFunction (copy), Text (copy), ReactModule (copy), UseImpressionsTaggerFunction (copy), ImageSetButton (copy), ImageSetLabel (copy), Colors (copy), Badge (copy), StyledTextLabel (copy)
+	local JoinResult = DashModule.join(config, p1 or {})
 	local UseStyleResult = UseStyleFunction()
 	local UseStyleResultFont = UseStyleResult.Font
 	local StyleProps = JoinResult.styleProps

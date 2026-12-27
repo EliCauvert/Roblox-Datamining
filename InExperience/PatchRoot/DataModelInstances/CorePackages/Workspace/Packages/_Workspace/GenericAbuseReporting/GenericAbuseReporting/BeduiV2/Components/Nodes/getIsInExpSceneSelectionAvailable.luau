@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ExperienceStateCaptureService = game:GetService("ExperienceStateCaptureService")
+﻿local ExperienceStateCaptureService = game:GetService("ExperienceStateCaptureService")
 local IXPService = game:GetService("IXPService")
 local SharedFlagsModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.SharedFlags)
 local FStringReportMenuIXPLayer = SharedFlagsModule.FStringReportMenuIXPLayer
 local FStringSelectInSceneIXPField = SharedFlagsModule.FStringSelectInSceneIXPField
 
-local function isInSelectInSceneExperiment()
+local function _()
 	-- upvalues: IXPService (copy), FStringReportMenuIXPLayer (copy), FStringSelectInSceneIXPField (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: IXPService (upval), FStringReportMenuIXPLayer (upval)

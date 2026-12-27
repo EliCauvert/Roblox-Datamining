@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local SignalsModule = require(Parent.Signals)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
@@ -37,6 +34,8 @@ return {
 						Signal2(IsEnabled)
 					end
 				end)
+				
+				return
 			end
 		end)()
 		

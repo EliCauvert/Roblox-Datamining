@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Graphing = script:FindFirstAncestor("Graphing")
+﻿local Graphing = script:FindFirstAncestor("Graphing")
 local ReactModule = require(Graphing.Parent.React)
 local TypesModule = require(Graphing.Types)
 local UseViewportBindingModule = require(Graphing.Util.useViewportBinding)
 local UseViewportBindingFunction = UseViewportBindingModule.useViewportBinding
 local UseViewportVisibilityFunction = UseViewportBindingModule.useViewportVisibility
 
-local function isX(Side): boolean --[[ Line: 31 | Recovered 2 calls inlined by the compiler ]]
+local function _(SIDEBOTTOM): boolean
 	-- upvalues: TypesModule (copy)
-	return Side == TypesModule.SIDE_TOP or Side == TypesModule.SIDE_BOTTOM
+	return SIDEBOTTOM == TypesModule.SIDE_TOP or SIDEBOTTOM == TypesModule.SIDE_BOTTOM
 end
 
 function SidePositioner(p1)
-	-- upvalues: UseViewportBindingFunction (copy), TypesModule (copy), UseViewportVisibilityFunction (copy), ReactModule (copy), isX (copy)
+	-- upvalues: UseViewportBindingFunction (copy), TypesModule (copy), UseViewportVisibilityFunction (copy), ReactModule (copy)
 	local UseViewportBindingResult = UseViewportBindingFunction(function(p2): UDim2
-		-- upvalues: p1 (copy), TypesModule (upval), isX (upval)
+		-- upvalues: p1 (copy), TypesModule (upval)
 		local XScale = 0
 		local YScale = 0
 		local Side = p1.Side
 		
-		if isX(Side) then
+		if Side == TypesModule.SIDE_TOP or Side == TypesModule.SIDE_BOTTOM then
 			XScale = p2.plotToViewX(p1.Position)
 			
 			if p1.Side == TypesModule.SIDE_BOTTOM then
@@ -37,24 +34,20 @@ function SidePositioner(p1)
 		return UDim2.fromScale(XScale, YScale)
 	end, { p1.Side, p1.Position })
 	
-	if UseViewportVisibilityFunction(function(p2)
-		-- upvalues: p1 (copy), TypesModule (upval), isX (upval)
+	return if UseViewportVisibilityFunction(function(p2)
+		-- upvalues: p1 (copy), TypesModule (upval)
 		local Side = p1.Side
-		local IsX: boolean = isX(Side)
+		local IsSideMatch: boolean = Side == TypesModule.SIDE_TOP or Side == TypesModule.SIDE_BOTTOM
 		
-		return if IsX then p2.isPointInViewportX(p1.Position) else p2.isPointInViewportY(p1.Position)
-	end, { p1.Side, p1.Position }) then
-		return ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UseViewportBindingResult,
-			Size = UDim2.fromOffset(0, 0),
-			ZIndex = p1.ZIndex
-		}, p1.children)
-	else
-		return nil
-	end
+		return if IsSideMatch then p2.isPointInViewportX(p1.Position) else p2.isPointInViewportY(p1.Position)
+	end, { p1.Side, p1.Position }) then ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UseViewportBindingResult,
+		Size = UDim2.fromOffset(0, 0),
+		ZIndex = p1.ZIndex
+	}, p1.children) else nil
 end
 
 return SidePositioner

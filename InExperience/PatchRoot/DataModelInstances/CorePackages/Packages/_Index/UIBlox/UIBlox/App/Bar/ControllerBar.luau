@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -34,22 +31,22 @@ end
 
 function ControllerBar.calculateHintRatios(LeftHint, RightHints)
 	-- upvalues: CryoModule (copy), GetTextSizeModule (copy), DefaultKeyLabelSize (copy), ControllerBarHintInternalPadding (copy)
-	local A = 84
+	local v1 = 84
 	local Text = ""
-	local T = {}
+	local t = {}
 	local Total = 0
 	local JoinResult = CryoModule.List.join({ LeftHint }, RightHints or {})
 	
-	for _, Value in ipairs(JoinResult) do
-		T[Value.text] = GetTextSizeModule(Value.text, 17, Enum.Font.ArialBold, Vector2.new(10000, 10000)).X
-		Total += T[Value.text]
-		A = A + DefaultKeyLabelSize + ControllerBarHintInternalPadding
-		Text ..= Value.text
+	for _, value in ipairs(JoinResult) do
+		t[value.text] = GetTextSizeModule(value.text, 17, Enum.Font.ArialBold, Vector2.new(10000, 10000)).X
+		Total += t[value.text]
+		v1 = v1 + DefaultKeyLabelSize + ControllerBarHintInternalPadding
+		Text ..= value.text
 	end
-	for i, Value1 in pairs(T) do
-		T[i] = Value1 / Total
+	for i, value1 in pairs(t) do
+		t[i] = value1 / Total
 	end
-	return T, A + math.max(#JoinResult - 2, 0) * 40, Text
+	return t, v1 + math.max(#JoinResult - 2, 0) * 40, Text
 end
 
 function ControllerBar.getDerivedStateFromProps(p1)
@@ -76,12 +73,12 @@ function ControllerBar.calculateHintSize(p1, ControllerBarWidth, p2)
 		
 		return nil, (math.clamp(ControllerBarWidthDelta * ScaledRelativeSizeRatio + (ScaledRelativeSize - ScaledRelativeSizeRatio * X1), ScaledRelativeMinSize, ScaledRelativeSize))
 	end
-	local T = {}
+	local t = {}
 	
-	for i, HintRatio in pairs(p1.state.hintRatios) do
-		T[i] = HintRatio * ControllerBarWidthDelta
+	for i, hintRatio in pairs(p1.state.hintRatios) do
+		t[i] = hintRatio * ControllerBarWidthDelta
 	end
-	return T
+	return t
 end
 
 function ControllerBar.render(p3)
@@ -93,16 +90,12 @@ function ControllerBar.render(p3)
 		
 		local function makeHint(LeftHint, p5)
 			-- upvalues: CryoModule (upval), HintSize2 (copy), HintSize (copy), RoactModule (upval), ControllerBarHintModule (upval)
-			local JoinResult = CryoModule.Dictionary.join(LeftHint, {
+			return RoactModule.createElement(ControllerBarHintModule, (CryoModule.Dictionary.join(LeftHint, {
 				key = "Hint" .. tostring(p5),
 				hintTextSize = HintSize2,
 				maxWidth = HintSize and HintSize[LeftHint.text] or nil
-			})
-			
-			return RoactModule.createElement(ControllerBarHintModule, JoinResult)
+			})))
 		end
-		
-		local Fragment = if p3.props.rightHints then RoactModule.createFragment(CryoModule.List.map(p3.props.rightHints, makeHint)) else nil
 		
 		return RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
@@ -151,7 +144,7 @@ function ControllerBar.render(p3)
 					VerticalAlignment = Enum.VerticalAlignment.Center,
 					Padding = UDim.new(0, 40)
 				}),
-				RightHints = Fragment
+				RightHints = if p3.props.rightHints then RoactModule.createFragment(CryoModule.List.map(p3.props.rightHints, makeHint)) else nil
 			})
 		})
 	end)

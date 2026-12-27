@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.1ms ]]
-
-local IntervalPerformanceTracker = script:FindFirstAncestor("IntervalPerformanceTracker")
+﻿local IntervalPerformanceTracker = script:FindFirstAncestor("IntervalPerformanceTracker")
 local Parent = IntervalPerformanceTracker.Parent
 local Default = require(Parent.LoggingProtocol).default
 local MockableProxyServicesModule = require(Parent.MockableProxyServices)
@@ -22,12 +19,12 @@ local RandomValue = math.random(0, 1000)
 local FIntIntervalPerformanceTrackerEventStream = GetFIntIntervalPerformanceTrackerEventStreamFunction()
 local IsRandomValueBelow = RandomValue < FIntIntervalPerformanceTrackerEventStream
 
-local function isSessionSampled(A: number): boolean --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
+local function _(p1: number): boolean
 	-- upvalues: RandomValue (copy), FIntIntervalPerformanceTrackerEventStream (copy)
-	return A >= 1000 or RandomValue < math.max(A, FIntIntervalPerformanceTrackerEventStream)
+	return p1 >= 1000 or RandomValue < math.max(p1, FIntIntervalPerformanceTrackerEventStream)
 end
 
-local Data = {
+local config = {
 	averageFPS = {
 		reducer = function(p1)
 			return {
@@ -74,7 +71,7 @@ local Data = {
 }
 
 if game:DefineFastFlag("AXIntervalPerformanceTrackerFPSStandardDeviation", false) then
-	Data.standardDeviationFPS = {
+	config.standardDeviationFPS = {
 		reducer = function(p1)
 			local CurrentTime = tick()
 			local FramesCount = p1.framesCount or 0
@@ -82,10 +79,10 @@ if game:DefineFastFlag("AXIntervalPerformanceTrackerFPSStandardDeviation", false
 			local SumSquaredFPS = p1.sumSquaredFPS or 0
 			
 			if p1.previousTime ~= nil and p1.previousTime < CurrentTime then
-				local A = 1 / (CurrentTime - p1.previousTime)
+				local Amount = 1 / (CurrentTime - p1.previousTime)
 				FramesCount += 1
-				SumFPS += A
-				SumSquaredFPS += A * A
+				SumFPS += Amount
+				SumSquaredFPS += Amount * Amount
 			end
 			return {
 				framesCount = FramesCount,
@@ -108,51 +105,53 @@ end
 local AvailableMetricsEnum = {}
 local List = {}
 
-for i, _ in Data do
+for i, _ in config do
 	AvailableMetricsEnum[i] = i
 	table.insert(List, i)
 end
-local FrameBucketKeys = if AXIntervalPerformanceTrackerScrollFrameCounters then require(script.Parent.ScrollFrameBands).FRAME_BUCKET_KEYS else {
+local FRAMEBUCKETKEYS = if AXIntervalPerformanceTrackerScrollFrameCounters then require(script.Parent.ScrollFrameBands).FRAME_BUCKET_KEYS else {
 	"under_16", "16_to_16_7", "16_7_to_17_5", "17_5_to_18", "18_to_21", "21_to_25",
 	"over_25"
 }
-local List1 = { "rawFrameTimesMs", "rawScrollPositionSamplesCsv" }
+local list = { "rawFrameTimesMs", "rawScrollPositionSamplesCsv" }
 
-local function bucketKeyForFrameTimeMs(ScaledPreviousTime: number): string --[[ Line: 225 | Recovered 1 call inlined by the compiler ]]
-	return if ScaledPreviousTime < 16 then "under_16" elseif ScaledPreviousTime < 16.666666666666668 then "16_to_16_7" elseif ScaledPreviousTime < 17.5 then "16_7_to_17_5" elseif ScaledPreviousTime < 18 then "17_5_to_18" elseif ScaledPreviousTime < 21 then "18_to_21" elseif ScaledPreviousTime < 25 then "21_to_25" else "over_25"
+local _ = function(p1: number): string
+	return if p1 < 16 then "under_16" elseif p1 < 16.666666666666668 then "16_to_16_7" elseif p1 < 17.5 then "16_7_to_17_5" elseif p1 < 18 then "17_5_to_18" elseif p1 < 21 then "18_to_21" elseif p1 < 25 then "21_to_25" else "over_25"
 end
 
-local function percentile(p1, p2: number)
+local _ = function(p1, p2: number)
 	local CountP12 = #p1
-	local CeiledCountP12 = math.ceil(p2 / 100 * CountP12)
+	local Ceiled = math.ceil(p2 / 100 * CountP12)
 	
-	if CeiledCountP12 < 1 then
-		CeiledCountP12 = 1
-	elseif CountP12 < CeiledCountP12 then
-		CeiledCountP12 = CountP12
+	if Ceiled < 1 then
+		Ceiled = 1
+	elseif CountP12 < Ceiled then
+		Ceiled = CountP12
 	end
-	return p1[CeiledCountP12]
+	return p1[Ceiled]
 end
 
-local function roundTo(Scale, A: number): number
-	local B = 10 ^ A
+local _ = function(p1, p2: number): number
+	local v1 = 10 ^ p2
 	
-	return math.round(Scale * B) / B
+	return math.round(p1 * v1) / v1
 end
 
-local function appendFrameSample(List, PreviousTime, PreviousTime1) --[[ Line: 285 | Recovered 2 calls inlined by the compiler ]]
-	if PreviousTime ~= nil then
-		table.insert(List, (PreviousTime1 - PreviousTime) * 1000)
+local _ = function(List, p1, p2)
+	if p1 ~= nil then
+		table.insert(List, (p2 - p1) * 1000)
 	end
 end
 
 local HttpService = game:GetService("HttpService")
-Data.rawFrameTimesMs = {
+config.rawFrameTimesMs = {
 	reducer = function(p1, PreviousTime)
-		-- upvalues: appendFrameSample (copy)
 		local Frames = p1.frames or {}
 		local PreviousTime1 = p1.previousTime
-		appendFrameSample(Frames, PreviousTime1, PreviousTime)
+		
+		if PreviousTime1 ~= nil then
+			table.insert(Frames, (PreviousTime - PreviousTime1) * 1000)
+		end
 		return { frames = Frames, previousTime = PreviousTime }
 	end,
 	getResult = function(p1)
@@ -160,17 +159,17 @@ Data.rawFrameTimesMs = {
 		if p1.frames == nil or #p1.frames < 1 then
 			return nil
 		end
-		local RoundedRatios = {}
+		local List = {}
 		
-		for _, Frame in p1.frames do
-			table.insert(RoundedRatios, math.round(Frame * 100) / 100)
+		for _, frame in p1.frames do
+			table.insert(List, math.round(frame * 100) / 100)
 		end
-		return HttpService:JSONEncode(RoundedRatios)
+		return HttpService:JSONEncode(List)
 	end
 }
 
 if IntervalPerformanceTrackerScrollPositionSamples then
-	Data.rawScrollPositionSamplesCsv = {
+	config.rawScrollPositionSamplesCsv = {
 		reducer = function(p2, p3, p4)
 			local TimestampsMs = p2.timestampsMs or {}
 			local PositionsY = p2.positionsY or {}
@@ -195,14 +194,14 @@ if IntervalPerformanceTrackerScrollPositionSamples then
 			end
 			local Buffer = table.create(#TimestampsMs)
 			
-			for i, TimestampsM in TimestampsMs do
-				Buffer[i] = `{math.round(TimestampsM * 100) / 100},{math.round(PositionsY[i] * 100) / 100}`
+			for i, timestampsM in TimestampsMs do
+				Buffer[i] = `{math.round(timestampsM * 100) / 100},{math.round(PositionsY[i] * 100) / 100}`
 			end
 			return HttpService:JSONEncode(table.concat(Buffer, "\n"))
 		end
 	}
 end
-Data.frameTimeAvgMs = {
+config.frameTimeAvgMs = {
 	reducer = function(p2, PreviousTime)
 		local FramesCount = p2.framesCount or 0
 		local SumMs = p2.sumMs or 0
@@ -221,7 +220,7 @@ Data.frameTimeAvgMs = {
 		return if p2.framesCount == nil or p2.framesCount < 1 then nil else p2.sumMs / p2.framesCount
 	end
 }
-Data.frameTimeStdDevMs = {
+config.frameTimeStdDevMs = {
 	reducer = function(p2, PreviousTime)
 		local FramesCount = p2.framesCount or 0
 		local SumMs = p2.sumMs or 0
@@ -250,12 +249,14 @@ Data.frameTimeStdDevMs = {
 		end
 	end
 }
-Data.frameTimeDistributionMs = {
+config.frameTimeDistributionMs = {
 	reducer = function(p2, PreviousTime)
-		-- upvalues: appendFrameSample (copy)
 		local Frames = p2.frames or {}
 		local PreviousTime1 = p2.previousTime
-		appendFrameSample(Frames, PreviousTime1, PreviousTime)
+		
+		if PreviousTime1 ~= nil then
+			table.insert(Frames, (PreviousTime - PreviousTime1) * 1000)
+		end
 		return { frames = Frames, previousTime = PreviousTime }
 	end,
 	getResult = function(p2)
@@ -267,74 +268,70 @@ Data.frameTimeDistributionMs = {
 		table.sort(Copy)
 		local Input = {}
 		local CountCopy = #Copy
-		local CeiledCountCopy = math.ceil(CountCopy * 0.5)
+		local Ceiled = math.ceil(CountCopy * 0.5)
 		
-		if CeiledCountCopy < 1 then
-			CeiledCountCopy = 1
-		elseif CountCopy < CeiledCountCopy then
-			CeiledCountCopy = CountCopy
+		if Ceiled < 1 then
+			Ceiled = 1
+		elseif CountCopy < Ceiled then
+			Ceiled = CountCopy
 		end
-		Input.p50 = math.round(Copy[CeiledCountCopy] * 100) / 100
+		Input.p50 = math.round(Copy[Ceiled] * 100) / 100
 		local CountCopy1 = #Copy
-		local CeiledCountCopy1 = math.ceil(CountCopy1 * 0.95)
+		local Ceiled1 = math.ceil(CountCopy1 * 0.95)
 		
-		if CeiledCountCopy1 < 1 then
-			CeiledCountCopy1 = 1
-		elseif CountCopy1 < CeiledCountCopy1 then
-			CeiledCountCopy1 = CountCopy1
+		if Ceiled1 < 1 then
+			Ceiled1 = 1
+		elseif CountCopy1 < Ceiled1 then
+			Ceiled1 = CountCopy1
 		end
-		Input.p95 = math.round(Copy[CeiledCountCopy1] * 100) / 100
+		Input.p95 = math.round(Copy[Ceiled1] * 100) / 100
 		local CountCopy2 = #Copy
-		local CeiledCountCopy2 = math.ceil(CountCopy2 * 0.99)
+		local Ceiled2 = math.ceil(CountCopy2 * 0.99)
 		
-		if CeiledCountCopy2 < 1 then
-			CeiledCountCopy2 = 1
-		elseif CountCopy2 < CeiledCountCopy2 then
-			CeiledCountCopy2 = CountCopy2
+		if Ceiled2 < 1 then
+			Ceiled2 = 1
+		elseif CountCopy2 < Ceiled2 then
+			Ceiled2 = CountCopy2
 		end
-		Input.p99 = math.round(Copy[CeiledCountCopy2] * 100) / 100
+		Input.p99 = math.round(Copy[Ceiled2] * 100) / 100
 		
 		return HttpService:JSONEncode(Input)
 	end
 }
-Data.frameBuckets = {
+config.frameBuckets = {
 	reducer = function(p2, PreviousTime)
-		-- upvalues: FrameBucketKeys (copy), bucketKeyForFrameTimeMs (copy)
+		-- upvalues: FRAMEBUCKETKEYS (copy)
 		local Counts = nil
 		if p2.counts == nil then
 			Counts = {}
 			
-			for _, FrameBucketKey in FrameBucketKeys do
-				Counts[FrameBucketKey] = 0
+			for _, fRAMEBUCKETKEY in FRAMEBUCKETKEYS do
+				Counts[fRAMEBUCKETKEY] = 0
 			end
 		else
 			Counts = p2.counts
 		end
 		if p2.previousTime ~= nil then
 			local ScaledPreviousTime = (PreviousTime - p2.previousTime) * 1000
-			local BucketKeyForFrameTimeMsResult: string = bucketKeyForFrameTimeMs(ScaledPreviousTime)
-			Counts[BucketKeyForFrameTimeMsResult] += 1
+			local Under: string = if ScaledPreviousTime < 16 then "under_16" elseif ScaledPreviousTime < 16.666666666666668 then "16_to_16_7" elseif ScaledPreviousTime < 17.5 then "16_7_to_17_5" elseif ScaledPreviousTime < 18 then "17_5_to_18" elseif ScaledPreviousTime < 21 then "18_to_21" elseif ScaledPreviousTime < 25 then "21_to_25" else "over_25"
+			Counts[Under] += 1
 		end
 		return { counts = Counts, previousTime = PreviousTime }
 	end,
 	getResult = function(p3)
 		-- upvalues: HttpService (copy)
-		if p3.counts == nil then
-			return nil
-		else
-			return HttpService:JSONEncode(p3.counts)
-		end
+		return if p3.counts == nil then nil else HttpService:JSONEncode(p3.counts)
 	end
 }
 
-for _, Value in {
+for _, value in {
 	"rawFrameTimesMs",
 	"frameTimeAvgMs",
 	"frameTimeStdDevMs",
 	"frameTimeDistributionMs",
 	"frameBuckets"
 } do
-	AvailableMetricsEnum[Value] = Value
+	AvailableMetricsEnum[value] = value
 end
 if IntervalPerformanceTrackerScrollPositionSamples then
 	AvailableMetricsEnum.rawScrollPositionSamplesCsv = "rawScrollPositionSamplesCsv"
@@ -344,7 +341,7 @@ Module.__index = Module
 
 function Module.new(_timeout, _metricsToTrack, _countersEnabled, _eventStreamEnabled, _extraFields, _scrollFrame)
 	-- upvalues: Module (copy)
-	local Data = {
+	local config = {
 		_startTime = nil,
 		_metricsData = {},
 		_timeout = _timeout,
@@ -354,9 +351,9 @@ function Module.new(_timeout, _metricsToTrack, _countersEnabled, _eventStreamEna
 		_extraFields = _extraFields,
 		_scrollFrame = _scrollFrame
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, Module)
 	
-	return Data
+	return config
 end
 
 function Module.getMetricsToTrack(p3)
@@ -369,51 +366,50 @@ function Module:hasReachedTimeout(): boolean
 end
 
 function Module:updateMetrics()
-	-- upvalues: IntervalPerformanceTrackerScrollPositionSamples (copy), Data (copy)
+	-- upvalues: IntervalPerformanceTrackerScrollPositionSamples (copy), config (copy)
 	if self._startTime == nil then
 		self._startTime = tick()
 	end
 	local CurrentTime = tick()
 	local Y = if IntervalPerformanceTrackerScrollPositionSamples and self._scrollFrame then self._scrollFrame.CanvasPosition.Y else nil
-	
-	for _, Value in self:getMetricsToTrack() do
-		local Entry = Data[Value]
+	for _, value in self:getMetricsToTrack() do
+		local Entry = config[value]
 		
 		if Entry then
-			if not self._metricsData[Value] then
-				self._metricsData[Value] = {}
+			if not self._metricsData[value] then
+				self._metricsData[value] = {}
 			end
-			self._metricsData[Value] = Entry.reducer(self._metricsData[Value], CurrentTime, Y)
+			self._metricsData[value] = Entry.reducer(self._metricsData[value], CurrentTime, Y)
 		end
 	end
 end
 
 function Module:getResult()
-	-- upvalues: Data (copy)
-	local T = {}
+	-- upvalues: config (copy)
+	local t = {}
 	
-	for _, Value in self:getMetricsToTrack() do
-		local Entry = Data[Value]
+	for _, value in self:getMetricsToTrack() do
+		local Entry = config[value]
 		
 		if Entry then
-			T[Value] = Entry.getResult(self._metricsData[Value])
+			t[value] = Entry.getResult(self._metricsData[value])
 		end
 	end
-	return T
+	return t
 end
 
 local Module1 = {}
 Module1.__index = Module1
 
 function Module1.new()
-	-- upvalues: Data (copy), AvailableMetricsEnum (copy), Module1 (copy), IntervalPerformanceTrackerCancelOnAppHide (copy), MockableProxyServicesModule (copy)
-	local Data1 = {
+	-- upvalues: config (copy), AvailableMetricsEnum (copy), Module1 (copy), IntervalPerformanceTrackerCancelOnAppHide (copy), MockableProxyServicesModule (copy)
+	local config1 = {
 		_renderSteppedConnection = nil,
-		_metricsTrackers = Data,
+		_metricsTrackers = config,
 		_intervals = {},
 		availableMetricsEnum = AvailableMetricsEnum
 	}
-	setmetatable(Data1, Module1)
+	setmetatable(config1, Module1)
 	
 	if IntervalPerformanceTrackerCancelOnAppHide then
 		local Success, Result = pcall(function()
@@ -423,32 +419,30 @@ function Module1.new()
 		
 		if Success and Result then
 			Result.OnHide:Connect(function()
-				-- upvalues: Data1 (copy)
-				table.clear(Data1._intervals)
-				Data1:disconnectUnusedRenderStepped()
+				-- upvalues: config1 (copy)
+				table.clear(config1._intervals)
+				config1:disconnectUnusedRenderStepped()
 			end)
 		end
 	end
-	return Data1
+	return config1
 end
 
 function Module1:_updateIntervals()
-	for i, Interval in self._intervals do
-		Interval:updateMetrics()
+	for i, interval in self._intervals do
+		interval:updateMetrics()
 		
-		if Interval:hasReachedTimeout() then
+		if interval:hasReachedTimeout() then
 			self:stopAndLogTracking(i)
 		end
 	end
 end
 
 function Module1:startTracking(p3, Timeout, MetricsToTrack, CountersEnabled, EventStreamEnabled, ExtraFields, ScrollFrame, p4: number)
-	-- upvalues: RandomValue (copy), FIntIntervalPerformanceTrackerEventStream (copy), IsRandomValueBelow (copy), Module (copy), RunService (copy), isSessionSampled (copy)
+	-- upvalues: RandomValue (copy), FIntIntervalPerformanceTrackerEventStream (copy), IsRandomValueBelow (copy), Module (copy), RunService (copy)
 	if p4 == nil then
 		if not IsRandomValueBelow then return end
-	elseif not isSessionSampled(p4) then
-		return
-	end
+	elseif p4 < 1000 and RandomValue >= math.max(p4, FIntIntervalPerformanceTrackerEventStream) then return end
 	if not self._intervals[p3] then
 		local NewModule = Module.new(Timeout, MetricsToTrack, CountersEnabled, EventStreamEnabled, ExtraFields, ScrollFrame)
 		self._intervals[p3] = NewModule
@@ -463,7 +457,7 @@ function Module1:startTracking(p3, Timeout, MetricsToTrack, CountersEnabled, Eve
 end
 
 function Module1:_fireStatsTracking(Tbl, p3)
-	-- upvalues: NewResult (copy), List1 (copy), IntervalPerformanceTrackerScrollPositionSamples (copy), AXFixAverageFPSCasing (copy), SendFPSStatModule (copy), AXIntervalPerformanceTrackerScrollFrameCounters (copy), SendScrollFrameCountersModule (copy), FFlagAXIntervalPerformanceTrackerScrollLengthVelocityLabels (copy)
+	-- upvalues: NewResult (copy), list (copy), IntervalPerformanceTrackerScrollPositionSamples (copy), AXFixAverageFPSCasing (copy), SendFPSStatModule (copy), AXIntervalPerformanceTrackerScrollFrameCounters (copy), SendScrollFrameCountersModule (copy), FFlagAXIntervalPerformanceTrackerScrollLengthVelocityLabels (copy)
 	local AverageFPS = Tbl.averageFPS
 	local FramesCount = Tbl.framesCount
 	local LongestFrameTime = Tbl.longestFrameTime
@@ -478,16 +472,16 @@ function Module1:_fireStatsTracking(Tbl, p3)
 	local CountersEnabled = Interval._countersEnabled
 	local EventStreamEnabled = Interval._eventStreamEnabled
 	
-	local function makeStatName(Text, Text1): string
+	local function _(Text, Text1): string
 		return "IntervalPerformanceTracker_" .. Text .. "_" .. Text1
 	end
 	
-	local function cloneWithoutBulkSamples()
-		-- upvalues: Tbl (copy), List1 (upval)
+	local _ = function()
+		-- upvalues: Tbl (copy), list (upval)
 		local Copy = table.clone(Tbl)
 		
-		for _, Value in List1 do
-			Copy[Value] = nil
+		for _, value in list do
+			Copy[value] = nil
 		end
 		return Copy
 	end
@@ -500,8 +494,8 @@ function Module1:_fireStatsTracking(Tbl, p3)
 		if IntervalPerformanceTrackerScrollPositionSamples then
 			Copy = table.clone(Tbl)
 			
-			for _, Value in List1 do
-				Copy[Value] = nil
+			for _, value in list do
+				Copy[value] = nil
 			end
 		else
 			Copy = table.clone(Tbl)
@@ -524,8 +518,8 @@ function Module1:_fireStatsTracking(Tbl, p3)
 		if IntervalPerformanceTrackerScrollPositionSamples then
 			Copy = table.clone(Tbl)
 			
-			for _, Value1 in List1 do
-				Copy[Value1] = nil
+			for _, value1 in list do
+				Copy[value1] = nil
 			end
 		else
 			Copy = table.clone(Tbl)
@@ -540,8 +534,8 @@ function Module1:_fireStatsTracking(Tbl, p3)
 		if IntervalPerformanceTrackerScrollPositionSamples then
 			Copy = table.clone(Tbl)
 			
-			for _, Value2 in List1 do
-				Copy[Value2] = nil
+			for _, value2 in list do
+				Copy[value2] = nil
 			end
 		else
 			Copy = table.clone(Tbl)
@@ -575,33 +569,33 @@ function Module1:stopAndLogTracking(IntervalName, p4)
 	
 	if Interval then
 		local Result = Interval:getResult()
-		local Data = { intervalName = IntervalName }
+		local config = { intervalName = IntervalName }
 		
 		if Interval._extraFields then
-			for i, ExtraField in Interval._extraFields do
-				Data[i] = ExtraField
+			for i, extraField in Interval._extraFields do
+				config[i] = extraField
 			end
 		end
 		local Count = 0
 		
-		for i1, Value in Result do
-			if Value ~= nil then
+		for i1, value in Result do
+			if value ~= nil then
 				Count += 1
 			end
-			Data[i1] = Value
+			config[i1] = value
 		end
 		if Count > 0 then
-			Default:logRobloxTelemetryEvent(IntervalPerformanceTrackerTelemetryConfigModule, nil, Data)
+			Default:logRobloxTelemetryEvent(IntervalPerformanceTrackerTelemetryConfigModule, nil, config)
 			
 			if game:GetFastFlag("DebugPrintIntervalPerformanceTrackerResults") then
 				print("IntervalPerformanceTracker:" .. tostring(IntervalName) .. " logged with results:")
 				
-				for i2, Entry in Data do
-					print("\t" .. tostring(i2) .. " = " .. tostring(Entry))
+				for i2, value1 in config do
+					print("\t" .. tostring(i2) .. " = " .. tostring(value1))
 				end
 			end
 		end
-		self:_fireStatsTracking(Data, p4)
+		self:_fireStatsTracking(config, p4)
 		self._intervals[IntervalName] = nil
 	end
 	self:disconnectUnusedRenderStepped()
@@ -612,6 +606,8 @@ function Module1:cancelTracking(p5)
 	if IsRandomValueBelow or self._intervals[p5] then
 		self._intervals[p5] = nil
 		self:disconnectUnusedRenderStepped()
+		
+		return
 	end
 end
 

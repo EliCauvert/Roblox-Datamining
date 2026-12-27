@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
-local SignalsReactModule = require(Parent.SignalsReact)
 local Button = FoundationModule.Button
 local Loading = FoundationModule.Loading
 local View = FoundationModule.View
@@ -22,16 +18,15 @@ local UseMemoFunction = ReactModule.useMemo
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
 local UseToggleStateFunction = MomentsCommonModule.Hooks.useToggleState
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
+local UseSignalBindingFunction = require(Parent.SignalsReact).useSignalBinding
 local UseMusicEditorControllerModule = require(MomentsCreation.Hooks.useMusicEditorController)
 local UseMusicInfoModule = require(MomentsCreation.Hooks.useMusicInfo)
-local ConstantsModule = require(MomentsCreation.Constants)
 local DockedEditorContextModule = require(MomentsCreation.Contexts.DockedEditorContext)
 local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFlowStrings)
 local FFlagMomentsCreationMusicEditorRedesignModule = require(MomentsCreation.Flags.FFlagMomentsCreationMusicEditorRedesign)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local _ = require(Parent.MomentsTypes)
-local SegmentSelectorWidth = ConstantsModule.AudioWaveform.SegmentSelectorWidth
+local SegmentSelectorWidth = require(MomentsCreation.Constants).AudioWaveform.SegmentSelectorWidth
 local _UDim2 = UDim2.new(0, 48, 1, 0)
 
 return function(p1)
@@ -192,64 +187,60 @@ return function(p1)
 		})
 	})
 	
-	if FFlagMomentsCreationMusicEditorRedesignModule then
-		return ReactModule.createElement(View, { tag = "size-full", ZIndex = 5 }, {
-			TopNav = ReactModule.createElement(EditorTopNavModule, {
-				backTestId = "--moments-creation-view-musiceditor-back",
-				saveTestId = "--moments-creation-button-musiceditor-save",
-				onBack = p1.onBack,
-				onSave = p1.onDone
-			}),
-			DockedPanel = ReactModule.createElement(View, {
-				tag = "col align-x-center align-y-top gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y radius-large bg-surface-0",
-				onAbsoluteSizeChanged = OnAbsoluteSizeChanged,
-				padding = {
-					top = UDim.new(0, UseTokensResult.Padding.XLarge),
-					bottom = UDim.new(0, (math.max(UseDeviceInsetsResult.bottom, UseTokensResult.Padding.Small))),
-					left = UDim.new(0, UseDeviceInsetsResult.left),
-					right = UDim.new(0, UseDeviceInsetsResult.right)
-				}
-			}, {
-				SegmentSelector = Element,
-				MusicPreviewItemWrapper = Element1
-			})
-		})
-	else
-		return ReactModule.createElement(View, {
-			tag = "col align-x-center align-y-top gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y radius-medium bg-surface-100",
-			ZIndex = 5,
+	return if FFlagMomentsCreationMusicEditorRedesignModule then ReactModule.createElement(View, { tag = "size-full", ZIndex = 5 }, {
+		TopNav = ReactModule.createElement(EditorTopNavModule, {
+			backTestId = "--moments-creation-view-musiceditor-back",
+			saveTestId = "--moments-creation-button-musiceditor-save",
+			onBack = p1.onBack,
+			onSave = p1.onDone
+		}),
+		DockedPanel = ReactModule.createElement(View, {
+			tag = "col align-x-center align-y-top gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y radius-large bg-surface-0",
+			onAbsoluteSizeChanged = OnAbsoluteSizeChanged,
 			padding = {
-				top = UDim.new(0, UseTokensResult.Padding.Small),
+				top = UDim.new(0, UseTokensResult.Padding.XLarge),
 				bottom = UDim.new(0, (math.max(UseDeviceInsetsResult.bottom, UseTokensResult.Padding.Small))),
-				left = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.Large))),
-				right = UDim.new(0, (math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.Large)))
+				left = UDim.new(0, UseDeviceInsetsResult.left),
+				right = UDim.new(0, UseDeviceInsetsResult.right)
 			}
 		}, {
-			Nav = ReactModule.createElement(View, {
-				LayoutOrder = 1,
-				tag = "row flex-x-between align-x-center align-y-center gap-small size-full-0 auto-y"
-			}, {
-				BackButton = ReactModule.createElement(Button, {
-					ZIndex = 6,
-					LayoutOrder = 1,
-					fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
-					text = UseCreationFlowStringsModuleResult.GeneralCtaBack,
-					variant = FoundationModule.Enums.ButtonVariant.Text,
-					onActivated = p1.onBack,
-					size = FoundationModule.Enums.InputSize.Medium
-				}),
-				DoneButton = ReactModule.createElement(Button, {
-					ZIndex = 6,
-					LayoutOrder = 2,
-					fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
-					text = UseCreationFlowStringsModuleResult.GeneralCtaDone,
-					variant = FoundationModule.Enums.ButtonVariant.Text,
-					onActivated = p1.onDone,
-					size = FoundationModule.Enums.InputSize.Medium
-				})
-			}),
 			SegmentSelector = Element,
 			MusicPreviewItemWrapper = Element1
 		})
-	end
+	}) else ReactModule.createElement(View, {
+		tag = "col align-x-center align-y-top gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y radius-medium bg-surface-100",
+		ZIndex = 5,
+		padding = {
+			top = UDim.new(0, UseTokensResult.Padding.Small),
+			bottom = UDim.new(0, (math.max(UseDeviceInsetsResult.bottom, UseTokensResult.Padding.Small))),
+			left = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.Large))),
+			right = UDim.new(0, (math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.Large)))
+		}
+	}, {
+		Nav = ReactModule.createElement(View, {
+			LayoutOrder = 1,
+			tag = "row flex-x-between align-x-center align-y-center gap-small size-full-0 auto-y"
+		}, {
+			BackButton = ReactModule.createElement(Button, {
+				ZIndex = 6,
+				LayoutOrder = 1,
+				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
+				text = UseCreationFlowStringsModuleResult.GeneralCtaBack,
+				variant = FoundationModule.Enums.ButtonVariant.Text,
+				onActivated = p1.onBack,
+				size = FoundationModule.Enums.InputSize.Medium
+			}),
+			DoneButton = ReactModule.createElement(Button, {
+				ZIndex = 6,
+				LayoutOrder = 2,
+				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
+				text = UseCreationFlowStringsModuleResult.GeneralCtaDone,
+				variant = FoundationModule.Enums.ButtonVariant.Text,
+				onActivated = p1.onDone,
+				size = FoundationModule.Enums.InputSize.Medium
+			})
+		}),
+		SegmentSelector = Element,
+		MusicPreviewItemWrapper = Element1
+	})
 end

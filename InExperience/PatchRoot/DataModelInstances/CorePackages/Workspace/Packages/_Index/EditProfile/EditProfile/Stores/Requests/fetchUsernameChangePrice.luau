@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local HttpModule = require(Parent.Http)
 local HttpRequestModule = require(Parent.HttpRequest)

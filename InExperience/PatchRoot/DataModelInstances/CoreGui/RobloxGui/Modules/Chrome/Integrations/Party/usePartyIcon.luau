@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local CrossExperienceVoiceModule = require(CorePackages.Workspace.Packages.CrossExperienceVoice)
-local RoactUtilsModule = require(CorePackages.Workspace.Packages.RoactUtils)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local GetColorFromUserIdModule = require(CorePackages.Workspace.Packages.SquadsCore.getColorFromUserId)
 local UseLastActiveParticipantFunction = CrossExperienceVoiceModule.Hooks.useLastActiveParticipant
 local UseSequentialAnimationFunction = CrossExperienceVoiceModule.Hooks.useSequentialAnimation
-local UsePreviousFunction = RoactUtilsModule.Hooks.usePrevious
+local UsePreviousFunction = require(CorePackages.Workspace.Packages.RoactUtils).Hooks.usePrevious
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(CorePackages.Workspace.Packages.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local PartyVoiceTopbarActivityIndicatorAnimationMs = game:DefineFastInt("PartyVoiceTopbarActivityIndicatorAnimationMs", 50)
 local PartyVoiceTopbarActivityIndicatorDebounceMs = game:DefineFastInt("PartyVoiceTopbarActivityIndicatorDebounceMs", 50)
@@ -105,6 +101,8 @@ function usePartyIcon(p1, p2, p3)
 					-- upvalues: UseResult (upval), UserId (upval)
 					UseResult(UserId)
 				end)
+				
+				return
 			else
 				UseResult(UserId)
 			end

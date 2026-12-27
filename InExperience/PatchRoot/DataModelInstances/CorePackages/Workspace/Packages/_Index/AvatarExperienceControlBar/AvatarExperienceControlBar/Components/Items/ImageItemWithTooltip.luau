@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
+﻿local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
 local Parent = AvatarExperienceControlBar.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -30,9 +27,5 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 		ref = Ref
 	}))
 	
-	if Frame.toolTipConfig.compact and UseRegistryEntryResult then
-		return ReactModule.createElement(FoundationModule.OverlayProvider, { gui = UseRegistryEntryResult, children = Element })
-	else
-		return Element
-	end
+	return if Frame.toolTipConfig.compact and UseRegistryEntryResult then ReactModule.createElement(FoundationModule.OverlayProvider, { gui = UseRegistryEntryResult, children = Element }) else Element
 end)

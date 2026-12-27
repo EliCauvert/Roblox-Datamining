@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local Parent = script:FindFirstAncestor("ErrorReporters").Parent
+﻿local Parent = script:FindFirstAncestor("ErrorReporters").Parent
 local CryoModule = require(Parent.Cryo)
 local TModule = require(Parent.t)
 local _ = require(Parent.SentrySdk)
@@ -16,9 +13,9 @@ local OptionalResult1 = TModule.optional(TModule.map(TModule.string, function(p1
 			return TModule.some(TModule.string, TModule.number, TModule.boolean)(List), nil
 		end
 		local CheckTypeRecursiveResult2 = nil
-		for i, Value in pairs(List) do
+		for i, value in pairs(List) do
 			local CheckTypeRecursiveResult
-			CheckTypeRecursiveResult, CheckTypeRecursiveResult2 = checkTypeRecursive(Value)
+			CheckTypeRecursiveResult, CheckTypeRecursiveResult2 = checkTypeRecursive(value)
 			
 			if not CheckTypeRecursiveResult then
 				return false, string.format("error when checking key: %s - %s", i, CheckTypeRecursiveResult2 or "unknown error")
@@ -32,7 +29,7 @@ local OptionalResult1 = TModule.optional(TModule.map(TModule.string, function(p1
 	return CheckTypeRecursiveResult, CheckTypeRecursiveResult2
 end))
 local OptionalResult2 = TModule.optional(TModule.map(TModule.string, (TModule.map(TModule.string, TModule.some(TModule.string, TModule.number, TModule.boolean)))))
-local InterfaceResult = TModule.interface({
+local OptionalResult3 = TModule.optional(TModule.array((TModule.interface({
 	type = TModule.optional(TModule.string),
 	category = TModule.optional(TModule.string),
 	message = TModule.optional(TModule.string),
@@ -40,27 +37,24 @@ local InterfaceResult = TModule.interface({
 	level = TModule.optional(TModule.string),
 	timestamp = TModule.optional(TModule.number),
 	origin = TModule.optional(TModule.string)
-})
-local OptionalResult3 = TModule.optional(TModule.array(InterfaceResult))
-local StrictInterfaceResult = TModule.strictInterface({
-	guessed_frame = TModule.optional(TModule.boolean),
-	funcName = TModule.optional(TModule.string),
-	address = TModule.optional(TModule.string),
-	line = TModule.optional(TModule.string),
-	column = TModule.optional(TModule.string),
-	sourceCode = TModule.optional(TModule.string),
-	library = TModule.optional(TModule.string),
-	debug_identifier = TModule.optional(TModule.string),
-	faulted = TModule.optional(TModule.boolean),
-	registers = TModule.optional(TModule.map(TModule.string, TModule.some(TModule.string, TModule.number)))
-})
-local StrictInterfaceResult1 = TModule.strictInterface({
-	name = TModule.optional(TModule.string),
-	fault = TModule.optional(TModule.boolean),
-	stack = TModule.optional(TModule.array(StrictInterfaceResult))
-})
+}))))
 local IntersectionResult = TModule.intersection(TModule.strictInterface({
-	threads = TModule.map(TModule.string, StrictInterfaceResult1),
+	threads = TModule.map(TModule.string, (TModule.strictInterface({
+		name = TModule.optional(TModule.string),
+		fault = TModule.optional(TModule.boolean),
+		stack = TModule.optional(TModule.array((TModule.strictInterface({
+			guessed_frame = TModule.optional(TModule.boolean),
+			funcName = TModule.optional(TModule.string),
+			address = TModule.optional(TModule.string),
+			line = TModule.optional(TModule.string),
+			column = TModule.optional(TModule.string),
+			sourceCode = TModule.optional(TModule.string),
+			library = TModule.optional(TModule.string),
+			debug_identifier = TModule.optional(TModule.string),
+			faulted = TModule.optional(TModule.boolean),
+			registers = TModule.optional(TModule.map(TModule.string, TModule.some(TModule.string, TModule.number)))
+		}))))
+	}))),
 	message = TModule.optional(TModule.string),
 	level = TModule.optional(TModule.string),
 	attributes = OptionalResult,
@@ -70,46 +64,50 @@ local IntersectionResult = TModule.intersection(TModule.strictInterface({
 	breadcrumbs = OptionalResult3,
 	timestamp = TModule.optional(TModule.number)
 }))
-local Module = {
+local ErrorReportModule = {
 	IAttributes = OptionalResult,
 	IAnnotations = OptionalResult1,
 	ICustomMetadata = OptionalResult2,
 	IBreadcrumbs = OptionalResult3
 }
-Module.__index = Module
+ErrorReportModule.__index = ErrorReportModule
 
-function Module.validate(p2)
+function ErrorReportModule.validate(p2)
 	-- upvalues: IntersectionResult (copy)
 	return IntersectionResult(p2)
 end
 
-function Module.new()
-	-- upvalues: Module (copy)
-	local Config = {
+function ErrorReportModule.new()
+	-- upvalues: ErrorReportModule (copy)
+	local config = {
 		threads = {},
 		attributes = {},
 		annotations = {},
 		customMetadata = {},
 		breadcrumbs = {}
 	}
-	setmetatable(Config, Module)
+	setmetatable(config, ErrorReportModule)
 	
-	return Config
+	return config
 end
 
-function Module:addAttributes(p2)
+function ErrorReportModule:addAttributes(p2)
 	-- upvalues: CryoModule (copy)
 	if type(p2) == "table" then
 		self.attributes = CryoModule.Dictionary.join(self.attributes, p2)
+		
+		return
 	else
 		warn("Cannot add attributes of type: ", (type(p2)))
 	end
 end
 
-function Module:addAnnotations(Annotations)
+function ErrorReportModule:addAnnotations(Annotations)
 	-- upvalues: CryoModule (copy)
 	if type(Annotations) == "table" then
 		self.annotations = CryoModule.Dictionary.join(self.annotations, Annotations)
+		
+		return
 	else
 		warn("Cannot add annotations of type: ", (type(Annotations)))
 	end
@@ -119,19 +117,19 @@ local function sanitizeCustomMetadataGroup(List)
 	if type(List) ~= "table" then
 		return nil
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		local ValueType = type(Value)
+	for i, value in pairs(List) do
+		local ValueType = type(value)
 		
 		if ValueType == "string" or ValueType == "number" or ValueType == "boolean" then
-			T[i] = Value
+			t[i] = value
 		end
 	end
-	return if next(T) == nil then nil else T
+	return if next(t) == nil then nil else t
 end
 
-function Module:addCustomMetadata(List)
+function ErrorReportModule:addCustomMetadata(List)
 	-- upvalues: sanitizeCustomMetadataGroup (copy), CryoModule (copy)
 	if type(List) ~= "table" then
 		warn("Cannot add custom metadata of type: ", (type(List)))
@@ -140,8 +138,8 @@ function Module:addCustomMetadata(List)
 	end
 	local CustomMetadata = self.customMetadata
 	
-	for i, Value in pairs(List) do
-		local SanitizeCustomMetadataGroupResult = sanitizeCustomMetadataGroup(Value)
+	for i, value in pairs(List) do
+		local SanitizeCustomMetadataGroupResult = sanitizeCustomMetadataGroup(value)
 		
 		if SanitizeCustomMetadataGroupResult ~= nil then
 			local CustomMeta = CustomMetadata[i]
@@ -156,7 +154,7 @@ function Module:addCustomMetadata(List)
 	self.customMetadata = CustomMetadata
 end
 
-function Module:addBreadcrumb(p2)
+function ErrorReportModule:addBreadcrumb(p2)
 	if type(p2) == "table" then
 		table.insert(self.breadcrumbs, {
 			type = p2.type or "default",
@@ -167,48 +165,50 @@ function Module:addBreadcrumb(p2)
 			origin = p2.origin,
 			timestamp = p2.timestamp or os.time()
 		})
+		
+		return
 	else
 		warn("Cannot add breadcrumb of type: ", (type(p2)))
 	end
 end
 
-function Module:addBreadcrumbs(List)
+function ErrorReportModule:addBreadcrumbs(List)
 	if type(List) ~= "table" then
 		warn("Cannot add breadcrumbs of type: ", (type(List)))
 		
 		return
 	end
-	for _, Value in ipairs(List) do
-		self:addBreadcrumb(Value)
+	for _, value in ipairs(List) do
+		self:addBreadcrumb(value)
 	end
 end
 
-function Module.fromMessageAndStack(Message, Stack, Level)
-	-- upvalues: Module (copy), ConstantsModule (copy), ProcessErrorStackModule (copy)
-	local NewModule = Module.new()
-	NewModule.message = Message
-	NewModule.level = Level or ConstantsModule.DEFAULT_ERROR_LEVEL
+function ErrorReportModule.fromMessageAndStack(Message, Stack, Level)
+	-- upvalues: ErrorReportModule (copy), ConstantsModule (copy), ProcessErrorStackModule (copy)
+	local NewErrorReport = ErrorReportModule.new()
+	NewErrorReport.message = Message
+	NewErrorReport.level = Level or ConstantsModule.DEFAULT_ERROR_LEVEL
 	local ProcessErrorStackModuleResult, ProcessErrorStackModuleResult2 = ProcessErrorStackModule(Stack)
 	
-	for _, Value in ProcessErrorStackModuleResult do
-		if Value.sourceCode and ProcessErrorStackModuleResult2[Value.sourceCode] then
-			Value.sourceCode = ProcessErrorStackModuleResult2[Value.sourceCode].path
+	for _, value in ProcessErrorStackModuleResult do
+		if value.sourceCode and ProcessErrorStackModuleResult2[value.sourceCode] then
+			value.sourceCode = ProcessErrorStackModuleResult2[value.sourceCode].path
 		end
 	end
-	NewModule.threads = {
+	NewErrorReport.threads = {
 		main = { name = "main", stack = ProcessErrorStackModuleResult }
 	}
 	
-	return NewModule
+	return NewErrorReport
 end
 
-function Module:fromDetails()
-	-- upvalues: Module (copy), ConstantsModule (copy)
+function ErrorReportModule:fromDetails()
+	-- upvalues: ErrorReportModule (copy), ConstantsModule (copy)
 	local FromMessageAndStackResult = nil
 	if self.stack then
-		FromMessageAndStackResult = Module.fromMessageAndStack(self.message, self.stack, self.level)
+		FromMessageAndStackResult = ErrorReportModule.fromMessageAndStack(self.message, self.stack, self.level)
 	else
-		FromMessageAndStackResult = Module.new()
+		FromMessageAndStackResult = ErrorReportModule.new()
 		FromMessageAndStackResult.message = self.message
 		FromMessageAndStackResult.level = self.level or ConstantsModule.DEFAULT_ERROR_LEVEL
 	end
@@ -218,4 +218,4 @@ function Module:fromDetails()
 	return FromMessageAndStackResult
 end
 
-return Module
+return ErrorReportModule

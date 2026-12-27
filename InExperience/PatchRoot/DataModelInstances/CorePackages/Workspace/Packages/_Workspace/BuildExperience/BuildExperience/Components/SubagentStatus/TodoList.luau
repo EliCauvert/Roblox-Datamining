@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -13,16 +10,12 @@ local SubagentTaskStatus = CreatorAgentChatModule.SubagentTaskStatus
 
 local function createTrailingIndicator(p1, TestId)
 	-- upvalues: SubagentTaskStatus (copy), ReactModule (copy), View (copy), LoadingIndicatorModule (copy)
-	if p1.status == nil or p1.status == SubagentTaskStatus.Pending then
-		return nil
-	else
-		return ReactModule.createElement(View, { tag = "auto-xy" }, {
-			Indicator = ReactModule.createElement(LoadingIndicatorModule, {
-				status = p1.status,
-				testId = `{TestId}-loading-indicator`
-			})
+	return if p1.status == nil or p1.status == SubagentTaskStatus.Pending then nil else ReactModule.createElement(View, { tag = "auto-xy" }, {
+		Indicator = ReactModule.createElement(LoadingIndicatorModule, {
+			status = p1.status,
+			testId = `{TestId}-loading-indicator`
 		})
-	end
+	})
 end
 
 return ReactModule.memo(function(p1)
@@ -30,14 +23,14 @@ return ReactModule.memo(function(p1)
 	local TestId = p1.testId or "subagent-status-list"
 	local Elements = {}
 	
-	for LayoutOrder, Item in p1.items do
-		local TestId1 = Item.testId or `{TestId}-item-{LayoutOrder}`
+	for LayoutOrder, item in p1.items do
+		local TestId1 = item.testId or `{TestId}-item-{LayoutOrder}`
 		Elements[`Item{LayoutOrder}`] = ReactModule.createElement(List.Item, {
 			LayoutOrder = LayoutOrder,
-			description = Item.description,
+			description = item.description,
 			testId = TestId1,
-			title = Item.title,
-			trailing = createTrailingIndicator(Item, TestId1)
+			title = item.title,
+			trailing = createTrailingIndicator(item, TestId1)
 		})
 	end
 	return ReactModule.createElement(List.Root, {

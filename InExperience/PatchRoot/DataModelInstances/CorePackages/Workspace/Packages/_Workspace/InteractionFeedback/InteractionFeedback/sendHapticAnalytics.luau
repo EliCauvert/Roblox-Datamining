@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Parent = script:FindFirstAncestor("InteractionFeedback").Parent
 local TModule = require(Parent.t)
@@ -23,7 +20,7 @@ return function(CustomFields, EventContext)
 	if not InterfaceResultResult then
 		DiscoveryEventErrorLogger.reportError("HapticTriggerAttemptInvalidInterface", InterfaceResultResult2)
 	end
-	local Data = {
+	local config = {
 		eventName = "hapticTriggerAttempt",
 		description = "User has taken an action that may have triggered haptic feedback",
 		backends = { "EventIngest" },
@@ -37,7 +34,7 @@ return function(CustomFields, EventContext)
 	local HapticStrength: number = UserGameSettings.HapticStrength
 	CustomFields.hapticEnabledByUser = HapticStrength > 0
 	CustomFields.hapticStrength = HapticStrength
-	TelemetryService:LogEvent(Data, {
+	TelemetryService:LogEvent(config, {
 		eventContext = EventContext,
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields

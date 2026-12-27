@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
+﻿local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
 local Parent = OnPlatformSurveys.Parent
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
@@ -16,7 +13,7 @@ local PhaseModule = require(OnPlatformSurveys.Enums.Phase)
 local InlineSurveyReducerModule = require(OnPlatformSurveys.Hooks.inlineSurveyReducer)
 local _ = require(OnPlatformSurveys.Types.InlineSurveyTypes)
 
-local function releaseKeyboardFocus() --[[ Line: 46 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: UserInputService (copy)
 	local FocusedTextBox = UserInputService:GetFocusedTextBox()
 	
@@ -26,7 +23,7 @@ local function releaseKeyboardFocus() --[[ Line: 46 | Recovered 2 calls inlined 
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), InlineSurveyReducerModule (copy), InlineSurveyApiModule (copy), InlineSurveyHelpersModule (copy), FFlagInlineSurveyBranching (copy), HttpService (copy), FFlagInlineSurveyEnhancements (copy), UserInputService (copy), PhaseModule (copy), FFlagInlineSurveyPartialResponse (copy), releaseKeyboardFocus (copy)
+	-- upvalues: ReactModule (copy), InlineSurveyReducerModule (copy), InlineSurveyApiModule (copy), InlineSurveyHelpersModule (copy), FFlagInlineSurveyBranching (copy), HttpService (copy), FFlagInlineSurveyEnhancements (copy), UserInputService (copy), PhaseModule (copy), FFlagInlineSurveyPartialResponse (copy)
 	local NetworkImpl = p1.networkImpl
 	local EventType = p1.eventType
 	local UseReducerResult, UseReducerResult2 = ReactModule.useReducer(InlineSurveyReducerModule.reducer, p1.hasInvite == true, InlineSurveyReducerModule.getInitialState)
@@ -52,12 +49,16 @@ return function(p1)
 			-- upvalues: UseRefResult (upval), NewCurrent (copy), UseReducerResult2 (upval)
 			if UseRefResult.current == NewCurrent then
 				UseReducerResult2({ type = "questionsReceived", response = Result })
+				
+				return
 			end
 		end):catch(function(Err)
 			-- upvalues: UseRefResult (upval), NewCurrent (copy), UseReducerResult2 (upval)
 			if UseRefResult.current == NewCurrent then
 				warn("Inline survey fetch failed:", Err)
 				UseReducerResult2({ type = "fetchFailed" })
+				
+				return
 			end
 		end)
 	end, { NetworkImpl, EventType })
@@ -79,6 +80,8 @@ return function(p1)
 		
 		if #SubmitPayload.answers == 0 then
 			UseReducerResult2({ type = "submitSucceeded" })
+			
+			return
 		else
 			local NewCurrent = UseRefResult.current + 1
 			UseRefResult.current = NewCurrent
@@ -89,6 +92,8 @@ return function(p1)
 				if UseRefResult.current == NewCurrent then
 					UseRefResult1.current = false
 					UseReducerResult2({ type = "submitSucceeded" })
+					
+					return
 				end
 			end):catch(function(Err)
 				-- upvalues: UseRefResult (upval), NewCurrent (copy), UseRefResult1 (upval), UseReducerResult2 (upval)
@@ -96,12 +101,14 @@ return function(p1)
 					UseRefResult1.current = false
 					warn("Inline survey submit failed:", Err)
 					UseReducerResult2({ type = "submitFailed" })
+					
+					return
 				end
 			end)
 		end
 	end, { NetworkImpl })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult2 (copy), UseRefResult1 (copy), FFlagInlineSurveyEnhancements (upval), UseResult1 (copy), InlineSurveyHelpersModule (upval), UserInputService (upval), UseReducerResult2 (copy), releaseKeyboardFocus (upval)
+		-- upvalues: UseRefResult2 (copy), UseRefResult1 (copy), FFlagInlineSurveyEnhancements (upval), UseResult1 (copy), InlineSurveyHelpersModule (upval), UserInputService (upval), UseReducerResult2 (copy)
 		local Current = UseRefResult2.current
 		
 		if Current.questions[Current.index] == nil or UseRefResult1.current then return end
@@ -111,9 +118,15 @@ return function(p1)
 			return
 		end
 		if not InlineSurveyHelpersModule.canAdvance(Current.questions, Current.index, Current.answersByQuestionId, Current.answer) then return end
-		releaseKeyboardFocus()
+		local FocusedTextBox = UserInputService:GetFocusedTextBox()
+		
+		if FocusedTextBox ~= nil then
+			FocusedTextBox:ReleaseFocus()
+		end
 		if InlineSurveyHelpersModule.isLastQuestion(Current.questions, Current.index, Current.answer) then
 			UseResult1()
+			
+			return
 		else
 			UseReducerResult2({ type = "next" })
 		end
@@ -122,6 +135,8 @@ return function(p1)
 		-- upvalues: UseRefResult2 (copy), UseResult1 (copy), UseResult (copy)
 		if UseRefResult2.current.errorType == "submit" then
 			UseResult1()
+			
+			return
 		else
 			UseResult()
 		end
@@ -137,19 +152,24 @@ return function(p1)
 		local SurveyId = Current.surveyId
 		
 		if SurveyId == nil or Current.phase == PhaseModule.Completed then return end
-		local IdempotencyKey = Current.idempotencyKey or HttpService:GenerateGUID(false)
-		local SubmitPayload = InlineSurveyHelpersModule.buildSubmitPayload(SurveyId, Current.questions, Current.answersByQuestionId, IdempotencyKey, { finished = false })
+		local SubmitPayload = InlineSurveyHelpersModule.buildSubmitPayload(SurveyId, Current.questions, Current.answersByQuestionId, Current.idempotencyKey or HttpService:GenerateGUID(false), { finished = false })
 		
 		if #SubmitPayload.answers ~= 0 then
 			InlineSurveyApiModule.submitSurveyResponse(NetworkImpl, SubmitPayload):catch(function(Err)
 				warn("Inline survey partial submit failed:", Err)
 			end)
+			
+			return
 		end
 	end, { NetworkImpl })
 	local UseResult6 = ReactModule.useCallback(function()
-		-- upvalues: FFlagInlineSurveyEnhancements (upval), UserInputService (upval), FFlagInlineSurveyPartialResponse (upval), UseResult5 (copy), UseRefResult (copy), UseRefResult1 (copy), UseReducerResult2 (copy), releaseKeyboardFocus (upval)
+		-- upvalues: FFlagInlineSurveyEnhancements (upval), UserInputService (upval), FFlagInlineSurveyPartialResponse (upval), UseResult5 (copy), UseRefResult (copy), UseRefResult1 (copy), UseReducerResult2 (copy)
 		if FFlagInlineSurveyEnhancements then
-			releaseKeyboardFocus()
+			local FocusedTextBox = UserInputService:GetFocusedTextBox()
+			
+			if FocusedTextBox ~= nil then
+				FocusedTextBox:ReleaseFocus()
+			end
 		end
 		if FFlagInlineSurveyPartialResponse then
 			UseResult5()

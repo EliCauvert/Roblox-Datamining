@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -57,8 +54,6 @@ end
 
 return function(p1)
 	-- upvalues: useTopSnapPointReporter (copy), UseComposedRefFunction (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), sizeContentForList (copy), sizeContentToFit (copy), FFlagMomentsCommentsSheetFocusNavigationModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), SheetShimModule (copy), DialogSize (copy), CommentsSheetSnapPointsModule (copy), Sheet (copy), Text (copy), View (copy), CommentsPanelBodyContainerModule (copy), CommentsComposerContainerModule (copy)
-	local UseComposedRefResult = UseComposedRefFunction(UseComposedRefFunction(p1.scrollingFrameRef, (useTopSnapPointReporter(p1.onSnapPointChanged))), if FFlagMomentsCommentsAttachSheetScrollerModule then p1.onScrollingFrameChanged elseif p1.isListDisplayed then sizeContentForList else sizeContentToFit)
-	
 	return ReactModule.createElement(SheetShimModule.Root, {
 		hideBackdrop = true,
 		testId = "moments-comments-sheet",
@@ -80,7 +75,7 @@ return function(p1)
 			})
 		}),
 		Content = ReactModule.createElement(Sheet.Content, {
-			scrollingFrameRef = UseComposedRefResult,
+			scrollingFrameRef = UseComposedRefFunction(UseComposedRefFunction(p1.scrollingFrameRef, (useTopSnapPointReporter(p1.onSnapPointChanged))), if FFlagMomentsCommentsAttachSheetScrollerModule then p1.onScrollingFrameChanged elseif p1.isListDisplayed then sizeContentForList else sizeContentToFit),
 			isContentFullBleed = if FFlagMomentsCommentsAttachSheetScrollerModule then p1.isListDisplayed else nil
 		}, {
 			ContentSlot = ReactModule.createElement(View, {

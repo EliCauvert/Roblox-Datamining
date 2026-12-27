@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local ReactModule = require(script:FindFirstAncestor("ExpChat").Parent.React)
 
 return {
@@ -21,20 +18,20 @@ return {
 			local Connection = TestHeartbeat:Connect(function(p2)
 				-- upvalues: v1 (ref), IntervalSec (upval), UseRefResult (upval), UseRefResult1 (upval)
 				local v2 = v1 + p2
-				local A = nil
 				local v3 = nil
+				local v4 = nil
 				
 				if IntervalSec <= 0 then
-					A = 0
-					v3 = v2
+					v3 = 0
+					v4 = v2
 				else
-					local FlooredIntervalSec = math.floor(v2 / IntervalSec)
-					A = FlooredIntervalSec
-					v3 = v2 - FlooredIntervalSec * IntervalSec
+					local Floored = math.floor(v2 / IntervalSec)
+					v3 = Floored
+					v4 = v2 - Floored * IntervalSec
 				end
-				v1 = v3
+				v1 = v4
 				
-				for _ = 1, A do
+				for _ = 1, v3 do
 					UseRefResult.current()
 				end
 				UseRefResult1.current(if IntervalSec > 0 then v1 / IntervalSec else 0)

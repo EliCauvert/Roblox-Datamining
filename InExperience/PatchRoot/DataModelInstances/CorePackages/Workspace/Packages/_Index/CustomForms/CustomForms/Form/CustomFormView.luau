@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local Parent = script:FindFirstAncestor("CustomForms").Parent
+﻿local Parent = script:FindFirstAncestor("CustomForms").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local CustomFormResultBarModule = require(script.Parent.CustomFormResultBar)
@@ -23,60 +20,56 @@ end
 
 local function renderOption(p1, p2, p3, LayoutOrder)
 	-- upvalues: ReactModule (copy), CustomFormResultBarModule (copy), FoundationModule (copy)
-	if p3.result then
-		return ReactModule.createElement(CustomFormResultBarModule, {
+	return if p3.result then ReactModule.createElement(CustomFormResultBarModule, {
+		label = p3.label,
+		percentage = p3.result.percentage,
+		isSelected = p3.isChosen,
+		viewerUserId = p1.viewerUserId,
+		layoutOrder = LayoutOrder,
+		testId = `{p3.testId}--result`
+	}) else ReactModule.createElement(FoundationModule.View, {
+		LayoutOrder = LayoutOrder,
+		Size = if p2.rowWidth then UDim2.fromOffset(p2.rowWidth, 0) else nil,
+		onActivated = if p1.isEditable then p3.onActivated else nil,
+		tag = {
+			["row align-y-center auto-y padding-x-medium padding-y-medium"] = true,
+			["size-full-0"] = not (p2.rowWidth ~= nil),
+			["stroke-standard radius-medium"] = true,
+			["stroke-emphasis"] = p3.isChosen,
+			["stroke-default"] = not p3.isChosen
+		},
+		testId = p3.testId
+	}, {
+		Input = if p2.fieldType == "Radio" then ReactModule.createElement(FoundationModule.RadioGroup.Item, {
+			LayoutOrder = 1,
+			value = p3.optionId,
 			label = p3.label,
-			percentage = p3.result.percentage,
-			isSelected = p3.isChosen,
-			viewerUserId = p1.viewerUserId,
-			layoutOrder = LayoutOrder,
-			testId = `{p3.testId}--result`
+			isDisabled = not p1.isEditable
+		}) else ReactModule.createElement(FoundationModule.Checkbox, {
+			Selectable = false,
+			LayoutOrder = 1,
+			label = p3.label,
+			isChecked = p3.isChosen,
+			isDisabled = not p1.isEditable,
+			onActivated = p3.onActivated,
+			testId = `{p3.testId}--input`
 		})
-	else
-		return ReactModule.createElement(FoundationModule.View, {
-			LayoutOrder = LayoutOrder,
-			Size = if p2.rowWidth then UDim2.fromOffset(p2.rowWidth, 0) else nil,
-			onActivated = if p1.isEditable then p3.onActivated else nil,
-			tag = {
-				["row align-y-center auto-y padding-x-medium padding-y-medium"] = true,
-				["size-full-0"] = not (p2.rowWidth ~= nil),
-				["stroke-standard radius-medium"] = true,
-				["stroke-emphasis"] = p3.isChosen,
-				["stroke-default"] = not p3.isChosen
-			},
-			testId = p3.testId
-		}, {
-			Input = if p2.fieldType == "Radio" then ReactModule.createElement(FoundationModule.RadioGroup.Item, {
-				LayoutOrder = 1,
-				value = p3.optionId,
-				label = p3.label,
-				isDisabled = not p1.isEditable
-			}) else ReactModule.createElement(FoundationModule.Checkbox, {
-				Selectable = false,
-				LayoutOrder = 1,
-				label = p3.label,
-				isChecked = p3.isChosen,
-				isDisabled = not p1.isEditable,
-				onActivated = p3.onActivated,
-				testId = `{p3.testId}--input`
-			})
-		})
-	end
+	})
 end
 
 local function renderField(p1, p2, LayoutOrder)
 	-- upvalues: renderOption (copy), text (copy), ReactModule (copy), FoundationModule (copy)
-	local T = {}
+	local t = {}
 	
-	for i, Option in p2.options do
-		T[Option.optionId] = renderOption(p1, p2, Option, i)
+	for i, option in p2.options do
+		t[option.optionId] = renderOption(p1, p2, option, i)
 	end
-	local T1 = {}
+	local t1 = {}
 	
-	for i1, Error in p2.errors do
-		T1[`Server{i1}`] = text(Error, i1, `{p2.testId}--error-{i1}`, true)
+	for i1, _error in p2.errors do
+		t1[`Server{i1}`] = text(_error, i1, `{p2.testId}--error-{i1}`, true)
 	end
-	T1.Required = text(p2.requiredMessage, 0, `{p2.testId}--required`, true)
+	t1.Required = text(p2.requiredMessage, 0, `{p2.testId}--required`, true)
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "col gap-small size-full-0 auto-y",
@@ -90,14 +83,14 @@ local function renderField(p1, p2, LayoutOrder)
 			value = p2.selectedRadio,
 			onValueChanged = p2.onRadioChanged,
 			testId = `{p2.testId}--radio`
-		}, T) else ReactModule.createElement(FoundationModule.View, {
+		}, t) else ReactModule.createElement(FoundationModule.View, {
 			LayoutOrder = 2,
 			tag = "col gap-small size-full-0 auto-y"
-		}, T),
-		Errors = if next(T1) then ReactModule.createElement(FoundationModule.View, {
+		}, t),
+		Errors = if next(t1) then ReactModule.createElement(FoundationModule.View, {
 			LayoutOrder = 3,
 			tag = "col gap-xsmall size-full-0 auto-y"
-		}, T1) else nil
+		}, t1) else nil
 	})
 end
 
@@ -106,30 +99,30 @@ return function(p3)
 	local TestId = p3.testId
 	local Elements = {}
 	
-	for LayoutOrder, Section in p3.sections do
-		local T = {}
+	for LayoutOrder, section in p3.sections do
+		local t = {}
 		
-		for i, Field in Section.fields do
-			T[Field.fieldId] = renderField(p3, Field, i)
+		for i, field in section.fields do
+			t[field.fieldId] = renderField(p3, field, i)
 		end
-		Elements[Section.id] = ReactModule.createElement(FoundationModule.View, {
+		Elements[section.id] = ReactModule.createElement(FoundationModule.View, {
 			tag = "col gap-large size-full-0 auto-y",
 			LayoutOrder = LayoutOrder,
-			testId = Section.testId
+			testId = section.testId
 		}, {
-			Header = text(Section.header, 1, `{Section.testId}--header`),
+			Header = text(section.header, 1, `{section.testId}--header`),
 			Fields = ReactModule.createElement(FoundationModule.View, {
 				LayoutOrder = 2,
 				tag = "col gap-large size-full-0 auto-y"
-			}, T)
+			}, t)
 		})
 	end
-	local T = {}
+	local t = {}
 	
-	for i1, FormError in p3.formErrors do
-		T[tostring(i1)] = text(FormError, i1, `{TestId}--error-{i1}`, true)
+	for i1, formError in p3.formErrors do
+		t[tostring(i1)] = text(formError, i1, `{TestId}--error-{i1}`, true)
 	end
-	T.Invalid = text(p3.failureMessage, 0, `{TestId}--error`, true)
+	t.Invalid = text(p3.failureMessage, 0, `{TestId}--error`, true)
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "col gap-large size-full-0 auto-y padding-large stroke-standard stroke-default radius-medium bg-surface-100",
@@ -156,10 +149,10 @@ return function(p3)
 			testId = `{TestId}--summary`
 		}) else nil,
 		DisabledMessage = text(p3.disabledMessage, 4, `{TestId}--disabled`),
-		Errors = if next(T) then ReactModule.createElement(FoundationModule.View, {
+		Errors = if next(t) then ReactModule.createElement(FoundationModule.View, {
 			LayoutOrder = 5,
 			tag = "col gap-small size-full-0 auto-y"
-		}, T) else nil,
+		}, t) else nil,
 		Submit = if p3.submitLabel and p3.submitLabel ~= "" then ReactModule.createElement(FoundationModule.Button, {
 			LayoutOrder = 6,
 			ref = p3.submitRef,

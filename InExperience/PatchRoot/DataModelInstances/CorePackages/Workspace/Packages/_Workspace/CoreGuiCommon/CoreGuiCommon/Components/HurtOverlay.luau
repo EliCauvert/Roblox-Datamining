@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local StarterGui = game:GetService("StarterGui")
+﻿local StarterGui = game:GetService("StarterGui")
 local CoreGuiCommon = script:FindFirstAncestor("CoreGuiCommon")
 local Parent = CoreGuiCommon.Parent
 local ConstantsModule = require(CoreGuiCommon.Constants)
@@ -17,7 +14,7 @@ local GetLocalHumanoidStore = require(CoreGuiCommon.Stores).GetLocalHumanoidStor
 local Image = FoundationModule.Image
 local _Color3 = Color3.fromRGB(187, 0, 4)
 local _Color3_1 = Color3.new(1, 1, 1)
-local Data = {
+local config = {
 	showOverlay = MotionModule.createState({
 		transparency = 0,
 		size = if FFlagUseNewHurtOverlayAnimation then nil else UDim2.fromScale(1.5, 1.5)
@@ -37,30 +34,32 @@ local Data = {
 }
 
 function HurtOverlay(p1)
-	-- upvalues: StarterGui (copy), MotionModule (copy), Data (copy), ReactModule (copy), SignalsReactModule (copy), GetLocalHumanoidStore (copy), SignalsModule (copy), ConstantsModule (copy), FFlagUseNewHurtOverlayImage (copy), _Color3 (copy), CachedPolicyServiceModule (copy), _Color3_1 (copy), Image (copy), FFlagUseNewHurtOverlayAnimation (copy)
+	-- upvalues: StarterGui (copy), MotionModule (copy), config (copy), ReactModule (copy), SignalsReactModule (copy), GetLocalHumanoidStore (copy), SignalsModule (copy), ConstantsModule (copy), FFlagUseNewHurtOverlayImage (copy), _Color3 (copy), CachedPolicyServiceModule (copy), _Color3_1 (copy), Image (copy), FFlagUseNewHurtOverlayAnimation (copy)
 	local MockStarterGui = p1.mockStarterGui or StarterGui
-	local UseMotionResult, UseMotionResult2 = MotionModule.useMotion(Data.hideOverlay)
+	local UseMotionResult, UseMotionResult2 = MotionModule.useMotion(config.hideOverlay)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(MockStarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health))
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetLocalHumanoidStore)
 	local UseRefResult = ReactModule.useRef(UseSignalStateResult.getHealthValue(false))
 	ReactModule.useEffect(function()
-		-- upvalues: SignalsModule (upval), UseSignalStateResult (copy), UseRefResult (copy), ConstantsModule (upval), UseMotionResult2 (copy), Data (upval), MockStarterGui (copy), UseStateResult2 (copy)
+		-- upvalues: SignalsModule (upval), UseSignalStateResult (copy), UseRefResult (copy), ConstantsModule (upval), UseMotionResult2 (copy), config (upval), MockStarterGui (copy), UseStateResult2 (copy)
 		local Effect = SignalsModule.createEffect(function(p2)
-			-- upvalues: UseSignalStateResult (upval), UseRefResult (upval), ConstantsModule (upval), UseMotionResult2 (upval), Data (upval)
+			-- upvalues: UseSignalStateResult (upval), UseRefResult (upval), ConstantsModule (upval), UseMotionResult2 (upval), config (upval)
 			local HealthValue = UseSignalStateResult.getHealthValue(p2)
 			local Current = UseRefResult.current
 			UseRefResult.current = HealthValue
 			
 			if not HealthValue.health or not HealthValue.maxHealth or not Current.health or HealthValue.isDead and Current.isDead then return end
-			if not ((Current.health - HealthValue.health) / HealthValue.maxHealth < ConstantsModule.HealthPercentForOverlay) then
-				UseMotionResult2(Data.showOverlay, {
+			if (Current.health - HealthValue.health) / HealthValue.maxHealth >= ConstantsModule.HealthPercentForOverlay then
+				UseMotionResult2(config.showOverlay, {
 					onAnimationComplete = function(Enabled)
-						-- upvalues: UseMotionResult2 (upval), Data (upval)
+						-- upvalues: UseMotionResult2 (upval), config (upval)
 						if Enabled == true then
-							UseMotionResult2(Data.hideOverlay)
+							UseMotionResult2(config.hideOverlay)
 						end
 					end
 				})
+				
+				return
 			end
 		end)
 		local CoreGuiChangedSignalConnection = MockStarterGui.CoreGuiChangedSignal:Connect(function(CoreGuiType, Enabled)

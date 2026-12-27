@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CanCreateMomentsModule = require(Parent.Utils.canCreateMoments)
 local ConstantsModule = require(Parent.Constants)
 local IsEligibleForMomentsModule = require(Parent.Utils.isEligibleForMoments)
@@ -19,6 +16,8 @@ return function(p1)
 					LogCaptureEndLayerExposureModule()
 				end
 			end)
+			
+			return
 		end
 	end
 end

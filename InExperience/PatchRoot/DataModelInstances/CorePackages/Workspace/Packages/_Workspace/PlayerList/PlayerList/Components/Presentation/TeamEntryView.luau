@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsModule = require(Parent1.Signals)
@@ -20,11 +17,11 @@ local GetContrastingContentStyleModule = require(Parent.Common.getContrastingCon
 local FFlagPlayerListContrastingTeamTextModule = require(Parent.Flags.FFlagPlayerListContrastingTeamText)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
-local RowFlexTag = ConstantsModule.ROW_FLEX_TAG
-local TeamLayoutMultiplier = ConstantsModule.TEAM_LAYOUT_MULTIPLIER
+local ROWFLEXTAG = ConstantsModule.ROW_FLEX_TAG
+local TEAMLAYOUTMULTIPLIER = ConstantsModule.TEAM_LAYOUT_MULTIPLIER
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagPlayerListLocalizeGameTextModule (copy), ReactModule (copy), GameTextTranslatorContextModule (copy), SignalsReactModule (copy), FFlagPlayerListContrastingTeamTextModule (copy), UsePreferencesFunction (copy), UsePreferredTransparencyBindingModule (copy), UseTokensFunction (copy), GetContrastingContentStyleModule (copy), SignalsModule (copy), TeamLayoutMultiplier (copy), Text (copy), View (copy), StatCellModule (copy), ConstantsModule (copy), RowFlexTag (copy)
+	-- upvalues: FFlagPlayerListLocalizeGameTextModule (copy), ReactModule (copy), GameTextTranslatorContextModule (copy), SignalsReactModule (copy), FFlagPlayerListContrastingTeamTextModule (copy), UsePreferencesFunction (copy), UsePreferredTransparencyBindingModule (copy), UseTokensFunction (copy), GetContrastingContentStyleModule (copy), SignalsModule (copy), TEAMLAYOUTMULTIPLIER (copy), Text (copy), View (copy), StatCellModule (copy), ConstantsModule (copy), ROWFLEXTAG (copy)
 	local UseContextResult = if FFlagPlayerListLocalizeGameTextModule then ReactModule.useContext(GameTextTranslatorContextModule) else nil
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(p1.name)
 	local UseMemoResult = if FFlagPlayerListLocalizeGameTextModule then ReactModule.useMemo(function()
@@ -54,13 +51,13 @@ return ReactModule.memo(function(p1)
 	}) else nil
 	local RowHeight = p1.rowHeight
 	local UseSignalBindingResult2 = SignalsReactModule.useSignalBinding((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), p1 (copy), TeamLayoutMultiplier (upval)
+		-- upvalues: SignalsModule (upval), p1 (copy), TEAMLAYOUTMULTIPLIER (upval)
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: p1 (upval), TeamLayoutMultiplier (upval)
-			return if p1.order then p1.order(p2) * TeamLayoutMultiplier else p1.layoutOrder or 0
+			-- upvalues: p1 (upval), TEAMLAYOUTMULTIPLIER (upval)
+			return if p1.order then p1.order(p2) * TEAMLAYOUTMULTIPLIER else p1.layoutOrder or 0
 		end)
 	end, { p1.order, p1.layoutOrder })))
-	local Data = {
+	local config = {
 		NameLabel = if FFlagPlayerListContrastingTeamTextModule then ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			tag = "fill size-0-full text-label-small text-align-x-left clip",
@@ -75,10 +72,10 @@ return ReactModule.memo(function(p1)
 	}
 	
 	if p1.statColumns then
-		for i, StatColumn in ipairs(p1.statColumns) do
-			Data[`TeamStat_{StatColumn.name}`] = ReactModule.createElement(StatCellModule, {
-				statName = StatColumn.name,
-				playerStat = if p1.teamStats then p1.teamStats.getData(StatColumn.name, false) else nil,
+		for i, statColumn in ipairs(p1.statColumns) do
+			config[`TeamStat_{statColumn.name}`] = ReactModule.createElement(StatCellModule, {
+				statName = statColumn.name,
+				playerStat = if p1.teamStats then p1.teamStats.getData(statColumn.name, false) else nil,
 				statWidth = p1.statWidth,
 				rowHeight = RowHeight,
 				layoutOrder = i + 1,
@@ -106,24 +103,20 @@ return ReactModule.memo(function(p1)
 		UsePreferredTransparencyBindingModuleResult
 	})
 	
-	if FFlagPlayerListContrastingTeamTextModule then
-		return ReactModule.createElement(View, {
-			testId = "team-entry-view",
-			Size = UDim2.new(1, 0, 0, RowHeight),
-			backgroundStyle = UseMemoResult2,
-			LayoutOrder = UseSignalBindingResult2,
-			selection = ConstantsModule.NOT_SELECTABLE,
-			tag = RowFlexTag
-		}, Data)
-	else
-		return ReactModule.createElement(View, {
-			testId = "team-entry-view",
-			Size = UDim2.new(1, 0, 0, RowHeight),
-			backgroundStyle = UseMemoResult2,
-			LayoutOrder = UseSignalBindingResult2,
-			selection = ConstantsModule.NOT_SELECTABLE
-		}, {
-			RowContent = ReactModule.createElement(View, { tag = `size-full {RowFlexTag}` }, Data)
-		})
-	end
+	return if FFlagPlayerListContrastingTeamTextModule then ReactModule.createElement(View, {
+		testId = "team-entry-view",
+		Size = UDim2.new(1, 0, 0, RowHeight),
+		backgroundStyle = UseMemoResult2,
+		LayoutOrder = UseSignalBindingResult2,
+		selection = ConstantsModule.NOT_SELECTABLE,
+		tag = ROWFLEXTAG
+	}, config) else ReactModule.createElement(View, {
+		testId = "team-entry-view",
+		Size = UDim2.new(1, 0, 0, RowHeight),
+		backgroundStyle = UseMemoResult2,
+		LayoutOrder = UseSignalBindingResult2,
+		selection = ConstantsModule.NOT_SELECTABLE
+	}, {
+		RowContent = ReactModule.createElement(View, { tag = `size-full {ROWFLEXTAG}` }, config)
+	})
 end)

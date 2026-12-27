@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local RoactRodux = InGameMenuDependenciesModule.RoactRodux
@@ -39,36 +36,32 @@ end)(function(Frame: Frame)
 	end
 	return WithCursorMigration(function(Callback)
 		-- upvalues: FFlagCoreUiMigrateUIBloxToFoundation (upval), Roact (upval), Image (upval), AssetsModule (upval), Frame (copy), CursorType (upval), ImageSetButton (upval)
-		if FFlagCoreUiMigrateUIBloxToFoundation then
-			return Roact.createElement(Image, {
-				Image = AssetsModule.Images.ReportIcon,
-				Size = UDim2.new(0, 36, 0, 36),
-				backgroundStyle = { Transparency = 1 },
-				imageStyle = { Transparency = 0, Color3 = Color3.fromRGB(255, 255, 255) },
-				LayoutOrder = Frame.LayoutOrder,
-				selection = {
-					Selectable = false,
-					SelectionImageObject = Callback(CursorType.RoundedRectNoInset)
-				},
-				onActivated = function()
-					-- upvalues: Frame (upval)
-					Frame.dispatchOpenReportDialog(Frame.userId, Frame.userName)
-				end
-			})
-		else
-			return Roact.createElement(ImageSetButton, {
+		return if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, {
+			Image = AssetsModule.Images.ReportIcon,
+			Size = UDim2.new(0, 36, 0, 36),
+			backgroundStyle = { Transparency = 1 },
+			imageStyle = { Transparency = 0, Color3 = Color3.fromRGB(255, 255, 255) },
+			LayoutOrder = Frame.LayoutOrder,
+			selection = {
 				Selectable = false,
-				Image = AssetsModule.Images.ReportIcon,
-				Size = UDim2.new(0, 36, 0, 36),
-				ImageColor3 = Color3.fromRGB(255, 255, 255),
-				BackgroundTransparency = 1,
-				LayoutOrder = Frame.LayoutOrder,
-				SelectionImageObject = Callback(CursorType.RoundedRectNoInset),
-				[Roact.Event.Activated] = function()
-					-- upvalues: Frame (upval)
-					Frame.dispatchOpenReportDialog(Frame.userId, Frame.userName)
-				end
-			})
-		end
+				SelectionImageObject = Callback(CursorType.RoundedRectNoInset)
+			},
+			onActivated = function()
+				-- upvalues: Frame (upval)
+				Frame.dispatchOpenReportDialog(Frame.userId, Frame.userName)
+			end
+		}) else Roact.createElement(ImageSetButton, {
+			Selectable = false,
+			Image = AssetsModule.Images.ReportIcon,
+			Size = UDim2.new(0, 36, 0, 36),
+			ImageColor3 = Color3.fromRGB(255, 255, 255),
+			BackgroundTransparency = 1,
+			LayoutOrder = Frame.LayoutOrder,
+			SelectionImageObject = Callback(CursorType.RoundedRectNoInset),
+			[Roact.Event.Activated] = function()
+				-- upvalues: Frame (upval)
+				Frame.dispatchOpenReportDialog(Frame.userId, Frame.userName)
+			end
+		})
 	end)
 end)

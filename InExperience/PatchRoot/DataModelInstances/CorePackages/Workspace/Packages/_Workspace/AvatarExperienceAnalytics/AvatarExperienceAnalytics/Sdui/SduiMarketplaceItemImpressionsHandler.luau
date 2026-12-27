@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Parent = AvatarExperienceAnalytics.Parent
 local AXUnifiedEventFilterModule = require(AvatarExperienceAnalytics.AXUnifiedEventFilter)
 local UnifiedEventLogEnumsModule = require(AvatarExperienceAnalytics.UnifiedEventLogEnums)
@@ -21,33 +18,33 @@ local SduiErrors = SduiCoreSystemModule.SduiErrors
 local SduiLogger = SduiCoreSystemModule.SduiLogger
 local FindAnalyticsFieldInAncestorsFunction = SduiCoreSystemModule.findAnalyticsFieldInAncestors
 local FindCollectionItemInstancesModule = require(script.Parent.findCollectionItemInstances)
-local T = {}
+local t = {}
 local MarketplaceUnifiedAction = UnifiedEventLogEnumsModule.MarketplaceUnifiedAction
 local MarketplaceUnifiedItemType = UnifiedEventLogEnumsModule.MarketplaceUnifiedItemType
 
-local function gridPosition(A: number, B: number)
-	if not B or B <= 0 then
-		return 1, A
+local function _(p1: number, p2: number)
+	if p2 and p2 > 0 then
+		return math.ceil(p1 / p2), (p1 - 1) % p2 + 1
 	else
-		return math.ceil(A / B), (A - 1) % B + 1
+		return 1, p1
 	end
 end
 
 return function(p1, List, p2, AnalyticsData, p3, p4): number
-	-- upvalues: T (copy), SduiLogger (copy), SduiErrors (copy), FindAnalyticsFieldInAncestorsFunction (copy), UnifiedLoggingSurface (copy), MarketplaceUnifiedItemType (copy), FFlagAppIaHomeCampaignSubTab (copy), AppPage (copy), DiscoveryTabCategory (copy), FindCollectionItemInstancesModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedEventLoggingUtilsModule (copy), MarketplaceUnifiedAction (copy), FFlagAXUnifiedEventCounters (copy), AXUnifiedEventFilterModule (copy), SendFunction (copy), SendUnifiedEventLogModule (copy)
-	if #List == 0 or #(p2 or T) == 0 then
+	-- upvalues: t (copy), SduiLogger (copy), SduiErrors (copy), FindAnalyticsFieldInAncestorsFunction (copy), UnifiedLoggingSurface (copy), MarketplaceUnifiedItemType (copy), FFlagAppIaHomeCampaignSubTab (copy), AppPage (copy), DiscoveryTabCategory (copy), FindCollectionItemInstancesModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedEventLoggingUtilsModule (copy), MarketplaceUnifiedAction (copy), FFlagAXUnifiedEventCounters (copy), AXUnifiedEventFilterModule (copy), SendFunction (copy), SendUnifiedEventLogModule (copy)
+	if #List == 0 or #(p2 or t) == 0 then
 		SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToLogMarketplaceItemImpressions, {
 			name = "SduiMarketplaceItemImpressionsHandler",
-			message = `No entries to log: impressionIndexes={#List}, itemAnalyticsDatas={#(p2 or T)}`
+			message = `No entries to log: impressionIndexes={#List}, itemAnalyticsDatas={#(p2 or t)}`
 		}, p1.appPage)
 		
 		return 0
 	end
-	local Data = { analyticsData = AnalyticsData }
-	local Surface = FindAnalyticsFieldInAncestorsFunction("surface", Data)
-	local ItemType = FindAnalyticsFieldInAncestorsFunction("itemType", Data)
-	local UniverseId = FindAnalyticsFieldInAncestorsFunction("universeId", Data)
-	local ItemsPerRow = FindAnalyticsFieldInAncestorsFunction("itemsPerRow", Data)
+	local config = { analyticsData = AnalyticsData }
+	local Surface = FindAnalyticsFieldInAncestorsFunction("surface", config)
+	local ItemType = FindAnalyticsFieldInAncestorsFunction("itemType", config)
+	local UniverseId = FindAnalyticsFieldInAncestorsFunction("universeId", config)
+	local ItemsPerRow = FindAnalyticsFieldInAncestorsFunction("itemsPerRow", config)
 	local Number = if UniverseId == nil then nil else tonumber(UniverseId)
 	local Number1 = if ItemsPerRow == nil then nil else tonumber(ItemsPerRow)
 	local UnifiedLoggingSurfaceEntry = if Surface == nil then nil else UnifiedLoggingSurface[Surface]
@@ -69,33 +66,33 @@ return function(p1, List, p2, AnalyticsData, p3, p4): number
 		
 		return 0
 	end
-	local Campaign = if FFlagAppIaHomeCampaignSubTab and p1.appPage == AppPage.Campaign then DiscoveryTabCategory.CAMPAIGN else nil
+	local CAMPAIGN = if FFlagAppIaHomeCampaignSubTab and p1.appPage == AppPage.Campaign then DiscoveryTabCategory.CAMPAIGN else nil
 	local CollectionItemInstancesModule = FindCollectionItemInstancesModule(p4)
 	local Count = 0
 	
-	for _, Value in List do
-		local v1 = p2[Value]
+	for _, value in List do
+		local v1 = p2[value]
 		
 		if v1 ~= nil then
-			local NewValue = (p3 or 0) + Value
+			local NewValue = (p3 or 0) + value
 			local GridPositionRow = nil
 			local GridPositionColumn = nil
 			
-			if not Number1 or Number1 <= 0 then
-				GridPositionRow = 1
-				GridPositionColumn = NewValue
-			else
+			if Number1 and Number1 > 0 then
 				GridPositionRow = math.ceil(NewValue / Number1)
 				GridPositionColumn = (NewValue - 1) % Number1 + 1
+			else
+				GridPositionRow = 1
+				GridPositionColumn = NewValue
 			end
 			if FFlagAXUnifiedEventStrictPayloads then
-				local CollectionItemInstancesModuleEntry = CollectionItemInstancesModule[Value]
+				local CollectionItemInstancesModuleEntry = CollectionItemInstancesModule[value]
 				local ScreenSize = if CollectionItemInstancesModuleEntry then UnifiedEventLoggingUtilsModule.getScreenSize(CollectionItemInstancesModuleEntry) else nil
 				local ElementSizeAndPosition = if CollectionItemInstancesModuleEntry then UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(CollectionItemInstancesModuleEntry) else nil
-				local Data1 = {
+				local config1 = {
 					action = MarketplaceUnifiedAction.ITEM_IMPRESSION,
 					surface = UnifiedLoggingSurfaceEntry,
-					category = if FFlagAppIaHomeCampaignSubTab then Campaign else nil,
+					category = if FFlagAppIaHomeCampaignSubTab then CAMPAIGN else nil,
 					itemType = MarketplaceUnifiedItemTypeEntry,
 					itemId = v1.id,
 					universeId = Number,
@@ -113,41 +110,41 @@ return function(p1, List, p2, AnalyticsData, p3, p4): number
 				local FilterResult = nil
 				
 				if FFlagAXUnifiedEventCounters then
-					FilterResult = AXUnifiedEventFilterModule.filter(Data1)
+					FilterResult = AXUnifiedEventFilterModule.filter(config1)
 				else
-					AXUnifiedEventFilterModule.filter(Data1)
+					AXUnifiedEventFilterModule.filter(config1)
 				end
-				SendFunction(Data1, nil, if FFlagAXUnifiedEventCounters then { filterPassed = FilterResult } else nil)
+				SendFunction(config1, nil, if FFlagAXUnifiedEventCounters then { filterPassed = FilterResult } else nil)
 				Count += 1
 			else
-				local Data1 = {
+				local config1 = {
 					action = MarketplaceUnifiedAction.ITEM_IMPRESSION,
 					surface = UnifiedLoggingSurfaceEntry,
-					category = if FFlagAppIaHomeCampaignSubTab then Campaign else nil,
+					category = if FFlagAppIaHomeCampaignSubTab then CAMPAIGN else nil,
 					itemType = MarketplaceUnifiedItemTypeEntry,
 					itemId = v1.id,
 					universeId = Number,
 					gridPositionRow = GridPositionRow,
 					gridPositionColumn = GridPositionColumn
 				}
-				local CollectionItemInstancesModuleEntry = CollectionItemInstancesModule[Value]
+				local CollectionItemInstancesModuleEntry = CollectionItemInstancesModule[value]
 				
 				if CollectionItemInstancesModuleEntry then
-					for i, Value1 in UnifiedEventLoggingUtilsModule.getScreenSize(CollectionItemInstancesModuleEntry) do
-						Data1[i] = Value1
+					for i, value1 in UnifiedEventLoggingUtilsModule.getScreenSize(CollectionItemInstancesModuleEntry) do
+						config1[i] = value1
 					end
-					for i1, Value1 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(CollectionItemInstancesModuleEntry) do
-						Data1[i1] = Value1
+					for i1, value2 in UnifiedEventLoggingUtilsModule.getElementSizeAndPosition(CollectionItemInstancesModuleEntry) do
+						config1[i1] = value2
 					end
 				end
 				local FilterResult = nil
 				
 				if FFlagAXUnifiedEventCounters then
-					FilterResult = AXUnifiedEventFilterModule.filter(Data1)
+					FilterResult = AXUnifiedEventFilterModule.filter(config1)
 				else
-					AXUnifiedEventFilterModule.filter(Data1)
+					AXUnifiedEventFilterModule.filter(config1)
 				end
-				SendUnifiedEventLogModule(Data1, nil, if FFlagAXUnifiedEventCounters then { filterPassed = FilterResult } else nil)
+				SendUnifiedEventLogModule(config1, nil, if FFlagAXUnifiedEventCounters then { filterPassed = FilterResult } else nil)
 				Count += 1
 			end
 		end

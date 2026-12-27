@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.8ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local HttpService = game:GetService("HttpService")
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -45,12 +42,12 @@ local FFlagMomentsCommentDeepLinks = SharedFlagsModule.FFlagMomentsCommentDeepLi
 local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 local GetActiveRoutesFunction = NavigationModule.getActiveRoutes
 
-local function normalizeDeepLinkedMomentId(PostId) --[[ Line: 100 | Recovered 7 calls inlined by the compiler ]]
-	return if type(PostId) == "string" and PostId ~= "" then PostId elseif type(PostId) == "number" then tostring(PostId) else nil
+local function _(p1)
+	return if type(p1) == "string" and p1 ~= "" then p1 elseif type(p1) == "number" then tostring(p1) else nil
 end
 
 local function getMomentIdFromLaunchData(LaunchData)
-	-- upvalues: HttpService (copy), normalizeDeepLinkedMomentId (copy)
+	-- upvalues: HttpService (copy)
 	if type(LaunchData) ~= "string" or LaunchData == "" then
 		return nil
 	end
@@ -62,15 +59,15 @@ local function getMomentIdFromLaunchData(LaunchData)
 	if Success and type(Result) == "table" then
 		local PostId = Result.postId
 		
-		return normalizeDeepLinkedMomentId(PostId)
+		return if type(PostId) == "string" and PostId ~= "" then PostId elseif type(PostId) == "number" then tostring(PostId) else nil
 	else
 		return nil
 	end
 end
 
-local function normalizeTargetIdType(TargetIdType) --[[ Line: 124 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(FeedItemId)
 	-- upvalues: ShareLinkTargetIdType (copy)
-	return if TargetIdType == ShareLinkTargetIdType.FeedItemId then ShareLinkTargetIdType.FeedItemId else nil
+	return if FeedItemId == ShareLinkTargetIdType.FeedItemId then ShareLinkTargetIdType.FeedItemId else nil
 end
 
 local function getTargetIdTypeFromLaunchData(LaunchData)
@@ -88,7 +85,7 @@ local function getTargetIdTypeFromLaunchData(LaunchData)
 end
 
 local function getDeepLinkedMomentIdFromParams(Params)
-	-- upvalues: getMomentIdFromLaunchData (copy), normalizeDeepLinkedMomentId (copy)
+	-- upvalues: getMomentIdFromLaunchData (copy)
 	if type(Params) ~= "table" then
 		return nil
 	end
@@ -96,10 +93,10 @@ local function getDeepLinkedMomentIdFromParams(Params)
 	
 	if type(ExtraProps) == "table" then
 		local PostId = ExtraProps.postId
-		local NormalizeDeepLinkedMomentIdResult = normalizeDeepLinkedMomentId(PostId)
+		local PostId1 = if type(PostId) == "string" and PostId ~= "" then PostId elseif type(PostId) == "number" then tostring(PostId) else nil
 		
-		if NormalizeDeepLinkedMomentIdResult ~= nil then
-			return NormalizeDeepLinkedMomentIdResult
+		if PostId1 ~= nil then
+			return PostId1
 		end
 		local MomentIdFromLaunchData = getMomentIdFromLaunchData(ExtraProps.launchData)
 		
@@ -108,13 +105,13 @@ local function getDeepLinkedMomentIdFromParams(Params)
 		end
 	end
 	local PostId = Params.postId
-	local NormalizeDeepLinkedMomentIdResult1 = normalizeDeepLinkedMomentId(PostId)
+	local PostId2 = if type(PostId) == "string" and PostId ~= "" then PostId elseif type(PostId) == "number" then tostring(PostId) else nil
 	
-	return if NormalizeDeepLinkedMomentIdResult1 == nil then getMomentIdFromLaunchData(Params.launchData) else NormalizeDeepLinkedMomentIdResult1
+	return if PostId2 == nil then getMomentIdFromLaunchData(Params.launchData) else PostId2
 end
 
 local function getDeepLinkedMomentTargetIdTypeFromParams(Params)
-	-- upvalues: ShareLinkTargetIdType (copy), getMomentIdFromLaunchData (copy), getTargetIdTypeFromLaunchData (copy), normalizeDeepLinkedMomentId (copy), normalizeTargetIdType (copy)
+	-- upvalues: ShareLinkTargetIdType (copy), getMomentIdFromLaunchData (copy), getTargetIdTypeFromLaunchData (copy)
 	if type(Params) ~= "table" then
 		return nil
 	end
@@ -123,16 +120,16 @@ local function getDeepLinkedMomentTargetIdTypeFromParams(Params)
 	if type(ExtraProps) == "table" then
 		local PostId = ExtraProps.postId
 		
-		if normalizeDeepLinkedMomentId(PostId) ~= nil then
-			return normalizeTargetIdType(ExtraProps.targetIdType)
+		if (if type(PostId) == "string" and PostId ~= "" then PostId elseif type(PostId) == "number" then tostring(PostId) else nil) ~= nil then
+			return if ExtraProps.targetIdType == ShareLinkTargetIdType.FeedItemId then ShareLinkTargetIdType.FeedItemId else nil
 		elseif getMomentIdFromLaunchData(ExtraProps.launchData) ~= nil then
 			return (getTargetIdTypeFromLaunchData(ExtraProps.launchData))
 		end
 	end
 	local PostId = Params.postId
-	local NormalizeDeepLinkedMomentIdResult = normalizeDeepLinkedMomentId(PostId)
+	local PostId1 = if type(PostId) == "string" and PostId ~= "" then PostId elseif type(PostId) == "number" then tostring(PostId) else nil
 	
-	return if NormalizeDeepLinkedMomentIdResult == nil then getTargetIdTypeFromLaunchData(Params.launchData) else normalizeTargetIdType(Params.targetIdType)
+	return if PostId1 == nil then getTargetIdTypeFromLaunchData(Params.launchData) elseif Params.targetIdType == ShareLinkTargetIdType.FeedItemId then ShareLinkTargetIdType.FeedItemId else nil
 end
 
 local function getCommentsTargetFromTable(ExtraProps)
@@ -145,7 +142,7 @@ local function getCommentsTargetFromTable(ExtraProps)
 	end
 end
 
-local function getCommentsTargetFromLaunchData(p1)
+local _ = function(p1)
 	-- upvalues: HttpService (copy), getCommentsTargetFromTable (copy)
 	if type(p1) == "string" and p1 ~= "" then
 		local Success, Result = pcall(function()
@@ -160,7 +157,7 @@ local function getCommentsTargetFromLaunchData(p1)
 end
 
 local function getDeepLinkedCommentsTargetFromParams(Params)
-	-- upvalues: getCommentsTargetFromTable (copy), getMomentIdFromLaunchData (copy), HttpService (copy), normalizeDeepLinkedMomentId (copy)
+	-- upvalues: getCommentsTargetFromTable (copy), getMomentIdFromLaunchData (copy), HttpService (copy)
 	if type(Params) ~= "table" then
 		return nil
 	end
@@ -169,7 +166,7 @@ local function getDeepLinkedCommentsTargetFromParams(Params)
 	if type(ExtraProps) == "table" then
 		local PostId = ExtraProps.postId
 		
-		if normalizeDeepLinkedMomentId(PostId) ~= nil then
+		if (if type(PostId) == "string" and PostId ~= "" then PostId elseif type(PostId) == "number" then tostring(PostId) else nil) ~= nil then
 			return (getCommentsTargetFromTable(ExtraProps))
 		elseif getMomentIdFromLaunchData(ExtraProps.launchData) ~= nil then
 			local LaunchData = ExtraProps.launchData
@@ -188,7 +185,7 @@ local function getDeepLinkedCommentsTargetFromParams(Params)
 	end
 	local PostId = Params.postId
 	
-	if normalizeDeepLinkedMomentId(PostId) ~= nil then
+	if (if type(PostId) == "string" and PostId ~= "" then PostId elseif type(PostId) == "number" then tostring(PostId) else nil) ~= nil then
 		return (getCommentsTargetFromTable(Params))
 	end
 	local LaunchData1 = Params.launchData
@@ -205,16 +202,16 @@ local function getDeepLinkedCommentsTargetFromParams(Params)
 	end
 end
 
-local function getCommentsTargetKey(CommentsTarget): string --[[ Line: 239 | Recovered 2 calls inlined by the compiler ]]
-	return if CommentsTarget == nil then "" else `:comments:{CommentsTarget.commentId or ""}`
+local _ = function(p1): string
+	return if p1 == nil then "" else `:comments:{p1.commentId or ""}`
 end
 
-local function getDeepLinkRequestFromNavigationParams(DangerouslyGetParentResult, Str)
-	-- upvalues: FFlagMomentsCommentDeepLinks (copy), getDeepLinkedMomentIdFromParams (copy), getDeepLinkedMomentTargetIdTypeFromParams (copy), getDeepLinkedCommentsTargetFromParams (copy), getCommentsTargetKey (copy)
+local function getDeepLinkRequestFromNavigationParams(DangerouslyGetParentResult, p1)
+	-- upvalues: FFlagMomentsCommentDeepLinks (copy), getDeepLinkedMomentIdFromParams (copy), getDeepLinkedMomentTargetIdTypeFromParams (copy), getDeepLinkedCommentsTargetFromParams (copy)
 	if not DangerouslyGetParentResult or not DangerouslyGetParentResult.getParam then
 		return nil
 	end
-	local Data = {
+	local config = {
 		extraProps = DangerouslyGetParentResult.getParam("extraProps"),
 		postId = DangerouslyGetParentResult.getParam("postId"),
 		targetIdType = DangerouslyGetParentResult.getParam("targetIdType"),
@@ -222,25 +219,25 @@ local function getDeepLinkRequestFromNavigationParams(DangerouslyGetParentResult
 		commentId = if FFlagMomentsCommentDeepLinks then DangerouslyGetParentResult.getParam("commentId") else nil,
 		openComments = if FFlagMomentsCommentDeepLinks then DangerouslyGetParentResult.getParam("openComments") else nil
 	}
-	local DeepLinkedMomentIdFromParams = getDeepLinkedMomentIdFromParams(Data)
+	local DeepLinkedMomentIdFromParams = getDeepLinkedMomentIdFromParams(config)
 	
 	if DeepLinkedMomentIdFromParams == nil then
 		return nil
 	else
-		local DeepLinkedMomentTargetIdTypeFromParams = getDeepLinkedMomentTargetIdTypeFromParams(Data)
-		local DeepLinkedCommentsTargetFromParams = if FFlagMomentsCommentDeepLinks then getDeepLinkedCommentsTargetFromParams(Data) else nil
+		local DeepLinkedMomentTargetIdTypeFromParams = getDeepLinkedMomentTargetIdTypeFromParams(config)
+		local DeepLinkedCommentsTargetFromParams = if FFlagMomentsCommentDeepLinks then getDeepLinkedCommentsTargetFromParams(config) else nil
 		
 		return {
 			momentId = DeepLinkedMomentIdFromParams,
 			targetIdType = DeepLinkedMomentTargetIdTypeFromParams,
 			commentsTarget = DeepLinkedCommentsTargetFromParams,
-			key = `{Str}:params:{tostring(Data.extraProps)}:{tostring(Data.postId)}:{tostring(Data.launchData)}:{DeepLinkedMomentIdFromParams}:{tostring(DeepLinkedMomentTargetIdTypeFromParams)}{getCommentsTargetKey(DeepLinkedCommentsTargetFromParams)}`
+			key = `{p1}:params:{tostring(config.extraProps)}:{tostring(config.postId)}:{tostring(config.launchData)}:{DeepLinkedMomentIdFromParams}:{tostring(DeepLinkedMomentTargetIdTypeFromParams)}{if DeepLinkedCommentsTargetFromParams == nil then "" else `:comments:{DeepLinkedCommentsTargetFromParams.commentId or ""}`}`
 		}
 	end
 end
 
-local function getDeepLinkRequestFromNavigationState(State, Str)
-	-- upvalues: GetActiveRoutesFunction (copy), getDeepLinkedMomentIdFromParams (copy), getDeepLinkedMomentTargetIdTypeFromParams (copy), FFlagMomentsCommentDeepLinks (copy), getDeepLinkedCommentsTargetFromParams (copy), getCommentsTargetKey (copy)
+local function getDeepLinkRequestFromNavigationState(State, p2)
+	-- upvalues: GetActiveRoutesFunction (copy), getDeepLinkedMomentIdFromParams (copy), getDeepLinkedMomentTargetIdTypeFromParams (copy), FFlagMomentsCommentDeepLinks (copy), getDeepLinkedCommentsTargetFromParams (copy)
 	local ActiveRoutes = GetActiveRoutesFunction(State)
 	local ActiveRoute = nil
 	local DeepLinkedMomentIdFromParams = nil
@@ -257,7 +254,7 @@ local function getDeepLinkRequestFromNavigationState(State, Str)
 				momentId = DeepLinkedMomentIdFromParams,
 				targetIdType = DeepLinkedMomentTargetIdTypeFromParams,
 				commentsTarget = DeepLinkedCommentsTargetFromParams,
-				key = `{Str}:state:{tostring(ActiveRoute.key)}:{tostring(ActiveRoute.params)}:{DeepLinkedMomentIdFromParams}:{tostring(DeepLinkedMomentTargetIdTypeFromParams)}{getCommentsTargetKey(DeepLinkedCommentsTargetFromParams)}`
+				key = `{p2}:state:{tostring(ActiveRoute.key)}:{tostring(ActiveRoute.params)}:{DeepLinkedMomentIdFromParams}:{tostring(DeepLinkedMomentTargetIdTypeFromParams)}{if DeepLinkedCommentsTargetFromParams == nil then "" else `:comments:{DeepLinkedCommentsTargetFromParams.commentId or ""}`}`
 			}
 		end
 	end
@@ -283,17 +280,17 @@ local function getDeepLinkRequest(Navigation)
 	return nil
 end
 
-local function seedDeepLinkedMoment(p1, MomentId, TargetIdType, CommentsTarget) --[[ Line: 328 | Recovered 2 calls inlined by the compiler ]]
-	p1.setDeepLinkedMoment(MomentId, TargetIdType, CommentsTarget)
+local _ = function(p3, p4, p5, p6)
+	p3.setDeepLinkedMoment(p4, p5, p6)
 end
 
-local function SearchProviderLifecycle(p1)
+local function SearchProviderLifecycle(p3)
 	-- upvalues: Moments (copy), ReactModule (copy), MomentSearchProviderModule (copy)
 	local CreateMomentSearchProviderModule = require(Moments.Components.MomentSearch.createMomentSearchProvider)
 	local UseMomentsSessionResult = require(Moments.Stores.GetMomentsStore.MomentsSessionContext).useMomentsSession()
 	local UseRefResult = ReactModule.useRef(nil)
 	
-	if p1.provider == nil and UseRefResult.current == nil then
+	if p3.provider == nil and UseRefResult.current == nil then
 		UseRefResult.current = CreateMomentSearchProviderModule({
 			getSessionId = function()
 				-- upvalues: UseMomentsSessionResult (copy)
@@ -312,11 +309,11 @@ local function SearchProviderLifecycle(p1)
 		end
 	end, {})
 	
-	return ReactModule.createElement(MomentSearchProviderModule.Provider, { value = p1.provider or UseRefResult.current }, p1.children)
+	return ReactModule.createElement(MomentSearchProviderModule.Provider, { value = p3.provider or UseRefResult.current }, p3.children)
 end
 
 local function MomentsTabEntry(Current)
-	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), UseResetTeleportingOnGameLeaveModule (copy), getDeepLinkRequest (copy), GetDeepLinkStoreModule (copy), FFlagMomentsCommentDeepLinks (copy), RobloxAppEventsModule (copy), AppPage (copy), ConsumeEntrySourceModule (copy), Moments (copy), LogMomentsLayerExposureFunction (copy), FFlagMomentsEmojiSetsApiModule (copy), MomentsGetMomentsReactionsStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), MomentsSessionHeartbeats (copy), SessionManager (copy), FunnelEventNames (copy), FireFunnelAnalyticsEventFunction (copy), MomentsSurfaceLoadManager (copy), GetExperienceDetailsSheetStoreModule (copy), GetImmersiveChromeStoreModule (copy), RoactNavigationModule (copy), FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (copy), UseMomentsTabIsVisibleModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsAvatarLookTryOn (copy), UseMomentsGatingFunction (copy), CanRenderNativeMomentsFunction (copy), MomentsHostShellModule (copy), FFlagMomentsSearchInterfaceModule (copy), SearchProviderLifecycle (copy), InnerNavigatorModule (copy), seedDeepLinkedMoment (copy)
+	-- upvalues: ReactModule (copy), CreateMomentsStoreModule (copy), UseResetTeleportingOnGameLeaveModule (copy), getDeepLinkRequest (copy), GetDeepLinkStoreModule (copy), FFlagMomentsCommentDeepLinks (copy), RobloxAppEventsModule (copy), AppPage (copy), ConsumeEntrySourceModule (copy), Moments (copy), LogMomentsLayerExposureFunction (copy), FFlagMomentsEmojiSetsApiModule (copy), MomentsGetMomentsReactionsStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), MomentsSessionHeartbeats (copy), SessionManager (copy), FunnelEventNames (copy), FireFunnelAnalyticsEventFunction (copy), MomentsSurfaceLoadManager (copy), GetExperienceDetailsSheetStoreModule (copy), GetImmersiveChromeStoreModule (copy), RoactNavigationModule (copy), FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (copy), UseMomentsTabIsVisibleModule (copy), FFlagMomentsCreateAvatarPosts (copy), FFlagMomentsAvatarLookTryOn (copy), UseMomentsGatingFunction (copy), CanRenderNativeMomentsFunction (copy), MomentsHostShellModule (copy), FFlagMomentsSearchInterfaceModule (copy), SearchProviderLifecycle (copy), InnerNavigatorModule (copy)
 	local UseRefResult = ReactModule.useRef(Current)
 	UseRefResult.current = Current
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -334,7 +331,7 @@ local function MomentsTabEntry(Current)
 	local Key = if DeepLinkRequest == nil then nil else DeepLinkRequest.key
 	
 	if MomentId ~= nil and UseRefResult4.current ~= Key then
-		seedDeepLinkedMoment(GetDeepLinkStoreModule(), MomentId, if DeepLinkRequest == nil then nil else DeepLinkRequest.targetIdType, if FFlagMomentsCommentDeepLinks and DeepLinkRequest ~= nil then DeepLinkRequest.commentsTarget else nil)
+		GetDeepLinkStoreModule().setDeepLinkedMoment(MomentId, if DeepLinkRequest == nil then nil else DeepLinkRequest.targetIdType, if FFlagMomentsCommentDeepLinks and DeepLinkRequest ~= nil then DeepLinkRequest.commentsTarget else nil)
 		UseRefResult4.current = Key
 	end
 	ReactModule.useEffect(function()
@@ -415,19 +412,19 @@ local function MomentsTabEntry(Current)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: Current (copy), UseResult (copy), UseResult2 (copy), UseResult1 (copy), RoactNavigationModule (upval), FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (upval), UseRefResult (copy), getDeepLinkRequest (upval), UseRefResult4 (copy), GetDeepLinkStoreModule (upval), FFlagMomentsCommentDeepLinks (upval), RobloxAppEventsModule (upval), AppPage (upval), seedDeepLinkedMoment (upval)
+		-- upvalues: Current (copy), UseResult (copy), UseResult2 (copy), UseResult1 (copy), RoactNavigationModule (upval), FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (upval), UseRefResult (copy), getDeepLinkRequest (upval), UseRefResult4 (copy), GetDeepLinkStoreModule (upval), FFlagMomentsCommentDeepLinks (upval), RobloxAppEventsModule (upval), AppPage (upval)
 		local Navigation = Current.navigation
 		
 		if Navigation and Navigation.addListener then
 			UseResult()
 			UseResult2()
 			local AddListenerResult = Navigation.addListener(RoactNavigationModule.Events.DidFocus, function()
-				-- upvalues: FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (upval), UseRefResult (upval), Navigation (copy), getDeepLinkRequest (upval), UseRefResult4 (upval), GetDeepLinkStoreModule (upval), FFlagMomentsCommentDeepLinks (upval), RobloxAppEventsModule (upval), AppPage (upval), UseResult (upval), UseResult2 (upval), seedDeepLinkedMoment (upval)
+				-- upvalues: FFlagMomentsFixDeepLinkRefocusStaleNavigationModule (upval), UseRefResult (upval), Navigation (copy), getDeepLinkRequest (upval), UseRefResult4 (upval), GetDeepLinkStoreModule (upval), FFlagMomentsCommentDeepLinks (upval), RobloxAppEventsModule (upval), AppPage (upval), UseResult (upval), UseResult2 (upval)
 				local DeepLinkRequest = getDeepLinkRequest(if FFlagMomentsFixDeepLinkRefocusStaleNavigationModule then UseRefResult.current.navigation else Navigation)
 				local IsCurrentMatch: boolean = DeepLinkRequest ~= nil and UseRefResult4.current == DeepLinkRequest.key
 				
 				if DeepLinkRequest ~= nil and not IsCurrentMatch then
-					seedDeepLinkedMoment(GetDeepLinkStoreModule(), DeepLinkRequest.momentId, DeepLinkRequest.targetIdType, if FFlagMomentsCommentDeepLinks then DeepLinkRequest.commentsTarget else nil)
+					GetDeepLinkStoreModule().setDeepLinkedMoment(DeepLinkRequest.momentId, DeepLinkRequest.targetIdType, if FFlagMomentsCommentDeepLinks then DeepLinkRequest.commentsTarget else nil)
 					UseRefResult4.current = DeepLinkRequest.key
 					RobloxAppEventsModule.ReloadPage:fire(AppPage.Moments)
 				end
@@ -468,10 +465,10 @@ local function MomentsTabEntry(Current)
 		local OpenOwnMomentsFunction = Current.openOwnMoments
 		
 		return {
-			openProfile = if OpenProfileFunction then function(p1)
+			openProfile = if OpenProfileFunction then function(p3)
 				-- upvalues: GetImmersiveChromeStoreModule (upval), OpenProfileFunction (copy)
 				GetImmersiveChromeStoreModule(false).setOverlayCovering(true)
-				OpenProfileFunction(p1)
+				OpenProfileFunction(p3)
 			end else nil,
 			openOwnMoments = if OpenOwnMomentsFunction then function()
 				-- upvalues: GetImmersiveChromeStoreModule (upval), OpenOwnMomentsFunction (copy)
@@ -492,29 +489,25 @@ local function MomentsTabEntry(Current)
 		if FFlagMomentsAvatarLookTryOn then Current.openAvatarLookTryOn else nil
 	})
 	
-	if CanRenderNativeMomentsFunction((UseMomentsGatingFunction())) then
-		return ReactModule.createElement(MomentsHostShellModule, {
-			sessionStore = UseRefResult3.current,
-			openProfile = UseMemoResult.openProfile,
-			openOwnMoments = UseMemoResult.openOwnMoments,
-			openAvatarMomentsCreation = if FFlagMomentsCreateAvatarPosts then UseMemoResult.openAvatarMomentsCreation else nil,
-			openMomentsFeedReport = UseMemoResult.openMomentsFeedReport,
-			openAvatarLookTryOn = if FFlagMomentsAvatarLookTryOn then UseMemoResult.openAvatarLookTryOn else nil,
-			openMomentCommentReport = UseMemoResult.openMomentCommentReport,
-			openBlockUser = UseMemoResult.openBlockUser
-		}, if FFlagMomentsSearchInterfaceModule then ReactModule.createElement(SearchProviderLifecycle, { provider = Current.searchProvider }, {
-			Navigator = ReactModule.createElement(InnerNavigatorModule, { navigation = Current.navigation })
-		}) else ReactModule.createElement(InnerNavigatorModule, { navigation = Current.navigation }))
-	else
-		return nil
-	end
+	return if CanRenderNativeMomentsFunction((UseMomentsGatingFunction())) then ReactModule.createElement(MomentsHostShellModule, {
+		sessionStore = UseRefResult3.current,
+		openProfile = UseMemoResult.openProfile,
+		openOwnMoments = UseMemoResult.openOwnMoments,
+		openAvatarMomentsCreation = if FFlagMomentsCreateAvatarPosts then UseMemoResult.openAvatarMomentsCreation else nil,
+		openMomentsFeedReport = UseMemoResult.openMomentsFeedReport,
+		openAvatarLookTryOn = if FFlagMomentsAvatarLookTryOn then UseMemoResult.openAvatarLookTryOn else nil,
+		openMomentCommentReport = UseMemoResult.openMomentCommentReport,
+		openBlockUser = UseMemoResult.openBlockUser
+	}, if FFlagMomentsSearchInterfaceModule then ReactModule.createElement(SearchProviderLifecycle, { provider = Current.searchProvider }, {
+		Navigator = ReactModule.createElement(InnerNavigatorModule, { navigation = Current.navigation })
+	}) else ReactModule.createElement(InnerNavigatorModule, { navigation = Current.navigation })) else nil
 end
 
 local MomentsTabEntryScreen = ReactModule.Component:extend("MomentsTabEntryScreen")
 
-function MomentsTabEntryScreen.render(p1)
+function MomentsTabEntryScreen.render(p3)
 	-- upvalues: ReactModule (copy), MomentsTabEntry (copy)
-	return ReactModule.createElement(MomentsTabEntry, p1.props)
+	return ReactModule.createElement(MomentsTabEntry, p3.props)
 end
 
 MomentsTabEntryScreen.router = InnerNavigatorModule.router

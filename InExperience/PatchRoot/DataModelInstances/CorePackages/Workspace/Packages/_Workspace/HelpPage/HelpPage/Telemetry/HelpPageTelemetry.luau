@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local HelpPageThrottleHundredthsPercent = game:DefineFastInt("HelpPageThrottleHundredthsPercent", 0)
-local Module = {}
-Module.__index = Module
+local HelpPageTelemetryModule = {}
+HelpPageTelemetryModule.__index = HelpPageTelemetryModule
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function HelpPageTelemetryModule.new()
+	-- upvalues: HelpPageTelemetryModule (copy)
+	return (setmetatable({}, HelpPageTelemetryModule))
 end
 
-Module.telemetryConfigs = {
+HelpPageTelemetryModule.telemetryConfigs = {
 	helpPageInteraction = {
 		eventConfig = {
 			eventName = "ingame_menu_action",
@@ -29,15 +26,15 @@ Module.telemetryConfigs = {
 	}
 }
 
-function Module:logHelpPageInteraction(EventContext, CustomFields)
-	-- upvalues: Module (copy), TelemetryService (copy)
-	TelemetryService:LogEvent(Module.telemetryConfigs.helpPageInteraction.eventConfig, {
+function HelpPageTelemetryModule:logHelpPageInteraction(EventContext, CustomFields)
+	-- upvalues: HelpPageTelemetryModule (copy), TelemetryService (copy)
+	TelemetryService:LogEvent(HelpPageTelemetryModule.telemetryConfigs.helpPageInteraction.eventConfig, {
 		eventContext = EventContext,
-		standardizedFields = Module.telemetryConfigs.helpPageInteraction.standardizedFields,
+		standardizedFields = HelpPageTelemetryModule.telemetryConfigs.helpPageInteraction.standardizedFields,
 		customFields = CustomFields
 	})
 end
 
-Module.default = Module.new()
+HelpPageTelemetryModule.default = HelpPageTelemetryModule.new()
 
-return Module
+return HelpPageTelemetryModule

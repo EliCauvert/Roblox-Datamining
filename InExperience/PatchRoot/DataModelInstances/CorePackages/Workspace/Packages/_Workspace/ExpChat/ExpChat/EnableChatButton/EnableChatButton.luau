@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local TextChatService = game:GetService("TextChatService")
+﻿local TextChatService = game:GetService("TextChatService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
@@ -12,10 +9,10 @@ local UseInterpolatedClientSettingsModule = require(ExpChat.ClientSettings.useIn
 local EnableChatButtonTelemetryEnabledEngineFeature = game:GetEngineFeature("EnableChatButtonTelemetryEnabled")
 local FFlagExpChatNewInputBarModule = require(ExpChat.Flags.FFlagExpChatNewInputBar)
 
-local function setTransparency(p1, p2)
-	return p2:map(function(Alpha): number
+local function _(p1, p2)
+	return p2:map(function(p3): number
 		-- upvalues: p1 (copy)
-		return p1 + Alpha * (1 - p1)
+		return p1 + p3 * (1 - p1)
 	end)
 end
 
@@ -37,14 +34,14 @@ end)(function(Frame)
 		end
 	end, { Frame.visible })
 	local EnableChatButtonBackgroundTransparency = ConfigModule.EnableChatButtonBackgroundTransparency
-	local A = 0
+	local v1 = 0
 	
 	return ReactModule.createElement("Frame", {
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundColor3 = BackgroundColor3,
-		BackgroundTransparency = if FFlagExpChatNewInputBarModule then 1 else Frame.transparencyValue:map(function(Alpha): number
+		BackgroundTransparency = if FFlagExpChatNewInputBarModule then 1 else Frame.transparencyValue:map(function(p1): number
 			-- upvalues: BackgroundTransparency (copy)
-			return BackgroundTransparency + Alpha * (1 - BackgroundTransparency)
+			return BackgroundTransparency + p1 * (1 - BackgroundTransparency)
 		end),
 		BorderSizePixel = 0,
 		LayoutOrder = Frame.LayoutOrder,
@@ -63,9 +60,9 @@ end)(function(Frame)
 		EnableChatButton = ReactModule.createElement("TextButton", {
 			AutomaticSize = Enum.AutomaticSize.XY,
 			BackgroundColor3 = ConfigModule.EnableChatButtonBackgroundColor,
-			BackgroundTransparency = Frame.transparencyValue:map(function(Alpha): number
+			BackgroundTransparency = Frame.transparencyValue:map(function(p1): number
 				-- upvalues: EnableChatButtonBackgroundTransparency (copy)
-				return EnableChatButtonBackgroundTransparency + Alpha * (1 - EnableChatButtonBackgroundTransparency)
+				return EnableChatButtonBackgroundTransparency + p1 * (1 - EnableChatButtonBackgroundTransparency)
 			end),
 			Size = UDim2.fromScale(1, 0),
 			FontFace = ConfigModule.EnableChatButtonFontFace,
@@ -74,9 +71,9 @@ end)(function(Frame)
 			Text = if Frame.EnableChatButtonText == nil or Frame.EnableChatButtonText == "" then "Unlock chat" else Frame.EnableChatButtonText,
 			TextColor3 = ConfigModule.ChatInputBarTextColor3,
 			TextSize = if IsSpatialUIEnabled then ConfigModule.ChatInputBarSpatialPanelTextSize else ConfigModule.ChatInputBarTextSize,
-			TextTransparency = Frame.transparencyValue:map(function(Alpha): number
-				-- upvalues: A (copy)
-				return A + Alpha * (1 - A)
+			TextTransparency = Frame.transparencyValue:map(function(p1): number
+				-- upvalues: v1 (copy)
+				return v1 + p1 * (1 - v1)
 			end),
 			TextWrapped = true,
 			TextXAlignment = Enum.TextXAlignment.Center,

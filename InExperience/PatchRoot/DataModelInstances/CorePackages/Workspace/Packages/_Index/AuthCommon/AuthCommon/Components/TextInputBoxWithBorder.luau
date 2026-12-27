@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local RoactModule = require(Parent.Roact)
 local _ = require(Parent.React)
-local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
-local WithStyleFunction = UIBloxModule.Style.withStyle
+local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
 local PasswordBoxModule = require(AuthCommon.Components.PasswordBox)
 local GenericTextBoxModule = require(AuthCommon.Components.GenericTextBox)
 local AuthStatefulRoundCornerBorderModule = require(AuthCommon.Components.AuthStatefulRoundCornerBorder)

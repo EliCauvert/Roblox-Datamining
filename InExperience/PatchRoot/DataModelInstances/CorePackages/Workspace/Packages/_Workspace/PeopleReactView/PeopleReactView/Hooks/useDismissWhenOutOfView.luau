@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local GetScrollingFrameStoreModule = require(PeopleReactView.Stores.GetScrollingFrameStore)
 
-local function isGuiObjectOutOfScrollingFrameView(Y, Y1, AbsolutePositionY, AbsoluteSizeY): boolean --[[ Line: 10 | Recovered 1 call inlined by the compiler ]]
-	return Y + Y1 < AbsolutePositionY or AbsolutePositionY + AbsoluteSizeY < Y
+local function _(p1, p2, p3, p4): boolean
+	return p1 + p2 < p3 or p3 + p4 < p1
 end
 
 return function(p1, Callback, p2)
-	-- upvalues: SignalsReactModule (copy), GetScrollingFrameStoreModule (copy), ReactModule (copy), SignalsModule (copy), isGuiObjectOutOfScrollingFrameView (copy)
+	-- upvalues: SignalsReactModule (copy), GetScrollingFrameStoreModule (copy), ReactModule (copy), SignalsModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetScrollingFrameStoreModule)
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), p2 (copy), UseSignalStateResult (copy), Callback (copy), SignalsModule (upval), isGuiObjectOutOfScrollingFrameView (upval)
+		-- upvalues: p1 (copy), p2 (copy), UseSignalStateResult (copy), Callback (copy), SignalsModule (upval)
 		if not p1 then return end
 		local Flag = false
 		
 		local function dismissIfOutOfView()
-			-- upvalues: Flag (ref), p2 (upval), UseSignalStateResult (upval), Callback (upval), isGuiObjectOutOfScrollingFrameView (upval)
+			-- upvalues: Flag (ref), p2 (upval), UseSignalStateResult (upval), Callback (upval)
 			if Flag then return end
 			local Current = p2.current
 			
@@ -30,10 +27,9 @@ return function(p1, Callback, p2)
 			
 			if AbsoluteSizeY <= 0 then return end
 			local Y = Current.AbsolutePosition.Y
-			local Y1 = Current.AbsoluteSize.Y
 			local AbsolutePositionY: number = UseSignalStateResult.getAbsolutePositionY(false)
 			
-			if isGuiObjectOutOfScrollingFrameView(Y, Y1, AbsolutePositionY, AbsoluteSizeY) then
+			if Y + Current.AbsoluteSize.Y < AbsolutePositionY or Y > AbsolutePositionY + AbsoluteSizeY then
 				Flag = true
 				Callback()
 			end

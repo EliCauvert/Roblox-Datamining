@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
-
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+﻿local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Chat = game:GetService("Chat")
@@ -32,40 +29,40 @@ if not DefaultChatSystemChatEvents then
 end
 local function validateMessageLength(Text): boolean
 	-- upvalues: MaximumMessageLength (copy)
-	return not (MaximumMessageLength * 6 < Text:len()) and (utf8.len(Text) ~= nil and not (MaximumMessageLength < utf8.len(utf8.nfcnormalize(Text))))
+	return MaximumMessageLength * 6 >= Text:len() and (utf8.len(Text) ~= nil and MaximumMessageLength >= utf8.len(utf8.nfcnormalize(Text)))
 end
 
 local function validateChannelNameLength(Text): boolean
 	-- upvalues: MaxChannelNameCheckLength (copy)
-	return not (MaxChannelNameCheckLength * 6 < Text:len()) and (utf8.len(Text) ~= nil and not (MaxChannelNameCheckLength < utf8.len(utf8.nfcnormalize(Text))))
+	return MaxChannelNameCheckLength * 6 >= Text:len() and (utf8.len(Text) ~= nil and MaxChannelNameCheckLength >= utf8.len(utf8.nfcnormalize(Text)))
 end
 
 local function emptyFunction() end
 
 local function GetObjectWithNameAndType(Folder, Name, ClassName)
-	for _, Child in pairs(Folder:GetChildren()) do
-		if Child:IsA(ClassName) and Child.Name == Name then
-			return Child
+	for _, child in pairs(Folder:GetChildren()) do
+		if child:IsA(ClassName) and child.Name == Name then
+			return child
 		end
 	end
 	return nil
 end
 
-local function CreateIfDoesntExist(Folder, Name, ClassName) --[[ Line: 91 | Recovered 11 calls inlined by the compiler ]]
+local function _(Parent, Name, ClassName)
 	-- upvalues: GetObjectWithNameAndType (copy), NewInstances (copy)
-	local ObjectWithNameAndType = GetObjectWithNameAndType(Folder, Name, ClassName)
+	local ObjectWithNameAndType = GetObjectWithNameAndType(Parent, Name, ClassName)
 	
 	if not ObjectWithNameAndType then
 		ObjectWithNameAndType = Instance.new(ClassName)
 		ObjectWithNameAndType.Name = Name
-		ObjectWithNameAndType.Parent = Folder
+		ObjectWithNameAndType.Parent = Parent
 	end
 	NewInstances[Name] = ObjectWithNameAndType
 	
 	return ObjectWithNameAndType
 end
 
-local function CreateEventIfItDoesntExist(Parent, Name)
+local _ = function(Parent, Name)
 	-- upvalues: GetObjectWithNameAndType (copy), NewInstances (copy), emptyFunction (copy)
 	local RemoteEvent = GetObjectWithNameAndType(Parent, Name, "RemoteEvent")
 	
@@ -81,27 +78,115 @@ local function CreateEventIfItDoesntExist(Parent, Name)
 end
 
 local Folder = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder, "OnNewMessage", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local OnNewMessage = GetObjectWithNameAndType(Folder, "OnNewMessage", "RemoteEvent")
+
+if not OnNewMessage then
+	OnNewMessage = Instance.new("RemoteEvent")
+	OnNewMessage.Name = "OnNewMessage"
+	OnNewMessage.Parent = Folder
+end
+NewInstances.OnNewMessage = OnNewMessage
+OnNewMessage.OnServerEvent:Connect(emptyFunction)
 local Folder1 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder1, "OnMessageDoneFiltering", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local OnMessageDoneFiltering = GetObjectWithNameAndType(Folder1, "OnMessageDoneFiltering", "RemoteEvent")
+
+if not OnMessageDoneFiltering then
+	OnMessageDoneFiltering = Instance.new("RemoteEvent")
+	OnMessageDoneFiltering.Name = "OnMessageDoneFiltering"
+	OnMessageDoneFiltering.Parent = Folder1
+end
+NewInstances.OnMessageDoneFiltering = OnMessageDoneFiltering
+OnMessageDoneFiltering.OnServerEvent:Connect(emptyFunction)
 local Folder2 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder2, "OnNewSystemMessage", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local OnNewSystemMessage = GetObjectWithNameAndType(Folder2, "OnNewSystemMessage", "RemoteEvent")
+
+if not OnNewSystemMessage then
+	OnNewSystemMessage = Instance.new("RemoteEvent")
+	OnNewSystemMessage.Name = "OnNewSystemMessage"
+	OnNewSystemMessage.Parent = Folder2
+end
+NewInstances.OnNewSystemMessage = OnNewSystemMessage
+OnNewSystemMessage.OnServerEvent:Connect(emptyFunction)
 local Folder3 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder3, "OnChannelJoined", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local OnChannelJoined = GetObjectWithNameAndType(Folder3, "OnChannelJoined", "RemoteEvent")
+
+if not OnChannelJoined then
+	OnChannelJoined = Instance.new("RemoteEvent")
+	OnChannelJoined.Name = "OnChannelJoined"
+	OnChannelJoined.Parent = Folder3
+end
+NewInstances.OnChannelJoined = OnChannelJoined
+OnChannelJoined.OnServerEvent:Connect(emptyFunction)
 local Folder4 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder4, "OnChannelLeft", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local OnChannelLeft = GetObjectWithNameAndType(Folder4, "OnChannelLeft", "RemoteEvent")
+
+if not OnChannelLeft then
+	OnChannelLeft = Instance.new("RemoteEvent")
+	OnChannelLeft.Name = "OnChannelLeft"
+	OnChannelLeft.Parent = Folder4
+end
+NewInstances.OnChannelLeft = OnChannelLeft
+OnChannelLeft.OnServerEvent:Connect(emptyFunction)
 local Folder5 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder5, "OnMuted", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local OnMuted = GetObjectWithNameAndType(Folder5, "OnMuted", "RemoteEvent")
+
+if not OnMuted then
+	OnMuted = Instance.new("RemoteEvent")
+	OnMuted.Name = "OnMuted"
+	OnMuted.Parent = Folder5
+end
+NewInstances.OnMuted = OnMuted
+OnMuted.OnServerEvent:Connect(emptyFunction)
 local Folder6 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder6, "OnUnmuted", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local OnUnmuted = GetObjectWithNameAndType(Folder6, "OnUnmuted", "RemoteEvent")
+
+if not OnUnmuted then
+	OnUnmuted = Instance.new("RemoteEvent")
+	OnUnmuted.Name = "OnUnmuted"
+	OnUnmuted.Parent = Folder6
+end
+NewInstances.OnUnmuted = OnUnmuted
+OnUnmuted.OnServerEvent:Connect(emptyFunction)
 local Folder7 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder7, "OnMainChannelSet", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local OnMainChannelSet = GetObjectWithNameAndType(Folder7, "OnMainChannelSet", "RemoteEvent")
+
+if not OnMainChannelSet then
+	OnMainChannelSet = Instance.new("RemoteEvent")
+	OnMainChannelSet.Name = "OnMainChannelSet"
+	OnMainChannelSet.Parent = Folder7
+end
+NewInstances.OnMainChannelSet = OnMainChannelSet
+OnMainChannelSet.OnServerEvent:Connect(emptyFunction)
 local Folder8 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder8, "ChannelNameColorUpdated", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local ChannelNameColorUpdated = GetObjectWithNameAndType(Folder8, "ChannelNameColorUpdated", "RemoteEvent")
+
+if not ChannelNameColorUpdated then
+	ChannelNameColorUpdated = Instance.new("RemoteEvent")
+	ChannelNameColorUpdated.Name = "ChannelNameColorUpdated"
+	ChannelNameColorUpdated.Parent = Folder8
+end
+NewInstances.ChannelNameColorUpdated = ChannelNameColorUpdated
+ChannelNameColorUpdated.OnServerEvent:Connect(emptyFunction)
 local Folder9 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder9, "SayMessageRequest", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local SayMessageRequest = GetObjectWithNameAndType(Folder9, "SayMessageRequest", "RemoteEvent")
+
+if not SayMessageRequest then
+	SayMessageRequest = Instance.new("RemoteEvent")
+	SayMessageRequest.Name = "SayMessageRequest"
+	SayMessageRequest.Parent = Folder9
+end
+NewInstances.SayMessageRequest = SayMessageRequest
+SayMessageRequest.OnServerEvent:Connect(emptyFunction)
 local Folder10 = DefaultChatSystemChatEvents
-CreateIfDoesntExist(Folder10, "SetBlockedUserIdsRequest", "RemoteEvent").OnServerEvent:Connect(emptyFunction)
+local SetBlockedUserIdsRequest = GetObjectWithNameAndType(Folder10, "SetBlockedUserIdsRequest", "RemoteEvent")
+
+if not SetBlockedUserIdsRequest then
+	SetBlockedUserIdsRequest = Instance.new("RemoteEvent")
+	SetBlockedUserIdsRequest.Name = "SetBlockedUserIdsRequest"
+	SetBlockedUserIdsRequest.Parent = Folder10
+end
+NewInstances.SetBlockedUserIdsRequest = SetBlockedUserIdsRequest
+SetBlockedUserIdsRequest.OnServerEvent:Connect(emptyFunction)
 local Folder11 = DefaultChatSystemChatEvents
 local GetInitDataRequest = GetObjectWithNameAndType(Folder11, "GetInitDataRequest", "RemoteFunction")
 
@@ -138,8 +223,8 @@ local function CreatePlayerSpeakerObject(Player: Player)
 	end
 	local InternalAddSpeakerWithPlayerObjectResult = ChatServiceModule:InternalAddSpeakerWithPlayerObject(Player.Name, Player, false)
 	
-	for _, Value in pairs(ChatServiceModule:GetAutoJoinChannelList()) do
-		InternalAddSpeakerWithPlayerObjectResult:JoinChannel(Value.Name)
+	for _, value in pairs(ChatServiceModule:GetAutoJoinChannelList()) do
+		InternalAddSpeakerWithPlayerObjectResult:JoinChannel(value.Name)
 	end
 	InternalAddSpeakerWithPlayerObjectResult:InternalAssignEventFolder(NewInstances1)
 	InternalAddSpeakerWithPlayerObjectResult.ChannelJoined:connect(function(p1, p2)
@@ -173,11 +258,7 @@ NewInstances1.SayMessageRequest.OnServerEvent:connect(function(Player, p1, p2)
 	if not validateChannelNameLength(p2) then return end
 	local Speaker = ChatServiceModule:GetSpeaker(Player.Name)
 	
-	if Speaker then
-		return Speaker:SayMessage(p1, p2)
-	else
-		return nil
-	end
+	return if Speaker then Speaker:SayMessage(p1, p2) else nil
 end)
 
 function NewInstances1.MutePlayerRequest.OnServerInvoke(Player, p1): boolean?
@@ -214,15 +295,15 @@ function NewInstances1.UnMutePlayerRequest.OnServerInvoke(Player, p1): boolean?
 	return false
 end
 
-local T = {}
+local t = {}
 Players.PlayerAdded:connect(function(Player)
-	-- upvalues: T (copy), ChatServiceModule (copy)
-	for i, Value in pairs(T) do
+	-- upvalues: t (copy), ChatServiceModule (copy)
+	for i, value in pairs(t) do
 		local Speaker = ChatServiceModule:GetSpeaker(i.Name)
 		
 		if Speaker then
-			for i1 = 1, #Value do
-				if Value[i1] == Player.UserId then
+			for i1 = 1, #value do
+				if value[i1] == Player.UserId then
 					Speaker:AddMutedSpeaker(Player.Name)
 				end
 			end
@@ -230,11 +311,11 @@ Players.PlayerAdded:connect(function(Player)
 	end
 end)
 Players.PlayerRemoving:connect(function(Player)
-	-- upvalues: T (copy)
-	T[Player] = nil
+	-- upvalues: t (copy)
+	t[Player] = nil
 end)
 NewInstances1.SetBlockedUserIdsRequest.OnServerEvent:Connect(function(Player, p1)
-	-- upvalues: ChatServiceModule (copy), Players (copy), T (copy)
+	-- upvalues: ChatServiceModule (copy), Players (copy), t (copy)
 	if type(p1) ~= "table" then return end
 	local List = {}
 	local Speaker = ChatServiceModule:GetSpeaker(Player.Name)
@@ -250,7 +331,7 @@ NewInstances1.SetBlockedUserIdsRequest.OnServerEvent:Connect(function(Player, p1
 				end
 			end
 		end
-		T[Player] = List
+		t[Player] = List
 	end
 end)
 
@@ -262,24 +343,24 @@ function NewInstances1.GetInitDataRequest.OnServerInvoke(Player)
 		CreatePlayerSpeakerObject(Player)
 		Speaker = ChatServiceModule:GetSpeaker(Player.Name)
 	end
-	local Config = { Channels = {}, SpeakerExtraData = {} }
+	local config = { Channels = {}, SpeakerExtraData = {} }
 	
-	for _, Value in pairs(Speaker:GetChannelList()) do
-		local Channel = ChatServiceModule:GetChannel(Value)
+	for _, value in pairs(Speaker:GetChannelList()) do
+		local Channel = ChatServiceModule:GetChannel(value)
 		
 		if Channel then
-			table.insert(Config.Channels, {
-				Value,
+			table.insert(config.Channels, {
+				value,
 				Channel:GetWelcomeMessageForSpeaker(Speaker),
 				Channel:GetHistoryLogForSpeaker(Speaker),
 				Channel.ChannelNameColor
 			})
 		end
 	end
-	for _, Value in pairs(ChatServiceModule:GetSpeakerList()) do
-		Config.SpeakerExtraData[Value] = ChatServiceModule:GetSpeaker(Value).ExtraData
+	for _, value1 in pairs(ChatServiceModule:GetSpeakerList()) do
+		config.SpeakerExtraData[value1] = ChatServiceModule:GetSpeaker(value1).ExtraData
 	end
-	return Config
+	return config
 end
 
 local function DoJoinCommand(p2, Segment, p3)
@@ -292,12 +373,18 @@ local function DoJoinCommand(p2, Segment, p3)
 			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatServiceRunner_ChannelDoesNotExist", "Channel '" .. Segment .. "' does not exist.", "RBX_NAME", Segment), p3)
 		elseif not Channel.Joinable then
 			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatServiceRunner_YouCannotJoinChannel", "You cannot join channel '" .. Segment .. "'.", "RBX_NAME", Segment), p3)
+			
+			return
 		else
 			if Speaker:IsInChannel(Channel.Name) then
 				Speaker:SetMainChannel(Channel.Name)
 				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_SwitchChannel_NowInChannel", string.format("You are now chatting in channel: '%s'", Channel.Name), "RBX_NAME", Channel.Name), Channel.Name)
+				
+				return
 			else
 				Speaker:JoinChannel(Channel.Name)
+				
+				return
 			end
 		end
 	end
@@ -314,8 +401,12 @@ local function DoLeaveCommand(p2, Segment, p3)
 		elseif Channel.Leavable then
 			Speaker:LeaveChannel(Channel.Name)
 			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatService_YouHaveLeftChannel", string.format("You have left channel '%s'", Segment), "RBX_NAME", Channel.Name), "System")
+			
+			return
 		else
 			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatServiceRunner_YouCannotLeaveChannel", "You cannot leave channel '" .. Segment .. "'.", "RBX_NAME", Segment), p3)
+			
+			return
 		end
 	end
 end
@@ -396,11 +487,11 @@ ChatModules.ChildAdded:connect(function(Child)
 	end
 end)
 
-for _, Child in pairs(ChatModules:GetChildren()) do
-	local Success, Result = pcall(TryRunModule, Child)
+for _, child in pairs(ChatModules:GetChildren()) do
+	local Success, Result = pcall(TryRunModule, child)
 	
 	if not Success and Result then
-		print("Error running module " .. Child.Name .. ": " .. Result)
+		print("Error running module " .. child.Name .. ": " .. Result)
 	end
 end
 Players.PlayerRemoving:connect(function(Player)

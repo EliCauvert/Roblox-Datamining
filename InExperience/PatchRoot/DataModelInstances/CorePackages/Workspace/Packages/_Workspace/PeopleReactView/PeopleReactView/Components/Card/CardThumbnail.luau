@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -52,29 +49,11 @@ return ReactModule.memo(function(p1)
 	end
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
 	local UseIsComponentInputEndedModuleResult = UseIsComponentInputEndedModule(UseRefResult)
-	local UseResult = ReactModule.useCallback(function(Hover)
-		-- upvalues: UseStateResult2 (copy), ControlState (upval)
-		UseStateResult2(Hover == ControlState.Hover)
-	end, {})
-	local UseResult1 = ReactModule.useCallback(function(Hover)
-		-- upvalues: UseStateResult2_1 (copy), ControlState (upval)
-		UseStateResult2_1(Hover == ControlState.Hover)
-	end, {})
-	local UseResult2 = if FFlagSideSheetOpenPeoplePage then ReactModule.useCallback(function(Hover)
+	local UseResult = if FFlagSideSheetOpenPeoplePage then ReactModule.useCallback(function(Hover)
 		-- upvalues: Callback (ref), ControlState (upval)
 		Callback(Hover == ControlState.Hover or Hover == ControlState.Pressed)
 	end, {}) else nil
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), UseStateResult3 (copy), UseSignalStateResult (copy), UseLastInputModeResult (copy), UsePreferredInputResult (copy), Input (upval)
-		return UseStateResult or (UseStateResult3 or (UseSignalStateResult or (UseLastInputModeResult == "Focus" or UsePreferredInputResult ~= Input.Pointer)))
-	end, {
-		UseStateResult,
-		UseStateResult3,
-		UseSignalStateResult,
-		UsePreferredInputResult,
-		UseLastInputModeResult
-	})
-	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: FFlagSideSheetOpenPeoplePage (upval), UseStateResult1 (copy), v1 (ref), UseStateResult3 (copy), UseIsComponentInputEndedModuleResult (copy)
 		return (if FFlagSideSheetOpenPeoplePage then UseStateResult1 or v1 else UseStateResult1) or (UseStateResult3 or UseIsComponentInputEndedModuleResult)
 	end, if FFlagSideSheetOpenPeoplePage then {
@@ -87,7 +66,7 @@ return ReactModule.memo(function(p1)
 		UseStateResult3,
 		UseIsComponentInputEndedModuleResult
 	})
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseMemoResult (copy), Constants (copy)
 		UseMemoResult.onActivated(Constants.ANALYTICS.ENTRY_POINT.PEOPLE_CARD)
 	end, { UseMemoResult.onActivated })
@@ -97,10 +76,13 @@ return ReactModule.memo(function(p1)
 		selection = { Selectable = UseMemoResult.shouldShow() },
 		LayoutOrder = p1.layoutOrder,
 		stateLayer = {
-			affordance = if UseMemoResult2 then StateLayerAffordance.None else StateLayerAffordance.Background
+			affordance = if UseMemoResult1 then StateLayerAffordance.None else StateLayerAffordance.Background
 		},
-		onActivated = if UseMemoResult.shouldShow() then UseResult3 else nil,
-		onStateChanged = UseResult,
+		onActivated = if UseMemoResult.shouldShow() then UseResult1 else nil,
+		onStateChanged = ReactModule.useCallback(function(Hover)
+			-- upvalues: UseStateResult2 (copy), ControlState (upval)
+			UseStateResult2(Hover == ControlState.Hover)
+		end, {}),
 		ref = UseRefResult
 	}, {
 		AvatarBackground = if UseAvatarBackgroundImageModuleResult then ReactModule.createElement(Image, {
@@ -124,8 +106,20 @@ return ReactModule.memo(function(p1)
 				AutomaticSize = Enum.AutomaticSize.XY,
 				selection = { Selectable = false },
 				stateLayer = { affordance = StateLayerAffordance.None },
-				onStateChanged = UseResult1,
-				Visible = UseMemoResult1
+				onStateChanged = ReactModule.useCallback(function(Hover)
+					-- upvalues: UseStateResult2_1 (copy), ControlState (upval)
+					UseStateResult2_1(Hover == ControlState.Hover)
+				end, {}),
+				Visible = ReactModule.useMemo(function()
+					-- upvalues: UseStateResult (copy), UseStateResult3 (copy), UseSignalStateResult (copy), UseLastInputModeResult (copy), UsePreferredInputResult (copy), Input (upval)
+					return UseStateResult or (UseStateResult3 or (UseSignalStateResult or (UseLastInputModeResult == "Focus" or UsePreferredInputResult ~= Input.Pointer)))
+				end, {
+					UseStateResult,
+					UseStateResult3,
+					UseSignalStateResult,
+					UsePreferredInputResult,
+					UseLastInputModeResult
+				})
 			}, {
 				CardMenu = ReactModule.createElement(CardMenuModule, { person = p1.person, onIsOpenChanged = UseStateResult2_2 })
 			})
@@ -137,7 +131,7 @@ return ReactModule.memo(function(p1)
 			ConnectButtonBackground = ReactModule.createElement(ConnectButtonModule, {
 				person = p1.person,
 				size = InputSize.Small,
-				onStateChanged = UseResult2
+				onStateChanged = UseResult
 			})
 		}) else nil
 	})

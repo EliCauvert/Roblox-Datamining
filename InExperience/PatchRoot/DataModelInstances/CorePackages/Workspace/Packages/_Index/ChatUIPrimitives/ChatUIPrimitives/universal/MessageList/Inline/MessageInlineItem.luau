@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -25,15 +22,15 @@ local MessageRenderedContextModule = require(script.Parent.Parent.MessageRendere
 local FFlagExpChatMessageListScrollParityModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListScrollParity)
 local FFlagExpChatMessageListFinishIntervalsModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListFinishIntervals)
 local WithMessageContentModule = require(script.Parent.Parent.Parent.ContentKinds.withMessageContent)
-local Set = { plainText = true, preset = true, emoji = true }
-local Data = {
+local config = { plainText = true, preset = true, emoji = true }
+local config1 = {
 	plainText = WithMessageContentModule(require(script.Parent.Parent.Parent.ContentKinds.PlainText.PlainTextInline), require(script.Parent.Parent.Parent.ContentKinds.PlainText.PlainTextContentModel).getDetail),
 	preset = WithMessageContentModule(require(script.Parent.Parent.Parent.ContentKinds.Preset.PresetInline), require(script.Parent.Parent.Parent.ContentKinds.Preset.PresetContentModel).getDetail),
 	emoji = WithMessageContentModule(require(script.Parent.Parent.Parent.ContentKinds.Emoji.EmojiInline), require(script.Parent.Parent.Parent.ContentKinds.Emoji.EmojiContentModel).getDetail)
 }
 
 return function(p1)
-	-- upvalues: UseMessageInlineViewModelModule (copy), FFlagExpChatMessageListFinishIntervalsModule (copy), ReactModule (copy), MessageRenderedContextModule (copy), FFlagExpChatMessageListScrollParityModule (copy), UseFinishMessageRenderIntervalsModule (copy), CreateNextOrderFunction (copy), FFlagExpChatMessageListInlineMetricsModule (copy), FoundationModule (copy), InlineAvatarsContextModule (copy), Set (copy), MessageInlineItemMetricsModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), GetBadgeTextStyleModule (copy), FormatIdentityInlinePrefixModule (copy), SignalsReactModule (copy), Data (copy), IdentityInlineModule (copy), ReplyQuoteModule (copy), FinishMessageRenderIntervalsModule (copy)
+	-- upvalues: UseMessageInlineViewModelModule (copy), FFlagExpChatMessageListFinishIntervalsModule (copy), ReactModule (copy), MessageRenderedContextModule (copy), FFlagExpChatMessageListScrollParityModule (copy), UseFinishMessageRenderIntervalsModule (copy), CreateNextOrderFunction (copy), FFlagExpChatMessageListInlineMetricsModule (copy), FoundationModule (copy), InlineAvatarsContextModule (copy), config (copy), MessageInlineItemMetricsModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), GetBadgeTextStyleModule (copy), FormatIdentityInlinePrefixModule (copy), SignalsReactModule (copy), config1 (copy), IdentityInlineModule (copy), ReplyQuoteModule (copy), FinishMessageRenderIntervalsModule (copy)
 	local UseMessageInlineViewModelModuleResult = UseMessageInlineViewModelModule(p1.itemSignal)
 	local UseContextResult = if FFlagExpChatMessageListFinishIntervalsModule then ReactModule.useContext(MessageRenderedContextModule) else nil
 	
@@ -42,7 +39,7 @@ return function(p1)
 	end
 	local NextOrder = CreateNextOrderFunction()
 	local ShowAvatar = nil
-	local Enabled = false
+	local v1 = false
 	local YOffset = 0
 	local UseMemoResult = nil
 	local UseMemoResult1 = nil
@@ -52,8 +49,7 @@ return function(p1)
 		local UseContextResult1 = ReactModule.useContext(InlineAvatarsContextModule)
 		ShowAvatar = UseContextResult1
 		local Content = UseMessageInlineViewModelModuleResult.contents[1]
-		Enabled = UseMessageInlineViewModelModuleResult.hasIdentity and (Content ~= nil and Set[Content.kind] == true)
-		local Enabled1: boolean = Enabled
+		v1 = UseMessageInlineViewModelModuleResult.hasIdentity and (Content ~= nil and config[Content.kind] == true)
 		local Size500 = UseTokensResult.Size.Size_500
 		YOffset = (MessageInlineItemMetricsModule.MIN_HEIGHT - Size500) / 2 + (if Content == nil or Content.kind ~= "emoji" then 0 else math.max(0, UseTokensResult.Typography.HeadingSmall.FontSize - UseTokensResult.Typography.BodyLarge.FontSize))
 		local GetIdentityFunction = UseMessageInlineViewModelModuleResult.getIdentity
@@ -70,8 +66,8 @@ return function(p1)
 			}
 		end, { UseTokensResult }) else nil
 		UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: Enabled1 (copy), UseContextResult1 (copy), Size500 (copy), FormatIdentityInlinePrefixModule (upval), GetIdentityFunction (copy), UseMemoResult2 (copy)
-			if Enabled1 then
+			-- upvalues: v1 (copy), UseContextResult1 (copy), Size500 (copy), FormatIdentityInlinePrefixModule (upval), GetIdentityFunction (copy), UseMemoResult2 (copy)
+			if v1 then
 				local Size = if UseContextResult1 then Size500 else nil
 				
 				return function(p2)
@@ -82,7 +78,7 @@ return function(p1)
 				return nil
 			end
 		end, {
-			Enabled1,
+			v1,
 			UseContextResult1,
 			Size500,
 			GetIdentityFunction,
@@ -98,25 +94,25 @@ return function(p1)
 	end
 	local Elements = {}
 	
-	for LayoutOrder, Content in UseMessageInlineViewModelModuleResult.contents do
-		local Entry = Data[Content.kind]
+	for LayoutOrder, content in UseMessageInlineViewModelModuleResult.contents do
+		local Entry = config1[content.kind]
 		
 		if Entry then
 			Elements["content" .. LayoutOrder] = ReactModule.createElement(Entry, {
-				getContent = Content.getContent,
+				getContent = content.getContent,
 				getMessageId = UseMessageInlineViewModelModuleResult.getMessageId,
 				LayoutOrder = LayoutOrder,
 				getLeadingText = if LayoutOrder == 1 then UseMemoResult else nil
 			})
 		end
 	end
-	local T = {}
+	local t = {}
 	
-	if FFlagExpChatMessageListInlineMetricsModule and Enabled then
-		T.Message = ReactModule.createElement(FoundationModule.View, { tag = "col size-full-0 auto-y" }, Elements)
+	if FFlagExpChatMessageListInlineMetricsModule and v1 then
+		t.Message = ReactModule.createElement(FoundationModule.View, { tag = "col size-full-0 auto-y" }, Elements)
 		
 		if ShowAvatar then
-			T.Avatar = ReactModule.createElement(FoundationModule.Image, {
+			t.Avatar = ReactModule.createElement(FoundationModule.Image, {
 				tag = "size-500-500 stroke-standard stroke-default radius-circle",
 				testId = "identity-inline-avatar",
 				ZIndex = 2,
@@ -126,13 +122,13 @@ return function(p1)
 		end
 	else
 		if UseMessageInlineViewModelModuleResult.hasIdentity then
-			T.Identity = ReactModule.createElement(IdentityInlineModule, {
+			t.Identity = ReactModule.createElement(IdentityInlineModule, {
 				getIdentity = UseMessageInlineViewModelModuleResult.getIdentity,
 				showAvatar = ShowAvatar,
 				LayoutOrder = NextOrder()
 			})
 		end
-		T.Message = ReactModule.createElement(FoundationModule.View, {
+		t.Message = ReactModule.createElement(FoundationModule.View, {
 			tag = "col grow size-0 auto-y",
 			LayoutOrder = NextOrder()
 		}, Elements)
@@ -146,9 +142,9 @@ return function(p1)
 			LayoutOrder = 2,
 			tag = {
 				["size-full-0 auto-y"] = true,
-				["row align-x-left gap-xsmall"] = not (FFlagExpChatMessageListInlineMetricsModule and Enabled)
+				["row align-x-left gap-xsmall"] = not (FFlagExpChatMessageListInlineMetricsModule and v1)
 			}
-		}, T),
+		}, t),
 		Finish = if FFlagExpChatMessageListFinishIntervalsModule and (FFlagExpChatMessageListScrollParityModule or UseContextResult ~= nil) then ReactModule.createElement(FinishMessageRenderIntervalsModule, { itemSignal = p1.itemSignal }) else nil
 	})
 end

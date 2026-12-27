@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
-local Data = {
+﻿local TelemetryService = game:GetService("TelemetryService")
+local config = {
 	eventName = "ModalImpression",
 	description = "Sent when a modal is shown",
 	links = "",
@@ -14,8 +11,8 @@ local Data = {
 }
 
 return function(ModalId, ModalType)
-	-- upvalues: TelemetryService (copy), Data (copy)
-	TelemetryService:LogEvent(Data, {
+	-- upvalues: TelemetryService (copy), config (copy)
+	TelemetryService:LogEvent(config, {
 		standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
 		customFields = { modalId = ModalId, modalType = ModalType }
 	})

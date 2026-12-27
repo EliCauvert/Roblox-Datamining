@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local GuiService = game:GetService("GuiService")
 local HttpService = game:GetService("HttpService")
@@ -42,6 +39,8 @@ return ReactModule.memo(function(p1)
 		
 		if Success then
 			GuiService:BroadcastNotification(Result, NotificationType.OpenCustomWebView)
+			
+			return
 		else
 			warn("Failed to encode notification data for bedui webview link")
 		end
@@ -64,6 +63,8 @@ return ReactModule.memo(function(p1)
 			-- upvalues: ControlState (upval), UseBindingResult2 (copy)
 			if Hover == ControlState.Hover then
 				UseBindingResult2(true)
+				
+				return
 			else
 				UseBindingResult2(false)
 			end

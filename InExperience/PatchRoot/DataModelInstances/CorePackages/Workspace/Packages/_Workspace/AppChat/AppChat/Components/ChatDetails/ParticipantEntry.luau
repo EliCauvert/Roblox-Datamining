@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FFlagAppChatUseProfileFrameThumbnailModule = require(AppChat.Flags.FFlagAppChatUseProfileFrameThumbnail)
 local CryoModule = require(Parent.Cryo)
@@ -13,11 +10,11 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local Repeated = string.rep("W", 20)
-local Flags = { showDivider = true }
+local config = { showDivider = true }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), Flags (copy), UseUserDataModule (copy), UseTokensFunction (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), ReactModule (copy), GetTextSizeFunction (copy), Repeated (copy), FoundationModule (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(Flags, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseUserDataModule (copy), UseTokensFunction (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), ReactModule (copy), GetTextSizeFunction (copy), Repeated (copy), FoundationModule (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseUserDataModuleResult = UseUserDataModule(UnionResult.userId)
 	local UseTokensResult = UseTokensFunction()
 	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if FFlagEnableBlackbirdCheck then UnionResult.userId else nil)
@@ -35,15 +32,6 @@ return ReactModule.memo(function(p1)
 	end, {
 		UseTokensResult.Typography.TitleLarge.Font,
 		UseTokensResult.Typography.TitleLarge.FontSize
-	})
-	local UseMemoResult1 = ReactModule.useMemo(function(): UDim2
-		-- upvalues: GetTextSizeFunction (upval), UseTokensResult (copy)
-		local RobloxStudio = GetTextSizeFunction("Roblox Studio", UseTokensResult.Typography.CaptionMedium.FontSize, UseTokensResult.Typography.CaptionMedium.Font, Vector2.zero)
-		
-		return UDim2.fromOffset(RobloxStudio.X, RobloxStudio.Y)
-	end, {
-		UseTokensResult.Typography.CaptionMedium.Font,
-		UseTokensResult.Typography.CaptionMedium.FontSize
 	})
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -65,7 +53,15 @@ return ReactModule.memo(function(p1)
 		UserInfo = ReactModule.createElement(FoundationModule.View, { tag = "col fill auto-y clip", LayoutOrder = 2 }, {
 			UserDataSkeleton = ReactModule.createElement(FoundationModule.Skeleton, {
 				LayoutOrder = 1,
-				Size = UDim2.new(UseMemoResult.X, UseMemoResult.Y + UseMemoResult1.Y),
+				Size = UDim2.new(UseMemoResult.X, UseMemoResult.Y + ReactModule.useMemo(function(): UDim2
+					-- upvalues: GetTextSizeFunction (upval), UseTokensResult (copy)
+					local RobloxStudio = GetTextSizeFunction("Roblox Studio", UseTokensResult.Typography.CaptionMedium.FontSize, UseTokensResult.Typography.CaptionMedium.Font, Vector2.zero)
+					
+					return UDim2.fromOffset(RobloxStudio.X, RobloxStudio.Y)
+				end, {
+					UseTokensResult.Typography.CaptionMedium.Font,
+					UseTokensResult.Typography.CaptionMedium.FontSize
+				}).Y),
 				Visible = UseUserDataModuleResult.isLoading
 			}),
 			DisplayName = if FFlagEnableBlackbirdCheck and UseIsRobloxSubscriberResult then ReactModule.createElement(FoundationModule.View, {

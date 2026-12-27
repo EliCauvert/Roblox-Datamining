@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local TimeToInteractiveTracker = require(Parent.TimeToInteractiveTracker).TimeToInteractiveTracker
@@ -14,11 +11,11 @@ local FIntMomentsSurfaceLoadTTISamplingRate = SharedFlagsModule.FIntMomentsSurfa
 local Count = 0
 local ClockTime = nil
 
-local function scheduleCapTimeout(Count1)
+local function _(Count1)
 	-- upvalues: SharedFlagsModule (copy), Count (ref), TimeToInteractiveTracker (copy), AnalyticsModule (copy), ClockTime (ref)
 	local FIntMomentsSurfaceLoadTTIMaxMs: number = SharedFlagsModule.FIntMomentsSurfaceLoadTTIMaxMs
 	
-	if not (FIntMomentsSurfaceLoadTTIMaxMs <= 0) then
+	if FIntMomentsSurfaceLoadTTIMaxMs > 0 then
 		task.delay(FIntMomentsSurfaceLoadTTIMaxMs / 1000, function()
 			-- upvalues: Count1 (copy), Count (upval), TimeToInteractiveTracker (upval), AnalyticsModule (upval), ClockTime (upval)
 			if Count1 == Count then
@@ -34,9 +31,12 @@ local function scheduleCapTimeout(Count1)
 						
 						return
 					end
+					return
 				end
 			end
 		end)
+		
+		return
 	end
 end
 
@@ -50,7 +50,7 @@ return {
 		local Count1: number = Count
 		local FIntMomentsSurfaceLoadTTIMaxMs: number = SharedFlagsModule.FIntMomentsSurfaceLoadTTIMaxMs
 		
-		if not (FIntMomentsSurfaceLoadTTIMaxMs <= 0) then
+		if FIntMomentsSurfaceLoadTTIMaxMs > 0 then
 			task.delay(FIntMomentsSurfaceLoadTTIMaxMs / 1000, function()
 				-- upvalues: Count1 (copy), Count (upval), TimeToInteractiveTracker (upval), AnalyticsModule (upval), ClockTime (upval)
 				if Count1 == Count then
@@ -66,9 +66,12 @@ return {
 							
 							return
 						end
+						return
 					end
 				end
 			end)
+			
+			return
 		end
 	end,
 	isSessionActive = function(): boolean
@@ -91,6 +94,8 @@ return {
 		
 		if Events ~= nil and Events.Watch_MomentsFeed ~= nil then
 			TimeToInteractiveTracker.trackMilestone("Watch_MomentsFeed", Milestone.RenderStarted)
+			
+			return
 		end
 	end,
 	surfaceMounted = function()
@@ -99,6 +104,8 @@ return {
 		
 		if Events ~= nil and Events.Watch_MomentsFeed ~= nil then
 			TimeToInteractiveTracker.trackMilestone("Watch_MomentsFeed", Milestone.SurfaceMounted)
+			
+			return
 		end
 	end,
 	primaryDataStarted = function()
@@ -107,6 +114,8 @@ return {
 		
 		if Events ~= nil and Events.Watch_MomentsFeed ~= nil then
 			TimeToInteractiveTracker.trackMilestone("Watch_MomentsFeed", Milestone.PrimaryDataStarted.Name)
+			
+			return
 		end
 	end,
 	primaryDataNetworkFetch = function()
@@ -115,6 +124,8 @@ return {
 		
 		if Events ~= nil and Events.Watch_MomentsFeed ~= nil then
 			TimeToInteractiveTracker.trackSubphase("Watch_MomentsFeed", Milestone.PrimaryDataStarted.Name, Milestone.PrimaryDataStarted.Subphase.NetworkFetch)
+			
+			return
 		end
 	end,
 	primaryDataResponseReceived = function()
@@ -123,6 +134,8 @@ return {
 		
 		if Events ~= nil and Events.Watch_MomentsFeed ~= nil then
 			TimeToInteractiveTracker.trackSubphase("Watch_MomentsFeed", Milestone.PrimaryDataStarted.Name, Milestone.PrimaryDataStarted.Subphase.ResponseReceived)
+			
+			return
 		end
 	end,
 	primaryDataReady = function()
@@ -131,6 +144,8 @@ return {
 		
 		if Events ~= nil and Events.Watch_MomentsFeed ~= nil then
 			TimeToInteractiveTracker.trackMilestone("Watch_MomentsFeed", Milestone.PrimaryDataReady.Name)
+			
+			return
 		end
 	end,
 	markSurfaceReady = function(Subcategory)
@@ -151,6 +166,7 @@ return {
 				
 				return
 			end
+			return
 		else
 			if Subcategory ~= nil then
 				TimeToInteractiveTracker.updateMetadata("Watch_MomentsFeed", { subcategory = Subcategory })

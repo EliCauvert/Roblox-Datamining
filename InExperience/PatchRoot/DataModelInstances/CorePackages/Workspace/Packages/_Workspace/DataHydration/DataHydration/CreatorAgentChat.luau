@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local SharedFlagsModule = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags)
+﻿local SharedFlagsModule = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags)
 local TypesModule = require(script.types)
 local FFlagBuildExperienceManageGamePass = SharedFlagsModule.FFlagBuildExperienceManageGamePass
 local FFlagBuildExperienceManageSubscription = SharedFlagsModule.FFlagBuildExperienceManageSubscription

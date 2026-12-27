@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
 local InteractiveAlert = require(CorePackages.Packages.UIBlox).App.Dialog.Alert.InteractiveAlert
 local Parent = script.Parent.Parent
-local Parent1 = Parent.Parent
 local HumanoidViewportModule = require(Parent.HumanoidViewport)
-local GetConformedHumanoidDescriptionModule = require(Parent1.GetConformedHumanoidDescription)
+local GetConformedHumanoidDescriptionModule = require(Parent.Parent.GetConformedHumanoidDescription)
 local PromptWithAvatarViewport = RoactModule.PureComponent:extend("PromptWithAvatarViewport")
 PromptWithAvatarViewport.validateProps = TModule.strictInterface({
 	humanoidDescription = TModule.instanceOf("HumanoidDescription"),
@@ -24,9 +20,7 @@ function PromptWithAvatarViewport.init(p1)
 	-- upvalues: RoactModule (copy)
 	p1.mounted = false
 	p1.middleContentRef = RoactModule.createRef()
-	local Binding, Binding2 = RoactModule.createBinding(UDim2.new(1, 0, 0, 200))
-	p1.contentSize = Binding
-	p1.updateContentSize = Binding2
+	p1.contentSize, p1.updateContentSize = RoactModule.createBinding(UDim2.new(1, 0, 0, 200))
 	p1:setState({
 		conformedHumanoidDescription = nil,
 		getConformedDescriptionFailed = false
@@ -95,11 +89,15 @@ function PromptWithAvatarViewport.getConformedHumanoidDescription(p1, HumanoidDe
 		-- upvalues: p1 (copy)
 		if p1.mounted then
 			p1:setState({ conformedHumanoidDescription = Result })
+			
+			return
 		end
 	end, function(_)
 		-- upvalues: p1 (copy)
 		if p1.mounted then
 			p1:setState({ getConformedDescriptionFailed = true })
+			
+			return
 		end
 	end)
 end

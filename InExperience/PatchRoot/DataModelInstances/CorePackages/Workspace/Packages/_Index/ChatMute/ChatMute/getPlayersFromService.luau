@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-return function(Text: string)
+﻿return function(Text: string)
 	local Players = game:GetService("Players")
 	
 	if not Text then
@@ -12,13 +9,13 @@ return function(Text: string)
 	if string.sub(Lowered, 1, 1) == "@" then
 		local Segment = string.sub(Lowered, 2)
 		
-		for _, Player in Players:GetPlayers() do
-			if string.lower(Player.Name) == Segment then
+		for _, player in Players:GetPlayers() do
+			if string.lower(player.Name) == Segment then
 				return {
 					{
-						userId = tostring(Player.UserId),
-						username = Player.Name,
-						displayName = Player.DisplayName
+						userId = tostring(player.UserId),
+						username = player.Name,
+						displayName = player.DisplayName
 					}
 				}
 			end
@@ -27,12 +24,12 @@ return function(Text: string)
 	else
 		local List = {}
 		
-		for _, Player in Players:GetPlayers() do
-			if string.lower(Player.DisplayName) == Lowered then
+		for _, player1 in Players:GetPlayers() do
+			if string.lower(player1.DisplayName) == Lowered then
 				table.insert(List, {
-					userId = tostring(Player.UserId),
-					username = Player.Name,
-					displayName = Player.DisplayName
+					userId = tostring(player1.UserId),
+					username = player1.Name,
+					displayName = player1.DisplayName
 				})
 			end
 		end

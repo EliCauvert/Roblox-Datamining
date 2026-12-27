@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local CryoModule = require(Parent1.Cryo)
 local ReactModule = require(Parent1.React)
@@ -13,7 +10,7 @@ local IconTabModule = require(script.Parent.IconTab)
 local HorizontalContainerModule = require(script.Parent.HorizontalContainer)
 local _ = require(script.Parent.Types)
 local ConstantsModule = require(script.Parent.Constants)
-local Data = {
+local config = {
 	selection = { 1 },
 	items = {},
 	padding = {
@@ -28,8 +25,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: Object (copy), Data (copy), UseCursorModule (copy), HorizontalContainerModule (copy), ConstantsModule (copy), ReactModule (copy), InteractableListModule (copy), CryoModule (copy), IconTabModule (copy), SelectionModeModule (copy)
-	local AssignResult = Object.assign({}, Data, p1)
+	-- upvalues: Object (copy), config (copy), UseCursorModule (copy), HorizontalContainerModule (copy), ConstantsModule (copy), ReactModule (copy), InteractableListModule (copy), CryoModule (copy), IconTabModule (copy), SelectionModeModule (copy)
+	local AssignResult = Object.assign({}, config, p1)
 	local UseCursorModuleResult = UseCursorModule(UDim.new(0.5, 0), 0)
 	
 	return HorizontalContainerModule({

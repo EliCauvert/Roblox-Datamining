@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local _ = require(Parent.AppPageShell)
 local _ = require(Parent.Signals)
@@ -9,22 +6,22 @@ local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiVerticalFeedRulesModule = require(SduiSharedUtilities.SduiVerticalFeedRules)
 local _ = require(SduiSharedUtilities.SduiIntegrationTypes)
 local GetComponentConfigPropFunction = SduiCoreSystemModule.getComponentConfigProp
-local T = {}
+local t = {}
 
-local function isSet(Enabled): boolean --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
+local function _(Enabled): boolean
 	return Enabled ~= nil and (Enabled ~= false and (Enabled ~= 0 and Enabled ~= ""))
 end
 
-local List = {
+local list = {
 	"enableBackToTop",
 	"feedTopMargin",
 	"contentTag",
 	"onScrollToEnd"
 }
 
-local function readProp(p1, p2, GapAfterFirstItemProp) --[[ Line: 47 | Recovered 4 calls inlined by the compiler ]]
+local _ = function(p1, p2, p3)
 	-- upvalues: GetComponentConfigPropFunction (copy)
-	return if GapAfterFirstItemProp == nil then nil else GetComponentConfigPropFunction(p2, GapAfterFirstItemProp, p1)
+	return if p3 == nil then nil else GetComponentConfigPropFunction(p2, p3, p1)
 end
 
 local function getEntryOrder(p1)
@@ -32,8 +29,8 @@ local function getEntryOrder(p1)
 	local List = {}
 	local ChildComponentTypes = {}
 	
-	for i, Config in p1.configs do
-		local ChildComponentType = SduiVerticalFeedRulesModule.getChildComponentType(Config, p1.sduiContext)
+	for i, config in p1.configs do
+		local ChildComponentType = SduiVerticalFeedRulesModule.getChildComponentType(config, p1.sduiContext)
 		
 		if ChildComponentType ~= nil then
 			table.insert(List, i)
@@ -42,7 +39,7 @@ local function getEntryOrder(p1)
 			p1.onEntryWithoutComponentType(i)
 		end
 	end
-	local function layoutOrderOf(p2)
+	local function _(p2)
 		-- upvalues: SduiVerticalFeedRulesModule (upval), p1 (copy)
 		return SduiVerticalFeedRulesModule.getChildLayoutOrder(p1.configs[p2], p2)
 	end
@@ -61,48 +58,48 @@ end
 return {
 	buildListContent = function(p2)
 		-- upvalues: getEntryOrder (copy), SduiVerticalFeedRulesModule (copy)
-		local Items = {}
+		local List = {}
 		local GetEntrySpacingAfterFunction = p2.getEntrySpacingAfter
 		local RenderEntryFunction = p2.renderEntry
 		local v1 = nil
 		local EntryOrder, EntryOrder2 = getEntryOrder(p2)
 		
-		for _, Value in EntryOrder do
-			local Setting = p2.configs[Value]
-			local EntryOrderEntry = EntryOrder2[Value]
-			table.insert(Items, {
-				key = `item{Value}_{EntryOrderEntry}`,
+		for _, value in EntryOrder do
+			local Config = p2.configs[value]
+			local EntryOrderEntry = EntryOrder2[value]
+			table.insert(List, {
+				key = `item{value}_{EntryOrderEntry}`,
 				spacingBefore = if GetEntrySpacingAfterFunction and v1 then GetEntrySpacingAfterFunction(v1) else nil,
-				zIndex = SduiVerticalFeedRulesModule.getChildZIndex(Setting, Value),
+				zIndex = SduiVerticalFeedRulesModule.getChildZIndex(Config, value),
 				render = function()
-					-- upvalues: RenderEntryFunction (copy), Setting (copy), Value (copy), EntryOrderEntry (copy)
-					return RenderEntryFunction(Setting, Value, EntryOrderEntry)
+					-- upvalues: RenderEntryFunction (copy), Config (copy), value (copy), EntryOrderEntry (copy)
+					return RenderEntryFunction(Config, value, EntryOrderEntry)
 				end
 			})
-			v1 = Value
+			v1 = value
 		end
 		local Footer = p2.footer
 		
 		if Footer ~= nil and v1 ~= nil then
-			table.insert(Items, {
+			table.insert(List, {
 				key = Footer.key,
 				spacingBefore = if GetEntrySpacingAfterFunction then GetEntrySpacingAfterFunction(v1) else nil,
 				render = Footer.render
 			})
 		end
-		return { items = Items, itemSpacing = p2.itemSpacing }
+		return { items = List, itemSpacing = p2.itemSpacing }
 	end,
 	readRootProps = function(p3, p4, p5)
-		-- upvalues: GetComponentConfigPropFunction (copy), List (copy), T (copy), readProp (copy), isSet (copy)
+		-- upvalues: GetComponentConfigPropFunction (copy), list (copy), t (copy)
 		local IsData: boolean = p4.isComponentFilteredSignal ~= nil and p4.isComponentFilteredSignal(p3).data == true
 		local ComponentConfigProp, ComponentConfigProp2 = GetComponentConfigPropFunction(p4, p5.itemsProp, p3)
 		local ScrollOnlyProp = nil
 		
-		for _, Value in List do
-			local Prop = readProp(p3, p4, Value)
+		for _, value in list do
+			local ComponentConfigProp1 = if value == nil then nil else GetComponentConfigPropFunction(p4, value, p3)
 			
-			if isSet(Prop) then
-				ScrollOnlyProp = Value
+			if ComponentConfigProp1 ~= nil and (ComponentConfigProp1 ~= false and (ComponentConfigProp1 ~= 0 and ComponentConfigProp1 ~= "")) then
+				ScrollOnlyProp = value
 				break
 			end
 		end
@@ -111,11 +108,11 @@ return {
 		local SamePoolItemGapProp = p5.samePoolItemGapProp
 		
 		return {
-			configs = if IsData then T else ComponentConfigProp or T,
+			configs = if IsData then t else ComponentConfigProp or t,
 			lacksItemsProp = not IsData and ComponentConfigProp2 == nil,
-			gapBetween = readProp(p3, p4, ItemGapProp),
-			gapAfterFirst = readProp(p3, p4, GapAfterFirstItemProp),
-			samePoolGap = readProp(p3, p4, SamePoolItemGapProp),
+			gapBetween = if ItemGapProp == nil then nil else GetComponentConfigPropFunction(p4, ItemGapProp, p3),
+			gapAfterFirst = if GapAfterFirstItemProp == nil then nil else GetComponentConfigPropFunction(p4, GapAfterFirstItemProp, p3),
+			samePoolGap = if SamePoolItemGapProp == nil then nil else GetComponentConfigPropFunction(p4, SamePoolItemGapProp, p3),
 			pageBottomPadding = GetComponentConfigPropFunction(p4, "pageBottomPadding", p3),
 			impressionsTag = GetComponentConfigPropFunction(p4, "impressionsTag", p3),
 			selectionBehaviorLeft = GetComponentConfigPropFunction(p4, "selectionBehaviorLeft", p3),

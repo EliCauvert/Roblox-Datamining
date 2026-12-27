@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local UIBloxModule = require(Parent.UIBlox)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local EmptyState = UIBloxModule.App.Indicator.EmptyState
 local TextKeysModule = require(AvatarExperienceProfilePictureEditor.Common.TextKeys)

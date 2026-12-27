@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local FFlagSquadsEnableFoundationTestIdsModule = require(Squads.Flags.FFlagSquadsEnableFoundationTestIds)
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local SquadExternalContractProviderModule = require(Parent.SquadsCore.SquadExternalContractProvider)
 local _ = require(Parent.SquadsCore.Types)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -25,7 +21,7 @@ local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local View = FoundationModule.View
 local GetSubscribedScheduledSquadsFunction = require(Parent.SquadsCore.NetworkRequests).getSubscribedScheduledSquads
-local SquadExternalContractContext = SquadExternalContractProviderModule.SquadExternalContractContext
+local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
 local SubscribeToScheduledSquadFunction = require(Parent.SquadsCore.NetworkRequests).subscribeToScheduledSquad
@@ -168,21 +164,19 @@ return function(p1)
 						elseif IsTextMatch1 then
 							UnsubscribeFromScheduledSquadFunction({ scheduledGroupUpId = AdditionalInfo.scheduledGroupUpId }, function()
 								-- upvalues: CryoModule (upval), AdditionalInfo (upval), UseLocalUserIdResult (upval), UseStateResult2_1 (upval), UseStateResult1 (upval), i (upval)
-								local JoinResult = CryoModule.Dictionary.join(AdditionalInfo, {
+								UseStateResult2_1(CryoModule.List.replaceIndex(UseStateResult1, i, (CryoModule.Dictionary.join(AdditionalInfo, {
 									subscribers = CryoModule.List.filter(AdditionalInfo.subscribers, function(p2): boolean
 										-- upvalues: UseLocalUserIdResult (upval)
 										return tostring(p2.userId) ~= tostring(UseLocalUserIdResult)
 									end)
-								})
-								UseStateResult2_1(CryoModule.List.replaceIndex(UseStateResult1, i, JoinResult))
+								}))))
 							end, UseResult1)
 						else
 							SubscribeToScheduledSquadFunction({ scheduledGroupUpId = AdditionalInfo.scheduledGroupUpId }, function()
 								-- upvalues: CryoModule (upval), AdditionalInfo (upval), UseLocalUserIdResult (upval), UseStateResult2_1 (upval), UseStateResult1 (upval), i (upval)
-								local JoinResult = CryoModule.Dictionary.join(AdditionalInfo, {
+								UseStateResult2_1(CryoModule.List.replaceIndex(UseStateResult1, i, (CryoModule.Dictionary.join(AdditionalInfo, {
 									subscribers = CryoModule.List.join(AdditionalInfo.subscribers, { { userId = UseLocalUserIdResult } })
-								})
-								UseStateResult2_1(CryoModule.List.replaceIndex(UseStateResult1, i, JoinResult))
+								}))))
 							end, UseResult1)
 						end
 						UseContextResult.fireSquadAnalytics(EventNamesModule.ScheduledSquadAction, {

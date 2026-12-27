@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local CombineReactTagsFunction = require(Parent.RoactUtils).combineReactTags
-local UIBloxModule = require(Parent.UIBlox)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local View = FoundationModule.View
 local ResponsiveModule = require(Parent.Responsive)
-local TooltipOrientation = UIBloxModule.App.Dialog.Enum.TooltipOrientation
+local TooltipOrientation = require(Parent.UIBlox).App.Dialog.Enum.TooltipOrientation
 local IconWithTooltip = require(Parent.AppBlox).IconWithTooltip
 local SduiTextIconRowModule = require(ServerDrivenUi.Content.SduiTextIconRow)
 local Images = require(Parent.FoundationImages).Images
@@ -57,7 +53,6 @@ return ReactModule.memo(function(p1)
 			TitleGap = UseTokensResult.Gap.XSmall
 		end
 	end
-	local Element = if p1.iconComponent then ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 2 }, { IconComponent = p1.iconComponent }) else p1.iconComponent
 	local CombineReactTagsResult = if FFlagLuaAppEnableSduiHomePage then CombineReactTagsFunction(p1.tag, if p1.testId then `data-testid={p1.testId}` else nil) else nil
 	
 	return ReactModule.createElement("Frame", {
@@ -126,7 +121,7 @@ return ReactModule.memo(function(p1)
 				selectable = HasOnTitleActivated1
 			}) or nil)
 		}),
-		IconWithTooltip = Element or (HasInfoText and p1.infoText and ReactModule.createElement(IconWithTooltip, {
+		IconWithTooltip = (if p1.iconComponent then ReactModule.createElement(View, { tag = "auto-xy", LayoutOrder = 2 }, { IconComponent = p1.iconComponent }) else p1.iconComponent) or (HasInfoText and p1.infoText and ReactModule.createElement(IconWithTooltip, {
 			layoutOrder = 2,
 			triggerPointName = "IconWithTooltip",
 			supportVR = true,

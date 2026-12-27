@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local SignalsModule = require(Parent.Signals)
 local CryoModule = require(Parent.Cryo)
@@ -15,13 +12,13 @@ local FFlagMomentsReactToFeedItemV2Module = require(Moments.Flags.FFlagMomentsRe
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 local ReactionType = MomentsTypesModule.Enums.ReactionType
-local T = {}
+local t = {}
 
 return function(p1)
-	-- upvalues: MomentsGetMomentsReactionsStoreModule (copy), Debounce (copy), CreateSignalFunction (copy), T (copy), CreateComputedFunction (copy), ReactionType (copy), CryoModule (copy), ReactionActionModule (copy), MomentsResolveEmoteIdModule (copy), FFlagMomentsReactToFeedItemV2Module (copy)
-	local p2 = p1 or {}
-	local MomentsGetMomentsReactionsStoreModuleResult = if p2.momentsReactionsStore == nil then MomentsGetMomentsReactionsStoreModule(false) else p2.momentsReactionsStore
-	local Debounce1 = p2.debounce or Debounce
+	-- upvalues: MomentsGetMomentsReactionsStoreModule (copy), Debounce (copy), CreateSignalFunction (copy), t (copy), CreateComputedFunction (copy), ReactionType (copy), CryoModule (copy), ReactionActionModule (copy), MomentsResolveEmoteIdModule (copy), FFlagMomentsReactToFeedItemV2Module (copy)
+	local P0 = p1 or {}
+	local MomentsGetMomentsReactionsStoreModuleResult = if P0.momentsReactionsStore == nil then MomentsGetMomentsReactionsStoreModule(false) else P0.momentsReactionsStore
+	local Debounce1 = P0.debounce or Debounce
 	local Signal, Signal2 = CreateSignalFunction({})
 	local Tbl = {}
 	local Tbl1 = {}
@@ -31,11 +28,11 @@ return function(p1)
 	local Tbl5 = {}
 	local Count = 0
 	
-	local function updateReaction(p3)
+	local function updateReaction(p2)
 		-- upvalues: Signal (copy), ReactionActionModule (upval), CryoModule (upval), Signal2 (copy)
-		local Action = p3.action
-		local Reaction = p3.reaction
-		local MomentId = p3.momentId
+		local Action = p2.action
+		local Reaction = p2.reaction
+		local MomentId = p2.momentId
 		local SignalResult = Signal(false)
 		local SignalResultEntry = SignalResult[MomentId] or {}
 		local UserReaction = SignalResultEntry.userReaction
@@ -62,62 +59,58 @@ return function(p1)
 		Signal2((CryoModule.Dictionary.union(SignalResult, { [MomentId] = SignalResultEntry })))
 	end
 	
-	local function postReactToFeedItemV2(p3)
+	local function postReactToFeedItemV2(p2)
 		-- upvalues: MomentsGetMomentsReactionsStoreModuleResult (copy), MomentsResolveEmoteIdModule (upval)
 		local T = if MomentsGetMomentsReactionsStoreModuleResult.getEmojis == nil then {} else MomentsGetMomentsReactionsStoreModuleResult.getEmojis(false)
 		local ReactToFeedItemV2Function = MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItemV2
 		assert(ReactToFeedItemV2Function ~= nil, "expected reactToFeedItemV2 when FFlagMomentsReactToFeedItemV2 is on")
 		
 		return ReactToFeedItemV2Function({
-			feedItemId = p3.feedItemId,
-			reactionType = p3.reactionType,
-			emoteId = MomentsResolveEmoteIdModule.resolveEmoteIdForReaction(T, p3.reactionType),
-			feedSessionId = p3.feedSessionId
+			feedItemId = p2.feedItemId,
+			reactionType = p2.reactionType,
+			emoteId = MomentsResolveEmoteIdModule.resolveEmoteIdForReaction(T, p2.reactionType),
+			feedSessionId = p2.feedSessionId
 		})
 	end
 	
-	local function postReactionRequest(p3)
+	local function _(p2)
 		-- upvalues: FFlagMomentsReactToFeedItemV2Module (upval), postReactToFeedItemV2 (copy), MomentsGetMomentsReactionsStoreModuleResult (copy)
-		if FFlagMomentsReactToFeedItemV2Module then
-			return postReactToFeedItemV2(p3)
-		else
-			return MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItem(p3)
-		end
+		return if FFlagMomentsReactToFeedItemV2Module then postReactToFeedItemV2(p2) else MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItem(p2)
 	end
 	
 	local function flushSync(EntityId, FeedItemId, EntityType, FeedSessionId)
-		-- upvalues: Tbl4 (copy), Signal (copy), T (upval), FFlagMomentsReactToFeedItemV2Module (upval), postReactToFeedItemV2 (copy), MomentsGetMomentsReactionsStoreModuleResult (copy)
+		-- upvalues: Tbl4 (copy), Signal (copy), t (upval), FFlagMomentsReactToFeedItemV2Module (upval), postReactToFeedItemV2 (copy), MomentsGetMomentsReactionsStoreModuleResult (copy)
 		local Entry = Tbl4[EntityId]
 		local Reaction = if Entry == nil then nil else Entry.reaction
-		local UserReaction = (Signal(false)[EntityId] or T).userReaction
+		local UserReaction = (Signal(false)[EntityId] or t).userReaction
 		
 		if UserReaction == Reaction then return end
 		local Reaction1 = if UserReaction == nil then Reaction else UserReaction
 		Tbl4[EntityId] = { reaction = UserReaction }
-		local Data = {
+		local config = {
 			feedItemId = FeedItemId,
 			entityType = EntityType,
 			entityId = EntityId,
 			reactionType = Reaction1,
 			feedSessionId = FeedSessionId
 		}
-		local PostReactToFeedItemVResult = if FFlagMomentsReactToFeedItemV2Module then postReactToFeedItemV2(Data) else MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItem(Data)
+		local PostReactToFeedItemVResult = if FFlagMomentsReactToFeedItemV2Module then postReactToFeedItemV2(config) else MomentsGetMomentsReactionsStoreModuleResult.reactToFeedItem(config)
 		
 		if type(PostReactToFeedItemVResult) == "table" and PostReactToFeedItemVResult.catch ~= nil then
 			PostReactToFeedItemVResult:catch(function() end)
 		end
 	end
 	
-	local function seedSyncBaseline(EntityId) --[[ Line: 285 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: Tbl4 (copy), Signal (copy), T (upval)
-		if Tbl4[EntityId] == nil then
-			Tbl4[EntityId] = { reaction = (Signal(false)[EntityId] or T).userReaction }
+	local _ = function(Key)
+		-- upvalues: Tbl4 (copy), Signal (copy), t (upval)
+		if Tbl4[Key] == nil then
+			Tbl4[Key] = { reaction = (Signal(false)[Key] or t).userReaction }
 		end
 	end
 	
-	local function scheduleSync(p3) --[[ Line: 294 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p2)
 		-- upvalues: Tbl5 (copy), Count (ref), Debounce1 (copy), flushSync (copy)
-		local EntityId = p3.entityId
+		local EntityId = p2.entityId
 		local Entry: (any, any, any) -> () = Tbl5[EntityId]
 		
 		if Entry == nil then
@@ -126,49 +119,50 @@ return function(p1)
 				-- upvalues: Count1 (copy), Count (upval), flushSync (upval), EntityId (copy)
 				if Count1 == Count then
 					flushSync(EntityId, FeedItemId, EntityType, FeedSessionId)
+					
+					return
 				end
 			end, 0.5)
 			Tbl5[EntityId] = Entry
 		end
-		Entry(p3.feedItemId, p3.entityType, p3.feedSessionId)
+		Entry(p2.feedItemId, p2.entityType, p2.feedSessionId)
 	end
 	
 	return {
 		getReactionsByMomentId = Signal,
-		getReactions = function(p3, p4)
-			-- upvalues: Signal (copy), T (upval)
-			return Signal(p4 or false)[p3] or T
+		getReactions = function(p2, p3)
+			-- upvalues: Signal (copy), t (upval)
+			return Signal(p3 or false)[p2] or t
 		end,
 		getReactionsForMoment = function(Key)
-			-- upvalues: Tbl (copy), CreateComputedFunction (upval), Signal (copy), T (upval)
+			-- upvalues: Tbl (copy), CreateComputedFunction (upval), Signal (copy), t (upval)
 			if Tbl[Key] == nil then
-				Tbl[Key] = CreateComputedFunction(function(p3)
-					-- upvalues: Key (copy), Signal (upval), T (upval)
-					return Signal(p3 or false)[Key] or T
+				Tbl[Key] = CreateComputedFunction(function(p2)
+					-- upvalues: Key (copy), Signal (upval), t (upval)
+					return Signal(p2 or false)[Key] or t
 				end)
 			end
 			return Tbl[Key]
 		end,
 		getUserReactionForMoment = function(Key)
-			-- upvalues: Tbl1 (copy), CreateComputedFunction (upval), Signal (copy), T (upval)
+			-- upvalues: Tbl1 (copy), CreateComputedFunction (upval), Signal (copy), t (upval)
 			if Tbl1[Key] == nil then
-				Tbl1[Key] = CreateComputedFunction(function(p3)
-					-- upvalues: Key (copy), Signal (upval), T (upval)
-					return (Signal(p3 or false)[Key] or T).userReaction
+				Tbl1[Key] = CreateComputedFunction(function(p2)
+					-- upvalues: Key (copy), Signal (upval), t (upval)
+					return (Signal(p2 or false)[Key] or t).userReaction
 				end)
 			end
 			return Tbl1[Key]
 		end,
 		getTotalReactionCountForMoment = function(Key)
-			-- upvalues: Tbl2 (copy), CreateComputedFunction (upval), Signal (copy), T (upval), ReactionType (upval)
+			-- upvalues: Tbl2 (copy), CreateComputedFunction (upval), Signal (copy), t (upval), ReactionType (upval)
 			if Tbl2[Key] == nil then
-				Tbl2[Key] = CreateComputedFunction(function(p3): number
-					-- upvalues: Key (copy), Signal (upval), T (upval), ReactionType (upval)
+				Tbl2[Key] = CreateComputedFunction(function(p2): number
+					-- upvalues: Key (copy), Signal (upval), t (upval), ReactionType (upval)
 					local Total = 0
-					local SignalResultEntry = Signal(p3 or false)[Key] or T
-					
-					for _, Value in ReactionType do
-						Total += SignalResultEntry[Value] or 0
+					local SignalResultEntry = Signal(p2 or false)[Key] or t
+					for _, value in ReactionType do
+						Total += SignalResultEntry[value] or 0
 					end
 					return Total
 				end)
@@ -176,11 +170,11 @@ return function(p1)
 			return Tbl2[Key]
 		end,
 		getIndividualReactionCountsForMoment = function(Key)
-			-- upvalues: Tbl3 (copy), CreateComputedFunction (upval), Signal (copy), T (upval), ReactionType (upval)
+			-- upvalues: Tbl3 (copy), CreateComputedFunction (upval), Signal (copy), t (upval), ReactionType (upval)
 			if Tbl3[Key] == nil then
-				Tbl3[Key] = CreateComputedFunction(function(p3)
-					-- upvalues: Key (copy), Signal (upval), T (upval), ReactionType (upval)
-					local SignalResultEntry = Signal(p3 or false)[Key] or T
+				Tbl3[Key] = CreateComputedFunction(function(p2)
+					-- upvalues: Key (copy), Signal (upval), t (upval), ReactionType (upval)
+					local SignalResultEntry = Signal(p2 or false)[Key] or t
 					local List = {}
 					
 					for _, Reaction in ReactionType do
@@ -204,24 +198,24 @@ return function(p1)
 			local SignalResult = Signal(false)
 			local Copy = table.clone(SignalResult)
 			
-			for i, Value in List do
+			for i, value in List do
 				local SignalResultEntry = SignalResult[i]
 				
-				if SignalResultEntry == nil or SignalResultEntry.userReaction == nil or Value.userReaction ~= nil then
-					Copy[i] = Value
+				if SignalResultEntry == nil or SignalResultEntry.userReaction == nil or value.userReaction ~= nil then
+					Copy[i] = value
 				else
-					local Copy1 = table.clone(Value)
+					local Copy1 = table.clone(value)
 					local UserReaction = SignalResultEntry.userReaction
 					Copy1.userReaction = UserReaction
-					Copy1[UserReaction] = math.max(Value[UserReaction] or 0, SignalResultEntry[UserReaction] or 0)
+					Copy1[UserReaction] = math.max(value[UserReaction] or 0, SignalResultEntry[UserReaction] or 0)
 					Copy[i] = Copy1
 				end
 			end
 			Signal2(Copy)
 		end,
-		setReactions = function(p3, p4)
+		setReactions = function(p2, p3)
 			-- upvalues: Signal2 (copy), CryoModule (upval), Signal (copy)
-			Signal2((CryoModule.Dictionary.union(Signal(false), { [p3] = p4 or {} })))
+			Signal2((CryoModule.Dictionary.union(Signal(false), { [p2] = p3 or {} })))
 		end,
 		clear = function()
 			-- upvalues: Count (ref), Tbl4 (copy), Tbl5 (copy), Signal2 (copy), Tbl (copy), Tbl1 (copy), Tbl2 (copy), Tbl3 (copy)
@@ -235,29 +229,67 @@ return function(p1)
 			table.clear(Tbl3)
 		end,
 		updateReaction = updateReaction,
-		reactToFeedItem = function(p3)
-			-- upvalues: Signal (copy), T (upval), Tbl4 (copy), updateReaction (copy), ReactionActionModule (upval), Tbl5 (copy), Count (ref), Debounce1 (copy), flushSync (copy), seedSyncBaseline (copy), scheduleSync (copy)
-			local UserReaction = (Signal(false)[p3.entityId] or T).userReaction
-			local EntityId = p3.entityId
-			seedSyncBaseline(EntityId)
+		reactToFeedItem = function(p2)
+			-- upvalues: Signal (copy), t (upval), Tbl4 (copy), updateReaction (copy), ReactionActionModule (upval), Tbl5 (copy), Count (ref), Debounce1 (copy), flushSync (copy)
+			local UserReaction = (Signal(false)[p2.entityId] or t).userReaction
+			local EntityId = p2.entityId
+			
+			if Tbl4[EntityId] == nil then
+				Tbl4[EntityId] = { reaction = (Signal(false)[EntityId] or t).userReaction }
+			end
 			updateReaction({
-				action = if UserReaction == nil or UserReaction == p3.reactionType then ReactionActionModule.React else ReactionActionModule.Switch,
-				momentId = p3.entityId,
-				reaction = p3.reactionType
+				action = if UserReaction == nil or UserReaction == p2.reactionType then ReactionActionModule.React else ReactionActionModule.Switch,
+				momentId = p2.entityId,
+				reaction = p2.reactionType
 			})
-			scheduleSync(p3)
+			local EntityId1 = p2.entityId
+			local Entry: (any, any, any) -> () = Tbl5[EntityId1]
+			
+			if Entry == nil then
+				local Count1 = Count
+				Entry = Debounce1(function(FeedItemId, EntityType, FeedSessionId)
+					-- upvalues: Count1 (copy), Count (upval), flushSync (upval), EntityId1 (copy)
+					if Count1 == Count then
+						flushSync(EntityId1, FeedItemId, EntityType, FeedSessionId)
+						
+						return
+					end
+				end, 0.5)
+				Tbl5[EntityId1] = Entry
+			end
+			Entry(p2.feedItemId, p2.entityType, p2.feedSessionId)
+			
 			return nil
 		end,
-		removeFeedItemReaction = function(p3)
-			-- upvalues: Tbl4 (copy), Signal (copy), T (upval), updateReaction (copy), ReactionActionModule (upval), Tbl5 (copy), Count (ref), Debounce1 (copy), flushSync (copy), seedSyncBaseline (copy), scheduleSync (copy)
-			local EntityId = p3.entityId
-			seedSyncBaseline(EntityId)
+		removeFeedItemReaction = function(p2)
+			-- upvalues: Tbl4 (copy), Signal (copy), t (upval), updateReaction (copy), ReactionActionModule (upval), Tbl5 (copy), Count (ref), Debounce1 (copy), flushSync (copy)
+			local EntityId = p2.entityId
+			
+			if Tbl4[EntityId] == nil then
+				Tbl4[EntityId] = { reaction = (Signal(false)[EntityId] or t).userReaction }
+			end
 			updateReaction({
 				action = ReactionActionModule.Unreact,
-				momentId = p3.entityId,
-				reaction = p3.reactionType
+				momentId = p2.entityId,
+				reaction = p2.reactionType
 			})
-			scheduleSync(p3)
+			local EntityId1 = p2.entityId
+			local Entry: (any, any, any) -> () = Tbl5[EntityId1]
+			
+			if Entry == nil then
+				local Count1 = Count
+				Entry = Debounce1(function(FeedItemId, EntityType, FeedSessionId)
+					-- upvalues: Count1 (copy), Count (upval), flushSync (upval), EntityId1 (copy)
+					if Count1 == Count then
+						flushSync(EntityId1, FeedItemId, EntityType, FeedSessionId)
+						
+						return
+					end
+				end, 0.5)
+				Tbl5[EntityId1] = Entry
+			end
+			Entry(p2.feedItemId, p2.entityType, p2.feedSessionId)
+			
 			return nil
 		end
 	}

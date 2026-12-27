@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local LocalizationModule = require(Parent.Localization)
-local AssetCardTypesModule = require(AppChat.Components.ChatConversation.AssetCardView.AssetCardTypes)
 local AssetCardViewModule = require(AppChat.Components.ChatConversation.AssetCardView.AssetCardView)
 local _ = require(AppChat.Components.ChatConversation.Grouping.MessageGroupShape)
 local IconName = FoundationModule.Enums.IconName
-local Status = AssetCardTypesModule.Status
+local Status = require(AppChat.Components.ChatConversation.AssetCardView.AssetCardTypes).Status
 local UseAbbreviatedNumberLocalizationFunction = LocalizationModule.Hooks.useAbbreviatedNumberLocalization
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 

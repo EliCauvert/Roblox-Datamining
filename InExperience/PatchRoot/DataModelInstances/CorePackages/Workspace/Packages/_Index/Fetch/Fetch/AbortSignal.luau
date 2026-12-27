@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Error1 = require(script.Parent.Parent.LuauPolyfill).Error
+﻿local Error1 = require(script.Parent.Parent.LuauPolyfill).Error
 local Module = {}
 Module.__index = Module
 
 function Module.new()
 	-- upvalues: Module (copy), Error1 (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T.aborted = false
-	T.reason = Error1.new("Undefined Error")
-	T._signal = Instance.new("BindableEvent")
+	local t = {}
+	setmetatable(t, Module)
+	t.aborted = false
+	t.reason = Error1.new("Undefined Error")
+	t._signal = Instance.new("BindableEvent")
 	
-	return T
+	return t
 end
 
 function Module.abort(p1)
@@ -24,11 +21,11 @@ function Module.abort(p1)
 	return NewModule
 end
 
-function Module.timeout(A: number)
+function Module.timeout(p1: number)
 	-- upvalues: Module (copy), Error1 (copy)
 	local NewModule = Module.new()
 	NewModule.reason = Error1.new("TimeoutError")
-	task.delay(A / 1000, function()
+	task.delay(p1 / 1000, function()
 		-- upvalues: NewModule (copy)
 		NewModule:fire()
 	end)

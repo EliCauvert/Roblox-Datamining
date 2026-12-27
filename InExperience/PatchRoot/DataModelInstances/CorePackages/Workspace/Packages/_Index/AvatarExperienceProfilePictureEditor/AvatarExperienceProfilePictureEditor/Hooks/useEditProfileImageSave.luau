@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local FFlagEditProfileFramesEnabled = require(Parent.SharedFlags).FFlagEditProfileFramesEnabled
@@ -27,7 +24,7 @@ return function(p1)
 					selectedFrameId = if p1.showFrames then p1.selectedFrameId else nil,
 					showFrames = p1.showFrames
 				})
-				local Data = {
+				local config = {
 					emoteAssetId = SavePayloadForActiveView.emoteAssetId,
 					profileFrameAssetId = SavePayloadForActiveView.profileFrameAssetId,
 					cameraDistanceScale = p1.distanceScale,
@@ -39,8 +36,8 @@ return function(p1)
 				local OnSaveSuccessFunction = p1.onSaveSuccess
 				local TitleBackAvailable = p1.titleBackAvailable
 				task.spawn(function()
-					-- upvalues: SaveEditProfileImageModule (upval), Data (copy), UseStateResult2 (upval), EditProfileImageAnalyticsModule (upval), p1 (upval), SavePayloadForActiveView (copy), ShowEditProfileImageToastModule (upval), EditProfileImageHelpersModule (upval), FFlagEditProfileFramesEnabled (upval), TitleBackAvailable (copy), OnSaveSuccessFunction (copy), OnCloseFunction (copy)
-					local SaveEditProfileImageModuleResult = SaveEditProfileImageModule(Data)
+					-- upvalues: SaveEditProfileImageModule (upval), config (copy), UseStateResult2 (upval), EditProfileImageAnalyticsModule (upval), p1 (upval), SavePayloadForActiveView (copy), ShowEditProfileImageToastModule (upval), EditProfileImageHelpersModule (upval), FFlagEditProfileFramesEnabled (upval), TitleBackAvailable (copy), OnSaveSuccessFunction (copy), OnCloseFunction (copy)
+					local SaveEditProfileImageModuleResult = SaveEditProfileImageModule(config)
 					UseStateResult2(false)
 					
 					if not SaveEditProfileImageModuleResult then
@@ -75,10 +72,14 @@ return function(p1)
 					end
 					if ResolvePostSaveActionResult == "exitWithSuccessCallback" and OnSaveSuccessFunction then
 						OnSaveSuccessFunction()
+						
+						return
 					else
 						OnCloseFunction()
 					end
 				end)
+				
+				return
 			end
 		end, {
 			UseStateResult, p1.mode, p1.activeView, p1.titleBackAvailable,

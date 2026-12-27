@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -50,13 +47,13 @@ return {
 	end,
 	createFragmentMap = function(p1)
 		-- upvalues: Array (copy)
-		local T = {}
+		local t = {}
 		Array.forEach(if p1 == nil then {} else p1, function(p2)
-			-- upvalues: T (copy)
-			T[p2.name.value] = p2
+			-- upvalues: t (copy)
+			t[p2.name.value] = p2
 		end)
 		
-		return T
+		return t
 	end,
 	getFragmentFromSelection = function(p1, p2)
 		-- upvalues: InvariantFunction (copy)

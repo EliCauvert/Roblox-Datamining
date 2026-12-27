@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+﻿local CreateFriendsChatMetadataStoreModule = require(script.createFriendsChatMetadataStore)
 
-local SignalsModule = require(script:FindFirstAncestor("AppChat").Parent.Signals)
-local CreateFriendsChatMetadataStoreModule = require(script.createFriendsChatMetadataStore)
-
-return SignalsModule.createComputed(function()
+return require(script:FindFirstAncestor("AppChat").Parent.Signals).createComputed(function()
 	-- upvalues: CreateFriendsChatMetadataStoreModule (copy)
 	return CreateFriendsChatMetadataStoreModule()
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local DevConsoleMasterModule = require(game:GetService("CoreGui").RobloxGui.Modules.DevConsoleMaster)
@@ -36,6 +33,8 @@ return function(p1)
 		end
 		if State.menuPage == ConstantsModule.InitalPageKey then
 			p1:dispatch(OpenSystemMenuModule(ConstantsModule.AnalyticsMenuOpenTypes.Keyboard))
+			
+			return
 		else
 			p1:dispatch(CloseMenuModule)
 		end
@@ -45,17 +44,19 @@ return function(p1)
 		if p2 ~= "ToggleDeveloperConsole" then return end
 		if UserInputState == Enum.UserInputState.Begin then
 			DevConsoleMasterModule:ToggleVisibility()
+			
+			return
 		end
 	end, false, Enum.KeyCode.F9)
 	ContextActionService:BindCoreAction("TogglePerformanceStats", function(p2, UserInputState)
 		-- upvalues: UserInputService (upval), UserGameSettings (upval)
 		if not UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) and not UserInputService:IsKeyDown(Enum.KeyCode.RightControl) then
 			return Enum.ContextActionResult.Pass
-		elseif p2 ~= "TogglePerformanceStats" then
-			return
-		end
+		elseif p2 ~= "TogglePerformanceStats" then return end
 		if UserInputState == Enum.UserInputState.Begin then
 			UserGameSettings.PerformanceStatsVisible = not UserGameSettings.PerformanceStatsVisible
+			
+			return
 		end
 	end, false, Enum.KeyCode.F7)
 	ContextActionService:BindCoreAction("LeaveGame", function(_, UserInputState, _)
@@ -109,7 +110,7 @@ return function(p1)
 		return Enum.ContextActionResult.Sink
 	end, false, Enum.KeyCode.ButtonB)
 	
-	local function canBumperSwitch(): boolean --[[ Line: 159 | Recovered 2 calls inlined by the compiler ]]
+	local function _(): boolean
 		-- upvalues: p1 (copy)
 		local State = p1:getState()
 		
@@ -117,9 +118,11 @@ return function(p1)
 	end
 	
 	ContextActionService:BindCoreAction("LeftBumperSwitchToZone0", function(_, UserInputState, _)
-		-- upvalues: p1 (copy), SetCurrentZoneModule (upval), canBumperSwitch (copy)
+		-- upvalues: p1 (copy), SetCurrentZoneModule (upval)
 		if UserInputState == Enum.UserInputState.Begin then
-			if canBumperSwitch() then
+			local State = p1:getState()
+			
+			if State.menuPage ~= "Controls" and (State.isMenuOpen and (not State.respawn.dialogOpen and (not State.report.dialogOpen and not State.report.reportSentOpen))) then
 				p1:dispatch(SetCurrentZoneModule(0))
 				
 				return Enum.ContextActionResult.Sink
@@ -128,9 +131,11 @@ return function(p1)
 		return Enum.ContextActionResult.Pass
 	end, false, Enum.KeyCode.ButtonL1)
 	ContextActionService:BindCoreAction("RightBumperSwitchToZone1", function(_, UserInputState, _)
-		-- upvalues: p1 (copy), SetCurrentZoneModule (upval), canBumperSwitch (copy)
+		-- upvalues: p1 (copy), SetCurrentZoneModule (upval)
 		if UserInputState == Enum.UserInputState.Begin then
-			if canBumperSwitch() then
+			local State = p1:getState()
+			
+			if State.menuPage ~= "Controls" and (State.isMenuOpen and (not State.respawn.dialogOpen and (not State.report.dialogOpen and not State.report.reportSentOpen))) then
 				p1:dispatch(SetCurrentZoneModule(1))
 				
 				return Enum.ContextActionResult.Sink

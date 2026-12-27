@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local _ = require(AppChat.types)
 local Parent = AppChat.Parent
 local _ = require(Parent.SocialLuaAnalytics)
@@ -24,59 +21,59 @@ return {
 	Events = {
 		modalRenderedWithSequence = function(p1)
 			-- upvalues: NamedCounterConfigurationAndFormatFunction (copy), eventIngestWithModalFormatFunction (copy), TelemetryModule (copy)
-			local BackendsList = {}
+			local List = {}
 			local CounterFormat = p1.counterFormat
 			local EventStreamFormat = p1.eventStreamFormat
 			
 			if CounterFormat then
-				table.insert(BackendsList, NamedCounterConfigurationAndFormatFunction(`AppChat.Modal.{p1.modalSequence}.Rendered`, CounterFormat))
+				table.insert(List, NamedCounterConfigurationAndFormatFunction(`AppChat.Modal.{p1.modalSequence}.Rendered`, CounterFormat))
 			end
 			if EventStreamFormat then
-				table.insert(BackendsList, eventIngestWithModalFormatFunction(EventStreamFormat, p1.modalSequence))
+				table.insert(List, eventIngestWithModalFormatFunction(EventStreamFormat, p1.modalSequence))
 			end
 			return (TelemetryModule.new({
 				name = "appChatModalRendered",
 				description = "",
 				lastUpdated = { 2025, 9, 8 },
-				backendsList = BackendsList
+				backendsList = List
 			}))
 		end,
 		modalActionWithSequence = function(p1)
 			-- upvalues: NamedCounterConfigurationAndFormatFunction (copy), eventIngestWithModalFormatFunction (copy), TelemetryModule (copy)
-			local BackendsList = {}
+			local List = {}
 			local CounterFormat = p1.counterFormat
 			local EventStreamFormat = p1.eventStreamFormat
 			
 			if CounterFormat then
-				table.insert(BackendsList, NamedCounterConfigurationAndFormatFunction(`AppChat.Modal.{p1.modalSequence}.Action`, CounterFormat))
+				table.insert(List, NamedCounterConfigurationAndFormatFunction(`AppChat.Modal.{p1.modalSequence}.Action`, CounterFormat))
 			end
 			if EventStreamFormat then
-				table.insert(BackendsList, eventIngestWithModalFormatFunction(EventStreamFormat, p1.modalSequence))
+				table.insert(List, eventIngestWithModalFormatFunction(EventStreamFormat, p1.modalSequence))
 			end
 			return (TelemetryModule.new({
 				name = "appChatModalAction",
 				description = "",
 				lastUpdated = { 2025, 9, 8 },
-				backendsList = BackendsList
+				backendsList = List
 			}))
 		end,
 		modalActionResultWithSequence = function(p1)
 			-- upvalues: NamedCounterConfigurationAndFormatFunction (copy), eventIngestWithModalFormatFunction (copy), TelemetryModule (copy)
-			local BackendsList = {}
+			local List = {}
 			local CounterFormat = p1.counterFormat
 			local EventStreamFormat = p1.eventStreamFormat
 			
 			if CounterFormat then
-				table.insert(BackendsList, NamedCounterConfigurationAndFormatFunction(`AppChat.Modal.{p1.modalSequence}.ActionResult`, CounterFormat))
+				table.insert(List, NamedCounterConfigurationAndFormatFunction(`AppChat.Modal.{p1.modalSequence}.ActionResult`, CounterFormat))
 			end
 			if EventStreamFormat then
-				table.insert(BackendsList, eventIngestWithModalFormatFunction(EventStreamFormat, p1.modalSequence))
+				table.insert(List, eventIngestWithModalFormatFunction(EventStreamFormat, p1.modalSequence))
 			end
 			return (TelemetryModule.new({
 				name = "appChatModalActionResult",
 				description = "",
 				lastUpdated = { 2025, 9, 8 },
-				backendsList = BackendsList
+				backendsList = List
 			}))
 		end
 	},

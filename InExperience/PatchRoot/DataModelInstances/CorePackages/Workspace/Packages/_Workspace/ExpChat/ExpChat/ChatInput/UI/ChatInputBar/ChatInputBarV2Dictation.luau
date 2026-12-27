@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.4ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -13,9 +10,8 @@ local FFlagExpChatDictationFTUXModule = require(ExpChat.Flags.FFlagExpChatDictat
 local FFlagExpChatInputBarV2CornerAndTruncationFixModule = require(ExpChat.Flags.FFlagExpChatInputBarV2CornerAndTruncationFix)
 local FFlagExpChatComposerInputBarFigmaParityModule = require(ExpChat.Flags.FFlagExpChatComposerInputBarFigmaParity)
 local FFlagExpChatDictationStopReplacesSendModule = require(ExpChat.Flags.FFlagExpChatDictationStopReplacesSend)
-local FFlagExpChatDictationFadeOverrideModule = require(ExpChat.Flags.FFlagExpChatDictationFadeOverride)
 local FFlagExpChatContinuousDictationIdleFadeModule = require(ExpChat.Flags.FFlagExpChatContinuousDictationIdleFade)
-local FFlagExpChatContinuousDictationIdleFadeModule1 = FFlagExpChatDictationFadeOverrideModule and FFlagExpChatContinuousDictationIdleFadeModule
+local FFlagExpChatContinuousDictationIdleFadeModule1 = require(ExpChat.Flags.FFlagExpChatDictationFadeOverride) and FFlagExpChatContinuousDictationIdleFadeModule
 local FFlagEnableConsoleExpControls = require(Parent.SharedFlags).FFlagEnableConsoleExpControls
 local ChannelChipModule = require(script.Parent.ChannelChip)
 local StopCountdownModule = require(script.Parent.StopCountdown)
@@ -26,12 +22,12 @@ local UseDictationInputBarModule = require(script.Parent.Dictation.useDictationI
 local UseDictationTextAreaModule = require(script.Parent.Dictation.useDictationTextArea)
 local DictationAffordancesModule = require(script.Parent.Dictation.DictationAffordances)
 
-local function lerp(BaseTransparency, A, Alpha) --[[ Line: 51 | Recovered 1 call inlined by the compiler ]]
-	return BaseTransparency + (A - BaseTransparency) * Alpha
+local function _(p1, p2, p3)
+	return p1 + (p2 - p1) * p3
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), UseDictationInputBarModule (copy), DictationAffordancesModule (copy), ReactModule (copy), FFlagExpChatContinuousDictationIdleFadeModule1 (copy), UseDictationTextAreaModule (copy), FFlagExpChatDictationStopReplacesSendModule (copy), FFlagExpChatInputBarV2CornerAndTruncationFixModule (copy), StopCountdownModule (copy), ChannelChipModule (copy), FFlagExpChatFixBackspaceNilTargetChannel (copy), ConfigModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagEnableConsoleExpControls (copy), FFlagExpChatComposerInputBarFigmaParityModule (copy), DictationWaveformModule (copy), FFlagExpChatDictationFTUXModule (copy), DictationFTUXModule (copy), lerp (copy)
+	-- upvalues: FoundationModule (copy), UseDictationInputBarModule (copy), DictationAffordancesModule (copy), ReactModule (copy), FFlagExpChatContinuousDictationIdleFadeModule1 (copy), UseDictationTextAreaModule (copy), FFlagExpChatDictationStopReplacesSendModule (copy), FFlagExpChatInputBarV2CornerAndTruncationFixModule (copy), StopCountdownModule (copy), ChannelChipModule (copy), FFlagExpChatFixBackspaceNilTargetChannel (copy), ConfigModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagEnableConsoleExpControls (copy), FFlagExpChatComposerInputBarFigmaParityModule (copy), DictationWaveformModule (copy), FFlagExpChatDictationFTUXModule (copy), DictationFTUXModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local SetTransparencyFunction = p1.setTransparency
 	local ChatInputBarSettings = p1.chatInputBarSettings
@@ -69,14 +65,14 @@ return ReactModule.memo(function(p1)
 		listeningTransparency = UseTokensResult.Color.Shift.Shift_200.Transparency
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), DeriveBackgroundColorsResult (copy), lerp (upval)
+		-- upvalues: p1 (copy), DeriveBackgroundColorsResult (copy)
 		return p1.transparencyValue:map(function(p2)
-			-- upvalues: DeriveBackgroundColorsResult (upval), lerp (upval)
+			-- upvalues: DeriveBackgroundColorsResult (upval)
 			local BaseTransparency: number = DeriveBackgroundColorsResult.baseTransparency
 			
 			return {
 				Color3 = DeriveBackgroundColorsResult.color3,
-				Transparency = lerp(BaseTransparency, 1, p2)
+				Transparency = BaseTransparency + (1 - BaseTransparency) * p2
 			}
 		end)
 	end, {
@@ -87,13 +83,9 @@ return ReactModule.memo(function(p1)
 	local ShouldPreventFade = DictationAffordancesModule.shouldPreventFade(UseDictationInputBarModuleResult, FFlagExpChatContinuousDictationIdleFadeModule1)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: ShouldPreventFade (copy), p1 (copy)
-		if ShouldPreventFade then
-			return p1.transparencyValue:map(function(_): number
-				return 0
-			end)
-		else
-			return p1.transparencyValue
-		end
+		return if ShouldPreventFade then p1.transparencyValue:map(function(_): number
+			return 0
+		end) else p1.transparencyValue
 	end, { ShouldPreventFade, p1.transparencyValue })
 	local UseDictationTextAreaModuleResult = UseDictationTextAreaModule(UseDictationInputBarModuleResult, {
 		transparencyValue = p1.transparencyValue,
@@ -159,8 +151,8 @@ return ReactModule.memo(function(p1)
 						Font = ConfigModule.ChatInputBarFont,
 						Text = p1.disabledChatPlaceholderText,
 						Position = UDim2.fromScale(1, 0),
-						Size = TargetChannelWidth:map(function(A: number): UDim2
-							return UDim2.new(1, -(A + 8), 0, 0)
+						Size = TargetChannelWidth:map(function(p2: number): UDim2
+							return UDim2.new(1, -(p2 + 8), 0, 0)
 						end),
 						TextColor3 = ShowPlaceholderText and ChatInputBarSettings.PlaceholderColor3 or ChatInputBarSettings.TextColor3,
 						TextSize = if IsSpatialUIEnabled then ChatInputBarSettings.SpatialPanelTextSize else ChatInputBarSettings.TextSize,
@@ -177,8 +169,8 @@ return ReactModule.memo(function(p1)
 						AnchorPoint = Vector2.new(1, 0),
 						AutomaticSize = Enum.AutomaticSize.Y,
 						Position = UDim2.fromScale(1, 0),
-						Size = TargetChannelWidth:map(function(A: number): UDim2
-							return UDim2.new(1, -(A + 8), 0, 0)
+						Size = TargetChannelWidth:map(function(p2: number): UDim2
+							return UDim2.new(1, -(p2 + 8), 0, 0)
 						end)
 					}, {
 						TextBox = CanLocalUserChatDerived and ReactModule.createElement("TextBox", {

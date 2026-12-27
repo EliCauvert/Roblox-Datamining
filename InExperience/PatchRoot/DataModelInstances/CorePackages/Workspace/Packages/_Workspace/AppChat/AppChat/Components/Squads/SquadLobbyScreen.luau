@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local EnumScreensModule = require(AppChat.EnumScreens)
 local Parent = AppChat.Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -134,32 +131,28 @@ function SquadLobbyScreen.render(p2)
 	-- upvalues: WithChatPlacementContextFunction (copy), ChatPlacementContextModule (copy), ReactModule (copy), SquadLobbyModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), ParentContainerContextModule (copy)
 	return WithChatPlacementContextFunction(function(p3)
 		-- upvalues: p2 (copy), ChatPlacementContextModule (upval), ReactModule (upval), SquadLobbyModule (upval), FFlagEnablePartyVoiceChangersInLua (upval), ParentContainerContextModule (upval)
-		local IsFocused = p2.state.isFocused
 		local IsPlacementInExperience = ChatPlacementContextModule.isPlacementInExperience(p3.chatPlacement)
 		
-		if not IsFocused then
-			return nil
-		end
-		local function v31(NavigateToChat)
-			-- upvalues: ReactModule (upval), SquadLobbyModule (upval), p2 (upval), FFlagEnablePartyVoiceChangersInLua (upval), IsPlacementInExperience (copy)
-			return ReactModule.createElement(SquadLobbyModule, {
-				navigateToHomePage = p2.navigateToHomePage,
-				openViewProfile = p2.openViewProfile,
-				openSquadVoiceAbuseReport = p2.openSquadVoiceAbuseReport,
-				navigateAwayFromSquad = p2.navigateAwayFromSquad,
-				navigateToChat = NavigateToChat,
-				navigateToSquadInviteFriends = p2.navigateToSquadInviteFriends,
-				openSquadVoiceChangers = if FFlagEnablePartyVoiceChangersInLua then p2.openSquadVoiceChangers else nil,
-				isInExperience = IsPlacementInExperience,
-				isWideMode = p2.props.isWideMode
-			})
-		end
-		
-		if IsPlacementInExperience then
-			return ReactModule.createElement(ParentContainerContextModule.Consumer, {
+		if p2.state.isFocused then
+			local function v30(NavigateToChat)
+				-- upvalues: ReactModule (upval), SquadLobbyModule (upval), p2 (upval), FFlagEnablePartyVoiceChangersInLua (upval), IsPlacementInExperience (copy)
+				return ReactModule.createElement(SquadLobbyModule, {
+					navigateToHomePage = p2.navigateToHomePage,
+					openViewProfile = p2.openViewProfile,
+					openSquadVoiceAbuseReport = p2.openSquadVoiceAbuseReport,
+					navigateAwayFromSquad = p2.navigateAwayFromSquad,
+					navigateToChat = NavigateToChat,
+					navigateToSquadInviteFriends = p2.navigateToSquadInviteFriends,
+					openSquadVoiceChangers = if FFlagEnablePartyVoiceChangersInLua then p2.openSquadVoiceChangers else nil,
+					isInExperience = IsPlacementInExperience,
+					isWideMode = p2.props.isWideMode
+				})
+			end
+			
+			return if IsPlacementInExperience then ReactModule.createElement(ParentContainerContextModule.Consumer, {
 				render = function(p4)
-					-- upvalues: v31 (copy), p2 (upval)
-					return v31(function(p5)
+					-- upvalues: v30 (copy), p2 (upval)
+					return v30(function(p5)
 						-- upvalues: p4 (copy), p2 (upval)
 						return p4.openFriendsChatConversation(p5):andThen(function(Result)
 							-- upvalues: p2 (upval)
@@ -169,9 +162,9 @@ function SquadLobbyScreen.render(p2)
 						end)
 					end)
 				end
-			})
+			}) else v30(nil)
 		else
-			return v31(nil)
+			return nil
 		end
 	end)
 end

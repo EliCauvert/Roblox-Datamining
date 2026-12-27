@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local HttpService = game:GetService("HttpService")
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
 local FFlagEnablePlusReferralTelemetryModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagEnablePlusReferralTelemetry)
@@ -42,7 +39,7 @@ return function(Event_name)
 	local ClientSessionId = EntryContext.clientSessionId
 	local ClientSessionIdType = if ClientSessionId then ClientSessionId.clientSessionIdType else nil
 	local ClientSessionId1 = if ClientSessionId then ClientSessionId.clientSessionId else ""
-	local Data = {
+	local config = {
 		event_name = Event_name,
 		client_session_id_type = if ClientSessionIdType == nil then "" else ClientSessionIdType,
 		client_session_id = ClientSessionId1,
@@ -57,28 +54,28 @@ return function(Event_name)
 	}
 	
 	if PaymentSessionId ~= "" then
-		Data.payment_session_id = PaymentSessionId
+		config.payment_session_id = PaymentSessionId
 	end
 	if UniverseId ~= nil then
-		Data.universe_id = UniverseId
+		config.universe_id = UniverseId
 	end
 	if FFlagEnablePlusReferralTelemetryModule then
 		local ReferrerId: number = GetResult.getReferrerId()
 		
 		if ReferrerId and ReferrerId > 0 then
-			Data.referrer_id = tostring(ReferrerId)
+			config.referrer_id = tostring(ReferrerId)
 		end
 	end
 	if FFlagEnablePlusReferralEntrypointTelemetry and EntryContext.entrypoint then
-		Data.entrypoint = EntryContext.entrypoint
+		config.entrypoint = EntryContext.entrypoint
 	end
 	if FFlagTTOnboardingSheetModule and PurchaseUIOptions and PurchaseUIOptions.sheetKind == RobloxPlusSheetKindModule.TT then
-		Data.event_metadata = HttpService:JSONEncode({ sheet_kind = PurchaseUIOptions.sheetKind })
+		config.event_metadata = HttpService:JSONEncode({ sheet_kind = PurchaseUIOptions.sheetKind })
 	end
 	if FFlagPlusMembershipConfigChangeCheck and GetResult.getPurchaseFlowOptions().includeUpgrades == true then
-		local Data1 = if Data.event_metadata then HttpService:JSONDecode(Data.event_metadata) else {}
-		Data1.include_upgrades = true
-		Data.event_metadata = HttpService:JSONEncode(Data1)
+		local Data = if config.event_metadata then HttpService:JSONDecode(config.event_metadata) else {}
+		Data.include_upgrades = true
+		config.event_metadata = HttpService:JSONEncode(Data)
 	end
-	return Data
+	return config
 end

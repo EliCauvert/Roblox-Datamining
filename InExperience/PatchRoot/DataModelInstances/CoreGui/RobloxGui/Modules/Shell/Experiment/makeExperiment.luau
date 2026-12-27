@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local IXPService = game:GetService("IXPService")
+﻿local IXPService = game:GetService("IXPService")
 
 return function(p1, p2, p3, p4, p5)
 	-- upvalues: IXPService (copy)
-	for _, Value in {
+	for _, value in {
 		p1,
 		p2,
 		p3,
 		p4,
 		p5
 	} do
-		if not IXPService[Value] then
-			error("makeExperiment factory expects configured members to exist on IXPService. Member " .. Value .. " not found")
+		if not IXPService[value] then
+			error("makeExperiment factory expects configured members to exist on IXPService. Member " .. value .. " not found")
 		end
 	end
 	return function(p6, p7, Callback, p8: boolean)
@@ -28,8 +25,8 @@ return function(p1, p2, p3, p4, p5)
 			-- upvalues: p7 (copy), IXPService (upval), p3 (upval), Callback (copy)
 			local LayerToVariables = {}
 			
-			for _, Value in ipairs(p7) do
-				LayerToVariables[Value] = IXPService[p3](IXPService, Value)
+			for _, value in ipairs(p7) do
+				LayerToVariables[value] = IXPService[p3](IXPService, value)
 			end
 			Callback({
 				layerToVariables = LayerToVariables,
@@ -39,9 +36,9 @@ return function(p1, p2, p3, p4, p5)
 		
 		local function logAllLayersExposure()
 			-- upvalues: p7 (copy), IXPService (upval), p5 (upval), p4 (upval)
-			for _, Value in ipairs(p7) do
-				if IXPService[p5](IXPService, Value) == Enum.IXPLoadingStatus.Initialized then
-					IXPService[p4](IXPService, Value)
+			for _, value in ipairs(p7) do
+				if IXPService[p5](IXPService, value) == Enum.IXPLoadingStatus.Initialized then
+					IXPService[p4](IXPService, value)
 				end
 			end
 		end

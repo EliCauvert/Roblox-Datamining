@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.9ms ]]
-
-local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local GuiService = game:GetService("GuiService")
 local CorePackages = game:GetService("CorePackages")
 local VRService = game:GetService("VRService")
@@ -90,26 +87,26 @@ function BasicPage.didUpdate(p1, p2)
 	end
 end
 
-local function createLayoutOrderGenerator()
-	local Count = 0
+local function _()
+	local v1 = 0
 	
 	return function(): number
-		-- upvalues: Count (ref)
-		Count += 1
+		-- upvalues: v1 (ref)
+		v1 += 1
 		
-		return Count
+		return v1
 	end
 end
 
 function BasicPage.renderWithSelectionCursor(p1, Callback)
 	-- upvalues: GetFFlagAlwaysShowVRToggleModule (copy), Platform (copy), UserGameSettings (copy), Roact (copy), PageModule (copy), GetFFlagIGMGamepadSelectionHistoryModule (copy), FocusHandlerModule (copy), ConstantsModule (copy), GuiService (copy), CategoryHeaderModule (copy), VRMoreComfortSettingsEngineFeature (copy), AutoPropertyToggleEntryModule (copy), ComfortSettingsEntryModule (ref), WithLocalizationModule (copy), ThemedTextLabelModule (copy), ImageSetLabel (copy), AssetsModule (copy), VREnabled (copy), SafetyBubbleModeEntryModule (copy), DividerModule (copy), CameraModeEntryModule (copy), CameraSensitivityEntryModule (copy), MovementModeEntryModule (copy), VolumeEntryModule (copy), DeviceSelectionEntryModule (copy), GraphicsQualityEntryModule (copy), ToggleEntryModule (copy), SendAnalyticsModule (copy), CursorType (copy), ExternalEventConnectionModule (copy), DevEnableMouseLockPropertyChangedSignal (copy), LocalPlayer (copy), IsUsingCameraYInvertedPropertyChangedSignal (copy), VREnabledPropertyChangedSignal (copy)
-	local Count = 0
+	local v1 = 0
 	
 	local function v51(): number
-		-- upvalues: Count (ref)
-		Count += 1
+		-- upvalues: v1 (ref)
+		v1 += 1
 		
-		return Count
+		return v1
 	end
 	
 	local Inverted: boolean = p1.state.voiceChatEnabled and not p1.props.isVRAppBuild()
@@ -131,6 +128,8 @@ function BasicPage.renderWithSelectionCursor(p1, Callback)
 				end
 				if p1.state.vrActive then
 					GuiService.SelectedCoreObject = p1.volumeButton:getValue()
+					
+					return
 				else
 					GuiService.SelectedCoreObject = p1.cameraModeButton:getValue()
 				end

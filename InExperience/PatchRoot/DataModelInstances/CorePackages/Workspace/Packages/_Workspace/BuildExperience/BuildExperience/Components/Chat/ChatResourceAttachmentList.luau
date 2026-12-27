@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -54,13 +51,12 @@ return ReactModule.memo(function(Frame)
 		v1, Callback1 = ReactModule.useState(nil)
 	end
 	local NoOnActivateAttachment: boolean = if FFlagBuildExperienceInertResourceAttachmentChipModule then Frame.onActivateAttachment == nil else FFlagBuildExperienceLibrary and (Frame.onRemove == nil and Frame.onActivateAttachment == nil)
-	
-	for LayoutOrder, Attachment in Frame.attachments do
-		local OnRemove = if FFlagBuildLibraryAttachPhotosAndFilesModule and Frame.isRemovable ~= nil and not Frame.isRemovable(Attachment) then nil else Frame.onRemove
+	for LayoutOrder, attachment in Frame.attachments do
+		local OnRemove = if FFlagBuildLibraryAttachPhotosAndFilesModule and Frame.isRemovable ~= nil and not Frame.isRemovable(attachment) then nil else Frame.onRemove
 		local OnActivateAttachmentFunction = Frame.onActivateAttachment
 		local NoOnActivateAttachmentFunction = if FFlagBuildLibraryAttachPhotosAndFilesModule then if FFlagBuildExperienceInertResourceAttachmentChipModule then OnActivateAttachmentFunction == nil else FFlagBuildExperienceLibrary and (OnRemove == nil and OnActivateAttachmentFunction == nil) else nil
-		local PastedText = if FFlagBuildChatPasteAsAttachmentModule then PastedTextAttachmentModule.getPastedText(Attachment) else nil
-		local FileName = if FFlagBuildChatAttachTextFilesModule then PickedTextFileAttachmentModule.getFileName(Attachment) else nil
+		local PastedText = if FFlagBuildChatPasteAsAttachmentModule then PastedTextAttachmentModule.getPastedText(attachment) else nil
+		local FileName = if FFlagBuildChatAttachTextFilesModule then PickedTextFileAttachmentModule.getFileName(attachment) else nil
 		local AttachmentName: string = `Attachment-{LayoutOrder}`
 		local Element = nil
 		
@@ -68,7 +64,7 @@ return ReactModule.memo(function(Frame)
 			Element = ReactModule.createElement(PastedTextTileModule, {
 				LayoutOrder = LayoutOrder,
 				text = PastedText,
-				onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(Attachment) else function()
+				onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(attachment) else function()
 					-- upvalues: ReleaseFocusedTextBoxModule (upval), Callback (ref), PastedText (copy)
 					ReleaseFocusedTextBoxModule()
 					Callback(PastedText)
@@ -83,10 +79,10 @@ return ReactModule.memo(function(Frame)
 			Element = ReactModule.createElement(TextFileTileModule, {
 				LayoutOrder = LayoutOrder,
 				fileName = FileName,
-				status = if FFlagBuildChatAttachmentTelemetryModule then GetResourceAttachmentStatusModule(Attachment) elseif Attachment.type == "resource" then Attachment.loadStatus else nil,
-				onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(Attachment) else function()
-					-- upvalues: Callback1 (ref), Attachment (copy)
-					Callback1(Attachment)
+				status = if FFlagBuildChatAttachmentTelemetryModule then GetResourceAttachmentStatusModule(attachment) elseif attachment.type == "resource" then attachment.loadStatus else nil,
+				onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(attachment) else function()
+					-- upvalues: Callback1 (ref), attachment (copy)
+					Callback1(attachment)
 				end,
 				onRemove = if OnRemove == nil then nil else function()
 					-- upvalues: OnRemove (copy), LayoutOrder (copy)
@@ -97,7 +93,7 @@ return ReactModule.memo(function(Frame)
 		elseif FFlagBuildChatResourceAttachmentTilesModule then
 			Element = ReactModule.createElement(ResourceTileModule, {
 				LayoutOrder = LayoutOrder,
-				attachment = Attachment,
+				attachment = attachment,
 				onActivated = if OnActivateAttachmentFunction == nil then nil else function()
 					-- upvalues: OnActivateAttachmentFunction (copy), LayoutOrder (copy)
 					OnActivateAttachmentFunction(LayoutOrder)
@@ -125,7 +121,7 @@ return ReactModule.memo(function(Frame)
 				end,
 				Selectable = not (if FFlagBuildLibraryAttachPhotosAndFilesModule then NoOnActivateAttachmentFunction else NoOnActivateAttachment) and nil,
 				size = ChipSize.Small,
-				text = if Attachment.type == "resource_link" then Attachment.name else Attachment.resource.uri,
+				text = if attachment.type == "resource_link" then attachment.name else attachment.resource.uri,
 				trailing = if OnRemove == nil then nil elseif (if FFlagBuildLibraryAttachPhotosAndFilesModule then NoOnActivateAttachmentFunction else NoOnActivateAttachment) or OnActivateAttachmentFunction ~= nil then {
 					iconName = FoundationModule.Enums.IconName.X,
 					onActivated = function()

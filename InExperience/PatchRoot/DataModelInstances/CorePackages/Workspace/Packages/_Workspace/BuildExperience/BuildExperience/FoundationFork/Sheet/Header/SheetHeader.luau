@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
+﻿local Foundation = game:GetService("CorePackages").Packages._Index.Foundation.Foundation
 local ReactModule = require(Foundation.Parent.React)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local Sheet = script:FindFirstAncestor("Sheet")
@@ -34,7 +31,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			SetHasHeaderFunction(false)
 		end
 	end, {})
-	local NoIsSheetTypeMatch = if p1.hasCloseAffordance == nil then not IsSheetTypeMatch else p1.hasCloseAffordance
 	
 	return ReactModule.createElement(ViewModule, {
 		ZIndex = 2,
@@ -50,7 +46,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				LayoutOrder = 1,
 				tag = "row items-center shrink gap-small size-full-0 auto-y"
 			}, p1.children),
-			CloseAffordance = if NoIsSheetTypeMatch then ReactModule.createElement(CloseAffordanceModule, {
+			CloseAffordance = if if p1.hasCloseAffordance == nil then not IsSheetTypeMatch else p1.hasCloseAffordance then ReactModule.createElement(CloseAffordanceModule, {
 				LayoutOrder = 2,
 				onActivated = CloseSheet,
 				ref = CloseAffordanceRef,

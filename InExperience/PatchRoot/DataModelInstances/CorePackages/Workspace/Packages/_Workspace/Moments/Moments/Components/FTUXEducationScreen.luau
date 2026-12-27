@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -23,7 +20,7 @@ local HowToCaptureModalModule = require(Moments.Components.HowToCaptureModal)
 local Analytics = MomentsCommonModule.Analytics
 local EventNames = Analytics.EventNames
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
-local Config = {
+local config = {
 	title = "Feature.Moments.Label.CaptureLibrary",
 	description = "Feature.Moments.Description.EmptyCapturesLibrary",
 	howToCapture = "Feature.Moments.Action.HowToCapture"
@@ -31,8 +28,8 @@ local Config = {
 FoundationCloudAssetsModule.preloadAsset("pictograms/captures")
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), View (copy), FormFactor (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy), Image (copy), FoundationCloudAssetsModule (copy), Text (copy), Button (copy), HowToCaptureModalModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), View (copy), FormFactor (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy), Image (copy), FoundationCloudAssetsModule (copy), Text (copy), Button (copy), HowToCaptureModalModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseFormFactorResult = UseFormFactorFunction()

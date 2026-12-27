@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local SignalsModule = require(script:FindFirstAncestor("GamePlayButton").Parent.Signals)
+﻿local SignalsModule = require(script:FindFirstAncestor("GamePlayButton").Parent.Signals)
 
 local function createStore(Callback)
 	-- upvalues: SignalsModule (copy)
@@ -26,6 +23,8 @@ local function createStore(Callback)
 			PopLatencyService = Result
 			Signal2(Result3)
 			Signal2_1(true)
+			
+			return
 		else
 			PopLatencyService = nil
 			Signal2_1(false)

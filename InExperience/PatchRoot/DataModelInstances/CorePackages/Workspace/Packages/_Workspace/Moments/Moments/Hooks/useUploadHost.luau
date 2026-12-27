@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.4ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
-local LocalizationModule = require(Parent.Localization)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local MomentsTypesModule = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local MomentsCreationModule = require(Parent.MomentsCreation)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsGetMomentsUserStoreModule = require(Parent.DataHydration.MomentsGetMomentsUserStore)
@@ -49,7 +45,7 @@ local IsStudioModule = require(Parent.MomentsCommon.isStudio)
 local GetLocalUserIdModule = require(Moments.Utils.getLocalUserId)
 local UsePostFeedbackStringsModule = require(Moments.Components.PostFeedback.usePostFeedbackStrings)
 local MomentsUpload = require(Parent.Loggers).Logger:new("Moments.Upload")
-local Config = {
+local config = {
 	publishingTitle = "Feature.Moments.Label.RodeoPublishingTitle",
 	publishingBody = "Feature.Moments.Label.PublishingRodeoBody",
 	publishedTitle = "Feature.Moments.Label.MomentPublishedTitle",
@@ -81,7 +77,7 @@ local function makeUploadedMomentItem(AssetId, Sound, Edits, Description, p1: nu
 		assetId = AssetId,
 		creatorId = if LocalPlayer == nil then 0 else LocalPlayer.UserId,
 		metadata = {
-			assetTotalDuration = if Sound.CaptureType == Enum.CaptureType.Screenshot then MomentsCreationModule.Constants.ScreenshotMusicDuration elseif p1 == nil or not (p1 > 0) then Sound.TimeLength else p1,
+			assetTotalDuration = if Sound.CaptureType == Enum.CaptureType.Screenshot then MomentsCreationModule.Constants.ScreenshotMusicDuration elseif p1 == nil or p1 <= 0 then Sound.TimeLength else p1,
 			captureType = Sound.CaptureType,
 			description = Description,
 			edits = Edits,
@@ -94,7 +90,7 @@ local function makeUploadedMomentItem(AssetId, Sound, Edits, Description, p1: nu
 	}
 end
 
-local function makePendingMomentItem(Sound, Edits, Description, p1)
+local function _(Sound, Edits, Description, p1)
 	-- upvalues: makeUploadedMomentItem (copy), HttpService (copy), MomentStatus (copy)
 	local UploadedMomentItem = makeUploadedMomentItem(0, Sound, Edits, Description, p1)
 	UploadedMomentItem.momentId = HttpService:GenerateGUID(false)
@@ -114,15 +110,15 @@ local function isPendingMomentModerated(p1, Id): boolean
 	if PendingUserMoment == nil then
 		return false
 	end
-	for _, Value in PendingUserMoment do
-		if Value.moment.momentId == Id then
-			return Value.status == "Moderated"
+	for _, value in PendingUserMoment do
+		if value.moment.momentId == Id then
+			return value.status == "Moderated"
 		end
 	end
 	return false
 end
 
-local function isModerationFailure(p2): boolean
+local _ = function(p2): boolean
 	return p2 == "Moderated" or p2 == tostring(Enum.UploadCaptureResult.CaptureModerated)
 end
 
@@ -149,6 +145,8 @@ local function setPublishedPostOnUploadStore(p2, p3, p4, Callback: (any) -> (), 
 	end
 	if ResolveResult == nil then
 		p3.reset()
+		
+		return
 	else
 		p3.setSuccess(ResolveResult)
 	end
@@ -169,7 +167,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 	local PostingSnackbarId = nil
 	local SetPendingUserMomentCorrelationIdResult = false
 	
-	local function makePostStatusCard(Id, CardType, PublishedMoment)
+	local function _(Id, CardType, PublishedMoment)
 		-- upvalues: LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref)
 		return {
 			id = Id,
@@ -183,7 +181,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 		}
 	end
 	
-	local function dismissPostingSnackbar() --[[ Line: 275 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: PostingSnackbarId (ref), GetToastStoreModule (upval)
 		if PostingSnackbarId ~= nil then
 			GetToastStoreModule(false).dismissToast(PostingSnackbarId)
@@ -191,8 +189,8 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 		end
 	end
 	
-	local function addPostStatusCard(CardType, PublishedMoment)
-		-- upvalues: MomentId (ref), GetPostStatusCardStoreModule (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), PostingSnackbarId (ref), GetToastStoreModule (upval), dismissPostingSnackbar (copy)
+	local _ = function(CardType, PublishedMoment)
+		-- upvalues: MomentId (ref), GetPostStatusCardStoreModule (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), PostingSnackbarId (ref), GetToastStoreModule (upval)
 		if MomentId == nil then return end
 		GetPostStatusCardStoreModule(false).add({
 			id = MomentId,
@@ -204,7 +202,11 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 			localId = if Sound.LocalId == nil then nil else tostring(Sound.LocalId),
 			startedAtClock = StartedAtClock
 		})
-		dismissPostingSnackbar()
+		
+		if PostingSnackbarId ~= nil then
+			GetToastStoreModule(false).dismissToast(PostingSnackbarId)
+			PostingSnackbarId = nil
+		end
 	end
 	
 	local function stopAwaitingLiveCard()
@@ -273,7 +275,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 			end
 		end else UploadStore.setUploading,
 		setFailed = if FFlagMomentsOptimisticProfilePending and PublishedPostResolverModule ~= nil then function(p4)
-			-- upvalues: v1 (ref), MomentId (ref), MomentsGetMomentsUserStoreModule (upval), FFlagMomentsPostFeedbackResultCards (upval), p2 (copy), GetPostStatusCardStoreModule (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackListener (upval), PublishedPostResolverModule (copy), UploadStore (copy), dismissPostingSnackbar (copy)
+			-- upvalues: v1 (ref), MomentId (ref), MomentsGetMomentsUserStoreModule (upval), FFlagMomentsPostFeedbackResultCards (upval), p2 (copy), GetPostStatusCardStoreModule (upval), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackListener (upval), PublishedPostResolverModule (copy), UploadStore (copy)
 			if v1 ~= nil and MomentId ~= nil then
 				MomentsGetMomentsUserStoreModule(false).removePendingUserMoment(v1, MomentId)
 			end
@@ -288,7 +290,11 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 					localId = if Sound.LocalId == nil then nil else tostring(Sound.LocalId),
 					startedAtClock = StartedAtClock
 				})
-				dismissPostingSnackbar()
+				
+				if PostingSnackbarId ~= nil then
+					GetToastStoreModule(false).dismissToast(PostingSnackbarId)
+					PostingSnackbarId = nil
+				end
 			end
 			if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackListener) and (p2 and MomentId ~= nil) then
 				GetPostStatusCardStoreModule(false).stopAwaitingLiveCard(MomentId, nil)
@@ -298,7 +304,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 			end
 		end else UploadStore.setFailed,
 		setSuccess = function(AssetId)
-			-- upvalues: FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackListener (upval), p2 (copy), MomentId (ref), GetPostStatusCardStoreModule (upval), UploadStore (copy), FFlagMomentsOptimisticProfilePending (upval), v1 (ref), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), SetPendingUserMomentCorrelationIdResult (ref), FFlagMomentsPostFeedback (upval), isPendingMomentModerated (upval), MomentsUpload (upval), stopAwaitingLiveCard (copy), MomentsGetMomentsUserStoreModule (upval), PublishedPostResolverModule (copy), setPublishedPostOnUploadStore (upval), FFlagMomentsPostFeedbackResultCards (upval), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHydratePublishedFeedItemModule (upval), SetPublishedMomentOnUploadStoreModule (upval), makeUploadedMomentItem (upval), Edits (copy), Description (copy), ResolvedTimeLength (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (upval), RefreshOwnMomentsAfterPublishModule (upval), dismissPostingSnackbar (copy)
+			-- upvalues: FFlagMomentsHidePostStatusToast (upval), FFlagMomentsPostFeedbackListener (upval), p2 (copy), MomentId (ref), GetPostStatusCardStoreModule (upval), UploadStore (copy), FFlagMomentsOptimisticProfilePending (upval), v1 (ref), LocalContent (ref), Sound (copy), CreationSessionId (copy), StartedAtClock (ref), SetPendingUserMomentCorrelationIdResult (ref), FFlagMomentsPostFeedback (upval), isPendingMomentModerated (upval), MomentsUpload (upval), stopAwaitingLiveCard (copy), MomentsGetMomentsUserStoreModule (upval), PublishedPostResolverModule (copy), setPublishedPostOnUploadStore (upval), FFlagMomentsPostFeedbackResultCards (upval), PostingSnackbarId (ref), GetToastStoreModule (upval), FFlagMomentsHydratePublishedFeedItemModule (upval), SetPublishedMomentOnUploadStoreModule (upval), makeUploadedMomentItem (upval), Edits (copy), Description (copy), ResolvedTimeLength (copy), FFlagMomentsRefreshOwnMomentsAfterPublish (upval), RefreshOwnMomentsAfterPublishModule (upval)
 			if type(AssetId) == "number" then
 				if FFlagMomentsOptimisticProfilePending and v1 ~= nil and MomentId ~= nil then
 					local v2 = v1
@@ -340,7 +346,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 				end
 				if PublishedPostResolverModule ~= nil then
 					task.spawn(setPublishedPostOnUploadStore, PublishedPostResolverModule, UploadStore, MomentId, if FFlagMomentsPostFeedbackResultCards and p2 then function(PublishedMoment)
-						-- upvalues: MomentId (upval), GetPostStatusCardStoreModule (upval), LocalContent (upval), Sound (upval), CreationSessionId (upval), StartedAtClock (upval), PostingSnackbarId (upval), GetToastStoreModule (upval), dismissPostingSnackbar (upval)
+						-- upvalues: MomentId (upval), GetPostStatusCardStoreModule (upval), LocalContent (upval), Sound (upval), CreationSessionId (upval), StartedAtClock (upval), PostingSnackbarId (upval), GetToastStoreModule (upval)
 						if MomentId == nil then return end
 						GetPostStatusCardStoreModule(false).add({
 							cardType = "Live",
@@ -352,7 +358,11 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 							localId = if Sound.LocalId == nil then nil else tostring(Sound.LocalId),
 							startedAtClock = StartedAtClock
 						})
-						dismissPostingSnackbar()
+						
+						if PostingSnackbarId ~= nil then
+							GetToastStoreModule(false).dismissToast(PostingSnackbarId)
+							PostingSnackbarId = nil
+						end
 					end else nil, if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackListener) and p2 then stopAwaitingLiveCard else nil)
 					
 					return
@@ -367,6 +377,7 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 				if FFlagMomentsRefreshOwnMomentsAfterPublish then
 					task.spawn(RefreshOwnMomentsAfterPublishModule, AssetId)
 				end
+				return
 			else
 				if (FFlagMomentsHidePostStatusToast or FFlagMomentsPostFeedbackListener) and (p2 and MomentId ~= nil) then
 					GetPostStatusCardStoreModule(false).stopAwaitingLiveCard(MomentId, nil)
@@ -379,6 +390,8 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 			if v1 ~= nil and MomentId ~= nil then
 				SetPendingUserMomentCorrelationIdResult = MomentsGetMomentsUserStoreModule(false).setPendingUserMomentCorrelationId(v1, MomentId, p4)
 				MomentsUpload:debug("event=pending_moment_correlated momentId={} correlationId={}", MomentId, p4)
+				
+				return
 			end
 		end else nil,
 		hasPendingRecord = function(): boolean
@@ -392,13 +405,15 @@ local function makeUploadStore(UploadStore, Sound: Sound, Edits, Description, Re
 	}
 end
 
-local function makePostFeedbackToastStore(Tbl, p2, p3, p4, p5, p6, p7, p8)
+local _ = function(Tbl, p2, p3, p4, p5, p6, p7, p8)
 	-- upvalues: FireAnalyticsEventFunction (copy), EventNames (copy), FFlagMomentsPostFeedbackResultCards (copy)
 	local Copy = table.clone(Tbl)
 	
 	function Copy.triggerToast(p9)
 		-- upvalues: p7 (copy), p4 (copy), p2 (copy), Tbl (copy), p3 (copy), FireAnalyticsEventFunction (upval), EventNames (upval), p8 (copy), FFlagMomentsPostFeedbackResultCards (upval), p5 (copy), p6 (copy)
-		if p7 ~= nil and p9.title == p4 and p2() then
+		if p7 == nil or p9.title ~= p4 or not p2() then
+			return if FFlagMomentsPostFeedbackResultCards and p9.title == p5 and p9.text == p6 and p2() then 0 else Tbl.triggerToast(p9)
+		else
 			local TriggerToastResult = Tbl.triggerToast({
 				text = "",
 				variant = "snackbar",
@@ -409,10 +424,6 @@ local function makePostFeedbackToastStore(Tbl, p2, p3, p4, p5, p6, p7, p8)
 			FireAnalyticsEventFunction(EventNames.MomentPostSnackbarShown, p8)
 			
 			return TriggerToastResult
-		elseif FFlagMomentsPostFeedbackResultCards and p9.title == p5 and p9.text == p6 and p2() then
-			return 0
-		else
-			return Tbl.triggerToast(p9)
 		end
 	end
 	
@@ -420,12 +431,12 @@ local function makePostFeedbackToastStore(Tbl, p2, p3, p4, p5, p6, p7, p8)
 end
 
 return function(p2)
-	-- upvalues: FFlagMomentsPostFeedback (copy), FFlagMomentsPostFeedbackIxpEnabledModule (copy), UseLocalizationFunction (copy), Config (copy), FFlagMomentsPostFeedbackPostingSnackbar (copy), UsePostFeedbackStringsModule (copy), GetFFlagEnableMomentTextGenerationFunction (copy), ReactModule (copy), GetUploadStoreModule (copy), GetToastStoreModule (copy), GenerateMomentTextModule (copy), MomentGeneratedTextFeedbackModule (copy), MomentsCreationModule (copy), IsStudioModule1 (copy), makeUploadStore (copy), FFlagMomentsPostFeedbackResultCards (copy), PublishMomentWithUploadFunction (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy)
+	-- upvalues: FFlagMomentsPostFeedback (copy), FFlagMomentsPostFeedbackIxpEnabledModule (copy), UseLocalizationFunction (copy), config (copy), FFlagMomentsPostFeedbackPostingSnackbar (copy), UsePostFeedbackStringsModule (copy), GetFFlagEnableMomentTextGenerationFunction (copy), ReactModule (copy), GetUploadStoreModule (copy), GetToastStoreModule (copy), GenerateMomentTextModule (copy), MomentGeneratedTextFeedbackModule (copy), MomentsCreationModule (copy), IsStudioModule1 (copy), makeUploadStore (copy), FFlagMomentsPostFeedbackResultCards (copy), PublishMomentWithUploadFunction (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy)
 	local OnExit = p2.onExit
 	local CaptureSource = p2.captureSource
 	local IsPostFeedback = if FFlagMomentsPostFeedback then p2.postFeedback == true else nil
 	local IsLogsPostFeedbackExposure = if FFlagMomentsPostFeedbackIxpEnabledModule then p2.logsPostFeedbackExposure == true else nil
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local PostingSnackbar = if FFlagMomentsPostFeedbackPostingSnackbar then UsePostFeedbackStringsModule().postingSnackbar else nil
 	local UseRefResult = if GetFFlagEnableMomentTextGenerationFunction() then ReactModule.useRef({}) else nil
 	
@@ -435,7 +446,7 @@ return function(p2)
 		local ToastStoreModule = GetToastStoreModule(false)
 		local FFlagEnableMomentTextGeneration = GetFFlagEnableMomentTextGenerationFunction()
 		
-		local function triggerGenerationToast(p3) --[[ Line: 570 | Recovered 5 calls inlined by the compiler ]]
+		local function _(p3)
 			-- upvalues: ToastStoreModule (copy), UseRefResult (upval)
 			local TriggerToastResult = ToastStoreModule.triggerToast(p3)
 			
@@ -450,45 +461,65 @@ return function(p2)
 			generateMomentText = if FFlagEnableMomentTextGeneration then GenerateMomentTextModule else nil,
 			momentGeneratedTextFeedback = if FFlagEnableMomentTextGeneration then MomentGeneratedTextFeedbackModule else nil,
 			onGenerateTextManualEditBlocked = if FFlagEnableMomentTextGeneration then function()
-				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval), triggerGenerationToast (copy)
-				triggerGenerationToast({
+				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval)
+				local TriggerToastResult = ToastStoreModule.triggerToast({
 					title = UseLocalizationResult.generateInProgressTitle,
 					text = UseLocalizationResult.generateInProgressBody
 				})
+				
+				if UseRefResult ~= nil then
+					table.insert(UseRefResult.current, TriggerToastResult)
+				end
 			end else nil,
 			onGenerateTextSuccess = if FFlagEnableMomentTextGeneration then function()
-				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval), triggerGenerationToast (copy)
-				triggerGenerationToast({
+				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval)
+				local TriggerToastResult = ToastStoreModule.triggerToast({
 					title = UseLocalizationResult.generatedTitle,
 					text = UseLocalizationResult.generatedBody
 				})
+				
+				if UseRefResult ~= nil then
+					table.insert(UseRefResult.current, TriggerToastResult)
+				end
 			end else nil,
 			onGenerateTextFailure = if FFlagEnableMomentTextGeneration then function()
-				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval), triggerGenerationToast (copy)
-				triggerGenerationToast({
+				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval)
+				local TriggerToastResult = ToastStoreModule.triggerToast({
 					title = UseLocalizationResult.generateFailedTitle,
 					text = UseLocalizationResult.generateFailedBody
 				})
+				
+				if UseRefResult ~= nil then
+					table.insert(UseRefResult.current, TriggerToastResult)
+				end
 			end else nil,
 			onGenerateTextFiltered = if FFlagEnableMomentTextGeneration then function()
-				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval), triggerGenerationToast (copy)
-				triggerGenerationToast({
+				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval)
+				local TriggerToastResult = ToastStoreModule.triggerToast({
 					title = UseLocalizationResult.generateFilteredTitle,
 					text = UseLocalizationResult.generateFilteredBody
 				})
+				
+				if UseRefResult ~= nil then
+					table.insert(UseRefResult.current, TriggerToastResult)
+				end
 			end else nil,
 			onGenerateTextWillReplaceInput = if FFlagEnableMomentTextGeneration then function()
-				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval), triggerGenerationToast (copy)
-				triggerGenerationToast({
+				-- upvalues: UseLocalizationResult (upval), ToastStoreModule (copy), UseRefResult (upval)
+				local TriggerToastResult = ToastStoreModule.triggerToast({
 					title = UseLocalizationResult.generateOverrideTitle,
 					text = UseLocalizationResult.generateOverrideBody
 				})
+				
+				if UseRefResult ~= nil then
+					table.insert(UseRefResult.current, TriggerToastResult)
+				end
 			end else nil,
 			dismissGenerationToasts = if FFlagEnableMomentTextGeneration then function()
 				-- upvalues: UseRefResult (upval), ToastStoreModule (copy)
 				if UseRefResult ~= nil then
-					for _, Value in UseRefResult.current do
-						ToastStoreModule.dismissToast(Value)
+					for _, value in UseRefResult.current do
+						ToastStoreModule.dismissToast(value)
 					end
 					UseRefResult.current = {}
 				end
@@ -499,7 +530,7 @@ return function(p2)
 			end else function(Sound, Edits, Description, CreationSessionId, ResolvedTimeLength, CommentsEnabled)
 				-- upvalues: makeUploadStore (upval), UploadStoreModule (copy), FFlagMomentsPostFeedbackResultCards (upval), IsPostFeedback (upval), FFlagMomentsPostFeedbackIxpEnabledModule (upval), IsLogsPostFeedbackExposure (upval), PublishMomentWithUploadFunction (upval), UseLocalizationResult (upval), PostingSnackbar (upval), ToastStoreModule (copy), MakePostFeedbackEventFieldsModule (upval), FireAnalyticsEventFunction (upval), EventNames (upval)
 				local UploadStore = makeUploadStore(UploadStoreModule, Sound, Edits, Description, ResolvedTimeLength, CreationSessionId, if FFlagMomentsPostFeedbackResultCards then IsPostFeedback else nil, if FFlagMomentsPostFeedbackIxpEnabledModule then IsLogsPostFeedbackExposure else nil)
-				local Data = {
+				local config = {
 					localizations = UseLocalizationResult,
 					uploadStore = UploadStore
 				}
@@ -520,7 +551,9 @@ return function(p2)
 					
 					function ToastStore.triggerToast(p3)
 						-- upvalues: PostingSnackbar (copy), PublishingTitle (copy), HasPendingRecordFunction (copy), ToastStoreModule (copy), SetPostingSnackbarIdFunction (copy), FireAnalyticsEventFunction (upval), EventNames (upval), PostFeedbackEventFieldsModule (copy), FFlagMomentsPostFeedbackResultCards (upval), FailedTitle (copy), FailedBody (copy)
-						if PostingSnackbar ~= nil and p3.title == PublishingTitle and HasPendingRecordFunction() then
+						if PostingSnackbar == nil or p3.title ~= PublishingTitle or not HasPendingRecordFunction() then
+							return if FFlagMomentsPostFeedbackResultCards and p3.title == FailedTitle and p3.text == FailedBody and HasPendingRecordFunction() then 0 else ToastStoreModule.triggerToast(p3)
+						else
 							local TriggerToastResult = ToastStoreModule.triggerToast({
 								text = "",
 								variant = "snackbar",
@@ -531,20 +564,16 @@ return function(p2)
 							FireAnalyticsEventFunction(EventNames.MomentPostSnackbarShown, PostFeedbackEventFieldsModule)
 							
 							return TriggerToastResult
-						elseif FFlagMomentsPostFeedbackResultCards and p3.title == FailedTitle and p3.text == FailedBody and HasPendingRecordFunction() then
-							return 0
-						else
-							return ToastStoreModule.triggerToast(p3)
 						end
 					end
 				else
 					ToastStore = ToastStoreModule
 				end
-				Data.toastStore = ToastStore
-				Data.creationSessionId = CreationSessionId
-				Data.resolvedTimeLength = ResolvedTimeLength
-				Data.commentsEnabled = CommentsEnabled
-				PublishMomentWithUploadFunction(Sound, Edits, Description, Data)
+				config.toastStore = ToastStore
+				config.creationSessionId = CreationSessionId
+				config.resolvedTimeLength = ResolvedTimeLength
+				config.commentsEnabled = CommentsEnabled
+				PublishMomentWithUploadFunction(Sound, Edits, Description, config)
 			end
 		}
 	end, {

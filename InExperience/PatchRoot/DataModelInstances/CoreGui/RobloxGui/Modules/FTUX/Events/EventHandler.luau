@@ -1,32 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script.Parent.Parent
-local PlatformEnumModule = require(Parent.Enums.PlatformEnum)
-local VRFTUXEventHandlerModule = require(Parent.Events.VR.VRFTUXEventHandler)
+﻿local Parent = script.Parent.Parent
 local EventsModule = require(Parent.Events.Events)
-local Map = { [PlatformEnumModule.QuestVR] = VRFTUXEventHandlerModule }
+local config = {
+	[require(Parent.Enums.PlatformEnum).QuestVR] = require(Parent.Events.VR.VRFTUXEventHandler)
+}
 
 return {
 	StartEvents = function(p1, p2, p3)
-		-- upvalues: Map (copy), EventsModule (copy)
-		local Entry = Map[p1]
+		-- upvalues: config (copy), EventsModule (copy)
+		local Entry = config[p1]
 		local EventsModuleEntry = EventsModule[p1][p2]
 		
 		if EventsModuleEntry then
-			for _, Value in pairs(EventsModuleEntry) do
-				Entry.StartEvent(Value, p3)
+			for _, value in pairs(EventsModuleEntry) do
+				Entry.StartEvent(value, p3)
 			end
 		end
 	end,
 	StopEvents = function(p4, p5)
-		-- upvalues: Map (copy), EventsModule (copy)
-		local Entry = Map[p4]
+		-- upvalues: config (copy), EventsModule (copy)
+		local Entry = config[p4]
 		local EventsModuleEntry = EventsModule[p4][p5]
 		
 		if EventsModuleEntry then
-			for _, Value in pairs(EventsModuleEntry) do
-				Entry.StopEvent(Value)
+			for _, value in pairs(EventsModuleEntry) do
+				Entry.StopEvent(value)
 			end
 		end
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 33.7ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local MediaGallery = script:FindFirstAncestor("MediaGallery")
 local Parent = MediaGallery.Parent
 local ReactModule = require(Parent.React)
@@ -22,7 +19,7 @@ local FFlagLuaAppMediaGalleryPageIndicatorOpacity = require(Parent.SharedFlags).
 local UseGamepadSupportsFunction = require(Parent.RoactUtils).Hooks.useGamepadSupports
 local LuaAppMediaGalleryGamepadSupportsPagingIcons = game:DefineFastFlag("LuaAppMediaGalleryGamepadSupportsPagingIcons", false)
 local List = if FFlagLuaAppMediaGalleryGamepadSupport then { Enum.KeyCode.ButtonL2, Enum.KeyCode.ButtonR2 } else { Enum.KeyCode.ButtonL1, Enum.KeyCode.ButtonR1 }
-local List1 = { Enum.KeyCode.ButtonR3 }
+local list = { Enum.KeyCode.ButtonR3 }
 local CarouselScrollButtons = require(Parent.CollectionViews).CarouselScrollButtons
 local VideoUtilsModule = require(Parent.VideoUtils)
 local VideoPlaybackCoordinator = VideoUtilsModule.VideoPlaybackCoordinator
@@ -41,24 +38,24 @@ local UseTouchDragScrollModule = require(MediaGallery.Hooks.useTouchDragScroll)
 local UseCarouselGamepadInputModule = require(MediaGallery.Hooks.useCarouselGamepadInput)
 local IsAudioPlaybackAllowedForDeviceModule = require(MediaGallery.isAudioPlaybackAllowedForDevice)
 local FFlagLuaAppVideoLoadFailureFallback = require(Parent.SharedFlags).FFlagLuaAppVideoLoadFailureFallback
-local SlidingWindowSize = MediaGalleryConstantsModule.SLIDING_WINDOW_SIZE
+local SLIDINGWINDOWSIZE = MediaGalleryConstantsModule.SLIDING_WINDOW_SIZE
 
 local function getVisibleIndices(CountItems, CurrentIndex: number)
-	-- upvalues: SlidingWindowSize (copy)
-	local FlooredDeltas = {}
+	-- upvalues: SLIDINGWINDOWSIZE (copy)
+	local List = {}
 	
-	for i = 1, SlidingWindowSize do
-		local CurrentIndexDelta = CurrentIndex + i - math.floor(SlidingWindowSize / 2) - 1
+	for i = 1, SLIDINGWINDOWSIZE do
+		local CurrentIndexDelta = CurrentIndex + i - math.floor(SLIDINGWINDOWSIZE / 2) - 1
 		
 		if CurrentIndexDelta >= 1 and CurrentIndexDelta <= CountItems then
-			table.insert(FlooredDeltas, CurrentIndexDelta)
+			table.insert(List, CurrentIndexDelta)
 		end
 	end
-	return FlooredDeltas
+	return List
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), MediaGalleryConstantsModule (copy), ReactModule (copy), IsValidIdentifierModule (copy), IsYouTubeVideoModule (copy), IsAudioPlaybackAllowedForDeviceModule (copy), EnableAudioPlaybackInApp (copy), UseSnapScrollModule (copy), getVisibleIndices (copy), Signal (copy), VideoPlaybackCoordinator (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UseAutoAdvanceModule (copy), FFlagLuaAppVideoLoadFailureFallback (copy), UseBreakpointXOrSmallerFunction (copy), ResponsiveModule (copy), UseLastInputFunction (copy), AppCommonLibModule (copy), LuaAppMediaGalleryGamepadSupportsPagingIcons (copy), UseGamepadSupportsFunction (copy), List (copy), FFlagLuaAppMediaGalleryHideScrollArrowsOnTouch (copy), List1 (copy), UseCursorFunction (copy), CursorType (copy), UseCarouselGamepadInputModule (copy), UseTouchDragScrollModule (copy), FFlagLuaAppEdpMomentVideo (copy), FFlagLuaAppVideoPlayerTrimAndMusic (copy), MediaGalleryVideoItemModule (copy), MediaGalleryImageItemModule (copy), UserInputService (copy), MediaGalleryPageIndicatorsModule (copy), FFlagLuaAppMediaGalleryPageIndicatorOpacity (copy), CarouselScrollButtons (copy), RoundIconButton (copy)
+	-- upvalues: UseTokensFunction (copy), MediaGalleryConstantsModule (copy), ReactModule (copy), IsValidIdentifierModule (copy), IsYouTubeVideoModule (copy), IsAudioPlaybackAllowedForDeviceModule (copy), EnableAudioPlaybackInApp (copy), UseSnapScrollModule (copy), getVisibleIndices (copy), Signal (copy), VideoPlaybackCoordinator (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UseAutoAdvanceModule (copy), FFlagLuaAppVideoLoadFailureFallback (copy), UseBreakpointXOrSmallerFunction (copy), ResponsiveModule (copy), UseLastInputFunction (copy), AppCommonLibModule (copy), LuaAppMediaGalleryGamepadSupportsPagingIcons (copy), UseGamepadSupportsFunction (copy), List (copy), FFlagLuaAppMediaGalleryHideScrollArrowsOnTouch (copy), list (copy), UseCursorFunction (copy), CursorType (copy), UseCarouselGamepadInputModule (copy), UseTouchDragScrollModule (copy), FFlagLuaAppEdpMomentVideo (copy), FFlagLuaAppVideoPlayerTrimAndMusic (copy), MediaGalleryVideoItemModule (copy), MediaGalleryImageItemModule (copy), UserInputService (copy), MediaGalleryPageIndicatorsModule (copy), FFlagLuaAppMediaGalleryPageIndicatorOpacity (copy), CarouselScrollButtons (copy), RoundIconButton (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ItemPadding = Frame.itemPadding or UseTokensResult.Padding.Medium
 	local AspectRatio = Frame.aspectRatio or MediaGalleryConstantsModule.ITEM_ASPECT_RATIO
@@ -66,8 +63,8 @@ return ReactModule.memo(function(Frame)
 	local CountItems = #Frame.items
 	local UseMemoResult = ReactModule.useMemo(function(): boolean
 		-- upvalues: Frame (copy), IsValidIdentifierModule (upval), IsYouTubeVideoModule (upval)
-		for _, Item in Frame.items do
-			if IsValidIdentifierModule(Item.videoId) and not IsYouTubeVideoModule(Item.assetTypeId) then
+		for _, item in Frame.items do
+			if IsValidIdentifierModule(item.videoId) and not IsYouTubeVideoModule(item.assetTypeId) then
 				return true
 			end
 		end
@@ -196,7 +193,7 @@ return ReactModule.memo(function(Frame)
 	local v3 = false
 	
 	if FFlagLuaAppMediaGalleryGamepadSupport then
-		local UseGamepadSupportsResult2 = UseGamepadSupportsFunction(List1, UseLastInputResult)
+		local UseGamepadSupportsResult2 = UseGamepadSupportsFunction(list, UseLastInputResult)
 		v3 = IsPointerMatch and UseGamepadSupportsResult2
 	end
 	local UseResult5 = ReactModule.useCallback(function()
@@ -226,7 +223,7 @@ return ReactModule.memo(function(Frame)
 		scrollRight = UseResult6
 	})
 	UseTouchDragScrollModule(UseSnapScrollModuleResult.scrollingFrameRef, if FFlagLuaAppMediaGalleryHideScrollArrowsOnTouch then UseResult2 else UseSnapScrollModuleResult.scrollInDirection)
-	local Data = {
+	local config = {
 		Layout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Horizontal,
@@ -234,13 +231,13 @@ return ReactModule.memo(function(Frame)
 		})
 	}
 	
-	for _, VisibleIndice in VisibleIndices do
-		local Item = Frame.items[VisibleIndice]
+	for _, visibleIndice in VisibleIndices do
+		local Item = Frame.items[visibleIndice]
 		
 		if Item then
 			local Element = nil
 			if IsValidIdentifierModule(Item.videoId) and not IsYouTubeVideoModule(Item.assetTypeId) then
-				local Data1 = {
+				local config1 = {
 					videoId = Item.videoId,
 					videoAccessContext = if FFlagLuaAppEdpMomentVideo then Item.videoAccessContext else nil,
 					trimStartTime = if FFlagLuaAppVideoPlayerTrimAndMusic then Item.trimStartTime else nil,
@@ -250,7 +247,7 @@ return ReactModule.memo(function(Frame)
 					attributionComponent = if FFlagLuaAppEdpMomentVideo then Item.attributionComponent else nil,
 					thumbnail = Item.imageId,
 					Size = UDim2.fromScale(1, 1),
-					itemIndex = VisibleIndice,
+					itemIndex = visibleIndice,
 					overlay = Item.overlay,
 					currentIndex = UseSnapScrollModuleResult.currentIndex,
 					videoPlaybackCoordinator = VideoPlaybackCoordinator1,
@@ -275,42 +272,42 @@ return ReactModule.memo(function(Frame)
 					showPlayButton = Frame.showPlayButton,
 					showProgressBar = Frame.showProgressBar,
 					cornerRadius = CornerRadius,
-					onMediaResolved = if VisibleIndice == 1 then Frame.onMediaResolved else nil
+					onMediaResolved = if visibleIndice == 1 then Frame.onMediaResolved else nil
 				}
 				
 				if Item.itemProps then
-					for i, ItemProp in Item.itemProps do
-						Data1[i] = ItemProp
+					for i, itemProp in Item.itemProps do
+						config1[i] = itemProp
 					end
 				end
-				Element = ReactModule.createElement(MediaGalleryVideoItemModule, Data1)
+				Element = ReactModule.createElement(MediaGalleryVideoItemModule, config1)
 			else
-				local Data2 = {
+				local config2 = {
 					imageId = Item.imageId,
 					isYouTubeVideo = IsYouTubeVideoModule(Item.assetTypeId),
 					videoHash = Item.videoHash,
 					videoTitle = Item.videoTitle,
 					Size = UDim2.fromScale(1, 1),
-					itemIndex = VisibleIndice,
+					itemIndex = visibleIndice,
 					overlay = Item.overlay,
 					cornerRadius = CornerRadius,
 					showGradient = Frame.showGradient,
 					onYouTubeVideoPlay = Frame.onYouTubeVideoPlay,
 					gradientOverlayHeight = GradientOverlayHeight,
-					onMediaResolved = if VisibleIndice == 1 then Frame.onMediaResolved else nil
+					onMediaResolved = if visibleIndice == 1 then Frame.onMediaResolved else nil
 				}
 				
 				if Item.itemProps then
-					for i1, ItemProp1 in Item.itemProps do
-						Data2[i1] = ItemProp1
+					for i1, itemProp1 in Item.itemProps do
+						config2[i1] = itemProp1
 					end
 				end
-				Element = ReactModule.createElement(MediaGalleryImageItemModule, Data2)
+				Element = ReactModule.createElement(MediaGalleryImageItemModule, config2)
 			end
-			Data["Item" .. VisibleIndice] = ReactModule.createElement("Frame", {
+			config["Item" .. visibleIndice] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
-				LayoutOrder = VisibleIndice,
+				LayoutOrder = visibleIndice,
 				Size = UseSnapScrollModuleResult.absoluteSizeBinding:map(function(p1): UDim2
 					-- upvalues: AspectRatio (copy)
 					return UDim2.new(1, 0, 0, p1.X / AspectRatio)
@@ -354,7 +351,7 @@ return ReactModule.memo(function(Frame)
 				ZIndex = 1,
 				[ReactModule.Change.AbsoluteSize] = UseSnapScrollModuleResult.onAbsoluteSizeChanged,
 				ref = UseSnapScrollModuleResult.scrollingFrameRef
-			}, Data),
+			}, config),
 			PageIndicators = if CountItems > 1 and Frame.showPageIndicators ~= false and not Frame.isFullscreen then ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				ZIndex = 2,

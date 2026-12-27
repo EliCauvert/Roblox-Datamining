@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local AXDebugGridShouldErrorOnInvalidRowCount = game:DefineFastFlag("AXDebugGridShouldErrorOnInvalidRowCount", false)
@@ -9,7 +6,7 @@ local FFlagAXGridKeepPlaceholderTileOnLoad = require(Parent.AvatarExperienceFlag
 
 local function GridRow(Frame)
 	-- upvalues: ReactModule (copy), FFlagAXGridKeepPlaceholderTileOnLoad (copy)
-	local Data = {
+	local config = {
 		GridRowLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -17,15 +14,15 @@ local function GridRow(Frame)
 		})
 	}
 	
-	for LayoutOrder, Item in Frame.items do
-		local ItemName = `item-{Frame.getItemId(Item)}-{LayoutOrder}`
+	for LayoutOrder, item in Frame.items do
+		local ItemName = `item-{Frame.getItemId(item)}-{LayoutOrder}`
 		local Name: string? = nil
 		
 		if FFlagAXGridKeepPlaceholderTileOnLoad and Frame.getItemKey then
 			Name = ItemName
-			ItemName = Frame.getItemKey(Item, LayoutOrder)
+			ItemName = Frame.getItemKey(item, LayoutOrder)
 		end
-		Data[ItemName] = ReactModule.createElement("Frame", {
+		config[ItemName] = ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
 			Name = Name,
@@ -38,7 +35,7 @@ local function GridRow(Frame)
 				PaddingRight = UDim.new(0, Frame.gapHorizontal / 2)
 			}),
 			Content = Frame.renderItem({
-				item = Item,
+				item = item,
 				index = (Frame.rowIndex - 1) * Frame.itemsPerRow + LayoutOrder,
 				gridInformation = {
 					row = Frame.rowIndex,
@@ -53,7 +50,7 @@ local function GridRow(Frame)
 		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = Frame.LayoutOrder
-	}, Data)
+	}, config)
 end
 
 return (ReactModule.forwardRef(function(Frame: Frame, Ref)
@@ -63,16 +60,14 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 	if AXDebugGridShouldErrorOnInvalidRowCount and Frame.itemsPerRow <= 0 then
 		MutedErrorFunction(`itemsPerRow must be a positive number greater than 0, received {ItemsPerRow}`)
 	end
-	local GapVertical = Frame.gapVertical or 0
 	local GapHorizontal = Frame.gapHorizontal or 0
-	local CeiledItems = math.ceil(#Frame.items / ItemsPerRow)
-	local Data = {
+	local config = {
 		GridLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			VerticalAlignment = Enum.VerticalAlignment.Top,
 			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, GapVertical)
+			Padding = UDim.new(0, Frame.gapVertical or 0)
 		}),
 		Padding = ReactModule.createElement("UIPadding", {
 			PaddingLeft = UDim.new(0, -GapHorizontal / 2),
@@ -80,22 +75,21 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 		})
 	}
 	
-	for i = 1, CeiledItems do
+	for i = 1, math.ceil(#Frame.items / ItemsPerRow) do
 		local NewI = (i - 1) * ItemsPerRow + 1
 		local Items = {}
 		table.move(Frame.items, NewI, NewI + ItemsPerRow - 1, NewI, Items)
-		local CreateElementFunction = ReactModule.createElement
-		local Data1 = {
+		local config1 = {
 			items = Items,
 			itemsPerRow = ItemsPerRow,
 			renderItem = Frame.renderItem,
 			getItemId = Frame.getItemId,
 			getItemKey = if FFlagAXGridKeepPlaceholderTileOnLoad then Frame.getItemKey else nil
 		}
-		Data1.LayoutOrder = i
-		Data1.gapHorizontal = GapHorizontal
-		Data1.rowIndex = i
-		Data["row-" .. tostring(i)] = CreateElementFunction(GridRow, Data1)
+		config1.LayoutOrder = i
+		config1.gapHorizontal = GapHorizontal
+		config1.rowIndex = i
+		config["row-" .. tostring(i)] = ReactModule.createElement(GridRow, config1)
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -104,5 +98,5 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 		AutomaticSize = Frame.AutomaticSize,
 		LayoutOrder = Frame.LayoutOrder,
 		ref = Ref
-	}, Data)
+	}, config)
 end))

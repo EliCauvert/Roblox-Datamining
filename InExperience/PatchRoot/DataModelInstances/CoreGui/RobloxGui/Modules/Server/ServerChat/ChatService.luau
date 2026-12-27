@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.7ms ]]
-
-local List = { 0.05, 0.1, 0.2 }
-local T = {}
+﻿local list = { 0.05, 0.1, 0.2 }
+local t = {}
 local RunService = game:GetService("RunService")
 local Chat = game:GetService("Chat")
 local _ = Chat:WaitForChild("ClientChatModules")
 local Parent = script.Parent
 local ClientChatModules = Chat:WaitForChild("ClientChatModules")
-local Data = {
+local config = {
 	ChatColor = require(ClientChatModules:WaitForChild("ChatSettings")).ErrorMessageTextColor or Color3.fromRGB(245, 50, 50)
 }
 local ChatConstantsModule = require(ClientChatModules:WaitForChild("ChatConstants"))
@@ -27,7 +24,7 @@ if not ChatLocalizationModule.FormatMessageToSend or not ChatLocalizationModule.
 		return Formatted
 	end
 end
-local function allSpaces(Text: string): boolean --[[ Line: 45 | Recovered 3 calls inlined by the compiler ]]
+local function _(Text: string): boolean
 	return string.len((string.gsub(Text, " ", ""))) == 0
 end
 
@@ -71,8 +68,8 @@ function Module.AddChannel(p1, Text: string, AutoJoin)
 		NewChatChannel.AutoJoin = AutoJoin
 		
 		if AutoJoin then
-			for _, Speaker in pairs(p1.Speakers) do
-				Speaker:JoinChannel(Text)
+			for _, speaker in pairs(p1.Speakers) do
+				speaker:JoinChannel(Text)
 			end
 		end
 	end
@@ -91,6 +88,8 @@ function Module.RemoveChannel(p2, Text: string)
 		
 		if not Success and Result then
 			print("Error removing channel: " .. Result)
+			
+			return
 		end
 	else
 		warn(string.format("Channel %q does not exist.", Text))
@@ -120,9 +119,9 @@ function Module.AddSpeaker(p2, Text: string)
 end
 
 function Module.InternalUnmuteSpeaker(p2, Name)
-	for _, ChatChannel in pairs(p2.ChatChannels) do
-		if ChatChannel:IsSpeakerMuted(Name) then
-			ChatChannel:UnmuteSpeaker(Name)
+	for _, chatChannel in pairs(p2.ChatChannels) do
+		if chatChannel:IsSpeakerMuted(Name) then
+			chatChannel:UnmuteSpeaker(Name)
 		end
 	end
 end
@@ -140,6 +139,8 @@ function Module.RemoveSpeaker(p3, Text: string)
 		
 		if not Success and Result then
 			print("Error removing speaker: " .. Result)
+			
+			return
 		end
 	else
 		warn("Speaker \"" .. Text .. "\" does not exist!")
@@ -156,49 +157,49 @@ function Module.GetSpeakerByUserOrDisplayName(p3, Text: string)
 	if Speaker then
 		return Speaker
 	end
-	for _, Speaker1 in pairs(p3.Speakers) do
-		local Player = Speaker1:GetPlayer()
+	for _, speaker in pairs(p3.Speakers) do
+		local Player = speaker:GetPlayer()
 		
 		if Player and Player.DisplayName:lower() == Text:lower() then
-			return Speaker1
+			return speaker
 		end
 	end
 end
 
 function Module.GetChannelList(p4)
-	local Names = {}
+	local List = {}
 	
-	for _, ChatChannel in pairs(p4.ChatChannels) do
-		if not ChatChannel.Private then
-			table.insert(Names, ChatChannel.Name)
+	for _, chatChannel in pairs(p4.ChatChannels) do
+		if not chatChannel.Private then
+			table.insert(List, chatChannel.Name)
 		end
 	end
-	return Names
+	return List
 end
 
 function Module.GetAutoJoinChannelList(p5)
 	local List = {}
 	
-	for _, ChatChannel in pairs(p5.ChatChannels) do
-		if ChatChannel.AutoJoin then
-			table.insert(List, ChatChannel)
+	for _, chatChannel in pairs(p5.ChatChannels) do
+		if chatChannel.AutoJoin then
+			table.insert(List, chatChannel)
 		end
 	end
 	return List
 end
 
 function Module.GetSpeakerList(p6)
-	local Names = {}
+	local List = {}
 	
-	for _, Speaker in pairs(p6.Speakers) do
-		table.insert(Names, Speaker.Name)
+	for _, speaker in pairs(p6.Speakers) do
+		table.insert(List, speaker.Name)
 	end
-	return Names
+	return List
 end
 
 function Module.SendGlobalSystemMessage(p7, p8)
-	for _, Speaker in pairs(p7.Speakers) do
-		Speaker:SendSystemMessage(p8, nil)
+	for _, speaker in pairs(p7.Speakers) do
+		speaker:SendSystemMessage(p8, nil)
 	end
 end
 
@@ -243,7 +244,7 @@ local CurrentTime1 = 0
 local Count = 0
 
 function Module.InternalNotifyFilterIssue(p9)
-	-- upvalues: CurrentTime1 (ref), Count (ref), CurrentTime (ref), ChatLocalizationModule (ref), Data (copy)
+	-- upvalues: CurrentTime1 (ref), Count (ref), CurrentTime (ref), ChatLocalizationModule (ref), config (copy)
 	if tick() - CurrentTime1 > 60 then
 		Count = 0
 	end
@@ -255,15 +256,15 @@ function Module.InternalNotifyFilterIssue(p9)
 		local SystemChannel = p9:GetChannel("System")
 		
 		if SystemChannel then
-			SystemChannel:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatService_ChatFilterIssues", "The chat filter is currently experiencing issues and messages may be slow to appear."), Data)
+			SystemChannel:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatService_ChatFilterIssues", "The chat filter is currently experiencing issues and messages may be slow to appear."), config)
 		end
 	end
 end
 
-local T1 = {}
+local t1 = {}
 
-function Module.InternalApplyRobloxFilter(p9, p10, Key: string, p11)
-	-- upvalues: RunService (copy), Chat (copy), List (copy), T1 (copy), allSpaces (copy)
+function Module.InternalApplyRobloxFilter(p9, p10, Text: string, p11)
+	-- upvalues: RunService (copy), Chat (copy), list (copy), t1 (copy)
 	if RunService:IsServer() and not RunService:IsStudio() then
 		local Speaker = p9:GetSpeaker(p10)
 		local Speaker1 = p11 and p9:GetSpeaker(p11)
@@ -275,10 +276,10 @@ function Module.InternalApplyRobloxFilter(p9, p10, Key: string, p11)
 		local Player1 = Speaker1 and Speaker1:GetPlayer()
 		
 		if Player == nil then
-			return Key
+			return Text
 		end
-		if allSpaces(Key) then
-			return Key
+		if string.len((string.gsub(Text, " ", ""))) == 0 then
+			return Text
 		end
 		local CurrentTime = tick()
 		local Count = 0
@@ -286,12 +287,8 @@ function Module.InternalApplyRobloxFilter(p9, p10, Key: string, p11)
 		while true do
 			local Success
 			Success, Result = pcall(function()
-				-- upvalues: Player1 (copy), Chat (upval), Key (copy), Player (copy)
-				if Player1 then
-					return Chat:FilterStringAsync(Key, Player, Player1)
-				else
-					return Chat:FilterStringForBroadcast(Key, Player)
-				end
+				-- upvalues: Player1 (copy), Chat (upval), Text (copy), Player (copy)
+				return if Player1 then Chat:FilterStringAsync(Text, Player, Player1) else Chat:FilterStringForBroadcast(Text, Player)
 			end)
 			if Success then
 				return Result
@@ -304,24 +301,24 @@ function Module.InternalApplyRobloxFilter(p9, p10, Key: string, p11)
 				
 				return nil
 			end
-			local Item = List[math.min(#List, Count)]
-			wait(Item + (math.random() * 2 - 1) * Item)
+			local Entry = list[math.min(#list, Count)]
+			wait(Entry + (math.random() * 2 - 1) * Entry)
 		end
 	else
-		if not T1[Key] then
-			T1[Key] = true
+		if not t1[Text] then
+			t1[Text] = true
 			wait()
 		end
-		return Key
+		return Text
 	end
 end
 
-function Module.InternalApplyRobloxFilterAndTranslate(p12, p13, TargetLocales, StringToFilter: string, TextContext)
-	-- upvalues: RunService (copy), allSpaces (copy)
+function Module.InternalApplyRobloxFilterAndTranslate(p12, p13, TargetLocales, Text: string, TextContext)
+	-- upvalues: RunService (copy)
 	if not RunService:IsServer() or RunService:IsStudio() then
 		wait()
 		
-		return true, false, StringToFilter
+		return true, false, Text
 	end
 	local Speaker = p12:GetSpeaker(p13)
 	
@@ -331,19 +328,19 @@ function Module.InternalApplyRobloxFilterAndTranslate(p12, p13, TargetLocales, S
 	local Player = Speaker:GetPlayer()
 	
 	if Player == nil then
-		return true, false, StringToFilter
-	elseif allSpaces(StringToFilter) then
-		return true, false, StringToFilter
+		return true, false, Text
+	elseif string.len((string.gsub(Text, " ", ""))) == 0 then
+		return true, false, Text
 	else
 		local Success, Result = pcall(function()
-			-- upvalues: StringToFilter (copy), Player (copy), TargetLocales (copy), TextContext (copy)
-			return (game:GetService("TextService"):FilterAndTranslateStringAsync(StringToFilter, Player.UserId, TargetLocales, TextContext))
+			-- upvalues: Text (copy), Player (copy), TargetLocales (copy), TextContext (copy)
+			return (game:GetService("TextService"):FilterAndTranslateStringAsync(Text, Player.UserId, TargetLocales, TextContext))
 		end)
 		
 		if Success then
 			return true, true, Result
 		else
-			warn("Error filtering and translating message", StringToFilter, Result)
+			warn("Error filtering and translating message", Text, Result)
 			p12:InternalNotifyFilterIssue()
 			
 			return false, nil, nil
@@ -351,12 +348,12 @@ function Module.InternalApplyRobloxFilterAndTranslate(p12, p13, TargetLocales, S
 	end
 end
 
-function Module.InternalApplyRobloxFilterNewAPI(p12, p13, StringToFilter: string, TextContext)
-	-- upvalues: RunService (copy), allSpaces (copy)
+function Module.InternalApplyRobloxFilterNewAPI(p12, p13, Text: string, TextContext)
+	-- upvalues: RunService (copy)
 	if not RunService:IsServer() or RunService:IsStudio() then
 		wait()
 		
-		return true, false, StringToFilter
+		return true, false, Text
 	end
 	local Speaker = p12:GetSpeaker(p13)
 	
@@ -366,19 +363,19 @@ function Module.InternalApplyRobloxFilterNewAPI(p12, p13, StringToFilter: string
 	local Player = Speaker:GetPlayer()
 	
 	if Player == nil then
-		return true, false, StringToFilter
-	elseif allSpaces(StringToFilter) then
-		return true, false, StringToFilter
+		return true, false, Text
+	elseif string.len((string.gsub(Text, " ", ""))) == 0 then
+		return true, false, Text
 	else
 		local Success, Result = pcall(function()
-			-- upvalues: StringToFilter (copy), Player (copy), TextContext (copy)
-			return (game:GetService("TextService"):FilterStringAsync(StringToFilter, Player.UserId, TextContext))
+			-- upvalues: Text (copy), Player (copy), TextContext (copy)
+			return (game:GetService("TextService"):FilterStringAsync(Text, Player.UserId, TextContext))
 		end)
 		
 		if Success then
 			return true, true, Result
 		else
-			warn("Error filtering message:", StringToFilter, Result)
+			warn("Error filtering message:", Text, Result)
 			p12:InternalNotifyFilterIssue()
 			
 			return false, nil, nil
@@ -387,10 +384,10 @@ function Module.InternalApplyRobloxFilterNewAPI(p12, p13, StringToFilter: string
 end
 
 function Module.InternalDoMessageFilter(p12, p13, p14, p15)
-	for i, Value, _ in p12.FilterMessageFunctions:GetIterator() do
+	for i, value, _ in p12.FilterMessageFunctions:GetIterator() do
 		local Success, Result = pcall(function()
-			-- upvalues: Value (copy), p13 (copy), p14 (copy), p15 (copy)
-			Value(p13, p14, p15)
+			-- upvalues: value (copy), p13 (copy), p14 (copy), p15 (copy)
+			value(p13, p14, p15)
 		end)
 		
 		if not Success then
@@ -400,10 +397,10 @@ function Module.InternalDoMessageFilter(p12, p13, p14, p15)
 end
 
 function Module.InternalDoProcessCommands(p16, p17, p18, p19): boolean
-	for i, Value, _ in p16.ProcessCommandsFunctions:GetIterator() do
+	for i, value, _ in p16.ProcessCommandsFunctions:GetIterator() do
 		local Success, Result = pcall(function()
-			-- upvalues: Value (copy), p17 (copy), p18 (copy), p19 (copy)
-			local ValueResult = Value(p17, p18, p19)
+			-- upvalues: value (copy), p17 (copy), p18 (copy), p19 (copy)
+			local ValueResult = value(p17, p18, p19)
 			
 			if type(ValueResult) ~= "boolean" then
 				error("Process command functions must return a bool")
@@ -460,26 +457,26 @@ function Module.InternalFireSpeakerAdded(p20, p21)
 	end
 end
 
-function T.new()
+function t.new()
 	-- upvalues: Module (copy), UtilModule (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.MessageIdCounter = 0
-	Meta.ChatChannels = {}
-	Meta.Speakers = {}
-	Meta.FilterMessageFunctions = UtilModule:NewSortedFunctionContainer()
-	Meta.ProcessCommandsFunctions = UtilModule:NewSortedFunctionContainer()
-	Meta.eChannelAdded = Instance.new("BindableEvent")
-	Meta.eChannelRemoved = Instance.new("BindableEvent")
-	Meta.eSpeakerAdded = Instance.new("BindableEvent")
-	Meta.eSpeakerRemoved = Instance.new("BindableEvent")
-	Meta.ChannelAdded = Meta.eChannelAdded.Event
-	Meta.ChannelRemoved = Meta.eChannelRemoved.Event
-	Meta.SpeakerAdded = Meta.eSpeakerAdded.Event
-	Meta.SpeakerRemoved = Meta.eSpeakerRemoved.Event
-	Meta.ChatServiceMajorVersion = 0
-	Meta.ChatServiceMinorVersion = 5
+	local self = setmetatable({}, Module)
+	self.MessageIdCounter = 0
+	self.ChatChannels = {}
+	self.Speakers = {}
+	self.FilterMessageFunctions = UtilModule:NewSortedFunctionContainer()
+	self.ProcessCommandsFunctions = UtilModule:NewSortedFunctionContainer()
+	self.eChannelAdded = Instance.new("BindableEvent")
+	self.eChannelRemoved = Instance.new("BindableEvent")
+	self.eSpeakerAdded = Instance.new("BindableEvent")
+	self.eSpeakerRemoved = Instance.new("BindableEvent")
+	self.ChannelAdded = self.eChannelAdded.Event
+	self.ChannelRemoved = self.eChannelRemoved.Event
+	self.SpeakerAdded = self.eSpeakerAdded.Event
+	self.SpeakerRemoved = self.eSpeakerRemoved.Event
+	self.ChatServiceMajorVersion = 0
+	self.ChatServiceMinorVersion = 5
 	
-	return Meta
+	return self
 end
 
-return T.new()
+return t.new()

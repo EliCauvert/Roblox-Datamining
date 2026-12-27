@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script:FindFirstAncestor("ExpChat").Parent
+﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
 local NewResult = require(Parent.ExpChatShared).Logger:new("ExpChat/" .. script.Name)
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
@@ -17,12 +14,8 @@ VoiceIndicator.defaultProps = {}
 
 function VoiceIndicator.init(p1)
 	-- upvalues: RoactModule (copy), HttpService (copy), RunService (copy), GetVoiceIndicatorIconModule (copy)
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.level = Binding
-	p1.updateLevel = Binding2
-	local Binding1, Binding2_1 = RoactModule.createBinding(p1.props.voiceState)
-	p1.voiceState = Binding1
-	p1.updateVoiceState = Binding2_1
+	p1.level, p1.updateLevel = RoactModule.createBinding(0)
+	p1.voiceState, p1.updateVoiceState = RoactModule.createBinding(p1.props.voiceState)
 	p1.renderStepName = HttpService:GenerateGUID()
 	RunService:BindToRenderStep(p1.renderStepName, 1, function()
 		-- upvalues: p1 (copy)
@@ -51,9 +44,9 @@ function VoiceIndicator.renderWithSelectionCursor(p1, Callback)
 	local MapResult = if p1.props.voiceState == "LOCAL_MUTED" then 0.5 else 0
 	
 	if p1.props.iconTransparency then
-		MapResult = if type(p1.props.iconTransparency) == "number" then 1 - (1 - p1.props.iconTransparency) * (1 - MapResult) else p1.props.iconTransparency:map(function(A: number): number
+		MapResult = if type(p1.props.iconTransparency) == "number" then 1 - (1 - p1.props.iconTransparency) * (1 - MapResult) else p1.props.iconTransparency:map(function(p2: number): number
 			-- upvalues: MapResult (copy)
-			return 1 - (1 - A) * (1 - MapResult)
+			return 1 - (1 - p2) * (1 - MapResult)
 		end)
 	end
 	return RoactModule.createElement("ImageButton", {
@@ -96,8 +89,4 @@ local function mapStateToProps(p1, p2)
 	return { voiceState = p1.Voice.participants[p2.userId] }
 end
 
-if GetFFlagExpChatUseVoiceParticipantsStoreFunction() then
-	return VoiceIndicator
-else
-	return RoactRoduxModule.connect(mapStateToProps)(VoiceIndicator)
-end
+return if GetFFlagExpChatUseVoiceParticipantsStoreFunction() then VoiceIndicator else RoactRoduxModule.connect(mapStateToProps)(VoiceIndicator)

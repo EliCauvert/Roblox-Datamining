@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local CryoModule = require(Parent.Cryo)
-local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local GetEasingNumberSequenceModule = require(MomentsCommon.Utils.getEasingNumberSequence)
 local UseMemoFunction = ReactModule.useMemo
-local Config = {
+local config = {
 	endingTransparency = 1,
 	startingTransparency = 0.4,
 	anchorPoint = Vector2.new(0, 0),
@@ -17,8 +13,8 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseMemoFunction (copy), GetEasingNumberSequenceModule (copy), ReactModule (copy), View (copy)
-	local UnionResult = CryoModule.Dictionary.union(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseMemoFunction (copy), GetEasingNumberSequenceModule (copy), ReactModule (copy), View (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	
 	return ReactModule.createElement(View, {
 		tag = "bg-contrast",

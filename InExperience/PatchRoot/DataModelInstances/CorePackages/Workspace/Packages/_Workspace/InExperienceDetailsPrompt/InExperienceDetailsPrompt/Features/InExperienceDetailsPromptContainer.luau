@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local Parent = script:FindFirstAncestor("InExperienceDetailsPrompt").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -22,36 +19,30 @@ local FFlagLuaAppIedpOverlayAndNavigationFix = require(Parent.SharedFlags).FFlag
 local FFlagLuaAppIedpFixPlayButton = require(Parent.SharedFlags).FFlagLuaAppIedpFixPlayButton
 local InExperienceDetailsPromptClose = if FFlagLuaAppIedpOverlayAndNavigationFix then "InExperienceDetailsPromptClose" else nil
 
-local function getGameDetailErrorType(UseSignalStateResult, UseSignalStateResult1) --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+local function _(Failed, p1)
 	-- upvalues: DataHydrationModule (copy), EnumGameDetailErrorTypes (copy)
-	return if UseSignalStateResult == DataHydrationModule.DataStatus.Failed then EnumGameDetailErrorTypes.NetworkError elseif UseSignalStateResult1 and UseSignalStateResult1.isUnavailable == true then EnumGameDetailErrorTypes.ExperienceUnavailable else nil
+	return if Failed == DataHydrationModule.DataStatus.Failed then EnumGameDetailErrorTypes.NetworkError elseif p1 and p1.isUnavailable == true then EnumGameDetailErrorTypes.ExperienceUnavailable else nil
 end
 
 return function(p1)
-	-- upvalues: Game1 (copy), SignalsReactModule (copy), DataHydrationModule (copy), EnumGameDetailErrorTypes (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), FireInExperienceDetailsPromptClosedEventFunction (copy), FireInExperienceDetailsPromptPlayButtonClickedEventFunction (copy), FFlagLuaAppIedpOverlayAndNavigationFix (copy), InExperienceDetailsPromptClose (copy), DiscoveryEventErrorLogger (copy), ContextActionService (copy), FireInExperienceDetailsPromptLoadedEventFunction (copy), InExperienceDetailsPromptModule (copy), VotesUtils (copy), FFlagLuaAppIedpFixPlayButton (copy), getGameDetailErrorType (copy)
-	local GameInfoStore = Game1.getGameInfoStore(false)
-	local AgeRecommendationStore = Game1.getAgeRecommendationStore(false)
-	local PlayabilityStore = Game1.getPlayabilityStore(false)
-	local VotesStore = Game1.getVotesStore(false)
-	local AndFetchGameInfo = GameInfoStore.getAndFetchGameInfo(p1.universeId)
-	local AndFetchAgeRecommendation = AgeRecommendationStore.getAndFetchAgeRecommendation(p1.universeId)
-	local AndFetchPlayability = PlayabilityStore.getAndFetchPlayability(p1.universeId)
-	local AndFetchVote = VotesStore.getAndFetchVote(p1.universeId)
+	-- upvalues: Game1 (copy), SignalsReactModule (copy), DataHydrationModule (copy), EnumGameDetailErrorTypes (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReactModule (copy), FireInExperienceDetailsPromptClosedEventFunction (copy), FireInExperienceDetailsPromptPlayButtonClickedEventFunction (copy), FFlagLuaAppIedpOverlayAndNavigationFix (copy), InExperienceDetailsPromptClose (copy), DiscoveryEventErrorLogger (copy), ContextActionService (copy), FireInExperienceDetailsPromptLoadedEventFunction (copy), InExperienceDetailsPromptModule (copy), VotesUtils (copy), FFlagLuaAppIedpFixPlayButton (copy)
+	local AndFetchGameInfo = Game1.getGameInfoStore(false).getAndFetchGameInfo(p1.universeId)
+	local AndFetchPlayability = Game1.getPlayabilityStore(false).getAndFetchPlayability(p1.universeId)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(AndFetchGameInfo.data)
-	local UseSignalStateResult1 = SignalsReactModule.useSignalState(AndFetchAgeRecommendation.data)
+	local UseSignalStateResult1 = SignalsReactModule.useSignalState(Game1.getAgeRecommendationStore(false).getAndFetchAgeRecommendation(p1.universeId).data)
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(AndFetchPlayability.data)
-	local UseSignalStateResult3 = SignalsReactModule.useSignalState(AndFetchVote.data)
+	local UseSignalStateResult3 = SignalsReactModule.useSignalState(Game1.getVotesStore(false).getAndFetchVote(p1.universeId).data)
 	local UseSignalStateResult4 = SignalsReactModule.useSignalState(AndFetchGameInfo.status)
 	local UseSignalStateResult5 = SignalsReactModule.useSignalState(AndFetchPlayability.status)
 	local Number = if UseSignalStateResult and UseSignalStateResult.rootPlaceId then tonumber(UseSignalStateResult.rootPlaceId) else nil
-	local GameDetailErrorType = getGameDetailErrorType(UseSignalStateResult4, UseSignalStateResult)
+	local NetworkError = if UseSignalStateResult4 == DataHydrationModule.DataStatus.Failed then EnumGameDetailErrorTypes.NetworkError elseif UseSignalStateResult and UseSignalStateResult.isUnavailable == true then EnumGameDetailErrorTypes.ExperienceUnavailable else nil
 	local UseFocusRootResult = UseFocusRootFunction({
 		isIsolated = true,
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay
 	})
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), Number (copy), FireInExperienceDetailsPromptClosedEventFunction (upval), UseSignalStateResult4 (copy), DataHydrationModule (upval), UseSignalStateResult5 (copy), UseSignalStateResult2 (copy), GameDetailErrorType (copy), FireInExperienceDetailsPromptPlayButtonClickedEventFunction (upval)
+		-- upvalues: p1 (copy), Number (copy), FireInExperienceDetailsPromptClosedEventFunction (upval), UseSignalStateResult4 (copy), DataHydrationModule (upval), UseSignalStateResult5 (copy), UseSignalStateResult2 (copy), NetworkError (copy), FireInExperienceDetailsPromptPlayButtonClickedEventFunction (upval)
 		if p1.onJoin then
 			p1.onJoin(Number)
 		end
@@ -63,7 +54,7 @@ return function(p1)
 				isFullyLoaded = UseSignalStateResult4 ~= DataHydrationModule.DataStatus.NotReady and UseSignalStateResult5 ~= DataHydrationModule.DataStatus.NotReady,
 				isPlayable = UseSignalStateResult2 and UseSignalStateResult2.isPlayable,
 				playabilityStatus = UseSignalStateResult2 and UseSignalStateResult2.playabilityStatus,
-				gameInfoErrorType = GameDetailErrorType
+				gameInfoErrorType = NetworkError
 			})
 		end
 		FireInExperienceDetailsPromptPlayButtonClickedEventFunction({
@@ -73,25 +64,25 @@ return function(p1)
 		})
 	end, {
 		p1.onClose, Number, p1.universeId, UseSignalStateResult4,
-		UseSignalStateResult5, UseSignalStateResult2, GameDetailErrorType, p1.onJoin
+		UseSignalStateResult5, UseSignalStateResult2, NetworkError, p1.onJoin
 	})
 	local IsPlayable = UseSignalStateResult2 and UseSignalStateResult2.isPlayable
 	local PlayabilityStatus = UseSignalStateResult2 and UseSignalStateResult2.playabilityStatus
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), FireInExperienceDetailsPromptClosedEventFunction (upval), Number (copy), GameDetailErrorType (copy), IsPlayable (copy), PlayabilityStatus (copy), UseSignalStateResult4 (copy), DataHydrationModule (upval), UseSignalStateResult5 (copy)
+		-- upvalues: p1 (copy), FireInExperienceDetailsPromptClosedEventFunction (upval), Number (copy), NetworkError (copy), IsPlayable (copy), PlayabilityStatus (copy), UseSignalStateResult4 (copy), DataHydrationModule (upval), UseSignalStateResult5 (copy)
 		p1.onClose()
 		FireInExperienceDetailsPromptClosedEventFunction({
 			targetUniverseId = p1.universeId,
 			targetRootPlaceId = Number,
-			gameInfoErrorType = GameDetailErrorType,
+			gameInfoErrorType = NetworkError,
 			closeReason = Enum.PromptExperienceDetailsResult.PromptClosed.Name,
 			isPlayable = IsPlayable,
 			playabilityStatus = PlayabilityStatus,
 			isFullyLoaded = UseSignalStateResult4 ~= DataHydrationModule.DataStatus.NotReady and UseSignalStateResult5 ~= DataHydrationModule.DataStatus.NotReady
 		})
 	end, {
-		p1.onClose, p1.universeId, Number, GameDetailErrorType, IsPlayable,
-		PlayabilityStatus, UseSignalStateResult4, UseSignalStateResult5
+		p1.onClose, p1.universeId, Number, NetworkError, IsPlayable, PlayabilityStatus,
+		UseSignalStateResult4, UseSignalStateResult5
 	})
 	local UseRefResult = nil
 	
@@ -119,7 +110,7 @@ return function(p1)
 	end
 	local UseRefResult1 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult1 (copy), UseSignalStateResult4 (copy), DataHydrationModule (upval), UseSignalStateResult5 (copy), FireInExperienceDetailsPromptLoadedEventFunction (upval), p1 (copy), Number (copy), IsPlayable (copy), PlayabilityStatus (copy), GameDetailErrorType (copy)
+		-- upvalues: UseRefResult1 (copy), UseSignalStateResult4 (copy), DataHydrationModule (upval), UseSignalStateResult5 (copy), FireInExperienceDetailsPromptLoadedEventFunction (upval), p1 (copy), Number (copy), IsPlayable (copy), PlayabilityStatus (copy), NetworkError (copy)
 		if not UseRefResult1.current and UseSignalStateResult4 ~= DataHydrationModule.DataStatus.NotReady and UseSignalStateResult5 ~= DataHydrationModule.DataStatus.NotReady then
 			FireInExperienceDetailsPromptLoadedEventFunction({
 				targetUniverseId = p1.universeId,
@@ -128,13 +119,13 @@ return function(p1)
 				targetRootPlaceId = Number,
 				isPlayable = IsPlayable,
 				playabilityStatus = PlayabilityStatus,
-				gameInfoErrorType = GameDetailErrorType
+				gameInfoErrorType = NetworkError
 			})
 			UseRefResult1.current = true
 		end
 	end, {
 		p1.universeId, UseSignalStateResult4, UseSignalStateResult5, Number,
-		IsPlayable, PlayabilityStatus, GameDetailErrorType
+		IsPlayable, PlayabilityStatus, NetworkError
 	})
 	
 	return ReactModule.createElement(InExperienceDetailsPromptModule, {
@@ -144,7 +135,7 @@ return function(p1)
 		ageRecommendation = UseSignalStateResult1,
 		rating = UseSignalStateResult3 and VotesUtils.getRatingDisplayText(UseSignalStateResult3),
 		playability = UseSignalStateResult2,
-		errorType = GameDetailErrorType,
+		errorType = NetworkError,
 		rootPlaceId = if FFlagLuaAppIedpFixPlayButton then Number else nil,
 		onJoin = UseResult,
 		onClose = UseResult1,

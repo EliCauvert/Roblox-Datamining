@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local SignalsModule = require(Parent.Signals)
 local FFlagMomentsComments = require(Parent.SharedFlags).FFlagMomentsComments
 local _ = require(script.Parent.Parent.createCommentsRecommendationSession)

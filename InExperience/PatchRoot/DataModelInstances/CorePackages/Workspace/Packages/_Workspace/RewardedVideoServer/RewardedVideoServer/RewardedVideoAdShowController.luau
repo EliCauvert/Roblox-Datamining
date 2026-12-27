@@ -1,23 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local AdService = game:GetService("AdService")
+﻿local AdService = game:GetService("AdService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local PromiseModule = require(script.Parent.Parent.Promise)
 local AdsRewardServiceApiModule = require(script.Parent.AdsRewardServiceApi)
-local Module = {}
-Module.__index = Module
+local RewardedVideoAdShowController = {}
+RewardedVideoAdShowController.__index = RewardedVideoAdShowController
 
-function Module.new()
-	-- upvalues: Module (copy)
-	local Config = { adShowsByPlayer = {} }
-	setmetatable(Config, Module)
+function RewardedVideoAdShowController.new()
+	-- upvalues: RewardedVideoAdShowController (copy)
+	local config = { adShowsByPlayer = {} }
+	setmetatable(config, RewardedVideoAdShowController)
 	
-	return Config
+	return config
 end
 
-function Module:abandonAdShow(p1, Message, p2)
+function RewardedVideoAdShowController:abandonAdShow(p1, Message, p2)
 	self.adShowsByPlayer[p1] = nil
 	
 	if p2 then
@@ -26,13 +23,13 @@ function Module:abandonAdShow(p1, Message, p2)
 	return Enum.ShowAdResult.InternalError, Message
 end
 
-function Module:onShowRewardedVideoAd(p1, ProductId, p2)
+function RewardedVideoAdShowController:onShowRewardedVideoAd(p1, ProductId, p2)
 	-- upvalues: AdsRewardServiceApiModule (copy), Players (copy), AdService (copy), PromiseModule (copy)
 	if self.adShowsByPlayer[p1] then
 		return Enum.ShowAdResult.AdAlreadyShowing
 	end
-	local Data = { resolvePlayback = nil, productId = ProductId }
-	self.adShowsByPlayer[p1] = Data
+	local config = { resolvePlayback = nil, productId = ProductId }
+	self.adShowsByPlayer[p1] = config
 	local ValidateRewardAndPlacementResult, ValidateRewardAndPlacementResult2 = AdsRewardServiceApiModule.validateRewardAndPlacement(ProductId, p2)
 	
 	if not ValidateRewardAndPlacementResult then
@@ -41,9 +38,7 @@ function Module:onShowRewardedVideoAd(p1, ProductId, p2)
 		return self:abandonAdShow(p1, `Reward is invalid for product id {ProductId}`, true)
 	elseif p1.Parent ~= Players then
 		return self:abandonAdShow(p1, "Player instance is null in validation callback", false)
-	elseif p2 ~= nil and not ValidateRewardAndPlacementResult.isValidPlacement then
-		return self:abandonAdShow(p1, `AdService:ShowRewardedVideoAdAsync - Invalid placementId '{p7}'`, true)
-	else
+	elseif p2 == nil or ValidateRewardAndPlacementResult.isValidPlacement then
 		local Success, Result = pcall(function()
 			-- upvalues: AdService (upval), p1 (copy), ProductId (copy), ValidateRewardAndPlacementResult (copy), p2 (copy)
 			AdService:PlayRewardedVideoAdOnClient(p1, {
@@ -53,18 +48,16 @@ function Module:onShowRewardedVideoAd(p1, ProductId, p2)
 			}, p2 or ValidateRewardAndPlacementResult.defaultPlacementId)
 		end)
 		
-		if Success then
-			return PromiseModule.new(function(ResolvePlayback)
-				-- upvalues: Data (copy)
-				Data.resolvePlayback = ResolvePlayback
-			end):expect()
-		else
-			return self:abandonAdShow(p1, `Failed to start playback - {Result}`, false)
-		end
+		return if Success then PromiseModule.new(function(ResolvePlayback)
+			-- upvalues: config (copy)
+			config.resolvePlayback = ResolvePlayback
+		end):expect() else self:abandonAdShow(p1, `Failed to start playback - {Result}`, false)
+	else
+		return self:abandonAdShow(p1, `AdService:ShowRewardedVideoAdAsync - Invalid placementId '{p7}'`, true)
 	end
 end
 
-function Module:onRewardedVideoAdResult(Player: Player, ShowAdResult, p3, p4)
+function RewardedVideoAdShowController:onRewardedVideoAdResult(Player: Player, ShowAdResult, p3, p4)
 	-- upvalues: RunService (copy), AdsRewardServiceApiModule (copy), AdService (copy)
 	local AdShowsByPlayerEntry = self.adShowsByPlayer[Player]
 	
@@ -89,7 +82,7 @@ function Module:onRewardedVideoAdResult(Player: Player, ShowAdResult, p3, p4)
 	end
 end
 
-function Module:onPlayerRemoving(p3)
+function RewardedVideoAdShowController:onPlayerRemoving(p3)
 	local AdShowsByPlayerEntry = self.adShowsByPlayer[p3]
 	self.adShowsByPlayer[p3] = nil
 	
@@ -98,4 +91,4 @@ function Module:onPlayerRemoving(p3)
 	end
 end
 
-return Module
+return RewardedVideoAdShowController

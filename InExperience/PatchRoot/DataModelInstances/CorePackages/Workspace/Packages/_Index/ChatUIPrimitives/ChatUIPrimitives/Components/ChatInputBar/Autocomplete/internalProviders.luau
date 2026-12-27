@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local CryoModule = require(Parent.Cryo)
@@ -12,8 +9,8 @@ local function buildEmojiArray()
 	-- upvalues: CryoModule (copy), EmojiListModule (copy)
 	local List = {}
 	
-	for _, Value in CryoModule.Dictionary.keys(EmojiListModule) do
-		table.insert(List, ":" .. Value)
+	for _, value in CryoModule.Dictionary.keys(EmojiListModule) do
+		table.insert(List, ":" .. value)
 	end
 	table.sort(List)
 	
@@ -25,20 +22,20 @@ local v1 = nil
 local function searchSortedArray(Emoji, Text1: string, CompareEmojiPopularity)
 	local Lowered = Text1:lower()
 	local CountLowered = #Lowered
-	local A = 1
-	local B = #Emoji + 1
-	while A < B do
-		local C = (A + B) // 2
+	local v2 = 1
+	local v3 = #Emoji + 1
+	while v2 < v3 do
+		local v4 = (v2 + v3) // 2
 		
-		if Emoji[C] < Lowered then
-			A = C + 1
+		if Emoji[v4] < Lowered then
+			v2 = v4 + 1
 		else
-			B = C
+			v3 = v4
 		end
 	end
 	local List = {}
 	
-	for i = A, #Emoji do
+	for i = v2, #Emoji do
 		local Text: string = Emoji[i]
 		
 		if string.sub(Text, 1, CountLowered) ~= Lowered then break end
@@ -69,8 +66,8 @@ return {
 			end
 		end
 		if p1 then
-			for _, Value in CryoModule.Dictionary.keys(EmojiListModule) do
-				NewTrie:insert(":" .. Value)
+			for _, value in CryoModule.Dictionary.keys(EmojiListModule) do
+				NewTrie:insert(":" .. value)
 			end
 		end
 		return NewTrie
@@ -92,13 +89,13 @@ return {
 		end
 		return v1
 	end,
-	matchTrigger = function(Text: string, A: number)
-		if A < 2 then
+	matchTrigger = function(Text: string, p2: number)
+		if p2 < 2 then
 			return nil
 		end
 		local StartIndex = 1
 		
-		for i = A - 1, 1, -1 do
+		for i = p2 - 1, 1, -1 do
 			local Segment = string.sub(Text, i, i)
 			
 			if Segment ~= " " and Segment ~= "\n" then
@@ -111,39 +108,39 @@ return {
 		
 		if Segment ~= "/" then
 			if Segment ~= ":" then
-				local v2: number? = nil
+				local v5: number? = nil
 				
-				for i = A - 1, StartIndex, -1 do
-					if string.sub(Text, i, i) ~= ":" then
+				for i1 = p2 - 1, StartIndex, -1 do
+					if string.sub(Text, i1, i1) ~= ":" then
 						continue
 					end
-					v2 = i
+					v5 = i1
 					break
 				end
-				if not v2 or A - v2 < 3 then
+				if not v5 or p2 - v5 < 3 then
 					return nil
 				end
-				StartIndex = v2
-			elseif A - StartIndex < 3 then
+				StartIndex = v5
+			elseif p2 - StartIndex < 3 then
 				return nil
 			end
 		elseif StartIndex ~= 1 then
 			return nil
 		end
 		return {
-			query = string.sub(Text, StartIndex, A - 1),
+			query = string.sub(Text, StartIndex, p2 - 1),
 			replaceStart = StartIndex,
-			replaceFinish = A - 1
+			replaceFinish = p2 - 1
 		}
 	end,
-	matchColonCompletion = function(Text: string, A: number)
+	matchColonCompletion = function(Text: string, p3: number)
 		-- upvalues: EmojiListModule (copy)
-		if A - 1 < 3 then
+		if p3 - 1 < 3 then
 			return nil
-		elseif string.sub(Text, A - 1, A - 1) ~= ":" then
+		elseif string.sub(Text, p3 - 1, p3 - 1) ~= ":" then
 			return nil
 		else
-			local StartIndex, _, FoundAt3 = string.find(string.sub(Text, 1, A - 1), ":([^:%s]+):$")
+			local StartIndex, _, FoundAt3 = string.find(string.sub(Text, 1, p3 - 1), ":([^:%s]+):$")
 			
 			if FoundAt3 then
 				local EmojiListModuleEntry = EmojiListModule[string.lower(FoundAt3)]
@@ -151,16 +148,16 @@ return {
 				return if EmojiListModuleEntry then {
 					replacement = EmojiListModuleEntry.base,
 					replaceStart = StartIndex,
-					replaceFinish = A - 1
+					replaceFinish = p3 - 1
 				} else nil
 			else
 				return nil
 			end
 		end
 	end,
-	search = function(p2, Text: string)
+	search = function(p3, Text: string)
 		-- upvalues: EmojiListModule (copy)
-		local AutocompleteResult = p2:autocomplete(Text:lower())
+		local AutocompleteResult = p3:autocomplete(Text:lower())
 		table.sort(AutocompleteResult, function(Text1: string, Text: string): boolean
 			-- upvalues: EmojiListModule (upval)
 			local IsSegmentMatch = string.sub(Text, 1, 1) == ":"
@@ -178,12 +175,12 @@ return {
 		return AutocompleteResult
 	end,
 	searchSortedArray = searchSortedArray,
-	searchStructures = function(p2, Text: string)
+	searchStructures = function(p3, Text: string)
 		-- upvalues: searchSortedArray (copy), compareEmojiPopularity (copy), EmojiListModule (copy)
 		if string.sub(Text, 1, 1) == ":" then
-			return if p2.emoji then searchSortedArray(p2.emoji, Text, compareEmojiPopularity) else {}
-		elseif p2.command then
-			local AutocompleteResult = p2.command:autocomplete(Text:lower())
+			return if p3.emoji then searchSortedArray(p3.emoji, Text, compareEmojiPopularity) else {}
+		elseif p3.command then
+			local AutocompleteResult = p3.command:autocomplete(Text:lower())
 			table.sort(AutocompleteResult, function(Text1: string, Text: string): boolean
 				-- upvalues: EmojiListModule (upval)
 				local IsSegmentMatch = string.sub(Text, 1, 1) == ":"

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local TextChatService = game:GetService("TextChatService")
 local _ = require(ExpChat.MessageEffects.MessageEffect)
 local ShouldSendHighFrequencyTelemetryModule = require(ExpChat.shouldSendHighFrequencyTelemetry)
@@ -20,6 +17,8 @@ return function(TextChatMessage, p1)
 	end
 	if EngineFeatureTextChatReportEmojiTelemetryEnabledModule then
 		TextChatService:SendExpChatMessageClientRendered(TextChatMessage, "bubble_chat", -1, "", p1)
+		
+		return
 	else
 		TextChatService:SendExpChatMessageClientRendered(TextChatMessage, "bubble_chat", -1)
 	end

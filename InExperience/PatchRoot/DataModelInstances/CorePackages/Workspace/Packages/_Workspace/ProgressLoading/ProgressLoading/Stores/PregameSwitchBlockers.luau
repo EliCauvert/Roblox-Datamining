@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local SignalsModule = require(script:FindFirstAncestor("ProgressLoading").Parent.Signals)
+﻿local SignalsModule = require(script:FindFirstAncestor("ProgressLoading").Parent.Signals)
 local GetIsPregameLoadingModule = require(script.Parent.getIsPregameLoading)
 local Signal, Signal2 = SignalsModule.createSignal({})
 local Computed = SignalsModule.createComputed(function(p1): boolean
@@ -15,16 +12,16 @@ return {
 	block = function(Key)
 		-- upvalues: GetIsPregameLoadingModule (copy), noop (copy), Signal (copy), Signal2 (copy)
 		if GetIsPregameLoadingModule(false) then
-			local T = {}
+			local t = {}
 			local Copy = table.clone(Signal(false))
-			Copy[Key] = T
+			Copy[Key] = t
 			Signal2(Copy)
 			
 			return function()
-				-- upvalues: Signal (upval), Key (copy), T (copy), Signal2 (upval)
+				-- upvalues: Signal (upval), Key (copy), t (copy), Signal2 (upval)
 				local SignalResult = Signal(false)
 				
-				if SignalResult[Key] == T then
+				if SignalResult[Key] == t then
 					local Copy = table.clone(SignalResult)
 					Copy[Key] = nil
 					Signal2(Copy)

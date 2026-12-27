@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local CommerceService = game:GetService("CommerceService")
+﻿local CommerceService = game:GetService("CommerceService")
 local CommercePurchaseApp = script:FindFirstAncestor("CommercePurchaseApp")
 local Parent = CommercePurchaseApp.Parent
 local ReactModule = require(Parent.React)

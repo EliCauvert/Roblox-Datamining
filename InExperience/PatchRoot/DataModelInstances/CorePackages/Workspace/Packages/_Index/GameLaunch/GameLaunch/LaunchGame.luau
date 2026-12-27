@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("GameLaunch").Parent
+﻿local Parent = script:FindFirstAncestor("GameLaunch").Parent
 local Default = require(Parent.LoggingProtocol).default
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.ExperienceService)

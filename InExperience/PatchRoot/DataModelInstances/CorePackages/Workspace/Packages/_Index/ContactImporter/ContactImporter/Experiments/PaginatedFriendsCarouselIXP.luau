@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
-local RoactAppExperimentModule = require(Parent.RoactAppExperiment)
+﻿local Parent = script.Parent.Parent.Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
-local UseUserExperimentFunction = RoactAppExperimentModule.useUserExperiment
+local UseUserExperimentFunction = require(Parent.RoactAppExperiment).useUserExperiment
 local FStringPaginatedCarouselExperimentLayer = SharedFlagsModule.FStringPaginatedCarouselExperimentLayer
 
 return {

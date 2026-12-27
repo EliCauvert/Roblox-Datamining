@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent
 local FoundationModule = require(Parent.Foundation)
 local ResponsiveModule = require(Parent.Responsive)
 local IconSize = FoundationModule.Enums.IconSize
@@ -10,17 +7,17 @@ local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXMigrateBuilderIcons = AvatarExperienceFlagsModule.FFlagAXMigrateBuilderIcons
 local FFlagAXInventorySearchRestoreSelection = AvatarExperienceFlagsModule.FFlagAXInventorySearchRestoreSelection
 
-local function getItemWidth(X, VisibleItemCount: number, ItemGap): number --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
-	return (math.floor((X - (VisibleItemCount - 1) * ItemGap) / VisibleItemCount))
+local function _(p1, p2: number, p3): number
+	return (math.floor((p1 - (p2 - 1) * p3) / p2))
 end
 
-local function getItemCardWidthParameters(ItemGap, UseResponsiveResult, UseOrientationResult) --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
+local _ = function(ItemGap, Medium, Portrait)
 	-- upvalues: ResponsiveModule (copy)
-	return if UseResponsiveResult == ResponsiveModule.BreakpointConfig.Enum.Medium or UseOrientationResult == ResponsiveModule.BreakpointConfig.Enum.Portrait then { visibleItemCount = 6, itemGap = ItemGap } else nil
+	return if Medium == ResponsiveModule.BreakpointConfig.Enum.Medium or Portrait == ResponsiveModule.BreakpointConfig.Enum.Portrait then { visibleItemCount = 6, itemGap = ItemGap } else nil
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), IconSize (copy), FFlagAXMigrateBuilderIcons (copy), FFlagAXInventorySearchRestoreSelection (copy), getItemCardWidthParameters (copy), getItemWidth (copy)
+	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), IconSize (copy), FFlagAXMigrateBuilderIcons (copy), FFlagAXInventorySearchRestoreSelection (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseResponsiveResult = ResponsiveModule.useResponsive()
 	local UseOrientationResult = ResponsiveModule.useOrientation()
@@ -56,11 +53,11 @@ return function(p1)
 	
 	if p1 ~= nil then
 		local X = p1.X
-		local ItemCardWidthParameters = getItemCardWidthParameters(Small, UseResponsiveResult, UseOrientationResult)
+		local Config = if UseResponsiveResult == ResponsiveModule.BreakpointConfig.Enum.Medium or UseOrientationResult == ResponsiveModule.BreakpointConfig.Enum.Portrait then { visibleItemCount = 6, itemGap = Small } else nil
 		
-		if ItemCardWidthParameters then
-			local VisibleItemCount: number = ItemCardWidthParameters.visibleItemCount
-			XOffset = math.min(math.max(getItemWidth(X, VisibleItemCount, ItemCardWidthParameters.itemGap), Size1600), Size2100)
+		if Config then
+			local VisibleItemCount: number = Config.visibleItemCount
+			XOffset = math.min(math.max(math.floor((X - (VisibleItemCount - 1) * Config.itemGap) / VisibleItemCount), Size1600), Size2100)
 			
 			if Size1600 <= XOffset and XOffset < Size2100 then
 				SlotItemCardThumbnailStyles.iconFrameStyles = if IsUseOrientationResultMatch then {

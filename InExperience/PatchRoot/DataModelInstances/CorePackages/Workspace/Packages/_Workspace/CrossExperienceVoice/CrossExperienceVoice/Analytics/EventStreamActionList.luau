@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("CrossExperienceVoice").Parent
+﻿local Parent = script:FindFirstAncestor("CrossExperienceVoice").Parent
 local CryoModule = require(Parent.Cryo)
 local DashModule = require(Parent.Dash)
 local Enums = require(Parent.SocialLuaAnalytics).Analytics.Enums
 local Contexts = Enums.Contexts
 local EventTypes = Enums.EventTypes
 local EventNamesModule = require(script.Parent.EventNames)
-local Data = {
+local config = {
 	cevJoinAttemptId = DashModule.identity,
 	clientTimeStamp = DashModule.identity
 }
@@ -17,7 +14,7 @@ return {
 	[EventNamesModule.PartyVoiceStateChanged] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceStateChanged,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			userId = DashModule.identity,
 			partyId = DashModule.identity,
 			detail = DashModule.identity,
@@ -31,7 +28,7 @@ return {
 	[EventNamesModule.PartyVoiceJoinAttempt] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceJoinAttempt,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			userId = DashModule.identity,
 			partyId = DashModule.identity,
 			targetPlaceId = DashModule.identity,
@@ -42,7 +39,7 @@ return {
 	[EventNamesModule.PartyVoiceJoinFailure] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceJoinFailure,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			userId = DashModule.identity,
 			partyId = DashModule.identity,
 			errorMessage = DashModule.identity
@@ -51,7 +48,7 @@ return {
 	[EventNamesModule.PartyVoiceConnectedParticipantsOnJoin] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceConnectedParticipantsOnJoin,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			userId = DashModule.identity,
 			partyId = DashModule.identity,
 			status = DashModule.identity,
@@ -66,7 +63,7 @@ return {
 	[EventNamesModule.PartyVoiceUnmuteParticipant] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceUnmuteParticipant,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			userId = DashModule.identity,
 			partyId = DashModule.identity
 		})
@@ -74,7 +71,7 @@ return {
 	[EventNamesModule.PartyVoiceMuteParticipant] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceMuteParticipant,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			userId = DashModule.identity,
 			partyId = DashModule.identity
 		})
@@ -82,7 +79,7 @@ return {
 	[EventNamesModule.PartyVoiceBlockParticipant] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceBlockParticipant,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			userId = DashModule.identity,
 			partyId = DashModule.identity
 		})
@@ -90,7 +87,7 @@ return {
 	[EventNamesModule.PartyVoiceUnblockParticipant] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceUnblockParticipant,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			userId = DashModule.identity,
 			partyId = DashModule.identity
 		})
@@ -98,7 +95,7 @@ return {
 	[EventNamesModule.PartyVoiceOnCrossExperienceStartedSignalReceived] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceOnCrossExperienceStartedSignalReceived,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			hasExperienceStarted = DashModule.identity,
 			isActiveDM = DashModule.identity
 		})
@@ -106,7 +103,7 @@ return {
 	[EventNamesModule.PartyVoiceStateChangeHandlerRun] = {
 		context = Contexts.PartyVoice,
 		eventType = EventTypes.PartyVoiceStateChangeHandlerRun,
-		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(Data, {
+		formatRulesForAdditionalInfo = CryoModule.Dictionary.union(config, {
 			isActiveDM = DashModule.identity,
 			status = DashModule.identity,
 			detail = DashModule.identity

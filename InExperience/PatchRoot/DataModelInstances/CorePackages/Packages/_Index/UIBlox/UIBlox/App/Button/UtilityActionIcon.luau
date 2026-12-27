@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local CryoModule = require(Parent1.Cryo)
@@ -16,7 +13,7 @@ local StateLayerModule = require(Parent.Core.Control.StateLayer)
 local BadgeVariantModule = require(Parent.App.Indicator.Enum.BadgeVariant)
 local MigrateBadgeVariantModule = require(Parent.Utility.migrateBadgeVariant)
 local StatusIndicator = FoundationModule.StatusIndicator
-local Data = {
+local config = {
 	disableOutset = false,
 	onMedia = false,
 	badgeVariant = BadgeVariantModule.Alert,
@@ -24,8 +21,8 @@ local Data = {
 }
 
 return ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: CryoModule (copy), Data (copy), UseStyleModule (copy), ReactModule (copy), WithHoverTooltipFunction (copy), TooltipOrientationModule (copy), StateLayerModule (copy), Label (copy), StatusIndicator (copy), MigrateBadgeVariantModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleModule (copy), ReactModule (copy), WithHoverTooltipFunction (copy), TooltipOrientationModule (copy), StateLayerModule (copy), Label (copy), StatusIndicator (copy), MigrateBadgeVariantModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local AnchorPoint = JoinResult.anchorPoint
 	local Position = JoinResult.position
 	local LayoutOrder = JoinResult.layoutOrder

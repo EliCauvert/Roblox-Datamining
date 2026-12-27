@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("SocialBlockingModal").Parent
+﻿local Parent = script:FindFirstAncestor("SocialBlockingModal").Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -33,6 +30,8 @@ return function()
 				isLocalized = true,
 				toastMessage = UseLocalizationResult.blockLimitReachedToast
 			}))
+			
+			return
 		else
 			UseDispatchResult(SetCurrentToastMessageFunction({
 				isLocalized = true,

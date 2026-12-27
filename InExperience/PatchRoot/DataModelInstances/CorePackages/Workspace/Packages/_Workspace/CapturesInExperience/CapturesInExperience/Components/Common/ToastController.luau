@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local FoundationModule = require(Parent.Foundation)
@@ -9,39 +6,40 @@ local Toast = FoundationModule.Toast
 local View = FoundationModule.View
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local ToastWithIconActionModule = require(script.Parent.ToastWithIconAction)
-local Config = { dampingRatio = 1, frequency = 3 }
+local config = { dampingRatio = 1, frequency = 3 }
 local _UDim = UDim.new(0, 296)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ReactOtterModule (copy), Config (copy), ButtonVariant (copy), View (copy), ToastWithIconActionModule (copy), _UDim (copy), Toast (copy)
+	-- upvalues: ReactModule (copy), ReactOtterModule (copy), config (copy), ButtonVariant (copy), View (copy), ToastWithIconActionModule (copy), _UDim (copy), Toast (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local UseResult = ReactModule.useCallback(function()
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(-200, (ReactModule.useCallback(function()
 		-- upvalues: UseStateResult (copy), p1 (copy)
 		if not UseStateResult then
 			p1.onDismissed()
 		end
-	end, { UseStateResult, p1.onDismissed })
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(-200, UseResult)
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval)
+	end, { UseStateResult, p1.onDismissed })))
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval)
 		UseStateResult2(false)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(-200, Config))
+		UseAnimatedBindingResult2(ReactOtterModule.spring(-200, config))
 	end, { UseAnimatedBindingResult2 })
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseStateResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval), UseResult1 (copy)
+		-- upvalues: p1 (copy), UseStateResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), UseResult (copy)
 		if p1.show then
 			UseStateResult2(true)
-			UseAnimatedBindingResult2(ReactOtterModule.spring(20, Config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(20, config))
+			
+			return
 		else
-			UseResult1()
+			UseResult()
 		end
-	end, { p1.show, UseAnimatedBindingResult2, UseResult1 })
+	end, { p1.show, UseAnimatedBindingResult2, UseResult })
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseResult1 (copy)
+		-- upvalues: p1 (copy), UseResult (copy)
 		if p1.show and p1.duration > 0 then
 			local DelayedThread = task.delay(p1.duration, function()
-				-- upvalues: UseResult1 (upval)
-				UseResult1()
+				-- upvalues: UseResult (upval)
+				UseResult()
 			end)
 			
 			return function()
@@ -51,24 +49,24 @@ return function(p1)
 		else
 			return nil
 		end
-	end, { p1.show, p1.duration, UseResult1 })
+	end, { p1.show, p1.duration, UseResult })
 	local OnActionFunction = p1.onAction
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), OnActionFunction (copy), UseResult1 (copy), ButtonVariant (upval)
+		-- upvalues: p1 (copy), OnActionFunction (copy), UseResult (copy), ButtonVariant (upval)
 		return if p1.actionText then {
 			{
 				text = p1.actionText,
 				onActivated = function()
-					-- upvalues: OnActionFunction (upval), UseResult1 (upval)
+					-- upvalues: OnActionFunction (upval), UseResult (upval)
 					if OnActionFunction then
 						OnActionFunction()
 					end
-					UseResult1()
+					UseResult()
 				end,
 				variant = ButtonVariant.Emphasis
 			}
 		} else nil
-	end, { p1.actionText, OnActionFunction, UseResult1 })
+	end, { p1.actionText, OnActionFunction, UseResult })
 	local IconAction = p1.iconAction
 	
 	return ReactModule.createElement(View, {
@@ -85,9 +83,9 @@ return function(p1)
 			onAction = UseMemoResult[1].onActivated,
 			iconActionIcon = IconAction.icon,
 			onIconAction = function()
-				-- upvalues: IconAction (copy), UseResult1 (copy)
+				-- upvalues: IconAction (copy), UseResult (copy)
 				IconAction.onActivated()
-				UseResult1()
+				UseResult()
 			end,
 			width = _UDim
 		}) else ReactModule.createElement(Toast, {

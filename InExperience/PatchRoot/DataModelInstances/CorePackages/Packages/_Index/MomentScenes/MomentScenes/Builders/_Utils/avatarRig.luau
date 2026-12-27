@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 local LoadAssetModule = require(script.Parent.loadAsset)
-local v1 = CFrame.new(0, -1, 0) * CFrame.Angles(-(math.pi / 2), 0, 0)
+local v1 = CFrame.new(0, -1, 0) * CFrame.Angles(-1.5707963267948966, 0, 0)
 
 local function staged(Parent, WorkspaceService, Callback)
 	local Parent1 = Parent.Parent

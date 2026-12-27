@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local VirtualCursor = script:FindFirstAncestor("VirtualCursor")
+﻿local VirtualCursor = script:FindFirstAncestor("VirtualCursor")
 local _ = VirtualCursor.Parent
 local CoreGui = game:GetService("CoreGui")
 local TweenService = game:GetService("TweenService")
 local VRService = game:GetService("VRService")
 local _ = CoreGui.RobloxGui
 local PropertiesModule = require(VirtualCursor.Properties)
-local Config = {
+local config = {
 	Default = "rbxasset://textures/ui/VirtualCursor/cursorDefault.png",
 	Hover = "rbxasset://textures/ui/VirtualCursor/cursorHover.png",
 	Pressed = "rbxasset://textures/ui/VirtualCursor/cursorPressed.png",
@@ -21,42 +18,44 @@ local CreateResult1 = nil
 local CreateResult2 = nil
 local CreateResult3 = nil
 local CompletedConnection = nil
-local Config1 = { Default = 2, Activated = 1.7 }
+local config1 = { Default = 2, Activated = 1.7 }
 
 local function getCursorSize(p1): UDim2
-	-- upvalues: Config1 (copy), PropertiesModule (copy)
-	local ScaledSetting = Config1[p1] * PropertiesModule.CursorRadius
+	-- upvalues: config1 (copy), PropertiesModule (copy)
+	local ScaledEntry = config1[p1] * PropertiesModule.CursorRadius
 	
-	return UDim2.fromOffset(ScaledSetting, ScaledSetting)
+	return UDim2.fromOffset(ScaledEntry, ScaledEntry)
 end
 
-local function setCursorHighlight(p1)
+local function _(p1)
 	-- upvalues: Image (ref)
 	if p1 then
 		Image.Image = "rbxasset://textures/ui/VirtualCursor/cursorHover.png"
+		
+		return
 	else
 		Image.Image = "rbxasset://textures/ui/VirtualCursor/cursorDefault.png"
 	end
 end
 
-local function setCursorPosition(Vector) --[[ Line: 56 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(Vector)
 	-- upvalues: Image (ref)
 	Image.Position = UDim2.fromOffset(Vector.x, Vector.y)
 end
 
 local function getOrCreateVirtualCursorContainer()
-	-- upvalues: ScreenGui (ref), Image (ref), Config1 (copy), PropertiesModule (copy), CoreGui (copy), CreateResult (ref), TweenService (copy), CreateResult1 (ref)
+	-- upvalues: ScreenGui (ref), Image (ref), config1 (copy), PropertiesModule (copy), CoreGui (copy), CreateResult (ref), TweenService (copy), CreateResult1 (ref)
 	if ScreenGui == nil then
 		ScreenGui = Instance.new("ScreenGui")
 		ScreenGui.Enabled = false
 		ScreenGui.IgnoreGuiInset = true
-		ScreenGui.DisplayOrder = math.huge
+		ScreenGui.DisplayOrder = 1e999
 		ScreenGui.OnTopOfCoreBlur = true
 		ScreenGui.Name = "VirtualCursorGui"
 		Image = Instance.new("ImageLabel")
 		Image.Active = false
 		Image.AnchorPoint = Vector2.new(0.5, 0.5)
-		local ScaledDefault = Config1.Default * PropertiesModule.CursorRadius
+		local ScaledDefault = config1.Default * PropertiesModule.CursorRadius
 		Image.Size = UDim2.fromOffset(ScaledDefault, ScaledDefault)
 		Image.Image = "rbxasset://textures/ui/VirtualCursor/cursorDefault.png"
 		Image.Visible = false
@@ -65,11 +64,11 @@ local function getOrCreateVirtualCursorContainer()
 		Image.Parent = ScreenGui
 		ScreenGui.Parent = CoreGui
 		local _TweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, false, 0)
-		local ScaledActivated = Config1.Activated * PropertiesModule.CursorRadius
+		local ScaledActivated = config1.Activated * PropertiesModule.CursorRadius
 		CreateResult = TweenService:Create(Image, _TweenInfo, {
 			Size = UDim2.fromOffset(ScaledActivated, ScaledActivated)
 		})
-		local ScaledDefault1 = Config1.Default * PropertiesModule.CursorRadius
+		local ScaledDefault1 = config1.Default * PropertiesModule.CursorRadius
 		CreateResult1 = TweenService:Create(Image, _TweenInfo, { Size = UDim2.fromOffset(ScaledDefault1, ScaledDefault1) })
 	end
 	return ScreenGui
@@ -96,7 +95,7 @@ local function tweenCursorPosition(Vector)
 	CreateResult2:Play()
 end
 
-local Module = {
+local InterfaceModule = {
 	GetCursorSize = function(_, p1)
 		-- upvalues: getCursorSize (copy)
 		return getCursorSize(p1)
@@ -110,16 +109,18 @@ local Module = {
 		CreateResult1:Play()
 	end,
 	SetCursorHighlight = function(_, p1)
-		-- upvalues: Image (ref), Config (copy)
+		-- upvalues: Image (ref), config (copy)
 		if p1 then
-			Image.Image = Config.Hover
+			Image.Image = config.Hover
+			
+			return
 		else
-			Image.Image = Config.Default
+			Image.Image = config.Default
 		end
 	end,
-	SetCursorPosition = function(_, p1)
-		-- upvalues: Image (ref), setCursorPosition (copy)
-		setCursorPosition(p1)
+	SetCursorPosition = function(_, Vector)
+		-- upvalues: Image (ref)
+		Image.Position = UDim2.fromOffset(Vector.x, Vector.y)
 	end,
 	TweenCursorPosition = function(_, p1)
 		-- upvalues: tweenCursorPosition (copy)
@@ -145,21 +146,21 @@ local Module = {
 	end
 }
 
-function Module:EnableUI(p1)
-	-- upvalues: VRService (copy), getOrCreateVirtualCursorContainer (copy), Image (ref), Config1 (copy), PropertiesModule (copy), Module (copy), setCursorPosition (copy)
+function InterfaceModule:EnableUI(Vector)
+	-- upvalues: VRService (copy), getOrCreateVirtualCursorContainer (copy), Image (ref), config1 (copy), PropertiesModule (copy), InterfaceModule (copy)
 	local NoVREnabled = not VRService.VREnabled
 	getOrCreateVirtualCursorContainer().Enabled = NoVREnabled
-	local ScaledDefault = Config1.Default * PropertiesModule.CursorRadius
+	local ScaledDefault = config1.Default * PropertiesModule.CursorRadius
 	Image.Size = UDim2.fromOffset(ScaledDefault, ScaledDefault)
-	setCursorPosition(p1)
+	Image.Position = UDim2.fromOffset(Vector.x, Vector.y)
 	Image.Visible = NoVREnabled
-	Module:TweenCursorOpacity(true)
+	InterfaceModule:TweenCursorOpacity(true)
 end
 
-function Module:DisableUI()
-	-- upvalues: Image (ref), Config (copy), Module (copy)
-	Image.Image = Config.Default
-	Module:TweenCursorOpacity(false)
+function InterfaceModule:DisableUI()
+	-- upvalues: Image (ref), config (copy), InterfaceModule (copy)
+	Image.Image = config.Default
+	InterfaceModule:TweenCursorOpacity(false)
 end
 
-return Module
+return InterfaceModule

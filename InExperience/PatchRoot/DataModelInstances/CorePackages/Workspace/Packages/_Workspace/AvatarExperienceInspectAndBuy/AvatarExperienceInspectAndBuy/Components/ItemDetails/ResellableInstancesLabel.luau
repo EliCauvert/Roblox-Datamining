@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -12,8 +9,6 @@ local _ = require(AvatarExperienceInspectAndBuy.Types)
 
 return function(Frame)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), Enums (copy), IconSize (copy)
-	local UseTokensResult = UseTokensFunction()
-	
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "auto-xy size-full-0",
 		LayoutOrder = Frame.LayoutOrder
@@ -26,7 +21,7 @@ return function(Frame)
 		}) else nil,
 		Inner = ReactModule.createElement(FoundationModule.View, {
 			tag = "auto-y padding-medium size-full-0 row align-x-left align-y-center gap-small radius-medium",
-			backgroundStyle = UseTokensResult.Color.Surface.Surface_300
+			backgroundStyle = UseTokensFunction().Color.Surface.Surface_300
 		}, {
 			Icon = ReactModule.createElement(FoundationModule.Icon, {
 				LayoutOrder = 1,

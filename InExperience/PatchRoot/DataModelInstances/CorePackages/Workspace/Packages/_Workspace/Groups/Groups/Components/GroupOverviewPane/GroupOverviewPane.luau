@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local CompositionTags = require(Parent.AppComposition).CompositionTags
@@ -10,7 +7,6 @@ local NavigationModule = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local FFlagEnableGroupHeader = require(Parent.SharedFlags).FFlagEnableGroupHeader
-local FFlagEnableGroupOverviewPane = require(Parent.SharedFlags).FFlagEnableGroupOverviewPane
 local FFlagEnableGroupSidebarSdui = require(Parent.SharedFlags).FFlagEnableGroupSidebarSdui
 local ConstantsModule = require(Groups.Common.constants)
 local FFlagGroupSduiPublishContainerWidth = require(Parent.SharedFlags).FFlagGroupSduiPublishContainerWidth
@@ -24,7 +20,7 @@ local GetGroupSduiPageConfigModule = require(Groups.Common.getGroupSduiPageConfi
 local FetchGroupSduiPageModule = require(Groups.Common.fetchGroupSduiPage)
 local RegisterOverviewPaneActionsModule = require(Groups.Common.registerOverviewPaneActions)
 local SidebarChangeCountsModule = require(Groups.Common.sidebarChangeCounts)
-local FFlagEnableGroupSidebarSdui1 = FFlagEnableGroupOverviewPane and FFlagEnableGroupSidebarSdui
+local FFlagEnableGroupSidebarSdui1 = require(Parent.SharedFlags).FFlagEnableGroupOverviewPane and FFlagEnableGroupSidebarSdui
 local RefreshSduiPageModule = if FFlagEnableGroupSidebarSdui1 then require(Groups.Common.refreshSduiPage) else nil
 local FetchSduiPageOnMountModule = if FFlagEnableGroupSidebarSdui1 then require(Groups.Common.fetchSduiPageOnMount) else nil
 local DataStatus = require(Parent.DataHydration).DataHydrationTypes.DataStatus
@@ -132,6 +128,8 @@ local function GroupOverviewPaneContent(p1)
 		
 		if FFlagEnableGroupSidebarSdui1 then
 			FetchSduiPageOnMountModule(Config, UseMemoResult, ConstantsModule.OVERVIEW_STALE_TIME_SEC, GetWebViewReturnCount)
+			
+			return
 		else
 			FetchGroupSduiPageModule(Config, UseMemoResult, nil, ConstantsModule.OVERVIEW_STALE_TIME_SEC)
 		end
@@ -147,6 +145,8 @@ local function GroupOverviewPaneContent(p1)
 		
 		if FFlagEnableGroupSidebarSdui1 then
 			SidebarChangeCountsModule.fetchCounted(Config, Refresh, true, nil, GetWebViewReturnCount)
+			
+			return
 		else
 			FetchGroupSduiPageModule(Config, Refresh, true)
 		end
@@ -154,11 +154,11 @@ local function GroupOverviewPaneContent(p1)
 		Config,
 		if FFlagEnableGroupSidebarSdui1 then GetWebViewReturnCount else nil
 	})
-	local Enabled = false
+	local v1 = false
 	
 	if FFlagEnableGroupHeader then
 		local UseStateResult2_1
-		Enabled, UseStateResult2_1 = ReactModule.useState(false)
+		v1, UseStateResult2_1 = ReactModule.useState(false)
 		ReactModule.useEffect(function()
 			-- upvalues: SduiSharedUtilitiesModule (upval), Config (copy), SignalsModule (upval), DataStatus (upval), UseStateResult2_1 (copy)
 			local Data = SduiSharedUtilitiesModule.getSduiApiStore().getData(Config.configKey)
@@ -185,11 +185,10 @@ local function GroupOverviewPaneContent(p1)
 			-- upvalues: SidebarChangeCountsModule (upval), Config (copy), UseResult1 (copy)
 			return SidebarChangeCountsModule.answerMembershipChanges(Config.configKey, UseResult1)
 		end, { Config, UseResult1 })
-		local UseResult2 = ReactModule.useCallback(function()
+		UseOnChangeModule(SignalsReactModule.useSignalState(GetWebViewReturnCount), (ReactModule.useCallback(function()
 			-- upvalues: RefreshSduiPageModule (upval), Config (copy), GetWebViewReturnCount (copy)
 			RefreshSduiPageModule(Config, true, nil, nil, GetWebViewReturnCount)
-		end, { Config, GetWebViewReturnCount })
-		UseOnChangeModule(SignalsReactModule.useSignalState(GetWebViewReturnCount), UseResult2)
+		end, { Config, GetWebViewReturnCount })))
 	end
 	useFinishPageTimerWhenEmpty(Config.configKey, UseStateResult1)
 	local UseMemoResult1 = ReactModule.useMemo(function()
@@ -223,19 +222,15 @@ local function GroupOverviewPaneContent(p1)
 			scrollingFrameRef = UseContextResult.scrollingFrameRef,
 			additionalAnalyticsData = UseGroupTelemetryAnalyticsDataResult or UseMemoResult1,
 			loadingSlot = ReactModule.createElement(GroupPageContentLoadingModule),
-			errorSlot = if Enabled then ReactModule.createElement(View, {
+			errorSlot = if v1 then ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y",
 				testId = "GroupOverviewPane.EmptyPage"
 			}) else nil
 		})
 		
-		if FFlagGroupSduiPublishContainerWidth then
-			return ReactModule.createElement(ContainerWidthFrame, { isAutoHeight = true, configKey = Config.configKey }, { Page = Element1, SelectionScroll = Element })
-		else
-			return ReactModule.createElement(ReactModule.Fragment, nil, { Page = Element1, SelectionScroll = Element })
-		end
+		return if FFlagGroupSduiPublishContainerWidth then ReactModule.createElement(ContainerWidthFrame, { isAutoHeight = true, configKey = Config.configKey }, { Page = Element1, SelectionScroll = Element }) else ReactModule.createElement(ReactModule.Fragment, nil, { Page = Element1, SelectionScroll = Element })
 	else
-		local Element2 = ReactModule.createElement(SduiPageEntryPoint, {
+		local Element = ReactModule.createElement(SduiPageEntryPoint, {
 			disableRootPadding = true,
 			appPage = AppPage.Groups,
 			routeName = UseRouteNameResult,
@@ -247,11 +242,7 @@ local function GroupOverviewPaneContent(p1)
 			additionalAnalyticsData = UseGroupTelemetryAnalyticsDataResult or UseMemoResult1
 		})
 		
-		if FFlagGroupSduiPublishContainerWidth then
-			return ReactModule.createElement(ContainerWidthFrame, { configKey = Config.configKey }, { Page = Element2 })
-		else
-			return Element2
-		end
+		return if FFlagGroupSduiPublishContainerWidth then ReactModule.createElement(ContainerWidthFrame, { configKey = Config.configKey }, { Page = Element }) else Element
 	end
 end
 

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.0ms ]]
-
-local TextChatService = game:GetService("TextChatService")
+﻿local TextChatService = game:GetService("TextChatService")
 local Players = game:GetService("Players")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -178,8 +175,7 @@ return function(p1)
 			return UDim.new(0, if ShowChatEnabledUIModuleResult then FIntExpChatVisibleARButtonPaddingModule else FIntExpChatDefaultARButtonPaddingModule)
 		end)
 	end
-	local Smallest: number = if FFlagExpChatDynamicV2PoolModule and Enabled then math.min(math.ceil(#(if p1.isChannelBarVisible and p1.targetTextChannel then MessagesStore.getWindowMessagesInOrderByTabId(false)[p1.targetTextChannel.Name] or {} else MessagesStore.getWindowMessagesInOrder(false) or {}) / ExpChatSlotBatchSize) * ExpChatSlotBatchSize, 50) else 50
-	local UseStateResult, UseStateResult2 = ReactModule.useState(Smallest)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(if FFlagExpChatDynamicV2PoolModule and Enabled then math.min(math.ceil(#(if p1.isChannelBarVisible and p1.targetTextChannel then MessagesStore.getWindowMessagesInOrderByTabId(false)[p1.targetTextChannel.Name] or {} else MessagesStore.getWindowMessagesInOrder(false) or {}) / ExpChatSlotBatchSize) * ExpChatSlotBatchSize, 50) else 50)
 	local UseStateResult1 = if FFlagExpChatDynamicV2PoolModule then UseStateResult else 50
 	local UseRefResult = ReactModule.useRef(nil)
 	
@@ -192,8 +188,8 @@ return function(p1)
 		UseRefResult.current = Current
 	end
 	if FFlagExpChatDynamicV2PoolModule and Enabled and UseRefResult.current then
-		for i = #UseRefResult.current + 1, UseStateResult1 do
-			UseRefResult.current[i] = createSlot(ChatWindowSettings)
+		for i1 = #UseRefResult.current + 1, UseStateResult1 do
+			UseRefResult.current[i1] = createSlot(ChatWindowSettings)
 		end
 	end
 	local UseRefResult2 = ReactModule.useRef({})
@@ -262,11 +258,17 @@ return function(p1)
 						
 						if Number then
 							CurrentEntry.setIsUserVerified(VerifiedBadgeDisplayStore.get().isBadgeVisible(Number))
+							
+							return
 						else
 							CurrentEntry.setIsUserVerified(false)
+							
+							return
 						end
 					elseif FFlagExpChatEvictFloodcheckedFromWindowOrderModule then
 						CurrentEntry.setVisible(false)
+						
+						return
 					end
 				else
 					CurrentEntry.setVisible(false)
@@ -313,13 +315,15 @@ return function(p1)
 								
 								return
 							end
-							local T = {}
+							local t = {}
 							
 							if IsChatWindowEnlargeEnabledModule() then
 								local MessageSettingsModule = GetMessageSettingsModule(v2, ChatWindowSettings, if FFlagExpChatGlobalTabDefaultModule then HereLabel else nil)
-								T = GetChatWindowMessageEffectsModule(GetMessageEffectsModule((GetMessageTextModule(MessageSettingsModule.useTranslation, MessageSettingsModule.translation, MessageSettingsModule.text))))
+								t = GetChatWindowMessageEffectsModule(GetMessageEffectsModule((GetMessageTextModule(MessageSettingsModule.useTranslation, MessageSettingsModule.translation, MessageSettingsModule.text))))
 							end
-							TextChatService:SendExpChatMessageClientRendered(v2.textChatMessageInstance, "chat_window", TabIndex, "", T)
+							TextChatService:SendExpChatMessageClientRendered(v2.textChatMessageInstance, "chat_window", TabIndex, "", t)
+							
+							return
 						else
 							TextChatService:SendExpChatMessageClientRendered(v2.textChatMessageInstance, "chat_window")
 						end
@@ -338,8 +342,7 @@ return function(p1)
 						local IsHiddenMessage = if FFlagExpChatEnableFOMOUpsellModule or FFlagExpChatEnableCrossAgeChatActivityModule then v2.isHiddenMessage else nil
 						local Text = Players.LocalPlayer and (Players.LocalPlayer.UserId and tostring(Players.LocalPlayer.UserId))
 						local NoIsHiddenMessage: boolean = UserId and UserId ~= "" and (not (Text and Text == UserId) and not IsHiddenMessage)
-						local DataResult = if NoIsHiddenMessage then GetResult.getIsTrustedConnection(UserId).data(p2) else false
-						CurrentEntry.setIsTrustedConnection(DataResult)
+						CurrentEntry.setIsTrustedConnection(if NoIsHiddenMessage then GetResult.getIsTrustedConnection(UserId).data(p2) else false)
 					end
 				end
 			end),
@@ -362,8 +365,7 @@ return function(p1)
 			table.insert(UseRefResult2.current, (createSlotEffects(UseRefResult.current[i], "msg-component-" .. i, MessagesStore, ChatWindowSettings, p1.showTranslationButton)))
 		end
 		UseRefResult3.current = UseStateResult1
-		local Name = if GetFFlagTextChatEnableUniverseChatTabsFunction() then if MessagesStore.getChannelTabsConfigurationEnabled(false) and p1.targetTextChannel then p1.targetTextChannel.Name else p1.selectedChannelName elseif p1.isChannelBarVisible and p1.targetTextChannel then p1.targetTextChannel.Name else nil
-		MessagesStore.setActiveChannelFilter(Name)
+		MessagesStore.setActiveChannelFilter(if GetFFlagTextChatEnableUniverseChatTabsFunction() then if MessagesStore.getChannelTabsConfigurationEnabled(false) and p1.targetTextChannel then p1.targetTextChannel.Name else p1.selectedChannelName elseif p1.isChannelBarVisible and p1.targetTextChannel then p1.targetTextChannel.Name else nil)
 		MessagesStore.repopulateMessageComponents()
 		
 		return function()
@@ -435,9 +437,10 @@ return function(p1)
 			return
 		end
 		if UseRefResult1.current then
-			local Name = if GetFFlagTextChatEnableUniverseChatTabsFunction() then if MessagesStore.getChannelTabsConfigurationEnabled(false) and p1.targetTextChannel then p1.targetTextChannel.Name else p1.selectedChannelName elseif p1.isChannelBarVisible and p1.targetTextChannel then p1.targetTextChannel.Name else nil
-			MessagesStore.setActiveChannelFilter(Name)
+			MessagesStore.setActiveChannelFilter(if GetFFlagTextChatEnableUniverseChatTabsFunction() then if MessagesStore.getChannelTabsConfigurationEnabled(false) and p1.targetTextChannel then p1.targetTextChannel.Name else p1.selectedChannelName elseif p1.isChannelBarVisible and p1.targetTextChannel then p1.targetTextChannel.Name else nil)
 			MessagesStore.repopulateMessageComponents()
+			
+			return
 		else
 			UseRefResult1.current = true
 		end

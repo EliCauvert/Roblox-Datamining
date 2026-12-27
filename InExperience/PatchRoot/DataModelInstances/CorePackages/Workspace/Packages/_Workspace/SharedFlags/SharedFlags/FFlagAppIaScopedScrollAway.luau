@@ -1,6 +1,3 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-local AppIaScopedScrollAway = game:DefineFastFlag("AppIaScopedScrollAway", false)
+﻿local AppIaScopedScrollAway = game:DefineFastFlag("AppIaScopedScrollAway", false)
 
 return require(script.Parent.FFlagAppIaScrollAway) and AppIaScopedScrollAway

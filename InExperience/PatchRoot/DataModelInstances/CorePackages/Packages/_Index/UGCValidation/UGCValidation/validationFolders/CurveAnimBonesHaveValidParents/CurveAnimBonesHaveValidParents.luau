@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -16,20 +13,20 @@ local ConditionalData = { ValidationEnumsModule.SharedDataMember.curveAnimBoneDa
 local PrereqTests = {
 	ValidationEnumsModule.ValidationModule.CurveAnimDataAvailable
 }
-local List = {
+local list = {
 	"Head", "UpperTorso", "LeftFoot", "RightFoot", "LeftHand", "RightHand"
 }
 local v1 = nil
 
 local function getParentMap()
-	-- upvalues: v1 (ref), List (copy), R15plusUtilsModule (copy)
+	-- upvalues: v1 (ref), list (copy), R15plusUtilsModule (copy)
 	if v1 then
 		return v1
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Value in List do
-		local SchemaFlatHierarchyList = R15plusUtilsModule.getSchemaFlatHierarchyList(R15plusUtilsModule.getAvatarBoneSchema(Value), { Value })
+	for _, value in list do
+		local SchemaFlatHierarchyList = R15plusUtilsModule.getSchemaFlatHierarchyList(R15plusUtilsModule.getAvatarBoneSchema(value), { value })
 		
 		for i, Bone in SchemaFlatHierarchyList do
 			if Bone.ClassName == "Bone" then
@@ -38,14 +35,14 @@ local function getParentMap()
 				local SchemaFlatHierarchy = SchemaFlatHierarchyList[PathEntry]
 				
 				if SchemaFlatHierarchy and SchemaFlatHierarchy.ClassName == "Bone" then
-					T[i] = PathEntry
+					t[i] = PathEntry
 				end
 			end
 		end
 	end
-	v1 = T
+	v1 = t
 	
-	return T
+	return t
 end
 
 return {
@@ -58,10 +55,10 @@ return {
 		-- upvalues: getParentMap (copy), CurveAnimBoneHierarchyUtilsModule (copy), ErrorSourceStringsModule (copy)
 		local ParentMap = getParentMap()
 		
-		for _, CurveAnimation in p2.curveAnimations do
+		for _, curveAnimation in p2.curveAnimations do
 			local BoneNames = {}
 			
-			for BoneName, Folder in CurveAnimation:GetDescendants() do
+			for BoneName, Folder in curveAnimation:GetDescendants() do
 				if Folder:IsA("Folder") and CurveAnimBoneHierarchyUtilsModule.isBoneFolderName(Folder.Name) then
 					BoneNames[Folder.Name] = true
 				end

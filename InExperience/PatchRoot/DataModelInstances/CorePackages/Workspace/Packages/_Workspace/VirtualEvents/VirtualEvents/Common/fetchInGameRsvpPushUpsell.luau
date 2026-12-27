@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local Parent = VirtualEvents.Parent
 local NotificationsUpsellModule = require(Parent.NotificationsUpsell)
@@ -16,8 +13,8 @@ local PromptType = {
 	OsPrompt = "PushNotificationsUpsellInGameOsPrompt",
 	Settings = "PushNotificationsUpsellInGameSettings"
 }
-local List = { "title", "body", "confirm" }
-local Module = {
+local list = { "title", "body", "confirm" }
+local FetchInGameRsvpPushUpsellModule = {
 	PromptType = PromptType,
 	_sendRequest = function(Options, Callback)
 		-- upvalues: HttpService (copy)
@@ -44,48 +41,47 @@ local function getPromptsUrl(Input): string
 	})()}&clientAttributes={HttpService:UrlEncode(HttpService:JSONEncode(Input))}`
 end
 
-local function asTable(CustomPrompts) --[[ Line: 84 | Recovered 4 calls inlined by the compiler ]]
-	return if type(CustomPrompts) == "table" then CustomPrompts else nil
+local function _(p1)
+	return if type(p1) == "table" then p1 else nil
 end
 
 local function readTranslations(p1)
-	-- upvalues: asTable (copy)
-	local T = {}
-	local AsTableResult = asTable(p1)
-	local Translations = if AsTableResult then AsTableResult.translations or AsTableResult.Translations else nil
-	local AsTableResult1 = asTable(Translations)
+	local t = {}
+	local v1 = if type(p1) == "table" then p1 else nil
+	local Translations = if v1 then v1.translations or v1.Translations else nil
+	local Translations1 = if type(Translations) == "table" then Translations else nil
 	
-	if AsTableResult1 then
-		for i, Value in AsTableResult1 do
-			if type(i) == "string" and type(Value) == "string" then
-				T[i] = Value
+	if Translations1 then
+		for i, value in Translations1 do
+			if type(i) == "string" and type(value) == "string" then
+				t[i] = value
 			end
 		end
 	end
-	return T
+	return t
 end
 
 local function parsePrompt(p2)
-	-- upvalues: PromptType (copy), readTranslations (copy), List (copy), LoggerModule (copy), asTable (copy)
-	local AsTableResult = asTable(p2)
-	local CustomPrompts = if AsTableResult then AsTableResult.customPrompts else nil
-	local AsTableResult1 = asTable(CustomPrompts)
+	-- upvalues: PromptType (copy), readTranslations (copy), list (copy), LoggerModule (copy)
+	local v2 = if type(p2) == "table" then p2 else nil
+	local CustomPrompts = if v2 then v2.customPrompts else nil
+	local CustomPrompts1 = if type(CustomPrompts) == "table" then CustomPrompts else nil
 	
-	if AsTableResult1 == nil then
+	if CustomPrompts1 == nil then
 		return nil
 	end
 	local PromptTypeEntry = nil
-	local AsTableResultEntry = nil
+	local CustomPrompt = nil
 	for _, Path in { "OsPrompt", "Settings" } do
 		PromptTypeEntry = PromptType[Path]
-		AsTableResultEntry = AsTableResult1[PromptTypeEntry]
+		CustomPrompt = CustomPrompts1[PromptTypeEntry]
 		
-		if AsTableResultEntry ~= nil then
-			local Translations = readTranslations(AsTableResultEntry)
+		if CustomPrompt ~= nil then
+			local Translations = readTranslations(CustomPrompt)
 			
-			for _, Value in List do
-				if Translations[Value] == nil or Translations[Value] == "" then
-					LoggerModule:warning("In-game RSVP push upsell {} has no {} translation", PromptTypeEntry, Value)
+			for _, value in list do
+				if Translations[value] == nil or Translations[value] == "" then
+					LoggerModule:warning("In-game RSVP push upsell {} has no {} translation", PromptTypeEntry, value)
 					
 					return nil
 				end
@@ -100,11 +96,11 @@ local function parsePrompt(p2)
 	return nil
 end
 
-local function request(Url, Method, Body)
-	-- upvalues: PromiseModule (copy), Module (copy)
+local _ = function(Url, Method, Body)
+	-- upvalues: PromiseModule (copy), FetchInGameRsvpPushUpsellModule (copy)
 	return PromiseModule.new(function(Callback, Callback1)
-		-- upvalues: Module (upval), Url (copy), Method (copy), Body (copy)
-		Module._sendRequest({
+		-- upvalues: FetchInGameRsvpPushUpsellModule (upval), Url (copy), Method (copy), Body (copy)
+		FetchInGameRsvpPushUpsellModule._sendRequest({
 			Url = Url,
 			Method = Method,
 			Headers = if Method == "POST" then { ["Content-Type"] = "application/json" } else { Accept = "application/json" },
@@ -115,6 +111,8 @@ local function request(Url, Method, Body)
 			
 			if if Method == "POST" then typeof(StatusCode) == "number" and (StatusCode >= 200 and StatusCode < 300) else StatusCode == 200 then
 				Callback(p3)
+				
+				return
 			else
 				Callback1(`{Method} {Url} failed: {tostring(p3.StatusCode)}`)
 			end
@@ -122,13 +120,13 @@ local function request(Url, Method, Body)
 	end)
 end
 
-function Module.fetch()
-	-- upvalues: PromiseModule (copy), FIntInGameRsvpPushUpsellTimeoutMsModule (copy), LoggerModule (copy), Module (copy), getPromptsUrl (copy), HttpService (copy), parsePrompt (copy)
+function FetchInGameRsvpPushUpsellModule.fetch()
+	-- upvalues: PromiseModule (copy), FIntInGameRsvpPushUpsellTimeoutMsModule (copy), LoggerModule (copy), FetchInGameRsvpPushUpsellModule (copy), getPromptsUrl (copy), HttpService (copy), parsePrompt (copy)
 	return PromiseModule.new(function(Callback)
-		-- upvalues: FIntInGameRsvpPushUpsellTimeoutMsModule (upval), LoggerModule (upval), Module (upval), getPromptsUrl (upval), PromiseModule (upval), HttpService (upval), parsePrompt (upval)
+		-- upvalues: FIntInGameRsvpPushUpsellTimeoutMsModule (upval), LoggerModule (upval), FetchInGameRsvpPushUpsellModule (upval), getPromptsUrl (upval), PromiseModule (upval), HttpService (upval), parsePrompt (upval)
 		local Flag = false
 		
-		local function settle(Result) --[[ Line: 164 | Recovered 2 calls inlined by the compiler ]]
+		local function settle(Result)
 			-- upvalues: Flag (ref), Callback (copy)
 			if not Flag then
 				Flag = true
@@ -137,14 +135,18 @@ function Module.fetch()
 		end
 		
 		task.delay(FIntInGameRsvpPushUpsellTimeoutMsModule / 1000, function()
-			-- upvalues: Flag (ref), LoggerModule (upval), FIntInGameRsvpPushUpsellTimeoutMsModule (upval), Callback (copy), settle (copy)
+			-- upvalues: Flag (ref), LoggerModule (upval), FIntInGameRsvpPushUpsellTimeoutMsModule (upval), Callback (copy)
 			if not Flag then
 				LoggerModule:warning("In-game RSVP push upsell request timed out after {} ms", FIntInGameRsvpPushUpsellTimeoutMsModule)
-				settle(nil)
+				
+				if not Flag then
+					Flag = true
+					Callback(nil)
+				end
 			end
 		end)
-		Module._buildClientAttributes():andThen(function(Result)
-			-- upvalues: getPromptsUrl (upval), PromiseModule (upval), Module (upval), HttpService (upval), parsePrompt (upval)
+		FetchInGameRsvpPushUpsellModule._buildClientAttributes():andThen(function(Result)
+			-- upvalues: getPromptsUrl (upval), PromiseModule (upval), FetchInGameRsvpPushUpsellModule (upval), HttpService (upval), parsePrompt (upval)
 			if next(Result) == nil then
 				return nil
 			else
@@ -153,8 +155,8 @@ function Module.fetch()
 				local Body = nil
 				
 				return PromiseModule.new(function(Callback, Callback1)
-					-- upvalues: Module (upval), PromptsUrl (copy), Method (copy), Body (copy)
-					Module._sendRequest({
+					-- upvalues: FetchInGameRsvpPushUpsellModule (upval), PromptsUrl (copy), Method (copy), Body (copy)
+					FetchInGameRsvpPushUpsellModule._sendRequest({
 						Url = PromptsUrl,
 						Method = Method,
 						Headers = if Method == "POST" then { ["Content-Type"] = "application/json" } else { Accept = "application/json" },
@@ -165,6 +167,8 @@ function Module.fetch()
 						
 						if if Method == "POST" then typeof(StatusCode) == "number" and (StatusCode >= 200 and StatusCode < 300) else StatusCode == 200 then
 							Callback(p3)
+							
+							return
 						else
 							Callback1(`{Method} {PromptsUrl} failed: {tostring(p3.StatusCode)}`)
 						end
@@ -176,31 +180,31 @@ function Module.fetch()
 						return HttpService:JSONDecode(Result.Body)
 					end)
 					
-					if Success then
-						return (parsePrompt(Result1))
-					else
-						return PromiseModule.reject("invalid prompts response")
-					end
+					return if Success then parsePrompt(Result1) else PromiseModule.reject("invalid prompts response")
 				end)
 			end
 		end):andThen(settle, function(p3)
-			-- upvalues: Flag (ref), LoggerModule (upval), Callback (copy), settle (copy)
+			-- upvalues: Flag (ref), LoggerModule (upval), Callback (copy)
 			if not Flag then
 				LoggerModule:warning("In-game RSVP push upsell request failed: {}", (tostring(p3)))
-				settle(nil)
+				
+				if not Flag then
+					Flag = true
+					Callback(nil)
+				end
 			end
 		end)
 	end)
 end
 
 local function postPromptEvent(Path, PromptId)
-	-- upvalues: UrlBuilder (copy), UrlBase (copy), HttpService (copy), PromiseModule (copy), Module (copy), LoggerModule (copy)
+	-- upvalues: UrlBuilder (copy), UrlBase (copy), HttpService (copy), PromiseModule (copy), FetchInGameRsvpPushUpsellModule (copy), LoggerModule (copy)
 	local Url = UrlBuilder.new({ base = UrlBase.APIS, path = Path })()
 	local Json = HttpService:JSONEncode({ promptType = PromptId, promptId = PromptId })
 	local Method = "POST"
 	PromiseModule.new(function(Callback, Callback1)
-		-- upvalues: Module (upval), Url (copy), Method (copy), Json (copy)
-		Module._sendRequest({
+		-- upvalues: FetchInGameRsvpPushUpsellModule (upval), Url (copy), Method (copy), Json (copy)
+		FetchInGameRsvpPushUpsellModule._sendRequest({
 			Url = Url,
 			Method = Method,
 			Headers = if Method == "POST" then { ["Content-Type"] = "application/json" } else { Accept = "application/json" },
@@ -211,6 +215,8 @@ local function postPromptEvent(Path, PromptId)
 			
 			if if Method == "POST" then typeof(StatusCode) == "number" and (StatusCode >= 200 and StatusCode < 300) else StatusCode == 200 then
 				Callback(p3)
+				
+				return
 			else
 				Callback1(`{Method} {Url} failed: {tostring(p3.StatusCode)}`)
 			end
@@ -221,14 +227,14 @@ local function postPromptEvent(Path, PromptId)
 	end)
 end
 
-function Module.reportImpression(PromptId)
+function FetchInGameRsvpPushUpsellModule.reportImpression(PromptId)
 	-- upvalues: postPromptEvent (copy)
 	postPromptEvent("modals-api/v1/prompts/impression", PromptId)
 end
 
-function Module.reportDismiss(PromptId)
+function FetchInGameRsvpPushUpsellModule.reportDismiss(PromptId)
 	-- upvalues: postPromptEvent (copy)
 	postPromptEvent("modals-api/v1/prompts/dismiss", PromptId)
 end
 
-return Module
+return FetchInGameRsvpPushUpsellModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local Parent = RecycledInlineLayout.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -20,6 +17,7 @@ return function(Callback)
 			if PeekResult ~= nil then
 				UseContextResult(PeekResult)
 			end
+			return
 		elseif not Flag then
 			Flag = true
 			warn("useReportedSize does nothing outside an Atomic Leaf's view (a Leaf without split)")
@@ -29,24 +27,22 @@ return function(Callback)
 		-- upvalues: UseContextResult (copy), Callback (copy), ReactiveModule (upval), ReactModule (upval), SignalsModule (upval)
 		if UseContextResult == nil then
 			return nil
-		end
-		local function reportValue(p1) --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
-			-- upvalues: UseContextResult (upval)
-			if p1 ~= nil then
-				UseContextResult(p1)
-			end
-		end
-		
-		if ReactiveModule.isBinding(Callback) then
-			return ReactModule.__subscribeToBinding(Callback, reportValue)
-		elseif ReactiveModule.isSignal(Callback) then
-			return SignalsModule.createEffect(function(p1)
-				-- upvalues: Callback (copy), UseContextResult (upval), reportValue (copy)
-				local CallbackResult = Callback(p1)
-				reportValue(CallbackResult)
-			end)
 		else
-			return nil
+			local function reportValue(p1)
+				-- upvalues: UseContextResult (upval)
+				if p1 ~= nil then
+					UseContextResult(p1)
+				end
+			end
+			
+			return if ReactiveModule.isBinding(Callback) then ReactModule.__subscribeToBinding(Callback, reportValue) elseif ReactiveModule.isSignal(Callback) then SignalsModule.createEffect(function(p1)
+				-- upvalues: Callback (copy), UseContextResult (upval)
+				local CallbackResult = Callback(p1)
+				
+				if CallbackResult ~= nil then
+					UseContextResult(CallbackResult)
+				end
+			end) else nil
 		end
 	end, { UseContextResult, Callback })
 end

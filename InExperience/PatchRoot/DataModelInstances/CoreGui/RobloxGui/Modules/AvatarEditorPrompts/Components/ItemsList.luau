@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactGamepadModule = require(CorePackages.Packages.RoactGamepad)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -36,12 +33,8 @@ function ItemsList.init(p1)
 	})
 	p1.mounted = false
 	p1.frameRef = RoactModule.createRef()
-	local Binding, Binding2 = RoactModule.createBinding(false)
-	p1.topGradientVisibleBinding = Binding
-	p1.updateTopGradientVisibleBinding = Binding2
-	local Binding1, Binding2_1 = RoactModule.createBinding(false)
-	p1.bottomGradientVisibleBinding = Binding1
-	p1.updateBottomGradientVisibleBinding = Binding2_1
+	p1.topGradientVisibleBinding, p1.updateTopGradientVisibleBinding = RoactModule.createBinding(false)
+	p1.bottomGradientVisibleBinding, p1.updateBottomGradientVisibleBinding = RoactModule.createBinding(false)
 	p1.addedSectionRef = RoactModule.createRef()
 	p1.removedSectionRef = RoactModule.createRef()
 	p1.noChangedAssetsRef = RoactModule.createRef()
@@ -73,6 +66,8 @@ function ItemsList.init(p1)
 		if not Value then return end
 		if Frame.AbsolutePosition.Y < Value.AbsolutePosition.Y then
 			p1.updateTopGradientVisibleBinding(true)
+			
+			return
 		else
 			p1.updateTopGradientVisibleBinding(false)
 		end
@@ -85,6 +80,8 @@ function ItemsList.init(p1)
 		if not Value then return end
 		if Value.AbsolutePosition.Y + Value.AbsoluteSize.Y < Frame.AbsolutePosition.Y + Frame.AbsoluteSize.Y then
 			p1.updateBottomGradientVisibleBinding(true)
+			
+			return
 		else
 			p1.updateBottomGradientVisibleBinding(false)
 		end
@@ -119,6 +116,8 @@ function ItemsList.init(p1)
 		
 		if p1.props.humanoidDescription then
 			p1.loadAssetNames()
+			
+			return
 		else
 			p1.props.retryLoadDescription()
 		end
@@ -127,10 +126,10 @@ end
 
 function ItemsList.createEntriesList(p1)
 	-- upvalues: RobloxTranslatorModule (copy), RoactModule (copy), RoactGamepadModule (copy), ListSectionModule (copy)
-	local Elements = {}
+	local List = {}
 	
 	if #p1.state.addedAssetNames > 0 then
-		table.insert(Elements, RoactModule.createElement(RoactGamepadModule.Focusable[ListSectionModule], {
+		table.insert(List, RoactModule.createElement(RoactGamepadModule.Focusable[ListSectionModule], {
 			headerText = RobloxTranslatorModule:FormatByKey("CoreScripts.AvatarEditorPrompts.Adding"),
 			items = p1.state.addedAssetNames,
 			layoutOrder = 1,
@@ -141,7 +140,7 @@ function ItemsList.createEntriesList(p1)
 		}))
 		
 		if #p1.state.removedAssetNames > 0 then
-			table.insert(Elements, RoactModule.createElement("Frame", {
+			table.insert(List, RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 2,
 				Size = UDim2.new(1, 0, 0, 20)
@@ -149,7 +148,7 @@ function ItemsList.createEntriesList(p1)
 		end
 	end
 	if #p1.state.removedAssetNames > 0 then
-		table.insert(Elements, RoactModule.createElement(RoactGamepadModule.Focusable[ListSectionModule], {
+		table.insert(List, RoactModule.createElement(RoactGamepadModule.Focusable[ListSectionModule], {
 			headerText = RobloxTranslatorModule:FormatByKey("CoreScripts.AvatarEditorPrompts.Removing"),
 			items = p1.state.removedAssetNames,
 			layoutOrder = 3,
@@ -160,7 +159,7 @@ function ItemsList.createEntriesList(p1)
 		}))
 	end
 	if #p1.state.addedAssetNames == 0 and #p1.state.removedAssetNames == 0 then
-		table.insert(Elements, RoactModule.createElement(RoactGamepadModule.Focusable[ListSectionModule], {
+		table.insert(List, RoactModule.createElement(RoactGamepadModule.Focusable[ListSectionModule], {
 			headerText = RobloxTranslatorModule:FormatByKey("CoreScripts.AvatarEditorPrompts.NoChangedAssets"),
 			items = {},
 			layoutOrder = 1,
@@ -169,7 +168,7 @@ function ItemsList.createEntriesList(p1)
 			[RoactModule.Ref] = p1.noChangedAssetsRef
 		}))
 	end
-	return Elements
+	return List
 end
 
 function ItemsList.renderItemsList(p1)
@@ -260,13 +259,9 @@ function ItemsList.renderFailed(p1)
 end
 
 function ItemsList.render(p1)
-	if p1.state.loading and not p1.props.loadingFailed then
-		return p1:renderLoading()
-	elseif p1.state.addedAssetNames then
-		return p1:renderItemsList()
-	else
-		return p1:renderFailed()
-	end
+	local NoLoadingFailed: boolean = p1.state.loading and not p1.props.loadingFailed
+	
+	return if NoLoadingFailed then p1:renderLoading() elseif p1.state.addedAssetNames then p1:renderItemsList() else p1:renderFailed()
 end
 
 function ItemsList.didMount(p1)

@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ConstantsModule = require(Foundation.Constants)
 local _ = require(Foundation.Enums.DialogSize)
-local _ = require(Parent.React)
+local _ = require(Foundation.Parent.React)
 
 return {
 	nonSelectable = ConstantsModule.MODAL.DISABLE_SELECTION,

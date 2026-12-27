@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
+﻿local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -14,8 +11,8 @@ return function(p1)
 		-- upvalues: p1 (copy)
 		local TabLabelKeys = {}
 		
-		for _, Value in p1 do
-			TabLabelKeys[Value.id] = Value.tabLabelKey
+		for _, value in p1 do
+			TabLabelKeys[value.id] = value.tabLabelKey
 		end
 		return TabLabelKeys
 	end, { p1 })))

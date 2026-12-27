@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
+﻿local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Cryo = InGameMenuDependenciesModule.Cryo
 local Rodux = InGameMenuDependenciesModule.Rodux
 local Parent = script.Parent.Parent
@@ -13,11 +10,7 @@ return Rodux.createReducer({ dialogOpen = false, enabled = true, customCallback 
 	end,
 	[require(Parent.Actions.SetMenuOpen).name] = function(p1, p2)
 		-- upvalues: Cryo (copy)
-		if p2.menuOpen then
-			return p1
-		else
-			return Cryo.Dictionary.join(p1, { dialogOpen = false })
-		end
+		return if p2.menuOpen then p1 else Cryo.Dictionary.join(p1, { dialogOpen = false })
 	end,
 	[require(Parent.Actions.SetCurrentPage).name] = function(p1, _)
 		-- upvalues: Cryo (copy)

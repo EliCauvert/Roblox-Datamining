@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local LoadableImage = require(Parent.UIBlox).App.Loading.LoadableImage
@@ -40,10 +37,6 @@ return ReactModule.memo(function(p1)
 		Y = math.ceil(p1.descriptionMaxLines * (BodyMedium.FontSize + UseSignalStateResult) * BodyMedium.LineHeight)
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
-	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Frame.AbsoluteSize.Y)
-	end, {})
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 row auto-y stroke-default",
@@ -71,7 +64,10 @@ return ReactModule.memo(function(p1)
 			tag = "flex-between size-full-0 auto-y col gap-xsmall padding-top-large padding-bottom-large padding-left-large padding-right-small",
 			LayoutOrder = 1,
 			Size = UDim2.new(UDim.new(1, -Size2500), p1.size and p1.size.Height or UDim.new(0, 0)),
-			onAbsoluteSizeChanged = UseResult
+			onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(Frame.AbsoluteSize.Y)
+			end, {})
 		}, {
 			TopContent = ReactModule.createElement(View, {
 				tag = "col size-full-0 auto-y gap-xsmall",
@@ -86,7 +82,7 @@ return ReactModule.memo(function(p1)
 					LayoutOrder = 2,
 					Text = p1.descriptionText,
 					fontStyle = UseTokensResult.Typography.BodyMedium,
-					sizeConstraint = if Y then { MaxSize = Vector2.new(math.huge, Y) } else nil,
+					sizeConstraint = if Y then { MaxSize = Vector2.new(1e999, Y) } else nil,
 					tag = {
 						["size-full-0 auto-y text-align-x-left text-wrap"] = true,
 						["text-truncate-split"] = if Y then true else false

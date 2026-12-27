@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local BindableEventQueueModule = require(script.Parent.bindableEventQueue)
+﻿local BindableEventQueueModule = require(script.Parent.bindableEventQueue)
 
 return function(Signal)
 	-- upvalues: BindableEventQueueModule (copy)
@@ -13,6 +10,8 @@ return function(Signal)
 			
 			if Signal:GetAttribute("isConnected") == true then
 				Signal:Fire(CallbackResult)
+				
+				return
 			else
 				BindableEventQueueModule:add(CallbackResult)
 			end

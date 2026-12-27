@@ -1,33 +1,30 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local DependenciesModule = require(script.Parent.dependencies)
+﻿local DependenciesModule = require(script.Parent.dependencies)
 local T = DependenciesModule.t
 local LinkedList = DependenciesModule.LinkedList
 local Promise = DependenciesModule.Promise
-local Module = { llRoot = nil, llIndex = nil, _isFetching = false }
-Module.__index = Module
+local PaginatorModule = { llRoot = nil, llIndex = nil, _isFetching = false }
+PaginatorModule.__index = PaginatorModule
 local StrictInterfaceResult = T.strictInterface({
 	pageSize = T.number,
 	fetchWithCursor = T.callback,
 	fetchInit = T.callback
 })
 
-function Module.new(List)
-	-- upvalues: StrictInterfaceResult (copy), Module (copy)
+function PaginatorModule.new(List)
+	-- upvalues: StrictInterfaceResult (copy), PaginatorModule (copy)
 	assert(StrictInterfaceResult(List))
-	local T = {}
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		T[i] = Value
+	for i, value in pairs(List) do
+		t[i] = value
 	end
-	setmetatable(T, Module)
-	T:_init()
+	setmetatable(t, PaginatorModule)
+	t:_init()
 	
-	return T
+	return t
 end
 
-function Module:_init()
+function PaginatorModule:_init()
 	-- upvalues: LinkedList (copy)
 	self._isFetching = true
 	
@@ -41,11 +38,11 @@ function Module:_init()
 	end)
 end
 
-function Module:getCurrent()
+function PaginatorModule:getCurrent()
 	return self.llIndex.value or {}
 end
 
-function Module:getNext()
+function PaginatorModule:getNext()
 	-- upvalues: Promise (copy)
 	if self._isFetching then
 		return Promise.reject("Paginator is currently busy. Please wait.")
@@ -72,7 +69,7 @@ function Module:getNext()
 	end
 end
 
-function Module:getPrevious()
+function PaginatorModule:getPrevious()
 	-- upvalues: Promise (copy)
 	if self._isFetching then
 		return Promise.reject("Paginator is currently busy. Please wait.")
@@ -99,8 +96,8 @@ function Module:getPrevious()
 	end
 end
 
-function Module:isFetching()
+function PaginatorModule:isFetching()
 	return self._isFetching
 end
 
-return Module
+return PaginatorModule

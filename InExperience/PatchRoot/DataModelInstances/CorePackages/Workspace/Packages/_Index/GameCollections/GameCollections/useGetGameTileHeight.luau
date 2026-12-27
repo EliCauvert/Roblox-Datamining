@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local GameCollections = script:FindFirstAncestor("GameCollections")
+﻿local GameCollections = script:FindFirstAncestor("GameCollections")
 local Parent = GameCollections.Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens

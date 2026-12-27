@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(script.Parent.constants)
 local ImageModule = require(Foundation.Components.Image)
@@ -18,17 +15,17 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local _ = require(Foundation.Enums.ProgressShape)
-local Data = { size = require(Foundation.Enums.ProgressSize).Medium }
+local config = { size = require(Foundation.Enums.ProgressSize).Medium }
 
-local function getRotationFromProgress(A: number, HorizontalAlignment): number --[[ Line: 59 | Recovered 1 call inlined by the compiler ]]
+local function _(p1: number, HorizontalAlignment): number
 	local MinValue: number = if HorizontalAlignment == Enum.HorizontalAlignment.Left then 180 else 0
 	local MaxValue: number = if HorizontalAlignment == Enum.HorizontalAlignment.Left then 360 else 180
 	
-	return if A == nil then 0 else math.clamp(A * 360, MinValue, MaxValue)
+	return if p1 == nil then 0 else math.clamp(p1 * 360, MinValue, MaxValue)
 end
 
-local function getLabelFromProgress(A: number): string
-	return if A == nil then "0%" else `{math.floor(A * 100)}%`
+local function getLabelFromProgress(p1: number): string
+	return if p1 == nil then "0%" else `{math.floor(p1 * 100)}%`
 end
 
 local function getCapAngleFromProgress(p1): number
@@ -77,7 +74,7 @@ local function ArcCaps(p1)
 end
 
 local function ProgressGradient(p1)
-	-- upvalues: UseTokensModule (copy), UsePreferencesModule (copy), ReactModule (copy), MapBindableModule (copy), getRotationFromProgress (copy)
+	-- upvalues: UseTokensModule (copy), UsePreferencesModule (copy), ReactModule (copy), MapBindableModule (copy)
 	local Side = p1.side
 	local IsIndeterminate = p1.isIndeterminate
 	local Progress = p1.progress
@@ -106,28 +103,27 @@ local function ProgressGradient(p1)
 		})
 	end, { UseTokensModuleResult })
 	
-	if IsIndeterminate and UsePreferencesModuleResult.reducedMotion and Pulse then
-		return ReactModule.createElement("UIGradient", {
-			Transparency = Pulse:map(function(Alpha: number): NumberSequence
-				-- upvalues: UseTokensModuleResult (copy)
-				return NumberSequence.new((math.lerp(UseTokensModuleResult.Color.Content.Emphasis.Transparency, UseTokensModuleResult.Color.Shift.Shift_200.Transparency, Alpha)))
-			end),
-			Color = Pulse:map(function(Alpha): ColorSequence
-				-- upvalues: UseTokensModuleResult (copy)
-				return ColorSequence.new(UseTokensModuleResult.Color.Content.Emphasis.Color3:Lerp(UseTokensModuleResult.Color.Shift.Shift_200.Color3, Alpha))
-			end),
-			Rotation = if Side == Enum.HorizontalAlignment.Left then 0 else 180
-		})
-	else
-		return (ReactModule.createElement("UIGradient", {
-			Transparency = UseMemoResult,
-			Color = UseMemoResult1,
-			Rotation = MapBindableModule(Progress, function(A: number): number
-				-- upvalues: Side (copy), getRotationFromProgress (upval)
-				return getRotationFromProgress(A, Side)
-			end)
-		}))
-	end
+	return if IsIndeterminate and UsePreferencesModuleResult.reducedMotion and Pulse then ReactModule.createElement("UIGradient", {
+		Transparency = Pulse:map(function(Alpha: number): NumberSequence
+			-- upvalues: UseTokensModuleResult (copy)
+			return NumberSequence.new((math.lerp(UseTokensModuleResult.Color.Content.Emphasis.Transparency, UseTokensModuleResult.Color.Shift.Shift_200.Transparency, Alpha)))
+		end),
+		Color = Pulse:map(function(Alpha): ColorSequence
+			-- upvalues: UseTokensModuleResult (copy)
+			return ColorSequence.new(UseTokensModuleResult.Color.Content.Emphasis.Color3:Lerp(UseTokensModuleResult.Color.Shift.Shift_200.Color3, Alpha))
+		end),
+		Rotation = if Side == Enum.HorizontalAlignment.Left then 0 else 180
+	}) else ReactModule.createElement("UIGradient", {
+		Transparency = UseMemoResult,
+		Color = UseMemoResult1,
+		Rotation = MapBindableModule(Progress, function(p2: number): number
+			-- upvalues: Side (copy)
+			local MinValue: number = if Side == Enum.HorizontalAlignment.Left then 180 else 0
+			local MaxValue: number = if Side == Enum.HorizontalAlignment.Left then 360 else 180
+			
+			return if p2 == nil then 0 else math.clamp(p2 * 360, MinValue, MaxValue)
+		end)
+	})
 end
 
 local function ProgressRing(p1)
@@ -191,8 +187,8 @@ local function SpinningRing(p1)
 end
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseProgressVariantsModule (copy), UseProgressBindingModule (copy), UseRotationModule (copy), UsePulseBindingModule (copy), ConstantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), SpinningRing (copy), ProgressRing (copy), TextModule (copy), MapBindableModule (copy), getLabelFromProgress (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePreferencesModule (copy), UseProgressVariantsModule (copy), UseProgressBindingModule (copy), UseRotationModule (copy), UsePulseBindingModule (copy), ConstantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), SpinningRing (copy), ProgressRing (copy), TextModule (copy), MapBindableModule (copy), getLabelFromProgress (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePreferencesModuleResult = UsePreferencesModule()
 	local UseProgressVariantsModuleResult = UseProgressVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size)
@@ -201,30 +197,26 @@ return function(p1)
 	local UsePulseBindingModuleResult = UsePulseBindingModule(1 / ConstantsModule.INDETERMINATE_SHIMMER_SPEED)
 	local _UDim2 = UDim2.fromOffset(UseProgressVariantsModuleResult.circle.size, UseProgressVariantsModuleResult.circle.size)
 	
-	if UseProgressBindingModuleResult2 and not UsePreferencesModuleResult.reducedMotion then
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { tag = "auto-xy", ref = WithDefaultsModuleResult.ref }), {
-			IndeterminateContainer = ReactModule.createElement(SpinningRing, {
-				hasCaps = true,
-				size = _UDim2,
-				rotation = UseRotationModuleResult,
-				testId = WithDefaultsModuleResult.testId
-			})
+	return if UseProgressBindingModuleResult2 and not UsePreferencesModuleResult.reducedMotion then ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { tag = "auto-xy", ref = WithDefaultsModuleResult.ref }), {
+		IndeterminateContainer = ReactModule.createElement(SpinningRing, {
+			hasCaps = true,
+			size = _UDim2,
+			rotation = UseRotationModuleResult,
+			testId = WithDefaultsModuleResult.testId
 		})
-	else
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { Size = _UDim2, ref = WithDefaultsModuleResult.ref }), {
-			Ring = ReactModule.createElement(ProgressRing, {
-				progress = UseProgressBindingModuleResult,
-				isIndeterminate = UseProgressBindingModuleResult2,
-				pulse = UsePulseBindingModuleResult,
-				hasCaps = not UseProgressBindingModuleResult2,
-				testId = WithDefaultsModuleResult.testId
-			}),
-			ProgressLabel = if UseProgressVariantsModuleResult.circle.labelFont and not UseProgressBindingModuleResult2 then ReactModule.createElement(TextModule, {
-				tag = "position-center-center anchor-center-center",
-				Text = MapBindableModule(UseProgressBindingModuleResult, getLabelFromProgress),
-				fontStyle = UseProgressVariantsModuleResult.circle.labelFont,
-				testId = `{WithDefaultsModuleResult.testId}--label`
-			}) else nil
-		})
-	end
+	}) else ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { Size = _UDim2, ref = WithDefaultsModuleResult.ref }), {
+		Ring = ReactModule.createElement(ProgressRing, {
+			progress = UseProgressBindingModuleResult,
+			isIndeterminate = UseProgressBindingModuleResult2,
+			pulse = UsePulseBindingModuleResult,
+			hasCaps = not UseProgressBindingModuleResult2,
+			testId = WithDefaultsModuleResult.testId
+		}),
+		ProgressLabel = if UseProgressVariantsModuleResult.circle.labelFont and not UseProgressBindingModuleResult2 then ReactModule.createElement(TextModule, {
+			tag = "position-center-center anchor-center-center",
+			Text = MapBindableModule(UseProgressBindingModuleResult, getLabelFromProgress),
+			fontStyle = UseProgressVariantsModuleResult.circle.labelFont,
+			testId = `{WithDefaultsModuleResult.testId}--label`
+		}) else nil
+	})
 end

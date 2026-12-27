@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -30,8 +27,8 @@ local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local _ = require(script.Parent.Types)
 local _ = require(ProgressLoading.RatingDisplay.RatingDisplayTypes)
 
-local function abortRatingDisplay(UseRefResult) --[[ Line: 37 | Recovered 2 calls inlined by the compiler ]]
-	local Current = if UseRefResult then UseRefResult.current else nil
+local function _(p1)
+	local Current = if p1 then p1.current else nil
 	
 	if Current then
 		Current.controller.abort()
@@ -39,7 +36,7 @@ local function abortRatingDisplay(UseRefResult) --[[ Line: 37 | Recovered 2 call
 end
 
 return function(p1)
-	-- upvalues: v1 (copy), UseExperienceLoadingLifecycleModule (copy), FFlagLoadingScreenRatingBadge (copy), UseDeferredLoadingLifecycleModule (copy), UserGameSettings (copy), ReactModule (copy), FFlagTiltLoadingScreenConsoleHints (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), GetBuilderIconForKeycodeFunction (copy), UseDeviceInsetsFunction (copy), InExperienceLocalesModule (copy), LocalizationService (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), IsPioneerLaunchFunction (copy), ContextActionService (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), FIntTiltLoadingScreenCancelButtonDelaySecondsModule (copy), FFlagIncreaseLoadingScreenOrder (copy), ConstantsModule (copy), FoundationModule (copy), LocalizationModule (copy), TiltLoadingScreenContentModule (copy), FFlagTiltLoadingScreenEnterExitHold (copy), abortRatingDisplay (copy)
+	-- upvalues: v1 (copy), UseExperienceLoadingLifecycleModule (copy), FFlagLoadingScreenRatingBadge (copy), UseDeferredLoadingLifecycleModule (copy), UserGameSettings (copy), ReactModule (copy), FFlagTiltLoadingScreenConsoleHints (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), GetBuilderIconForKeycodeFunction (copy), UseDeviceInsetsFunction (copy), InExperienceLocalesModule (copy), LocalizationService (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), IsPioneerLaunchFunction (copy), ContextActionService (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), FIntTiltLoadingScreenCancelButtonDelaySecondsModule (copy), FFlagIncreaseLoadingScreenOrder (copy), ConstantsModule (copy), FoundationModule (copy), LocalizationModule (copy), TiltLoadingScreenContentModule (copy), FFlagTiltLoadingScreenEnterExitHold (copy)
 	if not v1 then
 		return nil
 	end
@@ -64,13 +61,13 @@ return function(p1)
 	end, {})
 	local NoFFlagTiltLoadingScreenDismissOnLoaded = not FFlagTiltLoadingScreenDismissOnLoaded or UseExperienceLoadingLifecycleModuleResult.isVisible
 	ReactModule.useEffect(function()
-		-- upvalues: NoFFlagTiltLoadingScreenDismissOnLoaded (ref), IsPioneerLaunchFunction (upval), p1 (copy), ContextActionService (upval), FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (copy), UseRefResult (copy), abortRatingDisplay (upval)
+		-- upvalues: NoFFlagTiltLoadingScreenDismissOnLoaded (ref), IsPioneerLaunchFunction (upval), p1 (copy), ContextActionService (upval), FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (copy), UseRefResult (copy)
 		if not NoFFlagTiltLoadingScreenDismissOnLoaded then return end
 		if IsPioneerLaunchFunction() then return end
 		local ContextActionService1 = p1.contextActionService or ContextActionService
 		local Flag = false
 		ContextActionService1:BindCoreAction("CancelGameLoad", function(_, UserInputState)
-			-- upvalues: Flag (ref), FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (upval), UseRefResult (upval), abortRatingDisplay (upval)
+			-- upvalues: Flag (ref), FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (upval), UseRefResult (upval)
 			if UserInputState == Enum.UserInputState.Begin then
 				Flag = true
 				
@@ -80,7 +77,11 @@ return function(p1)
 				Flag = false
 				
 				if FFlagLoadingScreenRatingBadge then
-					abortRatingDisplay(UseRefResult1)
+					local Current = if UseRefResult1 then UseRefResult1.current else nil
+					
+					if Current then
+						Current.controller.abort()
+					end
 				end
 				if UseRefResult.current then
 					UseRefResult.current(false, true)
@@ -96,11 +97,11 @@ return function(p1)
 		p1.contextActionService,
 		NoFFlagTiltLoadingScreenDismissOnLoaded
 	})
-	local Enabled = false
+	local v2 = false
 	
 	if FFlagTiltLoadingScreenDelayCancelButtonModule then
 		local UseStateResult2 = nil
-		Enabled, UseStateResult2 = ReactModule.useState(false)
+		v2, UseStateResult2 = ReactModule.useState(false)
 		ReactModule.useEffect(function()
 			-- upvalues: FIntTiltLoadingScreenCancelButtonDelaySecondsModule (upval), UseStateResult2 (ref)
 			local DelayedThread = task.delay(FIntTiltLoadingScreenCancelButtonDelaySecondsModule, UseStateResult2, true)
@@ -116,49 +117,49 @@ return function(p1)
 		return { reducedMotion = ReducedMotion }
 	end, { ReducedMotion })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (copy), UseRefResult (copy), abortRatingDisplay (upval)
+		-- upvalues: FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (copy), UseRefResult (copy)
 		if FFlagLoadingScreenRatingBadge then
-			abortRatingDisplay(UseRefResult1)
+			local Current = if UseRefResult1 then UseRefResult1.current else nil
+			
+			if Current then
+				Current.controller.abort()
+			end
 		end
 		if UseRefResult.current then
 			UseRefResult.current(true)
 		end
 	end, {})
 	
-	if UseExperienceLoadingLifecycleModuleResult.isVisible then
-		return ReactModule.createElement("ScreenGui", {
-			IgnoreGuiInset = true,
-			ClipToDeviceSafeArea = false,
-			DisplayOrder = if p1.deferredJoin then p1.deferredJoin.displayOrder elseif FFlagIncreaseLoadingScreenOrder then ConstantsModule.DISPLAY_ORDER + 1 else ConstantsModule.DISPLAY_ORDER,
-			OnTopOfCoreBlur = HasDeferredJoin,
-			ScreenInsets = Enum.ScreenInsets.None,
-			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	return if UseExperienceLoadingLifecycleModuleResult.isVisible then ReactModule.createElement("ScreenGui", {
+		IgnoreGuiInset = true,
+		ClipToDeviceSafeArea = false,
+		DisplayOrder = if p1.deferredJoin then p1.deferredJoin.displayOrder elseif FFlagIncreaseLoadingScreenOrder then ConstantsModule.DISPLAY_ORDER + 1 else ConstantsModule.DISPLAY_ORDER,
+		OnTopOfCoreBlur = HasDeferredJoin,
+		ScreenInsets = Enum.ScreenInsets.None,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	}, {
+		Foundation = ReactModule.createElement(FoundationModule.FoundationProvider, {
+			colorMode = FoundationModule.Enums.ColorMode.Dark,
+			preferences = UseMemoResult1
 		}, {
-			Foundation = ReactModule.createElement(FoundationModule.FoundationProvider, {
-				colorMode = FoundationModule.Enums.ColorMode.Dark,
-				preferences = UseMemoResult1
-			}, {
-				Localization = ReactModule.createElement(LocalizationModule.LocalizationProvider, { localization = UseMemoResult }, {
-					View = ReactModule.createElement(TiltLoadingScreenContentModule, {
-						placeId = p1.placeId,
-						destinationUniverseId = if p1.deferredJoin then p1.deferredJoin.universeId else nil,
-						getJoiningUniverseId = p1.getJoiningUniverseId,
-						milestones = if HasDeferredJoin then UseDeferredLoadingLifecycleModuleResult else UseExperienceLoadingLifecycleModuleResult.milestones,
-						reducedMotion = ReducedMotion,
-						isDismissing = UseExperienceLoadingLifecycleModuleResult.isDismissing,
-						onEnterComplete = if HasDeferredJoin or not FFlagTiltLoadingScreenEnterExitHold then nil else UseExperienceLoadingLifecycleModuleResult.onEnterComplete,
-						isDirectionalInput = IsUsePreferredInputResultMatch,
-						gamepadCancelIcon = BuilderIconForKeycode,
-						showCancelButton = if FFlagTiltLoadingScreenDelayCancelButtonModule then Enabled else nil,
-						chromeReveal = UseExperienceLoadingLifecycleModuleResult.chromeReveal,
-						onCancel = UseResult,
-						safeAreaInsets = UseDeviceInsetsResult,
-						ratingDisplay = if FFlagLoadingScreenRatingBadge then p1.ratingDisplay else nil
-					})
+			Localization = ReactModule.createElement(LocalizationModule.LocalizationProvider, { localization = UseMemoResult }, {
+				View = ReactModule.createElement(TiltLoadingScreenContentModule, {
+					placeId = p1.placeId,
+					destinationUniverseId = if p1.deferredJoin then p1.deferredJoin.universeId else nil,
+					getJoiningUniverseId = p1.getJoiningUniverseId,
+					milestones = if HasDeferredJoin then UseDeferredLoadingLifecycleModuleResult else UseExperienceLoadingLifecycleModuleResult.milestones,
+					reducedMotion = ReducedMotion,
+					isDismissing = UseExperienceLoadingLifecycleModuleResult.isDismissing,
+					onEnterComplete = if HasDeferredJoin or not FFlagTiltLoadingScreenEnterExitHold then nil else UseExperienceLoadingLifecycleModuleResult.onEnterComplete,
+					isDirectionalInput = IsUsePreferredInputResultMatch,
+					gamepadCancelIcon = BuilderIconForKeycode,
+					showCancelButton = if FFlagTiltLoadingScreenDelayCancelButtonModule then v2 else nil,
+					chromeReveal = UseExperienceLoadingLifecycleModuleResult.chromeReveal,
+					onCancel = UseResult,
+					safeAreaInsets = UseDeviceInsetsResult,
+					ratingDisplay = if FFlagLoadingScreenRatingBadge then p1.ratingDisplay else nil
 				})
 			})
 		})
-	else
-		return nil
-	end
+	}) else nil
 end

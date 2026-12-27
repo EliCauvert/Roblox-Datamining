@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local SceneOverrides = nil
+﻿local SceneOverrides = nil
 local List = {}
-local Methods = {
+local config = {
 	getSceneOverrides = function()
 		-- upvalues: SceneOverrides (ref)
 		return SceneOverrides
@@ -12,8 +9,8 @@ local Methods = {
 		-- upvalues: SceneOverrides (ref), List (copy)
 		SceneOverrides = Value
 		
-		for _, Value1 in List do
-			Value1(Value)
+		for _, value in List do
+			value(Value)
 		end
 	end,
 	subscribe = function(Value)
@@ -32,6 +29,6 @@ local Methods = {
 }
 
 return function()
-	-- upvalues: Methods (copy)
-	return Methods
+	-- upvalues: config (copy)
+	return config
 end

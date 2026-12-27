@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local HttpModule = require(Parent.Http)
 local LocalStorageKey = require(Parent.LocalStorage).Enums.LocalStorageKey
@@ -27,18 +24,18 @@ local FFlagEnablePrivatePartyStartJoin = DependenciesModule.SharedFlags.FFlagEna
 local SquadExperienceInviteType = EnumsModule.SquadExperienceInviteType
 local GetExperienceInviteRetryAfterStoreFunction = require(Parent.SquadsCore.Stores).GetExperienceInviteRetryAfterStore
 
-local function getRetryAfterSeconds(p1) --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	local Number: number? = tonumber(if type(p1) == "table" then p1.retryAfterSeconds else nil)
 	
-	return if Number and not (Number <= 0) then Number else nil
+	return if Number and Number > 0 then Number else nil
 end
 
 local DelayedThread = nil
 
 return function(PlaceId, p1, p2, p3)
-	-- upvalues: FFlagEncodeSquadMembersUpdated (copy), EncodeSquadMembersModule (ref), Cryo (copy), HttpService (copy), PromiseModule (copy), AppStorageService (copy), LocalStorageKey (copy), FFlagUseSignalsForSquadExperienceInviteStatus (copy), GetSquadExperienceInviteStoreFunction (copy), RoduxSquads (copy), DelayedThread (ref), FFlagEnableSquadRegroupExperimentation (copy), LuckyRecommendationExperimentation (copy), SquadExperienceInviteSource (copy), FFlagEnablePrivatePartyStartJoin (copy), SquadExperienceInviteType (copy), NetworkingSquads (copy), EventNamesModule (copy), HttpModule (copy), GetExperienceInviteRetryAfterStoreFunction (copy), SquadPromptType (copy), getRetryAfterSeconds (copy)
+	-- upvalues: FFlagEncodeSquadMembersUpdated (copy), EncodeSquadMembersModule (ref), Cryo (copy), HttpService (copy), PromiseModule (copy), AppStorageService (copy), LocalStorageKey (copy), FFlagUseSignalsForSquadExperienceInviteStatus (copy), GetSquadExperienceInviteStoreFunction (copy), RoduxSquads (copy), DelayedThread (ref), FFlagEnableSquadRegroupExperimentation (copy), LuckyRecommendationExperimentation (copy), SquadExperienceInviteSource (copy), FFlagEnablePrivatePartyStartJoin (copy), SquadExperienceInviteType (copy), NetworkingSquads (copy), EventNamesModule (copy), HttpModule (copy), GetExperienceInviteRetryAfterStoreFunction (copy), SquadPromptType (copy)
 	return function(p4)
-		-- upvalues: FFlagEncodeSquadMembersUpdated (upval), EncodeSquadMembersModule (upval), Cryo (upval), HttpService (upval), PromiseModule (upval), AppStorageService (upval), LocalStorageKey (upval), FFlagUseSignalsForSquadExperienceInviteStatus (upval), GetSquadExperienceInviteStoreFunction (upval), RoduxSquads (upval), DelayedThread (upval), PlaceId (copy), FFlagEnableSquadRegroupExperimentation (upval), LuckyRecommendationExperimentation (upval), p2 (copy), SquadExperienceInviteSource (upval), FFlagEnablePrivatePartyStartJoin (upval), p3 (copy), SquadExperienceInviteType (upval), NetworkingSquads (upval), p1 (copy), EventNamesModule (upval), HttpModule (upval), GetExperienceInviteRetryAfterStoreFunction (upval), SquadPromptType (upval), getRetryAfterSeconds (upval)
+		-- upvalues: FFlagEncodeSquadMembersUpdated (upval), EncodeSquadMembersModule (upval), Cryo (upval), HttpService (upval), PromiseModule (upval), AppStorageService (upval), LocalStorageKey (upval), FFlagUseSignalsForSquadExperienceInviteStatus (upval), GetSquadExperienceInviteStoreFunction (upval), RoduxSquads (upval), DelayedThread (upval), PlaceId (copy), FFlagEnableSquadRegroupExperimentation (upval), LuckyRecommendationExperimentation (upval), p2 (copy), SquadExperienceInviteSource (upval), FFlagEnablePrivatePartyStartJoin (upval), p3 (copy), SquadExperienceInviteType (upval), NetworkingSquads (upval), p1 (copy), EventNamesModule (upval), HttpModule (upval), GetExperienceInviteRetryAfterStoreFunction (upval), SquadPromptType (upval)
 		local State = p4:getState()
 		local CurrentSquad = State.Squad and (State.Squad.Squad and State.Squad.Squad.currentSquad)
 		local SquadId = CurrentSquad and CurrentSquad.squadId
@@ -72,32 +69,34 @@ return function(PlaceId, p1, p2, p3)
 				-- upvalues: FFlagUseSignalsForSquadExperienceInviteStatus (upval), GetSquadExperienceInviteStoreFunction (upval), p4 (copy), RoduxSquads (upval)
 				if FFlagUseSignalsForSquadExperienceInviteStatus then
 					GetSquadExperienceInviteStoreFunction(false).currentExperienceInviteStatusUpdated(IsExperienceInvitePending)
+					
+					return
 				else
 					p4:dispatch(RoduxSquads.Actions.CurrentExperienceInviteStatusUpdated({ isExperienceInvitePending = IsExperienceInvitePending }))
 				end
 			end
 			
 			local function CreateExperienceInvite(Callback)
-				-- upvalues: DelayedThread (upval), updateCurrentExperienceInviteStatus (copy), SquadId (copy), PlaceId (upval), Result1 (copy), FFlagEnableSquadRegroupExperimentation (upval), LuckyRecommendationExperimentation (upval), p2 (upval), SquadExperienceInviteSource (upval), FFlagEnablePrivatePartyStartJoin (upval), p3 (upval), SquadExperienceInviteType (upval), p4 (copy), NetworkingSquads (upval), p1 (upval), EventNamesModule (upval), ParentChannelId (copy), EncodeSquadMembersModuleResult (copy), Members (copy), HttpService (upval), HttpModule (upval), GetExperienceInviteRetryAfterStoreFunction (upval), SquadPromptType (upval), getRetryAfterSeconds (upval)
+				-- upvalues: DelayedThread (upval), updateCurrentExperienceInviteStatus (copy), SquadId (copy), PlaceId (upval), Result1 (copy), FFlagEnableSquadRegroupExperimentation (upval), LuckyRecommendationExperimentation (upval), p2 (upval), SquadExperienceInviteSource (upval), FFlagEnablePrivatePartyStartJoin (upval), p3 (upval), SquadExperienceInviteType (upval), p4 (copy), NetworkingSquads (upval), p1 (upval), EventNamesModule (upval), ParentChannelId (copy), EncodeSquadMembersModuleResult (copy), Members (copy), HttpService (upval), HttpModule (upval), GetExperienceInviteRetryAfterStoreFunction (upval), SquadPromptType (upval)
 				if DelayedThread then
 					task.cancel(DelayedThread)
 					DelayedThread = nil
 				end
 				updateCurrentExperienceInviteStatus(true)
-				local Data = {
+				local config = {
 					membershipEntityId = SquadId,
 					placeId = PlaceId,
 					voteIdentifier = Result1
 				}
-				local p5 = if FFlagEnableSquadRegroupExperimentation or LuckyRecommendationExperimentation.getLuckyRecommendationEnabled() then p2 or SquadExperienceInviteSource.Default else nil
+				local P3 = if FFlagEnableSquadRegroupExperimentation or LuckyRecommendationExperimentation.getLuckyRecommendationEnabled() then p2 or SquadExperienceInviteSource.Default else nil
 				
-				if p5 then
-					Data.source = p5
+				if P3 then
+					config.source = P3
 				end
 				if FFlagEnablePrivatePartyStartJoin then
-					Data.inviteType = p3 or SquadExperienceInviteType.PlayWithPartyInPublicServer
+					config.inviteType = p3 or SquadExperienceInviteType.PlayWithPartyInPublicServer
 				end
-				return p4:dispatch(NetworkingSquads.CreateExperienceInvite.API(Data)):andThen(function(Result)
+				return p4:dispatch(NetworkingSquads.CreateExperienceInvite.API(config)):andThen(function(Result)
 					-- upvalues: p1 (upval), EventNamesModule (upval), ParentChannelId (upval), PlaceId (upval), EncodeSquadMembersModuleResult (upval), Members (upval), DelayedThread (upval), updateCurrentExperienceInviteStatus (upval)
 					local ExperienceInviteId = Result.responseBody.experienceInviteId
 					p1.fireSquadAnalytics(EventNamesModule.SquadExperienceInviteApiCall, {
@@ -116,7 +115,7 @@ return function(PlaceId, p1, p2, p3)
 					
 					return ExperienceInviteId
 				end):catch(function(Err)
-					-- upvalues: updateCurrentExperienceInviteStatus (upval), HttpService (upval), p1 (upval), EventNamesModule (upval), ParentChannelId (upval), PlaceId (upval), EncodeSquadMembersModuleResult (upval), Members (upval), HttpModule (upval), GetExperienceInviteRetryAfterStoreFunction (upval), SquadId (upval), p4 (upval), Callback (copy), SquadPromptType (upval), getRetryAfterSeconds (upval)
+					-- upvalues: updateCurrentExperienceInviteStatus (upval), HttpService (upval), p1 (upval), EventNamesModule (upval), ParentChannelId (upval), PlaceId (upval), EncodeSquadMembersModuleResult (upval), Members (upval), HttpModule (upval), GetExperienceInviteRetryAfterStoreFunction (upval), SquadId (upval), p4 (upval), Callback (copy), SquadPromptType (upval)
 					updateCurrentExperienceInviteStatus(false)
 					local Body = Err.Body
 					local Success, Result = pcall(function()
@@ -138,14 +137,17 @@ return function(PlaceId, p1, p2, p3)
 						
 						return
 					end
-					local RetryAfterSeconds = nil
+					local Number1 = nil
 					if Success then
-						RetryAfterSeconds = getRetryAfterSeconds(Result)
+						local Number: number? = tonumber(if type(Result) == "table" then Result.retryAfterSeconds else nil)
+						Number1 = if Number and Number > 0 then Number else nil
 					else
-						RetryAfterSeconds = nil
+						Number1 = nil
 					end
-					if RetryAfterSeconds then
-						GetExperienceInviteRetryAfterStoreFunction(false).block(SquadId, RetryAfterSeconds)
+					if Number1 then
+						GetExperienceInviteRetryAfterStoreFunction(false).block(SquadId, Number1)
+						
+						return
 					else
 						p1.setSquadPrompt(p4, {
 							onConfirm = function()

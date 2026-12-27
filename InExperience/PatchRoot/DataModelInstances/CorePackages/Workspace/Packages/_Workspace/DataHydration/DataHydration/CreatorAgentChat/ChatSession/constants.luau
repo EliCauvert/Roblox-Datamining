@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-game:DefineFastInt("CreatorAgentChatRpcTimeoutSeconds", 30)
+﻿game:DefineFastInt("CreatorAgentChatRpcTimeoutSeconds", 30)
 game:DefineFastInt("CreatorAgentChatRtnIdleFallbackSeconds", 10)
 game:DefineFastInt("CreatorAgentChatRtnSequenceGapFallbackSeconds", 10)
 game:DefineFastInt("CreatorAgentChatPollMinIntervalSeconds", 2)

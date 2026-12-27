@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local SocialCards = script:FindFirstAncestor("SocialCards")
+﻿local SocialCards = script:FindFirstAncestor("SocialCards")
 local Parent = SocialCards.Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -36,12 +33,12 @@ return function(p1)
 				return tostring(p3) ~= UseLocalUserIdResult
 			end)
 		end
-		local UserIds = {}
+		local List = {}
 		
-		for _, Member in ipairs(UseCurrentSquadSelectorResult.members) do
-			table.insert(UserIds, Member.userId)
+		for _, member in ipairs(UseCurrentSquadSelectorResult.members) do
+			table.insert(List, member.userId)
 		end
-		return UserIds
+		return List
 	end, {
 		IsSquadIdMatch,
 		UseCurrentSquadSelectorResult,
@@ -75,17 +72,19 @@ return function(p1)
 		UseDispatchResult(NetworkingSquads.GetSquadFromSquadId.API({ squadId = SquadId })):andThen(function(Result)
 			-- upvalues: UseStateResult2_1 (upval)
 			if Result and Result.responseBody and Result.responseBody.groupUp and Result.responseBody.groupUp.members then
-				local UserIds = {}
+				local List = {}
 				
-				for _, Member in ipairs(Result.responseBody.groupUp.members) do
-					table.insert(UserIds, Member.userId)
+				for _, member in ipairs(Result.responseBody.groupUp.members) do
+					table.insert(List, member.userId)
 				end
-				UseStateResult2_1(UserIds)
+				UseStateResult2_1(List)
 			end
 		end):catch(function(Err)
 			-- upvalues: HttpModule (upval), UseStateResult2 (upval)
 			if Err.StatusCode == HttpModule.StatusCodes.NOT_FOUND then
 				UseStateResult2(false)
+				
+				return
 			else
 				warn("Unsupported error type")
 			end
@@ -110,7 +109,11 @@ return function(p1)
 		IsSquadIdMatch,
 		p1.group_up_id
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
+	
+	return ReactModule.createElement(FoundationModule.View, {
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Size = UDim2.new(0, 280, 0, 0)
+	}, (ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), ReactModule (upval), SquadStartedCardModule (upval), p1 (copy), UseStateResult1 (copy), SquadEndedCardModule (upval)
 		return if UseStateResult then ReactModule.createElement(SquadStartedCardModule, {
 			conversationId = p1.conversation_id,
@@ -125,10 +128,5 @@ return function(p1)
 		UseStateResult1,
 		p1.conversation_id,
 		p1.group_up_id
-	})
-	
-	return ReactModule.createElement(FoundationModule.View, {
-		AutomaticSize = Enum.AutomaticSize.Y,
-		Size = UDim2.new(0, 280, 0, 0)
-	}, UseMemoResult)
+	})))
 end

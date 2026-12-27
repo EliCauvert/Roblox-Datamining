@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local AdService = game:GetService("AdService")
+﻿local AdService = game:GetService("AdService")
 local Players = game:GetService("Players")
 local RewardedVideoAdShowControllerModule = require(script.RewardedVideoAdShowController)
 

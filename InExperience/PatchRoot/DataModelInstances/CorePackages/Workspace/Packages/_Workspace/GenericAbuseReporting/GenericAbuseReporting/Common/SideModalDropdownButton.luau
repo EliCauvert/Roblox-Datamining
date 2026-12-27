@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Icon = FoundationModule.Icon
@@ -26,6 +23,8 @@ return function(p1)
 			-- upvalues: ControlState (upval), UseStateResult2 (copy)
 			if Hover == ControlState.Hover then
 				UseStateResult2(true)
+				
+				return
 			else
 				UseStateResult2(false)
 			end

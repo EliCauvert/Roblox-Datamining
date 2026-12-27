@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
@@ -20,7 +17,6 @@ local GetIconRichTextFunction = FoundationModule.Utility.getIconRichText
 
 local function AmountLine(p1)
 	-- upvalues: NumberLocalization (copy), LocalizationService (copy), ReactModule (copy), View (copy), Text (copy), GetIconRichTextFunction (copy), IconName (copy)
-	local LocalizeResult = NumberLocalization.localize(p1.amount, LocalizationService.RobloxLocaleId)
 	local TextTitleMediumContentAlert: string = if p1.isAlert then "text-title-medium content-alert" else "text-body-medium content-default"
 	
 	return ReactModule.createElement(View, {
@@ -36,7 +32,7 @@ local function AmountLine(p1)
 		Amount = ReactModule.createElement(View, { LayoutOrder = 2, tag = "auto-xy" }, {
 			Text = ReactModule.createElement(Text, {
 				RichText = true,
-				Text = `{GetIconRichTextFunction(IconName.Robux)} {LocalizeResult}`,
+				Text = `{GetIconRichTextFunction(IconName.Robux)} {NumberLocalization.localize(p1.amount, LocalizationService.RobloxLocaleId)}`,
 				tag = `auto-xy text-align-x-right {TextTitleMediumContentAlert}`
 			})
 		})
@@ -55,7 +51,6 @@ return function(p1)
 		orderTotal = "IAPExperience.PurchasePrompt.Label.TotalPriceV2",
 		buyRobux = "IAPExperience.InsufficientRobux.Action.BuyRobux"
 	})
-	local UseOpenRobuxUpsellModuleResult = UseOpenRobuxUpsellModule(TotalPrice, p1.onClose)
 	
 	return ReactModule.createElement(Dialog.Root, {
 		hasBackdrop = true,
@@ -100,7 +95,7 @@ return function(p1)
 				{
 					text = UseLocalizationResult.buyRobux,
 					variant = ButtonVariant.Emphasis,
-					onActivated = UseOpenRobuxUpsellModuleResult
+					onActivated = UseOpenRobuxUpsellModule(TotalPrice, p1.onClose)
 				}
 			}
 		})

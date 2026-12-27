@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local CorePackages = game:GetService("CorePackages")
 local StatsService = game:GetService("Stats")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -15,17 +12,17 @@ local v1 = require(script.Parent.Flags.GetFFlagEnableInGameMenuDurationLogger)()
 local FrameRateManager = if StatsService then StatsService:FindFirstChild("FrameRateManager") else nil
 local RenderAverage = if FrameRateManager then FrameRateManager:FindFirstChild("RenderAverage") else nil
 
-local function getCurrentMenuVersion(): number --[[ Line: 26 | Recovered 1 call inlined by the compiler ]]
+local function _(): number
 	-- upvalues: IsNewInGameMenuEnabledModule (copy)
 	return if IsNewInGameMenuEnabledModule() then 2 else 1
 end
 
-local function getMenuAnimationTime(p1)
+local _ = function(p1)
 	-- upvalues: ConstantsModule (copy)
 	return if p1 then ConstantsModule.ShieldOpenAnimationTweenTime else ConstantsModule.ShieldCloseAnimationTweenTime
 end
 
-local function getMonoTimeSec(): number
+local _ = function(): number
 	return os.clock()
 end
 
@@ -39,9 +36,9 @@ local Interrupted_opening = false
 local Count = 0
 
 local function sendEvent(AnalyticsGameMenuCloseStart: string, p1)
-	-- upvalues: RenderAverage (copy), IsNewInGameMenuEnabledModule (copy), v1 (copy), Default (copy), SendAnalyticsModule (copy), Constants (copy), getCurrentMenuVersion (copy)
+	-- upvalues: RenderAverage (copy), IsNewInGameMenuEnabledModule (copy), v1 (copy), Default (copy), SendAnalyticsModule (copy), Constants (copy)
 	p1.fps = if RenderAverage then 1000 / RenderAverage:GetValue() else nil
-	p1.menu_version = getCurrentMenuVersion()
+	p1.menu_version = if IsNewInGameMenuEnabledModule() then 2 else 1
 	
 	if v1 then
 		AnalyticsGameMenuCloseStart ..= "_v" .. p1.menu_version
@@ -59,7 +56,7 @@ end
 local function sendMenuOpening()
 	-- upvalues: v1 (copy), Constants (copy), Guid1 (ref), Guid (copy), Count (ref), Flag (ref), sendEvent (copy)
 	local AnalyticsGameMenuOpenStart = if v1 then Constants.AnalyticsGameMenuOpenStart else Constants.AnalyticsPerfMenuOpening
-	local Data = {
+	local config = {
 		menu_session = Guid1,
 		game_session = Guid,
 		count = Count,
@@ -67,12 +64,12 @@ local function sendMenuOpening()
 	}
 	
 	if v1 then
-		sendEvent(Constants.AnalyticsGameMenuFlowStart, Data)
+		sendEvent(Constants.AnalyticsGameMenuFlowStart, config)
 	end
-	sendEvent(AnalyticsGameMenuOpenStart, Data)
+	sendEvent(AnalyticsGameMenuOpenStart, config)
 end
 
-local function sendMenuStarted(Transition_time_total, Transition_time_normalized) --[[ Line: 105 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Transition_time_total, Transition_time_normalized)
 	-- upvalues: v1 (copy), Constants (copy), sendEvent (copy), Guid1 (ref)
 	sendEvent(if v1 then Constants.AnalyticsGameMenuOpenEnd else Constants.AnalyticsPerfMenuStarted, {
 		menu_session = Guid1,
@@ -83,19 +80,19 @@ end
 
 local function sendMenuClosed(Transition_time_total, Transition_time_normalized)
 	-- upvalues: v1 (copy), Constants (copy), Menu_session (ref), sendEvent (copy)
-	local Data = {
+	local config = {
 		menu_session = Menu_session,
 		transition_time_total = Transition_time_total,
 		transition_time_normalized = Transition_time_normalized
 	}
-	sendEvent(if v1 then Constants.AnalyticsGameMenuCloseEnd else Constants.AnalyticsPerfMenuClosed, Data)
+	sendEvent(if v1 then Constants.AnalyticsGameMenuCloseEnd else Constants.AnalyticsPerfMenuClosed, config)
 	
 	if v1 then
-		sendEvent(Constants.AnalyticsGameMenuFlowEnd, Data)
+		sendEvent(Constants.AnalyticsGameMenuFlowEnd, config)
 	end
 end
 
-local function sendMenuEnding(Session_time, p1)
+local _ = function(Session_time, p1)
 	-- upvalues: v1 (copy), Constants (copy), sendEvent (copy), Guid1 (ref), Interrupted_opening (ref)
 	sendEvent(if v1 then Constants.AnalyticsGameMenuCloseStart else Constants.AnalyticsPerfMenuEnding, {
 		menu_session = Guid1,
@@ -115,12 +112,18 @@ return {
 			sendMenuOpening()
 			Interrupted_opening = true
 			Flag = false
+			
+			return
 		end
 	end,
 	menuOpenComplete = function()
-		-- upvalues: ClockTime (ref), ConstantsModule (copy), v1 (copy), Constants (copy), sendEvent (copy), Guid1 (ref), Interrupted_opening (ref), sendMenuStarted (copy)
+		-- upvalues: ClockTime (ref), ConstantsModule (copy), v1 (copy), Constants (copy), sendEvent (copy), Guid1 (ref), Interrupted_opening (ref)
 		local Elapsed = os.clock() - ClockTime
-		sendMenuStarted(Elapsed, Elapsed - ConstantsModule.ShieldOpenAnimationTweenTime)
+		sendEvent(if v1 then Constants.AnalyticsGameMenuOpenEnd else Constants.AnalyticsPerfMenuStarted, {
+			menu_session = Guid1,
+			transition_time_total = Elapsed,
+			transition_time_normalized = Elapsed - ConstantsModule.ShieldOpenAnimationTweenTime
+		})
 		Interrupted_opening = false
 	end,
 	menuClose = function()

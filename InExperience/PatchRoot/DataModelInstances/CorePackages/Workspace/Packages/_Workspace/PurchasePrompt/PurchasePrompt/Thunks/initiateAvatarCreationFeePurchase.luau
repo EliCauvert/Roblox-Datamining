@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local RequestAvatarCreationFeePurchaseModule = require(Parent.Actions.RequestAvatarCreationFeePurchase)
 local PromiseModule = require(Parent.Promise)
 local ThunkModule = require(Parent.Thunk)
@@ -12,11 +9,11 @@ local GetAccountInfoModule = require(Parent.Network.getAccountInfo)
 local ErrorOccurredModule = require(Parent.Actions.ErrorOccurred)
 local GetUnifiedPurchaseFlowEligibilityModule = require(Parent.Network.getUnifiedPurchaseFlowEligibility)
 local ResolvePromptStateModule = require(script.Parent.resolvePromptState)
-local List = { NetworkModule, ExternalSettingsModule }
+local list = { NetworkModule, ExternalSettingsModule }
 
 return function(p1, p2, p3, PriceInRobux)
-	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), ExternalSettingsModule (copy), RequestAvatarCreationFeePurchaseModule (copy), PromiseModule (copy), GetAccountInfoModule (copy), GetBalanceInfoModule (copy), GetUnifiedPurchaseFlowEligibilityModule (copy), ResolvePromptStateModule (copy), ErrorOccurredModule (copy)
-	return ThunkModule.new(script.Name, List, function(p4, p5)
+	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), ExternalSettingsModule (copy), RequestAvatarCreationFeePurchaseModule (copy), PromiseModule (copy), GetAccountInfoModule (copy), GetBalanceInfoModule (copy), GetUnifiedPurchaseFlowEligibilityModule (copy), ResolvePromptStateModule (copy), ErrorOccurredModule (copy)
+	return ThunkModule.new(script.Name, list, function(p4, p5)
 		-- upvalues: NetworkModule (upval), ExternalSettingsModule (upval), RequestAvatarCreationFeePurchaseModule (upval), p3 (copy), p2 (copy), PromiseModule (upval), GetAccountInfoModule (upval), GetBalanceInfoModule (upval), GetUnifiedPurchaseFlowEligibilityModule (upval), PriceInRobux (copy), p1 (copy), ResolvePromptStateModule (upval), ErrorOccurredModule (upval)
 		local v1 = p5[NetworkModule]
 		local v2 = p5[ExternalSettingsModule]

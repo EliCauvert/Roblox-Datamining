@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local PurchasePromptDepsModule = require(script:FindFirstAncestor("PurchasePrompt").Parent.PurchasePromptDeps)
+﻿local PurchasePromptDepsModule = require(script:FindFirstAncestor("PurchasePrompt").Parent.PurchasePromptDeps)
 local Roact = PurchasePromptDepsModule.Roact
 local Otter = PurchasePromptDepsModule.Otter
 local T = PurchasePromptDepsModule.t
 local ExtendResult = Roact.Component:extend(script.Name)
-local Config = { dampingRatio = 1, frequency = 1.6 }
+local config = { dampingRatio = 1, frequency = 1.6 }
 ExtendResult.validateProps = T.interface({
 	shouldShow = T.boolean,
 	skipAnimation = T.optional(T.boolean),
@@ -15,7 +12,7 @@ ExtendResult.validateProps = T.interface({
 })
 
 function ExtendResult.init(p1)
-	-- upvalues: Roact (copy), Otter (copy), Config (copy)
+	-- upvalues: Roact (copy), Otter (copy), config (copy)
 	local Binding, Binding2 = Roact.createBinding(1)
 	p1.motor = Otter.createSingleMotor(1)
 	p1.motor:start()
@@ -28,6 +25,8 @@ function ExtendResult.init(p1)
 		if p1.props.shouldShow then
 			if p1.props.onShown then
 				p1.props.onShown()
+				
+				return
 			end
 		elseif p1.props.onHidden then
 			p1.props.onHidden()
@@ -35,34 +34,38 @@ function ExtendResult.init(p1)
 	end
 	
 	p1.motor:onComplete(p1.onComplete)
-	local A: number = if p1.props.shouldShow then 0 else 1
+	local v1: number = if p1.props.shouldShow then 0 else 1
 	
 	if p1.props.skipAnimation then
 		p1.motor:stop()
-		Binding2(A)
+		Binding2(v1)
 		task.defer(function()
 			-- upvalues: p1 (copy)
 			p1.onComplete()
 		end)
+		
+		return
 	else
-		p1.motor:setGoal(Otter.spring(A, Config))
+		p1.motor:setGoal(Otter.spring(v1, config))
 	end
 end
 
 function ExtendResult.didUpdate(p1, p2, _)
-	-- upvalues: Otter (copy), Config (copy)
+	-- upvalues: Otter (copy), config (copy)
 	if p2.shouldShow ~= p1.props.shouldShow or p2.skipAnimation ~= p1.props.skipAnimation then
-		local A: number = if p1.props.shouldShow then 0 else 1
+		local v1: number = if p1.props.shouldShow then 0 else 1
 		
 		if p1.props.skipAnimation then
 			p1.motor:stop()
-			p1.setProgress(A)
+			p1.setProgress(v1)
 			task.defer(function()
 				-- upvalues: p1 (copy)
 				p1.onComplete()
 			end)
+			
+			return
 		else
-			p1.motor:setGoal(Otter.spring(A, Config))
+			p1.motor:setGoal(Otter.spring(v1, config))
 		end
 	end
 end
@@ -73,8 +76,8 @@ function ExtendResult.render(p1)
 		BorderSizePixel = 0,
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 1, 0),
-		Position = p1.animationProgress:map(function(Scale: number): UDim2
-			return UDim2.new(0, 0, -1 * Scale, 0)
+		Position = p1.animationProgress:map(function(p2: number): UDim2
+			return UDim2.new(0, 0, -1 * p2, 0)
 		end)
 	}, p1.props[Roact.Children])
 end

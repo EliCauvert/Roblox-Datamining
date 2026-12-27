@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -14,7 +11,7 @@ local ConstantsModule = require(MomentsCreation.Constants)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local UseTextFontRowStateModule = require(MomentsCreation.Components.TextOverlay.useTextFontRowState)
 local FFlagMomentsTextOverlayColorPickerIconModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayColorPickerIcon)
-local List = {
+local list = {
 	{ label = "Builder", font = Enum.Font.BuilderSansMedium },
 	{ label = "Source Sans", font = Enum.Font.SourceSans },
 	{ label = "Luckiest Guy", font = Enum.Font.LuckiestGuy },
@@ -30,35 +27,35 @@ local List = {
 	{ label = "Grenze Gotisch", font = Enum.Font.GrenzeGotisch },
 	{ label = "Special Elite", font = Enum.Font.SpecialElite }
 }
-local Properties = { Transparency = 0, Color3 = Color3.fromRGB(32, 34, 39) }
+local config = { Transparency = 0, Color3 = Color3.fromRGB(32, 34, 39) }
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseTextFontRowStateModule (copy), List (copy), ReactModule (copy), View (copy), FFlagMomentsTextOverlayColorPickerIconModule (copy), Text (copy), Properties (copy), ConstantsModule (copy), FoundationModule (copy), IconButton (copy), BuilderIconsModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseTextFontRowStateModule (copy), list (copy), ReactModule (copy), View (copy), FFlagMomentsTextOverlayColorPickerIconModule (copy), Text (copy), config (copy), ConstantsModule (copy), FoundationModule (copy), IconButton (copy), BuilderIconsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseTextFontRowStateModuleResult = UseTextFontRowStateModule(Frame.controller)
 	local Elements = {}
 	
-	for LayoutOrder, Value in List do
-		local Enabled = UseTextFontRowStateModuleResult.font == Value.font
+	for LayoutOrder, value in list do
+		local v1 = UseTextFontRowStateModuleResult.font == value.font
 		Elements["Chip" .. LayoutOrder] = ReactModule.createElement(View, {
 			tag = "row align-x-center align-y-center size-0-800 auto-x radius-circle clip",
 			LayoutOrder = LayoutOrder,
 			padding = {
 				left = UDim.new(0, UseTokensResult.Padding.Medium),
 				right = UDim.new(0, UseTokensResult.Padding.Medium),
-				top = if FFlagMomentsTextOverlayColorPickerIconModule and Value.font == Enum.Font.LuckiestGuy then UDim.new(0, UseTokensResult.Size.Size_100) else nil
+				top = if FFlagMomentsTextOverlayColorPickerIconModule and value.font == Enum.Font.LuckiestGuy then UDim.new(0, UseTokensResult.Size.Size_100) else nil
 			},
-			backgroundStyle = if Enabled then UseTokensResult.Inverse.Surface.Surface_0 else UseTokensResult.Color.ActionStandard.Background,
+			backgroundStyle = if v1 then UseTokensResult.Inverse.Surface.Surface_0 else UseTokensResult.Color.ActionStandard.Background,
 			onActivated = function()
-				-- upvalues: UseTextFontRowStateModuleResult (copy), Value (copy), LayoutOrder (copy)
-				UseTextFontRowStateModuleResult.onChipActivated(Value.font, LayoutOrder)
+				-- upvalues: UseTextFontRowStateModuleResult (copy), value (copy), LayoutOrder (copy)
+				UseTextFontRowStateModuleResult.onChipActivated(value.font, LayoutOrder)
 			end
 		}, {
 			Label = ReactModule.createElement(Text, {
 				tag = "shrink auto-x text-label-medium text-truncate-end",
-				Text = Value.label,
-				fontStyle = { Font = Value.font },
-				textStyle = if Enabled then Properties else UseTokensResult.Color.ActionStandard.Foreground
+				Text = value.label,
+				fontStyle = { Font = value.font },
+				textStyle = if v1 then config else UseTokensResult.Color.ActionStandard.Foreground
 			})
 		})
 	end

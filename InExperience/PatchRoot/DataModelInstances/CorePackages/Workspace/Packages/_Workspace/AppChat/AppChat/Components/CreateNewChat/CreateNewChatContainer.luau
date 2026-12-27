@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local ResponseIndicator = require(AppChat.SocialLibraries).Components.ResponseIndicator
@@ -18,7 +15,6 @@ local UseStateFunction = ReactModule.useState
 local UseRefFunction = ReactModule.useRef
 local AppNavBarModule = require(Parent.AppNavBar)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
-local ConversationModule = require(AppChat.Models.Conversation)
 local _ = require(AppChat.Models.ConversationChannels)
 local CreateConversationModule = require(AppChat.Conversations.Thunks.createConversation)
 local ParseCreateConversationErrorsModule = require(AppChat.Conversations.Thunks.parseCreateConversationErrors)
@@ -31,21 +27,21 @@ local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagAppIaScrollAwayFixSocial = SharedFlagsModule.FFlagAppIaScrollAwayFixSocial
 local GetFFlagIsSquadEnabledFunction = SharedFlagsModule.GetFFlagIsSquadEnabled
 local FFlagFixPaginatedChatMembersCutoffModule = require(AppChat.Flags.FFlagFixPaginatedChatMembersCutoff)
-local Data = {
+local config = {
 	topBarHeight = nil,
 	minSelections = 1,
 	maxSelections = 5,
 	maxConversationSize = 5,
 	systemButtonText = if GetFFlagIsSquadEnabledFunction() then "Feature.Chat.Action.Create" else "Feature.Chat.Action.StartChatWithFriends",
 	pageHeaderText = if GetFFlagIsSquadEnabledFunction() then if UniversalAppPolicyModule.getAppFeaturePolicies().getCanSeeChatTerminology() then "Feature.Chat.Title.NewChat" else "Feature.Chat.Heading.PartyWithFriends" else "Feature.Chat.Heading.ChatWithConnections",
-	conversation = ConversationModule.empty(),
+	conversation = require(AppChat.Models.Conversation).empty(),
 	setSystemButtonActivated = function(_) end,
 	setSystemButtonEnabled = function(_) end
 }
 
 function CreateNewChatContainer(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseRefFunction (copy), UseStateFunction (copy), FFlagAppIaScrollAway (copy), FFlagAppIaScrollAwayFixSocial (copy), UseIsInExperienceModule (copy), UseIsGroupChatEnabledModule (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), UseAnalyticsModule (copy), PromiseModule (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), EventNamesModule (copy), CreateConversationErrorModule (copy), UseEffectFunction (copy), ReactModule (copy), FFlagFixPaginatedChatMembersCutoffModule (copy), AppNavBarModule (copy), ResponseIndicator (copy), SelectChatMembersContainerModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseRefFunction (copy), UseStateFunction (copy), FFlagAppIaScrollAway (copy), FFlagAppIaScrollAwayFixSocial (copy), UseIsInExperienceModule (copy), UseIsGroupChatEnabledModule (copy), UseDispatchFunction (copy), UseCallbackFunction (copy), UseAnalyticsModule (copy), PromiseModule (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), EventNamesModule (copy), CreateConversationErrorModule (copy), UseEffectFunction (copy), ReactModule (copy), FFlagFixPaginatedChatMembersCutoffModule (copy), AppNavBarModule (copy), ResponseIndicator (copy), SelectChatMembersContainerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseRefResult = UseRefFunction({})
 	local UseRefResult1 = UseRefFunction(false)
 	local UseStateResult, UseStateResult2 = UseStateFunction(false)

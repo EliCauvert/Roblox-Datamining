@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local SignalsModule = require(ExpChat.Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local FFlagExpChatWindowStatusEventFixesModule = require(ExpChat.Flags.FFlagExpChatWindowStatusEventFixes)
@@ -27,51 +24,43 @@ return function()
 	})
 	local v5 = nil
 	
-	local function getStateStartTime(p1)
+	local function _(p1)
 		-- upvalues: Signal3 (copy), Signal4 (copy), Signal1 (copy), Signal (copy)
-		if p1 == "open" then
-			return Signal3(false)
-		elseif p1 == "closed" then
-			return Signal4(false)
-		elseif p1 == "textIdle" then
-			return Signal1(false)
-		elseif p1 == "backgroundIdle" then
-			return Signal(false)
-		else
-			return 0
-		end
+		return if p1 == "open" then Signal3(false) elseif p1 == "closed" then Signal4(false) elseif p1 == "textIdle" then Signal1(false) elseif p1 == "backgroundIdle" then Signal(false) else 0
 	end
 	
-	local function addDurationDelta(p1, p2) --[[ Line: 78 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p1, p2)
 		-- upvalues: Signal3 (copy), Signal4 (copy), Signal1 (copy), Signal (copy), Signal2_5 (copy)
 		if p1 == "unknown" then return end
-		local A = p2 - (if p1 == "open" then Signal3(false) elseif p1 == "closed" then Signal4(false) elseif p1 == "textIdle" then Signal1(false) elseif p1 == "backgroundIdle" then Signal(false) else 0)
+		local v6 = p2 - (if p1 == "open" then Signal3(false) elseif p1 == "closed" then Signal4(false) elseif p1 == "textIdle" then Signal1(false) elseif p1 == "backgroundIdle" then Signal(false) else 0)
 		
-		if not (A <= 0) then
+		if v6 > 0 then
 			Signal2_5(function(p3)
-				-- upvalues: p1 (copy), A (copy)
+				-- upvalues: p1 (copy), v6 (copy)
 				return if p1 == "open" then {
-					openDuration = p3.openDuration + A,
+					openDuration = p3.openDuration + v6,
 					closedDuration = p3.closedDuration,
 					textIdleDuration = p3.textIdleDuration,
 					backgroundIdleDuration = p3.backgroundIdleDuration
 				} elseif p1 == "closed" then {
 					openDuration = p3.openDuration,
-					closedDuration = p3.closedDuration + A,
+					closedDuration = p3.closedDuration + v6,
 					textIdleDuration = p3.textIdleDuration,
 					backgroundIdleDuration = p3.backgroundIdleDuration
 				} elseif p1 == "textIdle" then {
 					openDuration = p3.openDuration,
 					closedDuration = p3.closedDuration,
-					textIdleDuration = p3.textIdleDuration + A,
+					textIdleDuration = p3.textIdleDuration + v6,
 					backgroundIdleDuration = p3.backgroundIdleDuration
 				} elseif p1 == "backgroundIdle" then {
 					openDuration = p3.openDuration,
 					closedDuration = p3.closedDuration,
 					textIdleDuration = p3.textIdleDuration,
-					backgroundIdleDuration = p3.backgroundIdleDuration + A
+					backgroundIdleDuration = p3.backgroundIdleDuration + v6
 				} else p3
 			end)
+			
+			return
 		end
 	end
 	
@@ -93,7 +82,7 @@ return function()
 		setPreviousChatWindowState = Unknown2_1,
 		setDurationUpdates = Signal2_5,
 		flushFinalDuration = function(p1)
-			-- upvalues: v5 (ref), Unknown (copy), Signal6 (copy), Signal3 (copy), Signal4 (copy), Signal1 (copy), Signal (copy), Signal2_5 (copy), addDurationDelta (copy)
+			-- upvalues: v5 (ref), Unknown (copy), Signal6 (copy), Signal3 (copy), Signal4 (copy), Signal1 (copy), Signal (copy), Signal2_5 (copy)
 			if v5 then
 				return v5, false
 			end
@@ -102,8 +91,38 @@ return function()
 			if UnknownResult == "unknown" then
 				return Signal6(false), false
 			end
-			local p2 = p1 or os.clock()
-			addDurationDelta(UnknownResult, p2)
+			local P7 = p1 or os.clock()
+			
+			if UnknownResult ~= "unknown" then
+				local PDelta = P7 - (if UnknownResult == "open" then Signal3(false) elseif UnknownResult == "closed" then Signal4(false) elseif UnknownResult == "textIdle" then Signal1(false) elseif UnknownResult == "backgroundIdle" then Signal(false) else 0)
+				
+				if PDelta > 0 then
+					Signal2_5(function(p2)
+						-- upvalues: UnknownResult (copy), PDelta (copy)
+						return if UnknownResult == "open" then {
+							openDuration = p2.openDuration + PDelta,
+							closedDuration = p2.closedDuration,
+							textIdleDuration = p2.textIdleDuration,
+							backgroundIdleDuration = p2.backgroundIdleDuration
+						} elseif UnknownResult == "closed" then {
+							openDuration = p2.openDuration,
+							closedDuration = p2.closedDuration + PDelta,
+							textIdleDuration = p2.textIdleDuration,
+							backgroundIdleDuration = p2.backgroundIdleDuration
+						} elseif UnknownResult == "textIdle" then {
+							openDuration = p2.openDuration,
+							closedDuration = p2.closedDuration,
+							textIdleDuration = p2.textIdleDuration + PDelta,
+							backgroundIdleDuration = p2.backgroundIdleDuration
+						} elseif UnknownResult == "backgroundIdle" then {
+							openDuration = p2.openDuration,
+							closedDuration = p2.closedDuration,
+							textIdleDuration = p2.textIdleDuration,
+							backgroundIdleDuration = p2.backgroundIdleDuration + PDelta
+						} else p2
+					end)
+				end
+			end
 			local SignalResult = Signal6(false)
 			v5 = SignalResult
 			
@@ -138,6 +157,8 @@ return function()
 			if SignalResult > 0 then
 				Unknown2("backgroundIdle")
 				Signal2_4(SignalResult)
+				
+				return
 			else
 				Unknown2("unknown")
 			end
@@ -168,12 +189,10 @@ return function()
 				end)
 				
 				return
-			elseif UnknownResult == "unknown" then
-				return
-			end
+			elseif UnknownResult == "unknown" then return end
 			local SignalResultDelta = SignalResult - (if UnknownResult == "open" then Signal3(false) elseif UnknownResult == "closed" then Signal4(false) elseif UnknownResult == "textIdle" then Signal1(false) elseif UnknownResult == "backgroundIdle" then Signal(false) else 0)
 			
-			if not (SignalResultDelta <= 0) then
+			if SignalResultDelta > 0 then
 				Signal2_5(function(p2)
 					-- upvalues: UnknownResult (copy), SignalResultDelta (copy)
 					return if UnknownResult == "open" then {
@@ -198,6 +217,8 @@ return function()
 						backgroundIdleDuration = p2.backgroundIdleDuration + SignalResultDelta
 					} else p2
 				end)
+				
+				return
 			end
 		end)
 	}

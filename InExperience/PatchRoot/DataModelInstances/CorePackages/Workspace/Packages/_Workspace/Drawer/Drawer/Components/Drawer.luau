@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.7ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("Drawer").Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
@@ -53,29 +50,17 @@ return ReactModule.memo(function(p1)
 		-- upvalues: p1 (copy), ReactIsModule (upval)
 		local BackgroundStyle = p1.backgroundStyle
 		
-		if BackgroundStyle == nil then
-			return nil
-		elseif ReactIsModule.isBinding(BackgroundStyle) then
-			return BackgroundStyle:map(function(p2)
-				return p2.Color3
-			end)
-		else
-			return BackgroundStyle.Color3
-		end
+		return if BackgroundStyle == nil then nil elseif ReactIsModule.isBinding(BackgroundStyle) then BackgroundStyle:map(function(p2)
+			return p2.Color3
+		end) else BackgroundStyle.Color3
 	end, { p1.backgroundStyle })
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ReactIsModule (upval)
 		local BackgroundStyle = p1.backgroundStyle
 		
-		if BackgroundStyle == nil then
-			return nil
-		elseif ReactIsModule.isBinding(BackgroundStyle) then
-			return BackgroundStyle:map(function(p2)
-				return p2.Transparency
-			end)
-		else
-			return BackgroundStyle.Transparency
-		end
+		return if BackgroundStyle == nil then nil elseif ReactIsModule.isBinding(BackgroundStyle) then BackgroundStyle:map(function(p2)
+			return p2.Transparency
+		end) else BackgroundStyle.Transparency
 	end, { p1.backgroundStyle })
 	local TopOffset = p1.topOffset or 0
 	local BottomOffset = p1.bottomOffset or 0
@@ -84,7 +69,7 @@ return ReactModule.memo(function(p1)
 	local IsAllowOutsideInteraction: boolean = FFlagSideSheetOpenPeoplePage and p1.allowOutsideInteraction == true
 	local NewMenuWidth = p1.menuWidth + LeftOffset
 	local UseRefResult2 = ReactModule.useRef(false)
-	local UseResult = ReactModule.useCallback(function(p2)
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(-NewMenuWidth, (ReactModule.useCallback(function(p2)
 		-- upvalues: FFlagEnableDrawerAnimatingHook (upval), UseSetDrawerAnimatingModuleResult (copy), UseBindingResult (copy), DrawerPanelStatus (upval), UseBindingResult2 (copy), NewMenuWidth (copy), UseSetDrawerShouldMountModuleResult (copy)
 		if FFlagEnableDrawerAnimatingHook then
 			UseSetDrawerAnimatingModuleResult(false)
@@ -99,14 +84,13 @@ return ReactModule.memo(function(p1)
 		NewMenuWidth,
 		UseSetDrawerAnimatingModuleResult,
 		UseSetDrawerShouldMountModuleResult
-	} else {})
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(-NewMenuWidth, UseResult)
+	} else {})))
 	local UseRefResult3 = ReactModule.useRef(NewMenuWidth)
 	UseRefResult3.current = NewMenuWidth
 	local UseRefResult4 = ReactModule.useRef(nil)
 	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = ReactOtterModule.useAnimatedBinding(1)
-	local UseResult1 = nil
-	UseResult1 = if FFlagSideSheetOpenPeoplePage then ReactModule.useCallback(function(p2): boolean
+	local UseResult = nil
+	UseResult = if FFlagSideSheetOpenPeoplePage then ReactModule.useCallback(function(p2): boolean
 		-- upvalues: UseRefResult4 (copy)
 		local Current = UseRefResult4.current
 		
@@ -120,7 +104,7 @@ return ReactModule.memo(function(p1)
 			return AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and AbsolutePosition.Y <= Position.Y) and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y
 		end
 	end, {}) else nil
-	local UseResult11 = ReactModule.useCallback(function(Source)
+	local UseResult1 = ReactModule.useCallback(function(Source)
 		-- upvalues: UseSetDrawerVisibleModuleResult (copy), UseBindingResult2 (copy), DrawerPanelStatus (upval), p1 (copy)
 		UseSetDrawerVisibleModuleResult(false)
 		UseBindingResult2(DrawerPanelStatus.Closing)
@@ -133,17 +117,19 @@ return ReactModule.memo(function(p1)
 		UseSetDrawerVisibleModuleResult
 	} else { p1.onDrawerClosedAnalytics })
 	local UseResult2 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseRefResult2 (copy), UseBindingResult (copy), DrawerPanelStatus (upval), IsAllowOutsideInteraction (copy), UseResult1 (ref), UseRefResult (copy), UseRefResult1 (copy), UseBindingResult2 (copy)
+		-- upvalues: UseRefResult2 (copy), UseBindingResult (copy), DrawerPanelStatus (upval), IsAllowOutsideInteraction (copy), UseResult (ref), UseRefResult (copy), UseRefResult1 (copy), UseBindingResult2 (copy)
 		if not UseRefResult2.current then return end
 		if UseBindingResult:getValue() == DrawerPanelStatus.Closing then return end
-		if not IsAllowOutsideInteraction or UseResult1(p2) then
+		if not IsAllowOutsideInteraction or UseResult(p2) then
 			UseRefResult.current = p2.Position
 			UseRefResult1.current = DateTime.now().UnixTimestampMillis
 			UseBindingResult2(DrawerPanelStatus.Static)
+			
+			return
 		end
-	end, if FFlagSideSheetOpenPeoplePage then { IsAllowOutsideInteraction, UseResult1 } else {})
+	end, if FFlagSideSheetOpenPeoplePage then { IsAllowOutsideInteraction, UseResult } else {})
 	local UseResult3 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseRefResult2 (copy), UseRefResult (copy), UseRefResult1 (copy), UseBindingResult (copy), DrawerPanelStatus (upval), UseRefResult3 (copy), ConstantsModule (upval), UseResult11 (copy), FFlagEnableDrawerAnimatingHook (upval), UseSetDrawerAnimatingModuleResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseBindingResult2 (copy)
+		-- upvalues: UseRefResult2 (copy), UseRefResult (copy), UseRefResult1 (copy), UseBindingResult (copy), DrawerPanelStatus (upval), UseRefResult3 (copy), ConstantsModule (upval), UseResult1 (copy), FFlagEnableDrawerAnimatingHook (upval), UseSetDrawerAnimatingModuleResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseBindingResult2 (copy)
 		if not UseRefResult2.current then
 			UseRefResult.current = nil
 			UseRefResult1.current = nil
@@ -159,12 +145,12 @@ return ReactModule.memo(function(p1)
 		local XDelta = UseRefResult.current.X - p2.Position.X
 		
 		if UseRefResult3.current * ConstantsModule.DRAWER_SWIPE_THRESHOLD_PERCENT <= XDelta then
-			UseResult11("swipe")
+			UseResult1("swipe")
 		elseif XDelta > 0 then
 			local UnixTimestampMillisRatio = (DateTime.now().UnixTimestampMillis - UseRefResult1.current) / 1000
 			
 			if UnixTimestampMillisRatio > 0.01 and ConstantsModule.DRAWER_VELOCITY_THRESHOLD <= XDelta / UnixTimestampMillisRatio then
-				UseResult11("swipe")
+				UseResult1("swipe")
 			end
 		end
 		if UseBindingResult:getValue() ~= DrawerPanelStatus.Closing then
@@ -176,7 +162,7 @@ return ReactModule.memo(function(p1)
 		end
 		UseRefResult.current = nil
 		UseRefResult1.current = nil
-	end, if FFlagEnableDrawerAnimatingHook then { UseResult11, UseSetDrawerAnimatingModuleResult } else {})
+	end, if FFlagEnableDrawerAnimatingHook then { UseResult1, UseSetDrawerAnimatingModuleResult } else {})
 	local UseResult4 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseRefResult2 (copy), UseRefResult (copy), UseBindingResult (copy), DrawerPanelStatus (upval), UseBindingResult2 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval)
 		if not UseRefResult2.current then return end
@@ -225,8 +211,7 @@ return ReactModule.memo(function(p1)
 			
 			return SignalsModule.createEffect(function(p2)
 				-- upvalues: GetDrawerVisibleFunction (copy), IsAllowOutsideInteraction (upval), ConstantsModule (upval), UseAnimatedBindingResult2_1 (upval), ReactOtterModule (upval)
-				local ScrimTransparency = if GetDrawerVisibleFunction(p2) and not IsAllowOutsideInteraction then ConstantsModule.SCRIM_TRANSPARENCY else 1
-				UseAnimatedBindingResult2_1(ReactOtterModule.ease(ScrimTransparency, ConstantsModule.DRAWER_ANIM_SETTINGS))
+				UseAnimatedBindingResult2_1(ReactOtterModule.ease(if GetDrawerVisibleFunction(p2) and not IsAllowOutsideInteraction then ConstantsModule.SCRIM_TRANSPARENCY else 1, ConstantsModule.DRAWER_ANIM_SETTINGS))
 			end)
 		end, { IsAllowOutsideInteraction })
 	end
@@ -250,78 +235,30 @@ return ReactModule.memo(function(p1)
 		end
 	end, if FFlagSideSheetOpenPeoplePage then { UseResult3, UseResult4, UseResult2 } else {})
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: UseBindingResult (copy), DrawerPanelStatus (upval), UseResult11 (copy)
+		-- upvalues: UseBindingResult (copy), DrawerPanelStatus (upval), UseResult1 (copy)
 		if UseBindingResult:getValue() == DrawerPanelStatus.Closing then return end
 		if UseBindingResult:getValue() ~= DrawerPanelStatus.Movable then
-			UseResult11("shield")
+			UseResult1("shield")
 		end
-	end, { UseBindingResult, UseResult11 })
-	local UseMemoResult4 = if FFlagSideSheetOpenPeoplePage then ReactModule.useMemo(function()
-		-- upvalues: ReactModule (upval), UseAnimatedBindingResult (copy), UseAnimatedBindingResult1 (copy), NewMenuWidth (copy)
-		return ReactModule.joinBindings({
-			menuPosX = UseAnimatedBindingResult,
-			scrimTransparency = UseAnimatedBindingResult1
-		}):map(function(p2): boolean
-			-- upvalues: NewMenuWidth (upval)
-			return -NewMenuWidth < p2.menuPosX or p2.scrimTransparency < 1
-		end)
-	end, { NewMenuWidth }) else UseAnimatedBindingResult1:map(function(A: number): boolean
-		return A < 1
-	end)
-	local Data = {
-		DrawerContent = ReactModule.createElement("ScrollingFrame", {
-			BackgroundTransparency = 1,
-			Selectable = false,
-			BorderSizePixel = 0,
-			ScrollBarThickness = 0,
-			ClipsDescendants = true,
-			ZIndex = 2,
-			ref = UseRefResult4,
-			AutomaticCanvasSize = Enum.AutomaticSize.Y,
-			Size = UDim2.new(0, p1.menuWidth, 1, -TopOffset - BottomOffset),
-			Position = UDim2.new(0, LeftOffset, 0, TopOffset),
-			CanvasSize = UDim2.new(0, p1.menuWidth, 0, 0),
-			Active = UseMemoResult,
-			ScrollingDirection = Enum.ScrollingDirection.Y,
-			ScrollingEnabled = UseMemoResult
-		}, p1.children),
-		DeviceSafeInsetsBackground = if DeviceSafeInsets then ReactModule.createElement(FoundationModule.View, {
-			ZIndex = 0,
-			Position = UDim2.fromOffset(-DeviceSafeInsets.left, -DeviceSafeInsets.top),
-			Size = UDim2.new(1, DeviceSafeInsets.left, 1, DeviceSafeInsets.top + DeviceSafeInsets.bottom),
-			backgroundStyle = p1.backgroundStyle
-		}) else nil,
-		SinkInput = ReactModule.createElement("ImageButton", {
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Selectable = false,
-			AutoButtonColor = false,
-			Position = if DeviceSafeInsets then UDim2.fromOffset(-DeviceSafeInsets.left, -DeviceSafeInsets.top) else nil,
-			Size = if DeviceSafeInsets then UDim2.new(1, DeviceSafeInsets.left, 1, DeviceSafeInsets.top + DeviceSafeInsets.bottom) else UDim2.fromScale(1, 1),
-			ZIndex = UseMemoResult1
-		})
-	}
-	local UseMemoResult5 = ReactModule.useMemo(function()
-		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseBindingResult (copy), DrawerPanelStatus (upval), UseResult11 (copy)
-		return {
-			[FocusNavigationEventNameEnum.NavigateBack] = {
-				handler = InputHandlersModule.onRelease(function(p2)
-					-- upvalues: UseBindingResult (upval), DrawerPanelStatus (upval), UseResult11 (upval)
-					if UseBindingResult:getValue() ~= DrawerPanelStatus.Closing then
-						UseResult11("focus-navigation-back")
-					end
-					p2:cancel()
-				end)
-			}
-		}
-	end, { UseResult11 })
+	end, { UseBindingResult, UseResult1 })
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		testId = if FFlagSideSheetOpenPeoplePage then "drawer-root" else nil,
 		Size = if IsAllowOutsideInteraction then UDim2.new(0, NewMenuWidth, 1, 0) else UDim2.fromScale(1, 1),
 		ClipsDescendants = IsAllowOutsideInteraction,
 		backgroundStyle = { Transparency = 1 },
-		Visible = UseMemoResult4
+		Visible = if FFlagSideSheetOpenPeoplePage then ReactModule.useMemo(function()
+			-- upvalues: ReactModule (upval), UseAnimatedBindingResult (copy), UseAnimatedBindingResult1 (copy), NewMenuWidth (copy)
+			return ReactModule.joinBindings({
+				menuPosX = UseAnimatedBindingResult,
+				scrimTransparency = UseAnimatedBindingResult1
+			}):map(function(p2): boolean
+				-- upvalues: NewMenuWidth (upval)
+				return -NewMenuWidth < p2.menuPosX or p2.scrimTransparency < 1
+			end)
+		end, { NewMenuWidth }) else UseAnimatedBindingResult1:map(function(p2: number): boolean
+			return p2 < 1
+		end)
 	}, {
 		Scrim = if IsAllowOutsideInteraction then nil elseif DeviceSafeInsets then ReactModule.createElement(FoundationModule.View, {
 			ZIndex = 1,
@@ -356,7 +293,52 @@ return ReactModule.memo(function(p1)
 				BackgroundTransparency = UseMemoResult3,
 				SelectionBehaviorRight = if IsAllowOutsideInteraction then Enum.SelectionBehavior.Escape else nil
 			},
-			customEventHandlers = UseMemoResult5
-		}, Data)
+			customEventHandlers = ReactModule.useMemo(function()
+				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseBindingResult (copy), DrawerPanelStatus (upval), UseResult1 (copy)
+				return {
+					[FocusNavigationEventNameEnum.NavigateBack] = {
+						handler = InputHandlersModule.onRelease(function(p2)
+							-- upvalues: UseBindingResult (upval), DrawerPanelStatus (upval), UseResult1 (upval)
+							if UseBindingResult:getValue() ~= DrawerPanelStatus.Closing then
+								UseResult1("focus-navigation-back")
+							end
+							p2:cancel()
+						end)
+					}
+				}
+			end, { UseResult1 })
+		}, {
+			DrawerContent = ReactModule.createElement("ScrollingFrame", {
+				BackgroundTransparency = 1,
+				Selectable = false,
+				BorderSizePixel = 0,
+				ScrollBarThickness = 0,
+				ClipsDescendants = true,
+				ZIndex = 2,
+				ref = UseRefResult4,
+				AutomaticCanvasSize = Enum.AutomaticSize.Y,
+				Size = UDim2.new(0, p1.menuWidth, 1, -TopOffset - BottomOffset),
+				Position = UDim2.new(0, LeftOffset, 0, TopOffset),
+				CanvasSize = UDim2.new(0, p1.menuWidth, 0, 0),
+				Active = UseMemoResult,
+				ScrollingDirection = Enum.ScrollingDirection.Y,
+				ScrollingEnabled = UseMemoResult
+			}, p1.children),
+			DeviceSafeInsetsBackground = if DeviceSafeInsets then ReactModule.createElement(FoundationModule.View, {
+				ZIndex = 0,
+				Position = UDim2.fromOffset(-DeviceSafeInsets.left, -DeviceSafeInsets.top),
+				Size = UDim2.new(1, DeviceSafeInsets.left, 1, DeviceSafeInsets.top + DeviceSafeInsets.bottom),
+				backgroundStyle = p1.backgroundStyle
+			}) else nil,
+			SinkInput = ReactModule.createElement("ImageButton", {
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Selectable = false,
+				AutoButtonColor = false,
+				Position = if DeviceSafeInsets then UDim2.fromOffset(-DeviceSafeInsets.left, -DeviceSafeInsets.top) else nil,
+				Size = if DeviceSafeInsets then UDim2.new(1, DeviceSafeInsets.left, 1, DeviceSafeInsets.top + DeviceSafeInsets.bottom) else UDim2.fromScale(1, 1),
+				ZIndex = UseMemoResult1
+			})
+		})
 	})
 end)

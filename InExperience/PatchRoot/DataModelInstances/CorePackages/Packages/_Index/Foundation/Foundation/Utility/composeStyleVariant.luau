@@ -1,28 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local DashModule = require(Foundation.Parent.Dash)
 local _ = require(Foundation.Components.Types)
 
-local function tagToTable(p1) --[[ Line: 11 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1)
 	return if type(p1) == "string" then { [p1] = true } else p1
 end
 
 local function mergeTags(Tag, Tag1)
-	-- upvalues: DashModule (copy), tagToTable (copy)
-	if not Tag then
-		return Tag1
-	elseif not Tag1 then
-		return Tag
-	elseif type(Tag) == "table" or type(Tag1) == "table" then
-		return DashModule.join(tagToTable(Tag), tagToTable(Tag1))
-	else
-		return `{Tag} {Tag1}`
-	end
+	-- upvalues: DashModule (copy)
+	return if Tag then if Tag1 then if type(Tag) == "table" or type(Tag1) == "table" then DashModule.join(if type(Tag) == "string" then { [Tag] = true } else Tag, if type(Tag1) == "string" then { [Tag1] = true } else Tag1) else `{Tag} {Tag1}` else Tag else Tag1
 end
 
-local function mergeProps(p1, p2) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1, p2)
 	-- upvalues: DashModule (copy), mergeTags (copy)
 	local JoinResult = DashModule.join(p1, p2)
 	JoinResult.tag = mergeTags(p1.tag, p2.tag)
@@ -31,14 +20,16 @@ local function mergeProps(p1, p2) --[[ Line: 40 | Recovered 1 call inlined by th
 end
 
 function composeStyleVariant(p1, ...)
-	-- upvalues: DashModule (copy), mergeTags (copy), mergeProps (copy)
+	-- upvalues: DashModule (copy), mergeTags (copy)
 	local CopyResult = DashModule.copy(p1)
 	DashModule.forEachArgs(function(List)
-		-- upvalues: CopyResult (copy), DashModule (upval), mergeTags (upval), mergeProps (upval)
+		-- upvalues: CopyResult (copy), DashModule (upval), mergeTags (upval)
 		if List == nil then return end
-		for i, Value in List do
+		for i, value in List do
 			local CopyResultEntry = CopyResult[i] or {}
-			CopyResult[i] = mergeProps(CopyResultEntry, Value)
+			local JoinResult = DashModule.join(CopyResultEntry, value)
+			JoinResult.tag = mergeTags(CopyResultEntry.tag, value.tag)
+			CopyResult[i] = JoinResult
 		end
 	end, ...)
 	

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local CryoModule = require(Parent1.Cryo)
 local FoundationModule = require(Parent1.Foundation)
@@ -34,16 +31,12 @@ return function(p1)
 		-- upvalues: CryoModule (upval), p1 (copy), UseSnapScrollControllerModuleResult (copy), WindowSize (copy), ReactModule (upval), View (upval), ItemAbsoluteSize (copy)
 		return CryoModule.List.map(p1.contents, function(p2, LayoutOrder)
 			-- upvalues: UseSnapScrollControllerModuleResult (upval), WindowSize (upval), ReactModule (upval), View (upval), ItemAbsoluteSize (upval), p1 (upval)
-			if LayoutOrder < UseSnapScrollControllerModuleResult - WindowSize or UseSnapScrollControllerModuleResult + WindowSize < LayoutOrder then
-				return ReactModule.createElement(View, {
-					tag = "anchor-top-center bg-action-subtle position-top-center",
-					key = `PLACEHOLDER-{LayoutOrder}`,
-					LayoutOrder = LayoutOrder,
-					Size = UDim2.fromOffset(ItemAbsoluteSize.X, ItemAbsoluteSize.Y)
-				})
-			else
-				return p1.renderContent(p2, LayoutOrder)
-			end
+			return if LayoutOrder < UseSnapScrollControllerModuleResult - WindowSize or UseSnapScrollControllerModuleResult + WindowSize < LayoutOrder then ReactModule.createElement(View, {
+				tag = "anchor-top-center bg-action-subtle position-top-center",
+				key = `PLACEHOLDER-{LayoutOrder}`,
+				LayoutOrder = LayoutOrder,
+				Size = UDim2.fromOffset(ItemAbsoluteSize.X, ItemAbsoluteSize.Y)
+			}) else p1.renderContent(p2, LayoutOrder)
 		end)
 	end, {
 		UseSnapScrollControllerModuleResult,

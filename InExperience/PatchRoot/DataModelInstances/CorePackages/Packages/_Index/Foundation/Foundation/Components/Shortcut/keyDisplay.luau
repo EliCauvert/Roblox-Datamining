@@ -1,23 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local UserInputService = require(Foundation.Utility.Wrappers.Services).UserInputService
 local _ = require(Foundation.Enums.InputPlatform)
 local GetIconForKeyCodeModule = require(Foundation.Utility.getIconForKeyCode)
-local T = {}
+local t = {}
 
-for _, EnumItem in Enum.KeyCode:GetEnumItems() do
-	T[EnumItem.Name] = EnumItem
+for _, enumItem in Enum.KeyCode:GetEnumItems() do
+	t[enumItem.Name] = enumItem
 end
-local RightConfig = {
+local config = {
 	RightAlt = "LeftAlt",
 	RightControl = "LeftControl",
 	RightMeta = "LeftMeta",
 	RightShift = "LeftShift",
 	RightSuper = "LeftSuper"
 }
-local Config = {
+local config1 = {
 	BackSlash = "\\",
 	Backquote = "`",
 	Comma = ",",
@@ -63,7 +60,7 @@ local Config = {
 	Thumbstick2Left = "Right stick left",
 	Thumbstick2Right = "Right stick right"
 }
-local Set = {
+local config2 = {
 	MouseDelta = true,
 	MousePosition = true,
 	None = true,
@@ -73,20 +70,20 @@ local Set = {
 	Unknown = true
 }
 
-local function isGamepadKeyCode(KeyCode): boolean --[[ Line: 93 | Recovered 1 call inlined by the compiler ]]
-	local Name = KeyCode.Name
+local function _(p1): boolean
+	local Name = p1.Name
 	
 	return Name:match("^Button") ~= nil or Name:match("^DPad") ~= nil or Name:match("^Thumbstick") ~= nil
 end
 
-local function normalizeModifier(p1) --[[ Line: 98 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: RightConfig (copy), T (copy)
-	local RightSetting = RightConfig[p1.Name]
+local _ = function(p1)
+	-- upvalues: config (copy), t (copy)
+	local Entry = config[p1.Name]
 	
-	return if RightSetting == nil then p1 else T[RightSetting] or p1
+	return if Entry == nil then p1 else t[Entry] or p1
 end
 
-local function getStringForKeyCode(p1)
+local _ = function(p1)
 	-- upvalues: UserInputService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: UserInputService (upval), p1 (copy)
@@ -98,35 +95,37 @@ end
 
 return {
 	isNonDisplayable = function(p1): boolean
-		-- upvalues: Set (copy)
-		return Set[p1.Name] == true
+		-- upvalues: config2 (copy)
+		return config2[p1.Name] == true
 	end,
 	resolveKey = function(p1, p2)
-		-- upvalues: Set (copy), RightConfig (copy), T (copy), GetIconForKeyCodeModule (copy), Config (copy), UserInputService (copy), normalizeModifier (copy), isGamepadKeyCode (copy)
-		if Set[p1.Name] == true then
+		-- upvalues: config2 (copy), config (copy), t (copy), GetIconForKeyCodeModule (copy), config1 (copy), UserInputService (copy)
+		if config2[p1.Name] == true then
 			return nil
 		end
-		local NormalizeModifierResult = normalizeModifier(p1)
-		local IconForKeyCodeModule = GetIconForKeyCodeModule(NormalizeModifierResult, p2)
+		local Entry = config[p1.Name]
+		local Entry1 = if Entry == nil then p1 else t[Entry] or p1
+		local IconForKeyCodeModule = GetIconForKeyCodeModule(Entry1, p2)
 		
 		if IconForKeyCodeModule then
-			local IsGamepadKeyCode: boolean = isGamepadKeyCode(NormalizeModifierResult)
+			local Name = Entry1.Name
+			local HasButton: boolean = Name:match("^Button") ~= nil or Name:match("^DPad") ~= nil or Name:match("^Thumbstick") ~= nil
 			
-			return if IsGamepadKeyCode then { kind = "GamepadIcon", icon = IconForKeyCodeModule } else { kind = "Icon", icon = IconForKeyCodeModule }
+			return if HasButton then { kind = "GamepadIcon", icon = IconForKeyCodeModule } else { kind = "Icon", icon = IconForKeyCodeModule }
 		end
-		local Setting = Config[NormalizeModifierResult.Name]
+		local Entry2 = config1[Entry1.Name]
 		
-		if Setting then
-			return { kind = "Text", text = Setting }
+		if Entry2 then
+			return { kind = "Text", text = Entry2 }
 		else
 			local Success, Result = pcall(function()
-				-- upvalues: UserInputService (upval), NormalizeModifierResult (copy)
-				return UserInputService:GetStringForKeyCode(NormalizeModifierResult)
+				-- upvalues: UserInputService (upval), Entry1 (copy)
+				return UserInputService:GetStringForKeyCode(Entry1)
 			end)
 			
 			return {
 				kind = "Text",
-				text = (if Success and typeof(Result) == "string" and Result ~= "" then Result else nil) or NormalizeModifierResult.Name
+				text = (if Success and typeof(Result) == "string" and Result ~= "" then Result else nil) or Entry1.Name
 			}
 		end
 	end

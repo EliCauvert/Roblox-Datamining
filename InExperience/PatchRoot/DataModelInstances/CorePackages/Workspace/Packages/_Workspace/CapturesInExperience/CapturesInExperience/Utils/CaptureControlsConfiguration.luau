@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
@@ -11,14 +8,14 @@ local GetLocalUserIdModule = require(Parent.Utils.getLocalUserId)
 local ConstantsModule = require(Parent.Constants)
 local CaptureControlsAppStorageEnabledEngineFeature = game:GetEngineFeature("CaptureControlsAppStorageEnabled")
 local _Vector2 = Vector2.new(1, 0.5)
-local T = {}
+local t = {}
 local Text = tostring(game.GameId)
 local LocalUserIdModule = GetLocalUserIdModule((game:GetService("Players")))
 local CaptureControlsStoredAnchorPoints = game:DefineFastInt("CaptureControlsStoredAnchorPoints", 100)
 
 return {
 	getStoredSnapAnchorPoint = function()
-		-- upvalues: CaptureControlsAppStorageEnabledEngineFeature (copy), LocalUserIdModule (copy), _Vector2 (copy), AppStorageService (copy), ConstantsModule (copy), HttpService (copy), T (ref), GetDeepValueFunction (copy), Text (copy)
+		-- upvalues: CaptureControlsAppStorageEnabledEngineFeature (copy), LocalUserIdModule (copy), _Vector2 (copy), AppStorageService (copy), ConstantsModule (copy), HttpService (copy), t (ref), GetDeepValueFunction (copy), Text (copy)
 		if not CaptureControlsAppStorageEnabledEngineFeature or not LocalUserIdModule then
 			return _Vector2
 		end
@@ -36,7 +33,7 @@ return {
 		end)
 		
 		if Success1 then
-			T = Result1
+			t = Result1
 			local DeepValue = GetDeepValueFunction(Result1, string.format("%s.%s", LocalUserIdModule, Text))
 			
 			return if DeepValue then Vector2.new(DeepValue.X, DeepValue.Y) else _Vector2
@@ -45,9 +42,9 @@ return {
 		end
 	end,
 	setStoredSnapAnchorPoint = function(Vector)
-		-- upvalues: CaptureControlsAppStorageEnabledEngineFeature (copy), LocalUserIdModule (copy), T (ref), Text (copy), CryoModule (copy), CaptureControlsStoredAnchorPoints (copy), AppStorageService (copy), ConstantsModule (copy), HttpService (copy)
+		-- upvalues: CaptureControlsAppStorageEnabledEngineFeature (copy), LocalUserIdModule (copy), t (ref), Text (copy), CryoModule (copy), CaptureControlsStoredAnchorPoints (copy), AppStorageService (copy), ConstantsModule (copy), HttpService (copy)
 		if not CaptureControlsAppStorageEnabledEngineFeature or not LocalUserIdModule then return end
-		local Entry = T[LocalUserIdModule] or {}
+		local Entry = t[LocalUserIdModule] or {}
 		Entry[Text] = { X = Vector.X, Y = Vector.Y, timestamp = os.time() }
 		local KeysResult = CryoModule.Dictionary.keys(Entry)
 		
@@ -62,8 +59,8 @@ return {
 				return Set[p1]
 			end)
 		end
-		local UnionResult = CryoModule.Dictionary.union(T, { [LocalUserIdModule] = Entry })
+		local UnionResult = CryoModule.Dictionary.union(t, { [LocalUserIdModule] = Entry })
 		AppStorageService:SetItem(ConstantsModule.CaptureControlsPositionStorageKey, HttpService:JSONEncode(UnionResult))
-		T = UnionResult
+		t = UnionResult
 	end
 }

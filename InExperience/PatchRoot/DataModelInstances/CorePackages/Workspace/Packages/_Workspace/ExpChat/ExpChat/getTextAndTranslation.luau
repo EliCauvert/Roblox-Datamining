@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
-local Parent = ExpChat.Parent
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local IsWhiteSpaceOnlyModule = require(ExpChat.isWhiteSpaceOnly)
-local GetFFlagExpChatProtectedChatInternalAPIsFunction = require(Parent.SharedFlags).getFFlagExpChatProtectedChatInternalAPIs
+local GetFFlagExpChatProtectedChatInternalAPIsFunction = require(ExpChat.Parent.SharedFlags).getFFlagExpChatProtectedChatInternalAPIs
 
 return function(TextChatMessage)
 	-- upvalues: GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), IsWhiteSpaceOnlyModule (copy)

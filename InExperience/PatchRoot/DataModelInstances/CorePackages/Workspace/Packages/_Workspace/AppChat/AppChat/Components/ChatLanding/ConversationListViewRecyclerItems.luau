@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -23,7 +20,7 @@ local FFlagFriendsChatSuggestedUsers = require(Parent.SharedFlags).FFlagFriendsC
 local Constants = SocialCarouselModule.Constants
 local Text = FoundationModule.Text
 local View = FoundationModule.View
-local Data = {
+local config = {
 	readiness = ViewRecyclerModule.RecyclableViewReadiness.ReadyOnCommit
 }
 
@@ -31,7 +28,7 @@ local function selectCanvasSize(ItemSignalResult): UDim2
 	return UDim2.new(1, 0, 0, ItemSignalResult.height)
 end
 
-local function selectCanvasBackgroundStyle(p1)
+local function _(p1)
 	return p1.backgroundStyle
 end
 
@@ -72,7 +69,7 @@ local RecyclableView = ViewRecyclerModule.createRecyclableView(function(p1)
 		debugCellValue = if UseSignalStateResult1.isDebugEnabled then UseSignalStateResult.id else nil,
 		hideDivider = UseSignalStateResult.hideDivider
 	})
-end, Data)
+end, config)
 local RecyclableView1 = ViewRecyclerModule.createRecyclableView(function(p1)
 	-- upvalues: ReactModule (copy), ConversationRowBindingHostModule (copy)
 	return ReactModule.createElement(ConversationRowBindingHostModule, { itemSignal = p1.itemSignal })
@@ -113,7 +110,7 @@ local RecyclableView3 = ViewRecyclerModule.createRecyclableView(function(p1)
 			Text = UseSignalStateResult.text
 		})
 	})
-end, Data)
+end, config)
 local Frozen = table.freeze({
 	[ConversationListItemKindModule.CanvasBottomPadding] = RecyclableView2,
 	[ConversationListItemKindModule.CanvasTopPadding] = RecyclableView2,
@@ -133,13 +130,13 @@ local Frozen = table.freeze({
 		return ReactModule.createElement(ConversationGroupsEntryContainerModule, {
 			entryHeight = SignalsReactModule.useSignalState(p1.itemSignal).entryHeight
 		})
-	end, Data),
+	end, config),
 	[ConversationListItemKindModule.QuickStartLink] = ViewRecyclerModule.createRecyclableView(function(p1)
 		-- upvalues: SignalsReactModule (copy), ReactModule (copy), PartyQuickStartContainerModule (copy)
 		return ReactModule.createElement(PartyQuickStartContainerModule, {
 			entryHeight = SignalsReactModule.useSignalState(p1.itemSignal).entryHeight
 		})
-	end, Data),
+	end, config),
 	[ConversationListItemKindModule.SectionHeader] = RecyclableView3,
 	[ConversationListItemKindModule.SocialCarousel] = ViewRecyclerModule.createRecyclableView(function(p1)
 		-- upvalues: SignalsReactModule (copy), ReactModule (copy), SocialCarouselModule (copy), Constants (copy)
@@ -152,10 +149,10 @@ local Frozen = table.freeze({
 			source = if UseSignalStateResult.isInExperience then Constants.ANALYTICS.SRC.PARTY_PAGE_IN_EXP else Constants.ANALYTICS.SRC.PARTY_PAGE_UA,
 			unifiedLogging = UseSignalStateResult.unifiedLogging
 		})
-	end, Data),
+	end, config),
 	[ConversationListItemKindModule.StatusText] = RecyclableView3,
-	[ConversationListItemKindModule.SuggestedUser] = ViewRecyclerModule.createRecyclableView(SuggestedUserItemView, Data),
-	[ConversationListItemKindModule.SuggestedUserPlaceholder] = if FFlagFriendsChatSuggestedUsers then ViewRecyclerModule.createRecyclableView(SuggestedUserItemView, Data) else nil
+	[ConversationListItemKindModule.SuggestedUser] = ViewRecyclerModule.createRecyclableView(SuggestedUserItemView, config),
+	[ConversationListItemKindModule.SuggestedUserPlaceholder] = if FFlagFriendsChatSuggestedUsers then ViewRecyclerModule.createRecyclableView(SuggestedUserItemView, config) else nil
 })
 
 return table.freeze({

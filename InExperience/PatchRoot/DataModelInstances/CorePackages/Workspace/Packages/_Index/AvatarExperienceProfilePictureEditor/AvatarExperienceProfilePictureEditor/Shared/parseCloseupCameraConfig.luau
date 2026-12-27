@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local ConstantsModule = require(script.Parent.Parent.Constants)
+﻿local ConstantsModule = require(script.Parent.Parent.Constants)
 
 return function(p1)
 	-- upvalues: ConstantsModule (copy)
@@ -12,12 +9,12 @@ return function(p1)
 	local AvatarThumbnailCustomizations = p1 and p1.avatarThumbnailCustomizations
 	
 	if AvatarThumbnailCustomizations then
-		for _, AvatarThumbnailCustomization in AvatarThumbnailCustomizations do
-			if AvatarThumbnailCustomization.thumbnailType == ConstantsModule.CloseupThumbnailTypeApi then
-				if AvatarThumbnailCustomization.emoteAssetId and AvatarThumbnailCustomization.emoteAssetId ~= 0 then
-					EmoteAssetId = tostring(AvatarThumbnailCustomization.emoteAssetId)
+		for _, avatarThumbnailCustomization in AvatarThumbnailCustomizations do
+			if avatarThumbnailCustomization.thumbnailType == ConstantsModule.CloseupThumbnailTypeApi then
+				if avatarThumbnailCustomization.emoteAssetId and avatarThumbnailCustomization.emoteAssetId ~= 0 then
+					EmoteAssetId = tostring(avatarThumbnailCustomization.emoteAssetId)
 				end
-				local Camera = AvatarThumbnailCustomization.camera
+				local Camera = avatarThumbnailCustomization.camera
 				
 				if not Camera then break end
 				local DistanceScale = Camera.distanceScale
@@ -28,9 +25,11 @@ return function(p1)
 				if typeof(Camera.yRotDeg) == "number" then
 					DefaultYRotDeg = Camera.yRotDeg
 				end
-				if not (typeof(Camera.fieldOfViewDeg) == "number" and Camera.fieldOfViewDeg > 0) then break end
+				if typeof(Camera.fieldOfViewDeg) ~= "number" or Camera.fieldOfViewDeg <= 0 then break end
 				DefaultFieldOfViewDeg = Camera.fieldOfViewDeg
 				break
+			else
+				continue
 			end
 		end
 	end

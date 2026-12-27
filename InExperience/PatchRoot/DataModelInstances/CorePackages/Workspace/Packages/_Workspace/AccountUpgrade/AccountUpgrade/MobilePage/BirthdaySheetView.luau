@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -21,13 +18,13 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local IconName = FoundationModule.Enums.IconName
 local InputSize = FoundationModule.Enums.InputSize
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), View (copy), StateLayerAffordance (copy), Text (copy), IconButton (copy), IconName (copy), InputSize (copy), BirthdayPicker (copy), AccountUpgradeDialogActionsModule (copy), ButtonVariant (copy), ReactRobloxModule (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), View (copy), StateLayerAffordance (copy), Text (copy), IconButton (copy), IconName (copy), InputSize (copy), BirthdayPicker (copy), AccountUpgradeDialogActionsModule (copy), ButtonVariant (copy), ReactRobloxModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseOverlayResult = FoundationModule.Hooks.useOverlay()
 	local Large = UseTokensResult.Radius.Large
@@ -42,7 +39,7 @@ return function(p1)
 		ref = UseFocusRootFunction({
 			isAutoFocusRoot = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventMap = Map,
+			eventMap = EventMap,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnDismissFunction (copy)
 				return {
@@ -85,13 +82,9 @@ return function(p1)
 				-- upvalues: IsCentered (copy)
 				return Vector2.new(0.5, if IsCentered then 0.5 else p2)
 			end),
-			Position = SlideProgress:map(function(A: number): UDim2
+			Position = SlideProgress:map(function(p2: number): UDim2
 				-- upvalues: IsCentered (copy), Large (copy)
-				if IsCentered then
-					return UDim2.fromScale(0.5, 1.5 - A)
-				else
-					return UDim2.new(0.5, 0, 1, Large * A)
-				end
+				return if IsCentered then UDim2.fromScale(0.5, 1.5 - p2) else UDim2.new(0.5, 0, 1, Large * p2)
 			end),
 			padding = {
 				top = UDim.new(0, UseTokensResult.Padding.Large),
@@ -102,7 +95,7 @@ return function(p1)
 			stateLayer = { affordance = StateLayerAffordance.None },
 			onActivated = function() end
 		}, {
-			SizeConstraint = if IsCentered then ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(540, math.huge) }) else nil,
+			SizeConstraint = if IsCentered then ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(540, 1e999) }) else nil,
 			Header = ReactModule.createElement(View, {
 				tag = "row align-y-center gap-small size-full-0 auto-y",
 				LayoutOrder = 1
@@ -152,9 +145,5 @@ return function(p1)
 		})
 	})
 	
-	if UseOverlayResult == nil then
-		return Element
-	else
-		return ReactRobloxModule.createPortal(Element, UseOverlayResult)
-	end
+	return if UseOverlayResult == nil then Element else ReactRobloxModule.createPortal(Element, UseOverlayResult)
 end

@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
-local SignalsModule = require(DataHydration.Parent.Signals)
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local CreateMarketplaceItemFavoriteStoreModule = require(script.Parent.createMarketplaceItemFavoriteStore)
 local GetMarketplaceBundleStoreModule = require(DataHydration.MarketplaceBundle.getMarketplaceBundleStore)
 
-return SignalsModule.createComputed(function()
+return require(DataHydration.Parent.Signals).createComputed(function()
 	-- upvalues: CreateMarketplaceItemFavoriteStoreModule (copy), GetMarketplaceBundleStoreModule (copy)
 	return CreateMarketplaceItemFavoriteStoreModule({
 		itemType = "Bundle",

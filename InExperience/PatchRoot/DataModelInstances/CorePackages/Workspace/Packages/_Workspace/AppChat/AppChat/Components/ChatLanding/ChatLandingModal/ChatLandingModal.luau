@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local NewResult = require(AppChat.Logger):new(script.Name)
 local _ = require(AppChat.types)
@@ -19,7 +16,7 @@ local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local FFlagAppChatLandingModalThemedBackgroundModule = require(AppChat.Flags.FFlagAppChatLandingModalThemedBackground)
 local IconsActionsFavoriteOn = UIBloxModule.App.ImageSet.Images["icons/actions/favoriteOn"]
 local X = FoundationModule.Enums.IconName.X
-local Methods = {
+local config = {
 	[AppChatNetworkingModule.Constants.ModalContentType.Link] = function(p1)
 		-- upvalues: UseStyleFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
 		local UseStyleResult = UseStyleFunction()
@@ -59,7 +56,7 @@ local Methods = {
 		})
 	end
 }
-local Data = {
+local config1 = {
 	titleText = "",
 	bodyText = "",
 	actionText = "",
@@ -72,8 +69,8 @@ local Data = {
 }
 
 return ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseChatPagePaddingModule (copy), FoundationModule (copy), ReactModule (copy), Methods (copy), NewResult (copy), FFlagAppChatLandingModalThemedBackgroundModule (copy), LabelModule (copy), IconsActionsFavoriteOn (copy), NormalizeFontFaceFunction (copy), X (copy), ButtonStack (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config1 (copy), UseStyleFunction (copy), UseChatPagePaddingModule (copy), FoundationModule (copy), ReactModule (copy), config (copy), NewResult (copy), FFlagAppChatLandingModalThemedBackgroundModule (copy), LabelModule (copy), IconsActionsFavoriteOn (copy), NormalizeFontFaceFunction (copy), X (copy), ButtonStack (copy)
+	local JoinResult = CryoModule.Dictionary.join(config1, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
 	local UseChatPagePaddingModuleResult = UseChatPagePaddingModule()
@@ -82,15 +79,15 @@ return ReactModule.forwardRef(function(p1, Ref)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local Size600 = UseTokensResult.Size.Size_600
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: CryoModule (upval), JoinResult (copy), Methods (upval), ReactModule (upval), NewResult (upval)
-		local MapResult = CryoModule.Dictionary.map(JoinResult.additionalContent, function(Content, A: number)
-			-- upvalues: Methods (upval), ReactModule (upval), NewResult (upval)
-			local Method = Methods[Content.type]
-			local LayoutOrder = A + 2
-			local Element = if Method then ReactModule.createElement(Method, { layoutOrder = LayoutOrder, content = Content }) else nil
+		-- upvalues: CryoModule (upval), JoinResult (copy), config (upval), ReactModule (upval), NewResult (upval)
+		local MapResult = CryoModule.Dictionary.map(JoinResult.additionalContent, function(Content, p2: number)
+			-- upvalues: config (upval), ReactModule (upval), NewResult (upval)
+			local Entry = config[Content.type]
+			local LayoutOrder = p2 + 2
+			local Element = if Entry then ReactModule.createElement(Entry, { layoutOrder = LayoutOrder, content = Content }) else nil
 			
 			if Element then
-				return Element, `additionalContent_{A}`
+				return Element, `additionalContent_{p2}`
 			else
 				NewResult:warning(`Unsupported additional content type: {Content.type}`)
 				

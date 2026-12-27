@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local CryoModule = require(script:FindFirstAncestor("GameInvite").Parent.Cryo)
+﻿local CryoModule = require(script:FindFirstAncestor("GameInvite").Parent.Cryo)
 game:DefineFastFlag("GameInviteModalIncludeLinkIdInShareButton", false)
-local Module = {}
-Module.__index = Module
-Module.ButtonName = {
+local GameInviteAnalyticsModule = {}
+GameInviteAnalyticsModule.__index = GameInviteAnalyticsModule
+GameInviteAnalyticsModule.ButtonName = {
 	SettingsHub = "settingsHub",
 	ModalPrompt = "modalPrompt",
 	GameDetailsMoreMenu = "uaGameDetailsMoreMenu",
 	GameDetailsPlayWithFriendsMenu = "uaGameDetailsPlayWithFriendsMenu"
 }
-Module.EventName = {
+GameInviteAnalyticsModule.EventName = {
 	InviteSent = "inputShareGameInviteSent",
 	EntryPoint = "inputShareGameEntryPoint",
 	LinkGenerated = "linkGenerated",
@@ -19,58 +16,58 @@ Module.EventName = {
 	InviteSearchFocused = "inviteSearchFocused",
 	GameInviteModal = "gameInviteModal"
 }
-Module.ActionType = {
+GameInviteAnalyticsModule.ActionType = {
 	ModalOpen = "modalOpen",
 	InviteTriggered = "inviteTriggered",
 	ModalClose = "modalClose",
 	InviteFailure = "inviteFailure"
 }
-Module.DiagCounters = {
+GameInviteAnalyticsModule.DiagCounters = {
 	EntryPoint = {
-		[Module.ButtonName.SettingsHub] = settings():GetFVariable("LuaShareGameSettingsHubEntryCounter"),
-		[Module.ButtonName.ModalPrompt] = settings():GetFVariable("LuaShareGameModalPromptEntryCounter")
+		[GameInviteAnalyticsModule.ButtonName.SettingsHub] = settings():GetFVariable("LuaShareGameSettingsHubEntryCounter"),
+		[GameInviteAnalyticsModule.ButtonName.ModalPrompt] = settings():GetFVariable("LuaShareGameModalPromptEntryCounter")
 	},
 	InviteSent = {
-		[Module.ButtonName.SettingsHub] = settings():GetFVariable("LuaShareGameSettingsHubInviteCounter"),
-		[Module.ButtonName.ModalPrompt] = settings():GetFVariable("LuaShareGameModalPromptInviteCounter")
+		[GameInviteAnalyticsModule.ButtonName.SettingsHub] = settings():GetFVariable("LuaShareGameSettingsHubInviteCounter"),
+		[GameInviteAnalyticsModule.ButtonName.ModalPrompt] = settings():GetFVariable("LuaShareGameModalPromptInviteCounter")
 	}
 }
 
-function Module.new()
-	-- upvalues: Module (copy)
-	local Config = {
+function GameInviteAnalyticsModule.new()
+	-- upvalues: GameInviteAnalyticsModule (copy)
+	local config = {
 		_eventStreamImpl = nil,
 		_diagImpl = nil,
 		_buttonName = nil
 	}
-	setmetatable(Config, Module)
+	setmetatable(config, GameInviteAnalyticsModule)
 	
-	return Config
+	return config
 end
 
-function Module:withEventStream(_eventStreamImpl)
+function GameInviteAnalyticsModule:withEventStream(_eventStreamImpl)
 	self._eventStreamImpl = _eventStreamImpl
 	
 	return self
 end
 
-function Module:withDiag(_diagImpl)
+function GameInviteAnalyticsModule:withDiag(_diagImpl)
 	self._diagImpl = _diagImpl
 	
 	return self
 end
 
-function Module:withButtonName(_buttonName)
+function GameInviteAnalyticsModule:withButtonName(_buttonName)
 	self._buttonName = _buttonName
 	
 	return self
 end
 
-function Module:onActivatedInviteSent(_, p1, List, p2, p3)
-	-- upvalues: Module (copy)
+function GameInviteAnalyticsModule:onActivatedInviteSent(_, p1, List, p2, p3)
+	-- upvalues: GameInviteAnalyticsModule (copy)
 	local ButtonName = self:_getButtonName()
 	local InApp: string = if self:_getIsUniversalApp() then "inApp" else "inGame"
-	local InviteSent = Module.EventName.InviteSent
+	local InviteSent = GameInviteAnalyticsModule.EventName.InviteSent
 	local Joined = table.concat(List, ",")
 	local Text = nil
 	local Text1 = nil
@@ -89,18 +86,18 @@ function Module:onActivatedInviteSent(_, p1, List, p2, p3)
 		conversationId = tostring(p1),
 		participants = Joined
 	})
-	local InviteSentEntry = Module.DiagCounters.InviteSent[self:_getButtonName()]
+	local InviteSentEntry = GameInviteAnalyticsModule.DiagCounters.InviteSent[self:_getButtonName()]
 	
 	if InviteSentEntry then
 		self:_getDiag():reportCounter(InviteSentEntry, 1)
 	end
 end
 
-function Module:inputShareGameEntryPoint(p1, p2)
-	-- upvalues: Module (copy)
+function GameInviteAnalyticsModule:inputShareGameEntryPoint(p1, p2)
+	-- upvalues: GameInviteAnalyticsModule (copy)
 	local ButtonName = self:_getButtonName()
 	local InApp: string = if self:_getIsUniversalApp() then "inApp" else "inGame"
-	local EntryPoint = Module.EventName.EntryPoint
+	local EntryPoint = GameInviteAnalyticsModule.EventName.EntryPoint
 	local Text = nil
 	local Text1 = nil
 	
@@ -112,16 +109,16 @@ function Module:inputShareGameEntryPoint(p1, p2)
 		Text1 = tostring(game.GameId)
 	end
 	self:_getEventStream():setRBXEventStream(InApp, EntryPoint, { btn = ButtonName, placeId = Text, gameId = Text1 })
-	local EntryPointEntry = Module.DiagCounters.EntryPoint[self:_getButtonName()]
+	local EntryPointEntry = GameInviteAnalyticsModule.DiagCounters.EntryPoint[self:_getButtonName()]
 	
 	if EntryPointEntry then
 		self:_getDiag():reportCounter(EntryPointEntry, 1)
 	end
 end
 
-function Module:linkGenerated(p1)
-	-- upvalues: Module (copy)
-	self:_getEventStream():setRBXEventStream("shareLinks", Module.EventName.LinkGenerated, {
+function GameInviteAnalyticsModule:linkGenerated(p1)
+	-- upvalues: GameInviteAnalyticsModule (copy)
+	self:_getEventStream():setRBXEventStream("shareLinks", GameInviteAnalyticsModule.EventName.LinkGenerated, {
 		page = "inGameMenu",
 		subpage = "inviteFriendsPage",
 		linkType = p1.linkType,
@@ -129,9 +126,9 @@ function Module:linkGenerated(p1)
 	})
 end
 
-function Module:onShareButtonClick(p1)
-	-- upvalues: Module (copy)
-	self:_getEventStream():setRBXEventStream("shareLinks", Module.EventName.ShareButtonClick, {
+function GameInviteAnalyticsModule:onShareButtonClick(p1)
+	-- upvalues: GameInviteAnalyticsModule (copy)
+	self:_getEventStream():setRBXEventStream("shareLinks", GameInviteAnalyticsModule.EventName.ShareButtonClick, {
 		btn = "shareServerInviteLink",
 		page = "inGameMenu",
 		subpage = "inviteFriendsPage",
@@ -140,24 +137,24 @@ function Module:onShareButtonClick(p1)
 	})
 end
 
-function Module:onSearchFocused()
-	-- upvalues: Module (copy)
-	local InviteSearchFocused = Module.EventName.InviteSearchFocused
-	local Str = "inGame"
-	local Data = {
+function GameInviteAnalyticsModule:onSearchFocused()
+	-- upvalues: GameInviteAnalyticsModule (copy)
+	local InviteSearchFocused = GameInviteAnalyticsModule.EventName.InviteSearchFocused
+	local v1 = "inGame"
+	local config = {
 		page = "inGameMenu",
 		subpage = "inviteFriendsPage",
 		btn = self:_getButtonName()
 	}
 	
 	if self:_getIsUniversalApp() then
-		Str = "inApp"
-		Data.page = "inAppGameDetails"
+		v1 = "inApp"
+		config.page = "inAppGameDetails"
 	end
-	self:_getEventStream():setRBXEventStream(Str, InviteSearchFocused, Data)
+	self:_getEventStream():setRBXEventStream(v1, InviteSearchFocused, config)
 end
 
-function Module:sendEvent(p1, p2, p3)
+function GameInviteAnalyticsModule:sendEvent(p1, p2, p3)
 	-- upvalues: CryoModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(p2.Args, {
 		placeId = if self:_getIsUniversalApp() and p3 and p3.place_id then p3.place_id else game.PlaceId
@@ -169,8 +166,8 @@ function Module:sendEvent(p1, p2, p3)
 	self:_getEventStream():setRBXEventStream(p1, p2.Type, JoinResult)
 end
 
-function Module:sendGameInviteModalEvent(p1, p2)
-	-- upvalues: CryoModule (copy), Module (copy)
+function GameInviteAnalyticsModule:sendGameInviteModalEvent(p1, p2)
+	-- upvalues: CryoModule (copy), GameInviteAnalyticsModule (copy)
 	local JoinResult = {
 		place_id = if self:_getIsUniversalApp() and p2 and p2.place_id then p2.place_id else game.PlaceId
 	}
@@ -178,32 +175,32 @@ function Module:sendGameInviteModalEvent(p1, p2)
 	if p2 then
 		JoinResult = CryoModule.Dictionary.join(JoinResult, p2)
 	end
-	self:_getEventStream():setRBXEventStream(p1, Module.EventName.GameInviteModal, JoinResult)
+	self:_getEventStream():setRBXEventStream(p1, GameInviteAnalyticsModule.EventName.GameInviteModal, JoinResult)
 end
 
-function Module:_getEventStream()
+function GameInviteAnalyticsModule:_getEventStream()
 	assert(self._eventStreamImpl, "EventStream implementation not found. Did you forget to construct withEventStream?")
 	
 	return self._eventStreamImpl
 end
 
-function Module:_getDiag()
+function GameInviteAnalyticsModule:_getDiag()
 	assert(self._diagImpl, "Diag implementation not found. Did you forget to construct withDiag?")
 	
 	return self._diagImpl
 end
 
-function Module:_getButtonName()
+function GameInviteAnalyticsModule:_getButtonName()
 	assert(self._buttonName, "ButtonName not found. Did you forget to construct withButtonName?")
 	
 	return self._buttonName
 end
 
-function Module:_getIsUniversalApp(): boolean
-	-- upvalues: Module (copy)
+function GameInviteAnalyticsModule:_getIsUniversalApp(): boolean
+	-- upvalues: GameInviteAnalyticsModule (copy)
 	assert(self._buttonName, "ButtonName not found. Did you forget to construct withButtonName?")
 	
-	return self._buttonName == Module.ButtonName.GameDetailsMoreMenu or self._buttonName == Module.ButtonName.GameDetailsPlayWithFriendsMenu
+	return self._buttonName == GameInviteAnalyticsModule.ButtonName.GameDetailsMoreMenu or self._buttonName == GameInviteAnalyticsModule.ButtonName.GameDetailsPlayWithFriendsMenu
 end
 
-return Module
+return GameInviteAnalyticsModule

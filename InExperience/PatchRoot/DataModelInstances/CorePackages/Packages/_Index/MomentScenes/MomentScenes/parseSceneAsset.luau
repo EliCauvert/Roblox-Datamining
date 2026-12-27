@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local _ = require(script.Parent.Types)
+﻿local _ = require(script.Parent.Types)
 
 local function readValue(Object)
 	-- upvalues: readValue (copy)
@@ -32,39 +29,39 @@ local function readValue(Object)
 	local Children = Object:GetChildren()
 	local List = {}
 	local Flag = #Children > 0
-	
-	for _, Child in Children do
-		local Number: number? = tonumber(Child.Name)
+	for _, child in Children do
+		local Number: number? = tonumber(child.Name)
 		
 		if Number == nil or Number < 1 or Number % 1 ~= 0 then
 			Flag = false
 			break
 		else
-			table.insert(List, { index = Number, child = Child })
+			table.insert(List, { index = Number, child = child })
+			continue
 		end
 	end
 	if Flag then
 		table.sort(List, function(A, B): boolean
 			return A.index < B.index
 		end)
-		local T = {}
+		local t = {}
 		
-		for i, Value in List do
-			local Value1 = readValue(Value.child)
-			T[i] = Value1
+		for i, value in List do
+			local Value = readValue(value.child)
+			t[i] = Value
 			
-			if Value1 == nil then
-				warn(`parseSceneAsset: {Value.child:GetFullName()} is a {Value.child.ClassName}, which holds no value this parser reads. Slot {i} is empty.`)
+			if Value == nil then
+				warn(`parseSceneAsset: {value.child:GetFullName()} is a {value.child.ClassName}, which holds no value this parser reads. Slot {i} is empty.`)
 			end
 		end
-		return T
+		return t
 	else
-		local T1 = {}
+		local t1 = {}
 		
-		for _, Child in Children do
-			T1[Child.Name] = readValue(Child)
+		for _, child1 in Children do
+			t1[child1.Name] = readValue(child1)
 		end
-		return T1
+		return t1
 	end
 end
 
@@ -80,9 +77,9 @@ local function findSceneFolder(Object)
 	if Object:FindFirstChild("Args") ~= nil then
 		return Object
 	end
-	for _, Child in Object:GetChildren() do
-		if Child:FindFirstChild("Type") ~= nil or Child:FindFirstChild("Args") ~= nil then
-			return Child
+	for _, child in Object:GetChildren() do
+		if child:FindFirstChild("Type") ~= nil or child:FindFirstChild("Args") ~= nil then
+			return child
 		end
 	end
 	return Object
@@ -101,8 +98,8 @@ return function(p1)
 	local Args1 = if SceneFolder then SceneFolder:FindFirstChild("Args") else nil
 	
 	if Args1 ~= nil then
-		for _, Child in Args1:GetChildren() do
-			Args[Child.Name] = readValue(Child)
+		for _, child in Args1:GetChildren() do
+			Args[child.Name] = readValue(child)
 		end
 	end
 	return { type = v1, args = Args }

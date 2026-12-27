@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 
-local function springOptions(p1, StartingValue)
+local function _(p1, StartingValue)
 	return {
 		dampingRatio = p1.dampingRatio,
 		frequency = p1.frequency,
@@ -27,13 +24,12 @@ return {
 		if Current and not UseStateResult then
 			UseStateResult2(true)
 		end
-		local UseResult = ReactModule.useCallback(function()
+		local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if Current then 0 else p1.hiddenOffset, (ReactModule.useCallback(function()
 			-- upvalues: UseRefResult (copy), UseStateResult2 (copy)
 			if not UseRefResult.current then
 				UseStateResult2(false)
 			end
-		end, {})
-		local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if Current then 0 else p1.hiddenOffset, UseResult)
+		end, {})))
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: UseAnimatedBindingResult (copy)
 			return UseAnimatedBindingResult:map(function(XScale): UDim2
@@ -57,12 +53,16 @@ return {
 					
 					return
 				end
+				return
 			elseif not Current1 then
 				UseAnimatedBindingResult2(ReactOtterModule.spring(p1.hiddenOffset, {
 					startingValue = nil,
 					dampingRatio = p1.dampingRatio,
 					frequency = p1.frequency
 				}))
+				
+				return
+			else
 			end
 		end, { Current, p2, p1 })
 		

@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+﻿local TelemetryService = game:GetService("TelemetryService")
+local SessionWithErrorReporterModule = {}
+SessionWithErrorReporterModule.__index = SessionWithErrorReporterModule
 
-local TelemetryService = game:GetService("TelemetryService")
-local Module = {}
-Module.__index = Module
-
-function Module.new(_eventConfig, p1)
-	-- upvalues: Module (copy)
-	local Meta = setmetatable({
+function SessionWithErrorReporterModule.new(_eventConfig, p1)
+	-- upvalues: SessionWithErrorReporterModule (copy)
+	local self = setmetatable({
 		_eventConfig = _eventConfig,
 		_lastReportedTimestampBySeverity = {},
 		_reportingInterval = p1 or 300,
 		_lastReportedEventBySeverity = {}
-	}, Module)
-	Meta._lastReportedTimestampBySeverity.NO_SEVERITY = nil
-	Meta._lastReportedEventBySeverity.NO_SEVERITY = nil
+	}, SessionWithErrorReporterModule)
+	self._lastReportedTimestampBySeverity.NO_SEVERITY = nil
+	self._lastReportedEventBySeverity.NO_SEVERITY = nil
 	
-	return Meta
+	return self
 end
 
-function Module:getCurrentTimeStamp(): number
+function SessionWithErrorReporterModule:getCurrentTimeStamp(): number
 	return os.time()
 end
 
-function Module:reportEvent(Count, CustomFields, Tag_severity)
+function SessionWithErrorReporterModule:reportEvent(Count, CustomFields, Tag_severity)
 	-- upvalues: TelemetryService (copy)
 	local Flag = false
 	local CurrentTimeStamp = self:getCurrentTimeStamp()
@@ -47,4 +44,4 @@ function Module:reportEvent(Count, CustomFields, Tag_severity)
 	end
 end
 
-return Module
+return SessionWithErrorReporterModule

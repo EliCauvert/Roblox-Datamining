@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("TTINavigationTracking").Parent
+﻿local Parent = script:FindFirstAncestor("TTINavigationTracking").Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
@@ -20,17 +17,19 @@ return function(p1)
 	Hooks.useTTIRenderAndMountedTracking(p1)
 	local UseNavigationResult = UseNavigationFunction()
 	
-	local function endNavigation() --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
+	local function _()
 		-- upvalues: FFlagLuaAppNavTTIMeasurementV2 (upval), TimeToInteractiveTracker (upval), p1 (copy)
 		if FFlagLuaAppNavTTIMeasurementV2 then
 			TimeToInteractiveTracker.discardOlderNavigationStarts(p1)
 			TimeToInteractiveTracker.trackEndAtNextFrame(p1)
+			
+			return
 		else
 			TimeToInteractiveTracker.trackEnd(p1)
 		end
 	end
 	
-	local function onWillFocus() --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
+	local function onWillFocus()
 		-- upvalues: TimeToInteractiveTracker (upval), p1 (copy), TrackMilestone (upval), Milestone (upval)
 		local Event = TimeToInteractiveTracker.getEvents(false)[p1]
 		
@@ -49,6 +48,8 @@ return function(p1)
 		if FFlagLuaAppNavTTIMeasurementV2 then
 			TimeToInteractiveTracker.discardOlderNavigationStarts(p1)
 			TimeToInteractiveTracker.trackEndAtNextFrame(p1)
+			
+			return
 		else
 			TimeToInteractiveTracker.trackEnd(p1)
 		end
@@ -56,18 +57,24 @@ return function(p1)
 	
 	if FFlagEnableOnScreenAPIIntegration then
 		UseOnScreenNavigationListener(function()
-			-- upvalues: UseNavigationResult (copy), TimeToInteractiveTracker (upval), p1 (copy), TrackMilestone (upval), Milestone (upval), FFlagLuaAppNavTTIMeasurementV2 (upval), onWillFocus (copy)
+			-- upvalues: UseNavigationResult (copy), TimeToInteractiveTracker (upval), p1 (copy), TrackMilestone (upval), Milestone (upval), FFlagLuaAppNavTTIMeasurementV2 (upval)
 			if UseNavigationResult.isFocused() then return end
-			onWillFocus()
 			local Event = TimeToInteractiveTracker.getEvents(false)[p1]
 			
-			if Event then
-				if not Event.startTime then return end
+			if Event and Event.startTime then
+				TrackMilestone(p1, Milestone.RenderStarted)
+			end
+			local Event1 = TimeToInteractiveTracker.getEvents(false)[p1]
+			
+			if Event1 then
+				if not Event1.startTime then return end
 				TrackMilestone(p1, Milestone.SurfaceMounted)
 				
 				if FFlagLuaAppNavTTIMeasurementV2 then
 					TimeToInteractiveTracker.discardOlderNavigationStarts(p1)
 					TimeToInteractiveTracker.trackEndAtNextFrame(p1)
+					
+					return
 				else
 					TimeToInteractiveTracker.trackEnd(p1)
 				end
@@ -75,8 +82,13 @@ return function(p1)
 		end, nil)
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagLuaAppNavTTIMeasurementV2 (upval), TimeToInteractiveTracker (upval), p1 (copy), UseNavigationResult (copy), RoactNavigationModule (upval), onWillFocus (copy), onDidFocus (copy), endNavigation (copy)
-		endNavigation()
+		-- upvalues: FFlagLuaAppNavTTIMeasurementV2 (upval), TimeToInteractiveTracker (upval), p1 (copy), UseNavigationResult (copy), RoactNavigationModule (upval), onWillFocus (copy), onDidFocus (copy)
+		if FFlagLuaAppNavTTIMeasurementV2 then
+			TimeToInteractiveTracker.discardOlderNavigationStarts(p1)
+			TimeToInteractiveTracker.trackEndAtNextFrame(p1)
+		else
+			TimeToInteractiveTracker.trackEnd(p1)
+		end
 		local AddListenerResult = UseNavigationResult.addListener(RoactNavigationModule.Events.WillFocus, onWillFocus)
 		local AddListenerResult1 = UseNavigationResult.addListener(RoactNavigationModule.Events.DidFocus, onDidFocus)
 		

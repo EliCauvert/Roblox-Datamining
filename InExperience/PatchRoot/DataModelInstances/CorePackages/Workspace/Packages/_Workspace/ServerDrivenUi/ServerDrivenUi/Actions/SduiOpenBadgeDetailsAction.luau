@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local IXPService = game:GetService("IXPService")
+﻿local IXPService = game:GetService("IXPService")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -47,18 +44,22 @@ return function(p1, _, p2, _)
 		local BadgeDetails = SduiLoadTimer.createLoadTimer("BadgeDetails")
 		BadgeDetails.start("navigate")
 		FetchBadgeDetailsPageFunction(ActionParams.badgeId, BadgeDetails)
-		local Data = {
+		local config = {
 			name = AppPage.BadgeDetails,
 			extraProps = { badgeId = ActionParams.badgeId, pageTimer = BadgeDetails }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			p2.dependencies.dispatch(NavigateDownFunction(Data))
+			p2.dependencies.dispatch(NavigateDownFunction(config))
+			
+			return
 		end
 	else
-		local Data1 = {
+		local config1 = {
 			name = AppPage.GenericWebPage,
 			detail = `{v1}/{ActionParams.badgeId}`,
 			extraProps = {
@@ -68,9 +69,11 @@ return function(p1, _, p2, _)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data1))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config1))
+			
+			return
 		else
-			p2.dependencies.dispatch(NavigateDownFunction(Data1))
+			p2.dependencies.dispatch(NavigateDownFunction(config1))
 		end
 	end
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
 local AvatarExperienceAnalyticsModule = require(Parent.AvatarExperienceAnalytics)
 local SendUnifiedEventLogFunction = AvatarExperienceAnalyticsModule.sendUnifiedEventLog
@@ -12,39 +9,39 @@ local UnifiedLoggingElementNameEnums = AvatarExperienceAnalyticsModule.Enums.Uni
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local Constants = AvatarExperienceAnalyticsModule.Constants
 local FFlagAXUnifiedEventStrictPayloads = require(Parent.AvatarExperienceFlags).FFlagAXUnifiedEventStrictPayloads
-local Config = {
+local config = {
 	confirm = "R15_UPGRADE_CONFIRM",
 	cancel = "R15_UPGRADE_CANCEL"
 }
 
 local function buildSaveElementMetadata(p1)
 	-- upvalues: HttpService (copy)
-	local Data = {
+	local config = {
 		mode = p1.mode,
 		is_plus_subscriber = tostring(p1.isPlusSubscriber)
 	}
 	
 	if p1.emoteAssetId ~= nil then
-		Data.emote_asset_id = p1.emoteAssetId
+		config.emote_asset_id = p1.emoteAssetId
 	end
 	if p1.frameAssetId ~= nil then
-		Data.frame_asset_id = tostring(p1.frameAssetId)
+		config.frame_asset_id = tostring(p1.frameAssetId)
 	end
-	return HttpService:JSONEncode(Data)
+	return HttpService:JSONEncode(config)
 end
 
 local function buildSubscribeElementMetadata(Input)
 	-- upvalues: HttpService (copy)
-	local Data = {
+	local config = {
 		mode = Input.mode,
 		purchase_flow_uuid = Input.purchaseFlowUuid,
 		source = Input.source
 	}
 	
 	if Input.frameAssetId ~= nil then
-		Data.frame_asset_id = tostring(Input.frameAssetId)
+		config.frame_asset_id = tostring(Input.frameAssetId)
 	end
-	return HttpService:JSONEncode(Data)
+	return HttpService:JSONEncode(config)
 end
 
 return {
@@ -74,6 +71,8 @@ return {
 				elementMetadata = buildSaveElementMetadata(p1)
 			})
 			ReportAvatarEventCounterV1Function(Constants.AVATAR_EVENT_COUNTER_NAME.AXUpdateProfilePicture)
+			
+			return
 		end
 	end,
 	logSubscribe = function(Input)
@@ -128,11 +127,11 @@ return {
 		SendAXCounterV2Function("EditProfileImageR15UpgradePromptShown")
 	end,
 	logR15UpgradePromptInteraction = function(p1)
-		-- upvalues: SendUnifiedEventLogFunction (copy), UnifiedEventLogEnums (copy), UnifiedLoggingSurface (copy), Config (copy), SendAXCounterV2Function (copy)
+		-- upvalues: SendUnifiedEventLogFunction (copy), UnifiedEventLogEnums (copy), UnifiedLoggingSurface (copy), config (copy), SendAXCounterV2Function (copy)
 		SendUnifiedEventLogFunction({
 			action = UnifiedEventLogEnums.MarketplaceUnifiedAction.UI_ELEMENT_CLICK,
 			surface = UnifiedLoggingSurface.EDIT_PROFILE_IMAGE,
-			elementName = Config[p1]
+			elementName = config[p1]
 		})
 		SendAXCounterV2Function("EditProfileImageR15UpgradePromptInteraction", { action = tostring(p1) })
 	end

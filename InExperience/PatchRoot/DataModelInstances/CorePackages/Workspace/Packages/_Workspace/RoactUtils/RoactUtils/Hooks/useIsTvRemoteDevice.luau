@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("RoactUtils").Parent
+﻿local Parent = script:FindFirstAncestor("RoactUtils").Parent
 local UserInputService = require(Parent.MockableProxyServices).UserInputService
 local ReactModule = require(Parent.React)
 local FixIsTvRemoteDeviceOnDisconnect = game:DefineFastFlag("FixIsTvRemoteDeviceOnDisconnect", false)
@@ -17,8 +14,8 @@ return function()
 		if UserInputService.PreferredInput ~= Enum.PreferredInput.Gamepad and not IsPreferredInputMatch then
 			return false
 		end
-		for _, ConnectedGamepad in ipairs(UserInputService:GetConnectedGamepads()) do
-			if UserInputService:GamepadSupports(ConnectedGamepad, ButtonCenter) then
+		for _, connectedGamepad in ipairs(UserInputService:GetConnectedGamepads()) do
+			if UserInputService:GamepadSupports(connectedGamepad, ButtonCenter) then
 				return true
 			end
 		end

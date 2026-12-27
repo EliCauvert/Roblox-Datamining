@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local _ = require(AvatarExperienceInspectAndBuy.Types)
 local _ = require(Parent.AXCommon)
 local _ = require(Parent.AvatarExperienceRodux)
-local AvatarExperienceModelModule = require(Parent.AvatarExperienceModel)
 local TutilsModule = require(Parent.tutils)
-local ItemTypeEnum = AvatarExperienceModelModule.Enums.ItemTypeEnum
+local ItemTypeEnum = require(Parent.AvatarExperienceModel).Enums.ItemTypeEnum
 
 local function buildCollectibleItemDetails(p1, CollectibleItemDetails)
 	-- upvalues: TutilsModule (copy)
@@ -39,10 +35,10 @@ local function buildAssetsInBundle(Items)
 	end
 	local List = {}
 	
-	for _, Item in Items do
+	for _, item in Items do
 		table.insert(List, {
-			id = tostring(Item.id),
-			assetType = if Item.assetType == nil then nil else tostring(Item.assetType)
+			id = tostring(item.id),
+			assetType = if item.assetType == nil then nil else tostring(item.assetType)
 		})
 	end
 	return List

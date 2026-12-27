@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local _ = require(script.Parent.Parent.types)
+﻿local _ = require(script.Parent.Parent.types)
 
 return function(Callback)
 	return function()
@@ -9,16 +6,16 @@ return function(Callback)
 		local List = {}
 		Callback(function(List1)
 			-- upvalues: List (copy)
-			local T = {}
+			local t = {}
 			
-			for i, Value in List1 do
-				if Value and (Value.startTime == nil or Value.sent == true) then
-					T[i] = Value
+			for i, value in List1 do
+				if value and (value.startTime == nil or value.sent == true) then
+					t[i] = value
 				else
 					table.insert(List, i)
 				end
 			end
-			return T
+			return t
 		end)
 		
 		return List

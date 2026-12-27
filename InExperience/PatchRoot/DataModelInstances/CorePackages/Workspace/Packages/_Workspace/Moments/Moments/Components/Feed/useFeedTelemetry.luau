@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -13,24 +10,24 @@ local FFlagMomentsEndDwellWhenAppHiddenModule = require(Moments.Flags.FFlagMomen
 local FFlagMomentsDeferAvatarPostsHydration = require(Parent.SharedFlags).FFlagMomentsDeferAvatarPostsHydration
 local HttpService = game:GetService("HttpService")
 
-local function isAway(Current) --[[ Line: 65 | Recovered 3 calls inlined by the compiler ]]
-	local GetIsAwayFunction = Current.getIsAway
+local function _(p1)
+	local GetIsAwayFunction = p1.getIsAway
 	
 	return GetIsAwayFunction ~= nil and GetIsAwayFunction(false)
 end
 
-local function mintViewId()
+local _ = function()
 	-- upvalues: HttpService (copy)
 	return HttpService:GenerateGUID(false)
 end
 
-local function resolvePagerDestination(Current, ItemId, CurrentIndex) --[[ Line: 126 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Current, LeftItemId, ToIndex)
 	-- upvalues: NavigationDestinationTypeModule (copy)
-	return if Current == nil or ItemId == nil or Current.leftItemId ~= ItemId or Current.toIndex ~= CurrentIndex then NavigationDestinationTypeModule.Unknown else Current.destination
+	return if Current == nil or LeftItemId == nil or Current.leftItemId ~= LeftItemId or Current.toIndex ~= ToIndex then NavigationDestinationTypeModule.Unknown else Current.destination
 end
 
 return function(Pager, p1)
-	-- upvalues: ReactModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), SignalsModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), HttpService (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), Parent (copy), isAway (copy), resolvePagerDestination (copy)
+	-- upvalues: ReactModule (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), SignalsModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), HttpService (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), Parent (copy)
 	local Active = p1.active
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(1)
@@ -100,18 +97,18 @@ return function(Pager, p1)
 		return Current2
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: SignalsModule (upval), Pager (copy), FFlagMomentsNavigationEventModule (upval), UseRefResult (copy), UseRefResult5 (copy), NavigationDestinationTypeModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), UseRefResult8 (copy), UseResult (copy), UseRefResult13 (copy), UseRefResult10 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult4 (copy), HttpService (upval), UseRefResult3 (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (copy), UseRefResult9 (copy), isAway (upval), resolvePagerDestination (upval)
+		-- upvalues: SignalsModule (upval), Pager (copy), FFlagMomentsNavigationEventModule (upval), UseRefResult (copy), UseRefResult5 (copy), NavigationDestinationTypeModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), UseRefResult8 (copy), UseResult (copy), UseRefResult13 (copy), UseRefResult10 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult4 (copy), HttpService (upval), UseRefResult3 (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (copy), UseRefResult9 (copy)
 		local Effect = SignalsModule.createEffect(function(p2)
-			-- upvalues: Pager (upval), FFlagMomentsNavigationEventModule (upval), UseRefResult (upval), UseRefResult5 (upval), NavigationDestinationTypeModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), UseRefResult8 (upval), UseResult (upval), UseRefResult13 (upval), UseRefResult10 (upval), UseRefResult1 (upval), UseRefResult2 (upval), UseRefResult4 (upval), HttpService (upval), UseRefResult3 (upval), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (upval), UseRefResult9 (upval), isAway (upval), resolvePagerDestination (upval)
+			-- upvalues: Pager (upval), FFlagMomentsNavigationEventModule (upval), UseRefResult (upval), UseRefResult5 (upval), NavigationDestinationTypeModule (upval), FFlagMomentsDeferAvatarPostsHydration (upval), UseRefResult8 (upval), UseResult (upval), UseRefResult13 (upval), UseRefResult10 (upval), UseRefResult1 (upval), UseRefResult2 (upval), UseRefResult4 (upval), HttpService (upval), UseRefResult3 (upval), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (upval), UseRefResult9 (upval)
 			local CurrentItem = Pager.getCurrentItem(p2)
-			local v1 = nil
+			local Unknown = nil
 			
 			if FFlagMomentsNavigationEventModule then
 				local Current = UseRefResult.current
 				local Current1 = UseRefResult5.current
 				local ItemId = if Current == nil then nil else Current.itemId
 				local CurrentIndex = Pager.getCurrentIndex(false)
-				v1 = resolvePagerDestination(Current1, ItemId, CurrentIndex)
+				Unknown = if Current1 == nil or ItemId == nil or Current1.leftItemId ~= ItemId or Current1.toIndex ~= CurrentIndex then NavigationDestinationTypeModule.Unknown else Current1.destination
 				UseRefResult5.current = nil
 			end
 			local CurrentResult = nil
@@ -122,7 +119,7 @@ return function(Pager, p1)
 				
 				if Current ~= nil and CurrentResult ~= nil and Current.itemId == CurrentResult.itemId then return end
 			end
-			UseResult(v1)
+			UseResult(Unknown)
 			
 			if CurrentItem == nil then return end
 			if (CurrentItem.kind == "endState" or CurrentItem.kind == "caughtUp") and (UseRefResult13.current and UseRefResult10.current) then
@@ -139,7 +136,9 @@ return function(Pager, p1)
 			UseRefResult3.current = if UseRefResult13.current then os.clock() else nil
 			
 			if FFlagMomentsEndDwellWhenAppHiddenModule then
-				if isAway(UseRefResult14.current) then
+				local GetIsAwayFunction = UseRefResult14.current.getIsAway
+				
+				if GetIsAwayFunction ~= nil and GetIsAwayFunction(false) then
 					UseRefResult3.current = nil
 					UseRefResult14.current.pendingBegin = CurrentItem
 					
@@ -158,7 +157,7 @@ return function(Pager, p1)
 		end
 	end, { Pager, UseResult })
 	ReactModule.useEffect(function()
-		-- upvalues: Active (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (upval), UseRefResult (copy), Pager (copy), UseRefResult8 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (copy), UseRefResult4 (copy), FFlagMomentsNavigationEventModule (upval), HttpService (upval), UseResult (copy), UseRefResult12 (copy), isAway (upval)
+		-- upvalues: Active (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (upval), UseRefResult (copy), Pager (copy), UseRefResult8 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), UseRefResult14 (copy), UseRefResult4 (copy), FFlagMomentsNavigationEventModule (upval), HttpService (upval), UseResult (copy), UseRefResult12 (copy)
 		if Active then
 			if FFlagMomentsFixRecommendationImpressionLifecycleModule and UseRefResult.current == nil then
 				local CurrentItem = Pager.getCurrentItem(false)
@@ -173,22 +172,32 @@ return function(Pager, p1)
 				UseRefResult3.current = os.clock()
 				
 				if FFlagMomentsEndDwellWhenAppHiddenModule then
-					if isAway(UseRefResult14.current) then
+					local GetIsAwayFunction = UseRefResult14.current.getIsAway
+					
+					if GetIsAwayFunction ~= nil and GetIsAwayFunction(false) then
 						UseRefResult3.current = nil
 					end
 				end
 				UseRefResult4.current = if FFlagMomentsNavigationEventModule then HttpService:GenerateGUID(false) else nil
+				
+				return
 			elseif UseRefResult.current ~= nil and UseRefResult3.current == nil then
 				UseRefResult3.current = os.clock()
 				
 				if FFlagMomentsEndDwellWhenAppHiddenModule then
-					if isAway(UseRefResult14.current) then
+					local GetIsAwayFunction1 = UseRefResult14.current.getIsAway
+					
+					if GetIsAwayFunction1 ~= nil and GetIsAwayFunction1(false) then
 						UseRefResult3.current = nil
+						
+						return
 					end
 				end
 			end
 		elseif FFlagMomentsFixRecommendationImpressionLifecycleModule then
 			UseResult(UseRefResult12.current)
+			
+			return
 		else
 			if UseRefResult3.current ~= nil then
 				UseRefResult2.current += os.clock() - UseRefResult3.current
@@ -204,10 +213,10 @@ return function(Pager, p1)
 			if GetIsAway == nil then return end
 			local Current = UseRefResult14.current
 			
-			local function beginView(CurrentItem) --[[ Line: 360 | Recovered 1 call inlined by the compiler ]]
+			local function _(p2)
 				-- upvalues: UseRefResult13 (upval), Current (copy), UseRefResult9 (upval)
 				if UseRefResult13.current and Current.visible and UseRefResult9.current then
-					UseRefResult9.current(CurrentItem)
+					UseRefResult9.current(p2)
 				end
 			end
 			
@@ -217,7 +226,7 @@ return function(Pager, p1)
 					UseResult(NavigationDestinationTypeModule.Exit)
 				end,
 				onReturn = function()
-					-- upvalues: Current (copy), UseRefResult (upval), UseRefResult3 (upval), UseRefResult13 (upval), UseRefResult9 (upval), UseRefResult8 (upval), UseRefResult1 (upval), UseRefResult2 (upval), UseRefResult4 (upval), FFlagMomentsNavigationEventModule (upval), HttpService (upval), beginView (copy)
+					-- upvalues: Current (copy), UseRefResult (upval), UseRefResult3 (upval), UseRefResult13 (upval), UseRefResult9 (upval), UseRefResult8 (upval), UseRefResult1 (upval), UseRefResult2 (upval), UseRefResult4 (upval), FFlagMomentsNavigationEventModule (upval), HttpService (upval)
 					local PendingBegin = Current.pendingBegin
 					Current.pendingBegin = nil
 					
@@ -234,7 +243,11 @@ return function(Pager, p1)
 						UseRefResult2.current = 0
 						UseRefResult3.current = if UseRefResult13.current then os.clock() else nil
 						UseRefResult4.current = if FFlagMomentsNavigationEventModule then HttpService:GenerateGUID(false) else nil
-						beginView(CurrentItem)
+						
+						if UseRefResult13.current and Current.visible and UseRefResult9.current then
+							UseRefResult9.current(CurrentItem)
+						end
+						return
 					else
 						if UseRefResult3.current == nil and UseRefResult13.current then
 							UseRefResult3.current = os.clock()
@@ -264,6 +277,8 @@ return function(Pager, p1)
 					toIndex = ToIndex,
 					destination = if ToIndexDelta == 1 then NavigationDestinationTypeModule.NextMoment else NavigationDestinationTypeModule.PreviousMoment
 				}
+				
+				return
 			else
 				UseRefResult5.current = nil
 			end

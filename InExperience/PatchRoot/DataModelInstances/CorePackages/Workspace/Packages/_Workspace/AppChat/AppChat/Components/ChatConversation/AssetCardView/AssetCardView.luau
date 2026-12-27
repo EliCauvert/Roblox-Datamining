@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -121,7 +118,7 @@ local function Title(Frame: Frame)
 		return nil
 	else
 		local TitleMedium = UseTokensResult.Typography.TitleMedium
-		local CeiledFontSize = math.ceil((TitleMedium.FontSize + UseTextSizeOffsetResult) * TitleMedium.LineHeight * Frame.maxLines)
+		local Ceiled = math.ceil((TitleMedium.FontSize + UseTextSizeOffsetResult) * TitleMedium.LineHeight * Frame.maxLines)
 		
 		return ReactModule.createElement(Text, {
 			testId = "AssetCardTitle",
@@ -130,7 +127,7 @@ local function Title(Frame: Frame)
 				["text-wrap"] = Frame.maxLines > 1
 			},
 			Text = Frame.text,
-			sizeConstraint = if Frame.maxLines > 1 then { MaxSize = Vector2.new(math.huge, CeiledFontSize) } else nil,
+			sizeConstraint = if Frame.maxLines > 1 then { MaxSize = Vector2.new(1e999, Ceiled) } else nil,
 			LayoutOrder = Frame.LayoutOrder
 		})
 	end
@@ -138,36 +135,32 @@ end
 
 local function Subtitle(Frame)
 	-- upvalues: ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Skeleton (copy), Radius (copy), Text (copy)
-	if Frame.isLoading or Frame.text ~= nil then
-		return ReactModule.createElement(View, {
-			testId = "AssetCardSubtitle",
-			tag = {
-				["row align-y-center gap-xsmall"] = true,
-				["size-full-500"] = Frame.isLoading,
-				["size-full-0 auto-y"] = not Frame.isLoading
-			},
-			LayoutOrder = Frame.LayoutOrder
-		}, {
-			Icon = if Frame.icon then ReactModule.createElement(Icon, {
-				testId = "AssetCardSubtitleIcon",
-				LayoutOrder = 1,
-				name = Frame.icon,
-				size = IconSize.Small
-			}) else nil,
-			Text = if Frame.isLoading then ReactModule.createElement(Skeleton, {
-				testId = "AssetCardSubtitleSkeleton",
-				LayoutOrder = 2,
-				Size = UDim2.fromScale(0.7, 1),
-				radius = Radius.Small
-			}) else ReactModule.createElement(Text, {
-				tag = "fill auto-y text-body-medium text-align-x-left text-truncate-end content-default",
-				LayoutOrder = 2,
-				Text = Frame.text
-			})
+	return if Frame.isLoading or Frame.text ~= nil then ReactModule.createElement(View, {
+		testId = "AssetCardSubtitle",
+		tag = {
+			["row align-y-center gap-xsmall"] = true,
+			["size-full-500"] = Frame.isLoading,
+			["size-full-0 auto-y"] = not Frame.isLoading
+		},
+		LayoutOrder = Frame.LayoutOrder
+	}, {
+		Icon = if Frame.icon then ReactModule.createElement(Icon, {
+			testId = "AssetCardSubtitleIcon",
+			LayoutOrder = 1,
+			name = Frame.icon,
+			size = IconSize.Small
+		}) else nil,
+		Text = if Frame.isLoading then ReactModule.createElement(Skeleton, {
+			testId = "AssetCardSubtitleSkeleton",
+			LayoutOrder = 2,
+			Size = UDim2.fromScale(0.7, 1),
+			radius = Radius.Small
+		}) else ReactModule.createElement(Text, {
+			tag = "fill auto-y text-body-medium text-align-x-left text-truncate-end content-default",
+			LayoutOrder = 2,
+			Text = Frame.text
 		})
-	else
-		return nil
-	end
+	}) else nil
 end
 
 local function GameStat(Frame)
@@ -191,62 +184,50 @@ end
 
 local function GameStats(Frame: Frame)
 	-- upvalues: ReactModule (copy), SkeletonRow (copy), View (copy), GameStat (copy), IconName (copy)
-	if Frame.isLoading then
-		return ReactModule.createElement(SkeletonRow, {
-			heightTag = "size-full-400",
-			width = 0.4,
-			testId = "AssetCardGameStatsSkeleton",
-			LayoutOrder = Frame.LayoutOrder
-		})
-	elseif Frame.rating == nil and Frame.playerCount == nil then
-		return nil
-	else
-		return ReactModule.createElement(View, {
-			tag = "row align-y-center gap-medium size-full-0 auto-y",
-			testId = "AssetCardGameStats",
-			LayoutOrder = Frame.LayoutOrder
-		}, {
-			Rating = if Frame.rating then ReactModule.createElement(GameStat, {
-				LayoutOrder = 1,
-				icon = IconName.ThumbUp,
-				text = Frame.rating
-			}) else nil,
-			PlayerCount = if Frame.playerCount then ReactModule.createElement(GameStat, {
-				LayoutOrder = 2,
-				icon = IconName.PersonPlay,
-				text = Frame.playerCount
-			}) else nil
-		})
-	end
+	return if Frame.isLoading then ReactModule.createElement(SkeletonRow, {
+		heightTag = "size-full-400",
+		width = 0.4,
+		testId = "AssetCardGameStatsSkeleton",
+		LayoutOrder = Frame.LayoutOrder
+	}) elseif Frame.rating == nil and Frame.playerCount == nil then nil else ReactModule.createElement(View, {
+		tag = "row align-y-center gap-medium size-full-0 auto-y",
+		testId = "AssetCardGameStats",
+		LayoutOrder = Frame.LayoutOrder
+	}, {
+		Rating = if Frame.rating then ReactModule.createElement(GameStat, {
+			LayoutOrder = 1,
+			icon = IconName.ThumbUp,
+			text = Frame.rating
+		}) else nil,
+		PlayerCount = if Frame.playerCount then ReactModule.createElement(GameStat, {
+			LayoutOrder = 2,
+			icon = IconName.PersonPlay,
+			text = Frame.playerCount
+		}) else nil
+	})
 end
 
 local function ActionButton(Frame: Frame)
 	-- upvalues: ReactModule (copy), Button (copy), ButtonVariant (copy), InputSize (copy), IconButton (copy)
-	if Frame.label then
-		return ReactModule.createElement(Button, {
-			testId = "AssetCardAction",
-			text = Frame.label,
-			icon = Frame.icon,
-			variant = Frame.variant or ButtonVariant.Standard,
-			size = InputSize.Small,
-			onActivated = Frame.onActivated,
-			Selectable = Frame.isSelectable,
-			LayoutOrder = Frame.LayoutOrder
-		})
-	elseif Frame.icon == nil then
-		return nil
-	else
-		return ReactModule.createElement(IconButton, {
-			isCircular = true,
-			testId = "AssetCardAction",
-			icon = Frame.icon,
-			variant = ButtonVariant.Emphasis,
-			size = InputSize.Medium,
-			onActivated = Frame.onActivated,
-			Selectable = Frame.isSelectable,
-			LayoutOrder = Frame.LayoutOrder
-		})
-	end
+	return if Frame.label then ReactModule.createElement(Button, {
+		testId = "AssetCardAction",
+		text = Frame.label,
+		icon = Frame.icon,
+		variant = Frame.variant or ButtonVariant.Standard,
+		size = InputSize.Small,
+		onActivated = Frame.onActivated,
+		Selectable = Frame.isSelectable,
+		LayoutOrder = Frame.LayoutOrder
+	}) elseif Frame.icon == nil then nil else ReactModule.createElement(IconButton, {
+		isCircular = true,
+		testId = "AssetCardAction",
+		icon = Frame.icon,
+		variant = ButtonVariant.Emphasis,
+		size = InputSize.Medium,
+		onActivated = Frame.onActivated,
+		Selectable = Frame.isSelectable,
+		LayoutOrder = Frame.LayoutOrder
+	})
 end
 
 return ReactModule.memo(function(Frame)
@@ -261,7 +242,7 @@ return ReactModule.memo(function(Frame)
 	local IsStatusMatch1 = Frame.status == Status.Error
 	local IsSelectable = IsStatusMatch and Media1.isSelectable
 	local GroupCornerRadiiModule = GetGroupCornerRadiiModule(Frame.groupShape, Size500)
-	local Data = if Footer then {
+	local Config = if Footer then {
 		bottomLeft = 0,
 		bottomRight = 0,
 		topLeft = GroupCornerRadiiModule.topLeft,
@@ -290,7 +271,7 @@ return ReactModule.memo(function(Frame)
 			isDisabled = not IsStatusMatch,
 			isSelectable = IsSelectable,
 			width = UseScaledValueResult,
-			cornerRadii = Data,
+			cornerRadii = Config,
 			cursorRadius = _UDim,
 			mediaRef = if IsSelectable then Frame.mediaRef else nil
 		}),

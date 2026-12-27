@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -76,24 +73,6 @@ return function(p1)
 		end
 	end, { UseSignalStateResult })
 	local FFlagMomentsUseUploadPostAsync = FFlagMomentsCommentsCreatorControlModule and GetFFlagMomentsUseUploadPostAsyncFunction()
-	local UseCallbackResult = UseCallbackFunction(function()
-		-- upvalues: UseRefResult (copy), CreationFlowStoreModule (copy), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval), CryoModule (upval), MakeCreationEventFieldsModule (upval)
-		local Current = UseRefResult.current
-		CreationFlowStoreModule.updateDescription(if Current == nil then "" else Current.Text)
-		local SessionId = SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
-		FireAnalyticsEventModule(EventNames.EditingFlowDescriptionEdited, CryoModule.Dictionary.join(MakeCreationEventFieldsModule.makeToolFieldFromKind("description"), MakeCreationEventFieldsModule.makeCreationBaseFields(SessionId)))
-	end, { CreationFlowStoreModule.updateDescription })
-	local UseCallbackResult1 = UseCallbackFunction(function(p2)
-		local Text = p2.Text:gsub("[\r\n]+", " ")
-		local Length = utf8.len(Text)
-		
-		if Length ~= nil and Length >= 140 then
-			Text = string.sub(Text, 1, utf8.offset(Text, 141) - 1)
-		end
-		if Text ~= p2.Text then
-			p2.Text = Text
-		end
-	end, {})
 	
 	return ReactModule.createElement(View, {
 		tag = "align-x-center size-full-0 auto-y",
@@ -129,8 +108,23 @@ return function(p1)
 					TextWrapped = true,
 					TextXAlignment = Enum.TextXAlignment.Left,
 					TextYAlignment = Enum.TextYAlignment.Top,
-					[ReactModule.Change.Text] = UseCallbackResult1,
-					[ReactModule.Event.FocusLost] = UseCallbackResult
+					[ReactModule.Change.Text] = UseCallbackFunction(function(p2)
+						local Text = p2.Text:gsub("[\r\n]+", " ")
+						local Length = utf8.len(Text)
+						
+						if Length ~= nil and Length >= 140 then
+							Text = string.sub(Text, 1, utf8.offset(Text, 141) - 1)
+						end
+						if Text ~= p2.Text then
+							p2.Text = Text
+						end
+					end, {}),
+					[ReactModule.Event.FocusLost] = UseCallbackFunction(function()
+						-- upvalues: UseRefResult (copy), CreationFlowStoreModule (copy), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval), CryoModule (upval), MakeCreationEventFieldsModule (upval)
+						local Current = UseRefResult.current
+						CreationFlowStoreModule.updateDescription(if Current == nil then "" else Current.Text)
+						FireAnalyticsEventModule(EventNames.EditingFlowDescriptionEdited, CryoModule.Dictionary.join(MakeCreationEventFieldsModule.makeToolFieldFromKind("description"), MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)))))
+					end, { CreationFlowStoreModule.updateDescription })
 				})
 			}),
 			AllowComments = if FFlagMomentsUseUploadPostAsync then ReactModule.createElement(AllowCommentsToggle, { layoutOrder = 1 }) else nil,

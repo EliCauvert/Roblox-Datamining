@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local AvatarViewport = script:FindFirstAncestor("AvatarViewport")
+﻿local AvatarViewport = script:FindFirstAncestor("AvatarViewport")
 local ReactModule = require(AvatarViewport.Parent.React)
 local _ = require(AvatarViewport.Types)
 
-local function destroyLoadedModel(UseRefResult) --[[ Line: 25 | Recovered 2 calls inlined by the compiler ]]
-	local Current = UseRefResult.current
+local function _(p1)
+	local Current = p1.current
 	
 	if Current then
 		Current:Destroy()
-		UseRefResult.current = nil
+		p1.current = nil
 	end
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), destroyLoadedModel (copy)
+	-- upvalues: ReactModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(true)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
@@ -26,7 +23,7 @@ return function(p1)
 	UseRefResult2.current = p1.onModelReady
 	UseRefResult3.current = p1.onLoadFailed
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: p1 (copy), UseRefResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult1 (copy), UseRefResult3 (copy), UseRefResult2 (copy), destroyLoadedModel (upval)
+		-- upvalues: p1 (copy), UseRefResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult1 (copy), UseRefResult3 (copy), UseRefResult2 (copy)
 		local ModelSourceFunction = p1.modelSource
 		UseRefResult.current += 1
 		local Current = UseRefResult.current
@@ -36,7 +33,12 @@ return function(p1)
 		end
 		UseStateResult2_1(false)
 		UseStateResult2_2(nil)
-		destroyLoadedModel(UseRefResult1)
+		local Current1 = UseRefResult1.current
+		
+		if Current1 then
+			Current1:Destroy()
+			UseRefResult1.current = nil
+		end
 		task.spawn(function()
 			-- upvalues: UseRefResult (upval), Current (copy), ModelSourceFunction (copy), p2 (copy), UseStateResult2 (upval), UseRefResult3 (upval), p1 (upval), UseRefResult1 (upval), UseStateResult2_2 (upval), UseStateResult2_1 (upval), UseRefResult2 (upval)
 			local ModelSourceResult = ModelSourceFunction({
@@ -62,12 +64,14 @@ return function(p1)
 						if UseRefResult2.current then
 							UseRefResult2.current(ModelSourceResult)
 						end
+						return
 					else
 						ModelSourceResult.model:Destroy()
 						
 						if p2 then
 							UseStateResult2(false)
 						end
+						return
 					end
 				else
 					if p2 then
@@ -76,6 +80,7 @@ return function(p1)
 					if UseRefResult3.current then
 						UseRefResult3.current()
 					end
+					return
 				end
 			elseif ModelSourceResult and ModelSourceResult.model then
 				ModelSourceResult.model:Destroy()
@@ -83,15 +88,20 @@ return function(p1)
 		end)
 	end, { p1.modelSource, p1.worldModelRef })
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseResult (copy), UseRefResult (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult1 (copy), destroyLoadedModel (upval)
+		-- upvalues: UseResult (copy), UseRefResult (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult1 (copy)
 		UseResult(true)
 		
 		return function()
-			-- upvalues: UseRefResult (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), UseRefResult1 (upval), destroyLoadedModel (upval)
+			-- upvalues: UseRefResult (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval), UseRefResult1 (upval)
 			UseRefResult.current += 1
 			UseStateResult2_1(false)
 			UseStateResult2_2(nil)
-			destroyLoadedModel(UseRefResult1)
+			local Current = UseRefResult1.current
+			
+			if Current then
+				Current:Destroy()
+				UseRefResult1.current = nil
+			end
 		end
 	end, { UseResult })
 	

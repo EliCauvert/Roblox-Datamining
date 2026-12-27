@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 68.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local _ = game:GetService("Players")
@@ -32,7 +29,6 @@ local SelectionCursorProvider = UIBloxModule.App.SelectionImage.SelectionCursorP
 local BuildExperienceModule = require(CorePackages.Workspace.Packages.BuildExperience)
 local BuildModeLaunchModule = require(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.BuildModeLaunch)
 local SongbirdModule = require(CorePackages.Workspace.Packages.Songbird)
-local Traversal = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).Traversal
 local CoreGuiCommonModule = require(CorePackages.Workspace.Packages.CoreGuiCommon)
 local Stores = CoreGuiCommonModule.Stores
 local WithLocalizationFunction = require(CorePackages.Workspace.Packages.Localization).withLocalization
@@ -66,7 +62,7 @@ local FIntAddUILessModeVariant = SharedFlagsModule.FIntAddUILessModeVariant
 local UILessTooltipDuration = game:DefineFastInt("UILessTooltipDuration", 10)
 local FFlagTopBarSignalizeMenuOpen = CoreGuiCommonModule.Flags.FFlagTopBarSignalizeMenuOpen
 local FFlagTopBarSignalizeScreenSize = CoreGuiCommonModule.Flags.FFlagTopBarSignalizeScreenSize
-local FFlagAddTraversalBackButton = Traversal.Flags.FFlagAddTraversalBackButton
+local FFlagAddTraversalBackButton = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).Traversal.Flags.FFlagAddTraversalBackButton
 local UseNewHeadsetDisconnectDialog = game:DefineFastFlag("UseNewHeadsetDisconnectDialog", false)
 local InExperienceShopModule = require(CorePackages.Workspace.Packages.InExperienceShop)
 local FFlagEnableInExperienceShop = SharedFlagsModule.FFlagEnableInExperienceShop
@@ -152,11 +148,11 @@ local VoiceStateContextModule = require(RobloxGui.Modules.VoiceChat.VoiceStateCo
 local EnabledResult1 = EnabledFunction()
 local VRBottomUnibarModule = if IsInExperienceUIVREnabled and EnabledFunction() then require(script.Parent.VRBottomUnibar) else require(RobloxGui.Modules.VR.VRBottomBar.VRBottomBar)
 
-local function selectMenuOpen(p1)
+local function _(p1)
 	return p1.displayOptions.menuOpen or p1.displayOptions.inspectMenuOpen
 end
 
-local function canShowAssistantBuild(): boolean --[[ Line: 216 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(): boolean
 	-- upvalues: BuildModeLaunchModule (copy), VRService (copy)
 	return BuildModeLaunchModule:hasBuildMode() and not VRService.VREnabled
 end
@@ -173,12 +169,8 @@ TopBarApp.validateProps = TModule.strictInterface({
 
 function TopBarApp.init(p1)
 	-- upvalues: RoactModule (copy), SignalsModule (copy), DisplayModule (copy), FFlagAddUILessMode (copy), Stores (copy), FIntAddUILessModeVariant (copy), TweenService (copy), LocalStoreModule (ref), ConstantsModule1 (ref), UILessTooltipDuration (copy), SettingsHubModule (copy), ConstantsModule (copy), ContextActionService (copy), FFlagTopBarSignalizeMenuOpen (copy), SettingsShowSignal (copy), FFlagTopBarSignalizeKeepOutAreas (copy), CoreGuiCommonModule (copy), FFlagExperienceAgeRatingBadge (copy), IsSpatialFunction (copy), ReactModule (copy), ExperienceAgeRatingPolicyModule (copy), FFlagEnableFreeTrialTopBarChip (copy), GamepadConnectorModule (ref), EnabledFunction (copy), Chrome (copy), FFlagEnableConsoleExpControls (copy), FFlagEnableInExperienceShop1 (copy), EnabledResult (copy), InExperienceShopModule (copy), FFlagCenterInExperienceShopWindow (copy), TextChatService (copy), FFlagShowSwitchServerButton1 (copy), GetSwitchServerStoreFunction (copy)
-	local Binding, Binding2 = RoactModule.createBinding(UDim2.new())
-	p1.unibarRightSidePosition = Binding
-	p1.setUnibarRightSidePosition = Binding2
-	local Binding1, Binding2_1 = RoactModule.createBinding(false)
-	p1.closeButtonState = Binding1
-	p1.setCloseButtonState = Binding2_1
+	p1.unibarRightSidePosition, p1.setUnibarRightSidePosition = RoactModule.createBinding(UDim2.new())
+	p1.closeButtonState, p1.setCloseButtonState = RoactModule.createBinding(false)
 	p1.disposeUiScaleEffect = SignalsModule.createEffect(function(p2)
 		-- upvalues: DisplayModule (upval), p1 (copy)
 		p1:setState({
@@ -190,12 +182,8 @@ function TopBarApp.init(p1)
 		p1.uiLessStore = Stores.GetUILessStore(false)
 		
 		if FIntAddUILessModeVariant ~= 0 then
-			local Binding3, Binding2_2 = RoactModule.createBinding(false)
-			p1.uiLessTooltipVisible = Binding3
-			p1.setUILessTooltipVisible = Binding2_2
-			local Binding4, Binding2_3 = RoactModule.createBinding(0)
-			p1.uiLessTooltipTransparency = Binding4
-			p1.setUILessTooltipTransparency = Binding2_3
+			p1.uiLessTooltipVisible, p1.setUILessTooltipVisible = RoactModule.createBinding(false)
+			p1.uiLessTooltipTransparency, p1.setUILessTooltipTransparency = RoactModule.createBinding(0)
 			
 			function p1.fadeOutUILessTooltip()
 				-- upvalues: p1 (copy), TweenService (upval)
@@ -227,17 +215,17 @@ function TopBarApp.init(p1)
 			end
 			
 			if p1.uiLessStore.getUILessModeEnabled(false) then
-				local IsMaxNumUniversesShownAbove = true
+				local IsMAXNUMUNIVERSESSHOWNAbove = true
 				
 				if LocalStoreModule then
 					local NumExperiencesUserSeenUILessTooltipKey2 = LocalStoreModule.loadForLocalPlayer("NumExperiencesUserSeenUILessTooltipKey2") or 0
-					IsMaxNumUniversesShownAbove = NumExperiencesUserSeenUILessTooltipKey2 < ConstantsModule1.MAX_NUM_UNIVERSES_SHOWN
+					IsMAXNUMUNIVERSESSHOWNAbove = NumExperiencesUserSeenUILessTooltipKey2 < ConstantsModule1.MAX_NUM_UNIVERSES_SHOWN
 					
-					if IsMaxNumUniversesShownAbove then
+					if IsMAXNUMUNIVERSESSHOWNAbove then
 						LocalStoreModule.storeForLocalPlayer("NumExperiencesUserSeenUILessTooltipKey2", NumExperiencesUserSeenUILessTooltipKey2 + 1)
 					end
 				end
-				if IsMaxNumUniversesShownAbove then
+				if IsMAXNUMUNIVERSESSHOWNAbove then
 					p1.setUILessTooltipVisible(true)
 					p1.uiLessTooltipTimer = task.delay(UILessTooltipDuration, function()
 						-- upvalues: p1 (copy)
@@ -273,6 +261,8 @@ function TopBarApp.init(p1)
 						end
 						p1.cleanupUILessTooltip()
 						p1.setUILessTooltipVisible(false)
+						
+						return
 					end
 				else
 					SettingsHubModule:PopMenu(false, true, ConstantsModule.AnalyticsMenuOpenTypes.Keyboard)
@@ -281,12 +271,8 @@ function TopBarApp.init(p1)
 		end
 	end
 	if FFlagTopBarSignalizeMenuOpen then
-		local Binding5, Binding2_4 = RoactModule.createBinding(false)
-		p1.tiltMenuOpen = Binding5
-		p1.setTiltMenuOpen = Binding2_4
-		local Binding6, Binding2_5 = RoactModule.createBinding(false)
-		p1.inspectMenuOpen = Binding6
-		p1.setInspectMenuOpen = Binding2_5
+		p1.tiltMenuOpen, p1.setTiltMenuOpen = RoactModule.createBinding(false)
+		p1.inspectMenuOpen, p1.setInspectMenuOpen = RoactModule.createBinding(false)
 		p1.inspectMenuDisposeEffect = SignalsModule.createEffect(function(p2)
 			-- upvalues: Stores (upval), p1 (copy)
 			p1.setInspectMenuOpen((Stores.GetInspectAndBuyStore(p2).getInspectAndBuyOpen(p2)))
@@ -301,12 +287,8 @@ function TopBarApp.init(p1)
 	end
 	if FFlagExperienceAgeRatingBadge then
 		p1:setState({ ageRatingSpatial = IsSpatialFunction() })
-		local Binding7, Binding2_6 = ReactModule.createBinding(true)
-		p1.ageRatingControlsVisible = Binding7
-		p1.setAgeRatingControlsVisible = Binding2_6
-		local Binding8, Binding2_7 = ReactModule.createBinding(0)
-		p1.ageRatingControlsWidth = Binding8
-		p1.setAgeRatingControlsWidth = Binding2_7
+		p1.ageRatingControlsVisible, p1.setAgeRatingControlsVisible = ReactModule.createBinding(true)
+		p1.ageRatingControlsWidth, p1.setAgeRatingControlsWidth = ReactModule.createBinding(0)
 		
 		function p1.onAgeRatingControlsSizeChanged(Frame)
 			-- upvalues: p1 (copy)
@@ -325,14 +307,8 @@ function TopBarApp.init(p1)
 		end
 	end
 	if FFlagEnableFreeTrialTopBarChip then
-		local NoGamepadConnectorModule = not GamepadConnectorModule or GamepadConnectorModule:getShowTopBar():get()
-		local Binding9, Binding2_8 = ReactModule.createBinding(NoGamepadConnectorModule)
-		p1.freeTrialShowTopBar = Binding9
-		p1.setFreeTrialShowTopBar = Binding2_8
-		local NoFFlagAddUILessMode = not FFlagAddUILessMode or FIntAddUILessModeVariant == 0 or not p1.uiLessStore or not p1.uiLessStore.getUILessModeEnabled(false) or p1.uiLessStore.getUIVisible(false)
-		local Binding10, Binding2_9 = ReactModule.createBinding(NoFFlagAddUILessMode)
-		p1.freeTrialUiVisible = Binding10
-		p1.setFreeTrialUiVisible = Binding2_9
+		p1.freeTrialShowTopBar, p1.setFreeTrialShowTopBar = ReactModule.createBinding(not GamepadConnectorModule or GamepadConnectorModule:getShowTopBar():get())
+		p1.freeTrialUiVisible, p1.setFreeTrialUiVisible = ReactModule.createBinding(not FFlagAddUILessMode or FIntAddUILessModeVariant == 0 or not p1.uiLessStore or not p1.uiLessStore.getUILessModeEnabled(false) or p1.uiLessStore.getUIVisible(false))
 	end
 	function p1:onCloseBtnStateChange(p2)
 		-- upvalues: p1 (copy)
@@ -361,6 +337,8 @@ function TopBarApp.init(p1)
 						shopGlobalIconEnabled = ShopGlobalIconStore.getEnabled(p2),
 						shopGlobalStatusIndicatorEnabled = ShopGlobalIconStore.getStatusIndicatorEnabled(p2)
 					})
+					
+					return
 				end
 			end)
 			
@@ -368,6 +346,8 @@ function TopBarApp.init(p1)
 				-- upvalues: FFlagCenterInExperienceShopWindow (upval), Chrome (upval), ServiceModule (copy), ConstantsModule1 (upval)
 				if FFlagCenterInExperienceShopWindow then
 					require(Chrome.Integrations.InExperienceShop.ShopWindowLayout).toggleInExperienceShopWindow()
+					
+					return
 				else
 					ServiceModule:toggleWindow(ConstantsModule1.IN_EXPERIENCE_SHOP_ID)
 				end
@@ -437,6 +417,8 @@ function TopBarApp.didMount(p1)
 				-- upvalues: p1 (copy)
 				if p1.uiLessStore.getUILessModeEnabled(p2) then
 					p1.setFreeTrialUiVisible(p1.uiLessStore.getUIVisible(p2))
+					
+					return
 				else
 					p1.setFreeTrialUiVisible(true)
 				end
@@ -466,6 +448,8 @@ function TopBarApp.didMount(p1)
 				-- upvalues: IsSpatialFunction (upval), p1 (copy)
 				if IsSpatialFunction() then
 					p1.GamepadConnector:disconnectFromTopbar()
+					
+					return
 				else
 					p1.GamepadConnector:connectToTopbar()
 				end
@@ -596,39 +580,33 @@ end
 
 function TopBarApp.renderUnibarFrame(p1, p2, IsEligible)
 	-- upvalues: IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), FFlagEnableConsoleExpControls (copy), FFlagExperienceAgeRatingBadge (copy), ReactModule (copy), MenuIconContextModule (copy), UnibarModule (ref), FFlagAddTraversalBackButton (copy), FFlagTopBarSignalizeKeepOutAreas (copy), EnabledResult (copy), RoactModule (copy)
-	if IsInExperienceUIVREnabled and IsSpatialFunction() then
-		return nil
-	elseif FFlagEnableConsoleExpControls or FFlagExperienceAgeRatingBadge then
-		return ReactModule.createElement(MenuIconContextModule.Provider, {
-			value = {
-				menuIconRef = p1.menuIconRef,
-				replacesAgeRating = IsEligible
-			}
-		}, {
-			ReactModule.createElement(UnibarModule, {
-				layoutOrder = 1,
-				onAreaChanged = if FFlagExperienceAgeRatingBadge and not FFlagAddTraversalBackButton then p1.onAgeRatingUnibarAreaChanged elseif FFlagTopBarSignalizeKeepOutAreas then p1.keepOutAreasStore.setKeepOutArea else p1.props.setKeepOutArea,
-				onMinWidthChanged = if EnabledResult then nil else function(XOffset)
-					-- upvalues: p1 (copy)
-					p1.setUnibarRightSidePosition(UDim2.new(0, XOffset, 0, 0))
-				end,
-				menuRef = if p2 then p1.unibarMenuRef else nil
-			})
-		})
-	else
-		return RoactModule.createElement(UnibarModule, {
+	return if IsInExperienceUIVREnabled and IsSpatialFunction() then nil elseif FFlagEnableConsoleExpControls or FFlagExperienceAgeRatingBadge then ReactModule.createElement(MenuIconContextModule.Provider, {
+		value = {
+			menuIconRef = p1.menuIconRef,
+			replacesAgeRating = IsEligible
+		}
+	}, {
+		ReactModule.createElement(UnibarModule, {
 			layoutOrder = 1,
-			onAreaChanged = if FFlagTopBarSignalizeKeepOutAreas then p1.keepOutAreasStore.setKeepOutArea else p1.props.setKeepOutArea,
+			onAreaChanged = if FFlagExperienceAgeRatingBadge and not FFlagAddTraversalBackButton then p1.onAgeRatingUnibarAreaChanged elseif FFlagTopBarSignalizeKeepOutAreas then p1.keepOutAreasStore.setKeepOutArea else p1.props.setKeepOutArea,
 			onMinWidthChanged = if EnabledResult then nil else function(XOffset)
 				-- upvalues: p1 (copy)
 				p1.setUnibarRightSidePosition(UDim2.new(0, XOffset, 0, 0))
-			end
+			end,
+			menuRef = if p2 then p1.unibarMenuRef else nil
 		})
-	end
+	}) else RoactModule.createElement(UnibarModule, {
+		layoutOrder = 1,
+		onAreaChanged = if FFlagTopBarSignalizeKeepOutAreas then p1.keepOutAreasStore.setKeepOutArea else p1.props.setKeepOutArea,
+		onMinWidthChanged = if EnabledResult then nil else function(XOffset)
+			-- upvalues: p1 (copy)
+			p1.setUnibarRightSidePosition(UDim2.new(0, XOffset, 0, 0))
+		end
+	})
 end
 
 function TopBarApp.renderWithStyle(p1, p2)
-	-- upvalues: EnabledFunction (copy), ExperienceAgeRatingPolicyModule (copy), FFlagExperienceAgeRatingBadge (copy), IsSpatialFunction (copy), ConstantsModule2 (copy), EnabledResult (copy), FFlagEnableInExperienceShop1 (copy), FFlagAppNavMyStatsTab (copy), BuildModeLaunchModule (copy), VRService (copy), ConstantsModule1 (ref), FFlagTopBarSignalizeMenuOpen (copy), TenFootInterfaceModule (copy), RoactModule (copy), FFlagEnableFreeTrialTopBarChip (copy), VoiceStateContextModule (copy), VRBottomUnibarModule (copy), Default (copy), IsInExperienceUIVREnabled (copy), MenuIconModule (copy), FFlagEnableConsoleExpControls (copy), FFlagTopBarSignalizeKeepOutAreas (copy), SelectionCursorProvider (copy), FFlagEnablePlaytestModeUnibar (copy), PlaytestModeThemeProviderModule (copy), ReactModule (copy), View (copy), ExperienceAgeRatingBadgeModule (copy), FFlagTopBarSignalizeScreenSize (copy), ConnectionModule (copy), PlaytestModeTooltipModule (copy), FFlagEnableTeamTestLua (copy), UnpublishedPlaytestModeTooltip (copy), FFlagEnableUISelector (copy), CoreGuiCommonModule (copy), GamepadMenuModule (ref), FFlagAddMenuNavigationToggleDialog (ref), MenuNavigationToggleDialogModule (ref), FFlagGamepadNavigationDialogABTestModule (copy), GamepadNavigationDialogModule (copy), FFlagShowSwitchServerButton1 (copy), SwitchServerConfirmation (copy), UseNewHeadsetDisconnectDialog (copy), HeadsetDisconnectDialog (copy), HeadsetMenuModule (copy), KeepOutAreasHandlerModule (ref), HurtOverlayModule (copy), IsSideSheetEnabledModule (copy), IsNewTiltIconEnabledModule (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), WithLocalizationFunction (copy), UnibarModule (ref), IsNewInGameMenuEnabledModule (copy), Interactable (copy), RobloxGui (copy), ControlState (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), CloseIngame (copy), ImageSetButton (copy), SongbirdModule (copy), JoinVoiceBinderModule (ref), GetFFlagEnableCrossExpVoiceFunction (copy), PartyMicBinderModule (copy), AnalyticsModule (ref), FFlagAddTraversalBackButton (copy), TraversalBackButtonModule (copy), ShopIconModule (ref), FFlagEnableRestyleTopBarModule (copy), FFlagUseUIOverlayForCloudPlay (copy), RestyleTimerModule (copy), FFlagExperienceAgeRatingBadge (copy), EnabledResult1 (copy), HealthBarModule (copy), BuildPillMenuPortalHost (copy), ShopGlobalIcon (copy), FFlagExperienceShopNewIconography (copy), Callback (ref), FreeTrialChipHostModule (copy), FFlagResponsiveUnitsDeprecateTenFoot (copy), ChatIconModule (copy), MoreMenuModule (copy), canShowAssistantBuild (copy)
+	-- upvalues: EnabledFunction (copy), ExperienceAgeRatingPolicyModule (copy), FFlagExperienceAgeRatingBadge (copy), IsSpatialFunction (copy), ConstantsModule2 (copy), EnabledResult (copy), FFlagEnableInExperienceShop1 (copy), FFlagAppNavMyStatsTab (copy), BuildModeLaunchModule (copy), VRService (copy), ConstantsModule1 (ref), FFlagTopBarSignalizeMenuOpen (copy), TenFootInterfaceModule (copy), RoactModule (copy), FFlagEnableFreeTrialTopBarChip (copy), VoiceStateContextModule (copy), VRBottomUnibarModule (copy), Default (copy), IsInExperienceUIVREnabled (copy), MenuIconModule (copy), FFlagEnableConsoleExpControls (copy), FFlagTopBarSignalizeKeepOutAreas (copy), SelectionCursorProvider (copy), FFlagEnablePlaytestModeUnibar (copy), PlaytestModeThemeProviderModule (copy), ReactModule (copy), View (copy), ExperienceAgeRatingBadgeModule (copy), FFlagTopBarSignalizeScreenSize (copy), ConnectionModule (copy), PlaytestModeTooltipModule (copy), FFlagEnableTeamTestLua (copy), UnpublishedPlaytestModeTooltip (copy), FFlagEnableUISelector (copy), CoreGuiCommonModule (copy), GamepadMenuModule (ref), FFlagAddMenuNavigationToggleDialog (ref), MenuNavigationToggleDialogModule (ref), FFlagGamepadNavigationDialogABTestModule (copy), GamepadNavigationDialogModule (copy), FFlagShowSwitchServerButton1 (copy), SwitchServerConfirmation (copy), UseNewHeadsetDisconnectDialog (copy), HeadsetDisconnectDialog (copy), HeadsetMenuModule (copy), KeepOutAreasHandlerModule (ref), HurtOverlayModule (copy), IsSideSheetEnabledModule (copy), IsNewTiltIconEnabledModule (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), WithLocalizationFunction (copy), UnibarModule (ref), IsNewInGameMenuEnabledModule (copy), Interactable (copy), RobloxGui (copy), ControlState (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), CloseIngame (copy), ImageSetButton (copy), SongbirdModule (copy), JoinVoiceBinderModule (ref), GetFFlagEnableCrossExpVoiceFunction (copy), PartyMicBinderModule (copy), AnalyticsModule (ref), FFlagAddTraversalBackButton (copy), TraversalBackButtonModule (copy), ShopIconModule (ref), FFlagEnableRestyleTopBarModule (copy), FFlagUseUIOverlayForCloudPlay (copy), RestyleTimerModule (copy), FFlagExperienceAgeRatingBadge (copy), EnabledResult1 (copy), HealthBarModule (copy), BuildPillMenuPortalHost (copy), ShopGlobalIcon (copy), FFlagExperienceShopNewIconography (copy), Callback (ref), FreeTrialChipHostModule (copy), FFlagResponsiveUnitsDeprecateTenFoot (copy), ChatIconModule (copy), MoreMenuModule (copy)
 	local EnabledResult2 = EnabledFunction()
 	local Right = if p1.state.unibarAlignment == nil then Enum.HorizontalAlignment.Right else p1.state.unibarAlignment
 	local IsEligible = ExperienceAgeRatingPolicyModule.isEligible(p1.props.showGameAgeRating, EnabledResult2, Right == Enum.HorizontalAlignment.Left, if FFlagExperienceAgeRatingBadge then p1.state.ageRatingSpatial else IsSpatialFunction())
@@ -636,7 +614,7 @@ function TopBarApp.renderWithStyle(p1, p2)
 	local ScaledTopBarHeight = ConstantsModule2.TopBarHeight * p1.state.UiScale
 	local ScaledTopBarTopMargin = ConstantsModule2.TopBarTopMargin * p1.state.UiScale
 	local ScaledTopBarPadding = ConstantsModule2.TopBarPadding * p1.state.UiScale
-	local ScaledTopBarPadding1 = if IsEligible and not EnabledResult then if FFlagEnableInExperienceShop1 and p1.state.shopGlobalIconEnabled then 0 else ScaledTopBarPadding elseif FFlagAppNavMyStatsTab and canShowAssistantBuild() then ScaledScreenSideOffset elseif EnabledResult then ScaledTopBarPadding elseif FFlagEnableInExperienceShop1 and p1.state.shopGlobalIconEnabled then 2 * ConstantsModule1.UNIBAR_END_PADDING * p1.state.UiScale else ScaledTopBarPadding
+	local ScaledTopBarPadding1 = if IsEligible and not EnabledResult then if FFlagEnableInExperienceShop1 and p1.state.shopGlobalIconEnabled then 0 else ScaledTopBarPadding elseif FFlagAppNavMyStatsTab and (BuildModeLaunchModule:hasBuildMode() and not VRService.VREnabled) then ScaledScreenSideOffset elseif EnabledResult then ScaledTopBarPadding elseif FFlagEnableInExperienceShop1 and p1.state.shopGlobalIconEnabled then 2 * ConstantsModule1.UNIBAR_END_PADDING * p1.state.UiScale else ScaledTopBarPadding
 	local ScaledLegacyCloseMenuIconSize = ConstantsModule2.LegacyCloseMenuIconSize * p1.state.UiScale
 	local ScaledPaddingTop = ConstantsModule2.UnibarFrame.PaddingTop * p1.state.UiScale
 	local ScaledPaddingBottom = ConstantsModule2.UnibarFrame.PaddingBottom * p1.state.UiScale
@@ -849,16 +827,12 @@ function TopBarApp.renderWithStyle(p1, p2)
 					end),
 					BackgroundColor3 = p1.closeButtonState:map(function(Hover)
 						-- upvalues: ControlState (upval), p2 (copy)
-						if Hover == ControlState.Pressed then
-							return p2.Theme.BackgroundOnPress.Color
-						elseif Hover == ControlState.Hover then
-							return p2.Theme.BackgroundOnHover.Color
-						else
-							return Color3.new(1, 1, 1)
-						end
+						return if Hover == ControlState.Pressed then p2.Theme.BackgroundOnPress.Color elseif Hover == ControlState.Hover then p2.Theme.BackgroundOnHover.Color else Color3.new(1, 1, 1)
 					end),
 					Size = UDim2.fromScale(1, 1)
-				}, { UICorner = nil }) or nil
+				}, {
+					UICorner = EnabledResult2 and RoactModule.createElement("UICorner", { CornerRadius = UDim.new(1, 0) }) or nil
+				}) or nil
 			}) or nil,
 			CloseMenuButton = if UnibarModule then nil else (if FFlagCoreUiMigrateUIBloxToFoundation then RoactModule.createElement(Image, {
 				Visible = not TenFootInterfaceModule:IsEnabled(),
@@ -934,7 +908,7 @@ function TopBarApp.renderWithStyle(p1, p2)
 			})),
 			Unibar = if FFlagAddTraversalBackButton then nil else p1:renderUnibarFrame(EnabledResult2, IsEligible),
 			HealthBar = if EnabledResult1 then RoactModule.createElement(HealthBarModule, {}) else nil,
-			AssistantBuildPillMenu = if FFlagAppNavMyStatsTab and canShowAssistantBuild() then ReactModule.createElement(BuildPillMenuPortalHost, {
+			AssistantBuildPillMenu = if FFlagAppNavMyStatsTab and (BuildModeLaunchModule:hasBuildMode() and not VRService.VREnabled) then ReactModule.createElement(BuildPillMenuPortalHost, {
 				position = UDim2.new(1, 0, 0, 0),
 				anchorPoint = Vector2.new(1, 0)
 			}) else nil,
@@ -1105,10 +1079,6 @@ local function mapStateToProps(p1)
 	}
 end
 
-local v1 = UniversalAppPolicyModule.UniversalAppPolicy.connect(function(p1, _)
-	return { showGameAgeRating = p1.getShowGameAgeRating() }
-end)(TopBarApp)
-
 return RoactRoduxModule.UNSTABLE_connect2(if FFlagTopBarSignalizeMenuOpen then nil else mapStateToProps, function(Callback)
 	-- upvalues: FFlagTopBarSignalizeScreenSize (copy), SetScreenSizeModule (copy), FFlagTopBarSignalizeKeepOutAreas (copy), SetKeepOutAreaModule (copy), RemoveKeepOutAreaModule (copy)
 	return {
@@ -1125,4 +1095,6 @@ return RoactRoduxModule.UNSTABLE_connect2(if FFlagTopBarSignalizeMenuOpen then n
 			return Callback(RemoveKeepOutAreaModule(p1))
 		end
 	}
-end)(v1)
+end)((UniversalAppPolicyModule.UniversalAppPolicy.connect(function(p1, _)
+	return { showGameAgeRating = p1.getShowGameAgeRating() }
+end)(TopBarApp)))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
@@ -45,7 +42,7 @@ return function(p1, _, p2, _)
 		
 		return
 	end
-	local Data = {
+	local config = {
 		name = AppPage.ProfilePlatform,
 		detail = ProfileId,
 		extraProps = {
@@ -55,8 +52,10 @@ return function(p1, _, p2, _)
 	}
 	
 	if FFlagSignalsNavP3Dispatch then
-		NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+		NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+		
+		return
 	else
-		p2.dependencies.dispatch(NavigateDownFunction(Data))
+		p2.dependencies.dispatch(NavigateDownFunction(config))
 	end
 end

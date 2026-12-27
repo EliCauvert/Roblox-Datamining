@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local IsSubjectToDesktopPoliciesFunction = require(script.Parent.Parent.SharedFlags).isSubjectToDesktopPolicies
+﻿local IsSubjectToDesktopPoliciesFunction = require(script.Parent.Parent.SharedFlags).isSubjectToDesktopPolicies
 
 return function(p1)
 	-- upvalues: IsSubjectToDesktopPoliciesFunction (copy)

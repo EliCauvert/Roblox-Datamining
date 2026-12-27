@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -23,10 +20,10 @@ local function _()
 end
 
 local ProfileJoinUserActionsProcessDelaySec = game:DefineFastInt("ProfileJoinUserActionsProcessDelaySec", 0)
-local List = {
+local list = {
 	{ component = "Actions", excludeContextualActions = true }
 }
-local List1 = {
+local list1 = {
 	{
 		component = "Actions",
 		excludeContextualActions = true,
@@ -34,7 +31,7 @@ local List1 = {
 		supportedActions = require(DataHydration.Profile.UserListSupportedActions)
 	}
 }
-local List2 = {
+local list2 = {
 	{
 		component = "JoinUserActions",
 		supportedActions = if FFlagGameJoinCardSupportedActions then require(DataHydration.Profile.JoinUserActionsSupportedActions) else nil
@@ -42,10 +39,10 @@ local List2 = {
 }
 
 return function(p1)
-	-- upvalues: CreateDataCacheModule (copy), FFlagJoinabilityCTARefactor (copy), FFlagUserListActionsV2 (copy), List1 (copy), List (copy), CryoModule (copy), RequestsModule (copy), FFlagProfileCTAHydratePresenceFromMetadataModule (copy), HydratePresenceFromProfileMetadataModule (copy), CreateDataResolverModule (copy), ProfileJoinUserActionsProcessDelaySec (copy), NewResult (copy), List2 (copy), DataHydration (copy), PromiseModule (copy)
+	-- upvalues: CreateDataCacheModule (copy), FFlagJoinabilityCTARefactor (copy), FFlagUserListActionsV2 (copy), list1 (copy), list (copy), CryoModule (copy), RequestsModule (copy), FFlagProfileCTAHydratePresenceFromMetadataModule (copy), HydratePresenceFromProfileMetadataModule (copy), CreateDataResolverModule (copy), ProfileJoinUserActionsProcessDelaySec (copy), NewResult (copy), list2 (copy), DataHydration (copy), PromiseModule (copy)
 	local DataCacheModule = CreateDataCacheModule()
 	local DataCacheModule1 = if FFlagJoinabilityCTARefactor then CreateDataCacheModule() else nil
-	local Components = if FFlagJoinabilityCTARefactor and p1 and p1.components then p1.components elseif FFlagUserListActionsV2 then List1 else List
+	local Components = if FFlagJoinabilityCTARefactor and p1 and p1.components then p1.components elseif FFlagUserListActionsV2 then list1 else list
 	local Component = if FFlagJoinabilityCTARefactor and Components[1] then Components[1].component else "Actions"
 	
 	local function fetchComponent(p2, Components, Component, p3)
@@ -57,8 +54,8 @@ return function(p1)
 			local Components = {}
 			
 			if Result.responseBody and Result.responseBody.profiles then
-				for _, Value in KeysResult do
-					local Text = tostring(Value)
+				for _, value in KeysResult do
+					local Text = tostring(value)
 					local Profile = Result.responseBody.profiles[Text]
 					Components[Text] = Profile and Profile.components and Profile.components[Component] or {}
 					
@@ -76,28 +73,28 @@ return function(p1)
 		cache = DataCacheModule,
 		queueProcessDelaySec = game:GetFastInt("ProfileCTAStoreProcessDelaySec"),
 		fetchFn = function(p4)
-			-- upvalues: FFlagJoinabilityCTARefactor (upval), fetchComponent (copy), Components (copy), Component (copy), CryoModule (upval), RequestsModule (upval), FFlagUserListActionsV2 (upval), List1 (upval), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), HydratePresenceFromProfileMetadataModule (upval)
+			-- upvalues: FFlagJoinabilityCTARefactor (upval), fetchComponent (copy), Components (copy), Component (copy), CryoModule (upval), RequestsModule (upval), FFlagUserListActionsV2 (upval), list1 (upval), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), HydratePresenceFromProfileMetadataModule (upval)
 			if FFlagJoinabilityCTARefactor then
 				return fetchComponent(p4, Components, Component, true)
 			else
 				local KeysResult = CryoModule.Dictionary.keys(p4)
 				
-				return RequestsModule.GetUserProfileCTA(KeysResult, if FFlagUserListActionsV2 then List1 else nil):andThen(function(Result)
+				return RequestsModule.GetUserProfileCTA(KeysResult, if FFlagUserListActionsV2 then list1 else nil):andThen(function(Result)
 					-- upvalues: KeysResult (copy), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), HydratePresenceFromProfileMetadataModule (upval)
-					local T = {}
+					local t = {}
 					
 					if Result.responseBody and Result.responseBody.profiles then
-						for _, Value in KeysResult do
-							local Text = tostring(Value)
+						for _, value in KeysResult do
+							local Text = tostring(value)
 							local Profile = Result.responseBody.profiles[Text]
-							T[Text] = Profile and Profile.components and Profile.components.Actions or {}
+							t[Text] = Profile and Profile.components and Profile.components.Actions or {}
 							
 							if FFlagProfileCTAHydratePresenceFromMetadataModule then
 								HydratePresenceFromProfileMetadataModule(Text, Profile and Profile.metadata)
 							end
 						end
 					end
-					return T
+					return t
 				end):catch(function(_)
 					return {}
 				end)
@@ -114,30 +111,29 @@ return function(p1)
 			NewResult:warning(`Failed to fetch JoinUserActions: {tostring(p5)}`)
 		end,
 		fetchFn = function(p5)
-			-- upvalues: List2 (upval), CryoModule (upval), RequestsModule (upval), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), HydratePresenceFromProfileMetadataModule (upval), DataHydration (upval), PromiseModule (upval)
-			local Component = List2[1].component
+			-- upvalues: list2 (upval), CryoModule (upval), RequestsModule (upval), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), HydratePresenceFromProfileMetadataModule (upval), DataHydration (upval), PromiseModule (upval)
+			local Component = list2[1].component
 			local KeysResult = CryoModule.Dictionary.keys(p5)
-			local Enabled = true
-			local Promise = RequestsModule.GetUserProfileCTA(KeysResult, List2):andThen(function(Result)
-				-- upvalues: KeysResult (copy), Component (copy), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), Enabled (copy), HydratePresenceFromProfileMetadataModule (upval)
+			local v1 = true
+			local JoinUserActionsTelemetryModule = require(DataHydration.Profile.JoinUserActionsTelemetry)
+			
+			return RequestsModule.GetUserProfileCTA(KeysResult, list2):andThen(function(Result)
+				-- upvalues: KeysResult (copy), Component (copy), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), v1 (copy), HydratePresenceFromProfileMetadataModule (upval)
 				local Components = {}
 				
 				if Result.responseBody and Result.responseBody.profiles then
-					for _, Value in KeysResult do
-						local Text = tostring(Value)
+					for _, value in KeysResult do
+						local Text = tostring(value)
 						local Profile = Result.responseBody.profiles[Text]
 						Components[Text] = Profile and Profile.components and Profile.components[Component] or {}
 						
-						if FFlagProfileCTAHydratePresenceFromMetadataModule and Enabled then
+						if FFlagProfileCTAHydratePresenceFromMetadataModule and v1 then
 							HydratePresenceFromProfileMetadataModule(Text, Profile and Profile.metadata)
 						end
 					end
 				end
 				return Components
-			end)
-			local JoinUserActionsTelemetryModule = require(DataHydration.Profile.JoinUserActionsTelemetry)
-			
-			return Promise:andThen(function(Result)
+			end):andThen(function(Result)
 				-- upvalues: JoinUserActionsTelemetryModule (copy)
 				JoinUserActionsTelemetryModule.logFetchResult("Success")
 				
@@ -154,48 +150,48 @@ return function(p1)
 	return {
 		getCTA = function(p6, Enabled)
 			-- upvalues: DataResolverModule (copy)
-			local v1: ((any) -> any)? = nil
+			local v2: ((any) -> any)? = nil
 			
 			if Enabled ~= nil then
 				local IsEnabled = Enabled == true
 				
-				v1 = function(_)
+				v2 = function(_)
 					-- upvalues: IsEnabled (copy)
 					return IsEnabled
 				end
 			end
-			return DataResolverModule.getAndFetchItem(p6, v1)
+			return DataResolverModule.getAndFetchItem(p6, v2)
 		end,
 		getBatchCTAs = function(p6, p7)
 			-- upvalues: DataResolverModule (copy)
-			local v1: ((any) -> boolean)? = nil
+			local v2: ((any) -> boolean)? = nil
 			
 			if p7 then
-				local Index = 0
+				local Count = 0
 				
-				v1 = function(_): boolean
-					-- upvalues: Index (ref), p6 (copy), p7 (copy)
-					Index += 1
-					local v2 = p6[Index]
+				v2 = function(_): boolean
+					-- upvalues: Count (ref), p6 (copy), p7 (copy)
+					Count += 1
+					local v3 = p6[Count]
 					
-					return if v2 then p7[v2] == true else false
+					return if v3 then p7[v3] == true else false
 				end
 			end
-			return DataResolverModule.getAndFetchItems(p6, v1)
+			return DataResolverModule.getAndFetchItems(p6, v2)
 		end,
 		getJoinUserActions = if FFlagJoinabilityCTARefactor then function(p6, Enabled)
 			-- upvalues: DataResolverModule1 (copy)
-			local v1: ((any) -> any)? = nil
+			local v2: ((any) -> any)? = nil
 			
 			if Enabled ~= nil then
 				local IsEnabled = Enabled == true
 				
-				v1 = function(_)
+				v2 = function(_)
 					-- upvalues: IsEnabled (copy)
 					return IsEnabled
 				end
 			end
-			return DataResolverModule1.getAndFetchItem(p6, v1)
+			return DataResolverModule1.getAndFetchItem(p6, v2)
 		end else nil,
 		clear = function()
 			-- upvalues: DataCacheModule (copy), DataResolverModule (copy), FFlagJoinabilityCTARefactor (upval), DataCacheModule1 (copy), DataResolverModule1 (copy)

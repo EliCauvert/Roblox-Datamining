@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
+﻿local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
 local Parent = AvatarExperienceSlotBasedEditor.Parent
 local SignalsModule = require(Parent.Signals)
 local DeviceOrientationMode = require(Parent.RobloxAppEnums).DeviceOrientationMode
@@ -18,8 +15,7 @@ return function(p1)
 		-- upvalues: DeviceOrientationMode (upval)
 		return p2.DeviceOrientation == DeviceOrientationMode.Portrait
 	end)
-	local Avatars = if FFlagAXSlotsDesktopRedesign then if SelectorSignal(false) then CategoriesModule.Avatars else CategoriesModule.All elseif SelectorSignal(false) then CategoriesModule.Avatars else CategoriesModule.Body
-	local Signal, Signal2 = SignalsModule.createSignal(Avatars)
+	local Signal, Signal2 = SignalsModule.createSignal(if FFlagAXSlotsDesktopRedesign then if SelectorSignal(false) then CategoriesModule.Avatars else CategoriesModule.All elseif SelectorSignal(false) then CategoriesModule.Avatars else CategoriesModule.Body)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(1)
 	local SelectorSignal1 = CreateSelectorSignalFunction(p1, function(p2)
 		return p2.AvatarExperience.AvatarEditor.Character.EquippedAssets or {}

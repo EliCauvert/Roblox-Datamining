@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local ReactModule = require(AmpV2Wizard.Parent.React)
 local _ = require(AmpV2Wizard.Types)
 local WizardSpinnerModule = require(AmpV2Wizard.WizardSpinner)
@@ -26,9 +23,5 @@ return function(p1)
 		end
 	end, { Props, PollIntervalMs, ReportFunction })
 	
-	if FFlagAmpV2WizardAuthorizationModalModule and p1.dismiss ~= nil then
-		return ReactModule.createElement(AuthorizationLoadingModalModule, { onCancel = p1.dismiss })
-	else
-		return ReactModule.createElement(WizardSpinnerModule)
-	end
+	return if FFlagAmpV2WizardAuthorizationModalModule and p1.dismiss ~= nil then ReactModule.createElement(AuthorizationLoadingModalModule, { onCancel = p1.dismiss }) else ReactModule.createElement(WizardSpinnerModule)
 end

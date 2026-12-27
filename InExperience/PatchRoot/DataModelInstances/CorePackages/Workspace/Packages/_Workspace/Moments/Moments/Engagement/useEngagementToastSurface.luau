@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -21,10 +18,6 @@ return function(p1, p2)
 	end, { UseMemoResult, p2 })
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), GetNextToastCoordinatorModule (upval), UseMemoResult (copy)
-		if p1 then
-			return GetNextToastCoordinatorModule(false).markSurfaceVisible(UseMemoResult.get)
-		else
-			return nil
-		end
+		return if p1 then GetNextToastCoordinatorModule(false).markSurfaceVisible(UseMemoResult.get) else nil
 	end, { UseMemoResult, p1 })
 end

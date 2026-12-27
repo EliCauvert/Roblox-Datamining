@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script:FindFirstAncestor("SplashScreenManager").Parent
-local RunService = game:GetService("RunService")
-RunService = require(Parent.MockableProxyServices).RunService
+﻿local RunService = game:GetService("RunService")
+RunService = require(script:FindFirstAncestor("SplashScreenManager").Parent.MockableProxyServices).RunService
 local ColorCorrect = nil
 
-local function obfuscateEnvironment() --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: ColorCorrect (ref)
 	ColorCorrect = Instance.new("ColorCorrectionEffect")
 	
@@ -18,7 +14,7 @@ local function obfuscateEnvironment() --[[ Line: 19 | Recovered 1 call inlined b
 	end
 end
 
-local function unobfuscateEnvironment() --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: ColorCorrect (ref)
 	if ColorCorrect then
 		ColorCorrect:Destroy()
@@ -31,45 +27,57 @@ local Flag1 = true
 local Flag2 = false
 local List = {}
 
-local function callCallbacks() --[[ Line: 43 | Recovered 2 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: List (copy), Flag1 (ref)
-	for _, Value in List do
-		Value(Flag1)
+	for _, value in List do
+		value(Flag1)
 	end
 end
 
 return {
 	initialize = function(p1: number, p2, p3)
-		-- upvalues: Flag2 (ref), Flag (ref), Flag1 (ref), ColorCorrect (ref), List (copy), RunService (ref), obfuscateEnvironment (copy), callCallbacks (copy), unobfuscateEnvironment (copy)
+		-- upvalues: Flag2 (ref), Flag (ref), Flag1 (ref), ColorCorrect (ref), List (copy), RunService (ref)
 		if not Flag2 and not Flag then
 			Flag1 = false
-			obfuscateEnvironment()
-			callCallbacks()
+			ColorCorrect = Instance.new("ColorCorrectionEffect")
+			
+			if ColorCorrect then
+				ColorCorrect.Name = "__SplashScreenManager_Fader__"
+				ColorCorrect.Parent = game:GetService("Lighting")
+				ColorCorrect.TintColor = Color3.new(0, 0, 0)
+				ColorCorrect.Enabled = true
+			end
+			for _, value in List do
+				value(Flag1)
+			end
 			local List1 = {}
 			local Total = 0
-			local A = 1 / p1
-			local p4 = p3 or p1
+			local v1 = 1 / p1
+			local P2 = p3 or p1
 			local CurrentTime = tick()
 			local Elapsed = 0
 			local Connection = nil
 			
-			local function v18() --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
-				-- upvalues: Connection (ref), ColorCorrect (upval), Flag1 (upval), Flag2 (upval), unobfuscateEnvironment (upval)
+			local function _()
+				-- upvalues: Connection (ref), ColorCorrect (upval), Flag1 (upval), Flag2 (upval)
 				if Connection then
 					Connection:Disconnect()
 				end
-				unobfuscateEnvironment()
+				if ColorCorrect then
+					ColorCorrect:Destroy()
+					ColorCorrect = nil
+				end
 				Flag1 = true
 				Flag2 = false
 			end
 			
 			Connection = RunService.RenderStepped:Connect(function(DeltaTime)
-				-- upvalues: Elapsed (ref), CurrentTime (copy), List1 (copy), Total (ref), p4 (copy), p2 (copy), A (copy), Flag1 (upval), List (upval), Connection (ref), ColorCorrect (upval), Flag2 (upval), v18 (copy), callCallbacks (upval)
+				-- upvalues: Elapsed (ref), CurrentTime (copy), List1 (copy), Total (ref), P2 (copy), p2 (copy), v1 (copy), Flag1 (upval), List (upval), Connection (ref), ColorCorrect (upval), Flag2 (upval)
 				Elapsed = tick() - CurrentTime
 				table.insert(List1, DeltaTime)
 				Total += DeltaTime
 				
-				if p4 < #List1 then
+				if P2 < #List1 then
 					local Removed = table.remove(List1, 1)
 					
 					if Removed ~= nil then
@@ -78,25 +86,36 @@ return {
 				end
 				local TotalRatio = Total / #List1
 				
-				if p2 and p2 < Elapsed or p4 <= #List1 and math.floor(TotalRatio * 100) <= math.floor(A * 100) then
+				if p2 and p2 < Elapsed or P2 <= #List1 and math.floor(TotalRatio * 100) <= math.floor(v1 * 100) then
 					Flag1 = true
-					callCallbacks()
-					v18()
+					
+					for _, value in List do
+						value(Flag1)
+					end
+					if Connection then
+						Connection:Disconnect()
+					end
+					if ColorCorrect then
+						ColorCorrect:Destroy()
+						ColorCorrect = nil
+					end
+					Flag1 = true
+					Flag2 = false
 				end
 			end)
 			Flag2 = true
 		end
 	end,
-	addStatusChangeListener = function(p1)
+	addStatusChangeListener = function(p4)
 		-- upvalues: List (copy)
-		table.insert(List, p1)
+		table.insert(List, p4)
 		
-		return p1
+		return p4
 	end,
-	removeStatusChangeListener = function(p1)
+	removeStatusChangeListener = function(p4)
 		-- upvalues: List (copy)
-		for i, Value in List do
-			if Value == p1 then
+		for i, value in List do
+			if value == p4 then
 				table.remove(List, i)
 			end
 		end

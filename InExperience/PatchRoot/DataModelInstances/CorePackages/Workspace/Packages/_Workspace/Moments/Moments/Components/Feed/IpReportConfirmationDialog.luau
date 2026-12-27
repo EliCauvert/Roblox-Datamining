@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
@@ -9,7 +6,7 @@ local Dialog = FoundationModule.Dialog
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local IpReportSubmittedConfig = {
+local config = {
 	ipReportCodeLabel = "Feature.ReportAbuse.Label.YourReportCode",
 	ipReportSubmittedBody = "Feature.ReportAbuse.Description.IpInfringementReportModal",
 	ipReportSubmittedClose = "Feature.ReportAbuse.Action.Close",
@@ -17,8 +14,8 @@ local IpReportSubmittedConfig = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), IpReportSubmittedConfig (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy), View (copy), Text (copy)
-	local UseLocalizationResult = UseLocalizationFunction(IpReportSubmittedConfig)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy), View (copy), Text (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,

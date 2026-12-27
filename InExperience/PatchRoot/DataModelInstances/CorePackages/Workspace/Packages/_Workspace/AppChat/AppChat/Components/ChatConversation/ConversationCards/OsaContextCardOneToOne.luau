@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -143,8 +140,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				})
 			})
 		})
-	elseif if p1.displayName and p1.username then not p1.avatarThumbnail and not p1.hasError else not p1.hasError then
-		return ReactModule.createElement(FoundationModule.View, {
+	else
+		return if if p1.displayName and p1.username then not p1.avatarThumbnail and not p1.hasError else not p1.hasError then ReactModule.createElement(FoundationModule.View, {
 			tag = "size-full-0 auto-y",
 			sizeConstraint = { MaxSize = Vector2.new(700, 500) }
 		}, {
@@ -152,9 +149,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Size = UDim2.new(1, 0, 0, 270),
 				radius = FoundationModule.Enums.Radius.Large
 			})
-		})
-	else
-		return ReactModule.createElement(FoundationModule.View, {
+		}) else ReactModule.createElement(FoundationModule.View, {
 			tag = "col align-x-center size-full-0 auto-y padding-xxlarge radius-large bg-shift-100 gap-xlarge",
 			sizeConstraint = { MaxSize = Vector2.new(700, 500) }
 		}, {

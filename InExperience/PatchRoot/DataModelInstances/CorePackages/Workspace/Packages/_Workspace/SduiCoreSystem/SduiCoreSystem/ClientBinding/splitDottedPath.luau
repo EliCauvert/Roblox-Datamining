@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local T = {}
+﻿local t = {}
 
 return function(Text: string)
-	-- upvalues: T (copy)
-	local Entry = T[Text]
+	-- upvalues: t (copy)
+	local Entry = t[Text]
 	
 	if Entry == nil then
 		local Parts = string.split(Text, ".")
 		table.freeze(Parts)
-		T[Text] = Parts
+		t[Text] = Parts
 		
 		return Parts
 	else

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-return function(Text: string)
-	local T = {}
+﻿return function(Text: string)
+	local t = {}
 	
-	for _, Value in string.split(Text, ",") do
-		if tonumber(Value) then
-			T[Value] = true
+	for _, value in string.split(Text, ",") do
+		if tonumber(value) then
+			t[value] = true
 		end
 	end
-	return T
+	return t
 end

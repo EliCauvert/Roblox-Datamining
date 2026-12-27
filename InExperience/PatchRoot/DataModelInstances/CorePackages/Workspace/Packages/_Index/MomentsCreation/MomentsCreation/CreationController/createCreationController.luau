@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 26.0ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
@@ -56,16 +53,16 @@ return function(p1)
 	local List = DefaultCreationToolsModule
 	
 	if Host.toolKinds ~= nil then
-		local T = {}
+		local t = {}
 		
-		for _, ToolKind in Host.toolKinds do
-			T[ToolKind] = true
+		for _, toolKind in Host.toolKinds do
+			t[toolKind] = true
 		end
 		List = {}
 		
-		for _, Value in DefaultCreationToolsModule do
-			if T[Value.kind] then
-				table.insert(List, Value)
+		for _, value in DefaultCreationToolsModule do
+			if t[value.kind] then
+				table.insert(List, value)
 			end
 		end
 	end
@@ -73,9 +70,9 @@ return function(p1)
 		local List1 = List
 		List = {}
 		
-		for _, Value in List1 do
-			if table.find(Host.excludeToolKinds, Value.kind) == nil then
-				table.insert(List, Value)
+		for _, value1 in List1 do
+			if table.find(Host.excludeToolKinds, value1.kind) == nil then
+				table.insert(List, value1)
 			end
 		end
 	end
@@ -102,6 +99,8 @@ return function(p1)
 			
 			if Smallest < 1 then
 				Store.setMusicAutoAdd(nil)
+				
+				return
 			else
 				local Rank = _Random(Smallest)
 				local AssetId = LandingMusic[Rank].AssetId
@@ -133,25 +132,25 @@ return function(p1)
 	end
 	local Computed = CreateComputedFunction(function(p2)
 		-- upvalues: Store (copy), Registry (copy)
-		local T = {}
+		local t = {}
 		
-		for i, Value in Store.getEditsMap(p2) do
-			if Value ~= nil then
+		for i, value in Store.getEditsMap(p2) do
+			if value ~= nil then
 				local GetResult = Registry.get(i)
 				
 				if GetResult == nil or GetResult.toEdits == nil then
-					T[i] = Value
+					t[i] = value
 				else
-					for i1, Value1 in GetResult.toEdits(Value) do
-						T[i1] = Value1
+					for i1, value1 in GetResult.toEdits(value) do
+						t[i1] = value1
 					end
 				end
 			end
 		end
-		return T
+		return t
 	end)
 	
-	local function dropPendingMusicAutoAdd() --[[ Line: 208 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: Store (copy)
 		local MusicAutoAdd = Store.getMusicAutoAdd(false)
 		
@@ -194,7 +193,7 @@ return function(p1)
 	else
 		GetActiveGenerationFunction, SetActiveGenerationFunction = CreateSignalFunction(nil)
 	end
-	local function cancelActiveGeneration() --[[ Line: 259 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: GetActiveGenerationFunction (ref), SetActiveGenerationFunction (ref), SetIsGeneratingFunction (ref)
 		local ActiveGeneration = GetActiveGenerationFunction(false)
 		
@@ -202,6 +201,8 @@ return function(p1)
 			ActiveGeneration.promise:cancel()
 			SetActiveGenerationFunction(nil)
 			SetIsGeneratingFunction(false)
+			
+			return
 		end
 	end
 	
@@ -212,7 +213,7 @@ return function(p1)
 		local SelectedCapture = Store.getSelectedCapture(p3)
 		local CaptureType = if SelectedCapture == nil then nil else SelectedCapture.CaptureType
 		local Avatar = if FFlagMomentsCreateAvatarPosts and IsAvatarMomentModule(SelectedCapture) then MomentTypeModule.Avatar else nil
-		local Data = {
+		local config = {
 			canGenerateText = Host.generateMomentText ~= nil,
 			captureType = CaptureType,
 			capture = if FFlagMomentsReframeToolModule then SelectedCapture else nil,
@@ -221,14 +222,9 @@ return function(p1)
 		}
 		local List = {}
 		
-		for _, Value in Registry.getAll() do
-			local NoSupportedCaptureTypes: boolean = Value.supportedCaptureTypes == nil or CaptureType ~= nil and table.find(Value.supportedCaptureTypes, CaptureType) ~= nil
-			
-			if FFlagMomentsCreateAvatarPosts and Avatar ~= nil then
-				NoSupportedCaptureTypes = Value.supportedMomentTypes ~= nil and table.find(Value.supportedMomentTypes, Avatar) ~= nil
-			end
-			if NoSupportedCaptureTypes and (Value.isAvailable == nil or Value.isAvailable(Data)) then
-				table.insert(List, Value)
+		for _, value in Registry.getAll() do
+			if (if FFlagMomentsCreateAvatarPosts and Avatar ~= nil then value.supportedMomentTypes ~= nil and table.find(value.supportedMomentTypes, Avatar) ~= nil else value.supportedCaptureTypes == nil or CaptureType ~= nil and table.find(value.supportedCaptureTypes, CaptureType) ~= nil) and (value.isAvailable == nil or value.isAvailable(config)) then
+				table.insert(List, value)
 			end
 		end
 		return List
@@ -237,9 +233,9 @@ return function(p1)
 		-- upvalues: Store (copy), Registry (copy)
 		local Step = Store.getStep(p4)
 		
-		for _, Value in Registry.getAll() do
-			if Value.step == Step then
-				return Value
+		for _, value in Registry.getAll() do
+			if value.step == Step then
+				return value
 			end
 		end
 		return nil
@@ -318,13 +314,19 @@ return function(p1)
 	end
 	
 	local function dismiss()
-		-- upvalues: FFlagMomentsRenderCreatePostStatus (upval), Host (copy), FFlagMomentsCreateAvatarPosts (upval), Store (copy), IsAvatarMomentModule (upval), GetFFlagEnableMomentTextGenerationFunction (upval), GetActiveGenerationFunction (ref), SetActiveGenerationFunction (ref), SetIsGeneratingFunction (ref), Signal2 (copy), p1 (copy), CreationFlowStateModule (upval), TtsAudio (ref), GetFFlagMomentsCreationSaveDraftFunction (upval), MomentsDraftStorageModule (upval), cancelActiveGeneration (copy)
+		-- upvalues: FFlagMomentsRenderCreatePostStatus (upval), Host (copy), FFlagMomentsCreateAvatarPosts (upval), Store (copy), IsAvatarMomentModule (upval), GetFFlagEnableMomentTextGenerationFunction (upval), GetActiveGenerationFunction (ref), SetActiveGenerationFunction (ref), SetIsGeneratingFunction (ref), Signal2 (copy), p1 (copy), CreationFlowStateModule (upval), TtsAudio (ref), GetFFlagMomentsCreationSaveDraftFunction (upval), MomentsDraftStorageModule (upval)
 		if FFlagMomentsRenderCreatePostStatus and Host.canDismissCreationFlow ~= nil and not Host.canDismissCreationFlow() then return end
 		local SelectedCapture = if FFlagMomentsCreateAvatarPosts then Store.getSelectedCapture(false) else nil
 		local IsAvatarMomentModule1 = FFlagMomentsCreateAvatarPosts and IsAvatarMomentModule(SelectedCapture)
 		
 		if GetFFlagEnableMomentTextGenerationFunction() then
-			cancelActiveGeneration()
+			local ActiveGeneration = GetActiveGenerationFunction(false)
+			
+			if ActiveGeneration ~= nil then
+				ActiveGeneration.promise:cancel()
+				SetActiveGenerationFunction(nil)
+				SetIsGeneratingFunction(false)
+			end
 			if Host.dismissGenerationToasts ~= nil then
 				Host.dismissGenerationToasts()
 			end
@@ -351,12 +353,14 @@ return function(p1)
 		
 		if GenerationToken ~= nil and GenerationToken ~= "" then
 			Host.momentGeneratedTextFeedback(GenerationToken, GeneratedTextFeedback):catch(function() end)
+			
+			return
 		end
 	end
 	
 	local v2 = 0
 	
-	local function acceptPublishTap(): boolean --[[ Line: 699 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(): boolean
 		-- upvalues: Host (copy), p1 (copy), v2 (ref)
 		if Host.publishDebounceSeconds == nil then
 			return true
@@ -379,7 +383,7 @@ return function(p1)
 		if FFlagMomentsRenderCreatePostStatus and PromiseModule.is(Promise) then
 			Callback1(true)
 			
-			local function finishPublish(p5, p6)
+			local function _(p5, p6)
 				-- upvalues: Callback1 (upval), Host (upval), FFlagMomentsAvatarLookPublishErrors (upval), dismiss (upval)
 				Callback1(false)
 				
@@ -411,6 +415,8 @@ return function(p1)
 					end
 					if IsDidPublish then
 						dismiss()
+						
+						return
 					end
 				else
 					local Result1 = type(Result) == "boolean" and Result
@@ -431,6 +437,8 @@ return function(p1)
 					Host.onPublishFinished(false)
 				end
 			end)
+			
+			return
 		else
 			dismiss()
 		end
@@ -443,9 +451,15 @@ return function(p1)
 			Store.navigate(Preview)
 		end,
 		returnToGallery = function()
-			-- upvalues: GetFFlagEnableMomentTextGenerationFunction (upval), GetActiveGenerationFunction (ref), SetActiveGenerationFunction (ref), SetIsGeneratingFunction (ref), Store (copy), CreationFlowStateModule (upval), SetActiveSessionFunction (ref), TtsAudio (ref), GetFFlagMomentsCreationSaveDraftFunction (upval), Host (copy), MomentsDraftStorageModule (upval), FireAnalyticsEventModule (upval), EventNames (upval), withCreationSession (copy), cancelActiveGeneration (copy)
+			-- upvalues: GetFFlagEnableMomentTextGenerationFunction (upval), GetActiveGenerationFunction (ref), SetActiveGenerationFunction (ref), SetIsGeneratingFunction (ref), Store (copy), CreationFlowStateModule (upval), SetActiveSessionFunction (ref), TtsAudio (ref), GetFFlagMomentsCreationSaveDraftFunction (upval), Host (copy), MomentsDraftStorageModule (upval), FireAnalyticsEventModule (upval), EventNames (upval), withCreationSession (copy)
 			if GetFFlagEnableMomentTextGenerationFunction() then
-				cancelActiveGeneration()
+				local ActiveGeneration = GetActiveGenerationFunction(false)
+				
+				if ActiveGeneration ~= nil then
+					ActiveGeneration.promise:cancel()
+					SetActiveGenerationFunction(nil)
+					SetIsGeneratingFunction(false)
+				end
 			end
 			Store.clearEdits(CreationFlowStateModule.Gallery)
 			SetActiveSessionFunction(nil)
@@ -462,11 +476,17 @@ return function(p1)
 		end,
 		getSelectedCapture = Store.getSelectedCapture,
 		selectCapture = function(Capture)
-			-- upvalues: GetActiveGenerationFunction (ref), GetFFlagEnableMomentTextGenerationFunction (upval), SetActiveGenerationFunction (ref), SetIsGeneratingFunction (ref), Store (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), FireAnalyticsEventModule (upval), EventNames (upval), withCreationSession (copy), MakeCreationEventFieldsModule (upval), MomentsCommonModule (upval), cancelActiveGeneration (copy)
+			-- upvalues: GetActiveGenerationFunction (ref), GetFFlagEnableMomentTextGenerationFunction (upval), SetActiveGenerationFunction (ref), SetIsGeneratingFunction (ref), Store (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), FireAnalyticsEventModule (upval), EventNames (upval), withCreationSession (copy), MakeCreationEventFieldsModule (upval), MomentsCommonModule (upval)
 			local ActiveGeneration = GetActiveGenerationFunction(false)
 			
 			if GetFFlagEnableMomentTextGenerationFunction() and ActiveGeneration ~= nil and Capture ~= ActiveGeneration.capture then
-				cancelActiveGeneration()
+				local ActiveGeneration1 = GetActiveGenerationFunction(false)
+				
+				if ActiveGeneration1 ~= nil then
+					ActiveGeneration1.promise:cancel()
+					SetActiveGenerationFunction(nil)
+					SetIsGeneratingFunction(false)
+				end
 			end
 			Store.onSelectedCaptureUpdated(Capture)
 			
@@ -493,7 +513,7 @@ return function(p1)
 		getComposedEdits = Computed,
 		getEffectiveTTS = Computed5,
 		beginTool = function(p5)
-			-- upvalues: Registry (copy), MomentsCommonModule (upval), FireAnalyticsEventModule (upval), withCreationSession (copy), MakeCreationEventFieldsModule (upval), v1 (ref), CreateEditSessionModule (upval), Store (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), SetActiveSessionFunction (ref), dropPendingMusicAutoAdd (copy)
+			-- upvalues: Registry (copy), MomentsCommonModule (upval), FireAnalyticsEventModule (upval), withCreationSession (copy), MakeCreationEventFieldsModule (upval), v1 (ref), CreateEditSessionModule (upval), Store (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), SetActiveSessionFunction (ref)
 			local GetResult = Registry.get(p5)
 			
 			if GetResult == nil then return end
@@ -508,10 +528,16 @@ return function(p1)
 				
 				if GetResult.step ~= nil and not Store.navigate(GetResult.step) then return end
 				if FFlagMomentsAvatarMomentAutoAddMusicModule and p5 == "music" then
-					dropPendingMusicAutoAdd()
+					local MusicAutoAdd = Store.getMusicAutoAdd(false)
+					
+					if MusicAutoAdd ~= nil and MusicAutoAdd.status == "pending" then
+						Store.setMusicAutoAdd(nil)
+					end
 				end
 				EditSessionModule.begin(Store.getEditsMap(false)[p5])
 				SetActiveSessionFunction(EditSessionModule)
+				
+				return
 			elseif GetResult.apply ~= nil then
 				GetResult.apply(v1)
 			end
@@ -560,6 +586,8 @@ return function(p1)
 			
 			if ActiveSession ~= nil and ComputedResult ~= nil then
 				Store.setCommittedEdit(ComputedResult.kind, (ActiveSession.commit()))
+				
+				return
 			end
 		end,
 		clearActiveTool = function()
@@ -626,7 +654,7 @@ return function(p1)
 		setSelectedVoiceId = Signal2_2,
 		getIsPublishing = Callback,
 		publish = function()
-			-- upvalues: FFlagMomentsRenderCreatePostStatus (upval), Callback (ref), Store (copy), Host (copy), Signal2 (copy), DialogTypeModule (upval), dismissModal (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (upval), p1 (copy), v2 (ref), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), FFlagMomentsTTSDraftRestoreModule (upval), FFlagMomentTextGenerationFilteredSignal (upval), emitGeneratedTextFeedback (copy), SessionManager (upval), FunnelEventNames (upval), Preview (copy), FFlagMomentsCommentsCreatorControlModule (upval), Computed (copy), CryoModule (upval), MakeCreationEventFieldsModule (upval), EventNames (upval), GetFFlagEnableMomentTextGenerationFunction (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), FFlagMomentsTTSPublishMetadataEditsModule (upval), FFlagMomentsTTSVoiceSelectorModule (upval), GetFFlagMomentsTTSStartTimePositioningModule (upval), TtsAudio (ref), FFlagMomentsTextOverlayV2Redesign (upval), makeMusicAutoAddPublishFields (copy), FireAnalyticsEventModule (upval), MomentsCommonModule (upval), settlePublishResult (copy), dismiss (copy), dropPendingMusicAutoAdd (copy), acceptPublishTap (copy)
+			-- upvalues: FFlagMomentsRenderCreatePostStatus (upval), Callback (ref), Store (copy), Host (copy), Signal2 (copy), DialogTypeModule (upval), dismissModal (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (upval), p1 (copy), v2 (ref), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), FFlagMomentsTTSDraftRestoreModule (upval), FFlagMomentTextGenerationFilteredSignal (upval), emitGeneratedTextFeedback (copy), SessionManager (upval), FunnelEventNames (upval), Preview (copy), FFlagMomentsCommentsCreatorControlModule (upval), Computed (copy), CryoModule (upval), MakeCreationEventFieldsModule (upval), EventNames (upval), GetFFlagEnableMomentTextGenerationFunction (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), FFlagMomentsTTSPublishMetadataEditsModule (upval), FFlagMomentsTTSVoiceSelectorModule (upval), GetFFlagMomentsTTSStartTimePositioningModule (upval), TtsAudio (ref), FFlagMomentsTextOverlayV2Redesign (upval), makeMusicAutoAddPublishFields (copy), FireAnalyticsEventModule (upval), MomentsCommonModule (upval), settlePublishResult (copy), dismiss (copy)
 			if FFlagMomentsRenderCreatePostStatus and Callback(false) then return end
 			local Description = Store.getDescription(false)
 			
@@ -639,10 +667,26 @@ return function(p1)
 				return
 			end
 			if FFlagMomentsCreationSkipPublishWithoutCaptureModule and Store.getSelectedCapture(false) == nil then return end
-			local AcceptPublishTapResult: boolean = acceptPublishTap()
-			if not AcceptPublishTapResult then return end
+			local Flag = nil
+			if Host.publishDebounceSeconds == nil then
+				Flag = true
+			else
+				local ClockTime = if p1.clock == nil then os.clock() else p1.clock()
+				
+				if ClockTime - v2 < Host.publishDebounceSeconds then
+					Flag = false
+				else
+					v2 = ClockTime
+					Flag = true
+				end
+			end
+			if not Flag then return end
 			if FFlagMomentsAvatarMomentAutoAddMusicModule then
-				dropPendingMusicAutoAdd()
+				local MusicAutoAdd = Store.getMusicAutoAdd(false)
+				
+				if MusicAutoAdd ~= nil and MusicAutoAdd.status == "pending" then
+					Store.setMusicAutoAdd(nil)
+				end
 			end
 			if FFlagMomentsTTSDraftRestoreModule and Store.getPendingRestoredVoice(false) ~= nil then
 				Store.setPendingRestoredVoice(nil)
@@ -696,9 +740,7 @@ return function(p1)
 				local Tts = ComputedResult.tts
 				
 				if Tts ~= nil then
-					local TimeLength = if ComputedResult.trim == nil then Preview.playback.getTimeLength(false) else ComputedResult.trim.endTime - ComputedResult.trim.startTime
-					local TimeLength1 = if TtsAudio == nil or TtsAudio.getLoadedText(false) ~= Tts.text or TtsAudio.getLoadedVoiceId(false) ~= Tts.voiceId then nil else TtsAudio.getTimeLength(false)
-					JoinResult = CryoModule.Dictionary.join(JoinResult, MakeCreationEventFieldsModule.makeVoicePublishSummaryFields(Tts, TimeLength, TimeLength1))
+					JoinResult = CryoModule.Dictionary.join(JoinResult, MakeCreationEventFieldsModule.makeVoicePublishSummaryFields(Tts, if ComputedResult.trim == nil then Preview.playback.getTimeLength(false) else ComputedResult.trim.endTime - ComputedResult.trim.startTime, if TtsAudio == nil or TtsAudio.getLoadedText(false) ~= Tts.text or TtsAudio.getLoadedVoiceId(false) ~= Tts.voiceId then nil else TtsAudio.getTimeLength(false)))
 				end
 			end
 			if FFlagMomentsTextOverlayV2Redesign then
@@ -712,33 +754,33 @@ return function(p1)
 			MomentsCommonModule.Analytics.reportMomentsCreationStep("published")
 			local Analytics = MomentsCommonModule.Analytics
 			local ComputedResult = Computed(false)
-			local A = 0
+			local Count = 0
 			
 			if ComputedResult.music ~= nil then
-				A += 1
+				Count += 1
 				Analytics.reportMomentsPublishedWithEdit("music")
 			end
 			if ComputedResult.trim ~= nil then
-				A += 1
+				Count += 1
 				Analytics.reportMomentsPublishedWithEdit("trim")
 			end
 			if ComputedResult.textOverlays ~= nil and #ComputedResult.textOverlays > 0 then
-				A += 1
+				Count += 1
 				Analytics.reportMomentsPublishedWithEdit("text_overlay")
 			end
 			if ComputedResult.stickerOverlays ~= nil and #ComputedResult.stickerOverlays > 0 then
-				A += 1
+				Count += 1
 				Analytics.reportMomentsPublishedWithEdit("sticker")
 			end
 			if Description ~= nil and Description ~= "" then
-				A += 1
+				Count += 1
 				Analytics.reportMomentsPublishedWithEdit("description")
 			end
 			if GetFFlagMomentsTTSAudioOverlayModule and ComputedResult.tts ~= nil then
-				A += 1
+				Count += 1
 				Analytics.reportMomentsPublishedWithEdit("tts")
 			end
-			Analytics.reportMomentsPublishedEditCount(A)
+			Analytics.reportMomentsPublishedEditCount(Count)
 			local SelectedCapture = Store.getSelectedCapture(false)
 			
 			if SelectedCapture ~= nil then
@@ -746,6 +788,8 @@ return function(p1)
 			end
 			if FFlagMomentsRenderCreatePostStatus then
 				settlePublishResult(Moment)
+				
+				return
 			else
 				dismiss()
 			end
@@ -801,6 +845,8 @@ return function(p1)
 						Host.onGenerateTextFiltered()
 					end
 					SetIsGeneratingFunction(false)
+					
+					return
 				elseif Result == nil or Result.error ~= nil then
 					FireAnalyticsEventModule(EventNames.EditingFlowGenerateTextFailed, withCreationSession({}))
 					MomentsCommonModule.Analytics.reportMomentsGenerateText("failed")
@@ -809,6 +855,8 @@ return function(p1)
 						Host.onGenerateTextFailure()
 					end
 					SetIsGeneratingFunction(false)
+					
+					return
 				else
 					if Result.summary ~= nil and Result.summary ~= "" then
 						local TextOverlayEdits = Store.getTextOverlayEdits(false)
@@ -822,14 +870,14 @@ return function(p1)
 							DefaultTextOverlayEditModule = MakeDefaultTextOverlayEditModule()
 							DefaultTextOverlayEditModule.text = Result.summary
 						end
-						local List = nil
+						local list = nil
 						if TextOverlayEdits == nil or #TextOverlayEdits == 0 then
-							List = { DefaultTextOverlayEditModule }
+							list = { DefaultTextOverlayEditModule }
 						else
-							List = table.clone(TextOverlayEdits)
-							List[1] = DefaultTextOverlayEditModule
+							list = table.clone(TextOverlayEdits)
+							list[1] = DefaultTextOverlayEditModule
 						end
-						Store.updateTextOverlayEdits(List)
+						Store.updateTextOverlayEdits(list)
 						
 						if GetFFlagMomentsGenerateTextInTextOverlayModule() then
 							local ActiveSession = GetActiveSessionFunction(false)
@@ -840,7 +888,7 @@ return function(p1)
 								local Tbl1 = Draft and Draft[1]
 								
 								if Tbl1 == nil then
-									ActiveSession.update(List)
+									ActiveSession.update(list)
 								else
 									local Copy = table.clone(Tbl1)
 									Copy.text = Result.summary
@@ -902,6 +950,8 @@ return function(p1)
 			if p5 == "policy_violation" then
 				Store.setGeneratedTextFeedback(nil)
 				emitGeneratedTextFeedback(p5)
+				
+				return
 			else
 				Store.setGeneratedTextFeedback(p5)
 			end

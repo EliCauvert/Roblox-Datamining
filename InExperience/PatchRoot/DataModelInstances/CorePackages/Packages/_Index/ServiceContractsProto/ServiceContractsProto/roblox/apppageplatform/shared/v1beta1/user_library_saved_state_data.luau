@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -24,9 +21,9 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult, WriteTagResult2, if self.is_saved then 1 else 0)
 	end
 	if self.collection_ids ~= nil and #self.collection_ids > 0 then
-		for _, CollectionId in self.collection_ids do
+		for _, collectionId in self.collection_ids do
 			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, CollectionId)
+			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, collectionId)
 		end
 	end
 	local Buf1 = buffer.create(Count)
@@ -38,35 +35,35 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v11 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v11 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_saved = VarInt ~= 0
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v11 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v11 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.collection_ids, buffer.tostring(Buffer1))
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v11 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v11 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -75,20 +72,20 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.is_saved then
-		T.isSaved = self.is_saved
+		t.isSaved = self.is_saved
 	end
 	if self.collection_ids ~= nil and #self.collection_ids > 0 then
 		local CollectionIds = {}
 		
-		for _, CollectionId in self.collection_ids do
-			table.insert(CollectionIds, CollectionId)
+		for _, collectionId in self.collection_ids do
+			table.insert(CollectionIds, collectionId)
 		end
-		T.collectionIds = CollectionIds
+		t.collectionIds = CollectionIds
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -104,16 +101,16 @@ function Module:jsonDecode()
 	if self.collection_ids ~= nil then
 		local Collection_ids = {}
 		
-		for _, CollectionId in self.collection_ids do
-			table.insert(Collection_ids, CollectionId)
+		for _, collectionId in self.collection_ids do
+			table.insert(Collection_ids, collectionId)
 		end
 		NewModule.collection_ids = Collection_ids
 	end
 	if self.collectionIds ~= nil then
 		local Collection_ids = {}
 		
-		for _, CollectionId1 in self.collectionIds do
-			table.insert(Collection_ids, CollectionId1)
+		for _, collectionId1 in self.collectionIds do
+			table.insert(Collection_ids, collectionId1)
 		end
 		NewModule.collection_ids = Collection_ids
 	end
@@ -124,9 +121,9 @@ Module.descriptor = {
 	name = "UserLibrarySavedStateData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.UserLibrarySavedStateData"
 }
-local Data = { UserLibrarySavedStateData = Module }
-TypeRegistryModule.default:register(Data.UserLibrarySavedStateData)
+local config = { UserLibrarySavedStateData = Module }
+TypeRegistryModule.default:register(config.UserLibrarySavedStateData)
 
 return {
-	UserLibrarySavedStateData = Data.UserLibrarySavedStateData
+	UserLibrarySavedStateData = config.UserLibrarySavedStateData
 }

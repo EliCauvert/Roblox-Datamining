@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.2ms ]]
-
-local TextService = game:GetService("TextService")
+﻿local TextService = game:GetService("TextService")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local DevConsoleFixMultilineContext = game:DefineFastFlag("DevConsoleFixMultilineContext", false)
 local BannerButtonModule = require(script.Parent.Parent.Parent.Components.BannerButton)
@@ -13,28 +10,28 @@ local TextFrameHeight = ConstantsModule.LogFormatting.TextFrameHeight
 local TextFramePadding = ConstantsModule.LogFormatting.TextFramePadding
 local MaxStringSize = ConstantsModule.LogFormatting.MaxStringSize
 
-local function countTextLinesInKeyValuePair(p1, p2): number
+local function _(p1, p2): number
 	local _, Replaced2 = string.gsub(`{p1}: {p2}`, "\n", "")
 	
 	return Replaced2 + 1
 end
 
-local function countContextLines(Context, A: number): number
+local function countContextLines(Context, p1: number): number
 	-- upvalues: DevConsoleFixMultilineContext (copy), countContextLines (copy)
 	local Total = 0
 	
-	for i, Value in Context do
+	for i, value in Context do
 		if i ~= "_expanded" then
-			local Enabled: boolean = type(Value) == "table" and A + 1 < 3
+			local v1: boolean = type(value) == "table" and p1 + 1 < 3
 			
-			if DevConsoleFixMultilineContext and not Enabled then
-				local _, Replaced2 = string.gsub(`{tostring(i)}: {tostring(Value)}`, "\n", "")
+			if DevConsoleFixMultilineContext and not v1 then
+				local _, Replaced2 = string.gsub(`{tostring(i)}: {tostring(value)}`, "\n", "")
 				Total += Replaced2 + 1
 			else
 				Total += 1
 			end
-			if Enabled and Value._expanded then
-				Total += countContextLines(Value, A + 1)
+			if v1 and value._expanded then
+				Total += countContextLines(value, p1 + 1)
 			end
 		end
 	end
@@ -43,20 +40,20 @@ end
 
 local LogOutput = RoactModule.Component:extend("LogOutput")
 
-function LogOutput.init(p1, p2)
+function LogOutput.init(p2, p3)
 	-- upvalues: RoactModule (copy)
-	local InitLogOutputResult = p2.initLogOutput and p2.initLogOutput()
+	local InitLogOutputResult = p3.initLogOutput and p3.initLogOutput()
 	
-	function p1.onCanvasChange()
-		-- upvalues: p1 (copy)
-		local Current = p1.ref.current
+	function p2.onCanvasChange()
+		-- upvalues: p2 (copy)
+		local Current = p2.ref.current
 		
 		if Current then
 			local CanvasPosition = Current.CanvasPosition
 			local AbsoluteSize = Current.AbsoluteSize
 			
-			if p1.state.canvasPos ~= CanvasPosition or p1.state.absSize ~= AbsoluteSize then
-				p1:setState({
+			if p2.state.canvasPos ~= CanvasPosition or p2.state.absSize ~= AbsoluteSize then
+				p2:setState({
 					canvasPos = CanvasPosition,
 					absSize = AbsoluteSize,
 					autoScroll = Current.CanvasPosition.Y + Current.AbsoluteSize.Y == Current.CanvasSize.Y.Offset
@@ -65,8 +62,8 @@ function LogOutput.init(p1, p2)
 		end
 	end
 	
-	p1.ref = RoactModule.createRef()
-	p1.state = {
+	p2.ref = RoactModule.createRef()
+	p2.state = {
 		autoScroll = true,
 		wordWrap = true,
 		logData = InitLogOutputResult,
@@ -75,93 +72,93 @@ function LogOutput.init(p1, p2)
 	}
 end
 
-function LogOutput.willUpdate(p1, _, _)
-	p1._canvasSignal:Disconnect()
-	p1._absSizeSignal:Disconnect()
+function LogOutput.willUpdate(p2, _, _)
+	p2._canvasSignal:Disconnect()
+	p2._absSizeSignal:Disconnect()
 end
 
-function LogOutput.didUpdate(p1)
-	p1._canvasSignal = p1.ref.current:GetPropertyChangedSignal("CanvasPosition"):Connect(p1.onCanvasChange)
-	p1._absSizeSignal = p1.ref.current:GetPropertyChangedSignal("AbsoluteSize"):Connect(p1.onCanvasChange)
+function LogOutput.didUpdate(p2)
+	p2._canvasSignal = p2.ref.current:GetPropertyChangedSignal("CanvasPosition"):Connect(p2.onCanvasChange)
+	p2._absSizeSignal = p2.ref.current:GetPropertyChangedSignal("AbsoluteSize"):Connect(p2.onCanvasChange)
 	
-	if p1.state.autoScroll then
-		local Current = p1.ref.current
+	if p2.state.autoScroll then
+		local Current = p2.ref.current
 		
 		if Current then
-			Current.CanvasPosition = Vector2.new(Current.CanvasPosition.X, p1.ref.current.CanvasSize.Y.Offset + p1.ref.current.AbsoluteSize.Y)
+			Current.CanvasPosition = Vector2.new(Current.CanvasPosition.X, p2.ref.current.CanvasSize.Y.Offset + p2.ref.current.AbsoluteSize.Y)
 		end
 	end
 end
 
-function LogOutput.didMount(p1)
+function LogOutput.didMount(p2)
 	-- upvalues: TextFrameHeight (copy), TextFramePadding (copy)
-	p1.logConnector = p1.props.targetSignal:Connect(function(LogData)
-		-- upvalues: p1 (copy), TextFrameHeight (upval), TextFramePadding (upval)
-		if p1.state.autoScroll or LogData:getSize() ~= LogData:getMaxSize() then
-			p1:setState({ logData = LogData })
+	p2.logConnector = p2.props.targetSignal:Connect(function(LogData)
+		-- upvalues: p2 (copy), TextFrameHeight (upval), TextFramePadding (upval)
+		if p2.state.autoScroll or LogData:getSize() ~= LogData:getMaxSize() then
+			p2:setState({ logData = LogData })
 			
 			return
 		end
-		local CanvasPos = p1.state.canvasPos
+		local CanvasPos = p2.state.canvasPos
 		local Y = CanvasPos.Y
 		local BackResult = LogData:back()
 		
 		if BackResult then
 			local Y1 = BackResult.Dims.Y
-			local XDelta = p1.state.absSize.X - TextFrameHeight
+			local XDelta = p2.state.absSize.X - TextFrameHeight
 			
-			if p1.state.wordWrap and XDelta > 0 then
+			if p2.state.wordWrap and XDelta > 0 then
 				Y1 = math.ceil(BackResult.Dims.Y * math.ceil(BackResult.Dims.X / XDelta))
 			end
 			Y = math.max(0, Y - Y1 - TextFramePadding)
 		end
-		p1:setState({
+		p2:setState({
 			logData = LogData,
 			canvasPos = Vector2.new(CanvasPos.X, Y)
 		})
 	end)
-	p1._canvasSignal = p1.ref.current:GetPropertyChangedSignal("CanvasPosition"):Connect(p1.onCanvasChange)
-	p1._absSizeSignal = p1.ref.current:GetPropertyChangedSignal("AbsoluteSize"):Connect(p1.onCanvasChange)
+	p2._canvasSignal = p2.ref.current:GetPropertyChangedSignal("CanvasPosition"):Connect(p2.onCanvasChange)
+	p2._absSizeSignal = p2.ref.current:GetPropertyChangedSignal("AbsoluteSize"):Connect(p2.onCanvasChange)
 	
-	if p1.ref.current.AbsoluteSize.Magnitude > 0 then
-		p1:setState({ absSize = p1.ref.current.AbsoluteSize })
+	if p2.ref.current.AbsoluteSize.Magnitude > 0 then
+		p2:setState({ absSize = p2.ref.current.AbsoluteSize })
 	end
 end
 
-function LogOutput.willUnmount(p1)
-	p1.logConnector:Disconnect()
-	p1.logConnector = nil
+function LogOutput.willUnmount(p2)
+	p2.logConnector:Disconnect()
+	p2.logConnector = nil
 end
 
-function LogOutput.render(p1)
+function LogOutput.render(p2)
 	-- upvalues: TextFrameHeight (copy), RoactModule (copy), BannerButtonModule (copy), MainWindow (copy), Log (copy), DevConsoleFixMultilineContext (copy), TextFramePadding (copy), countContextLines (copy), ConstantsModule (copy), IconHeight (copy), MaxStringSize (copy), TextService (copy)
-	local LayoutOrder = p1.props.layoutOrder
-	local Size = p1.props.size
-	local LogData = p1.state.logData
-	local AbsSize = p1.state.absSize
-	local CanvasPos = p1.state.canvasPos
-	local WordWrap = p1.state.wordWrap
+	local LayoutOrder = p2.props.layoutOrder
+	local Size = p2.props.size
+	local LogData = p2.state.logData
+	local AbsSize = p2.state.absSize
+	local CanvasPos = p2.state.canvasPos
+	local WordWrap = p2.state.wordWrap
 	local Frames = {}
 	local LayoutOrder1 = 1
 	local YOffset1 = 0
 	
-	if p1.ref.current and LogData then
+	if p2.ref.current and LogData then
 		local XDelta = AbsSize.X - TextFrameHeight
 		local YOffset = -1
-		local A = 0
+		local v2 = 0
 		
-		local function createOnButtonPress(p2)
-			-- upvalues: p1 (copy)
+		local function _(p3)
+			-- upvalues: p2 (copy)
 			return function()
-				-- upvalues: p2 (copy), p1 (upval)
-				p2.Expanded = not p2.Expanded
-				p1:setState({})
+				-- upvalues: p3 (copy), p2 (upval)
+				p3.Expanded = not p3.Expanded
+				p2:setState({})
 			end
 		end
 		
-		local function addContextEntries(TextLabels, Context, TextColor3, p2: number, p3)
-			-- upvalues: RoactModule (upval), BannerButtonModule (upval), MainWindow (upval), p1 (copy), Log (upval), addContextEntries (copy), DevConsoleFixMultilineContext (upval), TextFramePadding (upval)
-			if p2 >= 3 then return end
+		local function addContextEntries(TextLabels, Context, TextColor3, p3: number, p4)
+			-- upvalues: RoactModule (upval), BannerButtonModule (upval), MainWindow (upval), p2 (copy), Log (upval), addContextEntries (copy), DevConsoleFixMultilineContext (upval), TextFramePadding (upval)
+			if p3 >= 3 then return end
 			local List = {}
 			
 			for i in Context do
@@ -172,15 +169,15 @@ function LogOutput.render(p1)
 			table.sort(List, function(A, B): boolean
 				return tostring(A) < tostring(B)
 			end)
-			local A = p2 * 20 + 20
+			local v3 = p3 * 20 + 20
 			
-			for _, Value in List do
-				local ContextEntry = Context[Value]
-				p3.i += 1
-				local I = p3.i
-				local Text: string = `Ctx_{p2}_{tostring(Value)}`
+			for _, value in List do
+				local ContextEntry = Context[value]
+				p4.i += 1
+				local I = p4.i
+				local Text: string = `Ctx_{p3}_{tostring(value)}`
 				
-				if type(ContextEntry) == "table" and p2 + 1 < 3 then
+				if type(ContextEntry) == "table" and p3 + 1 < 3 then
 					TextLabels[Text] = RoactModule.createElement(BannerButtonModule, {
 						isExpandable = true,
 						hideLines = true,
@@ -188,32 +185,32 @@ function LogOutput.render(p1)
 						isExpanded = ContextEntry._expanded,
 						layoutOrder = I,
 						onButtonPress = function()
-							-- upvalues: ContextEntry (copy), p1 (upval)
+							-- upvalues: ContextEntry (copy), p2 (upval)
 							ContextEntry._expanded = not ContextEntry._expanded
-							p1:setState({})
+							p2:setState({})
 						end
 					}, {
 						Label = RoactModule.createElement("TextLabel", {
 							BackgroundTransparency = 1,
-							Text = `{tostring(Value)}: \{...}`,
+							Text = `{tostring(value)}: \{...}`,
 							TextSize = MainWindow,
 							Font = Log,
 							TextColor3 = TextColor3,
-							Size = UDim2.new(1, -(A + 20), 1, 0),
-							Position = UDim2.fromOffset(A + 20, 0),
+							Size = UDim2.new(1, -(v3 + 20), 1, 0),
+							Position = UDim2.fromOffset(v3 + 20, 0),
 							TextXAlignment = Enum.TextXAlignment.Left
 						})
 					})
 					
 					if ContextEntry._expanded then
-						addContextEntries(TextLabels, ContextEntry, TextColor3, p2 + 1, p3)
+						addContextEntries(TextLabels, ContextEntry, TextColor3, p3 + 1, p4)
 					end
 				elseif DevConsoleFixMultilineContext then
-					local _, Replaced2 = string.gsub(`{tostring(Value)}: {tostring(ContextEntry)}`, "\n", "")
+					local _, Replaced2 = string.gsub(`{tostring(value)}: {tostring(ContextEntry)}`, "\n", "")
 					local NewReplaced = Replaced2 + 1
 					TextLabels[Text] = RoactModule.createElement("TextLabel", {
 						BackgroundTransparency = 1,
-						Text = `{tostring(Value)}: {tostring(ContextEntry)}`,
+						Text = `{tostring(value)}: {tostring(ContextEntry)}`,
 						TextSize = MainWindow,
 						Font = Log,
 						TextColor3 = TextColor3,
@@ -221,12 +218,12 @@ function LogOutput.render(p1)
 						LayoutOrder = I,
 						TextXAlignment = Enum.TextXAlignment.Left
 					}, {
-						Padding = RoactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, A + 20) })
+						Padding = RoactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, v3 + 20) })
 					})
 				else
 					TextLabels[Text] = RoactModule.createElement("TextLabel", {
 						BackgroundTransparency = 1,
-						Text = `{tostring(Value)}: {tostring(ContextEntry)}`,
+						Text = `{tostring(value)}: {tostring(ContextEntry)}`,
 						TextSize = MainWindow,
 						Font = Log,
 						TextColor3 = TextColor3,
@@ -234,7 +231,7 @@ function LogOutput.render(p1)
 						LayoutOrder = I,
 						TextXAlignment = Enum.TextXAlignment.Left
 					}, {
-						Padding = RoactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, A + 20) })
+						Padding = RoactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, v3 + 20) })
 					})
 				end
 			end
@@ -246,7 +243,7 @@ function LogOutput.render(p1)
 			local Key1 = Key
 			local Message = Key1.Message
 			local CharCount = Key1.CharCount
-			local CeiledY = if WordWrap and XDelta > 0 then math.ceil(Key1.Dims.Y * math.ceil(Key1.Dims.X / XDelta)) else Key1.Dims.Y
+			local Ceiled = if WordWrap and XDelta > 0 then math.ceil(Key1.Dims.Y * math.ceil(Key1.Dims.X / XDelta)) else Key1.Dims.Y
 			local YOffset3 = 0
 			
 			if Key1.Context then
@@ -256,11 +253,11 @@ function LogOutput.render(p1)
 					YOffset3 += countContextLines(Key1.Context, 0) * (MainWindow + TextFramePadding)
 				end
 			end
-			local YOffset2 = CeiledY + YOffset3
+			local YOffset2 = Ceiled + YOffset3
 			LayoutOrder1 += 1
 			
 			if CanvasPos.Y <= YOffset1 + YOffset2 then
-				if A < AbsSize.Y then
+				if v2 < AbsSize.Y then
 					local Text = ConstantsModule.Color.Text
 					local Error = ""
 					
@@ -290,9 +287,9 @@ function LogOutput.render(p1)
 							size = UDim2.new(1, 0, 0, MainWindow),
 							isExpanded = Key1.Expanded,
 							onButtonPress = function()
-								-- upvalues: Key1 (copy), p1 (copy)
+								-- upvalues: Key1 (copy), p2 (copy)
 								Key1.Expanded = not Key1.Expanded
-								p1:setState({})
+								p2:setState({})
 							end
 						}, {
 							Label = RoactModule.createElement("TextLabel", {
@@ -330,20 +327,20 @@ function LogOutput.render(p1)
 							Font = Log,
 							TextXAlignment = Enum.TextXAlignment.Left,
 							TextWrapped = WordWrap,
-							Size = UDim2.new(1, 0, 0, CeiledY),
+							Size = UDim2.new(1, 0, 0, Ceiled),
 							Position = UDim2.new(0, TextFrameHeight, 0, 0)
 						}),
 						context = Key1.Context and RoactModule.createElement("Frame", {
 							BackgroundTransparency = 1,
 							Size = UDim2.new(1, -TextFrameHeight, 0, YOffset3),
-							Position = UDim2.new(0, TextFrameHeight, 0, CeiledY + TextFramePadding)
+							Position = UDim2.new(0, TextFrameHeight, 0, Ceiled + TextFramePadding)
 						}, TextLabels)
 					})
 				end
 				if YOffset < 0 then
 					YOffset = YOffset1
 				else
-					A = A + YOffset2 + TextFramePadding
+					v2 = v2 + YOffset2 + TextFramePadding
 				end
 			end
 			YOffset1 = YOffset1 + YOffset2 + TextFramePadding
@@ -380,7 +377,7 @@ function LogOutput.render(p1)
 		CanvasSize = UDim2.new(0, 0, 0, YOffset1),
 		CanvasPosition = CanvasPos,
 		LayoutOrder = LayoutOrder,
-		[RoactModule.Ref] = p1.ref
+		[RoactModule.Ref] = p2.ref
 	}, Frames)
 end
 

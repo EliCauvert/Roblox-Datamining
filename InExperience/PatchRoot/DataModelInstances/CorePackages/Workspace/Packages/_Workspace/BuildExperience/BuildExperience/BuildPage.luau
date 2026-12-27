@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 40.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
 local PrepareBuildModelSelectionTargetModule = require(BuildExperience.Chat.prepareBuildModelSelectionTarget)
 local GetBuildModelSelectionStoreModule = require(BuildExperience.Stores.GetBuildModelSelectionStore)
 local FoundationModule = require(Parent.Foundation)
-local NavigationModule = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -18,7 +14,7 @@ local Loading = FoundationModule.Loading
 local OverlayProvider = FoundationModule.OverlayProvider
 local View = FoundationModule.View
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
-local UseNavigationFocusFunction = NavigationModule.useNavigationFocus
+local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local Button = FoundationModule.Button
@@ -81,7 +77,7 @@ local GetBuildHomeTabStoreModule = if FFlagBuildExperiencePreviewsTabModule then
 local UseThemeBackgroundFunction = require(Parent.ThemeBackground).useThemeBackground
 local FFlagBuildWithGroupsModule = require(script.Parent.Flags.FFlagBuildWithGroups)
 local BuildHomeTabsContainerModule = if FFlagBuildExperiencePreviewsTabModule then require(script.Parent.Components.BuildHomeTabs.BuildHomeTabsContainer) else nil
-local BuildHomeTab = if FFlagBuildInspirationTabModule then require(script.Parent.Stores.GetBuildHomeTabStore.createBuildHomeTabStore).BUILD_HOME_TAB else nil
+local BUILDHOMETAB = if FFlagBuildInspirationTabModule then require(script.Parent.Stores.GetBuildHomeTabStore.createBuildHomeTabStore).BUILD_HOME_TAB else nil
 local BuildInspirationConstantsModule = if FFlagBuildInspirationTabModule then require(script.Parent.Inspiration.BuildInspirationConstants) else nil
 local BuildInspirationSeeMorePageModule = if FFlagBuildInspirationTabModule then require(script.Parent.Inspiration.BuildInspirationSeeMorePage) else nil
 local RegisterBuildSduiActionsModule = if FFlagBuildInspirationTabModule then require(script.Parent.registerBuildSduiActions) else nil
@@ -98,7 +94,6 @@ local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.F
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local GetAdsCampaignDeepLinkStoreModule = require(BuildExperience.Stores.GetAdsCampaignDeepLinkStore)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
-local FFlagBuildExperienceUnreadMetricsModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadMetrics)
 local FFlagBuildAdUpsellModule1 = FFlagBuildAdUpsellModule or FFlagBuildExperienceMonetizationNativeUIModule
 local NoFFlagEnableBuildTabOverride = not FFlagEnableBuildTabOverride
 local BuildEligibilityDialogModule = require(script.Parent.Components.BuildEligibilityDialog)
@@ -109,11 +104,11 @@ local FFlagBuildComingSoonModule = require(script.Parent.Flags.FFlagBuildComingS
 local PublishSheetControllerModule = if FFlagBuildPublishNavigationSheetModule then require(script.Parent.Components.PublishSheet.PublishSheetController) else nil
 local UseTTINavigationTrackingFunction = require(Parent.TTINavigationTracking).useTTINavigationTracking
 
-if FFlagBuildExperienceUnreadMetricsModule then
+if require(BuildExperience.Flags.FFlagBuildExperienceUnreadMetrics) then
 	require(BuildExperience.Telemetry.registerUnreadStoreReporter)()
 end
 local FFlagBuildExperienceStepListModule1 = CreatorAgentChatModule.FFlagBuildExperienceGameListLiveHeader and FFlagBuildExperienceStepListModule
-local BuildInfo = {
+local config = {
 	BuildSearch = "BuildSearch",
 	BuildAgents = "BuildAgents",
 	BuildAgentDetails = "BuildAgentDetails",
@@ -124,17 +119,17 @@ local BuildInfo = {
 	BuildInspirationSeeMore = if FFlagBuildInspirationTabModule then BuildInspirationConstantsModule.SeeMoreScreen else nil
 }
 
-local function shouldShowSearchEmptyState(DraftQuery, Results) --[[ Line: 186 | Recovered 2 calls inlined by the compiler ]]
-	return DraftQuery == "" or (DraftQuery ~= Results.query or Results.isSettledNoResults)
+local function _(Query, p1)
+	return Query == "" or (Query ~= p1.query or p1.isSettledNoResults)
 end
 
-local function findGroup(p1, Name)
+local _ = function(p1, Name)
 	if p1 == nil or Name == nil then
 		return nil
 	end
-	for _, Group in p1.groups do
-		if Group.name == Name then
-			return Group
+	for _, group in p1.groups do
+		if group.name == Name then
+			return group
 		end
 	end
 	return nil
@@ -145,7 +140,6 @@ local function useLiveSubagentTaskState(Navigation)
 	local Target = BuildNavigationParamsModule.getTarget(Navigation)
 	assert(Target ~= nil, "Agent pages require a build target")
 	local CreatorAgentChatStore = CreatorAgentChatModule.getCreatorAgentChatStore()
-	local UseSignalStateResult = if FFlagBuildExperienceModelPickerModule then SignalsReactModule.useSignalState(LocalUserIdStore.getCurrentUserId) else nil
 	
 	return UseSessionSummaryModule((ReactModule.useMemo(function()
 		-- upvalues: CreatorAgentChatStore (copy), Target (copy)
@@ -155,14 +149,14 @@ local function useLiveSubagentTaskState(Navigation)
 		Target.universeId,
 		Target.placeId,
 		Target.sessionId,
-		UseSignalStateResult
+		if FFlagBuildExperienceModelPickerModule then SignalsReactModule.useSignalState(LocalUserIdStore.getCurrentUserId) else nil
 	}))).subagentTaskState or BuildNavigationParamsModule.getSubagentTaskState(Navigation)
 end
 
 local function useOpenBuildChat(Navigation, MyCreations)
-	-- upvalues: ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), PrepareBuildModelSelectionTargetModule (copy), FFlagBuildExperienceChatOpenIdModule (copy), FFlagBuildExperienceChatOpenTelemetryModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), BuildInfo (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), PrepareBuildModelSelectionTargetModule (copy), FFlagBuildExperienceChatOpenIdModule (copy), FFlagBuildExperienceChatOpenTelemetryModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), config (copy)
 	return ReactModule.useCallback(function(Tbl, p2)
-		-- upvalues: FFlagBuildExperienceModelPickerModule (upval), PrepareBuildModelSelectionTargetModule (upval), FFlagBuildExperienceChatOpenIdModule (upval), FFlagBuildExperienceChatOpenTelemetryModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildExperienceEventContextTelemetryModule (upval), MyCreations (copy), Navigation (copy), BuildInfo (upval)
+		-- upvalues: FFlagBuildExperienceModelPickerModule (upval), PrepareBuildModelSelectionTargetModule (upval), FFlagBuildExperienceChatOpenIdModule (upval), FFlagBuildExperienceChatOpenTelemetryModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildExperienceEventContextTelemetryModule (upval), MyCreations (copy), Navigation (copy), config (upval)
 		if FFlagBuildExperienceModelPickerModule then
 			Tbl = PrepareBuildModelSelectionTargetModule(Tbl)
 		end
@@ -181,7 +175,7 @@ local function useOpenBuildChat(Navigation, MyCreations)
 				context = if FFlagBuildExperienceEventContextTelemetryModule then p2 or MyCreations else nil
 			})
 		end
-		Navigation.navigate(BuildInfo.BuildChat, { target = Tbl })
+		Navigation.navigate(config.BuildChat, { target = Tbl })
 	end, {
 		Navigation,
 		if FFlagBuildExperienceEventContextTelemetryModule then MyCreations else nil
@@ -202,10 +196,12 @@ local function useHomeConfigurationPages(Navigation)
 				
 				return
 			end
-			local ScreenByPageEntry = BuildOverflowMenuScreensModule.SCREEN_BY_PAGE[p2]
+			local SCREENBYPAGEEntry = BuildOverflowMenuScreensModule.SCREEN_BY_PAGE[p2]
 			
-			if ScreenByPageEntry ~= nil then
-				Navigation.navigate(ScreenByPageEntry, { target = Target })
+			if SCREENBYPAGEEntry ~= nil then
+				Navigation.navigate(SCREENBYPAGEEntry, { target = Target })
+				
+				return
 			end
 		end, { Navigation }),
 		publishSheetTarget = UseStateResult,
@@ -264,7 +260,7 @@ local function BuildMonetizationScreen(p2)
 end
 
 local function BuildHomeScreen(p2)
-	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useHomeConfigurationPages (copy), UseThemeBackgroundFunction (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), ReactModule (copy), GetBuildUserHistoryStoreModule (copy), FFlagBuildAdUpsellModule (copy), GetAdsCampaignDeepLinkStoreModule (copy), SendBuildExperienceEventModule (copy), ResumeBuildChatModule (copy), GetSearchQueryStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceStepListModule1 (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), BuildInfo (copy), FFlagBuildInspirationTabModule (copy), BuildHomeTab (copy), MyCreationsTabModule (copy), FullscreenPageWithSafeArea (copy), View (copy), BuildPageHeaderModule (copy), BuildHomeTabsContainerModule (copy), FFlagBuildPublishNavigationSheetModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
+	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useHomeConfigurationPages (copy), UseThemeBackgroundFunction (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), ReactModule (copy), GetBuildUserHistoryStoreModule (copy), FFlagBuildAdUpsellModule (copy), GetAdsCampaignDeepLinkStoreModule (copy), SendBuildExperienceEventModule (copy), ResumeBuildChatModule (copy), GetSearchQueryStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceStepListModule1 (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), config (copy), FFlagBuildInspirationTabModule (copy), BUILDHOMETAB (copy), MyCreationsTabModule (copy), FullscreenPageWithSafeArea (copy), View (copy), BuildPageHeaderModule (copy), BuildHomeTabsContainerModule (copy), FFlagBuildPublishNavigationSheetModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
 	local ScreenProps = p2.screenProps or {}
 	local Navigation = p2.navigation
 	local UseBuildPageLayoutModuleResult = UseBuildPageLayoutModule()
@@ -324,24 +320,24 @@ local function BuildHomeScreen(p2)
 	local SearchQueryStore = ScreenProps.searchQueryStore or GetSearchQueryStoreModule()
 	local IsGames = if (FFlagBuildUpdatedSearchUXForGAModule or FFlagBuildExperienceStepListModule1) and FFlagBuildExperiencePreviewsTabModule then GetBuildHomeTabStoreModule().useTab() == "Games" else nil
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: SearchQueryStore (copy), FFlagBuildExperienceHomeTelemetryModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildUpdatedSearchUXForGAModule (upval), Navigation (copy), BuildInfo (upval)
+		-- upvalues: SearchQueryStore (copy), FFlagBuildExperienceHomeTelemetryModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildUpdatedSearchUXForGAModule (upval), Navigation (copy), config (upval)
 		if FFlagBuildExperienceHomeTelemetryModule then
 			SendBuildExperienceEventModule("SEARCH_OPEN", {}, { context = "home_header" })
 		end
 		SearchQueryStore.beginSearch()
 		
 		if not FFlagBuildUpdatedSearchUXForGAModule then
-			Navigation.navigate(BuildInfo.BuildSearch, { searchQueryStore = SearchQueryStore })
+			Navigation.navigate(config.BuildSearch, { searchQueryStore = SearchQueryStore })
 		end
 	end, { Navigation, SearchQueryStore })
 	local IsUseTabResultMatch = true
 	local UseResult1 = nil
 	
 	if FFlagBuildInspirationTabModule then
-		IsUseTabResultMatch = GetBuildHomeTabStoreModule().useTab() == BuildHomeTab.Games
+		IsUseTabResultMatch = GetBuildHomeTabStoreModule().useTab() == BUILDHOMETAB.Games
 		UseResult1 = ReactModule.useCallback(function(Sort)
-			-- upvalues: Navigation (copy), BuildInfo (upval)
-			Navigation.navigate(BuildInfo.BuildInspirationSeeMore, { sort = Sort })
+			-- upvalues: Navigation (copy), config (upval)
+			Navigation.navigate(config.BuildInspirationSeeMore, { sort = Sort })
 		end, { Navigation })
 	end
 	local Element = ReactModule.createElement(MyCreationsTabModule, {
@@ -405,42 +401,35 @@ end
 
 local function BuildHomeOrComingSoonScreen(p2)
 	-- upvalues: UniversalAppPolicyModule (copy), ReactModule (copy), BuildComingSoonViewModule (copy), BuildHomeScreen (copy)
-	if UniversalAppPolicyModule.useAppPolicy(function(p3)
+	return if UniversalAppPolicyModule.useAppPolicy(function(p3)
 		return p3.getCanViewBuildComingSoon()
-	end) then
-		return ReactModule.createElement(BuildComingSoonViewModule)
-	else
-		return ReactModule.createElement(BuildHomeScreen, p2)
-	end
+	end) then ReactModule.createElement(BuildComingSoonViewModule) else ReactModule.createElement(BuildHomeScreen, p2)
 end
 
 local function BuildSearchResults(p2)
-	-- upvalues: ReactModule (copy), SearchEmptyStateModule (copy), ExperienceResultsListModule (copy), shouldShowSearchEmptyState (copy)
+	-- upvalues: ReactModule (copy), SearchEmptyStateModule (copy), ExperienceResultsListModule (copy)
 	local UseDraftQueryResult = p2.searchQueryStore.useDraftQuery()
 	local Current = p2.closingSnapshot.current
 	local Results = if Current == nil then p2.results else Current.results
+	local IsUseDraftQueryResultMatch = if Current == nil then UseDraftQueryResult == "" or (UseDraftQueryResult ~= Results.query or Results.isSettledNoResults) else Current.showEmptyState
 	
-	if if Current == nil then shouldShowSearchEmptyState(UseDraftQueryResult, Results) else Current.showEmptyState then
-		return ReactModule.createElement(SearchEmptyStateModule, { testId = "SearchPage.EmptyState" })
-	else
-		return ReactModule.createElement(ExperienceResultsListModule, {
-			testIdPrefix = "SearchPage",
-			items = Results.items,
-			hasDisplayedItems = #Results.displayedItems > 0,
-			hasDisplayedResult = Results.hasDisplayedResult,
-			hasPendingSummary = Results.hasPendingSummary,
-			listStatus = Results.listStatus,
-			failedLoadMore = Results.failedLoadMore,
-			retryLoadMore = Results.retryLoadMore,
-			loadError = Results.loadError,
-			onOpenChat = p2.onOpenChat,
-			onRowOpened = Results.acknowledgeGame
-		})
-	end
+	return if IsUseDraftQueryResultMatch then ReactModule.createElement(SearchEmptyStateModule, { testId = "SearchPage.EmptyState" }) else ReactModule.createElement(ExperienceResultsListModule, {
+		testIdPrefix = "SearchPage",
+		items = Results.items,
+		hasDisplayedItems = #Results.displayedItems > 0,
+		hasDisplayedResult = Results.hasDisplayedResult,
+		hasPendingSummary = Results.hasPendingSummary,
+		listStatus = Results.listStatus,
+		failedLoadMore = Results.failedLoadMore,
+		retryLoadMore = Results.retryLoadMore,
+		loadError = Results.loadError,
+		onOpenChat = p2.onOpenChat,
+		onRowOpened = Results.acknowledgeGame
+	})
 end
 
 local function BuildSearchScreen(p2)
-	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseOnScreenKeyboardVisibleModule (copy), GetSearchQueryStoreModule (copy), SignalsReactModule (copy), UseLocalizationFunction (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), UseMyCreationsResultsModule (copy), ReactModule (copy), UseScrollPerformanceTrackerModule (copy), ExperienceResultsLoadingSkeletonModule (copy), FullscreenPageWithSafeArea (copy), SearchPageContainerModule (copy), BuildSearchResults (copy), shouldShowSearchEmptyState (copy)
+	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseOnScreenKeyboardVisibleModule (copy), GetSearchQueryStoreModule (copy), SignalsReactModule (copy), UseLocalizationFunction (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), UseMyCreationsResultsModule (copy), ReactModule (copy), UseScrollPerformanceTrackerModule (copy), ExperienceResultsLoadingSkeletonModule (copy), FullscreenPageWithSafeArea (copy), SearchPageContainerModule (copy), BuildSearchResults (copy)
 	local ScreenProps = p2.screenProps or {}
 	local Navigation = p2.navigation
 	local UseBuildPageLayoutModuleResult = UseBuildPageLayoutModule()
@@ -470,19 +459,15 @@ local function BuildSearchScreen(p2)
 	UseScrollPerformanceTrackerModule("LuaApp_Build_Search_Scroll", UseRefResult1)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseMyCreationsResultsModuleResult1 (copy), ReactModule (upval), ExperienceResultsLoadingSkeletonModule (upval)
-		if UseMyCreationsResultsModuleResult1.isLoadingMore then
-			return ReactModule.createElement(ExperienceResultsLoadingSkeletonModule, { LayoutOrder = 1, index = 1, testIdPrefix = "SearchPage" })
-		else
-			return nil
-		end
+		return if UseMyCreationsResultsModuleResult1.isLoadingMore then ReactModule.createElement(ExperienceResultsLoadingSkeletonModule, { LayoutOrder = 1, index = 1, testIdPrefix = "SearchPage" }) else nil
 	end, { UseMyCreationsResultsModuleResult1.isLoadingMore })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: SearchQueryStoreParam (copy), UseRefResult (copy), UseMyCreationsResultsModuleResult (copy), Navigation (copy), shouldShowSearchEmptyState (upval)
+		-- upvalues: SearchQueryStoreParam (copy), UseRefResult (copy), UseMyCreationsResultsModuleResult (copy), Navigation (copy)
 		local DraftQuery = SearchQueryStoreParam.getDraftQuery()
 		UseRefResult.current = {
 			query = DraftQuery,
 			results = UseMyCreationsResultsModuleResult,
-			showEmptyState = shouldShowSearchEmptyState(DraftQuery, UseMyCreationsResultsModuleResult)
+			showEmptyState = DraftQuery == "" or (DraftQuery ~= UseMyCreationsResultsModuleResult.query or UseMyCreationsResultsModuleResult.isSettledNoResults)
 		}
 		SearchQueryStoreParam.endSearch()
 		Navigation.goBack()
@@ -574,35 +559,6 @@ local function BuildGetUsersScreen(p2)
 	local UseAdsStatsPageViewModelModuleResult = UseAdsStatsPageViewModelModule(UniverseId)
 	local Element = ReactModule.createElement(AdsStatsViewModule, UseAdsStatsPageViewModelModuleResult)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
-	local NoHasCampaigns: boolean = not UseAdsStatsPageViewModelModuleResult.isLoading and (not UseAdsStatsPageViewModelModuleResult.isFailed and not UseAdsStatsPageViewModelModuleResult.hasCampaigns)
-	local Element1 = if UseAdsStatsPageViewModelModuleResult.isLoading or UseAdsStatsPageViewModelModuleResult.isFailed then nil else ReactModule.createElement(View, {
-		tag = "col size-full-0 auto-y",
-		testId = "BuildPage.GetUsers.Footer"
-	}, {
-		ToastAnchor = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "size-full-0",
-			testId = "BuildPage.GetUsers.ToastAnchor",
-			ref = UseStateResult2
-		}),
-		Actions = ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			tag = "row size-full-0 auto-y padding-y-medium",
-			testId = "BuildPage.GetUsers.Actions"
-		}, {
-			Create = ReactModule.createElement(Button, {
-				testId = "BuildPage.GetUsers.Create",
-				text = UseAdsStatsPageViewModelModuleResult.createButtonText,
-				icon = if UseAdsStatsPageViewModelModuleResult.createButtonIsExternal then IconName.ArrowUpRightFromSquare else nil,
-				size = InputSize.Large,
-				variant = ButtonVariant.Emphasis,
-				fillBehavior = FillBehavior.Fill,
-				width = UDim.new(1, 0),
-				isLoading = UseAdsStatsPageViewModelModuleResult.isPromotionCreatePending,
-				onActivated = UseAdsStatsPageViewModelModuleResult.onCreatePrimary
-			})
-		})
-	})
 	
 	return ReactModule.createElement(FullscreenPageWithSafeArea, {
 		includeStatusBar = true,
@@ -616,8 +572,35 @@ local function BuildGetUsersScreen(p2)
 			title = PageTitle,
 			onClose = UseResult,
 			content = Element,
-			footer = Element1,
-			disableScrolling = NoHasCampaigns,
+			footer = if UseAdsStatsPageViewModelModuleResult.isLoading or UseAdsStatsPageViewModelModuleResult.isFailed then nil else ReactModule.createElement(View, {
+				tag = "col size-full-0 auto-y",
+				testId = "BuildPage.GetUsers.Footer"
+			}, {
+				ToastAnchor = ReactModule.createElement(View, {
+					LayoutOrder = 1,
+					tag = "size-full-0",
+					testId = "BuildPage.GetUsers.ToastAnchor",
+					ref = UseStateResult2
+				}),
+				Actions = ReactModule.createElement(View, {
+					LayoutOrder = 2,
+					tag = "row size-full-0 auto-y padding-y-medium",
+					testId = "BuildPage.GetUsers.Actions"
+				}, {
+					Create = ReactModule.createElement(Button, {
+						testId = "BuildPage.GetUsers.Create",
+						text = UseAdsStatsPageViewModelModuleResult.createButtonText,
+						icon = if UseAdsStatsPageViewModelModuleResult.createButtonIsExternal then IconName.ArrowUpRightFromSquare else nil,
+						size = InputSize.Large,
+						variant = ButtonVariant.Emphasis,
+						fillBehavior = FillBehavior.Fill,
+						width = UDim.new(1, 0),
+						isLoading = UseAdsStatsPageViewModelModuleResult.isPromotionCreatePending,
+						onActivated = UseAdsStatsPageViewModelModuleResult.onCreatePrimary
+					})
+				})
+			}),
+			disableScrolling = not UseAdsStatsPageViewModelModuleResult.isLoading and (not UseAdsStatsPageViewModelModuleResult.isFailed and not UseAdsStatsPageViewModelModuleResult.hasCampaigns),
 			headerTrailing = ReactModule.createElement(AdsManagerMenuButtonModule, {
 				testId = "BuildPage.GetUsersPage.AdsManagerMenu",
 				universeId = UniverseId
@@ -635,14 +618,14 @@ end
 
 local List = {
 	{
-		[BuildInfo.BuildHome] = {
+		[config.BuildHome] = {
 			screen = if FFlagBuildComingSoonModule then BuildHomeOrComingSoonScreen else BuildHomeScreen
 		}
 	},
 	{
-		[BuildInfo.BuildChat] = {
+		[config.BuildChat] = {
 			screen = function(p2)
-				-- upvalues: BuildNavigationParamsModule (copy), FFlagBuildExperienceAnalytics (copy), GetBuildExperienceRefreshStoreModule (copy), UseBuildPageLayoutModule (copy), FFlagBuildAdUpsellModule1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagBuildChatCardCarouselModule (copy), UseNavigationFocusFunction (copy), UseOnScreenKeyboardVisibleModule (copy), ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), PrepareBuildModelSelectionTargetModule (copy), GetBuildModelSelectionStoreModule (copy), FFlagBuildWithGroupsModule (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildPublishNavigationSheetModule (copy), BuildOverflowMenuScreensModule (copy), FFlagBuildExperienceLibrary (copy), OpenLibraryModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), BuildInfo (copy), FFlagEnableBuildAdPromotionModule (copy), BuildChatPageModule (copy), FullscreenPageWithSafeArea (copy), PrivateInvitesPickerHostModule (copy), PublishSheetControllerModule (copy)
+				-- upvalues: BuildNavigationParamsModule (copy), FFlagBuildExperienceAnalytics (copy), GetBuildExperienceRefreshStoreModule (copy), UseBuildPageLayoutModule (copy), FFlagBuildAdUpsellModule1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagBuildChatCardCarouselModule (copy), UseNavigationFocusFunction (copy), UseOnScreenKeyboardVisibleModule (copy), ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), PrepareBuildModelSelectionTargetModule (copy), GetBuildModelSelectionStoreModule (copy), FFlagBuildWithGroupsModule (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildPublishNavigationSheetModule (copy), BuildOverflowMenuScreensModule (copy), FFlagBuildExperienceLibrary (copy), OpenLibraryModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), config (copy), FFlagEnableBuildAdPromotionModule (copy), BuildChatPageModule (copy), FullscreenPageWithSafeArea (copy), PrivateInvitesPickerHostModule (copy), PublishSheetControllerModule (copy)
 				local Navigation = p2.navigation
 				local Target = BuildNavigationParamsModule.getTarget(Navigation)
 				local InitialPrompt = if FFlagBuildExperienceAnalytics then BuildNavigationParamsModule.getInitialPrompt(Navigation) else nil
@@ -708,11 +691,15 @@ local List = {
 							UseRefResult.current = Current
 						end
 						UseStateResult2_1(true)
-					else
-						local ScreenByPageEntry = BuildOverflowMenuScreensModule.SCREEN_BY_PAGE[p3]
 						
-						if ScreenByPageEntry ~= nil then
-							Navigation.navigate(ScreenByPageEntry, { target = Target })
+						return
+					else
+						local SCREENBYPAGEEntry = BuildOverflowMenuScreensModule.SCREEN_BY_PAGE[p3]
+						
+						if SCREENBYPAGEEntry ~= nil then
+							Navigation.navigate(SCREENBYPAGEEntry, { target = Target })
+							
+							return
 						end
 					end
 				end, { Navigation, Target })
@@ -745,12 +732,12 @@ local List = {
 					end
 				end, { UseResult5 })
 				local UseResult8 = ReactModule.useCallback(function()
-					-- upvalues: Navigation (copy), BuildInfo (upval), Target (copy)
-					Navigation.navigate(BuildInfo.BuildAgents, { target = Target })
+					-- upvalues: Navigation (copy), config (upval), Target (copy)
+					Navigation.navigate(config.BuildAgents, { target = Target })
 				end, { Navigation, Target })
 				local UseResult9 = ReactModule.useCallback(function(p3)
-					-- upvalues: Navigation (copy), BuildInfo (upval), Target (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval)
-					Navigation.navigate(BuildInfo.BuildCreatorCredit, {
+					-- upvalues: Navigation (copy), config (upval), Target (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval)
+					Navigation.navigate(config.BuildCreatorCredit, {
 						target = Target,
 						entryContext = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then p3 or "overflow_menu" else nil
 					})
@@ -760,8 +747,8 @@ local List = {
 					Navigation.navigate(p3, { target = Target })
 				end, { Navigation })
 				local UseResult11 = if FFlagEnableBuildAdPromotionModule then ReactModule.useCallback(function()
-					-- upvalues: Navigation (copy), BuildInfo (upval), Target (copy)
-					Navigation.navigate(BuildInfo.BuildGetUsers, { target = Target })
+					-- upvalues: Navigation (copy), config (upval), Target (copy)
+					Navigation.navigate(config.BuildGetUsers, { target = Target })
 				end, { Navigation, Target }) else nil
 				local UseResult12 = ReactModule.useCallback(function(Target)
 					-- upvalues: Navigation (copy), BuildExperienceRefreshStoreModule (copy)
@@ -847,30 +834,12 @@ local List = {
 		}
 	},
 	{
-		[BuildInfo.BuildAgents] = {
+		[config.BuildAgents] = {
 			screen = function(p2)
-				-- upvalues: UseBuildPageLayoutModule (copy), useLiveSubagentTaskState (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), BuildInfo (copy), BuildNavigationParamsModule (copy), SubagentStatusModule (copy), FullscreenPageWithSafeArea (copy), OverflowMenuPageShellModule (copy)
+				-- upvalues: UseBuildPageLayoutModule (copy), useLiveSubagentTaskState (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), config (copy), BuildNavigationParamsModule (copy), SubagentStatusModule (copy), FullscreenPageWithSafeArea (copy), OverflowMenuPageShellModule (copy)
 				local Navigation = p2.navigation
 				local UseBuildPageLayoutModuleResult = UseBuildPageLayoutModule()
 				local UseLiveSubagentTaskStateResult = useLiveSubagentTaskState(Navigation)
-				local Agents = UseLocalizationFunction({
-					agents = LocalizationStringsModule.SUBAGENT_STATUS_AGENTS
-				}).agents
-				local UseResult = ReactModule.useCallback(function()
-					-- upvalues: Navigation (copy)
-					Navigation.goBack()
-				end, { Navigation })
-				local Element = ReactModule.createElement(SubagentStatusModule.AgentsList, {
-					testId = "BuildPage.AgentsList",
-					groups = if UseLiveSubagentTaskStateResult == nil then {} else UseLiveSubagentTaskStateResult.groups,
-					onAgentActivated = ReactModule.useCallback(function(p3)
-						-- upvalues: Navigation (copy), BuildInfo (upval), BuildNavigationParamsModule (upval)
-						Navigation.navigate(BuildInfo.BuildAgentDetails, {
-							target = BuildNavigationParamsModule.getTarget(Navigation),
-							subagentTaskGroupName = p3.name
-						})
-					end, { Navigation })
-				})
 				
 				return ReactModule.createElement(FullscreenPageWithSafeArea, {
 					includeStatusBar = true,
@@ -881,16 +850,31 @@ local List = {
 					Page = ReactModule.createElement(OverflowMenuPageShellModule, {
 						scrollPerformanceIntervalName = "LuaApp_Build_Agents_Scroll",
 						testId = "BuildPage.AgentsPage",
-						title = Agents,
-						onClose = UseResult,
-						content = Element
+						title = UseLocalizationFunction({
+							agents = LocalizationStringsModule.SUBAGENT_STATUS_AGENTS
+						}).agents,
+						onClose = ReactModule.useCallback(function()
+							-- upvalues: Navigation (copy)
+							Navigation.goBack()
+						end, { Navigation }),
+						content = ReactModule.createElement(SubagentStatusModule.AgentsList, {
+							testId = "BuildPage.AgentsList",
+							groups = if UseLiveSubagentTaskStateResult == nil then {} else UseLiveSubagentTaskStateResult.groups,
+							onAgentActivated = ReactModule.useCallback(function(p3)
+								-- upvalues: Navigation (copy), config (upval), BuildNavigationParamsModule (upval)
+								Navigation.navigate(config.BuildAgentDetails, {
+									target = BuildNavigationParamsModule.getTarget(Navigation),
+									subagentTaskGroupName = p3.name
+								})
+							end, { Navigation })
+						})
 					})
 				})
 			end
 		}
 	},
 	{
-		[BuildInfo.BuildAgentDetails] = {
+		[config.BuildAgentDetails] = {
 			screen = function(p2)
 				-- upvalues: UseBuildPageLayoutModule (copy), useLiveSubagentTaskState (copy), BuildNavigationParamsModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), SubagentStatusModule (copy), View (copy), FullscreenPageWithSafeArea (copy), OverflowMenuPageShellModule (copy)
 				local Navigation = p2.navigation
@@ -904,9 +888,9 @@ local List = {
 				else
 					Group = nil
 					
-					for _, Group1 in UseLiveSubagentTaskStateResult.groups do
-						if Group1.name == SubagentTaskGroupName then
-							Group = Group1
+					for _, group in UseLiveSubagentTaskStateResult.groups do
+						if group.name == SubagentTaskGroupName then
+							Group = group
 							break
 						end
 					end
@@ -914,11 +898,6 @@ local List = {
 				local Agents = UseLocalizationFunction({
 					agents = LocalizationStringsModule.SUBAGENT_STATUS_AGENTS
 				}).agents
-				local UseResult = ReactModule.useCallback(function()
-					-- upvalues: Navigation (copy)
-					Navigation.goBack()
-				end, { Navigation })
-				local Element = if Group == nil then ReactModule.createElement(View, { tag = "size-full" }) else ReactModule.createElement(SubagentStatusModule.AgentDetailsList, { testId = "BuildPage.AgentDetailsList", group = Group })
 				
 				return ReactModule.createElement(FullscreenPageWithSafeArea, {
 					includeStatusBar = true,
@@ -930,15 +909,18 @@ local List = {
 						scrollPerformanceIntervalName = "LuaApp_Build_AgentDetails_Scroll",
 						testId = "BuildPage.AgentDetailsPage",
 						title = SubagentTaskGroupName or Agents,
-						onClose = UseResult,
-						content = Element
+						onClose = ReactModule.useCallback(function()
+							-- upvalues: Navigation (copy)
+							Navigation.goBack()
+						end, { Navigation }),
+						content = if Group == nil then ReactModule.createElement(View, { tag = "size-full" }) else ReactModule.createElement(SubagentStatusModule.AgentDetailsList, { testId = "BuildPage.AgentDetailsList", group = Group })
 					})
 				})
 			end
 		}
 	},
 	{
-		[BuildInfo.BuildCreatorCredit] = {
+		[config.BuildCreatorCredit] = {
 			screen = function(p3)
 				-- upvalues: FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), BuildNavigationParamsModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), GetCreatorCreditUsageImpressionParametersModule (copy), UseBuildPageLayoutModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), CreatorCreditPageContainerModule (copy), FullscreenPageWithSafeArea (copy), OverflowMenuPageShellModule (copy), CreatorCreditBalanceChipContainerModule (copy)
 				local Navigation = p3.navigation
@@ -985,19 +967,19 @@ if FFlagBuildExperienceAnalytics then
 end
 if FFlagEnableBuildAdPromotionModule then
 	table.insert(List, {
-		[BuildInfo.BuildGetUsers] = { screen = BuildGetUsersScreen }
+		[config.BuildGetUsers] = { screen = BuildGetUsersScreen }
 	})
 end
 if FFlagBuildInspirationTabModule then
 	table.insert(List, {
-		[BuildInfo.BuildInspirationSeeMore] = { screen = BuildInspirationSeeMoreScreen }
+		[config.BuildInspirationSeeMore] = { screen = BuildInspirationSeeMoreScreen }
 	})
 end
-table.insert(List, { [BuildInfo.BuildSearch] = { screen = BuildSearchScreen } })
-local RobloxStackNavigator = RoactNavigationModule.createRobloxStackNavigator(List, { initialRouteName = BuildInfo.BuildHome })
+table.insert(List, { [config.BuildSearch] = { screen = BuildSearchScreen } })
+local RobloxStackNavigator = RoactNavigationModule.createRobloxStackNavigator(List, { initialRouteName = config.BuildHome })
 
 local function BuildPage(p3)
-	-- upvalues: UseTTINavigationTrackingFunction (copy), FFlagBuildInspirationTabModule (copy), ReactModule (copy), RegisterBuildSduiActionsModule (copy), UseBuildPageEligibilityModule (copy), NoFFlagEnableBuildTabOverride (copy), FFlagBuildExperienceHideNavBarOnSubPages (copy), UseManageBuildNavBarVisibilityModule (copy), BuildInfo (copy), RobloxStackNavigator (copy), BuildEligibilityDialogModule (copy), View (copy), Loading (copy), IconSize (copy)
+	-- upvalues: UseTTINavigationTrackingFunction (copy), FFlagBuildInspirationTabModule (copy), ReactModule (copy), RegisterBuildSduiActionsModule (copy), UseBuildPageEligibilityModule (copy), NoFFlagEnableBuildTabOverride (copy), FFlagBuildExperienceHideNavBarOnSubPages (copy), UseManageBuildNavBarVisibilityModule (copy), config (copy), RobloxStackNavigator (copy), BuildEligibilityDialogModule (copy), View (copy), Loading (copy), IconSize (copy)
 	UseTTINavigationTrackingFunction("NavigateTo_" .. p3.navigation.state.routeName)
 	
 	if FFlagBuildInspirationTabModule then
@@ -1010,36 +992,26 @@ local function BuildPage(p3)
 	local UseBuildPageEligibilityResult = UseBuildPageEligibilityModule.useBuildPageEligibility(NoFFlagEnableBuildTabOverride)
 	
 	if FFlagBuildExperienceHideNavBarOnSubPages then
-		UseManageBuildNavBarVisibilityModule(p3.navigation, BuildInfo.BuildHome)
+		UseManageBuildNavBarVisibilityModule(p3.navigation, config.BuildHome)
 	end
-	if UseBuildPageEligibilityResult.canEnterBuild then
-		return ReactModule.createElement(RobloxStackNavigator, {
-			navigation = p3.navigation,
-			screenProps = ExtraPropsParam
-		})
-	elseif UseBuildPageEligibilityResult.status == UseBuildPageEligibilityModule.Status.Ineligible then
-		return ReactModule.createElement(BuildEligibilityDialogModule, {
-			variant = UseBuildPageEligibilityModule.Status.Ineligible,
-			onDismiss = UseBuildPageEligibilityResult.onDialogDismiss
-		})
-	elseif UseBuildPageEligibilityResult.status == UseBuildPageEligibilityModule.Status.Error then
-		return ReactModule.createElement(BuildEligibilityDialogModule, {
-			variant = UseBuildPageEligibilityModule.Status.Error,
-			onDismiss = UseBuildPageEligibilityResult.onDialogDismiss
-		})
-	elseif UseBuildPageEligibilityResult.status == UseBuildPageEligibilityModule.Status.Refreshing then
-		return ReactModule.createElement(View, {
-			tag = "col align-x-center align-y-center size-full",
-			testId = "BuildPage.EligibilityLoading"
-		}, {
-			Spinner = ReactModule.createElement(Loading, { size = IconSize.Large })
-		})
-	else
-		return ReactModule.createElement(View, {
-			tag = "size-full",
-			testId = "BuildPage.EligibilityPrompting"
-		})
-	end
+	return if UseBuildPageEligibilityResult.canEnterBuild then ReactModule.createElement(RobloxStackNavigator, {
+		navigation = p3.navigation,
+		screenProps = ExtraPropsParam
+	}) elseif UseBuildPageEligibilityResult.status == UseBuildPageEligibilityModule.Status.Ineligible then ReactModule.createElement(BuildEligibilityDialogModule, {
+		variant = UseBuildPageEligibilityModule.Status.Ineligible,
+		onDismiss = UseBuildPageEligibilityResult.onDialogDismiss
+	}) elseif UseBuildPageEligibilityResult.status == UseBuildPageEligibilityModule.Status.Error then ReactModule.createElement(BuildEligibilityDialogModule, {
+		variant = UseBuildPageEligibilityModule.Status.Error,
+		onDismiss = UseBuildPageEligibilityResult.onDialogDismiss
+	}) elseif UseBuildPageEligibilityResult.status == UseBuildPageEligibilityModule.Status.Refreshing then ReactModule.createElement(View, {
+		tag = "col align-x-center align-y-center size-full",
+		testId = "BuildPage.EligibilityLoading"
+	}, {
+		Spinner = ReactModule.createElement(Loading, { size = IconSize.Large })
+	}) else ReactModule.createElement(View, {
+		tag = "size-full",
+		testId = "BuildPage.EligibilityPrompting"
+	})
 end
 
 local BuildPageScreen = ReactModule.Component:extend("BuildPageScreen")

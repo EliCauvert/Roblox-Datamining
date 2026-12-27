@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -53,7 +50,7 @@ function Tooltip.render(p1)
 	return WithStyleModule(function(p2)
 		-- upvalues: p1 (copy), RoactModule (upval), IsDirectChild (copy), ForceClickTriggerPoint (copy), TooltipContainerModule (upval)
 		local Theme = p2.Theme
-		local Data = {
+		local config = {
 			Background = not p1.props.forceClickTriggerPoint and RoactModule.createElement("TextButton", {
 				ZIndex = 0,
 				AutoButtonColor = false,
@@ -93,7 +90,7 @@ function Tooltip.render(p1)
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			Size = UDim2.fromScale(1, 1)
-		}, Data) or RoactModule.createFragment(Data)
+		}, config) or RoactModule.createFragment(config)
 	end)
 end
 

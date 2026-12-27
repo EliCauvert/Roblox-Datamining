@@ -1,18 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local TutilsModule = require(Parent.tutils)
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local VerifiedBadgesModule = require(Parent.VerifiedBadges)
-local LocalizationModule = require(Parent.Localization)
 local FFlagAXInspectAndBuyAvatarBackground = require(Parent.AvatarExperienceFlags).FFlagAXInspectAndBuyAvatarBackground
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseItemSelectionStoreFunction = require(AvatarExperienceInspectAndBuy.Contexts.ItemSelectionStoreContext).useItemSelectionStore
 local _ = require(AvatarExperienceInspectAndBuy.Components.Common.ResponsivePanelLayout)
 local AvatarItemsViewLayoutModule = require(AvatarExperienceInspectAndBuy.Components.ItemsView.AvatarItemsViewLayout)
@@ -36,12 +31,12 @@ local function selectInspectPreviewDetails(p1)
 	return p1.avatarPreviewDetails
 end
 
-local function shouldRenderSecondPanel(View, Item): boolean --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
+local function _(Compact, p1): boolean
 	-- upvalues: ViewTypeModule (copy)
-	return View == ViewTypeModule.WideLandscape or (View == ViewTypeModule.Wide or View == ViewTypeModule.Compact) and not Item
+	return Compact == ViewTypeModule.WideLandscape or (Compact == ViewTypeModule.Wide or Compact == ViewTypeModule.Compact) and not p1
 end
 
-local Map = {
+local config = {
 	[ViewTypeModule.WideLandscape] = {
 		tag = "size-full row align-y-center align-x-center",
 		showRightBorder = true,
@@ -72,7 +67,7 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: UseSelectorFunction (copy), selectView (copy), TutilsModule (copy), ViewTypeModule (copy), ReactModule (copy), selectInspectPreviewDetails (copy), UseRemoteBulkPurchaseEventModule (copy), UseInspectPlayerModule (copy), FormatNumberModule (copy), UseTokensFunction (copy), UseItemSelectionStoreFunction (copy), UseLocalizationFunction (copy), VerifiedBadgesModule (copy), UsePurchaseButtonPropsModule (copy), UseEventConnectionFunction (copy), MarketplaceService (copy), ItemDetailsLayoutModule (copy), AvatarItemsViewLayoutModule (copy), FFlagAXInspectAndBuyAvatarBackground (copy), ViewportLayoutModule (copy), GetItemThumbnailUrlModule (copy), Map (copy), shouldRenderSecondPanel (copy)
+	-- upvalues: UseSelectorFunction (copy), selectView (copy), TutilsModule (copy), ViewTypeModule (copy), ReactModule (copy), selectInspectPreviewDetails (copy), UseRemoteBulkPurchaseEventModule (copy), UseInspectPlayerModule (copy), FormatNumberModule (copy), UseTokensFunction (copy), UseItemSelectionStoreFunction (copy), UseLocalizationFunction (copy), VerifiedBadgesModule (copy), UsePurchaseButtonPropsModule (copy), UseEventConnectionFunction (copy), MarketplaceService (copy), ItemDetailsLayoutModule (copy), AvatarItemsViewLayoutModule (copy), FFlagAXInspectAndBuyAvatarBackground (copy), ViewportLayoutModule (copy), GetItemThumbnailUrlModule (copy), config (copy)
 	local UseSelectorResult = UseSelectorFunction(selectView, TutilsModule.deepEqual)
 	local IsUseSelectorResultMatch = UseSelectorResult == ViewTypeModule.WideLandscape
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
@@ -149,7 +144,7 @@ return function(p1)
 	end, { UseItemSelectionStoreResult, p1.onInspectMenuClosed })
 	local AvatarBackgroundImageUrl = if FFlagAXInspectAndBuyAvatarBackground and not UseStateResult then p1.avatarBackgroundImageUrl else nil
 	
-	local function v46()
+	local function v44()
 		-- upvalues: ReactModule (upval), ViewportLayoutModule (upval), UseSelectorResult (copy), UseStateResult (copy), GetItemThumbnailUrlModule (upval), UseInspectPlayerModuleResult (copy), UseStateResult2 (copy), p1 (copy), IsUseSelectorResultMatch (copy), UsePurchaseButtonPropsModuleResult (copy), UseStateResult1 (copy), AvatarBackgroundImageUrl (copy), UseTokensResult (copy)
 		return ReactModule.createElement(ViewportLayoutModule, {
 			view = UseSelectorResult,
@@ -179,7 +174,7 @@ return function(p1)
 		})
 	end
 	
-	local ShouldRenderSecondPanel: boolean = shouldRenderSecondPanel(UseSelectorResult, UseStateResult)
+	local IsUseSelectorResultMatch1: boolean = UseSelectorResult == ViewTypeModule.WideLandscape or (UseSelectorResult == ViewTypeModule.Wide or UseSelectorResult == ViewTypeModule.Compact) and not UseStateResult
 	
 	return {
 		view = UseSelectorResult,
@@ -225,7 +220,7 @@ return function(p1)
 				ref = UseRefResult
 			})
 		end,
-		renderSecondPanel = if ShouldRenderSecondPanel then v46 else nil,
-		panelConfig = Map[UseSelectorResult] or Map[ViewTypeModule.Wide]
+		renderSecondPanel = if IsUseSelectorResultMatch1 then v44 else nil,
+		panelConfig = config[UseSelectorResult] or config[ViewTypeModule.Wide]
 	}
 end

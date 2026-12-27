@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("NavigationRodux").Parent
+﻿local Parent = script:FindFirstAncestor("NavigationRodux").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local RNAdapterThunkTag = require(Parent.AppCommonLib).Symbol.named("RNAdapterThunkTag")
 
@@ -14,11 +11,7 @@ return {
 			-- upvalues: RNAdapterThunkTag (upval), p1 (copy)
 			return function(Callback1)
 				-- upvalues: RNAdapterThunkTag (upval), p2 (copy), p1 (upval), Callback (copy)
-				if typeof(Callback1) == "table" and Callback1[RNAdapterThunkTag] == true then
-					return Callback1(p2, p1)
-				else
-					return Callback(Callback1)
-				end
+				return if typeof(Callback1) == "table" and Callback1[RNAdapterThunkTag] == true then Callback1(p2, p1) else Callback(Callback1)
 			end
 		end
 	end,

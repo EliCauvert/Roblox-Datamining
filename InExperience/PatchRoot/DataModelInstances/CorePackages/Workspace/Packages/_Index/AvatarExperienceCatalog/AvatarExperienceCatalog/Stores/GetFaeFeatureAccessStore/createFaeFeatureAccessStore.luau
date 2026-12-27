@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local SignalsModule = require(Parent.Signals)
 local PromiseModule = require(Parent.Promise)
@@ -31,11 +28,11 @@ return function()
 				local IsGranted = false
 				local IsGranted1 = false
 				
-				for _, Feature in Result.features do
-					if Feature.featureName == "AllowFaeItemToBeClaimed" then
-						IsGranted = Feature.access == "Granted"
-					elseif Feature.featureName == "ShowFaeUpsellInMarketplace" then
-						IsGranted1 = Feature.access == "Granted"
+				for _, feature in Result.features do
+					if feature.featureName == "AllowFaeItemToBeClaimed" then
+						IsGranted = feature.access == "Granted"
+					elseif feature.featureName == "ShowFaeUpsellInMarketplace" then
+						IsGranted1 = feature.access == "Granted"
 					end
 				end
 				Signal2(IsGranted)

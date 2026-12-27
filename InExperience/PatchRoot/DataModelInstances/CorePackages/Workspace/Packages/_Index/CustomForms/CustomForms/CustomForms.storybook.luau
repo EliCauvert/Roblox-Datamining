@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("CustomForms").Parent
+﻿local Parent = script:FindFirstAncestor("CustomForms").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FoundationProvider = FoundationModule.FoundationProvider
@@ -10,16 +7,16 @@ local Device = FoundationModule.Enums.Device
 local ReactRobloxModule = require(Parent.Dev.ReactRoblox)
 local LocalizationProvider = require(Parent.Localization).LocalizationProvider
 local CustomFormTestlocalizationModule = require(script.Parent.Form["CustomForm.testlocalization"])
-local Data = { Light = ColorMode.Light, Dark = ColorMode.Dark }
+local config = { Light = ColorMode.Light, Dark = ColorMode.Dark }
 
 return {
 	name = "CustomForms",
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: ReactModule (copy), LocalizationProvider (copy), CustomFormTestlocalizationModule (copy), FoundationProvider (copy), Data (copy), Device (copy)
+		-- upvalues: ReactModule (copy), LocalizationProvider (copy), CustomFormTestlocalizationModule (copy), FoundationProvider (copy), config (copy), Device (copy)
 		return function(p2)
-			-- upvalues: ReactModule (upval), LocalizationProvider (upval), CustomFormTestlocalizationModule (upval), FoundationProvider (upval), Data (upval), Device (upval), p1 (copy)
+			-- upvalues: ReactModule (upval), LocalizationProvider (upval), CustomFormTestlocalizationModule (upval), FoundationProvider (upval), config (upval), Device (upval), p1 (copy)
 			return ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.Y,
@@ -33,7 +30,7 @@ return {
 				}),
 				LocalizationContext = ReactModule.createElement(LocalizationProvider, { localization = CustomFormTestlocalizationModule }, {
 					FoundationContext = ReactModule.createElement(FoundationProvider, {
-						colorMode = Data[p2.theme],
+						colorMode = config[p2.theme],
 						device = Device[p2.platform],
 						preferences = p2.settings,
 						scale = p2.settings and p2.settings.scale

@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
-local Config = {
+﻿local TelemetryService = game:GetService("TelemetryService")
+local config = {
 	eventName = "ExpChatWindowLayoutApplied",
 	description = "The chat window layout was picked, once on join and then each time a different rule is picked. customFields: layout (the rule name, or none).",
 	links = "",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 2026, 11, 20 }
 }
-local Config1 = {
+local config1 = {
 	eventName = "ExpChatWindowLayoutFailed",
 	description = "Part of a layout rule threw: a matcher or isActive (the rule was skipped) or applyLayout (the chat fell back to the defaults), once per rule and stage per session. customFields: layout (the rule name), stage (match/isActive/applyLayout).",
 	links = "",
@@ -17,18 +14,18 @@ local Config1 = {
 	lastUpdated = { 2026, 11, 20 }
 }
 
-local function logCounter(Config, CustomFields) --[[ Line: 29 | Recovered 2 calls inlined by the compiler ]]
+local function _(Config, CustomFields)
 	-- upvalues: TelemetryService (copy)
 	TelemetryService:LogCounter(Config, { customFields = CustomFields }, 1)
 end
 
 return {
 	reportApplied = function(Layout)
-		-- upvalues: Config (copy), TelemetryService (copy), logCounter (copy)
-		logCounter(Config, { layout = Layout })
+		-- upvalues: config (copy), TelemetryService (copy)
+		TelemetryService:LogCounter(config, { customFields = { layout = Layout } }, 1)
 	end,
 	reportFailed = function(Layout, Stage)
-		-- upvalues: Config1 (copy), TelemetryService (copy), logCounter (copy)
-		logCounter(Config1, { layout = Layout, stage = Stage })
+		-- upvalues: config1 (copy), TelemetryService (copy)
+		TelemetryService:LogCounter(config1, { customFields = { layout = Layout, stage = Stage } }, 1)
 	end
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local MarketplaceService = game:GetService("MarketplaceService")
+﻿local MarketplaceService = game:GetService("MarketplaceService")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local PromiseModule = require(InExperienceShop.Parent.Promise)
 local ErrorsModule = require(script.Parent.Errors)
@@ -29,6 +26,8 @@ return function(AssetId, InfoType)
 					return "getProductInfo: success id=" .. AssetId
 				end, StartTimerResult)
 				Callback(Result)
+				
+				return
 			else
 				ShopDebugLoggerModule.logElapsedLazy(function(): string
 					-- upvalues: AssetId (upval)

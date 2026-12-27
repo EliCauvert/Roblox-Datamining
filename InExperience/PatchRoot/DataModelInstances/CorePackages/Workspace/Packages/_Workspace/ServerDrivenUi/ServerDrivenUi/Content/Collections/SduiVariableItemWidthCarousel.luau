@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local ReactModule = require(Parent.React)
@@ -38,26 +35,25 @@ local FFlagLuaAppUseFrameBoundsImpressions = SharedFlagsModule.FFlagLuaAppUseFra
 local FFlagSduiOptionSelectorHeaderComponent = SharedFlagsModule.FFlagSduiOptionSelectorHeaderComponent
 local FFlagSduiOptionSelectorAnchorTag = SharedFlagsModule.FFlagSduiOptionSelectorAnchorTag
 local FFlagSduiOptionSelectorRowSkipLoadingImpressions = SharedFlagsModule.FFlagSduiOptionSelectorRowSkipLoadingImpressions
-local T = {}
+local t = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), T (copy), UseTokensFunction (copy), ReactModule (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), SduiComponentType (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), UseScrollTelemetryCallbackModule (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), FFlagSduiOptionSelectorAnchorTag (copy), VariableItemWidthCarousel (copy), FFlagSduiOptionSelectorHeaderComponent (copy), FFlagSduiOptionSelectorRowSkipLoadingImpressions (copy), WaitForPropWrapper (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), ScrollDetector (copy)
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), t (copy), UseTokensFunction (copy), ReactModule (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), SduiComponentType (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), UseScrollTelemetryCallbackModule (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), FFlagSduiOptionSelectorAnchorTag (copy), VariableItemWidthCarousel (copy), FFlagSduiOptionSelectorHeaderComponent (copy), FFlagSduiOptionSelectorRowSkipLoadingImpressions (copy), WaitForPropWrapper (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), ScrollDetector (copy)
 	local SduiContext = p1.sduiContext
 	local FFlagLuaAppCompositionAlways1 = FFlagLuaAppCompositionAlways or (p1.appCompositionEnabled or SduiContext.appCompositionEnabled)
-	local Items = p1.items or T
+	local Items = p1.items or t
 	local CountItems = #Items
 	local UseTokensResult = UseTokensFunction()
 	local ItemHeight = p1.itemHeight or UseTokensResult.Size.Size_800
 	local ItemPadding = p1.itemPadding or UseTokensResult.Padding.XSmall
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
-	local Data = { sideMargin = p1.pageSideMargin }
+	local config = { sideMargin = p1.pageSideMargin }
 	local UseSignalStateResult = if FFlagLuaAppCompositionAlways then nil elseif FFlagLuaAppLayoutParamsInContext then SignalsReactModule.useSignalState((ReactModule.useCallback(function(p2)
 		-- upvalues: SduiContext (copy)
 		return SduiContext.getPageLayoutConfig("Small")(p2)
-	end, { SduiContext.getPageLayoutConfig }))) else UseCollectionLayoutParamsFunction("Small", UseStateResult, false, Data)
+	end, { SduiContext.getPageLayoutConfig }))) else UseCollectionLayoutParamsFunction("Small", UseStateResult, false, config)
 	local SideMargin = if p1.sideMargin == nil then if FFlagLuaAppCompositionAlways1 then 0 else UseSignalStateResult.sideMargin else p1.sideMargin
-	local ComponentType = FindAnalyticsFieldFunction("componentType", p1.analyticsContext.analyticsData or T) or (SduiBuilder.getComponentType(p1.componentConfig, SduiContext) or SduiComponentType.VariableItemWidthCarousel)
-	local UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2 = UseCollectionAnalyticsContextFunction(p1.analyticsContext, ComponentType, CountItems, CountItems, SduiContext, p1.startRow, p1.componentConfig.__isClientBinding)
+	local UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2 = UseCollectionAnalyticsContextFunction(p1.analyticsContext, FindAnalyticsFieldFunction("componentType", p1.analyticsContext.analyticsData or t) or (SduiBuilder.getComponentType(p1.componentConfig, SduiContext) or SduiComponentType.VariableItemWidthCarousel), CountItems, CountItems, SduiContext, p1.startRow, p1.componentConfig.__isClientBinding)
 	local UseRefResult = ReactModule.useRef({})
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState({})
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -67,7 +63,7 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UseStateResult2_1 (copy)
 		local X: number = Frame.AbsoluteSize.X
 		
-		if not (X <= 0) then
+		if X > 0 then
 			UseStateResult2_1(function(Tbl)
 				-- upvalues: p2 (copy), X (copy)
 				if Tbl[p2] == X then
@@ -79,13 +75,11 @@ return ReactModule.memo(function(p1)
 					return Copy
 				end
 			end)
+			
+			return
 		end
 	end, {})
-	local UseResult1 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStateResult1 (copy)
-		return UseStateResult1[p2] or 0
-	end, { UseStateResult1 })
-	local UseResult2 = ReactModule.useCallback(function(List)
+	local UseResult1 = ReactModule.useCallback(function(List)
 		-- upvalues: CountItems (copy), UseCollectionAnalyticsContextResult (copy), SduiParseHelpers (upval), SduiContext (copy), SduiErrors (upval), ImpressionsTagModule (copy), ReportUnifiedLoggingImpressionsFunction (upval), UseRefResult (copy), UseCollectionAnalyticsContextResult2 (copy), p1 (copy)
 		if CountItems ~= 0 then
 			ReportUnifiedLoggingImpressionsFunction(SduiContext, List, UseRefResult.current, UseCollectionAnalyticsContextResult2.current, p1.startRow, p1.impressionEventName, p1.skipItemImpressionsLog)
@@ -93,11 +87,10 @@ return ReactModule.memo(function(p1)
 			return
 		end
 		if List and #List > 0 then
-			local StringifyValueResult = if UseCollectionAnalyticsContextResult then SduiParseHelpers.stringifyValue(UseCollectionAnalyticsContextResult.analyticsData) else nil
 			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogImpressions, {
 				componentType = "VariableItemWidthCarousel",
 				name = ImpressionsTagModule,
-				message = `Failed to log impressions. No configs. indexes: {table.concat(List, ",")} analytics: {StringifyValueResult}`
+				message = `Failed to log impressions. No configs. indexes: {table.concat(List, ",")} analytics: {if UseCollectionAnalyticsContextResult then SduiParseHelpers.stringifyValue(UseCollectionAnalyticsContextResult.analyticsData) else nil}`
 			}, SduiContext.appPage)
 		end
 	end, {
@@ -105,7 +98,6 @@ return ReactModule.memo(function(p1)
 		p1.startRow, p1.impressionEventName, p1.skipItemImpressionsLog,
 		UseCollectionAnalyticsContextResult, ImpressionsTagModule
 	})
-	local UseScrollTelemetryCallbackModuleResult = UseScrollTelemetryCallbackModule(UseRefResult1, UseCollectionAnalyticsContextResult2, SduiContext)
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Carousel = ReactModule.createElement(VariableItemWidthCarousel, {
@@ -115,7 +107,10 @@ return ReactModule.memo(function(p1)
 			title = p1.title or "",
 			subtitle = p1.subtitle,
 			headerComponent = if FFlagSduiOptionSelectorHeaderComponent then p1.headerComponent else nil,
-			calculateItemWidth = UseResult1,
+			calculateItemWidth = ReactModule.useCallback(function(p2)
+				-- upvalues: UseStateResult1 (copy)
+				return UseStateResult1[p2] or 0
+			end, { UseStateResult1 }),
 			scrollButtonsEnabled = p1.scrollButtonsEnabled,
 			scrollSpeed = p1.scrollSpeed,
 			items = Items,
@@ -123,7 +118,7 @@ return ReactModule.memo(function(p1)
 			itemPadding = ItemPadding,
 			onCanvasPositionChanged = UseCollectionImpressionsSignalResult2,
 			renderItem = ReactModule.useCallback(function(ComponentConfig, Index)
-				-- upvalues: SduiContext (copy), SduiErrors (upval), ImpressionsTagModule (copy), ReactModule (upval), FindAnalyticsFieldFunction (upval), T (upval), SduiBuilder (upval), UseRefResult (copy), SduiCollectionAnalyticsBuilder (upval), FFlagSduiErrorPaths (upval), GetSduiComponentWrapperFunction (upval), UseCollectionAnalyticsContextResult (copy), p1 (copy), SduiCollectionItemModule (upval), ItemHeight (copy), UseResult (copy), FFlagSduiOptionSelectorAnchorTag (upval)
+				-- upvalues: SduiContext (copy), SduiErrors (upval), ImpressionsTagModule (copy), ReactModule (upval), FindAnalyticsFieldFunction (upval), t (upval), SduiBuilder (upval), UseRefResult (copy), SduiCollectionAnalyticsBuilder (upval), FFlagSduiErrorPaths (upval), GetSduiComponentWrapperFunction (upval), UseCollectionAnalyticsContextResult (copy), p1 (copy), SduiCollectionItemModule (upval), ItemHeight (copy), UseResult (copy), FFlagSduiOptionSelectorAnchorTag (upval)
 				if not ComponentConfig then
 					SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilItem, {
 						componentType = "VariableItemWidthCarousel",
@@ -133,7 +128,7 @@ return ReactModule.memo(function(p1)
 					
 					return ReactModule.createElement(ReactModule.Fragment)
 				end
-				local ComponentType = FindAnalyticsFieldFunction("componentType", ComponentConfig.analyticsData or T) or SduiBuilder.getComponentType(ComponentConfig, SduiContext)
+				local ComponentType = FindAnalyticsFieldFunction("componentType", ComponentConfig.analyticsData or t) or SduiBuilder.getComponentType(ComponentConfig, SduiContext)
 				
 				if ComponentType then
 					local LocalAnalyticsData = {
@@ -142,19 +137,6 @@ return ReactModule.memo(function(p1)
 						componentType = ComponentType
 					}
 					UseRefResult.current[Index] = SduiCollectionAnalyticsBuilder.buildAndValidateItemAnalyticsData(SduiContext, ComponentConfig.analyticsData, nil, LocalAnalyticsData, ComponentType, nil, if FFlagSduiErrorPaths then ComponentConfig.errorContext else nil)
-					local Element = ReactModule.createElement(GetSduiComponentWrapperFunction(ComponentConfig), {
-						componentConfig = ComponentConfig,
-						sduiContext = SduiContext,
-						parentAnalyticsContext = if ComponentConfig.__isClientBinding then nil else UseCollectionAnalyticsContextResult,
-						extraLocalProps = {
-							index = Index,
-							scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
-							verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
-							selectionOrder = if p1.selectionOrderBase then p1.selectionOrderBase + Index else nil
-						},
-						debugName = `{ComponentType}_{Index}`,
-						localAnalyticsData = LocalAnalyticsData
-					})
 					
 					return ReactModule.createElement(SduiCollectionItemModule, {
 						index = Index,
@@ -163,7 +145,21 @@ return ReactModule.memo(function(p1)
 						size = UDim2.new(0, 0, 0, ItemHeight),
 						onItemSizeChanged = UseResult,
 						tag = if FFlagSduiOptionSelectorAnchorTag and p1.itemTags then p1.itemTags[Index] else nil
-					}, { Item = Element })
+					}, {
+						Item = ReactModule.createElement(GetSduiComponentWrapperFunction(ComponentConfig), {
+							componentConfig = ComponentConfig,
+							sduiContext = SduiContext,
+							parentAnalyticsContext = if ComponentConfig.__isClientBinding then nil else UseCollectionAnalyticsContextResult,
+							extraLocalProps = {
+								index = Index,
+								scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
+								verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
+								selectionOrder = if p1.selectionOrderBase then p1.selectionOrderBase + Index else nil
+							},
+							debugName = `{ComponentType}_{Index}`,
+							localAnalyticsData = LocalAnalyticsData
+						})
+					})
 				else
 					SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, {
 						componentType = "VariableItemWidthCarousel",
@@ -190,14 +186,14 @@ return ReactModule.memo(function(p1)
 				pageContext = SduiContext.routeName or SduiContext.appPage,
 				impressionsTag = ImpressionsTagModule,
 				scrollViewPositionChangedSignal = UseCollectionImpressionsSignalResult,
-				sendImpressions = UseResult2,
+				sendImpressions = UseResult1,
 				dataUpdatedTimestamp = p1.sduiContext.dataUpdatedTimestamp,
 				respectClipAncestors = if FFlagLuaAppRespectClipAncestorImpressions then p1.respectClipAncestors else nil
 			})
 		}),
 		ScrollDetector = ReactModule.createElement(ScrollDetector, {
 			scrollingFrameRef = UseRefResult1,
-			sendScrollEvent = UseScrollTelemetryCallbackModuleResult
+			sendScrollEvent = UseScrollTelemetryCallbackModule(UseRefResult1, UseCollectionAnalyticsContextResult2, SduiContext)
 		})
 	})
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -21,8 +18,8 @@ local UnfilteredMessageColorConfigModule = require(AppChat.Flags.unfilteredMessa
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatBubbleThemeTokensModule = require(AppChat.Flags.FFlagAppChatBubbleThemeTokens)
 local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnableReactions
-local BubbleVariants = ChatBubbleEnumModule.BUBBLE_VARIANTS
-local Map = {
+local BUBBLEVARIANTS = ChatBubbleEnumModule.BUBBLE_VARIANTS
+local config = {
 	isIncoming = false,
 	hasTail = false,
 	padding = 12,
@@ -36,8 +33,8 @@ local Map = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), Map (copy), UseTokensFunction (copy), UseCursorFunction (copy), FFlagAppChatConsoleFocusFixesModule (copy), FoundationModule (copy), UseStyleFunction (copy), UseSelectedThemeFunction (copy), ReactModule (copy), FFlagAppChatEnableReactions (copy), FocusedBubbleContextModule (copy), FFlagAppChatBubbleThemeTokensModule (copy), ColorMode (copy), ColorSystem (copy), UnfilteredMessageColorConfigModule (copy), BubbleVariants (copy), ChatBubbleEnumModule (copy), ChatBubbleGroupableModule (copy), RepliedToMarkerModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Map, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseCursorFunction (copy), FFlagAppChatConsoleFocusFixesModule (copy), FoundationModule (copy), UseStyleFunction (copy), UseSelectedThemeFunction (copy), ReactModule (copy), FFlagAppChatEnableReactions (copy), FocusedBubbleContextModule (copy), FFlagAppChatBubbleThemeTokensModule (copy), ColorMode (copy), ColorSystem (copy), UnfilteredMessageColorConfigModule (copy), BUBBLEVARIANTS (copy), ChatBubbleEnumModule (copy), ChatBubbleGroupableModule (copy), RepliedToMarkerModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseCursorResult = UseCursorFunction(if FFlagAppChatConsoleFocusFixesModule then { radius = UDim.new(0, UseTokensResult.Size.Size_500) } else FoundationModule.Enums.CursorType.RoundedSlot)
 	local UseStyleResult = UseStyleFunction()
@@ -85,23 +82,25 @@ return ReactModule.memo(function(p1)
 			
 			return
 		end
-		local Properties = nil
+		local config = nil
 		if IsIncoming or JoinResult.isAssetCard then
 			local Press = UseTokensResult.Color.State.Press
-			Properties = { Color = Press.Color3, Transparency = Press.Transparency }
+			config = { Color = Press.Color3, Transparency = Press.Transparency }
 		else
-			Properties = {
+			config = {
 				Color = UseTokensResult.Color.Extended.Blue.Blue_1000.Color3,
 				Transparency = UseTokensResult.Color.Extended.Blue.Blue_1000.Transparency
 			}
 		end
-		UseStateResult2(Properties)
+		UseStateResult2(config)
 	end
 	
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: JoinResult (copy), setPressedBubbleStyle (copy), setBubbleStyle (copy)
 		if JoinResult.isPressed then
 			setPressedBubbleStyle()
+			
+			return
 		else
 			setBubbleStyle()
 		end
@@ -110,21 +109,14 @@ return ReactModule.memo(function(p1)
 		IsIncoming, IsPending, JoinResult.isAssetCard
 	})
 	
-	local function getBubbleVariant(p2, p3, p4)
-		-- upvalues: BubbleVariants (upval)
-		return if p2 and p3 or p4 then BubbleVariants.SINGLE elseif p2 then BubbleVariants.TOP elseif p3 then BubbleVariants.BOTTOM else BubbleVariants.MIDDLE
+	local function _(p2, p3, p4)
+		-- upvalues: BUBBLEVARIANTS (upval)
+		return if p2 and p3 or p4 then BUBBLEVARIANTS.SINGLE elseif p2 then BUBBLEVARIANTS.TOP elseif p3 then BUBBLEVARIANTS.BOTTOM else BUBBLEVARIANTS.MIDDLE
 	end
 	
-	local Properties = if UseContextResult then {
-		Transparency = 0,
-		Color3 = UseTokensResult.Color.Surface.Surface_0.Color3:Lerp(UseStateResult.Color, 1 - UseStateResult.Transparency)
-	} else {
-		Color3 = UseStateResult.Color,
-		Transparency = UseStateResult.Transparency
-	}
 	local CreateElementFunction1 = ReactModule.createElement
 	local View = FoundationModule.View
-	local Data = {
+	local config1 = {
 		tag = "size-0-0 auto-xy",
 		BackgroundTransparency = 1,
 		LayoutOrder = JoinResult.LayoutOrder,
@@ -139,31 +131,37 @@ return ReactModule.memo(function(p1)
 		},
 		ref = if FFlagAppChatConsoleFocusFixesModule then JoinResult.bubbleRef else nil
 	}
-	local T = {}
+	local t = {}
 	local CreateElementFunction = ReactModule.createElement
-	local Data1 = {
+	local config2 = {
 		layoutOrder = 1,
 		alignment = IsIncoming and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Right,
 		children = Children,
-		imageStyle = Properties,
+		imageStyle = if UseContextResult then {
+			Transparency = 0,
+			Color3 = UseTokensResult.Color.Surface.Surface_0.Color3:Lerp(UseStateResult.Color, 1 - UseStateResult.Transparency)
+		} else {
+			Color3 = UseStateResult.Color,
+			Transparency = UseStateResult.Transparency
+		},
 		padding = JoinResult.padding
 	}
-	local Single = nil
+	local SINGLE = nil
 	
 	if UseContextResult and UseContextResult.isUngrouped then
-		Single = BubbleVariants.SINGLE
+		SINGLE = BUBBLEVARIANTS.SINGLE
 	else
 		local HasTail = JoinResult.hasTail
 		local IsLastMessageInMessageGroup = JoinResult.isLastMessageInMessageGroup
 		local IsRepliedTo = JoinResult.isRepliedTo
-		Single = if HasTail and IsLastMessageInMessageGroup then BubbleVariants.SINGLE elseif IsRepliedTo then BubbleVariants.SINGLE elseif HasTail then BubbleVariants.TOP elseif IsLastMessageInMessageGroup then BubbleVariants.BOTTOM else BubbleVariants.MIDDLE
+		SINGLE = if HasTail and IsLastMessageInMessageGroup then BUBBLEVARIANTS.SINGLE elseif IsRepliedTo then BUBBLEVARIANTS.SINGLE elseif HasTail then BUBBLEVARIANTS.TOP elseif IsLastMessageInMessageGroup then BUBBLEVARIANTS.BOTTOM else BUBBLEVARIANTS.MIDDLE
 	end
-	Data1.variant = Single
-	T.bubble = CreateElementFunction(ChatBubbleGroupableModule, Data1)
-	T.repliedToMarker = if JoinResult.isRepliedTo then ReactModule.createElement(RepliedToMarkerModule, {
+	config2.variant = SINGLE
+	t.bubble = CreateElementFunction(ChatBubbleGroupableModule, config2)
+	t.repliedToMarker = if JoinResult.isRepliedTo then ReactModule.createElement(RepliedToMarkerModule, {
 		isIncoming = IsIncoming,
 		layoutOrder = if JoinResult.isIncoming then 0 else 2
 	}) else nil
 	
-	return CreateElementFunction1(View, Data, T)
+	return CreateElementFunction1(View, config1, t)
 end)

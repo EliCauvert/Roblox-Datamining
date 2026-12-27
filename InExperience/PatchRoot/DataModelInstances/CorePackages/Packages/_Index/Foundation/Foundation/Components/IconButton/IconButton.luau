@@ -1,15 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
 local Uiblox = BuilderIconsModule.Migration.uiblox
-local InputSizeModule = require(Foundation.Enums.InputSize)
 local FillBehaviorModule = require(Foundation.Enums.FillBehavior)
 local _ = require(Foundation.Enums.IconSize)
-local ButtonVariantModule = require(Foundation.Enums.ButtonVariant)
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local _ = require(Foundation.Enums.Radius)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
@@ -30,18 +25,18 @@ local ImageModule = require(Foundation.Components.Image)
 local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
-local Data = {
+local config = {
 	isDisabled = false,
 	isCircular = false,
 	testId = "--foundation-icon-button",
-	size = InputSizeModule.Medium,
+	size = require(Foundation.Enums.InputSize).Medium,
 	width = UDim.new(0, 0),
-	variant = ButtonVariantModule.Utility
+	variant = require(Foundation.Enums.ButtonVariant).Utility
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), IsBuilderOrMigratedIconFunction (copy), GetIconScaleModule (copy), UseIconButtonVariantsModule (copy), UseIconSizeModule (copy), IsBuilderIconModule (copy), ReactModule (copy), FillBehaviorModule (copy), DevAssertModule (copy), ControlStateModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), TextModule (copy), IsMigratedFunction (copy), Uiblox (copy), BuilderIconsModule (copy), ImageModule (copy), IconButtonIndicatorModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), IsBuilderOrMigratedIconFunction (copy), GetIconScaleModule (copy), UseIconButtonVariantsModule (copy), UseIconSizeModule (copy), IsBuilderIconModule (copy), ReactModule (copy), FillBehaviorModule (copy), DevAssertModule (copy), ControlStateModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), TextModule (copy), IsMigratedFunction (copy), Uiblox (copy), BuilderIconsModule (copy), ImageModule (copy), IconButtonIndicatorModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePresentationContextResult = UsePresentationContextFunction()
 	local Name = if typeof(WithDefaultsModuleResult.icon) == "table" then WithDefaultsModuleResult.icon.name else WithDefaultsModuleResult.icon

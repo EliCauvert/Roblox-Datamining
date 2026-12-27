@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 72.5ms ]]
-
-local Map = nil
+﻿local Config = nil
 
 function make_assets_1x()
-	-- upvalues: Map (ref)
-	Map = {
+	-- upvalues: Config (ref)
+	Config = {
 		["LuaApp/9-slice/gr-badge"] = {
 			ImageSet = "LuaApp/img_set_1x_1",
 			ImageRectOffset = Vector2.new(24, 496),
@@ -1409,11 +1406,11 @@ function make_assets_1x()
 	}
 end
 
-local Map1 = nil
+local Config1 = nil
 
 function make_assets_3x()
-	-- upvalues: Map1 (ref)
-	Map1 = {
+	-- upvalues: Config1 (ref)
+	Config1 = {
 		["LuaApp/9-slice/gr-badge"] = {
 			ImageSet = "LuaApp/img_set_3x_1",
 			ImageRectOffset = Vector2.new(3, 976),
@@ -2762,11 +2759,11 @@ function make_assets_3x()
 	}
 end
 
-local Map2 = nil
+local Config2 = nil
 
 function make_assets_2x()
-	-- upvalues: Map2 (ref)
-	Map2 = {
+	-- upvalues: Config2 (ref)
+	Config2 = {
 		["LuaApp/9-slice/gr-badge"] = {
 			ImageSet = "LuaApp/img_set_2x_2",
 			ImageRectOffset = Vector2.new(470, 227),
@@ -4125,22 +4122,22 @@ function make_assets_2x()
 	}
 end
 
-return function(A: number)
-	-- upvalues: Map1 (ref), Map2 (ref), Map (ref)
-	if A > 2.5 then
-		if not Map1 then
+return function(p1: number)
+	-- upvalues: Config1 (ref), Config2 (ref), Config (ref)
+	if p1 > 2.5 then
+		if not Config1 then
 			make_assets_3x()
 		end
-		return Map1, 3
-	elseif A > 1.5 then
-		if not Map2 then
+		return Config1, 3
+	elseif p1 > 1.5 then
+		if not Config2 then
 			make_assets_2x()
 		end
-		return Map2, 2
+		return Config2, 2
 	else
-		if not Map then
+		if not Config then
 			make_assets_1x()
 		end
-		return Map, 1
+		return Config, 1
 	end
 end

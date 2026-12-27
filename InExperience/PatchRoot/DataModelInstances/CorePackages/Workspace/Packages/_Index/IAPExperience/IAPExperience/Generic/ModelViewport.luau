@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local CharacterUtility = require(Parent.Thumbnailing).CharacterUtility
@@ -36,7 +33,7 @@ return function(Frame)
 			Model.Parent = UseRefResult.current
 			
 			if Model:IsA("Model") and Model.PrimaryPart then
-				Model:MoveTo(Vector3.new(0, 0, 0))
+				Model:MoveTo(vector.create(0, 0, 0))
 				EmoteUtility.SetPlayerCharacterPoseWithMoodFallback(Model)
 				RunService.PostSimulation:Wait()
 				
@@ -44,7 +41,7 @@ return function(Frame)
 					local TargetCFrame = CFrameUtility.CalculateTargetCFrame(Model.Head.CFrame)
 					local NewTargetCFrame = TargetCFrame - TargetCFrame.Position + Model.PrimaryPart.CFrame.Position
 					local ModelExtents, ModelExtents2 = CharacterUtility.CalculateModelExtents(Model, NewTargetCFrame)
-					local Data = {
+					local config = {
 						optFieldOfView = 30,
 						extentScale = 1,
 						targetCFrame = NewTargetCFrame,
@@ -53,12 +50,13 @@ return function(Frame)
 						optCameraXRot = CameraUtility.XRotForFullBody,
 						optCameraDistanceScale = CameraUtility.DistanceScaleForFullBody
 					}
-					Data.extentScale = CameraUtility.DefaultBodyMarginScale
-					CameraUtility.SetupCamera(Camera, Data)
+					config.extentScale = CameraUtility.DefaultBodyMarginScale
+					CameraUtility.SetupCamera(Camera, config)
 					UseBindingResult2(Camera)
 					
 					return
 				end
+				return
 			else
 				if not UseRefResult1.current then return end
 				local Model1 = Model
@@ -83,6 +81,8 @@ return function(Frame)
 						maxExtent = BodyPartsExtents2
 					})
 					UseBindingResult2(Camera)
+					
+					return
 				else
 					CameraUtility.SetupAccessoryCamera(Model1, Camera)
 					UseBindingResult2(Camera)
@@ -99,7 +99,7 @@ return function(Frame)
 	}, {
 		ViewportFrame = ReactModule.createElement("ViewportFrame", {
 			BackgroundTransparency = 1,
-			LightDirection = Vector3.new(9.5, -12, 7.5),
+			LightDirection = vector.create(9.5, -12, 7.5),
 			Size = UDim2.fromScale(1, 1),
 			Position = UDim2.fromScale(0.5, 0.5),
 			AnchorPoint = Vector2.new(0.5, 0.5),

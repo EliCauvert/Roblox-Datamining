@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
 local ContextActionService = game:GetService("ContextActionService")
 local GameSettings = UserSettings().GameSettings
@@ -9,7 +6,7 @@ local SendNotificationInfo = game:GetService("CoreGui"):WaitForChild("RobloxGui"
 local RobloxTranslatorModule = require(game:GetService("CorePackages").Workspace.Packages.RobloxTranslator)
 local PlayerGui = nil
 
-local function LocalizedGetString(p1, Text)
+local function _(p1, Text)
 	-- upvalues: RobloxTranslatorModule (copy)
 	pcall(function()
 		-- upvalues: Text (ref), RobloxTranslatorModule (upval), p1 (copy)
@@ -43,14 +40,14 @@ local function ScrollSelectedElement(_, InputState, InputObject)
 	if ScrollFrame == nil then
 		return Enum.ContextActionResult.Pass
 	end
-	local A: number = if InputObject.KeyCode == Enum.KeyCode.PageUp or InputObject.KeyCode == Enum.KeyCode.Home then -100 elseif InputObject.KeyCode == Enum.KeyCode.PageDown or InputObject.KeyCode == Enum.KeyCode.End then 100 else 0
+	local v1: number = if InputObject.KeyCode == Enum.KeyCode.PageUp or InputObject.KeyCode == Enum.KeyCode.Home then -100 elseif InputObject.KeyCode == Enum.KeyCode.PageDown or InputObject.KeyCode == Enum.KeyCode.End then 100 else 0
 	local X = ScrollFrame.CanvasPosition.X
 	local Y = ScrollFrame.CanvasPosition.Y
 	
 	if InputObject.KeyCode == Enum.KeyCode.PageUp or InputObject.KeyCode == Enum.KeyCode.PageDown then
-		Y = math.max(0, (math.min(Y + A, ScrollFrame.AbsoluteCanvasSize.Y)))
+		Y = math.max(0, (math.min(Y + v1, ScrollFrame.AbsoluteCanvasSize.Y)))
 	elseif InputObject.KeyCode == Enum.KeyCode.Home or InputObject.KeyCode == Enum.KeyCode.End then
-		X = math.max(0, (math.min(X + A, ScrollFrame.AbsoluteCanvasSize.X)))
+		X = math.max(0, (math.min(X + v1, ScrollFrame.AbsoluteCanvasSize.X)))
 	end
 	ScrollFrame.CanvasPosition = Vector2.new(X, Y)
 	
@@ -80,17 +77,17 @@ local function EnableKeyboardNavigation(_, InputState, _)
 	
 	if GuiService.SelectedObject then
 		local FormatByKeyResult = nil
-		local Str = "InGame.NotificationScript2.UINavigation.Title"
+		local v1 = "InGame.NotificationScript2.UINavigation.Title"
 		pcall(function()
-			-- upvalues: FormatByKeyResult (ref), RobloxTranslatorModule (upval), Str (copy)
-			FormatByKeyResult = RobloxTranslatorModule:FormatByKey(Str)
+			-- upvalues: FormatByKeyResult (ref), RobloxTranslatorModule (upval), v1 (copy)
+			FormatByKeyResult = RobloxTranslatorModule:FormatByKey(v1)
 		end)
 		local Title = FormatByKeyResult
 		local FormatByKeyResult1 = nil
-		local Str1 = "InGame.NotificationScript2.UINavigation.Text"
+		local v2 = "InGame.NotificationScript2.UINavigation.Text"
 		pcall(function()
-			-- upvalues: FormatByKeyResult1 (ref), RobloxTranslatorModule (upval), Str1 (copy)
-			FormatByKeyResult1 = RobloxTranslatorModule:FormatByKey(Str1)
+			-- upvalues: FormatByKeyResult1 (ref), RobloxTranslatorModule (upval), v2 (copy)
+			FormatByKeyResult1 = RobloxTranslatorModule:FormatByKey(v2)
 		end)
 		SendNotificationInfo:Fire({ Duration = 3, Title = Title, Text = FormatByKeyResult1 })
 	end
@@ -102,7 +99,7 @@ Module.__index = Module
 
 function Module.new()
 	-- upvalues: Module (copy), ContextActionService (copy), EnableKeyboardNavigation (copy), ScrollSelectedElement (copy), GameSettings (copy), GuiService (copy)
-	local Meta = setmetatable({}, Module)
+	local self = setmetatable({}, Module)
 	ContextActionService:BindAction("EnableKeyboardUINavigation", EnableKeyboardNavigation, false, Enum.KeyCode.BackSlash)
 	ContextActionService:BindAction("ScrollSelectedElement", ScrollSelectedElement, false, Enum.KeyCode.PageUp, Enum.KeyCode.PageDown, Enum.KeyCode.Home, Enum.KeyCode.End)
 	GameSettings:GetPropertyChangedSignal("UiNavigationKeyBindEnabled"):Connect(function()
@@ -112,7 +109,7 @@ function Module.new()
 		end
 	end)
 	
-	return Meta
+	return self
 end
 
 return Module.new()

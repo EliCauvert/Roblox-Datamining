@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
-local RoactGamepadModule = require(CorePackages.Packages.RoactGamepad)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-local Focusable = RoactGamepadModule.Focusable
+local Focusable = require(CorePackages.Packages.RoactGamepad).Focusable
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
 local WithStyleFunction = UIBloxModule.Style.withStyle
@@ -33,14 +29,14 @@ NameTextBox.defaultProps = {
 	invalidInputText = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.InvalidName")
 }
 
-local function isNameTooLong(p1, MaxLength): boolean --[[ Line: 51 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2): boolean
 	local Length = utf8.len(utf8.nfcnormalize(p1))
 	
-	return Length == nil or MaxLength < Length
+	return Length == nil or p2 < Length
 end
 
 function NameTextBox.init(p1)
-	-- upvalues: FFlagPublishAssetPromptHandleInvalidUtf8Module (copy), isNameTooLong (copy)
+	-- upvalues: FFlagPublishAssetPromptHandleInvalidUtf8Module (copy)
 	p1:setState({
 		lastValidName = "",
 		isNameValid = true,
@@ -60,13 +56,15 @@ function NameTextBox.init(p1)
 	end
 	
 	function p1.onTextChanged(p2)
-		-- upvalues: FFlagPublishAssetPromptHandleInvalidUtf8Module (upval), p1 (copy), isNameTooLong (upval)
+		-- upvalues: FFlagPublishAssetPromptHandleInvalidUtf8Module (upval), p1 (copy)
 		local Text = p2.Text
 		local NoFFlagPublishAssetPromptHandleInvalidUtf8Module: boolean = not FFlagPublishAssetPromptHandleInvalidUtf8Module or utf8.len(Text) ~= nil
 		local MaxLength: number = p1.props.maxLength
 		
 		if NoFFlagPublishAssetPromptHandleInvalidUtf8Module then
-			if isNameTooLong(Text, MaxLength) then
+			local Length = utf8.len(utf8.nfcnormalize(Text))
+			
+			if Length == nil or MaxLength < Length then
 				Text = string.sub(Text, 1, utf8.offset(Text, MaxLength + 1) - 1)
 				p2.Text = Text
 			end

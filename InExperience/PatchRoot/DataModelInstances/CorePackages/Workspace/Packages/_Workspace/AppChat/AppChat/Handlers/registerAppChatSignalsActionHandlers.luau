@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ActionHandlers = require(Parent.SignalsMiddleware).ActionHandlers
 local FFlagAppChatUseSignalsForChatSettingsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForChatSettings)
 local FFlagAppChatUseSignalsForModalsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForModals)
 
-local function isAuthenticatedUserId(UserId): boolean --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
-	if typeof(UserId) == "string" and UserId ~= "" then
-		local Number: number? = tonumber(UserId)
+local function _(p1): boolean
+	if typeof(p1) == "string" and p1 ~= "" then
+		local Number: number? = tonumber(p1)
 		
 		return Number == nil or Number > 0
 	else
@@ -17,7 +14,7 @@ local function isAuthenticatedUserId(UserId): boolean --[[ Line: 47 | Recovered 
 	end
 end
 
-local function getModalsStore()
+local _ = function()
 	-- upvalues: AppChat (copy)
 	return require(AppChat.Stores.GetModalsStore)(false)
 end
@@ -95,29 +92,25 @@ local function registerModalsHandlers(p1)
 	end)
 	ActionHandlers.register(p1, "DEBUG_ShowChatLandingAgeVerifiedTimedModal", function(): boolean
 		-- upvalues: AppChat (upval)
-		local DebugModalConfigurationsModule = require(AppChat.Models.DebugModalConfigurations)
-		require(AppChat.Stores.GetModalsStore)(false).setChatLandingModal(DebugModalConfigurationsModule.chatLandingAgeVerifiedTimedModal())
+		require(AppChat.Stores.GetModalsStore)(false).setChatLandingModal(require(AppChat.Models.DebugModalConfigurations).chatLandingAgeVerifiedTimedModal())
 		
 		return false
 	end)
 	ActionHandlers.register(p1, "DEBUG_ShowAppChatFaeUpsell", function(): boolean
 		-- upvalues: AppChat (upval)
-		local DebugModalConfigurationsModule = require(AppChat.Models.DebugModalConfigurations)
-		require(AppChat.Stores.GetModalsStore)(false).setChatLandingModal(DebugModalConfigurationsModule.faeUpsell())
+		require(AppChat.Stores.GetModalsStore)(false).setChatLandingModal(require(AppChat.Models.DebugModalConfigurations).faeUpsell())
 		
 		return false
 	end)
 	ActionHandlers.register(p1, "DEBUG_ShowNewTCOverlay", function(p2): boolean
 		-- upvalues: AppChat (upval)
-		local DebugModalConfigurationsModule = require(AppChat.Models.DebugModalConfigurations)
-		require(AppChat.Stores.GetModalsStore)(false).setConversationOverlay(p2.conversationId, DebugModalConfigurationsModule.conversationOverlay(p2.modalVariant))
+		require(AppChat.Stores.GetModalsStore)(false).setConversationOverlay(p2.conversationId, require(AppChat.Models.DebugModalConfigurations).conversationOverlay(p2.modalVariant))
 		
 		return false
 	end)
 	ActionHandlers.register(p1, "DEBUG_ShowNewTopModal", function(p2): boolean
 		-- upvalues: AppChat (upval)
-		local DebugModalConfigurationsModule = require(AppChat.Models.DebugModalConfigurations)
-		require(AppChat.Stores.GetModalsStore)(false).setConversationTopModal(p2.conversationId, DebugModalConfigurationsModule.conversationTopModal(p2.modalVariant))
+		require(AppChat.Stores.GetModalsStore)(false).setConversationTopModal(p2.conversationId, require(AppChat.Models.DebugModalConfigurations).conversationTopModal(p2.modalVariant))
 		
 		return false
 	end)
@@ -130,7 +123,7 @@ local function registerModalsHandlers(p1)
 end
 
 return function(p1)
-	-- upvalues: ActionHandlers (copy), AppChat (copy), FFlagAppChatUseSignalsForChatSettingsModule (copy), FFlagAppChatUseSignalsForModalsModule (copy), registerModalsHandlers (copy), isAuthenticatedUserId (copy)
+	-- upvalues: ActionHandlers (copy), AppChat (copy), FFlagAppChatUseSignalsForChatSettingsModule (copy), FFlagAppChatUseSignalsForModalsModule (copy), registerModalsHandlers (copy)
 	ActionHandlers.register(p1, "EnteredChatFromEntryPoint", function(p2): boolean
 		-- upvalues: AppChat (upval)
 		require(AppChat.Stores.GetLastEntryPointStore)(false).enteredChatFromEntryPoint(p2.entryPoint)
@@ -150,18 +143,16 @@ return function(p1)
 		
 		local function clearUserChatState()
 			-- upvalues: AppChat (upval)
-			local GetFriendsChatMetadataStoreModule = require(AppChat.Stores.GetFriendsChatMetadataStore)
 			local v1 = require(AppChat.Stores.GetFriendsChatSettingsStore)(false)
-			GetFriendsChatMetadataStoreModule(false).clear()
+			require(AppChat.Stores.GetFriendsChatMetadataStore)(false).clear()
 			v1.clearDebugGroupChatToggle()
 			v1.setThirdPartyChatRestrictionStatus(v1.getThirdPartyChatRestrictionStatus(false))
 		end
 		
 		ActionHandlers.register(p1, "GetMetadata_Succeeded", function(p2): boolean
 			-- upvalues: AppChat (upval)
-			local GetFriendsChatMetadataStoreModule = require(AppChat.Stores.GetFriendsChatMetadataStore)
 			local GetFriendsChatSettingsStoreModule = require(AppChat.Stores.GetFriendsChatSettingsStore)
-			GetFriendsChatMetadataStoreModule(false).updateFriendsChatMetadata(p2.responseBody)
+			require(AppChat.Stores.GetFriendsChatMetadataStore)(false).updateFriendsChatMetadata(p2.responseBody)
 			GetFriendsChatSettingsStoreModule(false).clearDebugGroupChatToggle()
 			
 			return false
@@ -187,14 +178,20 @@ return function(p1)
 			return false
 		end)
 		ActionHandlers.register(p1, "SetLocalUserId", function(p2): boolean
-			-- upvalues: UserId (ref), Flag (ref), clearUserChatState (copy), isAuthenticatedUserId (upval)
+			-- upvalues: UserId (ref), Flag (ref), clearUserChatState (copy)
 			local UserId1 = p2.userId
 			
 			if Flag or UserId ~= nil and UserId1 ~= UserId then
 				clearUserChatState()
 			end
-			local IsAuthenticatedUserId: boolean = isAuthenticatedUserId(UserId1)
-			if IsAuthenticatedUserId then
+			local v1 = nil
+			if typeof(UserId1) == "string" and UserId1 ~= "" then
+				local Number: number? = tonumber(UserId1)
+				v1 = Number == nil or Number > 0
+			else
+				v1 = false
+			end
+			if v1 then
 				UserId = UserId1
 				Flag = false
 			elseif UserId ~= nil then

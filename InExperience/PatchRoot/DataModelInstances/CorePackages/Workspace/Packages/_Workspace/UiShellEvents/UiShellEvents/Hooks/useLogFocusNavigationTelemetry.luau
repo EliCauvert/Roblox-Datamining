@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
 local Parent = UiShellEvents.Parent
@@ -11,21 +8,21 @@ local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FocusNavigationTelemetryModule = require(UiShellEvents.Analytics.focusNavigationTelemetry)
 local LogFocusNavExitTriggerKey = game:DefineFastFlag("LogFocusNavExitTriggerKey", false)
 
-local function isHoldAction(Text: string): boolean
+local function _(Text: string): boolean
 	return string.find(Text, "^HoldTo") ~= nil
 end
 
-local function getFocusNavEntryExitInputType(UseLastInputResult) --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: UserInputService (copy)
-	return if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then "Gamepad" elseif UseLastInputResult == "None" then nil else UseLastInputResult
+	return if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then "Gamepad" elseif p1 == "None" then nil else p1
 end
 
-local function isFocusNavActive(p1, HasSelectedCoreObject, UseGamepadCursorEnabledResult): boolean --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
-	return p1 == "Focus" or HasSelectedCoreObject and not UseGamepadCursorEnabledResult
+local _ = function(p1, p2, p3): boolean
+	return p1 == "Focus" or p2 and not p3
 end
 
 return function(Page)
-	-- upvalues: FocusNavigationUtilsModule (copy), ReactModule (copy), FocusNavigationTelemetryModule (copy), GuiService (copy), UserInputService (copy), LogFocusNavExitTriggerKey (copy), ReactFocusNavigationModule (copy), isFocusNavActive (copy), getFocusNavEntryExitInputType (copy)
+	-- upvalues: FocusNavigationUtilsModule (copy), ReactModule (copy), FocusNavigationTelemetryModule (copy), GuiService (copy), UserInputService (copy), LogFocusNavExitTriggerKey (copy), ReactFocusNavigationModule (copy)
 	local UseLastInputModeResult, UseLastInputModeResult2 = FocusNavigationUtilsModule.useLastInputMode()
 	local UseLastInputResult = FocusNavigationUtilsModule.useLastInputMethod()
 	local UseGamepadCursorEnabledResult = FocusNavigationUtilsModule.useGamepadCursorEnabled()
@@ -39,45 +36,46 @@ return function(Page)
 		end
 	end, { UseLastInputModeResult, UseLastInputResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult1 (copy), GuiService (upval), UseLastInputModeResult (copy), UseGamepadCursorEnabledResult (copy), UseLastInputResult (copy), UserInputService (upval), LogFocusNavExitTriggerKey (upval), UseLastInputModeResult2 (copy), FocusNavigationTelemetryModule (upval), Page (copy), isFocusNavActive (upval), getFocusNavEntryExitInputType (upval)
+		-- upvalues: UseRefResult1 (copy), GuiService (upval), UseLastInputModeResult (copy), UseGamepadCursorEnabledResult (copy), UseLastInputResult (copy), UserInputService (upval), LogFocusNavExitTriggerKey (upval), UseLastInputModeResult2 (copy), FocusNavigationTelemetryModule (upval), Page (copy)
 		local function logFocusNavEntryExit()
-			-- upvalues: UseRefResult1 (upval), GuiService (upval), UseLastInputModeResult (upval), UseGamepadCursorEnabledResult (upval), UseLastInputResult (upval), UserInputService (upval), LogFocusNavExitTriggerKey (upval), UseLastInputModeResult2 (upval), FocusNavigationTelemetryModule (upval), Page (upval), isFocusNavActive (upval), getFocusNavEntryExitInputType (upval)
+			-- upvalues: UseRefResult1 (upval), GuiService (upval), UseLastInputModeResult (upval), UseGamepadCursorEnabledResult (upval), UseLastInputResult (upval), UserInputService (upval), LogFocusNavExitTriggerKey (upval), UseLastInputModeResult2 (upval), FocusNavigationTelemetryModule (upval), Page (upval)
 			local Current = UseRefResult1.current
 			local HasSelectedCoreObject = GuiService.SelectedCoreObject ~= nil
-			local IsFocusNavActive: boolean = isFocusNavActive(UseLastInputModeResult, HasSelectedCoreObject, UseGamepadCursorEnabledResult)
-			local FocusNavEntryExitInputType = getFocusNavEntryExitInputType(UseLastInputResult)
+			local IsFocus: boolean = UseLastInputModeResult == "Focus" or HasSelectedCoreObject and not UseGamepadCursorEnabledResult
+			local Gamepad = if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then "Gamepad" elseif UseLastInputResult == "None" then nil else UseLastInputResult
 			
-			if IsFocusNavActive and Current == nil then
+			if IsFocus and Current == nil then
 				if LogFocusNavExitTriggerKey then
-					local UseLastInputModeResult1 = if FocusNavEntryExitInputType == "Keyboard" then UseLastInputModeResult2 else nil
+					local UseLastInputModeResult1 = if Gamepad == "Keyboard" then UseLastInputModeResult2 else nil
 					UseRefResult1.current = {
-						inputType = FocusNavEntryExitInputType,
+						inputType = Gamepad,
 						startTime = os.clock(),
 						triggerKey = UseLastInputModeResult1
 					}
 					FocusNavigationTelemetryModule.logFocusNavToggled({
 						entry = "enter",
-						input_type = FocusNavEntryExitInputType,
+						input_type = Gamepad,
 						page = Page,
 						keyboard_navigation_trigger = if UseLastInputModeResult1 then UseLastInputModeResult1.Name else nil
 					})
+					
+					return
 				else
-					UseRefResult1.current = {
-						inputType = FocusNavEntryExitInputType,
-						startTime = os.clock()
-					}
+					UseRefResult1.current = { inputType = Gamepad, startTime = os.clock() }
 					FocusNavigationTelemetryModule.logFocusNavToggled({
 						entry = "enter",
-						input_type = FocusNavEntryExitInputType,
+						input_type = Gamepad,
 						page = Page,
-						keyboard_navigation_trigger = if FocusNavEntryExitInputType == "Keyboard" and UseLastInputModeResult2 then UseLastInputModeResult2.Name else nil
+						keyboard_navigation_trigger = if Gamepad == "Keyboard" and UseLastInputModeResult2 then UseLastInputModeResult2.Name else nil
 					})
+					
+					return
 				end
-			elseif not IsFocusNavActive and Current ~= nil then
+			elseif not IsFocus and Current ~= nil then
 				UseRefResult1.current = nil
 				FocusNavigationTelemetryModule.logFocusNavToggled({
 					entry = "exit",
-					input_type = FocusNavEntryExitInputType,
+					input_type = Gamepad,
 					page = Page,
 					keyboard_navigation_trigger = if LogFocusNavExitTriggerKey and Current.triggerKey then Current.triggerKey.Name else nil,
 					keyboard_navigation_duration = if Current.inputType == "Keyboard" then math.floor((os.clock() - Current.startTime) * 1000) else nil
@@ -108,6 +106,8 @@ return function(Page)
 				page = Page,
 				input_type = if p2 then FocusNavigationUtilsModule.getInputMethod(p2) else nil
 			})
+			
+			return
 		end
 	end, {
 		UseLastInputModeResult,

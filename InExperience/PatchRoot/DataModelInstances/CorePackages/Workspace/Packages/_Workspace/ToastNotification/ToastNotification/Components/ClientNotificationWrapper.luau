@@ -1,14 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
-local RoactUtilsModule = require(Parent1.RoactUtils)
-local ReactUtilsModule = require(Parent1.ReactUtils)
 local CryoModule = require(Parent1.Cryo)
 local FoundationModule = require(Parent1.Foundation)
 local Toast = FoundationModule.Toast
@@ -17,8 +12,8 @@ local View = FoundationModule.View
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local ControlState = FoundationModule.Enums.ControlState
 local InputTypeConstants = require(Parent1.InputType).InputTypeConstants
-local UseInputTypeFunction = RoactUtilsModule.Hooks.useInputType
-local EventConnection = ReactUtilsModule.EventConnection
+local UseInputTypeFunction = require(Parent1.RoactUtils).Hooks.useInputType
+local EventConnection = require(Parent1.ReactUtils).EventConnection
 local UseFocusGuiObjectFunction = require(Parent1.ReactFocusNavigation).useFocusGuiObject
 local ConstantsModule = require(Parent.constants)
 
@@ -37,10 +32,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, _)
 	local Actions = {}
 	
 	if Data.Buttons then
-		for i, Button in ipairs(Data.Buttons) do
+		for i, button in ipairs(Data.Buttons) do
 			table.insert(Actions, {
-				text = Button.Text,
-				variant = Button.ButtonType,
+				text = button.Text,
+				variant = button.ButtonType,
 				onActivated = function()
 					-- upvalues: GuiService (upval), p1 (copy), i (copy)
 					GuiService:OnNotificationInteraction(p1.notificationId, i - 1)
@@ -100,6 +95,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, _)
 						if #Actions == 1 then
 							p1.onPause(false)
 							Actions[1].onActivated()
+							
+							return
 						else
 							UseBindingResult2(true)
 							UseBindingResult2_1(Enum.SelectionBehavior.Stop)

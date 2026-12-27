@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent
 local ReactModule = require(Parent.React)
 local AXTooltip = require(Parent.AXCommon).Components.AXTooltip
 local AvatarExperienceUIKitModule = require(Parent.AvatarExperienceUIKit)
@@ -14,10 +11,10 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local ReactOtterModule = require(Parent.ReactOtter)
 local FFlagAXSlotBasedEditorCategoryTooltip = require(Parent.AvatarExperienceFlags).FFlagAXSlotBasedEditorCategoryTooltip
 local AXSlotBasedEditorCategoryTooltipKey = game:DefineFastString("AXSlotBasedEditorCategoryTooltipKey", "SlotEditorSecondCategory")
-local Config = { dampingRatio = 1, frequency = 1 }
+local config = { dampingRatio = 1, frequency = 1 }
 
 return (ReactModule.forwardRef(function(Frame: Frame, Ref)
-	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), FoundationModule (copy), Config (copy), FFlagAXSlotBasedEditorCategoryTooltip (copy), ItemCard (copy), ItemCardHeader (copy), View (copy), AXTooltip (copy), AXSlotBasedEditorCategoryTooltipKey (copy), SlotItemCardFooterModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), FoundationModule (copy), config (copy), FFlagAXSlotBasedEditorCategoryTooltip (copy), ItemCard (copy), ItemCardHeader (copy), View (copy), AXTooltip (copy), AXSlotBasedEditorCategoryTooltipKey (copy), SlotItemCardFooterModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -33,8 +30,8 @@ return (ReactModule.forwardRef(function(Frame: Frame, Ref)
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult (copy), UseTokensResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(if UseStateResult then UseTokensResult.Color.Stroke.Emphasis.Transparency else 1, Config))
+		-- upvalues: UseStateResult (copy), UseTokensResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval)
+		UseAnimatedBindingResult2(ReactOtterModule.spring(if UseStateResult then UseTokensResult.Color.Stroke.Emphasis.Transparency else 1, config))
 	end, { UseStateResult })
 	local Ref1 = nil
 	local UseResult1 = nil

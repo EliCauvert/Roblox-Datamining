@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local PreferencesContextModule = require(script.Parent.PreferencesContext)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Data = {
+local config = {
 	preferredTransparency = 1,
 	reducedMotion = false,
 	scale = 1,
@@ -13,15 +10,15 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), WithDefaultsModule (copy), Data (copy), PreferencesContextModule (copy)
+	-- upvalues: ReactModule (copy), WithDefaultsModule (copy), config (copy), PreferencesContextModule (copy)
 	return ReactModule.createElement(PreferencesContextModule.Provider, {
 		value = ReactModule.useMemo(function()
-			-- upvalues: WithDefaultsModule (upval), p1 (copy), Data (upval)
+			-- upvalues: WithDefaultsModule (upval), p1 (copy), config (upval)
 			return WithDefaultsModule({
 				preferredTextSize = p1.preferredTextSize,
 				preferredTransparency = p1.preferredTransparency,
 				reducedMotion = p1.reducedMotion
-			}, Data)
+			}, config)
 		end, {
 			p1.preferredTextSize,
 			p1.preferredTransparency,

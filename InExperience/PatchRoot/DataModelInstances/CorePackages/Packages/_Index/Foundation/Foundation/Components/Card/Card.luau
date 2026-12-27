@@ -1,14 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local AccessoryTypeModule = require(Foundation.Enums.AccessoryType)
-local CardDensityModule = require(Foundation.Enums.CardDensity)
 local _ = require(Foundation.Enums.CardHeaderSize)
 local CardHeightModule = require(Foundation.Enums.CardHeight)
 local CardMediaPlacementModule = require(Foundation.Enums.CardMediaPlacement)
-local CardVariantModule = require(Foundation.Enums.CardVariant)
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local CardActionsModule = require(script.Parent.Subcomponents.CardActions)
 local CardHeaderModule = require(script.Parent.Subcomponents.CardHeader)
@@ -23,44 +18,37 @@ local UseCardVariantsModule = require(script.Parent.useCardVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Data = {
+local config = {
 	testId = "--foundation-card",
-	variant = CardVariantModule.Standard,
-	density = CardDensityModule.Default,
+	variant = require(Foundation.Enums.CardVariant).Standard,
+	density = require(Foundation.Enums.CardDensity).Default,
 	height = CardHeightModule.Fit
 }
 
-local function isEmpty(p1): boolean --[[ Line: 85 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	return p1 == nil or #p1 == 0
 end
 
 local function resolveBadge(Text)
-	-- upvalues: AccessoryTypeModule (copy), isEmpty (copy)
-	local Data = if typeof(Text) == "string" then { type = AccessoryTypeModule.Badge, text = Text } else Text
-	
-	if Data ~= nil then
-		local Text1 = Data.text
-		local Flag = false
+	-- upvalues: AccessoryTypeModule (copy)
+	local Config = if typeof(Text) == "string" then { type = AccessoryTypeModule.Badge, text = Text } else Text
+	repeat
+		if Config == nil then break end
+		local Text1 = Config.text
 		
-		if isEmpty(Text1) then
-			local Icon = Data.icon
+		if Text1 == nil or #Text1 == 0 then
+			local Icon = Config.icon
 			
-			if Icon ~= nil and #Icon ~= 0 then
-				Flag = true
-			end
-		else
-			Flag = true
+			if Icon == nil or #Icon == 0 then continue end
 		end
-		if Flag then
-			return Data
-		end
-	end
+		return Config
+	until true
 	return nil
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ConstantsModule (copy), resolveBadge (copy), CardMediaLayoutModule (copy), CardMediaPlacementModule (copy), CardHeightModule (copy), UseCardVariantsModule (copy), ReactModule (copy), ControlStateModule (copy), UseCardBodyModule (copy), CardActionsModule (copy), CardMediaModule (copy), ViewModule (copy), WithCommonPropsModule (copy), CardHeaderModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ConstantsModule (copy), resolveBadge (copy), CardMediaLayoutModule (copy), CardMediaPlacementModule (copy), CardHeightModule (copy), UseCardVariantsModule (copy), ReactModule (copy), ControlStateModule (copy), UseCardBodyModule (copy), CardActionsModule (copy), CardMediaModule (copy), ViewModule (copy), WithCommonPropsModule (copy), CardHeaderModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local HeaderSize = WithDefaultsModuleResult.headerSize or ConstantsModule.DEFAULT_HEADER_SIZES[WithDefaultsModuleResult.density]
 	local ResolveBadgeResult = resolveBadge(WithDefaultsModuleResult.badge)
@@ -76,10 +64,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlStateModule.Initialize)
 	local HasOnActivated: boolean = IsPlacementMatch1 and WithDefaultsModuleResult.onActivated ~= nil
 	local UseCardBodyModuleResult = UseCardBodyModule(IsPlacementMatch1, CardMediaLayoutModule.needsMeasuredHeight(ResolveResult))
-	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Frame.AbsoluteSize.Y)
-	end, {})
 	local Element = if HasOnOverflow then ReactModule.createElement(CardActionsModule, {
 		testId = WithDefaultsModuleResult.testId,
 		variantProps = UseCardVariantsModuleResult,
@@ -119,7 +103,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			Content = ReactModule.createElement(ViewModule, {
 				LayoutOrder = 1,
 				tag = UseCardVariantsModuleResult.content.tag,
-				onAbsoluteSizeChanged = UseResult
+				onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+					-- upvalues: UseStateResult2 (copy)
+					UseStateResult2(Frame.AbsoluteSize.Y)
+				end, {})
 			}, {
 				Header = if HasTitle then ReactModule.createElement(CardHeaderModule, {
 					testId = WithDefaultsModuleResult.testId,

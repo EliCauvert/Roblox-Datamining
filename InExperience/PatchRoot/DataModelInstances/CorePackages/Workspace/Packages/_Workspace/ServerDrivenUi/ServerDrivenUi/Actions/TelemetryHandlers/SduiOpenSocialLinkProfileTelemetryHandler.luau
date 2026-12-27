@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SendSocialLinkClickEventFunction = require(Parent.DiscoveryAnalytics).Events.sendSocialLinkClickEvent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local GetActionTelemetryFieldValueFunction = SduiCoreSystemModule.getActionTelemetryFieldValue
-local List = {
+local list = {
 	"profileId",
 	"profileType",
 	"socialLinkType",
@@ -15,18 +12,18 @@ local List = {
 }
 
 return function(p1, p2, p3)
-	-- upvalues: List (copy), GetActionTelemetryFieldValueFunction (copy), SduiErrorType (copy), SendSocialLinkClickEventFunction (copy)
-	local List1 = {}
+	-- upvalues: list (copy), GetActionTelemetryFieldValueFunction (copy), SduiErrorType (copy), SendSocialLinkClickEventFunction (copy)
+	local List = {}
 	
-	for _, Value in List do
-		if GetActionTelemetryFieldValueFunction(p1, p2, Value) == nil then
-			table.insert(List1, Value)
+	for _, value in list do
+		if GetActionTelemetryFieldValueFunction(p1, p2, value) == nil then
+			table.insert(List, value)
 		end
 	end
-	if #List1 > 0 then
+	if #List > 0 then
 		p3.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			name = "SocialLinkClickTelemetryHandler",
-			message = `Missing telemetry fields: {table.concat(List1, ", ")}`
+			message = `Missing telemetry fields: {table.concat(List, ", ")}`
 		}, p3.appPage)
 	end
 	SendSocialLinkClickEventFunction({

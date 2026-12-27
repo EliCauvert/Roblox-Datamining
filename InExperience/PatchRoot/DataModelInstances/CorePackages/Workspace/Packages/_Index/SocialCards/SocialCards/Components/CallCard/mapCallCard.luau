@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local IconName = require(script:FindFirstAncestor("SocialCards").Parent.Foundation).Enums.IconName
+﻿local IconName = require(script:FindFirstAncestor("SocialCards").Parent.Foundation).Enums.IconName
 local CallCardStatusModule = require(script.Parent.CallCardStatus)
 
-local function formatDuration(DurationSeconds: number): string --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
-	return if DurationSeconds >= 60 then `{math.floor(DurationSeconds / 60)} min` else `{DurationSeconds} sec`
+local function _(p1: number): string
+	return if p1 >= 60 then `{math.floor(p1 / 60)} min` else `{p1} sec`
 end
 
 return function(p1, p2, p3, p4)
-	-- upvalues: CallCardStatusModule (copy), IconName (copy), formatDuration (copy)
+	-- upvalues: CallCardStatusModule (copy), IconName (copy)
 	local IsStatusMatch: boolean = p1.status == CallCardStatusModule.Ringing or p1.status == CallCardStatusModule.Active
 	local PhoneArrowDiagonalUp = if p1.isInitiator then IconName.PhoneArrowDiagonalUp else IconName.PhoneArrowDiagonalDown
 	local Title = "Voice call"
@@ -27,7 +24,7 @@ return function(p1, p2, p3, p4)
 			Description = nil
 		else
 			local DurationSeconds: number = p1.durationSeconds
-			Description = formatDuration(DurationSeconds)
+			Description = if DurationSeconds >= 60 then `{math.floor(DurationSeconds / 60)} min` else `{DurationSeconds} sec`
 		end
 		OnActivated = p3
 	elseif p1.isInitiator then

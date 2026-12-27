@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local ConstantsModule = require(Parent.Constants)
 local ConstantsInterfaceModule = require(Parent.ConstantsInterface)
@@ -22,11 +19,7 @@ local function validateBodyPartInternal(p1)
 	assert(AssetTypeEnum ~= nil, "assetTypeEnum is required in validateBodyPartInternal")
 	assert(ConstantsInterfaceModule.isBodyPart(AssetTypeEnum))
 	
-	if Enum.AssetType.DynamicHead == AssetTypeEnum then
-		return ValidateDynamicHeadMeshPartFormatModule(p1)
-	else
-		return ValidateLimbsAndTorsoModule(p1)
-	end
+	return if Enum.AssetType.DynamicHead == AssetTypeEnum then ValidateDynamicHeadMeshPartFormatModule(p1) else ValidateLimbsAndTorsoModule(p1)
 end
 
 return function(p1)
@@ -50,16 +43,8 @@ return function(p1)
 	elseif ValidateMeshPartAccessories then
 		local InstancesEntry = Instances[1]
 		
-		if not IsMeshPartAccessoryModule(InstancesEntry) then
-			return ValidateLegacyAccessoryModule(p1)
-		elseif IsLayeredClothingModule(InstancesEntry) then
-			return ValidateLayeredClothingAccessoryModule(p1)
-		else
-			return ValidateMeshPartAccessoryModule(p1)
-		end
-	elseif IsLayeredClothingModule(Instances[1]) then
-		return ValidateLayeredClothingAccessoryModule(p1)
+		return if IsMeshPartAccessoryModule(InstancesEntry) then if IsLayeredClothingModule(InstancesEntry) then ValidateLayeredClothingAccessoryModule(p1) else ValidateMeshPartAccessoryModule(p1) else ValidateLegacyAccessoryModule(p1)
 	else
-		return ValidateLegacyAccessoryModule(p1)
+		return if IsLayeredClothingModule(Instances[1]) then ValidateLayeredClothingAccessoryModule(p1) else ValidateLegacyAccessoryModule(p1)
 	end
 end

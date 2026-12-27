@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent.Core
@@ -11,7 +8,7 @@ local OtterModule = require(Parent1.Otter)
 local Button = require(Core.ImageSet.ImageSetComponent).Button
 local WithStyleModule = require(Core.Style.withStyle)
 local NavigationDirectionModule = require(script.Parent.NavigationDirection)
-local Config = { dampingRatio = 1, frequency = 3.5 }
+local config = { dampingRatio = 1, frequency = 3.5 }
 local ArrowNav = RoactModule.PureComponent:extend("ArrowNav")
 ArrowNav.validateProps = TModule.intersection(TModule.strictInterface({
 	AnchorPoint = TModule.optional(TModule.Vector2),
@@ -65,6 +62,8 @@ function ArrowNav.init(p1)
 		
 		if p1.props.onPressHoldInputBegan then
 			p1.props.onPressHoldInputBegan(Input, NavDirection)
+			
+			return
 		else
 			p1:onPressHoldInputBegan(Input, NavDirection)
 		end
@@ -76,6 +75,8 @@ function ArrowNav.init(p1)
 		
 		if p1.props.onPressHoldInputEnded then
 			p1.props.onPressHoldInputEnded(Input, NavDirection)
+			
+			return
 		else
 			p1:onPressHoldInputEnded(Input, NavDirection)
 		end
@@ -83,8 +84,8 @@ function ArrowNav.init(p1)
 end
 
 function ArrowNav.getGoal(p1, p2)
-	-- upvalues: OtterModule (copy), Config (copy)
-	return OtterModule.spring(p1:getScrollToLocation(p2), Config)
+	-- upvalues: OtterModule (copy), config (copy)
+	return OtterModule.spring(p1:getScrollToLocation(p2), config)
 end
 
 function ArrowNav.didMount(p1)
@@ -139,6 +140,8 @@ function ArrowNav.disconnectHoldConn(p1)
 	if p1.holdConn ~= nil then
 		p1.holdConn:Disconnect()
 		p1.holdConn = nil
+		
+		return
 	end
 end
 
@@ -151,6 +154,8 @@ function ArrowNav.onPressHoldInputBegan(p1, Input, NavDirection)
 			-- upvalues: p1 (copy), NavigationDirectionModule (upval), NavDirection (copy)
 			p1.props.defaultUseProps.updateCanvasPosition((p1:getNewCanvasPosition((if NavDirection == NavigationDirectionModule.IsLeft then -1 else 1) * 500 * DeltaTime * (tick() - p1.timeOfInputBegan) ^ 2)))
 		end)
+		
+		return
 	end
 end
 
@@ -175,11 +180,7 @@ function ArrowNav.getScrollToLocation(p1, IsLeft)
 	-- upvalues: NavigationDirectionModule (copy)
 	local ButtonSizes = p1:getButtonSizes()
 	
-	if IsLeft == NavigationDirectionModule.IsLeft then
-		return p1:getScrollToLeftLocation(ButtonSizes)
-	else
-		return p1:getScrollToRightLocation(ButtonSizes)
-	end
+	return if IsLeft == NavigationDirectionModule.IsLeft then p1:getScrollToLeftLocation(ButtonSizes) else p1:getScrollToRightLocation(ButtonSizes)
 end
 
 function ArrowNav.getButtonSizes(p1)
@@ -192,8 +193,8 @@ function ArrowNav.getButtonSizes(p1)
 	end
 	local List = {}
 	
-	for _, ButtonRef in ipairs(ButtonRefs) do
-		table.insert(List, ButtonRef.current and ButtonRef.current.AbsoluteSize.X or 0)
+	for _, buttonRef in ipairs(ButtonRefs) do
+		table.insert(List, buttonRef.current and buttonRef.current.AbsoluteSize.X or 0)
 	end
 	return List
 end
@@ -204,11 +205,11 @@ function ArrowNav.getScrollToLeftLocation(p2, ButtonSizes): number
 	local XDelta = Current.CanvasPosition.X - Current.AbsoluteSize.X * 0.4
 	local Total = 0
 	
-	for _, ButtonSize in ipairs(ButtonSizes) do
-		if XDelta <= Total + ButtonSize + ButtonPadding then
+	for _, buttonSize in ipairs(ButtonSizes) do
+		if XDelta <= Total + buttonSize + ButtonPadding then
 			return Total
 		end
-		Total += ButtonSize + ButtonPadding
+		Total += buttonSize + ButtonPadding
 	end
 	return Total
 end
@@ -222,11 +223,11 @@ function ArrowNav.getScrollToRightLocation(p3, ButtonSizes)
 	if p3.props.defaultUseProps.padOutsideEdges then
 		Negated += ButtonPadding
 	end
-	for _, ButtonSize in ipairs(ButtonSizes) do
+	for _, buttonSize in ipairs(ButtonSizes) do
 		if NewX < Negated then
 			return Negated
 		end
-		Negated += ButtonSize + ButtonPadding
+		Negated += buttonSize + ButtonPadding
 	end
 	return Negated
 end

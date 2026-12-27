@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
+﻿local PerformFetch = require(game:GetService("CorePackages").Workspace.Packages.Http).PerformFetch
 local Parent = script.Parent.Parent
 local ThunkModule = require(Parent.Thunk)
 local AssetInfoModule = require(Parent.Models.AssetInfo)
@@ -14,12 +11,12 @@ local GetExperienceInfoModule = require(Parent.Thunks.GetExperienceInfo)
 local CreateInspectAndBuyKeyMapperModule = require(Parent.createInspectAndBuyKeyMapper)
 local SendCounterModule = require(Parent.Thunks.SendCounter)
 local ConstantsModule = require(Parent.Constants)
-local List = { NetworkModule }
+local list = { NetworkModule }
 local GetItemDetails = CreateInspectAndBuyKeyMapperModule("getItemDetails")
 
 return function(p1, AvatarItemType)
-	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), GetItemDetails (copy), PerformFetch (copy), AssetInfoModule (copy), SetAssetsModule (copy), BundleInfoModule (copy), SetBundlesModule (copy), SendCounterModule (copy), ConstantsModule (copy), GetExperiencePlayabilityModule (copy), GetExperienceInfoModule (copy)
-	return ThunkModule.new(script.Name, List, function(p2, p3)
+	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), GetItemDetails (copy), PerformFetch (copy), AssetInfoModule (copy), SetAssetsModule (copy), BundleInfoModule (copy), SetBundlesModule (copy), SendCounterModule (copy), ConstantsModule (copy), GetExperiencePlayabilityModule (copy), GetExperienceInfoModule (copy)
+	return ThunkModule.new(script.Name, list, function(p2, p3)
 		-- upvalues: NetworkModule (upval), GetItemDetails (upval), p1 (copy), AvatarItemType (copy), PerformFetch (upval), AssetInfoModule (upval), SetAssetsModule (upval), BundleInfoModule (upval), SetBundlesModule (upval), SendCounterModule (upval), ConstantsModule (upval), GetExperiencePlayabilityModule (upval), GetExperienceInfoModule (upval)
 		local v1 = p3[NetworkModule]
 		

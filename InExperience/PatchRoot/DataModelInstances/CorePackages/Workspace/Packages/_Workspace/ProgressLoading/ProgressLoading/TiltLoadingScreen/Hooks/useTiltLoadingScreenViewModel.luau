@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
+﻿local TiltLoadingScreen = script:FindFirstAncestor("TiltLoadingScreen")
 local Parent = TiltLoadingScreen.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -47,37 +44,19 @@ return function(p1, Vector, p2, GetJoiningUniverseId)
 			end
 		end
 	end, {})
-	local UseResult = ReactModule.useCallback(function(p3)
-		-- upvalues: UseMemoResult (copy)
-		UseMemoResult.logQueuedStateButtonClick("JoinNewServer", p3)
-		UseMemoResult.launchExperience()
-	end, { UseMemoResult })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy)
-		UseMemoResult.launchExperience()
-	end, { UseMemoResult })
-	local UseResult2 = ReactModule.useCallback(function(p3)
-		-- upvalues: UseMemoResult (copy)
-		UseMemoResult.logQueuedStateButtonClick("JoinTheLine", p3)
-	end, { UseMemoResult })
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy)
-		UseMemoResult.showConnectionHealth()
-	end, { UseMemoResult })
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult (copy)
-		return if UseSignalStateResult then {
-			name = UseSignalStateResult.name or "",
-			creator = UseSignalStateResult.creatorName or "",
-			verified = UseSignalStateResult.creatorHasVerifiedBadge == true
-		} else nil
-	end, { UseSignalStateResult })
 	local IsSmallestBelow = math.min(Vector.X, Vector.Y) <= ConstantsModule.MOBILE_BREAKPOINT
 	
 	return {
 		isMobile = IsSmallestBelow,
 		isCompactKeyart = FFlagTiltLoadingScreenCompactLandscapeKeyartModule and (IsSmallestBelow and Vector.Y < Vector.X),
-		gameData = UseMemoResult1,
+		gameData = ReactModule.useMemo(function()
+			-- upvalues: UseSignalStateResult (copy)
+			return if UseSignalStateResult then {
+				name = UseSignalStateResult.name or "",
+				creator = UseSignalStateResult.creatorName or "",
+				verified = UseSignalStateResult.creatorHasVerifiedBadge == true
+			} else nil
+		end, { UseSignalStateResult }),
 		thumbnailUrl = if UseSignalStateResult1 > 0 then string.format("rbxthumb://type=GameIcon&id=%d&w=256&h=256", UseSignalStateResult1) else "",
 		isAutoTranslated = UseSignalStateResult3,
 		statusPanel = {
@@ -87,10 +66,23 @@ return function(p1, Vector, p2, GetJoiningUniverseId)
 			queueTreatment = UseSignalStateResult7,
 			followUserId = UseSignalStateResult2,
 			isSubjectToChinaPolicies = UseSignalStateResult4,
-			onAutoJoinNewServer = UseResult1,
-			onJoinNewServer = UseResult,
-			onJoinTheLine = UseResult2,
-			onShowConnectionHealth = UseResult3
+			onAutoJoinNewServer = ReactModule.useCallback(function()
+				-- upvalues: UseMemoResult (copy)
+				UseMemoResult.launchExperience()
+			end, { UseMemoResult }),
+			onJoinNewServer = ReactModule.useCallback(function(p3)
+				-- upvalues: UseMemoResult (copy)
+				UseMemoResult.logQueuedStateButtonClick("JoinNewServer", p3)
+				UseMemoResult.launchExperience()
+			end, { UseMemoResult }),
+			onJoinTheLine = ReactModule.useCallback(function(p3)
+				-- upvalues: UseMemoResult (copy)
+				UseMemoResult.logQueuedStateButtonClick("JoinTheLine", p3)
+			end, { UseMemoResult }),
+			onShowConnectionHealth = ReactModule.useCallback(function()
+				-- upvalues: UseMemoResult (copy)
+				UseMemoResult.showConnectionHealth()
+			end, { UseMemoResult })
 		}
 	}
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -26,11 +23,11 @@ local Signal = SignalsModule.createSignal(nil)
 
 local function noop() end
 
-local Data = {
+local config = {
 	affordance = FoundationModule.Enums.StateLayerAffordance.None
 }
 
-local function ceilToEven(Value: number): number --[[ Line: 57 | Recovered 4 calls inlined by the compiler ]]
+local function _(Value: number): number
 	local Ceiled = math.ceil(Value)
 	
 	if Ceiled % 2 == 1 then
@@ -39,21 +36,29 @@ local function ceilToEven(Value: number): number --[[ Line: 57 | Recovered 4 cal
 	return (math.max(0, Ceiled))
 end
 
-local function builderIconSize(FontSize: number): string --[[ Line: 66 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: ceilToEven (copy)
-	return (tostring(ceilToEven(FontSize * 3 / 4)))
+local _ = function(p1: number): string
+	local Ceiled = math.ceil(p1 * 3 / 4)
+	
+	if Ceiled % 2 == 1 then
+		Ceiled += 1
+	end
+	return (tostring((math.max(0, Ceiled))))
 end
 
-local function getPresetBoltIconAttributes(A: number)
-	-- upvalues: ceilToEven (copy), builderIconSize (copy)
-	local Config = { weight = "700" }
-	Config.size = builderIconSize(A)
+local _ = function(p1: number)
+	local config = { weight = "700" }
+	local Ceiled = math.ceil(p1 * 3 / 4)
 	
-	return Config
+	if Ceiled % 2 == 1 then
+		Ceiled += 1
+	end
+	config.size = tostring((math.max(0, Ceiled)))
+	
+	return config
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), SignalsModule (copy), UseStableSignalModule (copy), SignalsReactModule (copy), TextChannelWindowPerfTrackerModule (copy), UseSignalBindingFunction (copy), FFlagExpChatLatestUsernameWithoutRenderModule (copy), UseLatestUsernameModule (copy), Signal (copy), FFlagTCWTranslationSupportModule (copy), UseTranslateToggleModule (copy), FormatInlineIconModule (copy), IconName (copy), ResolveDisplayTextModule (copy), RewriteToggleModule (copy), FFlagExpChatLazyMountRewriteToggleModule (copy), SelectableUsernameModule (copy), TranslateHitOverlayModule (copy), noop (copy), Data (copy), ceilToEven (copy), builderIconSize (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), SignalsModule (copy), UseStableSignalModule (copy), SignalsReactModule (copy), TextChannelWindowPerfTrackerModule (copy), UseSignalBindingFunction (copy), FFlagExpChatLatestUsernameWithoutRenderModule (copy), UseLatestUsernameModule (copy), Signal (copy), FFlagTCWTranslationSupportModule (copy), UseTranslateToggleModule (copy), FormatInlineIconModule (copy), IconName (copy), ResolveDisplayTextModule (copy), RewriteToggleModule (copy), FFlagExpChatLazyMountRewriteToggleModule (copy), SelectableUsernameModule (copy), TranslateHitOverlayModule (copy), noop (copy), config (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseMemoResult = ReactModule.useMemo(function(): string
 		-- upvalues: UseTokensResult (copy)
@@ -111,26 +116,36 @@ return ReactModule.memo(function(p1)
 	local IsOffered = UseTranslateToggleModuleResult ~= nil and UseTranslateToggleModuleResult.isOffered
 	local ShouldShowTranslation = UseTranslateToggleModuleResult ~= nil and UseTranslateToggleModuleResult.shouldShowTranslation
 	UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult2 (ref), FormatInlineIconModule (upval), IconName (upval), UseTokensResult (copy), ceilToEven (upval), builderIconSize (upval)
+		-- upvalues: UseSignalStateResult2 (ref), FormatInlineIconModule (upval), IconName (upval), UseTokensResult (copy)
 		if not UseSignalStateResult2 or not UseSignalStateResult2.presetId or UseSignalStateResult2.presetId == "" then
 			return ""
 		end
 		local LightningBolt = IconName.LightningBolt
-		local Config = { weight = "700" }
-		Config.size = builderIconSize(UseTokensResult.Typography.BodyLarge.FontSize)
+		local config = { weight = "700" }
+		local Ceiled = math.ceil(UseTokensResult.Typography.BodyLarge.FontSize * 3 / 4)
 		
-		return FormatInlineIconModule(LightningBolt, Config)
+		if Ceiled % 2 == 1 then
+			Ceiled += 1
+		end
+		config.size = tostring((math.max(0, Ceiled)))
+		
+		return FormatInlineIconModule(LightningBolt, config)
 	end, { UseSignalStateResult2, UseTokensResult })
 	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult2 (ref), FormatInlineIconModule (upval), UseTokensResult (copy), ceilToEven (upval), builderIconSize (upval)
+		-- upvalues: UseSignalStateResult2 (ref), FormatInlineIconModule (upval), UseTokensResult (copy)
 		if not UseSignalStateResult2 or not UseSignalStateResult2.iconName or UseSignalStateResult2.iconName == "" then
 			return ""
 		end
 		local IconName = UseSignalStateResult2.iconName
-		local Config = { weight = "600" }
-		Config.size = builderIconSize(UseTokensResult.Typography.BodyLarge.FontSize)
+		local config = { weight = "600" }
+		local Ceiled = math.ceil(UseTokensResult.Typography.BodyLarge.FontSize * 3 / 4)
 		
-		return FormatInlineIconModule(IconName, Config)
+		if Ceiled % 2 == 1 then
+			Ceiled += 1
+		end
+		config.size = tostring((math.max(0, Ceiled)))
+		
+		return FormatInlineIconModule(IconName, config)
 	end, { UseSignalStateResult2, UseTokensResult })
 	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult2 (ref), FFlagTCWTranslationSupportModule (upval), ResolveDisplayTextModule (upval), IsOffered (copy), ShouldShowTranslation (copy), UseMemoResult2 (ref), UseMemoResult3 (copy), UseMemoResult (copy)
@@ -141,10 +156,10 @@ return ReactModule.memo(function(p1)
 		local PrefixText = UseSignalStateResult2.prefixText or ""
 		
 		if UseSignalStateResult2.messageType == "user" then
-			local Str: string = if IsOffered then "     " else ""
+			local v1: string = if IsOffered then "     " else ""
 			local UseMemoResult1 = UseMemoResult2
 			
-			return if UseMemoResult1 == "" then `{PrefixText} {Str}{ResolveDisplayTextModuleResult}` else `{PrefixText} {Str}{ResolveDisplayTextModuleResult} {UseMemoResult1}`
+			return if UseMemoResult1 == "" then `{PrefixText} {v1}{ResolveDisplayTextModuleResult}` else `{PrefixText} {v1}{ResolveDisplayTextModuleResult} {UseMemoResult1}`
 		else
 			return if UseSignalStateResult2.messageType == "system-roblox" then ResolveDisplayTextModuleResult elseif UseMemoResult3 == "" then UseMemoResult .. ResolveDisplayTextModuleResult .. "</font>" else UseMemoResult .. UseMemoResult3 .. " " .. ResolveDisplayTextModuleResult .. "</font>"
 		end
@@ -185,7 +200,7 @@ return ReactModule.memo(function(p1)
 		Text = UseMemoResult4,
 		fontStyle = UseMemoResult5
 	})
-	local Data1 = {
+	local config1 = {
 		rewriteToggle = ReactModule.createElement(RewriteToggleModule, {
 			LayoutOrder = 2,
 			messageBinding = UseSignalBindingResult,
@@ -195,8 +210,8 @@ return ReactModule.memo(function(p1)
 	}
 	
 	if FFlagExpChatLazyMountRewriteToggleModule and (UseSignalStateResult2 == nil or UseSignalStateResult2.wasRewritten ~= true) then
-		Data1.rewriteToggle = nil
-		Data1.rewriteToggleSpacer = ReactModule.createElement("Frame", {
+		config1.rewriteToggle = nil
+		config1.rewriteToggleSpacer = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 2,
 			Size = UDim2.fromScale(0, 0)
@@ -205,7 +220,7 @@ return ReactModule.memo(function(p1)
 	local HasUseTranslateToggleModuleResult: boolean = IsOffered and UseTranslateToggleModuleResult ~= nil
 	
 	if IsNotPrefixTextMatch or HasUseTranslateToggleModuleResult then
-		Data1.messageRow = ReactModule.createElement("Frame", {
+		config1.messageRow = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 1,
 			Size = UDim2.new(1, 0, 0, 0),
@@ -227,7 +242,7 @@ return ReactModule.memo(function(p1)
 			}) else nil
 		})
 	else
-		Data1.label = Element
+		config1.label = Element
 	end
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "col gap-xsmall size-full-0 auto-y",
@@ -235,10 +250,10 @@ return ReactModule.memo(function(p1)
 		LayoutOrder = UseSignalBindingResult1,
 		Visible = HasUseSignalStateResult,
 		onActivated = if NoIsNotPrefixTextMatch then noop else nil,
-		stateLayer = if NoIsNotPrefixTextMatch then Data else nil,
+		stateLayer = if NoIsNotPrefixTextMatch then config else nil,
 		selection = if NoIsNotPrefixTextMatch then {
 			Selectable = HasUseSignalStateResult,
 			SelectionImageObject = p1.selectionCursor
 		} else nil
-	}, Data1)
+	}, config1)
 end)

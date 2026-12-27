@@ -1,25 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
-local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local _ = require(ProfilePlatform.Common.Types)
-local FoundationModule = require(Parent.Foundation)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local UseAreWebViewsSupportedModule = require(ProfilePlatform.Hooks.useAreWebViewsSupported)
 local ChipGroup = require(ProfilePlatform.Components.ChipGroup).ChipGroup
-local UseLocalUserIdFunction = RobloxAppHooksModule.useLocalUserId
+local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseSignalProfileInsightsByUserIdFunction = require(Parent.ProfileInsights).useSignalProfileInsightsByUserId
 local Parent1 = script.Parent
 local UseSocialCountsDataModule = require(Parent1.hooks.useSocialCountsData)
 local UseSocialCountsActionsModule = require(Parent1.hooks.useSocialCountsActions)
 local UseSchoolChipModule = require(Parent1.hooks.useSchoolChip)
 local UseDynamicSizeMarginModule = require(ProfilePlatform.Hooks.useDynamicSizeMargin)
-local ChipSize = FoundationModule.Enums.ChipSize
+local ChipSize = require(Parent.Foundation).Enums.ChipSize
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagAddIEMProfilePage = SharedFlagsModule.FFlagAddIEMProfilePage
 local FFlagEnableSocialTabsPage = SharedFlagsModule.FFlagEnableSocialTabsPage
@@ -42,42 +37,12 @@ return function(p1)
 	local MutualFriends = if UseSignalProfileInsightsByUserIdResult and UseSignalProfileInsightsByUserIdResult.mutualFriends then UseSignalProfileInsightsByUserIdResult.mutualFriends else {}
 	local Ids = {}
 	
-	for _, MutualFriend in ipairs(MutualFriends) do
-		table.insert(Ids, MutualFriend.id)
+	for _, mutualFriend in ipairs(MutualFriends) do
+		table.insert(Ids, mutualFriend.id)
 	end
 	local UseSocialCountsDataModuleResult = UseSocialCountsDataModule(ProfileId, IsProfileIdMatch, UseAreWebViewsSupportedModuleResult, Ids)
 	local UseSocialCountsActionsModuleResult = UseSocialCountsActionsModule(ProfileId, IsProfileIdMatch, UseProfileAnalyticsContextModuleResult, Ids, if FFlagEnableSocialTabsPage then p1.title else nil, if FFlagSocialTabsPageIxpEnabledModule then UseAreWebViewsSupportedModuleResult else nil)
 	local UseSchoolChipModuleResult = if FFlagProfilePlatformEnableSchoolChip then UseSchoolChipModule(UseProfileAnalyticsContextModuleResult) else nil
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FFlagAddIEMProfilePage (upval), Source (copy), EnumsModule (upval), FFlagProfilePlatformEnableSchoolChip (upval), UseSchoolChipModuleResult (ref), UseSocialCountsDataModuleResult (copy), FFlagProfilePlatformGracefulVisibilityModule (upval), UseSocialCountsActionsModuleResult (copy), ChipSize (upval), FFlagLuaAppAddTestIdsForArrow (upval)
-		local List = {}
-		local IsSourceMatch: boolean = FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile
-		
-		if FFlagProfilePlatformEnableSchoolChip and UseSchoolChipModuleResult and not IsSourceMatch then
-			table.insert(List, UseSchoolChipModuleResult)
-		end
-		for _, Value in ipairs(UseSocialCountsDataModuleResult) do
-			if Value.fieldName ~= "mutualFriendsCount" or tonumber(Value.count) ~= 0 then
-				local IsDisabled = FFlagProfilePlatformGracefulVisibilityModule and (Value.fieldName == "friendsCount" and Value.isDisabled)
-				table.insert(List, {
-					count = Value.count,
-					text = Value.text,
-					layoutOrder = Value.layoutOrder,
-					onActivated = if IsDisabled or FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile then nil else UseSocialCountsActionsModuleResult[Value.fieldName],
-					isDisabled = Value.isDisabled,
-					size = ChipSize.Medium,
-					leading = Value.leading,
-					testId = if FFlagLuaAppAddTestIdsForArrow then `--profile-social-count-{Value.fieldName}` else nil
-				})
-			end
-		end
-		return List
-	end, {
-		UseSocialCountsDataModuleResult,
-		UseSocialCountsActionsModuleResult,
-		UseSchoolChipModuleResult,
-		Source
-	})
 	
 	return ReactModule.createElement("Frame", {
 		LayoutOrder = p1.layoutOrder,
@@ -92,7 +57,36 @@ return function(p1)
 		}),
 		ChipGroup = ReactModule.createElement(ChipGroup, {
 			scrollingEnabledOverride = true,
-			chips = UseMemoResult,
+			chips = ReactModule.useMemo(function()
+				-- upvalues: FFlagAddIEMProfilePage (upval), Source (copy), EnumsModule (upval), FFlagProfilePlatformEnableSchoolChip (upval), UseSchoolChipModuleResult (ref), UseSocialCountsDataModuleResult (copy), FFlagProfilePlatformGracefulVisibilityModule (upval), UseSocialCountsActionsModuleResult (copy), ChipSize (upval), FFlagLuaAppAddTestIdsForArrow (upval)
+				local List = {}
+				local IsSourceMatch: boolean = FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile
+				
+				if FFlagProfilePlatformEnableSchoolChip and UseSchoolChipModuleResult and not IsSourceMatch then
+					table.insert(List, UseSchoolChipModuleResult)
+				end
+				for _, value in ipairs(UseSocialCountsDataModuleResult) do
+					if value.fieldName ~= "mutualFriendsCount" or tonumber(value.count) ~= 0 then
+						local IsDisabled = FFlagProfilePlatformGracefulVisibilityModule and (value.fieldName == "friendsCount" and value.isDisabled)
+						table.insert(List, {
+							count = value.count,
+							text = value.text,
+							layoutOrder = value.layoutOrder,
+							onActivated = if IsDisabled or FFlagAddIEMProfilePage and Source == EnumsModule.Sources.InExperienceProfile then nil else UseSocialCountsActionsModuleResult[value.fieldName],
+							isDisabled = value.isDisabled,
+							size = ChipSize.Medium,
+							leading = value.leading,
+							testId = if FFlagLuaAppAddTestIdsForArrow then `--profile-social-count-{value.fieldName}` else nil
+						})
+					end
+				end
+				return List
+			end, {
+				UseSocialCountsDataModuleResult,
+				UseSocialCountsActionsModuleResult,
+				UseSchoolChipModuleResult,
+				Source
+			}),
 			automaticSize = Enum.AutomaticSize.Y,
 			size = UDim2.new(1, 0, 0, 32),
 			layoutOrder = p1.layoutOrder

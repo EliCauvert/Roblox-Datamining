@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local HttpService = game:GetService("HttpService")
 local FoundationModule = require(Parent.Foundation)
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local FFlagMomentsOptimisticProfilePending = require(Parent.SharedFlags).FFlagMomentsOptimisticProfilePending
 local TutilsModule = require(Parent.tutils)
@@ -18,19 +14,20 @@ local FFlagMomentsTTSPendingPreviewPlaybackModule = require(Moments.Flags.FFlagM
 local GetFFlagMomentsRenderPostAssetsModule = require(Parent.MomentsCommon.GetFFlagMomentsRenderPostAssets)
 local DeriveMomentFromPostModule = require(Moments.Utils.deriveMomentFromPost)
 local MomentsGetPostAssetStoreModule = require(Parent.DataHydration.MomentsGetPostAssetStore)
-local FFlagMomentsVideoPermissionContextFix = MomentsCommonModule.Flags.FFlagMomentsVideoPermissionContextFix
+local FFlagMomentsVideoPermissionContextFix = require(Parent.MomentsCommon).Flags.FFlagMomentsVideoPermissionContextFix
 local GetRbxThumbFunction = FoundationModule.Utility.getRbxThumb
 local ThumbnailType = FoundationModule.Enums.ThumbnailType
 
-local function getMediaContentUri(p1, CaptureType, p2): string --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, CaptureType, p2): string
 	local AssetId: string = `rbxassetid://{p1}`
 	
 	return if CaptureType == Enum.CaptureType.Video and p2 ~= nil then `{AssetId}&accessContext={p2}&permissionContext=ignoreUniverse` else AssetId
 end
 
 local function getMediaContents(AssetId, CaptureType, p1)
-	-- upvalues: FFlagMomentsVideoPermissionContextFix (copy), getMediaContentUri (copy)
-	local Content1 = Content.fromUri(getMediaContentUri(AssetId, CaptureType, p1))
+	-- upvalues: FFlagMomentsVideoPermissionContextFix (copy)
+	local AssetId1: string = `rbxassetid://{AssetId}`
+	local Content1 = Content.fromUri(if CaptureType == Enum.CaptureType.Video and p1 ~= nil then `{AssetId1}&accessContext={p1}&permissionContext=ignoreUniverse` else AssetId1)
 	
 	if FFlagMomentsVideoPermissionContextFix and game.GameId == 0 and CaptureType == Enum.CaptureType.Video and p1 ~= nil then
 		return Content.fromUri(`rbxassetid://{AssetId}&accessContext={p1}`), Content1
@@ -39,18 +36,18 @@ local function getMediaContents(AssetId, CaptureType, p1)
 	end
 end
 
-local function getLocalTts(LocalContent, Edits) --[[ Line: 87 | Recovered 2 calls inlined by the compiler ]]
-	if LocalContent == nil or Edits == nil then
+local _ = function(p1, p2)
+	if p1 == nil or p2 == nil then
 		return nil
 	else
-		local Tts = Edits.tts
+		local Tts = p2.tts
 		
 		return if Tts == nil or Tts.text == nil or Tts.text == "" then nil else Tts
 	end
 end
 
 return function(p1, p2)
-	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsTTSFeedPlaybackModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), GetFFlagMomentsRenderPostAssetsModule (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsServeEDPVideos (copy), HttpService (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), getMediaContents (copy), FFlagMomentsTTSPendingPreviewPlaybackModule (copy), MomentsGetPostAssetStoreModule (copy), DeriveMomentFromPostModule (copy), TutilsModule (copy), getLocalTts (copy)
+	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy), FFlagMomentsTTSFeedPlaybackModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), GetFFlagMomentsRenderPostAssetsModule (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsServeEDPVideos (copy), HttpService (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), getMediaContents (copy), FFlagMomentsTTSPendingPreviewPlaybackModule (copy), MomentsGetPostAssetStoreModule (copy), DeriveMomentFromPostModule (copy), TutilsModule (copy)
 	local IsIncludeLocalTts: boolean = p2 ~= nil and p2.includeLocalTts == true
 	
 	if FFlagMomentsRenderAvatarPostsInFeed and p1.kind == "avatarMoment" then
@@ -61,7 +58,7 @@ return function(p1, p2)
 			Edits = table.clone(Edits)
 			Edits.ttsAudios = nil
 		end
-		local Data = {
+		local config = {
 			posterContent = nil,
 			isExternalBase = true,
 			momentId = Moment.momentId,
@@ -73,17 +70,17 @@ return function(p1, p2)
 		local Deferred = p1.deferred
 		
 		if FFlagMomentsDeferAvatarPostsHydration and Deferred ~= nil then
-			Data.sourceKey = `avatar-post-pending:{Moment.momentId}`
+			config.sourceKey = `avatar-post-pending:{Moment.momentId}`
 			
-			function Data.resolve(p3)
-				-- upvalues: Deferred (copy), Data (copy), Moment (copy), FFlagMomentsTTSFeedPlaybackModule (upval)
+			function config.resolve(p3)
+				-- upvalues: Deferred (copy), config (copy), Moment (copy), FFlagMomentsTTSFeedPlaybackModule (upval)
 				Deferred.startLoading()
 				local LoadResult = Deferred.getLoadResult(p3)
 				
 				if LoadResult == nil or LoadResult.item == nil then
-					return Data
+					return config
 				end
-				local Copy = table.clone(Data)
+				local Copy = table.clone(config)
 				Copy.sourceKey = `avatar-post:{Moment.momentId}`
 				Copy.resolve = nil
 				local Edits = LoadResult.item.moment.metadata.edits
@@ -97,7 +94,7 @@ return function(p1, p2)
 				return Copy
 			end
 		end
-		return Data
+		return config
 	else
 		if p1.kind ~= "moment" then
 			return nil
@@ -109,7 +106,7 @@ return function(p1, p2)
 		end
 		if GetFFlagMomentsRenderPostAssetsModule() then
 			local function createMediaItem(Moment, SourceKey)
-				-- upvalues: FFlagMomentsOptimisticProfilePending (upval), FFlagMomentsServeEDPVideos (upval), HttpService (upval), GetRbxThumbFunction (upval), ThumbnailType (upval), FFlagMomentsTTSFeedPlaybackModule (upval), getMediaContents (upval), FFlagMomentsTTSPendingPreviewPlaybackModule (upval), IsIncludeLocalTts (copy), getLocalTts (upval)
+				-- upvalues: FFlagMomentsOptimisticProfilePending (upval), FFlagMomentsServeEDPVideos (upval), HttpService (upval), GetRbxThumbFunction (upval), ThumbnailType (upval), FFlagMomentsTTSFeedPlaybackModule (upval), getMediaContents (upval), FFlagMomentsTTSPendingPreviewPlaybackModule (upval), IsIncludeLocalTts (copy)
 				local LocalContent = if FFlagMomentsOptimisticProfilePending then Moment.localContent else nil
 				local AssetId: number = Moment.assetId
 				local AssetAccessContext = if FFlagMomentsServeEDPVideos and Moment.entityType == "edpVideo" then nil else Moment.metadata.assetAccessContext
@@ -123,7 +120,7 @@ return function(p1, p2)
 					Edits = Copy
 				end
 				local MediaContents, MediaContents2 = getMediaContents(AssetId, Moment.metadata.captureType, v1)
-				local Data = {
+				local config = {
 					momentId = Moment.momentId,
 					sourceKey = SourceKey,
 					content = LocalContent or MediaContents,
@@ -135,13 +132,18 @@ return function(p1, p2)
 				local LocalTts = nil
 				
 				if FFlagMomentsTTSPendingPreviewPlaybackModule and FFlagMomentsTTSFeedPlaybackModule and IsIncludeLocalTts then
-					LocalTts = getLocalTts(LocalContent, Edits)
+					if LocalContent == nil or Edits == nil then
+						LocalTts = nil
+					else
+						local Tts = Edits.tts
+						LocalTts = if Tts == nil or Tts.text == nil or Tts.text == "" then nil else Tts
+					end
 				else
 					LocalTts = nil
 				end
-				Data.localTts = LocalTts
+				config.localTts = LocalTts
 				
-				return Data
+				return config
 			end
 			
 			local MediaItem = createMediaItem(Moment1, `json:{Moment1.assetId}`)
@@ -186,7 +188,7 @@ return function(p1, p2)
 				Edits = Copy
 			end
 			local MediaContents, MediaContents2 = getMediaContents(AssetId, Moment1.metadata.captureType, v1)
-			local Data1 = {
+			local config1 = {
 				momentId = Moment1.momentId,
 				content = LocalContent or MediaContents,
 				preloadContent = if LocalContent == nil then MediaContents2 else nil,
@@ -197,13 +199,18 @@ return function(p1, p2)
 			local LocalTts = nil
 			
 			if FFlagMomentsTTSPendingPreviewPlaybackModule and (FFlagMomentsTTSFeedPlaybackModule and IsIncludeLocalTts) then
-				LocalTts = getLocalTts(LocalContent, Edits)
+				if LocalContent == nil or Edits == nil then
+					LocalTts = nil
+				else
+					local Tts = Edits.tts
+					LocalTts = if Tts == nil or Tts.text == nil or Tts.text == "" then nil else Tts
+				end
 			else
 				LocalTts = nil
 			end
-			Data1.localTts = LocalTts
+			config1.localTts = LocalTts
 			
-			return Data1
+			return config1
 		end
 	end
 end

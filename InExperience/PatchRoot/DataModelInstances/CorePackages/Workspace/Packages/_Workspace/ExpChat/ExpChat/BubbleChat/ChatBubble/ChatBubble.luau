@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local TextChatService = game:GetService("TextChatService")
 local GetEnablePerBubbleCustomizationModule = require(ExpChat.Flags.getEnablePerBubbleCustomization)
 local Parent = ExpChat.Parent
@@ -29,39 +26,27 @@ local ChatBubble = RoactModule.Component:extend("ChatBubble")
 ChatBubble.defaultProps = { isMostRecent = true, text = "", timestamp = 0 }
 local Callback = MemoizeModule(function(p1, p2)
 	-- upvalues: Dictionary (copy), GetDictFromBubbleChatMessagePropertiesModule (copy)
-	if p2 then
-		return Dictionary.join(p1, GetDictFromBubbleChatMessagePropertiesModule(p2))
-	else
-		return p1
-	end
+	return if p2 then Dictionary.join(p1, GetDictFromBubbleChatMessagePropertiesModule(p2)) else p1
 end)
 
 function ChatBubble.init(p1)
 	-- upvalues: RoactModule (copy), OtterModule (copy)
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.width = Binding
-	p1.updateWidth = Binding2
+	p1.width, p1.updateWidth = RoactModule.createBinding(0)
 	p1.widthMotor = OtterModule.createSingleMotor(0)
 	p1.widthMotor:onStep(function(Value: number)
 		-- upvalues: p1 (copy)
 		p1.updateWidth((math.round(Value)))
 	end)
-	local Binding1, Binding2_1 = RoactModule.createBinding(0)
-	p1.height = Binding1
-	p1.updateHeight = Binding2_1
+	p1.height, p1.updateHeight = RoactModule.createBinding(0)
 	p1.heightMotor = OtterModule.createSingleMotor(0)
 	p1.heightMotor:onStep(function(Value: number)
 		-- upvalues: p1 (copy)
 		p1.updateHeight((math.round(Value)))
 	end)
-	local Binding3, Binding2_2 = RoactModule.createBinding(1)
-	p1.transparency = Binding3
-	p1.updateTransparency = Binding2_2
+	p1.transparency, p1.updateTransparency = RoactModule.createBinding(1)
 	p1.transparencyMotor = OtterModule.createSingleMotor(1)
 	p1.transparencyMotor:onStep(p1.updateTransparency)
-	local Binding4, Binding2_3 = RoactModule.createBinding(1)
-	p1.backgroundTransparency = Binding4
-	p1.updateBackgroundTransparency = Binding2_3
+	p1.backgroundTransparency, p1.updateBackgroundTransparency = RoactModule.createBinding(1)
 	p1.backgroundTransparencyMotor = OtterModule.createSingleMotor(1)
 	p1.backgroundTransparencyMotor:onStep(p1.updateBackgroundTransparency)
 	p1.size = RoactModule.joinBindings({ p1.width, p1.height }):map(function(Entry): UDim2

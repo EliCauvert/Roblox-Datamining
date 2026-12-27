@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Parent = script.Parent.Parent
 local ThunkModule = require(Parent.Thunk)
@@ -12,11 +9,11 @@ local SendCounterModule = require(Parent.Thunks.SendCounter)
 local ReportPurchaseAttemptUnifiedEventModule = require(Parent.Thunks.ReportPurchaseAttemptUnifiedEvent)
 local FFlagAXIaBSinglePurchaseUnifiedEventsModule = require(Parent.Flags.FFlagAXIaBSinglePurchaseUnifiedEvents)
 local FixInspectAndBuyThirdPartySales = game:DefineFastFlag("FixInspectAndBuyThirdPartySales", false)
-local List = { AnalyticsModule }
+local list = { AnalyticsModule }
 
 return function(AssetId, Bundle, CollectibleItemId, CollectibleProductId, CollectibleItemInstanceId, ExpectedPrice, p1)
-	-- upvalues: ThunkModule (copy), List (copy), AnalyticsModule (copy), ConstantsModule (copy), FFlagAXIaBSinglePurchaseUnifiedEventsModule (copy), SetItemBeingPurchasedModule (copy), MarketplaceService (copy), Players (copy), SendCounterModule (copy), FixInspectAndBuyThirdPartySales (copy), ReportPurchaseAttemptUnifiedEventModule (copy)
-	return ThunkModule.new(script.Name, List, function(p2, p3)
+	-- upvalues: ThunkModule (copy), list (copy), AnalyticsModule (copy), ConstantsModule (copy), FFlagAXIaBSinglePurchaseUnifiedEventsModule (copy), SetItemBeingPurchasedModule (copy), MarketplaceService (copy), Players (copy), SendCounterModule (copy), FixInspectAndBuyThirdPartySales (copy), ReportPurchaseAttemptUnifiedEventModule (copy)
+	return ThunkModule.new(script.Name, list, function(p2, p3)
 		-- upvalues: AnalyticsModule (upval), CollectibleProductId (copy), Bundle (copy), ConstantsModule (upval), FFlagAXIaBSinglePurchaseUnifiedEventsModule (upval), ExpectedPrice (copy), SetItemBeingPurchasedModule (upval), AssetId (copy), MarketplaceService (upval), Players (upval), CollectibleItemId (copy), CollectibleItemInstanceId (copy), SendCounterModule (upval), p1 (copy), FixInspectAndBuyThirdPartySales (upval), ReportPurchaseAttemptUnifiedEventModule (upval)
 		local v1 = p3[AnalyticsModule]
 		local IsNotBundleMatch: boolean = CollectibleProductId ~= nil and Bundle ~= ConstantsModule.ItemType.Bundle
@@ -42,6 +39,8 @@ return function(AssetId, Bundle, CollectibleItemId, CollectibleProductId, Collec
 		end
 		if FFlagAXIaBSinglePurchaseUnifiedEventsModule then
 			p2:dispatch(ReportPurchaseAttemptUnifiedEventModule(AssetId, Bundle, ExpectedPrice1))
+			
+			return
 		else
 			v1.reportPurchaseAttempt(Bundle, AssetId)
 		end

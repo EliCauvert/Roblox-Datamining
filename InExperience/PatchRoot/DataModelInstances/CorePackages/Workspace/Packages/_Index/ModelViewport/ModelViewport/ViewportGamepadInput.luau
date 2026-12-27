@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local function rescaleAxis(Value: number, Magnitude: number): number --[[ Line: 1 | Recovered 3 calls inlined by the compiler ]]
-	return math.max(math.abs(Value) - Magnitude, 0) / (1 - Magnitude) * math.sign(Value)
+﻿local function _(Value: number, p1: number): number
+	return math.max(math.abs(Value) - p1, 0) / (1 - p1) * math.sign(Value)
 end
 
 return {
 	applyStickDeadzone = function(Offset, p1)
-		-- upvalues: rescaleAxis (copy)
 		if Offset.Magnitude < p1 then
 			return Vector2.zero
 		else
@@ -17,11 +13,10 @@ return {
 			local X: number = Offset.X
 			local Y: number = Offset.Y
 			
-			return Vector2.new(rescaleAxis(X, Magnitude), rescaleAxis(Y, Magnitude1))
+			return Vector2.new(math.max(math.abs(X) - Magnitude, 0) / (1 - Magnitude) * math.sign(X), math.max(math.abs(Y) - Magnitude1, 0) / (1 - Magnitude1) * math.sign(Y))
 		end
 	end,
-	applyTriggerDeadzone = function(A: number, B: number): number
-		-- upvalues: rescaleAxis (copy)
-		return if A < B then 0 else rescaleAxis(A, B)
+	applyTriggerDeadzone = function(Value: number, p1: number): number
+		return if Value < p1 then 0 else math.max(math.abs(Value) - p1, 0) / (1 - p1) * math.sign(Value)
 	end
 }

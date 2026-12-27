@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -15,7 +12,7 @@ local ClassifyPostFunction = AvatarMomentPostHydrationModule.classifyPost
 local function hydrateAvatarMomentFeedItemsImpl(Tbl, p1)
 	-- upvalues: Analytics (copy), GetAvatarPostPayloadFunction (copy), ClassifyPostFunction (copy)
 	local Copy = table.clone(Tbl)
-	local T = {}
+	local t = {}
 	
 	for i, Item in Tbl do
 		if Item.kind == "moment" then
@@ -24,18 +21,12 @@ local function hydrateAvatarMomentFeedItemsImpl(Tbl, p1)
 			if PostAsset ~= nil and PostAsset.isAvatar == true then
 				local PostAssetId: number = PostAsset.postAssetId
 				
-				if typeof(PostAssetId) ~= "number" or PostAssetId <= 0 then
-					Analytics.fireAnalyticsEvent(Analytics.EventNames.AvatarMomentLoadFailed, {
-						stage = "validatePostAssetId",
-						momentId = Item.moment.momentId,
-						feedItemId = Item.moment.recommendationMetadata.feedItemId
-					})
-				else
+				if typeof(PostAssetId) == "number" and PostAssetId > 0 then
 					Copy[i] = nil
 					local Success, Result = pcall(p1.getAndFetchPostAsset, PostAssetId)
 					
 					if Success then
-						T[i] = { item = Item, postAssetId = PostAssetId, result = Result }
+						t[i] = { item = Item, postAssetId = PostAssetId, result = Result }
 					else
 						Analytics.fireAnalyticsEvent(Analytics.EventNames.AvatarMomentLoadFailed, {
 							stage = "fetchPostAsset",
@@ -44,17 +35,23 @@ local function hydrateAvatarMomentFeedItemsImpl(Tbl, p1)
 							postAssetId = tostring(PostAssetId)
 						})
 					end
+				else
+					Analytics.fireAnalyticsEvent(Analytics.EventNames.AvatarMomentLoadFailed, {
+						stage = "validatePostAssetId",
+						momentId = Item.moment.momentId,
+						feedItemId = Item.moment.recommendationMetadata.feedItemId
+					})
 				end
 			end
 		end
 	end
-	for i, Value in T do
-		local Item = Value.item
-		local PostAssetId = Value.postAssetId
-		local Result1 = Value.result
+	for i1, value in t do
+		local Item1 = value.item
+		local PostAssetId = value.postAssetId
+		local Result1 = value.result
 		local Stage = "loadPostAsset"
 		local Success1, Result2 = pcall(function()
-			-- upvalues: Result1 (copy), Stage (ref), GetAvatarPostPayloadFunction (upval), ClassifyPostFunction (upval), Item (copy)
+			-- upvalues: Result1 (copy), Stage (ref), GetAvatarPostPayloadFunction (upval), ClassifyPostFunction (upval), Item1 (copy)
 			local StatusResult = Result1.status(false)
 			while StatusResult == "NotReady" do
 				task.wait()
@@ -79,25 +76,25 @@ local function hydrateAvatarMomentFeedItemsImpl(Tbl, p1)
 			else
 				Stage = "classifyAvatarPost"
 				
-				return ClassifyPostFunction(Item, DataResult, AvatarPostPayload, AvatarPostPayload2)
+				return ClassifyPostFunction(Item1, DataResult, AvatarPostPayload, AvatarPostPayload2)
 			end
 		end)
 		
 		if Success1 and Result2 ~= nil then
-			Copy[i] = Result2
+			Copy[i1] = Result2
 		else
 			Analytics.fireAnalyticsEvent(Analytics.EventNames.AvatarMomentLoadFailed, {
 				stage = Stage,
-				momentId = Item.moment.momentId,
-				feedItemId = Item.moment.recommendationMetadata.feedItemId,
+				momentId = Item1.moment.momentId,
+				feedItemId = Item1.moment.recommendationMetadata.feedItemId,
 				postAssetId = tostring(PostAssetId)
 			})
 		end
 	end
 	local List = {}
 	
-	for i = 1, #Tbl do
-		local Entry = Copy[i]
+	for i2 = 1, #Tbl do
+		local Entry = Copy[i2]
 		
 		if Entry ~= nil then
 			table.insert(List, Entry)

@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local function StringSplit(Text: string, Pattern: string, A: number)
+﻿local function StringSplit(Text: string, Pattern: string, p1: number)
 	-- upvalues: StringSplit (copy)
 	if #Text == 0 then
 		return if string.find(Text, Pattern) then {} else { "" }
 	end
-	if not A then
-		A = -1
+	if not p1 then
+		p1 = -1
 	end
-	if A == 1 then
+	if p1 == 1 then
 		return { Text }
 	end
 	if not Pattern then
@@ -31,7 +28,7 @@ local function StringSplit(Text: string, Pattern: string, A: number)
 	if #Segment1 == 0 and StartIndex <= EndIndex then
 		return { Segment, Segment1 }
 	else
-		local StringSplitResult = StringSplit(Segment1, Pattern, A - 1)
+		local StringSplitResult = StringSplit(Segment1, Pattern, p1 - 1)
 		table.insert(StringSplitResult, 1, Segment)
 		
 		return StringSplitResult

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -96,48 +93,44 @@ function ExtendResult.render(p1)
 	local IAPExperiencePurchasePromptTextBuyItemQuestionIncludingWarning: string = if p1.props.isLuobu then "IAPExperience.PurchasePrompt.Text.BuyItemQuestionIncludingWarning" else "IAPExperience.PurchasePrompt.Text.BuyItemQuestion"
 	local IsGamePass = p1.props.isGamePass
 	
-	if ShouldShowNewUpsellModalExperimentModule() or DesktopUpsellExperimentModule.shouldShowNewModal() then
-		return RoactModule.createElement(ProductPurchaseModalModule, {
-			product = {
-				itemIcon = p1.props.itemIcon,
-				itemName = p1.props.itemName,
-				itemRobuxCost = p1.props.itemRobuxCost
+	return if ShouldShowNewUpsellModalExperimentModule() or DesktopUpsellExperimentModule.shouldShowNewModal() then RoactModule.createElement(ProductPurchaseModalModule, {
+		product = {
+			itemIcon = p1.props.itemIcon,
+			itemName = p1.props.itemName,
+			itemRobuxCost = p1.props.itemRobuxCost
+		},
+		balanceAmount = p1.props.currentBalance,
+		balanceAmountValid = p1.props.currentBalanceValid,
+		buttons = {
+			buyItemActivated = p1.props.buyItemActivated,
+			buyItemControllerIcon = p1.props.buyItemControllerIcon,
+			buyItemIsDelayedInput = p1.props.isDelayedInput,
+			buyItemEnableInputDelayed = p1.props.enableInputDelayed,
+			cancelActivated = p1.props.cancelPurchaseActivated,
+			isDisabled = p1.props.isDisabled
+		},
+		screenSize = p1.props.screenSize
+	}) else RoactModule.createElement(MultiTextLocalizerModule, {
+		keys = {
+			BuyItemTitle = {
+				key = if IsGamePass then "IAPExperience.PurchasePrompt.Title.BuyGamepass" else "IAPExperience.PurchasePrompt.Title.BuyItem"
 			},
-			balanceAmount = p1.props.currentBalance,
-			balanceAmountValid = p1.props.currentBalanceValid,
-			buttons = {
-				buyItemActivated = p1.props.buyItemActivated,
-				buyItemControllerIcon = p1.props.buyItemControllerIcon,
-				buyItemIsDelayedInput = p1.props.isDelayedInput,
-				buyItemEnableInputDelayed = p1.props.enableInputDelayed,
-				cancelActivated = p1.props.cancelPurchaseActivated,
-				isDisabled = p1.props.isDisabled
+			BuyItemQuestion = {
+				key = IAPExperiencePurchasePromptTextBuyItemQuestionIncludingWarning,
+				params = { name = p1.props.itemName }
 			},
-			screenSize = p1.props.screenSize
-		})
-	else
-		return RoactModule.createElement(MultiTextLocalizerModule, {
-			keys = {
-				BuyItemTitle = {
-					key = if IsGamePass then "IAPExperience.PurchasePrompt.Title.BuyGamepass" else "IAPExperience.PurchasePrompt.Title.BuyItem"
-				},
-				BuyItemQuestion = {
-					key = IAPExperiencePurchasePromptTextBuyItemQuestionIncludingWarning,
-					params = { name = p1.props.itemName }
-				},
-				RemainingBalance = {
-					key = "IAPExperience.PurchasePrompt.Text.RemainingBalance"
-				},
-				TestPurchaseText = { key = "IAPExperience.PurchasePrompt.Text.TestPurchase" },
-				ButtonCancel = { key = "IAPExperience.PurchasePrompt.Action.Cancel" },
-				LoadingText = { key = "IAPExperience.PurchasePrompt.Text.Loading" }
+			RemainingBalance = {
+				key = "IAPExperience.PurchasePrompt.Text.RemainingBalance"
 			},
-			render = function(p2)
-				-- upvalues: p1 (copy)
-				return p1:renderAlert(p2)
-			end
-		})
-	end
+			TestPurchaseText = { key = "IAPExperience.PurchasePrompt.Text.TestPurchase" },
+			ButtonCancel = { key = "IAPExperience.PurchasePrompt.Action.Cancel" },
+			LoadingText = { key = "IAPExperience.PurchasePrompt.Text.Loading" }
+		},
+		render = function(p2)
+			-- upvalues: p1 (copy)
+			return p1:renderAlert(p2)
+		end
+	})
 end
 
 function ExtendResult.renderAlert(p1, p2)
@@ -241,68 +234,60 @@ function ExtendResult.renderAlert(p1, p2)
 			},
 			footerContent = function()
 				-- upvalues: p1 (upval), RoactModule (upval), FitFrameVertical (upval), ScaledX (copy), NormalizeFontFaceFunction (upval), p3 (copy), Formatted (copy), _Font (copy), Theme (copy), FitTextLabel (upval), p2 (upval)
-				if not p1.props.currentBalanceValid then
-					return RoactModule.None
-				elseif p1.props.testPurchase then
-					return RoactModule.createElement(FitFrameVertical, {
+				return if p1.props.currentBalanceValid then if p1.props.testPurchase then RoactModule.createElement(FitFrameVertical, {
+					BackgroundTransparency = 1,
+					width = UDim.new(1, 0),
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					contentPadding = UDim.new(0, 2),
+					[RoactModule.Ref] = p1.footerRef,
+					[RoactModule.Change.AbsoluteSize] = p1.changeFooterSize
+				}, {
+					TestPurchaseTest = RoactModule.createElement(FitTextLabel, {
+						LayoutOrder = 1,
 						BackgroundTransparency = 1,
-						width = UDim.new(1, 0),
-						FillDirection = Enum.FillDirection.Horizontal,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						VerticalAlignment = Enum.VerticalAlignment.Center,
-						contentPadding = UDim.new(0, 2),
-						[RoactModule.Ref] = p1.footerRef,
-						[RoactModule.Change.AbsoluteSize] = p1.changeFooterSize
-					}, {
-						TestPurchaseTest = RoactModule.createElement(FitTextLabel, {
-							LayoutOrder = 1,
-							BackgroundTransparency = 1,
-							width = FitTextLabel.Width.FitToText,
-							Font = _Font.Footer.Font,
-							Text = p2.TestPurchaseText,
-							TextSize = _Font.BaseSize * _Font.Footer.RelativeSize,
-							TextColor3 = Theme.TextDefault.Color
-						})
+						width = FitTextLabel.Width.FitToText,
+						Font = _Font.Footer.Font,
+						Text = p2.TestPurchaseText,
+						TextSize = _Font.BaseSize * _Font.Footer.RelativeSize,
+						TextColor3 = Theme.TextDefault.Color
 					})
-				else
-					return RoactModule.createElement(FitFrameVertical, {
+				}) else RoactModule.createElement(FitFrameVertical, {
+					BackgroundTransparency = 1,
+					width = UDim.new(1, 0),
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					contentPadding = UDim.new(0, 2),
+					[RoactModule.Ref] = p1.footerRef,
+					[RoactModule.Change.AbsoluteSize] = p1.changeFooterSize
+				}, {
+					RemainingBalanceText = RoactModule.createElement("TextLabel", {
+						LayoutOrder = 1,
 						BackgroundTransparency = 1,
-						width = UDim.new(1, 0),
-						FillDirection = Enum.FillDirection.Horizontal,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						VerticalAlignment = Enum.VerticalAlignment.Center,
-						contentPadding = UDim.new(0, 2),
-						[RoactModule.Ref] = p1.footerRef,
-						[RoactModule.Change.AbsoluteSize] = p1.changeFooterSize
-					}, {
-						RemainingBalanceText = RoactModule.createElement("TextLabel", {
-							LayoutOrder = 1,
-							BackgroundTransparency = 1,
-							RichText = true,
-							TextWrapped = true,
-							Position = UDim2.fromScale(0, 0.5),
-							Size = UDim2.fromOffset(ScaledX, 0),
-							AutomaticSize = Enum.AutomaticSize.Y,
-							FontFace = NormalizeFontFaceFunction(p3.Tokens.Typography.CaptionSmall.Font),
-							Text = Formatted,
-							TextSize = _Font.BaseSize * _Font.Footer.RelativeSize,
-							TextColor3 = Theme.TextDefault.Color
-						})
+						RichText = true,
+						TextWrapped = true,
+						Position = UDim2.fromScale(0, 0.5),
+						Size = UDim2.fromOffset(ScaledX, 0),
+						AutomaticSize = Enum.AutomaticSize.Y,
+						FontFace = NormalizeFontFaceFunction(p3.Tokens.Typography.CaptionSmall.Font),
+						Text = Formatted,
+						TextSize = _Font.BaseSize * _Font.Footer.RelativeSize,
+						TextColor3 = Theme.TextDefault.Color
 					})
-				end
+				}) else RoactModule.None
 			end
 		})
 	end)
 end
 
 if FFlagAddDefaultFocusNavSelectorsOnBuyPurchasePromptModule then
-	local ExtendResult1 = ExtendResult
-	
 	ExtendResult = function(p1)
-		-- upvalues: UseDefaultFocusBehavior (copy), RoactModule (copy), ExtendResult1 (copy), CryoModule (copy)
+		-- upvalues: UseDefaultFocusBehavior (copy), RoactModule (copy), ExtendResult (copy), CryoModule (copy)
 		local DefaultFocusRef, ContainerRef = UseDefaultFocusBehavior()
 		
-		return RoactModule.createElement(ExtendResult1, CryoModule.Dictionary.join(p1, {
+		return RoactModule.createElement(ExtendResult, CryoModule.Dictionary.join(p1, {
 			defaultFocusRef = DefaultFocusRef,
 			containerRef = ContainerRef
 		}))

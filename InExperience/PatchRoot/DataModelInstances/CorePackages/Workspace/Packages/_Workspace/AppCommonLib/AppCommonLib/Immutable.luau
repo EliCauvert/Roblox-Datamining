@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local ImmutableJoinDictionariesUseTableClone = game:DefineFastFlag("ImmutableJoinDictionariesUseTableClone", false)
+﻿local ImmutableJoinDictionariesUseTableClone = game:DefineFastFlag("ImmutableJoinDictionariesUseTableClone", false)
 
 return {
 	JoinDictionaries = function(...)
@@ -12,34 +9,34 @@ return {
 			local Copy = table.clone(select(1, ...))
 			
 			for i1 = 2, Selected do
-				for i2, Value in select(i1, ...) do
-					Copy[i2] = Value
+				for i2, value in select(i1, ...) do
+					Copy[i2] = value
 				end
 			end
 			return Copy
 		else
-			local T = {}
+			local t = {}
 			
 			for i = 1, Selected do
-				for i3, Value1 in pairs((select(i, ...))) do
-					T[i3] = Value1
+				for i3, value1 in pairs((select(i, ...))) do
+					t[i3] = value1
 				end
 			end
-			return T
+			return t
 		end
 	end,
 	JoinLists = function(...)
-		local T = {}
+		local t = {}
 		
 		for i = 1, select("#", ...) do
 			local Selected = select(i, ...)
-			local CountT = #T
+			local CountT = #t
 			
 			for i1 = 1, #Selected do
-				T[CountT + i1] = Selected[i1]
+				t[CountT + i1] = Selected[i1]
 			end
 		end
-		return T
+		return t
 	end,
 	Set = function(Tbl, Key, p1)
 		local Copy = table.clone(Tbl)
@@ -48,22 +45,22 @@ return {
 		return Copy
 	end,
 	Append = function(p1, ...)
-		local T = {}
+		local t = {}
 		local CountP2 = #p1
 		
 		for i = 1, CountP2 do
-			T[i] = p1[i]
+			t[i] = p1[i]
 		end
-		for i = 1, select("#", ...) do
-			T[CountP2 + i] = select(i, ...)
+		for i1 = 1, select("#", ...) do
+			t[CountP2 + i1] = select(i1, ...)
 		end
-		return T
+		return t
 	end,
 	RemoveFromDictionary = function(List, ...)
-		local T = {}
+		local t = {}
 		local Flag = nil
 		
-		for i1, Value in pairs(List) do
+		for i1, value in pairs(List) do
 			Flag = false
 			
 			for i = 1, select("#", ...) do
@@ -74,10 +71,10 @@ return {
 				break
 			end
 			if not Flag then
-				T[i1] = Value
+				t[i1] = value
 			end
 		end
-		return T
+		return t
 	end,
 	RemoveFromList = function(p2, p3)
 		local List = {}

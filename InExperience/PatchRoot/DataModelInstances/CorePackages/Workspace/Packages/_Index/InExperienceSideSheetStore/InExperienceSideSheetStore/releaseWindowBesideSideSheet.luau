@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local InExperienceSideSheetStore = script:FindFirstAncestor("InExperienceSideSheetStore")
+﻿local InExperienceSideSheetStore = script:FindFirstAncestor("InExperienceSideSheetStore")
 local Parent = InExperienceSideSheetStore.Parent
 local GetDrawerVisibleStoreModule = require(Parent.Drawer.GetDrawerVisibleStore)
 local FFlagKeepSideSheetOpenBesideMenuModule = require(Parent.SharedFlags.FFlagKeepSideSheetOpenBesideMenu)

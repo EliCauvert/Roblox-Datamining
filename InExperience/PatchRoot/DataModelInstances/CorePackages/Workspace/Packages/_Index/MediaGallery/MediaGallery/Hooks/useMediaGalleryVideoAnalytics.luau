@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script:FindFirstAncestor("MediaGallery").Parent
+﻿local Parent = script:FindFirstAncestor("MediaGallery").Parent
 local ReactModule = require(Parent.React)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
@@ -69,6 +66,8 @@ return function(SourceId, RootPlaceId, p1)
 				playbackSessionId = p3 or "INVALID_SESSION_ID",
 				volumeLevel = if p4 then 0 else 1
 			})
+			
+			return
 		end
 	end, { SourceId, p1 })
 	local UseResult3 = ReactModule.useCallback(function(p2, EndReason, p3, PlaybackTime, TargetUniverseId)

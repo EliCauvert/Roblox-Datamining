@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UsePreferencesFunction = require(Parent1.Foundation).Hooks.usePreferences
@@ -29,9 +26,9 @@ return function(p1)
 		
 		return ReactModule.useMemo(function()
 			-- upvalues: UsePreferredTransparencyBindingModuleResult (copy), _Color3 (copy), Transparency (copy)
-			return UsePreferredTransparencyBindingModuleResult:map(function(Scale)
+			return UsePreferredTransparencyBindingModuleResult:map(function(p2)
 				-- upvalues: _Color3 (upval), Transparency (upval)
-				return { Color3 = _Color3, Transparency = Transparency * Scale }
+				return { Color3 = _Color3, Transparency = Transparency * p2 }
 			end)
 		end, {
 			UsePreferredTransparencyBindingModuleResult,

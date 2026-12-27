@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local TransientUIOverlay = script:FindFirstAncestor("TransientUIOverlay")
+﻿local TransientUIOverlay = script:FindFirstAncestor("TransientUIOverlay")
 local Parent = TransientUIOverlay.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -17,12 +14,12 @@ local GetTransientUIOverlayStoreModule = require(TransientUIOverlay.Stores.GetTr
 return function(p1)
 	-- upvalues: UsePreferencesFunction (copy), ButtonVariant (copy), GetTransientUIOverlayStoreModule (copy), ReactModule (copy), Dialog (copy), DialogSize (copy), Orientation (copy), FoundationProvider (copy)
 	local UsePreferencesResult = UsePreferencesFunction()
-	local Actions = {}
+	local List = {}
 	local PrimaryActionText = p1.primaryActionText
 	local OnPrimaryActivatedFunction = p1.onPrimaryActivated
 	
 	if PrimaryActionText ~= nil and OnPrimaryActivatedFunction ~= nil then
-		table.insert(Actions, {
+		table.insert(List, {
 			text = PrimaryActionText,
 			variant = ButtonVariant.Emphasis,
 			onActivated = function()
@@ -32,7 +29,7 @@ return function(p1)
 			end
 		})
 	end
-	table.insert(Actions, {
+	table.insert(List, {
 		text = p1.secondaryActionText,
 		variant = ButtonVariant.Standard,
 		onActivated = function()
@@ -59,7 +56,7 @@ return function(p1)
 		Actions = ReactModule.createElement(Dialog.Actions, {
 			LayoutOrder = 3,
 			orientation = Orientation.Horizontal,
-			actions = Actions
+			actions = List
 		})
 	})
 	

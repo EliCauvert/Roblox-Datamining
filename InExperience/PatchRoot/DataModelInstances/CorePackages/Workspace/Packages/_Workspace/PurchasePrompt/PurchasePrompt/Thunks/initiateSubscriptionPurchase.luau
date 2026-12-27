@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local HttpService = game:GetService("HttpService")
 local _ = require(PurchasePrompt.Promise)
@@ -19,11 +16,11 @@ local ThunkModule = require(PurchasePrompt.Thunk)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local FFlagEnablePurchaseFlowUUIDMigrationModule = require(PurchasePrompt.Flags.FFlagEnablePurchaseFlowUUIDMigration)
 local PurchaseFlowUUIDTelemetryModule = require(PurchasePrompt.Events.PurchaseFlowUUIDTelemetry)
-local List = { NetworkModule, ExternalSettingsModule }
+local list = { NetworkModule, ExternalSettingsModule }
 
 return function(p1)
-	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), ExternalSettingsModule (copy), FFlagEnablePurchaseFlowUUIDMigrationModule (copy), HttpService (copy), SetPurchaseFlowUUIDModule (copy), LoggingProtocolModule (copy), PurchaseFlowUUIDTelemetryModule (copy), HasPendingRequestModule (copy), RequestSubscriptionPurchaseModule (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), GetSubscriptionPurchaseInfoModule (copy), ResolveSubscriptionPromptStateModule (copy)
-	return ThunkModule.new(script.Name, List, function(p2, p3)
+	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), ExternalSettingsModule (copy), FFlagEnablePurchaseFlowUUIDMigrationModule (copy), HttpService (copy), SetPurchaseFlowUUIDModule (copy), LoggingProtocolModule (copy), PurchaseFlowUUIDTelemetryModule (copy), HasPendingRequestModule (copy), RequestSubscriptionPurchaseModule (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), GetSubscriptionPurchaseInfoModule (copy), ResolveSubscriptionPromptStateModule (copy)
+	return ThunkModule.new(script.Name, list, function(p2, p3)
 		-- upvalues: NetworkModule (upval), ExternalSettingsModule (upval), FFlagEnablePurchaseFlowUUIDMigrationModule (upval), HttpService (upval), SetPurchaseFlowUUIDModule (upval), LoggingProtocolModule (upval), PurchaseFlowUUIDTelemetryModule (upval), HasPendingRequestModule (upval), RequestSubscriptionPurchaseModule (upval), p1 (copy), ErrorOccurredModule (upval), PurchaseErrorModule (upval), GetSubscriptionPurchaseInfoModule (upval), ResolveSubscriptionPromptStateModule (upval)
 		local v1 = p3[NetworkModule]
 		local v2 = p3[ExternalSettingsModule]

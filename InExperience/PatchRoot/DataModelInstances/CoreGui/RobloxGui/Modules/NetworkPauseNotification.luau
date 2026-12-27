@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local _UDim2 = UDim2.new(1.1, 0, 1.1, 0)
+﻿local _UDim2 = UDim2.new(1.1, 0, 1.1, 0)
 local _UDim2_1 = UDim2.new(0.9, 0, 0.9, 0)
 local TweenService = game:GetService("TweenService")
 local CorePackages = game:GetService("CorePackages")
@@ -88,25 +85,26 @@ local function build()
 	})
 end
 
-local Module = {}
-Module.__index = Module
+local NetworkPauseNotificationModule = {}
+NetworkPauseNotificationModule.__index = NetworkPauseNotificationModule
 
-function Module.new()
-	-- upvalues: Module (copy), build (copy), TweenService (copy), _TweenInfo (copy), _TweenInfo1 (copy), _UDim2 (copy)
-	local Meta = setmetatable({}, Module)
+function NetworkPauseNotificationModule.new()
+	-- upvalues: NetworkPauseNotificationModule (copy), build (copy), TweenService (copy), _TweenInfo (copy), _TweenInfo1 (copy), _UDim2 (copy)
+	local self = setmetatable({}, NetworkPauseNotificationModule)
 	local BuildResult = build()
-	local Tween = TweenService:Create(BuildResult, _TweenInfo, { ImageTransparency = 0 })
-	local Tween1 = TweenService:Create(BuildResult, _TweenInfo, { ImageTransparency = 1 })
-	local Tween2 = TweenService:Create(BuildResult.Upper.IconContainer.Icon, _TweenInfo1, { ImageTransparency = 0.75, Size = _UDim2 })
-	Meta.__gui = BuildResult
-	Meta.__guiParent = nil
-	Meta.__show = false
-	Meta.__animations = { show = Tween, hide = Tween1, pulse = Tween2 }
+	self.__gui = BuildResult
+	self.__guiParent = nil
+	self.__show = false
+	self.__animations = {
+		show = TweenService:Create(BuildResult, _TweenInfo, { ImageTransparency = 0 }),
+		hide = TweenService:Create(BuildResult, _TweenInfo, { ImageTransparency = 1 }),
+		pulse = TweenService:Create(BuildResult.Upper.IconContainer.Icon, _TweenInfo1, { ImageTransparency = 0.75, Size = _UDim2 })
+	}
 	
-	return Meta
+	return self
 end
 
-function Module:Show()
+function NetworkPauseNotificationModule:Show()
 	-- upvalues: _UDim2_1 (copy)
 	self.__gui.Upper.IconContainer.Icon.Size = _UDim2_1
 	self.__gui.Upper.IconContainer.Icon.ImageTransparency = 0
@@ -115,13 +113,13 @@ function Module:Show()
 	self.__animations.pulse:Play()
 end
 
-function Module:Hide()
+function NetworkPauseNotificationModule:Hide()
 	self.__show = false
 	self.__gui.Parent = nil
 	self.__animations.pulse:Cancel()
 end
 
-function Module:SetParent(Parent)
+function NetworkPauseNotificationModule:SetParent(Parent)
 	self.__guiParent = Parent
 	
 	if self.__show then
@@ -129,4 +127,4 @@ function Module:SetParent(Parent)
 	end
 end
 
-return Module
+return NetworkPauseNotificationModule

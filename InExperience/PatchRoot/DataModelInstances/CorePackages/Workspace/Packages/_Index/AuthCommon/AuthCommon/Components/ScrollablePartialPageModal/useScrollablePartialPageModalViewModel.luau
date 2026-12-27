@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script:FindFirstAncestor("AuthCommon").Parent
+﻿local Parent = script:FindFirstAncestor("AuthCommon").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UserInputService = game:GetService("UserInputService")
@@ -23,15 +20,15 @@ return function(Tbl)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local Data = {
+	local config = {
 		screenSize = Tbl.screenSize,
 		buttonStackProps = Tbl.buttonStackProps
 	}
-	local MaxMiddleHeight = GetMaxMiddleHeightFunction(Data, UseStateResult1)
+	local MaxMiddleHeight = GetMaxMiddleHeightFunction(config, UseStateResult1)
 	local Position = Tbl.position
 	local IsYMatch: boolean = Position ~= nil and (Tbl.anchorPoint ~= nil and Tbl.anchorPoint.Y == 1)
 	local NewScale = if Position and IsYMatch then Position.Y.Scale * (UseStateResult1 or Tbl.screenSize.Y) + Position.Y.Offset else UseStateResult1
-	local Smallest = if UseStateResult == nil then nil else math.min(UseStateResult, GetMaxMiddleHeightFunction(Data, NewScale))
+	local Smallest = if UseStateResult == nil then nil else math.min(UseStateResult, GetMaxMiddleHeightFunction(config, NewScale))
 	local IsSmallestBelow: boolean = Smallest ~= nil and (UseStateResult ~= nil and Smallest < UseStateResult)
 	local OnMaxMiddleHeightChangedFunction = Tbl.onMaxMiddleHeightChanged
 	ReactModule.useEffect(function()

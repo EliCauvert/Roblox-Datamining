@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseBreakpointFunction = require(Parent.Foundation).Hooks.useBreakpoint
@@ -16,20 +13,19 @@ local Breakpoint = FoundationModule.Enums.Breakpoint
 local function buildColumnMajorChildren(Items, NumColumns, Size)
 	-- upvalues: ReactModule (copy), FoundationModule (copy), FFlagInfoTableStableItemKeys (copy)
 	local CountItems = #Items
-	local CeiledCountItems = math.ceil(CountItems / NumColumns)
+	local Ceiled = math.ceil(CountItems / NumColumns)
 	local Elements = {}
 	local LayoutOrder = 0
 	
-	for i = 1, CeiledCountItems do
+	for i = 1, Ceiled do
 		for i1 = 1, NumColumns do
 			LayoutOrder += 1
-			local NewI = (i1 - 1) * CeiledCountItems + i
-			local Item = if NewI <= CountItems then Items[NewI] else ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", BackgroundTransparency = 1 })
+			local NewI = (i1 - 1) * Ceiled + i
 			Elements[if FFlagInfoTableStableItemKeys then if NewI <= CountItems then `Cell_{NewI}` else `Placeholder_{LayoutOrder}` else `Cell_{LayoutOrder}`] = ReactModule.createElement(FoundationModule.Grid.Cell, {
 				tag = "size-full-0 auto-y",
 				size = Size,
 				LayoutOrder = LayoutOrder
-			}, Item)
+			}, if NewI <= CountItems then Items[NewI] else ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", BackgroundTransparency = 1 }))
 		end
 	end
 	return Elements
@@ -54,12 +50,12 @@ return ReactModule.memo(function(Frame: Frame)
 		if NumColumns > 1 then
 			Elements = buildColumnMajorChildren(Frame.items, NumColumns, Size)
 		else
-			for LayoutOrder, Item in Frame.items do
+			for LayoutOrder, item in Frame.items do
 				Elements[`Cell_{LayoutOrder}`] = ReactModule.createElement(FoundationModule.Grid.Cell, {
 					tag = "size-full-0 auto-y",
 					size = Size,
 					LayoutOrder = LayoutOrder
-				}, Item)
+				}, item)
 			end
 		end
 	end
@@ -108,14 +104,12 @@ return ReactModule.memo(function(Frame: Frame)
 				Grid = ReactModule.createElement(ResponsiveProvider, { config = Config }, ReactModule.createElement(FoundationModule.Grid.Root, { tag = Frame.gridTag, testId = Frame.testId }, Elements))
 			})
 		})
-	elseif LuaAppInfoTableResponsiveProviderOverride then
-		return ReactModule.createElement(ResponsiveProvider, { config = Config }, ReactModule.createElement(FoundationModule.Grid.Root, {
+	else
+		return if LuaAppInfoTableResponsiveProviderOverride then ReactModule.createElement(ResponsiveProvider, { config = Config }, ReactModule.createElement(FoundationModule.Grid.Root, {
 			tag = Frame.gridTag,
 			LayoutOrder = Frame.LayoutOrder,
 			testId = Frame.testId
-		}, Elements))
-	else
-		return ReactModule.createElement(FoundationModule.Grid.Root, {
+		}, Elements)) else ReactModule.createElement(FoundationModule.Grid.Root, {
 			tag = Frame.gridTag,
 			LayoutOrder = Frame.LayoutOrder,
 			testId = Frame.testId

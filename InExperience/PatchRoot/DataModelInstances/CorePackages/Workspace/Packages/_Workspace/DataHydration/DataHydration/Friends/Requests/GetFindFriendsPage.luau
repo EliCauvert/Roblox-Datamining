@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
@@ -15,10 +12,10 @@ local FriendsRequestTelemetryModule = require(script.Parent.FriendsRequestTeleme
 
 local function collectFriendIdsFromResponse(ResponseBody)
 	local List = {}
-	
-	for _, Value in ResponseBody and ResponseBody.PageItems or {} do
-		if Value.id ~= nil then
-			table.insert(List, (tostring(Value.id)))
+	local PageItems = ResponseBody and ResponseBody.PageItems or {}
+	for _, pageItem in PageItems do
+		if pageItem.id ~= nil then
+			table.insert(List, (tostring(pageItem.id)))
 		end
 	end
 	return List

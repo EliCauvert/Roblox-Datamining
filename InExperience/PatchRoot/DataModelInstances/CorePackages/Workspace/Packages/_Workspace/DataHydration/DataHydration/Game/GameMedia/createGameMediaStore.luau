@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local DiscoveryEventErrorLogger = require(Parent.DiscoveryUtils).DiscoveryEventErrorLogger
 local CreateDataCacheModule = require(DataHydration.createDataCache)
@@ -21,6 +18,8 @@ return function()
 			-- upvalues: DiscoveryEventErrorLogger (upval)
 			if type(p1) == "table" and p1.errorType then
 				DiscoveryEventErrorLogger.reportError(p1.errorType, p1.errorMessage)
+				
+				return
 			else
 				DiscoveryEventErrorLogger.reportError("FetchGameMediaError", (tostring(p1)))
 			end
@@ -43,23 +42,23 @@ return function()
 						errorMessage = GameMediaResponseValidatorResult2
 					})
 				end
-				local VideoInfos = {}
+				local List = {}
 				local Data = Result.responseBody.data
 				
 				if Data then
-					for _, Entry in Data do
-						if Entry.imageId then
-							table.insert(VideoInfos, {
-								imageId = Entry.imageId,
-								assetTypeId = Entry.assetTypeId,
-								videoId = Entry.videoId,
-								videoHash = Entry.videoHash,
-								videoTitle = Entry.videoTitle
+					for _, entry in Data do
+						if entry.imageId then
+							table.insert(List, {
+								imageId = entry.imageId,
+								assetTypeId = entry.assetTypeId,
+								videoId = entry.videoId,
+								videoHash = entry.videoHash,
+								videoTitle = entry.videoTitle
 							})
 						end
 					end
 				end
-				return VideoInfos
+				return List
 			end)
 		end
 	})

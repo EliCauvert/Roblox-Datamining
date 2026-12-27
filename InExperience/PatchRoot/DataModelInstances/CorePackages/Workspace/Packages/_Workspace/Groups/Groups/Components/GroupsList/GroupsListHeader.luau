@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -30,6 +27,8 @@ return function(p1)
 		-- upvalues: FFlagEnableGroupOverviewPane (upval), UseGroupsWrapperContextModuleResult (copy), UseNavigationResult (copy)
 		if FFlagEnableGroupOverviewPane and UseGroupsWrapperContextModuleResult.navigateTo.previousView then
 			UseGroupsWrapperContextModuleResult.navigateTo.previousView()
+			
+			return
 		else
 			UseNavigationResult.goBack()
 		end
@@ -41,10 +40,6 @@ return function(p1)
 		-- upvalues: AppHeaderBarModule (upval), UseResult (copy)
 		return AppHeaderBarModule.makeBackButton(UseResult)
 	end, { UseResult })
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult (copy), ReactModule (upval), View (upval)
-		return ReactModule.createElement(View, { tag = "align-x-left size-0 auto-xy", LayoutOrder = 1 }, { button = UseMemoResult() })
-	end, { UseMemoResult })
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -53,7 +48,10 @@ return function(p1)
 		AutomaticSize = Enum.AutomaticSize.Y
 	}, {
 		LeftSection = ReactModule.createElement(View, { tag = "row align-y-center gap-small auto-xy" }, {
-			BackButton = UseMemoResult1,
+			BackButton = ReactModule.useMemo(function()
+				-- upvalues: UseMemoResult (copy), ReactModule (upval), View (upval)
+				return ReactModule.createElement(View, { tag = "align-x-left size-0 auto-xy", LayoutOrder = 1 }, { button = UseMemoResult() })
+			end, { UseMemoResult }),
 			Title = ReactModule.createElement(Text, {
 				tag = "text-heading-medium text-align-x-left content-default",
 				LayoutOrder = 2,

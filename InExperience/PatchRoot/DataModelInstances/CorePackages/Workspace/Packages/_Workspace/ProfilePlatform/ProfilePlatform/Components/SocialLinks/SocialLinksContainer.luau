@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -12,7 +9,7 @@ local EnumsModule = require(ProfilePlatform.Common.Enums)
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local SocialMediaTypes = EnumsModule.SocialMediaTypes
 local Images = UIBloxModule.App.ImageSet.Images
-local Map = {
+local config = {
 	[SocialMediaTypes.Twitter] = Images["icons/brands/x"],
 	[SocialMediaTypes.Facebook] = Images["icons/brands/facebook"],
 	[SocialMediaTypes.Discord] = Images["icons/brands/discord"],
@@ -23,7 +20,7 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: UseProfileJsonComponentModule (copy), EnumsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), Map (copy), ReactModule (copy), SocialLinksCarouselModule (copy)
+	-- upvalues: UseProfileJsonComponentModule (copy), EnumsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), config (copy), ReactModule (copy), SocialLinksCarouselModule (copy)
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.SocialLinks)
 	local UseLocalizationResult = UseLocalizationFunction({
 		facebook = TextKeysModule.Facebook,
@@ -36,18 +33,18 @@ return function(p1)
 	})
 	
 	local function v13(List)
-		-- upvalues: UseLocalizationResult (copy), Map (upval)
+		-- upvalues: UseLocalizationResult (copy), config (upval)
 		local List1 = {}
 		
-		for Key, Value in pairs(List) do
+		for Key, value in pairs(List) do
 			local UseLocalizationResultEntry = UseLocalizationResult[Key]
-			local Entry = Map[Key]
+			local Entry = config[Key]
 			
-			if Value and Entry then
+			if value and Entry then
 				table.insert(List1, {
 					key = Key,
-					logo = Map[Key],
-					url = Value.url,
+					logo = config[Key],
+					url = value.url,
 					name = UseLocalizationResultEntry
 				})
 			end
@@ -63,13 +60,9 @@ return function(p1)
 		UseLocalizationResult
 	})
 	
-	if #UseMemoResult > 0 then
-		return ReactModule.createElement(SocialLinksCarouselModule, {
-			layoutOrder = p1.layoutOrder,
-			items = UseMemoResult,
-			title = p1.title
-		})
-	else
-		return ReactModule.None
-	end
+	return if #UseMemoResult > 0 then ReactModule.createElement(SocialLinksCarouselModule, {
+		layoutOrder = p1.layoutOrder,
+		items = UseMemoResult,
+		title = p1.title
+	}) else ReactModule.None
 end

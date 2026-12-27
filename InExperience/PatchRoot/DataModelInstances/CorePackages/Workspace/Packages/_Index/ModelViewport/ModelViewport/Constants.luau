@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local _ = require(script:FindFirstAncestor("ModelViewport").Types)
+﻿local _ = require(script:FindFirstAncestor("ModelViewport").Types)
 
 return {
 	DefaultFieldOfViewDeg = 30,
@@ -18,7 +15,7 @@ return {
 	DefaultTransitionEasingStyle = Enum.EasingStyle.Quad,
 	DefaultTransitionEasingDirection = Enum.EasingDirection.InOut,
 	DefaultLighting = table.freeze({
-		lightDirection = Vector3.new(-0.5, 0.20000000298023224, 0.20000000298023224),
+		lightDirection = vector.create(-0.5, 0.20000000298023224, 0.20000000298023224),
 		ambient = Color3.fromRGB(170, 170, 170),
 		lightColor = Color3.fromRGB(250, 250, 250)
 	})

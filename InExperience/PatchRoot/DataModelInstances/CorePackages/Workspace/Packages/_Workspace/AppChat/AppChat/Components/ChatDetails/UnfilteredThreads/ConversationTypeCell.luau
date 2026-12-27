@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
@@ -14,7 +11,7 @@ local BaseCellModule = require(AppChat.Components.Cells.BaseCell)
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Data = {
+local config = {
 	bodyText = "Placeholder body",
 	iconImage = nil,
 	iconCellWidth = 30,
@@ -25,8 +22,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseIsInExperienceModule (copy), ReactModule (copy), BaseCellModule (copy), FoundationModule (copy), IconButton (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseIsInExperienceModule (copy), ReactModule (copy), BaseCellModule (copy), FoundationModule (copy), IconButton (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
 	local Theme = Style.Theme
@@ -34,10 +31,6 @@ return function(p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseIsInExperienceModuleResult = UseIsInExperienceModule()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
-	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseBindingResult2 (copy)
-		UseBindingResult2(Frame.AbsoluteSize.X)
-	end, {})
 	
 	return ReactModule.createElement(BaseCellModule, {
 		Selectable = false,
@@ -56,7 +49,10 @@ return function(p1)
 		}),
 		Content = ReactModule.createElement(FoundationModule.View, {
 			tag = "row size-full align-y-center",
-			onAbsoluteSizeChanged = UseResult
+			onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+				-- upvalues: UseBindingResult2 (copy)
+				UseBindingResult2(Frame.AbsoluteSize.X)
+			end, {})
 		}, {
 			Text = ReactModule.createElement(FoundationModule.Text, {
 				LayoutOrder = 1,
@@ -65,9 +61,9 @@ return function(p1)
 				sizeConstraint = {
 					MaxSize = UseBindingResult:map(function(p2): Vector2
 						-- upvalues: JoinResult (copy)
-						local A = p2 - (if JoinResult.shouldShowIcon then JoinResult.iconCellWidth else 0)
+						local v1 = p2 - (if JoinResult.shouldShowIcon then JoinResult.iconCellWidth else 0)
 						
-						return Vector2.new(if A > 0 then A else math.huge, math.huge)
+						return Vector2.new(if v1 > 0 then v1 else 1e999, 1e999)
 					end)
 				}
 			}),

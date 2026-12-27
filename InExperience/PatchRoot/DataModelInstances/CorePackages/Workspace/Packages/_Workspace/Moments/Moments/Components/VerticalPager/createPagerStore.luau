@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
@@ -29,6 +26,8 @@ return function()
 			-- upvalues: Signal2 (copy), CryoModule (upval), Signal (copy)
 			if #p1 ~= 0 then
 				Signal2((CryoModule.List.join(Signal(false), p1)))
+				
+				return
 			end
 		end,
 		addItemAt = function(Value: number, p1)
@@ -55,7 +54,7 @@ return function()
 			-- upvalues: Signal (copy), SignalsExperimentalModule (upval), Signal2 (copy), Signal2_1 (copy), SnapMathModule (upval), Signal1 (copy)
 			local SignalResult = Signal(false)
 			
-			if not (Index < 1 or #SignalResult < Index) then
+			if Index >= 1 and #SignalResult >= Index then
 				local Copy = table.clone(SignalResult)
 				table.remove(Copy, Index)
 				SignalsExperimentalModule.batch(function()
@@ -63,6 +62,8 @@ return function()
 					Signal2(Copy)
 					Signal2_1(SnapMathModule.reindexAfterRemoval(Signal1(false), Index, #Copy))
 				end)
+				
+				return
 			end
 		end,
 		setItems = function(Tbl)

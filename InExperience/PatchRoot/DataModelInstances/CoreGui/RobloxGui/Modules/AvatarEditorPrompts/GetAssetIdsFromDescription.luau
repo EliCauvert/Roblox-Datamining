@@ -1,46 +1,43 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local FFlagAXSpawnEffectSaveRoundTrip = require(game:GetService("CorePackages").Workspace.Packages.AvatarExperienceFlags).FFlagAXSpawnEffectSaveRoundTrip
-local List = {
+﻿local FFlagAXSpawnEffectSaveRoundTrip = require(game:GetService("CorePackages").Workspace.Packages.AvatarExperienceFlags).FFlagAXSpawnEffectSaveRoundTrip
+local list = {
 	"ClimbAnimation", "Face", "FallAnimation", "GraphicTShirt", "Head",
 	"IdleAnimation", "JumpAnimation", "LeftArm", "LeftLeg", "Pants", "RightArm",
 	"RightLeg", "RunAnimation", "Shirt", "SwimAnimation", "Torso", "WalkAnimation"
 }
 
 return function(Humanoid: Humanoid)
-	-- upvalues: List (copy), FFlagAXSpawnEffectSaveRoundTrip (copy)
-	local List1 = {}
+	-- upvalues: list (copy), FFlagAXSpawnEffectSaveRoundTrip (copy)
+	local List = {}
 	
-	for _, Value in ipairs(List) do
-		local HumanoidEntry = Humanoid[Value]
+	for _, value in ipairs(list) do
+		local HumanoidEntry = Humanoid[value]
 		
 		if typeof(HumanoidEntry) == "number" and HumanoidEntry > 0 then
-			table.insert(List1, HumanoidEntry)
+			table.insert(List, HumanoidEntry)
 		elseif typeof(HumanoidEntry) == "string" and HumanoidEntry ~= "" then
 			for i in HumanoidEntry:gmatch("([%d]+),?") do
-				table.insert(List1, (tonumber(i)))
+				table.insert(List, (tonumber(i)))
 			end
 		end
 	end
-	for _, Accessory in ipairs((Humanoid:GetAccessories(true))) do
-		table.insert(List1, Accessory.AssetId)
+	for _, accessory in ipairs((Humanoid:GetAccessories(true))) do
+		table.insert(List, accessory.AssetId)
 	end
-	for _, Child in Humanoid:GetChildren() do
-		if (Child:IsA("MakeupDescription") or FFlagAXSpawnEffectSaveRoundTrip and Child:IsA("AvatarEffectDescription")) and Child.AssetId > 0 then
-			table.insert(List1, Child.AssetId)
+	for _, child in Humanoid:GetChildren() do
+		if (child:IsA("MakeupDescription") or FFlagAXSpawnEffectSaveRoundTrip and child:IsA("AvatarEffectDescription")) and child.AssetId > 0 then
+			table.insert(List, child.AssetId)
 		end
 	end
 	local Emotes = Humanoid:GetEmotes()
 	
-	for _, EquippedEmote in ipairs((Humanoid:GetEquippedEmotes())) do
-		local Emote = Emotes[EquippedEmote.Name]
+	for _, equippedEmote in ipairs((Humanoid:GetEquippedEmotes())) do
+		local Emote = Emotes[equippedEmote.Name]
 		
 		if Emote then
-			for _, Value1 in ipairs(Emote) do
-				table.insert(List1, Value1)
+			for _, value1 in ipairs(Emote) do
+				table.insert(List, value1)
 			end
 		end
 	end
-	return List1
+	return List
 end

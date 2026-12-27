@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local VRService = require(CorePackages.Workspace.Packages.MockableProxyServices).VRService
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
@@ -31,30 +28,22 @@ function ControlsPage.render(p1)
 	-- upvalues: ControlsModule (copy), Roact (copy), KeyboardControlsModule (copy), VRService (copy), VRUtil (copy), VRGamepadControlsWrapperModule (copy), GamepadControlsModule (copy), FocusHandlerModule (copy), GuiService (copy)
 	local ControlLayout = p1.props.controlLayout
 	
-	if ControlLayout == ControlsModule.ControlLayouts.KEYBOARD then
-		return Roact.createElement(KeyboardControlsModule)
-	elseif ControlLayout ~= ControlsModule.ControlLayouts.GAMEPAD then
-		return nil
-	elseif VRService.VREnabled and VRUtil.getCurrentControllerType() == "Touch" then
-		return Roact.createElement(VRGamepadControlsWrapperModule)
-	else
-		return Roact.createFragment({
-			GamepadControls = Roact.createElement(GamepadControlsModule, { closeButtonRef = p1.closeButtonRef }),
-			FocusHandler = Roact.createElement(FocusHandlerModule, {
-				isFocused = p1.props.canCaptureFocus,
-				didFocus = function()
-					-- upvalues: p1 (copy), GuiService (upval)
-					local Value = p1.closeButtonRef:getValue()
-					GuiService:AddSelectionParent("IGMControlsPage_CloseButtonSelectionGroup", Value)
-					GuiService.SelectedCoreObject = Value
-				end,
-				didBlur = function()
-					-- upvalues: GuiService (upval)
-					GuiService:RemoveSelectionGroup("IGMControlsPage_CloseButtonSelectionGroup")
-				end
-			})
+	return if ControlLayout == ControlsModule.ControlLayouts.KEYBOARD then Roact.createElement(KeyboardControlsModule) elseif ControlLayout == ControlsModule.ControlLayouts.GAMEPAD then if VRService.VREnabled and VRUtil.getCurrentControllerType() == "Touch" then Roact.createElement(VRGamepadControlsWrapperModule) else Roact.createFragment({
+		GamepadControls = Roact.createElement(GamepadControlsModule, { closeButtonRef = p1.closeButtonRef }),
+		FocusHandler = Roact.createElement(FocusHandlerModule, {
+			isFocused = p1.props.canCaptureFocus,
+			didFocus = function()
+				-- upvalues: p1 (copy), GuiService (upval)
+				local Value = p1.closeButtonRef:getValue()
+				GuiService:AddSelectionParent("IGMControlsPage_CloseButtonSelectionGroup", Value)
+				GuiService.SelectedCoreObject = Value
+			end,
+			didBlur = function()
+				-- upvalues: GuiService (upval)
+				GuiService:RemoveSelectionGroup("IGMControlsPage_CloseButtonSelectionGroup")
+			end
 		})
-	end
+	}) else nil
 end
 
 return RoactRodux.UNSTABLE_connect2(function(p1)

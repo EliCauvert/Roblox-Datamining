@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("ServerTriggeredModalImpressions").Parent
 local PromiseModule = require(Parent.Promise)
 local NewResult = require(Parent.UrlBuilder).UrlBuilder.new({
@@ -18,9 +15,5 @@ return function(Callback, PromptType, PromptId)
 		})
 	end)
 	
-	if Success then
-		return Result
-	else
-		return PromiseModule.reject(Result)
-	end
+	return if Success then Result else PromiseModule.reject(Result)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local HttpService = game:GetService("HttpService")
 local PromiseModule = require(Parent.Promise)
@@ -27,13 +24,9 @@ local FFlagEnableRecordLogin = require(Parent.SharedFlags).FFlagEnableRecordLogi
 local EnableIllegalChildAccountLinkingErrorMessageOnLoginByCode = game:DefineFastFlag("EnableIllegalChildAccountLinkingErrorMessageOnLoginByCode", false)
 local FFlagEnableQuickLoginNetworkChangedErrorModule = require(AuthCommon.Flags.FFlagEnableQuickLoginNetworkChangedError)
 
-local function loginRequest(p1, p2, p3, p4, p5)
+local function _(p1, p2, p3, p4, p5)
 	-- upvalues: GetAppFeaturePoliciesFunction (copy), LoginRequestsModule (copy)
-	if GetAppFeaturePoliciesFunction().getUseSingleSignOn() then
-		return LoginRequestsModule.singleSignOnConnectWithCode(p1, p2, p3)
-	else
-		return LoginRequestsModule.loginWithCode(p1, p2, p3, p4, p5)
-	end
+	return if GetAppFeaturePoliciesFunction().getUseSingleSignOn() then LoginRequestsModule.singleSignOnConnectWithCode(p1, p2, p3) else LoginRequestsModule.loginWithCode(p1, p2, p3, p4, p5)
 end
 
 return function(p1, Cvalue, p2, CaptchaCallback, p3, SecurityQuestionsCallback, p4)
@@ -71,7 +64,7 @@ return function(p1, Cvalue, p2, CaptchaCallback, p3, SecurityQuestionsCallback, 
 			if Code == LoginErrorCodesModule.Captcha then
 				local _ = GetDxBlobModule(Data)
 				local CaptchaDataJsonModule, CaptchaDataJsonModule2 = GetCaptchaDataJsonModule(Data)
-				local Data1 = {
+				local config = {
 					detail = "",
 					name = AppPage.CaptchaNative,
 					extraProps = {
@@ -86,18 +79,18 @@ return function(p1, Cvalue, p2, CaptchaCallback, p3, SecurityQuestionsCallback, 
 				}
 				
 				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.down(NavigationCommands.fromLegacyPage(Data1))
+					NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 				else
-					p5:dispatch(NavigateDownFunction(Data1))
+					p5:dispatch(NavigateDownFunction(config))
 				end
 			elseif GetFFlagLuaAppUsingSecurityQuestionsForLuaLoginFunction() and Code == LoginErrorCodesModule.SecurityQuestions then
 				Entry = "Authentication.Login.Response.SomethingWentWrong"
 				
 				if Data.errors[1].fieldData then
-					local Data2 = HttpService:JSONDecode(Data.errors[1].fieldData)
+					local Data1 = HttpService:JSONDecode(Data.errors[1].fieldData)
 					
-					if Data2.sessionId and Data2.userId then
-						SecurityQuestionsData = Data2
+					if Data1.sessionId and Data1.userId then
+						SecurityQuestionsData = Data1
 						Entry = nil
 					end
 				end

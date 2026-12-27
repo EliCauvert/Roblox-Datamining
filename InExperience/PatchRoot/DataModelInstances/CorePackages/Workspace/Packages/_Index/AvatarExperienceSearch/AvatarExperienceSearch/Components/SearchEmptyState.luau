@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
 local ReactModule = require(Parent.React)
-local UIBloxModule = require(Parent.UIBlox)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local StyledTextLabel = UIBloxModule.App.Text.StyledTextLabel
-local Config = {
+local StyledTextLabel = require(Parent.UIBlox).App.Text.StyledTextLabel
+local config = {
 	emptyStateText = "Feature.Catalog.Search.LandingPage.Empty"
 }
 
@@ -21,8 +17,8 @@ local function mapTokens(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseDesignTokensFunction (copy), mapTokens (copy), ReactModule (copy), StyledTextLabel (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseDesignTokensFunction (copy), mapTokens (copy), ReactModule (copy), StyledTextLabel (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseDesignTokensResult = UseDesignTokensFunction(mapTokens)
 	
 	return ReactModule.createElement(StyledTextLabel, {

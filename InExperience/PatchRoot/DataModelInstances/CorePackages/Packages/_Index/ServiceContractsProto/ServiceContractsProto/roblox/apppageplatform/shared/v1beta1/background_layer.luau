@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.2ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local PropConditionModule = require(script.Parent.prop_condition)
 local Module = {}
@@ -32,29 +29,29 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v15 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v15 = ProtoModule.readVarInt(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v15 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.resource_identifier = buffer.tostring(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v15 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v15 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -63,12 +60,12 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.resource_identifier ~= nil and self.resource_identifier ~= "" then
-		T.resourceIdentifier = self.resource_identifier
+		t.resourceIdentifier = self.resource_identifier
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -88,8 +85,8 @@ Module.descriptor = {
 	name = "ImageBackground",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ImageBackground"
 }
-local Data = { ImageBackground = Module }
-TypeRegistryModule.default:register(Data.ImageBackground)
+local config = { ImageBackground = Module }
+TypeRegistryModule.default:register(config.ImageBackground)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -117,34 +114,34 @@ function Module1:encode()
 end
 
 function Module1.decode(Buf)
-	-- upvalues: Module1 (copy), ProtoModule (copy), Data (copy)
+	-- upvalues: Module1 (copy), ProtoModule (copy), config (copy)
 	local NewModule = Module1.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v2 = 0
+	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v32 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v32 = ProtoModule.readVarInt(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v32 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.kind = {
 					type = "image_background",
-					value = Data.ImageBackground.decode(Buffer1)
+					value = config.ImageBackground.decode(Buffer1)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
+				v2 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v32 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v32 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -153,28 +150,28 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.kind ~= nil and self.kind.type == "image_background" then
-		T.imageBackground = self.kind.value:jsonEncode()
+		t.imageBackground = self.kind.value:jsonEncode()
 	end
-	return T
+	return t
 end
 
 function Module1:jsonDecode()
-	-- upvalues: Module1 (copy), Data (copy)
+	-- upvalues: Module1 (copy), config (copy)
 	local NewModule = Module1.new()
 	
 	if self.image_background ~= nil then
 		NewModule.kind = {
 			type = "image_background",
-			value = Data.ImageBackground.jsonDecode(self.image_background)
+			value = config.ImageBackground.jsonDecode(self.image_background)
 		}
 	end
 	if self.imageBackground ~= nil then
 		NewModule.kind = {
 			type = "image_background",
-			value = Data.ImageBackground.jsonDecode(self.imageBackground)
+			value = config.ImageBackground.jsonDecode(self.imageBackground)
 		}
 	end
 	return NewModule
@@ -184,8 +181,8 @@ Module1.descriptor = {
 	name = "BackgroundLayer",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BackgroundLayer"
 }
-Data.BackgroundLayer = Module1
-TypeRegistryModule.default:register(Data.BackgroundLayer)
+config.BackgroundLayer = Module1
+TypeRegistryModule.default:register(config.BackgroundLayer)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -222,45 +219,45 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), Data (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), config (copy)
 	local NewModule = Module2.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v3 = 0
+	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v54 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v54 = ProtoModule.readVarInt(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v54 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.kind = {
 					type = "literal",
-					value = Data.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer.decode(Buffer1)
+					value = config.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer.decode(Buffer1)
 				}
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v54 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.kind = { type = "binding_path", value = buffer.tostring(Buffer2) }
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v54 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.kind = {
 					type = "conditional",
-					value = Data.ArrayOfBackgroundLayerProp_ConditionalOptions.decode(Buffer3)
+					value = config.ArrayOfBackgroundLayerProp_ConditionalOptions.decode(Buffer3)
 				}
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
+				v3 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v54 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v54 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -269,34 +266,34 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.kind ~= nil then
 		if self.kind.type == "literal" then
-			T.literal = self.kind.value:jsonEncode()
+			t.literal = self.kind.value:jsonEncode()
 			
-			return T
+			return t
 		end
 		if self.kind.type == "binding_path" then
-			T.bindingPath = self.kind.value
+			t.bindingPath = self.kind.value
 			
-			return T
+			return t
 		end
 		if self.kind.type == "conditional" then
-			T.conditional = self.kind.value:jsonEncode()
+			t.conditional = self.kind.value:jsonEncode()
 		end
 	end
-	return T
+	return t
 end
 
 function Module2:jsonDecode()
-	-- upvalues: Module2 (copy), Data (copy)
+	-- upvalues: Module2 (copy), config (copy)
 	local NewModule = Module2.new()
 	
 	if self.literal ~= nil then
 		NewModule.kind = {
 			type = "literal",
-			value = Data.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer.jsonDecode(self.literal)
+			value = config.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer.jsonDecode(self.literal)
 		}
 	end
 	if self.binding_path ~= nil then
@@ -308,7 +305,7 @@ function Module2:jsonDecode()
 	if self.conditional ~= nil then
 		NewModule.kind = {
 			type = "conditional",
-			value = Data.ArrayOfBackgroundLayerProp_ConditionalOptions.jsonDecode(self.conditional)
+			value = config.ArrayOfBackgroundLayerProp_ConditionalOptions.jsonDecode(self.conditional)
 		}
 	end
 	return NewModule
@@ -318,8 +315,8 @@ Module2.descriptor = {
 	name = "ArrayOfBackgroundLayerProp",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ArrayOfBackgroundLayerProp"
 }
-Data.ArrayOfBackgroundLayerProp = Module2
-TypeRegistryModule.default:register(Data.ArrayOfBackgroundLayerProp)
+config.ArrayOfBackgroundLayerProp = Module2
+TypeRegistryModule.default:register(config.ArrayOfBackgroundLayerProp)
 local Module3 = {}
 Module3.__index = Module3
 
@@ -358,42 +355,42 @@ function Module3:encode()
 end
 
 function Module3.decode(Buf)
-	-- upvalues: Module3 (copy), ProtoModule (copy), PropConditionModule (copy), Data (copy)
+	-- upvalues: Module3 (copy), ProtoModule (copy), PropConditionModule (copy), config (copy)
 	local NewModule = Module3.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v4 = 0
+	while v4 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v78 = ProtoModule.readTag(Buf, v4)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v78 = ProtoModule.readVarInt(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v78 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.condition = PropConditionModule.PropCondition.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v78 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.kind = {
 					type = "literal",
-					value = Data.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer.decode(Buffer2)
+					value = config.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer.decode(Buffer2)
 				}
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v78 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.kind = { type = "binding_path", value = buffer.tostring(Buffer3) }
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
+				v4 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v78 = ProtoModule.readFixed32(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v78 = ProtoModule.readFixed64(Buf, v4)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -402,26 +399,26 @@ function Module3.decode(Buf)
 end
 
 function Module3:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.condition ~= nil then
-		T.condition = self.condition:jsonEncode()
+		t.condition = self.condition:jsonEncode()
 	end
 	if self.kind ~= nil then
 		if self.kind.type == "literal" then
-			T.literal = self.kind.value:jsonEncode()
+			t.literal = self.kind.value:jsonEncode()
 			
-			return T
+			return t
 		end
 		if self.kind.type == "binding_path" then
-			T.bindingPath = self.kind.value
+			t.bindingPath = self.kind.value
 		end
 	end
-	return T
+	return t
 end
 
 function Module3:jsonDecode()
-	-- upvalues: Module3 (copy), PropConditionModule (copy), Data (copy)
+	-- upvalues: Module3 (copy), PropConditionModule (copy), config (copy)
 	local NewModule = Module3.new()
 	
 	if self.condition ~= nil then
@@ -430,7 +427,7 @@ function Module3:jsonDecode()
 	if self.literal ~= nil then
 		NewModule.kind = {
 			type = "literal",
-			value = Data.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer.jsonDecode(self.literal)
+			value = config.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer.jsonDecode(self.literal)
 		}
 	end
 	if self.binding_path ~= nil then
@@ -446,8 +443,8 @@ Module3.descriptor = {
 	name = "ArrayOfBackgroundLayerProp_ConditionalOption",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ConditionalOption"
 }
-Data.ArrayOfBackgroundLayerProp_ConditionalOption = Module3
-TypeRegistryModule.default:register(Data.ArrayOfBackgroundLayerProp_ConditionalOption)
+config.ArrayOfBackgroundLayerProp_ConditionalOption = Module3
+TypeRegistryModule.default:register(config.ArrayOfBackgroundLayerProp_ConditionalOption)
 local Module4 = {}
 Module4.__index = Module4
 
@@ -464,8 +461,8 @@ function Module4:encode()
 	local Count = 0
 	
 	if self.options ~= nil and #self.options > 0 then
-		for _, Option in self.options do
-			local EncodeResult = Option:encode()
+		for _, option in self.options do
+			local EncodeResult = option:encode()
 			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -477,31 +474,31 @@ function Module4:encode()
 end
 
 function Module4.decode(Buf)
-	-- upvalues: Module4 (copy), ProtoModule (copy), Data (copy)
+	-- upvalues: Module4 (copy), ProtoModule (copy), config (copy)
 	local NewModule = Module4.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v5 = 0
+	while v5 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v97 = ProtoModule.readTag(Buf, v5)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v97 = ProtoModule.readVarInt(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
-				table.insert(NewModule.options, Data.ArrayOfBackgroundLayerProp_ConditionalOption.decode(Buffer1))
+				Buffer1, v97 = ProtoModule.readBuffer(Buf, v5)
+				table.insert(NewModule.options, config.ArrayOfBackgroundLayerProp_ConditionalOption.decode(Buffer1))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
+				v5 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v97 = ProtoModule.readFixed32(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v97 = ProtoModule.readFixed64(Buf, v5)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -510,28 +507,28 @@ function Module4.decode(Buf)
 end
 
 function Module4:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.options ~= nil and #self.options > 0 then
 		local Options = {}
 		
-		for _, Option in self.options do
-			table.insert(Options, Option:jsonEncode())
+		for _, option in self.options do
+			table.insert(Options, option:jsonEncode())
 		end
-		T.options = Options
+		t.options = Options
 	end
-	return T
+	return t
 end
 
 function Module4:jsonDecode()
-	-- upvalues: Module4 (copy), Data (copy)
+	-- upvalues: Module4 (copy), config (copy)
 	local NewModule = Module4.new()
 	
 	if self.options ~= nil then
 		local Options = {}
 		
-		for _, Option in self.options do
-			table.insert(Options, Data.ArrayOfBackgroundLayerProp_ConditionalOption.jsonDecode(Option))
+		for _, option in self.options do
+			table.insert(Options, config.ArrayOfBackgroundLayerProp_ConditionalOption.jsonDecode(option))
 		end
 		NewModule.options = Options
 	end
@@ -542,8 +539,8 @@ Module4.descriptor = {
 	name = "ArrayOfBackgroundLayerProp_ConditionalOptions",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ConditionalOptions"
 }
-Data.ArrayOfBackgroundLayerProp_ConditionalOptions = Module4
-TypeRegistryModule.default:register(Data.ArrayOfBackgroundLayerProp_ConditionalOptions)
+config.ArrayOfBackgroundLayerProp_ConditionalOptions = Module4
+TypeRegistryModule.default:register(config.ArrayOfBackgroundLayerProp_ConditionalOptions)
 local Module5 = {}
 Module5.__index = Module5
 
@@ -560,8 +557,8 @@ function Module5:encode()
 	local Count = 0
 	
 	if self.array ~= nil and #self.array > 0 then
-		for _, Value in self.array do
-			local EncodeResult = Value:encode()
+		for _, value in self.array do
+			local EncodeResult = value:encode()
 			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -573,31 +570,31 @@ function Module5:encode()
 end
 
 function Module5.decode(Buf)
-	-- upvalues: Module5 (copy), ProtoModule (copy), Data (copy)
+	-- upvalues: Module5 (copy), ProtoModule (copy), config (copy)
 	local NewModule = Module5.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v6 = 0
+	while v6 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v116 = ProtoModule.readTag(Buf, v6)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v116 = ProtoModule.readVarInt(Buf, v6)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
-				table.insert(NewModule.array, Data.BackgroundLayer.decode(Buffer1))
+				Buffer1, v116 = ProtoModule.readBuffer(Buf, v6)
+				table.insert(NewModule.array, config.BackgroundLayer.decode(Buffer1))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
+				v6 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v116 = ProtoModule.readFixed32(Buf, v6)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v116 = ProtoModule.readFixed64(Buf, v6)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -606,28 +603,28 @@ function Module5.decode(Buf)
 end
 
 function Module5:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.array ~= nil and #self.array > 0 then
 		local Array = {}
 		
-		for _, Value in self.array do
-			table.insert(Array, Value:jsonEncode())
+		for _, value in self.array do
+			table.insert(Array, value:jsonEncode())
 		end
-		T.array = Array
+		t.array = Array
 	end
-	return T
+	return t
 end
 
 function Module5:jsonDecode()
-	-- upvalues: Module5 (copy), Data (copy)
+	-- upvalues: Module5 (copy), config (copy)
 	local NewModule = Module5.new()
 	
 	if self.array ~= nil then
 		local Array = {}
 		
-		for _, Value in self.array do
-			table.insert(Array, Data.BackgroundLayer.jsonDecode(Value))
+		for _, value in self.array do
+			table.insert(Array, config.BackgroundLayer.jsonDecode(value))
 		end
 		NewModule.array = Array
 	end
@@ -638,14 +635,14 @@ Module5.descriptor = {
 	name = "ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ArrayOfBackgroundLayer"
 }
-Data.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer = Module5
-TypeRegistryModule.default:register(Data.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer)
+config.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer = Module5
+TypeRegistryModule.default:register(config.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer)
 
 return {
-	ImageBackground = Data.ImageBackground,
-	BackgroundLayer = Data.BackgroundLayer,
-	ArrayOfBackgroundLayerProp = Data.ArrayOfBackgroundLayerProp,
-	ArrayOfBackgroundLayerProp_ConditionalOption = Data.ArrayOfBackgroundLayerProp_ConditionalOption,
-	ArrayOfBackgroundLayerProp_ConditionalOptions = Data.ArrayOfBackgroundLayerProp_ConditionalOptions,
-	ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer = Data.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer
+	ImageBackground = config.ImageBackground,
+	BackgroundLayer = config.BackgroundLayer,
+	ArrayOfBackgroundLayerProp = config.ArrayOfBackgroundLayerProp,
+	ArrayOfBackgroundLayerProp_ConditionalOption = config.ArrayOfBackgroundLayerProp_ConditionalOption,
+	ArrayOfBackgroundLayerProp_ConditionalOptions = config.ArrayOfBackgroundLayerProp_ConditionalOptions,
+	ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer = config.ArrayOfBackgroundLayerProp_ArrayOfBackgroundLayer
 }

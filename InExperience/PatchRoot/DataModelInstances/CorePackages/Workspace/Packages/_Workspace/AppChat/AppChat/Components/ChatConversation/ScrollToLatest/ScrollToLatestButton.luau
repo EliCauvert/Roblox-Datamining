@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -17,9 +14,6 @@ local PopoverSide = FoundationModule.Enums.PopoverSide
 return function(p1)
 	-- upvalues: UseAnalyticsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), EventNamesModule (copy), FoundationModule (copy), PopoverSide (copy), PopoverAlign (copy), IconName (copy), InputSize (copy), ButtonVariant (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
-	local UseLocalizationResult = UseLocalizationFunction({
-		jumpToLatestMessages = "Feature.Chat.Action.JumpToLatestMessages"
-	})
 	local ConversationId = p1.conversationId
 	local MessageListVersion = p1.messageListVersion
 	local OnActivatedFunction = p1.onActivated
@@ -30,7 +24,9 @@ return function(p1)
 		testId = "chat-conversation-scrollToLatest"
 	}, {
 		Tooltip = ReactModule.createElement(FoundationModule.Tooltip, {
-			title = UseLocalizationResult.jumpToLatestMessages,
+			title = UseLocalizationFunction({
+				jumpToLatestMessages = "Feature.Chat.Action.JumpToLatestMessages"
+			}).jumpToLatestMessages,
 			side = PopoverSide.Left,
 			align = PopoverAlign.Center
 		}, {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
@@ -38,6 +35,8 @@ return function(p1, _, p2)
 			identifier = Identifier,
 			appPage = p2.appPage
 		}))
+		
+		return
 	else
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "Missing identifier in action params",

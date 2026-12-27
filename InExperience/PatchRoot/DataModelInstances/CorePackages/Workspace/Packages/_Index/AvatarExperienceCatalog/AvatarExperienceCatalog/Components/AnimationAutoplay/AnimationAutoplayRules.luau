@@ -1,64 +1,61 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local _ = require(script.Parent.Types)
+﻿local _ = require(script.Parent.Types)
 
 return {
 	groupIntoRows = function(List2)
-		local T = {}
+		local t = {}
 		local GroupIds = {}
 		
-		for _, Value in List2 do
-			local List = T[Value.groupId]
+		for _, value in List2 do
+			local List = t[value.groupId]
 			
 			if List == nil then
 				List = {}
-				T[Value.groupId] = List
-				table.insert(GroupIds, Value.groupId)
+				t[value.groupId] = List
+				table.insert(GroupIds, value.groupId)
 			end
-			table.insert(List, Value)
+			table.insert(List, value)
 		end
 		local List3 = {}
 		
-		for _, GroupId in GroupIds do
-			local List1 = T[GroupId]
+		for _, groupId in GroupIds do
+			local List1 = t[groupId]
 			table.sort(List1, function(A, B): boolean
 				return if A.y == B.y then A.x < B.x else A.y < B.y
 			end)
 			local List4 = {}
-			local Y = -math.huge
+			local Y = -1e999
 			
-			for _, Value in List1 do
-				if Value.isCarousel and #List4 > 0 then
-					table.insert(List4[#List4], Value)
-				elseif Y + Value.height / 2 < Value.y then
-					Y = Value.y
-					table.insert(List4, { Value })
+			for _, value1 in List1 do
+				if value1.isCarousel and #List4 > 0 then
+					table.insert(List4[#List4], value1)
+				elseif Y + value1.height / 2 < value1.y then
+					Y = value1.y
+					table.insert(List4, { value1 })
 				else
-					table.insert(List4[#List4], Value)
+					table.insert(List4[#List4], value1)
 				end
 			end
-			for _, Value in List4 do
-				table.sort(Value, function(A, B): boolean
+			for _, value2 in List4 do
+				table.sort(value2, function(A, B): boolean
 					return A.x < B.x
 				end)
-				local Config = {
-					top = math.huge,
+				local config = {
+					top = 1e999,
 					isFullyVisible = true,
 					visibleHeight = 0,
 					keys = {}
 				}
 				
-				for _, Value1 in Value do
-					table.insert(Config.keys, Value1.key)
-					Config.top = math.min(Config.top, Value1.y)
-					Config.visibleHeight = math.max(Config.visibleHeight, Value1.visibleHeight)
+				for _, value3 in value2 do
+					table.insert(config.keys, value3.key)
+					config.top = math.min(config.top, value3.y)
+					config.visibleHeight = math.max(config.visibleHeight, value3.visibleHeight)
 					
-					if Value1.visibleHeight < Value1.height - 1 then
-						Config.isFullyVisible = false
+					if value3.visibleHeight < value3.height - 1 then
+						config.isFullyVisible = false
 					end
 				end
-				table.insert(List3, Config)
+				table.insert(List3, config)
 			end
 		end
 		table.sort(List3, function(A, B): boolean
@@ -70,11 +67,11 @@ return {
 	pickRow = function(List)
 		local v1 = nil
 		
-		for _, Value in List do
-			if Value.isFullyVisible then
-				return Value
-			elseif v1 == nil or v1.visibleHeight < Value.visibleHeight then
-				v1 = Value
+		for _, value in List do
+			if value.isFullyVisible then
+				return value
+			elseif v1 == nil or v1.visibleHeight < value.visibleHeight then
+				v1 = value
 			end
 		end
 		return v1

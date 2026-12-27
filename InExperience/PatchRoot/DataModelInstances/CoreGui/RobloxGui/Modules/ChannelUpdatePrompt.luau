@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local RobloxGui = game:GetService("CoreGui").RobloxGui
+﻿local RobloxGui = game:GetService("CoreGui").RobloxGui
 local NotificationService = game:GetService("NotificationService")
 local HttpService = game:GetService("HttpService")
 local AppUpdateService = game:GetService("AppUpdateService")
 local ErrorPromptModule = require(RobloxGui.Modules.ErrorPrompt)
 local RobloxTranslatorModule = require(game:GetService("CorePackages").Workspace.Packages.RobloxTranslator)
 
-local function translateOrFallback(p1, p2, p3)
+local function _(p1, p2, p3)
 	-- upvalues: RobloxTranslatorModule (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: RobloxTranslatorModule (upval), p1 (copy), p3 (copy)
@@ -23,13 +20,13 @@ local function performUpdate()
 	AppUpdateService:PerformManagedUpdate()
 end
 
-local function resolveUpdateName(UpdateType, p1) --[[ Line: 32 | Recovered 1 call inlined by the compiler ]]
-	return if UpdateType == "BetaProgram" then p1.betaProgramName elseif UpdateType == "BoundChannel" then p1.channelName else nil
+local _ = function(p1, p2)
+	return if p1 == "BetaProgram" then p2.betaProgramName elseif p1 == "BoundChannel" then p2.channelName else nil
 end
 
 return {
 	init = function()
-		-- upvalues: ErrorPromptModule (copy), RobloxGui (copy), RobloxTranslatorModule (copy), performUpdate (copy), NotificationService (copy), HttpService (copy), AppUpdateService (copy), resolveUpdateName (copy)
+		-- upvalues: ErrorPromptModule (copy), RobloxGui (copy), RobloxTranslatorModule (copy), performUpdate (copy), NotificationService (copy), HttpService (copy), AppUpdateService (copy)
 		local Default = ErrorPromptModule.new("Default", {
 			MessageTextScaled = true,
 			HideErrorCode = true,
@@ -37,18 +34,18 @@ return {
 		})
 		Default:setParent(RobloxGui)
 		
-		local function showUpdatePrompt(UpdateType, p1)
+		local function showUpdatePrompt(UpdateType, BetaProgramName)
 			-- upvalues: RobloxTranslatorModule (upval), Default (copy)
-			local p2 = p1 or ""
+			local BetaProgramName1 = BetaProgramName or ""
 			local v1 = nil
 			
 			if UpdateType == "BetaProgram" then
-				local Text = "An update is required for the Beta Program you are in: \"" .. p2 .. "\"."
-				local Data = { RBX_NAME = p2 }
-				local Str = "InGame.ChannelUpdatePrompt.Message.BetaProgram"
+				local Text = "An update is required for the Beta Program you are in: \"" .. BetaProgramName1 .. "\"."
+				local config = { RBX_NAME = BetaProgramName1 }
+				local v2 = "InGame.ChannelUpdatePrompt.Message.BetaProgram"
 				local Success, Result = pcall(function()
-					-- upvalues: RobloxTranslatorModule (upval), Str (copy), Data (copy)
-					return RobloxTranslatorModule:FormatByKey(Str, Data)
+					-- upvalues: RobloxTranslatorModule (upval), v2 (copy), config (copy)
+					return RobloxTranslatorModule:FormatByKey(v2, config)
 				end)
 				v1 = Success and Result or Text
 			else
@@ -57,12 +54,12 @@ return {
 					
 					return
 				end
-				local Text = "An update is required for the channel you are bound to: \"" .. p2 .. "\"."
-				local Data1 = { RBX_NAME = p2 }
-				local Str1 = "InGame.ChannelUpdatePrompt.Message.BoundChannel"
+				local Text = "An update is required for the channel you are bound to: \"" .. BetaProgramName1 .. "\"."
+				local config1 = { RBX_NAME = BetaProgramName1 }
+				local v3 = "InGame.ChannelUpdatePrompt.Message.BoundChannel"
 				local Success1, Result1 = pcall(function()
-					-- upvalues: RobloxTranslatorModule (upval), Str1 (copy), Data1 (copy)
-					return RobloxTranslatorModule:FormatByKey(Str1, Data1)
+					-- upvalues: RobloxTranslatorModule (upval), v3 (copy), config1 (copy)
+					return RobloxTranslatorModule:FormatByKey(v3, config1)
 				end)
 				v1 = Success1 and Result1 or Text
 			end
@@ -101,11 +98,11 @@ return {
 			Default:resizeWidthAndHeight(X, Y)
 		end
 		NotificationService.RobloxEventReceived:Connect(function(EventData)
-			-- upvalues: HttpService (upval), showUpdatePrompt (copy), resolveUpdateName (upval)
+			-- upvalues: HttpService (upval), showUpdatePrompt (copy)
 			if EventData.namespace == "ChannelUpdateRequired" then
 				local Data = HttpService:JSONDecode(EventData.detail)
 				local UpdateType = Data.updateType
-				showUpdatePrompt(Data.updateType, resolveUpdateName(UpdateType, Data))
+				showUpdatePrompt(Data.updateType, if UpdateType == "BetaProgram" then Data.betaProgramName elseif UpdateType == "BoundChannel" then Data.channelName else nil)
 			end
 		end)
 		local Success, Result = pcall(function()

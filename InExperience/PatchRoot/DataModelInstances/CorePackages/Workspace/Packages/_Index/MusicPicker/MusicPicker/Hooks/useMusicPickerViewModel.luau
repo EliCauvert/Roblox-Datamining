@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local MusicPicker = script:FindFirstAncestor("MusicPicker")
+﻿local MusicPicker = script:FindFirstAncestor("MusicPicker")
 local ReactModule = require(MusicPicker.Parent.React)
 local _ = require(MusicPicker.Types.MusicPickerTypes)
 
@@ -18,8 +15,8 @@ return function(p1)
 		-- upvalues: Tabs (copy), UseStateResult3 (copy), UseStateResult2_2 (copy)
 		local Flag = false
 		
-		for _, Tab in Tabs do
-			if Tab.id == UseStateResult3 then
+		for _, tab in Tabs do
+			if tab.id == UseStateResult3 then
 				Flag = true
 				break
 			end

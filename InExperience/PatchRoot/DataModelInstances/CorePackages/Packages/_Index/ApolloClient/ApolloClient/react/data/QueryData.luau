@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
-
-local Module = {}
+﻿local QueryDataModule = {}
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local PromiseModule = require(Parent1.Promise)
@@ -16,11 +13,11 @@ local _ = require(Parent.utilities)
 local DocumentType = require(script.Parent.Parent.parser).DocumentType
 local _ = require(script.Parent.Parent.types.types)
 local OperationData = require(script.Parent.OperationData).OperationData
-local Meta = setmetatable({}, { __index = OperationData })
-Meta.__index = Meta
+local self = setmetatable({}, { __index = OperationData })
+self.__index = self
 
-function Meta.new(Options)
-	-- upvalues: OperationData (copy), Boolean (copy), Meta (copy)
+function self.new(Options)
+	-- upvalues: OperationData (copy), Boolean (copy), self (copy)
 	local OnNewData = Options.onNewData
 	local NewOperationData = OperationData.new(Options.options, Options.context)
 	NewOperationData.runLazy = false
@@ -37,11 +34,7 @@ function Meta.new(Options)
 	
 	function NewOperationData:obsRefetch(p1)
 		-- upvalues: Boolean (upval), NewOperationData (copy)
-		if Boolean.toJSBoolean(NewOperationData.currentObservable) then
-			return NewOperationData.currentObservable:refetch(p1)
-		else
-			return nil
-		end
+		return if Boolean.toJSBoolean(NewOperationData.currentObservable) then NewOperationData.currentObservable:refetch(p1) else nil
 	end
 	
 	function NewOperationData:obsFetchMore(p1)
@@ -69,10 +62,10 @@ function Meta.new(Options)
 		return if NewOperationData.currentObservable then NewOperationData.currentObservable:subscribeToMore(p1) else nil
 	end
 	
-	return (setmetatable(NewOperationData, Meta))
+	return (setmetatable(NewOperationData, self))
 end
 
-function Meta:execute()
+function self:execute()
 	-- upvalues: Boolean (copy)
 	self:refreshClient()
 	local Options = self:getOptions()
@@ -89,35 +82,27 @@ function Meta:execute()
 	return self:getExecuteSsrResult() or self:getExecuteResult()
 end
 
-function Meta:executeLazy()
+function self.executeLazy(p1)
 	-- upvalues: Boolean (copy), NetworkStatus (copy)
-	if Boolean.toJSBoolean(self.runLazy) then
-		return table.pack(self.runLazyQuery, self:execute())
-	else
-		return table.pack(self.runLazyQuery, {
-			loading = false,
-			called = false,
-			data = nil,
-			networkStatus = NetworkStatus.ready
-		})
-	end
+	return if Boolean.toJSBoolean(p1.runLazy) then table.pack(p1.runLazyQuery, p1:execute()) else table.pack(p1.runLazyQuery, {
+		loading = false,
+		called = false,
+		data = nil,
+		networkStatus = NetworkStatus.ready
+	})
 end
 
-function Meta:fetchData()
+function self:fetchData()
 	-- upvalues: Boolean (copy), PromiseModule (copy)
 	local Options = self:getOptions()
 	
-	if Boolean.toJSBoolean(Boolean.toJSBoolean(Options.skip) and Options.skip or Options.ssr == false) then
-		return false
-	else
-		return PromiseModule.new(function(p1)
-			-- upvalues: self (copy)
-			return self:startQuerySubscription(p1)
-		end)
-	end
+	return not Boolean.toJSBoolean(Boolean.toJSBoolean(Options.skip) and Options.skip or Options.ssr == false) and PromiseModule.new(function(p1)
+		-- upvalues: self (copy)
+		return self:startQuerySubscription(p1)
+	end)
 end
 
-function Meta:afterExecute(p1)
+function self:afterExecute(p1)
 	-- upvalues: Boolean (copy)
 	local T = if p1 then p1 else {}
 	local Lazy = if T.lazy then T.lazy else false
@@ -139,13 +124,13 @@ function Meta:afterExecute(p1)
 	end
 end
 
-function Meta:cleanup()
+function self:cleanup()
 	self:removeQuerySubscription()
 	self:removeObservable(true)
 	self.previous.result = nil
 end
 
-function Meta:getOptions()
+function self:getOptions()
 	-- upvalues: Boolean (copy), Object (copy)
 	local Options = getmetatable((getmetatable(self))).__index.getOptions(self)
 	
@@ -159,16 +144,15 @@ function Meta:getOptions()
 	return Options
 end
 
-function Meta.ssrInitiated(p1)
+function self.ssrInitiated(p1)
 	-- upvalues: Boolean (copy)
 	return if Boolean.toJSBoolean(p1.context) then p1.context.renderPromises else p1.context
 end
 
-function Meta:getExecuteSsrResult()
+function self:getExecuteSsrResult()
 	-- upvalues: Object (copy), NetworkStatus (copy), Boolean (copy)
 	local Options = self:getOptions()
 	local Skip = Options.skip
-	local IsNotSsr = Options.ssr == false
 	local DisableNetworkFetches = self:refreshClient().client.disableNetworkFetches
 	local AssignResult = Object.assign({}, {
 		loading = true,
@@ -179,7 +163,7 @@ function Meta:getExecuteSsrResult()
 		client = self.client
 	}, self:observableQueryFields())
 	
-	if Boolean.toJSBoolean(IsNotSsr) and (Boolean.toJSBoolean(self:ssrInitiated()) or Boolean.toJSBoolean(DisableNetworkFetches)) then
+	if Boolean.toJSBoolean(Options.ssr == false) and (Boolean.toJSBoolean(self:ssrInitiated()) or Boolean.toJSBoolean(DisableNetworkFetches)) then
 		self.previous.result = AssignResult
 		
 		return AssignResult
@@ -197,7 +181,7 @@ function Meta:getExecuteSsrResult()
 	return ExecuteResult
 end
 
-function Meta:prepareObservableQueryOptions()
+function self:prepareObservableQueryOptions()
 	-- upvalues: DocumentType (copy), Boolean (copy), Object (copy)
 	local Options = self:getOptions()
 	self:verifyDocumentType(Options.query, DocumentType.Query)
@@ -209,7 +193,7 @@ function Meta:prepareObservableQueryOptions()
 	return Object.assign({}, Options, { displayName = DisplayName, context = Options.context })
 end
 
-function Meta:initializeObservableQuery()
+function self:initializeObservableQuery()
 	-- upvalues: Boolean (copy), Object (copy)
 	if Boolean.toJSBoolean(self:ssrInitiated()) then
 		self.currentObservable = self.context.renderPromises:getSSRObservable(self:getOptions())
@@ -225,7 +209,7 @@ function Meta:initializeObservableQuery()
 	end
 end
 
-function Meta:updateObservableQuery()
+function self:updateObservableQuery()
 	-- upvalues: Boolean (copy), Object (copy), EqualModule (copy)
 	if not Boolean.toJSBoolean(self.currentObservable) then
 		self:initializeObservableQuery()
@@ -245,7 +229,7 @@ function Meta:updateObservableQuery()
 	end
 end
 
-function Meta:startQuerySubscription(OnNewDataFunction)
+function self:startQuerySubscription(OnNewDataFunction)
 	-- upvalues: Boolean (copy), EqualModule (copy), HasOwnPropertyModule (copy)
 	if OnNewDataFunction == nil then
 		OnNewDataFunction = self.onNewData
@@ -261,6 +245,8 @@ function Meta:startQuerySubscription(OnNewDataFunction)
 				
 				if not Boolean.toJSBoolean(Result) or Result.loading ~= Loading or Result.networkStatus ~= NetworkStatus or not EqualModule(Result.data, Data) then
 					OnNewDataFunction(self)
+					
+					return
 				end
 			end,
 			error = function(_, p1)
@@ -278,10 +264,12 @@ function Meta:startQuerySubscription(OnNewDataFunction)
 				end
 			end
 		})
+		
+		return
 	end
 end
 
-function Meta:resubscribeToQuery()
+function self:resubscribeToQuery()
 	-- upvalues: Boolean (copy), Object (copy)
 	self:removeQuerySubscription()
 	local CurrentObservable = self.currentObservable
@@ -295,7 +283,7 @@ function Meta:resubscribeToQuery()
 	end
 end
 
-function Meta:getExecuteResult()
+function self:getExecuteResult()
 	-- upvalues: Boolean (copy), Object (copy), NetworkStatus (copy), ApolloError (copy)
 	local ObservableQueryFieldsResult = self:observableQueryFields()
 	local Options = self:getOptions()
@@ -313,13 +301,12 @@ function Meta:getExecuteResult()
 		local Data = CurrentResult.data
 		local Loading = CurrentResult.loading
 		local Partial = CurrentResult.partial
-		local NetworkStatus1 = CurrentResult.networkStatus
 		local Errors = CurrentResult.errors
 		local NewApolloError = if Boolean.toJSBoolean(Errors) and #Errors > 0 then ApolloError.new({ graphQLErrors = Errors }) else CurrentResult.error
 		ObservableQueryFieldsResult = Object.assign({}, ObservableQueryFieldsResult, {
 			data = Data,
 			loading = Loading,
-			networkStatus = NetworkStatus1,
+			networkStatus = CurrentResult.networkStatus,
 			error = NewApolloError,
 			called = true
 		})
@@ -363,7 +350,7 @@ function Meta:getExecuteResult()
 	return ObservableQueryFieldsResult
 end
 
-function Meta:handleErrorOrCompleted()
+function self:handleErrorOrCompleted()
 	-- upvalues: Boolean (copy), EqualModule (copy)
 	if not self.currentObservable or not self.previous.result then return end
 	local Result = self.previous.result
@@ -390,7 +377,7 @@ function Meta:handleErrorOrCompleted()
 	end
 end
 
-function Meta:removeQuerySubscription()
+function self:removeQuerySubscription()
 	-- upvalues: Boolean (copy)
 	if Boolean.toJSBoolean(self.currentSubscription) then
 		self.currentSubscription:unsubscribe()
@@ -398,7 +385,7 @@ function Meta:removeQuerySubscription()
 	end
 end
 
-function Meta:removeObservable(p1)
+function self:removeObservable(p1)
 	-- upvalues: Boolean (copy)
 	if Boolean.toJSBoolean(self.currentObservable) then
 		self.currentObservable.tearDownQuery(self.currentObservable)
@@ -409,7 +396,7 @@ function Meta:removeObservable(p1)
 	end
 end
 
-function Meta:observableQueryFields()
+function self:observableQueryFields()
 	-- upvalues: Boolean (copy)
 	return {
 		variables = if Boolean.toJSBoolean(self.currentObservable) then self.currentObservable.variables else nil,
@@ -422,6 +409,6 @@ function Meta:observableQueryFields()
 	}
 end
 
-Module.QueryData = Meta
+QueryDataModule.QueryData = self
 
-return Module
+return QueryDataModule

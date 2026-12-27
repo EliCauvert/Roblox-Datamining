@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local InExperienceCloudPlay = script:FindFirstAncestor("InExperienceCloudPlay")
 local TelemetryService = require(InExperienceCloudPlay.Parent.MockableProxyServices).TelemetryService
 local GetCloudClientServiceModule = require(InExperienceCloudPlay.getCloudClientService)
 local LastUpdated = { 2026, 11, 13 }
-local Data = {
+local config = {
 	WeakConnectionSnackbarShown = {
 		eventName = "coreui_cloudplay_weak_connection_snackbar_shown",
 		description = "Weak connection snackbar shown during a Cloud Play or Restyle stream",
@@ -119,7 +116,7 @@ local function getRestyleTimeFields()
 	-- upvalues: GetCloudClientServiceModule (copy)
 	local CloudClientServiceModule = GetCloudClientServiceModule()
 	
-	return if CloudClientServiceModule and not (CloudClientServiceModule.SessionTimeLimit <= 0) then {
+	return if CloudClientServiceModule and CloudClientServiceModule.SessionTimeLimit > 0 then {
 		session_time_limit_seconds = math.floor(CloudClientServiceModule.SessionTimeLimit),
 		time_remaining_seconds = math.max(0, (math.ceil(CloudClientServiceModule.SessionTimeLimit - CloudClientServiceModule:GetSessionElapsedTime())))
 	} else {}
@@ -142,43 +139,43 @@ local function logEvent(DisconnectDialogAction, CloudClientContext, Tbl)
 	})
 end
 
-local function logRestyleEvent(RestyleChipShown, List) --[[ Line: 196 | Recovered 5 calls inlined by the compiler ]]
+local function _(p1, List)
 	-- upvalues: getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy)
 	local RestyleTimeFields = getRestyleTimeFields()
 	
-	for i, Value in List do
-		RestyleTimeFields[i] = Value
+	for i, value in List do
+		RestyleTimeFields[i] = value
 	end
-	logEvent(RestyleChipShown, getCloudClientContext(), RestyleTimeFields)
+	logEvent(p1, getCloudClientContext(), RestyleTimeFields)
 end
 
 return {
 	getCloudClientContext = getCloudClientContext,
-	logWeakConnectionSnackbarShown = function(p1, Stage, Weak_duration_seconds)
-		-- upvalues: logEvent (copy), Data (copy)
-		logEvent(Data.WeakConnectionSnackbarShown, p1, {
+	logWeakConnectionSnackbarShown = function(p2, Stage, Weak_duration_seconds)
+		-- upvalues: logEvent (copy), config (copy)
+		logEvent(config.WeakConnectionSnackbarShown, p2, {
 			stage = Stage,
 			weak_duration_seconds = Weak_duration_seconds
 		})
 	end,
-	logDisconnectDialogShown = function(p1, Dialog_type, Disconnect_reason)
-		-- upvalues: logEvent (copy), Data (copy)
-		logEvent(Data.DisconnectDialogShown, p1, {
+	logDisconnectDialogShown = function(p2, Dialog_type, Disconnect_reason)
+		-- upvalues: logEvent (copy), config (copy)
+		logEvent(config.DisconnectDialogShown, p2, {
 			dialog_type = Dialog_type,
 			disconnect_reason = Disconnect_reason
 		})
 	end,
-	logDisconnectDialogAction = function(p1, Dialog_type, Action)
-		-- upvalues: logEvent (copy), Data (copy)
-		logEvent(Data.DisconnectDialogAction, p1, { dialog_type = Dialog_type, action = Action })
+	logDisconnectDialogAction = function(p2, Dialog_type, Action)
+		-- upvalues: logEvent (copy), config (copy)
+		logEvent(config.DisconnectDialogAction, p2, { dialog_type = Dialog_type, action = Action })
 	end,
-	logJoinWithoutCloudPlayAction = function(p1, Action_type)
-		-- upvalues: logEvent (copy), Data (copy)
-		logEvent(Data.JoinWithoutCloudPlayActions, p1, { action_type = Action_type })
+	logJoinWithoutCloudPlayAction = function(p2, Action_type)
+		-- upvalues: logEvent (copy), config (copy)
+		logEvent(config.JoinWithoutCloudPlayActions, p2, { action_type = Action_type })
 	end,
 	logUnsuccessfulJoinSnackbarShown = function(SessionType, Reason)
-		-- upvalues: logEvent (copy), Data (copy)
-		logEvent(Data.UnsuccessfulJoinSnackbarShown, {
+		-- upvalues: logEvent (copy), config (copy)
+		logEvent(config.UnsuccessfulJoinSnackbarShown, {
 			placeId = game.PlaceId,
 			universeId = game.GameId,
 			sessionType = SessionType,
@@ -186,45 +183,70 @@ return {
 		}, { reason = Reason })
 	end,
 	logUnsupportedFeatureShown = function(Feature)
-		-- upvalues: logEvent (copy), Data (copy), getCloudClientContext (copy)
-		logEvent(Data.UnsupportedFeatureShown, getCloudClientContext(), { feature = Feature })
+		-- upvalues: logEvent (copy), config (copy), getCloudClientContext (copy)
+		logEvent(config.UnsupportedFeatureShown, getCloudClientContext(), { feature = Feature })
 	end,
 	logRestyleChipShown = function()
-		-- upvalues: Data (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy), logRestyleEvent (copy)
-		local RestyleChipShown = Data.RestyleChipShown
-		logRestyleEvent(RestyleChipShown, {})
+		-- upvalues: config (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy)
+		local RestyleChipShown = config.RestyleChipShown
+		local RestyleTimeFields = getRestyleTimeFields()
+		
+		for i, value in {} do
+			RestyleTimeFields[i] = value
+		end
+		logEvent(RestyleChipShown, getCloudClientContext(), RestyleTimeFields)
 	end,
 	logRestylePopoverOpened = function()
-		-- upvalues: Data (copy), UserInputService (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy), logRestyleEvent (copy)
-		local RestylePopoverOpen = Data.RestylePopoverOpen
-		local Data1 = { input_type = UserInputService:GetLastInputType().Name }
-		logRestyleEvent(RestylePopoverOpen, Data1)
+		-- upvalues: config (copy), UserInputService (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy)
+		local RestylePopoverOpen = config.RestylePopoverOpen
+		local config1 = { input_type = UserInputService:GetLastInputType().Name }
+		local RestyleTimeFields = getRestyleTimeFields()
+		
+		for i, value in config1 do
+			RestyleTimeFields[i] = value
+		end
+		logEvent(RestylePopoverOpen, getCloudClientContext(), RestyleTimeFields)
 	end,
 	logRestylePopoverClosed = function(Source, Value: number)
-		-- upvalues: Data (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy), logRestyleEvent (copy)
-		local RestylePopoverClose = Data.RestylePopoverClose
-		local Data1 = { source = Source, open_duration_ms = math.floor(Value) }
-		logRestyleEvent(RestylePopoverClose, Data1)
+		-- upvalues: config (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy)
+		local RestylePopoverClose = config.RestylePopoverClose
+		local config1 = { source = Source, open_duration_ms = math.floor(Value) }
+		local RestyleTimeFields = getRestyleTimeFields()
+		
+		for i, value in config1 do
+			RestyleTimeFields[i] = value
+		end
+		logEvent(RestylePopoverClose, getCloudClientContext(), RestyleTimeFields)
 	end,
 	logRestyleToggled = function(Enabled, Toggle_count_in_session)
-		-- upvalues: Data (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy), logRestyleEvent (copy)
-		local RestyleToggle = Data.RestyleToggle
-		local Data1 = {
+		-- upvalues: config (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy)
+		local RestyleToggle = config.RestyleToggle
+		local config1 = {
 			enabled = Enabled,
 			toggle_count_in_session = Toggle_count_in_session
 		}
-		logRestyleEvent(RestyleToggle, Data1)
+		local RestyleTimeFields = getRestyleTimeFields()
+		
+		for i, value in config1 do
+			RestyleTimeFields[i] = value
+		end
+		logEvent(RestyleToggle, getCloudClientContext(), RestyleTimeFields)
 	end,
-	logRestyleSessionSummary = function(p1)
-		-- upvalues: Data (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy), logRestyleEvent (copy)
-		local RestyleSessionSummary = Data.RestyleSessionSummary
-		local Data1 = {
-			end_reason = p1.endReason,
-			filter_enabled_at_end = p1.filterEnabledAtEnd,
-			seconds_with_filter_off = math.floor(p1.secondsWithFilterOff),
-			toggle_count = p1.toggleCount,
-			popover_open_count = p1.popoverOpenCount
+	logRestyleSessionSummary = function(p2)
+		-- upvalues: config (copy), getRestyleTimeFields (copy), logEvent (copy), getCloudClientContext (copy)
+		local RestyleSessionSummary = config.RestyleSessionSummary
+		local config1 = {
+			end_reason = p2.endReason,
+			filter_enabled_at_end = p2.filterEnabledAtEnd,
+			seconds_with_filter_off = math.floor(p2.secondsWithFilterOff),
+			toggle_count = p2.toggleCount,
+			popover_open_count = p2.popoverOpenCount
 		}
-		logRestyleEvent(RestyleSessionSummary, Data1)
+		local RestyleTimeFields = getRestyleTimeFields()
+		
+		for i, value in config1 do
+			RestyleTimeFields[i] = value
+		end
+		logEvent(RestyleSessionSummary, getCloudClientContext(), RestyleTimeFields)
 	end
 }

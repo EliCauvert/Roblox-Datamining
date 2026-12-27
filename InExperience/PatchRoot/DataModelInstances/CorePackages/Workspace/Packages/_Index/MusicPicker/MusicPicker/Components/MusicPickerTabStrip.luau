@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local MusicPicker = script:FindFirstAncestor("MusicPicker")
+﻿local MusicPicker = script:FindFirstAncestor("MusicPicker")
 local Parent = MusicPicker.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -42,10 +39,10 @@ return function(Frame)
 	local UseTokensResult = UseTokensFunction()
 	local Elements = {}
 	
-	for LayoutOrder, Tab in Frame.tabs do
-		local Id = Tab.id
+	for LayoutOrder, tab in Frame.tabs do
+		local Id = tab.id
 		Elements[Id] = ReactModule.createElement(TabPill, {
-			label = Tab.label,
+			label = tab.label,
 			isActive = Frame.activeTabId == Id,
 			layoutOrder = LayoutOrder,
 			onActivated = function()

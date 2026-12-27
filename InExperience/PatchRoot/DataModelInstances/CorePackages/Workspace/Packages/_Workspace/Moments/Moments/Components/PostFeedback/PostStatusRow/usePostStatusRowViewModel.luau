@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local _ = require(script.Parent.PostStatusRowView)
 local UsePendingMomentRecordModule = require(Moments.Components.PostFeedback.usePendingMomentRecord)
 local UsePostingProgressModule = require(Moments.Components.PostFeedback.usePostingProgress)

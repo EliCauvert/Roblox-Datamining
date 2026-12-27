@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local TextService = game:GetService("TextService")
+﻿local TextService = game:GetService("TextService")
 local Parent = script.Parent.Parent.Parent
 local NormalizeFontFaceFunction = require(Parent.Parent.Foundation).Utility.normalizeFontFace
 local LoggerModule = require(Parent.Logger)
@@ -30,26 +27,26 @@ return function(Text, Size, p1, Vector, p2)
 		local IsLegacyFontModuleMatch: boolean = LegacyFontModule2 and LegacyFontModule == Enum.Font.Cartoon
 		local X = Vector.X
 		
-		if X > 0 and X < math.huge then
+		if X > 0 and X < 1e999 then
 			if IsLegacyFontModuleMatch then
 				X /= 1.01
 			end
 		else
-			X = math.huge
+			X = 1e999
 		end
-		return TextService:GetTextSize(Text, Size, LegacyFontModule, (Vector2.new(X, math.huge))), IsLegacyFontModuleMatch
+		return TextService:GetTextSize(Text, Size, LegacyFontModule, (Vector2.new(X, 1e999))), IsLegacyFontModuleMatch
 	end)
 	
 	if Success and Result then
 		local _Vector2_1 = Vector2.new(Result.X, (math.min(Result.Y, Vector.Y)))
 		
 		if Result3 then
-			local CeiledX = math.ceil(_Vector2_1.X * 1.01)
+			local Ceiled = math.ceil(_Vector2_1.X * 1.01)
 			
-			if Vector.X > 0 and Vector.X < math.huge then
-				CeiledX = math.min(CeiledX, Vector.X)
+			if Vector.X > 0 and Vector.X < 1e999 then
+				Ceiled = math.min(Ceiled, Vector.X)
 			end
-			_Vector2_1 = Vector2.new(CeiledX, _Vector2_1.Y)
+			_Vector2_1 = Vector2.new(Ceiled, _Vector2_1.Y)
 		end
 		return _Vector2_1 + _Vector2
 	elseif Success then

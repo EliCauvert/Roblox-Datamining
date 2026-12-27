@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -43,6 +40,8 @@ return function(p1)
 					UseDispatchResult(CloseCentralOverlayFunction())
 				end
 			}))
+			
+			return
 		end
 	end, {
 		p1.onCloseModal,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Components = script.Parent.Parent.Parent.Components
@@ -58,13 +55,13 @@ function MainViewDebugVisualizations.render(p1)
 	local UtilTabHeight: number = p1.state.utilTabHeight
 	local OrderedCheckboxState = {}
 	
-	for i, Name in ipairs(Names) do
-		local DebugVisualizationsTypeFilter = DebugVisualizationsTypeFilters[Name]
+	for i, name in ipairs(Names) do
+		local DebugVisualizationsTypeFilter = DebugVisualizationsTypeFilters[name]
 		
 		if DebugVisualizationsTypeFilter == nil then
 			DebugVisualizationsTypeFilter = false
 		end
-		OrderedCheckboxState[i] = { name = Name, state = DebugVisualizationsTypeFilter }
+		OrderedCheckboxState[i] = { name = name, state = DebugVisualizationsTypeFilter }
 	end
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

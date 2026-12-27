@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local TModule = require(game:GetService("CorePackages").Packages.t)
-local Module = {
+﻿local TModule = require(game:GetService("CorePackages").Packages.t)
+local TypesModule = {
 	IMessage = TModule.strictInterface({
 		id = TModule.string,
 		name = TModule.string,
@@ -19,7 +16,7 @@ local Module = {
 		Message = TModule.optional(TModule.string)
 	})
 }
-local Data = {
+local config = {
 	BubbleDuration = TModule.optional(TModule.number),
 	MaxBubbles = TModule.optional(TModule.number),
 	BackgroundColor3 = TModule.optional(TModule.Color3),
@@ -67,12 +64,12 @@ local Data = {
 	AdorneeName = TModule.optional(TModule.string),
 	Voice = TModule.optional(TModule.strictInterface({ ShowIndicator = TModule.optional(TModule.boolean) }))
 }
-local T = {}
+local t = {}
 
-for i, Entry in pairs(Data) do
-	T[i] = Entry
+for i, value in pairs(config) do
+	t[i] = value
 end
-Data.UserSpecificSettings = TModule.optional(TModule.map(TModule.string, TModule.strictInterface(T)))
-Module.IChatSettings = TModule.strictInterface(Data)
+config.UserSpecificSettings = TModule.optional(TModule.map(TModule.string, TModule.strictInterface(t)))
+TypesModule.IChatSettings = TModule.strictInterface(config)
 
-return Module
+return TypesModule

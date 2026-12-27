@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local BreakpointModule = require(Foundation.Enums.Breakpoint)
 local BreakpointConfigModule = require(Foundation.Utility.Responsive.BreakpointConfig)
 local OrientationModule = require(Foundation.Enums.Orientation)
@@ -48,7 +45,7 @@ local function variantsFactory(p1)
 				tabs = {
 					tag = "row gap-small position-top-center anchor-top-center size-full-0 auto-y margin-x-small",
 					sizeConstraint = {
-						MaxSize = Vector2.new(BreakpointConfigModule.widths[BreakpointModule.Small], math.huge)
+						MaxSize = Vector2.new(BreakpointConfigModule.widths[BreakpointModule.Small], 1e999)
 					}
 				},
 				tabContent = {

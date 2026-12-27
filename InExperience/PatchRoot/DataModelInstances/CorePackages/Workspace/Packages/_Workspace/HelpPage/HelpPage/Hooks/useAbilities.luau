@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local StarterPlayer = game:GetService("StarterPlayer")
 local UserPlayerScriptsCCLIntegrationDEngineFeature = game:GetEngineFeature("UserPlayerScriptsCCLIntegrationD")
 local Parent = script.Parent.Parent
@@ -9,21 +6,19 @@ local ReactModule = require(Parent.Parent.React)
 local BindingConfigsModule = require(Parent.Configs.BindingConfigs)
 local _ = require(Parent.Configs.ConfigTypes)
 local ConstantsModule = require(Parent.Constants)
-local function getStaticCharacterMovementControlCount(): number
+local v1 = (function(): number
 	-- upvalues: BindingConfigsModule (copy)
 	local Count = 0
 	
-	for _, Control in BindingConfigsModule.Controls do
-		if Control.keyboardInput ~= nil and Control.keyboardInput.group.id == BindingConfigsModule.ControlGroups.CharacterMovement.id then
+	for _, control in BindingConfigsModule.Controls do
+		if control.keyboardInput ~= nil and control.keyboardInput.group.id == BindingConfigsModule.ControlGroups.CharacterMovement.id then
 			Count += 1
 		end
 	end
 	return Count
-end
+end)()
 
-local v1 = getStaticCharacterMovementControlCount()
-
-local function getAbilityLayoutOrder(Text: string) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string)
 	-- upvalues: v1 (copy)
 	if string.match(Text, "^AbilityAction%d+$") == nil then
 		return nil
@@ -70,23 +65,30 @@ local function getKeyboardCombo(Input)
 	return if #List == 0 then nil else List
 end
 
-local function getAssetAttribute(Player, AttributeName) --[[ Line: 95 | Recovered 1 call inlined by the compiler ]]
-	local Attribute = Player:GetAttribute(AttributeName)
+local _ = function(Object, AttributeName)
+	local Attribute = Object:GetAttribute(AttributeName)
 	
 	return if type(Attribute) == "string" and Attribute ~= "" then Attribute else nil
 end
 
-local function readAction(Player)
-	-- upvalues: v1 (copy), ConstantsModule (copy), getKeyboardCombo (copy), BindingConfigsModule (copy), getAbilityLayoutOrder (copy), getAssetAttribute (copy)
-	local Name: string = Player.Name
-	local AbilityLayoutOrder = getAbilityLayoutOrder(Name)
-	if AbilityLayoutOrder == nil then
+local function readAction(Object)
+	-- upvalues: v1 (copy), ConstantsModule (copy), getKeyboardCombo (copy), BindingConfigsModule (copy)
+	local Name: string = Object.Name
+	local LayoutOrder = nil
+	
+	if string.match(Name, "^AbilityAction%d+$") == nil then
+		LayoutOrder = nil
+	else
+		local Number: number? = tonumber((string.sub(Name, 14)))
+		LayoutOrder = if Number == nil then nil else v1 + Number
+	end
+	if LayoutOrder == nil then
 		return nil
 	end
 	local Input = {}
 	local Input1 = {}
 	
-	for _, InputBinding in Player:GetChildren() do
+	for _, InputBinding in Object:GetChildren() do
 		if InputBinding:IsA("InputBinding") then
 			local KeyCode = InputBinding.KeyCode
 			
@@ -103,23 +105,24 @@ local function readAction(Player)
 			end
 		end
 	end
-	local Data = {
-		label = Player.DisplayName,
-		disabled = not Player.Enabled,
-		actionAssetId = getAssetAttribute(Player, "ButtonPressedAssetId")
+	local ButtonPressedAssetIdAttribute = Object:GetAttribute("ButtonPressedAssetId")
+	local config = {
+		label = Object.DisplayName,
+		disabled = not Object.Enabled,
+		actionAssetId = if type(ButtonPressedAssetIdAttribute) == "string" and ButtonPressedAssetIdAttribute ~= "" then ButtonPressedAssetIdAttribute else nil
 	}
 	
 	if #Input > 0 then
-		Data.keyboardInput = {
+		config.keyboardInput = {
 			input = Input,
 			group = BindingConfigsModule.ControlGroups.CharacterMovement,
-			layoutOrder = AbilityLayoutOrder
+			layoutOrder = LayoutOrder
 		}
 	end
 	if #Input1 > 0 then
-		Data.gamepadInput = { input = Input1 }
+		config.gamepadInput = { input = Input1 }
 	end
-	return Data
+	return config
 end
 
 local function readAbilities(p1)
@@ -129,21 +132,21 @@ local function readAbilities(p1)
 	if CharacterContext == nil or not CharacterContext.Enabled then
 		return nil
 	end
-	local T = {}
+	local t = {}
 	
 	for _, InputAction in CharacterContext:GetChildren() do
 		if InputAction:IsA("InputAction") then
 			local Action = readAction(InputAction)
 			
 			if Action ~= nil then
-				T[InputAction.Name] = Action
+				t[InputAction.Name] = Action
 			end
 		end
 	end
-	return T
+	return t
 end
 
-local function disconnectAll(Tbl) --[[ Line: 176 | Recovered 10 calls inlined by the compiler ]]
+local _ = function(Tbl)
 	for _, Connection in Tbl do
 		Connection:Disconnect()
 	end
@@ -151,31 +154,34 @@ local function disconnectAll(Tbl) --[[ Line: 176 | Recovered 10 calls inlined by
 end
 
 return function(p2)
-	-- upvalues: Players (copy), ReactModule (copy), readAbilities (copy), UserPlayerScriptsCCLIntegrationDEngineFeature (copy), getCharacterContext (copy), StarterPlayer (copy), disconnectAll (copy)
-	local p3 = p2 or Players.LocalPlayer
-	local UseStateResult, UseStateResult2 = ReactModule.useState((readAbilities(p3)))
+	-- upvalues: Players (copy), ReactModule (copy), readAbilities (copy), UserPlayerScriptsCCLIntegrationDEngineFeature (copy), getCharacterContext (copy), StarterPlayer (copy)
+	local P6 = p2 or Players.LocalPlayer
+	local UseStateResult, UseStateResult2 = ReactModule.useState((readAbilities(P6)))
 	ReactModule.useEffect(function()
-		-- upvalues: UserPlayerScriptsCCLIntegrationDEngineFeature (upval), p3 (copy), UseStateResult2 (copy), readAbilities (upval), getCharacterContext (upval), StarterPlayer (upval), disconnectAll (upval)
-		if not UserPlayerScriptsCCLIntegrationDEngineFeature and p3 == nil then return end
+		-- upvalues: UserPlayerScriptsCCLIntegrationDEngineFeature (upval), P6 (copy), UseStateResult2 (copy), readAbilities (upval), getCharacterContext (upval), StarterPlayer (upval)
+		if not UserPlayerScriptsCCLIntegrationDEngineFeature and P6 == nil then return end
 		local List = {}
 		local List1 = {}
 		local List2 = {}
 		local List3 = {}
 		local List4 = {}
 		
-		local function refresh() --[[ Line: 198 | Recovered 13 calls inlined by the compiler ]]
-			-- upvalues: UseStateResult2 (upval), readAbilities (upval), p3 (upval)
-			UseStateResult2((readAbilities(p3)))
+		local function refresh()
+			-- upvalues: UseStateResult2 (upval), readAbilities (upval), P6 (upval)
+			UseStateResult2((readAbilities(P6)))
 		end
 		
 		local v2 = nil
 		local _ = nil
 		local _ = nil
 		
-		local function v48()
-			-- upvalues: List4 (copy), getCharacterContext (upval), p3 (upval), refresh (copy), v48 (ref), UseStateResult2 (upval), readAbilities (upval), disconnectAll (upval)
-			disconnectAll(List4)
-			local CharacterContext = getCharacterContext(p3)
+		local function v50()
+			-- upvalues: List4 (copy), getCharacterContext (upval), P6 (upval), refresh (copy), v50 (ref), UseStateResult2 (upval), readAbilities (upval)
+			for _, Connection in List4 do
+				Connection:Disconnect()
+			end
+			table.clear(List4)
+			local CharacterContext = getCharacterContext(P6)
 			
 			if CharacterContext == nil then return end
 			for _, InputAction in CharacterContext:GetChildren() do
@@ -183,14 +189,14 @@ return function(p2)
 					table.insert(List4, InputAction.Changed:Connect(refresh))
 					table.insert(List4, InputAction:GetAttributeChangedSignal("ButtonPressedAssetId"):Connect(refresh))
 					table.insert(List4, InputAction.ChildAdded:Connect(function()
-						-- upvalues: v48 (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (upval)
-						v48()
-						refresh()
+						-- upvalues: v50 (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
+						v50()
+						UseStateResult2((readAbilities(P6)))
 					end))
 					table.insert(List4, InputAction.ChildRemoved:Connect(function()
-						-- upvalues: v48 (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (upval)
-						v48()
-						refresh()
+						-- upvalues: v50 (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
+						v50()
+						UseStateResult2((readAbilities(P6)))
 					end))
 					
 					for _, InputBinding in InputAction:GetChildren() do
@@ -202,111 +208,148 @@ return function(p2)
 			end
 		end
 		
-		local function v49()
-			-- upvalues: List2 (copy), List3 (copy), List4 (copy), UserPlayerScriptsCCLIntegrationDEngineFeature (upval), StarterPlayer (upval), p3 (upval), v49 (ref), UseStateResult2 (upval), readAbilities (upval), getCharacterContext (upval), refresh (copy), v48 (ref), disconnectAll (upval)
-			disconnectAll(List2)
-			disconnectAll(List3)
-			disconnectAll(List4)
-			local PlayerModule = if UserPlayerScriptsCCLIntegrationDEngineFeature then StarterPlayer:FindFirstChild("PlayerModule") else p3
+		local function v51()
+			-- upvalues: List2 (copy), List3 (copy), List4 (copy), UserPlayerScriptsCCLIntegrationDEngineFeature (upval), StarterPlayer (upval), P6 (upval), v51 (ref), UseStateResult2 (upval), readAbilities (upval), getCharacterContext (upval), refresh (copy), v50 (ref)
+			for _, Connection in List2 do
+				Connection:Disconnect()
+			end
+			table.clear(List2)
+			
+			for _, Connection1 in List3 do
+				Connection1:Disconnect()
+			end
+			table.clear(List3)
+			
+			for _, Connection2 in List4 do
+				Connection2:Disconnect()
+			end
+			table.clear(List4)
+			local PlayerModule = if UserPlayerScriptsCCLIntegrationDEngineFeature then StarterPlayer:FindFirstChild("PlayerModule") else P6
 			local InputContexts = if PlayerModule then PlayerModule:FindFirstChild("InputContexts") else nil
 			
 			if InputContexts == nil then return end
 			table.insert(List2, InputContexts.ChildAdded:Connect(function()
-				-- upvalues: v49 (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (upval)
-				v49()
-				refresh()
+				-- upvalues: v51 (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
+				v51()
+				UseStateResult2((readAbilities(P6)))
 			end))
 			table.insert(List2, InputContexts.ChildRemoved:Connect(function()
-				-- upvalues: v49 (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (upval)
-				v49()
-				refresh()
+				-- upvalues: v51 (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
+				v51()
+				UseStateResult2((readAbilities(P6)))
 			end))
-			local CharacterContext = getCharacterContext(p3)
+			local CharacterContext = getCharacterContext(P6)
 			
 			if CharacterContext ~= nil then
 				table.insert(List3, CharacterContext.Changed:Connect(refresh))
 				table.insert(List3, CharacterContext.ChildAdded:Connect(function()
-					-- upvalues: v48 (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (upval)
-					v48()
-					refresh()
+					-- upvalues: v50 (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
+					v50()
+					UseStateResult2((readAbilities(P6)))
 				end))
 				table.insert(List3, CharacterContext.ChildRemoved:Connect(function()
-					-- upvalues: v48 (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (upval)
-					v48()
-					refresh()
+					-- upvalues: v50 (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
+					v50()
+					UseStateResult2((readAbilities(P6)))
 				end))
-				v48()
+				v50()
+				
+				return
 			end
 		end
 		
 		v2 = function()
-			-- upvalues: List1 (copy), v49 (ref), StarterPlayer (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (copy), disconnectAll (upval)
-			disconnectAll(List1)
-			v49()
+			-- upvalues: List1 (copy), v51 (ref), StarterPlayer (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
+			for _, Connection in List1 do
+				Connection:Disconnect()
+			end
+			table.clear(List1)
+			v51()
 			local PlayerModule = StarterPlayer:FindFirstChild("PlayerModule")
 			
 			if PlayerModule ~= nil then
 				table.insert(List1, PlayerModule.ChildAdded:Connect(function(Child)
-					-- upvalues: v49 (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (upval)
+					-- upvalues: v51 (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
 					if Child.Name == "InputContexts" then
-						v49()
-						refresh()
+						v51()
+						UseStateResult2((readAbilities(P6)))
 					end
 				end))
 				table.insert(List1, PlayerModule.ChildRemoved:Connect(function(Child)
-					-- upvalues: v49 (upval), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (upval)
+					-- upvalues: v51 (upval), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
 					if Child.Name == "InputContexts" then
-						v49()
-						refresh()
+						v51()
+						UseStateResult2((readAbilities(P6)))
 					end
 				end))
+				
+				return
 			end
 		end
 		
 		if UserPlayerScriptsCCLIntegrationDEngineFeature then
 			table.insert(List, StarterPlayer.ChildAdded:Connect(function(Child)
-				-- upvalues: v2 (ref), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (copy)
+				-- upvalues: v2 (ref), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
 				if Child.Name == "PlayerModule" then
 					v2()
-					refresh()
+					UseStateResult2((readAbilities(P6)))
 				end
 			end))
 			table.insert(List, StarterPlayer.ChildRemoved:Connect(function(Child)
-				-- upvalues: v2 (ref), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (copy)
+				-- upvalues: v2 (ref), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
 				if Child.Name == "PlayerModule" then
 					v2()
-					refresh()
+					UseStateResult2((readAbilities(P6)))
 				end
 			end))
 			v2()
-		elseif p3 ~= nil then
-			table.insert(List, p3.ChildAdded:Connect(function(Child)
-				-- upvalues: v49 (ref), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (copy)
+		elseif P6 ~= nil then
+			table.insert(List, P6.ChildAdded:Connect(function(Child)
+				-- upvalues: v51 (ref), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
 				if Child.Name == "InputContexts" then
-					v49()
-					refresh()
+					v51()
+					UseStateResult2((readAbilities(P6)))
 				end
 			end))
-			table.insert(List, p3.ChildRemoved:Connect(function(Child)
-				-- upvalues: v49 (ref), UseStateResult2 (upval), readAbilities (upval), p3 (upval), refresh (copy)
+			table.insert(List, P6.ChildRemoved:Connect(function(Child)
+				-- upvalues: v51 (ref), UseStateResult2 (upval), readAbilities (upval), P6 (upval)
 				if Child.Name == "InputContexts" then
-					v49()
-					refresh()
+					v51()
+					UseStateResult2((readAbilities(P6)))
 				end
 			end))
-			v49()
+			v51()
 		end
-		refresh()
+		UseStateResult2((readAbilities(P6)))
 		
 		return function()
-			-- upvalues: List (copy), List1 (copy), List2 (copy), List3 (copy), List4 (copy), disconnectAll (upval)
-			disconnectAll(List)
-			disconnectAll(List1)
-			disconnectAll(List2)
-			disconnectAll(List3)
-			disconnectAll(List4)
+			-- upvalues: List (copy), List1 (copy), List2 (copy), List3 (copy), List4 (copy)
+			for _, Connection in List do
+				Connection:Disconnect()
+			end
+			table.clear(List)
+			
+			for _, Connection1 in List1 do
+				Connection1:Disconnect()
+			end
+			table.clear(List1)
+			
+			for _, Connection2 in List2 do
+				Connection2:Disconnect()
+			end
+			table.clear(List2)
+			
+			for _, Connection3 in List3 do
+				Connection3:Disconnect()
+			end
+			table.clear(List3)
+			
+			for _, Connection4 in List4 do
+				Connection4:Disconnect()
+			end
+			table.clear(List4)
 		end
-	end, { p3 })
+	end, { P6 })
 	
 	return UseStateResult
 end

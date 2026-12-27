@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local RoactNavigationModule = require(AppChat.Parent.RoactNavigation)
 local ConversationChannelsModule = require(AppChat.Models.ConversationChannels)
 local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
@@ -10,7 +7,7 @@ local EnumScreensModule = require(AppChat.EnumScreens)
 local ConversationRoduxSeedModule = require(AppChat.Utils.ConversationRoduxSeed)
 local IsFriendsPlaceholderConversationIdFunction = ConversationRoduxSeedModule.isFriendsPlaceholderConversationId
 local NormalizeStoreConversationForRoduxFunction = ConversationRoduxSeedModule.normalizeStoreConversationForRodux
-local Module = {
+local RootedChatDetailsNavigationModule = {
 	navigateToRootedChatDetails = function(ConversationId, RootedNavigationRequestId)
 		-- upvalues: RoactNavigationModule (copy), EnumScreensModule (copy)
 		return RoactNavigationModule.Actions.navigate({
@@ -33,8 +30,8 @@ local Module = {
 	end
 }
 
-function Module.tryNavigateToRootedChatDetails(p1, p2): boolean
-	-- upvalues: GetConversationStoreModule (copy), ReceivedConversationModule (copy), NormalizeStoreConversationForRoduxFunction (copy), IsFriendsPlaceholderConversationIdFunction (copy), ConversationChannelsModule (copy), Module (copy)
+function RootedChatDetailsNavigationModule.tryNavigateToRootedChatDetails(p1, p2): boolean
+	-- upvalues: GetConversationStoreModule (copy), ReceivedConversationModule (copy), NormalizeStoreConversationForRoduxFunction (copy), IsFriendsPlaceholderConversationIdFunction (copy), ConversationChannelsModule (copy), RootedChatDetailsNavigationModule (copy)
 	local ConversationId = p2 and p2.conversationId
 	
 	if not ConversationId or p2.rooted ~= true then
@@ -48,9 +45,9 @@ function Module.tryNavigateToRootedChatDetails(p1, p2): boolean
 	if Conversation == nil and not IsFriendsPlaceholderConversationIdFunction(ConversationId) or Conversation ~= nil and Conversation.source ~= ConversationChannelsModule.Source.Friends then
 		p1.fetchLatestConversationDetails(ConversationId)
 	end
-	p1.callback(Module.navigateToRootedChatDetails(ConversationId, p2.rootedNavigationRequestId))
+	p1.callback(RootedChatDetailsNavigationModule.navigateToRootedChatDetails(ConversationId, p2.rootedNavigationRequestId))
 	
 	return true
 end
 
-return Module
+return RootedChatDetailsNavigationModule

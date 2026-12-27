@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 39.2ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact08
 local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local AutoScrollModule = require(ViewRecycler.Core.ViewportBehavior.AutoScroll)
@@ -210,7 +207,7 @@ return function(p1)
 	local StartResult = nil
 	local v3 = nil
 	local Callback3: ((any) -> any)? = nil
-	local Callback4: (() -> any)? = nil
+	local Callback6: (() -> any)? = nil
 	local Callback7: (() -> ())? = nil
 	
 	if FFlagViewRecyclerReact084 then
@@ -234,7 +231,7 @@ return function(p1)
 			return nil
 		end
 		
-		Callback4 = function()
+		Callback6 = function()
 			-- upvalues: v3 (ref), Callback3 (ref), ViewportModuleResult (copy), ScrollAlignmentModule (upval)
 			local v4 = v3
 			
@@ -244,10 +241,8 @@ return function(p1)
 				local CallbackResult = Callback3(v4)
 				
 				return if CallbackResult == nil then nil else ViewportModuleResult.offsetForItem(CallbackResult, v4.alignment)
-			elseif v4.kind == "edge" then
-				return if v4.edge == ScrollAlignmentModule.Start then 0 else ViewportModuleResult.clamp(ViewportModuleResult.getContentLength() - ViewportModuleResult.getLength())
 			else
-				return ViewportModuleResult.clamp(v4.offset)
+				return if v4.kind == "edge" then if v4.edge == ScrollAlignmentModule.Start then 0 else ViewportModuleResult.clamp(ViewportModuleResult.getContentLength() - ViewportModuleResult.getLength()) else ViewportModuleResult.clamp(v4.offset)
 			end
 		end
 		
@@ -260,7 +255,7 @@ return function(p1)
 			end
 		end
 	end
-	local function addDiagnostic(p2, p3) --[[ Line: 453 | Recovered 6 calls inlined by the compiler ]]
+	local function _(p2, p3)
 		if table.isfrozen(p2.diagnostics) then
 			p2.diagnostics = {}
 		end
@@ -268,7 +263,7 @@ return function(p1)
 	end
 	
 	local function applyCorrection(p2, PreserveResult)
-		-- upvalues: ViewportModuleResult (copy), p1 (copy), DiagnosticsModule (upval), addDiagnostic (copy)
+		-- upvalues: ViewportModuleResult (copy), p1 (copy), DiagnosticsModule (upval)
 		if PreserveResult == nil then return end
 		local ScrollOffset = ViewportModuleResult.getScrollOffset()
 		ViewportModuleResult.setScrollOffset(ScrollOffset + PreserveResult.delta)
@@ -278,57 +273,62 @@ return function(p1)
 		p2.scrollPositionFollowsCorrection = true
 		
 		if p1.diagnostics ~= nil then
-			local Data = {
+			local config = {
 				kind = DiagnosticsModule.EventKind.ScrollCorrection,
 				source = PreserveResult.source,
 				delta = ScrollOffsetDelta
 			}
-			addDiagnostic(p2, Data)
+			
+			if table.isfrozen(p2.diagnostics) then
+				p2.diagnostics = {}
+			end
+			table.insert(p2.diagnostics, config)
 		end
 	end
 	
-	local function moveScrollPosition(p2) --[[ Line: 479 | Recovered 11 calls inlined by the compiler ]]
+	local _ = function(p2)
 		p2.scrollPositionChanged = true
 		p2.scrollPositionFollowsCorrection = false
 	end
 	
 	local moveTo = nil
-	local Callback5: ((any, any) -> ())? = nil
+	local Callback4: ((any, any) -> ())? = nil
 	
 	if FFlagViewRecyclerReact084 then
 		moveTo = function(p2, ContentLengthDelta)
-			-- upvalues: ViewportModuleResult (copy), ScrollAnchorModuleResult (copy), moveScrollPosition (copy)
+			-- upvalues: ViewportModuleResult (copy), ScrollAnchorModuleResult (copy)
 			local ScrollOffset = ViewportModuleResult.getScrollOffset()
 			local ScrollToResult = ViewportModuleResult.scrollTo(ContentLengthDelta)
 			ScrollAnchorModuleResult.setViewport(ScrollToResult)
 			
 			if ScrollToResult ~= ScrollOffset then
-				moveScrollPosition(p2)
+				p2.scrollPositionChanged = true
+				p2.scrollPositionFollowsCorrection = false
 			end
 		end
 	else
 		moveTo = nil
-		Callback5 = nil
+		Callback4 = nil
 		
 		if FFlagViewRecyclerReact08 then
 			moveTo = function(p2, p3)
-				-- upvalues: ViewportModuleResult (copy), ScrollAnchorModuleResult (copy), moveScrollPosition (copy)
+				-- upvalues: ViewportModuleResult (copy), ScrollAnchorModuleResult (copy)
 				local ScrollOffset = ViewportModuleResult.getScrollOffset()
 				local ScrollToResult = ViewportModuleResult.scrollTo(p3)
 				ScrollAnchorModuleResult.setViewport(ScrollToResult)
 				
 				if ScrollToResult ~= ScrollOffset then
-					moveScrollPosition(p2)
+					p2.scrollPositionChanged = true
+					p2.scrollPositionFollowsCorrection = false
 				end
 			end
 		else
-			Callback5 = function(p2, ContentLengthChangedResult)
-				-- upvalues: ScrollAnchorModuleResult (copy), ViewportModuleResult (copy), moveScrollPosition (copy)
+			Callback4 = function(p2, ContentLengthChangedResult)
+				-- upvalues: ScrollAnchorModuleResult (copy), ViewportModuleResult (copy)
 				if ContentLengthChangedResult == nil or not ScrollAnchorModuleResult.allowsPolicyOffset() then return end
-				local ScrollOffset = ViewportModuleResult.getScrollOffset()
-				
-				if ViewportModuleResult.scrollTo(ContentLengthChangedResult) ~= ScrollOffset then
-					moveScrollPosition(p2)
+				if ViewportModuleResult.scrollTo(ContentLengthChangedResult) ~= ViewportModuleResult.getScrollOffset() then
+					p2.scrollPositionChanged = true
+					p2.scrollPositionFollowsCorrection = false
 				end
 			end
 		end
@@ -351,7 +351,7 @@ return function(p1)
 		return ResolveItemEstimatesFunction ~= nil and ResolveItemEstimatesFunction(DataSource.getItem)
 	end else nil
 	
-	local function resetLayout(Keys) --[[ Line: 539 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function(Keys)
 		-- upvalues: Layout (ref), DataSourceChangeTypeModule (upval), FFlagViewRecyclerReact084 (upval), ResolveItemEstimates (ref), ViewportModuleResult (copy)
 		Layout.applyDataSourceChange({ type = DataSourceChangeTypeModule.Reset, keys = Keys })
 		
@@ -363,7 +363,7 @@ return function(p1)
 	
 	local v4 = nil
 	
-	local function unsubscribe() --[[ Line: 550 | Recovered 4 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: SubscribeResult (ref)
 		if SubscribeResult ~= nil then
 			SubscribeResult()
@@ -371,49 +371,49 @@ return function(p1)
 		end
 	end
 	
-	local T = {}
+	local t = {}
 	
 	local function beginTransaction()
-		-- upvalues: T (copy), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), ViewportModuleResult (copy), Frozen (upval)
+		-- upvalues: t (copy), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), ViewportModuleResult (copy), Frozen (upval)
 		if FFlagViewRecyclerReact084 then
-			T.settlesScroll = true
+			t.settlesScroll = true
 		elseif FFlagViewRecyclerReact08 then
-			T.settlesScroll = true
+			t.settlesScroll = true
 		else
-			T.policyEligible = true
+			t.policyEligible = true
 		end
-		T.dataChange = nil
+		t.dataChange = nil
 		
 		if not FFlagViewRecyclerReact084 and not FFlagViewRecyclerReact08 then
-			T.before = nil
+			t.before = nil
 		end
-		T.replaced = false
-		T.viewportChanged = false
-		T.scrollMoved = false
+		t.replaced = false
+		t.viewportChanged = false
+		t.scrollMoved = false
 		
 		if FFlagViewRecyclerReact084 then
-			T.keptDistanceFromEnd = nil
+			t.keptDistanceFromEnd = nil
 		elseif FFlagViewRecyclerReact08 then
-			T.keptDistanceFromEnd = nil
+			t.keptDistanceFromEnd = nil
 		end
-		T.contentLengthBefore = ViewportModuleResult.getContentLength()
-		T.scrollCorrection = 0
-		T.scrollPositionChanged = false
-		T.scrollPositionFollowsCorrection = false
+		t.contentLengthBefore = ViewportModuleResult.getContentLength()
+		t.scrollCorrection = 0
+		t.scrollPositionChanged = false
+		t.scrollPositionFollowsCorrection = false
 		
 		if FFlagViewRecyclerReact084 then
-			T.animatedScrollTarget = nil
+			t.animatedScrollTarget = nil
 		end
-		T.contentLengthChanged = false
-		T.startReached = false
-		T.endReached = false
-		T.entered = Frozen
-		T.updated = Frozen
-		T.departed = Frozen
-		T.dataPrefetchRequests = Frozen
-		T.diagnostics = Frozen
+		t.contentLengthChanged = false
+		t.startReached = false
+		t.endReached = false
+		t.entered = Frozen
+		t.updated = Frozen
+		t.departed = Frozen
+		t.dataPrefetchRequests = Frozen
+		t.diagnostics = Frozen
 		
-		return T
+		return t
 	end
 	
 	local function checkEdges(p2, HasStructuralChange)
@@ -436,12 +436,12 @@ return function(p1)
 	local moveSettled = nil
 	local settleScroll = nil
 	local policyContext = nil
-	local Callback6: ((any) -> ())? = nil
+	local Callback5: ((any) -> ())? = nil
 	
 	if FFlagViewRecyclerReact084 then
 		moveSettled = function(p2)
-			-- upvalues: moveTo (ref), T (copy)
-			moveTo(T, p2)
+			-- upvalues: moveTo (ref), t (copy)
+			moveTo(t, p2)
 		end
 		
 		settleScroll = function(p2)
@@ -455,12 +455,12 @@ return function(p1)
 		moveSettled = nil
 		settleScroll = nil
 		policyContext = nil
-		Callback6 = nil
+		Callback5 = nil
 		
 		if FFlagViewRecyclerReact08 then
 			moveSettled = function(p2)
-				-- upvalues: moveTo (ref), T (copy)
-				moveTo(T, p2)
+				-- upvalues: moveTo (ref), t (copy)
+				moveTo(t, p2)
 			end
 			
 			settleScroll = function(p2)
@@ -480,26 +480,26 @@ return function(p1)
 				}
 			end
 			
-			Callback6 = function(p2)
-				-- upvalues: ViewportModuleResult (copy), Callback5 (ref), v1 (ref), policyContext (ref), checkEdges (copy), PaginationEdgesModule (upval)
+			Callback5 = function(p2)
+				-- upvalues: ViewportModuleResult (copy), Callback4 (ref), v1 (ref), policyContext (ref), checkEdges (copy), PaginationEdgesModule (upval)
 				if ViewportModuleResult.getContentLength() ~= p2.contentLengthBefore then
 					p2.contentLengthChanged = true
-					Callback5(p2, v1.contentLengthChanged(ViewportModuleResult.scrollState()))
+					Callback4(p2, v1.contentLengthChanged(ViewportModuleResult.scrollState()))
 				end
 				local DataChange = p2.dataChange
 				
 				if DataChange ~= nil then
-					Callback5(p2, v1.dataChanged(policyContext(), p2.before))
+					Callback4(p2, v1.dataChanged(policyContext(), p2.before))
 					checkEdges(p2, PaginationEdgesModule.hasStructuralChange(DataChange))
 					
 					return
 				end
 				if p2.replaced then
-					Callback5(p2, v1.dataReplaced(policyContext()))
+					Callback4(p2, v1.dataReplaced(policyContext()))
 					v1.observe(ViewportModuleResult.scrollState())
 				end
 				if p2.viewportChanged then
-					Callback5(p2, v1.viewportChanged(policyContext()))
+					Callback4(p2, v1.viewportChanged(policyContext()))
 					v1.observe(ViewportModuleResult.scrollState())
 				elseif p2.scrollMoved then
 					v1.observe(ViewportModuleResult.scrollState())
@@ -510,11 +510,11 @@ return function(p1)
 			end
 		end
 	end
-	local T1 = {}
-	local T2 = {}
+	local t1 = {}
+	local t2 = {}
 	
 	local function settle(p2)
-		-- upvalues: ViewportModuleResult (copy), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), settleScroll (ref), Callback6 (ref), p1 (copy), DiagnosticsModule (upval), Flag1 (ref), ActiveMutation (ref), T1 (copy), DataSource (ref), Layout (ref), HasIsItemStickyHeader (ref), PinnedItemPlannerModule (copy), ListRowsModuleResult (copy), T2 (copy), DataPrefetch (ref), DataPrefetchControllerModuleResult (copy), addDiagnostic (copy)
+		-- upvalues: ViewportModuleResult (copy), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), settleScroll (ref), Callback5 (ref), p1 (copy), DiagnosticsModule (upval), Flag1 (ref), ActiveMutation (ref), t1 (copy), DataSource (ref), Layout (ref), HasIsItemStickyHeader (ref), PinnedItemPlannerModule (copy), ListRowsModuleResult (copy), t2 (copy), DataPrefetch (ref), DataPrefetchControllerModuleResult (copy)
 		ViewportModuleResult.refresh()
 		
 		if if FFlagViewRecyclerReact084 then p2.settlesScroll elseif FFlagViewRecyclerReact08 then p2.settlesScroll else p2.policyEligible then
@@ -523,7 +523,7 @@ return function(p1)
 			elseif FFlagViewRecyclerReact08 then
 				settleScroll(p2)
 			else
-				Callback6(p2)
+				Callback5(p2)
 			end
 		end
 		local UpdateRangesResult, UpdateRangesResult2 = ViewportModuleResult.updateRanges()
@@ -531,46 +531,54 @@ return function(p1)
 		if p1.diagnostics ~= nil then
 			if UpdateRangesResult then
 				local VisibleRange = ViewportModuleResult.getVisibleRange()
-				local Data = {
+				local config = {
 					kind = DiagnosticsModule.EventKind.RangeChanged,
 					rangeKind = DiagnosticsModule.RangeKind.Visible,
 					firstIndex = VisibleRange.firstIndex,
 					lastIndex = VisibleRange.lastIndex
 				}
-				addDiagnostic(p2, Data)
+				
+				if table.isfrozen(p2.diagnostics) then
+					p2.diagnostics = {}
+				end
+				table.insert(p2.diagnostics, config)
 			end
 			if UpdateRangesResult2 then
 				local MountedRange = ViewportModuleResult.getMountedRange()
-				local Data = {
+				local config = {
 					kind = DiagnosticsModule.EventKind.RangeChanged,
 					rangeKind = DiagnosticsModule.RangeKind.Rendered,
 					firstIndex = MountedRange.firstIndex,
 					lastIndex = MountedRange.lastIndex
 				}
-				addDiagnostic(p2, Data)
+				
+				if table.isfrozen(p2.diagnostics) then
+					p2.diagnostics = {}
+				end
+				table.insert(p2.diagnostics, config)
 			end
 		end
 		if Flag1 then return end
 		if ActiveMutation then
 			local ScrollOffset = ViewportModuleResult.getScrollOffset()
 			local ContentStartOffset = ViewportModuleResult.getContentStartOffset()
-			T1.dataSource = DataSource
-			T1.layout = Layout
-			T1.mountedRange = ViewportModuleResult.getMountedRange()
+			t1.dataSource = DataSource
+			t1.layout = Layout
+			t1.mountedRange = ViewportModuleResult.getMountedRange()
 			
 			if FFlagViewRecyclerReact084 then
-				T1.visibleRange = ViewportModuleResult.getVisibleRange()
+				t1.visibleRange = ViewportModuleResult.getVisibleRange()
 			end
-			T1.scrollOffset = ScrollOffset
-			T1.contentStartOffset = ContentStartOffset
-			T1.plan = if HasIsItemStickyHeader then PinnedItemPlannerModule.update({
+			t1.scrollOffset = ScrollOffset
+			t1.contentStartOffset = ContentStartOffset
+			t1.plan = if HasIsItemStickyHeader then PinnedItemPlannerModule.update({
 				itemSequence = DataSource,
 				layout = Layout,
 				scrollOffset = ScrollOffset,
 				viewportLength = ViewportModuleResult.getLength(),
 				contentStartOffset = ContentStartOffset
 			}) else nil
-			local ApplyResult, ApplyResult2 = ListRowsModuleResult.apply(T1)
+			local ApplyResult, ApplyResult2 = ListRowsModuleResult.apply(t1)
 			
 			if ApplyResult ~= nil then
 				p2.entered = ApplyResult.entered
@@ -578,39 +586,42 @@ return function(p1)
 				p2.departed = ApplyResult.departed
 			end
 			if ApplyResult2 ~= nil then
-				addDiagnostic(p2, ApplyResult2)
+				if table.isfrozen(p2.diagnostics) then
+					p2.diagnostics = {}
+				end
+				table.insert(p2.diagnostics, ApplyResult2)
 			end
 		elseif ListRowsModuleResult.isApplied() then
 			p2.departed = ListRowsModuleResult.release()
 		end
-		T2.itemSequence = DataSource
-		T2.mountedRange = ViewportModuleResult.getMountedRange()
-		T2.options = DataPrefetch
-		p2.dataPrefetchRequests = DataPrefetchControllerModuleResult.reconcile(T2)
+		t2.itemSequence = DataSource
+		t2.mountedRange = ViewportModuleResult.getMountedRange()
+		t2.options = DataPrefetch
+		p2.dataPrefetchRequests = DataPrefetchControllerModuleResult.reconcile(t2)
 	end
 	
 	local v5 = nil
 	
-	local function frozen(Tbl) --[[ Line: 781 | Recovered 4 calls inlined by the compiler ]]
+	local _ = function(Tbl)
 		return if table.isfrozen(Tbl) then Tbl else table.freeze(Tbl)
 	end
 	
 	local function makeRecord(p2)
-		-- upvalues: v2 (ref), ListRowsModuleResult (copy), ViewportModuleResult (copy), Layout (ref), ScrollAnchorModuleResult (copy), FFlagViewRecyclerReact084 (upval), frozen (copy)
+		-- upvalues: v2 (ref), ListRowsModuleResult (copy), ViewportModuleResult (copy), Layout (ref), ScrollAnchorModuleResult (copy), FFlagViewRecyclerReact084 (upval)
 		local v6 = v2
 		local Entered = p2.entered
-		local FrozenResult = frozen(Entered)
+		local Entered1 = if table.isfrozen(Entered) then Entered else table.freeze(Entered)
 		local Updated = p2.updated
-		local FrozenResult1 = frozen(Updated)
+		local Updated1 = if table.isfrozen(Updated) then Updated else table.freeze(Updated)
 		local Departed = p2.departed
-		local FrozenResult2 = frozen(Departed)
+		local Departed1 = if table.isfrozen(Departed) then Departed else table.freeze(Departed)
 		local Diagnostics = p2.diagnostics
 		
 		return (table.freeze({
 			mountedViews = ListRowsModuleResult.getMountedViews(),
-			entered = FrozenResult,
-			updated = FrozenResult1,
-			departed = FrozenResult2,
+			entered = Entered1,
+			updated = Updated1,
+			departed = Departed1,
 			visibleRange = ViewportModuleResult.getVisibleRange(),
 			mountedRange = ViewportModuleResult.getMountedRange(),
 			scrollState = ViewportModuleResult.scrollState(if v6 == nil then nil else v6.scrollState),
@@ -626,7 +637,7 @@ return function(p1)
 			startReached = p2.startReached,
 			endReached = p2.endReached,
 			dataPrefetchRequests = p2.dataPrefetchRequests,
-			diagnostics = frozen(Diagnostics)
+			diagnostics = if table.isfrozen(Diagnostics) then Diagnostics else table.freeze(Diagnostics)
 		}))
 	end
 	
@@ -635,16 +646,16 @@ return function(p1)
 	
 	if FFlagViewRecyclerReact084 then
 		mutateAndSettle = function(Callback: (any, any, any, any) -> (), p2, p3, p4, p5)
-			-- upvalues: StartResult (ref), Callback4 (ref), Callback7 (ref), settle (copy)
+			-- upvalues: StartResult (ref), Callback6 (ref), Callback7 (ref), settle (copy)
 			Callback(p2, p3, p4, p5)
 			
-			if StartResult ~= nil and Callback4() == nil then
+			if StartResult ~= nil and Callback6() == nil then
 				Callback7()
 			end
 			settle(p2)
 			
 			if StartResult ~= nil then
-				p2.animatedScrollTarget = Callback4()
+				p2.animatedScrollTarget = Callback6()
 			end
 		end
 		
@@ -665,8 +676,8 @@ return function(p1)
 			v2 = Record
 			
 			if p1.diagnostics ~= nil then
-				for _, Diagnostic in Record.diagnostics do
-					p1.diagnostics(Diagnostic)
+				for _, diagnostic in Record.diagnostics do
+					p1.diagnostics(diagnostic)
 				end
 			end
 			if p1.onTransaction ~= nil then
@@ -698,8 +709,8 @@ return function(p1)
 			v2 = Record
 			
 			if p1.diagnostics ~= nil then
-				for _, Diagnostic in Record.diagnostics do
-					p1.diagnostics(Diagnostic)
+				for _, diagnostic in Record.diagnostics do
+					p1.diagnostics(diagnostic)
 				end
 			end
 			if p1.onTransaction ~= nil then
@@ -721,8 +732,8 @@ return function(p1)
 			dataSourceChange = DataChange
 		}, function()
 			-- upvalues: DataChange (copy), ApplyDataSourceChangeResult (ref), Layout (upval), FFlagViewRecyclerReact084 (upval), ResolveItemEstimates (upval), PinnedItemPlannerModule (upval), ViewportModuleResult (upval)
-			for _, Change in DataChange.changes do
-				ApplyDataSourceChangeResult = Layout.applyDataSourceChange(Change) or ApplyDataSourceChangeResult
+			for _, change in DataChange.changes do
+				ApplyDataSourceChangeResult = Layout.applyDataSourceChange(change) or ApplyDataSourceChangeResult
 			end
 			if FFlagViewRecyclerReact084 then
 				ApplyDataSourceChangeResult = ResolveItemEstimates() or ApplyDataSourceChangeResult
@@ -748,16 +759,19 @@ return function(p1)
 		end
 	end
 	
-	local function replaceDataSource(DataSource1) --[[ Line: 921 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: DataSource (ref), SubscribeResult (ref), PinnedItemPlannerModule (copy), unsubscribe (copy)
+	local _ = function(DataSource1)
+		-- upvalues: DataSource (ref), SubscribeResult (ref), PinnedItemPlannerModule (copy)
 		if DataSource1 ~= DataSource then
-			unsubscribe()
+			if SubscribeResult ~= nil then
+				SubscribeResult()
+				SubscribeResult = nil
+			end
 			DataSource = DataSource1
 		end
 		PinnedItemPlannerModule.setItemSequence(DataSource)
 	end
 	
-	local function replaceLayout(p5) --[[ Line: 929 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p5)
 		-- upvalues: Layout (ref), ViewportModuleResult (copy), ListRowsModuleResult (copy)
 		Layout = p5
 		ViewportModuleResult.setLayout(p5)
@@ -770,7 +784,7 @@ return function(p1)
 	end
 	
 	local function resetData()
-		-- upvalues: FFlagViewRecyclerReact084 (upval), ScrollAnchorModuleResult (copy), FFlagViewRecyclerReact08 (upval), readKeys (copy), Layout (ref), DataSourceChangeTypeModule (upval), ResolveItemEstimates (ref), ViewportModuleResult (copy), ListRowsModuleResult (copy), v4 (ref), resetLayout (copy)
+		-- upvalues: FFlagViewRecyclerReact084 (upval), ScrollAnchorModuleResult (copy), FFlagViewRecyclerReact08 (upval), readKeys (copy), Layout (ref), DataSourceChangeTypeModule (upval), ResolveItemEstimates (ref), ViewportModuleResult (copy), ListRowsModuleResult (copy), v4 (ref)
 		if FFlagViewRecyclerReact084 then
 			ScrollAnchorModuleResult.dataSourceReplaced()
 		elseif FFlagViewRecyclerReact08 then
@@ -778,40 +792,52 @@ return function(p1)
 		else
 			ScrollAnchorModuleResult.reset()
 		end
-		resetLayout(readKeys())
+		Layout.applyDataSourceChange({
+			type = DataSourceChangeTypeModule.Reset,
+			keys = readKeys()
+		})
+		
+		if FFlagViewRecyclerReact084 then
+			ResolveItemEstimates()
+		end
+		ViewportModuleResult.refresh()
 		ListRowsModuleResult.invalidateKeys()
 		ListRowsModuleResult.invalidatePayloads()
 		v4()
 	end
 	
 	local function submitMeasurements(p5, p6)
-		-- upvalues: ListRowsModuleResult (copy), p1 (copy), DiagnosticsModule (upval), PinnedItemPlannerModule (copy), applyCorrection (copy), ScrollAnchorModuleResult (copy), Layout (ref), FFlagViewRecyclerReact084 (upval), ViewportModuleResult (copy), addDiagnostic (copy)
+		-- upvalues: ListRowsModuleResult (copy), p1 (copy), DiagnosticsModule (upval), PinnedItemPlannerModule (copy), applyCorrection (copy), ScrollAnchorModuleResult (copy), Layout (ref), FFlagViewRecyclerReact084 (upval), ViewportModuleResult (copy)
 		local ValidateResult, ValidateResult2 = ListRowsModuleResult.validate(p6)
 		
 		if #ValidateResult > 0 and p1.diagnostics ~= nil then
-			local Data1 = {
+			local config1 = {
 				kind = DiagnosticsModule.EventKind.MeasurementsProcessingStarted,
 				submitted = #ValidateResult,
 				boundaryDropped = ValidateResult2
 			}
-			addDiagnostic(p5, Data1)
+			
+			if table.isfrozen(p5.diagnostics) then
+				p5.diagnostics = {}
+			end
+			table.insert(p5.diagnostics, config1)
 		end
-		local Accepted = 0
+		local Count = 0
 		local Flag = false
 		local v7 = nil
-		local Data = {
+		local config = {
 			preserveStartAnchor = true,
 			startInsetDelta = 0,
 			source = DiagnosticsModule.ScrollCorrectionSource.Measurement
 		}
 		local Start = PinnedItemPlannerModule.getContentInsets().start
-		applyCorrection(p5, ScrollAnchorModuleResult.preserve(Data, function()
-			-- upvalues: ValidateResult (copy), Layout (upval), Accepted (ref), ValidateResult2 (ref), Flag (ref), FFlagViewRecyclerReact084 (upval), PinnedItemPlannerModule (upval), v7 (ref), Data (copy), Start (copy), ViewportModuleResult (upval)
-			for _, Value in ValidateResult do
-				local Index = Value.index
+		applyCorrection(p5, ScrollAnchorModuleResult.preserve(config, function()
+			-- upvalues: ValidateResult (copy), Layout (upval), Count (ref), ValidateResult2 (ref), Flag (ref), FFlagViewRecyclerReact084 (upval), PinnedItemPlannerModule (upval), v7 (ref), config (copy), Start (copy), ViewportModuleResult (upval)
+			for _, value in ValidateResult do
+				local Index = value.index
 				
 				if Index == nil then
-					if Value.pinnedPosition == nil then
+					if value.pinnedPosition == nil then
 						ValidateResult2 += 1
 						continue
 					end
@@ -819,20 +845,20 @@ return function(p1)
 					local UpdatePinnedMeasurementResult = nil
 					
 					if FFlagViewRecyclerReact084 then
-						UpdatePinnedMeasurementResult, v172 = PinnedItemPlannerModule.updatePinnedMeasurement(Value.pinnedPosition, Value.key, Value.pinnedRevision, Value.length)
+						UpdatePinnedMeasurementResult, v171 = PinnedItemPlannerModule.updatePinnedMeasurement(value.pinnedPosition, value.key, value.pinnedRevision, value.length)
 					else
-						UpdatePinnedMeasurementResult = PinnedItemPlannerModule.updatePinnedMeasurement(Value.pinnedPosition, Value.key, Value.pinnedRevision, Value.length)
+						UpdatePinnedMeasurementResult = PinnedItemPlannerModule.updatePinnedMeasurement(value.pinnedPosition, value.key, value.pinnedRevision, value.length)
 					end
 					if if FFlagViewRecyclerReact084 then v8 else UpdatePinnedMeasurementResult == nil then
 						if FFlagViewRecyclerReact084 then
-							Accepted += 1
+							Count += 1
 						else
 							ValidateResult2 += 1
 						end
 					elseif FFlagViewRecyclerReact084 then
 						ValidateResult2 += 1
 					else
-						Accepted += 1
+						Count += 1
 						v7 = UpdatePinnedMeasurementResult
 					end
 					if FFlagViewRecyclerReact084 and UpdatePinnedMeasurementResult ~= nil then
@@ -841,20 +867,21 @@ return function(p1)
 				else
 					local UpdateItemMeasurementResult = Layout.updateItemMeasurement({
 						itemIndex = Index,
-						itemKey = Value.key,
-						length = Value.length
+						itemKey = value.key,
+						length = value.length
 					})
 					
 					if UpdateItemMeasurementResult.accepted then
-						Accepted += 1
+						Count += 1
 					else
 						ValidateResult2 += 1
 					end
 					Flag = Flag or UpdateItemMeasurementResult.geometryChanged
+					continue
 				end
 			end
 			if v7 ~= nil then
-				Data.startInsetDelta = v7.start - Start
+				config.startInsetDelta = v7.start - Start
 				ViewportModuleResult.setInsets(v7.start, v7.finish)
 				Flag = true
 			end
@@ -862,12 +889,16 @@ return function(p1)
 		end))
 		
 		if p1.diagnostics ~= nil and #ValidateResult > 0 then
-			local Data2 = {
+			local config2 = {
 				kind = DiagnosticsModule.EventKind.MeasurementsProcessed,
-				accepted = Accepted,
+				accepted = Count,
 				dropped = ValidateResult2
 			}
-			addDiagnostic(p5, Data2)
+			
+			if table.isfrozen(p5.diagnostics) then
+				p5.diagnostics = {}
+			end
+			table.insert(p5.diagnostics, config2)
 		end
 		if Flag then
 			ListRowsModuleResult.invalidateLayout()
@@ -936,6 +967,8 @@ return function(p1)
 		if FFlagViewRecyclerReact08 then
 			ScrollAnchorModuleResult.configure(anchorConfig(p7))
 			NewPaginationEdges.configure(paginationConfig(p7))
+			
+			return
 		else
 			v1.configure(Callback(p7))
 		end
@@ -987,17 +1020,18 @@ return function(p1)
 	
 	if FFlagViewRecyclerReact084 then
 		finishProgrammaticScroll = function(p7, Edge)
-			-- upvalues: ScrollAnchorModuleResult (copy), moveScrollPosition (copy)
+			-- upvalues: ScrollAnchorModuleResult (copy)
 			ScrollAnchorModuleResult.scrolledProgrammatically(Edge)
-			moveScrollPosition(p7)
+			p7.scrollPositionChanged = true
+			p7.scrollPositionFollowsCorrection = false
 			
 			if Edge == nil then
 				p7.scrollMoved = true
 			end
 		end
 		
-		animate = function(p7, EdgeInfo): boolean
-			-- upvalues: ScrollMotionModule (upval), StartResult (ref), Callback7 (ref), isLaidOut (ref), v3 (ref), Callback4 (ref), ViewportModuleResult (copy), ScrollAnchorModuleResult (copy)
+		animate = function(p7, p8): boolean
+			-- upvalues: ScrollMotionModule (upval), StartResult (ref), Callback7 (ref), isLaidOut (ref), v3 (ref), Callback6 (ref), ViewportModuleResult (copy), ScrollAnchorModuleResult (copy)
 			if p7 == nil or p7.animated ~= true then
 				return false
 			end
@@ -1008,8 +1042,8 @@ return function(p1)
 			if not isLaidOut() then
 				return false
 			end
-			v3 = EdgeInfo
-			local CallbackResult = Callback4()
+			v3 = p8
+			local CallbackResult = Callback6()
 			local ScrollOffset = ViewportModuleResult.getScrollOffset()
 			
 			if CallbackResult == nil or ScrollMotionModule.isAtRest(ScrollOffset, CallbackResult, Velocity) then
@@ -1050,13 +1084,16 @@ return function(p1)
 				Callback7()
 				moveTo(p7, Offset)
 				finishProgrammaticScroll(p7, nil)
+				
+				return
 			end
 		end
 	else
 		finishProgrammaticScroll = if FFlagViewRecyclerReact08 then function(p7, p8)
-			-- upvalues: ScrollAnchorModuleResult (copy), moveScrollPosition (copy)
+			-- upvalues: ScrollAnchorModuleResult (copy)
 			ScrollAnchorModuleResult.scrolledProgrammatically(p8)
-			moveScrollPosition(p7)
+			p7.scrollPositionChanged = true
+			p7.scrollPositionFollowsCorrection = false
 			
 			if p8 == nil then
 				p7.scrollMoved = true
@@ -1064,7 +1101,7 @@ return function(p1)
 		end else nil
 		
 		scrollToIndexMutation = function(p7, p8, p9)
-			-- upvalues: FFlagViewRecyclerReact08 (upval), moveTo (ref), ViewportModuleResult (copy), ScrollAnchorModuleResult (copy), finishProgrammaticScroll (ref), moveScrollPosition (copy)
+			-- upvalues: FFlagViewRecyclerReact08 (upval), moveTo (ref), ViewportModuleResult (copy), ScrollAnchorModuleResult (copy), finishProgrammaticScroll (ref)
 			if FFlagViewRecyclerReact08 then
 				moveTo(p7, ViewportModuleResult.offsetForItem(p8, p9))
 			end
@@ -1072,29 +1109,35 @@ return function(p1)
 			
 			if FFlagViewRecyclerReact08 then
 				finishProgrammaticScroll(p7, nil)
+				
+				return
 			else
 				ViewportModuleResult.scrollTo(ViewportModuleResult.offsetForItem(p8, p9))
-				moveScrollPosition(p7)
+				p7.scrollPositionChanged = true
+				p7.scrollPositionFollowsCorrection = false
 				p7.scrollMoved = true
 			end
 		end
 		
 		scrollToOffsetMutation = function(p7, p8)
-			-- upvalues: FFlagViewRecyclerReact08 (upval), moveTo (ref), finishProgrammaticScroll (ref), ScrollAnchorModuleResult (copy), ViewportModuleResult (copy), moveScrollPosition (copy)
+			-- upvalues: FFlagViewRecyclerReact08 (upval), moveTo (ref), finishProgrammaticScroll (ref), ScrollAnchorModuleResult (copy), ViewportModuleResult (copy)
 			if FFlagViewRecyclerReact08 then
 				moveTo(p7, p8)
 				finishProgrammaticScroll(p7, nil)
+				
+				return
 			else
 				ScrollAnchorModuleResult.setViewport(ViewportModuleResult.scrollTo(p8))
-				moveScrollPosition(p7)
+				p7.scrollPositionChanged = true
+				p7.scrollPositionFollowsCorrection = false
 				p7.scrollMoved = true
 			end
 		end
 	end
 	local function scrollByMutation(p7, Value: number)
-		-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (ref), moveTo (ref), ViewportModuleResult (copy), finishProgrammaticScroll (ref), FFlagViewRecyclerReact08 (upval), ScrollAnchorModuleResult (copy), moveScrollPosition (copy)
+		-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (ref), moveTo (ref), ViewportModuleResult (copy), finishProgrammaticScroll (ref), FFlagViewRecyclerReact08 (upval), ScrollAnchorModuleResult (copy)
 		if FFlagViewRecyclerReact084 then
-			assert(math.abs(Value) < math.huge, "Virtualizer: scroll delta must be finite")
+			assert(math.abs(Value) < 1e999, "Virtualizer: scroll delta must be finite")
 			Callback7()
 			moveTo(p7, ViewportModuleResult.getScrollOffset() + Value)
 			finishProgrammaticScroll(p7, nil)
@@ -1102,12 +1145,15 @@ return function(p1)
 			return
 		end
 		if FFlagViewRecyclerReact08 then
-			assert(math.abs(Value) < math.huge, "Virtualizer: scroll delta must be finite")
+			assert(math.abs(Value) < 1e999, "Virtualizer: scroll delta must be finite")
 			moveTo(p7, ViewportModuleResult.getScrollOffset() + Value)
 			finishProgrammaticScroll(p7, nil)
+			
+			return
 		else
 			ScrollAnchorModuleResult.setViewport(ViewportModuleResult.scrollBy(Value))
-			moveScrollPosition(p7)
+			p7.scrollPositionChanged = true
+			p7.scrollPositionFollowsCorrection = false
 			p7.scrollMoved = true
 		end
 	end
@@ -1123,6 +1169,8 @@ return function(p1)
 				Callback7()
 				moveTo(p7, if Edge == ScrollAlignmentModule.Start then 0 else ViewportModuleResult.getContentLength() - ViewportModuleResult.getLength())
 				finishProgrammaticScroll(p7, Edge)
+				
+				return
 			end
 		end
 		
@@ -1136,18 +1184,22 @@ return function(p1)
 				
 				if CallbackResult ~= nil then
 					scrollToIndexMutation(p7, CallbackResult, v8.alignment, nil)
+					
+					return
 				end
 			elseif v8.kind == "edge" then
 				scrollToEdgeMutation(p7, v8.edge, nil)
+				
+				return
 			else
 				scrollToOffsetMutation(p7, v8.offset, nil)
 			end
 		end
 		
 		StepAnimatedScrollMutation = function(p7, p8)
-			-- upvalues: StartResult (ref), Callback4 (ref), Callback7 (ref), isLaidOut (ref), landMotion (ref), ScrollMotionModule (upval), ViewportModuleResult (copy), moveTo (ref)
+			-- upvalues: StartResult (ref), Callback6 (ref), Callback7 (ref), isLaidOut (ref), landMotion (ref), ScrollMotionModule (upval), ViewportModuleResult (copy), moveTo (ref)
 			local StartResult1 = StartResult
-			local CallbackResult = Callback4()
+			local CallbackResult = Callback6()
 			
 			if CallbackResult == nil then
 				Callback7()
@@ -1163,25 +1215,30 @@ return function(p1)
 			
 			if StepResult2 then
 				landMotion(p7)
+				
+				return
 			else
 				moveTo(p7, StepResult)
 			end
 		end
 	else
 		scrollToEdgeMutation = function(p7, Edge)
-			-- upvalues: FFlagViewRecyclerReact08 (upval), moveTo (ref), ScrollAlignmentModule (upval), ViewportModuleResult (copy), finishProgrammaticScroll (ref), ScrollAnchorModuleResult (copy), AutoScrollModule (upval), v1 (ref), moveScrollPosition (copy)
+			-- upvalues: FFlagViewRecyclerReact08 (upval), moveTo (ref), ScrollAlignmentModule (upval), ViewportModuleResult (copy), finishProgrammaticScroll (ref), ScrollAnchorModuleResult (copy), AutoScrollModule (upval), v1 (ref)
 			if FFlagViewRecyclerReact08 then
 				moveTo(p7, if Edge == ScrollAlignmentModule.Start then 0 else ViewportModuleResult.getContentLength() - ViewportModuleResult.getLength())
 				finishProgrammaticScroll(p7, Edge)
+				
+				return
 			else
 				ScrollAnchorModuleResult.setViewport(ViewportModuleResult.scrollTo(AutoScrollModule.getTargetOffset(Edge, ViewportModuleResult.getContentLength(), ViewportModuleResult.getLength())))
 				v1.pin(Edge)
-				moveScrollPosition(p7)
+				p7.scrollPositionChanged = true
+				p7.scrollPositionFollowsCorrection = false
 			end
 		end
 	end
 	local function setViewportSizeMutation(p7, Length, p8)
-		-- upvalues: ViewportModuleResult (copy), Layout (ref), ListRowsModuleResult (copy), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), ScrollAlignmentModule (upval), ScrollAnchorModuleResult (copy), moveScrollPosition (copy)
+		-- upvalues: ViewportModuleResult (copy), Layout (ref), ListRowsModuleResult (copy), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), ScrollAlignmentModule (upval), ScrollAnchorModuleResult (copy)
 		local Length1: number = ViewportModuleResult.getLength()
 		local ContentLengthDelta = ViewportModuleResult.getContentLength() - Length1 - ViewportModuleResult.getScrollOffset()
 		
@@ -1196,12 +1253,12 @@ return function(p1)
 					p7.keptDistanceFromEnd = math.max(0, ContentLengthDelta)
 				else
 					ViewportModuleResult.refresh()
-					local ScrollOffset = ViewportModuleResult.getScrollOffset()
 					local ScrollToResult = ViewportModuleResult.scrollTo(ViewportModuleResult.getContentLength() - Length - math.max(0, ContentLengthDelta))
 					
-					if ScrollToResult ~= ScrollOffset then
+					if ScrollToResult ~= ViewportModuleResult.getScrollOffset() then
 						ScrollAnchorModuleResult.setViewport(ScrollToResult)
-						moveScrollPosition(p7)
+						p7.scrollPositionChanged = true
+						p7.scrollPositionFollowsCorrection = false
 					end
 				end
 			end
@@ -1213,13 +1270,18 @@ return function(p1)
 	
 	return {
 		activate = function()
-			-- upvalues: transact (ref), Flag (ref), readKeys (copy), Layout (ref), DataSourceChangeTypeModule (upval), FFlagViewRecyclerReact084 (upval), ResolveItemEstimates (ref), ViewportModuleResult (copy), PinnedItemPlannerModule (copy), ListRowsModuleResult (copy), v4 (ref), resetLayout (copy)
+			-- upvalues: transact (ref), Flag (ref), readKeys (copy), Layout (ref), DataSourceChangeTypeModule (upval), FFlagViewRecyclerReact084 (upval), ResolveItemEstimates (ref), ViewportModuleResult (copy), PinnedItemPlannerModule (copy), ListRowsModuleResult (copy), v4 (ref)
 			return transact(function(p7)
-				-- upvalues: Flag (upval), readKeys (upval), Layout (upval), DataSourceChangeTypeModule (upval), FFlagViewRecyclerReact084 (upval), ResolveItemEstimates (upval), ViewportModuleResult (upval), PinnedItemPlannerModule (upval), ListRowsModuleResult (upval), v4 (upval), resetLayout (upval)
+				-- upvalues: Flag (upval), readKeys (upval), Layout (upval), DataSourceChangeTypeModule (upval), FFlagViewRecyclerReact084 (upval), ResolveItemEstimates (upval), ViewportModuleResult (upval), PinnedItemPlannerModule (upval), ListRowsModuleResult (upval), v4 (upval)
 				if not Flag then
 					Flag = true
 					local Keys = readKeys()
-					resetLayout(Keys)
+					Layout.applyDataSourceChange({ type = DataSourceChangeTypeModule.Reset, keys = Keys })
+					
+					if FFlagViewRecyclerReact084 then
+						ResolveItemEstimates()
+					end
+					ViewportModuleResult.refresh()
 					PinnedItemPlannerModule.applyDataSourceChange({
 						changes = { { type = DataSourceChangeTypeModule.Reset, keys = Keys } },
 						previousItemCount = #Keys,
@@ -1273,27 +1335,19 @@ return function(p1)
 		end,
 		stepAnimatedScroll = if FFlagViewRecyclerReact084 then function(p7)
 			-- upvalues: StartResult (ref), v2 (ref), transact (ref), StepAnimatedScrollMutation (ref)
-			if StartResult == nil then
-				return v2
-			else
-				return transact(StepAnimatedScrollMutation, p7)
-			end
+			return if StartResult == nil then v2 else transact(StepAnimatedScrollMutation, p7)
 		end else nil,
 		stopAnimatedScroll = if FFlagViewRecyclerReact084 then function()
 			-- upvalues: StartResult (ref), v2 (ref), transact (ref), Callback7 (ref)
-			if StartResult == nil then
-				return v2
-			else
-				return transact(function()
-					-- upvalues: Callback7 (upval)
-					Callback7()
-				end)
-			end
+			return if StartResult == nil then v2 else transact(function()
+				-- upvalues: Callback7 (upval)
+				Callback7()
+			end)
 		end else nil,
 		restoreScrollAnchorSnapshot = function(p7)
-			-- upvalues: transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), moveTo (ref), ScrollAnchorModuleResult (copy), ViewportModuleResult (copy), finishProgrammaticScroll (ref), FFlagViewRecyclerReact08 (upval), moveScrollPosition (copy)
+			-- upvalues: transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), moveTo (ref), ScrollAnchorModuleResult (copy), ViewportModuleResult (copy), finishProgrammaticScroll (ref), FFlagViewRecyclerReact08 (upval)
 			return transact(function(p8)
-				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), moveTo (upval), ScrollAnchorModuleResult (upval), p7 (copy), ViewportModuleResult (upval), finishProgrammaticScroll (upval), FFlagViewRecyclerReact08 (upval), moveScrollPosition (upval)
+				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), moveTo (upval), ScrollAnchorModuleResult (upval), p7 (copy), ViewportModuleResult (upval), finishProgrammaticScroll (upval), FFlagViewRecyclerReact08 (upval)
 				if FFlagViewRecyclerReact084 then
 					Callback7()
 					moveTo(p8, ScrollAnchorModuleResult.snapshotOffset(p7))
@@ -1306,9 +1360,12 @@ return function(p1)
 					moveTo(p8, ScrollAnchorModuleResult.snapshotOffset(p7))
 					ScrollAnchorModuleResult.restore(p7, ViewportModuleResult.getScrollOffset())
 					finishProgrammaticScroll(p8, nil)
+					
+					return
 				else
 					ScrollAnchorModuleResult.restore(p7, ViewportModuleResult.scrollTo(ScrollAnchorModuleResult.snapshotOffset(p7)))
-					moveScrollPosition(p8)
+					p8.scrollPositionChanged = true
+					p8.scrollPositionFollowsCorrection = false
 					p8.scrollMoved = true
 				end
 			end)
@@ -1319,50 +1376,82 @@ return function(p1)
 		end,
 		setPolicy = function(p7)
 			-- upvalues: FFlagViewRecyclerReact084 (upval), transact (ref), SetPolicy (ref)
-			if FFlagViewRecyclerReact084 then
-				return transact(SetPolicy, p7)
-			else
-				return transact(function()
-					-- upvalues: SetPolicy (upval), p7 (copy)
-					SetPolicy(p7)
-				end)
-			end
+			return if FFlagViewRecyclerReact084 then transact(SetPolicy, p7) else transact(function()
+				-- upvalues: SetPolicy (upval), p7 (copy)
+				SetPolicy(p7)
+			end)
 		end,
-		setDataSource = function(p7)
-			-- upvalues: transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), DataSource (ref), SubscribeResult (ref), PinnedItemPlannerModule (copy), resetData (copy), unsubscribe (copy), replaceDataSource (copy)
-			return transact(function(p8)
-				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), p7 (copy), DataSource (upval), SubscribeResult (upval), PinnedItemPlannerModule (upval), resetData (upval), unsubscribe (upval), replaceDataSource (upval)
+		setDataSource = function(DataSource1)
+			-- upvalues: transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), DataSource (ref), SubscribeResult (ref), PinnedItemPlannerModule (copy), resetData (copy)
+			return transact(function(p7)
+				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), DataSource1 (copy), DataSource (upval), SubscribeResult (upval), PinnedItemPlannerModule (upval), resetData (upval)
 				if FFlagViewRecyclerReact084 then
 					Callback7()
 				end
-				replaceDataSource(p7)
+				if DataSource1 ~= DataSource then
+					if SubscribeResult ~= nil then
+						SubscribeResult()
+						SubscribeResult = nil
+					end
+					DataSource = DataSource1
+				end
+				PinnedItemPlannerModule.setItemSequence(DataSource)
 				resetData()
-				p8.replaced = true
+				p7.replaced = true
 			end)
 		end,
 		setLayout = function(p7)
-			-- upvalues: transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), Layout (ref), ViewportModuleResult (copy), ListRowsModuleResult (copy), ScrollAnchorModuleResult (copy), readKeys (copy), DataSourceChangeTypeModule (upval), ResolveItemEstimates (ref), resetLayout (copy), replaceLayout (copy)
+			-- upvalues: transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), Layout (ref), ViewportModuleResult (copy), ListRowsModuleResult (copy), ScrollAnchorModuleResult (copy), readKeys (copy), DataSourceChangeTypeModule (upval), ResolveItemEstimates (ref)
 			return transact(function()
-				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), p7 (copy), Layout (upval), ViewportModuleResult (upval), ListRowsModuleResult (upval), ScrollAnchorModuleResult (upval), readKeys (upval), DataSourceChangeTypeModule (upval), ResolveItemEstimates (upval), resetLayout (upval), replaceLayout (upval)
+				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), p7 (copy), Layout (upval), ViewportModuleResult (upval), ListRowsModuleResult (upval), ScrollAnchorModuleResult (upval), readKeys (upval), DataSourceChangeTypeModule (upval), ResolveItemEstimates (upval)
 				if FFlagViewRecyclerReact084 then
 					Callback7()
 				end
-				replaceLayout(p7)
+				Layout = p7
+				ViewportModuleResult.setLayout(p7)
+				local CrossAxisLength: number = ViewportModuleResult.getCrossAxisLength()
+				
+				if CrossAxisLength > 0 then
+					p7.setViewportCrossAxisLength(CrossAxisLength)
+				end
+				ListRowsModuleResult.invalidateLayout()
 				ScrollAnchorModuleResult.reset()
-				resetLayout(readKeys())
+				Layout.applyDataSourceChange({
+					type = DataSourceChangeTypeModule.Reset,
+					keys = readKeys()
+				})
+				
+				if FFlagViewRecyclerReact084 then
+					ResolveItemEstimates()
+				end
+				ViewportModuleResult.refresh()
 			end)
 		end,
-		setDataSourceAndLayout = function(p7, p8)
-			-- upvalues: transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), DataSource (ref), SubscribeResult (ref), PinnedItemPlannerModule (copy), Layout (ref), ViewportModuleResult (copy), ListRowsModuleResult (copy), resetData (copy), unsubscribe (copy), replaceLayout (copy), replaceDataSource (copy)
-			return transact(function(p9)
-				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), p7 (copy), DataSource (upval), SubscribeResult (upval), PinnedItemPlannerModule (upval), p8 (copy), Layout (upval), ViewportModuleResult (upval), ListRowsModuleResult (upval), resetData (upval), unsubscribe (upval), replaceLayout (upval), replaceDataSource (upval)
+		setDataSourceAndLayout = function(DataSource1, p7)
+			-- upvalues: transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), DataSource (ref), SubscribeResult (ref), PinnedItemPlannerModule (copy), Layout (ref), ViewportModuleResult (copy), ListRowsModuleResult (copy), resetData (copy)
+			return transact(function(p8)
+				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), DataSource1 (copy), DataSource (upval), SubscribeResult (upval), PinnedItemPlannerModule (upval), p7 (copy), Layout (upval), ViewportModuleResult (upval), ListRowsModuleResult (upval), resetData (upval)
 				if FFlagViewRecyclerReact084 then
 					Callback7()
 				end
-				replaceDataSource(p7)
-				replaceLayout(p8)
+				if DataSource1 ~= DataSource then
+					if SubscribeResult ~= nil then
+						SubscribeResult()
+						SubscribeResult = nil
+					end
+					DataSource = DataSource1
+				end
+				PinnedItemPlannerModule.setItemSequence(DataSource)
+				Layout = p7
+				ViewportModuleResult.setLayout(p7)
+				local CrossAxisLength: number = ViewportModuleResult.getCrossAxisLength()
+				
+				if CrossAxisLength > 0 then
+					p7.setViewportCrossAxisLength(CrossAxisLength)
+				end
+				ListRowsModuleResult.invalidateLayout()
 				resetData()
-				p9.replaced = true
+				p8.replaced = true
 			end)
 		end,
 		refresh = function()
@@ -1414,10 +1503,10 @@ return function(p1)
 			end
 		end,
 		destroy = function()
-			-- upvalues: Flag1 (ref), transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), FFlagViewRecyclerReact08 (upval), SubscribeResult (ref), ListRowsModuleResult (copy), DataPrefetchControllerModuleResult (copy), PinnedItemPlannerModule (copy), unsubscribe (copy)
+			-- upvalues: Flag1 (ref), transact (ref), FFlagViewRecyclerReact084 (upval), Callback7 (ref), FFlagViewRecyclerReact08 (upval), SubscribeResult (ref), ListRowsModuleResult (copy), DataPrefetchControllerModuleResult (copy), PinnedItemPlannerModule (copy)
 			if not Flag1 then
 				transact(function(p7)
-					-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), FFlagViewRecyclerReact08 (upval), SubscribeResult (upval), ListRowsModuleResult (upval), DataPrefetchControllerModuleResult (upval), PinnedItemPlannerModule (upval), Flag1 (upval), unsubscribe (upval)
+					-- upvalues: FFlagViewRecyclerReact084 (upval), Callback7 (upval), FFlagViewRecyclerReact08 (upval), SubscribeResult (upval), ListRowsModuleResult (upval), DataPrefetchControllerModuleResult (upval), PinnedItemPlannerModule (upval), Flag1 (upval)
 					if FFlagViewRecyclerReact084 then
 						p7.settlesScroll = false
 						Callback7()
@@ -1426,13 +1515,18 @@ return function(p1)
 					else
 						p7.policyEligible = false
 					end
-					unsubscribe()
+					if SubscribeResult ~= nil then
+						SubscribeResult()
+						SubscribeResult = nil
+					end
 					p7.departed = ListRowsModuleResult.release()
 					ListRowsModuleResult.destroy()
 					DataPrefetchControllerModuleResult.destroy()
 					PinnedItemPlannerModule.destroy()
 					Flag1 = true
 				end)
+				
+				return
 			end
 		end,
 		setScrollOffset = if FFlagViewRecyclerReact084 then nil elseif FFlagViewRecyclerReact08 then nil else function(p7)

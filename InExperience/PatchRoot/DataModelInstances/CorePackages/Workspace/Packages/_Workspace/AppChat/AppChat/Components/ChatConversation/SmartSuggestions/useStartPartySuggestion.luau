@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
@@ -34,6 +31,8 @@ return function(p1, p2)
 					userIntention = if UseParentChannelHasGroupUpResult then SquadButtonClickIntentionEnum.Join else SquadButtonClickIntentionEnum.Create
 				})
 				UseNavigationResult.navigate(EnumScreensModule.SquadLobby, { conversationId = ConversationId })
+				
+				return
 			end
 		end, {
 			NoUseCurrentSquadIdResult,

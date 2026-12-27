@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("SiteMessageStore").Parent
-local SignalsModule = require(Parent.Signals)
+﻿local Parent = script:FindFirstAncestor("SiteMessageStore").Parent
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local SignalsUtilsModule = require(Parent.SignalsUtils)
 
-return SignalsModule.createComputed(function()
+return require(Parent.Signals).createComputed(function()
 	-- upvalues: SignalsUtilsModule (copy), SignalsExperimentalModule (copy)
 	local SessionScopedSignal, SessionScopedSignal2 = SignalsUtilsModule.createSessionScopedSignal(nil)
 	local SessionScopedSignal1, SessionScopedSignal2_1 = SignalsUtilsModule.createSessionScopedSignal(nil)

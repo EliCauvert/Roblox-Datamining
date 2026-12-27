@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local WhatsNew = script:FindFirstAncestor("WhatsNew")
+﻿local WhatsNew = script:FindFirstAncestor("WhatsNew")
 local ReactModule = require(WhatsNew.Parent.React)
 local GetWhatsNewStoreModule = require(WhatsNew.store.GetWhatsNewStore)
 local EnsureWhatsNewStoreInitializedModule = require(WhatsNew.store.ensureWhatsNewStoreInitialized)

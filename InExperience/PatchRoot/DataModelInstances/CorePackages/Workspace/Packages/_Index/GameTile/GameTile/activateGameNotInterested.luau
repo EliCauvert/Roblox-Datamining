@@ -1,24 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local DisplayModule = require(Parent.Display)
 local FoundationModule = require(Parent.Foundation)
 local LoggersModule = require(Parent.Loggers)
-local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local ResponsiveModule = require(Parent.Responsive)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local RobloxAppToastsRoduxModule = require(Parent.RobloxAppToastsRodux)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UserSignalsModule = require(Parent.UserSignals)
 local AbuseVectorModule = require(Parent.GenericAbuseReporting.AbuseVector)
 local CircleMinus = FoundationModule.Enums.IconName.CircleMinus
-local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
+local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
 local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
-local Default = LoggingProtocolModule.default
+local Default = require(Parent.LoggingProtocol).default
 local OpenDynamicAbuseReportModule = require(Parent.GenericAbuseReporting.OpenDynamicAbuseReport)
 local PostSendUserSignalFunction = UserSignalsModule.PostSendUserSignal
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
@@ -36,26 +31,26 @@ local FFlagLuaAppNotInterestedFeedbackShuffleOptions = SharedFlagsModule.FFlagLu
 local FFlagLuaAppNotInterestedMobileSnackbar = SharedFlagsModule.FFlagLuaAppNotInterestedMobileSnackbar
 
 local function shuffleCheckboxItems(CheckboxItems)
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
-	for _, CheckboxItem in CheckboxItems do
-		table.insert(if CheckboxItem.triggersOtherTextbox then T1 else T, CheckboxItem)
+	for _, checkboxItem in CheckboxItems do
+		table.insert(if checkboxItem.triggersOtherTextbox then t1 else t, checkboxItem)
 	end
 	local _Random = Random.new()
 	
-	for i = #T, 2, -1 do
+	for i = #t, 2, -1 do
 		local NextIntegerResult = _Random:NextInteger(1, i)
-		local Entry = T[i]
-		T[i] = T[NextIntegerResult]
-		T[NextIntegerResult] = Entry
+		local Entry = t[i]
+		t[i] = t[NextIntegerResult]
+		t[NextIntegerResult] = Entry
 	end
-	table.move(T1, 1, #T1, #T + 1, T)
+	table.move(t1, 1, #t1, #t + 1, t)
 	
-	return T
+	return t
 end
 
-local function sendFeedbackFormAnalytics(p1, UniverseId, SortId, ActionType)
+local function _(p1, UniverseId, SortId, ActionType)
 	-- upvalues: FFlagLuaAppNotInterestedFeedbackFormTelemetry (copy), SendNotInterestedFeedbackFormAnalyticsModule (copy)
 	if FFlagLuaAppNotInterestedFeedbackFormTelemetry then
 		SendNotInterestedFeedbackFormAnalyticsModule({
@@ -63,10 +58,12 @@ local function sendFeedbackFormAnalytics(p1, UniverseId, SortId, ActionType)
 			sortId = SortId,
 			actionType = ActionType
 		}, p1)
+		
+		return
 	end
 end
 
-local function onFeedbackFormClosed(p1, p2, UniverseId, SortId)
+local _ = function(p1, p2, UniverseId, SortId)
 	-- upvalues: FFlagLuaAppNotInterestedFeedbackFormTelemetry (copy), SendNotInterestedFeedbackFormAnalyticsModule (copy)
 	if p1 then return end
 	if FFlagLuaAppNotInterestedFeedbackFormTelemetry then
@@ -75,6 +72,8 @@ local function onFeedbackFormClosed(p1, p2, UniverseId, SortId)
 			universeId = UniverseId,
 			sortId = SortId
 		}, p2)
+		
+		return
 	end
 end
 
@@ -84,11 +83,11 @@ local function onFeedbackFormSubmitted(p1, TextResponse, CheckboxItems, ProductS
 	local Items = {}
 	local Flag = false
 	
-	for _, CheckboxItem in CheckboxItems do
-		local Selected = p1[CheckboxItem.id] or false
-		table.insert(Items, { id = CheckboxItem.id, selected = Selected })
+	for _, checkboxItem in CheckboxItems do
+		local Selected = p1[checkboxItem.id] or false
+		table.insert(Items, { id = checkboxItem.id, selected = Selected })
 		
-		if CheckboxItem.id == UserSignalTypes.NotInterestedFeedbackItem.InappropriateContent and Selected then
+		if checkboxItem.id == UserSignalTypes.NotInterestedFeedbackItem.InappropriateContent and Selected then
 			Flag = true
 		end
 	end
@@ -151,6 +150,8 @@ local function onFeedbackFormSubmitted(p1, TextResponse, CheckboxItems, ProductS
 			universeId = UniverseId,
 			sortId = SortId
 		}, ProductSurface)
+		
+		return
 	end
 end
 
@@ -218,6 +219,8 @@ return function(p2): boolean
 					universeId = UniverseId,
 					sortId = CollectionId
 				}, AppPage)
+				
+				return
 			end
 		end else nil,
 		showTermsOfUseDisclaimer = not FFlagLuaAppMakeDisclaimerOptInForFeedbackForm and nil
@@ -230,6 +233,8 @@ return function(p2): boolean
 				universeId = UniverseId,
 				sortId = CollectionId
 			}, AppPage)
+			
+			return
 		end
 	end else nil
 	
@@ -252,27 +257,23 @@ return function(p2): boolean
 	end
 	local Callback: (() -> ())? = nil
 	
-	if FFlagLuaAppNotInterestedMobileSnackbar and LocalizedStrings.suggestLessOften then
-		local ViewportSize = DisplayModule.GetDisplayStore(false).getViewportSize(false)
+	if FFlagLuaAppNotInterestedMobileSnackbar and LocalizedStrings.suggestLessOften and ResponsiveModule.getIsCompactTouch(DisplayModule.GetDisplayStore(false).getViewportSize(false), (ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false))) then
+		local config = {
+			hideToastButton = true,
+			feedbackFormProps = FeedbackFormProps,
+			toastIcon = FoundationModule.Enums.IconName.CircleCheck,
+			toastTitle = LocalizedStrings.suggestLessOften
+		}
+		DispatchFunction(SetCentralOverlayFunction(CentralOverlayType.ProvideFeedbackToast, config))
 		
-		if ResponsiveModule.getIsCompactTouch(ViewportSize, (ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false))) then
-			local Data = {
-				hideToastButton = true,
-				feedbackFormProps = FeedbackFormProps,
-				toastIcon = FoundationModule.Enums.IconName.CircleCheck,
-				toastTitle = LocalizedStrings.suggestLessOften
-			}
-			DispatchFunction(SetCentralOverlayFunction(CentralOverlayType.ProvideFeedbackToast, Data))
-			
-			Callback = function()
-				-- upvalues: DispatchFunction (copy), Data (copy), CloseCentralOverlayFunction (upval)
-				DispatchFunction(function(p3)
-					-- upvalues: Data (upval), CloseCentralOverlayFunction (upval)
-					if p3:getState().CentralOverlay.Arguments == Data then
-						p3:dispatch(CloseCentralOverlayFunction())
-					end
-				end)
-			end
+		Callback = function()
+			-- upvalues: DispatchFunction (copy), config (copy), CloseCentralOverlayFunction (upval)
+			DispatchFunction(function(p3)
+				-- upvalues: config (upval), CloseCentralOverlayFunction (upval)
+				if p3:getState().CentralOverlay.Arguments == config then
+					p3:dispatch(CloseCentralOverlayFunction())
+				end
+			end)
 		end
 	end
 	local Success, Result = pcall(function()

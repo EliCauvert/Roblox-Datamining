@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local _DateTime = require(Parent.Time).DateTime
@@ -24,16 +21,12 @@ local UseConversationSearchModule = require(AppChat.Hooks.useConversationSearch)
 local UseChatSearchResultsTelemetryModule = require(AppChat.Hooks.useChatSearchResultsTelemetry)
 local FFlagAppChatSearchSessionTelemetryModule = require(AppChat.Flags.FFlagAppChatSearchSessionTelemetry)
 local FFlagAppChatDerivedConversationLatestActivityModule = require(AppChat.Flags.FFlagAppChatDerivedConversationLatestActivity)
-local T = {}
-local T1 = {}
+local t = {}
+local t1 = {}
 
-local function toLuaDateTime(p1)
+local function _(p1)
 	-- upvalues: _DateTime (copy)
-	if typeof(p1) == "DateTime" then
-		return _DateTime.fromUnixTimestamp(p1.UnixTimestamp)
-	else
-		return if type(p1) == "table" and typeof(p1.dateTime) == "DateTime" then p1 else nil
-	end
+	return if typeof(p1) == "DateTime" then _DateTime.fromUnixTimestamp(p1.UnixTimestamp) elseif type(p1) == "table" and typeof(p1.dateTime) == "DateTime" then p1 else nil
 end
 
 local function getInboxRowFields(Id)
@@ -52,8 +45,8 @@ local function buildSearchItemList(Items, p1, p2)
 	-- upvalues: CryoModule (copy), GetOtherParticipantsModule (copy), _DateTime (copy), GetLastMessageContentModule (copy), FFlagAppChatDerivedConversationLatestActivityModule (copy), getInboxRowFields (copy), GetConversationTitleModule (copy), GetConversationTimestampModule (copy)
 	local JoinResults = {}
 	
-	for _, Item in Items do
-		local JoinResult = if Item.otherParticipants == nil then CryoModule.Dictionary.join(Item, { otherParticipants = GetOtherParticipantsModule(Item, p1) }) else Item
+	for _, item in Items do
+		local JoinResult = if item.otherParticipants == nil then CryoModule.Dictionary.join(item, { otherParticipants = GetOtherParticipantsModule(item, p1) }) else item
 		
 		if p2 or JoinResult.conversationType ~= "MultiUserConversation" then
 			local LastUpdated = JoinResult.lastUpdated
@@ -79,7 +72,7 @@ local function buildSearchItemList(Items, p1, p2)
 end
 
 return function(p3, p4, p5, p6, Callback, p7)
-	-- upvalues: UseConversationSearchModule (copy), UseDispatchFunction (copy), UseStoreFunction (copy), ReactModule (copy), GetConversationStoreModule (copy), SearchIntroducedConversationIdsModule (copy), SignalsExperimentalModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), FetchLatestConversationDetailsModule (copy), T (copy), buildSearchItemList (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchResultsTelemetryModule (copy), T1 (copy), RoactPaginator (copy)
+	-- upvalues: UseConversationSearchModule (copy), UseDispatchFunction (copy), UseStoreFunction (copy), ReactModule (copy), GetConversationStoreModule (copy), SearchIntroducedConversationIdsModule (copy), SignalsExperimentalModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), FetchLatestConversationDetailsModule (copy), t (copy), buildSearchItemList (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchResultsTelemetryModule (copy), t1 (copy), RoactPaginator (copy)
 	local UseConversationSearchModuleResult = UseConversationSearchModule(p3, p4, p7)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseStoreResult = UseStoreFunction()
@@ -107,8 +100,8 @@ return function(p3, p4, p5, p6, Callback, p7)
 		end
 	end, { UseDispatchResult, Callback, UseStoreResult })
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseConversationSearchModuleResult (copy), T (upval), buildSearchItemList (upval), p5 (copy), p6 (copy)
-		return if UseConversationSearchModuleResult.isActive then buildSearchItemList(UseConversationSearchModuleResult.items, p5, p6) else T
+		-- upvalues: UseConversationSearchModuleResult (copy), t (upval), buildSearchItemList (upval), p5 (copy), p6 (copy)
+		return if UseConversationSearchModuleResult.isActive then buildSearchItemList(UseConversationSearchModuleResult.items, p5, p6) else t
 	end, {
 		UseConversationSearchModuleResult.isActive,
 		UseConversationSearchModuleResult.items,
@@ -133,6 +126,6 @@ return function(p3, p4, p5, p6, Callback, p7)
 			navigateToConversation = UseResult
 		}
 	else
-		return false, T1
+		return false, t1
 	end
 end

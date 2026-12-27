@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactGamepadModule = require(CorePackages.Packages.RoactGamepad)
@@ -29,7 +26,7 @@ end
 
 function ListSection.render(p1)
 	-- upvalues: RoactModule (copy), RoactGamepadModule (copy), ListEntryModule (copy), RoactFitComponents (copy)
-	local Map = {
+	local config = {
 		[0] = RoactModule.createElement(RoactGamepadModule.Focusable[ListEntryModule], {
 			text = p1.props.headerText,
 			hasBullet = false,
@@ -40,9 +37,9 @@ function ListSection.render(p1)
 		})
 	}
 	
-	for CountItems, Item in ipairs(p1.props.items) do
-		Map[CountItems] = RoactModule.createElement(RoactGamepadModule.Focusable[ListEntryModule], {
-			text = Item,
+	for CountItems, item in ipairs(p1.props.items) do
+		config[CountItems] = RoactModule.createElement(RoactGamepadModule.Focusable[ListEntryModule], {
+			text = item,
 			hasBullet = true,
 			layoutOrder = CountItems,
 			positionChangedCallback = if p1.props.isLastSection and CountItems == #p1.props.items then p1.lastEntryPositionChanged else nil,
@@ -63,7 +60,7 @@ function ListSection.render(p1)
 		NextSelectionUp = p1.props.NextSelectionUp,
 		NextSelectionDown = p1.props.NextSelectionDown,
 		[RoactModule.Ref] = p1.props.forwardRef
-	}, Map)
+	}, config)
 end
 
 return RoactModule.forwardRef(function(p2, ForwardRef)

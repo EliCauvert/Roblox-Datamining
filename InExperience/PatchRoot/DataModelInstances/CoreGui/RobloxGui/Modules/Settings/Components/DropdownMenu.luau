@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local RoactModule = require(CorePackages.Packages.Roact)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -34,10 +31,10 @@ return function(p1)
 	end)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), CaptionHeader (copy), UseStateResult2 (copy), UseStateResult2_1 (copy)
-		local T = {}
+		local t = {}
 		
 		for i, Text in pairs(p1.dropdownList) do
-			T[i] = {
+			t[i] = {
 				leftPaddingOffset = -12,
 				selectedIconPaddingRight = 12,
 				text = Text,
@@ -53,7 +50,7 @@ return function(p1)
 				selected = i == p1.selectedIndex
 			}
 		end
-		UseStateResult2_1(T)
+		UseStateResult2_1(t)
 	end, { p1.dropdownList, p1.selectedIndex })
 	
 	return RoactModule.createElement("Frame", {

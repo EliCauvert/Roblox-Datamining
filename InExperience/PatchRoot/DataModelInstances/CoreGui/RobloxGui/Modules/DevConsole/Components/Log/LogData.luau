@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local LogService = game:GetService("LogService")
+﻿local LogService = game:GetService("LogService")
 local TextService = game:GetService("TextService")
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local MainWindow = ConstantsModule.DefaultFontSize.MainWindow
@@ -17,8 +14,8 @@ local Patterns = {
 	"Type failed to learn"
 }
 local ConvertTimeStampModule = require(script.Parent.Parent.Parent.Util.convertTimeStamp)
-local Module = {}
-Module.__index = Module
+local LogDataModule = {}
+LogDataModule.__index = LogDataModule
 
 local function messageEntry(Text: string, p1, Type, Context)
 	-- upvalues: MaxStringSize (copy), TextService (copy), MainWindow (copy), Log (copy)
@@ -46,8 +43,8 @@ local function ignoreWarningMessageOnAdd(p1): boolean
 	end
 	local Flag = false
 	
-	for _, Pattern in ipairs(Patterns) do
-		if string.find(p1.Message, Pattern) ~= nil then
+	for _, pattern in ipairs(Patterns) do
+		if string.find(p1.Message, pattern) ~= nil then
 			Flag = true
 			
 			return Flag
@@ -61,19 +58,24 @@ local function isMessageFiltered(Key, Filters, SearchTerm: string): boolean
 	return (#SearchTerm ~= 0 or next(Filters)) and ((not next(Filters) or Filters[EnumToMsgTypeName[Key.Type]]) and (#SearchTerm <= 0 or string.find(Key.Message:lower(), SearchTerm:lower()) ~= nil))
 end
 
-local function validActiveFilters(Filters) --[[ Line: 99 | Recovered 3 calls inlined by the compiler ]]
+local function _(List)
 	local v1 = false
 	
-	for _, Filter in pairs(Filters) do
-		v1 = v1 or Filter
+	for _, value in pairs(List) do
+		v1 = v1 or value
 	end
 	return v1
 end
 
 local function filterMessages(LogDataSearched, IteratorResult, Filters, SearchTerm)
-	-- upvalues: isMessageFiltered (copy), messageEntry (copy), validActiveFilters (copy)
+	-- upvalues: isMessageFiltered (copy), messageEntry (copy)
 	LogDataSearched:reset()
-	if #SearchTerm == 0 and not validActiveFilters(Filters) then return end
+	local v2 = false
+	
+	for _, filter in pairs(Filters) do
+		v2 = v2 or filter
+	end
+	if #SearchTerm == 0 and not v2 then return end
 	local Count = 0
 	local Key = IteratorResult:next()
 	while Key do
@@ -93,7 +95,7 @@ local function filterMessages(LogDataSearched, IteratorResult, Filters, SearchTe
 	end
 end
 
-function Module:checkErrorWarningCounter(p2)
+function LogDataModule:checkErrorWarningCounter(p2)
 	if p2 == Enum.MessageType.MessageWarning.Value then
 		self._warningCount += 1
 		self._errorWarningSignal:Fire(self._errorCount, self._warningCount)
@@ -106,45 +108,45 @@ function Module:checkErrorWarningCounter(p2)
 	end
 end
 
-function Module.new(Number1)
-	-- upvalues: Module (copy), CircularBufferModule (copy), Number (copy), EnumToMsgTypeName (copy), SignalModule (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T._initialized = false
-	T._isRunning = false
-	T._isClient = Number1
-	T._logData = CircularBufferModule.new(Number)
-	T._logDataSearched = CircularBufferModule.new(Number)
-	T._searchTerm = ""
-	T._commandLineHistory = CircularBufferModule.new(100)
-	T._commandLineIndex = 0
-	T._filters = {}
+function LogDataModule.new(Number1)
+	-- upvalues: LogDataModule (copy), CircularBufferModule (copy), Number (copy), EnumToMsgTypeName (copy), SignalModule (copy)
+	local t = {}
+	setmetatable(t, LogDataModule)
+	t._initialized = false
+	t._isRunning = false
+	t._isClient = Number1
+	t._logData = CircularBufferModule.new(Number)
+	t._logDataSearched = CircularBufferModule.new(Number)
+	t._searchTerm = ""
+	t._commandLineHistory = CircularBufferModule.new(100)
+	t._commandLineIndex = 0
+	t._filters = {}
 	
-	for _, Value in pairs(EnumToMsgTypeName) do
-		T._filters[Value] = true
+	for _, value in pairs(EnumToMsgTypeName) do
+		t._filters[value] = true
 	end
-	T._errorCount = Number1 and 0
-	T._warningCount = Number1 and 0
-	T._logDataUpdate = SignalModule.new()
-	T._errorWarningSignal = Number1 and SignalModule.new()
-	T._filterUpdated = SignalModule.new()
+	t._errorCount = Number1 and 0
+	t._warningCount = Number1 and 0
+	t._logDataUpdate = SignalModule.new()
+	t._errorWarningSignal = Number1 and SignalModule.new()
+	t._filterUpdated = SignalModule.new()
 	
-	return T
+	return t
 end
 
-function Module:Signal()
+function LogDataModule:Signal()
 	return self._logDataUpdate
 end
 
-function Module:errorWarningSignal()
+function LogDataModule:errorWarningSignal()
 	return self._errorWarningSignal
 end
 
-function Module:filterUpdatedSignal()
+function LogDataModule:filterUpdatedSignal()
 	return self._filterUpdated
 end
 
-function Module:setSearchTerm(_searchTerm)
+function LogDataModule:setSearchTerm(_searchTerm)
 	-- upvalues: filterMessages (copy)
 	if self._searchTerm ~= _searchTerm then
 		self._searchTerm = _searchTerm
@@ -160,76 +162,90 @@ function Module:setSearchTerm(_searchTerm)
 	end
 end
 
-function Module:getSearchTerm()
+function LogDataModule:getSearchTerm()
 	return self._searchTerm
 end
 
-function Module:getCommandLineHistory()
+function LogDataModule:getCommandLineHistory()
 	return self._commandLineHistory
 end
 
-function Module:getCommandLineIndex()
+function LogDataModule:getCommandLineIndex()
 	return self._commandLineIndex
 end
 
-function Module:setCommandLineIndex(_commandLineIndex)
+function LogDataModule:setCommandLineIndex(_commandLineIndex)
 	self._commandLineIndex = _commandLineIndex
 end
 
-function Module:getFilters()
+function LogDataModule:getFilters()
 	return self._filters
 end
 
-function Module:setFilter(p2, p3)
-	-- upvalues: filterMessages (copy), validActiveFilters (copy)
+function LogDataModule:setFilter(p2, p3)
+	-- upvalues: filterMessages (copy)
 	local Filter = self._filters[p2]
 	self._filters[p2] = p3
-	if validActiveFilters(self._filters) then
+	local v3 = false
+	
+	for _, filter in pairs(self._filters) do
+		v3 = v3 or filter
+	end
+	if v3 then
 		filterMessages(self._logDataSearched, self._logData:iterator(), self._filters, self._searchTerm)
 		self._logDataUpdate:Fire(self._logDataSearched)
 		self._filterUpdated:Fire()
+		
+		return
 	else
 		self._filters[p2] = Filter
 	end
 end
 
-function Module:setFilters(_filters)
-	-- upvalues: filterMessages (copy), validActiveFilters (copy)
+function LogDataModule:setFilters(_filters)
+	-- upvalues: filterMessages (copy)
 	self._filters = _filters
-	if validActiveFilters(_filters) then
+	local v4 = false
+	
+	for _, filter in pairs(_filters) do
+		v4 = v4 or filter
+	end
+	if v4 then
 		filterMessages(self._logDataSearched, self._logData:iterator(), self._filters, self._searchTerm)
 		self._logDataUpdate:Fire(self._logDataSearched)
 		self._filterUpdated:Fire()
+		
+		return
 	else
 		self._logDataSearched:reset()
 		self._logDataUpdate:Fire(self._logData)
 	end
 end
 
-function Module.getLogData(p2)
-	return if #p2._logDataSearched:getData() > 0 then p2._logDataSearched else p2._logData
+function LogDataModule.getLogData(p4)
+	return if #p4._logDataSearched:getData() > 0 then p4._logDataSearched else p4._logData
 end
 
-function Module:getErrorWarningCount()
+function LogDataModule:getErrorWarningCount()
 	return self._errorCount, self._warningCount
 end
 
-function Module:isRunning()
+function LogDataModule:isRunning()
 	return self._initialized
 end
 
-function Module:start()
+function LogDataModule:start()
 	-- upvalues: LogService (copy), messageEntry (copy), ConvertTimeStampModule (copy), ignoreWarningMessageOnAdd (copy), isMessageFiltered (copy)
 	if self._isClient then
 		if not self._initialized then
 			self._initialized = true
 			
 			if #{} == 0 then
-				for _, Value in ipairs((LogService:GetLogHistory())) do
-					local MessageEntryResult = messageEntry(Value.message or "[DevConsole Error 1]", ConvertTimeStampModule(Value.timestamp), Value.messageType.Value, Value.context)
+				for _, value in ipairs((LogService:GetLogHistory())) do
+					local MessageEntryResult = messageEntry(value.message or "[DevConsole Error 1]", ConvertTimeStampModule(value.timestamp), value.messageType.Value, value.context)
 					
 					if not ignoreWarningMessageOnAdd(MessageEntryResult) then
-						self:checkErrorWarningCounter(Value.messageType.Value)
+						self:checkErrorWarningCounter(value.messageType.Value)
 						self._logData:push_back(MessageEntryResult)
 					end
 				end
@@ -248,6 +264,8 @@ function Module:start()
 				elseif isMessageFiltered(MessageEntryResult, self._filters, self._searchTerm) then
 					self._logDataSearched:push_back(MessageEntryResult)
 					self._logDataUpdate:Fire(self._logDataSearched)
+					
+					return
 				end
 			end
 		end)
@@ -264,6 +282,8 @@ function Module:start()
 				elseif isMessageFiltered(MessageEntryResult, self._filters, self._searchTerm) then
 					self._logDataSearched:push_back(MessageEntryResult)
 					self._logDataUpdate:Fire(self._logDataSearched)
+					
+					return
 				end
 			end
 		end)
@@ -282,6 +302,8 @@ function Module:start()
 						elseif isMessageFiltered(MessageEntryResult, self._filters, self._searchTerm) then
 							self._logDataSearched:push_back(MessageEntryResult)
 							self._logDataUpdate:Fire(self._logDataSearched)
+							
+							return
 						end
 					end
 				end
@@ -292,7 +314,7 @@ function Module:start()
 	self._isRunning = true
 end
 
-function Module:stop()
+function LogDataModule:stop()
 	self._initialized = false
 	self._isRunning = false
 	
@@ -304,4 +326,4 @@ function Module:stop()
 	end
 end
 
-return Module
+return LogDataModule

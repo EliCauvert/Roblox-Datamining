@@ -1,26 +1,23 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local _ = require(script:FindFirstAncestor("AvatarExperienceCatalog").Models.WidgetListInfo)
+﻿local _ = require(script:FindFirstAncestor("AvatarExperienceCatalog").Models.WidgetListInfo)
 
 return function(List)
-	local Flags = {
+	local config = {
 		isCreatorNameVisible = false,
 		isTitleVisible = false,
 		isPriceVisible = false
 	}
 	
 	if not List then
-		return Flags
+		return config
 	end
-	for _, Value in List do
-		if Value.contentType == "AgentName" then
-			Flags.isCreatorNameVisible = true
-		elseif Value.contentType == "Price" then
-			Flags.isPriceVisible = true
-		elseif Value.contentType == "ItemName" then
-			Flags.isTitleVisible = true
+	for _, value in List do
+		if value.contentType == "AgentName" then
+			config.isCreatorNameVisible = true
+		elseif value.contentType == "Price" then
+			config.isPriceVisible = true
+		elseif value.contentType == "ItemName" then
+			config.isTitleVisible = true
 		end
 	end
-	return Flags
+	return config
 end

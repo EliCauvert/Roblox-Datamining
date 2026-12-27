@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -12,10 +9,10 @@ local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagMomentsTextOverlayDragToDeleteRefinementModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayDragToDeleteRefinement)
 local _Color3 = Color3.fromHex("121215")
-local Properties = { Transparency = 0.2, Color3 = Color3.new(1, 1, 1) }
+local Style = { Transparency = 0.2, Color3 = Color3.new(1, 1, 1) }
 
 return ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: FFlagMomentsTextOverlayDragToDeleteRefinementModule (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), Text (copy), FoundationModule (copy), Icon (copy), BuilderIconsModule (copy), _Color3 (copy), Properties (copy)
+	-- upvalues: FFlagMomentsTextOverlayDragToDeleteRefinementModule (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), Text (copy), FoundationModule (copy), Icon (copy), BuilderIconsModule (copy), _Color3 (copy), Style (copy)
 	if FFlagMomentsTextOverlayDragToDeleteRefinementModule then
 		local UseTokensResult = UseTokensFunction()
 		
@@ -80,7 +77,7 @@ return ReactModule.forwardRef(function(p1, Ref)
 				Icon = ReactModule.createElement(Icon, {
 					name = BuilderIconsModule.Icon.TrashCan,
 					size = FoundationModule.Enums.IconSize.Small,
-					style = Properties
+					style = Style
 				})
 			})
 		})

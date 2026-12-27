@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("ExpChat").Parent
+﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
 local List = require(Parent.llama).List
 local NewResult = require(Parent.ExpChatShared).Logger:new("ExpChat/" .. script.Name)
 local SanitizeForRichTextModule = require(script.Parent.sanitizeForRichText)
@@ -38,6 +35,8 @@ return function(p1, p2, Metadata, Translator, TextChannel, p3, Callback)
 				Joined = Callback(Joined)
 			end
 			TextChannel:DisplaySystemMessage(Joined, Metadata)
+			
+			return
 		else
 			TextChannel:DisplaySystemMessage(SanitizeForRichTextModule(Joined), Metadata)
 		end

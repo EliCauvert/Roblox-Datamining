@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+﻿local _ = require(script.Parent.types)
 
-local _ = require(script.Parent.types)
-
-local function createMockRouteState(Key, Params, Routes, IsTransitioning)
-	local Data = {
+local function _(Key, Params, Routes, IsTransitioning)
+	local config = {
 		key = Key,
 		routeName = Key,
 		params = Params,
@@ -12,15 +9,15 @@ local function createMockRouteState(Key, Params, Routes, IsTransitioning)
 	}
 	
 	if Routes ~= nil then
-		Data.routes = Routes
-		Data.index = #Routes
+		config.routes = Routes
+		config.index = #Routes
 	end
-	return Data
+	return config
 end
 
 return {
 	createMockStackState = function(Key, Routes)
-		local Data = {
+		local config = {
 			params = nil,
 			isTransitioning = false,
 			key = Key,
@@ -28,13 +25,13 @@ return {
 		}
 		
 		if Routes ~= nil then
-			Data.routes = Routes
-			Data.index = #Routes
+			config.routes = Routes
+			config.index = #Routes
 		end
-		return Data
+		return config
 	end,
 	createMockSwitchState = function(Key, Routes)
-		local Data = {
+		local config = {
 			params = nil,
 			isTransitioning = nil,
 			key = Key,
@@ -42,10 +39,10 @@ return {
 		}
 		
 		if Routes ~= nil then
-			Data.routes = Routes
-			Data.index = #Routes
+			config.routes = Routes
+			config.index = #Routes
 		end
-		return Data
+		return config
 	end,
 	createMockScreenState = function(Key, Params)
 		return {

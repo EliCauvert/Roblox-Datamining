@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CryoModule = require(Parent.Cryo)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
@@ -32,8 +29,8 @@ local function createInsightBucket()
 				local RankingStrategy = nil
 				local Count = nil
 				
-				for _, Value in KeysResult do
-					local PendingFetchOption = PendingFetchOptions[Value]
+				for _, value in KeysResult do
+					local PendingFetchOption = PendingFetchOptions[value]
 					
 					if PendingFetchOption then
 						if RankingStrategy == nil then
@@ -42,7 +39,7 @@ local function createInsightBucket()
 						if Count == nil then
 							Count = PendingFetchOption.count
 						end
-						PendingFetchOptions[Value] = nil
+						PendingFetchOptions[value] = nil
 					end
 				end
 				return MultiGetProfileInsightsModule({
@@ -52,21 +49,21 @@ local function createInsightBucket()
 				}):andThen(function(Result)
 					-- upvalues: ProfileInsightsModel (upval), KeysResult (copy)
 					local ProfileInsightsList = ProfileInsightsModel.createProfileInsightsList(if Result then Result.userInsights else nil)
-					local T = {}
+					local t = {}
 					
 					for _, TargetUserId in KeysResult do
-						T[TargetUserId] = {
+						t[TargetUserId] = {
 							isOfflineFrequents = false,
 							targetUserId = TargetUserId,
 							mutualFriends = {}
 						}
 					end
-					for _, Value in ProfileInsightsList do
-						if T[Value.targetUserId] ~= nil then
-							T[Value.targetUserId] = Value
+					for _, value in ProfileInsightsList do
+						if t[value.targetUserId] ~= nil then
+							t[value.targetUserId] = value
 						end
 					end
-					return T
+					return t
 				end)
 			end
 		}),
@@ -76,29 +73,29 @@ end
 
 local function createProfileInsightsStoreKeyedByRankingStrategy()
 	-- upvalues: createInsightBucket (copy)
-	local T = {}
+	local t = {}
 	
-	local function getBucket(p2)
-		-- upvalues: T (copy), createInsightBucket (upval)
-		local p3 = p2 or ""
-		local Entry = T[p3]
+	local function _(p2)
+		-- upvalues: t (copy), createInsightBucket (upval)
+		local P2 = p2 or ""
+		local Entry = t[P2]
 		
 		if Entry == nil then
 			Entry = createInsightBucket()
-			T[p3] = Entry
+			t[P2] = Entry
 		end
 		return Entry
 	end
 	
 	return {
 		GetProfileInsight = function(p2, p3)
-			-- upvalues: T (copy), createInsightBucket (upval)
+			-- upvalues: t (copy), createInsightBucket (upval)
 			local RankingStrategy = (if p3 then p3.rankingStrategy else nil) or ""
-			local Entry = T[RankingStrategy]
+			local Entry = t[RankingStrategy]
 			
 			if Entry == nil then
 				Entry = createInsightBucket()
-				T[RankingStrategy] = Entry
+				t[RankingStrategy] = Entry
 			end
 			if p3 and p3.skipFetch then
 				return Entry.resolver.getCachedItem(p2)
@@ -109,15 +106,15 @@ local function createProfileInsightsStoreKeyedByRankingStrategy()
 			return Entry.resolver.getAndFetchItem(p2)
 		end,
 		clear = function()
-			-- upvalues: T (copy)
-			for _, Value in T do
-				Value.resolver.clear()
+			-- upvalues: t (copy)
+			for _, value in t do
+				value.resolver.clear()
 			end
 		end,
 		dispose = function()
-			-- upvalues: T (copy)
-			for _, Value in T do
-				Value.resolver.dispose()
+			-- upvalues: t (copy)
+			for _, value in t do
+				value.resolver.dispose()
 			end
 		end
 	}
@@ -126,18 +123,18 @@ end
 local function createProfileInsightsStore()
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), ProfileInsightsStoreProcessDelaySec (copy), CryoModule (copy), MultiGetProfileInsightsModule (copy), ProfileInsightsModel (copy)
 	local DataCacheModule = CreateDataCacheModule()
-	local T = {}
+	local t = {}
 	local DataResolverModule = CreateDataResolverModule({
 		cache = DataCacheModule,
 		queueProcessDelaySec = ProfileInsightsStoreProcessDelaySec,
 		fetchFn = function(p2)
-			-- upvalues: CryoModule (upval), T (copy), MultiGetProfileInsightsModule (upval), ProfileInsightsModel (upval)
+			-- upvalues: CryoModule (upval), t (copy), MultiGetProfileInsightsModule (upval), ProfileInsightsModel (upval)
 			local KeysResult = CryoModule.Dictionary.keys(p2)
 			local RankingStrategy = nil
 			local Count = nil
 			
-			for _, Value in KeysResult do
-				local Entry = T[Value]
+			for _, value in KeysResult do
+				local Entry = t[value]
 				
 				if Entry then
 					if RankingStrategy == nil then
@@ -146,7 +143,7 @@ local function createProfileInsightsStore()
 					if Count == nil then
 						Count = Entry.count
 					end
-					T[Value] = nil
+					t[value] = nil
 				end
 			end
 			return MultiGetProfileInsightsModule({
@@ -156,33 +153,33 @@ local function createProfileInsightsStore()
 			}):andThen(function(Result)
 				-- upvalues: ProfileInsightsModel (upval), KeysResult (copy)
 				local ProfileInsightsList = ProfileInsightsModel.createProfileInsightsList(if Result then Result.userInsights else nil)
-				local T = {}
+				local t = {}
 				
 				for _, TargetUserId in KeysResult do
-					T[TargetUserId] = {
+					t[TargetUserId] = {
 						isOfflineFrequents = false,
 						targetUserId = TargetUserId,
 						mutualFriends = {}
 					}
 				end
-				for _, Value in ProfileInsightsList do
-					if T[Value.targetUserId] ~= nil then
-						T[Value.targetUserId] = Value
+				for _, value in ProfileInsightsList do
+					if t[value.targetUserId] ~= nil then
+						t[value.targetUserId] = value
 					end
 				end
-				return T
+				return t
 			end)
 		end
 	})
 	
 	return {
 		GetProfileInsight = function(Key, p3)
-			-- upvalues: DataResolverModule (copy), T (copy)
+			-- upvalues: DataResolverModule (copy), t (copy)
 			if p3 and p3.skipFetch then
 				return DataResolverModule.getCachedItem(Key)
 			end
 			if p3 then
-				T[Key] = { rankingStrategy = p3.rankingStrategy, count = p3.count }
+				t[Key] = { rankingStrategy = p3.rankingStrategy, count = p3.count }
 			end
 			return DataResolverModule.getAndFetchItem(Key)
 		end,

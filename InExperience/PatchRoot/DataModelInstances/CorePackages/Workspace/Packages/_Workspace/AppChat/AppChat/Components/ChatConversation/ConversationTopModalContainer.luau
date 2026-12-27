@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local NewResult = require(AppChat.Logger):new(script.Name)
 local FoundationModule = require(Parent.Foundation)
@@ -28,22 +25,22 @@ local FIntAppChatModalSeenImpressionDelayMsModule = require(AppChat.Flags.FIntAp
 local FFlagAppChatUseSignalsForModalsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForModals)
 local GetModalsStoreModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Stores.GetModalsStore) else nil
 local UseConversationModalModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Hooks.useConversationModal) else nil
-local Methods = { setModalHeight = function(_) end }
-local Map = {
+local config = { setModalHeight = function(_) end }
+local config1 = {
 	[ConversationTopModal.AddTrustedConnection] = ConversationBannerContainerModule,
 	[ConversationTopModal.TrustedConnectionRequest] = ConversationBannerContainerModule
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), Methods (copy), FFlagAppChatUseSignalsForModalsModule (copy), UseConversationModalModule (copy), GetModalsStoreModule (copy), ModalConfigurationModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), Map (copy), UseDispatchFunction (copy), UseRecordModalSequenceResponseForConversationModule (copy), ReactModule (copy), UseIsGuiInChatVisibleModule (copy), SduiConstantsModule (copy), UseComponentConfigFunction (copy), UseRecordModalSeenWithDelayModule (copy), ModalSequence (copy), FIntAppChatModalSeenImpressionDelayMsModule (copy), NewResult (copy), DismissedChatModalModule (copy), AppChatNetworkingModule (copy), SduiFeatureEntryPoint (copy), ConversationTopModal (copy), FoundationModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(Methods, p1)
+	-- upvalues: CryoModule (copy), config (copy), FFlagAppChatUseSignalsForModalsModule (copy), UseConversationModalModule (copy), GetModalsStoreModule (copy), ModalConfigurationModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), config1 (copy), UseDispatchFunction (copy), UseRecordModalSequenceResponseForConversationModule (copy), ReactModule (copy), UseIsGuiInChatVisibleModule (copy), SduiConstantsModule (copy), UseComponentConfigFunction (copy), UseRecordModalSeenWithDelayModule (copy), ModalSequence (copy), FIntAppChatModalSeenImpressionDelayMsModule (copy), NewResult (copy), DismissedChatModalModule (copy), AppChatNetworkingModule (copy), SduiFeatureEntryPoint (copy), ConversationTopModal (copy), FoundationModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseConversationModalModuleResult = nil
 	UseConversationModalModuleResult = if FFlagAppChatUseSignalsForModalsModule then UseConversationModalModule(GetModalsStoreModule(false).getConversationTopModals, UnionResult.conversationId) or ModalConfigurationModule.defaultConversationTopModal else UseSelectorFunction(function(p2)
 		-- upvalues: GetDeepValue2Module (upval), UnionResult (copy), ModalConfigurationModule (upval)
 		return GetDeepValue2Module(p2, `ChatAppReducer.Modals.conversationTopModals.{UnionResult.conversationId}`) or ModalConfigurationModule.default
 	end)
 	local ModalLayout = UseConversationModalModuleResult.modal_layout
-	local Entry = Map[UseConversationModalModuleResult.modal_variant]
+	local Entry = config1[UseConversationModalModuleResult.modal_variant]
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRecordModalSequenceResponseForConversationModuleResult = UseRecordModalSequenceResponseForConversationModule(UnionResult.conversationId)
 	local UseRefResult = ReactModule.useRef(nil)

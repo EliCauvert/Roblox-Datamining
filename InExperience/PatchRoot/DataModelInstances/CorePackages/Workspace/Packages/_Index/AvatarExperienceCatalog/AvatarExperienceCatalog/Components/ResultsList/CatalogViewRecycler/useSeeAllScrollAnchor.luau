@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AvatarExperienceUIKit.RecycledFeedTypes)
 local _ = require(script.Parent.Parent.WidgetListInfoViewModel)
@@ -24,10 +21,6 @@ return function(p1, Callback)
 		local Current = UseRefResult.current
 		local Current1 = p1.current
 		
-		if Current == nil or Current1 == nil then
-			return false
-		else
-			return Current1:restoreScrollAnchorSnapshot(Current)
-		end
+		return Current ~= nil and Current1 ~= nil and Current1:restoreScrollAnchorSnapshot(Current)
 	end, { p1 }))
 end

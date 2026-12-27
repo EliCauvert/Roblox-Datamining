@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local AppTopBanner = script:FindFirstAncestor("AppTopBanner")
+﻿local AppTopBanner = script:FindFirstAncestor("AppTopBanner")
 local Parent = AppTopBanner.Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -15,11 +12,11 @@ local AppTopBannerTypeModule = require(AppTopBanner.Enums.AppTopBannerType)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
-local Config = { deviceStatusBarHeight = 0, contentMaps = {} }
+local config = { deviceStatusBarHeight = 0, contentMaps = {} }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseTokensFunction (copy), ReactModule (copy), FFlagUseSignalsForAppTopBanner (copy), GetAppTopBannerStoreModule (copy), UseSignalState (copy), UseSelectorFunction (copy), AppTopBannerTypeModule (copy), FoundationModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), ReactModule (copy), FFlagUseSignalsForAppTopBanner (copy), GetAppTopBannerStoreModule (copy), UseSignalState (copy), UseSelectorFunction (copy), AppTopBannerTypeModule (copy), FoundationModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local AppTopBannerStoreModule = if FFlagUseSignalsForAppTopBanner then GetAppTopBannerStoreModule(false) else nil
@@ -56,6 +53,8 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UseSignalStateResult (ref), UseSignalStateResult3 (ref), UseStateResult2 (copy), UseSignalStateResult2 (ref), JoinResult (ref)
 		if UseSignalStateResult and not UseSignalStateResult3 then
 			UseStateResult2(UseSignalStateResult2 + JoinResult.deviceStatusBarHeight)
+			
+			return
 		else
 			UseStateResult2(0)
 		end
@@ -65,11 +64,10 @@ return ReactModule.memo(function(p1)
 		JoinResult.deviceStatusBarHeight,
 		UseSignalStateResult3
 	})
-	local UseSignalStateResult4 = if FFlagUseSignalsForAppTopBanner then UseSignalState(AppTopBannerStoreModule.getAppTopBannerType) else UseSelectorFunction((ReactModule.useCallback(function(p2)
+	local ContentMap = JoinResult.contentMaps[if FFlagUseSignalsForAppTopBanner then UseSignalState(AppTopBannerStoreModule.getAppTopBannerType) else UseSelectorFunction((ReactModule.useCallback(function(p2)
 		-- upvalues: AppTopBannerTypeModule (upval)
 		return if p2.AppTopBanner then p2.AppTopBanner.appTopBannerType else AppTopBannerTypeModule.None
-	end, {})))
-	local ContentMap = JoinResult.contentMaps[UseSignalStateResult4]
+	end, {})))]
 	local Element = ReactModule.createElement(FoundationModule.View, {
 		Size = UDim2.new(1, 0, 0, UseStateResult),
 		backgroundStyle = UseTokensResult.Color.Extended.Green.Green_800,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -17,9 +14,8 @@ local IconName = FoundationModule.Enums.IconName
 local UsePlaceholderLocalizationModule = require(script.Parent.Parent.Hooks.usePlaceholderLocalization)
 local FlyoutAnalyticsModule = require(script.Parent.Parent.Analytics.FlyoutAnalytics)
 local FlyoutContentSettingsModule = require(script.Parent.Parent.Config.FlyoutContentSettings)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local FFlagBlackbirdUpdateStringFlyoutMenu = SharedFlagsModule.FFlagBlackbirdUpdateStringFlyoutMenu
+local FFlagBlackbirdUpdateStringFlyoutMenu = require(Parent.SharedFlags).FFlagBlackbirdUpdateStringFlyoutMenu
 local FixFlyoutMenuTextWrap = game:DefineFastFlag("FixFlyoutMenuTextWrap", false)
 local FlyoutBlackbirdBannerFlexLayout = game:DefineFastFlag("FlyoutBlackbirdBannerFlexLayout", false)
 
@@ -35,12 +31,12 @@ return function(p1)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), FlyoutContentSettingsModule (upval), FlyoutAnalyticsModule (upval)
 		p1.closeDrawer()
-		local Data = { name = AppPage.Blackbird }
+		local config = { name = AppPage.Blackbird }
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 		local Blackbird = FlyoutContentSettingsModule.ItemType.Blackbird
 		
@@ -49,12 +45,37 @@ return function(p1)
 		end
 	end, { p1.closeDrawer })
 	
-	if FixFlyoutMenuTextWrap and FlyoutBlackbirdBannerFlexLayout then
-		return ReactModule.createElement(FoundationModule.View, {
-			tag = "row align-y-center gap-medium size-full-0 auto-y padding-x-medium padding-y-xlarge",
-			testId = "--core-ui-flyout-blackbird-upsell",
-			onActivated = UseResult,
-			LayoutOrder = p1.layoutOrder
+	return if FixFlyoutMenuTextWrap and FlyoutBlackbirdBannerFlexLayout then ReactModule.createElement(FoundationModule.View, {
+		tag = "row align-y-center gap-medium size-full-0 auto-y padding-x-medium padding-y-xlarge",
+		testId = "--core-ui-flyout-blackbird-upsell",
+		onActivated = UseResult,
+		LayoutOrder = p1.layoutOrder
+	}, {
+		BlackbirdIcon = ReactModule.createElement(Icon, {
+			LayoutOrder = 1,
+			style = UseTokensResult.Color.Content.Emphasis,
+			name = IconName.RobloxPlus,
+			size = IconSize.Medium
+		}),
+		BannerText = ReactModule.createElement(Text, {
+			tag = "fill auto-y text-body-small text-wrap text-align-x-left content-emphasis",
+			LayoutOrder = 2,
+			Text = UseLocalizationResult.bannerText
+		}),
+		ChevronIcon = ReactModule.createElement(Icon, {
+			LayoutOrder = 3,
+			name = IconName.ChevronLargeRight,
+			size = IconSize.Medium,
+			style = UseTokensResult.Color.Content.Default
+		})
+	}) else ReactModule.createElement(FoundationModule.View, {
+		tag = "size-full-0 auto-y padding-x-medium padding-y-xlarge",
+		testId = "--core-ui-flyout-blackbird-upsell",
+		onActivated = UseResult,
+		LayoutOrder = p1.layoutOrder
+	}, {
+		ContentContainer = ReactModule.createElement(FoundationModule.View, {
+			tag = "position-center-left anchor-center-left auto-xy align-y-center row gap-medium"
 		}, {
 			BlackbirdIcon = ReactModule.createElement(Icon, {
 				LayoutOrder = 1,
@@ -63,48 +84,19 @@ return function(p1)
 				size = IconSize.Medium
 			}),
 			BannerText = ReactModule.createElement(Text, {
-				tag = "fill auto-y text-body-small text-wrap text-align-x-left content-emphasis",
+				tag = "text-body-small text-align-x-left text-wrap content-emphasis",
 				LayoutOrder = 2,
+				Size = if FixFlyoutMenuTextWrap then UDim2.new(0.75, 0, 0, 0) else UDim2.new(0.65, 0, 0, 0),
+				AutomaticSize = Enum.AutomaticSize.Y,
 				Text = UseLocalizationResult.bannerText
-			}),
-			ChevronIcon = ReactModule.createElement(Icon, {
-				LayoutOrder = 3,
-				name = IconName.ChevronLargeRight,
-				size = IconSize.Medium,
-				style = UseTokensResult.Color.Content.Default
 			})
+		}),
+		ChevronIcon = ReactModule.createElement(Icon, {
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, 0, 0.5, 0),
+			name = IconName.ChevronLargeRight,
+			size = IconSize.Medium,
+			style = UseTokensResult.Color.Content.Default
 		})
-	else
-		return ReactModule.createElement(FoundationModule.View, {
-			tag = "size-full-0 auto-y padding-x-medium padding-y-xlarge",
-			testId = "--core-ui-flyout-blackbird-upsell",
-			onActivated = UseResult,
-			LayoutOrder = p1.layoutOrder
-		}, {
-			ContentContainer = ReactModule.createElement(FoundationModule.View, {
-				tag = "position-center-left anchor-center-left auto-xy align-y-center row gap-medium"
-			}, {
-				BlackbirdIcon = ReactModule.createElement(Icon, {
-					LayoutOrder = 1,
-					style = UseTokensResult.Color.Content.Emphasis,
-					name = IconName.RobloxPlus,
-					size = IconSize.Medium
-				}),
-				BannerText = ReactModule.createElement(Text, {
-					tag = "text-body-small text-align-x-left text-wrap content-emphasis",
-					LayoutOrder = 2,
-					Size = if FixFlyoutMenuTextWrap then UDim2.new(0.75, 0, 0, 0) else UDim2.new(0.65, 0, 0, 0),
-					AutomaticSize = Enum.AutomaticSize.Y,
-					Text = UseLocalizationResult.bannerText
-				})
-			}),
-			ChevronIcon = ReactModule.createElement(Icon, {
-				AnchorPoint = Vector2.new(1, 0.5),
-				Position = UDim2.new(1, 0, 0.5, 0),
-				name = IconName.ChevronLargeRight,
-				size = IconSize.Medium,
-				style = UseTokensResult.Color.Content.Default
-			})
-		})
-	end
+	})
 end

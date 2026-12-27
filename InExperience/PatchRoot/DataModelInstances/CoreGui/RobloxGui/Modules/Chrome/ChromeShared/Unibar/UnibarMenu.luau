@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.3ms ]]
-
-local ChromeShared = script:FindFirstAncestor("ChromeShared")
+﻿local ChromeShared = script:FindFirstAncestor("ChromeShared")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local ContextActionService = game:GetService("ContextActionService")
@@ -101,7 +98,6 @@ end
 function IconDivider(p1)
 	-- upvalues: UseStyleFunction (copy), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy)
 	local UseStyleResult = UseStyleFunction()
-	local IconDividerPosition = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_DIVIDER_POSITION else ConstantsModule.ICON_DIVIDER_POSITION
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -111,20 +107,20 @@ function IconDivider(p1)
 	}, {
 		DividerBar = ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
-			Position = IconDividerPosition,
+			Position = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_DIVIDER_POSITION else ConstantsModule.ICON_DIVIDER_POSITION,
 			AnchorPoint = Vector2.new(0, 0.5),
 			Size = ConstantsModule.ICON_DIVIDER_SIZE,
 			BackgroundColor3 = UseStyleResult.Theme.Divider.Color,
-			BackgroundTransparency = if p1.toggleTransition then p1.toggleTransition:map(function(A: number): number
+			BackgroundTransparency = if p1.toggleTransition then p1.toggleTransition:map(function(p2: number): number
 				-- upvalues: UseStyleResult (copy)
-				return UseStyleResult.Theme.Divider.Transparency + (1 - A) * (1 - UseStyleResult.Theme.Divider.Transparency)
+				return UseStyleResult.Theme.Divider.Transparency + (1 - p2) * (1 - UseStyleResult.Theme.Divider.Transparency)
 			end) else UseStyleResult.Theme.Divider.Transparency,
 			Visible = p1.visible or true
 		})
 	})
 end
 
-local function getSelectedChild(p1, p2)
+local function _(p1, p2)
 	-- upvalues: ConstantsModule (copy)
 	return p1.current:FindFirstChild(ConstantsModule.ICON_NAME_PREFIX .. tostring(p2), true)
 end
@@ -145,6 +141,8 @@ function AnimationStateHelper(p1)
 					elseif UserInputState == Enum.UserInputState.End then
 						ServiceModule:disableFocusNav()
 						GuiService.SelectedCoreObject = nil
+						
+						return
 					end
 				end, false, Enum.KeyCode.ButtonB)
 			end
@@ -166,9 +164,13 @@ function AnimationStateHelper(p1)
 						ServiceModule:selectedItem():set("nine_dot")
 					end
 					ServiceModule:toggleSubMenu("nine_dot")
+					
+					return
 				end
 			elseif p1.menuFrameRef.current then
 				GuiService:Select(p1.menuFrameRef.current)
+				
+				return
 			end
 		else
 			ContextActionService:UnbindCoreAction("RBXEscapeUnibar")
@@ -209,6 +211,8 @@ function AnimationStateHelper(p1)
 					break
 				end
 			end)))
+			
+			return
 		end
 	end, {
 		UseObservableValueModuleResult1,
@@ -218,20 +222,20 @@ function AnimationStateHelper(p1)
 	return nil
 end
 
-function linearInterpolation(Scale, Scale1, A: number)
-	return Scale * (1 - A) + Scale1 * A
+function linearInterpolation(p2, p3, p4: number)
+	return p2 * (1 - p4) + p3 * p4
 end
 
 function IconPositionBinding(p2, p3, p4, p5, p6, p7, p8, p9, p10)
 	-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy)
-	local UnibarEndPadding = nil
-	UnibarEndPadding = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().UNIBAR_END_PADDING else ConstantsModule.UNIBAR_END_PADDING
+	local UNIBARENDPADDING = nil
+	UNIBARENDPADDING = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().UNIBAR_END_PADDING else ConstantsModule.UNIBAR_END_PADDING
 	
 	return (ReactModule.joinBindings({ p2, p6, p7 }):map(function(Entry): UDim2
-		-- upvalues: p10 (copy), p4 (copy), p3 (copy), p5 (copy), p9 (copy), p8 (copy), UnibarEndPadding (ref)
+		-- upvalues: p10 (copy), p4 (copy), p3 (copy), p5 (copy), p9 (copy), p8 (copy), UNIBARENDPADDING (ref)
 		local v1 = if p9 and not p8 then p5 - Entry[3] else p5
 		
-		return UDim2.new(0, UnibarEndPadding + v1 + ((if p10.current then linearInterpolation(p4, p3, Entry[2]) else linearInterpolation(p3, p4, Entry[2])) - v1) * Entry[1], 0, 0)
+		return UDim2.new(0, UNIBARENDPADDING + v1 + ((if p10.current then linearInterpolation(p4, p3, Entry[2]) else linearInterpolation(p3, p4, Entry[2])) - v1) * Entry[1], 0, 0)
 	end))
 end
 
@@ -248,23 +252,23 @@ end
 
 function Unibar(p2)
 	-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), Stores (copy), UseChromeMenuItemsModule (copy), ReactOtterModule (copy), ServiceModule (copy), FFlagReduceTopBarInsetsWhileHidden (copy), GamepadConnectorModule (copy), UseMappedObservableValueModule (copy), IconHostModule (copy), CreateEffectFunction (copy), UseStyleFunction (copy), FFlagUnibarMenuOpenSubmenu (copy)
-	local IconCellWidth = nil
-	local UnibarEndPadding = nil
+	local ICONCELLWIDTH = nil
+	local UNIBARENDPADDING = nil
 	
 	if FFlagTokenizeUnibarConstantsWithStyleProvider then
 		local UseResult = UnibarStyle.use()
-		IconCellWidth = UseResult.ICON_CELL_WIDTH
-		UnibarEndPadding = UseResult.UNIBAR_END_PADDING
+		ICONCELLWIDTH = UseResult.ICON_CELL_WIDTH
+		UNIBARENDPADDING = UseResult.UNIBAR_END_PADDING
 	else
-		IconCellWidth = ConstantsModule.ICON_CELL_WIDTH
-		UnibarEndPadding = ConstantsModule.UNIBAR_END_PADDING
+		ICONCELLWIDTH = ConstantsModule.ICON_CELL_WIDTH
+		UNIBARENDPADDING = ConstantsModule.UNIBAR_END_PADDING
 	end
-	local NewDividerCellWidths = {}
+	local NewDIVIDERCELLWIDTHs = {}
 	local UseRefResult = ReactModule.useRef({})
 	local UseRefResult1 = ReactModule.useRef(Vector2.zero)
 	local UseRefResult2 = ReactModule.useRef(Vector2.zero)
 	local UseRefResult3 = if FFlagAddUILessMode and FIntAddUILessModeVariant ~= 0 and Stores.GetUILessStore then ReactModule.useRef(Stores.GetUILessStore(false)) else nil
-	local Enabled = false
+	local v1 = false
 	local Current = UseRefResult.current or {}
 	local UseChromeMenuItemsModuleResult = UseChromeMenuItemsModule()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1)
@@ -278,9 +282,9 @@ function Unibar(p2)
 	local UseAnimatedBindingResult5, UseAnimatedBindingResult2_4 = ReactOtterModule.useAnimatedBinding(if IsNineDot then 1 else 0)
 	local Elements = {}
 	local Count = 0
-	local NewDividerCellWidth = 0
+	local NewDIVIDERCELLWIDTH = 0
 	local Total = 0
-	local A = 0
+	local v2 = 0
 	local X = 0
 	local UseResult = ReactModule.useCallback(function(Frame: Frame)
 		-- upvalues: UseRefResult1 (copy), ServiceModule (upval), FFlagReduceTopBarInsetsWhileHidden (upval), UseRefResult2 (copy), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), UseRefResult3 (ref), GamepadConnectorModule (upval), p2 (copy), ConstantsModule (upval)
@@ -311,87 +315,89 @@ function Unibar(p2)
 		if FFlagReduceTopBarInsetsWhileHidden and GamepadConnectorModule then
 			if Frame and p2.onAreaChanged and GamepadConnectorModule:getShowTopBar():get() then
 				p2.onAreaChanged(ConstantsModule.UNIBAR_KEEP_OUT_AREA_ID, ZeroVector, ZeroVector1)
+				
+				return
 			end
 		elseif FFlagAddUILessMode and FIntAddUILessModeVariant ~= 0 and UseRefResult3.current.getUILessModeEnabled(false) then
 			if Frame and p2.onAreaChanged and UseRefResult3.current.getUIVisible(false) then
 				p2.onAreaChanged(ConstantsModule.UNIBAR_KEEP_OUT_AREA_ID, ZeroVector, ZeroVector1)
+				
+				return
 			end
 		elseif Frame and p2.onAreaChanged then
 			p2.onAreaChanged(ConstantsModule.UNIBAR_KEEP_OUT_AREA_ID, ZeroVector, Frame.AbsoluteSize)
 		end
 	end, {})
 	local MapResult = ReactModule.joinBindings({ UseAnimatedBindingResult1, UseAnimatedBindingResult3 }):map(function(Entry): UDim2
-		-- upvalues: A (ref), IconCellWidth (ref)
-		return UDim2.new(0, linearInterpolation(A, Entry[2], Entry[1]), 0, IconCellWidth)
+		-- upvalues: v2 (ref), ICONCELLWIDTH (ref)
+		return UDim2.new(0, linearInterpolation(v2, Entry[2], Entry[1]), 0, ICONCELLWIDTH)
 	end)
 	local UseMappedObservableValueModuleResult = UseMappedObservableValueModule(ServiceModule:orderAlignment(), isLeft)
 	
-	for _, Value in UseChromeMenuItemsModuleResult do
-		if Value.integration.availability:get() == ServiceModule.AvailabilitySignal.Pinned then
+	for _, value in UseChromeMenuItemsModuleResult do
+		if value.integration.availability:get() == ServiceModule.AvailabilitySignal.Pinned then
 			Count += 1
 		end
 	end
 	local Largest: number = if UseMappedObservableValueModuleResult then 1 else math.max(Count - 1, 0)
-	
 	for i, Integration in UseChromeMenuItemsModuleResult do
 		if Integration.isDivider then
-			local CurrentEntry = Current[Integration.id] or NewDividerCellWidth
-			NewDividerCellWidths[Integration.id] = NewDividerCellWidth
-			Enabled = Enabled or CurrentEntry ~= NewDividerCellWidth
-			local IconPositionBindingResult = IconPositionBinding(UseAnimatedBindingResult, CurrentEntry, NewDividerCellWidth, NewDividerCellWidth + IconCellWidth * Largest, UseAnimatedBindingResult4, UseAnimatedBindingResult3, false, UseMappedObservableValueModuleResult, UseRefResult5)
-			local MapResult1 = if UseMappedObservableValueModuleResult then ReactModule.joinBindings({ IconPositionBindingResult, MapResult }):map(function(Entry): boolean
-				-- upvalues: IconCellWidth (ref)
-				return IconCellWidth * 0.5 <= Entry[1].X.Offset
-			end) else ReactModule.joinBindings({ IconPositionBindingResult, MapResult }):map(function(Entry): boolean
-				-- upvalues: IconCellWidth (ref)
-				return Entry[1].X.Offset <= Entry[2].X.Offset - IconCellWidth
-			end)
+			local CurrentEntry = Current[Integration.id] or NewDIVIDERCELLWIDTH
+			NewDIVIDERCELLWIDTHs[Integration.id] = NewDIVIDERCELLWIDTH
+			v1 = v1 or CurrentEntry ~= NewDIVIDERCELLWIDTH
+			local IconPositionBindingResult = IconPositionBinding(UseAnimatedBindingResult, CurrentEntry, NewDIVIDERCELLWIDTH, NewDIVIDERCELLWIDTH + ICONCELLWIDTH * Largest, UseAnimatedBindingResult4, UseAnimatedBindingResult3, false, UseMappedObservableValueModuleResult, UseRefResult5)
 			Elements[Integration.id or "icon" .. i] = ReactModule.createElement(IconDivider, {
 				position = IconPositionBindingResult,
-				visible = MapResult1,
+				visible = if UseMappedObservableValueModuleResult then ReactModule.joinBindings({ IconPositionBindingResult, MapResult }):map(function(Entry): boolean
+					-- upvalues: ICONCELLWIDTH (ref)
+					return ICONCELLWIDTH * 0.5 <= Entry[1].X.Offset
+				end) else ReactModule.joinBindings({ IconPositionBindingResult, MapResult }):map(function(Entry): boolean
+					-- upvalues: ICONCELLWIDTH (ref)
+					return Entry[1].X.Offset <= Entry[2].X.Offset - ICONCELLWIDTH
+				end),
 				toggleTransition = UseAnimatedBindingResult1
 			})
-			NewDividerCellWidth += ConstantsModule.DIVIDER_CELL_WIDTH
+			NewDIVIDERCELLWIDTH += ConstantsModule.DIVIDER_CELL_WIDTH
 		elseif Integration.integration then
 			local Flag = false
-			local NewNewDividerCellWidth = NewDividerCellWidth + IconCellWidth * Largest
+			local NewNewDIVIDERCELLWIDTH = NewDIVIDERCELLWIDTH + ICONCELLWIDTH * Largest
 			
 			if Integration.integration.availability:get() == ServiceModule.AvailabilitySignal.Pinned then
 				Flag = true
-				NewNewDividerCellWidth = Total
+				NewNewDIVIDERCELLWIDTH = Total
 			end
-			local NewDividerCellWidth1 = if Current[Integration.id] == nil then NewDividerCellWidth else Current[Integration.id]
-			NewDividerCellWidths[Integration.id] = NewDividerCellWidth
-			Enabled = Enabled or NewDividerCellWidth1 ~= NewDividerCellWidth
-			local IconPositionBindingResult = IconPositionBinding(UseAnimatedBindingResult, NewDividerCellWidth1, NewDividerCellWidth, NewNewDividerCellWidth, UseAnimatedBindingResult4, UseAnimatedBindingResult3, Flag, UseMappedObservableValueModuleResult, UseRefResult5)
-			local MapResult2 = if UseMappedObservableValueModuleResult then ReactModule.joinBindings({ IconPositionBindingResult, MapResult }):map(function(Entry): boolean
-				-- upvalues: IconCellWidth (ref)
-				return IconCellWidth * 0.5 <= Entry[1].X.Offset
+			local NewDIVIDERCELLWIDTH1 = if Current[Integration.id] == nil then NewDIVIDERCELLWIDTH else Current[Integration.id]
+			NewDIVIDERCELLWIDTHs[Integration.id] = NewDIVIDERCELLWIDTH
+			v1 = v1 or NewDIVIDERCELLWIDTH1 ~= NewDIVIDERCELLWIDTH
+			local IconPositionBindingResult = IconPositionBinding(UseAnimatedBindingResult, NewDIVIDERCELLWIDTH1, NewDIVIDERCELLWIDTH, NewNewDIVIDERCELLWIDTH, UseAnimatedBindingResult4, UseAnimatedBindingResult3, Flag, UseMappedObservableValueModuleResult, UseRefResult5)
+			local MapResult1 = if UseMappedObservableValueModuleResult then ReactModule.joinBindings({ IconPositionBindingResult, MapResult }):map(function(Entry): boolean
+				-- upvalues: ICONCELLWIDTH (ref)
+				return ICONCELLWIDTH * 0.5 <= Entry[1].X.Offset
 			end) else ReactModule.joinBindings({ IconPositionBindingResult, MapResult }):map(function(Entry): boolean
-				-- upvalues: IconCellWidth (ref)
-				return Entry[1].X.Offset <= Entry[2].X.Offset - IconCellWidth * 1.5
+				-- upvalues: ICONCELLWIDTH (ref)
+				return Entry[1].X.Offset <= Entry[2].X.Offset - ICONCELLWIDTH * 1.5
 			end)
 			Elements[Integration.id or "icon" .. i] = ReactModule.createElement(IconHostModule, {
 				position = IconPositionBindingResult,
-				visible = Flag or MapResult2,
+				visible = Flag or MapResult1,
 				toggleTransition = UseAnimatedBindingResult5,
 				integration = Integration
 			})
-			NewDividerCellWidth += IconCellWidth
+			NewDIVIDERCELLWIDTH += ICONCELLWIDTH
 			
 			if Flag then
-				Total += IconCellWidth
+				Total += ICONCELLWIDTH
 			end
 		end
 	end
-	A = NewDividerCellWidth
+	v2 = NewDIVIDERCELLWIDTH
 	
 	if p2.onMinWidthChanged then
-		p2.onMinWidthChanged(A)
+		p2.onMinWidthChanged(v2)
 	end
-	X = UnibarEndPadding * 2 + NewDividerCellWidth
+	X = UNIBARENDPADDING * 2 + NewDIVIDERCELLWIDTH
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult4 (copy), UseAnimatedBindingResult3 (copy), UseAnimatedBindingResult2_2 (copy), ReactOtterModule (upval), X (ref), ConstantsModule (upval), ServiceModule (upval), IconCellWidth (ref)
+		-- upvalues: UseRefResult4 (copy), UseAnimatedBindingResult3 (copy), UseAnimatedBindingResult2_2 (copy), ReactOtterModule (upval), X (ref), ConstantsModule (upval), ServiceModule (upval), ICONCELLWIDTH (ref)
 		local Current = UseRefResult4.current
 		
 		if UseAnimatedBindingResult3:getValue() == 0 then
@@ -401,18 +407,20 @@ function Unibar(p2)
 			UseAnimatedBindingResult2_2(ReactOtterModule.spring(X, ConstantsModule.MENU_ANIMATION_SPRING))
 			UseRefResult4.current = X
 		end
-		ServiceModule:setMenuAbsoluteSize(Vector2.new(X, IconCellWidth))
+		ServiceModule:setMenuAbsoluteSize(Vector2.new(X, ICONCELLWIDTH))
 	end, { X })
 	
-	if Enabled then
+	if v1 then
 		UseRefResult6.current = (UseRefResult6.current or 0) + 1
 	end
-	UseRefResult.current = NewDividerCellWidths
+	UseRefResult.current = NewDIVIDERCELLWIDTHs
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult5 (copy), UseAnimatedBindingResult2_3 (copy), ReactOtterModule (upval), ConstantsModule (upval)
 		if UseRefResult5.current then
 			UseAnimatedBindingResult2_3(ReactOtterModule.spring(1, ConstantsModule.MENU_ANIMATION_SPRING))
 			UseRefResult5.current = false
+			
+			return
 		else
 			UseAnimatedBindingResult2_3(ReactOtterModule.spring(0, ConstantsModule.MENU_ANIMATION_SPRING))
 			UseRefResult5.current = true
@@ -426,6 +434,8 @@ function Unibar(p2)
 				-- upvalues: ShowTopBar (copy), p2 (upval), ConstantsModule (upval), UseRefResult1 (upval), UseRefResult2 (upval)
 				if ShowTopBar:get() then
 					p2.onAreaChanged(ConstantsModule.UNIBAR_KEEP_OUT_AREA_ID, UseRefResult1.current, UseRefResult2.current)
+					
+					return
 				else
 					p2.onAreaChanged(ConstantsModule.UNIBAR_KEEP_OUT_AREA_ID, Vector2.zero, Vector2.zero)
 				end
@@ -442,6 +452,8 @@ function Unibar(p2)
 				-- upvalues: UseRefResult3 (upval), p2 (upval), ConstantsModule (upval), UseRefResult1 (upval), UseRefResult2 (upval)
 				if UseRefResult3.current.getUIVisible(p3) then
 					p2.onAreaChanged(ConstantsModule.UNIBAR_KEEP_OUT_AREA_ID, UseRefResult1.current, UseRefResult2.current)
+					
+					return
 				else
 					p2.onAreaChanged(ConstantsModule.UNIBAR_KEEP_OUT_AREA_ID, Vector2.zero, Vector2.zero)
 				end
@@ -492,16 +504,16 @@ end
 local function UnibarPills(p3)
 	-- upvalues: UseStyleFunction (copy), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), UseChromeMenuItemsModule (copy), ServiceModule (copy), ReactOtterModule (copy), ReactModule (copy), IconHostModule (copy)
 	local UseStyleResult = UseStyleFunction()
-	local UnibarEndPadding = nil
-	local MenuSubmenuPadding = nil
+	local UNIBARENDPADDING = nil
+	local MENUSUBMENUPADDING = nil
 	
 	if FFlagTokenizeUnibarConstantsWithStyleProvider then
 		local UseResult = UnibarStyle.use()
-		UnibarEndPadding = UseResult.UNIBAR_END_PADDING
-		MenuSubmenuPadding = UseResult.MENU_SUBMENU_PADDING
+		UNIBARENDPADDING = UseResult.UNIBAR_END_PADDING
+		MENUSUBMENUPADDING = UseResult.MENU_SUBMENU_PADDING
 	else
-		UnibarEndPadding = ConstantsModule.UNIBAR_END_PADDING
-		MenuSubmenuPadding = ConstantsModule.MENU_SUBMENU_PADDING
+		UNIBARENDPADDING = ConstantsModule.UNIBAR_END_PADDING
+		MENUSUBMENUPADDING = ConstantsModule.MENU_SUBMENU_PADDING
 	end
 	local UseChromeMenuItemsModuleResult = UseChromeMenuItemsModule()
 	local IsNineDot = ServiceModule:currentSubMenu():get() == "nine_dot"
@@ -527,8 +539,8 @@ local function UnibarPills(p3)
 			}, {
 				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(1, 0) }),
 				Padding = ReactModule.createElement("UIPadding", {
-					PaddingLeft = UDim.new(0, UnibarEndPadding),
-					PaddingRight = UDim.new(0, UnibarEndPadding)
+					PaddingLeft = UDim.new(0, UNIBARENDPADDING),
+					PaddingRight = UDim.new(0, UNIBARENDPADDING)
 				}),
 				PillsHorizontalList = ReactModule.createElement("UIListLayout", {
 					FillDirection = Enum.FillDirection.Horizontal,
@@ -555,7 +567,7 @@ local function UnibarPills(p3)
 			FillDirection = Enum.FillDirection.Horizontal,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
-			Padding = UDim.new(0, MenuSubmenuPadding)
+			Padding = UDim.new(0, MENUSUBMENUPADDING)
 		})
 	}, Frames)
 end
@@ -582,46 +594,43 @@ end
 
 return ReactModule.memo(function(p4)
 	-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy), FFlagEnableConsoleExpControls (copy), FFlagUnibarMenuOpenSubmenu (copy), UseMappedObservableValueModule (copy), ServiceModule (copy), GamepadConnectorModule (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), Stores (copy), CreateEffectFunction (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), UnibarPills (copy), FFlagEnablePlaytestModeUnibar (copy), PlaytestModeThemeProviderModule (copy), onUnibarSelectionChanged (copy), SubMenuWrapper (copy), SubMenuModule (copy), ShortcutBarModule (copy), WindowManagerModule (copy)
-	local MenuSubmenuPadding = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().MENU_SUBMENU_PADDING else ConstantsModule.MENU_SUBMENU_PADDING
+	local MENUSUBMENUPADDING = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().MENU_SUBMENU_PADDING else ConstantsModule.MENU_SUBMENU_PADDING
+	local MenuRef = if FFlagEnableConsoleExpControls and p4.menuRef then p4.menuRef else ReactModule.useRef(nil)
 	local UseRefResult = ReactModule.useRef(nil)
+	local UseRefResult1 = if FFlagUnibarMenuOpenSubmenu then ReactModule.useRef(nil) else nil
 	
-	if FFlagEnableConsoleExpControls and p4.menuRef then
-		UseRefResult = p4.menuRef
-	end
-	local UseRefResult1 = ReactModule.useRef(nil)
-	local UseRefResult2 = if FFlagUnibarMenuOpenSubmenu then ReactModule.useRef(nil) else nil
-	
-	local function updateSize() --[[ Line: 810 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: UseRefResult1 (copy), UseRefResult (ref)
-		if UseRefResult1.current and UseRefResult.current then
-			UseRefResult1.current.Size = UseRefResult.current.Size
+	local function updateSize()
+		-- upvalues: UseRefResult (copy), MenuRef (ref)
+		if UseRefResult.current and MenuRef.current then
+			UseRefResult.current.Size = MenuRef.current.Size
 		end
 	end
 	
 	local UseMappedObservableValueModuleResult = UseMappedObservableValueModule(ServiceModule:orderAlignment(), isLeft)
-	local v1 = nil
+	local v3 = nil
 	local Callback = nil
 	local ShowTopBar = nil
 	
 	if FFlagEnableConsoleExpControls and GamepadConnectorModule then
-		local UseBindingFunction = ReactModule.useBinding
-		local ShowTopBar1 = GamepadConnectorModule:getShowTopBar()
-		v1, Callback = UseBindingFunction(ShowTopBar1:get())
+		v3, Callback = ReactModule.useBinding(GamepadConnectorModule:getShowTopBar():get())
 		ShowTopBar = GamepadConnectorModule:getShowTopBar()
 	end
-	local UseRefResult3 = nil
+	local UseRefResult2 = nil
 	
 	if FFlagAddUILessMode and FIntAddUILessModeVariant ~= 0 and Stores.GetUILessStore then
-		UseRefResult3 = ReactModule.useRef(Stores.GetUILessStore(false))
+		UseRefResult2 = ReactModule.useRef(Stores.GetUILessStore(false))
 		
-		if UseRefResult3.current.getUILessModeEnabled(false) then
-			v1, Callback = ReactModule.useBinding(true)
+		if UseRefResult2.current.getUILessModeEnabled(false) then
+			v3, Callback = ReactModule.useBinding(true)
 		end
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (ref), updateSize (copy), UseRefResult1 (copy), FFlagEnableConsoleExpControls (upval), ShowTopBar (ref), Callback (ref)
-		local Connection = if UseRefResult and UseRefResult.current then UseRefResult.current:GetPropertyChangedSignal("Size"):Connect(updateSize) else nil
-		updateSize()
+		-- upvalues: MenuRef (ref), updateSize (copy), UseRefResult (copy), FFlagEnableConsoleExpControls (upval), ShowTopBar (ref), Callback (ref)
+		local Connection = if MenuRef and MenuRef.current then MenuRef.current:GetPropertyChangedSignal("Size"):Connect(updateSize) else nil
+		
+		if UseRefResult.current and MenuRef.current then
+			UseRefResult.current.Size = MenuRef.current.Size
+		end
 		if FFlagEnableConsoleExpControls then
 			ShowTopBar:connect(function()
 				-- upvalues: Callback (upval), ShowTopBar (upval)
@@ -636,10 +645,10 @@ return ReactModule.memo(function(p4)
 		end
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), UseRefResult3 (ref), CreateEffectFunction (upval), Callback (ref)
-		local Effect = if FFlagAddUILessMode and FIntAddUILessModeVariant ~= 0 and UseRefResult3.current.getUILessModeEnabled(false) then CreateEffectFunction(function(p5)
-			-- upvalues: Callback (upval), UseRefResult3 (upval)
-			Callback(UseRefResult3.current.getUIVisible(p5))
+		-- upvalues: FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), UseRefResult2 (ref), CreateEffectFunction (upval), Callback (ref)
+		local Effect = if FFlagAddUILessMode and FIntAddUILessModeVariant ~= 0 and UseRefResult2.current.getUILessModeEnabled(false) then CreateEffectFunction(function(p5)
+			-- upvalues: Callback (upval), UseRefResult2 (upval)
+			Callback(UseRefResult2.current.getUIVisible(p5))
 		end) else nil
 		
 		return function()
@@ -649,12 +658,9 @@ return ReactModule.memo(function(p4)
 			end
 		end
 	end, {})
-	local Element = if IsInExperienceUIVREnabled and IsSpatialFunction() then ReactModule.createElement(UnibarPills, {
-		menuFrameRef = UseRefResult,
-		subMenuHostRef = UseRefResult2
-	}) else ReactModule.createElement(Unibar, {
-		menuFrameRef = UseRefResult,
-		subMenuHostRef = if FFlagUnibarMenuOpenSubmenu then UseRefResult2 else nil,
+	local Element = if IsInExperienceUIVREnabled and IsSpatialFunction() then ReactModule.createElement(UnibarPills, { menuFrameRef = MenuRef, subMenuHostRef = UseRefResult1 }) else ReactModule.createElement(Unibar, {
+		menuFrameRef = MenuRef,
+		subMenuHostRef = if FFlagUnibarMenuOpenSubmenu then UseRefResult1 else nil,
 		onAreaChanged = p4.onAreaChanged,
 		onMinWidthChanged = p4.onMinWidthChanged
 	})
@@ -679,18 +685,18 @@ return ReactModule.memo(function(p4)
 			SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 			SelectionBehaviorLeft = if FFlagEnableConsoleExpControls then nil else Enum.SelectionBehavior.Stop,
 			SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
-			ref = UseRefResult1,
+			ref = UseRefResult,
 			[ReactModule.Event.SelectionChanged] = if FFlagEnableConsoleExpControls then onUnibarSelectionChanged else nil,
-			Visible = if FFlagEnableConsoleExpControls or FFlagAddUILessMode and FIntAddUILessModeVariant ~= 0 and UseRefResult3.current.getUILessModeEnabled(false) then v1 else nil
+			Visible = if FFlagEnableConsoleExpControls or FFlagAddUILessMode and FIntAddUILessModeVariant ~= 0 and UseRefResult2.current.getUILessModeEnabled(false) then v3 else nil
 		}, {
 			ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Vertical,
 				HorizontalAlignment = if UseMappedObservableValueModuleResult then Enum.HorizontalAlignment.Left else Enum.HorizontalAlignment.Right,
 				VerticalAlignment = Enum.VerticalAlignment.Top,
-				Padding = UDim.new(0, MenuSubmenuPadding)
+				Padding = UDim.new(0, MENUSUBMENUPADDING)
 			}),
 			Element,
-			if IsInExperienceUIVREnabled then ReactModule.createElement(SubMenuWrapper, { subMenuHostRef = UseRefResult2 }) else ReactModule.createElement(SubMenuModule, { subMenuHostRef = UseRefResult2 }),
+			if IsInExperienceUIVREnabled then ReactModule.createElement(SubMenuWrapper, { subMenuHostRef = UseRefResult1 }) else ReactModule.createElement(SubMenuModule, { subMenuHostRef = UseRefResult1 }),
 			if FFlagEnableConsoleExpControls then ReactModule.createElement(ShortcutBarModule) else nil,
 			(ReactModule.createElement(WindowManagerModule))
 		})

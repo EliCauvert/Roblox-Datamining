@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local UserInputService = game:GetService("UserInputService")
 local InputHandlersModule = require(Parent.InputHandlers)
@@ -16,50 +13,50 @@ local ConstantsModule = require(script.Parent.Constants)
 local _ = require(script.Parent.Types)
 local PagerNavigationModule = require(script.Parent.pagerNavigation)
 local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
-local PreviousEvent = PagerNavigationModule.PREVIOUS_EVENT
-local NextEvent = PagerNavigationModule.NEXT_EVENT
-local KeyboardKeyEvents = PagerNavigationModule.KEYBOARD_KEY_EVENTS
+local PREVIOUSEVENT = PagerNavigationModule.PREVIOUS_EVENT
+local NEXTEVENT = PagerNavigationModule.NEXT_EVENT
+local KEYBOARDKEYEVENTS = PagerNavigationModule.KEYBOARD_KEY_EVENTS
 
-local function isBlockingOverlay(Ancestor, Ancestor1): boolean --[[ Line: 59 | Recovered 4 calls inlined by the compiler ]]
+local function _(Ancestor, Ancestor1): boolean
 	return Ancestor ~= nil and (Ancestor1 == nil or Ancestor ~= Ancestor1 and not Ancestor1:IsDescendantOf(Ancestor))
 end
 
 local function useHasBlockingOverlaySurface(Ancestor): boolean
-	-- upvalues: FocusNavigationUtilsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), isBlockingOverlay (copy)
+	-- upvalues: FocusNavigationUtilsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseRegistryEntryFunction = FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.useRegistryEntry
 	local UseRegistryEntryResult = UseRegistryEntryFunction(FocusNavigableSurfaceIdentifierEnum.ModerationOverlay)
 	local UseRegistryEntryResult1 = UseRegistryEntryFunction(FocusNavigableSurfaceIdentifierEnum.CentralOverlay)
 	local UseRegistryEntryResult2 = UseRegistryEntryFunction(FocusNavigableSurfaceIdentifierEnum.ContextualMenu)
 	local UseRegistryEntryResult3 = UseRegistryEntryFunction(FocusNavigableSurfaceIdentifierEnum.PopUp)
 	local UseRegistryEntryResult4 = UseRegistryEntryFunction(FocusNavigableSurfaceIdentifierEnum.PeekView)
-	local IsBlockingOverlay: boolean = isBlockingOverlay(UseRegistryEntryResult, Ancestor)
+	local NoAncestor: boolean = UseRegistryEntryResult ~= nil and (Ancestor == nil or UseRegistryEntryResult ~= Ancestor and not Ancestor:IsDescendantOf(UseRegistryEntryResult))
 	
-	if not IsBlockingOverlay then
-		IsBlockingOverlay = isBlockingOverlay(UseRegistryEntryResult1, Ancestor)
+	if not NoAncestor then
+		NoAncestor = UseRegistryEntryResult1 ~= nil and (Ancestor == nil or UseRegistryEntryResult1 ~= Ancestor and not Ancestor:IsDescendantOf(UseRegistryEntryResult1))
 		
-		if not IsBlockingOverlay then
-			IsBlockingOverlay = isBlockingOverlay(UseRegistryEntryResult2, Ancestor)
+		if not NoAncestor then
+			NoAncestor = UseRegistryEntryResult2 ~= nil and (Ancestor == nil or UseRegistryEntryResult2 ~= Ancestor and not Ancestor:IsDescendantOf(UseRegistryEntryResult2))
 			
-			if not IsBlockingOverlay then
-				IsBlockingOverlay = isBlockingOverlay(UseRegistryEntryResult3, Ancestor)
+			if not NoAncestor then
+				NoAncestor = UseRegistryEntryResult3 ~= nil and (Ancestor == nil or UseRegistryEntryResult3 ~= Ancestor and not Ancestor:IsDescendantOf(UseRegistryEntryResult3))
 				
-				if not IsBlockingOverlay then
+				if not NoAncestor then
 					if UseRegistryEntryResult4 == nil then
 						return false
 					end
 					if Ancestor == nil then
 						return true
 					end
-					IsBlockingOverlay = UseRegistryEntryResult4 ~= Ancestor and not Ancestor:IsDescendantOf(UseRegistryEntryResult4)
+					NoAncestor = UseRegistryEntryResult4 ~= Ancestor and not Ancestor:IsDescendantOf(UseRegistryEntryResult4)
 				end
 			end
 		end
 	end
-	return IsBlockingOverlay
+	return NoAncestor
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseDescendantHasFocusFunction (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), useHasBlockingOverlaySurface (copy), UseAutoFocusFunction (copy), UseLastInputModeFunction (copy), PagerNavigationModule (copy), PreviousEvent (copy), InputHandlersModule (copy), NextEvent (copy), ReactFocusNavigationModule (copy), UserInputService (copy), ConstantsModule (copy), KeyboardKeyEvents (copy)
+	-- upvalues: ReactModule (copy), UseDescendantHasFocusFunction (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), useHasBlockingOverlaySurface (copy), UseAutoFocusFunction (copy), UseLastInputModeFunction (copy), PagerNavigationModule (copy), PREVIOUSEVENT (copy), InputHandlersModule (copy), NEXTEVENT (copy), ReactFocusNavigationModule (copy), UserInputService (copy), ConstantsModule (copy), KEYBOARDKEYEVENTS (copy)
 	local Active = p1.active
 	local KeyboardNavigation = p1.keyboardNavigation
 	local UseRefResult = ReactModule.useRef(p1.goNext)
@@ -83,45 +80,45 @@ return function(p1)
 			end
 		end
 	end, { Inverted, UseAutoFocusResult })
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: PagerNavigationModule (upval), Active (copy), KeyboardNavigation (copy)
-		return PagerNavigationModule.buildEventMap(Active, KeyboardNavigation)
-	end, { Active, KeyboardNavigation })
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: PreviousEvent (upval), InputHandlersModule (upval), UseRefResult1 (copy), NextEvent (upval), UseRefResult (copy)
+	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
+		-- upvalues: PREVIOUSEVENT (upval), InputHandlersModule (upval), UseRefResult1 (copy), NEXTEVENT (upval), UseRefResult (copy)
 		return {
-			[PreviousEvent] = {
+			[PREVIOUSEVENT] = {
 				handler = InputHandlersModule.onRelease(function()
 					-- upvalues: UseRefResult1 (upval)
 					UseRefResult1.current()
 				end)
 			},
-			[NextEvent] = {
+			[NEXTEVENT] = {
 				handler = InputHandlersModule.onRelease(function()
 					-- upvalues: UseRefResult (upval)
 					UseRefResult.current()
 				end)
 			}
 		}
-	end, {})
-	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult1, (ReactFocusNavigationModule.useEventMap(UseMemoResult)))
+	end, {}), (ReactFocusNavigationModule.useEventMap((ReactModule.useMemo(function()
+		-- upvalues: PagerNavigationModule (upval), Active (copy), KeyboardNavigation (copy)
+		return PagerNavigationModule.buildEventMap(Active, KeyboardNavigation)
+	end, { Active, KeyboardNavigation })))))
 	ReactModule.useEffect(function()
 		-- upvalues: Active (copy), UseDescendantHasFocusResult (copy), UserInputService (upval), PagerNavigationModule (upval), ConstantsModule (upval), UseRefResult1 (copy), UseRefResult (copy)
 		if not Active or not UseDescendantHasFocusResult then return end
-		local A = 0
+		local v1 = 0
 		local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
-			-- upvalues: PagerNavigationModule (upval), ConstantsModule (upval), A (ref), UseRefResult1 (upval), UseRefResult (upval)
+			-- upvalues: PagerNavigationModule (upval), ConstantsModule (upval), v1 (ref), UseRefResult1 (upval), UseRefResult (upval)
 			if Input.KeyCode ~= Enum.KeyCode.Thumbstick1 then return end
 			local ThumbstickDirectionResult = PagerNavigationModule.thumbstickDirection(Input.Position.Y, ConstantsModule.THUMBSTICK_THRESHOLD)
 			
 			if ThumbstickDirectionResult == nil then return end
 			local ClockTime = os.clock()
 			
-			if ClockTime - A < ConstantsModule.THUMBSTICK_COOLDOWN_SECONDS then return end
-			A = ClockTime
+			if ClockTime - v1 < ConstantsModule.THUMBSTICK_COOLDOWN_SECONDS then return end
+			v1 = ClockTime
 			
 			if ThumbstickDirectionResult == "previous" then
 				UseRefResult1.current()
+				
+				return
 			else
 				UseRefResult.current()
 			end
@@ -133,19 +130,19 @@ return function(p1)
 		end
 	end, { Active, UseDescendantHasFocusResult })
 	ReactModule.useEffect(function()
-		-- upvalues: Active (copy), KeyboardNavigation (copy), FFlagMomentsContextualMenuFocusNavigationModule (upval), UseHasBlockingOverlaySurfaceResult (ref), UserInputService (upval), KeyboardKeyEvents (upval), PreviousEvent (upval), UseRefResult1 (copy), NextEvent (upval), UseRefResult (copy)
+		-- upvalues: Active (copy), KeyboardNavigation (copy), FFlagMomentsContextualMenuFocusNavigationModule (upval), UseHasBlockingOverlaySurfaceResult (ref), UserInputService (upval), KEYBOARDKEYEVENTS (upval), PREVIOUSEVENT (upval), UseRefResult1 (copy), NEXTEVENT (upval), UseRefResult (copy)
 		if not Active or KeyboardNavigation ~= "global" or FFlagMomentsContextualMenuFocusNavigationModule and UseHasBlockingOverlaySurfaceResult then return end
 		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input, GameProcessed)
-			-- upvalues: KeyboardKeyEvents (upval), PreviousEvent (upval), UseRefResult1 (upval), NextEvent (upval), UseRefResult (upval)
+			-- upvalues: KEYBOARDKEYEVENTS (upval), PREVIOUSEVENT (upval), UseRefResult1 (upval), NEXTEVENT (upval), UseRefResult (upval)
 			if GameProcessed then return end
-			local KeyboardKeyEvent = KeyboardKeyEvents[Input.KeyCode]
+			local KEYBOARDKEYEVENT = KEYBOARDKEYEVENTS[Input.KeyCode]
 			
-			if KeyboardKeyEvent == PreviousEvent then
+			if KEYBOARDKEYEVENT == PREVIOUSEVENT then
 				UseRefResult1.current()
 				
 				return
 			end
-			if KeyboardKeyEvent == NextEvent then
+			if KEYBOARDKEYEVENT == NEXTEVENT then
 				UseRefResult.current()
 			end
 		end)

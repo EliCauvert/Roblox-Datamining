@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("ExpChat").Parent
+﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
 local RoactModule = require(Parent.Roact)
 local ReactModule = require(Parent.React)
 local Dictionary = require(Parent.llama).Dictionary
@@ -26,7 +23,7 @@ local function mapStringToBeLocalized(UseContextResult, Entry)
 	end
 end
 
-local function getConnect(p1)
+local function _(p1)
 	-- upvalues: Dictionary (copy), mapStringToBeLocalized (copy), RoactModule (copy)
 	return function(Callback)
 		-- upvalues: Dictionary (upval), mapStringToBeLocalized (upval), RoactModule (upval), p1 (copy)
@@ -57,7 +54,7 @@ local function getConnect(p1)
 	end
 end
 
-local function getUseLocalization(p1)
+local _ = function(p1)
 	-- upvalues: ReactModule (copy), Dictionary (copy), mapStringToBeLocalized (copy)
 	return function(p2)
 		-- upvalues: ReactModule (upval), p1 (copy), Dictionary (upval), mapStringToBeLocalized (upval)

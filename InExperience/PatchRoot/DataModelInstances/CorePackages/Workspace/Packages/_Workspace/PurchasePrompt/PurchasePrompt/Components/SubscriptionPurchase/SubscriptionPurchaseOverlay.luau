@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local _ = game:GetService("ContextActionService")
+﻿local _ = game:GetService("ContextActionService")
 local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local PurchasePromptDepsModule = require(Parent.PurchasePromptDeps)
-local ToastRoduxModule = require(Parent.ToastRodux)
 local PromptStateModule = require(PurchasePrompt.Enums.PromptState)
 local PurchaseErrorModule = require(PurchasePrompt.Enums.PurchaseError)
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RobloxTranslatorModule = require(Parent.RobloxTranslator)
 local Roact = PurchasePromptDepsModule.Roact
-local ToastType = ToastRoduxModule.Enums.ToastType
+local ToastType = require(Parent.ToastRodux).Enums.ToastType
 local IAPExperience = PurchasePromptDepsModule.IAPExperience
 local SubscriptionPurchaseFlow = IAPExperience.PurchaseFlow.SubscriptionPurchaseFlow
 local SubscriptionPurchaseFlowState = IAPExperience.PurchaseFlow.SubscriptionPurchaseFlowState
@@ -40,6 +36,8 @@ function ExtendResult.init(p1)
 		end
 		if PromptState == PromptStateModule.Error then
 			Props.endPurchase()
+			
+			return
 		end
 	end
 	
@@ -66,11 +64,7 @@ end
 
 function ExtendResult:getVPCModalType(FlowState)
 	-- upvalues: SubscriptionPurchaseFlowState (copy), VPCModalTypeModule (copy)
-	if FlowState == SubscriptionPurchaseFlowState.PurchaseVPCModal then
-		return VPCModalTypeModule.toRawValue(VPCModalTypeModule.EnablePurchase)
-	else
-		return VPCModalTypeModule.toRawValue(VPCModalTypeModule.None)
-	end
+	return if FlowState == SubscriptionPurchaseFlowState.PurchaseVPCModal then VPCModalTypeModule.toRawValue(VPCModalTypeModule.EnablePurchase) else VPCModalTypeModule.toRawValue(VPCModalTypeModule.None)
 end
 
 function ExtendResult.render(p1)
@@ -109,10 +103,9 @@ end
 function ExtendResult.didUpdate(p1)
 	-- upvalues: GetFFlagEnableSubscriptionPurchaseToastModule (copy), SubscriptionPurchaseFlowState (copy), PurchaseErrorType (copy), RobloxTranslatorModule (copy), ToastType (copy)
 	if GetFFlagEnableSubscriptionPurchaseToastModule() then
-		local FlowState = p1:getFlowState()
 		local ErrorType = p1:getErrorType()
 		
-		if FlowState == SubscriptionPurchaseFlowState.Error and ErrorType == PurchaseErrorType.Unknown then
+		if p1:getFlowState() == SubscriptionPurchaseFlowState.Error and ErrorType == PurchaseErrorType.Unknown then
 			p1.props.setCurrentToastMessage({
 				toastTitle = RobloxTranslatorModule:FormatByKey("Feature.Subscription.Error.GenericSubscribeError"),
 				toastType = ToastType.NetworkingError

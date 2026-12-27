@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ExpChatSharedModule = require(Parent.ExpChatShared)
 local FriendsChatTabNameModule = require(Parent.FriendsChat.FriendsChatTabName)
@@ -23,19 +20,14 @@ local function isShownInChatWindow(p1)
 	
 	if Store == nil then
 		return false
-	end
-	local State = Store:getState()
-	
-	if not State.ChatVisibility.isChatWindowEnabled.value then
-		return false
-	elseif SelectSelectedTabNameModule(State) == FriendsChatTabNameModule then
-		return false
 	else
-		return IsMessageForOpenChannelModule(State, { TextChannel = p1.textChannel }, p1.channelNameOverride)
+		local State = Store:getState()
+		
+		return if State.ChatVisibility.isChatWindowEnabled.value then SelectSelectedTabNameModule(State) ~= FriendsChatTabNameModule and IsMessageForOpenChannelModule(State, { TextChannel = p1.textChannel }, p1.channelNameOverride) else false
 	end
 end
 
-local function isChatWindowEnlargeMessage(p1): boolean
+local function _(p1): boolean
 	-- upvalues: GetMessageSettingsModule (copy), GetMessageTextModule (copy), GetMessageEffectsModule (copy), MessageEffectModule (copy)
 	local MessageSettingsModule = GetMessageSettingsModule(p1)
 	
@@ -45,27 +37,14 @@ end
 return function(p1)
 	-- upvalues: IsUserChatEnabledModule (copy), GetChatStatusStoreModule (copy), isShownInChatWindow (copy), GetMessageSettingsModule (copy), GetMessageTextModule (copy), GetMessageEffectsModule (copy), MessageEffectModule (copy), IsBorderlessBubbleChatMessageModule (copy), ExpChatPresetChatEmojiEffectExperimentation (copy)
 	if not IsUserChatEnabledModule(GetChatStatusStoreModule(false).getChatStatus(false)) then return end
-	local Flag = false
-	
-	if p1.isVisibleInChatWindow and isShownInChatWindow(p1) then
-		local MessageSettingsModule = GetMessageSettingsModule(p1)
-		
-		if table.find(GetMessageEffectsModule((GetMessageTextModule(MessageSettingsModule.useTranslation, MessageSettingsModule.translation, MessageSettingsModule.text))), MessageEffectModule.ChatWindowEnlarge) == nil then
-			Flag = true
+	repeat
+		if p1.isVisibleInChatWindow and isShownInChatWindow(p1) then
+			local MessageSettingsModule = GetMessageSettingsModule(p1)
+			
+			if table.find(GetMessageEffectsModule((GetMessageTextModule(MessageSettingsModule.useTranslation, MessageSettingsModule.translation, MessageSettingsModule.text))), MessageEffectModule.ChatWindowEnlarge) ~= nil then
+				ExpChatPresetChatEmojiEffectExperimentation.logExposure()
+			end
 		end
-	else
-		Flag = true
-	end
-	local Flag1 = false
-	
-	if Flag then
-		if p1.isVisibleInBubbleChat and IsBorderlessBubbleChatMessageModule(p1) then
-			Flag1 = true
-		end
-	else
-		Flag1 = true
-	end
-	if Flag1 then
-		ExpChatPresetChatEmojiEffectExperimentation.logExposure()
-	end
+		if not p1.isVisibleInBubbleChat or not IsBorderlessBubbleChatMessageModule(p1) then break end
+	until true
 end

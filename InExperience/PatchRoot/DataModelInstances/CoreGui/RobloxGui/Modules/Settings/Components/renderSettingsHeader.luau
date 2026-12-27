@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
 local FoundationModule = require(CorePackages.Packages.Foundation)
-local LocalizationModule = require(CorePackages.Workspace.Packages.Localization)
 local SettingReactViewModule = require(CorePackages.Workspace.Packages.SettingReactView)
 local CoreScriptsCommonModule = require(CorePackages.Workspace.Packages.CoreScriptsCommon)
 local InExperienceMenuReactModule = require(script.Parent.Parent.InExperienceMenuReact)
 local CreateFunction = require(CorePackages.Workspace.Packages.AppCommonLib).Create
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(CorePackages.Workspace.Packages.Localization).Hooks.useLocalization
 local HeaderText = SettingReactViewModule.HeaderText
 local SettingsShowSignal = CoreScriptsCommonModule.SettingsShowSignal
 local View = FoundationModule.View
@@ -18,8 +14,6 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 local function HeaderTextContainer(p1)
 	-- upvalues: UseLocalizationFunction (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), HeaderText (copy)
-	local UseLocalizationResult = UseLocalizationFunction({ headerText = p1.text })
-	
 	return ReactModule.createElement(View, {
 		tag = "auto-xy",
 		padding = {
@@ -27,7 +21,9 @@ local function HeaderTextContainer(p1)
 			bottom = UDim.new(0, UseTokensFunction().Padding.Small)
 		}
 	}, {
-		Text = ReactModule.createElement(HeaderText, { text = UseLocalizationResult.headerText })
+		Text = ReactModule.createElement(HeaderText, {
+			text = UseLocalizationFunction({ headerText = p1.text }).headerText
+		})
 	})
 end
 

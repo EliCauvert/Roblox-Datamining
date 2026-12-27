@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ConversationOverlay = require(Parent.AppChatNetworking).Constants.ConversationOverlay
 local LoggerModule = require(AppChat.Logger)
@@ -10,14 +7,14 @@ local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelec
 local FFlagAppChatUseSignalsForModalsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForModals)
 local GetModalsStoreModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Stores.GetModalsStore) else nil
 local UseConversationModalModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Hooks.useConversationModal) else nil
-local Set = {
+local config = {
 	[ConversationOverlay.TrustedConnectionCreated] = true,
 	[ConversationOverlay.AddTrustedConnectionU18] = true,
 	[ConversationOverlay.TrustedConnectionRequestU18] = true
 }
 
 return function(p1): boolean
-	-- upvalues: FFlagAppChatUseSignalsForModalsModule (copy), UseConversationModalModule (copy), GetModalsStoreModule (copy), ConversationOverlay (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), Set (copy), LoggerModule (copy)
+	-- upvalues: FFlagAppChatUseSignalsForModalsModule (copy), UseConversationModalModule (copy), GetModalsStoreModule (copy), ConversationOverlay (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), config (copy), LoggerModule (copy)
 	local ModalVariant = nil
 	if FFlagAppChatUseSignalsForModalsModule then
 		local UseConversationModalModuleResult = UseConversationModalModule(GetModalsStoreModule(false).getConversationOverlays, p1)
@@ -28,7 +25,7 @@ return function(p1): boolean
 			return GetDeepValue2Module(p2, `ChatAppReducer.Modals.conversationOverlays.{p1}.modal_variant`) or ""
 		end)
 	end
-	local Entry = ModalVariant ~= "" and Set[ModalVariant]
+	local Entry = ModalVariant ~= "" and config[ModalVariant]
 	
 	if not Entry and ModalVariant ~= ConversationOverlay.None and ModalVariant ~= "" then
 		LoggerModule:warning(`Unsupported ConversationOverlay modal variant: {ModalVariant} for conversationId: {p1}`)

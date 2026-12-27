@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local PromiseModule = require(PhoneUpsell.Parent.Promise)
 local PostResendPhoneCodeModule = require(PhoneUpsell.Http.Requests.PostResendPhoneCode)
@@ -15,9 +12,9 @@ return function(p1)
 			return PromiseModule.resolve()
 		end, function(p2)
 			-- upvalues: HttpService (upval), PromiseModule (upval)
-			local Code = if p2.Body then HttpService:JSONDecode(p2.Body).errors[1].code else 0
-			
-			return PromiseModule.reject({ ErrorCode = Code })
+			return PromiseModule.reject({
+				ErrorCode = if p2.Body then HttpService:JSONDecode(p2.Body).errors[1].code else 0
+			})
 		end)
 	end
 end

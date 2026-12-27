@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local PromiseModule = require(Parent.Parent.Promise)
 local _ = require(Parent.util.BundlesMetadata)
 local _ = require(Parent.util.Types)
@@ -52,24 +49,24 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 			pieces = {}
 		})
 	end
-	local Map = {
+	local config = {
 		[Enum.AssetType.LeftShoeAccessory] = { FixUpPreValidationModule(LeftShoeAccessory) },
 		[Enum.AssetType.RightShoeAccessory] = { FixUpPreValidationModule(RightShoeAccessory) }
 	}
-	local T = {}
+	local t = {}
 	local Errors = {}
 	local List = {}
 	
-	for i, AllowedAssetTypeSetting in p1[p2].allowedAssetTypeSettings do
+	for i, allowedAssetTypeSetting in p1[p2].allowedAssetTypeSettings do
 		local AssetTypeNameDoesnTMapToAnEnumItem = assert(Enum.AssetType[i], "Asset type name doesn't map to an enum item")
 		
-		if AllowedAssetTypeSetting.isEligibleForUpload then
-			local Entry = Map[AssetTypeNameDoesnTMapToAnEnumItem]
+		if allowedAssetTypeSetting.isEligibleForUpload then
+			local Entry = config[AssetTypeNameDoesnTMapToAnEnumItem]
 			local Entry1 = Entry and Entry[1]
-			T[AssetTypeNameDoesnTMapToAnEnumItem] = {
+			t[AssetTypeNameDoesnTMapToAnEnumItem] = {
 				assetType = AssetTypeNameDoesnTMapToAnEnumItem,
 				instance = Entry1,
-				settings = AllowedAssetTypeSetting,
+				settings = allowedAssetTypeSetting,
 				status = if Entry1 == nil then "finished" else "pending"
 			}
 			
@@ -81,8 +78,8 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 			end
 		end
 	end
-	table.insert(List, T[Enum.AssetType.LeftShoeAccessory])
-	table.insert(List, T[Enum.AssetType.RightShoeAccessory])
+	table.insert(List, t[Enum.AssetType.LeftShoeAccessory])
+	table.insert(List, t[Enum.AssetType.RightShoeAccessory])
 	local Tbl = { errors = Errors, pieces = List }
 	Callback(Tbl)
 	local Guid = HttpService:GenerateGUID()
@@ -92,36 +89,36 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 		if p4.status == "finished" then return end
 		assert(p4.instance ~= nil, "Unfinished piece doesn't have an instance")
 		local Instances = { p4.instance }
-		local Data = {
+		local config = {
 			instances = Instances,
 			assetTypeEnum = p4.assetType,
 			allowEditableInstances = AllowEditableInstances,
 			bypassFlags = BypassFlags
 		}
 		local ProcessAllResult, ProcessAllResult2 = CreateEditableInstancesForContextModule.processAll(Instances, AllowEditableInstances)
-		local Enabled = nil
+		local v1 = nil
 		local Messages = nil
 		
 		if ProcessAllResult then
-			Data.editableMeshes = ProcessAllResult2.editableMeshes
-			Data.editableImages = ProcessAllResult2.editableImages
-			local ValidateInternalModuleResult, ValidateInternalModuleResult2 = ValidateInternalModule(Data)
-			Enabled, Messages = LegacyValidationAdapterModule.studioRFUAssetValidation(Data, Guid, ValidateInternalModuleResult, ValidateInternalModuleResult2)
-			DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
+			config.editableMeshes = ProcessAllResult2.editableMeshes
+			config.editableImages = ProcessAllResult2.editableImages
+			local ValidateInternalModuleResult, ValidateInternalModuleResult2 = ValidateInternalModule(config)
+			v1, Messages = LegacyValidationAdapterModule.studioRFUAssetValidation(config, Guid, ValidateInternalModuleResult, ValidateInternalModuleResult2)
+			DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
 		else
 			Messages = ProcessAllResult2
-			Enabled = false
+			v1 = false
 		end
 		Tbl = table.clone(Tbl)
 		Tbl.errors = table.clone(Tbl.errors)
 		
-		if not Enabled then
+		if not v1 then
 			assert(Messages ~= nil, "Failure without errors")
 			
-			for _, Message in Messages do
+			for _, message in Messages do
 				table.insert(Tbl.errors, {
 					assetType = p4.assetType,
-					error = { type = "message", message = Message }
+					error = { type = "message", message = message }
 				})
 			end
 		end
@@ -131,20 +128,18 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 	end):andThen(function()
 		-- upvalues: ValidateFullShoesBundleStudio (upval), Tbl (ref), AllowEditableInstances (copy), BypassFlags (copy), CreateEditableInstancesForContextModule (upval), ValidateShoesModule (upval), LegacyValidationAdapterModule (upval), Guid (copy), DestroyEditableInstancesModule (upval), Callback (ref)
 		if ValidateFullShoesBundleStudio then
-			local function createFullBodyData(List)
+			local FullBodyData = (function(List)
 				local List1 = {}
 				
-				for _, Value in List do
+				for _, value in List do
 					table.insert(List1, {
-						assetTypeEnum = Value.assetType,
-						allSelectedInstances = if Value.instance then { Value.instance } else {}
+						assetTypeEnum = value.assetType,
+						allSelectedInstances = if value.instance then { value.instance } else {}
 					})
 				end
 				return List1
-			end
-			
-			local FullBodyData = createFullBodyData(Tbl.pieces)
-			local Data = {
+			end)(Tbl.pieces)
+			local config = {
 				isServer = false,
 				fullBodyData = FullBodyData,
 				allowEditableInstances = AllowEditableInstances,
@@ -152,34 +147,34 @@ return function(Model: Model, p1, p2, p3, AllowEditableInstances, BypassFlags)
 			}
 			local List = {}
 			
-			for _, Value in FullBodyData do
-				for _, AllSelectedInstance in Value.allSelectedInstances do
-					table.insert(List, AllSelectedInstance)
+			for _, value in FullBodyData do
+				for _, allSelectedInstance in value.allSelectedInstances do
+					table.insert(List, allSelectedInstance)
 				end
 			end
 			local ProcessAllResult, ProcessAllResult2 = CreateEditableInstancesForContextModule.processAll(List, AllowEditableInstances)
 			local Messages = nil
-			local Enabled = nil
+			local v2 = nil
 			
 			if ProcessAllResult then
-				Data.editableMeshes = ProcessAllResult2.editableMeshes
-				Data.editableImages = ProcessAllResult2.editableImages
-				local ValidateShoesModuleResult, ValidateShoesModuleResult2 = ValidateShoesModule(Data)
-				Enabled, Messages = LegacyValidationAdapterModule.studioRFUBundleValidation(FullBodyData, Enum.BundleType.Shoes, Data, Guid, ValidateShoesModuleResult, ValidateShoesModuleResult2)
-				DestroyEditableInstancesModule(Data.editableMeshes, Data.editableImages)
+				config.editableMeshes = ProcessAllResult2.editableMeshes
+				config.editableImages = ProcessAllResult2.editableImages
+				local ValidateShoesModuleResult, ValidateShoesModuleResult2 = ValidateShoesModule(config)
+				v2, Messages = LegacyValidationAdapterModule.studioRFUBundleValidation(FullBodyData, Enum.BundleType.Shoes, config, Guid, ValidateShoesModuleResult, ValidateShoesModuleResult2)
+				DestroyEditableInstancesModule(config.editableMeshes, config.editableImages)
 			else
 				Messages = ProcessAllResult2
-				Enabled = false
+				v2 = false
 			end
-			if not Enabled then
+			if not v2 then
 				Tbl = table.clone(Tbl)
 				Tbl.errors = table.clone(Tbl.errors)
 				assert(Messages and #Messages > 0, "There should always be a reason for failure")
 				
-				for _, Message in Messages do
+				for _, message in Messages do
 					table.insert(Tbl.errors, {
 						assetType = nil,
-						error = { type = "message", message = Message }
+						error = { type = "message", message = message }
 					})
 				end
 			end

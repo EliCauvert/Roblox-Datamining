@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Thresholds = { warn = 30, error = 50 }
-local Thresholds1 = { warn = 3, error = math.huge }
+﻿local Thresholds = { warn = 30, error = 50 }
+local Thresholds1 = { warn = 3, error = 1e999 }
 local v1 = nil
 v1 = {
 	rttMs = {

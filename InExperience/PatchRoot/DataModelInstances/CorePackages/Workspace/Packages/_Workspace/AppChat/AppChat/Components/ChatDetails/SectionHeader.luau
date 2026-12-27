@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RoactFitComponents = require(Parent.LuaSocialLibrariesDeps).RoactFitComponents
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local MemoFunction = ReactModule.memo
-local Data = {
+local config = {
 	Text = "Default Title",
 	LayoutOrder = 0,
 	marginTop = 8,
@@ -16,8 +13,8 @@ local Data = {
 }
 
 function SectionHeader(p1)
-	-- upvalues: CryoModule (copy), Data (copy), ReactModule (copy), RoactFitComponents (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), RoactFitComponents (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local Style = JoinResult.style
 	local StyleFont = Style.Font
 	

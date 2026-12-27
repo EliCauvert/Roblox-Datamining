@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
-local GuiService = game:GetService("GuiService")
-local ReactModule = require(Parent.React)
+﻿local GuiService = game:GetService("GuiService")
+local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
 
 local function getHardwareSafeAreaInsets()
 	-- upvalues: GuiService (copy)

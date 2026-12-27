@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local RoactModule = require(script:FindFirstAncestor("AppChat").Parent.Roact)
+﻿local RoactModule = require(script:FindFirstAncestor("AppChat").Parent.Roact)
 local EditChatGroupNameDialogContainerModule = require(script.Parent.EditChatGroupNameDialogContainer)
 local LoggerModule = require(script.Parent.Logger)
 local EditChatGroupNameDialogScreen = RoactModule.PureComponent:extend("EditChatGroupNameDialogScreen")

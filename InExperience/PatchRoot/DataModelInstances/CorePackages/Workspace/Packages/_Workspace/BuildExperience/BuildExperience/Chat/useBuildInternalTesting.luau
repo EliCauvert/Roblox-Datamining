@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -10,21 +7,21 @@ local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local _ = require(BuildExperience.Stores.GetBuildModelSelectionStore.createBuildModelSelectionStore)
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local ExperimentOverride = CreatorAgentChatModule.experimentOverride
-local Meta = setmetatable({}, { __mode = "k" })
+local self = setmetatable({}, { __mode = "k" })
 
 return function(Entry, Session, RouteSessionId)
-	-- upvalues: ReactModule (copy), Meta (copy), ExperimentOverride (copy), SignalsModule (copy), SignalsReactModule (copy)
+	-- upvalues: ReactModule (copy), self (copy), ExperimentOverride (copy), SignalsModule (copy), SignalsReactModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Session (copy), Entry (copy), UseRefResult (copy), Meta (upval), RouteSessionId (copy), ExperimentOverride (upval)
+		-- upvalues: Session (copy), Entry (copy), UseRefResult (copy), self (upval), RouteSessionId (copy), ExperimentOverride (upval)
 		local Session1 = Session or Entry
 		local Current = UseRefResult.current
-		local Entry1 = if Session1 == nil then nil else Meta[Session1]
+		local SelfEntry = if Session1 == nil then nil else self[Session1]
 		
-		if Entry1 == nil and Current ~= nil and Current.entry == Entry and Current.routeSessionId == RouteSessionId and (Current.session == nil or Current.session.getCasSessionId() == nil) then
-			Entry1 = Current.pending
+		if SelfEntry == nil and Current ~= nil and Current.entry == Entry and Current.routeSessionId == RouteSessionId and (Current.session == nil or Current.session.getCasSessionId() == nil) then
+			SelfEntry = Current.pending
 		end
-		if Entry1 == nil then
+		if SelfEntry == nil then
 			local PendingKey = ExperimentOverride.createPendingKey()
 			local Count = 0
 			local Pending = {
@@ -45,7 +42,7 @@ return function(Entry, Session, RouteSessionId)
 			}
 			
 			if Session1 ~= nil then
-				Meta[Session1] = Pending
+				self[Session1] = Pending
 			end
 			UseRefResult.current = {
 				entry = Entry,
@@ -57,16 +54,16 @@ return function(Entry, Session, RouteSessionId)
 			return Pending
 		else
 			if Session1 ~= nil then
-				Meta[Session1] = Entry1
+				self[Session1] = SelfEntry
 			end
 			UseRefResult.current = {
 				entry = Entry,
 				session = Session,
 				routeSessionId = RouteSessionId,
-				pending = Entry1
+				pending = SelfEntry
 			}
 			
-			return Entry1
+			return SelfEntry
 		end
 	end, { Entry, Session, RouteSessionId })
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -103,14 +100,14 @@ return function(Entry, Session, RouteSessionId)
 		end)
 	end, { Session, UseResult })))
 	
-	local function canEdit(): boolean --[[ Line: 98 | Recovered 3 calls inlined by the compiler ]]
+	local function _(): boolean
 		-- upvalues: Entry (copy), UseRefResult1 (copy), UseMemoResult1 (copy)
 		local Selection = if Entry == nil then nil else Entry.getSelection(false)
 		
 		return UseRefResult1.current == UseMemoResult1 and (Selection ~= nil and not Selection.isBusy)
 	end
 	
-	local function adoptPending() --[[ Line: 102 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Session (copy), UseMemoResult (copy)
 		if Session ~= nil then
 			Session.setPendingExperimentKey(UseMemoResult.key)
@@ -129,25 +126,40 @@ return function(Entry, Session, RouteSessionId)
 		previewHash = UseSignalStateResult.previewHash,
 		previewSpecName = UseSignalStateResult.previewSpecName,
 		onSelect = function()
-			-- upvalues: Entry (copy), UseRefResult1 (copy), UseMemoResult1 (copy), ExperimentOverride (upval), UseResult (copy), Session (copy), UseMemoResult (copy), adoptPending (copy), canEdit (copy)
-			if canEdit() then
+			-- upvalues: Entry (copy), UseRefResult1 (copy), UseMemoResult1 (copy), ExperimentOverride (upval), UseResult (copy), Session (copy), UseMemoResult (copy)
+			local Selection = if Entry == nil then nil else Entry.getSelection(false)
+			
+			if UseRefResult1.current == UseMemoResult1 and (Selection ~= nil and not Selection.isBusy) then
 				ExperimentOverride.selectInternal(UseResult(), true)
-				adoptPending()
+				
+				if Session ~= nil then
+					Session.setPendingExperimentKey(UseMemoResult.key)
+				end
 			end
 		end,
 		onSaveSpec = function(p1, p2)
-			-- upvalues: Entry (copy), UseRefResult1 (copy), UseMemoResult1 (copy), ExperimentOverride (upval), UseResult (copy), Session (copy), UseMemoResult (copy), adoptPending (copy), canEdit (copy)
-			if canEdit() and ExperimentOverride.getInternalSelection(UseResult(), false).isSelected then
+			-- upvalues: Entry (copy), UseRefResult1 (copy), UseMemoResult1 (copy), ExperimentOverride (upval), UseResult (copy), Session (copy), UseMemoResult (copy)
+			local Selection = if Entry == nil then nil else Entry.getSelection(false)
+			
+			if UseRefResult1.current == UseMemoResult1 and (Selection ~= nil and not Selection.isBusy) and ExperimentOverride.getInternalSelection(UseResult(), false).isSelected then
 				ExperimentOverride.set(UseResult(), p1, p2)
 				ExperimentOverride.selectInternal(UseResult(), true)
-				adoptPending()
+				
+				if Session ~= nil then
+					Session.setPendingExperimentKey(UseMemoResult.key)
+				end
 			end
 		end,
 		onExit = function()
-			-- upvalues: Entry (copy), UseRefResult1 (copy), UseMemoResult1 (copy), ExperimentOverride (upval), UseResult (copy), Session (copy), UseMemoResult (copy), adoptPending (copy), canEdit (copy)
-			if canEdit() and ExperimentOverride.getInternalSelection(UseResult(), false).isSelected then
+			-- upvalues: Entry (copy), UseRefResult1 (copy), UseMemoResult1 (copy), ExperimentOverride (upval), UseResult (copy), Session (copy), UseMemoResult (copy)
+			local Selection = if Entry == nil then nil else Entry.getSelection(false)
+			
+			if UseRefResult1.current == UseMemoResult1 and (Selection ~= nil and not Selection.isBusy) and ExperimentOverride.getInternalSelection(UseResult(), false).isSelected then
 				ExperimentOverride.selectInternal(UseResult(), false)
-				adoptPending()
+				
+				if Session ~= nil then
+					Session.setPendingExperimentKey(UseMemoResult.key)
+				end
 			end
 		end
 	}, UseMemoResult.key

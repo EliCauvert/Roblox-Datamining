@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script:FindFirstAncestor("SocialCommon").Parent
+﻿local Parent = script:FindFirstAncestor("SocialCommon").Parent
 local ReactModule = require(Parent.React)
-local UIBloxModule = require(Parent.UIBlox)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local UseThemeBackgroundFunction = require(Parent.ThemeBackground).useThemeBackground
-local UseStyleFunction = UIBloxModule.Core.Style.useStyle
+local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 
 return function()

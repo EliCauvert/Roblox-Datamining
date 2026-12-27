@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceGifting").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceGifting").Parent
 local ReactModule = require(Parent.React)
 local GiftingModule = require(Parent.Gifting)
 local AvatarGiftInfoPanelViewModule = require(script.Parent.Parent.AvatarGiftInfoPanel.AvatarGiftInfoPanelView)

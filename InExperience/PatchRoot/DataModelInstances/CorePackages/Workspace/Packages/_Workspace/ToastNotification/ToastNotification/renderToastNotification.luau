@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
@@ -28,7 +25,7 @@ return function(p1)
 	local ToastNotification = Instance.new("Folder")
 	ToastNotification.Name = "ToastNotification"
 	ToastNotification.Parent = CoreGui
-	local Element = if ClientToastNotificationsEnabledEngineFeature then React.createElement(FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
+	ReactRoblox.createRoot(ToastNotification):render(if ClientToastNotificationsEnabledEngineFeature then React.createElement(FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
 		StyleProvider = React.createElement(StyleProviderWithDefaultTheme, { withUiModeSupport = false, withDarkTheme = true }, {
 			LocalizationProvider = React.createElement(LocalizationProvider, {
 				localization = Localization.new(LocalizationService.RobloxLocaleId)
@@ -49,6 +46,5 @@ return function(p1)
 			ToastNotificationWrapper = React.createElement(ToastNotificationWrapperModule, { displayOrder = 13, renderLocation = p1.renderLocation }),
 			InGameToastNotificationActionEventReceiver = React.createElement(InGameToastNotificationActionEventReceiverModule)
 		})
-	})
-	ReactRoblox.createRoot(ToastNotification):render(Element)
+	}))
 end

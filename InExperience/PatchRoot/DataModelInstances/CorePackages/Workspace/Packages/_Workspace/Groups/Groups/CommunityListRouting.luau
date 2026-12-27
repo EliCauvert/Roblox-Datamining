@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local DisplayModule = require(Parent.Display)
 local ResponsiveModule = require(Parent.Responsive)
@@ -12,12 +9,10 @@ local FFlagEnableGroupOverviewPane = SharedFlagsModule.FFlagEnableGroupOverviewP
 
 local function getIsCompactTouch(p1)
 	-- upvalues: DisplayModule (copy), ResponsiveModule (copy)
-	local ViewportSize = DisplayModule.GetDisplayStore(false).getViewportSize(p1)
-	
-	return ResponsiveModule.getIsCompactTouch(ViewportSize, (ResponsiveModule.GetInputModeStore(false).getPreferredInputType(p1)))
+	return ResponsiveModule.getIsCompactTouch(DisplayModule.GetDisplayStore(false).getViewportSize(p1), (ResponsiveModule.GetInputModeStore(false).getPreferredInputType(p1)))
 end
 
-local function getIsDirectionalInput(): boolean --[[ Line: 19 | Recovered 2 calls inlined by the compiler ]]
+local function _(): boolean
 	-- upvalues: ResponsiveModule (copy)
 	return ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false) == ResponsiveModule.Input.Directional
 end
@@ -25,26 +20,12 @@ end
 return {
 	getIsCompactTouch = getIsCompactTouch,
 	getShouldOpenGroupOverviewPane = function()
-		-- upvalues: FFlagEnableGroupOverviewPane (copy), ResponsiveModule (copy), getIsCompactTouch (copy), getIsDirectionalInput (copy)
-		if not FFlagEnableGroupOverviewPane then
-			return false
-		elseif getIsDirectionalInput() then
-			return false
-		else
-			return getIsCompactTouch(false)
-		end
+		-- upvalues: FFlagEnableGroupOverviewPane (copy), ResponsiveModule (copy), getIsCompactTouch (copy)
+		return if FFlagEnableGroupOverviewPane then ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false) ~= ResponsiveModule.Input.Directional and getIsCompactTouch(false) else false
 	end,
 	getShouldUseLuaCommunityList = function()
-		-- upvalues: FFlagEnableLuaCommunityList (copy), ResponsiveModule (copy), FFlagEnableGroupOverviewPane (copy), getIsCompactTouch (copy), getIsDirectionalInput (copy)
-		if not FFlagEnableLuaCommunityList then
-			return false
-		elseif getIsDirectionalInput() then
-			return false
-		elseif FFlagEnableGroupOverviewPane then
-			return true
-		else
-			return getIsCompactTouch(false)
-		end
+		-- upvalues: FFlagEnableLuaCommunityList (copy), ResponsiveModule (copy), FFlagEnableGroupOverviewPane (copy), getIsCompactTouch (copy)
+		return if FFlagEnableLuaCommunityList then ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false) ~= ResponsiveModule.Input.Directional and (if FFlagEnableGroupOverviewPane then true else getIsCompactTouch(false)) else false
 	end,
 	isValidGroupId = function(p1)
 		-- upvalues: Groups (copy)

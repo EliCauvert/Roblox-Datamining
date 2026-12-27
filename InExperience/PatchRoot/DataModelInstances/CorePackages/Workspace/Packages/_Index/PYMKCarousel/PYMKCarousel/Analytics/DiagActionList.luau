@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local EventNamesModule = require(script.Parent.EventNames)
 local SocialLuaAnalyticsModule = require(Parent1.SocialLuaAnalytics)
 local GetFFlagPYMKAddFriendsEntryFunction = DependenciesModule.getFFlagPYMKAddFriendsEntry
-local Module = {
+local DiagActionListModule = {
 	[EventNamesModule.CarouselLoadedWithUsers] = {
 		name = game:DefineFastString("PYMKCarouselLoadedWithUsers", "PYMKCarouselLoadedWithUsers")
 	},
@@ -28,8 +25,8 @@ local Module = {
 }
 
 if GetFFlagPYMKAddFriendsEntryFunction() then
-	Module[EventNamesModule.CarouselGenericTileClicked] = {
+	DiagActionListModule[EventNamesModule.CarouselGenericTileClicked] = {
 		name = game:DefineFastString("PYMKCarouselGenericTileClicked", "PYMKCarouselGenericTileClicked")
 	}
 end
-return Module
+return DiagActionListModule

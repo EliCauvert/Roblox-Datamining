@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local RoduxModule = require(BulkPurchaseApp.Parent.Rodux)
 local BulkPurchasePromptStateEnumModule = require(BulkPurchaseApp.Enums.BulkPurchasePromptStateEnum)
 local BulkPurchaseEndedModule = require(BulkPurchaseApp.Store.Actions.BulkPurchaseEnded)
@@ -16,7 +13,7 @@ local FFlagBulkPurchaseRemoveStartedActionModule = require(BulkPurchaseApp.Flags
 local FFlagAXAddPlusUpsellToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddPlusUpsellToBulkPurchase)
 local FFlagAXAddOffersToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddOffersToBulkPurchase)
 
-local function createInitialState()
+local function _()
 	-- upvalues: BulkPurchasePromptStateEnumModule (copy)
 	return { promptState = BulkPurchasePromptStateEnumModule.None }
 end

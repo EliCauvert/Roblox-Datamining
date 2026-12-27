@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
 local FillBehaviorModule = require(Foundation.Enums.FillBehavior)
 local InputSizeModule = require(Foundation.Enums.InputSize)
@@ -12,7 +9,7 @@ local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant
 local _ = require(Foundation.Providers.Style.Tokens)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
 
-local function strokeFromStyle(p1, Thickness)
+local function _(p1, Thickness)
 	return {
 		Color = p1.Color3,
 		Transparency = p1.Transparency,

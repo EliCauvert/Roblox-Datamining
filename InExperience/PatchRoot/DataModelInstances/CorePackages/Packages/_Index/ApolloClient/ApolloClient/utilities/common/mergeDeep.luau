@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Set = require(Parent.Parent.LuauPolyfill).Set
 local Proxy = newproxy(true)
 
@@ -34,7 +31,7 @@ Module.__index = Module
 
 function Module.new(Reconciler)
 	-- upvalues: Module (copy), IsNonNullObjectFunction (copy), Set (copy)
-	local Meta = setmetatable({}, Module)
+	local self = setmetatable({}, Module)
 	
 	local function v10(p1, p2, p3, p4)
 		return p1:merge(p2[p4], p3[p4])
@@ -43,11 +40,11 @@ function Module.new(Reconciler)
 	if Reconciler == nil then
 		Reconciler = v10
 	end
-	Meta.reconciler = Reconciler
-	Meta.isObject = IsNonNullObjectFunction
-	Meta.pastCopies = Set.new()
+	self.reconciler = Reconciler
+	self.isObject = IsNonNullObjectFunction
+	self.pastCopies = Set.new()
 	
-	return Meta
+	return self
 end
 
 function Module.merge(p1, MergeResult, p2, ...)

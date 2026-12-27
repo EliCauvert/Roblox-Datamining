@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -12,7 +9,7 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagLuaAppEnableSduiHomePage = SharedFlagsModule.FFlagLuaAppEnableSduiHomePage
 local FFlagSduiRefreshFeedItemIsOmissionExpected = SharedFlagsModule.FFlagSduiRefreshFeedItemIsOmissionExpected
 
-local function reportInvalidActionParams(p1, Message, PropName)
+local function _(p1, Message, PropName)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.RefreshOmniRecommendationFeedItem,
@@ -95,18 +92,14 @@ return function(p1, _, p2)
 			}, p2.appPage)
 		end
 	end
-	if FFlagLuaAppEnableSduiHomePage then
-		return RefreshHomePageFeedItemModule(TopicId, FeedItemKey, RequestIntent, function(p3, p4)
-			-- upvalues: p2 (copy)
-			p2.dependencies.logger.reportError(p3, p4, p2.appPage)
-		end, {
-			contextFeatures = ContextFeatures,
-			isOmissionExpected = if FFlagSduiRefreshFeedItemIsOmissionExpected then v1 else nil
-		})
-	else
-		return RefreshOmniRecommendationFeedItemModule(p2.dependencies.networking, p2.appPage, TopicId, FeedItemKey, RequestIntent, function(p3, p4)
-			-- upvalues: p2 (copy)
-			p2.dependencies.logger.reportError(p3, p4, p2.appPage)
-		end, { contextFeatures = ContextFeatures })
-	end
+	return if FFlagLuaAppEnableSduiHomePage then RefreshHomePageFeedItemModule(TopicId, FeedItemKey, RequestIntent, function(p3, p4)
+		-- upvalues: p2 (copy)
+		p2.dependencies.logger.reportError(p3, p4, p2.appPage)
+	end, {
+		contextFeatures = ContextFeatures,
+		isOmissionExpected = if FFlagSduiRefreshFeedItemIsOmissionExpected then v1 else nil
+	}) else RefreshOmniRecommendationFeedItemModule(p2.dependencies.networking, p2.appPage, TopicId, FeedItemKey, RequestIntent, function(p3, p4)
+		-- upvalues: p2 (copy)
+		p2.dependencies.logger.reportError(p3, p4, p2.appPage)
+	end, { contextFeatures = ContextFeatures })
 end

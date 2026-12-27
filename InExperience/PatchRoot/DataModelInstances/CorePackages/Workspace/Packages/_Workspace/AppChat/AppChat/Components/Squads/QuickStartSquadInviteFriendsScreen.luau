@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ResetForSquadLobbyForCompactModeModule = require(AppChat.Utils.resetForSquadLobbyForCompactMode)
 local ResetForSquadLobbyForWideModeModule = require(AppChat.Utils.resetForSquadLobbyForWideMode)
@@ -31,11 +28,12 @@ function QuickStartSquadInviteFriendsScreen.init(p1)
 	
 	function p1.navigateIntoSquadLobby(p2)
 		-- upvalues: p1 (copy), NavProps (upval), ResetForSquadLobbyForWideModeModule (upval), ResetForSquadLobbyForCompactModeModule (upval)
-		local ScreenProps = p1.props.navigation.getScreenProps(NavProps.WIDE_MODE, false)
 		local PartyAttemptIdParam = p1.props.navigation.getParam("partyAttemptId", nil)
 		
-		if ScreenProps then
+		if p1.props.navigation.getScreenProps(NavProps.WIDE_MODE, false) then
 			ResetForSquadLobbyForWideModeModule(p1.props.navigation, p2, { squadCreateOrJoinAttemptId = PartyAttemptIdParam })
+			
+			return
 		else
 			ResetForSquadLobbyForCompactModeModule(p1.props.navigation, p2, { squadCreateOrJoinAttemptId = PartyAttemptIdParam })
 		end
@@ -48,6 +46,8 @@ function QuickStartSquadInviteFriendsScreen.init(p1)
 				systemButtonEnabled = SystemButtonEnabled,
 				systemButtonActivated = SystemButtonActivated
 			})
+			
+			return
 		end
 	end
 end
@@ -57,7 +57,6 @@ function QuickStartSquadInviteFriendsScreen.render(p1)
 	local NavigationInCreateNewChatScreen = ArgCheckModule.isNotNil(p1.props.navigation, "navigation in CreateNewChatScreen")
 	local TopBarHeightScreenProps = NavigationInCreateNewChatScreen.getScreenProps("topBarHeight", 0)
 	local WideModeScreenProps = NavigationInCreateNewChatScreen.getScreenProps("wideMode", false)
-	local PartyAttemptIdParam = p1.props.navigation.getParam("partyAttemptId", nil)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -65,7 +64,7 @@ function QuickStartSquadInviteFriendsScreen.render(p1)
 	}, {
 		ReactModule.createElement(QuickStartSquadInviteFriendsContainerModule, {
 			navigateIntoSquadLobby = p1.navigateIntoSquadLobby,
-			partyAttemptId = PartyAttemptIdParam,
+			partyAttemptId = p1.props.navigation.getParam("partyAttemptId", nil),
 			onSelectedFriendsChanged = p1.onSelectedFriendsChanged,
 			shouldHideFooterButton = p1.wideMode
 		})

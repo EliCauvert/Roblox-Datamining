@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
+﻿local CrossExperienceVoice = script:FindFirstAncestor("CrossExperienceVoice")
 local DependenciesModule = require(CrossExperienceVoice.dependencies)
 local Players = game:GetService("Players")
 local ExperienceService = DependenciesModule.ExperienceService.ExperienceService
@@ -23,13 +20,13 @@ local FlagsModule = require(CrossExperienceVoice.Flags)
 local FFlagFireErrorRCCTimeoutSignal = FlagsModule.FFlagFireErrorRCCTimeoutSignal
 local FFlagEnableCEVForceInitialize = FlagsModule.FFlagEnableCEVForceInitialize
 
-local function v16() --[[ Line: 31 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: CrossExperience (copy)
 	return if game.PlaceId == 0 then CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP else CrossExperience.Constants.EXPERIENCE_TYPE_UGC
 end
 
 return function(p1)
-	-- upvalues: UseStoreFunction (copy), UseDispatchFunction (copy), React (copy), CrossExperience (copy), LoggerModule (copy), Default (copy), VoiceStatusChangedFunction (copy), Default1 (copy), Players (copy), FIntPartyVoiceJoinRequestPulseCheckTimeout (copy), FFlagFireErrorRCCTimeoutSignal (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (copy), CevReadinessSyncEngineFeature (copy), ExperienceService (copy), FFlagEnableCEVForceInitialize (copy), UseEffectFunction (copy), v16 (copy)
+	-- upvalues: UseStoreFunction (copy), UseDispatchFunction (copy), React (copy), CrossExperience (copy), LoggerModule (copy), Default (copy), VoiceStatusChangedFunction (copy), Default1 (copy), Players (copy), FIntPartyVoiceJoinRequestPulseCheckTimeout (copy), FFlagFireErrorRCCTimeoutSignal (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (copy), CevReadinessSyncEngineFeature (copy), ExperienceService (copy), FFlagEnableCEVForceInitialize (copy), UseEffectFunction (copy)
 	local UseStoreResult = UseStoreFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRefResult = React.useRef(nil)
@@ -42,30 +39,37 @@ return function(p1)
 	local UseRefResult7 = React.useRef(nil)
 	local UseRefResult8 = React.useRef(nil)
 	local UseMemoResult = React.useMemo(function()
-		-- upvalues: CrossExperience (upval), v16 (upval)
-		return CrossExperience.EventManager.new(v16(), true)
+		-- upvalues: CrossExperience (upval)
+		return CrossExperience.EventManager.new(if game.PlaceId == 0 then CrossExperience.Constants.EXPERIENCE_TYPE_LUAAPP else CrossExperience.Constants.EXPERIENCE_TYPE_UGC, true)
 	end, {})
 	local UseRefResult9 = React.useRef(false)
 	
-	local function v30() --[[ Line: 61 | Recovered 1 call inlined by the compiler ]]
+	local function _()
 		-- upvalues: UseRefResult9 (copy), UseMemoResult (copy), UseStoreResult (copy), LoggerModule (upval)
 		if not UseRefResult9.current then
 			UseRefResult9.current = true
 			UseMemoResult:subscribe(UseStoreResult, LoggerModule)
+			
+			return
 		end
 	end
 	
-	local function v31() --[[ Line: 71 | Recovered 1 call inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: UseRefResult9 (copy), UseMemoResult (copy), UseStoreResult (copy), LoggerModule (upval)
 		if UseRefResult9.current then
 			UseRefResult9.current = false
 			UseMemoResult:unsubscribe(UseStoreResult, LoggerModule)
+			
+			return
 		end
 	end
 	
 	local function v32()
-		-- upvalues: UseRefResult9 (copy), UseMemoResult (copy), UseStoreResult (copy), LoggerModule (upval), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult6 (copy), UseRefResult7 (copy), UseRefResult8 (copy), UseRefResult (copy), v31 (copy)
-		v31()
+		-- upvalues: UseRefResult9 (copy), UseMemoResult (copy), UseStoreResult (copy), LoggerModule (upval), UseRefResult1 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult6 (copy), UseRefResult7 (copy), UseRefResult8 (copy), UseRefResult (copy)
+		if UseRefResult9.current then
+			UseRefResult9.current = false
+			UseMemoResult:unsubscribe(UseStoreResult, LoggerModule)
+		end
 		if UseRefResult1.current then
 			UseRefResult1.current:Disconnect()
 			UseRefResult1.current = nil
@@ -97,7 +101,7 @@ return function(p1)
 	end
 	
 	local function v33()
-		-- upvalues: UseRefResult6 (copy), Default (upval), UseDispatchResult (copy), VoiceStatusChangedFunction (upval), CrossExperience (upval), Default1 (upval), Players (upval), FIntPartyVoiceJoinRequestPulseCheckTimeout (upval), UseRefResult (copy), UseStoreResult (copy), FFlagFireErrorRCCTimeoutSignal (upval), UseMemoResult (copy), p1 (copy), UseRefResult7 (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (upval), UseRefResult8 (copy), UseRefResult1 (copy), UseRefResult9 (copy), LoggerModule (upval), CevReadinessSyncEngineFeature (upval), UseRefResult2 (copy), UseRefResult3 (copy), ExperienceService (upval), UseRefResult4 (copy), UseRefResult5 (copy), FFlagEnableCEVForceInitialize (upval), v30 (copy)
+		-- upvalues: UseRefResult6 (copy), Default (upval), UseDispatchResult (copy), VoiceStatusChangedFunction (upval), CrossExperience (upval), Default1 (upval), Players (upval), FIntPartyVoiceJoinRequestPulseCheckTimeout (upval), UseRefResult (copy), UseStoreResult (copy), FFlagFireErrorRCCTimeoutSignal (upval), UseMemoResult (copy), p1 (copy), UseRefResult7 (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (upval), UseRefResult8 (copy), UseRefResult1 (copy), UseRefResult9 (copy), LoggerModule (upval), CevReadinessSyncEngineFeature (upval), UseRefResult2 (copy), UseRefResult3 (copy), ExperienceService (upval), UseRefResult4 (copy), UseRefResult5 (copy), FFlagEnableCEVForceInitialize (upval)
 		UseRefResult6.current = Default.JoinRequested.Event:Connect(function()
 			-- upvalues: UseDispatchResult (upval), VoiceStatusChangedFunction (upval), CrossExperience (upval), Default1 (upval), Players (upval)
 			UseDispatchResult(VoiceStatusChangedFunction({
@@ -168,8 +172,11 @@ return function(p1)
 			end)
 		end
 		UseRefResult1.current = Default.ExperienceJoined.Event:Connect(function()
-			-- upvalues: UseRefResult9 (upval), UseMemoResult (upval), UseStoreResult (upval), LoggerModule (upval), CevReadinessSyncEngineFeature (upval), Default (upval), v30 (upval)
-			v30()
+			-- upvalues: UseRefResult9 (upval), UseMemoResult (upval), UseStoreResult (upval), LoggerModule (upval), CevReadinessSyncEngineFeature (upval), Default (upval)
+			if not UseRefResult9.current then
+				UseRefResult9.current = true
+				UseMemoResult:subscribe(UseStoreResult, LoggerModule)
+			end
 			if CevReadinessSyncEngineFeature then
 				Default:signalCevReadinessSync()
 			end
@@ -179,6 +186,8 @@ return function(p1)
 			if UseRefResult9.current then
 				UseRefResult9.current = false
 				UseMemoResult:unsubscribe(UseStoreResult, LoggerModule)
+				
+				return
 			end
 		end)
 		UseRefResult3.current = Default.ExperienceLeft.Event:Connect(function()
@@ -186,6 +195,8 @@ return function(p1)
 			if UseRefResult9.current then
 				UseRefResult9.current = false
 				UseMemoResult:unsubscribe(UseStoreResult, LoggerModule)
+				
+				return
 			end
 		end)
 		

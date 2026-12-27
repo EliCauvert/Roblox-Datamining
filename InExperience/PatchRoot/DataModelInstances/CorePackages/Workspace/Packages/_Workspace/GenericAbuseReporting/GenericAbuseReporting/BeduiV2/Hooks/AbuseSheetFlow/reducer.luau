@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local LocalPlayer = game:GetService("Players").LocalPlayer
-local DashModule = require(Parent.Dash)
+local DashModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.Dash)
 local _ = require(script.Parent.AbuseSheetFlowTypes)
 
 local function getInitialState(RunId, EnterTime, NodeId)
@@ -26,16 +22,16 @@ return {
 		return HttpService:GenerateGUID(false)
 	end,
 	selectStore = function(p1)
-		local T = {}
+		local t = {}
 		
-		for _, Value in p1.stack do
-			if Value.store then
-				for i, Value1 in Value.store do
-					T[i] = Value1
+		for _, value in p1.stack do
+			if value.store then
+				for i, value1 in value.store do
+					t[i] = value1
 				end
 			end
 		end
-		return T
+		return t
 	end,
 	reducer = function(InitialState, p2)
 		-- upvalues: DashModule (copy), getInitialState (copy)
@@ -45,13 +41,12 @@ return {
 			if not p2.payload or not p2.payload.nodeId then
 				error(`gotoNode action requires payload.nodeId, got: {DashModule.pretty(p2, { depth = 5 })}`)
 			end
-			local Data = {
+			local Copy = table.clone(InitialState.stack)
+			table.insert(Copy, {
 				nodeId = p2.payload.nodeId,
 				store = {},
 				enterTime = p2.payload.enterTime
-			}
-			local Copy = table.clone(InitialState.stack)
-			table.insert(Copy, Data)
+			})
 			JoinResult = DashModule.join(InitialState, {
 				navigationState = "idle",
 				lastNavigationDirection = "forward",

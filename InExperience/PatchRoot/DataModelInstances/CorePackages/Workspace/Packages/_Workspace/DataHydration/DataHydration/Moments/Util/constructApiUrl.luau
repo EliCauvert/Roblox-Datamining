@@ -1,25 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpModule = require(Parent.Http)
 local _ = require(Parent.HttpClient)
 local FStringArgusApiUrlBaseModule = require(DataHydration.Moments.FStringArgusApiUrlBase)
 
-local function normalizeBaseUrl(Text: string): string
-	if Text:sub(#Text) == "/" then
-		return Text:sub(1, #Text - 1)
-	else
-		return Text
-	end
+local function _(Text: string): string
+	return if Text:sub(#Text) == "/" then Text:sub(1, #Text - 1) else Text
 end
 
-local function normalizePath(Text: string): string --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Text: string): string
 	return if Text:sub(1, 1) == "/" then Text else `/{Text}`
 end
 
-local function getFStringApiUrlBase() --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: FStringArgusApiUrlBaseModule (copy)
 	local FStringArgusApiUrlBaseModuleResult: string = FStringArgusApiUrlBaseModule()
 	
@@ -32,19 +25,27 @@ local function getFStringApiUrlBase() --[[ Line: 30 | Recovered 1 call inlined b
 	end
 end
 
-return function(Str: string)
-	-- upvalues: FStringArgusApiUrlBaseModule (copy), HttpModule (copy), getFStringApiUrlBase (copy), normalizePath (copy)
-	assert(type(Str) == "string", "path must be a string")
+return function(Text: string)
+	-- upvalues: FStringArgusApiUrlBaseModule (copy), HttpModule (copy)
+	assert(type(Text) == "string", "path must be a string")
 	local LocalPlayer = game:GetService("Players").LocalPlayer
-	local FStringApiUrlBase = getFStringApiUrlBase()
-	local ApisUrl = if FStringApiUrlBase == nil then HttpModule.Url.APIS_URL else FStringApiUrlBase
-	local Segment = if ApisUrl:sub(#ApisUrl) == "/" then ApisUrl:sub(1, #ApisUrl - 1) else ApisUrl
-	local Text: string = `{Segment}{normalizePath(Str)}`
+	local FStringArgusApiUrlBaseModuleResult: string = FStringArgusApiUrlBaseModule()
+	local v1 = nil
+	
+	if FStringArgusApiUrlBaseModuleResult == "" then
+		v1 = nil
+	else
+		local Segment = if FStringArgusApiUrlBaseModuleResult:sub(#FStringArgusApiUrlBaseModuleResult) == "/" then FStringArgusApiUrlBaseModuleResult:sub(1, #FStringArgusApiUrlBaseModuleResult - 1) else FStringArgusApiUrlBaseModuleResult
+		v1 = if Segment:match("^https?://") == nil then nil else Segment
+	end
+	local APISURL = if v1 == nil then HttpModule.Url.APIS_URL else v1
+	local Segment = if APISURL:sub(#APISURL) == "/" then APISURL:sub(1, #APISURL - 1) else APISURL
+	local Text1: string = `{Segment}{if Text:sub(1, 1) == "/" then Text else `/{Text}`}`
 	
 	if Segment == "https://apis.roblox.com" or LocalPlayer == nil then
-		return Text, nil
+		return Text1, nil
 	else
-		return Text, {
+		return Text1, {
 			["robloxctx-authenticated-userid"] = tostring(LocalPlayer.UserId)
 		}
 	end

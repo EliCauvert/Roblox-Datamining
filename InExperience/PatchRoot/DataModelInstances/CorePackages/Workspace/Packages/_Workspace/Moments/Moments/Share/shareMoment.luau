@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
-local Analytics = MomentsCommonModule.Analytics
+local Analytics = require(Parent.MomentsCommon).Analytics
 local EventNames = Analytics.EventNames
 local MakeFeedActionFieldsModule = require(Moments.Analytics.makeFeedActionFields)
 local FetchShareLinkModule = require(script.Parent.fetchShareLink)
@@ -21,13 +17,13 @@ return function(p1)
 	local Strings = p1.strings
 	task.spawn(function()
 		-- upvalues: GetToastStoreModule (upval), Strings (copy), p1 (copy), FetchShareLinkModule (upval), MomentId (copy), FFlagMomentsLinkCopiedOnlyWhenCopiedModule (upval), ReadAppPolicyModule (upval), Default (upval), GetShareCountsStoreModule (upval), MakeFeedActionFieldsModule (upval), Analytics (upval), EventNames (upval), FFlagMomentsLinkCopiedOnceModule (upval)
-		local function notifyFailure() --[[ Line: 46 | Recovered 3 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: GetToastStoreModule (upval), Strings (upval)
 			GetToastStoreModule(false).triggerToast({ text = "", title = Strings.linkCopyFailed })
 		end
 		
 		if p1.feedItemId == nil or p1.feedItemId == "" then
-			notifyFailure()
+			GetToastStoreModule(false).triggerToast({ text = "", title = Strings.linkCopyFailed })
 			
 			return
 		end
@@ -39,7 +35,7 @@ return function(p1)
 		})
 		
 		if not Success or not Result then
-			notifyFailure()
+			GetToastStoreModule(false).triggerToast({ text = "", title = Strings.linkCopyFailed })
 			
 			return
 		end
@@ -60,7 +56,7 @@ return function(p1)
 				Flag = true
 			end
 		end) then
-			notifyFailure()
+			GetToastStoreModule(false).triggerToast({ text = "", title = Strings.linkCopyFailed })
 			
 			return
 		end

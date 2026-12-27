@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local RoactModule = require(Parent.Roact)
 local UIBloxModule = require(Parent.UIBlox)
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel

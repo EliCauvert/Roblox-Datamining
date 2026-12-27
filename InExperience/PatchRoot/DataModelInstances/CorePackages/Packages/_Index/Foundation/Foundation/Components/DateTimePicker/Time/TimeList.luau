@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DateTimeCalendarViewUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeCalendarViewUtilities)
 local DateTimeLayoutUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeLayoutUtilities)
@@ -11,11 +8,11 @@ local StateLayerModeModule = require(Foundation.Enums.StateLayerMode)
 local TextModule = require(Foundation.Components.Text)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Config = { testId = "--foundation-time-list" }
+local config = { testId = "--foundation-time-list" }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), DateTimeLayoutUtilitiesModule (copy), ReactModule (copy), DateTimeCalendarViewUtilitiesModule (copy), DateTimeUtilitiesModule (copy), TextModule (copy), StateLayerModeModule (copy), ScrollViewModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), DateTimeLayoutUtilitiesModule (copy), ReactModule (copy), DateTimeCalendarViewUtilitiesModule (copy), DateTimeUtilitiesModule (copy), TextModule (copy), StateLayerModeModule (copy), ScrollViewModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local Size900 = UseTokensModuleResult.Size.Size_900
 	local Width = WithDefaultsModuleResult.width or UDim.new(0, DateTimeLayoutUtilitiesModule.TIME_LIST_WIDTH)
@@ -32,7 +29,7 @@ return function(p1)
 	})
 	local UseMemoResult1 = if WithDefaultsModuleResult.dateTime then UseMemoResult2 else nil
 	
-	local function getTimeKey(p2): string?
+	local function _(p2): string?
 		-- upvalues: DateTimeUtilitiesModule (upval)
 		if p2 == nil then
 			return nil
@@ -81,6 +78,8 @@ return function(p1)
 		
 		if TimeSlotIndex then
 			Current1.CanvasPosition = Vector2.new(0, (math.max(0, (TimeSlotIndex - 1) * Size900 - WithDefaultsModuleResult.height / 2 + Size900 / 2)))
+			
+			return
 		end
 	end, {
 		UseMemoResult1,
@@ -90,22 +89,22 @@ return function(p1)
 	})
 	local Elements = {}
 	
-	for LayoutOrder, Value in UseMemoResult do
-		local IsIdMatch = Value.id == UseMemoResult1
-		Elements[`slot-{Value.id}`] = ReactModule.createElement(TextModule, {
+	for LayoutOrder, value in UseMemoResult do
+		local IsIdMatch = value.id == UseMemoResult1
+		Elements[`slot-{value.id}`] = ReactModule.createElement(TextModule, {
 			tag = "size-full-0 auto-y padding-x-medium text-body-medium text-align-x-left text-align-y-center radius-medium",
 			LayoutOrder = LayoutOrder,
 			Size = UDim2.new(1, 0, 0, Size900),
-			Text = Value.text,
+			Text = value.text,
 			textStyle = if IsIdMatch then UseTokensModuleResult.Inverse.Content.Emphasis else nil,
 			backgroundStyle = if IsIdMatch then UseTokensModuleResult.Color.System.Contrast else nil,
 			stateLayer = {
 				mode = if IsIdMatch then StateLayerModeModule.Inverse else StateLayerModeModule.Default
 			},
 			onActivated = function()
-				-- upvalues: UseRefResult1 (copy), WithDefaultsModuleResult (copy), Value (copy)
+				-- upvalues: UseRefResult1 (copy), WithDefaultsModuleResult (copy), value (copy)
 				UseRefResult1.current = true
-				WithDefaultsModuleResult.onItemChanged(Value.id)
+				WithDefaultsModuleResult.onItemChanged(value.id)
 			end,
 			testId = `{WithDefaultsModuleResult.testId}--slot-{LayoutOrder}`
 		})

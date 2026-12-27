@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
+﻿local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
 local Parent = SocialUpsell.Parent
 local ReactModule = require(Parent.React)
 local CentralOverlayModule = require(Parent.CentralOverlay)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local FFlagEnableAEGIS2CommsFAEUpsell = require(Parent.SharedFlags).FFlagEnableAEGIS2CommsFAEUpsell
-local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
+local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
 local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
 local _ = require(SocialUpsell.Enum.SocialUpsellType)
@@ -29,6 +25,8 @@ return function(IsInExperience)
 				upsellType = UpsellType,
 				data = CryoModule.Dictionary.join(Data, { isInExperience = IsInExperience })
 			})
+			
+			return
 		end
 	end, { IsInExperience })
 	local UseResult1 = ReactModule.useCallback(function()
@@ -37,6 +35,8 @@ return function(IsInExperience)
 			UseDispatchResult(CloseCentralOverlayFunction())
 		elseif FFlagEnableAEGIS2CommsFAEUpsell and OverlayStoreModule then
 			OverlayStoreModule.dismissCurrentOverlay()
+			
+			return
 		end
 	end, { IsInExperience })
 	

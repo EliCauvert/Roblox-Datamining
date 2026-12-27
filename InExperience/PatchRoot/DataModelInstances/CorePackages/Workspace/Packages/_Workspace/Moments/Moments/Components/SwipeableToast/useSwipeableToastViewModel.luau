@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.9ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -16,7 +13,7 @@ local SnapMathModule = require(Moments.Components.VerticalPager.snapMath)
 local UseTouchScrollEnabledModule = require(Moments.Hooks.useTouchScrollEnabled)
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 
-local function isWithin(Frame: Frame, Vector): boolean
+local function _(Frame: Frame, Vector): boolean
 	local AbsolutePosition = Frame.AbsolutePosition
 	local AbsoluteSize = Frame.AbsoluteSize
 	
@@ -53,19 +50,21 @@ return function(Current)
 		local RegisterResult: (() -> ())? = nil
 		local Callback = nil
 		
-		local function canvasFor(Target) --[[ Line: 106 | Recovered 4 calls inlined by the compiler ]]
+		local function _(p1)
 			-- upvalues: UseRefResult (upval)
 			local Current = UseRefResult.current
 			
-			return if Target == "exit" then Current.exit else Current.rest
+			return if p1 == "exit" then Current.exit else Current.rest
 		end
 		
-		local function offsetFor(p1)
-			-- upvalues: SwipeMathModule (upval), UseRefResult (upval), canvasFor (copy)
-			return SwipeMathModule.offsetForCanvas(canvasFor(p1), UseRefResult.current)
+		local _ = function(p1)
+			-- upvalues: SwipeMathModule (upval), UseRefResult (upval)
+			local Current = UseRefResult.current
+			
+			return SwipeMathModule.offsetForCanvas(if p1 == "exit" then Current.exit else Current.rest, UseRefResult.current)
 		end
 		
-		local function stopSpring() --[[ Line: 115 | Recovered 5 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: HeartbeatConnection (ref)
 			if HeartbeatConnection then
 				HeartbeatConnection:Disconnect()
@@ -73,7 +72,7 @@ return function(Current)
 			end
 		end
 		
-		local function stopTimer() --[[ Line: 122 | Recovered 3 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: DelayedThread (ref)
 			if DelayedThread then
 				task.cancel(DelayedThread)
@@ -82,33 +81,41 @@ return function(Current)
 		end
 		
 		local function startSpring(ScrollFrame, Target, Current)
-			-- upvalues: HeartbeatConnection (ref), SwipeMathModule (upval), UseRefResult (upval), RunService (upval), SnapMathModule (upval), ConstantsModule (upval), UseBindingResult2 (upval), Callback (ref), UseStateResult3 (upval), stopSpring (copy), canvasFor (copy)
-			stopSpring()
+			-- upvalues: HeartbeatConnection (ref), SwipeMathModule (upval), UseRefResult (upval), RunService (upval), SnapMathModule (upval), ConstantsModule (upval), UseBindingResult2 (upval), Callback (ref), UseStateResult3 (upval)
+			if HeartbeatConnection then
+				HeartbeatConnection:Disconnect()
+				HeartbeatConnection = nil
+			end
 			local Y = ScrollFrame.CanvasPosition.Y
 			local OffsetForCanvasResult = SwipeMathModule.offsetForCanvas(Y, UseRefResult.current)
 			local ScaledCurrent = Current * SwipeMathModule.offsetSlope(Y, UseRefResult.current)
 			ScrollFrame:ResetScrollVelocity()
 			HeartbeatConnection = RunService.Heartbeat:Connect(function(DeltaTime: number)
-				-- upvalues: ScrollFrame (copy), Target (copy), SwipeMathModule (upval), UseRefResult (upval), OffsetForCanvasResult (ref), ScaledCurrent (ref), SnapMathModule (upval), ConstantsModule (upval), UseBindingResult2 (upval), HeartbeatConnection (upval), Callback (upval), UseStateResult3 (upval), stopSpring (upval), canvasFor (upval)
+				-- upvalues: ScrollFrame (copy), Target (copy), SwipeMathModule (upval), UseRefResult (upval), OffsetForCanvasResult (ref), ScaledCurrent (ref), SnapMathModule (upval), ConstantsModule (upval), UseBindingResult2 (upval), HeartbeatConnection (upval), Callback (upval), UseStateResult3 (upval)
 				ScrollFrame:ResetScrollVelocity()
-				local OffsetForCanvasResult1 = SwipeMathModule.offsetForCanvas(canvasFor(Target), UseRefResult.current)
+				local Current = UseRefResult.current
+				local OffsetForCanvasResult1 = SwipeMathModule.offsetForCanvas(if Target == "exit" then Current.exit else Current.rest, UseRefResult.current)
 				OffsetForCanvasResult, ScaledCurrent = SnapMathModule.advanceCriticalDampedSpring(OffsetForCanvasResult, ScaledCurrent, OffsetForCanvasResult1, math.min(DeltaTime, ConstantsModule.MAX_SPRING_DELTA), ConstantsModule.ANIMATION_SPEED)
-				local IsAbsoluteScaledCurrentBelow: boolean = math.abs(OffsetForCanvasResult1 - OffsetForCanvasResult) < ConstantsModule.POSITION_THRESHOLD and math.abs(ScaledCurrent) < ConstantsModule.VELOCITY_THRESHOLD
+				local IsMagnitudeBelow: boolean = math.abs(OffsetForCanvasResult1 - OffsetForCanvasResult) < ConstantsModule.POSITION_THRESHOLD and math.abs(ScaledCurrent) < ConstantsModule.VELOCITY_THRESHOLD
 				
-				if IsAbsoluteScaledCurrentBelow then
+				if IsMagnitudeBelow then
 					OffsetForCanvasResult = OffsetForCanvasResult1
 				end
-				local CanvasForResult = nil
-				if IsAbsoluteScaledCurrentBelow then
-					CanvasForResult = canvasFor(Target)
+				local Exit = nil
+				if IsMagnitudeBelow then
+					local Current1 = UseRefResult.current
+					Exit = if Target == "exit" then Current1.exit else Current1.rest
 				else
-					CanvasForResult = SwipeMathModule.canvasForOffset(OffsetForCanvasResult, UseRefResult.current)
+					Exit = SwipeMathModule.canvasForOffset(OffsetForCanvasResult, UseRefResult.current)
 				end
-				ScrollFrame.CanvasPosition = Vector2.new(0, CanvasForResult)
+				ScrollFrame.CanvasPosition = Vector2.new(0, Exit)
 				UseBindingResult2(ScrollFrame.CanvasPosition.Y)
 				
-				if IsAbsoluteScaledCurrentBelow or Target == "exit" and SwipeMathModule.isOffscreen(CanvasForResult, UseRefResult.current) then
-					stopSpring()
+				if IsMagnitudeBelow or Target == "exit" and SwipeMathModule.isOffscreen(Exit, UseRefResult.current) then
+					if HeartbeatConnection then
+						HeartbeatConnection:Disconnect()
+						HeartbeatConnection = nil
+					end
 					Callback(UseStateResult3.settled())
 				end
 			end)
@@ -129,32 +136,39 @@ return function(Current)
 		end
 		
 		Callback = function(SettledResult)
-			-- upvalues: Flag (ref), UseBindingResult2_1 (upval), HeartbeatConnection (ref), UseBindingResult2_2 (upval), UseStateResult (upval), UseRefResult (upval), UseBindingResult2 (upval), UseRefResult3 (upval), startSpring (copy), UseRefResult1 (upval), DelayedThread (ref), syncInteractive (copy), stopSpring (copy), stopTimer (copy), canvasFor (copy)
+			-- upvalues: Flag (ref), UseBindingResult2_1 (upval), HeartbeatConnection (ref), UseBindingResult2_2 (upval), UseStateResult (upval), UseRefResult (upval), UseBindingResult2 (upval), UseRefResult3 (upval), startSpring (copy), UseRefResult1 (upval), DelayedThread (ref), syncInteractive (copy)
 			if Flag then return end
-			for _, Value in SettledResult do
-				local Kind = Value.kind
+			for _, value in SettledResult do
+				local Kind = value.kind
 				
 				if Kind == "expand" then
 					UseBindingResult2_1(true)
 				elseif Kind == "collapse" then
 					UseBindingResult2_1(false)
 				elseif Kind == "jump" then
-					stopSpring()
+					if HeartbeatConnection then
+						HeartbeatConnection:Disconnect()
+						HeartbeatConnection = nil
+					end
 					UseBindingResult2_2(true)
 					
 					if UseStateResult then
 						UseStateResult:ResetScrollVelocity()
-						UseStateResult.CanvasPosition = Vector2.new(0, canvasFor(Value.target or "rest"))
+						local Current = UseRefResult.current
+						UseStateResult.CanvasPosition = Vector2.new(0, if (value.target or "rest") == "exit" then Current.exit else Current.rest)
 						UseBindingResult2(UseStateResult.CanvasPosition.Y)
 					end
 				elseif Kind == "spring" then
 					UseBindingResult2_2(true)
 					
 					if UseStateResult then
-						startSpring(UseStateResult, Value.target or "rest", if Value.carryVelocity then UseRefResult3.current else 0)
+						startSpring(UseStateResult, value.target or "rest", if value.carryVelocity then UseRefResult3.current else 0)
 					end
 				elseif Kind == "stopSpring" then
-					stopSpring()
+					if HeartbeatConnection then
+						HeartbeatConnection:Disconnect()
+						HeartbeatConnection = nil
+					end
 				elseif Kind == "dismiss" then
 					UseRefResult1.current.onDismiss()
 				elseif Kind == "exited" then
@@ -162,7 +176,10 @@ return function(Current)
 					UseRefResult1.current.onExited()
 				elseif Kind ~= "pauseTimer" then
 					if Kind == "restartTimer" then
-						stopTimer()
+						if DelayedThread then
+							task.cancel(DelayedThread)
+							DelayedThread = nil
+						end
 						DelayedThread = task.delay(UseRefResult1.current.duration, function()
 							-- upvalues: DelayedThread (upval), Flag (upval), UseRefResult1 (upval)
 							DelayedThread = nil
@@ -172,8 +189,9 @@ return function(Current)
 							end
 						end)
 					end
-				else
-					stopTimer()
+				elseif DelayedThread then
+					task.cancel(DelayedThread)
+					DelayedThread = nil
 				end
 			end
 			if not Flag then
@@ -185,10 +203,17 @@ return function(Current)
 			runActions = Callback,
 			syncInteractive = syncInteractive,
 			dispose = function()
-				-- upvalues: Flag (ref), HeartbeatConnection (ref), DelayedThread (ref), RegisterResult (ref), stopSpring (copy), stopTimer (copy)
+				-- upvalues: Flag (ref), HeartbeatConnection (ref), DelayedThread (ref), RegisterResult (ref)
 				Flag = true
-				stopSpring()
-				stopTimer()
+				
+				if HeartbeatConnection then
+					HeartbeatConnection:Disconnect()
+					HeartbeatConnection = nil
+				end
+				if DelayedThread then
+					task.cancel(DelayedThread)
+					DelayedThread = nil
+				end
 				if RegisterResult ~= nil then
 					RegisterResult()
 					RegisterResult = nil
@@ -233,6 +258,8 @@ return function(Current)
 					if AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y)) then
 						UseRefResult2.current = { input = Input, canvasY = UseStateResult.CanvasPosition.Y }
 						UseMemoResult.runActions(UseStateResult3.press())
+						
+						return
 					end
 				end
 			end)
@@ -246,8 +273,9 @@ return function(Current)
 					UseRefResult3.current = Y
 					local Current1 = UseRefResult.current
 					local Y1 = UseStateResult.CanvasPosition.Y
-					local OffsetForCanvasResult = SwipeMathModule.offsetForCanvas(Y1, Current1)
-					UseMemoResult.runActions(UseStateResult3.release(SwipeMathModule.resolveRelease(OffsetForCanvasResult, Y * SwipeMathModule.offsetSlope(Y1, Current1), Current1.cardHeight)))
+					UseMemoResult.runActions(UseStateResult3.release(SwipeMathModule.resolveRelease(SwipeMathModule.offsetForCanvas(Y1, Current1), Y * SwipeMathModule.offsetSlope(Y1, Current1), Current1.cardHeight)))
+					
+					return
 				end
 			end)
 			

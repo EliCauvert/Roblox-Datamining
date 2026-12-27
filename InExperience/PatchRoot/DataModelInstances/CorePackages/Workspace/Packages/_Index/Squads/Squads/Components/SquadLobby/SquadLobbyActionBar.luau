@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 23.2ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local AppStorageService = game:GetService("AppStorageService")
 local CoreGui = game:GetService("CoreGui")
 local HttpService = game:GetService("HttpService")
@@ -10,12 +7,9 @@ local UserInputService = game:GetService("UserInputService")
 local Parent = Squads.Parent
 local _ = require(Parent.CrossExperience)
 local CrossExperienceVoiceModule = require(Parent.CrossExperienceVoice)
-local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local RobloxAppSessionizationModule = require(Parent.RobloxAppSessionization)
-local SocialCommonModule = require(Parent.SocialCommon)
 local UIBloxModule = require(Parent.UIBlox)
 local VoiceChatModule = require(Parent.VoiceChat)
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
@@ -36,11 +30,11 @@ local UseLocalizationFunction = DependenciesModule.Hooks.useLocalization
 local Badge = FoundationModule.Badge
 local BadgeVariant = FoundationModule.Enums.BadgeVariant
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local UseLastInputMethodFunction = FocusNavigationUtilsModule.useLastInputMethod
-local ExternalEventConnection = RoactUtilsModule.ExternalEventConnection
+local UseLastInputMethodFunction = require(Parent.FocusNavigationUtils).useLastInputMethod
+local ExternalEventConnection = require(Parent.RoactUtils).ExternalEventConnection
 local EventNamesModule = require(Parent.SquadsCore.EventNames)
 local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
-local InputUtilities = SocialCommonModule.Utils.InputUtilities
+local InputUtilities = require(Parent.SocialCommon).Utils.InputUtilities
 local SessionType = RobloxAppSessionizationModule.SessionType
 local ControlState = UIBloxModule.Core.Control.Enum.ControlState
 local WithHoverTooltipFunction = UIBloxModule.App.Dialog.TooltipV2.withHoverTooltip
@@ -62,7 +56,7 @@ local AudioFocusManagementEngineFeature = game:GetEngineFeature("AudioFocusManag
 local SquadExperiencePickerTooltipSeenStorageValue = game:DefineFastString("SquadExperiencePickerTooltipSeenStorageValue", "True")
 local FFlagPartyDevAPIToRespectThirdPartySettingsEnabled = SharedFlags.FFlagPartyDevAPIToRespectThirdPartySettingsEnabled
 local Size: string = if SquadCoordinationExperienceJoinExperimentation.getIsSearchIconOnExpPickerEnabled() then "size-800-800" else "size-600-600"
-local Map = {
+local config = {
 	["icons/menu/platformChatOff"] = "speech-bubble-align-center",
 	["icons/common/play"] = "play-large",
 	["icons/common/search"] = "magnifying-glass",
@@ -73,7 +67,7 @@ local Map = {
 }
 local Search: string = if SquadCoordinationExperienceJoinExperimentation.getIsSearchIconOnExpPickerEnabled() then "icons/common/search" else "icons/common/play"
 
-local function getTooltipWasShownFromAppStorage(p1): boolean
+local function _(p1): boolean
 	-- upvalues: AppStorageService (copy), SquadExperiencePickerTooltipSeenStorageValue (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: AppStorageService (upval), p1 (copy)
@@ -83,7 +77,7 @@ local function getTooltipWasShownFromAppStorage(p1): boolean
 	return if Success and Result ~= nil then Result == SquadExperiencePickerTooltipSeenStorageValue else false
 end
 
-local function setTooltipWasShownFromAppStorage(p1)
+local _ = function(p1)
 	-- upvalues: AppStorageService (copy), SquadExperiencePickerTooltipSeenStorageValue (copy)
 	pcall(function()
 		-- upvalues: AppStorageService (upval), p1 (copy), SquadExperiencePickerTooltipSeenStorageValue (upval)
@@ -92,49 +86,40 @@ local function setTooltipWasShownFromAppStorage(p1)
 	end)
 end
 
-local function v44(p1)
+local function v41(p1)
 	-- upvalues: ReactModule (copy), ControlState (copy), UseTokensFunction (copy), UseLastInputMethodFunction (copy), SquadCoordinationExperienceJoinExperimentation (copy), AppStorageService (copy), SquadExperiencePickerTooltipSeenStorageValue (copy), InputUtilities (copy), CoreGui (copy), ExternalEventConnection (copy), UserInputService (copy), FoundationModule (copy), WithTooltipFunction (copy), WithHoverTooltipFunction (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlState.Initialize)
 	local UseTokensResult = UseTokensFunction()
 	local UseLastInputMethodResult = UseLastInputMethodFunction()
-	local Data = { headerText = p1.tooltipText }
+	local config = { headerText = p1.tooltipText }
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
 		-- upvalues: SquadCoordinationExperienceJoinExperimentation (upval), p1 (copy), AppStorageService (upval), SquadExperiencePickerTooltipSeenStorageValue (upval), UseStateResult2 (copy)
 		if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() then
-			local Flag = false
-			
-			if p1.enableFirstTimeTooltip and p1.showFtuxCustomConditionsMet and (p1.currentHoveredButton == "" or p1.currentHoveredButton == p1.triggerPointName) then
-				local FtuxAppStorageKey = p1.ftuxAppStorageKey
-				local Success, Result = pcall(function()
-					-- upvalues: AppStorageService (upval), FtuxAppStorageKey (copy)
-					return AppStorageService:GetItem(FtuxAppStorageKey)
-				end)
-				
-				if if Success and Result ~= nil then Result == SquadExperiencePickerTooltipSeenStorageValue else false then
-					Flag = true
-				else
-					local FtuxAppStorageKey1 = p1.ftuxAppStorageKey
-					pcall(function()
-						-- upvalues: AppStorageService (upval), FtuxAppStorageKey1 (copy), SquadExperiencePickerTooltipSeenStorageValue (upval)
-						AppStorageService:SetItem(FtuxAppStorageKey1, SquadExperiencePickerTooltipSeenStorageValue)
-						AppStorageService:Flush()
+			repeat
+				if p1.enableFirstTimeTooltip and p1.showFtuxCustomConditionsMet and (p1.currentHoveredButton == "" or p1.currentHoveredButton == p1.triggerPointName) then
+					local FtuxAppStorageKey = p1.ftuxAppStorageKey
+					local Success, Result = pcall(function()
+						-- upvalues: AppStorageService (upval), FtuxAppStorageKey (copy)
+						return AppStorageService:GetItem(FtuxAppStorageKey)
 					end)
 					
-					if p1.currentHoveredButton == "" then
-						UseStateResult2(true)
+					if not (if Success and Result ~= nil then Result == SquadExperiencePickerTooltipSeenStorageValue else false) then
+						local FtuxAppStorageKey1 = p1.ftuxAppStorageKey
+						pcall(function()
+							-- upvalues: AppStorageService (upval), FtuxAppStorageKey1 (copy), SquadExperiencePickerTooltipSeenStorageValue (upval)
+							AppStorageService:SetItem(FtuxAppStorageKey1, SquadExperiencePickerTooltipSeenStorageValue)
+							AppStorageService:Flush()
+						end)
 						
-						return
+						if p1.currentHoveredButton ~= "" then break end
+						UseStateResult2(true)
+						break
 					end
 				end
-			else
-				Flag = true
-			end
-			if Flag then
-				if not p1.enableFirstTimeTooltip or p1.currentHoveredButton ~= "" and p1.currentHoveredButton ~= p1.triggerPointName then
-					UseStateResult2(false)
-				end
-			end
+				if p1.enableFirstTimeTooltip and (p1.currentHoveredButton == "" or p1.currentHoveredButton == p1.triggerPointName) then break end
+				UseStateResult2(false)
+			until true
 		end
 	end, {
 		p1.currentHoveredButton,
@@ -149,7 +134,7 @@ local function v44(p1)
 			UseStateResult2(false)
 		end
 	end, { UseLastInputMethodResult })
-	local Data1 = {
+	local config1 = {
 		DisplayOrder = 6,
 		disabled = false,
 		guiTarget = CoreGui,
@@ -157,30 +142,9 @@ local function v44(p1)
 		triggerPointName = p1.triggerPointName
 	}
 	
-	local function v60(p2, p3, Callback)
+	local function v57(p2, p3, Callback)
 		-- upvalues: ReactModule (upval), ControlState (upval), SquadCoordinationExperienceJoinExperimentation (upval), p1 (copy), UseBindingResult (copy), UseBindingResult2 (copy), UseStateResult (copy), ExternalEventConnection (upval), UserInputService (upval), UseResult (copy), FoundationModule (upval), UseTokensResult (copy)
-		local UseResult1 = ReactModule.useCallback(function(p4)
-			-- upvalues: ControlState (upval), SquadCoordinationExperienceJoinExperimentation (upval), p1 (upval), Callback (copy), UseBindingResult (upval), UseBindingResult2 (upval)
-			local FromRawValueResult = ControlState.fromRawValue(p4)
-			
-			if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() then
-				if FromRawValueResult == ControlState.Hover then
-					p1.onHoverCalled(p1.triggerPointName)
-				elseif FromRawValueResult == ControlState.Default then
-					p1.onHoverCalled("")
-				end
-			end
-			if Callback then
-				Callback(UseBindingResult:getValue(), FromRawValueResult)
-			end
-			UseBindingResult2(FromRawValueResult)
-		end, {
-			UseBindingResult,
-			p1.onHoverCalled,
-			p1.triggerPointName,
-			UseBindingResult2
-		})
-		local UseResult2 = ReactModule.useCallback(function()
+		local UseResult1 = ReactModule.useCallback(function()
 			-- upvalues: p1 (upval), UseStateResult (upval)
 			if p1.onActivated then
 				p1.onActivated(UseStateResult)
@@ -204,26 +168,46 @@ local function v44(p1)
 				backgroundStyle = p1.backgroundStyle,
 				cornerRadius = UDim.new(0, UseTokensResult.Radius.Circle),
 				isDisabled = p1.isDisabled,
-				onActivated = if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() then UseResult2 else p1.onActivated,
-				onStateChanged = UseResult1
+				onActivated = if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() then UseResult1 else p1.onActivated,
+				onStateChanged = ReactModule.useCallback(function(p4)
+					-- upvalues: ControlState (upval), SquadCoordinationExperienceJoinExperimentation (upval), p1 (upval), Callback (copy), UseBindingResult (upval), UseBindingResult2 (upval)
+					local FromRawValueResult = ControlState.fromRawValue(p4)
+					
+					if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() then
+						if FromRawValueResult == ControlState.Hover then
+							p1.onHoverCalled(p1.triggerPointName)
+						elseif FromRawValueResult == ControlState.Default then
+							p1.onHoverCalled("")
+						end
+					end
+					if Callback then
+						Callback(UseBindingResult:getValue(), FromRawValueResult)
+					end
+					UseBindingResult2(FromRawValueResult)
+				end, {
+					UseBindingResult,
+					p1.onHoverCalled,
+					p1.triggerPointName,
+					UseBindingResult2
+				})
 			}, p1.children)
 		})
 	end
 	
-	local function v61(p2)
-		-- upvalues: v60 (copy)
-		return v60(p2, p2, nil)
+	local function v58(p2)
+		-- upvalues: v57 (copy)
+		return v57(p2, p2, nil)
 	end
 	
-	local function v62(p2, p3)
-		-- upvalues: v60 (copy)
-		return v60(p2, p2, p3)
+	local function v59(p2, p3)
+		-- upvalues: v57 (copy)
+		return v57(p2, p2, p3)
 	end
 	
-	return if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() and UseStateResult then WithTooltipFunction(Data, Data1, v61) else WithHoverTooltipFunction(Data, Data1, v62)
+	return if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() and UseStateResult then WithTooltipFunction(config, config1, v58) else WithHoverTooltipFunction(config, config1, v59)
 end
 
-local function tagToSize(p1)
+local _ = function(p1)
 	return {
 		["size-600-600"] = p1.Size.Size_600,
 		["size-800-800"] = p1.Size.Size_800
@@ -231,11 +215,11 @@ local function tagToSize(p1)
 end
 
 local function renderStandardImage(IsNotSquadStateMatch, Image, Size, p1, TestId)
-	-- upvalues: Map (copy), ReactModule (copy), FoundationModule (copy)
-	local Entry = Map[Image]
+	-- upvalues: config (copy), ReactModule (copy), FoundationModule (copy)
+	local Entry = config[Image]
 	
 	if Entry then
-		local Map1 = {
+		local config1 = {
 			["size-600-600"] = p1.Size.Size_600,
 			["size-800-800"] = p1.Size.Size_800
 		}
@@ -243,7 +227,7 @@ local function renderStandardImage(IsNotSquadStateMatch, Image, Size, p1, TestId
 		return ReactModule.createElement(FoundationModule.Icon, {
 			name = Entry,
 			style = if IsNotSquadStateMatch then p1.Color.Content.Muted else p1.Color.Content.Emphasis,
-			size = Map1[Size] or Map1["size-600-600"],
+			size = config1[Size] or config1["size-600-600"],
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.5),
 			testId = TestId
@@ -265,18 +249,12 @@ local function getLoadingIndicatorIcon(p1, Input, p2, p3, p4)
 	-- upvalues: VoiceChatModule (copy)
 	local MicDark: string = if p1.Config.ColorMode.IsLight == "true" then "MicDark" else "MicLight"
 	
-	if not p2 or not Input or Input.isMuted then
-		return VoiceChatModule.Utils.GetIcon("Muted", MicDark)
-	elseif p3 then
-		return VoiceChatModule.Utils.GetIcon("Unmuted", MicDark, p4)
-	else
-		return VoiceChatModule.Utils.GetIcon("Unmuted0", MicDark)
-	end
+	return if p2 and Input and not Input.isMuted then if p3 then VoiceChatModule.Utils.GetIcon("Unmuted", MicDark, p4) else VoiceChatModule.Utils.GetIcon("Unmuted0", MicDark) else VoiceChatModule.Utils.GetIcon("Muted", MicDark)
 end
 
 local function renderToggleAudioFocusButton(p1, TooltipText, OnActivated, p2, UseResult)
-	-- upvalues: ReactModule (copy), v44 (copy), SquadCoordinationExperienceJoinExperimentation (copy), FoundationModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy)
-	return ReactModule.createElement(v44, {
+	-- upvalues: ReactModule (copy), v41 (copy), SquadCoordinationExperienceJoinExperimentation (copy), FoundationModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy)
+	return ReactModule.createElement(v41, {
 		isDisabled = false,
 		layoutOrder = 0,
 		triggerPointName = "ToggleAudioFocusButton",
@@ -312,7 +290,7 @@ local function renderToggleAudioFocusButton(p1, TooltipText, OnActivated, p2, Us
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseLocalizationFunction (copy), SquadCoordinationExperienceJoinExperimentation (copy), UseTokensFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), UseCurrentSquadSelectorFunction (copy), UseVoiceStatusFunction (copy), ReactModule (copy), UseAppPolicyFunction (copy), HttpService (copy), SquadLobbySessionProvider (copy), SquadExternalContractContext (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), SessionType (copy), LeaveSquadFunction (copy), SquadState (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), v44 (copy), Badge (copy), BadgeVariant (copy), renderStandardImage (copy), Search (copy), Size (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseLocalUserIdFunction (copy), UseBackgroundExperienceFunction (copy), UseParticipantFunction (copy), UseIsVoiceConnectedFunction (copy), UseIsVoiceDisconnectedFunction (copy), UseIsVoiceFocusedFunction (copy), UseParticipantsFunction (copy), UseIsActiveParticipantFunction (copy), FFlagSquadLobbyActionBarFixMicLevelRerenderModule (copy), UseIsParticipantMutedFunction (copy), AudioFocusManagementEngineFeature (copy), CrossExperienceVoiceManager (copy), RunService (copy), renderToggleAudioFocusButton (copy), EnableCrossExpVoiceDebug (copy), getLoadingIndicatorIcon (copy), FoundationModule (copy), ConstantsModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseLocalizationFunction (copy), SquadCoordinationExperienceJoinExperimentation (copy), UseTokensFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), UseCurrentSquadSelectorFunction (copy), UseVoiceStatusFunction (copy), ReactModule (copy), UseAppPolicyFunction (copy), HttpService (copy), SquadLobbySessionProvider (copy), SquadExternalContractContext (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), SessionType (copy), LeaveSquadFunction (copy), SquadState (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), v41 (copy), Badge (copy), BadgeVariant (copy), renderStandardImage (copy), Search (copy), Size (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseLocalUserIdFunction (copy), UseBackgroundExperienceFunction (copy), UseParticipantFunction (copy), UseIsVoiceConnectedFunction (copy), UseIsVoiceDisconnectedFunction (copy), UseIsVoiceFocusedFunction (copy), UseParticipantsFunction (copy), UseIsActiveParticipantFunction (copy), FFlagSquadLobbyActionBarFixMicLevelRerenderModule (copy), UseIsParticipantMutedFunction (copy), AudioFocusManagementEngineFeature (copy), CrossExperienceVoiceManager (copy), RunService (copy), renderToggleAudioFocusButton (copy), EnableCrossExpVoiceDebug (copy), getLoadingIndicatorIcon (copy), FoundationModule (copy), ConstantsModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		audioText = "Feature.Squads.Label.Audio",
@@ -353,6 +331,8 @@ return function(p1)
 		
 		if UseCurrentSquadParentChannelIdResult and UseCurrentSquadParentChannelIdResult ~= "" and p1.navigateToChat then
 			p1.navigateToChat(UseCurrentSquadParentChannelIdResult)
+			
+			return
 		else
 			p1.navigateAwayFromSquad()
 		end
@@ -377,6 +357,8 @@ return function(p1)
 		
 		if SquadCoordinationExperienceJoinExperimentation.getShouldOpenSLPFromExpPickerEnabled() then
 			UseContextResult1.showSearchOverlay(UseDispatchResult)
+			
+			return
 		else
 			p1.navigateToHomePage()
 		end
@@ -409,8 +391,8 @@ return function(p1)
 	})
 	local IsNotSquadStateMatch = p1.squadState ~= SquadState.Active
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: FFlagSquadsEnableFoundationTestIdsModule (upval), ReactModule (upval), v44 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), IsNotSquadStateMatch (copy), UseResult1 (copy), UseResult (copy), UseLocalizationResult (copy), p1 (copy), Badge (upval), UseTokensResult (copy), BadgeVariant (upval), renderStandardImage (upval)
-		return ReactModule.createElement(v44, {
+		-- upvalues: FFlagSquadsEnableFoundationTestIdsModule (upval), ReactModule (upval), v41 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), IsNotSquadStateMatch (copy), UseResult1 (copy), UseResult (copy), UseLocalizationResult (copy), p1 (copy), Badge (upval), UseTokensResult (copy), BadgeVariant (upval), renderStandardImage (upval)
+		return ReactModule.createElement(v41, {
 			layoutOrder = 2,
 			triggerPointName = "ChatButton",
 			currentHoveredButton = if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() then UseStateResult else nil,
@@ -438,10 +420,10 @@ return function(p1)
 		p1.hasUnreadMessages
 	})
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: FFlagSquadsEnableFoundationTestIdsModule (upval), p1 (copy), ReactModule (upval), v44 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), IsNotSquadStateMatch (copy), UseResult2 (copy), UseResult (copy), CountMembers (copy), UseLocalizationResult (copy), renderStandardImage (upval), Search (upval), Size (upval), UseTokensResult (copy)
+		-- upvalues: FFlagSquadsEnableFoundationTestIdsModule (upval), p1 (copy), ReactModule (upval), v41 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), IsNotSquadStateMatch (copy), UseResult2 (copy), UseResult (copy), CountMembers (copy), UseLocalizationResult (copy), renderStandardImage (upval), Search (upval), Size (upval), UseTokensResult (copy)
 		local SocialSquadLobbyActionBarPickExperienceButtonIcon = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-lobby-action-bar--pick-experience-button--icon" else nil
 		
-		return if p1.isInExperience then nil else ReactModule.createElement(v44, {
+		return if p1.isInExperience then nil else ReactModule.createElement(v41, {
 			layoutOrder = 3,
 			triggerPointName = "PickExperienceButton",
 			currentHoveredButton = if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() then UseStateResult else nil,
@@ -462,8 +444,8 @@ return function(p1)
 		p1.isInExperience, p1.navigateToHomePage
 	})
 	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: IsNotSquadStateMatch (copy), UseTokensResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), ReactModule (upval), v44 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), UseResult3 (copy), UseResult (copy), UseLocalizationResult (copy), renderStandardImage (upval)
-		return ReactModule.createElement(v44, {
+		-- upvalues: IsNotSquadStateMatch (copy), UseTokensResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), ReactModule (upval), v41 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), UseResult3 (copy), UseResult (copy), UseLocalizationResult (copy), renderStandardImage (upval)
+		return ReactModule.createElement(v41, {
 			layoutOrder = 4,
 			triggerPointName = "EndCallButton",
 			backgroundStyle = if IsNotSquadStateMatch then UseTokensResult.Color.ActionStandard.Background else UseTokensResult.Color.System.Alert,
@@ -530,6 +512,8 @@ return function(p1)
 					if UseRefResult.current > 3 then
 						UseStateResult2_1(math.random())
 						UseRefResult.current = 0
+						
+						return
 					else
 						UseRefResult.current += 1
 					end
@@ -543,11 +527,7 @@ return function(p1)
 		end, if FFlagSquadLobbyActionBarFixMicLevelRerenderModule then { IsUseIsActiveParticipantResult, p1.renderStepService } else { p1.renderStepService })
 		UseMemoResult4 = ReactModule.useMemo(function()
 			-- upvalues: IsNotSquadStateMatch (copy), AudioFocusManagementEngineFeature (copy), UseIsVoiceConnectedResult (copy), renderToggleAudioFocusButton (upval), UseTokensResult (copy), UseLocalizationResult (copy), p1 (copy), UseStateResult (copy), UseResult (copy)
-			if IsNotSquadStateMatch or not AudioFocusManagementEngineFeature or not UseIsVoiceConnectedResult then
-				return nil
-			else
-				return renderToggleAudioFocusButton(UseTokensResult, UseLocalizationResult.audioText, p1.toggleVoiceChatMenu, UseStateResult, UseResult)
-			end
+			return if IsNotSquadStateMatch or not AudioFocusManagementEngineFeature or not UseIsVoiceConnectedResult then nil else renderToggleAudioFocusButton(UseTokensResult, UseLocalizationResult.audioText, p1.toggleVoiceChatMenu, UseStateResult, UseResult)
 		end, {
 			UseTokensResult, AudioFocusManagementEngineFeature, UseStateResult,
 			IsNotSquadStateMatch, UseIsVoiceConnectedResult,
@@ -556,8 +536,8 @@ return function(p1)
 		
 		if EnableCrossExpVoiceDebug then
 			UseMemoResult5 = ReactModule.useMemo(function()
-				-- upvalues: FFlagSquadsEnableFoundationTestIdsModule (upval), ReactModule (upval), v44 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), IsNotSquadStateMatch (copy), UseResult4 (copy), UseResult (copy), renderStandardImage (upval), UseTokensResult (copy)
-				return ReactModule.createElement(v44, {
+				-- upvalues: FFlagSquadsEnableFoundationTestIdsModule (upval), ReactModule (upval), v41 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), IsNotSquadStateMatch (copy), UseResult4 (copy), UseResult (copy), renderStandardImage (upval), UseTokensResult (copy)
+				return ReactModule.createElement(v41, {
 					layoutOrder = 5,
 					tooltipText = "Debug voice",
 					triggerPointName = "DebugVoiceButton",
@@ -586,14 +566,14 @@ return function(p1)
 			if FFlagSquadLobbyActionBarFixMicLevelRerenderModule then IsUseIsParticipantMutedResult else nil
 		})
 		UseMemoResult6 = ReactModule.useMemo(function()
-			-- upvalues: UseIsVoiceDisconnectedResult (copy), IsNotSquadStateMatch (copy), AudioFocusManagementEngineFeature (upval), UseIsVoiceFocusedResult (copy), UseIsVoiceConnectedResult (copy), UseParticipantResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), ReactModule (upval), v44 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), UseResult5 (copy), UseResult (copy), UseLocalizationResult (copy), renderStandardImage (upval), UseMemoResult7 (copy), UseTokensResult (copy)
+			-- upvalues: UseIsVoiceDisconnectedResult (copy), IsNotSquadStateMatch (copy), AudioFocusManagementEngineFeature (upval), UseIsVoiceFocusedResult (copy), UseIsVoiceConnectedResult (copy), UseParticipantResult (copy), FFlagSquadsEnableFoundationTestIdsModule (upval), ReactModule (upval), v41 (upval), SquadCoordinationExperienceJoinExperimentation (upval), UseStateResult (copy), UseResult5 (copy), UseResult (copy), UseLocalizationResult (copy), renderStandardImage (upval), UseMemoResult7 (copy), UseTokensResult (copy)
 			if UseIsVoiceDisconnectedResult then
 				return nil
 			elseif IsNotSquadStateMatch or not AudioFocusManagementEngineFeature or UseIsVoiceFocusedResult then
 				local NoUseIsVoiceConnectedResult = not UseIsVoiceConnectedResult or (UseParticipantResult == nil or IsNotSquadStateMatch)
 				local NoUseIsVoiceConnectedResult1 = not UseIsVoiceConnectedResult or (not UseParticipantResult or UseParticipantResult.isMuted)
 				
-				return ReactModule.createElement(v44, {
+				return ReactModule.createElement(v41, {
 					layoutOrder = 1,
 					triggerPointName = "ToggleMicButton",
 					currentHoveredButton = if SquadCoordinationExperienceJoinExperimentation.getShouldShowFTUXOnExpPickerEnabled() then UseStateResult else nil,

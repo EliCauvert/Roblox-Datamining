@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local IAPExperience = script:FindFirstAncestor("IAPExperience")
+﻿local IAPExperience = script:FindFirstAncestor("IAPExperience")
 local Parent = IAPExperience.Parent
 local ReactModule = require(Parent.React)
 local View = require(Parent.Foundation).View
@@ -17,10 +14,10 @@ local FFlagLuaAppsEnablePromptVIPServerPurchase = require(Parent.SharedFlags).FF
 local FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule = require(IAPExperience.Flags.FFlagPurchasePromptVLOPUpsellSettingsEntryPoint)
 local FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule = require(IAPExperience.Flags.FFlagPurchasePromptVLOPAppUpsellSettingsEntryPoint)
 
-local function itemPriceHasDiscountBreakdown(ItemPrice): boolean --[[ Line: 71 | Recovered 1 call inlined by the compiler ]]
-	if ItemPrice then
-		local BasePriceInRobux = ItemPrice.basePriceInRobux
-		local PriceInRobux = ItemPrice.priceInRobux
+local function _(p1): boolean
+	if p1 then
+		local BasePriceInRobux = p1.basePriceInRobux
+		local PriceInRobux = p1.priceInRobux
 		
 		return typeof(BasePriceInRobux) == "number" and typeof(PriceInRobux) == "number" and PriceInRobux < BasePriceInRobux
 	else
@@ -30,30 +27,34 @@ end
 
 local function withManageRecommendationsMenu(Element, ManageRecommendationsMenu, LayoutOrder)
 	-- upvalues: ReactModule (copy), View (copy), ManageRecommendationsMenuViewModule (copy)
-	if ManageRecommendationsMenu then
-		return ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, {
-			Details = ReactModule.createElement(View, { tag = "size-full-0 auto-y padding-right-xxlarge" }, { Details = Element }),
-			ManageRecommendationsMenu = ReactModule.createElement(View, {
-				tag = "position-top-right anchor-top-right auto-xy",
-				ZIndex = 2
-			}, {
-				Menu = ReactModule.createElement(ManageRecommendationsMenuViewModule, ManageRecommendationsMenu)
-			})
+	return if ManageRecommendationsMenu then ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, {
+		Details = ReactModule.createElement(View, { tag = "size-full-0 auto-y padding-right-xxlarge" }, { Details = Element }),
+		ManageRecommendationsMenu = ReactModule.createElement(View, {
+			tag = "position-top-right anchor-top-right auto-xy",
+			ZIndex = 2
+		}, {
+			Menu = ReactModule.createElement(ManageRecommendationsMenuViewModule, ManageRecommendationsMenu)
 		})
-	else
-		return Element
-	end
+	}) else Element
 end
 
 return function(p1)
-	-- upvalues: MultiItemPriceShowsDiscountAccordionModule (copy), UnifiedPurchaseModalTypeEnumModule (copy), ReactModule (copy), View (copy), UnifiedProductDetailsModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), DiscountSummaryModule (copy), FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule (copy), FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule (copy), withManageRecommendationsMenu (copy), PriceSummaryV2Module (copy), itemPriceHasDiscountBreakdown (copy)
+	-- upvalues: MultiItemPriceShowsDiscountAccordionModule (copy), UnifiedPurchaseModalTypeEnumModule (copy), ReactModule (copy), View (copy), UnifiedProductDetailsModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), DiscountSummaryModule (copy), FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule (copy), FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule (copy), withManageRecommendationsMenu (copy), PriceSummaryV2Module (copy)
 	local ItemPrice = p1.product and p1.product.itemPrice
-	local ItemPriceHasDiscountBreakdownResult: boolean = itemPriceHasDiscountBreakdown(ItemPrice)
+	local v1 = nil
+	
+	if ItemPrice then
+		local BasePriceInRobux = ItemPrice.basePriceInRobux
+		local PriceInRobux = ItemPrice.priceInRobux
+		v1 = typeof(BasePriceInRobux) == "number" and typeof(PriceInRobux) == "number" and PriceInRobux < BasePriceInRobux
+	else
+		v1 = false
+	end
 	local MultiItemPriceShowsDiscountAccordionModuleResult = MultiItemPriceShowsDiscountAccordionModule(ItemPrice)
 	local _UDim2 = UDim2.new(1, 0, 0, 100)
 	
 	if p1.purchaseModalType ~= UnifiedPurchaseModalTypeEnumModule.MultiItem then
-		local Element = if ItemPrice and MultiItemPriceShowsDiscountAccordionModuleResult then ReactModule.createElement(View, {
+		local Element = if ItemPrice and MultiItemPriceShowsDiscountAccordionModuleResult then if v1 then ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y padding-xxsmall",
 			LayoutOrder = 2,
 			Visible = not p1.hideDiscountSummary
@@ -62,12 +63,8 @@ return function(p1)
 				itemPrice = ItemPrice,
 				savingsSummary = p1.savingsSummary
 			})
-		}) else nil
-		
-		if not ItemPriceHasDiscountBreakdownResult then
-			Element = nil
-		end
-		local Element2 = ReactModule.createElement(UnifiedProductDetailsModule, {
+		}) else nil elseif v1 then nil else nil
+		local Element1 = ReactModule.createElement(UnifiedProductDetailsModule, {
 			layoutOrder = 1,
 			isPortrait = false,
 			isCompact = p1.isCompact,
@@ -88,11 +85,11 @@ return function(p1)
 			tag = "col align-x-center align-y-top gap-medium size-full-0 auto-y",
 			Size = if MultiItemPriceShowsDiscountAccordionModuleResult then _UDim2 else nil
 		}, {
-			Details = if FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule or FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule then withManageRecommendationsMenu(Element2, p1.manageRecommendationsMenu, 1) else Element2,
+			Details = if FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule or FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule then withManageRecommendationsMenu(Element1, p1.manageRecommendationsMenu, 1) else Element1,
 			DiscountSummary = Element
 		})
 	elseif MultiItemPriceShowsDiscountAccordionModule(ItemPrice) then
-		local Element1 = ReactModule.createElement(View, {
+		local Element = ReactModule.createElement(View, {
 			tag = "col align-x-center align-y-top gap-medium size-full-0 auto-y"
 		}, {
 			Details = if p1.hideProductDetails then nil else ReactModule.createElement(UnifiedProductDetailsModule, {
@@ -123,8 +120,8 @@ return function(p1)
 			})
 		})
 		
-		return if FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule or FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule then withManageRecommendationsMenu(Element1, p1.manageRecommendationsMenu) else Element1
-	elseif ItemPriceHasDiscountBreakdownResult then
+		return if FFlagPurchasePromptVLOPUpsellSettingsEntryPointModule or FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule then withManageRecommendationsMenu(Element, p1.manageRecommendationsMenu) else Element
+	elseif v1 then
 		local Element = ReactModule.createElement(View, {
 			tag = "col align-x-center align-y-top size-full-0",
 			Size = _UDim2

@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(script.Parent.FeedTypes)
 local SwipeLatencyMachineModule = require(script.Parent.swipeLatencyMachine)
 local Analytics = MomentsCommonModule.Analytics
-local Config = {
+local config = {
 	video = "video",
 	screenshot = "screenshot",
 	unknown = "unknown"
@@ -16,11 +13,11 @@ local Config = {
 local MomentsSwipeLatencyCapMs = game:DefineFastInt("MomentsSwipeLatencyCapMs", 15000)
 
 local function fireSwipeLatency(p1, p2, p3)
-	-- upvalues: Analytics (copy), Config (copy)
+	-- upvalues: Analytics (copy), config (copy)
 	Analytics.fireAnalyticsEvent(Analytics.EventNames.MomentsSwipeLatency, {
 		mediaWaitMs = tostring(p1),
 		totalLatencyMs = tostring(p2),
-		captureType = Config[p3.captureType] or "unknown"
+		captureType = config[p3.captureType] or "unknown"
 	})
 end
 

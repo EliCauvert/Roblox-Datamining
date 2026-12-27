@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local GetNavigationFunction = RoactNavigationModule.getNavigation
 local Actions = RoactNavigationModule.Actions
@@ -11,10 +8,10 @@ local CreateSignalFunction = SignalsModule.createSignal
 local CreateComputedFunction = SignalsModule.createComputed
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local FFlagSignalsNavP2NavigationPrimitives = require(Parent.SharedFlags).FFlagSignalsNavP2NavigationPrimitives
-local Dev = _G.__DEV__ or _G.__TESTEZ_RUNNING_TEST__
+local DEV = _G.__DEV__ or _G.__TESTEZ_RUNNING_TEST__
 local _ = require(script.Parent.types)
 
-local function makeEvent(Action, State, LastState)
+local function _(Action, State, LastState)
 	-- upvalues: Events (copy)
 	return table.freeze({
 		type = Events.Action,
@@ -25,38 +22,38 @@ local function makeEvent(Action, State, LastState)
 end
 
 return function(p1)
-	-- upvalues: CreateSignalFunction (copy), FFlagSignalsNavP2NavigationPrimitives (copy), Actions (copy), Events (copy), Dev (copy), SignalsExperimentalModule (copy), CreateComputedFunction (copy), GetNavigationFunction (copy)
+	-- upvalues: CreateSignalFunction (copy), FFlagSignalsNavP2NavigationPrimitives (copy), Actions (copy), Events (copy), DEV (copy), SignalsExperimentalModule (copy), CreateComputedFunction (copy), GetNavigationFunction (copy)
 	local Callbacks = {}
-	local Frozens = {}
+	local List = {}
 	local Signal, Signal2 = CreateSignalFunction(false)
 	
-	local function notifySubscribers(Frozen) --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
+	local function _(p2)
 		-- upvalues: Callbacks (copy)
-		for Callback in Callbacks do
-			task.spawn(Callback, Frozen)
+		for callback in Callbacks do
+			task.spawn(callback, p2)
 		end
 	end
 	
 	local function notifyEvents()
-		-- upvalues: FFlagSignalsNavP2NavigationPrimitives (upval), Signal2 (copy), Frozens (ref), Callbacks (copy)
+		-- upvalues: FFlagSignalsNavP2NavigationPrimitives (upval), Signal2 (copy), List (ref), Callbacks (copy)
 		if FFlagSignalsNavP2NavigationPrimitives then
 			Signal2(false)
 		end
-		local Frozens1 = Frozens
-		Frozens = {}
+		local List1 = List
+		List = {}
 		
-		for _, Value in Frozens1 do
-			for Callback in Callbacks do
-				task.spawn(Callback, Value)
+		for _, value in List1 do
+			for callback in Callbacks do
+				task.spawn(callback, value)
 			end
 		end
 	end
 	
 	local Signal1, Signal2_1 = CreateSignalFunction(function()
-		-- upvalues: Actions (upval), p1 (copy), Events (upval), Frozens (ref)
+		-- upvalues: Actions (upval), p1 (copy), Events (upval), List (ref)
 		local InitResult = Actions.init()
 		local StateForAction = p1.getStateForAction(InitResult)
-		table.insert(Frozens, (table.freeze({
+		table.insert(List, (table.freeze({
 			lastState = nil,
 			type = Events.Action,
 			action = InitResult,
@@ -67,8 +64,8 @@ return function(p1)
 	end)
 	
 	local function dispatch(Action): boolean
-		-- upvalues: Dev (upval), FFlagSignalsNavP2NavigationPrimitives (upval), Signal2 (copy), Signal2_1 (copy), p1 (copy), Actions (upval), Signal1 (copy), Events (upval), Callbacks (copy), Frozens (ref), SignalsExperimentalModule (upval), notifySubscribers (copy)
-		if Dev and Action.type == "RESET_NAVIGATION_FOR_TESTING_ONLY__DO_NOT_USE_IN_PRODUCTION" then
+		-- upvalues: DEV (upval), FFlagSignalsNavP2NavigationPrimitives (upval), Signal2 (copy), Signal2_1 (copy), p1 (copy), Actions (upval), Signal1 (copy), Events (upval), Callbacks (copy), List (ref), SignalsExperimentalModule (upval)
+		if DEV and Action.type == "RESET_NAVIGATION_FOR_TESTING_ONLY__DO_NOT_USE_IN_PRODUCTION" then
 			if FFlagSignalsNavP2NavigationPrimitives then
 				Signal2(false)
 			end
@@ -87,10 +84,12 @@ return function(p1)
 			})
 			
 			if StateForAction == nil or StateForAction1 == SignalResult then
-				notifySubscribers(Frozen)
+				for callback in Callbacks do
+					task.spawn(callback, Frozen)
+				end
 				return StateForAction == nil
 			else
-				table.insert(Frozens, Frozen)
+				table.insert(List, Frozen)
 				
 				if FFlagSignalsNavP2NavigationPrimitives then
 					SignalsExperimentalModule.batch(function()
@@ -110,10 +109,10 @@ return function(p1)
 		return nil
 	end
 	
-	local Computed = CreateComputedFunction(function(p2)
+	local Computed = CreateComputedFunction(function(p3)
 		-- upvalues: Signal1 (copy), GetNavigationFunction (upval), p1 (copy), dispatch (copy), Callbacks (copy), v19 (ref)
-		return GetNavigationFunction(p1, Signal1(p2), dispatch, Callbacks, function(_, p3)
-			return p3
+		return GetNavigationFunction(p1, Signal1(p3), dispatch, Callbacks, function(_, p4)
+			return p4
 		end, function()
 			-- upvalues: v19 (upval)
 			return v19()

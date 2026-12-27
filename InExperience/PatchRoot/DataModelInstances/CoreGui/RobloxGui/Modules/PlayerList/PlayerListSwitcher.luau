@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local UiModeStyleProvider = require(CorePackages.Workspace.Packages.Style).UiModeStyleProvider
 local Parent = script.Parent
-local Connection = Parent.Components.Connection
 local PlayerListAppModule = require(Parent.Components.Presentation.PlayerListApp)
 local PlayerListAppModule1 = require(Parent.Components.PresentationMobile.PlayerListApp)
-local Provider = require(Connection.LayoutValues).Provider
+local Provider = require(Parent.Components.Connection.LayoutValues).Provider
 local CreateLayoutValuesModule = require(Parent.CreateLayoutValues)
 local SetPlayerListVisibilityModule = require(Parent.Actions.SetPlayerListVisibility)
 local PlayerListInitialVisibleStateModule = require(Parent.PlayerListInitialVisibleState)
@@ -23,6 +19,8 @@ function PlayerListSwitcher.didMount(p1)
 	-- upvalues: FFlagPlayerListKeepModalHiddenOnRemountModule (copy), PlayerListInitialVisibleStateModule (copy)
 	if FFlagPlayerListKeepModalHiddenOnRemountModule and p1.props.isSmallTouchDevice then
 		p1.props.setPlayerListVisible(false)
+		
+		return
 	else
 		p1.props.setPlayerListVisible(PlayerListInitialVisibleStateModule())
 	end
@@ -50,11 +48,7 @@ function PlayerListSwitcher.render(p1)
 		})
 	}))
 	
-	if FFlagPlayerListTwoTabsOnLegacy then
-		return RoactModule.createElement(PlatformLeaderboardContainer, {}, Element)
-	else
-		return Element
-	end
+	return if FFlagPlayerListTwoTabsOnLegacy then RoactModule.createElement(PlatformLeaderboardContainer, {}, Element) else Element
 end
 
 function PlayerListSwitcher.didUpdate(p1)

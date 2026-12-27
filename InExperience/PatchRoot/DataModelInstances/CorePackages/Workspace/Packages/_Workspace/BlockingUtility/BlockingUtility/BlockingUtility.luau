@@ -1,40 +1,36 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local Parent = script:FindFirstAncestor("BlockingUtility").Parent
-local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
-local Url = require(Parent.Http).Url
-local Module = {}
-Module.__index = Module
+local Url = require(script:FindFirstAncestor("BlockingUtility").Parent.Http).Url
+local BlockingUtilityModule = {}
+BlockingUtilityModule.__index = BlockingUtilityModule
 local UpdatePlayerBlockList = nil
 spawn(function()
 	-- upvalues: UpdatePlayerBlockList (ref), RobloxReplicatedStorage (copy)
-	UpdatePlayerBlockList = RobloxReplicatedStorage:WaitForChild("UpdatePlayerBlockList", math.huge)
+	UpdatePlayerBlockList = RobloxReplicatedStorage:WaitForChild("UpdatePlayerBlockList", 1e999)
 end)
 local BindableEvent = Instance.new("BindableEvent")
 local BindableEvent1 = Instance.new("BindableEvent")
 local BindableEvent2 = Instance.new("BindableEvent")
 local Flag = false
 local BindableEvent3 = Instance.new("BindableEvent")
-local T = {}
-local T1 = {}
+local t = {}
+local t1 = {}
 
-local function getBlockedUserIdsFromBlockedList() --[[ Line: 32 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: T (ref)
+local function _()
+	-- upvalues: t (ref)
 	local List = {}
 	
-	for i, _ in T do
+	for i, _ in t do
 		table.insert(List, i)
 	end
 	return List
 end
 
 local function getBlockedUserIds()
-	-- upvalues: Players (copy), Flag (ref), T (ref), getBlockedUserIdsFromBlockedList (copy)
+	-- upvalues: Players (copy), Flag (ref), t (ref)
 	if Players.LocalPlayer.UserId > 0 then
 		local NewElapsed = 0
 		while true do
@@ -49,28 +45,28 @@ local function getBlockedUserIds()
 	return {}
 end
 
-local function isBlocked(UserId): boolean --[[ Line: 57 | Recovered 5 calls inlined by the compiler ]]
-	-- upvalues: T (ref)
-	return if T[UserId] then true else false
+local _ = function(p1): boolean
+	-- upvalues: t (ref)
+	return if t[p1] then true else false
 end
 
-local function isMuted(p1): boolean --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: T1 (copy)
-	return T1[p1] ~= nil and T1[p1] == true
+local _ = function(p1): boolean
+	-- upvalues: t1 (copy)
+	return t1[p1] ~= nil and t1[p1] == true
 end
 
 local function BlockPlayerAsync(Player: Player)
-	-- upvalues: Players (copy), T (ref), BindableEvent (copy), Url (copy), HttpRbxApiService (copy), HttpService (copy), UpdatePlayerBlockList (ref), BindableEvent1 (copy), isBlocked (copy)
+	-- upvalues: Players (copy), t (ref), BindableEvent (copy), Url (copy), HttpRbxApiService (copy), HttpService (copy), UpdatePlayerBlockList (ref), BindableEvent1 (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
 	if Player and LocalPlayer ~= Player then
 		local UserId: number = Player.UserId
 		
 		if UserId > 0 then
-			if isBlocked(UserId) then
+			if if t[UserId] then true else false then
 				return true
 			end
-			T[UserId] = true
+			t[UserId] = true
 			BindableEvent:Fire(UserId, true)
 			local Success, Result = pcall(function()
 				-- upvalues: Url (upval), Player (copy), HttpRbxApiService (upval), HttpService (upval)
@@ -86,7 +82,7 @@ local function BlockPlayerAsync(Player: Player)
 				end
 				BindableEvent1:Fire(UserId, true)
 			else
-				T[UserId] = nil
+				t[UserId] = nil
 				BindableEvent:Fire(UserId, false)
 			end
 			return Success and Result
@@ -96,16 +92,16 @@ local function BlockPlayerAsync(Player: Player)
 end
 
 local function UnblockPlayerAsync(Player: Player)
-	-- upvalues: T (ref), BindableEvent (copy), Url (copy), HttpRbxApiService (copy), HttpService (copy), UpdatePlayerBlockList (ref), BindableEvent1 (copy), isBlocked (copy)
+	-- upvalues: t (ref), BindableEvent (copy), Url (copy), HttpRbxApiService (copy), HttpService (copy), UpdatePlayerBlockList (ref), BindableEvent1 (copy)
 	if not Player then
 		return false
 	end
 	local UserId = Player.UserId
 	
-	if not isBlocked(UserId) then
+	if not (if t[UserId] then true else false) then
 		return true
 	end
-	T[UserId] = nil
+	t[UserId] = nil
 	BindableEvent:Fire(UserId, false)
 	local Success, Result = pcall(function(): boolean?
 		-- upvalues: Url (upval), Player (copy), HttpRbxApiService (upval), HttpService (upval)
@@ -123,22 +119,22 @@ local function UnblockPlayerAsync(Player: Player)
 		end
 		BindableEvent1:Fire(UserId, false)
 	else
-		T[UserId] = true
+		t[UserId] = true
 		BindableEvent:Fire(UserId, true)
 	end
 	return Success and Result
 end
 
 local function AddPlayerToBlockList(Player): boolean
-	-- upvalues: Players (copy), T (ref), BindableEvent (copy), UpdatePlayerBlockList (ref), BindableEvent1 (copy), isBlocked (copy)
+	-- upvalues: Players (copy), t (ref), BindableEvent (copy), UpdatePlayerBlockList (ref), BindableEvent1 (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
 	if Player and LocalPlayer ~= Player then
 		local UserId: number = Player.UserId
 		
 		if UserId > 0 then
-			if not isBlocked(UserId) then
-				T[UserId] = true
+			if not (if t[UserId] then true else false) then
+				t[UserId] = true
 				BindableEvent:Fire(UserId, true)
 				
 				if UpdatePlayerBlockList then
@@ -155,14 +151,14 @@ local function AddPlayerToBlockList(Player): boolean
 end
 
 local function RemovePlayerFromBlockList(Player): boolean
-	-- upvalues: T (ref), BindableEvent (copy), UpdatePlayerBlockList (ref), BindableEvent1 (copy), isBlocked (copy)
+	-- upvalues: t (ref), BindableEvent (copy), UpdatePlayerBlockList (ref), BindableEvent1 (copy)
 	if not Player then
 		return false
 	end
 	local UserId = Player.UserId
 	
-	if isBlocked(UserId) then
-		T[UserId] = nil
+	if if t[UserId] then true else false then
+		t[UserId] = nil
 		BindableEvent:Fire(UserId, false)
 		
 		if UpdatePlayerBlockList then
@@ -176,24 +172,24 @@ local function RemovePlayerFromBlockList(Player): boolean
 end
 
 local function MutePlayer(Player)
-	-- upvalues: Players (copy), T1 (copy), BindableEvent2 (copy)
+	-- upvalues: Players (copy), t1 (copy), BindableEvent2 (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
 	if Player and LocalPlayer ~= Player then
 		local UserId: number = Player.UserId
 		
-		if UserId > 0 and (T1[UserId] == nil or T1[UserId] ~= true) then
-			T1[UserId] = true
+		if UserId > 0 and (t1[UserId] == nil or t1[UserId] ~= true) then
+			t1[UserId] = true
 			BindableEvent2:Fire(UserId, true)
 		end
 	end
 end
 
 local function UnmutePlayer(Player)
-	-- upvalues: T1 (copy), BindableEvent2 (copy)
+	-- upvalues: t1 (copy), BindableEvent2 (copy)
 	if Player then
 		local UserId = Player.UserId
-		T1[UserId] = nil
+		t1[UserId] = nil
 		BindableEvent2:Fire(UserId, false)
 	end
 end
@@ -245,25 +241,25 @@ StarterGui:RegisterGetCore("PlayerUnmutedEvent", function()
 	return BindableEvent7
 end)
 task.spawn(function()
-	-- upvalues: T (ref), Flag (ref), BindableEvent (copy), BindableEvent3 (copy)
-	game:GetService("RobloxReplicatedStorage"):WaitForChild("SendPlayerBlockList", math.huge).OnClientEvent:Connect(function(List)
-		-- upvalues: T (upval), Flag (upval), BindableEvent (upval), BindableEvent3 (upval)
-		local T1 = {}
+	-- upvalues: t (ref), Flag (ref), BindableEvent (copy), BindableEvent3 (copy)
+	game:GetService("RobloxReplicatedStorage"):WaitForChild("SendPlayerBlockList", 1e999).OnClientEvent:Connect(function(List)
+		-- upvalues: t (upval), Flag (upval), BindableEvent (upval), BindableEvent3 (upval)
+		local t2 = {}
 		
 		for i, _ in List do
-			T1[tonumber(i)] = true
+			t2[tonumber(i)] = true
 		end
-		local T2 = T
-		T = T1
+		local t3 = t
+		t = t2
 		Flag = true
 		
-		for i1 in T1 do
-			if not T2[i1] then
+		for i1 in t2 do
+			if not t3[i1] then
 				BindableEvent:Fire(i1, true)
 			end
 		end
-		for i2 in T2 do
-			if not T1[i2] then
+		for i2 in t3 do
+			if not t2[i2] then
 				BindableEvent:Fire(i2, false)
 			end
 		end
@@ -271,72 +267,72 @@ task.spawn(function()
 	end)
 end)
 task.spawn(function()
-	-- upvalues: T (ref), BindableEvent (copy)
-	game:GetService("RobloxReplicatedStorage"):WaitForChild("UpdateLocalPlayerBlockList", math.huge).OnClientEvent:Connect(function(Key, p1)
-		-- upvalues: T (upval), BindableEvent (upval)
-		T[Key] = if p1 then true else nil
+	-- upvalues: t (ref), BindableEvent (copy)
+	game:GetService("RobloxReplicatedStorage"):WaitForChild("UpdateLocalPlayerBlockList", 1e999).OnClientEvent:Connect(function(Key, p1)
+		-- upvalues: t (upval), BindableEvent (upval)
+		t[Key] = if p1 then true else nil
 		BindableEvent:Fire(Key, p1)
 	end)
 end)
 
-function Module:BlockPlayerAsync(Player)
+function BlockingUtilityModule:BlockPlayerAsync(Player)
 	-- upvalues: BlockPlayerAsync (copy)
 	return (BlockPlayerAsync(Player))
 end
 
-function Module:UnblockPlayerAsync(Player)
+function BlockingUtilityModule:UnblockPlayerAsync(Player)
 	-- upvalues: UnblockPlayerAsync (copy)
 	return (UnblockPlayerAsync(Player))
 end
 
-function Module:MutePlayer(Player)
+function BlockingUtilityModule:MutePlayer(Player)
 	-- upvalues: MutePlayer (copy)
 	return MutePlayer(Player)
 end
 
-function Module:UnmutePlayer(Player)
+function BlockingUtilityModule:UnmutePlayer(Player)
 	-- upvalues: UnmutePlayer (copy)
 	return UnmutePlayer(Player)
 end
 
-function Module:IsPlayerBlockedByUserId(p1): boolean
-	-- upvalues: T (ref), isBlocked (copy)
-	return isBlocked(p1)
+function BlockingUtilityModule:IsPlayerBlockedByUserId(p1): boolean
+	-- upvalues: t (ref)
+	return if t[p1] then true else false
 end
 
-function Module:GetBlockedStatusChangedEvent()
+function BlockingUtilityModule:GetBlockedStatusChangedEvent()
 	-- upvalues: BindableEvent (copy)
 	return BindableEvent.Event
 end
 
-function Module:GetAfterBlockedStatusChangedEvent()
+function BlockingUtilityModule:GetAfterBlockedStatusChangedEvent()
 	-- upvalues: BindableEvent1 (copy)
 	return BindableEvent1.Event
 end
 
-function Module:GetMutedStatusChangedEvent()
+function BlockingUtilityModule:GetMutedStatusChangedEvent()
 	-- upvalues: BindableEvent2 (copy)
 	return BindableEvent2.Event
 end
 
-function Module:IsPlayerMutedByUserId(p1): boolean
-	-- upvalues: T1 (copy), isMuted (copy)
-	return isMuted(p1)
+function BlockingUtilityModule:IsPlayerMutedByUserId(p1): boolean
+	-- upvalues: t2 (copy)
+	return t2[p1] ~= nil and t2[p1] == true
 end
 
-function Module:GetBlockedUserIdsAsync()
+function BlockingUtilityModule:GetBlockedUserIdsAsync()
 	-- upvalues: getBlockedUserIds (copy)
 	return (getBlockedUserIds())
 end
 
-function Module:AddPlayerToBlockList(Player)
+function BlockingUtilityModule:AddPlayerToBlockList(Player)
 	-- upvalues: AddPlayerToBlockList (copy)
 	return (AddPlayerToBlockList(Player))
 end
 
-function Module:RemovePlayerFromBlockList(Player)
+function BlockingUtilityModule:RemovePlayerFromBlockList(Player)
 	-- upvalues: RemovePlayerFromBlockList (copy)
 	return (RemovePlayerFromBlockList(Player))
 end
 
-return Module
+return BlockingUtilityModule

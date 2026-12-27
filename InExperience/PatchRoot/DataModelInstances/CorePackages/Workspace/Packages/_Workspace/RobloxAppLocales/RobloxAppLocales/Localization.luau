@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("RobloxAppLocales").Parent
+﻿local Parent = script:FindFirstAncestor("RobloxAppLocales").Parent
 local LocalizationContext = require(Parent.Localization).LocalizationContext
 local Signal = require(Parent.AppCommonLib).Signal
 local Locales = game:GetService("CoreGui").RobloxGui.Modules.Common:FindFirstChild("Locales")
@@ -11,49 +8,49 @@ local function loadTables(Locale)
 	if not Locales then
 		error("ERROR: Locales tables does not exist")
 	end
-	local T = {}
+	local t = {}
 	
 	for _, ChildName in ipairs((LocalizationContext.getRelevantLanguages(Locale))) do
 		local Child = Locales:FindFirstChild(ChildName)
 		
 		if Child then
-			T[ChildName] = require(Child)
+			t[ChildName] = require(Child)
 		end
 	end
-	return T
+	return t
 end
 
-local Module = {}
-Module.__index = Module
+local LocalizationModule = {}
+LocalizationModule.__index = LocalizationModule
 
-function Module.new(Locale)
-	-- upvalues: Signal (copy), LocalizationContext (copy), loadTables (copy), Module (copy)
-	local Data = {
+function LocalizationModule.new(Locale)
+	-- upvalues: Signal (copy), LocalizationContext (copy), loadTables (copy), LocalizationModule (copy)
+	local config = {
 		locale = Locale,
 		changed = Signal.new(),
 		localizationContext = LocalizationContext.new((loadTables(Locale)))
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, LocalizationModule)
 	
-	return Data
+	return config
 end
 
-function Module:SetLocale(Locale)
+function LocalizationModule:SetLocale(Locale)
 	-- upvalues: loadTables (copy)
 	self.locale = Locale
 	self.localizationContext:addTranslations((loadTables(Locale)))
 	self.changed:fire()
 end
 
-function Module:GetLocale()
+function LocalizationModule:GetLocale()
 	return self.locale
 end
 
-function Module:Format(p1, p2)
+function LocalizationModule:Format(p1, p2)
 	if not p1 then
 		error("ERROR: NO STRING FOR KEY")
 	end
 	return (self.localizationContext:getString(self.locale, p1, p2))
 end
 
-return Module
+return LocalizationModule

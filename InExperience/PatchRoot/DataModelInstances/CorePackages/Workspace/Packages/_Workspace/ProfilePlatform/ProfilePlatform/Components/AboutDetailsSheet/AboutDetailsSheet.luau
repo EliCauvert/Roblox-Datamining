@@ -1,15 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local PeekViewModule = require(Parent.PeekView)
 local RoactUtilsModule = require(Parent.RoactUtils)
-local NavigationRoduxModule = require(Parent.NavigationRodux)
 local FoundationModule = require(Parent.Foundation)
-local InputUiModule = require(Parent.InputUi)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local _ = require(Parent.ReactFocusNavigation)
@@ -24,10 +19,10 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local NavigateBackFunction = NavigationRoduxModule.Thunks.NavigateBack
+local NavigateBackFunction = require(Parent.NavigationRodux).Thunks.NavigateBack
 local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
 local UseTopBarHeightFunction = RobloxAppHooksModule.useTopBarHeight
-local GetSafeAreaSizeFunction = InputUiModule.getSafeAreaSize
+local GetSafeAreaSizeFunction = require(Parent.InputUi).getSafeAreaSize
 local PeekViewWithTopBar = PeekViewModule.PeekViewWithTopBar
 local PeekViewState = PeekViewModule.PeekViewState
 local FFlagProfilePlatformNewProfileHeader = SharedFlagsModule.FFlagProfilePlatformNewProfileHeader
@@ -48,19 +43,19 @@ local OverlayProvider = FoundationModule.OverlayProvider
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 local SnapPoints = { 0.55, 1 }
-local Config = {
+local config = {
 	position = UDim2.fromScale(0, 0),
 	size = UDim2.fromScale(1, 1),
 	anchorPoint = Vector2.new(0, 0)
 }
 
 local function AboutDetailsSheetLegacy(_)
-	-- upvalues: UseTopBarHeightFunction (copy), UseDispatchFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), ReactModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), PeekViewState (copy), UseNavigationPropsFunction (copy), Config (copy), View (copy), PeekViewWithTopBar (copy), IconButton (copy)
+	-- upvalues: UseTopBarHeightFunction (copy), UseDispatchFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), ReactModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), PeekViewState (copy), UseNavigationPropsFunction (copy), config (copy), View (copy), PeekViewWithTopBar (copy), IconButton (copy)
 	local UseTopBarHeightResult = UseTopBarHeightFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseProfileFormFactorModuleResult = UseProfileFormFactorModule()
@@ -79,31 +74,20 @@ local function AboutDetailsSheetLegacy(_)
 		-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval)
 		if FFlagSignalsNavP3Dispatch then
 			NavigationCommands.back(true)
+			
+			return
 		else
 			UseDispatchResult(NavigateBackFunction(true))
 		end
 	end, { UseDispatchResult })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseResult (copy)
-		UseResult()
-	end, { UseResult })
-	local UseResult2 = ReactModule.useCallback(function(Closed, _, _)
-		-- upvalues: PeekViewState (upval), UseResult (copy)
-		if Closed == PeekViewState.Closed then
-			UseResult()
-		end
-	end, { UseResult })
-	local Sections = UseNavigationPropsFunction(function(_, p1)
-		return { sections = p1.sections }
-	end).sections or {}
-	local Data = {
+	local config1 = {
 		position = UDim2.fromScale(1, 0),
 		size = UDim2.fromScale(XScale, 1),
 		anchorPoint = Vector2.new(1, 0)
 	}
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FFlagEnableSplitPane (upval), UseSignalStateResult (copy), Config (upval), IsFormFactorMatch (copy), Data (copy)
-		return if FFlagEnableSplitPane and UseSignalStateResult then Config elseif IsFormFactorMatch then Data else Config
+		-- upvalues: FFlagEnableSplitPane (upval), UseSignalStateResult (copy), config (upval), IsFormFactorMatch (copy), config1 (copy)
+		return if FFlagEnableSplitPane and UseSignalStateResult then config elseif IsFormFactorMatch then config1 else config
 	end, {
 		UseProfileFormFactorModuleResult.formFactor,
 		UseSignalStateResult
@@ -117,7 +101,12 @@ local function AboutDetailsSheetLegacy(_)
 		AboutDetailsSheet = ReactModule.createElement(PeekViewWithTopBar, {
 			briefViewContentHeight = UDim.new(0.55, 0),
 			fullViewContentHeight = UDim.new(1, -UseTopBarHeightResult),
-			onViewStateChanged = UseResult2,
+			onViewStateChanged = ReactModule.useCallback(function(Closed, _, _)
+				-- upvalues: PeekViewState (upval), UseResult (copy)
+				if Closed == PeekViewState.Closed then
+					UseResult()
+				end
+			end, { UseResult }),
 			topBarHeight = UseTopBarHeightResult,
 			topBarSlot = ReactModule.createElement(View, {
 				tag = "bg-surface-100",
@@ -130,7 +119,10 @@ local function AboutDetailsSheetLegacy(_)
 					BackgroundTransparency = 1,
 					icon = "icons/navigation/close",
 					Position = UDim2.new(0, 15, 0, UseSelectorResult1),
-					onActivated = UseResult1
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseResult (copy)
+						UseResult()
+					end, { UseResult })
 				})
 			}),
 			contentSlot = ReactModule.createElement(View, {
@@ -142,7 +134,9 @@ local function AboutDetailsSheetLegacy(_)
 					Size = UDim2.new(1, 0, 0, 0),
 					AutomaticSize = Enum.AutomaticSize.Y
 				}, {
-					ContentSections = ReactModule.createElement(ReactModule.Fragment, {}, Sections)
+					ContentSections = ReactModule.createElement(ReactModule.Fragment, {}, UseNavigationPropsFunction(function(_, p1)
+						return { sections = p1.sections }
+					end).sections or {})
 				})
 			})
 		})
@@ -150,13 +144,15 @@ local function AboutDetailsSheetLegacy(_)
 end
 
 local function AboutDetailsSheetFoundation(_)
-	-- upvalues: UseDispatchFunction (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), ReactModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), FFlagEnableGroupHeader (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UseNavigationPropsFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), View (copy), OverlayProvider (copy), FFlagTrustedFriendStarEnabled (copy), Sheet (copy), SnapPoints (copy), Text (copy)
+	-- upvalues: UseDispatchFunction (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), ReactModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), FFlagEnableGroupHeader (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseNavigationPropsFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), View (copy), OverlayProvider (copy), FFlagTrustedFriendStarEnabled (copy), Sheet (copy), SnapPoints (copy), Text (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSignalStateResult = if FFlagEnableSplitPane then UseSignalState(SplitPaneStore.getStore().getIsSplitEnabled) else false
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval)
 		if FFlagSignalsNavP3Dispatch then
 			NavigationCommands.back(true)
+			
+			return
 		else
 			UseDispatchResult(NavigateBackFunction(true))
 		end
@@ -177,7 +173,7 @@ local function AboutDetailsSheetFoundation(_)
 		isAutoFocusRoot = true,
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		eventMap = Map,
+		eventMap = EventMap,
 		eventHandlers = UseMemoResult
 	}) else nil
 	local UseNavigationPropsResult = UseNavigationPropsFunction(function(_, p1)
@@ -241,9 +237,5 @@ end
 
 return function(p1)
 	-- upvalues: FFlagProfileAboutDetailsUseSheet (copy), AboutDetailsSheetFoundation (copy), AboutDetailsSheetLegacy (copy)
-	if FFlagProfileAboutDetailsUseSheet then
-		return AboutDetailsSheetFoundation(p1)
-	else
-		return AboutDetailsSheetLegacy(p1)
-	end
+	return if FFlagProfileAboutDetailsUseSheet then AboutDetailsSheetFoundation(p1) else AboutDetailsSheetLegacy(p1)
 end

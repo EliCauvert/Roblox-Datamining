@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 
 if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 	local Parent = AppChat.Parent
@@ -21,10 +18,10 @@ if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 	local View = FoundationModule.View
 	local Image = FoundationModule.Image
 	local ChatMessageContainerConstantsModule = require(script.Parent.ChatMessageContainerConstants)
-	local BubblePadding = ChatMessageContainerConstantsModule.BUBBLE_PADDING
-	local TextBubbleXPadding = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_PADDING
-	local TextBubbleXWideAdditionalPadding = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_WIDE_ADDITIONAL_PADDING
-	local Map = {
+	local BUBBLEPADDING = ChatMessageContainerConstantsModule.BUBBLE_PADDING
+	local TEXTBUBBLEXPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_PADDING
+	local TEXTBUBBLEXWIDEADDITIONALPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_WIDE_ADDITIONAL_PADDING
+	local config = {
 		[EnumMessageTypesModule.PlainText] = {
 			name = "PlainText",
 			paddingOffset = 0,
@@ -36,19 +33,19 @@ if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 			component = require(script.Parent.AssetCard)
 		}
 	}
-	local HiddenInfo = {
+	local config1 = {
 		name = "Hidden",
 		paddingOffset = 0,
 		component = require(script.Parent.HiddenMessage)
 	}
 	
-	local function getMessageComponent(RepliesTo) --[[ Line: 56 | Recovered 3 calls inlined by the compiler ]]
-		-- upvalues: MessageModelModule (copy), HiddenInfo (copy), Map (copy)
-		return if RepliesTo and RepliesTo.visibility == MessageModelModule.VisibilityTypes.Hidden then HiddenInfo else Map[RepliesTo.messageType]
+	local function _(p1)
+		-- upvalues: MessageModelModule (copy), config1 (copy), config (copy)
+		return if p1 and p1.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[p1.messageType]
 	end
 	
 	local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
-	local Data = {
+	local config2 = {
 		additionalProps = {
 			shareLink = nil,
 			placeId = nil,
@@ -93,38 +90,43 @@ if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 	}
 	
 	return function(p1)
-		-- upvalues: CryoModule (copy), Data (copy), GetModeratedMaskTextModule (copy), TextBubbleXPadding (copy), BubblePadding (copy), TextBubbleXWideAdditionalPadding (copy), UseTokensFunction (copy), FFlagAppChatEnableAutotranslationModule (copy), ReactModule (copy), GetTextSizeFunction (copy), MessageModelModule (copy), HiddenInfo (copy), Map (copy), PruneConsecutiveNewLinesFunction (copy), FFlagAppChatSkipUnsupportedReplyQuoteModule (copy), LoggerModule (copy), View (copy), ChatMessageContainerModule (copy), Image (copy), getMessageComponent (copy)
-		local UnionResult = CryoModule.Dictionary.union(Data, p1)
+		-- upvalues: CryoModule (copy), config2 (copy), GetModeratedMaskTextModule (copy), TEXTBUBBLEXPADDING (copy), BUBBLEPADDING (copy), TEXTBUBBLEXWIDEADDITIONALPADDING (copy), UseTokensFunction (copy), FFlagAppChatEnableAutotranslationModule (copy), ReactModule (copy), GetTextSizeFunction (copy), MessageModelModule (copy), config1 (copy), config (copy), PruneConsecutiveNewLinesFunction (copy), FFlagAppChatSkipUnsupportedReplyQuoteModule (copy), LoggerModule (copy), View (copy), ChatMessageContainerModule (copy), Image (copy)
+		local UnionResult = CryoModule.Dictionary.union(config2, p1)
 		
-		local function getModeratedText(p2)
+		local function _(p2)
 			-- upvalues: GetModeratedMaskTextModule (upval), UnionResult (copy)
 			return GetModeratedMaskTextModule(UnionResult.messageId or p2)
 		end
 		
-		local function messageMaxWidth(WideMode, ParentWidth) --[[ Line: 179 | Recovered 1 call inlined by the compiler ]]
-			-- upvalues: TextBubbleXPadding (upval), BubblePadding (upval), TextBubbleXWideAdditionalPadding (upval)
-			local ScaledTextBubbleXPadding = (TextBubbleXPadding + BubblePadding) * 2
+		local function messageMaxWidth(p2, p3)
+			-- upvalues: TEXTBUBBLEXPADDING (upval), BUBBLEPADDING (upval), TEXTBUBBLEXWIDEADDITIONALPADDING (upval)
+			local ScaledTEXTBUBBLEXPADDING = (TEXTBUBBLEXPADDING + BUBBLEPADDING) * 2
 			
-			if WideMode then
-				ScaledTextBubbleXPadding += TextBubbleXWideAdditionalPadding
+			if p2 then
+				ScaledTEXTBUBBLEXPADDING += TEXTBUBBLEXWIDEADDITIONALPADDING
 			end
-			return ParentWidth - ScaledTextBubbleXPadding
+			return p3 - ScaledTEXTBUBBLEXPADDING
 		end
 		
 		local UseTokensResult = UseTokensFunction()
 		local UseResult = nil
 		UseResult = if FFlagAppChatEnableAutotranslationModule then ReactModule.useCallback(function(X, p2, p3, p4, p5): number
-			-- upvalues: GetTextSizeFunction (upval), UseTokensResult (copy), BubblePadding (upval)
-			return if p5 then math.max(GetTextSizeFunction(p2, UseTokensResult.Typography.BodySmall.FontSize, p4, Vector2.new(X, 10000)).X, GetTextSizeFunction(p5, p3, p4, Vector2.new(X, 10000)).X) + BubblePadding * 2 else GetTextSizeFunction(p2, p3, p4, Vector2.new(X, 10000)).X + BubblePadding * 2
+			-- upvalues: GetTextSizeFunction (upval), UseTokensResult (copy), BUBBLEPADDING (upval)
+			return if p5 then math.max(GetTextSizeFunction(p2, UseTokensResult.Typography.BodySmall.FontSize, p4, Vector2.new(X, 10000)).X, GetTextSizeFunction(p5, p3, p4, Vector2.new(X, 10000)).X) + BUBBLEPADDING * 2 else GetTextSizeFunction(p2, p3, p4, Vector2.new(X, 10000)).X + BUBBLEPADDING * 2
 		end) else ReactModule.useCallback(function(X, p2, p3, p4, _): number
-			-- upvalues: GetTextSizeFunction (upval), BubblePadding (upval)
-			return GetTextSizeFunction(p2, p3, p4, Vector2.new(X, 10000)).X + BubblePadding * 2
+			-- upvalues: GetTextSizeFunction (upval), BUBBLEPADDING (upval)
+			return GetTextSizeFunction(p2, p3, p4, Vector2.new(X, 10000)).X + BUBBLEPADDING * 2
 		end)
-		local MessageComponent = getMessageComponent(UnionResult)
+		local Config = if UnionResult and UnionResult.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[UnionResult.messageType]
 		local UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: UnionResult (copy), TextBubbleXPadding (upval), BubblePadding (upval), TextBubbleXWideAdditionalPadding (upval), messageMaxWidth (copy)
+			-- upvalues: UnionResult (copy), TEXTBUBBLEXPADDING (upval), BUBBLEPADDING (upval), TEXTBUBBLEXWIDEADDITIONALPADDING (upval)
 			local ParentWidth = UnionResult.parentWidth
-			return messageMaxWidth(UnionResult.wideMode, ParentWidth)
+			local ScaledTEXTBUBBLEXPADDING = (TEXTBUBBLEXPADDING + BUBBLEPADDING) * 2
+			
+			if UnionResult.wideMode then
+				ScaledTEXTBUBBLEXPADDING += TEXTBUBBLEXWIDEADDITIONALPADDING
+			end
+			return ParentWidth - ScaledTEXTBUBBLEXPADDING
 		end, {
 			messageMaxWidth,
 			UnionResult.wideMode,
@@ -137,7 +139,7 @@ if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 		if FFlagAppChatSkipUnsupportedReplyQuoteModule and Content then
 			local RepliesTo = UnionResult.repliesTo
 			
-			if not getMessageComponent(RepliesTo) then
+			if not (if RepliesTo and RepliesTo.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[RepliesTo.messageType]) then
 				Content = false
 			end
 		end
@@ -145,15 +147,15 @@ if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 		local FontSize = BodyLarge.FontSize
 		local FontSize1 = UseTokensResult.Typography.BodySmall.FontSize
 		
-		if MessageComponent then
+		if Config then
 			return ReactModule.createElement(ChatMessageContainerModule, CryoModule.Dictionary.union(UnionResult, {
 				messageMaxWidth = UseMemoResult,
-				messageTypePaddingOffset = MessageComponent.paddingOffset,
+				messageTypePaddingOffset = Config.paddingOffset,
 				messageId = UnionResult.messageId,
 				isPending = UnionResult.isSending or (UnionResult.moderated or UnionResult.failed),
 				visibility = UnionResult.visibility,
 				renderMessage = function(p2, p3)
-					-- upvalues: ReactModule (upval), Image (upval), CryoModule (upval), UnionResult (copy), Content (ref), MessageModelModule (upval), HiddenInfo (upval), Map (upval), BodyLarge (copy), BubblePadding (upval), UseMemoResult (copy), FontSize1 (copy), View (upval), MessageComponent (copy), FFlagAppChatEnableAutotranslationModule (upval), UseResult (ref), ModeratedMaskTextModule (copy), FontSize (copy), getMessageComponent (upval)
+					-- upvalues: ReactModule (upval), Image (upval), CryoModule (upval), UnionResult (copy), Content (ref), MessageModelModule (upval), config1 (upval), config (upval), BodyLarge (copy), BUBBLEPADDING (upval), UseMemoResult (copy), FontSize1 (copy), View (upval), Config (copy), FFlagAppChatEnableAutotranslationModule (upval), UseResult (ref), ModeratedMaskTextModule (copy), FontSize (copy)
 					local CreateElementFunction = ReactModule.createElement
 					local UnionResult1 = CryoModule.Dictionary.union({
 						tag = {
@@ -166,19 +168,19 @@ if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 							Padding = UDim.new(0, 10)
 						}
 					}, if p2 then p2 else {})
-					local T = {}
+					local t = {}
 					local Element = nil
 					
 					if Content then
 						local RepliesTo = UnionResult.repliesTo
-						Element = ReactModule.createElement(getMessageComponent(RepliesTo).component, {
+						Element = ReactModule.createElement((if RepliesTo and RepliesTo.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[RepliesTo.messageType]).component, {
 							hasTail = false,
 							isPending = false,
 							isRepliedTo = true,
 							LayoutOrder = 1,
 							additionalProps = UnionResult.additionalProps,
 							font = BodyLarge.Font,
-							innerPadding = BubblePadding,
+							innerPadding = BUBBLEPADDING,
 							isIncoming = UnionResult.isIncoming,
 							isUnfiltered = UnionResult.isUnfiltered,
 							isLastMessageInMessageGroup = UnionResult.isLastMessageInMessageGroup,
@@ -193,18 +195,18 @@ if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 					else
 						Element = nil
 					end
-					T.repliesTo = Element
-					T.mainMessage = ReactModule.createElement(View, {
+					t.repliesTo = Element
+					t.mainMessage = ReactModule.createElement(View, {
 						tag = "row auto-xy align-y-center gap-xxsmall",
 						LayoutOrder = 2,
 						ref = if p3 then p3.ref else nil
 					}, {
 						Icons = if p3 then p3.Icons else nil,
-						[MessageComponent.name] = ReactModule.createElement(MessageComponent.component, {
+						[Config.name] = ReactModule.createElement(Config.component, {
 							additionalProps = UnionResult.additionalProps,
 							font = BodyLarge.Font,
 							hasTail = UnionResult.isNewSender == true,
-							innerPadding = BubblePadding,
+							innerPadding = BUBBLEPADDING,
 							isIncoming = UnionResult.isIncoming,
 							isPending = UnionResult.isSending or (UnionResult.moderated or UnionResult.failed),
 							isUnfiltered = UnionResult.isUnfiltered,
@@ -224,7 +226,7 @@ if require(AppChat.Flags.FFlagAppChatRefactorChatMessage) then
 						})
 					})
 					
-					return CreateElementFunction(Image, UnionResult1, T)
+					return CreateElementFunction(Image, UnionResult1, t)
 				end
 			}))
 		else

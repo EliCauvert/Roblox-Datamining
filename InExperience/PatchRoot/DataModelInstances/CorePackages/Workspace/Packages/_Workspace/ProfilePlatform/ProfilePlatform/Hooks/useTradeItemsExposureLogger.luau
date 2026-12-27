@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
@@ -28,6 +25,8 @@ return function()
 				localHasPaidTradingAccess = UseHasPaidTradingAccessModuleResult,
 				otherHasPaidTradingAccess = UseHasPaidTradingAccessModuleResult1
 			})
+			
+			return
 		end
 	end, {
 		ProfileId,

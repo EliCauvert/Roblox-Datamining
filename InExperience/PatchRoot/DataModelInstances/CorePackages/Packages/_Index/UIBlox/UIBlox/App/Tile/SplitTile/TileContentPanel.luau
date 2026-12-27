@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
-local Core = Parent.Core
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local NormalizeFontFaceFunction = require(Parent1.Foundation).Utility.normalizeFontFace
 local ReactModule = require(Parent1.React)
-local UseStyleModule = require(Core.Style.useStyle)
+local UseStyleModule = require(Parent.Core.Style.useStyle)
 local UseTextSizeOffsetModule = require(Parent.Core.Style.useTextSizeOffset)
 local _ = require(Parent.App.Style.Fonts)
 local _ = require(Parent.App.Style.StyleTypes)
@@ -17,7 +13,7 @@ return function(p1)
 	local UseStyleModuleResult = UseStyleModule()
 	local Settings = UseStyleModuleResult.Settings
 	local UseTextSizeOffsetModuleResult = UseTextSizeOffsetModule()
-	local A: number = if Settings.ReducedMotion then 6 else 8
+	local v1: number = if Settings.ReducedMotion then 6 else 8
 	local ContentTitle: string = p1.contentTitle
 	local ContentFooter = p1.contentFooter
 	local SetDefaultModuleResult: number = SetDefaultModule(p1.textLineCount, 2)
@@ -28,18 +24,18 @@ return function(p1)
 	local Offset3 = nil
 	
 	if p1.outerPadding == nil or type(p1.outerPadding) == "number" then
-		local SetDefaultModuleResult2 = SetDefaultModule(p1.outerPadding, A)
+		local SetDefaultModuleResult2 = SetDefaultModule(p1.outerPadding, v1)
 		Offset1 = SetDefaultModuleResult2
 		Offset = SetDefaultModuleResult2
 		Offset2 = SetDefaultModuleResult2
 		Offset3 = SetDefaultModuleResult2
 	else
-		Offset1 = SetDefaultModule(p1.outerPadding.Left, A)
-		Offset = SetDefaultModule(p1.outerPadding.Right, A)
-		Offset2 = SetDefaultModule(p1.outerPadding.Top, A)
-		Offset3 = SetDefaultModule(p1.outerPadding.Bottom, A)
+		Offset1 = SetDefaultModule(p1.outerPadding.Left, v1)
+		Offset = SetDefaultModule(p1.outerPadding.Right, v1)
+		Offset2 = SetDefaultModule(p1.outerPadding.Top, v1)
+		Offset3 = SetDefaultModule(p1.outerPadding.Bottom, v1)
 	end
-	local SetDefaultModuleResult3 = SetDefaultModule(p1.titlePadding, A)
+	local SetDefaultModuleResult3 = SetDefaultModule(p1.titlePadding, v1)
 	local PanelHeight = p1.panelHeight
 	local FooterHeight = p1.footerHeight
 	local UseStyleModuleResultFont = UseStyleModuleResult.Font
@@ -78,7 +74,7 @@ return function(p1)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top
 		}, {
-			UISizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(math.huge, ScaledBaseSize) })
+			UISizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(1e999, ScaledBaseSize) })
 		}) else nil,
 		ContentFooter = if ContentFooter then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,

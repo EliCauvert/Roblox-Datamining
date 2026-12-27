@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local SymbolsModule = require(script.Parent.symbols)
+﻿local SymbolsModule = require(script.Parent.symbols)
 local SpyModule = require(script.Parent.Spy)
-local Module = {}
-local Metatable = {
+local MagicMockModule = {}
+local config = {
 	__index = function(p1, p2)
-		-- upvalues: SymbolsModule (copy), Module (copy)
+		-- upvalues: SymbolsModule (copy), MagicMockModule (copy)
 		local Meta = getmetatable(p1)
 		local Entry = Meta[SymbolsModule.Children][p2]
 		
 		if Entry == nil then
-			Entry = Module.new()
+			Entry = MagicMockModule.new()
 			Meta[SymbolsModule.Children][p2] = Entry
 			
 			return Entry
@@ -31,43 +28,45 @@ local Metatable = {
 		end
 		if ReturnValue == SymbolsModule.ReturnValue then
 			Meta[SymbolsModule.ReturnValue] = { NoneFunction, n = 1 }
+			
+			return
 		else
 			Meta[SymbolsModule.Children][ReturnValue] = NoneFunction
 		end
 	end,
 	__call = function(p1, ...)
-		-- upvalues: SymbolsModule (copy), Module (copy)
+		-- upvalues: SymbolsModule (copy), MagicMockModule (copy)
 		local Meta = getmetatable(p1)
-		local Data = {
+		local config = {
 			args = table.pack(...),
 			result = Meta[SymbolsModule.ReturnValue]
 		}
 		
-		if Data.result == nil then
-			Data.result = { Module.new(), n = 1 }
-			Meta[SymbolsModule.ReturnValue] = Data.result
-		elseif Data.result == SymbolsModule.None then
-			Data.result = { n = 1 }
+		if config.result == nil then
+			config.result = { MagicMockModule.new(), n = 1 }
+			Meta[SymbolsModule.ReturnValue] = config.result
+		elseif config.result == SymbolsModule.None then
+			config.result = { n = 1 }
 		end
-		table.insert(Meta[SymbolsModule.Calls], Data)
+		table.insert(Meta[SymbolsModule.Calls], config)
 		
-		return table.unpack(Data.result)
+		return table.unpack(config.result)
 	end
 }
 
-function Module.new(None)
-	-- upvalues: SymbolsModule (copy), Metatable (copy)
-	local Map = {
+function MagicMockModule.new(None)
+	-- upvalues: SymbolsModule (copy), config (copy)
+	local config1 = {
 		[SymbolsModule.Calls] = {},
 		[SymbolsModule.Children] = {},
 		[SymbolsModule.Lock] = None,
 		[SymbolsModule.ReturnValue] = nil
 	}
 	
-	for i, Value in pairs(Metatable) do
-		Map[i] = Value
+	for i, value in pairs(config) do
+		config1[i] = value
 	end
-	return (setmetatable({}, Map))
+	return (setmetatable({}, config1))
 end
 
-return Module
+return MagicMockModule

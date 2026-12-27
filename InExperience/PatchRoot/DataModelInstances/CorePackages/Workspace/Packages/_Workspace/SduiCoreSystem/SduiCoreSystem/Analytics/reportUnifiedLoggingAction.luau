@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local UnifiedLoggingModule = require(SduiCoreSystem.Parent.UnifiedLogging)
 local SduiCollectionAnalyticsBuilderModule = require(SduiCoreSystem.Analytics.SduiCollectionAnalyticsBuilder)
 local _ = require(SduiCoreSystem.SduiBuilderTypes)

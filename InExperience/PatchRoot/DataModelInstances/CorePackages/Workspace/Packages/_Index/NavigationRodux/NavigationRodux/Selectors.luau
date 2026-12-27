@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
+﻿local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
 local _ = require(NavigationRodux.Parent.Navigation)
 local _ = require(NavigationRodux.types)
 
-local function selectNavigationState(p1)
+local function _(p1)
 	return p1.Navigation
 end
 

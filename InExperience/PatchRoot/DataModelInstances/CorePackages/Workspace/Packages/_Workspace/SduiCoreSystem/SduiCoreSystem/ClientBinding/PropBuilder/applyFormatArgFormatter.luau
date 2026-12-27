@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local LocalizationModule = require(Parent.Localization)
@@ -10,11 +7,11 @@ local AddSduiErrorContextFieldsModule = require(SduiCoreSystem.addSduiErrorConte
 local SduiLoggerModule = require(SduiCoreSystem.SduiLogger)
 local LocalizationService = game:GetService("LocalizationService")
 
-local function coerceNumericArg(p1) --[[ Line: 32 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1)
 	return if type(p1) == "number" then p1 elseif type(p1) == "string" then tonumber(p1) else nil
 end
 
-local function tryDateTimeFromIsoString(p1)
+local _ = function(p1)
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy)
 		return DateTime.fromIsoDate(p1)
@@ -24,13 +21,15 @@ local function tryDateTimeFromIsoString(p1)
 end
 
 local function resolveDateTimeForFormat(Seconds)
-	-- upvalues: resolveDateTimeForFormat (copy), coerceNumericArg (copy)
+	-- upvalues: resolveDateTimeForFormat (copy)
 	if type(Seconds) == "number" then
 		return DateTime.fromUnixTimestamp(Seconds)
-	elseif type(Seconds) == "string" then
-		local CoerceNumericArgResult = coerceNumericArg(Seconds)
+	elseif type(Seconds) ~= "string" then
+		return if type(Seconds) == "table" and Seconds.seconds ~= nil then resolveDateTimeForFormat(Seconds.seconds) else nil
+	else
+		local Seconds1 = if type(Seconds) == "number" then Seconds elseif type(Seconds) == "string" then tonumber(Seconds) else nil
 		
-		if CoerceNumericArgResult == nil then
+		if Seconds1 == nil then
 			local Success, Result = pcall(function()
 				-- upvalues: Seconds (copy)
 				return DateTime.fromIsoDate(Seconds)
@@ -38,57 +37,53 @@ local function resolveDateTimeForFormat(Seconds)
 			
 			return if Success and Result then Result else nil
 		else
-			return DateTime.fromUnixTimestamp(CoerceNumericArgResult)
+			return DateTime.fromUnixTimestamp(Seconds1)
 		end
-	elseif type(Seconds) == "table" and Seconds.seconds ~= nil then
-		return resolveDateTimeForFormat(Seconds.seconds)
-	else
-		return nil
 	end
 end
 
 return {
 	applyFormatArgFormatter = function(p1, p2, p3, p4)
-		-- upvalues: FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsModule (copy), SduiLoggerModule (copy), SduiErrorsModule (copy), LocalizationModule (copy), LocalizationService (copy), resolveDateTimeForFormat (copy), coerceNumericArg (copy)
+		-- upvalues: FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsModule (copy), SduiLoggerModule (copy), SduiErrorsModule (copy), LocalizationModule (copy), LocalizationService (copy), resolveDateTimeForFormat (copy)
 		if p2.type == "TYPE_INVALID" or p2.type == nil then
-			local Config = { message = "Formatter specified without a type" }
+			local config = { message = "Formatter specified without a type" }
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsModule(Config, p4)
+				AddSduiErrorContextFieldsModule(config, p4)
 			end
-			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Config, p3)
+			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p3)
 			
 			return nil
 		elseif p2.type == "TYPE_NUMBER_ABBREVIATE" then
-			local CoerceNumericArgResult = coerceNumericArg(p1)
+			local Number = if type(p1) == "number" then p1 elseif type(p1) == "string" then tonumber(p1) else nil
 			
-			if CoerceNumericArgResult ~= nil then
-				return LocalizationModule.NumberLocalization.abbreviate(CoerceNumericArgResult, LocalizationService.RobloxLocaleId)
+			if Number ~= nil then
+				return LocalizationModule.NumberLocalization.abbreviate(Number, LocalizationService.RobloxLocaleId)
 			end
-			local Data = {
+			local config = {
 				message = `Formatter TYPE_NUMBER_ABBREVIATE received incompatible type '{typeof(p3)}'`
 			}
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsModule(Data, p4)
+				AddSduiErrorContextFieldsModule(config, p4)
 			end
-			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p3)
+			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p3)
 			
 			return nil
 		elseif p2.type == "TYPE_NUMBER_LOCALIZE" then
-			local CoerceNumericArgResult = coerceNumericArg(p1)
+			local Number = if type(p1) == "number" then p1 elseif type(p1) == "string" then tonumber(p1) else nil
 			
-			if CoerceNumericArgResult ~= nil then
-				return LocalizationModule.NumberLocalization.localize(CoerceNumericArgResult, LocalizationService.RobloxLocaleId)
+			if Number ~= nil then
+				return LocalizationModule.NumberLocalization.localize(Number, LocalizationService.RobloxLocaleId)
 			end
-			local Data = {
+			local config = {
 				message = `Formatter TYPE_NUMBER_LOCALIZE received incompatible type '{typeof(p3)}'`
 			}
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsModule(Data, p4)
+				AddSduiErrorContextFieldsModule(config, p4)
 			end
-			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p3)
+			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p3)
 			
 			return nil
 		elseif p2.type == "TYPE_DATE_FORMAT" then
@@ -99,23 +94,23 @@ return {
 				
 				return ResolveDateTimeForFormatResult:FormatLocalTime(if Config and Config.type == "date_config" and Config.value.pattern and Config.value.pattern ~= "" then Config.value.pattern else "L", LocalizationService.RobloxLocaleId)
 			end
-			local Data1 = {
+			local config1 = {
 				message = `Formatter TYPE_DATE_FORMAT received incompatible type '{typeof(p3)}'`
 			}
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsModule(Data1, p4)
+				AddSduiErrorContextFieldsModule(config1, p4)
 			end
-			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data1, p3)
+			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config1, p3)
 			
 			return nil
 		else
-			local Data = { message = `Unknown formatter type '{p4.type}'` }
+			local config = { message = `Unknown formatter type '{p4.type}'` }
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsModule(Data, p4)
+				AddSduiErrorContextFieldsModule(config, p4)
 			end
-			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p3)
+			SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p3)
 			
 			return nil
 		end

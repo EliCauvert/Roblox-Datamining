@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local LoggingProtocolModule = require(BulkPurchaseApp.Parent.LoggingProtocol)
 local BulkPurchaseCountersEnumModule = require(BulkPurchaseApp.Enums.BulkPurchaseCountersEnum)
 local FFlagAXAddPlusUpsellToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddPlusUpsellToBulkPurchase)
 local FFlagAXMoreBulkPurchaseCountersModule = require(BulkPurchaseApp.Flags.FFlagAXMoreBulkPurchaseCounters)
-local Map = {
+local config = {
 	[BulkPurchaseCountersEnumModule.BulkPurchaseRequestedCounter] = {
 		throttlingPercentage = 100,
 		description = "Counter fired when bulk purchase is requested",
@@ -74,15 +71,15 @@ local Map = {
 }
 
 return function(p1, List)
-	-- upvalues: FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), FFlagAXMoreBulkPurchaseCountersModule (copy), LoggingProtocolModule (copy), Map (copy)
-	local Data = {
+	-- upvalues: FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), FFlagAXMoreBulkPurchaseCountersModule (copy), LoggingProtocolModule (copy), config (copy)
+	local config1 = {
 		FFlagAXAddPlusUpsellToBulkPurchase = tostring(FFlagAXAddPlusUpsellToBulkPurchaseModule)
 	}
 	
 	if FFlagAXMoreBulkPurchaseCountersModule and List then
-		for i, Value in List do
-			Data[i] = Value
+		for i, value in List do
+			config1[i] = value
 		end
 	end
-	LoggingProtocolModule.default:logRobloxTelemetryCounter(Map[p1], 1, Data)
+	LoggingProtocolModule.default:logRobloxTelemetryCounter(config[p1], 1, config1)
 end

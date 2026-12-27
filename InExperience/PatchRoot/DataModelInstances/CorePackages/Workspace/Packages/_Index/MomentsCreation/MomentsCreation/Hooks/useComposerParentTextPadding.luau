@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("MomentsCreation").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("MomentsCreation").Parent.React)
 local _UDim = UDim.new(0, 0)
 
-local function ensureUIPadding(Parent) --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+local function _(Parent)
 	local UIPadding = Parent:FindFirstChildOfClass("UIPadding")
 	
 	if UIPadding then
@@ -17,13 +14,13 @@ local function ensureUIPadding(Parent) --[[ Line: 37 | Recovered 1 call inlined 
 	end
 end
 
-local function isZeroed(UIPadding): boolean
+local _ = function(UIPadding): boolean
 	-- upvalues: _UDim (copy)
 	return UIPadding.PaddingTop == _UDim and (UIPadding.PaddingBottom == _UDim and UIPadding.PaddingLeft == _UDim) and UIPadding.PaddingRight == _UDim
 end
 
 local function relocateBoxPadding(Object)
-	-- upvalues: _UDim (copy), ensureUIPadding (copy)
+	-- upvalues: _UDim (copy)
 	local UIPadding = Object:FindFirstChildOfClass("UIPadding")
 	
 	if UIPadding == nil then return end
@@ -31,11 +28,20 @@ local function relocateBoxPadding(Object)
 	local Parent = Object.Parent
 	
 	if Parent == nil or not Parent:IsA("GuiObject") then return end
-	local EnsureUIPaddingResult = ensureUIPadding(Parent)
-	EnsureUIPaddingResult.PaddingTop = UIPadding.PaddingTop
-	EnsureUIPaddingResult.PaddingBottom = UIPadding.PaddingBottom
-	EnsureUIPaddingResult.PaddingLeft = UIPadding.PaddingLeft
-	EnsureUIPaddingResult.PaddingRight = UIPadding.PaddingRight
+	local UIPadding1 = Parent:FindFirstChildOfClass("UIPadding")
+	local UIPadding2 = nil
+	
+	if UIPadding1 then
+		UIPadding2 = UIPadding1
+	else
+		local Padding = Instance.new("UIPadding")
+		Padding.Parent = Parent
+		UIPadding2 = Padding
+	end
+	UIPadding2.PaddingTop = UIPadding.PaddingTop
+	UIPadding2.PaddingBottom = UIPadding.PaddingBottom
+	UIPadding2.PaddingLeft = UIPadding.PaddingLeft
+	UIPadding2.PaddingRight = UIPadding.PaddingRight
 	UIPadding.PaddingTop = _UDim
 	UIPadding.PaddingBottom = _UDim
 	UIPadding.PaddingLeft = _UDim
@@ -71,8 +77,8 @@ return function(p1)
 			UseRefResult.current = nil
 		end
 		if Object == nil or not p1 then return end
-		for _, Descendant in Object:GetDescendants() do
-			tryRelocate(Descendant)
+		for _, descendant in Object:GetDescendants() do
+			tryRelocate(descendant)
 		end
 		UseRefResult.current = Object.DescendantAdded:Connect(tryRelocate)
 	end, { p1 })

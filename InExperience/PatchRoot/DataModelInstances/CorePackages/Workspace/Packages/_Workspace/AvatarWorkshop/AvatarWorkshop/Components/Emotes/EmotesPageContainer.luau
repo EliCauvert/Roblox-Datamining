@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local ReactModule = require(AvatarWorkshop.Parent.React)
 local _ = require(AvatarWorkshop.Constants.InventoryPagesData)
 local UseNavigationModule = require(AvatarWorkshop.Hooks.useNavigation)
@@ -11,7 +8,5 @@ local UseEmotesPageViewModelModule = require(script.Parent.useEmotesPageViewMode
 
 return function(_)
 	-- upvalues: UseNavigationModule (copy), UseEmotesPageViewModelModule (copy), ReactModule (copy), EmotesPageViewModule (copy)
-	local UseEmotesPageViewModelModuleResult = UseEmotesPageViewModelModule({ pageData = UseNavigationModule().getParam("pageData") })
-	
-	return ReactModule.createElement(EmotesPageViewModule, UseEmotesPageViewModelModuleResult)
+	return ReactModule.createElement(EmotesPageViewModule, (UseEmotesPageViewModelModule({ pageData = UseNavigationModule().getParam("pageData") })))
 end

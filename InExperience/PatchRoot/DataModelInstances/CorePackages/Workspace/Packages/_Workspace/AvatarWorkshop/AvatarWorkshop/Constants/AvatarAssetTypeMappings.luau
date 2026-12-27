@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Map = {
+﻿local AssetTypeToAccessoryType = {
 	[Enum.AvatarAssetType.Hat] = Enum.AccessoryType.Hat,
 	[Enum.AvatarAssetType.HairAccessory] = Enum.AccessoryType.Hair,
 	[Enum.AvatarAssetType.FaceAccessory] = Enum.AccessoryType.Face,
@@ -22,7 +19,7 @@ local Map = {
 	[Enum.AvatarAssetType.EyebrowAccessory] = Enum.AccessoryType.Eyebrow,
 	[Enum.AvatarAssetType.EyelashAccessory] = Enum.AccessoryType.Eyelash
 }
-local Map1 = {
+local LayeredClothingOrder = {
 	[Enum.AvatarAssetType.EyebrowAccessory] = 0,
 	[Enum.AvatarAssetType.EyelashAccessory] = 1,
 	[Enum.AvatarAssetType.LeftShoeAccessory] = 5,
@@ -36,12 +33,12 @@ local Map1 = {
 	[Enum.AvatarAssetType.JacketAccessory] = 12,
 	[Enum.AvatarAssetType.HairAccessory] = 13
 }
-local Map2 = {
+local AssetTypeToMakeupType = {
 	[Enum.AvatarAssetType.FaceMakeup] = Enum.MakeupType.Face,
 	[Enum.AvatarAssetType.LipMakeup] = Enum.MakeupType.Lip,
 	[Enum.AvatarAssetType.EyeMakeup] = Enum.MakeupType.Eye
 }
-local Map3 = {
+local LayeredMakeupOrder = {
 	[Enum.AvatarAssetType.FaceMakeup] = 0,
 	[Enum.AvatarAssetType.LipMakeup] = 1,
 	[Enum.AvatarAssetType.EyeMakeup] = 2
@@ -49,14 +46,14 @@ local Map3 = {
 local FromValueResult = Enum.AvatarAssetType:FromValue(97)
 local AssetTypeFromId = {}
 
-for _, EnumItem in Enum.AvatarAssetType:GetEnumItems() do
-	AssetTypeFromId[EnumItem.Value] = EnumItem
+for _, enumItem in Enum.AvatarAssetType:GetEnumItems() do
+	AssetTypeFromId[enumItem.Value] = enumItem
 end
 return {
-	assetTypeToAccessoryType = Map,
-	layeredClothingOrder = Map1,
-	assetTypeToMakeupType = Map2,
-	layeredMakeupOrder = Map3,
+	assetTypeToAccessoryType = AssetTypeToAccessoryType,
+	layeredClothingOrder = LayeredClothingOrder,
+	assetTypeToMakeupType = AssetTypeToMakeupType,
+	layeredMakeupOrder = LayeredMakeupOrder,
 	spawnEffectAssetType = FromValueResult,
 	assetTypeFromId = AssetTypeFromId
 }

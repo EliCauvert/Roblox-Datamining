@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local AppShortcutBar = script:FindFirstAncestor("AppShortcutBar")
+﻿local AppShortcutBar = script:FindFirstAncestor("AppShortcutBar")
 local Parent = AppShortcutBar.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.FocusNavigationUtils)
@@ -10,7 +7,7 @@ local AppShortcutBarStateActionEnum = {
 	ButtonHoldStarted = "ButtonHoldStarted",
 	ButtonHoldEnded = "ButtonHoldEnded"
 }
-local Methods = {
+local config = {
 	[AppShortcutBarStateActionEnum.ButtonHoldStarted] = function(Tbl, p1)
 		local Copy = table.clone(Tbl)
 		Copy.heldProgress[p1.eventName] = p1.progress
@@ -26,11 +23,11 @@ local Methods = {
 }
 
 local function registryReducer(p1, p2)
-	-- upvalues: Methods (copy)
-	local Method = Methods[p2.type]
+	-- upvalues: config (copy)
+	local Entry = config[p2.type]
 	
-	if Method then
-		return Method(p1, p2.payload)
+	if Entry then
+		return Entry(p1, p2.payload)
 	else
 		error("Unknown action: " .. p2.type)
 	end

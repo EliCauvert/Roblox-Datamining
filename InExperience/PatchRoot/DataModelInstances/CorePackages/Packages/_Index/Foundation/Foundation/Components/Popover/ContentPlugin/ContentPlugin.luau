@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -35,22 +32,22 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local IsPointInGuiObjectBoundsModule = require(Foundation.Utility.isPointInGuiObjectBounds)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
 local _ = require(Foundation.Providers.StudioPanels.Types)
-local PluginShadowSize = if FlagsModule.FoundationPluginShadowSize then ConstantsModule.PLUGIN_SHADOW_SIZE else ConstantsModule.SHADOW_SIZE
-local Data = {
+local PLUGINSHADOWSIZE = if FlagsModule.FoundationPluginShadowSize then ConstantsModule.PLUGIN_SHADOW_SIZE else ConstantsModule.SHADOW_SIZE
+local config = {
 	hasArrow = true,
 	side = PopoverSideModule.Bottom,
 	align = PopoverAlignModule.Center,
 	radius = RadiusModule.Medium
 }
-local Map = {
+local config1 = {
 	[RadiusModule.Small] = "radius-small",
 	[RadiusModule.Medium] = "radius-medium",
 	[RadiusModule.Circle] = "radius-circle"
 }
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UsePanelsContextModule (copy), ReactModule (copy), PluginPopoverParentContextModule (copy), PopoverContextModule (copy), UseStyleSheetFunction (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), ElevationModule (copy), FlagsModule (copy), UseOverlayModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), UsePluginAnchorModule (copy), GetPanelPositionModule (copy), PluginShadowSize (copy), LoggerModule (copy), PositioningModule (copy), UsePanelModule (copy), IsPointInGuiObjectBoundsModule (copy), UseArrowPositionModule (copy), ReactRobloxModule (copy), ViewModule (copy), PopoverShadowModule (copy), Map (copy), PopoverArrowModule (copy), ElevationOwnerScope (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UsePanelsContextModule (copy), ReactModule (copy), PluginPopoverParentContextModule (copy), PopoverContextModule (copy), UseStyleSheetFunction (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), ElevationModule (copy), FlagsModule (copy), UseOverlayModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), UsePluginAnchorModule (copy), GetPanelPositionModule (copy), PLUGINSHADOWSIZE (copy), LoggerModule (copy), PositioningModule (copy), UsePanelModule (copy), IsPointInGuiObjectBoundsModule (copy), UseArrowPositionModule (copy), ReactRobloxModule (copy), ViewModule (copy), PopoverShadowModule (copy), config1 (copy), PopoverArrowModule (copy), ElevationOwnerScope (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UsePanelsContextModuleResult = UsePanelsContextModule()
 	local UseContextResult = ReactModule.useContext(PluginPopoverParentContextModule)
 	local Id = UseContextResult.id
@@ -92,7 +89,7 @@ return ReactModule.forwardRef(function(p1, p2)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(UDim2.new())
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local Size200: number = UseTokensModuleResult.Size.Size_200
-	local SizeRatio = Size200 * math.sqrt2 / 2
+	local SizeRatio = Size200 * 1.4142135623730951 / 2
 	local BackgroundStyle = WithDefaultsModuleResult.backgroundStyle or UseTokensModuleResult.Color.Surface.Surface_100
 	local Side = if WithDefaultsModuleResult.side then WithDefaultsModuleResult.side else PopoverSideModule.Bottom
 	local Align = if WithDefaultsModuleResult.align then WithDefaultsModuleResult.align else PopoverAlignModule.Center
@@ -100,13 +97,13 @@ return ReactModule.forwardRef(function(p1, p2)
 	local Offset1 = if type(Align) == "table" then Align.offset else 0
 	local Position = if type(Side) == "table" then Side.position else Side
 	local Position1 = if type(Align) == "table" then Align.position else Align
-	local A: number = if Position1 == PopoverAlignModule.Center then 0.5 elseif Position1 == PopoverAlignModule.End then 1 else 0
+	local v1: number = if Position1 == PopoverAlignModule.Center then 0.5 elseif Position1 == PopoverAlignModule.End then 1 else 0
 	local UsePluginAnchorModuleResult = UsePluginAnchorModule(UseContextResult1.anchor, UseContextResult1.anchorUri)
 	local HasArrow = not UsePluginAnchorModuleResult.isVirtual and WithDefaultsModuleResult.hasArrow
 	local Ready = UseContextResult1.isOpen and (UsePluginAnchorModuleResult.isReady and UseContextResult.ready)
 	local HasUseOverlayModuleResult: boolean = Ready and UseOverlayModuleResult ~= nil
 	local NoUseStateResult: boolean = HasUseOverlayModuleResult and UseStateResult1 == nil
-	local Enabled = false
+	local v2 = false
 	
 	if FlagsModule.FoundationPopoverPluginSettleRenders then
 		local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
@@ -114,7 +111,7 @@ return ReactModule.forwardRef(function(p1, p2)
 		if WithDefaultsModuleResult.keepMounted and HasUseOverlayModuleResult and not UseStateResult3 then
 			UseStateResult2_2(true)
 		end
-		Enabled = WithDefaultsModuleResult.keepMounted == true and (UseStateResult3 and not HasUseOverlayModuleResult)
+		v2 = WithDefaultsModuleResult.keepMounted == true and (UseStateResult3 and not HasUseOverlayModuleResult)
 	end
 	if FlagsModule.FoundationPopoverPluginSettleRenders then
 		ReactModule.useLayoutEffect(function()
@@ -143,13 +140,13 @@ return ReactModule.forwardRef(function(p1, p2)
 		if FlagsModule.FoundationPopoverRecomputeContentSize then nil else NoUseStateResult
 	})
 	local UseMemoResult1 = if FlagsModule.FoundationPopoverPluginSettleRenders then ReactModule.useMemo(function()
-		-- upvalues: GetPanelPositionModule (upval), Position (copy), Offset (copy), Position1 (copy), Offset1 (copy), PluginShadowSize (upval), HasArrow (copy), SizeRatio (copy)
-		return GetPanelPositionModule({ position = Position, offset = Offset }, { position = Position1, offset = Offset1 }, nil, PluginShadowSize, if HasArrow then SizeRatio else 0)
+		-- upvalues: GetPanelPositionModule (upval), Position (copy), Offset (copy), Position1 (copy), Offset1 (copy), PLUGINSHADOWSIZE (upval), HasArrow (copy), SizeRatio (copy)
+		return GetPanelPositionModule({ position = Position, offset = Offset }, { position = Position1, offset = Offset1 }, nil, PLUGINSHADOWSIZE, if HasArrow then SizeRatio else 0)
 	end, {
 		Position, Offset, Position1, Offset1, HasArrow, SizeRatio
 	}) else ReactModule.useMemo(function()
-		-- upvalues: GetPanelPositionModule (upval), Side (copy), WithDefaultsModuleResult (copy), PopoverAlignModule (upval), PluginShadowSize (upval), HasArrow (copy), SizeRatio (copy)
-		return GetPanelPositionModule(Side, WithDefaultsModuleResult.align or PopoverAlignModule.Start, nil, PluginShadowSize, if HasArrow then SizeRatio else 0)
+		-- upvalues: GetPanelPositionModule (upval), Side (copy), WithDefaultsModuleResult (copy), PopoverAlignModule (upval), PLUGINSHADOWSIZE (upval), HasArrow (copy), SizeRatio (copy)
+		return GetPanelPositionModule(Side, WithDefaultsModuleResult.align or PopoverAlignModule.Start, nil, PLUGINSHADOWSIZE, if HasArrow then SizeRatio else 0)
 	end, {
 		Side,
 		WithDefaultsModuleResult.align,
@@ -168,20 +165,19 @@ return ReactModule.forwardRef(function(p1, p2)
 			LoggerModule:warning("PopoverContent rendered in a plugin context without onPressedOutside. In Studio, the QWidget popup will close on focus loss, but the parent's isOpen state will not update. Provide onPressedOutside to stay in sync.")
 		end
 	end, { WithDefaultsModuleResult.onPressedOutside })
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: WithDefaultsModuleResult (copy), UseContextResult1 (copy)
-		if WithDefaultsModuleResult.onPressedOutside then
-			if typeof(UseContextResult1.anchor) == "Instance" and UseContextResult1.anchor.GuiState ~= Enum.GuiState.Idle then return end
-			WithDefaultsModuleResult.onPressedOutside()
-		end
-	end, {
-		WithDefaultsModuleResult.onPressedOutside,
-		UseContextResult1.anchor
-	})
-	local NewPopoverBounds = if FlagsModule.FoundationPopoverPluginPoolReclaim and UseStateResult1 then PositioningModule.calculatePopoverBounds(Position, Offset, Offset1, if HasArrow then SizeRatio else 0, UseStateResult1) + Vector2.new(PluginShadowSize * 2, PluginShadowSize * 2) else nil
+	local NewPopoverBounds = if FlagsModule.FoundationPopoverPluginPoolReclaim and UseStateResult1 then PositioningModule.calculatePopoverBounds(Position, Offset, Offset1, if HasArrow then SizeRatio else 0, UseStateResult1) + Vector2.new(PLUGINSHADOWSIZE * 2, PLUGINSHADOWSIZE * 2) else nil
 	local UsePanelModuleResult = UsePanelModule({
 		isOpen = if FlagsModule.FoundationPopoverPluginPoolReclaim then Ready and NewPopoverBounds ~= nil else Ready,
-		onClose = UseResult3,
+		onClose = ReactModule.useCallback(function()
+			-- upvalues: WithDefaultsModuleResult (copy), UseContextResult1 (copy)
+			if WithDefaultsModuleResult.onPressedOutside then
+				if typeof(UseContextResult1.anchor) == "Instance" and UseContextResult1.anchor.GuiState ~= Enum.GuiState.Idle then return end
+				WithDefaultsModuleResult.onPressedOutside()
+			end
+		end, {
+			WithDefaultsModuleResult.onPressedOutside,
+			UseContextResult1.anchor
+		}),
 		anchorUri = UsePluginAnchorModuleResult.uri,
 		registerPanelAsync = UseResult2,
 		position = UseMemoResult1,
@@ -224,8 +220,8 @@ return ReactModule.forwardRef(function(p1, p2)
 		end, { NoUseStateResult, UseStateResult })
 	end
 	local UseMemoResult2 = if FlagsModule.FoundationPopoverPluginPoolReclaim then nil else ReactModule.useMemo(function()
-		-- upvalues: UseStateResult1 (copy), PositioningModule (upval), Position (copy), Offset (copy), Offset1 (copy), HasArrow (copy), SizeRatio (copy), PluginShadowSize (upval)
-		return if UseStateResult1 then PositioningModule.calculatePopoverBounds(Position, Offset, Offset1, if HasArrow then SizeRatio else 0, UseStateResult1) + Vector2.new(PluginShadowSize * 2, PluginShadowSize * 2) else nil
+		-- upvalues: UseStateResult1 (copy), PositioningModule (upval), Position (copy), Offset (copy), Offset1 (copy), HasArrow (copy), SizeRatio (copy), PLUGINSHADOWSIZE (upval)
+		return if UseStateResult1 then PositioningModule.calculatePopoverBounds(Position, Offset, Offset1, if HasArrow then SizeRatio else 0, UseStateResult1) + Vector2.new(PLUGINSHADOWSIZE * 2, PLUGINSHADOWSIZE * 2) else nil
 	end, {
 		UseStateResult1, Position, Offset, Offset1, HasArrow, SizeRatio
 	})
@@ -251,8 +247,8 @@ return ReactModule.forwardRef(function(p1, p2)
 		UsePanelModuleResult
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: Enabled (ref), UseOverlayModuleResult (copy), UseMemoResult (copy), HasUseOverlayModuleResult (copy), FlagsModule (upval), NewPopoverBounds (ref), UseMemoResult2 (copy), UsePanelModuleResult (copy)
-		if Enabled and UseOverlayModuleResult then
+		-- upvalues: v2 (ref), UseOverlayModuleResult (copy), UseMemoResult (copy), HasUseOverlayModuleResult (copy), FlagsModule (upval), NewPopoverBounds (ref), UseMemoResult2 (copy), UsePanelModuleResult (copy)
+		if v2 and UseOverlayModuleResult then
 			UseMemoResult.Visible = false
 			UseMemoResult.Position = UDim2.fromOffset(-10000, -10000)
 			UseMemoResult.Parent = UseOverlayModuleResult
@@ -274,6 +270,8 @@ return ReactModule.forwardRef(function(p1, p2)
 			UseMemoResult.Size = UDim2.fromOffset(NewPopoverBounds1.X, NewPopoverBounds1.Y)
 			UseMemoResult.Position = UDim2.new()
 			UseMemoResult.Parent = UsePanelModuleResult.container
+			
+			return
 		else
 			UseMemoResult.AutomaticSize = Enum.AutomaticSize.XY
 			UseMemoResult.Size = UDim2.new()
@@ -283,7 +281,7 @@ return ReactModule.forwardRef(function(p1, p2)
 	end, {
 		HasUseOverlayModuleResult, UseOverlayModuleResult, UsePanelModuleResult,
 		if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2,
-		UseMemoResult, Enabled, WithDefaultsModuleResult.keepMounted
+		UseMemoResult, v2, WithDefaultsModuleResult.keepMounted
 	})
 	
 	if FlagsModule.FoundationPopoverPluginSettleRenders then
@@ -299,7 +297,7 @@ return ReactModule.forwardRef(function(p1, p2)
 			end
 		end, { NoUseStateResult, UseStateResult })
 	end
-	local UseArrowPositionModuleResult = UseArrowPositionModule(UseBindingResult1, Position, WithDefaultsModuleResult.radius, A, SizeRatio, if UsePluginAnchorModuleResult.isVirtual or typeof(UseContextResult1.anchor) ~= "Instance" then nil else UseContextResult1.anchor)
+	local UseArrowPositionModuleResult = UseArrowPositionModule(UseBindingResult1, Position, WithDefaultsModuleResult.radius, v1, SizeRatio, if UsePluginAnchorModuleResult.isVirtual or typeof(UseContextResult1.anchor) ~= "Instance" then nil else UseContextResult1.anchor)
 	local Ready1: boolean = UsePanelModuleResult ~= nil and (if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2) ~= nil
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: UsePanelModuleResult (copy), Ready1 (copy)
@@ -310,22 +308,22 @@ return ReactModule.forwardRef(function(p1, p2)
 	end, { UsePanelModuleResult, Ready1 })
 	local Portal = nil
 	
-	if (HasUseOverlayModuleResult or Enabled) and UseMemoResult then
+	if (HasUseOverlayModuleResult or v2) and UseMemoResult then
 		local NewPopoverBounds1 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2
-		local Xy = if NewPopoverBounds1 == nil then Enum.AutomaticSize.XY else nil
+		local XY = if NewPopoverBounds1 == nil then Enum.AutomaticSize.XY else nil
 		local NewPopoverBounds2 = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2
 		Portal = ReactRobloxModule.createPortal(ReactModule.createElement(ReactModule.Fragment, nil, {
 			StyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetResult }),
 			Container = ReactModule.createElement(ViewModule, {
-				AutomaticSize = Xy,
+				AutomaticSize = XY,
 				Size = if NewPopoverBounds2 == nil then nil else UseBindingResult,
 				testId = `{UseContextResult1.testId}--container`
 			}, {
 				Shadow = ReactModule.createElement(PopoverShadowModule, {
 					ZIndex = 1,
 					contentSize = UseBindingResult1,
-					position = UDim2.fromOffset(PluginShadowSize / 2, PluginShadowSize / 2 + (if FlagsModule.FoundationPluginShadowSize then 0 else 2)),
-					radiusTag = Map[WithDefaultsModuleResult.radius],
+					position = UDim2.fromOffset(PLUGINSHADOWSIZE / 2, PLUGINSHADOWSIZE / 2 + (if FlagsModule.FoundationPluginShadowSize then 0 else 2)),
+					radiusTag = config1[WithDefaultsModuleResult.radius],
 					testId = `{UseContextResult1.testId}--shadow`
 				}),
 				Arrow = if HasArrow then ReactModule.createElement(PopoverArrowModule, {
@@ -337,10 +335,10 @@ return ReactModule.forwardRef(function(p1, p2)
 				}) else nil,
 				Content = ReactModule.createElement(ViewModule, {
 					ZIndex = 3,
-					tag = `auto-xy {Map[WithDefaultsModuleResult.radius]}`,
-					Position = UDim2.fromOffset(PluginShadowSize, PluginShadowSize),
+					tag = `auto-xy {config1[WithDefaultsModuleResult.radius]}`,
+					Position = UDim2.fromOffset(PLUGINSHADOWSIZE, PLUGINSHADOWSIZE),
 					ref = if FlagsModule.FoundationPopoverPluginSettleRenders then UseResult else UseStateResult2,
-					onAbsoluteSizeChanged = if Enabled then nil else UseResult1,
+					onAbsoluteSizeChanged = if v2 then nil else UseResult1,
 					backgroundStyle = BackgroundStyle,
 					testId = `{UseContextResult1.testId}--content`
 				}, ReactModule.createElement(PluginPopoverParentContextModule.Provider, { value = UseMemoResult3 }, {

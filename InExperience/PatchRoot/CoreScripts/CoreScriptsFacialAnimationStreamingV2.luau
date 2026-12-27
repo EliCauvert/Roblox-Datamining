@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local AppStorageService = game:GetService("AppStorageService")
 local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
@@ -20,24 +17,16 @@ local FIntUXForCameraPerformanceSessionDelayModule = require(RobloxGui.Modules.F
 local FIntUXForCameraPerformanceDeviceDelayModule = require(RobloxGui.Modules.Flags.FIntUXForCameraPerformanceDeviceDelay)
 local GetFFlagUXForCameraPerformanceIXPEnabledModule = require(RobloxGui.Modules.Flags.GetFFlagUXForCameraPerformanceIXPEnabled)
 local GetFStringUXForCameraPerformanceIXPLayerNameModule = require(RobloxGui.Modules.Flags.GetFStringUXForCameraPerformanceIXPLayerName)
-
-local function IsCamEnabledForUserAndPlaceModule(): boolean
+local IsCamEnabledForUserAndPlaceModule = if FFlagDisableCameraOnLowspecAndroidCallsModule then require(RobloxGui.Modules.Settings.isCamEnabledForUserAndPlace) else function(): boolean
 	return true
-end
-
-if FFlagDisableCameraOnLowspecAndroidCallsModule then
-	IsCamEnabledForUserAndPlaceModule = require(RobloxGui.Modules.Settings.isCamEnabledForUserAndPlace)
 end
 local FacialAnimationStreamingHeartbeatStatsModule = require(RobloxGui.Modules.FacialAnimationStreaming.FacialAnimationStreamingHeartbeatStats)
 
 if not FaceAnimatorService or not AvatarChatService then return end
 FaceAnimatorService.FlipHeadOrientation = true
-local EmoteHelperModule = require(RobloxGui.Modules.Emote.EmoteHelper)
 local TrackerMenuModule = require(RobloxGui.Modules.Tracker.TrackerMenu)
 local TrackerPromptTypeModule = require(RobloxGui.Modules.Tracker.TrackerPromptType)
 local Default1 = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
-local FacialAnimationStreamingPlayerTrackerModule = require(RobloxGui.Modules.FacialAnimationStreaming.FacialAnimationStreamingPlayerTracker)
-local CameraPerformanceToastModule = require(RobloxGui.Modules.FacialAnimationStreaming.CameraPerformanceToast)
 local FacialAnimationStreamingDecisionsModule = require(RobloxGui.Modules.FacialAnimationStreaming.FacialAnimationStreamingDecisions)
 local Flag = false
 local TrackerErrorConnection = nil
@@ -45,38 +34,38 @@ local TrackerPromptConnection = nil
 local EventConnection = nil
 local Connection = nil
 local Connection1 = nil
-local NewFacialAnimationStreamingPlayerTracker = FacialAnimationStreamingPlayerTrackerModule.new({
+local NewResult1 = require(RobloxGui.Modules.FacialAnimationStreaming.FacialAnimationStreamingPlayerTracker).new({
 	Players = Players,
 	FaceAnimatorService = FaceAnimatorService,
-	EmoteHelper = EmoteHelperModule,
+	EmoteHelper = require(RobloxGui.Modules.Emote.EmoteHelper),
 	VoiceChatServiceManager = Default1,
 	log = NewResult
 })
 
-local function playerTrace(p1, Player: Player)
+local function _(p1, Player: Player)
 	-- upvalues: NewResult (copy)
-	local Str = ""
+	local v1 = ""
 	local Name = ""
 	
 	if Player then
 		if Player.UserId then
-			Str = tostring(Player.UserId)
+			v1 = tostring(Player.UserId)
 		end
 		if Player.Name then
 			Name = Player.Name
 		end
 	end
-	NewResult:trace(string.format("%s {id: %s, name: %s}.", p1, Str, Name))
+	NewResult:trace(string.format("%s {id: %s, name: %s}.", p1, v1, Name))
 end
 
-local GetPlayerFaceControlsFunction = NewFacialAnimationStreamingPlayerTracker.getPlayerFaceControls
-local PlayerUpdateFunction = NewFacialAnimationStreamingPlayerTracker.playerUpdate
-local ToggleMuteFunction = NewFacialAnimationStreamingPlayerTracker.toggleMute
-local UpdateStreamTrackStatusFunction = NewFacialAnimationStreamingPlayerTracker.updateStreamTrackStatus
+local GetPlayerFaceControlsFunction = NewResult1.getPlayerFaceControls
+local PlayerUpdateFunction = NewResult1.playerUpdate
+local ToggleMuteFunction = NewResult1.toggleMute
+local UpdateStreamTrackStatusFunction = NewResult1.updateStreamTrackStatus
 
-local function JoinAllExistingPlayers() --[[ Line: 103 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: NewFacialAnimationStreamingPlayerTracker (copy)
-	NewFacialAnimationStreamingPlayerTracker.joinAllExistingPlayers()
+local _ = function()
+	-- upvalues: NewResult1 (copy)
+	NewResult1.joinAllExistingPlayers()
 end
 
 local function ConnectStateChangeCallback()
@@ -85,11 +74,11 @@ local function ConnectStateChangeCallback()
 	local UserId = Players.LocalPlayer.UserId
 	Default1.participantsUpdate.Event:Connect(function(List)
 		-- upvalues: UserId (copy), ToggleMuteFunction (upval)
-		for i, Value in pairs(List) do
+		for i, value in pairs(List) do
 			local Number: number? = tonumber(i)
 			
 			if Number ~= UserId then
-				ToggleMuteFunction(Number, Value.isMutedLocally)
+				ToggleMuteFunction(Number, value.isMutedLocally)
 			end
 		end
 	end)
@@ -101,16 +90,18 @@ local function ConnectStateChangeCallback()
 				local Player = Players:GetPlayerByUserId(UserId)
 				
 				if Player then
-					local Str = ""
+					local v1 = ""
 					local Name = ""
 					
-					if Player.UserId then
-						Str = tostring(Player.UserId)
+					if Player then
+						if Player.UserId then
+							v1 = tostring(Player.UserId)
+						end
+						if Player.Name then
+							Name = Player.Name
+						end
 					end
-					if Player.Name then
-						Name = Player.Name
-					end
-					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player leaving chat", Str, Name))
+					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player leaving chat", v1, Name))
 					PlayerUpdateFunction(Player)
 				end
 			end
@@ -118,26 +109,30 @@ local function ConnectStateChangeCallback()
 				local Player = Players:GetPlayerByUserId(UserId1)
 				
 				if Player then
-					local Str1 = ""
+					local v2 = ""
 					local Name = ""
 					
-					if Player.UserId then
-						Str1 = tostring(Player.UserId)
+					if Player then
+						if Player.UserId then
+							v2 = tostring(Player.UserId)
+						end
+						if Player.Name then
+							Name = Player.Name
+						end
 					end
-					if Player.Name then
-						Name = Player.Name
-					end
-					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player joining chat", Str1, Name))
+					NewResult:trace(string.format("%s {id: %s, name: %s}.", "Player joining chat", v2, Name))
 					PlayerUpdateFunction(Player)
 				end
 			end
 		end)
+		
+		return
 	else
 		NewResult:trace("Could not find VoiceChatService")
 	end
 end
 
-local NewCameraPerformanceToast = CameraPerformanceToastModule.new({
+local NewResult2 = require(RobloxGui.Modules.FacialAnimationStreaming.CameraPerformanceToast).new({
 	AppStorageService = AppStorageService,
 	AnalyticsService = RbxAnalyticsService,
 	IXPServiceWrapper = IXPServiceWrapper,
@@ -157,27 +152,27 @@ local NewCameraPerformanceToast = CameraPerformanceToastModule.new({
 	sessionStartUnixTime = os.time()
 })
 
-local function AttemptToShowCameraPerformanceToast() --[[ Line: 165 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: NewCameraPerformanceToast (copy)
-	NewCameraPerformanceToast.attemptToShow()
+local _ = function()
+	-- upvalues: NewResult2 (copy)
+	NewResult2.attemptToShow()
 end
 
 function InitializeVoiceChat()
 	-- upvalues: ConnectStateChangeCallback (copy), Default1 (copy), NewResult (copy), EventConnection (ref), FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (copy), GetPlayerFaceControlsFunction (copy), Players (copy), FaceAnimatorService (copy), FacialAnimationStreamingDecisionsModule (copy)
-	local function v52() --[[ Line: 178 | Recovered 1 call inlined by the compiler ]]
+	local function v49()
 		-- upvalues: ConnectStateChangeCallback (upval)
 		ConnectStateChangeCallback()
 	end
 	
 	if not Default1 then
-		v52()
+		ConnectStateChangeCallback()
 		
 		return
 	end
 	Default1:asyncInit():catch(function(_)
 		-- upvalues: NewResult (upval)
 		NewResult:trace("VoiceChat:asyncInit failed (possibly denied mic permission)")
-	end):finally(v52)
+	end):finally(v49)
 	EventConnection = Default1.muteChanged.Event:connect(function(p1)
 		-- upvalues: FFlagFacialAnimationStreamingIfNoDynamicHeadDisableA2CModule (upval), GetPlayerFaceControlsFunction (upval), Players (upval), NewResult (upval), FaceAnimatorService (upval), FacialAnimationStreamingDecisionsModule (upval)
 		local HasPlayerFaceControls = GetPlayerFaceControlsFunction(Players.LocalPlayer) ~= nil
@@ -204,7 +199,7 @@ function CleanupVoiceChat()
 end
 
 function InitializeFacialAnimationStreaming(p1)
-	-- upvalues: Flag (ref), TrackerErrorConnection (ref), FaceAnimatorService (copy), NewResult (copy), TrackerMenuModule (copy), FacialAnimationStreamingDecisionsModule (copy), TrackerPromptTypeModule (copy), FFlagDisableCameraOnLowspecAndroidCallsModule (copy), IsCamEnabledForUserAndPlaceModule (ref), GetFFlagAvatarChatServiceEnabledFunction (copy), AvatarChatService (copy), FaceAnimatorNotifyLODRecommendCameraInputDisableEngineFeature (copy), TrackerPromptConnection (ref), FFlagUXForCameraPerformanceEnabledModule (copy), NewCameraPerformanceToast (copy), Default (copy), NewFacialAnimationStreamingPlayerTracker (copy), FacialAnimationStreamingHeartbeatStatsModule (copy), AttemptToShowCameraPerformanceToast (copy), JoinAllExistingPlayers (copy)
+	-- upvalues: Flag (ref), TrackerErrorConnection (ref), FaceAnimatorService (copy), NewResult (copy), TrackerMenuModule (copy), FacialAnimationStreamingDecisionsModule (copy), TrackerPromptTypeModule (copy), FFlagDisableCameraOnLowspecAndroidCallsModule (copy), IsCamEnabledForUserAndPlaceModule (ref), GetFFlagAvatarChatServiceEnabledFunction (copy), AvatarChatService (copy), FaceAnimatorNotifyLODRecommendCameraInputDisableEngineFeature (copy), TrackerPromptConnection (ref), FFlagUXForCameraPerformanceEnabledModule (copy), NewResult2 (copy), Default (copy), NewResult1 (copy), FacialAnimationStreamingHeartbeatStatsModule (copy)
 	if Flag then return end
 	Flag = true
 	TrackerErrorConnection = FaceAnimatorService.TrackerError:Connect(function(p2)
@@ -223,12 +218,12 @@ function InitializeFacialAnimationStreaming(p1)
 	end
 	if FaceAnimatorNotifyLODRecommendCameraInputDisableEngineFeature then
 		TrackerPromptConnection = FaceAnimatorService.TrackerPrompt:Connect(function(Prompt)
-			-- upvalues: NewResult (upval), FFlagUXForCameraPerformanceEnabledModule (upval), NewCameraPerformanceToast (upval), TrackerMenuModule (upval), TrackerPromptTypeModule (upval), AttemptToShowCameraPerformanceToast (upval)
+			-- upvalues: NewResult (upval), FFlagUXForCameraPerformanceEnabledModule (upval), NewResult2 (upval), TrackerMenuModule (upval), TrackerPromptTypeModule (upval)
 			NewResult:trace(string.format("%s {id: %s, name: %s}.", string.format("TrackerPrompt: %s", (tostring(Prompt))), "", ""))
 			
 			if Prompt == Enum.TrackerPromptEvent.LODCameraRecommendDisable then
 				if FFlagUXForCameraPerformanceEnabledModule then
-					AttemptToShowCameraPerformanceToast()
+					NewResult2.attemptToShow()
 					
 					return
 				end
@@ -237,23 +232,25 @@ function InitializeFacialAnimationStreaming(p1)
 		end)
 	end
 	Default:getCallState():andThen(function(Result)
-		-- upvalues: Flag (upval), FaceAnimatorService (upval), FacialAnimationStreamingDecisionsModule (upval), NewFacialAnimationStreamingPlayerTracker (upval), FacialAnimationStreamingHeartbeatStatsModule (upval), JoinAllExistingPlayers (upval)
+		-- upvalues: Flag (upval), FaceAnimatorService (upval), FacialAnimationStreamingDecisionsModule (upval), NewResult1 (upval), FacialAnimationStreamingHeartbeatStatsModule (upval)
 		if Flag then
 			FaceAnimatorService.VideoAnimationEnabled = FacialAnimationStreamingDecisionsModule.getInitialVideoEnabled(Result)
 			InitializeVoiceChat()
-			JoinAllExistingPlayers()
+			NewResult1.joinAllExistingPlayers()
 			FacialAnimationStreamingHeartbeatStatsModule.Initialize()
+			
+			return
 		end
 	end)
 end
 
 function CleanupFacialAnimationStreaming()
-	-- upvalues: Flag (ref), FacialAnimationStreamingHeartbeatStatsModule (copy), NewFacialAnimationStreamingPlayerTracker (copy), TrackerErrorConnection (ref), Connection (ref), Connection1 (ref), FaceAnimatorNotifyLODRecommendCameraInputDisableEngineFeature (copy), TrackerPromptConnection (ref)
+	-- upvalues: Flag (ref), FacialAnimationStreamingHeartbeatStatsModule (copy), NewResult1 (copy), TrackerErrorConnection (ref), Connection (ref), Connection1 (ref), FaceAnimatorNotifyLODRecommendCameraInputDisableEngineFeature (copy), TrackerPromptConnection (ref)
 	if not Flag then return end
 	Flag = false
 	CleanupVoiceChat()
 	FacialAnimationStreamingHeartbeatStatsModule.Cleanup()
-	NewFacialAnimationStreamingPlayerTracker.leaveAllPlayers()
+	NewResult1.leaveAllPlayers()
 	
 	if TrackerErrorConnection then
 		TrackerErrorConnection:Disconnect()
@@ -284,6 +281,8 @@ local function updateWithServiceState(ClientFeatures)
 	end
 	if FacialAnimationStreamingDecisionsModule.isStreamingEligible(AvatarChatService, ClientFeatures) then
 		InitializeFacialAnimationStreaming(ClientFeatures)
+		
+		return
 	else
 		CleanupFacialAnimationStreaming()
 	end

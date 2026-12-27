@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local LoggerModule = require(script.Parent.Logger)
 local CryoModule = require(Parent.Cryo)
@@ -16,7 +13,6 @@ local GroupNameEntryCellModule = require(script.Parent.GroupNameEntryCell)
 local AddFriendsEntryModule = require(script.Parent.AddFriendsEntry)
 local ParticipantListModule = require(script.Parent.ParticipantList)
 local LeaveGroupCellModule = require(script.Parent.LeaveGroupCell)
-local TestStyle = require(AppChat.SocialLibraries).Components.TestStyle
 local ConversationTypeCellModule = require(script.Parent.UnfilteredThreads.ConversationTypeCell)
 local CreateUnfilteredChatCellModule = require(script.Parent.UnfilteredThreads.CreateUnfilteredChatCell)
 local UseIsAppChatVerticallyConstrainedModule = require(AppChat.App.Hooks.useIsAppChatVerticallyConstrained)
@@ -24,7 +20,7 @@ local AppChatDetailsPageAutomaticCanvasSize = game:DefineFastFlag("AppChatDetail
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
 local UseIsChatUserMessagesEnabledModule = require(AppChat.Hooks.useIsChatUserMessagesEnabled)
-local Data = {
+local config = {
 	localUserId = nil,
 	conversation = nil,
 	conversationId = nil,
@@ -73,19 +69,18 @@ local Data = {
 		-- upvalues: LoggerModule (copy)
 		LoggerModule:warning("onCreateUnfilteredChatCellActivated was not passed to ChatDetailsPage")
 	end,
-	style = CryoModule.Dictionary.join(TestStyle, {
+	style = CryoModule.Dictionary.join(require(AppChat.SocialLibraries).Components.TestStyle, {
 		Tokens = { Color = { None = {} }, Size = { Size_0 = 0 } }
 	})
 }
 
 function ChatDetailsPage(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseTextSizeOffsetFunction (copy), UseTokensFunction (copy), UseIsAppChatVerticallyConstrainedModule (copy), LoggerModule (copy), UseCallbackFunction (copy), UseIsChatUserMessagesEnabledModule (copy), ReactModule (copy), AppChatDetailsPageAutomaticCanvasSize (copy), SectionHeaderModule (copy), GroupNameEntryCellModule (copy), Images (copy), AddFriendsEntryModule (copy), ParticipantListModule (copy), LeaveGroupCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ConversationTypeCellModule (copy), CreateUnfilteredChatCellModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTextSizeOffsetFunction (copy), UseTokensFunction (copy), UseIsAppChatVerticallyConstrainedModule (copy), LoggerModule (copy), UseCallbackFunction (copy), UseIsChatUserMessagesEnabledModule (copy), ReactModule (copy), AppChatDetailsPageAutomaticCanvasSize (copy), SectionHeaderModule (copy), GroupNameEntryCellModule (copy), Images (copy), AddFriendsEntryModule (copy), ParticipantListModule (copy), LeaveGroupCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ConversationTypeCellModule (copy), CreateUnfilteredChatCellModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local Style = JoinResult.style
-	local UseTextSizeOffsetResult: number = UseTextSizeOffsetFunction()
-	local NewSize = UseTokensFunction().Size.Size_1200 + 2 * UseTextSizeOffsetResult
+	local NewSize = UseTokensFunction().Size.Size_1200 + 2 * UseTextSizeOffsetFunction()
 	local UseIsAppChatVerticallyConstrainedModuleResult = UseIsAppChatVerticallyConstrainedModule()
-	local Data1 = {
+	local config1 = {
 		ChatGroupHeader = {
 			marginTop = Style.Tokens.Size.Size_0,
 			marginBottom = Style.Tokens.Size.Size_0
@@ -118,6 +113,8 @@ function ChatDetailsPage(p1)
 		
 		if not p2.isLocalUser then
 			JoinResult.onParticipantCellActivated(p2.id, p3)
+			
+			return
 		end
 	end
 	
@@ -169,8 +166,8 @@ function ChatDetailsPage(p1)
 			}),
 			ChatGroupHeader = JoinResult.isGroupConversation and ReactModule.createElement(SectionHeaderModule, {
 				LayoutOrder = 1,
-				marginTop = if UseIsAppChatVerticallyConstrainedModuleResult then Data1.ChatGroupHeader.marginTop else 20,
-				marginBottom = if UseIsAppChatVerticallyConstrainedModuleResult then Data1.ChatGroupHeader.marginBottom else nil,
+				marginTop = if UseIsAppChatVerticallyConstrainedModuleResult then config1.ChatGroupHeader.marginTop else 20,
+				marginBottom = if UseIsAppChatVerticallyConstrainedModuleResult then config1.ChatGroupHeader.marginBottom else nil,
 				Text = JoinResult.chatGroupText,
 				style = JoinResult.style
 			}),
@@ -180,14 +177,14 @@ function ChatDetailsPage(p1)
 				iconImage = Images["icons/actions/edit/edit"],
 				isDisabled = JoinResult.shouldHideGroupChatFunctionality or not UseIsChatUserMessagesEnabledModuleResult,
 				cellHeight = NewSize,
-				paddingBottom = if UseIsAppChatVerticallyConstrainedModuleResult then Data1.GroupNameEntryCell.paddingBottom else nil,
+				paddingBottom = if UseIsAppChatVerticallyConstrainedModuleResult then config1.GroupNameEntryCell.paddingBottom else nil,
 				onActivated = OnActivated,
 				style = JoinResult.style
 			}),
 			MembersHeader = ReactModule.createElement(SectionHeaderModule, {
 				LayoutOrder = 3,
-				marginTop = if UseIsAppChatVerticallyConstrainedModuleResult then Data1.MembersHeader.marginTop else 14,
-				marginBottom = if UseIsAppChatVerticallyConstrainedModuleResult then Data1.MembersHeader.marginBottom else 8,
+				marginTop = if UseIsAppChatVerticallyConstrainedModuleResult then config1.MembersHeader.marginTop else 14,
+				marginBottom = if UseIsAppChatVerticallyConstrainedModuleResult then config1.MembersHeader.marginBottom else 8,
 				Text = JoinResult.membersText,
 				style = JoinResult.style
 			}),

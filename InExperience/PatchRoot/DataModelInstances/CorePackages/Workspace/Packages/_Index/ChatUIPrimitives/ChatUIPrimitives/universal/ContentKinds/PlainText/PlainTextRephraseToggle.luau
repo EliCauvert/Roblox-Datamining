@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -25,13 +22,6 @@ return function(Frame)
 	})
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), Frame (copy)
-		return SignalsModule.createComputed(function(p1): boolean
-			-- upvalues: Frame (upval)
-			return Frame.getContent(p1).wasRewritten == true
-		end)
-	end, { Frame.getContent })))
-	local UseSignalStateResult1 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), Frame (copy)
 		return SignalsModule.createComputed(function(p1)
 			-- upvalues: Frame (upval)
 			local OriginalText = Frame.getContent(p1).originalText
@@ -46,7 +36,13 @@ return function(Frame)
 		end)
 	end, {})
 	
-	if UseSignalStateResult then
+	if SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), Frame (copy)
+		return SignalsModule.createComputed(function(p1): boolean
+			-- upvalues: Frame (upval)
+			return Frame.getContent(p1).wasRewritten == true
+		end)
+	end, { Frame.getContent }))) then
 		local HasSizeConstraint = Frame.sizeConstraint ~= nil
 		local ColGapXxsmallAutoXyPaddingSmallRadiusMedium: string = if HasSizeConstraint then "col gap-xxsmall auto-xy padding-small radius-medium" else "col gap-xxsmall size-full-0 auto-y padding-small radius-medium"
 		local AutoXyTextCaptionMediumTextWrapTextAlignXLeftContentMuted: string = if HasSizeConstraint then "auto-xy text-caption-medium text-wrap text-align-x-left content-muted" else "size-full-0 auto-y text-caption-medium text-wrap text-align-x-left content-muted"
@@ -84,11 +80,11 @@ return function(Frame)
 					Color3 = UseTokensResult.Color.Common.Scrim.Color3
 				}
 			}, {
-				Original = if UseSignalStateResult1 == nil then nil else ReactModule.createElement(FoundationModule.Text, {
+				Original = if UseSignalStateResult == nil then nil else ReactModule.createElement(FoundationModule.Text, {
 					RichText = true,
 					LayoutOrder = 1,
 					tag = AutoXyTextCaptionMediumTextWrapTextAlignXLeftContentMuted,
-					Text = `<s>{EscapeRichTextModule(UseSignalStateResult1)}</s>`,
+					Text = `<s>{EscapeRichTextModule(UseSignalStateResult)}</s>`,
 					sizeConstraint = Frame.sizeConstraint
 				}),
 				Explanation = ReactModule.createElement(FoundationModule.Text, {

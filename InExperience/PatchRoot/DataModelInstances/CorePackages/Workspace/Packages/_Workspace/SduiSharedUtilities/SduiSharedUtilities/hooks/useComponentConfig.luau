@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -13,14 +10,8 @@ return function(p1, p2)
 	-- upvalues: ReactModule (copy), GetSduiApiStoreModule (copy), FFlagSduiSignalStateNoStaleRead (copy), SduiCoreSystemModule (copy), SignalsReactModule (copy)
 	local UseResult = ReactModule.useCallback(function(p3)
 		-- upvalues: p2 (copy), p1 (copy), GetSduiApiStoreModule (upval)
-		local Text = if p2 then `{p1}_{p2}` else nil
-		
-		return GetSduiApiStoreModule().getRootConfig(p1, p3, Text)
+		return GetSduiApiStoreModule().getRootConfig(p1, p3, if p2 then `{p1}_{p2}` else nil)
 	end, { p1, p2 })
 	
-	if FFlagSduiSignalStateNoStaleRead then
-		return SduiCoreSystemModule.useCurrentSignalState(UseResult)
-	else
-		return SignalsReactModule.useSignalState(UseResult)
-	end
+	return if FFlagSduiSignalStateNoStaleRead then SduiCoreSystemModule.useCurrentSignalState(UseResult) else SignalsReactModule.useSignalState(UseResult)
 end

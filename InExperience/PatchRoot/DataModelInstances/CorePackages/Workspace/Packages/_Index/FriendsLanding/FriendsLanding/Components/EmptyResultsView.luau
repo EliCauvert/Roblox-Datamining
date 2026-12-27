@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local DependenciesModule = require(FriendsLanding.dependencies)
 local Roact = DependenciesModule.Roact
@@ -24,7 +21,7 @@ local MigrateEmptyResultsViewToFoundation = game:DefineFastFlag("MigrateEmptyRes
 local EmptyResultsView = Roact.PureComponent:extend("EmptyResultsView")
 EmptyResultsView.defaultProps = { layoutOrder = 0, pageLoadingTimeReport = nil }
 
-local function loadFoundationCloudAsset(p1)
+local function _(p1)
 	-- upvalues: PreloadAssetFunction (copy), Assets (copy)
 	PreloadAssetFunction(p1)
 	local Asset = Assets[p1]

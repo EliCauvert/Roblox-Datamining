@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
-local Parent = TrustedContacts.Parent
+﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local HttpService = game:GetService("HttpService")
-local HttpModule = require(Parent.Http)
+local HttpModule = require(TrustedContacts.Parent.Http)
 local MyHttpRequestModule = require(TrustedContacts.Networking.myHttpRequest)
 local _ = require(TrustedContacts.TrustedFriendActions.TFActionsEnum)
 local FFlagTFPassQRCodeSourceModule = require(TrustedContacts.Flags.FFlagTFPassQRCodeSource)
@@ -16,13 +12,13 @@ return function(ProfileId, p1)
 	local Joined = nil
 	
 	if FFlagTFPassQRCodeSourceModule then
-		local Data = {
+		local config = {
 			friendRequestToken = p1 and p1.friendRequestToken or nil,
 			isQrCodeFlow = if p1 and p1.sentFromQrCode then true else nil
 		}
 		
-		if next(Data) then
-			Json = HttpService:JSONEncode(Data)
+		if next(config) then
+			Json = HttpService:JSONEncode(config)
 		end
 	else
 		Joined = if p1 and p1.friendRequestToken and type(p1.friendRequestToken) == "table" then table.concat(p1.friendRequestToken, ",") else nil

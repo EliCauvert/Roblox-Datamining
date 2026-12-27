@@ -1,21 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local ChromeShared = script:FindFirstAncestor("ChromeShared")
+﻿local ChromeShared = script:FindFirstAncestor("ChromeShared")
 local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local UserInputService = game:GetService("UserInputService")
 local GamepadConnectorModule = require(ChromeShared.Parent.Parent.TopBar.Components.GamepadConnector)
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
-local UIBloxModule = require(CorePackages.Packages.UIBlox)
-local FoundationModule = require(CorePackages.Packages.Foundation)
-local ShortcutBar = UIBloxModule.App.Navigation.ShortcutBar
+local ShortcutBar = require(CorePackages.Packages.UIBlox).App.Navigation.ShortcutBar
 local _ = require(CorePackages.Workspace.Packages.Chrome)
 local ConstantsModule = require(ChromeShared.Unibar.Constants)
 local ViewportUtilModule = require(ChromeShared.Service.ViewportUtil)
 local UseObservableValueModule = require(ChromeShared.Hooks.useObservableValue)
-local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseTokensFunction = require(CorePackages.Packages.Foundation).Hooks.useTokens
 local UseDrawerAnimatingFunction = require(CorePackages.Workspace.Packages.Drawer).Hooks.useDrawerAnimating
 local ServiceModule = require(ChromeShared.Service)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
@@ -40,8 +35,8 @@ function ChromeShortcutBar(_)
 		if UseObservableValueModuleResult.X < UseRefResult.current then
 			local Index = 1
 			
-			for i, Value in UseStateResult do
-				if Value.displayPriority <= UseStateResult[Index].displayPriority then
+			for i, value in UseStateResult do
+				if value.displayPriority <= UseStateResult[Index].displayPriority then
 					Index = i
 				end
 			end
@@ -63,6 +58,8 @@ function ChromeShortcutBar(_)
 			if not FFlagGamepadIconSupportCheck or GamepadConnectorModule:getGamepadActive():get() then
 				UseStateResult2((ServiceModule:getCurrentShortcuts()))
 				UseStateResult2_1({})
+				
+				return
 			end
 		end
 		
@@ -76,14 +73,16 @@ function ChromeShortcutBar(_)
 			local GamepadActive = GamepadConnectorModule:getGamepadActive()
 			
 			if FFlagEnableConsoleExpControls then
-				local function shouldHideShortcutBar() --[[ Line: 84 | Recovered 1 call inlined by the compiler ]]
+				local function shouldHideShortcutBar()
 					-- upvalues: ShowTopBar (copy), GamepadActive (copy), ServiceModule (upval)
 					ServiceModule:setHideShortcutBar("TopBar", not ShowTopBar:get() or not GamepadActive:get())
 				end
 				
-				shouldHideShortcutBar()
+				ServiceModule:setHideShortcutBar("TopBar", not ShowTopBar:get() or not GamepadActive:get())
 				ShowTopBar:connect(shouldHideShortcutBar)
 				GamepadActive:connect(shouldHideShortcutBar)
+				
+				return
 			else
 				local function shouldShowShortcutBar()
 					-- upvalues: ShowTopBar (copy), GamepadActive (copy), UseBindingResult2 (upval)
@@ -107,15 +106,15 @@ function ChromeShortcutBar(_)
 	local UseStateResult3 = if #UseStateResult1 > 0 then UseStateResult1 else UseStateResult
 	local Items = {}
 	
-	for _, Value in UseStateResult3 do
-		if Value.label then
-			local Config = { icon = "", text = "" }
+	for _, value in UseStateResult3 do
+		if value.label then
+			local config = { icon = "", text = "" }
 			
-			if Value.icon then
-				Config.icon = Value.icon
+			if value.icon then
+				config.icon = value.icon
 			end
-			Config.text = Value.label
-			table.insert(Items, Config)
+			config.text = value.label
+			table.insert(Items, config)
 		end
 	end
 	return ReactRobloxModule.createPortal({

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 56.1ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local TextChatService = game:GetService("TextChatService")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -95,9 +92,9 @@ local FocusNavigationStoreModule = GetFocusNavigationStoreModule(false)
 local FIntPresetChatCooldownLuaMsRatio = ExpChatSharedModule.Flags.FIntPresetChatCooldownLuaMs / 1000
 
 local function setTransparency(p1, p2)
-	return p2:map(function(Alpha): number
+	return p2:map(function(p3): number
 		-- upvalues: p1 (copy)
-		return p1 + Alpha * (1 - p1)
+		return p1 + p3 * (1 - p1)
 	end)
 end
 
@@ -109,15 +106,14 @@ local Name1 = nil
 
 local function onChatInputBarFocusLost(Callback1, Keybinds, Callback)
 	-- upvalues: UserInputService (copy), GuiService (copy)
-	local List = { Enum.KeyCode.ButtonB }
-	local Keybinds1 = Keybinds or List
+	local list = { Enum.KeyCode.ButtonB }
+	local Keybinds1 = Keybinds or list
 	local Connection = nil
 	Connection = UserInputService.InputBegan:Connect(function(Input)
 		-- upvalues: Keybinds1 (copy), GuiService (upval), Callback (copy), Callback1 (copy), Connection (ref)
 		local KeyCode = if Input then Input.KeyCode else nil
-		
-		for _, Value in Keybinds1 do
-			if KeyCode == Value then
+		for _, value in Keybinds1 do
+			if KeyCode == value then
 				GuiService:SetMenuIsOpen(false, "ExperienceChat")
 				Callback()
 				
@@ -142,10 +138,10 @@ local function useEffectChatInputBarFocus(UseRefResult, UseRefResult1, UseRefRes
 	if FFlagConsoleChatUseChromeFocusUtils then
 		ReactModule.useEffect(function()
 			-- upvalues: SignalsModule (upval), FocusNavigationStoreModule (upval), UseRefResult1 (copy), UseRefResult (copy), UseRefResult2 (copy), GuiService (upval), Callback (copy), UserInputService (upval), FocusUtils (upval), Callback1 (copy)
-			local T = {}
+			local t = {}
 			local InputBeganConnection = nil
 			local Effect = SignalsModule.createEffect(function(p1)
-				-- upvalues: FocusNavigationStoreModule (upval), UseRefResult1 (upval), UseRefResult (upval), UseRefResult2 (upval), GuiService (upval), Callback (upval), InputBeganConnection (ref), UserInputService (upval), T (copy), FocusUtils (upval), Callback1 (upval)
+				-- upvalues: FocusNavigationStoreModule (upval), UseRefResult1 (upval), UseRefResult (upval), UseRefResult2 (upval), GuiService (upval), Callback (upval), InputBeganConnection (ref), UserInputService (upval), t (copy), FocusUtils (upval), Callback1 (upval)
 				local ChatInputBarFocused = FocusNavigationStoreModule.getChatInputBarFocused(p1)
 				local Current = (if UseRefResult1.current then UseRefResult1.current else UseRefResult.current) or UseRefResult2.current
 				
@@ -157,14 +153,16 @@ local function useEffectChatInputBarFocus(UseRefResult, UseRefResult1, UseRefRes
 					
 					if not InputBeganConnection then
 						InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
-							-- upvalues: T (upval), FocusUtils (upval), FocusNavigationStoreModule (upval)
-							if Input and T[Input.KeyCode] then
+							-- upvalues: t (upval), FocusUtils (upval), FocusNavigationStoreModule (upval)
+							if Input and t[Input.KeyCode] then
 								FocusUtils.FocusOnChrome(function()
 									-- upvalues: FocusNavigationStoreModule (upval)
 									FocusNavigationStoreModule.unfocusChatInputBar()
 								end, "chat")
 							end
 						end)
+						
+						return
 					end
 				elseif GuiService.MenuIsOpen then
 					GuiService:SetMenuIsOpen(false, "ExperienceChat")
@@ -237,7 +235,7 @@ return ReactModule.memo((LocalizationModule.connect(function(p1)
 	local TargetTextChannelDisplayName = nil
 	
 	if p1.targetTextChannel then
-		for i, Value in pairs({
+		for i, value in pairs({
 			RBXTeam = "CoreScripts.TextChat.TeamChat.PrefixText",
 			RBXWhisper = "CoreScripts.TextChat.WhisperChat.PrefixText.Outgoing"
 		}) do
@@ -247,12 +245,12 @@ return ReactModule.memo((LocalizationModule.connect(function(p1)
 					
 					if OtherDisplayNameInWhisperChannelModule then
 						TargetTextChannelDisplayName = {
-							Value,
+							value,
 							{ RBX_NAME = OtherDisplayNameInWhisperChannelModule }
 						}
 					end
 				else
-					TargetTextChannelDisplayName = Value
+					TargetTextChannelDisplayName = value
 				end
 			end
 		end
@@ -340,12 +338,12 @@ end)(function(Frame)
 	ReactModule.useEffect(function()
 		-- upvalues: Frame (copy), TextChatService (upval), NewResult2 (upval), AutocompleteTextModule (upval), InitializeCommandsModule (upval), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (upval), NewResult1 (upval), InitializeEmojisModule (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), NewResult3 (upval), InitializeGlobalCommandsModule (upval), InitialCommandsModule (upval)
 		if not Frame.autocompleteEnabled then return end
-		local Connections = {}
+		local List = {}
 		local DescendantAddedConnection = TextChatService.DescendantAdded:Connect(function(Descendant)
-			-- upvalues: NewResult2 (upval), AutocompleteTextModule (upval), InitializeCommandsModule (upval), Connections (copy)
+			-- upvalues: NewResult2 (upval), AutocompleteTextModule (upval), InitializeCommandsModule (upval), List (copy)
 			if Descendant:IsA("TextChatCommand") and string.sub(Descendant.PrimaryAlias, 1, 1) == "/" then
 				NewResult2 = AutocompleteTextModule.new(InitializeCommandsModule)
-				table.insert(Connections, (Descendant:GetPropertyChangedSignal("AutocompleteVisible"):Connect(function()
+				table.insert(List, (Descendant:GetPropertyChangedSignal("AutocompleteVisible"):Connect(function()
 					-- upvalues: NewResult2 (upval), AutocompleteTextModule (upval), InitializeCommandsModule (upval)
 					NewResult2 = AutocompleteTextModule.new(InitializeCommandsModule)
 				end)))
@@ -368,8 +366,8 @@ end)(function(Frame)
 			local InitialCommandsModuleResult = InitialCommandsModule()
 			
 			if InitialCommandsModuleResult then
-				for _, Value in InitialCommandsModuleResult do
-					table.insert(Connections, (Value:GetPropertyChangedSignal("AutocompleteVisible"):Connect(function()
+				for _, value in InitialCommandsModuleResult do
+					table.insert(List, (value:GetPropertyChangedSignal("AutocompleteVisible"):Connect(function()
 						-- upvalues: NewResult2 (upval), AutocompleteTextModule (upval), InitializeCommandsModule (upval)
 						NewResult2 = AutocompleteTextModule.new(InitializeCommandsModule)
 					end)))
@@ -377,16 +375,16 @@ end)(function(Frame)
 			end
 		end
 		return function()
-			-- upvalues: DescendantRemovingConnection (copy), DescendantAddedConnection (copy), Connections (copy)
+			-- upvalues: DescendantRemovingConnection (copy), DescendantAddedConnection (copy), List (copy)
 			if DescendantRemovingConnection then
 				DescendantRemovingConnection:Disconnect()
 			end
 			DescendantAddedConnection:Disconnect()
 			
-			for _, Connection in ipairs(Connections) do
+			for _, Connection in ipairs(List) do
 				Connection:Disconnect()
 			end
-			table.clear(Connections)
+			table.clear(List)
 		end
 	end, {})
 	local UseResult = ReactModule.useCallback(function()
@@ -431,6 +429,8 @@ end)(function(Frame)
 			end
 			if Frame.targetTextChannel and Frame.targetTextChannelDisplayName ~= "" then
 				UseRefResult10.current = true
+				
+				return
 			end
 		else
 			NewResult:debug("onSendActivated could not send message because textBoxRef.current was nil")
@@ -502,6 +502,8 @@ end)(function(Frame)
 				component = if FFlagExpChatPresetChatAutocompleteAnalyticsEnabledModule then ConstantsModule.Analytics.Components.AutocompleteDropdown else ConstantsModule.Analytics.Components.PresetAutocomplete,
 				preset_id = PresetIdForValue
 			}, if FFlagExpChatPresetChatAutocompleteAnalyticsEnabledModule then ConstantsModule.Analytics.ExtendedStandardizedFields else ExpChatSharedModule.Analytics.DefaultStandardizedFields)
+			
+			return
 		else
 			PresetChatStoreModule.setPresetCooldownEndsAt(nil)
 			NewResult:warning("Could not send preset {} from autocomplete: {}", PresetIdForValue, SendPresetModuleResult)
@@ -526,11 +528,7 @@ end)(function(Frame)
 		if Current then
 			local Text: string = Current.Text
 			local Segment = string.sub(Text, 1, UseStateResult1 - 1)
-			local Segment1 = string.sub(Text, UseStateResult1, #Text)
-			
-			if FFlagExpChatPresetChatAutocompleteEnabledModule and Result1 ~= nil then
-				Segment1 = ""
-			end
+			local Segment1: string = if FFlagExpChatPresetChatAutocompleteEnabledModule and Result1 ~= nil then "" else string.sub(Text, UseStateResult1, #Text)
 			local Replaced = ""
 			
 			if Frame.autocompleteDropdownReducer.autocompleteType == "emojis" then
@@ -561,6 +559,8 @@ end)(function(Frame)
 			
 			if FFlagExpChatPresetChatAutocompleteEnabledModule and Result1 ~= nil then
 				sendSelectedPreset(Result1)
+				
+				return
 			end
 		else
 			NewResult:error("Could not find textBox")
@@ -679,13 +679,15 @@ end)(function(Frame)
 		UseRefResult8.current = Frame.userInputService.InputEnded:connect(function(Input, _)
 			-- upvalues: UseRefResult4 (upval), UseRefResult3 (upval), Frame (upval), UseRefResult10 (upval), NoIsChannelBarVisible (copy), FFlagExpChatFixBackspaceNilTargetChannel (upval), NewResult (upval), UseStateResult (upval)
 			if if UseRefResult4.current then UseRefResult4.current and (UseRefResult4.current:IsFocused() and (Input and Input.KeyCode == Enum.KeyCode.Backspace)) else UseRefResult3.current and (UseRefResult3.current:IsFocused() and (Input and Input.KeyCode == Enum.KeyCode.Backspace)) then
-				local Enabled = (Frame.targetTextChannelDisplayName or "") ~= ""
+				local v1 = (Frame.targetTextChannelDisplayName or "") ~= ""
 				
-				if UseRefResult10.current and NoIsChannelBarVisible and (not FFlagExpChatFixBackspaceNilTargetChannel or Enabled) then
+				if UseRefResult10.current and NoIsChannelBarVisible and (not FFlagExpChatFixBackspaceNilTargetChannel or v1) then
 					Frame.resetTargetChannel(if FFlagExpChatFixBackspaceNilTargetChannel then Frame.isGlobalChatTabActive else nil)
 					NewResult:debug("ChatInputBar ChatInputBarResetTargetChannel()")
 					UseRefResult10.current = false
-				elseif UseStateResult == "" and (if FFlagExpChatFixBackspaceNilTargetChannel then Enabled else Frame.targetTextChannelDisplayName ~= "") then
+					
+					return
+				elseif UseStateResult == "" and (if FFlagExpChatFixBackspaceNilTargetChannel then v1 else Frame.targetTextChannelDisplayName ~= "") then
 					UseRefResult10.current = true
 				end
 			end
@@ -738,7 +740,7 @@ end)(function(Frame)
 		UseRefResult4.current
 	})
 	
-	local function v153(IsFocusedWrite) --[[ Line: 977 | Recovered 2 calls inlined by the compiler ]]
+	local function _(IsFocusedWrite)
 		-- upvalues: TextChatService (upval)
 		local ChatInputBarConfiguration = TextChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
 		
@@ -748,10 +750,14 @@ end)(function(Frame)
 	end
 	
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2_3 (copy), Frame (copy), TextChatService (upval), ExpChatMainInputBarClickAnalytics (upval), UseRefResult1 (copy), ExpChatSharedModule (upval), ConstantsModule (upval), v153 (copy)
+		-- upvalues: UseStateResult2_3 (copy), Frame (copy), TextChatService (upval), ExpChatMainInputBarClickAnalytics (upval), UseRefResult1 (copy), ExpChatSharedModule (upval), ConstantsModule (upval)
 		UseStateResult2_3(true)
 		Frame.onFocus()
-		v153(true)
+		local ChatInputBarConfiguration = TextChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
+		
+		if ChatInputBarConfiguration then
+			ChatInputBarConfiguration.IsFocusedWrite = true
+		end
 		if ExpChatMainInputBarClickAnalytics and UseRefResult1 then
 			if UseRefResult1.current then
 				UseRefResult1.current = false
@@ -765,7 +771,7 @@ end)(function(Frame)
 		end
 	end, { Frame.onFocus })
 	local UseResult4 = ReactModule.useCallback(function(_, p2, Input)
-		-- upvalues: NewResult (upval), UseRefResult6 (copy), Frame (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (upval), UseResult2 (copy), UseResult (copy), UseRefResult2 (copy), UseRefResult4 (copy), UseRefResult3 (copy), UseStateResult1 (ref), ExpChatMainInputBarClickAnalytics (upval), UseRefResult1 (copy), ExpChatDoNotSetCursorPosition (upval), FFlagExpChatReleaseFocusClosesAutocompleteModule (upval), UseStateResult2_3 (copy), TextChatService (upval), UseRefResult11 (copy), Players (upval), v153 (copy)
+		-- upvalues: NewResult (upval), UseRefResult6 (copy), Frame (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (upval), UseResult2 (copy), UseResult (copy), UseRefResult2 (copy), UseRefResult4 (copy), UseRefResult3 (copy), UseStateResult1 (ref), ExpChatMainInputBarClickAnalytics (upval), UseRefResult1 (copy), ExpChatDoNotSetCursorPosition (upval), FFlagExpChatReleaseFocusClosesAutocompleteModule (upval), UseStateResult2_3 (copy), TextChatService (upval), UseRefResult11 (copy), Players (upval)
 		NewResult:debug("Focus lost with enter: {}", (tostring(p2)))
 		local Current = UseRefResult6.current
 		
@@ -829,7 +835,11 @@ end)(function(Frame)
 			end
 		end
 		Frame.onUnfocus()
-		v153(false)
+		local ChatInputBarConfiguration = TextChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
+		
+		if ChatInputBarConfiguration then
+			ChatInputBarConfiguration.IsFocusedWrite = false
+		end
 		if UseRefResult11.current then
 			local LocalPlayer = Players.LocalPlayer
 			
@@ -905,6 +915,8 @@ end)(function(Frame)
 			Frame.autocompleteDropdownActivated(true)
 			Frame.autocompleteDropdownResultsChanged(MatchingPresets, if FFlagExpChatAutocompleteDropdownRedesignModule then Segment else nil)
 			Frame.autocompleteDropdownSelectionChanged(0)
+			
+			return
 		elseif Frame.autocompleteDropdownReducer.autocompleteType == "presets" then
 			Frame.autocompleteDropdownDeactivated()
 		end
@@ -930,14 +942,14 @@ end)(function(Frame)
 					return
 				end
 			end
+			return
 		elseif (Frame.autocompleteDropdownReducer.activated or #Frame.autocompleteDropdownReducer.results > 0) and Frame.autocompleteDropdownReducer.autocompleteType == "emojis" then
 			Frame.autocompleteDropdownActivated(true)
 			local FoundAt1: number? = string.find(string.sub(Text, 1, TextBox.CursorPosition - 1), ":[^:]*$")
 			
 			if Segment ~= "" and Segment ~= ":" and Segment ~= " " and FoundAt1 then
 				local Lowered: string = string.sub(Text, FoundAt1 + 1, TextBox.CursorPosition - 1):lower()
-				local Results = if Lowered and string.len(Lowered) > 1 then NewResult1:getResults(Lowered, SortEmojiResultsCallbackModule) else {}
-				Frame.autocompleteDropdownResultsChanged(Results, if FFlagExpChatAutocompleteDropdownRedesignModule then Lowered else nil)
+				Frame.autocompleteDropdownResultsChanged(if Lowered and string.len(Lowered) > 1 then NewResult1:getResults(Lowered, SortEmojiResultsCallbackModule) else {}, if FFlagExpChatAutocompleteDropdownRedesignModule then Lowered else nil)
 				
 				return
 			end
@@ -991,12 +1003,17 @@ end)(function(Frame)
 					Frame.autocompleteDropdownActivated(false)
 					Frame.autocompleteDropdownResultsChanged({})
 				end
+				return
 			elseif Segment == " " then
 				Frame.autocompleteDropdownActivated(false)
 				Frame.autocompleteDropdownResultsChanged({})
+				
+				return
 			else
 				Frame.autocompleteDropdownDeactivated()
 				UseStateResult2_2(0)
+				
+				return
 			end
 		else
 			local FoundAt: number? = string.find(Text, ":[^:]*$")
@@ -1006,6 +1023,8 @@ end)(function(Frame)
 				Frame.autocompleteDropdownActivated(true)
 				Frame.autocompleteDropdownResultsChanged({})
 				UseStateResult2_2(FoundAt)
+				
+				return
 			elseif FFlagExpChatPresetChatAutocompleteEnabledModule then
 				handlePresetAutocomplete(Text, TextBox.CursorPosition)
 			end
@@ -1078,8 +1097,12 @@ end)(function(Frame)
 					-- upvalues: NewResult (upval)
 					NewResult:trace("Could not send autoCastCommand. Error: {}", Err)
 				end)
+				
+				return
 			elseif string.sub(Text, 1, 1) ~= "/" then
 				UseRefResult.current = ""
+				
+				return
 			end
 		elseif Frame.localPlayer then
 			local UserId = Frame.localPlayer.UserId
@@ -1141,6 +1164,8 @@ end)(function(Frame)
 		
 		if PresetChatStoreModule.getIsEnabled(false) and PresetChatStoreModule.getAccessLevel(false) == ConstantsModule.AccessLevel.Enabled then
 			IXPServiceWrapper:LogFlagLinkedUserLayerExposure(ExpChatPresetAutocompleteIxpLayer)
+			
+			return
 		end
 	end, {
 		UseStateResult4,
@@ -1155,6 +1180,8 @@ end)(function(Frame)
 		
 		if PresetChatStoreModule.getIsEnabled(false) and PresetChatStoreModule.getAccessLevel(false) == ConstantsModule.AccessLevel.Enabled then
 			ExpChatPresetChatAutocompleteExperimentation.logExposure()
+			
+			return
 		end
 	end, {
 		UseStateResult4,
@@ -1165,13 +1192,13 @@ end)(function(Frame)
 	local BackgroundTransparency1 = UseInterpolatedClientSettingsModule(ChatWindowSettings).BackgroundTransparency
 	local IsSpatialUIEnabled = Frame.isSpatialUIEnabled
 	local CreateElementFunction2 = ReactModule.createElement
-	local Str = "Frame"
-	local Map = {
+	local v1 = "Frame"
+	local config = {
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundColor3 = UseInterpolatedClientSettingsModule(ChatWindowSettings).BackgroundColor3,
-		BackgroundTransparency = if FFlagExpChatNewInputBarModule then 1 else Frame.transparencyValue:map(function(Alpha): number
+		BackgroundTransparency = if FFlagExpChatNewInputBarModule then 1 else Frame.transparencyValue:map(function(p3): number
 			-- upvalues: BackgroundTransparency1 (copy)
-			return BackgroundTransparency1 + Alpha * (1 - BackgroundTransparency1)
+			return BackgroundTransparency1 + p3 * (1 - BackgroundTransparency1)
 		end),
 		BorderSizePixel = 0,
 		LayoutOrder = Frame.LayoutOrder,
@@ -1197,7 +1224,7 @@ end)(function(Frame)
 			end
 		end)
 	}
-	local Data = {
+	local config1 = {
 		AutocompleteDropdown = GetEnableChatInputBarConfigurationAutocompleteEnabledModule() and Frame.autocompleteEnabled and ReactModule.createElement(AutocompleteDropdownModule, {
 			chatInputBarSettings = ChatInputBarSettings,
 			chatWindowSettings = ChatWindowSettings,
@@ -1216,7 +1243,7 @@ end)(function(Frame)
 			textBoxRef = if ChatInputBarSettings.TextBox then UseRefResult4 else UseRefResult3
 		}) or nil,
 		UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-			MaxSize = Vector2.new(ConfigModule.ChatWindowMaxWidth, math.huge)
+			MaxSize = Vector2.new(ConfigModule.ChatWindowMaxWidth, 1e999)
 		}),
 		UIPadding = ReactModule.createElement("UIPadding", {
 			PaddingLeft = if FFlagExpChatNewInputBarModule then nil else UDim.new(0, 8),
@@ -1340,49 +1367,49 @@ end)(function(Frame)
 		})
 	else
 		local CreateElementFunction3 = ReactModule.createElement
-		local Str1 = "Frame"
-		local Properties = {
+		local v2 = "Frame"
+		local config2 = {
 			AutomaticSize = Enum.AutomaticSize.XY,
 			BackgroundColor3 = ChatInputBarSettings.BackgroundColor3,
-			BackgroundTransparency = if FFlagExpChatNewInputBarModule then 1 else Frame.transparencyValue:map(function(Alpha): number
+			BackgroundTransparency = if FFlagExpChatNewInputBarModule then 1 else Frame.transparencyValue:map(function(p3): number
 				-- upvalues: BackgroundTransparency (copy)
-				return BackgroundTransparency + Alpha * (1 - BackgroundTransparency)
+				return BackgroundTransparency + p3 * (1 - BackgroundTransparency)
 			end),
 			Size = UDim2.new(1, 0, 0, 0)
 		}
 		local ChatInputBarBorderTransparency = ConfigModule.ChatInputBarBorderTransparency
-		local Data1 = {
+		local config3 = {
 			Border = ReactModule.createElement("UIStroke", {
 				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 				Color = ConfigModule.ChatInputBarBorderColor3,
-				Transparency = Frame.transparencyValue:map(function(Alpha): number
+				Transparency = Frame.transparencyValue:map(function(p3): number
 					-- upvalues: ChatInputBarBorderTransparency (copy)
-					return ChatInputBarBorderTransparency + Alpha * (1 - ChatInputBarBorderTransparency)
+					return ChatInputBarBorderTransparency + p3 * (1 - ChatInputBarBorderTransparency)
 				end)
 			}),
 			Corner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 3) })
 		}
 		local CreateElementFunction4 = ReactModule.createElement
-		local Str2 = "Frame"
-		local Properties1 = {
+		local v3 = "Frame"
+		local config4 = {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Size = UDim2.fromScale(1, 0)
 		}
-		local T = {}
+		local t = {}
 		local CreateElementFunction1 = ReactModule.createElement
-		local Str3 = "Frame"
-		local Properties2 = {
+		local v4 = "Frame"
+		local config5 = {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Size = UDim2.new(1, -Frame.sendButtonContainerWidth, 0, 0)
 		}
-		local B = 0
-		local Data2 = {
+		local v5 = 0
+		local config6 = {
 			TargetChannelChip = ReactModule.createElement(ChannelChipModule, {
-				transparency = Frame.transparencyValue:map(function(Alpha): number
-					-- upvalues: B (copy)
-					return B + Alpha * (1 - B)
+				transparency = Frame.transparencyValue:map(function(p3): number
+					-- upvalues: v5 (copy)
+					return v5 + p3 * (1 - v5)
 				end),
 				onAbsoluteSizeChanged = UseResult7,
 				onChannelChipActivated = if FFlagExpChatFixBackspaceNilTargetChannel then function()
@@ -1397,7 +1424,7 @@ end)(function(Frame)
 		local NoUseSignalStateResult1 = not UseSignalStateResult1
 		
 		if NoUseSignalStateResult1 then
-			local C: number = if NoUseStateResult4 then 0.5 else 0
+			local v6: number = if NoUseStateResult4 then 0.5 else 0
 			NoUseSignalStateResult1 = ReactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
 				Selectable = true,
@@ -1407,14 +1434,14 @@ end)(function(Frame)
 				Font = ConfigModule.ChatInputBarFont,
 				Text = Frame.disabledChatPlaceholderText,
 				Position = UDim2.fromScale(1, 0),
-				Size = UseBindingResult:map(function(A: number): UDim2
-					return UDim2.new(1, -(A + 8), 0, 0)
+				Size = UseBindingResult:map(function(p3: number): UDim2
+					return UDim2.new(1, -(p3 + 8), 0, 0)
 				end),
 				TextColor3 = NoUseStateResult4 and ChatInputBarSettings.PlaceholderColor3 or ChatInputBarSettings.TextColor3,
 				TextSize = if IsSpatialUIEnabled then ChatInputBarSettings.SpatialPanelTextSize else ChatInputBarSettings.TextSize,
-				TextTransparency = Frame.transparencyValue:map(function(Alpha): number
-					-- upvalues: C (copy)
-					return C + Alpha * (1 - C)
+				TextTransparency = Frame.transparencyValue:map(function(p3): number
+					-- upvalues: v6 (copy)
+					return v6 + p3 * (1 - v6)
 				end),
 				SelectionImageObject = UseCursorResult,
 				TextXAlignment = Enum.TextXAlignment.Left,
@@ -1422,26 +1449,26 @@ end)(function(Frame)
 				ref = UseRefResult5
 			})
 		end
-		Data2.DisabledPlaceholderLabel = NoUseSignalStateResult1
+		config6.DisabledPlaceholderLabel = NoUseSignalStateResult1
 		local Element1 = UseSignalStateResult1
 		
 		if Element1 then
 			local CreateElementFunction = ReactModule.createElement
-			local Str4 = "Frame"
-			local Properties3 = {
+			local v7 = "Frame"
+			local config7 = {
 				BackgroundTransparency = 1,
 				AnchorPoint = Vector2.new(1, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Position = UDim2.fromScale(1, 0),
-				Size = UseBindingResult:map(function(A: number): UDim2
-					return UDim2.new(1, -(A + 8), 0, 0)
+				Size = UseBindingResult:map(function(p3: number): UDim2
+					return UDim2.new(1, -(p3 + 8), 0, 0)
 				end)
 			}
-			local T1 = {}
+			local t1 = {}
 			local TextBox = UseSignalStateResult1
 			
 			if TextBox then
-				local A: number = if NoUseStateResult4 then 0.5 else 0
+				local v8: number = if NoUseStateResult4 then 0.5 else 0
 				local TextStrokeTransparency = ChatInputBarSettings.TextStrokeTransparency
 				TextBox = ReactModule.createElement("TextBox", {
 					AnchorPoint = Vector2.new(0, 0),
@@ -1457,13 +1484,13 @@ end)(function(Frame)
 					PlaceholderColor3 = ChatInputBarSettings.PlaceholderColor3,
 					TextColor3 = ChatInputBarSettings.TextColor3,
 					TextSize = if IsSpatialUIEnabled then ChatInputBarSettings.SpatialPanelTextSize else ChatInputBarSettings.TextSize,
-					TextTransparency = Frame.transparencyValue:map(function(Alpha): number
-						-- upvalues: A (copy)
-						return A + Alpha * (1 - A)
+					TextTransparency = Frame.transparencyValue:map(function(p3): number
+						-- upvalues: v8 (copy)
+						return v8 + p3 * (1 - v8)
 					end),
-					TextStrokeTransparency = Frame.transparencyValue:map(function(Alpha): number
+					TextStrokeTransparency = Frame.transparencyValue:map(function(p3): number
 						-- upvalues: TextStrokeTransparency (copy)
-						return TextStrokeTransparency + Alpha * (1 - TextStrokeTransparency)
+						return TextStrokeTransparency + p3 * (1 - TextStrokeTransparency)
 					end),
 					TextStrokeColor3 = ChatInputBarSettings.TextStrokeColor3,
 					TextTruncate = if FFlagExpChatChannelChipMaxWidthModule and NoUseStateResult4 then Enum.TextTruncate.AtEnd else nil,
@@ -1478,19 +1505,19 @@ end)(function(Frame)
 					ref = if ChatInputBarSettings.TextBox then UseRefResult4 else UseRefResult3
 				})
 			end
-			T1.TextBox = TextBox
-			Element1 = CreateElementFunction(Str4, Properties3, T1)
+			t1.TextBox = TextBox
+			Element1 = CreateElementFunction(v7, config7, t1)
 		end
-		Data2.TextBoxContainer = Element1
-		Data2.UIPadding = ReactModule.createElement("UIPadding", {
+		config6.TextBoxContainer = Element1
+		config6.UIPadding = ReactModule.createElement("UIPadding", {
 			PaddingBottom = UDim.new(0, 10),
 			PaddingLeft = UDim.new(0, 10),
 			PaddingRight = UDim.new(0, 10),
 			PaddingTop = UDim.new(0, 10)
 		})
-		T.TextContainer = CreateElementFunction1(Str3, Properties2, Data2)
-		local D: number = if IsUseStateResultMatch then 0.5 else 0
-		T.SendButton = ReactModule.createElement("TextButton", {
+		t.TextContainer = CreateElementFunction1(v4, config5, config6)
+		local v9: number = if IsUseStateResultMatch then 0.5 else 0
+		t.SendButton = ReactModule.createElement("TextButton", {
 			AnchorPoint = Vector2.new(1, 0),
 			BackgroundTransparency = 1,
 			LayoutOrder = 2,
@@ -1508,18 +1535,18 @@ end)(function(Frame)
 				BackgroundTransparency = 1,
 				ZIndex = 2,
 				ImageColor3 = IsUseStateResultMatch and ChatInputBarSettings.PlaceholderColor3 or ChatInputBarSettings.TextColor3,
-				ImageTransparency = Frame.transparencyValue:map(function(Alpha): number
-					-- upvalues: D (copy)
-					return D + Alpha * (1 - D)
+				ImageTransparency = Frame.transparencyValue:map(function(p3): number
+					-- upvalues: v9 (copy)
+					return v9 + p3 * (1 - v9)
 				end),
 				Image = Images["icons/actions/send"],
 				Size = UDim2.new(0, 30, 0, 30)
 			})
 		})
-		Data1.Container = CreateElementFunction4(Str2, Properties1, T)
-		Element = CreateElementFunction3(Str1, Properties, Data1)
+		config3.Container = CreateElementFunction4(v3, config4, t)
+		Element = CreateElementFunction3(v2, config2, config3)
 	end
-	Data.Background = Element
+	config1.Background = Element
 	
-	return CreateElementFunction2(Str, Map, Data)
+	return CreateElementFunction2(v1, config, config1)
 end)))

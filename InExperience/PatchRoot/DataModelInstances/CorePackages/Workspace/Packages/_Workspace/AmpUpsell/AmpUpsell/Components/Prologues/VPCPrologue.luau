@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -14,7 +11,7 @@ local VpcPrologueStrings = require(AmpUpsell.Common.LocalizationStrings).vpcProl
 local _ = require(AmpUpsell.Common.Types)
 local GetFFlagEnableReusableVPCPrologueModule = require(AmpUpsell.Flags.GetFFlagEnableReusableVPCPrologue)
 
-local function getBodyLocalizationKey(p1)
+local function _(p1)
 	-- upvalues: VpcPrologueStrings (copy)
 	if p1 then
 		if p1.enablePurchases == true then

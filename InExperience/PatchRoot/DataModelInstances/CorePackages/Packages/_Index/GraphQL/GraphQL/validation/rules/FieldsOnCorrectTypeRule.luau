@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Jsutils = Parent.jsutils
 local Array = require(Parent.Parent.LuauPolyfill).Array
 local DidYouMeanFunction = require(Jsutils.didYouMean).didYouMean
@@ -14,7 +11,7 @@ local IsInterfaceTypeFunction = DefinitionModule.isInterfaceType
 local IsAbstractTypeFunction = DefinitionModule.isAbstractType
 local Callback1 = nil
 local Callback = nil
-local Module = {
+local FieldsOnCorrectTypeRuleModule = {
 	FieldsOnCorrectTypeRule = function(p1)
 		-- upvalues: DidYouMeanFunction (copy), Callback (ref), Callback1 (ref), GraphQLError (copy)
 		return {
@@ -41,40 +38,32 @@ Callback = function(Schema, ParentType, p1)
 	if not IsAbstractTypeFunction(ParentType) then
 		return {}
 	end
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
-	for _, PossibleType in ipairs(Schema:getPossibleTypes(ParentType)) do
-		if PossibleType:getFields():get(p1) then
-			T[PossibleType] = true
-			T1[PossibleType.name] = 1
+	for _, possibleType in ipairs(Schema:getPossibleTypes(ParentType)) do
+		if possibleType:getFields():get(p1) then
+			t[possibleType] = true
+			t1[possibleType.name] = 1
 			
-			for _, Interface in ipairs(PossibleType:getInterfaces()) do
-				if Interface:getFields():get(p1) then
-					T[Interface] = true
-					T1[Interface.name] = (T1[Interface.name] or 0) + 1
+			for _, interface in ipairs(possibleType:getInterfaces()) do
+				if interface:getFields():get(p1) then
+					t[interface] = true
+					t1[interface.name] = (t1[interface.name] or 0) + 1
 				end
 			end
 		end
 	end
 	local List = {}
 	
-	for i, _ in pairs(T) do
+	for i, _ in pairs(t) do
 		table.insert(List, i)
 	end
 	Array.sort(List, function(p2, p3)
-		-- upvalues: T1 (copy), IsInterfaceTypeFunction (upval), Schema (copy), NaturalCompareFunction (upval)
-		local EntryDelta = T1[p3.name] - T1[p2.name]
+		-- upvalues: t1 (copy), IsInterfaceTypeFunction (upval), Schema (copy), NaturalCompareFunction (upval)
+		local EntryDelta = t1[p3.name] - t1[p2.name]
 		
-		if EntryDelta ~= 0 then
-			return EntryDelta
-		elseif IsInterfaceTypeFunction(p2) and Schema:isSubType(p2, p3) then
-			return -1
-		elseif IsInterfaceTypeFunction(p3) and Schema:isSubType(p3, p2) then
-			return 1
-		else
-			return NaturalCompareFunction(p2.name, p3.name)
-		end
+		return if EntryDelta == 0 then if IsInterfaceTypeFunction(p2) and Schema:isSubType(p2, p3) then -1 elseif IsInterfaceTypeFunction(p3) and Schema:isSubType(p3, p2) then 1 else NaturalCompareFunction(p2.name, p3.name) else EntryDelta
 	end)
 	
 	return Array.map(List, function(p2)
@@ -84,11 +73,7 @@ end
 
 Callback1 = function(ParentType, p2)
 	-- upvalues: IsObjectTypeFunction (copy), IsInterfaceTypeFunction (copy), SuggestionListFunction (copy)
-	if IsObjectTypeFunction(ParentType) or IsInterfaceTypeFunction(ParentType) then
-		return SuggestionListFunction(p2, (ParentType:getFields():keys()))
-	else
-		return {}
-	end
+	return if IsObjectTypeFunction(ParentType) or IsInterfaceTypeFunction(ParentType) then SuggestionListFunction(p2, (ParentType:getFields():keys())) else {}
 end
 
-return Module
+return FieldsOnCorrectTypeRuleModule

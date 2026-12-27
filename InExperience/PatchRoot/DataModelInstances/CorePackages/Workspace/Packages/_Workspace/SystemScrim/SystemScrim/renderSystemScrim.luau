@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local SystemScrim = script:FindFirstAncestor("SystemScrim")
 local Parent = SystemScrim.Parent
 local ReactModule = require(Parent.React)
@@ -21,9 +18,8 @@ return function()
 	SystemScrim.ScreenInsets = Enum.ScreenInsets.None
 	SystemScrim.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
 	SystemScrim.Parent = CoreGui
-	local Element = ReactModule.createElement(SystemScrimModule, { store = SystemScrimSignalStoreModuleResult })
 	local Root = ReactRobloxModule.createRoot(SystemScrim)
-	Root:render(Element)
+	Root:render((ReactModule.createElement(SystemScrimModule, { store = SystemScrimSignalStoreModuleResult })))
 	
 	return { root = Root, store = SystemScrimSignalStoreModuleResult }
 end

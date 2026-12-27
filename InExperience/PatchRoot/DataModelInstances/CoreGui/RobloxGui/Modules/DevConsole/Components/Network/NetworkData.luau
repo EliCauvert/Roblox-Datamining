@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local LogService = game:GetService("LogService")
+﻿local LogService = game:GetService("LogService")
 local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
 local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local ChartHeaderNames = require(script.Parent.Parent.Parent.Constants).NetworkFormatting.ChartHeaderNames
 local Number: number? = tonumber(settings():GetFVariable("NewDevConsoleMaxHttpCount"))
-local Methods = {
+local config = {
 	[ChartHeaderNames[1]] = function(p1, p2): boolean
 		return p1.Num < p2.Num
 	end,
@@ -27,7 +24,7 @@ local Methods = {
 	end
 }
 
-local function newHttpEntry(Num, Method, Status, Time, RequestType, Url, Response)
+local function _(Num, Method, Status, Time, RequestType, Url, Response)
 	return {
 		Num = Num,
 		Method = Method,
@@ -39,27 +36,27 @@ local function newHttpEntry(Num, Method, Status, Time, RequestType, Url, Respons
 	}
 end
 
-local Module = {}
-Module.__index = Module
+local NetworkDataModule = {}
+NetworkDataModule.__index = NetworkDataModule
 
-function Module.new(_isClient)
-	-- upvalues: Module (copy), LogService (copy), SignalModule (copy), CircularBufferModule (copy), Number (copy), ChartHeaderNames (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T._isRunning = false
-	T._isClient = _isClient
-	T._httpResultSignal = _isClient and LogService.HttpResultOut or LogService.ServerHttpResultOut
-	T._httpEntryAdded = SignalModule.new()
-	T._httpSummaryTable = {}
-	T._httpSummaryCount = 0
-	T._httpEntryBuffer = CircularBufferModule.new(Number)
-	T._httpLifeTimeEntryCount = 0
-	T._sortType = ChartHeaderNames[1]
+function NetworkDataModule.new(_isClient)
+	-- upvalues: NetworkDataModule (copy), LogService (copy), SignalModule (copy), CircularBufferModule (copy), Number (copy), ChartHeaderNames (copy)
+	local t = {}
+	setmetatable(t, NetworkDataModule)
+	t._isRunning = false
+	t._isClient = _isClient
+	t._httpResultSignal = _isClient and LogService.HttpResultOut or LogService.ServerHttpResultOut
+	t._httpEntryAdded = SignalModule.new()
+	t._httpSummaryTable = {}
+	t._httpSummaryCount = 0
+	t._httpEntryBuffer = CircularBufferModule.new(Number)
+	t._httpLifeTimeEntryCount = 0
+	t._sortType = ChartHeaderNames[1]
 	
-	return T
+	return t
 end
 
-function Module:addHttpEntry(HttpEntry)
+function NetworkDataModule:addHttpEntry(HttpEntry)
 	self._httpLifeTimeEntryCount += 1
 	self._httpEntryBuffer:push_back({
 		Num = self._httpLifeTimeEntryCount,
@@ -100,25 +97,29 @@ function Module:addHttpEntry(HttpEntry)
 		
 		if HttpEntry.Status >= 400 then
 			self._httpSummaryTable[HttpEntry.RequestType].FailedCount = 1
+			
+			return
 		end
 	end
 end
 
-function Module:setSortType(_sortType)
-	-- upvalues: Methods (copy)
-	if Methods[_sortType] then
+function NetworkDataModule:setSortType(_sortType)
+	-- upvalues: config (copy)
+	if config[_sortType] then
 		self._sortType = _sortType
 		self._httpEntryAdded:Fire(self._httpSummaryTable, self._httpSummaryCount, self:getSortedEntries())
+		
+		return
 	else
 		error(string.format("attempted to pass invalid sortType: %s", (tostring(_sortType))), 2)
 	end
 end
 
-function Module:getSortType()
+function NetworkDataModule:getSortType()
 	return self._sortType
 end
 
-function Module:resetHttpEntryList()
+function NetworkDataModule:resetHttpEntryList()
 	-- upvalues: LogService (copy)
 	self._httpSummaryTable = {}
 	self._httpEntryBuffer:reset()
@@ -128,34 +129,34 @@ function Module:resetHttpEntryList()
 		local HttpResultHistory = LogService:GetHttpResultHistory()
 		
 		if HttpResultHistory then
-			for _, Value in pairs(HttpResultHistory) do
-				self:addHttpEntry(Value)
+			for _, value in pairs(HttpResultHistory) do
+				self:addHttpEntry(value)
 			end
 		end
 	end
 end
 
-function Module:Signal()
+function NetworkDataModule:Signal()
 	return self._httpEntryAdded
 end
 
-function Module:getSortedEntries()
-	-- upvalues: Methods (copy)
+function NetworkDataModule:getSortedEntries()
+	-- upvalues: config (copy)
 	local IteratorResult = self._httpEntryBuffer:iterator()
 	local Key = IteratorResult:next()
 	local Keys = {}
-	local Index = 1
+	local Count = 1
 	while Key do
-		Keys[Index] = Key
-		Index += 1
+		Keys[Count] = Key
+		Count += 1
 		Key = IteratorResult:next()
 	end
-	table.sort(Keys, Methods[self._sortType])
+	table.sort(Keys, config[self._sortType])
 	
 	return Keys
 end
 
-function Module:getCurrentData()
+function NetworkDataModule:getCurrentData()
 	return {
 		summaryTable = self._httpSummaryTable,
 		summaryCount = self._httpSummaryCount,
@@ -163,11 +164,11 @@ function Module:getCurrentData()
 	}
 end
 
-function Module:isRunning()
+function NetworkDataModule:isRunning()
 	return self._isRunning
 end
 
-function Module:start()
+function NetworkDataModule:start()
 	-- upvalues: LogService (copy)
 	if not self._httpResultConnection then
 		if self._additionHttpSetup then
@@ -196,7 +197,7 @@ function Module:start()
 	end
 end
 
-function Module:stop()
+function NetworkDataModule:stop()
 	if self._httpResultConnection then
 		self._httpResultConnection:Disconnect()
 		self._httpResultConnection = nil
@@ -204,4 +205,4 @@ function Module:stop()
 	self._isRunning = false
 end
 
-return Module
+return NetworkDataModule

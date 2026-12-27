@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -20,31 +17,7 @@ local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBui
 
 return function(p1)
 	-- upvalues: GetBuildOverflowMenuStoreModule (copy), PublishStatusModule (copy), ReactModule (copy), View (copy), FFlagBuildExperienceMenuImprovementsModule (copy), StopPlaytestButtonModule (copy), FFlagBuildExperienceInExperienceEntryTelemetryModule (copy), SendBuildExperienceEventModule (copy), GetInExperienceEventIdsModule (copy), LeaveExperienceModule (copy), BuildOverflowMenuButtonModule (copy), IconName (copy)
-	local Store = p1.store or GetBuildOverflowMenuStoreModule()
 	local UsePublishStatusResult = PublishStatusModule.usePublishStatus(p1.target)
-	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: p1 (copy)
-		if p2.type == "openPage" then
-			if p1.onOpenPage then
-				p1.onOpenPage(p2.page)
-			end
-		elseif p2.type == "openInvitePicker" then
-			if p1.onOpenInvitePicker then
-				p1.onOpenInvitePicker()
-			end
-		elseif p2.type == "openInviteManagement" then
-			if p1.onOpenPlaytestManagement then
-				p1.onOpenPlaytestManagement()
-			end
-		elseif p1.onAction then
-			p1.onAction(p2)
-		end
-	end, {
-		p1.onAction,
-		p1.onOpenPage,
-		p1.onOpenInvitePicker,
-		p1.onOpenPlaytestManagement
-	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Pill = ReactModule.createElement(View, {
@@ -71,11 +44,39 @@ return function(p1)
 			Overflow = ReactModule.createElement(BuildOverflowMenuButtonModule, {
 				layoutOrder = 3,
 				icon = IconName.ThreeDotsHorizontal,
-				store = Store,
+				store = p1.store or GetBuildOverflowMenuStoreModule(),
 				target = p1.target,
 				hasPublishedTurn = UsePublishStatusResult.hasPublishedTurn,
 				hasPublishedVersion = UsePublishStatusResult.hasPublishedVersion,
-				onAction = UseResult,
+				onAction = ReactModule.useCallback(function(p2)
+					-- upvalues: p1 (copy)
+					if p2.type == "openPage" then
+						if p1.onOpenPage then
+							p1.onOpenPage(p2.page)
+							
+							return
+						end
+					elseif p2.type == "openInvitePicker" then
+						if p1.onOpenInvitePicker then
+							p1.onOpenInvitePicker()
+							
+							return
+						end
+					elseif p2.type == "openInviteManagement" then
+						if p1.onOpenPlaytestManagement then
+							p1.onOpenPlaytestManagement()
+							
+							return
+						end
+					elseif p1.onAction then
+						p1.onAction(p2)
+					end
+				end, {
+					p1.onAction,
+					p1.onOpenPage,
+					p1.onOpenInvitePicker,
+					p1.onOpenPlaytestManagement
+				}),
 				onOpenCreatorCreditPage = p1.onOpenCreatorCreditPage
 			})
 		})

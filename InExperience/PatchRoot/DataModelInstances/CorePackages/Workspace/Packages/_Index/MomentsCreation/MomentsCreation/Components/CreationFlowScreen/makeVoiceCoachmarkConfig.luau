@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local _ = require(MomentsCreation.Parent.MomentsCommon)
 local MomentsTTSCoachmarkImpressionCacheModule = require(MomentsCreation.Storage.MomentsTTSCoachmarkImpressionCache)
 

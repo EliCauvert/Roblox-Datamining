@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local _ = require(GamePlayButton.PlayButtonTypes)
 local Parent = GamePlayButton.Parent
 local ReactModule = require(Parent.React)
@@ -71,6 +68,7 @@ return function(UniverseId, p1, p2, p3, PageName, Callback)
 			if RequestResult ~= nil then
 				UseRefResult.current = RequestResult
 			end
+			return
 		else
 			if CloudClientOfferModule.FFlagLuaAppCloudClientOfferSurvivesUnmount then
 				CloudClientOfferModule.GetCloudClientOfferStore(false).cancelPending()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local InExperienceCloudPlay = script:FindFirstAncestor("InExperienceCloudPlay")
+﻿local InExperienceCloudPlay = script:FindFirstAncestor("InExperienceCloudPlay")
 local Parent = InExperienceCloudPlay.Parent
 local ReactModule = require(Parent.React)
 local _ = require(InExperienceCloudPlay.CloudPlayTelemetry)
@@ -14,8 +11,8 @@ local UseServicePropertyModule = require(InExperienceCloudPlay.Hooks.useServiceP
 local FFlagLuaAppCloudClientRobloxRealityNameParamModule = require(InExperienceCloudPlay.Flags.FFlagLuaAppCloudClientRobloxRealityNameParam)
 local FStringLuaAppCloudClientRobloxRealityNameModule = require(InExperienceCloudPlay.Flags.FStringLuaAppCloudClientRobloxRealityName)
 
-local function formatTimeLeft(A: number): string
-	return string.format("%02d:%02d", A // 60, A % 60)
+local function _(p1: number): string
+	return string.format("%02d:%02d", p1 // 60, p1 % 60)
 end
 
 return function(p1)
@@ -105,6 +102,8 @@ return function(p1)
 		-- upvalues: UseStateResult (copy), RestyleSessionTelemetryModule (upval), UseRefResult (copy)
 		if UseStateResult then
 			RestyleSessionTelemetryModule.popoverOpened()
+			
+			return
 		else
 			RestyleSessionTelemetryModule.popoverClosed(UseRefResult.current or "outside")
 		end

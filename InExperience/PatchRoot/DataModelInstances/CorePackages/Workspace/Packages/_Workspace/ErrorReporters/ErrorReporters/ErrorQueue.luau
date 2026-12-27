@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local RunService = game:GetService("RunService")
 local CryoModule = require(Parent.Cryo)
 local TModule = require(Parent.t)
-local Module = {}
-Module.__index = Module
+local ErrorQueueModule = {}
+ErrorQueueModule.__index = ErrorQueueModule
 local TupleResult = TModule.tuple(TModule.callback, TModule.optional(TModule.strictInterface({
 	queueTimeLimit = TModule.optional(TModule.numberPositive),
 	queueErrorLimit = TModule.optional(TModule.numberPositive),
@@ -14,32 +11,32 @@ local TupleResult = TModule.tuple(TModule.callback, TModule.optional(TModule.str
 	flushImmediately = TModule.optional(TModule.boolean)
 })))
 
-function Module.new(_reportMethod, p1)
-	-- upvalues: TupleResult (copy), Module (copy)
+function ErrorQueueModule.new(_reportMethod, p1)
+	-- upvalues: TupleResult (copy), ErrorQueueModule (copy)
 	assert(TupleResult(_reportMethod, p1))
-	local p2 = p1 or {}
-	local Data = {
+	local P1 = p1 or {}
+	local config = {
 		_totalErrorCount = 0,
 		_totalKeyCount = 0,
 		_runningTime = 0,
 		_renderSteppedConnection = nil,
 		_reportMethod = _reportMethod,
-		_queueTimeLimit = p2.queueTimeLimit or 30,
-		_queueErrorLimit = p2.queueErrorLimit or 30,
-		_queueKeyLimit = p2.queueKeyLimit or 10,
-		_flushImmediately = p2.flushImmediately == true,
+		_queueTimeLimit = P1.queueTimeLimit or 30,
+		_queueErrorLimit = P1.queueErrorLimit or 30,
+		_queueKeyLimit = P1.queueKeyLimit or 10,
+		_flushImmediately = P1.flushImmediately == true,
 		_errors = {}
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, ErrorQueueModule)
 	
-	return Data
+	return config
 end
 
-function Module:hasError(p1): boolean
+function ErrorQueueModule:hasError(p1): boolean
 	return type(p1) == "string" and p1 ~= "" and self._errors[p1] ~= nil
 end
 
-function Module:addError(p1, Data)
+function ErrorQueueModule:addError(p1, Data)
 	if type(p1) ~= "string" or p1 == "" then return end
 	if self._errors[p1] then
 		self._errors[p1].count += 1
@@ -54,11 +51,11 @@ function Module:addError(p1, Data)
 	end
 end
 
-function Module:isReadyToReport(): boolean
+function ErrorQueueModule:isReadyToReport(): boolean
 	return self._queueKeyLimit <= self._totalKeyCount or (self._queueErrorLimit <= self._totalErrorCount or self._totalErrorCount > 0 and self._queueTimeLimit <= self._runningTime)
 end
 
-function Module:reportAllErrors()
+function ErrorQueueModule:reportAllErrors()
 	-- upvalues: CryoModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(self._errors, {})
 	self._errors = {}
@@ -66,12 +63,12 @@ function Module:reportAllErrors()
 	self._totalKeyCount = 0
 	self._runningTime = 0
 	
-	for i, Value in pairs(JoinResult) do
-		self._reportMethod(i, Value.data, Value.count)
+	for i, value in pairs(JoinResult) do
+		self._reportMethod(i, value.data, value.count)
 	end
 end
 
-function Module:_onRenderStep(p1)
+function ErrorQueueModule:_onRenderStep(p1)
 	self._runningTime += p1
 	
 	if self:isReadyToReport() then
@@ -79,7 +76,7 @@ function Module:_onRenderStep(p1)
 	end
 end
 
-function Module:startTimer()
+function ErrorQueueModule:startTimer()
 	-- upvalues: RunService (copy)
 	if self._renderSteppedConnection == nil then
 		self._runningTime = if self._flushImmediately then self._queueTimeLimit else 0
@@ -90,7 +87,7 @@ function Module:startTimer()
 	end
 end
 
-function Module:stopTimer()
+function ErrorQueueModule:stopTimer()
 	if self._renderSteppedConnection ~= nil then
 		self._renderSteppedConnection:Disconnect()
 		self._runningTime = 0
@@ -98,4 +95,4 @@ function Module:stopTimer()
 	end
 end
 
-return Module
+return ErrorQueueModule

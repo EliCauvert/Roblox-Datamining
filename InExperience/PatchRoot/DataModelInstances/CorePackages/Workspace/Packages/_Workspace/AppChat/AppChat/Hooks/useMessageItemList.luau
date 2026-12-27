@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
@@ -24,21 +21,21 @@ local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local MessageStatus = EnumsModule.MessageStatus
 local MessageType = EnumsModule.MessageType
 
-local function toLuaDateTime(CreatedAt) --[[ Line: 37 | Recovered 6 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: _DateTime (copy)
-	if CreatedAt == nil or CreatedAt == "" then
+	if p1 == nil or p1 == "" then
 		return nil
 	else
 		local Success, Result = pcall(function()
-			-- upvalues: _DateTime (upval), CreatedAt (copy)
-			return _DateTime.fromIsoDate(CreatedAt)
+			-- upvalues: _DateTime (upval), p1 (copy)
+			return _DateTime.fromIsoDate(p1)
 		end)
 		
 		return if Success then Result else nil
 	end
 end
 
-local function toLuaDateTimeFromMessage(p1)
+local _ = function(p1)
 	-- upvalues: _DateTime (copy)
 	local CreatedAtUnixMillis = p1.createdAtUnixMillis
 	
@@ -60,7 +57,7 @@ local function toLuaDateTimeFromMessage(p1)
 end
 
 local function buildLegacyRepliesTo(p1, p2)
-	-- upvalues: CryoModule (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), _DateTime (copy), MessageType (copy), toLuaDateTime (copy)
+	-- upvalues: CryoModule (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), _DateTime (copy), MessageType (copy)
 	local RepliesTo = p1.replies_to
 	
 	if RepliesTo == nil then
@@ -69,92 +66,146 @@ local function buildLegacyRepliesTo(p1, p2)
 	local v1 = p2[RepliesTo.id]
 	
 	if v1 == nil then
-		local Data1 = {
+		local config1 = {
 			id = RepliesTo.id,
 			content = RepliesTo.content,
 			messageType = if RepliesTo.type == MessageType.System then "System" else "PlainText",
 			senderTargetId = tostring(RepliesTo.sender_user_id)
 		}
-		local LuaDateTime = nil
+		local FromUnixTimestampMillisResult = nil
 		
 		if FFlagAppChatParseMessageTimestampsOnceModule then
 			local CreatedAtUnixMillis = RepliesTo.createdAtUnixMillis
 			
 			if CreatedAtUnixMillis == nil then
-				local CreatedAt = RepliesTo.created_at
-				LuaDateTime = toLuaDateTime(CreatedAt)
+				local CreatedAt3 = RepliesTo.created_at
+				
+				if CreatedAt3 == nil or CreatedAt3 == "" then
+					FromUnixTimestampMillisResult = nil
+				else
+					local Success2, Result2 = pcall(function()
+						-- upvalues: _DateTime (upval), CreatedAt3 (copy)
+						return _DateTime.fromIsoDate(CreatedAt3)
+					end)
+					FromUnixTimestampMillisResult = if Success2 then Result2 else nil
+				end
 			else
-				LuaDateTime = _DateTime.fromUnixTimestampMillis(CreatedAtUnixMillis)
+				FromUnixTimestampMillisResult = _DateTime.fromUnixTimestampMillis(CreatedAtUnixMillis)
 			end
 		else
-			local CreatedAt = RepliesTo.created_at
-			LuaDateTime = toLuaDateTime(CreatedAt)
+			local CreatedAt2 = RepliesTo.created_at
+			
+			if CreatedAt2 == nil or CreatedAt2 == "" then
+				FromUnixTimestampMillisResult = nil
+			else
+				local Success3, Result3 = pcall(function()
+					-- upvalues: _DateTime (upval), CreatedAt2 (copy)
+					return _DateTime.fromIsoDate(CreatedAt2)
+				end)
+				FromUnixTimestampMillisResult = if Success3 then Result3 else nil
+			end
 		end
-		Data1.sent = LuaDateTime
+		config1.sent = FromUnixTimestampMillisResult
 		
-		return Data1
+		return config1
 	else
 		local JoinFunction = CryoModule.Dictionary.join
-		local Data = { senderTargetId = tostring(v1.sender_user_id) }
-		local LuaDateTime = nil
+		local config = { senderTargetId = tostring(v1.sender_user_id) }
+		local FromUnixTimestampMillisResult = nil
 		
 		if FFlagAppChatParseMessageTimestampsOnceModule then
 			local CreatedAtUnixMillis = v1.createdAtUnixMillis
 			
 			if CreatedAtUnixMillis == nil then
-				local CreatedAt = v1.created_at
-				LuaDateTime = toLuaDateTime(CreatedAt)
+				local CreatedAt1 = v1.created_at
+				
+				if CreatedAt1 == nil or CreatedAt1 == "" then
+					FromUnixTimestampMillisResult = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: _DateTime (upval), CreatedAt1 (copy)
+						return _DateTime.fromIsoDate(CreatedAt1)
+					end)
+					FromUnixTimestampMillisResult = if Success then Result else nil
+				end
 			else
-				LuaDateTime = _DateTime.fromUnixTimestampMillis(CreatedAtUnixMillis)
+				FromUnixTimestampMillisResult = _DateTime.fromUnixTimestampMillis(CreatedAtUnixMillis)
 			end
 		else
 			local CreatedAt = v1.created_at
-			LuaDateTime = toLuaDateTime(CreatedAt)
+			
+			if CreatedAt == nil or CreatedAt == "" then
+				FromUnixTimestampMillisResult = nil
+			else
+				local Success1, Result1 = pcall(function()
+					-- upvalues: _DateTime (upval), CreatedAt (copy)
+					return _DateTime.fromIsoDate(CreatedAt)
+				end)
+				FromUnixTimestampMillisResult = if Success1 then Result1 else nil
+			end
 		end
-		Data.sent = LuaDateTime
-		Data.messageType = if v1.type == MessageType.System then "System" else "PlainText"
+		config.sent = FromUnixTimestampMillisResult
+		config.messageType = if v1.type == MessageType.System then "System" else "PlainText"
 		
-		return JoinFunction(v1, Data)
+		return JoinFunction(v1, config)
 	end
 end
 
 local function toLegacyMessage(Message, p1)
-	-- upvalues: MessageType (copy), CryoModule (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), _DateTime (copy), MessageStatus (copy), buildLegacyRepliesTo (copy), toLuaDateTime (copy)
+	-- upvalues: MessageType (copy), CryoModule (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), _DateTime (copy), MessageStatus (copy), buildLegacyRepliesTo (copy)
 	local System: string = if Message.type == MessageType.System then "System" else "PlainText"
 	local JoinFunction = CryoModule.Dictionary.join
-	local Data = {
+	local config = {
 		senderTargetId = tostring(Message.sender_user_id),
 		senderType = Message.type,
 		messageType = Message.messageType or System
 	}
-	local LuaDateTime = nil
+	local FromUnixTimestampMillisResult = nil
 	
 	if FFlagAppChatParseMessageTimestampsOnceModule then
 		local CreatedAtUnixMillis = Message.createdAtUnixMillis
 		
 		if CreatedAtUnixMillis == nil then
-			local CreatedAt = Message.created_at
-			LuaDateTime = toLuaDateTime(CreatedAt)
+			local CreatedAt1 = Message.created_at
+			
+			if CreatedAt1 == nil or CreatedAt1 == "" then
+				FromUnixTimestampMillisResult = nil
+			else
+				local Success, Result = pcall(function()
+					-- upvalues: _DateTime (upval), CreatedAt1 (copy)
+					return _DateTime.fromIsoDate(CreatedAt1)
+				end)
+				FromUnixTimestampMillisResult = if Success then Result else nil
+			end
 		else
-			LuaDateTime = _DateTime.fromUnixTimestampMillis(CreatedAtUnixMillis)
+			FromUnixTimestampMillisResult = _DateTime.fromUnixTimestampMillis(CreatedAtUnixMillis)
 		end
 	else
 		local CreatedAt = Message.created_at
-		LuaDateTime = toLuaDateTime(CreatedAt)
+		
+		if CreatedAt == nil or CreatedAt == "" then
+			FromUnixTimestampMillisResult = nil
+		else
+			local Success1, Result1 = pcall(function()
+				-- upvalues: _DateTime (upval), CreatedAt (copy)
+				return _DateTime.fromIsoDate(CreatedAt)
+			end)
+			FromUnixTimestampMillisResult = if Success1 then Result1 else nil
+		end
 	end
-	Data.sent = LuaDateTime
-	Data.moderationType = Message.moderation_type
-	Data.moderated = Message.status == MessageStatus.Moderated
-	Data.failed = Message.status == MessageStatus.Failed
-	Data.isSending = Message.status == MessageStatus.Pending
-	Data.filteredForReceivers = Message.filtered_for_receivers
-	Data.contentToDisplay = Message.content_to_display
-	Data.repliesTo = buildLegacyRepliesTo(Message, p1)
+	config.sent = FromUnixTimestampMillisResult
+	config.moderationType = Message.moderation_type
+	config.moderated = Message.status == MessageStatus.Moderated
+	config.failed = Message.status == MessageStatus.Failed
+	config.isSending = Message.status == MessageStatus.Pending
+	config.filteredForReceivers = Message.filtered_for_receivers
+	config.contentToDisplay = Message.content_to_display
+	config.repliesTo = buildLegacyRepliesTo(Message, p1)
 	
-	return JoinFunction(Message, Data)
+	return JoinFunction(Message, config)
 end
 
-local function applyGroupedVariant(p1, First)
+local _ = function(p1, First)
 	-- upvalues: EnumsModule (copy)
 	if First == nil then
 		return p1
@@ -217,8 +268,8 @@ local function buildMessageRows(LegacyMessage, LegacyMessage1, Row, GroupedVaria
 	local FilterForLinksWithPolicyModuleResult = FilterForLinksWithPolicyModule(LegacyMessage)
 	local Buffer = table.create(#FilterForLinksWithPolicyModuleResult)
 	
-	for i, Value in FilterForLinksWithPolicyModuleResult do
-		local PopulatedMessage = buildPopulatedMessage(Value, if #FilterForLinksWithPolicyModuleResult == 1 then GroupedVariant else nil, Row, FilterForLinksWithPolicyModuleResult[i + 1] or LegacyMessage1, p1, Users, LocalUserId, i)
+	for i, value in FilterForLinksWithPolicyModuleResult do
+		local PopulatedMessage = buildPopulatedMessage(value, if #FilterForLinksWithPolicyModuleResult == 1 then GroupedVariant else nil, Row, FilterForLinksWithPolicyModuleResult[i + 1] or LegacyMessage1, p1, Users, LocalUserId, i)
 		table.insert(Buffer, PopulatedMessage)
 		Row = PopulatedMessage
 	end
@@ -234,11 +285,7 @@ local function buildMessageItemList(p2, p3, Callback, p4, p5, p6)
 		-- upvalues: p3 (copy), toLegacyMessage (upval)
 		local v1 = p3[p7]
 		
-		if v1 == nil then
-			return nil
-		else
-			return toLegacyMessage(v1, p3)
-		end
+		return if v1 == nil then nil else toLegacyMessage(v1, p3)
 	end)
 	local List = {}
 	local v1 = nil
@@ -247,8 +294,8 @@ local function buildMessageItemList(p2, p3, Callback, p4, p5, p6)
 		local FilterMapResultEntry = FilterMapResult[i]
 		local MessageRows = buildMessageRows(FilterMapResultEntry, if i > 1 then FilterMapResult[i - 1] else nil, v1, Callback(FilterMapResultEntry.id), p4, p5, p6)
 		
-		for _, MessageRow in MessageRows do
-			table.insert(List, MessageRow)
+		for _, messageRow in MessageRows do
+			table.insert(List, messageRow)
 		end
 		v1 = MessageRows[#MessageRows] or v1
 	end
@@ -258,22 +305,22 @@ end
 local function createIncrementalMessageItemList()
 	-- upvalues: toLegacyMessage (copy), buildMessageRows (copy)
 	local T = {}
-	local T1 = {}
+	local t = {}
 	local Count = 0
 	local Id = nil
 	local ConversationType = nil
 	local v2 = nil
 	
 	return function(List, p7, Callback, p8, p9, p10)
-		-- upvalues: T (ref), Count (ref), T1 (ref), Id (ref), ConversationType (ref), v2 (ref), toLegacyMessage (upval), buildMessageRows (upval)
+		-- upvalues: T (ref), Count (ref), t (ref), Id (ref), ConversationType (ref), v2 (ref), toLegacyMessage (upval), buildMessageRows (upval)
 		if #List == 0 or p8 == nil then
 			T = {}
 			Count = 0
 			
-			if #T1 > 0 then
-				T1 = {}
+			if #t > 0 then
+				t = {}
 			end
-			return T1
+			return t
 		else
 			if p8.id ~= Id or p8.conversationType ~= ConversationType or p10 ~= v2 then
 				T = {}
@@ -283,27 +330,27 @@ local function createIncrementalMessageItemList()
 			end
 			local List1 = {}
 			
-			for _, Value in List do
-				local v3 = p7[Value]
+			for _, value in List do
+				local v3 = p7[value]
 				
 				if v3 ~= nil then
 					table.insert(List1, v3)
 				end
 			end
-			local function getReplyTarget(Message) --[[ Line: 317 | Recovered 4 calls inlined by the compiler ]]
+			local function _(p11)
 				-- upvalues: p7 (copy)
-				return if Message.replies_to == nil then nil else p7[Message.replies_to.id]
+				return if p11.replies_to == nil then nil else p7[p11.replies_to.id]
 			end
 			
 			local LegacyMessages = {}
 			
-			local function getLegacyMessage(Message)
-				-- upvalues: LegacyMessages (copy), T (upval), p7 (copy), toLegacyMessage (upval), getReplyTarget (copy)
+			local _ = function(Message)
+				-- upvalues: LegacyMessages (copy), T (upval), p7 (copy), toLegacyMessage (upval)
 				local LegacyMessage = LegacyMessages[Message.id]
 				
 				if LegacyMessage == nil then
 					local Entry = T[Message.id]
-					local LegacyMessage1 = if Entry == nil or Entry.message ~= Message then toLegacyMessage(Message, p7) elseif Entry.replyTarget == getReplyTarget(Message) then Entry.legacyMessage else toLegacyMessage(Message, p7)
+					local LegacyMessage1 = if Entry == nil or Entry.message ~= Message then toLegacyMessage(Message, p7) elseif Entry.replyTarget == (if Message.replies_to == nil then nil else p7[Message.replies_to.id]) then Entry.legacyMessage else toLegacyMessage(Message, p7)
 					LegacyMessages[Message.id] = LegacyMessage1
 					
 					return LegacyMessage1
@@ -312,74 +359,74 @@ local function createIncrementalMessageItemList()
 				end
 			end
 			
-			local T2 = {}
+			local t1 = {}
 			local Flag = false
 			local Row = nil
 			local Total = 0
 			
 			for i = #List1, 1, -1 do
-				local Item = List1[i]
-				local Item1 = List1[i + 1]
-				local Item2 = List1[i - 1]
-				local ReplyTarget = getReplyTarget(Item)
-				local CallbackResult = Callback(Item.id)
-				local HasSender: boolean = p9 ~= nil and p9[tostring(Item.sender_user_id)] ~= nil
-				local IsFetchedOldestMessage: boolean = Item1 == nil and p8.fetchedOldestMessage == true
-				local Entry = T[Item.id]
+				local Entry = List1[i]
+				local Entry1 = List1[i + 1]
+				local Entry2 = List1[i - 1]
+				local ReplyTarget = if Entry.replies_to == nil then nil else p7[Entry.replies_to.id]
+				local CallbackResult = Callback(Entry.id)
+				local HasSender: boolean = p9 ~= nil and p9[tostring(Entry.sender_user_id)] ~= nil
+				local IsFetchedOldestMessage: boolean = Entry1 == nil and p8.fetchedOldestMessage == true
+				local Entry3 = T[Entry.id]
 				
-				if Entry == nil or Entry.message ~= Item or Entry.replyTarget ~= ReplyTarget or Entry.olderMessage ~= Item1 or Entry.newerMessage ~= Item2 or Entry.groupedVariant ~= CallbackResult or Entry.hasSender ~= HasSender or Entry.showsOldestDateTime ~= IsFetchedOldestMessage then
+				if Entry3 == nil or Entry3.message ~= Entry or Entry3.replyTarget ~= ReplyTarget or Entry3.olderMessage ~= Entry1 or Entry3.newerMessage ~= Entry2 or Entry3.groupedVariant ~= CallbackResult or Entry3.hasSender ~= HasSender or Entry3.showsOldestDateTime ~= IsFetchedOldestMessage then
 					Flag = true
-					local LegacyMessage = LegacyMessages[Item.id]
+					local LegacyMessage = LegacyMessages[Entry.id]
 					
 					if LegacyMessage == nil then
-						local Entry1 = T[Item.id]
-						LegacyMessage = if Entry1 == nil or Entry1.message ~= Item then toLegacyMessage(Item, p7) elseif Entry1.replyTarget == getReplyTarget(Item) then Entry1.legacyMessage else toLegacyMessage(Item, p7)
-						LegacyMessages[Item.id] = LegacyMessage
+						local Entry4 = T[Entry.id]
+						LegacyMessage = if Entry4 == nil or Entry4.message ~= Entry then toLegacyMessage(Entry, p7) elseif Entry4.replyTarget == (if Entry.replies_to == nil then nil else p7[Entry.replies_to.id]) then Entry4.legacyMessage else toLegacyMessage(Entry, p7)
+						LegacyMessages[Entry.id] = LegacyMessage
 					end
 					local LegacyMessage1 = nil
-					if Item2 == nil then
+					if Entry2 == nil then
 						LegacyMessage1 = nil
 					else
-						LegacyMessage1 = LegacyMessages[Item2.id]
+						LegacyMessage1 = LegacyMessages[Entry2.id]
 						
 						if LegacyMessage1 == nil then
-							local Entry2 = T[Item2.id]
-							LegacyMessage1 = if Entry2 == nil or Entry2.message ~= Item2 then toLegacyMessage(Item2, p7) elseif Entry2.replyTarget == getReplyTarget(Item2) then Entry2.legacyMessage else toLegacyMessage(Item2, p7)
-							LegacyMessages[Item2.id] = LegacyMessage1
+							local Entry5 = T[Entry2.id]
+							LegacyMessage1 = if Entry5 == nil or Entry5.message ~= Entry2 then toLegacyMessage(Entry2, p7) elseif Entry5.replyTarget == (if Entry2.replies_to == nil then nil else p7[Entry2.replies_to.id]) then Entry5.legacyMessage else toLegacyMessage(Entry2, p7)
+							LegacyMessages[Entry2.id] = LegacyMessage1
 						end
 					end
-					Entry = {
-						message = Item,
+					Entry3 = {
+						message = Entry,
 						replyTarget = ReplyTarget,
 						legacyMessage = LegacyMessage,
-						olderMessage = Item1,
-						newerMessage = Item2,
+						olderMessage = Entry1,
+						newerMessage = Entry2,
 						groupedVariant = CallbackResult,
 						hasSender = HasSender,
 						showsOldestDateTime = IsFetchedOldestMessage,
 						rows = buildMessageRows(LegacyMessage, LegacyMessage1, Row, CallbackResult, p8, p9, p10)
 					}
 				end
-				T2[Item.id] = Entry
-				Total += #Entry.rows
-				Row = Entry.rows[#Entry.rows] or Row
+				t1[Entry.id] = Entry3
+				Total += #Entry3.rows
+				Row = Entry3.rows[#Entry3.rows] or Row
 			end
-			T = T2
+			T = t1
 			
 			if not Flag and #List1 == Count then
-				return T1
+				return t
 			end
 			Count = #List1
 			local Buffer = table.create(Total)
 			
-			for _, Value1 in List1 do
-				local Rows = T2[Value1.id].rows
+			for _, value1 in List1 do
+				local Rows = t1[value1.id].rows
 				
-				for i = #Rows, 1, -1 do
-					table.insert(Buffer, Rows[i])
+				for i1 = #Rows, 1, -1 do
+					table.insert(Buffer, Rows[i1])
 				end
 			end
-			T1 = Buffer
+			t = Buffer
 			
 			return Buffer
 		end
@@ -420,26 +467,28 @@ local function useItemListInputs(ConversationId, Current, Current1, UseMemoResul
 			setUsers = Signal2_1,
 			getKnownSenderIds = SignalsModule.createComputed(function(p11)
 				-- upvalues: Signal1 (copy), ConversationId (upval), ConversationMessageStore (upval), ConversationMessageListStore (upval)
-				local T = {}
+				local t = {}
 				local SignalResult = Signal1(p11)
 				
 				if ConversationId == nil or SignalResult == nil then
-					return T
+					return t
 				end
 				local MessagesResult = ConversationMessageStore.messages(p11)
 				
-				for _, Value in ConversationMessageListStore.getOrderedIds(ConversationId, p11) do
-					local MessagesResultEntry = MessagesResult[Value]
+				for _, value in ConversationMessageListStore.getOrderedIds(ConversationId, p11) do
+					local MessagesResultEntry = MessagesResult[value]
+					local NoMessagesResultEntry = MessagesResultEntry == nil
+					local Text = nil
 					
-					if MessagesResultEntry ~= nil then
-						local Text = tostring(MessagesResultEntry.sender_user_id)
-						
-						if SignalResult[Text] ~= nil then
-							T[Text] = true
-						end
+					if not NoMessagesResultEntry then
+						Text = tostring(MessagesResultEntry.sender_user_id)
+						NoMessagesResultEntry = SignalResult[Text] == nil
+					end
+					if not NoMessagesResultEntry then
+						t[Text] = true
 					end
 				end
-				return T
+				return t
 			end, isSameUserIdSet)
 		}
 	end, {
@@ -502,9 +551,9 @@ return {
 					local IsActive = FFlagAppChatPerfTrackingModule and (FFlagAppChatMessageTTIMilestonesModule and AppChatPerfTrackerModule.isActive(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = ConversationId }))
 					
 					if IsActive then
-						local Data = { conversationId = ConversationId }
-						AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Name, Data)
-						AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Name, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Subphase.DataUpdate, Data)
+						local config = { conversationId = ConversationId }
+						AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Name, config)
+						AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Name, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Subphase.DataUpdate, config)
 					end
 					local IncrementalMessageItemListResult = IncrementalMessageItemList(OrderedIds, MessagesResult, function(p13)
 						-- upvalues: UseMemoResult (upval), ConversationId (upval), p12 (copy)
@@ -512,9 +561,9 @@ return {
 					end, Current, Current1, Text)
 					
 					if IsActive then
-						local Data = { conversationId = ConversationId }
-						AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Name, Data)
-						AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Name, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Subphase.DataUpdate, Data)
+						local config = { conversationId = ConversationId }
+						AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Name, config)
+						AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Name, AppChatPerfTrackerModule.Milestone.DataProcessingCompleted.Subphase.DataUpdate, config)
 					end
 					return IncrementalMessageItemListResult
 				end)

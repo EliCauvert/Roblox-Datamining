@@ -1,32 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local _ = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
+﻿local _ = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
 
 local function createServerQueueStoreRegistry()
-	local T = {}
+	local t = {}
 	
-	local function keyOf(p1, p2): string --[[ Line: 31 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p1, p2): string
 		return `{p1}:{p2}`
 	end
 	
 	return {
 		acquire = function(p1, p2, Callback)
-			-- upvalues: T (copy), keyOf (copy)
-			local KeyOfResult: string = keyOf(p1, p2)
-			local Entry = T[KeyOfResult]
+			-- upvalues: t (copy)
+			local Text: string = `{p1}:{p2}`
+			local Entry = t[Text]
 			
 			if Entry == nil then
 				local CallbackResult, CallbackResult2 = Callback()
-				local Data = {
+				local config = {
 					holders = 1,
-					key = KeyOfResult,
+					key = Text,
 					store = CallbackResult,
 					extra = CallbackResult2
 				}
-				T[KeyOfResult] = Data
+				t[Text] = config
 				
-				return Data
+				return config
 			else
 				Entry.holders += 1
 				
@@ -34,23 +31,23 @@ local function createServerQueueStoreRegistry()
 			end
 		end,
 		release = function(p1)
-			-- upvalues: T (copy)
+			-- upvalues: t (copy)
 			p1.holders -= 1
 			
-			if p1.holders <= 0 and T[p1.key] == p1 then
-				T[p1.key] = nil
+			if p1.holders <= 0 and t[p1.key] == p1 then
+				t[p1.key] = nil
 				p1.store.destroy()
 			end
 		end,
 		peek = function(p1, p2)
-			-- upvalues: T (copy), keyOf (copy)
-			return T[keyOf(p1, p2)]
+			-- upvalues: t (copy)
+			return t[`{p1}:{p2}`]
 		end,
 		size = function(): number
-			-- upvalues: T (copy)
+			-- upvalues: t (copy)
 			local Count = 0
 			
-			for _ in T do
+			for _ in t do
 				Count += 1
 			end
 			return Count

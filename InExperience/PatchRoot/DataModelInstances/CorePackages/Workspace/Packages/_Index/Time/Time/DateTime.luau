@@ -1,100 +1,97 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local TimeZoneModule = require(script.Parent.TimeZone)
-local Module = {}
+local DateTimeModule = {}
 
-function Module.new(p1, p2, p3, p4, p5, p6, p7)
-	-- upvalues: Module (copy)
-	local Data = {
+function DateTimeModule.new(p1, p2, p3, p4, p5, p6, p7)
+	-- upvalues: DateTimeModule (copy)
+	local config = {
 		dateTime = DateTime.fromUniversalTime(p1 or 1970, p2 or 1, p3 or 1, p4 or 0, p5 or 0, p6 or 0, p7 or 0)
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, DateTimeModule)
 	
-	return Data
+	return config
 end
 
-function Module.now()
-	-- upvalues: Module (copy)
-	local Config = { dateTime = DateTime.now() }
-	setmetatable(Config, Module)
+function DateTimeModule.now()
+	-- upvalues: DateTimeModule (copy)
+	local config = { dateTime = DateTime.now() }
+	setmetatable(config, DateTimeModule)
 	
-	return Config
+	return config
 end
 
-function Module.fromUnixTimestamp(A: number)
-	-- upvalues: Module (copy)
-	assert(type(A) == "number", "Invalid argument #1 to fromUnixTimestamp, expected number.")
-	local Data = { dateTime = DateTime.fromUnixTimestampMillis(A * 1000) }
-	setmetatable(Data, Module)
+function DateTimeModule.fromUnixTimestamp(p1: number)
+	-- upvalues: DateTimeModule (copy)
+	assert(type(p1) == "number", "Invalid argument #1 to fromUnixTimestamp, expected number.")
+	local config = { dateTime = DateTime.fromUnixTimestampMillis(p1 * 1000) }
+	setmetatable(config, DateTimeModule)
 	
-	return Data
+	return config
 end
 
-function Module.fromUnixTimestampMillis(p1)
-	-- upvalues: Module (copy)
+function DateTimeModule.fromUnixTimestampMillis(p1)
+	-- upvalues: DateTimeModule (copy)
 	assert(type(p1) == "number", "Invalid argument #1 to fromUnixTimestampMillis, expected number.")
-	local Data = { dateTime = DateTime.fromUnixTimestampMillis(p1) }
-	setmetatable(Data, Module)
+	local config = { dateTime = DateTime.fromUnixTimestampMillis(p1) }
+	setmetatable(config, DateTimeModule)
 	
-	return Data
+	return config
 end
 
-function Module.fromIsoDate(p1)
-	-- upvalues: Module (copy)
+function DateTimeModule.fromIsoDate(p1)
+	-- upvalues: DateTimeModule (copy)
 	assert(type(p1) == "string", "Invalid argument #1 to DateTime.fromIsoDate, expected string.")
-	local Data = { dateTime = DateTime.fromIsoDate(p1) }
-	setmetatable(Data, Module)
+	local config = { dateTime = DateTime.fromIsoDate(p1) }
+	setmetatable(config, DateTimeModule)
 	
-	return Data
+	return config
 end
 
-function Module:Format(p1, p2, p3)
+function DateTimeModule:Format(p1, p2, p3)
 	-- upvalues: TimeZoneModule (copy), LocalizationService (copy)
 	assert(type(p1) == "string", "Invalid argument #1 to Format, expected string.")
-	local p4 = p2 or TimeZoneModule.Current
-	local p5 = p3 or LocalizationService.RobloxLocaleId
+	local P12 = p2 or TimeZoneModule.Current
+	local P13 = p3 or LocalizationService.RobloxLocaleId
 	
-	if p4 == TimeZoneModule.UTC then
-		return self.dateTime:FormatUniversalTime(p1, p5)
-	elseif p4 == TimeZoneModule.Current then
-		return self.dateTime:FormatLocalTime(p1, p5)
+	if P12 == TimeZoneModule.UTC then
+		return self.dateTime:FormatUniversalTime(p1, P13)
+	elseif P12 == TimeZoneModule.Current then
+		return self.dateTime:FormatLocalTime(p1, P13)
 	else
-		error(("Invalid TimeZone \"%s\""):format((tostring(p4))), 2)
+		error(("Invalid TimeZone \"%s\""):format((tostring(P12))), 2)
 	end
 end
 
-function Module:GetValues(p1)
+function DateTimeModule:GetValues(p1)
 	-- upvalues: TimeZoneModule (copy)
-	local p2 = p1 or TimeZoneModule.Current
+	local P15 = p1 or TimeZoneModule.Current
 	
-	if p2 == TimeZoneModule.UTC then
+	if P15 == TimeZoneModule.UTC then
 		return self.dateTime:ToUniversalTime()
-	elseif p2 == TimeZoneModule.Current then
+	elseif P15 == TimeZoneModule.Current then
 		return self.dateTime:ToLocalTime()
 	else
-		error(("Invalid TimeZone \"%s\""):format((tostring(p2))), 2)
+		error(("Invalid TimeZone \"%s\""):format((tostring(P15))), 2)
 	end
 end
 
-function Module.GetUnixTimestamp(p1)
+function DateTimeModule.GetUnixTimestamp(p1)
 	return if p1.dateTime:ToUniversalTime().Millisecond > 0 then p1.dateTime.UnixTimestamp + p1.dateTime.UnixTimestampMillis % 1000 / 1000 else p1.dateTime.UnixTimestamp
 end
 
-function Module:GetIsoDate()
+function DateTimeModule:GetIsoDate()
 	return self.dateTime:ToIsoDate()
 end
 
-function Module:GetLongRelativeTime(_, p1, p2)
+function DateTimeModule:GetLongRelativeTime(_, p1, p2)
 	return self:Format("lll", p1, p2)
 end
 
-function Module:GetShortRelativeTime(_, p1, p2)
+function DateTimeModule:GetShortRelativeTime(_, p1, p2)
 	-- upvalues: TimeZoneModule (copy)
 	return self:Format("ll", p1 or TimeZoneModule.Current, p2)
 end
 
-Module.__index = Module
+DateTimeModule.__index = DateTimeModule
 
-return Module
+return DateTimeModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -19,9 +16,9 @@ local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Module = {}
+local OverMediaControlsModule = {}
 local Transparency = if FFlagLuaAppInterstitialAdPlayerR1Module then 0.25 else nil
-local Map = {
+local config = {
 	[2] = "Feature.Catalog.Action.Buy",
 	[3] = "Feature.Catalog.Label.Get",
 	[4] = "Feature.Subscription.Action.Subscribe",
@@ -29,20 +26,20 @@ local Map = {
 }
 
 if FFlagLuaAppInterstitialAdShopLearnCtasModule then
-	Map[6] = "Feature.Avatar.Action.Shop"
-	Map[7] = "CommonUI.Features.Action.LearnMore"
+	config[6] = "Feature.Avatar.Action.Shop"
+	config[7] = "CommonUI.Features.Action.LearnMore"
 end
-function Module.ctaLabelKey(p1)
-	-- upvalues: Map (copy)
-	return if p1 == nil or Map[p1] == nil then "CommonUI.Messages.Action.View" else Map[p1]
+function OverMediaControlsModule.ctaLabelKey(p1)
+	-- upvalues: config (copy)
+	return if p1 == nil or config[p1] == nil then "CommonUI.Messages.Action.View" else config[p1]
 end
 
-function Module.ClickOutButton(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), Map (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), ReactModule (copy), View (copy), Transparency (copy), Image (copy), Text (copy), Icon (copy), IconSize (copy)
+function OverMediaControlsModule.ClickOutButton(p1)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), ReactModule (copy), View (copy), Transparency (copy), Image (copy), Text (copy), Icon (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local CtaButtonType = p1.ctaButtonType
 	local UseLocalizationResult = UseLocalizationFunction({
-		Label = if CtaButtonType == nil or Map[CtaButtonType] == nil then "CommonUI.Messages.Action.View" else Map[CtaButtonType]
+		Label = if CtaButtonType == nil or config[CtaButtonType] == nil then "CommonUI.Messages.Action.View" else config[CtaButtonType]
 	})
 	local v1 = nil
 	local Callback = nil
@@ -89,7 +86,7 @@ function Module.ClickOutButton(p1)
 	})
 end
 
-function Module.PlusUpsellChip(p1)
+function OverMediaControlsModule.PlusUpsellChip(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Transparency (copy), Icon (copy), IconSize (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	
@@ -118,7 +115,7 @@ end
 
 local function ignoreTap() end
 
-function Module.SkipButton(p1)
+function OverMediaControlsModule.SkipButton(p1)
 	-- upvalues: FFlagLuaAppInterstitialAdPlayerR1Module (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), Transparency (copy), Text (copy), ignoreTap (copy), StateLayerAffordance (copy)
 	local UseTokensResult = if FFlagLuaAppInterstitialAdPlayerR1Module then UseTokensFunction() else nil
 	local Element = ReactModule.createElement(View, {
@@ -138,21 +135,17 @@ function Module.SkipButton(p1)
 		})
 	})
 	
-	if FFlagLuaAppInterstitialAdPlayerR5Module then
-		return ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			testId = "interstitial-ad-player--skip",
-			tag = "auto-xy radius-medium",
-			onActivated = if p1.isDisabled then ignoreTap else p1.onActivated,
-			stateLayer = if p1.isDisabled then { affordance = StateLayerAffordance.None } else nil,
-			selection = { Selectable = not p1.isDisabled }
-		}, { Pill = Element })
-	else
-		return Element
-	end
+	return if FFlagLuaAppInterstitialAdPlayerR5Module then ReactModule.createElement(View, {
+		LayoutOrder = 2,
+		testId = "interstitial-ad-player--skip",
+		tag = "auto-xy radius-medium",
+		onActivated = if p1.isDisabled then ignoreTap else p1.onActivated,
+		stateLayer = if p1.isDisabled then { affordance = StateLayerAffordance.None } else nil,
+		selection = { Selectable = not p1.isDisabled }
+	}, { Pill = Element }) else Element
 end
 
-function Module.PauseButton(p1)
+function OverMediaControlsModule.PauseButton(p1)
 	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), ReactModule (copy), View (copy), Transparency (copy), Icon (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
@@ -174,25 +167,22 @@ function Module.PauseButton(p1)
 	})
 end
 
-function Module.JoiningServer()
+function OverMediaControlsModule.JoiningServer()
 	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), Text (copy)
-	local UseTokensResult = UseTokensFunction()
-	local UseLocalizationResult = UseLocalizationFunction({ JoiningServer = "InGame.ConnectionError.Joining" })
-	
 	return ReactModule.createElement(View, {
 		tag = "row align-x-center padding-top-xlarge",
 		Size = UDim2.new(1, 0, 0, 80),
-		backgroundStyle = UseTokensResult.Color.Surface.Surface_0
+		backgroundStyle = UseTokensFunction().Color.Surface.Surface_0
 	}, {
 		Scrim = ReactModule.createElement("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0.2, 1) }),
 		Label = ReactModule.createElement(Text, {
 			tag = "auto-xy text-label-small content-emphasis",
-			Text = UseLocalizationResult.JoiningServer
+			Text = UseLocalizationFunction({ JoiningServer = "InGame.ConnectionError.Joining" }).JoiningServer
 		})
 	})
 end
 
-function Module.BackButton(p1)
+function OverMediaControlsModule.BackButton(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Transparency (copy), Icon (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	
@@ -212,26 +202,26 @@ function Module.BackButton(p1)
 	})
 end
 
-function Module.Fade(p1)
+function OverMediaControlsModule.Fade(p1)
 	-- upvalues: UsePreferencesFunction (copy), ReactOtterModule (copy), ReactModule (copy), View (copy)
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if p1.visible then 1 else 0)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), ReducedMotion (copy), ReactOtterModule (upval), UseAnimatedBindingResult2 (copy)
-		local A: number = if p1.visible then 1 else 0
-		UseAnimatedBindingResult2(if ReducedMotion then ReactOtterModule.instant(A) else ReactOtterModule.ease(A, p1.ease))
+		local v1: number = if p1.visible then 1 else 0
+		UseAnimatedBindingResult2(if ReducedMotion then ReactOtterModule.instant(v1) else ReactOtterModule.ease(v1, p1.ease))
 	end, { p1.visible, p1.ease, ReducedMotion })
 	
 	return ReactModule.createElement(View, {
 		ZIndex = 2,
 		tag = p1.tag,
-		GroupTransparency = UseAnimatedBindingResult:map(function(A: number): number
-			return 1 - A
+		GroupTransparency = UseAnimatedBindingResult:map(function(p2: number): number
+			return 1 - p2
 		end),
-		Visible = UseAnimatedBindingResult:map(function(A: number): boolean
-			return A > 0
+		Visible = UseAnimatedBindingResult:map(function(p2: number): boolean
+			return p2 > 0
 		end)
 	}, p1.children)
 end
 
-return Module
+return OverMediaControlsModule

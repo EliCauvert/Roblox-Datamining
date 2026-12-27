@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
 local Parent = AvatarExperienceSlotBasedEditor.Parent
 local SignalsModule = require(Parent.Signals)
@@ -53,20 +50,22 @@ return function()
 			local SignalResult = Signal(false)
 			
 			if not SignalResult then return end
-			local T = {}
+			local t = {}
 			
-			for _, Value in List do
-				T[Value] = true
+			for _, value in List do
+				t[value] = true
 			end
-			local T1 = {}
+			local t1 = {}
 			
-			for _, Value1 in SignalResult do
-				if not T[Value1.itemId] then
-					T1[#T1 + 1] = Value1
+			for _, value1 in SignalResult do
+				if not t[value1.itemId] then
+					t1[#t1 + 1] = value1
 				end
 			end
-			if #T1 ~= #SignalResult then
-				Signal2(if #T1 > 0 then T1 else nil)
+			if #t1 ~= #SignalResult then
+				Signal2(if #t1 > 0 then t1 else nil)
+				
+				return
 			end
 		end,
 		addResultsPage = function(p1, p2)
@@ -80,19 +79,18 @@ return function()
 			end
 			local SignalResult = if IsFlag then nil else Signal(false)
 			local Copy = if SignalResult then table.clone(SignalResult) else {}
-			
-			for _, AvatarInventoryItem in p1.avatarInventoryItems do
-				local Asset = if AvatarInventoryItem.itemCategory.itemType == Enum.AvatarItemType.Asset.Value then InventoryItemTypeModule.Asset elseif AvatarInventoryItem.itemCategory.itemType == Enum.AvatarItemType.Bundle.Value then InventoryItemTypeModule.Outfit else InventoryItemTypeModule.Unknown
+			for _, avatarInventoryItem in p1.avatarInventoryItems do
+				local Asset = if avatarInventoryItem.itemCategory.itemType == Enum.AvatarItemType.Asset.Value then InventoryItemTypeModule.Asset elseif avatarInventoryItem.itemCategory.itemType == Enum.AvatarItemType.Bundle.Value then InventoryItemTypeModule.Outfit else InventoryItemTypeModule.Unknown
 				
 				if Asset == InventoryItemTypeModule.Unknown then
-					MutedErrorFunction(`Unknown item type received from user inventory endpoint: {AvatarInventoryItem.itemCategory.itemType}`)
+					MutedErrorFunction(`Unknown item type received from user inventory endpoint: {avatarInventoryItem.itemCategory.itemType}`)
 				else
 					table.insert(Copy, {
-						itemId = tostring(AvatarInventoryItem.itemId),
+						itemId = tostring(avatarInventoryItem.itemId),
 						inventoryItemType = Asset,
-						availabilityStatus = AvatarInventoryItem.availabilityStatus,
-						expirationTime = if FFlagAXInventoryDurablesSupport then AvatarInventoryItem.expirationTime else nil,
-						isPlusExclusive = if FFlagAXBackgroundGeneration then AvatarInventoryItem.isPlusExclusive else nil
+						availabilityStatus = avatarInventoryItem.availabilityStatus,
+						expirationTime = if FFlagAXInventoryDurablesSupport then avatarInventoryItem.expirationTime else nil,
+						isPlusExclusive = if FFlagAXBackgroundGeneration then avatarInventoryItem.isPlusExclusive else nil
 					})
 				end
 			end

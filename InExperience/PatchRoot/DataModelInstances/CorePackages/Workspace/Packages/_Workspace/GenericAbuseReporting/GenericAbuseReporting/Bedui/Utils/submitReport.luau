@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local HttpService = game:GetService("HttpService")
 local Url = require(Parent.Http).Url
 local FFlagAddThumbnailSelectorReport = require(Parent.SharedFlags).FFlagAddThumbnailSelectorReport
@@ -11,26 +8,26 @@ return function(Callback, List)
 	if FFlagAddThumbnailSelectorReport and List == nil then
 		List = {}
 	end
-	local Config = { tags = {} }
+	local config = { tags = {} }
 	
-	for i, Value in List do
-		if typeof(Value) ~= "table" then
+	for i, value in List do
+		if typeof(value) ~= "table" then
 			if FFlagAddThumbnailSelectorReport then
-				Value = tostring(Value):split(",")
+				value = tostring(value):split(",")
 			else
-				Value = { (tostring(Value)) }
+				value = { (tostring(value)) }
 			end
 		end
 		local ValueList = {}
 		
-		for _, Value1 in Value do
-			table.insert(ValueList, { data = tostring(Value1) })
+		for _, value1 in value do
+			table.insert(ValueList, { data = tostring(value1) })
 		end
-		Config.tags[i] = { valueList = ValueList }
+		config.tags[i] = { valueList = ValueList }
 	end
 	local Success, Result = pcall(function()
-		-- upvalues: HttpService (upval), Config (copy)
-		return HttpService:JSONEncode(Config)
+		-- upvalues: HttpService (upval), config (copy)
+		return HttpService:JSONEncode(config)
 	end)
 	
 	if not Success then

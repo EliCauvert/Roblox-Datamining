@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local function valuesEqual(Key, Key1, Keys): boolean
+﻿local function valuesEqual(Key, Key1, Keys): boolean
 	-- upvalues: valuesEqual (copy)
 	if Key == Key1 then
 		return true
@@ -16,8 +13,8 @@ local function valuesEqual(Key, Key1, Keys): boolean
 	end
 	Keys1[Key] = Key1
 	
-	for i, Value in Key do
-		if not valuesEqual(Value, Key1[i], Keys1) then
+	for i, value in Key do
+		if not valuesEqual(value, Key1[i], Keys1) then
 			return false
 		end
 	end
@@ -31,8 +28,8 @@ end
 
 local function itemContentsEqual(List, List1): boolean
 	-- upvalues: valuesEqual (copy)
-	for i, Value in List do
-		if i ~= "position" and not valuesEqual(Value, List1[i]) then
+	for i, value in List do
+		if i ~= "position" and not valuesEqual(value, List1[i]) then
 			return false
 		end
 	end
@@ -51,24 +48,24 @@ return {
 		local T1 = if p2 == nil then {} else p2.byKey
 		local Buffer = table.create(#p1)
 		local ByKey = {}
-		local Enabled = false
+		local v1 = false
 		
 		for i = #p1, 1, -1 do
-			local v1 = p1[i]
-			local StableKey = v1.stable_key
+			local v2 = p1[i]
+			local StableKey = v2.stable_key
 			
 			if ByKey[StableKey] == nil then
 				local Entry = T1[StableKey]
 				
-				if Entry ~= nil and (Entry == v1 or itemContentsEqual(Entry, v1)) then
-					v1 = Entry
+				if Entry ~= nil and (Entry == v2 or itemContentsEqual(Entry, v2)) then
+					v2 = Entry
 				end
-				table.insert(Buffer, v1)
-				ByKey[StableKey] = v1
-				Enabled = Enabled or T[#Buffer] ~= v1
+				table.insert(Buffer, v2)
+				ByKey[StableKey] = v2
+				v1 = v1 or T[#Buffer] ~= v2
 			end
 		end
-		return if p2 == nil or Enabled or #Buffer ~= #T then { items = Buffer, byKey = ByKey } else p2
+		return if p2 == nil or v1 or #Buffer ~= #T then { items = Buffer, byKey = ByKey } else p2
 	end,
 	getKey = function(p3)
 		return p3.stable_key

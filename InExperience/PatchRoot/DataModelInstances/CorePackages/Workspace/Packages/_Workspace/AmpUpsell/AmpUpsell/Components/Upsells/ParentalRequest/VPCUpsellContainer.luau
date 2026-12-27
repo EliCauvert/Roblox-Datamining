@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
-
-local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local ReactModule = require(Parent.React)
 local VPCApiProviderModule = require(AmpUpsell.Common.VPCApiProvider)
@@ -70,7 +67,7 @@ return function(p1)
 	local UseStateResult6, UseStateResult2_5 = ReactModule.useState("")
 	local UseNavigationResult = UseNavigationFunction()
 	
-	local function openExternalBrowser(p2, p3) --[[ Line: 109 | Recovered 1 call inlined by the compiler ]]
+	local function _(p2, p3)
 		-- upvalues: ArgCheckModule (upval)
 		ArgCheckModule.isNotNil(p2, "linking")
 		ArgCheckModule.isType(p3, "string", "url")
@@ -78,11 +75,15 @@ return function(p1)
 	end
 	
 	local function OpenPrivacyPolicyLink()
-		-- upvalues: GetFFlagEnableExternalBrowserForVPCPrivacyPolicyModule (upval), v1 (ref), v2 (ref), GetFStringPrivacyPolicyLinkModule (upval), ArgCheckModule (upval), UseNavigationResult (copy), AppScreensModule (upval), UseLocalizationResult (copy), openExternalBrowser (copy)
+		-- upvalues: GetFFlagEnableExternalBrowserForVPCPrivacyPolicyModule (upval), v1 (ref), v2 (ref), GetFStringPrivacyPolicyLinkModule (upval), ArgCheckModule (upval), UseNavigationResult (copy), AppScreensModule (upval), UseLocalizationResult (copy)
 		if GetFFlagEnableExternalBrowserForVPCPrivacyPolicyModule() and v1 then
 			local v3 = v2
 			local FStringPrivacyPolicyLinkModule = GetFStringPrivacyPolicyLinkModule()
-			openExternalBrowser(v3, FStringPrivacyPolicyLinkModule)
+			ArgCheckModule.isNotNil(v3, "linking")
+			ArgCheckModule.isType(FStringPrivacyPolicyLinkModule, "string", "url")
+			v3:openURL(FStringPrivacyPolicyLinkModule)
+			
+			return
 		else
 			UseNavigationResult.navigate(AppScreensModule.GenericWebPage, {
 				detail = GetFStringPrivacyPolicyLinkModule(),
@@ -108,6 +109,8 @@ return function(p1)
 		
 		if p2 == "" then
 			UseStateResult2_5("")
+			
+			return
 		else
 			UseStateResult2_5(UseLocalizationResult.errorText)
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 45.0ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local NotificationService = game:GetService("NotificationService")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
@@ -10,11 +7,9 @@ local TutilsModule = require(Parent.tutils)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local _ = require(Parent.Http)
 local RoactUtilsModule = require(Parent.RoactUtils)
-local SignalsReactModule = require(Parent.SignalsReact)
 local AvatarExperienceNavigationModule = require(Parent.AvatarExperienceNavigation)
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local ToastRoduxModule = require(Parent.ToastRodux)
-local RobloxSubscriptionPurchaseAppModule = require(Parent.RobloxSubscriptionPurchaseApp)
 local CryoModule = require(Parent.Cryo)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local RobloxEventReceiver = require(Parent.RealtimeDelivery).RobloxEventReceiver
@@ -32,7 +27,7 @@ local ToastType = ToastRoduxModule.Enums.ToastType
 local AvatarScreenProperties = AvatarExperienceNavigationModule.AvatarRoute.AvatarScreenProperties
 local DiscountTypeEnum = AvatarExperienceCommonModule.Enums.DiscountTypeEnum
 local PurchaseItemsModule = require(AvatarExperienceCatalog.Requests.PurchaseItems)
-local GetRobloxSubscriptionProductsFunction = RobloxSubscriptionPurchaseAppModule.Network.getRobloxSubscriptionProducts
+local GetRobloxSubscriptionProductsFunction = require(Parent.RobloxSubscriptionPurchaseApp).Network.getRobloxSubscriptionProducts
 local AvatarLastEquippedStateStore = AvatarExperienceCommonModule.Stores.AvatarLastEquippedStateStore.avatarLastEquippedStateStore
 local MapPurchaseItemsResponseModule = require(AvatarExperienceCatalog.Requests.PurchaseItems.mapPurchaseItemsResponse)
 local GetEquippableAssetsFromTryOnItemsModule = require(AvatarExperienceCatalog.Utils.TryOns.getEquippableAssetsFromTryOnItems)
@@ -42,7 +37,7 @@ local _ = require(AvatarExperienceCatalog.Stores.createAXShoppingCartStore)
 local GetIsInsufficientRobuxErrorFunction = AvatarExperienceCommonModule.Utils.getIsInsufficientRobuxError
 local UseAXCatalogStoreContextModule = require(AvatarExperienceCatalog.Context.useAXCatalogStoreContext)
 local UseOffersCartPricingCalculationsForCartItemsModule = require(AvatarExperienceCatalog.Hooks.useOffersCartPricingCalculationsForCartItems)
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseNetworkingFunction = AvatarExperienceCommonModule.Hooks.useNetworking
 local UseAvatarRouteFunction = AvatarExperienceNavigationModule.AvatarRoute.Hooks.useAvatarRoute
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
@@ -121,15 +116,15 @@ local function selectTryOnBodyPartColorRangeIds(p1)
 	return p1.AvatarExperience.AvatarScene.OutfitTryOn.BodyPartColorRangeIds
 end
 
-local function selectAssetInfos(p1) --[[ Line: 148 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	return p1.AvatarExperience.Common.AssetInfos or {}
 end
 
-local function selectBundleInfos(p1) --[[ Line: 152 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	return p1.AvatarExperience.Common.BundleInfos or {}
 end
 
-local function selectCollectibles(p1) --[[ Line: 156 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	return p1.AvatarExperience.Common.Collectibles or {}
 end
 
@@ -147,7 +142,7 @@ local function selectUserRobux(p1)
 	return if LocalUserId and p1.UserRobux then p1.UserRobux[LocalUserId] else nil
 end
 
-local function v71(p1)
+local function v69(p1)
 	-- upvalues: AXFixSelectUserRobloxSubscriptionNil (copy)
 	local LocalUserId = p1.LocalUserId
 	
@@ -155,36 +150,36 @@ local function v71(p1)
 end
 
 local function selectItemInfoForTryOnItems(p1)
-	-- upvalues: Constants (copy), FFlagAXDurablesForMIS (copy), selectAssetInfos (copy), selectBundleInfos (copy), selectCollectibles (copy)
-	local SelectAssetInfosResult = selectAssetInfos(p1)
-	local SelectBundleInfosResult = selectBundleInfos(p1)
-	local SelectCollectiblesResult = selectCollectibles(p1)
+	-- upvalues: Constants (copy), FFlagAXDurablesForMIS (copy)
+	local AssetInfos = p1.AvatarExperience.Common.AssetInfos or {}
+	local BundleInfos = p1.AvatarExperience.Common.BundleInfos or {}
+	local Collectibles = p1.AvatarExperience.Common.Collectibles or {}
 	local List = {}
 	
-	for _, TryOnItem in p1.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems do
-		if TryOnItem.itemId == Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then
+	for _, tryOnItem in p1.AvatarExperience.AvatarScene.OutfitTryOn.TryOnItems do
+		if tryOnItem.itemId == Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then
 			table.insert(List, {
-				itemId = TryOnItem.itemId,
-				itemType = TryOnItem.itemType,
-				itemData = TryOnItem.itemData,
-				collectibleItemId = TryOnItem.itemId,
-				ordering = TryOnItem.itemRecency
+				itemId = tryOnItem.itemId,
+				itemType = tryOnItem.itemType,
+				itemData = tryOnItem.itemData,
+				collectibleItemId = tryOnItem.itemId,
+				ordering = tryOnItem.itemRecency
 			})
 		else
-			local SelectAssetInfosResultEntry = if TryOnItem.itemType == Enum.AvatarItemType.Asset.Name then SelectAssetInfosResult[TryOnItem.itemId] else SelectBundleInfosResult[TryOnItem.itemId]
-			local CollectibleItemId = if SelectAssetInfosResultEntry then SelectAssetInfosResultEntry.collectibleItemId else nil
-			local CollectiblesItem = if CollectibleItemId and SelectCollectiblesResult.CollectiblesItemInfo then SelectCollectiblesResult.CollectiblesItemInfo[CollectibleItemId] else nil
+			local AssetInfo = if tryOnItem.itemType == Enum.AvatarItemType.Asset.Name then AssetInfos[tryOnItem.itemId] else BundleInfos[tryOnItem.itemId]
+			local CollectibleItemId = if AssetInfo then AssetInfo.collectibleItemId else nil
+			local CollectiblesItem = if CollectibleItemId and Collectibles.CollectiblesItemInfo then Collectibles.CollectiblesItemInfo[CollectibleItemId] else nil
 			
-			if SelectAssetInfosResultEntry and CollectibleItemId and CollectiblesItem then
+			if AssetInfo and CollectibleItemId and CollectiblesItem then
 				table.insert(List, {
-					itemId = TryOnItem.itemId,
-					itemType = TryOnItem.itemType,
-					itemData = SelectAssetInfosResultEntry,
+					itemId = tryOnItem.itemId,
+					itemType = tryOnItem.itemType,
+					itemData = AssetInfo,
 					collectibleItemId = CollectibleItemId,
-					ordering = TryOnItem.itemRecency,
+					ordering = tryOnItem.itemRecency,
 					collectibleItemInfo = CollectiblesItem,
-					resellableInstances = if SelectCollectiblesResult.CollectiblesResellableInstances then SelectCollectiblesResult.CollectiblesResellableInstances[CollectibleItemId] else nil,
-					selectedTimedOptionIndex = if FFlagAXDurablesForMIS then TryOnItem.selectedTimedOptionIndex else nil
+					resellableInstances = if Collectibles.CollectiblesResellableInstances then Collectibles.CollectiblesResellableInstances[CollectibleItemId] else nil,
+					selectedTimedOptionIndex = if FFlagAXDurablesForMIS then tryOnItem.selectedTimedOptionIndex else nil
 				})
 			end
 		end
@@ -192,11 +187,11 @@ local function selectItemInfoForTryOnItems(p1)
 	return List
 end
 
-local function v73(JoinResults, DiscountedItemsFromOffers)
+local function v71(JoinResults, DiscountedItemsFromOffers)
 	local List = {}
 	
-	for _, JoinResult in JoinResults do
-		local Copy = table.clone(JoinResult)
+	for _, joinResult in JoinResults do
+		local Copy = table.clone(joinResult)
 		
 		if DiscountedItemsFromOffers[Copy.collectibleItemId] then
 			Copy.discountInformation = DiscountedItemsFromOffers[Copy.collectibleItemId].discountInformation or {}
@@ -209,7 +204,7 @@ local function v73(JoinResults, DiscountedItemsFromOffers)
 end
 
 return function(p2)
-	-- upvalues: Parent (copy), UseAXCatalogStoreContextModule (copy), UseNavigationFunction (copy), UseAvatarRouteFunction (copy), UseNetworkingFunction (copy), UseDispatchFunction (copy), FFlagAXMISWithOffers (copy), UseSaveOptionsStoredValuesModule (copy), UseSignalStateFunction (copy), FFlagAXUnifiedEventStrictPayloads (copy), UseSelectorFunction (copy), selectScreenSize (copy), FFlagAXMISWithBlackbird (copy), ReactModule (copy), selectTryOnItems (copy), TutilsModule (copy), selectTryOnBodyColor3s (copy), selectTryOnBodyScales (copy), selectTryOnBodyPartColorRangeIds (copy), selectTryOnLookId (copy), FFlagAXCatalogMakeupSupport (copy), v1 (ref), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), v2 (ref), v3 (ref), selectAvatarSceneLooks (copy), selectItemInfoForTryOnItems (copy), selectShouldTryOnWithoutEquippedItems (copy), selectLocalUserId (copy), selectUserRobux (copy), v71 (copy), UseLocalizationFunction (copy), LocalizationRoactContext (copy), UseAppPolicyFunction (copy), UseNavigationFocusFunction (copy), FFlagAXEnableExpiredUserLookCheckout (copy), RobloxEventReceiver (copy), NotificationService (copy), AvatarScreen (copy), GetRobloxSubscriptionProductsFunction (copy), MutedErrorFunction (copy), UseOffersCartPricingCalculationsForCartItemsModule (copy), CryoModule (copy), Constants (copy), ReportBackgroundUserActionCounter (copy), UnifiedEventLogEnums (copy), GetDeselectedItemPositionModule (copy), UnifiedSelectionListStore (copy), CartIdService (copy), GetMarketplaceUnifiedAssetTypeFunction (copy), GetMarketplaceUnifiedBundleTypeFunction (copy), SendPartialUnifiedEventForDeferredActionFunction (copy), GetUnifiedLoggingSurfaceFunction (copy), FFlagAXDurablesForMIS (copy), SetSelectedTimedOptionModule (copy), v73 (copy), FIntBlackbirdUpsellMinPriceForDiscountInclusive (copy), FIntBlackbirdUpsellMaxPriceForDiscountInclusive (copy), ToastType (copy), SetCurrentToastMessageFunction (copy), GetTryOnItemsContainsOnlyMakeupTypesModule (copy), FFlagAXMISSaveWearFix (copy), SaveAsMakeupLookThunkModule (copy), SaveAsAvatarThunkModule (copy), GetTryOnItemReducerKeyFunction (copy), FFlagAXRevertEquippedAssetsAfterLayeringTryOnMakeup (copy), AvatarLastEquippedStateStore (copy), GetEquippableAssetsFromTryOnItemsModule (copy), PurchaseItemsSuccessThunkModule (copy), DiscountTypeEnum (copy), CloseCentralOverlayFunction (copy), PromiseModule (copy), AvatarScreenProperties (copy), GetUnifiedEventsForMISFunction (copy), SendUnifiedEventsForMultiItemShoppingFunction (copy), PurchaseItemsModule (copy), MapPurchaseItemsResponseModule (copy), GetIsInsufficientRobuxErrorFunction (copy)
+	-- upvalues: Parent (copy), UseAXCatalogStoreContextModule (copy), UseNavigationFunction (copy), UseAvatarRouteFunction (copy), UseNetworkingFunction (copy), UseDispatchFunction (copy), FFlagAXMISWithOffers (copy), UseSaveOptionsStoredValuesModule (copy), UseSignalStateFunction (copy), FFlagAXUnifiedEventStrictPayloads (copy), UseSelectorFunction (copy), selectScreenSize (copy), FFlagAXMISWithBlackbird (copy), ReactModule (copy), selectTryOnItems (copy), TutilsModule (copy), selectTryOnBodyColor3s (copy), selectTryOnBodyScales (copy), selectTryOnBodyPartColorRangeIds (copy), selectTryOnLookId (copy), FFlagAXCatalogMakeupSupport (copy), v1 (ref), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), v2 (ref), v3 (ref), selectAvatarSceneLooks (copy), selectItemInfoForTryOnItems (copy), selectShouldTryOnWithoutEquippedItems (copy), selectLocalUserId (copy), selectUserRobux (copy), v69 (copy), UseLocalizationFunction (copy), LocalizationRoactContext (copy), UseAppPolicyFunction (copy), UseNavigationFocusFunction (copy), FFlagAXEnableExpiredUserLookCheckout (copy), RobloxEventReceiver (copy), NotificationService (copy), AvatarScreen (copy), GetRobloxSubscriptionProductsFunction (copy), MutedErrorFunction (copy), UseOffersCartPricingCalculationsForCartItemsModule (copy), CryoModule (copy), Constants (copy), ReportBackgroundUserActionCounter (copy), UnifiedEventLogEnums (copy), GetDeselectedItemPositionModule (copy), UnifiedSelectionListStore (copy), CartIdService (copy), GetMarketplaceUnifiedAssetTypeFunction (copy), GetMarketplaceUnifiedBundleTypeFunction (copy), SendPartialUnifiedEventForDeferredActionFunction (copy), GetUnifiedLoggingSurfaceFunction (copy), FFlagAXDurablesForMIS (copy), SetSelectedTimedOptionModule (copy), v71 (copy), FIntBlackbirdUpsellMinPriceForDiscountInclusive (copy), FIntBlackbirdUpsellMaxPriceForDiscountInclusive (copy), ToastType (copy), SetCurrentToastMessageFunction (copy), GetTryOnItemsContainsOnlyMakeupTypesModule (copy), FFlagAXMISSaveWearFix (copy), SaveAsMakeupLookThunkModule (copy), SaveAsAvatarThunkModule (copy), GetTryOnItemReducerKeyFunction (copy), FFlagAXRevertEquippedAssetsAfterLayeringTryOnMakeup (copy), AvatarLastEquippedStateStore (copy), GetEquippableAssetsFromTryOnItemsModule (copy), PurchaseItemsSuccessThunkModule (copy), DiscountTypeEnum (copy), CloseCentralOverlayFunction (copy), PromiseModule (copy), AvatarScreenProperties (copy), GetUnifiedEventsForMISFunction (copy), SendUnifiedEventsForMultiItemShoppingFunction (copy), PurchaseItemsModule (copy), MapPurchaseItemsResponseModule (copy), GetIsInsufficientRobuxErrorFunction (copy)
 	local PurchasePromptLiteModule = require(Parent.PurchasePromptLite)
 	local ShoppingCartStore = UseAXCatalogStoreContextModule().shoppingCartStore
 	local UseNavigationResult = UseNavigationFunction()
@@ -258,7 +253,7 @@ return function(p2)
 	local UseSelectorResult11 = UseSelectorFunction(selectShouldTryOnWithoutEquippedItems)
 	local UseSelectorResult12 = UseSelectorFunction(selectLocalUserId)
 	local UseSelectorResult13 = UseSelectorFunction(selectUserRobux)
-	local UseSelectorResult14 = if FFlagAXMISWithBlackbird then UseSelectorFunction(v71) else nil
+	local UseSelectorResult14 = if FFlagAXMISWithBlackbird then UseSelectorFunction(v69) else nil
 	local UseLocalizationResult = UseLocalizationFunction({
 		purchaseFailedTitle = "Feature.Catalog.Title.Checkout.PurchaseFailedSingular",
 		purchaseFailedUnknownError = "CoreScripts.PurchasePrompt.PurchaseFailed.UnknownFailureNoItemName",
@@ -338,6 +333,8 @@ return function(p2)
 		if FFlagAXEnableExpiredUserLookCheckout then
 			if UseSelectorResult10 and #UseSelectorResult10 <= 0 and (Name == AvatarScreen.Checkout or Name == AvatarScreen.ExpiredUserLookCheckout) then
 				UseNavigationResult.goBack()
+				
+				return
 			end
 		elseif UseSelectorResult10 and #UseSelectorResult10 <= 0 then
 			UseNavigationResult.goBack()
@@ -356,102 +353,15 @@ return function(p2)
 		return FFlagAXEnableExpiredUserLookCheckout and Name == AvatarScreen.ExpiredUserLookCheckout or Name == AvatarScreen.Checkout
 	end, { UseAvatarRouteResult })
 	local UseOffersCartPricingCalculationsForCartItemsModuleResult = if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModule(UseSignalStateResult, UseMemoResult1, v5) else nil
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult (copy), CryoModule (upval), Constants (upval), p2 (copy), ReportBackgroundUserActionCounter (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetDeselectedItemPositionModule (upval), UnifiedSelectionListStore (upval), CartIdService (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval), UseSelectorResult (copy), SendPartialUnifiedEventForDeferredActionFunction (upval), GetUnifiedLoggingSurfaceFunction (upval), UseAvatarRouteResult (copy), FFlagAXDurablesForMIS (upval), ShoppingCartStore (copy), UseDispatchResult (copy), SetSelectedTimedOptionModule (upval), FFlagAXMISWithOffers (upval), UseOffersCartPricingCalculationsForCartItemsModuleResult (ref), v73 (upval)
-		local JoinResults = {}
-		
-		for i, Value in UseSignalStateResult do
-			table.insert(JoinResults, CryoModule.Dictionary.join(Value, {
-				onActivated = function()
-					-- upvalues: Value (copy), Constants (upval), p2 (upval)
-					if Value.itemId == Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then return end
-					if p2.onOpenItemDetailsPage then
-						p2.onOpenItemDetailsPage(Value.itemId, Value.itemType, Value.itemSubType)
-					end
-				end,
-				onRemove = function()
-					-- upvalues: p2 (upval), ReportBackgroundUserActionCounter (upval), Value (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetDeselectedItemPositionModule (upval), UnifiedSelectionListStore (upval), CartIdService (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval), i (copy), UseSelectorResult (upval), SendPartialUnifiedEventForDeferredActionFunction (upval), GetUnifiedLoggingSurfaceFunction (upval), UseAvatarRouteResult (upval)
-					if p2.onRemoveItem then
-						ReportBackgroundUserActionCounter.reportIfAvatarBackgroundAsset("RemoveTryOn", Value.itemType, Value.itemSubType)
-						p2.onRemoveItem(Value.itemId, Value.itemType)
-						
-						if FFlagAXMISEnableMultiShoppingUnifiedEvents then
-							local Asset = if Value.itemType == "Asset" then UnifiedEventLogEnums.MarketplaceUnifiedItemType.ASSET elseif Value.itemType == "Bundle" then UnifiedEventLogEnums.MarketplaceUnifiedItemType.BUNDLE else nil
-							local GridPositionRow = nil
-							local GridPositionColumn = nil
-							local ElementSizeHeight = nil
-							local ElementSizeWidth = nil
-							local ScreenSizeHeight = nil
-							local ScreenSizeWidth = nil
-							
-							if FFlagAXUnifiedEventStrictPayloads then
-								local DeselectedItemPositionModule = GetDeselectedItemPositionModule(UnifiedSelectionListStore.getSelectionList(), Value.itemId, Asset)
-								GridPositionRow = DeselectedItemPositionModule.gridPositionRow
-								GridPositionColumn = DeselectedItemPositionModule.gridPositionColumn
-								ElementSizeHeight = DeselectedItemPositionModule.elementSizeHeight
-								ElementSizeWidth = DeselectedItemPositionModule.elementSizeWidth
-								ScreenSizeHeight = DeselectedItemPositionModule.screenSizeHeight
-								ScreenSizeWidth = DeselectedItemPositionModule.screenSizeWidth
-							end
-							SendPartialUnifiedEventForDeferredActionFunction({
-								action = UnifiedEventLogEnums.MarketplaceUnifiedAction.ITEM_DESELECTED,
-								cartId = CartIdService.getCartId(),
-								itemId = Value.itemId,
-								itemType = if FFlagAXUnifiedEventStrictPayloads then if Value.itemType == "Asset" then UnifiedEventLogEnums.MarketplaceUnifiedItemType.ASSET else UnifiedEventLogEnums.MarketplaceUnifiedItemType.BUNDLE else Asset,
-								assetType = if Value.itemType == "Asset" then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedAssetTypeFunction(Value.itemSubType) else Value.itemSubType else nil,
-								bundleType = if Value.itemType == "Asset" then nil elseif FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedBundleTypeFunction(Value.itemSubType) else Value.itemSubType,
-								gridPositionRow = if FFlagAXUnifiedEventStrictPayloads then GridPositionRow or i else nil,
-								gridPositionColumn = if FFlagAXUnifiedEventStrictPayloads then GridPositionColumn or 1 else nil,
-								elementSizeHeight = if FFlagAXUnifiedEventStrictPayloads then ElementSizeHeight else nil,
-								elementSizeWidth = if FFlagAXUnifiedEventStrictPayloads then ElementSizeWidth else nil,
-								screenSizeHeight = if FFlagAXUnifiedEventStrictPayloads then ScreenSizeHeight or (if UseSelectorResult then math.round(UseSelectorResult.Y) else nil) else nil,
-								screenSizeWidth = if FFlagAXUnifiedEventStrictPayloads then ScreenSizeWidth or (if UseSelectorResult then math.round(UseSelectorResult.X) else nil) else nil
-							}, if FFlagAXUnifiedEventStrictPayloads then {
-								surface = GetUnifiedLoggingSurfaceFunction(UseAvatarRouteResult)
-							} else nil)
-						end
-					end
-				end,
-				onTimedOptionPriceChanged = if FFlagAXDurablesForMIS then function(p3, Days)
-					-- upvalues: ShoppingCartStore (upval), Value (copy), CryoModule (upval), UseDispatchResult (upval), SetSelectedTimedOptionModule (upval)
-					if ShoppingCartStore.updateItemPrice then
-						if Value.timedOptions then
-							UseDispatchResult(SetSelectedTimedOptionModule({
-								itemId = Value.itemId,
-								itemType = Value.itemType,
-								selectedTimedOptionIndex = CryoModule.List.findWhere(Value.timedOptions, function(p4): boolean
-									-- upvalues: Days (copy)
-									return p4.days == Days
-								end) or #Value.timedOptions
-							}))
-						end
-						ShoppingCartStore.updateItemPrice(Value.itemId, Value.itemType, p3, Days)
-					end
-				end else nil
-			}))
-		end
-		if FFlagAXMISWithOffers and UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers and #CryoModule.Dictionary.keys(UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers) > 0 then
-			JoinResults = v73(JoinResults, UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers)
-		end
-		return JoinResults
-	end, {
-		UseSignalStateResult,
-		if FFlagAXUnifiedEventStrictPayloads then UseSelectorResult else nil,
-		if FFlagAXUnifiedEventStrictPayloads then UseAvatarRouteResult else nil,
-		p2.onOpenItemDetailsPage, p2.onRemoveItem,
-		if FFlagAXDurablesForMIS then ShoppingCartStore else nil,
-		if FFlagAXDurablesForMIS then UseDispatchResult else nil,
-		if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers else nil
-	})
-	local UseMemoResult3 = if FFlagAXEnableExpiredUserLookCheckout then ReactModule.useMemo(function(): boolean
+	local UseMemoResult2 = if FFlagAXEnableExpiredUserLookCheckout then ReactModule.useMemo(function(): boolean
 		-- upvalues: UseAvatarRouteResult (copy), AvatarScreen (upval)
 		return (UseAvatarRouteResult and (UseAvatarRouteResult.current and UseAvatarRouteResult.current.name)) == AvatarScreen.ExpiredUserLookCheckout
 	end, { UseAvatarRouteResult }) else nil
-	local UseMemoResult4 = if FFlagAXMISWithBlackbird then ReactModule.useMemo(function(): boolean
+	local UseMemoResult3 = if FFlagAXMISWithBlackbird then ReactModule.useMemo(function(): boolean
 		-- upvalues: UseSelectorResult14 (copy), UseAppPolicyResult1 (copy), FFlagAXMISWithOffers (upval), CryoModule (upval), UseOffersCartPricingCalculationsForCartItemsModuleResult (ref), UseSignalStateResult (copy), FIntBlackbirdUpsellMinPriceForDiscountInclusive (upval), FIntBlackbirdUpsellMaxPriceForDiscountInclusive (upval)
 		if not UseSelectorResult14 and not UseAppPolicyResult1 and (not FFlagAXMISWithOffers or FFlagAXMISWithOffers and #CryoModule.Dictionary.keys(UseOffersCartPricingCalculationsForCartItemsModuleResult.offersAvailable) == 0) then
-			for _, Value in UseSignalStateResult do
-				if FIntBlackbirdUpsellMinPriceForDiscountInclusive <= Value.priceInRobux and Value.priceInRobux <= FIntBlackbirdUpsellMaxPriceForDiscountInclusive and (not Value.isOwned or Value.isOwned and Value.expirationTime) then
+			for _, value in UseSignalStateResult do
+				if FIntBlackbirdUpsellMinPriceForDiscountInclusive <= value.priceInRobux and value.priceInRobux <= FIntBlackbirdUpsellMaxPriceForDiscountInclusive and (not value.isOwned or value.isOwned and value.expirationTime) then
 					return true
 				end
 			end
@@ -463,64 +373,18 @@ return function(p2)
 		UseSignalStateResult,
 		if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.offersAvailable else nil
 	}) else nil
-	local UseResult = ReactModule.useCallback(function(p3, p4, _)
-		-- upvalues: p2 (copy)
-		if p2.onRemoveItem then
-			p2.onRemoveItem(p3, p4)
-		end
-	end, {
-		p2.onRemoveItem,
-		UseSelectorResult1,
-		UseNavigationResult
-	})
-	local UseResult1 = ReactModule.useCallback(function(p3, p4, p5)
-		-- upvalues: p2 (copy)
-		if p2.onOpenItemDetailsPage then
-			p2.onOpenItemDetailsPage(p3, p4, p5)
-		end
-	end, { p2.onOpenItemDetailsPage })
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseNavigationResult (copy), AvatarScreen (upval)
-		UseNavigationResult.navigate(AvatarScreen.CartUnavailableItemsPrompt)
-	end, { UseNavigationResult })
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), UseStateResult (copy), FFlagAXMISWithOffers (upval), UseSaveOptionsStoredValuesModuleResult (copy)
-		UseStateResult2(not UseStateResult)
-		
-		if FFlagAXMISWithOffers and UseSaveOptionsStoredValuesModuleResult then
-			UseSaveOptionsStoredValuesModuleResult.setWearAfterPurchase(not UseStateResult)
-		end
-	end, {
-		UseStateResult,
-		if FFlagAXMISWithOffers then UseSaveOptionsStoredValuesModuleResult else nil
-	})
-	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2_1 (copy), UseStateResult1 (copy), FFlagAXMISWithOffers (upval), UseSaveOptionsStoredValuesModuleResult (copy)
-		UseStateResult2_1(not UseStateResult1)
-		
-		if FFlagAXMISWithOffers and UseSaveOptionsStoredValuesModuleResult then
-			UseSaveOptionsStoredValuesModuleResult.setAddToAvatars(not UseStateResult1)
-		end
-	end, {
-		UseStateResult1,
-		if FFlagAXMISWithOffers then UseSaveOptionsStoredValuesModuleResult else nil
-	})
-	local UseResult5 = if FFlagAXMISWithOffers then ReactModule.useCallback(function()
-		-- upvalues: Callback2 (ref), IsSaveOptionsOpen (ref)
-		Callback2(not IsSaveOptionsOpen)
-	end, { IsSaveOptionsOpen }) else nil
-	local UseResult6 = ReactModule.useCallback(function()
+	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseSignalStateResult (copy), Constants (upval), FFlagAXMISWithOffers (upval), UseOffersCartPricingCalculationsForCartItemsModuleResult (ref), FFlagAXDurablesForMIS (upval)
 		local List = {}
 		
-		for _, Value in UseSignalStateResult do
-			if Value.itemId ~= Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then
-				local DiscountedItemsFromOffer = if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers[Value.collectibleItemId] else nil
+		for _, value in UseSignalStateResult do
+			if value.itemId ~= Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then
+				local DiscountedItemsFromOffer = if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers[value.collectibleItemId] else nil
 				table.insert(List, {
-					agreedPriceRobux = if FFlagAXMISWithOffers and DiscountedItemsFromOffer then DiscountedItemsFromOffer.priceInRobux else Value.priceInRobux,
-					collectibleProductId = Value.collectibleProductId,
-					collectibleItemId = if FFlagAXMISWithOffers then Value.collectibleItemId else nil,
-					rentalOption = if FFlagAXDurablesForMIS and Value.selectedTimedOptionDays and Value.selectedTimedOptionDays > 0 then { durationDays = Value.selectedTimedOptionDays } else nil,
+					agreedPriceRobux = if FFlagAXMISWithOffers and DiscountedItemsFromOffer then DiscountedItemsFromOffer.priceInRobux else value.priceInRobux,
+					collectibleProductId = value.collectibleProductId,
+					collectibleItemId = if FFlagAXMISWithOffers then value.collectibleItemId else nil,
+					rentalOption = if FFlagAXDurablesForMIS and value.selectedTimedOptionDays and value.selectedTimedOptionDays > 0 then { durationDays = value.selectedTimedOptionDays } else nil,
 					offerIds = if FFlagAXMISWithOffers and DiscountedItemsFromOffer then DiscountedItemsFromOffer.offerIdsApplied else nil
 				})
 			end
@@ -530,7 +394,7 @@ return function(p2)
 		UseSignalStateResult,
 		if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult else nil
 	})
-	local UseResult7 = ReactModule.useCallback(function()
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseLocalizationResult (copy), ToastType (upval), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval)
 		UseDispatchResult(SetCurrentToastMessageFunction({
 			isLocalized = true,
@@ -539,10 +403,10 @@ return function(p2)
 			toastType = ToastType.SuccessConfirmation
 		}))
 	end, { UseDispatchResult, UseLocalizationResult })
-	local UseResult8 = ReactModule.useCallback(function(p3)
-		-- upvalues: FFlagAXCatalogMakeupSupport (upval), GetTryOnItemsContainsOnlyMakeupTypesModule (upval), UseSelectorResult9 (copy), UseSelectorResult6 (copy), UseSelectorResult5 (copy), FFlagAXMISSaveWearFix (upval), UseDispatchResult (copy), SaveAsMakeupLookThunkModule (upval), UseNetworkingResult (copy), p2 (copy), SaveAsAvatarThunkModule (upval), UseResult7 (copy)
+	local UseResult2 = ReactModule.useCallback(function(p3)
+		-- upvalues: FFlagAXCatalogMakeupSupport (upval), GetTryOnItemsContainsOnlyMakeupTypesModule (upval), UseSelectorResult9 (copy), UseSelectorResult6 (copy), UseSelectorResult5 (copy), FFlagAXMISSaveWearFix (upval), UseDispatchResult (copy), SaveAsMakeupLookThunkModule (upval), UseNetworkingResult (copy), p2 (copy), SaveAsAvatarThunkModule (upval), UseResult1 (copy)
 		if not FFlagAXCatalogMakeupSupport then
-			UseDispatchResult(SaveAsAvatarThunkModule(if UseSelectorResult9 and UseSelectorResult9[UseSelectorResult5] and UseSelectorResult9[UseSelectorResult5].name then UseSelectorResult9[UseSelectorResult5].name else "Avatar", p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn, p3, UseResult7))
+			UseDispatchResult(SaveAsAvatarThunkModule(if UseSelectorResult9 and UseSelectorResult9[UseSelectorResult5] and UseSelectorResult9[UseSelectorResult5].name then UseSelectorResult9[UseSelectorResult5].name else "Avatar", p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn, p3, UseResult1))
 			
 			return
 		end
@@ -550,24 +414,26 @@ return function(p2)
 		local Name = if UseSelectorResult9 and UseSelectorResult9[UseSelectorResult5] and UseSelectorResult9[UseSelectorResult5].name then UseSelectorResult9[UseSelectorResult5].name elseif UseSelectorResult9 and UseSelectorResult9[UseSelectorResult6] and UseSelectorResult9[UseSelectorResult6].name then UseSelectorResult9[UseSelectorResult6].name elseif TryOnItemsContainsOnlyMakeupTypesModule then "Makeup" else "Avatar"
 		
 		if not TryOnItemsContainsOnlyMakeupTypesModule then
-			UseDispatchResult(SaveAsAvatarThunkModule(Name, p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn, p3, UseResult7))
+			UseDispatchResult(SaveAsAvatarThunkModule(Name, p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn, p3, UseResult1))
 			
 			return
 		end
 		if FFlagAXMISSaveWearFix then
 			UseDispatchResult(SaveAsMakeupLookThunkModule(UseNetworkingResult, Name, p3, nil, p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn))
+			
+			return
 		else
 			UseDispatchResult(SaveAsMakeupLookThunkModule(UseNetworkingResult, Name, p3))
 		end
 	end, {
-		UseDispatchResult, UseResult7,
+		UseDispatchResult, UseResult1,
 		p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn,
 		UseSelectorResult9, UseSelectorResult5,
 		if FFlagAXCatalogMakeupSupport then UseNetworkingResult else nil,
 		if FFlagAXCatalogMakeupSupport then UseSelectorResult6 else nil
 	})
-	local UseResult9 = ReactModule.useCallback(function(p3, p4)
-		-- upvalues: ShoppingCartStore (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), UseSelectorResult9 (copy), UseSelectorResult5 (copy), UseSelectorResult6 (copy), p2 (copy), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval), UseContextResult (copy), ToastType (upval), GetTryOnItemReducerKeyFunction (upval), UseStateResult1 (copy), UseResult8 (copy), FFlagAXMISSaveWearFix (upval), FFlagAXRevertEquippedAssetsAfterLayeringTryOnMakeup (upval), AvatarLastEquippedStateStore (upval), UseStateResult (copy), GetEquippableAssetsFromTryOnItemsModule (upval), PurchaseItemsSuccessThunkModule (upval), UseSelectorResult11 (copy), UseSelectorResult2 (copy), UseSelectorResult3 (copy), UseSelectorResult4 (copy)
+	local UseResult3 = ReactModule.useCallback(function(p3, p4)
+		-- upvalues: ShoppingCartStore (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), UseSelectorResult9 (copy), UseSelectorResult5 (copy), UseSelectorResult6 (copy), p2 (copy), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval), UseContextResult (copy), ToastType (upval), GetTryOnItemReducerKeyFunction (upval), UseStateResult1 (copy), UseResult2 (copy), FFlagAXMISSaveWearFix (upval), FFlagAXRevertEquippedAssetsAfterLayeringTryOnMakeup (upval), AvatarLastEquippedStateStore (upval), UseStateResult (copy), GetEquippableAssetsFromTryOnItemsModule (upval), PurchaseItemsSuccessThunkModule (upval), UseSelectorResult11 (copy), UseSelectorResult2 (copy), UseSelectorResult3 (copy), UseSelectorResult4 (copy)
 		local UpdateCartFromPurchaseResponseResult = ShoppingCartStore.updateCartFromPurchaseResponse(p3)
 		local BoughtItems = UpdateCartFromPurchaseResponseResult.boughtItems
 		local EquippableItems = UpdateCartFromPurchaseResponseResult.equippableItems
@@ -589,9 +455,9 @@ return function(p2)
 				Tbl1.itemId = UseSelectorResult6
 			end
 		end
-		for _, NeedDataRefeshItem in NeedDataRefeshItems do
+		for _, needDataRefeshItem in NeedDataRefeshItems do
 			if p2.fetchItemData then
-				p2.fetchItemData(NeedDataRefeshItem.itemId, NeedDataRefeshItem.itemType)
+				p2.fetchItemData(needDataRefeshItem.itemId, needDataRefeshItem.itemType)
 			end
 		end
 		UseDispatchResult(SetCurrentToastMessageFunction({
@@ -601,37 +467,37 @@ return function(p2)
 		}))
 		local List = {}
 		
-		for _, EquippableItem in EquippableItems do
-			local v6 = p4[GetTryOnItemReducerKeyFunction(EquippableItem.itemId, EquippableItem.itemType)]
+		for _, equippableItem in EquippableItems do
+			local v6 = p4[GetTryOnItemReducerKeyFunction(equippableItem.itemId, equippableItem.itemType)]
 			
 			if v6 then
 				table.insert(List, v6)
 			end
 		end
 		if UseStateResult1 then
-			UseResult8(List)
+			UseResult2(List)
 		end
 		if not FFlagAXMISSaveWearFix then
-			for _, EquippableItem1 in EquippableItems do
+			for _, equippableItem1 in EquippableItems do
 				if p2.onRemoveItem then
-					p2.onRemoveItem(EquippableItem1.itemId, EquippableItem1.itemType)
+					p2.onRemoveItem(equippableItem1.itemId, equippableItem1.itemType)
 				end
 			end
 		end
-		local T = {}
+		local t = {}
 		
 		if not FFlagAXMISSaveWearFix and FFlagAXRevertEquippedAssetsAfterLayeringTryOnMakeup then
 			AvatarLastEquippedStateStore.setShouldRevertLastEquippedState(false)
 		end
 		if UseStateResult then
-			T = GetEquippableAssetsFromTryOnItemsModule(List)
+			t = GetEquippableAssetsFromTryOnItemsModule(List)
 		end
-		UseDispatchResult(PurchaseItemsSuccessThunkModule(BoughtItems, T, UseSelectorResult11, UseSelectorResult2, UseSelectorResult3, UseSelectorResult4, List, p2.getBundleOutfitInfoFromProvidedTryOns, UseSelectorResult6 ~= nil, if FFlagAXMISEnableMultiShoppingUnifiedEvents then Tbl else nil, if FFlagAXMISEnableMultiShoppingUnifiedEvents then Tbl1 else nil, if FFlagAXMISSaveWearFix then p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn else nil))
+		UseDispatchResult(PurchaseItemsSuccessThunkModule(BoughtItems, t, UseSelectorResult11, UseSelectorResult2, UseSelectorResult3, UseSelectorResult4, List, p2.getBundleOutfitInfoFromProvidedTryOns, UseSelectorResult6 ~= nil, if FFlagAXMISEnableMultiShoppingUnifiedEvents then Tbl else nil, if FFlagAXMISEnableMultiShoppingUnifiedEvents then Tbl1 else nil, if FFlagAXMISSaveWearFix then p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn else nil))
 		
 		if FFlagAXMISSaveWearFix then
-			for _, EquippableItem2 in EquippableItems do
+			for _, equippableItem2 in EquippableItems do
 				if p2.onRemoveItem then
-					p2.onRemoveItem(EquippableItem2.itemId, EquippableItem2.itemType)
+					p2.onRemoveItem(equippableItem2.itemId, equippableItem2.itemType)
 				end
 			end
 			if FFlagAXRevertEquippedAssetsAfterLayeringTryOnMakeup then
@@ -641,21 +507,21 @@ return function(p2)
 	end, {
 		UseDispatchResult, ShoppingCartStore.updateCartFromPurchaseResponse,
 		UseStateResult, UseStateResult1, UseSelectorResult2, UseSelectorResult3,
-		UseSelectorResult4, UseSelectorResult11, UseResult8, p2.onRemoveItem,
+		UseSelectorResult4, UseSelectorResult11, UseResult2, p2.onRemoveItem,
 		p2.fetchItemData, p2.getBundleOutfitInfoFromProvidedTryOns,
 		UseSelectorResult6,
 		if FFlagAXMISEnableMultiShoppingUnifiedEvents then UseSelectorResult5 else nil,
 		if FFlagAXMISEnableMultiShoppingUnifiedEvents then UseSelectorResult9 else nil,
 		if FFlagAXMISSaveWearFix then p2.getCombinedHumanoidDescriptionFromEquippedAndOutfitTryOn else nil
 	})
-	local UseResult10 = if FFlagAXMISWithBlackbird then ReactModule.useCallback(function()
+	local UseResult4 = if FFlagAXMISWithBlackbird then ReactModule.useCallback(function()
 		-- upvalues: UseSignalStateResult1 (copy), DiscountTypeEnum (upval), UseSignalStateResult4 (copy), UseSignalStateResult3 (copy), UseOffersCartPricingCalculationsForCartItemsModuleResult (ref), UseDispatchResult (copy), PurchasePromptLiteModule (copy), CloseCentralOverlayFunction (upval), PromiseModule (upval), UseRefResult (copy)
 		local v7 = nil
 		
 		if UseSignalStateResult1 then
-			for _, Value in UseSignalStateResult1 do
-				if Value.discountCampaign == DiscountTypeEnum.RobloxPlusSubscription then
-					v7 = Value
+			for _, value in UseSignalStateResult1 do
+				if value.discountCampaign == DiscountTypeEnum.RobloxPlusSubscription then
+					v7 = value
 					break
 				end
 			end
@@ -670,12 +536,12 @@ return function(p2)
 			})
 		end
 		if UseOffersCartPricingCalculationsForCartItemsModuleResult.discountSummaryEntriesFromOffers then
-			for _, DiscountSummaryEntriesFromOffer in UseOffersCartPricingCalculationsForCartItemsModuleResult.discountSummaryEntriesFromOffers do
+			for _, discountSummaryEntriesFromOffer in UseOffersCartPricingCalculationsForCartItemsModuleResult.discountSummaryEntriesFromOffers do
 				table.insert(List, {
-					Type = DiscountSummaryEntriesFromOffer.type,
-					AmountInRobux = DiscountSummaryEntriesFromOffer.amountInRobux,
-					Percent = DiscountSummaryEntriesFromOffer.percent,
-					LocalizedDiscountAttribution = DiscountSummaryEntriesFromOffer.localizedDiscountAttribution
+					Type = discountSummaryEntriesFromOffer.type,
+					AmountInRobux = discountSummaryEntriesFromOffer.amountInRobux,
+					Percent = discountSummaryEntriesFromOffer.percent,
+					LocalizedDiscountAttribution = discountSummaryEntriesFromOffer.localizedDiscountAttribution
 				})
 			end
 		end
@@ -709,14 +575,14 @@ return function(p2)
 		UseNavigationResult.navigate(AvatarScreen.InsufficientRobuxPrompt)
 		UseRefResult.current = true
 	end, { UseNavigationResult })
-	local UseMemoResult5 = if FFlagAXMISWithBlackbird then ReactModule.useMemo(function()
+	local UseMemoResult4 = if FFlagAXMISWithBlackbird then ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult1 (copy), DiscountTypeEnum (upval), FFlagAXMISWithOffers (upval), UseOffersCartPricingCalculationsForCartItemsModuleResult (ref), UseSignalStateResult4 (copy), UseSignalStateResult3 (copy)
 		local v8 = nil
 		
 		if UseSignalStateResult1 then
-			for _, Value in UseSignalStateResult1 do
-				if Value.discountCampaign == DiscountTypeEnum.RobloxPlusSubscription then
-					v8 = Value
+			for _, value in UseSignalStateResult1 do
+				if value.discountCampaign == DiscountTypeEnum.RobloxPlusSubscription then
+					v8 = value
 					break
 				end
 			end
@@ -759,8 +625,8 @@ return function(p2)
 		if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.totalSelectedOffersDiscount else nil,
 		if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.savingsSummary else nil
 	}) else nil
-	local UseResult11 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2_2 (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), UseSelectorResult9 (copy), UseSelectorResult5 (copy), UseSelectorResult6 (copy), UseSelectorResult7 (copy), UseSelectorResult8 (copy), UseAvatarRouteResult (copy), AvatarScreenProperties (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetUnifiedEventsForMISFunction (upval), UseSignalStateResult (copy), UseSelectorResult1 (copy), UnifiedEventLogEnums (upval), SendUnifiedEventsForMultiItemShoppingFunction (upval), MutedErrorFunction (upval), PurchaseItemsModule (upval), UseNetworkingResult (copy), UseSelectorResult12 (copy), UseResult6 (copy), MapPurchaseItemsResponseModule (upval), UseResult9 (copy), TutilsModule (upval), PurchasePromptLiteModule (copy), p2 (copy), GetIsInsufficientRobuxErrorFunction (upval), UseResult10 (copy), UseNavigationResult (copy), AvatarScreen (upval), UseLocalizationResult (copy)
+	local UseResult5 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2_2 (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), UseSelectorResult9 (copy), UseSelectorResult5 (copy), UseSelectorResult6 (copy), UseSelectorResult7 (copy), UseSelectorResult8 (copy), UseAvatarRouteResult (copy), AvatarScreenProperties (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetUnifiedEventsForMISFunction (upval), UseSignalStateResult (copy), UseSelectorResult1 (copy), UnifiedEventLogEnums (upval), SendUnifiedEventsForMultiItemShoppingFunction (upval), MutedErrorFunction (upval), PurchaseItemsModule (upval), UseNetworkingResult (copy), UseSelectorResult12 (copy), UseResult (copy), MapPurchaseItemsResponseModule (upval), UseResult3 (copy), TutilsModule (upval), PurchasePromptLiteModule (copy), p2 (copy), GetIsInsufficientRobuxErrorFunction (upval), UseResult4 (copy), UseNavigationResult (copy), AvatarScreen (upval), UseLocalizationResult (copy)
 		UseStateResult2_2(true)
 		
 		if FFlagAXMISEnableMultiShoppingUnifiedEvents and not pcall(function()
@@ -789,6 +655,8 @@ return function(p2)
 			if FFlagAXUnifiedEventStrictPayloads then
 				local UnifiedEventsForMIS, UnifiedEventsForMIS2 = GetUnifiedEventsForMISFunction(UseSignalStateResult, UseSelectorResult1, UseSelectorResultEntry, UseSelectorResultEntry1, UnifiedEventLogEnums.MarketplaceUnifiedAction.PURCHASE_ATTEMPT, UnifiedLoggingSurface, UseSelectorResult7, UseSelectorResult8)
 				SendUnifiedEventsForMultiItemShoppingFunction(UnifiedEventsForMIS, UnifiedLoggingSurface, UnifiedEventsForMIS2)
+				
+				return
 			else
 				SendUnifiedEventsForMultiItemShoppingFunction(GetUnifiedEventsForMISFunction(UseSignalStateResult, UseSelectorResult1, UseSelectorResultEntry, UseSelectorResultEntry1, UnifiedEventLogEnums.MarketplaceUnifiedAction.PURCHASE_ATTEMPT), UnifiedLoggingSurface)
 			end
@@ -800,11 +668,11 @@ return function(p2)
 			userId = UseSelectorResult12,
 			lookId = UseSelectorResult5,
 			makeupLookId = if FFlagAXMISEnableMultiShoppingUnifiedEvents then UseSelectorResult6 else nil,
-			lineItems = UseResult6()
+			lineItems = UseResult()
 		}):andThen(function(Result)
-			-- upvalues: MapPurchaseItemsResponseModule (upval), UseResult9 (upval), TutilsModule (upval), UseSelectorResult1 (upval), PurchasePromptLiteModule (upval), p2 (upval)
+			-- upvalues: MapPurchaseItemsResponseModule (upval), UseResult3 (upval), TutilsModule (upval), UseSelectorResult1 (upval), PurchasePromptLiteModule (upval), p2 (upval)
 			if Result.isJSONValid and Result.responseCode == 200 then
-				UseResult9(MapPurchaseItemsResponseModule(Result.responseBody), TutilsModule.deepCopy(UseSelectorResult1))
+				UseResult3(MapPurchaseItemsResponseModule(Result.responseBody), TutilsModule.deepCopy(UseSelectorResult1))
 				PurchasePromptLiteModule.Events.firePurchaseCompleted()
 				
 				if p2.fetchUserRobux then
@@ -812,9 +680,11 @@ return function(p2)
 				end
 			end
 		end):catch(function(Err)
-			-- upvalues: GetIsInsufficientRobuxErrorFunction (upval), UseResult10 (upval), UseNavigationResult (upval), AvatarScreen (upval), UseSignalStateResult (upval), UseLocalizationResult (upval)
+			-- upvalues: GetIsInsufficientRobuxErrorFunction (upval), UseResult4 (upval), UseNavigationResult (upval), AvatarScreen (upval), UseSignalStateResult (upval), UseLocalizationResult (upval)
 			if GetIsInsufficientRobuxErrorFunction(Err) then
-				UseResult10()
+				UseResult4()
+				
+				return
 			else
 				UseNavigationResult.navigate(AvatarScreen.GenericPrompt, {
 					titleText = if #UseSignalStateResult == 1 then UseLocalizationResult.purchaseFailedTitle else UseLocalizationResult.purchaseFailedTitlePlural,
@@ -827,8 +697,8 @@ return function(p2)
 			UseStateResult2_2(false)
 		end)
 	end, {
-		UseResult6, UseSelectorResult12, UseNetworkingResult, UseResult10,
-		p2.fetchUserRobux, UseResult9, UseSignalStateResult, UseLocalizationResult,
+		UseResult, UseSelectorResult12, UseNetworkingResult, UseResult4,
+		p2.fetchUserRobux, UseResult3, UseSignalStateResult, UseLocalizationResult,
 		UseNavigationResult, UseSelectorResult5,
 		if FFlagAXMISEnableMultiShoppingUnifiedEvents then UseSelectorResult6 else nil,
 		if FFlagAXMISEnableMultiShoppingUnifiedEvents then UseSelectorResult9 else nil,
@@ -841,42 +711,170 @@ return function(p2)
 	
 	return {
 		canPurchase = UseSignalStateResult2,
-		cartItems = UseMemoResult2,
+		cartItems = ReactModule.useMemo(function()
+			-- upvalues: UseSignalStateResult (copy), CryoModule (upval), Constants (upval), p2 (copy), ReportBackgroundUserActionCounter (upval), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetDeselectedItemPositionModule (upval), UnifiedSelectionListStore (upval), CartIdService (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval), UseSelectorResult (copy), SendPartialUnifiedEventForDeferredActionFunction (upval), GetUnifiedLoggingSurfaceFunction (upval), UseAvatarRouteResult (copy), FFlagAXDurablesForMIS (upval), ShoppingCartStore (copy), UseDispatchResult (copy), SetSelectedTimedOptionModule (upval), FFlagAXMISWithOffers (upval), UseOffersCartPricingCalculationsForCartItemsModuleResult (ref), v71 (upval)
+			local JoinResults = {}
+			
+			for i, value in UseSignalStateResult do
+				table.insert(JoinResults, CryoModule.Dictionary.join(value, {
+					onActivated = function()
+						-- upvalues: value (copy), Constants (upval), p2 (upval)
+						if value.itemId == Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then return end
+						if p2.onOpenItemDetailsPage then
+							p2.onOpenItemDetailsPage(value.itemId, value.itemType, value.itemSubType)
+						end
+					end,
+					onRemove = function()
+						-- upvalues: p2 (upval), ReportBackgroundUserActionCounter (upval), value (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (upval), UnifiedEventLogEnums (upval), FFlagAXUnifiedEventStrictPayloads (upval), GetDeselectedItemPositionModule (upval), UnifiedSelectionListStore (upval), CartIdService (upval), GetMarketplaceUnifiedAssetTypeFunction (upval), GetMarketplaceUnifiedBundleTypeFunction (upval), i (copy), UseSelectorResult (upval), SendPartialUnifiedEventForDeferredActionFunction (upval), GetUnifiedLoggingSurfaceFunction (upval), UseAvatarRouteResult (upval)
+						if p2.onRemoveItem then
+							ReportBackgroundUserActionCounter.reportIfAvatarBackgroundAsset("RemoveTryOn", value.itemType, value.itemSubType)
+							p2.onRemoveItem(value.itemId, value.itemType)
+							
+							if FFlagAXMISEnableMultiShoppingUnifiedEvents then
+								local ASSET = if value.itemType == "Asset" then UnifiedEventLogEnums.MarketplaceUnifiedItemType.ASSET elseif value.itemType == "Bundle" then UnifiedEventLogEnums.MarketplaceUnifiedItemType.BUNDLE else nil
+								local GridPositionRow = nil
+								local GridPositionColumn = nil
+								local ElementSizeHeight = nil
+								local ElementSizeWidth = nil
+								local ScreenSizeHeight = nil
+								local ScreenSizeWidth = nil
+								
+								if FFlagAXUnifiedEventStrictPayloads then
+									local DeselectedItemPositionModule = GetDeselectedItemPositionModule(UnifiedSelectionListStore.getSelectionList(), value.itemId, ASSET)
+									GridPositionRow = DeselectedItemPositionModule.gridPositionRow
+									GridPositionColumn = DeselectedItemPositionModule.gridPositionColumn
+									ElementSizeHeight = DeselectedItemPositionModule.elementSizeHeight
+									ElementSizeWidth = DeselectedItemPositionModule.elementSizeWidth
+									ScreenSizeHeight = DeselectedItemPositionModule.screenSizeHeight
+									ScreenSizeWidth = DeselectedItemPositionModule.screenSizeWidth
+								end
+								SendPartialUnifiedEventForDeferredActionFunction({
+									action = UnifiedEventLogEnums.MarketplaceUnifiedAction.ITEM_DESELECTED,
+									cartId = CartIdService.getCartId(),
+									itemId = value.itemId,
+									itemType = if FFlagAXUnifiedEventStrictPayloads then if value.itemType == "Asset" then UnifiedEventLogEnums.MarketplaceUnifiedItemType.ASSET else UnifiedEventLogEnums.MarketplaceUnifiedItemType.BUNDLE else ASSET,
+									assetType = if value.itemType == "Asset" then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedAssetTypeFunction(value.itemSubType) else value.itemSubType else nil,
+									bundleType = if value.itemType == "Asset" then nil elseif FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedBundleTypeFunction(value.itemSubType) else value.itemSubType,
+									gridPositionRow = if FFlagAXUnifiedEventStrictPayloads then GridPositionRow or i else nil,
+									gridPositionColumn = if FFlagAXUnifiedEventStrictPayloads then GridPositionColumn or 1 else nil,
+									elementSizeHeight = if FFlagAXUnifiedEventStrictPayloads then ElementSizeHeight else nil,
+									elementSizeWidth = if FFlagAXUnifiedEventStrictPayloads then ElementSizeWidth else nil,
+									screenSizeHeight = if FFlagAXUnifiedEventStrictPayloads then ScreenSizeHeight or (if UseSelectorResult then math.round(UseSelectorResult.Y) else nil) else nil,
+									screenSizeWidth = if FFlagAXUnifiedEventStrictPayloads then ScreenSizeWidth or (if UseSelectorResult then math.round(UseSelectorResult.X) else nil) else nil
+								}, if FFlagAXUnifiedEventStrictPayloads then {
+									surface = GetUnifiedLoggingSurfaceFunction(UseAvatarRouteResult)
+								} else nil)
+							end
+						end
+					end,
+					onTimedOptionPriceChanged = if FFlagAXDurablesForMIS then function(p5, Days)
+						-- upvalues: ShoppingCartStore (upval), value (copy), CryoModule (upval), UseDispatchResult (upval), SetSelectedTimedOptionModule (upval)
+						if ShoppingCartStore.updateItemPrice then
+							if value.timedOptions then
+								UseDispatchResult(SetSelectedTimedOptionModule({
+									itemId = value.itemId,
+									itemType = value.itemType,
+									selectedTimedOptionIndex = CryoModule.List.findWhere(value.timedOptions, function(p6): boolean
+										-- upvalues: Days (copy)
+										return p6.days == Days
+									end) or #value.timedOptions
+								}))
+							end
+							ShoppingCartStore.updateItemPrice(value.itemId, value.itemType, p5, Days)
+						end
+					end else nil
+				}))
+			end
+			if FFlagAXMISWithOffers and UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers and #CryoModule.Dictionary.keys(UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers) > 0 then
+				JoinResults = v71(JoinResults, UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers)
+			end
+			return JoinResults
+		end, {
+			UseSignalStateResult,
+			if FFlagAXUnifiedEventStrictPayloads then UseSelectorResult else nil,
+			if FFlagAXUnifiedEventStrictPayloads then UseAvatarRouteResult else nil,
+			p2.onOpenItemDetailsPage, p2.onRemoveItem,
+			if FFlagAXDurablesForMIS then ShoppingCartStore else nil,
+			if FFlagAXDurablesForMIS then UseDispatchResult else nil,
+			if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.discountedItemsFromOffers else nil
+		}),
 		discounts = if FFlagAXMISWithBlackbird then UseSignalStateResult1 else nil,
 		erroredItemCount = UseSignalStateResult5,
 		isPurchasing = UseStateResult3,
 		isVisible = UseMemoResult1,
-		hideBuyOptions = if FFlagAXEnableExpiredUserLookCheckout then UseMemoResult3 else nil,
-		shouldShowBlackbirdUpsellBanner = if FFlagAXMISWithBlackbird then UseMemoResult4 else nil,
+		hideBuyOptions = if FFlagAXEnableExpiredUserLookCheckout then UseMemoResult2 else nil,
+		shouldShowBlackbirdUpsellBanner = if FFlagAXMISWithBlackbird then UseMemoResult3 else nil,
 		isWearAfterPurchaseChecked = UseStateResult,
 		isAddToMyAvatarsChecked = UseStateResult1,
 		isSaveOptionsOpen = IsSaveOptionsOpen,
 		onCheckoutButtonActivated = ReactModule.useCallback(function()
-			-- upvalues: FFlagAXMISWithOffers (upval), UseSignalStateResult3 (copy), UseOffersCartPricingCalculationsForCartItemsModuleResult (ref), UseSelectorResult13 (copy), UseResult10 (copy), UseResult11 (copy)
+			-- upvalues: FFlagAXMISWithOffers (upval), UseSignalStateResult3 (copy), UseOffersCartPricingCalculationsForCartItemsModuleResult (ref), UseSelectorResult13 (copy), UseResult4 (copy), UseResult5 (copy)
 			local UseSignalStateResultDelta = if FFlagAXMISWithOffers then UseSignalStateResult3 - UseOffersCartPricingCalculationsForCartItemsModuleResult.totalSelectedOffersDiscount else UseSignalStateResult3
 			
 			if UseSelectorResult13 and UseSelectorResult13 < UseSignalStateResultDelta then
-				UseResult10()
+				UseResult4()
+				
+				return
 			else
-				UseResult11()
+				UseResult5()
 			end
 		end, {
 			UseSelectorResult13,
 			UseSignalStateResult3,
-			UseResult11,
-			UseResult10,
+			UseResult5,
+			UseResult4,
 			if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.totalSelectedOffersDiscount else nil
 		}),
-		onOpenItemDetailsPage = UseResult1,
-		onRemoveItem = UseResult,
-		onUnavailableButtonActivated = UseResult2,
-		onWearAfterPurchaseToggle = UseResult3,
-		onAddToMyAvatarsToggle = UseResult4,
-		onSaveOptionsOpenToggle = UseResult5,
+		onOpenItemDetailsPage = ReactModule.useCallback(function(p5, p6, p7)
+			-- upvalues: p2 (copy)
+			if p2.onOpenItemDetailsPage then
+				p2.onOpenItemDetailsPage(p5, p6, p7)
+			end
+		end, { p2.onOpenItemDetailsPage }),
+		onRemoveItem = ReactModule.useCallback(function(p5, p6, _)
+			-- upvalues: p2 (copy)
+			if p2.onRemoveItem then
+				p2.onRemoveItem(p5, p6)
+			end
+		end, {
+			p2.onRemoveItem,
+			UseSelectorResult1,
+			UseNavigationResult
+		}),
+		onUnavailableButtonActivated = ReactModule.useCallback(function()
+			-- upvalues: UseNavigationResult (copy), AvatarScreen (upval)
+			UseNavigationResult.navigate(AvatarScreen.CartUnavailableItemsPrompt)
+		end, { UseNavigationResult }),
+		onWearAfterPurchaseToggle = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2 (copy), UseStateResult (copy), FFlagAXMISWithOffers (upval), UseSaveOptionsStoredValuesModuleResult (copy)
+			UseStateResult2(not UseStateResult)
+			
+			if FFlagAXMISWithOffers and UseSaveOptionsStoredValuesModuleResult then
+				UseSaveOptionsStoredValuesModuleResult.setWearAfterPurchase(not UseStateResult)
+			end
+		end, {
+			UseStateResult,
+			if FFlagAXMISWithOffers then UseSaveOptionsStoredValuesModuleResult else nil
+		}),
+		onAddToMyAvatarsToggle = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2_1 (copy), UseStateResult1 (copy), FFlagAXMISWithOffers (upval), UseSaveOptionsStoredValuesModuleResult (copy)
+			UseStateResult2_1(not UseStateResult1)
+			
+			if FFlagAXMISWithOffers and UseSaveOptionsStoredValuesModuleResult then
+				UseSaveOptionsStoredValuesModuleResult.setAddToAvatars(not UseStateResult1)
+			end
+		end, {
+			UseStateResult1,
+			if FFlagAXMISWithOffers then UseSaveOptionsStoredValuesModuleResult else nil
+		}),
+		onSaveOptionsOpenToggle = if FFlagAXMISWithOffers then ReactModule.useCallback(function()
+			-- upvalues: Callback2 (ref), IsSaveOptionsOpen (ref)
+			Callback2(not IsSaveOptionsOpen)
+		end, { IsSaveOptionsOpen }) else nil,
 		purchasableItemsTotalPriceInRobux = if FFlagAXMISWithOffers then math.max(UseSignalStateResult3 - UseOffersCartPricingCalculationsForCartItemsModuleResult.totalSelectedOffersDiscount, 0) else UseSignalStateResult3,
 		purchasableItemsTotalOriginalPriceInRobux = UseSignalStateResult4,
 		robloxSubscriptionProducts = if FFlagAXMISWithBlackbird then v4 else nil,
-		discountSummaryProps = if FFlagAXMISWithBlackbird then UseMemoResult5 else nil,
+		discountSummaryProps = if FFlagAXMISWithBlackbird then UseMemoResult4 else nil,
 		offersAvailable = if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.offersAvailable else nil,
 		handleDeselectOfferId = if FFlagAXMISWithOffers then UseOffersCartPricingCalculationsForCartItemsModuleResult.handleDeselectOfferId else nil
 	}

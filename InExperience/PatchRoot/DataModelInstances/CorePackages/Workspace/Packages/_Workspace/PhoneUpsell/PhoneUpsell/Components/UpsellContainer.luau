@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local UsePhoneVerificationUpsellPropsModule = require(PhoneUpsell.Components.usePhoneVerificationUpsellProps)
 local ReactModule = require(Parent.React)
@@ -24,7 +21,7 @@ local FFlagHomePhoneVerificationUpsellNewCopy = require(Parent.SharedFlags).FFla
 
 local function CloseUpsell() end
 
-local Data = {
+local config = {
 	origin = "",
 	eventContext = "",
 	addPhoneTitleKey = "Feature.VerificationUpsell.Action.AddPhone",
@@ -44,8 +41,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), Data (copy), UsePhoneVerificationUpsellPropsModule (copy), ReactModule (copy), Loading (copy), IconSize (copy), GetFFlagPhoneUseParentSizeForScreenSizeModule (copy), RoactModule (copy), PhoneVerificationUpsellStateModule (copy), EntryViewModule (copy), AddPhoneViewModule (copy), GetFFlagLuaUsePhoneNumberTextTypeForPhoneUpsellModule (copy), FFlagHomePhoneVerificationUpsellNewCopy (copy), VerifyPhoneViewModule (copy), GetFFlagDisableVerifyPhoneViewOnSuccessModule (copy), GetFFlagFixIosOtpAutofillModule (copy), PhoneVerificationStatusOverlayModule (copy)
-	local MergePropsModuleResult = MergePropsModule(Data, p1)
+	-- upvalues: MergePropsModule (copy), config (copy), UsePhoneVerificationUpsellPropsModule (copy), ReactModule (copy), Loading (copy), IconSize (copy), GetFFlagPhoneUseParentSizeForScreenSizeModule (copy), RoactModule (copy), PhoneVerificationUpsellStateModule (copy), EntryViewModule (copy), AddPhoneViewModule (copy), GetFFlagLuaUsePhoneNumberTextTypeForPhoneUpsellModule (copy), FFlagHomePhoneVerificationUpsellNewCopy (copy), VerifyPhoneViewModule (copy), GetFFlagDisableVerifyPhoneViewOnSuccessModule (copy), GetFFlagFixIosOtpAutofillModule (copy), PhoneVerificationStatusOverlayModule (copy)
+	local MergePropsModuleResult = MergePropsModule(config, p1)
 	local UsePhoneVerificationUpsellPropsModuleResult = UsePhoneVerificationUpsellPropsModule(MergePropsModuleResult)
 	local Element = ReactModule.createElement(Loading, {
 		size = IconSize.Large,

@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+﻿local ReactModule = require(script.Parent.Parent.React)
 
-local ReactModule = require(script.Parent.Parent.React)
-
-local function forwardRefValue(Callback: (any) -> (), Current) --[[ Line: 8 | Recovered 1 call inlined by the compiler ]]
+local function _(Callback: (any) -> (), Current)
 	if type(Callback) == "function" then
 		Callback(Current)
 		
@@ -14,18 +11,22 @@ local function forwardRefValue(Callback: (any) -> (), Current) --[[ Line: 8 | Re
 	end
 end
 
-return function(p1, Callback)
-	-- upvalues: ReactModule (copy), forwardRefValue (copy)
+return function(Callback, Callback1)
+	-- upvalues: ReactModule (copy)
 	return (ReactModule.useCallback(function(Current)
-		-- upvalues: p1 (copy), Callback (copy), forwardRefValue (upval)
-		forwardRefValue(p1, Current)
+		-- upvalues: Callback (copy), Callback1 (copy)
 		if type(Callback) == "function" then
 			Callback(Current)
+		elseif type(Callback) == "table" then
+			Callback.current = Current
+		end
+		if type(Callback1) == "function" then
+			Callback1(Current)
 			
 			return
 		end
-		if type(Callback) == "table" then
-			Callback.current = Current
+		if type(Callback1) == "table" then
+			Callback1.current = Current
 		end
-	end, { p1, Callback }))
+	end, { Callback, Callback1 }))
 end

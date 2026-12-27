@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -18,7 +15,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local UseAbbreviatedNumberLocalizationFunction = require(Parent.Localization).Hooks.useAbbreviatedNumberLocalization
 local GameCardThumbnailModule = require(script.Parent.GameCardThumbnail)
-local Data = {
+local config = {
 	thumbnailAspectRatio = 1.7777777777777777,
 	isRepliedTo = false,
 	isIncoming = false,
@@ -27,19 +24,20 @@ local Data = {
 }
 
 function GameCardGroupable(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseTokensFunction (copy), UseAbbreviatedNumberLocalizationFunction (copy), UseScaledValueFunction (copy), ConstantsModule (copy), ReactModule (copy), View (copy), GameCardThumbnailModule (copy), Skeleton (copy), FoundationModule (copy), Text (copy), Icon (copy), IconName (copy), IconSize (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseAbbreviatedNumberLocalizationFunction (copy), UseScaledValueFunction (copy), ConstantsModule (copy), ReactModule (copy), View (copy), GameCardThumbnailModule (copy), Skeleton (copy), FoundationModule (copy), Text (copy), Icon (copy), IconName (copy), IconSize (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseAbbreviatedNumberLocalizationResult = UseAbbreviatedNumberLocalizationFunction(UnionResult.gamePlayerCount)
-	local Size1600 = UseTokensResult.Size.Size_1600
-	local _UDim2 = UDim2.fromOffset(UseScaledValueFunction(ConstantsModule.GameCard.THUMBNAIL_WIDTH), UseScaledValueFunction(ConstantsModule.GameCard.THUMBNAIL_HEIGHT))
 	local Default = if UnionResult.isRepliedTo then UseTokensResult.Color.Content.Default else UseTokensResult.Color.Content.Emphasis
 	
 	return ReactModule.createElement(View, {
 		tag = "col auto-xy",
 		LayoutOrder = UnionResult.LayoutOrder
 	}, {
-		ThumbnailContainer = ReactModule.createElement(View, { LayoutOrder = 1, Size = _UDim2 }, {
+		ThumbnailContainer = ReactModule.createElement(View, {
+			LayoutOrder = 1,
+			Size = UDim2.fromOffset(UseScaledValueFunction(ConstantsModule.GameCard.THUMBNAIL_WIDTH), UseScaledValueFunction(ConstantsModule.GameCard.THUMBNAIL_HEIGHT))
+		}, {
 			Thumbnail = ReactModule.createElement(GameCardThumbnailModule, {
 				LayoutOrder = 1,
 				gameThumbnail = UnionResult.gameThumbnail,
@@ -52,7 +50,7 @@ function GameCardGroupable(p1)
 		Footer = ReactModule.createElement(View, {
 			tag = "padding-medium",
 			LayoutOrder = 2,
-			Size = UDim2.new(1, 0, 0, Size1600)
+			Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1600)
 		}, {
 			Skeleton = ReactModule.createElement(View, {
 				tag = "col size-full-full gap-xsmall",

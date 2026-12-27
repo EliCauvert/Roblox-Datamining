@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
@@ -9,22 +6,21 @@ local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(Parent1.React)
 local CoreGuiCommonModule = require(Parent1.CoreGuiCommon)
 local SignalsReactModule = require(Parent1.SignalsReact)
-local FoundationModule = require(Parent1.Foundation)
 local _ = require(Parent1.LeaderboardStore)
-local ScrollView = FoundationModule.ScrollView
+local ScrollView = require(Parent1.Foundation).ScrollView
 local PlayerListVisibilityStoreModule = require(Parent.Common.PlayerListVisibilityStore)
 local PlayerContextualMenuStoreModule = require(Parent.Common.PlayerContextualMenuStore)
 local TeamListViewModule = require(Parent.Components.Presentation.TeamListView)
 local UseGamepadStickScrollFunction = CoreGuiCommonModule.Hooks.useGamepadStickScroll
 local FFlagFixLeaderboardFocusErrorModule = require(Parent.Flags.FFlagFixLeaderboardFocusError)
 
-local function isGamepad(): boolean --[[ Line: 31 | Recovered 1 call inlined by the compiler ]]
+local function _(): boolean
 	-- upvalues: UserInputService (copy)
 	return UserInputService:GetLastInputType().Name:find("Gamepad") ~= nil
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SignalsReactModule (copy), PlayerListVisibilityStoreModule (copy), PlayerContextualMenuStoreModule (copy), UserInputService (copy), UseGamepadStickScrollFunction (copy), FFlagFixLeaderboardFocusErrorModule (copy), GuiService (copy), ContextActionService (copy), TeamListViewModule (copy), ScrollView (copy), isGamepad (copy)
+	-- upvalues: ReactModule (copy), SignalsReactModule (copy), PlayerListVisibilityStoreModule (copy), PlayerContextualMenuStoreModule (copy), UserInputService (copy), UseGamepadStickScrollFunction (copy), FFlagFixLeaderboardFocusErrorModule (copy), GuiService (copy), ContextActionService (copy), TeamListViewModule (copy), ScrollView (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(nil)
@@ -32,7 +28,7 @@ return function(p1)
 	local HasUseSignalStateResult = SignalsReactModule.useSignalState(PlayerContextualMenuStoreModule.getMenuData) ~= nil
 	local NoHasUseSignalStateResult: boolean = UseSignalStateResult and not HasUseSignalStateResult
 	local AllTeams = p1.allTeams
-	local IsGamepad = if p1.isGamepadOverride == nil then isGamepad() else p1.isGamepadOverride
+	local HasGamepad = if p1.isGamepadOverride == nil then UserInputService:GetLastInputType().Name:find("Gamepad") ~= nil else p1.isGamepadOverride
 	local ScrollingFrameRefFunction = p1.scrollViewProps.scrollingFrameRef
 	local UseResult = ReactModule.useCallback(function(Current)
 		-- upvalues: UseRefResult2 (copy), ScrollingFrameRefFunction (copy)
@@ -59,7 +55,7 @@ return function(p1)
 	local UseRefResult5 = ReactModule.useRef(false)
 	local UseRefResult6 = ReactModule.useRef(false)
 	
-	local function restoreHud() --[[ Line: 95 | Recovered 1 call inlined by the compiler ]]
+	local function _()
 		-- upvalues: UseRefResult6 (copy), UserInputService (upval), UseRefResult3 (copy), GuiService (upval), UseRefResult1 (copy), UseRefResult4 (copy), UseRefResult5 (copy)
 		if not UseRefResult6.current then return end
 		UserInputService.OverrideMouseIconBehavior = UseRefResult3.current
@@ -74,7 +70,7 @@ return function(p1)
 		UseRefResult5.current = false
 	end
 	
-	local function releaseRosterSelection() --[[ Line: 110 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: GuiService (upval), UseRefResult1 (copy), UseRefResult5 (copy)
 		local SelectedCoreObject = GuiService.SelectedCoreObject
 		
@@ -85,13 +81,19 @@ return function(p1)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseSignalStateResult (copy), UseRefResult6 (copy), UserInputService (upval), UseRefResult3 (copy), GuiService (upval), UseRefResult1 (copy), UseRefResult4 (copy), UseRefResult5 (copy), HasUseSignalStateResult (copy), IsGamepad (copy), UseRefResult (copy), PlayerListVisibilityStoreModule (upval), PlayerContextualMenuStoreModule (upval), restoreHud (copy), releaseRosterSelection (copy)
+		-- upvalues: UseSignalStateResult (copy), UseRefResult6 (copy), UserInputService (upval), UseRefResult3 (copy), GuiService (upval), UseRefResult1 (copy), UseRefResult4 (copy), UseRefResult5 (copy), HasUseSignalStateResult (copy), HasGamepad (copy), UseRefResult (copy), PlayerListVisibilityStoreModule (upval), PlayerContextualMenuStoreModule (upval)
 		if UseSignalStateResult then
 			if HasUseSignalStateResult then
-				releaseRosterSelection()
+				local SelectedCoreObject = GuiService.SelectedCoreObject
+				
+				if SelectedCoreObject and UseRefResult1.current and SelectedCoreObject:IsDescendantOf(UseRefResult1.current) then
+					GuiService.SelectedCoreObject = nil
+				end
+				UseRefResult5.current = false
+				
 				return function() end
 			else
-				if not UseRefResult5.current and IsGamepad and UseRefResult.current then
+				if not UseRefResult5.current and HasGamepad and UseRefResult.current then
 					if not UseRefResult6.current then
 						UseRefResult4.current = GuiService.SelectedCoreObject
 						UseRefResult3.current = UserInputService.OverrideMouseIconBehavior
@@ -102,11 +104,17 @@ return function(p1)
 					UseRefResult5.current = true
 				end
 				return function()
-					-- upvalues: PlayerListVisibilityStoreModule (upval), UseRefResult6 (upval), UserInputService (upval), UseRefResult3 (upval), GuiService (upval), UseRefResult1 (upval), UseRefResult4 (upval), UseRefResult5 (upval), PlayerContextualMenuStoreModule (upval), releaseRosterSelection (upval)
+					-- upvalues: PlayerListVisibilityStoreModule (upval), UseRefResult6 (upval), UserInputService (upval), UseRefResult3 (upval), GuiService (upval), UseRefResult1 (upval), UseRefResult4 (upval), UseRefResult5 (upval), PlayerContextualMenuStoreModule (upval)
 					if PlayerListVisibilityStoreModule.getEffectiveVisible(false) then
 						if PlayerContextualMenuStoreModule.getMenuData(false) ~= nil then
-							releaseRosterSelection()
+							local SelectedCoreObject = GuiService.SelectedCoreObject
+							
+							if SelectedCoreObject and UseRefResult1.current and SelectedCoreObject:IsDescendantOf(UseRefResult1.current) then
+								GuiService.SelectedCoreObject = nil
+							end
+							UseRefResult5.current = false
 						end
+						return
 					else
 						if not UseRefResult6.current then return end
 						UserInputService.OverrideMouseIconBehavior = UseRefResult3.current
@@ -123,13 +131,28 @@ return function(p1)
 				end
 			end
 		else
-			restoreHud()
+			if UseRefResult6.current then
+				UserInputService.OverrideMouseIconBehavior = UseRefResult3.current
+				UseRefResult3.current = Enum.OverrideMouseIconBehavior.None
+				local SelectedCoreObject = GuiService.SelectedCoreObject
+				
+				if SelectedCoreObject and UseRefResult1.current and SelectedCoreObject:IsDescendantOf(UseRefResult1.current) then
+					GuiService.SelectedCoreObject = UseRefResult4.current
+				end
+				UseRefResult4.current = nil
+				UseRefResult6.current = false
+				UseRefResult5.current = false
+			end
 			return function() end
 		end
-	end, { UseSignalStateResult, HasUseSignalStateResult, IsGamepad })
+	end, {
+		UseSignalStateResult,
+		HasUseSignalStateResult,
+		HasGamepad
+	})
 	ReactModule.useEffect(function()
-		-- upvalues: NoHasUseSignalStateResult (copy), IsGamepad (copy), UseRefResult (copy), UseRefResult5 (copy), UseRefResult6 (copy), UseRefResult4 (copy), GuiService (upval), UseRefResult3 (copy), UserInputService (upval)
-		if not NoHasUseSignalStateResult or not IsGamepad or not UseRefResult.current then return end
+		-- upvalues: NoHasUseSignalStateResult (copy), HasGamepad (copy), UseRefResult (copy), UseRefResult5 (copy), UseRefResult6 (copy), UseRefResult4 (copy), GuiService (upval), UseRefResult3 (copy), UserInputService (upval)
+		if not NoHasUseSignalStateResult or not HasGamepad or not UseRefResult.current then return end
 		if UseRefResult5.current then
 			GuiService.SelectedCoreObject = UseRefResult.current
 			
@@ -143,7 +166,7 @@ return function(p1)
 		GuiService.SelectedCoreObject = UseRefResult.current
 		UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.ForceHide
 		UseRefResult5.current = true
-	end, { NoHasUseSignalStateResult, AllTeams, IsGamepad })
+	end, { NoHasUseSignalStateResult, AllTeams, HasGamepad })
 	ReactModule.useEffect(function()
 		-- upvalues: NoHasUseSignalStateResult (copy), ContextActionService (upval), PlayerContextualMenuStoreModule (upval), PlayerListVisibilityStoreModule (upval)
 		if NoHasUseSignalStateResult then
@@ -177,8 +200,8 @@ return function(p1)
 	local OnActivated = p1.onActivated
 	local List = {}
 	
-	for i, AllTeam in pairs(AllTeams) do
-		if AllTeam then
+	for i, allTeam in pairs(AllTeams) do
+		if allTeam then
 			table.insert(List, i)
 		end
 	end
@@ -200,8 +223,8 @@ return function(p1)
 	local Flag = false
 	local Elements = {}
 	
-	for _, Value in ipairs(List) do
-		local AllTeam = AllTeams[Value]
+	for _, value in ipairs(List) do
+		local AllTeam = AllTeams[value]
 		local HasNextEntry: boolean = AllTeam and (AllTeam.players and next(AllTeam.players.getAllData(false)) ~= nil)
 		local FirstRowRefForward = nil
 		
@@ -209,9 +232,9 @@ return function(p1)
 			FirstRowRefForward = UseRefResult
 			Flag = true
 		end
-		Elements[`Team_{tostring(Value)}`] = ReactModule.createElement(TeamListViewModule, {
+		Elements[`Team_{tostring(value)}`] = ReactModule.createElement(TeamListViewModule, {
 			teamEntry = AllTeam,
-			isNeutral = Value == "Neutral",
+			isNeutral = value == "Neutral",
 			hasNonNeutralTeams = HasNonNeutralTeams,
 			leaderboardStore = LeaderboardStore,
 			statColumns = StatColumns,

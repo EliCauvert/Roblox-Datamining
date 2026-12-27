@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsReactModule = require(Parent1.SignalsReact)
@@ -20,7 +17,7 @@ local PlayerListVisibilityStoreModule = require(Parent.Common.PlayerListVisibili
 local FFlagPlatformLeaderboardsExposure3EnabledModule = require(Parent.Flags.FFlagPlatformLeaderboardsExposure3Enabled)
 local FStringPlatformLeaderboardsExposure3LayerModule = require(Parent.Flags.FStringPlatformLeaderboardsExposure3Layer)
 
-local function translateOrLegacy(p1, p2)
+local function _(p1, p2)
 	-- upvalues: RobloxTranslatorModule (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: RobloxTranslatorModule (upval), p1 (copy)
@@ -30,32 +27,32 @@ local function translateOrLegacy(p1, p2)
 	return if Success and Result and Result ~= "" then Result else p2
 end
 
-local Str = "CoreScripts.TextChat.ChannelTabs.Here"
+local v1 = "CoreScripts.TextChat.ChannelTabs.Here"
 local Success, Result = pcall(function()
-	-- upvalues: RobloxTranslatorModule (copy), Str (copy)
-	return RobloxTranslatorModule:FormatByKey(Str)
+	-- upvalues: RobloxTranslatorModule (copy), v1 (copy)
+	return RobloxTranslatorModule:FormatByKey(v1)
 end)
-local Data = {
+local config = {
 	id = "server",
 	text = if Success and Result and Result ~= "" then Result else "Here"
 }
-local Str1 = "CommonUI.Features.Label.Friends"
+local v2 = "CommonUI.Features.Label.Friends"
 local Success1, Result1 = pcall(function()
-	-- upvalues: RobloxTranslatorModule (copy), Str1 (copy)
-	return RobloxTranslatorModule:FormatByKey(Str1)
+	-- upvalues: RobloxTranslatorModule (copy), v2 (copy)
+	return RobloxTranslatorModule:FormatByKey(v2)
 end)
-local Data1 = {
+local config1 = {
 	id = "friends",
 	text = if Success1 and Result1 and Result1 ~= "" then Result1 else "Friends"
 }
-local Str2 = "CoreScripts.TextChat.ChannelTabs.Global2"
+local v3 = "CoreScripts.TextChat.ChannelTabs.Global2"
 local Success2, Result2 = pcall(function()
-	-- upvalues: RobloxTranslatorModule (copy), Str2 (copy)
-	return RobloxTranslatorModule:FormatByKey(Str2)
+	-- upvalues: RobloxTranslatorModule (copy), v3 (copy)
+	return RobloxTranslatorModule:FormatByKey(v3)
 end)
-local List = {
-	Data,
-	Data1,
+local list = {
+	config,
+	config1,
 	{
 		id = "global",
 		text = if Success2 and Result2 and Result2 ~= "" then Result2 else "Global"
@@ -63,7 +60,7 @@ local List = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UsePlatformLeaderboardModule (copy), FallbackSignalsModule (copy), SignalsReactModule (copy), FFlagPlatformLeaderboardsExposure3EnabledModule (copy), PlayerListVisibilityStoreModule (copy), ReactModule (copy), IXPServiceWrapper (copy), FStringPlatformLeaderboardsExposure3LayerModule (copy), FFlagPlayerListLocalizeGameTextModule (copy), UseLocalizationFunction (copy), List (copy), View (copy), Tabs (copy), InputSize (copy), FillBehavior (copy)
+	-- upvalues: UsePlatformLeaderboardModule (copy), FallbackSignalsModule (copy), SignalsReactModule (copy), FFlagPlatformLeaderboardsExposure3EnabledModule (copy), PlayerListVisibilityStoreModule (copy), ReactModule (copy), IXPServiceWrapper (copy), FStringPlatformLeaderboardsExposure3LayerModule (copy), FFlagPlayerListLocalizeGameTextModule (copy), UseLocalizationFunction (copy), list (copy), View (copy), Tabs (copy), InputSize (copy), FillBehavior (copy)
 	local UsePlatformLeaderboardModuleResult = UsePlatformLeaderboardModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(if UsePlatformLeaderboardModuleResult == nil then FallbackSignalsModule.getHasActiveLeaderboard else UsePlatformLeaderboardModuleResult.getHasActiveLeaderboard)
 	
@@ -92,7 +89,7 @@ return ReactModule.memo(function(p1)
 			{ id = "global", text = UseLocalizationResult.global }
 		}
 	else
-		Tabs1 = List
+		Tabs1 = list
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: UseSignalStateResult (copy), p1 (copy)
@@ -105,21 +102,17 @@ return ReactModule.memo(function(p1)
 		p1.onActivated((tostring(p2)))
 	end, { p1.onActivated })
 	
-	if UseSignalStateResult then
-		return ReactModule.createElement(View, {
-			Name = "CoreUI_LeaderboardTabs",
-			tag = "col size-full-0 auto-y",
-			LayoutOrder = p1.layoutOrder
-		}, {
-			Tabs = ReactModule.createElement(Tabs, {
-				activeTabId = p1.activeTabId,
-				size = InputSize.Small,
-				fillBehavior = FillBehavior.Fill,
-				onActivated = UseResult,
-				tabs = Tabs1
-			})
+	return if UseSignalStateResult then ReactModule.createElement(View, {
+		Name = "CoreUI_LeaderboardTabs",
+		tag = "col size-full-0 auto-y",
+		LayoutOrder = p1.layoutOrder
+	}, {
+		Tabs = ReactModule.createElement(Tabs, {
+			activeTabId = p1.activeTabId,
+			size = InputSize.Small,
+			fillBehavior = FillBehavior.Fill,
+			onActivated = UseResult,
+			tabs = Tabs1
 		})
-	else
-		return nil
-	end
+	}) else nil
 end)

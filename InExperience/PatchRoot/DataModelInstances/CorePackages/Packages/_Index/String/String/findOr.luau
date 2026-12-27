@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Text = "([" .. ("$%^()-[].?"):gsub("(.)", "%%%1") .. "])"
+﻿local Text = "([" .. ("$%^()-[].?"):gsub("(.)", "%%%1") .. "])"
 
 return function(Text1: string, List, p1)
 	-- upvalues: Text (copy)
@@ -29,12 +26,12 @@ return function(Text1: string, List, p1)
 	end
 	local v1 = nil
 	
-	for _, Value in List1 do
+	for _, value in List1 do
 		if v1 == nil then
-			v1 = Value
+			v1 = value
 		end
-		if Value.index < v1.index then
-			v1 = Value
+		if value.index < v1.index then
+			v1 = value
 		end
 	end
 	return v1

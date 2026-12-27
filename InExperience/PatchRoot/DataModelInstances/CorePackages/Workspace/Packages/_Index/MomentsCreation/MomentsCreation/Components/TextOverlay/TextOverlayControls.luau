@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -57,6 +54,8 @@ return function(p1)
 			ActiveSession.update({
 				DashModule.joinDeep(DraftEntry, { textOverlayStyle = { fontSize = FontSize } })
 			})
+			
+			return
 		end
 	end, { Controller })
 	local UseCallbackResult1 = UseCallbackFunction(function()
@@ -68,50 +67,46 @@ return function(p1)
 		Controller.commitActiveTool()
 	end, { Controller })
 	
-	if FFlagMomentsTextOverlayTopNavModule then
-		return nil
-	else
-		return ReactModule.createElement(View, {
-			tag = "col align-x-center align-y-bottom gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y",
-			LayoutOrder = p1.layoutOrder,
-			padding = {
-				top = UDim.new(0, UseTokensResult.Padding.Small),
-				bottom = UDim.new(0, (math.max(UseDeviceInsetsResult.bottom, UseTokensResult.Padding.Small))),
-				left = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.XLarge))),
-				right = UDim.new(0, (math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge)))
-			}
+	return if FFlagMomentsTextOverlayTopNavModule then nil else ReactModule.createElement(View, {
+		tag = "col align-x-center align-y-bottom gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y",
+		LayoutOrder = p1.layoutOrder,
+		padding = {
+			top = UDim.new(0, UseTokensResult.Padding.Small),
+			bottom = UDim.new(0, (math.max(UseDeviceInsetsResult.bottom, UseTokensResult.Padding.Small))),
+			left = UDim.new(0, (math.max(UseDeviceInsetsResult.left, UseTokensResult.Padding.XLarge))),
+			right = UDim.new(0, (math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge)))
+		}
+	}, {
+		FontSizeSlider = if FFlagMomentsTextOverlayV2Redesign then nil else ReactModule.createElement(Slider, {
+			LayoutOrder = 1,
+			knob = ReactModule.createElement(Knob, { size = FoundationModule.Enums.InputSize.Large }),
+			knobVisibility = FoundationModule.Enums.Visibility.Always,
+			onValueChanged = UseCallbackResult,
+			size = FoundationModule.Enums.InputSize.XSmall,
+			range = NumberRange.new(ConstantsModule.TextOverlay.MinFontSize, ConstantsModule.TextOverlay.MaxFontSize),
+			value = math.clamp(UseSignalStateResult, ConstantsModule.TextOverlay.MinFontSize, ConstantsModule.TextOverlay.MaxFontSize),
+			variant = FoundationModule.Enums.SliderVariant.Standard
+		}),
+		Nav = ReactModule.createElement(View, {
+			LayoutOrder = 2,
+			tag = "row flex-x-between align-x-center align-y-center gap-small size-full-0 auto-y"
 		}, {
-			FontSizeSlider = if FFlagMomentsTextOverlayV2Redesign then nil else ReactModule.createElement(Slider, {
+			BackButton = ReactModule.createElement(Button, {
 				LayoutOrder = 1,
-				knob = ReactModule.createElement(Knob, { size = FoundationModule.Enums.InputSize.Large }),
-				knobVisibility = FoundationModule.Enums.Visibility.Always,
-				onValueChanged = UseCallbackResult,
-				size = FoundationModule.Enums.InputSize.XSmall,
-				range = NumberRange.new(ConstantsModule.TextOverlay.MinFontSize, ConstantsModule.TextOverlay.MaxFontSize),
-				value = math.clamp(UseSignalStateResult, ConstantsModule.TextOverlay.MinFontSize, ConstantsModule.TextOverlay.MaxFontSize),
-				variant = FoundationModule.Enums.SliderVariant.Standard
+				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
+				text = UseCreationFlowStringsModuleResult.GeneralCtaBack,
+				variant = FoundationModule.Enums.ButtonVariant.Text,
+				onActivated = UseCallbackResult1,
+				size = FoundationModule.Enums.InputSize.Medium
 			}),
-			Nav = ReactModule.createElement(View, {
+			DoneButton = ReactModule.createElement(Button, {
 				LayoutOrder = 2,
-				tag = "row flex-x-between align-x-center align-y-center gap-small size-full-0 auto-y"
-			}, {
-				BackButton = ReactModule.createElement(Button, {
-					LayoutOrder = 1,
-					fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
-					text = UseCreationFlowStringsModuleResult.GeneralCtaBack,
-					variant = FoundationModule.Enums.ButtonVariant.Text,
-					onActivated = UseCallbackResult1,
-					size = FoundationModule.Enums.InputSize.Medium
-				}),
-				DoneButton = ReactModule.createElement(Button, {
-					LayoutOrder = 2,
-					fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
-					text = UseCreationFlowStringsModuleResult.GeneralCtaDone,
-					variant = FoundationModule.Enums.ButtonVariant.Text,
-					onActivated = UseCallbackResult2,
-					size = FoundationModule.Enums.InputSize.Medium
-				})
+				fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
+				text = UseCreationFlowStringsModuleResult.GeneralCtaDone,
+				variant = FoundationModule.Enums.ButtonVariant.Text,
+				onActivated = UseCallbackResult2,
+				size = FoundationModule.Enums.InputSize.Medium
 			})
 		})
-	end
+	})
 end

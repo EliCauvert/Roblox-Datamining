@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 23.3ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -30,9 +27,6 @@ local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCrea
 local MeasureTextLineCountModule = require(MomentsCreation.Utils.measureTextLineCount)
 local VoiceCatalogModule = require(MomentsCreation.Components.Voice.voiceCatalog)
 local EventNames = MomentsCommonModule.Analytics.EventNames
-local GetFIntMomentsTTSComposerMaxLinesModule = require(MomentsCreation.Flags.GetFIntMomentsTTSComposerMaxLines)
-local GetFIntMomentsTTSComposerMinLinesModule = require(MomentsCreation.Flags.GetFIntMomentsTTSComposerMinLines)
-local GetFIntMomentsTTSDefaultVoiceIdModule = require(MomentsCreation.Flags.GetFIntMomentsTTSDefaultVoiceId)
 local GetFIntMomentsTTSMaxCharactersModule = require(MomentsCreation.Flags.GetFIntMomentsTTSMaxCharacters)
 local GetFFlagMomentsTTSStartTimePositioningModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSStartTimePositioning)
 local FFlagMomentsTTSStartTimeScrubberFollowModule = require(MomentsCreation.Flags.FFlagMomentsTTSStartTimeScrubberFollow)
@@ -42,11 +36,11 @@ local FFlagMomentsTTSComposerUncontrolledInputModule = require(MomentsCreation.F
 local FFlagMomentsTTSTooManyDigitsErrorModule = require(MomentsCreation.Flags.FFlagMomentsTTSTooManyDigitsError)
 local DialogTypeModule = require(MomentsCreation.Enums.DialogType)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
-local FIntMomentsTTSDefaultVoiceIdModule = GetFIntMomentsTTSDefaultVoiceIdModule()
-local FIntMomentsTTSComposerMinLinesModule = GetFIntMomentsTTSComposerMinLinesModule()
-local FIntMomentsTTSComposerMaxLinesModule = GetFIntMomentsTTSComposerMaxLinesModule()
+local v1 = require(MomentsCreation.Flags.GetFIntMomentsTTSDefaultVoiceId)()
+local v2 = require(MomentsCreation.Flags.GetFIntMomentsTTSComposerMinLines)()
+local v3 = require(MomentsCreation.Flags.GetFIntMomentsTTSComposerMaxLines)()
 local BuilderSans = Enum.Font.BuilderSans
-local Map = {
+local config = {
 	["‘"] = "'",
 	["’"] = "'",
 	["“"] = "\"",
@@ -55,11 +49,11 @@ local Map = {
 	["—"] = "-"
 }
 
-local function trimWhitespace(Text: string): string --[[ Line: 91 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string): string
 	return (Text:gsub("^%s*(.-)%s*$", "%1"))
 end
 
-local function isPointWithin(Frame: Frame, p1, p2): boolean
+local _ = function(Frame: Frame, p1, p2): boolean
 	if Frame == nil then
 		return false
 	else
@@ -71,13 +65,13 @@ local function isPointWithin(Frame: Frame, p1, p2): boolean
 end
 
 return function(p1)
-	-- upvalues: GetFIntMomentsTTSMaxCharactersModule (copy), FFlagMomentsTTSTooManyDigitsErrorModule (copy), UseLocalizationFunction (copy), UseOnScreenKeyboardHeightModule (copy), UseStateFunction (copy), UserInputService (copy), UseEffectFunction (copy), UseComposerParentTextPaddingModule (copy), FFlagMomentsTTSComposerCaretAlignmentModule (copy), UseTokensFunction (copy), FIntMomentsTTSDefaultVoiceIdModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), UseSignalStateFunction (copy), VoiceCatalogModule (copy), FFlagMomentsTTSComposerUncontrolledInputModule (copy), ReactModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), SignalsModule (copy), ClampTtsStartTimeModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), DialogTypeModule (copy), UseCallbackFunction (copy), Map (copy), UseLayoutEffectFunction (copy), UseMemoFunction (copy), MeasureTextLineCountModule (copy), BuilderSans (copy), FIntMomentsTTSComposerMaxLinesModule (copy), FIntMomentsTTSComposerMinLinesModule (copy), ComputeVoiceButtonStateModule (copy), UseVoiceSelectorModule (copy), FFlagMomentsTTSStartTimeScrubberFollowModule (copy), UseTtsStartTimeDragModule (copy), trimWhitespace (copy)
+	-- upvalues: GetFIntMomentsTTSMaxCharactersModule (copy), FFlagMomentsTTSTooManyDigitsErrorModule (copy), UseLocalizationFunction (copy), UseOnScreenKeyboardHeightModule (copy), UseStateFunction (copy), UserInputService (copy), UseEffectFunction (copy), UseComposerParentTextPaddingModule (copy), FFlagMomentsTTSComposerCaretAlignmentModule (copy), UseTokensFunction (copy), v1 (copy), FFlagMomentsTTSVoiceSelectorModule (copy), UseSignalStateFunction (copy), VoiceCatalogModule (copy), FFlagMomentsTTSComposerUncontrolledInputModule (copy), ReactModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), SignalsModule (copy), ClampTtsStartTimeModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), DialogTypeModule (copy), UseCallbackFunction (copy), config (copy), UseLayoutEffectFunction (copy), UseMemoFunction (copy), MeasureTextLineCountModule (copy), BuilderSans (copy), v3 (copy), v2 (copy), ComputeVoiceButtonStateModule (copy), UseVoiceSelectorModule (copy), FFlagMomentsTTSStartTimeScrubberFollowModule (copy), UseTtsStartTimeDragModule (copy)
 	local Controller = p1.controller
 	local FIntMomentsTTSMaxCharactersModule = GetFIntMomentsTTSMaxCharactersModule()
 	local Playback = Controller.preview.playback
 	local TtsAudio = Controller.ttsAudio
 	assert(TtsAudio ~= nil, "VoiceEditor requires controller.ttsAudio")
-	local Data = {
+	local config1 = {
 		createText = "Feature.Moments.Action.CreateVoiceover",
 		saveText = "Feature.Moments.Action.SaveVoiceover",
 		helperDefault = "Feature.Moments.Label.VoiceHelperDefault",
@@ -94,10 +88,10 @@ return function(p1)
 	}
 	
 	if FFlagMomentsTTSTooManyDigitsErrorModule then
-		Data.tooManyDigitsError = "Feature.Moments.Label.VoiceTooManyNumbersError"
+		config1.tooManyDigitsError = "Feature.Moments.Label.VoiceTooManyNumbersError"
 	end
-	local UseLocalizationResult = UseLocalizationFunction(Data)
-	local Data1 = {
+	local UseLocalizationResult = UseLocalizationFunction(config1)
+	local config2 = {
 		moderated = UseLocalizationResult.moderationError,
 		quotaExceeded = UseLocalizationResult.limitError,
 		timeout = UseLocalizationResult.timeoutError,
@@ -123,14 +117,14 @@ return function(p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction("")
 	local SetSelectedVoiceIdFunction = Controller.setSelectedVoiceId
-	local UseSignalStateResult = FFlagMomentsTTSVoiceSelectorModule and UseSignalStateFunction(Controller.getSelectedVoiceId) or FIntMomentsTTSDefaultVoiceIdModule
+	local UseSignalStateResult = FFlagMomentsTTSVoiceSelectorModule and UseSignalStateFunction(Controller.getSelectedVoiceId) or v1
 	local VoiceById = VoiceCatalogModule.getVoiceById(UseSignalStateResult)
-	local v1 = nil
+	local v4 = nil
 	local Callback = nil
 	local UseRefResult = nil
 	
 	if FFlagMomentsTTSComposerUncontrolledInputModule then
-		v1, Callback = ReactModule.useBinding("")
+		v4, Callback = ReactModule.useBinding("")
 		UseRefResult = ReactModule.useRef("")
 	end
 	local UseStateResult3, UseStateResult2_2 = UseStateFunction(0)
@@ -148,11 +142,11 @@ return function(p1)
 	local UseRefResult8 = ReactModule.useRef("")
 	local UseStateResult8, UseStateResult2_7 = UseStateFunction(0)
 	local UseStateResult9, UseStateResult2_8 = UseStateFunction(0)
-	local LastSavedVoiceId = FIntMomentsTTSDefaultVoiceIdModule
+	local LastSavedVoiceId = v1
 	local Callback1 = nil
 	
 	if FFlagMomentsTTSVoiceSelectorModule then
-		LastSavedVoiceId, Callback1 = UseStateFunction(FIntMomentsTTSDefaultVoiceIdModule)
+		LastSavedVoiceId, Callback1 = UseStateFunction(v1)
 	end
 	local UseStateResult10 = if GetFFlagMomentsTTSStartTimePositioningModule then UseStateResult8 else 0
 	local UseRefResult9 = ReactModule.useRef(false)
@@ -211,7 +205,7 @@ return function(p1)
 		UseRefResult9.current = true
 	end, { UseStateResult11, Playback, SetSelectedVoiceIdFunction })
 	UseEffectFunction(function()
-		-- upvalues: UseSignalStateResult1 (copy), UseRefResult8 (copy), UseStateResult2_4 (copy), UseRefResult9 (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), TtsAudio (copy), UseRefResult10 (copy), UseRefResult12 (copy), Playback (copy), UseStateResult10 (copy), Controller (copy), DialogTypeModule (upval), Data1 (copy), FailureError (copy), UseRefResult11 (copy)
+		-- upvalues: UseSignalStateResult1 (copy), UseRefResult8 (copy), UseStateResult2_4 (copy), UseRefResult9 (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), TtsAudio (copy), UseRefResult10 (copy), UseRefResult12 (copy), Playback (copy), UseStateResult10 (copy), Controller (copy), DialogTypeModule (upval), config2 (copy), FailureError (copy), UseRefResult11 (copy)
 		if UseSignalStateResult1 == "ready" and UseRefResult8.current ~= "" then
 			UseStateResult2_4(true)
 			
@@ -227,12 +221,16 @@ return function(p1)
 					UseRefResult10.current = false
 					UseRefResult12.current = Playback.getPosition(false)
 					Playback.play()
+					
+					return
 				else
 					UseRefResult12.current = UseStateResult10
 					Playback.seek(UseStateResult10)
 					TtsAudio.seek(0)
 					Playback.play()
 					TtsAudio.play()
+					
+					return
 				end
 			end
 		elseif UseSignalStateResult1 == "error" then
@@ -244,7 +242,7 @@ return function(p1)
 				Controller.showModal({
 					modalType = DialogTypeModule.VoiceoverError,
 					modalProps = {
-						message = Data1[ErrorReason] or FailureError,
+						message = config2[ErrorReason] or FailureError,
 						onTryAgain = function()
 							-- upvalues: Controller (upval), UseRefResult11 (upval)
 							Controller.dismissModal()
@@ -278,6 +276,8 @@ return function(p1)
 				TtsAudio.seek(Position - UseStateResult10)
 			end
 			TtsAudio.play()
+			
+			return
 		elseif not IsPlaying or GetFFlagMomentsTTSStartTimePositioningModule then
 			TtsAudio.pause()
 		end
@@ -309,6 +309,8 @@ return function(p1)
 				end
 				if GetFFlagMomentsTTSStartTimePositioningModule then
 					TtsAudio.pause()
+					
+					return
 				end
 			elseif GetFFlagMomentsTTSStartTimePositioningModule and Current < UseStateResult10 and IsPositionBelow then
 				TtsAudio.seek(Position - UseStateResult10)
@@ -316,21 +318,21 @@ return function(p1)
 			end
 		end)
 	end, { UseSignalStateResult3, UseStateResult10 })
-	local UseCallbackResult = UseCallbackFunction(function(A: number)
+	local UseCallbackResult = UseCallbackFunction(function(p2: number)
 		-- upvalues: UseSignalStateResult3 (copy), UseStateResult10 (copy), TtsAudio (copy)
 		if UseSignalStateResult3 <= 0 then return end
 		local NewUseStateResult = UseStateResult10 + UseSignalStateResult3
 		
-		if UseStateResult10 <= A and A < NewUseStateResult then
-			TtsAudio.seek(A - UseStateResult10)
+		if UseStateResult10 <= p2 and p2 < NewUseStateResult then
+			TtsAudio.seek(p2 - UseStateResult10)
 		end
 	end, { UseSignalStateResult3, UseStateResult10 })
 	local UseCallbackResult1 = UseCallbackFunction(function(Text: string)
-		-- upvalues: Map (upval), FFlagMomentsTTSComposerUncontrolledInputModule (upval), UseRefResult (ref), Callback (ref), UseStateResult2_1 (copy), UseStateResult1 (copy), UseRefResult3 (copy), UseRefResult2 (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Controller (copy), FFlagMomentsTTSVoiceSelectorModule (upval), UseSignalStateResult (copy), UseStateResult10 (copy)
+		-- upvalues: config (upval), FFlagMomentsTTSComposerUncontrolledInputModule (upval), UseRefResult (ref), Callback (ref), UseStateResult2_1 (copy), UseStateResult1 (copy), UseRefResult3 (copy), UseRefResult2 (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Controller (copy), FFlagMomentsTTSVoiceSelectorModule (upval), UseSignalStateResult (copy), UseStateResult10 (copy)
 		local Text1 = Text:gsub("[\r\n]+", " ")
 		
-		for i, Value in Map do
-			Text1 = Text1:gsub(i, Value)
+		for i, value in config do
+			Text1 = Text1:gsub(i, value)
 		end
 		local Current: string = Text1:gsub("[^ -~]", "")
 		
@@ -374,9 +376,8 @@ return function(p1)
 	UseLayoutEffectFunction(function()
 		-- upvalues: UseRefResult3 (copy), UseStateResult2_1 (copy)
 		if UseRefResult3.current ~= nil then
-			local Current = UseRefResult3.current
 			UseRefResult3.current = nil
-			UseStateResult2_1(Current)
+			UseStateResult2_1(UseRefResult3.current)
 		end
 	end)
 	local UseCallbackResult2 = UseCallbackFunction(function(Frame)
@@ -385,8 +386,8 @@ return function(p1)
 	end, {})
 	local FontSize = UseTokensResult.Typography.BodyMedium.FontSize
 	local UseMemoResult = UseMemoFunction(function(): number
-		-- upvalues: MeasureTextLineCountModule (upval), UseStateResult1 (copy), UseStateResult3 (copy), FontSize (copy), BuilderSans (upval), FIntMomentsTTSComposerMaxLinesModule (upval), FIntMomentsTTSComposerMinLinesModule (upval)
-		return (math.max(FIntMomentsTTSComposerMinLinesModule, (MeasureTextLineCountModule(UseStateResult1, UseStateResult3 - 32, FontSize, BuilderSans, FIntMomentsTTSComposerMaxLinesModule))))
+		-- upvalues: MeasureTextLineCountModule (upval), UseStateResult1 (copy), UseStateResult3 (copy), FontSize (copy), BuilderSans (upval), v3 (upval), v2 (upval)
+		return (math.max(v2, (MeasureTextLineCountModule(UseStateResult1, UseStateResult3 - 32, FontSize, BuilderSans, v3))))
 	end, { UseStateResult1, UseStateResult3, FontSize })
 	local VoiceButtonStateModule = ComputeVoiceButtonStateModule({
 		text = UseStateResult1,
@@ -418,7 +419,7 @@ return function(p1)
 		end
 	end, { UseSignalStateResult1 })
 	local UseCallbackResult3 = UseCallbackFunction(function(p2, p3, p4, Enabled)
-		-- upvalues: UseRefResult14 (copy), TtsAudio (copy), CanGenerate (copy), UseRefResult1 (copy), FFlagMomentsTTSComposerUncontrolledInputModule (upval), Callback (ref), UseRefResult (ref), UseSignalStateResult (copy), UseStateResult1 (copy), UseRefResult8 (copy), Controller (copy), UseStateResult2_4 (copy), UseStateResult2_5 (copy), UseStateResult10 (copy), GetFFlagMomentsTTSStartTimePositioningModule (upval), Playback (copy), ClampTtsStartTimeModule (upval), UseStateResult2_7 (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), UseRefResult9 (copy), UseRefResult10 (copy), trimWhitespace (upval)
+		-- upvalues: UseRefResult14 (copy), TtsAudio (copy), CanGenerate (copy), UseRefResult1 (copy), FFlagMomentsTTSComposerUncontrolledInputModule (upval), Callback (ref), UseRefResult (ref), UseSignalStateResult (copy), UseStateResult1 (copy), UseRefResult8 (copy), Controller (copy), UseStateResult2_4 (copy), UseStateResult2_5 (copy), UseStateResult10 (copy), GetFFlagMomentsTTSStartTimePositioningModule (upval), Playback (copy), ClampTtsStartTimeModule (upval), UseStateResult2_7 (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), UseRefResult9 (copy), UseRefResult10 (copy)
 		if UseRefResult14.current then return end
 		if TtsAudio.getState(false) == "loading" then return end
 		if not CanGenerate and p4 == nil then return end
@@ -429,12 +430,12 @@ return function(p1)
 			Callback(UseRefResult.current)
 		end
 		UseRefResult14.current = true
-		local p5 = p2 or UseSignalStateResult
-		local TrimWhitespaceResult = trimWhitespace(p4 or UseStateResult1)
-		UseRefResult8.current = TrimWhitespaceResult
+		local P11 = p2 or UseSignalStateResult
+		local SS = (p4 or UseStateResult1):gsub("^%s*(.-)%s*$", "%1")
+		UseRefResult8.current = SS
 		local ActiveSession = Controller.getActiveSession(false)
 		
-		if TrimWhitespaceResult == "" then
+		if SS == "" then
 			UseRefResult14.current = false
 			Controller.clearActiveTool()
 			UseStateResult2_4(false)
@@ -446,8 +447,8 @@ return function(p1)
 		local StartTime = UseStateResult10
 		
 		if GetFFlagMomentsTTSStartTimePositioningModule and not Enabled then
-			local p6 = p3 or Playback.getIsPlaying(false)
-			StartTime = if p6 then 0 else ClampTtsStartTimeModule(Playback.getPosition(false), Playback.getDuration(false))
+			local P12 = p3 or Playback.getIsPlaying(false)
+			StartTime = if P12 then 0 else ClampTtsStartTimeModule(Playback.getPosition(false), Playback.getDuration(false))
 			UseStateResult2_7(StartTime)
 			
 			if StartTime > 0 and StartTime ~= UseStateResult10 then
@@ -461,16 +462,12 @@ return function(p1)
 			end
 		end
 		if ActiveSession ~= nil then
-			ActiveSession.update({
-				text = TrimWhitespaceResult,
-				voiceId = p5,
-				startTime = StartTime
-			})
+			ActiveSession.update({ text = SS, voiceId = P11, startTime = StartTime })
 		end
 		FireAnalyticsEventModule(EventNames.EditingFlowVoiceGeneratePressed, MakeCreationEventFieldsModule.makeVoiceEventFields())
 		UseRefResult9.current = false
 		UseRefResult10.current = Enabled == true
-		TtsAudio.generate(TrimWhitespaceResult, p5)
+		TtsAudio.generate(SS, P11)
 	end, {
 		UseStateResult1,
 		Controller,
@@ -523,7 +520,7 @@ return function(p1)
 		-- upvalues: UseRefResult7 (copy), IsUseOnScreenKeyboardHeightModuleResultAbove (copy), UseRefResult1 (copy), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Controller (copy), UseStateResult2_1 (copy), FFlagMomentsTTSComposerUncontrolledInputModule (upval), UseRefResult (ref), Callback (ref), UseStateResult2_4 (copy), UseStateResult2_5 (copy), UseRefResult8 (copy), UseRefResult9 (copy), UseStateResult2_6 (copy), UseStateResult2_3 (copy), DialogTypeModule (upval)
 		UseRefResult7.current = IsUseOnScreenKeyboardHeightModuleResultAbove
 		
-		local function refocusIfEditing() --[[ Line: 711 | Recovered 1 call inlined by the compiler ]]
+		local function _()
 			-- upvalues: UseRefResult7 (upval), UseRefResult1 (upval)
 			if UseRefResult7.current and UseRefResult1.current ~= nil then
 				UseRefResult1.current.focus()
@@ -553,17 +550,20 @@ return function(p1)
 			UseStateResult2_6("")
 			
 			if UseRefResult7.current then
-				UseStateResult2_3(function(A: number): number
-					return A + 1
+				UseStateResult2_3(function(p2: number): number
+					return p2 + 1
 				end)
 			end
 		end
 		
 		local function cancelDelete()
-			-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Controller (upval), UseRefResult7 (upval), UseRefResult1 (upval), refocusIfEditing (copy)
+			-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Controller (upval), UseRefResult7 (upval), UseRefResult1 (upval)
 			FireAnalyticsEventModule(EventNames.EditingFlowVoiceoverDeleteCancelled, MakeCreationEventFieldsModule.makeVoiceEventFields())
 			Controller.dismissModal()
-			refocusIfEditing()
+			
+			if UseRefResult7.current and UseRefResult1.current ~= nil then
+				UseRefResult1.current.focus()
+			end
 		end
 		
 		FireAnalyticsEventModule(EventNames.EditingFlowVoiceoverDeleteButtonPressed, MakeCreationEventFieldsModule.makeVoiceEventFields())
@@ -626,8 +626,11 @@ return function(p1)
 					OnOpenVoiceSelector()
 				end
 			end
+			return
 		elseif NoIsUseOnScreenKeyboardHeightModuleResultAbove then
 			UseCallbackResult5()
+			
+			return
 		else
 			UseCallbackResult3()
 		end
@@ -736,7 +739,7 @@ return function(p1)
 		waveformDragDetectorRef = UseTtsStartTimeDragModuleResult.dragDetectorRef,
 		waveformSelected = UseTtsStartTimeDragModuleResult.isSelected,
 		waveformSamples = UseSignalStateResult4,
-		text = if FFlagMomentsTTSComposerUncontrolledInputModule then v1 else UseStateResult1,
+		text = if FFlagMomentsTTSComposerUncontrolledInputModule then v4 else UseStateResult1,
 		textBoxRef = UseRefResult1,
 		composerContainerRef = UseComposerParentTextPaddingModuleResult,
 		numLines = UseMemoResult,

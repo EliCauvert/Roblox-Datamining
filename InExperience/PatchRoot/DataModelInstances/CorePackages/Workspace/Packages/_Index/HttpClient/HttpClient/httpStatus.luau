@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-return {
-	isSuccess = function(A: number): boolean
-		return A == 304 or A >= 200 and A < 300
+﻿return {
+	isSuccess = function(p1: number): boolean
+		return p1 == 304 or p1 >= 200 and p1 < 300
 	end
 }

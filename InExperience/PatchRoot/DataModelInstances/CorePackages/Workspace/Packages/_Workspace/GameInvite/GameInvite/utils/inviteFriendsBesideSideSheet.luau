@@ -1,36 +1,32 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("GameInvite").Parent
+﻿local Parent = script:FindFirstAncestor("GameInvite").Parent
 local _ = require(Parent.Signals)
 
-local function getInviteFriendsIntegrationId() --[[ Line: 8 | Recovered 4 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: Parent (copy)
 	return require(Parent.InExperienceSideSheetStore.Constants).IntegrationIds.InviteFriends
 end
 
-local function getSideSheetStore()
+local _ = function()
 	-- upvalues: Parent (copy)
 	return require(Parent.InExperienceSideSheetStore.GetSideSheetStore)(false)
 end
 
 return {
 	getInviteFriendsAreaBesideSideSheet = function(p1)
-		-- upvalues: Parent (copy), getInviteFriendsIntegrationId (copy)
-		return require(Parent.InExperienceSideSheetStore.getClaimedWindowAreaBesideSideSheet)(getInviteFriendsIntegrationId(), p1)
+		-- upvalues: Parent (copy)
+		return require(Parent.InExperienceSideSheetStore.getClaimedWindowAreaBesideSideSheet)(require(Parent.InExperienceSideSheetStore.Constants).IntegrationIds.InviteFriends, p1)
 	end,
 	isInviteFriendsClaimedBesideSideSheet = function(): boolean
-		-- upvalues: Parent (copy), getInviteFriendsIntegrationId (copy)
-		return require(Parent.InExperienceSideSheetStore.GetSideSheetStore)(false).getWindowShownBesideSideSheet(false) == getInviteFriendsIntegrationId()
+		-- upvalues: Parent (copy)
+		return require(Parent.InExperienceSideSheetStore.GetSideSheetStore)(false).getWindowShownBesideSideSheet(false) == require(Parent.InExperienceSideSheetStore.Constants).IntegrationIds.InviteFriends
 	end,
 	releaseInviteFriendsBesideSideSheet = function()
-		-- upvalues: Parent (copy), getInviteFriendsIntegrationId (copy)
-		local InviteClosed = require(Parent.InExperienceSideSheetStore.AnalyticsConstants).Source.InviteClosed
-		require(Parent.InExperienceSideSheetStore.releaseWindowBesideSideSheet)(getInviteFriendsIntegrationId(), InviteClosed)
+		-- upvalues: Parent (copy)
+		require(Parent.InExperienceSideSheetStore.releaseWindowBesideSideSheet)(require(Parent.InExperienceSideSheetStore.Constants).IntegrationIds.InviteFriends, require(Parent.InExperienceSideSheetStore.AnalyticsConstants).Source.InviteClosed)
 	end,
 	dropInviteFriendsClaimBesideSideSheet = function()
-		-- upvalues: Parent (copy), getInviteFriendsIntegrationId (copy)
-		if require(Parent.InExperienceSideSheetStore.GetSideSheetStore)(false).getWindowShownBesideSideSheet(false) == getInviteFriendsIntegrationId() then
+		-- upvalues: Parent (copy)
+		if require(Parent.InExperienceSideSheetStore.GetSideSheetStore)(false).getWindowShownBesideSideSheet(false) == require(Parent.InExperienceSideSheetStore.Constants).IntegrationIds.InviteFriends then
 			require(Parent.InExperienceSideSheetStore.GetSideSheetStore)(false).setWindowShownBesideSideSheet(nil)
 		end
 	end

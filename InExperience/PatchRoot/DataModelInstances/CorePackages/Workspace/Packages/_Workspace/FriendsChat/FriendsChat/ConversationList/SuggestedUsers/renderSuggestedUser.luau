@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AppChat.ConversationListTrailingItems)
 local FriendRequestRowContainerModule = require(script.Parent.FriendRequestRow.FriendRequestRowContainer)
@@ -22,28 +19,16 @@ end
 
 local function wrapWithImpressionObserver(Element, OnRowMounted)
 	-- upvalues: ReactModule (copy), ImpressionRowObserver (copy)
-	if OnRowMounted == nil then
-		return Element
-	else
-		return ReactModule.createElement(ImpressionRowObserver, { onRowMounted = OnRowMounted }, Element)
-	end
+	return if OnRowMounted == nil then Element else ReactModule.createElement(ImpressionRowObserver, { onRowMounted = OnRowMounted }, Element)
 end
 
 return function(p1, OnConversationActivated, OnRowMounted)
 	-- upvalues: ReactModule (copy), SuggestedUserRowPlaceholderModule (copy), wrapWithImpressionObserver (copy), FriendRequestRowContainerModule (copy), InServerUserRowContainerModule (copy)
-	if p1.kind == "suggestedUserPlaceholder" then
-		return ReactModule.createElement(SuggestedUserRowPlaceholderModule)
-	elseif p1.source ~= "friendRequest" then
-		return wrapWithImpressionObserver(ReactModule.createElement(InServerUserRowContainerModule, {
-			userId = p1.userId,
-			onConversationActivated = OnConversationActivated
-		}), OnRowMounted)
-	elseif p1.request == nil then
-		return nil
-	else
-		return wrapWithImpressionObserver(ReactModule.createElement(FriendRequestRowContainerModule, {
-			request = p1.request,
-			onConversationActivated = OnConversationActivated
-		}), OnRowMounted)
-	end
+	return if p1.kind == "suggestedUserPlaceholder" then ReactModule.createElement(SuggestedUserRowPlaceholderModule) elseif p1.source == "friendRequest" then if p1.request == nil then nil else wrapWithImpressionObserver(ReactModule.createElement(FriendRequestRowContainerModule, {
+		request = p1.request,
+		onConversationActivated = OnConversationActivated
+	}), OnRowMounted) else wrapWithImpressionObserver(ReactModule.createElement(InServerUserRowContainerModule, {
+		userId = p1.userId,
+		onConversationActivated = OnConversationActivated
+	}), OnRowMounted)
 end

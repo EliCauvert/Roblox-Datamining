@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Number: number? = tonumber(settings():GetFVariable("PercentReportingNetworkProfileAfterStartup"))
-local Module = {}
-Module.__index = Module
-Module.aggregate = {
+﻿local Number: number? = tonumber(settings():GetFVariable("PercentReportingNetworkProfileAfterStartup"))
+local NetworkProfilerModule = {}
+NetworkProfilerModule.__index = NetworkProfilerModule
+NetworkProfilerModule.aggregate = {
 	queued = 0,
 	nameLookup = 0,
 	connect = 0,
@@ -13,7 +10,7 @@ Module.aggregate = {
 	receiveResponse = 0
 }
 
-function Module.track(p1, Aggregate)
+function NetworkProfilerModule.track(p1, Aggregate)
 	p1.aggregate.queued += Aggregate.queued
 	
 	if Aggregate.nameLookup >= 0 then
@@ -33,7 +30,7 @@ function Module.track(p1, Aggregate)
 	end
 end
 
-function Module.report(p1, Callback: (any, any, any, any) -> ())
+function NetworkProfilerModule.report(p1, Callback: (any, any, any, any) -> ())
 	-- upvalues: Number (copy)
 	Callback("NetworkProfileDuringStartup", "Queued", p1.aggregate.queued, Number)
 	Callback("NetworkProfileDuringStartup", "NameLookup", p1.aggregate.nameLookup, Number)
@@ -43,4 +40,4 @@ function Module.report(p1, Callback: (any, any, any, any) -> ())
 	Callback("NetworkProfileDuringStartup", "ReceiveResponse", p1.aggregate.receiveResponse, Number)
 end
 
-return Module
+return NetworkProfilerModule

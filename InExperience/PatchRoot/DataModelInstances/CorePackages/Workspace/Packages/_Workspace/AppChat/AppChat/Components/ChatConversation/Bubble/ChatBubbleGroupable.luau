@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -12,7 +9,7 @@ local Image = FoundationModule.Image
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagAppChatNativeFoundationCornerRadiiModule = require(AppChat.Flags.FFlagAppChatNativeFoundationCornerRadii)
-local Data = {
+local config = {
 	layoutOrder = 0,
 	padding = 0,
 	alignment = Enum.HorizontalAlignment.Right,
@@ -25,8 +22,8 @@ local Data = {
 }
 
 function ChatBubbleGroupable(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), FFlagAppChatNativeFoundationCornerRadiiModule (copy), GetChatBubbleCornerRadiiModule (copy), ChatBubbleEnumModule (copy), Image (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), ReactModule (copy), View (copy), FFlagAppChatNativeFoundationCornerRadiiModule (copy), GetChatBubbleCornerRadiiModule (copy), ChatBubbleEnumModule (copy), Image (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local IsAlignmentMatch = UnionResult.alignment == Enum.HorizontalAlignment.Left
 	local Size500 = UseTokensFunction().Size.Size_500
 	local Element = ReactModule.createElement(View, {
@@ -45,12 +42,12 @@ function ChatBubbleGroupable(p1)
 			onAbsoluteSizeChanged = UnionResult.onAbsoluteSizeChanged
 		}, Element)
 	else
-		local GroupedReceivedBubbles = if IsAlignmentMatch then ChatBubbleEnumModule.GROUPED_RECEIVED_BUBBLES else ChatBubbleEnumModule.GROUPED_OUTGOING_BUBBLES
+		local GROUPEDRECEIVEDBUBBLES = if IsAlignmentMatch then ChatBubbleEnumModule.GROUPED_RECEIVED_BUBBLES else ChatBubbleEnumModule.GROUPED_OUTGOING_BUBBLES
 		
 		return ReactModule.createElement(Image, {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.XY,
-			Image = if UnionResult.variant == ChatBubbleEnumModule.BUBBLE_VARIANTS.SINGLE then ChatBubbleEnumModule.GROUPED_BUBBLE_SINGLE elseif UnionResult.variant == ChatBubbleEnumModule.BUBBLE_VARIANTS.TOP then GroupedReceivedBubbles.BUBBLE_TOP elseif UnionResult.variant == ChatBubbleEnumModule.BUBBLE_VARIANTS.BOTTOM then GroupedReceivedBubbles.BUBBLE_BOTTOM else GroupedReceivedBubbles.BUBBLE_MIDDLE,
+			Image = if UnionResult.variant == ChatBubbleEnumModule.BUBBLE_VARIANTS.SINGLE then ChatBubbleEnumModule.GROUPED_BUBBLE_SINGLE elseif UnionResult.variant == ChatBubbleEnumModule.BUBBLE_VARIANTS.TOP then GROUPEDRECEIVEDBUBBLES.BUBBLE_TOP elseif UnionResult.variant == ChatBubbleEnumModule.BUBBLE_VARIANTS.BOTTOM then GROUPEDRECEIVEDBUBBLES.BUBBLE_BOTTOM else GROUPEDRECEIVEDBUBBLES.BUBBLE_MIDDLE,
 			ScaleType = Enum.ScaleType.Slice,
 			slice = {
 				center = ChatBubbleEnumModule.GROUPED_BUBBLE_SLICE_CENTER

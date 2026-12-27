@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
-local function parseBaseUrlInformation()
+﻿local ContentProvider = game:GetService("ContentProvider")
+local _, _, v1 = (function()
 	-- upvalues: ContentProvider (copy)
 	local BaseUrl = ContentProvider.BaseUrl
 	
@@ -16,9 +13,7 @@ local function parseBaseUrlInformation()
 	assert(type(EndIndex1) == "number", "Expected prefixEnd to be a number")
 	
 	return BaseUrl, BaseUrl:sub(EndIndex + 1, StartIndex - 1), (BaseUrl:sub(EndIndex1 + 1))
-end
-
-local _, _, v1 = parseBaseUrlInformation()
+end)()
 
 return function(p1): string
 	-- upvalues: v1 (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local LoggingProtocolModule = require(script:FindFirstAncestor("AuthAnalytics").Parent.LoggingProtocol)
+﻿local LoggingProtocolModule = require(script:FindFirstAncestor("AuthAnalytics").Parent.LoggingProtocol)
 local AuthPageMountThrottlingHundredthsPercent = game:DefineFastInt("AuthPageMountThrottlingHundredthsPercent", 0)
 local ValidCookieForNoCachedUserThrottlingHundredthsPercent = game:DefineFastInt("ValidCookieForNoCachedUserThrottlingHundredthsPercent", 0)
 local AuthButtonClickedThrottlingHundredthsPercent = game:DefineFastInt("AuthButtonClickedThrottlingHundredthsPercent", 0)

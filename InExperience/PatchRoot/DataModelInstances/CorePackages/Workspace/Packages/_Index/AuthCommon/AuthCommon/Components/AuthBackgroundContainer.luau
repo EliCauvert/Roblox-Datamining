@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -72,7 +69,7 @@ end
 
 return function(p1)
 	-- upvalues: Background2026 (copy), ReactModule (copy), renderMobileFade (copy), renderImage (copy), renderScrim (copy)
-	local IsScrimTransparencyBelow = Background2026.SCRIM_TRANSPARENCY < 1
+	local IsSCRIMTRANSPARENCYBelow = Background2026.SCRIM_TRANSPARENCY < 1
 	local NoShowImage = p1.showImage == nil or p1.showImage
 	local MobileFadeColor = if NoShowImage then p1.mobileFadeColor else nil
 	
@@ -82,6 +79,6 @@ return function(p1)
 		BackgroundColor3 = MobileFadeColor or p1.fallbackBackgroundColor
 	}, if MobileFadeColor then renderMobileFade(Background2026.IMAGE, MobileFadeColor) else {
 		Background = if NoShowImage then renderImage(Background2026.IMAGE) else nil,
-		Scrim = if NoShowImage and IsScrimTransparencyBelow then renderScrim(Background2026.SCRIM_TRANSPARENCY) else nil
+		Scrim = if NoShowImage and IsSCRIMTRANSPARENCYBelow then renderScrim(Background2026.SCRIM_TRANSPARENCY) else nil
 	})
 end

@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.0ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local _ = require(ProfilePlatform.Parent.AvatarExperienceInspectAndBuy)
 local _ = require(ProfilePlatform.Common.Types)
 
-local function facing(Normal, FullDegrees, ZeroDegrees, p1)
+local function _(Normal, FullDegrees, ZeroDegrees, p1)
 	return {
 		normal = Normal,
 		fullDegrees = FullDegrees,
@@ -14,35 +11,35 @@ local function facing(Normal, FullDegrees, ZeroDegrees, p1)
 	}
 end
 
-local Config = {
-	normal = Vector3.new(0, 0, -1),
+local config = {
+	normal = vector.create(0, 0, -1),
 	fullDegrees = 55,
 	zeroDegrees = 86,
 	weight = 1
 }
-local Config1 = {
-	normal = Vector3.new(0, 0, 1),
+local config1 = {
+	normal = vector.create(0, 0, 1),
 	fullDegrees = 55,
 	zeroDegrees = 86,
 	weight = 1
 }
-local Config2 = {
+local config2 = {
 	normal = nil,
 	fullDegrees = 0,
 	zeroDegrees = 180,
 	weight = 1
 }
-local Data = {
-	FaceFrontAttachment = { Config },
-	FaceCenterAttachment = { Config },
-	NeckAttachment = { Config },
-	BodyFrontAttachment = { Config },
-	WaistFrontAttachment = { Config },
-	LeftCollarAttachment = { Config },
-	RightCollarAttachment = { Config },
+local config3 = {
+	FaceFrontAttachment = { config },
+	FaceCenterAttachment = { config },
+	NeckAttachment = { config },
+	BodyFrontAttachment = { config },
+	WaistFrontAttachment = { config },
+	LeftCollarAttachment = { config },
+	RightCollarAttachment = { config },
 	BodyBackAttachment = {
 		{
-			normal = Vector3.new(0, 0, 1),
+			normal = vector.create(0, 0, 1),
 			fullDegrees = 65,
 			zeroDegrees = 100,
 			weight = 1
@@ -50,7 +47,7 @@ local Data = {
 	},
 	WaistBackAttachment = {
 		{
-			normal = Vector3.new(0, 0, 1),
+			normal = vector.create(0, 0, 1),
 			fullDegrees = 65,
 			zeroDegrees = 100,
 			weight = 1
@@ -58,13 +55,13 @@ local Data = {
 	},
 	LeftShoulderAttachment = {
 		{
-			normal = Vector3.new(-1, 0, 0),
+			normal = vector.create(-1, 0, 0),
 			fullDegrees = 65,
 			zeroDegrees = 100,
 			weight = 1
 		},
 		{
-			normal = Vector3.new(0, 0, -1),
+			normal = vector.create(0, 0, -1),
 			fullDegrees = 35,
 			zeroDegrees = 75,
 			weight = 0.85
@@ -72,13 +69,13 @@ local Data = {
 	},
 	RightShoulderAttachment = {
 		{
-			normal = Vector3.new(1, 0, 0),
+			normal = vector.create(1, 0, 0),
 			fullDegrees = 65,
 			zeroDegrees = 100,
 			weight = 1
 		},
 		{
-			normal = Vector3.new(0, 0, -1),
+			normal = vector.create(0, 0, -1),
 			fullDegrees = 35,
 			zeroDegrees = 75,
 			weight = 0.85
@@ -94,7 +91,7 @@ local Character = {
 	DynamicHead = Enum.AvatarAssetType.DynamicHead.Value,
 	Gear = Enum.AvatarAssetType.Gear.Value
 }
-local Map = {
+local config4 = {
 	[Character.TShirt] = "GraphicTShirt",
 	[Character.Shirt] = "Shirt",
 	[Character.Pants] = "Pants",
@@ -102,14 +99,14 @@ local Map = {
 	[Character.DynamicHead] = "Head",
 	[Character.Face] = "Face"
 }
-local Config3 = {
+local config5 = {
 	head = { "Head" },
 	torso = { "UpperTorso", "Torso" },
 	legs = { "LeftUpperLeg", "Left Leg" },
 	leftFoot = { "LeftFoot", "Left Leg" },
 	rightFoot = { "RightFoot", "Right Leg" }
 }
-local Config4 = {
+local config6 = {
 	torso = {
 		UpperTorso = true,
 		LowerTorso = true,
@@ -135,19 +132,19 @@ local Config4 = {
 		["Right Leg"] = true
 	}
 }
-local Set = { UpperTorso = true, Torso = true }
+local config7 = { UpperTorso = true, Torso = true }
 
-local function markFrontOnly(List) --[[ Line: 139 | Recovered 3 calls inlined by the compiler ]]
-	for _, Value in List do
-		Value.frontOnly = true
+local _ = function(List)
+	for _, value in List do
+		value.frontOnly = true
 	end
 	return List
 end
 
 local function findBodyPart(Object, p1)
-	-- upvalues: Config3 (copy)
+	-- upvalues: config5 (copy)
 	local Child = nil
-	for _, ChildName in Config3[p1] do
+	for _, ChildName in config5[p1] do
 		Child = Object:FindFirstChild(ChildName)
 		
 		if Child and Child:IsA("BasePart") then
@@ -160,15 +157,15 @@ end
 local function surfaceAnchors(Part, List, Head, Head1)
 	local List1 = {}
 	
-	for _, Value in List do
-		local Normal = Value.normal
+	for _, value in List do
+		local Normal = value.normal
 		table.insert(List1, {
 			part = Part,
 			offset = Vector3.new(0, 0, Normal.Z * (Part.Size.Z / 2 + 0.05)),
 			normal = Normal,
-			fullDegrees = Value.fullDegrees,
-			zeroDegrees = Value.zeroDegrees,
-			weight = Value.weight,
+			fullDegrees = value.fullDegrees,
+			zeroDegrees = value.zeroDegrees,
+			weight = value.weight,
 			target = Head,
 			covers = Head1
 		})
@@ -176,14 +173,14 @@ local function surfaceAnchors(Part, List, Head, Head1)
 	return List1
 end
 
-local function regionAnchors(p2, p3, p4, Accessory, p5) --[[ Line: 180 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: findBodyPart (copy), surfaceAnchors (copy), Config4 (copy)
+local _ = function(p2, p3, p4, p5, p6)
+	-- upvalues: findBodyPart (copy), surfaceAnchors (copy), config6 (copy)
 	local BodyPart = findBodyPart(p2, p3)
 	
-	return if BodyPart then surfaceAnchors(BodyPart, p4, Accessory or BodyPart, p5 or Config4[p3]) else {}
+	return if BodyPart then surfaceAnchors(BodyPart, p4, p5 or BodyPart, p6 or config6[p3]) else {}
 end
 
-local Map1 = {
+local config8 = {
 	[Enum.AccessoryType.Jacket] = "torso",
 	[Enum.AccessoryType.Sweater] = "torso",
 	[Enum.AccessoryType.TShirt] = "torso",
@@ -196,7 +193,7 @@ local Map1 = {
 	[Enum.AccessoryType.Eyebrow] = "head",
 	[Enum.AccessoryType.Eyelash] = "head"
 }
-local Map2 = {
+local config9 = {
 	[Enum.AccessoryType.TShirt] = {
 		UpperTorso = true,
 		LowerTorso = true,
@@ -206,49 +203,52 @@ local Map2 = {
 }
 
 local function accessoryAnchors(p2, Accessory: Accessory)
-	-- upvalues: Map1 (copy), Config (copy), findBodyPart (copy), surfaceAnchors (copy), Config4 (copy), Map2 (copy), Config1 (copy), Data (copy), Config2 (copy), markFrontOnly (copy), regionAnchors (copy)
+	-- upvalues: config8 (copy), config (copy), findBodyPart (copy), surfaceAnchors (copy), config6 (copy), config9 (copy), config1 (copy), config3 (copy), config2 (copy)
 	local Handle = Accessory:FindFirstChild("Handle")
 	
 	if not Handle or not Handle:IsA("BasePart") then
 		return {}
 	end
 	if Handle:FindFirstChildWhichIsA("WrapLayer") and Accessory:IsA("Accessory") then
-		local Entry = Map1[Accessory.AccessoryType]
+		local Entry = config8[Accessory.AccessoryType]
 		
 		if Entry then
 			if Entry ~= "head" then
-				local Entry1 = Map2[Accessory.AccessoryType]
-				local List2 = { Config, Config1 }
+				local Entry1 = config9[Accessory.AccessoryType]
+				local list = { config, config1 }
+				local BodyPart = findBodyPart(p2, Entry)
 				
-				return regionAnchors(p2, Entry, List2, Accessory, Entry1)
+				return if BodyPart then surfaceAnchors(BodyPart, list, Accessory or BodyPart, Entry1 or config6[Entry]) else {}
 			end
-			local List1 = { Config }
+			local list = { config }
 			local BodyPart = findBodyPart(p2, Entry)
-			local SurfaceAnchorsResult = if BodyPart then surfaceAnchors(BodyPart, List1, Accessory or BodyPart, Config4[Entry]) else {}
-			return markFrontOnly(SurfaceAnchorsResult)
+			local SurfaceAnchorsResult = if BodyPart then surfaceAnchors(BodyPart, list, Accessory or BodyPart, config6[Entry]) else {}
+			for _, value in SurfaceAnchorsResult do
+				value.frontOnly = true
+			end
+			return SurfaceAnchorsResult
 		end
 	end
 	local Attachment = Handle:FindFirstChildWhichIsA("Attachment")
-	local Entry = (if Attachment then Data[Attachment.Name] else nil) or { Config2 }
 	local SpecialMesh = Handle:FindFirstChildWhichIsA("SpecialMesh")
-	local Offset = if SpecialMesh then SpecialMesh.Offset else Vector3.new(0, 0, 0)
+	local Offset = if SpecialMesh then SpecialMesh.Offset else vector.create(0, 0, 0)
 	local List = {}
 	
-	for _, Value in Entry do
+	for _, value1 in (if Attachment then config3[Attachment.Name] else nil) or { config2 } do
 		table.insert(List, {
 			part = Handle,
 			offset = Offset,
-			normal = Value.normal,
-			fullDegrees = Value.fullDegrees,
-			zeroDegrees = Value.zeroDegrees,
-			weight = Value.weight,
+			normal = value1.normal,
+			fullDegrees = value1.fullDegrees,
+			zeroDegrees = value1.zeroDegrees,
+			weight = value1.weight,
 			target = Accessory
 		})
 	end
 	return List
 end
 
-local Module = {
+local ItemAnchorsModule = {
 	findAppliedAccessory = function(Object, AssetId)
 		local Humanoid = Object:FindFirstChildOfClass("Humanoid")
 		local HumanoidDescription = Humanoid and Humanoid:FindFirstChildOfClass("HumanoidDescription")
@@ -275,41 +275,47 @@ local Module = {
 }
 
 local function anchorsForAsset(Object, Number, Number1, Callback)
-	-- upvalues: accessoryAnchors (copy), Character (copy), Config (copy), Config1 (copy), findBodyPart (copy), surfaceAnchors (copy), Config4 (copy), Set (copy), Config2 (copy), markFrontOnly (copy)
+	-- upvalues: accessoryAnchors (copy), Character (copy), config (copy), config1 (copy), findBodyPart (copy), surfaceAnchors (copy), config6 (copy), config7 (copy), config2 (copy)
 	local CallbackResult = Callback(Number)
 	
 	if CallbackResult then
 		return (accessoryAnchors(Object, CallbackResult))
 	end
 	if Number1 == Character.Shirt then
-		local List = { Config, Config1 }
+		local list = { config, config1 }
 		local Torso = findBodyPart(Object, "torso")
 		
-		return if Torso then surfaceAnchors(Torso, List, Torso, Config4.torso) else {}
+		return if Torso then surfaceAnchors(Torso, list, Torso, config6.torso) else {}
 	end
 	if Number1 == Character.TShirt then
-		local List = { Config }
+		local list = { config }
 		local Torso = findBodyPart(Object, "torso")
-		local SurfaceAnchorsResult = if Torso then surfaceAnchors(Torso, List, Torso, Set or Config4.torso) else {}
-		return markFrontOnly(SurfaceAnchorsResult)
+		local SurfaceAnchorsResult = if Torso then surfaceAnchors(Torso, list, Torso, config7 or config6.torso) else {}
+		for _, value in SurfaceAnchorsResult do
+			value.frontOnly = true
+		end
+		return SurfaceAnchorsResult
 	else
 		if Number1 == Character.Pants then
-			local List = { Config, Config1 }
+			local list = { config, config1 }
 			local Legs = findBodyPart(Object, "legs")
 			
-			return if Legs then surfaceAnchors(Legs, List, Legs, Config4.legs) else {}
+			return if Legs then surfaceAnchors(Legs, list, Legs, config6.legs) else {}
 		end
 		if Number1 == Character.Face then
-			local List = { Config }
+			local list = { config }
 			local Head = findBodyPart(Object, "head")
-			local SurfaceAnchorsResult = if Head then surfaceAnchors(Head, List, Head, Config4.head) else {}
-			return markFrontOnly(SurfaceAnchorsResult)
+			local SurfaceAnchorsResult = if Head then surfaceAnchors(Head, list, Head, config6.head) else {}
+			for _, value1 in SurfaceAnchorsResult do
+				value1.frontOnly = true
+			end
+			return SurfaceAnchorsResult
 		else
 			if Number1 == Character.Head or Number1 == Character.DynamicHead then
-				local List = { Config }
+				local list = { config }
 				local Head = findBodyPart(Object, "head")
 				
-				return if Head then surfaceAnchors(Head, List, Head, Config4.head) else {}
+				return if Head then surfaceAnchors(Head, list, Head, config6.head) else {}
 			end
 			if Number1 == Character.Gear then
 				local Tool = Object:FindFirstChildOfClass("Tool")
@@ -318,12 +324,12 @@ local function anchorsForAsset(Object, Number, Number1, Callback)
 				if Tool and Handle and Handle:IsA("BasePart") then
 					return {
 						{
-							offset = Vector3.new(0, 0, 0),
+							offset = vector.create(0, 0, 0),
 							normal = nil,
 							weight = 1,
 							part = Handle,
-							fullDegrees = Config2.fullDegrees,
-							zeroDegrees = Config2.zeroDegrees,
+							fullDegrees = config2.fullDegrees,
+							zeroDegrees = config2.zeroDegrees,
 							target = Tool
 						}
 					}
@@ -334,51 +340,61 @@ local function anchorsForAsset(Object, Number, Number1, Callback)
 	end
 end
 
-local function isBundlePartWorn(Object, Number, Number1): boolean --[[ Line: 317 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Map (copy)
-	local Entry = if Number1 then Map[Number1] else nil
+local _ = function(Object, p3, p4): boolean
+	-- upvalues: config4 (copy)
+	local Entry = if p4 then config4[p4] else nil
 	
 	if Entry then
 		local Humanoid = Object:FindFirstChildOfClass("Humanoid")
 		local HumanoidDescription = Humanoid and Humanoid:FindFirstChildOfClass("HumanoidDescription")
 		
-		return HumanoidDescription ~= nil and HumanoidDescription[Entry] == Number
+		return HumanoidDescription ~= nil and HumanoidDescription[Entry] == p3
 	else
 		return true
 	end
 end
 
-function Module.resolve(p3, List, p4)
-	-- upvalues: Module (copy), Map (copy), anchorsForAsset (copy), isBundlePartWorn (copy)
-	local p5 = p4 or function(p6)
-		-- upvalues: Module (upval), p3 (copy)
-		return Module.findAppliedAccessory(p3, p6)
+function ItemAnchorsModule.resolve(Object, List, p3)
+	-- upvalues: ItemAnchorsModule (copy), config4 (copy), anchorsForAsset (copy)
+	local P28 = p3 or function(p4)
+		-- upvalues: ItemAnchorsModule (upval), Object (copy)
+		return ItemAnchorsModule.findAppliedAccessory(Object, p4)
 	end
 	local List1 = {}
 	
-	for _, Value in List do
-		local Id = Value.id
+	for _, value in List do
+		local Id = value.id
 		local Number: number? = tonumber(Id)
 		
 		if Id and Number then
 			local Anchors = {}
 			
-			if Value.itemType == "Bundle" then
-				for _, Value1 in Value.assetsInBundle or {} do
-					local Number1: number? = tonumber(Value1.id)
-					local Number11: number? = tonumber(Value1.assetType)
+			if value.itemType == "Bundle" then
+				local AssetsInBundle = value.assetsInBundle or {}
+				for _, value1 in AssetsInBundle do
+					local Number1: number? = tonumber(value1.id)
+					local Number11: number? = tonumber(value1.assetType)
 					
 					if Number1 then
-						local IsBundlePartWorn: boolean = isBundlePartWorn(p3, Number1, Number11)
-						if IsBundlePartWorn then
-							for _, Value11 in anchorsForAsset(p3, Number1, Number11, p5) do
-								table.insert(Anchors, Value11)
+						local Entry = if Number11 then config4[Number11] else nil
+						local v1 = nil
+						
+						if Entry then
+							local Humanoid = Object:FindFirstChildOfClass("Humanoid")
+							local HumanoidDescription = Humanoid and Humanoid:FindFirstChildOfClass("HumanoidDescription")
+							v1 = HumanoidDescription ~= nil and HumanoidDescription[Entry] == Number1
+						else
+							v1 = true
+						end
+						if v1 then
+							for _, value2 in anchorsForAsset(Object, Number1, Number11, P28) do
+								table.insert(Anchors, value2)
 							end
 						end
 					end
 				end
 			else
-				Anchors = anchorsForAsset(p3, Number, tonumber(Value.itemSubType), p5)
+				Anchors = anchorsForAsset(Object, Number, tonumber(value.itemSubType), P28)
 			end
 			if #Anchors > 0 then
 				table.insert(List1, { itemId = Id, anchors = Anchors })
@@ -388,4 +404,4 @@ function Module.resolve(p3, List, p4)
 	return List1
 end
 
-return Module
+return ItemAnchorsModule

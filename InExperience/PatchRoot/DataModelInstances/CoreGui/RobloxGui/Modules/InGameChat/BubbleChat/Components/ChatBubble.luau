@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local TextService = game:GetService("TextService")
 local TextChatService = game:GetService("TextChatService")
 local OtterModule = require(CorePackages.Packages.Otter)
@@ -29,7 +26,7 @@ ChatBubble.validateProps = TModule.strictInterface({
 })
 ChatBubble.defaultProps = { theme = "Light", isMostRecent = true }
 
-local function initMockSizingLabel() --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: CoreGui (copy)
 	local RichTextSizingLabel = Instance.new("ScreenGui")
 	RichTextSizingLabel.Enabled = false
@@ -45,25 +42,19 @@ end
 
 function ChatBubble.init(p1)
 	-- upvalues: RoactModule (copy), OtterModule (copy), TextChatService (copy)
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.width = Binding
-	p1.updateWidth = Binding2
+	p1.width, p1.updateWidth = RoactModule.createBinding(0)
 	p1.widthMotor = OtterModule.createSingleMotor(0)
 	p1.widthMotor:onStep(function(Value: number)
 		-- upvalues: p1 (copy)
 		p1.updateWidth((math.round(Value)))
 	end)
-	local Binding1, Binding2_1 = RoactModule.createBinding(0)
-	p1.height = Binding1
-	p1.updateHeight = Binding2_1
+	p1.height, p1.updateHeight = RoactModule.createBinding(0)
 	p1.heightMotor = OtterModule.createSingleMotor(0)
 	p1.heightMotor:onStep(function(Value: number)
 		-- upvalues: p1 (copy)
 		p1.updateHeight((math.round(Value)))
 	end)
-	local Binding3, Binding2_2 = RoactModule.createBinding(1)
-	p1.transparency = Binding3
-	p1.updateTransparency = Binding2_2
+	p1.transparency, p1.updateTransparency = RoactModule.createBinding(1)
 	p1.transparencyMotor = OtterModule.createSingleMotor(1)
 	p1.transparencyMotor:onStep(p1.updateTransparency)
 	p1.size = RoactModule.joinBindings({ p1.width, p1.height }):map(function(Entry): UDim2
@@ -74,14 +65,21 @@ function ChatBubble.init(p1)
 end
 
 function ChatBubble:getBoundsFromSizingLabel(Text, TextSize, p1, Vector)
-	-- upvalues: CoreGui (copy), initMockSizingLabel (copy)
-	local InitMockSizingLabelResult = initMockSizingLabel()
-	InitMockSizingLabelResult.Text = Text
-	InitMockSizingLabelResult.TextSize = TextSize
-	InitMockSizingLabelResult.Font = p1
-	InitMockSizingLabelResult.Size = UDim2.fromOffset(Vector.X, Vector.Y)
-	local TextBounds = InitMockSizingLabelResult.TextBounds
-	InitMockSizingLabelResult.Parent:Destroy()
+	-- upvalues: CoreGui (copy)
+	local RichTextSizingLabel = Instance.new("ScreenGui")
+	RichTextSizingLabel.Enabled = false
+	RichTextSizingLabel.Name = "RichTextSizingLabel"
+	local Label = Instance.new("TextLabel")
+	Label.TextWrapped = true
+	Label.RichText = true
+	Label.Parent = RichTextSizingLabel
+	RichTextSizingLabel.Parent = CoreGui
+	Label.Text = Text
+	Label.TextSize = TextSize
+	Label.Font = p1
+	Label.Size = UDim2.fromOffset(Vector.X, Vector.Y)
+	local TextBounds = Label.TextBounds
+	Label.Parent:Destroy()
 	
 	return TextBounds
 end
@@ -89,10 +87,9 @@ end
 function ChatBubble.getTextBounds(p1): Vector2
 	-- upvalues: TextService (copy)
 	local ChatSettings = p1.props.chatSettings
-	local _Vector2 = Vector2.new(ChatSettings.Padding * 4, ChatSettings.Padding * 2)
 	local _ = Vector2.new(0, 0)
 	
-	return (if p1.isRichTextEnabled then p1:getBoundsFromSizingLabel(p1.props.text, ChatSettings.TextSize, ChatSettings.Font, Vector2.new(ChatSettings.MaxWidth, 10000)) else TextService:GetTextSize(p1.props.text, ChatSettings.TextSize, ChatSettings.Font, Vector2.new(ChatSettings.MaxWidth, 10000))) + _Vector2
+	return (if p1.isRichTextEnabled then p1:getBoundsFromSizingLabel(p1.props.text, ChatSettings.TextSize, ChatSettings.Font, Vector2.new(ChatSettings.MaxWidth, 10000)) else TextService:GetTextSize(p1.props.text, ChatSettings.TextSize, ChatSettings.Font, Vector2.new(ChatSettings.MaxWidth, 10000))) + Vector2.new(ChatSettings.Padding * 4, ChatSettings.Padding * 2)
 end
 
 function ChatBubble.render(p1)

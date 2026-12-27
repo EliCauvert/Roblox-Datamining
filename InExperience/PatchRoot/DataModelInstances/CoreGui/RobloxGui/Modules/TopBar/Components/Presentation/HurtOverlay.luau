@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local StarterGui = game:GetService("StarterGui")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -15,7 +12,7 @@ local CoreGuiCommonModule = require(CorePackages.Workspace.Packages.CoreGuiCommo
 local FFlagTopBarSignalizeHealthBar = CoreGuiCommonModule.Flags.FFlagTopBarSignalizeHealthBar
 local FFlagUseNewHurtOverlayImage = CoreGuiCommonModule.Flags.FFlagUseNewHurtOverlayImage
 local FFlagUseNewHurtOverlayAnimation = CoreGuiCommonModule.Flags.FFlagUseNewHurtOverlayAnimation
-local Config = { frequency = 0.75, dampingRatio = 1 }
+local config = { frequency = 0.75, dampingRatio = 1 }
 local _Color3 = Color3.fromRGB(187, 0, 4)
 local _Color3_1 = Color3.new(1, 1, 1)
 local HurtOverlay = RoactModule.PureComponent:extend("HurtOverlay")
@@ -27,36 +24,26 @@ HurtOverlay.validateProps = TModule.strictInterface(if FFlagTopBarSignalizeHealt
 })
 
 function HurtOverlay.init(p1)
-	-- upvalues: RoactModule (copy), FFlagUseNewHurtOverlayAnimation (copy), FFlagTopBarSignalizeHealthBar (copy), ConstantsModule (copy), OtterModule (copy), Config (copy), CoreGuiCommonModule (copy), SignalsModule (copy), StarterGui (copy)
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.animationBinding = Binding
-	p1.animationBindingUpdate = Binding2
+	-- upvalues: RoactModule (copy), FFlagUseNewHurtOverlayAnimation (copy), FFlagTopBarSignalizeHealthBar (copy), ConstantsModule (copy), OtterModule (copy), config (copy), CoreGuiCommonModule (copy), SignalsModule (copy), StarterGui (copy)
+	p1.animationBinding, p1.animationBindingUpdate = RoactModule.createBinding(0)
 	
 	if not FFlagUseNewHurtOverlayAnimation then
-		p1.positionBinding = p1.animationBinding:map(function(Scale: number): UDim2
-			return UDim2.new(-10 * Scale, 0, -10 * Scale, 0)
+		p1.positionBinding = p1.animationBinding:map(function(p2: number): UDim2
+			return UDim2.new(-10 * p2, 0, -10 * p2, 0)
 		end)
-		p1.sizeBinding = p1.animationBinding:map(function(Scale: number): UDim2
-			return UDim2.new(1 + 19 * Scale, 0, 1 + 19 * Scale, 0)
+		p1.sizeBinding = p1.animationBinding:map(function(p2: number): UDim2
+			return UDim2.new(1 + 19 * p2, 0, 1 + 19 * p2, 0)
 		end)
 	end
 	if FFlagTopBarSignalizeHealthBar then
-		local Binding1, Binding2_1 = RoactModule.createBinding(false)
-		p1.isAnimating = Binding1
-		p1.setIsAnimating = Binding2_1
-		local Binding3, Binding2_2 = RoactModule.createBinding(ConstantsModule.InitialHealth)
-		p1.health = Binding3
-		p1.setHealth = Binding2_2
-		local Binding4, Binding2_3 = RoactModule.createBinding(ConstantsModule.InitialHealth)
-		p1.maxHealth = Binding4
-		p1.setMaxHealth = Binding2_3
-		local Binding5, Binding2_4 = RoactModule.createBinding(false)
-		p1.isDead = Binding5
-		p1.setIsDead = Binding2_4
+		p1.isAnimating, p1.setIsAnimating = RoactModule.createBinding(false)
+		p1.health, p1.setHealth = RoactModule.createBinding(ConstantsModule.InitialHealth)
+		p1.maxHealth, p1.setMaxHealth = RoactModule.createBinding(ConstantsModule.InitialHealth)
+		p1.isDead, p1.setIsDead = RoactModule.createBinding(false)
 		p1.prevHealth = p1.health:getValue()
 		p1.prevIsDead = p1.isDead:getValue()
 		p1.showHurtOverlay = RoactModule.joinBindings({ p1.isAnimating, p1.health, p1.maxHealth, p1.isDead }):map(function(Entry)
-			-- upvalues: p1 (copy), ConstantsModule (upval), FFlagUseNewHurtOverlayAnimation (upval), OtterModule (upval), Config (upval)
+			-- upvalues: p1 (copy), ConstantsModule (upval), FFlagUseNewHurtOverlayAnimation (upval), OtterModule (upval), config (upval)
 			local Entry1 = Entry[1]
 			local Entry2 = Entry[2]
 			local Entry3 = Entry[3]
@@ -66,22 +53,21 @@ function HurtOverlay.init(p1)
 			p1.prevHealth = Entry2
 			p1.prevIsDead = Entry4
 			
-			if Entry2 < PrevHealth and (not Entry4 or not PrevIsDead) and ConstantsModule.HealthPercentForOverlay <= (PrevHealth - Entry2) / Entry3 then
-				if FFlagUseNewHurtOverlayAnimation then
-					p1.setIsAnimating(true)
-					p1.motor:setGoal(OtterModule.ease(0, { duration = 0.1 }))
-					p1.motor:start()
-				else
-					p1.motor:setGoal(OtterModule.instant(0))
-					p1.motor:step(0)
-					p1.motor:setGoal(OtterModule.spring(1, Config))
-					p1.motor:start()
-					p1.setIsAnimating(true)
-				end
-				return true
-			else
+			if Entry2 >= PrevHealth or Entry4 and PrevIsDead or ConstantsModule.HealthPercentForOverlay > (PrevHealth - Entry2) / Entry3 then
 				return Entry1
 			end
+			if FFlagUseNewHurtOverlayAnimation then
+				p1.setIsAnimating(true)
+				p1.motor:setGoal(OtterModule.ease(0, { duration = 0.1 }))
+				p1.motor:start()
+			else
+				p1.motor:setGoal(OtterModule.instant(0))
+				p1.motor:step(0)
+				p1.motor:setGoal(OtterModule.spring(1, config))
+				p1.motor:start()
+				p1.setIsAnimating(true)
+			end
+			return true
 		end)
 		
 		if CoreGuiCommonModule.Stores.GetLocalHumanoidStore then
@@ -122,13 +108,15 @@ function HurtOverlay.init(p1)
 		-- upvalues: FFlagTopBarSignalizeHealthBar (upval), p1 (copy)
 		if FFlagTopBarSignalizeHealthBar then
 			p1.setIsAnimating(false)
+			
+			return
 		else
 			p1:setState({ isAnimating = false })
 		end
 	end)
 	
 	if FFlagTopBarSignalizeHealthBar then
-		local function getHealthEnabled()
+		local function _()
 			-- upvalues: StarterGui (upval)
 			return StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Health)
 		end
@@ -148,13 +136,12 @@ end
 function HurtOverlay.renderOverlay(p1)
 	-- upvalues: FFlagTopBarSignalizeHealthBar (copy), FFlagUseNewHurtOverlayImage (copy), _Color3 (copy), CachedPolicyServiceModule (copy), _Color3_1 (copy), RoactModule (copy), FFlagUseNewHurtOverlayAnimation (copy)
 	local IsAnimating = if FFlagTopBarSignalizeHealthBar then nil else p1.props.healthEnabled and p1.state.isAnimating
-	local Color = if CachedPolicyServiceModule:IsSubjectToChinaPolicies() then _Color3_1 else _Color3
 	
 	return RoactModule.createElement("ImageLabel", {
 		BackgroundTransparency = 1,
 		Visible = if FFlagTopBarSignalizeHealthBar then p1.showHurtOverlay else IsAnimating,
 		Image = if FFlagUseNewHurtOverlayImage then "rbxasset://textures/ui/TopBar/HurtOverlayAsset.png" else "rbxasset://textures/ui/TopBar/WhiteOverlayAsset.png",
-		ImageColor3 = Color,
+		ImageColor3 = if CachedPolicyServiceModule:IsSubjectToChinaPolicies() then _Color3_1 else _Color3,
 		ImageTransparency = if FFlagUseNewHurtOverlayAnimation then p1.animationBinding else nil,
 		Size = if FFlagUseNewHurtOverlayAnimation then UDim2.fromScale(1, 1) else p1.sizeBinding,
 		AnchorPoint = if FFlagUseNewHurtOverlayAnimation then Vector2.new(0.5, 0.5) else nil,
@@ -164,20 +151,16 @@ end
 
 function HurtOverlay.render(p1)
 	-- upvalues: FFlagTopBarSignalizeHealthBar (copy)
-	if FFlagTopBarSignalizeHealthBar then
-		return if p1.state.mountHurtOverlay then p1:renderOverlay() else nil
-	else
-		return p1:renderOverlay()
-	end
+	return if FFlagTopBarSignalizeHealthBar then if p1.state.mountHurtOverlay then p1:renderOverlay() else nil else p1:renderOverlay()
 end
 
 function HurtOverlay.didUpdate(p1, p2, _)
-	-- upvalues: FFlagTopBarSignalizeHealthBar (copy), ConstantsModule (copy), OtterModule (copy), Config (copy)
+	-- upvalues: FFlagTopBarSignalizeHealthBar (copy), ConstantsModule (copy), OtterModule (copy), config (copy)
 	if FFlagTopBarSignalizeHealthBar then return end
 	if p1.props.health < p2.health and (not p1.props.isDead or not p2.isDead) and ConstantsModule.HealthPercentForOverlay <= (p2.health - p1.props.health) / p1.props.maxHealth then
 		p1.motor:setGoal(OtterModule.instant(0))
 		p1.motor:step(0)
-		p1.motor:setGoal(OtterModule.spring(1, Config))
+		p1.motor:setGoal(OtterModule.spring(1, config))
 		p1.motor:start()
 		p1:setState({ isAnimating = true })
 	end
@@ -198,8 +181,4 @@ local function mapStateToProps(p1)
 	}
 end
 
-if FFlagTopBarSignalizeHealthBar then
-	return HurtOverlay
-else
-	return RoactRoduxModule.UNSTABLE_connect2(mapStateToProps, nil)(HurtOverlay)
-end
+return if FFlagTopBarSignalizeHealthBar then HurtOverlay else RoactRoduxModule.UNSTABLE_connect2(mapStateToProps, nil)(HurtOverlay)

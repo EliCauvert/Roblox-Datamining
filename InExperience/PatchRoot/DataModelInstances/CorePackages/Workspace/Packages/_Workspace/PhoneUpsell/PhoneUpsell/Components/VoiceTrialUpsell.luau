@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -23,7 +20,7 @@ local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispa
 local ToastRoduxModule = require(Parent.ToastRodux)
 local SetCurrentToastMessageFunction = ToastRoduxModule.Actions.SetCurrentToastMessage
 local PostUpsellTrialOptInModule = require(PhoneUpsell.Http.Requests.PostUpsellTrialOptIn)
-local T = {}
+local t = {}
 
 local function getButtonStackProps(Text, ButtonHeight, OnActivated, Text1, OnActivated1)
 	-- upvalues: ButtonType (copy)
@@ -44,8 +41,8 @@ local function getButtonStackProps(Text, ButtonHeight, OnActivated, Text1, OnAct
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), T (copy), UseDispatchFunction (copy), UseRefFunction (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), PostUserOptInFunction (copy), PostUpsellTrialOptInModule (copy), SetCurrentToastMessageFunction (copy), ToastRoduxModule (copy), Images (copy), ReactModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), InteractiveAlert (copy), getButtonStackProps (copy), NormalizeFontFaceFunction (copy)
-	local UnionResult = CryoModule.Dictionary.union(T, p1)
+	-- upvalues: CryoModule (copy), t (copy), UseDispatchFunction (copy), UseRefFunction (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), PostUserOptInFunction (copy), PostUpsellTrialOptInModule (copy), SetCurrentToastMessageFunction (copy), ToastRoduxModule (copy), Images (copy), ReactModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), InteractiveAlert (copy), getButtonStackProps (copy), NormalizeFontFaceFunction (copy)
+	local UnionResult = CryoModule.Dictionary.union(t, p1)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRefResult = UseRefFunction(nil)
 	local UseStyleResult = UseStyleFunction()

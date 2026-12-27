@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("HomePageLoadTracker").Parent
+﻿local Parent = script:FindFirstAncestor("HomePageLoadTracker").Parent
 local Default = require(Parent.LoggingProtocol).default
 local SharedFlagsModule = require(Parent.SharedFlags)
 local TimeToInteractiveTracker = require(Parent.TimeToInteractiveTracker).TimeToInteractiveTracker

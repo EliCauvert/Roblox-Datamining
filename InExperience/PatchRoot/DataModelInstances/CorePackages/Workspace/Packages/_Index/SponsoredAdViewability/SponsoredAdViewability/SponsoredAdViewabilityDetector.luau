@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.0ms ]]
-
-local CollectionService = game:GetService("CollectionService")
+﻿local CollectionService = game:GetService("CollectionService")
 local ConstantsModule = require(script.Parent.Constants)
 local CalculateIntersectionRatioModule = require(script.Parent.calculateIntersectionRatio)
 local SponsoredAdViewabilityRegistryModule = require(script.Parent.sponsoredAdViewabilityRegistry)
@@ -12,23 +9,23 @@ local TerminalReason = {
 	FeedRefresh = "FeedRefresh"
 }
 
-local function invokeCallback(Str, OnMilestone, ...)
+local function invokeCallback(p1, OnMilestone, ...)
 	local v1 = nil
 	
 	if not xpcall(OnMilestone, function(Err)
 		-- upvalues: v1 (ref)
 		v1 = Err
 	end, ...) then
-		warn(`SponsoredAdViewability {Str} failed`, v1)
+		warn(`SponsoredAdViewability {p1} failed`, v1)
 	end
 end
 
 local Frozen = table.freeze({})
-local Module = {}
-Module.__index = Module
+local SponsoredAdViewabilityDetectorModule = {}
+SponsoredAdViewabilityDetectorModule.__index = SponsoredAdViewabilityDetectorModule
 
-function Module.new(_callbacks)
-	-- upvalues: Module (copy)
+function SponsoredAdViewabilityDetectorModule.new(_callbacks)
+	-- upvalues: SponsoredAdViewabilityDetectorModule (copy)
 	return (setmetatable({
 		_surfaceScope = nil,
 		_viewportBounds = nil,
@@ -37,18 +34,18 @@ function Module.new(_callbacks)
 		_scanThread = nil,
 		_callbacks = _callbacks,
 		_sessions = {}
-	}, Module))
+	}, SponsoredAdViewabilityDetectorModule))
 end
 
-local function isVideoMetadata(Metadata): boolean --[[ Line: 114 | Recovered 3 calls inlined by the compiler ]]
-	return Metadata.mediaType == "video"
+local function _(p1): boolean
+	return p1.mediaType == "video"
 end
 
-local function readVideoPlaybackState(Metadata) --[[ Line: 118 | Recovered 1 call inlined by the compiler ]]
-	if Metadata.mediaType ~= "video" then
+local _ = function(p1)
+	if p1.mediaType ~= "video" then
 		return nil
 	end
-	local VideoPlaybackStateRef = Metadata.videoPlaybackStateRef
+	local VideoPlaybackStateRef = p1.videoPlaybackStateRef
 	local Current = if VideoPlaybackStateRef then VideoPlaybackStateRef.current else nil
 	
 	if Current == nil then
@@ -97,19 +94,19 @@ local function getRegisteredTile(Gui, SurfaceScope)
 end
 
 local function measureRegisteredTile(Frame: Frame, ViewabilityTargetId, Metadata, ViewportBounds)
-	-- upvalues: getLayerCollectorAndVisibility (copy), CalculateIntersectionRatioModule (copy), readVideoPlaybackState (copy)
+	-- upvalues: getLayerCollectorAndVisibility (copy), CalculateIntersectionRatioModule (copy)
 	local IsIsFullscreen = Metadata.isFullscreen == true
 	local AbsolutePosition = nil
 	local AbsoluteSize = nil
-	local Data = ViewportBounds
+	local Config = ViewportBounds
 	
 	if not pcall(function()
-		-- upvalues: IsIsFullscreen (copy), getLayerCollectorAndVisibility (upval), Frame (copy), Data (ref), AbsolutePosition (ref), AbsoluteSize (ref)
+		-- upvalues: IsIsFullscreen (copy), getLayerCollectorAndVisibility (upval), Frame (copy), Config (ref), AbsolutePosition (ref), AbsoluteSize (ref)
 		if IsIsFullscreen then
 			local LayerCollectorAndVisibility, LayerCollectorAndVisibility2 = getLayerCollectorAndVisibility(Frame)
 			
 			if LayerCollectorAndVisibility == nil or not LayerCollectorAndVisibility2 then return end
-			Data = {
+			Config = {
 				min = LayerCollectorAndVisibility.AbsolutePosition,
 				max = LayerCollectorAndVisibility.AbsolutePosition + LayerCollectorAndVisibility.AbsoluteSize
 			}
@@ -119,25 +116,39 @@ local function measureRegisteredTile(Frame: Frame, ViewabilityTargetId, Metadata
 	end) or AbsolutePosition == nil or AbsoluteSize == nil then
 		return nil
 	end
-	local Data1 = {
+	local config = {
 		metadata = Metadata,
-		geometry = { adSize = AbsoluteSize, viewportBounds = Data },
-		ratio = CalculateIntersectionRatioModule(AbsolutePosition, AbsoluteSize, Data),
+		geometry = { adSize = AbsoluteSize, viewportBounds = Config },
+		ratio = CalculateIntersectionRatioModule(AbsolutePosition, AbsoluteSize, Config),
 		viewabilityTargetId = ViewabilityTargetId
 	}
-	local VideoPlaybackState = readVideoPlaybackState(Metadata)
-	Data1.videoStateSnapshot = VideoPlaybackState
-	Data1.isFullscreen = IsIsFullscreen
+	local VideoStateSnapshot = nil
 	
-	return Data1
+	if Metadata.mediaType == "video" then
+		local VideoPlaybackStateRef = Metadata.videoPlaybackStateRef
+		local Current = if VideoPlaybackStateRef then VideoPlaybackStateRef.current else nil
+		
+		if Current == nil then
+			VideoStateSnapshot = nil
+		else
+			local Success, Result = pcall(Current)
+			VideoStateSnapshot = if Success then Result else nil
+		end
+	else
+		VideoStateSnapshot = nil
+	end
+	config.videoStateSnapshot = VideoStateSnapshot
+	config.isFullscreen = IsIsFullscreen
+	
+	return config
 end
 
 local function shouldReplaceCandidate(p1, p2)
 	if p1.isFullscreen ~= p2.isFullscreen then
-		return if (p1.videoStateSnapshot ~= nil) == (p2.videoStateSnapshot ~= nil) then p2.isFullscreen else p2.videoStateSnapshot ~= nil
+		return if p1.videoStateSnapshot ~= nil == (p2.videoStateSnapshot ~= nil) then p2.isFullscreen else p2.videoStateSnapshot ~= nil
 	elseif p1.ratio ~= p2.ratio then
 		return p1.ratio < p2.ratio
-	elseif (p1.videoStateSnapshot ~= nil) == (p2.videoStateSnapshot ~= nil) then
+	elseif p1.videoStateSnapshot ~= nil == (p2.videoStateSnapshot ~= nil) then
 		local Number: number? = tonumber(p2.viewabilityTargetId)
 		local Number1: number? = tonumber(p1.viewabilityTargetId)
 		
@@ -147,7 +158,7 @@ local function shouldReplaceCandidate(p1, p2)
 	end
 end
 
-local function selectBetterMeasurement(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: shouldReplaceCandidate (copy)
 	local EncryptedAdTrackingData = p2.metadata.encryptedAdTrackingData
 	local v1 = p1[EncryptedAdTrackingData]
@@ -158,51 +169,50 @@ local function selectBetterMeasurement(p1, p2)
 	end
 end
 
-local function canStartOrContinueSession(p1, Session): boolean --[[ Line: 242 | Recovered 2 calls inlined by the compiler ]]
-	return not p1.isFullscreen or Session ~= nil and Session.video ~= nil
+local _ = function(p1, p2): boolean
+	return not p1.isFullscreen or p2 ~= nil and p2.video ~= nil
 end
 
-local function canMeasureViewport(ViewportBounds): boolean --[[ Line: 246 | Recovered 2 calls inlined by the compiler ]]
-	return ViewportBounds.min.X < ViewportBounds.max.X and ViewportBounds.min.Y < ViewportBounds.max.Y
+local _ = function(p1): boolean
+	return p1.min.X < p1.max.X and p1.min.Y < p1.max.Y
 end
 
-local function hasVideoSession(List): boolean
-	for _, Value in List do
-		if Value.video ~= nil then
+local _ = function(List): boolean
+	for _, value in List do
+		if value.video ~= nil then
 			return true
 		end
 	end
 	return false
 end
 
-function Module:_advanceSession(Session, Callbacks, Ratio, Geometry, VideoStateSnapshot, IsFullscreen, Metadata)
+function SponsoredAdViewabilityDetectorModule:_advanceSession(Session, Callbacks, Ratio, Geometry, VideoStateSnapshot, IsFullscreen, Metadata)
 	-- upvalues: invokeCallback (copy)
 	local AdvanceResult, AdvanceResult2 = Session.state:advance(Callbacks, Ratio, Geometry, VideoStateSnapshot, IsFullscreen)
 	local Metadata1 = Metadata or Session.metadata
-	
-	for _, Value in AdvanceResult do
-		invokeCallback("onMilestone", self._callbacks.onMilestone, Metadata1, Value)
+	for _, value in AdvanceResult do
+		invokeCallback("onMilestone", self._callbacks.onMilestone, Metadata1, value)
 	end
 	local OnVideoProgress = self._callbacks.onVideoProgress
 	
 	if OnVideoProgress ~= nil and AdvanceResult2 ~= nil then
-		for _, Value1 in AdvanceResult2 do
-			invokeCallback("onVideoProgress", OnVideoProgress, Metadata1, Value1)
+		for _, value1 in AdvanceResult2 do
+			invokeCallback("onVideoProgress", OnVideoProgress, Metadata1, value1)
 		end
 	end
 end
 
-function Module:_processMeasurement(p1, p2, Callbacks)
-	-- upvalues: SponsoredAdViewabilityStateModule (copy), invokeCallback (copy), isVideoMetadata (copy)
+function SponsoredAdViewabilityDetectorModule:_processMeasurement(p1, p2, Callbacks)
+	-- upvalues: SponsoredAdViewabilityStateModule (copy), invokeCallback (copy)
 	local Metadata = p2.metadata
-	local IsVideoMetadata: boolean = isVideoMetadata(Metadata)
+	local IsVideo = Metadata.mediaType == "video"
 	local Session = self._sessions[p1]
 	
 	if not Session then
 		Session = {
-			state = SponsoredAdViewabilityStateModule.new(Callbacks, IsVideoMetadata),
+			state = SponsoredAdViewabilityStateModule.new(Callbacks, IsVideo),
 			metadata = Metadata,
-			video = if IsVideoMetadata then {
+			video = if IsVideo then {
 				viewabilityTargetId = p2.viewabilityTargetId,
 				isFullscreen = p2.isFullscreen
 			} else nil
@@ -210,17 +220,19 @@ function Module:_processMeasurement(p1, p2, Callbacks)
 		self._sessions[p1] = Session
 		invokeCallback("onSessionStart", self._callbacks.onSessionStart, Metadata, p2.geometry, Callbacks, p2.videoStateSnapshot)
 	end
-	if IsVideoMetadata then
+	if IsVideo then
 		self:_applySelectedVideoMeasurement(Session, p2, Callbacks)
 		
 		return
 	end
 	if Session.video == nil then
 		self:_advanceSession(Session, Callbacks, p2.ratio, p2.geometry, nil, false, Metadata)
+		
+		return
 	end
 end
 
-function Module:_applySelectedVideoMeasurement(Session, p1, Callbacks)
+function SponsoredAdViewabilityDetectorModule:_applySelectedVideoMeasurement(Session, p1, Callbacks)
 	local Video = Session.video
 	
 	if Video == nil then return end
@@ -241,12 +253,12 @@ function Module:_applySelectedVideoMeasurement(Session, p1, Callbacks)
 	self:_advanceSession(Session, Callbacks, p1.ratio, p1.geometry, p1.videoStateSnapshot, p1.isFullscreen)
 end
 
-function Module:_collectCurrentVideoMeasurements()
-	-- upvalues: Frozen (copy), CollectionService (copy), ConstantsModule (copy), getRegisteredTile (copy), measureRegisteredTile (copy), shouldReplaceCandidate (copy), canMeasureViewport (copy), isVideoMetadata (copy), canStartOrContinueSession (copy)
+function SponsoredAdViewabilityDetectorModule:_collectCurrentVideoMeasurements()
+	-- upvalues: Frozen (copy), CollectionService (copy), ConstantsModule (copy), getRegisteredTile (copy), measureRegisteredTile (copy), shouldReplaceCandidate (copy)
 	local Flag = false
 	
-	for _, Session in self._sessions do
-		if Session.video ~= nil then
+	for _, session in self._sessions do
+		if session.video ~= nil then
 			Flag = true
 			break
 		end
@@ -254,45 +266,45 @@ function Module:_collectCurrentVideoMeasurements()
 	if not Flag then
 		return Frozen
 	end
-	local T = {}
+	local t = {}
 	local SurfaceScope = self._surfaceScope
 	local ViewportBounds = self._viewportBounds
 	
-	if SurfaceScope == nil or ViewportBounds == nil or not canMeasureViewport(ViewportBounds) then
-		return T
+	if SurfaceScope == nil or ViewportBounds == nil or (ViewportBounds.min.X >= ViewportBounds.max.X or ViewportBounds.max.Y <= ViewportBounds.min.Y) then
+		return t
 	end
-	for _, Value in CollectionService:GetTagged(ConstantsModule.CandidateTag) do
-		local RegisteredTile, RegisteredTile2, RegisteredTile3 = getRegisteredTile(Value, SurfaceScope)
+	for _, value in CollectionService:GetTagged(ConstantsModule.CandidateTag) do
+		local RegisteredTile, RegisteredTile2, RegisteredTile3 = getRegisteredTile(value, SurfaceScope)
 		
-		if RegisteredTile ~= nil and RegisteredTile2 ~= nil and RegisteredTile3 ~= nil and isVideoMetadata(RegisteredTile3) then
+		if RegisteredTile ~= nil and RegisteredTile2 ~= nil and RegisteredTile3 ~= nil and RegisteredTile3.mediaType == "video" then
 			local MeasureRegisteredTileResult = measureRegisteredTile(RegisteredTile, RegisteredTile2, RegisteredTile3, ViewportBounds)
 			
 			if MeasureRegisteredTileResult ~= nil then
-				local Session1 = self._sessions[RegisteredTile3.encryptedAdTrackingData]
+				local Session = self._sessions[RegisteredTile3.encryptedAdTrackingData]
 				
-				if canStartOrContinueSession(MeasureRegisteredTileResult, Session1) then
+				if not MeasureRegisteredTileResult.isFullscreen or Session ~= nil and Session.video ~= nil then
 					local EncryptedAdTrackingData = MeasureRegisteredTileResult.metadata.encryptedAdTrackingData
-					local Entry = T[EncryptedAdTrackingData]
+					local Entry = t[EncryptedAdTrackingData]
 					
 					if (Entry == nil or Entry.metadata.mediaType == MeasureRegisteredTileResult.metadata.mediaType) and (Entry == nil or shouldReplaceCandidate(Entry, MeasureRegisteredTileResult)) then
-						T[EncryptedAdTrackingData] = MeasureRegisteredTileResult
+						t[EncryptedAdTrackingData] = MeasureRegisteredTileResult
 					end
 				end
 			end
 		end
 	end
-	return T
+	return t
 end
 
-function Module:setSurfaceScope(_surfaceScope)
+function SponsoredAdViewabilityDetectorModule:setSurfaceScope(_surfaceScope)
 	self._surfaceScope = _surfaceScope
 end
 
-function Module:setViewportBounds(_viewportBounds)
+function SponsoredAdViewabilityDetectorModule:setViewportBounds(_viewportBounds)
 	self._viewportBounds = _viewportBounds
 end
 
-function Module:start()
+function SponsoredAdViewabilityDetectorModule:start()
 	if self._running then return end
 	self._running = true
 	
@@ -301,7 +313,7 @@ function Module:start()
 	end
 end
 
-function Module:_cancelScheduledScan()
+function SponsoredAdViewabilityDetectorModule:_cancelScheduledScan()
 	local ScanThread = self._scanThread
 	
 	if ScanThread ~= nil and coroutine.status(ScanThread) == "suspended" then
@@ -310,7 +322,7 @@ function Module:_cancelScheduledScan()
 	self._scanThread = nil
 end
 
-function Module:_scheduleNextScan()
+function SponsoredAdViewabilityDetectorModule:_scheduleNextScan()
 	if self._scanThread == nil then
 		self._scanThread = task.delay(0.2, function()
 			-- upvalues: self (copy)
@@ -323,26 +335,30 @@ function Module:_scheduleNextScan()
 				warn("SponsoredAdViewability scan failed; disabling detector", Result)
 				self._running = false
 				self._sessions = {}
+				
+				return
 			elseif self._running and not self._paused then
 				self:_scheduleNextScan()
 			end
 		end)
+		
+		return
 	end
 end
 
-function Module:_scanTick(p1)
-	-- upvalues: CollectionService (copy), ConstantsModule (copy), getRegisteredTile (copy), measureRegisteredTile (copy), shouldReplaceCandidate (copy), canMeasureViewport (copy), isVideoMetadata (copy), canStartOrContinueSession (copy)
+function SponsoredAdViewabilityDetectorModule:_scanTick(p1)
+	-- upvalues: CollectionService (copy), ConstantsModule (copy), getRegisteredTile (copy), measureRegisteredTile (copy), shouldReplaceCandidate (copy)
 	local SurfaceScope = self._surfaceScope
 	local ViewportBounds = self._viewportBounds
 	
 	if SurfaceScope == nil or ViewportBounds == nil then return end
-	if not canMeasureViewport(ViewportBounds) then return end
-	local T = {}
-	local T1 = {}
-	local T2 = {}
+	if ViewportBounds.min.X >= ViewportBounds.max.X or ViewportBounds.max.Y <= ViewportBounds.min.Y then return end
+	local t = {}
+	local t1 = {}
+	local t2 = {}
 	
-	for _, Value in CollectionService:GetTagged(ConstantsModule.CandidateTag) do
-		local RegisteredTile, RegisteredTile2, RegisteredTile3 = getRegisteredTile(Value, SurfaceScope)
+	for _, value in CollectionService:GetTagged(ConstantsModule.CandidateTag) do
+		local RegisteredTile, RegisteredTile2, RegisteredTile3 = getRegisteredTile(value, SurfaceScope)
 		
 		if RegisteredTile ~= nil and RegisteredTile2 ~= nil and RegisteredTile3 ~= nil then
 			local EncryptedAdTrackingData = RegisteredTile3.encryptedAdTrackingData
@@ -351,58 +367,57 @@ function Module:_scanTick(p1)
 			if MeasureRegisteredTileResult == nil then
 				local Session = self._sessions[EncryptedAdTrackingData]
 				
-				if RegisteredTile3.isFullscreen == true and (isVideoMetadata(RegisteredTile3) and Session ~= nil and Session.video ~= nil) then
-					T1[EncryptedAdTrackingData] = true
+				if RegisteredTile3.isFullscreen == true and (RegisteredTile3.mediaType == "video" and Session ~= nil and Session.video ~= nil) then
+					t1[EncryptedAdTrackingData] = true
 				end
 			else
 				local Session = self._sessions[EncryptedAdTrackingData]
 				
-				if canStartOrContinueSession(MeasureRegisteredTileResult, Session) then
-					T[EncryptedAdTrackingData] = true
+				if not MeasureRegisteredTileResult.isFullscreen or Session ~= nil and Session.video ~= nil then
+					t[EncryptedAdTrackingData] = true
 					local EncryptedAdTrackingData1 = MeasureRegisteredTileResult.metadata.encryptedAdTrackingData
-					local Entry = T2[EncryptedAdTrackingData1]
+					local Entry = t2[EncryptedAdTrackingData1]
 					
 					if (Entry == nil or Entry.metadata.mediaType == MeasureRegisteredTileResult.metadata.mediaType) and (Entry == nil or shouldReplaceCandidate(Entry, MeasureRegisteredTileResult)) then
-						T2[EncryptedAdTrackingData1] = MeasureRegisteredTileResult
+						t2[EncryptedAdTrackingData1] = MeasureRegisteredTileResult
 					end
 				end
 			end
 		end
 	end
-	for i, Value1 in T2 do
-		if not T1[i] or Value1.isFullscreen then
-			self:_processMeasurement(i, Value1, p1)
+	for i, value1 in t2 do
+		if not t1[i] or value1.isFullscreen then
+			self:_processMeasurement(i, value1, p1)
 		end
 	end
-	for i, Session in self._sessions do
-		if not T[i] and not T1[i] then
-			local Video = Session.video
-			self:_advanceSession(Session, p1, 0, nil, nil, Video ~= nil and Video.isFullscreen)
+	for i1, session in self._sessions do
+		if not t[i1] and not t1[i1] then
+			local Video = session.video
+			self:_advanceSession(session, p1, 0, nil, nil, Video ~= nil and Video.isFullscreen)
 		end
 	end
 end
 
-function Module:pause(p2)
+function SponsoredAdViewabilityDetectorModule:pause(p2)
 	if self._paused then return end
-	local p3 = p2 or DateTime.now().UnixTimestampMillis
+	local P48 = p2 or DateTime.now().UnixTimestampMillis
 	local CollectCurrentVideoMeasurementsResult = self:_collectCurrentVideoMeasurements()
 	
-	for i, Session in self._sessions do
-		if Session.video ~= nil then
-			self:_applySelectedVideoMeasurement(Session, CollectCurrentVideoMeasurementsResult[i], p3)
+	for i, session in self._sessions do
+		if session.video ~= nil then
+			self:_applySelectedVideoMeasurement(session, CollectCurrentVideoMeasurementsResult[i], P48)
 		end
-		Session.state:pause(p3)
+		session.state:pause(P48)
 	end
 	self._paused = true
 	self:_cancelScheduledScan()
 end
 
-function Module:resume(p4)
+function SponsoredAdViewabilityDetectorModule:resume(p3)
 	if not self._paused then return end
-	local p5 = p4 or DateTime.now().UnixTimestampMillis
-	
-	for _, Session in self._sessions do
-		Session.state:resume(p5)
+	local P50 = p3 or DateTime.now().UnixTimestampMillis
+	for _, session in self._sessions do
+		session.state:resume(P50)
 	end
 	self._paused = false
 	
@@ -411,32 +426,31 @@ function Module:resume(p4)
 	end
 end
 
-function Module:_terminateAllSessions(p6, FeedRefresh)
+function SponsoredAdViewabilityDetectorModule:_terminateAllSessions(p4, FeedRefresh)
 	-- upvalues: invokeCallback (copy)
-	local Sessions = self._sessions
 	local T = if self._paused then {} else self:_collectCurrentVideoMeasurements()
 	self._sessions = {}
 	
-	for i, Session in Sessions do
-		if not self._paused and Session.video ~= nil then
-			self:_applySelectedVideoMeasurement(Session, T[i], p6)
+	for i, session in self._sessions do
+		if not self._paused and session.video ~= nil then
+			self:_applySelectedVideoMeasurement(session, T[i], p4)
 		end
-		invokeCallback("onUnload", self._callbacks.onUnload, Session.metadata, Session.state:finalize(p6), FeedRefresh)
+		invokeCallback("onUnload", self._callbacks.onUnload, session.metadata, session.state:finalize(p4), FeedRefresh)
 	end
 end
 
-function Module:onFeedRefresh(p7)
+function SponsoredAdViewabilityDetectorModule:onFeedRefresh(p5)
 	-- upvalues: TerminalReason (copy)
-	self:_terminateAllSessions(p7 or DateTime.now().UnixTimestampMillis, TerminalReason.FeedRefresh)
+	self:_terminateAllSessions(p5 or DateTime.now().UnixTimestampMillis, TerminalReason.FeedRefresh)
 end
 
-function Module:reset(p7)
+function SponsoredAdViewabilityDetectorModule:reset(p5)
 	-- upvalues: TerminalReason (copy)
 	self._running = false
 	self:_cancelScheduledScan()
-	self:_terminateAllSessions(p7 or DateTime.now().UnixTimestampMillis, TerminalReason.SurfaceTeardown)
+	self:_terminateAllSessions(p5 or DateTime.now().UnixTimestampMillis, TerminalReason.SurfaceTeardown)
 end
 
-Module.TerminalReason = TerminalReason
+SponsoredAdViewabilityDetectorModule.TerminalReason = TerminalReason
 
-return Module
+return SponsoredAdViewabilityDetectorModule

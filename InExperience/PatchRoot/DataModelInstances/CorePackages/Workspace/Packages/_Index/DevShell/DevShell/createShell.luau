@@ -1,38 +1,35 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 
 local function toError(Err)
 	if typeof(Err) ~= "table" or typeof(Err.message) ~= "string" then
 		return { message = debug.traceback((tostring(Err))) }
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in Err do
+	for i, value in Err do
 		if typeof(i) == "string" then
-			T[i] = Value
+			t[i] = value
 		end
 	end
-	return T
+	return t
 end
 
 return function(p1)
 	-- upvalues: HttpService (copy), toError (copy)
 	local ReconnectInterval = p1.reconnectInterval or 2
 	local WebSocketService = p1.webSocketService
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	local List = {}
 	local v1 = nil
 	local Flag = false
 	local Flag1 = false
 	
-	local function methodNames() --[[ Line: 79 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: T (copy)
+	local function _()
+		-- upvalues: t (copy)
 		local List = {}
 		
-		for i in T do
+		for i in t do
 			table.insert(List, i)
 		end
 		table.sort(List)
@@ -40,101 +37,122 @@ return function(p1)
 		return List
 	end
 	
-	local Methods = {
+	local config = {
 		hello = function()
-			-- upvalues: List (copy), T (copy), methodNames (copy)
-			local Data = { contexts = table.clone(List) }
-			Data.methods = methodNames()
+			-- upvalues: List (copy), t (copy)
+			local config = { contexts = table.clone(List) }
+			local List1 = {}
 			
-			return Data
+			for i in t do
+				table.insert(List1, i)
+			end
+			table.sort(List1)
+			config.methods = List1
+			
+			return config
 		end
 	}
 	
-	local function sendHello() --[[ Line: 92 | Recovered 3 calls inlined by the compiler ]]
-		-- upvalues: v1 (ref), HttpService (upval), Methods (copy)
+	local _ = function()
+		-- upvalues: v1 (ref), HttpService (upval), config (copy)
 		local v2 = v1
 		
 		if v2 ~= nil then
 			pcall(function()
-				-- upvalues: v2 (copy), HttpService (upval), Methods (upval)
+				-- upvalues: v2 (copy), HttpService (upval), config (upval)
 				v2:Send(HttpService:JSONEncode({
 					jsonrpc = "2.0",
 					method = "shell.hello",
-					params = Methods.hello()
+					params = config.hello()
 				}))
 			end)
+			
+			return
 		end
 	end
 	
-	T["shell.methods"] = function()
-		-- upvalues: Methods (copy)
-		return Methods.hello()
+	t["shell.methods"] = function()
+		-- upvalues: config (copy)
+		return config.hello()
 	end
 	
-	function Methods.registerMethods(Text: string, List)
-		-- upvalues: T1 (copy), T (copy), v1 (ref), HttpService (upval), Methods (copy), sendHello (copy)
+	function config.registerMethods(Text: string, List)
+		-- upvalues: t1 (copy), t (copy), v1 (ref), HttpService (upval), config (copy)
 		if Text == "" or string.find(Text, ".", 1, true) then
 			error(`DevShell: namespace "{Text}" must be non-empty and contain no "."`, 2)
 		end
 		if Text == "shell" then
 			error("DevShell: namespace \"shell\" is reserved", 2)
 		end
-		local Entry = T1[Text] and T1[Text][List]
+		local Entry = t1[Text] and t1[Text][List]
 		
 		if Entry then
 			return Entry
 		end
-		local T2 = {}
+		local t2 = {}
 		
-		for i, Value in List do
+		for i, value in List do
 			local Text1: string = `{Text}.{i}`
 			
-			if T[Text1] ~= nil then
+			if t[Text1] ~= nil then
 				error(`DevShell: method "{Text1}" is already registered`, 2)
 			end
-			T2[Text1] = Value
+			t2[Text1] = value
 		end
-		for i1, Value in T2 do
-			T[i1] = Value
+		for i1, value1 in t2 do
+			t[i1] = value1
 		end
-		sendHello()
+		local v2 = v1
+		
+		if v2 ~= nil then
+			pcall(function()
+				-- upvalues: v2 (copy), HttpService (upval), config (upval)
+				v2:Send(HttpService:JSONEncode({
+					jsonrpc = "2.0",
+					method = "shell.hello",
+					params = config.hello()
+				}))
+			end)
+		end
 		local function unregister()
-			-- upvalues: T2 (ref), T (upval), T1 (upval), Text (copy), List (copy), unregister (copy), v1 (upval), HttpService (upval), Methods (upval)
-			for i, Value in T2 do
-				if T[i] == Value then
-					T[i] = nil
+			-- upvalues: t2 (ref), t (upval), t1 (upval), Text (copy), List (copy), unregister (copy), v1 (upval), HttpService (upval), config (upval)
+			for i, value in t2 do
+				if t[i] == value then
+					t[i] = nil
 				end
 			end
-			T2 = {}
-			local Entry = T1[Text]
+			t2 = {}
+			local Entry = t1[Text]
 			
 			if Entry and Entry[List] == unregister then
 				Entry[List] = nil
 			end
-			local v2 = v1
+			local v3 = v1
 			
-			if v2 ~= nil then
+			if v3 ~= nil then
 				pcall(function()
-					-- upvalues: v2 (copy), HttpService (upval), Methods (upval)
-					v2:Send(HttpService:JSONEncode({
+					-- upvalues: v3 (copy), HttpService (upval), config (upval)
+					v3:Send(HttpService:JSONEncode({
 						jsonrpc = "2.0",
 						method = "shell.hello",
-						params = Methods.hello()
+						params = config.hello()
 					}))
 				end)
+				
+				return
 			end
 		end
 		
-		T1[Text] = T1[Text] or {}
-		T1[Text][List] = unregister
+		t1[Text] = t1[Text] or {}
+		t1[Text][List] = unregister
 		
 		return unregister
 	end
 	
-	function Methods.handleRequest(p2)
-		-- upvalues: T (copy), toError (upval)
+	function config.handleRequest(p2)
+		-- upvalues: t (copy), toError (upval)
 		local IsTable = typeof(p2) == "table"
-		local Data = {
+		local config = {
 			result = nil,
 			error = nil,
 			id = if IsTable then p2.id else nil,
@@ -142,21 +160,21 @@ return function(p1)
 		}
 		
 		if not IsTable or typeof(p2.method) ~= "string" then
-			Data.error = { message = "Invalid JSON-RPC request" }
+			config.error = { message = "Invalid JSON-RPC request" }
 			
-			return Data
+			return config
 		end
-		local Entry = T[p2.method]
+		local Entry = t[p2.method]
 		
 		if Entry == nil and not string.find(p2.method, ".", 1, true) then
-			Entry = T[`memory.{p2.method}`]
+			Entry = t[`memory.{p2.method}`]
 		end
 		if Entry == nil then
-			Data.error = {
+			config.error = {
 				message = string.format("Unknown method \"%s\"", p2.method)
 			}
 			
-			return Data
+			return config
 		end
 		local Success, Result = xpcall(function()
 			-- upvalues: Entry (ref), p2 (copy)
@@ -164,14 +182,14 @@ return function(p1)
 		end, toError)
 		
 		if Success then
-			Data.result = Result
+			config.result = Result
 		else
-			Data.error = Result
+			config.error = Result
 		end
-		return Data
+		return config
 	end
 	
-	function Methods.isConnected(): boolean
+	function config.isConnected(): boolean
 		-- upvalues: v1 (ref)
 		return v1 ~= nil
 	end
@@ -179,7 +197,7 @@ return function(p1)
 	local ConnectWithRetry = nil
 	
 	local function tryConnect(): boolean
-		-- upvalues: v1 (ref), WebSocketService (ref), p1 (copy), Flag (ref), ReconnectInterval (copy), ConnectWithRetry (ref), HttpService (upval), Methods (copy), sendHello (copy)
+		-- upvalues: v1 (ref), WebSocketService (ref), p1 (copy), Flag (ref), ReconnectInterval (copy), ConnectWithRetry (ref), HttpService (upval), config (copy)
 		if v1 ~= nil then
 			return true
 		end
@@ -204,20 +222,35 @@ return function(p1)
 			
 			if Flag then
 				task.delay(ReconnectInterval, ConnectWithRetry)
+				
+				return
 			end
 		end)
 		Result.MessageReceived:Connect(function(Input)
-			-- upvalues: HttpService (upval), Result (copy), Methods (upval)
+			-- upvalues: HttpService (upval), Result (copy), config (upval)
 			pcall(function()
-				-- upvalues: HttpService (upval), Input (copy), Result (upval), Methods (upval)
+				-- upvalues: HttpService (upval), Input (copy), Result (upval), config (upval)
 				local Data = HttpService:JSONDecode(Input)
 				
 				if typeof(Data) ~= "table" or Data.id ~= nil then
-					Result:Send(HttpService:JSONEncode(Methods.handleRequest(Data)))
+					Result:Send(HttpService:JSONEncode(config.handleRequest(Data)))
+					
+					return
 				end
 			end)
 		end)
-		sendHello()
+		local v3 = v1
+		
+		if v3 ~= nil then
+			pcall(function()
+				-- upvalues: v3 (copy), HttpService (upval), config (upval)
+				v3:Send(HttpService:JSONEncode({
+					jsonrpc = "2.0",
+					method = "shell.hello",
+					params = config.hello()
+				}))
+			end)
+		end
 		return true
 	end
 	
@@ -232,14 +265,27 @@ return function(p1)
 				end
 				Flag1 = false
 			end)
+			
+			return
 		end
 	end
 	
-	function Methods.start(p2)
-		-- upvalues: List (copy), v1 (ref), HttpService (upval), Methods (copy), Flag (ref), p1 (copy), WebSocketService (ref), ConnectWithRetry (ref), sendHello (copy)
+	function config.start(p2)
+		-- upvalues: List (copy), v1 (ref), HttpService (upval), config (copy), Flag (ref), p1 (copy), WebSocketService (ref), ConnectWithRetry (ref)
 		if not table.find(List, p2.context) then
 			table.insert(List, p2.context)
-			sendHello()
+			local v3 = v1
+			
+			if v3 ~= nil then
+				pcall(function()
+					-- upvalues: v3 (copy), HttpService (upval), config (upval)
+					v3:Send(HttpService:JSONEncode({
+						jsonrpc = "2.0",
+						method = "shell.hello",
+						params = config.hello()
+					}))
+				end)
+			end
 		end
 		if Flag or not p1.enabled then return end
 		if WebSocketService == nil then
@@ -254,19 +300,19 @@ return function(p1)
 		ConnectWithRetry()
 	end
 	
-	function Methods.stop()
+	function config.stop()
 		-- upvalues: Flag (ref), v1 (ref)
 		Flag = false
-		local v2 = v1
+		local v3 = v1
 		v1 = nil
 		
-		if v2 then
+		if v3 then
 			pcall(function()
-				-- upvalues: v2 (copy)
-				v2:Close()
+				-- upvalues: v3 (copy)
+				v3:Close()
 			end)
 		end
 	end
 	
-	return Methods
+	return config
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.5ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local PeopleService = script:FindFirstAncestor("PeopleService")
 local GameInviteModule = require(PeopleService.Parent.GameInvite)
@@ -32,10 +29,10 @@ local FIntPerUserVoiceVolumeMutedViaSliderThrottleHundredthsPercent = FlagsModul
 local FIntPerUserVoiceVolumeUnmutedViaSliderThrottleHundredthsPercent = FlagsModule.FIntPerUserVoiceVolumeUnmutedViaSliderThrottleHundredthsPercent
 local FFlagVoiceChatVolumePerUserMuteVolumeSync = FlagsModule.FFlagVoiceChatVolumePerUserMuteVolumeSync
 local FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted = FlagsModule.FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted
-local VoiceVolume = ConstantsModule.VOICE_CHAT.VOICE_VOLUME
-local EntryPoint = ConstantsModule.ANALYTICS.ENTRY_POINT
-local UxVariant = ConstantsModule.ANALYTICS.UX_VARIANT
-local Module = {
+local VOICEVOLUME = ConstantsModule.VOICE_CHAT.VOICE_VOLUME
+local ENTRYPOINT = ConstantsModule.ANALYTICS.ENTRY_POINT
+local UXVARIANT = ConstantsModule.ANALYTICS.UX_VARIANT
+local PeopleAnalyticsManager = {
 	ButtonName = { SettingsHub = "settingsHub" },
 	EventName = {
 		GameInviteEntryPoint = "inputShareGameEntryPoint",
@@ -65,14 +62,14 @@ local TelemetryConfigs = {
 	GameInviteEntryPoint = {
 		eventConfig = {
 			description = "Event to track game invite entry point from people tab.",
-			eventName = Module.EventName.GameInviteEntryPoint,
+			eventName = PeopleAnalyticsManager.EventName.GameInviteEntryPoint,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntGameInviteEntryPointThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 6, 25 }
 		},
 		counterConfig = {
 			description = "Counter to track game invite entry point clicks from people tab.",
-			eventName = Module.EventName.GameInviteEntryPointCounter,
+			eventName = PeopleAnalyticsManager.EventName.GameInviteEntryPointCounter,
 			backends = { "RobloxTelemetryCounter" },
 			throttlingPercentage = GetFIntGameInviteEntryPointThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 6, 25 }
@@ -81,7 +78,7 @@ local TelemetryConfigs = {
 	InspectButton = {
 		eventConfig = {
 			description = "Event to track inspect button click from people tab.",
-			eventName = Module.EventName.InspectButton,
+			eventName = PeopleAnalyticsManager.EventName.InspectButton,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntInspectButtonThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 14 }
@@ -90,7 +87,7 @@ local TelemetryConfigs = {
 	MuteAll = {
 		eventConfig = {
 			description = "Event to track mute all button click.",
-			eventName = Module.EventName.MuteAll,
+			eventName = PeopleAnalyticsManager.EventName.MuteAll,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntMuteAllThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 6, 26 }
@@ -99,7 +96,7 @@ local TelemetryConfigs = {
 	UnmuteAll = {
 		eventConfig = {
 			description = "Event to track unmute all button click.",
-			eventName = Module.EventName.UnmuteAll,
+			eventName = PeopleAnalyticsManager.EventName.UnmuteAll,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntUnmuteAllThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 6, 26 }
@@ -108,7 +105,7 @@ local TelemetryConfigs = {
 	MutePlayer = {
 		eventConfig = {
 			description = "Event to track individual player mute button click.",
-			eventName = Module.EventName.MutePlayer,
+			eventName = PeopleAnalyticsManager.EventName.MutePlayer,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntMutePlayerThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 9 }
@@ -117,7 +114,7 @@ local TelemetryConfigs = {
 	UnmutePlayer = {
 		eventConfig = {
 			description = "Event to track individual player unmute button click.",
-			eventName = Module.EventName.UnmutePlayer,
+			eventName = PeopleAnalyticsManager.EventName.UnmutePlayer,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntUnmutePlayerThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 9 }
@@ -126,7 +123,7 @@ local TelemetryConfigs = {
 	MuteSelf = {
 		eventConfig = {
 			description = "Event to track mute self button click.",
-			eventName = Module.EventName.MuteSelf,
+			eventName = PeopleAnalyticsManager.EventName.MuteSelf,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntMuteSelfThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 23 }
@@ -135,7 +132,7 @@ local TelemetryConfigs = {
 	UnmuteSelf = {
 		eventConfig = {
 			description = "Event to track unmute self button click.",
-			eventName = Module.EventName.UnmuteSelf,
+			eventName = PeopleAnalyticsManager.EventName.UnmuteSelf,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntUnmuteSelfThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 23 }
@@ -144,14 +141,14 @@ local TelemetryConfigs = {
 	RequestFriendship = {
 		eventConfig = {
 			description = "Event to track players menu actions.",
-			eventName = if GetFFlagAddPeoplePageCardLayoutFunction() then Module.EventName.RequestFriendship else Module.EventName.PlayersMenu,
+			eventName = if GetFFlagAddPeoplePageCardLayoutFunction() then PeopleAnalyticsManager.EventName.RequestFriendship else PeopleAnalyticsManager.EventName.PlayersMenu,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntRequestFriendshipThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 9 }
 		},
 		counterConfig = {
 			description = "Counter to track players menu actions.",
-			eventName = Module.EventName.PlayersMenu,
+			eventName = PeopleAnalyticsManager.EventName.PlayersMenu,
 			backends = { "RobloxTelemetryCounter" },
 			lastUpdated = { 2025, 7, 9 }
 		}
@@ -159,7 +156,7 @@ local TelemetryConfigs = {
 	BlockUserButtonClick = {
 		eventConfig = {
 			description = "Event to track block user button clicks from people tab.",
-			eventName = Module.EventName.BlockUserButtonClick,
+			eventName = PeopleAnalyticsManager.EventName.BlockUserButtonClick,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntBlockUserButtonClickThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 22 }
@@ -168,7 +165,7 @@ local TelemetryConfigs = {
 	BlockUser = {
 		eventConfig = {
 			description = "Event to track successful user blocking from people tab.",
-			eventName = Module.EventName.BlockUser,
+			eventName = PeopleAnalyticsManager.EventName.BlockUser,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntBlockUserThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 22 }
@@ -177,7 +174,7 @@ local TelemetryConfigs = {
 	UnblockUser = {
 		eventConfig = {
 			description = "Event to track user unblocking from people tab.",
-			eventName = Module.EventName.UnblockUser,
+			eventName = PeopleAnalyticsManager.EventName.UnblockUser,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntUnblockUserThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 7, 22 }
@@ -186,7 +183,7 @@ local TelemetryConfigs = {
 	PeoplePageLayoutChanged = {
 		eventConfig = {
 			description = "Event to track people page layout change.",
-			eventName = Module.EventName.PeoplePageLayoutChanged,
+			eventName = PeopleAnalyticsManager.EventName.PeoplePageLayoutChanged,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntPeoplePageLayoutChangedThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 9, 2 }
@@ -195,7 +192,7 @@ local TelemetryConfigs = {
 	PersonCardMenuToggled = {
 		eventConfig = {
 			description = "Event to track person card menu toggle.",
-			eventName = Module.EventName.PersonCardMenuToggled,
+			eventName = PeopleAnalyticsManager.EventName.PersonCardMenuToggled,
 			backends = { "EventIngest" },
 			throttlingPercentage = GetFIntPersonCardMenuToggledThrottleHundredthsPercentFunction(),
 			lastUpdated = { 2025, 9, 2 }
@@ -205,7 +202,7 @@ local TelemetryConfigs = {
 		eventConfig = {
 			description = "Per-user voice volume slider drag on People List / People Cards.",
 			links = "https://github.rbx.com/Roblox/proto-schemas/blob/master/production/eventstream/voice/per_user_voice_volume_changed.proto",
-			eventName = Module.EventName.PerUserVoiceVolumeChanged,
+			eventName = PeopleAnalyticsManager.EventName.PerUserVoiceVolumeChanged,
 			backends = { "EventIngest" },
 			throttlingPercentage = FIntPerUserVoiceVolumeChangedThrottleHundredthsPercent,
 			lastUpdated = { 2026, 7, 27 }
@@ -215,7 +212,7 @@ local TelemetryConfigs = {
 		eventConfig = {
 			description = "Session info for per-user voice volume UI open/change on People List / People Cards.",
 			links = "https://github.rbx.com/Roblox/proto-schemas/blob/master/production/eventstream/voice/per_user_voice_volume_session.proto",
-			eventName = Module.EventName.PerUserVoiceVolumeSession,
+			eventName = PeopleAnalyticsManager.EventName.PerUserVoiceVolumeSession,
 			backends = { "EventIngest" },
 			throttlingPercentage = FIntPerUserVoiceVolumeSessionThrottleHundredthsPercent,
 			lastUpdated = { 2026, 7, 27 }
@@ -224,7 +221,7 @@ local TelemetryConfigs = {
 	PerUserVoiceVolumeSliderTouch = {
 		counterConfig = {
 			description = "Counter for per-user voice volume slider drag starts.",
-			eventName = Module.EventName.PerUserVoiceVolumeSliderTouch,
+			eventName = PeopleAnalyticsManager.EventName.PerUserVoiceVolumeSliderTouch,
 			backends = { "RobloxTelemetryCounter" },
 			throttlingPercentage = FIntPerUserVoiceVolumeSliderTouchThrottleHundredthsPercent,
 			lastUpdated = { 2026, 7, 27 }
@@ -233,7 +230,7 @@ local TelemetryConfigs = {
 	PerUserVoiceVolumeMutedViaSlider = {
 		counterConfig = {
 			description = "Counter for muting a player by dragging per-user volume to MIN.",
-			eventName = Module.EventName.PerUserVoiceVolumeMutedViaSlider,
+			eventName = PeopleAnalyticsManager.EventName.PerUserVoiceVolumeMutedViaSlider,
 			backends = { "RobloxTelemetryCounter" },
 			throttlingPercentage = FIntPerUserVoiceVolumeMutedViaSliderThrottleHundredthsPercent,
 			lastUpdated = { 2026, 7, 27 }
@@ -242,40 +239,42 @@ local TelemetryConfigs = {
 	PerUserVoiceVolumeUnmutedViaSlider = {
 		counterConfig = {
 			description = "Counter for unmuting a player by raising per-user volume above MIN.",
-			eventName = Module.EventName.PerUserVoiceVolumeUnmutedViaSlider,
+			eventName = PeopleAnalyticsManager.EventName.PerUserVoiceVolumeUnmutedViaSlider,
 			backends = { "RobloxTelemetryCounter" },
 			throttlingPercentage = FIntPerUserVoiceVolumeUnmutedViaSliderThrottleHundredthsPercent,
 			lastUpdated = { 2026, 7, 27 }
 		}
 	}
 }
-Module.TelemetryConfigs = TelemetryConfigs
+PeopleAnalyticsManager.TelemetryConfigs = TelemetryConfigs
 local GameInviteAnalyticsManager = GameInviteModule.GameInviteAnalyticsManager
 
-function Module:trackGameInviteEntryPoint()
-	-- upvalues: Module (copy), TelemetryConfigs (copy), TelemetryService (copy), GameInviteAnalyticsManager (copy)
+function PeopleAnalyticsManager:trackGameInviteEntryPoint()
+	-- upvalues: PeopleAnalyticsManager (copy), TelemetryConfigs (copy), TelemetryService (copy), GameInviteAnalyticsManager (copy)
 	local GameInviteEntryPoint = TelemetryConfigs.GameInviteEntryPoint
 	TelemetryService:LogEvent(GameInviteEntryPoint.eventConfig, {
 		customFields = {
-			btn = Module.ButtonName.SettingsHub,
+			btn = PeopleAnalyticsManager.ButtonName.SettingsHub,
 			placeId = tostring(game.PlaceId),
 			gameId = tostring(game.GameId)
 		}
 	})
 	TelemetryService:LogCounter(GameInviteEntryPoint.counterConfig, {}, 1)
-	GameInviteAnalyticsManager:withButtonName(Module.ButtonName.SettingsHub)
+	GameInviteAnalyticsManager:withButtonName(PeopleAnalyticsManager.ButtonName.SettingsHub)
 end
 
-function Module:trackToggleMuteSelf(p1)
+function PeopleAnalyticsManager:trackToggleMuteSelf(p1)
 	-- upvalues: TelemetryService (copy), TelemetryConfigs (copy)
 	if p1 then
 		TelemetryService:LogEvent(TelemetryConfigs.UnmuteSelf.eventConfig, {})
+		
+		return
 	else
 		TelemetryService:LogEvent(TelemetryConfigs.MuteSelf.eventConfig, {})
 	end
 end
 
-function Module:trackInspectButton(p1, Playsessionid, Entrypoint)
+function PeopleAnalyticsManager:trackInspectButton(p1, Playsessionid, Entrypoint)
 	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), TelemetryConfigs (copy), TelemetryService (copy)
 	local CustomFields = { playsessionid = Playsessionid, universeid = tostring(p1) }
 	
@@ -288,16 +287,18 @@ function Module:trackInspectButton(p1, Playsessionid, Entrypoint)
 	})
 end
 
-function Module:trackToggleMuteAll(p1)
+function PeopleAnalyticsManager:trackToggleMuteAll(p1)
 	-- upvalues: TelemetryService (copy), TelemetryConfigs (copy)
 	if p1 then
 		TelemetryService:LogEvent(TelemetryConfigs.UnmuteAll.eventConfig, {})
+		
+		return
 	else
 		TelemetryService:LogEvent(TelemetryConfigs.MuteAll.eventConfig, {})
 	end
 end
 
-function Module:trackToggleMutePlayer(MutedUserId, p1, p2)
+function PeopleAnalyticsManager:trackToggleMutePlayer(MutedUserId, p1, p2)
 	-- upvalues: TelemetryService (copy), TelemetryConfigs (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy)
 	if p1 then
 		TelemetryService:LogEvent(TelemetryConfigs.UnmutePlayer.eventConfig, {
@@ -306,6 +307,8 @@ function Module:trackToggleMutePlayer(MutedUserId, p1, p2)
 				entryPoint = if GetFFlagAddPeoplePageCardLayoutFunction() then p2 else nil
 			}
 		})
+		
+		return
 	else
 		TelemetryService:LogEvent(TelemetryConfigs.MutePlayer.eventConfig, {
 			customFields = {
@@ -316,7 +319,7 @@ function Module:trackToggleMutePlayer(MutedUserId, p1, p2)
 	end
 end
 
-function Module:trackRequestFriendship(p1)
+function PeopleAnalyticsManager:trackRequestFriendship(p1)
 	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), TelemetryConfigs (copy), TelemetryService (copy)
 	local RequestFriendship = TelemetryConfigs.RequestFriendship
 	TelemetryService:LogEvent(RequestFriendship.eventConfig, {
@@ -330,7 +333,7 @@ function Module:trackRequestFriendship(p1)
 	TelemetryService:LogCounter(RequestFriendship.counterConfig, { customFields = { selectedItem = "RequestFriendship" } }, 1)
 end
 
-function Module:trackBlockUserButtonClick(BlockeeUserId, BlockerUserId, Source)
+function PeopleAnalyticsManager:trackBlockUserButtonClick(BlockeeUserId, BlockerUserId, Source)
 	-- upvalues: TelemetryConfigs (copy), TelemetryService (copy)
 	TelemetryService:LogEvent(TelemetryConfigs.BlockUserButtonClick.eventConfig, {
 		customFields = {
@@ -341,7 +344,7 @@ function Module:trackBlockUserButtonClick(BlockeeUserId, BlockerUserId, Source)
 	})
 end
 
-function Module:trackBlockUser(BlockeeUserId, BlockerUserId, Source)
+function PeopleAnalyticsManager:trackBlockUser(BlockeeUserId, BlockerUserId, Source)
 	-- upvalues: TelemetryConfigs (copy), TelemetryService (copy)
 	TelemetryService:LogEvent(TelemetryConfigs.BlockUser.eventConfig, {
 		customFields = {
@@ -352,7 +355,7 @@ function Module:trackBlockUser(BlockeeUserId, BlockerUserId, Source)
 	})
 end
 
-function Module:trackUnblockUser(BlockeeUserId, BlockerUserId, p1)
+function PeopleAnalyticsManager:trackUnblockUser(BlockeeUserId, BlockerUserId, p1)
 	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), TelemetryConfigs (copy), TelemetryService (copy)
 	TelemetryService:LogEvent(TelemetryConfigs.UnblockUser.eventConfig, {
 		customFields = {
@@ -364,7 +367,7 @@ function Module:trackUnblockUser(BlockeeUserId, BlockerUserId, p1)
 end
 
 if GetFFlagAddPeoplePageCardLayoutFunction() then
-	function Module:trackPeoplePageLayoutChanged(p1)
+	function PeopleAnalyticsManager:trackPeoplePageLayoutChanged(p1)
 		-- upvalues: TelemetryConfigs (copy), TelemetryService (copy)
 		TelemetryService:LogEvent(TelemetryConfigs.PeoplePageLayoutChanged.eventConfig, {
 			customFields = { layout = p1.Name },
@@ -377,7 +380,7 @@ if GetFFlagAddPeoplePageCardLayoutFunction() then
 		})
 	end
 	
-	function Module:trackPersonCardMenuToggled(p1)
+	function PeopleAnalyticsManager:trackPersonCardMenuToggled(p1)
 		-- upvalues: TelemetryConfigs (copy), TelemetryService (copy)
 		TelemetryService:LogEvent(TelemetryConfigs.PersonCardMenuToggled.eventConfig, {
 			customFields = { is_toggled_on = tostring(p1) },
@@ -390,64 +393,66 @@ if GetFFlagAddPeoplePageCardLayoutFunction() then
 		})
 	end
 end
-local Flags = {
+local config = {
 	openedVolumeUiList = false,
 	openedVolumeUiCard = false,
 	changedPerUserVolume = false,
 	reported = false
 }
 
-local function getPerUserVoiceVolumeUxVariant() --[[ Line: 452 | Recovered 4 calls inlined by the compiler ]]
-	-- upvalues: FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UxVariant (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy)
-	return if FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted then UxVariant.DISABLE_WHEN_MUTED elseif FFlagVoiceChatVolumePerUserMuteVolumeSync then UxVariant.SYNC else UxVariant.INDEPENDENT
+local function _()
+	-- upvalues: FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UXVARIANT (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy)
+	return if FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted then UXVARIANT.DISABLE_WHEN_MUTED elseif FFlagVoiceChatVolumePerUserMuteVolumeSync then UXVARIANT.SYNC else UXVARIANT.INDEPENDENT
 end
 
-local function resetPerUserVoiceVolumeSessionState() --[[ Line: 462 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Flags (copy)
-	Flags.openedVolumeUiList = false
-	Flags.openedVolumeUiCard = false
-	Flags.changedPerUserVolume = false
-	Flags.reported = false
+local _ = function()
+	-- upvalues: config (copy)
+	config.openedVolumeUiList = false
+	config.openedVolumeUiCard = false
+	config.changedPerUserVolume = false
+	config.reported = false
 end
 
-function Module.getPerUserVoiceVolumeUxVariant()
-	-- upvalues: FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UxVariant (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), getPerUserVoiceVolumeUxVariant (copy)
-	return getPerUserVoiceVolumeUxVariant()
+function PeopleAnalyticsManager.getPerUserVoiceVolumeUxVariant()
+	-- upvalues: FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UXVARIANT (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy)
+	return if FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted then UXVARIANT.DISABLE_WHEN_MUTED elseif FFlagVoiceChatVolumePerUserMuteVolumeSync then UXVARIANT.SYNC else UXVARIANT.INDEPENDENT
 end
 
-function Module:recordPerUserVoiceVolumeUiOpened(PeopleCard)
-	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), EntryPoint (copy), Flags (copy)
+function PeopleAnalyticsManager:recordPerUserVoiceVolumeUiOpened(PEOPLECARD)
+	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), ENTRYPOINT (copy), config (copy)
 	if not FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then return end
-	if PeopleCard == EntryPoint.PEOPLE_LIST then
-		Flags.openedVolumeUiList = true
+	if PEOPLECARD == ENTRYPOINT.PEOPLE_LIST then
+		config.openedVolumeUiList = true
 		
 		return
 	end
-	if PeopleCard == EntryPoint.PEOPLE_CARD then
-		Flags.openedVolumeUiCard = true
+	if PEOPLECARD == ENTRYPOINT.PEOPLE_CARD then
+		config.openedVolumeUiCard = true
 	end
 end
 
-function Module:trackPerUserVoiceVolumeSliderTouch(EntryPoint)
-	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UxVariant (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), TelemetryService (copy), TelemetryConfigs (copy), getPerUserVoiceVolumeUxVariant (copy)
+function PeopleAnalyticsManager:trackPerUserVoiceVolumeSliderTouch(EntryPoint)
+	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UXVARIANT (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), TelemetryService (copy), TelemetryConfigs (copy)
 	if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then
 		TelemetryService:LogCounter(TelemetryConfigs.PerUserVoiceVolumeSliderTouch.counterConfig, {
 			customFields = {
 				entryPoint = EntryPoint,
-				uxVariant = getPerUserVoiceVolumeUxVariant()
+				uxVariant = if FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted then UXVARIANT.DISABLE_WHEN_MUTED elseif FFlagVoiceChatVolumePerUserMuteVolumeSync then UXVARIANT.SYNC else UXVARIANT.INDEPENDENT
 			}
 		}, 1)
+		
+		return
 	end
 end
 
-function Module:trackPerUserVoiceVolumeChanged(p1)
-	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UxVariant (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), VoiceVolume (copy), UserGameSettings (copy), TelemetryService (copy), TelemetryConfigs (copy), Flags (copy), getPerUserVoiceVolumeUxVariant (copy)
+function PeopleAnalyticsManager:trackPerUserVoiceVolumeChanged(p1)
+	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UXVARIANT (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), VOICEVOLUME (copy), UserGameSettings (copy), TelemetryService (copy), TelemetryConfigs (copy), config (copy)
 	if not FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then return end
 	if p1.newVolume == p1.oldVolume then return end
-	local PerUserVoiceVolumeUxVariant = getPerUserVoiceVolumeUxVariant()
+	local DISABLEWHENMUTED = if FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted then UXVARIANT.DISABLE_WHEN_MUTED elseif FFlagVoiceChatVolumePerUserMuteVolumeSync then UXVARIANT.SYNC else UXVARIANT.INDEPENDENT
 	local WasMutedAtStart = p1.wasMutedAtStart
-	local IsNewVolumeMatch = if PerUserVoiceVolumeUxVariant == UxVariant.SYNC then WasMutedAtStart == false and p1.newVolume == VoiceVolume.MIN else nil
-	local IsMinBelow = if PerUserVoiceVolumeUxVariant == UxVariant.SYNC then WasMutedAtStart == true and VoiceVolume.MIN < p1.newVolume else nil
+	local IsNewVolumeMatch = if DISABLEWHENMUTED == UXVARIANT.SYNC then WasMutedAtStart == false and p1.newVolume == VOICEVOLUME.MIN else nil
+	local IsMINBelow = if DISABLEWHENMUTED == UXVARIANT.SYNC then WasMutedAtStart == true and VOICEVOLUME.MIN < p1.newVolume else nil
 	TelemetryService:LogEvent(TelemetryConfigs.PerUserVoiceVolumeChanged.eventConfig, {
 		customFields = {
 			playSessionId = p1.playSessionId,
@@ -456,10 +461,10 @@ function Module:trackPerUserVoiceVolumeChanged(p1)
 			targetUserId = p1.targetUserId,
 			oldVolume = p1.oldVolume,
 			newVolume = p1.newVolume,
-			wasMutedAtStart = if PerUserVoiceVolumeUxVariant == UxVariant.DISABLE_WHEN_MUTED then nil else WasMutedAtStart,
+			wasMutedAtStart = if DISABLEWHENMUTED == UXVARIANT.DISABLE_WHEN_MUTED then nil else WasMutedAtStart,
 			mutedViaSlider = IsNewVolumeMatch,
-			unmutedViaSlider = IsMinBelow,
-			uxVariant = PerUserVoiceVolumeUxVariant,
+			unmutedViaSlider = IsMINBelow,
+			uxVariant = DISABLEWHENMUTED,
 			masterVolume = UserGameSettings.MasterVolume,
 			voiceChatVolume = UserGameSettings.VoiceChatVolume,
 			dragDurationMs = p1.dragDurationMs
@@ -469,33 +474,33 @@ function Module:trackPerUserVoiceVolumeChanged(p1)
 			Enum.TelemetryStandardizedField.AddUniverseId
 		}
 	})
-	Flags.changedPerUserVolume = true
+	config.changedPerUserVolume = true
 	
 	if IsNewVolumeMatch then
 		TelemetryService:LogCounter(TelemetryConfigs.PerUserVoiceVolumeMutedViaSlider.counterConfig, {
 			customFields = {
 				entryPoint = p1.entryPoint,
-				uxVariant = PerUserVoiceVolumeUxVariant
+				uxVariant = DISABLEWHENMUTED
 			}
 		}, 1)
 	end
-	if IsMinBelow then
+	if IsMINBelow then
 		TelemetryService:LogCounter(TelemetryConfigs.PerUserVoiceVolumeUnmutedViaSlider.counterConfig, {
 			customFields = {
 				entryPoint = p1.entryPoint,
-				uxVariant = PerUserVoiceVolumeUxVariant
+				uxVariant = DISABLEWHENMUTED
 			}
 		}, 1)
 	end
 end
 
-function Module:flushPerUserVoiceVolumeSession(PlaySessionId, VoiceSessionId)
-	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), Flags (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (copy), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UxVariant (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), TelemetryService (copy), TelemetryConfigs (copy), getPerUserVoiceVolumeUxVariant (copy)
+function PeopleAnalyticsManager:flushPerUserVoiceVolumeSession(PlaySessionId, VoiceSessionId)
+	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), config (copy), FFlagVoiceVolumeControlsPerUserPlayerListButton (copy), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted (copy), UXVARIANT (copy), FFlagVoiceChatVolumePerUserMuteVolumeSync (copy), TelemetryService (copy), TelemetryConfigs (copy)
 	if not FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then return end
-	if not Flags.reported then
-		Flags.reported = true
-		local OpenedVolumeUiList = if FFlagVoiceVolumeControlsPerUserPlayerListButton then Flags.openedVolumeUiList else nil
-		local OpenedVolumeUiCard = if FFlagVoiceVolumeControlsPerUserPlayerGridMenu then Flags.openedVolumeUiCard else nil
+	if not config.reported then
+		config.reported = true
+		local OpenedVolumeUiList = if FFlagVoiceVolumeControlsPerUserPlayerListButton then config.openedVolumeUiList else nil
+		local OpenedVolumeUiCard = if FFlagVoiceVolumeControlsPerUserPlayerGridMenu then config.openedVolumeUiCard else nil
 		TelemetryService:LogEvent(TelemetryConfigs.PerUserVoiceVolumeSession.eventConfig, {
 			customFields = {
 				playSessionId = PlaySessionId,
@@ -503,25 +508,32 @@ function Module:flushPerUserVoiceVolumeSession(PlaySessionId, VoiceSessionId)
 				openedVolumeUi = OpenedVolumeUiList == true or OpenedVolumeUiCard == true,
 				openedVolumeUiList = OpenedVolumeUiList,
 				openedVolumeUiCard = OpenedVolumeUiCard,
-				changedPerUserVolume = Flags.changedPerUserVolume,
-				uxVariant = getPerUserVoiceVolumeUxVariant()
+				changedPerUserVolume = config.changedPerUserVolume,
+				uxVariant = if FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted then UXVARIANT.DISABLE_WHEN_MUTED elseif FFlagVoiceChatVolumePerUserMuteVolumeSync then UXVARIANT.SYNC else UXVARIANT.INDEPENDENT
 			},
 			standardizedFields = {
 				Enum.TelemetryStandardizedField.AddPlaceId,
 				Enum.TelemetryStandardizedField.AddUniverseId
 			}
 		})
-		Flags.openedVolumeUiList = false
-		Flags.openedVolumeUiCard = false
-		Flags.changedPerUserVolume = false
+		config.openedVolumeUiList = false
+		config.openedVolumeUiCard = false
+		config.changedPerUserVolume = false
+		
+		return
 	end
 end
 
-function Module:resetPerUserVoiceVolumeSession()
-	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), Flags (copy), resetPerUserVoiceVolumeSessionState (copy)
+function PeopleAnalyticsManager:resetPerUserVoiceVolumeSession()
+	-- upvalues: FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), config (copy)
 	if FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry then
-		resetPerUserVoiceVolumeSessionState()
+		config.openedVolumeUiList = false
+		config.openedVolumeUiCard = false
+		config.changedPerUserVolume = false
+		config.reported = false
+		
+		return
 	end
 end
 
-return Module
+return PeopleAnalyticsManager

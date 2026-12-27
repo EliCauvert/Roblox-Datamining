@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local AudioDuckingFastIntsModule = require(script:FindFirstAncestor("MomentsCommon").Media.audioDuckingFastInts)
+﻿local AudioDuckingFastIntsModule = require(script:FindFirstAncestor("MomentsCommon").Media.audioDuckingFastInts)
 
 return function(Parent, TargetInstance, p1)
 	-- upvalues: AudioDuckingFastIntsModule (copy)
-	local p2 = p1 or {}
-	local MasterVolume = if p2.masterVolume == nil then 0.2 else p2.masterVolume
-	local IsEnableDucking = p2.enableDucking == true
+	local P2 = p1 or {}
+	local MasterVolume = if P2.masterVolume == nil then 0.2 else P2.masterVolume
+	local IsEnableDucking = P2.enableDucking == true
 	local MasterFader = Instance.new("AudioFader")
 	MasterFader.Name = "MasterFader"
 	MasterFader.Volume = MasterVolume
@@ -38,37 +35,39 @@ return function(Parent, TargetInstance, p1)
 	local MasterMuted = false
 	local Flag = false
 	
-	local function applyStem(p3) --[[ Line: 99 | Recovered 2 calls inlined by the compiler ]]
-		p3.fader.Volume = if p3.muted then 0 else p3.targetVolume
+	local function _(p2)
+		p2.fader.Volume = if p2.muted then 0 else p2.targetVolume
 	end
 	
-	local function removeStem(Key)
+	local _ = function(Key)
 		-- upvalues: Tbl (copy)
 		local Entry = Tbl[Key]
 		
 		if Entry then
 			Tbl[Key] = nil
 			Entry.fader:Destroy()
+			
+			return
 		end
 	end
 	
 	return {
-		addStem = function(Key, SourceInstance, p3, p4)
+		addStem = function(Key, SourceInstance, p2, p3)
 			-- upvalues: Flag (ref), Tbl (copy), Parent (copy), IsEnableDucking (copy), MasterFader (copy), AudioCompressor (ref)
 			assert(not Flag, "createAudioGraph: addStem after dispose")
 			assert(not Tbl[Key], `createAudioGraph: stem "{Key}" already added`)
-			local p5 = p4 or "input"
-			local p6 = p3 or 1
+			local P8 = p3 or "input"
+			local P7 = p2 or 1
 			local AudioFader = Instance.new("AudioFader")
 			AudioFader.Name = `Stem_{Key}`
-			AudioFader.Volume = p6
+			AudioFader.Volume = P7
 			AudioFader.Parent = Parent
 			local Wire = Instance.new("Wire")
 			Wire.SourceInstance = SourceInstance
 			Wire.TargetInstance = AudioFader
 			Wire.Parent = AudioFader
 			
-			if IsEnableDucking and p5 == "sidechain" then
+			if IsEnableDucking and P8 == "sidechain" then
 				local Wire1 = Instance.new("Wire")
 				Wire1.SourceInstance = AudioFader
 				Wire1.TargetInstance = MasterFader
@@ -89,7 +88,7 @@ return function(Parent, TargetInstance, p1)
 				Wire4.TargetInstance = MasterFader
 				Wire4.Parent = AudioFader
 			end
-			Tbl[Key] = { muted = false, fader = AudioFader, targetVolume = p6 }
+			Tbl[Key] = { muted = false, fader = AudioFader, targetVolume = P7 }
 			
 			return function()
 				-- upvalues: Key (copy), Tbl (upval)
@@ -98,24 +97,26 @@ return function(Parent, TargetInstance, p1)
 				if Entry then
 					Tbl[Key] = nil
 					Entry.fader:Destroy()
+					
+					return
 				end
 			end
 		end,
-		setVolume = function(p3, TargetVolume)
-			-- upvalues: Flag (ref), Tbl (copy), applyStem (copy)
+		setVolume = function(p2, TargetVolume)
+			-- upvalues: Flag (ref), Tbl (copy)
 			assert(not Flag, "createAudioGraph: setVolume after dispose")
-			local Entry = Tbl[p3]
+			local Entry = Tbl[p2]
 			assert(Entry, `createAudioGraph: no stem "{p9}"`)
 			Entry.targetVolume = TargetVolume
-			applyStem(Entry)
+			Entry.fader.Volume = if Entry.muted then 0 else Entry.targetVolume
 		end,
-		setMuted = function(p3, Muted)
-			-- upvalues: Flag (ref), Tbl (copy), applyStem (copy)
+		setMuted = function(p2, Muted)
+			-- upvalues: Flag (ref), Tbl (copy)
 			assert(not Flag, "createAudioGraph: setMuted after dispose")
-			local Entry = Tbl[p3]
+			local Entry = Tbl[p2]
 			assert(Entry, `createAudioGraph: no stem "{p11}"`)
 			Entry.muted = Muted
-			applyStem(Entry)
+			Entry.fader.Volume = if Entry.muted then 0 else Entry.targetVolume
 		end,
 		setMasterMuted = function(Value)
 			-- upvalues: Flag (ref), MasterMuted (ref), MasterFader (copy), MasterVolume (copy)
@@ -136,8 +137,8 @@ return function(Parent, TargetInstance, p1)
 			if Flag then return end
 			Flag = true
 			
-			for _, Value in Tbl do
-				Value.fader:Destroy()
+			for _, value in Tbl do
+				value.fader:Destroy()
 			end
 			table.clear(Tbl)
 			

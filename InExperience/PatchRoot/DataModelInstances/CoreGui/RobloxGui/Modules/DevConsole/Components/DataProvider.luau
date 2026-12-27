@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Components = script.Parent.Parent.Components
@@ -62,9 +59,9 @@ function DataProvider.didMount(p1)
 		p1.state.DevConsoleData.VoiceChatData:start()
 	end
 	if DevConsoleStartDataOnMount and p1.props.isDeveloperView then
-		for _, Value in pairs(p1.state.DevConsoleData) do
-			if not Value:isRunning() then
-				Value:start()
+		for _, value in pairs(p1.state.DevConsoleData) do
+			if not value:isRunning() then
+				value:start()
 			end
 		end
 	end
@@ -93,9 +90,9 @@ end
 
 function DataProvider.willUpdate(p2, p3, _)
 	if p3.isDeveloperView and not p2.props.isDeveloperView then
-		for _, Value in pairs(p2.state.DevConsoleData) do
-			if not Value:isRunning() then
-				Value:start()
+		for _, value in pairs(p2.state.DevConsoleData) do
+			if not value:isRunning() then
+				value:start()
 			end
 		end
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local SignalsModule = require(Parent.Signals)
@@ -24,7 +21,7 @@ local FFlagPioneerLogoutButtonLabel = FlagsModule.FFlagPioneerLogoutButtonLabel
 local FFlagPioneerSwitchServerNextToRespawn = FlagsModule.FFlagPioneerSwitchServerNextToRespawn
 local FFlagSideSheetEmphasizeLeave = FlagsModule.FFlagSideSheetEmphasizeLeave
 local ButtonWidth = EnumsModule.ButtonWidth
-local Map = {
+local config = {
 	["rbxasset://textures/ui/Controls/DefaultController/ButtonX@2x.png"] = IconName.XboxX,
 	["rbxasset://textures/ui/Controls/DefaultController/ButtonY@2x.png"] = IconName.XboxY,
 	["rbxasset://textures/ui/Controls/XboxController/ButtonX@2x.png"] = IconName.XboxX,
@@ -85,7 +82,7 @@ local function createSwitchServerButtonConfig(SessionActionBindings)
 end
 
 return function()
-	-- upvalues: GetActionBindingsStoreModule (copy), IsPioneerLaunchFunction (copy), SignalsModule (copy), createLeaveButtonConfig (copy), FFlagSideSheetEmphasizeLeave (copy), createRespawnButtonConfig (copy), FFlagShowSwitchServerButton (copy), FFlagPioneerSwitchServerNextToRespawn (copy), createSwitchServerButtonConfig (copy), GetInputModeStoreFunction (copy), Input (copy), UserInputService (copy), Map (copy)
+	-- upvalues: GetActionBindingsStoreModule (copy), IsPioneerLaunchFunction (copy), SignalsModule (copy), createLeaveButtonConfig (copy), FFlagSideSheetEmphasizeLeave (copy), createRespawnButtonConfig (copy), FFlagShowSwitchServerButton (copy), FFlagPioneerSwitchServerNextToRespawn (copy), createSwitchServerButtonConfig (copy), GetInputModeStoreFunction (copy), Input (copy), UserInputService (copy), config (copy)
 	local SessionActionBindings = GetActionBindingsStoreModule().sessionActionBindings
 	local IsPioneerLaunch = IsPioneerLaunchFunction()
 	local Signal, Signal2 = SignalsModule.createSignal(nil)
@@ -121,7 +118,7 @@ return function()
 	end
 	local GamepadConnectedConnection = nil
 	local Effect = SignalsModule.createEffect(function(p1)
-		-- upvalues: GetInputModeStoreFunction (upval), GamepadConnectedConnection (ref), Input (upval), List (copy), UserInputService (upval), Map (upval)
+		-- upvalues: GetInputModeStoreFunction (upval), GamepadConnectedConnection (ref), Input (upval), List (copy), UserInputService (upval), config (upval)
 		local LastInputType = GetInputModeStoreFunction(p1).getLastInputType(p1)
 		
 		if GamepadConnectedConnection then
@@ -129,10 +126,10 @@ return function()
 		end
 		if LastInputType == Input.Directional then
 			local function setGamepadIcons()
-				-- upvalues: List (upval), UserInputService (upval), Map (upval)
+				-- upvalues: List (upval), UserInputService (upval), config (upval)
 				for _, RespawnButtonConfig in List do
 					if RespawnButtonConfig.setShortcutIcon and RespawnButtonConfig.gamepadKeyCode then
-						RespawnButtonConfig.setShortcutIcon(Map[UserInputService:GetImageForKeyCode(RespawnButtonConfig.gamepadKeyCode)])
+						RespawnButtonConfig.setShortcutIcon(config[UserInputService:GetImageForKeyCode(RespawnButtonConfig.gamepadKeyCode)])
 					end
 				end
 			end
@@ -151,10 +148,11 @@ return function()
 					RespawnButtonConfig.setShortcutIcon(RespawnButtonConfig.keyboardIcon)
 				end
 			end
+			return
 		else
-			for _, Value in List do
-				if Value.setShortcutIcon then
-					Value.setShortcutIcon(nil)
+			for _, value in List do
+				if value.setShortcutIcon then
+					value.setShortcutIcon(nil)
 				end
 			end
 		end

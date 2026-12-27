@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Config = {
+﻿local config = {
 	month = {
 		singular = "Feature.RobloxSubscription.Label.month",
 		plural = "Feature.RobloxSubscription.Label.months"
@@ -15,14 +12,14 @@ local Config = {
 		plural = "Feature.RobloxSubscription.label.weeks"
 	}
 }
-local Config1 = {
+local config1 = {
 	singular = "Feature.RobloxSubscription.Label.month",
 	plural = "Feature.RobloxSubscription.Label.months"
 }
 
 return function(Text: string, p1)
-	-- upvalues: Config (copy), Config1 (copy)
-	local Setting = Config[string.lower(Text)] or Config1
+	-- upvalues: config (copy), config1 (copy)
+	local Entry = config[string.lower(Text)] or config1
 	
-	return if p1 then Setting.plural else Setting.singular
+	return if p1 then Entry.plural else Entry.singular
 end

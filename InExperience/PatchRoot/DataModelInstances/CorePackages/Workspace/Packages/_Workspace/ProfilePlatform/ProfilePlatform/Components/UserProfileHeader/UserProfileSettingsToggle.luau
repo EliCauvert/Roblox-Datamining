@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -21,15 +18,6 @@ return function(p1)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseStyleResult = UseStyleFunction()
 	local UseDispatchResult = UseDispatchFunction()
-	local UseResult = ReactModule.useCallback(function(IsInExperienceNameEnabled)
-		-- upvalues: UseDispatchResult (copy), UserProfileSettingsNetworkingModule (upval), RefreshProfilePlatformUserProfileHeaderModule (upval), UseProfileWrapperContextModuleResult (copy)
-		UseDispatchResult(UserProfileSettingsNetworkingModule.SetUserProfileSettings.API({ isInExperienceNameEnabled = IsInExperienceNameEnabled })):andThen(function(Result)
-			-- upvalues: UseDispatchResult (upval), RefreshProfilePlatformUserProfileHeaderModule (upval), UseProfileWrapperContextModuleResult (upval)
-			if Result.responseBody.successfullyUpdated then
-				UseDispatchResult(RefreshProfilePlatformUserProfileHeaderModule(UseProfileWrapperContextModuleResult.profileId))
-			end
-		end)
-	end)
 	
 	return ReactModule.createElement(HorizontalPageMargin, {
 		backgroundTransparency = 1,
@@ -51,7 +39,15 @@ return function(p1)
 			label = "",
 			size = ToggleSize.Medium,
 			isChecked = p1.isInExperienceNameEnabled,
-			onActivated = UseResult
+			onActivated = ReactModule.useCallback(function(IsInExperienceNameEnabled)
+				-- upvalues: UseDispatchResult (copy), UserProfileSettingsNetworkingModule (upval), RefreshProfilePlatformUserProfileHeaderModule (upval), UseProfileWrapperContextModuleResult (copy)
+				UseDispatchResult(UserProfileSettingsNetworkingModule.SetUserProfileSettings.API({ isInExperienceNameEnabled = IsInExperienceNameEnabled })):andThen(function(Result)
+					-- upvalues: UseDispatchResult (upval), RefreshProfilePlatformUserProfileHeaderModule (upval), UseProfileWrapperContextModuleResult (upval)
+					if Result.responseBody.successfullyUpdated then
+						UseDispatchResult(RefreshProfilePlatformUserProfileHeaderModule(UseProfileWrapperContextModuleResult.profileId))
+					end
+				end)
+			end)
 		})
 	})
 end

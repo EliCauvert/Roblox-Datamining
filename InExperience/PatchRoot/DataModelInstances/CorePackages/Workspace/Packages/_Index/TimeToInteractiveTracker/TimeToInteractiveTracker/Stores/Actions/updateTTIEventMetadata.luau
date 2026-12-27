@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local NewResult = require(script:FindFirstAncestor("TimeToInteractiveTracker").Logger):new(script.Name)
+﻿local NewResult = require(script:FindFirstAncestor("TimeToInteractiveTracker").Logger):new(script.Name)
 local _ = require(script.Parent.Parent.types)
 local MergeTTIEventMetadataModule = require(script.Parent.Parent.Parent.Utils.mergeTTIEventMetadata)
 

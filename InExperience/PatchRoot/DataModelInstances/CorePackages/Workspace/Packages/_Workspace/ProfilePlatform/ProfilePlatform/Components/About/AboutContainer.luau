@@ -1,12 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
-local NavigationRoduxModule = require(Parent.NavigationRodux)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local RoactUtilsModule = require(Parent.RoactUtils)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local UseAboutSectionsModule = require(ProfilePlatform.Hooks.useAboutSections)
@@ -15,8 +10,8 @@ local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJs
 local DescriptionModule = require(ProfilePlatform.Components.Description)
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local ParseSectionsFromDataModule = require(script.Parent.parseSectionsFromData)
-local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagProfilePlatformNewProfileHeader = SharedFlagsModule.FFlagProfilePlatformNewProfileHeader
 local FFlagProfileAboutDetailsUseSheet = SharedFlagsModule.FFlagProfileAboutDetailsUseSheet
@@ -53,15 +48,17 @@ return function(p1)
 		layoutOrder = p1.layoutOrder,
 		onActivateMoreButton = ReactModule.useCallback(function()
 			-- upvalues: AppPage (upval), AboutSections (ref), Text (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-			local Data = {
+			local config = {
 				name = AppPage.AboutDetailsSheet,
 				extraProps = { sections = AboutSections, profileName = Text }
 			}
 			
 			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+				
+				return
 			else
-				UseDispatchResult(NavigateDownFunction(Data))
+				UseDispatchResult(NavigateDownFunction(config))
 			end
 		end, { UseDispatchResult, AboutSections, Text })
 	})

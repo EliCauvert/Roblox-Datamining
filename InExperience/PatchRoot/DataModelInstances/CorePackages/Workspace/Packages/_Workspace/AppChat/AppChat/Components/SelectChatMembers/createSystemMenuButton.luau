@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
 local ReactModule = require(Parent.React)
@@ -28,9 +25,5 @@ return function(p1)
 		end
 	})
 	
-	if FFlagAppChatDomLocatorFoundationMigrationModule and p1.testId then
-		return ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", testId = p1.testId }, { button = Element })
-	else
-		return Element
-	end
+	return if FFlagAppChatDomLocatorFoundationMigrationModule and p1.testId then ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", testId = p1.testId }, { button = Element }) else Element
 end

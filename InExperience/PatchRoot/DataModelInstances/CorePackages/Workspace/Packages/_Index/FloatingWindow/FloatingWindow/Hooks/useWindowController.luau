@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local ReactOtterModule = require(Parent1.ReactOtter)
@@ -14,18 +11,18 @@ local SnapModule = require(Parent.Snap)
 local StashModule = require(Parent.Stash)
 local _ = require(Parent.Types)
 local _UDim2 = UDim2.fromScale(0.5, 0.5)
-local Data = {
+local config = {
 	minimumHiddenFraction = 0.25,
 	visiblePixels = 28,
 	edges = { EdgeModule.Left, EdgeModule.Right }
 }
-local Config = { dampingRatio = 1, frequency = 4 }
+local config1 = { dampingRatio = 1, frequency = 4 }
 
 local function toVector2(Vector): Vector2
 	return Vector2.new(Vector.x, Vector.y)
 end
 
-local function screenInsetOn(Frame: Frame, Left) --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
+local function _(Frame: Frame, Left)
 	-- upvalues: EdgeModule (copy)
 	local Parent = Frame.Parent
 	local XDelta = Frame.AbsolutePosition.X - Parent.AbsolutePosition.X
@@ -39,9 +36,9 @@ local function toPlacement(Corner, Edge)
 end
 
 return function(p1)
-	-- upvalues: BehaviorsModule (copy), Data (copy), ReactModule (copy), toPlacement (copy), toVector2 (copy), ReactOtterModule (copy), Config (copy), EdgeModule (copy), GeometryModule (copy), _UDim2 (copy), SnapModule (copy), StashModule (copy), screenInsetOn (copy)
+	-- upvalues: BehaviorsModule (copy), config (copy), ReactModule (copy), toPlacement (copy), toVector2 (copy), ReactOtterModule (copy), config1 (copy), EdgeModule (copy), GeometryModule (copy), _UDim2 (copy), SnapModule (copy), StashModule (copy)
 	local Behavior = p1.behavior or BehaviorsModule.Contained
-	local StashOptions = if p1.enableStash and p1.draggable ~= false then p1.stashOptions or Data else nil
+	local StashOptions = if p1.enableStash and p1.draggable ~= false then p1.stashOptions or config else nil
 	local DragThreshold = p1.dragThreshold or 25
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -94,39 +91,41 @@ return function(p1)
 		})
 	end, {})
 	
-	local function moveTo(Current, Enabled)
-		-- upvalues: setDock (copy), UseRefResult6 (copy), UseMotorResult (copy), ReactOtterModule (upval), Config (upval), UseResult1 (copy)
-		setDock(Current.corner, Current.edge)
+	local function moveTo(RestResult, p2)
+		-- upvalues: setDock (copy), UseRefResult6 (copy), UseMotorResult (copy), ReactOtterModule (upval), config1 (upval), UseResult1 (copy)
+		setDock(RestResult.corner, RestResult.edge)
 		
-		if Enabled then
+		if p2 then
 			UseRefResult6.current = true
 			UseMotorResult({
-				x = ReactOtterModule.spring(Current.center.X, Config),
-				y = ReactOtterModule.spring(Current.center.Y, Config)
+				x = ReactOtterModule.spring(RestResult.center.X, config1),
+				y = ReactOtterModule.spring(RestResult.center.Y, config1)
 			})
+			
+			return
 		else
-			UseResult1(Current.center)
+			UseResult1(RestResult.center)
 		end
 	end
 	
-	local function jumpTo(Current)
+	local function _(Current)
 		-- upvalues: setDock (copy), UseResult1 (copy)
 		setDock(Current.corner, Current.edge)
 		UseResult1(Current.center)
 	end
 	
-	local function animateTo(RestResult) --[[ Line: 142 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function(p2)
 		-- upvalues: moveTo (copy)
-		moveTo(RestResult, true)
+		moveTo(p2, true)
 	end
 	
-	local function isMounted(): boolean
+	local _ = function(): boolean
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy)
 		return UseRefResult.current ~= nil and UseRefResult1.current ~= nil
 	end
 	
 	local function placeFor(Center)
-		-- upvalues: UseRefResult (copy), UseRefResult5 (copy), UseRefResult1 (copy), UseRefResult2 (copy), EdgeModule (upval), screenInsetOn (upval)
+		-- upvalues: UseRefResult (copy), UseRefResult5 (copy), UseRefResult1 (copy), UseRefResult2 (copy), EdgeModule (upval)
 		local Current = UseRefResult.current
 		
 		return {
@@ -135,15 +134,18 @@ return function(p1)
 			boundsSize = Current.AbsoluteSize,
 			windowSize = UseRefResult1.current.AbsoluteSize,
 			dock = UseRefResult2.current,
-			screenInset = function(p2)
-				-- upvalues: Current (copy), EdgeModule (upval), screenInsetOn (upval)
-				return screenInsetOn(Current, p2)
+			screenInset = function(Left)
+				-- upvalues: Current (copy), EdgeModule (upval)
+				local Parent = Current.Parent
+				local XDelta = Current.AbsolutePosition.X - Parent.AbsolutePosition.X
+				
+				return if Left == EdgeModule.Left then XDelta else Parent.AbsoluteSize.X - Current.AbsoluteSize.X - XDelta
 			end
 		}
 	end
 	
 	local UseResult11 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), GeometryModule (upval), UseRefResult5 (copy), p1 (copy), _UDim2 (upval), Idle (copy), UseBindingResult (copy), placeFor (copy), SnapModule (upval), Behavior (copy), StashOptions (copy), StashModule (upval), UseRefResult6 (copy), moveTo (copy), setDock (copy), UseResult1 (copy), UseStateResult2 (copy), animateTo (copy)
+		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), GeometryModule (upval), UseRefResult5 (copy), p1 (copy), _UDim2 (upval), Idle (copy), UseBindingResult (copy), placeFor (copy), SnapModule (upval), Behavior (copy), StashOptions (copy), StashModule (upval), UseRefResult6 (copy), moveTo (copy), setDock (copy), UseResult1 (copy), UseStateResult2 (copy)
 		if UseRefResult.current == nil or UseRefResult1.current == nil then return end
 		local AbsoluteSize = UseRefResult.current.AbsoluteSize
 		local AbsoluteSize1 = UseRefResult1.current.AbsoluteSize
@@ -153,9 +155,7 @@ return function(p1)
 		
 		if NoCurrent then
 			UseRefResult5.current = GeometryModule.resolveCenter(p1.initialCenter or _UDim2, AbsoluteSize)
-		elseif Idle.current ~= "Idle" then
-			return
-		end
+		elseif Idle.current ~= "Idle" then return end
 		local PlaceForResult = placeFor(if NoCurrent then UseRefResult5.current else UseBindingResult:getValue())
 		local RestResult = SnapModule[Behavior].rest(PlaceForResult)
 		
@@ -163,7 +163,7 @@ return function(p1)
 			RestResult = StashModule.rest(RestResult, PlaceForResult, StashOptions)
 		end
 		if UseRefResult6.current then
-			animateTo(RestResult)
+			moveTo(RestResult, true)
 		else
 			setDock(RestResult.corner, RestResult.edge)
 			UseResult1(RestResult.center)
@@ -183,6 +183,8 @@ return function(p1)
 		if Idle.current ~= "Idle" then
 			Idle.current = "Idle"
 			UseRefResult9.current()
+			
+			return
 		end
 	end, { p1.draggable, p1.dragInputTarget })
 	local UseResult2 = ReactModule.useCallback(function(_, p2)
@@ -213,7 +215,7 @@ return function(p1)
 		initialized = UseStateResult,
 		onDragContinue = UseResult2,
 		onDragEnd = ReactModule.useCallback(function(_, p2)
-			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), Idle (copy), UseResult2 (copy), SnapModule (upval), Behavior (copy), UseRefResult2 (copy), placeFor (copy), UseRefResult4 (copy), moveTo (copy), p1 (copy), StashOptions (copy), StashModule (upval), setDock (copy), UseResult1 (copy), animateTo (copy)
+			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), Idle (copy), UseResult2 (copy), SnapModule (upval), Behavior (copy), UseRefResult2 (copy), placeFor (copy), UseRefResult4 (copy), moveTo (copy), p1 (copy), StashOptions (copy), StashModule (upval), setDock (copy), UseResult1 (copy)
 			if UseRefResult.current == nil or UseRefResult1.current == nil then
 				Idle.current = "Idle"
 				
@@ -225,11 +227,12 @@ return function(p1)
 			
 			if UseResultResult == nil then
 				local HasEdge = UseRefResult2.current.edge ~= nil
-				animateTo(SnapModuleEntry.rest((placeFor(UseRefResult4.current))))
+				moveTo(SnapModuleEntry.rest((placeFor(UseRefResult4.current))), true)
 				
 				if not HasEdge and p1.onActivated ~= nil then
 					p1.onActivated()
 				end
+				return
 			else
 				local PlaceForResult = placeFor(UseResultResult)
 				local ReleaseResult = SnapModuleEntry.release(PlaceForResult)
@@ -240,8 +243,10 @@ return function(p1)
 				if ReleaseResult.edge == nil and not SnapModuleEntry.animateRelease then
 					setDock(ReleaseResult.corner, ReleaseResult.edge)
 					UseResult1(ReleaseResult.center)
+					
+					return
 				else
-					animateTo(ReleaseResult)
+					moveTo(ReleaseResult, true)
 				end
 			end
 		end, { Behavior, UseResult2, p1.onActivated, StashOptions }),

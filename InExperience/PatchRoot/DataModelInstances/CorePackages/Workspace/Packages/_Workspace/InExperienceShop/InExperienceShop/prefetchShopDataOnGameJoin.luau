@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local SignalsModule = require(InExperienceShop.Parent.Signals)
 local ConstantsModule = require(InExperienceShop.Constants)
 local _ = require(InExperienceShop.Types)
@@ -20,28 +17,28 @@ local PrefetchOnJoinFiredFallbackPathCounterModule = require(InExperienceShop.Ev
 local PrefetchOnJoinFiredPrimaryPathCounterModule = require(InExperienceShop.Events.PrefetchOnJoinFiredPrimaryPathCounter)
 local PrefetchOnJoinRetriedCounterModule = require(InExperienceShop.Events.PrefetchOnJoinRetriedCounter)
 
-local function hasNonSyntheticCategory(List): boolean
+local function _(List): boolean
 	-- upvalues: ConstantsModule (copy)
-	for _, Value in List do
-		if Value.id ~= ConstantsModule.HOME_CATEGORY_ID then
+	for _, value in List do
+		if value.id ~= ConstantsModule.HOME_CATEGORY_ID then
 			return true
 		end
 	end
 	return false
 end
 
-local function awaitPrefetchOutcome(p1)
+local _ = function(p1)
 	-- upvalues: GetInExperienceShopStoreModule (copy), SignalsModule (copy)
 	local InExperienceShopStoreModule = GetInExperienceShopStoreModule(false)
-	local Enabled = false
+	local v1 = false
 	local Effect = nil
 	Effect = SignalsModule.createEffect(function(p2)
-		-- upvalues: Enabled (ref), InExperienceShopStoreModule (copy), p1 (copy), Effect (ref)
-		if Enabled then return end
+		-- upvalues: v1 (ref), InExperienceShopStoreModule (copy), p1 (copy), Effect (ref)
+		if v1 then return end
 		if not InExperienceShopStoreModule.getLoading(p2) then
 			local Categories = InExperienceShopStoreModule.getCategories(p2)
 			local Error = InExperienceShopStoreModule.getError(p2)
-			Enabled = true
+			v1 = true
 			task.spawn(function()
 				-- upvalues: p1 (upval), Error (copy), Categories (copy)
 				p1(Error, Categories)
@@ -52,6 +49,8 @@ local function awaitPrefetchOutcome(p1)
 					Effect()
 				end
 			end)
+			
+			return
 		end
 	end)
 end
@@ -71,11 +70,13 @@ local function triggerPrefetch(p1, Callback)
 	local InExperienceShopStoreModule = GetInExperienceShopStoreModule(false)
 	local StartTimerResult = ShopDebugLoggerModule.startTimer()
 	
-	local function v28() --[[ Line: 84 | Recovered 1 call inlined by the compiler ]]
+	local function _()
 		-- upvalues: FFlagShopPrefetchProductInfoModule (upval), ShopDebugLoggerModule (upval), InExperienceShopStoreModule (copy)
 		if FFlagShopPrefetchProductInfoModule then
 			ShopDebugLoggerModule.log("prefetchShopDataOnGameJoin: starting fetchAllShopData")
 			InExperienceShopStoreModule.fetchAllShopData()
+			
+			return
 		else
 			ShopDebugLoggerModule.log("prefetchShopDataOnGameJoin: starting prefetchWidgetsOnly")
 			InExperienceShopStoreModule.prefetchWidgetsOnly()
@@ -84,37 +85,46 @@ local function triggerPrefetch(p1, Callback)
 	
 	if Callback then
 		local FIntShopPrefetchRetryBackoffMsModuleRatio = FIntShopPrefetchRetryBackoffMsModule / 1000
-		local FIntShopPrefetchMaxRetriesModule1 = FIntShopPrefetchMaxRetriesModule
+		local Count = FIntShopPrefetchMaxRetriesModule
 		
 		local function tryFetch()
-			-- upvalues: ShopDebugLoggerModule (upval), FIntShopPrefetchMaxRetriesModule (copy), FIntShopPrefetchMaxRetriesModule1 (ref), FFlagShopPrefetchProductInfoModule (upval), InExperienceShopStoreModule (copy), ConstantsModule (upval), FIntShopPrefetchRetryBackoffMsModuleRatio (copy), LogCounterModule (upval), PrefetchOnJoinRetriedCounterModule (upval), ScheduleRetryModule (upval), tryFetch (copy), StartTimerResult (copy), Callback (copy), GetInExperienceShopStoreModule (upval), SignalsModule (upval), v28 (copy)
+			-- upvalues: ShopDebugLoggerModule (upval), FIntShopPrefetchMaxRetriesModule (copy), Count (ref), FFlagShopPrefetchProductInfoModule (upval), InExperienceShopStoreModule (copy), ConstantsModule (upval), FIntShopPrefetchRetryBackoffMsModuleRatio (copy), LogCounterModule (upval), PrefetchOnJoinRetriedCounterModule (upval), ScheduleRetryModule (upval), tryFetch (copy), StartTimerResult (copy), Callback (copy), GetInExperienceShopStoreModule (upval), SignalsModule (upval)
 			ShopDebugLoggerModule.logLazy(function(): string
-				-- upvalues: FIntShopPrefetchMaxRetriesModule (upval), FIntShopPrefetchMaxRetriesModule1 (upval)
-				return "prefetchShopDataOnGameJoin: attempt=" .. FIntShopPrefetchMaxRetriesModule - FIntShopPrefetchMaxRetriesModule1 + 1 .. " of " .. FIntShopPrefetchMaxRetriesModule + 1
+				-- upvalues: FIntShopPrefetchMaxRetriesModule (upval), Count (upval)
+				return "prefetchShopDataOnGameJoin: attempt=" .. FIntShopPrefetchMaxRetriesModule - Count + 1 .. " of " .. FIntShopPrefetchMaxRetriesModule + 1
 			end)
-			v28()
+			
+			if FFlagShopPrefetchProductInfoModule then
+				ShopDebugLoggerModule.log("prefetchShopDataOnGameJoin: starting fetchAllShopData")
+				InExperienceShopStoreModule.fetchAllShopData()
+			else
+				ShopDebugLoggerModule.log("prefetchShopDataOnGameJoin: starting prefetchWidgetsOnly")
+				InExperienceShopStoreModule.prefetchWidgetsOnly()
+			end
 			local function v32(Error, Categories)
-				-- upvalues: ConstantsModule (upval), FIntShopPrefetchMaxRetriesModule1 (upval), ShopDebugLoggerModule (upval), FIntShopPrefetchRetryBackoffMsModuleRatio (upval), LogCounterModule (upval), PrefetchOnJoinRetriedCounterModule (upval), ScheduleRetryModule (upval), tryFetch (upval), StartTimerResult (upval), Callback (upval)
+				-- upvalues: ConstantsModule (upval), Count (upval), ShopDebugLoggerModule (upval), FIntShopPrefetchRetryBackoffMsModuleRatio (upval), LogCounterModule (upval), PrefetchOnJoinRetriedCounterModule (upval), ScheduleRetryModule (upval), tryFetch (upval), StartTimerResult (upval), Callback (upval)
 				local Flag = false
 				
 				if Error == nil then
 					Flag = false
 					
-					for _, Category in Categories do
-						if Category.id ~= ConstantsModule.HOME_CATEGORY_ID then
+					for _, category in Categories do
+						if category.id ~= ConstantsModule.HOME_CATEGORY_ID then
 							Flag = true
 							break
 						end
 					end
 				end
-				if Error ~= nil and FIntShopPrefetchMaxRetriesModule1 > 0 then
-					FIntShopPrefetchMaxRetriesModule1 -= 1
+				if Error ~= nil and Count > 0 then
+					Count -= 1
 					ShopDebugLoggerModule.logLazy(function(): string
-						-- upvalues: FIntShopPrefetchMaxRetriesModule1 (upval), FIntShopPrefetchRetryBackoffMsModuleRatio (upval)
-						return "prefetchShopDataOnGameJoin: error, retrying attemptsRemaining=" .. FIntShopPrefetchMaxRetriesModule1 .. " backoffSeconds=" .. FIntShopPrefetchRetryBackoffMsModuleRatio
+						-- upvalues: Count (upval), FIntShopPrefetchRetryBackoffMsModuleRatio (upval)
+						return "prefetchShopDataOnGameJoin: error, retrying attemptsRemaining=" .. Count .. " backoffSeconds=" .. FIntShopPrefetchRetryBackoffMsModuleRatio
 					end)
 					LogCounterModule(PrefetchOnJoinRetriedCounterModule)
 					ScheduleRetryModule(FIntShopPrefetchRetryBackoffMsModuleRatio, tryFetch)
+					
+					return
 				else
 					ShopDebugLoggerModule.logElapsedLazy(function(): string
 						-- upvalues: Flag (copy)
@@ -125,15 +135,15 @@ local function triggerPrefetch(p1, Callback)
 			end
 			
 			local InExperienceShopStoreModule1 = GetInExperienceShopStoreModule(false)
-			local Enabled = false
+			local v1 = false
 			local Callback1 = nil
 			Callback1 = SignalsModule.createEffect(function(p2)
-				-- upvalues: Enabled (ref), InExperienceShopStoreModule1 (copy), v32 (copy), Callback1 (ref)
-				if Enabled then return end
+				-- upvalues: v1 (ref), InExperienceShopStoreModule1 (copy), v32 (copy), Callback1 (ref)
+				if v1 then return end
 				if not InExperienceShopStoreModule1.getLoading(p2) then
 					local Categories = InExperienceShopStoreModule1.getCategories(p2)
 					local Error = InExperienceShopStoreModule1.getError(p2)
-					Enabled = true
+					v1 = true
 					task.spawn(function()
 						-- upvalues: v32 (upval), Error (copy), Categories (copy)
 						v32(Error, Categories)
@@ -144,6 +154,8 @@ local function triggerPrefetch(p1, Callback)
 							Callback1()
 						end
 					end)
+					
+					return
 				end
 			end)
 		end
@@ -155,6 +167,8 @@ local function triggerPrefetch(p1, Callback)
 	if FFlagShopPrefetchProductInfoModule then
 		ShopDebugLoggerModule.log("prefetchShopDataOnGameJoin: starting fetchAllShopData")
 		InExperienceShopStoreModule.fetchAllShopData()
+		
+		return
 	else
 		ShopDebugLoggerModule.log("prefetchShopDataOnGameJoin: starting prefetchWidgetsOnly")
 		InExperienceShopStoreModule.prefetchWidgetsOnly()
@@ -174,6 +188,8 @@ return function(p2)
 			
 			if FIntShopPrefetchDelayMsModule <= 0 then
 				triggerPrefetch(p3, p2)
+				
+				return
 			else
 				SchedulePrefetchDelayModule(FIntShopPrefetchDelayMsModule / 1000, function()
 					-- upvalues: triggerPrefetch (upval), p3 (copy), p2 (upval)
@@ -181,5 +197,7 @@ return function(p2)
 				end)
 			end
 		end)
+		
+		return
 	end
 end

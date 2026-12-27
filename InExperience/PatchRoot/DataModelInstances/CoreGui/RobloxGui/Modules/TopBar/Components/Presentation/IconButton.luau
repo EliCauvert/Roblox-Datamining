@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local _ = game:GetService("GuiService")
 local SignalsModule = require(CorePackages.Packages.Signals)
@@ -102,17 +99,13 @@ end
 
 function IconButton.render(p1)
 	-- upvalues: EnabledResult (copy), WithCursorFunction (copy), WithSelectionCursorProviderFunction (copy)
-	if EnabledResult then
-		return WithCursorFunction(function(p2)
-			-- upvalues: p1 (copy)
-			return p1:renderWithCursor(p2)
-		end)
-	else
-		return WithSelectionCursorProviderFunction(function(p2)
-			-- upvalues: p1 (copy)
-			return p1:renderWithCursor(p2)
-		end)
-	end
+	return if EnabledResult then WithCursorFunction(function(p2)
+		-- upvalues: p1 (copy)
+		return p1:renderWithCursor(p2)
+	end) else WithSelectionCursorProviderFunction(function(p2)
+		-- upvalues: p1 (copy)
+		return p1:renderWithCursor(p2)
+	end)
 end
 
 function IconButton.renderWithCursor(p1, p2)
@@ -122,13 +115,8 @@ function IconButton.renderWithCursor(p1, p2)
 	
 	return WithStyleFunction(function(Style)
 		-- upvalues: p1 (copy), ControlState (upval), RoactModule (upval), Interactable (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), IsNewTiltIconEnabledModule (upval), ScaledTopBarButtonHeight (copy), p2 (copy), SkinToneCircle (upval), EnabledResult (upval), FFlagEnableConsoleExpControls (upval), BackgroundColor3 (copy), ImageSetLabel (upval), GetFFlagFlashingDotUseAsyncInitModule (upval), FlashingDotV2Module (upval), FlashingDotModule (upval), ComponentAssetsCircle17 (upval)
-		local Properties = { Transparency = 1, Color = Color3.new(1, 1, 1) }
+		local BackgroundOnPress = if p1.state.controlState == ControlState.Pressed then Style.Theme.BackgroundOnPress elseif p1.state.controlState == ControlState.Hover then Style.Theme.BackgroundOnHover else { Transparency = 1, Color = Color3.new(1, 1, 1) }
 		
-		if p1.state.controlState == ControlState.Pressed then
-			Properties = Style.Theme.BackgroundOnPress
-		elseif p1.state.controlState == ControlState.Hover then
-			Properties = Style.Theme.BackgroundOnHover
-		end
 		return RoactModule.createElement(Interactable, {
 			onStateChanged = p1.controlStateUpdated,
 			ZIndex = 1,
@@ -175,8 +163,8 @@ function IconButton.renderWithCursor(p1, p2)
 			FlashingDot = if p1.props.enableFlashingDot then RoactModule.createElement(if GetFFlagFlashingDotUseAsyncInitModule() then FlashingDotV2Module else FlashingDotModule) else nil,
 			StateOverlayRound = IsNewTiltIconEnabledModule() and RoactModule.createElement("Frame", {
 				ZIndex = 2,
-				BackgroundTransparency = Properties.Transparency,
-				BackgroundColor3 = Properties.Color,
+				BackgroundTransparency = BackgroundOnPress.Transparency,
+				BackgroundColor3 = BackgroundOnPress.Color,
 				Size = UDim2.fromScale(1, 1)
 			}, {
 				UICorner = IsNewTiltIconEnabledModule() and RoactModule.createElement("UICorner", { CornerRadius = UDim.new(1, 0) }) or nil
@@ -187,8 +175,8 @@ function IconButton.renderWithCursor(p1, p2)
 				Image = ComponentAssetsCircle17,
 				ScaleType = Enum.ScaleType.Slice,
 				SliceCenter = Rect.new(8, 8, 8, 8),
-				ImageColor3 = Properties.Color,
-				ImageTransparency = Properties.Transparency,
+				ImageColor3 = BackgroundOnPress.Color,
+				ImageTransparency = BackgroundOnPress.Transparency,
 				Size = UDim2.fromScale(1, 1)
 			}) or nil
 		})

@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local CharactersModule = require(script:FindFirstAncestor("CommonMark").text.Characters)
+﻿local CharactersModule = require(script:FindFirstAncestor("CommonMark").text.Characters)
 local ByteFunction = string.byte
 local SubFunction = string.sub
-local Module = {}
-Module.__index = Module
+local LineReaderModule = {}
+LineReaderModule.__index = LineReaderModule
 
-function Module.new(_input)
-	-- upvalues: Module (copy)
+function LineReaderModule.new(_input)
+	-- upvalues: LineReaderModule (copy)
 	return (setmetatable({
 		_position = 0,
 		_lineTerminator = nil,
 		_input = _input,
 		_limit = #_input
-	}, Module))
+	}, LineReaderModule))
 end
 
 local Callback = nil
 
-function Module:readLine()
+function LineReaderModule:readLine()
 	-- upvalues: Callback (ref), CharactersModule (copy), SubFunction (copy), ByteFunction (copy)
 	local Input = self._input
 	
@@ -52,13 +49,15 @@ function Module:readLine()
 	end
 end
 
-function Module:getLineTerminator()
+function LineReaderModule:getLineTerminator()
 	return self._lineTerminator
 end
 
-function Module:close()
+function LineReaderModule:close()
 	if self._input ~= nil then
 		self._input = nil
+		
+		return
 	end
 end
 
@@ -68,4 +67,4 @@ Callback = function(p1, p2, _lineTerminator)
 	return p2
 end
 
-return Module
+return LineReaderModule

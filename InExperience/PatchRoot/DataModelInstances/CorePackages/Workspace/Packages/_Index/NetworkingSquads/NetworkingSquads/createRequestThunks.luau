@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local _ = require(script.Parent.networkingSquadTypes)
+﻿local _ = require(script.Parent.networkingSquadTypes)
 local NetworkRequests = script.Parent.networkRequests
 local CreateCreateOrJoinSquadModule = require(NetworkRequests.createCreateOrJoinSquad)
 local CreateGetSquadActiveModule = require(NetworkRequests.createGetSquadActive)

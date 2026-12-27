@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
+﻿local NavigationRodux = script:FindFirstAncestor("NavigationRodux")
 local Parent = NavigationRodux.Parent
 local CryoModule = require(Parent.Cryo)
 local TutilsModule = require(Parent.tutils)
@@ -78,8 +75,7 @@ return function(p5)
 			if FFlagAppIaHomeSubTab and Route.routes and Route.routeName == ConstantsModule.HomeContainerName then
 				Route = Route.routes[Route.index]
 			end
-			local LegacyPageFromRoactNavigationRoute = GetLegacyPageFromRoactNavigationRouteFunction(Route)
-			table.insert(JoinResults, CryoModule.List.join(JoinResults[i - 1] or {}, { LegacyPageFromRoactNavigationRoute }))
+			table.insert(JoinResults, CryoModule.List.join(JoinResults[i - 1] or {}, { (GetLegacyPageFromRoactNavigationRouteFunction(Route)) }))
 		end
 		return JoinResults
 	end, if FFlagSignalsNavP3Final then legacyHistoryEqual else nil)
@@ -91,54 +87,52 @@ return function(p5)
 		-- upvalues: FFlagSignalsNavProjected (upval), p5 (copy), GetCurrentNavigationStateFunction (upval), GetCurrentRouteStateFunction (upval)
 		return if FFlagSignalsNavProjected then GetCurrentNavigationStateFunction((p5.getState(p7))) else GetCurrentRouteStateFunction((p5.getNavigation(p7)))
 	end, if FFlagSignalsNavP3Final then routeStateEqual else nil)
-	local Computed3 = SignalsModule.createComputed(function(p7)
-		-- upvalues: Computed (copy)
-		local ComputedResult = Computed(p7)
-		
-		return ComputedResult[#ComputedResult]
-	end, if FFlagSignalsNavP3Final then legacyRouteEqual else nil)
-	local Computed4 = SignalsModule.createComputed(function(p7)
-		-- upvalues: Computed (copy)
-		local ComputedResult = Computed(p7)
-		local ComputedResultEntry = ComputedResult[#ComputedResult]
-		
-		return ComputedResultEntry[#ComputedResultEntry]
-	end, if FFlagSignalsNavP3Final then legacyPageEqual else nil)
-	local Computed5 = if FFlagSignalsNavP2NavigationPrimitives then SignalsModule.createComputed(function(p7)
+	local Computed3 = if FFlagSignalsNavP2NavigationPrimitives then SignalsModule.createComputed(function(p7)
 		-- upvalues: Computed (copy)
 		local ComputedResult = Computed(p7)
 		local ComputedResultEntry = ComputedResult[#ComputedResult]
 		
 		return ComputedResultEntry[#ComputedResultEntry].name
 	end) else nil
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
 	return {
 		getHistory = Computed,
 		getCurrentRoute = Computed2,
-		getCurrentLegacyRoute = Computed3,
-		getCurrentPage = Computed4,
-		getCurrentPageName = Computed5,
+		getCurrentLegacyRoute = SignalsModule.createComputed(function(p7)
+			-- upvalues: Computed (copy)
+			local ComputedResult = Computed(p7)
+			
+			return ComputedResult[#ComputedResult]
+		end, if FFlagSignalsNavP3Final then legacyRouteEqual else nil),
+		getCurrentPage = SignalsModule.createComputed(function(p7)
+			-- upvalues: Computed (copy)
+			local ComputedResult = Computed(p7)
+			local ComputedResultEntry = ComputedResult[#ComputedResult]
+			
+			return ComputedResultEntry[#ComputedResultEntry]
+		end, if FFlagSignalsNavP3Final then legacyPageEqual else nil),
+		getCurrentPageName = Computed3,
 		getIsCurrentPageSignal = function(Key)
-			-- upvalues: T (copy), SignalsModule (upval), Computed5 (copy)
-			local Entry = T[Key]
+			-- upvalues: t (copy), SignalsModule (upval), Computed3 (copy)
+			local Entry = t[Key]
 			
 			if Entry then
 				return Entry
 			else
 				local Computed = SignalsModule.createComputed(function(p7): boolean
-					-- upvalues: Computed5 (upval), Key (copy)
-					return Computed5(p7) == Key
+					-- upvalues: Computed3 (upval), Key (copy)
+					return Computed3(p7) == Key
 				end)
-				T[Key] = Computed
+				t[Key] = Computed
 				
 				return Computed
 			end
 		end,
 		getRouteContainsPageSignal = function(Key)
-			-- upvalues: T1 (copy), SignalsModule (upval), Computed1 (copy)
-			local Entry = T1[Key]
+			-- upvalues: t1 (copy), SignalsModule (upval), Computed1 (copy)
+			local Entry = t1[Key]
 			
 			if Entry then
 				return Entry
@@ -148,15 +142,15 @@ return function(p5)
 					local ComputedResult = Computed1(p7)
 					
 					if ComputedResult then
-						for _, Value in ComputedResult do
-							if Value.name == Key then
+						for _, value in ComputedResult do
+							if value.name == Key then
 								return true
 							end
 						end
 					end
 					return false
 				end)
-				T1[Key] = Computed
+				t1[Key] = Computed
 				
 				return Computed
 			end

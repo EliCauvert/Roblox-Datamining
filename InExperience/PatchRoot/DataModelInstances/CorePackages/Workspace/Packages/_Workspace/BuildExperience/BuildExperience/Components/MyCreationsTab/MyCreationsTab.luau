@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = game:GetService("AppLifecycleObserverService")
 local Players = game:GetService("Players")
@@ -12,15 +9,13 @@ local FFlagBuildExperienceEventContextTelemetryModule = require(BuildExperience.
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
 local FFlagBuildExperienceStepListModule = require(BuildExperience.Flags.FFlagBuildExperienceStepList)
 local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
 local LuaSocialLibrariesDepsModule = require(Parent.LuaSocialLibrariesDeps)
 local ReactModule = require(Parent.React)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
-local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local _ = require(Parent.DataHydration.UniverseConfiguration)
 local _ = require(Parent.DataHydration.UniverseSearch)
-local FFlagBuildExperienceStepListModule1 = CreatorAgentChatModule.FFlagBuildExperienceGameListLiveHeader and FFlagBuildExperienceStepListModule
+local FFlagBuildExperienceStepListModule1 = require(Parent.DataHydration.CreatorAgentChat).FFlagBuildExperienceGameListLiveHeader and FFlagBuildExperienceStepListModule
 local Button = FoundationModule.Button
 local List = FoundationModule.List
 local View = FoundationModule.View
@@ -127,18 +122,6 @@ return function(Frame: Frame)
 		Frame.autoOpenNewGame
 	})
 	local None = if FFlagBuildExperienceMyCreationsLongPressMenuModule and Frame.onOpenConfigurationPage ~= nil then ListItemInputType.None else nil
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseMyCreationsResultsModuleResult (copy), ReactModule (upval), ExperienceResultsLoadingSkeletonModule (upval)
-		if UseMyCreationsResultsModuleResult.isLoadingMore then
-			return ReactModule.createElement(ExperienceResultsLoadingSkeletonModule, {
-				LayoutOrder = 1,
-				index = 1,
-				testIdPrefix = "MyCreationsTab"
-			})
-		else
-			return nil
-		end
-	end, { UseMyCreationsResultsModuleResult.isLoadingMore })
 	local UseMemoResult = if FFlagBuildExperienceMyCreationsCreateGameButtonModule then nil else ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), List (upval), IconName (upval), NewGame (copy), BuildWithAI (copy), MyCreationsTabNewGameRow (upval), UseResult (copy), None (copy)
 		return {
@@ -153,64 +136,20 @@ return function(Frame: Frame)
 			})
 		}
 	end, { BuildWithAI, UseResult, NewGame, None })
-	local Element = ReactModule.createElement(View, {
-		tag = "composition-content-body col size-full-0 auto-y",
-		testId = "MyCreationsTab.ContentBody"
-	}, if FFlagBuildUpdatedSearchUXForGAModule or not UseShowEmptyStateResult then if HasDisplayedResult and not HasPendingSummary and #DisplayedItems == 0 then {
-		EmptyContent = ReactModule.createElement(View, { tag = "col size-full" }, {
-			CreateList = if FFlagBuildExperienceMyCreationsCreateGameButtonModule or FFlagBuildUpdatedSearchUXForGAModule and UseIsSearchActiveResult then nil else ReactModule.createElement(List.Root, {
-				LayoutOrder = 1,
-				hasDivider = false,
-				isContained = { isContained = false, hasMargin = false },
-				size = InputSize.Large
-			}, {
-				CreateRow = ReactModule.createElement(List.Item, {
-					LayoutOrder = 1,
-					leading = IconName.PlusLarge,
-					title = NewGame,
-					description = BuildWithAI,
-					testId = MyCreationsTabNewGameRow,
-					onActivated = UseResult,
-					input = None
-				})
-			}),
-			EmptyState = ReactModule.createElement(View, {
-				LayoutOrder = 2,
-				tag = "col align-x-center align-y-center fill size-full-0 padding-large",
-				testId = "MyCreationsTab.Empty"
-			}, {
-				Content = ReactModule.createElement(BuildEmptyStateModule, {
-					message = if FFlagBuildUpdatedSearchUXForGAModule and UseMyCreationsResultsModuleResult.query ~= "" then UseLocalizationResult.noSearchResults elseif FFlagBuildWithGroupsModule then NoGames else nil
-				})
-			})
-		})
-	} else {
-		ExperienceList = ReactModule.createElement(ExperienceResultsListModule, {
-			firstResultLayoutOrder = 2,
-			testIdPrefix = "MyCreationsTab",
-			items = Items,
-			hasDisplayedItems = #DisplayedItems > 0,
-			hasDisplayedResult = HasDisplayedResult,
-			hasPendingSummary = HasPendingSummary,
-			listStatus = ListStatus,
-			failedLoadMore = FailedLoadMore,
-			retryLoadMore = RetryLoadMore,
-			loadError = LoadError,
-			onOpenChat = if FFlagBuildUpdatedSearchUXForGAModule and FFlagBuildExperienceEventContextTelemetryModule then UseResult1 else Frame.onOpenChat,
-			onRowOpened = UseMyCreationsResultsModuleResult.acknowledgeGame,
-			onOpenConfigurationPage = Frame.onOpenConfigurationPage,
-			leadingItems = UseMemoResult
-		})
-	} else {
-		SearchEmptyState = ReactModule.createElement(SearchEmptyStateModule, { testId = "MyCreationsTab.SearchEmptyState" })
-	})
-	local Element1 = ReactModule.createElement(RefreshScrollingFrame, {
+	local Element = ReactModule.createElement(RefreshScrollingFrame, {
 		usesBuilderIcon = true,
 		refresh = Refresh,
 		ref = UseRefResult,
 		onCanvasPositionChangedCallback = LoadMoreIfNeeded,
 		onCanvasSizeChangedCallback = LoadMoreIfNeeded,
-		createFooter = UseResult2,
+		createFooter = ReactModule.useCallback(function()
+			-- upvalues: UseMyCreationsResultsModuleResult (copy), ReactModule (upval), ExperienceResultsLoadingSkeletonModule (upval)
+			return if UseMyCreationsResultsModuleResult.isLoadingMore then ReactModule.createElement(ExperienceResultsLoadingSkeletonModule, {
+				LayoutOrder = 1,
+				index = 1,
+				testIdPrefix = "MyCreationsTab"
+			}) else nil
+		end, { UseMyCreationsResultsModuleResult.isLoadingMore }),
 		scrollingElementProps = {
 			LayoutOrder = if FFlagBuildExperienceMyCreationsCreateGameButtonModule or FFlagBuildWithGroupsModule then 1 else Frame.LayoutOrder,
 			ZIndex = 1,
@@ -229,16 +168,68 @@ return function(Frame: Frame)
 				["composition-layout-detail"] = true,
 				["size-full-0 auto-y"] = true
 			}
-		}, { ContentBody = Element })
+		}, {
+			ContentBody = ReactModule.createElement(View, {
+				tag = "composition-content-body col size-full-0 auto-y",
+				testId = "MyCreationsTab.ContentBody"
+			}, if FFlagBuildUpdatedSearchUXForGAModule or not UseShowEmptyStateResult then if HasDisplayedResult and not HasPendingSummary and #DisplayedItems == 0 then {
+				EmptyContent = ReactModule.createElement(View, { tag = "col size-full" }, {
+					CreateList = if FFlagBuildExperienceMyCreationsCreateGameButtonModule or FFlagBuildUpdatedSearchUXForGAModule and UseIsSearchActiveResult then nil else ReactModule.createElement(List.Root, {
+						LayoutOrder = 1,
+						hasDivider = false,
+						isContained = { isContained = false, hasMargin = false },
+						size = InputSize.Large
+					}, {
+						CreateRow = ReactModule.createElement(List.Item, {
+							LayoutOrder = 1,
+							leading = IconName.PlusLarge,
+							title = NewGame,
+							description = BuildWithAI,
+							testId = MyCreationsTabNewGameRow,
+							onActivated = UseResult,
+							input = None
+						})
+					}),
+					EmptyState = ReactModule.createElement(View, {
+						LayoutOrder = 2,
+						tag = "col align-x-center align-y-center fill size-full-0 padding-large",
+						testId = "MyCreationsTab.Empty"
+					}, {
+						Content = ReactModule.createElement(BuildEmptyStateModule, {
+							message = if FFlagBuildUpdatedSearchUXForGAModule and UseMyCreationsResultsModuleResult.query ~= "" then UseLocalizationResult.noSearchResults elseif FFlagBuildWithGroupsModule then NoGames else nil
+						})
+					})
+				})
+			} else {
+				ExperienceList = ReactModule.createElement(ExperienceResultsListModule, {
+					firstResultLayoutOrder = 2,
+					testIdPrefix = "MyCreationsTab",
+					items = Items,
+					hasDisplayedItems = #DisplayedItems > 0,
+					hasDisplayedResult = HasDisplayedResult,
+					hasPendingSummary = HasPendingSummary,
+					listStatus = ListStatus,
+					failedLoadMore = FailedLoadMore,
+					retryLoadMore = RetryLoadMore,
+					loadError = LoadError,
+					onOpenChat = if FFlagBuildUpdatedSearchUXForGAModule and FFlagBuildExperienceEventContextTelemetryModule then UseResult1 else Frame.onOpenChat,
+					onRowOpened = UseMyCreationsResultsModuleResult.acknowledgeGame,
+					onOpenConfigurationPage = Frame.onOpenConfigurationPage,
+					leadingItems = UseMemoResult
+				})
+			} else {
+				SearchEmptyState = ReactModule.createElement(SearchEmptyStateModule, { testId = "MyCreationsTab.SearchEmptyState" })
+			})
+		})
 	})
-	local Element2 = if FFlagBuildWithGroupsModule then ReactModule.createElement(MyCreationsFilterContainerModule, {
+	local Element1 = if FFlagBuildWithGroupsModule then ReactModule.createElement(MyCreationsFilterContainerModule, {
 		LayoutOrder = 0,
 		filterStore = FilterStore,
 		creatorGroupsStore = Frame.creatorGroupsStore
 	}) else nil
 	
 	if FFlagBuildExperienceMyCreationsCreateGameButtonModule then
-		local Element21 = ReactModule.createElement(View, {
+		local Element2 = ReactModule.createElement(View, {
 			tag = "composition-content-body col size-full-0 auto-y padding-y-medium"
 		}, {
 			CreateGameButton = ReactModule.createElement(Button, {
@@ -255,8 +246,8 @@ return function(Frame: Frame)
 			tag = "col fill size-full",
 			LayoutOrder = Frame.LayoutOrder
 		}, {
-			Filter = if FFlagBuildUpdatedSearchUXForGAModule or not UseIsSearchActiveResult then Element2 else nil,
-			Results = Element1,
+			Filter = if FFlagBuildUpdatedSearchUXForGAModule or not UseIsSearchActiveResult then Element1 else nil,
+			Results = Element,
 			CreateGameFooter = if UseIsSearchActiveResult then nil else ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				testId = "MyCreationsTab.CreateGameLayout",
@@ -264,17 +255,15 @@ return function(Frame: Frame)
 					["composition-layout-detail"] = true,
 					["size-full-0 auto-y"] = true
 				}
-			}, { CreateGameBody = Element21 })
+			}, { CreateGameBody = Element2 })
 		})
-	elseif Element2 == nil then
-		return Element1
 	else
-		return ReactModule.createElement(View, {
+		return if Element1 == nil then Element else ReactModule.createElement(View, {
 			tag = "col fill size-full",
 			LayoutOrder = Frame.LayoutOrder
 		}, {
-			Filter = if FFlagBuildUpdatedSearchUXForGAModule or not UseIsSearchActiveResult then Element2 else nil,
-			Results = Element1
+			Filter = if FFlagBuildUpdatedSearchUXForGAModule or not UseIsSearchActiveResult then Element1 else nil,
+			Results = Element
 		})
 	end
 end

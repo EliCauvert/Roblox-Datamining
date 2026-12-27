@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local ReactModule = require(Parent.React)
 local NavigationModule = require(Parent.Navigation)
 local AppNavBarModule = require(Parent.AppNavBar)
-local AppTabBarRoduxModule = require(Parent.AppTabBarRodux)
 local UseStoreFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useStore
-local SetTabBarVisibleFunction = AppTabBarRoduxModule.Actions.SetTabBarVisible
+local SetTabBarVisibleFunction = require(Parent.AppTabBarRodux).Actions.SetTabBarVisible
 
 return function(p1, RouteName)
 	-- upvalues: UseStoreFunction (copy), NavigationModule (copy), AppNavBarModule (copy), ReactModule (copy), SetTabBarVisibleFunction (copy)

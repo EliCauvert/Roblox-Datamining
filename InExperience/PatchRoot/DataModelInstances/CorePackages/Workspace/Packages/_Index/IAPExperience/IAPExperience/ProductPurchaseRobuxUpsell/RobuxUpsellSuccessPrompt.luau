@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local RoactFitComponentsModule = require(Parent1.RoactFitComponents)
@@ -68,37 +65,11 @@ function ExtendResult.renderAlert(p1, p2)
 		local Theme = p3.Theme
 		local _Font = p3.Font
 		local Text = p2.YouOwnText .. " " .. p2.BalanceNow:gsub("{robux}", utf8.char(57346) .. tostring(Props.balance))
-		local Data = if p1.props.equipActivated then {
-			buttons = {
-				{
-					props = {
-						onActivated = Props.doneActivated,
-						text = p2.BackToShopText,
-						inputIcon = Props.cancelControllerIcon
-					}
-				},
-				{
-					buttonType = ButtonType.PrimarySystem,
-					props = {
-						onActivated = Props.equipActivated,
-						text = p2.EquipText,
-						inputIcon = Props.confirmControllerIcon
-					}
-				}
-			}
-		} else {
-			buttons = {
-				{
-					buttonType = ButtonType.PrimarySystem,
-					props = {
-						onActivated = Props.doneActivated,
-						text = p2.BackToGameButtonText,
-						inputIcon = Props.confirmControllerIcon
-					}
-				}
-			}
-		}
-		local Element = if Props.itemIcon then RoactModule.createElement(ImageSetLabel, {
+		local Element = if Props.model then RoactModule.createElement(ModelViewportModule, {
+			model = Props.model,
+			Position = UDim2.fromOffset(5, 5),
+			Size = UDim2.fromOffset(85, 85)
+		}) elseif Props.itemIcon then RoactModule.createElement(ImageSetLabel, {
 			BackgroundTransparency = 1,
 			ImageTransparency = 0,
 			Position = UDim2.new(0, 5, 0, 5),
@@ -115,13 +86,6 @@ function ExtendResult.renderAlert(p1, p2)
 			ImageTransparency = Theme.UIDefault.Transparency
 		})
 		
-		if Props.model then
-			Element = RoactModule.createElement(ModelViewportModule, {
-				model = Props.model,
-				Position = UDim2.fromOffset(5, 5),
-				Size = UDim2.fromOffset(85, 85)
-			})
-		end
 		return RoactModule.createElement(InteractiveAlert, {
 			screenSize = Props.screenSize,
 			position = Props.position,
@@ -159,7 +123,36 @@ function ExtendResult.renderAlert(p1, p2)
 					})
 				})
 			end,
-			buttonStackInfo = Data
+			buttonStackInfo = if p1.props.equipActivated then {
+				buttons = {
+					{
+						props = {
+							onActivated = Props.doneActivated,
+							text = p2.BackToShopText,
+							inputIcon = Props.cancelControllerIcon
+						}
+					},
+					{
+						buttonType = ButtonType.PrimarySystem,
+						props = {
+							onActivated = Props.equipActivated,
+							text = p2.EquipText,
+							inputIcon = Props.confirmControllerIcon
+						}
+					}
+				}
+			} else {
+				buttons = {
+					{
+						buttonType = ButtonType.PrimarySystem,
+						props = {
+							onActivated = Props.doneActivated,
+							text = p2.BackToGameButtonText,
+							inputIcon = Props.confirmControllerIcon
+						}
+					}
+				}
+			}
 		})
 	end)
 end

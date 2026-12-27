@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Constants = require(script:FindFirstAncestor("AvatarExperienceCatalog").Parent.AvatarExperienceCommon).Constants
+﻿local Constants = require(script:FindFirstAncestor("AvatarExperienceCatalog").Parent.AvatarExperienceCommon).Constants
 
 return function(List)
 	-- upvalues: Constants (copy)
@@ -10,20 +7,20 @@ return function(List)
 	end)
 	local List1 = {}
 	
-	for _, Value in List do
-		if Value.itemId ~= Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then
-			if Value.itemType == Enum.AvatarItemType.Asset.Name then
+	for _, value in List do
+		if value.itemId ~= Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then
+			if value.itemType == Enum.AvatarItemType.Asset.Name then
 				table.insert(List1, {
-					assetId = Value.itemId,
-					assetTypeId = Value.itemSubType,
-					order = Value.order
+					assetId = value.itemId,
+					assetTypeId = value.itemSubType,
+					order = value.order
 				})
-			elseif Value.itemType == Enum.AvatarItemType.Bundle.Name then
-				for AssetId, Value1 in Value.bundleInfo do
+			elseif value.itemType == Enum.AvatarItemType.Bundle.Name then
+				for AssetId, value1 in value.bundleInfo do
 					table.insert(List1, {
 						assetId = AssetId,
-						assetTypeId = Value1.assetType,
-						headShape = if Value1 then Value1.headShape else nil
+						assetTypeId = value1.assetType,
+						headShape = if value1 then value1.headShape else nil
 					})
 				end
 			end

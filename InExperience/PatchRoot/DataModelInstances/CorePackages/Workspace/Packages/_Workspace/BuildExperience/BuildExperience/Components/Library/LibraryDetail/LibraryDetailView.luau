@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -69,68 +66,6 @@ return function(p1)
 	local HasAnswerForm: boolean = p1.isActive ~= false and (Copy ~= nil and Copy.answerForm ~= nil)
 	local LiveModel = p1.liveModel
 	local ModelName = if LiveModel == nil then p1.modelName or "" else LiveModel.displayName
-	local Element = if p1.status == "Ready" and LiveModel ~= nil then ReactModule.createElement(View, {
-		tag = "col size-full clip",
-		testId = "Library.Preview.ModelRegion"
-	}, {
-		Viewport = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "fill size-full-0 clip",
-			testId = "Library.Preview.ViewportRegion"
-		}, {
-			Model = ReactModule.createElement(ModelViewportModule, {
-				backgroundTransparency = 1,
-				cameraDistanceScale = 1.25,
-				testId = "Library.Preview.Model",
-				model = LiveModel.model,
-				size = UDim2.fromScale(1, 1),
-				isInteractive = p1.isActive ~= false,
-				unavailableText = p1.unavailableText
-			})
-		})
-	}) elseif p1.status == "Ready" and p1.image ~= nil then if p1.imageLoadFailed then ReactModule.createElement(Text, {
-		tag = "size-full-0 auto-y padding-large text-body-medium text-align-x-center content-default",
-		Text = p1.unavailableText
-	}) else ReactModule.createElement(Image, {
-		tag = "size-full",
-		testId = "Library.Preview.Image",
-		Image = p1.image,
-		onLoaded = p1.onImageLoaded,
-		ScaleType = Enum.ScaleType.Fit
-	}) elseif p1.status == "Ready" and p1.soundId ~= nil then ReactModule.createElement(ScrollView, {
-		tag = "size-full clip",
-		testId = "Library.Preview.Sound",
-		scroll = {
-			AutomaticCanvasSize = Enum.AutomaticSize.Y,
-			CanvasSize = UDim2.fromOffset(0, 0),
-			ScrollingDirection = Enum.ScrollingDirection.Y
-		},
-		onAbsoluteSizeChanged = UseResult
-	}, {
-		Content = ReactModule.createElement(View, {
-			tag = "col align-x-center align-y-center size-full auto-y padding-x-large padding-y-medium"
-		}, {
-			[p1.soundId] = ReactModule.createElement(LibraryAudioPlayerContainerModule, {
-				soundId = p1.soundId,
-				unavailableText = p1.unavailableText,
-				soundLabel = p1.soundLabel,
-				title = ModelName,
-				isActive = p1.isActive,
-				isCompact = UseStateResult
-			})
-		})
-	}) elseif p1.status == "Failed" then ReactModule.createElement(Text, {
-		tag = "size-full-0 auto-y padding-large text-body-medium text-align-x-center content-default",
-		Text = p1.unavailableText
-	}) else ReactModule.createElement(View, {
-		tag = "col align-x-center gap-large size-full-0 auto-y padding-y-xlarge",
-		testId = "Library.Preview.Skeleton"
-	}, {
-		Preview = ReactModule.createElement(Skeleton, {
-			Size = UDim2.fromOffset(320, 320),
-			radius = Radius.Medium
-		})
-	})
 	
 	return (ReactModule.createElement(View, {
 		tag = "col size-full",
@@ -141,7 +76,70 @@ return function(p1)
 			bottom = UDim.new(0, (math.max(p1.keyboardOverlap or 0, Bottom)))
 		}
 	}, {
-		Content = ReactModule.createElement(View, { LayoutOrder = 1, tag = "fill size-full-0" }, { Body = Element }),
+		Content = ReactModule.createElement(View, { LayoutOrder = 1, tag = "fill size-full-0" }, {
+			Body = if p1.status == "Ready" and LiveModel ~= nil then ReactModule.createElement(View, {
+				tag = "col size-full clip",
+				testId = "Library.Preview.ModelRegion"
+			}, {
+				Viewport = ReactModule.createElement(View, {
+					LayoutOrder = 1,
+					tag = "fill size-full-0 clip",
+					testId = "Library.Preview.ViewportRegion"
+				}, {
+					Model = ReactModule.createElement(ModelViewportModule, {
+						backgroundTransparency = 1,
+						cameraDistanceScale = 1.25,
+						testId = "Library.Preview.Model",
+						model = LiveModel.model,
+						size = UDim2.fromScale(1, 1),
+						isInteractive = p1.isActive ~= false,
+						unavailableText = p1.unavailableText
+					})
+				})
+			}) elseif p1.status == "Ready" and p1.image ~= nil then if p1.imageLoadFailed then ReactModule.createElement(Text, {
+				tag = "size-full-0 auto-y padding-large text-body-medium text-align-x-center content-default",
+				Text = p1.unavailableText
+			}) else ReactModule.createElement(Image, {
+				tag = "size-full",
+				testId = "Library.Preview.Image",
+				Image = p1.image,
+				onLoaded = p1.onImageLoaded,
+				ScaleType = Enum.ScaleType.Fit
+			}) elseif p1.status == "Ready" and p1.soundId ~= nil then ReactModule.createElement(ScrollView, {
+				tag = "size-full clip",
+				testId = "Library.Preview.Sound",
+				scroll = {
+					AutomaticCanvasSize = Enum.AutomaticSize.Y,
+					CanvasSize = UDim2.fromOffset(0, 0),
+					ScrollingDirection = Enum.ScrollingDirection.Y
+				},
+				onAbsoluteSizeChanged = UseResult
+			}, {
+				Content = ReactModule.createElement(View, {
+					tag = "col align-x-center align-y-center size-full auto-y padding-x-large padding-y-medium"
+				}, {
+					[p1.soundId] = ReactModule.createElement(LibraryAudioPlayerContainerModule, {
+						soundId = p1.soundId,
+						unavailableText = p1.unavailableText,
+						soundLabel = p1.soundLabel,
+						title = ModelName,
+						isActive = p1.isActive,
+						isCompact = UseStateResult
+					})
+				})
+			}) elseif p1.status == "Failed" then ReactModule.createElement(Text, {
+				tag = "size-full-0 auto-y padding-large text-body-medium text-align-x-center content-default",
+				Text = p1.unavailableText
+			}) else ReactModule.createElement(View, {
+				tag = "col align-x-center gap-large size-full-0 auto-y padding-y-xlarge",
+				testId = "Library.Preview.Skeleton"
+			}, {
+				Preview = ReactModule.createElement(Skeleton, {
+					Size = UDim2.fromOffset(320, 320),
+					radius = Radius.Medium
+				})
+			})
+		}),
 		Description = if p1.description == nil or p1.status ~= "Ready" then nil else ReactModule.createElement(View, {
 			LayoutOrder = 2,
 			tag = "col size-full-0 auto-y padding-x-xlarge padding-bottom-xlarge padding-top-medium"
@@ -156,9 +154,9 @@ return function(p1)
 			LayoutOrder = 3,
 			tag = "shrink size-full-0 padding-x-medium",
 			testId = "Library.Preview.AnswerFormScroll",
-			Size = UseBindingResult:map(function(A: number): UDim2
+			Size = UseBindingResult:map(function(p2: number): UDim2
 				-- upvalues: UseScaledValueResult (copy)
-				return UDim2.new(1, 0, 0, (math.min(A, UseScaledValueResult)))
+				return UDim2.new(1, 0, 0, (math.min(p2, UseScaledValueResult)))
 			end),
 			onAbsoluteCanvasSizeChanged = function(ScrollFrame)
 				-- upvalues: UseBindingResult2 (copy)

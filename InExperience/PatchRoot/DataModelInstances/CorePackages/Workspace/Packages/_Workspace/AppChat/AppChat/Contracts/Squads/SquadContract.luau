@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
@@ -22,7 +19,6 @@ local UseIsChatUserMessagesEnabledModule = require(AppChat.Hooks.useIsChatUserMe
 local UseChatSettingsRetrievalStatusModule = require(AppChat.Hooks.useChatSettingsRetrievalStatus)
 local FFlagReadAppChatFetchingVariable = require(Parent.SharedFlags).FFlagReadAppChatFetchingVariable
 local FFlagAppChatNavigateBackIfOSAUnacknowledged = require(Parent.SharedFlags).FFlagAppChatNavigateBackIfOSAUnacknowledged
-local FFlagEnableSquadRegroupExperimentation = require(Parent.SharedFlags).FFlagEnableSquadRegroupExperimentation
 local ShouldShowOSAForConversationModule = require(AppChat.Utils.shouldShowOSAForConversation)
 local GetOverlayStoreModule = require(AppChat.Stores.GetOverlayStore)
 local OverlayTypesModule = require(AppChat.Stores.GetOverlayStore.OverlayTypes)
@@ -36,16 +32,12 @@ return {
 	end,
 	inviteToParentChannel = function(Callback, p1, p2)
 		-- upvalues: ConversationModule (copy), AppChatNetworkingModule (copy), ExpandToGroupConversationModule (copy)
-		if p1.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION then
-			return Callback(AppChatNetworkingModule.rodux.AddUserToConversation.API(p1.id, p2)):andThen(function()
-				-- upvalues: p1 (copy)
-				return p1.id
-			end)
-		else
-			return Callback(ExpandToGroupConversationModule(p1.id, p2)):andThen(function(Result)
-				return Result.id
-			end)
-		end
+		return if p1.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION then Callback(AppChatNetworkingModule.rodux.AddUserToConversation.API(p1.id, p2)):andThen(function()
+			-- upvalues: p1 (copy)
+			return p1.id
+		end) else Callback(ExpandToGroupConversationModule(p1.id, p2)):andThen(function(Result)
+			return Result.id
+		end)
 	end,
 	navigateIntoSquadLobby = NavigateIntoSquadLobbyModule,
 	removeUserFromParentChannel = function(Callback, p1, p2)
@@ -54,7 +46,7 @@ return {
 	end,
 	createConversation = CreateConversationModule,
 	createFriendConversation = CreateFriendConversationModule,
-	createExperienceInvite = if FFlagEnableSquadRegroupExperimentation then function(p1, p2, p3)
+	createExperienceInvite = if require(Parent.SharedFlags).FFlagEnableSquadRegroupExperimentation then function(p1, p2, p3)
 		-- upvalues: CreateExperienceInviteFunction (copy)
 		return CreateExperienceInviteFunction(p1, p2, p3)
 	end else nil,

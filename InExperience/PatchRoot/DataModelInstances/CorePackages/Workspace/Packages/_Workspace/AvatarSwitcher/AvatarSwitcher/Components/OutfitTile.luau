@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
+﻿local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
 local Parent = AvatarSwitcher.Parent
 local SessionService = game:GetService("SessionService")
 local ReactModule = require(Parent.React)

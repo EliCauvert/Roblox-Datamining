@@ -1,15 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+﻿local ScrollAlignmentModule = require(script:FindFirstAncestor("ViewRecycler").Core.Enums.ScrollAlignment)
 
-local ScrollAlignmentModule = require(script:FindFirstAncestor("ViewRecycler").Core.Enums.ScrollAlignment)
-
-local function getInitialOffset(p1, Start, Callback)
+local function _(p1, Start, Callback)
 	-- upvalues: ScrollAlignmentModule (copy)
-	if Start == nil or Start == ScrollAlignmentModule.Start or p1 == 0 then
-		return nil
-	else
-		return Callback(p1, Start)
-	end
+	return if Start == nil or Start == ScrollAlignmentModule.Start or p1 == 0 then nil else Callback(p1, Start)
 end
 
 return function()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.8ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -49,11 +46,11 @@ local FFlagRobloxPlusSheetLayoutOptionsModule = require(RobloxSubscriptionPurcha
 local RobloxPlusSheetKindModule = require(RobloxSubscriptionPurchaseApp.Enums.RobloxPlusSheetKind)
 local TTSheetSlotsModule = require(script.Parent.TTSheetSlots)
 local GuiService = game:GetService("GuiService")
-local Set = {
+local config = {
 	[PromptStateModule.SubscriptionPurchaseInProgress] = true,
 	[PromptStateModule.SubscriptionStatusPolling] = true
 }
-local Config = {
+local config1 = {
 	showTitleIcon = true,
 	leadingBenefits = nil,
 	showRobuxTransferBenefit = nil,
@@ -61,7 +58,7 @@ local Config = {
 	compactLayout = false
 }
 
-local function getLayoutOptions(LayoutOptions)
+local function _(LayoutOptions)
 	return {
 		showTitleIcon = LayoutOptions.showTitleIcon ~= false,
 		leadingBenefits = LayoutOptions.leadingBenefits,
@@ -72,7 +69,7 @@ local function getLayoutOptions(LayoutOptions)
 end
 
 return function()
-	-- upvalues: RobloxSubscriptionStoreModule (copy), SignalsReactModule (copy), FFlagEnablePlusReferralLandingSheet (copy), UseReferrerNameModule (copy), UseLocalizationFunction (copy), FIntPlusReferralRewardRobux (copy), IsRobloxSubscriptionProductFreeTrialModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), GetFreeTrialOfferModule (copy), FFlagRobloxPlusSheetSubtitleModule (copy), FFlagRobloxPlusSheetLayoutOptionsModule (copy), Config (copy), GetPeriodTypeDisplayLabelModule (copy), ReactModule (copy), FFlagEnableSubscriptionPurchaseFlowEventIngestModule (copy), LogSubscriptionPurchaseFlowEventModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), PromptStateModule (copy), FinalizeRobloxSubscriptionUpsellFlowModule (copy), CompleteRobloxSubscriptionUpsellFlowModule (copy), PerformRobloxSubscriptionPurchaseModule (copy), Set (copy), GuiService (copy), FFlagTTOnboardingSheetModule (copy), TTSheetSlotsModule (copy), RobloxPlusSheetKindModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), FFlagSupportFreeTrialModule (copy), FFlagEnablePlusReferralLegalDisclosureModule (copy), Text (copy), PlusHeroContentModule (copy), PictogramsPlusRobux (copy), GetIconRichTextFunction (copy), IconName (copy), RobloxSubscriptionPriceRowModule (copy), RobloxSubscriptionFeatureListModule (copy), Sheet (copy), HandleBackButtonActionModule (copy)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), SignalsReactModule (copy), FFlagEnablePlusReferralLandingSheet (copy), UseReferrerNameModule (copy), UseLocalizationFunction (copy), FIntPlusReferralRewardRobux (copy), IsRobloxSubscriptionProductFreeTrialModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), GetFreeTrialOfferModule (copy), FFlagRobloxPlusSheetSubtitleModule (copy), FFlagRobloxPlusSheetLayoutOptionsModule (copy), config1 (copy), GetPeriodTypeDisplayLabelModule (copy), ReactModule (copy), FFlagEnableSubscriptionPurchaseFlowEventIngestModule (copy), LogSubscriptionPurchaseFlowEventModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), PromptStateModule (copy), FinalizeRobloxSubscriptionUpsellFlowModule (copy), CompleteRobloxSubscriptionUpsellFlowModule (copy), PerformRobloxSubscriptionPurchaseModule (copy), config (copy), GuiService (copy), FFlagTTOnboardingSheetModule (copy), TTSheetSlotsModule (copy), RobloxPlusSheetKindModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), FFlagSupportFreeTrialModule (copy), FFlagEnablePlusReferralLegalDisclosureModule (copy), Text (copy), PlusHeroContentModule (copy), PictogramsPlusRobux (copy), GetIconRichTextFunction (copy), IconName (copy), RobloxSubscriptionPriceRowModule (copy), RobloxSubscriptionFeatureListModule (copy), Sheet (copy), HandleBackButtonActionModule (copy)
 	local GetResult = RobloxSubscriptionStoreModule.get()
 	local OnCtaOverride = GetResult.getOnCtaOverride()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetResult.getPurchaseUIOptions)
@@ -97,16 +94,16 @@ return function()
 	local Description = if UseSignalStateResult.description then UseSignalStateResult.description elseif FFlagEnablePlusReferralLandingSheet and ReferralInvite then ReferralInvite else nil
 	local Subtitle = if FFlagRobloxPlusSheetSubtitleModule then UseSignalStateResult.subtitle else nil
 	local GetFreeTrialText = if IsRobloxSubscriptionProductFreeTrialModule1 then UseLocalizationResult.getFreeTrialText else UseLocalizationResult.buttonText
-	local Data = if FFlagRobloxPlusSheetLayoutOptionsModule then {
+	local Config = if FFlagRobloxPlusSheetLayoutOptionsModule then {
 		showTitleIcon = UseSignalStateResult.showTitleIcon ~= false,
 		leadingBenefits = UseSignalStateResult.leadingBenefits,
 		showRobuxTransferBenefit = UseSignalStateResult.showRobuxTransferBenefit,
 		showPriceOnCta = UseSignalStateResult.showPriceOnCta == true,
 		compactLayout = UseSignalStateResult.compactLayout == true
-	} else Config
-	local ShowTitleIcon = Data.showTitleIcon
-	local ShowPriceOnCta = Data.showPriceOnCta
-	local CompactLayout = Data.compactLayout
+	} else config1
+	local ShowTitleIcon = Config.showTitleIcon
+	local ShowPriceOnCta = Config.showPriceOnCta
+	local CompactLayout = Config.compactLayout
 	local LocalizedPriceDisplayString = if ShowPriceOnCta and UseSignalStateResult3 then UseSignalStateResult3.LocalizedPriceDisplayString else nil
 	local PeriodType = if ShowPriceOnCta and UseSignalStateResult3 then UseSignalStateResult3.PeriodType else nil
 	local HasLocalizedPriceDisplayString: boolean = ShowPriceOnCta and (not IsRobloxSubscriptionProductFreeTrialModule1 and LocalizedPriceDisplayString ~= nil)
@@ -157,12 +154,14 @@ return function()
 				-- upvalues: CompleteRobloxSubscriptionUpsellFlowModule (upval)
 				CompleteRobloxSubscriptionUpsellFlowModule()
 			end)
+			
+			return
 		else
 			PerformRobloxSubscriptionPurchaseModule()
 		end
 	end
 	
-	local IsEntry = Set[UseSignalStateResult1] == true
+	local IsEntry = config[UseSignalStateResult1] == true
 	local HasReferralInvite: boolean = FFlagEnablePlusReferralLandingSheet and ReferralInvite ~= nil
 	local IsNotViewportDisplaySizeMatch: boolean = if FFlagEnablePlusReferralLandingSheet then GuiService.ViewportDisplaySize ~= Enum.DisplaySize.Small else false
 	local TTSheetSlotsModuleResult = if FFlagTTOnboardingSheetModule then TTSheetSlotsModule({
@@ -199,7 +198,7 @@ return function()
 				billingPeriodType = if FreeTrialOfferModule and UseSignalStateResult3 then UseSignalStateResult3.PeriodType else nil
 			}) else nil
 		})
-		local Data1 = {
+		local config2 = {
 			Subtitle = if Subtitle then ReactModule.createElement(Text, {
 				LayoutOrder = 0,
 				tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
@@ -240,8 +239,8 @@ return function()
 				layoutOrder = if FFlagEnablePlusReferralLandingSheet then 5 else 2,
 				noPurchaseMethodRequired = NoPurchaseMethodRequired,
 				compact = HasReferralInvite and IsNotViewportDisplaySizeMatch,
-				leadingBenefits = Data.leadingBenefits,
-				showRobuxTransfer = Data.showRobuxTransferBenefit,
+				leadingBenefits = Config.leadingBenefits,
+				showRobuxTransfer = Config.showRobuxTransferBenefit,
 				dense = if CompactLayout then true else nil
 			}),
 			Actions = if CompactLayout then ReactModule.createElement(View, {
@@ -276,11 +275,11 @@ return function()
 							-- upvalues: Callback (ref)
 							Callback((math.ceil(Frame.AbsoluteSize.Y)))
 						end
-					}, Data1)
+					}, config2)
 				}) else ReactModule.createElement(View, {
 					tag = if HasReferralInvite and not IsNotViewportDisplaySizeMatch then "col gap-xsmall size-full-0 auto-y padding-bottom-large" elseif HasReferralInvite and IsNotViewportDisplaySizeMatch then "col gap-xsmall size-full-0" elseif Description == nil then if Subtitle == nil then "col" else "col gap-small size-full-0 auto-y" else "col size-full-0 auto-y",
 					Size = if HasReferralInvite and IsNotViewportDisplaySizeMatch then UDim2.new(1, 0, 0, 300) elseif HasReferralInvite or Description ~= nil then nil elseif Subtitle == nil then UDim2.new(1, 0, 0, 140) else nil
-				}, Data1)
+				}, config2)
 			}),
 			Actions = if CompactLayout then nil else ReactModule.createElement(Sheet.Actions, { LayoutOrder = 3 }, { ActionsContainer = Element })
 		}

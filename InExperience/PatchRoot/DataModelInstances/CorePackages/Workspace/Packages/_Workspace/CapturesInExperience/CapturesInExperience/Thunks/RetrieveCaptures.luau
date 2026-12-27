@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CaptureService = game:GetService("CaptureService")
 local CapturesRetrievedModule = require(Parent.Actions.CapturesRetrieved)
 local ConstantsModule = require(Parent.Constants)
@@ -11,22 +8,23 @@ local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags
 local FFlagCaptureServiceRetrieveCapturesSafeguardModule = require(Parent.Flags.FFlagCaptureServiceRetrieveCapturesSafeguard)
 local FFlagCapturesFetchUseSharedUtilityModule = require(Parent.Flags.FFlagCapturesFetchUseSharedUtility)
 
-local function getSelectedCapture(State) --[[ Line: 16 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: ConstantsModule (copy)
-	local SelectedCaptureIndex = State[ConstantsModule.RoduxKey].Carousel.SelectedCaptureIndex
+	local SelectedCaptureIndex = p1[ConstantsModule.RoduxKey].Carousel.SelectedCaptureIndex
 	
-	return if SelectedCaptureIndex == nil then nil else State[ConstantsModule.RoduxKey].Captures[SelectedCaptureIndex]
+	return if SelectedCaptureIndex == nil then nil else p1[ConstantsModule.RoduxKey].Captures[SelectedCaptureIndex]
 end
 
 return function()
-	-- upvalues: ConstantsModule (copy), FFlagCapturesFetchUseSharedUtilityModule (copy), FetchCapturesFromGalleryModule (copy), CapturesRetrievedModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureService (copy), FFlagCaptureServiceRetrieveCapturesSafeguardModule (copy), getSelectedCapture (copy)
+	-- upvalues: ConstantsModule (copy), FFlagCapturesFetchUseSharedUtilityModule (copy), FetchCapturesFromGalleryModule (copy), CapturesRetrievedModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureService (copy), FFlagCaptureServiceRetrieveCapturesSafeguardModule (copy)
 	return function(p1)
-		-- upvalues: ConstantsModule (upval), FFlagCapturesFetchUseSharedUtilityModule (upval), FetchCapturesFromGalleryModule (upval), CapturesRetrievedModule (upval), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (upval), CaptureService (upval), FFlagCaptureServiceRetrieveCapturesSafeguardModule (upval), getSelectedCapture (upval)
+		-- upvalues: ConstantsModule (upval), FFlagCapturesFetchUseSharedUtilityModule (upval), FetchCapturesFromGalleryModule (upval), CapturesRetrievedModule (upval), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (upval), CaptureService (upval), FFlagCaptureServiceRetrieveCapturesSafeguardModule (upval)
 		local State = p1:getState()
-		local SelectedCapture = getSelectedCapture(State)
+		local SelectedCaptureIndex = State[ConstantsModule.RoduxKey].Carousel.SelectedCaptureIndex
+		local Capture = if SelectedCaptureIndex == nil then nil else State[ConstantsModule.RoduxKey].Captures[SelectedCaptureIndex]
 		
 		if FFlagCapturesFetchUseSharedUtilityModule then
-			p1:dispatch(CapturesRetrievedModule(FetchCapturesFromGalleryModule(), SelectedCapture))
+			p1:dispatch(CapturesRetrievedModule(FetchCapturesFromGalleryModule(), Capture))
 			
 			return
 		end
@@ -44,12 +42,16 @@ return function()
 				
 				return
 			end
-			for _, Value in ipairs((Result:GetCurrentPage())) do
-				table.insert(List, Value)
+			for _, value in ipairs((Result:GetCurrentPage())) do
+				table.insert(List, value)
 			end
-			p1:dispatch(CapturesRetrievedModule(List, SelectedCapture))
+			p1:dispatch(CapturesRetrievedModule(List, Capture))
+			
+			return
 		elseif not FFlagCaptureServiceRetrieveCapturesSafeguardModule then
-			p1:dispatch(CapturesRetrievedModule(CaptureService:RetrieveCaptures(), SelectedCapture))
+			p1:dispatch(CapturesRetrievedModule(CaptureService:RetrieveCaptures(), Capture))
+			
+			return
 		else
 			local Success1, Result1 = pcall(function()
 				-- upvalues: CaptureService (upval)
@@ -57,7 +59,9 @@ return function()
 			end)
 			
 			if Success1 then
-				p1:dispatch(CapturesRetrievedModule(Result1, SelectedCapture))
+				p1:dispatch(CapturesRetrievedModule(Result1, Capture))
+				
+				return
 			else
 				warn("Failed to retrieve captures from gallery")
 			end

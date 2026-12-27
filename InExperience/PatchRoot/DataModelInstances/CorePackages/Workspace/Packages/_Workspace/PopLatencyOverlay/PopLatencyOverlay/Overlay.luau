@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(script.Parent.Parent.React)
 local CanToggleForProbeModule = require(script.Parent.canToggleForProbe)
 local FormatModule = require(script.Parent.format)
@@ -45,7 +42,7 @@ return function(p1)
 			-- upvalues: IsToggleChordModule (upval), UseRefResult (upval), UseResult (upval), CanToggleForProbeModule (upval), IsFailClosedOnProbeCheck (upval), UseStateResult2 (upval), AuthorizeToggleFunction (upval)
 			if not IsToggleChordModule(Input) then return end
 			if not CanToggleForProbeModule(UseRefResult.current or UseResult(), IsFailClosedOnProbeCheck) then return end
-			local function toggle() --[[ Line: 72 | Recovered 1 call inlined by the compiler ]]
+			local function _()
 				-- upvalues: CanToggleForProbeModule (upval), UseRefResult (upval), IsFailClosedOnProbeCheck (upval), UseStateResult2 (upval)
 				if CanToggleForProbeModule(UseRefResult.current, IsFailClosedOnProbeCheck) then
 					UseStateResult2(function(p2): boolean
@@ -66,7 +63,11 @@ return function(p1)
 				
 				return
 			end
-			toggle()
+			if CanToggleForProbeModule(UseRefResult.current, IsFailClosedOnProbeCheck) then
+				UseStateResult2(function(p2): boolean
+					return not p2
+				end)
+			end
 		end)
 		
 		return function()
@@ -118,55 +119,51 @@ return function(p1)
 		end
 	end, { UseStateResult })
 	
-	if UseStateResult then
-		return ReactModule.createElement("Frame", {
-			Name = "Container",
-			BackgroundTransparency = 0.05,
-			BorderSizePixel = 0,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0.5, 0, 0.5, 0),
-			Size = UDim2.new(0, 960, 0, 660),
+	return if UseStateResult then ReactModule.createElement("Frame", {
+		Name = "Container",
+		BackgroundTransparency = 0.05,
+		BorderSizePixel = 0,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, 0, 0.5, 0),
+		Size = UDim2.new(0, 960, 0, 660),
+		AutomaticSize = Enum.AutomaticSize.XY,
+		BackgroundColor3 = FormatModule.COLOR_BG
+	}, {
+		Padding = ReactModule.createElement("UIPadding", {
+			PaddingRight = UDim.new(0, 8),
+			PaddingBottom = UDim.new(0, 6)
+		}),
+		Stroke = ReactModule.createElement("UIStroke", { Thickness = 1, Color = FormatModule.COLOR_BORDER }),
+		Panel = ReactModule.createElement("TextLabel", {
+			Name = "Panel",
+			BackgroundTransparency = 1,
+			RichText = true,
+			AnchorPoint = Vector2.new(0, 0),
+			Position = UDim2.new(0, 8, 0, 6),
+			Size = UDim2.new(0, 944, 0, 648),
 			AutomaticSize = Enum.AutomaticSize.XY,
-			BackgroundColor3 = FormatModule.COLOR_BG
-		}, {
-			Padding = ReactModule.createElement("UIPadding", {
-				PaddingRight = UDim.new(0, 8),
-				PaddingBottom = UDim.new(0, 6)
-			}),
-			Stroke = ReactModule.createElement("UIStroke", { Thickness = 1, Color = FormatModule.COLOR_BORDER }),
-			Panel = ReactModule.createElement("TextLabel", {
-				Name = "Panel",
-				BackgroundTransparency = 1,
-				RichText = true,
-				AnchorPoint = Vector2.new(0, 0),
-				Position = UDim2.new(0, 8, 0, 6),
-				Size = UDim2.new(0, 944, 0, 648),
-				AutomaticSize = Enum.AutomaticSize.XY,
-				Font = Enum.Font.Code,
-				TextSize = FormatModule.TEXT_SIZE,
-				TextColor3 = FormatModule.COLOR_HEADER,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				TextYAlignment = Enum.TextYAlignment.Top,
-				Text = WaitingForFirstProbeRound
-			}),
-			Close = ReactModule.createElement("TextButton", {
-				Name = "Close",
-				AnchorPoint = Vector2.new(1, 0),
-				Position = UDim2.new(1, -2, 0, 4),
-				Size = UDim2.new(0, 22, 0, 22),
-				BackgroundTransparency = 1,
-				Font = Enum.Font.Code,
-				TextSize = 18,
-				TextColor3 = FormatModule.COLOR_CLOSE,
-				Text = "×",
-				AutoButtonColor = false,
-				[ReactModule.Event.Activated] = function()
-					-- upvalues: UseStateResult2 (copy)
-					UseStateResult2(false)
-				end
-			})
+			Font = Enum.Font.Code,
+			TextSize = FormatModule.TEXT_SIZE,
+			TextColor3 = FormatModule.COLOR_HEADER,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextYAlignment = Enum.TextYAlignment.Top,
+			Text = WaitingForFirstProbeRound
+		}),
+		Close = ReactModule.createElement("TextButton", {
+			Name = "Close",
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, -2, 0, 4),
+			Size = UDim2.new(0, 22, 0, 22),
+			BackgroundTransparency = 1,
+			Font = Enum.Font.Code,
+			TextSize = 18,
+			TextColor3 = FormatModule.COLOR_CLOSE,
+			Text = "×",
+			AutoButtonColor = false,
+			[ReactModule.Event.Activated] = function()
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(false)
+			end
 		})
-	else
-		return nil
-	end
+	}) else nil
 end

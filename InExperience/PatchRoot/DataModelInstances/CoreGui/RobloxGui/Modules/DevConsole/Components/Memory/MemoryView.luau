@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local FFlagDevConsoleKeyCollisionFixModule = require(script.Parent.Flags.FFlagDevConsoleKeyCollisionFix)
+﻿local FFlagDevConsoleKeyCollisionFixModule = require(script.Parent.Flags.FFlagDevConsoleKeyCollisionFix)
 local TweenService = game:GetService("TweenService")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local HeaderButtonModule = require(script.Parent.Parent.Parent.Components.HeaderButton)
@@ -58,6 +55,8 @@ function MemoryView.init(p1, p2)
 		if SortType == p2.targetMemoryData:getSortType() then
 			p2.targetMemoryData:setSortType(SortType)
 			p1:setState({ reverseSort = not p1.state.reverseSort })
+			
+			return
 		else
 			p2.targetMemoryData:setSortType(SortType)
 			p1:setState({ reverseSort = false })
@@ -120,10 +119,10 @@ function MemoryView.appendAdditionTabInformation(p1, Elements, AdditionalInfoRes
 	local CanvasPosition = p1.scrollingRef.current.CanvasPosition
 	local AbsoluteSize = p1.scrollingRef.current.AbsoluteSize
 	
-	for i, Value1 in ipairs(AdditionalInfoResult) do
-		local Name = Value1.name
-		local Value = Value1.value
-		local Text1: string = if FFlagDevConsoleKeyCollisionFixModule then if Value1.id then `{Text}_{Value1.id}` else `{Text}_{Name}_{i}` else Text .. Name
+	for i, value in ipairs(AdditionalInfoResult) do
+		local Name = value.name
+		local Value = value.value
+		local Text1: string = if FFlagDevConsoleKeyCollisionFixModule then if value.id then `{Text}_{value.id}` else `{Text}_{Name}_{i}` else Text .. Name
 		p2.layoutOrder += 1
 		
 		if CanvasPosition.Y <= p2.scrollingFrameHeight + EntryFrameHeight and p2.usedFrameSpace < AbsoluteSize.Y then
@@ -148,8 +147,8 @@ function MemoryView.appendAdditionTabInformation(p1, Elements, AdditionalInfoRes
 		end
 		p2.scrollingFrameHeight += EntryFrameHeight
 		
-		if Value1.moreInfo and type(Value1.moreInfo) == "table" then
-			p1:appendAdditionTabInformation(Elements, Value1.moreInfo, Text1, Depth + 1, p2)
+		if value.moreInfo and type(value.moreInfo) == "table" then
+			p1:appendAdditionTabInformation(Elements, value.moreInfo, Text1, Depth + 1, p2)
 		end
 	end
 end
@@ -158,14 +157,13 @@ function MemoryView.recursiveConstructEntries(p3, Elements, p4, Depth: number, p
 	-- upvalues: FFlagDevConsoleKeyCollisionFixModule (copy), EntryFrameHeight (copy), LineGraphHeight (copy), RoactModule (copy), MemoryViewEntryModule (copy), formatValueStr (copy), getX (copy), getY (copy)
 	assert(p3.scrollingRef.current, "ScrollingFrame not initialized yet")
 	local ExpandIndex = p3.state.expandIndex
-	local SearchTerm = p3.props.searchTerm or ""
 	local ReverseSort = p3.state.reverseSort
 	local CanvasPosition = p3.scrollingRef.current.CanvasPosition
 	local AbsoluteSize = p3.scrollingRef.current.AbsoluteSize
 	local Name: string = p4.name
 	local Text = if p6 then `{p6}/{Name}` else Name
 	
-	if string.find(Name:lower(), SearchTerm:lower()) then
+	if string.find(Name:lower(), (p3.props.searchTerm or ""):lower()) then
 		local Text1 = if FFlagDevConsoleKeyCollisionFixModule then Text else Name
 		local IsExpandIndexMatch = ExpandIndex == Text1
 		local NewEntryFrameHeight = IsExpandIndexMatch and EntryFrameHeight + LineGraphHeight or EntryFrameHeight
@@ -206,9 +204,10 @@ function MemoryView.recursiveConstructEntries(p3, Elements, p4, Depth: number, p
 			for i = 1, CountSortedChildren do
 				p3:recursiveConstructEntries(Elements, SortedChildren[CountSortedChildren - i + 1], Depth + 1, p5, Text)
 			end
+			return
 		else
-			for _, Value in ipairs(SortedChildren) do
-				p3:recursiveConstructEntries(Elements, Value, Depth + 1, p5, Text)
+			for _, value in ipairs(SortedChildren) do
+				p3:recursiveConstructEntries(Elements, value, Depth + 1, p5, Text)
 			end
 		end
 	end
@@ -216,11 +215,11 @@ end
 
 function MemoryView.render(p7)
 	-- upvalues: RoactModule (copy), ConstantsModule (copy), NoResultSearchStr (copy), HeaderFrameHeight (copy), HeaderButtonModule (copy), ChartHeaderNames (copy), ValueCellWidth (copy), ValuePadding (copy), CellPadding (copy), LineColor (copy), LineWidth (copy)
-	local T = {}
+	local t = {}
 	local LayoutOrder = p7.props.layoutOrder
 	local Size = p7.props.size
 	local SearchTerm = p7.props.searchTerm or ""
-	local Config = {
+	local config = {
 		scrollingFrameHeight = 0,
 		paddingHeight = -1,
 		usedFrameSpace = 0,
@@ -228,24 +227,24 @@ function MemoryView.render(p7)
 	}
 	
 	if p7.scrollingRef.current then
-		for _, Value in ipairs(p7.state.memoryData) do
-			p7:recursiveConstructEntries(T, Value, 0, Config)
+		for _, value in ipairs(p7.state.memoryData) do
+			p7:recursiveConstructEntries(t, value, 0, config)
 		end
-		T.UIListLayout = RoactModule.createElement("UIListLayout", {
+		t.UIListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			VerticalAlignment = Enum.VerticalAlignment.Top,
 			SortOrder = Enum.SortOrder.LayoutOrder
 		})
-		T.WindowingPadding = RoactModule.createElement("Frame", {
+		t.WindowingPadding = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 1,
-			Size = UDim2.new(1, 0, 0, Config.paddingHeight)
+			Size = UDim2.new(1, 0, 0, config.paddingHeight)
 		})
 	end
-	if Config.layoutOrder == 1 then
+	if config.layoutOrder == 1 then
 		if SearchTerm == "" then
-			T.noDataMessage = RoactModule.createElement("TextLabel", {
+			t.noDataMessage = RoactModule.createElement("TextLabel", {
 				Text = "Awaiting Memory Stats",
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 1, 0),
@@ -254,7 +253,7 @@ function MemoryView.render(p7)
 				LayoutOrder = LayoutOrder
 			})
 		else
-			T.noDataMessage = RoactModule.createElement("TextLabel", {
+			t.noDataMessage = RoactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 1, 0),
 				Position = UDim2.new(0, 0, 0, 0),
@@ -309,9 +308,9 @@ function MemoryView.render(p7)
 			BackgroundTransparency = 1,
 			VerticalScrollBarInset = 1,
 			ScrollBarThickness = 5,
-			CanvasSize = UDim2.new(1, 0, 0, Config.scrollingFrameHeight),
+			CanvasSize = UDim2.new(1, 0, 0, config.scrollingFrameHeight),
 			[RoactModule.Ref] = p7.scrollingRef
-		}, T)
+		}, t)
 	})
 end
 

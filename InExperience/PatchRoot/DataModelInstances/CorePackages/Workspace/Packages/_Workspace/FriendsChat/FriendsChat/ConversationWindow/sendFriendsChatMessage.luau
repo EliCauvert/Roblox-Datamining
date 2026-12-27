@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
@@ -119,6 +116,8 @@ return function(p1)
 					-- upvalues: IngestNewerMessagesModule (upval), ConversationId1 (upval), Messages (copy), ConversationMessageStoreModule (upval), Text1 (upval), Repeated (upval), ExpChatConversationListAdapterModule (upval), LocalPlayer (upval), ConversationMessageListStoreModule (upval)
 					if #IngestNewerMessagesModule(ConversationId1, Messages) == 0 then
 						ConversationMessageStoreModule.updateMessage(Text1, { status = "Failed", content = Repeated })
+						
+						return
 					else
 						ExpChatConversationListAdapterModule.updateConversationPreviewFromMessages(ConversationId1, Messages, {
 							hasUnreadMessages = false,
@@ -128,6 +127,8 @@ return function(p1)
 						ConversationMessageStoreModule.removeMessage(Text1)
 					end
 				end)
+				
+				return
 			else
 				ConversationMessageStoreModule.updateMessage(Text1, { status = "Failed", content = Repeated })
 			end

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
-local Config = { dampingRatio = 0.9, frequency = 6 }
+local config = { dampingRatio = 0.9, frequency = 6 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ReactOtterModule (copy), Config (copy)
+	-- upvalues: ReactModule (copy), ReactOtterModule (copy), config (copy)
 	local SectionGap = if p1.hasHeader and p1.hasExpandableBody then p1.sectionGap else 0
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
@@ -47,7 +44,7 @@ return function(p1)
 		end
 	end, {})))
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), IsLargestBelow (copy), ReducedMotion (copy), UseRefResult (copy), UseStateResult2_1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseStateResult3_1 (copy), Config (upval)
+		-- upvalues: UseStateResult2 (copy), IsLargestBelow (copy), ReducedMotion (copy), UseRefResult (copy), UseStateResult2_1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseStateResult3_1 (copy), config (upval)
 		UseStateResult2(true)
 		
 		if not IsLargestBelow then return end
@@ -55,10 +52,12 @@ return function(p1)
 			UseRefResult.current = false
 			UseStateResult2_1(true)
 			UseAnimatedBindingResult2((ReactOtterModule.instant(UseStateResult3_1)))
+			
+			return
 		else
 			UseRefResult.current = true
 			UseStateResult2_1(false)
-			UseAnimatedBindingResult2((ReactOtterModule.spring(UseStateResult3_1, Config)))
+			UseAnimatedBindingResult2((ReactOtterModule.spring(UseStateResult3_1, config)))
 		end
 	end, {
 		UseStateResult3_1,
@@ -71,6 +70,8 @@ return function(p1)
 		if not NoUseStateResult1 then
 			UseRefResult.current = false
 			UseAnimatedBindingResult2((ReactOtterModule.instant(UseStateResult5)))
+			
+			return
 		end
 	end, {
 		UseStateResult5,

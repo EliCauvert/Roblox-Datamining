@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local VoiceDebugSourceModule = require(script.Parent.VoiceDebugSource)
-local List = {
+local list = {
 	{
 		label = "In-experience",
 		source = VoiceDebugSourceModule.InExperience
@@ -16,8 +13,8 @@ local List = {
 }
 local _UDim = UDim.new(0, 8)
 
-local function resolveActivatedSource(Source, Source1) --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
-	return if Source == Source1 then nil else Source1
+local function _(p1, p2)
+	return if p1 == p2 then nil else p2
 end
 
 local function Segment(p1, IsSourceMatch, LayoutOrder, p2)
@@ -46,22 +43,22 @@ local function Segment(p1, IsSourceMatch, LayoutOrder, p2)
 end
 
 return function(p1)
-	-- upvalues: RoactModule (copy), List (copy), Segment (copy), resolveActivatedSource (copy)
-	local Data = {
+	-- upvalues: RoactModule (copy), list (copy), Segment (copy)
+	local config = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			SortOrder = Enum.SortOrder.LayoutOrder
 		})
 	}
 	
-	for i, Value in List do
-		Data[Value.source] = Segment(Value, p1.source == Value.source, i, function()
-			-- upvalues: p1 (copy), Value (copy), resolveActivatedSource (upval)
-			local Source = Value.source
-			local ResolveActivatedSourceResult = resolveActivatedSource(p1.source, Source)
+	for i, value in list do
+		config[value.source] = Segment(value, p1.source == value.source, i, function()
+			-- upvalues: p1 (copy), value (copy)
+			local Source = value.source
+			local Source1 = if p1.source == Source then nil else Source
 			
-			if ResolveActivatedSourceResult then
-				p1.onSourceChanged(ResolveActivatedSourceResult)
+			if Source1 then
+				p1.onSourceChanged(Source1)
 			end
 		end)
 	end
@@ -70,5 +67,5 @@ return function(p1)
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.new(0, 0, 0, 20),
 		LayoutOrder = p1.layoutOrder
-	}, Data)
+	}, config)
 end

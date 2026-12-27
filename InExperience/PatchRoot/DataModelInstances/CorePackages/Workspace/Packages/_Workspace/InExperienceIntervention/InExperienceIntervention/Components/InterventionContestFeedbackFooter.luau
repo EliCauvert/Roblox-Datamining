@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
+﻿local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
 local Parent = InExperienceIntervention.Parent
 local Constants = require(Parent.InterventionShared).Utils.Constants
 local ReactModule = require(Parent.React)
@@ -14,22 +11,21 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local ButtonSize = FoundationModule.Enums.ButtonSize
 local FillBehavior = FoundationModule.Enums.FillBehavior
 local View = FoundationModule.View
-local Images = UIBloxModule.App.ImageSet.Images
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local NotificationModalsManagerModule = require(Parent.NotificationModalsManager)
-local IconsActionsAccept = Images["icons/actions/accept"]
+local IconsActionsAccept = UIBloxModule.App.ImageSet.Images["icons/actions/accept"]
 local InExperienceInterventionAnalyticsModule = require(InExperienceIntervention.InExperienceInterventionAnalytics)
 local UseLayerCollectorFunction = UIBloxModule.Core.Layout.LayerCollector.useLayerCollector
 
 function getDynamicViewTagForTranslatedText(Text: string, Text1: string, p1): string
 	-- upvalues: Constants (copy)
-	local Str = "align-x-center align-y-center row"
+	local v1 = "align-x-center align-y-center row"
 	local NewLength = string.len(Text) + string.len(Text1)
 	
 	if Constants.MAX_CHARACTERS_IN_SHORT_LINE <= NewLength and p1 < Constants.SMALL_SCREEN_THRESHOLD or Constants.MAX_CHARACTERS_IN_LONG_LINE <= NewLength then
-		Str = "align-x-center align-y-center col flex-fill"
+		v1 = "align-x-center align-y-center col flex-fill"
 	end
-	return Str
+	return v1
 end
 
 function InterventionFeedbackFooter(p1)

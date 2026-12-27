@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CreateFunction = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local TweenService = game:GetService("TweenService")
 local Constants = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Constants
 local _TweenInfo = TweenInfo.new(1, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, false, 0)
-local Module = {}
-Module.__index = Module
-local Methods = {
+local ShimmerModule = {}
+ShimmerModule.__index = ShimmerModule
+local config = {
 	PrimaryButton = function(Parent)
 		-- upvalues: CreateFunction (copy), Constants (copy)
 		return CreateFunction("ImageLabel")({
@@ -46,24 +43,24 @@ local Methods = {
 	end
 }
 
-function Module.new(p1, p2)
-	-- upvalues: Methods (copy), Module (copy), TweenService (copy), _TweenInfo (copy)
-	if not p2 or not Methods[p2] then return end
-	local Meta = setmetatable({}, Module)
-	Meta._shimmer = Methods[p2](p1)
-	Meta._shimmerAnimation = TweenService:Create(Meta._shimmer.Shimmer, _TweenInfo, { Position = UDim2.new(1, 0, 0, 0) })
+function ShimmerModule.new(p1, p2)
+	-- upvalues: config (copy), ShimmerModule (copy), TweenService (copy), _TweenInfo (copy)
+	if not p2 or not config[p2] then return end
+	local self = setmetatable({}, ShimmerModule)
+	self._shimmer = config[p2](p1)
+	self._shimmerAnimation = TweenService:Create(self._shimmer.Shimmer, _TweenInfo, { Position = UDim2.new(1, 0, 0, 0) })
 	
-	return Meta
+	return self
 end
 
-function Module:play()
+function ShimmerModule:play()
 	self._shimmer.Visible = true
 	self._shimmerAnimation:Play()
 end
 
-function Module:stop()
+function ShimmerModule:stop()
 	self._shimmerAnimation:Cancel()
 	self._shimmer.Visible = false
 end
 
-return Module
+return ShimmerModule

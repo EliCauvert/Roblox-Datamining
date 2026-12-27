@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local ConstantsModule = require(script:FindFirstAncestor("AvatarExperienceCommon").Constants)
+﻿local ConstantsModule = require(script:FindFirstAncestor("AvatarExperienceCommon").Constants)
 
 return function(p1)
 	-- upvalues: ConstantsModule (copy)
@@ -12,8 +9,8 @@ return function(p1)
 	
 	for i, _ in ConstantsModule.ASSET_TYPE_ID_STRING_TO_MAKEUP_TYPE do
 		if p1[i] then
-			for _, Value in p1[i] do
-				table.insert(List, Value)
+			for _, value in p1[i] do
+				table.insert(List, value)
 			end
 		end
 	end

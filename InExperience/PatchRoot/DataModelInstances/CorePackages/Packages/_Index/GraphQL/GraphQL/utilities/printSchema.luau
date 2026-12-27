@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
+﻿local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
 local InspectFunction = require(script.Parent.Parent.jsutils.inspect).inspect
@@ -12,7 +9,7 @@ local IsIntrospectionTypeFunction = require(script.Parent.Parent.type.introspect
 local GraphQLString = require(script.Parent.Parent.type.scalars).GraphQLString
 local IsSpecifiedScalarTypeFunction = require(script.Parent.Parent.type.scalars).isSpecifiedScalarType
 local DirectivesModule = require(script.Parent.Parent.type.directives)
-local DefaultDeprecationReason = DirectivesModule.DEFAULT_DEPRECATION_REASON
+local DEFAULTDEPRECATIONREASON = DirectivesModule.DEFAULT_DEPRECATION_REASON
 local IsSpecifiedDirectiveFunction = DirectivesModule.isSpecifiedDirective
 local DefinitionModule = require(script.Parent.Parent.type.definition)
 local IsScalarTypeFunction = DefinitionModule.isScalarType
@@ -24,7 +21,6 @@ local IsInputObjectTypeFunction = DefinitionModule.isInputObjectType
 local _ = require(script.Parent.Parent.type.schema)
 local _ = require(script.Parent.Parent.language.ast)
 local AstFromValueFunction = require(script.Parent.astFromValue).astFromValue
-local Null = require(script.Parent.astFromValue).NULL
 local IsNillishModule = require(script.Parent.Parent.luaUtils.isNillish)
 local IsNillishFunction = IsNillishModule.isNillish
 local IsNotNillishFunction = IsNillishModule.isNotNillish
@@ -68,17 +64,13 @@ end
 
 Callback = function(p1, IsSpecifiedDirective, IsDefinedType): string
 	-- upvalues: Array (copy), Callback2 (ref), Callback3 (ref), Callback4 (ref), Boolean (copy)
-	local FilterResult = Array.filter(p1:getDirectives(), IsSpecifiedDirective)
-	local FilterResult1 = Array.filter(p1:getTypeMap():values(), IsDefinedType)
-	local ConcatResult = Array.concat({ Callback2(p1) }, Array.map(FilterResult, function(p2)
+	return Array.join(Array.filter(Array.concat({ Callback2(p1) }, Array.map(Array.filter(p1:getDirectives(), IsSpecifiedDirective), function(p2)
 		-- upvalues: Callback3 (upval)
 		return Callback3(p2)
-	end), Array.map(FilterResult1, function(p2)
+	end), Array.map(Array.filter(p1:getTypeMap():values(), IsDefinedType), function(p2)
 		-- upvalues: Callback4 (upval)
 		return Callback4(p2)
-	end))
-	
-	return Array.join(Array.filter(ConcatResult, function(p2)
+	end)), function(p2)
 		-- upvalues: Boolean (upval)
 		return Boolean.toJSBoolean(p2)
 	end), "\n\n") .. "\n"
@@ -172,29 +164,24 @@ end
 Callback10 = function(p1): string
 	-- upvalues: Array (copy), Callback6 (ref)
 	local Types = p1:getTypes()
-	local Text: string = if #Types > 0 then " = " .. Array.join(Types, " | ") else ""
 	
-	return Callback6(p1) .. "union " .. p1.name .. Text
+	return Callback6(p1) .. "union " .. p1.name .. (if #Types > 0 then " = " .. Array.join(Types, " | ") else "")
 end
 
 Callback11 = function(p1): string
 	-- upvalues: Array (copy), Callback6 (ref), Callback1 (ref), Callback15 (ref)
-	local MapResult = Array.map(p1:getValues(), function(p2, p3): string
+	return Callback6(p1) .. ("enum %s"):format(p1.name) .. Callback15((Array.map(p1:getValues(), function(p2, p3): string
 		-- upvalues: Callback6 (upval), Callback1 (upval)
 		return Callback6(p2, "  ", p3 == 1) .. "  " .. p2.name .. Callback1(p2.deprecationReason)
-	end)
-	
-	return Callback6(p1) .. ("enum %s"):format(p1.name) .. Callback15(MapResult)
+	end)))
 end
 
 Callback12 = function(p1): string
 	-- upvalues: Array (copy), Callback6 (ref), Callback16 (ref), Callback15 (ref)
-	local MapResult = Array.map(p1:getFields():values(), function(p2, p3): string
+	return Callback6(p1) .. ("input %s"):format(p1.name) .. Callback15((Array.map(p1:getFields():values(), function(p2, p3): string
 		-- upvalues: Callback6 (upval), Callback16 (upval)
 		return Callback6(p2, "  ", p3 == 1) .. "  " .. Callback16(p2)
-	end)
-	
-	return Callback6(p1) .. ("input %s"):format(p1.name) .. Callback15(MapResult)
+	end)))
 end
 
 Callback13 = function(p1)
@@ -240,13 +227,13 @@ Callback3 = function(p1): string
 end
 
 Callback1 = function(DeprecationReason): string
-	-- upvalues: IsNillishFunction (copy), AstFromValueFunction (copy), GraphQLString (copy), DefaultDeprecationReason (copy), PrintFunction (copy)
+	-- upvalues: IsNillishFunction (copy), AstFromValueFunction (copy), GraphQLString (copy), DEFAULTDEPRECATIONREASON (copy), PrintFunction (copy)
 	if IsNillishFunction(DeprecationReason) then
 		return ""
 	else
 		local AstFromValueResult = AstFromValueFunction(DeprecationReason, GraphQLString)
 		
-		return if AstFromValueResult and DeprecationReason ~= DefaultDeprecationReason then " @deprecated(reason: " .. PrintFunction(AstFromValueResult) .. ")" else " @deprecated"
+		return if AstFromValueResult and DeprecationReason ~= DEFAULTDEPRECATIONREASON then " @deprecated(reason: " .. PrintFunction(AstFromValueResult) .. ")" else " @deprecated"
 	end
 end
 
@@ -271,9 +258,8 @@ Callback6 = function(p1, p2, p3): string
 	if IsNillishFunction(Description) then
 		return ""
 	else
-		local PrintBlockStringResult: string = PrintBlockStringFunction(Description, "", string.len(Description) > 70)
 		local Text = if Boolean.toJSBoolean(v1) and not v2 then "\n" .. v1 else v1
-		local Replaced, _ = string.gsub(PrintBlockStringResult, "\n", "\n" .. v1)
+		local Replaced, _ = string.gsub(PrintBlockStringFunction(Description, "", string.len(Description) > 70), "\n", "\n" .. v1)
 		
 		return Text .. Replaced .. "\n"
 	end
@@ -283,5 +269,5 @@ return {
 	printSchema = printSchema,
 	printIntrospectionSchema = printIntrospectionSchema,
 	printType = Callback4,
-	NULL = Null
+	NULL = require(script.Parent.astFromValue).NULL
 }

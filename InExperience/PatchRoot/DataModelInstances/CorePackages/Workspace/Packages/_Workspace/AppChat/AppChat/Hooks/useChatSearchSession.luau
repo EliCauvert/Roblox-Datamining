@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
@@ -28,6 +25,8 @@ return function(p1, p2)
 				searchSessionId = CryoModule.None,
 				activeFilters = CryoModule.None
 			})
+			
+			return
 		end
 	end, { UseMergeStateResult })
 	
@@ -50,6 +49,8 @@ return function(p1, p2)
 		if Current ~= nil and UseRefResult1.current ~= Current then
 			UseRefResult1.current = Current
 			UseRefResult2.current(ChatLandingTelemetryEventsModule.SearchStarted, {})
+			
+			return
 		end
 	end, { p1, p2, UseMergeStateResult, UseResult })
 	ReactModule.useEffect(function()

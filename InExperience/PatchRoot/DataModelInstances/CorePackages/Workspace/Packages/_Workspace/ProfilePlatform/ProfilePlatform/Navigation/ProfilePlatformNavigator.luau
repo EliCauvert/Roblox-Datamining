@@ -1,17 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local EnumsModule = require(ProfilePlatform.Common.Enums)
-local SetAliasModule = require(Parent.SetAlias)
-local ProfileContextualMenuModule = require(ProfilePlatform.Components.ProfileContextualMenu)
 local EditProfileLandingModule = require(Parent.EditProfile.EditProfileLanding)
 local EditDisplayNameErrorModalModule = require(Parent.EditProfile.EditDisplayNameErrorModal)
 local UsernameInsufficientFundsModalModule = require(Parent.EditProfile.UsernameInsufficientFundsModal)
 local EnumsModule1 = require(Parent.EditProfile.Enums)
-local ProfilePlatformViewAdaptorModule = require(ProfilePlatform.Components.ProfilePlatformViewAdaptor)
-local SetAliasModal = SetAliasModule.SetAliasModal
+local SetAliasModal = require(Parent.SetAlias).SetAliasModal
 local EditProfileScreenViewAdapterModule = require(Parent.EditProfile.EditProfileScreenViewAdapter)
 local EditProfileToastScreenModule = require(Parent.EditProfile.EditProfileToastScreen)
 local EditProfileBackgroundContainerModule = require(ProfilePlatform.Components.EditProfileBackgroundContainer)
@@ -28,7 +22,6 @@ local FFlagProfilePlatformEnableMomentsModule = require(ProfilePlatform.Flags.FF
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local FFlagEditProfileBackgroundEnabled = require(Parent.SharedFlags).FFlagEditProfileBackgroundEnabled
-local FFlagEnableCommunityVerificationModalModule = require(ProfilePlatform.Flags.FFlagEnableCommunityVerificationModal)
 local FFlagEditProfileImageV2Enabled = require(Parent.SharedFlags).FFlagEditProfileImageV2Enabled
 local FFlagAXEnableProfileTab = require(Parent.SharedFlags).FFlagAXEnableProfileTab
 local FFlagAXHideBottomNavForEditProfileImage = require(Parent.SharedFlags).FFlagAXHideBottomNavForEditProfileImage
@@ -39,19 +32,19 @@ local NavigationOptions = {
 	overlayTransparency = 0.5,
 	absorbInput = true
 }
-local Flags = {
+local config = {
 	overlayEnabled = false,
 	absorbInput = true,
 	renderUnderlyingPage = true
 }
 
-local function makeFullBleedNavigationOptions(p1, p2)
-	-- upvalues: Flags (copy)
-	local p3 = p2 or Flags
+local function _(p1, p2)
+	-- upvalues: config (copy)
+	local P1 = p2 or config
 	
-	return function(p4)
-		-- upvalues: p3 (copy), p1 (copy)
-		return if p4.navigation.getParam("fullBleed") then p3 else p1
+	return function(p3)
+		-- upvalues: P1 (copy), p1 (copy)
+		return if p3.navigation.getParam("fullBleed") then P1 else p1
 	end
 end
 
@@ -62,14 +55,14 @@ end
 
 local List = {
 	{
-		[EnumsModule.Screens.ProfileMain] = ProfilePlatformViewAdaptorModule
+		[EnumsModule.Screens.ProfileMain] = require(ProfilePlatform.Components.ProfilePlatformViewAdaptor)
 	},
 	{
 		[EnumsModule.Screens.EditProfilePage] = {
 			screen = EditProfileLandingModule,
 			navigationOptions = if FFlagAXEnableProfileTab then function(p1)
-				-- upvalues: Flags (copy), NavigationOptions (copy)
-				return if p1.navigation.getParam("fullBleed") then Flags else NavigationOptions
+				-- upvalues: config (copy), NavigationOptions (copy)
+				return if p1.navigation.getParam("fullBleed") then config else NavigationOptions
 			end else NavigationOptions
 		}
 	},
@@ -93,7 +86,7 @@ local List = {
 	},
 	{
 		[EnumsModule.Screens.ContextualMenu] = {
-			screen = ProfileContextualMenuModule,
+			screen = require(ProfilePlatform.Components.ProfileContextualMenu),
 			navigationOptions = {
 				overlayEnabled = true,
 				overlayTransparency = 1,
@@ -103,7 +96,7 @@ local List = {
 	}
 }
 
-if FFlagEnableCommunityVerificationModalModule then
+if require(ProfilePlatform.Flags.FFlagEnableCommunityVerificationModal) then
 	table.insert(List, {
 		[EnumsModule.Screens.CommunityVerificationModal] = {
 			screen = if FFlagEnableGroupHeader then CommunityVerificationModalRouteModule else CommunityVerificationModalModule,
@@ -123,32 +116,31 @@ if FFlagEditProfileBackgroundEnabled then
 		}
 	})
 end
-local T = {}
+local t = {}
 local EditProfileSubScreen = EnumsModule1.Screens.EditProfileSubScreen
-local Data = { screen = EditProfileScreenViewAdapterModule }
-local NavigationOptions1 = nil
+local config1 = { screen = EditProfileScreenViewAdapterModule }
 
 if FFlagAXEnableProfileTab then
-	local Config = {
+	local config2 = {
 		overlayEnabled = true,
 		overlayTransparency = 0.5,
 		absorbInput = false
 	}
 	
-	NavigationOptions1 = function(p1)
-		-- upvalues: Flags (copy), Config (copy)
-		return if p1.navigation.getParam("fullBleed") then Flags else Config
+	local function NavigationOptions1(p1)
+		-- upvalues: config (copy), config2 (copy)
+		return if p1.navigation.getParam("fullBleed") then config else config2
 	end
 else
-	NavigationOptions1 = {
+	local NavigationOptions1: (any) -> any = {
 		overlayEnabled = true,
 		overlayTransparency = 0.5,
 		absorbInput = false
 	}
 end
-Data.navigationOptions = NavigationOptions1
-T[EditProfileSubScreen] = Data
-table.insert(List, T)
+config1.navigationOptions = NavigationOptions1
+t[EditProfileSubScreen] = config1
+table.insert(List, t)
 table.insert(List, {
 	[EnumsModule1.Screens.EditProfileToast] = {
 		screen = EditProfileToastScreenModule,
@@ -162,39 +154,38 @@ table.insert(List, {
 
 if FFlagEditProfileImageV2Enabled then
 	local TabBarVisible = (not FFlagAXHideBottomNavForEditProfileImage or not FFlagEnableBottomNavOnMarketplace) and nil
-	local Data1 = {
+	local config3 = {
 		overlayEnabled = true,
 		overlayTransparency = 1,
 		absorbInput = true,
 		tabBarVisible = TabBarVisible
 	}
-	local Data11 = {
+	local config4 = {
 		overlayEnabled = false,
 		absorbInput = true,
 		renderUnderlyingPage = true,
 		tabBarVisible = TabBarVisible
 	}
-	local T1 = {}
+	local t1 = {}
 	local EditProfileImageProfilePlatform = EnumsModule1.Screens.EditProfileImageProfilePlatform
-	local Data2 = {
+	local config5 = {
 		screen = LazyEditProfileImageContainer,
 		params = if FFlagAXSaveManagerOutsideAX then { runAvatarSaveManager = true } else nil
 	}
-	local NavigationOptions2 = nil
 	
 	if FFlagAXEnableProfileTab then
-		local Data1_1 = Data11 or Flags
+		local Config4 = config4 or config
 		
-		NavigationOptions2 = function(p1)
-			-- upvalues: Data1_1 (copy), Data1 (copy)
-			return if p1.navigation.getParam("fullBleed") then Data1_1 else Data1
+		local function NavigationOptions2(p1)
+			-- upvalues: Config4 (copy), config3 (copy)
+			return if p1.navigation.getParam("fullBleed") then Config4 else config3
 		end
 	else
-		NavigationOptions2 = Data1
+		local NavigationOptions2: (any) -> any = config3
 	end
-	Data2.navigationOptions = NavigationOptions2
-	T1[EditProfileImageProfilePlatform] = Data2
-	table.insert(List, T1)
+	config5.navigationOptions = NavigationOptions2
+	t1[EditProfileImageProfilePlatform] = config5
+	table.insert(List, t1)
 end
 if FFlagSocialEnableProfileInspectAndBuy then
 	table.insert(List, {

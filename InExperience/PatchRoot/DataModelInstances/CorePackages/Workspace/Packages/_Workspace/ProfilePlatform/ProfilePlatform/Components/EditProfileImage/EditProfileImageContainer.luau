@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
@@ -15,7 +11,6 @@ local CloseProfilePictureEditorFunction = AvatarExperienceProfilePictureEditorMo
 local ShowEditProfileImageToast = AvatarExperienceProfilePictureEditorModule.showEditProfileImageToast
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
-local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local FFlagEditProfileImageR15UpgradePrompt = require(Parent.SharedFlags).FFlagEditProfileImageR15UpgradePrompt
 local FFlagEditProfileFramesEnabled = require(Parent.SharedFlags).FFlagEditProfileFramesEnabled
 local FFlagEditProfileFramesImpression = require(Parent.EditProfile).Flags.FFlagEditProfileFramesImpression
@@ -24,8 +19,8 @@ local FFlagProfilePlatformExitStandaloneEditor = require(Parent.SharedFlags).FFl
 local FFlagSplitPaneProfileEditFillPane = require(Parent.SharedFlags).FFlagSplitPaneProfileEditFillPane
 local SplitPaneModule = if FFlagSplitPaneProfileEditFillPane then require(Parent.SplitPane) else nil
 local UseReportFramesImpressionModule = require(ProfilePlatform.Hooks.useReportFramesImpression)
-local View = FoundationModule.View
-local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
+local View = require(Parent.Foundation).View
+local UseScreenSizeFunction = require(Parent.RobloxAppHooks).useScreenSize
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
@@ -35,13 +30,13 @@ local GetLegacyNavigationStoreFunction = NavigationRoduxModule.GetLegacyNavigati
 local AppPage = RobloxAppEnumsModule.AppPage
 local AXEditProfileImageFillCardHeight = game:DefineFastFlag("AXEditProfileImageFillCardHeight", false)
 
-local function isAppItemDetailsPage(CurrentPageName): boolean --[[ Line: 44 | Recovered 2 calls inlined by the compiler ]]
+local function _(AvatarExperienceWrapper): boolean
 	-- upvalues: AppPage (copy)
-	return CurrentPageName == AppPage.AvatarExperienceWrapper or CurrentPageName == AppPage.AvatarExperienceWrapperTransparent
+	return AvatarExperienceWrapper == AppPage.AvatarExperienceWrapper or AvatarExperienceWrapper == AppPage.AvatarExperienceWrapperTransparent
 end
 
 return function(p1)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), FFlagSignalsNavP3hMisc (copy), ReactModule (copy), SignalsModule (copy), GetLegacyNavigationStoreFunction (copy), AppPage (copy), UseSignalStateFunction (copy), Selectors (copy), UseDispatchFunction (copy), FFlagSplitPaneProfileEditFillPane (copy), SplitPaneModule (copy), FFlagProfilePlatformExitStandaloneEditor (copy), CloseProfilePictureEditorFunction (copy), ShowEditProfileImageToast (copy), EnumsModule (copy), FFlagEditProfileImageR15UpgradePrompt (copy), FFlagEditProfileFramesImpression (copy), FFlagEditProfileFramesEnabled (copy), UseReportFramesImpressionModule (copy), Enums (copy), View (copy), AXEditProfileImageFillCardHeight (copy), EditProfileImage (copy), isAppItemDetailsPage (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), FFlagSignalsNavP3hMisc (copy), ReactModule (copy), SignalsModule (copy), GetLegacyNavigationStoreFunction (copy), AppPage (copy), UseSignalStateFunction (copy), Selectors (copy), UseDispatchFunction (copy), FFlagSplitPaneProfileEditFillPane (copy), SplitPaneModule (copy), FFlagProfilePlatformExitStandaloneEditor (copy), CloseProfilePictureEditorFunction (copy), ShowEditProfileImageToast (copy), EnumsModule (copy), FFlagEditProfileImageR15UpgradePrompt (copy), FFlagEditProfileFramesImpression (copy), FFlagEditProfileFramesEnabled (copy), UseReportFramesImpressionModule (copy), Enums (copy), View (copy), AXEditProfileImageFillCardHeight (copy), EditProfileImage (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local RenderRecommendedEmotePurchaseFooter = UseProfileWrapperContextModuleResult.renderRecommendedEmotePurchaseFooter
 	assert(RenderRecommendedEmotePurchaseFooter, "Edit Profile Image requires a host purchase-footer renderer")
@@ -53,17 +48,17 @@ return function(p1)
 	
 	if FFlagSignalsNavP3hMisc then
 		UseSignalStateResult = UseSignalStateFunction((ReactModule.useMemo(function()
-			-- upvalues: SignalsModule (upval), GetLegacyNavigationStoreFunction (upval), AppPage (upval), isAppItemDetailsPage (upval)
+			-- upvalues: SignalsModule (upval), GetLegacyNavigationStoreFunction (upval), AppPage (upval)
 			return SignalsModule.createComputed(function(p2): boolean
-				-- upvalues: GetLegacyNavigationStoreFunction (upval), AppPage (upval), isAppItemDetailsPage (upval)
+				-- upvalues: GetLegacyNavigationStoreFunction (upval), AppPage (upval)
 				local CurrentPageName = GetLegacyNavigationStoreFunction(false).getCurrentPageName(p2)
 				
-				return isAppItemDetailsPage(CurrentPageName)
+				return CurrentPageName == AppPage.AvatarExperienceWrapper or CurrentPageName == AppPage.AvatarExperienceWrapperTransparent
 			end)
 		end, {})))
 	else
 		local UseSelectorResult1 = UseSelectorFunction(Selectors.selectCurrentPageName)
-		UseSignalStateResult = isAppItemDetailsPage(UseSelectorResult1)
+		UseSignalStateResult = UseSelectorResult1 == AppPage.AvatarExperienceWrapper or UseSelectorResult1 == AppPage.AvatarExperienceWrapperTransparent
 	end
 	local UseDispatchResult = UseDispatchFunction()
 	local Largest = math.max(0, UseScreenSizeResult.X - UseSelectorResult.left - UseSelectorResult.right)
@@ -85,6 +80,8 @@ return function(p1)
 		-- upvalues: CloseProfileRoute (copy), CloseProfilePictureEditorFunction (upval), p1 (copy)
 		if CloseProfileRoute then
 			CloseProfileRoute()
+			
+			return
 		else
 			CloseProfilePictureEditorFunction(p1.navigation)
 		end
@@ -97,12 +94,14 @@ return function(p1)
 	local UseResult2 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseProfileWrapperContextModuleResult (copy), EnumsModule (upval)
 		local NavigateTo = UseProfileWrapperContextModuleResult.navigateTo
-		local Flags = { mountAnimation = true }
+		local config = { mountAnimation = true }
 		
 		if NavigateTo.itemOrBundleDetails then
-			NavigateTo.itemOrBundleDetails(p2, EnumsModule.ItemTypes.Asset, Flags)
+			NavigateTo.itemOrBundleDetails(p2, EnumsModule.ItemTypes.Asset, config)
+			
+			return
 		else
-			NavigateTo.itemDetails(p2, Flags)
+			NavigateTo.itemDetails(p2, config)
 		end
 	end, { UseProfileWrapperContextModuleResult.navigateTo })
 	local UseResult3 = ReactModule.useCallback(function(p2)
@@ -133,8 +132,6 @@ return function(p1)
 	if FFlagEditProfileFramesImpression and FFlagEditProfileFramesEnabled then
 		UseReportFramesImpressionModule()
 	end
-	local ModeParam = if p1.navigation.getParam then p1.navigation.getParam("mode", Enums.EditProfileImageMode.Default) else Enums.EditProfileImageMode.Default
-	
 	return ReactModule.createElement(View, {
 		tag = "bg-surface-0",
 		Size = if FFlagSplitPaneProfileEditFillPane and HasProfileSplitPaneEligibility then UDim2.fromScale(1, 1) elseif AXEditProfileImageFillCardHeight then UDim2.new(0, Largest, 1, 0) else UDim2.fromOffset(Largest, UseScreenSizeResult.Y),
@@ -142,7 +139,7 @@ return function(p1)
 	}, {
 		Content = ReactModule.createElement(View, { tag = "size-full-full" }, {
 			EditProfileImage = ReactModule.createElement(EditProfileImage, {
-				mode = ModeParam,
+				mode = if p1.navigation.getParam then p1.navigation.getParam("mode", Enums.EditProfileImageMode.Default) else Enums.EditProfileImageMode.Default,
 				onClose = UseResult,
 				onSaveSuccess = UseResult1,
 				onOpenEmoteDetails = UseResult2,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local PromiseModule = require(Parent.Promise)
 local Url = require(Parent.Http).Url
@@ -20,20 +17,20 @@ local Text = Url.APIS_URL .. "payments-gateway/v1/payment-sessions"
 
 return function(p1)
 	-- upvalues: SurfaceContextModule (copy), SurfaceNameModule (copy), FFlagRobloxPlusSheetLayoutOptionsModule (copy), HttpRequestModule (copy), Text (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), FFlagSubscriptionUpsellCounterWithErrorReasonModule (copy), LogRobloxSubscriptionUpsellTelemetryEventModule (copy), HttpService (copy), PromiseModule (copy)
-	local p2 = p1 or {
+	local P0 = p1 or {
 		context = SurfaceContextModule.Unspecified,
 		surfaceName = SurfaceNameModule.Unspecified,
 		metadata = {}
 	}
-	local Data = {
-		entryPoint = if FFlagRobloxPlusSheetLayoutOptionsModule and p2.surfaceName == SurfaceNameModule.InterstitialAd then SurfaceNameModule.Unspecified else p2.surfaceName
+	local config = {
+		entryPoint = if FFlagRobloxPlusSheetLayoutOptionsModule and P0.surfaceName == SurfaceNameModule.InterstitialAd then SurfaceNameModule.Unspecified else P0.surfaceName
 	}
-	local UniverseId = p2.metadata.universeId
+	local UniverseId = P0.metadata.universeId
 	
 	if UniverseId ~= nil then
-		Data.universeId = UniverseId
+		config.universeId = UniverseId
 	end
-	return HttpRequestModule.new():post(Text, Data):andThen(function(Result)
+	return HttpRequestModule.new():post(Text, config):andThen(function(Result)
 		local PaymentSession = Result.paymentSession
 		local Id = PaymentSession and PaymentSession.id
 		

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(CorePackages.Packages.React)
 local FoundationModule = require(CorePackages.Packages.Foundation)
@@ -13,7 +10,7 @@ local UniversalAppPolicyModule = require(CorePackages.Workspace.Packages.Univers
 local SduiInExperienceHostModule = require(script.Parent.SduiInExperienceHost)
 local NewResult = nil
 
-local function getLocalization() --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: NewResult (ref), Localization (copy), LocalizationService (copy)
 	if NewResult == nil then
 		NewResult = Localization.new(LocalizationService.RobloxLocaleId)
@@ -21,18 +18,18 @@ local function getLocalization() --[[ Line: 42 | Recovered 1 call inlined by the
 	return NewResult
 end
 
-local function getDefaultDevice() --[[ Line: 50 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: IsTenFootInterfaceFunction (copy), FoundationModule (copy)
 	return if IsTenFootInterfaceFunction() then FoundationModule.Enums.Device.Console else FoundationModule.Enums.Device.Desktop
 end
 
-local function wrapProvider(p1, p2, Child)
+local _ = function(p1, p2, Child)
 	-- upvalues: ReactModule (copy)
 	return ReactModule.createElement(p1, p2, { Child = Child })
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(Frame: Frame, Ref)
-	-- upvalues: ReactModule (copy), SduiFeatureEntryPoint (copy), UniversalAppPolicyModule (copy), SduiInExperienceHostModule (copy), LocalizationProvider (copy), NewResult (ref), Localization (copy), LocalizationService (copy), FoundationModule (copy), IsTenFootInterfaceFunction (copy), getLocalization (copy), getDefaultDevice (copy)
+	-- upvalues: ReactModule (copy), SduiFeatureEntryPoint (copy), UniversalAppPolicyModule (copy), SduiInExperienceHostModule (copy), LocalizationProvider (copy), NewResult (ref), Localization (copy), LocalizationService (copy), FoundationModule (copy), IsTenFootInterfaceFunction (copy)
 	local Element = ReactModule.createElement(SduiFeatureEntryPoint, {
 		configKey = Frame.configKey,
 		identifier = Frame.identifier,
@@ -60,14 +57,18 @@ return ReactModule.memo(ReactModule.forwardRef(function(Frame: Frame, Ref)
 	local Element1 = ReactModule.createElement(SduiInExperienceHostModule, { surfaceKey = Frame.surfaceKey }, { Child = Element })
 	
 	if not Frame.disableLocalizationProvider then
-		local T = {}
-		T.localization = getLocalization()
-		Element1 = ReactModule.createElement(LocalizationProvider, T, { Child = Element1 })
+		local t = {}
+		
+		if NewResult == nil then
+			NewResult = Localization.new(LocalizationService.RobloxLocaleId)
+		end
+		t.localization = NewResult
+		Element1 = ReactModule.createElement(LocalizationProvider, t, { Child = Element1 })
 	end
 	if not Frame.disableFoundationProvider then
 		Element1 = ReactModule.createElement(FoundationModule.FoundationProvider, {
 			colorMode = Frame.colorMode or FoundationModule.Enums.ColorMode.Dark,
-			device = Frame.device or getDefaultDevice()
+			device = Frame.device or (if IsTenFootInterfaceFunction() then FoundationModule.Enums.Device.Console else FoundationModule.Enums.Device.Desktop)
 		}, { Child = Element1 })
 	end
 	return Element1

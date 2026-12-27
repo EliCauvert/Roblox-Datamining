@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceTimedOptions").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Popover = FoundationModule.Popover
@@ -17,10 +14,6 @@ local UseWearTimePopoverFocusNavigationBindingsModule = require(script.Parent.us
 return function(p1)
 	-- upvalues: ReactModule (copy), UseWearTimePopoverFocusNavigationBindingsModule (copy), View (copy), Text (copy), FoundationModule (copy), Enums (copy), Popover (copy), PopoverAlign (copy), PopoverSide (copy), WearTimeListModule (copy)
 	local Tokens = p1.tokens
-	local UseWearTimePopoverFocusNavigationBindingsModuleResult = UseWearTimePopoverFocusNavigationBindingsModule(ReactModule.useCallback(function()
-		-- upvalues: p1 (copy)
-		p1.setIsOpen(false)
-	end, { p1.setIsOpen }), p1.isOpen, p1.anchorRef)
 	
 	return ReactModule.createElement(View, { tag = "auto-xy" }, {
 		TriggerButton = ReactModule.createElement("TextButton", {
@@ -84,7 +77,10 @@ return function(p1)
 				ContentWrapper = ReactModule.createElement(View, {
 					tag = "auto-y",
 					Size = UDim2.new(0, Tokens.Size.Size_2900 * 2, 0, 0),
-					ref = UseWearTimePopoverFocusNavigationBindingsModuleResult
+					ref = UseWearTimePopoverFocusNavigationBindingsModule(ReactModule.useCallback(function()
+						-- upvalues: p1 (copy)
+						p1.setIsOpen(false)
+					end, { p1.setIsOpen }), p1.isOpen, p1.anchorRef)
 				}, {
 					WearTimeList = ReactModule.createElement(WearTimeListModule, {
 						options = p1.updatedOptions,

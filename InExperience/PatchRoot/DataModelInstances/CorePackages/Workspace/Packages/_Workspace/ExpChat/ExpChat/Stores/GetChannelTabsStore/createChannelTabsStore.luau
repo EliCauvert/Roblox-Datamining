@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local SignalsModule = require(Parent.Signals)
 local TutilsModule = require(Parent.tutils)
@@ -30,8 +27,8 @@ local function reorderTabs(Tbl)
 	local Copy = table.clone(Tbl)
 	local List = {}
 	
-	for _, Value in pairs(Copy) do
-		table.insert(List, Value)
+	for _, value in pairs(Copy) do
+		table.insert(List, value)
 	end
 	table.sort(List, function(A, B): boolean
 		-- upvalues: Callback (upval)
@@ -41,18 +38,18 @@ local function reorderTabs(Tbl)
 		return if CallbackResult and CallbackResult1 then CallbackResult < CallbackResult1 elseif CallbackResult then true else not CallbackResult1 and A.tabIndex < B.tabIndex
 	end)
 	
-	for TabIndex, TextChatInfo in ipairs(List) do
-		Copy[TextChatInfo.name] = {
-			type = TextChatInfo.type,
-			name = TextChatInfo.name,
+	for TabIndex, value1 in ipairs(List) do
+		Copy[value1.name] = {
+			type = value1.type,
+			name = value1.name,
 			tabIndex = TabIndex,
-			HasUnreadMessages = TextChatInfo.HasUnreadMessages
+			HasUnreadMessages = value1.HasUnreadMessages
 		}
 	end
 	return Copy
 end
 
-local function insertTabAndReorder(Tbl, p1) --[[ Line: 124 | Recovered 2 calls inlined by the compiler ]]
+local function _(Tbl, p1)
 	-- upvalues: reorderTabs (copy)
 	local Copy = table.clone(Tbl)
 	Copy[p1.name] = p1
@@ -60,10 +57,10 @@ local function insertTabAndReorder(Tbl, p1) --[[ Line: 124 | Recovered 2 calls i
 	return (reorderTabs(Copy))
 end
 
-local function removeTabAndReorder(Tbl, AllChannelTab) --[[ Line: 134 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Tbl, p1)
 	-- upvalues: reorderTabs (copy)
 	local Copy = table.clone(Tbl)
-	Copy[AllChannelTab.name] = nil
+	Copy[p1.name] = nil
 	
 	return (reorderTabs(Copy))
 end
@@ -75,17 +72,17 @@ end
 
 local function pruneNonSpecialTabs(AllChannelTabs)
 	-- upvalues: Callback (ref), reorderTabs (copy)
-	local T = {}
+	local t = {}
 	
-	for i, AllChannelTab in AllChannelTabs do
+	for i, allChannelTab in AllChannelTabs do
 		if Callback(i) ~= nil then
-			T[i] = AllChannelTab
+			t[i] = allChannelTab
 		end
 	end
-	return (reorderTabs(T))
+	return (reorderTabs(t))
 end
 
-local function isDefaultTabOnlyMode(p1): boolean --[[ Line: 191 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(p1): boolean
 	-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy)
 	return if GetFFlagTextChatEnableUniverseChatTabsFunction() then not p1.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not p1.channelTabsConfigurationEnabled
 end
@@ -107,18 +104,18 @@ local function markTabUnread(Tbl, Name)
 end
 
 local function isTargetChannelNoOp(p1, SelectedTabName, p2, p3): boolean
-	-- upvalues: IsUserSelectedTabTrackedModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), Callback (ref), isDefaultTabOnlyMode (copy)
+	-- upvalues: IsUserSelectedTabTrackedModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), Callback (ref)
 	if IsUserSelectedTabTrackedModule() and p3 and not p1.hasUserSelectedTab then
 		return false
 	else
 		local AllChannelTab = if SelectedTabName then p1.allChannelTabs[SelectedTabName] else nil
 		
-		return if AllChannelTab then not p2 and (p1.selectedTabName == SelectedTabName and (AllChannelTab.type == "FriendsChat" or not AllChannelTab.HasUnreadMessages)) else SelectedTabName == nil or (isDefaultTabOnlyMode(p1) and Callback(SelectedTabName) == nil or p1.selectedTabName == SelectedTabName)
+		return if AllChannelTab then not p2 and (p1.selectedTabName == SelectedTabName and (AllChannelTab.type == "FriendsChat" or not AllChannelTab.HasUnreadMessages)) else SelectedTabName == nil or ((if GetFFlagTextChatEnableUniverseChatTabsFunction() then not p1.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not p1.channelTabsConfigurationEnabled) and Callback(SelectedTabName) == nil or p1.selectedTabName == SelectedTabName)
 	end
 end
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), TutilsModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (copy), ShouldSuppressUnreadForTabMetadataModule (copy), markTabUnread (copy), isTargetChannelNoOp (copy), IsUserSelectedTabTrackedModule (copy), reorderTabs (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), Callback (ref), FFlagExpChatGlobalTabDefaultModule (copy), GetDefaultTabNameModule (copy), CanReplaceUserSelectedTabModule (copy), IsGlobalTabFirstModule (copy), FFlagExpChatStickyTabs (copy), ShouldRenderTextChannelInDefaultWindowFunction (copy), GetTextChannelDisplayModeFunction (copy), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (copy), pruneNonSpecialTabs (copy), insertTabAndReorder (copy), isDefaultTabOnlyMode (copy), removeTabAndReorder (copy)
+	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), TutilsModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (copy), ShouldSuppressUnreadForTabMetadataModule (copy), markTabUnread (copy), isTargetChannelNoOp (copy), IsUserSelectedTabTrackedModule (copy), reorderTabs (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), Callback (ref), FFlagExpChatGlobalTabDefaultModule (copy), GetDefaultTabNameModule (copy), CanReplaceUserSelectedTabModule (copy), IsGlobalTabFirstModule (copy), FFlagExpChatStickyTabs (copy), ShouldRenderTextChannelInDefaultWindowFunction (copy), GetTextChannelDisplayModeFunction (copy), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (copy), pruneNonSpecialTabs (copy)
 	local Signal, Signal2 = CreateSignalFunction({
 		selectedTabName = nil,
 		channelTabsConfigurationEnabled = false,
@@ -135,14 +132,14 @@ return function()
 		end),
 		getUnreadChannels = CreateComputedFunction(function(p1)
 			-- upvalues: Signal (copy)
-			local T = {}
+			local t = {}
 			
-			for i, AllChannelTab in pairs(Signal(p1).allChannelTabs) do
-				if AllChannelTab.HasUnreadMessages then
-					T[i] = true
+			for i, allChannelTab in pairs(Signal(p1).allChannelTabs) do
+				if allChannelTab.HasUnreadMessages then
+					t[i] = true
 				end
 			end
-			return T
+			return t
 		end, TutilsModule.deepEqual),
 		handleIncomingOrOutgoingMessage = function(TextChatMessage, p2, p3)
 			-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (upval), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (upval), ShouldSuppressUnreadForTabMetadataModule (upval), Signal2 (copy), markTabUnread (upval)
@@ -196,9 +193,9 @@ return function()
 			end)
 		end,
 		setTargetChannel = function(SelectedTabName, p2, p3)
-			-- upvalues: Signal2 (copy), isTargetChannelNoOp (upval), IsUserSelectedTabTrackedModule (upval), reorderTabs (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), Callback (upval), insertTabAndReorder (upval), isDefaultTabOnlyMode (upval)
+			-- upvalues: Signal2 (copy), isTargetChannelNoOp (upval), IsUserSelectedTabTrackedModule (upval), reorderTabs (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), Callback (upval)
 			Signal2(function(Tbl)
-				-- upvalues: isTargetChannelNoOp (upval), SelectedTabName (copy), p2 (copy), p3 (copy), IsUserSelectedTabTrackedModule (upval), reorderTabs (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), Callback (upval), insertTabAndReorder (upval), isDefaultTabOnlyMode (upval)
+				-- upvalues: isTargetChannelNoOp (upval), SelectedTabName (copy), p2 (copy), p3 (copy), IsUserSelectedTabTrackedModule (upval), reorderTabs (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), Callback (upval)
 				if isTargetChannelNoOp(Tbl, SelectedTabName, p2, p3) then
 					return Tbl
 				end
@@ -209,17 +206,19 @@ return function()
 				end
 				if SelectedTabName and Copy.allChannelTabs[SelectedTabName] then
 					local AllChannelTab = Copy.allChannelTabs[SelectedTabName]
-					local Data = {
+					local config = {
 						type = AllChannelTab.type,
 						name = AllChannelTab.name,
 						tabIndex = if p2 then 0 else AllChannelTab.tabIndex,
 						HasUnreadMessages = AllChannelTab.type == "FriendsChat" and AllChannelTab.HasUnreadMessages
 					}
-					Copy.allChannelTabs = insertTabAndReorder(Copy.allChannelTabs, Data)
+					local Copy1 = table.clone(Copy.allChannelTabs)
+					Copy1[config.name] = config
+					Copy.allChannelTabs = reorderTabs(Copy1)
 					Copy.selectedTabName = AllChannelTab.name
 					
 					return Copy
-				elseif SelectedTabName == nil or isDefaultTabOnlyMode(Copy) and Callback(SelectedTabName) == nil then
+				elseif SelectedTabName == nil or (if GetFFlagTextChatEnableUniverseChatTabsFunction() then not Copy.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not Copy.channelTabsConfigurationEnabled) and Callback(SelectedTabName) == nil then
 					return Copy
 				else
 					Copy.selectedTabName = SelectedTabName
@@ -229,45 +228,47 @@ return function()
 			end)
 		end,
 		addChannelTab = function(p2, p3)
-			-- upvalues: Signal2 (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), reorderTabs (upval), Callback (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), CanReplaceUserSelectedTabModule (upval), IsGlobalTabFirstModule (upval), FFlagExpChatStickyTabs (upval), Callback1 (ref), Signal (copy), insertTabAndReorder (upval), isDefaultTabOnlyMode (upval)
+			-- upvalues: Signal2 (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), reorderTabs (upval), Callback (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), CanReplaceUserSelectedTabModule (upval), IsGlobalTabFirstModule (upval), FFlagExpChatStickyTabs (upval), Callback1 (ref), Signal (copy)
 			local Name = p2.name
 			Signal2(function(Tbl)
-				-- upvalues: Name (copy), p2 (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), p3 (copy), reorderTabs (upval), Callback (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), CanReplaceUserSelectedTabModule (upval), IsGlobalTabFirstModule (upval), insertTabAndReorder (upval), isDefaultTabOnlyMode (upval)
+				-- upvalues: Name (copy), p2 (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), p3 (copy), reorderTabs (upval), Callback (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), CanReplaceUserSelectedTabModule (upval), IsGlobalTabFirstModule (upval)
 				if Tbl.allChannelTabs[Name] ~= nil then
 					return Tbl
 				end
-				if p2.type == "TextChat" and Name ~= "RBXGeneral" and isDefaultTabOnlyMode(Tbl) then
+				if p2.type == "TextChat" and Name ~= "RBXGeneral" and (if GetFFlagTextChatEnableUniverseChatTabsFunction() then not Tbl.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not Tbl.channelTabsConfigurationEnabled) then
 					return Tbl
 				end
 				local Copy = table.clone(Tbl)
 				local AllChannelTabs = Copy.allChannelTabs
 				
 				if p3 ~= nil then
-					local T = {}
+					local t = {}
 					
-					for i, AllChannelTab in Copy.allChannelTabs do
-						if p3 <= AllChannelTab.tabIndex then
-							local Copy1 = table.clone(AllChannelTab)
-							Copy1.tabIndex = AllChannelTab.tabIndex + 1
-							T[i] = Copy1
+					for i, allChannelTab in Copy.allChannelTabs do
+						if p3 <= allChannelTab.tabIndex then
+							local Copy2 = table.clone(allChannelTab)
+							Copy2.tabIndex = allChannelTab.tabIndex + 1
+							t[i] = Copy2
 						else
-							T[i] = AllChannelTab
+							t[i] = allChannelTab
 						end
 					end
-					AllChannelTabs = T
+					AllChannelTabs = t
 				end
-				local Data = {
+				local config = {
 					HasUnreadMessages = false,
 					type = p2.type,
 					name = Name,
 					tabIndex = p3 or 0
 				}
-				Copy.allChannelTabs = insertTabAndReorder(AllChannelTabs, Data)
+				local Copy1 = table.clone(AllChannelTabs)
+				Copy1[config.name] = config
+				Copy.allChannelTabs = reorderTabs(Copy1)
 				local v1 = Callback(Name)
 				local v2 = Callback(Copy.selectedTabName)
 				
 				if Copy.selectedTabName ~= nil then
-					if v1 ~= nil and v1 < (v2 or math.huge) and v2 ~= nil and CanReplaceUserSelectedTabModule(Copy.hasUserSelectedTab) and (not FFlagExpChatGlobalTabDefaultModule or not IsGlobalTabFirstModule() or Name ~= "RBXGlobal" or not Copy.hasUserSelectedTab) then
+					if v1 ~= nil and v1 < (v2 or 1e999) and v2 ~= nil and CanReplaceUserSelectedTabModule(Copy.hasUserSelectedTab) and (not FFlagExpChatGlobalTabDefaultModule or not IsGlobalTabFirstModule() or Name ~= "RBXGlobal" or not Copy.hasUserSelectedTab) then
 						Copy.selectedTabName = Name
 					end
 				elseif p2.type ~= "TextChat" then
@@ -292,49 +293,51 @@ return function()
 			-- upvalues: ShouldRenderTextChannelInDefaultWindowFunction (upval), GetTextChannelDisplayModeFunction (upval), Signal2 (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), reorderTabs (upval), Callback (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), CanReplaceUserSelectedTabModule (upval), IsGlobalTabFirstModule (upval), FFlagExpChatStickyTabs (upval), Callback1 (ref), Signal (copy)
 			if p4.Name == "RBXSystem" then return end
 			if not ShouldRenderTextChannelInDefaultWindowFunction(p4, GetTextChannelDisplayModeFunction()) then return end
-			local TextChatInfo = { type = "TextChat", name = p4.Name }
-			local Name = TextChatInfo.name
+			local config = { type = "TextChat", name = p4.Name }
+			local Name = config.name
 			local v1 = nil
 			Signal2(function(Tbl)
-				-- upvalues: Name (copy), TextChatInfo (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), v1 (copy), reorderTabs (upval), Callback (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), CanReplaceUserSelectedTabModule (upval), IsGlobalTabFirstModule (upval)
+				-- upvalues: Name (copy), config (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), FFlagExpChatFriendsTabRequireDefaultChannels (upval), v1 (copy), reorderTabs (upval), Callback (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), CanReplaceUserSelectedTabModule (upval), IsGlobalTabFirstModule (upval)
 				if Tbl.allChannelTabs[Name] ~= nil then
 					return Tbl
 				end
-				if TextChatInfo.type == "TextChat" and Name ~= "RBXGeneral" and isDefaultTabOnlyMode(Tbl) then
+				if config.type == "TextChat" and Name ~= "RBXGeneral" and (if GetFFlagTextChatEnableUniverseChatTabsFunction() then not Tbl.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not Tbl.channelTabsConfigurationEnabled) then
 					return Tbl
 				end
 				local Copy = table.clone(Tbl)
 				local AllChannelTabs = Copy.allChannelTabs
 				
 				if v1 ~= nil then
-					local T = {}
+					local t = {}
 					
-					for i, AllChannelTab in Copy.allChannelTabs do
-						if v1 <= AllChannelTab.tabIndex then
-							local Copy1 = table.clone(AllChannelTab)
-							Copy1.tabIndex = AllChannelTab.tabIndex + 1
-							T[i] = Copy1
+					for i, allChannelTab in Copy.allChannelTabs do
+						if v1 <= allChannelTab.tabIndex then
+							local Copy2 = table.clone(allChannelTab)
+							Copy2.tabIndex = allChannelTab.tabIndex + 1
+							t[i] = Copy2
 						else
-							T[i] = AllChannelTab
+							t[i] = allChannelTab
 						end
 					end
-					AllChannelTabs = T
+					AllChannelTabs = t
 				end
-				local Data = {
+				local config = {
 					HasUnreadMessages = false,
-					type = TextChatInfo.type,
+					type = config.type,
 					name = Name,
 					tabIndex = v1 or 0
 				}
-				Copy.allChannelTabs = insertTabAndReorder(AllChannelTabs, Data)
+				local Copy1 = table.clone(AllChannelTabs)
+				Copy1[config.name] = config
+				Copy.allChannelTabs = reorderTabs(Copy1)
 				local v2 = Callback(Name)
 				local v3 = Callback(Copy.selectedTabName)
 				
 				if Copy.selectedTabName ~= nil then
-					if v2 ~= nil and v2 < (v3 or math.huge) and v3 ~= nil and CanReplaceUserSelectedTabModule(Copy.hasUserSelectedTab) and (not FFlagExpChatGlobalTabDefaultModule or not IsGlobalTabFirstModule() or Name ~= "RBXGlobal" or not Copy.hasUserSelectedTab) then
+					if v2 ~= nil and v2 < (v3 or 1e999) and v3 ~= nil and CanReplaceUserSelectedTabModule(Copy.hasUserSelectedTab) and (not FFlagExpChatGlobalTabDefaultModule or not IsGlobalTabFirstModule() or Name ~= "RBXGlobal" or not Copy.hasUserSelectedTab) then
 						Copy.selectedTabName = Name
 					end
-				elseif TextChatInfo.type ~= "TextChat" then
+				elseif config.type ~= "TextChat" then
 					if FFlagExpChatGlobalTabDefaultModule then
 						Copy.selectedTabName = GetDefaultTabNameModule(Copy.allChannelTabs) or Name
 						
@@ -353,16 +356,18 @@ return function()
 			end
 		end,
 		handleChannelRemoved = function(p5)
-			-- upvalues: Signal2 (copy), reorderTabs (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), removeTabAndReorder (upval)
+			-- upvalues: Signal2 (copy), reorderTabs (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval)
 			Signal2(function(Tbl)
-				-- upvalues: p5 (copy), reorderTabs (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval), removeTabAndReorder (upval)
+				-- upvalues: p5 (copy), reorderTabs (upval), FFlagExpChatGlobalTabDefaultModule (upval), GetDefaultTabNameModule (upval)
 				local AllChannelTab = Tbl.allChannelTabs[p5]
 				
 				if AllChannelTab == nil then
 					return Tbl
 				end
 				local Copy = table.clone(Tbl)
-				Copy.allChannelTabs = removeTabAndReorder(Copy.allChannelTabs, AllChannelTab)
+				local Copy1 = table.clone(Copy.allChannelTabs)
+				Copy1[AllChannelTab.name] = nil
+				Copy.allChannelTabs = reorderTabs(Copy1)
 				
 				if AllChannelTab.name == Copy.selectedTabName then
 					if FFlagExpChatGlobalTabDefaultModule then
@@ -373,9 +378,9 @@ return function()
 				end
 				if Copy.selectedTabName and Copy.allChannelTabs[Copy.selectedTabName] then
 					Copy.allChannelTabs = table.clone(Copy.allChannelTabs)
-					local Copy1 = table.clone(Copy.allChannelTabs[Copy.selectedTabName])
-					Copy1.HasUnreadMessages = false
-					Copy.allChannelTabs[Copy.selectedTabName] = Copy1
+					local Copy2 = table.clone(Copy.allChannelTabs[Copy.selectedTabName])
+					Copy2.HasUnreadMessages = false
+					Copy.allChannelTabs[Copy.selectedTabName] = Copy2
 				end
 				return Copy
 			end)

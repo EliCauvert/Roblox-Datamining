@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local ChatLandingTelemetryLayerModule = require(Parent.AppChat.ChatLandingTelemetryLayer)
 local _ = require(Parent.AppChat.ConversationListTrailingItems)
@@ -9,21 +6,21 @@ local UseTelemetryModule = require(Parent.AppChat.useTelemetry)
 local SuggestedUsersTelemetryEventsModule = require(script.Parent.SuggestedUsersTelemetryEvents)
 
 local function countSuggestedUsersBySource(Current)
-	local Config = { friendRequestCount = 0, inServerCount = 0 }
+	local config = { friendRequestCount = 0, inServerCount = 0 }
 	
 	if Current == nil then
-		return Config
+		return config
 	end
-	for _, Value in Current do
-		if Value.kind == "suggestedUser" then
-			if Value.source == "friendRequest" then
-				Config.friendRequestCount += 1
-			elseif Value.source == "inServer" then
-				Config.inServerCount += 1
+	for _, value in Current do
+		if value.kind == "suggestedUser" then
+			if value.source == "friendRequest" then
+				config.friendRequestCount += 1
+			elseif value.source == "inServer" then
+				config.inServerCount += 1
 			end
 		end
 	end
-	return Config
+	return config
 end
 
 return function(Current)
@@ -43,6 +40,8 @@ return function(Current)
 		if CountSuggestedUsersBySourceResult.friendRequestCount ~= 0 or CountSuggestedUsersBySourceResult.inServerCount ~= 0 then
 			UseRefResult2.current = true
 			UseRefResult.current(SuggestedUsersTelemetryEventsModule.SuggestedUsersRendered, CountSuggestedUsersBySourceResult)
+			
+			return
 		end
 	end, {})
 end

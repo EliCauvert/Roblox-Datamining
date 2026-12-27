@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local function serializeFilterSelections(List): string?
+﻿local function serializeFilterSelections(List): string?
 	if List == nil then
 		return nil
 	end
@@ -16,8 +13,8 @@ local function serializeFilterSelections(List): string?
 	table.sort(List1)
 	local List2 = {}
 	
-	for _, Value in List1 do
-		table.insert(List2, `{Value}={List[Value]}`)
+	for _, value in List1 do
+		table.insert(List2, `{value}={List[value]}`)
 	end
 	return table.concat(List2, "&")
 end

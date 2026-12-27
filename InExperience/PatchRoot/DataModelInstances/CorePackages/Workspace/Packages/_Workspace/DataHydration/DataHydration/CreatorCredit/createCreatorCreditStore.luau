@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
@@ -18,11 +15,11 @@ local AsPromiseFunction = HttpClientModule.asPromise
 
 return function(p1)
 	-- upvalues: ConfigModule (copy), CreateDataCacheModule (copy), PromiseModule (copy), DataHydrationUtilsModule (copy), FFlagDataHydrationAccountReset (copy), CreateTierQuotaStoreModule (copy), AsPromiseFunction (copy), FetchFunction (copy), ResponseDecodersModule (copy), CreateDataResolverModule (copy)
-	local p2 = p1 or {}
-	local QuotaSummaryUrl = p2.quotaSummaryUrl or ConfigModule.quotaSummaryUrl
-	local DailyLimitUrl = p2.dailyLimitUrl or ConfigModule.dailyLimitUrl
-	local Network = p2.network
-	local TtlSeconds = p2.ttlSeconds or ConfigModule.pollIntervalSeconds
+	local P0 = p1 or {}
+	local QuotaSummaryUrl = P0.quotaSummaryUrl or ConfigModule.quotaSummaryUrl
+	local DailyLimitUrl = P0.dailyLimitUrl or ConfigModule.dailyLimitUrl
+	local Network = P0.network
+	local TtlSeconds = P0.ttlSeconds or ConfigModule.pollIntervalSeconds
 	local DataCacheModule = CreateDataCacheModule(TtlSeconds, TtlSeconds)
 	local DataCacheModule1 = CreateDataCacheModule(TtlSeconds, TtlSeconds)
 	local Count = 0
@@ -31,7 +28,7 @@ return function(p1)
 	local ResolveResult1 = PromiseModule.resolve()
 	local ResolveResult2 = PromiseModule.resolve()
 	local Flag = false
-	local GetLocalPlayerUserId = p2.getLocalPlayerUserId or DataHydrationUtilsModule.getLocalPlayerUserId
+	local GetLocalPlayerUserId = P0.getLocalPlayerUserId or DataHydrationUtilsModule.getLocalPlayerUserId
 	local TierQuotaStoreModule = if FFlagDataHydrationAccountReset then CreateTierQuotaStoreModule({
 		quotaSummaryUrl = QuotaSummaryUrl,
 		network = Network,
@@ -39,7 +36,7 @@ return function(p1)
 		getLocalPlayerUserId = GetLocalPlayerUserId
 	}) else nil
 	
-	local function getTierStore() --[[ Line: 61 | Recovered 4 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: TierQuotaStoreModule (ref)
 		assert(TierQuotaStoreModule, "Tier quota requires FFlagDataHydrationAccountReset")
 		
@@ -55,35 +52,29 @@ return function(p1)
 			return nil
 		end):andThen(function()
 			-- upvalues: Flag (upval), Count2 (copy), Count (upval), PromiseModule (upval), FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (copy), GetLocalPlayerUserId (upval), AsPromiseFunction (upval), FetchFunction (upval), QuotaSummaryUrl (upval), Network (upval), ResponseDecodersModule (upval), Count3 (copy), Count1 (upval), DataCacheModule1 (upval)
-			if Flag or Count2 ~= Count then
-				return PromiseModule.reject("Creator Credit store changed before queued quota read")
-			elseif FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then
-				return PromiseModule.reject("Creator Credit store changed before queued quota read")
-			else
-				return AsPromiseFunction(FetchFunction({
-					method = "GET",
-					analyticsKey = "creator-credit.get-quota-summary",
-					url = QuotaSummaryUrl,
-					network = Network,
-					decode = ResponseDecodersModule.decodeQuotaSummary
-				})):andThen(function(Result)
-					-- upvalues: Flag (upval), Count2 (upval), Count (upval), PromiseModule (upval), FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (upval), GetLocalPlayerUserId (upval), Count3 (upval), Count1 (upval), DataCacheModule1 (upval)
-					if Flag or Count2 ~= Count then
-						return PromiseModule.reject("Creator Credit store changed during quota read")
+			return if Flag or Count2 ~= Count then PromiseModule.reject("Creator Credit store changed before queued quota read") elseif FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then PromiseModule.reject("Creator Credit store changed before queued quota read") else AsPromiseFunction(FetchFunction({
+				method = "GET",
+				analyticsKey = "creator-credit.get-quota-summary",
+				url = QuotaSummaryUrl,
+				network = Network,
+				decode = ResponseDecodersModule.decodeQuotaSummary
+			})):andThen(function(Result)
+				-- upvalues: Flag (upval), Count2 (upval), Count (upval), PromiseModule (upval), FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (upval), GetLocalPlayerUserId (upval), Count3 (upval), Count1 (upval), DataCacheModule1 (upval)
+				if Flag or Count2 ~= Count then
+					return PromiseModule.reject("Creator Credit store changed during quota read")
+				end
+				if FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then
+					return PromiseModule.reject("Creator Credit store changed during quota read")
+				end
+				if Count3 ~= Count1 then
+					local DataResult = DataCacheModule1.getItem("current-user").data(false)
+					
+					if DataResult then
+						Result.limitSettings = DataResult
 					end
-					if FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then
-						return PromiseModule.reject("Creator Credit store changed during quota read")
-					end
-					if Count3 ~= Count1 then
-						local DataResult = DataCacheModule1.getItem("current-user").data(false)
-						
-						if DataResult then
-							Result.limitSettings = DataResult
-						end
-					end
-					return Result
-				end)
-			end
+				end
+				return Result
+			end)
 		end)
 		ResolveResult = v1
 		
@@ -105,28 +96,16 @@ return function(p1)
 			return nil
 		end):andThen(function()
 			-- upvalues: Flag (upval), Count2 (copy), Count (upval), PromiseModule (upval), FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (copy), GetLocalPlayerUserId (upval), AsPromiseFunction (upval), FetchFunction (upval), DailyLimitUrl (upval), Network (upval), ResponseDecodersModule (upval), Count3 (copy), Count1 (upval), DataCacheModule1 (upval)
-			if Flag or Count2 ~= Count then
-				return PromiseModule.reject("Creator Credit store changed before queued daily-limit read")
-			elseif FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then
-				return PromiseModule.reject("Creator Credit store changed before queued daily-limit read")
-			else
-				return AsPromiseFunction(FetchFunction({
-					method = "GET",
-					analyticsKey = "creator-credit.get-daily-limit",
-					url = DailyLimitUrl,
-					network = Network,
-					decode = ResponseDecodersModule.decodeDailyLimitSettings
-				})):andThen(function(Result)
-					-- upvalues: Flag (upval), Count2 (upval), Count (upval), PromiseModule (upval), FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (upval), GetLocalPlayerUserId (upval), Count3 (upval), Count1 (upval), DataCacheModule1 (upval)
-					if Flag or Count2 ~= Count then
-						return PromiseModule.reject("Creator Credit store changed during daily-limit read")
-					elseif FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then
-						return PromiseModule.reject("Creator Credit store changed during daily-limit read")
-					else
-						return if Count3 == Count1 then Result else DataCacheModule1.getItem("current-user").data(false) or Result
-					end
-				end)
-			end
+			return if Flag or Count2 ~= Count then PromiseModule.reject("Creator Credit store changed before queued daily-limit read") elseif FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then PromiseModule.reject("Creator Credit store changed before queued daily-limit read") else AsPromiseFunction(FetchFunction({
+				method = "GET",
+				analyticsKey = "creator-credit.get-daily-limit",
+				url = DailyLimitUrl,
+				network = Network,
+				decode = ResponseDecodersModule.decodeDailyLimitSettings
+			})):andThen(function(Result)
+				-- upvalues: Flag (upval), Count2 (upval), Count (upval), PromiseModule (upval), FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (upval), GetLocalPlayerUserId (upval), Count3 (upval), Count1 (upval), DataCacheModule1 (upval)
+				return if Flag or Count2 ~= Count then PromiseModule.reject("Creator Credit store changed during daily-limit read") elseif FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then PromiseModule.reject("Creator Credit store changed during daily-limit read") elseif Count3 == Count1 then Result else DataCacheModule1.getItem("current-user").data(false) or Result
+			end)
 		end)
 		ResolveResult1 = v1
 		
@@ -140,7 +119,7 @@ return function(p1)
 	})
 	
 	local function clear()
-		-- upvalues: Count (ref), Count1 (ref), DataResolverModule (copy), DataResolverModule1 (copy), FFlagDataHydrationAccountReset (upval), ResolveResult (ref), PromiseModule (upval), ResolveResult1 (ref), TierQuotaStoreModule (ref), getTierStore (copy)
+		-- upvalues: Count (ref), Count1 (ref), DataResolverModule (copy), DataResolverModule1 (copy), FFlagDataHydrationAccountReset (upval), ResolveResult (ref), PromiseModule (upval), ResolveResult1 (ref), TierQuotaStoreModule (ref)
 		Count += 1
 		Count1 += 1
 		DataResolverModule.clear()
@@ -149,12 +128,13 @@ return function(p1)
 		if FFlagDataHydrationAccountReset then
 			ResolveResult = PromiseModule.resolve()
 			ResolveResult1 = PromiseModule.resolve()
-			getTierStore().clear()
+			assert(TierQuotaStoreModule, "Tier quota requires FFlagDataHydrationAccountReset")
+			TierQuotaStoreModule.clear()
 		end
 	end
 	
-	local Callback = if FFlagDataHydrationAccountReset then (p2.observeLocalPlayerUserId or DataHydrationUtilsModule.observeLocalPlayerUserId)(clear) else nil
-	local Data = {
+	local Callback = if FFlagDataHydrationAccountReset then (P0.observeLocalPlayerUserId or DataHydrationUtilsModule.observeLocalPlayerUserId)(clear) else nil
+	local config = {
 		getQuotaSummary = function()
 			-- upvalues: DataResolverModule (copy)
 			return DataResolverModule.getAndFetchItem("current-user")
@@ -208,30 +188,24 @@ return function(p1)
 			end)
 		end,
 		setDailyLimit = function(Body)
-			-- upvalues: Count (ref), FFlagDataHydrationAccountReset (upval), GetLocalPlayerUserId (copy), ResolveResult2 (ref), PromiseModule (upval), Flag (ref), FetchFunction (upval), DailyLimitUrl (copy), Network (copy), ResponseDecodersModule (upval), AsPromiseFunction (upval), Count1 (ref), DataCacheModule1 (copy), DataCacheModule (copy), TierQuotaStoreModule (ref), getTierStore (copy)
+			-- upvalues: Count (ref), FFlagDataHydrationAccountReset (upval), GetLocalPlayerUserId (copy), ResolveResult2 (ref), PromiseModule (upval), Flag (ref), FetchFunction (upval), DailyLimitUrl (copy), Network (copy), ResponseDecodersModule (upval), AsPromiseFunction (upval), Count1 (ref), DataCacheModule1 (copy), DataCacheModule (copy), TierQuotaStoreModule (ref)
 			local Count2 = Count
 			local LocalPlayerUserId = if FFlagDataHydrationAccountReset then GetLocalPlayerUserId() else nil
 			local Promise = ResolveResult2:catch(function() end):andThen(function()
 				-- upvalues: FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (copy), GetLocalPlayerUserId (upval), PromiseModule (upval), Flag (upval), Count2 (copy), Count (upval), FetchFunction (upval), DailyLimitUrl (upval), Body (copy), Network (upval), ResponseDecodersModule (upval), AsPromiseFunction (upval)
-				if FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then
-					return PromiseModule.reject("Creator Credit account changed before daily-limit write")
-				elseif Flag or Count2 ~= Count then
-					return PromiseModule.reject("Creator Credit store changed before queued daily-limit write")
-				else
-					return AsPromiseFunction((FetchFunction({
-						method = "PUT",
-						analyticsKey = "creator-credit.set-daily-limit",
-						url = DailyLimitUrl,
-						body = Body,
-						network = Network,
-						decode = ResponseDecodersModule.decodeDailyLimitSettings
-					})))
-				end
+				return if FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then PromiseModule.reject("Creator Credit account changed before daily-limit write") elseif Flag or Count2 ~= Count then PromiseModule.reject("Creator Credit store changed before queued daily-limit write") else AsPromiseFunction((FetchFunction({
+					method = "PUT",
+					analyticsKey = "creator-credit.set-daily-limit",
+					url = DailyLimitUrl,
+					body = Body,
+					network = Network,
+					decode = ResponseDecodersModule.decodeDailyLimitSettings
+				})))
 			end)
 			ResolveResult2 = Promise
 			
 			return Promise:andThen(function(Result)
-				-- upvalues: FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (copy), GetLocalPlayerUserId (upval), PromiseModule (upval), Flag (upval), Count2 (copy), Count (upval), Count1 (upval), DataCacheModule1 (upval), DataCacheModule (upval), TierQuotaStoreModule (upval), getTierStore (upval)
+				-- upvalues: FFlagDataHydrationAccountReset (upval), LocalPlayerUserId (copy), GetLocalPlayerUserId (upval), PromiseModule (upval), Flag (upval), Count2 (copy), Count (upval), Count1 (upval), DataCacheModule1 (upval), DataCacheModule (upval), TierQuotaStoreModule (upval)
 				if FFlagDataHydrationAccountReset and LocalPlayerUserId ~= GetLocalPlayerUserId() then
 					return PromiseModule.reject("Creator Credit account changed during daily-limit write")
 				end
@@ -246,7 +220,8 @@ return function(p1)
 						DataCacheModule.replaceItem("current-user", Copy)
 					end
 					if FFlagDataHydrationAccountReset then
-						getTierStore().invalidate()
+						assert(TierQuotaStoreModule, "Tier quota requires FFlagDataHydrationAccountReset")
+						TierQuotaStoreModule.invalidate()
 					end
 				end
 				return Result
@@ -254,7 +229,7 @@ return function(p1)
 		end,
 		clear = clear,
 		dispose = function()
-			-- upvalues: Flag (ref), Count (ref), Count1 (ref), DataResolverModule (copy), DataResolverModule1 (copy), FFlagDataHydrationAccountReset (upval), Callback (ref), TierQuotaStoreModule (ref), getTierStore (copy)
+			-- upvalues: Flag (ref), Count (ref), Count1 (ref), DataResolverModule (copy), DataResolverModule1 (copy), FFlagDataHydrationAccountReset (upval), Callback (ref), TierQuotaStoreModule (ref)
 			if Flag then return end
 			Flag = true
 			Count += 1
@@ -266,16 +241,18 @@ return function(p1)
 				if Callback then
 					Callback()
 				end
-				getTierStore().dispose()
+				assert(TierQuotaStoreModule, "Tier quota requires FFlagDataHydrationAccountReset")
+				TierQuotaStoreModule.dispose()
 			end
 		end
 	}
 	
 	if FFlagDataHydrationAccountReset then
-		local TierStore = getTierStore()
-		Data.getTierQuotaSummary = TierStore.getTierQuotaSummary
-		Data.getTierQuotaSummarySignals = TierStore.getTierQuotaSummarySignals
-		Data.refreshTierQuotaSummary = TierStore.refreshTierQuotaSummary
+		assert(TierQuotaStoreModule, "Tier quota requires FFlagDataHydrationAccountReset")
+		local TierQuotaStoreModule1 = TierQuotaStoreModule
+		config.getTierQuotaSummary = TierQuotaStoreModule1.getTierQuotaSummary
+		config.getTierQuotaSummarySignals = TierQuotaStoreModule1.getTierQuotaSummarySignals
+		config.refreshTierQuotaSummary = TierQuotaStoreModule1.refreshTierQuotaSummary
 	end
-	return Data
+	return config
 end

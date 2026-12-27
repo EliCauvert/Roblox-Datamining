@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local UserInputService = game:GetService("UserInputService")
 local Roact = require(Parent.PurchasePromptDeps).Roact
@@ -10,7 +7,7 @@ local SetGamepadEnabledModule = require(PurchasePrompt.Actions.SetGamepadEnabled
 local PromptStateModule = require(PurchasePrompt.Enums.PromptState)
 local ConnectToStoreModule = require(PurchasePrompt.connectToStore)
 local ExternalEventConnectionModule = require(script.Parent.ExternalEventConnection)
-local Set = {
+local config = {
 	[Enum.UserInputType.Gamepad1] = true,
 	[Enum.UserInputType.Gamepad2] = true,
 	[Enum.UserInputType.Gamepad3] = true,
@@ -19,15 +16,17 @@ local Set = {
 local InputTypeManager = Roact.Component:extend("InputTypeManager")
 
 function InputTypeManager.init(p1)
-	-- upvalues: Set (copy)
+	-- upvalues: config (copy)
 	local SetGamepadEnabledFunction = p1.props.setGamepadEnabled
 	
 	function p1.dispatchOnChange(p2)
-		-- upvalues: Set (upval), p1 (copy), SetGamepadEnabledFunction (copy)
-		local GamepadEnabled: boolean = if Set[p2] then true else false
+		-- upvalues: config (upval), p1 (copy), SetGamepadEnabledFunction (copy)
+		local GamepadEnabled: boolean = if config[p2] then true else false
 		
 		if GamepadEnabled ~= p1.props.gamepadEnabled then
 			SetGamepadEnabledFunction(GamepadEnabled)
+			
+			return
 		end
 	end
 	
@@ -54,9 +53,13 @@ function InputTypeManager.didUpdate(p1, p2, _)
 		end
 		MouseIconOverrideService.push("PurchasePromptOverrideKey", ForceHide)
 		p1.cursorOverridden = true
+		
+		return
 	elseif IsNotPromptStateMatch then
 		MouseIconOverrideService.push("PurchasePromptOverrideKey", ForceHide)
 		p1.cursorOverridden = true
+		
+		return
 	else
 		if IsPromptStateMatch then
 			MouseIconOverrideService.pop("PurchasePromptOverrideKey")

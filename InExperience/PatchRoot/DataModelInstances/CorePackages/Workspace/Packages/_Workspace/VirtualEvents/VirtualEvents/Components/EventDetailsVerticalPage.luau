@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
-local ApolloClientModule = require(VirtualEvents.Parent.ApolloClient)
+﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local _ = require(VirtualEvents.Parent.GraphQLServer)
 local CryoModule = require(VirtualEvents.Parent.Cryo)
 local ReactModule = require(VirtualEvents.Parent.React)
@@ -21,7 +17,7 @@ local UseAnimationModule = require(VirtualEvents.Hooks.useAnimation)
 local RequestsModule = require(VirtualEvents.requests)
 local _ = require(VirtualEvents.Parent.VirtualEventsState)
 local ConstantsModule = require(VirtualEvents.constants)
-local UseMutationFunction = ApolloClientModule.useMutation
+local UseMutationFunction = require(VirtualEvents.Parent.ApolloClient).useMutation
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local UtilityActionIcon = UIBloxModule.App.Button.UtilityActionIcon
@@ -33,15 +29,15 @@ local IconsNavigationCloseSmall = Images["icons/navigation/close_small"]
 
 local function OnClose() end
 
-local Data = {
+local config = {
 	onClose = OnClose,
 	onJoinEvent = OnClose,
 	onShare = OnClose
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseSelectorFunction (copy), FormFactor (copy), ReactModule (copy), FindFirstImageInMediaModule (copy), FetchEventThumbnailModule (copy), ConstantsModule (copy), UseMutationFunction (copy), RequestsModule (copy), GetEventTimerStatusModule (copy), UseCTAPropsModule (copy), UseAnimationModule (copy), WithStyleFunction (copy), UtilityActionIcon (copy), ImageSetLabel (copy), IconsNavigationCloseSmall (copy), LoadableImage (copy), EventDetailsContainerModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseSelectorFunction (copy), FormFactor (copy), ReactModule (copy), FindFirstImageInMediaModule (copy), FetchEventThumbnailModule (copy), ConstantsModule (copy), UseMutationFunction (copy), RequestsModule (copy), GetEventTimerStatusModule (copy), UseCTAPropsModule (copy), UseAnimationModule (copy), WithStyleFunction (copy), UtilityActionIcon (copy), ImageSetLabel (copy), IconsNavigationCloseSmall (copy), LoadableImage (copy), EventDetailsContainerModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local IsUseSelectorResultMatch = UseSelectorFunction(function(p2)
 		return p2.FormFactor
@@ -130,55 +126,6 @@ return function(p1)
 	
 	return WithStyleFunction(function(p2)
 		-- upvalues: ReactModule (upval), IsUseSelectorResultMatch (copy), UtilityActionIcon (upval), p1 (copy), ImageSetLabel (upval), IconsNavigationCloseSmall (upval), UseResult (copy), LoadableImage (upval), UseStateResult (copy), UseStateResult3 (copy), EventDetailsContainerModule (upval), UseMemoResult (copy), UseCTAPropsModuleResult (copy), UseStateResult1 (copy), FocusNavigableSurfaceWrapper (upval), FocusNavigableSurfaceIdentifierEnum (upval), UseStateResult4 (copy), ConstantsModule (upval)
-		local Frame = ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
-			CloseButtonContainer = ReactModule.createElement("Frame", {
-				ZIndex = 3,
-				BackgroundTransparency = 1,
-				Size = UDim2.fromOffset(48, 48),
-				Position = if IsUseSelectorResultMatch then UDim2.new(1, -64, 0, 16) else UDim2.fromOffset(16, 16)
-			}, {
-				CloseButton = ReactModule.createElement(UtilityActionIcon, { ZIndex = 1, onMedia = true, onActivated = p1.onClose }),
-				CloseIcon = ReactModule.createElement(ImageSetLabel, {
-					ZIndex = 2,
-					BackgroundTransparency = 1,
-					Size = UDim2.fromOffset(24, 24),
-					Image = IconsNavigationCloseSmall,
-					ImageColor3 = p2.Theme.IconEmphasis.Color,
-					Position = UDim2.fromOffset(12, 12)
-				})
-			}),
-			MediaContainer = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = UDim2.fromScale(1, 1),
-				[ReactModule.Change.AbsoluteSize] = UseResult,
-				ZIndex = 1
-			}, {
-				Thumbnail = ReactModule.createElement(LoadableImage, {
-					BackgroundTransparency = 1,
-					useShimmerAnimationWhileLoading = true,
-					showFailedStateWhenLoadingFailed = true,
-					Position = UDim2.fromScale(0, 0),
-					Size = UDim2.new(1, 0, 0, UseStateResult),
-					ScaleType = Enum.ScaleType.Crop,
-					Image = UseStateResult3
-				})
-			}),
-			EventContainer = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				ZIndex = 2,
-				Size = UDim2.fromScale(1, 1)
-			}, {
-				EventDetailsContainer = ReactModule.createElement(EventDetailsContainerModule, {
-					virtualEvent = p1.virtualEvent,
-					eventStatus = UseMemoResult,
-					isWideMode = IsUseSelectorResultMatch,
-					ctaProps = UseCTAPropsModuleResult,
-					bottomHeight = UseStateResult1,
-					onExperienceTileActivated = p1.onExperienceTileActivated
-				})
-			})
-		})
-		
 		return ReactModule.createElement("ImageButton", {
 			ZIndex = 4,
 			Size = UDim2.new(1, 0, 1, 0),
@@ -209,7 +156,56 @@ return function(p1)
 					Position = UDim2.fromScale(0, 0),
 					CanvasSize = UDim2.new(1, 0, 0, 0),
 					AutomaticCanvasSize = Enum.AutomaticSize.Y
-				}, { EventDetailsVerticalPage = Frame })
+				}, {
+					EventDetailsVerticalPage = ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
+						CloseButtonContainer = ReactModule.createElement("Frame", {
+							ZIndex = 3,
+							BackgroundTransparency = 1,
+							Size = UDim2.fromOffset(48, 48),
+							Position = if IsUseSelectorResultMatch then UDim2.new(1, -64, 0, 16) else UDim2.fromOffset(16, 16)
+						}, {
+							CloseButton = ReactModule.createElement(UtilityActionIcon, { ZIndex = 1, onMedia = true, onActivated = p1.onClose }),
+							CloseIcon = ReactModule.createElement(ImageSetLabel, {
+								ZIndex = 2,
+								BackgroundTransparency = 1,
+								Size = UDim2.fromOffset(24, 24),
+								Image = IconsNavigationCloseSmall,
+								ImageColor3 = p2.Theme.IconEmphasis.Color,
+								Position = UDim2.fromOffset(12, 12)
+							})
+						}),
+						MediaContainer = ReactModule.createElement("Frame", {
+							BackgroundTransparency = 1,
+							Size = UDim2.fromScale(1, 1),
+							[ReactModule.Change.AbsoluteSize] = UseResult,
+							ZIndex = 1
+						}, {
+							Thumbnail = ReactModule.createElement(LoadableImage, {
+								BackgroundTransparency = 1,
+								useShimmerAnimationWhileLoading = true,
+								showFailedStateWhenLoadingFailed = true,
+								Position = UDim2.fromScale(0, 0),
+								Size = UDim2.new(1, 0, 0, UseStateResult),
+								ScaleType = Enum.ScaleType.Crop,
+								Image = UseStateResult3
+							})
+						}),
+						EventContainer = ReactModule.createElement("Frame", {
+							BackgroundTransparency = 1,
+							ZIndex = 2,
+							Size = UDim2.fromScale(1, 1)
+						}, {
+							EventDetailsContainer = ReactModule.createElement(EventDetailsContainerModule, {
+								virtualEvent = p1.virtualEvent,
+								eventStatus = UseMemoResult,
+								isWideMode = IsUseSelectorResultMatch,
+								ctaProps = UseCTAPropsModuleResult,
+								bottomHeight = UseStateResult1,
+								onExperienceTileActivated = p1.onExperienceTileActivated
+							})
+						})
+					})
+				})
 			})
 		})
 	end)

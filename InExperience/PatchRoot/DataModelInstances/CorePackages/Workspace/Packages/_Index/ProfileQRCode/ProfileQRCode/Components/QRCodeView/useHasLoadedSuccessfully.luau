@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
-local Parent = ProfileQRCode.Parent
+﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local EventNamesModule = require(ProfileQRCode.Analytics.EventNames)
-local UseEffectOnceFunction = require(Parent.RoactUtils).Hooks.useEffectOnce
+local UseEffectOnceFunction = require(ProfileQRCode.Parent.RoactUtils).Hooks.useEffectOnce
 local UseShareLinkIdModule = require(ProfileQRCode.Rodux.useShareLinkId)
 local _ = require(ProfileQRCode.Analytics.useAnalytics)
 

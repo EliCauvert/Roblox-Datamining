@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
-
-local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
+﻿local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
 local GuiService = game:GetService("GuiService")
 local ReactModule = require(Parent.React)
@@ -37,24 +34,22 @@ local function SnappingFeedPage(p1)
 	-- upvalues: ReactModule (copy), GetSduiComponentWrapperFunction (copy), FFlagSnapScrollFocusNavInput (copy)
 	local Index: number = p1.index
 	local RegisterPageFunction = p1.registerPage
-	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: RegisterPageFunction (copy), Index (copy)
-		RegisterPageFunction(Index, p2)
-	end, { Index, RegisterPageFunction })
-	local SduiComponentWrapper = GetSduiComponentWrapperFunction(p1.config)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ClipsDescendants = true,
 		SelectionGroup = true,
-		ref = UseResult,
+		ref = ReactModule.useCallback(function(p2)
+			-- upvalues: RegisterPageFunction (copy), Index (copy)
+			RegisterPageFunction(Index, p2)
+		end, { Index, RegisterPageFunction }),
 		Size = UDim2.new(1, 0, 0, p1.pageHeight),
 		Position = UDim2.fromOffset(0, (Index - 1) * (p1.pageHeight + p1.gap)),
 		SelectionBehaviorUp = if FFlagSnapScrollFocusNavInput and p1.stopsFocusAtTop then Enum.SelectionBehavior.Stop else nil,
 		SelectionBehaviorDown = if FFlagSnapScrollFocusNavInput and p1.stopsFocusAtBottom then Enum.SelectionBehavior.Stop else nil
 	}, {
-		Item = ReactModule.createElement(SduiComponentWrapper, {
+		Item = ReactModule.createElement(GetSduiComponentWrapperFunction(p1.config), {
 			debugName = `{p1.debugName}.Page_{Index}`,
 			componentConfig = p1.config,
 			sduiContext = p1.sduiContext,
@@ -132,6 +127,8 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UseRefResult2 (copy)
 		if p3 then
 			UseRefResult2.current[p2] = p3
+			
+			return
 		else
 			UseRefResult2.current[p2] = nil
 		end
@@ -180,8 +177,8 @@ return ReactModule.memo(function(p1)
 	local Index2 = nil
 	
 	if FFlagSnapScrollFocusNavInput and UseStateResult1 > 0 then
-		for i, FeedItem in FeedItems do
-			if FindAnalyticsFieldFunction("componentType", FeedItem.analyticsData or Frozen1) or SduiBuilder.getComponentType(FeedItem, SduiContext) then
+		for i, feedItem in FeedItems do
+			if FindAnalyticsFieldFunction("componentType", feedItem.analyticsData or Frozen1) or SduiBuilder.getComponentType(feedItem, SduiContext) then
 				Index1 = Index1 or i
 				Index2 = i
 			end
@@ -190,12 +187,12 @@ return ReactModule.memo(function(p1)
 	local Elements = {}
 	
 	if UseStateResult1 > 0 then
-		for Index, FeedItem1 in FeedItems do
-			local ComponentType = FindAnalyticsFieldFunction("componentType", FeedItem1.analyticsData or Frozen1) or SduiBuilder.getComponentType(FeedItem1, SduiContext)
+		for Index, feedItem1 in FeedItems do
+			local ComponentType = FindAnalyticsFieldFunction("componentType", feedItem1.analyticsData or Frozen1) or SduiBuilder.getComponentType(feedItem1, SduiContext)
 			
 			if ComponentType then
 				Elements[`Page_{Index}_{ComponentType}`] = ReactModule.createElement(SnappingFeedPage, {
-					config = FeedItem1,
+					config = feedItem1,
 					componentType = ComponentType,
 					index = Index,
 					stopsFocusAtTop = if FFlagSnapScrollFocusNavInput then Index ~= Index1 else nil,

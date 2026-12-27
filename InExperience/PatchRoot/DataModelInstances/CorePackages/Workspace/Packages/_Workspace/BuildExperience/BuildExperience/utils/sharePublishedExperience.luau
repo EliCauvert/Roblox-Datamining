@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
 local LocalizationModule = require(Parent.Localization)
@@ -60,11 +57,7 @@ return {
 			-- upvalues: SignalsModule (upval), Text (copy), DataHydrationModule (upval)
 			return SignalsModule.createComputed(function(p2)
 				-- upvalues: Text (upval), DataHydrationModule (upval)
-				if Text == nil then
-					return nil
-				else
-					return DataHydrationModule.Game.getGameInfoStore(p2).getAndFetchGameInfo(Text).data(p2)
-				end
+				return if Text == nil then nil else DataHydrationModule.Game.getGameInfoStore(p2).getAndFetchGameInfo(Text).data(p2)
 			end)
 		end, { Text })))
 		local Name = if UseSignalStateResult and not UseSignalStateResult.isUnavailable and UseSignalStateResult.name ~= "" then UseSignalStateResult.name else nil
@@ -80,11 +73,7 @@ return {
 			-- upvalues: UseLocalizationResult (copy), UseContextResult (copy), LocalizationStringsModule (upval)
 			local Entry1 = Entry[1]
 			
-			if Entry1 == nil or Entry1.displayName == "" then
-				return UseLocalizationResult.gameShared
-			else
-				return UseContextResult:Format(LocalizationStringsModule.SHARE_GAME_SHARED_WITH_TARGET, { DISPLAY_NAME = Entry1.displayName })
-			end
+			return if Entry1 == nil or Entry1.displayName == "" then UseLocalizationResult.gameShared else UseContextResult:Format(LocalizationStringsModule.SHARE_GAME_SHARED_WITH_TARGET, { DISPLAY_NAME = Entry1.displayName })
 		end, { UseLocalizationResult.gameShared, UseContextResult })
 		local MessagePlaceholder = UseLocalizationResult.messagePlaceholder
 		
@@ -104,6 +93,8 @@ return {
 			
 			if p1 == nil then
 				showShareSheet(nil)
+				
+				return
 			else
 				CreateExperienceShareLinkModule(p1, false):andThen(showShareSheet, function()
 					-- upvalues: showShareSheet (copy)

@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
-local Players = game:GetService("Players")
-local CryoModule = require(Parent.Cryo)
+﻿local Players = game:GetService("Players")
+local CryoModule = require(script:FindFirstAncestor("DataHydration").Parent.Cryo)
 
 return {
 	areAllKeysPresent = function(p1, List): boolean
 		if p1 == nil or type(p1) ~= "table" then
 			return #List == 0
 		end
-		for _, Value in List do
-			if p1[Value] == nil then
+		for _, value in List do
+			if p1[value] == nil then
 				return false
 			end
 		end
@@ -39,10 +35,12 @@ return {
 			if UserId2 ~= UserId1 then
 				UserId1 = UserId2
 				Callback(UserId2)
+				
+				return
 			end
 		end
 		
-		local function bindLocalPlayer() --[[ Line: 32 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: Connection (ref), Players (upval), notifyIfChanged (copy)
 			if Connection ~= nil then
 				Connection:Disconnect()
@@ -55,17 +53,34 @@ return {
 			end
 		end
 		
+		if Connection ~= nil then
+			Connection:Disconnect()
+			Connection = nil
+		end
+		local LocalPlayer = Players.LocalPlayer
 		
-		bindLocalPlayer()
+		if LocalPlayer ~= nil then
+			Connection = LocalPlayer:GetPropertyChangedSignal("UserId"):Connect(notifyIfChanged)
+		end
 		Connection1 = Players:GetPropertyChangedSignal("LocalPlayer"):Connect(function()
-			-- upvalues: Connection (ref), Players (upval), notifyIfChanged (copy), UserId1 (ref), Callback (copy), bindLocalPlayer (copy)
-			bindLocalPlayer()
+			-- upvalues: Connection (ref), Players (upval), notifyIfChanged (copy), UserId1 (ref), Callback (copy)
+			if Connection ~= nil then
+				Connection:Disconnect()
+				Connection = nil
+			end
+			local LocalPlayer = Players.LocalPlayer
+			
+			if LocalPlayer ~= nil then
+				Connection = LocalPlayer:GetPropertyChangedSignal("UserId"):Connect(notifyIfChanged)
+			end
 			local UserId = Players.LocalPlayer and Players.LocalPlayer.UserId or nil
 			local UserId2 = if UserId == nil or UserId <= 0 then nil else UserId
 			
 			if UserId2 ~= UserId1 then
 				UserId1 = UserId2
 				Callback(UserId2)
+				
+				return
 			end
 		end)
 		
@@ -93,12 +108,11 @@ return {
 				-- upvalues: p3 (copy)
 				return if p3 then p4[p3] else p4
 			end))
-			local FilterResult = CryoModule.List.filter(p2, function(p4): boolean
+			
+			return CryoModule.List.join(table.clone(Tbl), (CryoModule.List.filter(p2, function(p4): boolean
 				-- upvalues: p3 (copy), Set (copy)
 				return not Set[if p3 then p4[p3] else p4]
-			end)
-			
-			return CryoModule.List.join(table.clone(Tbl), FilterResult)
+			end)))
 		else
 			return p2
 		end

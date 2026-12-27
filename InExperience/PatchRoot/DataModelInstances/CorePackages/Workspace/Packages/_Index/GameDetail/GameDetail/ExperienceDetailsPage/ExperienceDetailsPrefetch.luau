@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local TelemetryService = game:GetService("TelemetryService")
 local Parent = script:FindFirstAncestor("GameDetail").Parent
@@ -14,16 +11,16 @@ local BuildExperienceDetailsPageRequestModule = require(script.Parent.buildExper
 local GetExperienceDetailsPageKeyModule = require(script.Parent.getExperienceDetailsPageKey)
 local FFlagLuaAppEdpPrefetch = require(Parent.SharedFlags).FFlagLuaAppEdpPrefetch
 local LuaAppEdpPrefetchIdleWaitSeconds = game:DefineFastInt("LuaAppEdpPrefetchIdleWaitSeconds", 15)
-local Config = {
+local config = {
 	eventName = "EdpPrefetchOutlivedFetchTimeout",
 	description = "A prefetched EDP response finished waiting for idle after the SDUI store's fetch timeout",
 	throttlingPercentage = 10000,
 	lastUpdated = { 26, 12, 2 },
 	backends = { "EventIngest" }
 }
-local T = {}
+local t = {}
 
-local function readAccount()
+local function _()
 	-- upvalues: Players (copy), GetSduiApiStoreFunction (copy)
 	local LocalPlayer = Players.LocalPlayer
 	local GetAccountGenerationFunction = GetSduiApiStoreFunction().getAccountGeneration
@@ -38,7 +35,7 @@ end
 
 return {
 	prefetchExperienceDetailsPage = function(p1, p2)
-		-- upvalues: FFlagLuaAppEdpPrefetch (copy), GetSduiApiStoreFunction (copy), GetExperienceDetailsPageKeyModule (copy), T (copy), SduiSharedUtilitiesModule (copy), AppPage (copy), BuildExperienceDetailsPageRequestModule (copy), UrlBuilder (copy), Players (copy), LuaAppEdpPrefetchIdleWaitSeconds (copy), RunService (copy), TelemetryService (copy), Config (copy)
+		-- upvalues: FFlagLuaAppEdpPrefetch (copy), GetSduiApiStoreFunction (copy), GetExperienceDetailsPageKeyModule (copy), t (copy), SduiSharedUtilitiesModule (copy), AppPage (copy), BuildExperienceDetailsPageRequestModule (copy), UrlBuilder (copy), Players (copy), LuaAppEdpPrefetchIdleWaitSeconds (copy), RunService (copy), TelemetryService (copy), config (copy)
 		if not FFlagLuaAppEdpPrefetch then
 			return nil
 		end
@@ -53,11 +50,11 @@ return {
 		if not Data2 then
 			return nil
 		end
-		local T1 = {}
+		local t1 = {}
 		
-		local function waitsForHome(): boolean --[[ Line: 95 | Recovered 1 call inlined by the compiler ]]
-			-- upvalues: T (upval), ExperienceDetailsPageKeyModule (copy), T1 (copy)
-			return T[ExperienceDetailsPageKeyModule] == T1
+		local function _(): boolean
+			-- upvalues: t (upval), ExperienceDetailsPageKeyModule (copy), t1 (copy)
+			return t[ExperienceDetailsPageKeyModule] == t1
 		end
 		
 		local ExperienceDetailsPageRequestModule = BuildExperienceDetailsPageRequestModule(p1, (SduiSharedUtilitiesModule.SduiLoadTimer.createLoadTimer(AppPage.ExperienceDetail)))
@@ -69,30 +66,29 @@ return {
 		local UserId = if LocalPlayer == nil then nil else LocalPlayer.UserId
 		local AccountGeneration = if GetAccountGenerationFunction == nil then nil else GetAccountGenerationFunction(false)
 		
-		local function assertSameAccount() --[[ Line: 111 | Recovered 2 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: Players (upval), GetSduiApiStoreFunction (upval), UserId (copy), AccountGeneration (copy)
 			local LocalPlayer = Players.LocalPlayer
 			local GetAccountGenerationFunction = GetSduiApiStoreFunction().getAccountGeneration
-			local UserId1 = if LocalPlayer == nil then nil else LocalPlayer.UserId
 			local AccountGeneration1 = if GetAccountGenerationFunction == nil then nil else GetAccountGenerationFunction(false)
 			
-			if UserId1 ~= UserId or AccountGeneration1 ~= AccountGeneration then
+			if (if LocalPlayer == nil then nil else LocalPlayer.UserId) ~= UserId or AccountGeneration1 ~= AccountGeneration then
 				error("EDP prefetch: the account changed while the response waited for idle")
 			end
 		end
 		
 		ExperienceDetailsPageRequestModule.apiProto = {
 			decode = function(p3)
-				-- upvalues: LuaAppEdpPrefetchIdleWaitSeconds (upval), p2 (copy), T (upval), ExperienceDetailsPageKeyModule (copy), T1 (copy), RunService (upval), ClockTime (copy), SduiSharedUtilitiesModule (upval), TelemetryService (upval), Config (upval), Players (upval), GetSduiApiStoreFunction (upval), UserId (copy), AccountGeneration (copy), ApiProto (copy), assertSameAccount (copy), waitsForHome (copy)
+				-- upvalues: LuaAppEdpPrefetchIdleWaitSeconds (upval), p2 (copy), t (upval), ExperienceDetailsPageKeyModule (copy), t1 (copy), RunService (upval), ClockTime (copy), SduiSharedUtilitiesModule (upval), TelemetryService (upval), config (upval), Players (upval), GetSduiApiStoreFunction (upval), UserId (copy), AccountGeneration (copy), ApiProto (copy)
 				local ClockTime1 = os.clock()
 				local NewClockTime = ClockTime1 + LuaAppEdpPrefetchIdleWaitSeconds
-				while p2 ~= nil and (T[ExperienceDetailsPageKeyModule] == T1 and not p2() and os.clock() < NewClockTime) do
+				while p2 ~= nil and (t[ExperienceDetailsPageKeyModule] == t1 and not p2() and os.clock() < NewClockTime) do
 					RunService.Heartbeat:Wait()
 				end
 				local ClockTime2 = os.clock()
 				
 				if SduiSharedUtilitiesModule.SduiRetryPolicy.getFetchTimeoutSec() < ClockTime2 - ClockTime then
-					TelemetryService:LogEvent(Config, {
+					TelemetryService:LogEvent(config, {
 						customFields = {
 							requestSeconds = ClockTime1 - ClockTime,
 							idleWaitSeconds = ClockTime2 - ClockTime1,
@@ -101,12 +97,24 @@ return {
 						standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 					})
 				end
-				assertSameAccount()
+				local LocalPlayer = Players.LocalPlayer
+				local GetAccountGenerationFunction = GetSduiApiStoreFunction().getAccountGeneration
+				local AccountGeneration1 = if GetAccountGenerationFunction == nil then nil else GetAccountGenerationFunction(false)
+				
+				if (if LocalPlayer == nil then nil else LocalPlayer.UserId) ~= UserId or AccountGeneration1 ~= AccountGeneration then
+					error("EDP prefetch: the account changed while the response waited for idle")
+				end
 				local DecodeResult = ApiProto.decode(p3)
 				
-				if waitsForHome() then
+				if t[ExperienceDetailsPageKeyModule] == t1 then
 					RunService.Heartbeat:Wait()
-					assertSameAccount()
+					local LocalPlayer1 = Players.LocalPlayer
+					local GetAccountGenerationFunction1 = GetSduiApiStoreFunction().getAccountGeneration
+					local AccountGeneration2 = if GetAccountGenerationFunction1 == nil then nil else GetAccountGenerationFunction1(false)
+					
+					if (if LocalPlayer1 == nil then nil else LocalPlayer1.UserId) ~= UserId or AccountGeneration2 ~= AccountGeneration then
+						error("EDP prefetch: the account changed while the response waited for idle")
+					end
 				end
 				return DecodeResult
 			end,
@@ -115,16 +123,16 @@ return {
 		local IfNeeded = SduiApiStore.fetchIfNeeded(ExperienceDetailsPageRequestModule)
 		
 		if SduiApiStore.isInFlight(ExperienceDetailsPageKeyModule) then
-			T[ExperienceDetailsPageKeyModule] = T1
+			t[ExperienceDetailsPageKeyModule] = t1
 		end
 		return IfNeeded
 	end,
 	takePrefetchStatus = function(Key): string
-		-- upvalues: T (copy), GetSduiApiStoreFunction (copy), DataStatus (copy)
-		if T[Key] == nil then
+		-- upvalues: t (copy), GetSduiApiStoreFunction (copy), DataStatus (copy)
+		if t[Key] == nil then
 			return "miss"
 		end
-		T[Key] = nil
+		t[Key] = nil
 		local SduiApiStore = GetSduiApiStoreFunction()
 		
 		if SduiApiStore.isInFlight(Key) then

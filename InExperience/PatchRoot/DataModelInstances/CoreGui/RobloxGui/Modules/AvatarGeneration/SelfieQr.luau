@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
-local Factory = require(game:GetService("CorePackages").Workspace.Packages.SelfieQr).SelfieQRFactory.createFactory()
-Factory.mountCoreUI(RobloxGui)
+﻿local Factory = require(game:GetService("CorePackages").Workspace.Packages.SelfieQr).SelfieQRFactory.createFactory()
+Factory.mountCoreUI((game:GetService("CoreGui"):WaitForChild("RobloxGui")))
 
 return Factory

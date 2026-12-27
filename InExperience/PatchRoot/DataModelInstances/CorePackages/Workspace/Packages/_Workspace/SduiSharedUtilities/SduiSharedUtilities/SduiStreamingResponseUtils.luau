@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local function readFrameLength(Text: string, StartIndex: number)
+﻿local function readFrameLength(Text: string, StartIndex: number)
 	local Total = 0
-	local A = 1
+	local v1 = 1
 	
 	for i = StartIndex, math.min(StartIndex + 5 - 1, #Text) do
 		local ByteValue = string.byte(Text, i)
-		Total += ByteValue % 128 * A
+		Total += ByteValue % 128 * v1
 		
 		if ByteValue < 128 then
 			return Total, i - StartIndex + 1
 		end
-		A *= 128
+		v1 *= 128
 	end
 	if #Text - StartIndex + 1 >= 5 then
 		error("Frame length varint exceeds maximum size")
@@ -26,7 +23,7 @@ return {
 	end,
 	extractFrames = function(Text: string)
 		-- upvalues: readFrameLength (copy)
-		local Segments = {}
+		local List = {}
 		local StartIndex1 = 1
 		while StartIndex1 <= #Text do
 			local FrameLength, FrameLength2 = readFrameLength(Text, StartIndex1)
@@ -42,9 +39,9 @@ return {
 			local StartIndexDelta = StartIndex + FrameLength - 1
 			
 			if #Text < StartIndexDelta then break end
-			table.insert(Segments, (string.sub(Text, StartIndex, StartIndexDelta)))
+			table.insert(List, (string.sub(Text, StartIndex, StartIndexDelta)))
 			StartIndex1 = StartIndexDelta + 1
 		end
-		return Segments, (string.sub(Text, StartIndex1))
+		return List, (string.sub(Text, StartIndex1))
 	end
 }

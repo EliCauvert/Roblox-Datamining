@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local CryoModule = require(Parent2.Cryo)
@@ -10,7 +7,7 @@ local ReactOtterModule = require(Parent2.ReactOtter)
 local _ = require(Parent.Style.StyleTypes)
 local UseStyleModule = require(Parent1.Core.Style.useStyle)
 local NavigationRailAlignmentModule = require(Parent.Navigation.Enum.NavigationRailAlignment)
-local Config = {
+local config = {
 	visible = true,
 	isVisible = true,
 	zIndex = 1,
@@ -19,9 +16,9 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseStyleModule (copy), NavigationRailAlignmentModule (copy), ReactModule (copy), ReactOtterModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleModule (copy), NavigationRailAlignmentModule (copy), ReactModule (copy), ReactOtterModule (copy)
 	assert(#p1.items > 0, "At least one item should be present!")
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleModuleResult = UseStyleModule()
 	local Top = if JoinResult.paddings and JoinResult.paddings.Top then JoinResult.paddings.Top else UseStyleModuleResult.Tokens.Size.Size_150
 	local Bottom = if JoinResult.paddings and JoinResult.paddings.Bottom then JoinResult.paddings.Bottom else UseStyleModuleResult.Tokens.Size.Size_150
@@ -60,7 +57,7 @@ return function(p1)
 		UseStateResult,
 		JoinResult.animationConfig
 	})
-	local Data = {
+	local config1 = {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -68,7 +65,7 @@ return function(p1)
 			SortOrder = Enum.SortOrder.Name
 		})
 	}
-	local Data1 = {
+	local config2 = {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -79,25 +76,25 @@ return function(p1)
 	}
 	local Flag = false
 	
-	for i, Item in ipairs(JoinResult.items) do
+	for i, item in ipairs(JoinResult.items) do
 		local IsSelectionMatch = i == JoinResult.selection
 		
-		if Item.isSecondary then
+		if item.isSecondary then
 			Flag = true
-			Data1[tostring(i)] = JoinResult.renderItem(Item, IsSelectionMatch)
+			config2[tostring(i)] = JoinResult.renderItem(item, IsSelectionMatch)
 		else
-			Data[tostring(i)] = JoinResult.renderItem(Item, IsSelectionMatch)
+			config1[tostring(i)] = JoinResult.renderItem(item, IsSelectionMatch)
 		end
 	end
-	local MapResult = UseAnimatedBindingResult:map(function(A: number): UDim2
-		return UDim2.new(0, math.floor(A + 0.5), 0, 0)
+	local MapResult = UseAnimatedBindingResult:map(function(p2: number): UDim2
+		return UDim2.new(0, math.floor(p2 + 0.5), 0, 0)
 	end)
 	
 	if JoinResult.leadingComponent then
-		Data["0"] = JoinResult.leadingComponent
+		config1["0"] = JoinResult.leadingComponent
 	end
 	if JoinResult.trailingComponent then
-		Data[":"] = JoinResult.trailingComponent
+		config1[":"] = JoinResult.trailingComponent
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -134,15 +131,15 @@ return function(p1)
 					LayoutOrder = 1,
 					Size = UDim2.fromScale(1, 0),
 					AutomaticSize = Enum.AutomaticSize.Y
-				}, Data),
+				}, config1),
 				CenteredSecondaryItems = if Flag and JoinResult.alignment == NavigationRailAlignmentModule.Centered then ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					LayoutOrder = 2,
 					Size = UDim2.fromScale(1, 0),
 					AutomaticSize = Enum.AutomaticSize.Y
-				}, Data1) else nil
+				}, config2) else nil
 			}),
-			JustifiedSecondaryItems = if Flag and JoinResult.alignment == NavigationRailAlignmentModule.Justified then ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, Data1) else nil
+			JustifiedSecondaryItems = if Flag and JoinResult.alignment == NavigationRailAlignmentModule.Justified then ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, config2) else nil
 		})
 	})
 end

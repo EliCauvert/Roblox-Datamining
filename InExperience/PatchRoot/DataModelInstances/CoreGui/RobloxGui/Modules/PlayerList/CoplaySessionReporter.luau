@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local TModule = require(CorePackages.Packages.t)
 local MessageBus = require(CorePackages.Workspace.Packages.MessageBus).MessageBus
@@ -14,11 +11,11 @@ local MessageDescriptor = {
 }
 
 local function createCoplaySessionReporter(p1)
-	local Connections = {}
+	local Tbl = {}
 	local Flag = false
 	local Flag1 = false
 	
-	local function publish(IsCoplaySession)
+	local function _(IsCoplaySession)
 		-- upvalues: p1 (copy)
 		p1.publish({
 			universeId = p1.getUniverseId(),
@@ -26,28 +23,39 @@ local function createCoplaySessionReporter(p1)
 		})
 	end
 	
-	local function reportFriendStatus(Player, FriendStatus) --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: p1 (copy), Flag (ref), Flag1 (ref), Connections (copy)
+	local function reportFriendStatus(Player, FriendStatus)
+		-- upvalues: p1 (copy), Flag (ref), Flag1 (ref), Tbl (copy)
 		local LocalPlayer = p1.players.LocalPlayer
 		
 		if Flag and LocalPlayer and LocalPlayer.Parent == p1.players and Player ~= LocalPlayer and Player.Parent == p1.players and FriendStatus == Enum.FriendStatus.Friend then
 			Flag1 = true
 			Flag = false
 			
-			for _, Connection in Connections do
+			for _, Connection in Tbl do
 				Connection:Disconnect()
 			end
-			table.clear(Connections)
+			table.clear(Tbl)
 			p1.publish({ isCoplaySession = true, universeId = p1.getUniverseId() })
 		end
 	end
 	
-	local function lookUpFriendStatus(p2, Player)
-		-- upvalues: p1 (copy), Flag (ref), Flag1 (ref), Connections (copy), reportFriendStatus (copy)
-		local Success, Result = pcall(p2.GetFriendStatus, p2, Player)
+	local function lookUpFriendStatus(p2, LocalPlayer)
+		-- upvalues: p1 (copy), Flag (ref), Flag1 (ref), Tbl (copy)
+		local Success, Result = pcall(p2.GetFriendStatus, p2, LocalPlayer)
 		
 		if Success then
-			reportFriendStatus(Player, Result)
+			local LocalPlayer1 = p1.players.LocalPlayer
+			
+			if Flag and LocalPlayer1 and LocalPlayer1.Parent == p1.players and LocalPlayer ~= LocalPlayer1 and LocalPlayer.Parent == p1.players and Result == Enum.FriendStatus.Friend then
+				Flag1 = true
+				Flag = false
+				
+				for _, Connection in Tbl do
+					Connection:Disconnect()
+				end
+				table.clear(Tbl)
+				p1.publish({ isCoplaySession = true, universeId = p1.getUniverseId() })
+			end
 		end
 	end
 	
@@ -62,31 +70,31 @@ local function createCoplaySessionReporter(p1)
 	
 	return {
 		start = function()
-			-- upvalues: p1 (copy), Flag (ref), Flag1 (ref), Connections (copy), reportFriendStatus (copy), checkPlayer (copy), lookUpFriendStatus (copy)
+			-- upvalues: p1 (copy), Flag (ref), Flag1 (ref), Tbl (copy), reportFriendStatus (copy), checkPlayer (copy), lookUpFriendStatus (copy)
 			local LocalPlayer = p1.players.LocalPlayer
 			
 			if Flag or Flag1 or not LocalPlayer then return end
 			Flag = true
 			p1.publish({ isCoplaySession = false, universeId = p1.getUniverseId() })
-			table.insert(Connections, LocalPlayer.FriendStatusChanged:Connect(reportFriendStatus))
-			table.insert(Connections, p1.players.PlayerAdded:Connect(checkPlayer))
+			table.insert(Tbl, LocalPlayer.FriendStatusChanged:Connect(reportFriendStatus))
+			table.insert(Tbl, p1.players.PlayerAdded:Connect(checkPlayer))
 			
-			for _, Player in p1.players:GetPlayers() do
+			for _, player in p1.players:GetPlayers() do
 				local LocalPlayer1 = p1.players.LocalPlayer
 				
-				if Flag and LocalPlayer1 and LocalPlayer1.Parent == p1.players and Player ~= LocalPlayer1 and Player.Parent == p1.players then
-					task.spawn(lookUpFriendStatus, LocalPlayer1, Player)
+				if Flag and LocalPlayer1 and LocalPlayer1.Parent == p1.players and player ~= LocalPlayer1 and player.Parent == p1.players then
+					task.spawn(lookUpFriendStatus, LocalPlayer1, player)
 				end
 			end
 		end,
 		stop = function()
-			-- upvalues: Flag (ref), Connections (copy)
+			-- upvalues: Flag (ref), Tbl (copy)
 			Flag = false
 			
-			for _, Connection in Connections do
+			for _, Connection in Tbl do
 				Connection:Disconnect()
 			end
-			table.clear(Connections)
+			table.clear(Tbl)
 		end
 	}
 end

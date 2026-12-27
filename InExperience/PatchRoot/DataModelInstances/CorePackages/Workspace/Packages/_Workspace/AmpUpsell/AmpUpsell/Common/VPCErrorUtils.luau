@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local EnumsModule = require(script.Parent.Enums)
+﻿local EnumsModule = require(script.Parent.Enums)
 local VPCErrorCategoriesEnum = EnumsModule.VPCErrorCategoriesEnum
 local VPCRetryBehaviorEnum = EnumsModule.VPCRetryBehaviorEnum
 local VPCErrorCodesEnum = EnumsModule.VPCErrorCodesEnum
 local VpcErrorCategoryToMessageStrings = require(script:FindFirstAncestor("AmpUpsell").Common.LocalizationStrings).vpcErrorCategoryToMessageStrings
-local Map = {
+local config = {
 	[VPCErrorCodesEnum.InvalidEmailAddress] = VPCErrorCategoriesEnum.InvalidEmail,
 	[VPCErrorCodesEnum.EmailNotUnique] = VPCErrorCategoriesEnum.InvalidEmail,
 	[VPCErrorCodesEnum.LinkingIneligible] = VPCErrorCategoriesEnum.InvalidEmail,
@@ -33,7 +30,7 @@ local Map = {
 	[VPCErrorCodesEnum.UnsupportedRequestType] = VPCErrorCategoriesEnum.GenericError,
 	[VPCErrorCodesEnum.ChildIneligibleForConsent] = VPCErrorCategoriesEnum.GenericError
 }
-local Map1 = {
+local config1 = {
 	[VPCErrorCategoriesEnum.InternalVPCError] = VPCRetryBehaviorEnum.RetryVPC,
 	[VPCErrorCategoriesEnum.InvalidEmail] = VPCRetryBehaviorEnum.RetryVPC,
 	[VPCErrorCategoriesEnum.Flooded] = VPCRetryBehaviorEnum.NoRetry,
@@ -48,11 +45,11 @@ local Map1 = {
 
 return {
 	getStringsFromErrorCodeAndRetryNum = function(p1, p2: number)
-		-- upvalues: VPCErrorCodesEnum (copy), Map (copy), VPCErrorCategoriesEnum (copy), VpcErrorCategoryToMessageStrings (copy)
+		-- upvalues: VPCErrorCodesEnum (copy), config (copy), VPCErrorCategoriesEnum (copy), VpcErrorCategoryToMessageStrings (copy)
 		if p2 >= 4 then
 			p1 = VPCErrorCodesEnum.SenderFlooded
 		end
-		local Entry = Map[p1]
+		local Entry = config[p1]
 		
 		if Entry == nil then
 			Entry = VPCErrorCategoriesEnum.GenericError
@@ -60,16 +57,16 @@ return {
 		return VpcErrorCategoryToMessageStrings[Entry]
 	end,
 	getRetryBehaviorFromErrorCodeAndRetryNum = function(p1, p2: number)
-		-- upvalues: VPCErrorCodesEnum (copy), Map (copy), VPCErrorCategoriesEnum (copy), Map1 (copy)
+		-- upvalues: VPCErrorCodesEnum (copy), config (copy), VPCErrorCategoriesEnum (copy), config1 (copy)
 		if p2 >= 4 then
 			p1 = VPCErrorCodesEnum.SenderFlooded
 		end
-		local Entry = Map[p1]
+		local Entry = config[p1]
 		
 		if Entry == nil then
 			Entry = VPCErrorCategoriesEnum.GenericError
 		end
-		return Map1[Entry]
+		return config1[Entry]
 	end,
 	VPCErrorCategoriesEnum = VPCErrorCategoriesEnum,
 	VPCRetryBehaviorEnum = VPCRetryBehaviorEnum

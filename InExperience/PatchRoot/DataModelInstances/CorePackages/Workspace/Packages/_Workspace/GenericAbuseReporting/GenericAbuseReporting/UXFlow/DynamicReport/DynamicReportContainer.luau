@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local ReactModule = require(Parent.React)
 local LayerCollectorProvider = require(Parent.UIBlox).Core.Layout.LayerCollector.LayerCollectorProvider
@@ -50,31 +47,8 @@ return ReactModule.memo(function(p1)
 	if FFlagAbuseReportAttributes and p1.targetId ~= nil and (p1.attributes ~= nil or p1.analyticsTargetId ~= nil) then
 		error("targetId is mutually exclusive with attributes and analyticsTargetId")
 	end
-	if p1.abuseVector ~= AbuseVectorModule.UserProfile and p1.abuseVector ~= AbuseVectorModule.MomentsFeed and (not FFlagEnableMomentsCommentReporting or p1.abuseVector ~= AbuseVectorModule.MomentComment) and (p1.abuseVector ~= AbuseVectorModule.GameTile and (not FFlagEnableGroupAnnouncementReporting or p1.abuseVector ~= AbuseVectorModule.GroupAnnouncement)) then
-		if FFlagAbuseReportAttributes then
-			assert(p1.targetId ~= nil, "attributes are only supported by the Dynamic Report V2 flow")
-		end
-		return ReactModule.createElement(LayerCollectorProvider, {}, {
-			AbuseReportBeduiProvider = ReactModule.createElement(AbuseReportBeduiProviderModule, { abuseVector = p1.abuseVector }, {
-				AbuseReportFormDataProvider = ReactModule.createElement(AbuseReportFormDataProviderModule, {
-					custom = if FFlagAddThumbnailSelectorReport then p1.custom else nil
-				}, {
-					AbuseReportAnalyticsProvider = ReactModule.createElement(AbuseReportAnalyticsProviderModule, { abuseVector = p1.abuseVector }, {
-						DynamicReport = ReactModule.createElement(DynamicReportModule, {
-							abuseVector = p1.abuseVector,
-							targetId = p1.targetId,
-							onClose = p1.onClose,
-							onSubmit = p1.onSubmit,
-							custom = p1.custom
-						})
-					})
-				})
-			})
-		})
-	elseif FFlagAbuseReportAttributes then
-		return ReactModule.createElement(DynamicReportV2Adapter, p1)
-	else
-		return ReactModule.createElement(DynamicReportV2ContainerModule, {
+	if p1.abuseVector == AbuseVectorModule.UserProfile or p1.abuseVector == AbuseVectorModule.MomentsFeed or FFlagEnableMomentsCommentReporting and p1.abuseVector == AbuseVectorModule.MomentComment or (p1.abuseVector == AbuseVectorModule.GameTile or FFlagEnableGroupAnnouncementReporting and p1.abuseVector == AbuseVectorModule.GroupAnnouncement) then
+		return if FFlagAbuseReportAttributes then ReactModule.createElement(DynamicReportV2Adapter, p1) else ReactModule.createElement(DynamicReportV2ContainerModule, {
 			abuseVector = p1.abuseVector,
 			targetId = p1.targetId,
 			onClose = p1.onClose,
@@ -84,4 +58,24 @@ return ReactModule.memo(function(p1)
 			custom = p1.custom
 		})
 	end
+	if FFlagAbuseReportAttributes then
+		assert(p1.targetId ~= nil, "attributes are only supported by the Dynamic Report V2 flow")
+	end
+	return ReactModule.createElement(LayerCollectorProvider, {}, {
+		AbuseReportBeduiProvider = ReactModule.createElement(AbuseReportBeduiProviderModule, { abuseVector = p1.abuseVector }, {
+			AbuseReportFormDataProvider = ReactModule.createElement(AbuseReportFormDataProviderModule, {
+				custom = if FFlagAddThumbnailSelectorReport then p1.custom else nil
+			}, {
+				AbuseReportAnalyticsProvider = ReactModule.createElement(AbuseReportAnalyticsProviderModule, { abuseVector = p1.abuseVector }, {
+					DynamicReport = ReactModule.createElement(DynamicReportModule, {
+						abuseVector = p1.abuseVector,
+						targetId = p1.targetId,
+						onClose = p1.onClose,
+						onSubmit = p1.onSubmit,
+						custom = p1.custom
+					})
+				})
+			})
+		})
+	})
 end)

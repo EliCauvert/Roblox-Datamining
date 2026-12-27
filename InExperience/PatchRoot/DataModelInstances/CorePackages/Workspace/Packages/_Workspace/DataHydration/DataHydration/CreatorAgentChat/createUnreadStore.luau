@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
@@ -17,7 +14,7 @@ local UnreadGameDotsModule = require(script.Parent.unreadGameDots)
 local _ = require(script.Parent.types)
 local ClassifyRequestFailureModule = if FFlagBuildExperienceUnreadMetrics then require(script.Parent.classifyRequestFailure) else nil
 
-local function unreadStoreTelemetry()
+local function _()
 	return require(script.Parent.unreadStoreTelemetry)
 end
 
@@ -29,7 +26,7 @@ return function(p1)
 	local GetAccountGenerationFunction = nil
 	local v1 = nil
 	
-	local function setSource(Key, p2) --[[ Line: 61 | Recovered 2 calls inlined by the compiler ]]
+	local function _(Key, p2)
 		-- upvalues: T2 (copy), T (copy)
 		T2[Key] = (T2[Key] or 0) + 1
 		local Entry = T[Key]
@@ -39,7 +36,7 @@ return function(p1)
 		end
 	end
 	
-	local function reported(Callback, Callback1)
+	local _ = function(Callback, Callback1)
 		-- upvalues: FFlagBuildExperienceUnreadMetrics (upval), GetAccountGenerationFunction (ref), v1 (ref), T1 (copy), T (copy), T2 (copy), ClassifyRequestFailureModule (upval), PromiseModule (upval)
 		return if FFlagBuildExperienceUnreadMetrics then function(Key)
 			-- upvalues: GetAccountGenerationFunction (upval), v1 (upval), T1 (upval), T (upval), T2 (upval), Callback1 (copy), Callback (copy), ClassifyRequestFailureModule (upval), PromiseModule (upval)
@@ -166,23 +163,23 @@ return function(p1)
 	local function v25(Kind)
 		-- upvalues: HttpClientModule (upval), p1 (copy), PromiseModule (upval)
 		local Entries = {}
-		local T = {}
+		local t = {}
 		
 		local function page(Cursor)
-			-- upvalues: HttpClientModule (upval), p1 (upval), Kind (copy), Entries (copy), T (copy), PromiseModule (upval), page (copy)
+			-- upvalues: HttpClientModule (upval), p1 (upval), Kind (copy), Entries (copy), t (copy), PromiseModule (upval), page (copy)
 			return HttpClientModule.asPromise(p1.unreadList({ limit = 100, kind = Kind, cursor = Cursor })):andThen(function(Result)
-				-- upvalues: Entries (upval), T (upval), PromiseModule (upval), page (upval)
-				for _, Entry in Result.entries do
-					table.insert(Entries, Entry)
+				-- upvalues: Entries (upval), t (upval), PromiseModule (upval), page (upval)
+				for _, entry in Result.entries do
+					table.insert(Entries, entry)
 				end
 				local NextCursor = Result.nextCursor
 				
 				if NextCursor == nil then
 					return { entries = Entries }
-				elseif T[NextCursor] then
+				elseif t[NextCursor] then
 					return PromiseModule.reject("Unread list returned a repeated cursor")
 				else
-					T[NextCursor] = true
+					t[NextCursor] = true
 					
 					return page(NextCursor)
 				end
@@ -253,15 +250,15 @@ return function(p1)
 		end else v25
 	})
 	
-	local function isListed(p2, UniverseId): boolean
+	local _ = function(p2, UniverseId): boolean
 		-- upvalues: DataResolverModule1 (copy)
 		local DataResult = DataResolverModule1.getCachedItem(p2).data(false)
 		
 		if DataResult == nil then
 			return false
 		end
-		for _, Entry in DataResult.entries do
-			if Entry.universeId == UniverseId then
+		for _, entry in DataResult.entries do
+			if entry.universeId == UniverseId then
 				return true
 			end
 		end
@@ -274,9 +271,14 @@ return function(p1)
 			return DataResolverModule.getCachedItem("summary")
 		end,
 		refreshSummary = function(p3)
-			-- upvalues: FFlagBuildExperienceUnreadMetrics (upval), T2 (copy), T (copy), DataResolverModule (copy), setSource (copy)
+			-- upvalues: FFlagBuildExperienceUnreadMetrics (upval), T2 (copy), T (copy), DataResolverModule (copy)
 			if FFlagBuildExperienceUnreadMetrics then
-				setSource("summary", p3)
+				T2.summary = (T2.summary or 0) + 1
+				local Summary = T.summary
+				
+				if Summary == nil or Summary == "Other" and p3 ~= nil then
+					T.summary = p3 or "Other"
+				end
 			end
 			return DataResolverModule.refetchItem("summary")
 		end,
@@ -290,9 +292,14 @@ return function(p1)
 			return DataResolverModule1.getCachedItem(p3)
 		end,
 		refreshCategory = function(Key, p3)
-			-- upvalues: FFlagBuildExperienceUnreadMetrics (upval), T2 (copy), T (copy), DataResolverModule1 (copy), setSource (copy)
+			-- upvalues: FFlagBuildExperienceUnreadMetrics (upval), T2 (copy), T (copy), DataResolverModule1 (copy)
 			if FFlagBuildExperienceUnreadMetrics then
-				setSource(Key, p3)
+				T2[Key] = (T2[Key] or 0) + 1
+				local Entry = T[Key]
+				
+				if Entry == nil or Entry == "Other" and p3 ~= nil then
+					T[Key] = p3 or "Other"
+				end
 			end
 			return DataResolverModule1.refetchItem(Key)
 		end,
@@ -307,8 +314,8 @@ return function(p1)
 			else
 				Flag = false
 				
-				for _, Entry in DataResult.entries do
-					if Entry.universeId == UniverseId then
+				for _, entry in DataResult.entries do
+					if entry.universeId == UniverseId then
 						Flag = true
 						break
 					end

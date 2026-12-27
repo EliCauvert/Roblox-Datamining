@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
+﻿local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
 local Parent = StreamNotifications.Parent
 local ConstantsModule = require(StreamNotifications.constants)
 local ReactModule = require(Parent.React)
@@ -29,27 +26,26 @@ return function(p1)
 	-- upvalues: UseStyleFunction (copy), ReactModule (copy), EnumStreamNotificationsDisplayStateModule (copy), MarshalStreamNotificationDataFunction (copy), ConstantsModule (copy), NotificationCardProvider (copy), NotificationCard (copy), Constants (copy), ImageSetLabel (copy), IconButton (copy), IconSize (copy), BaseMenu (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local ActiveNotification = p1.activeNotification
-	local DisplayState = p1.displayState
 	local IsSmallScreen = p1.isSmallScreen
 	local HandleActionsFunction = p1.handleActions
 	local CloseNotificationDisplayFunction = p1.closeNotificationDisplay
 	local UseRefResult = ReactModule.useRef(nil)
 	
-	if DisplayState ~= EnumStreamNotificationsDisplayStateModule.MetaActions then
+	if p1.displayState ~= EnumStreamNotificationsDisplayStateModule.MetaActions then
 		return nil
 	end
 	local MarshalStreamNotificationDataResult = MarshalStreamNotificationDataFunction(ActiveNotification)
 	local ButtonProps = {}
 	
 	if MarshalStreamNotificationDataResult then
-		for _, Value in ipairs(MarshalStreamNotificationDataResult.state.visualItems.metaAction) do
+		for _, value in ipairs(MarshalStreamNotificationDataResult.state.visualItems.metaAction) do
 			table.insert(ButtonProps, {
-				icon = ConstantsModule.MetaActions.ActionIcons[Value.actionIcon] or ConstantsModule.MetaActions.ActionIcons.default,
-				text = Value.label.text,
+				icon = ConstantsModule.MetaActions.ActionIcons[value.actionIcon] or ConstantsModule.MetaActions.ActionIcons.default,
+				text = value.label.text,
 				onActivated = function()
-					-- upvalues: HandleActionsFunction (copy), Value (copy), ActiveNotification (copy)
+					-- upvalues: HandleActionsFunction (copy), value (copy), ActiveNotification (copy)
 					if HandleActionsFunction then
-						HandleActionsFunction(Value, ActiveNotification)
+						HandleActionsFunction(value, ActiveNotification)
 					end
 				end
 			})

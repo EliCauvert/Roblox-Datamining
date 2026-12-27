@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
@@ -27,6 +24,8 @@ return function(p1)
 			if Current == nil or Current.getIsFocused() == true then return end
 			if UserInputService:GetFocusedTextBox() == nil then
 				Current.focus()
+				
+				return
 			end
 		end)
 	end, { TextBoxRef })

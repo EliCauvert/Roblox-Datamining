@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+﻿local _ = require(script.Parent.types)
 
-local _ = require(script.Parent.types)
-
-local function once(p1)
-	local Enabled = false
+local function _(p1)
+	local v1 = false
 	
 	return function()
-		-- upvalues: Enabled (ref), p1 (copy)
-		if not Enabled then
-			Enabled = true
+		-- upvalues: v1 (ref), p1 (copy)
+		if not v1 then
+			v1 = true
 			p1()
 		end
 	end
@@ -35,7 +32,7 @@ return function(p2)
 	local Flag = false
 	local List = {}
 	
-	local function dispose() --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+	local function dispose()
 		-- upvalues: Flag (ref), List (ref), disposeChildren (upval)
 		if not Flag then
 			Flag = true
@@ -45,35 +42,44 @@ return function(p2)
 		end
 	end
 	
-	local function capture(p3) --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
+	local function _(p3)
+		-- upvalues: Flag (ref), List (ref)
+		if Flag then
+			error("attempted to track a child after the resource has been disposed")
+			
+			return
+		else
+			table.insert(List, p3)
+		end
+	end
+	
+	local v1 = false
+	
+	return function()
+		-- upvalues: v1 (ref), dispose (copy)
+		if not v1 then
+			v1 = true
+			dispose()
+		end
+	end, (function(p3, ...)
+		-- upvalues: Flag (ref), List (ref), disposeChildren (upval)
+		if not p3 then
+			if not Flag then
+				Flag = true
+				local List1 = List
+				List = {}
+				disposeChildren(List1)
+			end
+			error((select(1, ...)))
+		end
+		return ...
+	end)(pcall(p2, function(p3, ...)
 		-- upvalues: Flag (ref), List (ref)
 		if Flag then
 			error("attempted to track a child after the resource has been disposed")
 		else
 			table.insert(List, p3)
 		end
-	end
-	
-	local Enabled = false
-	
-	local function handleError(p3, ...)
-		-- upvalues: Flag (ref), List (ref), disposeChildren (upval), dispose (copy)
-		if not p3 then
-			dispose()
-			error((select(1, ...)))
-		end
-		return ...
-	end
-	
-	return function()
-		-- upvalues: Enabled (ref), dispose (copy)
-		if not Enabled then
-			Enabled = true
-			dispose()
-		end
-	end, handleError(pcall(p2, function(p3, ...)
-		-- upvalues: Flag (ref), List (ref), capture (copy)
-		capture(p3)
 		return ...
 	end))
 end

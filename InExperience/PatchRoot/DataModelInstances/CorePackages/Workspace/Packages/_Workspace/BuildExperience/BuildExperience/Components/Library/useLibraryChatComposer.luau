@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -70,25 +67,25 @@ return function(Current, p1, IsReadOnly, ModelPicker, p2)
 		local Resources = UseSignalStateResult.resources
 		
 		if UseSignalStateResult.action == "Remove" then
-			for _, Resource in Resources do
-				UseResult1(Resource.path)
+			for _, resource in Resources do
+				UseResult1(resource.path)
 			end
 		else
-			local T = {}
+			local t = {}
 			
-			for _, Resource1 in Resources do
-				T[Resource1.path] = true
+			for _, resource1 in Resources do
+				t[resource1.path] = true
 			end
-			for _, ReplacePath in UseSignalStateResult.replacePaths do
-				if not T[ReplacePath] then
-					UseResult1(ReplacePath)
+			for _, replacePath in UseSignalStateResult.replacePaths do
+				if not t[replacePath] then
+					UseResult1(replacePath)
 				end
 			end
-			for _, Resource2 in Resources do
+			for _, resource2 in Resources do
 				if FFlagBuildChatAttachmentTelemetryModule then
-					UseResult(Resource2, "library_sheet")
+					UseResult(resource2, "library_sheet")
 				else
-					UseResult(Resource2)
+					UseResult(resource2)
 				end
 			end
 		end

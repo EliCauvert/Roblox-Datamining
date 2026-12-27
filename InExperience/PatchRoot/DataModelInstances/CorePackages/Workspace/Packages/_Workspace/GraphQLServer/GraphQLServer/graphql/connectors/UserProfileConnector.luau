@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
 local Parent = GraphQLServer.Parent
 local FFlagUserProfileBetterErrorsModule = require(GraphQLServer.Flags.FFlagUserProfileBetterErrors)
@@ -11,11 +8,10 @@ local FIntUserProfileStoreBatchSize = require(Parent.SharedFlags).FIntUserProfil
 local PlatformProfileRequestModule = require(GraphQLServer.PlatformProfileRequest)
 local FillRequestedNamesModule = require(GraphQLServer.fillRequestedNames)
 local _ = require(Parent.LuauPolyfill)
-local UrlBuilderModule = require(Parent.UrlBuilder)
 local PromiseModule = require(Parent.Promise)
 local FetchModule = require(Parent.Fetch)
 local Url = require(Parent.Http).Url
-local UrlBuilder = UrlBuilderModule.UrlBuilder
+local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local GraphQLError = require(Parent.GraphQL).GraphQLError
 local Fetch = FetchModule.fetch
 local Response = FetchModule.Response
@@ -35,16 +31,18 @@ local function fetchProfilesByIds(Entry, Fields, p1)
 			local List = {}
 			
 			for i = 1, #Entry, FIntUserProfileStoreBatchSize do
-				local UserIds = {}
+				local List1 = {}
 				
 				for i1 = i, math.min(i + FIntUserProfileStoreBatchSize - 1, #Entry) do
-					table.insert(UserIds, Entry[i1])
+					table.insert(List1, Entry[i1])
 				end
-				for _, Value in fetchProfilesByIds(UserIds, Fields, Fetch1):expect() do
-					table.insert(List, Value)
+				for _, value in fetchProfilesByIds(List1, Fields, Fetch1):expect() do
+					table.insert(List, value)
 				end
 			end
 			Callback(List)
+			
+			return
 		else
 			local v2 = Fetch1(v1, {
 				method = "POST",
@@ -88,10 +86,14 @@ local function fetchProfilesByIds(Entry, Fields, p1)
 					ProfileDetails = FillRequestedNamesModule(ProfileDetails, Fields)
 				end
 				Callback(ProfileDetails)
+				
+				return
 			elseif FFlagUserProfileBetterErrorsModule then
 				Callback1(GraphQLError.new(v2.statusText, nil, nil, nil, nil, {
 					extensions = { status = v2.status, statusText = v2.statusText }
 				}))
+				
+				return
 			else
 				Callback1(GraphQLError.new(`Failed to fetch user profiles. Error code: {v2.status}`))
 			end

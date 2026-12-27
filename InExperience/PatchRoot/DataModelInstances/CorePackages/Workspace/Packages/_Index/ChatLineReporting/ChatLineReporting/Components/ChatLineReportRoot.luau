@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
+﻿local ChatLineReporting = script:FindFirstAncestor("ChatLineReporting")
 local Parent = ChatLineReporting.Parent
 local CoreGui = game:GetService("CoreGui")
 local Provider = require(Parent.FocusNavigationUtils).FocusNavigableSurfaceRegistry.Provider
@@ -29,26 +26,27 @@ end
 return {
 	initialize = function(Messages)
 		-- upvalues: ReactModule (copy), LayerCollectorProvider (copy), RoactModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), FoundationProvider (copy), StyleProviderWithDefaultTheme (copy), ChatLineReportStepHandlerModule (copy), Unmount (copy), NewResult (ref), ReactFocusNavigationModule (copy), ChatLineReportRoot (ref), Provider (copy), CoreGui (copy)
-		local ScreenGui = ReactModule.createElement("ScreenGui", {
-			IgnoreGuiInset = true,
-			OnTopOfCoreBlur = false,
-			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		}, {
-			LayerCollector = ReactModule.createElement(LayerCollectorProvider, {}, {
-				LocalizationProvider = RoactModule.createElement(LocalizationProvider, {
-					localization = Localization.new(LocalizationService.RobloxLocaleId)
+		NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
+		ChatLineReportRoot = RoactModule.mount(ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
+			FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
+				ChatLineReportRoot = ReactModule.createElement("ScreenGui", {
+					IgnoreGuiInset = true,
+					OnTopOfCoreBlur = false,
+					ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 				}, {
-					FoundationProvider = ReactModule.createElement(FoundationProvider, { colorMode = "Dark" }, {
-						StyleProvider = ReactModule.createElement(StyleProviderWithDefaultTheme, { withDarkTheme = true }, {
-							ChatLineReportStepHandler = ReactModule.createElement(ChatLineReportStepHandlerModule, { unmount = Unmount, messages = Messages })
+					LayerCollector = ReactModule.createElement(LayerCollectorProvider, {}, {
+						LocalizationProvider = RoactModule.createElement(LocalizationProvider, {
+							localization = Localization.new(LocalizationService.RobloxLocaleId)
+						}, {
+							FoundationProvider = ReactModule.createElement(FoundationProvider, { colorMode = "Dark" }, {
+								StyleProvider = ReactModule.createElement(StyleProviderWithDefaultTheme, { withDarkTheme = true }, {
+									ChatLineReportStepHandler = ReactModule.createElement(ChatLineReportStepHandlerModule, { unmount = Unmount, messages = Messages })
+								})
+							})
 						})
 					})
 				})
 			})
-		})
-		NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-		ChatLineReportRoot = RoactModule.mount(ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
-			FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, { ChatLineReportRoot = ScreenGui })
 		}), CoreGui, "ChatLineReportRoot")
 	end
 }

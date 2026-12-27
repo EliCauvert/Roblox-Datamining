@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -27,7 +24,7 @@ local UseLayerCollectorFunction = UIBloxModule.Core.Layout.LayerCollector.useLay
 local UseAnalyticsModule = require(AppChat.Analytics.useAnalytics)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local GetFFlagAppChatEnableManualTranslationModule = require(AppChat.Flags.getFFlagAppChatEnableManualTranslation)
-local Config = {
+local config = {
 	message = nil,
 	userOwnsMessage = false,
 	unitTestDeviceType = nil,
@@ -35,17 +32,17 @@ local Config = {
 	inputBoxRef = ReactModule.createRef()
 }
 
-if Config.unitTestDeviceType ~= nil then
+if config.unitTestDeviceType ~= nil then
 	LoggerModule:error("Default unit test device type must ALWAYS BE NIL!")
 	error("Default unit test device type was not nil.")
 end
-if Config.unitTestScreenSize ~= nil then
+if config.unitTestScreenSize ~= nil then
 	LoggerModule:error("Default unit test screen size must ALWAYS BE NIL!")
 	error("Default unit test screen size was not nil.")
 end
 function MessageContextMenu(p1)
-	-- upvalues: CryoModule (copy), Config (copy), GetReplyingToStoreModule (copy), UseStyleFunction (copy), ReactModule (copy), Signal (copy), UseLayerCollectorFunction (copy), UseNavigationFunction (copy), UseDeviceTypeFunction (copy), UseAnalyticsModule (copy), UseLocalizationFunction (copy), PeekViewState (copy), EventNamesModule (copy), DeviceType (copy), Default (copy), GetFFlagAppChatEnableManualTranslationModule (copy), UseDispatchFunction (copy), AppChatNetworkingModule (copy), LoggerModule (copy), Images (copy), ContextualMenu (copy), MenuDirection (copy), PeekView (copy)
-	local UnionResult = CryoModule.Dictionary.union(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), GetReplyingToStoreModule (copy), UseStyleFunction (copy), ReactModule (copy), Signal (copy), UseLayerCollectorFunction (copy), UseNavigationFunction (copy), UseDeviceTypeFunction (copy), UseAnalyticsModule (copy), UseLocalizationFunction (copy), PeekViewState (copy), EventNamesModule (copy), DeviceType (copy), Default (copy), GetFFlagAppChatEnableManualTranslationModule (copy), UseDispatchFunction (copy), AppChatNetworkingModule (copy), LoggerModule (copy), Images (copy), ContextualMenu (copy), MenuDirection (copy), PeekView (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local ReplyingToStoreModule = GetReplyingToStoreModule(false)
 	local Tokens = UseStyleFunction().Tokens
 	local UseRefResult = ReactModule.useRef(Signal.new())
@@ -106,6 +103,8 @@ function MessageContextMenu(p1)
 		-- upvalues: UnitTestDeviceType (copy), DeviceType (upval), UseResult3 (copy), UseResult2 (copy)
 		if UnitTestDeviceType == DeviceType.Phone then
 			UseResult3()
+			
+			return
 		else
 			UseResult2()
 		end

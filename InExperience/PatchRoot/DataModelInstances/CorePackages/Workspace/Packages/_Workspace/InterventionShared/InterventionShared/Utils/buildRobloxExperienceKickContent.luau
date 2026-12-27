@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local AbuseVectorModule = require(script:FindFirstAncestor("InterventionShared").Parent.UniversalFeatureRestrictions.AbuseVector)
-local List = {
+﻿local AbuseVectorModule = require(script:FindFirstAncestor("InterventionShared").Parent.UniversalFeatureRestrictions.AbuseVector)
+local list = {
 	{
 		unitInSeconds = 86400,
 		singularKey = "Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Day",
@@ -58,25 +55,25 @@ local function buildModerationDetail(MessageToUser, p1)
 end
 
 local function pickTitleAndBody(Callback, DurationSeconds: number)
-	-- upvalues: List (copy)
+	-- upvalues: list (copy)
 	if DurationSeconds == nil or DurationSeconds <= 0 then
 		return {
 			title = Callback("Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Banned"),
 			body = Callback("Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned")
 		}
 	end
-	for _, Value in List do
-		if Value.unitInSeconds <= DurationSeconds then
-			local CeiledDurationSeconds = math.ceil(DurationSeconds / Value.unitInSeconds)
+	for _, value in list do
+		if value.unitInSeconds <= DurationSeconds then
+			local Ceiled = math.ceil(DurationSeconds / value.unitInSeconds)
 			
 			return {
-				title = Callback(if CeiledDurationSeconds == 1 then Value.singularKey else Value.pluralKey, { number = CeiledDurationSeconds }),
+				title = Callback(if Ceiled == 1 then value.singularKey else value.pluralKey, { number = Ceiled }),
 				body = Callback("Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended")
 			}
 		end
 	end
 	return {
-		title = Callback(List[3].singularKey, { number = 1 }),
+		title = Callback(list[3].singularKey, { number = 1 }),
 		body = Callback("Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended")
 	}
 end

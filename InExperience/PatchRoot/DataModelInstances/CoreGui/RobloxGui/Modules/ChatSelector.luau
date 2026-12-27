@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local _ = RobloxGui:WaitForChild("Modules")
 local StarterGui = game:GetService("StarterGui")
 local _ = game:GetService("UserInputService")
@@ -15,23 +12,27 @@ local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpCon
 local _ = SharedFlagsModule.FFlagChromeChatGamepadSupportFix
 local NewChatModule = nil
 local Visibility = nil
-local T = {}
-local Properties = { Visible = not game:GetService("VRService").VREnabled }
-local Module = {
+local t = {}
+local config = { Visible = not game:GetService("VRService").VREnabled }
+local ChatSelectorModule = {
 	ToggleVisibility = function(_)
-		-- upvalues: NewChatModule (ref), Properties (copy)
+		-- upvalues: NewChatModule (ref), config (copy)
 		if NewChatModule then
 			NewChatModule:ToggleVisibility()
+			
+			return
 		else
-			Properties.Visible = not Properties.Visible
+			config.Visible = not config.Visible
 		end
 	end,
 	SetVisible = function(_, Visible)
-		-- upvalues: NewChatModule (ref), Properties (copy)
+		-- upvalues: NewChatModule (ref), config (copy)
 		if NewChatModule then
 			NewChatModule:SetVisible(Visible)
+			
+			return
 		else
-			Properties.Visible = Visible
+			config.Visible = Visible
 		end
 	end,
 	FocusChatBar = function(_)
@@ -52,20 +53,12 @@ local Module = {
 		return NewChatModule:EnterWhisperState(p1)
 	end,
 	GetVisibility = function(_)
-		-- upvalues: NewChatModule (ref), Properties (copy)
-		if NewChatModule then
-			return NewChatModule:GetVisibility()
-		else
-			return Properties.Visible
-		end
+		-- upvalues: NewChatModule (ref), config (copy)
+		return if NewChatModule then NewChatModule:GetVisibility() else config.Visible
 	end,
 	GetMessageCount = function(_)
 		-- upvalues: NewChatModule (ref)
-		if NewChatModule then
-			return NewChatModule:GetMessageCount()
-		else
-			return 0
-		end
+		return if NewChatModule then NewChatModule:GetMessageCount() else 0
 	end,
 	TopbarEnabledChanged = function(_, ...)
 		-- upvalues: NewChatModule (ref)
@@ -74,67 +67,51 @@ local Module = {
 	end,
 	IsFocused = function(_, p1)
 		-- upvalues: NewChatModule (ref)
-		if NewChatModule then
-			return NewChatModule:IsFocused(p1)
-		else
-			return false
-		end
+		return if NewChatModule then NewChatModule:IsFocused(p1) else false
 	end,
 	ClassicChatEnabled = function(_)
 		-- upvalues: NewChatModule (ref), ClassicChat (copy)
-		if NewChatModule then
-			return NewChatModule:ClassicChatEnabled()
-		else
-			return ClassicChat
-		end
+		return if NewChatModule then NewChatModule:ClassicChatEnabled() else ClassicChat
 	end,
 	IsBubbleChatOnly = function(_)
 		-- upvalues: NewChatModule (ref), BubbleChat (copy), ClassicChat (copy)
-		if NewChatModule then
-			return NewChatModule:IsBubbleChatOnly()
-		else
-			return BubbleChat and not ClassicChat
-		end
+		return if NewChatModule then NewChatModule:IsBubbleChatOnly() else BubbleChat and not ClassicChat
 	end,
 	IsDisabled = function(_)
 		-- upvalues: NewChatModule (ref), BubbleChat (copy), ClassicChat (copy)
-		if NewChatModule then
-			return NewChatModule:IsDisabled()
-		else
-			return not (BubbleChat or ClassicChat)
-		end
+		return if NewChatModule then NewChatModule:IsDisabled() else not (BubbleChat or ClassicChat)
 	end
 }
 
-function Module:HideTemp(Key, p1)
-	-- upvalues: T (copy), Visibility (ref), Module (copy)
-	local function isHideTempKeysEmpty(): boolean --[[ Line: 128 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: T (upval)
-		return next(T) == nil
+function ChatSelectorModule:HideTemp(Key, p1)
+	-- upvalues: t (copy), Visibility (ref), ChatSelectorModule (copy)
+	local function _(): boolean
+		-- upvalues: t (upval)
+		return next(t) == nil
 	end
 	
-	if if isHideTempKeysEmpty() then true else false then
-		Visibility = Module:GetVisibility()
+	if next(t) == nil then
+		Visibility = ChatSelectorModule:GetVisibility()
 	end
 	if p1 then
-		T[Key] = p1
+		t[Key] = p1
 	else
-		T[Key] = nil
+		t[Key] = nil
 	end
-	Module:SetVisible(Visibility and (if isHideTempKeysEmpty() then true else false))
+	ChatSelectorModule:SetVisible(Visibility and next(t) == nil)
 end
 
-Module.ChatBarFocusChanged = ChatUtilModule.Signal()
-Module.ChatWindowToggled = ChatUtilModule.Signal()
-Module.ChatActiveChanged = ChatUtilModule.Signal()
-Module.ChatActiveChanged:connect(function(Visible)
-	-- upvalues: Module (copy)
-	Module:SetVisible(Visible)
+ChatSelectorModule.ChatBarFocusChanged = ChatUtilModule.Signal()
+ChatSelectorModule.ChatWindowToggled = ChatUtilModule.Signal()
+ChatSelectorModule.ChatActiveChanged = ChatUtilModule.Signal()
+ChatSelectorModule.ChatActiveChanged:connect(function(Visible)
+	-- upvalues: ChatSelectorModule (copy)
+	ChatSelectorModule:SetVisible(Visible)
 end)
-Module.VisibilityStateChanged = ChatUtilModule.Signal()
-Module.MessagesChanged = ChatUtilModule.Signal()
-Module.BubbleChatOnlySet = ChatUtilModule.Signal()
-Module.ChatDisabled = ChatUtilModule.Signal()
+ChatSelectorModule.VisibilityStateChanged = ChatUtilModule.Signal()
+ChatSelectorModule.MessagesChanged = ChatUtilModule.Signal()
+ChatSelectorModule.BubbleChatOnlySet = ChatUtilModule.Signal()
+ChatSelectorModule.ChatDisabled = ChatUtilModule.Signal()
 local Flag = false
 local List = {}
 
@@ -144,6 +121,8 @@ StarterGui:RegisterSetCore("ChatMakeSystemMessage", function(p1)
 	-- upvalues: Flag (ref), List (copy)
 	if not Flag then
 		table.insert(List, p1)
+		
+		return
 	end
 end)
 StarterGui:RegisterSetCore("ChatWindowPosition", NonFunc)
@@ -153,15 +132,15 @@ StarterGui:RegisterGetCore("ChatWindowSize", NonFunc)
 StarterGui:RegisterSetCore("ChatBarDisabled", NonFunc)
 StarterGui:RegisterGetCore("ChatBarDisabled", NonFunc)
 StarterGui:RegisterGetCore("ChatActive", function()
-	-- upvalues: Module (copy)
-	return Module:GetVisibility()
+	-- upvalues: ChatSelectorModule (copy)
+	return ChatSelectorModule:GetVisibility()
 end)
 StarterGui:RegisterSetCore("ChatActive", function(p1)
-	-- upvalues: Module (copy)
-	Module.ChatActiveChanged:fire(p1)
+	-- upvalues: ChatSelectorModule (copy)
+	ChatSelectorModule.ChatActiveChanged:fire(p1)
 end)
 
-local function ConnectSignals(p1, p2, p3)
+local function _(p1, p2, p3)
 	if p1[p3] then
 		p1[p3]:connect(function(...)
 			-- upvalues: p2 (copy), p3 (copy)
@@ -171,60 +150,60 @@ local function ConnectSignals(p1, p2, p3)
 end
 
 coroutine.wrap(function()
-	-- upvalues: NewChatModule (ref), RobloxGui (copy), Module (copy), Players (copy), StarterGui (copy), Properties (copy), Flag (ref), List (copy)
+	-- upvalues: NewChatModule (ref), RobloxGui (copy), ChatSelectorModule (copy), Players (copy), StarterGui (copy), config (copy), Flag (ref), List (copy)
 	NewChatModule = require(RobloxGui.Modules.NewChat)
 	local TextBox = NewChatModule
 	
 	if TextBox.ChatBarFocusChanged then
-		local Str = "ChatBarFocusChanged"
+		local v1 = "ChatBarFocusChanged"
 		TextBox.ChatBarFocusChanged:connect(function(...)
-			-- upvalues: Module (copy), Str (copy)
-			Module[Str]:fire(...)
+			-- upvalues: ChatSelectorModule (copy), v1 (copy)
+			ChatSelectorModule[v1]:fire(...)
 		end)
 	end
 	local TextBox1 = NewChatModule
 	
 	if TextBox1.VisibilityStateChanged then
-		local Str1 = "VisibilityStateChanged"
+		local v2 = "VisibilityStateChanged"
 		TextBox1.VisibilityStateChanged:connect(function(...)
-			-- upvalues: Module (copy), Str1 (copy)
-			Module[Str1]:fire(...)
+			-- upvalues: ChatSelectorModule (copy), v2 (copy)
+			ChatSelectorModule[v2]:fire(...)
 		end)
 	end
 	local TextBox2 = NewChatModule
 	
 	if TextBox2.ChatWindowToggled then
-		local Str2 = "ChatWindowToggled"
+		local v3 = "ChatWindowToggled"
 		TextBox2.ChatWindowToggled:connect(function(...)
-			-- upvalues: Module (copy), Str2 (copy)
-			Module[Str2]:fire(...)
+			-- upvalues: ChatSelectorModule (copy), v3 (copy)
+			ChatSelectorModule[v3]:fire(...)
 		end)
 	end
 	local TextBox3 = NewChatModule
 	
 	if TextBox3.ChatActiveChanged then
-		local Str3 = "ChatActiveChanged"
+		local v4 = "ChatActiveChanged"
 		TextBox3.ChatActiveChanged:connect(function(...)
-			-- upvalues: Module (copy), Str3 (copy)
-			Module[Str3]:fire(...)
+			-- upvalues: ChatSelectorModule (copy), v4 (copy)
+			ChatSelectorModule[v4]:fire(...)
 		end)
 	end
 	local TextBox4 = NewChatModule
 	
 	if TextBox4.BubbleChatOnlySet then
-		local Str4 = "BubbleChatOnlySet"
+		local v5 = "BubbleChatOnlySet"
 		TextBox4.BubbleChatOnlySet:connect(function(...)
-			-- upvalues: Module (copy), Str4 (copy)
-			Module[Str4]:fire(...)
+			-- upvalues: ChatSelectorModule (copy), v5 (copy)
+			ChatSelectorModule[v5]:fire(...)
 		end)
 	end
 	local TextBox5 = NewChatModule
 	
 	if TextBox5.ChatDisabled then
-		local Str5 = "ChatDisabled"
+		local v6 = "ChatDisabled"
 		TextBox5.ChatDisabled:connect(function(...)
-			-- upvalues: Module (copy), Str5 (copy)
-			Module[Str5]:fire(...)
+			-- upvalues: ChatSelectorModule (copy), v6 (copy)
+			ChatSelectorModule[v6]:fire(...)
 		end)
 	end
 	while Players.LocalPlayer == nil do
@@ -234,25 +213,25 @@ coroutine.wrap(function()
 	local TextBox6 = NewChatModule
 	
 	if TextBox6.MessagesChanged then
-		local Str6 = "MessagesChanged"
+		local v7 = "MessagesChanged"
 		TextBox6.MessagesChanged:connect(function(...)
-			-- upvalues: Module (copy), Str6 (copy)
-			Module[Str6]:fire(...)
+			-- upvalues: ChatSelectorModule (copy), v7 (copy)
+			ChatSelectorModule[v7]:fire(...)
 		end)
 	end
 	StarterGui:RegisterGetCore("UseNewLuaChat", function(): boolean
 		return true
 	end)
-	NewChatModule:SetVisible(Properties.Visible)
+	NewChatModule:SetVisible(config.Visible)
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat))
 	Flag = true
 	
-	for _, Value in pairs(List) do
+	for _, value in pairs(List) do
 		pcall(function()
-			-- upvalues: StarterGui (upval), Value (copy)
-			StarterGui:SetCore("ChatMakeSystemMessage", Value)
+			-- upvalues: StarterGui (upval), value (copy)
+			StarterGui:SetCore("ChatMakeSystemMessage", value)
 		end)
 	end
 end)()
 
-return Module
+return ChatSelectorModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local ReactModule = require(game:GetService("CorePackages").Packages.React)
+﻿local ReactModule = require(game:GetService("CorePackages").Packages.React)
 local GetStyleTokensModule = require(script.Parent.Parent.ChromeShared.Utility.GetStyleTokens)
 local _Color3 = Color3.new(0.918, 0.2, 0.137)
 

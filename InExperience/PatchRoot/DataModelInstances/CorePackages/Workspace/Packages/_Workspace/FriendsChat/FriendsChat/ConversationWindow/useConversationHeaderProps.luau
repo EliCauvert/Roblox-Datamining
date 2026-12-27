@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -40,10 +37,6 @@ return function(p1)
 	
 	return ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (copy), GetFriendsChatHeaderPropsModule (upval), LocalUserId (copy)
-		if UseSignalStateResult == nil then
-			return nil
-		else
-			return GetFriendsChatHeaderPropsModule(UseSignalStateResult, LocalUserId)
-		end
+		return if UseSignalStateResult == nil then nil else GetFriendsChatHeaderPropsModule(UseSignalStateResult, LocalUserId)
 	end, { UseSignalStateResult, LocalUserId })
 end

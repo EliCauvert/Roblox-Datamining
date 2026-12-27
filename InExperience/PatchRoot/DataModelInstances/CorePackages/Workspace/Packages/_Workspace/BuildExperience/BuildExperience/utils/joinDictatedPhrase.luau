@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local JoinPhraseModule = require(script:FindFirstAncestor("BuildExperience").Parent.DictationCore.joinPhrase)
-local Set = {
+﻿local JoinPhraseModule = require(script:FindFirstAncestor("BuildExperience").Parent.DictationCore.joinPhrase)
+local config = {
 	[46] = true,
 	[33] = true,
 	[63] = true,
@@ -16,23 +13,23 @@ local Set = {
 	[13] = true
 }
 
-local function codepointAt(p1, p2)
+local function _(p1, p2)
 	local Success, Result = pcall(utf8.codepoint, p1, p2)
 	
 	return if Success then Result else nil
 end
 
-local function firstCodepoint(p1)
+local _ = function(p1)
 	local Success, Result = pcall(utf8.codepoint, p1, 1)
 	
 	return if Success then Result else nil
 end
 
-local function lastCodepoint(Match) --[[ Line: 44 | Recovered 3 calls inlined by the compiler ]]
-	local Success, Result = pcall(utf8.offset, Match, -1)
+local _ = function(p1)
+	local Success, Result = pcall(utf8.offset, p1, -1)
 	
 	if Success and Result ~= nil then
-		local Success1, Result1 = pcall(utf8.codepoint, Match, Result)
+		local Success1, Result1 = pcall(utf8.codepoint, p1, Result)
 		
 		return if Success1 then Result1 else nil
 	else
@@ -44,7 +41,7 @@ local function isUnspacedScript(p1: number): boolean
 	return p1 ~= nil and (p1 >= 12288 and p1 <= 12351 or (p1 >= 12352 and p1 <= 12543 or (p1 >= 12784 and p1 <= 12799 or (p1 >= 13312 and p1 <= 19903 or (p1 >= 19968 and p1 <= 40959 or (p1 >= 63744 and p1 <= 64255 or (p1 >= 65281 and p1 <= 65295 or (p1 >= 65306 and p1 <= 65312 or (p1 >= 65339 and p1 <= 65344 or (p1 >= 65371 and p1 <= 65439 or p1 >= 131072 and p1 <= 195103))))))))))
 end
 
-local Set1 = {
+local config1 = {
 	[34] = true,
 	[39] = true,
 	[41] = true,
@@ -57,7 +54,7 @@ local Set1 = {
 	[65289] = true
 }
 
-local function lastVisibleCodepoint(Text: string)
+local _ = function(Text: string)
 	local Match: string = string.match(Text, "^(.-)[ \t]*$") or Text
 	local Success, Result = pcall(utf8.offset, Match, -1)
 	
@@ -71,15 +68,21 @@ local function lastVisibleCodepoint(Text: string)
 end
 
 local function endsSentence(Text: string): boolean
-	-- upvalues: Set1 (copy), Set (copy), lastCodepoint (copy)
+	-- upvalues: config1 (copy), config (copy)
 	local Match: string = string.match(Text, "^(.-)[ \t]*$") or Text
-	local LastCodepointResult = nil
+	local v1 = nil
 	while true do
-		LastCodepointResult = lastCodepoint(Match)
-		if LastCodepointResult == nil then
+		local Success1, Result1 = pcall(utf8.offset, Match, -1)
+		if Success1 and Result1 ~= nil then
+			local Success, Result = pcall(utf8.codepoint, Match, Result1)
+			v1 = if Success then Result else nil
+		else
+			v1 = nil
+		end
+		if v1 == nil then
 			return false
-		elseif not Set1[LastCodepointResult] then
-			return Set[LastCodepointResult] == true
+		elseif not config1[v1] then
+			return config[v1] == true
 		else
 			Match = string.sub(Match, 1, utf8.offset(Match, -1) - 1)
 		end
@@ -117,9 +120,9 @@ local function dropClosingFullStop(Text: string): string
 	if string.sub(Text, -1) == "." and string.sub(Text, -2, -2) ~= "." then
 		Text1 = string.sub(Text, 1, -2)
 	else
-		for _, Segment in Segments do
-			if string.sub(Text, -#Segment) == Segment then
-				Text1 = string.sub(Text, 1, -#Segment - 1)
+		for _, segment in Segments do
+			if string.sub(Text, -#segment) == segment then
+				Text1 = string.sub(Text, 1, -#segment - 1)
 				break
 			end
 		end
@@ -130,8 +133,8 @@ local function dropClosingFullStop(Text: string): string
 	if string.find(Text1, "[%.!%?]%s+%S") ~= nil or string.find(Text1, "[!%?][^%s]") ~= nil then
 		return Text
 	end
-	for _, Pattern in Patterns do
-		if string.find(Text1, Pattern, 1, true) ~= nil then
+	for _, pattern in Patterns do
+		if string.find(Text1, pattern, 1, true) ~= nil then
 			return Text
 		end
 	end
@@ -139,15 +142,23 @@ local function dropClosingFullStop(Text: string): string
 end
 
 local function attach(Text: string, Text1)
-	-- upvalues: isUnspacedScript (copy), JoinPhraseModule (copy), lastCodepoint (copy)
+	-- upvalues: isUnspacedScript (copy), JoinPhraseModule (copy)
 	local ByteValue = string.byte(Text, -1)
 	
-	if not (ByteValue == 32 or ByteValue ~= nil and (ByteValue >= 9 and ByteValue <= 13)) then
-		local LastCodepointResult = lastCodepoint(Text)
-		if isUnspacedScript(LastCodepointResult) then
-			local Success, Result = pcall(utf8.codepoint, Text1, 1)
+	if ByteValue ~= 32 and (ByteValue == nil or (ByteValue < 9 or ByteValue > 13)) then
+		local Success, Result = pcall(utf8.offset, Text, -1)
+		local v2 = nil
+		
+		if Success and Result ~= nil then
+			local Success1, Result1 = pcall(utf8.codepoint, Text, Result)
+			v2 = if Success1 then Result1 else nil
+		else
+			v2 = nil
+		end
+		if isUnspacedScript(v2) then
+			local Success2, Result2 = pcall(utf8.codepoint, Text1, 1)
 			
-			if isUnspacedScript(if Success then Result else nil) then
+			if isUnspacedScript(if Success2 then Result2 else nil) then
 				return Text .. Text1
 			end
 		end
@@ -156,7 +167,7 @@ local function attach(Text: string, Text1)
 end
 
 return function(Text: string, p1)
-	-- upvalues: JoinPhraseModule (copy), endsSentence (copy), attach (copy), isUnspacedScript (copy), lowerFirstLetter (copy), dropClosingFullStop (copy), lastCodepoint (copy)
+	-- upvalues: JoinPhraseModule (copy), endsSentence (copy), attach (copy), isUnspacedScript (copy), lowerFirstLetter (copy), dropClosingFullStop (copy)
 	if string.find(Text, "%S") == nil then
 		return JoinPhraseModule(Text, p1)
 	end
@@ -172,6 +183,14 @@ return function(Text: string, p1)
 		return attach(Text, JoinPhraseModuleResult)
 	end
 	local Match: string = string.match(Text, "^(.-)[ \t]*$") or Text
-	local LastCodepointResult = lastCodepoint(Match)
-	return attach(Text, (dropClosingFullStop(if isUnspacedScript(LastCodepointResult) then JoinPhraseModuleResult else lowerFirstLetter(JoinPhraseModuleResult))))
+	local Success, Result = pcall(utf8.offset, Match, -1)
+	local v2 = nil
+	
+	if Success and Result ~= nil then
+		local Success1, Result1 = pcall(utf8.codepoint, Match, Result)
+		v2 = if Success1 then Result1 else nil
+	else
+		v2 = nil
+	end
+	return attach(Text, (dropClosingFullStop(if isUnspacedScript(v2) then JoinPhraseModuleResult else lowerFirstLetter(JoinPhraseModuleResult))))
 end

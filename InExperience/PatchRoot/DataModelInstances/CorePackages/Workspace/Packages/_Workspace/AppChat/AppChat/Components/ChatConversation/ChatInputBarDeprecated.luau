@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local SocialLibrariesModule = require(AppChat.SocialLibraries)
 local RoactModule = require(Parent.Roact)
 local Text = require(Parent.AppCommonLib).Text
 local GetTextSizeFunction = require(Parent.Style).GetTextSize
@@ -24,7 +20,7 @@ local WithSelectionCursorProviderFunction = UIBloxModule.App.SelectionImage.with
 local CursorKind = UIBloxModule.App.SelectionImage.CursorKind
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
-local CallbackInputBox = SocialLibrariesModule.Components.CallbackInputBox
+local CallbackInputBox = require(AppChat.SocialLibraries).Components.CallbackInputBox
 local ChatInputBoxDisabledModule = require(AppChat.Components.ChatConversation.ChatInputBoxDisabled)
 local SendButtonClickActionResultModule = require(AppChat.Analytics.Enums.SendButtonClickActionResult)
 local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppFeaturePolicies
@@ -264,11 +260,8 @@ function ChatInputBarDeprecated.renderContent(p1, IsDisabled)
 				if FrameHeight == 0 then
 					FrameHeight = p1.calculateInputBoxHeight(p1.state.inputText, BodyLargeFont, ScaledBaseSize, p1.state.chatBarWidth)
 				end
-				local _UDim = UDim.new(0, (math.max(p3.right - 6, 0)))
+				local _UDim: UDim = if IsDisabled then UDim.new(0, p3.right) else UDim.new(0, (math.max(p3.right - 6, 0)))
 				
-				if IsDisabled then
-					_UDim = UDim.new(0, p3.right)
-				end
 				return RoactModule.createElement("Frame", {
 					BorderSizePixel = 0,
 					BackgroundTransparency = 1,

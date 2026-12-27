@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules
 local BuilderIconsModule = require(CorePackages.Packages.BuilderIcons)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
-local FlagsModule = require(Modules.Settings.Flags)
 local SettingsPageFactoryModule = require(Modules.Settings.SettingsPageFactory)
-local FFlagRefactorInExpSettingsInDevelopment = FlagsModule.FFlagRefactorInExpSettingsInDevelopment
+local FFlagRefactorInExpSettingsInDevelopment = require(Modules.Settings.Flags).FFlagRefactorInExpSettingsInDevelopment
 local Utils = nil
 local Constants = nil
 
@@ -42,17 +38,12 @@ local function createGameSettings()
 		NewPage.PageOpen = false
 	end
 	
-	local Element = ReactModule.createElement(FoundationProvider, {
+	ReactRobloxModule.createRoot(NewPage.Page):render((ReactModule.createElement(FoundationProvider, {
 		colorMode = FoundationModule.Enums.ColorMode.Dark,
 		device = Utils.getDeviceType()
-	}, {})
-	ReactRobloxModule.createRoot(NewPage.Page):render(Element)
+	}, {})))
 	
 	return NewPage
 end
 
-if FFlagRefactorInExpSettingsInDevelopment then
-	return (createGameSettings())
-else
-	return require(Modules.Settings.Pages.GameSettings)
-end
+return if FFlagRefactorInExpSettingsInDevelopment then createGameSettings() else require(Modules.Settings.Pages.GameSettings)

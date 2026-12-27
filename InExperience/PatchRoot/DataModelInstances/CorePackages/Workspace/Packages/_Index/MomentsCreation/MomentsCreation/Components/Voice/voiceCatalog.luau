@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local GetFIntMomentsTTSDefaultVoiceIdModule = require(script:FindFirstAncestor("MomentsCreation").Flags.GetFIntMomentsTTSDefaultVoiceId)
-local List = {
+﻿local GetFIntMomentsTTSDefaultVoiceIdModule = require(script:FindFirstAncestor("MomentsCreation").Flags.GetFIntMomentsTTSDefaultVoiceId)
+local list = {
 	{
 		id = 9,
 		name = "Retro voice #1",
@@ -118,37 +115,37 @@ local List = {
 		gender = "female"
 	}
 }
-local T = {}
+local t = {}
 
-for _, Value in List do
-	T[Value.id] = Value
+for _, value in list do
+	t[value.id] = value
 end
-local Module = {
+local VoiceCatalogModule = {
 	getDefaultVoiceId = function()
 		-- upvalues: GetFIntMomentsTTSDefaultVoiceIdModule (copy)
 		return GetFIntMomentsTTSDefaultVoiceIdModule()
 	end,
 	getVoiceById = function(p1)
-		-- upvalues: T (copy)
-		return T[p1]
+		-- upvalues: t (copy)
+		return t[p1]
 	end
 }
 
-function Module.getOrderedVoices()
-	-- upvalues: Module (copy), T (copy), List (copy)
-	local DefaultVoiceId = Module.getDefaultVoiceId()
-	local List1 = {}
-	local Entry = T[DefaultVoiceId]
+function VoiceCatalogModule.getOrderedVoices()
+	-- upvalues: VoiceCatalogModule (copy), t (copy), list (copy)
+	local DefaultVoiceId = VoiceCatalogModule.getDefaultVoiceId()
+	local List = {}
+	local Entry = t[DefaultVoiceId]
 	
 	if Entry ~= nil then
-		table.insert(List1, Entry)
+		table.insert(List, Entry)
 	end
-	for _, Value in List do
-		if Value.id ~= DefaultVoiceId then
-			table.insert(List1, Value)
+	for _, value in list do
+		if value.id ~= DefaultVoiceId then
+			table.insert(List, value)
 		end
 	end
-	return List1
+	return List
 end
 
-return Module
+return VoiceCatalogModule

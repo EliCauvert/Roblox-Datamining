@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.6ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local ReactModule = require(Parent.React)
@@ -47,28 +44,28 @@ local FFlagLuaAppSduiFullBleedHero = require(Parent.SharedFlags).FFlagLuaAppSdui
 local FFlagLuaAppSduiGameDwell = require(Parent.SharedFlags).FFlagLuaAppSduiGameDwell
 local FFlagLuaAppSduiGameDwellDeferSend = require(Parent.SharedFlags).FFlagLuaAppSduiGameDwellDeferSend
 
-local function cellSizeFromSpan(p1, Scale, Scale1): UDim2
+local function _(p1, p2, p3): UDim2
 	local ColSpan = p1.colSpan or 1
 	local RowSpan = p1.rowSpan or 1
 	
-	return UDim2.new(ColSpan, Scale * (ColSpan - 1), RowSpan, Scale1 * (RowSpan - 1))
+	return UDim2.new(ColSpan, p2 * (ColSpan - 1), RowSpan, p3 * (RowSpan - 1))
 end
 
-local T = {}
+local t = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), ReactModule (copy), T (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), CryoModule (copy), UseCollectionLayoutFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), FFlagLuaAppSduiGameDwell (copy), CreateGameDwellObserverFunction (copy), FFlagLuaAppSduiGameDwellDeferSend (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), SendLegacyGameImpressionsForSduiModule (copy), UseTokensFunction (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), UsePreferredTextSizeLineBudgetFunction (copy), FFlagLuaAppSduiFullBleedHero (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), GetViewportAutoplayAnchorTileTagFunction (copy), FFlagSduiFixSearchTelemetry (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), ViewportAutoplayGridCellTag (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), CombineReactTagsFunction (copy), FFlagSduiCollectionGridRevealRows (copy), SduiCollectionGridRevealRowsModule (copy), CollectionGrid (copy), WaitForPropWrapper (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), ReactModule (copy), t (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), CryoModule (copy), UseCollectionLayoutFunction (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), GetImpressionsTagModule (copy), FFlagLuaAppSduiGameDwell (copy), CreateGameDwellObserverFunction (copy), FFlagLuaAppSduiGameDwellDeferSend (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), SendLegacyGameImpressionsForSduiModule (copy), UseTokensFunction (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), UsePreferredTextSizeLineBudgetFunction (copy), FFlagLuaAppSduiFullBleedHero (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), GetViewportAutoplayAnchorTileTagFunction (copy), FFlagSduiFixSearchTelemetry (copy), SduiCollectionAnalyticsBuilder (copy), FFlagSduiErrorPaths (copy), ViewportAutoplayGridCellTag (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), CombineReactTagsFunction (copy), FFlagSduiCollectionGridRevealRows (copy), SduiCollectionGridRevealRowsModule (copy), CollectionGrid (copy), WaitForPropWrapper (copy), FrameBoundsImpressionsTracker (copy), ScreenSizeImpressionsTracker (copy)
 	local FFlagLuaAppCompositionAlways1 = FFlagLuaAppCompositionAlways or (p1.appCompositionEnabled or p1.sduiContext.appCompositionEnabled)
 	local LayoutOrder = p1.layoutOrder
 	local SduiContext = p1.sduiContext
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), T (upval)
+		-- upvalues: p1 (copy), t (upval)
 		if p1.items == nil then
-			return T
+			return t
 		end
-		for _, Item in p1.items do
-			if p1.itemTemplateKey and Item.templateKey == nil then
-				Item.templateKey = p1.itemTemplateKey
+		for _, item in p1.items do
+			if p1.itemTemplateKey and item.templateKey == nil then
+				item.templateKey = p1.itemTemplateKey
 			end
 		end
 		return p1.items
@@ -80,17 +77,17 @@ return ReactModule.memo(function(p1)
 		-- upvalues: SduiContext (copy), p1 (copy)
 		return SduiContext.getPageLayoutConfig(p1.collectionItemSize)(p2)
 	end, { p1.collectionItemSize, SduiContext.getPageLayoutConfig }))) else UseCollectionLayoutParamsFunction(p1.collectionItemSize or CollectionItemSize.Small, UseStateResult, false, if p1.layoutOverrides then CryoModule.Dictionary.join(p1.layoutOverrides, {
-		overrideLoadMoreThreshold = math.huge,
+		overrideLoadMoreThreshold = 1e999,
 		sideMargin = p1.pageSideMargin
 	}) else {
-		overrideLoadMoreThreshold = math.huge,
+		overrideLoadMoreThreshold = 1e999,
 		sideMargin = p1.pageSideMargin
 	})
 	local Count = 0
 	
 	if UseMemoResult then
-		for _, Value in UseMemoResult do
-			if not Value.isBlank then
+		for _, value in UseMemoResult do
+			if not value.isBlank then
 				Count += 1
 			end
 		end
@@ -100,8 +97,7 @@ return ReactModule.memo(function(p1)
 	local ItemsPerRow1 = if FFlagLuaAppCompositionAlways1 then ItemsPerRow else UseSignalStateResult.numColumns
 	local Gutter = if FFlagLuaAppCompositionAlways1 then UseCollectionLayoutResult.gutter else UseSignalStateResult and UseSignalStateResult.columnGap or 0
 	local VerticalGap = if FFlagLuaAppCompositionAlways1 then UseCollectionLayoutResult.verticalGap else UseSignalStateResult and UseSignalStateResult.verticalPadding or 0
-	local ComponentType = FindAnalyticsFieldFunction("componentType", p1.analyticsContext.analyticsData or T) or SduiBuilder.getComponentType(p1.componentConfig, SduiContext)
-	local UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2 = UseCollectionAnalyticsContextFunction(p1.analyticsContext, ComponentType, ItemsPerRow1, Count, SduiContext, p1.startRow, p1.componentConfig.__isClientBinding)
+	local UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2 = UseCollectionAnalyticsContextFunction(p1.analyticsContext, FindAnalyticsFieldFunction("componentType", p1.analyticsContext.analyticsData or t) or SduiBuilder.getComponentType(p1.componentConfig, SduiContext), ItemsPerRow1, Count, SduiContext, p1.startRow, p1.componentConfig.__isClientBinding)
 	local UseRefResult1 = ReactModule.useRef({})
 	local UseCollectionImpressionsSignalResult, UseCollectionImpressionsSignalResult2 = UseCollectionImpressionsSignalFunction(p1.scrollViewPositionChangedSignal)
 	local UseResult = ReactModule.useCallback(function(_, _)
@@ -162,12 +158,13 @@ return ReactModule.memo(function(p1)
 				SendLegacyGameImpressionsForSduiModule(List, UseRefResult1.current, UseMemoResult, UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2.current, p1.startRow, SduiContext, p1.sendGameImpressions, UseCollectionAnalyticsContextResult2.current.itemsPerRow, ImpressionsTag)
 			end
 			ReportUnifiedLoggingImpressionsFunction(SduiContext, List, UseRefResult1.current, UseCollectionAnalyticsContextResult2.current)
+			
+			return
 		elseif List and #List > 0 then
-			local StringifyValueResult = if UseCollectionAnalyticsContextResult then SduiParseHelpers.stringifyValue(UseCollectionAnalyticsContextResult.analyticsData) else nil
 			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogImpressions, {
 				componentType = "CollectionGrid",
 				name = ImpressionsTag,
-				message = `Failed to log impressions. No configs. indexes: {table.concat(List, ",")} analytics: {StringifyValueResult}`
+				message = `Failed to log impressions. No configs. indexes: {table.concat(List, ",")} analytics: {if UseCollectionAnalyticsContextResult then SduiParseHelpers.stringifyValue(UseCollectionAnalyticsContextResult.analyticsData) else nil}`
 			}, SduiContext.appPage)
 		end
 	end, {
@@ -183,126 +180,109 @@ return ReactModule.memo(function(p1)
 	end, { UseResult1, p1.setLogImpressions })
 	local Scale = UseTokensFunction().Config.UI.Scale
 	local UsePreferredTextSizeLineBudgetResult = if FFlagSduiPreferredTextSizeLineBudgets then UsePreferredTextSizeLineBudgetFunction(p1.preferredTextSizeLineCount) else nil
-	local UseResult2 = ReactModule.useCallback(function(Scale1): number
-		-- upvalues: p1 (copy), Scale (copy), UsePreferredTextSizeLineBudgetResult (ref), FFlagLuaAppSduiFullBleedHero (upval)
-		local NewScale = Scale1 * p1.itemHeightFromWidth.Scale + p1.itemHeightFromWidth.Offset * Scale + (UsePreferredTextSizeLineBudgetResult or 0)
-		
-		return if FFlagLuaAppSduiFullBleedHero and p1.maxItemHeight then math.min(NewScale, p1.maxItemHeight * Scale) else NewScale
-	end, {
-		p1.itemHeightFromWidth,
-		Scale,
-		if FFlagSduiPreferredTextSizeLineBudgets then UsePreferredTextSizeLineBudgetResult else nil,
-		if FFlagLuaAppSduiFullBleedHero then p1.maxItemHeight else nil
-	})
-	local UseResult3 = ReactModule.useCallback(function(ComponentConfig, Index, Size, _)
-		-- upvalues: FFlagLuaAppSduiSearchResultsVideoPreview (upval), SduiContext (copy), GetViewportAutoplayAnchorTileTagFunction (upval), ReactModule (upval), SduiErrors (upval), ImpressionsTag (copy), FindAnalyticsFieldFunction (upval), T (upval), SduiBuilder (upval), FFlagSduiFixSearchTelemetry (upval), UseRefResult1 (copy), SduiCollectionAnalyticsBuilder (upval), FFlagSduiErrorPaths (upval), ViewportAutoplayGridCellTag (upval), GetSduiComponentWrapperFunction (upval), UseCollectionAnalyticsContextResult (copy), p1 (copy), VerticalGap (copy), SduiCollectionItemModule (upval), Gutter (copy), CombineReactTagsFunction (upval)
-		local ViewportAutoplayAnchorTileTag = if FFlagLuaAppSduiSearchResultsVideoPreview and SduiContext.videoPlaybackContext then GetViewportAutoplayAnchorTileTagFunction(Index) else nil
-		
-		if ComponentConfig and ComponentConfig.isBlank then
-			return ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				LayoutOrder = Index,
-				[ReactModule.Tag] = if FFlagLuaAppSduiSearchResultsVideoPreview then ViewportAutoplayAnchorTileTag else nil
-			}), "blank"
-		end
-		if not ComponentConfig then
-			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilItem, {
-				componentType = "CollectionGrid",
-				name = ImpressionsTag,
-				message = `Nil item in SduiCollectionGrid.renderItem at index {Index}`
-			}, SduiContext.appPage)
-			
-			return ReactModule.createElement(ReactModule.Fragment), "nil"
-		end
-		local ComponentType = FindAnalyticsFieldFunction("componentType", ComponentConfig.analyticsData or T) or SduiBuilder.getComponentType(ComponentConfig, SduiContext)
-		
-		if not ComponentType then
-			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, {
-				componentType = "CollectionGrid",
-				name = ImpressionsTag,
-				message = `Nil componentType in CollectionGrid.renderItem at index {Index}`
-			}, SduiContext.appPage)
-			
-			return ReactModule.createElement(ReactModule.Fragment), "nil"
-		end
-		local LocalAnalyticsData = {
-			itemPosition = Index,
-			itemComponentType = ComponentType,
-			componentType = ComponentType,
-			topicContentsIndex = ComponentConfig.realIndex,
-			topicDataPosition = if FFlagSduiFixSearchTelemetry then ComponentConfig.realIndex else nil
-		}
-		UseRefResult1.current[Index] = SduiCollectionAnalyticsBuilder.buildAndValidateItemAnalyticsData(SduiContext, ComponentConfig.analyticsData, nil, LocalAnalyticsData, ComponentType, nil, if FFlagSduiErrorPaths then ComponentConfig.errorContext else nil)
-		local ViewportAutoplayGridCellTag1 = if FFlagLuaAppSduiSearchResultsVideoPreview and SduiContext.videoPlaybackContext then ViewportAutoplayGridCellTag else nil
-		local ColSpan = if FFlagLuaAppSduiSearchResultsVideoPreview and ViewportAutoplayGridCellTag1 and ComponentConfig.spanOverride and (ComponentConfig.spanOverride.colSpan or 1) > 1 then ComponentConfig.spanOverride.colSpan else nil
-		local Element = ReactModule.createElement(GetSduiComponentWrapperFunction(ComponentConfig), {
-			componentConfig = ComponentConfig,
-			sduiContext = SduiContext,
-			parentAnalyticsContext = if ComponentConfig.__isClientBinding then nil else UseCollectionAnalyticsContextResult,
-			extraLocalProps = {
-				scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
-				verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
-				index = Index,
-				selectionOrder = if p1.disableSelectionOrder or not p1.selectionOrderBase then nil else p1.selectionOrderBase + Index,
-				alignmentType = if ComponentConfig.spanOverride == nil then nil else ComponentConfig.spanOverride.alignmentType,
-				cellVerticalPadding = if ComponentConfig.spanOverride == nil then nil else VerticalGap
-			},
-			debugName = `{ComponentType}_{Index}`,
-			localAnalyticsData = LocalAnalyticsData
-		})
-		local CreateElementFunction = ReactModule.createElement
-		local Data = {
-			index = Index,
-			impressionsTag = ImpressionsTag,
-			size = Size,
-			zIndex = -Index
-		}
-		local InnerWrapperSize = nil
-		
-		if ComponentConfig.spanOverride == nil then
-			InnerWrapperSize = nil
-		else
-			local SpanOverride = ComponentConfig.spanOverride
-			local ColSpan1 = SpanOverride.colSpan or 1
-			local RowSpan = SpanOverride.rowSpan or 1
-			InnerWrapperSize = UDim2.new(ColSpan1, Gutter * (ColSpan1 - 1), RowSpan, VerticalGap * (RowSpan - 1))
-		end
-		Data.innerWrapperSize = InnerWrapperSize
-		Data.tag = if FFlagLuaAppSduiSearchResultsVideoPreview then CombineReactTagsFunction(ViewportAutoplayAnchorTileTag, ViewportAutoplayGridCellTag1) else nil
-		Data.autoplayColSpan = if FFlagLuaAppSduiSearchResultsVideoPreview then ColSpan else nil
-		Data.autoplayCellHorizontalPadding = if FFlagLuaAppSduiSearchResultsVideoPreview and ColSpan then Gutter else nil
-		
-		return CreateElementFunction(SduiCollectionItemModule, Data, { Item = Element }), ComponentType or "unknown"
-	end, {
-		SduiContext, p1.analyticsContext, p1.scrollViewPositionChangedSignal,
-		p1.verticalScrollingFrameRef, UseCollectionAnalyticsContextResult,
-		ImpressionsTag, p1.index, p1.disableSelectionOrder, p1.selectionOrderBase,
-		Gutter, VerticalGap,
-		if FFlagLuaAppSduiSearchResultsVideoPreview then SduiContext.videoPlaybackContext else nil
-	})
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy)
-		local CloneElementResults = nil
-		
-		if p1.children then
-			CloneElementResults = {}
-			
-			for i, Child in p1.children do
-				CloneElementResults[i] = ReactModule.cloneElement(Child, {
-					parentAnalyticsContext = UseCollectionAnalyticsContextResult
-				})
-			end
-		end
-		return CloneElementResults
-	end, { UseCollectionAnalyticsContextResult, p1.children })
 	local GridProps = {
 		disableRelativeGap = true,
 		collectionItemSize = if FFlagLuaAppCompositionAlways1 then p1.collectionItemSize else nil,
 		verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
 		containerRef = UseStateResult2,
-		getItemHeight = UseResult2,
+		getItemHeight = ReactModule.useCallback(function(p2): number
+			-- upvalues: p1 (copy), Scale (copy), UsePreferredTextSizeLineBudgetResult (ref), FFlagLuaAppSduiFullBleedHero (upval)
+			local NewScale = p2 * p1.itemHeightFromWidth.Scale + p1.itemHeightFromWidth.Offset * Scale + (UsePreferredTextSizeLineBudgetResult or 0)
+			
+			return if FFlagLuaAppSduiFullBleedHero and p1.maxItemHeight then math.min(NewScale, p1.maxItemHeight * Scale) else NewScale
+		end, {
+			p1.itemHeightFromWidth,
+			Scale,
+			if FFlagSduiPreferredTextSizeLineBudgets then UsePreferredTextSizeLineBudgetResult else nil,
+			if FFlagLuaAppSduiFullBleedHero then p1.maxItemHeight else nil
+		}),
 		items = UseMemoResult,
-		renderItem = UseResult3,
+		renderItem = ReactModule.useCallback(function(ComponentConfig, Index, Size, _)
+			-- upvalues: FFlagLuaAppSduiSearchResultsVideoPreview (upval), SduiContext (copy), GetViewportAutoplayAnchorTileTagFunction (upval), ReactModule (upval), SduiErrors (upval), ImpressionsTag (copy), FindAnalyticsFieldFunction (upval), t (upval), SduiBuilder (upval), FFlagSduiFixSearchTelemetry (upval), UseRefResult1 (copy), SduiCollectionAnalyticsBuilder (upval), FFlagSduiErrorPaths (upval), ViewportAutoplayGridCellTag (upval), GetSduiComponentWrapperFunction (upval), UseCollectionAnalyticsContextResult (copy), p1 (copy), VerticalGap (copy), SduiCollectionItemModule (upval), Gutter (copy), CombineReactTagsFunction (upval)
+			local ViewportAutoplayAnchorTileTag = if FFlagLuaAppSduiSearchResultsVideoPreview and SduiContext.videoPlaybackContext then GetViewportAutoplayAnchorTileTagFunction(Index) else nil
+			
+			if ComponentConfig and ComponentConfig.isBlank then
+				return ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					LayoutOrder = Index,
+					[ReactModule.Tag] = if FFlagLuaAppSduiSearchResultsVideoPreview then ViewportAutoplayAnchorTileTag else nil
+				}), "blank"
+			end
+			if not ComponentConfig then
+				SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilItem, {
+					componentType = "CollectionGrid",
+					name = ImpressionsTag,
+					message = `Nil item in SduiCollectionGrid.renderItem at index {Index}`
+				}, SduiContext.appPage)
+				
+				return ReactModule.createElement(ReactModule.Fragment), "nil"
+			end
+			local ComponentType = FindAnalyticsFieldFunction("componentType", ComponentConfig.analyticsData or t) or SduiBuilder.getComponentType(ComponentConfig, SduiContext)
+			
+			if not ComponentType then
+				SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, {
+					componentType = "CollectionGrid",
+					name = ImpressionsTag,
+					message = `Nil componentType in CollectionGrid.renderItem at index {Index}`
+				}, SduiContext.appPage)
+				
+				return ReactModule.createElement(ReactModule.Fragment), "nil"
+			end
+			local LocalAnalyticsData = {
+				itemPosition = Index,
+				itemComponentType = ComponentType,
+				componentType = ComponentType,
+				topicContentsIndex = ComponentConfig.realIndex,
+				topicDataPosition = if FFlagSduiFixSearchTelemetry then ComponentConfig.realIndex else nil
+			}
+			UseRefResult1.current[Index] = SduiCollectionAnalyticsBuilder.buildAndValidateItemAnalyticsData(SduiContext, ComponentConfig.analyticsData, nil, LocalAnalyticsData, ComponentType, nil, if FFlagSduiErrorPaths then ComponentConfig.errorContext else nil)
+			local ViewportAutoplayGridCellTag1 = if FFlagLuaAppSduiSearchResultsVideoPreview and SduiContext.videoPlaybackContext then ViewportAutoplayGridCellTag else nil
+			local ColSpan = if FFlagLuaAppSduiSearchResultsVideoPreview and ViewportAutoplayGridCellTag1 and ComponentConfig.spanOverride and (ComponentConfig.spanOverride.colSpan or 1) > 1 then ComponentConfig.spanOverride.colSpan else nil
+			local Element = ReactModule.createElement(GetSduiComponentWrapperFunction(ComponentConfig), {
+				componentConfig = ComponentConfig,
+				sduiContext = SduiContext,
+				parentAnalyticsContext = if ComponentConfig.__isClientBinding then nil else UseCollectionAnalyticsContextResult,
+				extraLocalProps = {
+					scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
+					verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
+					index = Index,
+					selectionOrder = if p1.disableSelectionOrder or not p1.selectionOrderBase then nil else p1.selectionOrderBase + Index,
+					alignmentType = if ComponentConfig.spanOverride == nil then nil else ComponentConfig.spanOverride.alignmentType,
+					cellVerticalPadding = if ComponentConfig.spanOverride == nil then nil else VerticalGap
+				},
+				debugName = `{ComponentType}_{Index}`,
+				localAnalyticsData = LocalAnalyticsData
+			})
+			local CreateElementFunction = ReactModule.createElement
+			local config = {
+				index = Index,
+				impressionsTag = ImpressionsTag,
+				size = Size,
+				zIndex = -Index
+			}
+			local InnerWrapperSize = nil
+			
+			if ComponentConfig.spanOverride == nil then
+				InnerWrapperSize = nil
+			else
+				local SpanOverride = ComponentConfig.spanOverride
+				local ColSpan1 = SpanOverride.colSpan or 1
+				local RowSpan = SpanOverride.rowSpan or 1
+				InnerWrapperSize = UDim2.new(ColSpan1, Gutter * (ColSpan1 - 1), RowSpan, VerticalGap * (RowSpan - 1))
+			end
+			config.innerWrapperSize = InnerWrapperSize
+			config.tag = if FFlagLuaAppSduiSearchResultsVideoPreview then CombineReactTagsFunction(ViewportAutoplayAnchorTileTag, ViewportAutoplayGridCellTag1) else nil
+			config.autoplayColSpan = if FFlagLuaAppSduiSearchResultsVideoPreview then ColSpan else nil
+			config.autoplayCellHorizontalPadding = if FFlagLuaAppSduiSearchResultsVideoPreview and ColSpan then Gutter else nil
+			
+			return CreateElementFunction(SduiCollectionItemModule, config, { Item = Element }), ComponentType or "unknown"
+		end, {
+			SduiContext, p1.analyticsContext, p1.scrollViewPositionChangedSignal,
+			p1.verticalScrollingFrameRef, UseCollectionAnalyticsContextResult,
+			ImpressionsTag, p1.index, p1.disableSelectionOrder, p1.selectionOrderBase,
+			Gutter, VerticalGap,
+			if FFlagLuaAppSduiSearchResultsVideoPreview then SduiContext.videoPlaybackContext else nil
+		}),
 		numColumns = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.numColumns,
 		columnGap = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.columnGap,
 		sideMargin = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.sideMargin,
@@ -311,13 +291,9 @@ return ReactModule.memo(function(p1)
 		verticalPadding = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.verticalPadding,
 		headerComponent = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy)
-			if p1.headerComponent then
-				return ReactModule.cloneElement(p1.headerComponent, {
-					parentAnalyticsContext = UseCollectionAnalyticsContextResult
-				})
-			else
-				return nil
-			end
+			return if p1.headerComponent then ReactModule.cloneElement(p1.headerComponent, {
+				parentAnalyticsContext = UseCollectionAnalyticsContextResult
+			}) else nil
 		end, { UseCollectionAnalyticsContextResult, p1.headerComponent }),
 		testId = if p1.testId then p1.testId else "--sdui-collection-grid",
 		onReachedThresholdFromEnd = p1.onReachedThresholdFromEnd,
@@ -325,7 +301,21 @@ return ReactModule.memo(function(p1)
 		maxNumRows = p1.maxNumRows
 	}
 	
-	return ReactModule.createElement(ReactModule.Fragment, nil, CryoModule.Dictionary.join(UseMemoResult2 or T, {
+	return ReactModule.createElement(ReactModule.Fragment, nil, CryoModule.Dictionary.join(ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy)
+		local CloneElementResults = nil
+		
+		if p1.children then
+			CloneElementResults = {}
+			
+			for i, child in p1.children do
+				CloneElementResults[i] = ReactModule.cloneElement(child, {
+					parentAnalyticsContext = UseCollectionAnalyticsContextResult
+				})
+			end
+		end
+		return CloneElementResults
+	end, { UseCollectionAnalyticsContextResult, p1.children }) or t, {
 		CollectionGrid = if FFlagSduiCollectionGridRevealRows and (p1.initialFeedVisibleRows ~= nil or p1.visibleRowsPerReveal ~= nil) then if p1.setDisplayedRowCount == nil or p1.revealRowsComponent == nil then ReactModule.createElement(CollectionGrid, GridProps) else ReactModule.createElement(SduiCollectionGridRevealRowsModule, {
 			gridProps = GridProps,
 			sduiContext = p1.sduiContext,
@@ -364,14 +354,10 @@ return ReactModule.memo(function(p1)
 		}),
 		FocusNavActions = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy), UseStateResult (copy)
-			if p1.focusNavActionsComponent then
-				return ReactModule.cloneElement(p1.focusNavActionsComponent, {
-					parentAnalyticsContext = UseCollectionAnalyticsContextResult,
-					extraLocalProps = { guiObject = UseStateResult }
-				})
-			else
-				return nil
-			end
+			return if p1.focusNavActionsComponent then ReactModule.cloneElement(p1.focusNavActionsComponent, {
+				parentAnalyticsContext = UseCollectionAnalyticsContextResult,
+				extraLocalProps = { guiObject = UseStateResult }
+			}) else nil
 		end, {
 			UseCollectionAnalyticsContextResult,
 			p1.focusNavActionsComponent,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local LocalizationRoactContext = require(Parent.Localization).LocalizationRoactContext
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -14,20 +11,20 @@ return {
 		if ReactModule.useContext(LocalizationRoactContext) ~= nil then
 			return UseLocalizationFunction(List)
 		end
-		local T = {}
+		local t = {}
 		
-		for i, Value in pairs(List) do
+		for i, value in pairs(List) do
 			local Success, Result = pcall(function()
-				-- upvalues: RobloxTranslatorModule (upval), Value (copy)
-				return RobloxTranslatorModule:FormatByKey(Value)
+				-- upvalues: RobloxTranslatorModule (upval), value (copy)
+				return RobloxTranslatorModule:FormatByKey(value)
 			end)
 			
 			if Success then
-				T[i] = Result
+				t[i] = Result
 			else
-				T[i] = Value
+				t[i] = value
 			end
 		end
-		return T
+		return t
 	end
 }

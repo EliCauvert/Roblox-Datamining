@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local Parent = script:FindFirstAncestor("BugReporting").Parent
+﻿local Parent = script:FindFirstAncestor("BugReporting").Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
 local ScreenshotManager = require(Parent.TnSScreenshot).ScreenshotManager
@@ -20,24 +17,20 @@ local GuiService = DependenciesModule.guiService
 local RunService = DependenciesModule.runService
 local UserInputService = DependenciesModule.userInputService
 
-local function isVoiceEnabled(p1, UserId)
+local function _(p1, UserId)
 	local Success, Result = pcall(function()
 		-- upvalues: UserId (copy), p1 (copy)
-		if UserId then
-			return p1:IsVoiceEnabledForUserIdAsync(UserId)
-		else
-			return false
-		end
+		return if UserId then p1:IsVoiceEnabledForUserIdAsync(UserId) else false
 	end)
 	
 	return Success and Result
 end
 
-local function safeReportDeviceLogs(LogReporterService, UserId, PlaceId, p1) --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1, UserId, p2, p3)
 	-- upvalues: BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), LogReporterService (copy), UserId (copy), PlaceId (copy), p1 (copy)
-		return (if BugReportOmitDeviceLogUserId then ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, p1, { omitUserId = true }) else ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, p1)).url
+		-- upvalues: BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), p1 (copy), UserId (copy), p2 (copy), p3 (copy)
+		return (if BugReportOmitDeviceLogUserId then ReportDeviceLogsFunction(p1, UserId, p2, p3, { omitUserId = true }) else ReportDeviceLogsFunction(p1, UserId, p2, p3)).url
 	end)
 	
 	if not Success then
@@ -47,7 +40,7 @@ local function safeReportDeviceLogs(LogReporterService, UserId, PlaceId, p1) --[
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), DependenciesModule (copy), AppCommonLibModule (copy), BugReporterCounterName (copy), ScreenshotManager (copy), SharedConstantsModule (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (copy), RunService (copy), BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), PostBugReportApiModule (copy), DashModule (copy), BugReporterInExpBackdropModule (copy), BugReporterModalContainerModule (copy), GuiService (copy), UserInputService (copy), safeReportDeviceLogs (copy)
+	-- upvalues: ReactModule (copy), DependenciesModule (copy), AppCommonLibModule (copy), BugReporterCounterName (copy), ScreenshotManager (copy), SharedConstantsModule (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (copy), RunService (copy), BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), PostBugReportApiModule (copy), DashModule (copy), BugReporterInExpBackdropModule (copy), BugReporterModalContainerModule (copy), GuiService (copy), UserInputService (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local OnCloseFunction = p1.onClose
 	ReactModule.useEffect(function()
@@ -112,7 +105,7 @@ return function(p1)
 	end, {})
 	local OnReportCompleteFunction = p1.onReportComplete
 	local UseResult = ReactModule.useCallback(function(p2, p3)
-		-- upvalues: DependenciesModule (upval), BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), MutedErrorFunction (upval), BugReporterCounterName (upval), PostBugReportApiModule (upval), DashModule (upval), OnReportCompleteFunction (copy), safeReportDeviceLogs (upval)
+		-- upvalues: DependenciesModule (upval), BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), MutedErrorFunction (upval), BugReporterCounterName (upval), PostBugReportApiModule (upval), DashModule (upval), OnReportCompleteFunction (copy)
 		local LocalPlayer = DependenciesModule.localPlayer
 		local UserId = LocalPlayer and LocalPlayer.UserId or 0
 		local DisplayName = LocalPlayer and LocalPlayer.DisplayName or ""
@@ -121,20 +114,24 @@ return function(p1)
 		local VoiceChatService = DependenciesModule.voiceChatService
 		local Success, Result = pcall(function()
 			-- upvalues: UserId (copy), VoiceChatService (copy)
-			if UserId then
-				return VoiceChatService:IsVoiceEnabledForUserIdAsync(UserId)
-			else
-				return false
-			end
+			return if UserId then VoiceChatService:IsVoiceEnabledForUserIdAsync(UserId) else false
 		end)
 		local Result1 = Success and Result
-		local SafeReportDeviceLogsResult = safeReportDeviceLogs(LogReporterService, UserId, PlaceId, Result1)
+		local Success1, Result2 = pcall(function()
+			-- upvalues: BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), LogReporterService (copy), UserId (copy), PlaceId (copy), Result1 (copy)
+			return (if BugReportOmitDeviceLogUserId then ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1, { omitUserId = true }) else ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1)).url
+		end)
+		
+		if not Success1 then
+			MutedErrorFunction(`Failed to report device logs: {Result2}`)
+		end
+		local Result2_1 = Success1 and Result2 or ""
 		p2.reportCounter(BugReporterCounterName.ReportSubmitted)
 		p2.reportMilestone(BugReporterCounterName.ReportSubmitted, { screen = p3.additionalInfo.screen })
 		PostBugReportApiModule(DependenciesModule.networking, DashModule.join(p3, {
 			userId = UserId,
 			userDisplayName = DisplayName,
-			logUrl = SafeReportDeviceLogsResult
+			logUrl = Result2_1
 		})):andThen(function(Result)
 			-- upvalues: p2 (copy), BugReporterCounterName (upval), OnReportCompleteFunction (upval)
 			p2.reportCounter(BugReporterCounterName.ReportSucceeded)
@@ -150,22 +147,18 @@ return function(p1)
 		end)
 	end, { OnReportCompleteFunction })
 	
-	if UseStateResult == nil then
-		return nil
-	else
-		return ReactModule.createElement(BugReporterInExpBackdropModule, nil, {
-			Modal = ReactModule.createElement(BugReporterModalContainerModule, {
-				screen = "InExperienceReportMenu",
-				guiService = GuiService,
-				runService = RunService,
-				userInputService = UserInputService,
-				systemInfoProtocol = DependenciesModule.systemInfoProtocol,
-				screenshotLocalId = UseStateResult.screenshotLocalId,
-				onScreenshotUploaded = UseStateResult.onScreenshotUploaded,
-				onSubmitBugReport = UseResult,
-				logger = UseStateResult.logger,
-				onDismiss = OnCloseFunction
-			})
+	return if UseStateResult == nil then nil else ReactModule.createElement(BugReporterInExpBackdropModule, nil, {
+		Modal = ReactModule.createElement(BugReporterModalContainerModule, {
+			screen = "InExperienceReportMenu",
+			guiService = GuiService,
+			runService = RunService,
+			userInputService = UserInputService,
+			systemInfoProtocol = DependenciesModule.systemInfoProtocol,
+			screenshotLocalId = UseStateResult.screenshotLocalId,
+			onScreenshotUploaded = UseStateResult.onScreenshotUploaded,
+			onSubmitBugReport = UseResult,
+			logger = UseStateResult.logger,
+			onDismiss = OnCloseFunction
 		})
-	end
+	})
 end

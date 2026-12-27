@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+﻿local CreateUsersStoreModule = require(script.createUsersStore)
 
-local SignalsModule = require(script:FindFirstAncestor("Moments").Parent.Signals)
-local CreateUsersStoreModule = require(script.createUsersStore)
-
-return SignalsModule.createComputed(function(_)
+return require(script:FindFirstAncestor("Moments").Parent.Signals).createComputed(function(_)
 	-- upvalues: CreateUsersStoreModule (copy)
 	return CreateUsersStoreModule()
 end)

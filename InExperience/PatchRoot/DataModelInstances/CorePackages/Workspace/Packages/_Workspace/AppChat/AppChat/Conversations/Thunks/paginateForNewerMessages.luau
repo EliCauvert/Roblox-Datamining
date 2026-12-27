@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnableReactions
@@ -10,14 +7,14 @@ local _ = require(AppChat.Models.ConversationChannels)
 local GetMessageReactionsStoreModule = require(AppChat.Stores.GetMessageReactionsStore)
 local AppChatNewMessageFetchMaxDepth = game:DefineFastInt("AppChatNewMessageFetchMaxDepth", 10)
 
-local function isMessageAlreadyInConversation(p1, p2): boolean --[[ Line: 20 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2): boolean
 	return p1.messages:Get(p2) ~= nil
 end
 
 local function fetchOlderMessages(p1, p2, p3)
-	-- upvalues: FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy), AppChatNewMessageFetchMaxDepth (copy), AppChatPaginateForNewerMessages (copy), AppChatNetworkingModule (copy), fetchOlderMessages (copy), isMessageAlreadyInConversation (copy)
+	-- upvalues: FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy), AppChatNewMessageFetchMaxDepth (copy), AppChatPaginateForNewerMessages (copy), AppChatNetworkingModule (copy), fetchOlderMessages (copy)
 	return function(p4)
-		-- upvalues: FFlagAppChatEnableReactions (upval), p2 (copy), GetMessageReactionsStoreModule (upval), p3 (copy), AppChatNewMessageFetchMaxDepth (upval), AppChatPaginateForNewerMessages (upval), p1 (copy), AppChatNetworkingModule (upval), fetchOlderMessages (upval), isMessageAlreadyInConversation (upval)
+		-- upvalues: FFlagAppChatEnableReactions (upval), p2 (copy), GetMessageReactionsStoreModule (upval), p3 (copy), AppChatNewMessageFetchMaxDepth (upval), AppChatPaginateForNewerMessages (upval), p1 (copy), AppChatNetworkingModule (upval), fetchOlderMessages (upval)
 		if FFlagAppChatEnableReactions and p2.responseBody then
 			GetMessageReactionsStoreModule(false).ingestMessageReactions(p2.responseBody.messages)
 		end
@@ -45,7 +42,7 @@ local function fetchOlderMessages(p1, p2, p3)
 			
 			return
 		end
-		if isMessageAlreadyInConversation(p1, Id) then
+		if p1.messages:Get(Id) ~= nil then
 			AppChatPaginateForNewerMessages:debug("Last message already in conversation, we've caught up")
 			
 			return
@@ -70,14 +67,14 @@ return function(p1)
 		
 		return p2:dispatch(AppChatNetworkingModule.rodux.GetOlderMessages.API(p1.id, nil)):andThen(function(Result)
 			-- upvalues: p2 (copy), p1 (upval), FFlagAppChatEnableReactions (upval), GetMessageReactionsStoreModule (upval), AppChatNewMessageFetchMaxDepth (upval), AppChatPaginateForNewerMessages (upval), AppChatNetworkingModule (upval), fetchOlderMessages (upval)
-			local A = 0
+			local v1 = 0
 			
 			return p2:dispatch(function(p3)
-				-- upvalues: FFlagAppChatEnableReactions (upval), Result (copy), GetMessageReactionsStoreModule (upval), A (copy), AppChatNewMessageFetchMaxDepth (upval), AppChatPaginateForNewerMessages (upval), p1 (copy), AppChatNetworkingModule (upval), fetchOlderMessages (upval)
+				-- upvalues: FFlagAppChatEnableReactions (upval), Result (copy), GetMessageReactionsStoreModule (upval), v1 (copy), AppChatNewMessageFetchMaxDepth (upval), AppChatPaginateForNewerMessages (upval), p1 (copy), AppChatNetworkingModule (upval), fetchOlderMessages (upval)
 				if FFlagAppChatEnableReactions and Result.responseBody then
 					GetMessageReactionsStoreModule(false).ingestMessageReactions(Result.responseBody.messages)
 				end
-				if AppChatNewMessageFetchMaxDepth <= A then
+				if AppChatNewMessageFetchMaxDepth <= v1 then
 					AppChatPaginateForNewerMessages:warning("Reached max depth {} of fetching new messages", AppChatNewMessageFetchMaxDepth)
 					
 					return
@@ -101,7 +98,7 @@ return function(p1)
 					
 					return
 				end
-				if isMessageAlreadyInConversation(p1, Id) then
+				if p1.messages:Get(Id) ~= nil then
 					AppChatPaginateForNewerMessages:debug("Last message already in conversation, we've caught up")
 					
 					return
@@ -109,8 +106,8 @@ return function(p1)
 				AppChatPaginateForNewerMessages:trace("Fetching for the next page of messages using cursor: {}", NextCursor)
 				
 				return p3:dispatch(AppChatNetworkingModule.rodux.GetOlderMessages.API(p1.id, NextCursor)):andThen(function(Result)
-					-- upvalues: p3 (copy), fetchOlderMessages (upval), p1 (upval), A (upval)
-					return p3:dispatch(fetchOlderMessages(p1, Result, A + 1))
+					-- upvalues: p3 (copy), fetchOlderMessages (upval), p1 (upval), v1 (upval)
+					return p3:dispatch(fetchOlderMessages(p1, Result, v1 + 1))
 				end):catch(function(Err)
 					-- upvalues: AppChatPaginateForNewerMessages (upval)
 					AppChatPaginateForNewerMessages:warning("AppChatNetworking failure in fetchOlderMessages of refreshing new messages: {}", Err)

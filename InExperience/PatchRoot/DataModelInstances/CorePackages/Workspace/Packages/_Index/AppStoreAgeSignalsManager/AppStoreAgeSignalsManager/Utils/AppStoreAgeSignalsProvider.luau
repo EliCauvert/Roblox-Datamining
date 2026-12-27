@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("AppStoreAgeSignalsManager").Parent
+﻿local Parent = script:FindFirstAncestor("AppStoreAgeSignalsManager").Parent
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -43,6 +40,8 @@ return {
 			
 			if v2 then
 				Callback1({ eligible = v2.eligible, signalSource = Name })
+				
+				return
 			else
 				Callback("Failed to decode eligibility response as JSON")
 			end
@@ -70,6 +69,8 @@ return {
 			
 			if v1.ok then
 				Callback1()
+				
+				return
 			else
 				Callback(string.format("Publish result failed with HTTP status: %d", v1.status))
 			end

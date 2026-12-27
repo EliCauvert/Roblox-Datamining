@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
 
 return function()
 	-- upvalues: ReactModule (copy)
@@ -15,8 +12,12 @@ return function()
 				-- upvalues: UseRefResult (upval), Current (copy)
 				if UseRefResult.current == Current then
 					Current.CanvasPosition = Vector2.new(0, 0)
+					
+					return
 				end
 			end)
+			
+			return
 		end
 	end, {})
 	

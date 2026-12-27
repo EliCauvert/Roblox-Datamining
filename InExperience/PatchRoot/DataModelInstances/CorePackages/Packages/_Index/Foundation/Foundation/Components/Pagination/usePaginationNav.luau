@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local PaginationDirectionModule = require(Foundation.Enums.PaginationDirection)
@@ -24,9 +21,13 @@ local function useNavCallbacks(Gui, p1)
 			if Backward == PaginationDirectionModule.Last then
 				if Gui.count ~= nil then
 					Gui.onActivated(Gui.count)
+					
+					return
 				end
 			elseif Backward == PaginationDirectionModule.Backward then
 				Gui.onActivated(Gui.page - 1)
+				
+				return
 			else
 				Gui.onActivated(Gui.page + 1)
 			end
@@ -35,16 +36,16 @@ local function useNavCallbacks(Gui, p1)
 	}
 end
 
-local function mergeNavPaginationLayoutProps(Gui, p1, Ref) --[[ Line: 85 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2, Ref)
 	-- upvalues: WithCommonPropsModule (copy)
-	local WithCommonPropsModuleResult = WithCommonPropsModule(Gui, p1)
+	local WithCommonPropsModuleResult = WithCommonPropsModule(p1, p2)
 	WithCommonPropsModuleResult.ref = Ref
 	
 	return WithCommonPropsModuleResult
 end
 
 return function(Gui, p1, p2)
-	-- upvalues: ReactModule (copy), PaginationSlotsUtilsModule (copy), UsePaginationSelectionChainModule (copy), useNavCallbacks (copy), NavPaginationLayoutModule (copy), WithCommonPropsModule (copy), mergeNavPaginationLayoutProps (copy)
+	-- upvalues: ReactModule (copy), PaginationSlotsUtilsModule (copy), UsePaginationSelectionChainModule (copy), useNavCallbacks (copy), NavPaginationLayoutModule (copy), WithCommonPropsModule (copy)
 	local DisabledState = p1.disabledState
 	local UsePaginationSelectionChainModuleResult = UsePaginationSelectionChainModule(ReactModule.useMemo(function()
 		-- upvalues: PaginationSlotsUtilsModule (upval), p1 (copy), DisabledState (copy)
@@ -73,10 +74,9 @@ return function(Gui, p1, p2)
 	return {
 		selection = UsePaginationSelectionChainModuleResult,
 		createLayout = ReactModule.useCallback(function(PageContent, Ref)
-			-- upvalues: ReactModule (upval), NavPaginationLayoutModule (upval), Gui (copy), DisabledState (copy), UseNavCallbacksResult (copy), UsePaginationSelectionChainModuleResult (copy), p1 (copy), WithCommonPropsModule (upval), mergeNavPaginationLayoutProps (upval)
+			-- upvalues: ReactModule (upval), NavPaginationLayoutModule (upval), Gui (copy), DisabledState (copy), UseNavCallbacksResult (copy), UsePaginationSelectionChainModuleResult (copy), p1 (copy), WithCommonPropsModule (upval)
 			local CreateElementFunction = ReactModule.createElement
-			
-			return CreateElementFunction(NavPaginationLayoutModule, mergeNavPaginationLayoutProps(Gui, {
+			local WithCommonPropsModuleResult = WithCommonPropsModule(Gui, {
 				pageContent = PageContent,
 				size = Gui.size,
 				isBackDisabled = DisabledState.isBackDisabled,
@@ -87,7 +87,10 @@ return function(Gui, p1, p2)
 				selection = UsePaginationSelectionChainModuleResult,
 				hasFirstLastButtons = p1.hasFirstLastButtons,
 				testId = Gui.testId
-			}, Ref))
+			})
+			WithCommonPropsModuleResult.ref = Ref
+			
+			return CreateElementFunction(NavPaginationLayoutModule, WithCommonPropsModuleResult)
 		end, {
 			p1.hasFirstLastButtons, DisabledState.isBackDisabled,
 			DisabledState.isForwardDisabled, DisabledState.isLastDisabled,

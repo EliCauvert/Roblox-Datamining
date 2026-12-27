@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local _ = require(AvatarWorkshop.Stores.Creators.createExperienceAvatarSupportStore)
 local HumanoidDescriptionAssetsModule = require(AvatarWorkshop.Utils.HumanoidDescriptionAssets)
 local _ = require(AvatarWorkshop.PreBuildFilters.PreBuildFilterTypes)
 
-local function supportsStaticFacialAnimation()
+local function _()
 	return game:GetEngineFeature("EnableFacsDisableOverride2")
 end
 
-local Set = {
+local config = {
 	[Enum.AccessoryType.TShirt] = true,
 	[Enum.AccessoryType.Shirt] = true,
 	[Enum.AccessoryType.Pants] = true,
@@ -29,25 +26,25 @@ local function withoutAmbiguousHeads(List)
 	end
 	local AvatarAssetTypes = {}
 	
-	for _, Value in List do
-		if Value ~= Enum.AvatarAssetType.Head then
-			table.insert(AvatarAssetTypes, Value)
+	for _, value in List do
+		if value ~= Enum.AvatarAssetType.Head then
+			table.insert(AvatarAssetTypes, value)
 		end
 	end
 	return AvatarAssetTypes
 end
 
 local function removeUnobserved(HumanoidDescription, p1)
-	-- upvalues: HumanoidDescriptionAssetsModule (copy), withoutAmbiguousHeads (copy), Set (copy)
+	-- upvalues: HumanoidDescriptionAssetsModule (copy), withoutAmbiguousHeads (copy), config (copy)
 	if p1.unobservedAssetTypes and #p1.unobservedAssetTypes > 0 then
 		HumanoidDescriptionAssetsModule.clearAssetTypes(HumanoidDescription, (withoutAmbiguousHeads(p1.unobservedAssetTypes)))
 	end
 	if p1.isLayeredClothingObserved == false then
 		local List = {}
 		
-		for _, Value in HumanoidDescriptionAssetsModule.getAccessories(HumanoidDescription) do
-			if not Value.IsLayered or not Set[Value.AccessoryType] then
-				table.insert(List, Value)
+		for _, value in HumanoidDescriptionAssetsModule.getAccessories(HumanoidDescription) do
+			if not value.IsLayered or not config[value.AccessoryType] then
+				table.insert(List, value)
 			end
 		end
 		HumanoidDescription:SetAccessories(List, true)

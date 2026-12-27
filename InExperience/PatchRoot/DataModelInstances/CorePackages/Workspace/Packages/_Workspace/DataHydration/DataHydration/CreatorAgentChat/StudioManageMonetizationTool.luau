@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local _ = require(script.Parent.types)
 local MonetizationClientToolModule = require(script.Parent.monetizationClientTool)
 local FFlagCreatorAgentChatMonetizationOneConsentModule = require(script.Parent.FFlagCreatorAgentChatMonetizationOneConsent)
@@ -9,20 +6,20 @@ local FFlagBuildExperienceRemoveDevProductPriceCap = require(Parent.SharedFlags)
 local FFlagBuildExperienceGamePassRemoveFromInventory = require(Parent.SharedFlags).FFlagBuildExperienceGamePassRemoveFromInventory
 local StudioManageDevProductToolModule = require(script.Parent.StudioManageDevProductTool)
 local StudioManageGamePassToolModule = require(script.Parent.StudioManageGamePassTool)
-local ToolName = StudioManageDevProductToolModule.TOOL_NAME
-local MaximumSafeInteger = MonetizationClientToolModule.MAXIMUM_SAFE_INTEGER
+local TOOLNAME = StudioManageDevProductToolModule.TOOL_NAME
+local MAXIMUMSAFEINTEGER = MonetizationClientToolModule.MAXIMUM_SAFE_INTEGER
 local Text = "Per-kind ranges are checked on the client: developerProduct " .. (if FFlagBuildExperienceRemoveDevProductPriceCap then "at least 1" else "1 through 100") .. ", gamePass 1 through 999,999,999, subscription at least 49."
-local Config = {
+local config = {
 	developerproduct = "developerProduct",
 	gamepass = "gamePass",
 	subscription = "subscription"
 }
-local Config1 = {
+local config1 = {
 	developerProduct = "productId",
 	gamePass = "gamePassId",
 	subscription = "subscriptionId"
 }
-local Config2 = {
+local config2 = {
 	developerProduct = {
 		"gamePassId",
 		"subscriptionId",
@@ -39,32 +36,28 @@ local Config2 = {
 	subscription = { "productId", "gamePassId" }
 }
 
-local function resolveKind(p1) --[[ Line: 79 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: Config (copy)
-	return if typeof(p1) == "table" and typeof(p1.kind) == "string" then Config[string.lower(p1.kind)] else nil
+local function resolveKind(p1)
+	-- upvalues: config (copy)
+	return if typeof(p1) == "table" and typeof(p1.kind) == "string" then config[string.lower(p1.kind)] else nil
 end
 
 local function describeKindError(p1): string
-	if typeof(p1) == "table" and p1.kind ~= nil then
-		return ("Unsupported kind '%s'. Use developerProduct, gamePass or subscription."):format((tostring(p1.kind)))
-	else
-		return "kind is required: developerProduct, gamePass or subscription."
-	end
+	return if typeof(p1) == "table" and p1.kind ~= nil then ("Unsupported kind '%s'. Use developerProduct, gamePass or subscription."):format((tostring(p1.kind))) else "kind is required: developerProduct, gamePass or subscription."
 end
 
 local function findCrossKindError(p1, Kind)
-	-- upvalues: Config2 (copy), Config1 (copy), FFlagBuildExperienceGamePassRemoveFromInventory (copy)
-	for _, Value in Config2[Kind] do
-		if p1[Value] ~= nil then
-			local Setting = Config1[Kind]
+	-- upvalues: config2 (copy), config1 (copy), FFlagBuildExperienceGamePassRemoveFromInventory (copy)
+	for _, value in config2[Kind] do
+		if p1[value] ~= nil then
+			local Entry = config1[Kind]
 			
-			return if string.sub(Value, -2) == "Id" then ("%s does not apply to kind=%s. Use %s."):format(Value, Kind, Setting) else ("%s does not apply to kind=%s."):format(Value, Kind)
+			return if string.sub(value, -2) == "Id" then ("%s does not apply to kind=%s. Use %s."):format(value, Kind, Entry) else ("%s does not apply to kind=%s."):format(value, Kind)
 		end
 	end
 	return if Kind == "subscription" or typeof(p1.action) ~= "string" or string.lower(p1.action) ~= "delete" then if FFlagBuildExperienceGamePassRemoveFromInventory and Kind ~= "gamePass" and typeof(p1.action) == "string" and string.lower(p1.action) == "removefrominventory" then "removeFromInventory is only supported for kind=gamePass." else nil else "delete is only supported for kind=subscription."
 end
 
-local Data = {
+local config3 = {
 	developerProduct = function(p2)
 		-- upvalues: StudioManageDevProductToolModule (copy)
 		return StudioManageDevProductToolModule.parseManageDevProductInput(p2), nil
@@ -76,7 +69,7 @@ local Data = {
 	subscription = require(script.Parent.StudioManageSubscriptionTool).parseInput
 }
 
-local function withLegacyKind(Tbl) --[[ Line: 182 | Recovered 1 call inlined by the compiler ]]
+local function _(Tbl)
 	if typeof(Tbl) == "table" then
 		local Copy = table.clone(Tbl)
 		Copy.kind = "developerProduct"
@@ -92,13 +85,13 @@ return {
 	KINDS = { "developerProduct", "gamePass", "subscription" },
 	resolveKind = resolveKind,
 	createLocalToolDefinition = function(List)
-		-- upvalues: FFlagBuildExperienceGamePassRemoveFromInventory (copy), MaximumSafeInteger (copy), Text (copy), FFlagCreatorAgentChatMonetizationOneConsentModule (copy)
-		local T = {}
+		-- upvalues: FFlagBuildExperienceGamePassRemoveFromInventory (copy), MAXIMUMSAFEINTEGER (copy), Text (copy), FFlagCreatorAgentChatMonetizationOneConsentModule (copy)
+		local t = {}
 		
-		for _, Value in List do
-			T[Value] = true
+		for _, value in List do
+			t[value] = true
 		end
-		local IsGamePass: boolean = T.gamePass == true or T.subscription == true
+		local IsGamePass: boolean = t.gamePass == true or t.subscription == true
 		local List1 = {
 			"create",
 			"list",
@@ -107,10 +100,10 @@ return {
 			"deactivate"
 		}
 		
-		if T.subscription then
+		if t.subscription then
 			table.insert(List1, "delete")
 		end
-		if FFlagBuildExperienceGamePassRemoveFromInventory and T.gamePass then
+		if FFlagBuildExperienceGamePassRemoveFromInventory and t.gamePass then
 			table.insert(List1, "removeFromInventory")
 		end
 		return {
@@ -127,25 +120,25 @@ return {
 					priceInRobux = {
 						type = "integer",
 						minimum = 1,
-						maximum = MaximumSafeInteger,
+						maximum = MAXIMUMSAFEINTEGER,
 						description = Text
 					},
-					productId = if T.developerProduct then { type = "integer" } else nil,
-					gamePassId = if T.gamePass then {
+					productId = if t.developerProduct then { type = "integer" } else nil,
+					gamePassId = if t.gamePass then {
 						type = "integer",
 						minimum = 1,
-						maximum = MaximumSafeInteger
+						maximum = MAXIMUMSAFEINTEGER
 					} else nil,
-					subscriptionId = if T.subscription then { type = "string" } else nil,
-					productType = if T.subscription then {
+					subscriptionId = if t.subscription then { type = "string" } else nil,
+					productType = if t.subscription then {
 						type = "string",
 						enum = { "consumable", "currency", "durable" }
 					} else nil,
-					cancelRenewals = if T.subscription then { type = "boolean" } else nil,
+					cancelRenewals = if t.subscription then { type = "boolean" } else nil,
 					imageAssetId = {
 						type = "integer",
 						minimum = 1,
-						maximum = MaximumSafeInteger
+						maximum = MAXIMUMSAFEINTEGER
 					},
 					createAndGoLive = if FFlagCreatorAgentChatMonetizationOneConsentModule and IsGamePass then {
 						type = "boolean",
@@ -156,21 +149,21 @@ return {
 		}
 	end,
 	forKind = function(Kind, p2)
-		-- upvalues: Config (copy), MonetizationClientToolModule (copy), ToolName (copy), describeKindError (copy), findCrossKindError (copy), Data (copy), resolveKind (copy), withLegacyKind (copy)
-		local function isKindEnabled(Kind): boolean --[[ Line: 196 | Recovered 2 calls inlined by the compiler ]]
+		-- upvalues: config (copy), MonetizationClientToolModule (copy), TOOLNAME (copy), describeKindError (copy), findCrossKindError (copy), config3 (copy), resolveKind (copy)
+		local function _(p3): boolean
 			-- upvalues: p2 (copy)
-			return Kind == "developerProduct" or (p2 == nil or p2[Kind] == true)
+			return p3 == "developerProduct" or (p2 == nil or p2[p3] == true)
 		end
 		
-		local function ownsRequest(p3): boolean
-			-- upvalues: Config (upval), Kind (copy), p2 (copy), isKindEnabled (copy), resolveKind (upval)
-			local ResolveKindResult = resolveKind(p3)
+		local _ = function(p3): boolean
+			-- upvalues: config (upval), Kind (copy), p2 (copy)
+			local Entry = if typeof(p3) == "table" and typeof(p3.kind) == "string" then config[string.lower(p3.kind)] else nil
 			
-			return if ResolveKindResult == nil then Kind == "developerProduct" else ResolveKindResult == Kind or Kind == "developerProduct" and not isKindEnabled(ResolveKindResult)
+			return if Entry == nil then Kind == "developerProduct" else Entry == Kind or Kind == "developerProduct" and not (Entry == "developerProduct" or (p2 == nil or p2[Entry] == true))
 		end
 		
 		local function findRequestInTurnState(p3, Tbl)
-			-- upvalues: MonetizationClientToolModule (upval), Kind (copy), ToolName (upval), Config (upval), p2 (copy), isKindEnabled (copy), withLegacyKind (upval), resolveKind (upval)
+			-- upvalues: MonetizationClientToolModule (upval), Kind (copy), TOOLNAME (upval), config (upval), p2 (copy)
 			local T = if Tbl == nil then {} else table.clone(Tbl)
 			local ManageMonetization = nil
 			local ManageMonetization2 = nil
@@ -182,17 +175,24 @@ return {
 					if Kind ~= "developerProduct" then
 						return nil, nil, nil, nil
 					end
-					local RequestInTurnState, RequestInTurnState2, RequestInTurnState3, RequestInTurnState4 = MonetizationClientToolModule.findRequestInTurnState(p3, ToolName, T)
+					local RequestInTurnState, RequestInTurnState2, RequestInTurnState3, RequestInTurnState4 = MonetizationClientToolModule.findRequestInTurnState(p3, TOOLNAME, T)
 					
 					if RequestInTurnState == nil then
 						return nil, nil, nil, nil
 					end
-					local WithLegacyKindResult = withLegacyKind(RequestInTurnState2)
-					return RequestInTurnState, WithLegacyKindResult, RequestInTurnState3, RequestInTurnState4
+					local RequestInTurnState1 = nil
+					if typeof(RequestInTurnState2) == "table" then
+						local Copy = table.clone(RequestInTurnState2)
+						Copy.kind = "developerProduct"
+						RequestInTurnState1 = Copy
+					else
+						RequestInTurnState1 = RequestInTurnState2
+					end
+					return RequestInTurnState, RequestInTurnState1, RequestInTurnState3, RequestInTurnState4
 				else
-					local ResolveKindResult = resolveKind(ManageMonetization2)
+					local Entry = if typeof(ManageMonetization2) == "table" and typeof(ManageMonetization2.kind) == "string" then config[string.lower(ManageMonetization2.kind)] else nil
 					
-					if if ResolveKindResult == nil then Kind == "developerProduct" else ResolveKindResult == Kind or Kind == "developerProduct" and not isKindEnabled(ResolveKindResult) then
+					if if Entry == nil then Kind == "developerProduct" else Entry == Kind or Kind == "developerProduct" and not (Entry == "developerProduct" or (p2 == nil or p2[Entry] == true)) then
 						return ManageMonetization, ManageMonetization2, ManageMonetization3, ManageMonetization4
 					end
 					T[ManageMonetization] = true
@@ -201,13 +201,13 @@ return {
 		end
 		
 		local function parseInput(Tbl)
-			-- upvalues: Config (upval), describeKindError (upval), Kind (copy), findCrossKindError (upval), Data (upval), resolveKind (upval)
-			local ResolveKindResult = resolveKind(Tbl)
+			-- upvalues: config (upval), describeKindError (upval), Kind (copy), findCrossKindError (upval), config3 (upval)
+			local Entry = if typeof(Tbl) == "table" and typeof(Tbl.kind) == "string" then config[string.lower(Tbl.kind)] else nil
 			
-			if ResolveKindResult == nil then
+			if Entry == nil then
 				return nil, describeKindError(Tbl)
-			elseif ResolveKindResult ~= Kind then
-				return nil, ("kind=%s is not available in this session."):format(ResolveKindResult), "kind_unavailable"
+			elseif Entry ~= Kind then
+				return nil, ("kind=%s is not available in this session."):format(Entry), "kind_unavailable"
 			else
 				local CrossKindError = findCrossKindError(Tbl, Kind)
 				
@@ -215,7 +215,7 @@ return {
 					local Copy = table.clone(Tbl)
 					Copy.kind = nil
 					
-					return Data[Kind](Copy)
+					return config3[Kind](Copy)
 				else
 					return nil, CrossKindError
 				end

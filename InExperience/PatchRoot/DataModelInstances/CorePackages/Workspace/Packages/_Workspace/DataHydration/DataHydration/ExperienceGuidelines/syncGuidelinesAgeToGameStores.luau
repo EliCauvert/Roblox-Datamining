@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
-local Parent = DataHydration.Parent
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local GetGameInfoStoreModule = require(DataHydration.Game.GameInfo.getGameInfoStore)
 local GetAgeRecommendationStoreModule = require(DataHydration.Game.AgeRecommendations.getAgeRecommendationStore)
-local FFlagLuaAppDataHydrationUpdateItem = require(Parent.SharedFlags).FFlagLuaAppDataHydrationUpdateItem
+local FFlagLuaAppDataHydrationUpdateItem = require(DataHydration.Parent.SharedFlags).FFlagLuaAppDataHydrationUpdateItem
 local _ = require(script.Parent.ExperienceGuidelinesStoreTypes)
 
 return {

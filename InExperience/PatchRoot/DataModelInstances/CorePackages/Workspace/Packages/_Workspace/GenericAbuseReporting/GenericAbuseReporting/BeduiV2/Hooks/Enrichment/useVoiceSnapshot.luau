@@ -1,19 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
+﻿local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
 
-local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
-
-local function computeChannelId(p1): string --[[ Line: 16 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): string
 	return if p1 then if game:GetEngineFeature("VoiceChatServiceExposesChannelId") and p1.service then tostring(p1.service:GetChannelId()) elseif p1.service then tostring(p1.service:GetGroupId()) else "" else ""
 end
 
 local function buildState(p1)
-	-- upvalues: computeChannelId (copy)
 	local List = {}
 	
 	if p1 and p1.participants then
-		for Participant in pairs(p1.participants) do
-			local Number: number? = tonumber(Participant)
+		for participant in pairs(p1.participants) do
+			local Number: number? = tonumber(participant)
 			
 			if Number then
 				table.insert(List, Number)
@@ -23,7 +19,7 @@ local function buildState(p1)
 	end
 	return {
 		sortedPlayerListUserIds = List,
-		channelId = computeChannelId(p1),
+		channelId = if p1 then if game:GetEngineFeature("VoiceChatServiceExposesChannelId") and p1.service then tostring(p1.service:GetChannelId()) elseif p1.service then tostring(p1.service:GetGroupId()) else "" else "",
 		voiceUserCount = #List
 	}
 end

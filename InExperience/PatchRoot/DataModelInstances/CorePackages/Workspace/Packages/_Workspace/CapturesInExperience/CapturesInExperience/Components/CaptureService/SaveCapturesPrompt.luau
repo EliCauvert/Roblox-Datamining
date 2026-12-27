@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local FoundationModule = require(Parent1.Foundation)
 local LocalizationModule = require(Parent1.Localization)
@@ -26,14 +23,13 @@ local SaveCapturesPromptFinishedModule = require(Parent.Thunks.SaveCapturesPromp
 local _ = require(Parent.Types)
 local FFlagCapturePermissionsPromptFreeMouseModule = require(Parent.Flags.FFlagCapturePermissionsPromptFreeMouse)
 
-local function v20(p1) --[[ Line: 54 | Recovered 4 calls inlined by the compiler ]]
+local function _(p1)
 	return typeof(p1) == "Content" and (p1.Object ~= nil and p1.Object:IsA("VideoCapture"))
 end
 
-local function _(List): boolean
-	-- upvalues: v20 (copy)
-	for _, Value in List do
-		if v20(Value) then
+local _ = function(List): boolean
+	for _, value in List do
+		if typeof(value) == "Content" and (value.Object ~= nil and value.Object:IsA("VideoCapture")) then
 			return true
 		end
 	end
@@ -41,7 +37,7 @@ local function _(List): boolean
 end
 
 return function(p1)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseScreenSizeFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), UsePinInputStateWhileOpenModule (copy), FFlagCapturePermissionsPromptFreeMouseModule (copy), EventNamesModule (copy), UseEffectOnceFunction (copy), SaveCapturesPromptFinishedModule (copy), ButtonType (copy), View (copy), CapturePromptItemModule (copy), Text (copy), Icon (copy), InteractiveAlert (copy), v20 (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseScreenSizeFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), UsePinInputStateWhileOpenModule (copy), FFlagCapturePermissionsPromptFreeMouseModule (copy), EventNamesModule (copy), UseEffectOnceFunction (copy), SaveCapturesPromptFinishedModule (copy), ButtonType (copy), View (copy), CapturePromptItemModule (copy), Text (copy), Icon (copy), InteractiveAlert (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseScreenSizeResult = UseScreenSizeFunction()
@@ -53,8 +49,8 @@ return function(p1)
 	local NoEnableInputDelayed = p1.enableInputDelayed == nil or p1.enableInputDelayed
 	local Flag = false
 	
-	for _, Content in Contents do
-		if v20(Content) then
+	for _, content in Contents do
+		if typeof(content) == "Content" and (content.Object ~= nil and content.Object:IsA("VideoCapture")) then
 			Flag = true
 			break
 		end
@@ -78,12 +74,12 @@ return function(p1)
 	end, { Flag })
 	UseEffectOnceFunction(function()
 		-- upvalues: Contents (copy), UseStateResult2_3 (copy)
-		local T = {}
+		local t = {}
 		
 		for i, _ in Contents do
-			T[i] = true
+			t[i] = true
 		end
-		UseStateResult2_3(T)
+		UseStateResult2_3(t)
 	end, { Contents })
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: UseStateResult2_3 (copy), UseStateResult3 (copy)
@@ -96,28 +92,24 @@ return function(p1)
 		end)
 	end, { UseStateResult3 })
 	local UseResult1 = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Frame.AbsoluteSize)
-	end, { UseStateResult2 })
-	local UseResult2 = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(Frame.AbsoluteSize)
 	end, { UseStateResult2_1 })
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult4 (copy), Contents (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), SaveCapturesPromptFinishedModule (upval), p1 (copy), v20 (upval)
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult4 (copy), Contents (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), SaveCapturesPromptFinishedModule (upval), p1 (copy)
 		local SavedCaptures = 0
 		local TotalCaptures = 0
 		local Flag = false
-		local T = {}
+		local t = {}
 		
-		for i, Value in UseStateResult4 do
-			T[Contents[i]] = Value
+		for i, value in UseStateResult4 do
+			t[Contents[i]] = value
 			
-			if Value then
+			if value then
 				SavedCaptures += 1
 				local Content = Contents[i]
 				
-				if v20(Content) then
+				if typeof(Content) == "Content" and (Content.Object ~= nil and Content.Object:IsA("VideoCapture")) then
 					Flag = true
 				end
 			end
@@ -130,14 +122,14 @@ return function(p1)
 			savedCaptures = SavedCaptures,
 			totalCaptures = TotalCaptures
 		})
-		UseDispatchResult(SaveCapturesPromptFinishedModule(p1.promptId, T))
+		UseDispatchResult(SaveCapturesPromptFinishedModule(p1.promptId, t))
 	end, { p1.promptData, p1.promptId, UseStateResult4 })
-	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), SaveCapturesPromptFinishedModule (upval), v20 (upval)
+	local UseResult3 = ReactModule.useCallback(function()
+		-- upvalues: p1 (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), SaveCapturesPromptFinishedModule (upval)
 		local Flag = false
 		
-		for _, Content in p1.promptData.contents do
-			if v20(Content) then
+		for _, content in p1.promptData.contents do
+			if typeof(content) == "Content" and (content.Object ~= nil and content.Object:IsA("VideoCapture")) then
 				Flag = true
 				break
 			end
@@ -146,18 +138,18 @@ return function(p1)
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.SaveCapturesPromptVideoRejected)
 		end
 		UseAnalyticsModuleResult.fireEvent(EventNamesModule.SaveCapturesPromptRejected)
-		local T = {}
+		local t = {}
 		
-		for _, Content1 in p1.promptData.contents do
-			T[Content1] = false
+		for _, content1 in p1.promptData.contents do
+			t[content1] = false
 		end
-		UseDispatchResult(SaveCapturesPromptFinishedModule(p1.promptId, T))
+		UseDispatchResult(SaveCapturesPromptFinishedModule(p1.promptId, t))
 	end, { p1.promptData, p1.promptId })
-	local UseResult5 = ReactModule.useCallback(function()
+	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_2 (copy), UseStateResult3 (copy)
 		UseStateResult2_2((math.max(1, UseStateResult3 - 1)))
 	end, { UseStateResult3 })
-	local UseResult6 = ReactModule.useCallback(function()
+	local UseResult5 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_2 (copy), Contents (copy), UseStateResult3 (copy)
 		UseStateResult2_2((math.min(#Contents, UseStateResult3 + 1)))
 	end, { Contents, UseStateResult3 })
@@ -166,13 +158,13 @@ return function(p1)
 		isMiddleContentFocusable = false,
 		bodyText = UseLocalizationResult.bodyText,
 		buttonStackInfo = ReactModule.useMemo(function()
-			-- upvalues: UseResult4 (copy), UseLocalizationResult (copy), ButtonType (upval), NoEnableInputDelayed (copy), UseResult3 (copy)
+			-- upvalues: UseResult3 (copy), UseLocalizationResult (copy), ButtonType (upval), NoEnableInputDelayed (copy), UseResult2 (copy)
 			return {
 				buttons = {
 					{
 						isDefaultChild = true,
 						props = {
-							onActivated = UseResult4,
+							onActivated = UseResult3,
 							text = UseLocalizationResult.no
 						}
 					},
@@ -183,21 +175,21 @@ return function(p1)
 							delayInputSeconds = 2,
 							enableInputDelayed = NoEnableInputDelayed,
 							isDelayedInput = NoEnableInputDelayed,
-							onActivated = UseResult3,
+							onActivated = UseResult2,
 							text = UseLocalizationResult.yes
 						}
 					}
 				}
 			}
-		end, { UseLocalizationResult, UseResult3, UseResult4 }),
+		end, { UseLocalizationResult, UseResult2, UseResult3 }),
 		middleContent = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseScreenSizeResult (copy), ReactModule (upval), View (upval), UseResult2 (copy), CapturePromptItemModule (upval), Contents (copy), UseStateResult3 (copy), UseStateResult4 (copy), UseResult (copy), Text (upval), UseResult5 (copy), Icon (upval), UseResult6 (copy)
+			-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseScreenSizeResult (copy), ReactModule (upval), View (upval), UseResult1 (copy), CapturePromptItemModule (upval), Contents (copy), UseStateResult3 (copy), UseStateResult4 (copy), UseResult (copy), Text (upval), UseResult4 (copy), Icon (upval), UseResult5 (copy)
 			return ReactModule.createElement(View, {
 				Size = UDim2.new(1, 0, 0, 200),
 				sizeConstraint = {
-					MaxSize = Vector2.new(math.huge, UseScreenSizeResult.Y - 80 - (UseStateResult.Y - UseStateResult1.Y))
+					MaxSize = Vector2.new(1e999, UseScreenSizeResult.Y - 80 - (UseStateResult.Y - UseStateResult1.Y))
 				},
-				onAbsoluteSizeChanged = UseResult2
+				onAbsoluteSizeChanged = UseResult1
 			}, {
 				CapturePromptItem = ReactModule.createElement(CapturePromptItemModule, {
 					content = Contents[UseStateResult3],
@@ -221,23 +213,26 @@ return function(p1)
 					}),
 					PrevCaptureButton = if UseStateResult3 > 1 then ReactModule.createElement(View, {
 						tag = "bg-over-media-0 anchor-center-left auto-xy clip position-center-left radius-circle",
-						onActivated = UseResult5
+						onActivated = UseResult4
 					}, {
 						CycleLeftIcon = ReactModule.createElement(Icon, { name = "icons/actions/cycleLeft" })
 					}) else nil,
 					NextCaptureButton = if UseStateResult3 < #Contents then ReactModule.createElement(View, {
 						tag = "bg-over-media-0 anchor-center-right auto-xy clip position-center-right radius-circle",
-						onActivated = UseResult6
+						onActivated = UseResult5
 					}, {}, {
 						CycleRightIcon = ReactModule.createElement(Icon, { name = "icons/actions/cycleRight" })
 					}) else nil
 				})
 			})
 		end, {
-			UseStateResult, Contents, UseStateResult1, UseStateResult3, UseResult2,
-			UseResult6, UseResult5, UseScreenSizeResult, UseStateResult4, UseResult
+			UseStateResult, Contents, UseStateResult1, UseStateResult3, UseResult1,
+			UseResult5, UseResult4, UseScreenSizeResult, UseStateResult4, UseResult
 		}),
-		onAbsoluteSizeChanged = UseResult1,
+		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+			-- upvalues: UseStateResult2 (copy)
+			UseStateResult2(Frame.AbsoluteSize)
+		end, { UseStateResult2 }),
 		position = UDim2.fromScale(0.5, 0.5),
 		screenSize = UseScreenSizeResult,
 		title = UseLocalizationResult.title

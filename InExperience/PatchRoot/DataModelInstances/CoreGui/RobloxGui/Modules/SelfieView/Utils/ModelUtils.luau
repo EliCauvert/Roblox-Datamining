@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local CollectionService = game:GetService("CollectionService")
-local Config = {
+﻿local CollectionService = game:GetService("CollectionService")
+local config = {
 	Accessory = "Accessory",
 	CharacterMesh = "CharacterMesh",
 	Decal = "Decal",
@@ -19,9 +16,9 @@ local function findObjectOfNameAndTypeName(Name, ClassName, Object)
 	if Object == nil then
 		return nil
 	end
-	for _, Descendant in Object:GetDescendants() do
-		if Descendant:IsA(ClassName) and Descendant.Name == Name then
-			return Descendant
+	for _, descendant in Object:GetDescendants() do
+		if descendant:IsA(ClassName) and descendant.Name == Name then
+			return descendant
 		end
 	end
 	return nil
@@ -72,7 +69,7 @@ local List = {
 	"LeftLowerArm", "LeftUpperArm", "RightHand", "RightLowerArm", "RightUpperArm"
 }
 
-local function removeChild(Object, ChildName) --[[ Line: 213 | Recovered 2 calls inlined by the compiler ]]
+local function _(Object, ChildName)
 	local ChildName1 = Object:FindFirstChild(ChildName)
 	
 	if ChildName1 then
@@ -80,7 +77,7 @@ local function removeChild(Object, ChildName) --[[ Line: 213 | Recovered 2 calls
 	end
 end
 
-local Config1 = {
+local config1 = {
 	Accessory = "Accessory",
 	Animator = "Animator",
 	Attachment = "Attachment",
@@ -130,21 +127,21 @@ end
 
 local function removeUI(Object)
 	-- upvalues: removeUI (copy)
-	for _, Child in Object:GetChildren() do
-		if Child:IsA("GuiObject") or Child:IsA("ScreenGui") or Child:IsA("BillboardGui") or Child:IsA("AdGui") or Child:IsA("SurfaceGui") then
-			Child.Parent = nil
+	for _, child in Object:GetChildren() do
+		if child:IsA("GuiObject") or child:IsA("ScreenGui") or child:IsA("BillboardGui") or child:IsA("AdGui") or child:IsA("SurfaceGui") then
+			child.Parent = nil
 		end
-		removeUI(Child)
+		removeUI(child)
 	end
 end
 
 local function removeInstancesStrict(Object)
-	-- upvalues: Config1 (copy), removeInstancesStrict (copy)
-	for _, Child in Object:GetChildren() do
-		if not Config1[Child.ClassName] then
-			Child.Parent = nil
+	-- upvalues: config1 (copy), removeInstancesStrict (copy)
+	for _, child in Object:GetChildren() do
+		if not config1[child.ClassName] then
+			child.Parent = nil
 		end
-		removeInstancesStrict(Child)
+		removeInstancesStrict(child)
 	end
 end
 
@@ -175,34 +172,34 @@ return {
 	getAnimator = getAnimator,
 	updateTransparency = function(Object, List1)
 		-- upvalues: List (copy), CollectionService (copy)
-		for _, Descendant in ipairs(Object:GetDescendants()) do
-			if Descendant:IsA("Decal") then
-				Descendant.Transparency = 0
-			elseif not Descendant:IsA("MeshPart") then
-				if Descendant:IsA("Part") then
-					if Descendant.Parent and Descendant.Parent:IsA("Accessory") or table.find(List, Descendant.Name) then
-						Descendant.Transparency = 0
+		for _, descendant in ipairs(Object:GetDescendants()) do
+			if descendant:IsA("Decal") then
+				descendant.Transparency = 0
+			elseif not descendant:IsA("MeshPart") then
+				if descendant:IsA("Part") then
+					if descendant.Parent and descendant.Parent:IsA("Accessory") or table.find(List, descendant.Name) then
+						descendant.Transparency = 0
 					end
-					if CollectionService:HasTag(Descendant, "__RBX__LOCKED_TRANSPARENT") then
-						Descendant.Transparency = 1
+					if CollectionService:HasTag(descendant, "__RBX__LOCKED_TRANSPARENT") then
+						descendant.Transparency = 1
 					end
 				end
-			elseif Descendant.Parent and Descendant.Parent:IsA("Accessory") or table.find(List, Descendant.Name) then
-				if table.find(List1, Descendant.MeshId) then
-					Descendant.Transparency = List1[Descendant.MeshId]
+			elseif descendant.Parent and descendant.Parent:IsA("Accessory") or table.find(List, descendant.Name) then
+				if table.find(List1, descendant.MeshId) then
+					descendant.Transparency = List1[descendant.MeshId]
 				else
-					List1[Descendant.MeshId] = Descendant.Transparency
+					List1[descendant.MeshId] = descendant.Transparency
 				end
 			end
 		end
 	end,
 	shouldMarkCloneDirtyForDescendant = function(Object): boolean
-		-- upvalues: Config (copy)
+		-- upvalues: config (copy)
 		if Object:IsA("MeshPart") or Object:IsA("Part") or Object:IsA("Decal") then
 			if Object.Transparency < 1 then
 				return true
 			end
-		elseif Config[Object.ClassName] then
+		elseif config[Object.ClassName] then
 			return true
 		end
 		return false
@@ -216,9 +213,16 @@ return {
 		end
 	end,
 	removeScripts = function(Object)
-		-- upvalues: removeChild (copy)
-		removeChild(Object, "Animate")
-		removeChild(Object, "Health")
+		local Animate = Object:FindFirstChild("Animate")
+		
+		if Animate then
+			Animate:Destroy()
+		end
+		local Health = Object:FindFirstChild("Health")
+		
+		if Health then
+			Health:Destroy()
+		end
 		for _, ScriptObject in pairs(Object:GetDescendants()) do
 			if ScriptObject:IsA("BaseScript") then
 				ScriptObject:Destroy()
@@ -227,15 +231,15 @@ return {
 	end,
 	removeTags = function(Object)
 		-- upvalues: CollectionService (copy)
-		for _, Tag in ipairs((CollectionService:GetTags(Object))) do
-			if Tag ~= "NoFace" then
-				CollectionService:RemoveTag(Object, Tag)
+		for _, tag in ipairs((CollectionService:GetTags(Object))) do
+			if tag ~= "NoFace" then
+				CollectionService:RemoveTag(Object, tag)
 			end
 		end
-		for _, Descendant in ipairs(Object:GetDescendants()) do
-			for _, Tag in ipairs((CollectionService:GetTags(Descendant))) do
-				if Tag ~= "NoFace" then
-					CollectionService:RemoveTag(Descendant, Tag)
+		for _, descendant in ipairs(Object:GetDescendants()) do
+			for _, tag1 in ipairs((CollectionService:GetTags(descendant))) do
+				if tag1 ~= "NoFace" then
+					CollectionService:RemoveTag(descendant, tag1)
 				end
 			end
 		end
@@ -245,6 +249,8 @@ return {
 		-- upvalues: removeInstancesStrict (copy)
 		if p1 then
 			removeInstancesStrict(p1)
+			
+			return
 		end
 	end,
 	isValidAvatar = function(p1): boolean

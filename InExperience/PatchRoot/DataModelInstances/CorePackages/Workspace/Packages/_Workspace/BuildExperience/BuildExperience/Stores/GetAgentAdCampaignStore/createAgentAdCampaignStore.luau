@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.8ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local HttpService = game:GetService("HttpService")
 local _ = require(Parent.Signals)
@@ -11,28 +8,26 @@ local _ = require(BuildExperience.Storage.createAdCampaignCardStorage)
 local FFlagBuildAgentAdCampaignRefreshEligibilityModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignRefreshEligibility)
 local FFlagBuildAdsFundedNotCreatedError = require(Parent.SharedFlags).FFlagBuildAdsFundedNotCreatedError
 
-local function hasToolCallIdempotency(Record): boolean --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
+local function _(Record): boolean
 	return Record.idempotencyKey == Record.toolCallId
 end
 
-local function isWithinReplayWindow(p1): boolean --[[ Line: 42 | Recovered 3 calls inlined by the compiler ]]
+local _ = function(p1): boolean
 	local UnixTimestampMillisDelta = DateTime.now().UnixTimestampMillis - (p1.attemptStartedAtMs or 0)
 	
 	return UnixTimestampMillisDelta >= 0 and UnixTimestampMillisDelta < 82800000
 end
 
-local function isDefinitiveFailure(p1): boolean --[[ Line: 47 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1): boolean
 	return not p1.isPending and (p1.hasAmbiguousFailure == false and (p1.failureKind ~= nil and p1.failureKind ~= "unknown"))
 end
 
-local function canReplaceRejectedAttempt(p1): boolean --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: isDefinitiveFailure (copy)
-	return isDefinitiveFailure(p1) and p1.failureKind ~= "payment_required"
+local function canReplaceRejectedAttempt(p1): boolean
+	return not p1.isPending and (p1.hasAmbiguousFailure == false and (p1.failureKind ~= nil and p1.failureKind ~= "unknown")) and p1.failureKind ~= "payment_required"
 end
 
 local function getRetrySelection(Tbl, RunStartTimeMs)
-	-- upvalues: isWithinReplayWindow (copy), hasToolCallIdempotency (copy)
-	if hasToolCallIdempotency(Tbl) then
+	if Tbl.idempotencyKey == Tbl.toolCallId then
 		local _DateTime = DateTime.now()
 		local LocalTime = _DateTime:ToLocalTime()
 		local LocalTime1 = DateTime.fromUnixTimestampMillis(Tbl.runStartTimeMs):ToLocalTime()
@@ -46,21 +41,24 @@ local function getRetrySelection(Tbl, RunStartTimeMs)
 			
 			return Copy
 		end
-	elseif isWithinReplayWindow(Tbl) or (Tbl.isPending or (Tbl.hasAmbiguousFailure ~= false or (Tbl.failureKind == nil or Tbl.failureKind == "unknown"))) then
-		return Tbl
 	else
-		local Copy = table.clone(Tbl)
-		local UnixTimestampMillis = DateTime.now().UnixTimestampMillis
-		local UnixTimestampMillisDelta = UnixTimestampMillis - RunStartTimeMs
-		Copy.runStartTimeMs = if UnixTimestampMillisDelta >= 0 and UnixTimestampMillisDelta < 82800000 then RunStartTimeMs else UnixTimestampMillis
+		local UnixTimestampMillisDelta = DateTime.now().UnixTimestampMillis - (Tbl.attemptStartedAtMs or 0)
 		
-		return Copy
+		if UnixTimestampMillisDelta >= 0 and UnixTimestampMillisDelta < 82800000 or (Tbl.isPending or (Tbl.hasAmbiguousFailure ~= false or (Tbl.failureKind == nil or Tbl.failureKind == "unknown"))) then
+			return Tbl
+		else
+			local Copy = table.clone(Tbl)
+			local UnixTimestampMillis = DateTime.now().UnixTimestampMillis
+			local UnixTimestampMillisDelta1 = UnixTimestampMillis - RunStartTimeMs
+			Copy.runStartTimeMs = if UnixTimestampMillisDelta1 >= 0 and UnixTimestampMillisDelta1 < 82800000 then RunStartTimeMs else UnixTimestampMillis
+			
+			return Copy
+		end
 	end
 end
 
 local function getRetryOffers(p1, p2)
-	-- upvalues: isDefinitiveFailure (copy), canReplaceRejectedAttempt (copy)
-	if canReplaceRejectedAttempt(p1) then
+	if not p1.isPending and (p1.hasAmbiguousFailure == false and (p1.failureKind ~= nil and p1.failureKind ~= "unknown")) and p1.failureKind ~= "payment_required" then
 		return p2
 	else
 		local CampaignOption = p1.selectedOption.campaignOption
@@ -96,19 +94,19 @@ local function toRecord(Record)
 end
 
 return function()
-	-- upvalues: SignalsUtilsModule (copy), HttpService (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), getRetrySelection (copy), toRecord (copy), FFlagBuildAdsFundedNotCreatedError (copy), getRetryOffers (copy), canReplaceRejectedAttempt (copy), hasToolCallIdempotency (copy), isWithinReplayWindow (copy)
+	-- upvalues: SignalsUtilsModule (copy), HttpService (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), getRetrySelection (copy), toRecord (copy), FFlagBuildAdsFundedNotCreatedError (copy), getRetryOffers (copy), canReplaceRejectedAttempt (copy)
 	local SessionScopedSignal, SessionScopedSignal2 = SignalsUtilsModule.createSessionScopedSignal({})
 	local SessionScopedSignal1, SessionScopedSignal2_1 = SignalsUtilsModule.createSessionScopedSignal({})
 	
 	local function start(Record, Tbl, UserId, p1)
-		-- upvalues: SessionScopedSignal (copy), HttpService (upval), SessionScopedSignal2 (copy), hasToolCallIdempotency (upval)
+		-- upvalues: SessionScopedSignal (copy), HttpService (upval), SessionScopedSignal2 (copy)
 		local SessionScopedSignalResult = SessionScopedSignal(false)
 		local SessionScopedSignalResultEntry = SessionScopedSignalResult[Record.toolCallId]
 		local IsPaymentTypeMatch: boolean = not p1 and (SessionScopedSignalResultEntry ~= nil and (SessionScopedSignalResultEntry.selectedOption.campaignOption == Tbl.campaignOption and SessionScopedSignalResultEntry.selectedOption.paymentType == Tbl.paymentType))
 		
 		if SessionScopedSignalResultEntry == nil or not SessionScopedSignalResultEntry.isPending and SessionScopedSignalResultEntry.universeId == Record.universeId and SessionScopedSignalResultEntry.sessionId == Record.sessionId and SessionScopedSignalResultEntry.toolCallId == Record.toolCallId and (IsPaymentTypeMatch or SessionScopedSignalResultEntry.failureKind ~= nil and SessionScopedSignalResultEntry.failureKind ~= "unknown") then
 			local Record1 = if SessionScopedSignalResultEntry == nil or not IsPaymentTypeMatch then Record else SessionScopedSignalResultEntry
-			local Data = {
+			local config = {
 				isPending = true,
 				failureKind = nil,
 				universeId = Record1.universeId,
@@ -120,16 +118,16 @@ return function()
 				},
 				runStartTimeMs = Record1.runStartTimeMs,
 				selectedOption = table.clone(Tbl),
-				idempotencyKey = if SessionScopedSignalResultEntry == nil then if SessionScopedSignalResultEntry == nil and UserId ~= nil then Record.toolCallId else HttpService:GenerateGUID(false) elseif IsPaymentTypeMatch then SessionScopedSignalResultEntry.idempotencyKey elseif hasToolCallIdempotency(SessionScopedSignalResultEntry) then SessionScopedSignalResultEntry.idempotencyKey elseif SessionScopedSignalResultEntry == nil and UserId ~= nil then Record.toolCallId else HttpService:GenerateGUID(false),
+				idempotencyKey = if SessionScopedSignalResultEntry == nil then if SessionScopedSignalResultEntry == nil and UserId ~= nil then Record.toolCallId else HttpService:GenerateGUID(false) elseif IsPaymentTypeMatch then SessionScopedSignalResultEntry.idempotencyKey elseif SessionScopedSignalResultEntry.idempotencyKey == SessionScopedSignalResultEntry.toolCallId then SessionScopedSignalResultEntry.idempotencyKey elseif SessionScopedSignalResultEntry == nil and UserId ~= nil then Record.toolCallId else HttpService:GenerateGUID(false),
 				userId = UserId,
 				attemptStartedAtMs = if UserId == nil then nil elseif SessionScopedSignalResultEntry == nil or not IsPaymentTypeMatch then DateTime.now().UnixTimestampMillis else SessionScopedSignalResultEntry.attemptStartedAtMs,
 				hasAmbiguousFailure = if UserId == nil then nil else SessionScopedSignalResultEntry ~= nil and (IsPaymentTypeMatch and SessionScopedSignalResultEntry.hasAmbiguousFailure == true)
 			}
 			local Copy = table.clone(SessionScopedSignalResult)
-			Copy[Record.toolCallId] = Data
+			Copy[Record.toolCallId] = config
 			SessionScopedSignal2(Copy)
 			
-			return Data
+			return config
 		else
 			return nil
 		end
@@ -177,7 +175,7 @@ return function()
 				FailureKind = LastErrorCode
 			end
 		end
-		local Data = {
+		local config = {
 			isPending = false,
 			universeId = Record1.universeId,
 			sessionId = Record1.sessionId,
@@ -195,7 +193,7 @@ return function()
 			hasAmbiguousFailure = FailureKind == "unknown"
 		}
 		local Copy1 = table.clone(SessionScopedSignal(false))
-		Copy1[Record.toolCallId] = Data
+		Copy1[Record.toolCallId] = config
 		SessionScopedSignal2(Copy1)
 		
 		return true
@@ -234,7 +232,7 @@ return function()
 		end,
 		restore = restore,
 		startDurable = function(p1, p2, UserId, p3)
-			-- upvalues: restore (copy), SessionScopedSignal (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (upval), getRetrySelection (upval), start (copy), toRecord (upval), SessionScopedSignal2 (copy), isWithinReplayWindow (upval)
+			-- upvalues: restore (copy), SessionScopedSignal (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (upval), getRetrySelection (upval), start (copy), toRecord (upval), SessionScopedSignal2 (copy)
 			if not restore(p1, UserId, p3) then
 				return nil
 			end
@@ -250,7 +248,9 @@ return function()
 					HasAmbiguousFailure = not IsNotPaymentRequired
 				end
 				if SessionScopedSignalResultEntry.idempotencyKey ~= SessionScopedSignalResultEntry.toolCallId then
-					if not isWithinReplayWindow(SessionScopedSignalResultEntry) then
+					local UnixTimestampMillisDelta = DateTime.now().UnixTimestampMillis - (SessionScopedSignalResultEntry.attemptStartedAtMs or 0)
+					
+					if UnixTimestampMillisDelta < 0 or UnixTimestampMillisDelta >= 82800000 then
 						if SessionScopedSignalResultEntry.isPending or (SessionScopedSignalResultEntry.hasAmbiguousFailure ~= false or (SessionScopedSignalResultEntry.failureKind == nil or SessionScopedSignalResultEntry.failureKind == "unknown")) then
 							return nil
 						end
@@ -277,7 +277,9 @@ return function()
 					return nil
 				end
 				if StartResult.idempotencyKey ~= StartResult.toolCallId then
-					if not isWithinReplayWindow(StartResult) then
+					local UnixTimestampMillisDelta = DateTime.now().UnixTimestampMillis - (StartResult.attemptStartedAtMs or 0)
+					
+					if UnixTimestampMillisDelta < 0 or UnixTimestampMillisDelta >= 82800000 then
 						local SessionScopedSignalResult = SessionScopedSignal(false)
 						
 						if SessionScopedSignalResult[StartResult.toolCallId] == StartResult then

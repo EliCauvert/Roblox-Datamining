@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local FFlagLuaAppRfySignalApportioning = require(script.Parent.SharedFlags).FFlagLuaAppRfySignalApportioning
-local SduiCoreSystemModule = require(script.Parent.SduiCoreSystem)
+﻿local SduiCoreSystemModule = require(script.Parent.SduiCoreSystem)
 
 return {
 	["jest.config"] = script["jest.config"],
@@ -18,7 +14,7 @@ return {
 	useSduiContext = require(script.System.useSduiContext),
 	isSduiGameOmniFeedItem = require(script.Migration.isSduiGameOmniFeedItem),
 	useSduiContextFromRoduxAndProcessConfigs = require(script.Migration.useSduiContextFromRoduxAndProcessConfigs),
-	useApportioningPreprocessingFromOmniRecommendations = if FFlagLuaAppRfySignalApportioning then require(script.Migration.useApportioningPreprocessingFromOmniRecommendations) else nil,
+	useApportioningPreprocessingFromOmniRecommendations = if require(script.Parent.SharedFlags).FFlagLuaAppRfySignalApportioning then require(script.Migration.useApportioningPreprocessingFromOmniRecommendations) else nil,
 	seedHomeOmniSduiV2Payload = require(script.Migration.seedHomeOmniSduiV2Payload),
 	validateSduiComponentConfig = SduiCoreSystemModule.validateSduiComponentConfig,
 	useSduiContextFromSignalAndProcessConfigs = require(script.Migration.useSduiContextFromSignalAndProcessConfigs),

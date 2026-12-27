@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local function normalizeValue(List)
+﻿local function normalizeValue(List)
 	-- upvalues: normalizeValue (copy)
 	if typeof(List) == "EnumItem" then
 		return List.Name
@@ -9,12 +6,12 @@ local function normalizeValue(List)
 	if typeof(List) ~= "table" then
 		return List
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in List do
-		T[i] = normalizeValue(Value)
+	for i, value in List do
+		t[i] = normalizeValue(value)
 	end
-	return T
+	return t
 end
 
 return normalizeValue

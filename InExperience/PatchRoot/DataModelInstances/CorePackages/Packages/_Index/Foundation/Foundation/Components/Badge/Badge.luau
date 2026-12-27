@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local BuilderIconsModule = require(Parent.BuilderIcons)
@@ -23,28 +20,25 @@ local IsMigratedFunction = IconMigrationUtilsModule.isMigrated
 local IsBuilderOrMigratedIconFunction = IconMigrationUtilsModule.isBuilderOrMigratedIcon
 local UseScaledValueModule = require(Foundation.Utility.useScaledValue)
 local BadgeVariantModule = require(Foundation.Enums.BadgeVariant)
-local BadgeShapeModule = require(Foundation.Enums.BadgeShape)
-local BadgeSizeModule = require(Foundation.Enums.BadgeSize)
 local _ = require(Foundation.Enums.IconSize)
 local IconPositionModule = require(Foundation.Enums.IconPosition)
-local Data = {
+local config = {
 	testId = "--foundation-badge",
 	variant = BadgeVariantModule.Contrast,
-	shape = BadgeShapeModule.Pill,
-	size = BadgeSizeModule.Small
+	shape = require(Foundation.Enums.BadgeShape).Pill,
+	size = require(Foundation.Enums.BadgeSize).Small
 }
-local Map = {
+local config1 = {
 	[BadgeVariantModule.Primary] = BadgeVariantModule.Contrast,
 	[BadgeVariantModule.Secondary] = BadgeVariantModule.Standard,
 	[BadgeVariantModule.Neutral] = BadgeVariantModule.Standard
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), Map (copy), UseScaledValueModule (copy), UseTokensModule (copy), ReactModule (copy), IconPositionModule (copy), UseBadgeVariantsModule (copy), UseIconSizeModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy), IconVariant (copy), GetIconScaleModule (copy), ViewModule (copy), ImageModule (copy), WithCommonPropsModule (copy), TextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
-	local Entry = Map[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant
+	-- upvalues: WithDefaultsModule (copy), config (copy), config1 (copy), UseScaledValueModule (copy), UseTokensModule (copy), ReactModule (copy), IconPositionModule (copy), UseBadgeVariantsModule (copy), UseIconSizeModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy), IconVariant (copy), GetIconScaleModule (copy), ViewModule (copy), ImageModule (copy), WithCommonPropsModule (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	local Entry = config1[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant
 	local UseScaledValueModuleResult = UseScaledValueModule(200)
-	local UseTokensModuleResult = UseTokensModule()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy), IconPositionModule (upval)
 		return if typeof(WithDefaultsModuleResult.icon) == "string" then {
@@ -52,8 +46,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			position = IconPositionModule.Left
 		} else WithDefaultsModuleResult.icon
 	end, { WithDefaultsModuleResult.icon })
-	local Enabled: boolean = WithDefaultsModuleResult.text ~= nil and #WithDefaultsModuleResult.text > 0
-	local UseBadgeVariantsModuleResult = UseBadgeVariantsModule(UseTokensModuleResult, Entry, WithDefaultsModuleResult.shape, WithDefaultsModuleResult.size, if UseMemoResult then UseMemoResult.position else nil)
+	local v1: boolean = WithDefaultsModuleResult.text ~= nil and #WithDefaultsModuleResult.text > 0
+	local UseBadgeVariantsModuleResult = UseBadgeVariantsModule(UseTokensModule(), Entry, WithDefaultsModuleResult.shape, WithDefaultsModuleResult.size, if UseMemoResult then UseMemoResult.position else nil)
 	local Size = UseBadgeVariantsModuleResult.icon.size
 	local UseIconSizeModuleResult = UseIconSizeModule(Size, true)
 	local Element = nil
@@ -94,16 +88,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		ref = Ref
 	}), {
 		Icon = Element,
-		Text = if Enabled then ReactModule.createElement(TextModule, {
+		Text = if v1 then ReactModule.createElement(TextModule, {
 			RichText = true,
 			LayoutOrder = 2,
 			Text = WithDefaultsModuleResult.text,
 			textStyle = UseBadgeVariantsModuleResult.content.style,
 			tag = UseBadgeVariantsModuleResult.text.tag,
 			testId = `{WithDefaultsModuleResult.testId}--text`,
-			sizeConstraint = {
-				MaxSize = Vector2.new(UseScaledValueModuleResult, math.huge)
-			}
+			sizeConstraint = { MaxSize = Vector2.new(UseScaledValueModuleResult, 1e999) }
 		}) else nil
 	})
 end))

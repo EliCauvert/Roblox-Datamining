@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent
 local ReactModule = require(Parent.React)
@@ -17,7 +14,7 @@ local function getSystemInfoLazy()
 	if v1 then
 		return v1
 	end
-	local Config = { manufacturer = nil, deviceName = nil, maxMemory = nil }
+	local config = { manufacturer = nil, deviceName = nil, maxMemory = nil }
 	local Success, Result = pcall(function()
 		-- upvalues: SystemInfoProtocol (upval)
 		local SystemInfo = SystemInfoProtocol.default:getSystemInfo({
@@ -34,13 +31,13 @@ local function getSystemInfoLazy()
 	end)
 	
 	if Success then
-		Config = Result
+		config = Result
 	else
 		ReportWarningFunction(LoggingProtocolModule.default, "EdpVideoPreviewBlocking", `Error retrieving device info for video preview blocking check: {Result}`)
 	end
-	v1 = Config
+	v1 = config
 	
-	return Config
+	return config
 end
 
 return function(p1, UniverseId, PageContext)
@@ -51,11 +48,7 @@ return function(p1, UniverseId, PageContext)
 	end, {})
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), VideoBlockingHelpersModule (upval), UseMemoResult (copy)
-		if p1.enableManufacturerDeny and p1.manufacturerDenyList then
-			return VideoBlockingHelpersModule.isInPipeDenyList(UseMemoResult.manufacturer, p1.manufacturerDenyList)
-		else
-			return false
-		end
+		return if p1.enableManufacturerDeny and p1.manufacturerDenyList then VideoBlockingHelpersModule.isInPipeDenyList(UseMemoResult.manufacturer, p1.manufacturerDenyList) else false
 	end, {
 		p1.enableManufacturerDeny,
 		p1.manufacturerDenyList,
@@ -63,11 +56,7 @@ return function(p1, UniverseId, PageContext)
 	})
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), VideoBlockingHelpersModule (upval), UseMemoResult (copy)
-		if p1.enableDeviceDeny and p1.deviceDenyList then
-			return VideoBlockingHelpersModule.isInPipeDenyList(UseMemoResult.deviceName, p1.deviceDenyList)
-		else
-			return false
-		end
+		return if p1.enableDeviceDeny and p1.deviceDenyList then VideoBlockingHelpersModule.isInPipeDenyList(UseMemoResult.deviceName, p1.deviceDenyList) else false
 	end, {
 		p1.enableDeviceDeny,
 		p1.deviceDenyList,
@@ -96,7 +85,7 @@ return function(p1, UniverseId, PageContext)
 	
 	return (ReactModule.useCallback(function(): boolean
 		-- upvalues: p1 (copy), SystemInfoProtocol (upval), ReportWarningFunction (upval), LoggingProtocolModule (upval), TelemetryService (upval), VideoBlockingTelemetryConfig (upval), PageContext (copy), UniverseId (copy), UseMemoResult1 (copy), UseMemoResult2 (copy), UseMemoResult3 (copy)
-		local Enabled = false
+		local v2 = false
 		local Number = nil
 		
 		if p1.enableAvailableRamDeny and p1.availableRamThresholdMb and p1.availableRamThresholdMb > 0 then
@@ -115,7 +104,7 @@ return function(p1, UniverseId, PageContext)
 			end)
 			
 			if Success then
-				Enabled = Result
+				v2 = Result
 			else
 				ReportWarningFunction(LoggingProtocolModule.default, "EdpVideoPreviewBlocking", `Error retrieving available RAM for video preview blocking check: {Result}`)
 			end
@@ -131,12 +120,12 @@ return function(p1, UniverseId, PageContext)
 				isBlockedByManufacturer = if p1.enableManufacturerDeny then UseMemoResult1 else nil,
 				isBlockedByDevice = if p1.enableDeviceDeny then UseMemoResult2 else nil,
 				isBlockedByMaxMemory = if p1.enableMaxMemoryDeny then UseMemoResult3 else nil,
-				isBlockedByAvailableRam = if p1.enableAvailableRamDeny then Enabled else nil,
+				isBlockedByAvailableRam = if p1.enableAvailableRamDeny then v2 else nil,
 				availableRam = if p1.enableAvailableRamDeny then Number else nil
 			}
 		})
 		
-		return not (p1.enableManufacturerDeny and UseMemoResult1 or (p1.enableDeviceDeny and UseMemoResult2 or (p1.enableMaxMemoryDeny and UseMemoResult3 or p1.enableAvailableRamDeny and Enabled)))
+		return not (p1.enableManufacturerDeny and UseMemoResult1 or (p1.enableDeviceDeny and UseMemoResult2 or (p1.enableMaxMemoryDeny and UseMemoResult3 or p1.enableAvailableRamDeny and v2)))
 	end, {
 		p1.enableManufacturerDeny, p1.enableDeviceDeny, p1.enableMaxMemoryDeny,
 		p1.enableAvailableRamDeny, p1.availableRamThresholdMb, UseMemoResult1,

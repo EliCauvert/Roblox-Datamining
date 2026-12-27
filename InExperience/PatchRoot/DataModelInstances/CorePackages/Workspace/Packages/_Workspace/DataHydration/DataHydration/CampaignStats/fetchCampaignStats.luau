@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local _ = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
 local UrlBase = require(Parent.UrlBuilder).UrlBase
 local PollAnalyticsOperationModule = require(DataHydration.pollAnalyticsOperation)
 local _ = require(script.Parent.CampaignStatsTypes)
-local WindowDays = require(script.Parent.CampaignStatsConstants).WINDOW_DAYS
+local WINDOWDAYS = require(script.Parent.CampaignStatsConstants).WINDOW_DAYS
 
 local function sumByCampaign(QueryResult)
-	local T = {}
+	local t = {}
 	
 	if QueryResult == nil or QueryResult.values == nil then
-		return T
+		return t
 	end
 	local v1 = nil
-	for _, Value in QueryResult.values do
+	for _, value in QueryResult.values do
 		v1 = nil
 		
-		if Value.breakdownValue ~= nil then
-			for _, Value1 in Value.breakdownValue do
-				if Value1.dimension == "CampaignId" then
-					v1 = Value1.value
+		if value.breakdownValue ~= nil then
+			for _, value1 in value.breakdownValue do
+				if value1.dimension == "CampaignId" then
+					v1 = value1.value
 					break
 				end
 			end
@@ -31,15 +28,15 @@ local function sumByCampaign(QueryResult)
 		if v1 ~= nil and v1 ~= "RAQI_RESERVED_DIMENSION_VALUES_NO_VALUE" then
 			local Total = 0
 			
-			if Value.dataPoints ~= nil then
-				for _, DataPoint in Value.dataPoints do
-					Total += DataPoint.value or 0
+			if value.dataPoints ~= nil then
+				for _, dataPoint in value.dataPoints do
+					Total += dataPoint.value or 0
 				end
 			end
-			T[v1] = (T[v1] or 0) + Total
+			t[v1] = (t[v1] or 0) + Total
 		end
 	end
-	return T
+	return t
 end
 
 local function queryMetricByCampaign(Metric, p1, p2, p3)
@@ -89,12 +86,12 @@ end
 
 return {
 	fetchCampaignStats = function(p1, p2)
-		-- upvalues: WindowDays (copy), PromiseModule (copy), queryMetricByCampaign (copy), captureMetricOutcome (copy)
-		local p3 = p2 or {}
-		local UnixTimestampMillis = if p3.nowMs == nil then DateTime.now().UnixTimestampMillis else p3.nowMs
+		-- upvalues: WINDOWDAYS (copy), PromiseModule (copy), queryMetricByCampaign (copy), captureMetricOutcome (copy)
+		local P10 = p2 or {}
+		local UnixTimestampMillis = if P10.nowMs == nil then DateTime.now().UnixTimestampMillis else P10.nowMs
 		local UnixTimestampMillisDelta = UnixTimestampMillis - UnixTimestampMillis % 3600000
-		local UnixTimestampMillisDeltaDelta = UnixTimestampMillisDelta - WindowDays * 86400000
-		local Data = {
+		local UnixTimestampMillisDeltaDelta = UnixTimestampMillisDelta - WINDOWDAYS * 86400000
+		local config = {
 			startMs = UnixTimestampMillisDeltaDelta,
 			endMs = UnixTimestampMillisDelta,
 			startIso = DateTime.fromUnixTimestampMillis(UnixTimestampMillisDeltaDelta):ToIsoDate(),
@@ -102,22 +99,22 @@ return {
 		}
 		
 		return PromiseModule.all({
-			queryMetricByCampaign("AdsUANumPlaysDefaultViewByUniverse", p1, Data, p3):andThen(function(Result)
+			queryMetricByCampaign("AdsUANumPlaysDefaultViewByUniverse", p1, config, P10):andThen(function(Result)
 				return { succeeded = true, value = Result }
 			end, function(_)
 				return { succeeded = false, value = {} }
 			end),
-			queryMetricByCampaign("AdsUANumClicksDefaultViewByUniverse", p1, Data, p3):andThen(function(Result)
+			queryMetricByCampaign("AdsUANumClicksDefaultViewByUniverse", p1, config, P10):andThen(function(Result)
 				return { succeeded = true, value = Result }
 			end, function(_)
 				return { succeeded = false, value = {} }
 			end),
-			queryMetricByCampaign("AdsUANumImpressionsDefaultViewByUniverse", p1, Data, p3):andThen(function(Result)
+			queryMetricByCampaign("AdsUANumImpressionsDefaultViewByUniverse", p1, config, P10):andThen(function(Result)
 				return { succeeded = true, value = Result }
 			end, function(_)
 				return { succeeded = false, value = {} }
 			end),
-			captureMetricOutcome(queryMetricByCampaign("AdsUAPlaytimeDefaultViewByUniverse", p1, Data, p3))
+			captureMetricOutcome(queryMetricByCampaign("AdsUAPlaytimeDefaultViewByUniverse", p1, config, P10))
 		}):andThen(function(Entry)
 			local Entry1 = Entry[1]
 			local Entry2 = Entry[2]
@@ -125,7 +122,7 @@ return {
 			local Entry4 = Entry[4]
 			local ByCampaign = {}
 			
-			local function entryFor(Key)
+			local function _(Key)
 				-- upvalues: ByCampaign (copy)
 				local ByCampaignEntry = ByCampaign[Key]
 				
@@ -155,8 +152,8 @@ return {
 				end
 				ByCampaignEntry.plays = Plays
 			end
-			for i, AdClicks in Entry2.value do
-				local ByCampaignEntry = ByCampaign[i]
+			for i1, AdClicks in Entry2.value do
+				local ByCampaignEntry = ByCampaign[i1]
 				
 				if ByCampaignEntry == nil then
 					ByCampaignEntry = {
@@ -165,12 +162,12 @@ return {
 						adViews = 0,
 						playtimeSeconds = 0
 					}
-					ByCampaign[i] = ByCampaignEntry
+					ByCampaign[i1] = ByCampaignEntry
 				end
 				ByCampaignEntry.adClicks = AdClicks
 			end
-			for i, AdViews in Entry3.value do
-				local ByCampaignEntry = ByCampaign[i]
+			for i2, AdViews in Entry3.value do
+				local ByCampaignEntry = ByCampaign[i2]
 				
 				if ByCampaignEntry == nil then
 					ByCampaignEntry = {
@@ -179,12 +176,12 @@ return {
 						adViews = 0,
 						playtimeSeconds = 0
 					}
-					ByCampaign[i] = ByCampaignEntry
+					ByCampaign[i2] = ByCampaignEntry
 				end
 				ByCampaignEntry.adViews = AdViews
 			end
-			for i, PlaytimeSeconds in Entry4.value do
-				local ByCampaignEntry = ByCampaign[i]
+			for i3, PlaytimeSeconds in Entry4.value do
+				local ByCampaignEntry = ByCampaign[i3]
 				
 				if ByCampaignEntry == nil then
 					ByCampaignEntry = {
@@ -193,7 +190,7 @@ return {
 						adViews = 0,
 						playtimeSeconds = 0
 					}
-					ByCampaign[i] = ByCampaignEntry
+					ByCampaign[i3] = ByCampaignEntry
 				end
 				ByCampaignEntry.playtimeSeconds = PlaytimeSeconds
 			end

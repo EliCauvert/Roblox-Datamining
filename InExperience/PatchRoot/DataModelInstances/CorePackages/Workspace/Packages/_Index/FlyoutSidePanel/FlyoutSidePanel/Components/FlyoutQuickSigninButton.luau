@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -38,12 +35,12 @@ return function(p1)
 		onActivated = ReactModule.useCallback(function()
 			-- upvalues: p1 (copy), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), FlyoutContentSettingsModule (upval), FlyoutAnalyticsModule (upval), UseRoactServiceResult (copy)
 			p1.closeDrawer()
-			local Data = { name = AppPage.CrossDeviceLogin }
+			local config = { name = AppPage.CrossDeviceLogin }
 			
 			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 			else
-				UseDispatchResult(NavigateDownFunction(Data))
+				UseDispatchResult(NavigateDownFunction(config))
 			end
 			FlyoutAnalyticsModule.sendMoreLegacyAndFlyoutItemClickEvent(UseRoactServiceResult, FlyoutContentSettingsModule.ItemType.QuickSignin)
 		end, { UseRoactServiceResult, p1.closeDrawer }),

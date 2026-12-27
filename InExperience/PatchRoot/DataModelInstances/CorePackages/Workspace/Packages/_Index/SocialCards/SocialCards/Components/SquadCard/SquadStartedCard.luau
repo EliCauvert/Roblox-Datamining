@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script:FindFirstAncestor("SocialCards").Parent
+﻿local Parent = script:FindFirstAncestor("SocialCards").Parent
 local FoundationModule = require(Parent.Foundation)
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local ImagePile = require(Parent.AppBlox).ImagePile
@@ -29,9 +26,9 @@ return function(p1)
 		-- upvalues: GetStandardSizeAvatarHeadShotRbxthumbFunction (upval), UseTokensResult (copy), ReactModule (upval), ImagePile (upval)
 		local Images = {}
 		
-		for _, Value in ipairs(List) do
+		for _, value in ipairs(List) do
 			table.insert(Images, {
-				Image = GetStandardSizeAvatarHeadShotRbxthumbFunction((tostring(Value))),
+				Image = GetStandardSizeAvatarHeadShotRbxthumbFunction((tostring(value))),
 				BackgroundColor3 = UseTokensResult.Color.Surface.Surface_200.Color3:lerp(UseTokensResult.Color.ActionStandard.Background.Color3, 1 - UseTokensResult.Color.ActionStandard.Background.Transparency)
 			})
 		end

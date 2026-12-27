@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local _ = require(AbuseReportMenu.Components.Types)
 local CorePackages = game:GetService("CorePackages")
 local ConstantsModule = require(AbuseReportMenu.Components.Constants)
@@ -26,6 +23,8 @@ return function(p1, Callback, Callback1, Person)
 			ReportAnythingAnalyticsModule.clear()
 			Callback1(nil)
 			NewReportAbuseAnalytics:endAbuseReportSession()
+			
+			return
 		end
 	end
 end

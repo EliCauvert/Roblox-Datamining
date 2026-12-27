@@ -1,23 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script:FindFirstAncestor("CurrencyTransfers").Parent
+﻿local Parent = script:FindFirstAncestor("CurrencyTransfers").Parent
 local SetPromptDismissedInPageScopeFunction = require(Parent.PromptsServerDrivenUi).setPromptDismissedInPageScope
 local FFlagSduiDismissPromptPageScope = require(Parent.SharedFlags).FFlagSduiDismissPromptPageScope
-local List = {
+local list = {
 	"HomeIncomingRobuxTransferParentalGateBanner",
 	"HomeIncomingRobuxTransferAgeGateBanner"
 }
 
 local function dismissPromptTypes(Callback, List)
-	local T = {}
+	local t = {}
 	local List1 = {}
 	
-	for _, Value in List do
-		for _, Value1 in Callback(Value) do
-			if not T[Value1] then
-				T[Value1] = true
-				table.insert(List1, Value1)
+	for _, value in List do
+		for _, value1 in Callback(value) do
+			if not t[value1] then
+				t[value1] = true
+				table.insert(List1, value1)
 			end
 		end
 	end
@@ -27,16 +24,16 @@ end
 local Callback = if FFlagSduiDismissPromptPageScope then function(p1, List)
 	-- upvalues: SetPromptDismissedInPageScopeFunction (copy)
 	if typeof(p1) ~= "string" or p1 == "" then return end
-	for _, Value in List do
-		SetPromptDismissedInPageScopeFunction(p1, Value)
+	for _, value in List do
+		SetPromptDismissedInPageScopeFunction(p1, value)
 	end
 end else nil
 
 local function reportDismissForAllPromptTypes(Callback, Networking, List, PromptId)
 	local Promise = nil
 	
-	for _, Value in List do
-		local CallbackResult = Callback(Networking, Value, PromptId)
+	for _, value in List do
+		local CallbackResult = Callback(Networking, value, PromptId)
 		
 		if Promise == nil then
 			Promise = CallbackResult
@@ -52,13 +49,13 @@ end
 
 return {
 	createCallbacks = function(p2)
-		-- upvalues: List (copy), Parent (copy), FFlagSduiDismissPromptPageScope (copy), Callback (ref), dismissPromptTypes (copy), reportDismissForAllPromptTypes (copy)
+		-- upvalues: list (copy), Parent (copy), FFlagSduiDismissPromptPageScope (copy), Callback (ref), dismissPromptTypes (copy), reportDismissForAllPromptTypes (copy)
 		local PromptId = p2.promptId
 		local OnReportPromptDismissFailedFunction = p2.onReportPromptDismissFailed
 		
 		return {
 			optimisticHide = function()
-				-- upvalues: Parent (upval), FFlagSduiDismissPromptPageScope (upval), p2 (copy), Callback (upval), dismissPromptTypes (upval), List (copy)
+				-- upvalues: Parent (upval), FFlagSduiDismissPromptPageScope (upval), p2 (copy), Callback (upval), dismissPromptTypes (upval), list (copy)
 				local DismissEntryFunction: (any) -> () = require(Parent.SduiSharedUtilities).getSduiApiStore().dismissEntry
 				
 				if not FFlagSduiDismissPromptPageScope and DismissEntryFunction == nil then return end
@@ -74,41 +71,43 @@ return {
 						DismissEntryFunction(OptimisticHidePromptType)
 					end
 					Callback(p2.configKey, { OptimisticHidePromptType })
+					
+					return
 				else
 					if not FFlagSduiDismissPromptPageScope then
-						dismissPromptTypes(DismissEntryFunction, List)
+						dismissPromptTypes(DismissEntryFunction, list)
 						
 						return
 					end
 					if DismissEntryFunction ~= nil then
-						dismissPromptTypes(DismissEntryFunction, List)
+						dismissPromptTypes(DismissEntryFunction, list)
 					end
-					Callback(p2.configKey, List)
+					Callback(p2.configKey, list)
 				end
 			end,
 			commitDismiss = function()
-				-- upvalues: Parent (upval), FFlagSduiDismissPromptPageScope (upval), Callback (upval), p2 (copy), List (copy), dismissPromptTypes (upval), reportDismissForAllPromptTypes (upval), PromptId (copy), OnReportPromptDismissFailedFunction (copy)
+				-- upvalues: Parent (upval), FFlagSduiDismissPromptPageScope (upval), Callback (upval), p2 (copy), list (copy), dismissPromptTypes (upval), reportDismissForAllPromptTypes (upval), PromptId (copy), OnReportPromptDismissFailedFunction (copy)
 				local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 				local SduiApiStore = SduiSharedUtilitiesModule.getSduiApiStore()
 				local DismissEntry = SduiApiStore.dismissEntry
 				local ConfigKeys = {}
 				
 				if FFlagSduiDismissPromptPageScope then
-					Callback(p2.configKey, List)
+					Callback(p2.configKey, list)
 				end
 				if DismissEntry ~= nil then
-					ConfigKeys = dismissPromptTypes(DismissEntry, List)
+					ConfigKeys = dismissPromptTypes(DismissEntry, list)
 				end
 				local Networking = p2.networking
 				
 				if Networking ~= nil then
-					reportDismissForAllPromptTypes(require(Parent.SduiSharedContent).reportPromptDismiss, Networking, List, PromptId):andThen(function()
+					reportDismissForAllPromptTypes(require(Parent.SduiSharedContent).reportPromptDismiss, Networking, list, PromptId):andThen(function()
 						-- upvalues: DismissEntry (copy), ConfigKeys (ref), SduiApiStore (copy), SduiSharedUtilitiesModule (copy)
 						if DismissEntry ~= nil then
-							for _, ConfigKey in ConfigKeys do
+							for _, configKey in ConfigKeys do
 								SduiApiStore.refreshFromApi({
-									configKey = ConfigKey,
-									loadTimer = SduiSharedUtilitiesModule.SduiLoadTimer.createLoadTimer(ConfigKey)
+									configKey = configKey,
+									loadTimer = SduiSharedUtilitiesModule.SduiLoadTimer.createLoadTimer(configKey)
 								})
 							end
 						end
@@ -118,9 +117,11 @@ return {
 							OnReportPromptDismissFailedFunction(Err)
 						end
 					end)
+					
+					return
 				end
 			end
 		}
 	end,
-	INCOMING_TRANSFER_HOMEPAGE_BANNER_PROMPT_TYPES = List
+	INCOMING_TRANSFER_HOMEPAGE_BANNER_PROMPT_TYPES = list
 }

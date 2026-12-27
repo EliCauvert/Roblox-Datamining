@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -19,7 +16,7 @@ local ChatConversationTelemetryEventsModule = require(script.Parent.ChatConversa
 local ChatConversationTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatConversationTelemetryLayer)
 local FFlagAppChatUseUserProfileHydrationModule = require(AppChat.Flags.FFlagAppChatUseUserProfileHydration)
 local UseProfileNameModule = require(AppChat.Hooks.useProfileName)
-local Data = {
+local config = {
 	LayoutOrder = 3,
 	inputBoxRef = nil,
 	unknownUserKey = "Feature.Chat.Label.UnknownUser",
@@ -28,7 +25,7 @@ local Data = {
 	close = function() end
 }
 
-local function getTargetMessageInfoFromSignals(TargetMessageSenderId, TargetMessageId, p1)
+local function _(TargetMessageSenderId, TargetMessageId, p1)
 	return {
 		targetMessageSenderId = TargetMessageSenderId,
 		targetMessageId = TargetMessageId,
@@ -37,8 +34,8 @@ local function getTargetMessageInfoFromSignals(TargetMessageSenderId, TargetMess
 end
 
 function ReplyComposeBarContainer(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseLocalUserIdFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), GetReplyingToStoreModule (copy), GetConversationMessageStoreModule (copy), UseSignalStateFunction (copy), ReactModule (copy), ChatConversationTelemetryEventsModule (copy), UseSelectorFunction (copy), PopulateUserWithStateModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), ReplyComposeBarModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseLocalUserIdFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), GetReplyingToStoreModule (copy), GetConversationMessageStoreModule (copy), UseSignalStateFunction (copy), ReactModule (copy), ChatConversationTelemetryEventsModule (copy), UseSelectorFunction (copy), PopulateUserWithStateModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), ReplyComposeBarModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseTelemetryModuleResult = UseTelemetryModule(ChatConversationTelemetryLayerModule.Context)
 	local ReplyingToStoreModule = GetReplyingToStoreModule(false)
@@ -80,16 +77,15 @@ function ReplyComposeBarContainer(p1)
 	local DisplayName = if UseSelectorResult.targetUser and UseSelectorResult.targetUser.displayName and UseSelectorResult.targetUser.displayName ~= "" then UseSelectorResult.targetUser.displayName elseif FFlagAppChatUseUserProfileHydrationModule then v1.combinedName or UnionResult.unknownUserKey elseif UseUserProfilesFetchResult.data and UseUserProfilesFetchResult.data.userProfiles and UseUserProfilesFetchResult.data.userProfiles[1] and UseUserProfilesFetchResult.data.userProfiles[1].names then UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, Text) else UnionResult.unknownUserKey
 	local ReplyingToUserName = UseLocalizationFunction(if DisplayName == UnionResult.unknownUserKey then { replyingToUserName = DisplayName } else {}).replyingToUserName or DisplayName
 	local IsUseLocalUserIdResultMatch = UseLocalUserIdResult == Text
-	local ReplyingToUserText = UseLocalizationFunction({
-		replyingToUserText = if IsUseLocalUserIdResultMatch then UnionResult.replyingToYourselfKey else {
-			UnionResult.replyingToOthersKey,
-			DISPLAY_NAME = ReplyingToUserName
-		}
-	}).replyingToUserText
 	
 	return ReactModule.createElement(ReplyComposeBarModule, {
 		LayoutOrder = UnionResult.LayoutOrder,
-		replyingToUserText = ReplyingToUserText,
+		replyingToUserText = UseLocalizationFunction({
+			replyingToUserText = if IsUseLocalUserIdResultMatch then UnionResult.replyingToYourselfKey else {
+				UnionResult.replyingToOthersKey,
+				DISPLAY_NAME = ReplyingToUserName
+			}
+		}).replyingToUserText,
 		replyingToUserContent = Content,
 		replyingToUserId = if IsUseLocalUserIdResultMatch or not UseSelectorResult.targetUser then nil else Text,
 		onCloseActivated = ReactModule.useCallback(function()

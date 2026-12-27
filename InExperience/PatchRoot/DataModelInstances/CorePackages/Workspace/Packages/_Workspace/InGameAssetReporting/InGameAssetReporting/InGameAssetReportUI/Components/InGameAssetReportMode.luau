@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
+﻿local InGameAssetReporting = script:FindFirstAncestor("InGameAssetReporting")
 local Parent = InGameAssetReporting.Parent
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
@@ -22,16 +19,16 @@ local ScreenshotHighlighterModule = require(InGameAssetReporting.InGameAssetRepo
 local BuildReportModule = require(InGameAssetReporting.Utility.buildReport)
 local InGameAssetReportAnalyticsModule = require(InGameAssetReporting.InGameAssetReportUI.Resources.InGameAssetReportAnalytics)
 
-local function getPoint(p1)
+local function v19(p1)
 	return p1.point
 end
 
-local function getInterpretationResult(p1)
+local function v20(p1)
 	return p1.interpretationResult
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), AnalyticsReducerModule (copy), ConstantsModule (copy), SceneAnalysisModule (copy), ExperienceStateCaptureService (copy), ScreenshotManager (copy), CryoModule (copy), getInterpretationResult (copy), InGameAssetReportAnalyticsModule (copy), getPoint (copy), BuildReportModule (copy), Players (copy), UserInputService (copy), WithLocalizationFunction (copy), InGameAssetReportPortraitHeaderFooterModule (copy), InGameAssetReportLandscapeHeaderModule (copy), ScreenshotHighlighterModule (copy), InGameAssetReportErrorModalModule (copy), InGameAssetReportSubmitDialogModule (copy), InGameAssetReportCompleteModalModule (copy)
+	-- upvalues: ReactModule (copy), AnalyticsReducerModule (copy), ConstantsModule (copy), SceneAnalysisModule (copy), ExperienceStateCaptureService (copy), ScreenshotManager (copy), CryoModule (copy), v20 (copy), InGameAssetReportAnalyticsModule (copy), v19 (copy), BuildReportModule (copy), Players (copy), UserInputService (copy), WithLocalizationFunction (copy), InGameAssetReportPortraitHeaderFooterModule (copy), InGameAssetReportLandscapeHeaderModule (copy), ScreenshotHighlighterModule (copy), InGameAssetReportErrorModalModule (copy), InGameAssetReportSubmitDialogModule (copy), InGameAssetReportCompleteModalModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState({})
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState({})
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
@@ -58,29 +55,29 @@ return function(p1)
 	end, {})
 	local UseResult = ReactModule.useCallback(function(Point, p2)
 		-- upvalues: SceneAnalysisModule (upval), ViewportSize (copy), ExperienceStateCaptureService (upval), UseStateResult (copy), UseStateResult6 (copy), ScreenshotManager (upval), UseStateResult2_5 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseReducerResult2 (copy), ConstantsModule (upval)
-		local Data = {
+		local config = {
 			point = Point,
 			interpretationResult = SceneAnalysisModule.interpretAnnotation(Point * ViewportSize, p2 * math.max(ViewportSize.X, ViewportSize.Y), function() end)
 		}
-		Data.signalConnection = ExperienceStateCaptureService.ItemSelectedInCaptureMode:Once(function(EngineSignalItem)
-			-- upvalues: Data (copy)
-			Data.engineSignalItem = EngineSignalItem
+		config.signalConnection = ExperienceStateCaptureService.ItemSelectedInCaptureMode:Once(function(EngineSignalItem)
+			-- upvalues: config (copy)
+			config.engineSignalItem = EngineSignalItem
 		end)
 		
-		for _, Value in ipairs(UseStateResult) do
-			Value.signalConnection:Disconnect()
+		for _, value in ipairs(UseStateResult) do
+			value.signalConnection:Disconnect()
 		end
 		if #UseStateResult == 0 and UseStateResult6 == "" then
 			ScreenshotManager:TakeScreenshotWithCallback(UseStateResult2_5, nil)
 		end
 		local Copy = table.clone(UseStateResult)
-		table.insert(Copy, Data)
+		table.insert(Copy, config)
 		UseStateResult2(Copy)
 		UseStateResult2_1({})
 		UseReducerResult2({
 			type = ConstantsModule.AnalyticsActions.IncremementAnnotationCount
 		})
-		task.defer(Data.interpretationResult.raycastComputation)
+		task.defer(config.interpretationResult.raycastComputation)
 	end, {
 		UseStateResult,
 		UseStateResult2,
@@ -119,7 +116,7 @@ return function(p1)
 		end
 	end, { UseStateResult, UseStateResult1 })
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), UseStateResult6 (copy), ScreenshotManager (upval), UseStateResult2_5 (copy), CryoModule (upval), SceneAnalysisModule (upval), UseStateResult2_7 (copy), getInterpretationResult (upval), UseStateResult2_6 (copy), UseStateResult2_2 (copy), UseReducerResult2 (copy), ConstantsModule (upval), ViewportSize (copy), IsSmallPortraitMode (copy)
+		-- upvalues: UseStateResult (copy), UseStateResult6 (copy), ScreenshotManager (upval), UseStateResult2_5 (copy), CryoModule (upval), SceneAnalysisModule (upval), UseStateResult2_7 (copy), v20 (upval), UseStateResult2_6 (copy), UseStateResult2_2 (copy), UseReducerResult2 (copy), ConstantsModule (upval), ViewportSize (copy), IsSmallPortraitMode (copy)
 		if #UseStateResult == 0 and UseStateResult6 == "" then
 			ScreenshotManager:TakeScreenshotWithCallback(UseStateResult2_5, nil)
 		end
@@ -130,7 +127,7 @@ return function(p1)
 		}, function() end)
 		UseStateResult2_7(ExtractItemsFromInterpretationsResult)
 		task.defer(ExtractItemsFromInterpretationsResult.computation)
-		local ExtractItemsFromInterpretationsResult1 = SceneAnalysisModule.extractItemsFromInterpretations(CryoModule.List.map(UseStateResult, getInterpretationResult), function() end)
+		local ExtractItemsFromInterpretationsResult1 = SceneAnalysisModule.extractItemsFromInterpretations(CryoModule.List.map(UseStateResult, v20), function() end)
 		UseStateResult2_6(ExtractItemsFromInterpretationsResult1)
 		UseStateResult2_2(true)
 		UseReducerResult2({
@@ -152,7 +149,7 @@ return function(p1)
 		InGameAssetReportAnalyticsModule(UseReducerResult, 2)
 		p1.backAction()
 	end, { p1.backAction, UseReducerResult })
-	local MapResult = CryoModule.List.map(UseStateResult, getPoint)
+	local MapResult = CryoModule.List.map(UseStateResult, v19)
 	local UseResult5 = ReactModule.useCallback(function(Reason_selection, Surface_selection, p3)
 		-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy), UseReducerResult2 (copy), ConstantsModule (upval), UseStateResult7 (copy), UseStateResult (copy), BuildReportModule (upval), Players (upval), UseStateResult6 (copy), MapResult (copy), UseStateResult8 (copy)
 		UseStateResult2_2(false)
@@ -201,8 +198,8 @@ return function(p1)
 	})
 	local UseResult8 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult (copy), UseStateResult2_4 (copy)
-		for _, Value in ipairs(UseStateResult) do
-			Value.signalConnection:Disconnect()
+		for _, value in ipairs(UseStateResult) do
+			value.signalConnection:Disconnect()
 		end
 		UseStateResult2_4(true)
 	end, { UseStateResult2_4, UseStateResult })

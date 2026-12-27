@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local ChatConstantsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatConstants"))
-local Enabled = false
+﻿local ChatConstantsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatConstants"))
+local v1 = false
 local Success, Result = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserAddChatThrottlingToAllChannels")
 end)
 
 if Success then
-	Enabled = Result
+	v1 = Result
 end
-local Inverted = not Enabled
-local T = {}
-local T1 = {}
+local NoV1 = not v1
+local t = {}
+local t1 = {}
 local ChatLocalizationModule = nil
 pcall(function()
 	-- upvalues: ChatLocalizationModule (ref)
@@ -27,15 +24,15 @@ if not ChatLocalizationModule.FormatMessageToSend or not ChatLocalizationModule.
 		return Formatted
 	end
 end
-local function EnterTimeIntoLog(List) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
+local function _(List)
 	table.insert(List, tick() + 15)
 end
 
 return function(p1)
-	-- upvalues: T1 (copy), T (copy), Inverted (ref), ChatLocalizationModule (ref), ChatConstantsModule (copy), EnterTimeIntoLog (copy)
+	-- upvalues: t1 (copy), t (copy), NoV1 (ref), ChatLocalizationModule (ref), ChatConstantsModule (copy)
 	p1:RegisterProcessCommandsFunction("flood_detection", function(Key, _, p2): boolean
-		-- upvalues: T1 (upval), p1 (copy), T (upval), Inverted (upval), ChatLocalizationModule (upval), EnterTimeIntoLog (upval)
-		if T1[Key] then
+		-- upvalues: t1 (upval), p1 (copy), t (upval), NoV1 (upval), ChatLocalizationModule (upval)
+		if t1[Key] then
 			return false
 		end
 		local Speaker = p1:GetSpeaker(Key)
@@ -46,35 +43,35 @@ return function(p1)
 		if not Speaker:GetPlayer() then
 			return false
 		end
-		if not T[Key] then
-			T[Key] = {}
+		if not t[Key] then
+			t[Key] = {}
 		end
 		local Entry = nil
-		if Inverted then
-			if not T[Key][p2] then
-				T[Key][p2] = {}
+		if NoV1 then
+			if not t[Key][p2] then
+				t[Key][p2] = {}
 			end
-			Entry = T[Key][p2]
+			Entry = t[Key][p2]
 		else
-			Entry = T[Key]
+			Entry = t[Key]
 		end
 		local CurrentTime = tick()
 		while #Entry > 0 and Entry[1] < CurrentTime do
 			table.remove(Entry, 1)
 		end
 		if #Entry < 7 then
-			EnterTimeIntoLog(Entry)
+			table.insert(Entry, tick() + 15)
 			
 			return false
 		else
-			local CeiledCurrentTime = math.ceil(Entry[1] - CurrentTime)
-			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatFloodDetector_MessageDisplaySeconds", string.format("You must wait %d %s before sending another message!", CeiledCurrentTime, if CeiledCurrentTime > 1 then "seconds" else "second"), "RBX_NUMBER", (tostring(CeiledCurrentTime))), p2)
+			local Ceiled = math.ceil(Entry[1] - CurrentTime)
+			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatFloodDetector_MessageDisplaySeconds", string.format("You must wait %d %s before sending another message!", Ceiled, if Ceiled > 1 then "seconds" else "second"), "RBX_NUMBER", (tostring(Ceiled))), p2)
 			
 			return true
 		end
 	end, ChatConstantsModule.LowPriority)
 	p1.SpeakerRemoved:connect(function(Key)
-		-- upvalues: T (upval)
-		T[Key] = nil
+		-- upvalues: t (upval)
+		t[Key] = nil
 	end)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
+﻿local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
 local PromiseModule = require(InExperienceOffers.Parent.Promise)
 local FFlagEnableOffersDebugLoggingModule = require(InExperienceOffers.Flags.FFlagEnableOffersDebugLogging)
 
@@ -18,13 +15,9 @@ return {
 			print("[OffersDebug]", Callback())
 		end
 	end,
-	startTimer = function(): number?
+	startTimer = function()
 		-- upvalues: FFlagEnableOffersDebugLoggingModule (copy)
-		if FFlagEnableOffersDebugLoggingModule then
-			return os.clock()
-		else
-			return nil
-		end
+		return if FFlagEnableOffersDebugLoggingModule then os.clock() else nil
 	end,
 	logElapsed = function(p1, p2)
 		-- upvalues: FFlagEnableOffersDebugLoggingModule (copy)

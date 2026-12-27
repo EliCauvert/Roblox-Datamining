@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local HorizontalPageMargin = require(Parent.UIBlox).App.Container.HorizontalPageMargin
 local FoundationModule = require(Parent.Foundation)
@@ -30,29 +27,21 @@ return function(p1)
 		followers = TextKeysModule.Followers,
 		follower = TextKeysModule.Follower
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), UseLocalizationResult (copy)
-		return if p1.hasSocialModules then UseLocalizationResult.members elseif p1.membersCount == 1 then UseLocalizationResult.follower else UseLocalizationResult.followers
-	end, {
-		UseLocalizationResult,
-		p1.membersCount,
-		p1.hasSocialModules
-	})
 	local v1 = if FFlagEnablePressingCommunityOwnerInPeekViewModule then function()
 		-- upvalues: p1 (copy), AppPage (upval), EnumsModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
 		if p1.ownerUserId then
-			local Data = {
+			local config = {
 				name = AppPage.ProfilePlatform,
 				detail = p1.ownerUserId,
 				extraProps = { profileType = EnumsModule.ProfileTypes.User }
 			}
 			
 			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 				
 				return
 			end
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end else nil
 	
@@ -97,7 +86,14 @@ return function(p1)
 			Counts = ReactModule.createElement(View, { LayoutOrder = 2, tag = "size-full-0 auto-xy" }, {
 				MembersCount = ReactModule.createElement(SocialCountsItemModule, {
 					layoutOrder = 1,
-					text = UseMemoResult,
+					text = ReactModule.useMemo(function()
+						-- upvalues: p1 (copy), UseLocalizationResult (copy)
+						return if p1.hasSocialModules then UseLocalizationResult.members elseif p1.membersCount == 1 then UseLocalizationResult.follower else UseLocalizationResult.followers
+					end, {
+						UseLocalizationResult,
+						p1.membersCount,
+						p1.hasSocialModules
+					}),
 					count = AbbreviateCountFunction(p1.membersCount),
 					onActivated = function() end
 				})

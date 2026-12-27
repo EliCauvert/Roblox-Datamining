@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local Parent = FriendsChat.Parent
 local RunService = game:GetService("RunService")
 local ReactModule = require(Parent.React)
@@ -26,24 +23,20 @@ return function(Current, Callback)
 		local Current = UseRefResult.current
 		local Current1 = UseRefResult1.current
 		
-		if Current == nil or Current1 == nil then
-			return nil
-		else
-			return Current.findRow(Current1)
-		end
+		return if Current == nil or Current1 == nil then nil else Current.findRow(Current1)
 	end, {})
 	ReactModule.useEffect(function()
 		-- upvalues: GetFriendsChatNavigationStoreModule (upval), UseContextResult (copy), SignalsModule (upval), UseRefResult3 (copy), IsFocusRequestFreshModule (upval), UseResult (copy), Callback (copy), RunService (upval)
 		local FriendsChatNavigationStoreModule = GetFriendsChatNavigationStoreModule(false)
 		
-		local function getFocused() --[[ Line: 57 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: UseContextResult (upval)
 			return if UseContextResult == nil then nil else UseContextResult.focusedGuiObject:getValue()
 		end
 		
 		local HeartbeatConnection = nil
 		
-		local function stopWaiting() --[[ Line: 61 | Recovered 2 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: HeartbeatConnection (ref)
 			if HeartbeatConnection ~= nil then
 				HeartbeatConnection:Disconnect()
@@ -52,30 +45,33 @@ return function(Current, Callback)
 		end
 		
 		local Effect = SignalsModule.createEffect(function(p1)
-			-- upvalues: HeartbeatConnection (ref), FriendsChatNavigationStoreModule (copy), UseRefResult3 (upval), UseContextResult (upval), IsFocusRequestFreshModule (upval), UseResult (upval), Callback (upval), RunService (upval), stopWaiting (copy), getFocused (copy)
-			stopWaiting()
+			-- upvalues: HeartbeatConnection (ref), FriendsChatNavigationStoreModule (copy), UseRefResult3 (upval), UseContextResult (upval), IsFocusRequestFreshModule (upval), UseResult (upval), Callback (upval), RunService (upval)
+			if HeartbeatConnection ~= nil then
+				HeartbeatConnection:Disconnect()
+				HeartbeatConnection = nil
+			end
 			local ConversationListFocusRequestTime = FriendsChatNavigationStoreModule.getConversationListFocusRequestTime(p1)
 			
 			if ConversationListFocusRequestTime == nil then return end
 			local Current = UseRefResult3.current
-			local Focused = nil
+			local Value = nil
 			
 			if Current == nil or Current.requestTime ~= ConversationListFocusRequestTime then
-				Focused = getFocused()
+				Value = if UseContextResult == nil then nil else UseContextResult.focusedGuiObject:getValue()
 				UseRefResult3.current = {
 					requestTime = ConversationListFocusRequestTime,
-					focused = Focused
+					focused = Value
 				}
 			else
-				Focused = Current.focused
+				Value = Current.focused
 			end
 			local function tryConsume(): boolean
-				-- upvalues: UseContextResult (upval), IsFocusRequestFreshModule (upval), ConversationListFocusRequestTime (copy), Focused (ref), UseResult (upval), Callback (upval), FriendsChatNavigationStoreModule (upval), getFocused (upval)
-				local Focused1 = getFocused()
-				local NoFocused: boolean = IsFocusRequestFreshModule(ConversationListFocusRequestTime, os.clock(), 5) and (Focused1 == nil or Focused1 == Focused)
-				local UseResultResult = if NoFocused then UseResult() else nil
+				-- upvalues: UseContextResult (upval), IsFocusRequestFreshModule (upval), ConversationListFocusRequestTime (copy), Value (ref), UseResult (upval), Callback (upval), FriendsChatNavigationStoreModule (upval)
+				local Value1 = if UseContextResult == nil then nil else UseContextResult.focusedGuiObject:getValue()
+				local NoValue: boolean = IsFocusRequestFreshModule(ConversationListFocusRequestTime, os.clock(), 5) and (Value1 == nil or Value1 == Value)
+				local UseResultResult = if NoValue then UseResult() else nil
 				
-				if NoFocused and UseResultResult == nil then
+				if NoValue and UseResultResult == nil then
 					return false
 				end
 				if UseResultResult ~= nil then
@@ -98,9 +94,13 @@ return function(Current, Callback)
 		end)
 		
 		return function()
-			-- upvalues: Effect (copy), HeartbeatConnection (ref), stopWaiting (copy)
+			-- upvalues: Effect (copy), HeartbeatConnection (ref)
 			Effect()
-			stopWaiting()
+			
+			if HeartbeatConnection ~= nil then
+				HeartbeatConnection:Disconnect()
+				HeartbeatConnection = nil
+			end
 		end
 	end, { UseContextResult, UseResult, Callback })
 	

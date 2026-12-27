@@ -1,33 +1,30 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-return function(List)
-	local T = {}
+﻿return function(List)
+	local t = {}
 	
-	for _, Value in List do
-		T[Value] = true
+	for _, value in List do
+		t[value] = true
 	end
 	return function(List, List1): boolean
-		-- upvalues: T (copy)
-		for i, Value in List do
-			local Item = List1[i]
+		-- upvalues: t (copy)
+		for i, value in List do
+			local Entry = List1[i]
 			
-			if not T[i] then
-				if Value ~= Item then
+			if not t[i] then
+				if value ~= Entry then
 					return false
 				end
 				continue
 			end
-			if typeof(Value) ~= "table" or typeof(Item) ~= "table" then
+			if typeof(value) ~= "table" or typeof(Entry) ~= "table" then
 				return false
 			end
-			for i1, Value1 in Value do
-				if Value1 ~= Item[i1] then
+			for i1, value1 in value do
+				if value1 ~= Entry[i1] then
 					return false
 				end
 			end
-			for i2, _ in Item do
-				if Value[i2] == nil then
+			for i2, _ in Entry do
+				if value[i2] == nil then
 					return false
 				end
 			end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorCreditModule = require(Parent.DataHydration.CreatorCredit)
@@ -20,7 +17,7 @@ local CreatorCreditCardTelemetryModule = require(script.Parent.creatorCreditCard
 local GetBuildCreatorCreditRefreshStoreModule = require(BuildExperience.Stores.GetBuildCreatorCreditRefreshStore)
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
 
-local function formatRobux(Value: number)
+local function _(Value: number)
 	-- upvalues: NumberLocalization (copy), LocalizationService (copy)
 	return NumberLocalization.localize(string.format("%.0f", (math.floor(Value))), LocalizationService.RobloxLocaleId)
 end
@@ -36,11 +33,7 @@ return function(p1)
 	local UseSignalStateResult = if FFlagBuildExperienceModelPickerModule then SignalsReactModule.useSignalState(LocalUserIdStore.getCurrentUserId) else nil
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagBuildExperienceModelPickerModule (upval), CreatorCreditStore (copy), p1 (copy)
-		if FFlagBuildExperienceModelPickerModule then
-			return assert(CreatorCreditStore.getTierQuotaSummary, "Model picker requires tier quotas")("PRODUCT_BUILD", p1.namedTier or "default")
-		else
-			return CreatorCreditStore.getQuotaSummary()
-		end
+		return if FFlagBuildExperienceModelPickerModule then assert(CreatorCreditStore.getTierQuotaSummary, "Model picker requires tier quotas")("PRODUCT_BUILD", p1.namedTier or "default") else CreatorCreditStore.getQuotaSummary()
 	end, {
 		CreatorCreditStore,
 		if FFlagBuildExperienceModelPickerModule then p1.namedTier else nil,
@@ -88,6 +81,8 @@ return function(p1)
 		
 		if FFlagBuildExperienceModelPickerModule then
 			GetBuildCreatorCreditRefreshStoreModule(false).refresh()
+			
+			return
 		else
 			CreatorCreditStore.refreshQuotaSummary():andThen(function(Result)
 				-- upvalues: Current (copy), UseRefResult1 (upval), UseStateResult2_1 (upval), getQuotaBlockReason (upval)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local Parent = script:FindFirstAncestor("ViewportUtils").Parent
+﻿local Parent = script:FindFirstAncestor("ViewportUtils").Parent
 local DisplayModule = require(Parent.Display)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -18,7 +15,7 @@ local FFlagLuaAppRespectClipAncestorImpressions = SharedFlagsModule.FFlagLuaAppR
 local LuaAppUseViewportBoundsInsetFix = game:DefineFastFlag("LuaAppUseViewportBoundsInsetFix", false)
 local FFlagUnifyShortcutBarFixImpressions = SharedFlagsModule.FFlagUnifyShortcutBarFixImpressions
 
-local function boundsEqual(p1, p2): boolean --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2): boolean
 	return p1.min == p2.min and p1.max == p2.max
 end
 
@@ -27,10 +24,10 @@ local function screenSizeBoundsEqual(p1, p2): boolean
 	return math.abs(p1.max.X - p2.max.X) < FIntLuaAppViewportBoundsScreenSizeThreshold and (math.abs(p1.max.Y - p2.max.Y) < FIntLuaAppViewportBoundsScreenSizeThreshold and p1.min.X == p2.min.X) and p1.min.Y == p2.min.Y
 end
 
-local Data = { min = Vector2.zero, max = Vector2.zero }
+local config = { min = Vector2.zero, max = Vector2.zero }
 
 local function calculateClampedViewportBounds(AbsolutePosition, AbsoluteSize, UseMemoResult)
-	-- upvalues: LuaAppFixFrameBoundsImpressions (copy), Data (copy)
+	-- upvalues: LuaAppFixFrameBoundsImpressions (copy), config (copy)
 	local AbsolutePosition1 = AbsolutePosition or Vector2.zero
 	local NewAbsolutePosition = AbsolutePosition1 + (AbsoluteSize or Vector2.zero)
 	local Largest = math.max(UseMemoResult.min.X, AbsolutePosition1.X)
@@ -38,37 +35,35 @@ local function calculateClampedViewportBounds(AbsolutePosition, AbsoluteSize, Us
 	local Largest1 = math.max(UseMemoResult.min.Y, AbsolutePosition1.Y)
 	local Smallest1 = math.min(UseMemoResult.max.Y, NewAbsolutePosition.Y)
 	
-	return if LuaAppFixFrameBoundsImpressions and (Smallest <= Largest or Smallest1 <= Largest1) then Data else {
+	return if LuaAppFixFrameBoundsImpressions and (Smallest <= Largest or Smallest1 <= Largest1) then config else {
 		min = Vector2.new(Largest, Largest1),
 		max = Vector2.new(Smallest, Smallest1)
 	}
 end
 
 return function(p1, p2, p3, p4)
-	-- upvalues: FFlagUnifyShortcutBarFixImpressions (copy), LuaAppThrottleViewportBoundsScreenSize (copy), ReactModule (copy), SignalsModule (copy), DisplayModule (copy), LuaAppUseViewportBoundsInsetFix (copy), screenSizeBoundsEqual (copy), SignalsReactModule (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), UseClipAncestorBoundsModule (copy), Data (copy), LuaAppFixFrameBoundsImpressions (copy), IntersectBoundsModule (copy), calculateClampedViewportBounds (copy), FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold (copy), FIntLuaAppViewportBoundsScreenSizeThreshold (copy), FFlagLuaAppUseScreenFillBoundsForFrameBoundsImpressions (copy), boundsEqual (copy)
+	-- upvalues: FFlagUnifyShortcutBarFixImpressions (copy), LuaAppThrottleViewportBoundsScreenSize (copy), ReactModule (copy), SignalsModule (copy), DisplayModule (copy), LuaAppUseViewportBoundsInsetFix (copy), screenSizeBoundsEqual (copy), SignalsReactModule (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), UseClipAncestorBoundsModule (copy), config (copy), LuaAppFixFrameBoundsImpressions (copy), IntersectBoundsModule (copy), calculateClampedViewportBounds (copy), FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold (copy), FIntLuaAppViewportBoundsScreenSizeThreshold (copy), FFlagLuaAppUseScreenFillBoundsForFrameBoundsImpressions (copy)
 	local UseSignalStateResult = nil
 	local Y = if FFlagUnifyShortcutBarFixImpressions then p4 or 0 else nil
 	
 	if LuaAppThrottleViewportBoundsScreenSize then
-		local UseMemoResult = ReactModule.useMemo(function()
+		UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), DisplayModule (upval), LuaAppUseViewportBoundsInsetFix (upval), p2 (copy), FFlagUnifyShortcutBarFixImpressions (upval), Y (copy), screenSizeBoundsEqual (upval)
 			return SignalsModule.createComputed(function(p5)
 				-- upvalues: DisplayModule (upval), LuaAppUseViewportBoundsInsetFix (upval), p2 (upval), FFlagUnifyShortcutBarFixImpressions (upval), Y (upval)
 				local DisplayStore = DisplayModule.GetDisplayStore(p5)
 				local ViewportSize = DisplayStore.getViewportSize(p5)
-				local TopBarHeight = DisplayStore.getTopBarHeight(p5)
 				local GuiInset = if LuaAppUseViewportBoundsInsetFix then nil else DisplayStore.getGuiInset(p5)
 				
 				return {
-					min = Vector2.new(0, TopBarHeight),
+					min = Vector2.new(0, (DisplayStore.getTopBarHeight(p5))),
 					max = Vector2.new(ViewportSize.X, if LuaAppUseViewportBoundsInsetFix or p2 then ViewportSize.Y else ViewportSize.Y - GuiInset.bottom) - (if FFlagUnifyShortcutBarFixImpressions then Vector2.new(0, Y) else Vector2.zero)
 				}
 			end, screenSizeBoundsEqual)
 		end, {
 			p2,
 			if FFlagUnifyShortcutBarFixImpressions then Y else nil
-		})
-		UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult)
+		})))
 	else
 		local UseSignalStateResult1 = SignalsReactModule.useSignalState(function(p5)
 			-- upvalues: DisplayModule (upval)
@@ -97,19 +92,19 @@ return function(p1, p2, p3, p4)
 		})
 	end
 	local UseClipAncestorBoundsModuleResult = if FFlagLuaAppRespectClipAncestorImpressions then UseClipAncestorBoundsModule(if p3 then p1 else nil) else nil
-	local UseStateResult, UseStateResult2 = ReactModule.useState(Data)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(config)
 	local UseResult = if LuaAppFixFrameBoundsImpressions then ReactModule.useCallback(function(p5)
-		-- upvalues: UseStateResult2 (copy), boundsEqual (upval)
+		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(function(p6)
-			-- upvalues: p5 (copy), boundsEqual (upval)
-			local BoundsEqualResult: boolean = boundsEqual(p6, p5)
+			-- upvalues: p5 (copy)
+			local IsMaxMatch: boolean = p6.min == p5.min and p6.max == p5.max
 			
-			return if BoundsEqualResult then p6 else p5
+			return if IsMaxMatch then p6 else p5
 		end)
 	end, {}) else UseStateResult2
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), LuaAppFixFrameBoundsImpressions (upval), LuaAppThrottleViewportBoundsScreenSize (upval), UseResult (copy), FFlagLuaAppRespectClipAncestorImpressions (upval), IntersectBoundsModule (upval), UseSignalStateResult (ref), calculateClampedViewportBounds (upval), FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold (upval), FIntLuaAppViewportBoundsScreenSizeThreshold (upval)
-		local Connections = {}
+		local List = {}
 		local Current = if p1 then p1.current else nil
 		
 		if Current then
@@ -121,7 +116,7 @@ return function(p1, p2, p3, p4)
 				min = AbsolutePosition,
 				max = AbsolutePosition + AbsoluteSize
 			}, UseSignalStateResult) else calculateClampedViewportBounds(AbsolutePosition, AbsoluteSize, UseSignalStateResult))
-			table.insert(Connections, Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
+			table.insert(List, Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
 				-- upvalues: AbsolutePosition (ref), Current (ref), LuaAppFixFrameBoundsImpressions (upval), FIntLuaAppUpdateImpressionsViewportBoundsPositionThreshold (upval), AbsolutePosition1 (ref), UseResult (upval), FFlagLuaAppRespectClipAncestorImpressions (upval), IntersectBoundsModule (upval), AbsoluteSize (ref), UseSignalStateResult (upval), calculateClampedViewportBounds (upval)
 				AbsolutePosition = Current.AbsolutePosition
 				
@@ -136,7 +131,7 @@ return function(p1, p2, p3, p4)
 					max = AbsolutePosition + AbsoluteSize
 				}, UseSignalStateResult) else calculateClampedViewportBounds(AbsolutePosition, AbsoluteSize, UseSignalStateResult))
 			end))
-			table.insert(Connections, Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+			table.insert(List, Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 				-- upvalues: AbsoluteSize (ref), Current (ref), LuaAppThrottleViewportBoundsScreenSize (upval), FIntLuaAppViewportBoundsScreenSizeThreshold (upval), AbsoluteSize1 (ref), UseResult (upval), FFlagLuaAppRespectClipAncestorImpressions (upval), IntersectBoundsModule (upval), AbsolutePosition (ref), UseSignalStateResult (upval), calculateClampedViewportBounds (upval)
 				AbsoluteSize = Current.AbsoluteSize
 				
@@ -155,8 +150,8 @@ return function(p1, p2, p3, p4)
 			UseResult(UseSignalStateResult)
 		end
 		return function()
-			-- upvalues: Connections (copy)
-			for _, Connection in Connections do
+			-- upvalues: List (copy)
+			for _, Connection in List do
 				Connection:Disconnect()
 			end
 		end

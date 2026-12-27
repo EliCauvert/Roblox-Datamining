@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local RoduxModule = require(game:GetService("CorePackages").Packages.Rodux)
-local PlayerKeysModule = require(script.Parent.PlayerKeys)
+﻿local PlayerKeysModule = require(script.Parent.PlayerKeys)
 local FFlagPlayerListDropDownGuardMissingRelationshipModule = require(script.Parent.Parent.Flags.FFlagPlayerListDropDownGuardMissingRelationship)
-local CombineReducersResult = RoduxModule.combineReducers({
+local CombineReducersResult = require(game:GetService("CorePackages").Packages.Rodux).combineReducers({
 	displayOptions = require(script.Parent.DisplayOptions),
 	screenSize = require(script.Parent.ScreenSize),
 	settings = require(script.Parent.Settings),

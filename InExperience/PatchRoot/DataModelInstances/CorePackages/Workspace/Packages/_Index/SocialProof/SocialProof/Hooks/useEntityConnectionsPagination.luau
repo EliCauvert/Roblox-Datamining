@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local SocialProof = script:FindFirstAncestor("SocialProof")
+﻿local SocialProof = script:FindFirstAncestor("SocialProof")
 local Parent = SocialProof.Parent
 local ReactModule = require(Parent.React)
 local UseCallbackFunction = ReactModule.useCallback
@@ -38,16 +35,18 @@ return function(p1)
 		-- upvalues: UseSelectorResult (copy), UseStateResult5 (copy), UseStateResult2_5 (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), UseStateResult2_4 (copy), CryoModule (upval)
 		if UseSelectorResult.userIds then
 			local UserIds = UseSelectorResult.userIds
-			local A = #UseStateResult5 + #UserIds
+			local v1 = #UseStateResult5 + #UserIds
 			local TotalConnections = UseSelectorResult.totalConnections or 0
-			local IsTotalConnectionsAbove = A < TotalConnections
+			local IsTotalConnectionsAbove = v1 < TotalConnections
 			UseStateResult2_5(TotalConnections)
 			UseStateResult2_1(IsTotalConnectionsAbove)
-			UseStateResult2_3((tostring(A)))
+			UseStateResult2_3((tostring(v1)))
 			UseStateResult2_4(function(p2)
 				-- upvalues: CryoModule (upval), UserIds (copy)
 				return CryoModule.List.join(p2, UserIds)
 			end)
+			
+			return
 		end
 	end, {
 		UseSelectorResult.userIds,
@@ -75,6 +74,8 @@ return function(p1)
 					UseStateResult2_2(Err)
 				end
 			end)
+			
+			return
 		end
 	end, {
 		UseStateResult4, UseStateResult, UseStateResult1, EntityId, EntityType,

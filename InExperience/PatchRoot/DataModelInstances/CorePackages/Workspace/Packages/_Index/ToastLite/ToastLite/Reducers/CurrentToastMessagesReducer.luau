@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("ToastLite").Parent
+﻿local Parent = script:FindFirstAncestor("ToastLite").Parent
 local CryoModule = require(Parent.Cryo)
 local RoduxModule = require(Parent.Rodux)
 local ToastRoduxModule = require(Parent.ToastRodux)
 
-local function messagesAreEqual(p1, p2): boolean
+local function _(p1, p2): boolean
 	return p1.toastTitle == p2.toastTitle and p1.toastSubtitle == p2.toastSubtitle and p1.toastType == p2.toastType
 end
 
-local function messageIsAlreadyPresent(List, p1): boolean
-	for _, Value in ipairs(List) do
-		if Value.toastTitle == p1.toastTitle and (Value.toastSubtitle == p1.toastSubtitle and Value.toastType == p1.toastType) then
+local _ = function(List, p1): boolean
+	for _, value in ipairs(List) do
+		if value.toastTitle == p1.toastTitle and (value.toastSubtitle == p1.toastSubtitle and value.toastType == p1.toastType) then
 			return true
 		end
 	end
@@ -28,25 +25,17 @@ return RoduxModule.createReducer({}, {
 		SequenceNumber += 1
 		local Flag = false
 		
-		for _, Value in ipairs(List) do
-			if Value.toastTitle == JoinResult.toastTitle and (Value.toastSubtitle == JoinResult.toastSubtitle and Value.toastType == JoinResult.toastType) then
+		for _, value in ipairs(List) do
+			if value.toastTitle == JoinResult.toastTitle and (value.toastSubtitle == JoinResult.toastSubtitle and value.toastType == JoinResult.toastType) then
 				Flag = true
 				break
 			end
 		end
-		if Flag then
-			return List
-		else
-			return CryoModule.List.join(List, { JoinResult })
-		end
+		return if Flag then List else CryoModule.List.join(List, { JoinResult })
 	end,
 	[ToastRoduxModule.Actions.RemoveCurrentToastMessage.name] = function(p3, _)
 		-- upvalues: CryoModule (copy)
-		if #p3 == 0 then
-			return p3
-		else
-			return CryoModule.List.removeIndex(p3, 1)
-		end
+		return if #p3 == 0 then p3 else CryoModule.List.removeIndex(p3, 1)
 	end,
 	[ToastRoduxModule.Actions.RemoveAllToastMessages.name] = function(_, _)
 		return {}

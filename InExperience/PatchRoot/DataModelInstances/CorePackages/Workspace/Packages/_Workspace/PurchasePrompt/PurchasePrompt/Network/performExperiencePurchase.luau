@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local _ = game:GetService("HttpService")
 local Parent = PurchasePrompt.Parent
 local PurchaseErrorModule = require(PurchasePrompt.Enums.PurchaseError)
@@ -14,7 +11,7 @@ local _ = HttpModule.Url
 local _ = HttpModule.PerformFetch
 local IsEconomicRestrictionResponseFunction = IAPExperienceModule.Utility.isEconomicRestrictionResponse
 local _ = require(PurchasePrompt.types)
-local Methods = {
+local config = {
 	new = function()
 		return {
 			purchased = false,
@@ -28,9 +25,9 @@ local Methods = {
 	end
 }
 
-function Methods.fromJsonData(p1)
-	-- upvalues: Methods (copy), ArgCheckModule (copy)
-	local NewMethods = Methods.new()
+function config.fromJsonData(p1)
+	-- upvalues: config (copy), ArgCheckModule (copy)
+	local NewConfig = config.new()
 	ArgCheckModule.isType(p1, "table", "PurchaseExperienceProduct.fromJsonData's jsonData")
 	ArgCheckModule.isType(p1.purchased, "boolean", "PurchaseExperienceProduct.fromJsonData's jsonData.purchased")
 	ArgCheckModule.isType(p1.productId, "number", "PurchaseExperienceProduct.fromJsonData's jsonData.productId")
@@ -39,21 +36,21 @@ function Methods.fromJsonData(p1)
 	ArgCheckModule.isTypeOrNil(p1.showDivId, "string", "PurchaseProduct.fromJsonData's jsonData.showDivId")
 	ArgCheckModule.isTypeOrNil(p1.shortfallPrice, "number", "PurchaseProduct.fromJsonData's jsonData.shortfallPrice")
 	ArgCheckModule.isTypeOrNil(p1.statusCode, "number", "PurchaseProduct.fromJsonData's jsonData.statusCode")
-	NewMethods.purchased = p1.purchased == true
-	NewMethods.productId = tonumber(p1.productId)
-	NewMethods.reason = p1.reason
-	NewMethods.title = p1.title
-	NewMethods.showDivId = p1.showDivId
-	NewMethods.shortfallPrice = p1.shortfallPrice
-	NewMethods.statusCode = p1.statusCode
+	NewConfig.purchased = p1.purchased == true
+	NewConfig.productId = tonumber(p1.productId)
+	NewConfig.reason = p1.reason
+	NewConfig.title = p1.title
+	NewConfig.showDivId = p1.showDivId
+	NewConfig.shortfallPrice = p1.shortfallPrice
+	NewConfig.statusCode = p1.statusCode
 	
-	return NewMethods
+	return NewConfig
 end
 
 return function(p1, p2, p3)
-	-- upvalues: Logging (copy), PromiseModule (copy), PurchaseErrorModule (copy), IsEconomicRestrictionResponseFunction (copy), Methods (copy)
+	-- upvalues: Logging (copy), PromiseModule (copy), PurchaseErrorModule (copy), IsEconomicRestrictionResponseFunction (copy), config (copy)
 	return p1.performExperiencePurchase(p2, p3):andThen(function(Result)
-		-- upvalues: Logging (upval), PromiseModule (upval), PurchaseErrorModule (upval), IsEconomicRestrictionResponseFunction (upval), Methods (upval)
+		-- upvalues: Logging (upval), PromiseModule (upval), PurchaseErrorModule (upval), IsEconomicRestrictionResponseFunction (upval), config (upval)
 		if type(Result) ~= "table" then
 			Logging.warn("Response from performExperiencePurchase is malformed!")
 			
@@ -61,15 +58,9 @@ return function(p1, p2, p3)
 		elseif IsEconomicRestrictionResponseFunction(Result) then
 			return PromiseModule.reject(Result)
 		else
-			local FromJsonDataResult = Methods.fromJsonData(Result)
+			local FromJsonDataResult = config.fromJsonData(Result)
 			
-			if FromJsonDataResult.purchased then
-				return PromiseModule.resolve(FromJsonDataResult)
-			elseif FromJsonDataResult.reason and FromJsonDataResult.reason == "InsufficientFunds" then
-				return PromiseModule.reject(PurchaseErrorModule.NotEnoughRobux)
-			else
-				return PromiseModule.reject(PurchaseErrorModule.UnknownFailure)
-			end
+			return if FromJsonDataResult.purchased then PromiseModule.resolve(FromJsonDataResult) elseif FromJsonDataResult.reason and FromJsonDataResult.reason == "InsufficientFunds" then PromiseModule.reject(PurchaseErrorModule.NotEnoughRobux) else PromiseModule.reject(PurchaseErrorModule.UnknownFailure)
 		end
 	end, function(p4)
 		-- upvalues: PromiseModule (upval)

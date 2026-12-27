@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script:FindFirstAncestor("ShareSheet").Parent
+﻿local Parent = script:FindFirstAncestor("ShareSheet").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Icon = FoundationModule.Icon
@@ -28,13 +25,15 @@ return function(Frame)
 		UseStateResult2_1(X > 1)
 		UseStateResult2_2(X < Largest - 1)
 	end, {})
-	local UseResult1 = ReactModule.useCallback(function(Scale)
+	local UseResult1 = ReactModule.useCallback(function(p1)
 		-- upvalues: UseRefResult (copy), UseResult (copy)
 		local Current = UseRefResult.current
 		
 		if Current ~= nil then
-			Current.CanvasPosition = Vector2.new(math.clamp(Current.CanvasPosition.X + Scale * Current.AbsoluteWindowSize.X, 0, (math.max(0, Current.AbsoluteCanvasSize.X - Current.AbsoluteWindowSize.X))), Current.CanvasPosition.Y)
+			Current.CanvasPosition = Vector2.new(math.clamp(Current.CanvasPosition.X + p1 * Current.AbsoluteWindowSize.X, 0, (math.max(0, Current.AbsoluteCanvasSize.X - Current.AbsoluteWindowSize.X))), Current.CanvasPosition.Y)
 			UseResult(Current)
+			
+			return
 		end
 	end, { UseResult })
 	

@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
-local GameTileModule = require(Parent.GameTile)
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
-local GetGameTileHiddenStoreFunction = GameTileModule.getGameTileHiddenStore
+local GetGameTileHiddenStoreFunction = require(Parent.GameTile).getGameTileHiddenStore
 local FFlagLuaAppNotInterestedTileFeedbackButton = require(Parent.SharedFlags).FFlagLuaAppNotInterestedTileFeedbackButton
 
-local function reportInvalidParam(p1, Message, PropName)
+local function _(p1, Message, PropName)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.OpenGameNotInterestedFeedback,
@@ -55,10 +51,9 @@ return function(p1, _, p2)
 	end
 	if FFlagLuaAppNotInterestedTileFeedbackButton then
 		local GameTileHiddenStore = GetGameTileHiddenStoreFunction(CollectionId)
-		local IsHiddenGame = GameTileHiddenStore.getHiddenGames(false)[UniverseId] == true
 		local FeedbackOpener: () -> () = GameTileHiddenStore.getFeedbackOpeners(false)[UniverseId]
 		
-		if IsHiddenGame and FeedbackOpener then
+		if GameTileHiddenStore.getHiddenGames(false)[UniverseId] == true and FeedbackOpener then
 			FeedbackOpener()
 		end
 	end

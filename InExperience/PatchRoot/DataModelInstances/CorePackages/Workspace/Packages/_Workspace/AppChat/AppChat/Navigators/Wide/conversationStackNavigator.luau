@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local CryoModule = require(Parent.Cryo)
@@ -56,13 +53,13 @@ return function(p1, p2)
 			}
 		})
 	end
-	local Flags = { tabBarVisible = true }
+	local DefaultNavigationOptions = { tabBarVisible = true }
 	
 	if FFlagAppChatDisableAbsorbInputSelectableModule then
-		Flags.absorbInputSelectable = false
+		DefaultNavigationOptions.absorbInputSelectable = false
 	end
 	return RoactNavigationModule.createRobloxStackNavigator(List, {
-		defaultNavigationOptions = Flags,
+		defaultNavigationOptions = DefaultNavigationOptions,
 		transitionConfig = if p2 then instantTransitionConfig else nil
 	})
 end

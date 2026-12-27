@@ -1,32 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Module = {
+﻿local TransferStatusModule = {
 	Initiated = "Initiated",
 	Pending = "Pending",
 	Cancelled = "Cancelled",
 	Failed = "Failed",
 	Completed = "Completed"
 }
-local Map = {
-	[0] = Module.Initiated,
-	[1] = Module.Pending,
-	[2] = Module.Cancelled,
-	[3] = Module.Failed,
-	[4] = Module.Completed
+local config = {
+	[0] = TransferStatusModule.Initiated,
+	[1] = TransferStatusModule.Pending,
+	[2] = TransferStatusModule.Cancelled,
+	[3] = TransferStatusModule.Failed,
+	[4] = TransferStatusModule.Completed
 }
 
-function Module.fromValue(p1)
-	-- upvalues: Map (copy), Module (copy)
+function TransferStatusModule.fromValue(p1)
+	-- upvalues: config (copy), TransferStatusModule (copy)
 	if p1 == nil then
 		return nil
 	end
 	if type(p1) == "number" then
-		return Map[p1]
+		return config[p1]
 	end
 	if type(p1) == "string" then
-		for _, Value in pairs(Module) do
-			if Value == p1 then
+		for _, value in pairs(TransferStatusModule) do
+			if value == p1 then
 				return p1
 			end
 		end
@@ -34,4 +31,4 @@ function Module.fromValue(p1)
 	return nil
 end
 
-return Module
+return TransferStatusModule

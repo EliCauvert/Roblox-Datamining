@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local PromiseModule = require(Parent.Promise)
 local ReactModule = require(Parent.React)
@@ -38,32 +35,32 @@ return {
 					voiceImpactedUserCount = ComputeImpactedUserCountModule(p1.voiceChatServiceManager, p2.data.targetIdStr),
 					menuOpenedUnixMilli = p1.menuOpenTimeRef.current
 				})
-			elseif p2.endpoint == "chat" then
+			elseif p2.endpoint ~= "chat" then
+				return if p2.endpoint == "avatar" then SubmitAvatarReportFunction(p2, p1.reportAnythingSnapshotRef and p1.reportAnythingSnapshotRef.current) elseif p2.endpoint == "place" then SubmitPlaceReportFunction(p2, p1.reportAnythingSnapshotRef and p1.reportAnythingSnapshotRef.current) else PromiseModule.reject("Unknown in-experience submission endpoint: " .. tostring(p2.endpoint))
+			else
 				local InExpChatMessagesLoader = p1.inExpChatMessagesLoader
 				
-				if not InExpChatMessagesLoader then
-					return PromiseModule.reject("inExpChatMessagesLoader is required for chat reports")
-				end
-				local TextChatMessageId = p2.data.custom and p2.data.custom.textChatMessageId
-				
-				if TextChatMessageId == "__MSG_NOT_SHOWN_ID" then
-					return SubmitChatReportWithoutMessageFunction(p2)
-				else
-					return InExpChatMessagesLoader.fetch({}):andThen(function(Result)
+				if InExpChatMessagesLoader then
+					local TextChatMessageId = p2.data.custom and p2.data.custom.textChatMessageId
+					
+					return if TextChatMessageId == "__MSG_NOT_SHOWN_ID" then SubmitChatReportWithoutMessageFunction(p2) else InExpChatMessagesLoader.fetch({}):andThen(function(Result)
 						-- upvalues: TextChatMessageId (copy), SubmitChatReportFunction (upval), p2 (copy)
 						local EligibleMessages = {}
 						local TargetMessages = {}
-						
-						for _, Value in ipairs(Result or {}) do
-							for _, Value1 in ipairs(Value.items or {}) do
-								table.insert(EligibleMessages, { channel = Value1.meta.textChannel, messageId = Value1.id })
+						local Iterator = ipairs
+						local Result1 = Result or {}
+						for _, value in Iterator(Result1) do
+							local Iterator1 = ipairs
+							local Items = value.items or {}
+							for _, value1 in Iterator1(Items) do
+								table.insert(EligibleMessages, { channel = value1.meta.textChannel, messageId = value1.id })
 								
-								if Value1.id == TextChatMessageId then
+								if value1.id == TextChatMessageId then
 									table.insert(TargetMessages, {
-										channel = Value1.meta.textChannel,
-										messageId = Value1.id,
-										presetId = Value1.meta.presetId,
-										presetChatVersion = Value1.meta.presetChatVersion
+										channel = value1.meta.textChannel,
+										messageId = value1.id,
+										presetId = value1.meta.presetId,
+										presetChatVersion = value1.meta.presetChatVersion
 									})
 								end
 							end
@@ -73,13 +70,9 @@ return {
 							targetMessages = TargetMessages
 						})
 					end)
+				else
+					return PromiseModule.reject("inExpChatMessagesLoader is required for chat reports")
 				end
-			elseif p2.endpoint == "avatar" then
-				return SubmitAvatarReportFunction(p2, p1.reportAnythingSnapshotRef and p1.reportAnythingSnapshotRef.current)
-			elseif p2.endpoint == "place" then
-				return SubmitPlaceReportFunction(p2, p1.reportAnythingSnapshotRef and p1.reportAnythingSnapshotRef.current)
-			else
-				return PromiseModule.reject("Unknown in-experience submission endpoint: " .. tostring(p2.endpoint))
 			end
 		end, {
 			p1.voiceChatServiceManager,
@@ -107,29 +100,27 @@ return {
 			-- upvalues: p3 (copy), PromiseModule (upval), SubmitChatReportWithoutMessageFunction (upval), SubmitChatReportFunction (upval)
 			local InExpChatMessagesLoader = p3.inExpChatMessagesLoader
 			
-			if not InExpChatMessagesLoader then
-				return PromiseModule.reject("inExpChatMessagesLoader is required for chat reports")
-			end
-			local TextChatMessageId = p4.data.custom and p4.data.custom.textChatMessageId
-			
-			if TextChatMessageId == "__MSG_NOT_SHOWN_ID" then
-				return SubmitChatReportWithoutMessageFunction(p4)
-			else
-				return InExpChatMessagesLoader.fetch({}):andThen(function(Result)
+			if InExpChatMessagesLoader then
+				local TextChatMessageId = p4.data.custom and p4.data.custom.textChatMessageId
+				
+				return if TextChatMessageId == "__MSG_NOT_SHOWN_ID" then SubmitChatReportWithoutMessageFunction(p4) else InExpChatMessagesLoader.fetch({}):andThen(function(Result)
 					-- upvalues: TextChatMessageId (copy), SubmitChatReportFunction (upval), p4 (copy)
 					local EligibleMessages = {}
 					local TargetMessages = {}
-					
-					for _, Value in ipairs(Result or {}) do
-						for _, Value1 in ipairs(Value.items or {}) do
-							table.insert(EligibleMessages, { channel = Value1.meta.textChannel, messageId = Value1.id })
+					local Iterator = ipairs
+					local Result1 = Result or {}
+					for _, value in Iterator(Result1) do
+						local Iterator1 = ipairs
+						local Items = value.items or {}
+						for _, value1 in Iterator1(Items) do
+							table.insert(EligibleMessages, { channel = value1.meta.textChannel, messageId = value1.id })
 							
-							if Value1.id == TextChatMessageId then
+							if value1.id == TextChatMessageId then
 								table.insert(TargetMessages, {
-									channel = Value1.meta.textChannel,
-									messageId = Value1.id,
-									presetId = Value1.meta.presetId,
-									presetChatVersion = Value1.meta.presetChatVersion
+									channel = value1.meta.textChannel,
+									messageId = value1.id,
+									presetId = value1.meta.presetId,
+									presetChatVersion = value1.meta.presetChatVersion
 								})
 							end
 						end
@@ -139,6 +130,8 @@ return {
 						targetMessages = TargetMessages
 					})
 				end)
+			else
+				return PromiseModule.reject("inExpChatMessagesLoader is required for chat reports")
 			end
 		end, { p3.inExpChatMessagesLoader })
 		local UseResult2 = ReactModule.useCallback(function(p5)

@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-return function(p1, p2: number, p3: number)
+﻿return function(p1, p2: number, p3: number)
 	assert(p2 <= p3, "startIndex must be less than or equal to endIndex")
-	local T = {}
-	local Index = 1
+	local t = {}
+	local Count = 1
 	
 	for i = math.max(1, p2), math.min(#p1, p3) do
-		T[Index] = p1[i]
-		Index += 1
+		t[Count] = p1[i]
+		Count += 1
 	end
-	return T
+	return t
 end

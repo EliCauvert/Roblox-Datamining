@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.5ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local TextChatService = game:GetService("TextChatService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -65,7 +62,7 @@ local InExperienceUIVRIXP = require(CorePackages.Workspace.Packages.SharedExperi
 local ExpChatPerfTracker = ExpChatModule.ExpChatPerfTracker
 local ExpChatJoinIntentModule = require(CorePackages.Workspace.Packages.ExpChatJoinIntent)
 local FStringOpenChatOnJoinNotificationTypes = ExpChatJoinIntentModule.FStringOpenChatOnJoinNotificationTypes
-local Total = 0
+local Count = 0
 local ChatVisible = nil
 
 if FFlagExpChatInitializeWindowFromGameSettings then
@@ -79,49 +76,56 @@ local VisibilityStateChanged = ChatSelectorModule.VisibilityStateChanged
 local Smallest = 0
 local Flag = false
 
-local function readHistoricalWindowMessageCount(Enabled) --[[ Line: 109 | Recovered 5 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy)
-	local MessagesStore = GetMessagesStoreFunction(Enabled)
+	local MessagesStore = GetMessagesStoreFunction(p1)
 	local GetHistoricalWindowUnreadCount = if FFlagExpChatHistoricalUnreadExcludeLocalUser then MessagesStore.getHistoricalWindowUnreadCount else MessagesStore.getHistoricalWindowMessageCount
 	
-	return if GetHistoricalWindowUnreadCount then GetHistoricalWindowUnreadCount(Enabled) else 0
+	return if GetHistoricalWindowUnreadCount then GetHistoricalWindowUnreadCount(p1) else 0
 end
 
-local function getHistoricalUnreadCount(): number
-	-- upvalues: GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), Smallest (ref), readHistoricalWindowMessageCount (copy)
-	local HistoricalWindowMessageCount = readHistoricalWindowMessageCount(false)
-	Smallest = math.min(Smallest, HistoricalWindowMessageCount)
+local _ = function(): number
+	-- upvalues: GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), Smallest (ref)
+	local MessagesStore = GetMessagesStoreFunction(false)
+	local GetHistoricalWindowUnreadCount = if FFlagExpChatHistoricalUnreadExcludeLocalUser then MessagesStore.getHistoricalWindowUnreadCount else MessagesStore.getHistoricalWindowMessageCount
+	local HistoricalWindowUnreadCount = if GetHistoricalWindowUnreadCount then GetHistoricalWindowUnreadCount(false) else 0
+	Smallest = math.min(Smallest, HistoricalWindowUnreadCount)
 	
-	return HistoricalWindowMessageCount - Smallest
+	return HistoricalWindowUnreadCount - Smallest
 end
 
-local function acknowledgeHistoricalMessages()
-	-- upvalues: Smallest (ref), GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), readHistoricalWindowMessageCount (copy)
-	Smallest = readHistoricalWindowMessageCount(false)
+local _ = function()
+	-- upvalues: Smallest (ref), GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy)
+	local MessagesStore = GetMessagesStoreFunction(false)
+	local GetHistoricalWindowUnreadCount = if FFlagExpChatHistoricalUnreadExcludeLocalUser then MessagesStore.getHistoricalWindowUnreadCount else MessagesStore.getHistoricalWindowMessageCount
+	Smallest = if GetHistoricalWindowUnreadCount then GetHistoricalWindowUnreadCount(false) else 0
 end
 
 local function updateUnreadNotification()
-	-- upvalues: RegisterResult1 (ref), FFlagExpChatHistoricalMessagesUnibarUnread (copy), GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), Smallest (ref), GetFriendsChatIconUnreadStoreModule (copy), Total (ref), ChatVisible (ref), readHistoricalWindowMessageCount (copy)
+	-- upvalues: RegisterResult1 (ref), FFlagExpChatHistoricalMessagesUnibarUnread (copy), GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), Smallest (ref), GetFriendsChatIconUnreadStoreModule (copy), Count (ref), ChatVisible (ref)
 	if not RegisterResult1.notification then return end
-	local HistoricalWindowMessageCountDelta = nil
+	local HistoricalWindowUnreadCountDelta = nil
 	if FFlagExpChatHistoricalMessagesUnibarUnread then
-		local HistoricalWindowMessageCount = readHistoricalWindowMessageCount(false)
-		Smallest = math.min(Smallest, HistoricalWindowMessageCount)
-		HistoricalWindowMessageCountDelta = HistoricalWindowMessageCount - Smallest
+		local MessagesStore = GetMessagesStoreFunction(false)
+		local GetHistoricalWindowUnreadCount = if FFlagExpChatHistoricalUnreadExcludeLocalUser then MessagesStore.getHistoricalWindowUnreadCount else MessagesStore.getHistoricalWindowMessageCount
+		local HistoricalWindowUnreadCount = if GetHistoricalWindowUnreadCount then GetHistoricalWindowUnreadCount(false) else 0
+		Smallest = math.min(Smallest, HistoricalWindowUnreadCount)
+		HistoricalWindowUnreadCountDelta = HistoricalWindowUnreadCount - Smallest
 	else
-		HistoricalWindowMessageCountDelta = 0
+		HistoricalWindowUnreadCountDelta = 0
 	end
-	local UnreadCountToDisplay = GetFriendsChatIconUnreadStoreModule(false).getUnreadCountToDisplay(false)
-	local NewTotal = Total + UnreadCountToDisplay + HistoricalWindowMessageCountDelta
+	local NewCount = Count + GetFriendsChatIconUnreadStoreModule(false).getUnreadCountToDisplay(false) + HistoricalWindowUnreadCountDelta
 	
-	if ChatVisible or NewTotal == 0 then
+	if ChatVisible or NewCount == 0 then
 		RegisterResult1.notification:clear()
+		
+		return
 	else
-		RegisterResult1.notification:fireCount(NewTotal)
+		RegisterResult1.notification:fireCount(NewCount)
 	end
 end
 
-local function localUserCanChat() --[[ Line: 145 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: RunService (copy), Chat (copy), Players (copy)
 	if RunService:IsStudio() then
 		return true
@@ -156,7 +160,7 @@ local NewMappedSignal = MappedSignal.new(VisibilityStateChanged, function()
 	-- upvalues: ChatVisible (ref)
 	return ChatVisible
 end, function()
-	-- upvalues: ChatSelectorModule (copy), GuiService (copy), GameSettings (copy), ChatVisible (ref), Flag (ref), Total (ref), FFlagExpChatHistoricalMessagesUnibarUnread (copy), Smallest (ref), GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), GetFriendsChatIconUnreadStoreModule (copy), updateUnreadNotification (copy), readHistoricalWindowMessageCount (copy)
+	-- upvalues: ChatSelectorModule (copy), GuiService (copy), GameSettings (copy), ChatVisible (ref), Flag (ref), Count (ref), FFlagExpChatHistoricalMessagesUnibarUnread (copy), Smallest (ref), GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), GetFriendsChatIconUnreadStoreModule (copy), updateUnreadNotification (copy)
 	local Visibility = ChatSelectorModule.GetVisibility()
 	
 	if not GuiService.MenuIsOpen then
@@ -166,26 +170,32 @@ end, function()
 	Flag = true
 	
 	if Visibility then
-		Total = 0
+		Count = 0
 		
 		if FFlagExpChatHistoricalMessagesUnibarUnread then
-			Smallest = readHistoricalWindowMessageCount(false)
+			local MessagesStore = GetMessagesStoreFunction(false)
+			local GetHistoricalWindowUnreadCount = if FFlagExpChatHistoricalUnreadExcludeLocalUser then MessagesStore.getHistoricalWindowUnreadCount else MessagesStore.getHistoricalWindowMessageCount
+			Smallest = if GetHistoricalWindowUnreadCount then GetHistoricalWindowUnreadCount(false) else 0
 		end
 		GetFriendsChatIconUnreadStoreModule(false).clearDisplayCount()
 	end
 	updateUnreadNotification()
 end)
 
-local function hideAppChat() --[[ Line: 201 | Recovered 4 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: InExperienceAppChatModalModule (copy)
 	if InExperienceAppChatModalModule:getVisible() then
 		InExperienceAppChatModalModule.default:setVisible(false)
+		
+		return
 	end
 end
 
-local function revealChat() --[[ Line: 209 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: InExperienceAppChatModalModule (copy), ChatSelectorModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref), hideAppChat (copy)
-	hideAppChat()
+local _ = function()
+	-- upvalues: InExperienceAppChatModalModule (copy), ChatSelectorModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref)
+	if InExperienceAppChatModalModule:getVisible() then
+		InExperienceAppChatModalModule.default:setVisible(false)
+	end
 	ChatSelectorModule:SetVisible(true)
 	
 	if FFlagEnableConsoleExpControls then
@@ -193,21 +203,23 @@ local function revealChat() --[[ Line: 209 | Recovered 2 calls inlined by the co
 	end
 end
 
-local function isChatOpenAvailable(): boolean --[[ Line: 219 | Recovered 2 calls inlined by the compiler ]]
+local function isChatOpenAvailable(): boolean
 	-- upvalues: RegisterResult1 (ref), ServiceModule (copy)
 	return RegisterResult1.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable
 end
 
-local function isSpatialDirectOpen(): boolean --[[ Line: 223 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(): boolean
 	-- upvalues: IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy)
 	return IsInExperienceUIVREnabled and (IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter())
 end
 
 local function ensureOpenChat(Callback)
-	-- upvalues: ChatVisible (ref), InExperienceAppChatModalModule (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy), ChatSelectorModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref), ChromeIntegrationUtilsModule (copy), ServiceModule (copy), hideAppChat (copy), isSpatialDirectOpen (copy), isChatOpenAvailable (copy), revealChat (copy)
+	-- upvalues: ChatVisible (ref), InExperienceAppChatModalModule (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy), ChatSelectorModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref), ChromeIntegrationUtilsModule (copy), ServiceModule (copy)
 	if not ChatVisible then
-		if isSpatialDirectOpen() then
-			hideAppChat()
+		if IsInExperienceUIVREnabled and (IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter()) then
+			if InExperienceAppChatModalModule:getVisible() then
+				InExperienceAppChatModalModule.default:setVisible(false)
+			end
 			ChatSelectorModule:SetVisible(true)
 			
 			if FFlagEnableConsoleExpControls then
@@ -217,14 +229,25 @@ local function ensureOpenChat(Callback)
 			end
 		else
 			ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(function()
-				-- upvalues: Callback (copy), RegisterResult1 (upval), ServiceModule (upval), InExperienceAppChatModalModule (upval), ChatSelectorModule (upval), FFlagEnableConsoleExpControls (upval), FocusSelectExpChatModule (upval), hideAppChat (upval), isChatOpenAvailable (upval), revealChat (upval)
-				if Callback() and isChatOpenAvailable() then
-					revealChat()
+				-- upvalues: Callback (copy), RegisterResult1 (upval), ServiceModule (upval), InExperienceAppChatModalModule (upval), ChatSelectorModule (upval), FFlagEnableConsoleExpControls (upval), FocusSelectExpChatModule (upval)
+				if Callback() and RegisterResult1.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable then
+					if InExperienceAppChatModalModule:getVisible() then
+						InExperienceAppChatModalModule.default:setVisible(false)
+					end
+					ChatSelectorModule:SetVisible(true)
+					
+					if FFlagEnableConsoleExpControls then
+						FocusSelectExpChatModule(RegisterResult1.id)
+					end
 				end
 			end)
 		end
+		return
 	elseif InExperienceAppChatModalModule:getVisible() then
 		InExperienceAppChatModalModule.default:setVisible(false)
+		
+		return
+	else
 	end
 end
 
@@ -233,7 +256,7 @@ RegisterResult1 = ServiceModule:register({
 	label = "CoreScripts.TopBar.Chat",
 	sideSheetPlacement = if FFlagSideSheetHeaderChatIcon or FFlagRemoveFriendsChatUnibarEntrypoints and FFlagExpChatCanShowFriendsTab then SideSheetPlacement.Unibar else SideSheetPlacement.None,
 	activated = function(_)
-		-- upvalues: ChatVisible (ref), ChatSelectorModule (copy), ExpChatPerfTracker (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy), ChromeIntegrationUtilsModule (copy), InExperienceAppChatModalModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref), isSpatialDirectOpen (copy), hideAppChat (copy), revealChat (copy)
+		-- upvalues: ChatVisible (ref), ChatSelectorModule (copy), ExpChatPerfTracker (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), InExperienceUIVRIXP (copy), ChromeIntegrationUtilsModule (copy), InExperienceAppChatModalModule (copy), FFlagEnableConsoleExpControls (copy), FocusSelectExpChatModule (copy), RegisterResult1 (ref)
 		if ChatVisible then
 			ChatSelectorModule:SetVisible(false)
 			
@@ -241,12 +264,21 @@ RegisterResult1 = ServiceModule:register({
 		end
 		ExpChatPerfTracker.start(ExpChatPerfTracker.Events.ChatWindowMountTTI, {})
 		
-		if isSpatialDirectOpen() then
+		if IsInExperienceUIVREnabled and (IsSpatialFunction() and not InExperienceUIVRIXP:isMovePanelToCenter()) then
 			ChatSelectorModule:SetVisible(true)
+			
+			return
 		else
 			ChromeIntegrationUtilsModule.dismissRobloxMenuAndRun(function()
-				-- upvalues: InExperienceAppChatModalModule (upval), ChatSelectorModule (upval), FFlagEnableConsoleExpControls (upval), FocusSelectExpChatModule (upval), RegisterResult1 (upval), hideAppChat (upval), revealChat (upval)
-				revealChat()
+				-- upvalues: InExperienceAppChatModalModule (upval), ChatSelectorModule (upval), FFlagEnableConsoleExpControls (upval), FocusSelectExpChatModule (upval), RegisterResult1 (upval)
+				if InExperienceAppChatModalModule:getVisible() then
+					InExperienceAppChatModalModule.default:setVisible(false)
+				end
+				ChatSelectorModule:SetVisible(true)
+				
+				if FFlagEnableConsoleExpControls then
+					FocusSelectExpChatModule(RegisterResult1.id)
+				end
 			end)
 		end
 	end,
@@ -285,17 +317,16 @@ RegisterResult1 = ServiceModule:register({
 			local CommonIconModuleResult = CommonIconModule(ExperienceChatVisualConfig.icon.off, ExperienceChatVisualConfig.icon.on, NewMappedSignal)
 			
 			if FFlagExpChatContinuousListeningChatIconDot then
-				local IconSize = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_SIZE else ConstantsModule.ICON_SIZE
-				local UseSignalStateResult = SignalsReactModule.useSignalState(GetDictationStateStore(false).getIsListening)
+				local ICONSIZE = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_SIZE else ConstantsModule.ICON_SIZE
 				
 				return ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
-					Size = UDim2.fromOffset(IconSize, IconSize)
+					Size = UDim2.fromOffset(ICONSIZE, ICONSIZE)
 				}, {
 					Icon = CommonIconModuleResult,
 					ListeningDot = ReactModule.createElement(RedDotModule, {
 						position = UDim2.new(1, -7, 1, -7),
-						visible = UseSignalStateResult
+						visible = SignalsReactModule.useSignalState(GetDictationStateStore(false).getIsListening)
 					})
 				})
 			else
@@ -329,6 +360,8 @@ if FFlagEnableConsoleExpControls then
 		-- upvalues: FocusNavigationStore (copy), ServiceModule (copy), ConstantsModule (copy)
 		if FocusNavigationStore.getChatInputBarFocused(p1) then
 			ServiceModule:setShortcutBar(ConstantsModule.UNIBAR_SHORTCUTBAR_ID)
+			
+			return
 		else
 			ServiceModule:setShortcutBar(nil)
 		end
@@ -342,7 +375,7 @@ end)
 
 if FFlagExpChatHistoricalMessagesUnibarUnread then
 	SignalsUtilsModule.createDetachedEffect(function(p1)
-		-- upvalues: GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), Flag (ref), ChatVisible (ref), Smallest (ref), updateUnreadNotification (copy), readHistoricalWindowMessageCount (copy)
+		-- upvalues: GetMessagesStoreFunction (copy), FFlagExpChatHistoricalUnreadExcludeLocalUser (copy), Flag (ref), ChatVisible (ref), Smallest (ref), updateUnreadNotification (copy)
 		local MessagesStore = GetMessagesStoreFunction(p1)
 		local GetHistoricalWindowUnreadCount = if FFlagExpChatHistoricalUnreadExcludeLocalUser then MessagesStore.getHistoricalWindowUnreadCount else MessagesStore.getHistoricalWindowMessageCount
 		
@@ -350,41 +383,43 @@ if FFlagExpChatHistoricalMessagesUnibarUnread then
 			local _ = GetHistoricalWindowUnreadCount(p1)
 		end
 		if Flag and ChatVisible then
-			Smallest = readHistoricalWindowMessageCount(false)
+			local MessagesStore1 = GetMessagesStoreFunction(false)
+			local GetHistoricalWindowUnreadCount1 = if FFlagExpChatHistoricalUnreadExcludeLocalUser then MessagesStore1.getHistoricalWindowUnreadCount else MessagesStore1.getHistoricalWindowMessageCount
+			Smallest = if GetHistoricalWindowUnreadCount1 then GetHistoricalWindowUnreadCount1(false) else 0
 		end
 		updateUnreadNotification()
 	end)
 end
-local function shouldIgnoreUnreadForMessage(p1) --[[ Line: 389 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: FFlagExpChatHistoricalMessagesUnibarUnread (copy), IsHistoricalMessageFunction (copy), ShouldSkipHistoricalMessageFunction (copy), ExpChatSuppressWelcomeMessageUnibarUnread (copy), ShouldSuppressUnreadForTabMetadataFunction (copy)
 	return if FFlagExpChatHistoricalMessagesUnibarUnread and IsHistoricalMessageFunction(p1) then true elseif p1 == nil then ExpChatSuppressWelcomeMessageUnibarUnread and ShouldSuppressUnreadForTabMetadataFunction(p1 and p1.Metadata) else ShouldSkipHistoricalMessageFunction(p1) or ExpChatSuppressWelcomeMessageUnibarUnread and ShouldSuppressUnreadForTabMetadataFunction(p1 and p1.Metadata)
 end
 
 TextChatService.MessageReceived:Connect(function(TextChatMessage)
-	-- upvalues: GetTextChannelDisplayModeFunction (copy), ShouldRenderTextChannelInDefaultWindowFunction (copy), FFlagExpChatHistoricalMessagesUnibarUnread (copy), IsHistoricalMessageFunction (copy), ShouldSkipHistoricalMessageFunction (copy), ExpChatSuppressWelcomeMessageUnibarUnread (copy), ShouldSuppressUnreadForTabMetadataFunction (copy), ChatVisible (ref), Total (ref), updateUnreadNotification (copy), shouldIgnoreUnreadForMessage (copy)
+	-- upvalues: GetTextChannelDisplayModeFunction (copy), ShouldRenderTextChannelInDefaultWindowFunction (copy), FFlagExpChatHistoricalMessagesUnibarUnread (copy), IsHistoricalMessageFunction (copy), ShouldSkipHistoricalMessageFunction (copy), ExpChatSuppressWelcomeMessageUnibarUnread (copy), ShouldSuppressUnreadForTabMetadataFunction (copy), ChatVisible (ref), Count (ref), updateUnreadNotification (copy)
 	if not ShouldRenderTextChannelInDefaultWindowFunction(TextChatMessage.TextChannel, (GetTextChannelDisplayModeFunction())) then return end
-	if shouldIgnoreUnreadForMessage(TextChatMessage) then return end
+	if if FFlagExpChatHistoricalMessagesUnibarUnread and IsHistoricalMessageFunction(TextChatMessage) then true elseif TextChatMessage == nil then ExpChatSuppressWelcomeMessageUnibarUnread and ShouldSuppressUnreadForTabMetadataFunction(TextChatMessage and TextChatMessage.Metadata) else ShouldSkipHistoricalMessageFunction(TextChatMessage) or ExpChatSuppressWelcomeMessageUnibarUnread and ShouldSuppressUnreadForTabMetadataFunction(TextChatMessage and TextChatMessage.Metadata) then return end
 	if not ChatVisible then
-		Total += 1
+		Count += 1
 		updateUnreadNotification()
 	end
 end)
 
 if GetFFlagTextChatEnableUniverseChatTabsFunction() then
 	TextChatService.UniverseChatMessageReceived:Connect(function(TextChatMessage)
-		-- upvalues: FFlagExpChatHistoricalMessagesUnibarUnread (copy), IsHistoricalMessageFunction (copy), ShouldSkipHistoricalMessageFunction (copy), ExpChatSuppressWelcomeMessageUnibarUnread (copy), ShouldSuppressUnreadForTabMetadataFunction (copy), ChatVisible (ref), Total (ref), updateUnreadNotification (copy), shouldIgnoreUnreadForMessage (copy)
-		if shouldIgnoreUnreadForMessage(TextChatMessage) then return end
+		-- upvalues: FFlagExpChatHistoricalMessagesUnibarUnread (copy), IsHistoricalMessageFunction (copy), ShouldSkipHistoricalMessageFunction (copy), ExpChatSuppressWelcomeMessageUnibarUnread (copy), ShouldSuppressUnreadForTabMetadataFunction (copy), ChatVisible (ref), Count (ref), updateUnreadNotification (copy)
+		if if FFlagExpChatHistoricalMessagesUnibarUnread and IsHistoricalMessageFunction(TextChatMessage) then true elseif TextChatMessage == nil then ExpChatSuppressWelcomeMessageUnibarUnread and ShouldSuppressUnreadForTabMetadataFunction(TextChatMessage and TextChatMessage.Metadata) else ShouldSkipHistoricalMessageFunction(TextChatMessage) or ExpChatSuppressWelcomeMessageUnibarUnread and ShouldSuppressUnreadForTabMetadataFunction(TextChatMessage and TextChatMessage.Metadata) then return end
 		if not ChatVisible then
-			Total += 1
+			Count += 1
 			updateUnreadNotification()
 		end
 	end)
 end
 local v1 = 0
 ChatSelectorModule.MessagesChanged:connect(function(p1)
-	-- upvalues: ChatVisible (ref), Total (ref), v1 (ref), updateUnreadNotification (copy)
+	-- upvalues: ChatVisible (ref), Count (ref), v1 (ref), updateUnreadNotification (copy)
 	if not ChatVisible then
-		Total += p1 - v1
+		Count += p1 - v1
 		updateUnreadNotification()
 	end
 	v1 = p1
@@ -396,7 +431,7 @@ if not FFlagExpChatWindowSyncUnibar then
 		Default.setChatActiveCalledByDeveloper(p1)
 	end)
 end
-local function setChatVisibilityOnLoad()
+local _ = function()
 	-- upvalues: GameSettings (copy), ViewportUtilModule (copy), ChatVisible (ref), ChatSelectorModule (copy)
 	local ChatVisible1 = not ViewportUtilModule.isSmallTouchScreen() and GameSettings.ChatVisible
 	ChatVisible = ChatVisible1
@@ -407,7 +442,7 @@ if FStringOpenChatOnJoinNotificationTypes ~= "" then
 	require(CorePackages.Workspace.Packages.NotificationsCommon).DeeplinkTapListeners.connect(ExpChatJoinIntentModule.handleDeeplinkTap)
 end
 local function openChatForJoinIntent(p1)
-	-- upvalues: ExpChatJoinIntentModule (copy), TextChatService (copy), ChatVisible (ref), RegisterResult1 (ref), ServiceModule (copy), GameSettings (copy), ChatSelectorModule (copy), ExpChatSharedModule (copy), isChatOpenAvailable (copy)
+	-- upvalues: ExpChatJoinIntentModule (copy), TextChatService (copy), ChatVisible (ref), RegisterResult1 (ref), ServiceModule (copy), GameSettings (copy), ChatSelectorModule (copy), ExpChatSharedModule (copy)
 	local ReadResult = ExpChatJoinIntentModule.read(game.PlaceId)
 	
 	if ReadResult.result == "none" then return end
@@ -418,7 +453,7 @@ local function openChatForJoinIntent(p1)
 			game.Loaded:Wait()
 		end
 		local ChatWindowConfiguration = TextChatService:FindFirstChildOfClass("ChatWindowConfiguration")
-		Result = if p1 then if ChatVisible then "alreadyOpen" elseif isChatOpenAvailable() then if ChatWindowConfiguration and not ChatWindowConfiguration.Enabled then "chatWindowDisabled" else "opened" else "chatUnavailable" else "cannotChat"
+		Result = if p1 then if ChatVisible then "alreadyOpen" elseif RegisterResult1.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable then if ChatWindowConfiguration and not ChatWindowConfiguration.Enabled then "chatWindowDisabled" else "opened" else "chatUnavailable" else "cannotChat"
 	end
 	if Result == "opened" then
 		GameSettings.ChatVisible = true
@@ -436,33 +471,42 @@ local function openChatForJoinIntent(p1)
 end
 
 coroutine.wrap(function()
-	-- upvalues: Players (copy), RunService (copy), Chat (copy), Default (copy), GameSettings (copy), ViewportUtilModule (copy), ChatVisible (ref), ChatSelectorModule (copy), FStringOpenChatOnJoinNotificationTypes (copy), openChatForJoinIntent (copy), localUserCanChat (copy)
+	-- upvalues: Players (copy), RunService (copy), Chat (copy), Default (copy), GameSettings (copy), ViewportUtilModule (copy), ChatVisible (ref), ChatSelectorModule (copy), FStringOpenChatOnJoinNotificationTypes (copy), openChatForJoinIntent (copy)
 	local LocalPlayer = Players.LocalPlayer
 	while not LocalPlayer do
 		Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
 		LocalPlayer = Players.LocalPlayer
 	end
-	local LocalUserCanChatResult = localUserCanChat()
-	Default.setLocalUserChat(LocalUserCanChatResult)
+	local Result1 = nil
+	if RunService:IsStudio() then
+		Result1 = true
+	else
+		local Success, Result = pcall(function()
+			-- upvalues: Chat (upval), Players (upval)
+			return Chat:CanUserChatAsync(Players.LocalPlayer and Players.LocalPlayer.UserId or 0)
+		end)
+		Result1 = Success and Result
+	end
+	Default.setLocalUserChat(Result1)
 	
-	if LocalUserCanChatResult then
+	if Result1 then
 		local ChatVisible1 = not ViewportUtilModule.isSmallTouchScreen() and GameSettings.ChatVisible
 		ChatVisible = ChatVisible1
 		ChatSelectorModule:SetVisible(ChatVisible1)
 	end
 	if FStringOpenChatOnJoinNotificationTypes ~= "" then
-		openChatForJoinIntent(LocalUserCanChatResult)
+		openChatForJoinIntent(Result1)
 	end
 end)()
 
 function _simulateChat()
-	-- upvalues: ChatVisible (ref), Total (ref), updateUnreadNotification (copy)
+	-- upvalues: ChatVisible (ref), Count (ref), updateUnreadNotification (copy)
 	while true do
 		task.wait(math.random(1, 15))
 		if ChatVisible then
 			continue
 		end
-		Total += 1
+		Count += 1
 		updateUnreadNotification()
 	end
 end

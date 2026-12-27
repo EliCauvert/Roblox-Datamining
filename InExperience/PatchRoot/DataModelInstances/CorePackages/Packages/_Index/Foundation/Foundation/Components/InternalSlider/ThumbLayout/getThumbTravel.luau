@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-return function(p1: number, Scale, p2)
-	local A = 1 - (if p2 then p1 else p1 - 1) * Scale
+﻿return function(p1: number, p2, p3)
+	local v1 = 1 - (if p3 then p1 else p1 - 1) * p2
 	
-	return if A > 0 then A else nil
+	return if v1 > 0 then v1 else nil
 end

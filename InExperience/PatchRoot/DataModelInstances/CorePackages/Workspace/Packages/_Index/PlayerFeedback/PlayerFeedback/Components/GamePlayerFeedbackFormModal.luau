@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.0ms ]]
-
-local PlayerFeedback = script:FindFirstAncestor("PlayerFeedback")
+﻿local PlayerFeedback = script:FindFirstAncestor("PlayerFeedback")
 local Parent = PlayerFeedback.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -24,9 +21,8 @@ local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local RoactServiceTagsModule = require(Parent.RoactServiceTags)
 local AppEventIngestService = RoactServiceTagsModule.AppEventIngestService
 local RoactNetworking = RoactServiceTagsModule.RoactNetworking
-local ToastRoduxModule = require(Parent.ToastRodux)
 local SetNetworkingErrorToastFunction = require(Parent.RobloxAppToastsRodux).Thunks.SetNetworkingErrorToast
-local SetCurrentToastMessageFunction = ToastRoduxModule.Actions.SetCurrentToastMessage
+local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
@@ -48,10 +44,9 @@ local UseEffectFunction = ReactModule.useEffect
 
 local function CategoryCheckboxes(p1)
 	-- upvalues: ReactModule (copy), CryoModule (copy), Checkbox (copy)
-	local Category = p1.category
 	local SelectedCategoryIds = p1.selectedCategoryIds
 	local OnOptionSelectedFunction = p1.onOptionSelected
-	local Data = {
+	local config = {
 		layout = ReactModule.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
 		padding = ReactModule.createElement("UIPadding", { PaddingLeft = UDim.new(0, -8) })
 	}
@@ -66,11 +61,11 @@ local function CategoryCheckboxes(p1)
 		end
 	end, { SelectedCategoryIds })
 	
-	for LayoutOrder, Option in ipairs(Category.options) do
-		Data["Checkbox" .. LayoutOrder] = ReactModule.createElement(Checkbox, {
-			label = Option.label,
-			isChecked = CryoModule.List.find(SelectedCategoryIds, Option.id) ~= nil,
-			onActivated = UseResult(Option.id),
+	for LayoutOrder, option in ipairs(p1.category.options) do
+		config["Checkbox" .. LayoutOrder] = ReactModule.createElement(Checkbox, {
+			label = option.label,
+			isChecked = CryoModule.List.find(SelectedCategoryIds, option.id) ~= nil,
+			onActivated = UseResult(option.id),
 			LayoutOrder = LayoutOrder
 		})
 	end
@@ -79,10 +74,10 @@ local function CategoryCheckboxes(p1)
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = p1.layoutOrder,
 		Size = UDim2.new(1, 0, 0, 0)
-	}, Data)
+	}, config)
 end
 
-local function getTextLength(Text: string): number --[[ Line: 119 | Recovered 6 calls inlined by the compiler ]]
+local function _(Text: string): number
 	return if utf8.len(Text) then utf8.len(utf8.nfcnormalize(Text)) else string.len(Text)
 end
 
@@ -116,7 +111,7 @@ local WrapResult = ArgCheckModule.wrap(TModule.interface({
 }))
 
 return function(p2)
-	-- upvalues: WrapResult (copy), UseStyleFunction (copy), UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppEventIngestService (copy), UseSelectorFunction (copy), UseStateFunction (copy), ReactModule (copy), GetFFlagEdpPlayerFeedbackCommentsOnlyFunction (copy), UseLocalizationFunction (copy), UseEffectFunction (copy), PlayerFeedbackEventsModule (copy), SubmitGamePlayerFeedbackModule (copy), SetCurrentToastMessageFunction (copy), SetNetworkingErrorToastFunction (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), FFlagAddThumbnailSelectorReport (copy), AddThumbnailReportToPlayerFeedback (copy), CloseCentralOverlayFunction (copy), AppPage (copy), UrlBuilder (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), UserInputService (copy), PartialPageModal (copy), VerticalScrollView (copy), NormalizeFontFaceFunction (copy), CategoryCheckboxes (copy), ButtonStack (copy), ButtonType (copy), FFlagEnableAbuseReportRevampFlow (copy), EnableAbuseReportRevampFeedback (copy), getTextLength (copy)
+	-- upvalues: WrapResult (copy), UseStyleFunction (copy), UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppEventIngestService (copy), UseSelectorFunction (copy), UseStateFunction (copy), ReactModule (copy), GetFFlagEdpPlayerFeedbackCommentsOnlyFunction (copy), UseLocalizationFunction (copy), UseEffectFunction (copy), PlayerFeedbackEventsModule (copy), SubmitGamePlayerFeedbackModule (copy), SetCurrentToastMessageFunction (copy), SetNetworkingErrorToastFunction (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), FFlagAddThumbnailSelectorReport (copy), AddThumbnailReportToPlayerFeedback (copy), CloseCentralOverlayFunction (copy), AppPage (copy), UrlBuilder (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), UserInputService (copy), PartialPageModal (copy), VerticalScrollView (copy), NormalizeFontFaceFunction (copy), CategoryCheckboxes (copy), ButtonStack (copy), ButtonType (copy), FFlagEnableAbuseReportRevampFlow (copy), EnableAbuseReportRevampFeedback (copy)
 	assert(WrapResult(p2))
 	local UseStyleResult = UseStyleFunction()
 	local UseDispatchResult = UseDispatchFunction()
@@ -134,11 +129,11 @@ return function(p2)
 	local UseStateResult, UseStateResult2 = UseStateFunction(false)
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction(0)
 	local YOffset = UseStateResult and -UseStateResult1 + UseSelectorResult1 or 0
-	local A: number = if UseStateResult then 0 else 48
+	local v1: number = if UseStateResult then 0 else 48
 	local UseStateResult3, UseStateResult2_2 = UseStateFunction(0)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local YDelta = UseSelectorResult.Y - UseStateResult1 - 48 - 48 - 48 - A
+	local YDelta = UseSelectorResult.Y - UseStateResult1 - 48 - 48 - 48 - v1
 	local PlayerFeedbackMetadata = p2.playerFeedbackMetadata
 	local CategoryType = PlayerFeedbackMetadata.categoryType
 	local Category = PlayerFeedbackMetadata.category
@@ -147,7 +142,7 @@ return function(p2)
 	local RootPlaceId = PlayerFeedbackMetadata.rootPlaceId
 	local UseStateResult4, UseStateResult2_3 = UseStateFunction("")
 	local UseStateResult5, UseStateResult2_4 = UseStateFunction(if GetFFlagEdpPlayerFeedbackCommentsOnlyFunction() then { "Other" } else {})
-	local Enabled: boolean = PlayerFeedbackMetadata.canSubmitComment and #UseStateResult5 > 0
+	local v2: boolean = PlayerFeedbackMetadata.canSubmitComment and #UseStateResult5 > 0
 	local UseStateResult6, UseStateResult2_5 = UseStateFunction(nil)
 	local UseLocalizationResult = UseLocalizationFunction({
 		abuseReportPromptText = "PlayerFeedbacks.VoteForm.Message.ReportAbuseInsteadLong",
@@ -164,7 +159,7 @@ return function(p2)
 	local NoUseStateResult: boolean = #UseStateResult5 > 0 and UseStateResult6 == nil
 	
 	if GetFFlagEdpPlayerFeedbackCommentsOnlyFunction() then
-		NoUseStateResult = #UseStateResult5 > 0 and getTextLength(UseStateResult4) > 0 and UseStateResult6 == nil
+		NoUseStateResult = #UseStateResult5 > 0 and (if utf8.len(UseStateResult4) then utf8.len(utf8.nfcnormalize(UseStateResult4)) else string.len(UseStateResult4)) > 0 and UseStateResult6 == nil
 		local UseStateResult7, UseStateResult2_6 = UseStateFunction(false)
 		UseEffectFunction(function()
 			-- upvalues: UseStateResult7 (copy), UseRefResult1 (copy), UseStateResult2_6 (copy)
@@ -197,25 +192,27 @@ return function(p2)
 		UseStateResult2_4(p3)
 	end, {})
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: PlayerFeedbackEventsModule (upval), UseRoactServiceResult1 (copy), RootPlaceId (copy), CategoryType (copy), UseStateResult5 (copy), GetFFlagEdpPlayerFeedbackCommentsOnlyFunction (upval), UseStateResult4 (copy), UseStateResult2_5 (copy), UseLocalizationResult (copy), Comment (copy), UseDispatchResult (copy), SubmitGamePlayerFeedbackModule (upval), UseRoactServiceResult (copy), SetCurrentToastMessageFunction (upval), p2 (copy), UseResult (copy), SetNetworkingErrorToastFunction (upval), getTextLength (upval)
+		-- upvalues: PlayerFeedbackEventsModule (upval), UseRoactServiceResult1 (copy), RootPlaceId (copy), CategoryType (copy), UseStateResult5 (copy), GetFFlagEdpPlayerFeedbackCommentsOnlyFunction (upval), UseStateResult4 (copy), UseStateResult2_5 (copy), UseLocalizationResult (copy), Comment (copy), UseDispatchResult (copy), SubmitGamePlayerFeedbackModule (upval), UseRoactServiceResult (copy), SetCurrentToastMessageFunction (upval), p2 (copy), UseResult (copy), SetNetworkingErrorToastFunction (upval)
 		PlayerFeedbackEventsModule.ClickPlayerFeedbackFormModalSubmit(UseRoactServiceResult1, RootPlaceId, { categoryType = CategoryType })
 		
 		if #UseStateResult5 == 0 then return end
-		if GetFFlagEdpPlayerFeedbackCommentsOnlyFunction() and getTextLength(UseStateResult4) == 0 then
+		if GetFFlagEdpPlayerFeedbackCommentsOnlyFunction() and (if utf8.len(UseStateResult4) then utf8.len(utf8.nfcnormalize(UseStateResult4)) else string.len(UseStateResult4)) == 0 then
 			PlayerFeedbackEventsModule.SubmitPlayerFeedbackFailCommentValidation(UseRoactServiceResult1, RootPlaceId, { value = "CommentTooShort", categoryType = CategoryType })
 			UseStateResult2_5(UseLocalizationResult.commentTooShortMessage)
 			
 			return
 		end
-		if getTextLength(UseStateResult4) > 0 and getTextLength(UseStateResult4) < Comment.minimum_length then
+		if (if utf8.len(UseStateResult4) then utf8.len(utf8.nfcnormalize(UseStateResult4)) else string.len(UseStateResult4)) > 0 and (if utf8.len(UseStateResult4) then utf8.len(utf8.nfcnormalize(UseStateResult4)) else string.len(UseStateResult4)) < Comment.minimum_length then
 			PlayerFeedbackEventsModule.SubmitPlayerFeedbackFailCommentValidation(UseRoactServiceResult1, RootPlaceId, { value = "CommentTooShort", categoryType = CategoryType })
 			UseStateResult2_5(UseLocalizationResult.commentTooShortMessage)
 			
 			return
 		end
-		if Comment.maximum_length < getTextLength(UseStateResult4) then
+		if Comment.maximum_length < (if utf8.len(UseStateResult4) then utf8.len(utf8.nfcnormalize(UseStateResult4)) else string.len(UseStateResult4)) then
 			PlayerFeedbackEventsModule.SubmitPlayerFeedbackFailCommentValidation(UseRoactServiceResult1, RootPlaceId, { value = "CommentTooLong", categoryType = CategoryType })
 			UseStateResult2_5(UseLocalizationResult.commentTooLongMessage)
+			
+			return
 		else
 			UseDispatchResult(SubmitGamePlayerFeedbackModule.Post(UseRoactServiceResult, RootPlaceId, CategoryType, UseStateResult5, UseStateResult4)):andThen(function(_)
 				-- upvalues: UseDispatchResult (upval), SetCurrentToastMessageFunction (upval), p2 (upval), UseResult (upval)
@@ -267,16 +264,16 @@ return function(p2)
 	local UseResult6 = ReactModule.useCallback(function()
 		-- upvalues: PlayerFeedbackEventsModule (upval), UseRoactServiceResult1 (copy), RootPlaceId (copy), CategoryType (copy), AppPage (upval), UrlBuilder (upval), UseLocalizationResult (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), UseResult (copy)
 		PlayerFeedbackEventsModule.ClickPlayerFeedbackFormAbuseReportPrompt(UseRoactServiceResult1, RootPlaceId, { categoryType = CategoryType })
-		local Data = {
+		local config = {
 			name = AppPage.GenericWebPage,
 			detail = UrlBuilder.game.report({ placeId = RootPlaceId }),
 			extraProps = { title = UseLocalizationResult.reportFlowPageTitle }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 		UseResult()
 	end, {
@@ -288,15 +285,15 @@ return function(p2)
 	local UseResult7 = ReactModule.useCallback(function()
 		-- upvalues: PlayerFeedbackEventsModule (upval), UseRoactServiceResult1 (copy), RootPlaceId (copy), CategoryType (copy), AppPage (upval), UrlBuilder (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), UseResult (copy)
 		PlayerFeedbackEventsModule.ClickPlayerFeedbackFormModalDisclaimer(UseRoactServiceResult1, RootPlaceId, { categoryType = CategoryType })
-		local Data = {
+		local config = {
 			name = AppPage.GenericWebPage,
 			detail = UrlBuilder.static.about.terms()
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 		UseResult()
 	end, {
@@ -306,13 +303,13 @@ return function(p2)
 		UseResult
 	})
 	local UseResult8 = ReactModule.useCallback(function(p3)
-		-- upvalues: UseStateResult2_3 (copy), Comment (copy), UseStateResult6 (copy), UseStateResult2_5 (copy), getTextLength (upval)
+		-- upvalues: UseStateResult2_3 (copy), Comment (copy), UseStateResult6 (copy), UseStateResult2_5 (copy)
 		local Text: string = p3.Text
 		UseStateResult2_3(Text)
-		local TextLength: number = getTextLength(Text)
-		local IsTextLengthMatch: boolean = TextLength == 0 or Comment.minimum_length <= TextLength and TextLength <= Comment.maximum_length
+		local Length: number = if utf8.len(Text) then utf8.len(utf8.nfcnormalize(Text)) else string.len(Text)
+		local IsLengthMatch: boolean = Length == 0 or Comment.minimum_length <= Length and Length <= Comment.maximum_length
 		
-		if UseStateResult6 and IsTextLengthMatch then
+		if UseStateResult6 and IsLengthMatch then
 			UseStateResult2_5(nil)
 		end
 	end, {
@@ -324,6 +321,8 @@ return function(p2)
 		-- upvalues: UseRefResult (copy), UseStateResult1 (copy)
 		if UseRefResult and UseRefResult.current and UseStateResult1 ~= 0 then
 			UseRefResult.current.CanvasPosition = Vector2.new(0, UseRefResult.current.AbsoluteCanvasSize.Y)
+			
+			return
 		end
 	end, { UseRefResult, UseStateResult1 })
 	UseEffectFunction(function()
@@ -393,7 +392,7 @@ return function(p2)
 				selectedCategoryIds = UseStateResult5,
 				onOptionSelected = UseResult2
 			}),
-			CommmentLabel = if GetFFlagEdpPlayerFeedbackCommentsOnlyFunction() then nil else Enabled and ReactModule.createElement("TextLabel", {
+			CommmentLabel = if GetFFlagEdpPlayerFeedbackCommentsOnlyFunction() then nil else v2 and ReactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
 				TextWrapped = true,
 				LayoutOrder = 2,
@@ -406,7 +405,7 @@ return function(p2)
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Size = UDim2.new(1, 0, 0, 0)
 			}),
-			Commment = Enabled and ReactModule.createElement("Frame", {
+			Commment = v2 and ReactModule.createElement("Frame", {
 				BorderSizePixel = 1,
 				LayoutOrder = 3,
 				BackgroundColor3 = Tokens.Color.Surface.Surface_200.Color3,
@@ -446,7 +445,7 @@ return function(p2)
 					[ReactModule.Event.Focused] = UseResult4
 				})
 			}),
-			HelperText = if Enabled and UseStateResult6 ~= nil then ReactModule.createElement("TextLabel", {
+			HelperText = if v2 and UseStateResult6 ~= nil then ReactModule.createElement("TextLabel", {
 				TextWrapped = true,
 				BackgroundTransparency = 1,
 				LayoutOrder = 4,

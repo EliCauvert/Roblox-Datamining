@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 39.5ms ]]
-
-local MarketplaceService = game:GetService("MarketplaceService")
+﻿local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local PromiseModule = require(Parent.Promise)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local SignalsModule = require(Parent.Signals)
 local PioneerInfo = require(Parent.PioneerUtils).PioneerInfo
-local CreateSignalFunction = SignalsModule.createSignal
+local CreateSignalFunction = require(Parent.Signals).createSignal
 local InExperienceOffersModule = require(Parent.InExperienceOffers)
 local FFlagEnableOffersPrefetch = SharedFlagsModule.FFlagEnableOffersPrefetch
 local FFlagOfferNineDotActivityIndicator = SharedFlagsModule.FFlagOfferNineDotActivityIndicator
@@ -71,19 +67,19 @@ local FindTopPicksSectionIndexModule = require(InExperienceShop.Utils.findTopPic
 local MoveItemToPositionInShopModule = require(InExperienceShop.Utils.moveItemToPositionInShop)
 local ParseGamePassTrialRedeemErrorCodeModule = require(InExperienceShop.Utils.parseGamePassTrialRedeemErrorCode)
 local FFlagEnableExperienceShopGlobalIconModule = require(InExperienceShop.Flags.FFlagEnableExperienceShopGlobalIcon)
-local List = { InExperienceOffersModule.FeatureKeys.RobloxShop }
+local list = { InExperienceOffersModule.FeatureKeys.RobloxShop }
 
-local function isValidShopData(p1): boolean
+local function _(p1): boolean
 	return type(p1) == "table" and type(p1.categories) == "table" and type(p1.sections) == "table"
 end
 
-local function isPartialDisplayEnabled() --[[ Line: 207 | Recovered 2 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: FFlagEnablePartialDisplayInExperienceShopModule (copy)
 	return if typeof(FFlagEnablePartialDisplayInExperienceShopModule) == "function" then FFlagEnablePartialDisplayInExperienceShopModule() else FFlagEnablePartialDisplayInExperienceShopModule
 end
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), ConstantsModule (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (copy), FFlagLuaAppEnableGamePassFreeTrialsModule (copy), ShopDebugLoggerModule (copy), FFlagRefetchRobuxWidgetAfterPurchaseModule (copy), FFlagShopRobuxPurchaseCompletionModalModule (copy), PioneerInfo (copy), SortRobuxPackagesByAmountDescendingModule (copy), PromoteBonusRobuxPackageToTopPicksModule (copy), FindTopPicksSectionIndexModule (copy), MoveItemToPositionInShopModule (copy), FFlagEnableInExperienceShop (copy), BonusPromotionEligibilityModule (copy), FFlagUseGetGamePassOwnershipApi (copy), Players (copy), PromiseModule (copy), FFlagMockGetGamePassOwnershipModule (copy), MockGetPassOwnershipModule (copy), GetPassOwnershipModule (copy), FFlagShopUseMockUserOwnsGamePassModule (copy), MockUserOwnsGamePassModule (copy), UserOwnsGamePassModule (copy), FFlagShopUseMockGamePassTrialAvailabilitiesModule (copy), MockGamePassTrialAvailabilitiesModule (copy), FetchGamePassTrialAvailabilitiesModule (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (copy), InExperienceShop (copy), MarketplaceService (copy), ParseGamePassTrialRedeemErrorCodeModule (copy), FFlagShopUseMockGamePassTrialRedemptionModule (copy), FFlagEnableFreeTrialTopBarChipModule (copy), FFlagCloseShopOnTrialRedemptionModule (copy), RedeemGamePassTrialModule (copy), FFlagEnableExperienceShopGlobalIconModule (copy), FFlagHideOfferNotificationsWhenShopEmpty (copy), InExperienceOffersModule (copy), HasOfferEligibleCategoryModule (copy), FFlagShopUseMockDataModule (copy), FFlagShopUseMockMultiGetProductInfoModule (copy), MockMultiGetProductInfoModule (copy), StreamMultiGetProductInfoModule (copy), LogCounterModule (copy), ProductInfoFailedItemsCounterModule (copy), ErrorsModule (copy), FFlagEnableOffersPrefetch (copy), List (copy), FFlagEnablePartialDisplayInExperienceShopModule (copy), FetchShopWidgetsOnlyModule (copy), MockFetchAllShopDataModule (copy), FetchAllShopDataModule (copy), MultiGetProductInfoModule (copy), FFlagOfferNineDotActivityIndicator (copy), FFlagOfferNotifyOnGlobalIcon (copy), FFlagEnableShopExposureLoggingModule (copy), Parent (copy), FStringExperienceShopLayer1Module (copy), FStringExperienceShopLayer2Module (copy), FFlagEnableShopFlagLinkedExposureLoggingModule (copy), FStringExperienceShopFlagLinkedLayerModule (copy), FetchRobuxWidgetsAfterPurchaseModule (copy), MergeRobuxShopDataModule (copy), FFlagRefetchShopWidgetsAfterPassPurchaseModule (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), UserOwnsGamePassHttpModule (copy), FFlagSkipPaymentSessionForPlainRobuxModule (copy), FFlagLuaAppEnableNativePurchaseFinishedV2Signals (copy), isPartialDisplayEnabled (copy)
+	-- upvalues: CreateSignalFunction (copy), ConstantsModule (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (copy), FFlagLuaAppEnableGamePassFreeTrialsModule (copy), ShopDebugLoggerModule (copy), FFlagRefetchRobuxWidgetAfterPurchaseModule (copy), FFlagShopRobuxPurchaseCompletionModalModule (copy), PioneerInfo (copy), SortRobuxPackagesByAmountDescendingModule (copy), PromoteBonusRobuxPackageToTopPicksModule (copy), FindTopPicksSectionIndexModule (copy), MoveItemToPositionInShopModule (copy), FFlagEnableInExperienceShop (copy), BonusPromotionEligibilityModule (copy), FFlagUseGetGamePassOwnershipApi (copy), Players (copy), PromiseModule (copy), FFlagMockGetGamePassOwnershipModule (copy), MockGetPassOwnershipModule (copy), GetPassOwnershipModule (copy), FFlagShopUseMockUserOwnsGamePassModule (copy), MockUserOwnsGamePassModule (copy), UserOwnsGamePassModule (copy), FFlagShopUseMockGamePassTrialAvailabilitiesModule (copy), MockGamePassTrialAvailabilitiesModule (copy), FetchGamePassTrialAvailabilitiesModule (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (copy), InExperienceShop (copy), MarketplaceService (copy), ParseGamePassTrialRedeemErrorCodeModule (copy), FFlagShopUseMockGamePassTrialRedemptionModule (copy), FFlagEnableFreeTrialTopBarChipModule (copy), FFlagCloseShopOnTrialRedemptionModule (copy), RedeemGamePassTrialModule (copy), FFlagEnableExperienceShopGlobalIconModule (copy), FFlagHideOfferNotificationsWhenShopEmpty (copy), InExperienceOffersModule (copy), HasOfferEligibleCategoryModule (copy), FFlagShopUseMockDataModule (copy), FFlagShopUseMockMultiGetProductInfoModule (copy), MockMultiGetProductInfoModule (copy), StreamMultiGetProductInfoModule (copy), LogCounterModule (copy), ProductInfoFailedItemsCounterModule (copy), ErrorsModule (copy), FFlagEnableOffersPrefetch (copy), list (copy), FFlagEnablePartialDisplayInExperienceShopModule (copy), FetchShopWidgetsOnlyModule (copy), MockFetchAllShopDataModule (copy), FetchAllShopDataModule (copy), MultiGetProductInfoModule (copy), FFlagOfferNineDotActivityIndicator (copy), FFlagOfferNotifyOnGlobalIcon (copy), FFlagEnableShopExposureLoggingModule (copy), Parent (copy), FStringExperienceShopLayer1Module (copy), FStringExperienceShopLayer2Module (copy), FFlagEnableShopFlagLinkedExposureLoggingModule (copy), FStringExperienceShopFlagLinkedLayerModule (copy), FetchRobuxWidgetsAfterPurchaseModule (copy), MergeRobuxShopDataModule (copy), FFlagRefetchShopWidgetsAfterPassPurchaseModule (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), UserOwnsGamePassHttpModule (copy), FFlagSkipPaymentSessionForPlainRobuxModule (copy), FFlagLuaAppEnableNativePurchaseFinishedV2Signals (copy)
 	local Signal, Signal2 = CreateSignalFunction({})
 	local Signal1, Signal2_1 = CreateSignalFunction({})
 	local Signal3, Signal2_2 = CreateSignalFunction(false)
@@ -97,7 +93,7 @@ return function()
 	local Signal11, Signal2_10 = CreateSignalFunction({})
 	local Signal12, Signal2_11 = CreateSignalFunction(ConstantsModule.MIN_COLUMNS)
 	local Signal13, Signal2_12 = CreateSignalFunction(nil)
-	local T = {}
+	local t = {}
 	local Flag = false
 	local Flag1 = false
 	local Signal14, Signal2_13 = CreateSignalFunction(if FFlagEnableGamePassTrialUnifiedLoggingModule and FFlagLuaAppEnableGamePassFreeTrialsModule then "pending" else "settled")
@@ -105,7 +101,7 @@ return function()
 	local v1 = nil
 	local v2 = nil
 	local v3 = nil
-	local T1 = {}
+	local t1 = {}
 	local Flag3 = false
 	
 	local function bonusGamePassIdForNativePurchase(p1, p2, p3: number)
@@ -138,13 +134,13 @@ return function()
 	local FailedItems = {}
 	local WithoutFeaturedPromotionResult = {}
 	local Tbl = {}
-	local T2 = {}
+	local t2 = {}
 	local Signal15, Signal2_14 = CreateSignalFunction(false)
 	local Signal16, Signal2_15 = CreateSignalFunction(false)
 	
-	local function commitBonusPromotionEligibility(Key, Ineligible) --[[ Line: 355 | Recovered 5 calls inlined by the compiler ]]
+	local function _(Key, p1)
 		-- upvalues: Tbl (copy), Signal2_10 (copy)
-		Tbl[Key] = Ineligible
+		Tbl[Key] = p1
 		Signal2_10(table.clone(Tbl))
 	end
 	
@@ -152,8 +148,8 @@ return function()
 		-- upvalues: SortRobuxPackagesByAmountDescendingModule (upval)
 		local Flag = false
 		
-		for i, Value in Tbl do
-			local RobuxPackages = Value.robuxPackages
+		for i, value in Tbl do
+			local RobuxPackages = value.robuxPackages
 			
 			if RobuxPackages ~= nil and #RobuxPackages > 1 then
 				Flag = true
@@ -165,44 +161,44 @@ return function()
 		end
 		local Copy = table.clone(Tbl)
 		
-		for i, Value1 in ipairs(Tbl) do
-			local RobuxPackages = Value1.robuxPackages
+		for i, value1 in ipairs(Tbl) do
+			local RobuxPackages = value1.robuxPackages
 			
 			if RobuxPackages ~= nil and #RobuxPackages > 1 then
 				Copy[i] = {
-					id = Value1.id,
-					name = Value1.name,
-					items = Value1.items,
-					categoryType = Value1.categoryType,
-					stableCategoryId = Value1.stableCategoryId,
-					categoryGroup = Value1.categoryGroup,
-					paymentSessionId = Value1.paymentSessionId,
-					bonusJwt = Value1.bonusJwt,
+					id = value1.id,
+					name = value1.name,
+					items = value1.items,
+					categoryType = value1.categoryType,
+					stableCategoryId = value1.stableCategoryId,
+					categoryGroup = value1.categoryGroup,
+					paymentSessionId = value1.paymentSessionId,
+					bonusJwt = value1.bonusJwt,
 					robuxPackages = SortRobuxPackagesByAmountDescendingModule(RobuxPackages),
-					featuredRobuxPackage = Value1.featuredRobuxPackage
+					featuredRobuxPackage = value1.featuredRobuxPackage
 				}
 			end
 		end
 		return Copy
 	end
 	
-	local function reapplyFeaturedPromotion() --[[ Line: 395 | Recovered 14 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (ref), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy)
 		Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 	end
 	
-	local function bumpRedeemedTrialToTopPicks(ItemId) --[[ Line: 404 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (ref), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), reapplyFeaturedPromotion (copy)
+	local _ = function(p1)
+		-- upvalues: FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (ref), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy)
 		local TopPicksSectionIndexModule = FindTopPicksSectionIndexModule(WithoutFeaturedPromotionResult)
 		
 		if TopPicksSectionIndexModule ~= nil then
-			WithoutFeaturedPromotionResult = MoveItemToPositionInShopModule(WithoutFeaturedPromotionResult, TopPicksSectionIndexModule, ItemId, "GamePass", 1)
+			WithoutFeaturedPromotionResult = MoveItemToPositionInShopModule(WithoutFeaturedPromotionResult, TopPicksSectionIndexModule, p1, "GamePass", 1)
 		end
-		reapplyFeaturedPromotion()
+		Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 	end
 	
 	local function writeOwnership(Key, p1)
-		-- upvalues: Signal9 (copy), Signal2_8 (copy), FFlagEnableInExperienceShop (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (ref), BonusPromotionEligibilityModule (upval), Tbl (copy), Signal2_10 (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), commitBonusPromotionEligibility (copy), reapplyFeaturedPromotion (copy)
+		-- upvalues: Signal9 (copy), Signal2_8 (copy), FFlagEnableInExperienceShop (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (ref), BonusPromotionEligibilityModule (upval), Tbl (copy), Signal2_10 (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy)
 		local Copy = table.clone(Signal9(false))
 		Copy[Key] = p1
 		Signal2_8(Copy)
@@ -212,26 +208,24 @@ return function()
 		local BonusGamePassId = if FirstBonusRobuxPackage == nil then nil else PromoteBonusRobuxPackageToTopPicksModule.getBonusGamePassId(FirstBonusRobuxPackage)
 		
 		if BonusGamePassId ~= nil and BonusGamePassId == Key then
-			commitBonusPromotionEligibility(Key, BonusPromotionEligibilityModule.Ineligible)
-			reapplyFeaturedPromotion()
+			Tbl[Key] = BonusPromotionEligibilityModule.Ineligible
+			Signal2_10(table.clone(Tbl))
+			Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
+			
+			return
 		end
 	end
 	
 	local function fetchOwnedGamePass(Number)
 		-- upvalues: FFlagUseGetGamePassOwnershipApi (upval), Players (upval), PromiseModule (upval), FFlagMockGetGamePassOwnershipModule (upval), MockGetPassOwnershipModule (upval), GetPassOwnershipModule (upval), FFlagShopUseMockUserOwnsGamePassModule (upval), MockUserOwnsGamePassModule (upval), UserOwnsGamePassModule (upval)
-		if not FFlagUseGetGamePassOwnershipApi then
-			return (if FFlagShopUseMockUserOwnsGamePassModule then MockUserOwnsGamePassModule else UserOwnsGamePassModule)(Number)
-		end
-		local LocalPlayer = Players.LocalPlayer
-		
-		if LocalPlayer == nil then
-			return PromiseModule.reject("fetchOwnedGamePass: no LocalPlayer")
-		elseif FFlagMockGetGamePassOwnershipModule then
-			return MockGetPassOwnershipModule.getPassOwnership(LocalPlayer, Number)
-		else
-			return GetPassOwnershipModule.getPassOwnership(LocalPlayer, Number):andThen(function(Result): boolean
+		if FFlagUseGetGamePassOwnershipApi then
+			local LocalPlayer = Players.LocalPlayer
+			
+			return if LocalPlayer == nil then PromiseModule.reject("fetchOwnedGamePass: no LocalPlayer") elseif FFlagMockGetGamePassOwnershipModule then MockGetPassOwnershipModule.getPassOwnership(LocalPlayer, Number) else GetPassOwnershipModule.getPassOwnership(LocalPlayer, Number):andThen(function(Result): boolean
 				return Result ~= nil and Result.Owned == true
 			end)
+		else
+			return (if FFlagShopUseMockUserOwnsGamePassModule then MockUserOwnsGamePassModule else UserOwnsGamePassModule)(Number)
 		end
 	end
 	
@@ -239,39 +233,39 @@ return function()
 		-- upvalues: PromiseModule (upval), fetchOwnedGamePass (copy)
 		local Number: number? = tonumber(p1)
 		
-		if Number == nil then
-			return PromiseModule.resolve(false)
-		else
-			return fetchOwnedGamePass(Number)
-		end
+		return if Number == nil then PromiseModule.resolve(false) else fetchOwnedGamePass(Number)
 	end
 	
 	local function fetchGamePassOwnership(Key)
-		-- upvalues: T (copy), Signal9 (copy), fetchOwnedGamePass (copy), writeOwnership (copy)
-		if T[Key] then return end
+		-- upvalues: t (copy), Signal9 (copy), fetchOwnedGamePass (copy), writeOwnership (copy)
+		if t[Key] then return end
 		if Signal9(false)[Key] ~= nil then return end
 		local Number: number? = tonumber(Key)
 		
 		if Number ~= nil then
-			T[Key] = true
+			t[Key] = true
 			fetchOwnedGamePass(Number):andThen(function(Result)
 				-- upvalues: Signal9 (upval), Key (copy), writeOwnership (upval)
 				if Signal9(false)[Key] == nil then
 					writeOwnership(Key, Result)
+					
+					return
 				end
 			end):catch(function(Err)
 				-- upvalues: Key (copy)
 				warn("[Shop] fetchGamePassOwnership failed", Key, (tostring(Err)))
 			end):finally(function()
-				-- upvalues: T (upval), Key (copy)
-				T[Key] = nil
+				-- upvalues: t (upval), Key (copy)
+				t[Key] = nil
 			end)
+			
+			return
 		end
 	end
 	
 	local Callback = nil
 	
-	local function retryTrialsIfRequested() --[[ Line: 507 | Recovered 1 call inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Flag2 (ref), Flag5 (ref), Flag1 (ref), Flag (ref), Callback (ref)
 		if Flag2 and Flag5 and not Flag1 and not Flag then
 			Callback()
@@ -290,9 +284,9 @@ return function()
 				Copy1[i] = true
 			end
 		end
-		for i in Copy1 do
-			if SignalResult[i] then
-				Copy1[i] = nil
+		for i1 in Copy1 do
+			if SignalResult[i1] then
+				Copy1[i1] = nil
 			end
 		end
 		return {
@@ -303,7 +297,7 @@ return function()
 	end
 	
 	Callback = function()
-		-- upvalues: FFlagLuaAppEnableGamePassFreeTrialsModule (upval), Flag1 (ref), Flag (ref), Flag2 (ref), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), MockGamePassTrialAvailabilitiesModule (upval), FetchGamePassTrialAvailabilitiesModule (upval), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), reconcileTrials (copy), Signal2_9 (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (copy), Flag5 (ref), Callback (ref), retryTrialsIfRequested (copy)
+		-- upvalues: FFlagLuaAppEnableGamePassFreeTrialsModule (upval), Flag1 (ref), Flag (ref), Flag2 (ref), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), MockGamePassTrialAvailabilitiesModule (upval), FetchGamePassTrialAvailabilitiesModule (upval), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), reconcileTrials (copy), Signal2_9 (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (copy), Flag5 (ref), Callback (ref)
 		if not FFlagLuaAppEnableGamePassFreeTrialsModule then return end
 		if not Flag1 and not Flag then
 			Flag2 = false
@@ -327,14 +321,19 @@ return function()
 					Signal2_13("settled")
 				end
 			end):finally(function()
-				-- upvalues: Flag (upval), Flag2 (upval), Flag5 (upval), Flag1 (upval), Callback (upval), retryTrialsIfRequested (upval)
+				-- upvalues: Flag (upval), Flag2 (upval), Flag5 (upval), Flag1 (upval), Callback (upval)
 				Flag = false
-				retryTrialsIfRequested()
+				
+				if Flag2 and Flag5 and not Flag1 and not Flag then
+					Callback()
+				end
 			end)
+			
+			return
 		end
 	end
 	
-	local function applyWidgetTrialAvailabilities(p2): boolean
+	local _ = function(p2): boolean
 		-- upvalues: FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (ref), Flag (ref), Signal2_9 (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (copy)
 		if not FFlagLuaAppEnableGamePassFreeTrialsModule or FFlagShopUseMockGamePassTrialAvailabilitiesModule then
 			return false
@@ -358,7 +357,7 @@ return function()
 	local Signal19, Signal2_18 = CreateSignalFunction(nil)
 	local Signal20, Signal2_19 = CreateSignalFunction(0)
 	
-	local function recordRedeemedTrialThumbnail(GamePassId, p2) --[[ Line: 596 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(GamePassId, p2)
 		-- upvalues: Signal2_17 (copy)
 		Signal2_17({
 			image = if p2 == nil then "" else p2,
@@ -366,19 +365,19 @@ return function()
 		})
 	end
 	
-	local function noteTrialRedeemSucceeded() --[[ Line: 603 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Signal2_19 (copy), Signal20 (copy)
 		Signal2_19(Signal20(false) + 1)
 	end
 	
 	local Signal21, Signal2_20 = CreateSignalFunction(nil)
 	
-	local function sendTrialEvent(ClickAction, TrialElement, ItemId, p2, Metadata)
+	local function sendTrialEvent(ClickAction, TrialElement, GamePassId, p2, Metadata)
 		-- upvalues: InExperienceShop (upval)
 		require(InExperienceShop.Analytics.sendGamePassTrialUnifiedEvent).send({
 			action = ClickAction,
 			elementName = TrialElement,
-			itemId = ItemId,
+			itemId = GamePassId,
 			shopPageType = p2.shopPageType,
 			universeId = p2.universeId,
 			trialStatus = p2.trialStatus,
@@ -386,7 +385,7 @@ return function()
 		})
 	end
 	
-	local function setGamePassTrialRedemptionInFlight(Key, p2)
+	local _ = function(Key, p2)
 		-- upvalues: Signal17 (copy), Signal2_16 (copy)
 		local Copy = table.clone(Signal17(false))
 		
@@ -398,34 +397,34 @@ return function()
 		Signal2_16(Copy)
 	end
 	
-	local function signalGamePassFreeTrialRedeemed(Number) --[[ Line: 645 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p2)
 		-- upvalues: Players (upval), MarketplaceService (upval)
 		local LocalPlayer = Players.LocalPlayer
 		
 		if LocalPlayer == nil then return end
 		local Success, Result = pcall(function()
-			-- upvalues: MarketplaceService (copy), LocalPlayer (copy), Number (copy)
-			MarketplaceService:SignalGamePassFreeTrialRedeemed(LocalPlayer, Number)
+			-- upvalues: MarketplaceService (copy), LocalPlayer (copy), p2 (copy)
+			MarketplaceService:SignalGamePassFreeTrialRedeemed(LocalPlayer, p2)
 		end)
 		
 		if not Success then
-			warn("[Shop] SignalGamePassFreeTrialRedeemed failed", Number, Result)
+			warn("[Shop] SignalGamePassFreeTrialRedeemed failed", p2, Result)
 		end
 	end
 	
-	local function markGamePassTrialActive(ItemId)
+	local function markGamePassTrialActive(GamePassId)
 		-- upvalues: Signal10 (copy), Signal2_9 (copy)
 		local SignalResult = Signal10(false)
 		local Copy = table.clone(SignalResult.available)
 		local Copy1 = table.clone(SignalResult.active)
 		local Copy2 = table.clone(SignalResult.redeemed or {})
-		Copy[ItemId] = nil
-		Copy2[ItemId] = nil
-		Copy1[ItemId] = true
+		Copy[GamePassId] = nil
+		Copy2[GamePassId] = nil
+		Copy1[GamePassId] = true
 		Signal2_9({ available = Copy, active = Copy1, redeemed = Copy2 })
 	end
 	
-	local function getTrialRedemptionFailureReason(p2)
+	local _ = function(p2)
 		-- upvalues: ParseGamePassTrialRedeemErrorCodeModule (upval)
 		local ParseGamePassTrialRedeemErrorCodeModuleResult = ParseGamePassTrialRedeemErrorCodeModule(p2)
 		
@@ -448,7 +447,7 @@ return function()
 	end
 	
 	local function redeemGamePassTrial(ItemId, PurchaseContext, p2)
-		-- upvalues: Signal17 (copy), FFlagShopUseMockGamePassTrialRedemptionModule (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), InExperienceShop (upval), sendTrialEvent (copy), markGamePassTrialActive (copy), FFlagEnableFreeTrialTopBarChipModule (upval), Signal2_17 (copy), FFlagCloseShopOnTrialRedemptionModule (upval), Signal2_19 (copy), Signal20 (copy), FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (ref), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), Players (upval), MarketplaceService (upval), Signal2_16 (copy), RedeemGamePassTrialModule (upval), FetchGamePassTrialAvailabilitiesModule (upval), Signal2_9 (copy), Flag1 (ref), ParseGamePassTrialRedeemErrorCodeModule (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), Signal2_20 (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Callback (ref), recordRedeemedTrialThumbnail (copy), noteTrialRedeemSucceeded (copy), signalGamePassFreeTrialRedeemed (copy), reapplyFeaturedPromotion (copy), bumpRedeemedTrialToTopPicks (copy)
+		-- upvalues: Signal17 (copy), FFlagShopUseMockGamePassTrialRedemptionModule (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), InExperienceShop (upval), sendTrialEvent (copy), markGamePassTrialActive (copy), FFlagEnableFreeTrialTopBarChipModule (upval), Signal2_17 (copy), FFlagCloseShopOnTrialRedemptionModule (upval), Signal2_19 (copy), Signal20 (copy), FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (ref), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), Players (upval), MarketplaceService (upval), Signal2_16 (copy), RedeemGamePassTrialModule (upval), FetchGamePassTrialAvailabilitiesModule (upval), Signal2_9 (copy), Flag1 (ref), ParseGamePassTrialRedeemErrorCodeModule (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), Signal2_20 (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Callback (ref)
 		if Signal17(false)[ItemId] then return end
 		local PurchaseContext1 = if typeof(PurchaseContext) == "table" then PurchaseContext else {}
 		
@@ -461,19 +460,20 @@ return function()
 			markGamePassTrialActive(ItemId)
 			
 			if FFlagEnableFreeTrialTopBarChipModule then
-				recordRedeemedTrialThumbnail(ItemId, p2)
+				Signal2_17({
+					image = if p2 == nil then "" else p2,
+					gamePassId = ItemId
+				})
 			end
 			if FFlagCloseShopOnTrialRedemptionModule then
-				noteTrialRedeemSucceeded()
+				Signal2_19(Signal20(false) + 1)
 			end
 			local TopPicksSectionIndexModule = FindTopPicksSectionIndexModule(WithoutFeaturedPromotionResult)
 			
 			if TopPicksSectionIndexModule ~= nil then
 				WithoutFeaturedPromotionResult = MoveItemToPositionInShopModule(WithoutFeaturedPromotionResult, TopPicksSectionIndexModule, ItemId, "GamePass", 1)
 			end
-			local Callback1: (any) -> () = Signal2_1
-			local SortRobuxPackagesInSectionsResult = sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))
-			Callback1(SortRobuxPackagesInSectionsResult)
+			Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 			local Number1: number? = tonumber(ItemId)
 			
 			if Number1 ~= nil then
@@ -490,6 +490,7 @@ return function()
 					warn("[Shop] SignalGamePassFreeTrialRedeemed failed", Number1, Result)
 				end
 			end
+			return
 		else
 			local Number: number? = tonumber(ItemId)
 			
@@ -512,7 +513,7 @@ return function()
 			Signal2_16(Copy)
 			local Flag2 = false
 			RedeemGamePassTrialModule.redeemGamePassTrial(Number):andThen(function()
-				-- upvalues: Flag2 (ref), Flag (ref), InExperienceShop (upval), ClockTime (ref), sendTrialEvent (upval), ItemId (copy), PurchaseContext1 (copy), FFlagEnableFreeTrialTopBarChipModule (upval), p2 (copy), Signal2_17 (upval), FFlagCloseShopOnTrialRedemptionModule (upval), Signal2_19 (upval), Signal20 (upval), FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (upval), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), Number (copy), Players (upval), MarketplaceService (upval), FetchGamePassTrialAvailabilitiesModule (upval), signalGamePassFreeTrialRedeemed (upval), recordRedeemedTrialThumbnail (upval), noteTrialRedeemSucceeded (upval), reapplyFeaturedPromotion (upval), bumpRedeemedTrialToTopPicks (upval)
+				-- upvalues: Flag2 (ref), Flag (ref), InExperienceShop (upval), ClockTime (ref), sendTrialEvent (upval), ItemId (copy), PurchaseContext1 (copy), FFlagEnableFreeTrialTopBarChipModule (upval), p2 (copy), Signal2_17 (upval), FFlagCloseShopOnTrialRedemptionModule (upval), Signal2_19 (upval), Signal20 (upval), FindTopPicksSectionIndexModule (upval), WithoutFeaturedPromotionResult (upval), MoveItemToPositionInShopModule (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), Number (copy), Players (upval), MarketplaceService (upval), FetchGamePassTrialAvailabilitiesModule (upval)
 				Flag2 = true
 				
 				if Flag then
@@ -520,13 +521,32 @@ return function()
 					sendTrialEvent(SendGamePassTrialUnifiedEventModule.successAction, SendGamePassTrialUnifiedEventModule.trialElement, ItemId, PurchaseContext1, { latencyMs = math.floor((os.clock() - ClockTime) * 1000) })
 				end
 				if FFlagEnableFreeTrialTopBarChipModule then
-					recordRedeemedTrialThumbnail(ItemId, p2)
+					Signal2_17({
+						image = if p2 == nil then "" else p2,
+						gamePassId = ItemId
+					})
 				end
 				if FFlagCloseShopOnTrialRedemptionModule then
-					noteTrialRedeemSucceeded()
+					Signal2_19(Signal20(false) + 1)
 				end
-				bumpRedeemedTrialToTopPicks(ItemId)
-				signalGamePassFreeTrialRedeemed(Number)
+				local TopPicksSectionIndexModule = FindTopPicksSectionIndexModule(WithoutFeaturedPromotionResult)
+				
+				if TopPicksSectionIndexModule ~= nil then
+					WithoutFeaturedPromotionResult = MoveItemToPositionInShopModule(WithoutFeaturedPromotionResult, TopPicksSectionIndexModule, ItemId, "GamePass", 1)
+				end
+				Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
+				local LocalPlayer = Players.LocalPlayer
+				
+				if LocalPlayer ~= nil then
+					local Success, Result = pcall(function()
+						-- upvalues: MarketplaceService (copy), LocalPlayer (copy), Number (copy)
+						MarketplaceService:SignalGamePassFreeTrialRedeemed(LocalPlayer, Number)
+					end)
+					
+					if not Success then
+						warn("[Shop] SignalGamePassFreeTrialRedeemed failed", Number, Result)
+					end
+				end
 				return FetchGamePassTrialAvailabilitiesModule.fetchGamePassTrialAvailabilities(game.GameId)
 			end):andThen(function(Result)
 				-- upvalues: Signal2_9 (upval), Flag1 (upval), ItemId (copy), markGamePassTrialActive (upval)
@@ -546,38 +566,32 @@ return function()
 					local SendGamePassTrialUnifiedEventModule = require(InExperienceShop.Analytics.sendGamePassTrialUnifiedEvent)
 					local FailureAction = SendGamePassTrialUnifiedEventModule.failureAction
 					local TrialElement = SendGamePassTrialUnifiedEventModule.trialElement
-					local Data = { latencyMs = math.floor((os.clock() - ClockTime) * 1000) }
+					local config = { latencyMs = math.floor((os.clock() - ClockTime) * 1000) }
 					local ParseGamePassTrialRedeemErrorCodeModuleResult = ParseGamePassTrialRedeemErrorCodeModule(Err)
 					local FailureReason = nil
-					
-					if ParseGamePassTrialRedeemErrorCodeModuleResult == nil then
-						local Flag3 = false
-						
+					repeat
+						if ParseGamePassTrialRedeemErrorCodeModuleResult ~= nil then
+							FailureReason = ParseGamePassTrialRedeemErrorCodeModuleResult
+							break
+						end
 						if typeof(Err) == "table" then
 							local ErrorMessage = Err.errorMessage
 							
 							if type(ErrorMessage) == "string" then
 								FailureReason = ErrorMessage
-							else
-								local ResponseCode = Err.responseCode
-								
-								if ResponseCode == nil then
-									Flag3 = true
-								else
-									FailureReason = tostring(ResponseCode)
-								end
+								break
 							end
-						else
-							Flag3 = true
+							local ResponseCode = Err.responseCode
+							
+							if ResponseCode ~= nil then
+								FailureReason = tostring(ResponseCode)
+								break
+							end
 						end
-						if Flag3 then
-							FailureReason = tostring(Err)
-						end
-					else
-						FailureReason = ParseGamePassTrialRedeemErrorCodeModuleResult
-					end
-					Data.failureReason = FailureReason
-					sendTrialEvent(FailureAction, TrialElement, ItemId, PurchaseContext1, Data)
+						FailureReason = tostring(Err)
+					until true
+					config.failureReason = FailureReason
+					sendTrialEvent(FailureAction, TrialElement, ItemId, PurchaseContext1, config)
 				end
 				if FFlagLuaAppEnableGamePassFreeTrialsModule and not Flag2 then
 					Signal2_20({
@@ -600,8 +614,8 @@ return function()
 	end
 	
 	local function fetchBonusGamePassOwnershipForPromotionId(Key)
-		-- upvalues: FFlagRefetchRobuxWidgetAfterPurchaseModule (upval), T1 (copy), ShopDebugLoggerModule (upval), T2 (copy), BonusPromotionEligibilityModule (upval), Tbl (copy), Signal2_10 (copy), PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (ref), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchOwnedGamePass (copy), Signal9 (copy), writeOwnership (copy), commitBonusPromotionEligibility (copy), reapplyFeaturedPromotion (copy)
-		if FFlagRefetchRobuxWidgetAfterPurchaseModule and T1[Key] then
+		-- upvalues: FFlagRefetchRobuxWidgetAfterPurchaseModule (upval), t1 (copy), ShopDebugLoggerModule (upval), t2 (copy), BonusPromotionEligibilityModule (upval), Tbl (copy), Signal2_10 (copy), PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (ref), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchOwnedGamePass (copy), Signal9 (copy), writeOwnership (copy)
+		if FFlagRefetchRobuxWidgetAfterPurchaseModule and t1[Key] then
 			ShopDebugLoggerModule.logLazy(function(): string
 				-- upvalues: Key (copy)
 				return "fetchBonusGamePassOwnershipForPromotion: skip, poll in flight itemId=" .. Key
@@ -609,32 +623,38 @@ return function()
 			
 			return
 		end
-		if T2[Key] then return end
-		commitBonusPromotionEligibility(Key, BonusPromotionEligibilityModule.Unknown)
-		reapplyFeaturedPromotion()
+		if t2[Key] then return end
+		Tbl[Key] = BonusPromotionEligibilityModule.Unknown
+		Signal2_10(table.clone(Tbl))
+		Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 		local Number: number? = tonumber(Key)
 		
 		if Number == nil then
-			commitBonusPromotionEligibility(Key, BonusPromotionEligibilityModule.Ineligible)
-			reapplyFeaturedPromotion()
+			Tbl[Key] = BonusPromotionEligibilityModule.Ineligible
+			Signal2_10(table.clone(Tbl))
+			Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
+			
+			return
 		else
-			T2[Key] = true
+			t2[Key] = true
 			fetchOwnedGamePass(Number):andThen(function(Result)
-				-- upvalues: Key (copy), BonusPromotionEligibilityModule (upval), Tbl (upval), Signal2_10 (upval), Signal9 (upval), writeOwnership (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), commitBonusPromotionEligibility (upval), reapplyFeaturedPromotion (upval)
-				commitBonusPromotionEligibility(Key, if Result then BonusPromotionEligibilityModule.Ineligible else BonusPromotionEligibilityModule.Eligible)
+				-- upvalues: Key (copy), BonusPromotionEligibilityModule (upval), Tbl (upval), Signal2_10 (upval), Signal9 (upval), writeOwnership (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval)
+				Tbl[Key] = if Result then BonusPromotionEligibilityModule.Ineligible else BonusPromotionEligibilityModule.Eligible
+				Signal2_10(table.clone(Tbl))
 				
 				if Signal9(false)[Key] == nil then
 					writeOwnership(Key, Result)
 				end
-				reapplyFeaturedPromotion()
+				Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 			end):catch(function(Err)
-				-- upvalues: Key (copy), BonusPromotionEligibilityModule (upval), Tbl (upval), Signal2_10 (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), commitBonusPromotionEligibility (upval), reapplyFeaturedPromotion (upval)
+				-- upvalues: Key (copy), BonusPromotionEligibilityModule (upval), Tbl (upval), Signal2_10 (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), WithoutFeaturedPromotionResult (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval)
 				warn("[Shop] fetchBonusGamePassOwnershipForPromotion failed", Key, (tostring(Err)))
-				commitBonusPromotionEligibility(Key, BonusPromotionEligibilityModule.Ineligible)
-				reapplyFeaturedPromotion()
+				Tbl[Key] = BonusPromotionEligibilityModule.Ineligible
+				Signal2_10(table.clone(Tbl))
+				Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 			end):finally(function()
-				-- upvalues: T2 (upval), Key (copy)
-				T2[Key] = nil
+				-- upvalues: t2 (upval), Key (copy)
+				t2[Key] = nil
 			end)
 		end
 	end
@@ -644,20 +664,20 @@ return function()
 		if not FFlagEnableInExperienceShop then return end
 		local FirstBonusRobuxPackage = PromoteBonusRobuxPackageToTopPicksModule.findFirstBonusRobuxPackage(WithoutFeaturedPromotionResult)
 		local BonusGamePassId = if FirstBonusRobuxPackage == nil then nil else PromoteBonusRobuxPackageToTopPicksModule.getBonusGamePassId(FirstBonusRobuxPackage)
-		
-		for _, Value in if BonusGamePassId == nil then {} else { BonusGamePassId } do
-			fetchBonusGamePassOwnershipForPromotionId(Value)
+		local T = if BonusGamePassId == nil then {} else { BonusGamePassId }
+		for _, value in T do
+			fetchBonusGamePassOwnershipForPromotionId(value)
 		end
 	end
 	
-	local function applySections(p2)
-		-- upvalues: WithoutFeaturedPromotionResult (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), reapplyFeaturedPromotion (copy)
+	local _ = function(p2)
+		-- upvalues: WithoutFeaturedPromotionResult (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy)
 		WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(p2)
-		reapplyFeaturedPromotion()
+		Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 		fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
 	end
 	
-	local function commitShopMetadata(p2) --[[ Line: 870 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p2)
 		-- upvalues: Signal2_7 (copy), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy)
 		Signal2_7(p2.notificationFreeTrialTopBarChip == true)
 		
@@ -669,7 +689,7 @@ return function()
 		end
 	end
 	
-	local function publishShopHasItems(p2) --[[ Line: 889 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p2)
 		-- upvalues: FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval)
 		if FFlagHideOfferNotificationsWhenShopEmpty then
 			InExperienceOffersModule.getOffersStore(false).setShopHasItems(HasOfferEligibleCategoryModule(p2.categories))
@@ -699,34 +719,29 @@ return function()
 		local List1 = {}
 		local List2 = {}
 		
-		for _, Value in List do
-			if MakeRequestKeyFunction(Value.id, Value.infoType) == RequestKey then
-				table.insert(List1, Value)
+		for _, value in List do
+			if MakeRequestKeyFunction(value.id, value.infoType) == RequestKey then
+				table.insert(List1, value)
 			else
-				table.insert(List2, Value)
+				table.insert(List2, value)
 			end
 		end
 		local MergeProductInfoIntoSectionsResult = RefreshShopItemsModule.mergeProductInfoIntoSections(p2, { p3 })
-		local MergeBonusItemDetailsIntoSectionsResult = if FFlagEnableInExperienceShop then HydrateRobuxBonusItemsModule.mergeBonusItemDetailsIntoSections(MergeProductInfoIntoSectionsResult, { p3 }) else MergeProductInfoIntoSectionsResult
-		local InsertRecoveredItemsIntoSectionsResult, InsertRecoveredItemsIntoSectionsResult2 = RefreshShopItemsModule.insertRecoveredItemsIntoSections(MergeBonusItemDetailsIntoSectionsResult, { p3 }, List1)
+		local InsertRecoveredItemsIntoSectionsResult, InsertRecoveredItemsIntoSectionsResult2 = RefreshShopItemsModule.insertRecoveredItemsIntoSections(if FFlagEnableInExperienceShop then HydrateRobuxBonusItemsModule.mergeBonusItemDetailsIntoSections(MergeProductInfoIntoSectionsResult, { p3 }) else MergeProductInfoIntoSectionsResult, { p3 }, List1)
 		
-		for _, Value in InsertRecoveredItemsIntoSectionsResult2 do
-			table.insert(List2, Value)
+		for _, value1 in InsertRecoveredItemsIntoSectionsResult2 do
+			table.insert(List2, value1)
 		end
 		return InsertRecoveredItemsIntoSectionsResult, List2
 	end
 	
 	local function routeStreamMultiGetProductInfo(p4, OnResult)
 		-- upvalues: FFlagShopUseMockDataModule (upval), FFlagShopUseMockMultiGetProductInfoModule (upval), MockMultiGetProductInfoModule (upval), StreamMultiGetProductInfoModule (upval)
-		if FFlagShopUseMockDataModule and FFlagShopUseMockMultiGetProductInfoModule then
-			return MockMultiGetProductInfoModule.streamMultiGetProductInfo(p4, { onResult = OnResult }, 0)
-		else
-			return StreamMultiGetProductInfoModule(p4, { onResult = OnResult })
-		end
+		return if FFlagShopUseMockDataModule and FFlagShopUseMockMultiGetProductInfoModule then MockMultiGetProductInfoModule.streamMultiGetProductInfo(p4, { onResult = OnResult }, 0) else StreamMultiGetProductInfoModule(p4, { onResult = OnResult })
 	end
 	
 	local function streamProductInfoIntoSections(WithoutFeaturedPromotionResult1, RequestsFromSections, FailedItems1, Callback: (any) -> ())
-		-- upvalues: Flag7 (ref), Count1 (ref), WithoutFeaturedPromotionResult (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), routeStreamMultiGetProductInfo (copy), applyStreamingProductInfoResult (copy), FailedItems (ref), LogCounterModule (upval), ProductInfoFailedItemsCounterModule (upval), reapplyFeaturedPromotion (copy)
+		-- upvalues: Flag7 (ref), Count1 (ref), WithoutFeaturedPromotionResult (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), routeStreamMultiGetProductInfo (copy), applyStreamingProductInfoResult (copy), FailedItems (ref), LogCounterModule (upval), ProductInfoFailedItemsCounterModule (upval)
 		if #RequestsFromSections ~= 0 then
 			Flag7 = true
 			local WithoutFeaturedPromotionResult2 = WithoutFeaturedPromotionResult1
@@ -735,25 +750,27 @@ return function()
 			local Flag = false
 			local Count = Count1
 			
-			local function flushPendingSections() --[[ Line: 974 | Recovered 2 calls inlined by the compiler ]]
-				-- upvalues: Flag (ref), v4 (ref), Count (copy), Count1 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), reapplyFeaturedPromotion (upval)
+			local function flushPendingSections()
+				-- upvalues: Flag (ref), v4 (ref), Count (copy), Count1 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval)
 				Flag = false
 				
 				if v4 ~= nil and Count == Count1 then
 					WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(v4)
-					reapplyFeaturedPromotion()
+					Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 					fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
 				end
 				v4 = nil
 			end
 			
-			local function scheduleFlush(p4)
+			local function _(p4)
 				-- upvalues: v4 (ref), Flag (ref), flushPendingSections (copy)
 				v4 = p4
 				
 				if not Flag then
 					Flag = true
 					task.delay(0.05, flushPendingSections)
+					
+					return
 				end
 			end
 			
@@ -765,13 +782,23 @@ return function()
 				if not Flag then
 					Flag = true
 					task.delay(0.05, flushPendingSections)
+					
+					return
 				end
 			end):andThen(function(_)
-				-- upvalues: Flag (ref), v4 (ref), Count (copy), Count1 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), Flag7 (upval), Callback (copy), FailedItems (upval), WithoutFeaturedPromotionResult2 (ref), FailedItems2 (ref), LogCounterModule (upval), ProductInfoFailedItemsCounterModule (upval), flushPendingSections (copy), reapplyFeaturedPromotion (upval)
-				flushPendingSections()
+				-- upvalues: Flag (ref), v4 (ref), Count (copy), Count1 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), Flag7 (upval), Callback (copy), FailedItems (upval), WithoutFeaturedPromotionResult2 (ref), FailedItems2 (ref), LogCounterModule (upval), ProductInfoFailedItemsCounterModule (upval)
+				Flag = false
+				
+				if v4 ~= nil and Count == Count1 then
+					WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(v4)
+					Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
+					fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
+				end
+				v4 = nil
+				
 				if Count == Count1 then
 					WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(WithoutFeaturedPromotionResult2)
-					reapplyFeaturedPromotion()
+					Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 					fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
 					FailedItems = FailedItems2
 					
@@ -783,6 +810,7 @@ return function()
 					if Callback then
 						Callback(FailedItems2)
 					end
+					return
 				else
 					Flag7 = false
 					
@@ -791,21 +819,30 @@ return function()
 					end
 				end
 			end):catch(function(Err)
-				-- upvalues: Flag (ref), v4 (ref), Count (copy), Count1 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), Flag7 (upval), Callback (copy), FailedItems2 (ref), flushPendingSections (copy)
+				-- upvalues: Flag (ref), v4 (ref), Count (copy), Count1 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), Flag7 (upval), Callback (copy), FailedItems2 (ref)
 				warn("[Shop] streamProductInfoIntoSections failed", (tostring(Err)))
-				flushPendingSections()
+				Flag = false
+				
+				if v4 ~= nil and Count == Count1 then
+					WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(v4)
+					Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
+					fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
+				end
+				v4 = nil
 				Flag7 = false
 				
 				if Callback then
 					Callback(FailedItems2)
 				end
 			end)
+			
+			return
 		elseif Callback then
 			Callback(FailedItems1)
 		end
 	end
 	
-	local function finishWidgetFetch(Count1)
+	local _ = function(Count1)
 		-- upvalues: Flag5 (ref), Count (ref), Inverted (ref)
 		Flag5 = Count1 == Count
 		Inverted = not Flag5
@@ -816,23 +853,23 @@ return function()
 		if FailedItems == nil or #FailedItems == 0 then
 			return false
 		end
-		local T = {}
+		local t = {}
 		
-		for _, Value in WithoutFeaturedPromotionResult do
-			for _, Item in Value.items do
-				T[`{Item.itemType}:{Item.id}`] = true
+		for _, value in WithoutFeaturedPromotionResult do
+			for _, item in value.items do
+				t[`{item.itemType}:{item.id}`] = true
 			end
 		end
-		for _, FailedItem in FailedItems do
-			if T[`{FailedItem.itemType}:{FailedItem.id}`] then
+		for _, failedItem in FailedItems do
+			if t[`{failedItem.itemType}:{failedItem.id}`] then
 				return true
 			end
 		end
 		return false
 	end
 	
-	local function runShopFetch(Callback2, Callback1, Str)
-		-- upvalues: Flag5 (ref), Flag4 (ref), Inverted (ref), Count (ref), Signal2_2 (copy), Signal2_3 (copy), FFlagShopUseMockDataModule (upval), ErrorsModule (upval), isFailedItemOnScreen (copy), Count1 (ref), Signal2 (copy), WithoutFeaturedPromotionResult (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), Signal2_7 (copy), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy), FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval), FailedItems (ref), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (ref), Flag (ref), Signal2_9 (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (copy), Callback (ref), FFlagEnableOffersPrefetch (upval), List (upval), commitShopMetadata (copy), publishShopHasItems (copy), reapplyFeaturedPromotion (copy)
+	local function runShopFetch(Callback2, Callback1, p4)
+		-- upvalues: Flag5 (ref), Flag4 (ref), Inverted (ref), Count (ref), Signal2_2 (copy), Signal2_3 (copy), FFlagShopUseMockDataModule (upval), ErrorsModule (upval), isFailedItemOnScreen (copy), Count1 (ref), Signal2 (copy), WithoutFeaturedPromotionResult (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), Signal2_7 (copy), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy), FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval), FailedItems (ref), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (ref), Flag (ref), Signal2_9 (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (copy), Callback (ref), FFlagEnableOffersPrefetch (upval), list (upval)
 		if Flag5 or Flag4 then return end
 		Flag4 = true
 		local Inverted1 = Inverted
@@ -843,9 +880,9 @@ return function()
 			Signal2_3(nil)
 		end;
 		(if FFlagShopUseMockDataModule then Callback1() else Callback2()):andThen(function(Result)
-			-- upvalues: ErrorsModule (upval), Str (copy), Inverted1 (copy), isFailedItemOnScreen (upval), Flag4 (upval), Count1 (upval), Signal2 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), Signal2_7 (upval), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (upval), Signal2_5 (upval), Signal2_6 (upval), FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval), FailedItems (upval), Signal2_2 (upval), Count2 (copy), Flag5 (upval), Count (upval), Inverted (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (upval), Flag (upval), Signal2_9 (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (upval), Callback (upval), FFlagEnableOffersPrefetch (upval), List (upval), commitShopMetadata (upval), publishShopHasItems (upval), reapplyFeaturedPromotion (upval)
+			-- upvalues: ErrorsModule (upval), p4 (copy), Inverted1 (copy), isFailedItemOnScreen (upval), Flag4 (upval), Count1 (upval), Signal2 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), Signal2_7 (upval), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (upval), Signal2_5 (upval), Signal2_6 (upval), FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval), FailedItems (upval), Signal2_2 (upval), Count2 (copy), Flag5 (upval), Count (upval), Inverted (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (upval), Flag (upval), Signal2_9 (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (upval), Callback (upval), FFlagEnableOffersPrefetch (upval), list (upval)
 			if type(Result) ~= "table" or (type(Result.categories) ~= "table" or type(Result.sections) ~= "table") then
-				return ErrorsModule.rejectSchema(string.format("createInExperienceShopStore: %s payload missing categories/sections", Str), Result)
+				return ErrorsModule.rejectSchema(string.format("createInExperienceShopStore: %s payload missing categories/sections", p4), Result)
 			end
 			if Inverted1 and isFailedItemOnScreen(Result.failedItems) then
 				warn("[Shop] stale widget refetch missing on-screen items", #Result.failedItems)
@@ -856,10 +893,19 @@ return function()
 			Count1 += 1
 			Signal2(Result.categories)
 			WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(Result.sections)
-			reapplyFeaturedPromotion()
+			Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 			fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
-			commitShopMetadata(Result)
-			publishShopHasItems(Result)
+			Signal2_7(Result.notificationFreeTrialTopBarChip == true)
+			
+			if FFlagEnableExperienceShopGlobalIconModule then
+				local Metadata = Result.metadata
+				Signal2_4(Metadata)
+				Signal2_5((if Metadata == nil then nil else Metadata.inExperienceGlobalIconEnabled) == "true")
+				Signal2_6(Metadata ~= nil and Metadata.newOffers == true)
+			end
+			if FFlagHideOfferNotificationsWhenShopEmpty then
+				InExperienceOffersModule.getOffersStore(false).setShopHasItems(HasOfferEligibleCategoryModule(Result.categories))
+			end
 			FailedItems = Result.failedItems or {}
 			Signal2_2(false)
 			Flag4 = false
@@ -888,13 +934,15 @@ return function()
 				Callback()
 			end
 			if not FFlagEnableOffersPrefetch then
-				InExperienceOffersModule.getOffersStore(false).fetchOffers(List)
+				InExperienceOffersModule.getOffersStore(false).fetchOffers(list)
 			end
 		end):catch(function(Err)
 			-- upvalues: Inverted1 (copy), Flag4 (upval), Signal2_3 (upval), Signal2 (upval), Signal2_1 (upval), FailedItems (upval), Signal2_2 (upval)
 			if Inverted1 then
 				warn("[Shop] stale widget refetch failed", (tostring(Err)))
 				Flag4 = false
+				
+				return
 			else
 				Signal2_3(Err)
 				Signal2({})
@@ -906,24 +954,33 @@ return function()
 		end)
 	end
 	
-	local function runPartialDisplayShopFetch(Callback2, Callback1, Str)
-		-- upvalues: Flag5 (ref), Flag4 (ref), Count (ref), Signal2_2 (copy), Signal2_3 (copy), FFlagShopUseMockDataModule (upval), ErrorsModule (upval), Signal2 (copy), WithoutFeaturedPromotionResult (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), Signal2_7 (copy), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy), FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval), FailedItems (ref), Inverted (ref), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (ref), Flag (ref), Signal2_9 (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (copy), Callback (ref), FFlagEnableOffersPrefetch (upval), List (upval), buildProductInfoRequestsForHydration (copy), streamProductInfoIntoSections (copy), commitShopMetadata (copy), publishShopHasItems (copy), reapplyFeaturedPromotion (copy)
+	local function runPartialDisplayShopFetch(Callback2, Callback1, p4)
+		-- upvalues: Flag5 (ref), Flag4 (ref), Count (ref), Signal2_2 (copy), Signal2_3 (copy), FFlagShopUseMockDataModule (upval), ErrorsModule (upval), Signal2 (copy), WithoutFeaturedPromotionResult (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), Signal2_7 (copy), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (copy), Signal2_5 (copy), Signal2_6 (copy), FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval), FailedItems (ref), Inverted (ref), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (ref), Flag (ref), Signal2_9 (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (copy), Callback (ref), FFlagEnableOffersPrefetch (upval), list (upval), buildProductInfoRequestsForHydration (copy), streamProductInfoIntoSections (copy)
 		if not Flag5 and not Flag4 then
 			Flag4 = true
 			local Count1 = Count
 			Signal2_2(true)
 			Signal2_3(nil);
 			(if FFlagShopUseMockDataModule then Callback1() else Callback2()):andThen(function(Result)
-				-- upvalues: ErrorsModule (upval), Str (copy), Signal2 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), Signal2_7 (upval), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (upval), Signal2_5 (upval), Signal2_6 (upval), FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval), FailedItems (upval), Signal2_2 (upval), Flag4 (upval), Count1 (copy), Flag5 (upval), Count (upval), Inverted (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (upval), Flag (upval), Signal2_9 (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (upval), Callback (upval), FFlagEnableOffersPrefetch (upval), List (upval), buildProductInfoRequestsForHydration (upval), streamProductInfoIntoSections (upval), commitShopMetadata (upval), publishShopHasItems (upval), reapplyFeaturedPromotion (upval)
+				-- upvalues: ErrorsModule (upval), p4 (copy), Signal2 (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), Signal2_7 (upval), FFlagEnableExperienceShopGlobalIconModule (upval), Signal2_4 (upval), Signal2_5 (upval), Signal2_6 (upval), FFlagHideOfferNotificationsWhenShopEmpty (upval), InExperienceOffersModule (upval), HasOfferEligibleCategoryModule (upval), FailedItems (upval), Signal2_2 (upval), Flag4 (upval), Count1 (copy), Flag5 (upval), Count (upval), Inverted (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), FFlagShopUseMockGamePassTrialAvailabilitiesModule (upval), Flag1 (upval), Flag (upval), Signal2_9 (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), Signal2_13 (upval), Callback (upval), FFlagEnableOffersPrefetch (upval), list (upval), buildProductInfoRequestsForHydration (upval), streamProductInfoIntoSections (upval)
 				if type(Result) ~= "table" or (type(Result.categories) ~= "table" or type(Result.sections) ~= "table") then
-					return ErrorsModule.rejectSchema(string.format("createInExperienceShopStore: %s payload missing categories/sections", Str), Result)
+					return ErrorsModule.rejectSchema(string.format("createInExperienceShopStore: %s payload missing categories/sections", p4), Result)
 				end
 				Signal2(Result.categories)
 				WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(Result.sections)
-				reapplyFeaturedPromotion()
+				Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 				fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
-				commitShopMetadata(Result)
-				publishShopHasItems(Result)
+				Signal2_7(Result.notificationFreeTrialTopBarChip == true)
+				
+				if FFlagEnableExperienceShopGlobalIconModule then
+					local Metadata = Result.metadata
+					Signal2_4(Metadata)
+					Signal2_5((if Metadata == nil then nil else Metadata.inExperienceGlobalIconEnabled) == "true")
+					Signal2_6(Metadata ~= nil and Metadata.newOffers == true)
+				end
+				if FFlagHideOfferNotificationsWhenShopEmpty then
+					InExperienceOffersModule.getOffersStore(false).setShopHasItems(HasOfferEligibleCategoryModule(Result.categories))
+				end
 				FailedItems = Result.failedItems or {}
 				Signal2_2(false)
 				Flag4 = false
@@ -952,7 +1009,7 @@ return function()
 					Callback()
 				end
 				if not FFlagEnableOffersPrefetch then
-					InExperienceOffersModule.getOffersStore(false).fetchOffers(List)
+					InExperienceOffersModule.getOffersStore(false).fetchOffers(list)
 				end
 				local WithoutFeaturedPromotionResult1 = WithoutFeaturedPromotionResult
 				streamProductInfoIntoSections(WithoutFeaturedPromotionResult1, buildProductInfoRequestsForHydration(WithoutFeaturedPromotionResult1, FailedItems), FailedItems, nil)
@@ -965,14 +1022,18 @@ return function()
 				Signal2_2(false)
 				Flag4 = false
 			end)
+			
+			return
 		end
 	end
 	
-	local function fetchAllShopData() --[[ Line: 1174 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: Inverted (ref), FFlagEnablePartialDisplayInExperienceShopModule (upval), runPartialDisplayShopFetch (copy), FetchShopWidgetsOnlyModule (upval), MockFetchAllShopDataModule (upval), runShopFetch (copy), FetchAllShopDataModule (upval), isPartialDisplayEnabled (upval)
+	local function fetchAllShopData()
+		-- upvalues: Inverted (ref), FFlagEnablePartialDisplayInExperienceShopModule (upval), runPartialDisplayShopFetch (copy), FetchShopWidgetsOnlyModule (upval), MockFetchAllShopDataModule (upval), runShopFetch (copy), FetchAllShopDataModule (upval)
 		if Inverted then return end
-		if isPartialDisplayEnabled() then
+		if if typeof(FFlagEnablePartialDisplayInExperienceShopModule) == "function" then FFlagEnablePartialDisplayInExperienceShopModule() else FFlagEnablePartialDisplayInExperienceShopModule then
 			runPartialDisplayShopFetch(FetchShopWidgetsOnlyModule, MockFetchAllShopDataModule.fetchShopWidgetsOnly, "fetchAllShopData")
+			
+			return
 		else
 			runShopFetch(FetchAllShopDataModule, MockFetchAllShopDataModule.fetchAllShopData, "fetchAllShopData")
 		end
@@ -982,11 +1043,13 @@ return function()
 		-- upvalues: Inverted (ref), runShopFetch (copy), FetchShopWidgetsOnlyModule (upval), MockFetchAllShopDataModule (upval)
 		if not Inverted then
 			runShopFetch(FetchShopWidgetsOnlyModule, MockFetchAllShopDataModule.fetchShopWidgetsOnly, "prefetchWidgetsOnly")
+			
+			return
 		end
 	end
 	
 	local function refreshShopItemInfo()
-		-- upvalues: Flag5 (ref), Flag6 (ref), Flag7 (ref), InExperienceShop (upval), WithoutFeaturedPromotionResult (ref), Signal1 (copy), FFlagEnableInExperienceShop (upval), FailedItems (ref), FFlagEnablePartialDisplayInExperienceShopModule (upval), streamProductInfoIntoSections (copy), FFlagShopUseMockDataModule (upval), FFlagShopUseMockMultiGetProductInfoModule (upval), MockMultiGetProductInfoModule (upval), MultiGetProductInfoModule (upval), Count1 (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), reapplyFeaturedPromotion (copy), isPartialDisplayEnabled (upval)
+		-- upvalues: Flag5 (ref), Flag6 (ref), Flag7 (ref), InExperienceShop (upval), WithoutFeaturedPromotionResult (ref), Signal1 (copy), FFlagEnableInExperienceShop (upval), FailedItems (ref), FFlagEnablePartialDisplayInExperienceShopModule (upval), streamProductInfoIntoSections (copy), FFlagShopUseMockDataModule (upval), FFlagShopUseMockMultiGetProductInfoModule (upval), MockMultiGetProductInfoModule (upval), MultiGetProductInfoModule (upval), Count1 (ref), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy)
 		if not Flag5 or Flag6 or Flag7 then return end
 		local RefreshShopItemsModule = require(InExperienceShop.Api.refreshShopItems)
 		local HydrateRobuxBonusItemsModule = require(InExperienceShop.Api.hydrateRobuxBonusItems)
@@ -1002,25 +1065,28 @@ return function()
 		if #RequestsFromSections == 0 then return end
 		Flag6 = true
 		
-		if isPartialDisplayEnabled() then
+		if if typeof(FFlagEnablePartialDisplayInExperienceShopModule) == "function" then FFlagEnablePartialDisplayInExperienceShopModule() else FFlagEnablePartialDisplayInExperienceShopModule then
 			streamProductInfoIntoSections(WithoutFeaturedPromotionResult1, RequestsFromSections, FailedItems1, function()
 				-- upvalues: Flag6 (upval)
 				Flag6 = false
 			end)
+			
+			return
 		else
 			local MultiGetProductInfoResult = if FFlagShopUseMockDataModule and FFlagShopUseMockMultiGetProductInfoModule then MockMultiGetProductInfoModule.multiGetProductInfo(RequestsFromSections, 0) else MultiGetProductInfoModule(RequestsFromSections)
 			local Count = Count1
 			MultiGetProductInfoResult:andThen(function(Result)
-				-- upvalues: Count (copy), Count1 (upval), Flag6 (upval), RefreshShopItemsModule (copy), WithoutFeaturedPromotionResult1 (copy), FFlagEnableInExperienceShop (upval), HydrateRobuxBonusItemsModule (copy), FailedItems1 (copy), FailedItems (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), reapplyFeaturedPromotion (upval)
+				-- upvalues: Count (copy), Count1 (upval), Flag6 (upval), RefreshShopItemsModule (copy), WithoutFeaturedPromotionResult1 (copy), FFlagEnableInExperienceShop (upval), HydrateRobuxBonusItemsModule (copy), FailedItems1 (copy), FailedItems (upval), WithoutFeaturedPromotionResult (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval)
 				if Count == Count1 then
 					local MergeProductInfoIntoSectionsResult = RefreshShopItemsModule.mergeProductInfoIntoSections(WithoutFeaturedPromotionResult1, Result)
-					local MergeBonusItemDetailsIntoSectionsResult = if FFlagEnableInExperienceShop then HydrateRobuxBonusItemsModule.mergeBonusItemDetailsIntoSections(MergeProductInfoIntoSectionsResult, Result) else MergeProductInfoIntoSectionsResult
-					local InsertRecoveredItemsIntoSectionsResult, InsertRecoveredItemsIntoSectionsResult2 = RefreshShopItemsModule.insertRecoveredItemsIntoSections(MergeBonusItemDetailsIntoSectionsResult, Result, FailedItems1)
+					local InsertRecoveredItemsIntoSectionsResult, InsertRecoveredItemsIntoSectionsResult2 = RefreshShopItemsModule.insertRecoveredItemsIntoSections(if FFlagEnableInExperienceShop then HydrateRobuxBonusItemsModule.mergeBonusItemDetailsIntoSections(MergeProductInfoIntoSectionsResult, Result) else MergeProductInfoIntoSectionsResult, Result, FailedItems1)
 					FailedItems = InsertRecoveredItemsIntoSectionsResult2
 					WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(InsertRecoveredItemsIntoSectionsResult)
-					reapplyFeaturedPromotion()
+					Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 					fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
 					Flag6 = false
+					
+					return
 				else
 					Flag6 = false
 				end
@@ -1033,19 +1099,19 @@ return function()
 	end
 	
 	local function onShopOpened()
-		-- upvalues: FFlagOfferNineDotActivityIndicator (upval), FFlagOfferNotifyOnGlobalIcon (upval), InExperienceOffersModule (upval), FFlagEnableShopExposureLoggingModule (upval), Parent (upval), FStringExperienceShopLayer1Module (upval), FStringExperienceShopLayer2Module (upval), FFlagEnableShopFlagLinkedExposureLoggingModule (upval), FStringExperienceShopFlagLinkedLayerModule (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), Flag1 (ref), Flag5 (ref), Flag (ref), Callback (ref), Flag2 (ref), Inverted (ref), runShopFetch (copy), FetchAllShopDataModule (upval), MockFetchAllShopDataModule (upval), FFlagEnablePartialDisplayInExperienceShopModule (upval), runPartialDisplayShopFetch (copy), FetchShopWidgetsOnlyModule (upval), refreshShopItemInfo (copy), fetchAllShopData (copy)
+		-- upvalues: FFlagOfferNineDotActivityIndicator (upval), FFlagOfferNotifyOnGlobalIcon (upval), InExperienceOffersModule (upval), FFlagEnableShopExposureLoggingModule (upval), Parent (upval), FStringExperienceShopLayer1Module (upval), FStringExperienceShopLayer2Module (upval), FFlagEnableShopFlagLinkedExposureLoggingModule (upval), FStringExperienceShopFlagLinkedLayerModule (upval), FFlagLuaAppEnableGamePassFreeTrialsModule (upval), Flag1 (ref), Flag5 (ref), Flag (ref), Callback (ref), Flag2 (ref), Inverted (ref), runShopFetch (copy), FetchAllShopDataModule (upval), MockFetchAllShopDataModule (upval), FFlagEnablePartialDisplayInExperienceShopModule (upval), runPartialDisplayShopFetch (copy), FetchShopWidgetsOnlyModule (upval), refreshShopItemInfo (copy)
 		if FFlagOfferNineDotActivityIndicator or FFlagOfferNotifyOnGlobalIcon then
 			InExperienceOffersModule.getOffersStore(false).markInExperienceShopOpened()
 		end
 		if FFlagEnableShopExposureLoggingModule then
 			local IXPServiceWrapper = require(Parent.IxpServiceWrapper).IXPServiceWrapper
 			
-			for _, Value in {
+			for _, value in {
 				FStringExperienceShopLayer1Module,
 				FStringExperienceShopLayer2Module
 			} do
-				if Value ~= "" then
-					IXPServiceWrapper:LogUserLayerExposure(Value)
+				if value ~= "" then
+					IXPServiceWrapper:LogUserLayerExposure(value)
 				end
 			end
 		end
@@ -1061,14 +1127,18 @@ return function()
 		end
 		if Inverted then
 			runShopFetch(FetchAllShopDataModule, MockFetchAllShopDataModule.fetchAllShopData, "fetchAllShopData")
-		else
-			fetchAllShopData()
+		elseif not Inverted then
+			if if typeof(FFlagEnablePartialDisplayInExperienceShopModule) == "function" then FFlagEnablePartialDisplayInExperienceShopModule() else FFlagEnablePartialDisplayInExperienceShopModule then
+				runPartialDisplayShopFetch(FetchShopWidgetsOnlyModule, MockFetchAllShopDataModule.fetchShopWidgetsOnly, "fetchAllShopData")
+			else
+				runShopFetch(FetchAllShopDataModule, MockFetchAllShopDataModule.fetchAllShopData, "fetchAllShopData")
+			end
 		end
 		refreshShopItemInfo()
 	end
 	
 	local function refreshRobuxWidgetsAfterPurchase()
-		-- upvalues: FFlagRefetchRobuxWidgetAfterPurchaseModule (upval), PromiseModule (upval), Flag5 (ref), Inverted (ref), Flag3 (ref), ShopDebugLoggerModule (upval), FFlagShopUseMockDataModule (upval), MockFetchAllShopDataModule (upval), FetchRobuxWidgetsAfterPurchaseModule (upval), MergeRobuxShopDataModule (upval), Signal (copy), WithoutFeaturedPromotionResult (ref), Signal2 (copy), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy), reapplyFeaturedPromotion (copy)
+		-- upvalues: FFlagRefetchRobuxWidgetAfterPurchaseModule (upval), PromiseModule (upval), Flag5 (ref), Inverted (ref), Flag3 (ref), ShopDebugLoggerModule (upval), FFlagShopUseMockDataModule (upval), MockFetchAllShopDataModule (upval), FetchRobuxWidgetsAfterPurchaseModule (upval), MergeRobuxShopDataModule (upval), Signal (copy), WithoutFeaturedPromotionResult (ref), Signal2 (copy), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (copy), Signal2_1 (copy), sortRobuxPackagesInSections (copy), fetchBonusGamePassOwnershipForPromotion (copy)
 		if not FFlagRefetchRobuxWidgetAfterPurchaseModule then
 			return PromiseModule.resolve()
 		elseif not Flag5 and not Inverted then
@@ -1080,13 +1150,15 @@ return function()
 			ShopDebugLoggerModule.log("refreshRobuxWidgetsAfterPurchase: start")
 			
 			return (if FFlagShopUseMockDataModule then MockFetchAllShopDataModule.fetchRobuxWidgetsAfterPurchase(0) else FetchRobuxWidgetsAfterPurchaseModule.fetchRobuxWidgetsAfterPurchase()):andThen(function(Result)
-				-- upvalues: ShopDebugLoggerModule (upval), MergeRobuxShopDataModule (upval), Signal (upval), WithoutFeaturedPromotionResult (upval), Signal2 (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval), reapplyFeaturedPromotion (upval)
+				-- upvalues: ShopDebugLoggerModule (upval), MergeRobuxShopDataModule (upval), Signal (upval), WithoutFeaturedPromotionResult (upval), Signal2 (upval), PromoteBonusRobuxPackageToTopPicksModule (upval), Tbl (upval), Signal2_1 (upval), sortRobuxPackagesInSections (upval), fetchBonusGamePassOwnershipForPromotion (upval)
 				if type(Result) == "table" and (type(Result.categories) == "table" and type(Result.sections) == "table") then
 					local MergeRobuxShopDataModuleResult, MergeRobuxShopDataModuleResult2 = MergeRobuxShopDataModule(Signal(false), WithoutFeaturedPromotionResult, Result)
 					Signal2(MergeRobuxShopDataModuleResult)
 					WithoutFeaturedPromotionResult = PromoteBonusRobuxPackageToTopPicksModule.withoutFeaturedPromotion(MergeRobuxShopDataModuleResult2)
-					reapplyFeaturedPromotion()
+					Signal2_1((sortRobuxPackagesInSections((PromoteBonusRobuxPackageToTopPicksModule.promoteBonusRobuxPackageToTopPicks(WithoutFeaturedPromotionResult, Tbl)))))
 					fetchBonusGamePassOwnershipForPromotion(WithoutFeaturedPromotionResult)
+					
+					return
 				else
 					ShopDebugLoggerModule.log("refreshRobuxWidgetsAfterPurchase: skip, invalid payload")
 				end
@@ -1103,7 +1175,7 @@ return function()
 		end
 	end
 	
-	local function markWidgetDataStale() --[[ Line: 1360 | Recovered 1 call inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Count (ref), Flag5 (ref), Inverted (ref)
 		Count += 1
 		
@@ -1113,38 +1185,32 @@ return function()
 		end
 	end
 	
-	local function pollOwnershipUntilTrue(Callback, Number, p4, ScaledPollBackoffMultiplier)
+	local function pollOwnershipUntilTrue(Callback, Number, p4, ScaledPOLLBACKOFFMULTIPLIER)
 		-- upvalues: PromiseModule (upval), pollOwnershipUntilTrue (copy), ConstantsModule (upval)
 		return Callback(Number):andThen(function(Result)
-			-- upvalues: p4 (copy), PromiseModule (upval), ScaledPollBackoffMultiplier (copy), pollOwnershipUntilTrue (upval), Callback (copy), Number (copy), ConstantsModule (upval)
-			if Result then
-				return true
-			elseif p4 <= 1 then
-				return false
-			else
-				return PromiseModule.delay(ScaledPollBackoffMultiplier):andThen(function()
-					-- upvalues: pollOwnershipUntilTrue (upval), Callback (upval), Number (upval), p4 (upval), ScaledPollBackoffMultiplier (upval), ConstantsModule (upval)
-					return pollOwnershipUntilTrue(Callback, Number, p4 - 1, ScaledPollBackoffMultiplier * ConstantsModule.POLL_BACKOFF_MULTIPLIER)
-				end)
-			end
+			-- upvalues: p4 (copy), PromiseModule (upval), ScaledPOLLBACKOFFMULTIPLIER (copy), pollOwnershipUntilTrue (upval), Callback (copy), Number (copy), ConstantsModule (upval)
+			return if Result then true else p4 > 1 and PromiseModule.delay(ScaledPOLLBACKOFFMULTIPLIER):andThen(function()
+				-- upvalues: pollOwnershipUntilTrue (upval), Callback (upval), Number (upval), p4 (upval), ScaledPOLLBACKOFFMULTIPLIER (upval), ConstantsModule (upval)
+				return pollOwnershipUntilTrue(Callback, Number, p4 - 1, ScaledPOLLBACKOFFMULTIPLIER * ConstantsModule.POLL_BACKOFF_MULTIPLIER)
+			end)
 		end):catch(function(Err)
-			-- upvalues: p4 (copy), Number (copy), PromiseModule (upval), ScaledPollBackoffMultiplier (copy), pollOwnershipUntilTrue (upval), Callback (copy), ConstantsModule (upval)
+			-- upvalues: p4 (copy), Number (copy), PromiseModule (upval), ScaledPOLLBACKOFFMULTIPLIER (copy), pollOwnershipUntilTrue (upval), Callback (copy), ConstantsModule (upval)
 			if p4 <= 1 then
 				warn("[Shop] pollOwnershipUntilTrue exhausted with engine error", Number, (tostring(Err)))
 				
 				return nil
 			else
-				return PromiseModule.delay(ScaledPollBackoffMultiplier):andThen(function()
-					-- upvalues: pollOwnershipUntilTrue (upval), Callback (upval), Number (upval), p4 (upval), ScaledPollBackoffMultiplier (upval), ConstantsModule (upval)
-					return pollOwnershipUntilTrue(Callback, Number, p4 - 1, ScaledPollBackoffMultiplier * ConstantsModule.POLL_BACKOFF_MULTIPLIER)
+				return PromiseModule.delay(ScaledPOLLBACKOFFMULTIPLIER):andThen(function()
+					-- upvalues: pollOwnershipUntilTrue (upval), Callback (upval), Number (upval), p4 (upval), ScaledPOLLBACKOFFMULTIPLIER (upval), ConstantsModule (upval)
+					return pollOwnershipUntilTrue(Callback, Number, p4 - 1, ScaledPOLLBACKOFFMULTIPLIER * ConstantsModule.POLL_BACKOFF_MULTIPLIER)
 				end)
 			end
 		end)
 	end
 	
 	local function pollGamePassOwnershipAfterPurchase(Key, FIntShopOwnershipFetchMaxAttemptsModule, FetchOwnedGamePass, Enabled, Callback1)
-		-- upvalues: T1 (copy), ShopDebugLoggerModule (upval), pollOwnershipUntilTrue (copy), ConstantsModule (upval), writeOwnership (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Signal2_9 (copy), reconcileTrials (copy), Signal10 (copy), Flag1 (ref), Callback (ref), FFlagRefetchShopWidgetsAfterPassPurchaseModule (upval), Count (ref), Flag5 (ref), Inverted (ref), Players (upval), MarketplaceService (upval), PromiseModule (upval), markWidgetDataStale (copy)
-		if T1[Key] then
+		-- upvalues: t1 (copy), ShopDebugLoggerModule (upval), pollOwnershipUntilTrue (copy), ConstantsModule (upval), writeOwnership (copy), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Signal2_9 (copy), reconcileTrials (copy), Signal10 (copy), Flag1 (ref), Callback (ref), FFlagRefetchShopWidgetsAfterPassPurchaseModule (upval), Count (ref), Flag5 (ref), Inverted (ref), Players (upval), MarketplaceService (upval), PromiseModule (upval)
+		if t1[Key] then
 			ShopDebugLoggerModule.logLazy(function(): string
 				-- upvalues: Key (copy)
 				return "pollGamePassOwnership: already in flight itemId=" .. Key
@@ -1159,16 +1225,18 @@ return function()
 				-- upvalues: Key (copy)
 				return "pollGamePassOwnership: skip invalid itemId=" .. Key
 			end)
+			
+			return
 		else
-			T1[Key] = true
+			t1[Key] = true
 			ShopDebugLoggerModule.logLazy(function(): string
 				-- upvalues: Key (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), Enabled (copy)
 				return "pollGamePassOwnership: start itemId=" .. Key .. " maxAttempts=" .. tostring(FIntShopOwnershipFetchMaxAttemptsModule) .. " signalOnSuccess=" .. tostring(Enabled == true)
 			end)
 			PromiseModule.delay(ConstantsModule.POLL_INITIAL_DELAY_SECONDS):andThen(function()
-				-- upvalues: pollOwnershipUntilTrue (upval), FetchOwnedGamePass (copy), Number (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), ConstantsModule (upval), ShopDebugLoggerModule (upval), Key (copy), writeOwnership (upval), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Signal2_9 (upval), reconcileTrials (upval), Signal10 (upval), Flag1 (upval), Callback (upval), FFlagRefetchShopWidgetsAfterPassPurchaseModule (upval), Count (upval), Flag5 (upval), Inverted (upval), Callback1 (copy), Enabled (copy), Players (upval), MarketplaceService (upval), T1 (upval), markWidgetDataStale (upval)
+				-- upvalues: pollOwnershipUntilTrue (upval), FetchOwnedGamePass (copy), Number (copy), FIntShopOwnershipFetchMaxAttemptsModule (copy), ConstantsModule (upval), ShopDebugLoggerModule (upval), Key (copy), writeOwnership (upval), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Signal2_9 (upval), reconcileTrials (upval), Signal10 (upval), Flag1 (upval), Callback (upval), FFlagRefetchShopWidgetsAfterPassPurchaseModule (upval), Count (upval), Flag5 (upval), Inverted (upval), Callback1 (copy), Enabled (copy), Players (upval), MarketplaceService (upval), t1 (upval)
 				pollOwnershipUntilTrue(FetchOwnedGamePass, Number, FIntShopOwnershipFetchMaxAttemptsModule, ConstantsModule.POLL_INITIAL_DELAY_SECONDS):andThen(function(Enabled1)
-					-- upvalues: ShopDebugLoggerModule (upval), Key (upval), writeOwnership (upval), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Signal2_9 (upval), reconcileTrials (upval), Signal10 (upval), Flag1 (upval), Callback (upval), FFlagRefetchShopWidgetsAfterPassPurchaseModule (upval), Count (upval), Flag5 (upval), Inverted (upval), Callback1 (upval), Enabled (upval), Players (upval), MarketplaceService (upval), Number (upval), markWidgetDataStale (upval)
+					-- upvalues: ShopDebugLoggerModule (upval), Key (upval), writeOwnership (upval), FFlagRefetchTrialsAfterGamePassPurchaseModule (upval), Signal2_9 (upval), reconcileTrials (upval), Signal10 (upval), Flag1 (upval), Callback (upval), FFlagRefetchShopWidgetsAfterPassPurchaseModule (upval), Count (upval), Flag5 (upval), Inverted (upval), Callback1 (upval), Enabled (upval), Players (upval), MarketplaceService (upval), Number (upval)
 					ShopDebugLoggerModule.logLazy(function(): string
 						-- upvalues: Key (upval), Enabled1 (copy)
 						return "pollGamePassOwnership: result itemId=" .. Key .. " owned=" .. tostring(Enabled1)
@@ -1183,7 +1251,12 @@ return function()
 						Callback()
 					end
 					if FFlagRefetchShopWidgetsAfterPassPurchaseModule then
-						markWidgetDataStale()
+						Count += 1
+						
+						if Flag5 then
+							Flag5 = false
+							Inverted = true
+						end
 					end
 					if Callback1 ~= nil then
 						Callback1(Key)
@@ -1200,8 +1273,8 @@ return function()
 						end
 					end
 				end):finally(function()
-					-- upvalues: T1 (upval), Key (upval)
-					T1[Key] = nil
+					-- upvalues: t1 (upval), Key (upval)
+					t1[Key] = nil
 				end)
 			end)
 		end
@@ -1217,6 +1290,8 @@ return function()
 				-- upvalues: Signal2_18 (upval)
 				Signal2_18({ gamePassId = GamePassId })
 			end else nil)
+			
+			return
 		end
 	end)
 	
@@ -1232,19 +1307,19 @@ return function()
 					return
 				end
 			end
-			local v4 = v1
-			local v5 = v2
-			local v6 = v3
+			local Key = v1
+			local v4 = v2
+			local v5 = v3
 			
-			if v5 == nil or not FFlagRefetchRobuxWidgetAfterPurchaseModule and v4 == nil and (not FFlagShopRobuxPurchaseCompletionModalModule or v6 == nil) then
+			if v4 == nil or not FFlagRefetchRobuxWidgetAfterPurchaseModule and Key == nil and (not FFlagShopRobuxPurchaseCompletionModalModule or v5 == nil) then
 				ShopDebugLoggerModule.log("NativePurchaseFinished: skip, no pending shop Robux purchase")
 				
 				return
 			end
-			if tostring(p5) ~= v5 then
+			if tostring(p5) ~= v4 then
 				ShopDebugLoggerModule.logLazy(function(): string
-					-- upvalues: p5 (copy), v5 (copy)
-					return "NativePurchaseFinished: skip, sku mismatch productId=" .. tostring(p5) .. " pendingStoreSku=" .. v5
+					-- upvalues: p5 (copy), v4 (copy)
+					return "NativePurchaseFinished: skip, sku mismatch productId=" .. tostring(p5) .. " pendingStoreSku=" .. v4
 				end)
 				
 				return
@@ -1255,23 +1330,23 @@ return function()
 			
 			if not p4 then
 				ShopDebugLoggerModule.logLazy(function(): string
-					-- upvalues: v4 (copy)
-					return "NativePurchaseFinished: skip, not purchased bonusGamePassId=" .. tostring(v4)
+					-- upvalues: Key (copy)
+					return "NativePurchaseFinished: skip, not purchased bonusGamePassId=" .. tostring(Key)
 				end)
 				
 				return
 			end
-			if FFlagShopRobuxPurchaseCompletionModalModule and v6 ~= nil then
-				Signal2_12(v6)
+			if FFlagShopRobuxPurchaseCompletionModalModule and v5 ~= nil then
+				Signal2_12(v5)
 			end
-			if v4 ~= nil then
+			if Key ~= nil then
 				ShopDebugLoggerModule.logLazy(function(): string
-					-- upvalues: v4 (copy)
-					return "NativePurchaseFinished: polling bonusGamePassId=" .. v4
+					-- upvalues: Key (copy)
+					return "NativePurchaseFinished: polling bonusGamePassId=" .. Key
 				end)
-				pollGamePassOwnershipAfterPurchase(v4, FIntShopOwnershipFetchMaxAttemptsModule, if FFlagShopUseMockUserOwnsGamePassModule then MockUserOwnsGamePassModule else UserOwnsGamePassHttpModule, true)
+				pollGamePassOwnershipAfterPurchase(Key, FIntShopOwnershipFetchMaxAttemptsModule, if FFlagShopUseMockUserOwnsGamePassModule then MockUserOwnsGamePassModule else UserOwnsGamePassHttpModule, true)
 			end
-			if FFlagRefetchRobuxWidgetAfterPurchaseModule and (v4 ~= nil or not FFlagSkipPaymentSessionForPlainRobuxModule) then
+			if FFlagRefetchRobuxWidgetAfterPurchaseModule and (Key ~= nil or not FFlagSkipPaymentSessionForPlainRobuxModule) then
 				refreshRobuxWidgetsAfterPurchase()
 			end
 		end
@@ -1294,9 +1369,9 @@ return function()
 			pollBonusOwnershipAfterNativeRobuxPurchase(p5, p4, nil)
 		end
 		
-		local function connectIfAvailable(Signal, OnNativePurchaseFinished) --[[ Line: 1639 | Recovered 4 calls inlined by the compiler ]]
+		local _ = function(Signal, Callback)
 			if typeof(Signal) == "RBXScriptSignal" or type(Signal) == "table" and Signal.Connect ~= nil then
-				Signal:Connect(OnNativePurchaseFinished)
+				Signal:Connect(Callback)
 			end
 		end
 		
@@ -1306,17 +1381,29 @@ return function()
 			return "NativePurchaseFinished: connecting v2=" .. tostring(FFlagLuaAppEnableNativePurchaseFinishedV2Signals) .. " localPlayerFeature=" .. tostring(NativePurchaseWithLocalPlayerEngineFeature)
 		end)
 		local NativePurchaseFinished = MarketplaceService.NativePurchaseFinished
-		connectIfAvailable(NativePurchaseFinished, onNativePurchaseFinished)
+		
+		if typeof(NativePurchaseFinished) == "RBXScriptSignal" or type(NativePurchaseFinished) == "table" and NativePurchaseFinished.Connect ~= nil then
+			NativePurchaseFinished:Connect(onNativePurchaseFinished)
+		end
 		if FFlagLuaAppEnableNativePurchaseFinishedV2Signals then
 			local NativePurchaseFinishedV2 = MarketplaceService.NativePurchaseFinishedV2
-			connectIfAvailable(NativePurchaseFinishedV2, onNativePurchaseFinished)
+			
+			if typeof(NativePurchaseFinishedV2) == "RBXScriptSignal" or type(NativePurchaseFinishedV2) == "table" and NativePurchaseFinishedV2.Connect ~= nil then
+				NativePurchaseFinishedV2:Connect(onNativePurchaseFinished)
+			end
 		end
 		if NativePurchaseWithLocalPlayerEngineFeature then
 			local NativePurchaseFinishedWithLocalPlayer = MarketplaceService.NativePurchaseFinishedWithLocalPlayer
-			connectIfAvailable(NativePurchaseFinishedWithLocalPlayer, onNativePurchaseFinishedWithLocalPlayer)
+			
+			if typeof(NativePurchaseFinishedWithLocalPlayer) == "RBXScriptSignal" or type(NativePurchaseFinishedWithLocalPlayer) == "table" and NativePurchaseFinishedWithLocalPlayer.Connect ~= nil then
+				NativePurchaseFinishedWithLocalPlayer:Connect(onNativePurchaseFinishedWithLocalPlayer)
+			end
 			if FFlagLuaAppEnableNativePurchaseFinishedV2Signals then
 				local NativePurchaseFinishedWithLocalPlayerV2 = MarketplaceService.NativePurchaseFinishedWithLocalPlayerV2
-				connectIfAvailable(NativePurchaseFinishedWithLocalPlayerV2, onNativePurchaseFinishedWithLocalPlayer)
+				
+				if typeof(NativePurchaseFinishedWithLocalPlayerV2) == "RBXScriptSignal" or type(NativePurchaseFinishedWithLocalPlayerV2) == "table" and NativePurchaseFinishedWithLocalPlayerV2.Connect ~= nil then
+					NativePurchaseFinishedWithLocalPlayerV2:Connect(onNativePurchaseFinishedWithLocalPlayer)
+				end
 			end
 		end
 	end

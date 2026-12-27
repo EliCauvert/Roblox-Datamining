@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local _ = require(script:FindFirstAncestor("AppChat").Parent.AppChatNetworking)
+﻿local _ = require(script:FindFirstAncestor("AppChat").Parent.AppChatNetworking)
 local _ = require(script.Parent.Parent.GetMessageReactionsStore.createMessageReactionsStore)
 
 local function removeViewer(Tbl, UserId)
@@ -13,9 +10,9 @@ local function removeViewer(Tbl, UserId)
 	if ReactionsPage ~= nil then
 		local Reactors = {}
 		
-		for _, Reactor in ReactionsPage.reactors do
-			if Reactor.user_id ~= UserId then
-				table.insert(Reactors, Reactor)
+		for _, reactor in ReactionsPage.reactors do
+			if reactor.user_id ~= UserId then
+				table.insert(Reactors, reactor)
 			end
 		end
 		local Copy1 = table.clone(ReactionsPage)
@@ -37,8 +34,8 @@ local function addViewer(Tbl, User_id)
 		if ReactionsPage == nil then
 			Copy.reactions_page = { reactors = Reactors }
 		else
-			for _, Reactor in ReactionsPage.reactors do
-				table.insert(Reactors, Reactor)
+			for _, reactor in ReactionsPage.reactors do
+				table.insert(Reactors, reactor)
 			end
 			local Copy1 = table.clone(ReactionsPage)
 			Copy1.reactors = Reactors
@@ -61,20 +58,20 @@ return function(p1, User_id)
 	local Flag = false
 	local List = {}
 	
-	for _, Reaction in p1.reactions do
-		local IsEmoteIdMatch = Reaction.emote_id == EmoteId
+	for _, reaction in p1.reactions do
+		local IsEmoteIdMatch = reaction.emote_id == EmoteId
 		
 		if IsEmoteIdMatch then
 			Flag = true
 		end
-		if Reaction.has_user_reacted and not IsEmoteIdMatch then
-			if Reaction.count > 1 then
-				table.insert(List, (removeViewer(Reaction, User_id)))
+		if reaction.has_user_reacted and not IsEmoteIdMatch then
+			if reaction.count > 1 then
+				table.insert(List, (removeViewer(reaction, User_id)))
 			end
-		elseif IsEmoteIdMatch and not Reaction.has_user_reacted then
-			table.insert(List, (addViewer(Reaction, User_id)))
+		elseif IsEmoteIdMatch and not reaction.has_user_reacted then
+			table.insert(List, (addViewer(reaction, User_id)))
 		else
-			table.insert(List, Reaction)
+			table.insert(List, reaction)
 		end
 	end
 	if EmoteId ~= nil and not Flag then

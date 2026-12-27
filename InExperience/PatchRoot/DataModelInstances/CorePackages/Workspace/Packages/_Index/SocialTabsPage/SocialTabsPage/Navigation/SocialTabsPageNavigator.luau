@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
+﻿local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -29,7 +26,6 @@ local function SocialTabsPageNavigatorComponent(p1)
 			dockToProfilePanel = p2.dockToProfilePanel
 		}
 	end)
-	local UseProfileDockedPanelWidthResult = UseProfileDockedPanelWidthFunction(UseNavigationPropsResult.dockToProfilePanel)
 	local UseIsProfileSplitDetailResult = if FFlagSocialTabsPageSplitPaneLayout then UseIsProfileSplitDetailFunction() else false
 	local UseStatusBarHeightResult = if FFlagSocialTabsPageSplitPaneLayout then UseStatusBarHeightFunction() else 0
 	
@@ -42,7 +38,7 @@ local function SocialTabsPageNavigatorComponent(p1)
 		profileId = UseNavigationPropsResult.profileId,
 		title = UseNavigationPropsResult.title,
 		initialTabId = UseNavigationPropsResult.initialTabId,
-		pageWidth = UseProfileDockedPanelWidthResult,
+		pageWidth = UseProfileDockedPanelWidthFunction(UseNavigationPropsResult.dockToProfilePanel),
 		fillContainer = if FFlagSocialTabsPageSplitPaneLayout and UseIsProfileSplitDetailResult then true else nil,
 		topInset = if FFlagSocialTabsPageSplitPaneLayout and UseIsProfileSplitDetailResult then UseStatusBarHeightResult else nil,
 		hideBackButton = if FFlagSocialTabsPageSplitPaneLayout and UseIsProfileSplitDetailResult then true else nil

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local ColorsModule = require(script.Parent.Parent.Colors)
@@ -13,25 +10,21 @@ function AvatarHeadShot.render(p1)
 	local PlayerId = p1.props.playerId
 	local FormatResult = if PlayerId and PlayerId ~= "" then Headshot:format(PlayerId, 48, 48) else nil
 	
-	if FormatResult then
-		return RoactModule.createElement("ImageLabel", {
+	return if FormatResult then RoactModule.createElement("ImageLabel", {
+		BorderSizePixel = 0,
+		LayoutOrder = 1,
+		Size = UDim2.new(0, 48, 0, 48),
+		BackgroundColor3 = ColorsModule.GrayBackground,
+		Image = FormatResult
+	}, {
+		MaskFrame = RoactModule.createElement("ImageLabel", {
+			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
-			LayoutOrder = 1,
-			Size = UDim2.new(0, 48, 0, 48),
-			BackgroundColor3 = ColorsModule.GrayBackground,
-			Image = FormatResult
-		}, {
-			MaskFrame = RoactModule.createElement("ImageLabel", {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				Image = "rbxasset://textures/ui/LuaApp/graphic/gr-avatar mask-90x90.png",
-				Size = UDim2.new(1, 0, 1, 0),
-				ImageColor3 = ColorsModule.Carbon
-			})
+			Image = "rbxasset://textures/ui/LuaApp/graphic/gr-avatar mask-90x90.png",
+			Size = UDim2.new(1, 0, 1, 0),
+			ImageColor3 = ColorsModule.Carbon
 		})
-	else
-		return nil
-	end
+	}) else nil
 end
 
 return RoactRoduxModule.UNSTABLE_connect2(function(p1, _)

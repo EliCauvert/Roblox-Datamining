@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
+﻿local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ViewRecyclerModule = require(ViewRecyclerReact.Parent.ViewRecycler)
 local DestinationModule = require(script.Parent.Destination)
 local _ = require(script.Parent.RecyclableView)
@@ -31,33 +28,33 @@ return {
 		
 		local function publish(Departed, List)
 			-- upvalues: SlotBinder (copy), Tbl (copy), DestinationModule (upval)
-			for _, Value in Departed do
-				Value.transition(nil)
+			for _, value in Departed do
+				value.transition(nil)
 			end
-			for _, Value1 in List do
-				local Key = Value1.key
+			for _, value1 in List do
+				local Key = value1.key
 				local GetResult = SlotBinder.get(Key)
 				local View = GetResult.view
 				local Entry = Tbl[Key]
 				
-				if Entry == nil or Entry.view ~= View or Entry.assignment ~= GetResult.assignment or Entry.destination ~= Value1.destination then
+				if Entry == nil or Entry.view ~= View or Entry.assignment ~= GetResult.assignment or Entry.destination ~= value1.destination then
 					Entry = {
 						view = View,
 						assignment = GetResult.assignment,
-						destination = Value1.destination
+						destination = value1.destination
 					}
 					Tbl[Key] = Entry
 					View.transition(table.freeze({
 						index = nil,
 						assignment = GetResult.assignment,
-						destination = Value1.destination
+						destination = value1.destination
 					}))
 				end
-				local Geometry = Value1.geometry
+				local Geometry = value1.geometry
 				local PortalFrameResult = View.portalFrame(false)
 				
 				if Geometry ~= nil and PortalFrameResult ~= nil then
-					assert(Value1.destination.kind == DestinationModule.Kind.Rect, "Placement: geometry requires a Rect Destination")
+					assert(value1.destination.kind == DestinationModule.Kind.Rect, "Placement: geometry requires a Rect Destination")
 					local Entry1 = Entry
 					local Position = Geometry.position
 					local Size = Geometry.size
@@ -82,10 +79,10 @@ return {
 			-- upvalues: Tbl (copy), SlotBinder (copy), Flag1 (ref), SignalsExperimentalModule (upval), publish (copy)
 			local Buffer = table.create(#Entry)
 			
-			for i, Value in Entry do
-				local Key = Value.key
-				local AssignmentKey = Value.assignmentKey
-				local IsChanged = Value.changed == true
+			for i, value in Entry do
+				local Key = value.key
+				local AssignmentKey = value.assignmentKey
+				local IsChanged = value.changed == true
 				
 				if AssignmentKey ~= nil then
 					local Entry1 = Tbl[Key]
@@ -93,8 +90,8 @@ return {
 				end
 				Buffer[i] = {
 					key = Key,
-					value = Value.value,
-					viewType = Value.viewType,
+					value = value.value,
+					viewType = value.viewType,
 					changed = IsChanged,
 					assignmentKey = AssignmentKey
 				}
@@ -104,17 +101,17 @@ return {
 			if List == nil then
 				SyncResult = SlotBinder.sync(Buffer)
 				
-				for i in Tbl do
-					if SlotBinder.get(i) == nil then
-						Tbl[i] = nil
+				for i1 in Tbl do
+					if SlotBinder.get(i1) == nil then
+						Tbl[i1] = nil
 					end
 				end
 			else
 				SyncResult = SlotBinder.apply(List, Buffer)
 				
-				for _, Value in List do
-					if SlotBinder.get(Value) == nil then
-						Tbl[Value] = nil
+				for _, value1 in List do
+					if SlotBinder.get(value1) == nil then
+						Tbl[value1] = nil
 					end
 				end
 			end
@@ -156,8 +153,8 @@ return {
 			local ReleaseAllResult = SlotBinder.releaseAll()
 			SignalsExperimentalModule.batch(function()
 				-- upvalues: ReleaseAllResult (copy)
-				for _, Value in ReleaseAllResult do
-					Value.transition(nil)
+				for _, value in ReleaseAllResult do
+					value.transition(nil)
 				end
 			end)
 		end
@@ -176,8 +173,8 @@ return {
 			end,
 			hasDestroyedView = function(): boolean
 				-- upvalues: Tbl (copy)
-				for _, Value in Tbl do
-					if Value.view.isHostDestroyed() then
+				for _, value in Tbl do
+					if value.view.isHostDestroyed() then
 						return true
 					end
 				end
@@ -189,6 +186,8 @@ return {
 					releaseAll()
 					SlotBinder.destroy()
 					Flag2 = true
+					
+					return
 				end
 			end
 		}

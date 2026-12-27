@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -42,13 +39,7 @@ ToastFrame.defaultProps = {
 
 local function renderToastIcon(IconProps, IconChildren)
 	-- upvalues: RoactModule (copy), ToastIconModule (copy), CryoModule (copy)
-	if not IconProps then
-		return nil
-	elseif type(IconProps.Image) == "function" then
-		return IconProps.Image(IconProps)
-	else
-		return RoactModule.createElement(ToastIconModule, CryoModule.Dictionary.join(IconProps, { LayoutOrder = 1 }), IconChildren)
-	end
+	return if IconProps then if type(IconProps.Image) == "function" then IconProps.Image(IconProps) else RoactModule.createElement(ToastIconModule, CryoModule.Dictionary.join(IconProps, { LayoutOrder = 1 }), IconChildren) else nil
 end
 
 function ToastFrame.render(p1)

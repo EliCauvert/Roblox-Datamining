@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local Players = game:GetService("Players")
 local PromiseModule = require(Parent.Promise)
@@ -12,21 +9,7 @@ local Callback = nil
 
 local function parseEvaluationValue(Key)
 	-- upvalues: Callback (ref)
-	if type(Key) ~= "table" then
-		return nil
-	elseif Key.boolValue ~= nil then
-		return Key.boolValue
-	elseif Key.stringValue ~= nil then
-		return Key.stringValue
-	elseif Key.doubleValue ~= nil then
-		return Key.doubleValue
-	elseif Key.int64Value ~= nil then
-		return tonumber(Key.int64Value) or Key.int64Value
-	elseif Key.mapValue == nil then
-		return Key
-	else
-		return Callback(Key.mapValue)
-	end
+	return if type(Key) == "table" then if Key.boolValue == nil then if Key.stringValue == nil then if Key.doubleValue == nil then if Key.int64Value == nil then if Key.mapValue == nil then Key else Callback(Key.mapValue) else tonumber(Key.int64Value) or Key.int64Value else Key.doubleValue else Key.stringValue else Key.boolValue else nil
 end
 
 Callback = function(MapValue)
@@ -42,25 +25,25 @@ Callback = function(MapValue)
 	if type(Entries) ~= "table" then
 		return nil
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Entry in Entries do
-		if type(Entry) ~= "table" then
+	for _, entry in Entries do
+		if type(entry) ~= "table" then
 			return nil
 		end
-		local ParseEvaluationValueResult = parseEvaluationValue(Entry.key)
+		local ParseEvaluationValueResult = parseEvaluationValue(entry.key)
 		
 		if type(ParseEvaluationValueResult) ~= "string" then
 			return nil
 		end
-		local ParseEvaluationValueResult1 = parseEvaluationValue(Entry.value)
+		local ParseEvaluationValueResult1 = parseEvaluationValue(entry.value)
 		
 		if ParseEvaluationValueResult1 == nil then
 			return nil
 		end
-		T[ParseEvaluationValueResult] = ParseEvaluationValueResult1
+		t[ParseEvaluationValueResult] = ParseEvaluationValueResult1
 	end
-	return T
+	return t
 end
 
 local function findMembershipResult(p1)
@@ -72,12 +55,12 @@ local function findMembershipResult(p1)
 	if type(EvaluationResponses) ~= "table" then
 		return nil
 	end
-	for _, EvaluationRespons in EvaluationResponses do
-		if type(EvaluationRespons) == "table" then
-			local Request = EvaluationRespons.request
+	for _, evaluationRespons in EvaluationResponses do
+		if type(evaluationRespons) == "table" then
+			local Request = evaluationRespons.request
 			
 			if type(Request) == "table" and Request.fullFeatureName == "subscriptions/PlusSubscription.RobloxSubscriptionMembership" then
-				return EvaluationRespons.result
+				return evaluationRespons.result
 			end
 		end
 	end
@@ -88,29 +71,19 @@ return function()
 	-- upvalues: Players (copy), PromiseModule (copy), HttpRequestModule (copy), Url (copy), findMembershipResult (copy), Callback (ref)
 	local LocalPlayer = Players.LocalPlayer
 	
-	if LocalPlayer == nil then
+	return if LocalPlayer == nil then PromiseModule.resolve(nil) else HttpRequestModule.new():post(Url.APIS_URL .. "access-management/v2/feature-evaluation", {
+		{
+			featureName = "RobloxSubscriptionMembership",
+			namespace = "subscriptions/PlusSubscription",
+			userId = LocalPlayer.UserId
+		}
+	}):andThen(function(Result)
+		-- upvalues: findMembershipResult (upval), Callback (upval)
+		local MembershipResult = findMembershipResult(Result)
+		
+		return if type(MembershipResult) == "table" and MembershipResult.errorValue == nil then Callback(MembershipResult.mapValue) else nil
+	end):catch(function()
+		-- upvalues: PromiseModule (upval)
 		return PromiseModule.resolve(nil)
-	else
-		return HttpRequestModule.new():post(Url.APIS_URL .. "access-management/v2/feature-evaluation", {
-			{
-				featureName = "RobloxSubscriptionMembership",
-				namespace = "subscriptions/PlusSubscription",
-				userId = LocalPlayer.UserId
-			}
-		}):andThen(function(Result)
-			-- upvalues: findMembershipResult (upval), Callback (upval)
-			local MembershipResult = findMembershipResult(Result)
-			
-			if type(MembershipResult) ~= "table" then
-				return nil
-			elseif MembershipResult.errorValue == nil then
-				return Callback(MembershipResult.mapValue)
-			else
-				return nil
-			end
-		end):catch(function()
-			-- upvalues: PromiseModule (upval)
-			return PromiseModule.resolve(nil)
-		end)
-	end
+	end)
 end

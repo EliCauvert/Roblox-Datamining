@@ -1,32 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local MessageBusService = game:GetService("MessageBusService")
+﻿local MessageBusService = game:GetService("MessageBusService")
 local _ = require(script.Parent.MessageBusTypes)
 local DisableMessageBusUnSubscribeError = game:DefineFastFlag("DisableMessageBusUnSubscribeError", false)
 local EnableMessageBusUnSubscribeErrorTelemetry = game:DefineFastFlag("EnableMessageBusUnSubscribeErrorTelemetry", false)
-local Module = {}
-Module.__index = Module
+local MessageBusModule = {}
+MessageBusModule.__index = MessageBusModule
 
-function Module.publish(p1, p2)
+function MessageBusModule.publish(p1, p2)
 	-- upvalues: MessageBusService (copy)
 	assert(p1.validateParams(p2))
 	MessageBusService:Publish(p1.mid, p2)
 end
 
-function Module.publishProtocolMethodRequest(p1, Message, CustomTelemetryData)
+function MessageBusModule.publishProtocolMethodRequest(p1, Message, CustomTelemetryData)
 	-- upvalues: MessageBusService (copy)
 	assert(p1.validateParams(Message))
 	MessageBusService:PublishProtocolMethodRequest(p1.protocolName, p1.methodName, Message, CustomTelemetryData)
 end
 
-function Module.publishProtocolMethodResponse(p1, Message, ResponseCode, CustomTelemetryData)
+function MessageBusModule.publishProtocolMethodResponse(p1, Message, ResponseCode, CustomTelemetryData)
 	-- upvalues: MessageBusService (copy)
 	assert(p1.validateParams(Message))
 	MessageBusService:PublishProtocolMethodResponse(p1.protocolName, p1.methodName, Message, ResponseCode, CustomTelemetryData)
 end
 
-function Module.getLast(p1)
+function MessageBusModule.getLast(p1)
 	-- upvalues: MessageBusService (copy)
 	local Last = MessageBusService:GetLast(p1.mid)
 	
@@ -39,37 +36,37 @@ function Module.getLast(p1)
 	end
 end
 
-function Module.getMessageId(DomainName, MessageName)
+function MessageBusModule.getMessageId(DomainName, MessageName)
 	-- upvalues: MessageBusService (copy)
 	return MessageBusService:GetMessageId(DomainName, MessageName)
 end
 
-function Module.getProtocolMethodRequestMessageId(ProtocolName, MethodName)
+function MessageBusModule.getProtocolMethodRequestMessageId(ProtocolName, MethodName)
 	-- upvalues: MessageBusService (copy)
 	return MessageBusService:GetProtocolMethodRequestMessageId(ProtocolName, MethodName)
 end
 
-function Module.getProtocolMethodResponseMessageId(ProtocolName, MethodName)
+function MessageBusModule.getProtocolMethodResponseMessageId(ProtocolName, MethodName)
 	-- upvalues: MessageBusService (copy)
 	return MessageBusService:GetProtocolMethodResponseMessageId(ProtocolName, MethodName)
 end
 
-function Module.call(p1, Input)
+function MessageBusModule.call(p1, Input)
 	-- upvalues: MessageBusService (copy)
 	assert(p1.validateParams(Input))
 	
 	return MessageBusService:Call(p1.fid, Input)
 end
 
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1.new()
-	-- upvalues: Module1 (copy)
-	return (setmetatable({ connections = {} }, Module1))
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({ connections = {} }, Module))
 end
 
-function Module1.getSubscriptionCount(p1): number
+function Module.getSubscriptionCount(p1): number
 	local Count = 0
 	
 	for _ in pairs(p1.connections) do
@@ -78,61 +75,61 @@ function Module1.getSubscriptionCount(p1): number
 	return Count
 end
 
-function Module1:subscribe(p2, Callback, p3, p4)
+function Module:subscribe(p2, Callback, p3, p4)
 	-- upvalues: MessageBusService (copy)
 	local Sticky = p3 == nil or p3
-	local p5 = p4 ~= nil and p4
+	local P23 = p4 ~= nil and p4
 	local Mid = p2.mid
 	
 	if self.connections[Mid] ~= nil then
 		self:unsubscribe(p2)
 	end
-	self.connections[Mid] = MessageBusService:Subscribe(Mid, Callback, p5, Sticky)
+	self.connections[Mid] = MessageBusService:Subscribe(Mid, Callback, P23, Sticky)
 end
 
-function Module1:subscribeProtocolMethodRequest(p2, Callback, p3, p4)
-	-- upvalues: Module (copy), MessageBusService (copy)
+function Module:subscribeProtocolMethodRequest(p2, Callback, p3, p4)
+	-- upvalues: MessageBusModule (copy), MessageBusService (copy)
 	local Sticky = p3 == nil or p3
-	local p5 = p4 ~= nil and p4
+	local P28 = p4 ~= nil and p4
 	local ProtocolName = p2.protocolName
 	local MethodName = p2.methodName
-	local ProtocolMethodRequestMessageId = Module.getProtocolMethodRequestMessageId(ProtocolName, MethodName)
+	local ProtocolMethodRequestMessageId = MessageBusModule.getProtocolMethodRequestMessageId(ProtocolName, MethodName)
 	
 	if self.connections[ProtocolMethodRequestMessageId] ~= nil then
 		self:unsubscribeWithMsgId(ProtocolMethodRequestMessageId)
 	end
-	self.connections[ProtocolMethodRequestMessageId] = MessageBusService:SubscribeToProtocolMethodRequest(ProtocolName, MethodName, Callback, p5, Sticky)
+	self.connections[ProtocolMethodRequestMessageId] = MessageBusService:SubscribeToProtocolMethodRequest(ProtocolName, MethodName, Callback, P28, Sticky)
 end
 
-function Module1:subscribeProtocolMethodResponse(p2, Callback, p3, p4)
-	-- upvalues: Module (copy), MessageBusService (copy)
+function Module:subscribeProtocolMethodResponse(p2, Callback, p3, p4)
+	-- upvalues: MessageBusModule (copy), MessageBusService (copy)
 	local Sticky = p3 == nil or p3
-	local p5 = p4 ~= nil and p4
+	local P33 = p4 ~= nil and p4
 	local ProtocolName = p2.protocolName
 	local MethodName = p2.methodName
-	local ProtocolMethodResponseMessageId = Module.getProtocolMethodResponseMessageId(ProtocolName, MethodName)
+	local ProtocolMethodResponseMessageId = MessageBusModule.getProtocolMethodResponseMessageId(ProtocolName, MethodName)
 	
 	if self.connections[ProtocolMethodResponseMessageId] ~= nil then
 		self:unsubscribeWithMsgId(ProtocolMethodResponseMessageId)
 	end
-	self.connections[ProtocolMethodResponseMessageId] = MessageBusService:SubscribeToProtocolMethodResponse(ProtocolName, MethodName, Callback, p5, Sticky)
+	self.connections[ProtocolMethodResponseMessageId] = MessageBusService:SubscribeToProtocolMethodResponse(ProtocolName, MethodName, Callback, P33, Sticky)
 end
 
-function Module1:unsubscribeToProtocolMethodRequest(p2)
+function Module:unsubscribeToProtocolMethodRequest(p2)
 	-- upvalues: MessageBusService (copy)
 	self:unsubscribeWithMsgId(MessageBusService:GetProtocolMethodRequestMessageId(p2.protocolName, p2.methodName))
 end
 
-function Module1:unsubscribeToProtocolMethodResponse(p2)
+function Module:unsubscribeToProtocolMethodResponse(p2)
 	-- upvalues: MessageBusService (copy)
 	self:unsubscribeWithMsgId(MessageBusService:GetProtocolMethodResponseMessageId(p2.protocolName, p2.methodName))
 end
 
-function Module1:unsubscribe(p2)
+function Module:unsubscribe(p2)
 	self:unsubscribeWithMsgId(p2.mid)
 end
 
-function Module1:unsubscribeWithMsgId(ProtocolMethodRequestMessageId)
+function Module:unsubscribeWithMsgId(ProtocolMethodRequestMessageId)
 	-- upvalues: DisableMessageBusUnSubscribeError (copy), EnableMessageBusUnSubscribeErrorTelemetry (copy), MessageBusService (copy)
 	local Connection = self.connections[ProtocolMethodRequestMessageId]
 	
@@ -167,13 +164,13 @@ function Module1:unsubscribeWithMsgId(ProtocolMethodRequestMessageId)
 	Connection:Disconnect()
 end
 
-function Module1:unsubscribeFromAllMessages()
-	for i, Connection in pairs(self.connections) do
+function Module:unsubscribeFromAllMessages()
+	for i, connection in pairs(self.connections) do
 		self.connections[i] = nil
-		Connection:Disconnect()
+		connection:Disconnect()
 	end
 end
 
-Module.Subscriber = Module1
+MessageBusModule.Subscriber = Module
 
-return Module
+return MessageBusModule

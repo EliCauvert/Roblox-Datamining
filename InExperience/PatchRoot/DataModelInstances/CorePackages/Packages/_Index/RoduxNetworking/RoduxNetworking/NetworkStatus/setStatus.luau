@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local EnumNetworkStatusModule = require(script.Parent.EnumNetworkStatus)
+﻿local EnumNetworkStatusModule = require(script.Parent.EnumNetworkStatus)
 local BuildActionNameModule = require(script.Parent.buildActionName)
 local PromiseModule = require(script.Parent.Promise)
 
@@ -9,7 +6,7 @@ return function(p1)
 	-- upvalues: BuildActionNameModule (copy), EnumNetworkStatusModule (copy), PromiseModule (copy)
 	local Callback = require(script.Parent.getStatus)(p1)
 	
-	local function actionCreator(Ids, Keymapper, Status)
+	local function _(Ids, Keymapper, Status)
 		-- upvalues: BuildActionNameModule (upval), p1 (copy)
 		return {
 			ids = Ids,
@@ -23,9 +20,9 @@ return function(p1)
 		-- upvalues: Callback (copy), EnumNetworkStatusModule (upval)
 		local List1 = {}
 		
-		for _, Value in ipairs(List) do
-			if Callback(State, Callback1(Value)) ~= EnumNetworkStatusModule.Fetching then
-				table.insert(List1, Value)
+		for _, value in ipairs(List) do
+			if Callback(State, Callback1(value)) ~= EnumNetworkStatusModule.Fetching then
+				table.insert(List1, value)
 			end
 		end
 		return List1

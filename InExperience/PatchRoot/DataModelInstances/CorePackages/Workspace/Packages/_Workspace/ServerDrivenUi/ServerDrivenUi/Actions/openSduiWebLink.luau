@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppFeaturePolicies
@@ -10,7 +7,7 @@ local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiCounterName = SduiCoreSystemModule.SduiErrors.SduiCounterName
 
-local function isWebViewSupported()
+local function _()
 	-- upvalues: GetAppFeaturePoliciesFunction (copy)
 	return GetAppFeaturePoliciesFunction().getWebViewSupport()
 end
@@ -53,8 +50,12 @@ return function(p1, Text, TitleKey, Callback)
 					end
 				end
 				Navigation.navigate(AppPage.GenericWebPage, { detail = Detail, extraProps = ExtraProps })
+				
+				return
 			elseif LinkingProtocol:isInternalDlicEnabled() then
 				LinkingProtocol:detectDeeplinkIntent((LinkingProtocol:createInternalDlic(Detail, DeepLinkSource.LuaInternal)))
+				
+				return
 			else
 				LinkingProtocol:detectURL(Detail)
 			end

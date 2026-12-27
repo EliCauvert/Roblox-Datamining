@@ -1,41 +1,35 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
+﻿local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
 
-local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
-
-local function parseRedeemedEndTime(p1)
-	if typeof(p1) == "string" then
-		return DateTime.fromIsoDate(p1)
-	else
-		return nil
-	end
+local function _(p1)
+	return if typeof(p1) == "string" then DateTime.fromIsoDate(p1) else nil
 end
 
-local function clearPass(p1, GamePassId) --[[ Line: 15 | Recovered 1 call inlined by the compiler ]]
-	p1.available[GamePassId] = nil
-	p1.active[GamePassId] = nil
-	p1.redeemed[GamePassId] = nil
+local _ = function(p1, p2)
+	p1.available[p2] = nil
+	p1.active[p2] = nil
+	p1.redeemed[p2] = nil
 end
 
 return function(List)
-	-- upvalues: clearPass (copy)
-	local Config = { available = {}, active = {}, redeemed = {} }
+	local config = { available = {}, active = {}, redeemed = {} }
 	
-	for _, Value in List do
-		if typeof(Value) == "table" and Value.gamePassId ~= nil then
-			local Text = tostring(Value.gamePassId)
-			local Status = Value.status
+	for _, value in List do
+		if typeof(value) == "table" and value.gamePassId ~= nil then
+			local Text = tostring(value.gamePassId)
+			local Status = value.status
 			
 			if Status == "Available" or Status == "Active" or Status == "Redeemed" then
-				clearPass(Config, Text)
+				config.available[Text] = nil
+				config.active[Text] = nil
+				config.redeemed[Text] = nil
 				
 				if Status == "Available" then
-					Config.available[Text] = true
+					config.available[Text] = true
 				elseif Status == "Active" then
-					Config.active[Text] = true
+					config.active[Text] = true
 				else
-					local EndTime = Value.endTime
-					Config.redeemed[Text] = {
+					local EndTime = value.endTime
+					config.redeemed[Text] = {
 						gamePassId = Text,
 						endTime = if typeof(EndTime) == "string" then DateTime.fromIsoDate(EndTime) else nil
 					}
@@ -43,5 +37,5 @@ return function(List)
 			end
 		end
 	end
-	return Config
+	return config
 end

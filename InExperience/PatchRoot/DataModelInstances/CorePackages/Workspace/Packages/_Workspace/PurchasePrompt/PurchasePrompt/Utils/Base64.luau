@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Module = {
+﻿local Base64Module = {
 	MakeEncoder = function(p1, p2, p3)
 		local ByteValues = {}
 		
@@ -77,19 +74,19 @@ local Module = {
 		return ByteValues
 	end
 }
-local Encoder = Module.MakeEncoder()
+local Encoder = Base64Module.MakeEncoder()
 local CharFunction = string.char
 local ConcatFunction = table.concat
 local ExtractFunction = bit32.extract
 
-function Module.Encode(Text: string, p4, p5)
+function Base64Module.Encode(Text: string, p4, p5)
 	-- upvalues: Encoder (copy), ExtractFunction (copy), CharFunction (copy), ConcatFunction (copy)
-	local p6 = p4 or Encoder
-	local T = {}
-	local Index = 1
+	local P4 = p4 or Encoder
+	local t = {}
+	local Count = 1
 	local CountText = #Text
 	local CountTextRemainder = CountText % 3
-	local T1 = {}
+	local t1 = {}
 	
 	for i = 1, CountText - CountTextRemainder, 3 do
 		local ByteValue, ByteValue2, ByteValue3 = Text:byte(i, i + 2)
@@ -97,27 +94,27 @@ function Module.Encode(Text: string, p4, p5)
 		local Entry = nil
 		
 		if p5 then
-			Entry = T1[NewByteValue]
+			Entry = t1[NewByteValue]
 			
 			if not Entry then
-				Entry = CharFunction(p6[ExtractFunction(NewByteValue, 18, 6)], p6[ExtractFunction(NewByteValue, 12, 6)], p6[ExtractFunction(NewByteValue, 6, 6)], p6[ExtractFunction(NewByteValue, 0, 6)])
-				T1[NewByteValue] = Entry
+				Entry = CharFunction(P4[ExtractFunction(NewByteValue, 18, 6)], P4[ExtractFunction(NewByteValue, 12, 6)], P4[ExtractFunction(NewByteValue, 6, 6)], P4[ExtractFunction(NewByteValue, 0, 6)])
+				t1[NewByteValue] = Entry
 			end
 		else
-			Entry = CharFunction(p6[ExtractFunction(NewByteValue, 18, 6)], p6[ExtractFunction(NewByteValue, 12, 6)], p6[ExtractFunction(NewByteValue, 6, 6)], p6[ExtractFunction(NewByteValue, 0, 6)])
+			Entry = CharFunction(P4[ExtractFunction(NewByteValue, 18, 6)], P4[ExtractFunction(NewByteValue, 12, 6)], P4[ExtractFunction(NewByteValue, 6, 6)], P4[ExtractFunction(NewByteValue, 0, 6)])
 		end
-		T[Index] = Entry
-		Index += 1
+		t[Count] = Entry
+		Count += 1
 	end
 	if CountTextRemainder == 2 then
 		local ByteValue1, ByteValue2_1 = Text:byte(CountText - 1, CountText)
 		local NewByteValue = ByteValue1 * 65536 + ByteValue2_1 * 256
-		T[Index] = CharFunction(p6[ExtractFunction(NewByteValue, 18, 6)], p6[ExtractFunction(NewByteValue, 12, 6)], p6[ExtractFunction(NewByteValue, 6, 6)], p6[64])
+		t[Count] = CharFunction(P4[ExtractFunction(NewByteValue, 18, 6)], P4[ExtractFunction(NewByteValue, 12, 6)], P4[ExtractFunction(NewByteValue, 6, 6)], P4[64])
 	elseif CountTextRemainder == 1 then
 		local ScaledByteValue = Text:byte(CountText) * 65536
-		T[Index] = CharFunction(p6[ExtractFunction(ScaledByteValue, 18, 6)], p6[ExtractFunction(ScaledByteValue, 12, 6)], p6[64], p6[64])
+		t[Count] = CharFunction(P4[ExtractFunction(ScaledByteValue, 18, 6)], P4[ExtractFunction(ScaledByteValue, 12, 6)], P4[64], P4[64])
 	end
-	return ConcatFunction(T)
+	return ConcatFunction(t)
 end
 
-return Module
+return Base64Module

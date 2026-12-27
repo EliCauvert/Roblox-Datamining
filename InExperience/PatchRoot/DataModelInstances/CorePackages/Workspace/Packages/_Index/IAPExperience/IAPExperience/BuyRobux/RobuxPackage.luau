@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local TextService = game:GetService("TextService")
@@ -27,11 +24,11 @@ local FFlagBuyRobuxPageFitToViewportModule = require(Parent.Flags.FFlagBuyRobuxP
 local FormatNumberModule = require(Parent.Utility.formatNumber)
 local IconsCommonRobux = Images["icons/common/robux"]
 local _Vector2 = Vector2.new(397, 440)
-local T = {}
+local t = {}
 local _TweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
 local function renderWithProviders(p1, p2, p3, SelectionImageObject, _, p4, UseRefResult)
-	-- upvalues: FFlagBuyRobuxPageFitToViewportModule (copy), RoactModule (copy), _Vector2 (copy), Skeleton (copy), FormatNumberModule (copy), LocalizationService (copy), T (copy), TextService (copy), RoactGamepadModule (copy), ImageSetButton (copy), ImageSetLabel (copy), FitFrameHorizontal (copy), IconsCommonRobux (copy), FitTextLabel (copy)
+	-- upvalues: FFlagBuyRobuxPageFitToViewportModule (copy), RoactModule (copy), _Vector2 (copy), Skeleton (copy), FormatNumberModule (copy), LocalizationService (copy), t (copy), TextService (copy), RoactGamepadModule (copy), ImageSetButton (copy), ImageSetLabel (copy), FitFrameHorizontal (copy), IconsCommonRobux (copy), FitTextLabel (copy)
 	local FitToViewport = FFlagBuyRobuxPageFitToViewportModule and p1.fitToViewport
 	
 	if p1.robuxAmount == nil then
@@ -57,11 +54,11 @@ local function renderWithProviders(p1, p2, p3, SelectionImageObject, _, p4, UseR
 	
 	if FitToViewport then
 		local Text: string = `{FormatNumberModuleResult}|{ScaledScale}`
-		X = T[Text]
+		X = t[Text]
 		
 		if X == nil then
 			X = TextService:GetTextSize(FormatNumberModuleResult, ScaledScale, _Font.Title.Font, Vector2.new(10000, 10000)).X
-			T[Text] = X
+			t[Text] = X
 		end
 	end
 	local SurfaceColor3 = p4.Color.Surface.Surface_100.Color3
@@ -173,7 +170,7 @@ local function renderWithProviders(p1, p2, p3, SelectionImageObject, _, p4, UseR
 				}, {
 					SizeConstraint = FitToViewport and RoactModule.createElement("UISizeConstraint", {
 						MinSize = Vector2.new(0, 40),
-						MaxSize = Vector2.new(math.huge, 64)
+						MaxSize = Vector2.new(1e999, 64)
 					}),
 					Layout = FitToViewport and RoactModule.createElement("UIListLayout", {
 						FillDirection = Enum.FillDirection.Horizontal,
@@ -230,7 +227,7 @@ local function renderWithProviders(p1, p2, p3, SelectionImageObject, _, p4, UseR
 				}, {
 					SizeConstraint = FitToViewport and RoactModule.createElement("UISizeConstraint", {
 						MinSize = Vector2.new(0, 40),
-						MaxSize = Vector2.new(math.huge, 64)
+						MaxSize = Vector2.new(1e999, 64)
 					}),
 					Padding = FitToViewport and RoactModule.createElement("UIPadding", {
 						PaddingTop = UDim.new(0.25, 0),
@@ -253,7 +250,7 @@ local function renderWithProviders(p1, p2, p3, SelectionImageObject, _, p4, UseR
 				}, {
 					SizeConstraint = FitToViewport and RoactModule.createElement("UISizeConstraint", {
 						MinSize = Vector2.new(0, 22),
-						MaxSize = Vector2.new(math.huge, 40)
+						MaxSize = Vector2.new(1e999, 40)
 					}),
 					Padding = FitToViewport and RoactModule.createElement("UIPadding", {
 						PaddingTop = UDim.new(0.1, 0),

@@ -1,20 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local function copyDeep(List)
+﻿local function copyDeep(List)
 	-- upvalues: copyDeep (copy)
 	local ValueType = type(List)
 	assert(ValueType == "table", "expected a table for first argument, got " .. ValueType)
-	local T = {}
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		if type(Value) == "table" then
-			T[i] = copyDeep(Value)
+	for i, value in pairs(List) do
+		if type(value) == "table" then
+			t[i] = copyDeep(value)
 		else
-			T[i] = Value
+			t[i] = value
 		end
 	end
-	return T
+	return t
 end
 
 return copyDeep

@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local MutedErrorModule = require(script.Parent.mutedError)
+﻿local MutedErrorModule = require(script.Parent.mutedError)
 game:DefineFastString("SuppressMutedErrorKeys", "")
 
-local function getFStringSuppressMutedErrorKeys()
+local function _()
 	return game:GetFastString("SuppressMutedErrorKeys")
 end
 
 local SuppressMutedErrorKeysFastString = ""
-local T = {}
+local t = {}
 
 local function shouldSuppressMutedError(p1)
-	-- upvalues: SuppressMutedErrorKeysFastString (ref), T (ref)
+	-- upvalues: SuppressMutedErrorKeysFastString (ref), t (ref)
 	local SuppressMutedErrorKeysFastString1: string = game:GetFastString("SuppressMutedErrorKeys")
 	
 	if SuppressMutedErrorKeysFastString1 ~= SuppressMutedErrorKeysFastString then
 		SuppressMutedErrorKeysFastString = SuppressMutedErrorKeysFastString1
-		T = {}
+		t = {}
 		
-		for _, Value in SuppressMutedErrorKeysFastString1:split(",") do
-			T[Value] = true
+		for _, value in SuppressMutedErrorKeysFastString1:split(",") do
+			t[value] = true
 		end
 	end
-	return T[p1] or false
+	return t[p1] or false
 end
 
 return function(p2, p3, p4)

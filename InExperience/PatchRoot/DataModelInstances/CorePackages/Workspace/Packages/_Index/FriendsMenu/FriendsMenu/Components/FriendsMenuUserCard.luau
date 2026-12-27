@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
+﻿local FriendsMenu = script:FindFirstAncestor("FriendsMenu")
 local Parent = FriendsMenu.Parent
-local Context = FriendsMenu.Context
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local FFlagFriendsMenuUseProfileFrameThumbnailModule = require(FriendsMenu.Flags.FFlagFriendsMenuUseProfileFrameThumbnail)
 local ReactModule = require(Parent.React)
@@ -15,7 +11,7 @@ local Interactable = UIBloxModule.Core.Control.Interactable
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local _ = require(FriendsMenu.friendsMenuModalType)
 local ConstantsModule = require(FriendsMenu.Constants)
-local SelectedUsersContextModule = require(Context.SelectedUsersContext)
+local SelectedUsersContextModule = require(FriendsMenu.Context.SelectedUsersContext)
 local _UDim = UDim.new(1, 0)
 
 return (ReactModule.forwardRef(function(p1, Ref)
@@ -24,7 +20,6 @@ return (ReactModule.forwardRef(function(p1, Ref)
 	local UseStyleResult = UseStyleFunction()
 	local Theme = UseStyleResult.Theme
 	local UseStyleResultFont = UseStyleResult.Font
-	local StandardSizeAvatarHeadShotRbxthumb = GetStandardSizeAvatarHeadShotRbxthumbFunction(p1.userId, FFlagFriendsMenuUseProfileFrameThumbnailModule)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), UseContextResult (copy)
 		if p1.onRemoved then
@@ -51,7 +46,7 @@ return (ReactModule.forwardRef(function(p1, Ref)
 				ZIndex = 1,
 				Size = UDim2.fromOffset(60, 60),
 				BackgroundColor3 = Theme.UIDefault.Color,
-				Image = StandardSizeAvatarHeadShotRbxthumb
+				Image = GetStandardSizeAvatarHeadShotRbxthumbFunction(p1.userId, FFlagFriendsMenuUseProfileFrameThumbnailModule)
 			}, {
 				UICorner = ReactModule.createElement("UICorner", { CornerRadius = _UDim })
 			}),

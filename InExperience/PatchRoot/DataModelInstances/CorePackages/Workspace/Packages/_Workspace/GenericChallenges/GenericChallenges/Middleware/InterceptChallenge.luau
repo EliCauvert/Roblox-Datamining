@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local RenderChallengeModule = require(script.Parent.RenderChallenge)
+﻿local RenderChallengeModule = require(script.Parent.RenderChallenge)
 local _ = require(script.Parent.InitializeHybridCallback)
 local Parent = script:FindFirstAncestor("GenericChallenges").Parent
 local PromiseModule = require(Parent.Promise)

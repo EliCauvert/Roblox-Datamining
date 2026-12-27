@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local UIBloxModule = require(game:GetService("CorePackages").Packages.UIBlox)
+﻿local UIBloxModule = require(game:GetService("CorePackages").Packages.UIBlox)
 local Images = UIBloxModule.App.ImageSet.Images
 local GetIconSizeFunction = UIBloxModule.App.ImageSet.getIconSize
 local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize

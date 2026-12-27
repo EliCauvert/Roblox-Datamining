@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local TelemetryService = game:GetService("TelemetryService")
 local QueueExperimentation = require(Parent.SocialExperiments).QueueExperimentation
@@ -13,7 +10,7 @@ local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddUniverseId,
 	Enum.TelemetryStandardizedField.AddOsInfo
 }
-local Data = {
+local config = {
 	eventName = "loadingScreenQueuedStateButtonClick",
 	description = "Event fired when the user clicks a queued-state action button on the loading screen.",
 	links = "https://docs.google.com/document/d/1vbUe9xu9Hi6P7wpRpBC3jKHLXel03wCB-ezb9eJFCBc/edit?usp=sharing",
@@ -22,8 +19,8 @@ local Data = {
 	lastUpdated = { 2026, 4, 8 }
 }
 
-local function getDaysBucket(DaysSinceRecorded: number): string --[[ Line: 95 | Recovered 1 call inlined by the compiler ]]
-	return if DaysSinceRecorded == nil then "None" elseif DaysSinceRecorded <= 1 then tostring((math.max(DaysSinceRecorded, 0))) elseif DaysSinceRecorded <= 7 then "2-7" elseif DaysSinceRecorded <= 30 then "8-30" elseif DaysSinceRecorded <= 90 then "31-90" else "91+"
+local function _(p1: number): string
+	return if p1 == nil then "None" elseif p1 <= 1 then tostring((math.max(p1, 0))) elseif p1 <= 7 then "2-7" elseif p1 <= 30 then "8-30" elseif p1 <= 90 then "31-90" else "91+"
 end
 
 return {
@@ -94,7 +91,7 @@ return {
 		}, { standardizedFields = StandardizedFields }, 1)
 	end,
 	countRatingRejoinEvaluated = function(p1)
-		-- upvalues: TelemetryService (copy), StandardizedFields (copy), getDaysBucket (copy)
+		-- upvalues: TelemetryService (copy), StandardizedFields (copy)
 		local DaysSinceRecorded: number = p1.daysSinceRecorded
 		TelemetryService:LogCounter({
 			eventName = "RatingRejoinEvaluated",
@@ -106,7 +103,7 @@ return {
 			standardizedFields = StandardizedFields,
 			customFields = {
 				reason = p1.reason,
-				daysBucket = getDaysBucket(DaysSinceRecorded),
+				daysBucket = if DaysSinceRecorded == nil then "None" elseif DaysSinceRecorded <= 1 then tostring((math.max(DaysSinceRecorded, 0))) elseif DaysSinceRecorded <= 7 then "2-7" elseif DaysSinceRecorded <= 30 then "8-30" elseif DaysSinceRecorded <= 90 then "31-90" else "91+",
 				ratingChanged = if p1.ratingChanged == nil then "None" else tostring(p1.ratingChanged)
 			}
 		}, 1)
@@ -122,9 +119,9 @@ return {
 		}, { standardizedFields = StandardizedFields }, 1)
 	end,
 	logQueuedStateButtonClick = function(p1)
-		-- upvalues: IsJoinNewServerButtonEnabled (copy), TelemetryService (copy), Data (copy)
+		-- upvalues: IsJoinNewServerButtonEnabled (copy), TelemetryService (copy), config (copy)
 		if IsJoinNewServerButtonEnabled then
-			TelemetryService:LogEvent(Data, { customFields = p1 or {} })
+			TelemetryService:LogEvent(config, { customFields = p1 or {} })
 		end
 	end
 }

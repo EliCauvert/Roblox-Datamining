@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local _ = require(script.Parent.chatTypes)
+﻿local _ = require(script.Parent.chatTypes)
 local LibraryTypesModule = require(script:FindFirstAncestor("BuildExperience").Components.Library.LibraryTypes)
 local PastedTextAttachmentModule = require(script.Parent.pastedTextAttachment)
 local PickedTextFileAttachmentModule = require(script.Parent.pickedTextFileAttachment)
@@ -13,8 +10,8 @@ local Patterns = {
 
 local function isProductUri(Text: string): boolean
 	-- upvalues: Patterns (copy)
-	for _, Pattern in Patterns do
-		if string.find(Text, Pattern, 1, true) ~= nil then
+	for _, pattern in Patterns do
+		if string.find(Text, pattern, 1, true) ~= nil then
 			return true
 		end
 	end

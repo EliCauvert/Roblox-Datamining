@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UseCloseWithBackButtonFunction = require(Parent.AppBlox).useCloseWithBackButton
@@ -21,40 +18,14 @@ return ReactModule.memo(function(p1)
 			OnCloseActivatedFunction()
 		end
 	end, { OnCloseActivatedFunction })
-	local UseCloseWithBackButtonResult = UseCloseWithBackButtonFunction(nil, if p1.includeNavigationHeaderBar then UseResult else nil)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
-	local Element = if p1.showsBackButton then ReactModule.createElement(FoundationModule.View, {
-		tag = "row align-y-center size-full-1400 padding-x-medium",
-		ZIndex = 2,
-		testId = "GroupPageFrame.BackRow",
-		Position = UDim2.fromOffset(0, p1.statusBarHeight)
-	}, {
-		Button = ReactModule.createElement(FoundationModule.View, {
-			tag = "row align-x-center align-y-center size-1000-1000 radius-circle",
-			testId = "GroupPageFrame.Back",
-			backgroundStyle = UseTokensResult.Color.Extended.Black.Black_30,
-			stateLayer = { mode = FoundationModule.Enums.StateLayerMode.Dark },
-			cursor = {
-				radius = UDim.new(0, UseTokensResult.Radius.Circle),
-				offset = UseTokensResult.Size.Size_150,
-				borderWidth = UseTokensResult.Stroke.Thicker
-			},
-			onActivated = UseResult
-		}, {
-			Icon = ReactModule.createElement(FoundationModule.Icon, {
-				name = IconName.ChevronLargeLeft,
-				size = FoundationModule.Enums.IconSize.Large,
-				style = UseTokensResult.Color.Extended.White.White_100
-			})
-		})
-	}) else nil
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		testId = "GroupPageFrame",
 		tag = "bg-surface-0",
 		Position = UDim2.fromOffset(0, -p1.screenTopOffset),
 		Size = UDim2.new(1, 0, 1, p1.screenTopOffset),
-		ref = UseCloseWithBackButtonResult
+		ref = UseCloseWithBackButtonFunction(nil, if p1.includeNavigationHeaderBar then UseResult else nil)
 	}, {
 		Scroll = ReactModule.createElement(FoundationModule.ScrollView, {
 			tag = "size-full",
@@ -93,7 +64,7 @@ return ReactModule.memo(function(p1)
 				testId = "GroupPageFrame.Content",
 				padding = Vector2.new(UseTokensResult.Size.Size_800, 0),
 				sizeConstraint = {
-					MaxSize = Vector2.new(ConstantsModule.COMMUNITY_CONTENT_MAX_WIDTH + 2 * UseTokensResult.Size.Size_800, math.huge)
+					MaxSize = Vector2.new(ConstantsModule.COMMUNITY_CONTENT_MAX_WIDTH + 2 * UseTokensResult.Size.Size_800, 1e999)
 				}
 			}, {
 				Clip = ReactModule.createElement(FoundationModule.View, {
@@ -102,7 +73,31 @@ return ReactModule.memo(function(p1)
 				}, p1.children)
 			})
 		}),
-		Back = Element,
+		Back = if p1.showsBackButton then ReactModule.createElement(FoundationModule.View, {
+			tag = "row align-y-center size-full-1400 padding-x-medium",
+			ZIndex = 2,
+			testId = "GroupPageFrame.BackRow",
+			Position = UDim2.fromOffset(0, p1.statusBarHeight)
+		}, {
+			Button = ReactModule.createElement(FoundationModule.View, {
+				tag = "row align-x-center align-y-center size-1000-1000 radius-circle",
+				testId = "GroupPageFrame.Back",
+				backgroundStyle = UseTokensResult.Color.Extended.Black.Black_30,
+				stateLayer = { mode = FoundationModule.Enums.StateLayerMode.Dark },
+				cursor = {
+					radius = UDim.new(0, UseTokensResult.Radius.Circle),
+					offset = UseTokensResult.Size.Size_150,
+					borderWidth = UseTokensResult.Stroke.Thicker
+				},
+				onActivated = UseResult
+			}, {
+				Icon = ReactModule.createElement(FoundationModule.Icon, {
+					name = IconName.ChevronLargeLeft,
+					size = FoundationModule.Enums.IconSize.Large,
+					style = UseTokensResult.Color.Extended.White.White_100
+				})
+			})
+		}) else nil,
 		Snackbar = if p1.snackbar then ReactModule.createElement(FoundationModule.View, {
 			tag = "anchor-top-center auto-xy padding-top-large",
 			ZIndex = 3,

@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-return function(Callback, A: number)
+﻿return function(Callback, p1: number)
 	local DelayedThread = nil
-	local Delay = A / 1000
+	local Delay = p1 / 1000
 	
 	return {
 		cancel = function()
@@ -15,10 +12,10 @@ return function(Callback, A: number)
 		end,
 		call = function(...)
 			-- upvalues: DelayedThread (ref), Delay (copy), Callback (copy)
-			local List = { ... }
+			local list = { ... }
 			DelayedThread = task.delay(Delay, function()
-				-- upvalues: Callback (upval), List (copy)
-				Callback(unpack(List))
+				-- upvalues: Callback (upval), list (copy)
+				Callback(unpack(list))
 			end)
 		end
 	}

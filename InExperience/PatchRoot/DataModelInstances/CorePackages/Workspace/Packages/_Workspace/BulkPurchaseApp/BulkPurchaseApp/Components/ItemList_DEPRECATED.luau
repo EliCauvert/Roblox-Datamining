@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script:FindFirstAncestor("BulkPurchaseApp").Parent
+﻿local Parent = script:FindFirstAncestor("BulkPurchaseApp").Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 local ItemModule = require(script.Parent.Item)
 
 return function(Frame)
 	-- upvalues: UseDesignTokensFunction (copy), ReactModule (copy), ItemModule (copy)
-	local Data = {
+	local config = {
 		Layout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -17,11 +14,11 @@ return function(Frame)
 		})
 	}
 	
-	for LayoutOrder, Item in Frame.items do
-		Data[Item.id] = ReactModule.createElement(ItemModule, {
-			name = Item.name,
-			image = Item.image,
-			endSlot = Item.endSlot,
+	for LayoutOrder, item in Frame.items do
+		config[item.id] = ReactModule.createElement(ItemModule, {
+			name = item.name,
+			image = item.image,
+			endSlot = item.endSlot,
 			LayoutOrder = LayoutOrder
 		})
 	end
@@ -31,5 +28,5 @@ return function(Frame)
 		LayoutOrder = Frame.LayoutOrder,
 		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y
-	}, Data)
+	}, config)
 end

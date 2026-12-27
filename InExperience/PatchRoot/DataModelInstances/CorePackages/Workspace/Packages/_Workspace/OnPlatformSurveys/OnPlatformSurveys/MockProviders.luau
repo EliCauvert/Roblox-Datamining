@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("OnPlatformSurveys").Parent
+﻿local Parent = script:FindFirstAncestor("OnPlatformSurveys").Parent
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local RoactRoduxModule = require(Parent.RoactRodux)

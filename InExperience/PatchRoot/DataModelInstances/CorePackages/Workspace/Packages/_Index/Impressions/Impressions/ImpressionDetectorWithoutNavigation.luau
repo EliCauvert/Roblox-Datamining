@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
-
-local CollectionService = game:GetService("CollectionService")
+﻿local CollectionService = game:GetService("CollectionService")
 local Parent = script:FindFirstAncestor("Impressions").Parent
 local RoactModule = require(Parent.Roact)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -45,14 +42,14 @@ end
 
 local function findHiddenAncestor(Gui, p1)
 	local Guis = {}
-	local Enabled = false
+	local v1 = false
 	local Gui1 = Gui
-	local v1 = nil
+	local v2 = nil
 	while Gui1 ~= nil and not Gui1:IsA("LayerCollector") do
-		v1 = p1[Gui1]
+		v2 = p1[Gui1]
 		
-		if v1 ~= nil then
-			Enabled = v1
+		if v2 ~= nil then
+			v1 = v2
 			break
 		end
 		table.insert(Guis, Gui1)
@@ -61,18 +58,18 @@ local function findHiddenAncestor(Gui, p1)
 			Gui1 = Gui1.Parent
 			continue
 		end
-		Enabled = Gui1
+		v1 = Gui1
 		break
 	end
-	for _, Gui2 in Guis do
-		p1[Gui2] = Enabled
+	for _, gui in Guis do
+		p1[gui] = v1
 	end
-	return Enabled or nil
+	return v1 or nil
 end
 
 function ImpressionsDetectorWithoutNavigation._disconnectHiddenAncestors(p2)
-	for _, HiddenAncestorConnection in p2.hiddenAncestorConnections do
-		HiddenAncestorConnection:Disconnect()
+	for _, hiddenAncestorConnection in p2.hiddenAncestorConnections do
+		hiddenAncestorConnection:Disconnect()
 	end
 	table.clear(p2.hiddenAncestorConnections)
 end
@@ -89,6 +86,8 @@ function ImpressionsDetectorWithoutNavigation._rescanWhenShown(p3, Key)
 				p3:_requestImpressions()
 			end)
 		end)
+		
+		return
 	end
 end
 
@@ -155,8 +154,7 @@ function ImpressionsDetectorWithoutNavigation._isInstanceVisible(p3, Frame: Fram
 	if IsXBelow and IsYBelow then
 		return true
 	end
-	local MaxResult = AbsolutePosition:Max(ViewPortBounds.min)
-	local MinResultDelta = NewAbsolutePosition1:Min(ViewPortBounds.max) - MaxResult
+	local MinResultDelta = NewAbsolutePosition1:Min(ViewPortBounds.max) - AbsolutePosition:Max(ViewPortBounds.min)
 	local IsXAbove = MinResultDelta.X >= ScaledMaxDelta.X
 	
 	if IsYBelow and IsXAbove then
@@ -187,11 +185,11 @@ function ImpressionsDetectorWithoutNavigation._calculateImpressions(p3)
 			return
 		end
 	end
-	local Attributes = {}
+	local List = {}
 	local T = if FFlagLuaAppSduiGameDwell and p3.props.visibilityObserver then {} else nil
+	local Tagged = CollectionService:GetTagged(p3.props.impressionsTag)
 	local T1 = if LuaAppImpressionsSkipHiddenItems then {} else nil
-	
-	for _, Gui in ipairs((CollectionService:GetTagged(p3.props.impressionsTag))) do
+	for _, Gui in ipairs(Tagged) do
 		local Attribute = Gui:GetAttribute(ConstantsModule.ItemIndex)
 		
 		if Attribute then
@@ -210,7 +208,7 @@ function ImpressionsDetectorWithoutNavigation._calculateImpressions(p3)
 					table.insert(T, Attribute)
 				end
 				if p3.props.filterImpressionFunc == nil or p3.props.filterImpressionFunc(Attribute) then
-					table.insert(Attributes, Attribute)
+					table.insert(List, Attribute)
 				end
 			end
 		end
@@ -218,9 +216,9 @@ function ImpressionsDetectorWithoutNavigation._calculateImpressions(p3)
 	if FFlagLuaAppSduiGameDwell and T then
 		p3.props.visibilityObserver.sample(T, true)
 	end
-	if #Attributes > 0 then
+	if #List > 0 then
 		ArgCheckModule.assert(p3.props.onImpressionsDetected ~= nil)
-		p3.props.onImpressionsDetected(Attributes)
+		p3.props.onImpressionsDetected(List)
 	end
 end
 
@@ -243,6 +241,8 @@ function ImpressionsDetectorWithoutNavigation._requestImpressions(p4)
 			p4.nextImpressionTick = nil
 			p4:_calculateImpressions()
 		end)
+		
+		return
 	else
 		p4.nextImpressionTick = nil
 		p4:_calculateImpressions()

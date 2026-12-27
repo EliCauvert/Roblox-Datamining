@@ -1,30 +1,27 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local GetFFlagEnableUnifiedWebViewsFunction = require(script:FindFirstAncestor("CurrencyTransfers").Parent.SharedFlags).GetFFlagEnableUnifiedWebViews
+﻿local GetFFlagEnableUnifiedWebViewsFunction = require(script:FindFirstAncestor("CurrencyTransfers").Parent.SharedFlags).GetFFlagEnableUnifiedWebViews
 local BrowserService = game:GetService("BrowserService")
 local HttpService = game:GetService("HttpService")
 local WebViewService = game:GetService("WebViewService")
-local Module = {}
-Module.__index = Module
+local WebViewServiceWrapperModule = {}
+WebViewServiceWrapperModule.__index = WebViewServiceWrapperModule
 
-function Module.new(p1)
-	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy), WebViewService (copy), Module (copy)
-	local T = {}
+function WebViewServiceWrapperModule.new(p1)
+	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy), WebViewService (copy), WebViewServiceWrapperModule (copy)
+	local t = {}
 	
 	if GetFFlagEnableUnifiedWebViewsFunction() then
-		T.webViewService = p1.webViewService or WebViewService
+		t.webViewService = p1.webViewService or WebViewService
 	end
-	T.title = p1.title
-	T.url = p1.url
-	T.closeCallbackConnection = nil
-	local Meta = setmetatable(T, Module)
-	Meta:setCloseCallback(p1.closeCallback or function() end)
+	t.title = p1.title
+	t.url = p1.url
+	t.closeCallbackConnection = nil
+	local self = setmetatable(t, WebViewServiceWrapperModule)
+	self:setCloseCallback(p1.closeCallback or function() end)
 	
-	return Meta
+	return self
 end
 
-function Module:setCloseCallback(Callback)
+function WebViewServiceWrapperModule:setCloseCallback(Callback)
 	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy)
 	if GetFFlagEnableUnifiedWebViewsFunction() then
 		function self.closeCallback()
@@ -35,16 +32,18 @@ function Module:setCloseCallback(Callback)
 				Callback()
 			end
 		end
+		
+		return
 	else
 		self.closeCallback = Callback
 	end
 end
 
-function Module:setOpenCallback(OpenCallback)
+function WebViewServiceWrapperModule:setOpenCallback(OpenCallback)
 	self.openCallback = OpenCallback
 end
 
-function Module:open()
+function WebViewServiceWrapperModule:open()
 	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy), BrowserService (copy), HttpService (copy)
 	if self.openCallback ~= nil then
 		self.openCallback()
@@ -57,6 +56,8 @@ function Module:open()
 	end
 	if GetFFlagEnableUnifiedWebViewsFunction() then
 		self.webViewService:OpenWindow(self.url, self.title, true)
+		
+		return
 	else
 		BrowserService:SendCommand((HttpService:JSONEncode({
 			command = "open",
@@ -69,7 +70,7 @@ function Module:open()
 	end
 end
 
-function Module:close()
+function WebViewServiceWrapperModule:close()
 	-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (copy)
 	if GetFFlagEnableUnifiedWebViewsFunction() then
 		self.webViewService:CloseWindow()
@@ -79,4 +80,4 @@ function Module:close()
 	end
 end
 
-return Module
+return WebViewServiceWrapperModule

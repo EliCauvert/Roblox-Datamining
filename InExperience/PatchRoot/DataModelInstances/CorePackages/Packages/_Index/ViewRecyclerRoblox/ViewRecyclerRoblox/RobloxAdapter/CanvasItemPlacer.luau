@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
 local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
 local _ = require(ViewRecyclerRoblox.Parent.ViewRecycler)
 local SlotGeometryModule = require(ViewRecyclerRoblox.RobloxAdapter.SlotGeometry)
 
-local function resetAppliedState(State) --[[ Line: 41 | Recovered 3 calls inlined by the compiler ]]
+local function _(State)
 	State.anchorPointInitialized = false
 	State.position = nil
 	State.size = nil
@@ -15,7 +12,7 @@ local function resetAppliedState(State) --[[ Line: 41 | Recovered 3 calls inline
 	State.zIndex = nil
 end
 
-local Module = {
+local CanvasItemPlacerModule = {
 	createState = function()
 		return {
 			unpinnedZIndex = nil,
@@ -38,16 +35,15 @@ local Module = {
 			p5 = 0
 		end
 		local GetResult, GetResult2 = SlotGeometryModule.get(p1, p3, p4, p5)
-		local p7 = p6 or {}
-		p7.position = GetResult
-		p7.size = GetResult2
-		p7.automaticSize = SlotGeometryModule.getAutomaticSize(p3, p4)
-		p7.zIndexOffset = p2.zIndex
+		local P6 = p6 or {}
+		P6.position = GetResult
+		P6.size = GetResult2
+		P6.automaticSize = SlotGeometryModule.getAutomaticSize(p3, p4)
+		P6.zIndexOffset = p2.zIndex
 		
-		return p7
+		return P6
 	end,
 	place = function(p1, Parent, State, State1, Visible): number
-		-- upvalues: resetAppliedState (copy)
 		local Count = 0
 		
 		if p1.Parent ~= Parent or State1.parent ~= Parent then
@@ -56,7 +52,12 @@ local Module = {
 				Count += 1
 			end
 			State1.parent = Parent
-			resetAppliedState(State1)
+			State1.anchorPointInitialized = false
+			State1.position = nil
+			State1.size = nil
+			State1.automaticSize = nil
+			State1.visible = nil
+			State1.zIndex = nil
 		end
 		if not State1.anchorPointInitialized then
 			p1.AnchorPoint = Vector2.zero
@@ -129,8 +130,7 @@ local Module = {
 }
 
 if FFlagViewRecyclerReact084 then
-	function Module.release(p1, State): number
-		-- upvalues: resetAppliedState (copy)
+	function CanvasItemPlacerModule.release(p1, State): number
 		local Count = 0
 		
 		if State.unpinnedZIndex ~= nil then
@@ -145,16 +145,21 @@ if FFlagViewRecyclerReact084 then
 			Count += 1
 		end
 		State.parent = nil
-		resetAppliedState(State)
+		State.anchorPointInitialized = false
+		State.position = nil
+		State.size = nil
+		State.automaticSize = nil
+		State.visible = nil
+		State.zIndex = nil
 		
 		return Count
 	end
 end
-function Module.detach(Frame, State)
-	-- upvalues: FFlagViewRecyclerReact084 (copy), Module (copy), resetAppliedState (copy)
+function CanvasItemPlacerModule.detach(Frame, State)
+	-- upvalues: FFlagViewRecyclerReact084 (copy), CanvasItemPlacerModule (copy)
 	local ReleaseResult = nil
 	if FFlagViewRecyclerReact084 then
-		ReleaseResult = Module.release(Frame, State)
+		ReleaseResult = CanvasItemPlacerModule.release(Frame, State)
 	else
 		ReleaseResult = 0
 		
@@ -176,15 +181,20 @@ function Module.detach(Frame, State)
 	end
 	if not FFlagViewRecyclerReact084 then
 		State.parent = nil
-		resetAppliedState(State)
+		State.anchorPointInitialized = false
+		State.position = nil
+		State.size = nil
+		State.automaticSize = nil
+		State.visible = nil
+		State.zIndex = nil
 	end
 	return ReleaseResult
 end
 
 if not FFlagViewRecyclerReact084 then
-	function Module.detachForTransfer(Frame, p1)
-		-- upvalues: Module (copy)
-		local DetachResult = Module.detach(Frame, p1)
+	function CanvasItemPlacerModule.detachForTransfer(Frame, p1)
+		-- upvalues: CanvasItemPlacerModule (copy)
+		local DetachResult = CanvasItemPlacerModule.detach(Frame, p1)
 		
 		if Frame.Position ~= UDim2.new() then
 			Frame.Position = UDim2.new()
@@ -201,4 +211,4 @@ if not FFlagViewRecyclerReact084 then
 		return DetachResult
 	end
 end
-return Module
+return CanvasItemPlacerModule

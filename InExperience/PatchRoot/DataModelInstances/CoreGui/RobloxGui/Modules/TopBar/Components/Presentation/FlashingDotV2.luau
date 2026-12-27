@@ -1,22 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local _ = game:GetService("VideoCaptureService")
 local FaceAnimatorService = game:GetService("FaceAnimatorService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local _ = require(CorePackages.Packages.UIBlox)
-local ReactUtilsModule = require(CorePackages.Packages.ReactUtils)
 local TModule = require(CorePackages.Packages.t)
-local EventConnection = ReactUtilsModule.EventConnection
+local EventConnection = require(CorePackages.Packages.ReactUtils).EventConnection
 local Default = require(CoreGui.RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 local CameraDevicePermissionGrantedSignalModule = require(CoreGui.RobloxGui.Modules.Settings.cameraDevicePermissionGrantedSignal)
 local FlashingDot = RoactModule.PureComponent:extend("FlashingDot")
 
-local function lerpNum(p1, p2, Alpha)
-	return p1 + (p2 - p1) * Alpha
+local function _(p1, p2, p3)
+	return p1 + (p2 - p1) * p3
 end
 
 FlashingDot.validateProps = TModule.strictInterface({})
@@ -24,11 +20,9 @@ FlashingDot.validateProps = TModule.strictInterface({})
 function FlashingDot.init(p1)
 	-- upvalues: RoactModule (copy), Default (copy), FaceAnimatorService (copy), CameraDevicePermissionGrantedSignalModule (copy)
 	p1:setState({ Visible = false, isUsingMic = false })
-	p1.prevTime = math.pi / 2
+	p1.prevTime = 1.5707963267948966
 	p1.prevSinTime = 1
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.transparencyBinding = Binding
-	p1.updateTransparencyBinding = Binding2
+	p1.transparencyBinding, p1.updateTransparencyBinding = RoactModule.createBinding(0)
 	
 	function p1.checkNewVisibility()
 		-- upvalues: Default (upval), FaceAnimatorService (upval), p1 (copy)

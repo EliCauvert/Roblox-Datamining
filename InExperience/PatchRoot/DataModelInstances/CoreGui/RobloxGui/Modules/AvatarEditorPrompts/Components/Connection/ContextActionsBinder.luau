@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
-local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
 local CloseOpenPromptModule = require(script.Parent.Parent.Parent.Thunks.CloseOpenPrompt)
-local ContextActionsBinder = RoactModule.PureComponent:extend("ContextActionsBinder")
+local ContextActionsBinder = require(CorePackages.Packages.Roact).PureComponent:extend("ContextActionsBinder")
 ContextActionsBinder.validateProps = TModule.strictInterface({
 	promptOpen = TModule.boolean,
 	closeOpenPrompt = TModule.callback
@@ -34,6 +30,8 @@ function ContextActionsBinder.bindActions(p1)
 				return Enum.ContextActionResult.Pass
 			end
 		end, false, Enum.KeyCode.Escape)
+		
+		return
 	end
 end
 
@@ -42,6 +40,8 @@ function ContextActionsBinder.unbindActions(p1)
 	if p1.actionsBound then
 		p1.actionsBound = false
 		ContextActionService:UnbindCoreAction("CloseAvatarEditorPrompt")
+		
+		return
 	end
 end
 

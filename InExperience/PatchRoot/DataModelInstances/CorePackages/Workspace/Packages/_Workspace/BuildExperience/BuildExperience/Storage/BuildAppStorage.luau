@@ -1,26 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 28.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local FFlagBuildAdUpsellModule = require(BuildExperience.Flags.FFlagBuildAdUpsell)
 local FFlagBuildAdUpsellPinnedModule = require(BuildExperience.Flags.FFlagBuildAdUpsellPinned)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
 local CreateAdCampaignCardStorageModule = require(script.Parent.createAdCampaignCardStorage)
 
-local function sanitizeCount(Value: number): number --[[ Line: 91 | Recovered 7 calls inlined by the compiler ]]
+local function _(Value: number): number
 	return if type(Value) == "number" and Value >= 0 then math.floor(Value) else 0
 end
 
-local function sanitizeDisplayCount(A: number): number
-	-- upvalues: sanitizeCount (copy)
-	return sanitizeCount(A)
+local _ = function(Value: number): number
+	return if type(Value) == "number" and Value >= 0 then math.floor(Value) else 0
 end
 
-local function getUtcDate(Text: string): string
+local _ = function(Text: string): string
 	return string.match(Text, "^(%d%d%d%d%-%d%d%-%d%d)")
 end
 
-local function isSameUtcDate(Text: string, Text1: string): boolean --[[ Line: 103 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(Text: string, Text1: string): boolean
 	return Text ~= nil and string.match(Text, "^(%d%d%d%d%-%d%d%-%d%d)") == string.match(Text1, "^(%d%d%d%d%-%d%d%-%d%d)")
 end
 
@@ -39,14 +35,14 @@ end
 local function pruneUniverseCap(EmptyAdUpsellScheduler)
 	local Count = 0
 	local v1 = nil
-	local LastTouchedOrder = math.huge
+	local LastTouchedOrder = 1e999
 	
-	for i, Univers in EmptyAdUpsellScheduler.universes do
+	for i, univers in EmptyAdUpsellScheduler.universes do
 		Count += 1
 		
-		if Univers.lastTouchedOrder < LastTouchedOrder or Univers.lastTouchedOrder == LastTouchedOrder and (v1 == nil or i < v1) then
+		if univers.lastTouchedOrder < LastTouchedOrder or univers.lastTouchedOrder == LastTouchedOrder and (v1 == nil or i < v1) then
 			v1 = i
-			LastTouchedOrder = Univers.lastTouchedOrder
+			LastTouchedOrder = univers.lastTouchedOrder
 		end
 	end
 	if Count > 50 and v1 ~= nil then
@@ -54,14 +50,14 @@ local function pruneUniverseCap(EmptyAdUpsellScheduler)
 		local Number: number? = tonumber(v1)
 		
 		if Number ~= nil then
-			for i = #EmptyAdUpsellScheduler.anchors, 1, -1 do
-				if EmptyAdUpsellScheduler.anchors[i].universeId == Number then
-					table.remove(EmptyAdUpsellScheduler.anchors, i)
+			for i1 = #EmptyAdUpsellScheduler.anchors, 1, -1 do
+				if EmptyAdUpsellScheduler.anchors[i1].universeId == Number then
+					table.remove(EmptyAdUpsellScheduler.anchors, i1)
 				end
 			end
-			for i1 = #EmptyAdUpsellScheduler.pendingMilestones, 1, -1 do
-				if EmptyAdUpsellScheduler.pendingMilestones[i1].universeId == Number then
-					table.remove(EmptyAdUpsellScheduler.pendingMilestones, i1)
+			for i2 = #EmptyAdUpsellScheduler.pendingMilestones, 1, -1 do
+				if EmptyAdUpsellScheduler.pendingMilestones[i2].universeId == Number then
+					table.remove(EmptyAdUpsellScheduler.pendingMilestones, i2)
 				end
 			end
 		end
@@ -69,7 +65,7 @@ local function pruneUniverseCap(EmptyAdUpsellScheduler)
 end
 
 local function sanitizeAdUpsellScheduler(Scheduler)
-	-- upvalues: makeEmptyAdUpsellScheduler (copy), pruneUniverseCap (copy), sanitizeCount (copy)
+	-- upvalues: makeEmptyAdUpsellScheduler (copy), pruneUniverseCap (copy)
 	if type(Scheduler) ~= "table" then
 		return (makeEmptyAdUpsellScheduler())
 	end
@@ -81,54 +77,54 @@ local function sanitizeAdUpsellScheduler(Scheduler)
 	local Count = 0
 	
 	if type(Scheduler.universes) == "table" then
-		for i, Univers in Scheduler.universes do
-			if type(i) == "string" and type(Univers) == "table" then
-				local LastTouchedOrder: number = Univers.lastTouchedOrder
-				local SanitizeCountResult: number = sanitizeCount(LastTouchedOrder)
-				Largest = math.max(Largest, SanitizeCountResult)
+		for i, univers in Scheduler.universes do
+			if type(i) == "string" and type(univers) == "table" then
+				local LastTouchedOrder: number = univers.lastTouchedOrder
+				local Floored: number = if type(LastTouchedOrder) == "number" and LastTouchedOrder >= 0 then math.floor(LastTouchedOrder) else 0
+				Largest = math.max(Largest, Floored)
 				EmptyAdUpsellScheduler.universes[i] = {
-					hasShownUpsell = Univers.hasShownUpsell == true,
-					dismissedPermanently = Univers.dismissedPermanently == true,
-					lastTouchedOrder = SanitizeCountResult
+					hasShownUpsell = univers.hasShownUpsell == true,
+					dismissedPermanently = univers.dismissedPermanently == true,
+					lastTouchedOrder = Floored
 				}
 				Count += 1
 			end
 		end
 	end
 	if type(Scheduler.anchors) == "table" then
-		for _, Anchor in Scheduler.anchors do
-			if type(Anchor) == "table" and type(Anchor.id) == "string" and type(Anchor.universeId) == "number" and type(Anchor.sessionId) == "string" and type(Anchor.order) == "number" then
-				local Largest1 = math.max(1, (math.floor(Anchor.order)))
+		for _, anchor in Scheduler.anchors do
+			if type(anchor) == "table" and type(anchor.id) == "string" and type(anchor.universeId) == "number" and type(anchor.sessionId) == "string" and type(anchor.order) == "number" then
+				local Largest1 = math.max(1, (math.floor(anchor.order)))
 				Largest = math.max(Largest, Largest1)
 				table.insert(EmptyAdUpsellScheduler.anchors, {
-					id = Anchor.id,
-					universeId = Anchor.universeId,
-					sessionId = Anchor.sessionId,
-					afterMessageKey = if type(Anchor.afterMessageKey) == "string" then Anchor.afterMessageKey else nil,
+					id = anchor.id,
+					universeId = anchor.universeId,
+					sessionId = anchor.sessionId,
+					afterMessageKey = if type(anchor.afterMessageKey) == "string" then anchor.afterMessageKey else nil,
 					order = Largest1,
-					impressed = Anchor.impressed == true
+					impressed = anchor.impressed == true
 				})
 			end
 		end
 	end
 	if type(Scheduler.pendingMilestones) == "table" then
-		for _, PendingMilestone in Scheduler.pendingMilestones do
-			if type(PendingMilestone) == "table" and type(PendingMilestone.id) == "string" and type(PendingMilestone.universeId) == "number" and (PendingMilestone.sessionId == nil or type(PendingMilestone.sessionId) == "string") and type(PendingMilestone.order) == "number" then
-				local Largest2 = math.max(1, (math.floor(PendingMilestone.order)))
+		for _, pendingMilestone in Scheduler.pendingMilestones do
+			if type(pendingMilestone) == "table" and type(pendingMilestone.id) == "string" and type(pendingMilestone.universeId) == "number" and (pendingMilestone.sessionId == nil or type(pendingMilestone.sessionId) == "string") and type(pendingMilestone.order) == "number" then
+				local Largest2 = math.max(1, (math.floor(pendingMilestone.order)))
 				Largest = math.max(Largest, Largest2)
 				table.insert(EmptyAdUpsellScheduler.pendingMilestones, {
-					id = PendingMilestone.id,
-					universeId = PendingMilestone.universeId,
-					sessionId = PendingMilestone.sessionId,
+					id = pendingMilestone.id,
+					universeId = pendingMilestone.universeId,
+					sessionId = pendingMilestone.sessionId,
 					order = Largest2
 				})
 			end
 		end
 	end
 	if type(Scheduler.recentEventIds) == "table" then
-		for _, RecentEventId in Scheduler.recentEventIds do
-			if type(RecentEventId) == "string" then
-				table.insert(EmptyAdUpsellScheduler.recentEventIds, RecentEventId)
+		for _, recentEventId in Scheduler.recentEventIds do
+			if type(recentEventId) == "string" then
+				table.insert(EmptyAdUpsellScheduler.recentEventIds, recentEventId)
 			end
 		end
 	end
@@ -138,17 +134,17 @@ local function sanitizeAdUpsellScheduler(Scheduler)
 	table.sort(EmptyAdUpsellScheduler.anchors, function(A, B): boolean
 		return A.order < B.order
 	end)
-	local T = {}
+	local t = {}
 	
-	for i = #EmptyAdUpsellScheduler.anchors, 1, -1 do
-		local Anchor = EmptyAdUpsellScheduler.anchors[i]
+	for i1 = #EmptyAdUpsellScheduler.anchors, 1, -1 do
+		local Anchor = EmptyAdUpsellScheduler.anchors[i1]
 		local Text: string = `{Anchor.universeId}:{Anchor.sessionId}`
-		local Entry = T[Text] or 0
+		local Entry = t[Text] or 0
 		
 		if Entry >= 10 then
-			table.remove(EmptyAdUpsellScheduler.anchors, i)
+			table.remove(EmptyAdUpsellScheduler.anchors, i1)
 		else
-			T[Text] = Entry + 1
+			t[Text] = Entry + 1
 		end
 	end
 	table.sort(EmptyAdUpsellScheduler.pendingMilestones, function(A, B): boolean
@@ -164,23 +160,23 @@ local function sanitizeAdUpsellScheduler(Scheduler)
 		table.remove(EmptyAdUpsellScheduler.recentEventIds, 1)
 	end
 	local NextOrder: number = Scheduler.nextOrder
-	EmptyAdUpsellScheduler.nextOrder = math.max(sanitizeCount(NextOrder), Largest + 1, 1)
+	EmptyAdUpsellScheduler.nextOrder = math.max(if type(NextOrder) == "number" and NextOrder >= 0 then math.floor(NextOrder) else 0, Largest + 1, 1)
 	
 	return EmptyAdUpsellScheduler
 end
 
 local function createBuildAppStorage(AppStorageService, HttpService)
-	-- upvalues: CreateAdCampaignCardStorageModule (copy), FFlagBuildAdUpsellModule (copy), makeEmptyAdUpsellScheduler (copy), sanitizeAdUpsellScheduler (copy), FFlagBuildAdUpsellPinnedModule (copy), pruneUniverseCap (copy), FFlagBuildAgentAdCampaignCardModule (copy), sanitizeCount (copy), isSameUtcDate (copy)
+	-- upvalues: CreateAdCampaignCardStorageModule (copy), FFlagBuildAdUpsellModule (copy), makeEmptyAdUpsellScheduler (copy), sanitizeAdUpsellScheduler (copy), FFlagBuildAdUpsellPinnedModule (copy), pruneUniverseCap (copy), FFlagBuildAgentAdCampaignCardModule (copy)
 	local v2 = nil
 	local Flag = false
-	local A = 0
-	local v3 = nil
+	local v3 = 0
+	local v4 = nil
 	local Flag1 = false
 	local Inverted = false
 	local Count = 0
 	local DelayedThread = nil
 	local Flag2 = false
-	local v4 = nil
+	local v5 = nil
 	
 	local function tryReadData()
 		-- upvalues: AppStorageService (copy), HttpService (copy)
@@ -220,7 +216,7 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 		end
 	end
 	
-	local function readData()
+	local function _()
 		-- upvalues: tryReadData (copy)
 		local _, TryReadDataResult2 = tryReadData()
 		
@@ -248,19 +244,19 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 		end) else false
 	end
 	
-	local function updateData(Callback: (any) -> ())
+	local _ = function(Callback: (any) -> ())
 		-- upvalues: tryReadData (copy), HttpService (copy), AppStorageService (copy)
 		local TryReadDataResult, TryReadDataResult2 = tryReadData()
-		local Enabled = nil
+		local v6 = nil
 		local TryReadDataResult1 = nil
 		
 		if TryReadDataResult then
-			Enabled = true
+			v6 = true
 			TryReadDataResult1 = TryReadDataResult2
 		else
-			Enabled, TryReadDataResult1 = tryReadData()
+			v6, TryReadDataResult1 = tryReadData()
 		end
-		if Enabled then
+		if v6 then
 			Callback(TryReadDataResult1)
 			local Success, Result = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
 			
@@ -275,9 +271,9 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 	end
 	
 	local function getAdCampaignCardStorage()
-		-- upvalues: v4 (ref), CreateAdCampaignCardStorageModule (upval), tryReadDataWithRetry (copy), tryReadDataStrict (copy), writeData (copy)
-		if v4 == nil then
-			v4 = CreateAdCampaignCardStorageModule({
+		-- upvalues: v5 (ref), CreateAdCampaignCardStorageModule (upval), tryReadDataWithRetry (copy), tryReadDataStrict (copy), writeData (copy)
+		if v5 == nil then
+			v5 = CreateAdCampaignCardStorageModule({
 				readData = function()
 					-- upvalues: tryReadDataWithRetry (upval), tryReadDataStrict (upval)
 					return tryReadDataWithRetry(tryReadDataStrict)
@@ -285,33 +281,33 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 				writeData = writeData
 			})
 		end
-		return v4
+		return v5
 	end
 	
 	local function loadAdUpsell()
-		-- upvalues: v3 (ref), Flag1 (ref), tryReadDataStrict (copy), makeEmptyAdUpsellScheduler (upval), sanitizeAdUpsellScheduler (upval)
-		if v3 ~= nil then
-			return true, v3
+		-- upvalues: v4 (ref), Flag1 (ref), tryReadDataStrict (copy), makeEmptyAdUpsellScheduler (upval), sanitizeAdUpsellScheduler (upval)
+		if v4 ~= nil then
+			return true, v4
 		end
 		if Flag1 then
 			return false, nil
 		end
 		local TryReadDataStrictResult, TryReadDataStrictResult2 = tryReadDataStrict()
 		local TryReadDataStrictResult1 = nil
-		local Enabled = nil
+		local v6 = nil
 		
 		if TryReadDataStrictResult then
-			Enabled = true
+			v6 = true
 			TryReadDataStrictResult1 = TryReadDataStrictResult2
 		else
-			Enabled, TryReadDataStrictResult1 = tryReadDataStrict()
+			v6, TryReadDataStrictResult1 = tryReadDataStrict()
 		end
-		if Enabled then
+		if v6 then
 			local AdUpsell = TryReadDataStrictResult1.adUpsell
 			local Copy = if type(AdUpsell) == "table" then table.clone(AdUpsell) else {}
 			Copy.dismissedPermanently = Copy.dismissedPermanently == true
 			Copy.scheduler = if Copy.dismissedPermanently then makeEmptyAdUpsellScheduler() else sanitizeAdUpsellScheduler(Copy.scheduler)
-			v3 = Copy
+			v4 = Copy
 			
 			return true, Copy
 		else
@@ -322,27 +318,27 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 	end
 	
 	local function persistCachedAdUpsell(p1)
-		-- upvalues: v3 (ref), tryReadData (copy), tryReadDataStrict (copy), HttpService (copy), AppStorageService (copy)
-		if v3 == nil then
+		-- upvalues: v4 (ref), tryReadData (copy), tryReadDataStrict (copy), HttpService (copy), AppStorageService (copy)
+		if v4 == nil then
 			return false
 		end
 		local TryReadData = if p1 then tryReadData else tryReadDataStrict
 		local TryReadDataResult, TryReadDataResult2 = TryReadData()
-		local Enabled = nil
+		local v6 = nil
 		local TryReadDataResult1 = nil
 		
 		if TryReadDataResult then
-			Enabled = true
+			v6 = true
 			TryReadDataResult1 = TryReadDataResult2
 		else
-			Enabled, TryReadDataResult1 = TryReadData()
+			v6, TryReadDataResult1 = TryReadData()
 		end
-		if Enabled then
+		if v6 then
 			local AdUpsell = TryReadDataResult1.adUpsell
 			local Copy = if type(AdUpsell) == "table" then table.clone(AdUpsell) else {}
-			local v5 = v3
-			Copy.dismissedPermanently = v5.dismissedPermanently
-			Copy.scheduler = v5.scheduler
+			local v7 = v4
+			Copy.dismissedPermanently = v7.dismissedPermanently
+			Copy.scheduler = v7.scheduler
 			TryReadDataResult1.adUpsell = Copy
 			local Success, Result = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
 			
@@ -358,7 +354,7 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 	
 	local function scheduleAdUpsellWriteRetry(p1)
 		-- upvalues: DelayedThread (ref), Count (ref), Inverted (ref), persistCachedAdUpsell (copy), Flag2 (ref), scheduleAdUpsellWriteRetry (copy)
-		if DelayedThread == nil and not (Count >= 3) then
+		if DelayedThread == nil and Count < 3 then
 			local function retryWrite()
 				-- upvalues: DelayedThread (upval), Inverted (upval), Count (upval), persistCachedAdUpsell (upval), Flag2 (upval), scheduleAdUpsellWriteRetry (upval)
 				DelayedThread = nil
@@ -370,12 +366,16 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 					Inverted = false
 					Count = 0
 					Flag2 = false
+					
+					return
 				else
 					scheduleAdUpsellWriteRetry(true)
 				end
 			end
 			
 			DelayedThread = if p1 then task.delay(1, retryWrite) else task.defer(retryWrite)
+			
+			return
 		end
 	end
 	
@@ -410,7 +410,7 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 		return PersistCachedAdUpsellResult
 	end
 	
-	local function getAdUpsellScheduler()
+	local _ = function()
 		-- upvalues: loadAdUpsell (copy)
 		local AdUpsell, AdUpsell2 = loadAdUpsell()
 		
@@ -421,7 +421,7 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 		end
 	end
 	
-	local function getOrCreateUniverseState(p1, p2)
+	local _ = function(p1, p2)
 		local Text = tostring(p2)
 		local Univers = p1.universes[Text]
 		
@@ -436,8 +436,8 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 		return Univers
 	end
 	
-	local function hasRecentEvent(Scheduler, Value): boolean --[[ Line: 594 | Recovered 1 call inlined by the compiler ]]
-		return table.find(Scheduler.recentEventIds, Value) ~= nil
+	local _ = function(p1, Value): boolean
+		return table.find(p1.recentEventIds, Value) ~= nil
 	end
 	
 	local function rememberEvent(Scheduler, EventId)
@@ -450,14 +450,14 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 	local function pruneAnchorCaps(Scheduler, UniverseId, SessionId)
 		local Count = 0
 		
-		for i, Anchor in Scheduler.anchors do
-			if Anchor.universeId == UniverseId and Anchor.sessionId == SessionId then
+		for i, anchor in Scheduler.anchors do
+			if anchor.universeId == UniverseId and anchor.sessionId == SessionId then
 				Count += 1
 			end
 		end
 		while Count > 10 do
-			for i, Anchor1 in Scheduler.anchors do
-				if Anchor1.universeId == UniverseId and Anchor1.sessionId == SessionId then
+			for i, anchor1 in Scheduler.anchors do
+				if anchor1.universeId == UniverseId and anchor1.sessionId == SessionId then
 					table.remove(Scheduler.anchors, i)
 					Count -= 1
 					break
@@ -496,33 +496,33 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 	end
 	
 	local function recordAdUpsellEvent(p1)
-		-- upvalues: loadAdUpsell (copy), Inverted (ref), persistAdUpsellMutation (copy), rememberEvent (copy), pruneUniverseCap (upval), addMilestone (copy), hasRecentEvent (copy)
+		-- upvalues: loadAdUpsell (copy), Inverted (ref), persistAdUpsellMutation (copy), rememberEvent (copy), pruneUniverseCap (upval), addMilestone (copy)
 		local AdUpsell, AdUpsell2 = loadAdUpsell()
 		local Flag = nil
-		local v5 = nil
+		local v6 = nil
 		local Scheduler = nil
 		
 		if AdUpsell and AdUpsell2 ~= nil then
 			Flag = true
-			v5 = AdUpsell2
+			v6 = AdUpsell2
 			Scheduler = AdUpsell2.scheduler
 		else
 			Flag = false
-			v5 = nil
+			v6 = nil
 			Scheduler = nil
 		end
-		if not Flag or v5 == nil or Scheduler == nil then
+		if not Flag or v6 == nil or Scheduler == nil then
 			return false, false
 		end
 		local Univers = Scheduler.universes[tostring(p1.universeId)]
 		
-		if v5.dismissedPermanently == true or Univers ~= nil and Univers.dismissedPermanently then
+		if v6.dismissedPermanently == true or Univers ~= nil and Univers.dismissedPermanently then
 			return true, false
 		end
 		if not p1.isEligiblePublish then
 			return true, false
 		end
-		if Univers ~= nil and Univers.hasShownUpsell or hasRecentEvent(Scheduler, p1.eventId) then
+		if Univers ~= nil and Univers.hasShownUpsell or table.find(Scheduler.recentEventIds, p1.eventId) ~= nil then
 			return not Inverted or persistAdUpsellMutation(), false
 		end
 		rememberEvent(Scheduler, p1.eventId)
@@ -564,27 +564,29 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 				return nil
 			end
 		end,
-		setChatDraft = function(p1, p2)
+		setChatDraft = function(Key, p1)
 			-- upvalues: tryReadData (copy), HttpService (copy), AppStorageService (copy)
-			local function v82(p3) --[[ Line: 366 | Recovered 1 call inlined by the compiler ]]
-				-- upvalues: p1 (copy), p2 (copy)
-				local Copy = if type(p3.chatDrafts) == "table" then table.clone(p3.chatDrafts) else {}
-				Copy[p1] = if p2 == "" then nil else p2
-				p3.chatDrafts = Copy
+			local function _(p2)
+				-- upvalues: Key (copy), p1 (copy)
+				local Copy = if type(p2.chatDrafts) == "table" then table.clone(p2.chatDrafts) else {}
+				Copy[Key] = if p1 == "" then nil else p1
+				p2.chatDrafts = Copy
 			end
 			
 			local TryReadDataResult, TryReadDataResult2 = tryReadData()
-			local Enabled = nil
+			local v6 = nil
 			local TryReadDataResult1 = nil
 			
 			if TryReadDataResult then
-				Enabled = true
+				v6 = true
 				TryReadDataResult1 = TryReadDataResult2
 			else
-				Enabled, TryReadDataResult1 = tryReadData()
+				v6, TryReadDataResult1 = tryReadData()
 			end
-			if Enabled then
-				v82(TryReadDataResult1)
+			if v6 then
+				local Copy = if type(TryReadDataResult1.chatDrafts) == "table" then table.clone(TryReadDataResult1.chatDrafts) else {}
+				Copy[Key] = if p1 == "" then nil else p1
+				TryReadDataResult1.chatDrafts = Copy
 				local Success, Result = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
 				
 				return if Success and type(Result) == "string" then pcall(function()
@@ -605,7 +607,7 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 		end,
 		setHadNoBuildAccess = function(p1, p2)
 			-- upvalues: tryReadData (copy), HttpService (copy), AppStorageService (copy)
-			local function v93(p3)
+			local function v94(p3)
 				-- upvalues: p1 (copy), p2 (copy)
 				local Copy = if type(p3.hadNoBuildAccessByUserId) == "table" then table.clone(p3.hadNoBuildAccessByUserId) else {}
 				Copy[p1] = if p2 then true else nil
@@ -613,17 +615,17 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			end
 			
 			local TryReadDataResult, TryReadDataResult2 = tryReadData()
-			local Enabled = nil
+			local v6 = nil
 			local TryReadDataResult1 = nil
 			
 			if TryReadDataResult then
-				Enabled = true
+				v6 = true
 				TryReadDataResult1 = TryReadDataResult2
 			else
-				Enabled, TryReadDataResult1 = tryReadData()
+				v6, TryReadDataResult1 = tryReadData()
 			end
-			if Enabled then
-				v93(TryReadDataResult1)
+			if v6 then
+				v94(TryReadDataResult1)
 				local Success, Result = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
 				
 				return if Success and type(Result) == "string" then pcall(function()
@@ -642,27 +644,29 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			
 			return type(DictationU13PolicyShownByUserId) == "table" and DictationU13PolicyShownByUserId[p1] == true
 		end,
-		setDictationU13PolicyShown = function(p1)
+		setDictationU13PolicyShown = function(Key)
 			-- upvalues: tryReadData (copy), HttpService (copy), AppStorageService (copy)
-			local function v104(p2) --[[ Line: 397 | Recovered 1 call inlined by the compiler ]]
-				-- upvalues: p1 (copy)
-				local Copy = if type(p2.dictationU13PolicyShownByUserId) == "table" then table.clone(p2.dictationU13PolicyShownByUserId) else {}
-				Copy[p1] = true
-				p2.dictationU13PolicyShownByUserId = Copy
+			local function _(p1)
+				-- upvalues: Key (copy)
+				local Copy = if type(p1.dictationU13PolicyShownByUserId) == "table" then table.clone(p1.dictationU13PolicyShownByUserId) else {}
+				Copy[Key] = true
+				p1.dictationU13PolicyShownByUserId = Copy
 			end
 			
 			local TryReadDataResult, TryReadDataResult2 = tryReadData()
-			local Enabled = nil
+			local v6 = nil
 			local TryReadDataResult1 = nil
 			
 			if TryReadDataResult then
-				Enabled = true
+				v6 = true
 				TryReadDataResult1 = TryReadDataResult2
 			else
-				Enabled, TryReadDataResult1 = tryReadData()
+				v6, TryReadDataResult1 = tryReadData()
 			end
-			if Enabled then
-				v104(TryReadDataResult1)
+			if v6 then
+				local Copy = if type(TryReadDataResult1.dictationU13PolicyShownByUserId) == "table" then table.clone(TryReadDataResult1.dictationU13PolicyShownByUserId) else {}
+				Copy[Key] = true
+				TryReadDataResult1.dictationU13PolicyShownByUserId = Copy
 				local Success, Result = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
 				
 				return if Success and type(Result) == "string" then pcall(function()
@@ -675,19 +679,19 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			end
 		end,
 		getUnpublishedPlaytestModeTooltipDisplayCount = function(): number
-			-- upvalues: tryReadData (copy), A (ref), sanitizeCount (upval)
+			-- upvalues: tryReadData (copy), v3 (ref)
 			local _, TryReadDataResult2 = tryReadData()
 			local UnpublishedPlaytestModeTooltipDisplayCount: number = TryReadDataResult2.unpublishedPlaytestModeTooltipDisplayCount
 			
-			return (math.max(sanitizeCount(UnpublishedPlaytestModeTooltipDisplayCount), A))
+			return (math.max(if type(UnpublishedPlaytestModeTooltipDisplayCount) == "number" and UnpublishedPlaytestModeTooltipDisplayCount >= 0 then math.floor(UnpublishedPlaytestModeTooltipDisplayCount) else 0, v3))
 		end,
 		incrementUnpublishedPlaytestModeTooltipDisplayCount = function()
-			-- upvalues: FFlagBuildAdUpsellModule (upval), A (ref), tryReadData (copy), HttpService (copy), AppStorageService (copy), sanitizeCount (upval)
+			-- upvalues: FFlagBuildAdUpsellModule (upval), v3 (ref), tryReadData (copy), HttpService (copy), AppStorageService (copy)
 			if not FFlagBuildAdUpsellModule then
 				local _, TryReadDataResult2_1 = tryReadData()
 				local UnpublishedPlaytestModeTooltipDisplayCount: number = TryReadDataResult2_1.unpublishedPlaytestModeTooltipDisplayCount
-				local NewLargest = math.max(sanitizeCount(UnpublishedPlaytestModeTooltipDisplayCount), A) + 1
-				A = NewLargest
+				local NewLargest = math.max(if type(UnpublishedPlaytestModeTooltipDisplayCount) == "number" and UnpublishedPlaytestModeTooltipDisplayCount >= 0 then math.floor(UnpublishedPlaytestModeTooltipDisplayCount) else 0, v3) + 1
+				v3 = NewLargest
 				TryReadDataResult2_1.unpublishedPlaytestModeTooltipDisplayCount = NewLargest
 				local Success, Result = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult2_1)
 				
@@ -697,31 +701,31 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 					AppStorageService:Flush()
 				end) else false
 			end
-			local B = A + 1
-			A = B
+			local v6 = v3 + 1
+			v3 = v6
 			
 			local function _(p1)
-				-- upvalues: B (copy), A (upval), sanitizeCount (upval)
+				-- upvalues: v6 (copy), v3 (upval)
 				local UnpublishedPlaytestModeTooltipDisplayCount: number = p1.unpublishedPlaytestModeTooltipDisplayCount
-				local Largest = math.max(sanitizeCount(UnpublishedPlaytestModeTooltipDisplayCount) + 1, B)
-				A = Largest
+				local Largest = math.max((if type(UnpublishedPlaytestModeTooltipDisplayCount) == "number" and UnpublishedPlaytestModeTooltipDisplayCount >= 0 then math.floor(UnpublishedPlaytestModeTooltipDisplayCount) else 0) + 1, v6)
+				v3 = Largest
 				p1.unpublishedPlaytestModeTooltipDisplayCount = Largest
 			end
 			
 			local TryReadDataResult, TryReadDataResult2 = tryReadData()
-			local Enabled = nil
+			local v7 = nil
 			local TryReadDataResult1 = nil
 			
 			if TryReadDataResult then
-				Enabled = true
+				v7 = true
 				TryReadDataResult1 = TryReadDataResult2
 			else
-				Enabled, TryReadDataResult1 = tryReadData()
+				v7, TryReadDataResult1 = tryReadData()
 			end
-			if Enabled then
+			if v7 then
 				local UnpublishedPlaytestModeTooltipDisplayCount: number = TryReadDataResult1.unpublishedPlaytestModeTooltipDisplayCount
-				local Largest = math.max(sanitizeCount(UnpublishedPlaytestModeTooltipDisplayCount) + 1, B)
-				A = Largest
+				local Largest = math.max((if type(UnpublishedPlaytestModeTooltipDisplayCount) == "number" and UnpublishedPlaytestModeTooltipDisplayCount >= 0 then math.floor(UnpublishedPlaytestModeTooltipDisplayCount) else 0) + 1, v6)
+				v3 = Largest
 				TryReadDataResult1.unpublishedPlaytestModeTooltipDisplayCount = Largest
 				local Success1, Result1 = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
 				
@@ -735,22 +739,22 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			end
 		end,
 		wasPushNotificationsUpsellShownToday = function(p1): boolean
-			-- upvalues: v2 (ref), tryReadData (copy), isSameUtcDate (upval)
+			-- upvalues: v2 (ref), tryReadData (copy)
 			local IsoDate: string = (p1 or DateTime.now()):ToIsoDate()
-			local Str: string = v2
+			local Text: string = v2
 			
-			if isSameUtcDate(Str, IsoDate) then
+			if Text ~= nil and string.match(Text, "^(%d%d%d%d%-%d%d%-%d%d)") == string.match(IsoDate, "^(%d%d%d%d%-%d%d%-%d%d)") then
 				return true
 			end
 			local _, TryReadDataResult2 = tryReadData()
 			local PushNotificationsUpsell = TryReadDataResult2.pushNotificationsUpsell
-			local Enabled = false
+			local IsMatchMatch = false
 			
 			if type(PushNotificationsUpsell) == "table" then
 				local LastShownAt: string = PushNotificationsUpsell.lastShownAt
-				Enabled = isSameUtcDate(LastShownAt, IsoDate)
+				IsMatchMatch = LastShownAt ~= nil and string.match(LastShownAt, "^(%d%d%d%d%-%d%d%-%d%d)") == string.match(IsoDate, "^(%d%d%d%d%-%d%d%-%d%d)")
 			end
-			return Enabled
+			return IsMatchMatch
 		end,
 		markPushNotificationsUpsellShown = function(p1)
 			-- upvalues: v2 (ref), FFlagBuildAdUpsellModule (upval), tryReadData (copy), HttpService (copy), AppStorageService (copy)
@@ -771,7 +775,7 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 					AppStorageService:Flush()
 				end) else false
 			end
-			local function v141(p2) --[[ Line: 446 | Recovered 1 call inlined by the compiler ]]
+			local function _(p2)
 				-- upvalues: IsoDate (copy)
 				local PushNotificationsUpsell = p2.pushNotificationsUpsell
 				local Copy = if type(PushNotificationsUpsell) == "table" then table.clone(PushNotificationsUpsell) else {}
@@ -780,17 +784,20 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			end
 			
 			local TryReadDataResult, TryReadDataResult2 = tryReadData()
-			local Enabled = nil
+			local v6 = nil
 			local TryReadDataResult1 = nil
 			
 			if TryReadDataResult then
-				Enabled = true
+				v6 = true
 				TryReadDataResult1 = TryReadDataResult2
 			else
-				Enabled, TryReadDataResult1 = tryReadData()
+				v6, TryReadDataResult1 = tryReadData()
 			end
-			if Enabled then
-				v141(TryReadDataResult1)
+			if v6 then
+				local PushNotificationsUpsell = TryReadDataResult1.pushNotificationsUpsell
+				local Copy = if type(PushNotificationsUpsell) == "table" then table.clone(PushNotificationsUpsell) else {}
+				Copy.lastShownAt = IsoDate
+				TryReadDataResult1.pushNotificationsUpsell = Copy
 				local Success1, Result1 = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
 				
 				return if Success1 and type(Result1) == "string" then pcall(function()
@@ -812,19 +819,19 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			-- upvalues: loadAdUpsell (copy)
 			local AdUpsell, AdUpsell2 = loadAdUpsell()
 			local Flag = nil
-			local v5 = nil
+			local v6 = nil
 			local Scheduler = nil
 			
 			if AdUpsell and AdUpsell2 ~= nil then
 				Flag = true
-				v5 = AdUpsell2
+				v6 = AdUpsell2
 				Scheduler = AdUpsell2.scheduler
 			else
 				Flag = false
-				v5 = nil
+				v6 = nil
 				Scheduler = nil
 			end
-			if not Flag or v5 == nil or Scheduler == nil then
+			if not Flag or v6 == nil or Scheduler == nil then
 				return {
 					isAvailable = false,
 					dismissedPermanently = true,
@@ -837,22 +844,22 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			local Anchors = {}
 			
 			if SessionId ~= nil then
-				for _, Anchor in Scheduler.anchors do
-					if Anchor.universeId == UniverseId and Anchor.sessionId == SessionId then
-						table.insert(Anchors, table.clone(Anchor))
+				for _, anchor in Scheduler.anchors do
+					if anchor.universeId == UniverseId and anchor.sessionId == SessionId then
+						table.insert(Anchors, table.clone(anchor))
 					end
 				end
 			end
 			local PendingMilestoneCount = 0
 			
-			for _, PendingMilestone in Scheduler.pendingMilestones do
-				if PendingMilestone.universeId == UniverseId and (SessionId == nil or PendingMilestone.sessionId == nil or PendingMilestone.sessionId == SessionId) then
+			for _, pendingMilestone in Scheduler.pendingMilestones do
+				if pendingMilestone.universeId == UniverseId and (SessionId == nil or pendingMilestone.sessionId == nil or pendingMilestone.sessionId == SessionId) then
 					PendingMilestoneCount += 1
 				end
 			end
 			return {
 				isAvailable = true,
-				dismissedPermanently = v5.dismissedPermanently == true or Univers ~= nil and Univers.dismissedPermanently,
+				dismissedPermanently = v6.dismissedPermanently == true or Univers ~= nil and Univers.dismissedPermanently,
 				hasShownUpsell = Univers ~= nil and Univers.hasShownUpsell,
 				anchors = Anchors,
 				pendingMilestoneCount = PendingMilestoneCount
@@ -870,40 +877,40 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			-- upvalues: loadAdUpsell (copy), FFlagBuildAdUpsellPinnedModule (upval), pruneAnchorCaps (copy), persistAdUpsellMutation (copy)
 			local AdUpsell, AdUpsell2 = loadAdUpsell()
 			local Flag = nil
-			local v6 = nil
+			local v7 = nil
 			local Scheduler = nil
 			
 			if AdUpsell and AdUpsell2 ~= nil then
 				Flag = true
-				v6 = AdUpsell2
+				v7 = AdUpsell2
 				Scheduler = AdUpsell2.scheduler
 			else
 				Flag = false
-				v6 = nil
+				v7 = nil
 				Scheduler = nil
 			end
-			if not Flag or v6 == nil or Scheduler == nil then
+			if not Flag or v7 == nil or Scheduler == nil then
 				return false
 			end
-			if v6.dismissedPermanently == true then
+			if v7.dismissedPermanently == true then
 				return true
 			end
 			local PendingMilestones = {}
 			local Flag1 = false
 			
-			for _, PendingMilestone in Scheduler.pendingMilestones do
-				if PendingMilestone.universeId == UniverseId and (PendingMilestone.sessionId == nil or PendingMilestone.sessionId == SessionId) and (FFlagBuildAdUpsellPinnedModule or p1 ~= nil) then
+			for _, pendingMilestone in Scheduler.pendingMilestones do
+				if pendingMilestone.universeId == UniverseId and (pendingMilestone.sessionId == nil or pendingMilestone.sessionId == SessionId) and (FFlagBuildAdUpsellPinnedModule or p1 ~= nil) then
 					table.insert(Scheduler.anchors, {
 						impressed = false,
-						id = PendingMilestone.id,
+						id = pendingMilestone.id,
 						universeId = UniverseId,
 						sessionId = SessionId,
 						afterMessageKey = if FFlagBuildAdUpsellPinnedModule then nil else p1,
-						order = PendingMilestone.order
+						order = pendingMilestone.order
 					})
 					Flag1 = true
 				else
-					table.insert(PendingMilestones, PendingMilestone)
+					table.insert(PendingMilestones, pendingMilestone)
 				end
 			end
 			if Flag1 then
@@ -940,11 +947,11 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			local Anchors = {}
 			local Flag1 = false
 			
-			for _, Anchor in Scheduler.anchors do
-				if Anchor.universeId == UniverseId and Anchor.sessionId == SessionId and (Anchor.afterMessageKey == nil or not p2[Anchor.afterMessageKey]) then
+			for _, anchor in Scheduler.anchors do
+				if anchor.universeId == UniverseId and anchor.sessionId == SessionId and (anchor.afterMessageKey == nil or not p2[anchor.afterMessageKey]) then
 					Flag1 = true
 				else
-					table.insert(Anchors, Anchor)
+					table.insert(Anchors, anchor)
 				end
 			end
 			if Flag1 then
@@ -959,27 +966,27 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			-- upvalues: loadAdUpsell (copy), Count (ref), Inverted (ref), Flag2 (ref), scheduleAdUpsellWriteRetry (copy)
 			local AdUpsell, AdUpsell2 = loadAdUpsell()
 			local Flag = nil
-			local v7 = nil
+			local v8 = nil
 			local Scheduler = nil
 			
 			if AdUpsell and AdUpsell2 ~= nil then
 				Flag = true
-				v7 = AdUpsell2
+				v8 = AdUpsell2
 				Scheduler = AdUpsell2.scheduler
 			else
 				Flag = false
-				v7 = nil
+				v8 = nil
 				Scheduler = nil
 			end
-			if not Flag or v7 == nil or Scheduler == nil or v7.dismissedPermanently == true then
+			if not Flag or v8 == nil or Scheduler == nil or v8.dismissedPermanently == true then
 				return false
 			end
-			for _, Anchor in Scheduler.anchors do
-				if Anchor.universeId == UniverseId and Anchor.sessionId == SessionId and Anchor.id == Id then
-					if Anchor.impressed then
+			for _, anchor in Scheduler.anchors do
+				if anchor.universeId == UniverseId and anchor.sessionId == SessionId and anchor.id == Id then
+					if anchor.impressed then
 						return false
 					else
-						Anchor.impressed = true
+						anchor.impressed = true
 						Count = 0
 						Inverted = true
 						Flag2 = Flag2 or false
@@ -992,7 +999,7 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			return false
 		end,
 		markAdUpsellDismissedPermanently = function(UniverseId): boolean
-			-- upvalues: loadAdUpsell (copy), tryReadData (copy), sanitizeAdUpsellScheduler (upval), v3 (ref), Flag1 (ref), Count (ref), persistCachedAdUpsell (copy), Inverted (ref), Flag2 (ref), scheduleAdUpsellWriteRetry (copy), DelayedThread (ref)
+			-- upvalues: loadAdUpsell (copy), tryReadData (copy), sanitizeAdUpsellScheduler (upval), v4 (ref), Flag1 (ref), Count (ref), persistCachedAdUpsell (copy), Inverted (ref), Flag2 (ref), scheduleAdUpsellWriteRetry (copy), DelayedThread (ref)
 			local AdUpsell, AdUpsell2 = loadAdUpsell()
 			
 			if AdUpsell and AdUpsell2 ~= nil and AdUpsell2.dismissedPermanently == true then
@@ -1013,11 +1020,11 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 				local Copy = if type(TryReadDataResult1.adUpsell) == "table" then table.clone(TryReadDataResult1.adUpsell) else {}
 				Copy.dismissedPermanently = Copy.dismissedPermanently == true
 				Copy.scheduler = sanitizeAdUpsellScheduler(Copy.scheduler)
-				v3 = Copy
+				v4 = Copy
 				Flag1 = false
 				Enabled = true
 			end
-			local Scheduler = v3.scheduler
+			local Scheduler = v4.scheduler
 			local Text = tostring(UniverseId)
 			local Univers = Scheduler.universes[Text]
 			
@@ -1033,17 +1040,17 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			Univers.dismissedPermanently = true
 			local Anchors = {}
 			
-			for _, Anchor in Scheduler.anchors do
-				if Anchor.universeId ~= UniverseId then
-					table.insert(Anchors, Anchor)
+			for _, anchor in Scheduler.anchors do
+				if anchor.universeId ~= UniverseId then
+					table.insert(Anchors, anchor)
 				end
 			end
 			Scheduler.anchors = Anchors
 			local PendingMilestones = {}
 			
-			for _, PendingMilestone in Scheduler.pendingMilestones do
-				if PendingMilestone.universeId ~= UniverseId then
-					table.insert(PendingMilestones, PendingMilestone)
+			for _, pendingMilestone in Scheduler.pendingMilestones do
+				if pendingMilestone.universeId ~= UniverseId then
+					table.insert(PendingMilestones, pendingMilestone)
 				end
 			end
 			Scheduler.pendingMilestones = PendingMilestones
@@ -1094,7 +1101,7 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 					AppStorageService:Flush()
 				end) else false
 			end
-			local function v229(p3) --[[ Line: 886 | Recovered 1 call inlined by the compiler ]]
+			local function _(p3)
 				local PushNotificationsUpsell = p3.pushNotificationsUpsell
 				local Copy = if type(PushNotificationsUpsell) == "table" then table.clone(PushNotificationsUpsell) else {}
 				Copy.dismissedPermanently = true
@@ -1102,17 +1109,20 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			end
 			
 			local TryReadDataResult, TryReadDataResult2 = tryReadData()
-			local Enabled = nil
+			local v9 = nil
 			local TryReadDataResult1 = nil
 			
 			if TryReadDataResult then
-				Enabled = true
+				v9 = true
 				TryReadDataResult1 = TryReadDataResult2
 			else
-				Enabled, TryReadDataResult1 = tryReadData()
+				v9, TryReadDataResult1 = tryReadData()
 			end
-			if Enabled then
-				v229(TryReadDataResult1)
+			if v9 then
+				local PushNotificationsUpsell = TryReadDataResult1.pushNotificationsUpsell
+				local Copy = if type(PushNotificationsUpsell) == "table" then table.clone(PushNotificationsUpsell) else {}
+				Copy.dismissedPermanently = true
+				TryReadDataResult1.pushNotificationsUpsell = Copy
 				local Success1, Result1 = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
 				
 				return if Success1 and type(Result1) == "string" then pcall(function()
@@ -1125,14 +1135,14 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 			end
 		end,
 		clearSessionCacheForTests = function()
-			-- upvalues: FFlagBuildAgentAdCampaignCardModule (upval), v4 (ref), v2 (ref), Flag (ref), A (ref), v3 (ref), Flag1 (ref), Inverted (ref), Count (ref), DelayedThread (ref), Flag2 (ref)
-			if FFlagBuildAgentAdCampaignCardModule and v4 ~= nil then
-				v4.reset()
+			-- upvalues: FFlagBuildAgentAdCampaignCardModule (upval), v5 (ref), v2 (ref), Flag (ref), v3 (ref), v4 (ref), Flag1 (ref), Inverted (ref), Count (ref), DelayedThread (ref), Flag2 (ref)
+			if FFlagBuildAgentAdCampaignCardModule and v5 ~= nil then
+				v5.reset()
 			end
 			v2 = nil
 			Flag = false
-			A = 0
-			v3 = nil
+			v3 = 0
+			v4 = nil
 			Flag1 = false
 			Inverted = false
 			Count = 0

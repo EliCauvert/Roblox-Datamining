@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local LightningBoltInfo = { name = "lightning-bolt", variant = "Regular" }
+local config = { name = "lightning-bolt", variant = "Regular" }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), LightningBoltInfo (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), config (copy)
 	if p1.isFullWidth then
 		return ReactModule.createElement(FoundationModule.Button, {
 			fillBehavior = FoundationModule.Enums.FillBehavior.Fit,
@@ -18,7 +15,7 @@ return ReactModule.memo(function(p1)
 			ref = p1.buttonRef
 		})
 	else
-		local Icon = p1.icon or LightningBoltInfo
+		local Icon = p1.icon or config
 		
 		return ReactModule.createElement(FoundationModule.IconButton, {
 			isCircular = true,

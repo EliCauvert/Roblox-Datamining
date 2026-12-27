@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local DependenciesModule = require(script:FindFirstAncestor("FriendsLanding").dependencies)
+﻿local DependenciesModule = require(script:FindFirstAncestor("FriendsLanding").dependencies)
 local Promise = DependenciesModule.Promise
 local T = DependenciesModule.t
 local FriendsNetworking = DependenciesModule.FriendsNetworking

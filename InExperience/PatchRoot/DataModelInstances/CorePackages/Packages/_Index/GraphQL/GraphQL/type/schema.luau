@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuaUtils = Parent.luaUtils
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -52,93 +49,94 @@ Module.__index = Module
 
 function Module.new(Message)
 	-- upvalues: Module (ref), DevAssertFunction (copy), IsObjectLikeFunction (copy), Array (copy), InspectFunction (copy), ToObjMapFunction (copy), SpecifiedDirectives (copy), Set (copy), Callback (ref), IsNotNillishFunction (copy), IsDirectiveFunction (copy), Schema (copy), Map (copy), IsNillishFunction (copy), Error1 (copy), IsInterfaceTypeFunction (copy), IsObjectTypeFunction (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.__validationErrors = nil
+	local self = setmetatable({}, Module)
+	self.__validationErrors = nil
 	
 	if Message.assumeValid == true then
-		Meta.__validationErrors = {}
+		self.__validationErrors = {}
 	end
 	DevAssertFunction(IsObjectLikeFunction(Message), "Must provide configuration object.")
 	DevAssertFunction(not Message.types or Array.isArray(Message.types), ("\"types\" must be Array if provided but got: %s."):format(InspectFunction(Message.types)))
 	DevAssertFunction(not Message.directives or Array.isArray(Message.directives), "\"directives\" must be Array if provided but got: " .. ("%s."):format(InspectFunction(Message.directives)))
-	Meta.description = Message.description
-	Meta.extensions = if Message.extensions then ToObjMapFunction(Message.extensions) else nil
-	Meta.astNode = Message.astNode
-	Meta.extensionASTNodes = Message.extensionASTNodes
-	Meta._queryType = Message.query
-	Meta._mutationType = Message.mutation
-	Meta._subscriptionType = Message.subscription
-	Meta._directives = Message.directives or SpecifiedDirectives
+	self.description = Message.description
+	self.extensions = if Message.extensions then ToObjMapFunction(Message.extensions) else nil
+	self.astNode = Message.astNode
+	self.extensionASTNodes = Message.extensionASTNodes
+	self._queryType = Message.query
+	self._mutationType = Message.mutation
+	self._subscriptionType = Message.subscription
+	self._directives = Message.directives or SpecifiedDirectives
 	local NewSet = Set.new()
-	
-	for _, Value in ipairs(Message.types or {}) do
-		NewSet:add(Value)
+	local Iterator = ipairs
+	local Types = Message.types or {}
+	for _, value in Iterator(Types) do
+		NewSet:add(value)
 	end
 	if Message.types ~= nil then
-		for _, Type in ipairs(Message.types) do
-			NewSet:delete(Type)
-			Callback(Type, NewSet)
+		for _, _type in ipairs(Message.types) do
+			NewSet:delete(_type)
+			Callback(_type, NewSet)
 		end
 	end
-	if IsNotNillishFunction(Meta._queryType) then
-		Callback(Meta._queryType, NewSet)
+	if IsNotNillishFunction(self._queryType) then
+		Callback(self._queryType, NewSet)
 	end
-	if IsNotNillishFunction(Meta._mutationType) then
-		Callback(Meta._mutationType, NewSet)
+	if IsNotNillishFunction(self._mutationType) then
+		Callback(self._mutationType, NewSet)
 	end
-	if IsNotNillishFunction(Meta._subscriptionType) then
-		Callback(Meta._subscriptionType, NewSet)
+	if IsNotNillishFunction(self._subscriptionType) then
+		Callback(self._subscriptionType, NewSet)
 	end
-	for _, Directive in ipairs(Meta._directives) do
-		if IsDirectiveFunction(Directive) then
-			for _, Arg in ipairs(Directive.args) do
-				Callback(Arg.type, NewSet)
+	for _, directive in ipairs(self._directives) do
+		if IsDirectiveFunction(directive) then
+			for _, arg in ipairs(directive.args) do
+				Callback(arg.type, NewSet)
 			end
 		end
 	end
 	Callback(Schema, NewSet)
-	Meta._typeMap = Map.new()
-	Meta._subTypeMap = Map.new()
-	Meta._implementationsMap = Map.new()
+	self._typeMap = Map.new()
+	self._subTypeMap = Map.new()
+	self._implementationsMap = Map.new()
 	
-	for _, Value1 in NewSet do
-		if not IsNillishFunction(Value1) then
-			local Name = if typeof(Value1) == "table" then Value1.name else tostring(Value1)
+	for _, value1 in NewSet do
+		if not IsNillishFunction(value1) then
+			local Name = if typeof(value1) == "table" then value1.name else tostring(value1)
 			DevAssertFunction(Name and Name ~= "", "One of the provided types for building the Schema is missing a name.")
 			
-			if Meta._typeMap:has(Name) then
+			if self._typeMap:has(Name) then
 				error(Error1.new(("Schema must contain uniquely named types but contains multiple types named \"%s\"."):format(Name)))
 			end
-			Meta._typeMap:set(Name, Value1)
+			self._typeMap:set(Name, value1)
 			
-			if IsInterfaceTypeFunction(Value1) then
-				for _, Interface in ipairs(Value1:getInterfaces()) do
-					if IsInterfaceTypeFunction(Interface) then
-						local GetResult = Meta._implementationsMap:get(Interface.name)
+			if IsInterfaceTypeFunction(value1) then
+				for _, interface in ipairs(value1:getInterfaces()) do
+					if IsInterfaceTypeFunction(interface) then
+						local GetResult = self._implementationsMap:get(interface.name)
 						
 						if GetResult == nil then
 							GetResult = { objects = {}, interfaces = {} }
-							Meta._implementationsMap:set(Interface.name, GetResult)
+							self._implementationsMap:set(interface.name, GetResult)
 						end
-						table.insert(GetResult.interfaces, Value1)
+						table.insert(GetResult.interfaces, value1)
 					end
 				end
-			elseif IsObjectTypeFunction(Value1) then
-				for _, Interface in ipairs(Value1:getInterfaces()) do
-					if IsInterfaceTypeFunction(Interface) then
-						local GetResult = Meta._implementationsMap:get(Interface.name)
+			elseif IsObjectTypeFunction(value1) then
+				for _, interface1 in ipairs(value1:getInterfaces()) do
+					if IsInterfaceTypeFunction(interface1) then
+						local GetResult = self._implementationsMap:get(interface1.name)
 						
 						if GetResult == nil then
 							GetResult = { objects = {}, interfaces = {} }
-							Meta._implementationsMap:set(Interface.name, GetResult)
+							self._implementationsMap:set(interface1.name, GetResult)
 						end
-						table.insert(GetResult.objects, Value1)
+						table.insert(GetResult.objects, value1)
 					end
 				end
 			end
 		end
 	end
-	return Meta
+	return self
 end
 
 function Module:getQueryType()
@@ -161,13 +159,9 @@ function Module:getType(p1)
 	return self:getTypeMap()[p1]
 end
 
-function Module:getPossibleTypes(p1)
+function Module.getPossibleTypes(p1, p2)
 	-- upvalues: IsUnionTypeFunction (copy)
-	if IsUnionTypeFunction(p1) then
-		return p1:getTypes()
-	else
-		return self:getImplementations(p1).objects
-	end
+	return if IsUnionTypeFunction(p2) then p2:getTypes() else p1:getImplementations(p2).objects
 end
 
 function Module:getImplementations(p1)
@@ -182,17 +176,17 @@ function Module:isSubType(p1, p2): boolean
 		SubType = {}
 		
 		if IsUnionTypeFunction(p1) then
-			for _, Type in ipairs(p1:getTypes()) do
-				SubType[Type.name] = true
+			for _, _type in ipairs(p1:getTypes()) do
+				SubType[_type.name] = true
 			end
 		else
 			local Implementations = self:getImplementations(p1)
 			
-			for _, Object in ipairs(Implementations.objects) do
-				SubType[Object.name] = true
+			for _, object in ipairs(Implementations.objects) do
+				SubType[object.name] = true
 			end
-			for _, Interface in ipairs(Implementations.interfaces) do
-				SubType[Interface.name] = true
+			for _, interface in ipairs(Implementations.interfaces) do
+				SubType[interface.name] = true
 			end
 		end
 		self._subTypeMap:set(p1.name, SubType)
@@ -240,25 +234,25 @@ Callback = function(Type, NewResult)
 		NewResult:add(NamedType)
 		
 		if IsUnionTypeFunction(NamedType) then
-			for _, Type1 in ipairs(NamedType:getTypes()) do
-				Callback(Type1, NewResult)
+			for _, _type in ipairs(NamedType:getTypes()) do
+				Callback(_type, NewResult)
 			end
 			return NewResult
 		elseif IsObjectTypeFunction(NamedType) or IsInterfaceTypeFunction(NamedType) then
-			for _, Interface in ipairs(NamedType:getInterfaces()) do
-				Callback(Interface, NewResult)
+			for _, interface in ipairs(NamedType:getInterfaces()) do
+				Callback(interface, NewResult)
 			end
-			for _, Value in ipairs(NamedType:getFields():values()) do
-				Callback(Value.type, NewResult)
+			for _, value in ipairs(NamedType:getFields():values()) do
+				Callback(value.type, NewResult)
 				
-				for _, Arg in ipairs(Value.args) do
-					Callback(Arg.type, NewResult)
+				for _, arg in ipairs(value.args) do
+					Callback(arg.type, NewResult)
 				end
 			end
 			return NewResult
 		elseif IsInputObjectTypeFunction(NamedType) then
-			for _, Value1 in ipairs(NamedType:getFields():values()) do
-				Callback(Value1.type, NewResult)
+			for _, value1 in ipairs(NamedType:getFields():values()) do
+				Callback(value1.type, NewResult)
 			end
 		end
 	end

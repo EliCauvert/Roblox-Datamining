@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local MarkdownModule = require(Parent.Markdown)
@@ -25,7 +22,6 @@ local MarkdownViewer = MarkdownModule.Components.MarkdownViewer
 
 local function AgentPlanSheet(p1)
 	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FoundationModule (copy), ReactModule (copy), GetMarkdownRendererPropsModule (copy), Sheet (copy), Text (copy), View (copy), MarkdownViewer (copy), FFlagBuildExperienceMarkdownCommonMarkProfileModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction({ overview = LocalizationStringsModule.AGENT_PLAN_OVERVIEW })
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local Default = UseTokensResult.Color.Content.Default
 	
@@ -50,7 +46,7 @@ local function AgentPlanSheet(p1)
 				Overview = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
 					tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-left content-default",
-					Text = UseLocalizationResult.overview
+					Text = UseLocalizationFunction({ overview = LocalizationStringsModule.AGENT_PLAN_OVERVIEW }).overview
 				}),
 				Body = ReactModule.createElement(MarkdownViewer, {
 					Markdown = p1.textContent,
@@ -79,20 +75,6 @@ return function(p1)
 	local TestId = p1.testId or "agent-plan-card"
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseChatCardEmphasisModuleResult = UseChatCardEmphasisModule(if p1.isBuildDisabled == true then nil else ChatCardPriorityModule.AgentProposal)
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy)
-		if p1.isBuildDisabled ~= true then
-			p1.onBuild()
-		end
-	end, { p1.isBuildDisabled, p1.onBuild })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(true)
-	end, {})
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(false)
-	end, {})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Card = ReactModule.createElement(AgentCardModule, {
@@ -109,7 +91,14 @@ return function(p1)
 					variant = if UseChatCardEmphasisModuleResult == false then ButtonVariant.SoftEmphasis else ButtonVariant.Emphasis,
 					fillBehavior = FillBehavior.Fill,
 					isDisabled = p1.isBuildDisabled == true,
-					onActivated = UseResult,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: p1 (copy)
+						if p1.isBuildDisabled ~= true then
+							p1.onBuild()
+							
+							return
+						end
+					end, { p1.isBuildDisabled, p1.onBuild }),
 					testId = `{TestId}-build-button`
 				}),
 				View = ReactModule.createElement(Button, {
@@ -118,7 +107,10 @@ return function(p1)
 					size = InputSize.Small,
 					variant = ButtonVariant.Standard,
 					fillBehavior = FillBehavior.Fill,
-					onActivated = UseResult1,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseStateResult2 (copy)
+						UseStateResult2(true)
+					end, {}),
 					testId = `{TestId}-view-button`
 				})
 			})
@@ -127,7 +119,10 @@ return function(p1)
 			title = p1.title,
 			textContent = p1.textContent,
 			isOpen = UseStateResult,
-			onClose = UseResult2,
+			onClose = ReactModule.useCallback(function()
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(false)
+			end, {}),
 			testId = `{TestId}-sheet`
 		})
 	})

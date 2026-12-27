@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoduxModule = require(CorePackages.Packages.Rodux)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Parent = script.Parent.Parent
-local Parent1 = Parent.Parent
 local InspectAndBuyReducerModule = require(Parent.Reducers.InspectAndBuyReducer)
 local ConstantsModule = require(Parent.Constants)
 local CompactViewModule = require(Parent.CompactView)
 local WideViewModule = require(Parent.WideView)
-local RenderWithCoreScriptsStyleProviderModule = require(Parent1.Common.renderWithCoreScriptsStyleProvider)
+local RenderWithCoreScriptsStyleProviderModule = require(Parent.Parent.Common.renderWithCoreScriptsStyleProvider)
 local InspectAndBuyContextModule = require(Parent.Components.InspectAndBuyContext)
 local TestContainer = RoactModule.Component:extend("TestContainer")
 

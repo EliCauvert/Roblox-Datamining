@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.3ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local ReactModule = require(Parent.React)
@@ -46,10 +43,10 @@ local FFlagLuaAppCompositionAlways = SharedFlagsModule.FFlagLuaAppCompositionAlw
 local FFlagLuaAppUseFrameBoundsImpressions = SharedFlagsModule.FFlagLuaAppUseFrameBoundsImpressions
 local FFlagSduiCarouselUseNestedImpressionsFeedContext = SharedFlagsModule.FFlagSduiCarouselUseNestedImpressionsFeedContext
 local FFlagSduiPreferredTextSizeLineBudgets = SharedFlagsModule.FFlagSduiPreferredTextSizeLineBudgets
-local T = {}
+local t = {}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), ReactModule (copy), CryoModule (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), FindAnalyticsFieldFunction (copy), T (copy), SduiBuilder (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), FFlagSduiCarouselUseNestedImpressionsFeedContext (copy), GetImpressionsTagModule (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), SendLegacyGameImpressionsForSduiModule (copy), UseTokensFunction (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), UsePreferredTextSizeLineBudgetFunction (copy), ItemHeightModeModule (copy), UseUniformItemHeightModule (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiCollectionAnalyticsBuilder (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), HoverTileCoordinator (copy), UseScrollTelemetryCallbackModule (copy), CollectionCarousel (copy), SduiFeedContext (copy), WaitForPropWrapper (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), ScreenSizeImpressionsTracker (copy), ScrollDetector (copy)
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), ReactModule (copy), CryoModule (copy), FFlagLuaAppLayoutParamsInContext (copy), SignalsReactModule (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), FindAnalyticsFieldFunction (copy), t (copy), SduiBuilder (copy), UseCollectionAnalyticsContextFunction (copy), UseCollectionImpressionsSignalFunction (copy), FFlagSduiCarouselUseNestedImpressionsFeedContext (copy), GetImpressionsTagModule (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), SendLegacyGameImpressionsForSduiModule (copy), UseTokensFunction (copy), FFlagSduiPreferredTextSizeLineBudgets (copy), UsePreferredTextSizeLineBudgetFunction (copy), ItemHeightModeModule (copy), UseUniformItemHeightModule (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiCollectionAnalyticsBuilder (copy), GetSduiComponentWrapperFunction (copy), SduiCollectionItemModule (copy), HoverTileCoordinator (copy), UseScrollTelemetryCallbackModule (copy), CollectionCarousel (copy), SduiFeedContext (copy), WaitForPropWrapper (copy), FFlagLuaAppUseFrameBoundsImpressions (copy), FrameBoundsImpressionsTracker (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), ScreenSizeImpressionsTracker (copy), ScrollDetector (copy)
 	local FFlagLuaAppCompositionAlways1 = FFlagLuaAppCompositionAlways or (p1.appCompositionEnabled or p1.sduiContext.appCompositionEnabled)
 	local LayoutOrder = p1.layoutOrder
 	local SduiContext = p1.sduiContext
@@ -59,9 +56,9 @@ return ReactModule.memo(function(p1)
 		if not p1.items then
 			return {}
 		end
-		for _, Item in p1.items do
-			if p1.itemTemplateKey and Item.templateKey == nil then
-				Item.templateKey = p1.itemTemplateKey
+		for _, item in p1.items do
+			if p1.itemTemplateKey and item.templateKey == nil then
+				item.templateKey = p1.itemTemplateKey
 			end
 		end
 		if not p1.maxItemsToShow or p1.maxItemsToShow >= #p1.items then
@@ -69,9 +66,10 @@ return ReactModule.memo(function(p1)
 		end
 		local List = {}
 		
-		for i, Item in p1.items do
+		for i, item1 in p1.items do
 			if i ~= p1.maxItemsToShow + 1 then
-				table.insert(List, Item)
+				table.insert(List, item1)
+				continue
 			elseif not p1.overflowItem then
 				break
 			else
@@ -108,8 +106,7 @@ return ReactModule.memo(function(p1)
 		return SduiContext.getPageLayoutConfig(p1.collectionItemSize)(p2)
 	end, { p1.collectionItemSize, SduiContext.getPageLayoutConfig }))) else UseCollectionLayoutParamsFunction(p1.collectionItemSize or CollectionItemSize.Small, UseStateResult, false, JoinResult)
 	local CountUseMemoResult: number = if UseMemoResult then #UseMemoResult else 0
-	local ComponentType = FindAnalyticsFieldFunction("componentType", p1.analyticsContext.analyticsData or T) or SduiBuilder.getComponentType(p1.componentConfig, SduiContext)
-	local UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2 = UseCollectionAnalyticsContextFunction(p1.analyticsContext, ComponentType, CountUseMemoResult, CountUseMemoResult, SduiContext, p1.startRow, p1.componentConfig.__isClientBinding)
+	local UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2 = UseCollectionAnalyticsContextFunction(p1.analyticsContext, FindAnalyticsFieldFunction("componentType", p1.analyticsContext.analyticsData or t) or SduiBuilder.getComponentType(p1.componentConfig, SduiContext), CountUseMemoResult, CountUseMemoResult, SduiContext, p1.startRow, p1.componentConfig.__isClientBinding)
 	local UseRefResult1 = ReactModule.useRef({})
 	local UseCollectionImpressionsSignalResult, UseCollectionImpressionsSignalResult2 = UseCollectionImpressionsSignalFunction(p1.scrollViewPositionChangedSignal)
 	local UseMemoResult1 = if FFlagSduiCarouselUseNestedImpressionsFeedContext then ReactModule.useMemo(function()
@@ -139,12 +136,13 @@ return ReactModule.memo(function(p1)
 				SendLegacyGameImpressionsForSduiModule(List, UseRefResult1.current, UseMemoResult, UseCollectionAnalyticsContextResult, UseCollectionAnalyticsContextResult2.current, p1.startRow, SduiContext, nil, nil, ImpressionsTagModule)
 			end
 			ReportUnifiedLoggingImpressionsFunction(SduiContext, List, UseRefResult1.current, UseCollectionAnalyticsContextResult2.current, p1.startRow)
+			
+			return
 		elseif List and #List > 0 then
-			local StringifyValueResult = if UseCollectionAnalyticsContextResult then SduiParseHelpers.stringifyValue(UseCollectionAnalyticsContextResult.analyticsData) else nil
 			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogImpressions, {
 				componentType = "CollectionCarousel",
 				name = ImpressionsTagModule,
-				message = `Failed to log impressions. No configs. indexes: {table.concat(List, ",")} analytics: {StringifyValueResult}`
+				message = `Failed to log impressions. No configs. indexes: {table.concat(List, ",")} analytics: {if UseCollectionAnalyticsContextResult then SduiParseHelpers.stringifyValue(UseCollectionAnalyticsContextResult.analyticsData) else nil}`
 			}, SduiContext.appPage)
 		end
 	end, {
@@ -169,110 +167,106 @@ return ReactModule.memo(function(p1)
 	elseif p1.itemHeightMode ~= ItemHeightModeModule.Auto then
 		ItemHeightFromWidth = p1.itemHeightFromWidth
 	end
-	local Enabled: boolean = ItemHeightFromWidth == nil and #UseMemoResult > 0
-	local UseResult3 = ReactModule.useCallback(function(Scale1)
-		-- upvalues: IsItemHeightModeMatch (copy), UseUniformItemHeightModuleResult (copy), ItemHeightFromWidth (ref), Scale (copy), UsePreferredTextSizeLineBudgetResult (ref)
-		if IsItemHeightModeMatch then
-			local MeasuredMaxHeight: number = UseUniformItemHeightModuleResult.measuredMaxHeight
+	local v1: boolean = ItemHeightFromWidth == nil and #UseMemoResult > 0
+	local Element = ReactModule.createElement(CollectionCarousel, {
+		collectionItemSize = if FFlagLuaAppCompositionAlways1 then p1.collectionItemSize else nil,
+		onReachedThresholdFromEnd = p1.onScrollToEnd,
+		thresholdFromEnd = p1.scrollThresholdFromEnd,
+		containerRef = UseStateResult2,
+		scrollingFrameRef = UseRefResult,
+		getItemHeight = ReactModule.useCallback(function(p2)
+			-- upvalues: IsItemHeightModeMatch (copy), UseUniformItemHeightModuleResult (copy), ItemHeightFromWidth (ref), Scale (copy), UsePreferredTextSizeLineBudgetResult (ref)
+			if IsItemHeightModeMatch then
+				local MeasuredMaxHeight: number = UseUniformItemHeightModuleResult.measuredMaxHeight
+				
+				return if MeasuredMaxHeight and MeasuredMaxHeight > 0 then MeasuredMaxHeight else 0
+			else
+				return if ItemHeightFromWidth then p2 * ItemHeightFromWidth.Scale + ItemHeightFromWidth.Offset * Scale + (UsePreferredTextSizeLineBudgetResult or 0) else 0
+			end
+		end, {
+			IsItemHeightModeMatch,
+			ItemHeightFromWidth,
+			UseUniformItemHeightModuleResult.measuredMaxHeight,
+			Scale,
+			if FFlagSduiPreferredTextSizeLineBudgets then UsePreferredTextSizeLineBudgetResult else nil
+		}),
+		items = UseMemoResult,
+		renderItem = ReactModule.useCallback(function(ComponentConfig, Index, Size, _)
+			-- upvalues: SduiContext (copy), SduiErrors (upval), ImpressionsTagModule (copy), ReactModule (upval), FindAnalyticsFieldFunction (upval), t (upval), SduiBuilder (upval), FFlagSduiErrorPaths (upval), AddSduiErrorContextFieldsFunction (upval), UseRefResult1 (copy), SduiCollectionAnalyticsBuilder (upval), GetSduiComponentWrapperFunction (upval), UseCollectionAnalyticsContextResult (copy), p1 (copy), IsItemHeightModeMatch (copy), HasMeasuredMaxHeight (copy), SduiCollectionItemModule (upval), v1 (copy), OnItemSizeChanged (copy), UseUniformItemHeightModuleResult (copy)
+			if not ComponentConfig then
+				SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilItem, {
+					componentType = "CollectionCarousel",
+					name = ImpressionsTagModule,
+					message = `Nil item in CollectionCarousel.renderItem at index {Index}`
+				}, SduiContext.appPage)
+				
+				return ReactModule.createElement(ReactModule.Fragment), "nil"
+			end
+			local ComponentType = FindAnalyticsFieldFunction("componentType", ComponentConfig.analyticsData or t) or SduiBuilder.getComponentType(ComponentConfig, SduiContext)
 			
-			return if MeasuredMaxHeight and MeasuredMaxHeight > 0 then MeasuredMaxHeight else 0
-		else
-			return if ItemHeightFromWidth then Scale1 * ItemHeightFromWidth.Scale + ItemHeightFromWidth.Offset * Scale + (UsePreferredTextSizeLineBudgetResult or 0) else 0
-		end
-	end, {
-		IsItemHeightModeMatch,
-		ItemHeightFromWidth,
-		UseUniformItemHeightModuleResult.measuredMaxHeight,
-		Scale,
-		if FFlagSduiPreferredTextSizeLineBudgets then UsePreferredTextSizeLineBudgetResult else nil
-	})
-	local UseResult4 = ReactModule.useCallback(function(ComponentConfig, Index, Size, _)
-		-- upvalues: SduiContext (copy), SduiErrors (upval), ImpressionsTagModule (copy), ReactModule (upval), FindAnalyticsFieldFunction (upval), T (upval), SduiBuilder (upval), FFlagSduiErrorPaths (upval), AddSduiErrorContextFieldsFunction (upval), UseRefResult1 (copy), SduiCollectionAnalyticsBuilder (upval), GetSduiComponentWrapperFunction (upval), UseCollectionAnalyticsContextResult (copy), p1 (copy), IsItemHeightModeMatch (copy), HasMeasuredMaxHeight (copy), SduiCollectionItemModule (upval), Enabled (copy), OnItemSizeChanged (copy), UseUniformItemHeightModuleResult (copy)
-		if not ComponentConfig then
-			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilItem, {
+			if ComponentType then
+				local LocalAnalyticsData = {
+					itemPosition = Index,
+					itemComponentType = ComponentType,
+					componentType = ComponentType
+				}
+				UseRefResult1.current[Index] = SduiCollectionAnalyticsBuilder.buildAndValidateItemAnalyticsData(SduiContext, ComponentConfig.analyticsData, nil, LocalAnalyticsData, ComponentType, nil, if FFlagSduiErrorPaths then ComponentConfig.errorContext else nil)
+				
+				return ReactModule.createElement(SduiCollectionItemModule, {
+					index = Index,
+					impressionsTag = ImpressionsTagModule,
+					automaticSize = if v1 or IsItemHeightModeMatch then Enum.AutomaticSize.Y else nil,
+					size = Size,
+					onItemSizeChanged = if IsItemHeightModeMatch then OnItemSizeChanged else nil,
+					minHeightBinding = if IsItemHeightModeMatch then UseUniformItemHeightModuleResult.measuredMaxHeightBinding else nil
+				}, {
+					Item = ReactModule.createElement(GetSduiComponentWrapperFunction(ComponentConfig), {
+						componentConfig = ComponentConfig,
+						sduiContext = SduiContext,
+						parentAnalyticsContext = if ComponentConfig.__isClientBinding then nil else UseCollectionAnalyticsContextResult,
+						extraLocalProps = {
+							scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
+							verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
+							index = Index,
+							selectionOrder = if p1.disableSelectionOrder or not p1.selectionOrderBase then nil else p1.selectionOrderBase + Index,
+							size = if IsItemHeightModeMatch and HasMeasuredMaxHeight then UDim2.new(1, 0, 1, 0) else nil
+						},
+						debugName = `{ComponentType}_{Index}`,
+						localAnalyticsData = LocalAnalyticsData
+					})
+				}), ComponentType or "unknown"
+			end
+			local config = {
 				componentType = "CollectionCarousel",
 				name = ImpressionsTagModule,
-				message = `Nil item in CollectionCarousel.renderItem at index {Index}`
-			}, SduiContext.appPage)
+				message = `Nil componentType in CollectionCarousel.renderItem at index {Index}`
+			}
+			
+			if FFlagSduiErrorPaths then
+				AddSduiErrorContextFieldsFunction(config, ComponentConfig.errorContext)
+			end
+			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, config, SduiContext.appPage)
 			
 			return ReactModule.createElement(ReactModule.Fragment), "nil"
-		end
-		local ComponentType = FindAnalyticsFieldFunction("componentType", ComponentConfig.analyticsData or T) or SduiBuilder.getComponentType(ComponentConfig, SduiContext)
-		
-		if ComponentType then
-			local LocalAnalyticsData = {
-				itemPosition = Index,
-				itemComponentType = ComponentType,
-				componentType = ComponentType
-			}
-			UseRefResult1.current[Index] = SduiCollectionAnalyticsBuilder.buildAndValidateItemAnalyticsData(SduiContext, ComponentConfig.analyticsData, nil, LocalAnalyticsData, ComponentType, nil, if FFlagSduiErrorPaths then ComponentConfig.errorContext else nil)
-			local Element = ReactModule.createElement(GetSduiComponentWrapperFunction(ComponentConfig), {
-				componentConfig = ComponentConfig,
-				sduiContext = SduiContext,
-				parentAnalyticsContext = if ComponentConfig.__isClientBinding then nil else UseCollectionAnalyticsContextResult,
-				extraLocalProps = {
-					scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
-					verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
-					index = Index,
-					selectionOrder = if p1.disableSelectionOrder or not p1.selectionOrderBase then nil else p1.selectionOrderBase + Index,
-					size = if IsItemHeightModeMatch and HasMeasuredMaxHeight then UDim2.new(1, 0, 1, 0) else nil
-				},
-				debugName = `{ComponentType}_{Index}`,
-				localAnalyticsData = LocalAnalyticsData
-			})
-			
-			return ReactModule.createElement(SduiCollectionItemModule, {
-				index = Index,
-				impressionsTag = ImpressionsTagModule,
-				automaticSize = if Enabled or IsItemHeightModeMatch then Enum.AutomaticSize.Y else nil,
-				size = Size,
-				onItemSizeChanged = if IsItemHeightModeMatch then OnItemSizeChanged else nil,
-				minHeightBinding = if IsItemHeightModeMatch then UseUniformItemHeightModuleResult.measuredMaxHeightBinding else nil
-			}, { Item = Element }), ComponentType or "unknown"
-		end
-		local Data = {
-			componentType = "CollectionCarousel",
-			name = ImpressionsTagModule,
-			message = `Nil componentType in CollectionCarousel.renderItem at index {Index}`
-		}
-		
-		if FFlagSduiErrorPaths then
-			AddSduiErrorContextFieldsFunction(Data, ComponentConfig.errorContext)
-		end
-		SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, Data, SduiContext.appPage)
-		
-		return ReactModule.createElement(ReactModule.Fragment), "nil"
-	end, {
-		SduiContext, p1.analyticsContext, p1.scrollViewPositionChangedSignal,
-		p1.verticalScrollingFrameRef, UseCollectionAnalyticsContextResult, Enabled,
-		ImpressionsTagModule, p1.index, p1.disableSelectionOrder,
-		p1.selectionOrderBase, IsItemHeightModeMatch, OnItemSizeChanged,
-		HasMeasuredMaxHeight, UseUniformItemHeightModuleResult.measuredMaxHeightBinding
-	})
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy)
-		local CloneElementResults = nil
-		
-		if p1.children then
-			CloneElementResults = {}
-			
-			for i, Child in p1.children do
-				CloneElementResults[i] = ReactModule.cloneElement(Child, {
-					parentAnalyticsContext = UseCollectionAnalyticsContextResult
-				})
-			end
-		end
-		return CloneElementResults
-	end, { UseCollectionAnalyticsContextResult, p1.children })
-	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: HoverTileCoordinator (upval)
-		HoverTileCoordinator.default:reset()
-	end, {})
-	local UseScrollTelemetryCallbackModuleResult = UseScrollTelemetryCallbackModule(UseRefResult, UseCollectionAnalyticsContextResult2, SduiContext)
-	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy), FFlagLuaAppCompositionAlways1 (copy)
-		if p1.headerComponent then
-			return ReactModule.cloneElement(p1.headerComponent, {
+		end, {
+			SduiContext, p1.analyticsContext, p1.scrollViewPositionChangedSignal,
+			p1.verticalScrollingFrameRef, UseCollectionAnalyticsContextResult, v1,
+			ImpressionsTagModule, p1.index, p1.disableSelectionOrder,
+			p1.selectionOrderBase, IsItemHeightModeMatch, OnItemSizeChanged,
+			HasMeasuredMaxHeight, UseUniformItemHeightModuleResult.measuredMaxHeightBinding
+		}),
+		numColumns = if FFlagLuaAppCompositionAlways1 then p1.numColumnsOverride else UseSignalStateResult.numColumns,
+		fractionalItemAmount = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.fractionalItemAmount,
+		columnGap = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.columnGap,
+		sideMargin = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.sideMargin,
+		onViewableItemsChanged = UseCollectionImpressionsSignalResult2,
+		onChangeCanvasPosition = UseCollectionImpressionsSignalResult2,
+		LayoutOrder = LayoutOrder,
+		scrollingEnabledOverride = p1.scrollingEnabledOverride,
+		AutomaticSize = if v1 or IsItemHeightModeMatch then Enum.AutomaticSize.Y else nil,
+		headerComponent = ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy), FFlagLuaAppCompositionAlways1 (copy)
+			return if p1.headerComponent then ReactModule.cloneElement(p1.headerComponent, {
 				parentAnalyticsContext = UseCollectionAnalyticsContextResult,
 				extraLocalProps = {
 					sideMargin = 0,
@@ -283,58 +277,38 @@ return ReactModule.memo(function(p1)
 					numUpdatesToDelayImpressions = p1.numUpdatesToDelayImpressions,
 					index = p1.index
 				}
-			})
-		else
-			return nil
-		end
-	end, {
-		UseCollectionAnalyticsContextResult, p1.headerComponent,
-		FFlagLuaAppCompositionAlways1, p1.scrollViewPositionChangedSignal,
-		p1.verticalScrollingFrameRef, p1.startRow, p1.numUpdatesToDelayImpressions,
-		p1.index
-	})
-	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy), UseStateResult (copy)
-		if p1.focusNavActionsComponent then
-			return ReactModule.cloneElement(p1.focusNavActionsComponent, {
-				parentAnalyticsContext = UseCollectionAnalyticsContextResult,
-				extraLocalProps = { guiObject = UseStateResult }
-			})
-		else
-			return nil
-		end
-	end, {
-		UseCollectionAnalyticsContextResult,
-		p1.focusNavActionsComponent,
-		UseStateResult
-	})
-	local Element = ReactModule.createElement(CollectionCarousel, {
-		collectionItemSize = if FFlagLuaAppCompositionAlways1 then p1.collectionItemSize else nil,
-		onReachedThresholdFromEnd = p1.onScrollToEnd,
-		thresholdFromEnd = p1.scrollThresholdFromEnd,
-		containerRef = UseStateResult2,
-		scrollingFrameRef = UseRefResult,
-		getItemHeight = UseResult3,
-		items = UseMemoResult,
-		renderItem = UseResult4,
-		numColumns = if FFlagLuaAppCompositionAlways1 then p1.numColumnsOverride else UseSignalStateResult.numColumns,
-		fractionalItemAmount = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.fractionalItemAmount,
-		columnGap = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.columnGap,
-		sideMargin = if FFlagLuaAppCompositionAlways1 then nil else UseSignalStateResult.sideMargin,
-		onViewableItemsChanged = UseCollectionImpressionsSignalResult2,
-		onChangeCanvasPosition = UseCollectionImpressionsSignalResult2,
-		LayoutOrder = LayoutOrder,
-		scrollingEnabledOverride = p1.scrollingEnabledOverride,
-		AutomaticSize = if Enabled or IsItemHeightModeMatch then Enum.AutomaticSize.Y else nil,
-		headerComponent = UseMemoResult3,
+			}) else nil
+		end, {
+			UseCollectionAnalyticsContextResult, p1.headerComponent,
+			FFlagLuaAppCompositionAlways1, p1.scrollViewPositionChangedSignal,
+			p1.verticalScrollingFrameRef, p1.startRow, p1.numUpdatesToDelayImpressions,
+			p1.index
+		}),
 		backgroundMuralUrl = p1.backgroundMuralUrl,
-		onScrollButtonEnter = UseResult5,
+		onScrollButtonEnter = ReactModule.useCallback(function()
+			-- upvalues: HoverTileCoordinator (upval)
+			HoverTileCoordinator.default:reset()
+		end, {}),
 		numItemsToRenderOffScreen = p1.numItemsToRenderOffScreen,
 		enableHoverOverflow = p1.enableHoverOverflow,
 		testId = if p1.testId then p1.testId else "--sdui-collection-carousel"
 	})
 	
-	return ReactModule.createElement(ReactModule.Fragment, nil, CryoModule.Dictionary.join(UseMemoResult2 or T, {
+	return ReactModule.createElement(ReactModule.Fragment, nil, CryoModule.Dictionary.join(ReactModule.useMemo(function()
+		-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy)
+		local CloneElementResults = nil
+		
+		if p1.children then
+			CloneElementResults = {}
+			
+			for i, child in p1.children do
+				CloneElementResults[i] = ReactModule.cloneElement(child, {
+					parentAnalyticsContext = UseCollectionAnalyticsContextResult
+				})
+			end
+		end
+		return CloneElementResults
+	end, { UseCollectionAnalyticsContextResult, p1.children }) or t, {
 		CollectionCarousel = if FFlagSduiCarouselUseNestedImpressionsFeedContext and UseMemoResult1 then ReactModule.createElement(SduiFeedContext.Provider, { value = UseMemoResult1 }, Element) else Element,
 		ImpressionDetector = ReactModule.createElement(WaitForPropWrapper, {
 			waitForProp = p1.startRow,
@@ -358,10 +332,20 @@ return ReactModule.memo(function(p1)
 		}),
 		ScrollDetector = ReactModule.createElement(ScrollDetector, {
 			scrollingFrameRef = UseRefResult,
-			sendScrollEvent = UseScrollTelemetryCallbackModuleResult,
+			sendScrollEvent = UseScrollTelemetryCallbackModule(UseRefResult, UseCollectionAnalyticsContextResult2, SduiContext),
 			onScrollStart = UseResult,
 			onScrollSettled = UseResult1
 		}),
-		FocusNavActions = UseMemoResult4
+		FocusNavActions = ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), ReactModule (upval), UseCollectionAnalyticsContextResult (copy), UseStateResult (copy)
+			return if p1.focusNavActionsComponent then ReactModule.cloneElement(p1.focusNavActionsComponent, {
+				parentAnalyticsContext = UseCollectionAnalyticsContextResult,
+				extraLocalProps = { guiObject = UseStateResult }
+			}) else nil
+		end, {
+			UseCollectionAnalyticsContextResult,
+			p1.focusNavActionsComponent,
+			UseStateResult
+		})
 	}))
 end)

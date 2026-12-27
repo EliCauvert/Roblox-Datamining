@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local MetricGranularity = require(BuildExperience.Parent.DataHydration.CreatorAnalytics).MetricGranularity
 local FillMetricSeriesGapsModule = require(BuildExperience.Analytics.fillMetricSeriesGaps)
-local Config = {
+local config = {
 	hasData = false,
 	latest = nil,
 	trendPct = 0,
@@ -27,48 +24,72 @@ local function deriveSimpleSummary(Tbl)
 	}
 end
 
-local function averageRange(DataPoints, A, Count): number --[[ Line: 58 | Recovered 2 calls inlined by the compiler ]]
-	local NewCount = Count - A + 1
+local function _(p1, p2, p3): number
+	local v1 = p3 - p2 + 1
 	
-	if NewCount < 1 then
+	if v1 < 1 then
 		return 0
 	end
 	local NewValue = 0
 	
-	for i = A, Count do
-		NewValue += DataPoints[i].value
+	for i = p2, p3 do
+		NewValue += p1[i].value
 	end
-	return NewValue / NewCount
+	return NewValue / v1
 end
 
-return function(p1, p2)
-	-- upvalues: Config (copy), MetricGranularity (copy), deriveSimpleSummary (copy), FillMetricSeriesGapsModule (copy), averageRange (copy)
-	local DataPoints = if p1 == nil then nil else p1.dataPoints
+return function(p4, p5)
+	-- upvalues: config (copy), MetricGranularity (copy), deriveSimpleSummary (copy), FillMetricSeriesGapsModule (copy)
+	local DataPoints = if p4 == nil then nil else p4.dataPoints
 	
 	if DataPoints == nil or #DataPoints == 0 then
-		return Config
+		return config
 	end
-	if p2 == nil or p1 ~= nil and p1.granularity ~= MetricGranularity.OneDay then
+	if p5 == nil or p4 ~= nil and p4.granularity ~= MetricGranularity.OneDay then
 		return (deriveSimpleSummary(DataPoints))
 	end
-	local FillMetricSeriesGapsModuleResult = FillMetricSeriesGapsModule(p1, {
-		lookbackSeconds = p2.lookbackSeconds * 2,
-		endUnix = p2.endUnix
+	local FillMetricSeriesGapsModuleResult = FillMetricSeriesGapsModule(p4, {
+		lookbackSeconds = p5.lookbackSeconds * 2,
+		endUnix = p5.endUnix
 	})
 	local DataPoints1 = if FillMetricSeriesGapsModuleResult == nil then DataPoints else FillMetricSeriesGapsModuleResult.dataPoints
 	local CountDataPoints1 = #DataPoints1
-	local FlooredCountDataPoints1 = math.floor(CountDataPoints1 / 2)
+	local Floored = math.floor(CountDataPoints1 / 2)
 	
-	if FlooredCountDataPoints1 < 1 then
+	if Floored < 1 then
 		return (deriveSimpleSummary(DataPoints))
 	end
-	local AverageRangeResult: number = averageRange(DataPoints1, 1, FlooredCountDataPoints1)
-	local NewCountDataPoints = CountDataPoints1 - FlooredCountDataPoints1 + 1
-	local AverageRangeResult1: number = averageRange(DataPoints1, NewCountDataPoints, CountDataPoints1)
+	local NewFloored = Floored - 1 + 1
+	local PriorValue = nil
+	
+	if NewFloored < 1 then
+		PriorValue = 0
+	else
+		local NewValue = 0
+		
+		for i = 1, Floored do
+			NewValue += DataPoints1[i].value
+		end
+		PriorValue = NewValue / NewFloored
+	end
+	local NewCountDataPoints = CountDataPoints1 - Floored + 1
+	local NewCountDataPoints1 = CountDataPoints1 - NewCountDataPoints + 1
+	local Latest = nil
+	
+	if NewCountDataPoints1 < 1 then
+		Latest = 0
+	else
+		local NewValue = 0
+		
+		for i1 = NewCountDataPoints, CountDataPoints1 do
+			NewValue += DataPoints1[i1].value
+		end
+		Latest = NewValue / NewCountDataPoints1
+	end
 	return {
 		hasData = true,
-		latest = AverageRangeResult1,
-		trendPct = if AverageRangeResult == 0 then 0 else (AverageRangeResult1 - AverageRangeResult) / AverageRangeResult,
-		priorValue = AverageRangeResult
+		latest = Latest,
+		trendPct = if PriorValue == 0 then 0 else (Latest - PriorValue) / PriorValue,
+		priorValue = PriorValue
 	}
 end

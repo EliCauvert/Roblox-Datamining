@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.3ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -27,56 +24,48 @@ local DropdownIconContainerWidth = ConfigModule.ChannelTabsSettings.DropdownIcon
 
 local function useGlobalTabIndex()
 	-- upvalues: FFlagExpChatUseChannelTabsStore (copy), ReactModule (copy), SignalsModule (copy), GetChannelTabsStoreModule (copy), SignalsReactModule (copy), UseSelectorFunction (copy)
-	if FFlagExpChatUseChannelTabsStore then
-		return SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-			-- upvalues: SignalsModule (upval), GetChannelTabsStoreModule (upval)
-			return SignalsModule.createComputed(function(p1)
-				-- upvalues: GetChannelTabsStoreModule (upval)
-				local RBXGlobal = GetChannelTabsStoreModule(false).getChannelTabsState(p1).allChannelTabs.RBXGlobal
-				
-				return if RBXGlobal then RBXGlobal.tabIndex else 2
-			end)
-		end, {})))
-	else
-		return UseSelectorFunction(function(p1)
-			local AllChannelTabs = p1.ChannelTabs and p1.ChannelTabs.allChannelTabs
-			local RBXGlobal = AllChannelTabs and AllChannelTabs.RBXGlobal
+	return if FFlagExpChatUseChannelTabsStore then SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), GetChannelTabsStoreModule (upval)
+		return SignalsModule.createComputed(function(p1)
+			-- upvalues: GetChannelTabsStoreModule (upval)
+			local RBXGlobal = GetChannelTabsStoreModule(false).getChannelTabsState(p1).allChannelTabs.RBXGlobal
 			
-			return if RBXGlobal then RBXGlobal.TabIndex else 2
+			return if RBXGlobal then RBXGlobal.tabIndex else 2
 		end)
-	end
+	end, {}))) else UseSelectorFunction(function(p1)
+		local AllChannelTabs = p1.ChannelTabs and p1.ChannelTabs.allChannelTabs
+		local RBXGlobal = AllChannelTabs and AllChannelTabs.RBXGlobal
+		
+		return if RBXGlobal then RBXGlobal.TabIndex else 2
+	end)
 end
 
 local function useTabCount()
 	-- upvalues: FFlagExpChatUseChannelTabsStore (copy), ReactModule (copy), SignalsModule (copy), GetChannelTabsStoreModule (copy), SignalsReactModule (copy), UseSelectorFunction (copy)
-	if FFlagExpChatUseChannelTabsStore then
-		return SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-			-- upvalues: SignalsModule (upval), GetChannelTabsStoreModule (upval)
-			return SignalsModule.createComputed(function(p1): number
-				-- upvalues: GetChannelTabsStoreModule (upval)
-				local Count = 0
-				
-				for _ in GetChannelTabsStoreModule(false).getChannelTabsState(p1).allChannelTabs do
-					Count += 1
-				end
-				return Count
-			end)
-		end, {})))
-	else
-		return UseSelectorFunction(function(p1): number
-			local AllChannelTabs = p1.ChannelTabs and p1.ChannelTabs.allChannelTabs
-			
-			if AllChannelTabs == nil then
-				return 0
-			end
+	return if FFlagExpChatUseChannelTabsStore then SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), GetChannelTabsStoreModule (upval)
+		return SignalsModule.createComputed(function(p1): number
+			-- upvalues: GetChannelTabsStoreModule (upval)
 			local Count = 0
 			
-			for _ in AllChannelTabs do
+			for _ in GetChannelTabsStoreModule(false).getChannelTabsState(p1).allChannelTabs do
 				Count += 1
 			end
 			return Count
 		end)
-	end
+	end, {}))) else UseSelectorFunction(function(p1): number
+		local AllChannelTabs = p1.ChannelTabs and p1.ChannelTabs.allChannelTabs
+		
+		if AllChannelTabs == nil then
+			return 0
+		end
+		local Count = 0
+		
+		for _ in AllChannelTabs do
+			Count += 1
+		end
+		return Count
+	end)
 end
 
 local function GlobalChatTooltipNew(p1)
@@ -92,8 +81,8 @@ local function GlobalChatTooltipNew(p1)
 		XScale = 1
 	elseif IsUseStateResultBelow then
 		local UseStateResultDelta = UseStateResult - DropdownIconContainerWidth
-		local FlooredUseStateResultDelta = math.floor(UseStateResultDelta / MinTabWidth)
-		XScale = if UseGlobalTabIndexResult <= FlooredUseStateResultDelta then UseGlobalTabIndexResult * UseStateResultDelta / (FlooredUseStateResultDelta * UseStateResult) else 1
+		local Floored = math.floor(UseStateResultDelta / MinTabWidth)
+		XScale = if UseGlobalTabIndexResult <= Floored then UseGlobalTabIndexResult * UseStateResultDelta / (Floored * UseStateResult) else 1
 	else
 		XScale = UseGlobalTabIndexResult / UseTabCountResult
 	end
@@ -150,9 +139,8 @@ local function GlobalChatTooltipLegacy(p1)
 	local TransparencyStoreModule = GetTransparencyStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GlobalChatTooltipStoreModule.getShouldShowGlobalChatTooltip)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(GlobalChatTooltipStoreModule.getIsScreenWideEnough)
-	local GetIsFocused = TransparencyStoreModule.getIsFocused or TransparencyStoreModule.getIsTextBoxFocused
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(TransparencyStoreModule.getLastActivity)
-	local UseSignalStateResult3 = SignalsReactModule.useSignalState(GetIsFocused)
+	local UseSignalStateResult3 = SignalsReactModule.useSignalState(TransparencyStoreModule.getIsFocused or TransparencyStoreModule.getIsTextBoxFocused)
 	local UseTabCountResult = useTabCount()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseGlobalTabIndexResult = if FFlagExpChatGlobalTabDefaultModule then useGlobalTabIndex() else 2
@@ -163,8 +151,8 @@ local function GlobalChatTooltipLegacy(p1)
 		XScale = 1
 	elseif IsUseStateResultBelow then
 		local UseStateResultDelta = UseStateResult - DropdownIconContainerWidth
-		local FlooredUseStateResultDelta = math.floor(UseStateResultDelta / MinTabWidth)
-		XScale = if UseGlobalTabIndexResult <= FlooredUseStateResultDelta then UseGlobalTabIndexResult * UseStateResultDelta / (FlooredUseStateResultDelta * UseStateResult) else 1
+		local Floored = math.floor(UseStateResultDelta / MinTabWidth)
+		XScale = if UseGlobalTabIndexResult <= Floored then UseGlobalTabIndexResult * UseStateResultDelta / (Floored * UseStateResult) else 1
 	else
 		XScale = UseGlobalTabIndexResult / UseTabCountResult
 	end
@@ -319,9 +307,5 @@ end
 
 return function(p1)
 	-- upvalues: FFlagExpChatUseUnifiedTooltipStore (copy), GlobalChatTooltipNew (copy), GlobalChatTooltipLegacy (copy)
-	if FFlagExpChatUseUnifiedTooltipStore then
-		return GlobalChatTooltipNew(p1)
-	else
-		return GlobalChatTooltipLegacy(p1)
-	end
+	return if FFlagExpChatUseUnifiedTooltipStore then GlobalChatTooltipNew(p1) else GlobalChatTooltipLegacy(p1)
 end

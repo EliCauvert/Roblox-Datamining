@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -26,7 +23,7 @@ local FFlagHomeFriendNamesUseUserProfileHydration = require(Parent.SharedFlags).
 local FFlagSduiActiveFriendsFooterTreatment = require(Parent.SharedFlags).FFlagSduiActiveFriendsFooterTreatment
 local FFlagSduiGameTileFixFacePileZIndex = require(Parent.SharedFlags).FFlagSduiGameTileFixFacePileZIndex
 
-local function getUserIdsForFacePile(p1, p2)
+local function _(p1, p2)
 	local UserIds = {}
 	
 	for i = 1, p2 do
@@ -140,8 +137,8 @@ return ReactModule.memo(function(p4)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (copy), p4 (copy)
 		local List = {}
-		
-		for i, _ in UseSignalStateResult[p4.universeId] or {} do
+		local UseSignalStateResultEntry = UseSignalStateResult[p4.universeId] or {}
+		for i, _ in UseSignalStateResultEntry do
 			table.insert(List, i)
 		end
 		return List
@@ -177,15 +174,15 @@ return ReactModule.memo(function(p4)
 	end
 	local ImageLabels = {}
 	
-	for i = 1, Smallest do
-		ImageLabels[`userId_{i}`] = ReactModule.createElement("ImageLabel", {
+	for i1 = 1, Smallest do
+		ImageLabels[`userId_{i1}`] = ReactModule.createElement("ImageLabel", {
 			BackgroundTransparency = 0,
-			LayoutOrder = i,
+			LayoutOrder = i1,
 			BackgroundColor3 = UseTokensResult.Color.Content.Muted.Color3,
-			Image = `rbxthumb://type=AvatarHeadShot&id={UserIds[i]}&w=100&h=100`,
+			Image = `rbxthumb://type=AvatarHeadShot&id={UserIds[i1]}&w=100&h=100`,
 			Size = UDim2.fromOffset(IconWidth, IconWidth),
-			Position = UDim2.fromOffset((i - 1) * IconWidth / 2, 0),
-			ZIndex = if FFlagSduiGameTileFixFacePileZIndex then Smallest - i + 1 else nil
+			Position = UDim2.fromOffset((i1 - 1) * IconWidth / 2, 0),
+			ZIndex = if FFlagSduiGameTileFixFacePileZIndex then Smallest - i1 + 1 else nil
 		}, {
 			BorderRadius = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
 			Border = if p4.hideBorder then nil else ReactModule.createElement("UIStroke", {

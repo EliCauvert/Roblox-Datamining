@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Number = require(script.Parent.Parent.Parent.LuauPolyfill).Number
+﻿local Number = require(script.Parent.Parent.Parent.LuauPolyfill).Number
 local NullModule = require(script.Parent.null)
 
 local function deepContains(NullModule1, List)
@@ -19,9 +16,9 @@ local function deepContains(NullModule1, List)
 		return false, string.format("{1} (%s) ~= {2} (%s)", tostring(NullModule1), (tostring(List)))
 	end
 	local DeepContainsResult2 = nil
-	for i, Value in pairs(List) do
+	for i, value in pairs(List) do
 		local DeepContainsResult
-		DeepContainsResult, DeepContainsResult2 = deepContains(NullModule1[i], Value)
+		DeepContainsResult, DeepContainsResult2 = deepContains(NullModule1[i], value)
 		
 		if not DeepContainsResult then
 			return false, (DeepContainsResult2:gsub("{1}", ("{1}[%s]"):format((tostring(i)))):gsub("{2}", ("{2}[%s]"):format((tostring(i)))))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Boolean = require((nil).LuauPolyfill).Boolean
+﻿local Boolean = require((nil).LuauPolyfill).Boolean
 local PromiseModule = require((nil).Promise)
 local _ = require((nil).Dev.JestGlobals).expect
 
@@ -24,11 +21,7 @@ local function getAsyncIteratorWithCancel(ApplyResult, Callback)
 	-- upvalues: Boolean (copy), defaultAsyncIteratorReturn (copy), PromiseModule (copy), Memoize2Result (copy)
 	return Proxy.new(ApplyResult, {
 		has = function(_, p1, p2)
-			if p2 == "return" then
-				return true
-			else
-				return Reflect:has(p1, p2)
-			end
+			return p2 == "return" or Reflect:has(p1, p2)
 		end,
 		get = function(_, p1, p2, p3)
 			-- upvalues: Boolean (upval), defaultAsyncIteratorReturn (upval), PromiseModule (upval), Callback (copy), Memoize2Result (upval)
@@ -44,10 +37,8 @@ local function getAsyncIteratorWithCancel(ApplyResult, Callback)
 						return Reflect:apply(GetResult1, p1, { (Callback(p4):expect()) })
 					end)
 				end
-			elseif typeof(GetResult) == "function" then
-				return Memoize2Result(p1, GetResult)
 			else
-				return GetResult
+				return if typeof(GetResult) == "function" then Memoize2Result(p1, GetResult) else GetResult
 			end
 		end
 	})
@@ -60,16 +51,10 @@ local function getAsyncIterableWithCancel(p1, p2)
 			-- upvalues: getAsyncIteratorWithCancel (upval), p2 (copy), Memoize2Result (upval)
 			local GetResult = Reflect:get(p3, AsyncIterator, p4)
 			
-			if Symbol.asyncIterator == AsyncIterator then
-				return function()
-					-- upvalues: GetResult (copy), p3 (copy), getAsyncIteratorWithCancel (upval), p2 (upval)
-					return getAsyncIteratorWithCancel(Reflect:apply(GetResult, p3, {}), p2)
-				end
-			elseif typeof(GetResult) == "function" then
-				return Memoize2Result(p3, GetResult)
-			else
-				return GetResult
-			end
+			return if Symbol.asyncIterator == AsyncIterator then function()
+				-- upvalues: GetResult (copy), p3 (copy), getAsyncIteratorWithCancel (upval), p2 (upval)
+				return getAsyncIteratorWithCancel(Reflect:apply(GetResult, p3, {}), p2)
+			end elseif typeof(GetResult) == "function" then Memoize2Result(p3, GetResult) else GetResult
 		end
 	})
 end

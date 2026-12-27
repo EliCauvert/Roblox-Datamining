@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -32,7 +29,7 @@ local function defaultGetIsInExperience(p1)
 	return require(Moments.Stores.GetMomentsPreferencesStore)(false).getIsTeleporting(p1)
 end
 
-local function defaultLifecycleObserver()
+local function _()
 	local Success, Result = pcall(function()
 		return game:GetService("AppLifecycleObserverService")
 	end)
@@ -42,11 +39,11 @@ end
 
 return function(p1)
 	-- upvalues: defaultPostHeartbeat (copy), defaultGetUsage (copy), defaultGetHasDailyLimit (copy), defaultGetIsInExperience (copy), SignalsModule (copy), CreateMomentsUsageHeartbeatModule (copy), FIntMomentsUsageHeartbeatIntervalSecModule (copy), Analytics (copy), FIntMomentsUsageResumePollSecModule (copy)
-	local p2 = p1 or {}
-	local PostHeartbeat = p2.postHeartbeat or defaultPostHeartbeat
-	local GetUsage = p2.getUsage or defaultGetUsage
-	local GetHasDailyLimit = p2.getHasDailyLimit or defaultGetHasDailyLimit
-	local GetIsInExperience = p2.getIsInExperience or defaultGetIsInExperience
+	local P2 = p1 or {}
+	local PostHeartbeat = P2.postHeartbeat or defaultPostHeartbeat
+	local GetUsage = P2.getUsage or defaultGetUsage
+	local GetHasDailyLimit = P2.getHasDailyLimit or defaultGetHasDailyLimit
+	local GetIsInExperience = P2.getIsInExperience or defaultGetIsInExperience
 	local Signal, Signal2 = SignalsModule.createSignal(false)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(0)
 	local v1 = false
@@ -75,18 +72,20 @@ return function(p1)
 		end
 	end
 	
-	local function markLimitReached(LimitSeconds) --[[ Line: 125 | Recovered 1 call inlined by the compiler ]]
+	local function markLimitReached(p2)
 		-- upvalues: Signal2_1 (copy), Signal2 (copy), reconcile (copy)
-		Signal2_1(LimitSeconds)
+		Signal2_1(p2)
 		Signal2(true)
 		reconcile()
 	end
 	
 	local function applyUsage(Result)
-		-- upvalues: Flag (ref), Signal2_1 (copy), Signal2 (copy), reconcile (copy), Signal (copy), markLimitReached (copy)
+		-- upvalues: Flag (ref), Signal2_1 (copy), Signal2 (copy), reconcile (copy), Signal (copy)
 		if Flag then return end
 		if Result.limitSeconds >= 0 and Result.remainingSeconds <= 0 then
-			markLimitReached(Result.limitSeconds)
+			Signal2_1(Result.limitSeconds)
+			Signal2(true)
+			reconcile()
 			
 			return
 		end
@@ -98,7 +97,7 @@ return function(p1)
 	
 	local function ignoreFailure() end
 	
-	local function checkUsage() --[[ Line: 150 | Recovered 3 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: GetUsage (copy), applyUsage (copy), ignoreFailure (copy)
 		GetUsage():andThen(applyUsage):catch(ignoreFailure)
 	end
@@ -106,65 +105,71 @@ return function(p1)
 	v3 = CreateMomentsUsageHeartbeatModule(FIntMomentsUsageHeartbeatIntervalSecModule, function()
 		-- upvalues: PostHeartbeat (copy), applyUsage (copy), ignoreFailure (copy)
 		PostHeartbeat():andThen(applyUsage):catch(ignoreFailure)
-	end, function(p3)
-		-- upvalues: Signal (copy), GetUsage (copy), applyUsage (copy), ignoreFailure (copy), checkUsage (copy)
-		if p3 and Signal(false) then
-			checkUsage()
+	end, function(p2)
+		-- upvalues: Signal (copy), GetUsage (copy), applyUsage (copy), ignoreFailure (copy)
+		if p2 and Signal(false) then
+			GetUsage():andThen(applyUsage):catch(ignoreFailure)
 		end
-	end, p2.scheduler, p2.clock)
+	end, P2.scheduler, P2.clock)
 	MomentsSessionHeartbeat = Analytics.createMomentsSessionHeartbeat(FIntMomentsUsageResumePollSecModule, function(_)
-		-- upvalues: GetUsage (copy), applyUsage (copy), ignoreFailure (copy), checkUsage (copy)
-		checkUsage()
-	end, p2.scheduler)
+		-- upvalues: GetUsage (copy), applyUsage (copy), ignoreFailure (copy)
+		GetUsage():andThen(applyUsage):catch(ignoreFailure)
+	end, P2.scheduler)
 	
-	local function applyForeground() --[[ Line: 169 | Recovered 4 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: v3 (ref), Foregrounded (ref), v2 (ref), reconcile (copy)
 		v3.setForegrounded(Foregrounded and not v2)
 		reconcile()
 	end
 	
-	local Effect = SignalsModule.createEffect(function(p3)
+	local Effect = SignalsModule.createEffect(function(p2)
 		-- upvalues: v1 (ref), GetHasDailyLimit (copy), reconcile (copy)
-		v1 = GetHasDailyLimit(p3)
+		v1 = GetHasDailyLimit(p2)
 		reconcile()
 	end)
-	local Effect1 = SignalsModule.createEffect(function(p3)
-		-- upvalues: v2 (ref), GetIsInExperience (copy), v3 (ref), Foregrounded (ref), reconcile (copy), applyForeground (copy)
-		v2 = GetIsInExperience(p3)
-		applyForeground()
+	local Effect1 = SignalsModule.createEffect(function(p2)
+		-- upvalues: v2 (ref), GetIsInExperience (copy), v3 (ref), Foregrounded (ref), reconcile (copy)
+		v2 = GetIsInExperience(p2)
+		v3.setForegrounded(Foregrounded and not v2)
+		reconcile()
 	end)
 	
-	local function setTabFocused(p3) --[[ Line: 183 | Recovered 2 calls inlined by the compiler ]]
+	local function setTabFocused(p2)
 		-- upvalues: v3 (ref), reconcile (copy)
-		v3.setTabFocused(p3)
+		v3.setTabFocused(p2)
 		reconcile()
 	end
 	
 	local function setForegrounded(Value)
-		-- upvalues: Foregrounded (ref), v3 (ref), v2 (ref), reconcile (copy), applyForeground (copy)
+		-- upvalues: Foregrounded (ref), v3 (ref), v2 (ref), reconcile (copy)
 		Foregrounded = Value
-		applyForeground()
+		v3.setForegrounded(Foregrounded and not v2)
+		reconcile()
 	end
 	
 	local Count = 0
 	
 	local function retainWatching()
-		-- upvalues: Count (ref), v3 (ref), reconcile (copy), setTabFocused (copy)
+		-- upvalues: Count (ref), v3 (ref), reconcile (copy)
 		Count += 1
-		setTabFocused(true)
+		v3.setTabFocused(true)
+		reconcile()
 		local Flag = false
 		
 		return function()
-			-- upvalues: Flag (ref), Count (upval), v3 (upval), reconcile (upval), setTabFocused (upval)
+			-- upvalues: Flag (ref), Count (upval), v3 (upval), reconcile (upval)
 			if not Flag then
 				Flag = true
 				Count -= 1
-				setTabFocused(Count > 0)
+				v3.setTabFocused(Count > 0)
+				reconcile()
+				
+				return
 			end
 		end
 	end
 	
-	local LifecycleObserver = p2.lifecycleObserver
+	local LifecycleObserver = P2.lifecycleObserver
 	
 	if not LifecycleObserver then
 		local Success, Result = pcall(function()
@@ -176,14 +181,16 @@ return function(p1)
 	
 	if LifecycleObserver ~= nil then
 		table.insert(List, LifecycleObserver.OnHide:Connect(function()
-			-- upvalues: Foregrounded (ref), v3 (ref), v2 (ref), reconcile (copy), applyForeground (copy)
+			-- upvalues: Foregrounded (ref), v3 (ref), v2 (ref), reconcile (copy)
 			Foregrounded = false
-			applyForeground()
+			v3.setForegrounded(Foregrounded and not v2)
+			reconcile()
 		end))
 		table.insert(List, LifecycleObserver.OnUnhide:Connect(function()
-			-- upvalues: Foregrounded (ref), v3 (ref), v2 (ref), reconcile (copy), applyForeground (copy)
+			-- upvalues: Foregrounded (ref), v3 (ref), v2 (ref), reconcile (copy)
 			Foregrounded = true
-			applyForeground()
+			v3.setForegrounded(Foregrounded and not v2)
+			reconcile()
 		end))
 	end
 	return {
@@ -191,9 +198,9 @@ return function(p1)
 		getLimitSeconds = Signal1,
 		markLimitReached = markLimitReached,
 		checkForMoreTime = function()
-			-- upvalues: Signal (copy), GetUsage (copy), applyUsage (copy), ignoreFailure (copy), checkUsage (copy)
+			-- upvalues: Signal (copy), GetUsage (copy), applyUsage (copy), ignoreFailure (copy)
 			if Signal(false) then
-				checkUsage()
+				GetUsage():andThen(applyUsage):catch(ignoreFailure)
 			end
 		end,
 		setTabFocused = setTabFocused,

@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-return {
+﻿return {
 	LOCAL_STORAGE_KEY = "CameraPerformanceUXUnixTimestamp",
 	new = function(p1)
 		local Now = p1.now or os.time
 		local Delay = p1.delay or task.delay
 		local AppStorageService = p1.AppStorageService
 		
-		local function attemptToShow(Enabled)
+		local function attemptToShow(p2)
 			-- upvalues: p1 (copy), Now (copy), Delay (copy), attemptToShow (copy), AppStorageService (copy)
 			if p1.ixpEnabled() then
 				local Success, Result = pcall(function()
@@ -22,7 +19,7 @@ return {
 			end
 			local NowResultDelta = Now() - p1.sessionStartUnixTime
 			
-			if not Enabled and NowResultDelta < p1.sessionDelaySec then
+			if not p2 and NowResultDelta < p1.sessionDelaySec then
 				Delay(p1.sessionDelaySec - NowResultDelta, function()
 					-- upvalues: attemptToShow (upval)
 					attemptToShow(true)
@@ -38,7 +35,7 @@ return {
 			
 			if not Success1 then return end
 			Number = tonumber(Result1)
-			if not (Now() - Number < p1.deviceDelaySec) then
+			if Now() - Number >= p1.deviceDelaySec then
 				pcall(function()
 					-- upvalues: AppStorageService (upval), Number (ref), p1 (upval)
 					AppStorageService:SetItem("CameraPerformanceUXUnixTimestamp", (tostring(Number)))
@@ -49,6 +46,8 @@ return {
 						pid = tostring(p1.getPlaceId())
 					})
 				end)
+				
+				return
 			end
 		end
 		

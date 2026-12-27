@@ -1,23 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local ReactModule = require(Parent.React)
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local RoactServices = require(Parent.RoactServices).RoactServices
-local LoaderContextModule = require(GenericAbuseReporting.BeduiV2.Loaders.LoaderContext)
 local MockProvidersModule = require(GenericAbuseReporting.MockProviders)
-local LoaderProvider = LoaderContextModule.LoaderProvider
+local LoaderProvider = require(GenericAbuseReporting.BeduiV2.Loaders.LoaderContext).LoaderProvider
 
 local function findEventsBySubType(p1, SubEventType, Callback)
 	local List = {}
 	
-	for _, Call in p1.mock.calls do
-		local v1 = Call[2]
+	for _, call in p1.mock.calls do
+		local v1 = call[2]
 		
 		if v1 and v1.sub_event_type == SubEventType and (Callback == nil or Callback(v1)) then
-			table.insert(List, Call)
+			table.insert(List, call)
 		end
 	end
 	return List
@@ -26,15 +22,13 @@ end
 return {
 	wrapInAbuseReportProviders = function(Child, p2)
 		-- upvalues: ReactModule (copy), RoactServices (copy), RoactNetworking (copy), MockProvidersModule (copy), LoaderProvider (copy)
-		local p3 = p2 or {}
+		local P1 = p2 or {}
 		
-		return ReactModule.createElement(RoactServices.ServiceProvider, {
-			services = { [RoactNetworking] = p3.networkImpl or {} }
-		}, {
+		return ReactModule.createElement(RoactServices.ServiceProvider, { services = { [RoactNetworking] = P1.networkImpl or {} } }, {
 			Providers = ReactModule.createElement(MockProvidersModule, nil, {
 				LoaderCtx = ReactModule.createElement(LoaderProvider, {
-					loaders = p3.loaders or {},
-					open = p3.loaderOpen == nil or p3.loaderOpen
+					loaders = P1.loaders or {},
+					open = P1.loaderOpen == nil or P1.loaderOpen
 				}, { Child = Child })
 			})
 		})

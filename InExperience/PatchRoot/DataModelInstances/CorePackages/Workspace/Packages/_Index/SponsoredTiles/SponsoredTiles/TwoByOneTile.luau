@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 44.3ms ]]
-
-local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
+﻿local SponsoredTiles = script:FindFirstAncestor("SponsoredTiles")
 local Parent = SponsoredTiles.Parent
 local GameTileModule = require(Parent.GameTile)
 local FormatExperienceThumbnailFunction = GameTileModule.formatExperienceThumbnail
@@ -72,7 +69,7 @@ local LuaAppTwoByOneTileLogoHeightPercentSquareRatio = game:DefineFastInt("LuaAp
 local LuaAppTwoByOneTileGradientStartOpacityPercentRatio = game:DefineFastInt("LuaAppTwoByOneTileGradientStartOpacityPercent", 30) / 100
 local LuaAppTwoByOneTileGradientEndOpacityPercentRatio = game:DefineFastInt("LuaAppTwoByOneTileGradientEndOpacityPercent", 100) / 100
 local LuaAppTwoByOneTileGradientWidthPercentRatio = game:DefineFastInt("LuaAppTwoByOneTileGradientWidthPercent", 50) / 100
-local Config = {
+local config = {
 	Default = {
 		ctaStyle = nil,
 		onCtaActivation = "JoinGame",
@@ -96,7 +93,7 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: UseNavigateToGameDetailsFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseLocalizationFunction (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (copy), OmniRecommendationsContentType (copy), UseNavigationFunction (copy), Config (copy), UseTokensFunction (copy), ResponsiveModule (copy), LuaAppTwoByOneTileSmallScreenBreakpoint (copy), ButtonSize (copy), ReactModule (copy), GetTextSizeFunction (copy), LuaAppTwoByOneTileLogoHeightPercentLandscapeRatio (copy), LuaAppTwoByOneTileLogoHeightPercentSquareRatio (copy), UseValidTileBadgesFunction (copy), UseTriggerFeedbackFunction (copy), UseOverflowMenuOpenFunction (copy), UseIsHoveredTileFunction (copy), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), SponsoredGamesRecordClickFunction (copy), GameCollectionItemTypes (copy), TwoByOneTileTelemetry (copy), GetAvailableGameTileOverflowMenuItemsFunction (copy), FFlagLuaAppEnableReportExperience (copy), TileLongPress (copy), GetOverflowMenuSignalStoreFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), HoverTileCoordinator (copy), UsePlayButtonStateFunction (copy), UseOnPlayButtonCallbackFunction (copy), FFlagLuaAppAdClickoutEventModule (copy), SponsoredTilesTelemetryModule (copy), FFlagLuaAppAdClickoutDeeplink (copy), OpenAdClickoutUrlModule (copy), AppPage (copy), FFlagLuaAppHomeThumbnailPrefetch (copy), ResolveGameTileThumbnailUri (copy), FormatExperienceThumbnailFunction (copy), ImpressionsTagUtility (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), UseTagAsSponsoredAdViewabilityCandidateFunction (copy), HiddenTileContent (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), LuaAppTwoByOneTileGradientWidthPercentRatio (copy), _Color3 (copy), LuaAppTwoByOneTileGradientStartOpacityPercentRatio (copy), LuaAppTwoByOneTileGradientEndOpacityPercentRatio (copy), _Color3_1 (copy), GameTileThumbnailBadges (copy), FFlagLuaAppSponsoredTileBadgeContentPaddingModule (copy), Image (copy), PlayButton (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), SponsoredFootnoteLabelModule (copy), SpanTileOverflowMenuModule (copy)
+	-- upvalues: UseNavigateToGameDetailsFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseLocalizationFunction (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (copy), OmniRecommendationsContentType (copy), UseNavigationFunction (copy), config (copy), UseTokensFunction (copy), ResponsiveModule (copy), LuaAppTwoByOneTileSmallScreenBreakpoint (copy), ButtonSize (copy), ReactModule (copy), GetTextSizeFunction (copy), LuaAppTwoByOneTileLogoHeightPercentLandscapeRatio (copy), LuaAppTwoByOneTileLogoHeightPercentSquareRatio (copy), UseValidTileBadgesFunction (copy), UseTriggerFeedbackFunction (copy), UseOverflowMenuOpenFunction (copy), UseIsHoveredTileFunction (copy), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), SponsoredGamesRecordClickFunction (copy), GameCollectionItemTypes (copy), TwoByOneTileTelemetry (copy), GetAvailableGameTileOverflowMenuItemsFunction (copy), FFlagLuaAppEnableReportExperience (copy), TileLongPress (copy), GetOverflowMenuSignalStoreFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), HoverTileCoordinator (copy), UsePlayButtonStateFunction (copy), UseOnPlayButtonCallbackFunction (copy), FFlagLuaAppAdClickoutEventModule (copy), SponsoredTilesTelemetryModule (copy), FFlagLuaAppAdClickoutDeeplink (copy), OpenAdClickoutUrlModule (copy), AppPage (copy), FFlagLuaAppHomeThumbnailPrefetch (copy), ResolveGameTileThumbnailUri (copy), FormatExperienceThumbnailFunction (copy), ImpressionsTagUtility (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), UseTagAsSponsoredAdViewabilityCandidateFunction (copy), HiddenTileContent (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), LuaAppTwoByOneTileGradientWidthPercentRatio (copy), _Color3 (copy), LuaAppTwoByOneTileGradientStartOpacityPercentRatio (copy), LuaAppTwoByOneTileGradientEndOpacityPercentRatio (copy), _Color3_1 (copy), GameTileThumbnailBadges (copy), FFlagLuaAppSponsoredTileBadgeContentPaddingModule (copy), Image (copy), PlayButton (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), SponsoredFootnoteLabelModule (copy), SpanTileOverflowMenuModule (copy)
 	local UseNavigateToGameDetailsResult = UseNavigateToGameDetailsFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppSessionService)
@@ -108,8 +105,8 @@ return function(p1)
 	local ClickoutUrl = if FFlagLuaAppEnableFlexibleFeatureTileVariants and IsContentTypeMatch and p1.clickoutUrl ~= "" and p1.ctaText ~= nil and p1.ctaText ~= "" then p1.clickoutUrl else nil
 	local UseNavigationResult = if FFlagLuaAppEnableFlexibleFeatureTileVariants then UseNavigationFunction() else nil
 	local CtaText = if p1.ctaText then p1.ctaText else UseLocalizationResult.joinButtonText
-	local Setting = Config[p1.tileVariant] or Config.Default
-	local NoIsContentTypeMatch: boolean = if FFlagLuaAppEnableFlexibleFeatureTileVariants then p1.ctaText ~= nil and (p1.ctaText ~= "" and (not IsContentTypeMatch or ClickoutUrl ~= nil)) else Setting.onCtaActivation == "OpenEdp"
+	local Entry = config[p1.tileVariant] or config.Default
+	local NoIsContentTypeMatch: boolean = if FFlagLuaAppEnableFlexibleFeatureTileVariants then p1.ctaText ~= nil and (p1.ctaText ~= "" and (not IsContentTypeMatch or ClickoutUrl ~= nil)) else Entry.onCtaActivation == "OpenEdp"
 	local UseTokensResult = UseTokensFunction()
 	local _UDim = UDim.new(0, UseTokensResult.Radius.Medium)
 	local TitleSmall = nil
@@ -151,10 +148,10 @@ return function(p1)
 	local ScaledLarge = UseTokensResult.Padding.Large * 4
 	local UseMemoResult = ReactModule.useMemo(function(): UDim
 		-- upvalues: GetTextSizeFunction (upval), CtaText (copy), TitleSmall (ref), ScaledLarge (copy)
-		return UDim.new(0, GetTextSizeFunction(CtaText, TitleSmall.FontSize, TitleSmall.Font, Vector2.new(math.huge, math.huge)).X + ScaledLarge)
+		return UDim.new(0, GetTextSizeFunction(CtaText, TitleSmall.FontSize, TitleSmall.Font, Vector2.new(1e999, 1e999)).X + ScaledLarge)
 	end, { CtaText, TitleSmall, ScaledLarge })
-	local WhiteColor3 = if FFlagLuaAppEnableFlexibleFeatureTileVariants or Setting.ctaStyle == "StandardLight" then UseTokensResult.Color.Extended.White.White_20.Color3 else UseTokensResult.LightMode.ActionOverMedia.Background.Color3
-	local Transparency = if FFlagLuaAppEnableFlexibleFeatureTileVariants or Setting.ctaStyle == "StandardLight" then UseTokensResult.Color.Extended.White.White_20.Transparency else UseTokensResult.LightMode.ActionOverMedia.Background.Transparency
+	local WhiteColor3 = if FFlagLuaAppEnableFlexibleFeatureTileVariants or Entry.ctaStyle == "StandardLight" then UseTokensResult.Color.Extended.White.White_20.Color3 else UseTokensResult.LightMode.ActionOverMedia.Background.Color3
+	local Transparency = if FFlagLuaAppEnableFlexibleFeatureTileVariants or Entry.ctaStyle == "StandardLight" then UseTokensResult.Color.Extended.White.White_20.Transparency else UseTokensResult.LightMode.ActionOverMedia.Background.Transparency
 	local Number: number? = tonumber(p1.logoAspectRatio)
 	local Number1: number = if Number and Number > 0 then Number else 1
 	local LuaAppTwoByOneTileLogoHeightPercentLandscapeRatio1 = if Number1 == 3 then LuaAppTwoByOneTileLogoHeightPercentLandscapeRatio else LuaAppTwoByOneTileLogoHeightPercentSquareRatio
@@ -327,6 +324,8 @@ return function(p1)
 		end
 		if FFlagLuaAppAdClickoutDeeplink then
 			OpenAdClickoutUrlModule(UseNavigationResult, Detail)
+			
+			return
 		else
 			UseNavigationResult.navigate(AppPage.GenericWebPage, {
 				detail = Detail,
@@ -345,7 +344,7 @@ return function(p1)
 		UseResult10(ClickoutUrl)
 	end, { ClickoutUrl, UseResult10 }) else nil
 	local UseResult12 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (upval), IsContentTypeMatch (copy), ClickoutUrl (copy), UseIsHoveredTileResult (copy), HoverTileCoordinator (upval), TwoByOneTileTelemetry (upval), UseResult10 (copy), UseResult (copy), UseResult9 (copy), Setting (copy), UseResult2 (copy)
+		-- upvalues: UseRefResult1 (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (upval), IsContentTypeMatch (copy), ClickoutUrl (copy), UseIsHoveredTileResult (copy), HoverTileCoordinator (upval), TwoByOneTileTelemetry (upval), UseResult10 (copy), UseResult (copy), UseResult9 (copy), Entry (copy), UseResult2 (copy)
 		if UseRefResult1.current then
 			UseRefResult1.current = false
 			
@@ -369,17 +368,17 @@ return function(p1)
 			
 			return
 		end
-		if Setting.onTileActivation == "OpenEdp" then
+		if Entry.onTileActivation == "OpenEdp" then
 			UseResult2()
 			
 			return
 		end
-		if Setting.onTileActivation == "JoinGame" then
+		if Entry.onTileActivation == "JoinGame" then
 			UseResult9()
 		end
 	end, {
 		UseIsHoveredTileResult,
-		if FFlagLuaAppEnableFlexibleFeatureTileVariants then nil else Setting.onTileActivation,
+		if FFlagLuaAppEnableFlexibleFeatureTileVariants then nil else Entry.onTileActivation,
 		UseResult2, UseResult9, UseResult,
 		if FFlagLuaAppEnableFlexibleFeatureTileVariants then IsContentTypeMatch else nil,
 		if FFlagLuaAppEnableFlexibleFeatureTileVariants then ClickoutUrl else nil,
@@ -584,7 +583,7 @@ return function(p1)
 							TextYAlignment = Enum.TextYAlignment.Top
 						})
 					}),
-					JoinButtonContainer = not FFlagLuaAppEnableFlexibleFeatureTileVariants and (Setting.onCtaActivation == "JoinGame" and ReactModule.createElement("Frame", {
+					JoinButtonContainer = not FFlagLuaAppEnableFlexibleFeatureTileVariants and (Entry.onCtaActivation == "JoinGame" and ReactModule.createElement("Frame", {
 						BackgroundTransparency = 1,
 						AutomaticSize = Enum.AutomaticSize.XY,
 						Position = UDim2.new(0, 0, 1, 0),

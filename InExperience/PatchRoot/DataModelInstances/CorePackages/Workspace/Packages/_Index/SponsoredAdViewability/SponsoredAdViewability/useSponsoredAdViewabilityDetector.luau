@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("SponsoredAdViewability").Parent
+﻿local Parent = script:FindFirstAncestor("SponsoredAdViewability").Parent
 local ReactModule = require(Parent.React)
 local UseViewportBoundsFunction = require(Parent.ViewportUtils).useViewportBounds
 local SponsoredAdViewabilityDetectorModule = require(script.Parent.SponsoredAdViewabilityDetector)
@@ -62,8 +59,8 @@ return function(p1, Current, AppLifecycleObserverService)
 		
 		return function()
 			-- upvalues: Connections (copy)
-			for _, Connection in Connections do
-				Connection:Disconnect()
+			for _, connection in Connections do
+				connection:Disconnect()
 			end
 		end
 	end, { AppLifecycleObserverService })

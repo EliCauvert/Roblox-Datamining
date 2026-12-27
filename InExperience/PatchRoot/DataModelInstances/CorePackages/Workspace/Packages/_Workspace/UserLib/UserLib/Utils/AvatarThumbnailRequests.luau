@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local UserLib = script:FindFirstAncestor("UserLib")
+﻿local UserLib = script:FindFirstAncestor("UserLib")
 local ConstantsModule = require(UserLib.Utils.Constants)
 local ThumbnailRequestModule = require(UserLib.Utils.ThumbnailRequest)
 

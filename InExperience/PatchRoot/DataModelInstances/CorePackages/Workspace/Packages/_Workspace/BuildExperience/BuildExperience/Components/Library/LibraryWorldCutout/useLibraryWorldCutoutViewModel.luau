@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FFlagBuildExperienceWorldJoystick = require(Parent.SharedFlags).FFlagBuildExperienceWorldJoystick
 local FoundationModule = require(Parent.Foundation)
@@ -10,22 +7,14 @@ local ReactModule = require(Parent.React)
 local WorldCutoutTransitionModule = require(script.Parent.WorldCutoutTransition)
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 
-local function toRect(Frame: Frame): Rect?
-	if Frame == nil or Frame.AbsoluteSize.X <= 1 or Frame.AbsoluteSize.Y <= 1 then
-		return nil
-	else
-		return Rect.new(Frame.AbsolutePosition, Frame.AbsolutePosition + Frame.AbsoluteSize)
-	end
+local function _(Frame: Frame)
+	return if Frame == nil or Frame.AbsoluteSize.X <= 1 or Frame.AbsoluteSize.Y <= 1 then nil else Rect.new(Frame.AbsolutePosition, Frame.AbsolutePosition + Frame.AbsoluteSize)
 end
 
-local function toUnscrolledRect(p1, p2)
+local _ = function(p1, p2)
 	local ScrollingFrame = p1:FindFirstAncestorWhichIsA("ScrollingFrame")
 	
-	if ScrollingFrame == nil then
-		return p2
-	else
-		return Rect.new(p2.Min + ScrollingFrame.CanvasPosition, p2.Max + ScrollingFrame.CanvasPosition)
-	end
+	return if ScrollingFrame == nil then p2 else Rect.new(p2.Min + ScrollingFrame.CanvasPosition, p2.Max + ScrollingFrame.CanvasPosition)
 end
 
 return function(Current)
@@ -144,6 +133,8 @@ return function(Current)
 			
 			if Current1 ~= nil then
 				Current.onViewportRectChanged(Current1)
+				
+				return
 			end
 		elseif Current.isAvailable and Current.isOpen and UseStateResult == "Home" then
 			Current.onViewportRectChanged(nil)

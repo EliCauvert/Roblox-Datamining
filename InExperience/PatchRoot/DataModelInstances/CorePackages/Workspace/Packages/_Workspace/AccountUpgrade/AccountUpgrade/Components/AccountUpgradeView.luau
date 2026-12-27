@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -26,8 +23,8 @@ local function createAuditContent(AuditContent)
 	-- upvalues: ReactModule (copy), RegisterAuditContent (copy)
 	local Elements = {}
 	
-	for _, Value in AuditContent do
-		Elements[Value.translationKey] = ReactModule.createElement(RegisterAuditContent, Value)
+	for _, value in AuditContent do
+		Elements[value.translationKey] = ReactModule.createElement(RegisterAuditContent, value)
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, Elements)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local IXPService = game:GetService("IXPService")
 local BackHandlerContextModule = require(AppChat.Contexts.BackHandlerContext)
@@ -11,9 +8,8 @@ local ReactModule = require(Parent.React)
 local RoactModule = require(Parent.Roact)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local RoactNavigationModule = require(Parent.RoactNavigation)
-local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
+local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
 local FFlagAppChatFixRootChatBackNavigation = SharedFlagsModule.FFlagAppChatFixRootChatBackNavigation
 local AppChatFixRootChatBackNavigationIxpEnabled = game:DefineFastFlag("AppChatFixRootChatBackNavigationIxpEnabled", false)
 local AppChatFixRootChatBackNavigationIxpLayer = game:DefineFastString("AppChatFixRootChatBackNavigationIxpLayer", "Party.LandingPage")
@@ -28,11 +24,7 @@ local function getActiveChildParams(Route)
 	local Index = Route.index
 	local Route1 = Route.routes and Route.routes[Index]
 	
-	if Route1 then
-		return getActiveChildParams(Route1)
-	else
-		return Route.params
-	end
+	return if Route1 then getActiveChildParams(Route1) else Route.params
 end
 
 local function getActiveChildNavigationOptions(ChildNavigation)
@@ -41,36 +33,30 @@ local function getActiveChildNavigationOptions(ChildNavigation)
 	local Index = State.index
 	local Route = State.routes and State.routes[Index]
 	
-	if Route and Route.routes then
-		return getActiveChildNavigationOptions((ChildNavigation.getChildNavigation(Route.key)))
-	else
-		return RoactNavigationModule.getActiveChildNavigationOptions(ChildNavigation)
-	end
+	return if Route and Route.routes then getActiveChildNavigationOptions((ChildNavigation.getChildNavigation(Route.key))) else RoactNavigationModule.getActiveChildNavigationOptions(ChildNavigation)
 end
 
-local function getActiveConversationId(Params) --[[ Line: 57 | Recovered 2 calls inlined by the compiler ]]
-	return if Params then if Params.conversation then Params.conversation.id else Params.conversationId else nil
+local function _(p1)
+	return if p1 then if p1.conversation then p1.conversation.id else p1.conversationId else nil
 end
 
 local function RoactChatStackNavigatorWithFocusNavigation(p1)
 	-- upvalues: ReactModule (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), RoactModule (copy), FFlagAppChatFoundationHeaderBarModule (copy)
-	local UseResult = ReactModule.useCallback(InputHandlersModule.onRelease(function(p2)
-		-- upvalues: p1 (copy)
-		if p1.shouldSuppressNavigateBack(p2) then
-			p2:cancel()
-			
-			return
-		end
-		if p1.onNavigateBack() then
-			p2:cancel()
-		end
-	end), { p1.onNavigateBack, p1.shouldSuppressNavigateBack })
-	
 	return RoactModule.createFragment({
 		FocusNavigationContainer = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 1, 0),
-			ref = ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.NavigateBack, UseResult)
+			ref = ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.NavigateBack, (ReactModule.useCallback(InputHandlersModule.onRelease(function(p2)
+				-- upvalues: p1 (copy)
+				if p1.shouldSuppressNavigateBack(p2) then
+					p2:cancel()
+					
+					return
+				end
+				if p1.onNavigateBack() then
+					p2:cancel()
+				end
+			end), { p1.onNavigateBack, p1.shouldSuppressNavigateBack })))
 		}, {
 			navigator = RoactModule.createElement(p1.navigator, {
 				navigation = p1.navigation,
@@ -94,7 +80,7 @@ local function RoactChatStackNavigatorWithBackHandler(p1)
 end
 
 return function(Navigator, Callback, p1, p2)
-	-- upvalues: RoactModule (copy), getActiveChildNavigationOptions (copy), RoactNavigationModule (copy), AppChatFixRootChatBackNavigationIxpEnabled (copy), IXPService (copy), AppChatFixRootChatBackNavigationIxpLayer (copy), EnumScreensModule (copy), FFlagAppChatFixRootChatBackNavigation (copy), getActiveChildParams (copy), FFlagSignalsNavDeferProjection (copy), GetIsChatVisibleNow (copy), GetTopBarStoreModule (copy), RoactChatStackNavigatorWithBackHandler (copy), FFlagAppChatFoundationHeaderBarModule (copy), getActiveConversationId (copy)
+	-- upvalues: RoactModule (copy), getActiveChildNavigationOptions (copy), RoactNavigationModule (copy), AppChatFixRootChatBackNavigationIxpEnabled (copy), IXPService (copy), AppChatFixRootChatBackNavigationIxpLayer (copy), EnumScreensModule (copy), FFlagAppChatFixRootChatBackNavigation (copy), getActiveChildParams (copy), FFlagSignalsNavDeferProjection (copy), GetIsChatVisibleNow (copy), GetTopBarStoreModule (copy), RoactChatStackNavigatorWithBackHandler (copy), FFlagAppChatFoundationHeaderBarModule (copy)
 	local RoactChatStackNavigator = RoactModule.PureComponent:extend("RoactChatStackNavigator")
 	RoactChatStackNavigator.defaultProps = {
 		navigation = nil,
@@ -173,7 +159,7 @@ return function(Navigator, Callback, p1, p2)
 	end
 	
 	function RoactChatStackNavigator.willUpdate(p3, p4)
-		-- upvalues: getActiveChildParams (upval), FFlagSignalsNavDeferProjection (upval), GetIsChatVisibleNow (upval), getActiveChildNavigationOptions (upval), RoactNavigationModule (upval), GetTopBarStoreModule (upval), getActiveConversationId (upval)
+		-- upvalues: getActiveChildParams (upval), FFlagSignalsNavDeferProjection (upval), GetIsChatVisibleNow (upval), getActiveChildNavigationOptions (upval), RoactNavigationModule (upval), GetTopBarStoreModule (upval)
 		local State = p3.props.navigation.state
 		local Index = State.index
 		local Route = State.routes and State.routes[Index]
@@ -182,11 +168,11 @@ return function(Navigator, Callback, p1, p2)
 		local Index1 = State1.index
 		local Route1 = State1.routes and State1.routes[Index1]
 		local ActiveChildParams1 = if Route1 then getActiveChildParams(Route1) else State1.params
-		local ActiveConversationId = getActiveConversationId(ActiveChildParams)
-		local ActiveConversationId1 = getActiveConversationId(ActiveChildParams1)
+		local Id = if ActiveChildParams then if ActiveChildParams.conversation then ActiveChildParams.conversation.id else ActiveChildParams.conversationId else nil
+		local Id1 = if ActiveChildParams1 then if ActiveChildParams1.conversation then ActiveChildParams1.conversation.id else ActiveChildParams1.conversationId else nil
 		
-		if ActiveConversationId ~= ActiveConversationId1 then
-			p3.props.setActiveConversationId(ActiveConversationId1)
+		if Id ~= Id1 then
+			p3.props.setActiveConversationId(Id1)
 		end
 		if not (if FFlagSignalsNavDeferProjection then GetIsChatVisibleNow() else p4.chatIsVisible) then return end
 		local State2 = p4.navigation.state

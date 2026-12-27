@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
+﻿local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -51,8 +48,8 @@ return function(p1)
 		if not InitialTabId or #TabConfig == 0 then return end
 		local Flag = false
 		
-		for _, Value in TabConfig do
-			if Value.id == InitialTabId then
+		for _, value in TabConfig do
+			if value.id == InitialTabId then
 				Flag = true
 				break
 			end
@@ -79,17 +76,17 @@ return function(p1)
 	})
 	local SurfaceColor3 = nil
 	local Transparency = nil
-	local Data = nil
+	local config = nil
 	
 	if PageWidth == nil then
 		SurfaceColor3 = UseTokensResult.Color.Surface.Surface_0.Color3
 		Transparency = UseTokensResult.Color.Surface.Surface_0.Transparency
-		Data = { SocialTabsPageContent = Element }
+		config = { SocialTabsPageContent = Element }
 	else
 		local StateLayer = { affordance = StateLayerAffordance.None }
 		SurfaceColor3 = UseTokensResult.Color.Surface.Surface_0.Color3
 		Transparency = 1
-		Data = {
+		config = {
 			ScrimClickHandler = ReactModule.createElement(View, {
 				tag = "size-full",
 				stateLayer = StateLayer,
@@ -119,6 +116,6 @@ return function(p1)
 			useFullScalePage = FillContainer,
 			BackgroundColor3 = SurfaceColor3,
 			BackgroundTransparency = Transparency
-		}, Data)
+		}, config)
 	})
 end

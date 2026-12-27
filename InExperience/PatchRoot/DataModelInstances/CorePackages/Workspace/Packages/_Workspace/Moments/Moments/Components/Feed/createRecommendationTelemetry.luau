@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local _ = require(Parent.Signals)
 local Analytics = require(Parent.MomentsCommon).Analytics
@@ -20,7 +17,7 @@ local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsC
 local FFlagMomentsNotInterestedModule = require(Moments.Flags.FFlagMomentsNotInterested)
 local EmitFeedCommentImpressionModule = if FFlagMomentsCommentLevelEventsModule then require(Moments.Analytics.emitFeedCommentImpression) else nil
 local EmitFeedCommentActionModule = if FFlagMomentsCommentLevelEventsModule then require(Moments.Analytics.emitFeedCommentAction) else nil
-local Data = {
+local config = {
 	AddReaction = ConstantsModule.RecommendationActionType.AddReaction,
 	RemoveReaction = ConstantsModule.RecommendationActionType.RemoveReaction,
 	Share = ConstantsModule.RecommendationActionType.Share,
@@ -34,12 +31,12 @@ local Data = {
 	Purchase = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.Purchase else nil,
 	NotInterested = if FFlagMomentsNotInterestedModule then ConstantsModule.RecommendationActionType.NotInterested else nil
 }
-local Set = { AddFollow = true, RemoveFollow = true }
-local Data1 = {
+local config1 = { AddFollow = true, RemoveFollow = true }
+local config2 = {
 	AddFollow = ConstantsModule.RecommendationPreferenceType.AddFollow,
 	RemoveFollow = ConstantsModule.RecommendationPreferenceType.RemoveFollow
 }
-local Config = {
+local config3 = {
 	AddReaction = "reaction_add",
 	RemoveReaction = "reaction_remove",
 	Share = "share",
@@ -47,12 +44,12 @@ local Config = {
 	Join = "join"
 }
 
-local function getSignalValue(p1, p2) --[[ Line: 108 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1, p2)
 	return (p1 == "AddReaction" or p1 == "RemoveReaction") and p2.reactionType or ""
 end
 
 return function(p1)
-	-- upvalues: EmitRecommendationImpressionModule (copy), Data (copy), Set (copy), Config (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), Data1 (copy), FFlagMomentsCommentLevelEventsModule (copy), EmitFeedCommentImpressionModule (copy), EmitFeedCommentActionModule (copy), getSignalValue (copy)
+	-- upvalues: EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy), FFlagMomentsCommentLevelEventsModule (copy), EmitFeedCommentImpressionModule (copy), EmitFeedCommentActionModule (copy)
 	local GetMomentsSessionIdFunction = p1.getMomentsSessionId
 	local SignalTracker = p1.signalTracker
 	local FeedType = p1.feedType
@@ -75,19 +72,19 @@ return function(p1)
 			end
 		end,
 		logAction = function(p2, p3, p4)
-			-- upvalues: Data (upval), SignalTracker (copy), Set (upval), Config (upval), Analytics (upval), EmitRecommendationActionModule (upval), FFlagMomentsComments (upval), GetMomentsSessionIdFunction (copy), FFlagMomentsAvatarRecommendationActions (upval), FFlagMomentsNotInterestedModule (upval), FeedType (copy), getSignalValue (upval)
-			local Entry = Data[p2]
+			-- upvalues: config (upval), SignalTracker (copy), config1 (upval), config3 (upval), Analytics (upval), EmitRecommendationActionModule (upval), FFlagMomentsComments (upval), GetMomentsSessionIdFunction (copy), FFlagMomentsAvatarRecommendationActions (upval), FFlagMomentsNotInterestedModule (upval), FeedType (copy)
+			local Entry = config[p2]
 			
 			if Entry == nil then
-				if SignalTracker and Set[p2] then
-					SignalTracker:recordSignal(p3.itemId, p2, getSignalValue(p2, p4))
+				if SignalTracker and config1[p2] then
+					SignalTracker:recordSignal(p3.itemId, p2, (p2 == "AddReaction" or p2 == "RemoveReaction") and p4.reactionType or "")
 				end
 				return nil
 			else
-				local Setting = Config[p2]
+				local Entry1 = config3[p2]
 				
-				if Setting ~= nil then
-					Analytics.reportMomentsEngagement(Setting)
+				if Entry1 ~= nil then
+					Analytics.reportMomentsEngagement(Entry1)
 				end
 				local EmitRecommendationActionModuleResult = EmitRecommendationActionModule({
 					itemId = p3.itemId,
@@ -109,17 +106,17 @@ return function(p1)
 				})
 				
 				if SignalTracker then
-					SignalTracker:recordSignal(p3.itemId, p2, getSignalValue(p2, p4))
+					SignalTracker:recordSignal(p3.itemId, p2, (p2 == "AddReaction" or p2 == "RemoveReaction") and p4.reactionType or "")
 				end
 				return EmitRecommendationActionModuleResult
 			end
 		end,
 		logPreference = if FFlagMomentsCreatorFollowPreferenceModule then function(p2, p3)
-			-- upvalues: EmitRecommendationPreferenceModule (upval), ConstantsModule (upval), Data1 (upval), SignalTracker (copy)
+			-- upvalues: EmitRecommendationPreferenceModule (upval), ConstantsModule (upval), config2 (upval), SignalTracker (copy)
 			EmitRecommendationPreferenceModule({
 				targetType = ConstantsModule.RecommendationPreferenceTargetType.User,
 				targetId = p3.targetId,
-				preferenceType = Data1[p2],
+				preferenceType = config2[p2],
 				tracingId = p3.tracingId or "",
 				itemId = p3.itemId
 			})

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.2ms ]]
-
-local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local VideoPlayerModule = require(Parent.VideoPlayer)
 local ReactModule = require(Parent.React)
@@ -22,18 +19,18 @@ local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.F
 local FFlagLuaAppInterstitialAdPlusUpsellForAllModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsellForAll)
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 
-local function fieldsOf(p1)
+local function _(p1)
 	return p1
 end
 
 local function sameView(List, ViewResult): boolean
-	for i, Value in List do
-		if ViewResult[i] ~= Value then
+	for i, value in List do
+		if ViewResult[i] ~= value then
 			return false
 		end
 	end
-	for i1, Value1 in ViewResult do
-		if List[i1] ~= Value1 then
+	for i1, value1 in ViewResult do
+		if List[i1] ~= value1 then
 			return false
 		end
 	end
@@ -107,30 +104,31 @@ return function(p1)
 	local InterstitialAdPlayerTelemetry = if FFlagLuaAppInterstitialAdPlayerEventsModule then Environment.interstitialAdPlayerTelemetry else nil
 	local UseResult = ReactModule.useCallback(function(List)
 		-- upvalues: FFlagLuaAppInterstitialAdPlayerEventsModule (upval), InterstitialAdPlayerTelemetry (copy), Config (copy), Host (copy), Environment (copy), Current (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (upval), UseRefResult3 (copy), UseBindingResult2 (copy), UseBindingResult2_1 (copy), FFlagLuaAppInterstitialAdPlayerR5Module (upval), Callback (ref), FFlagLuaAppInterstitialAdEndCardModule (upval), Callback1 (ref), UseStateResult2 (copy), sameView (upval)
-		for _, Value in List do
-			if Value.kind == "Measure" then
-				if FFlagLuaAppInterstitialAdPlayerEventsModule and InterstitialAdPlayerTelemetry and Value.event.name == "ImmersiveAdVideoProgress" and Value.event.fields.video_progress == 0 then
+		for _, value in List do
+			if value.kind == "Measure" then
+				if FFlagLuaAppInterstitialAdPlayerEventsModule and InterstitialAdPlayerTelemetry and value.event.name == "ImmersiveAdVideoProgress" and value.event.fields.video_progress == 0 then
 					InterstitialAdPlayerTelemetry.logShown(Config, Host.experience)
 				end
 				local Success, Result = pcall(function()
-					-- upvalues: Environment (upval), Value (copy), Config (upval), Host (upval)
-					Environment.sink(Value.event, Config, Host.experience)
+					-- upvalues: Environment (upval), value (copy), Config (upval), Host (upval)
+					Environment.sink(value.event, Config, Host.experience)
 				end)
 				
 				if not Success then
-					warn(`InterstitialAdPlayer: couldn't send {Value.event.name}: {Result}`)
+					warn(`InterstitialAdPlayer: couldn't send {value.event.name}: {Result}`)
 				end
 			else
-				if Value.kind == "Result" then
+				if value.kind == "Result" then
 					if FFlagLuaAppInterstitialAdPlayerEventsModule and InterstitialAdPlayerTelemetry then
 						InterstitialAdPlayerTelemetry.logClosed(Config, Host.experience, Current.closeReason)
 					end
-					Host.reportResult(Value.result, Value.watchedSeconds)
-				elseif Value.kind == "ReadyToEnter" then
+					Host.reportResult(value.result, value.watchedSeconds)
+					continue
+				elseif value.kind == "ReadyToEnter" then
 					Host.reportReadyToEnter()
-				elseif Value.kind == "CloseBrowser" then
+				elseif value.kind == "CloseBrowser" then
 					Environment.closeBrowser()
-				elseif FFlagLuaAppInterstitialAdPlusUpsellModule and Value.kind == "ClosePlusUpsell" then
+				elseif FFlagLuaAppInterstitialAdPlusUpsellModule and value.kind == "ClosePlusUpsell" then
 					local CurrentFunction: () -> () = UseRefResult3.current
 					UseRefResult3.current = nil
 					
@@ -160,7 +158,7 @@ return function(p1)
 		if FFlagLuaAppInterstitialAdPlayerEventsModule then InterstitialAdPlayerTelemetry else nil
 	})
 	
-	local function togglePause()
+	local function _()
 		-- upvalues: Current (copy), UseResult (copy), InterstitialAdPlayerTelemetry (copy), Config (copy), Host (copy)
 		local UserPaused = Current.userPaused
 		UseResult(Current:togglePause())
@@ -170,7 +168,7 @@ return function(p1)
 		end
 	end
 	
-	local function toggleMute()
+	local _ = function()
 		-- upvalues: Current (copy), UseResult (copy), InterstitialAdPlayerTelemetry (copy), Config (copy), Host (copy)
 		local Muted = Current.muted
 		UseResult(Current:toggleMute())
@@ -209,7 +207,7 @@ return function(p1)
 		end
 	end
 	
-	local function endingTap(Callback, Callback1: () -> ())
+	local _ = function(Callback, Callback1: () -> ())
 		-- upvalues: Current (copy), InterstitialAdPlayerTelemetry (copy), UseResult (copy)
 		local NoResult = Current.result == nil
 		local CallbackResult = Callback()
@@ -220,7 +218,7 @@ return function(p1)
 		UseResult(CallbackResult)
 	end
 	
-	local function reportAd(p2, p3)
+	local _ = function(p2, p3)
 		-- upvalues: Environment (copy), Config (copy), Host (copy), InterstitialAdPlayerTelemetry (copy)
 		local ReportAdResult = Environment.reportAd(Config, Host.userId, p2, p3)
 		
@@ -252,10 +250,14 @@ return function(p1)
 				if Input.KeyCode == Enum.KeyCode.Escape then
 					if not p2 or Current.overlay ~= "ReportAd" then
 						UseResult(Current:back("Device"))
+						
+						return
 					end
 				elseif Input.KeyCode == Enum.KeyCode.ButtonB then
 					if not Environment.isTypingText() then
 						UseResult(Current:back("Device"))
+						
+						return
 					end
 				elseif Input.KeyCode == Enum.KeyCode.Space and not p2 then
 					if FFlagLuaAppInterstitialAdPlayerEventsModule then
@@ -264,6 +266,8 @@ return function(p1)
 						
 						if InterstitialAdPlayerTelemetry and Current.userPaused ~= UserPaused and Current.result == nil then
 							InterstitialAdPlayerTelemetry.logPause(Config, Host.experience, Current.userPaused)
+							
+							return
 						end
 					else
 						UseResult(Current:togglePause())
@@ -279,6 +283,8 @@ return function(p1)
 			-- upvalues: FFlagLuaAppInterstitialAdPlayerEventsModule (upval), setVisible (upval), UseResult (upval), Current (upval), Environment (upval)
 			if FFlagLuaAppInterstitialAdPlayerEventsModule then
 				setVisible(p2)
+				
+				return
 			else
 				UseResult(Current:setVisible(p2, Environment.nowMs()))
 			end
@@ -288,8 +294,8 @@ return function(p1)
 			-- upvalues: SubscribeVisibilityResult (copy), Connections (copy)
 			SubscribeVisibilityResult()
 			
-			for _, Connection in Connections do
-				Connection:Disconnect()
+			for _, connection in Connections do
+				connection:Disconnect()
 			end
 		end
 	end, {
@@ -444,15 +450,6 @@ return function(p1)
 		end, { IsVideoShown1, EndCardImage, Environment.preloadImage })
 	end
 	local UseGameNameResult = if FFlagLuaAppInterstitialAdEndCardModule and not FFlagLuaAppInterstitialAdPlayerR1Module then useGameName(Environment.gameName, Host.experience.placeId) else nil
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Environment (copy), Config (copy), Host (copy)
-		return Environment.illegalContentReportingUrl(Config.creativeAssetId, Host.userId)
-	end, {
-		Environment.illegalContentReportingUrl,
-		Config.creativeAssetId,
-		Host.userId,
-		UseStateResult.overlay == "ReportAd"
-	})
 	local UseResult1 = if FFlagLuaAppInterstitialAdPlayerEventsModule then ReactModule.useCallback(function(p2)
 		-- upvalues: InterstitialAdPlayerTelemetry (copy), Current (copy), Config (copy), Host (copy), Environment (copy)
 		if InterstitialAdPlayerTelemetry and Current.overlay == "WhyThisAd" then
@@ -500,7 +497,15 @@ return function(p1)
 			return ReportAdResult
 		end,
 		reportAnalytics = if FFlagLuaAppStudioPrerollAdSimulationModule then Environment.reportAdAnalytics else nil,
-		illegalContentReportingUrl = UseMemoResult,
+		illegalContentReportingUrl = ReactModule.useMemo(function()
+			-- upvalues: Environment (copy), Config (copy), Host (copy)
+			return Environment.illegalContentReportingUrl(Config.creativeAssetId, Host.userId)
+		end, {
+			Environment.illegalContentReportingUrl,
+			Config.creativeAssetId,
+			Host.userId,
+			UseStateResult.overlay == "ReportAd"
+		}),
 		video = {
 			Component = Environment.VideoDisplay,
 			content = Config.video,
@@ -522,12 +527,12 @@ return function(p1)
 				-- upvalues: UseResult (copy), Current (copy)
 				UseResult(Current:videoEnded())
 			end,
-			onAspectRatioChanged = function(A: number)
+			onAspectRatioChanged = function(p2: number)
 				-- upvalues: UseStateResult2_1 (copy), Current (copy), Host (copy)
-				UseStateResult2_1(A)
+				UseStateResult2_1(p2)
 				
 				if Current:isActive() then
-					Host.requestScreenOrientation(if A > 1 then "Landscape" else "Portrait")
+					Host.requestScreenOrientation(if p2 > 1 then "Landscape" else "Portrait")
 				end
 			end
 		},
@@ -548,6 +553,8 @@ return function(p1)
 				
 				if InterstitialAdPlayerTelemetry and Current.userPaused ~= UserPaused and Current.result == nil then
 					InterstitialAdPlayerTelemetry.logPause(Config, Host.experience, Current.userPaused)
+					
+					return
 				end
 			else
 				UseResult(Current:togglePause())
@@ -561,6 +568,8 @@ return function(p1)
 				
 				if InterstitialAdPlayerTelemetry and Current.muted ~= Muted then
 					InterstitialAdPlayerTelemetry.logMute(Config, Host.experience, Current.muted)
+					
+					return
 				end
 			else
 				UseResult(Current:toggleMute())
@@ -570,6 +579,8 @@ return function(p1)
 			-- upvalues: FFlagLuaAppInterstitialAdPlayerEventsModule (upval), toggleMenu (copy), UseResult (copy), Current (copy)
 			if FFlagLuaAppInterstitialAdPlayerEventsModule then
 				toggleMenu()
+				
+				return
 			else
 				UseResult(if Current.overlay == "Menu" then Current:closeOverlay() else Current:openOverlay("Menu"))
 			end
@@ -621,7 +632,7 @@ return function(p1)
 				return Current:skip()
 			end
 			
-			local function v89() --[[ Line: 597 | Recovered 1 call inlined by the compiler ]]
+			local _ = function()
 				-- upvalues: InterstitialAdPlayerTelemetry (upval), Config (upval), Host (upval)
 				InterstitialAdPlayerTelemetry.logSkip(Config, Host.experience, "Clicked")
 			end
@@ -630,7 +641,7 @@ return function(p1)
 			local SkipResult = Current:skip()
 			
 			if InterstitialAdPlayerTelemetry and NoResult and Current.result ~= nil then
-				v89()
+				InterstitialAdPlayerTelemetry.logSkip(Config, Host.experience, "Clicked")
 			end
 			UseResult(SkipResult)
 		end,
@@ -646,7 +657,7 @@ return function(p1)
 				return Current:back("Button")
 			end
 			
-			local function v93() --[[ Line: 612 | Recovered 1 call inlined by the compiler ]]
+			local _ = function()
 				-- upvalues: InterstitialAdPlayerTelemetry (upval), Config (upval), Host (upval)
 				InterstitialAdPlayerTelemetry.logBack(Config, Host.experience, "Clicked")
 			end
@@ -655,7 +666,7 @@ return function(p1)
 			local Button = Current:back("Button")
 			
 			if InterstitialAdPlayerTelemetry and NoResult and Current.result ~= nil then
-				v93()
+				InterstitialAdPlayerTelemetry.logBack(Config, Host.experience, "Clicked")
 			end
 			UseResult(Button)
 		end,
@@ -698,6 +709,8 @@ return function(p1)
 					if FFlagLuaAppInterstitialAdPlayerR1Module then
 						if Current:isActive() or Current.phase == "EndCard" then
 							UseResult(Current:subscribedToPlus())
+							
+							return
 						end
 					elseif Current:isActive() then
 						UseResult(Current:subscribedToPlus())
@@ -710,6 +723,8 @@ return function(p1)
 				
 				if FFlagLuaAppInterstitialAdPlayerEventsModule and InterstitialAdPlayerTelemetry and Current.overlay == "PlusUpsell" then
 					InterstitialAdPlayerTelemetry.logPlusUpsell(Config, Host.experience, "Clicked", p2)
+					
+					return
 				end
 			else
 				UseResult(Current:closeOverlay())
@@ -738,7 +753,7 @@ return function(p1)
 				return Current:playFromEndCard()
 			end
 			
-			local function v98() --[[ Line: 705 | Recovered 1 call inlined by the compiler ]]
+			local _ = function()
 				-- upvalues: InterstitialAdPlayerTelemetry (upval), Config (upval), Host (upval)
 				InterstitialAdPlayerTelemetry.logSkip(Config, Host.experience, "Clicked")
 			end
@@ -747,7 +762,7 @@ return function(p1)
 			local PlayFromEndCardResult = Current:playFromEndCard()
 			
 			if InterstitialAdPlayerTelemetry and NoResult and Current.result ~= nil then
-				v98()
+				InterstitialAdPlayerTelemetry.logSkip(Config, Host.experience, "Clicked")
 			end
 			UseResult(PlayFromEndCardResult)
 		end else nil,

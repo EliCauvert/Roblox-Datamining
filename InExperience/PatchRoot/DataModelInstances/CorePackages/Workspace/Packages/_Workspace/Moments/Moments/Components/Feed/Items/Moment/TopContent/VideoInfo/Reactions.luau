@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -9,7 +6,6 @@ local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
-local FFlagMomentsUseSharedReactionsModule = require(Moments.Flags.FFlagMomentsUseSharedReactions)
 local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
 local FFlagMomentsReactionCountOpensPostInsightsModule = require(Moments.Flags.FFlagMomentsReactionCountOpensPostInsights)
 local FFlagMomentsReactionCountAnalyticsModule = require(Moments.Flags.FFlagMomentsReactionCountAnalytics)
@@ -20,7 +16,7 @@ local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
 local UseSignalStateFunction = SignalsReactModule.useSignalState
-local ReactionModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
+local ReactionModule = if require(Moments.Flags.FFlagMomentsUseSharedReactions) then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
 local ReactionSize = MomentsCommonModule.Enums.ReactionSize
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
@@ -35,16 +31,8 @@ local GetPostInsightsPageStoreModule = require(Moments.Components.PostInsights.g
 local DismissPostInsightsCoachmarkModule = require(Moments.Components.PostInsights.dismissPostInsightsCoachmark)
 local UseFeedOptionalFunction = require(Moments.Components.Feed.FeedContext).useFeedOptional
 
-local function formatCount(A: number): string
-	if A == nil then
-		return ""
-	elseif A >= 1000000 then
-		return string.format("%.1fM", A / 1000000)
-	elseif A >= 1000 then
-		return string.format("%.1fK", A / 1000)
-	else
-		return (tostring(A))
-	end
+local function _(p1: number): string
+	return if p1 == nil then "" elseif p1 >= 1000000 then string.format("%.1fM", p1 / 1000000) elseif p1 >= 1000 then string.format("%.1fK", p1 / 1000) else tostring(p1)
 end
 
 return ReactModule.memo(function(Frame)
@@ -105,6 +93,8 @@ return ReactModule.memo(function(Frame)
 		end
 		if Callback == nil then
 			UseResult()
+			
+			return
 		else
 			Callback()
 		end
@@ -136,12 +126,12 @@ return ReactModule.memo(function(Frame)
 			Count = ReactModule.createElement(Text, {
 				LayoutOrder = 2,
 				tag = "auto-xy text-body-medium text-align-x-left text-align-y-center content-default",
-				Text = UseSignalBindingResult:map(function(A: number): string
-					return `{if A == nil then "" elseif A >= 1000000 then string.format("%.1fM", A / 1000000) elseif A >= 1000 then string.format("%.1fK", A / 1000) else tostring(A)} reactions`
+				Text = UseSignalBindingResult:map(function(p1: number): string
+					return `{if p1 == nil then "" elseif p1 >= 1000000 then string.format("%.1fM", p1 / 1000000) elseif p1 >= 1000 then string.format("%.1fK", p1 / 1000) else tostring(p1)} reactions`
 				end),
-				textStyle = AnimationRatio:map(function(p1)
+				textStyle = AnimationRatio:map(function(p2)
 					-- upvalues: GetColorStyleWithTransparencyModule (upval), UseTokensResult (copy)
-					return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Content.Default, p1)
+					return GetColorStyleWithTransparencyModule(UseTokensResult.Color.Content.Default, p2)
 				end)
 			})
 		}),

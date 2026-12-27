@@ -1,60 +1,57 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local MarketplaceUnifiedAction = require(script.Parent.UnifiedEventLogEnums).MarketplaceUnifiedAction
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local _ = require(Parent.UnifiedEventEnums)
 local FFlagUserLibrary = require(Parent.SharedFlags).FFlagUserLibrary
-local List = {
+local list = {
 	"widgetId", "widgetType", "assetIds", "bundleIds", "widgetItemIds",
 	"organicResultIds", "widgetItemPrice", "uiTreatmentType", "themeId",
 	"widgetItemWearAfterPurchase", "widgetItemSaveToMyAvatars"
 }
-local List1 = {
+local list1 = {
 	"assetType", "bundleType", "organicItemPrice", "organicItemWearAfterPurchase",
 	"organicItemSaveToMyAvatars", "organicAssetIds", "organicBundleIds"
 }
 
-local function isDiscoverySurface(Surface): boolean --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
+local function _(DISCOVERYHOMEPAGE): boolean
 	-- upvalues: UnifiedLoggingSurface (copy), FFlagUserLibrary (copy)
-	return Surface == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or (Surface == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS or FFlagUserLibrary and Surface == UnifiedLoggingSurface.USER_LIBRARY)
+	return DISCOVERYHOMEPAGE == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or (DISCOVERYHOMEPAGE == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS or FFlagUserLibrary and DISCOVERYHOMEPAGE == UnifiedLoggingSurface.USER_LIBRARY)
 end
 
-local function isNonEmpty(RequestId): boolean --[[ Line: 39 | Recovered 4 calls inlined by the compiler ]]
-	return RequestId ~= nil and RequestId ~= ""
+local _ = function(p1): boolean
+	return p1 ~= nil and p1 ~= ""
 end
 
 return function(Tbl)
-	-- upvalues: MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagUserLibrary (copy), List1 (copy), List (copy), isDiscoverySurface (copy), isNonEmpty (copy)
+	-- upvalues: MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagUserLibrary (copy), list1 (copy), list (copy)
 	local Action = Tbl.action
 	
 	if Action == MarketplaceUnifiedAction.PURCHASE_SUCCESS or Action == MarketplaceUnifiedAction.PURCHASE_ATTEMPT then
 		local Surface = Tbl.surface
 		
-		if isDiscoverySurface(Surface) then
+		if Surface == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or (Surface == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS or FFlagUserLibrary and Surface == UnifiedLoggingSurface.USER_LIBRARY) then
 			local WidgetId = Tbl.widgetId
-			local IsNonEmpty: boolean = isNonEmpty(WidgetId)
+			local IsNotWidgetIdMatch: boolean = WidgetId ~= nil and WidgetId ~= ""
 			
-			if IsNonEmpty then
+			if IsNotWidgetIdMatch then
 				local WidgetType = Tbl.widgetType
-				IsNonEmpty = isNonEmpty(WidgetType)
+				IsNotWidgetIdMatch = WidgetType ~= nil and WidgetType ~= ""
 				
-				if IsNonEmpty then
+				if IsNotWidgetIdMatch then
 					local WidgetItemIds = Tbl.widgetItemIds
-					IsNonEmpty = isNonEmpty(WidgetItemIds)
+					IsNotWidgetIdMatch = WidgetItemIds ~= nil and WidgetItemIds ~= ""
 					
-					if IsNonEmpty then
+					if IsNotWidgetIdMatch then
 						local RequestId = Tbl.requestId
-						IsNonEmpty = isNonEmpty(RequestId)
+						IsNotWidgetIdMatch = RequestId ~= nil and RequestId ~= ""
 					end
 				end
 			end
 			local Copy = table.clone(Tbl)
 			
-			if IsNonEmpty then
-				for _, Value in List1 do
-					Copy[Value] = nil
+			if IsNotWidgetIdMatch then
+				for _, value in list1 do
+					Copy[value] = nil
 				end
 				return Copy
 			else
@@ -68,8 +65,8 @@ return function(Tbl)
 				if Copy.organicItemSaveToMyAvatars == nil then
 					Copy.organicItemSaveToMyAvatars = Copy.widgetItemSaveToMyAvatars
 				end
-				for _, Value1 in List do
-					Copy[Value1] = nil
+				for _, value1 in list do
+					Copy[value1] = nil
 				end
 				return Copy
 			end

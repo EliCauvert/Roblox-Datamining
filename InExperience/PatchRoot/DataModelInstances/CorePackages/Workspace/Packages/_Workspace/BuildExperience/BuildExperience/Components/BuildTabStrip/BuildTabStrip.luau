@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -21,37 +18,16 @@ return function(Frame)
 	local v1: number? = nil
 	local Elements = {}
 	
-	for LayoutOrder, Tab in Frame.tabs do
-		if Tab.id == Frame.activeTabId then
+	for LayoutOrder, tab in Frame.tabs do
+		if tab.id == Frame.activeTabId then
 			v1 = LayoutOrder - 1
 		end
-		local Id = Tab.id
-		local Element = ReactModule.createElement(Text, {
-			tag = "position-center-center anchor-center-center auto-xy text-label-medium content-emphasis",
-			Text = Tab.text
-		})
-		
-		if FFlagBuildExperienceUnreadServiceModule and Tab.indicator ~= nil then
-			Element = ReactModule.createElement(View, {
-				tag = "row align-y-center gap-small position-center-center anchor-center-center auto-xy"
-			}, {
-				Text = ReactModule.createElement(Text, {
-					LayoutOrder = 1,
-					tag = "auto-xy text-label-medium content-emphasis",
-					Text = Tab.text
-				}),
-				AttentionDot = ReactModule.createElement(StatusIndicator, {
-					LayoutOrder = 2,
-					variant = StatusIndicatorVariant.Emphasis,
-					testId = `{TestId}.Tab.{Id}.AttentionDot`
-				})
-			})
-		end
+		local Id = tab.id
 		Elements[tostring(Id)] = ReactModule.createElement(View, {
 			tag = "fill size-0-1000 auto-y",
 			LayoutOrder = LayoutOrder,
-			selection = { Selectable = Tab.isDisabled ~= true },
-			isDisabled = Tab.isDisabled,
+			selection = { Selectable = tab.isDisabled ~= true },
+			isDisabled = tab.isDisabled,
 			onActivated = function()
 				-- upvalues: OnActivatedFunction (copy), Id (copy)
 				if OnActivatedFunction ~= nil then
@@ -60,7 +36,25 @@ return function(Frame)
 			end,
 			testId = `{TestId}.Tab.{Id}`
 		}, {
-			Text = ReactModule.createElement(View, { tag = "size-full-full padding-x-medium padding-y-small" }, { Label = Element })
+			Text = ReactModule.createElement(View, { tag = "size-full-full padding-x-medium padding-y-small" }, {
+				Label = if FFlagBuildExperienceUnreadServiceModule and tab.indicator ~= nil then ReactModule.createElement(View, {
+					tag = "row align-y-center gap-small position-center-center anchor-center-center auto-xy"
+				}, {
+					Text = ReactModule.createElement(Text, {
+						LayoutOrder = 1,
+						tag = "auto-xy text-label-medium content-emphasis",
+						Text = tab.text
+					}),
+					AttentionDot = ReactModule.createElement(StatusIndicator, {
+						LayoutOrder = 2,
+						variant = StatusIndicatorVariant.Emphasis,
+						testId = `{TestId}.Tab.{Id}.AttentionDot`
+					})
+				}) else ReactModule.createElement(Text, {
+					tag = "position-center-center anchor-center-center auto-xy text-label-medium content-emphasis",
+					Text = tab.text
+				})
+			})
 		})
 	end
 	return ReactModule.createElement(View, {

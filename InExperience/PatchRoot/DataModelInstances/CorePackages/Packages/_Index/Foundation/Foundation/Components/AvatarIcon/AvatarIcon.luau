@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ImageModule = require(Foundation.Components.Image)
 local _ = require(Foundation.Components.Types)
@@ -12,17 +9,16 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local ThumbnailSizeModule = require(Foundation.Enums.ThumbnailSize)
 local ThumbnailTypeModule = require(Foundation.Enums.ThumbnailType)
 local GetRbxThumbModule = require(Foundation.Utility.getRbxThumb)
-local AvatarIconSizeModule = require(Foundation.Enums.AvatarIconSize)
 local UseAvatarIconVariantsModule = require(script.Parent.useAvatarIconVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
-local Data = {
+local config = {
 	testId = "--foundation-avatar-icon",
-	size = AvatarIconSizeModule.Medium
+	size = require(Foundation.Enums.AvatarIconSize).Medium
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseAvatarIconVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy), MapBindableModule (copy), GetRbxThumbModule (copy), ThumbnailTypeModule (copy), ThumbnailSizeModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseAvatarIconVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy), MapBindableModule (copy), GetRbxThumbModule (copy), ThumbnailTypeModule (copy), ThumbnailSizeModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseAvatarIconVariantsModuleResult = UseAvatarIconVariantsModule(UseTokensModule(), WithDefaultsModuleResult.size, WithDefaultsModuleResult.backplateStyle)
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {

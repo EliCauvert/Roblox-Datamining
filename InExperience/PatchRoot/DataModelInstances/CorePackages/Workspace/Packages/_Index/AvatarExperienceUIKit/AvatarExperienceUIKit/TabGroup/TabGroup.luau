@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
-
-local GamepadService = game:GetService("GamepadService")
+﻿local GamepadService = game:GetService("GamepadService")
 local AvatarExperienceUIKit = script:FindFirstAncestor("AvatarExperienceUIKit")
 local Parent = AvatarExperienceUIKit.Parent
 local ReactModule = require(Parent.React)
@@ -19,15 +16,15 @@ local FFlagAXCategoryMenuVisualFixes = AvatarExperienceFlagsModule.FFlagAXCatego
 local FFlagAXScrollHighlightedTabIntoView = AvatarExperienceFlagsModule.FFlagAXScrollHighlightedTabIntoView
 local FFlagAXTabGroupScrollOnlyWhenClipped = AvatarExperienceFlagsModule.FFlagAXTabGroupScrollOnlyWhenClipped
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
-local Properties = { Transparency = 1 }
+local BackgroundStyle = { Transparency = 1 }
 local TabGroupTabModule = require(script.Parent.TabGroupTab)
 local Layout = {
 	FillDirection = Enum.FillDirection.Horizontal,
 	SortOrder = Enum.SortOrder.LayoutOrder,
 	HorizontalFlex = Enum.UIFlexAlignment.None
 }
-local Properties1 = { Transparency = 1 }
-local Config = { dampingRatio = 1, frequency = 5 }
+local BackgroundStyle1 = { Transparency = 1 }
+local config = { dampingRatio = 1, frequency = 5 }
 
 local function getActiveTabPosition(XOffset): UDim2
 	return UDim2.new(0, XOffset, 1, 0)
@@ -38,7 +35,7 @@ local function getActiveTabSize(XOffset): UDim2
 end
 
 return ReactModule.forwardRef(function(Frame: Frame, Ref)
-	-- upvalues: UseTokensFunction (copy), UseAnimatedBindingFunction (copy), ReactModule (copy), FFlagAXTabGroupScrollOnlyWhenClipped (copy), FFlagAXCategoryMenuVisualFixes (copy), MakeOtterSpringValueModule (copy), Config (copy), ReactOtterModule (copy), GetRevealScrollOffsetModule (copy), FFlagAXScrollHighlightedTabIntoView (copy), GetCenterScrollOffsetModule (copy), GamepadService (copy), TabGroupTabModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), getActiveTabPosition (copy), getActiveTabSize (copy), View (copy), Properties1 (copy), Layout (copy), ScrollingFrameWithIndicatorsModule (copy), Properties (copy)
+	-- upvalues: UseTokensFunction (copy), UseAnimatedBindingFunction (copy), ReactModule (copy), FFlagAXTabGroupScrollOnlyWhenClipped (copy), FFlagAXCategoryMenuVisualFixes (copy), MakeOtterSpringValueModule (copy), config (copy), ReactOtterModule (copy), GetRevealScrollOffsetModule (copy), FFlagAXScrollHighlightedTabIntoView (copy), GetCenterScrollOffsetModule (copy), GamepadService (copy), TabGroupTabModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), getActiveTabPosition (copy), getActiveTabSize (copy), View (copy), BackgroundStyle1 (copy), Layout (copy), ScrollingFrameWithIndicatorsModule (copy), BackgroundStyle (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = UseAnimatedBindingFunction(0)
 	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = UseAnimatedBindingFunction(0)
@@ -47,10 +44,12 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 	local UseRefResult2 = ReactModule.useRef(nil)
 	local UseRefResult3 = if FFlagAXTabGroupScrollOnlyWhenClipped then ReactModule.useRef(nil) else nil
 	local UseResult = ReactModule.useCallback(function(p1, p2, p3)
-		-- upvalues: FFlagAXCategoryMenuVisualFixes (upval), UseAnimatedBindingResult1 (copy), UseAnimatedBindingResult2 (copy), MakeOtterSpringValueModule (upval), Config (upval), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval)
+		-- upvalues: FFlagAXCategoryMenuVisualFixes (upval), UseAnimatedBindingResult1 (copy), UseAnimatedBindingResult2 (copy), MakeOtterSpringValueModule (upval), config (upval), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval)
 		if not p3 and (not FFlagAXCategoryMenuVisualFixes or UseAnimatedBindingResult1:getValue() > 0) then
-			UseAnimatedBindingResult2(MakeOtterSpringValueModule(p1, Config))
-			UseAnimatedBindingResult2_1(MakeOtterSpringValueModule(p2, Config))
+			UseAnimatedBindingResult2(MakeOtterSpringValueModule(p1, config))
+			UseAnimatedBindingResult2_1(MakeOtterSpringValueModule(p2, config))
+			
+			return
 		else
 			UseAnimatedBindingResult2(ReactOtterModule.instant(p1))
 			UseAnimatedBindingResult2_1(ReactOtterModule.instant(p2))
@@ -89,6 +88,7 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 			if ScrollTarget ~= nil and ScrollTarget == UseRefResult3.current and GetRevealScrollOffsetModule(NewX, X2, ScrollTarget, X, X3, ObscuredEdgeInset) ~= nil then
 				Current.setOffset(X1)
 			end
+			return
 		else
 			local NewNewX = NewX + Current2.AbsoluteSize.X
 			
@@ -116,6 +116,8 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 		
 		if CenterScrollOffsetModule ~= nil then
 			Current.scrollToOffset(CenterScrollOffsetModule)
+			
+			return
 		end
 	end, {}) else nil
 	local UseResult3 = ReactModule.useCallback(function(Current)
@@ -123,9 +125,9 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 		local Current1 = UseRefResult.current
 		UseRefResult1.current = Current
 		
-		for _, Item in Frame.items do
-			if Item.id == Frame.activeTabId and Item.ref then
-				Item.ref.current = Current
+		for _, item in Frame.items do
+			if item.id == Frame.activeTabId and item.ref then
+				item.ref.current = Current
 			end
 		end
 		if Current and Current1 then
@@ -191,8 +193,8 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 			local Flag = false
 			
 			if Frame.activeTabId ~= nil then
-				for _, Item in Frame.items do
-					if Item.id == Frame.activeTabId then
+				for _, item in Frame.items do
+					if item.id == Frame.activeTabId then
 						Flag = true
 						break
 					end
@@ -246,14 +248,14 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 	end
 	local Elements = {}
 	
-	for LayoutOrder, Item in Frame.items do
-		local IsActiveTabIdMatch = Frame.activeTabId == Item.id
-		Elements[Item.id] = ReactModule.createElement(TabGroupTabModule, {
-			ref = if IsActiveTabIdMatch then UseResult3 else Item.ref,
-			text = Item.text,
+	for LayoutOrder, item in Frame.items do
+		local IsActiveTabIdMatch = Frame.activeTabId == item.id
+		Elements[item.id] = ReactModule.createElement(TabGroupTabModule, {
+			ref = if IsActiveTabIdMatch then UseResult3 else item.ref,
+			text = item.text,
 			onActivated = if Frame.onTabActivated then function()
-				-- upvalues: Frame (copy), Item (copy)
-				Frame.onTabActivated(Item.id)
+				-- upvalues: Frame (copy), item (copy)
+				Frame.onTabActivated(item.id)
 			end else nil,
 			isActive = IsActiveTabIdMatch,
 			fontStyle = Frame.tabFontStyle,
@@ -261,29 +263,27 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 			textStyle = Frame.tabTextStyle,
 			activeTextStyle = Frame.tabActiveTextStyle,
 			LayoutOrder = LayoutOrder,
-			testId = if FFlagLuaAppAddTestIdsForArrow then Item.testId else nil
+			testId = if FFlagLuaAppAddTestIdsForArrow then item.testId else nil
 		})
 	end
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseAnimatedBindingResult (copy), getActiveTabPosition (upval)
-		return UseAnimatedBindingResult:map(getActiveTabPosition)
-	end, {})
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseAnimatedBindingResult1 (copy), getActiveTabSize (upval)
-		return UseAnimatedBindingResult1:map(getActiveTabSize)
-	end, {})
 	local Element = ReactModule.createElement(View, {
 		ZIndex = -1,
 		ref = UseRefResult,
 		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.XY,
-		backgroundStyle = Properties1,
+		backgroundStyle = BackgroundStyle1,
 		layout = Layout
 	}, Elements)
 	local Frame1 = ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
-		Position = UseMemoResult,
-		Size = UseMemoResult1,
+		Position = ReactModule.useMemo(function()
+			-- upvalues: UseAnimatedBindingResult (copy), getActiveTabPosition (upval)
+			return UseAnimatedBindingResult:map(getActiveTabPosition)
+		end, {}),
+		Size = ReactModule.useMemo(function()
+			-- upvalues: UseAnimatedBindingResult1 (copy), getActiveTabSize (upval)
+			return UseAnimatedBindingResult1:map(getActiveTabSize)
+		end, {}),
 		BackgroundColor3 = UseTokensResult.Color.Content.Emphasis.Color3,
 		AnchorPoint = Vector2.new(0, 1)
 	})
@@ -302,7 +302,7 @@ return ReactModule.forwardRef(function(Frame: Frame, Ref)
 		Content = ReactModule.createElement(View, {
 			Size = UDim2.fromScale(0, 0),
 			AutomaticSize = Enum.AutomaticSize.XY,
-			backgroundStyle = Properties
+			backgroundStyle = BackgroundStyle
 		}, { InnerNavigation = Element, ActiveTabIndicator = Frame1 })
 	} else { InnerNavigation = Element, ActiveTabIndicator = Frame1 })
 end)

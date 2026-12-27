@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local GetFFlagUGCValidateAddObjectValueToAcceptableTypesModule = require(Parent.flags.getFFlagUGCValidateAddObjectValueToAcceptableTypes)
-local Module = {
+local CurveAnimAllowedTypesModule = {
 	categories = {
 		ValidationEnumsModule.UploadCategory.EMOTE_ANIMATION,
 		ValidationEnumsModule.UploadCategory.ANIMATION
@@ -25,15 +22,15 @@ local List = {
 if GetFFlagUGCValidateAddObjectValueToAcceptableTypesModule() then
 	table.insert(List, "ObjectValue")
 end
-function Module.run(p1, p2)
+function CurveAnimAllowedTypesModule.run(p1, p2)
 	-- upvalues: List (copy), ErrorSourceStringsModule (copy)
 	local Flag = nil
-	for _, CurveAnimation in p2.curveAnimations do
-		for _, Descendant in CurveAnimation:GetDescendants() do
+	for _, curveAnimation in p2.curveAnimations do
+		for _, descendant in curveAnimation:GetDescendants() do
 			Flag = false
 			
 			for _, ClassName in List do
-				if Descendant:IsA(ClassName) then
+				if descendant:IsA(ClassName) then
 					Flag = true
 					break
 				end
@@ -46,4 +43,4 @@ function Module.run(p1, p2)
 	end
 end
 
-return Module
+return CurveAnimAllowedTypesModule

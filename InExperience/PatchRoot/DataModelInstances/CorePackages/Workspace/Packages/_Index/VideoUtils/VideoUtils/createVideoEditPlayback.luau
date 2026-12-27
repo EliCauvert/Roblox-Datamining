@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local CreateVideoEditMusicModule = require(script.Parent.createVideoEditMusic)
+﻿local CreateVideoEditMusicModule = require(script.Parent.createVideoEditMusic)
 local GetVideoEditsModule = require(script.Parent.getVideoEdits)
 
 return function(Sound: Sound, p1, p2, Callback, p3)
@@ -17,30 +14,33 @@ return function(Sound: Sound, p1, p2, Callback, p3)
 	local TimePosition = 0
 	local TimePosition1 = 0
 	
-	local function musicPosition(): number --[[ Line: 34 | Recovered 7 calls inlined by the compiler ]]
+	local function musicPosition(): number
 		-- upvalues: p1 (copy), Sound (copy), TimePosition (ref)
 		return (if p1.music then p1.music.startTime else 0) + math.max(0, Sound.TimePosition - TimePosition)
 	end
 	
-	local function syncMusic() --[[ Line: 38 | Recovered 5 calls inlined by the compiler ]]
-		-- upvalues: v1 (ref), p1 (copy), Sound (copy), TimePosition (ref), musicPosition (copy)
+	local function _()
+		-- upvalues: v1 (ref), p1 (copy), Sound (copy), TimePosition (ref)
 		if v1 then
-			v1.setPosition(musicPosition())
+			v1.setPosition((if p1.music then p1.music.startTime else 0) + math.max(0, Sound.TimePosition - TimePosition))
 		end
 	end
 	
 	local function updateMusic()
-		-- upvalues: Muted (ref), Flag (ref), Sound (copy), Flag1 (ref), p1 (copy), v1 (ref), CreateMusic (copy), musicPosition (copy), TimePosition (ref), syncMusic (copy)
+		-- upvalues: Muted (ref), Flag (ref), Sound (copy), Flag1 (ref), p1 (copy), v1 (ref), CreateMusic (copy), musicPosition (copy), TimePosition (ref)
 		if not Muted and Flag and Sound.Playing and not Flag1 and p1.music and v1 == nil then
 			v1 = CreateMusic(p1.music.assetId, musicPosition)
-			syncMusic()
+			
+			if v1 then
+				v1.setPosition((if p1.music then p1.music.startTime else 0) + math.max(0, Sound.TimePosition - TimePosition))
+			end
 		end
 		if v1 then
 			v1.setPlaying(not Muted and (Flag and (Sound.Playing and not Flag1)))
 		end
 	end
 	
-	local function finish() --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Flag1 (ref), Sound (copy), updateMusic (copy), Callback (copy)
 		if Flag1 then return end
 		Flag1 = true
@@ -53,9 +53,11 @@ return function(Sound: Sound, p1, p2, Callback, p3)
 		end
 	end
 	
-	local function onLooped() --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: v1 (ref), p1 (copy), Sound (copy), TimePosition (ref), updateMusic (copy), Callback (copy), musicPosition (copy), syncMusic (copy)
-		syncMusic()
+	local function onLooped()
+		-- upvalues: v1 (ref), p1 (copy), Sound (copy), TimePosition (ref), updateMusic (copy), Callback (copy)
+		if v1 then
+			v1.setPosition((if p1.music then p1.music.startTime else 0) + math.max(0, Sound.TimePosition - TimePosition))
+		end
 		updateMusic()
 		local OnLoopedFunction: () -> () = Callback().onLooped
 		
@@ -71,11 +73,9 @@ return function(Sound: Sound, p1, p2, Callback, p3)
 		TimePosition, TimePosition1 = GetVideoEditsModule.getPlaybackRange(Sound.TimeLength, p1.trim)
 		Sound.TimePosition = TimePosition
 		
-		if not (TimePosition1 <= TimePosition) then
+		if TimePosition1 > TimePosition then
 			Sound:Play()
-		elseif Flag1 then
-			return
-		end
+		elseif Flag1 then return end
 		Flag1 = true
 		Sound:Pause()
 		updateMusic()
@@ -83,29 +83,40 @@ return function(Sound: Sound, p1, p2, Callback, p3)
 		
 		if OnEndedFunction then
 			OnEndedFunction()
+			
+			return
 		end
 	end))
 	table.insert(List, Sound.Played:Connect(function()
-		-- upvalues: Flag1 (ref), Sound (copy), TimePosition (ref), v1 (ref), p1 (copy), updateMusic (copy), musicPosition (copy), syncMusic (copy)
+		-- upvalues: Flag1 (ref), Sound (copy), TimePosition (ref), v1 (ref), p1 (copy), updateMusic (copy)
 		if Flag1 then
 			Flag1 = false
 			Sound.TimePosition = TimePosition
 		end
-		syncMusic()
+		if v1 then
+			v1.setPosition((if p1.music then p1.music.startTime else 0) + math.max(0, Sound.TimePosition - TimePosition))
+		end
 		updateMusic()
 	end))
 	table.insert(List, Sound.Paused:Connect(updateMusic))
 	table.insert(List, Sound.Ended:Connect(function()
-		-- upvalues: p2 (copy), p1 (copy), TimePosition1 (ref), TimePosition (ref), Flag1 (ref), Sound (copy), v1 (ref), updateMusic (copy), Callback (copy), musicPosition (copy), syncMusic (copy), onLooped (copy)
+		-- upvalues: p2 (copy), p1 (copy), TimePosition1 (ref), TimePosition (ref), Flag1 (ref), Sound (copy), v1 (ref), updateMusic (copy), Callback (copy)
 		if p2 and p1.trim and TimePosition < TimePosition1 and not Flag1 then
 			Sound.TimePosition = TimePosition
-			onLooped()
+			
+			if v1 then
+				v1.setPosition((if p1.music then p1.music.startTime else 0) + math.max(0, Sound.TimePosition - TimePosition))
+			end
+			updateMusic()
+			local OnLoopedFunction: () -> () = Callback().onLooped
+			
+			if OnLoopedFunction then
+				OnLoopedFunction()
+			end
 			Sound:Play()
 			
 			return
-		elseif Flag1 then
-			return
-		end
+		elseif Flag1 then return end
 		Flag1 = true
 		Sound:Pause()
 		updateMusic()
@@ -117,16 +128,21 @@ return function(Sound: Sound, p1, p2, Callback, p3)
 	end))
 	table.insert(List, Sound.DidLoop:Connect(onLooped))
 	table.insert(List, Step:Connect(function()
-		-- upvalues: Flag (ref), Sound (copy), Flag1 (ref), p1 (copy), TimePosition1 (ref), p2 (copy), TimePosition (ref), v1 (ref), updateMusic (copy), Callback (copy), musicPosition (copy), syncMusic (copy)
+		-- upvalues: Flag (ref), Sound (copy), Flag1 (ref), p1 (copy), TimePosition1 (ref), p2 (copy), TimePosition (ref), v1 (ref), updateMusic (copy), Callback (copy)
 		if Flag and Sound.Playing and not Flag1 and p1.trim and TimePosition1 <= Sound.TimePosition then
 			if p2 then
 				Sound.TimePosition = TimePosition
-				syncMusic()
+				
+				if v1 then
+					v1.setPosition((if p1.music then p1.music.startTime else 0) + math.max(0, Sound.TimePosition - TimePosition))
+				end
 				updateMusic()
 				local OnLoopedFunction: () -> () = Callback().onLooped
 				
 				if OnLoopedFunction then
 					OnLoopedFunction()
+					
+					return
 				end
 			else
 				Sound.TimePosition = TimePosition1
@@ -151,18 +167,27 @@ return function(Sound: Sound, p1, p2, Callback, p3)
 		Sound.TimePosition = TimePosition
 		
 		if PlaybackRange2 <= TimePosition then
-			finish()
+			if not Flag1 then
+				Flag1 = true
+				Sound:Pause()
+				updateMusic()
+				local OnEndedFunction: () -> () = Callback().onEnded
+				
+				if OnEndedFunction then
+					OnEndedFunction()
+				end
+			end
 		else
 			Sound:Play()
 		end
 	end
 	return {
 		setMuted = function(Value)
-			-- upvalues: Muted (ref), v1 (ref), p1 (copy), Sound (copy), TimePosition (ref), updateMusic (copy), musicPosition (copy)
+			-- upvalues: Muted (ref), v1 (ref), p1 (copy), Sound (copy), TimePosition (ref), updateMusic (copy)
 			Muted = Value
 			
 			if not Muted and v1 then
-				v1.setPosition(musicPosition())
+				v1.setPosition((if p1.music then p1.music.startTime else 0) + math.max(0, Sound.TimePosition - TimePosition))
 			end
 			updateMusic()
 		end,

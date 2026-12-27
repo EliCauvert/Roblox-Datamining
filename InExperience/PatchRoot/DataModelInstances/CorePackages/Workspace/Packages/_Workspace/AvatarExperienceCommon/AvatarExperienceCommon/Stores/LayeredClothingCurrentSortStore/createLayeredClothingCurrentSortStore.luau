@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCommon").Parent
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
@@ -31,6 +28,8 @@ return function()
 			-- upvalues: SessionScopedSignal2 (copy)
 			if p1 ~= nil then
 				SessionScopedSignal2(p1)
+				
+				return
 			end
 		end,
 		clearCurrentSort = function()
@@ -43,8 +42,7 @@ return function()
 		end,
 		addRemovedItem = function(p1, p2)
 			-- upvalues: SessionScopedSignal1 (copy), SessionScopedSignal2_1 (copy), CryoModule (upval)
-			local SessionScopedSignalResult = SessionScopedSignal1(false) or {}
-			SessionScopedSignal2_1(CryoModule.Dictionary.join(SessionScopedSignalResult, { [p1] = p2 }))
+			SessionScopedSignal2_1(CryoModule.Dictionary.join(SessionScopedSignal1(false) or {}, { [p1] = p2 }))
 		end,
 		clearRemovedItems = function()
 			-- upvalues: SessionScopedSignal2_1 (copy)

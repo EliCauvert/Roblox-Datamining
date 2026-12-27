@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -58,13 +55,9 @@ return ReactModule.memo(function()
 		ExperienceDetailsSheetStoreModule.close
 	})
 	
-	if UseSignalStateResult and UseSignalStateResult1 ~= nil then
-		return ReactModule.createElement(InExperienceDetailsPromptContainerModule, {
-			universeId = tostring(UseSignalStateResult1.universeId),
-			onClose = ExperienceDetailsSheetStoreModule.close,
-			onJoin = UseResult
-		})
-	else
-		return nil
-	end
+	return if UseSignalStateResult and UseSignalStateResult1 ~= nil then ReactModule.createElement(InExperienceDetailsPromptContainerModule, {
+		universeId = tostring(UseSignalStateResult1.universeId),
+		onClose = ExperienceDetailsSheetStoreModule.close,
+		onJoin = UseResult
+	}) else nil
 end)

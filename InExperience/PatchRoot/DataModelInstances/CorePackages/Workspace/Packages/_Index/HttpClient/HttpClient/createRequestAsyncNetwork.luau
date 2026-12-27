@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.types)
 
 local function toLowerKeyedHeaders(Headers)
 	if typeof(Headers) ~= "table" then
 		return nil
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Header in Headers do
-		T[tostring(i):lower()] = tostring(Header)
+	for i, header in Headers do
+		t[tostring(i):lower()] = tostring(header)
 	end
-	return T
+	return t
 end
 
 return function()
@@ -44,6 +41,8 @@ return function()
 						responseBody = Result.Body,
 						headers = toLowerKeyedHeaders(Result.Headers)
 					})
+					
+					return
 				else
 					Callback(false, (tostring(Result)))
 				end

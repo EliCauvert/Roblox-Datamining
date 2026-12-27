@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local Parent = script.Parent.Parent
-local Parent1 = Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ExtraKeysEnumModule = require(Parent.Enums.ExtraKeysEnum)
 local TouchControlsEnumModule = require(Parent.Enums.TouchControlsEnum)
 local _ = require(script.Parent.ConfigTypes)
-local FFlagEnableConsoleExpControls = require(Parent1.SharedFlags).FFlagEnableConsoleExpControls
+local FFlagEnableConsoleExpControls = require(Parent.Parent.SharedFlags).FFlagEnableConsoleExpControls
 local FFlagHelpPageCCLModule = require(Parent.Flags.FFlagHelpPageCCL)
 local ControlGroups = {
 	CharacterMovement = {

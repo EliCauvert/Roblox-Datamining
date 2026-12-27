@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local Parent = script:FindFirstAncestor("DiscoveryAnalytics").Parent
 local TModule = require(Parent.t)
 local DiscoveryEventErrorLogger = require(Parent.DiscoveryUtils).DiscoveryEventErrorLogger
@@ -11,7 +8,7 @@ local StrictInterfaceResult = TModule.strictInterface({
 	targetRootPlaceId = TModule.optional(TModule.number),
 	playabilityRetrievalStatus = TModule.optional(TModule.string)
 })
-local Data = {
+local config = {
 	eventName = "inExperienceDetailsPromptPlayButtonClicked",
 	description = "Fires when the play button is clicked in the in-experience details prompt",
 	backends = if FFlagLuaAppIedpSendPoints then { "EventIngest", "Points" } else { "EventIngest" },
@@ -20,13 +17,13 @@ local Data = {
 }
 
 return function(CustomFields)
-	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), Data (copy)
+	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), config (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(CustomFields)
 	
 	if not StrictInterfaceResultResult then
 		DiscoveryEventErrorLogger.reportError("InExperienceDetailsPromptPlayClickedInvalidInterface", StrictInterfaceResultResult2)
 	end
-	TelemetryService:LogEvent(Data, {
+	TelemetryService:LogEvent(config, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddUniverseId,
 			Enum.TelemetryStandardizedField.AddOsInfo

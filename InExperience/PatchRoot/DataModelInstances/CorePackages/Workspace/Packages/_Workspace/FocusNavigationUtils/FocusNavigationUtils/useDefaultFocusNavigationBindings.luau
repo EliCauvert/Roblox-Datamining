@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
+﻿local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
 local Parent = FocusNavigationUtils.Parent
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -17,17 +14,11 @@ local UseDescendantHasFocusModule = require(FocusNavigationUtils.useDescendantHa
 local UseRegistryEntryFunction = require(FocusNavigationUtils.FocusNavigableSurfaceRegistry).useRegistryEntry
 local FocusNavigationDefaultEventMapModule = require(FocusNavigationUtils.FocusNavigationDefaultEventMap)
 
-local function getScrollableAncestor(ScrollingFrame)
-	if ScrollingFrame == nil then
-		return nil
-	elseif ScrollingFrame:IsA("ScrollingFrame") then
-		return ScrollingFrame
-	else
-		return ScrollingFrame:FindFirstAncestorWhichIsA("ScrollingFrame")
-	end
+local function _(ScrollingFrame)
+	return if ScrollingFrame == nil then nil elseif ScrollingFrame:IsA("ScrollingFrame") then ScrollingFrame else ScrollingFrame:FindFirstAncestorWhichIsA("ScrollingFrame")
 end
 
-local function scrollTo(ScrollFrame, Y: number)
+local _ = function(ScrollFrame, Y: number)
 	if ScrollFrame ~= nil then
 		local YDelta = ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y
 		
@@ -58,14 +49,13 @@ function useDefaultFocusNavigationBindings(p1)
 	local UseFocusedGuiObjectResult = ReactFocusNavigationModule.useFocusedGuiObject()
 	local UseFocusedGuiObjectResult1 = if UseFocusedGuiObjectResult == nil then nil elseif UseFocusedGuiObjectResult:IsA("ScrollingFrame") then UseFocusedGuiObjectResult else UseFocusedGuiObjectResult:FindFirstAncestorWhichIsA("ScrollingFrame")
 	local HasUseFocusedGuiObjectResult = UseFocusedGuiObjectResult1 ~= nil
-	local UseEventMapResult = ReactFocusNavigationModule.useEventMap(FocusNavigationDefaultEventMapModule, p1)
 	
 	return (ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
 		-- upvalues: UseDescendantHasFocusModuleResult (copy), FocusNavigationEventNameEnumModule (upval), InputHandlersModule (upval), CanGoBackFunction (upval), UseNavigationResult (copy), UseSelectorResult (copy), UseFocusRegistryEntryResult1 (copy), FFlagFixDoubleBackNav (upval), UseFocusRegistryEntryResult (copy), UseRegistryEntryResult (copy), HasUseFocusedGuiObjectResult (copy), UseFocusedGuiObjectResult1 (copy)
-		local T = {}
+		local t = {}
 		
 		if not UseDescendantHasFocusModuleResult then
-			T[FocusNavigationEventNameEnumModule.NavigateBack] = {
+			t[FocusNavigationEventNameEnumModule.NavigateBack] = {
 				handler = InputHandlersModule.onRelease(function(p2)
 					-- upvalues: CanGoBackFunction (upval), UseNavigationResult (upval), UseSelectorResult (upval), UseFocusRegistryEntryResult1 (upval), FFlagFixDoubleBackNav (upval)
 					if CanGoBackFunction(UseNavigationResult) then
@@ -81,7 +71,7 @@ function useDefaultFocusNavigationBindings(p1)
 			}
 		end
 		if UseFocusRegistryEntryResult and UseRegistryEntryResult ~= nil then
-			T[FocusNavigationEventNameEnumModule.Search] = {
+			t[FocusNavigationEventNameEnumModule.Search] = {
 				handler = InputHandlersModule.onRelease(function(_)
 					-- upvalues: UseFocusRegistryEntryResult (upval), UseRegistryEntryResult (upval)
 					UseFocusRegistryEntryResult()
@@ -97,7 +87,7 @@ function useDefaultFocusNavigationBindings(p1)
 			}
 		end
 		if HasUseFocusedGuiObjectResult then
-			T[FocusNavigationEventNameEnumModule.ScrollDown] = {
+			t[FocusNavigationEventNameEnumModule.ScrollDown] = {
 				handler = InputHandlersModule.onRelease(function(_)
 					-- upvalues: UseFocusedGuiObjectResult1 (upval)
 					if UseFocusedGuiObjectResult1 ~= nil then
@@ -112,7 +102,7 @@ function useDefaultFocusNavigationBindings(p1)
 					end
 				end)
 			}
-			T[FocusNavigationEventNameEnumModule.ScrollUp] = {
+			t[FocusNavigationEventNameEnumModule.ScrollUp] = {
 				handler = InputHandlersModule.onRelease(function(_)
 					-- upvalues: UseFocusedGuiObjectResult1 (upval)
 					if UseFocusedGuiObjectResult1 ~= nil then
@@ -128,12 +118,12 @@ function useDefaultFocusNavigationBindings(p1)
 				end)
 			}
 		end
-		return T
+		return t
 	end, {
 		UseNavigationResult, UseRegistryEntryResult, UseFocusRegistryEntryResult,
 		UseFocusRegistryEntryResult1, UseDescendantHasFocusModuleResult,
 		UseSelectorResult, HasUseFocusedGuiObjectResult
-	}), UseEventMapResult))
+	}), (ReactFocusNavigationModule.useEventMap(FocusNavigationDefaultEventMapModule, p1))))
 end
 
 return useDefaultFocusNavigationBindings

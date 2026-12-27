@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Parent = script:FindFirstAncestor("PinShortcut").Parent
-local CentralOverlayModule = require(Parent.CentralOverlay)
+﻿local Parent = script:FindFirstAncestor("PinShortcut").Parent
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
-local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
+local SetCentralOverlayFunction = require(Parent.CentralOverlay).Actions.SetCentralOverlay
 local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
 
 return function(Callback: (any) -> (), Status, ExperienceName, p1)

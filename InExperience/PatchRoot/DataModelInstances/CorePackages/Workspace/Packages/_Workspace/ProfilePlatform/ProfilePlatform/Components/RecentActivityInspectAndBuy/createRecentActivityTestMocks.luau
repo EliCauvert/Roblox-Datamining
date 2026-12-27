@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local ReactModule = require(Parent.React)
 local RoduxModule = require(Parent.Rodux)
-local DialogConfig = {
+local Captured = {
 	sheetRootProps = nil,
 	dialogRootProps = nil,
 	dialogTitleProps = nil,
@@ -16,7 +13,7 @@ local function renderChildren(DialogRootProps)
 	return ReactModule.createElement("Frame", nil, DialogRootProps.children or DialogRootProps[ReactModule.Children])
 end
 
-local Map = {
+local config = {
 	["Feature.Catalog.Label.BuyItems"] = "Buy Items",
 	["Feature.Profile.Header.BuyWholeLook"] = "Buy whole look",
 	["IAPExperience.PurchasePrompt.Header.BuyAvatar"] = "Buy avatar",
@@ -39,27 +36,27 @@ local PriceStatus = {
 	QuantityLimitReached = "QuantityLimitReached"
 }
 
-local function getPriceStatusInShop(TestItemInfo)
+local function getPriceStatusInShop(p1)
 	-- upvalues: PriceStatus (copy)
-	return if TestItemInfo then if TestItemInfo.isOwned then PriceStatus.Owned elseif TestItemInfo.isOffSale then PriceStatus.OffSale elseif TestItemInfo.collectibleItemDetails then PriceStatus.PurchaseFromResale elseif TestItemInfo.priceInRobux == 0 then PriceStatus.Free elseif TestItemInfo.priceInRobux then PriceStatus.PurchaseFromRoblox else PriceStatus.Unavailable else PriceStatus.Unavailable
+	return if p1 then if p1.isOwned then PriceStatus.Owned elseif p1.isOffSale then PriceStatus.OffSale elseif p1.collectibleItemDetails then PriceStatus.PurchaseFromResale elseif p1.priceInRobux == 0 then PriceStatus.Free elseif p1.priceInRobux then PriceStatus.PurchaseFromRoblox else PriceStatus.Unavailable else PriceStatus.Unavailable
 end
 
 return {
-	captured = DialogConfig,
+	captured = Captured,
 	resetCaptured = function()
-		-- upvalues: DialogConfig (copy)
-		DialogConfig.sheetRootProps = nil
-		DialogConfig.dialogRootProps = nil
-		DialogConfig.dialogTitleProps = nil
-		DialogConfig.dialogActionsProps = nil
+		-- upvalues: Captured (copy)
+		Captured.sheetRootProps = nil
+		Captured.dialogRootProps = nil
+		Captured.dialogTitleProps = nil
+		Captured.dialogActionsProps = nil
 	end,
 	createFoundationMock = function(p1)
-		-- upvalues: DialogConfig (copy), renderChildren (copy), ReactModule (copy)
+		-- upvalues: Captured (copy), renderChildren (copy), ReactModule (copy)
 		return (setmetatable({
 			Sheet = {
 				Root = function(SheetRootProps)
-					-- upvalues: DialogConfig (upval), renderChildren (upval)
-					DialogConfig.sheetRootProps = SheetRootProps
+					-- upvalues: Captured (upval), renderChildren (upval)
+					Captured.sheetRootProps = SheetRootProps
 					
 					return renderChildren(SheetRootProps)
 				end,
@@ -69,21 +66,21 @@ return {
 			},
 			Dialog = {
 				Root = function(DialogRootProps)
-					-- upvalues: DialogConfig (upval), renderChildren (upval)
-					DialogConfig.dialogRootProps = DialogRootProps
+					-- upvalues: Captured (upval), renderChildren (upval)
+					Captured.dialogRootProps = DialogRootProps
 					
 					return renderChildren(DialogRootProps)
 				end,
 				Title = function(DialogTitleProps)
-					-- upvalues: DialogConfig (upval), ReactModule (upval)
-					DialogConfig.dialogTitleProps = DialogTitleProps
+					-- upvalues: Captured (upval), ReactModule (upval)
+					Captured.dialogTitleProps = DialogTitleProps
 					
 					return ReactModule.createElement("Frame")
 				end,
 				Content = renderChildren,
 				Actions = function(DialogActionsProps)
-					-- upvalues: DialogConfig (upval), ReactModule (upval)
-					DialogConfig.dialogActionsProps = DialogActionsProps
+					-- upvalues: Captured (upval), ReactModule (upval)
+					Captured.dialogActionsProps = DialogActionsProps
 					
 					return ReactModule.createElement("Frame")
 				end
@@ -91,18 +88,18 @@ return {
 		}, { __index = p1 }))
 	end,
 	createLocalizationMock = function()
-		-- upvalues: Map (copy)
+		-- upvalues: config (copy)
 		return {
 			Hooks = {
 				useLocalization = function(List)
-					-- upvalues: Map (upval)
-					local T = {}
+					-- upvalues: config (upval)
+					local t = {}
 					
-					for i, Value in List do
-						local v1 = if type(Value) == "table" then Value[1] else Value
-						T[i] = Map[v1] or v1
+					for i, value in List do
+						local v1 = if type(value) == "table" then value[1] else value
+						t[i] = config[v1] or v1
 					end
-					return T
+					return t
 				end
 			},
 			NumberLocalization = {
@@ -140,7 +137,7 @@ return {
 		end, {}, { RoduxModule.thunkMiddleware })
 	end,
 	makeDisplayItem = function(List)
-		local TestItemInfo = {
+		local config = {
 			id = "1",
 			name = "Test Item",
 			priceInRobux = 100,
@@ -156,11 +153,11 @@ return {
 		}
 		
 		if List then
-			for i, Value in List do
-				TestItemInfo[i] = Value
+			for i, value in List do
+				config[i] = value
 			end
 		end
-		return TestItemInfo
+		return config
 	end,
 	PriceStatus = PriceStatus
 }

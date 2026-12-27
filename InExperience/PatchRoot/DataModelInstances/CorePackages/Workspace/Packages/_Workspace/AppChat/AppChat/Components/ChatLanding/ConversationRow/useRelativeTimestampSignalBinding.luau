@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -11,11 +8,7 @@ local GetConversationTimestampModule = require(AppChat.Utils.getConversationTime
 
 local function computeTimestamp(p1)
 	-- upvalues: GetConversationTimestampModule (copy), _DateTime (copy)
-	if p1 == nil then
-		return ""
-	else
-		return GetConversationTimestampModule(_DateTime.fromUnixTimestamp(p1))
-	end
+	return if p1 == nil then "" else GetConversationTimestampModule(_DateTime.fromUnixTimestamp(p1))
 end
 
 return function(Callback1, Callback)
@@ -39,6 +32,8 @@ return function(Callback1, Callback)
 					Count += 1
 					UseStateResult.setSignal(Count)
 					scheduleUpdate()
+					
+					return
 				end
 			end)
 		end
@@ -49,6 +44,8 @@ return function(Callback1, Callback)
 				Count += 1
 				UseStateResult.setSignal(Count)
 				scheduleUpdate()
+				
+				return
 			end
 		end)
 		

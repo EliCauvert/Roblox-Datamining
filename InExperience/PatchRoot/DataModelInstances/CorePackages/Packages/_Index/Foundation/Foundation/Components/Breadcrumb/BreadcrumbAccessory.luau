@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local Uiblox = require(Parent.BuilderIcons).Migration.uiblox
@@ -19,29 +16,26 @@ local _ = require(Foundation.Enums.IconSize)
 return ReactModule.memo(function(Frame: Frame)
 	-- upvalues: AccessoryTypeModule (copy), ReactModule (copy), AvatarIconModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy), ImageModule (copy)
 	local Variant = Frame.variant
-	local Data = if type(Frame.config) == "string" then { iconName = Frame.config } else Frame.config
+	local Config = if type(Frame.config) == "string" then { iconName = Frame.config } else Frame.config
 	
-	if Data.type == AccessoryTypeModule.Avatar then
+	if Config.type == AccessoryTypeModule.Avatar then
 		return ReactModule.createElement(AvatarIconModule, {
-			userId = Data.userId,
+			userId = Config.userId,
 			size = Variant.avatarSize,
 			LayoutOrder = Frame.LayoutOrder,
 			testId = Frame.testId
 		})
-	end
-	local IconName = Data.iconName
-	
-	if IsBuilderOrMigratedIconFunction(IconName) then
-		return ReactModule.createElement(IconModule, {
+	else
+		local IconName = Config.iconName
+		
+		return if IsBuilderOrMigratedIconFunction(IconName) then ReactModule.createElement(IconModule, {
 			name = if IsMigratedFunction(IconName) then Uiblox[IconName].name else IconName,
-			variant = if IsMigratedFunction(IconName) then Uiblox[IconName].variant else Data.iconVariant,
+			variant = if IsMigratedFunction(IconName) then Uiblox[IconName].variant else Config.iconVariant,
 			size = Variant.iconSize,
 			style = Variant.style,
 			LayoutOrder = Frame.LayoutOrder,
 			testId = Frame.testId
-		})
-	else
-		return ReactModule.createElement(ImageModule, {
+		}) else ReactModule.createElement(ImageModule, {
 			Image = IconName,
 			tag = Variant.tag,
 			LayoutOrder = Frame.LayoutOrder,

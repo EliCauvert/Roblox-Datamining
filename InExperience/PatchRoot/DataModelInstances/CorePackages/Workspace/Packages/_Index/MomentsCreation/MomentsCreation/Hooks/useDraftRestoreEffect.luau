@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -28,7 +25,7 @@ local function withCreationSession(p1)
 	return CryoModule.Dictionary.join(p1, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
 end
 
-local function withAvailableVoice(Tbl) --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
+local function _(Tbl)
 	-- upvalues: FFlagMomentsTTSVoiceSelectorModule (copy), VoiceCatalogModule (copy)
 	if FFlagMomentsTTSVoiceSelectorModule and VoiceCatalogModule.getVoiceById(Tbl.voiceId) ~= nil then
 		return Tbl
@@ -41,10 +38,10 @@ local function withAvailableVoice(Tbl) --[[ Line: 55 | Recovered 1 call inlined 
 end
 
 return function(p1, p2)
-	-- upvalues: GetCreationFlowStoreModule (copy), ReactModule (copy), MomentsDraftStorageModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), FailureReasonModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), DefaultCreationToolsModule (copy), VoiceToolModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), VoiceCatalogModule (copy), CreationFlowStateModule (copy), withCreationSession (copy), withAvailableVoice (copy)
+	-- upvalues: GetCreationFlowStoreModule (copy), ReactModule (copy), MomentsDraftStorageModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), FailureReasonModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), DefaultCreationToolsModule (copy), VoiceToolModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), VoiceCatalogModule (copy), CreationFlowStateModule (copy), withCreationSession (copy)
 	local CreationFlowStoreModule = GetCreationFlowStoreModule(false)
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), CreationFlowStoreModule (copy), p1 (copy), MomentsDraftStorageModule (upval), FireAnalyticsEventModule (upval), EventNames (upval), FailureReasonModule (upval), FFlagMomentsCommentsCreatorControlModule (upval), FFlagMomentsTTSDraftRestoreModule (upval), DefaultCreationToolsModule (upval), VoiceToolModule (upval), FFlagMomentsTTSVoiceSelectorModule (upval), VoiceCatalogModule (upval), CreationFlowStateModule (upval), withCreationSession (upval), withAvailableVoice (upval)
+		-- upvalues: p2 (copy), CreationFlowStoreModule (copy), p1 (copy), MomentsDraftStorageModule (upval), FireAnalyticsEventModule (upval), EventNames (upval), FailureReasonModule (upval), FFlagMomentsCommentsCreatorControlModule (upval), FFlagMomentsTTSDraftRestoreModule (upval), DefaultCreationToolsModule (upval), VoiceToolModule (upval), FFlagMomentsTTSVoiceSelectorModule (upval), VoiceCatalogModule (upval), CreationFlowStateModule (upval), withCreationSession (upval)
 		if p2 then return end
 		if CreationFlowStoreModule.getSelectedCapture(false) ~= nil or next(CreationFlowStoreModule.getEditsMap(false)) ~= nil then return end
 		if p1 == nil then return end
@@ -58,9 +55,9 @@ return function(p1, p2)
 		if LoadResult == nil then return end
 		local v1 = nil
 		
-		for i, Value in p1.getCaptures(false) do
-			if Value.LocalId == LoadResult.captureRef.localId then
-				v1 = Value
+		for i, value in p1.getCaptures(false) do
+			if value.LocalId == LoadResult.captureRef.localId then
+				v1 = value
 				break
 			end
 		end
@@ -76,16 +73,24 @@ return function(p1, p2)
 		if FFlagMomentsCommentsCreatorControlModule then
 			CreationFlowStoreModule.updateCommentsEnabled(LoadResult.commentsEnabled ~= false)
 		end
-		for i, Edit in pairs(LoadResult.edits) do
+		for i, edit in pairs(LoadResult.edits) do
 			if not FFlagMomentsTTSDraftRestoreModule or i ~= "voice" then
-				CreationFlowStoreModule.setCommittedEdit(i, Edit)
+				CreationFlowStoreModule.setCommittedEdit(i, edit)
 			end
 		end
 		if FFlagMomentsTTSDraftRestoreModule and LoadResult.edits.voice ~= nil and table.find(DefaultCreationToolsModule, VoiceToolModule) ~= nil then
 			local Voice = LoadResult.edits.voice
-			local WithAvailableVoiceResult = withAvailableVoice(Voice)
-			CreationFlowStoreModule.setCommittedEdit("voice", WithAvailableVoiceResult)
-			CreationFlowStoreModule.setPendingRestoredVoice(WithAvailableVoiceResult)
+			local Copy1 = nil
+			
+			if FFlagMomentsTTSVoiceSelectorModule and VoiceCatalogModule.getVoiceById(Voice.voiceId) ~= nil then
+				Copy1 = Voice
+			else
+				local Copy = table.clone(Voice)
+				Copy.voiceId = VoiceCatalogModule.getDefaultVoiceId()
+				Copy1 = Copy
+			end
+			CreationFlowStoreModule.setCommittedEdit("voice", Copy1)
+			CreationFlowStoreModule.setPendingRestoredVoice(Copy1)
 		end
 		CreationFlowStoreModule.updateCurrentState(CreationFlowStateModule.Preview)
 		FireAnalyticsEventModule(EventNames.DraftRestoreSucceededEvent, withCreationSession({}))

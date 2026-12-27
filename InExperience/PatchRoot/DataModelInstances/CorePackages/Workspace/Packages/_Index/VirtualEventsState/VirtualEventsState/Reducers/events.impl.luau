@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local VirtualEventsState = script:FindFirstAncestor("VirtualEventsState")
+﻿local VirtualEventsState = script:FindFirstAncestor("VirtualEventsState")
 local RoduxModule = require(VirtualEventsState.Parent.Rodux)
 local CryoModule = require(VirtualEventsState.Parent.Cryo)
 local _ = require(VirtualEventsState.types)
@@ -15,14 +12,14 @@ return function(p1)
 			-- upvalues: VirtualEventModel (upval), LoggerModule (upval)
 			local FromResponseResults = {}
 			
-			for _, Entry in p2.responseBody.data do
-				local FromResponseResult = VirtualEventModel.fromResponse(Entry)
+			for _, entry in p2.responseBody.data do
+				local FromResponseResult = VirtualEventModel.fromResponse(entry)
 				
 				if FromResponseResult then
 					if FromResponseResult.eventTime.startTime and FromResponseResult.eventTime.endTime then
-						FromResponseResults[Entry.id] = FromResponseResult
+						FromResponseResults[entry.id] = FromResponseResult
 					else
-						LoggerModule:debug("Discarding VirtualEvent with ID {} (malformed start or end time)", Entry.id)
+						LoggerModule:debug("Discarding VirtualEvent with ID {} (malformed start or end time)", entry.id)
 					end
 				end
 			end
@@ -49,13 +46,9 @@ return function(p1)
 			local Id = p4.ids[1]
 			local v1 = p3[Id]
 			
-			if v1 then
-				return CryoModule.Dictionary.join(p3, {
-					[Id] = CryoModule.Dictionary.join(v1, { userRsvpStatus = p4.postBody.rsvpStatus })
-				})
-			else
-				return p3
-			end
+			return if v1 then CryoModule.Dictionary.join(p3, {
+				[Id] = CryoModule.Dictionary.join(v1, { userRsvpStatus = p4.postBody.rsvpStatus })
+			}) else p3
 		end
 	}))
 end

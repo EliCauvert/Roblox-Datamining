@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local DashModule = require(Parent1.Dash)
 local FoundationModule = require(Parent1.Foundation)
@@ -40,16 +37,15 @@ local _ = require(Parent.Types)
 local UpdateSelectedCapturesModule = require(Parent.Actions.UpdateSelectedCaptures)
 local _UDim2 = UDim2.fromOffset(32, 32)
 
-local function getItemsPerRow(XDelta: number): number --[[ Line: 66 | Recovered 3 calls inlined by the compiler ]]
-	return (math.clamp(math.floor(XDelta / 90), 1, 3))
+local function _(p1: number): number
+	return (math.clamp(math.floor(p1 / 90), 1, 3))
 end
 
-local function getGalleryItemSize(Scale, A: number): Vector2
-	-- upvalues: getItemsPerRow (copy)
-	local ItemsPerRow: number = getItemsPerRow(A)
-	local Value = (A - (ItemsPerRow - 1) * 4) / ItemsPerRow
+local _ = function(p1, p2: number): Vector2
+	local ClampedValue = math.clamp(math.floor(p2 / 90), 1, 3)
+	local Value = (p2 - (ClampedValue - 1) * 4) / ClampedValue
 	
-	return Vector2.new(math.floor(Value), (math.floor(Value * Scale)))
+	return Vector2.new(math.floor(Value), (math.floor(Value * p1)))
 end
 
 local function renderItem(Capture, CaptureIndex)
@@ -58,7 +54,7 @@ local function renderItem(Capture, CaptureIndex)
 end
 
 return function(_)
-	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseTopbarInsetHeightModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), UseStateFunction (copy), UseScreenSizeFunction (copy), UseCallbackFunction (copy), CaptureManagerClosedModule (copy), DeleteCapturesModule (copy), UpdateSelectedCapturesModule (copy), EventNamesModule (copy), DashModule (copy), View (copy), ImageSetButton (copy), Images (copy), _UDim2 (copy), Text (copy), ScrollView (copy), ScrollBarVisibility (copy), GridView (copy), renderItem (copy), ShowMoreButtonModule (copy), CaptureManagerCTAContainerModule (copy), DeleteWarningModalModule (copy), PermissionModalModule (copy), ToastContainerModule (copy), getItemsPerRow (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseTopbarInsetHeightModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), UseStateFunction (copy), UseScreenSizeFunction (copy), UseCallbackFunction (copy), CaptureManagerClosedModule (copy), DeleteCapturesModule (copy), UpdateSelectedCapturesModule (copy), EventNamesModule (copy), DashModule (copy), View (copy), ImageSetButton (copy), Images (copy), _UDim2 (copy), Text (copy), ScrollView (copy), ScrollBarVisibility (copy), GridView (copy), renderItem (copy), ShowMoreButtonModule (copy), CaptureManagerCTAContainerModule (copy), DeleteWarningModalModule (copy), PermissionModalModule (copy), ToastContainerModule (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseDispatchResult = UseDispatchFunction()
 	local UseStyleResult = UseStyleFunction()
@@ -118,6 +114,8 @@ return function(_)
 		if #UseSelectorResult1 == 0 then
 			UseDispatchResult(UpdateSelectedCapturesModule(UseSelectorResult))
 			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesManagerSelectAllActivated)
+			
+			return
 		else
 			UseDispatchResult(UpdateSelectedCapturesModule({}))
 		end
@@ -133,15 +131,15 @@ return function(_)
 	
 	if UseSelectorResult2 then
 		local IsYAbove: boolean = UseStateResult.X > 0 and UseStateResult.Y > 0
-		local ClampedY = math.clamp(UseScreenSizeResult.Y / UseScreenSizeResult.X, 0.42857142857142855, 1)
+		local ClampedValue = math.clamp(UseScreenSizeResult.Y / UseScreenSizeResult.X, 0.42857142857142855, 1)
 		local Y = UseStateResult.Y
 		local XDelta = UseStateResult.X - 41
-		local ItemsPerRow: number = getItemsPerRow(XDelta)
-		local Value = (XDelta - (ItemsPerRow - 1) * 4) / ItemsPerRow
-		local _Vector2 = Vector2.new(math.floor(Value), (math.floor(Value * ClampedY)))
+		local ClampedValue1 = math.clamp(math.floor(XDelta / 90), 1, 3)
+		local Value = (XDelta - (ClampedValue1 - 1) * 4) / ClampedValue1
+		local _Vector2 = Vector2.new(math.floor(Value), (math.floor(Value * ClampedValue)))
 		local IsYBelow = Y < XDelta
 		local Height: number = if IsYBelow then 44 else 82
-		local ScaledY = (_Vector2.Y + 4) * math.ceil(#UseSelectorResult / getItemsPerRow(XDelta))
+		local ScaledY = (_Vector2.Y + 4) * math.ceil(#UseSelectorResult / math.clamp(math.floor(XDelta / 90), 1, 3))
 		
 		return ReactModule.createElement(View, {
 			BorderSizePixel = 0,

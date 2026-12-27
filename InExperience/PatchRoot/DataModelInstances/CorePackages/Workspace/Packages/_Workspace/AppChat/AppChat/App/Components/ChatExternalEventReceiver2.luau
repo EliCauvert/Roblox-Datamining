@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local DataHydrationModule = require(Parent.DataHydration)
@@ -13,11 +10,11 @@ local AppChatRealtimeChatExternalEventReceiver2 = require(AppChat.Logger):new("A
 local ChatFriendshipDestroyedModule = require(AppChat.App.Thunks.ChatFriendshipDestroyed)
 local ChatFriendshipCreatedModule = require(AppChat.App.Thunks.ChatFriendshipCreated)
 local GetResult = DataHydrationModule.Presence.PresenceStore.get()
-local Config = { localUserId = 0 }
+local config = { localUserId = 0 }
 
 function ChatExternalEventReceiver2(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseDispatchFunction (copy), RealtimeDeliveryModule (copy), AppChatRealtimeChatExternalEventReceiver2 (copy), GetResult (copy), DependencyArrayFunction (copy), ChatFriendshipDestroyedModule (copy), ChatFriendshipCreatedModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseDispatchFunction (copy), RealtimeDeliveryModule (copy), AppChatRealtimeChatExternalEventReceiver2 (copy), GetResult (copy), DependencyArrayFunction (copy), ChatFriendshipDestroyedModule (copy), ChatFriendshipCreatedModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseDispatchResult = UseDispatchFunction()
 	RealtimeDeliveryModule.useRealtimeNamespace("PresenceBulkNotifications", function(p2)
 		-- upvalues: CryoModule (upval), AppChatRealtimeChatExternalEventReceiver2 (upval), GetResult (upval)
@@ -27,8 +24,8 @@ function ChatExternalEventReceiver2(p1)
 		AppChatRealtimeChatExternalEventReceiver2:info("Received PresenceBulkNotifications, user count: {}.", #MapResult)
 		
 		if MapResult == nil or #MapResult == 0 then return end
-		for _, Value in MapResult do
-			GetResult.RefreshPresenceByUserId(Value)
+		for _, value in MapResult do
+			GetResult.RefreshPresenceByUserId(value)
 		end
 	end, DependencyArrayFunction(UseDispatchResult))
 	RealtimeDeliveryModule.useRealtimeNamespace("FriendshipNotifications", function(p3)

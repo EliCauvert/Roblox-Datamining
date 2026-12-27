@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("GameCollections").Parent
+﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local ReactModule = require(Parent.React)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -22,7 +19,7 @@ local StrictInterfaceResult = TModule.strictInterface({
 	durationInSeconds = TModule.optional(TModule.number)
 })
 
-local function validateEventSchema(p1) --[[ Line: 30 | Recovered 4 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: StrictInterfaceResult (copy), MutedErrorFunction (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(p1)
 	
@@ -32,7 +29,7 @@ local function validateEventSchema(p1) --[[ Line: 30 | Recovered 4 calls inlined
 end
 
 return function()
-	-- upvalues: UseNavigationFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), StrictInterfaceResult (copy), MutedErrorFunction (copy), UrlBuilder (copy), Default (copy), DeepLinkSource (copy), AppPage (copy), validateEventSchema (copy)
+	-- upvalues: UseNavigationFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), StrictInterfaceResult (copy), MutedErrorFunction (copy), UrlBuilder (copy), Default (copy), DeepLinkSource (copy), AppPage (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p1)
 		return p1.getWebViewSupport()
@@ -40,29 +37,37 @@ return function()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppEventIngestService)
 	
 	return ReactModule.useCallback(function(Text: string, p1, Title, GameSetTypeId, Callback)
-		-- upvalues: UseAppPolicyResult (copy), StrictInterfaceResult (upval), MutedErrorFunction (upval), UseRoactServiceResult (copy), UrlBuilder (upval), Default (upval), DeepLinkSource (upval), UseNavigationResult (copy), AppPage (upval), validateEventSchema (upval)
+		-- upvalues: UseAppPolicyResult (copy), StrictInterfaceResult (upval), MutedErrorFunction (upval), UseRoactServiceResult (copy), UrlBuilder (upval), Default (upval), DeepLinkSource (upval), UseNavigationResult (copy), AppPage (upval)
 		local function _(Action, DurationInSeconds)
-			-- upvalues: Text (copy), GameSetTypeId (copy), UseAppPolicyResult (upval), StrictInterfaceResult (upval), MutedErrorFunction (upval), UseRoactServiceResult (upval), p1 (copy), validateEventSchema (upval)
-			local Data = {
+			-- upvalues: Text (copy), GameSetTypeId (copy), UseAppPolicyResult (upval), StrictInterfaceResult (upval), MutedErrorFunction (upval), UseRoactServiceResult (upval), p1 (copy)
+			local config = {
 				linkPath = Text,
 				action = Action,
 				gameSetTypeId = GameSetTypeId,
 				webViewSupported = UseAppPolicyResult,
 				durationInSeconds = DurationInSeconds
 			}
-			validateEventSchema(Data)
-			UseRoactServiceResult:sendEventDeferred(p1, "navigateToSortLink", Data)
+			local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(config)
+			
+			if not StrictInterfaceResultResult then
+				MutedErrorFunction(StrictInterfaceResultResult2)
+			end
+			UseRoactServiceResult:sendEventDeferred(p1, "navigateToSortLink", config)
 		end
 		
-		local Data = {
+		local config = {
 			action = "click",
 			durationInSeconds = nil,
 			linkPath = Text,
 			gameSetTypeId = GameSetTypeId,
 			webViewSupported = UseAppPolicyResult
 		}
-		validateEventSchema(Data)
-		UseRoactServiceResult:sendEventDeferred(p1, "navigateToSortLink", Data)
+		local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(config)
+		
+		if not StrictInterfaceResultResult then
+			MutedErrorFunction(StrictInterfaceResultResult2)
+		end
+		UseRoactServiceResult:sendEventDeferred(p1, "navigateToSortLink", config)
 		
 		if not UseAppPolicyResult then
 			warn("WebView is not supported on this platform")
@@ -71,33 +76,41 @@ return function()
 		end
 		local Detail = UrlBuilder.fromString(if string.find(Text, "/") == 1 then Text:gsub("/", "www:", 1) else Text)()
 		local ClockTime = os.clock()
-		local Data1 = {
+		local config1 = {
 			action = "open",
 			durationInSeconds = nil,
 			linkPath = Text,
 			gameSetTypeId = GameSetTypeId,
 			webViewSupported = UseAppPolicyResult
 		}
-		validateEventSchema(Data1)
-		UseRoactServiceResult:sendEventDeferred(p1, "navigateToSortLink", Data1)
+		local StrictInterfaceResultResult1, StrictInterfaceResultResult2_1 = StrictInterfaceResult(config1)
+		
+		if not StrictInterfaceResultResult1 then
+			MutedErrorFunction(StrictInterfaceResultResult2_1)
+		end
+		UseRoactServiceResult:sendEventDeferred(p1, "navigateToSortLink", config1)
 		Default:isURLRegistered(Detail):andThen(function(Result)
-			-- upvalues: Default (upval), Detail (copy), DeepLinkSource (upval), UseNavigationResult (upval), AppPage (upval), Title (copy), ClockTime (copy), Text (copy), GameSetTypeId (copy), UseAppPolicyResult (upval), StrictInterfaceResult (upval), MutedErrorFunction (upval), UseRoactServiceResult (upval), p1 (copy), Callback (copy), validateEventSchema (upval)
+			-- upvalues: Default (upval), Detail (copy), DeepLinkSource (upval), UseNavigationResult (upval), AppPage (upval), Title (copy), ClockTime (copy), Text (copy), GameSetTypeId (copy), UseAppPolicyResult (upval), StrictInterfaceResult (upval), MutedErrorFunction (upval), UseRoactServiceResult (upval), p1 (copy), Callback (copy)
 			if not Result then
 				UseNavigationResult.navigate(AppPage.GenericWebPage, {
 					detail = Detail,
 					extraProps = {
 						title = Title,
 						onClose = function()
-							-- upvalues: ClockTime (upval), Text (upval), GameSetTypeId (upval), UseAppPolicyResult (upval), StrictInterfaceResult (upval), MutedErrorFunction (upval), UseRoactServiceResult (upval), p1 (upval), Callback (upval), validateEventSchema (upval)
-							local Data = {
+							-- upvalues: ClockTime (upval), Text (upval), GameSetTypeId (upval), UseAppPolicyResult (upval), StrictInterfaceResult (upval), MutedErrorFunction (upval), UseRoactServiceResult (upval), p1 (upval), Callback (upval)
+							local config = {
 								action = "close",
 								linkPath = Text,
 								gameSetTypeId = GameSetTypeId,
 								webViewSupported = UseAppPolicyResult,
 								durationInSeconds = os.clock() - ClockTime
 							}
-							validateEventSchema(Data)
-							UseRoactServiceResult:sendEventDeferred(p1, "navigateToSortLink", Data)
+							local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(config)
+							
+							if not StrictInterfaceResultResult then
+								MutedErrorFunction(StrictInterfaceResultResult2)
+							end
+							UseRoactServiceResult:sendEventDeferred(p1, "navigateToSortLink", config)
 							
 							if Callback then
 								Callback()
@@ -110,6 +123,8 @@ return function()
 			end
 			if Default:isInternalDlicEnabled() then
 				Default:detectDeeplinkIntent((Default:createInternalDlic(Detail, DeepLinkSource.LuaInternal)))
+				
+				return
 			else
 				Default:detectURL(Detail)
 			end

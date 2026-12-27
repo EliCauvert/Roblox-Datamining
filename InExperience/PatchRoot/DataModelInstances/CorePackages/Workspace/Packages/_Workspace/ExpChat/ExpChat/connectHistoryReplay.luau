@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local TextChatService = game:GetService("TextChatService")
+﻿local TextChatService = game:GetService("TextChatService")
 local IsHistoricalMessageModule = require(script:FindFirstAncestor("ExpChat").isHistoricalMessage)
 
-local function connectCoreMessageReceived(p1, Callback): boolean --[[ Line: 12 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, Callback): boolean
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy)
 		return p1.CoreMessageReceived
@@ -20,7 +17,7 @@ local function connectCoreMessageReceived(p1, Callback): boolean --[[ Line: 12 |
 end
 
 return function(Callback, p1)
-	-- upvalues: TextChatService (copy), IsHistoricalMessageModule (copy), connectCoreMessageReceived (copy)
+	-- upvalues: TextChatService (copy), IsHistoricalMessageModule (copy)
 	local Service = p1 and p1.service or TextChatService
 	local Defer = p1 and p1.defer or function(Callback)
 		task.defer(Callback)
@@ -47,10 +44,19 @@ return function(Callback, p1)
 		end
 	end
 	
+	local Success, Result = pcall(function()
+		-- upvalues: Service (copy)
+		return Service.CoreMessageReceived
+	end)
+	local Flag1 = nil
 	
-	
-	local ConnectCoreMessageReceivedResult: boolean = connectCoreMessageReceived(Service, Callback1)
-	if ConnectCoreMessageReceivedResult then
+	if Success and Result then
+		Result:Connect(Callback1)
+		Flag1 = true
+	else
+		Flag1 = false
+	end
+	if Flag1 then
 		pcall(function()
 			-- upvalues: Service (copy)
 			Service:ChatIsLoaded()

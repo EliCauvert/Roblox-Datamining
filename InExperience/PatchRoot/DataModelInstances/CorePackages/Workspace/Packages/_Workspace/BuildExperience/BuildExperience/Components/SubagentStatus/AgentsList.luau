@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FoundationModule = require(Parent.Foundation)
@@ -26,7 +23,7 @@ local Names = {
 	SubagentTaskCategory.Audio,
 	SubagentTaskCategory.Marketing
 }
-local Data = {
+local config = {
 	Art = IconName.TwoMakeupBrushes,
 	Audio = IconName.FiveVerticalLinesWave,
 	Gameplay = IconName.Controller,
@@ -35,26 +32,26 @@ local Data = {
 
 local function getDisplayGroups(List)
 	-- upvalues: Names (copy)
-	local T = {}
+	local t = {}
 	
-	for _, Value in List do
-		T[Value.name] = Value
+	for _, value in List do
+		t[value.name] = value
 	end
 	local List1 = {}
 	
-	for _, Name in Names do
-		table.insert(List1, T[Name] or {
+	for _, name in Names do
+		table.insert(List1, t[name] or {
 			isComplete = false,
 			isLoading = false,
-			name = Name,
+			name = name,
 			tasks = {}
 		})
-		T[Name] = nil
+		t[name] = nil
 	end
-	for _, Value1 in List do
-		if T[Value1.name] ~= nil then
-			table.insert(List1, Value1)
-			T[Value1.name] = nil
+	for _, value1 in List do
+		if t[value1.name] ~= nil then
+			table.insert(List1, value1)
+			t[value1.name] = nil
 		end
 	end
 	return List1
@@ -96,7 +93,7 @@ local function AgentTaskList(Frame)
 end
 
 local function AgentCard(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), Data (copy), ReactModule (copy), View (copy), Text (copy), LoadingIndicatorModule (copy), Icon (copy), IconSize (copy), AgentTaskList (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), config (copy), ReactModule (copy), View (copy), Text (copy), LoadingIndicatorModule (copy), Icon (copy), IconSize (copy), AgentTaskList (copy)
 	local Group = p1.group
 	local UseLocalizationResult = UseLocalizationFunction({
 		building = LocalizationStringsModule.SUBAGENT_STATUS_BUILDING,
@@ -107,14 +104,14 @@ local function AgentCard(p1)
 		notStarted = LocalizationStringsModule.SUBAGENT_STATUS_NOT_STARTED
 	})
 	local NotStarted = if #Group.tasks == 0 then UseLocalizationResult.notStarted elseif Group.isComplete then UseLocalizationResult.completedTasks else UseLocalizationResult.building
-	local Entry = Data[Group.name]
+	local Entry = config[Group.name]
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), Group (copy)
 		p1.onAgentActivated(Group)
 	end, { p1.onAgentActivated, Group })
 	local Elements = {}
 	
-	for LayoutOrder, Task in Group.tasks do
+	for LayoutOrder, _task in Group.tasks do
 		Elements[`Task{LayoutOrder}`] = ReactModule.createElement(View, {
 			tag = "row align-y-center gap-small size-full-0 auto-y",
 			LayoutOrder = LayoutOrder,
@@ -123,11 +120,11 @@ local function AgentCard(p1)
 			Label = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				tag = "fill auto-y text-body-small text-align-x-left text-truncate-end content-emphasis",
-				Text = Task.text
+				Text = _task.text
 			}),
 			Status = ReactModule.createElement(LoadingIndicatorModule, {
 				layoutOrder = 2,
-				status = Task.status,
+				status = _task.status,
 				testId = `{p1.testId}-card-{p1.index}-task-{LayoutOrder}`
 			})
 		})
@@ -136,7 +133,7 @@ local function AgentCard(p1)
 		tag = "col gap-large size-full-0 auto-y padding-large stroke-standard stroke-emphasis radius-large",
 		LayoutOrder = p1.index,
 		onActivated = if #Group.tasks > 0 then UseResult else nil,
-		sizeConstraint = { MaxSize = Vector2.new(math.huge, p1.maxHeight) },
+		sizeConstraint = { MaxSize = Vector2.new(1e999, p1.maxHeight) },
 		testId = `{p1.testId}-card-{p1.index}-container`
 	}, {
 		Header = ReactModule.createElement(View, {

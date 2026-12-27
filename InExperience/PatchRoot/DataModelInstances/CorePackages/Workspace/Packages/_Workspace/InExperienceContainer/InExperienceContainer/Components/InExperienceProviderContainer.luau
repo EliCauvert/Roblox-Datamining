@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local InExperienceContainer = script:FindFirstAncestor("InExperienceContainer")
 local LocalizationService = game:GetService("LocalizationService")
 local IXPService = game:GetService("IXPService")
@@ -36,12 +33,12 @@ local SetScreenSizeModule = if GetFFlagInExperienceContainerScreenSizeReducerFun
 local GetFFlagInExperienceContainerAppLinkingFunction = require(Parent.SharedFlags).GetFFlagInExperienceContainerAppLinking
 local GetFFlagInExperienceContainerRespectUserThemeFunction = require(Parent.SharedFlags).GetFFlagInExperienceContainerRespectUserTheme
 local FFlagUseSignalsForCountryCodeList = require(Parent.SharedFlags).FFlagUseSignalsForCountryCodeList
-local Config = { reducer = {} }
+local config = { reducer = {} }
 
 return function(p1)
-	-- upvalues: UseSelectedThemeFunction (copy), CryoModule (copy), Config (copy), ReactModule (copy), RoduxModule (copy), FFlagUseSignalsForCountryCodeList (copy), CountryCodeList (copy), FetchingStatus (copy), GetFFlagInExperienceContainerScreenSizeReducerFunction (copy), SetScreenSizeModule (copy), StyleProviderWithDefaultTheme (copy), GetFFlagInExperienceContainerRespectUserThemeFunction (copy), RoactRoduxModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), RoactAppExperimentModule (copy), IXPService (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), RoactServices (copy), RoactAnalytics (copy), Analytics (copy), RoactNetworking (copy), RequestInternalWrapperFunction (copy), HttpService (copy), AppLinking (copy), GetFFlagInExperienceContainerAppLinkingFunction (copy), LinkingProtocol (copy), SelectionCursorProvider (copy), CursorProvider (copy), ProviderContainer (copy), OpenWebviewModule (copy)
+	-- upvalues: UseSelectedThemeFunction (copy), CryoModule (copy), config (copy), ReactModule (copy), RoduxModule (copy), FFlagUseSignalsForCountryCodeList (copy), CountryCodeList (copy), FetchingStatus (copy), GetFFlagInExperienceContainerScreenSizeReducerFunction (copy), SetScreenSizeModule (copy), StyleProviderWithDefaultTheme (copy), GetFFlagInExperienceContainerRespectUserThemeFunction (copy), RoactRoduxModule (copy), LocalizationProvider (copy), Localization (copy), LocalizationService (copy), RoactAppExperimentModule (copy), IXPService (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), RoactServices (copy), RoactAnalytics (copy), Analytics (copy), RoactNetworking (copy), RequestInternalWrapperFunction (copy), HttpService (copy), AppLinking (copy), GetFFlagInExperienceContainerAppLinkingFunction (copy), LinkingProtocol (copy), SelectionCursorProvider (copy), CursorProvider (copy), ProviderContainer (copy), OpenWebviewModule (copy)
 	local UseSelectedThemeResult = UseSelectedThemeFunction()
-	local UnionResult = CryoModule.Dictionary.union(Config, p1)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local OnlyResult = ReactModule.Children.only(UnionResult.children)
 	local NewResult = RoduxModule.Store.new(RoduxModule.combineReducers(CryoModule.Dictionary.join({
 		CountryCodeList = if FFlagUseSignalsForCountryCodeList then nil else CountryCodeList,

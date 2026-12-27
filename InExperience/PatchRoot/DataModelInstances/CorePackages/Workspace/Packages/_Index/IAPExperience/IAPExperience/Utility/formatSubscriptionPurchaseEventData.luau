@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-return function(Purchase_flow_uuid, Purchase_flow_event_type, View_name, Input_type, Subscription_provider_id, Text: string, Localized_subscription_name, Localized_subscription_description, Subscription_period, Price_in_cents_usd, Display_price)
+﻿return function(Purchase_flow_uuid, Purchase_flow_event_type, View_name, Input_type, Subscription_provider_id, Text: string, Localized_subscription_name, Localized_subscription_description, Subscription_period, Price_in_cents_usd, Display_price)
 	local Subscription_id = nil
 	local Uppered: string? = nil
 	
-	for i, Value in string.gmatch(Text, "(%w+)-(%w+)") do
+	for i, value in string.gmatch(Text, "(%w+)-(%w+)") do
 		Uppered = string.upper(i)
-		Subscription_id = Value
+		Subscription_id = value
 	end
 	return {
 		purchase_flow_uuid = Purchase_flow_uuid,

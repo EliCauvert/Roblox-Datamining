@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local FoundationModule = require(Parent.Foundation)
@@ -15,8 +12,8 @@ local Device = FoundationModule.Enums.Device
 local ColorMode = FoundationModule.Enums.ColorMode
 local Localization = RobloxAppLocalesModule.Localization
 local UseStyleSheetFunction = FoundationModule.Hooks.useStyleSheet
-local Data = { Light = ColorMode.Light, Dark = ColorMode.Dark }
-local Data1 = { Console = Device.Console, Desktop = Device.Desktop }
+local config = { Light = ColorMode.Light, Dark = ColorMode.Dark }
+local config1 = { Console = Device.Console, Desktop = Device.Desktop }
 
 local function StyleLinkPortal(p1)
 	-- upvalues: UseStyleSheetFunction (copy), ReactRobloxModule (copy), ReactModule (copy)
@@ -28,9 +25,9 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: ReactModule (copy), Localization (copy), LocalizationService (copy), LocalizationProvider (copy), FoundationProvider (copy), Data (copy), Data1 (copy), StyleLinkPortal (copy)
+		-- upvalues: ReactModule (copy), Localization (copy), LocalizationService (copy), LocalizationProvider (copy), FoundationProvider (copy), config (copy), config1 (copy), StyleLinkPortal (copy)
 		return function(p2)
-			-- upvalues: ReactModule (upval), Localization (upval), LocalizationService (upval), LocalizationProvider (upval), FoundationProvider (upval), Data (upval), Data1 (upval), p1 (copy), StyleLinkPortal (upval)
+			-- upvalues: ReactModule (upval), Localization (upval), LocalizationService (upval), LocalizationProvider (upval), FoundationProvider (upval), config (upval), config1 (upval), p1 (copy), StyleLinkPortal (upval)
 			local UseRefResult = ReactModule.useRef(Instance.new("Frame"))
 			
 			if UseRefResult.current.Parent ~= p2.focus then
@@ -49,8 +46,8 @@ return {
 				end, {})
 			}, {
 				FoundationProvider = ReactModule.createElement(FoundationProvider, {
-					colorMode = Data[p2.theme],
-					device = Data1[p2.platform],
+					colorMode = config[p2.theme],
+					device = config1[p2.platform],
 					preferences = p2.settings,
 					overlayGui = UseRefResult.current
 				}, {

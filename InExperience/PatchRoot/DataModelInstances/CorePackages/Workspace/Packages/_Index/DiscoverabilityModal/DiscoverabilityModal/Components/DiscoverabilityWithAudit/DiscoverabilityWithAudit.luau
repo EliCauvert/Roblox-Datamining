@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local DiscoverabilityModal = script:FindFirstAncestor("DiscoverabilityModal")
+﻿local DiscoverabilityModal = script:FindFirstAncestor("DiscoverabilityModal")
 local Parent = DiscoverabilityModal.Parent
 local ReactModule = require(Parent.React)
 local Analytics = DiscoverabilityModal.Analytics

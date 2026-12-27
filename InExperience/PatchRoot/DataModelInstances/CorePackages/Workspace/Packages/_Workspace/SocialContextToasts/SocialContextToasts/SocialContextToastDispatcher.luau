@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.3ms ]]
-
-local SocialContextToasts = script:FindFirstAncestor("SocialContextToasts")
+﻿local SocialContextToasts = script:FindFirstAncestor("SocialContextToasts")
 local Parent = SocialContextToasts.Parent
 local FFlagUserProfilePlatformProfile = require(Parent.SharedFlags).FFlagUserProfilePlatformProfile
 local ReactModule = require(Parent.React)
@@ -20,7 +17,7 @@ local ToastTypesModule = require(SocialContextToasts.Enums.ToastTypes)
 local SocialContextToastAnalyticsActionTypesModule = require(SocialContextToasts.Enums.SocialContextToastAnalyticsActionTypes)
 local SocialContextToastEventsModule = require(SocialContextToasts.SocialContextToastEvents)
 local UseOneToOnePartyNudgeStartPartyRejectedFunction = require(Parent.SquadsCore.Hooks).useOneToOnePartyNudgeStartPartyRejected
-local DeprecatedFriendsGetFriendStatusesFunction = require(Parent.Http).Requests.DEPRECATED_FriendsGetFriendStatuses
+local DEPRECATEDFriendsGetFriendStatusesFunction = require(Parent.Http).Requests.DEPRECATED_FriendsGetFriendStatuses
 local GetFFlagEnableReferredPlayerJoinRemoteEventFunction = require(Parent.SharedFlags).GetFFlagEnableReferredPlayerJoinRemoteEvent
 local GetFFlagEnableReferredPlayerJoinRemoteEventForAllFunction = require(Parent.SharedFlags).GetFFlagEnableReferredPlayerJoinRemoteEventForAll
 local GetFIntMaxReferredPlayerJoinToastsFunction = require(Parent.SharedFlags).GetFIntMaxReferredPlayerJoinToasts
@@ -59,7 +56,7 @@ local function getNames(ApolloClient, RemoveValueResult)
 	end)
 end
 
-local function sortFriendsList(p1, p2, p3)
+local function _(p1, p2, p3)
 	-- upvalues: CryoModule (copy)
 	if p3 then
 		local RemoveValueResult = CryoModule.List.removeValue(p1, p2)
@@ -71,7 +68,7 @@ local function sortFriendsList(p1, p2, p3)
 	end
 end
 
-local function showYouJoinedFriendsToast(Services, Callback, FollowUserId: number, List, Enabled, UniverseId, PlaceId)
+local function showYouJoinedFriendsToast(Services, Callback, FollowUserId: number, List, p1, UniverseId, PlaceId)
 	-- upvalues: SetToastContentModule (copy), SocialContextToastDiagKeysModule (copy), SocialContextToastEventsModule (copy), ToastTypesModule (copy), SocialContextToastAnalyticsActionTypesModule (copy), CryoModule (copy), getNames (copy)
 	if #List == 0 then
 		return Callback(SetToastContentModule(nil))
@@ -85,7 +82,7 @@ local function showYouJoinedFriendsToast(Services, Callback, FollowUserId: numbe
 		actionType = SocialContextToastAnalyticsActionTypesModule.Shown
 	})
 	
-	if FollowUserId > 0 and Enabled then
+	if FollowUserId > 0 and p1 then
 		List = CryoModule.List.removeValue(List, FollowUserId)
 		table.insert(List, 1, FollowUserId)
 	end
@@ -125,6 +122,8 @@ local function handleFollowedPlayerDisconnected(Services, Callback, JoinerUserId
 						joinerUserId = JoinerUserId,
 						joinerName = Entry[1].name
 					}))
+					
+					return
 				end
 			end)
 		elseif UniverseId1 == nil then
@@ -165,6 +164,8 @@ local function handleFollowedPlayerDisconnected(Services, Callback, JoinerUserId
 						joinerName = Entry[1].name,
 						onActivated = onInviteBackButtonClick
 					}))
+					
+					return
 				end
 			end)
 		else
@@ -189,6 +190,8 @@ local function handleFollowedPlayerDisconnected(Services, Callback, JoinerUserId
 						actionType = SocialContextToastAnalyticsActionTypesModule.ButtonClicked
 					})
 					JoinExperienceFunction(string.format("roblox://userid=%s&placeid=%s", tostring(JoinerUserId), UserPresence.placeId), true)
+					
+					return
 				else
 					Callback(SetConfirmationModalModule(false))
 				end
@@ -217,6 +220,8 @@ local function handleFollowedPlayerDisconnected(Services, Callback, JoinerUserId
 						experienceName = UserPresence.lastLocation,
 						onActivated = onJoinFriendButtonClick
 					}))
+					
+					return
 				end
 			end)
 		end
@@ -227,7 +232,7 @@ local function handleFollowedPlayerDisconnected(Services, Callback, JoinerUserId
 end
 
 function SocialContextToastDispatcher(p1)
-	-- upvalues: ReactModule (copy), GetFFlagEnableReferredPlayerJoinRemoteEventFunction (copy), UseDispatchFunction (copy), DeprecatedFriendsGetFriendStatusesFunction (copy), handleFollowedPlayerDisconnected (copy), showYouJoinedFriendsToast (copy), SocialContextToastDiagKeysModule (copy), SocialContextToastEventsModule (copy), ToastTypesModule (copy), SocialContextToastAnalyticsActionTypesModule (copy), getNames (copy), SetToastContentModule (copy), FFlagEnablePartyNudgeAfterJoin (copy), UseOneToOnePartyNudgeStartPartyRejectedFunction (copy), GetFIntMaxReferredPlayerJoinToastsFunction (copy), FFlagShowFriendJoinedYouToastForNonReferredJoins (copy), SocialContextToastDelay (copy), Callback (ref)
+	-- upvalues: ReactModule (copy), GetFFlagEnableReferredPlayerJoinRemoteEventFunction (copy), UseDispatchFunction (copy), DEPRECATEDFriendsGetFriendStatusesFunction (copy), handleFollowedPlayerDisconnected (copy), showYouJoinedFriendsToast (copy), SocialContextToastDiagKeysModule (copy), SocialContextToastEventsModule (copy), ToastTypesModule (copy), SocialContextToastAnalyticsActionTypesModule (copy), getNames (copy), SetToastContentModule (copy), FFlagEnablePartyNudgeAfterJoin (copy), UseOneToOnePartyNudgeStartPartyRejectedFunction (copy), GetFIntMaxReferredPlayerJoinToastsFunction (copy), FFlagShowFriendJoinedYouToastForNonReferredJoins (copy), SocialContextToastDelay (copy), Callback (ref)
 	local Services = p1.services
 	local Analytics = Services.analytics
 	local PlayersService = Services.playersService
@@ -240,33 +245,29 @@ function SocialContextToastDispatcher(p1)
 	local UseDispatchResult = UseDispatchFunction()
 	
 	local function showToastOnJoin()
-		-- upvalues: PlayersService (copy), DeprecatedFriendsGetFriendStatusesFunction (upval), Networking (copy), handleFollowedPlayerDisconnected (upval), Services (copy), UseDispatchResult (copy), p1 (copy), showYouJoinedFriendsToast (upval)
+		-- upvalues: PlayersService (copy), DEPRECATEDFriendsGetFriendStatusesFunction (upval), Networking (copy), handleFollowedPlayerDisconnected (upval), Services (copy), UseDispatchResult (copy), p1 (copy), showYouJoinedFriendsToast (upval)
 		local FollowUserId = PlayersService.LocalPlayer.FollowUserId
 		local Flag = false
 		local Ids = {}
-		local UserIds = {}
+		local List = {}
 		
-		for _, Player in pairs(PlayersService:GetPlayers()) do
-			table.insert(UserIds, Player.UserId)
+		for _, player in pairs(PlayersService:GetPlayers()) do
+			table.insert(List, player.UserId)
 		end
-		DeprecatedFriendsGetFriendStatusesFunction(Networking, UserIds):andThen(function(Result)
+		DEPRECATEDFriendsGetFriendStatusesFunction(Networking, List):andThen(function(Result)
 			-- upvalues: FollowUserId (copy), Flag (ref), Ids (copy), handleFollowedPlayerDisconnected (upval), Services (upval), UseDispatchResult (upval), p1 (upval), showYouJoinedFriendsToast (upval)
 			if not Result or not Result.responseBody or not Result.responseBody.data then return end
-			for _, Entry in pairs(Result.responseBody.data) do
-				local Id = Entry.id
+			for _, entry in pairs(Result.responseBody.data) do
+				local Id = entry.id
 				
 				if Id == FollowUserId then
 					Flag = true
 				end
-				if Entry.status == "Friends" then
+				if entry.status == "Friends" then
 					table.insert(Ids, Id)
 				end
 			end
-			if FollowUserId > 0 and not Flag then
-				return handleFollowedPlayerDisconnected(Services, UseDispatchResult, FollowUserId, Ids, p1.gameId, p1.placeId)
-			else
-				return showYouJoinedFriendsToast(Services, UseDispatchResult, FollowUserId, Ids, Flag, p1.gameId, p1.placeId)
-			end
+			return if FollowUserId > 0 and not Flag then handleFollowedPlayerDisconnected(Services, UseDispatchResult, FollowUserId, Ids, p1.gameId, p1.placeId) else showYouJoinedFriendsToast(Services, UseDispatchResult, FollowUserId, Ids, Flag, p1.gameId, p1.placeId)
 		end)
 	end
 	
@@ -320,13 +321,15 @@ function SocialContextToastDispatcher(p1)
 	end
 	local UseResult = if GetFFlagEnableReferredPlayerJoinRemoteEventFunction() then ReactModule.useCallback(function(Player: Player)
 		-- upvalues: UseRefResult3 (copy), GetFIntMaxReferredPlayerJoinToastsFunction (upval), UseDispatchResult (copy), SetToastContentModule (upval), ToastTypesModule (upval)
-		if not (GetFIntMaxReferredPlayerJoinToastsFunction() <= UseRefResult3.current) then
+		if GetFIntMaxReferredPlayerJoinToastsFunction() > UseRefResult3.current then
 			UseRefResult3.current += 1
 			UseDispatchResult(SetToastContentModule({
 				toastType = ToastTypesModule.InviteeJoinedYou,
 				joinerUserId = Player.UserId,
 				joinerName = Player.DisplayName
 			}))
+			
+			return
 		end
 	end, {
 		if FFlagShowFriendJoinedYouToastForNonReferredJoins then UseDispatchResult else nil

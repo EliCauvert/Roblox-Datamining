@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local function getArgs(Text: string, List): string?
+﻿local function getArgs(Text: string, List): string?
 	local Length = nil
-	for _, Value in pairs(List) do
-		local Text1 = Value .. " "
+	for _, value in pairs(List) do
+		local Text1 = value .. " "
 		Length = string.len(Text1)
 		
 		if string.sub(Text, 1, Length):lower() == Text1 then

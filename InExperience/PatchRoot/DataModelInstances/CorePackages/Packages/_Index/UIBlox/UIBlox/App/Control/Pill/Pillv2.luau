@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Core = Parent1.Core
@@ -24,7 +21,7 @@ local Skeleton = FoundationModule.Skeleton
 local Radius = FoundationModule.Enums.Radius
 local GetTextSizeModule = require(Parent1.Core.Text.GetTextSize)
 local GetFontFromFontStyleModule = require(Parent1.Core.Text.GetFontFromFontStyle)
-local Config = {
+local config = {
 	hasBorder = false,
 	isDisabled = false,
 	isLoading = false,
@@ -32,34 +29,34 @@ local Config = {
 	layoutOrder = 1,
 	text = ""
 }
-local Map = {
+local config1 = {
 	[ControlStateModule.Default] = "SystemPrimaryContent",
 	[ControlStateModule.Hover] = "SystemPrimaryContent"
 }
-local Map1 = {
+local config2 = {
 	[ControlStateModule.Default] = "TextDefault",
 	[ControlStateModule.Hover] = "TextEmphasis"
 }
-local Map2 = {
+local config3 = {
 	[ControlStateModule.Default] = "SystemPrimaryContent",
 	[ControlStateModule.Hover] = "SystemPrimaryContent"
 }
-local Map3 = {
+local config4 = {
 	[ControlStateModule.Default] = "BackgroundUIDefault",
 	[ControlStateModule.Hover] = "BackgroundUIDefault"
 }
-local Map4 = {
+local config5 = {
 	[ControlStateModule.Default] = "SystemPrimaryDefault",
 	[ControlStateModule.Hover] = "SystemPrimaryOnHover"
 }
-local Map5 = {
+local config6 = {
 	[ControlStateModule.Default] = "BackgroundOnHover",
 	[ControlStateModule.Hover] = "BackgroundOnHover"
 }
 
 local function Pillv2(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseControlStateModule (copy), ReactModule (copy), UseStyleModule (copy), UseSelectionCursorModule (copy), CursorKindModule (copy), Map2 (copy), Map1 (copy), Map4 (copy), Map3 (copy), GetContentStyleModule (copy), Map (copy), Map5 (copy), GetIconSizeModule (copy), IconSizeModule (copy), GetTextSizeModule (copy), GetFontFromFontStyleModule (copy), Skeleton (copy), Radius (copy), ControlStateModule (copy), InteractableModule (copy), GenericTextLabelModule (copy), ImageSetComponentModule (copy), ImagesModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseControlStateModule (copy), ReactModule (copy), UseStyleModule (copy), UseSelectionCursorModule (copy), CursorKindModule (copy), config3 (copy), config2 (copy), config5 (copy), config4 (copy), GetContentStyleModule (copy), config1 (copy), config6 (copy), GetIconSizeModule (copy), IconSizeModule (copy), GetTextSizeModule (copy), GetFontFromFontStyleModule (copy), Skeleton (copy), Radius (copy), ControlStateModule (copy), InteractableModule (copy), GenericTextLabelModule (copy), ImageSetComponentModule (copy), ImagesModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local Text: string = JoinResult.text
 	local UseControlStateModuleResult, UseControlStateModuleResult2 = UseControlStateModule()
 	local UseResult = ReactModule.useCallback(function(p2, p3)
@@ -72,12 +69,10 @@ local function Pillv2(p1)
 	local UseStyleModuleResult = UseStyleModule()
 	local UseStyleModuleResultFont = UseStyleModuleResult.Font
 	local UseSelectionCursorModuleResult = UseSelectionCursorModule(CursorKindModule.SmallPill)
-	local Map6 = if JoinResult.isSelected then Map2 else Map1
-	local Map7 = if JoinResult.isSelected then Map4 else Map3
-	local ContentStyleModule = GetContentStyleModule(Map, UseControlStateModuleResult, UseStyleModuleResult)
-	local ContentStyleModule1 = GetContentStyleModule(Map6, UseControlStateModuleResult, UseStyleModuleResult)
-	local ContentStyleModule2 = GetContentStyleModule(Map7, UseControlStateModuleResult, UseStyleModuleResult)
-	local ContentStyleModule3 = GetContentStyleModule(Map5, UseControlStateModuleResult, UseStyleModuleResult)
+	local ContentStyleModule = GetContentStyleModule(config1, UseControlStateModuleResult, UseStyleModuleResult)
+	local ContentStyleModule1 = GetContentStyleModule(if JoinResult.isSelected then config3 else config2, UseControlStateModuleResult, UseStyleModuleResult)
+	local ContentStyleModule2 = GetContentStyleModule(if JoinResult.isSelected then config5 else config4, UseControlStateModuleResult, UseStyleModuleResult)
+	local ContentStyleModule3 = GetContentStyleModule(config6, UseControlStateModuleResult, UseStyleModuleResult)
 	local IconSizeModule1: number = GetIconSizeModule(IconSizeModule.Small)
 	local ScaledRelativeSize = UseStyleModuleResultFont.CaptionHeader.RelativeSize * UseStyleModuleResultFont.BaseSize
 	local X: number = GetTextSizeModule(Text, ScaledRelativeSize, GetFontFromFontStyleModule(UseStyleModuleResultFont.CaptionHeader), Vector2.new(10000, 10000)).X

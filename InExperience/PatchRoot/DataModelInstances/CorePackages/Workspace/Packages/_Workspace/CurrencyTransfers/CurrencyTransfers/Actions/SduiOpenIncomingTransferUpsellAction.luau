@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -29,21 +26,21 @@ local function parseTransferRequestIdFromUrl(Text: string)
 	end
 end
 
-local function resolveTransferId(ActionParams) --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: parseTransferRequestIdFromUrl (copy)
-	local TransferId = ActionParams.transferId
+	local TransferId = p1.transferId
 	
 	if typeof(TransferId) == "string" and TransferId ~= "" then
 		return TransferId
 	else
-		local Url = ActionParams.url
+		local Url = p1.url
 		
 		return if typeof(Url) == "string" and Url ~= "" then parseTransferRequestIdFromUrl(Url) else nil
 	end
 end
 
 return function(p1, _, p2)
-	-- upvalues: SduiErrorType (copy), SduiActionType (copy), parseTransferRequestIdFromUrl (copy), IncomingTransferHomepagePromptDismissModule (copy), SduiParseHelpers (copy), FFlagSduiDismissPromptPageScope (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), resolveTransferId (copy)
+	-- upvalues: SduiErrorType (copy), SduiActionType (copy), parseTransferRequestIdFromUrl (copy), IncomingTransferHomepagePromptDismissModule (copy), SduiParseHelpers (copy), FFlagSduiDismissPromptPageScope (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -55,8 +52,16 @@ return function(p1, _, p2)
 		return
 	end
 	assert(ActionParams, "actionParams must exist")
-	local ResolveTransferIdResult = resolveTransferId(ActionParams)
-	if ResolveTransferIdResult == nil then
+	local TransferId = ActionParams.transferId
+	local ParseTransferRequestIdFromUrlResult = nil
+	
+	if typeof(TransferId) == "string" and TransferId ~= "" then
+		ParseTransferRequestIdFromUrlResult = TransferId
+	else
+		local Url = ActionParams.url
+		ParseTransferRequestIdFromUrlResult = if typeof(Url) == "string" and Url ~= "" then parseTransferRequestIdFromUrl(Url) else nil
+	end
+	if ParseTransferRequestIdFromUrlResult == nil then
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "Invalid or missing transferId (set transferId or url with transferrequestid)",
 			propName = "transferId",
@@ -100,19 +105,21 @@ return function(p1, _, p2)
 		end,
 		configKey = if FFlagSduiDismissPromptPageScope then p2.configKey else nil
 	})
-	local Data = {
+	local config = {
 		name = AppPage.TransferRobuxFlow,
 		extraProps = {
 			direction = "receive",
-			transferId = ResolveTransferIdResult,
+			transferId = ParseTransferRequestIdFromUrlResult,
 			onPromptOptimisticHide = Callbacks.optimisticHide,
 			onPromptDismissCommitted = Callbacks.commitDismiss
 		}
 	}
 	
 	if FFlagSignalsNavP3Dispatch then
-		NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+		NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+		
+		return
 	else
-		p2.dependencies.dispatch(NavigateDownFunction(Data))
+		p2.dependencies.dispatch(NavigateDownFunction(config))
 	end
 end

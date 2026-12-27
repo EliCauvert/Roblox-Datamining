@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local ReactModule = require(Parent.React)
 local Tile = require(SocialCarousel.Common.Enums).Tile
@@ -17,7 +14,7 @@ local FFlagSocialCarouselXXSmallTilesModule = require(SocialCarousel.Flags.FFlag
 
 local function renderUserTile(Item, Index, ItemSize, SelectionOrder, OnTileContentChanged, _, PlayStatus, OnMarqueeFinished, MarqueeRunId, OnManualMarqueeStart, OnManualMarqueeEnd, MarqueeOnFocusEnabled, MarqueeShortTitlesEnabled)
 	-- upvalues: FFlagSocialCarouselInGameTitleMarquee (copy), ReactModule (copy), UserTileModule (copy)
-	local Data = {
+	local config = {
 		item = Item,
 		index = Index,
 		itemSize = ItemSize,
@@ -26,15 +23,15 @@ local function renderUserTile(Item, Index, ItemSize, SelectionOrder, OnTileConte
 	}
 	
 	if FFlagSocialCarouselInGameTitleMarquee then
-		Data.playStatus = PlayStatus
-		Data.onMarqueeFinished = OnMarqueeFinished
-		Data.marqueeRunId = MarqueeRunId
-		Data.onManualMarqueeStart = OnManualMarqueeStart
-		Data.onManualMarqueeEnd = OnManualMarqueeEnd
-		Data.marqueeOnFocusEnabled = MarqueeOnFocusEnabled
-		Data.marqueeShortTitlesEnabled = MarqueeShortTitlesEnabled
+		config.playStatus = PlayStatus
+		config.onMarqueeFinished = OnMarqueeFinished
+		config.marqueeRunId = MarqueeRunId
+		config.onManualMarqueeStart = OnManualMarqueeStart
+		config.onManualMarqueeEnd = OnManualMarqueeEnd
+		config.marqueeOnFocusEnabled = MarqueeOnFocusEnabled
+		config.marqueeShortTitlesEnabled = MarqueeShortTitlesEnabled
 	end
-	return ReactModule.createElement(UserTileModule, Data)
+	return ReactModule.createElement(UserTileModule, config)
 end
 
 return {

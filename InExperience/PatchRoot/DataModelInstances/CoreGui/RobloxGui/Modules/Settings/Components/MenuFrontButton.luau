@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RoactModule = require(CorePackages.Packages.Roact)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -55,13 +52,7 @@ end
 
 function MenuFrontButton.updateViewport(p1)
 	-- upvalues: ThemeModule (copy), UtilityModule (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy)
-	local TextSizeResult = ThemeModule.textSize(24)
-	
-	if UtilityModule:IsSmallTouchScreen() then
-		TextSizeResult = ThemeModule.textSize(18)
-	elseif NoFFlagResponsiveUnitsDeprecateTenFoot then
-		TextSizeResult = ThemeModule.textSize(36)
-	end
+	local TextSizeResult = if UtilityModule:IsSmallTouchScreen() then ThemeModule.textSize(18) elseif NoFFlagResponsiveUnitsDeprecateTenFoot then ThemeModule.textSize(36) else ThemeModule.textSize(24)
 	p1.updateTextSizeConstraintBinding(TextSizeResult)
 	local IsPortrait = UtilityModule:IsPortrait()
 	local LargeButtonHeight = if NoFFlagResponsiveUnitsDeprecateTenFoot then 120 else ThemeModule.LargeButtonHeight
@@ -74,8 +65,7 @@ function MenuFrontButton.updateViewport(p1)
 	p1.updateButtonHeightBinding(LargeButtonHeight)
 	
 	if p1.textLabelRef:getValue() and p1.props.FrontBarRef:getValue() then
-		local XDelta = p1.textLabelRef:getValue().AbsolutePosition.X - p1.props.FrontBarRef:getValue().AbsolutePosition.X
-		p1.updateSizeConstraintBinding(Vector2.new(p1.props.FrontBarRef:getValue().AbsoluteSize.X - XDelta, math.huge))
+		p1.updateSizeConstraintBinding(Vector2.new(p1.props.FrontBarRef:getValue().AbsoluteSize.X - (p1.textLabelRef:getValue().AbsolutePosition.X - p1.props.FrontBarRef:getValue().AbsolutePosition.X), 1e999))
 	end
 end
 
@@ -95,11 +85,7 @@ function MenuFrontButton.render(p1)
 			local Entry1 = Entry[1]
 			local Entry2: number = Entry[2]
 			
-			if Entry1 and Entry2 then
-				return UDim2.new(UDim.new(Entry1.X.Scale * 0.5, Entry1.X.Offset * 0.5), UDim.new(0, Entry2 + 6))
-			else
-				return UDim2.new()
-			end
+			return if Entry1 and Entry2 then UDim2.new(UDim.new(Entry1.X.Scale * 0.5, Entry1.X.Offset * 0.5), UDim.new(0, Entry2 + 6)) else UDim2.new()
 		end),
 		[RoactModule.Ref] = p1.props.FrontBarRef
 	}, {
@@ -135,11 +121,7 @@ function MenuFrontButton.render(p1)
 			BackgroundTransparency = ThemeModule.transparency("DefaultButton", 1),
 			Position = UDim2.new(0, 0, 0, 0),
 			Size = p1.buttonHeightBinding:map(function(YOffset): UDim2
-				if YOffset then
-					return UDim2.new(0, 0, 0, YOffset)
-				else
-					return UDim2.new()
-				end
+				return if YOffset then UDim2.new(0, 0, 0, YOffset) else UDim2.new()
 			end),
 			AutomaticSize = Enum.AutomaticSize.X,
 			ScaleType = Enum.ScaleType.Stretch,

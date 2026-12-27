@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("InlineRichText").Parent
+﻿local Parent = script:FindFirstAncestor("InlineRichText").Parent
 local ReactModule = require(Parent.React)
 local ProviderContainer = require(Parent.RoactUtils).Components.ProviderContainer
 local StyleModule = require(Parent.Style)
@@ -12,11 +9,11 @@ local RoduxModule = require(Parent.Rodux)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local LocalizationProvider = require(Parent.Localization).LocalizationProvider
 local NavigationRoduxModule = require(Parent.NavigationRodux)
-local Flags = { withUiModeSupport = false }
+local config = { withUiModeSupport = false }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Flags (copy), FoundationProvider (copy), RoactRoduxModule (copy), RoduxModule (copy), NavigationRoduxModule (copy), StyleProviderWithDefaultTheme (copy), StyleModule (copy), LocalizationProvider (copy), ReactModule (copy), ProviderContainer (copy)
-	local UnionResult = CryoModule.Dictionary.union(Flags, p1)
+	-- upvalues: CryoModule (copy), config (copy), FoundationProvider (copy), RoactRoduxModule (copy), RoduxModule (copy), NavigationRoduxModule (copy), StyleProviderWithDefaultTheme (copy), StyleModule (copy), LocalizationProvider (copy), ReactModule (copy), ProviderContainer (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local List = {}
 	table.insert(List, {
 		class = FoundationProvider,

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local StatusCodeModule = require(script.Parent.Parent.StatusCode)
 local Extreme = Enum.ThrottlingPriority.Extreme
 local ApplicationJson = Enum.HttpContentType.ApplicationJson
 
-local function doHttpGet(p1, p2)
+local function _(p1, p2)
 	-- upvalues: HttpRbxApiService (copy), Extreme (copy)
 	return pcall(function()
 		-- upvalues: HttpRbxApiService (upval), p1 (copy), p2 (copy), Extreme (upval)
@@ -35,16 +32,16 @@ end
 
 local function createResponse(Text: string)
 	-- upvalues: StatusCodeModule (copy), HttpService (copy)
-	local Ok = StatusCodeModule.OK
+	local OK = StatusCodeModule.OK
 	local Success, _ = pcall(function()
 		-- upvalues: HttpService (upval), Text (copy)
 		return HttpService:JSONDecode(Text)
 	end)
 	
 	if not Success then
-		Ok = tonumber(Text:sub(6, 8))
+		OK = tonumber(Text:sub(6, 8))
 	end
-	return { Body = Text, StatusCode = Ok, Headers = {} }
+	return { Body = Text, StatusCode = OK, Headers = {} }
 end
 
 return function(ApiUrl, p1, p2)

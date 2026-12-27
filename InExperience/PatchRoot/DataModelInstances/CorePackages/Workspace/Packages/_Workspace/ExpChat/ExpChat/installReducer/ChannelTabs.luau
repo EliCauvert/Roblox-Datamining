@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.8ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoduxModule = require(Parent.Rodux)
 local Dictionary = require(Parent.llama).Dictionary
@@ -41,43 +38,47 @@ local FFlagExpChatStickyTabs = SharedFlagsModule.FFlagExpChatStickyTabs
 local IsUserSelectedTabTrackedModule = require(ExpChat.isUserSelectedTabTracked)
 local CanReplaceUserSelectedTabModule = require(ExpChat.canReplaceUserSelectedTab)
 
-local function insertTabAndReorder(AllChannelTabs, FriendsChatInfo)
+local function insertTabAndReorder(AllChannelTabs, JoinResult)
 	-- upvalues: Dictionary (copy)
-	local Map = { [FriendsChatInfo.Name] = FriendsChatInfo }
+	local JoinResult1 = { [JoinResult.Name] = JoinResult }
 	
-	for i, AllChannelTab in AllChannelTabs do
-		Map = Dictionary.join(Map, {
-			[i] = Dictionary.set(AllChannelTabs[i], "TabIndex", AllChannelTab.TabIndex < FriendsChatInfo.TabIndex and AllChannelTab.TabIndex or AllChannelTab.TabIndex + 1)
+	for i, allChannelTab in AllChannelTabs do
+		JoinResult1 = Dictionary.join(JoinResult1, {
+			[i] = Dictionary.set(AllChannelTabs[i], "TabIndex", allChannelTab.TabIndex < JoinResult.TabIndex and allChannelTab.TabIndex or allChannelTab.TabIndex + 1)
 		})
 	end
-	return Map
+	return JoinResult1
 end
 
-local function hasFriendsTab(p1): boolean --[[ Line: 93 | Recovered 5 calls inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: FriendsChatTabNameModule (copy)
 	return p1[FriendsChatTabNameModule] ~= nil
 end
 
-local function priorityTabCount(AllChannelTabs): number --[[ Line: 99 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FriendsChatTabNameModule (copy), hasFriendsTab (copy)
-	local HasRBXGeneral = AllChannelTabs.RBXGeneral ~= nil
-	local HasRBXGlobal: boolean = GetFFlagTextChatEnableUniverseChatTabsFunction() and AllChannelTabs.RBXGlobal ~= nil
-	local HasFriendsTab: boolean = hasFriendsTab(AllChannelTabs)
+local _ = function(p1): number
+	-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FriendsChatTabNameModule (copy)
+	local HasRBXGeneral = p1.RBXGeneral ~= nil
+	local HasRBXGlobal: boolean = GetFFlagTextChatEnableUniverseChatTabsFunction() and p1.RBXGlobal ~= nil
+	local v1 = p1[FriendsChatTabNameModule] ~= nil
 	
-	return (if HasRBXGeneral then 1 else 0) + (if HasRBXGlobal then 1 else 0) + (if HasFriendsTab then 1 else 0)
+	return (if HasRBXGeneral then 1 else 0) + (if HasRBXGlobal then 1 else 0) + (if v1 then 1 else 0)
 end
 
-local function nextDeveloperTabIndex(p1): number
-	-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FriendsChatTabNameModule (copy), hasFriendsTab (copy), priorityTabCount (copy)
-	return priorityTabCount(p1) + 1
+local _ = function(p1): number
+	-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FriendsChatTabNameModule (copy)
+	local HasRBXGeneral = p1.RBXGeneral ~= nil
+	local HasRBXGlobal: boolean = GetFFlagTextChatEnableUniverseChatTabsFunction() and p1.RBXGlobal ~= nil
+	local v1 = p1[FriendsChatTabNameModule] ~= nil
+	
+	return (if HasRBXGeneral then 1 else 0) + (if HasRBXGlobal then 1 else 0) + (if v1 then 1 else 0) + 1
 end
 
-local function getPlatformTabIndex(p1, p2): number
+local _ = function(p1, p2): number
 	-- upvalues: FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalTabFirstModule (copy)
 	return if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() then if p1 == "RBXGlobal" then 1 elseif p2.RBXGlobal then 2 else 1 elseif p1 == "RBXGeneral" then 1 elseif p2.RBXGeneral then 2 else 1
 end
 
-local function getFriendsTabIndex(p1): number
+local _ = function(p1): number
 	-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy)
 	local HasRBXGeneral = p1.RBXGeneral ~= nil
 	local HasRBXGlobal: boolean = GetFFlagTextChatEnableUniverseChatTabsFunction() and p1.RBXGlobal ~= nil
@@ -92,19 +93,19 @@ local function removeTabAndReorder(AllChannelTabs, AllChannelTab)
 	end
 	local JoinResult = {}
 	
-	for i, AllChannelTab1 in AllChannelTabs do
+	for i, allChannelTab in AllChannelTabs do
 		if i ~= AllChannelTab.Name then
 			JoinResult = Dictionary.join(JoinResult, {
-				[i] = Dictionary.set(AllChannelTabs[i], "TabIndex", AllChannelTab1.TabIndex < AllChannelTab.TabIndex and AllChannelTab1.TabIndex or AllChannelTab1.TabIndex - 1)
+				[i] = Dictionary.set(AllChannelTabs[i], "TabIndex", allChannelTab.TabIndex < AllChannelTab.TabIndex and allChannelTab.TabIndex or allChannelTab.TabIndex - 1)
 			})
 		end
 	end
 	return JoinResult
 end
 
-local function removeChannelTab(p1, ChannelName)
+local function removeChannelTab(p1, Name)
 	-- upvalues: removeTabAndReorder (copy), FFlagExpChatGlobalTabDefaultModule (copy), GetDefaultTabNameModule (copy), Dictionary (copy), IsUserSelectedTabTrackedModule (copy)
-	local AllChannelTab = p1.allChannelTabs[ChannelName]
+	local AllChannelTab = p1.allChannelTabs[Name]
 	
 	if AllChannelTab == nil then
 		return p1
@@ -124,121 +125,105 @@ local function removeChannelTab(p1, ChannelName)
 	end
 end
 
-local function onChannelRemoved(p1, TextChannel) --[[ Line: 189 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1, p2)
 	-- upvalues: removeChannelTab (copy)
-	return (removeChannelTab(p1, TextChannel.Name))
+	return (removeChannelTab(p1, p2.Name))
 end
 
 local function handleIncomingMessageReceived(p1, p2)
 	-- upvalues: NewResult (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (copy), ShouldSuppressUnreadForTabMetadataModule (copy), Dictionary (copy)
 	NewResult:trace("IncomingMessageReceived dispatched")
-	local ChannelNameOverride = if GetFFlagTextChatEnableUniverseChatTabsFunction() and p2.channelNameOverride then p2.channelNameOverride elseif p2.textChatMessage.TextChannel then if p2.textChatMessage.TextChannel.Name == "RBXSystem" then "RBXGeneral" else p2.textChatMessage.TextChannel.Name else nil
-	local AllChannelTab = p1.allChannelTabs[ChannelNameOverride]
+	local AllChannelTab = p1.allChannelTabs[if GetFFlagTextChatEnableUniverseChatTabsFunction() and p2.channelNameOverride then p2.channelNameOverride elseif p2.textChatMessage.TextChannel then if p2.textChatMessage.TextChannel.Name == "RBXSystem" then "RBXGeneral" else p2.textChatMessage.TextChannel.Name else nil]
 	
-	if AllChannelTab == nil then
-		return p1
-	elseif p2.isSenderLocalPlayer or AllChannelTab.Name == p1.selectedTabName then
-		return p1
-	elseif GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() and ShouldSuppressUnreadForTabMetadataModule(p2.textChatMessage.Metadata) then
-		return p1
-	else
-		return Dictionary.join(p1, {
-			allChannelTabs = Dictionary.join(p1.allChannelTabs, {
-				[AllChannelTab.Name] = Dictionary.join(AllChannelTab, { HasUnreadMessages = true })
-			})
+	return if AllChannelTab == nil then p1 elseif p2.isSenderLocalPlayer or AllChannelTab.Name == p1.selectedTabName then p1 elseif GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() and ShouldSuppressUnreadForTabMetadataModule(p2.textChatMessage.Metadata) then p1 else Dictionary.join(p1, {
+		allChannelTabs = Dictionary.join(p1.allChannelTabs, {
+			[AllChannelTab.Name] = Dictionary.join(AllChannelTab, { HasUnreadMessages = true })
 		})
-	end
+	})
 end
 
-local function handleUniverseChatSystemMessageAdded(p1, p2)
+local function handleUniverseChatSystemMessageAdded(p3, p4)
 	-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction (copy), ShouldSuppressUnreadForTabMetadataModule (copy), Dictionary (copy)
-	if not GetFFlagTextChatEnableUniverseChatTabsFunction() then
-		return p1
-	end
-	local AllChannelTab = p1.allChannelTabs[p2.channelNameOverride]
-	
-	if AllChannelTab == nil then
-		return p1
-	elseif AllChannelTab.Name == p1.selectedTabName then
-		return p1
-	elseif GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() and ShouldSuppressUnreadForTabMetadataModule(p2.metadata or "") then
-		return p1
-	else
-		return Dictionary.join(p1, {
-			allChannelTabs = Dictionary.join(p1.allChannelTabs, {
+	if GetFFlagTextChatEnableUniverseChatTabsFunction() then
+		local AllChannelTab = p3.allChannelTabs[p4.channelNameOverride]
+		
+		return if AllChannelTab == nil then p3 elseif AllChannelTab.Name == p3.selectedTabName then p3 elseif GetFFlagExpChatSuppressWelcomeMessageTabUnreadFunction() and ShouldSuppressUnreadForTabMetadataModule(p4.metadata or "") then p3 else Dictionary.join(p3, {
+			allChannelTabs = Dictionary.join(p3.allChannelTabs, {
 				[AllChannelTab.Name] = Dictionary.join(AllChannelTab, { HasUnreadMessages = true })
 			})
 		})
+	else
+		return p3
 	end
 end
 
 local function pruneNonSpecialTabs(AllChannelTabs)
-	-- upvalues: FFlagExpChatGlobalTabDefaultModule (copy), Dictionary (copy), IsGlobalTabFirstModule (copy), FriendsChatTabNameModule (copy), hasFriendsTab (copy)
-	local T = {}
+	-- upvalues: FFlagExpChatGlobalTabDefaultModule (copy), Dictionary (copy), IsGlobalTabFirstModule (copy), FriendsChatTabNameModule (copy)
+	local t = {}
 	local HasRBXGeneral = AllChannelTabs.RBXGeneral ~= nil
 	
 	if HasRBXGeneral then
 		if FFlagExpChatGlobalTabDefaultModule then
-			T.RBXGeneral = Dictionary.set(AllChannelTabs.RBXGeneral, "TabIndex", if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() and AllChannelTabs.RBXGlobal then 2 else 1)
+			t.RBXGeneral = Dictionary.set(AllChannelTabs.RBXGeneral, "TabIndex", if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() and AllChannelTabs.RBXGlobal then 2 else 1)
 		else
-			T.RBXGeneral = Dictionary.set(AllChannelTabs.RBXGeneral, "TabIndex", 1)
+			t.RBXGeneral = Dictionary.set(AllChannelTabs.RBXGeneral, "TabIndex", 1)
 		end
 	end
 	if AllChannelTabs.RBXGlobal ~= nil then
 		if FFlagExpChatGlobalTabDefaultModule then
-			T.RBXGlobal = Dictionary.set(AllChannelTabs.RBXGlobal, "TabIndex", if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() then 1 elseif AllChannelTabs.RBXGeneral then 2 else 1)
+			t.RBXGlobal = Dictionary.set(AllChannelTabs.RBXGlobal, "TabIndex", if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() then 1 elseif AllChannelTabs.RBXGeneral then 2 else 1)
 		else
-			T.RBXGlobal = Dictionary.set(AllChannelTabs.RBXGlobal, "TabIndex", if HasRBXGeneral then 2 else 1)
+			t.RBXGlobal = Dictionary.set(AllChannelTabs.RBXGlobal, "TabIndex", if HasRBXGeneral then 2 else 1)
 		end
 	end
-	if hasFriendsTab(AllChannelTabs) then
-		T[FriendsChatTabNameModule] = AllChannelTabs[FriendsChatTabNameModule]
+	if AllChannelTabs[FriendsChatTabNameModule] ~= nil then
+		t[FriendsChatTabNameModule] = AllChannelTabs[FriendsChatTabNameModule]
 	end
-	return T
+	return t
 end
 
-local function isDefaultTabOnlyMode(p1): boolean --[[ Line: 312 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p3): boolean
 	-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy)
-	return if GetFFlagTextChatEnableUniverseChatTabsFunction() then not p1.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not p1.channelTabsConfigurationEnabled
+	return if GetFFlagTextChatEnableUniverseChatTabsFunction() then not p3.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not p3.channelTabsConfigurationEnabled
 end
 
 local function selectTextChannelTabByName(JoinResult, ChannelName, ShouldReorderTabs)
-	-- upvalues: FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalTabFirstModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FriendsChatTabNameModule (copy), Dictionary (copy), insertTabAndReorder (copy), removeTabAndReorder (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), isDefaultTabOnlyMode (copy), hasFriendsTab (copy), priorityTabCount (copy)
-	if ChannelName and JoinResult.allChannelTabs[ChannelName] then
-		local AllChannelTab = JoinResult.allChannelTabs[ChannelName]
-		local TabIndex = AllChannelTab.TabIndex
+	-- upvalues: FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalTabFirstModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FriendsChatTabNameModule (copy), Dictionary (copy), insertTabAndReorder (copy), removeTabAndReorder (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy)
+	if not ChannelName or not JoinResult.allChannelTabs[ChannelName] then
+		local NoChannelTabsConfigurationEnabled: boolean = if GetFFlagTextChatEnableUniverseChatTabsFunction() then not JoinResult.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not JoinResult.channelTabsConfigurationEnabled
 		
-		if ShouldReorderTabs then
-			if AllChannelTab.Name == "RBXGeneral" then
-				if FFlagExpChatGlobalTabDefaultModule then
-					local AllChannelTabs = JoinResult.allChannelTabs
-					TabIndex = if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() and AllChannelTabs.RBXGlobal then 2 else 1
-				else
-					TabIndex = 1
-				end
-			elseif GetFFlagTextChatEnableUniverseChatTabsFunction() and AllChannelTab.Name == "RBXGlobal" then
-				if FFlagExpChatGlobalTabDefaultModule then
-					local AllChannelTabs = JoinResult.allChannelTabs
-					TabIndex = if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() then 1 elseif AllChannelTabs.RBXGeneral then 2 else 1
-				else
-					TabIndex = if JoinResult.allChannelTabs.RBXGeneral then 2 else 1
-				end
-			else
-				local AllChannelTabs = JoinResult.allChannelTabs
-				TabIndex = priorityTabCount(AllChannelTabs) + 1
-			end
-		end
-		local JoinResult1 = Dictionary.join(AllChannelTab, { HasUnreadMessages = false, TabIndex = TabIndex })
-		
-		return Dictionary.join(JoinResult, {
-			allChannelTabs = insertTabAndReorder(removeTabAndReorder(JoinResult.allChannelTabs, AllChannelTab), JoinResult1),
-			selectedTabName = AllChannelTab.Name
-		})
-	elseif isDefaultTabOnlyMode(JoinResult) then
-		return JoinResult
-	else
-		return Dictionary.join(JoinResult, { selectedTabName = ChannelName })
+		return if NoChannelTabsConfigurationEnabled then JoinResult else Dictionary.join(JoinResult, { selectedTabName = ChannelName })
 	end
+	local AllChannelTab = JoinResult.allChannelTabs[ChannelName]
+	local TabIndex = AllChannelTab.TabIndex
+	
+	if ShouldReorderTabs then
+		if AllChannelTab.Name == "RBXGeneral" then
+			if FFlagExpChatGlobalTabDefaultModule then
+				local AllChannelTabs = JoinResult.allChannelTabs
+				TabIndex = if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() and AllChannelTabs.RBXGlobal then 2 else 1
+			else
+				TabIndex = 1
+			end
+		elseif GetFFlagTextChatEnableUniverseChatTabsFunction() and AllChannelTab.Name == "RBXGlobal" then
+			if FFlagExpChatGlobalTabDefaultModule then
+				local AllChannelTabs = JoinResult.allChannelTabs
+				TabIndex = if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() then 1 elseif AllChannelTabs.RBXGeneral then 2 else 1
+			else
+				TabIndex = if JoinResult.allChannelTabs.RBXGeneral then 2 else 1
+			end
+		else
+			local AllChannelTabs = JoinResult.allChannelTabs
+			local HasRBXGeneral = AllChannelTabs.RBXGeneral ~= nil
+			local HasRBXGlobal: boolean = GetFFlagTextChatEnableUniverseChatTabsFunction() and AllChannelTabs.RBXGlobal ~= nil
+			local HasAllChannelTab = AllChannelTabs[FriendsChatTabNameModule] ~= nil
+			TabIndex = (if HasRBXGeneral then 1 else 0) + (if HasRBXGlobal then 1 else 0) + (if HasAllChannelTab then 1 else 0) + 1
+		end
+	end
+	return Dictionary.join(JoinResult, {
+		allChannelTabs = insertTabAndReorder(removeTabAndReorder(JoinResult.allChannelTabs, AllChannelTab), (Dictionary.join(AllChannelTab, { HasUnreadMessages = false, TabIndex = TabIndex }))),
+		selectedTabName = AllChannelTab.Name
+	})
 end
 
 return RoduxModule.createReducer({
@@ -247,16 +232,16 @@ return RoduxModule.createReducer({
 	hasUserSelectedTab = false,
 	allChannelTabs = {}
 }, {
-	[ChannelTabsConfigurationEnabledModule.name] = function(p1, p2)
+	[ChannelTabsConfigurationEnabledModule.name] = function(p3, p4)
 		-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), GetFFlagExpChatFixChannelTabsMidExperienceToggleModule (copy), Dictionary (copy), pruneNonSpecialTabs (copy), FFlagExpChatGlobalTabDefaultModule (copy), GetDefaultTabNameModule (copy), IsUserSelectedTabTrackedModule (copy)
 		if not GetFFlagTextChatEnableUniverseChatTabsFunction() then
-			return p1
+			return p3
 		end
-		if not GetFFlagExpChatFixChannelTabsMidExperienceToggleModule() or p2.enabled then
-			return Dictionary.join(p1, { channelTabsConfigurationEnabled = p2.enabled })
+		if not GetFFlagExpChatFixChannelTabsMidExperienceToggleModule() or p4.enabled then
+			return Dictionary.join(p3, { channelTabsConfigurationEnabled = p4.enabled })
 		end
-		local PruneNonSpecialTabsResult = pruneNonSpecialTabs(p1.allChannelTabs)
-		local SelectedTabName = p1.selectedTabName
+		local PruneNonSpecialTabsResult = pruneNonSpecialTabs(p3.allChannelTabs)
+		local SelectedTabName = p3.selectedTabName
 		
 		if SelectedTabName == nil or PruneNonSpecialTabsResult[SelectedTabName] == nil then
 			SelectedTabName = if FFlagExpChatGlobalTabDefaultModule then GetDefaultTabNameModule(PruneNonSpecialTabsResult) or (if PruneNonSpecialTabsResult.RBXGlobal then "RBXGlobal" else nil) elseif PruneNonSpecialTabsResult.RBXGeneral then "RBXGeneral" elseif PruneNonSpecialTabsResult.RBXGlobal then "RBXGlobal" else nil
@@ -270,231 +255,209 @@ return RoduxModule.createReducer({
 			channelTabsConfigurationEnabled = false,
 			allChannelTabs = PruneNonSpecialTabsResult,
 			selectedTabName = SelectedTabName,
-			hasUserSelectedTab = if IsUserSelectedTabTrackedModule() then p1.hasUserSelectedTab else nil
+			hasUserSelectedTab = if IsUserSelectedTabTrackedModule() then p3.hasUserSelectedTab else nil
 		}
 	end,
-	[LocalTextChannelParticipantAddedModule.name] = function(p1, p2)
-		-- upvalues: NewResult (copy), ShouldRenderTextChannelInDefaultWindowFunction (copy), GetTextChannelDisplayModeFunction (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalTabFirstModule (copy), FriendsChatTabNameModule (copy), insertTabAndReorder (copy), CanReplaceUserSelectedTabModule (copy), Dictionary (copy), isDefaultTabOnlyMode (copy), hasFriendsTab (copy), priorityTabCount (copy)
-		local Name = p2.textChannel.Name
+	[LocalTextChannelParticipantAddedModule.name] = function(p3, p4)
+		-- upvalues: NewResult (copy), ShouldRenderTextChannelInDefaultWindowFunction (copy), GetTextChannelDisplayModeFunction (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatFriendsTabRequireDefaultChannels (copy), FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalTabFirstModule (copy), FriendsChatTabNameModule (copy), insertTabAndReorder (copy), CanReplaceUserSelectedTabModule (copy), Dictionary (copy)
+		local Name = p4.textChannel.Name
 		NewResult:trace("LocalTextChannelParticipantAdded dispatched: {}", Name)
 		
-		if p1.allChannelTabs[Name] ~= nil or Name == "RBXSystem" then
-			return p1
+		if p3.allChannelTabs[Name] ~= nil or Name == "RBXSystem" then
+			return p3
 		end
-		if not ShouldRenderTextChannelInDefaultWindowFunction(p2.textChannel, GetTextChannelDisplayModeFunction()) then
-			return p1
+		if not ShouldRenderTextChannelInDefaultWindowFunction(p4.textChannel, GetTextChannelDisplayModeFunction()) then
+			return p3
 		end
-		if isDefaultTabOnlyMode(p1) and Name ~= "RBXGeneral" then
-			return p1
+		if (if GetFFlagTextChatEnableUniverseChatTabsFunction() then not p3.channelTabsConfigurationEnabled else FFlagExpChatFriendsTabRequireDefaultChannels and not p3.channelTabsConfigurationEnabled) and Name ~= "RBXGeneral" then
+			return p3
 		end
 		local TabIndex = nil
 		if Name == "RBXGeneral" then
 			if FFlagExpChatGlobalTabDefaultModule then
-				local AllChannelTabs = p1.allChannelTabs
+				local AllChannelTabs = p3.allChannelTabs
 				TabIndex = if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() and AllChannelTabs.RBXGlobal then 2 else 1
 			else
 				TabIndex = 1
 			end
 		elseif GetFFlagTextChatEnableUniverseChatTabsFunction() and Name == "RBXGlobal" then
 			if FFlagExpChatGlobalTabDefaultModule then
-				local AllChannelTabs = p1.allChannelTabs
+				local AllChannelTabs = p3.allChannelTabs
 				TabIndex = if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() then 1 elseif AllChannelTabs.RBXGeneral then 2 else 1
 			else
-				TabIndex = if p1.allChannelTabs.RBXGeneral then 2 else 1
+				TabIndex = if p3.allChannelTabs.RBXGeneral then 2 else 1
 			end
 		else
-			local AllChannelTabs = p1.allChannelTabs
-			TabIndex = priorityTabCount(AllChannelTabs) + 1
+			local AllChannelTabs = p3.allChannelTabs
+			local HasRBXGeneral = AllChannelTabs.RBXGeneral ~= nil
+			local HasRBXGlobal: boolean = GetFFlagTextChatEnableUniverseChatTabsFunction() and AllChannelTabs.RBXGlobal ~= nil
+			local HasAllChannelTab = AllChannelTabs[FriendsChatTabNameModule] ~= nil
+			TabIndex = (if HasRBXGeneral then 1 else 0) + (if HasRBXGlobal then 1 else 0) + (if HasAllChannelTab then 1 else 0) + 1
 		end
-		local InsertTabAndReorderResult = insertTabAndReorder(p1.allChannelTabs, {
+		local InsertTabAndReorderResult = insertTabAndReorder(p3.allChannelTabs, {
 			HasUnreadMessages = false,
 			Name = Name,
 			TabIndex = TabIndex,
 			Type = "TextChat"
 		})
 		
-		if GetFFlagTextChatEnableUniverseChatTabsFunction() then
-			local SelectedTabName = p1.selectedTabName
-			local CanReplaceUserSelectedTabModule1 = CanReplaceUserSelectedTabModule(p1.hasUserSelectedTab)
-			
-			if CanReplaceUserSelectedTabModule1 and SelectedTabName == "RBXGlobal" and Name == "RBXGeneral" and (not FFlagExpChatGlobalTabDefaultModule or not IsGlobalTabFirstModule()) then
-				SelectedTabName = "RBXGeneral"
-			elseif CanReplaceUserSelectedTabModule1 and SelectedTabName == FriendsChatTabNameModule and (Name == "RBXGeneral" or Name == "RBXGlobal") then
-				SelectedTabName = Name
-			end
-			return Dictionary.join(p1, {
-				allChannelTabs = InsertTabAndReorderResult,
-				selectedTabName = SelectedTabName
-			})
-		elseif Name == "RBXGeneral" and p1.selectedTabName == FriendsChatTabNameModule and CanReplaceUserSelectedTabModule(p1.hasUserSelectedTab) then
-			return Dictionary.join(p1, {
+		if not GetFFlagTextChatEnableUniverseChatTabsFunction() then
+			return if Name == "RBXGeneral" and p3.selectedTabName == FriendsChatTabNameModule and CanReplaceUserSelectedTabModule(p3.hasUserSelectedTab) then Dictionary.join(p3, {
 				selectedTabName = "RBXGeneral",
 				allChannelTabs = InsertTabAndReorderResult
-			})
-		else
-			return Dictionary.join(p1, { allChannelTabs = InsertTabAndReorderResult })
+			}) else Dictionary.join(p3, { allChannelTabs = InsertTabAndReorderResult })
 		end
-	end,
-	[LocalTextChannelParticipantRemoved.name] = function(p1, p2)
-		-- upvalues: NewResult (copy), removeChannelTab (copy), onChannelRemoved (copy)
-		NewResult:trace("LocalTextChannelParticipantRemoved dispatched: {}", p2.textChannel.Name)
+		local SelectedTabName = p3.selectedTabName
+		local CanReplaceUserSelectedTabModule1 = CanReplaceUserSelectedTabModule(p3.hasUserSelectedTab)
 		
-		return onChannelRemoved(p1, p2.textChannel)
+		if CanReplaceUserSelectedTabModule1 and SelectedTabName == "RBXGlobal" and Name == "RBXGeneral" and (not FFlagExpChatGlobalTabDefaultModule or not IsGlobalTabFirstModule()) then
+			SelectedTabName = "RBXGeneral"
+		elseif CanReplaceUserSelectedTabModule1 and SelectedTabName == FriendsChatTabNameModule and (Name == "RBXGeneral" or Name == "RBXGlobal") then
+			SelectedTabName = Name
+		end
+		return Dictionary.join(p3, {
+			allChannelTabs = InsertTabAndReorderResult,
+			selectedTabName = SelectedTabName
+		})
 	end,
-	[TextChannelRemoved.name] = function(p1, p2)
-		-- upvalues: NewResult (copy), removeChannelTab (copy), onChannelRemoved (copy)
-		NewResult:trace("TextChannelRemoved dispatched: {}", p2.textChannel.Name)
+	[LocalTextChannelParticipantRemoved.name] = function(p3, p4)
+		-- upvalues: NewResult (copy), removeChannelTab (copy)
+		NewResult:trace("LocalTextChannelParticipantRemoved dispatched: {}", p4.textChannel.Name)
 		
-		return onChannelRemoved(p1, p2.textChannel)
+		return (removeChannelTab(p3, p4.textChannel.Name))
 	end,
-	[TargetTextChannelPropertyChanged.name] = function(p1, p2)
+	[TextChannelRemoved.name] = function(p3, p4)
+		-- upvalues: NewResult (copy), removeChannelTab (copy)
+		NewResult:trace("TextChannelRemoved dispatched: {}", p4.textChannel.Name)
+		
+		return (removeChannelTab(p3, p4.textChannel.Name))
+	end,
+	[TargetTextChannelPropertyChanged.name] = function(p3, p4)
 		-- upvalues: NewResult (copy), FFlagExpChatStickyTabs (copy), Dictionary (copy), selectTextChannelTabByName (copy)
 		NewResult:trace("TargetTextChannelPropertyChanged dispatched")
-		local Name = if p2.textChannel then p2.textChannel.Name else nil
+		local Name = if p4.textChannel then p4.textChannel.Name else nil
 		
-		if FFlagExpChatStickyTabs then
-			return selectTextChannelTabByName(if p2.isUserInitiated then Dictionary.join(p1, { hasUserSelectedTab = true }) else p1, Name, p2.shouldReorderTabs)
-		else
-			return selectTextChannelTabByName(p1, Name, p2.shouldReorderTabs)
-		end
+		return if FFlagExpChatStickyTabs then selectTextChannelTabByName(if p4.isUserInitiated then Dictionary.join(p3, { hasUserSelectedTab = true }) else p3, Name, p4.shouldReorderTabs) else selectTextChannelTabByName(p3, Name, p4.shouldReorderTabs)
 	end,
-	[TextChatChannelSelected.name] = function(p1, p2)
+	[TextChatChannelSelected.name] = function(p3, p4)
 		-- upvalues: NewResult (copy), IsUserSelectedTabTrackedModule (copy), selectTextChannelTabByName (copy), Dictionary (copy)
-		NewResult:trace("TextChatChannelSelected dispatched: {}", p2.channelName)
+		NewResult:trace("TextChatChannelSelected dispatched: {}", p4.channelName)
 		
-		if IsUserSelectedTabTrackedModule() then
-			return selectTextChannelTabByName(Dictionary.join(p1, { hasUserSelectedTab = true }), p2.channelName, p2.shouldReorderTabs)
-		else
-			return selectTextChannelTabByName(p1, p2.channelName, p2.shouldReorderTabs)
-		end
+		return if IsUserSelectedTabTrackedModule() then selectTextChannelTabByName(Dictionary.join(p3, { hasUserSelectedTab = true }), p4.channelName, p4.shouldReorderTabs) else selectTextChannelTabByName(p3, p4.channelName, p4.shouldReorderTabs)
 	end,
 	[IncomingMessageReceivedModule.name] = handleIncomingMessageReceived,
 	[MarkChannelUnreadForIncomingMessageModule.name] = if FFlagExpChatUnreadTabIndicatorV2WindowModule then handleIncomingMessageReceived else nil,
 	[UniverseChatSystemMessageAddedModule.name] = handleUniverseChatSystemMessageAdded,
 	[MarkChannelUnreadForSystemMessageModule.name] = if FFlagExpChatUnreadTabIndicatorV2WindowModule then handleUniverseChatSystemMessageAdded else nil,
-	[UniverseChatChannelAddedModule.name] = function(p1, p2)
+	[UniverseChatChannelAddedModule.name] = function(p3, p4)
 		-- upvalues: NewResult (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalTabFirstModule (copy), insertTabAndReorder (copy), GetDefaultTabNameModule (copy), FriendsChatTabNameModule (copy), CanReplaceUserSelectedTabModule (copy), Dictionary (copy)
-		NewResult:trace("UniverseChatChannelAdded dispatched: {}", p2.channelName)
+		NewResult:trace("UniverseChatChannelAdded dispatched: {}", p4.channelName)
 		
-		if p1.allChannelTabs[p2.channelName] ~= nil then
-			return p1
+		if p3.allChannelTabs[p4.channelName] ~= nil then
+			return p3
 		end
-		local TabIndex = p2.tabIndex
+		local TabIndex = p4.tabIndex
 		
-		if GetFFlagTextChatEnableUniverseChatTabsFunction() and p2.channelName == "RBXGlobal" then
+		if GetFFlagTextChatEnableUniverseChatTabsFunction() and p4.channelName == "RBXGlobal" then
 			if FFlagExpChatGlobalTabDefaultModule then
-				local AllChannelTabs = p1.allChannelTabs
+				local AllChannelTabs = p3.allChannelTabs
 				TabIndex = if FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() then 1 elseif AllChannelTabs.RBXGeneral then 2 else 1
 			else
-				TabIndex = if p1.allChannelTabs.RBXGeneral then 2 else 1
+				TabIndex = if p3.allChannelTabs.RBXGeneral then 2 else 1
 			end
 		end
-		local InsertTabAndReorderResult = insertTabAndReorder(p1.allChannelTabs, {
+		local InsertTabAndReorderResult = insertTabAndReorder(p3.allChannelTabs, {
 			HasUnreadMessages = false,
-			Name = p2.channelName,
+			Name = p4.channelName,
 			TabIndex = TabIndex,
 			Type = "UniverseChat"
 		})
 		local SelectedTabName = nil
 		
 		if GetFFlagTextChatEnableUniverseChatTabsFunction() then
-			SelectedTabName = p1.selectedTabName
+			SelectedTabName = p3.selectedTabName
 			
 			if SelectedTabName == nil then
-				SelectedTabName = if FFlagExpChatGlobalTabDefaultModule then GetDefaultTabNameModule(InsertTabAndReorderResult) or p2.channelName elseif InsertTabAndReorderResult.RBXGeneral then "RBXGeneral" else p2.channelName
-			elseif FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() and p2.channelName == "RBXGlobal" and not p1.hasUserSelectedTab then
-				SelectedTabName = p2.channelName
-			elseif SelectedTabName == FriendsChatTabNameModule and CanReplaceUserSelectedTabModule(p1.hasUserSelectedTab) then
-				SelectedTabName = p2.channelName
+				SelectedTabName = if FFlagExpChatGlobalTabDefaultModule then GetDefaultTabNameModule(InsertTabAndReorderResult) or p4.channelName elseif InsertTabAndReorderResult.RBXGeneral then "RBXGeneral" else p4.channelName
+			elseif FFlagExpChatGlobalTabDefaultModule and IsGlobalTabFirstModule() and p4.channelName == "RBXGlobal" and not p3.hasUserSelectedTab then
+				SelectedTabName = p4.channelName
+			elseif SelectedTabName == FriendsChatTabNameModule and CanReplaceUserSelectedTabModule(p3.hasUserSelectedTab) then
+				SelectedTabName = p4.channelName
 			end
 		else
-			SelectedTabName = p1.selectedTabName or p2.channelName
+			SelectedTabName = p3.selectedTabName or p4.channelName
 		end
-		return Dictionary.join(p1, {
+		return Dictionary.join(p3, {
 			allChannelTabs = InsertTabAndReorderResult,
 			selectedTabName = SelectedTabName
 		})
 	end,
-	[FriendsChatChannelAddedModule.name] = function(p1, p2)
+	[FriendsChatChannelAddedModule.name] = function(p3, p4)
 		-- upvalues: NewResult (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), insertTabAndReorder (copy), FFlagExpChatGlobalTabDefaultModule (copy), GetDefaultTabNameModule (copy), Dictionary (copy)
-		NewResult:trace("FriendsChatChannelAdded dispatched: {}", p2.channelName)
+		NewResult:trace("FriendsChatChannelAdded dispatched: {}", p4.channelName)
 		
-		if p1.allChannelTabs[p2.channelName] ~= nil then
-			return p1
+		if p3.allChannelTabs[p4.channelName] ~= nil then
+			return p3
 		end
-		local FriendsChatInfo = {
+		local config = {
 			HasUnreadMessages = false,
 			Type = "FriendsChat",
-			Name = p2.channelName,
+			Name = p4.channelName,
 			TabIndex = (if HasRBXGeneral then 1 else 0) + 1 + (if HasRBXGlobal then 1 else 0)
 		}
-		local AllChannelTabs = p1.allChannelTabs
+		local AllChannelTabs = p3.allChannelTabs
 		local HasRBXGeneral = AllChannelTabs.RBXGeneral ~= nil
 		local HasRBXGlobal: boolean = GetFFlagTextChatEnableUniverseChatTabsFunction() and AllChannelTabs.RBXGlobal ~= nil
-		local InsertTabAndReorderResult = insertTabAndReorder(p1.allChannelTabs, FriendsChatInfo)
-		local SelectedTabName = p1.selectedTabName
+		local InsertTabAndReorderResult = insertTabAndReorder(p3.allChannelTabs, config)
+		local SelectedTabName = p3.selectedTabName
 		
 		if SelectedTabName == nil then
-			SelectedTabName = if FFlagExpChatGlobalTabDefaultModule then GetDefaultTabNameModule(InsertTabAndReorderResult) or p2.channelName elseif InsertTabAndReorderResult.RBXGeneral then "RBXGeneral" else p2.channelName
+			SelectedTabName = if FFlagExpChatGlobalTabDefaultModule then GetDefaultTabNameModule(InsertTabAndReorderResult) or p4.channelName elseif InsertTabAndReorderResult.RBXGeneral then "RBXGeneral" else p4.channelName
 		end
-		return Dictionary.join(p1, {
+		return Dictionary.join(p3, {
 			allChannelTabs = InsertTabAndReorderResult,
 			selectedTabName = SelectedTabName
 		})
 	end,
-	[FriendsChatChannelRemovedModule.name] = function(p1, p2)
+	[FriendsChatChannelRemovedModule.name] = function(p3, p4)
 		-- upvalues: NewResult (copy), removeChannelTab (copy)
-		NewResult:trace("FriendsChatChannelRemoved dispatched: {}", p2.channelName)
+		NewResult:trace("FriendsChatChannelRemoved dispatched: {}", p4.channelName)
 		
-		return (removeChannelTab(p1, p2.channelName))
+		return (removeChannelTab(p3, p4.channelName))
 	end,
-	[FriendsChatChannelSelected.name] = function(p1, p2)
+	[FriendsChatChannelSelected.name] = function(p3, p4)
 		-- upvalues: NewResult (copy), FFlagExpChatStickyTabs (copy), Dictionary (copy)
-		NewResult:trace("FriendsChatChannelSelected dispatched: {}", p2.channelName)
+		NewResult:trace("FriendsChatChannelSelected dispatched: {}", p4.channelName)
 		
-		if FFlagExpChatStickyTabs then
-			return Dictionary.join(p1, {
-				hasUserSelectedTab = true,
-				selectedTabName = p2.channelName
-			})
-		else
-			return Dictionary.join(p1, { selectedTabName = p2.channelName })
-		end
+		return if FFlagExpChatStickyTabs then Dictionary.join(p3, {
+			hasUserSelectedTab = true,
+			selectedTabName = p4.channelName
+		}) else Dictionary.join(p3, { selectedTabName = p4.channelName })
 	end,
-	[SetChannelUnreadStatusModule.name] = function(p1, p2)
+	[SetChannelUnreadStatusModule.name] = function(p3, p4)
 		-- upvalues: Dictionary (copy)
-		local AllChannelTab = p1.allChannelTabs[p2.channelName]
+		local AllChannelTab = p3.allChannelTabs[p4.channelName]
 		
-		if AllChannelTab == nil then
-			return p1
-		else
-			return Dictionary.join(p1, {
-				allChannelTabs = Dictionary.join(p1.allChannelTabs, {
-					[p2.channelName] = Dictionary.join(AllChannelTab, { HasUnreadMessages = p2.hasUnreadMessages })
-				})
+		return if AllChannelTab == nil then p3 else Dictionary.join(p3, {
+			allChannelTabs = Dictionary.join(p3.allChannelTabs, {
+				[p4.channelName] = Dictionary.join(AllChannelTab, { HasUnreadMessages = p4.hasUnreadMessages })
 			})
-		end
+		})
 	end,
-	[UniverseChatChannelSelected.name] = function(p1, p2)
+	[UniverseChatChannelSelected.name] = function(p3, p4)
 		-- upvalues: NewResult (copy), IsUserSelectedTabTrackedModule (copy), Dictionary (copy)
-		NewResult:trace("UniverseChatChannelSelected dispatched: {}", p2.channelName)
-		local AllChannelTab = p1.allChannelTabs[p2.channelName]
+		NewResult:trace("UniverseChatChannelSelected dispatched: {}", p4.channelName)
+		local AllChannelTab = p3.allChannelTabs[p4.channelName]
 		
-		if AllChannelTab ~= nil then
-			return Dictionary.join(p1, {
-				allChannelTabs = Dictionary.join(p1.allChannelTabs, {
-					[p2.channelName] = Dictionary.join(AllChannelTab, { HasUnreadMessages = false })
-				}),
-				selectedTabName = p2.channelName,
-				hasUserSelectedTab = if IsUserSelectedTabTrackedModule() and p2.isUserInitiated then true else nil
-			})
-		elseif IsUserSelectedTabTrackedModule() then
-			return Dictionary.join(p1, {
-				selectedTabName = p2.channelName,
-				hasUserSelectedTab = if p2.isUserInitiated then true else nil
-			})
-		else
-			return Dictionary.join(p1, { selectedTabName = p2.channelName })
-		end
+		return if AllChannelTab == nil then if IsUserSelectedTabTrackedModule() then Dictionary.join(p3, {
+			selectedTabName = p4.channelName,
+			hasUserSelectedTab = if p4.isUserInitiated then true else nil
+		}) else Dictionary.join(p3, { selectedTabName = p4.channelName }) else Dictionary.join(p3, {
+			allChannelTabs = Dictionary.join(p3.allChannelTabs, {
+				[p4.channelName] = Dictionary.join(AllChannelTab, { HasUnreadMessages = false })
+			}),
+			selectedTabName = p4.channelName,
+			hasUserSelectedTab = if IsUserSelectedTabTrackedModule() and p4.isUserInitiated then true else nil
+		})
 	end
 })

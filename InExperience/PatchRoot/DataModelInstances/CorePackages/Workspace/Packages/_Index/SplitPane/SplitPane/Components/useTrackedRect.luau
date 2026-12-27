@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("SplitPane").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("SplitPane").Parent.React)
 local IsSplitPaneEducationalTourGuiObjectVisibleModule = require(script.Parent.isSplitPaneEducationalTourGuiObjectVisible)
 
 return function(Frame: Frame)
@@ -20,6 +17,8 @@ return function(Frame: Frame)
 				local AbsolutePosition = Frame.AbsolutePosition
 				local AbsoluteSize = Frame.AbsoluteSize
 				UseStateResult2(Rect.new(AbsolutePosition.X, AbsolutePosition.Y, AbsolutePosition.X + AbsoluteSize.X, AbsolutePosition.Y + AbsoluteSize.Y))
+				
+				return
 			else
 				UseStateResult2(nil)
 			end
@@ -39,8 +38,8 @@ return function(Frame: Frame)
 		end
 		return function()
 			-- upvalues: Connections (copy)
-			for _, Connection in Connections do
-				Connection:Disconnect()
+			for _, connection in Connections do
+				connection:Disconnect()
 			end
 		end
 	end, { Frame })

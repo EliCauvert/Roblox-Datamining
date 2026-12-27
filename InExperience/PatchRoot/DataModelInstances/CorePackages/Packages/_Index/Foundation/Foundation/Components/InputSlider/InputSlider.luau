@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.6ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -36,93 +33,99 @@ local UseInputSliderCaptureModule = require(script.Parent.useInputSliderCapture)
 local UseInputSliderFillModule = require(script.Parent.useInputSliderFill)
 local UseInputSliderVariantsModule = require(script.Parent.useInputSliderVariants)
 local UseTypedValueStepsModule = require(script.Parent.useTypedValueSteps)
-local SelectionBehaviorInfo = {
+local config = {
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop
 }
-local Data = {
+local config1 = {
 	sensitivity = 1,
 	isDisabled = false,
 	testId = "--foundation-input-slider",
 	variant = if FlagsModule.FoundationInputSliderVariant then InputVariantModule.Standard else nil
 }
 
-local function ScrubDragDetector(OnDragInfo)
+local function ScrubDragDetector(p1)
 	-- upvalues: ReactModule (copy)
-	if OnDragInfo.isPresent then
-		return ReactModule.createElement("UIDragDetector", {
-			DragStyle = Enum.UIDragDetectorDragStyle.Scriptable,
-			SelectionModeDragSpeed = UDim2.new(),
-			Enabled = OnDragInfo.isEnabled,
-			[ReactModule.Tag] = `data-testid={OnDragInfo.testId}`,
-			[ReactModule.Event.DragStart] = OnDragInfo.onDragStart,
-			[ReactModule.Event.DragContinue] = OnDragInfo.onDragContinue,
-			[ReactModule.Event.DragEnd] = OnDragInfo.onDragEnd
-		})
-	else
-		return nil
-	end
+	return if p1.isPresent then ReactModule.createElement("UIDragDetector", {
+		DragStyle = Enum.UIDragDetectorDragStyle.Scriptable,
+		SelectionModeDragSpeed = UDim2.new(),
+		Enabled = p1.isEnabled,
+		[ReactModule.Tag] = `data-testid={p1.testId}`,
+		[ReactModule.Event.DragStart] = p1.onDragStart,
+		[ReactModule.Event.DragContinue] = p1.onDragContinue,
+		[ReactModule.Event.DragEnd] = p1.onDragEnd
+	}) else nil
 end
 
-local function isSelectedState(SelectedPressed): boolean --[[ Line: 140 | Recovered 1 call inlined by the compiler ]]
+local function _(SelectedPressed): boolean
 	-- upvalues: ControlStateModule (copy)
 	return SelectedPressed == ControlStateModule.Selected or SelectedPressed == ControlStateModule.SelectedPressed
 end
 
-local function isHoveredState(Hover): boolean --[[ Line: 144 | Recovered 6 calls inlined by the compiler ]]
+local _ = function(Hover): boolean
 	-- upvalues: ControlStateModule (copy)
 	return Hover == ControlStateModule.Hover or Hover == ControlStateModule.Pressed
 end
 
-local function isPointerOver(p1, p2): boolean
-	-- upvalues: ControlStateModule (copy), isHoveredState (copy)
-	return isHoveredState(p1) or isHoveredState(p2)
+local _ = function(Hover, Hover1): boolean
+	-- upvalues: ControlStateModule (copy)
+	return Hover == ControlStateModule.Hover or Hover == ControlStateModule.Pressed or (Hover1 == ControlStateModule.Hover or Hover1 == ControlStateModule.Pressed)
 end
 
-local function getFieldStateLayerStyle(p1, p2, p3)
-	-- upvalues: GetStateLayerStyleModule (copy), ControlStateModule (copy), isHoveredState (copy)
-	if p3 then
+local _ = function(p1, Hover, p2)
+	-- upvalues: GetStateLayerStyleModule (copy), ControlStateModule (copy)
+	if p2 then
 		return GetStateLayerStyleModule(p1, nil, ControlStateModule.Pressed)
-	elseif isHoveredState(p2) then
-		return GetStateLayerStyleModule(p1, nil, p2)
 	else
-		return nil
+		local IsHoverMatch: boolean = Hover == ControlStateModule.Hover or Hover == ControlStateModule.Pressed
+		
+		return if IsHoverMatch then GetStateLayerStyleModule(p1, nil, Hover) else nil
 	end
 end
 
-local function resolveSensitivity(Sensitivity: number): number --[[ Line: 167 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1: number): number
 	-- upvalues: DevAssertModule (copy)
-	local IsSensitivityAbove = Sensitivity > 0
-	DevAssertModule(IsSensitivityAbove, `InputSlider: sensitivity must be positive, got {Sensitivity}.`)
+	local v1 = p1 > 0
+	DevAssertModule(v1, `InputSlider: sensitivity must be positive, got {p1}.`)
 	
-	return if IsSensitivityAbove then Sensitivity else 1
+	return if v1 then p1 else 1
 end
 
-local function resolveStep(Step: number) --[[ Line: 173 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1: number)
 	-- upvalues: DevAssertModule (copy)
-	if Step == nil then
+	if p1 == nil then
 		return nil
 	else
-		local IsStepAbove = Step > 0
-		DevAssertModule(IsStepAbove, `InputSlider: step must be positive, got {Step}.`)
+		local v1 = p1 > 0
+		DevAssertModule(v1, `InputSlider: step must be positive, got {p1}.`)
 		
-		return if IsStepAbove then Step else nil
+		return if v1 then p1 else nil
 	end
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UsePluginModule (copy), UseLastInputModeModule (copy), DevAssertModule (copy), ReactModule (copy), FlagsModule (copy), ControlStateModule (copy), GetBindableValueModule (copy), CalculateInputSliderValueModule (copy), OnChangeCallbackReasonModule (copy), FormatInputSliderValueModule (copy), SnapInputSliderValueModule (copy), UseTypedValueStepsModule (copy), UseInputSliderCaptureModule (copy), UseSliderDirectionalInputModule (copy), InputModeModule (copy), UseInputSliderVariantsModule (copy), UseInputSliderFillModule (copy), MapBindableModule (copy), InputVariantModule (copy), GetStateLayerStyleModule (copy), UseStyleTagsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), SelectionBehaviorInfo (copy), StateLayerAffordanceModule (copy), InputLabelModule (copy), InputLabelSizeModule (copy), ScrubDragDetector (copy), DashModule (copy), TextModule (copy), resolveStep (copy), resolveSensitivity (copy), isSelectedState (copy), isHoveredState (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UsePluginModule (copy), UseLastInputModeModule (copy), DevAssertModule (copy), ReactModule (copy), FlagsModule (copy), ControlStateModule (copy), GetBindableValueModule (copy), CalculateInputSliderValueModule (copy), OnChangeCallbackReasonModule (copy), FormatInputSliderValueModule (copy), SnapInputSliderValueModule (copy), UseTypedValueStepsModule (copy), UseInputSliderCaptureModule (copy), UseSliderDirectionalInputModule (copy), InputModeModule (copy), UseInputSliderVariantsModule (copy), UseInputSliderFillModule (copy), MapBindableModule (copy), InputVariantModule (copy), GetStateLayerStyleModule (copy), UseStyleTagsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), config (copy), StateLayerAffordanceModule (copy), InputLabelModule (copy), InputLabelSizeModule (copy), ScrubDragDetector (copy), DashModule (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePluginModuleResult = UsePluginModule()
 	local UseLastInputModeModuleResult = UseLastInputModeModule()
 	local Range = WithDefaultsModuleResult.range
 	local Step: number = WithDefaultsModuleResult.step
-	local ResolveStepResult = resolveStep(Step)
+	local Step1 = nil
+	
+	if Step == nil then
+		Step1 = nil
+	else
+		local IsStepAbove = Step > 0
+		DevAssertModule(IsStepAbove, `InputSlider: step must be positive, got {Step}.`)
+		Step1 = if IsStepAbove then Step else nil
+	end
 	local Sensitivity: number = WithDefaultsModuleResult.sensitivity
-	local ResolveSensitivityResult: number = resolveSensitivity(Sensitivity)
+	local IsSensitivityAbove = Sensitivity > 0
+	DevAssertModule(IsSensitivityAbove, `InputSlider: sensitivity must be positive, got {Sensitivity}.`)
+	local Sensitivity1: number = if IsSensitivityAbove then Sensitivity else 1
 	local IsDisabled = WithDefaultsModuleResult.isDisabled
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -141,7 +144,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(ControlStateModule.Initialize)
 	local UseStateResult5, UseStateResult2_4 = ReactModule.useState(ControlStateModule.Initialize)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding("")
-	local IsSelectedState = if FlagsModule.FoundationSliderSharedCapture then nil else isSelectedState(UseStateResult4)
+	local IsUseStateResultMatch = if FlagsModule.FoundationSliderSharedCapture then nil else UseStateResult4 == ControlStateModule.Selected or UseStateResult4 == ControlStateModule.SelectedPressed
 	local UseResult = ReactModule.useCallback(function(): number
 		-- upvalues: GetBindableValueModule (upval), WithDefaultsModuleResult (copy), Range (copy)
 		return (math.clamp(GetBindableValueModule(WithDefaultsModuleResult.value), Range.Min, Range.Max))
@@ -165,6 +168,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 					Current.CursorPosition = utf8.len(Current.Text) + 1
 				end
 			end)
+			
+			return
 		end
 	end, { IsDisabled })
 	local UseResult3 = ReactModule.useCallback(function(_, Vector)
@@ -177,10 +182,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				originX = Vector.X,
 				startValue = UseResult()
 			}
+			
+			return
 		end
 	end, { IsDisabled, UseResult })
 	local UseResult4 = ReactModule.useCallback(function(_, Vector)
-		-- upvalues: UseRefResult1 (copy), UseRefResult4 (copy), UseStateResult2_1 (copy), WithDefaultsModuleResult (copy), UseResult1 (copy), CalculateInputSliderValueModule (upval), ResolveSensitivityResult (copy), ResolveStepResult (copy), Range (copy), OnChangeCallbackReasonModule (upval)
+		-- upvalues: UseRefResult1 (copy), UseRefResult4 (copy), UseStateResult2_1 (copy), WithDefaultsModuleResult (copy), UseResult1 (copy), CalculateInputSliderValueModule (upval), Sensitivity1 (copy), Step1 (copy), Range (copy), OnChangeCallbackReasonModule (upval)
 		local Current = UseRefResult1.current
 		
 		if Current == nil then return end
@@ -195,12 +202,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				WithDefaultsModuleResult.onDragStarted()
 			end
 		end
-		UseResult1(CalculateInputSliderValueModule(Current.startValue, Vector.X - Current.originX, ResolveSensitivityResult * 0.25, ResolveStepResult, Range), OnChangeCallbackReasonModule.Drag)
+		UseResult1(CalculateInputSliderValueModule(Current.startValue, Vector.X - Current.originX, Sensitivity1 * 0.25, Step1, Range), OnChangeCallbackReasonModule.Drag)
 	end, {
 		WithDefaultsModuleResult.onDragStarted,
 		UseResult1,
-		ResolveSensitivityResult,
-		ResolveStepResult,
+		Sensitivity1,
+		Step1,
 		Range
 	})
 	local UseResult5 = ReactModule.useCallback(function()
@@ -215,6 +222,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			
 			if WithDefaultsModuleResult.onDragEnded then
 				WithDefaultsModuleResult.onDragEnded()
+				
+				return
 			end
 		else
 			UseResult2()
@@ -255,7 +264,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		UseStateResult2(true)
 	end, { UseResult })
 	local UseResult8 = ReactModule.useCallback(function(p2, p3, Input)
-		-- upvalues: UseStateResult2 (copy), UseRefResult2 (copy), FormatInputSliderValueModule (upval), UseResult (copy), SnapInputSliderValueModule (upval), ResolveStepResult (copy), Range (copy), UseRefResult4 (copy), UseResult1 (copy), OnChangeCallbackReasonModule (upval)
+		-- upvalues: UseStateResult2 (copy), UseRefResult2 (copy), FormatInputSliderValueModule (upval), UseResult (copy), SnapInputSliderValueModule (upval), Step1 (copy), Range (copy), UseRefResult4 (copy), UseResult1 (copy), OnChangeCallbackReasonModule (upval)
 		UseStateResult2(false)
 		local IsKeyCodeMatch: boolean = Input ~= nil and Input.KeyCode == Enum.KeyCode.Escape
 		
@@ -267,13 +276,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		local Number: number? = tonumber(p2.Text)
 		
 		if Number == nil or Number ~= Number or p2.Text == FormatInputSliderValueModule(UseResult()) then return end
-		local SnapInputSliderValueModuleResult = SnapInputSliderValueModule(Number, ResolveStepResult, Range)
+		local SnapInputSliderValueModuleResult = SnapInputSliderValueModule(Number, Step1, Range)
 		
 		if SnapInputSliderValueModuleResult ~= UseResult() then
 			UseRefResult4.current = true
 		end
 		UseResult1(SnapInputSliderValueModuleResult, if p3 then OnChangeCallbackReasonModule.Keyboard else OnChangeCallbackReasonModule.FocusLost)
-	end, { UseResult, UseResult1, Range, ResolveStepResult })
+	end, { UseResult, UseResult1, Range, Step1 })
 	local UseResult9 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseBindingResult2 (copy)
 		UseBindingResult2(p2.Text)
@@ -294,7 +303,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			isTyping = UseStateResult,
 			isDisabled = IsDisabled,
 			textBoxRef = UseRefResult,
-			step = ResolveStepResult,
+			step = Step1,
 			range = Range,
 			getValue = UseResult,
 			changeValue = UseResult1
@@ -304,7 +313,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		getValue = UseResult,
 		changeValue = UseResult1,
 		range = Range,
-		step = ResolveStepResult,
+		step = Step1,
 		isDisabled = IsDisabled,
 		isFocused = UseStateResult,
 		lastInputMode = UseLastInputModeModuleResult
@@ -329,16 +338,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		Callback(false)
 	end, { UseResult1 })
 	local UseMemoResult = if FlagsModule.FoundationSliderSharedCapture then nil else ReactModule.useMemo(function()
-		-- upvalues: UseResult (copy), ResolveStepResult (copy), Range (copy), UseResult1 (copy), OnChangeCallbackReasonModule (upval), UseResult11 (copy)
+		-- upvalues: UseResult (copy), Step1 (copy), Range (copy), UseResult1 (copy), OnChangeCallbackReasonModule (upval), UseResult11 (copy)
 		return {
 			getValue = UseResult,
-			onStep = function(A: number)
-				-- upvalues: ResolveStepResult (upval), UseResult (upval), Range (upval), UseResult1 (upval), OnChangeCallbackReasonModule (upval)
-				if ResolveStepResult == nil then
+			onStep = function(p2: number)
+				-- upvalues: Step1 (upval), UseResult (upval), Range (upval), UseResult1 (upval), OnChangeCallbackReasonModule (upval)
+				if Step1 == nil then
 					local UseResultResult: number = UseResult()
-					A = math.clamp(UseResultResult + math.sign(A - UseResultResult) * 1, Range.Min, Range.Max)
+					p2 = math.clamp(UseResultResult + math.sign(p2 - UseResultResult) * 1, Range.Min, Range.Max)
 				end
-				UseResult1(A, OnChangeCallbackReasonModule.Keyboard)
+				UseResult1(p2, OnChangeCallbackReasonModule.Keyboard)
 			end,
 			onExit = UseResult11
 		}
@@ -346,22 +355,22 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		UseResult,
 		UseResult1,
 		UseResult11,
-		ResolveStepResult,
+		Step1,
 		Range
 	})
 	
 	if not FlagsModule.FoundationSliderSharedCapture then
-		UseSliderDirectionalInputModule(IsCaptured and not IsDisabled, ResolveStepResult or 1, Range, false, UseMemoResult)
+		UseSliderDirectionalInputModule(IsCaptured and not IsDisabled, Step1 or 1, Range, false, UseMemoResult)
 		ReactModule.useEffect(function()
-			-- upvalues: UseLastInputModeModuleResult (copy), InputModeModule (upval), IsCaptured (ref), IsSelectedState (copy), UseStateResult (copy), Callback (ref)
+			-- upvalues: UseLastInputModeModuleResult (copy), InputModeModule (upval), IsCaptured (ref), IsUseStateResultMatch (copy), UseStateResult (copy), Callback (ref)
 			local IsNotUseLastInputModeModuleResultMatch: boolean = UseLastInputModeModuleResult ~= nil and UseLastInputModeModuleResult ~= InputModeModule.Directional
 			
-			if IsCaptured and (not IsSelectedState or UseStateResult or IsNotUseLastInputModeModuleResultMatch) then
+			if IsCaptured and (not IsUseStateResultMatch or UseStateResult or IsNotUseLastInputModeModuleResultMatch) then
 				Callback(false)
 			end
 		end, {
 			IsCaptured,
-			IsSelectedState,
+			IsUseStateResultMatch,
 			UseStateResult,
 			UseLastInputModeModuleResult
 		})
@@ -378,6 +387,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end
 		if IsKeyCodeMatch then
 			UseResult2()
+			
+			return
 		else
 			StartCapture()
 		end
@@ -392,7 +403,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			UseResult6()
 		end
 	end, { IsDisabled, UseResult6 })
-	local UseStateResult1_1 = not IsDisabled and (not UseStateResult and (UseStateResult1 or (isHoveredState(UseStateResult4) or isHoveredState(UseStateResult5))))
+	local UseStateResult1_1 = not IsDisabled and (not UseStateResult and (UseStateResult1 or (UseStateResult4 == ControlStateModule.Hover or UseStateResult4 == ControlStateModule.Pressed or (UseStateResult5 == ControlStateModule.Hover or UseStateResult5 == ControlStateModule.Pressed))))
 	ReactModule.useEffect(function()
 		-- upvalues: UsePluginModuleResult (copy), UseStateResult1_1 (copy)
 		if UsePluginModuleResult == nil or not UseStateResult1_1 then return end
@@ -409,14 +420,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local UseInputSliderFillModuleResult = UseInputSliderFillModule(WithDefaultsModuleResult.value, Range, UseInputSliderVariantsModuleResult.fill.filledStyle, UseInputSliderVariantsModuleResult.fill.unfilledStyle, UseRefResult4)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), UseBindingResult (copy), MapBindableModule (upval), WithDefaultsModuleResult (copy), FormatInputSliderValueModule (upval), Range (copy)
-		if UseStateResult then
-			return UseBindingResult
-		else
-			return MapBindableModule(WithDefaultsModuleResult.value, function(Value: number)
-				-- upvalues: FormatInputSliderValueModule (upval), Range (upval)
-				return FormatInputSliderValueModule((math.clamp(Value, Range.Min, Range.Max)))
-			end)
-		end
+		return if UseStateResult then UseBindingResult else MapBindableModule(WithDefaultsModuleResult.value, function(Value: number)
+			-- upvalues: FormatInputSliderValueModule (upval), Range (upval)
+			return FormatInputSliderValueModule((math.clamp(Value, Range.Min, Range.Max)))
+		end)
 	end, {
 		UseStateResult,
 		UseBindingResult,
@@ -431,11 +438,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	elseif UseStateResult1 then
 		BackgroundStyle = GetStateLayerStyleModule(UseTokensModuleResult, nil, ControlStateModule.Pressed)
 	else
-		local IsHoveredState: boolean = isHoveredState(UseStateResult4)
-		BackgroundStyle = if IsHoveredState then GetStateLayerStyleModule(UseTokensModuleResult, nil, UseStateResult4) else nil
+		local IsUseStateResultMatch1: boolean = UseStateResult4 == ControlStateModule.Hover or UseStateResult4 == ControlStateModule.Pressed
+		BackgroundStyle = if IsUseStateResultMatch1 then GetStateLayerStyleModule(UseTokensModuleResult, nil, UseStateResult4) else nil
 	end
-	local UseStyleTagsModuleResult = UseStyleTagsModule(UseInputSliderVariantsModuleResult.textBox.tag)
-	local OnDragInfo = {
+	local config2 = {
 		isPresent = UseStateResult1 or (UseStateResult3 or UseLastInputModeModuleResult ~= InputModeModule.Directional),
 		isEnabled = not UseStateResult and (not IsDisabled or UseStateResult3),
 		onDragStart = UseResult3,
@@ -446,7 +452,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		Size = UDim2.new(WithDefaultsModuleResult.width or UDim.new(1, 0), UDim.new()),
 		tag = UseInputSliderVariantsModuleResult.container.tag,
-		selectionGroup = if IsCaptured then SelectionBehaviorInfo else nil,
+		selectionGroup = if IsCaptured then config else nil,
 		ref = Ref
 	}), {
 		Label = if WithDefaultsModuleResult.label and WithDefaultsModuleResult.label ~= "" then ReactModule.createElement(ViewModule, {
@@ -464,7 +470,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				isDisabled = IsDisabled,
 				testId = `{WithDefaultsModuleResult.testId}--label-text`
 			}),
-			DragDetector = ReactModule.createElement(ScrubDragDetector, DashModule.join(OnDragInfo, {
+			DragDetector = ReactModule.createElement(ScrubDragDetector, DashModule.join(config2, {
 				testId = `{WithDefaultsModuleResult.testId}--label--drag-detector`
 			}))
 		}) else nil,
@@ -486,7 +492,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Offset = UseInputSliderFillModuleResult.offset,
 				[ReactModule.Tag] = `data-testid={WithDefaultsModuleResult.testId}--fill`
 			}),
-			DragDetector = ReactModule.createElement(ScrubDragDetector, DashModule.join(OnDragInfo, {
+			DragDetector = ReactModule.createElement(ScrubDragDetector, DashModule.join(config2, {
 				testId = `{WithDefaultsModuleResult.testId}--field--drag-detector`
 			})),
 			StateLayer = if BackgroundStyle then ReactModule.createElement(ViewModule, {
@@ -511,7 +517,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 					TextTransparency = UseInputSliderVariantsModuleResult.textBox.TextTransparency,
 					LayoutOrder = 1,
 					ref = UseRefResult,
-					[ReactModule.Tag] = `{UseStyleTagsModuleResult} data-testid={WithDefaultsModuleResult.testId}--textbox`,
+					[ReactModule.Tag] = `{UseStyleTagsModule(UseInputSliderVariantsModuleResult.textBox.tag)} data-testid={WithDefaultsModuleResult.testId}--textbox`,
 					[ReactModule.Event.Focused] = UseResult7,
 					[ReactModule.Event.FocusLost] = UseResult8,
 					[ReactModule.Change.Text] = UseResult9

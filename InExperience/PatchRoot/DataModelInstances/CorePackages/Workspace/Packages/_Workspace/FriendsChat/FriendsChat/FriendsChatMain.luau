@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local Players = game:GetService("Players")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local Parent = script:FindFirstAncestor("FriendsChat").Parent
@@ -110,8 +107,9 @@ local function FriendsChatMainContent(p1)
 			pcall(if HasUseSignalStateResult then Exposure1 else Exposure)
 			
 			if FFlagFriendsChatIxpParallelScreenLayersModule then
-				for _, Value in if HasUseSignalStateResult then List1 else List do
-					pcall(Value)
+				local List2 = if HasUseSignalStateResult then List1 else List
+				for _, value in List2 do
+					pcall(value)
 				end
 			end
 		end
@@ -167,41 +165,42 @@ local function FriendsChatMainContent(p1)
 		-- upvalues: FriendsChatNavigationStoreModule (copy)
 		FriendsChatNavigationStoreModule.setSelectedConversationId(p2)
 	end, { FriendsChatNavigationStoreModule })
-	local Element = if UseSignalStateResult == nil then ReactModule.createElement(FriendsChatLandingTelemetryProvidersModule, nil, {
-		ConversationList = ReactModule.createElement(ConversationListModule, {
-			LayoutOrder = ParentLayoutOrder,
-			chatWindowSettings = ChatWindowSettings,
-			transparencyValue = p1.transparencyValue,
-			textTransparency = p1.textTransparency,
-			isSpatialUIEnabled = p1.isSpatialUIEnabled,
-			onHovered = p1.onHovered,
-			onUnhovered = p1.onUnhovered,
-			onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
-			onAbsolutePositionChanged = p1.onAbsolutePositionChanged,
-			onConversationActivated = UseResult1,
-			localUserId = Text
-		})
-	}) else ReactModule.createElement(FriendsChatConversationTelemetryProvidersModule, { conversationId = UseSignalStateResult }, {
-		ConversationWindow = ReactModule.createElement(FriendsChatConversationWindowModule, {
-			conversationId = UseSignalStateResult,
-			parentLayoutOrder = ParentLayoutOrder,
-			chatWindowSettings = ChatWindowSettings,
-			transparencyValue = p1.transparencyValue,
-			textTransparency = p1.textTransparency,
-			isSpatialUIEnabled = p1.isSpatialUIEnabled,
-			isChannelBarVisible = p1.isChannelBarVisible,
-			onHovered = p1.onHovered,
-			onUnhovered = p1.onUnhovered,
-			onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
-			onAbsolutePositionChanged = p1.onAbsolutePositionChanged,
-			onBack = UseResult2,
-			onOpenDetails = UseResult3,
-			onFriendPlaceholderConversationCreated = UseResult4
-		})
-	})
 	
 	return ReactModule.createElement(LocalizationProvider, { localization = UseMemoResult1 }, {
-		Content = ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, { Content = Element })
+		Content = ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
+			Content = if UseSignalStateResult == nil then ReactModule.createElement(FriendsChatLandingTelemetryProvidersModule, nil, {
+				ConversationList = ReactModule.createElement(ConversationListModule, {
+					LayoutOrder = ParentLayoutOrder,
+					chatWindowSettings = ChatWindowSettings,
+					transparencyValue = p1.transparencyValue,
+					textTransparency = p1.textTransparency,
+					isSpatialUIEnabled = p1.isSpatialUIEnabled,
+					onHovered = p1.onHovered,
+					onUnhovered = p1.onUnhovered,
+					onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
+					onAbsolutePositionChanged = p1.onAbsolutePositionChanged,
+					onConversationActivated = UseResult1,
+					localUserId = Text
+				})
+			}) else ReactModule.createElement(FriendsChatConversationTelemetryProvidersModule, { conversationId = UseSignalStateResult }, {
+				ConversationWindow = ReactModule.createElement(FriendsChatConversationWindowModule, {
+					conversationId = UseSignalStateResult,
+					parentLayoutOrder = ParentLayoutOrder,
+					chatWindowSettings = ChatWindowSettings,
+					transparencyValue = p1.transparencyValue,
+					textTransparency = p1.textTransparency,
+					isSpatialUIEnabled = p1.isSpatialUIEnabled,
+					isChannelBarVisible = p1.isChannelBarVisible,
+					onHovered = p1.onHovered,
+					onUnhovered = p1.onUnhovered,
+					onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
+					onAbsolutePositionChanged = p1.onAbsolutePositionChanged,
+					onBack = UseResult2,
+					onOpenDetails = UseResult3,
+					onFriendPlaceholderConversationCreated = UseResult4
+				})
+			})
+		})
 	})
 end
 

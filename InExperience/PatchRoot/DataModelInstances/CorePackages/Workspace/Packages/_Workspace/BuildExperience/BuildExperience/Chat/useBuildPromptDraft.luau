@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -34,8 +31,8 @@ return function(UniverseId, SessionId, Callback, Callback1, Enabled, Current, p1
 			local T = if FFlagBuildChatAttachmentTelemetryModule then {} else nil
 			
 			if FFlagBuildChatAttachmentTelemetryModule then
-				for _, ResourceAttachment in UseSignalStateResult.resourceAttachments do
-					local ResourceAttachmentUri = ChatTypesModule.getResourceAttachmentUri(ResourceAttachment)
+				for _, resourceAttachment in UseSignalStateResult.resourceAttachments do
+					local ResourceAttachmentUri = ChatTypesModule.getResourceAttachmentUri(resourceAttachment)
 					
 					if Current.findComposerResourceAttachmentIndexByUri(ResourceAttachmentUri) ~= nil then
 						T[ResourceAttachmentUri] = true
@@ -44,12 +41,12 @@ return function(UniverseId, SessionId, Callback, Callback1, Enabled, Current, p1
 			end
 			Current.clearComposerResourceAttachments()
 			
-			for _, ResourceAttachment1 in UseSignalStateResult.resourceAttachments do
-				if Current.findComposerResourceAttachmentIndexByUri(ChatTypesModule.getResourceAttachmentUri(ResourceAttachment1)) == nil then
+			for _, resourceAttachment1 in UseSignalStateResult.resourceAttachments do
+				if Current.findComposerResourceAttachmentIndexByUri(ChatTypesModule.getResourceAttachmentUri(resourceAttachment1)) == nil then
 					if FFlagBuildChatAttachmentTelemetryModule then
-						Current.addComposerResourceAttachment(ResourceAttachment1, p1, T[ChatTypesModule.getResourceAttachmentUri(ResourceAttachment1)] == true)
+						Current.addComposerResourceAttachment(resourceAttachment1, p1, T[ChatTypesModule.getResourceAttachmentUri(resourceAttachment1)] == true)
 					else
-						Current.addComposerResourceAttachment(ResourceAttachment1)
+						Current.addComposerResourceAttachment(resourceAttachment1)
 					end
 				end
 			end
@@ -58,6 +55,8 @@ return function(UniverseId, SessionId, Callback, Callback1, Enabled, Current, p1
 		
 		if UseSignalStateResult.autoSend ~= true or Callback1 ~= nil and Callback1() then
 			BuildPromptDraftStoreModule.consumeDraft(UniverseId, SessionId)
+			
+			return
 		end
 	end, if FFlagBuildExperienceMonetizationNativeUIModule then {
 		UseSignalStateResult or false, BuildPromptDraftStoreModule,

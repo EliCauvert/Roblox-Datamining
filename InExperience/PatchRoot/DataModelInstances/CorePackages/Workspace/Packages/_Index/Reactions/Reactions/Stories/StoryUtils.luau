@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Reactions = script:FindFirstAncestor("Reactions")
+﻿local Reactions = script:FindFirstAncestor("Reactions")
 local ConstantsModule = require(Reactions.Constants)
 local _ = require(Reactions.Enums.ReactionType)
 local _ = require(Reactions.Utils.applyReactionTrigger)
@@ -11,9 +8,9 @@ return {
 		-- upvalues: ConstantsModule (copy)
 		local List = {}
 		
-		for _, PossibleReaction in ConstantsModule.PossibleReactions do
-			if p1[PossibleReaction] then
-				table.insert(List, PossibleReaction)
+		for _, possibleReaction in ConstantsModule.PossibleReactions do
+			if p1[possibleReaction] then
+				table.insert(List, possibleReaction)
 			end
 		end
 		return if #List > 0 then table.concat(List, ", ") else "none"

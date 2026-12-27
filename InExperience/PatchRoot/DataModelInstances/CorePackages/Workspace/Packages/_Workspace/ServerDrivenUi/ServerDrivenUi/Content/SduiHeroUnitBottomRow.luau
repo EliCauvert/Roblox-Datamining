@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -39,93 +36,6 @@ return ReactModule.memo(function(p1)
 			return Font.new(UseMemoResult1.Family, Enum.FontWeight.SemiBold, UseMemoResult1.Style)
 		end, { UseMemoResult })
 	end
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), FFlagLuaAppHeroUnitSecondaryLabelTextModule (upval), FontSize (ref), Size400 (ref), CaptionSmall (copy), UseMemoResult1 (ref), MutedColor3 (copy), UseMemoResult (ref), X (ref), NormalizeFontFaceFunction (upval)
-		if p1.rightLabelContent then
-			return ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				AutomaticSize = Enum.AutomaticSize.XY,
-				AnchorPoint = Vector2.new(1, 1),
-				Position = UDim2.new(1, 0, 1, 0)
-			}, { Content = p1.rightLabelContent })
-		elseif (not p1.labelText or p1.labelText == "") and (not FFlagLuaAppHeroUnitSecondaryLabelTextModule or not p1.secondaryLabelText or p1.secondaryLabelText == "") then
-			return nil
-		elseif FFlagLuaAppHeroUnitSecondaryLabelTextModule then
-			local LabelText = p1.labelText
-			local SecondaryLabelText = p1.secondaryLabelText
-			local TextSize = FontSize
-			local YOffset: number = Size400
-			
-			return ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				AutomaticSize = Enum.AutomaticSize.Y,
-				Size = UDim2.new(1, 0, 0, 0),
-				AnchorPoint = Vector2.new(1, 1),
-				Position = UDim2.new(1, 0, 1, 0)
-			}, {
-				UIListLayout = ReactModule.createElement("UIListLayout", {
-					FillDirection = Enum.FillDirection.Vertical,
-					HorizontalAlignment = Enum.HorizontalAlignment.Right,
-					SortOrder = Enum.SortOrder.LayoutOrder
-				}),
-				MaturityLabel = if LabelText and LabelText ~= "" then ReactModule.createElement("TextLabel", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 1,
-					AutomaticSize = Enum.AutomaticSize.X,
-					Size = UDim2.new(0, 0, 0, CaptionSmall.FontSize * CaptionSmall.LineHeight),
-					Text = LabelText,
-					TextSize = CaptionSmall.FontSize,
-					FontFace = UseMemoResult1,
-					TextColor3 = MutedColor3,
-					TextXAlignment = Enum.TextXAlignment.Right,
-					TextTruncate = Enum.TextTruncate.SplitWord
-				}) else nil,
-				SecondaryLabel = if SecondaryLabelText and SecondaryLabelText ~= "" then ReactModule.createElement("TextLabel", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 2,
-					TextWrapped = true,
-					AutomaticSize = Enum.AutomaticSize.Y,
-					Size = UDim2.new(1, 0, 0, YOffset),
-					Text = SecondaryLabelText,
-					TextSize = TextSize,
-					LineHeight = CaptionSmall.LineHeight,
-					FontFace = UseMemoResult,
-					TextColor3 = MutedColor3,
-					TextXAlignment = Enum.TextXAlignment.Right,
-					TextTruncate = Enum.TextTruncate.SplitWord
-				}, {
-					UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-						MaxSize = Vector2.new(X, (math.max(YOffset, TextSize * CaptionSmall.LineHeight * 2)))
-					})
-				}) else nil
-			})
-		else
-			return ReactModule.createElement("TextLabel", {
-				BackgroundTransparency = 1,
-				AutomaticSize = Enum.AutomaticSize.X,
-				Size = UDim2.new(0, 0, 0, CaptionSmall.FontSize * CaptionSmall.LineHeight),
-				Text = p1.labelText,
-				TextSize = CaptionSmall.FontSize,
-				FontFace = NormalizeFontFaceFunction(CaptionSmall.Font),
-				TextColor3 = MutedColor3,
-				TextXAlignment = Enum.TextXAlignment.Right,
-				TextTruncate = Enum.TextTruncate.SplitWord,
-				AnchorPoint = Vector2.new(1, 1),
-				Position = UDim2.new(1, 0, 1, 0)
-			})
-		end
-	end, {
-		p1.rightLabelContent, p1.labelText, CaptionSmall, MutedColor3,
-		if FFlagLuaAppHeroUnitSecondaryLabelTextModule then p1.secondaryLabelText else nil,
-		if FFlagLuaAppHeroUnitSecondaryLabelTextModule then FontSize else nil,
-		if FFlagLuaAppHeroUnitSecondaryLabelTextModule then Size400 else nil,
-		if FFlagLuaAppHeroUnitSecondaryLabelTextModule then X else nil,
-		if FFlagLuaAppHeroUnitSecondaryLabelTextModule then UseMemoResult else nil,
-		if FFlagLuaAppHeroUnitSecondaryLabelTextModule then UseMemoResult1 else nil
-	})
-	
 	return ReactModule.createElement("Frame", {
 		Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_1000),
 		BackgroundTransparency = 1,
@@ -155,7 +65,92 @@ return ReactModule.memo(function(p1)
 			Size = UDim2.new(1, 0, 1, 0)
 		}, {
 			UIFlexItem = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
-			Label = UseMemoResult2
+			Label = ReactModule.useMemo(function()
+				-- upvalues: p1 (copy), ReactModule (upval), FFlagLuaAppHeroUnitSecondaryLabelTextModule (upval), FontSize (ref), Size400 (ref), CaptionSmall (copy), UseMemoResult1 (ref), MutedColor3 (copy), UseMemoResult (ref), X (ref), NormalizeFontFaceFunction (upval)
+				if p1.rightLabelContent then
+					return ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						BorderSizePixel = 0,
+						AutomaticSize = Enum.AutomaticSize.XY,
+						AnchorPoint = Vector2.new(1, 1),
+						Position = UDim2.new(1, 0, 1, 0)
+					}, { Content = p1.rightLabelContent })
+				elseif (not p1.labelText or p1.labelText == "") and (not FFlagLuaAppHeroUnitSecondaryLabelTextModule or not p1.secondaryLabelText or p1.secondaryLabelText == "") then
+					return nil
+				elseif FFlagLuaAppHeroUnitSecondaryLabelTextModule then
+					local LabelText = p1.labelText
+					local SecondaryLabelText = p1.secondaryLabelText
+					local TextSize = FontSize
+					local YOffset: number = Size400
+					
+					return ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						BorderSizePixel = 0,
+						AutomaticSize = Enum.AutomaticSize.Y,
+						Size = UDim2.new(1, 0, 0, 0),
+						AnchorPoint = Vector2.new(1, 1),
+						Position = UDim2.new(1, 0, 1, 0)
+					}, {
+						UIListLayout = ReactModule.createElement("UIListLayout", {
+							FillDirection = Enum.FillDirection.Vertical,
+							HorizontalAlignment = Enum.HorizontalAlignment.Right,
+							SortOrder = Enum.SortOrder.LayoutOrder
+						}),
+						MaturityLabel = if LabelText and LabelText ~= "" then ReactModule.createElement("TextLabel", {
+							BackgroundTransparency = 1,
+							LayoutOrder = 1,
+							AutomaticSize = Enum.AutomaticSize.X,
+							Size = UDim2.new(0, 0, 0, CaptionSmall.FontSize * CaptionSmall.LineHeight),
+							Text = LabelText,
+							TextSize = CaptionSmall.FontSize,
+							FontFace = UseMemoResult1,
+							TextColor3 = MutedColor3,
+							TextXAlignment = Enum.TextXAlignment.Right,
+							TextTruncate = Enum.TextTruncate.SplitWord
+						}) else nil,
+						SecondaryLabel = if SecondaryLabelText and SecondaryLabelText ~= "" then ReactModule.createElement("TextLabel", {
+							BackgroundTransparency = 1,
+							LayoutOrder = 2,
+							TextWrapped = true,
+							AutomaticSize = Enum.AutomaticSize.Y,
+							Size = UDim2.new(1, 0, 0, YOffset),
+							Text = SecondaryLabelText,
+							TextSize = TextSize,
+							LineHeight = CaptionSmall.LineHeight,
+							FontFace = UseMemoResult,
+							TextColor3 = MutedColor3,
+							TextXAlignment = Enum.TextXAlignment.Right,
+							TextTruncate = Enum.TextTruncate.SplitWord
+						}, {
+							UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
+								MaxSize = Vector2.new(X, (math.max(YOffset, TextSize * CaptionSmall.LineHeight * 2)))
+							})
+						}) else nil
+					})
+				else
+					return ReactModule.createElement("TextLabel", {
+						BackgroundTransparency = 1,
+						AutomaticSize = Enum.AutomaticSize.X,
+						Size = UDim2.new(0, 0, 0, CaptionSmall.FontSize * CaptionSmall.LineHeight),
+						Text = p1.labelText,
+						TextSize = CaptionSmall.FontSize,
+						FontFace = NormalizeFontFaceFunction(CaptionSmall.Font),
+						TextColor3 = MutedColor3,
+						TextXAlignment = Enum.TextXAlignment.Right,
+						TextTruncate = Enum.TextTruncate.SplitWord,
+						AnchorPoint = Vector2.new(1, 1),
+						Position = UDim2.new(1, 0, 1, 0)
+					})
+				end
+			end, {
+				p1.rightLabelContent, p1.labelText, CaptionSmall, MutedColor3,
+				if FFlagLuaAppHeroUnitSecondaryLabelTextModule then p1.secondaryLabelText else nil,
+				if FFlagLuaAppHeroUnitSecondaryLabelTextModule then FontSize else nil,
+				if FFlagLuaAppHeroUnitSecondaryLabelTextModule then Size400 else nil,
+				if FFlagLuaAppHeroUnitSecondaryLabelTextModule then X else nil,
+				if FFlagLuaAppHeroUnitSecondaryLabelTextModule then UseMemoResult else nil,
+				if FFlagLuaAppHeroUnitSecondaryLabelTextModule then UseMemoResult1 else nil
+			})
 		})
 	})
 end)

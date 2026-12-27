@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local VoiceDebugTabMinEngineVersion = game:DefineFastInt("VoiceDebugTabMinEngineVersion", 0)
 
 return {
-	isEngineVersionAtLeast = function(Text: string, A: number): boolean
-		if A <= 0 then
+	isEngineVersionAtLeast = function(Text: string, p1: number): boolean
+		if p1 <= 0 then
 			return true
 		else
 			local Number: number? = tonumber(string.match(Text, "%.(%d+)%."))
 			
-			return Number ~= nil and A <= Number
+			return Number ~= nil and p1 <= Number
 		end
 	end,
 	get = function(): boolean

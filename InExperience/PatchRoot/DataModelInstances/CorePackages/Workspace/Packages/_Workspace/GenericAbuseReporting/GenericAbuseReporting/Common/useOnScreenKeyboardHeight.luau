@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local ReactModule = require(GenericAbuseReporting.Parent.React)
 local FFlagAbuseReportCenteredDialogsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportCenteredDialogs)
 local UserInputService = game:GetService("UserInputService")
@@ -20,7 +17,7 @@ return function(Enabled)
 			
 			return nil
 		else
-			local function updateKeyboardState() --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
+			local function updateKeyboardState()
 				-- upvalues: UserInputService (upval), UseStateResult2 (upval), UseStateResult2_1 (upval), UseStateResult2_2 (upval)
 				local OnScreenKeyboardVisible = UserInputService.OnScreenKeyboardVisible
 				local Y = UserInputService.OnScreenKeyboardSize.Y
@@ -30,7 +27,12 @@ return function(Enabled)
 				UseStateResult2_2(if OnScreenKeyboardVisible then Y1 else 0)
 			end
 			
-			updateKeyboardState()
+			local OnScreenKeyboardVisible = UserInputService.OnScreenKeyboardVisible
+			local Y = UserInputService.OnScreenKeyboardSize.Y
+			local Y1 = UserInputService.OnScreenKeyboardPosition.Y
+			UseStateResult2(OnScreenKeyboardVisible)
+			UseStateResult2_1(if OnScreenKeyboardVisible then Y else 0)
+			UseStateResult2_2(if OnScreenKeyboardVisible then Y1 else 0)
 			local Connection = UserInputService:GetPropertyChangedSignal("OnScreenKeyboardVisible"):Connect(updateKeyboardState)
 			local Connection1 = UserInputService:GetPropertyChangedSignal("OnScreenKeyboardSize"):Connect(updateKeyboardState)
 			local Connection2 = UserInputService:GetPropertyChangedSignal("OnScreenKeyboardPosition"):Connect(updateKeyboardState)

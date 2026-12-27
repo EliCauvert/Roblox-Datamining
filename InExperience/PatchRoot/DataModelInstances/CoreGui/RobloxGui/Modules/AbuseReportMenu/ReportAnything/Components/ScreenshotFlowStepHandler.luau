@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local Parent = script.Parent.Parent
@@ -42,34 +39,28 @@ return function(p1)
 		end
 	end, {})
 	
-	if UseStateResult == 1 then
-		return (ReactModule.createElement(ScreenshotReviewDialogModule, {
-			imageAspectRatio = UseStateResult1,
-			isSmallPortraitMode = UseStateResult5,
-			viewportUISafeAreaHeight = UseStateResult3,
-			viewportUISafeAreaWidth = UseStateResult4,
-			onNextPage = UseResult,
-			onBack = p1.dismissAction,
-			onSkip = p1.skipAnnotationAction,
-			onRestart = p1.restartAction,
-			screenshot = p1.screenshot,
-			reportAnythingAnalytics = p1.reportAnythingAnalytics
-		}, {}))
-	else
-		local FeatureReportAbuseLabelSelectPerson = if p1.entryPoint == "player" then RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectPerson") else RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectProblem")
-		
-		return (ReactModule.createElement(ScreenshotDialogModule, {
-			titleText = FeatureReportAbuseLabelSelectPerson,
-			backAction = UseResult1,
-			dismissAction = p1.dismissAction,
-			finishAnnotationAction = p1.finishAnnotationAction,
-			initialAnnotationPoints = p1.initialAnnotationPoints,
-			isSmallPortraitMode = UseStateResult5,
-			screenshot = p1.screenshot,
-			imageAspectRatio = UseStateResult1,
-			setAnnotationCircleRadius = p1.setAnnotationCircleRadius,
-			setAnnotationAreaDimensions = p1.setAnnotationAreaDimensions,
-			reportAnythingAnalytics = p1.reportAnythingAnalytics
-		}))
-	end
+	return if UseStateResult == 1 then ReactModule.createElement(ScreenshotReviewDialogModule, {
+		imageAspectRatio = UseStateResult1,
+		isSmallPortraitMode = UseStateResult5,
+		viewportUISafeAreaHeight = UseStateResult3,
+		viewportUISafeAreaWidth = UseStateResult4,
+		onNextPage = UseResult,
+		onBack = p1.dismissAction,
+		onSkip = p1.skipAnnotationAction,
+		onRestart = p1.restartAction,
+		screenshot = p1.screenshot,
+		reportAnythingAnalytics = p1.reportAnythingAnalytics
+	}, {}) else ReactModule.createElement(ScreenshotDialogModule, {
+		titleText = if p1.entryPoint == "player" then RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectPerson") else RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectProblem"),
+		backAction = UseResult1,
+		dismissAction = p1.dismissAction,
+		finishAnnotationAction = p1.finishAnnotationAction,
+		initialAnnotationPoints = p1.initialAnnotationPoints,
+		isSmallPortraitMode = UseStateResult5,
+		screenshot = p1.screenshot,
+		imageAspectRatio = UseStateResult1,
+		setAnnotationCircleRadius = p1.setAnnotationCircleRadius,
+		setAnnotationAreaDimensions = p1.setAnnotationAreaDimensions,
+		reportAnythingAnalytics = p1.reportAnythingAnalytics
+	})
 end

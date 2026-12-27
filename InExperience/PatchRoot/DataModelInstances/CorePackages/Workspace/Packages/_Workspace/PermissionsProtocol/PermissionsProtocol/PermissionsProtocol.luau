@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.1ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local MessageBus = require(Parent.MessageBus).MessageBus
@@ -42,7 +39,7 @@ local OpenSettingsStatus = {
 local ArrayResult = TModule.array(TModule.valueOf(Permissions))
 local ValueOfResult = TModule.valueOf(Status)
 local ValueOfResult1 = TModule.valueOf(UpsellStatus)
-local Module = {
+local PermissionsProtocolModule = {
 	_openNotificationSettingsTimeoutSeconds = 5,
 	_getPushNotificationsEnabledTimeoutSeconds = 1,
 	Permissions = Permissions,
@@ -134,110 +131,110 @@ local Module = {
 		return RunService:GetRobloxVersion()
 	end
 }
-Module.__index = Module
+PermissionsProtocolModule.__index = PermissionsProtocolModule
 
 local function getPermissionRequestTelemetryData(Permissions)
-	-- upvalues: Module (copy)
-	local T = {}
+	-- upvalues: PermissionsProtocolModule (copy)
+	local t = {}
 	
-	for _, Permission in pairs(Permissions) do
-		if Permission == Module.Permissions.CAMERA_ACCESS then
-			T.camera_access_requested = ""
+	for _, permission in pairs(Permissions) do
+		if permission == PermissionsProtocolModule.Permissions.CAMERA_ACCESS then
+			t.camera_access_requested = ""
 		end
-		if Permission == Module.Permissions.MICROPHONE_ACCESS then
-			T.microphone_access_requested = ""
+		if permission == PermissionsProtocolModule.Permissions.MICROPHONE_ACCESS then
+			t.microphone_access_requested = ""
 		end
-		if Permission == Module.Permissions.LOCAL_NETWORK then
-			T.local_network_requested = ""
+		if permission == PermissionsProtocolModule.Permissions.LOCAL_NETWORK then
+			t.local_network_requested = ""
 		end
-		if Permission == Module.Permissions.CONTACTS_ACCESS then
-			T.contacts_access_requested = ""
+		if permission == PermissionsProtocolModule.Permissions.CONTACTS_ACCESS then
+			t.contacts_access_requested = ""
 		end
 	end
-	return T
+	return t
 end
 
-local function createSequencedProtocolMethodCall(ActiveCalls, HasPermissionsProtocolMethodResponseDescriptor, HasPermissionsProtocolMethodRequestDescriptor, p1, p2, p3)
+local function createSequencedProtocolMethodCall(ActiveCalls, HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR, HASPERMISSIONSPROTOCOLMETHODREQUESTDESCRIPTOR, p1, p2, p3)
 	-- upvalues: PromiseModule (copy), MessageBus (copy)
-	assert(HasPermissionsProtocolMethodRequestDescriptor.validateParams(p1))
-	local v1 = (ActiveCalls[HasPermissionsProtocolMethodResponseDescriptor] or PromiseModule.resolve()):finally(function()
-		-- upvalues: PromiseModule (upval), MessageBus (upval), HasPermissionsProtocolMethodResponseDescriptor (copy), p3 (copy), HasPermissionsProtocolMethodRequestDescriptor (copy), p1 (copy), p2 (copy)
+	assert(HASPERMISSIONSPROTOCOLMETHODREQUESTDESCRIPTOR.validateParams(p1))
+	local v1 = (ActiveCalls[HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR] or PromiseModule.resolve()):finally(function()
+		-- upvalues: PromiseModule (upval), MessageBus (upval), HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), p3 (copy), HASPERMISSIONSPROTOCOLMETHODREQUESTDESCRIPTOR (copy), p1 (copy), p2 (copy)
 		return PromiseModule.new(function(Callback)
-			-- upvalues: MessageBus (upval), HasPermissionsProtocolMethodResponseDescriptor (upval), p3 (upval), HasPermissionsProtocolMethodRequestDescriptor (upval), p1 (upval), p2 (upval)
+			-- upvalues: MessageBus (upval), HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR (upval), p3 (upval), HASPERMISSIONSPROTOCOLMETHODREQUESTDESCRIPTOR (upval), p1 (upval), p2 (upval)
 			local NewResult = MessageBus.Subscriber.new()
-			NewResult:subscribeProtocolMethodResponse(HasPermissionsProtocolMethodResponseDescriptor, function(p4)
-				-- upvalues: NewResult (copy), HasPermissionsProtocolMethodResponseDescriptor (upval), Callback (copy)
-				NewResult:unsubscribeToProtocolMethodResponse(HasPermissionsProtocolMethodResponseDescriptor)
+			NewResult:subscribeProtocolMethodResponse(HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p4)
+				-- upvalues: NewResult (copy), HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR (upval), Callback (copy)
+				NewResult:unsubscribeToProtocolMethodResponse(HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR)
 				Callback(p4)
 			end, p3)
-			MessageBus.publishProtocolMethodRequest(HasPermissionsProtocolMethodRequestDescriptor, p1, p2)
+			MessageBus.publishProtocolMethodRequest(HASPERMISSIONSPROTOCOLMETHODREQUESTDESCRIPTOR, p1, p2)
 		end)
 	end)
-	ActiveCalls[HasPermissionsProtocolMethodResponseDescriptor] = v1
+	ActiveCalls[HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR] = v1
 	
 	return v1
 end
 
-local function getResponseSticky() --[[ Line: 257 | Recovered 10 calls inlined by the compiler ]]
+local function _()
 	return not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil
 end
 
-local function getPlatform()
-	-- upvalues: Module (copy)
-	local Success, Result = pcall(Module._getPlatform)
+local _ = function()
+	-- upvalues: PermissionsProtocolModule (copy)
+	local Success, Result = pcall(PermissionsProtocolModule._getPlatform)
 	
 	return if Success then Result else nil
 end
 
-local function isAndroidNotificationSettingsGateOpen() --[[ Line: 266 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: IsVersionAtLeastModule (copy), Module (copy)
-	return game:GetFastFlag("EnableAndroidOpenNotificationSettings") and IsVersionAtLeastModule(Module._getVersion(), game:GetFastString("AndroidOpenNotificationSettingsMinVersion"))
+local _ = function()
+	-- upvalues: IsVersionAtLeastModule (copy), PermissionsProtocolModule (copy)
+	return game:GetFastFlag("EnableAndroidOpenNotificationSettings") and IsVersionAtLeastModule(PermissionsProtocolModule._getVersion(), game:GetFastString("AndroidOpenNotificationSettingsMinVersion"))
 end
 
-local function callPushNotificationSettingsMethod(p1, GetPushNotificationsEnabledProtocolMethodRequestDescriptor, GetPushNotificationsEnabledProtocolMethodResponseDescriptor)
-	-- upvalues: Module (copy), getPermissionRequestTelemetryData (copy), ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), PromiseModule (copy), MessageBus (copy)
-	local Permissions = { Module.Permissions.POST_NOTIFICATIONS }
-	local Data = { permissions = Permissions }
+local function callPushNotificationSettingsMethod(p1, GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODREQUESTDESCRIPTOR, GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODRESPONSEDESCRIPTOR)
+	-- upvalues: PermissionsProtocolModule (copy), getPermissionRequestTelemetryData (copy), ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), PromiseModule (copy), MessageBus (copy)
+	local Permissions = { PermissionsProtocolModule.Permissions.POST_NOTIFICATIONS }
+	local config = { permissions = Permissions }
 	local PermissionRequestTelemetryData = getPermissionRequestTelemetryData(Permissions)
 	
 	if ScopedSubscribersForPermissionsProtocol2 then
-		return (createSequencedProtocolMethodCall(p1.activeCalls, GetPushNotificationsEnabledProtocolMethodResponseDescriptor, GetPushNotificationsEnabledProtocolMethodRequestDescriptor, Data, PermissionRequestTelemetryData, false))
+		return (createSequencedProtocolMethodCall(p1.activeCalls, GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODRESPONSEDESCRIPTOR, GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODREQUESTDESCRIPTOR, config, PermissionRequestTelemetryData, false))
 	else
 		local NewPromise = PromiseModule.new(function(Callback, _)
-			-- upvalues: p1 (copy), GetPushNotificationsEnabledProtocolMethodResponseDescriptor (copy)
-			p1.subscriber:subscribeProtocolMethodResponse(GetPushNotificationsEnabledProtocolMethodResponseDescriptor, function(p2)
-				-- upvalues: p1 (upval), GetPushNotificationsEnabledProtocolMethodResponseDescriptor (upval), Callback (copy)
-				p1.subscriber:unsubscribeToProtocolMethodResponse(GetPushNotificationsEnabledProtocolMethodResponseDescriptor)
+			-- upvalues: p1 (copy), GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODRESPONSEDESCRIPTOR (copy)
+			p1.subscriber:subscribeProtocolMethodResponse(GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p2)
+				-- upvalues: p1 (upval), GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODRESPONSEDESCRIPTOR (upval), Callback (copy)
+				p1.subscriber:unsubscribeToProtocolMethodResponse(GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODRESPONSEDESCRIPTOR)
 				Callback(p2)
 			end, false)
 		end)
-		MessageBus.publishProtocolMethodRequest(GetPushNotificationsEnabledProtocolMethodRequestDescriptor, Data, PermissionRequestTelemetryData)
+		MessageBus.publishProtocolMethodRequest(GETPUSHNOTIFICATIONSENABLEDPROTOCOLMETHODREQUESTDESCRIPTOR, config, PermissionRequestTelemetryData)
 		
 		return NewPromise
 	end
 end
 
-function Module.new()
-	-- upvalues: ScopedSubscribersForPermissionsProtocol2 (copy), MessageBus (copy), Module (copy)
+function PermissionsProtocolModule.new()
+	-- upvalues: ScopedSubscribersForPermissionsProtocol2 (copy), MessageBus (copy), PermissionsProtocolModule (copy)
 	return (setmetatable({
 		activeCalls = if ScopedSubscribersForPermissionsProtocol2 then {} else nil,
 		subscriber = if ScopedSubscribersForPermissionsProtocol2 then nil else MessageBus.Subscriber.new()
-	}, Module))
+	}, PermissionsProtocolModule))
 end
 
-function Module:hasPermissions(Permissions)
-	-- upvalues: ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), getPermissionRequestTelemetryData (copy), PromiseModule (copy), MessageBus (copy), getResponseSticky (copy)
+function PermissionsProtocolModule:hasPermissions(Permissions)
+	-- upvalues: ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), getPermissionRequestTelemetryData (copy), PromiseModule (copy), MessageBus (copy)
 	if ScopedSubscribersForPermissionsProtocol2 then
-		return (createSequencedProtocolMethodCall(self.activeCalls, self.HAS_PERMISSIONS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.HAS_PERMISSIONS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, getPermissionRequestTelemetryData(Permissions), getResponseSticky()))
+		return (createSequencedProtocolMethodCall(self.activeCalls, self.HAS_PERMISSIONS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.HAS_PERMISSIONS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, getPermissionRequestTelemetryData(Permissions), not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil))
 	else
 		local NewPromise = PromiseModule.new(function(Callback, _)
-			-- upvalues: self (copy), getResponseSticky (upval)
-			local HasPermissionsProtocolMethodResponseDescriptor = self.HAS_PERMISSIONS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(HasPermissionsProtocolMethodResponseDescriptor, function(p1)
-				-- upvalues: self (upval), HasPermissionsProtocolMethodResponseDescriptor (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(HasPermissionsProtocolMethodResponseDescriptor)
+			-- upvalues: self (copy)
+			local HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR = self.HAS_PERMISSIONS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p1)
+				-- upvalues: self (upval), HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(HASPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR)
 				Callback(p1)
-			end, getResponseSticky())
+			end, not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil)
 		end)
 		MessageBus.publishProtocolMethodRequest(self.HAS_PERMISSIONS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, (getPermissionRequestTelemetryData(Permissions)))
 		
@@ -245,24 +242,24 @@ function Module:hasPermissions(Permissions)
 	end
 end
 
-function Module:requestPermissions(Permissions)
-	-- upvalues: Module (copy), PromiseModule (copy), ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), getPermissionRequestTelemetryData (copy), MessageBus (copy), getResponseSticky (copy)
+function PermissionsProtocolModule:requestPermissions(Permissions)
+	-- upvalues: PermissionsProtocolModule (copy), PromiseModule (copy), ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), getPermissionRequestTelemetryData (copy), MessageBus (copy)
 	if game:GetFastFlag("DebugRomarkAudioPermissionsBypass") then
 		return PromiseModule.resolve({
 			missingPermissions = {},
-			status = Module.Status.AUTHORIZED
+			status = PermissionsProtocolModule.Status.AUTHORIZED
 		})
 	elseif ScopedSubscribersForPermissionsProtocol2 then
-		return (createSequencedProtocolMethodCall(self.activeCalls, self.PERMISSION_REQUEST_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.PERMISSION_REQUEST_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, getPermissionRequestTelemetryData(Permissions), getResponseSticky()))
+		return (createSequencedProtocolMethodCall(self.activeCalls, self.PERMISSION_REQUEST_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.PERMISSION_REQUEST_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, getPermissionRequestTelemetryData(Permissions), not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil))
 	else
 		local NewPromise = PromiseModule.new(function(Callback, _)
-			-- upvalues: self (copy), getResponseSticky (upval)
-			local PermissionRequestProtocolMethodResponseDescriptor = self.PERMISSION_REQUEST_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(PermissionRequestProtocolMethodResponseDescriptor, function(p1)
-				-- upvalues: self (upval), PermissionRequestProtocolMethodResponseDescriptor (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(PermissionRequestProtocolMethodResponseDescriptor)
+			-- upvalues: self (copy)
+			local PERMISSIONREQUESTPROTOCOLMETHODRESPONSEDESCRIPTOR = self.PERMISSION_REQUEST_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(PERMISSIONREQUESTPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p1)
+				-- upvalues: self (upval), PERMISSIONREQUESTPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(PERMISSIONREQUESTPROTOCOLMETHODRESPONSEDESCRIPTOR)
 				Callback(p1)
-			end, getResponseSticky())
+			end, not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil)
 		end)
 		MessageBus.publishProtocolMethodRequest(self.PERMISSION_REQUEST_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, (getPermissionRequestTelemetryData(Permissions)))
 		
@@ -270,19 +267,19 @@ function Module:requestPermissions(Permissions)
 	end
 end
 
-function Module:getSupportedPermissionsList()
-	-- upvalues: ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), PromiseModule (copy), MessageBus (copy), getResponseSticky (copy)
+function PermissionsProtocolModule:getSupportedPermissionsList()
+	-- upvalues: ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), PromiseModule (copy), MessageBus (copy)
 	if ScopedSubscribersForPermissionsProtocol2 then
-		return (createSequencedProtocolMethodCall(self.activeCalls, self.SUPPORTS_PERMISSIONS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.SUPPORTS_PERMISSIONS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { includeStatus = false }, {}, getResponseSticky()))
+		return (createSequencedProtocolMethodCall(self.activeCalls, self.SUPPORTS_PERMISSIONS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.SUPPORTS_PERMISSIONS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { includeStatus = false }, {}, not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil))
 	else
 		local NewPromise = PromiseModule.new(function(Callback, _)
-			-- upvalues: self (copy), getResponseSticky (upval)
-			local SupportsPermissionsProtocolMethodResponseDescriptor = self.SUPPORTS_PERMISSIONS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(SupportsPermissionsProtocolMethodResponseDescriptor, function(p1)
-				-- upvalues: self (upval), SupportsPermissionsProtocolMethodResponseDescriptor (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(SupportsPermissionsProtocolMethodResponseDescriptor)
+			-- upvalues: self (copy)
+			local SUPPORTSPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR = self.SUPPORTS_PERMISSIONS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(SUPPORTSPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p1)
+				-- upvalues: self (upval), SUPPORTSPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(SUPPORTSPERMISSIONSPROTOCOLMETHODRESPONSEDESCRIPTOR)
 				Callback(p1)
-			end, getResponseSticky())
+			end, not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil)
 		end)
 		MessageBus.publishProtocolMethodRequest(self.SUPPORTS_PERMISSIONS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { includeStatus = false }, {})
 		
@@ -290,7 +287,7 @@ function Module:getSupportedPermissionsList()
 	end
 end
 
-function Module:supportsPermissions(p1)
+function PermissionsProtocolModule:supportsPermissions(p1)
 	-- upvalues: ArrayResult (copy), PromiseModule (copy)
 	assert(ArrayResult(p1))
 	
@@ -302,11 +299,11 @@ function Module:supportsPermissions(p1)
 			return PromiseModule.reject()
 		end
 		local Flag = nil
-		for _, Value in pairs(p1) do
+		for _, value in pairs(p1) do
 			Flag = false
 			
-			for _, Permission in pairs(Permissions) do
-				if Value == Permission then
+			for _, permission in pairs(Permissions) do
+				if value == permission then
 					Flag = true
 					break
 				end
@@ -319,48 +316,40 @@ function Module:supportsPermissions(p1)
 	end))
 end
 
-function Module:checkOrRequestPermissions(Permissions)
-	-- upvalues: ArrayResult (copy), PromiseModule (copy), Module (copy)
+function PermissionsProtocolModule:checkOrRequestPermissions(Permissions)
+	-- upvalues: ArrayResult (copy), PromiseModule (copy), PermissionsProtocolModule (copy)
 	assert(ArrayResult(Permissions))
 	
 	return self:supportsPermissions(Permissions):andThen(function(Result)
-		-- upvalues: PromiseModule (upval), Module (upval), self (copy), Permissions (copy)
-		if Result then
-			return (self:hasPermissions(Permissions):andThen(function(Result)
-				-- upvalues: Module (upval), PromiseModule (upval), self (upval), Permissions (upval)
-				if Result.status == Module.Status.AUTHORIZED then
-					return PromiseModule.resolve(Result.status)
-				else
-					return self:requestPermissions(Permissions):andThen(function(Result)
-						-- upvalues: PromiseModule (upval)
-						return PromiseModule.resolve(Result.status)
-					end)
-				end
-			end))
-		else
-			return PromiseModule.resolve(Module.Status.UNSUPPORTED)
-		end
+		-- upvalues: PromiseModule (upval), PermissionsProtocolModule (upval), self (copy), Permissions (copy)
+		return if Result then self:hasPermissions(Permissions):andThen(function(Result)
+			-- upvalues: PermissionsProtocolModule (upval), PromiseModule (upval), self (upval), Permissions (upval)
+			return if Result.status == PermissionsProtocolModule.Status.AUTHORIZED then PromiseModule.resolve(Result.status) else self:requestPermissions(Permissions):andThen(function(Result)
+				-- upvalues: PromiseModule (upval)
+				return PromiseModule.resolve(Result.status)
+			end)
+		end) else PromiseModule.resolve(PermissionsProtocolModule.Status.UNSUPPORTED)
 	end, function(_)
-		-- upvalues: PromiseModule (upval), Module (upval)
-		return PromiseModule.resolve(Module.Status.UNSUPPORTED)
+		-- upvalues: PromiseModule (upval), PermissionsProtocolModule (upval)
+		return PromiseModule.resolve(PermissionsProtocolModule.Status.UNSUPPORTED)
 	end)
 end
 
-function Module:shouldShowUpsell(Permissions)
-	-- upvalues: GetFFlagLuaEnableShowUpsellMethodFunction (copy), PromiseModule (copy), ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), getPermissionRequestTelemetryData (copy), MessageBus (copy), getResponseSticky (copy)
+function PermissionsProtocolModule:shouldShowUpsell(Permissions)
+	-- upvalues: GetFFlagLuaEnableShowUpsellMethodFunction (copy), PromiseModule (copy), ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), getPermissionRequestTelemetryData (copy), MessageBus (copy)
 	if not GetFFlagLuaEnableShowUpsellMethodFunction() then
 		return PromiseModule.resolve({})
 	elseif ScopedSubscribersForPermissionsProtocol2 then
-		return (createSequencedProtocolMethodCall(self.activeCalls, self.SHOULD_SHOW_PERMISSION_UPSELL_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.SHOULD_SHOW_PERMISSION_UPSELL_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, getPermissionRequestTelemetryData(Permissions), getResponseSticky()))
+		return (createSequencedProtocolMethodCall(self.activeCalls, self.SHOULD_SHOW_PERMISSION_UPSELL_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.SHOULD_SHOW_PERMISSION_UPSELL_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, getPermissionRequestTelemetryData(Permissions), not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil))
 	else
 		local NewPromise = PromiseModule.new(function(Callback, _)
-			-- upvalues: self (copy), getResponseSticky (upval)
-			local ShouldShowPermissionUpsellProtocolMethodResponseDescriptor = self.SHOULD_SHOW_PERMISSION_UPSELL_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(ShouldShowPermissionUpsellProtocolMethodResponseDescriptor, function(p2)
-				-- upvalues: self (upval), ShouldShowPermissionUpsellProtocolMethodResponseDescriptor (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(ShouldShowPermissionUpsellProtocolMethodResponseDescriptor)
+			-- upvalues: self (copy)
+			local SHOULDSHOWPERMISSIONUPSELLPROTOCOLMETHODRESPONSEDESCRIPTOR = self.SHOULD_SHOW_PERMISSION_UPSELL_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(SHOULDSHOWPERMISSIONUPSELLPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p2)
+				-- upvalues: self (upval), SHOULDSHOWPERMISSIONUPSELLPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(SHOULDSHOWPERMISSIONUPSELLPROTOCOLMETHODRESPONSEDESCRIPTOR)
 				Callback(p2)
-			end, getResponseSticky())
+			end, not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil)
 		end)
 		MessageBus.publishProtocolMethodRequest(self.SHOULD_SHOW_PERMISSION_UPSELL_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, (getPermissionRequestTelemetryData(Permissions)))
 		
@@ -368,19 +357,19 @@ function Module:shouldShowUpsell(Permissions)
 	end
 end
 
-function Module:shouldShowRationale(Permissions)
-	-- upvalues: ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), getPermissionRequestTelemetryData (copy), PromiseModule (copy), MessageBus (copy), getResponseSticky (copy)
+function PermissionsProtocolModule:shouldShowRationale(Permissions)
+	-- upvalues: ScopedSubscribersForPermissionsProtocol2 (copy), createSequencedProtocolMethodCall (copy), getPermissionRequestTelemetryData (copy), PromiseModule (copy), MessageBus (copy)
 	if ScopedSubscribersForPermissionsProtocol2 then
-		return (createSequencedProtocolMethodCall(self.activeCalls, self.SHOULD_SHOW_PERMISSION_RATIONALE_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.SHOULD_SHOW_PERMISSION_RATIONALE_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, getPermissionRequestTelemetryData(Permissions), getResponseSticky()))
+		return (createSequencedProtocolMethodCall(self.activeCalls, self.SHOULD_SHOW_PERMISSION_RATIONALE_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR, self.SHOULD_SHOW_PERMISSION_RATIONALE_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, getPermissionRequestTelemetryData(Permissions), not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil))
 	else
 		local NewPromise = PromiseModule.new(function(Callback, _)
-			-- upvalues: self (copy), getResponseSticky (upval)
-			local ShouldShowPermissionRationaleProtocolMethodResponseDescriptor = self.SHOULD_SHOW_PERMISSION_RATIONALE_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-			self.subscriber:subscribeProtocolMethodResponse(ShouldShowPermissionRationaleProtocolMethodResponseDescriptor, function(p2)
-				-- upvalues: self (upval), ShouldShowPermissionRationaleProtocolMethodResponseDescriptor (copy), Callback (copy)
-				self.subscriber:unsubscribeToProtocolMethodResponse(ShouldShowPermissionRationaleProtocolMethodResponseDescriptor)
+			-- upvalues: self (copy)
+			local SHOULDSHOWPERMISSIONRATIONALEPROTOCOLMETHODRESPONSEDESCRIPTOR = self.SHOULD_SHOW_PERMISSION_RATIONALE_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+			self.subscriber:subscribeProtocolMethodResponse(SHOULDSHOWPERMISSIONRATIONALEPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p2)
+				-- upvalues: self (upval), SHOULDSHOWPERMISSIONRATIONALEPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
+				self.subscriber:unsubscribeToProtocolMethodResponse(SHOULDSHOWPERMISSIONRATIONALEPROTOCOLMETHODRESPONSEDESCRIPTOR)
 				Callback(p2)
-			end, getResponseSticky())
+			end, not game:GetFastFlag("PermissionsProtocolNonStickyResponses") and nil)
 		end)
 		MessageBus.publishProtocolMethodRequest(self.SHOULD_SHOW_PERMISSION_RATIONALE_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, { permissions = Permissions }, (getPermissionRequestTelemetryData(Permissions)))
 		
@@ -388,45 +377,42 @@ function Module:shouldShowRationale(Permissions)
 	end
 end
 
-function Module.isOpenNotificationSettingsSupported()
-	-- upvalues: Module (copy), IsVersionAtLeastModule (copy), isAndroidNotificationSettingsGateOpen (copy)
-	local Success, Result = pcall(Module._getPlatform)
+function PermissionsProtocolModule.isOpenNotificationSettingsSupported()
+	-- upvalues: PermissionsProtocolModule (copy), IsVersionAtLeastModule (copy)
+	local Success, Result = pcall(PermissionsProtocolModule._getPlatform)
 	local Result1 = if Success then Result else nil
 	
-	return Result1 == Enum.Platform.IOS or Result1 == Enum.Platform.Android and isAndroidNotificationSettingsGateOpen()
+	return Result1 == Enum.Platform.IOS or Result1 == Enum.Platform.Android and (game:GetFastFlag("EnableAndroidOpenNotificationSettings") and IsVersionAtLeastModule(PermissionsProtocolModule._getVersion(), game:GetFastString("AndroidOpenNotificationSettingsMinVersion")))
 end
 
-function Module:openNotificationSettings()
-	-- upvalues: Module (copy), PromiseModule (copy), OpenSettingsStatus (copy), callPushNotificationSettingsMethod (copy)
-	if not Module.isOpenNotificationSettingsSupported() then
-		return PromiseModule.resolve({ status = OpenSettingsStatus.FAILED })
-	end
-	local Success, Result = pcall(Module._getPlatform)
-	
-	if (if Success then Result else nil) == Enum.Platform.IOS then
-		return self:requestPermissions({ Module.Permissions.POST_NOTIFICATIONS }):andThen(function()
+function PermissionsProtocolModule.openNotificationSettings(p2)
+	-- upvalues: PermissionsProtocolModule (copy), PromiseModule (copy), OpenSettingsStatus (copy), callPushNotificationSettingsMethod (copy)
+	if PermissionsProtocolModule.isOpenNotificationSettingsSupported() then
+		local Success, Result = pcall(PermissionsProtocolModule._getPlatform)
+		
+		return if (if Success then Result else nil) == Enum.Platform.IOS then p2:requestPermissions({ PermissionsProtocolModule.Permissions.POST_NOTIFICATIONS }):andThen(function()
 			-- upvalues: OpenSettingsStatus (upval)
 			return { status = OpenSettingsStatus.OPENED_APP_SETTINGS }
 		end, function()
 			-- upvalues: OpenSettingsStatus (upval)
 			return { status = OpenSettingsStatus.FAILED }
-		end)
-	else
-		return callPushNotificationSettingsMethod(self, self.OPEN_NOTIFICATION_SETTINGS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, self.OPEN_NOTIFICATION_SETTINGS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR):timeout(Module._openNotificationSettingsTimeoutSeconds):andThen(function(Result)
+		end) else callPushNotificationSettingsMethod(p2, p2.OPEN_NOTIFICATION_SETTINGS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, p2.OPEN_NOTIFICATION_SETTINGS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR):timeout(PermissionsProtocolModule._openNotificationSettingsTimeoutSeconds):andThen(function(Result)
 			return { status = Result.status }
 		end, function()
 			-- upvalues: OpenSettingsStatus (upval)
 			return { status = OpenSettingsStatus.FAILED }
 		end)
+	else
+		return PromiseModule.resolve({ status = OpenSettingsStatus.FAILED })
 	end
 end
 
-function Module:getPushNotificationsEnabled()
-	-- upvalues: Module (copy), IsVersionAtLeastModule (copy), PromiseModule (copy), callPushNotificationSettingsMethod (copy), isAndroidNotificationSettingsGateOpen (copy)
-	local Success, Result = pcall(Module._getPlatform)
+function PermissionsProtocolModule:getPushNotificationsEnabled()
+	-- upvalues: PermissionsProtocolModule (copy), IsVersionAtLeastModule (copy), PromiseModule (copy), callPushNotificationSettingsMethod (copy)
+	local Success, Result = pcall(PermissionsProtocolModule._getPlatform)
 	
-	if (if Success then Result else nil) == Enum.Platform.Android and isAndroidNotificationSettingsGateOpen() then
-		return callPushNotificationSettingsMethod(self, self.GET_PUSH_NOTIFICATIONS_ENABLED_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, self.GET_PUSH_NOTIFICATIONS_ENABLED_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR):timeout(Module._getPushNotificationsEnabledTimeoutSeconds, "TIMEOUT"):andThen(function(Result)
+	if (if Success then Result else nil) == Enum.Platform.Android and (game:GetFastFlag("EnableAndroidOpenNotificationSettings") and IsVersionAtLeastModule(PermissionsProtocolModule._getVersion(), game:GetFastString("AndroidOpenNotificationSettingsMinVersion"))) then
+		return callPushNotificationSettingsMethod(self, self.GET_PUSH_NOTIFICATIONS_ENABLED_PROTOCOL_METHOD_REQUEST_DESCRIPTOR, self.GET_PUSH_NOTIFICATIONS_ENABLED_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR):timeout(PermissionsProtocolModule._getPushNotificationsEnabledTimeoutSeconds, "TIMEOUT"):andThen(function(Result)
 			return { enabled = Result.enabled }
 		end)
 	else
@@ -434,6 +420,6 @@ function Module:getPushNotificationsEnabled()
 	end
 end
 
-Module.default = Module.new()
+PermissionsProtocolModule.default = PermissionsProtocolModule.new()
 
-return Module
+return PermissionsProtocolModule

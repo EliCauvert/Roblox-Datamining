@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
+﻿local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
 local ChatConstantsModule = require(script.Parent.chatConstants)
 local ClientDataModelCollectorModule = require(script.Parent.clientDataModelCollector)
 local ToolControllerUtilsModule = require(script.Parent.toolControllerUtils)
@@ -13,28 +10,25 @@ return function(p1, p2, p3)
 	local Callback = p3 or function(): boolean
 		return true
 	end
-	local T = {}
+	local t = {}
 	
-	local function clearPending(ToolCallId) --[[ Line: 40 | Recovered 4 calls inlined by the compiler ]]
-		-- upvalues: T (copy), p2 (copy)
-		T[ToolCallId] = nil
-		p2[ToolCallId] = nil
+	local function _(Key)
+		-- upvalues: t (copy), p2 (copy)
+		t[Key] = nil
+		p2[Key] = nil
 	end
 	
 	local function collectResult(p4)
 		-- upvalues: StudioClientDataModelTools (upval), ClientDataModelCollectorModule (upval)
-		if p4.toolName == StudioClientDataModelTools.SEARCH_TOOL_NAME then
-			return ClientDataModelCollectorModule.searchClientDataModel(p4.rawInput)
-		else
-			return ClientDataModelCollectorModule.inspectClientInstance(p4.rawInput)
-		end
+		return if p4.toolName == StudioClientDataModelTools.SEARCH_TOOL_NAME then ClientDataModelCollectorModule.searchClientDataModel(p4.rawInput) else ClientDataModelCollectorModule.inspectClientInstance(p4.rawInput)
 	end
 	
 	local function submitResult(p4)
-		-- upvalues: Callback (copy), T (copy), p2 (copy), Debug (upval), collectResult (copy), StudioClientDataModelTools (upval), p1 (copy), ToolControllerUtilsModule (upval), ChatConstantsModule (upval), clearPending (copy)
+		-- upvalues: Callback (copy), t (copy), p2 (copy), Debug (upval), collectResult (copy), StudioClientDataModelTools (upval), p1 (copy), ToolControllerUtilsModule (upval), ChatConstantsModule (upval)
 		if not Callback() then
 			local ToolCallId = p4.toolCallId
-			clearPending(ToolCallId)
+			t[ToolCallId] = nil
+			p2[ToolCallId] = nil
 			
 			return
 		end
@@ -54,11 +48,12 @@ return function(p1, p2, p3)
 			}
 		end
 		local FormatResultContentResult = StudioClientDataModelTools.formatResultContent(Result)
-		local FlooredClockTime = math.floor((os.clock() - ClockTime) * 1000 + 0.5)
+		local Floored = math.floor((os.clock() - ClockTime) * 1000 + 0.5)
 		
 		if not Callback() then
 			local ToolCallId = p4.toolCallId
-			clearPending(ToolCallId)
+			t[ToolCallId] = nil
+			p2[ToolCallId] = nil
 			
 			return
 		end
@@ -66,18 +61,15 @@ return function(p1, p2, p3)
 		
 		if SubmitActiveToolResultResult == nil then
 			local ToolCallId = p4.toolCallId
-			clearPending(ToolCallId)
-			Debug.log("warn", `{p4.toolName} tool_result submit aborted (no active session)`, {
-				toolCallId = p4.toolCallId,
-				collectDurationMs = FlooredClockTime
-			})
+			t[ToolCallId] = nil
+			p2[ToolCallId] = nil
+			Debug.log("warn", `{p4.toolName} tool_result submit aborted (no active session)`, { toolCallId = p4.toolCallId, collectDurationMs = Floored })
 			
 			return
 		end
-		local ClockTime1 = os.clock()
 		local AwaitRequestStateResult = ToolControllerUtilsModule.awaitRequestState(SubmitActiveToolResultResult.state, os.clock() + ChatConstantsModule.CAS_RPC_TIMEOUT_SECONDS)
-		local FlooredClockTime1 = math.floor((os.clock() - ClockTime1) * 1000 + 0.5)
-		T[p4.toolCallId] = nil
+		local Floored1 = math.floor((os.clock() - os.clock()) * 1000 + 0.5)
+		t[p4.toolCallId] = nil
 		
 		if AwaitRequestStateResult.status == "succeeded" then
 			Debug.log("info", `{p4.toolName} tool_result submitted`, {
@@ -85,8 +77,8 @@ return function(p1, p2, p3)
 				toolCallId = p4.toolCallId,
 				turnId = p4.turnId,
 				referenceId = p4.referenceId,
-				collectDurationMs = FlooredClockTime,
-				submitDurationMs = FlooredClockTime1
+				collectDurationMs = Floored,
+				submitDurationMs = Floored1
 			})
 			
 			return
@@ -101,14 +93,14 @@ return function(p1, p2, p3)
 			toolCallId = p4.toolCallId,
 			turnId = p4.turnId,
 			referenceId = p4.referenceId,
-			collectDurationMs = FlooredClockTime,
-			submitDurationMs = FlooredClockTime1,
+			collectDurationMs = Floored,
+			submitDurationMs = Floored1,
 			state = Debug.formatRequestState(AwaitRequestStateResult)
 		})
 	end
 	
 	local function syncRequest(p4, ToolName, Callback1): boolean
-		-- upvalues: Callback (copy), p2 (copy), T (copy), Debug (upval), submitResult (copy)
+		-- upvalues: Callback (copy), p2 (copy), t (copy), Debug (upval), submitResult (copy)
 		if not Callback() then
 			return false
 		end
@@ -118,8 +110,8 @@ return function(p1, p2, p3)
 			return false
 		else
 			p2[CallbackResult] = true
-			T[CallbackResult] = true
-			local Data = {
+			t[CallbackResult] = true
+			local config = {
 				sessionId = p4.sessionId,
 				toolCallId = CallbackResult,
 				toolName = ToolName,
@@ -128,17 +120,17 @@ return function(p1, p2, p3)
 				referenceId = CallbackResult4
 			}
 			Debug.log("info", "runtime client tool call accepted", {
-				sessionId = Data.sessionId,
-				toolCallId = Data.toolCallId,
-				toolName = Data.toolName,
-				turnId = Data.turnId,
-				referenceId = Data.referenceId,
+				sessionId = config.sessionId,
+				toolCallId = config.toolCallId,
+				toolName = config.toolName,
+				turnId = config.turnId,
+				referenceId = config.referenceId,
 				gameId = game.GameId,
 				path = if typeof(CallbackResult2) == "table" then CallbackResult2.path else nil
 			})
 			task.spawn(function()
-				-- upvalues: submitResult (upval), Data (copy)
-				submitResult(Data)
+				-- upvalues: submitResult (upval), config (copy)
+				submitResult(config)
 			end)
 			
 			return true
@@ -147,9 +139,10 @@ return function(p1, p2, p3)
 	
 	return {
 		revokePending = function()
-			-- upvalues: T (copy), p2 (copy), clearPending (copy)
-			for i in T do
-				clearPending(i)
+			-- upvalues: t (copy), p2 (copy)
+			for i in t do
+				t[i] = nil
+				p2[i] = nil
 			end
 		end,
 		syncClientDataModelRequests = function(p4)

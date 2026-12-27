@@ -1,30 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local DebugMyStatsExperienceStats = game:DefineFastFlag("DebugMyStatsExperienceStats", false)
 local ClockTime = nil
 local Timeline = nil
 local v1 = nil
 
-local function roundSec(Scale: number): number --[[ Line: 17 | Recovered 2 calls inlined by the compiler ]]
-	return math.floor(Scale * 1000 + 0.5) / 1000
+local function _(p1: number): number
+	return math.floor(p1 * 1000 + 0.5) / 1000
 end
 
 local function timelineFields()
-	-- upvalues: ClockTime (ref), Timeline (ref), v1 (ref), roundSec (copy)
+	-- upvalues: ClockTime (ref), Timeline (ref), v1 (ref)
 	local ClockTime1 = os.clock()
-	local Data = { tSec = roundSec(ClockTime1 - (ClockTime or ClockTime1)) }
+	local config = {
+		tSec = math.floor((ClockTime1 - (ClockTime or ClockTime1)) * 1000 + 0.5) / 1000
+	}
 	
 	if Timeline ~= nil then
-		Data.timeline = Timeline
+		config.timeline = Timeline
 	end
 	if v1 ~= nil then
-		Data.dtSec = roundSec(ClockTime1 - v1)
+		config.dtSec = math.floor((ClockTime1 - v1) * 1000 + 0.5) / 1000
 	end
 	v1 = ClockTime1
 	
-	return Data
+	return config
 end
 
 local function mergeTimeline(Tbl)
@@ -44,20 +43,20 @@ local function mergeTimeline(Tbl)
 	end
 	local Copy = table.clone(Tbl)
 	
-	for i, Value in TimelineFieldsResult do
-		Copy[i] = Value
+	for i, value in TimelineFieldsResult do
+		Copy[i] = value
 	end
 	return Copy
 end
 
-local function encode(p1)
+local _ = function(p1)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(HttpService.JSONEncode, HttpService, p1)
 	
 	return if Success and typeof(Result) == "string" then Result else tostring(p1)
 end
 
-local function previewString(Text: string, p1): string?
+local _ = function(Text: string, p1): string?
 	if typeof(Text) == "string" then
 		local EndIndex = p1 or 120
 		
@@ -85,13 +84,15 @@ return {
 	log = function(p1, p2, Detail)
 		-- upvalues: DebugMyStatsExperienceStats (copy), mergeTimeline (copy), HttpService (copy)
 		if not DebugMyStatsExperienceStats then return end
-		local Str = " | %*"
+		local v2 = " | %*"
 		local MergeTimelineResult = mergeTimeline(Detail)
 		local Success, Result = pcall(HttpService.JSONEncode, HttpService, MergeTimelineResult)
-		local FormatResult: string = Str:format(if Success and typeof(Result) == "string" then Result else tostring(MergeTimelineResult))
+		local FormatResult: string = v2:format(if Success and typeof(Result) == "string" then Result else tostring(MergeTimelineResult))
 		
 		if p1 == "warn" then
 			warn(`[MyStats] {p2}{FormatResult}`)
+			
+			return
 		else
 			print(`[MyStats] {p2}{FormatResult}`)
 		end
@@ -112,22 +113,22 @@ return {
 		local FirstQuestion = nil
 		local FirstOption = nil
 		
-		for _, Value in List do
-			if typeof(Value) == "table" then
+		for _, value in List do
+			if typeof(value) == "table" then
 				QuestionCount += 1
 				
 				if FirstQuestion == nil then
-					local Question: string = Value.question
+					local Question: string = value.question
 					FirstQuestion = if typeof(Question) == "string" then if #Question <= 120 then Question else string.sub(Question, 1, 120) .. "..." else nil
 				end
-				local Options = Value.options
+				local Options = value.options
 				
 				if typeof(Options) == "table" then
-					for _, Option in Options do
+					for _, option in Options do
 						TotalOptionCount += 1
 						
-						if FirstOption == nil and typeof(Option) == "table" then
-							local Title: string = Option.title
+						if FirstOption == nil and typeof(option) == "table" then
+							local Title: string = option.title
 							FirstOption = if typeof(Title) == "string" then if #Title <= 120 then Title else string.sub(Title, 1, 120) .. "..." else nil
 						end
 					end

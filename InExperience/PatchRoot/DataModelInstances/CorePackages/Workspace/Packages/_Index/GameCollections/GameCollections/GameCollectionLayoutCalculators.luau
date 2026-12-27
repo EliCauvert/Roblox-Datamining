@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Parent = script:FindFirstAncestor("GameCollections").Parent
-local CollectionViewsModule = require(Parent.CollectionViews)
+﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
 local GameTileViewConfig = require(Parent.GameTile).GameTileViewConfig
-local CollectionLayoutCalculators = CollectionViewsModule.CollectionLayoutCalculators
+local CollectionLayoutCalculators = require(Parent.CollectionViews).CollectionLayoutCalculators
 local _ = require(Parent.Style)
 
 return {

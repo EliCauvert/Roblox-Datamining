@@ -1,16 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
+﻿local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
-local RoactGamepadModule = require(Parent.RoactGamepad)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local WasLastInputGamepadFunction = require(Parent.RoactUtils).wasLastInputGamepad
-local AXCommonModule = require(Parent.AXCommon)
 local FlexLayoutModule = require(AvatarExperienceSearch.Components.FlexLayout)
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
@@ -18,15 +13,15 @@ local ImageSetButton = UIBloxModule.Core.ImageSet.ImageSetButton
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseSelectionCursorFunction = UIBloxModule.App.SelectionImage.useSelectionCursor
 local CursorKind = UIBloxModule.App.SelectionImage.CursorKind
-local Focusable = RoactGamepadModule.Focusable
-local AXRecentlyViewedSearchItemsIXPTest = AXCommonModule.Experiments.AXRecentlyViewedSearchItemsIXPTest
+local Focusable = require(Parent.RoactGamepad).Focusable
+local AXRecentlyViewedSearchItemsIXPTest = require(Parent.AXCommon).Experiments.AXRecentlyViewedSearchItemsIXPTest
 local AXFixConditionalUseRefSearchBar = game:DefineFastFlag("AXFixConditionalUseRefSearchBar", false)
 local FFlagAXEnableInventorySearch = require(Parent.AvatarExperienceFlags).FFlagAXEnableInventorySearch
-local Data = {
+local config = {
 	clear = Images["icons/actions/edit/clear_small"],
 	search = Images["icons/common/search_small"]
 }
-local Config = {
+local config1 = {
 	cancelButtonText = "Feature.Catalog.Action.Cancel",
 	placeholder = "Feature.Catalog.Search.Placeholder"
 }
@@ -49,8 +44,8 @@ local function mapTokens(p1)
 end
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseDesignTokensFunction (copy), mapTokens (copy), FFlagAXEnableInventorySearch (copy), UseStyleFunction (copy), UseSelectionCursorFunction (copy), CursorKind (copy), ReactModule (copy), AXRecentlyViewedSearchItemsIXPTest (copy), AXFixConditionalUseRefSearchBar (copy), WasLastInputGamepadFunction (copy), FlexLayoutModule (copy), ImageSetLabel (copy), Data (copy), Focusable (copy), NormalizeFontFaceFunction (copy), ImageSetButton (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config1 (copy), UseDesignTokensFunction (copy), mapTokens (copy), FFlagAXEnableInventorySearch (copy), UseStyleFunction (copy), UseSelectionCursorFunction (copy), CursorKind (copy), ReactModule (copy), AXRecentlyViewedSearchItemsIXPTest (copy), AXFixConditionalUseRefSearchBar (copy), WasLastInputGamepadFunction (copy), FlexLayoutModule (copy), ImageSetLabel (copy), config (copy), Focusable (copy), NormalizeFontFaceFunction (copy), ImageSetButton (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config1)
 	local UseDesignTokensResult = UseDesignTokensFunction(mapTokens)
 	local Theme = if FFlagAXEnableInventorySearch then UseStyleFunction().Theme else nil
 	local UIDefault = if FFlagAXEnableInventorySearch and Theme and p1.useTopBarInputBackground then Theme.UIDefault else nil
@@ -58,7 +53,7 @@ return ReactModule.forwardRef(function(p1, p2)
 	local UseSelectionCursorResult1 = UseSelectionCursorFunction(CursorKind.RoundedRect)
 	local UseSelectionCursorResult2 = UseSelectionCursorFunction(CursorKind.RoundedRectNoInset)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(p1.text and p1.text ~= "")
-	local p3 = if AXRecentlyViewedSearchItemsIXPTest.isEnabled() or AXFixConditionalUseRefSearchBar then p2 else p2 or ReactModule.useRef(nil)
+	local P2 = if AXRecentlyViewedSearchItemsIXPTest.isEnabled() or AXFixConditionalUseRefSearchBar then p2 else p2 or ReactModule.useRef(nil)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(false)
@@ -68,21 +63,21 @@ return ReactModule.forwardRef(function(p1, p2)
 	local XOffset = -NewIconSize + (if UseStateResult then -NewIconSize else 0)
 	local Negated = -(UseDesignTokensResult.iconSize + UseDesignTokensResult.iconOffsetX)
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), AXFixConditionalUseRefSearchBar (upval), p3 (copy), UseRefResult2 (copy), WasLastInputGamepadFunction (upval)
-		if p1.autofocus and ((not AXFixConditionalUseRefSearchBar or p3) and p3.current and not UseRefResult2.current and not WasLastInputGamepadFunction()) then
+		-- upvalues: p1 (copy), AXFixConditionalUseRefSearchBar (upval), P2 (copy), UseRefResult2 (copy), WasLastInputGamepadFunction (upval)
+		if p1.autofocus and ((not AXFixConditionalUseRefSearchBar or P2) and P2.current and not UseRefResult2.current and not WasLastInputGamepadFunction()) then
 			UseRefResult2.current = true
-			p3.current:CaptureFocus()
+			P2.current:CaptureFocus()
 		end
 	end, { p1.autofocus })
 	
-	local function v35()
-		-- upvalues: AXFixConditionalUseRefSearchBar (upval), p3 (copy), p1 (copy)
-		if (not AXFixConditionalUseRefSearchBar or p3) and p3.current then
+	local function v33()
+		-- upvalues: AXFixConditionalUseRefSearchBar (upval), P2 (copy), p1 (copy)
+		if (not AXFixConditionalUseRefSearchBar or P2) and P2.current then
 			if p1.onClear then
-				p1.onClear(p3.current.Text or "")
+				p1.onClear(P2.current.Text or "")
 			end
-			p3.current.Text = ""
-			p3.current:CaptureFocus()
+			P2.current.Text = ""
+			P2.current:CaptureFocus()
 		end
 	end
 	
@@ -100,7 +95,7 @@ return ReactModule.forwardRef(function(p1, p2)
 			SearchIcon = ReactModule.createElement(ImageSetLabel, {
 				BackgroundTransparency = 1,
 				AnchorPoint = Vector2.new(0, 0.5),
-				Image = Data.search,
+				Image = config.search,
 				ImageColor3 = UseDesignTokensResult.textIconColor,
 				ImageTransparency = UseDesignTokensResult.textIconTransparency,
 				Position = UDim2.new(0, UseDesignTokensResult.iconOffsetX, 0.5, 0),
@@ -127,33 +122,33 @@ return ReactModule.forwardRef(function(p1, p2)
 				TextTransparency = UseDesignTokensResult.textIconTransparency,
 				TextWrapped = false,
 				TextXAlignment = Enum.TextXAlignment.Left,
-				[ReactModule.Change.Text] = function(p4)
+				[ReactModule.Change.Text] = function(p3)
 					-- upvalues: p1 (copy), UseStateResult2 (copy)
 					if p1.onChange then
-						p1.onChange(p4.Text or "")
+						p1.onChange(p3.Text or "")
 					end
-					UseStateResult2(p4.Text ~= "")
+					UseStateResult2(p3.Text ~= "")
 				end,
-				[ReactModule.Event.Focused] = function(p4)
+				[ReactModule.Event.Focused] = function(p3)
 					-- upvalues: p1 (copy)
 					if p1.onFocus then
-						p1.onFocus(p4)
+						p1.onFocus(p3)
 					end
 				end,
-				[ReactModule.Event.FocusLost] = function(p4, p5, _)
+				[ReactModule.Event.FocusLost] = function(p3, p4, _)
 					-- upvalues: p1 (copy)
-					if p5 and p1.onSubmit then
-						p1.onSubmit(p4.Text or "")
+					if p4 and p1.onSubmit then
+						p1.onSubmit(p3.Text or "")
 					end
 				end,
-				[ReactModule.Event.ReturnPressedFromOnScreenKeyboard] = function(p4)
+				[ReactModule.Event.ReturnPressedFromOnScreenKeyboard] = function(p3)
 					-- upvalues: p1 (copy)
 					if p1.onSubmit then
-						p1.onSubmit(p4.Text or "")
+						p1.onSubmit(p3.Text or "")
 					end
 				end,
 				[ReactModule.Tag] = "data-testid=AvatarExperienceSearch_SearchBar_TextBox",
-				ref = p3,
+				ref = P2,
 				SelectionImageObject = UseSelectionCursorResult,
 				NextSelectionDown = p1.nextSelectionDown,
 				NextSelectionUp = p1.nextSelectionUp,
@@ -162,17 +157,17 @@ return ReactModule.forwardRef(function(p1, p2)
 			ClearSearchButton = UseStateResult and ReactModule.createElement(Focusable[ImageSetButton], {
 				AnchorPoint = Vector2.new(0, 0.5),
 				BackgroundTransparency = 1,
-				Image = Data.clear,
+				Image = config.clear,
 				ImageColor3 = UseDesignTokensResult.textIconColor,
 				ImageTransparency = UseDesignTokensResult.textIconTransparency,
 				Position = UDim2.new(1, Negated, 0.5, 0),
 				Size = UDim2.fromOffset(UseDesignTokensResult.iconSize, UseDesignTokensResult.iconSize),
-				[ReactModule.Event.Activated] = v35,
+				[ReactModule.Event.Activated] = v33,
 				[ReactModule.Tag] = "data-testid=AvatarExperienceSearch_SearchBar_ClearButton",
 				SelectionImageObject = UseSelectionCursorResult1,
 				NextSelectionDown = p1.nextSelectionDown,
 				NextSelectionUp = p1.nextSelectionUp,
-				NextSelectionLeft = p3,
+				NextSelectionLeft = P2,
 				NextSelectionRight = if p1.showCancelButton then UseRefResult1 else nil
 			})
 		}),
@@ -192,7 +187,7 @@ return ReactModule.forwardRef(function(p1, p2)
 			SelectionImageObject = UseSelectionCursorResult2,
 			NextSelectionDown = p1.nextSelectionDown,
 			NextSelectionUp = p1.nextSelectionUp,
-			NextSelectionLeft = if UseStateResult then UseRefResult else p3
+			NextSelectionLeft = if UseStateResult then UseRefResult else P2
 		}, {
 			Padding = ReactModule.createElement("UIPadding", {
 				PaddingRight = UDim.new(0, UseDesignTokensResult.cancelButtonPadding),

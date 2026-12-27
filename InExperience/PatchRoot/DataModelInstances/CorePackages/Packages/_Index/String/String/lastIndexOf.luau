@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-return function(Text: string, Pattern, A: number)
+﻿return function(Text: string, Pattern, p1: number)
 	local Length = string.len(Text)
-	local Length1 = if A and Length < A then Length elseif A and A < 1 then 1 elseif A then A else Length
+	local Length1 = if p1 and Length < p1 then Length elseif p1 and p1 < 1 then 1 elseif p1 then p1 else Length
 	
 	if Pattern == "" then
 		return Length1
 	end
 	local v1 = nil
-	local B = 0
-	local v2 = nil
+	local v2 = 0
+	local v3 = nil
 	repeat
-		v2 = v1
-		v1, B = string.find(Text, Pattern, B + 1, true)
+		v3 = v1
+		v1, v3 = string.find(Text, Pattern, v2 + 1, true)
 	until v1 == nil or Length1 < v1
-	return if v2 == nil then -1 else v2
+	return if v3 == nil then -1 else v3
 end

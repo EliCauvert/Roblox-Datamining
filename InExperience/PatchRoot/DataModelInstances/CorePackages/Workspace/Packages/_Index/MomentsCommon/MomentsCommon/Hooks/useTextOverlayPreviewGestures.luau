@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
@@ -12,21 +9,17 @@ local UseCallbackFunction = ReactModule.useCallback
 local UseEffectFunction = ReactModule.useEffect
 local UseRefFunction = ReactModule.useRef
 
-local function shapeScale(Current, MagnitudeRatio: number): number --[[ Line: 46 | Recovered 2 calls inlined by the compiler ]]
-	return (math.max(0.3, Current * (if MagnitudeRatio >= 1 then (MagnitudeRatio - 1) ^ 1.5 + 1 else 1 - (1 - MagnitudeRatio) ^ 1.5)))
+local function _(p1, p2: number): number
+	return (math.max(0.3, p1 * (if p2 >= 1 then (p2 - 1) ^ 1.5 + 1 else 1 - (1 - p2) ^ 1.5)))
 end
 
-local function touchesStartOnOverlay(p1, Frame: Frame)
+local _ = function(p1, Frame: Frame)
 	-- upvalues: TextOverlayPreviewGestureUtilsModule (copy)
-	if Frame == nil then
-		return false
-	else
-		return TextOverlayPreviewGestureUtilsModule.touchGestureStartsOnOverlay(p1, Frame.AbsolutePosition, Frame.AbsoluteSize)
-	end
+	return Frame ~= nil and TextOverlayPreviewGestureUtilsModule.touchGestureStartsOnOverlay(p1, Frame.AbsolutePosition, Frame.AbsoluteSize)
 end
 
 return function(p1)
-	-- upvalues: UserInputService (copy), GuiService (copy), ResponsiveModule (copy), UseRefFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), TextOverlayPreviewGestureUtilsModule (copy), shapeScale (copy)
+	-- upvalues: UserInputService (copy), GuiService (copy), ResponsiveModule (copy), UseRefFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), TextOverlayPreviewGestureUtilsModule (copy)
 	local UserInputService1 = p1.userInputService or UserInputService
 	local GuiService1 = p1.guiService or GuiService
 	local UseDeviceInsetsResult = ResponsiveModule.useDeviceInsets()
@@ -57,43 +50,48 @@ return function(p1)
 	local IsPreferredInputMatch: boolean = p1.enabled and (p1.selected == true and p1.preferredInput == ResponsiveModule.Input.Touch)
 	local IsPreferredInputMatch1: boolean = p1.enabled and (p1.selected == true and p1.preferredInput == ResponsiveModule.Input.Pointer)
 	UseEffectFunction(function()
-		-- upvalues: IsPreferredInputMatch (copy), p1 (copy), UserInputService1 (copy), UseRefResult2 (copy), UseRefResult8 (copy), TextOverlayPreviewGestureUtilsModule (upval), UseRefResult4 (copy), UseRefResult (copy), UseRefResult3 (copy), UseRefResult9 (copy), UseRefResult6 (copy), UseRefResult1 (copy), UseRefResult7 (copy), shapeScale (upval)
+		-- upvalues: IsPreferredInputMatch (copy), p1 (copy), UserInputService1 (copy), UseRefResult2 (copy), UseRefResult8 (copy), TextOverlayPreviewGestureUtilsModule (upval), UseRefResult4 (copy), UseRefResult (copy), UseRefResult3 (copy), UseRefResult9 (copy), UseRefResult6 (copy), UseRefResult1 (copy), UseRefResult7 (copy)
 		if IsPreferredInputMatch then
-			local function overlayContainer() --[[ Line: 132 | Recovered 2 calls inlined by the compiler ]]
+			local function _()
 				-- upvalues: p1 (upval)
 				return if p1.containerRef then p1.containerRef.current else nil
 			end
 			
 			local TouchPinchConnection = UserInputService1.TouchPinch:Connect(function(...)
-				-- upvalues: UseRefResult2 (upval), UseRefResult8 (upval), p1 (upval), TextOverlayPreviewGestureUtilsModule (upval), UseRefResult4 (upval), UseRefResult (upval), overlayContainer (copy), shapeScale (upval)
-				local v1, A, _, UserInputState = ...
+				-- upvalues: UseRefResult2 (upval), UseRefResult8 (upval), p1 (upval), TextOverlayPreviewGestureUtilsModule (upval), UseRefResult4 (upval), UseRefResult (upval)
+				local v1, v2, _, UserInputState = ...
 				local CurrentFunction: (any) -> () = UseRefResult2.current
 				
 				if UserInputState == Enum.UserInputState.Begin then
 					UseRefResult8.current = false
 					
 					if CurrentFunction ~= nil then
-						local OverlayContainerResult = overlayContainer()
+						local Current = if p1.containerRef then p1.containerRef.current else nil
 						
-						if OverlayContainerResult ~= nil and TextOverlayPreviewGestureUtilsModule.touchGestureStartsOnOverlay(v1, OverlayContainerResult.AbsolutePosition, OverlayContainerResult.AbsoluteSize) then
+						if Current ~= nil and TextOverlayPreviewGestureUtilsModule.touchGestureStartsOnOverlay(v1, Current.AbsolutePosition, Current.AbsoluteSize) then
 							UseRefResult4.current = UseRefResult.current
 							UseRefResult8.current = true
 							
 							return
 						end
 					end
+					return
 				elseif UserInputState ~= Enum.UserInputState.Change then
 					UseRefResult8.current = false
 				elseif #v1 < 2 then
 					UseRefResult8.current = false
+					
+					return
 				else
 					if UseRefResult8.current and CurrentFunction then
-						CurrentFunction(shapeScale(UseRefResult4.current, A))
+						CurrentFunction((math.max(0.3, UseRefResult4.current * (if v2 >= 1 then (v2 - 1) ^ 1.5 + 1 else 1 - (1 - v2) ^ 1.5))))
+						
+						return
 					end
 				end
 			end)
 			local TouchRotateConnection = UserInputService1.TouchRotate:Connect(function(...)
-				-- upvalues: UseRefResult3 (upval), TextOverlayPreviewGestureUtilsModule (upval), UseRefResult9 (upval), p1 (upval), UseRefResult6 (upval), UseRefResult1 (upval), UseRefResult7 (upval), overlayContainer (copy)
+				-- upvalues: UseRefResult3 (upval), TextOverlayPreviewGestureUtilsModule (upval), UseRefResult9 (upval), p1 (upval), UseRefResult6 (upval), UseRefResult1 (upval), UseRefResult7 (upval)
 				local v1, _, _, UserInputState = ...
 				local CurrentFunction: (any) -> () = UseRefResult3.current
 				local TouchLineAngleDegrees = TextOverlayPreviewGestureUtilsModule.getTouchLineAngleDegrees(v1)
@@ -102,9 +100,9 @@ return function(p1)
 					UseRefResult9.current = false
 					
 					if CurrentFunction ~= nil and TouchLineAngleDegrees ~= nil then
-						local OverlayContainerResult = overlayContainer()
+						local Current = if p1.containerRef then p1.containerRef.current else nil
 						
-						if OverlayContainerResult ~= nil and TextOverlayPreviewGestureUtilsModule.touchGestureStartsOnOverlay(v1, OverlayContainerResult.AbsolutePosition, OverlayContainerResult.AbsoluteSize) then
+						if Current ~= nil and TextOverlayPreviewGestureUtilsModule.touchGestureStartsOnOverlay(v1, Current.AbsolutePosition, Current.AbsoluteSize) then
 							UseRefResult6.current = UseRefResult1.current
 							UseRefResult7.current = TouchLineAngleDegrees
 							UseRefResult9.current = true
@@ -112,15 +110,20 @@ return function(p1)
 							return
 						end
 					end
+					return
 				elseif UserInputState ~= Enum.UserInputState.Change then
 					UseRefResult9.current = false
 				elseif TouchLineAngleDegrees == nil then
 					UseRefResult9.current = false
+					
+					return
 				else
 					if UseRefResult9.current and CurrentFunction then
 						UseRefResult6.current += TextOverlayPreviewGestureUtilsModule.getTouchRotationStepDegrees(UseRefResult7.current, TouchLineAngleDegrees)
 						UseRefResult7.current = TouchLineAngleDegrees
 						CurrentFunction(UseRefResult6.current)
+						
+						return
 					end
 				end
 			end)
@@ -161,7 +164,7 @@ return function(p1)
 		end
 	end, {})
 	local UseCallbackResult3 = UseCallbackFunction(function(Current)
-		-- upvalues: IsPreferredInputMatch1 (copy), UseCallbackResult2 (copy), UseRefResult10 (copy), UseRefResult11 (copy), UseRefResult4 (copy), UseRefResult (copy), UseRefResult5 (copy), UseRefResult1 (copy), UseRefResult14 (copy), UserInputService1 (copy), UseCallbackResult1 (copy), UseCallbackResult (copy), UseRefResult12 (copy), UseRefResult13 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult15 (copy), shapeScale (upval)
+		-- upvalues: IsPreferredInputMatch1 (copy), UseCallbackResult2 (copy), UseRefResult10 (copy), UseRefResult11 (copy), UseRefResult4 (copy), UseRefResult (copy), UseRefResult5 (copy), UseRefResult1 (copy), UseRefResult14 (copy), UserInputService1 (copy), UseCallbackResult1 (copy), UseCallbackResult (copy), UseRefResult12 (copy), UseRefResult13 (copy), UseRefResult2 (copy), UseRefResult3 (copy), UseRefResult15 (copy)
 		if IsPreferredInputMatch1 then
 			UseCallbackResult2()
 			UseRefResult10.current = Current
@@ -169,7 +172,7 @@ return function(p1)
 			UseRefResult4.current = UseRefResult.current
 			UseRefResult5.current = UseRefResult1.current
 			UseRefResult14.current = UserInputService1.InputChanged:Connect(function(_)
-				-- upvalues: UseRefResult10 (upval), UseCallbackResult1 (upval), UserInputService1 (upval), UseCallbackResult (upval), UseRefResult11 (upval), UseRefResult12 (upval), UseRefResult13 (upval), UseRefResult2 (upval), UseRefResult4 (upval), UseRefResult3 (upval), UseRefResult5 (upval), shapeScale (upval)
+				-- upvalues: UseRefResult10 (upval), UseCallbackResult1 (upval), UserInputService1 (upval), UseCallbackResult (upval), UseRefResult11 (upval), UseRefResult12 (upval), UseRefResult13 (upval), UseRefResult2 (upval), UseRefResult4 (upval), UseRefResult3 (upval), UseRefResult5 (upval)
 				if UseRefResult10.current == nil then return end
 				local UseCallbackResultResult = UseCallbackResult1()
 				
@@ -188,7 +191,9 @@ return function(p1)
 					
 					if CurrentFunction then
 						local MagnitudeRatio = (MouseLocationDelta - UseCallbackResultResult).Magnitude / UseRefResult12.current
-						CurrentFunction(shapeScale(UseRefResult4.current, MagnitudeRatio))
+						CurrentFunction((math.max(0.3, UseRefResult4.current * (if MagnitudeRatio >= 1 then (MagnitudeRatio - 1) ^ 1.5 + 1 else 1 - (1 - MagnitudeRatio) ^ 1.5))))
+						
+						return
 					end
 				else
 					local CurrentFunction1: (any) -> () = UseRefResult3.current
@@ -204,6 +209,8 @@ return function(p1)
 					UseCallbackResult2()
 				end
 			end)
+			
+			return
 		end
 	end, {
 		IsPreferredInputMatch1,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AppStorageService = game:GetService("AppStorageService")
 
 return {
@@ -12,11 +9,7 @@ return {
 			return AppStorageService:GetItem(Key)
 		end)
 		
-		if Success and Result ~= nil then
-			return HttpService:JSONDecode(Result)
-		else
-			return {}
-		end
+		return if Success and Result ~= nil then HttpService:JSONDecode(Result) else {}
 	end,
 	setTableAppStorageKey = function(Key, p1)
 		-- upvalues: AppStorageService (copy)

@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local InternalInputGroupModule = require(Foundation.Components.InternalInputGroup)
 local RadioGroupContextModule = require(script.Parent.RadioGroupContext)
-local Data = {
+local config = {
 	Selectable = true,
 	testId = "--foundation-radio-group",
 	size = require(Foundation.Enums.InputSize).Medium,
@@ -16,8 +13,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), InternalInputGroupModule (copy), WithCommonPropsModule (copy), RadioGroupContextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), InternalInputGroupModule (copy), WithCommonPropsModule (copy), RadioGroupContextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.value)
 	ReactModule.useEffect(function()
 		-- upvalues: WithDefaultsModuleResult (copy), UseStateResult2 (copy)

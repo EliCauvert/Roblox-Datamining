@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local CapturesRecursiveCoreUIRemoval = game:DefineFastFlag("CapturesRecursiveCoreUIRemoval", false)
 
@@ -9,19 +6,20 @@ return function()
 	-- upvalues: ConstantsModule (copy), CapturesRecursiveCoreUIRemoval (copy), CoreGui (copy)
 	local List = {}
 	
-	local function shouldRemoveUI(Object): boolean --[[ Line: 11 | Recovered 3 calls inlined by the compiler ]]
+	local function _(Object): boolean
 		-- upvalues: ConstantsModule (upval)
 		return if Object:IsA("LayerCollector") then not Object:IsA("BillboardGui") and (if Object.Enabled then Object.Name ~= ConstantsModule.OverlayName else false) else false
 	end
 	
 	if CapturesRecursiveCoreUIRemoval then
 		local function searchInstance(Object)
-			-- upvalues: ConstantsModule (upval), List (copy), searchInstance (copy), shouldRemoveUI (copy)
+			-- upvalues: ConstantsModule (upval), List (copy), searchInstance (copy)
 			if Object:IsA("Folder") or Object:IsA("CoreGui") then
-				for _, Child in Object:GetChildren() do
-					searchInstance(Child)
+				for _, child in Object:GetChildren() do
+					searchInstance(child)
 				end
-			elseif shouldRemoveUI(Object) then
+				return
+			elseif if Object:IsA("LayerCollector") then not Object:IsA("BillboardGui") and (if Object.Enabled then Object.Name ~= ConstantsModule.OverlayName else false) else false then
 				Object.Enabled = false
 				table.insert(List, Object)
 			end
@@ -29,25 +27,25 @@ return function()
 		
 		searchInstance(CoreGui)
 	else
-		for _, Child in CoreGui:GetChildren() do
-			if Child:IsA("Folder") then
-				for _, Child1 in Child:GetChildren() do
-					if shouldRemoveUI(Child1) then
-						Child1.Enabled = false
-						table.insert(List, Child1)
+		for _, child in CoreGui:GetChildren() do
+			if child:IsA("Folder") then
+				for _, child1 in child:GetChildren() do
+					if if child1:IsA("LayerCollector") then not child1:IsA("BillboardGui") and (if child1.Enabled then child1.Name ~= ConstantsModule.OverlayName else false) else false then
+						child1.Enabled = false
+						table.insert(List, child1)
 					end
 				end
 			end
-			if shouldRemoveUI(Child) then
-				Child.Enabled = false
-				table.insert(List, Child)
+			if if child:IsA("LayerCollector") then not child:IsA("BillboardGui") and (if child.Enabled then child.Name ~= ConstantsModule.OverlayName else false) else false then
+				child.Enabled = false
+				table.insert(List, child)
 			end
 		end
 	end
 	return function()
 		-- upvalues: List (copy)
-		for _, Value in List do
-			Value.Enabled = true
+		for _, value in List do
+			value.Enabled = true
 		end
 	end
 end

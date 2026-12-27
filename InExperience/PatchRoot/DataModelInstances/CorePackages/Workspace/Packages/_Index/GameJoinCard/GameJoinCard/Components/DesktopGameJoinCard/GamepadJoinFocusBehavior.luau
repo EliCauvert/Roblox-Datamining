@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script:FindFirstAncestor("GameJoinCard").Parent
+﻿local Parent = script:FindFirstAncestor("GameJoinCard").Parent
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -59,19 +56,17 @@ return function(p1)
 		UseButtonHoldResult.holdState,
 		UseButtonHoldResult.cancelHold
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FocusNavigationEventNameEnum (upval)
-		return {
-			[Enum.KeyCode.ButtonA] = FocusNavigationEventNameEnum.HoldToJoinFriend
-		}
-	end, {})
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), UseButtonHoldResult (copy)
 		return {
 			[FocusNavigationEventNameEnum.HoldToJoinFriend] = { handler = UseButtonHoldResult.eventHandler }
 		}
-	end, { UseButtonHoldResult.eventHandler })
-	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(UseMemoResult1, (ReactFocusNavigationModule.useEventMap(UseMemoResult)))
+	end, { UseButtonHoldResult.eventHandler }), (ReactFocusNavigationModule.useEventMap((ReactModule.useMemo(function()
+		-- upvalues: FocusNavigationEventNameEnum (upval)
+		return {
+			[Enum.KeyCode.ButtonA] = FocusNavigationEventNameEnum.HoldToJoinFriend
+		}
+	end, {})))))
 	ReactModule.useEffect(function()
 		-- upvalues: UseEventHandlerMapResult (copy), p1 (copy), UseFocusedGuiObjectResult (copy)
 		if not UseEventHandlerMapResult then return end
@@ -80,10 +75,9 @@ return function(p1)
 		local v1 = nil
 		
 		if UseFocusedGuiObjectResult then
-			local IsUseFocusedGuiObjectResultMatch = Current and (UseFocusedGuiObjectResult == Current or UseFocusedGuiObjectResult:IsDescendantOf(Current))
-			local IsUseFocusedGuiObjectResultMatch1 = Current1 and (UseFocusedGuiObjectResult == Current1 or UseFocusedGuiObjectResult:IsDescendantOf(Current1))
+			local IsUseFocusedGuiObjectResultMatch = Current1 and (UseFocusedGuiObjectResult == Current1 or UseFocusedGuiObjectResult:IsDescendantOf(Current1))
 			
-			if IsUseFocusedGuiObjectResultMatch or IsUseFocusedGuiObjectResultMatch1 then
+			if Current and (UseFocusedGuiObjectResult == Current or UseFocusedGuiObjectResult:IsDescendantOf(Current)) or IsUseFocusedGuiObjectResultMatch then
 				v1 = UseFocusedGuiObjectResult
 			end
 		end

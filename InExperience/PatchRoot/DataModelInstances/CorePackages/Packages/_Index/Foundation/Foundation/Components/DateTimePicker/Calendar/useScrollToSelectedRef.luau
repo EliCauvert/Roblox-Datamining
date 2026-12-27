@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Dropdown)
 
@@ -32,15 +29,15 @@ return function(p1, Id)
 				return false
 			end
 			local YRatio = Y / CountP0
-			local A = 0
+			local v1 = 0
 			
-			for i, Value in p1 do
-				if Value.id == Id then
-					A = i - 1
+			for i, value in p1 do
+				if value.id == Id then
+					v1 = i - 1
 					break
 				end
 			end
-			ScrollFrame.CanvasPosition = Vector2.new(0, (math.clamp(A * YRatio - Y1 / 2 + YRatio / 2, 0, Y - Y1)))
+			ScrollFrame.CanvasPosition = Vector2.new(0, (math.clamp(v1 * YRatio - Y1 / 2 + YRatio / 2, 0, Y - Y1)))
 			
 			return true
 		end

@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local AvatarExperienceModel = script:FindFirstAncestor("AvatarExperienceModel")
-local Parent = AvatarExperienceModel.Parent
+﻿local AvatarExperienceModel = script:FindFirstAncestor("AvatarExperienceModel")
 local _ = require(AvatarExperienceModel.Types.CommonTypes)
 local InventoryOutfitTypeModule = require(AvatarExperienceModel.Enums.InventoryOutfitType)
-local FFlagAXInventoryDurablesSupport = require(Parent.AvatarExperienceFlags).FFlagAXInventoryDurablesSupport
+local FFlagAXInventoryDurablesSupport = require(AvatarExperienceModel.Parent.AvatarExperienceFlags).FFlagAXInventoryDurablesSupport
 local BundleTypeIdStrings = {}
 local BundleTypeIdStringToName = {}
 local EnumItems = Enum.BundleType:GetEnumItems()
 
-for _, EnumItem in EnumItems do
-	BundleTypeIdStrings[EnumItem.Name] = tostring(EnumItem.Value)
-	BundleTypeIdStringToName[tostring(EnumItem.Value)] = EnumItem.Name
+for _, enumItem in EnumItems do
+	BundleTypeIdStrings[enumItem.Name] = tostring(enumItem.Value)
+	BundleTypeIdStringToName[tostring(enumItem.Value)] = enumItem.Name
 end
 if FFlagAXInventoryDurablesSupport then
 	local Text = tostring(#EnumItems + 1)
@@ -92,7 +88,7 @@ local CameraZoomRadius = {
 		PhotoboothMoments = game:DefineFastInt("AXPhotoboothMomentsZoomRadius", 17)
 	}
 }
-local Map = {
+local InventoryTypeIdToInventoryOutfitType = {
 	["1"] = InventoryOutfitTypeModule.Body,
 	["2"] = InventoryOutfitTypeModule.DynamicHead,
 	["3"] = InventoryOutfitTypeModule.Avatar,
@@ -103,8 +99,8 @@ local Map = {
 }
 local InventoryOutfitTypeToInventoryTypeId = {}
 
-for i, Value in Map do
-	InventoryOutfitTypeToInventoryTypeId[Value] = tonumber(i)
+for i, value in InventoryTypeIdToInventoryOutfitType do
+	InventoryOutfitTypeToInventoryTypeId[value] = tonumber(i)
 end
 return {
 	AnimationCategoryCameraZoomRadius = 5,
@@ -112,5 +108,5 @@ return {
 	BundleTypeIdStringToName = BundleTypeIdStringToName,
 	CameraZoomRadius = CameraZoomRadius,
 	InventoryOutfitTypeToInventoryTypeId = InventoryOutfitTypeToInventoryTypeId,
-	InventoryTypeIdToInventoryOutfitType = Map
+	InventoryTypeIdToInventoryOutfitType = InventoryTypeIdToInventoryOutfitType
 }

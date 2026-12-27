@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -75,11 +72,7 @@ return function(p1, Callback, p2)
 		-- upvalues: SignalsModule (upval), UseMemoResult (copy), FFlagMomentsEndDwellWhenAppHiddenModule (upval), GetIsAway (copy), CommentsSheetStoreModule (copy), UseRefResult (copy), UseRefResult1 (copy), IsPlaybackActive (copy)
 		return SignalsModule.createEffect(function(p3)
 			-- upvalues: UseMemoResult (upval), FFlagMomentsEndDwellWhenAppHiddenModule (upval), GetIsAway (upval), CommentsSheetStoreModule (upval), UseRefResult (upval), UseRefResult1 (upval), IsPlaybackActive (upval)
-			local GetResult = UseMemoResult.get(p3)
-			
-			if FFlagMomentsEndDwellWhenAppHiddenModule and GetIsAway(p3) then
-				GetResult = false
-			end
+			local GetResult = (not FFlagMomentsEndDwellWhenAppHiddenModule or not GetIsAway(p3)) and UseMemoResult.get(p3)
 			local IsOpen = CommentsSheetStoreModule.getIsOpen(p3)
 			local OpenSessionId = CommentsSheetStoreModule.getOpenSessionId(p3)
 			local FeedItemId = CommentsSheetStoreModule.getFeedItemId(false) or ""

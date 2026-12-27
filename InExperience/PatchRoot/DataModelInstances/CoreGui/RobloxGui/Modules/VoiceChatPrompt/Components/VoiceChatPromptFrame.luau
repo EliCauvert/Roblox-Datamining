@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 41.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local UserInputService = game:GetService("UserInputService")
@@ -30,11 +27,10 @@ local DevicePermissionsModalModule = require(script.Parent.DevicePermissionsModa
 local AssetsModule = require(script.Parent.Parent.Parent.InGameMenu.Resources.Assets)
 local VoiceChatCoreModule = require(CorePackages.Workspace.Packages.VoiceChatCore)
 local GetFFlagMicConsumerRegistry = VoiceChatCoreModule.Flags and VoiceChatCoreModule.Flags.GetFFlagMicConsumerRegistry
-local Flags = require(CorePackages.Workspace.Packages.VoiceChat).Flags
 local CoreGui = game:GetService("CoreGui")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local GetFFlagEnableVoicePromptReasonTextModule = require(RobloxGui.Modules.Flags.GetFFlagEnableVoicePromptReasonText)
-local GetFFlagSupportGamepadNavInVoiceModalsFunction = Flags.GetFFlagSupportGamepadNavInVoiceModals
+local GetFFlagSupportGamepadNavInVoiceModalsFunction = require(CorePackages.Workspace.Packages.VoiceChat).Flags.GetFFlagSupportGamepadNavInVoiceModals
 local GetFIntVoiceToxicityToastDurationSecondsModule = require(RobloxGui.Modules.Flags.GetFIntVoiceToxicityToastDurationSeconds)
 local VoiceChatOnlyReportVoiceBans = game:DefineFastFlag("VoiceChatOnlyReportVoiceBans", false)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
@@ -55,7 +51,7 @@ NewResult = require(CorePackages.Workspace.Packages.InExperienceLocales).Localiz
 local _Color3 = Color3.fromRGB(255, 255, 255)
 local _Color3_1 = Color3.fromRGB(220, 220, 220)
 
-local function formatMicPromptText(p1, p2)
+local function _(p1, p2)
 	-- upvalues: GetFFlagMicConsumerRegistry (copy), NewResult (ref)
 	if GetFFlagMicConsumerRegistry() then
 		local Success, Result = pcall(function()
@@ -69,40 +65,8 @@ local function formatMicPromptText(p1, p2)
 	end
 end
 
-local function getMicPermissionDeniedSubtitle()
-	-- upvalues: GetFFlagMicConsumerRegistry (copy), NewResult (ref)
-	if GetFFlagMicConsumerRegistry() then
-		local Str = "Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied"
-		local Success, Result = pcall(function()
-			-- upvalues: NewResult (upval), Str (copy)
-			return NewResult:Format(Str)
-		end)
-		
-		return if Success then Result else "To use your microphone, tap here to update your device settings."
-	else
-		return nil
-	end
-end
-
-local function getMicFirstUnmutePrivacySubtitle()
-	-- upvalues: FFlagMicPrivacyToastInformativeModule (copy), GetFFlagMicConsumerRegistry (copy), NewResult (ref)
-	local FeatureSettingsHubPromptSubtitleMicActivePrivacyInfo: string = if FFlagMicPrivacyToastInformativeModule then "Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo" else "Feature.SettingsHub.Prompt.Subtitle.MicFirstUnmutePrivacy"
-	local WeProcessAndThenDeleteYourAudioPerOurPrivacyPolicy: string = if FFlagMicPrivacyToastInformativeModule then "We process and then delete your audio per our privacy policy." else "We process and then delete your audio. Tap to view our privacy policy."
-	
-	if GetFFlagMicConsumerRegistry() then
-		local Success, Result = pcall(function()
-			-- upvalues: NewResult (upval), FeatureSettingsHubPromptSubtitleMicActivePrivacyInfo (copy)
-			return NewResult:Format(FeatureSettingsHubPromptSubtitleMicActivePrivacyInfo)
-		end)
-		
-		return if Success then Result else WeProcessAndThenDeleteYourAudioPerOurPrivacyPolicy
-	else
-		return nil
-	end
-end
-
 local _ = RoactModule.PureComponent:extend("VoiceChatPromptFrame")
-local Map = {
+local config = {
 	[PromptTypeModule.None] = "",
 	[PromptTypeModule.NotAudible] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.NotAudible"),
 	[PromptTypeModule.NotAudibleVoiceChatVolume] = if FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToastModule then NewResult:Format("Feature.SettingsHub.Prompt.NotAudible") else nil,
@@ -139,10 +103,10 @@ local Map = {
 	[PromptTypeModule.MicPermissionDenied] = function()
 		-- upvalues: GetFFlagMicConsumerRegistry (copy), NewResult (ref)
 		if GetFFlagMicConsumerRegistry() then
-			local Str = "Feature.SettingsHub.Prompt.MicPermissionDenied"
+			local v1 = "Feature.SettingsHub.Prompt.MicPermissionDenied"
 			local Success, Result = pcall(function()
-				-- upvalues: NewResult (upval), Str (copy)
-				return NewResult:Format(Str)
+				-- upvalues: NewResult (upval), v1 (copy)
+				return NewResult:Format(v1)
 			end)
 			
 			return if Success then Result else "Can't access microphone"
@@ -153,10 +117,10 @@ local Map = {
 	[PromptTypeModule.MicFirstUnmutePrivacy] = function()
 		-- upvalues: GetFFlagMicConsumerRegistry (copy), NewResult (ref)
 		if GetFFlagMicConsumerRegistry() then
-			local Str = "Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy"
+			local v1 = "Feature.SettingsHub.Prompt.MicFirstUnmutePrivacy"
 			local Success, Result = pcall(function()
-				-- upvalues: NewResult (upval), Str (copy)
-				return NewResult:Format(Str)
+				-- upvalues: NewResult (upval), v1 (copy)
+				return NewResult:Format(v1)
 			end)
 			
 			return if Success then Result else "Microphone is active"
@@ -165,7 +129,7 @@ local Map = {
 		end
 	end
 }
-local Map1 = {
+local config1 = {
 	[PromptTypeModule.None] = "",
 	[PromptTypeModule.NotAudible] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.NotAudible"),
 	[PromptTypeModule.NotAudibleVoiceChatVolume] = if FFlagVoiceVolumeControlsEnableNotAudibleVoiceChatVolumeToastModule then NewResult:Format("Feature.SettingsHub.Prompt.Subtitle.NotAudibleVoiceChatVolume") else nil,
@@ -200,15 +164,43 @@ local Map1 = {
 	[PromptTypeModule.VoiceChatSuspendedTemporaryBV2] = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.TemporaryVoiceBan1V2") else nil,
 	[PromptTypeModule.VoiceToxicityModalV2] = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.VoiceToxicityModalV2") else nil,
 	[PromptTypeModule.VoiceToxicityToastV2] = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.VoiceToxicityToastV2") else nil,
-	[PromptTypeModule.MicPermissionDenied] = getMicPermissionDeniedSubtitle,
-	[PromptTypeModule.MicFirstUnmutePrivacy] = getMicFirstUnmutePrivacySubtitle
+	[PromptTypeModule.MicPermissionDenied] = function()
+		-- upvalues: GetFFlagMicConsumerRegistry (copy), NewResult (ref)
+		if GetFFlagMicConsumerRegistry() then
+			local v1 = "Feature.SettingsHub.Prompt.Subtitle.MicPermissionDenied"
+			local Success, Result = pcall(function()
+				-- upvalues: NewResult (upval), v1 (copy)
+				return NewResult:Format(v1)
+			end)
+			
+			return if Success then Result else "To use your microphone, tap here to update your device settings."
+		else
+			return nil
+		end
+	end,
+	[PromptTypeModule.MicFirstUnmutePrivacy] = function()
+		-- upvalues: FFlagMicPrivacyToastInformativeModule (copy), GetFFlagMicConsumerRegistry (copy), NewResult (ref)
+		local FeatureSettingsHubPromptSubtitleMicActivePrivacyInfo: string = if FFlagMicPrivacyToastInformativeModule then "Feature.SettingsHub.Prompt.Subtitle.MicActivePrivacyInfo" else "Feature.SettingsHub.Prompt.Subtitle.MicFirstUnmutePrivacy"
+		local WeProcessAndThenDeleteYourAudioPerOurPrivacyPolicy: string = if FFlagMicPrivacyToastInformativeModule then "We process and then delete your audio per our privacy policy." else "We process and then delete your audio. Tap to view our privacy policy."
+		
+		if GetFFlagMicConsumerRegistry() then
+			local Success, Result = pcall(function()
+				-- upvalues: NewResult (upval), FeatureSettingsHubPromptSubtitleMicActivePrivacyInfo (copy)
+				return NewResult:Format(FeatureSettingsHubPromptSubtitleMicActivePrivacyInfo)
+			end)
+			
+			return if Success then Result else WeProcessAndThenDeleteYourAudioPerOurPrivacyPolicy
+		else
+			return nil
+		end
+	end
 }
 
 if game:GetService("RunService"):IsStudio() then
-	Map[PromptTypeModule.Place] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Place")
-	Map[PromptTypeModule.User] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.User")
-	Map1[PromptTypeModule.Place] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.Place")
-	Map1[PromptTypeModule.User] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.User")
+	config[PromptTypeModule.Place] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Place")
+	config[PromptTypeModule.User] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.User")
+	config1[PromptTypeModule.Place] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.Place")
+	config1[PromptTypeModule.User] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.User")
 end
 local _ = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.Respect")
 local FeatureSettingsHubPromptSubtitleFutureViolations = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.FutureViolations")
@@ -221,91 +213,87 @@ local FeatureSettingsHubActionOk = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnabl
 local FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2V2 = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.TemporaryVoiceBan2V2") else nil
 local FeatureSettingsHubPromptIncorrectNudgeV2 = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.IncorrectNudgeV2") else nil
 
-local function formatBannedUntilDate(p1)
+local _ = function(p1)
 	-- upvalues: LocalizationService (copy)
 	return DateTime.fromUnixTimestamp(p1):FormatLocalTime("l LT", LocalizationService.RobloxLocaleId)
 end
 
-local function PromptTypeIsBan(PromptType): boolean --[[ Line: 308 | Recovered 4 calls inlined by the compiler ]]
+local _ = function(VoiceChatSuspendedPermanent): boolean
 	-- upvalues: PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy)
-	return PromptType == PromptTypeModule.VoiceChatSuspendedPermanent or (PromptType == PromptTypeModule.VoiceChatSuspendedTemporary or (PromptType == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (PromptType == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType == PromptTypeModule.VoiceChatSuspendedTemporaryBV2)))
+	return VoiceChatSuspendedPermanent == PromptTypeModule.VoiceChatSuspendedPermanent or (VoiceChatSuspendedPermanent == PromptTypeModule.VoiceChatSuspendedTemporary or (VoiceChatSuspendedPermanent == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (VoiceChatSuspendedPermanent == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedPermanent == PromptTypeModule.VoiceChatSuspendedTemporaryBV2)))
 end
 
-local function IsModalNudge(PromptType): boolean --[[ Line: 319 | Recovered 5 calls inlined by the compiler ]]
+local _ = function(VoiceToxicityModal): boolean
 	-- upvalues: PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy)
-	return PromptType == PromptTypeModule.VoiceToxicityModal or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType == PromptTypeModule.VoiceToxicityModalV2
+	return VoiceToxicityModal == PromptTypeModule.VoiceToxicityModal or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceToxicityModal == PromptTypeModule.VoiceToxicityModalV2
 end
 
-local function IsVoiceConsentModal(VoiceConsentModalV): boolean --[[ Line: 324 | Recovered 4 calls inlined by the compiler ]]
+local _ = function(VoiceConsentModalV): boolean
 	-- upvalues: PromptTypeModule (copy)
 	return VoiceConsentModalV == PromptTypeModule.VoiceConsentModalV1 or (VoiceConsentModalV == PromptTypeModule.VoiceConsentModalV2 or VoiceConsentModalV == PromptTypeModule.VoiceConsentModalV3)
 end
 
-local function IsDevicePermissionsModal(PromptType): boolean --[[ Line: 330 | Recovered 4 calls inlined by the compiler ]]
+local _ = function(DevicePermissionsModal): boolean
 	-- upvalues: PromptTypeModule (copy)
-	return PromptType == PromptTypeModule.DevicePermissionsModal
+	return DevicePermissionsModal == PromptTypeModule.DevicePermissionsModal
 end
 
-local function PromptTypeIsModal(VoiceConsentModalV): boolean
-	-- upvalues: PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), PromptTypeIsBan (copy), IsModalNudge (copy), IsVoiceConsentModal (copy), IsDevicePermissionsModal (copy)
-	return PromptTypeIsBan(VoiceConsentModalV) or (IsModalNudge(VoiceConsentModalV) or (IsVoiceConsentModal(VoiceConsentModalV) or IsDevicePermissionsModal(VoiceConsentModalV)))
-end
-
-local function PromptTypeIsVoiceConsent(JoinedVoiceToast): boolean --[[ Line: 341 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: PromptTypeModule (copy)
-	return JoinedVoiceToast == PromptTypeModule.VoiceConsentDeclinedToast or JoinedVoiceToast == PromptTypeModule.VoiceConsentAcceptedToast
-end
-
-local function PromptTypeIsVoiceDataConsent(JoinedVoiceToast): boolean --[[ Line: 345 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: PromptTypeModule (copy)
-	return JoinedVoiceToast == PromptTypeModule.VoiceDataConsentOptOutToast
-end
-
-local function PromptTypeIsConnectDisconnectToast(JoinedVoiceToast): boolean --[[ Line: 349 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: PromptTypeModule (copy)
-	return JoinedVoiceToast == PromptTypeModule.JoinVoice or (JoinedVoiceToast == PromptTypeModule.LeaveVoice or JoinedVoiceToast == PromptTypeModule.UnifiedJoinVoiceToast)
-end
-
-local function ShouldShowBannedUntil(JoinedVoiceToast): boolean --[[ Line: 355 | Recovered 1 call inlined by the compiler ]]
+local _ = function(VoiceConsentModalV): boolean
 	-- upvalues: PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy)
-	return JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporary or (JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporaryToast or (JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporaryBV2)))
+	return VoiceConsentModalV == PromptTypeModule.VoiceChatSuspendedPermanent or (VoiceConsentModalV == PromptTypeModule.VoiceChatSuspendedTemporary or (VoiceConsentModalV == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (VoiceConsentModalV == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceConsentModalV == PromptTypeModule.VoiceChatSuspendedTemporaryBV2))) or (VoiceConsentModalV == PromptTypeModule.VoiceToxicityModal or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceConsentModalV == PromptTypeModule.VoiceToxicityModalV2 or (VoiceConsentModalV == PromptTypeModule.VoiceConsentModalV1 or (VoiceConsentModalV == PromptTypeModule.VoiceConsentModalV2 or VoiceConsentModalV == PromptTypeModule.VoiceConsentModalV3) or VoiceConsentModalV == PromptTypeModule.DevicePermissionsModal))
 end
 
-local function ShouldShowSecondaryButton(PromptType): boolean --[[ Line: 366 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), IsModalNudge (copy)
-	return PromptType == PromptTypeModule.VoiceChatSuspendedTemporaryB or (GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType == PromptTypeModule.VoiceChatSuspendedTemporaryBV2 or IsModalNudge(PromptType))
+local _ = function(VoiceConsentAcceptedToast): boolean
+	-- upvalues: PromptTypeModule (copy)
+	return VoiceConsentAcceptedToast == PromptTypeModule.VoiceConsentDeclinedToast or VoiceConsentAcceptedToast == PromptTypeModule.VoiceConsentAcceptedToast
 end
 
-local Meta = if FFlagAgeCheckJoinIntentUnmutes then setmetatable({}, { __mode = "k" }) else nil
+local _ = function(VoiceDataConsentOptOutToast): boolean
+	-- upvalues: PromptTypeModule (copy)
+	return VoiceDataConsentOptOutToast == PromptTypeModule.VoiceDataConsentOptOutToast
+end
 
-local function getToastDurationSeconds(JoinedVoiceToast)
+local _ = function(JoinVoice): boolean
+	-- upvalues: PromptTypeModule (copy)
+	return JoinVoice == PromptTypeModule.JoinVoice or (JoinVoice == PromptTypeModule.LeaveVoice or JoinVoice == PromptTypeModule.UnifiedJoinVoiceToast)
+end
+
+local _ = function(VoiceChatSuspendedTemporary): boolean
+	-- upvalues: PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy)
+	return VoiceChatSuspendedTemporary == PromptTypeModule.VoiceChatSuspendedTemporary or (VoiceChatSuspendedTemporary == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (VoiceChatSuspendedTemporary == PromptTypeModule.VoiceChatSuspendedTemporaryToast or (VoiceChatSuspendedTemporary == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedTemporary == PromptTypeModule.VoiceChatSuspendedTemporaryBV2)))
+end
+
+local _ = function(VoiceChatSuspendedTemporaryB): boolean
+	-- upvalues: PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy)
+	return VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryB or (GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryBV2 or (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceToxicityModal or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceToxicityModalV2))
+end
+
+local self = if FFlagAgeCheckJoinIntentUnmutes then setmetatable({}, { __mode = "k" }) else nil
+
+local _ = function(JoinedVoiceToast)
 	-- upvalues: PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), GetFIntVoiceToxicityToastDurationSecondsModule (copy), GetFIntVoiceJoinM3ToastDurationSecondsModule (copy)
-	if JoinedVoiceToast == PromptTypeModule.VoiceToxicityToast or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and JoinedVoiceToast == PromptTypeModule.VoiceToxicityToastV2 then
-		return GetFIntVoiceToxicityToastDurationSecondsModule()
-	elseif JoinedVoiceToast == PromptTypeModule.JoinedVoiceToast then
-		return GetFIntVoiceJoinM3ToastDurationSecondsModule()
-	else
-		return 3
-	end
+	local IsJoinedVoiceToastMatch: boolean = JoinedVoiceToast == PromptTypeModule.VoiceToxicityToast or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and JoinedVoiceToast == PromptTypeModule.VoiceToxicityToastV2
+	
+	return if IsJoinedVoiceToastMatch then GetFIntVoiceToxicityToastDurationSecondsModule() elseif JoinedVoiceToast == PromptTypeModule.JoinedVoiceToast then GetFIntVoiceJoinM3ToastDurationSecondsModule() else 3
 end
 
-local function promptSignalCallback(p1, JoinedVoiceToast)
-	-- upvalues: FFlagAgeCheckJoinIntentUnmutes (copy), PromptTypeModule (copy), Meta (copy), promptSignalCallback (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), Map (copy), Map1 (copy), FFlagVoiceChatBanDurationUseServerTimeModule (copy), LocalizationService (copy), GetFFlagMicConsumerRegistry (copy), Images (copy), CorePackages (copy), FFlagMicPrivacyToastInformativeModule (copy), GetFFlagEnableSeamlessVoiceDataConsentToastModule (copy), GetFIntVoiceToxicityToastDurationSecondsModule (copy), GetFIntVoiceJoinM3ToastDurationSecondsModule (copy), RobloxTranslatorModule (copy), FeatureSettingsHubPromptSubtitleEffectiveUntil (copy), RoactModule (copy), PromptTypeIsBan (copy), IsVoiceConsentModal (copy), IsDevicePermissionsModal (copy), PromptTypeIsConnectDisconnectToast (copy), PromptTypeIsVoiceConsent (copy), PromptTypeIsVoiceDataConsent (copy), ShouldShowBannedUntil (copy)
-	if FFlagAgeCheckJoinIntentUnmutes and JoinedVoiceToast == PromptTypeModule.MicFirstUnmutePrivacy then
-		local Delay = (Meta[p1.props.VoiceChatServiceManager or p1] or 0) - os.clock()
+local function promptSignalCallback(p1, VoiceChatSuspendedTemporaryB)
+	-- upvalues: FFlagAgeCheckJoinIntentUnmutes (copy), PromptTypeModule (copy), self (copy), promptSignalCallback (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), RbxAnalyticsService (copy), config (copy), config1 (copy), FFlagVoiceChatBanDurationUseServerTimeModule (copy), LocalizationService (copy), GetFFlagMicConsumerRegistry (copy), Images (copy), CorePackages (copy), FFlagMicPrivacyToastInformativeModule (copy), GetFFlagEnableSeamlessVoiceDataConsentToastModule (copy), GetFIntVoiceToxicityToastDurationSecondsModule (copy), GetFIntVoiceJoinM3ToastDurationSecondsModule (copy), RobloxTranslatorModule (copy), FeatureSettingsHubPromptSubtitleEffectiveUntil (copy), RoactModule (copy)
+	if FFlagAgeCheckJoinIntentUnmutes and VoiceChatSuspendedTemporaryB == PromptTypeModule.MicFirstUnmutePrivacy then
+		local Delay = (self[p1.props.VoiceChatServiceManager or p1] or 0) - os.clock()
 		
 		if Delay > 0 then
 			task.delay(Delay, function()
-				-- upvalues: p1 (copy), promptSignalCallback (upval), JoinedVoiceToast (copy)
+				-- upvalues: p1 (copy), promptSignalCallback (upval), VoiceChatSuspendedTemporaryB (copy)
 				if not p1.isUnmounting then
-					promptSignalCallback(p1, JoinedVoiceToast)
+					promptSignalCallback(p1, VoiceChatSuspendedTemporaryB)
 				end
 			end)
 			
 			return
 		end
 	end
-	if PromptTypeIsBan(JoinedVoiceToast) then
+	if VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedPermanent or (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporary or (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryBV2))) then
 		if p1.props.Analytics then
 			p1.props.Analytics:reportBanMessageEvent("Shown")
 		end
@@ -313,29 +301,28 @@ local function promptSignalCallback(p1, JoinedVoiceToast)
 			p1.props.VoiceChatServiceManager:reportBanMessage("Shown")
 		end
 	end
-	if IsVoiceConsentModal(JoinedVoiceToast) and p1.props.Analytics then
-		local PlaySessionId = if RbxAnalyticsServiceExposePlaySessionIdEngineFeature then RbxAnalyticsService:GetPlaySessionId() else ""
-		p1.props.Analytics:reportInExpConsent("shown", p1.props.VoiceChatServiceManager.inExpUpsellEntrypoint, game.GameId, game.PlaceId, PlaySessionId)
+	if (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceConsentModalV1 or (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceConsentModalV2 or VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceConsentModalV3)) and p1.props.Analytics then
+		p1.props.Analytics:reportInExpConsent("shown", p1.props.VoiceChatServiceManager.inExpUpsellEntrypoint, game.GameId, game.PlaceId, if RbxAnalyticsServiceExposePlaySessionIdEngineFeature then RbxAnalyticsService:GetPlaySessionId() else "")
 	end
-	if IsDevicePermissionsModal(JoinedVoiceToast) and p1.props.Analytics and p1.props.VoiceChatServiceManager then
+	if VoiceChatSuspendedTemporaryB == PromptTypeModule.DevicePermissionsModal and p1.props.Analytics and p1.props.VoiceChatServiceManager then
 		p1.props.Analytics:reportDevicePermissionsModalEvent("Shown", p1.props.VoiceChatServiceManager:GetSessionId(), p1.props.VoiceChatServiceManager:GetInExpUpsellAnalyticsData())
 	end
-	if JoinedVoiceToast and JoinedVoiceToast ~= PromptTypeModule.None then
-		local Entry = Map[JoinedVoiceToast]
-		local Entry1 = if PromptTypeIsConnectDisconnectToast(JoinedVoiceToast) and p1.props.VoiceChatServiceManager and p1.props.VoiceChatServiceManager:HasSeamlessVoiceFeature("HideJoinToastSubtitle") then nil else Map1[JoinedVoiceToast]
-		local LLt = if FFlagVoiceChatBanDurationUseServerTimeModule then p1.props.bannedUntil and DateTime.fromUnixTimestamp(p1.props.bannedUntil.absoluteSeconds):FormatLocalTime("l LT", LocalizationService.RobloxLocaleId) else p1.props.bannedUntil
+	if VoiceChatSuspendedTemporaryB and VoiceChatSuspendedTemporaryB ~= PromptTypeModule.None then
+		local Entry = config[VoiceChatSuspendedTemporaryB]
+		local Entry1 = if (VoiceChatSuspendedTemporaryB == PromptTypeModule.JoinVoice or (VoiceChatSuspendedTemporaryB == PromptTypeModule.LeaveVoice or VoiceChatSuspendedTemporaryB == PromptTypeModule.UnifiedJoinVoiceToast)) and p1.props.VoiceChatServiceManager and p1.props.VoiceChatServiceManager:HasSeamlessVoiceFeature("HideJoinToastSubtitle") then nil else config1[VoiceChatSuspendedTemporaryB]
+		local LLT = if FFlagVoiceChatBanDurationUseServerTimeModule then p1.props.bannedUntil and DateTime.fromUnixTimestamp(p1.props.bannedUntil.absoluteSeconds):FormatLocalTime("l LT", LocalizationService.RobloxLocaleId) else p1.props.bannedUntil
 		
 		if typeof(Entry) == "function" then
-			Entry = Entry(LLt)
+			Entry = Entry(LLT)
 		end
 		if typeof(Entry1) == "function" then
-			Entry1 = Entry1(LLt)
+			Entry1 = Entry1(LLT)
 		end
 		local v1: (() -> ())? = nil
 		local Flag = false
 		local IconsStatusAlert = nil
 		
-		if GetFFlagMicConsumerRegistry() and JoinedVoiceToast == PromptTypeModule.MicPermissionDenied then
+		if GetFFlagMicConsumerRegistry() and VoiceChatSuspendedTemporaryB == PromptTypeModule.MicPermissionDenied then
 			IconsStatusAlert = Images["icons/status/alert"]
 			
 			v1 = function()
@@ -350,7 +337,7 @@ local function promptSignalCallback(p1, JoinedVoiceToast)
 					Default:switchToSettingsApp(Microphone):catch(function() end)
 				end
 			end
-		elseif GetFFlagMicConsumerRegistry() and JoinedVoiceToast == PromptTypeModule.MicFirstUnmutePrivacy then
+		elseif GetFFlagMicConsumerRegistry() and VoiceChatSuspendedTemporaryB == PromptTypeModule.MicFirstUnmutePrivacy then
 			IconsStatusAlert = Images["icons/controls/microphone"]
 			
 			v1 = function()
@@ -361,17 +348,17 @@ local function promptSignalCallback(p1, JoinedVoiceToast)
 			if FFlagMicPrivacyToastInformativeModule then
 				Flag = true
 			end
-		elseif JoinedVoiceToast == PromptTypeModule.UpdateOnAutoJoinToast then
+		elseif VoiceChatSuspendedTemporaryB == PromptTypeModule.UpdateOnAutoJoinToast then
 			IconsStatusAlert = Images["icons/controls/microphone"]
-		elseif PromptTypeIsVoiceConsent(JoinedVoiceToast) or JoinedVoiceToast == PromptTypeModule.JoinedVoiceToast or JoinedVoiceToast == PromptTypeModule.UnifiedJoinVoiceToast then
+		elseif VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceConsentDeclinedToast or VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceConsentAcceptedToast or VoiceChatSuspendedTemporaryB == PromptTypeModule.JoinedVoiceToast or VoiceChatSuspendedTemporaryB == PromptTypeModule.UnifiedJoinVoiceToast then
 			IconsStatusAlert = Images["icons/controls/publicAudioJoin"]
 		else
-			local PromptTypeIsConnectDisconnectToastResult: boolean = PromptTypeIsConnectDisconnectToast(JoinedVoiceToast)
-			IconsStatusAlert = if PromptTypeIsConnectDisconnectToastResult then Images["icons/actions/info"] elseif PromptTypeIsVoiceDataConsent(JoinedVoiceToast) and GetFFlagEnableSeamlessVoiceDataConsentToastModule() then nil else Images["icons/status/alert"]
+			local IsVoiceChatSuspendedTemporaryBMatch: boolean = VoiceChatSuspendedTemporaryB == PromptTypeModule.JoinVoice or (VoiceChatSuspendedTemporaryB == PromptTypeModule.LeaveVoice or VoiceChatSuspendedTemporaryB == PromptTypeModule.UnifiedJoinVoiceToast)
+			IconsStatusAlert = if IsVoiceChatSuspendedTemporaryBMatch then Images["icons/actions/info"] elseif VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceDataConsentOptOutToast and GetFFlagEnableSeamlessVoiceDataConsentToastModule() then nil else Images["icons/status/alert"]
 		end
 		p1:setState({
 			showPrompt = true,
-			promptType = JoinedVoiceToast,
+			promptType = VoiceChatSuspendedTemporaryB,
 			toastContent = {
 				iconImage = IconsStatusAlert,
 				toastTitle = Entry,
@@ -388,22 +375,24 @@ local function promptSignalCallback(p1, JoinedVoiceToast)
 		
 		if FFlagAgeCheckJoinIntentUnmutes then
 			local VoiceChatServiceManager = p1.props.VoiceChatServiceManager or p1
-			local IsJoinedVoiceToastMatch: boolean = JoinedVoiceToast == PromptTypeModule.VoiceToxicityToast or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and JoinedVoiceToast == PromptTypeModule.VoiceToxicityToastV2
-			Meta[VoiceChatServiceManager] = os.clock() + 0.5 + (if IsJoinedVoiceToastMatch then GetFIntVoiceToxicityToastDurationSecondsModule() elseif JoinedVoiceToast == PromptTypeModule.JoinedVoiceToast then GetFIntVoiceJoinM3ToastDurationSecondsModule() else 3)
+			local IsVoiceChatSuspendedTemporaryBMatch: boolean = VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceToxicityToast or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceToxicityToastV2
+			self[VoiceChatServiceManager] = os.clock() + 0.5 + (if IsVoiceChatSuspendedTemporaryBMatch then GetFIntVoiceToxicityToastDurationSecondsModule() elseif VoiceChatSuspendedTemporaryB == PromptTypeModule.JoinedVoiceToast then GetFIntVoiceJoinM3ToastDurationSecondsModule() else 3)
 		end
-		if ShouldShowBannedUntil(JoinedVoiceToast) then
+		if VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporary or (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryToast or (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryBV2))) then
 			local FeatureSettingsHubPromptXMinuteSuspension1 = nil
 			if FFlagVoiceChatBanDurationUseServerTimeModule then
-				local IsJoinedVoiceToastMatch: boolean = GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporaryBV2
+				local IsVoiceChatSuspendedTemporaryBMatch: boolean = GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryBV2
 				local Minutes: number = p1.props.bannedUntil.minutes
-				local IsMinutesBelow: boolean = (JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporaryB or IsJoinedVoiceToastMatch) and (Minutes >= 1 and Minutes <= 60)
-				FeatureSettingsHubPromptXMinuteSuspension1 = if IsMinutesBelow and IsJoinedVoiceToastMatch then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.XMinuteSuspensionV2", { banDurationInMinutes = Minutes }) elseif IsMinutesBelow then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.XMinuteSuspension", { banDurationInMinutes = Minutes }) else FeatureSettingsHubPromptSubtitleEffectiveUntil .. " " .. DateTime.fromUnixTimestamp(p1.props.bannedUntil.absoluteSeconds):FormatLocalTime("l LT", LocalizationService.RobloxLocaleId) .. "."
+				local IsMinutesBelow: boolean = (VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryB or IsVoiceChatSuspendedTemporaryBMatch) and (Minutes >= 1 and Minutes <= 60)
+				FeatureSettingsHubPromptXMinuteSuspension1 = if IsMinutesBelow and IsVoiceChatSuspendedTemporaryBMatch then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.XMinuteSuspensionV2", { banDurationInMinutes = Minutes }) elseif IsMinutesBelow then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.XMinuteSuspension", { banDurationInMinutes = Minutes }) else FeatureSettingsHubPromptSubtitleEffectiveUntil .. " " .. DateTime.fromUnixTimestamp(p1.props.bannedUntil.absoluteSeconds):FormatLocalTime("l LT", LocalizationService.RobloxLocaleId) .. "."
 			else
 				local FeatureSettingsHubPromptXMinuteSuspension = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.XMinuteSuspension", { banDurationInMinutes = p1.props.bannedUntil })
 				local FeatureSettingsHubPromptXMinuteSuspensionV2 = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() then RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.XMinuteSuspensionV2", { banDurationInMinutes = p1.props.bannedUntil }) else nil
-				FeatureSettingsHubPromptXMinuteSuspension1 = if JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporaryB then FeatureSettingsHubPromptXMinuteSuspension elseif GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and JoinedVoiceToast == PromptTypeModule.VoiceChatSuspendedTemporaryBV2 then FeatureSettingsHubPromptXMinuteSuspensionV2 else " " .. p1.props.bannedUntil .. "."
+				FeatureSettingsHubPromptXMinuteSuspension1 = if VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryB then FeatureSettingsHubPromptXMinuteSuspension elseif GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceChatSuspendedTemporaryB == PromptTypeModule.VoiceChatSuspendedTemporaryBV2 then FeatureSettingsHubPromptXMinuteSuspensionV2 else " " .. p1.props.bannedUntil .. "."
 			end
 			p1:setState({ banEnd = FeatureSettingsHubPromptXMinuteSuspension1 })
+			
+			return
 		end
 	else
 		p1:setState({
@@ -438,7 +427,7 @@ VoiceChatPromptFrame.validateProps = TModule.strictInterface({
 })
 
 function VoiceChatPromptFrame.init(p1)
-	-- upvalues: PromptTypeModule (copy), GetFFlagSupportGamepadNavInVoiceModalsFunction (copy), RoactModule (copy), RobloxTranslatorModule (copy), Map (copy), Map1 (copy), promptSignalCallback (copy), ContextActionService (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), VoiceNudgeUseNewDACopyModule (copy), VoiceChatOnlyReportVoiceBans (copy), PromptTypeIsBan (copy)
+	-- upvalues: PromptTypeModule (copy), GetFFlagSupportGamepadNavInVoiceModalsFunction (copy), RoactModule (copy), RobloxTranslatorModule (copy), config (copy), config1 (copy), promptSignalCallback (copy), ContextActionService (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), VoiceNudgeUseNewDACopyModule (copy), VoiceChatOnlyReportVoiceBans (copy)
 	p1.promptStyle = {
 		Theme = p1.props.appStyle.Theme,
 		Font = p1.props.appStyle.Font
@@ -454,9 +443,9 @@ function VoiceChatPromptFrame.init(p1)
 	
 	if p1.props.showNewContent then
 		local FeatureSettingsHubPromptMicUseSuspended = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.MicUseSuspended")
-		Map[PromptTypeModule.VoiceChatSuspendedTemporary] = FeatureSettingsHubPromptMicUseSuspended
-		Map[PromptTypeModule.VoiceChatSuspendedPermanent] = FeatureSettingsHubPromptMicUseSuspended
-		Map1[PromptTypeModule.VoiceChatSuspendedTemporary] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.TemporarySuspension2")
+		config[PromptTypeModule.VoiceChatSuspendedTemporary] = FeatureSettingsHubPromptMicUseSuspended
+		config[PromptTypeModule.VoiceChatSuspendedPermanent] = FeatureSettingsHubPromptMicUseSuspended
+		config1[PromptTypeModule.VoiceChatSuspendedTemporary] = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Prompt.Subtitle.TemporarySuspension2")
 	end
 	function p1.onScreenSizeChanged(Frame: Frame)
 		-- upvalues: p1 (copy)
@@ -465,13 +454,13 @@ function VoiceChatPromptFrame.init(p1)
 		end
 	end
 	
-	function p1.promptSignalCallback(JoinedVoiceToast)
+	function p1.promptSignalCallback(VoiceChatSuspendedTemporaryB)
 		-- upvalues: promptSignalCallback (upval), p1 (copy)
-		promptSignalCallback(p1, JoinedVoiceToast)
+		promptSignalCallback(p1, VoiceChatSuspendedTemporaryB)
 	end
 	
 	function p1.closeVoiceBanPrompt()
-		-- upvalues: p1 (copy), ContextActionService (upval), PromptTypeModule (upval), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (upval), VoiceNudgeUseNewDACopyModule (upval), VoiceChatOnlyReportVoiceBans (upval), PromptTypeIsBan (upval)
+		-- upvalues: p1 (copy), ContextActionService (upval), PromptTypeModule (upval), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (upval), VoiceNudgeUseNewDACopyModule (upval), VoiceChatOnlyReportVoiceBans (upval)
 		p1:setState({ showPrompt = false })
 		
 		if p1.props.onContinueFunc then
@@ -484,12 +473,14 @@ function VoiceChatPromptFrame.init(p1)
 		if VoiceChatOnlyReportVoiceBans then
 			local PromptType = p1.state.promptType
 			
-			if PromptTypeIsBan(PromptType) and not IsPromptTypeMatch and not IsPromptTypeMatch1 then
+			if (PromptType == PromptTypeModule.VoiceChatSuspendedPermanent or (PromptType == PromptTypeModule.VoiceChatSuspendedTemporary or (PromptType == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (PromptType == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType == PromptTypeModule.VoiceChatSuspendedTemporaryBV2)))) and not IsPromptTypeMatch and not IsPromptTypeMatch1 then
 				if p1.props.Analytics then
 					p1.props.Analytics:reportBanMessageEvent("Acknowledged")
 				end
 				if p1.props.VoiceChatServiceManager then
 					p1.props.VoiceChatServiceManager:reportBanMessage("Acknowledged")
+					
+					return
 				end
 			end
 		elseif not IsPromptTypeMatch and not IsPromptTypeMatch1 then
@@ -529,77 +520,49 @@ function VoiceChatPromptFrame.init(p1)
 end
 
 function VoiceChatPromptFrame.render(p1)
-	-- upvalues: GetFFlagEnableVoicePromptReasonTextModule (copy), PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), VoiceNudgeUseNewDACopyModule (copy), GetFFlagShowDevicePermissionsModalFunction (copy), GetTextSizeFunction (copy), FFlagVoiceChatBanDurationUseServerTimeModule (copy), FeatureSettingsHubPromptSubtitleEffectiveUntil (copy), FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2 (copy), FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2V2 (copy), FeatureSettingsHubPromptSubtitleFutureViolations (copy), GetFFlagSupportGamepadNavInVoiceModalsFunction (copy), VoiceNudgeUseNewConfirmButton (copy), RoactModule (copy), FeatureSettingsHubActionOk (copy), FeatureSettingsHubPromptGotIt (copy), FeatureSettingsHubPromptUnderstand (copy), _Color3_1 (copy), _Color3 (copy), Button (copy), ButtonType (copy), UIBloxModule (copy), AssetsModule (copy), FeatureSettingsHubPromptIncorrectNudgeV2 (copy), FeatureSettingsHubPromptIncorrectNudge (copy), DevicePermissionsModalModule (copy), Map (copy), Map1 (copy), UserInputService (copy), VoiceChatConsentModalModule (copy), CoreGui (copy), VoiceChatTooltipModule (copy), GetFIntVoiceToxicityToastDurationSecondsModule (copy), GetFIntVoiceJoinM3ToastDurationSecondsModule (copy), GetFFlagEnableSeamlessVoiceDataConsentToastModule (copy), Toast (copy), ExternalEventConnection (copy), IsModalNudge (copy), IsVoiceConsentModal (copy), IsDevicePermissionsModal (copy), PromptTypeIsBan (copy), ShouldShowSecondaryButton (copy)
+	-- upvalues: GetFFlagEnableVoicePromptReasonTextModule (copy), PromptTypeModule (copy), GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module (copy), VoiceNudgeUseNewDACopyModule (copy), GetFFlagShowDevicePermissionsModalFunction (copy), GetTextSizeFunction (copy), FFlagVoiceChatBanDurationUseServerTimeModule (copy), FeatureSettingsHubPromptSubtitleEffectiveUntil (copy), FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2 (copy), FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2V2 (copy), FeatureSettingsHubPromptSubtitleFutureViolations (copy), GetFFlagSupportGamepadNavInVoiceModalsFunction (copy), VoiceNudgeUseNewConfirmButton (copy), RoactModule (copy), FeatureSettingsHubActionOk (copy), FeatureSettingsHubPromptGotIt (copy), FeatureSettingsHubPromptUnderstand (copy), _Color3_1 (copy), _Color3 (copy), Button (copy), ButtonType (copy), UIBloxModule (copy), AssetsModule (copy), FeatureSettingsHubPromptIncorrectNudgeV2 (copy), FeatureSettingsHubPromptIncorrectNudge (copy), DevicePermissionsModalModule (copy), config (copy), config1 (copy), UserInputService (copy), VoiceChatConsentModalModule (copy), CoreGui (copy), VoiceChatTooltipModule (copy), GetFIntVoiceToxicityToastDurationSecondsModule (copy), GetFIntVoiceJoinM3ToastDurationSecondsModule (copy), GetFFlagEnableSeamlessVoiceDataConsentToastModule (copy), Toast (copy), ExternalEventConnection (copy)
 	local ErrorText = GetFFlagEnableVoicePromptReasonTextModule() and p1.props.errorText or nil
 	local PromptType = p1.state.promptType
-	local IsModalNudge1: boolean = IsModalNudge(PromptType)
-	local IsPromptTypeMatch: boolean = p1.state.promptType == PromptTypeModule.VoiceToxicityToast or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and p1.state.promptType == PromptTypeModule.VoiceToxicityToastV2
-	local IsPromptTypeMatch1 = p1.state.promptType == PromptTypeModule.VoiceChatSuspendedTemporaryB
-	local IsPromptTypeMatch2: boolean = GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and (VoiceNudgeUseNewDACopyModule() and p1.state.promptType == PromptTypeModule.VoiceChatSuspendedTemporaryBV2)
-	local IsPromptTypeMatch3: boolean = GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and (VoiceNudgeUseNewDACopyModule() and (p1.state.promptType == PromptTypeModule.VoiceToxicityModalV2 or p1.state.promptType == PromptTypeModule.VoiceChatSuspendedTemporaryBV2))
+	local IsPromptTypeMatch: boolean = PromptType == PromptTypeModule.VoiceToxicityModal or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType == PromptTypeModule.VoiceToxicityModalV2
+	local IsPromptTypeMatch1: boolean = p1.state.promptType == PromptTypeModule.VoiceToxicityToast or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and p1.state.promptType == PromptTypeModule.VoiceToxicityToastV2
+	local IsPromptTypeMatch2 = p1.state.promptType == PromptTypeModule.VoiceChatSuspendedTemporaryB
+	local IsPromptTypeMatch3: boolean = GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and (VoiceNudgeUseNewDACopyModule() and p1.state.promptType == PromptTypeModule.VoiceChatSuspendedTemporaryBV2)
+	local IsPromptTypeMatch4: boolean = GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and (VoiceNudgeUseNewDACopyModule() and (p1.state.promptType == PromptTypeModule.VoiceToxicityModalV2 or p1.state.promptType == PromptTypeModule.VoiceChatSuspendedTemporaryBV2))
 	local PromptType1 = p1.state.promptType
-	local IsVoiceConsentModal1: boolean = IsVoiceConsentModal(PromptType1)
-	local IsDevicePermissionsModal1: boolean = GetFFlagShowDevicePermissionsModalFunction() and IsDevicePermissionsModal(p1.state.promptType)
+	local IsPromptTypeMatch5: boolean = PromptType1 == PromptTypeModule.VoiceConsentModalV1 or (PromptType1 == PromptTypeModule.VoiceConsentModalV2 or PromptType1 == PromptTypeModule.VoiceConsentModalV3)
+	local IsPromptTypeMatch6: boolean = GetFFlagShowDevicePermissionsModalFunction() and p1.state.promptType == PromptTypeModule.DevicePermissionsModal
 	local Y = Enum.AutomaticSize.Y
 	local PromptType2 = p1.state.promptType
 	
-	if PromptTypeIsBan(PromptType2) or (IsModalNudge(PromptType2) or (IsVoiceConsentModal(PromptType2) or IsDevicePermissionsModal(PromptType2))) then
+	if PromptType2 == PromptTypeModule.VoiceChatSuspendedPermanent or (PromptType2 == PromptTypeModule.VoiceChatSuspendedTemporary or (PromptType2 == PromptTypeModule.VoiceChatSuspendedTemporaryAvatarChat or (PromptType2 == PromptTypeModule.VoiceChatSuspendedTemporaryB or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType2 == PromptTypeModule.VoiceChatSuspendedTemporaryBV2))) or (PromptType2 == PromptTypeModule.VoiceToxicityModal or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType2 == PromptTypeModule.VoiceToxicityModalV2 or (PromptType2 == PromptTypeModule.VoiceConsentModalV1 or (PromptType2 == PromptTypeModule.VoiceConsentModalV2 or PromptType2 == PromptTypeModule.VoiceConsentModalV3) or PromptType2 == PromptTypeModule.DevicePermissionsModal)) then
 		local ToastTitle = p1.state.toastContent.toastTitle
-		local NewY = 20 + GetTextSizeFunction(ToastTitle, p1.promptStyle.Font.Header1.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Header1.Font, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y
-		local BanEnd = if FFlagVoiceChatBanDurationUseServerTimeModule or IsPromptTypeMatch1 or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and IsPromptTypeMatch2 then p1.state.banEnd else FeatureSettingsHubPromptSubtitleEffectiveUntil .. p1.state.banEnd
+		local NewY = 20 + GetTextSizeFunction(ToastTitle, p1.promptStyle.Font.Header1.RelativeSize * p1.promptStyle.Font.BaseSize, p1.promptStyle.Font.Header1.Font, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y
+		local BanEnd = if FFlagVoiceChatBanDurationUseServerTimeModule or IsPromptTypeMatch2 or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and IsPromptTypeMatch3 then p1.state.banEnd else FeatureSettingsHubPromptSubtitleEffectiveUntil .. p1.state.banEnd
 		local Text: string = if p1.state.banEnd == "" then p1.state.toastContent.toastSubtitle .. p1.state.banEnd else "<b>" .. BanEnd .. "</b><br />" .. p1.state.toastContent.toastSubtitle
 		local ErrorText1 = ErrorText or Text
 		local BodyFont = p1.promptStyle.Font.Body.Font
 		local ScaledRelativeSize = p1.promptStyle.Font.Body.RelativeSize * p1.promptStyle.Font.BaseSize
-		local NewY1 = 20 + GetTextSizeFunction(ErrorText1, ScaledRelativeSize, BodyFont, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y
+		local NewY1 = 20 + GetTextSizeFunction(ErrorText1, ScaledRelativeSize, BodyFont, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y
 		
-		if IsPromptTypeMatch1 or IsPromptTypeMatch2 then
+		if IsPromptTypeMatch2 or IsPromptTypeMatch3 then
 			NewY1 += 20
 		end
-		local FeatureSettingsHubPromptSubtitleTemporaryVoiceBan = if IsPromptTypeMatch1 then FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2 elseif GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and IsPromptTypeMatch2 then FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2V2 else FeatureSettingsHubPromptSubtitleFutureViolations
-		local NewY2 = 20 + GetTextSizeFunction(FeatureSettingsHubPromptSubtitleTemporaryVoiceBan, ScaledRelativeSize, BodyFont, Vector2.new(325, math.huge), { addTemporaryPadding = false }).Y
+		local FeatureSettingsHubPromptSubtitleTemporaryVoiceBan = if IsPromptTypeMatch2 then FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2 elseif GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and IsPromptTypeMatch3 then FeatureSettingsHubPromptSubtitleTemporaryVoiceBan2V2 else FeatureSettingsHubPromptSubtitleFutureViolations
+		local NewY2 = 20 + GetTextSizeFunction(FeatureSettingsHubPromptSubtitleTemporaryVoiceBan, ScaledRelativeSize, BodyFont, Vector2.new(325, 1e999), { addTemporaryPadding = false }).Y
 		local PromptType3 = p1.state.promptType
-		local ShouldShowSecondaryButton1: boolean = ShouldShowSecondaryButton(PromptType3)
+		local IsPromptTypeMatch7: boolean = PromptType3 == PromptTypeModule.VoiceChatSuspendedTemporaryB or (GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType3 == PromptTypeModule.VoiceChatSuspendedTemporaryBV2 or (PromptType3 == PromptTypeModule.VoiceToxicityModal or GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and PromptType3 == PromptTypeModule.VoiceToxicityModalV2))
 		local Stop = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then Enum.SelectionBehavior.Stop else nil
 		local Selectable = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then true else nil
-		local TextButton = if VoiceNudgeUseNewConfirmButton then RoactModule.createElement("TextButton", {
-			Size = UDim2.new(1, -5, 0, 48),
-			LayoutOrder = 1,
-			Text = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceNudgeUseNewDACopyModule() and IsPromptTypeMatch2 then FeatureSettingsHubActionOk elseif GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and IsModalNudge1 and VoiceNudgeUseNewDACopyModule() and p1.state.promptType == PromptTypeModule.VoiceToxicityModalV2 then FeatureSettingsHubActionOk elseif IsModalNudge1 then FeatureSettingsHubPromptGotIt else FeatureSettingsHubPromptUnderstand,
-			[RoactModule.Event.Activated] = p1.handlePrimayActivated,
-			[RoactModule.Event.MouseEnter] = function(p2)
-				-- upvalues: _Color3_1 (upval)
-				p2.BackgroundColor3 = _Color3_1
-			end,
-			[RoactModule.Event.MouseLeave] = function(p2)
-				-- upvalues: _Color3 (upval)
-				p2.BackgroundColor3 = _Color3
-			end,
-			Selectable = Selectable,
-			BackgroundColor3 = _Color3,
-			BackgroundTransparency = 0,
-			TextColor3 = Color3.fromRGB(0, 0, 0),
-			BorderSizePixel = 0,
-			AutoButtonColor = false,
-			Font = Enum.Font.BuilderSansBold,
-			TextSize = 20
-		}, {
-			Corner = RoactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 8) })
-		}) else RoactModule.createElement(Button, {
-			layoutOrder = 1,
-			buttonType = ButtonType.PrimarySystem,
-			size = UDim2.new(1, -5, 0, 48),
-			text = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and (VoiceNudgeUseNewDACopyModule() and IsPromptTypeMatch2) then FeatureSettingsHubActionOk elseif GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and IsModalNudge1 and VoiceNudgeUseNewDACopyModule() and p1.state.promptType == PromptTypeModule.VoiceToxicityModalV2 then FeatureSettingsHubActionOk elseif IsModalNudge1 then FeatureSettingsHubPromptGotIt else FeatureSettingsHubPromptUnderstand,
-			onActivated = p1.handlePrimayActivated,
-			Selectable = Selectable
-		})
-		local Element = RoactModule.createElement("ScreenGui", {
+		local CreateElementFunction = RoactModule.createElement
+		local v1 = "ScreenGui"
+		local config2 = {
 			DisplayOrder = 8,
 			IgnoreGuiInset = true,
 			OnTopOfCoreBlur = true,
 			Enabled = p1.state.showPrompt,
 			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		}, {
+		}
+		local config3 = {
 			Overlay = RoactModule.createElement("TextButton", {
 				AutoButtonColor = false,
 				BorderSizePixel = 0,
@@ -690,7 +653,7 @@ function VoiceChatPromptFrame.render(p1)
 					LayoutOrder = 6,
 					Size = UDim2.new(1, 0, 0, 7)
 				}),
-				SubBodyTextContainer = not IsModalNudge1 and RoactModule.createElement("Frame", {
+				SubBodyTextContainer = not IsPromptTypeMatch and RoactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					LayoutOrder = 7,
 					Size = UDim2.new(1, 0, 0, NewY2),
@@ -722,23 +685,63 @@ function VoiceChatPromptFrame.render(p1)
 						SortOrder = Enum.SortOrder.LayoutOrder,
 						VerticalAlignment = Enum.VerticalAlignment.Center
 					}),
-					ConfirmButton = TextButton,
-					SecondaryButton = ShouldShowSecondaryButton1 and RoactModule.createElement(UIBloxModule.App.Button.LinkButton, {
+					ConfirmButton = if VoiceNudgeUseNewConfirmButton then RoactModule.createElement("TextButton", {
+						Size = UDim2.new(1, -5, 0, 48),
+						LayoutOrder = 1,
+						Text = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and VoiceNudgeUseNewDACopyModule() and IsPromptTypeMatch3 then FeatureSettingsHubActionOk elseif GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and IsPromptTypeMatch and VoiceNudgeUseNewDACopyModule() and p1.state.promptType == PromptTypeModule.VoiceToxicityModalV2 then FeatureSettingsHubActionOk elseif IsPromptTypeMatch then FeatureSettingsHubPromptGotIt else FeatureSettingsHubPromptUnderstand,
+						[RoactModule.Event.Activated] = p1.handlePrimayActivated,
+						[RoactModule.Event.MouseEnter] = function(p2)
+							-- upvalues: _Color3_1 (upval)
+							p2.BackgroundColor3 = _Color3_1
+						end,
+						[RoactModule.Event.MouseLeave] = function(p2)
+							-- upvalues: _Color3 (upval)
+							p2.BackgroundColor3 = _Color3
+						end,
+						Selectable = Selectable,
+						BackgroundColor3 = _Color3,
+						BackgroundTransparency = 0,
+						TextColor3 = Color3.fromRGB(0, 0, 0),
+						BorderSizePixel = 0,
+						AutoButtonColor = false,
+						Font = Enum.Font.BuilderSansBold,
+						TextSize = 20
+					}, {
+						Corner = RoactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 8) })
+					}) else RoactModule.createElement(Button, {
+						layoutOrder = 1,
+						buttonType = ButtonType.PrimarySystem,
+						size = UDim2.new(1, -5, 0, 48),
+						text = if GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and (VoiceNudgeUseNewDACopyModule() and IsPromptTypeMatch3) then FeatureSettingsHubActionOk elseif GetFFlagVoiceChatDisruptiveVoiceNudgeEnableVariant2Module() and IsPromptTypeMatch and VoiceNudgeUseNewDACopyModule() and p1.state.promptType == PromptTypeModule.VoiceToxicityModalV2 then FeatureSettingsHubActionOk elseif IsPromptTypeMatch then FeatureSettingsHubPromptGotIt else FeatureSettingsHubPromptUnderstand,
+						onActivated = p1.handlePrimayActivated,
+						Selectable = Selectable
+					}),
+					SecondaryButton = IsPromptTypeMatch7 and RoactModule.createElement(UIBloxModule.App.Button.LinkButton, {
 						colorStyleDefault = "TextMuted",
 						colorStyleHover = "TextMuted",
 						layoutOrder = if VoiceNudgeUseNewConfirmButton then 2 else 1,
 						size = UDim2.new(1, -5, 0, 36),
-						text = if IsPromptTypeMatch3 then FeatureSettingsHubPromptIncorrectNudgeV2 else FeatureSettingsHubPromptIncorrectNudge,
+						text = if IsPromptTypeMatch4 then FeatureSettingsHubPromptIncorrectNudgeV2 else FeatureSettingsHubPromptIncorrectNudge,
 						onActivated = p1.handleSecondaryActivated
 					})
 				})
 			})
-		})
+		}
 		
-		if IsDevicePermissionsModal1 then
-			Element = RoactModule.createElement(DevicePermissionsModalModule, {
-				titleText = Map[p1.state.promptType],
-				bodyText = Map1[p1.state.promptType],
+		return (RoactModule.createElement(RoactModule.Portal, { target = CoreGui }, {
+			InGameMenuInformationalDialog = if IsPromptTypeMatch6 then if IsPromptTypeMatch5 then RoactModule.createElement(VoiceChatConsentModalModule, {
+				titleText = config[p1.state.promptType],
+				bodyText = config1[p1.state.promptType],
+				handlePrimaryActivated = p1.handlePrimayActivated,
+				handleSecondaryActivated = p1.handleSecondaryActivated,
+				Analytics = p1.props.Analytics,
+				showCheckbox = p1.props.showCheckbox,
+				promptStyle = p1.promptStyle,
+				showPrompt = p1.state.showPrompt,
+				ref = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then p1.ref else nil
+			}) else RoactModule.createElement(DevicePermissionsModalModule, {
+				titleText = config[p1.state.promptType],
+				bodyText = config1[p1.state.promptType],
 				handlePrimaryActivated = p1.handlePrimayActivated,
 				handleSecondaryActivated = p1.handleSecondaryActivated,
 				Analytics = p1.props.Analytics,
@@ -747,12 +750,9 @@ function VoiceChatPromptFrame.render(p1)
 				settingsAppAvailable = p1.props.settingsAppAvailable,
 				UserInputService = if p1.props.UserInputService == nil then UserInputService else p1.props.UserInputService,
 				ref = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then p1.ref else nil
-			})
-		end
-		if IsVoiceConsentModal1 then
-			Element = RoactModule.createElement(VoiceChatConsentModalModule, {
-				titleText = Map[p1.state.promptType],
-				bodyText = Map1[p1.state.promptType],
+			}) elseif IsPromptTypeMatch5 then RoactModule.createElement(VoiceChatConsentModalModule, {
+				titleText = config[p1.state.promptType],
+				bodyText = config1[p1.state.promptType],
 				handlePrimaryActivated = p1.handlePrimayActivated,
 				handleSecondaryActivated = p1.handleSecondaryActivated,
 				Analytics = p1.props.Analytics,
@@ -760,13 +760,12 @@ function VoiceChatPromptFrame.render(p1)
 				promptStyle = p1.promptStyle,
 				showPrompt = p1.state.showPrompt,
 				ref = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then p1.ref else nil
-			})
-		end
-		return (RoactModule.createElement(RoactModule.Portal, { target = CoreGui }, { InGameMenuInformationalDialog = Element }))
+			}) else CreateElementFunction(v1, config2, config3)
+		}))
 	elseif p1.state.promptType == PromptTypeModule.JoinVoiceSTUX then
 		return (RoactModule.createElement(VoiceChatTooltipModule, {
-			titleText = Map[p1.state.promptType],
-			subtitleText = Map1[p1.state.promptType],
+			titleText = config[p1.state.promptType],
+			subtitleText = config1[p1.state.promptType],
 			promptStyle = p1.promptStyle,
 			showPrompt = p1.state.showPrompt,
 			onClose = function()
@@ -776,7 +775,7 @@ function VoiceChatPromptFrame.render(p1)
 			onMenuOpen = p1.hideOnMenuOpen
 		}))
 	else
-		local FIntVoiceToxicityToastDurationSecondsModule = if IsPromptTypeMatch then GetFIntVoiceToxicityToastDurationSecondsModule() elseif p1.state.promptType == PromptTypeModule.JoinedVoiceToast then GetFIntVoiceJoinM3ToastDurationSecondsModule() else 3
+		local FIntVoiceToxicityToastDurationSecondsModule = if IsPromptTypeMatch1 then GetFIntVoiceToxicityToastDurationSecondsModule() elseif p1.state.promptType == PromptTypeModule.JoinedVoiceToast then GetFIntVoiceJoinM3ToastDurationSecondsModule() else 3
 		local ShowDataConsentToast = if p1.state.promptType == PromptTypeModule.VoiceDataConsentOptOutToast and GetFFlagEnableSeamlessVoiceDataConsentToastModule() then if p1.props.showDataConsentToast then p1.props.showDataConsentToast else false else p1.state.showPrompt
 		
 		return (RoactModule.createElement("Frame", {
@@ -785,7 +784,7 @@ function VoiceChatPromptFrame.render(p1)
 			[RoactModule.Change.AbsoluteSize] = p1.onScreenSizeChanged
 		}, {
 			Toast = p1.state.promptType ~= PromptTypeModule.None and RoactModule.createElement(Toast, {
-				duration = if IsPromptTypeMatch then GetFIntVoiceToxicityToastDurationSecondsModule() else FIntVoiceToxicityToastDurationSecondsModule,
+				duration = if IsPromptTypeMatch1 then GetFIntVoiceToxicityToastDurationSecondsModule() else FIntVoiceToxicityToastDurationSecondsModule,
 				toastContent = p1.state.toastContent,
 				show = ShowDataConsentToast
 			}),
@@ -808,6 +807,8 @@ function VoiceChatPromptFrame.didUpdate(p1)
 			end
 			if not p1.state.showPrompt and Value then
 				GuiService.SelectedCoreObject = nil
+				
+				return
 			end
 		elseif GuiService.SelectedCoreObject then
 			GuiService.SelectedCoreObject = nil
@@ -841,11 +842,10 @@ end)(VoiceChatPromptFrame)
 
 local function WrappedVoiceChatPromptFrame(p1)
 	-- upvalues: UseStyleFunction (copy), GetFFlagSupportGamepadNavInVoiceModalsFunction (copy), UseLastInputFunction (copy), RoactModule (copy), v1 (ref), CryoModule (copy)
-	local UseStyleResult = UseStyleFunction()
 	local UseLastInputResult = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then UseLastInputFunction() else nil
 	
 	return RoactModule.createElement(v1, CryoModule.Dictionary.join(p1, {
-		appStyle = UseStyleResult,
+		appStyle = UseStyleFunction(),
 		lastInput = if GetFFlagSupportGamepadNavInVoiceModalsFunction() then UseLastInputResult else nil
 	}))
 end

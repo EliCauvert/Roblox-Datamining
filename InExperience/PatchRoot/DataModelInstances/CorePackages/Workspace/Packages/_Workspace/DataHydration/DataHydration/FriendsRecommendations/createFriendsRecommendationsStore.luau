@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CryoModule = require(Parent.Cryo)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
@@ -13,7 +10,7 @@ local RequestsModule = require(script.Parent.Requests)
 local _ = require(script.Parent.FriendsRecommendationsStoreTypes)
 local ContextTypeModule = require(script.Parent.Enums.ContextType)
 local FFlagShowClassmatesOnPYMKModule = require(Parent.SharedFlags.FFlagShowClassmatesOnPYMK)
-local Set = {
+local config = {
 	[ContextTypeModule.None] = true,
 	[ContextTypeModule.MutualFriends] = true,
 	[ContextTypeModule.Frequents] = true,
@@ -21,9 +18,9 @@ local Set = {
 }
 
 if FFlagShowClassmatesOnPYMKModule then
-	Set[ContextTypeModule.Classmates] = true
+	config[ContextTypeModule.Classmates] = true
 end
-local function resolveTargetUserId() --[[ Line: 32 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy)
 	local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
 	
@@ -37,7 +34,7 @@ local function resolveTargetUserId() --[[ Line: 32 | Recovered 1 call inlined by
 end
 
 local function normalizeRecommendation(p1)
-	-- upvalues: Set (copy)
+	-- upvalues: config (copy)
 	local ContactId = if p1.contactId and p1.contactId ~= "" then p1.contactId else nil
 	
 	return {
@@ -51,23 +48,31 @@ local function normalizeRecommendation(p1)
 			thumbnailEntities = p1.thumbnailEntities
 		},
 		contextProps = {
-			contextType = if p1.contextType and Set[p1.contextType] then p1.contextType else nil,
+			contextType = if p1.contextType and config[p1.contextType] then p1.contextType else nil,
 			mutualFriendsCount = p1.mutualFriendsCount or (p1.mutualFriendsList and #p1.mutualFriendsList or nil)
 		}
 	}
 end
 
 return function()
-	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), RequestsModule (copy), LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy), CryoModule (copy), normalizeRecommendation (copy), resolveTargetUserId (copy)
+	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), RequestsModule (copy), LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy), CryoModule (copy), normalizeRecommendation (copy)
 	local DataCacheModule = CreateDataCacheModule()
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		cache = DataCacheModule,
 		fetchFn = function(p1, _)
-			-- upvalues: RequestsModule (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), CryoModule (upval), normalizeRecommendation (upval), resolveTargetUserId (upval)
+			-- upvalues: RequestsModule (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), CryoModule (upval), normalizeRecommendation (upval)
 			local GetFriendsRecommendationsFunction = RequestsModule.GetFriendsRecommendations
-			local ResolveTargetUserIdResult: string = resolveTargetUserId()
-			return GetFriendsRecommendationsFunction(ResolveTargetUserIdResult, p1):andThen(function(Result)
+			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+			local CurrentUserId1 = nil
+			
+			if CurrentUserId == "" then
+				local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+				CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+			else
+				CurrentUserId1 = CurrentUserId
+			end
+			return GetFriendsRecommendationsFunction(CurrentUserId1, p1):andThen(function(Result)
 				-- upvalues: CryoModule (upval), normalizeRecommendation (upval)
 				local MapResult = if Result.data then CryoModule.List.map(Result.data, normalizeRecommendation) else nil
 				
@@ -106,9 +111,9 @@ return function()
 			if DataResult == nil or DataResult.data == nil then return end
 			local Data = {}
 			
-			for _, Entry in DataResult.data do
-				if Entry.id ~= Id then
-					table.insert(Data, Entry)
+			for _, entry in DataResult.data do
+				if entry.id ~= Id then
+					table.insert(Data, entry)
 				end
 			end
 			DataCacheModule.replaceItem(p1, {

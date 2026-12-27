@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
+﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local Parent = ProfileQRCode.Parent
 local QRCodeDisplayModule = require(Parent.QRCodeDisplay)
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
-local UserLibModule = require(Parent.UserLib)
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local LightTheme = UIBloxModule.App.Style.Themes.LightTheme
@@ -16,7 +12,7 @@ local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseLocalUserInfoModule = require(ProfileQRCode.Utils.useLocalUserInfo)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local DisplayQRCode = QRCodeDisplayModule.DisplayQRCode
-local GetStandardSizeAvatarHeadShotRbxthumbFunction = UserLibModule.Utils.getStandardSizeAvatarHeadShotRbxthumb
+local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(Parent.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
 local ComponentAssetsDropshadow568 = Images["component_assets/dropshadow_56_8"]
 
@@ -25,7 +21,6 @@ return function(p1)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseLocalUserInfoModuleResult = UseLocalUserInfoModule(UseLocalUserIdResult)
 	local UseStyleResult = UseStyleFunction()
-	local StandardSizeAvatarHeadShotRbxthumb = if UseLocalUserIdResult then GetStandardSizeAvatarHeadShotRbxthumbFunction(UseLocalUserIdResult) else nil
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -80,7 +75,7 @@ return function(p1)
 						AnchorPoint = Vector2.new(0.5, 0.5),
 						BackgroundColor3 = LightTheme.BackgroundUIDefault.Color,
 						BackgroundTransparency = LightTheme.BackgroundUIDefault.Transparency,
-						Image = StandardSizeAvatarHeadShotRbxthumb,
+						Image = if UseLocalUserIdResult then GetStandardSizeAvatarHeadShotRbxthumbFunction(UseLocalUserIdResult) else nil,
 						Position = UDim2.fromScale(0.5, 0.5),
 						Size = UDim2.fromOffset(60, 60)
 					})

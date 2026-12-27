@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local TextService = game:GetService("TextService")
@@ -23,7 +20,7 @@ local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent1.Rob
 local NotificationType = RobloxAppEnums.NotificationType
 local WithStyleFunction = UIBlox.Core.Style.withStyle
 local ArgCheck = DependenciesModule.ArgCheck
-local DeprecatedImageSetLabelModule = require(script.Parent.DEPRECATED_ImageSetLabel)
+local DEPRECATEDImageSetLabelModule = require(script.Parent.DEPRECATED_ImageSetLabel)
 local WithLocalizationFunction = DependenciesModule.Localization.withLocalization
 local FFlagEnableModularizedUserAgreementsList = DependenciesModule.SharedFlags.FFlagEnableModularizedUserAgreementsList
 local GetFFlagVngTOSRevisedEnabledFunction = DependenciesModule.SharedFlags.GetFFlagVngTOSRevisedEnabled
@@ -52,34 +49,28 @@ if game:DefineFastFlag("FixLocalizationOfMissingAgreementTitles", false) then
 end
 local UserAgreementsListItem = Roact.PureComponent:extend("UserAgreementsListItem")
 
-local function createImageElement(ImageSetLabel, Scale: number, Image, Right: number, Theme, UseExternalLinkArrow, UseChevronArrow)
+local function createImageElement(ImageSetLabel, p1: number, Image, Right: number, Theme, UseExternalLinkArrow, UseChevronArrow)
 	-- upvalues: Roact (copy), Icon (copy), Enums (copy), FFlagKISAUserAgreementsRedesign (copy), FFlagEnableModularizedUserAgreementsList (copy)
-	if UseChevronArrow then
-		return Roact.createElement(Icon, {
-			name = Enums.IconName.ChevronLargeRight,
-			size = Enums.IconSize.Medium,
-			AnchorPoint = Vector2.new(1, 0.5),
-			Position = UDim2.new(1, -Right, 0.5, 0)
-		})
-	elseif FFlagKISAUserAgreementsRedesign then
-		return Roact.createElement(Icon, {
-			name = if UseExternalLinkArrow then Enums.IconName.ArrowUpRightFromSquare else Enums.IconName.ArrowLargeRight,
-			size = if UseExternalLinkArrow then Enums.IconSize.Small else Enums.IconSize.Medium,
-			AnchorPoint = Vector2.new(1, 0.5),
-			Position = UDim2.new(1, if UseExternalLinkArrow then -math.floor(Right * 0.75) else -Right, 0.5, 0)
-		})
-	else
-		return Roact.createElement(ImageSetLabel, {
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			AnchorPoint = Vector2.new(1, 0.5),
-			Size = UDim2.new(0, 14 * Scale, 0, 14 * Scale),
-			Position = UDim2.new(1, -Right, 0.5, 0),
-			Image = Image,
-			ImageColor3 = if FFlagEnableModularizedUserAgreementsList then Theme.UIEmphasis.Color else Theme.SecondaryDefault.Color,
-			ImageTransparency = if FFlagEnableModularizedUserAgreementsList then 0 else Theme.SecondaryDefault.Transparency
-		})
-	end
+	return if UseChevronArrow then Roact.createElement(Icon, {
+		name = Enums.IconName.ChevronLargeRight,
+		size = Enums.IconSize.Medium,
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, -Right, 0.5, 0)
+	}) elseif FFlagKISAUserAgreementsRedesign then Roact.createElement(Icon, {
+		name = if UseExternalLinkArrow then Enums.IconName.ArrowUpRightFromSquare else Enums.IconName.ArrowLargeRight,
+		size = if UseExternalLinkArrow then Enums.IconSize.Small else Enums.IconSize.Medium,
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, if UseExternalLinkArrow then -math.floor(Right * 0.75) else -Right, 0.5, 0)
+	}) else Roact.createElement(ImageSetLabel, {
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		AnchorPoint = Vector2.new(1, 0.5),
+		Size = UDim2.new(0, 14 * p1, 0, 14 * p1),
+		Position = UDim2.new(1, -Right, 0.5, 0),
+		Image = Image,
+		ImageColor3 = if FFlagEnableModularizedUserAgreementsList then Theme.UIEmphasis.Color else Theme.SecondaryDefault.Color,
+		ImageTransparency = if FFlagEnableModularizedUserAgreementsList then 0 else Theme.SecondaryDefault.Transparency
+	})
 end
 
 UserAgreementsListItem.validateProps = T.strictInterface({
@@ -127,9 +118,7 @@ end
 
 function UserAgreementsListItem.init(p1)
 	-- upvalues: Roact (copy), FFlagEnableModularizedUserAgreementsList (copy)
-	local Binding, Binding2 = Roact.createBinding(false)
-	p1.buttonPressed = Binding
-	p1.updateButtonPressed = Binding2
+	p1.buttonPressed, p1.updateButtonPressed = Roact.createBinding(false)
 	
 	function p1:onButtonInputBegan(Input)
 		-- upvalues: p1 (copy)
@@ -153,7 +142,7 @@ function UserAgreementsListItem.init(p1)
 end
 
 function UserAgreementsListItem.renderWithProviders(p1, p2, p3)
-	-- upvalues: FFlagEnableModularizedUserAgreementsList (copy), GetFFlagVngTOSRevisedEnabledFunction (copy), TextService (copy), ImageSetLabel (copy), Images (copy), DeprecatedImageSetLabelModule (copy), Roact (copy), TrimLongTitleForTOSEnabled (copy), AppPage (copy), NotificationType (copy), Text (copy), FFlagKISAUserAgreementsRedesign (copy), StyledTextLabel (copy), createImageElement (copy)
+	-- upvalues: FFlagEnableModularizedUserAgreementsList (copy), GetFFlagVngTOSRevisedEnabledFunction (copy), TextService (copy), ImageSetLabel (copy), Images (copy), DEPRECATEDImageSetLabelModule (copy), Roact (copy), TrimLongTitleForTOSEnabled (copy), AppPage (copy), NotificationType (copy), Text (copy), FFlagKISAUserAgreementsRedesign (copy), StyledTextLabel (copy), createImageElement (copy)
 	local LayoutOrder = p1.props.LayoutOrder
 	local Size = p1.props.Size
 	local MinHeight = p1.props.minHeight or 55
@@ -175,18 +164,18 @@ function UserAgreementsListItem.renderWithProviders(p1, p2, p3)
 	local DisplayUrl = p1.props.agreement.displayUrl
 	local AgreementTitle = p2.agreementTitle
 	local ShortTitle = p2.shortTitle
-	local Largest = if GetFFlagVngTOSRevisedEnabledFunction() and p1.state.titleTextWidth and p1.state.titleTextWidth > 100 then math.max(MinHeight, TextService:GetTextSize(AgreementTitle, FontSize350, _Font.Body.Font, Vector2.new(p1.state.titleTextWidth, math.huge)).Y + 20 + Margin.top + Margin.bottom) else MinHeight
-	local A = nil
+	local Largest = if GetFFlagVngTOSRevisedEnabledFunction() and p1.state.titleTextWidth and p1.state.titleTextWidth > 100 then math.max(MinHeight, TextService:GetTextSize(AgreementTitle, FontSize350, _Font.Body.Font, Vector2.new(p1.state.titleTextWidth, 1e999)).Y + 20 + Margin.top + Margin.bottom) else MinHeight
+	local v1 = nil
 	local ImageSetLabel1 = nil
 	local IconsNavigationPushRight = nil
 	
 	if FFlagEnableModularizedUserAgreementsList then
 		ImageSetLabel1 = ImageSetLabel
-		A = 3
+		v1 = 3
 		IconsNavigationPushRight = Images["icons/navigation/pushRight"]
 	else
-		ImageSetLabel1 = DeprecatedImageSetLabelModule
-		A = 1
+		ImageSetLabel1 = DEPRECATEDImageSetLabelModule
+		v1 = 1
 		IconsNavigationPushRight = "LuaApp/icons/navigation/pushRight_small"
 	end
 	return Roact.createElement("ImageButton", {
@@ -205,6 +194,8 @@ function UserAgreementsListItem.renderWithProviders(p1, p2, p3)
 			-- upvalues: p1 (copy), DisplayUrl (copy), AgreementTitle (copy), TrimLongTitleForTOSEnabled (upval), ShortTitle (copy), AppPage (upval), NotificationType (upval)
 			if p1.props.useExternalBrowserForDisclaimerLinks then
 				openExternalBrowser(p1.props.linking, DisplayUrl)
+				
+				return
 			else
 				p1.props.navigateDown({
 					name = AppPage.GenericWebPage,
@@ -301,7 +292,7 @@ function UserAgreementsListItem.renderWithProviders(p1, p2, p3)
 				TextTruncate = Enum.TextTruncate.AtEnd
 			}) or nil
 		}),
-		RightImage = createImageElement(ImageSetLabel1, A, IconsNavigationPushRight, Margin.right, Theme, UseExternalLinkArrow, UseChevronArrow)
+		RightImage = createImageElement(ImageSetLabel1, v1, IconsNavigationPushRight, Margin.right, Theme, UseExternalLinkArrow, UseChevronArrow)
 	})
 end
 
@@ -321,13 +312,6 @@ function UserAgreementsListItem.render(p1)
 	end)
 end
 
-local v1 = RoactAppPolicy.connect(function(p1)
-	return {
-		useExternalBrowserForDisclaimerLinks = p1.shouldUseExternalBrowserForDisclaimerLinks()
-	}
-end)(UserAgreementsListItem)
-local v2 = RoactServices.connect({ linking = AppLinking })(v1)
-
 return (RoactRodux.connect(nil, function(Callback)
 	-- upvalues: FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy)
 	return {
@@ -335,9 +319,15 @@ return (RoactRodux.connect(nil, function(Callback)
 			-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), Callback (copy), NavigateDownFunction (upval)
 			if FFlagSignalsNavP3Dispatch then
 				NavigationCommands.down(NavigationCommands.fromLegacyPage(p1))
+				
+				return
 			else
 				Callback(NavigateDownFunction(p1))
 			end
 		end
 	}
-end)(v2))
+end)((RoactServices.connect({ linking = AppLinking })((RoactAppPolicy.connect(function(p1)
+	return {
+		useExternalBrowserForDisclaimerLinks = p1.shouldUseExternalBrowserForDisclaimerLinks()
+	}
+end)(UserAgreementsListItem))))))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -9,7 +6,7 @@ local MemoFunction = ReactModule.memo
 local IconWithTextCellModule = require(AppChat.Components.Cells.IconWithTextCell)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
-local Config = {
+local config = {
 	Text = "(translated 'add friends' text here)",
 	iconImage = nil,
 	iconSize = 36,
@@ -21,8 +18,8 @@ local Config = {
 }
 
 function AddFriendsEntry(p1)
-	-- upvalues: CryoModule (copy), Config (copy), ReactModule (copy), IconWithTextCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), IconWithTextCellModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	
 	return ReactModule.createElement(IconWithTextCellModule, {
 		showDivider = false,

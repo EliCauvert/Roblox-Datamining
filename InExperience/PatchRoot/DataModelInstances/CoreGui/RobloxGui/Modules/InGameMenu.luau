@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local GuiService = game:GetService("GuiService")
@@ -78,14 +75,6 @@ return {
 			Store:dispatch(SetInspectMenuEnabledModule(Enabled))
 		end)
 		InitVoiceChatStoreModule(Store)
-		local RenderWithCoreScriptsStyleProviderModuleResult = RenderWithCoreScriptsStyleProviderModule({
-			LocalizationProvider = Roact.createElement(LocalizationProvider, { localization = NewLocalization }, {
-				CursorProvider = Roact.createElement(SelectionCursorProvider, {}, {
-					FocusHandlerContextProvider = GetFFlagIGMGamepadSelectionHistoryModule() and Roact.createElement(FocusHandlerContextProviderModule, {}, { InGameMenu = Roact.createElement(AppModule) }) or nil,
-					InGameMenu = if GetFFlagIGMGamepadSelectionHistoryModule() then nil else Roact.createElement(AppModule) or nil
-				})
-			})
-		})
 		Roact.mount(Roact.createElement("ScreenGui", {
 			ResetOnSpawn = false,
 			IgnoreGuiInset = true,
@@ -100,7 +89,16 @@ return {
 			StoreProvider = Roact.createElement(RoactRodux.StoreProvider, { store = Store }, {
 				PolicyProvider = Roact.createElement(InGameMenuPolicyModule.Provider, { policy = { InGameMenuPolicyModule.Mapper } }, {
 					ThemeProvider = Roact.createElement(AppInteractionFeedbackProvider, {}, {
-						tree = Roact.createElement(FeedbackManagerInjectionContextProvider, nil, { tree = RenderWithCoreScriptsStyleProviderModuleResult })
+						tree = Roact.createElement(FeedbackManagerInjectionContextProvider, nil, {
+							tree = RenderWithCoreScriptsStyleProviderModule({
+								LocalizationProvider = Roact.createElement(LocalizationProvider, { localization = NewLocalization }, {
+									CursorProvider = Roact.createElement(SelectionCursorProvider, {}, {
+										FocusHandlerContextProvider = GetFFlagIGMGamepadSelectionHistoryModule() and Roact.createElement(FocusHandlerContextProviderModule, {}, { InGameMenu = Roact.createElement(AppModule) }) or nil,
+										InGameMenu = if GetFFlagIGMGamepadSelectionHistoryModule() then nil else Roact.createElement(AppModule) or nil
+									})
+								})
+							})
+						})
 					})
 				})
 			})

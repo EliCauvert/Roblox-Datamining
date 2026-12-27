@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ConstantsModule = require(script.Parent.Constants)
 local Module = {}
@@ -42,10 +39,10 @@ function Module:emit(p1, ...)
 	local Listener = self.listeners[p1]
 	
 	if not Listener then return end
-	for _, Value in table.clone(Listener) do
+	for _, value in table.clone(Listener) do
 		pcall(function(...)
-			-- upvalues: Value (copy)
-			Value(...)
+			-- upvalues: value (copy)
+			value(...)
 			
 			return nil
 		end, ...)
@@ -76,11 +73,11 @@ return {
 			end
 		end)
 		
-		for _, Descendant in Object:GetDescendants() do
-			if Descendant:HasTag("RbxDefaultVoiceEmitter") then
+		for _, descendant in Object:GetDescendants() do
+			if descendant:HasTag("RbxDefaultVoiceEmitter") then
 				task.defer(function()
-					-- upvalues: Descendant (copy)
-					Descendant:Destroy()
+					-- upvalues: descendant (copy)
+					descendant:Destroy()
 				end)
 			end
 		end

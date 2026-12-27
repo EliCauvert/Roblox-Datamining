@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -18,7 +15,7 @@ local GetFFlagDisablePVUpsellDataConsentFunction = require(Parent.SharedFlags).G
 
 local function noOp() end
 
-local Data = {
+local config = {
 	isButtonDisabled = false,
 	isExtraButtonDisabled = false,
 	alwaysShowLegalText = false,
@@ -56,10 +53,10 @@ local function getButtonStackProps(Text, ButtonHeight, OnActivated, IsDisabled, 
 end
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), Data (copy), ReactModule (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), InteractiveAlert (copy), getButtonStackProps (copy), NormalizeFontFaceFunction (copy), GetFFlagDisablePVUpsellDataConsentFunction (copy), Checkbox (copy), LinkButton (copy)
-	local MergePropsModuleResult = MergePropsModule(Data, p1)
+	-- upvalues: MergePropsModule (copy), config (copy), ReactModule (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), InteractiveAlert (copy), getButtonStackProps (copy), NormalizeFontFaceFunction (copy), GetFFlagDisablePVUpsellDataConsentFunction (copy), Checkbox (copy), LinkButton (copy)
+	local MergePropsModuleResult = MergePropsModule(config, p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local Data1 = {
+	local config1 = {
 		phoneNumberKey = "Feature.VerificationUpsell.Label.PhoneNumber",
 		phonePrivacyDisclaimerKey = "Feature.VerificationUpsell.Description.PhoneNumberNeverPublic",
 		termsOfUseKey = "Feature.VerificationUpsell.Action.TermsOfUse",
@@ -71,13 +68,13 @@ return function(p1)
 	}
 	
 	if MergePropsModuleResult.extraButtonKey and MergePropsModuleResult.extraButtonKey ~= "" then
-		Data1.extraButtonKey = MergePropsModuleResult.extraButtonKey
+		config1.extraButtonKey = MergePropsModuleResult.extraButtonKey
 	end
 	local UseStyleResult = UseStyleFunction()
 	local BaseSize = UseStyleResult.Font.BaseSize
 	local RelativeSize = UseStyleResult.Font.CaptionHeader.RelativeSize
 	local Size150 = UseStyleResult.Tokens.Size.Size_150
-	local UseLocalizationResult = UseLocalizationFunction(Data1)
+	local UseLocalizationResult = UseLocalizationFunction(config1)
 	UseLocalizationResult.legalTextKey = UseLocalizationResult.legalTextKey:gsub("{buttonText}", UseLocalizationResult.buttonKey)
 	
 	return ReactModule.createElement(InteractiveAlert, {

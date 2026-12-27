@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
 local GetChatImageContentModule = require(BuildExperience.Chat.getChatImageContent)
@@ -12,16 +9,16 @@ local FFlagBuildChatCompactMessageAttachmentsModule = require(BuildExperience.Fl
 local FFlagBuildChatPreviewImagesModule = require(BuildExperience.Flags.FFlagBuildChatPreviewImages)
 local ChatAttachmentTileStatusModule = require(script.Parent.ChatAttachmentTileStatus)
 local ImageTileModule = require(script.Parent.ImageTile)
-local Data = {
+local config = {
 	uploading = ChatAttachmentTileStatusModule.Loading,
 	uploaded = ChatAttachmentTileStatusModule.Ready,
 	failed = ChatAttachmentTileStatusModule.Error
 }
 
 return function(Frame)
-	-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), GetImageAttachmentStatusModule (copy), ChatAttachmentTileStatusModule (copy), Data (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), GetChatImageContentModule (copy), ReactModule (copy), ImageTileModule (copy), FFlagBuildChatPreviewImagesModule (copy)
+	-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), GetImageAttachmentStatusModule (copy), ChatAttachmentTileStatusModule (copy), config (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), GetChatImageContentModule (copy), ReactModule (copy), ImageTileModule (copy), FFlagBuildChatPreviewImagesModule (copy)
 	local Image = Frame.image
-	local ImageAttachmentStatusModule = if FFlagBuildChatAttachmentTelemetryModule then GetImageAttachmentStatusModule(Image) elseif Image.uploadStatus == nil then ChatAttachmentTileStatusModule.Ready else Data[Image.uploadStatus]
+	local ImageAttachmentStatusModule = if FFlagBuildChatAttachmentTelemetryModule then GetImageAttachmentStatusModule(Image) elseif Image.uploadStatus == nil then ChatAttachmentTileStatusModule.Ready else config[Image.uploadStatus]
 	
 	if ImageAttachmentStatusModule == nil then
 		error(`CaptureTile cannot show uploadStatus {Image.uploadStatus}`)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local UseCurrentSquadMemberModule = require(script.Parent.useCurrentSquadMember)
 local ReactModule = require(Parent.React)
@@ -22,16 +19,15 @@ end
 function useIsUserPartyVoiceEligible(p1)
 	-- upvalues: UseCurrentSquadMemberModule (copy), ReactModule (copy)
 	local UseCurrentSquadMemberModuleResult = UseCurrentSquadMemberModule(p1)
-	local UseMemoResult = ReactModule.useMemo(function(): boolean
-		-- upvalues: UseCurrentSquadMemberModuleResult (copy)
-		return UseCurrentSquadMemberModuleResult and UseCurrentSquadMemberModuleResult.partyVoiceEligible == true
-	end, { UseCurrentSquadMemberModuleResult })
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
 		return getIsUserWhitelisted(p1)
 	end, { p1 })
 	
-	return UseMemoResult or UseMemoResult1
+	return ReactModule.useMemo(function(): boolean
+		-- upvalues: UseCurrentSquadMemberModuleResult (copy)
+		return UseCurrentSquadMemberModuleResult and UseCurrentSquadMemberModuleResult.partyVoiceEligible == true
+	end, { UseCurrentSquadMemberModuleResult }) or UseMemoResult
 end
 
 return if GetFFlagEnablePartyVoiceOnlyForEligibleUsersModule() then useIsUserPartyVoiceEligible else function(_): boolean

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
@@ -53,6 +50,8 @@ return ServiceModule:register({
 		end
 		if IsNameMatch then
 			SettingsHubModule:SetVisibility(false)
+			
+			return
 		else
 			SettingsHubModule:SwitchToPage(SettingsHubModule.Instance.ReportAbusePage, true)
 		end
@@ -61,11 +60,7 @@ return ServiceModule:register({
 	components = {
 		Icon = function(_)
 			-- upvalues: FFlagStandardizeSafetyIcon (copy), CommonIconModule (copy), NewMappedSignal (copy)
-			if FFlagStandardizeSafetyIcon then
-				return CommonIconModule("Flag", nil, NewMappedSignal)
-			else
-				return CommonIconModule("icons/menu/safety_off", "icons/menu/safety_on", NewMappedSignal)
-			end
+			return if FFlagStandardizeSafetyIcon then CommonIconModule("Flag", nil, NewMappedSignal) else CommonIconModule("icons/menu/safety_off", "icons/menu/safety_on", NewMappedSignal)
 		end
 	}
 })

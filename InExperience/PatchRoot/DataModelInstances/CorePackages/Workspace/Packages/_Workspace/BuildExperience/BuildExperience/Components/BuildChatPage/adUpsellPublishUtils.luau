@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local ChatTypesModule = require(script:FindFirstAncestor("BuildExperience").Chat.chatTypes)
+﻿local ChatTypesModule = require(script:FindFirstAncestor("BuildExperience").Chat.chatTypes)
 
 return {
 	getMessageKey = function(p1)
@@ -19,62 +16,55 @@ return {
 	end,
 	getMessageIndexByKey = function(List)
 		-- upvalues: ChatTypesModule (copy)
-		local T = {}
+		local t = {}
 		
-		for i, Value in List do
+		for i, value in List do
 			local MessageName = nil
-			if Value.kind == "assistant_turn" then
-				local AssistantTurnAnchorKey = ChatTypesModule.makeAssistantTurnAnchorKey(Value.sessionId, Value.endSequenceId)
+			if value.kind == "assistant_turn" then
+				local AssistantTurnAnchorKey = ChatTypesModule.makeAssistantTurnAnchorKey(value.sessionId, value.endSequenceId)
 				
 				if AssistantTurnAnchorKey ~= nil then
 					MessageName = AssistantTurnAnchorKey
 				else
-					if Value.turnKey ~= nil then
-						MessageName = `turn:{Value.turnKey}`
+					if value.turnKey ~= nil then
+						MessageName = `turn:{value.turnKey}`
 					end
 				end
 				if MessageName ~= nil then
-					T[MessageName] = i
+					t[MessageName] = i
 				end
 				continue
 			end
-			MessageName = if Value.id == nil then nil else `message:{Value.id}`
-			if MessageName ~= nil then
-				T[MessageName] = i
-			end
+			MessageName = if value.id == nil then nil else `message:{value.id}`
 		end
-		return T
+		return t
 	end,
 	getLastMessageKey = function(p1)
 		-- upvalues: ChatTypesModule (copy)
-		local MessageName = nil
+		local v1 = nil
+		local AssistantTurnAnchorKey = nil
 		for i = #p1, 1, -1 do
-			local v1 = p1[i]
-			
-			if if v1.kind == "assistant_turn" then not v1.isDone or v1.isOptimisticallyCancelled == true else v1.id ~= nil and string.sub(v1.id, -#ChatTypesModule.PENDING_USER_MESSAGE_ID_SUFFIX) == ChatTypesModule.PENDING_USER_MESSAGE_ID_SUFFIX then
-				MessageName = nil
-			else
-				local Flag = false
-				
+			v1 = p1[i]
+			local MessageName = nil
+			repeat
+				if if v1.kind == "assistant_turn" then not v1.isDone or v1.isOptimisticallyCancelled == true else v1.id ~= nil and string.sub(v1.id, -#ChatTypesModule.PENDING_USER_MESSAGE_ID_SUFFIX) == ChatTypesModule.PENDING_USER_MESSAGE_ID_SUFFIX then
+					MessageName = nil
+					break
+				end
 				if v1.kind == "assistant_turn" then
-					local AssistantTurnAnchorKey = ChatTypesModule.makeAssistantTurnAnchorKey(v1.sessionId, v1.endSequenceId)
+					AssistantTurnAnchorKey = ChatTypesModule.makeAssistantTurnAnchorKey(v1.sessionId, v1.endSequenceId)
 					
-					if AssistantTurnAnchorKey == nil then
-						if v1.turnKey == nil then
-							Flag = true
-						else
-							MessageName = `turn:{v1.turnKey}`
-						end
-					else
+					if AssistantTurnAnchorKey ~= nil then
 						MessageName = AssistantTurnAnchorKey
+						break
 					end
-				else
-					Flag = true
+					if v1.turnKey ~= nil then
+						MessageName = `turn:{v1.turnKey}`
+						break
+					end
 				end
-				if Flag then
-					MessageName = if v1.id == nil then nil else `message:{v1.id}`
-				end
-			end
+				MessageName = if v1.id == nil then nil else `message:{v1.id}`
+			until true
 			if MessageName ~= nil then
 				return MessageName
 			end

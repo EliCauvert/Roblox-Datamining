@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local MemoFunction = ReactModule.memo
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local Skeleton = FoundationModule.Skeleton
@@ -67,7 +63,7 @@ local ItemList = {
 		widthPercentage = 0.5
 	}
 }
-local Data = { size = UDim2.fromScale(1, 1), itemList = ItemList }
+local config = { size = UDim2.fromScale(1, 1), itemList = ItemList }
 
 local function renderSkeletonRow(p1, p2, p3, LayoutOrder)
 	-- upvalues: ReactModule (copy), View (copy), Skeleton (copy), Radius (copy)
@@ -101,15 +97,15 @@ local function renderSkeletonRow(p1, p2, p3, LayoutOrder)
 	})
 end
 
-return MemoFunction(function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseTokensFunction (copy), UseChatPagePaddingModule (copy), ItemList (copy), renderSkeletonRow (copy), ReactModule (copy), View (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+return ReactModule.memo(function(p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseChatPagePaddingModule (copy), ItemList (copy), renderSkeletonRow (copy), ReactModule (copy), View (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseChatPagePaddingModuleResult = UseChatPagePaddingModule()
-	local T = {}
+	local t = {}
 	
-	for i, Value in UnionResult.itemList or ItemList do
-		T["SkeletonRow" .. i] = renderSkeletonRow(Value, UseTokensResult, UseChatPagePaddingModuleResult, i)
+	for i, value in UnionResult.itemList or ItemList do
+		t["SkeletonRow" .. i] = renderSkeletonRow(value, UseTokensResult, UseChatPagePaddingModuleResult, i)
 	end
 	return ReactModule.createElement(View, {
 		testId = "ConversationMessageSkeletonList",
@@ -121,5 +117,5 @@ return MemoFunction(function(p1)
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			VerticalAlignment = Enum.VerticalAlignment.Bottom
 		}
-	}, T)
+	}, t)
 end)

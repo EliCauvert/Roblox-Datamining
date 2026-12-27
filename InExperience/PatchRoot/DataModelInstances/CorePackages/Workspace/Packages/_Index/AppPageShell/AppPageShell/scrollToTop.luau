@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local TweenService = game:GetService("TweenService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local ResponsiveModule = require(script:FindFirstAncestor("AppPageShell").Parent.Responsive)
@@ -26,6 +23,8 @@ return function(Target)
 				end
 			end)
 		end)
+		
+		return
 	else
 		Target:ScrollToTop()
 	end

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local GetTestIdTagModule = require(Foundation.Utility.getTestIdTag)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local _UDim2 = UDim2.fromScale(1, 0)
 
-local function slotFrame(LayoutOrder, p1)
+local function _(LayoutOrder, p1)
 	-- upvalues: ReactModule (copy), _UDim2 (copy)
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -21,7 +18,6 @@ end
 return ReactModule.memo(function(Frame)
 	-- upvalues: UseTokensModule (copy), ReactModule (copy), _UDim2 (copy), GetTestIdTagModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
-	local HasContentAction = Frame.contentAction ~= nil
 	local Small = UseTokensModuleResult.Gap.Small
 	local _UDim = UDim.new(0, if Frame.isContained then UseTokensModuleResult.Padding.Medium else UseTokensModuleResult.Padding.Small)
 	local _UDim1 = if Frame.isContained then _UDim else nil
@@ -40,7 +36,7 @@ return ReactModule.memo(function(Frame)
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = _UDim2
 	}, Frame.metadata)
-	local Data = {
+	local config = {
 		Padding = ReactModule.createElement("UIPadding", {
 			PaddingTop = _UDim,
 			PaddingBottom = _UDim1,
@@ -64,8 +60,8 @@ return ReactModule.memo(function(Frame)
 		})
 	}
 	
-	if HasContentAction then
-		Data.Header = ReactModule.createElement("Frame", {
+	if Frame.contentAction ~= nil then
+		config.Header = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			LayoutOrder = 1,
@@ -101,8 +97,8 @@ return ReactModule.memo(function(Frame)
 			}, { Content = Frame.contentAction })
 		})
 	else
-		Data.Title = Frame1
-		Data.Metadata = Frame2
+		config.Title = Frame1
+		config.Metadata = Frame2
 	end
 	return ReactModule.createElement("Frame", {
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -112,5 +108,5 @@ return ReactModule.memo(function(Frame)
 		Size = _UDim2,
 		[ReactModule.Change.AbsoluteSize] = Frame.onAbsoluteSizeChanged,
 		[ReactModule.Tag] = GetTestIdTagModule(`{Frame.testId}--content`)
-	}, Data)
+	}, config)
 end)

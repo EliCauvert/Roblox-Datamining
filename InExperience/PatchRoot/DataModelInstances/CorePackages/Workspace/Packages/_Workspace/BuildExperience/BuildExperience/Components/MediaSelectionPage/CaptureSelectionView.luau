@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -75,10 +72,8 @@ end
 
 return function(p1)
 	-- upvalues: UseCaptureSelectionViewModelModule (copy), ReactModule (copy), CaptureSelectionView (copy)
-	local UseCaptureSelectionViewModelModuleResult = UseCaptureSelectionViewModelModule({
+	return ReactModule.createElement(CaptureSelectionView, (UseCaptureSelectionViewModelModule({
 		captureSource = p1.captureSource,
 		onCaptureConfirmed = p1.onCaptureConfirmed
-	})
-	
-	return ReactModule.createElement(CaptureSelectionView, UseCaptureSelectionViewModelModuleResult)
+	})))
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Chat = game:GetService("Chat")
+﻿local Chat = game:GetService("Chat")
 local ClientChatModules = Chat:WaitForChild("ClientChatModules")
 local MessageCreatorModules = ClientChatModules:WaitForChild("MessageCreatorModules")
 local UtilModule = require(MessageCreatorModules:WaitForChild("Util"))
@@ -14,8 +11,8 @@ Module.__index = Module
 
 function mergeProps(List, p1)
 	if not List then return end
-	for i, Value in pairs(List) do
-		p1[i] = Value
+	for i, value in pairs(List) do
+		p1[i] = value
 	end
 end
 
@@ -31,16 +28,16 @@ end
 
 function GetMessageCreators()
 	-- upvalues: MessageCreatorModules (copy), UtilModule (copy)
-	local T = {}
+	local t = {}
 	local Children = MessageCreatorModules:GetChildren()
 	
 	for i = 1, #Children do
 		if Children[i]:IsA("ModuleScript") and Children[i].Name ~= "Util" then
 			local Module = require(Children[i])
-			T[Module[UtilModule.KEY_MESSAGE_TYPE]] = Module[UtilModule.KEY_CREATOR_FUNCTION]
+			t[Module[UtilModule.KEY_MESSAGE_TYPE]] = Module[UtilModule.KEY_CREATOR_FUNCTION]
 		end
 	end
-	return T
+	return t
 end
 
 function Module.WrapIntoMessageObject(p3, p4, p5)
@@ -126,13 +123,13 @@ end
 return {
 	new = function()
 		-- upvalues: Module (copy), ObjectPoolModule (copy), UtilModule (copy)
-		local Meta = setmetatable({}, Module)
-		Meta.ObjectPool = ObjectPoolModule.new(50)
-		Meta.MessageCreators = GetMessageCreators()
-		Meta.DefaultCreatorType = UtilModule.DEFAULT_MESSAGE_CREATOR
-		UtilModule:RegisterObjectPool(Meta.ObjectPool)
+		local self = setmetatable({}, Module)
+		self.ObjectPool = ObjectPoolModule.new(50)
+		self.MessageCreators = GetMessageCreators()
+		self.DefaultCreatorType = UtilModule.DEFAULT_MESSAGE_CREATOR
+		UtilModule:RegisterObjectPool(self.ObjectPool)
 		
-		return Meta
+		return self
 	end,
 	GetStringTextBounds = function(_, p3, p4, p5, p6)
 		-- upvalues: UtilModule (copy)

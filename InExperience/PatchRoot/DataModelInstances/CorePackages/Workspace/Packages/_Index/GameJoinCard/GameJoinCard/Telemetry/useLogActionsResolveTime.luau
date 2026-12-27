@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("GameJoinCard").Parent
+﻿local Parent = script:FindFirstAncestor("GameJoinCard").Parent
 local ReactModule = require(Parent.React)
-local DataHydrationModule = require(Parent.DataHydration)
 local FFlagJoinabilityCTARefactor = require(Parent.SharedFlags).FFlagJoinabilityCTARefactor
-local DataStatus = DataHydrationModule.DataStatus
+local DataStatus = require(Parent.DataHydration).DataStatus
 local GameJoinCardTelemetryModule = require(script.Parent.GameJoinCardTelemetry)
 
 return function(Failed, p1, p2)
@@ -26,12 +22,12 @@ return function(Failed, p1, p2)
 				UseRefResult1.current = false
 			end
 			return
-		elseif UseRefResult1.current or UseRefResult.current == nil then
-			return
-		end
+		elseif UseRefResult1.current or UseRefResult.current == nil then return end
 		if Failed == DataStatus.Ready or Failed == DataStatus.Failed then
 			UseRefResult1.current = true
 			GameJoinCardTelemetryModule.logActionsResolved((tick() - UseRefResult.current) * 1000, Failed, p2)
+			
+			return
 		end
 	end, { Failed, p1, p2 })
 end

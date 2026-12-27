@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local CoreGui = game:GetService("CoreGui")
 local ReactModule = require(Parent.React)
 local UseIsSpatialFunction = require(Parent.Responsive).useIsSpatial
@@ -10,11 +7,7 @@ local function getSyncVrOverlayOrNil()
 	-- upvalues: CoreGui (copy)
 	local VRCentralOverlay = CoreGui:FindFirstChild("VRCentralOverlay")
 	
-	if VRCentralOverlay then
-		return VRCentralOverlay:FindFirstChildWhichIsA("SurfaceGui")
-	else
-		return nil
-	end
+	return if VRCentralOverlay then VRCentralOverlay:FindFirstChildWhichIsA("SurfaceGui") else nil
 end
 
 return function()

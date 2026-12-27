@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local RobloxGui = game:GetService("CoreGui").RobloxGui
 local Parent = script.Parent.Parent
 local CryoModule = require(Parent.Cryo)
-local SoundManager = require(Parent.Lumberyak).Logger.new(nil, "SoundManager")
+local SoundManager1 = require(Parent.Lumberyak).Logger.new(nil, "SoundManager")
 local SoundsModule = require(script.Parent.Sounds)
 local SoundEffectsModule = require(script.Parent.SoundEffects)
 local SoundGroupsModule = require(script.Parent.SoundGroups)
-local Module = {}
-Module.__index = Module
-local Config = {
+local SoundManager = {}
+SoundManager.__index = SoundManager
+local config = {
 	Looped = false,
 	PlaybackSpeed = 1,
 	Volume = 1,
@@ -42,6 +39,8 @@ local function fadeVolume(Sound: Sound, FadeInTime: number, Volume, Text)
 		if Volume <= NewVolume then
 			Sound.Volume = Volume
 			HeartbeatConnections[Sound.SoundId]:Disconnect()
+			
+			return
 		else
 			Sound.Volume = NewVolume
 		end
@@ -53,22 +52,22 @@ local function fadeVolume(Sound: Sound, FadeInTime: number, Volume, Text)
 	HeartbeatConnections[Sound.SoundId] = RunService.Heartbeat:Connect(onHeartBeat)
 end
 
-function Module:_createSoundEffect(Type, Name, List, Parent)
+function SoundManager:_createSoundEffect(Type, Name, Properties, Parent)
 	-- upvalues: SoundEffectsModule (copy)
 	if not SoundEffectsModule[Type] then
 		error(Type .. " does not exist in list of SoundEffects")
 	end
 	local NewInstance = Instance.new(Type)
 	
-	for i, Value in pairs(List) do
-		NewInstance[i] = Value
+	for i, property in pairs(Properties) do
+		NewInstance[i] = property
 	end
 	NewInstance.Parent = Parent
 	NewInstance.Name = Name
 end
 
-function Module.PlaySound(p1, Text, p2, p3)
-	-- upvalues: RobloxGui (copy), SoundsModule (copy), CryoModule (copy), Config (copy), fadeVolume (copy)
+function SoundManager.PlaySound(p1, Text, p2, p3)
+	-- upvalues: RobloxGui (copy), SoundsModule (copy), CryoModule (copy), config (copy), fadeVolume (copy)
 	local SoundManagerSounds = RobloxGui:FindFirstChild("SoundManager_Sounds")
 	
 	if not SoundManagerSounds then
@@ -81,7 +80,7 @@ function Module.PlaySound(p1, Text, p2, p3)
 		
 		return
 	end
-	local JoinResult = CryoModule.Dictionary.join(Config, SoundsModuleEntry.DefaultPlaybackProperties or {}, p2 or {})
+	local JoinResult = CryoModule.Dictionary.join(config, SoundsModuleEntry.DefaultPlaybackProperties or {}, p2 or {})
 	local Name = SoundManagerSounds:FindFirstChild(SoundsModuleEntry.Name)
 	
 	if not Name then
@@ -90,19 +89,21 @@ function Module.PlaySound(p1, Text, p2, p3)
 		Name.SoundId = SoundsModuleEntry.SoundId
 		Name.Name = SoundsModuleEntry.Name
 	end
-	for i, Child in pairs(Name:GetChildren()) do
-		Child:Destroy()
+	for i, child in pairs(Name:GetChildren()) do
+		child:Destroy()
 	end
 	if p3 then
 		Name.SoundGroup = RobloxGui:FindFirstChild("SoundManager_SoundGroups"):FindFirstChild(p3.Name)
 	end
-	for i, Value in pairs(JoinResult) do
+	for i, value in pairs(JoinResult) do
 		if i ~= "FadeInTime" and i ~= "FadeOutTime" and i ~= "Effects" then
-			Name[i] = Value
+			Name[i] = value
 		end
 	end
-	for _, Value in ipairs(JoinResult.SoundEffects or {}) do
-		p1:_createSoundEffect(Value.Type, Value.Name, Value.Properties, Name)
+	local Iterator = ipairs
+	local SoundEffects = JoinResult.SoundEffects or {}
+	for _, value1 in Iterator(SoundEffects) do
+		p1:_createSoundEffect(value1.Type, value1.Name, value1.Properties, Name)
 	end
 	if JoinResult.FadeInTime then
 		Name.Volume = 0
@@ -111,7 +112,7 @@ function Module.PlaySound(p1, Text, p2, p3)
 	Name:Play()
 end
 
-function Module:StopSound(Text)
+function SoundManager:StopSound(Text)
 	-- upvalues: RobloxGui (copy), SoundsModule (copy), fadeVolume (copy)
 	local SoundManagerSounds = RobloxGui:FindFirstChild("SoundManager_Sounds")
 	
@@ -137,12 +138,14 @@ function Module:StopSound(Text)
 	
 	if FadeOutTime then
 		fadeVolume(Name, FadeOutTime, 0, Text)
+		
+		return
 	else
 		Name:Stop()
 	end
 end
 
-function Module.CreateSoundGroup(p4, ChildName)
+function SoundManager.CreateSoundGroup(p4, ChildName)
 	-- upvalues: SoundGroupsModule (copy), RobloxGui (copy)
 	local SoundGroupsModuleEntry = SoundGroupsModule[ChildName]
 	
@@ -168,12 +171,12 @@ function Module.CreateSoundGroup(p4, ChildName)
 	SoundGroup.Parent = SoundManagerSoundGroups
 	SoundGroup.Volume = SoundGroupsModuleEntry.Volume
 	
-	for _, SoundEffect in ipairs(SoundGroupsModuleEntry.SoundEffects) do
-		p4:_createSoundEffect(SoundEffect.Type, SoundEffect.Name, SoundEffect.Properties, SoundGroup)
+	for _, soundEffect in ipairs(SoundGroupsModuleEntry.SoundEffects) do
+		p4:_createSoundEffect(soundEffect.Type, soundEffect.Name, soundEffect.Properties, SoundGroup)
 	end
 end
 
-function Module.SoundGroupAddSoundEffect(p5, ChildName, p6)
+function SoundManager.SoundGroupAddSoundEffect(p5, ChildName, p6)
 	-- upvalues: SoundGroupsModule (copy), RobloxGui (copy)
 	if not SoundGroupsModule[ChildName] then
 		error("SoundGroup does not exist in list of SoundGroups")
@@ -196,12 +199,14 @@ function Module.SoundGroupAddSoundEffect(p5, ChildName, p6)
 	end
 	if ChildName1:FindFirstChild(p6.Name) then
 		error("SoundEffect with name " .. p6.Name .. " already exists for sound group " .. ChildName)
+		
+		return
 	else
 		p5:_createSoundEffect(p6.Type, p6.Name, p6.Properties, ChildName1)
 	end
 end
 
-function Module:SoundGroupRemoveSoundEffect(ChildName, ChildName1)
+function SoundManager:SoundGroupRemoveSoundEffect(ChildName, ChildName1)
 	-- upvalues: SoundGroupsModule (copy), RobloxGui (copy)
 	local SoundGroupsModuleEntry = SoundGroupsModule[ChildName]
 	
@@ -232,14 +237,14 @@ function Module:SoundGroupRemoveSoundEffect(ChildName, ChildName1)
 	ChildName3:Destroy()
 end
 
-function Module.init()
-	-- upvalues: Module (copy), RobloxGui (copy), SoundManager (copy)
-	local Meta = setmetatable({}, Module)
+function SoundManager.init()
+	-- upvalues: SoundManager (copy), RobloxGui (copy), SoundManager1 (copy)
+	local self = setmetatable({}, SoundManager)
 	
 	if RobloxGui:FindFirstChild("SoundManager_Sounds") then
-		SoundManager:warning("SoundManager already initialized")
+		SoundManager1:warning("SoundManager already initialized")
 		
-		return Meta
+		return self
 	else
 		local SoundManager_Sounds = Instance.new("Folder")
 		SoundManager_Sounds.Name = "SoundManager_Sounds"
@@ -248,8 +253,8 @@ function Module.init()
 		SoundManager_SoundGroups.Name = "SoundManager_SoundGroups"
 		SoundManager_SoundGroups.Parent = RobloxGui
 		
-		return Meta
+		return self
 	end
 end
 
-return Module
+return SoundManager

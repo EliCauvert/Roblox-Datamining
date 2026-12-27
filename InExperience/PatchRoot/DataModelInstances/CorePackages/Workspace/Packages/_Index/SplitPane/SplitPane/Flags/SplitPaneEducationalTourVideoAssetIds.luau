@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local function toVideoAssetId(Text: string, Str): string --[[ Line: 3 | Recovered 1 call inlined by the compiler ]]
-	return "rbxassetid://" .. (string.match(Text, "^%s*(%d+)%s*$") or (string.match(Text, "^%s*rbxassetid://(%d+)%s*$") or Str))
+﻿local function _(Text: string, p1): string
+	return "rbxassetid://" .. (string.match(Text, "^%s*(%d+)%s*$") or (string.match(Text, "^%s*rbxassetid://(%d+)%s*$") or p1))
 end
 
 local SplitPaneTourStep1VideoAssetId: string = game:DefineFastString("SplitPaneTourStep1VideoAssetId", "106704716489493")
@@ -29,5 +26,5 @@ return {
 	step2Video = "rbxassetid://" .. Match4,
 	step2GamepadVideo = "rbxassetid://" .. Match5,
 	step3Video = "rbxassetid://" .. Match6,
-	step3GamepadVideo = toVideoAssetId(SplitPaneTourStep3GamepadVideoAssetId, "139222920221400")
+	step3GamepadVideo = "rbxassetid://" .. (string.match(SplitPaneTourStep3GamepadVideoAssetId, "^%s*(%d+)%s*$") or (string.match(SplitPaneTourStep3GamepadVideoAssetId, "^%s*rbxassetid://(%d+)%s*$") or "139222920221400"))
 }

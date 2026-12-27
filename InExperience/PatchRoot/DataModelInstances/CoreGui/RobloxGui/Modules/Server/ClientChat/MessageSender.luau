@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local _ = script.Parent
+﻿local _ = script.Parent
 local Module = {}
 Module.__index = Module
 
@@ -16,9 +13,9 @@ end
 return ({
 	new = function()
 		-- upvalues: Module (copy)
-		local Meta = setmetatable({}, Module)
-		Meta.SayMessageRequest = nil
+		local self = setmetatable({}, Module)
+		self.SayMessageRequest = nil
 		
-		return Meta
+		return self
 	end
 }).new()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
+﻿local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
 local Parent = InExperienceOffers.Parent
 local UseRemainingTimeFunction = require(Parent.AvatarExperienceUIKit).Hooks.useRemainingTime
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -34,9 +31,5 @@ return function(p1)
 		}
 	})
 	
-	if UseRemainingTimeResult == nil or UseRemainingTimeResult.value <= 0 then
-		return nil
-	else
-		return GetRemainingTimeTextModule(UseRemainingTimeResult, UseLocalizationResult)
-	end
+	return if UseRemainingTimeResult == nil or UseRemainingTimeResult.value <= 0 then nil else GetRemainingTimeTextModule(UseRemainingTimeResult, UseLocalizationResult)
 end

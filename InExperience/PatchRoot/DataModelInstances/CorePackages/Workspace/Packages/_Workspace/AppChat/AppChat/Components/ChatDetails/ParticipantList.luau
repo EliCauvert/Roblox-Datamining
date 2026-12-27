@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local SocialLibrariesModule = require(AppChat.SocialLibraries)
 local CryoModule = require(Parent.Cryo)
@@ -21,13 +18,13 @@ local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebu
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
 local PresenceType = DataHydrationModule.Presence.PresenceEnums.PresenceType
 local GetResult = DataHydrationModule.Presence.PresenceStore.get()
-local Map = {
+local config = {
 	[PresenceType.Offline] = UserModel.PresenceType.OFFLINE,
 	[PresenceType.Online] = UserModel.PresenceType.ONLINE,
 	[PresenceType.InGame] = UserModel.PresenceType.IN_GAME,
 	[PresenceType.InStudio] = UserModel.PresenceType.IN_STUDIO
 }
-local Data = {
+local config1 = {
 	entryHeight = 64,
 	pendingKey = "Feature.Chat.Label.Pending",
 	invitedKey = "Feature.SettingsHub.Label.Invited",
@@ -41,95 +38,103 @@ local Data = {
 }
 
 function ParticipantList(p1)
-	-- upvalues: CryoModule (copy), Data (copy), ReactModule (copy), UseLocalizationFunction (copy), SignalsModule (copy), GetResult (copy), Map (copy), SignalsReactModule (copy), ParticipantEntryModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ParticipantEntryRightFrameModule (copy), SortedList (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
-	local OnEntryActivated = JoinResult.onEntryActivated or Data.onEntryActivated
+	-- upvalues: CryoModule (copy), config1 (copy), ReactModule (copy), UseLocalizationFunction (copy), SignalsModule (copy), GetResult (copy), config (copy), SignalsReactModule (copy), ParticipantEntryModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ParticipantEntryRightFrameModule (copy), SortedList (copy)
+	local JoinResult = CryoModule.Dictionary.join(config1, p1)
+	local OnEntryActivated = JoinResult.onEntryActivated or config1.onEntryActivated
 	local UseRefResult = ReactModule.useRef({})
 	local UseLocalizationResult = UseLocalizationFunction({
 		pendingLabelText = JoinResult.pendingKey,
 		invitedLabelText = JoinResult.invitedKey
 	})
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), JoinResult (copy), GetResult (upval), Map (upval)
+		-- upvalues: SignalsModule (upval), JoinResult (copy), GetResult (upval), config (upval)
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: JoinResult (upval), GetResult (upval), Map (upval)
-			local T = {}
+			-- upvalues: JoinResult (upval), GetResult (upval), config (upval)
+			local t = {}
 			
-			for _, Entry in pairs(JoinResult.entries) do
-				local Text = tostring(Entry.id)
+			for _, entry in pairs(JoinResult.entries) do
+				local Text = tostring(entry.id)
 				local DataResult = GetResult.GetPresenceByUserId(Text).data(p2)
 				
 				if DataResult then
-					T[Text] = Map[DataResult.userPresenceType]
+					t[Text] = config[DataResult.userPresenceType]
 				end
 			end
-			return T
+			return t
 		end)
 	end, { JoinResult.entries })))
 	
-	local function v25(ActiveParticipantId) --[[ Line: 93 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p2)
 		-- upvalues: UseRefResult (copy), ReactModule (upval)
-		if UseRefResult.current[ActiveParticipantId] == nil then
-			UseRefResult.current[ActiveParticipantId] = ReactModule.createRef()
+		if UseRefResult.current[p2] == nil then
+			UseRefResult.current[p2] = ReactModule.createRef()
 		end
-		return UseRefResult.current[ActiveParticipantId]
+		return UseRefResult.current[p2]
 	end
 	
 	local function RenderEntry(p2, _)
-		-- upvalues: UseLocalizationResult (copy), UseRefResult (copy), ReactModule (upval), JoinResult (copy), OnEntryActivated (copy), ParticipantEntryModule (upval), v25 (copy)
+		-- upvalues: UseLocalizationResult (copy), UseRefResult (copy), ReactModule (upval), JoinResult (copy), OnEntryActivated (copy), ParticipantEntryModule (upval)
 		local IsInvited = p2.metadata and p2.metadata.isInvited
 		local Text = tostring(p2.id)
-		local Data = {
+		local config = {
 			userId = p2.id,
 			statusText = if IsInvited then UseLocalizationResult.invitedLabelText else nil
 		}
-		local v1 = v25(Text)
+		
+		if UseRefResult.current[Text] == nil then
+			UseRefResult.current[Text] = ReactModule.createRef()
+		end
+		local CurrentEntry = UseRefResult.current[Text]
 		local IsActiveParticipantIdMatch = JoinResult.activeParticipantId == Text
 		
-		function Data.onActivated()
-			-- upvalues: IsActiveParticipantIdMatch (copy), OnEntryActivated (upval), p2 (copy), v1 (copy)
+		function config.onActivated()
+			-- upvalues: IsActiveParticipantIdMatch (copy), OnEntryActivated (upval), p2 (copy), CurrentEntry (copy)
 			if not IsActiveParticipantIdMatch then
-				OnEntryActivated(p2, v1)
+				OnEntryActivated(p2, CurrentEntry)
 			end
 		end
 		
-		return ReactModule.createElement(ParticipantEntryModule, Data, p2.children)
+		return ReactModule.createElement(ParticipantEntryModule, config, p2.children)
 	end
 	
 	local Entries = {}
 	
-	for _, Entry in pairs(JoinResult.entries) do
-		local Data1 = {
-			presence = UseSignalStateResult and UseSignalStateResult[tostring(Entry.id)] or nil
+	for _, entry in pairs(JoinResult.entries) do
+		local config2 = {
+			presence = UseSignalStateResult and UseSignalStateResult[tostring(entry.id)] or nil
 		}
-		local NoIsLocalUser = not Entry.isLocalUser
-		local IsPending = Entry.metadata and Entry.metadata.isPending
+		local NoIsLocalUser = not entry.isLocalUser
+		local IsPending = entry.metadata and entry.metadata.isPending
 		
 		if NoIsLocalUser or IsPending then
-			local Data2 = {
+			local config3 = {
 				labelText = if IsPending then UseLocalizationResult.pendingLabelText else nil,
 				shouldShowDots = NoIsLocalUser,
-				testId = if FFlagDebugAppChatEnableDomLocatorsModule and NoIsLocalUser then DomLocatorsModule.chatDetailsParticipantMoreButton(Entry.displayName) else nil
+				testId = if FFlagDebugAppChatEnableDomLocatorsModule and NoIsLocalUser then DomLocatorsModule.chatDetailsParticipantMoreButton(entry.displayName) else nil
 			}
 			
 			if NoIsLocalUser then
-				local Text = tostring(Entry.id)
-				local DotsRef = v25(Text)
-				Data2.dotsRef = DotsRef
+				local Text = tostring(entry.id)
 				
-				function Data2.onDotsActivated()
-					-- upvalues: OnEntryActivated (copy), Entry (copy), DotsRef (copy)
-					OnEntryActivated(Entry, DotsRef)
+				if UseRefResult.current[Text] == nil then
+					UseRefResult.current[Text] = ReactModule.createRef()
+				end
+				local CurrentEntry = UseRefResult.current[Text]
+				config3.dotsRef = CurrentEntry
+				
+				function config3.onDotsActivated()
+					-- upvalues: OnEntryActivated (copy), entry (copy), CurrentEntry (copy)
+					OnEntryActivated(entry, CurrentEntry)
 				end
 			else
-				Data2.dotsRef = nil
-				Data2.onDotsActivated = nil
+				config3.dotsRef = nil
+				config3.onDotsActivated = nil
 			end
-			Data1.children = {
-				rightFrame = ReactModule.createElement(ParticipantEntryRightFrameModule, Data2)
+			config2.children = {
+				rightFrame = ReactModule.createElement(ParticipantEntryRightFrameModule, config3)
 			}
 		end
-		table.insert(Entries, CryoModule.Dictionary.join(Data1, Entry))
+		table.insert(Entries, CryoModule.Dictionary.join(config2, entry))
 	end
 	return ReactModule.createElement(SortedList, {
 		entries = Entries,

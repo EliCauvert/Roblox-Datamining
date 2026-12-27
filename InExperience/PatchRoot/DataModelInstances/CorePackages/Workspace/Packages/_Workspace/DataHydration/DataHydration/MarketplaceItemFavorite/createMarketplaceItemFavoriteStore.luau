@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
-local DiscoveryUtilsModule = require(Parent.DiscoveryUtils)
 local _ = require(Parent.LuauPolyfill)
-local LogResponseErrorFunction = DiscoveryUtilsModule.logResponseError
+local LogResponseErrorFunction = require(Parent.DiscoveryUtils).logResponseError
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
 local _ = require(DataHydration.DataHydrationTypes)
@@ -14,16 +10,16 @@ local MarketplaceItemFavoriteUrlBuilderModule = require(script.Parent.Marketplac
 local FetchMarketplaceItemFavoriteModule = require(script.Parent.fetchMarketplaceItemFavorite)
 local RequestMarketplaceItemFavoriteUpdateModule = require(script.Parent.requestMarketplaceItemFavoriteUpdate)
 
-local function getStatusCode(p1) --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	return if type(p1) == "table" then p1.StatusCode else nil
 end
 
 return function(p1)
-	-- upvalues: MarketplaceItemFavoriteUrlBuilderModule (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy), LogResponseErrorFunction (copy), FetchMarketplaceItemFavoriteModule (copy), RequestMarketplaceItemFavoriteUpdateModule (copy), getStatusCode (copy)
+	-- upvalues: MarketplaceItemFavoriteUrlBuilderModule (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy), LogResponseErrorFunction (copy), FetchMarketplaceItemFavoriteModule (copy), RequestMarketplaceItemFavoriteUpdateModule (copy)
 	local ItemType = p1.itemType
 	local EndpointName = MarketplaceItemFavoriteUrlBuilderModule.getEndpointName(ItemType)
 	local Tbl = {}
-	local T = {}
+	local t = {}
 	local DataCacheModule = CreateDataCacheModule()
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
@@ -38,104 +34,115 @@ return function(p1)
 			table.clear(Tbl)
 		end,
 		fetchFn = function(p2, _)
-			-- upvalues: T (copy), FetchMarketplaceItemFavoriteModule (upval), ItemType (copy), DataCacheModule (copy)
-			local Entry = T[p2]
+			-- upvalues: t (copy), FetchMarketplaceItemFavoriteModule (upval), ItemType (copy), DataCacheModule (copy)
+			local Entry = t[p2]
 			
 			return FetchMarketplaceItemFavoriteModule(ItemType, p2):andThen(function(Result)
-				-- upvalues: T (upval), p2 (copy), Entry (copy), DataCacheModule (upval)
-				if T[p2] == Entry then
-					return { isFavorited = Result.responseBody ~= nil }
-				else
-					return DataCacheModule.getItem(p2).data(false)
-				end
+				-- upvalues: t (upval), p2 (copy), Entry (copy), DataCacheModule (upval)
+				return if t[p2] == Entry then { isFavorited = Result.responseBody ~= nil } else DataCacheModule.getItem(p2).data(false)
 			end)
 		end
 	})
 	
-	local function getServerFavorited(Key) --[[ Line: 77 | Recovered 5 calls inlined by the compiler ]]
+	local function _(p2)
 		-- upvalues: DataCacheModule (copy)
-		local DataResult = DataCacheModule.getItem(Key).data(false)
+		local DataResult = DataCacheModule.getItem(p2).data(false)
 		
 		return if DataResult then DataResult.isFavorited else nil
 	end
 	
-	local function showFavoriteCount(Key, p2, IsFavorited) --[[ Line: 82 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p2, p3, BaselineFavorited)
 		-- upvalues: p1 (copy)
+		local BaselineCount = p3.baselineCount
+		
+		if BaselineCount ~= nil and p1.setFavoriteCount ~= nil then
+			p1.setFavoriteCount(p2, (math.max(0, BaselineCount + (if BaselineFavorited == p3.baselineFavorited then 0 elseif BaselineFavorited then 1 else -1))))
+			
+			return
+		end
+	end
+	
+	local function finishToggle(Key, p2, p3)
+		-- upvalues: Tbl (copy), DataResolverModule (copy), DataCacheModule (copy), p1 (copy)
+		Tbl[Key] = nil
+		DataResolverModule.clearMutation(Key)
+		local DataResult = DataCacheModule.getItem(Key).data(false)
+		local IsFavorited = if DataResult then DataResult.isFavorited else nil
+		
+		if IsFavorited == nil then return end
 		local BaselineCount = p2.baselineCount
 		
 		if BaselineCount ~= nil and p1.setFavoriteCount ~= nil then
 			p1.setFavoriteCount(Key, (math.max(0, BaselineCount + (if IsFavorited == p2.baselineFavorited then 0 elseif IsFavorited then 1 else -1))))
 		end
-	end
-	
-	local function finishToggle(Key, p2, p3)
-		-- upvalues: Tbl (copy), DataResolverModule (copy), DataCacheModule (copy), p1 (copy), showFavoriteCount (copy), getServerFavorited (copy)
-		Tbl[Key] = nil
-		DataResolverModule.clearMutation(Key)
-		local ServerFavorited = getServerFavorited(Key)
-		
-		if ServerFavorited == nil then return end
-		showFavoriteCount(Key, p2, ServerFavorited)
 		local OnSettled: (any) -> () = p2.callbacks and p2.callbacks.onSettled
 		
 		if p2.hasWritten and OnSettled then
-			OnSettled({ type = p3, isFavorited = ServerFavorited })
+			OnSettled({ type = p3, isFavorited = IsFavorited })
 		end
 	end
 	
 	local Callback = nil
 	
-	local function continueToggle(Key, p2, p3) --[[ Line: 109 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: DataCacheModule (copy), finishToggle (copy), Callback (ref), getServerFavorited (copy)
-		local Desired = p2.desired
+	local _ = function(p2, p3, p4)
+		-- upvalues: DataCacheModule (copy), finishToggle (copy), Callback (ref)
+		local DataResult = DataCacheModule.getItem(p2).data(false)
 		
-		if Desired == getServerFavorited(Key) then
-			finishToggle(Key, p2, p3)
+		if p3.desired == (if DataResult then DataResult.isFavorited else nil) then
+			finishToggle(p2, p3, p4)
+			
+			return
 		else
-			Callback(Key, p2)
+			Callback(p2, p3)
 		end
 	end
 	
-	Callback = function(p2, p3)
-		-- upvalues: RequestMarketplaceItemFavoriteUpdateModule (upval), ItemType (copy), Tbl (copy), T (copy), DataCacheModule (copy), finishToggle (copy), Callback (ref), LogResponseErrorFunction (upval), EndpointName (copy), getServerFavorited (copy), getStatusCode (upval)
-		local Desired = p3.desired
-		p3.isWriting = true
-		p3.hasWritten = true
-		local OnWriteStart: (any) -> () = p3.callbacks and p3.callbacks.onWriteStart
+	Callback = function(Key, p2)
+		-- upvalues: RequestMarketplaceItemFavoriteUpdateModule (upval), ItemType (copy), Tbl (copy), t (copy), DataCacheModule (copy), finishToggle (copy), Callback (ref), LogResponseErrorFunction (upval), EndpointName (copy)
+		local Desired = p2.desired
+		p2.isWriting = true
+		p2.hasWritten = true
+		local OnWriteStart: (any) -> () = p2.callbacks and p2.callbacks.onWriteStart
 		
 		if OnWriteStart then
 			OnWriteStart(Desired)
 		end
-		RequestMarketplaceItemFavoriteUpdateModule(ItemType, p2, Desired):andThen(function()
-			-- upvalues: Tbl (upval), p2 (copy), p3 (copy), T (upval), DataCacheModule (upval), Desired (copy), finishToggle (upval), Callback (upval), getServerFavorited (upval)
-			if Tbl[p2] ~= p3 then return end
-			p3.isWriting = false
-			T[p2] = (T[p2] or 0) + 1
-			DataCacheModule.updateItem(p2, { isFavorited = Desired })
-			local Desired1 = p3.desired
+		RequestMarketplaceItemFavoriteUpdateModule(ItemType, Key, Desired):andThen(function()
+			-- upvalues: Tbl (upval), Key (copy), p2 (copy), t (upval), DataCacheModule (upval), Desired (copy), finishToggle (upval), Callback (upval)
+			if Tbl[Key] ~= p2 then return end
+			p2.isWriting = false
+			t[Key] = (t[Key] or 0) + 1
+			DataCacheModule.updateItem(Key, { isFavorited = Desired })
+			local DataResult = DataCacheModule.getItem(Key).data(false)
 			
-			if Desired1 == getServerFavorited(p2) then
-				finishToggle(p2, p3, "success")
+			if p2.desired == (if DataResult then DataResult.isFavorited else nil) then
+				finishToggle(Key, p2, "success")
+				
+				return
 			else
-				Callback(p2, p3)
+				Callback(Key, p2)
 			end
 		end):catch(function(Err)
-			-- upvalues: Tbl (upval), p2 (copy), p3 (copy), LogResponseErrorFunction (upval), EndpointName (upval), Desired (copy), finishToggle (upval), DataCacheModule (upval), Callback (upval), getServerFavorited (upval), getStatusCode (upval)
-			if Tbl[p2] ~= p3 then return end
-			p3.isWriting = false
-			LogResponseErrorFunction(EndpointName, { StatusCode = getStatusCode(Err) })
+			-- upvalues: Tbl (upval), Key (copy), p2 (copy), LogResponseErrorFunction (upval), EndpointName (upval), Desired (copy), finishToggle (upval), DataCacheModule (upval), Callback (upval)
+			if Tbl[Key] ~= p2 then return end
+			p2.isWriting = false
+			LogResponseErrorFunction(EndpointName, {
+				StatusCode = if type(Err) == "table" then Err.StatusCode else nil
+			})
 			
-			if p3.desired == Desired then
-				finishToggle(p2, p3, "error")
+			if p2.desired == Desired then
+				finishToggle(Key, p2, "error")
 				
 				return
 			end
-			local Desired1 = p3.desired
+			local DataResult = DataCacheModule.getItem(Key).data(false)
 			
-			if Desired1 == getServerFavorited(p2) then
-				finishToggle(p2, p3, "success")
+			if p2.desired == (if DataResult then DataResult.isFavorited else nil) then
+				finishToggle(Key, p2, "success")
+				
+				return
 			else
-				Callback(p2, p3)
+				Callback(Key, p2)
 			end
 		end)
 	end
@@ -150,7 +157,7 @@ return function(p1)
 			return DataResolverModule.getOptimisticAndFetchItem(p2)
 		end,
 		toggleFavorite = function(Key, Callbacks): boolean
-			-- upvalues: DataResolverModule (copy), Tbl (copy), p1 (copy), DataCacheModule (copy), finishToggle (copy), Callback (ref), showFavoriteCount (copy), getServerFavorited (copy), continueToggle (copy)
+			-- upvalues: DataResolverModule (copy), Tbl (copy), p1 (copy), DataCacheModule (copy), finishToggle (copy), Callback (ref)
 			local DataResult = DataResolverModule.getOptimisticCachedItem(Key).data(false)
 			
 			if DataResult == nil then
@@ -177,9 +184,19 @@ return function(p1)
 				end
 			end
 			DataResolverModule.setMutation(Key, { isFavorited = NoIsFavorited })
-			showFavoriteCount(Key, Entry, NoIsFavorited)
+			local BaselineCount = Entry.baselineCount
+			
+			if BaselineCount ~= nil and p1.setFavoriteCount ~= nil then
+				p1.setFavoriteCount(Key, (math.max(0, BaselineCount + (if NoIsFavorited == Entry.baselineFavorited then 0 elseif NoIsFavorited then 1 else -1))))
+			end
 			if not Entry.isWriting then
-				continueToggle(Key, Entry, "success")
+				local DataResult1 = DataCacheModule.getItem(Key).data(false)
+				
+				if Entry.desired == (if DataResult1 then DataResult1.isFavorited else nil) then
+					finishToggle(Key, Entry, "success")
+				else
+					Callback(Key, Entry)
+				end
 			end
 			return true
 		end,

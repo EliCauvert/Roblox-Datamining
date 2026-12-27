@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -27,7 +24,7 @@ local function SduiCollectionCarouselItemPlaceholderRow(p1)
 			return UDim2.new(0, Vector.X, 0, Vector.Y)
 		end)
 	end, { p1.itemSizeBinding })
-	local Data = {
+	local config = {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -36,7 +33,7 @@ local function SduiCollectionCarouselItemPlaceholderRow(p1)
 	}
 	local NewItemsPerRow = if p1.carouselPeek > 0 then p1.itemsPerRow + 1 else p1.itemsPerRow
 	for i = 1, NewItemsPerRow do
-		Data[`Item{i}`] = ReactModule.createElement("Frame", {
+		config[`Item{i}`] = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			LayoutOrder = i,
@@ -51,7 +48,7 @@ local function SduiCollectionCarouselItemPlaceholderRow(p1)
 		ClipsDescendants = true,
 		LayoutOrder = p1.layoutOrder,
 		Size = p1.rowSizeBinding
-	}, Data)
+	}, config)
 end
 
 return ReactModule.memo(function(p2)

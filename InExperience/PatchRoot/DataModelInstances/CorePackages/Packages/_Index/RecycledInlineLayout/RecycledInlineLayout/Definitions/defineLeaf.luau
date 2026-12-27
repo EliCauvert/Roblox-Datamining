@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local PropSpecModule = require(RecycledInlineLayout.Definitions.PropSpec)
 local _ = require(RecycledInlineLayout.Types)
 local ElementsModule = require(RecycledInlineLayout.Definitions.Elements)
@@ -12,8 +9,8 @@ return function(p1)
 	assert(type(p1.measure) == "function", `{p1.name}: measure is required`)
 	local NormalizeResult = PropSpecModule.normalize(p1.name, p1.props)
 	
-	for i, Value in NormalizeResult do
-		assert(Value.layout ~= "split" or p1.split ~= nil, `{p1.name}.{i}: a split prop needs split`)
+	for i, value in NormalizeResult do
+		assert(value.layout ~= "split" or p1.split ~= nil, `{p1.name}.{i}: a split prop needs split`)
 	end
 	local Frozen = table.freeze({
 		type = "LeafDefinition",

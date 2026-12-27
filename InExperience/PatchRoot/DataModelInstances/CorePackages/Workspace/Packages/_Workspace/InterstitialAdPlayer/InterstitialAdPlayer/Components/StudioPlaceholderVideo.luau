@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
 local Parent = InterstitialAdPlayer.Parent
 local VideoPlayerModule = require(Parent.VideoPlayer)
 local FoundationModule = require(Parent.Foundation)
@@ -14,12 +11,12 @@ local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local FFlagLuaAppLocalizeStudioPrerollAdModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppLocalizeStudioPrerollAd)
 
 return {
-	create = function(Signal, A: number)
+	create = function(Signal, p1: number)
 		-- upvalues: UseTokensFunction (copy), FFlagLuaAppLocalizeStudioPrerollAdModule (copy), UseLocalizationFunction (copy), ReactModule (copy), VideoPlayerModule (copy), View (copy), Text (copy)
-		local Rounded = math.round(A * 1000)
+		local Rounded = math.round(p1 * 1000)
 		
 		return function(Current)
-			-- upvalues: UseTokensFunction (upval), FFlagLuaAppLocalizeStudioPrerollAdModule (upval), UseLocalizationFunction (upval), ReactModule (upval), VideoPlayerModule (upval), Rounded (copy), Signal (copy), A (copy), View (upval), Text (upval)
+			-- upvalues: UseTokensFunction (upval), FFlagLuaAppLocalizeStudioPrerollAdModule (upval), UseLocalizationFunction (upval), ReactModule (upval), VideoPlayerModule (upval), Rounded (copy), Signal (copy), p1 (copy), View (upval), Text (upval)
 			local UseTokensResult = UseTokensFunction()
 			local UseLocalizationResult = if FFlagLuaAppLocalizeStudioPrerollAdModule then UseLocalizationFunction({
 				Top = "CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder",
@@ -68,15 +65,15 @@ return {
 				end
 			end, { Current.videoPlaybackStateRef })
 			ReactModule.useEffect(function()
-				-- upvalues: Signal (upval), UseRefResult (copy), UseRefResult2 (copy), UseRefResult1 (copy), A (upval)
-				local Connection = Signal:Connect(function(p1)
-					-- upvalues: UseRefResult (upval), UseRefResult2 (upval), UseRefResult1 (upval), A (upval)
+				-- upvalues: Signal (upval), UseRefResult (copy), UseRefResult2 (copy), UseRefResult1 (copy), p1 (upval)
+				local Connection = Signal:Connect(function(p2)
+					-- upvalues: UseRefResult (upval), UseRefResult2 (upval), UseRefResult1 (upval), p1 (upval)
 					local Current = UseRefResult.current
 					
 					if not Current.shouldStartPlayback or UseRefResult2.current > 0 then return end
-					UseRefResult1.current = math.min(A, UseRefResult1.current + p1)
+					UseRefResult1.current = math.min(p1, UseRefResult1.current + p2)
 					
-					if A <= UseRefResult1.current then
+					if p1 <= UseRefResult1.current then
 						UseRefResult2.current += 1
 						
 						if Current.onVideoEnded then

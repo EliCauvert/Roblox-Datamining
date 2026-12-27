@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local ReactModule = require(CorePackages.Packages.React)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
@@ -34,15 +31,13 @@ return ReactModule.memo(function(p1)
 	local UseContextResult = ReactModule.useContext(ProfileWrapperContextModule)
 	local ProfileId = UseContextResult.profileId
 	local ProfileType = UseContextResult.profileType
-	local UseMemoResult = ReactModule.useMemo(function()
+	local UseSignalStateResult = SignalsReactModule.useSignalState(ReactModule.useMemo(function()
 		-- upvalues: PeopleServiceModule (upval)
 		return PeopleServiceModule.getService("FriendStatusStore")
-	end, {})
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	end, {}).getShouldShowFriendButton(p1.userId, (ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), Players (upval)
 		return if p1.userId then Players:GetPlayerByUserId(p1.userId) else nil
-	end, { p1.userId })
-	local UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult.getShouldShowFriendButton(p1.userId, UseMemoResult1))
+	end, { p1.userId }))))
 	local UseDeviceOrientationResult = UseDeviceOrientationFunction()
 	local UseBreakpointXOrLargerResult = UseBreakpointXOrLargerFunction(ResponsiveModule.Keys.Medium)
 	local NoUseBreakpointXOrLargerResult: boolean = UseDeviceOrientationResult == RobloxAppEnumsModule.DeviceOrientationMode.Portrait and not UseBreakpointXOrLargerResult
@@ -77,84 +72,78 @@ return ReactModule.memo(function(p1)
 		end)
 	end, { ProfileId, ProfileType })
 	
-	if UseStateResult then
-		return nil
-	elseif UseStateResult1 then
-		return ReactModule.createElement(View, { tag = "size-full col" }, {
-			BackBar = ReactModule.createElement(View, {
-				tag = "size-full-0 auto-y row padding-xsmall",
-				LayoutOrder = 1
-			}, {
-				BackButton = ReactModule.createElement(IconButton, {
-					icon = IconName.ChevronLargeLeft,
-					onActivated = p1.closePage
-				})
-			}),
-			ErrorMessage = ReactModule.createElement(Text, {
-				tag = "size-full-0 auto-y content-default text-title-medium",
-				Text = "Error loading profile",
-				LayoutOrder = 2
-			})
-		})
-	else
-		return ReactModule.createElement(View, {
-			tag = "size-full padding-bottom-medium",
-			onAbsoluteSizeChanged = UseDynamicSizeMarginModuleResult2
+	return if UseStateResult then nil elseif UseStateResult1 then ReactModule.createElement(View, { tag = "size-full col" }, {
+		BackBar = ReactModule.createElement(View, {
+			tag = "size-full-0 auto-y row padding-xsmall",
+			LayoutOrder = 1
 		}, {
-			BackBar = ReactModule.createElement(View, {
-				tag = "size-full-0 auto-y row padding-xsmall",
-				LayoutOrder = 1
-			}, {
-				BackButton = ReactModule.createElement(IconButton, {
-					icon = IconName.ChevronLargeLeft,
-					onActivated = p1.closePage
-				})
-			}),
-			ScrollView = ReactModule.createElement(ScrollView, {
-				tag = "size-full",
-				LayoutOrder = 2,
-				scroll = {
-					scrollBarVisibility = Visibility.Auto,
-					ScrollingDirection = Enum.ScrollingDirection.Y,
-					CanvasSize = UDim2.fromScale(1, 0),
-					AutomaticCanvasSize = Enum.AutomaticSize.Y,
-					VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar
-				},
-				layout = {
-					FillDirection = Enum.FillDirection.Vertical,
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					Padding = UDim.new(0, UseTokensResult.Padding.XXLarge)
-				},
-				padding = { top = UDim.new(0, 48) }
-			}, {
-				ProfileHeaderContainer = ReactModule.createElement(View, {
-					LayoutOrder = 1,
-					tag = {
-						["size-full-0 auto-y"] = true,
-						["col gap-xxlarge"] = NoUseBreakpointXOrLargerResult
-					}
-				}, {
-					ProfileHeader = ReactModule.createElement(ProfileHeaderModule, { layoutOrder = 1, profileId = ProfileId }),
-					AddConnectionButtonContainer = if UseSignalStateResult then ReactModule.createElement(View, {
-						ZIndex = 2,
-						LayoutOrder = 2,
-						tag = {
-							["size-full-0 auto-y"] = NoUseBreakpointXOrLargerResult,
-							["size-2500-2200 row align-y-center"] = not NoUseBreakpointXOrLargerResult and not UseBreakpointXOrLargerResult,
-							["size-3000-2200 row align-y-center"] = not NoUseBreakpointXOrLargerResult and UseBreakpointXOrLargerResult
-						},
-						padding = if NoUseBreakpointXOrLargerResult then {
-							left = UDim.new(0, UseDynamicSizeMarginModuleResult),
-							right = UDim.new(0, UseDynamicSizeMarginModuleResult)
-						} else nil,
-						AnchorPoint = Vector2.new(1, 0),
-						Position = UDim2.new(1, -UseDynamicSizeMarginModuleResult, 0, 0)
-					}, {
-						AddConnectionButton = ReactModule.createElement(AddConnectionButtonModule, { userId = p1.userId })
-					}) else nil
-				}),
-				CurrentlyWearingCarousel = ReactModule.createElement(CurrentlyWearingModule, { layoutOrder = 3 })
+			BackButton = ReactModule.createElement(IconButton, {
+				icon = IconName.ChevronLargeLeft,
+				onActivated = p1.closePage
 			})
+		}),
+		ErrorMessage = ReactModule.createElement(Text, {
+			tag = "size-full-0 auto-y content-default text-title-medium",
+			Text = "Error loading profile",
+			LayoutOrder = 2
 		})
-	end
+	}) else ReactModule.createElement(View, {
+		tag = "size-full padding-bottom-medium",
+		onAbsoluteSizeChanged = UseDynamicSizeMarginModuleResult2
+	}, {
+		BackBar = ReactModule.createElement(View, {
+			tag = "size-full-0 auto-y row padding-xsmall",
+			LayoutOrder = 1
+		}, {
+			BackButton = ReactModule.createElement(IconButton, {
+				icon = IconName.ChevronLargeLeft,
+				onActivated = p1.closePage
+			})
+		}),
+		ScrollView = ReactModule.createElement(ScrollView, {
+			tag = "size-full",
+			LayoutOrder = 2,
+			scroll = {
+				scrollBarVisibility = Visibility.Auto,
+				ScrollingDirection = Enum.ScrollingDirection.Y,
+				CanvasSize = UDim2.fromScale(1, 0),
+				AutomaticCanvasSize = Enum.AutomaticSize.Y,
+				VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar
+			},
+			layout = {
+				FillDirection = Enum.FillDirection.Vertical,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				Padding = UDim.new(0, UseTokensResult.Padding.XXLarge)
+			},
+			padding = { top = UDim.new(0, 48) }
+		}, {
+			ProfileHeaderContainer = ReactModule.createElement(View, {
+				LayoutOrder = 1,
+				tag = {
+					["size-full-0 auto-y"] = true,
+					["col gap-xxlarge"] = NoUseBreakpointXOrLargerResult
+				}
+			}, {
+				ProfileHeader = ReactModule.createElement(ProfileHeaderModule, { layoutOrder = 1, profileId = ProfileId }),
+				AddConnectionButtonContainer = if UseSignalStateResult then ReactModule.createElement(View, {
+					ZIndex = 2,
+					LayoutOrder = 2,
+					tag = {
+						["size-full-0 auto-y"] = NoUseBreakpointXOrLargerResult,
+						["size-2500-2200 row align-y-center"] = not NoUseBreakpointXOrLargerResult and not UseBreakpointXOrLargerResult,
+						["size-3000-2200 row align-y-center"] = not NoUseBreakpointXOrLargerResult and UseBreakpointXOrLargerResult
+					},
+					padding = if NoUseBreakpointXOrLargerResult then {
+						left = UDim.new(0, UseDynamicSizeMarginModuleResult),
+						right = UDim.new(0, UseDynamicSizeMarginModuleResult)
+					} else nil,
+					AnchorPoint = Vector2.new(1, 0),
+					Position = UDim2.new(1, -UseDynamicSizeMarginModuleResult, 0, 0)
+				}, {
+					AddConnectionButton = ReactModule.createElement(AddConnectionButtonModule, { userId = p1.userId })
+				}) else nil
+			}),
+			CurrentlyWearingCarousel = ReactModule.createElement(CurrentlyWearingModule, { layoutOrder = 3 })
+		})
+	})
 end)

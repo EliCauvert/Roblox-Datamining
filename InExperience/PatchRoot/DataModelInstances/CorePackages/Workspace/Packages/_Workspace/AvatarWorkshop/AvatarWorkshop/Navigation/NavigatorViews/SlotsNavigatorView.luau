@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local LocalizationModule = require(Parent.Localization)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -26,40 +23,38 @@ return function(p1)
 	local RouteNames = {}
 	local ActiveSlotIds = {}
 	
-	for _, Route in Routes do
-		for i, Value in GetInventorySlotsModule(Route.routeName, UseSignalStateResult) do
-			local Key = if i == 1 then Route.key else `{Route.key}_{i}`
+	for _, route in Routes do
+		for i, value in GetInventorySlotsModule(route.routeName, UseSignalStateResult) do
+			local Key = if i == 1 then route.key else `{route.key}_{i}`
 			table.insert(Slots, {
 				id = Key,
-				text = UseLocalizationResult[Route.routeName],
-				slotType = Value.slotType,
-				content = Value.content
+				text = UseLocalizationResult[route.routeName],
+				slotType = value.slotType,
+				content = value.content
 			})
-			RouteNames[Key] = Route.routeName
+			RouteNames[Key] = route.routeName
 			
-			if Route.key == ActiveRouteModule.key then
+			if route.key == ActiveRouteModule.key then
 				ActiveSlotIds[Key] = true
 			end
 		end
 	end
-	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: RouteNames (copy), p1 (copy)
-		if typeof(p2) ~= "string" then return end
-		local RouteName = RouteNames[p2]
-		
-		if RouteName then
-			p1.navigation.navigate(RouteName)
-		end
-	end, { p1.navigation, RouteNames })
 	local Key = p1.navigation.state.key
-	local WorkshopName: string = if Key then `--avatar-workshop-slots-{Key}` else "--avatar-workshop-slots"
 	
 	return ReactModule.createElement(ItemSlotsLayoutModule, {
 		slots = Slots,
 		activeSlotIds = ActiveSlotIds,
-		onSlotActivated = UseResult,
+		onSlotActivated = ReactModule.useCallback(function(p2)
+			-- upvalues: RouteNames (copy), p1 (copy)
+			if typeof(p2) ~= "string" then return end
+			local RouteName = RouteNames[p2]
+			
+			if RouteName then
+				p1.navigation.navigate(RouteName)
+			end
+		end, { p1.navigation, RouteNames }),
 		contentKey = ActiveRouteModule.key,
-		testId = WorkshopName
+		testId = if Key then `--avatar-workshop-slots-{Key}` else "--avatar-workshop-slots"
 	}, {
 		Content = ReactModule.createElement(RoactNavigationModule.RobloxSwitchView, p1)
 	})

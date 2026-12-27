@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.0ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local UnifiedEventLogEnumsModule = require(script.Parent.UnifiedEventLogEnums)
 local _ = require(script.Parent.Generated.UnifiedEventTypes)
 local _ = require(Parent.UnifiedEventEnums)
@@ -18,31 +15,31 @@ local FFlagAXUnifiedEventCounters = require(Parent.AvatarExperienceFlags).FFlagA
 local AXSendPurchaseAttempt = game:DefineFastFlag("AXSendPurchaseAttempt", false)
 local AXUnifiedFilterWidgetLoadedAndUIImpression = game:DefineFastFlag("AXUnifiedFilterWidgetLoadedAndUIImpression", false)
 local AXAlignUnifiedFilterSearchKeyword = game:DefineFastFlag("AXAlignUnifiedFilterSearchKeyword", false)
-local Module = {}
-local Config = {
+local AXUnifiedEventFilterModule = {}
+local config = {
 	AssetTypeIdStringToName = {},
 	BundleTypeIdStringToName = {}
 }
 
-for _, EnumItem in Enum.BundleType:GetEnumItems() do
-	Config.BundleTypeIdStringToName[tostring(EnumItem.Value)] = EnumItem.Name
+for _, enumItem in Enum.BundleType:GetEnumItems() do
+	config.BundleTypeIdStringToName[tostring(enumItem.Value)] = enumItem.Name
 end
-for _, EnumItem1 in Enum.AvatarAssetType:GetEnumItems() do
-	Config.AssetTypeIdStringToName[tostring(EnumItem1.Value)] = EnumItem1.Name
+for _, enumItem1 in Enum.AvatarAssetType:GetEnumItems() do
+	config.AssetTypeIdStringToName[tostring(enumItem1.Value)] = enumItem1.Name
 end
-function Module.hasOrganicData(p1): boolean
+function AXUnifiedEventFilterModule.hasOrganicData(p1): boolean
 	return if p1.assetType or p1.bundleType or p1.organicItemPrice or p1.organicItemWearAfterPurchase or p1.organicItemSaveToMyAvatars or p1.organicAssetIds or p1.organicBundleIds then true else false
 end
 
-function Module.hasWidgetData(p1): boolean
+function AXUnifiedEventFilterModule.hasWidgetData(p1): boolean
 	return if p1.widgetId or p1.widgetType or p1.assetIds or p1.bundleIds or p1.widgetItemIds or p1.organicResultIds or p1.widgetItemPrice or p1.uiTreatmentType or p1.themeId or p1.widgetItemWearAfterPurchase or p1.widgetItemSaveToMyAvatars then true else false
 end
 
-function Module.hasUiElementData(p1): boolean
+function AXUnifiedEventFilterModule.hasUiElementData(p1): boolean
 	return if p1.elementName then true else false
 end
 
-function Module.hasItemId(p1): boolean
+function AXUnifiedEventFilterModule.hasItemId(p1): boolean
 	-- upvalues: FFlagAXEnableUnifiedLoggingAvatarMoment (copy), MarketplaceUnifiedAction (copy), AXUnifiedFilterWidgetLoadedAndUIImpression (copy)
 	local Action = p1.action
 	local ItemId = p1.itemId
@@ -50,7 +47,7 @@ function Module.hasItemId(p1): boolean
 	return FFlagAXEnableUnifiedLoggingAvatarMoment and Action == MarketplaceUnifiedAction.PAGE_EXIT or (Action == MarketplaceUnifiedAction.UNDEFINED_ACTION or Action == MarketplaceUnifiedAction.UI_ELEMENT_CLICK or Action == MarketplaceUnifiedAction.PAGE_VIEW or Action == MarketplaceUnifiedAction.WIDGET_IMPRESSION or AXUnifiedFilterWidgetLoadedAndUIImpression and (Action == MarketplaceUnifiedAction.UI_ELEMENT_IMPRESSION or Action == MarketplaceUnifiedAction.WIDGET_LOADED) or ItemId ~= nil and ItemId ~= "")
 end
 
-function Module.hasValidItemType(p1): boolean
+function AXUnifiedEventFilterModule.hasValidItemType(p1): boolean
 	-- upvalues: MarketplaceUnifiedItemType (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), MarketplaceUnifiedAction (copy), AXUnifiedFilterWidgetLoadedAndUIImpression (copy)
 	local ItemType = p1.itemType
 	
@@ -63,26 +60,26 @@ function Module.hasValidItemType(p1): boolean
 	end
 end
 
-function Module.hasValidAction(p1): boolean
+function AXUnifiedEventFilterModule.hasValidAction(p1): boolean
 	-- upvalues: MarketplaceUnifiedAction (copy)
 	local Action = p1.action
 	
 	return Action ~= nil and Action ~= MarketplaceUnifiedAction.UNDEFINED_ACTION
 end
 
-function Module.hasValidSurface(p1): boolean
+function AXUnifiedEventFilterModule.hasValidSurface(p1): boolean
 	-- upvalues: UnifiedLoggingSurface (copy)
 	local Surface = p1.surface
 	
 	return Surface ~= nil and Surface ~= UnifiedLoggingSurface.UNDEFINED_SURFACE
 end
 
-function Module.hasRequestIdForWidgetLog(p1): boolean
-	-- upvalues: Module (copy)
-	return not Module.hasWidgetData(p1) or p1.requestId ~= nil and p1.requestId ~= ""
+function AXUnifiedEventFilterModule.hasRequestIdForWidgetLog(p1): boolean
+	-- upvalues: AXUnifiedEventFilterModule (copy)
+	return not AXUnifiedEventFilterModule.hasWidgetData(p1) or p1.requestId ~= nil and p1.requestId ~= ""
 end
 
-function Module.hasValidSizeAndPosition(p1): boolean
+function AXUnifiedEventFilterModule.hasValidSizeAndPosition(p1): boolean
 	-- upvalues: FFlagAXFixHomeAvatarsUnifiedPurchase (copy), MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagUserLibrary (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy)
 	local Action = p1.action
 	
@@ -107,7 +104,7 @@ function Module.hasValidSizeAndPosition(p1): boolean
 	end
 end
 
-function Module.hasValidFilter(p1): boolean
+function AXUnifiedEventFilterModule.hasValidFilter(p1): boolean
 	-- upvalues: AXAlignUnifiedFilterSearchKeyword (copy), MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagAXUnifiedImpressionsOnThumbnail (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy), UnifiedEventLogEnumsModule (copy)
 	local Surface = p1.surface
 	local Keyword = p1.keyword
@@ -137,14 +134,14 @@ function Module.hasValidFilter(p1): boolean
 	return (if AXAlignUnifiedFilterSearchKeyword or not Keyword and Surface ~= UnifiedLoggingSurface.SEARCH_RESULTS then true else Surface == UnifiedLoggingSurface.SEARCH_RESULTS and (Keyword ~= nil and Keyword ~= "")) and (IsActionMatch and (IsFilterPriceMatch and NoFilterCreatorsName))
 end
 
-local function isValidPrice(OrganicItemPrice): boolean --[[ Line: 293 | Recovered 2 calls inlined by the compiler ]]
-	local Number: number? = tonumber(OrganicItemPrice)
+local function _(p1): boolean
+	local Number: number? = tonumber(p1)
 	
 	return Number ~= nil and Number >= 0
 end
 
-function Module.hasValidEntityData(p1): boolean
-	-- upvalues: UnifiedLoggingSurface (copy), AXSendPurchaseAttempt (copy), MarketplaceUnifiedAction (copy), Module (copy), FFlagAXUnifiedEventCounters (copy), MarketplaceUnifiedItemType (copy), Config (copy), WidgetUiTreatment (copy), isValidPrice (copy)
+function AXUnifiedEventFilterModule.hasValidEntityData(p1): boolean
+	-- upvalues: UnifiedLoggingSurface (copy), AXSendPurchaseAttempt (copy), MarketplaceUnifiedAction (copy), AXUnifiedEventFilterModule (copy), FFlagAXUnifiedEventCounters (copy), MarketplaceUnifiedItemType (copy), config (copy), WidgetUiTreatment (copy)
 	if p1.surface == UnifiedLoggingSurface.CUSTOMIZE then
 		return true
 	end
@@ -152,9 +149,9 @@ function Module.hasValidEntityData(p1): boolean
 		return true
 	end
 	local Count = 0
-	local HasOrganicData = Module.hasOrganicData(p1)
-	local HasWidgetData = Module.hasWidgetData(p1)
-	local HasUiElementData = Module.hasUiElementData(p1)
+	local HasOrganicData = AXUnifiedEventFilterModule.hasOrganicData(p1)
+	local HasWidgetData = AXUnifiedEventFilterModule.hasWidgetData(p1)
+	local HasUiElementData = AXUnifiedEventFilterModule.hasUiElementData(p1)
 	
 	if HasOrganicData then
 		Count += 1
@@ -169,17 +166,18 @@ function Module.hasValidEntityData(p1): boolean
 		return false
 	end
 	if HasOrganicData then
-		local IsValidPrice = nil
+		local IsNumberAbove = nil
 		if FFlagAXUnifiedEventCounters then
-			IsValidPrice = isValidPrice(p1.organicItemPrice)
+			local Number: number? = tonumber(p1.organicItemPrice)
+			IsNumberAbove = Number ~= nil and Number >= 0
 		else
-			IsValidPrice = p1.organicItemPrice ~= nil and p1.organicItemPrice >= 0
+			IsNumberAbove = p1.organicItemPrice ~= nil and p1.organicItemPrice >= 0
 		end
-		if not IsValidPrice then
+		if not IsNumberAbove then
 			return false
 		elseif p1.itemType ~= MarketplaceUnifiedItemType.LOOK then
-			local HasAssetTypeIdStringToNameEntry: boolean = p1.assetType and Config.AssetTypeIdStringToName[tostring(p1.assetType)] ~= nil
-			local HasBundleTypeIdStringToNameEntry: boolean = p1.bundleType and Config.BundleTypeIdStringToName[tostring(p1.bundleType)] ~= nil
+			local HasAssetTypeIdStringToNameEntry: boolean = p1.assetType and config.AssetTypeIdStringToName[tostring(p1.assetType)] ~= nil
+			local HasBundleTypeIdStringToNameEntry: boolean = p1.bundleType and config.BundleTypeIdStringToName[tostring(p1.bundleType)] ~= nil
 			
 			return if HasAssetTypeIdStringToNameEntry or HasBundleTypeIdStringToNameEntry then true else false
 		elseif p1.action == MarketplaceUnifiedAction.PURCHASE_ATTEMPT then
@@ -205,7 +203,8 @@ function Module.hasValidEntityData(p1): boolean
 		local IsWidgetItemPriceAbove = nil
 		
 		if FFlagAXUnifiedEventCounters then
-			IsWidgetItemPriceAbove = isValidPrice(p1.widgetItemPrice)
+			local Number: number? = tonumber(p1.widgetItemPrice)
+			IsWidgetItemPriceAbove = Number ~= nil and Number >= 0
 		else
 			IsWidgetItemPriceAbove = p1.widgetItemPrice ~= nil and p1.widgetItemPrice >= 0
 		end
@@ -216,16 +215,16 @@ function Module.hasValidEntityData(p1): boolean
 	end
 end
 
-function Module.filter(p1, p2)
-	-- upvalues: Module (copy), FFlagAXUnifiedEventCounters (copy), MarketplaceUnifiedAction (copy), SendAXCounterV2Module (copy), UnifiedLoggingSurface (copy)
-	local HasItemId = Module.hasItemId(p1)
-	local HasValidItemType = Module.hasValidItemType(p1)
-	local HasValidAction = Module.hasValidAction(p1)
-	local HasValidSurface = Module.hasValidSurface(p1)
-	local HasRequestIdForWidgetLog = Module.hasRequestIdForWidgetLog(p1)
-	local HasValidSizeAndPosition = Module.hasValidSizeAndPosition(p1)
-	local HasValidFilter = Module.hasValidFilter(p1)
-	local HasValidEntityData = Module.hasValidEntityData(p1)
+function AXUnifiedEventFilterModule.filter(p1, p2)
+	-- upvalues: AXUnifiedEventFilterModule (copy), FFlagAXUnifiedEventCounters (copy), MarketplaceUnifiedAction (copy), SendAXCounterV2Module (copy), UnifiedLoggingSurface (copy)
+	local HasItemId = AXUnifiedEventFilterModule.hasItemId(p1)
+	local HasValidItemType = AXUnifiedEventFilterModule.hasValidItemType(p1)
+	local HasValidAction = AXUnifiedEventFilterModule.hasValidAction(p1)
+	local HasValidSurface = AXUnifiedEventFilterModule.hasValidSurface(p1)
+	local HasRequestIdForWidgetLog = AXUnifiedEventFilterModule.hasRequestIdForWidgetLog(p1)
+	local HasValidSizeAndPosition = AXUnifiedEventFilterModule.hasValidSizeAndPosition(p1)
+	local HasValidFilter = AXUnifiedEventFilterModule.hasValidFilter(p1)
+	local HasValidEntityData = AXUnifiedEventFilterModule.hasValidEntityData(p1)
 	local HasValidEntityData1 = HasItemId and (HasValidItemType and (HasValidAction and (HasValidSurface and (HasRequestIdForWidgetLog and (HasValidSizeAndPosition and (HasValidFilter and HasValidEntityData))))))
 	
 	if FFlagAXUnifiedEventCounters and p2 ~= nil and p2.skipReporting then
@@ -285,4 +284,4 @@ function Module.filter(p1, p2)
 	return HasValidEntityData1
 end
 
-return Module
+return AXUnifiedEventFilterModule

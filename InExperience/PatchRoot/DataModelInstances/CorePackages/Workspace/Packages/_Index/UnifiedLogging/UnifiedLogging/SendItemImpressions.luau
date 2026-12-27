@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local UnifiedLogging = script:FindFirstAncestor("UnifiedLogging")
 local Parent = UnifiedLogging.Parent
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -28,35 +25,35 @@ local function v17(EntryIndexes, p1, ContentType, Count: number, CollectionPosit
 	local List4 = {}
 	local List5 = {}
 	
-	for _, EntryIndex in EntryIndexes do
-		local v1 = p1 and p1[EntryIndex] or nil
+	for _, entryIndex in EntryIndexes do
+		local v1 = p1 and p1[entryIndex] or nil
 		
 		if v1 == nil then
-			DiscoveryEventErrorLogger.reportError("SendItemImpressionsEventNilEntry", `Entry at index {EntryIndex} was nil when sending item impressions for collection {CollectionId}`, { entryIndex = EntryIndex, collectionId = CollectionId })
+			DiscoveryEventErrorLogger.reportError("SendItemImpressionsEventNilEntry", `Entry at index {entryIndex} was nil when sending item impressions for collection {CollectionId}`, { entryIndex = entryIndex, collectionId = CollectionId })
 			continue
 		end
 		table.insert(List, v1.id)
-		table.insert(List1, EntryIndex)
-		table.insert(List3, EntryIndex)
+		table.insert(List1, entryIndex)
+		table.insert(List3, entryIndex)
 		local Ceiled = nil
-		local EntryIndex1 = nil
+		local EntryIndex = nil
 		
 		if Count and Count > 0 then
-			Ceiled = math.ceil(EntryIndex / Count)
-			EntryIndex1 = EntryIndex % Count
+			Ceiled = math.ceil(entryIndex / Count)
+			EntryIndex = entryIndex % Count
 			
-			if EntryIndex1 == 0 then
-				EntryIndex1 = Count
+			if EntryIndex == 0 then
+				EntryIndex = Count
 			end
 			table.insert(List2, Ceiled)
 		else
 			ArgCheckModule.assert(Count ~= 0)
 			Ceiled = 1
-			EntryIndex1 = EntryIndex
+			EntryIndex = entryIndex
 		end
 		if p2 then
 			table.insert(List4, p2 + Ceiled - 1)
-			table.insert(List5, EntryIndex1)
+			table.insert(List5, EntryIndex)
 		end
 	end
 	local CountList = #List
@@ -71,7 +68,7 @@ local function v17(EntryIndexes, p1, ContentType, Count: number, CollectionPosit
 	if #List5 > 0 then
 		ArgCheckModule.assert(CountList == #List5)
 	end
-	local Data = {
+	local config = {
 		contentType = ContentType,
 		itemIds = table.concat(List, ","),
 		itemPositions = table.concat(List1, ","),
@@ -84,15 +81,15 @@ local function v17(EntryIndexes, p1, ContentType, Count: number, CollectionPosit
 	}
 	
 	if #List2 > 0 then
-		Data.rowNumbers = table.concat(List2, ",")
+		config.rowNumbers = table.concat(List2, ",")
 	end
 	if #List4 > 0 then
-		Data.feedRowNumbers = table.concat(List4, ",")
+		config.feedRowNumbers = table.concat(List4, ",")
 	end
 	if #List5 > 0 then
-		Data.positionsInRow = table.concat(List5, ",")
+		config.positionsInRow = table.concat(List5, ",")
 	end
-	return Data
+	return config
 end
 
 local function v18(List, p3, SourceCarousel)
@@ -101,8 +98,8 @@ local function v18(List, p3, SourceCarousel)
 	local List2 = {}
 	local List3 = {}
 	
-	for _, Value in List do
-		local v2 = p3 and p3[Value] or nil
+	for _, value in List do
+		local v2 = p3 and p3[value] or nil
 		
 		if v2 ~= nil then
 			if FFlagLuaAppDesktopFriendCarouselClicks then
@@ -186,11 +183,11 @@ return {
 			if not p14 or #p14 == 0 then return end
 			if p15 and #p15 ~= 0 then
 				local User = ContentTypeModule.User
-				local v5 = v17(p14, p15, User, #p15, CollectionPosition, SortId)
-				ItemImpressionsEventModule(EventIngest, p16, User, (CryoModule.Dictionary.union(v5, (v18(p14, p15, SourceCarousel)))))
+				ItemImpressionsEventModule(EventIngest, p16, User, (CryoModule.Dictionary.union(v17(p14, p15, User, #p15, CollectionPosition, SortId), (v18(p14, p15, SourceCarousel)))))
 				
 				return
 			end
+			return
 		elseif FFlagLuaAppDesktopFriendCarouselClicks then
 			DiscoveryEventErrorLogger.reportError("SendItemImpressionsService", `Event Ingest or App Analytics was nil when trying to send itemImpressions for collection {SortId}`, {
 				eventIngest = EventIngest,
@@ -211,8 +208,7 @@ return {
 		if not p18 or #p18 == 0 then return end
 		if not p19 or #p19 == 0 then return end
 		if not p20 then return end
-		local v6 = v17(p18, p19, ContentType, p22, CollectionPosition, CollectionId, p20.totalNumberOfItems, p20.collectionComponentType, nil, p23)
-		local JoinResult = CryoModule.Dictionary.join(p20, BuildItemMetadataFieldsModule(p18, p19, CollectionId), v6)
+		local JoinResult = CryoModule.Dictionary.join(p20, BuildItemMetadataFieldsModule(p18, p19, CollectionId), (v17(p18, p19, ContentType, p22, CollectionPosition, CollectionId, p20.totalNumberOfItems, p20.collectionComponentType, nil, p23)))
 		local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
 		
 		if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then
@@ -224,6 +220,8 @@ return {
 		end
 		if p24 then
 			SduiCustomImpressionsEventModule(p24, p21, JoinResult)
+			
+			return
 		else
 			ItemImpressionsEventModule(p17, p21, ContentType, JoinResult)
 		end

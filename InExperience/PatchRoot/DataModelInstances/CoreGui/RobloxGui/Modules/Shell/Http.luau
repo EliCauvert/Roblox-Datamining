@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local UtilityModule = require(Modules.Shell.Utility)
@@ -10,7 +7,7 @@ local Replaced = string.gsub(string.gsub(game:GetService("ContentProvider").Base
 local _ = string.gsub(Replaced, "https://www.", "https://accountsettings.")
 local GetFStringAppLocationForAppPresenceModule = require(Modules.Shell.Flags.GetFStringAppLocationForAppPresence)
 
-local function decodeJSON(p1) --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: HttpService (copy)
 	if p1 == nil or #p1 == 0 then
 		return nil
@@ -24,7 +21,7 @@ local function decodeJSON(p1) --[[ Line: 47 | Recovered 1 call inlined by the co
 	end
 end
 
-local function rbxGetAsync(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy)
@@ -47,7 +44,7 @@ local function rbxGetAsync(p1, p2)
 	end
 end
 
-local function rbxPostAsync(p1, p2, p3)
+local _ = function(p1, p2, p3)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy), p2 (copy), p3 (copy)
@@ -68,7 +65,7 @@ local function rbxPostAsync(p1, p2, p3)
 	end
 end
 
-local function rbxApiGetAsync(ApiUrlPath)
+local _ = function(ApiUrlPath)
 	-- upvalues: HttpRbxApiService (copy), HttpService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: HttpRbxApiService (upval), ApiUrlPath (copy)
@@ -89,7 +86,7 @@ local function rbxApiGetAsync(ApiUrlPath)
 	end
 end
 
-local function rbxApiPostAsync(ApiUrlPath, Data, Priority, ContentType)
+local _ = function(ApiUrlPath, Data, Priority, ContentType)
 	-- upvalues: HttpRbxApiService (copy), HttpService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: HttpRbxApiService (upval), ApiUrlPath (copy), Data (copy), Priority (copy), ContentType (copy)
@@ -110,7 +107,7 @@ local function rbxApiPostAsync(ApiUrlPath, Data, Priority, ContentType)
 	end
 end
 
-local function rbxApiPostAsyncFullUrl(p1, p2, p3, p4)
+local _ = function(p1, p2, p3, p4)
 	-- upvalues: HttpRbxApiService (copy), HttpService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: HttpRbxApiService (upval), p1 (copy), p2 (copy), p3 (copy), p4 (copy)
@@ -131,15 +128,25 @@ local function rbxApiPostAsyncFullUrl(p1, p2, p3, p4)
 	end
 end
 
-local function rbxRequestInternal(Options)
-	-- upvalues: UtilityModule (copy), HttpService (copy), decodeJSON (copy)
+local _ = function(Options)
+	-- upvalues: UtilityModule (copy), HttpService (copy)
 	local v1 = nil
 	local SignalResult = UtilityModule.Signal()
 	HttpService:RequestInternal(Options):Start(function(p1, p2)
-		-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy), decodeJSON (upval)
-		if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+		-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
+		if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 			local Body = p2.Body
-			local v2 = decodeJSON(Body)
+			local v2 = nil
+			
+			if Body == nil or #Body == 0 then
+				v2 = nil
+			else
+				local Success, Result = pcall(function()
+					-- upvalues: HttpService (upval), Body (copy)
+					return HttpService:JSONDecode(Body)
+				end)
+				v2 = if Success then Result else nil
+			end
 			v1 = v2
 		end
 		SignalResult:fire()
@@ -154,8 +161,8 @@ local function buildServiceUrl(Text): string
 	return string.gsub(Replaced, "https://www.", "https://" .. Text .. ".")
 end
 
-local function isStringNilOrEmpty(Input): boolean --[[ Line: 149 | Recovered 4 calls inlined by the compiler ]]
-	return Input == nil or #Input == 0
+local _ = function(p1): boolean
+	return p1 == nil or #p1 == 0
 end
 
 return {
@@ -267,7 +274,7 @@ return {
 	end,
 	PostExperienceGuidelines = function(UniverseId)
 		-- upvalues: buildServiceUrl (copy), HttpService (copy), UtilityModule (copy)
-		local Data = {
+		local config = {
 			Method = "POST",
 			Url = string.format("%sexperience-guidelines-api/experience-guidelines/get-age-recommendation", buildServiceUrl("apis")),
 			Body = HttpService:JSONEncode({ universeId = UniverseId }),
@@ -278,11 +285,21 @@ return {
 		}
 		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
-		HttpService:RequestInternal(Data):Start(function(p1, p2)
+		HttpService:RequestInternal(config):Start(function(p1, p2)
 			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v2 = decodeJSON(Body)
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
 				v1 = v2
 			end
 			SignalResult:fire()
@@ -424,11 +441,11 @@ return {
 	PostFavoriteToggleAsync = function(p1)
 		-- upvalues: Replaced (ref), HttpService (copy)
 		local Text = Replaced .. "favorite/toggle?assetID=" .. tostring(p1)
-		local Str = "favoriteToggle"
-		local v1 = nil
+		local v1 = "favoriteToggle"
+		local v2 = nil
 		local Success, Result = pcall(function()
-			-- upvalues: Text (copy), Str (copy), v1 (copy)
-			return game:HttpPostAsync(Text, Str, v1)
+			-- upvalues: Text (copy), v1 (copy), v2 (copy)
+			return game:HttpPostAsync(Text, v1, v2)
 		end)
 		
 		if not Success then
@@ -447,11 +464,11 @@ return {
 	PostGameVoteAsync = function(p1, p2)
 		-- upvalues: Replaced (ref), HttpService (copy)
 		local Text = Replaced .. "voting/vote?assetId=" .. tostring(p1) .. "&vote=" .. tostring(p2)
-		local Str = "vote"
-		local v1 = nil
+		local v1 = "vote"
+		local v2 = nil
 		local Success, Result = pcall(function()
-			-- upvalues: Text (copy), Str (copy), v1 (copy)
-			return game:HttpPostAsync(Text, Str, v1)
+			-- upvalues: Text (copy), v1 (copy), v2 (copy)
+			return game:HttpPostAsync(Text, v1, v2)
 		end)
 		
 		if not Success then
@@ -492,17 +509,27 @@ return {
 	end,
 	GetCrossplayEnabledStatusAsync = function()
 		-- upvalues: buildServiceUrl (copy), UtilityModule (copy), HttpService (copy)
-		local Data = {
+		local config = {
 			Method = "GET",
 			Url = string.format("%suser-settings-api/v1/user-settings?requestedUserSettings=xboxCrossPlayStatusIsEnabled", buildServiceUrl("apis"))
 		}
 		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
-		HttpService:RequestInternal(Data):Start(function(p1, p2)
+		HttpService:RequestInternal(config):Start(function(p1, p2)
 			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v2 = decodeJSON(Body)
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
 				v1 = v2
 			end
 			SignalResult:fire()
@@ -513,7 +540,7 @@ return {
 	end,
 	PostCrossplayStatusAsync = function(XboxCrossPlayStatusIsEnabled)
 		-- upvalues: buildServiceUrl (copy), HttpService (copy), UtilityModule (copy)
-		local Data = {
+		local config = {
 			Method = "POST",
 			Url = string.format("%suser-settings-api/v1/user-settings", buildServiceUrl("apis")),
 			Body = HttpService:JSONEncode({
@@ -526,11 +553,21 @@ return {
 		}
 		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
-		HttpService:RequestInternal(Data):Start(function(p1, p2)
+		HttpService:RequestInternal(config):Start(function(p1, p2)
 			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v2 = decodeJSON(Body)
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
 				v1 = v2
 			end
 			SignalResult:fire()
@@ -669,7 +706,7 @@ return {
 	end,
 	SetWearingAssetsAsync = function(AssetIds)
 		-- upvalues: HttpService (copy), buildServiceUrl (copy), UtilityModule (copy)
-		local Data = {
+		local config = {
 			Method = "POST",
 			Url = string.format("%s/v1/avatar/set-wearing-assets", buildServiceUrl("avatar")),
 			Body = HttpService:JSONEncode({ assetIds = AssetIds }),
@@ -677,11 +714,21 @@ return {
 		}
 		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
-		HttpService:RequestInternal(Data):Start(function(p1, p2)
+		HttpService:RequestInternal(config):Start(function(p1, p2)
 			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v2 = decodeJSON(Body)
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
 				v1 = v2
 			end
 			SignalResult:fire()
@@ -826,17 +873,27 @@ return {
 	end,
 	GetConsecutiveDaysLoggedInAsync = function()
 		-- upvalues: buildServiceUrl (copy), UtilityModule (copy), HttpService (copy)
-		local Data = {
+		local config = {
 			Method = "GET",
 			Url = string.format("%sv1/xbox/get-login-consecutive-days", buildServiceUrl("auth"))
 		}
 		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
-		HttpService:RequestInternal(Data):Start(function(p1, p2)
+		HttpService:RequestInternal(config):Start(function(p1, p2)
 			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v2 = decodeJSON(Body)
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
 				v1 = v2
 			end
 			SignalResult:fire()
@@ -846,48 +903,66 @@ return {
 		return v1
 	end,
 	IsValidUsername = function(Input, p1)
-		-- upvalues: Replaced (ref), HttpService (copy), UtilityModule (copy), isStringNilOrEmpty (copy)
-		if isStringNilOrEmpty(Input) or isStringNilOrEmpty(p1) then return end
-		local v1 = HttpService:UrlEncode(Input)
-		local v2 = nil
+		-- upvalues: Replaced (ref), HttpService (copy), UtilityModule (copy)
+		if Input == nil or #Input == 0 or (p1 == nil or #p1 == 0) then return end
+		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
 		HttpService:RequestInternal({
 			Method = "GET",
-			Url = string.format("%sv2/usernames/validate?request.username=%s&request.birthday=%s", string.gsub(Replaced, "https://www.", "https://auth."), v1, p1)
+			Url = string.format("%sv2/usernames/validate?request.username=%s&request.birthday=%s", string.gsub(Replaced, "https://www.", "https://auth."), HttpService:UrlEncode(Input), p1)
 		}):Start(function(p2, p3)
-			-- upvalues: v2 (ref), HttpService (upval), SignalResult (copy)
-			if p2 and p3.StatusCode ~= 401 and not (p3.StatusCode < 200) and not (p3.StatusCode >= 400) then
+			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
+			if p2 and p3.StatusCode ~= 401 and p3.StatusCode >= 200 and p3.StatusCode < 400 then
 				local Body = p3.Body
-				local v3 = decodeJSON(Body)
-				v2 = v3
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
+				v1 = v2
 			end
 			SignalResult:fire()
 		end)
 		SignalResult:wait()
 		
-		return v2
+		return v1
 	end,
 	IsValidPassword = function(Input, Input1)
-		-- upvalues: Replaced (ref), HttpService (copy), UtilityModule (copy), isStringNilOrEmpty (copy)
-		if isStringNilOrEmpty(Input) or isStringNilOrEmpty(Input1) then return end
-		local v1 = HttpService:UrlEncode(Input)
-		local v2 = nil
+		-- upvalues: Replaced (ref), HttpService (copy), UtilityModule (copy)
+		if Input == nil or #Input == 0 or (Input1 == nil or #Input1 == 0) then return end
+		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
 		HttpService:RequestInternal({
 			Method = "GET",
-			Url = string.format("%sv2/passwords/validate?request.username=%s&request.password=%s", string.gsub(Replaced, "https://www.", "https://auth."), v1, HttpService:UrlEncode(Input1))
+			Url = string.format("%sv2/passwords/validate?request.username=%s&request.password=%s", string.gsub(Replaced, "https://www.", "https://auth."), HttpService:UrlEncode(Input), HttpService:UrlEncode(Input1))
 		}):Start(function(p1, p2)
-			-- upvalues: v2 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v3 = decodeJSON(Body)
-				v2 = v3
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
+				v1 = v2
 			end
 			SignalResult:fire()
 		end)
 		SignalResult:wait()
 		
-		return v2
+		return v1
 	end,
 	PostSponsoredGameClickAsync = function(p1)
 		-- upvalues: buildServiceUrl (copy), HttpService (copy)
@@ -913,17 +988,27 @@ return {
 	end,
 	GetUserVoteCountFromVotingApiAsync = function()
 		-- upvalues: buildServiceUrl (copy), UtilityModule (copy), HttpService (copy)
-		local Data = {
+		local config = {
 			Method = "GET",
 			Url = string.format("%svoting-api/user/get-vote-count?targetType=Place", buildServiceUrl("apis"))
 		}
 		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
-		HttpService:RequestInternal(Data):Start(function(p1, p2)
+		HttpService:RequestInternal(config):Start(function(p1, p2)
 			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v2 = decodeJSON(Body)
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
 				v1 = v2
 			end
 			SignalResult:fire()
@@ -957,7 +1042,7 @@ return {
 	end,
 	CheckCrossDeviceLoginStatus = function(Code, PrivateKey)
 		-- upvalues: buildServiceUrl (copy), HttpService (copy), UtilityModule (copy)
-		local Data = {
+		local config = {
 			Method = "POST",
 			Url = string.format("%sauth-token-service/v1/login/status", buildServiceUrl("apis")),
 			Body = HttpService:JSONEncode({ code = Code, privateKey = PrivateKey }),
@@ -968,11 +1053,21 @@ return {
 		}
 		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
-		HttpService:RequestInternal(Data):Start(function(p1, p2)
+		HttpService:RequestInternal(config):Start(function(p1, p2)
 			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v2 = decodeJSON(Body)
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
 				v1 = v2
 			end
 			SignalResult:fire()
@@ -983,7 +1078,7 @@ return {
 	end,
 	CancelCrossDeviceLogin = function(Code)
 		-- upvalues: buildServiceUrl (copy), HttpService (copy), UtilityModule (copy)
-		local Data = {
+		local config = {
 			Method = "POST",
 			Url = string.format("%sauth-token-service/v1/login/cancel", buildServiceUrl("apis")),
 			Body = HttpService:JSONEncode({ code = Code }),
@@ -994,11 +1089,21 @@ return {
 		}
 		local v1 = nil
 		local SignalResult = UtilityModule.Signal()
-		HttpService:RequestInternal(Data):Start(function(p1, p2)
+		HttpService:RequestInternal(config):Start(function(p1, p2)
 			-- upvalues: v1 (ref), HttpService (upval), SignalResult (copy)
-			if p1 and p2.StatusCode ~= 401 and not (p2.StatusCode < 200) and not (p2.StatusCode >= 400) then
+			if p1 and p2.StatusCode ~= 401 and p2.StatusCode >= 200 and p2.StatusCode < 400 then
 				local Body = p2.Body
-				local v2 = decodeJSON(Body)
+				local v2 = nil
+				
+				if Body == nil or #Body == 0 then
+					v2 = nil
+				else
+					local Success, Result = pcall(function()
+						-- upvalues: HttpService (upval), Body (copy)
+						return HttpService:JSONDecode(Body)
+					end)
+					v2 = if Success then Result else nil
+				end
 				v1 = v2
 			end
 			SignalResult:fire()

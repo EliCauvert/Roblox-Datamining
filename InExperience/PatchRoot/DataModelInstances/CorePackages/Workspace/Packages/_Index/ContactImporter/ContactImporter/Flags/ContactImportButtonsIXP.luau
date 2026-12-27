@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local RoactAppExperimentModule = require(script:FindFirstAncestor("ContactImporter").Parent.RoactAppExperiment)
-local ContactImportLayer = game:DefineFastString("ContactImportLayer", "Social.ContactList")
+﻿local ContactImportLayer = game:DefineFastString("ContactImportLayer", "Social.ContactList")
 local ContactImportGreenFindFriendsButtonExperimentVariable = game:DefineFastString("ContactImportGreenFindFriendsButtonExperimentVariable", "green_find_friends_button")
 local ContactImportRemoveCloseButtonExperimentVariable = game:DefineFastString("ContactImportRemoveCloseButtonExperimentVariable", "remove_close_button")
-local UseUserExperimentFunction = RoactAppExperimentModule.useUserExperiment
+local UseUserExperimentFunction = require(script:FindFirstAncestor("ContactImporter").Parent.RoactAppExperiment).useUserExperiment
 
 local function IsGreenFindFriendsButtonExperimentEnabled(p1): boolean
 	-- upvalues: ContactImportLayer (copy), ContactImportGreenFindFriendsButtonExperimentVariable (copy)

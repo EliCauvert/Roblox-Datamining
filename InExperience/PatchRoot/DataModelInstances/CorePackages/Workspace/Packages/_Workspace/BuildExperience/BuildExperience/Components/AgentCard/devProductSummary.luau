@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local LocalizationModule = require(BuildExperience.Parent.Localization)
 local _ = require(BuildExperience.Chat.chatTypes)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
@@ -11,14 +8,14 @@ local FFlagCreatorAgentChatMonetizationToolHelpersModule = require(BuildExperien
 local FFlagBuildExperienceMonetizationCardFixesModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationCardFixes)
 local LocalizationService = game:GetService("LocalizationService")
 local NumberLocalization = LocalizationModule.NumberLocalization
-local Data = {
+local config = {
 	title = LocalizationStringsModule.AGENT_DEV_PRODUCT_TITLE,
 	create = LocalizationStringsModule.AGENT_DEV_PRODUCT_CREATE,
 	update = LocalizationStringsModule.AGENT_DEV_PRODUCT_UPDATE,
 	activate = LocalizationStringsModule.AGENT_DEV_PRODUCT_ACTIVATE,
 	deactivate = LocalizationStringsModule.AGENT_DEV_PRODUCT_DEACTIVATE
 }
-local Data1 = {
+local config1 = {
 	gamePass = {
 		title = LocalizationStringsModule.AGENT_GAME_PASS_TITLE,
 		create = LocalizationStringsModule.AGENT_GAME_PASS_CREATE,
@@ -37,43 +34,45 @@ local Data1 = {
 		delete = LocalizationStringsModule.AGENT_SUBSCRIPTION_DELETE
 	}
 }
-local Data2 = {
+local config2 = {
 	consumable = LocalizationStringsModule.AGENT_SUBSCRIPTION_PRODUCT_TYPE_CONSUMABLE,
 	currency = LocalizationStringsModule.AGENT_SUBSCRIPTION_PRODUCT_TYPE_CURRENCY,
 	durable = LocalizationStringsModule.AGENT_SUBSCRIPTION_PRODUCT_TYPE_DURABLE
 }
 
-local function idActionKey(p1, p2) --[[ Line: 74 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2)
 	return if p2.action == "create" or p2.action == "update" or p2.action == "title" then nil elseif p2.action == "deactivate" and p2.cancelRenewals == true and p1.deactivateCancelRenewals ~= nil then p1.deactivateCancelRenewals else p1[p2.action]
 end
 
-local function itemIdText(p1) --[[ Line: 84 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1)
 	return p1.itemId or tostring(p1.productId)
 end
 
-local function formatSummary(p1, AgentDevProductDescription, p2)
-	return p1:Format(AgentDevProductDescription, p2)
+local function formatSummary(p1, AGENTDEVPRODUCTDESCRIPTION, p2)
+	return p1:Format(AGENTDEVPRODUCTDESCRIPTION, p2)
 end
 
-local function formatPrice(p1)
+local _ = function(p1)
 	-- upvalues: NumberLocalization (copy), LocalizationService (copy)
 	return NumberLocalization.localize(tostring(p1), LocalizationService.RobloxLocaleId)
 end
 
 local function kindText(p1, p2)
-	-- upvalues: formatSummary (copy), LocalizationStringsModule (copy), Data1 (copy), Data (copy)
+	-- upvalues: formatSummary (copy), LocalizationStringsModule (copy), config1 (copy), config (copy)
 	return formatSummary(p2, LocalizationStringsModule.AGENT_SUBSCRIPTION_PRODUCT_TYPE, {
-		PRODUCT_TYPE = p2:Format((if p1.itemKind == nil then Data else Data1[p1.itemKind] or Data).title, {})
+		PRODUCT_TYPE = p2:Format((if p1.itemKind == nil then config else config1[p1.itemKind] or config).title, {})
 	})
 end
 
 local function appendSubscriptionProductType(List, p1, p2)
-	-- upvalues: Data2 (copy), formatSummary (copy), LocalizationStringsModule (copy)
+	-- upvalues: config2 (copy), formatSummary (copy), LocalizationStringsModule (copy)
 	if p1.itemKind ~= "subscription" or p1.productType == nil then return end
-	local Entry = Data2[p1.productType]
+	local Entry = config2[p1.productType]
 	
 	if Entry ~= nil then
 		table.insert(List, formatSummary(p2, LocalizationStringsModule.AGENT_SUBSCRIPTION_PRODUCT_TYPE, { PRODUCT_TYPE = p2:Format(Entry, {}) }))
+		
+		return
 	end
 end
 
@@ -98,7 +97,10 @@ local function devProductSummaryText(p1, p2, p3, p4)
 			table.insert(List, formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_DESCRIPTION, { DESCRIPTION = p1.description }))
 		end
 		return table.concat(List, "\n")
-	elseif Action == "update" then
+	else
+		if Action ~= "update" then
+			return if Action == "activate" then formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_ACTIVATE, { PRODUCT_ID = tostring(p1.productId) }) elseif Action == "deactivate" then formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_DEACTIVATE, { PRODUCT_ID = tostring(p1.productId) }) else formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_MANAGE, {})
+		end
 		local List = {
 			formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_UPDATE, { PRODUCT_ID = tostring(p1.productId) })
 		}
@@ -115,19 +117,13 @@ local function devProductSummaryText(p1, p2, p3, p4)
 			}))
 		end
 		return table.concat(List, "\n")
-	elseif Action == "activate" then
-		return formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_ACTIVATE, { PRODUCT_ID = tostring(p1.productId) })
-	elseif Action == "deactivate" then
-		return formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_DEACTIVATE, { PRODUCT_ID = tostring(p1.productId) })
-	else
-		return formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_MANAGE, {})
 	end
 end
 
 local function itemSummaryText(p1, p2, p3, p4)
-	-- upvalues: Data1 (copy), Data (copy), NumberLocalization (copy), LocalizationService (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), formatSummary (copy), LocalizationStringsModule (copy), FFlagBuildExperienceMonetizationCardFixesModule (copy), kindText (copy), appendSubscriptionProductType (copy), itemIdText (copy), idActionKey (copy)
+	-- upvalues: config1 (copy), config (copy), NumberLocalization (copy), LocalizationService (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), formatSummary (copy), LocalizationStringsModule (copy), FFlagBuildExperienceMonetizationCardFixesModule (copy), kindText (copy), appendSubscriptionProductType (copy)
 	local Action = p1.action
-	local Data2 = if p1.itemKind == nil then Data else Data1[p1.itemKind] or Data
+	local Config = if p1.itemKind == nil then config else config1[p1.itemKind] or config
 	
 	if Action == "create" then
 		local Name = p1.name or p3
@@ -135,7 +131,7 @@ local function itemSummaryText(p1, p2, p3, p4)
 		local List = if FFlagBuildExperienceMonetizationNativeUIModule then {
 			formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_PRICE, { PRICE = LocalizeResult })
 		} else {
-			formatSummary(p2, Data2.create, { NAME = Name, PRICE = LocalizeResult })
+			formatSummary(p2, Config.create, { NAME = Name, PRICE = LocalizeResult })
 		}
 		
 		if FFlagBuildExperienceMonetizationCardFixesModule and FFlagBuildExperienceMonetizationNativeUIModule then
@@ -150,9 +146,14 @@ local function itemSummaryText(p1, p2, p3, p4)
 			table.insert(List, formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_DESCRIPTION, { DESCRIPTION = p1.description }))
 		end
 		return table.concat(List, "\n")
-	elseif Action == "update" then
+	else
+		if Action ~= "update" then
+			local DeactivateCancelRenewals = if p1.action == "create" or p1.action == "update" or p1.action == "title" then nil elseif p1.action == "deactivate" and p1.cancelRenewals == true and Config.deactivateCancelRenewals ~= nil then Config.deactivateCancelRenewals else Config[p1.action]
+			
+			return if DeactivateCancelRenewals == nil then formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_MANAGE, {}) else formatSummary(p2, DeactivateCancelRenewals, { PRODUCT_ID = p1.itemId or tostring(p1.productId) })
+		end
 		local List = {
-			formatSummary(p2, Data2.update, { PRODUCT_ID = itemIdText(p1) })
+			formatSummary(p2, Config.update, { PRODUCT_ID = p1.itemId or tostring(p1.productId) })
 		}
 		
 		if p1.name ~= nil then
@@ -167,28 +168,20 @@ local function itemSummaryText(p1, p2, p3, p4)
 			}))
 		end
 		return table.concat(List, "\n")
-	else
-		local IdActionKeyResult = idActionKey(Data2, p1)
-		
-		if IdActionKeyResult == nil then
-			return formatSummary(p2, LocalizationStringsModule.AGENT_DEV_PRODUCT_MANAGE, {})
-		else
-			return formatSummary(p2, IdActionKeyResult, { PRODUCT_ID = itemIdText(p1) })
-		end
 	end
 end
 
 return {
 	summaryKeys = function(p1)
-		-- upvalues: Data1 (copy), Data (copy)
+		-- upvalues: config1 (copy), config (copy)
 		local Entry = nil
 		if p1.itemKind == nil then
-			Entry = Data
+			Entry = config
 		else
-			Entry = Data1[p1.itemKind]
+			Entry = config1[p1.itemKind]
 			
 			if not Entry then
-				return Data
+				return config
 			end
 		end
 		return Entry
@@ -202,11 +195,7 @@ return {
 	end,
 	summaryText = function(p1, p2, p3, p4)
 		-- upvalues: FFlagCreatorAgentChatMonetizationToolHelpersModule (copy), devProductSummaryText (copy), itemSummaryText (copy)
-		if FFlagCreatorAgentChatMonetizationToolHelpersModule or p1.itemKind ~= nil then
-			return itemSummaryText(p1, p2, p3, p4)
-		else
-			return devProductSummaryText(p1, p2, p3, p4)
-		end
+		return if FFlagCreatorAgentChatMonetizationToolHelpersModule or p1.itemKind ~= nil then itemSummaryText(p1, p2, p3, p4) else devProductSummaryText(p1, p2, p3, p4)
 	end,
 	usesCreateCardLayout = function(p1): boolean
 		-- upvalues: FFlagBuildExperienceMonetizationCardFixesModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy)

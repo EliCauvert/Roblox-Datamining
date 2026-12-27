@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
+﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local _ = require(GenericChallenges.Types.ChallengeParameters)
 local BuildHybridCallbackModule = require(script.Parent.BuildHybridCallback)
 local GetLocalizedTitleModule = require(GenericChallenges.Utils.getLocalizedTitle)
@@ -58,6 +55,8 @@ return function(p1)
 			NewChallengeWebView1:setOpenCallback(p1.onWebViewOpen)
 		end
 		NewChallengeWebView1:open()
+		
+		return
 	else
 		assert(p1.retryRequestCallback ~= nil, "Retry request callback must be defined for generic handling")
 		assert(p1.resolve ~= nil, "Promise resolution method must be provided for generic handling")

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local UserSearch = script:FindFirstAncestor("UserSearch")
 local Parent = UserSearch.Parent
 local ReactModule = require(Parent.React)
@@ -43,39 +40,6 @@ return function(p1)
 			UseUserSearchAnalyticsResult.fireAnalyticsEvent(EventNames.UserSearchBarOpen)
 		end
 	end, {})
-	local UseResult = ReactModule.useCallback(function(Kwd)
-		-- upvalues: UseNavigationResult (copy), AppPage (upval), EntryPointParam (copy), FFlagUserSearchResultsHeaderEnabled (upval), PersonalizationSettingsSurfaceKeyParam (copy), UseUserSearchAnalyticsResult (copy), EventNames (upval)
-		UseNavigationResult.replace(AppPage.UserSearch, {
-			searchKeyword = Kwd,
-			entryPoint = EntryPointParam,
-			personalizationSettingsSurfaceKey = if FFlagUserSearchResultsHeaderEnabled then PersonalizationSettingsSurfaceKeyParam else nil
-		})
-		UseUserSearchAnalyticsResult.fireAnalyticsEvent(EventNames.UserSearchBarSubmit, { kwd = Kwd })
-	end, {
-		EntryPointParam,
-		if FFlagUserSearchResultsHeaderEnabled then PersonalizationSettingsSurfaceKeyParam else nil
-	})
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseNavigationResult (copy), UseUserSearchAnalyticsResult (copy), EventNames (upval)
-		UseNavigationResult.pop()
-		UseUserSearchAnalyticsResult.fireAnalyticsEvent(EventNames.UserSearchBarCancel)
-	end, {})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: RenderUserSearchResultsFunction (copy), SearchKeywordParam (copy), ShouldShowUserSearchLandingPageParam (copy), UseRefResult (copy), FFlagUserSearchResultsHeaderEnabled (upval), ResultsHeaderTitle (copy), PersonalizationSettingsSurfaceKeyParam (copy)
-		return RenderUserSearchResultsFunction({
-			searchKeyword = SearchKeywordParam,
-			shouldShowUserSearchLandingPage = ShouldShowUserSearchLandingPageParam,
-			searchUuid = UseRefResult.current,
-			resultsHeaderTitle = if FFlagUserSearchResultsHeaderEnabled then ResultsHeaderTitle else nil,
-			personalizationSettingsSurfaceKey = if FFlagUserSearchResultsHeaderEnabled then PersonalizationSettingsSurfaceKeyParam else nil
-		})
-	end, {
-		SearchKeywordParam,
-		ShouldShowUserSearchLandingPageParam,
-		UseRefResult,
-		if FFlagUserSearchResultsHeaderEnabled then ResultsHeaderTitle else nil,
-		if FFlagUserSearchResultsHeaderEnabled then PersonalizationSettingsSurfaceKeyParam else nil
-	})
 	
 	return ReactModule.createElement(FullscreenPageWithSafeArea, {
 		includeStatusBar = true,
@@ -86,14 +50,46 @@ return function(p1)
 		UserSearchHeaderBar = ReactModule.createElement(UserSearchHeaderBarModule, {
 			searchKeyword = SearchKeywordParam,
 			focusOnSearchInput = ShouldShowUserSearchLandingPageParam,
-			onSubmitSearch = UseResult,
-			onBackClick = UseResult1,
+			onSubmitSearch = ReactModule.useCallback(function(Kwd)
+				-- upvalues: UseNavigationResult (copy), AppPage (upval), EntryPointParam (copy), FFlagUserSearchResultsHeaderEnabled (upval), PersonalizationSettingsSurfaceKeyParam (copy), UseUserSearchAnalyticsResult (copy), EventNames (upval)
+				UseNavigationResult.replace(AppPage.UserSearch, {
+					searchKeyword = Kwd,
+					entryPoint = EntryPointParam,
+					personalizationSettingsSurfaceKey = if FFlagUserSearchResultsHeaderEnabled then PersonalizationSettingsSurfaceKeyParam else nil
+				})
+				UseUserSearchAnalyticsResult.fireAnalyticsEvent(EventNames.UserSearchBarSubmit, { kwd = Kwd })
+			end, {
+				EntryPointParam,
+				if FFlagUserSearchResultsHeaderEnabled then PersonalizationSettingsSurfaceKeyParam else nil
+			}),
+			onBackClick = ReactModule.useCallback(function()
+				-- upvalues: UseNavigationResult (copy), UseUserSearchAnalyticsResult (copy), EventNames (upval)
+				UseNavigationResult.pop()
+				UseUserSearchAnalyticsResult.fireAnalyticsEvent(EventNames.UserSearchBarCancel)
+			end, {}),
 			headerHeight = Tokens.Size.Size_1200
 		}),
 		PageContent = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Position = UDim2.new(0, 0, 0, Tokens.Size.Size_1200),
 			Size = UDim2.new(1, 0, 1, -Tokens.Size.Size_1200)
-		}, { UserSearchPage = UseMemoResult })
+		}, {
+			UserSearchPage = ReactModule.useMemo(function()
+				-- upvalues: RenderUserSearchResultsFunction (copy), SearchKeywordParam (copy), ShouldShowUserSearchLandingPageParam (copy), UseRefResult (copy), FFlagUserSearchResultsHeaderEnabled (upval), ResultsHeaderTitle (copy), PersonalizationSettingsSurfaceKeyParam (copy)
+				return RenderUserSearchResultsFunction({
+					searchKeyword = SearchKeywordParam,
+					shouldShowUserSearchLandingPage = ShouldShowUserSearchLandingPageParam,
+					searchUuid = UseRefResult.current,
+					resultsHeaderTitle = if FFlagUserSearchResultsHeaderEnabled then ResultsHeaderTitle else nil,
+					personalizationSettingsSurfaceKey = if FFlagUserSearchResultsHeaderEnabled then PersonalizationSettingsSurfaceKeyParam else nil
+				})
+			end, {
+				SearchKeywordParam,
+				ShouldShowUserSearchLandingPageParam,
+				UseRefResult,
+				if FFlagUserSearchResultsHeaderEnabled then ResultsHeaderTitle else nil,
+				if FFlagUserSearchResultsHeaderEnabled then PersonalizationSettingsSurfaceKeyParam else nil
+			})
+		})
 	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Charts = script:FindFirstAncestor("Charts")
+﻿local Charts = script:FindFirstAncestor("Charts")
 local Parent = Charts.Parent
 local _ = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
@@ -15,14 +12,14 @@ local UsePageScopeRefFunction = SduiSharedUtilitiesModule.usePageScopeRef
 local FetchChartsPageModule = require(Charts.ChartsPage.fetchChartsPage)
 local ChartsConstantsModule = require(Charts.ChartsPage.ChartsConstants)
 
-local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2)
 	return p1[p2] or p1.navigation and p1.navigation.getParam(p2)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ChartsConstantsModule (copy), UsePageScopeRefFunction (copy), ReactModule (copy), GetSduiClientPageScopeFunction (copy), SduiSurfaceLoadTimeTracker (copy), FetchChartsPageModule (copy), SduiPageEntryPoint (copy), AppPage (copy), CompositionTags (copy), getFromPropsOrNavigationParams (copy)
+	-- upvalues: ChartsConstantsModule (copy), UsePageScopeRefFunction (copy), ReactModule (copy), GetSduiClientPageScopeFunction (copy), SduiSurfaceLoadTimeTracker (copy), FetchChartsPageModule (copy), SduiPageEntryPoint (copy), AppPage (copy), CompositionTags (copy)
 	local ConfigKey = ChartsConstantsModule.ConfigKey
-	local PageTimer = getFromPropsOrNavigationParams(p1, "pageTimer")
+	local PageTimer = p1.pageTimer or p1.navigation and p1.navigation.getParam("pageTimer")
 	UsePageScopeRefFunction(ConfigKey)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: PageTimer (copy), GetSduiClientPageScopeFunction (upval), ConfigKey (copy), SduiSurfaceLoadTimeTracker (upval), ChartsConstantsModule (upval)

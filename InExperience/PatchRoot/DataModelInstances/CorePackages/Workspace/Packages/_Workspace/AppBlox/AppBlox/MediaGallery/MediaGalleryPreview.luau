@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script:FindFirstAncestor("AppBlox").Parent
 local EventConnection = require(Parent.ReactUtils).EventConnection
 local OtterModule = require(Parent.Otter)
@@ -18,7 +15,7 @@ local CalcMediaGallerySizesFromHeightModule = require(script.Parent.calcMediaGal
 local CalcMediaGallerySizesFromWidthModule = require(script.Parent.calcMediaGallerySizesFromWidth)
 local GetShowItemsModule = require(script.Parent.getShowItems)
 local IconSize1 = GetIconSizeFunction(IconSize.Medium)
-local Config = { frequency = 4, dampingRatio = 1 }
+local config = { frequency = 4, dampingRatio = 1 }
 local MediaGalleryPreview = RoactModule.Component:extend("MediaGalleryPreview")
 MediaGalleryPreview.validateProps = TModule.strictInterface({
 	layoutOrder = TModule.optional(TModule.integer),
@@ -75,27 +72,13 @@ function MediaGalleryPreview.init(p1)
 	p1.animationTime = 0
 	p1.scrolling = false
 	p1.scrollMotor = OtterModule.createSingleMotor(0)
-	local Binding, Binding2 = RoactModule.createBinding(UDim2.fromScale(1, 1))
-	p1.contentSize = Binding
-	p1.updateContentSize = Binding2
-	local Binding1, Binding2_1 = RoactModule.createBinding(UDim2.fromScale(1, 0.5))
-	p1.previewSize = Binding1
-	p1.updatePreviewSize = Binding2_1
-	local Binding3, Binding2_2 = RoactModule.createBinding(UDim2.fromScale(1, 0.5))
-	p1.paginationSize = Binding3
-	p1.updatePaginationSize = Binding2_2
-	local Binding4, Binding2_3 = RoactModule.createBinding(UDim2.fromScale(0, 0))
-	p1.thumbnailSize = Binding4
-	p1.updateThumbnailSize = Binding2_3
-	local Binding5, Binding2_4 = RoactModule.createBinding(Vector2.new(0, 0))
-	p1.canvasPosition = Binding5
-	p1.updateCanvasPosition = Binding2_4
-	local Binding6, Binding2_5 = RoactModule.createBinding(0)
-	p1.progress = Binding6
-	p1.updateProgress = Binding2_5
-	local Binding7, Binding2_6 = RoactModule.createBinding(0)
-	p1.previewTransparency = Binding7
-	p1.updatePreviewTransparency = Binding2_6
+	p1.contentSize, p1.updateContentSize = RoactModule.createBinding(UDim2.fromScale(1, 1))
+	p1.previewSize, p1.updatePreviewSize = RoactModule.createBinding(UDim2.fromScale(1, 0.5))
+	p1.paginationSize, p1.updatePaginationSize = RoactModule.createBinding(UDim2.fromScale(1, 0.5))
+	p1.thumbnailSize, p1.updateThumbnailSize = RoactModule.createBinding(UDim2.fromScale(0, 0))
+	p1.canvasPosition, p1.updateCanvasPosition = RoactModule.createBinding(Vector2.new(0, 0))
+	p1.progress, p1.updateProgress = RoactModule.createBinding(0)
+	p1.previewTransparency, p1.updatePreviewTransparency = RoactModule.createBinding(0)
 	
 	function p1.onResize(Frame)
 		-- upvalues: p1 (copy)
@@ -117,6 +100,8 @@ function MediaGalleryPreview.init(p1)
 					focusIndex = p1.getNextFocusIndex(SelectedIndex)
 				}
 			end)
+			
+			return
 		end
 	end
 	
@@ -137,6 +122,8 @@ function MediaGalleryPreview.init(p1)
 				if p2.showArrows then return end
 				return { showArrows = true }
 			end)
+			
+			return
 		end
 	end
 	
@@ -147,6 +134,8 @@ function MediaGalleryPreview.init(p1)
 				if not p2.showArrows then return end
 				return { showArrows = false }
 			end)
+			
+			return
 		end
 	end
 	
@@ -156,6 +145,8 @@ function MediaGalleryPreview.init(p1)
 			local Largest = math.max(p1.state.focusIndex - 1, 1)
 			p1.resetAnimation()
 			p1:setState({ animationOn = false, focusIndex = Largest })
+			
+			return
 		end
 	end
 	
@@ -165,6 +156,8 @@ function MediaGalleryPreview.init(p1)
 			local Smallest = math.min(p1.state.focusIndex + 1, #p1.props.items)
 			p1.resetAnimation()
 			p1:setState({ animationOn = false, focusIndex = Smallest })
+			
+			return
 		end
 	end
 	
@@ -230,6 +223,8 @@ function MediaGalleryPreview.init(p1)
 				selectedIndex = NewAnimatedIndex,
 				focusIndex = p1.getNextFocusIndex(NewAnimatedIndex)
 			})
+			
+			return
 		else
 			p1.updateProgress(p1.animationTime / 5)
 			
@@ -378,7 +373,7 @@ function MediaGalleryPreview.renderThumbnails(p1, p2)
 	local SelectedIndex = p1.state.selectedIndex
 	local AnimationOn = p1.state.animationOn
 	local AnimatedIndex = p1.state.animatedIndex
-	local Data = {
+	local config = {
 		ListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
@@ -387,8 +382,8 @@ function MediaGalleryPreview.renderThumbnails(p1, p2)
 		})
 	}
 	
-	for ItemKey, Value in ipairs(p1.state.itemsToShow) do
-		Data["item" .. ItemKey] = RoactModule.createElement("Frame", {
+	for ItemKey, value in ipairs(p1.state.itemsToShow) do
+		config["item" .. ItemKey] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
 			LayoutOrder = ItemKey,
@@ -397,16 +392,16 @@ function MediaGalleryPreview.renderThumbnails(p1, p2)
 			Thumbnail = RoactModule.createElement(ThumbnailButtonModule, {
 				useScaledPlayButton = true,
 				itemKey = ItemKey,
-				imageId = Value.imageId,
-				isVideo = Value.isYouTubeVideo,
+				imageId = value.imageId,
+				isVideo = value.isYouTubeVideo,
 				isSelected = ItemKey == SelectedIndex,
-				onActivated = Value.imageId and Value.imageId ~= "" and p1.onItemActivated or nil,
-				onPlayActivated = Value.isYouTubeVideo and p1.onItemPlayActivated or nil
+				onActivated = value.imageId and value.imageId ~= "" and p1.onItemActivated or nil,
+				onPlayActivated = value.isYouTubeVideo and p1.onItemPlayActivated or nil
 			}),
 			TimerBar = AnimationOn and ItemKey == AnimatedIndex and p1:renderTimerBar(p2) or nil
 		})
 	end
-	return Data
+	return config
 end
 
 function MediaGalleryPreview.renderTimerBar(p3, p4)
@@ -482,11 +477,10 @@ function MediaGalleryPreview.getCanvasPositionX(p3): number
 end
 
 function MediaGalleryPreview.scrollToNewIndex(p3)
-	-- upvalues: OtterModule (copy), Config (copy)
-	local X = p3.canvasPosition:getValue().X
+	-- upvalues: OtterModule (copy), config (copy)
 	local CanvasPositionX = p3:getCanvasPositionX()
-	p3.scrollMotor:setGoal(OtterModule.instant(X))
-	p3.scrollMotor:setGoal(OtterModule.spring(CanvasPositionX, Config))
+	p3.scrollMotor:setGoal(OtterModule.instant(p3.canvasPosition:getValue().X))
+	p3.scrollMotor:setGoal(OtterModule.spring(CanvasPositionX, config))
 	p3.scrolling = true
 end
 

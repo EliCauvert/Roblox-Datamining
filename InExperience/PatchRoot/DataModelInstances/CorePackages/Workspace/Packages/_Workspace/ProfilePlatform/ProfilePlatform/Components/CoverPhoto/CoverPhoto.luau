@@ -1,19 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
 local UseScreenSizeFunction = require(Parent.RobloxAppHooks).useScreenSize
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local LoadableImage = require(Parent.UIBlox).App.Loading.LoadableImage
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local UseProfileCardWidthModule = require(ProfilePlatform.Hooks.useProfileCardWidth)
 local FFlagProfilePlatformCoverPhotoAspectRatioModule = require(ProfilePlatform.Flags.FFlagProfilePlatformCoverPhotoAspectRatio)
 
-local function interpolateHeight(p1, p2, Alpha)
-	return p1 + (p2 - p1) * Alpha
+local function _(p1, p2, p3)
+	return p1 + (p2 - p1) * p3
 end
 
 local function useMeasuredWidth(p1)
@@ -58,8 +54,8 @@ return function(p1)
 		p1.peekViewOpenPercent,
 		UseMemoResult
 	})
-	local FlooredUseMemoResult1: number = if FFlagProfilePlatformCoverPhotoAspectRatioModule then math.floor(UseMemoResult1 * 100 / 456) else 100
-	local Offset = UseMemoResult1 - FlooredUseMemoResult1
+	local Floored: number = if FFlagProfilePlatformCoverPhotoAspectRatioModule then math.floor(UseMemoResult1 * 100 / 456) else 100
+	local Offset = UseMemoResult1 - Floored
 	local YOffset = UseMemoResult1 - p1.parallaxOffset
 	local OffsetDelta = Offset - p1.parallaxOffset
 	
@@ -88,7 +84,7 @@ return function(p1)
 				})
 			}),
 			GradientWrapper = ReactModule.createElement(View, {
-				Size = UDim2.new(1, 0, 0, FlooredUseMemoResult1),
+				Size = UDim2.new(1, 0, 0, Floored),
 				Position = UDim2.new(0, 0, 0, OffsetDelta),
 				tag = if IsFormFactorMatch or IsFullView then "bg-surface-0" else "bg-surface-100"
 			}, {

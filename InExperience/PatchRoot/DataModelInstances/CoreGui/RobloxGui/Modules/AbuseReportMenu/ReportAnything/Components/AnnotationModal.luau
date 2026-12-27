@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CorePackages = game:GetService("CorePackages")
@@ -14,50 +11,50 @@ local ConstantsModule = require(AbuseReportMenu.Components.Constants)
 local ScreenshotFlowStepHandlerContainerModule = require(AbuseReportMenu.ReportAnything.Components.ScreenshotFlowStepHandlerContainer)
 local _ = require(AbuseReportMenu.ReportAnything.Utility.ReportAnythingAnalytics)
 local FFlagEnableConsoleExpControls = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableConsoleExpControls
-local AnnotationPageConfig = {
+local config = {
 	annotationPageHandle = nil,
 	annotationPageFrame = nil,
 	annotationPageScreenGui = nil
 }
 
 local function unmountAnnotationPage()
-	-- upvalues: FFlagEnableConsoleExpControls (copy), EnabledFunction (copy), ServiceModule (copy), AnnotationPageConfig (copy), RoactModule (copy)
+	-- upvalues: FFlagEnableConsoleExpControls (copy), EnabledFunction (copy), ServiceModule (copy), config (copy), RoactModule (copy)
 	if FFlagEnableConsoleExpControls and (if FFlagEnableConsoleExpControls then EnabledFunction() else EnabledFunction) then
 		ServiceModule:setHideShortcutBar("AnnotationModal", false)
 	end
-	if AnnotationPageConfig.annotationPageHandle ~= nil then
-		RoactModule.unmount(AnnotationPageConfig.annotationPageHandle)
-		AnnotationPageConfig.annotationPageHandle = nil
+	if config.annotationPageHandle ~= nil then
+		RoactModule.unmount(config.annotationPageHandle)
+		config.annotationPageHandle = nil
 	end
-	if AnnotationPageConfig.annotationPageScreenGui ~= nil then
-		AnnotationPageConfig.annotationPageFrame.Parent = nil
-		AnnotationPageConfig.annotationPageFrame = nil
-		AnnotationPageConfig.annotationPageScreenGui = nil
+	if config.annotationPageScreenGui ~= nil then
+		config.annotationPageFrame.Parent = nil
+		config.annotationPageFrame = nil
+		config.annotationPageScreenGui = nil
 	end
 end
 
 return {
 	mountAnnotationPage = function(EntryPoint, Callback1, ReportAnythingAnalytics, p1, Callback: (any) -> ())
-		-- upvalues: FFlagEnableConsoleExpControls (copy), EnabledFunction (copy), ServiceModule (copy), GuiService (copy), AnnotationPageConfig (copy), CoreGui (copy), ConstantsModule (copy), RoactModule (copy), ScreenshotFlowStepHandlerContainerModule (copy), unmountAnnotationPage (copy)
+		-- upvalues: FFlagEnableConsoleExpControls (copy), EnabledFunction (copy), ServiceModule (copy), GuiService (copy), config (copy), CoreGui (copy), ConstantsModule (copy), RoactModule (copy), ScreenshotFlowStepHandlerContainerModule (copy), unmountAnnotationPage (copy)
 		if FFlagEnableConsoleExpControls and (if FFlagEnableConsoleExpControls then EnabledFunction() else EnabledFunction) then
 			ServiceModule:setHideShortcutBar("AnnotationModal", true)
 		end
 		local GuiInset, _ = GuiService:GetGuiInset()
 		
-		if not AnnotationPageConfig.annotationPageScreenGui then
+		if not config.annotationPageScreenGui then
 			local AnnotationPageContents = Instance.new("ScreenGui")
 			AnnotationPageContents.Name = "AnnotationPageContents"
 			AnnotationPageContents.DisplayOrder = 7
 			AnnotationPageContents.Enabled = true
 			AnnotationPageContents.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 			AnnotationPageContents.Parent = CoreGui:FindFirstChild(ConstantsModule.AbuseReportMenuPlaceholderFrame, true)
-			AnnotationPageConfig.annotationPageScreenGui = AnnotationPageContents
+			config.annotationPageScreenGui = AnnotationPageContents
 			local Frame = Instance.new("Frame")
 			Frame.BackgroundTransparency = 1
 			Frame.Position = UDim2.new(0, 0, 0, -GuiInset.Y)
 			Frame.Size = UDim2.new(1, 0, 1, GuiInset.Y)
-			Frame.Parent = AnnotationPageConfig.annotationPageScreenGui
-			AnnotationPageConfig.annotationPageFrame = Frame
+			Frame.Parent = config.annotationPageScreenGui
+			config.annotationPageFrame = Frame
 		end
 		local Element = RoactModule.createElement(ScreenshotFlowStepHandlerContainerModule, {
 			initialPageNumber = 1,
@@ -117,7 +114,7 @@ return {
 		Callback({
 			type = ConstantsModule.ReportAnythingActions.SetAnnotationOptionSeen
 		})
-		AnnotationPageConfig.annotationPageHandle = RoactModule.mount(Element, AnnotationPageConfig.annotationPageFrame, "AnnotationFlow")
+		config.annotationPageHandle = RoactModule.mount(Element, config.annotationPageFrame, "AnnotationFlow")
 	end,
 	unmountAnnotationPage = unmountAnnotationPage
 }

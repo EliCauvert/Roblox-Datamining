@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Gifting = script:FindFirstAncestor("Gifting")
+﻿local Gifting = script:FindFirstAncestor("Gifting")
 local Parent = Gifting.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -10,12 +7,12 @@ local FoundationProvider = FoundationModule.FoundationProvider
 local Theme = FoundationModule.Enums.Theme
 local Device = FoundationModule.Enums.Device
 local UseStyleSheetFunction = FoundationModule.Hooks.useStyleSheet
-local Data = {
+local config = {
 	Default = Theme.Dark,
 	Light = Theme.Light,
 	Dark = Theme.Dark
 }
-local Data1 = {
+local config1 = {
 	Default = Device.Desktop,
 	Desktop = Device.Desktop,
 	Console = Device.Console
@@ -31,9 +28,9 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: ReactModule (copy), FoundationProvider (copy), Data (copy), Data1 (copy), StyleLinkPortal (copy)
+		-- upvalues: ReactModule (copy), FoundationProvider (copy), config (copy), config1 (copy), StyleLinkPortal (copy)
 		return function(p2)
-			-- upvalues: ReactModule (upval), FoundationProvider (upval), Data (upval), Data1 (upval), p1 (copy), StyleLinkPortal (upval)
+			-- upvalues: ReactModule (upval), FoundationProvider (upval), config (upval), config1 (upval), p1 (copy), StyleLinkPortal (upval)
 			local UseRefResult = ReactModule.useRef(Instance.new("Frame"))
 			
 			if UseRefResult.current.Parent ~= p2.focus then
@@ -47,8 +44,8 @@ return {
 			end, {})
 			
 			return ReactModule.createElement(FoundationProvider, {
-				theme = p2 and Data[p2.theme] or Data.Default,
-				device = p2 and Data1[p2.platform] or Data1.Default,
+				theme = p2 and config[p2.theme] or config.Default,
+				device = p2 and config1[p2.platform] or config1.Default,
 				preferences = p2 and p2.settings,
 				overlayGui = UseRefResult.current
 			}, {

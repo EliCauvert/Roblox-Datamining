@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local PromiseModule = require(Parent.Promise)
@@ -10,7 +7,7 @@ local _ = require(script.Parent.types)
 local _ = require(DataHydration.DataHydrationTypes)
 local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
 
-local function defaultDailyLimit()
+local function _()
 	return {
 		additionalUsageEnabled = false,
 		dailyLimitSet = true,
@@ -18,7 +15,7 @@ local function defaultDailyLimit()
 	}
 end
 
-local function defaultQuota()
+local _ = function()
 	return {
 		freeTrialDailyAllowance = 100,
 		freeTrialRemaining = 72,
@@ -38,32 +35,32 @@ end
 
 return function(p1)
 	-- upvalues: CreateDataCacheModule (copy), FFlagDataHydrationAccountReset (copy), LuauPolyfillModule (copy), PromiseModule (copy)
-	local p2 = p1 or {}
+	local P0 = p1 or {}
 	local DataCacheModule = CreateDataCacheModule(300, 300)
 	local DataCacheModule1 = CreateDataCacheModule(300, 300)
-	local T = {}
+	local t = {}
 	local Flag = false
 	
 	local function getTierEntry(Product, Tier)
-		-- upvalues: FFlagDataHydrationAccountReset (upval), Flag (ref), T (copy), CreateDataCacheModule (upval)
+		-- upvalues: FFlagDataHydrationAccountReset (upval), Flag (ref), t (copy), CreateDataCacheModule (upval)
 		assert(FFlagDataHydrationAccountReset, "Tier quota requires FFlagDataHydrationAccountReset")
 		assert(not Flag, "Creator Credit tier store is disposed")
 		assert(Product == "PRODUCT_BUILD" or Product == "PRODUCT_BUILD_IN_STUDIO", "Invalid quota product")
 		assert(Tier == "default" or Tier == "advanced", "Invalid model tier")
 		local Text: string = `{Product}:{Tier}`
 		
-		if T[Text] == nil then
-			T[Text] = {
+		if t[Text] == nil then
+			t[Text] = {
 				requested = false,
 				cache = CreateDataCacheModule(300, 300),
 				product = Product,
 				tier = Tier
 			}
 		end
-		return T[Text]
+		return t[Text]
 	end
 	
-	local function setTierQuota(Product, Tier, Tbl) --[[ Line: 95 | Recovered 2 calls inlined by the compiler ]]
+	local function setTierQuota(Product, Tier, Tbl)
 		-- upvalues: getTierEntry (copy)
 		local TierEntry = getTierEntry(Product, Tier)
 		TierEntry.quota = Tbl
@@ -72,13 +69,16 @@ return function(p1)
 	end
 	
 	local function refreshTierQuotaSummary(Product, Tier)
-		-- upvalues: getTierEntry (copy), setTierQuota (copy)
+		-- upvalues: getTierEntry (copy)
 		local TierEntry = getTierEntry(Product, Tier)
 		TierEntry.requested = true
 		
 		if TierEntry.error == nil and TierEntry.quota ~= nil then
 			local Quota = TierEntry.quota
-			setTierQuota(Product, Tier, Quota)
+			local TierEntry1 = getTierEntry(Product, Tier)
+			TierEntry1.quota = Quota
+			TierEntry1.error = nil
+			TierEntry1.cache.replaceItem("current-user", (table.clone(Quota)))
 			
 			return TierEntry.cache.getItem("current-user")
 		else
@@ -89,29 +89,34 @@ return function(p1)
 		end
 	end
 	
-	if FFlagDataHydrationAccountReset and p2.initialTierQuotas then
-		for i, InitialTierQuota in p2.initialTierQuotas do
-			for i1, Value in InitialTierQuota do
-				setTierQuota(i, i1, Value)
+	if FFlagDataHydrationAccountReset and P0.initialTierQuotas then
+		for i, initialTierQuota in P0.initialTierQuotas do
+			for i1, Quota in initialTierQuota do
+				local TierEntry = getTierEntry(i, i1)
+				TierEntry.quota = Quota
+				TierEntry.error = nil
+				TierEntry.cache.replaceItem("current-user", (table.clone(Quota)))
 			end
 		end
 	end
-	if p2.initialQuota then
-		DataCacheModule.replaceItem("current-user", p2.initialQuota)
+	if P0.initialQuota then
+		DataCacheModule.replaceItem("current-user", P0.initialQuota)
 	end
-	if p2.initialDailyLimit then
-		DataCacheModule1.replaceItem("current-user", p2.initialDailyLimit)
+	if P0.initialDailyLimit then
+		DataCacheModule1.replaceItem("current-user", P0.initialDailyLimit)
 	end
 	local v1 = nil
 	local v2 = 0
 	
-	local function scheduleAutoPopulate()
+	local function _()
 		-- upvalues: v1 (ref), v2 (ref), DataCacheModule (copy), LuauPolyfillModule (upval)
 		if v1 == nil then return end
 		local v3 = v1
 		
 		if v2 <= 0 then
 			DataCacheModule.replaceItem("current-user", v3)
+			
+			return
 		else
 			LuauPolyfillModule.setTimeout(function()
 				-- upvalues: DataCacheModule (upval), v3 (copy)
@@ -120,7 +125,7 @@ return function(p1)
 		end
 	end
 	
-	local Methods = {
+	local config = {
 		getQuotaSummary = function()
 			-- upvalues: DataCacheModule (copy), v1 (ref), v2 (ref), LuauPolyfillModule (upval)
 			local CurrentUserItem, CurrentUserItem2 = DataCacheModule.getItem("current-user")
@@ -150,7 +155,7 @@ return function(p1)
 		refreshQuotaSummary = function()
 			-- upvalues: DataCacheModule (copy), v1 (ref), PromiseModule (upval)
 			local DataResult = DataCacheModule.getItem("current-user").data(false)
-			local v3 = v1 or (DataResult or {
+			local V19 = v1 or (DataResult or {
 				freeTrialDailyAllowance = 100,
 				freeTrialRemaining = 72,
 				freeTrialPctUsed = 28,
@@ -165,9 +170,9 @@ return function(p1)
 					dailyLimit = 100
 				}
 			})
-			DataCacheModule.replaceItem("current-user", v3)
+			DataCacheModule.replaceItem("current-user", V19)
 			
-			return PromiseModule.resolve(v3)
+			return PromiseModule.resolve(V19)
 		end,
 		getDailyLimit = function()
 			-- upvalues: DataCacheModule1 (copy)
@@ -195,36 +200,36 @@ return function(p1)
 			
 			return PromiseModule.resolve(DataResult)
 		end,
-		setDailyLimit = function(p3)
-			-- upvalues: DataCacheModule1 (copy), FFlagDataHydrationAccountReset (upval), T (copy), refreshTierQuotaSummary (copy), PromiseModule (upval)
-			DataCacheModule1.replaceItem("current-user", p3)
+		setDailyLimit = function(p2)
+			-- upvalues: DataCacheModule1 (copy), FFlagDataHydrationAccountReset (upval), t (copy), refreshTierQuotaSummary (copy), PromiseModule (upval)
+			DataCacheModule1.replaceItem("current-user", p2)
 			
 			if FFlagDataHydrationAccountReset then
-				for _, Value in T do
-					Value.cache.clear()
+				for _, value in t do
+					value.cache.clear()
 					
-					if Value.requested then
-						refreshTierQuotaSummary(Value.product, Value.tier)
+					if value.requested then
+						refreshTierQuotaSummary(value.product, value.tier)
 					end
 				end
 			end
-			return PromiseModule.resolve(p3)
+			return PromiseModule.resolve(p2)
 		end,
 		clear = function()
-			-- upvalues: DataCacheModule (copy), DataCacheModule1 (copy), FFlagDataHydrationAccountReset (upval), T (copy)
+			-- upvalues: DataCacheModule (copy), DataCacheModule1 (copy), FFlagDataHydrationAccountReset (upval), t (copy)
 			DataCacheModule.clear()
 			DataCacheModule1.clear()
 			
 			if FFlagDataHydrationAccountReset then
-				for _, Value in T do
-					Value.cache.clear()
-					Value.quota = nil
-					Value.error = nil
+				for _, value in t do
+					value.cache.clear()
+					value.quota = nil
+					value.error = nil
 				end
 			end
 		end,
 		dispose = function()
-			-- upvalues: FFlagDataHydrationAccountReset (upval), Flag (ref), DataCacheModule (copy), DataCacheModule1 (copy), T (copy)
+			-- upvalues: FFlagDataHydrationAccountReset (upval), Flag (ref), DataCacheModule (copy), DataCacheModule1 (copy), t (copy)
 			if FFlagDataHydrationAccountReset then
 				if Flag then return end
 				Flag = true
@@ -233,18 +238,18 @@ return function(p1)
 			DataCacheModule1.dispose()
 			
 			if FFlagDataHydrationAccountReset then
-				for _, Value in T do
-					Value.cache.dispose()
+				for _, value in t do
+					value.cache.dispose()
 				end
 			end
 		end,
-		_setQuota = function(p4)
+		_setQuota = function(p3)
 			-- upvalues: DataCacheModule (copy)
-			DataCacheModule.replaceItem("current-user", p4)
+			DataCacheModule.replaceItem("current-user", p3)
 		end,
-		_setDailyLimit = function(p4)
+		_setDailyLimit = function(p3)
 			-- upvalues: DataCacheModule1 (copy)
-			DataCacheModule1.replaceItem("current-user", p4)
+			DataCacheModule1.replaceItem("current-user", p3)
 		end,
 		_setError = function()
 			-- upvalues: DataCacheModule (copy)
@@ -254,9 +259,9 @@ return function(p1)
 			-- upvalues: DataCacheModule (copy)
 			DataCacheModule.clear()
 		end,
-		_setAutoPopulate = function(p4, p5)
+		_setAutoPopulate = function(p3, p4)
 			-- upvalues: v1 (ref), v2 (ref)
-			v1 = p4 or {
+			v1 = p3 or {
 				freeTrialDailyAllowance = 100,
 				freeTrialRemaining = 72,
 				freeTrialPctUsed = 28,
@@ -271,12 +276,12 @@ return function(p1)
 					dailyLimit = 100
 				}
 			}
-			v2 = p5 or 0
+			v2 = p4 or 0
 		end
 	}
 	
 	if FFlagDataHydrationAccountReset then
-		function Methods.getTierQuotaSummary(Product, Tier)
+		function config.getTierQuotaSummary(Product, Tier)
 			-- upvalues: getTierEntry (copy), refreshTierQuotaSummary (copy)
 			local TierEntry = getTierEntry(Product, Tier)
 			TierEntry.requested = true
@@ -288,23 +293,23 @@ return function(p1)
 			return CurrentUserItem
 		end
 		
-		function Methods.getTierQuotaSummarySignals(Product, Tier)
+		function config.getTierQuotaSummarySignals(Product, Tier)
 			-- upvalues: getTierEntry (copy)
 			return getTierEntry(Product, Tier).cache.getItem("current-user")
 		end
 		
-		Methods.refreshTierQuotaSummary = refreshTierQuotaSummary
-		Methods._setTierQuota = setTierQuota
+		config.refreshTierQuotaSummary = refreshTierQuotaSummary
+		config._setTierQuota = setTierQuota
 		
-		function Methods._setTierError(Product, Tier, p4)
+		function config._setTierError(Product, Tier, p3)
 			-- upvalues: getTierEntry (copy)
 			local TierEntry = getTierEntry(Product, Tier)
-			TierEntry.error = p4 or { errorMessage = "Mock tier quota failed" }
+			TierEntry.error = p3 or { errorMessage = "Mock tier quota failed" }
 			TierEntry.cache.getItem("current-user")
 			TierEntry.cache.markItemsAsFailed({ "current-user" })
 		end
 		
-		function Methods._setTierLoading(Product, Tier)
+		function config._setTierLoading(Product, Tier)
 			-- upvalues: getTierEntry (copy)
 			local TierEntry = getTierEntry(Product, Tier)
 			TierEntry.cache.clear()
@@ -312,12 +317,12 @@ return function(p1)
 			TierEntry.error = nil
 		end
 		
-		function Methods._setTierRefreshQuota(Product, Tier, Quota)
+		function config._setTierRefreshQuota(Product, Tier, Quota)
 			-- upvalues: getTierEntry (copy)
 			local TierEntry = getTierEntry(Product, Tier)
 			TierEntry.quota = Quota
 			TierEntry.error = nil
 		end
 	end
-	return Methods
+	return config
 end

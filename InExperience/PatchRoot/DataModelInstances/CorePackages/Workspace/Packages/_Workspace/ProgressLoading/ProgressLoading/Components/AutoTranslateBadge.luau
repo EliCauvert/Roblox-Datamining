@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -40,28 +37,24 @@ return function(p1)
 		end
 	end, {})
 	
-	if UseSignalStateResult then
-		return ReactModule.createElement(View, {
-			tag = "auto-xy padding-y-xlarge",
-			testId = "--auto-translate-badge",
-			GroupTransparency = p1.transparencyBinding,
-			AnchorPoint = Vector2.new(0.5, 0),
-			Position = p1.positionBinding:map(function(p2): UDim2
-				return UDim2.new(0.5, 0, 0.5, p2.Y / 2)
-			end),
-			Size = UDim2.fromScale(0, 0)
-		}, {
-			Badge = ReactModule.createElement(Badge, {
-				text = UseLocalizationResult.autoTranslate,
-				variant = BadgeVariant.OverMedia,
-				icon = {
-					name = IconName.LanguageCharacters,
-					size = IconSize.XSmall,
-					position = IconPosition.Left
-				}
-			})
+	return if UseSignalStateResult then ReactModule.createElement(View, {
+		tag = "auto-xy padding-y-xlarge",
+		testId = "--auto-translate-badge",
+		GroupTransparency = p1.transparencyBinding,
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = p1.positionBinding:map(function(p2): UDim2
+			return UDim2.new(0.5, 0, 0.5, p2.Y / 2)
+		end),
+		Size = UDim2.fromScale(0, 0)
+	}, {
+		Badge = ReactModule.createElement(Badge, {
+			text = UseLocalizationResult.autoTranslate,
+			variant = BadgeVariant.OverMedia,
+			icon = {
+				name = IconName.LanguageCharacters,
+				size = IconSize.XSmall,
+				position = IconPosition.Left
+			}
 		})
-	else
-		return nil
-	end
+	}) else nil
 end

@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local IXPService = game:GetService("IXPService")
+﻿local IXPService = game:GetService("IXPService")
 local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local Parent = ProfileQRCode.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local RoactAppExperimentModule = require(Parent.RoactAppExperiment)
-local LocalizationModule = require(Parent.Localization)
 local UIBloxModule = require(Parent.UIBlox)
 local Toast = UIBloxModule.App.Dialog.Toast
 local EventNamesModule = require(ProfileQRCode.Analytics.EventNames)
@@ -18,7 +14,7 @@ local TextKeysModule = require(ProfileQRCode.Common.TextKeys)
 local UseAcceptFriendUrlModule = require(ProfileQRCode.Networking.useAcceptFriendUrl)
 local UseAnalyticsModule = require(ProfileQRCode.Analytics.useAnalytics)
 local UseGetUsersInfoUrlModule = require(ProfileQRCode.Networking.useGetUsersInfoUrl)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local FriendsNetworkingModule = require(Parent.FriendsNetworking)
 local Images = UIBloxModule.App.ImageSet.Images
@@ -65,16 +61,14 @@ end, false)(function(p1)
 			IXPService:LogUserLayerExposure(GetFStringProfileQRCodeFriendRequestAlertsLayerModule())
 			
 			return CryoModule.List.join(p2, { p3.newUserId })
-		elseif p3.type == "removeItemFromQueue" then
-			return CryoModule.List.removeIndex(p2, 1)
 		else
-			return p2
+			return if p3.type == "removeItemFromQueue" then CryoModule.List.removeIndex(p2, 1) else p2
 		end
 	end, {})
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseGetUsersInfoUrlModuleResult = UseGetUsersInfoUrlModule()
 	local UseAcceptFriendUrlModuleResult = UseAcceptFriendUrlModule()
-	local Callback3 = if FFlagQRCodeFriendRequestNotificationV2Module then function(p2): string
+	local v2 = if FFlagQRCodeFriendRequestNotificationV2Module then function(p2): string
 		-- upvalues: UseLocalUserIdResult (copy)
 		local Text = tostring(p2.UserId1)
 		
@@ -85,34 +79,37 @@ end, false)(function(p1)
 	end else nil
 	
 	local function friendshipNotificationReceived(p2)
-		-- upvalues: FFlagQRCodeHideBannerForTrustedFriendRequestModule (upval), SignalREventsModule (upval), FriendsNetworkingModule (upval), UseLocalUserIdResult (copy), UseGetUsersInfoUrlModuleResult (copy), UseReducerResult2 (copy), FFlagQRCodeFriendRequestNotificationV2Module (upval), Callback3 (ref), Callback1 (ref), Callback (ref), Callback2 (ref)
+		-- upvalues: FFlagQRCodeHideBannerForTrustedFriendRequestModule (upval), SignalREventsModule (upval), FriendsNetworkingModule (upval), UseLocalUserIdResult (copy), UseGetUsersInfoUrlModuleResult (copy), UseReducerResult2 (copy), FFlagQRCodeFriendRequestNotificationV2Module (upval), v2 (ref), Callback1 (ref), Callback (ref), Callback2 (ref)
 		if FFlagQRCodeHideBannerForTrustedFriendRequestModule and p2.Type == SignalREventsModule.FriendshipRequested and p2.EventArgs.TrustedFriendSource == "QrCrossAge" then return end
-		if p2.Type == SignalREventsModule.FriendshipRequested then
-			local SourceType = p2.EventArgs.SourceType
-			local RawValueResult = FriendsNetworkingModule.Enums.FriendshipOriginSourceType.QrCode.rawValue()
+		if p2.Type == SignalREventsModule.FriendshipRequested and p2.EventArgs.SourceType == FriendsNetworkingModule.Enums.FriendshipOriginSourceType.QrCode.rawValue() then
+			local Text = tostring(p2.EventArgs.UserId1)
 			
-			if SourceType == RawValueResult then
-				local Text = tostring(p2.EventArgs.UserId1)
-				
-				if Text == UseLocalUserIdResult then
-					Text = tostring(p2.EventArgs.UserId2)
-				end
-				UseGetUsersInfoUrlModuleResult(Text):andThen(function()
-					-- upvalues: UseReducerResult2 (upval), Text (ref)
-					UseReducerResult2({ type = "addItemToQueue", newUserId = Text })
-				end)
-				
-				return
+			if Text == UseLocalUserIdResult then
+				Text = tostring(p2.EventArgs.UserId2)
 			end
-		end
-		if p2.Type == SignalREventsModule.FriendshipCreated and FFlagQRCodeFriendRequestNotificationV2Module then
-			local CallbackResult = Callback3(p2.EventArgs)
-			UseGetUsersInfoUrlModuleResult(CallbackResult):andThen(function()
-				-- upvalues: Callback1 (upval), CallbackResult (copy), Callback (upval), Callback2 (upval), p2 (copy)
-				Callback1(CallbackResult)
-				Callback(true)
-				Callback2(p2.EventArgs.IsTrustedFriend)
+			UseGetUsersInfoUrlModuleResult(Text):andThen(function()
+				-- upvalues: UseReducerResult2 (upval), Text (ref)
+				UseReducerResult2({ type = "addItemToQueue", newUserId = Text })
 			end)
+			
+			return
+		else
+			local Text = p2.Type
+			
+			if Text == SignalREventsModule.FriendshipCreated then
+				Text = FFlagQRCodeFriendRequestNotificationV2Module
+				
+				if Text then
+					Text = v2
+					Text = Text(p2.EventArgs)
+					UseGetUsersInfoUrlModuleResult(Text):andThen(function()
+						-- upvalues: Callback1 (upval), Text (copy), Callback (upval), Callback2 (upval), p2 (copy)
+						Callback1(Text)
+						Callback(true)
+						Callback2(p2.EventArgs.IsTrustedFriend)
+					end)
+				end
+			end
 		end
 	end
 	

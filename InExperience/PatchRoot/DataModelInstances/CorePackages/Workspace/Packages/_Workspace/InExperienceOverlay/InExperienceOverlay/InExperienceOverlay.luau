@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local Parent = script:FindFirstAncestor("InExperienceOverlay").Parent
 local CoreGuiCommonModule = require(Parent.CoreGuiCommon)
@@ -26,7 +23,8 @@ return function()
 	InExperienceOverlay.ScreenInsets = Enum.ScreenInsets.None
 	InExperienceOverlay.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
 	InExperienceOverlay.Parent = CoreGui
-	local Element = ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
+	local Root = ReactRobloxModule.createRoot(InExperienceOverlay)
+	Root:render((ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
 		LocalizationProvider = ReactModule.createElement(LocalizationModule.LocalizationProvider, {
 			localization = Localization.new(LocalizationService.RobloxLocaleId)
 		}, {
@@ -39,9 +37,7 @@ return function()
 				SongbirdDebugAudio = ReactModule.createElement(SongbirdModule.DebugAudioEmitters)
 			})
 		})
-	})
-	local Root = ReactRobloxModule.createRoot(InExperienceOverlay)
-	Root:render(Element)
+	})))
 	
 	return Root
 end

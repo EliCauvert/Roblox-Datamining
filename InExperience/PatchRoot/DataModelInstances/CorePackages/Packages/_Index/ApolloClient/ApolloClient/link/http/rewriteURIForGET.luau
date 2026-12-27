@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -15,19 +12,16 @@ return {
 		-- upvalues: EncodeURIComponentModule (copy), Array (copy), Object (copy), Boolean (copy), SerializeFetchParameterFunction (copy)
 		local List = {}
 		
-		local function addQueryParam(Str, ExtensionsMap) --[[ Line: 39 | Recovered 4 calls inlined by the compiler ]]
+		local function _(p2, p3)
 			-- upvalues: List (copy), EncodeURIComponentModule (upval)
-			table.insert(List, ("%s=%s"):format(Str, EncodeURIComponentModule(ExtensionsMap)))
+			table.insert(List, ("%s=%s"):format(p2, EncodeURIComponentModule(p3)))
 		end
 		
-		local IndexOfFunction = Array.indexOf
-		local KeysResult = Object.keys(p1)
-		
-		if IndexOfFunction(KeysResult, "query") ~= -1 then
-			addQueryParam("query", p1.query)
+		if Array.indexOf(Object.keys(p1), "query") ~= -1 then
+			table.insert(List, ("%s=%s"):format("query", EncodeURIComponentModule(p1.query)))
 		end
 		if Boolean.toJSBoolean(p1.operationName) then
-			addQueryParam("operationName", p1.operationName)
+			table.insert(List, ("%s=%s"):format("operationName", EncodeURIComponentModule(p1.operationName)))
 		end
 		if Boolean.toJSBoolean(p1.variables) then
 			local VariablesMap = nil
@@ -39,7 +33,7 @@ return {
 			if not Success then
 				return { parseError = Result }
 			end
-			addQueryParam("variables", VariablesMap)
+			table.insert(List, ("%s=%s"):format("variables", EncodeURIComponentModule(VariablesMap)))
 		end
 		if Boolean.toJSBoolean(p1.extensions) then
 			local ExtensionsMap = nil
@@ -51,7 +45,7 @@ return {
 			if not Success1 then
 				return { parseError = Result1 }
 			end
-			addQueryParam("extensions", ExtensionsMap)
+			table.insert(List, ("%s=%s"):format("extensions", EncodeURIComponentModule(ExtensionsMap)))
 		end
 		local Segment = ""
 		local Text1: string = Text

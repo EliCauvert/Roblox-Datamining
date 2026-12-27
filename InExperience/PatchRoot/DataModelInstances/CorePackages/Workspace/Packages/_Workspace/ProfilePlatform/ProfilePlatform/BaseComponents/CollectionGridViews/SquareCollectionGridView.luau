@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local CollectionViewsModule = require(Parent.CollectionViews)
@@ -37,9 +34,9 @@ return function(p1)
 		end
 	end, { UseStateResult })
 	local MaxNumRows = p1.maxNumRows or ProfileCollectionGridConfigModule.Constants.DEFAULT_MAX_NUM_ROWS
-	local Config = { sideMargin = 0 }
+	local config = { sideMargin = 0 }
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
-	local UseCollectionLayoutParamsResult = UseCollectionLayoutParamsFunction(CollectionItemSize.Small, UseStateResult, false, Config)
+	local UseCollectionLayoutParamsResult = UseCollectionLayoutParamsFunction(CollectionItemSize.Small, UseStateResult, false, config)
 	local UseResult = if FFlagProfilePlatformEnableImpressions then ReactModule.useCallback(function(p2)
 		-- upvalues: p1 (copy), Callback (ref)
 		if p1.onContainerSizeChanged then

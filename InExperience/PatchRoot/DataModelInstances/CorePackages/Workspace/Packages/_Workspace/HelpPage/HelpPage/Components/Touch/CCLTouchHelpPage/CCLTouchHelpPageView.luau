@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local HelpPage = script:FindFirstAncestor("HelpPage")
+﻿local HelpPage = script:FindFirstAncestor("HelpPage")
 local ReactModule = require(HelpPage.Parent.React)
 local _ = require(HelpPage.Components.Common.ActionText)
 local DiagramLayoutViewModule = require(HelpPage.Components.Common.DiagramLayoutView)

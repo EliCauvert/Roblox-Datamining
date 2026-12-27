@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Image = FoundationModule.Image
@@ -41,8 +38,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1)
 				Gradient = ReactModule.createElement("UIGradient", {
 					Transparency = NumberSequence1,
 					Color = ColorSequence1,
-					Rotation = p1.progress:map(function(Scale: number): number
-						return (math.clamp(Scale * 360, 180, 360))
+					Rotation = p1.progress:map(function(p2: number): number
+						return (math.clamp(p2 * 360, 180, 360))
 					end)
 				})
 			})
@@ -59,8 +56,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1)
 				Gradient = ReactModule.createElement("UIGradient", {
 					Transparency = NumberSequence1,
 					Color = ColorSequence1,
-					Rotation = p1.progress:map(function(Scale: number): number
-						return (math.clamp(Scale * 360, 0, 180))
+					Rotation = p1.progress:map(function(p2: number): number
+						return (math.clamp(p2 * 360, 0, 180))
 					end)
 				})
 			})

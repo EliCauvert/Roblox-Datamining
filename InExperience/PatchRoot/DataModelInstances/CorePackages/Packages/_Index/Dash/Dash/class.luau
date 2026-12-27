@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local _ = require(Parent.Types)
 
-local function throwNotImplemented(p1) --[[ Line: 4 | Recovered 7 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: Parent (copy)
 	require(Parent.Error).new("NotImplemented", "The method \"{methodName}\" is not implemented on the class \"{className}\""):throw(p1)
 end
@@ -14,7 +11,7 @@ local function v3()
 end
 
 local function class(ClassName, p1)
-	-- upvalues: v3 (copy), class (copy), Parent (copy), throwNotImplemented (copy)
+	-- upvalues: v3 (copy), class (copy), Parent (copy)
 	local Callback = p1 or v3
 	local Class = { name = ClassName }
 	
@@ -75,38 +72,38 @@ local function class(ClassName, p1)
 	end
 	
 	function Class:__lt(_)
-		-- upvalues: ClassName (copy), Parent (upval), throwNotImplemented (upval)
-		throwNotImplemented({ methodName = "__lt", className = ClassName })
+		-- upvalues: ClassName (copy), Parent (upval)
+		require(Parent.Error).new("NotImplemented", "The method \"{methodName}\" is not implemented on the class \"{className}\""):throw({ methodName = "__lt", className = ClassName })
 	end
 	
 	function Class:__le(_)
-		-- upvalues: ClassName (copy), Parent (upval), throwNotImplemented (upval)
-		throwNotImplemented({ methodName = "__le", className = ClassName })
+		-- upvalues: ClassName (copy), Parent (upval)
+		require(Parent.Error).new("NotImplemented", "The method \"{methodName}\" is not implemented on the class \"{className}\""):throw({ methodName = "__le", className = ClassName })
 	end
 	
 	function Class:__add()
-		-- upvalues: ClassName (copy), Parent (upval), throwNotImplemented (upval)
-		throwNotImplemented({ methodName = "__add", className = ClassName })
+		-- upvalues: ClassName (copy), Parent (upval)
+		require(Parent.Error).new("NotImplemented", "The method \"{methodName}\" is not implemented on the class \"{className}\""):throw({ methodName = "__add", className = ClassName })
 	end
 	
 	function Class:__sub()
-		-- upvalues: ClassName (copy), Parent (upval), throwNotImplemented (upval)
-		throwNotImplemented({ methodName = "__sub", className = ClassName })
+		-- upvalues: ClassName (copy), Parent (upval)
+		require(Parent.Error).new("NotImplemented", "The method \"{methodName}\" is not implemented on the class \"{className}\""):throw({ methodName = "__sub", className = ClassName })
 	end
 	
 	function Class:__mul()
-		-- upvalues: ClassName (copy), Parent (upval), throwNotImplemented (upval)
-		throwNotImplemented({ methodName = "__mul", className = ClassName })
+		-- upvalues: ClassName (copy), Parent (upval)
+		require(Parent.Error).new("NotImplemented", "The method \"{methodName}\" is not implemented on the class \"{className}\""):throw({ methodName = "__mul", className = ClassName })
 	end
 	
 	function Class:__div()
-		-- upvalues: ClassName (copy), Parent (upval), throwNotImplemented (upval)
-		throwNotImplemented({ methodName = "__div", className = ClassName })
+		-- upvalues: ClassName (copy), Parent (upval)
+		require(Parent.Error).new("NotImplemented", "The method \"{methodName}\" is not implemented on the class \"{className}\""):throw({ methodName = "__div", className = ClassName })
 	end
 	
 	function Class:__mod()
-		-- upvalues: ClassName (copy), Parent (upval), throwNotImplemented (upval)
-		throwNotImplemented({ methodName = "__mod", className = ClassName })
+		-- upvalues: ClassName (copy), Parent (upval)
+		require(Parent.Error).new("NotImplemented", "The method \"{methodName}\" is not implemented on the class \"{className}\""):throw({ methodName = "__mod", className = ClassName })
 	end
 	
 	return Class

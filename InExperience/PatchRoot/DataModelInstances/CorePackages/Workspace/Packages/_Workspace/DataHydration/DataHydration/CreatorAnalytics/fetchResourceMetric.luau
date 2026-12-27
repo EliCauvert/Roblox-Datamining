@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.HttpClient)
@@ -11,7 +8,7 @@ local PollAnalyticsOperationModule = require(script.Parent.pollAnalyticsOperatio
 local CreatorAnalyticsStoreTypesModule = require(script.Parent.CreatorAnalyticsStoreTypes)
 local MetricGranularity = CreatorAnalyticsStoreTypesModule.MetricGranularity
 local FilterOperation = CreatorAnalyticsStoreTypesModule.FilterOperation
-local Map = {
+local config = {
 	[MetricGranularity.OneMinute] = "METRIC_GRANULARITY_ONE_MINUTE",
 	[MetricGranularity.HalfHour] = "METRIC_GRANULARITY_HALF_HOUR",
 	[MetricGranularity.OneHour] = "METRIC_GRANULARITY_ONE_HOUR",
@@ -20,7 +17,7 @@ local Map = {
 	[MetricGranularity.OneMonth] = "METRIC_GRANULARITY_ONE_MONTH",
 	[MetricGranularity.None] = "METRIC_GRANULARITY_NONE"
 }
-local Map1 = {
+local config1 = {
 	[FilterOperation.Contains] = "FILTER_OPERATION_CONTAINS",
 	[FilterOperation.NotContains] = "FILTER_OPERATION_NOT_CONTAINS",
 	[FilterOperation.GreaterThan] = "FILTER_OPERATION_GT",
@@ -32,8 +29,8 @@ local Map1 = {
 	[FilterOperation.NotEqual] = "FILTER_OPERATION_NOT_EQUAL"
 }
 
-local function toRfc3339(A): string --[[ Line: 88 | Recovered 2 calls inlined by the compiler ]]
-	return (os.date("!%Y-%m-%dT%H:%M:%SZ", A))
+local function _(p1): string
+	return (os.date("!%Y-%m-%dT%H:%M:%SZ", p1))
 end
 
 local function toSeries(p1, Granularity, IncludeAdvancedFields)
@@ -51,10 +48,10 @@ local function toSeries(p1, Granularity, IncludeAdvancedFields)
 		local List = {}
 		
 		if Values ~= nil then
-			for _, Value1 in Values do
+			for _, value in Values do
 				table.insert(List, {
-					breakdownValues = Value1.breakdownValue or {},
-					dataPoints = Value1.dataPoints or {}
+					breakdownValues = value.breakdownValue or {},
+					dataPoints = value.dataPoints or {}
 				})
 			end
 		end
@@ -68,15 +65,15 @@ local function toSeries(p1, Granularity, IncludeAdvancedFields)
 end
 
 return function(Query, p2)
-	-- upvalues: UrlBase (copy), FFlagBuildExperienceAnalyticsBreakdownsModule (copy), PromiseModule (copy), Map (copy), Map1 (copy), PollAnalyticsOperationModule (copy), toSeries (copy), toRfc3339 (copy)
-	local p3 = p2 or {}
-	local BaseUrl = p3.baseUrl or UrlBase.APIS
+	-- upvalues: UrlBase (copy), FFlagBuildExperienceAnalyticsBreakdownsModule (copy), PromiseModule (copy), config (copy), config1 (copy), PollAnalyticsOperationModule (copy), toSeries (copy)
+	local P5 = p2 or {}
+	local BaseUrl = P5.baseUrl or UrlBase.APIS
 	local HasResourceType = Query.resourceType ~= nil
 	local ResourceType = if HasResourceType then Query.resourceType else "RESOURCE_TYPE_UNIVERSE"
 	local ResourceId = if HasResourceType then Query.resourceId else tostring(Query.universeId)
 	local Filters = Query.filters
 	local Breakdowns = Query.breakdowns
-	local HasResourceType1 = if p3.includeAdvancedFields == nil then HasResourceType or FFlagBuildExperienceAnalyticsBreakdownsModule else p3.includeAdvancedFields
+	local HasResourceType1 = if P5.includeAdvancedFields == nil then HasResourceType or FFlagBuildExperienceAnalyticsBreakdownsModule else P5.includeAdvancedFields
 	local _DateTime = DateTime.fromIsoDate(Query.endTime)
 	
 	if _DateTime == nil then
@@ -89,20 +86,20 @@ return function(Query, p2)
 		resourceType = ResourceType,
 		resourceId = ResourceId,
 		metric = Query.metric,
-		granularity = Map[Query.granularity] or Query.granularity,
-		startTime = toRfc3339(UnixTimestamp - Query.lookbackSeconds),
-		endTime = toRfc3339(UnixTimestamp + 86400)
+		granularity = config[Query.granularity] or Query.granularity,
+		startTime = os.date("!%Y-%m-%dT%H:%M:%SZ", UnixTimestamp - Query.lookbackSeconds),
+		endTime = os.date("!%Y-%m-%dT%H:%M:%SZ", UnixTimestamp + 86400)
 	}
 	
 	if HasResourceType1 then
 		if Filters ~= nil and #Filters > 0 then
 			local Filter = {}
 			
-			for _, Filter1 in Filters do
+			for _, filter in Filters do
 				table.insert(Filter, {
-					dimension = Filter1.dimension,
-					values = Filter1.values,
-					operation = Map1[Filter1.operation] or Filter1.operation
+					dimension = filter.dimension,
+					values = filter.values,
+					operation = config1[filter.operation] or filter.operation
 				})
 			end
 			Query1.filter = Filter
@@ -110,22 +107,22 @@ return function(Query, p2)
 		if Breakdowns ~= nil and #Breakdowns > 0 then
 			local Breakdown = {}
 			
-			for _, Breakdown1 in Breakdowns do
-				table.insert(Breakdown, { dimensions = Breakdown1.dimensions })
+			for _, breakdown in Breakdowns do
+				table.insert(Breakdown, { dimensions = breakdown.dimensions })
 			end
 			Query1.breakdown = Breakdown
 		end
 	end
 	return PollAnalyticsOperationModule({
 		timeoutMessage = "analytics metric query did not complete after polling",
-		network = p3.network,
+		network = P5.network,
 		url = BaseUrl .. "/analytics-query-gateway/v1/metrics/resource/" .. ResourceType .. "/id/" .. ResourceId,
 		body = { query = Query1 },
-		analyticsKey = p3.analyticsKey or (if HasResourceType then "data-hydration.resource-analytics-metric" else "build-experience.experience-analytics-metric"),
-		mapResult = function(p4)
+		analyticsKey = P5.analyticsKey or (if HasResourceType then "data-hydration.resource-analytics-metric" else "build-experience.experience-analytics-metric"),
+		mapResult = function(p3)
 			-- upvalues: toSeries (upval), Query (copy), HasResourceType1 (copy)
-			return (toSeries(p4, Query.granularity, HasResourceType1))
+			return (toSeries(p3, Query.granularity, HasResourceType1))
 		end,
-		delay = p3.delay
+		delay = P5.delay
 	})
 end

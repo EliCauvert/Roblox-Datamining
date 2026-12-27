@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local ItemDetails = nil
 local ItemDetails1 = nil
 
@@ -19,7 +16,7 @@ local function sendEvent(Section, Action, Element)
 	})
 end
 
-local Module = {
+local PublishAssetAnalyticsModule = {
 	ItemType = { Asset = "Asset", Outfit = "Outfit" },
 	Section = {
 		BuyCreationPage = "buy_creation_page",
@@ -46,19 +43,19 @@ local Module = {
 	end
 }
 
-function Module.sendPageLoad(Section)
-	-- upvalues: sendEvent (copy), Module (copy)
-	sendEvent(Section, Module.Action.PageLoad)
+function PublishAssetAnalyticsModule.sendPageLoad(Section)
+	-- upvalues: sendEvent (copy), PublishAssetAnalyticsModule (copy)
+	sendEvent(Section, PublishAssetAnalyticsModule.Action.PageLoad)
 end
 
-function Module.sendFieldTouched(Section, Element)
-	-- upvalues: sendEvent (copy), Module (copy)
-	sendEvent(Section, Module.Action.FieldTouched, Element)
+function PublishAssetAnalyticsModule.sendFieldTouched(Section, Element)
+	-- upvalues: sendEvent (copy), PublishAssetAnalyticsModule (copy)
+	sendEvent(Section, PublishAssetAnalyticsModule.Action.FieldTouched, Element)
 end
 
-function Module.sendButtonClicked(Section, Element)
-	-- upvalues: sendEvent (copy), Module (copy)
-	sendEvent(Section, Module.Action.ButtonClicked, Element)
+function PublishAssetAnalyticsModule.sendButtonClicked(Section, Element)
+	-- upvalues: sendEvent (copy), PublishAssetAnalyticsModule (copy)
+	sendEvent(Section, PublishAssetAnalyticsModule.Action.ButtonClicked, Element)
 end
 
-return Module
+return PublishAssetAnalyticsModule

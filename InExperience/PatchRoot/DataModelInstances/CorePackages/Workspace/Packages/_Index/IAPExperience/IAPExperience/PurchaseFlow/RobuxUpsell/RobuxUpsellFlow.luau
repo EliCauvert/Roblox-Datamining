@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 17.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local ContextActionService = game:GetService("ContextActionService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
@@ -158,224 +155,212 @@ function ExtendResult.constructRobuxUpsellPromptAnimatorObj(p1)
 		end or nil,
 		renderChildren = function()
 			-- upvalues: Props (copy), FFlagAddCenterDialogForUnifiedPurchaseModal (upval), GetAppContextModule (upval), RoactModule (upval), UnifiedRobuxUpsellModalV2Module (upval), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (upval), FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule (upval), p1 (copy), State (copy), UnifiedRobuxUpsellModalModule (upval), FFlagLuaAppsEnablePromptVIPServerPurchase (upval), OverlayInGameMenuModule (upval), RobuxUpsellModalMultiplePackageModule (upval), ShouldShowNewUpsellModalExperimentModule (upval), DesktopUpsellExperimentModule (upval), RobuxUpsellModalModule (upval), RobuxUpsellPromptModule (upval), FFlagMobilePopularItemBadgingExperimentEnabledModule (upval)
-			if Props.useUnifiedProductPurchaseModal then
-				if FFlagAddCenterDialogForUnifiedPurchaseModal and GetAppContextModule() == "UA" then
-					return RoactModule.createElement(UnifiedRobuxUpsellModalV2Module, {
-						product = {
-							model = Props.model,
-							itemIcon = Props.itemIcon,
-							itemName = Props.itemName,
-							itemRobuxCost = Props.itemRobuxCost,
-							badgeType = Props.virtualItemBadgeType,
-							itemPrice = Props.virtualItemPrice
-						},
-						userBalance = Props.beforeRobuxBalance,
-						upsellSuggestions = Props.upsellSuggestions,
-						selectedUpsellIndex = Props.selectedUpsellIndex,
-						onUpsellSuggestionsSelected = Props.onUpsellSuggestionsSelected,
-						purchaseModalType = Props.unifiedProductPurchaseModalType,
-						onBuyItemButtonMounted = Props.onBuyItemButtonMounted,
-						hideUserRobuxBalance = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then Props.hideUserRobuxBalance else nil,
-						isMarketplacePurchase = if FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule then Props.isMarketplacePurchase else nil,
-						cartPricingResponse = Props.cartPricingResponse,
-						collectibleItemId = Props.collectibleItemId,
-						isCartPricingLoading = Props.isCartPricingLoading,
-						onCartOfferAppliedChanged = Props.onCartOfferAppliedChanged,
-						postPurchaseActions = Props.postPurchaseActions,
-						setPostPurchaseActions = Props.setPostPurchaseActions,
-						onRobloxPlusButtonActivated = Props.onRobloxPlusButtonActivated,
-						robloxPlusDiscountPercentage = Props.robloxPlusDiscountPercentage,
-						buttons = {
-							buyItemActivated = function()
-								-- upvalues: p1 (upval), Props (upval)
-								p1:reportUserInput("Buy")
-								Props.purchaseRobux()
-								p1:closeCentralOverlay()
-							end,
-							buyItemControllerIcon = Props.acceptControllerIcon,
-							buyItemisDelayedInput = State.isDelayedInput,
-							buyItemEnableInputDelayed = State.enableInputDelayed and GetAppContextModule() == "IN_EXPERIENCE",
-							cancelPurchaseActivated = function()
-								-- upvalues: p1 (upval), Props (upval)
-								p1:reportUserInput("Cancel")
-								Props.cancelPurchase()
-								p1:closeCentralOverlay()
-							end,
-							cancelControllerIcon = Props.cancelControllerIcon
-						},
-						termsOfUseActivated = Props.showTermsOfUse and function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("TermsOfService")
-							Props.showTermsOfUse()
-							Props.flowComplete()
-						end or nil,
-						screenSize = Props.screenSize
-					})
-				else
-					return RoactModule.createElement(UnifiedRobuxUpsellModalModule, {
-						product = {
-							model = Props.model,
-							itemIcon = Props.itemIcon,
-							itemName = Props.itemName,
-							itemRobuxCost = Props.itemRobuxCost,
-							badgeType = Props.virtualItemBadgeType,
-							itemPrice = Props.virtualItemPrice
-						},
-						userBalance = Props.beforeRobuxBalance,
-						upsellSuggestions = Props.upsellSuggestions,
-						selectedUpsellIndex = Props.selectedUpsellIndex,
-						onUpsellSuggestionsSelected = Props.onUpsellSuggestionsSelected,
-						purchaseModalType = Props.unifiedProductPurchaseModalType,
-						onBuyItemButtonMounted = Props.onBuyItemButtonMounted,
-						hideUserRobuxBalance = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then Props.hideUserRobuxBalance else nil,
-						isMarketplacePurchase = if FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule then Props.isMarketplacePurchase else nil,
-						cartPricingResponse = Props.cartPricingResponse,
-						isCartPricingLoading = Props.isCartPricingLoading,
-						onCartOfferAppliedChanged = Props.onCartOfferAppliedChanged,
-						onRobloxPlusButtonActivated = Props.onRobloxPlusButtonActivated,
-						robloxPlusDiscountPercentage = Props.robloxPlusDiscountPercentage,
-						isMonthlyPrice = if FFlagLuaAppsEnablePromptVIPServerPurchase then Props.isMonthlyPrice else nil,
-						buttons = {
-							buyItemActivated = function()
-								-- upvalues: p1 (upval), Props (upval)
-								p1:reportUserInput("Buy")
-								Props.purchaseRobux()
-								p1:closeCentralOverlay()
-							end,
-							buyItemControllerIcon = Props.acceptControllerIcon,
-							buyItemisDelayedInput = State.isDelayedInput,
-							buyItemEnableInputDelayed = State.enableInputDelayed and GetAppContextModule() == "IN_EXPERIENCE",
-							cancelPurchaseActivated = function()
-								-- upvalues: p1 (upval), Props (upval)
-								p1:reportUserInput("Cancel")
-								Props.cancelPurchase()
-								p1:closeCentralOverlay()
-							end,
-							cancelControllerIcon = Props.cancelControllerIcon
-						},
-						termsOfUseActivated = Props.showTermsOfUse and function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("TermsOfService")
-							Props.showTermsOfUse()
-							Props.flowComplete()
-						end or nil,
-						screenSize = Props.screenSize
-					})
-				end
-			elseif Props.useUpsellSuggestions then
-				return OverlayInGameMenuModule(RoactModule.createElement(RobuxUpsellModalMultiplePackageModule, {
-					product = {
-						model = Props.model,
-						itemIcon = Props.itemIcon,
-						itemName = Props.itemName,
-						itemRobuxCost = Props.itemRobuxCost,
-						badgeType = Props.virtualItemBadgeType
-					},
-					userBalance = Props.beforeRobuxBalance,
-					upsellSuggestions = Props.upsellSuggestions,
-					selectedUpsellIndex = Props.selectedUpsellIndex,
-					onUpsellSuggestionsSelected = Props.onUpsellSuggestionsSelected,
-					buttons = {
-						buyItemActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Buy")
-							Props.purchaseRobux()
-							p1:closeCentralOverlay()
-						end,
-						buyItemControllerIcon = Props.acceptControllerIcon,
-						buyItemisDelayedInput = State.isDelayedInput,
-						buyItemEnableInputDelayed = State.enableInputDelayed,
-						cancelPurchaseActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Cancel")
-							Props.cancelPurchase()
-							p1:closeCentralOverlay()
-						end,
-						cancelControllerIcon = Props.cancelControllerIcon
-					},
-					isQuest = Props.isQuest,
-					isVng = Props.isVng,
-					screenSize = Props.screenSize
-				}))
-			elseif ShouldShowNewUpsellModalExperimentModule() or DesktopUpsellExperimentModule.shouldShowNewModal() then
-				return OverlayInGameMenuModule(RoactModule.createElement(RobuxUpsellModalModule, {
-					product = {
-						model = Props.model,
-						itemIcon = Props.itemIcon,
-						itemName = Props.itemName,
-						itemRobuxCost = Props.itemRobuxCost,
-						badgeType = Props.virtualItemBadgeType
-					},
-					upsell = {
-						balanceAmount = Props.beforeRobuxBalance,
-						robuxPurchaseAmount = Props.iapRobuxAmount,
-						robuxPurchaseCost = Props.iapCostStr,
-						robuxPurchaseAmountBeforeBonus = Props.iapRobuxAmountBeforeBonus
-					},
-					buttons = {
-						buyItemActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Buy")
-							Props.purchaseRobux()
-							p1:closeCentralOverlay()
-						end,
-						buyItemControllerIcon = Props.acceptControllerIcon,
-						buyItemisDelayedInput = State.isDelayedInput,
-						buyItemEnableInputDelayed = State.enableInputDelayed,
-						cancelPurchaseActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Cancel")
-							Props.cancelPurchase()
-							p1:closeCentralOverlay()
-						end,
-						cancelControllerIcon = Props.cancelControllerIcon,
-						opensBuyRobuxPage = DesktopUpsellExperimentModule.getVariant() == DesktopUpsellExperimentModule.variants.OpenRobuxStore
-					},
-					isQuest = Props.isQuest,
-					isVng = Props.isVng,
-					termsOfUseActivated = Props.showTermsOfUse and function()
-						-- upvalues: p1 (upval), Props (upval)
-						p1:reportUserInput("TermsOfService")
-						Props.showTermsOfUse()
-					end or nil,
-					screenSize = Props.screenSize
-				}))
-			else
-				return RoactModule.createElement(RobuxUpsellPromptModule, {
-					screenSize = Props.screenSize,
-					isDelayedInput = State.isDelayedInput,
-					enableInputDelayed = State.enableInputDelayed,
+			return if Props.useUnifiedProductPurchaseModal then if FFlagAddCenterDialogForUnifiedPurchaseModal and GetAppContextModule() == "UA" then RoactModule.createElement(UnifiedRobuxUpsellModalV2Module, {
+				product = {
 					model = Props.model,
 					itemIcon = Props.itemIcon,
 					itemName = Props.itemName,
 					itemRobuxCost = Props.itemRobuxCost,
-					robuxPurchaseAmount = Props.iapRobuxAmount,
-					robuxPurchaseAmountBeforeBonus = Props.iapRobuxAmountBeforeBonus,
-					balanceAmount = Props.beforeRobuxBalance,
-					buyItemControllerIcon = Props.acceptControllerIcon,
-					cancelControllerIcon = Props.cancelControllerIcon,
-					itemProductId = FFlagMobilePopularItemBadgingExperimentEnabledModule and tostring(Props.itemProductId) or nil,
+					badgeType = Props.virtualItemBadgeType,
+					itemPrice = Props.virtualItemPrice
+				},
+				userBalance = Props.beforeRobuxBalance,
+				upsellSuggestions = Props.upsellSuggestions,
+				selectedUpsellIndex = Props.selectedUpsellIndex,
+				onUpsellSuggestionsSelected = Props.onUpsellSuggestionsSelected,
+				purchaseModalType = Props.unifiedProductPurchaseModalType,
+				onBuyItemButtonMounted = Props.onBuyItemButtonMounted,
+				hideUserRobuxBalance = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then Props.hideUserRobuxBalance else nil,
+				isMarketplacePurchase = if FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule then Props.isMarketplacePurchase else nil,
+				cartPricingResponse = Props.cartPricingResponse,
+				collectibleItemId = Props.collectibleItemId,
+				isCartPricingLoading = Props.isCartPricingLoading,
+				onCartOfferAppliedChanged = Props.onCartOfferAppliedChanged,
+				postPurchaseActions = Props.postPurchaseActions,
+				setPostPurchaseActions = Props.setPostPurchaseActions,
+				onRobloxPlusButtonActivated = Props.onRobloxPlusButtonActivated,
+				robloxPlusDiscountPercentage = Props.robloxPlusDiscountPercentage,
+				buttons = {
 					buyItemActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
 						p1:reportUserInput("Buy")
 						Props.purchaseRobux()
 						p1:closeCentralOverlay()
 					end,
+					buyItemControllerIcon = Props.acceptControllerIcon,
+					buyItemisDelayedInput = State.isDelayedInput,
+					buyItemEnableInputDelayed = State.enableInputDelayed and GetAppContextModule() == "IN_EXPERIENCE",
 					cancelPurchaseActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
 						p1:reportUserInput("Cancel")
 						Props.cancelPurchase()
 						p1:closeCentralOverlay()
 					end,
-					termsOfUseActivated = Props.showTermsOfUse and function()
+					cancelControllerIcon = Props.cancelControllerIcon
+				},
+				termsOfUseActivated = Props.showTermsOfUse and function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("TermsOfService")
+					Props.showTermsOfUse()
+					Props.flowComplete()
+				end or nil,
+				screenSize = Props.screenSize
+			}) else RoactModule.createElement(UnifiedRobuxUpsellModalModule, {
+				product = {
+					model = Props.model,
+					itemIcon = Props.itemIcon,
+					itemName = Props.itemName,
+					itemRobuxCost = Props.itemRobuxCost,
+					badgeType = Props.virtualItemBadgeType,
+					itemPrice = Props.virtualItemPrice
+				},
+				userBalance = Props.beforeRobuxBalance,
+				upsellSuggestions = Props.upsellSuggestions,
+				selectedUpsellIndex = Props.selectedUpsellIndex,
+				onUpsellSuggestionsSelected = Props.onUpsellSuggestionsSelected,
+				purchaseModalType = Props.unifiedProductPurchaseModalType,
+				onBuyItemButtonMounted = Props.onBuyItemButtonMounted,
+				hideUserRobuxBalance = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then Props.hideUserRobuxBalance else nil,
+				isMarketplacePurchase = if FFlagPurchasePromptVLOPAppUpsellSettingsEntryPointModule then Props.isMarketplacePurchase else nil,
+				cartPricingResponse = Props.cartPricingResponse,
+				isCartPricingLoading = Props.isCartPricingLoading,
+				onCartOfferAppliedChanged = Props.onCartOfferAppliedChanged,
+				onRobloxPlusButtonActivated = Props.onRobloxPlusButtonActivated,
+				robloxPlusDiscountPercentage = Props.robloxPlusDiscountPercentage,
+				isMonthlyPrice = if FFlagLuaAppsEnablePromptVIPServerPurchase then Props.isMonthlyPrice else nil,
+				buttons = {
+					buyItemActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
-						p1:reportUserInput("TermsOfService")
-						Props.showTermsOfUse()
-					end or nil,
-					isQuest = p1.props.isQuest,
-					isVng = p1.props.isVng
-				})
-			end
+						p1:reportUserInput("Buy")
+						Props.purchaseRobux()
+						p1:closeCentralOverlay()
+					end,
+					buyItemControllerIcon = Props.acceptControllerIcon,
+					buyItemisDelayedInput = State.isDelayedInput,
+					buyItemEnableInputDelayed = State.enableInputDelayed and GetAppContextModule() == "IN_EXPERIENCE",
+					cancelPurchaseActivated = function()
+						-- upvalues: p1 (upval), Props (upval)
+						p1:reportUserInput("Cancel")
+						Props.cancelPurchase()
+						p1:closeCentralOverlay()
+					end,
+					cancelControllerIcon = Props.cancelControllerIcon
+				},
+				termsOfUseActivated = Props.showTermsOfUse and function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("TermsOfService")
+					Props.showTermsOfUse()
+					Props.flowComplete()
+				end or nil,
+				screenSize = Props.screenSize
+			}) elseif Props.useUpsellSuggestions then OverlayInGameMenuModule(RoactModule.createElement(RobuxUpsellModalMultiplePackageModule, {
+				product = {
+					model = Props.model,
+					itemIcon = Props.itemIcon,
+					itemName = Props.itemName,
+					itemRobuxCost = Props.itemRobuxCost,
+					badgeType = Props.virtualItemBadgeType
+				},
+				userBalance = Props.beforeRobuxBalance,
+				upsellSuggestions = Props.upsellSuggestions,
+				selectedUpsellIndex = Props.selectedUpsellIndex,
+				onUpsellSuggestionsSelected = Props.onUpsellSuggestionsSelected,
+				buttons = {
+					buyItemActivated = function()
+						-- upvalues: p1 (upval), Props (upval)
+						p1:reportUserInput("Buy")
+						Props.purchaseRobux()
+						p1:closeCentralOverlay()
+					end,
+					buyItemControllerIcon = Props.acceptControllerIcon,
+					buyItemisDelayedInput = State.isDelayedInput,
+					buyItemEnableInputDelayed = State.enableInputDelayed,
+					cancelPurchaseActivated = function()
+						-- upvalues: p1 (upval), Props (upval)
+						p1:reportUserInput("Cancel")
+						Props.cancelPurchase()
+						p1:closeCentralOverlay()
+					end,
+					cancelControllerIcon = Props.cancelControllerIcon
+				},
+				isQuest = Props.isQuest,
+				isVng = Props.isVng,
+				screenSize = Props.screenSize
+			})) elseif ShouldShowNewUpsellModalExperimentModule() or DesktopUpsellExperimentModule.shouldShowNewModal() then OverlayInGameMenuModule(RoactModule.createElement(RobuxUpsellModalModule, {
+				product = {
+					model = Props.model,
+					itemIcon = Props.itemIcon,
+					itemName = Props.itemName,
+					itemRobuxCost = Props.itemRobuxCost,
+					badgeType = Props.virtualItemBadgeType
+				},
+				upsell = {
+					balanceAmount = Props.beforeRobuxBalance,
+					robuxPurchaseAmount = Props.iapRobuxAmount,
+					robuxPurchaseCost = Props.iapCostStr,
+					robuxPurchaseAmountBeforeBonus = Props.iapRobuxAmountBeforeBonus
+				},
+				buttons = {
+					buyItemActivated = function()
+						-- upvalues: p1 (upval), Props (upval)
+						p1:reportUserInput("Buy")
+						Props.purchaseRobux()
+						p1:closeCentralOverlay()
+					end,
+					buyItemControllerIcon = Props.acceptControllerIcon,
+					buyItemisDelayedInput = State.isDelayedInput,
+					buyItemEnableInputDelayed = State.enableInputDelayed,
+					cancelPurchaseActivated = function()
+						-- upvalues: p1 (upval), Props (upval)
+						p1:reportUserInput("Cancel")
+						Props.cancelPurchase()
+						p1:closeCentralOverlay()
+					end,
+					cancelControllerIcon = Props.cancelControllerIcon,
+					opensBuyRobuxPage = DesktopUpsellExperimentModule.getVariant() == DesktopUpsellExperimentModule.variants.OpenRobuxStore
+				},
+				isQuest = Props.isQuest,
+				isVng = Props.isVng,
+				termsOfUseActivated = Props.showTermsOfUse and function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("TermsOfService")
+					Props.showTermsOfUse()
+				end or nil,
+				screenSize = Props.screenSize
+			})) else RoactModule.createElement(RobuxUpsellPromptModule, {
+				screenSize = Props.screenSize,
+				isDelayedInput = State.isDelayedInput,
+				enableInputDelayed = State.enableInputDelayed,
+				model = Props.model,
+				itemIcon = Props.itemIcon,
+				itemName = Props.itemName,
+				itemRobuxCost = Props.itemRobuxCost,
+				robuxPurchaseAmount = Props.iapRobuxAmount,
+				robuxPurchaseAmountBeforeBonus = Props.iapRobuxAmountBeforeBonus,
+				balanceAmount = Props.beforeRobuxBalance,
+				buyItemControllerIcon = Props.acceptControllerIcon,
+				cancelControllerIcon = Props.cancelControllerIcon,
+				itemProductId = FFlagMobilePopularItemBadgingExperimentEnabledModule and tostring(Props.itemProductId) or nil,
+				buyItemActivated = function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("Buy")
+					Props.purchaseRobux()
+					p1:closeCentralOverlay()
+				end,
+				cancelPurchaseActivated = function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("Cancel")
+					Props.cancelPurchase()
+					p1:closeCentralOverlay()
+				end,
+				termsOfUseActivated = Props.showTermsOfUse and function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("TermsOfService")
+					Props.showTermsOfUse()
+				end or nil,
+				isQuest = p1.props.isQuest,
+				isVng = p1.props.isVng
+			})
 		end
 	}
 end
@@ -422,93 +407,87 @@ function ExtendResult.constructPurchaseErrorPromptAnimatorObj(p1)
 		shouldShow = Props.purchaseState == RobuxUpsellFlowStateModule.Error,
 		renderChildren = function()
 			-- upvalues: Props (copy), PurchaseErrorTypeModule (upval), FFlagAddCenterDialogForUnifiedPurchaseModal (upval), RoactModule (upval), UnifiedRobuxUpsellModalTooExpensiveV2Module (upval), p1 (copy), UnifiedRobuxUpsellModalTooExpensiveModule (upval), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (upval), ShouldShowNewUpsellModalExperimentModule (upval), DesktopUpsellExperimentModule (upval), RobuxUpsellModalTooExpensiveFallbackModule (upval), PurchaseErrorPromptModule (upval)
-			if Props.errorType == PurchaseErrorTypeModule.NotEnoughRobuxInApp then
-				return if FFlagAddCenterDialogForUnifiedPurchaseModal then RoactModule.createElement(UnifiedRobuxUpsellModalTooExpensiveV2Module, {
-					product = {
-						model = Props.model,
-						itemIcon = Props.itemIcon,
-						itemName = Props.itemName,
-						itemRobuxCost = Props.itemRobuxCost
-					},
-					balanceAmount = Props.beforeRobuxBalance,
-					buttons = {
-						buyItemActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Buy Robux")
-							Props.openBuyRobux()
-							Props.flowComplete()
-							p1:closeCentralOverlay()
-						end,
-						cancelPurchaseActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Cancel")
-							Props.flowComplete()
-							p1:closeCentralOverlay()
-						end
-					},
-					purchaseModalType = Props.unifiedProductPurchaseModalType,
-					screenSize = Props.screenSize
-				}) else RoactModule.createElement(UnifiedRobuxUpsellModalTooExpensiveModule, {
-					product = {
-						model = Props.model,
-						itemIcon = Props.itemIcon,
-						itemName = Props.itemName,
-						itemRobuxCost = Props.itemRobuxCost
-					},
-					balanceAmount = Props.beforeRobuxBalance,
-					hideUserRobuxBalance = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then Props.hideUserRobuxBalance else nil,
-					buttons = {
-						buyItemActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Buy Robux")
-							Props.openBuyRobux()
-							Props.flowComplete()
-							p1:closeCentralOverlay()
-						end,
-						cancelPurchaseActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Cancel")
-							Props.flowComplete()
-							p1:closeCentralOverlay()
-						end
-					},
-					isQuest = Props.isQuest,
-					screenSize = Props.screenSize,
-					purchaseModalType = Props.unifiedProductPurchaseModalType
-				})
-			elseif Props.errorType == PurchaseErrorTypeModule.NotEnoughRobux and (ShouldShowNewUpsellModalExperimentModule() or DesktopUpsellExperimentModule.shouldShowNewModal()) then
-				return RoactModule.createElement(RobuxUpsellModalTooExpensiveFallbackModule, {
-					product = {
-						model = Props.model,
-						itemIcon = Props.itemIcon,
-						itemName = Props.itemName,
-						itemRobuxCost = Props.itemRobuxCost
-					},
-					balanceAmount = Props.beforeRobuxBalance,
-					doneActivated = function()
+			return if Props.errorType == PurchaseErrorTypeModule.NotEnoughRobuxInApp then if FFlagAddCenterDialogForUnifiedPurchaseModal then RoactModule.createElement(UnifiedRobuxUpsellModalTooExpensiveV2Module, {
+				product = {
+					model = Props.model,
+					itemIcon = Props.itemIcon,
+					itemName = Props.itemName,
+					itemRobuxCost = Props.itemRobuxCost
+				},
+				balanceAmount = Props.beforeRobuxBalance,
+				buttons = {
+					buyItemActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
-						p1:reportUserInput("Done")
+						p1:reportUserInput("Buy Robux")
+						Props.openBuyRobux()
 						Props.flowComplete()
 						p1:closeCentralOverlay()
 					end,
-					doneControllerIcon = Props.acceptControllerIcon,
-					isQuest = Props.isQuest,
-					screenSize = Props.screenSize
-				})
-			else
-				return RoactModule.createElement(PurchaseErrorPromptModule, {
-					screenSize = Props.screenSize,
-					errorType = Props.errorType,
-					economicRestrictionError = Props.economicRestrictionError,
-					doneControllerIcon = Props.acceptControllerIcon,
-					doneActivated = function()
+					cancelPurchaseActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
-						p1:reportUserInput("Done")
+						p1:reportUserInput("Cancel")
 						Props.flowComplete()
 						p1:closeCentralOverlay()
 					end
-				})
-			end
+				},
+				purchaseModalType = Props.unifiedProductPurchaseModalType,
+				screenSize = Props.screenSize
+			}) else RoactModule.createElement(UnifiedRobuxUpsellModalTooExpensiveModule, {
+				product = {
+					model = Props.model,
+					itemIcon = Props.itemIcon,
+					itemName = Props.itemName,
+					itemRobuxCost = Props.itemRobuxCost
+				},
+				balanceAmount = Props.beforeRobuxBalance,
+				hideUserRobuxBalance = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then Props.hideUserRobuxBalance else nil,
+				buttons = {
+					buyItemActivated = function()
+						-- upvalues: p1 (upval), Props (upval)
+						p1:reportUserInput("Buy Robux")
+						Props.openBuyRobux()
+						Props.flowComplete()
+						p1:closeCentralOverlay()
+					end,
+					cancelPurchaseActivated = function()
+						-- upvalues: p1 (upval), Props (upval)
+						p1:reportUserInput("Cancel")
+						Props.flowComplete()
+						p1:closeCentralOverlay()
+					end
+				},
+				isQuest = Props.isQuest,
+				screenSize = Props.screenSize,
+				purchaseModalType = Props.unifiedProductPurchaseModalType
+			}) elseif Props.errorType == PurchaseErrorTypeModule.NotEnoughRobux and (ShouldShowNewUpsellModalExperimentModule() or DesktopUpsellExperimentModule.shouldShowNewModal()) then RoactModule.createElement(RobuxUpsellModalTooExpensiveFallbackModule, {
+				product = {
+					model = Props.model,
+					itemIcon = Props.itemIcon,
+					itemName = Props.itemName,
+					itemRobuxCost = Props.itemRobuxCost
+				},
+				balanceAmount = Props.beforeRobuxBalance,
+				doneActivated = function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("Done")
+					Props.flowComplete()
+					p1:closeCentralOverlay()
+				end,
+				doneControllerIcon = Props.acceptControllerIcon,
+				isQuest = Props.isQuest,
+				screenSize = Props.screenSize
+			}) else RoactModule.createElement(PurchaseErrorPromptModule, {
+				screenSize = Props.screenSize,
+				errorType = Props.errorType,
+				economicRestrictionError = Props.economicRestrictionError,
+				doneControllerIcon = Props.acceptControllerIcon,
+				doneActivated = function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("Done")
+					Props.flowComplete()
+					p1:closeCentralOverlay()
+				end
+			})
 		end
 	}
 end
@@ -557,55 +536,49 @@ function ExtendResult.constructRobuxUpsellSuccessPromptAnimatorObj(p1)
 			local BeforeRobuxBalanceDelta = Props.beforeRobuxBalance - Props.itemRobuxCost
 			local NewBeforeRobuxBalanceDelta = if BeforeRobuxBalanceDelta < 0 then BeforeRobuxBalanceDelta + Props.iapRobuxAmount else BeforeRobuxBalanceDelta
 			
-			if not Props.useUnifiedProductPurchaseModal then
-				return RoactModule.createElement(RobuxUpsellSuccessPromptModule, {
-					screenSize = Props.screenSize,
-					model = Props.model,
-					itemIcon = Props.itemIcon,
-					itemName = Props.itemName,
-					balance = NewBeforeRobuxBalanceDelta,
-					confirmControllerIcon = Props.acceptControllerIcon,
-					cancelControllerIcon = Props.cancelControllerIcon,
-					doneActivated = function()
+			return if Props.useUnifiedProductPurchaseModal then if FixUnifiedUpsellCompletionModal and GetAppContextModule() == "UA" then RoactModule.createElement(UnifiedPurchaseCompletionModalV2Module, {
+				buttons = {
+					onActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
 						p1:reportUserInput("Done")
 						Props.flowComplete()
 						p1:closeCentralOverlay()
-					end,
-					equipActivated = Props.equipItem and function()
+					end
+				},
+				isMultiItem = Props.unifiedProductPurchaseModalType == UnifiedPurchaseModalTypeEnumModule.MultiItem,
+				itemName = Props.itemName
+			}) else RoactModule.createElement(UnifiedPurchaseCompletionModalModule, {
+				buttons = {
+					onActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
-						p1:reportUserInput("Equip")
-						Props.equipItem()
+						p1:reportUserInput("Done")
+						Props.flowComplete()
 						p1:closeCentralOverlay()
-					end or nil
-				})
-			elseif FixUnifiedUpsellCompletionModal and GetAppContextModule() == "UA" then
-				return RoactModule.createElement(UnifiedPurchaseCompletionModalV2Module, {
-					buttons = {
-						onActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Done")
-							Props.flowComplete()
-							p1:closeCentralOverlay()
-						end
-					},
-					isMultiItem = Props.unifiedProductPurchaseModalType == UnifiedPurchaseModalTypeEnumModule.MultiItem,
-					itemName = Props.itemName
-				})
-			else
-				return RoactModule.createElement(UnifiedPurchaseCompletionModalModule, {
-					buttons = {
-						onActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Done")
-							Props.flowComplete()
-							p1:closeCentralOverlay()
-						end
-					},
-					isMultiItem = Props.unifiedProductPurchaseModalType == UnifiedPurchaseModalTypeEnumModule.MultiItem,
-					itemName = Props.itemName
-				})
-			end
+					end
+				},
+				isMultiItem = Props.unifiedProductPurchaseModalType == UnifiedPurchaseModalTypeEnumModule.MultiItem,
+				itemName = Props.itemName
+			}) else RoactModule.createElement(RobuxUpsellSuccessPromptModule, {
+				screenSize = Props.screenSize,
+				model = Props.model,
+				itemIcon = Props.itemIcon,
+				itemName = Props.itemName,
+				balance = NewBeforeRobuxBalanceDelta,
+				confirmControllerIcon = Props.acceptControllerIcon,
+				cancelControllerIcon = Props.cancelControllerIcon,
+				doneActivated = function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("Done")
+					Props.flowComplete()
+					p1:closeCentralOverlay()
+				end,
+				equipActivated = Props.equipItem and function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("Equip")
+					Props.equipItem()
+					p1:closeCentralOverlay()
+				end or nil
+			})
 		end
 	}
 end
@@ -620,54 +593,50 @@ function ExtendResult.constructInsufficientRobuxAnimatorObj(p1)
 		shouldShow = Props.purchaseState == RobuxUpsellFlowStateModule.GenericPurchaseModal,
 		renderChildren = function()
 			-- upvalues: ShouldShowNewUpsellModalExperimentModule (upval), DesktopUpsellExperimentModule (upval), RoactModule (upval), RobuxUpsellModalTooExpensiveModule (upval), Props (copy), p1 (copy), InsufficientRobuxPromptModule (upval)
-			if ShouldShowNewUpsellModalExperimentModule() or DesktopUpsellExperimentModule.shouldShowNewModal() then
-				return RoactModule.createElement(RobuxUpsellModalTooExpensiveModule, {
-					product = {
-						model = Props.model,
-						itemIcon = Props.itemIcon,
-						itemName = Props.itemName,
-						itemRobuxCost = Props.itemRobuxCost
-					},
-					balanceAmount = Props.beforeRobuxBalance,
-					buttons = {
-						buyItemActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Buy Robux")
-							Props.openBuyRobux()
-							Props.flowComplete()
-							p1:closeCentralOverlay()
-						end,
-						buyItemControllerIcon = Props.acceptControllerIcon,
-						cancelPurchaseActivated = function()
-							-- upvalues: p1 (upval), Props (upval)
-							p1:reportUserInput("Cancel")
-							Props.flowComplete()
-							p1:closeCentralOverlay()
-						end,
-						cancelControllerIcon = Props.cancelControllerIcon
-					},
-					isQuest = Props.isQuest,
-					screenSize = Props.screenSize
-				})
-			else
-				return RoactModule.createElement(InsufficientRobuxPromptModule, {
-					screenSize = Props.screenSize,
-					robuxBalance = Props.beforeRobuxBalance,
-					buyRobux = function()
+			return if ShouldShowNewUpsellModalExperimentModule() or DesktopUpsellExperimentModule.shouldShowNewModal() then RoactModule.createElement(RobuxUpsellModalTooExpensiveModule, {
+				product = {
+					model = Props.model,
+					itemIcon = Props.itemIcon,
+					itemName = Props.itemName,
+					itemRobuxCost = Props.itemRobuxCost
+				},
+				balanceAmount = Props.beforeRobuxBalance,
+				buttons = {
+					buyItemActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
 						p1:reportUserInput("Buy Robux")
 						Props.openBuyRobux()
 						Props.flowComplete()
 						p1:closeCentralOverlay()
 					end,
-					closePrompt = function()
+					buyItemControllerIcon = Props.acceptControllerIcon,
+					cancelPurchaseActivated = function()
 						-- upvalues: p1 (upval), Props (upval)
 						p1:reportUserInput("Cancel")
 						Props.flowComplete()
 						p1:closeCentralOverlay()
-					end
-				})
-			end
+					end,
+					cancelControllerIcon = Props.cancelControllerIcon
+				},
+				isQuest = Props.isQuest,
+				screenSize = Props.screenSize
+			}) else RoactModule.createElement(InsufficientRobuxPromptModule, {
+				screenSize = Props.screenSize,
+				robuxBalance = Props.beforeRobuxBalance,
+				buyRobux = function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("Buy Robux")
+					Props.openBuyRobux()
+					Props.flowComplete()
+					p1:closeCentralOverlay()
+				end,
+				closePrompt = function()
+					-- upvalues: p1 (upval), Props (upval)
+					p1:reportUserInput("Cancel")
+					Props.flowComplete()
+					p1:closeCentralOverlay()
+				end
+			})
 		end
 	}
 end
@@ -806,7 +775,7 @@ function ExtendResult.reportModalShown(p1)
 	local State = p1.state
 	
 	if p1.props.onAnalyticEvent then
-		local RobuxUpsell = GetModalShownEventDataModule(State.analyticId, Props.eventPrefix, "RobuxUpsell", RobuxUpsellFlowStateModule.toRawValue(Props.purchaseState), HttpService:JSONEncode({
+		Props.onAnalyticEvent("UserPurchaseFlow", (GetModalShownEventDataModule(State.analyticId, Props.eventPrefix, "RobuxUpsell", RobuxUpsellFlowStateModule.toRawValue(Props.purchaseState), HttpService:JSONEncode({
 			universe_id = tostring(game.GameId),
 			item_product_id = tostring(Props.itemProductId),
 			item_name = Props.itemName,
@@ -814,8 +783,9 @@ function ExtendResult.reportModalShown(p1)
 			user_balance = tostring(Props.beforeRobuxBalance) or nil,
 			package_robux_amount = tostring(Props.iapRobuxAmount) or nil,
 			package_cost = Props.iapCostStr or nil
-		}))
-		Props.onAnalyticEvent("UserPurchaseFlow", RobuxUpsell)
+		}))))
+		
+		return
 	end
 end
 
@@ -867,12 +837,11 @@ end
 function ExtendResult.render(p1)
 	-- upvalues: GetEnableCentralOverlayForUpsellPromptModule (copy), RoactModule (copy), LoadingOverlayModule (copy)
 	local Props = p1.props
-	local T = if GetEnableCentralOverlayForUpsellPromptModule() and Props.dispatchCentralOverlay then {} else p1:getChildrenElements()
 	
 	return RoactModule.createElement(LoadingOverlayModule, {
 		shouldAnimate = Props.shouldAnimate,
 		loadingState = p1:purchaseStateToOverlayState(Props.purchaseState)
-	}, T)
+	}, if GetEnableCentralOverlayForUpsellPromptModule() and Props.dispatchCentralOverlay then {} else p1:getChildrenElements())
 end
 
 return ExtendResult

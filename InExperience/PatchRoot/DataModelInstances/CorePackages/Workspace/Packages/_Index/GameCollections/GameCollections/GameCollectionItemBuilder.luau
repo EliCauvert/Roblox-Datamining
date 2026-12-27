@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local GameCollections = script:FindFirstAncestor("GameCollections")
+﻿local GameCollections = script:FindFirstAncestor("GameCollections")
 local Parent = GameCollections.Parent
 local GameCollectionItemTypes = require(Parent.DiscoveryTypes).GameCollectionItemTypes
 local CalculateGridLayoutModule = require(GameCollections.calculateGridLayout)
@@ -18,47 +15,47 @@ local ApportioningDiagnosticTelemetry = require(Parent.DiscoveryUtils).Apportion
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagLuaAppEnableNxMRoduxApportioning = SharedFlagsModule.FFlagLuaAppEnableNxMRoduxApportioning
 local FFlagLuaAppEnableNxMApportioningExtraLogging = SharedFlagsModule.FFlagLuaAppEnableNxMApportioningExtraLogging
-local Map = {
+local config = {
 	[GameCollectionItemTypes.GameCollectionItemType.EmphasisTile] = RenderEmphasisTileModule,
 	[GameCollectionItemTypes.GameCollectionItemType.TwoByOneTile] = RenderTwoByOneTile,
 	[GameCollectionItemTypes.GameCollectionItemType.Blank] = RenderBlankTileModule
 }
 
 if FFlagLuaAppEnableNxMRoduxApportioning then
-	Map[GameCollectionItemTypes.GameCollectionItemType.OneByTwoTile] = RenderOneByTwoTile
+	config[GameCollectionItemTypes.GameCollectionItemType.OneByTwoTile] = RenderOneByTwoTile
 end
 local SpanForItemType = if FFlagLuaAppEnableNxMRoduxApportioning then GameCollectionItemTypes.SpanForItemType else nil
 
 return {
 	BuildCollectionEntries = function(List, ItemsPerRow, p1, p2, p3, PageContext, SortIndex, TopicId, Layout)
-		-- upvalues: FFlagLuaAppEnableNxMRoduxApportioning (copy), Map (copy), SpanForItemType (copy), FFlagLuaAppEnableNxMApportioningExtraLogging (copy), ApportioningDiagnosticTelemetry (copy), CalculateGridLayoutModule (copy), GridLayoutTelemetryModule (copy), DiscoveryEventErrorLogger (copy), GameCollectionItemTypes (copy), RenderBlankTileModule (copy), CryoModule (copy)
+		-- upvalues: FFlagLuaAppEnableNxMRoduxApportioning (copy), config (copy), SpanForItemType (copy), FFlagLuaAppEnableNxMApportioningExtraLogging (copy), ApportioningDiagnosticTelemetry (copy), CalculateGridLayoutModule (copy), GridLayoutTelemetryModule (copy), DiscoveryEventErrorLogger (copy), GameCollectionItemTypes (copy), RenderBlankTileModule (copy), CryoModule (copy)
 		local List1 = {}
 		local v1 = nil
 		local v2 = nil
 		
 		if FFlagLuaAppEnableNxMRoduxApportioning then
 			local ComponentTypes = {}
-			local T = {}
+			local t = {}
 			
-			for i, Value in List do
-				if Value and Value.componentType then
-					if Map[Value.componentType] then
-						ComponentTypes[i] = Value.componentType
+			for i, value in List do
+				if value and value.componentType then
+					if config[value.componentType] then
+						ComponentTypes[i] = value.componentType
 					end
-					local SpanForItemTypeEntry = SpanForItemType[Value.componentType]
+					local SpanForItemTypeEntry = SpanForItemType[value.componentType]
 					
 					if SpanForItemTypeEntry then
-						T[i] = {
+						t[i] = {
 							colSpan = SpanForItemTypeEntry.colSpan,
 							rowSpan = SpanForItemTypeEntry.rowSpan,
-							alignmentType = Value.alignmentType,
-							minRowPadding = tonumber(Value.minRowPadding) or 0
+							alignmentType = value.alignmentType,
+							minRowPadding = tonumber(value.minRowPadding) or 0
 						}
 					end
 				end
 			end
 			v2 = ComponentTypes
-			v1 = T
+			v1 = t
 		else
 			v2 = p2
 			v1 = p1
@@ -76,13 +73,13 @@ return {
 				local SpanOverrideOutOfRangeCount = 0
 				local SpanOverrideMaxKey = 0
 				
-				for i, _ in v1 do
+				for i1, _ in v1 do
 					SpanOverrideCount += 1
 					
-					if SpanOverrideMaxKey < i then
-						SpanOverrideMaxKey = i
+					if SpanOverrideMaxKey < i1 then
+						SpanOverrideMaxKey = i1
 					end
-					if #List < i then
+					if #List < i1 then
 						SpanOverrideOutOfRangeCount += 1
 					end
 				end
@@ -105,31 +102,31 @@ return {
 			CountLayout = GridLayoutModule.totalRows
 			TotalCols = GridLayoutModule.totalCols
 		end
-		local T = {}
+		local t = {}
 		local Config = if FFlagLuaAppEnableNxMApportioningExtraLogging then {
 			realTileCount = 0,
 			blankStaleCount = 0,
 			blankShadowOrEmptyCount = 0
 		} else nil
-		for i = 1, CountLayout do
-			for i1 = 1, ItemsPerRow do
-				local LayoutEntry = Layout1[i] and Layout1[i][i1]
+		for i2 = 1, CountLayout do
+			for i3 = 1, ItemsPerRow do
+				local LayoutEntry = Layout1[i2] and Layout1[i2][i3]
 				
 				if LayoutEntry and LayoutEntry > 0 then
 					local GameCollectionItemTypeOverride = v2 and v2[LayoutEntry] or nil
-					local Item = if FFlagLuaAppEnableNxMRoduxApportioning then List[LayoutEntry] else nil
+					local Entry = if FFlagLuaAppEnableNxMRoduxApportioning then List[LayoutEntry] else nil
 					
 					if GameCollectionItemTypeOverride then
-						T[LayoutEntry] = true
+						t[LayoutEntry] = true
 						
 						if FFlagLuaAppEnableNxMRoduxApportioning then
-							GridLayoutTelemetryModule.logTilePlaced(Item and Item.adId, Item and Item.universeId, GameCollectionItemTypeOverride, PageContext, ItemsPerRow, CountLayout, LayoutEntry, #List1 + 1, SortIndex, TopicId, nil)
+							GridLayoutTelemetryModule.logTilePlaced(Entry and Entry.adId, Entry and Entry.universeId, GameCollectionItemTypeOverride, PageContext, ItemsPerRow, CountLayout, LayoutEntry, #List1 + 1, SortIndex, TopicId, nil)
 						else
-							local Item1 = List[LayoutEntry]
-							GridLayoutTelemetryModule.logTilePlaced(Item1 and Item1.adId, Item1 and Item1.universeId, GameCollectionItemTypeOverride, PageContext, ItemsPerRow, CountLayout, LayoutEntry, #List1 + 1, SortIndex, TopicId, TotalCols)
+							local Entry1 = List[LayoutEntry]
+							GridLayoutTelemetryModule.logTilePlaced(Entry1 and Entry1.adId, Entry1 and Entry1.universeId, GameCollectionItemTypeOverride, PageContext, ItemsPerRow, CountLayout, LayoutEntry, #List1 + 1, SortIndex, TopicId, TotalCols)
 						end
 					end
-					if FFlagLuaAppEnableNxMRoduxApportioning and not Item then
+					if FFlagLuaAppEnableNxMRoduxApportioning and not Entry then
 						DiscoveryEventErrorLogger.reportError("GameCollectionItemBuilder_StaleLayoutEntry", "layout entryIndex points past end of entries", {
 							entryIndex = LayoutEntry,
 							entriesCount = #List,
@@ -146,12 +143,12 @@ return {
 							Config.blankStaleCount += 1
 						end
 					else
-						table.insert(List1, CryoModule.Dictionary.join(if FFlagLuaAppEnableNxMRoduxApportioning then Item else List[LayoutEntry], {
+						table.insert(List1, CryoModule.Dictionary.join(if FFlagLuaAppEnableNxMRoduxApportioning then Entry else List[LayoutEntry], {
 							spanOverride = v1 and v1[LayoutEntry] or nil,
 							gameCollectionItemTypeOverride = GameCollectionItemTypeOverride,
 							tileType = GameCollectionItemTypeOverride or GameCollectionItemTypes.GameCollectionItemType.GameTile,
 							showDescription = GameCollectionItemTypeOverride == GameCollectionItemTypes.GameCollectionItemType.EmphasisTile and p3 or nil,
-							customRenderFunction = GameCollectionItemTypeOverride and Map[GameCollectionItemTypeOverride] or nil
+							customRenderFunction = GameCollectionItemTypeOverride and config[GameCollectionItemTypeOverride] or nil
 						}))
 						
 						if FFlagLuaAppEnableNxMApportioningExtraLogging and Config then
@@ -186,10 +183,10 @@ return {
 			})
 		end
 		if v2 then
-			for i, Value in v2 do
-				if not T[i] then
-					local Item = List[i]
-					GridLayoutTelemetryModule.logTileSkipped(Item and Item.adId, Item and Item.universeId, Value, PageContext, ItemsPerRow, CountLayout, i, SortIndex, TopicId)
+			for i4, value1 in v2 do
+				if not t[i4] then
+					local Entry = List[i4]
+					GridLayoutTelemetryModule.logTileSkipped(Entry and Entry.adId, Entry and Entry.universeId, value1, PageContext, ItemsPerRow, CountLayout, i4, SortIndex, TopicId)
 				end
 			end
 		end

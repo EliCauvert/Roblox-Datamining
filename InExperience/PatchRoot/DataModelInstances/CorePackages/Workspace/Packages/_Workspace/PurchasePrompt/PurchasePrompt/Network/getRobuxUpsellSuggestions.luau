@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local PromiseModule = require(PurchasePrompt.Promise)
 local PurchaseErrorModule = require(PurchasePrompt.Enums.PurchaseError)
@@ -21,13 +18,7 @@ return function(p1, p2, p3, p4, p5, p6, p7, p8)
 			-- upvalues: GetUpsellSuggestionsFunction (upval), PaymentPlatformToUpsellPlatformModuleResult (upval), p2 (upval), p1 (upval), UpsellSuggestionsAPIMaxPackages (upval), p5 (upval), p6 (upval), p7 (upval), p8 (upval), p4 (upval), Callback (copy), PurchaseErrorModule (upval), Callback1 (copy)
 			local UpsellSuggestions, UpsellSuggestions2 = GetUpsellSuggestionsFunction(PaymentPlatformToUpsellPlatformModuleResult, p2, p1, UpsellSuggestionsAPIMaxPackages, p5, p6, p7, p8, p4)
 			
-			if not UpsellSuggestions then
-				return Callback(PurchaseErrorModule.UnknownFailure)
-			elseif UpsellSuggestions2 and UpsellSuggestions2.products and #UpsellSuggestions2.products ~= 0 then
-				return Callback1(UpsellSuggestions2)
-			else
-				return Callback(PurchaseErrorModule.UnknownFailure)
-			end
+			return if UpsellSuggestions and (UpsellSuggestions2 and UpsellSuggestions2.products and #UpsellSuggestions2.products ~= 0) then Callback1(UpsellSuggestions2) else Callback(PurchaseErrorModule.UnknownFailure)
 		end)
 	end))
 end

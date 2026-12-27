@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Motion = script:FindFirstAncestor("Motion")
+﻿local Motion = script:FindFirstAncestor("Motion")
 local ReactModule = require(Motion.Parent.React)
 local PresenceContextModule = require(Motion.AnimatePresence.PresenceContext)
 local UseIdFallbackFunction = require(Motion.AnimatePresence.utils).useIdFallback
@@ -38,7 +35,7 @@ return function(p1)
 		warn("PresenceProvider: Error creating childrenPresence ref:", Result1)
 		UseRefResult = { current = {} }
 	end
-	local Data = {
+	local config = {
 		id = Id,
 		isPresent = IsPresent,
 		register = function(p2)
@@ -57,8 +54,8 @@ return function(p1)
 			end
 			local Flag = true
 			
-			for _, Value in pairs(UseRefResult.current) do
-				if not Value then
+			for _, value in pairs(UseRefResult.current) do
+				if not value then
 					Flag = false
 					break
 				end
@@ -71,8 +68,8 @@ return function(p1)
 	}
 	local Element = nil
 	local Success2, Result2 = pcall(function()
-		-- upvalues: Element (ref), ReactModule (upval), PresenceContextModule (upval), Data (copy), Children (copy)
-		Element = ReactModule.createElement(PresenceContextModule.Provider, { value = Data }, Children)
+		-- upvalues: Element (ref), ReactModule (upval), PresenceContextModule (upval), config (copy), Children (copy)
+		Element = ReactModule.createElement(PresenceContextModule.Provider, { value = config }, Children)
 	end)
 	
 	if not Success2 then

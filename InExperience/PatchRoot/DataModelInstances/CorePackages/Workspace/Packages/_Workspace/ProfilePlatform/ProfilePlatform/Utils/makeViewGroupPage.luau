@@ -1,19 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local _ = require(Parent.NavigationRodux)
 local ResponsiveModule = require(Parent.Responsive)
-local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local FFlagEnableGroupOverviewPane = require(Parent.SharedFlags).FFlagEnableGroupOverviewPane
 local FFlagEnableGroupSidebarSdui = require(Parent.SharedFlags).FFlagEnableGroupSidebarSdui
-local Sources = SocialLuaAnalyticsModule.Analytics.Enums.Sources
+local Sources = require(Parent.SocialLuaAnalytics).Analytics.Enums.Sources
 
-local function getEnterFrom(Text: string)
+local function _(Text: string)
 	-- upvalues: Sources (copy)
 	if Text then
 		if string.find(Text, "^ExperienceDetailsPage") or string.find(Text, "^GameDetails") then

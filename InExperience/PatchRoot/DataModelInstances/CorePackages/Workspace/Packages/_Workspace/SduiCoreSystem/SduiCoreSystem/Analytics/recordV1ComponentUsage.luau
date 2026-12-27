@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local SduiUsageRecorderModule = require(script:FindFirstAncestor("SduiCoreSystem").Analytics.SduiUsageRecorder)
+﻿local SduiUsageRecorderModule = require(script:FindFirstAncestor("SduiCoreSystem").Analytics.SduiUsageRecorder)
 
 local function recordV1ComponentUsage(p1, p2)
 	-- upvalues: SduiUsageRecorderModule (copy), recordV1ComponentUsage (copy)
@@ -26,9 +23,9 @@ local function recordV1ComponentUsage(p1, p2)
 			
 			return
 		end
-		for _, Value in List do
-			if typeof(Value) == "table" then
-				visitValueForActions(Value)
+		for _, value in List do
+			if typeof(value) == "table" then
+				visitValueForActions(value)
 			end
 		end
 	end
@@ -44,37 +41,37 @@ local function recordV1ComponentUsage(p1, p2)
 		local ActionParams = p3.actionParams
 		
 		if typeof(ActionParams) ~= "table" then return end
-		for i, ActionParam in ActionParams do
+		for i, actionParam in ActionParams do
 			if typeof(i) == "string" and IsParamSamplingEnabled then
 				SduiUsageRecorderModule.recordActionParam(p1, "v1", ActionType, i)
 			end
-			visitValueForActions(ActionParam)
+			visitValueForActions(actionParam)
 		end
 	end
 	
 	local function walkProps(PropOverrides)
 		-- upvalues: IsParamSamplingEnabled (copy), SduiUsageRecorderModule (upval), p1 (copy), ComponentType (copy), visitValueForActions (copy)
 		if typeof(PropOverrides) ~= "table" then return end
-		for i, PropOverride in PropOverrides do
+		for i, propOverride in PropOverrides do
 			if typeof(i) == "string" and IsParamSamplingEnabled then
 				SduiUsageRecorderModule.recordProp(p1, "v1", ComponentType, i)
 			end
-			visitValueForActions(PropOverride)
+			visitValueForActions(propOverride)
 		end
 	end
 	
 	walkProps(p2.props)
 	
 	if typeof(p2.conditionalProps) == "table" then
-		for _, ConditionalProp in p2.conditionalProps do
-			if typeof(ConditionalProp) == "table" then
-				walkProps(ConditionalProp.propOverrides)
+		for _, conditionalProp in p2.conditionalProps do
+			if typeof(conditionalProp) == "table" then
+				walkProps(conditionalProp.propOverrides)
 			end
 		end
 	end
 	if typeof(p2.children) == "table" then
-		for _, Child in p2.children do
-			recordV1ComponentUsage(p1, Child)
+		for _, child in p2.children do
+			recordV1ComponentUsage(p1, child)
 		end
 	end
 end

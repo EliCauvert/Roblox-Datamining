@@ -1,28 +1,25 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+﻿local config = { columns = 0, rows = 0, cardSize = Vector2.zero }
 
-local Data = { columns = 0, rows = 0, cardSize = Vector2.zero }
-
-return function(Vector, A: number, Scale)
-	-- upvalues: Data (copy)
-	if A <= 0 or Vector.X <= 0 or Vector.Y <= 0 then
-		return Data
+return function(Vector, p1: number, p2)
+	-- upvalues: config (copy)
+	if p1 <= 0 or Vector.X <= 0 or Vector.Y <= 0 then
+		return config
 	end
-	local Data1 = Data
-	local B = 0
+	local config1 = config
+	local v1 = 0
 	
-	for i = 1, A do
-		local CeiledI = math.ceil(A / i)
-		local Smallest = math.min((Vector.X - (i - 1) * Scale) / i, (Vector.Y - (CeiledI - 1) * Scale) / CeiledI * 0.75)
+	for i = 1, p1 do
+		local Ceiled = math.ceil(p1 / i)
+		local Smallest = math.min((Vector.X - (i - 1) * p2) / i, (Vector.Y - (Ceiled - 1) * p2) / Ceiled * 0.75)
 		
-		if B < Smallest then
-			B = Smallest
-			Data1 = {
+		if v1 < Smallest then
+			v1 = Smallest
+			config1 = {
 				columns = i,
-				rows = CeiledI,
+				rows = Ceiled,
 				cardSize = Vector2.new(math.floor(Smallest), (math.floor(Smallest / 0.75)))
 			}
 		end
 	end
-	return Data1
+	return config1
 end

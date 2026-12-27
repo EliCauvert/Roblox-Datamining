@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
+﻿local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
 local _ = require(script.Parent.Parent.types)
 local NavigationEventPrefixModule = require(TimeToInteractiveTracker.Utils.navigationEventPrefix)
 local LogTTIDiscardModule = require(TimeToInteractiveTracker.Utils.logTTIDiscard)
@@ -12,20 +9,20 @@ return function(Callback, p1)
 	return function(p2)
 		-- upvalues: Callback (copy), NavigationEventPrefixModule (upval), HasNavigationCommittedModule (upval), p1 (copy), LogTTIDiscardModule (upval)
 		local List = {}
-		local T = {}
+		local t = {}
 		Callback(function(Tbl)
-			-- upvalues: p2 (copy), NavigationEventPrefixModule (upval), List (copy), HasNavigationCommittedModule (upval), T (copy)
+			-- upvalues: p2 (copy), NavigationEventPrefixModule (upval), List (copy), HasNavigationCommittedModule (upval), t (copy)
 			local Entry = Tbl[p2]
 			
 			if Entry == nil or Entry.startTime == nil then
 				return Tbl
 			end
-			for i, Value in Tbl do
-				if i ~= p2 and string.sub(i, 1, #NavigationEventPrefixModule) == NavigationEventPrefixModule and Value ~= nil and Value.startTime ~= nil and not Value.sent and Value.startTime < Entry.startTime then
+			for i, value in Tbl do
+				if i ~= p2 and string.sub(i, 1, #NavigationEventPrefixModule) == NavigationEventPrefixModule and value ~= nil and value.startTime ~= nil and not value.sent and value.startTime < Entry.startTime then
 					table.insert(List, i)
 					
-					if HasNavigationCommittedModule(Value) then
-						T[i] = true
+					if HasNavigationCommittedModule(value) then
+						t[i] = true
 					end
 				end
 			end
@@ -34,17 +31,17 @@ return function(Callback, p1)
 			end
 			local Copy = table.clone(Tbl)
 			
-			for _, Value in List do
-				Copy[Value] = nil
+			for _, value1 in List do
+				Copy[value1] = nil
 			end
 			return Copy
 		end)
 		
-		for _, Value in List do
-			p1[Value] = true
+		for _, value in List do
+			p1[value] = true
 			
-			if T[Value] then
-				LogTTIDiscardModule(Value, "superseded")
+			if t[value] then
+				LogTTIDiscardModule(value, "superseded")
 			end
 		end
 	end

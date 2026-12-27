@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Dev = _G.__DEV__
+﻿local DEV = _G.__DEV__
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ForEachModule = require(Parent.Array.forEach)
-local MapModule = require(Parent.Array.map)
+local MapModule1 = require(Parent.Array.map)
 local IsArrayModule = require(Parent.Array.isArray)
 local InstanceOfModule = require(Parent1.InstanceOf)
 local _ = require(Parent1.ES7Types)
-local Module = {}
+local MapModule = {}
 
-function Module.new(Entry)
-	-- upvalues: IsArrayModule (copy), Dev (copy), InstanceOfModule (copy), Module (copy)
+function MapModule.new(Entry)
+	-- upvalues: IsArrayModule (copy), DEV (copy), InstanceOfModule (copy), MapModule (copy)
 	local List = nil
 	local _map = nil
 	
@@ -20,35 +17,35 @@ function Module.new(Entry)
 		List = {}
 		_map = {}
 	elseif IsArrayModule(Entry) then
-		if Dev and #Entry > 0 and typeof(Entry[1]) ~= "table" then
+		if DEV and #Entry > 0 and typeof(Entry[1]) ~= "table" then
 			error("Value `" .. typeof(Entry[1]) .. "` is not an entry object.\n " .. "Cannot create Map from {K, V} form, it must be { {K, V}... }")
 		end
 		List = table.create(#Entry)
 		_map = {}
 		
-		for _, Value in Entry do
-			local v1 = Value[1]
+		for _, value in Entry do
+			local v1 = value[1]
 			
-			if Dev and v1 == nil then
+			if DEV and v1 == nil then
 				error("cannot create Map from a table that isn't an array.")
 			end
-			local Entry1 = Value[2]
+			local Entry1 = value[2]
 			
 			if _map[v1] == nil then
 				table.insert(List, v1)
 			end
 			_map[v1] = Entry1
 		end
-	elseif InstanceOfModule(Entry, Module) then
+	elseif InstanceOfModule(Entry, MapModule) then
 		List = table.clone(Entry._array)
 		_map = table.clone(Entry._map)
 	else
 		error(("`%s` `%s` is not iterable, cannot make Map using it"):format(typeof(Entry), (tostring(Entry))))
 	end
-	return (setmetatable({ size = #List, _map = _map, _array = List }, Module))
+	return (setmetatable({ size = #List, _map = _map, _array = List }, MapModule))
 end
 
-function Module:set(p1, p2)
+function MapModule:set(p1, p2)
 	if self._map[p1] == nil then
 		self.size += 1
 		table.insert(self._array, p1)
@@ -58,18 +55,18 @@ function Module:set(p1, p2)
 	return self
 end
 
-function Module:get(p1)
+function MapModule:get(p1)
 	return self._map[p1]
 end
 
-function Module:clear()
+function MapModule:clear()
 	local v2 = table
 	self.size = 0
 	v2.clear(self._map)
 	v2.clear(self._array)
 end
 
-function Module:delete(Value): boolean
+function MapModule:delete(Value): boolean
 	if self._map[Value] == nil then
 		return false
 	end
@@ -83,74 +80,76 @@ function Module:delete(Value): boolean
 	return true
 end
 
-function Module:forEach(Callback, p1)
-	-- upvalues: Dev (copy), ForEachModule (copy)
-	if Dev and typeof(Callback) ~= "function" then
+function MapModule:forEach(Callback, p1)
+	-- upvalues: DEV (copy), ForEachModule (copy)
+	if DEV and typeof(Callback) ~= "function" then
 		error("callback is not a function")
 	end
 	ForEachModule(self._array, function(p2)
 		-- upvalues: self (copy), p1 (copy), Callback (copy)
-		local Entry = self._map[p2]
+		local MapEntry = self._map[p2]
 		
 		if p1 == nil then
-			Callback(Entry, p2, self)
+			Callback(MapEntry, p2, self)
+			
+			return
 		else
-			Callback(p1, Entry, p2, self)
+			Callback(p1, MapEntry, p2, self)
 		end
 	end)
 end
 
-function Module:has(p1): boolean
+function MapModule:has(p1): boolean
 	return self._map[p1] ~= nil
 end
 
-function Module:keys()
+function MapModule:keys()
 	return self._array
 end
 
-function Module:values()
-	-- upvalues: MapModule (copy)
-	return MapModule(self._array, function(p1)
+function MapModule:values()
+	-- upvalues: MapModule1 (copy)
+	return MapModule1(self._array, function(p1)
 		-- upvalues: self (copy)
 		return self._map[p1]
 	end)
 end
 
-function Module:entries()
-	-- upvalues: MapModule (copy)
-	return MapModule(self._array, function(p1)
+function MapModule:entries()
+	-- upvalues: MapModule1 (copy)
+	return MapModule1(self._array, function(p1)
 		-- upvalues: self (copy)
 		return { p1, self._map[p1] }
 	end)
 end
 
-function Module:ipairs()
-	-- upvalues: Dev (copy)
-	if Dev then
+function MapModule:ipairs()
+	-- upvalues: DEV (copy)
+	if DEV then
 		warn(debug.traceback("`for _,_ in myMap:ipairs() do` is deprecated and will be removed in a future release, please use `for _,_ in myMap do` instead\n", 2))
 	end
 	return ipairs(self:entries())
 end
 
-function Module:__iter()
+function MapModule:__iter()
 	return next, self:entries()
 end
 
-function Module.__index(p1, p2)
-	-- upvalues: Module (copy), Dev (copy)
-	local RawValue = rawget(Module, p2)
+function MapModule.__index(p1, p2)
+	-- upvalues: MapModule (copy), DEV (copy)
+	local RawValue = rawget(MapModule, p2)
 	
 	if RawValue ~= nil then
 		return RawValue
 	end
-	if Dev then
+	if DEV then
 		assert(rawget(p1, "_map"), "Map has been corrupted, and is missing private state! Did you accidentally call table.clear() instead of map:clear()?")
 	end
-	return Module.get(p1, p2)
+	return MapModule.get(p1, p2)
 end
 
-function Module:__newindex(p1, p2)
+function MapModule:__newindex(p1, p2)
 	self:set(p1, p2)
 end
 
-return Module
+return MapModule

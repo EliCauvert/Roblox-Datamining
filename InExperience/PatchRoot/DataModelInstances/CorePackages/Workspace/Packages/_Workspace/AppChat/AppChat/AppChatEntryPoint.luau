@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 19.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
@@ -72,8 +69,8 @@ local FFlagLuaAppCompositionAppChat = SharedFlagsModule.FFlagLuaAppCompositionAp
 local FFlagChatPushUpsellPromptsEnabled = SharedFlagsModule.FFlagChatPushUpsellPromptsEnabled
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local GetLastEntryPointStoreModule = require(AppChat.Stores.GetLastEntryPointStore)
-local NavBarWithFacepileSize = require(AppChat.Constants).NAV_BAR_WITH_FACEPILE_SIZE
-local Data = {
+local NAVBARWITHFACEPILESIZE = require(AppChat.Constants).NAV_BAR_WITH_FACEPILE_SIZE
+local config = {
 	navigateToLuaAppPages = nil,
 	parameters = nil,
 	rnBypassActionSignal = nil,
@@ -118,8 +115,8 @@ local function useReactivePaneRestore(JoinResult)
 end
 
 function AppChatEntryPoint(p1)
-	-- upvalues: CryoModule (copy), Data (copy), ChatPlacementContextModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), UseTokensFunction (copy), Inverted (copy), RootNavigatorModule (ref), AppChat (copy), RootNavigatorModule1 (ref), UseSelectorFunction (copy), UseCallbackFunction (copy), UseSignalStateFunction (copy), GetLastEntryPointStoreModule (copy), UseDispatchFunction (copy), UseEffectFunction (copy), AppChatNetworkingModule (copy), LoggerModule (copy), UseChatIsVisibleModule (copy), FFlagAppChatReactivePaneLayoutOnRotation (copy), FFlagKeepSideSheetOpenBesideMenu (copy), useReactivePaneRestore (copy), ReactModule (copy), RoactNavigationModule (copy), GetRoactChatStackNavigatorModule (copy), UseRefFunction (copy), GetOverlayStoreModule (copy), EnumScreensModule (copy), CreateConversationModule (copy), FetchLatestConversationDetailsModule (copy), GetFFlagIsSquadEnabledFunction (copy), FFlagAppChatShowOSAOnPageEntry (copy), NavigateWithOsaGateModule (copy), RootedChatDetailsNavigationModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), PreparePushHistoryRefreshModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), EnteredChatFromEntryPointModule (copy), NavigateIntoChatModule (copy), UseCurrentSquadParentChannelIdFunction (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseIsVoiceConnectedFunction (copy), UsePageSideMarginFunction (copy), FFlagLuaAppCompositionAppChat (copy), FFlagAppChatFoundationHeaderBarModule (copy), UseHeaderBarHeightFunction (copy), UseStyleFunction (copy), SetTabBarVisibleFunction (copy), UserInputService (copy), NavBarWithFacepileSize (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FFlagChatPushUpsellPromptsEnabled (copy), LuaAppNavigationContextProviderModule (copy), InteractionFeedbackModule (copy), HapticFeedbackConfig (copy), LayerCollectorProvider (copy), UseRobloxLocaleModule (copy), RbxAnalyticsService (copy), AnalyticsProviderModule (copy), AppTelemetryLayerModule (copy), GetFFlagFixChatsBottomInsetBackgroundColorModule (copy), RoactChatAnalyticsProviderModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), ChatPlacementContextModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), UseTokensFunction (copy), Inverted (copy), RootNavigatorModule (ref), AppChat (copy), RootNavigatorModule1 (ref), UseSelectorFunction (copy), UseCallbackFunction (copy), UseSignalStateFunction (copy), GetLastEntryPointStoreModule (copy), UseDispatchFunction (copy), UseEffectFunction (copy), AppChatNetworkingModule (copy), LoggerModule (copy), UseChatIsVisibleModule (copy), FFlagAppChatReactivePaneLayoutOnRotation (copy), FFlagKeepSideSheetOpenBesideMenu (copy), useReactivePaneRestore (copy), ReactModule (copy), RoactNavigationModule (copy), GetRoactChatStackNavigatorModule (copy), UseRefFunction (copy), GetOverlayStoreModule (copy), EnumScreensModule (copy), CreateConversationModule (copy), FetchLatestConversationDetailsModule (copy), GetFFlagIsSquadEnabledFunction (copy), FFlagAppChatShowOSAOnPageEntry (copy), NavigateWithOsaGateModule (copy), RootedChatDetailsNavigationModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), PreparePushHistoryRefreshModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), EnteredChatFromEntryPointModule (copy), NavigateIntoChatModule (copy), UseCurrentSquadParentChannelIdFunction (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseIsVoiceConnectedFunction (copy), UsePageSideMarginFunction (copy), FFlagLuaAppCompositionAppChat (copy), FFlagAppChatFoundationHeaderBarModule (copy), UseHeaderBarHeightFunction (copy), UseStyleFunction (copy), SetTabBarVisibleFunction (copy), UserInputService (copy), NAVBARWITHFACEPILESIZE (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FFlagChatPushUpsellPromptsEnabled (copy), LuaAppNavigationContextProviderModule (copy), InteractionFeedbackModule (copy), HapticFeedbackConfig (copy), LayerCollectorProvider (copy), UseRobloxLocaleModule (copy), RbxAnalyticsService (copy), AnalyticsProviderModule (copy), AppTelemetryLayerModule (copy), GetFFlagFixChatsBottomInsetBackgroundColorModule (copy), RoactChatAnalyticsProviderModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local IsPlacementInExperience = ChatPlacementContextModule.isPlacementInExperience(JoinResult.chatPlacement)
 	
 	if FFlagAppChatReactiveFeatureRestrictions then
@@ -277,6 +274,8 @@ function AppChatEntryPoint(p1)
 							Callback(UseCallbackResult2(ConversationId, ConversationId1))
 						end
 					})
+					
+					return
 				else
 					Callback(UseCallbackResult2(ConversationId, ConversationId1))
 				end
@@ -294,6 +293,8 @@ function AppChatEntryPoint(p1)
 					routeName = EnumScreensModule.ChatDetails,
 					params = Params
 				}))
+				
+				return
 			end
 		end, EnumScreensModule.ChatDetails)
 		UpdateExternalNavigationForScreenFunction(function(p2)
@@ -338,6 +339,8 @@ function AppChatEntryPoint(p1)
 						AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = ConversationId })
 					end
 				end)
+				
+				return
 			else
 				local UserId = p2 and p2.userId
 				
@@ -360,6 +363,8 @@ function AppChatEntryPoint(p1)
 										Callback(UseCallbackResult1(Result.id))
 									end
 								})
+								
+								return
 							else
 								Callback(UseCallbackResult1(Result.id))
 							end
@@ -368,6 +373,8 @@ function AppChatEntryPoint(p1)
 							LoggerModule:warning("Error in CreateConversation request before navigate to conversation. error: {}", (tostring(Err)))
 						end)
 					end)
+					
+					return
 				end
 			end
 		end, EnumScreensModule.ChatConversation)
@@ -504,11 +511,7 @@ function AppChatEntryPoint(p1)
 	end, { UsePageSideMarginResult, IsPlacementInExperience })
 	local UseHeaderBarHeightResult = if FFlagAppChatFoundationHeaderBarModule then UseHeaderBarHeightFunction() else nil
 	local UseStyleResult = UseStyleFunction()
-	local UseCallbackResult7 = UseCallbackFunction(function(p2)
-		-- upvalues: UseDispatchResult (copy), SetTabBarVisibleFunction (upval)
-		UseDispatchResult(SetTabBarVisibleFunction(p2))
-	end, { UseDispatchResult })
-	local UseHeaderBarHeightResult1 = if FFlagAppChatFoundationHeaderBarModule then UseHeaderBarHeightResult else math.max(UserInputService.NavBarSize.Y, if UseTokensResult then UseTokensResult.Size.Size_1400 else NavBarWithFacepileSize)
+	local UseHeaderBarHeightResult1 = if FFlagAppChatFoundationHeaderBarModule then UseHeaderBarHeightResult else math.max(UserInputService.NavBarSize.Y, if UseTokensResult then UseTokensResult.Size.Size_1400 else NAVBARWITHFACEPILESIZE)
 	local Size100 = if FFlagEnableHeaderBarButtonsUpdate then UseTokensResult.Size.Size_100 else nil
 	local RenderChatLandingPrompts = if FFlagChatPushUpsellPromptsEnabled then JoinResult.renderChatLandingPrompts else nil
 	
@@ -532,36 +535,41 @@ function AppChatEntryPoint(p1)
 		}
 	end
 	
-	local Element = ReactModule.createElement(Container, {
-		externalDispatchConnector = UseCallbackResult5,
-		parameters = if FFlagAppChatReactivePaneLayoutOnRotation1 then UseMemoResult.restoreParameters else JoinResult.parameters,
-		setActiveConversationId = UseReactivePaneRestoreResult2,
-		setBackButtonEnabled = JoinResult.setBackButtonEnabled,
-		setTabBarVisible = UseCallbackResult7,
-		chatIsVisible = UseChatIsVisibleModuleResult,
-		screenProps = if FFlagAppChatFoundationHeaderBarModule then ReactModule.useMemo(createScreenProps, {
-			JoinResult.navigateToLuaAppPages, UseHeaderBarHeightResult1,
-			JoinResult.wideMode, IsPlacementInExperience, JoinResult.isVisible,
-			JoinResult.notificationCount, UseMemoResult1, Size100, IsPlacementInExperience,
-			JoinResult.navigateToRootStack, JoinResult.navigateToAddFriends,
-			RenderChatLandingPrompts
-		}) else createScreenProps()
-	})
-	local Element1 = ReactModule.createElement(LuaAppNavigationContextProviderModule, {
-		navigateToLuaAppPages = JoinResult.navigateToLuaAppPages,
-		dispatch = UseDispatchResult
-	}, { navigation = Element })
-	local Element2 = ReactModule.createElement(InteractionFeedbackModule.InteractionFeedbackContext.Provider, { value = HapticFeedbackConfig }, {
+	local Element = ReactModule.createElement(InteractionFeedbackModule.InteractionFeedbackContext.Provider, { value = HapticFeedbackConfig }, {
 		navigation = ReactModule.createElement(ChatPlacementContextModule.Provider, {
 			value = ReactModule.useMemo(function()
 				-- upvalues: JoinResult (copy)
 				return { chatPlacement = JoinResult.chatPlacement }
 			end, { JoinResult.chatPlacement })
-		}, { navigation = Element1 })
+		}, {
+			navigation = ReactModule.createElement(LuaAppNavigationContextProviderModule, {
+				navigateToLuaAppPages = JoinResult.navigateToLuaAppPages,
+				dispatch = UseDispatchResult
+			}, {
+				navigation = ReactModule.createElement(Container, {
+					externalDispatchConnector = UseCallbackResult5,
+					parameters = if FFlagAppChatReactivePaneLayoutOnRotation1 then UseMemoResult.restoreParameters else JoinResult.parameters,
+					setActiveConversationId = UseReactivePaneRestoreResult2,
+					setBackButtonEnabled = JoinResult.setBackButtonEnabled,
+					setTabBarVisible = UseCallbackFunction(function(p2)
+						-- upvalues: UseDispatchResult (copy), SetTabBarVisibleFunction (upval)
+						UseDispatchResult(SetTabBarVisibleFunction(p2))
+					end, { UseDispatchResult }),
+					chatIsVisible = UseChatIsVisibleModuleResult,
+					screenProps = if FFlagAppChatFoundationHeaderBarModule then ReactModule.useMemo(createScreenProps, {
+						JoinResult.navigateToLuaAppPages, UseHeaderBarHeightResult1,
+						JoinResult.wideMode, IsPlacementInExperience, JoinResult.isVisible,
+						JoinResult.notificationCount, UseMemoResult1, Size100, IsPlacementInExperience,
+						JoinResult.navigateToRootStack, JoinResult.navigateToAddFriends,
+						RenderChatLandingPrompts
+					}) else createScreenProps()
+				})
+			})
+		})
 	})
 	
 	if not IsPlacementInExperience then
-		Element2 = ReactModule.createElement(LayerCollectorProvider, {}, { navigation = Element2 })
+		Element = ReactModule.createElement(LayerCollectorProvider, {}, { navigation = Element })
 	end
 	local UseRobloxLocaleModuleResult = UseRobloxLocaleModule()
 	local PlaySessionId = RbxAnalyticsService:GetPlaySessionId()
@@ -570,7 +578,7 @@ function AppChatEntryPoint(p1)
 		
 		return if CurrentSquad and CurrentSquad.squadId then CurrentSquad.squadId else nil
 	end) else nil
-	local Element21 = ReactModule.createElement(AnalyticsProviderModule, {
+	local Element1 = ReactModule.createElement(AnalyticsProviderModule, {
 		localUserId = UseSelectorResult,
 		entryPoint = UseSignalStateResult
 	}, {
@@ -591,7 +599,7 @@ function AppChatEntryPoint(p1)
 				PlaySessionId, UseSelectorResult2, JoinResult.chatPlacement
 			})
 		}, {
-			navigation = Element2,
+			navigation = Element,
 			BottomInsetBackground = if UseSelectorResult1.bottom > 0 then ReactModule.createElement("Frame", {
 				BorderSizePixel = 0,
 				ZIndex = 3,
@@ -617,7 +625,7 @@ function AppChatEntryPoint(p1)
 			UseSelectorResult2
 		})
 	end
-	return ReactModule.createElement(RoactChatAnalyticsProviderModule, { entryPoint = UseSignalStateResult }, { Element21 })
+	return ReactModule.createElement(RoactChatAnalyticsProviderModule, { entryPoint = UseSignalStateResult }, { Element1 })
 end
 
 return MemoFunction(AppChatEntryPoint)

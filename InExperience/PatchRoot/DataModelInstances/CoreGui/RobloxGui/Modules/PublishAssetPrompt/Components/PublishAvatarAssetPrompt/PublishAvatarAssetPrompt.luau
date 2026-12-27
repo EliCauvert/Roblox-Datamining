@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local ReactModule = require(CorePackages.Packages.React)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
@@ -30,24 +27,24 @@ return function(p1)
 	-- upvalues: Players (copy), FFlagUseSignalsForPublishAssetPromptModule (copy), GetIECPublishPromptStoreModule (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), UseDispatchFunction (copy), ConstantsModule (copy), ReactModule (copy), MakeupPreviewUtilsModule (copy), PublishAssetAnalytics (copy), PurchasePromptModule (copy), MutedErrorFunction (copy), SetPromptVisibilityModule (copy), RobloxTranslatorModule (copy), _UDim (copy), ObjectViewportModule (copy), LabeledTextBoxModule (copy), PublishInfoListModule (copy), MakeupPartGridModule (copy), BasePublishPromptModule (copy)
 	local LocalPlayer = Players.LocalPlayer
 	assert(LocalPlayer, "LocalPlayer must not be nil")
-	local Data = nil
+	local config = nil
 	local Callback = nil
 	
 	if FFlagUseSignalsForPublishAssetPromptModule then
 		local IECPublishPromptStoreModule = GetIECPublishPromptStoreModule(false)
-		Data = {
+		config = {
 			accessoryType = UseSignalStateFunction(IECPublishPromptStoreModule.getAccessoryType),
 			accessoryInstance = UseSignalStateFunction(IECPublishPromptStoreModule.getAccessoryInstance),
 			guid = UseSignalStateFunction(IECPublishPromptStoreModule.getGuid),
 			priceInRobux = UseSignalStateFunction(IECPublishPromptStoreModule.getPriceInRobux)
 		}
 	else
-		Data = UseSelectorFunction(function(p2)
+		config = UseSelectorFunction(function(p2)
 			return p2.promptRequest.promptInfo
 		end)
 		Callback = UseDispatchFunction()
 	end
-	local Text = LocalPlayer.Name .. "'s " .. ConstantsModule.AvatarAssetTypeDefaultName[Data.accessoryType]
+	local Text = LocalPlayer.Name .. "'s " .. ConstantsModule.AvatarAssetTypeDefaultName[config.accessoryType]
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Text)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(true)
@@ -55,12 +52,12 @@ return function(p1)
 	local UseStateResult5, UseStateResult2_4 = ReactModule.useState(true)
 	local UseStateResult6, UseStateResult2_5 = ReactModule.useState(false)
 	local UseStateResult7, UseStateResult2_6 = ReactModule.useState(true)
-	local IsMakeupAssetType = MakeupPreviewUtilsModule.isMakeupAssetType(Data.accessoryType)
+	local IsMakeupAssetType = MakeupPreviewUtilsModule.isMakeupAssetType(config.accessoryType)
 	local UseStateResult8, UseStateResult2_7 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: IsMakeupAssetType (copy), Data (ref), MakeupPreviewUtilsModule (upval), UseStateResult2_7 (copy)
-		if IsMakeupAssetType and Data.accessoryInstance then
-			local MakeupHeadPreview = MakeupPreviewUtilsModule.createMakeupHeadPreview(Data.accessoryInstance, Data.accessoryType)
+		-- upvalues: IsMakeupAssetType (copy), config (ref), MakeupPreviewUtilsModule (upval), UseStateResult2_7 (copy)
+		if IsMakeupAssetType and config.accessoryInstance then
+			local MakeupHeadPreview = MakeupPreviewUtilsModule.createMakeupHeadPreview(config.accessoryInstance, config.accessoryType)
 			UseStateResult2_7(MakeupHeadPreview)
 			
 			return function()
@@ -73,11 +70,11 @@ return function(p1)
 			return function() end
 		end
 	end, {
-		Data.accessoryInstance,
+		config.accessoryInstance,
 		IsMakeupAssetType,
-		Data.accessoryType
+		config.accessoryType
 	})
-	local UseStateResult9 = if IsMakeupAssetType then UseStateResult8 else Data.accessoryInstance
+	local UseStateResult9 = if IsMakeupAssetType then UseStateResult8 else config.accessoryInstance
 	local UseRefResult = ReactModule.useRef(false)
 	local UseRefResult1 = ReactModule.useRef(false)
 	local UseRefResult2 = ReactModule.useRef(nil)
@@ -92,27 +89,29 @@ return function(p1)
 		UseStateResult2(false)
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult3 (copy), UseStateResult5 (copy), Data (ref), UseStateResult7 (copy)
-		return UseStateResult3 and (UseStateResult5 and (Data.accessoryInstance ~= nil and UseStateResult7))
+		-- upvalues: UseStateResult3 (copy), UseStateResult5 (copy), config (ref), UseStateResult7 (copy)
+		return UseStateResult3 and (UseStateResult5 and (config.accessoryInstance ~= nil and UseStateResult7))
 	end, {
 		UseStateResult3,
 		UseStateResult5,
-		Data.accessoryInstance,
+		config.accessoryInstance,
 		UseStateResult7
 	})
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: PublishAssetAnalytics (upval), UseStateResult1 (copy), UseStateResult4 (copy), PurchasePromptModule (upval), Data (ref), UseStateResult9 (copy), MutedErrorFunction (upval)
+		-- upvalues: PublishAssetAnalytics (upval), UseStateResult1 (copy), UseStateResult4 (copy), PurchasePromptModule (upval), config (ref), UseStateResult9 (copy), MutedErrorFunction (upval)
 		PublishAssetAnalytics.sendButtonClicked(PublishAssetAnalytics.Section.BuyCreationPage, PublishAssetAnalytics.Element.Buy)
-		local Data1 = { name = UseStateResult1, description = UseStateResult4 }
+		local config1 = { name = UseStateResult1, description = UseStateResult4 }
 		
 		if PurchasePromptModule.initiateAvatarCreationFeePurchase then
-			PurchasePromptModule.initiateAvatarCreationFeePurchase(Data1, Data.guid, UseStateResult9, Data.priceInRobux)
+			PurchasePromptModule.initiateAvatarCreationFeePurchase(config1, config.guid, UseStateResult9, config.priceInRobux)
+			
+			return
 		else
 			MutedErrorFunction("PurchasePrompt.initiateAvatarCreationFeePurchase is not available")
 		end
 	end, {
-		UseStateResult1, UseStateResult4, Data.guid, Data.accessoryInstance,
-		Data.priceInRobux, UseStateResult9
+		UseStateResult1, UseStateResult4, config.guid, config.accessoryInstance,
+		config.priceInRobux, UseStateResult9
 	})
 	local UseResult4 = ReactModule.useCallback(function(p2, p3)
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseRefResult (copy), PublishAssetAnalytics (upval)
@@ -145,8 +144,11 @@ return function(p1)
 			if IsShown then
 				UseStateResult2_6(false)
 			end
+			return
 		elseif FFlagUseSignalsForPublishAssetPromptModule then
 			GetIECPublishPromptStoreModule(false).setPromptVisibility(false)
+			
+			return
 		else
 			Callback(SetPromptVisibilityModule(false))
 		end
@@ -181,60 +183,61 @@ return function(p1)
 			if UseRefResult3.current then
 				UseRefResult3.current:Disconnect()
 				UseRefResult3.current = nil
+				
+				return
 			else
 				MutedErrorFunction("promptStateSetToNoneConnection was not established")
 			end
 		end
 	end, {})
-	local Text1 = (if IsMakeupAssetType then RobloxTranslatorModule:FormatByKey("Feature.Catalog.Label.Makeup") else RobloxTranslatorModule:FormatByKey("Feature.Avatar.Label.Accessory")) .. " | " .. RobloxTranslatorModule:FormatByKey(ConstantsModule.AvatarAssetTypeLocalized[Data.accessoryType])
-	local UseResult6 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult9 (copy), ReactModule (upval), _UDim (upval), ObjectViewportModule (upval), UseResult (copy), IsMakeupAssetType (copy), LabeledTextBoxModule (upval), RobloxTranslatorModule (upval), UseStateResult4 (copy), UseResult5 (copy), PublishInfoListModule (upval), Text1 (copy), MakeupPartGridModule (upval), Data (ref), UseStateResult1 (copy), p1 (copy)
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			UIListLayout = ReactModule.createElement("UIListLayout", {
-				Padding = _UDim,
-				HorizontalAlignment = Enum.HorizontalAlignment.Center,
-				SortOrder = Enum.SortOrder.LayoutOrder,
-				FillDirection = Enum.FillDirection.Vertical
-			}),
-			UIPadding = ReactModule.createElement("UIPadding", { PaddingBottom = _UDim, PaddingTop = _UDim }),
-			EmbeddedPreview = ReactModule.createElement(ObjectViewportModule, {
-				fieldOfView = 30,
-				LayoutOrder = 1,
-				openPreviewView = UseResult,
-				model = UseStateResult9,
-				isLoading = UseStateResult9 == nil,
-				useFullBodyCameraSettings = not IsMakeupAssetType,
-				isMakeupPreview = IsMakeupAssetType
-			}),
-			DescriptionInput = ReactModule.createElement(LabeledTextBoxModule, {
-				LayoutOrder = 2,
-				centerText = false,
-				maxLength = 1000,
-				textBoxHeight = 104,
-				labelText = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.Description"),
-				defaultText = UseStateResult4,
-				onTextUpdated = UseResult5,
-				invalidInputText = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.InvalidDescription")
-			}),
-			InfoList = ReactModule.createElement(PublishInfoListModule, { LayoutOrder = 3, typeName = Text1 }),
-			MakeupGrid = IsMakeupAssetType and ReactModule.createElement(MakeupPartGridModule, {
-				showAssetTypeInLabel = false,
-				LayoutOrder = 4,
-				singleDecal = Data.accessoryInstance,
-				singleAssetType = Data.accessoryType,
-				makeupEntries = { { sortOrder = 1, assetType = Data.accessoryType } },
-				name = UseStateResult1,
-				screenSize = p1.screenSize
-			}) or nil
-		})
-	end, {
-		UseStateResult9, Data.accessoryType, UseStateResult4,
-		if IsMakeupAssetType then UseStateResult1 else nil, IsMakeupAssetType, Text1
-	})
+	local Text1 = (if IsMakeupAssetType then RobloxTranslatorModule:FormatByKey("Feature.Catalog.Label.Makeup") else RobloxTranslatorModule:FormatByKey("Feature.Avatar.Label.Accessory")) .. " | " .. RobloxTranslatorModule:FormatByKey(ConstantsModule.AvatarAssetTypeLocalized[config.accessoryType])
 	
 	return ReactModule.createElement(BasePublishPromptModule, {
 		delayInputSeconds = 3,
-		promptBody = UseResult6(),
+		promptBody = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult9 (copy), ReactModule (upval), _UDim (upval), ObjectViewportModule (upval), UseResult (copy), IsMakeupAssetType (copy), LabeledTextBoxModule (upval), RobloxTranslatorModule (upval), UseStateResult4 (copy), UseResult5 (copy), PublishInfoListModule (upval), Text1 (copy), MakeupPartGridModule (upval), config (ref), UseStateResult1 (copy), p1 (copy)
+			return ReactModule.createElement(ReactModule.Fragment, nil, {
+				UIListLayout = ReactModule.createElement("UIListLayout", {
+					Padding = _UDim,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					SortOrder = Enum.SortOrder.LayoutOrder,
+					FillDirection = Enum.FillDirection.Vertical
+				}),
+				UIPadding = ReactModule.createElement("UIPadding", { PaddingBottom = _UDim, PaddingTop = _UDim }),
+				EmbeddedPreview = ReactModule.createElement(ObjectViewportModule, {
+					fieldOfView = 30,
+					LayoutOrder = 1,
+					openPreviewView = UseResult,
+					model = UseStateResult9,
+					isLoading = UseStateResult9 == nil,
+					useFullBodyCameraSettings = not IsMakeupAssetType,
+					isMakeupPreview = IsMakeupAssetType
+				}),
+				DescriptionInput = ReactModule.createElement(LabeledTextBoxModule, {
+					LayoutOrder = 2,
+					centerText = false,
+					maxLength = 1000,
+					textBoxHeight = 104,
+					labelText = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.Description"),
+					defaultText = UseStateResult4,
+					onTextUpdated = UseResult5,
+					invalidInputText = RobloxTranslatorModule:FormatByKey("CoreScripts.PublishAssetPrompt.InvalidDescription")
+				}),
+				InfoList = ReactModule.createElement(PublishInfoListModule, { LayoutOrder = 3, typeName = Text1 }),
+				MakeupGrid = IsMakeupAssetType and ReactModule.createElement(MakeupPartGridModule, {
+					showAssetTypeInLabel = false,
+					LayoutOrder = 4,
+					singleDecal = config.accessoryInstance,
+					singleAssetType = config.accessoryType,
+					makeupEntries = { { sortOrder = 1, assetType = config.accessoryType } },
+					name = UseStateResult1,
+					screenSize = p1.screenSize
+				}) or nil
+			})
+		end, {
+			UseStateResult9, config.accessoryType, UseStateResult4,
+			if IsMakeupAssetType then UseStateResult1 else nil, IsMakeupAssetType, Text1
+		})(),
 		screenSize = p1.screenSize,
 		showingPreviewView = UseStateResult,
 		closePreviewView = UseResult1,
@@ -246,7 +249,7 @@ return function(p1)
 		onNameUpdated = UseResult4,
 		canSubmit = UseResult2,
 		onSubmit = UseResult3,
-		priceInRobux = Data.priceInRobux,
+		priceInRobux = config.priceInRobux,
 		showTopScrim = UseStateResult6
 	})
 end

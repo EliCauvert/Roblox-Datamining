@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
-local Parent = PhoneUpsell.Parent
+﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local UpsellCardModalActionModule = require(PhoneUpsell.DuplicateAnalytics.upsellCardModalAction)
 local UpsellCardFormInteractionModule = require(PhoneUpsell.DuplicateAnalytics.upsellCardFormInteraction)
 local EventStreamConstantsModule = require(PhoneUpsell.DuplicateAnalytics.EventStreamConstants)
-local RoactAnalytics = require(Parent.RoactServiceTags).RoactAnalytics
+local RoactAnalytics = require(PhoneUpsell.Parent.RoactServiceTags).RoactAnalytics
 
 return {
 	get = function(p1)

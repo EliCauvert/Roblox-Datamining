@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local _ = game:GetService("TextService")
+﻿local _ = game:GetService("TextService")
 local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
-local FoundationModule = require(CorePackages.Packages.Foundation)
 local GetTextSizeFunction = require(CorePackages.Workspace.Packages.Style).GetTextSize
-local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
+local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
 local TModule = require(CorePackages.Packages.t)
 local Parent = script.Parent.Parent
 local AssetsModule = require(Parent.Resources.Assets)
@@ -123,14 +119,16 @@ function TextEntryField.renderWithSelectionCursor(p1, Callback)
 							return utf8.len(utf8.nfcnormalize(TextBox.Text))
 						end)
 						
-						if not Success or p1.props.maxTextLength < Result then
-							TextBox.Text = p1.props.text
-						else
+						if Success and p1.props.maxTextLength >= Result then
 							p1.props.textChanged(TextBox.Text)
 							p1:setState({ cursorPosition = TextBox.CursorPosition }, function()
 								-- upvalues: p1 (upval), p2 (upval), Body (upval)
 								p1:calculateNeedsRescroll(p2, Body)
 							end)
+							
+							return
+						else
+							TextBox.Text = p1.props.text
 						end
 					end,
 					[RoactModule.Change.AbsoluteSize] = function(Frame)
@@ -181,6 +179,8 @@ function TextEntryField.didUpdate(p1, p2)
 		end
 	elseif p1.textBoxRef.current and p1.textBoxRef.current:IsFocused() then
 		p1.textBoxRef.current:ReleaseFocus()
+		
+		return
 	end
 end
 

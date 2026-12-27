@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local APIUtilModule = require(script:FindFirstAncestor("UGCValidation").util.APIUtil)
-local Map = {
+local config = {
 	[0] = "Unknown",
 	[1] = "InvalidTargetType",
 	[2] = "FailedToFetchPublishingFee",
@@ -92,7 +89,7 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: APIUtilModule (copy), HttpService (copy), Map (copy)
+	-- upvalues: APIUtilModule (copy), HttpService (copy), config (copy)
 	local RequestAndRetryGetResult, RequestAndRetryGetResult2 = APIUtilModule.requestAndRetryGet(`https://itemconfiguration.{APIUtilModule.getBaseDomain()}/v1/collectibles/check-item-upload-access?targetType=1&groupId={p1 or ""}`)
 	
 	if not RequestAndRetryGetResult then
@@ -107,7 +104,7 @@ return function(p1)
 		
 		return {
 			type = "notAllowed",
-			denyReason = Map[Data.deniedReason] or Data.deniedReason
+			denyReason = config[Data.deniedReason] or Data.deniedReason
 		}
 	end
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script:FindFirstAncestor("FriendRequests").Parent
+﻿local Parent = script:FindFirstAncestor("FriendRequests").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -17,7 +14,7 @@ local _ = UserListModule.Enums.ButtonTypes
 local ClientCtaActions = UserListModule.Enums.ClientCtaActions
 local RowLayoutMode = UserListModule.Enums.RowLayoutMode
 local _ = UserListModule.Enums.RowSize
-local Flags = { skipFetch = true }
+local config = { skipFetch = true }
 local Computed = SignalsModule.createComputed(function()
 	return nil
 end)
@@ -25,10 +22,10 @@ end)
 local function NOOP() end
 
 local function useFriendshipStatus(Id)
-	-- upvalues: ReactModule (copy), DataHydrationModule (copy), Flags (copy), SignalsReactModule (copy), Computed (copy)
+	-- upvalues: ReactModule (copy), DataHydrationModule (copy), config (copy), SignalsReactModule (copy), Computed (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: DataHydrationModule (upval), Id (copy), Flags (upval)
-		return DataHydrationModule.Friends.FriendsStore.get().GetFriendshipStatus(Id, Flags)
+		-- upvalues: DataHydrationModule (upval), Id (copy), config (upval)
+		return DataHydrationModule.Friends.FriendsStore.get().GetFriendshipStatus(Id, config)
 	end, { Id })
 	
 	return SignalsReactModule.useSignalState(if UseMemoResult then UseMemoResult.data else Computed)
@@ -45,7 +42,7 @@ local function usePresence(Id, IsHidePresence)
 	return if UseSignalStateResult then UseSignalStateResult.userPresenceType else nil
 end
 
-local function useAcceptedCtaAction(p1)
+local function _(p1)
 	-- upvalues: ReactModule (copy), ButtonVariant (copy), NOOP (copy), UserListModule (copy)
 	return ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ButtonVariant (upval), NOOP (upval), UserListModule (upval)
@@ -93,24 +90,20 @@ return ReactModule.memo(function(p1)
 	local NoUseFriendshipStatusResult: boolean = UseFriendshipStatusResult == nil or UseFriendshipStatusResult == Enum.FriendStatus.FriendRequestReceived
 	local IsUseFriendshipStatusResultMatch = UseFriendshipStatusResult == Enum.FriendStatus.Friend
 	
-	if NoUseFriendshipStatusResult or IsUseFriendshipStatusResultMatch and UseMemoResult then
-		return ReactModule.createElement(UserListModule.UserRow, {
-			entityId = Id,
-			analytics = if FFlagUserRowCtaAnalytics then p1.analytics else nil,
-			layoutMode = RowLayoutMode.Wide,
-			rowSize = p1.rowSize,
-			layoutOrder = p1.layoutOrder,
-			onActivated = p1.onActivated,
-			primaryClientAction = if NoUseFriendshipStatusResult then ClientCtaActions.AcceptFriendRequest else nil,
-			secondaryClientAction = if NoUseFriendshipStatusResult and not p1.hideDeclineCta then ClientCtaActions.DeclineFriendRequest else nil,
-			primaryCta = if NoUseFriendshipStatusResult then nil else UseMemoResult,
-			onClientActionSuccess = UseResult,
-			contextualInfoSource = UseFriendRequestContextInfoSourceModuleResult,
-			showToast = p1.showToast,
-			presence = UsePresenceResult,
-			shouldShowNewIndicator = p1.shouldShowNewIndicator == true and Request.isUnseen == true
-		})
-	else
-		return nil
-	end
+	return if NoUseFriendshipStatusResult or IsUseFriendshipStatusResultMatch and UseMemoResult then ReactModule.createElement(UserListModule.UserRow, {
+		entityId = Id,
+		analytics = if FFlagUserRowCtaAnalytics then p1.analytics else nil,
+		layoutMode = RowLayoutMode.Wide,
+		rowSize = p1.rowSize,
+		layoutOrder = p1.layoutOrder,
+		onActivated = p1.onActivated,
+		primaryClientAction = if NoUseFriendshipStatusResult then ClientCtaActions.AcceptFriendRequest else nil,
+		secondaryClientAction = if NoUseFriendshipStatusResult and not p1.hideDeclineCta then ClientCtaActions.DeclineFriendRequest else nil,
+		primaryCta = if NoUseFriendshipStatusResult then nil else UseMemoResult,
+		onClientActionSuccess = UseResult,
+		contextualInfoSource = UseFriendRequestContextInfoSourceModuleResult,
+		showToast = p1.showToast,
+		presence = UsePresenceResult,
+		shouldShowNewIndicator = p1.shouldShowNewIndicator == true and Request.isUnseen == true
+	}) else nil
 end)

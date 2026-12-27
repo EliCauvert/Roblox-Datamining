@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local NotificationsCommon = script:FindFirstAncestor("NotificationsCommon")
-local Parent = NotificationsCommon.Parent
+﻿local NotificationsCommon = script:FindFirstAncestor("NotificationsCommon")
 local Components = NotificationsCommon.components
 local Context = NotificationsCommon.context
 local DependenciesModule = require(NotificationsCommon.dependencies)
@@ -11,7 +7,7 @@ local NotificationThumbnailModule = require(Components.NotificationThumbnail)
 local _ = require(NotificationsCommon.type)
 local React = DependenciesModule.React
 local UIBlox = DependenciesModule.UIBlox
-local FoundationModule = require(Parent.Foundation)
+local FoundationModule = require(NotificationsCommon.Parent.Foundation)
 local UseStyleFunction = UIBlox.Core.Style.useStyle
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
@@ -43,7 +39,7 @@ return function()
 	local HandleActionsFunction = UseNotificationCardDataModuleResult.handleActions
 	local TextBody = UseNotificationCardStateModule("textBody")
 	local TextBodyEntry = TextBody and TextBody[1]
-	local Data = TextBodyEntry and (TextBodyEntry.title and {
+	local Config = TextBodyEntry and (TextBodyEntry.title and {
 		LayoutOrder = 1,
 		Text = TextBodyEntry.title,
 		Size = UDim2.new(1, 0, 0, 0),
@@ -53,7 +49,7 @@ return function()
 		FontFace = NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font),
 		TextColor3 = UseStyleResult.Theme.TextEmphasis.Color
 	})
-	local Data1 = TextBodyEntry and (TextBodyEntry.label and {
+	local Config1 = TextBodyEntry and (TextBodyEntry.label and {
 		LayoutOrder = 2,
 		Text = TextBodyEntry.label,
 		Size = UDim2.new(1, 0, 0, 0),
@@ -63,7 +59,7 @@ return function()
 		FontFace = NormalizeFontFaceFunction(UseTokensResult.Typography.BodySmall.Font),
 		TextColor3 = UseStyleResult.Theme.TextEmphasis.Color
 	})
-	local Properties = NotificationPayload and (NotificationPayload.timestamp and {
+	local Config2 = NotificationPayload and (NotificationPayload.timestamp and {
 		LayoutOrder = 2,
 		TextTransparency = 0,
 		Text = { text = NotificationPayload.timestamp },
@@ -137,10 +133,10 @@ return function()
 						VerticalAlignment = Enum.VerticalAlignment.Top,
 						Padding = UDim.new(0, DefaultTextContentPadding)
 					}),
-					Title = if Data then React.createElement(NotificationStyledTextModule, Data) else nil,
-					Subtitle = if Data1 then React.createElement(NotificationStyledTextModule, Data1) else nil
+					Title = if Config then React.createElement(NotificationStyledTextModule, Config) else nil,
+					Subtitle = if Config1 then React.createElement(NotificationStyledTextModule, Config1) else nil
 				}),
-				Timestamp = if Properties then React.createElement(NotificationStyledTextModule, Properties) else nil,
+				Timestamp = if Config2 then React.createElement(NotificationStyledTextModule, Config2) else nil,
 				MetaActionsButton = if OpenMetaActionsFunction and not ReadOnly then React.createElement(IconButton, {
 					layoutOrder = 3,
 					anchorPoint = Vector2.new(1, 0),

@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-return function(A: number, B: number): string
-	local Str = "--"
+﻿return function(p1: number, p2: number): string
+	local v1 = "--"
 	
-	if A == nil or A < 0 then
-		A = 0
+	if p1 == nil or p1 < 0 then
+		p1 = 0
 	end
-	if B == nil or B < 0 then
-		B = 0
+	if p2 == nil or p2 < 0 then
+		p2 = 0
 	end
-	local C = A + B
+	local v2 = p1 + p2
 	
-	if C > 0 then
-		Str = tostring((math.floor(A / C * 100)))
+	if v2 > 0 then
+		v1 = tostring((math.floor(p1 / v2 * 100)))
 	end
-	return Str
+	return v1
 end

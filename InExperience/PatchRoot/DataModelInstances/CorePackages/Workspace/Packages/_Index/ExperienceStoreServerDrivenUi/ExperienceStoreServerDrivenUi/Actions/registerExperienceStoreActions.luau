@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
 local Parent = ExperienceStoreServerDrivenUi.Parent
 local FFlagEnableOpenGameItemDetailsAction = require(Parent.SharedFlags).FFlagEnableOpenGameItemDetailsAction
 local FFlagSduiRemoveGamePassFromInventory = require(Parent.SharedFlags).FFlagSduiRemoveGamePassFromInventory

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -10,10 +7,6 @@ local Alert, _ = require(AppChat.Utils.loadFoundationCloudAsset)("pictograms/ale
 
 return ReactModule.memo(function()
 	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FoundationModule (copy), Alert (copy)
-	local UseLocalizationResult = UseLocalizationFunction({
-		momentUnavailable = "Feature.Moments.Label.MomentUnavailableDefault"
-	})
-	
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "col align-x-center size-full-0 auto-xy padding-xxlarge bg-action-subtle",
 		testId = "MomentShareCardUnavailable"
@@ -28,7 +21,9 @@ return ReactModule.memo(function()
 		UnavailableText = ReactModule.createElement(FoundationModule.Text, {
 			tag = "auto-xy text-body-large text-wrap text-align-x-center content-system-contrast",
 			LayoutOrder = 2,
-			Text = UseLocalizationResult.momentUnavailable
+			Text = UseLocalizationFunction({
+				momentUnavailable = "Feature.Moments.Label.MomentUnavailableDefault"
+			}).momentUnavailable
 		})
 	})
 end)

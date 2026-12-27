@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -25,10 +22,10 @@ local function filterCartItems(CartItems, Callback)
 	local Elements = {}
 	local LayoutOrder = 0
 	
-	for _, CartItem in CartItems do
-		if Callback(CartItem) then
+	for _, cartItem in CartItems do
+		if Callback(cartItem) then
 			LayoutOrder += 1
-			Elements[`{GetTryOnItemReducerKeyFunction(CartItem.itemId, CartItem.itemType)}`] = ReactModule.createElement(CheckoutRowItemCardModule, CryoModule.Dictionary.join(CartItem, { LayoutOrder = LayoutOrder }))
+			Elements[`{GetTryOnItemReducerKeyFunction(cartItem.itemId, cartItem.itemType)}`] = ReactModule.createElement(CheckoutRowItemCardModule, CryoModule.Dictionary.join(cartItem, { LayoutOrder = LayoutOrder }))
 		end
 	end
 	return Elements
@@ -73,8 +70,8 @@ return ReactModule.memo(function(p1)
 	local IsFieldCountResultAbove1 = TutilsModule.fieldCount(UseMemoResult1) > 0
 	local UseMemoResult2 = ReactModule.useMemo(function(): boolean
 		-- upvalues: p1 (copy)
-		for _, CartItem in p1.cartItems do
-			if CartItem.timedOptions and (not CartItem.isOwned or CartItem.expirationTime ~= nil) then
+		for _, cartItem in p1.cartItems do
+			if cartItem.timedOptions and (not cartItem.isOwned or cartItem.expirationTime ~= nil) then
 				return true
 			end
 		end

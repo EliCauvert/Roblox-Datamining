@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -36,29 +33,29 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v11 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.following_count_by_type, A = ProtoModule.readVarIntI32(Buf, A)
+				NewModule.following_count_by_type, v11 = ProtoModule.readVarIntI32(Buf, v1)
 			elseif Tag == 2 then
-				NewModule.following_limit_by_type, A = ProtoModule.readVarIntI32(Buf, A)
+				NewModule.following_limit_by_type, v11 = ProtoModule.readVarIntI32(Buf, v1)
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v11 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-			A = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+			v1 = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v11 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v11 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -67,15 +64,15 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.following_count_by_type ~= nil and self.following_count_by_type ~= 0 then
-		T.followingCountByType = self.following_count_by_type
+		t.followingCountByType = self.following_count_by_type
 	end
 	if self.following_limit_by_type ~= nil and self.following_limit_by_type ~= 0 then
-		T.followingLimitByType = self.following_limit_by_type
+		t.followingLimitByType = self.following_limit_by_type
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -101,9 +98,9 @@ Module.descriptor = {
 	name = "UniverseUserFollowLimitData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.UniverseUserFollowLimitData"
 }
-local Data = { UniverseUserFollowLimitData = Module }
-TypeRegistryModule.default:register(Data.UniverseUserFollowLimitData)
+local config = { UniverseUserFollowLimitData = Module }
+TypeRegistryModule.default:register(config.UniverseUserFollowLimitData)
 
 return {
-	UniverseUserFollowLimitData = Data.UniverseUserFollowLimitData
+	UniverseUserFollowLimitData = config.UniverseUserFollowLimitData
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local PolicyProviderModule = require(script.Parent.Parent.Parent.PolicyProvider)
+﻿local PolicyProviderModule = require(script.Parent.Parent.Parent.PolicyProvider)
 local AppPolicy = PolicyProviderModule.GetPolicyImplementations.MemStorageService("app-policy")
 local WithGetPolicyImplementationResult = PolicyProviderModule.withGetPolicyImplementation(AppPolicy)
 

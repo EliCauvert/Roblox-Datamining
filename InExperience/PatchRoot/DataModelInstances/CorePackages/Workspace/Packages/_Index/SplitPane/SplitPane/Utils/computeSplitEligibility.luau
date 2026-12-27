@@ -1,24 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("SplitPane").Parent
-local NavigationModule = require(Parent.Navigation)
+﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local Constants = require(Parent.NavigationRodux).Constants
 local SplitPaneSlot = require(Parent.AppSplitView).Enums.SplitPaneSlot
 local FFlagAXFixSplitPaneHomeTryOnReset = require(Parent.SharedFlags).FFlagAXFixSplitPaneHomeTryOnReset
-local ViewState = NavigationModule.ViewState
+local ViewState = require(Parent.Navigation).ViewState
 local TempRnSwitchNavigatorName = Constants.TempRnSwitchNavigatorName
 
-local function getUpdatedNavigation(Navigation) --[[ Line: 16 | Recovered 1 call inlined by the compiler ]]
-	local DangerouslyGetParentResult = if Navigation._dangerouslyGetParent then Navigation._dangerouslyGetParent() else nil
-	local Key = if Navigation.state == nil then nil else Navigation.state.key
+local function _(p1)
+	local DangerouslyGetParentResult = if p1._dangerouslyGetParent then p1._dangerouslyGetParent() else nil
+	local Key = if p1.state == nil then nil else p1.state.key
 	
-	return DangerouslyGetParentResult and Key and DangerouslyGetParentResult.getChildNavigation(Key) or Navigation
+	return DangerouslyGetParentResult and Key and DangerouslyGetParentResult.getChildNavigation(Key) or p1
 end
 
 local function resolveOptions(p1)
-	-- upvalues: TempRnSwitchNavigatorName (copy), RoactNavigationModule (copy), getUpdatedNavigation (copy)
+	-- upvalues: TempRnSwitchNavigatorName (copy), RoactNavigationModule (copy)
 	local Descriptor = p1.descriptor
 	local State = Descriptor.state
 	
@@ -26,9 +22,10 @@ local function resolveOptions(p1)
 		return Descriptor.options
 	else
 		local Navigation = Descriptor.navigation
-		local UpdatedNavigation = getUpdatedNavigation(Navigation)
+		local DangerouslyGetParentResult = if Navigation._dangerouslyGetParent then Navigation._dangerouslyGetParent() else nil
+		local Key = if Navigation.state == nil then nil else Navigation.state.key
 		
-		return RoactNavigationModule.getActiveChildNavigationOptions(UpdatedNavigation) or {}
+		return RoactNavigationModule.getActiveChildNavigationOptions(DangerouslyGetParentResult and Key and DangerouslyGetParentResult.getChildNavigation(Key) or Navigation) or {}
 	end
 end
 

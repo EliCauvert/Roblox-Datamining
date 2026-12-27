@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
 local LocalizationService = game:GetService("LocalizationService")
 local RunService = game:GetService("RunService")
-local RobloxGui = game:GetService("CoreGui").RobloxGui
 local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CoreScriptsRootProvider = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).CoreScriptsRootProvider
 local ReactModule = require(CorePackages.Packages.React)
@@ -19,7 +15,7 @@ local UseRegistryEntryFunction = FocusNavigationUtilsModule.FocusNavigableSurfac
 local DynamicReportInExpContainerModule = require(CorePackages.Workspace.Packages.GenericAbuseReporting.DynamicReportInExpContainer)
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 local LocalizationProvider = require(CorePackages.Workspace.Packages.Localization).LocalizationProvider
-local Default = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
+local Default = require(game:GetService("CoreGui").RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 local UseCaptureScreenshotV2Module = require(AbuseReportMenu.Hooks.useCaptureScreenshotV2)
 local UseSettingsHubCloseButtonModule = require(script.Parent.useSettingsHubCloseButton)
 local IsAbuseReportMenuOpenCloseSignalEnabledModule = require(AbuseReportMenu.Flags.isAbuseReportMenuOpenCloseSignalEnabled)
@@ -33,7 +29,7 @@ local InExpChatMessagesLoaderModule = require(script.Parent.inExpChatMessagesLoa
 local InExpVoiceUsersLoaderModule = require(script.Parent.inExpVoiceUsersLoader)
 local SetTimeoutFunction = require(CorePackages.Packages.LuauPolyfill).setTimeout
 
-local function shouldEmitMenuOpenCloseSignal()
+local function _()
 	-- upvalues: IsAbuseReportMenuOpenCloseSignalEnabledModule (copy)
 	return IsAbuseReportMenuOpenCloseSignalEnabledModule()
 end
@@ -45,7 +41,7 @@ local function AbuseReportMenuContentInner(p1)
 	local v1 = nil
 	
 	if FFlagReportFocusNavCloseButtonModule then
-		NextSelectionUp, v32 = UseSettingsHubCloseButtonModule(p1.getSettingsHubRef, p1.isReportTabVisible)
+		NextSelectionUp, v31 = UseSettingsHubCloseButtonModule(p1.getSettingsHubRef, p1.isReportTabVisible)
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -101,6 +97,8 @@ local function AbuseReportMenuContent(p1)
 					hide = UseRefResult.current,
 					show = UseRefResult1.current
 				})
+				
+				return
 			end
 		end)
 		p1.registerOnReportTabHidden(function()
@@ -148,7 +146,6 @@ local function AbuseReportMenuContent(p1)
 		UseCaptureScreenshotV2ModuleResult.isScreenshotTaken,
 		UseCaptureScreenshotV2ModuleResult.isCaptureApplicable
 	})
-	local IsInAppFeedbackAbuseReportEnabled = FFlagInAppBugReporterReportMenuEntry and (GetFFlagEnableInAppBugReportingFunction() and require(CorePackages.Workspace.Packages.BugReporting).isInAppFeedbackAbuseReportEnabled())
 	local UseResult = if FFlagInAppBugReporterReportMenuEntry and GetFFlagEnableInAppBugReportingFunction() then ReactModule.useCallback(function()
 		-- upvalues: RunService (upval), CorePackages (upval)
 		RunService.Heartbeat:Once(function()
@@ -167,7 +164,7 @@ local function AbuseReportMenuContent(p1)
 			-- upvalues: UseStateResult2_1 (copy)
 			UseStateResult2_1(nil)
 		end,
-		isInAppBugReportAvailable = IsInAppFeedbackAbuseReportEnabled,
+		isInAppBugReportAvailable = FFlagInAppBugReporterReportMenuEntry and (GetFFlagEnableInAppBugReportingFunction() and require(CorePackages.Workspace.Packages.BugReporting).isInAppFeedbackAbuseReportEnabled()),
 		openInAppBugReport = if FFlagInAppBugReporterReportMenuEntry and GetFFlagEnableInAppBugReportingFunction() then UseResult else nil
 	})
 end

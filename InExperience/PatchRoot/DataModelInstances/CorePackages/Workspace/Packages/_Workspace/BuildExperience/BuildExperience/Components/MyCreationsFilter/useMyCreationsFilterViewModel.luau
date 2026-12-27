@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorGroupsModule = require(Parent.DataHydration.CreatorGroups)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
-local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildExperienceFiltersSaveLabelModule = require(BuildExperience.Flags.FFlagBuildExperienceFiltersSaveLabel)
@@ -19,15 +15,15 @@ local MatchesSearchQueryModule = require(BuildExperience.utils.matchesSearchQuer
 local UseClosableFocusRootModule = require(BuildExperience.utils.useClosableFocusRoot)
 local _ = require(script.Parent.MyCreationsFilterView)
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
-local Config = { games = "MyGames" }
-local List = { "All", "MyGames", "GroupGames", "SharedGames" }
+local config = { games = "MyGames" }
+local list = { "All", "MyGames", "GroupGames", "SharedGames" }
 
-local function getGroupIcon(p1): string
+local function _(p1): string
 	return string.format("rbxthumb://type=GroupIcon&id=%d&w=150&h=150", p1)
 end
 
 return function(Frame)
-	-- upvalues: GetMyCreationsFilterStoreModule (copy), CreatorGroupsModule (copy), ReactModule (copy), UseSignalStateFunction (copy), Config (copy), List (copy), FFlagBuildExperiencePreviewsTabModule (copy), LocalizationStringsModule (copy), FFlagBuildExperienceFiltersSaveLabelModule (copy), UseLocalizationFunction (copy), UseClosableFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), GamesFilterModule (copy), MatchesSearchQueryModule (copy)
+	-- upvalues: GetMyCreationsFilterStoreModule (copy), CreatorGroupsModule (copy), ReactModule (copy), UseSignalStateFunction (copy), config (copy), list (copy), FFlagBuildExperiencePreviewsTabModule (copy), LocalizationStringsModule (copy), FFlagBuildExperienceFiltersSaveLabelModule (copy), UseLocalizationFunction (copy), UseClosableFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), GamesFilterModule (copy), MatchesSearchQueryModule (copy)
 	local FilterStore = Frame.filterStore or GetMyCreationsFilterStoreModule()
 	local UseFilterResult = FilterStore.useFilter()
 	local CreatorGroupsStore = Frame.creatorGroupsStore or CreatorGroupsModule.getCreatorGroupsStore()
@@ -36,13 +32,13 @@ return function(Frame)
 		return (CreatorGroupsStore.getAndFetchGroups("Build"))
 	end, { CreatorGroupsStore }).data)
 	local Groups = if UseSignalStateResult == nil then nil else UseSignalStateResult.groups
-	local DefaultFilter = Config
-	local List1 = List
+	local DefaultFilter = config
+	local List = list
 	
 	if FFlagBuildExperiencePreviewsTabModule then
 		Groups = Frame.groups or Groups
 		DefaultFilter = Frame.defaultFilter or DefaultFilter
-		List1 = Frame.options or List1
+		List = Frame.options or List
 	end
 	local UseLocalizationResult = UseLocalizationFunction({
 		all = LocalizationStringsModule.MY_CREATIONS_FILTER_ALL,
@@ -81,8 +77,8 @@ return function(Frame)
 		onClose = UseResult1
 	})
 	local UseResult2 = ReactModule.useCallback(function(Value)
-		-- upvalues: List1 (ref), UseStateResult2 (copy)
-		if table.find(List1, Value) then
+		-- upvalues: List (ref), UseStateResult2 (copy)
+		if table.find(List, Value) then
 			UseStateResult2(function(p1)
 				-- upvalues: Value (copy)
 				return {
@@ -91,7 +87,7 @@ return function(Frame)
 				}
 			end)
 		end
-	end, { List1 })
+	end, { List })
 	local UseResult3 = ReactModule.useCallback(function(GroupId)
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(function(p1)
@@ -114,22 +110,22 @@ return function(Frame)
 	end, { DefaultFilter })
 	local NoGroups: boolean = Groups == nil or #Groups == 0
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FFlagBuildExperiencePreviewsTabModule (upval), GamesFilterModule (upval), All (copy), MyGames (copy), GroupGames (copy), SharedGames (copy), List1 (ref), NoGroups (copy)
+		-- upvalues: FFlagBuildExperiencePreviewsTabModule (upval), GamesFilterModule (upval), All (copy), MyGames (copy), GroupGames (copy), SharedGames (copy), List (ref), NoGroups (copy)
 		if FFlagBuildExperiencePreviewsTabModule then
-			local Map = {
+			local config = {
 				[GamesFilterModule.All] = All,
 				[GamesFilterModule.MyGames] = MyGames,
 				[GamesFilterModule.GroupGames] = GroupGames,
 				[GamesFilterModule.SharedGames] = SharedGames
 			}
-			local List = {}
+			local List1 = {}
 			
-			for _, Value in List1 do
+			for _, Value in List do
 				if not NoGroups or Value ~= GamesFilterModule.GroupGames then
-					table.insert(List, { value = Value, label = Map[Value] })
+					table.insert(List1, { value = Value, label = config[Value] })
 				end
 			end
-			return List
+			return List1
 		else
 			local List2 = {
 				{ value = "All", label = All },
@@ -144,7 +140,7 @@ return function(Frame)
 			return List2
 		end
 	end, {
-		All, GroupGames, NoGroups, MyGames, SharedGames, List1
+		All, GroupGames, NoGroups, MyGames, SharedGames, List
 	})
 	local GroupId = UseStateResult.groupId
 	local UseMemoResult1 = ReactModule.useMemo(function()
@@ -154,16 +150,16 @@ return function(Frame)
 		if Groups == nil then
 			return List
 		end
-		for _, Group in Groups do
-			if MatchesSearchQueryModule(Group.name, UseStateResult1) then
+		for _, group in Groups do
+			if MatchesSearchQueryModule(group.name, UseStateResult1) then
 				table.insert(List, {
-					id = Group.id,
-					name = Group.name,
-					icon = string.format("rbxthumb://type=GroupIcon&id=%d&w=150&h=150", Group.id),
-					isSelected = Group.id == GroupId,
+					id = group.id,
+					name = group.name,
+					icon = string.format("rbxthumb://type=GroupIcon&id=%d&w=150&h=150", group.id),
+					isSelected = group.id == GroupId,
 					onActivated = function()
-						-- upvalues: UseResult3 (upval), Group (copy)
-						UseResult3(Group.id)
+						-- upvalues: UseResult3 (upval), group (copy)
+						UseResult3(group.id)
 					end
 				})
 			end
@@ -173,9 +169,9 @@ return function(Frame)
 	local Name = nil
 	
 	if UseFilterResult.games == "GroupGames" and UseFilterResult.groupId ~= nil and Groups ~= nil then
-		for _, Group in Groups do
-			if Group.id == UseFilterResult.groupId then
-				Name = Group.name
+		for _, group in Groups do
+			if group.id == UseFilterResult.groupId then
+				Name = group.name
 				break
 			end
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.2ms ]]
-
-local ContactImporter = script:FindFirstAncestor("ContactImporter")
+﻿local ContactImporter = script:FindFirstAncestor("ContactImporter")
 local Parent = ContactImporter.Parent
 local DependenciesModule = require(ContactImporter.dependencies)
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
@@ -87,16 +84,18 @@ return function(p1)
 	
 	local UseResult = React.useCallback(function()
 		-- upvalues: AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-		local Data = {
+		local config = {
 			detail = "https://en.help.roblox.com/hc/en-us/articles/37725513985812",
 			name = AppPage.GenericWebPage,
 			extraProps = { title = "" }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data, nil))
+			UseDispatchResult(NavigateDownFunction(config, nil))
 		end
 	end, { UseDispatchResult })
 	local UseStateResult, UseStateResult2 = React.useState("")
@@ -148,8 +147,8 @@ return function(p1)
 			end
 		end)
 	end
-	local T = {}
-	v47(T, FilterResult, FilterResult1)
+	local t = {}
+	v47(t, FilterResult, FilterResult1)
 	local List = {}
 	
 	if #FilterResult > 0 then
@@ -166,7 +165,7 @@ return function(p1)
 			sectionNumber = #List + 1
 		})
 	end
-	local function v62(): boolean --[[ Line: 222 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function(): boolean
 		-- upvalues: p1 (copy)
 		return #p1.matchedContacts + #p1.deviceContacts == 0
 	end
@@ -190,8 +189,8 @@ return function(p1)
 					BackgroundTransparency = UseStyleResult.Theme.Divider.Transparency
 				})
 			})
-		elseif Item.isMatchedContact then
-			return Roact.createElement(ContactsListEntryModule, {
+		else
+			return if Item.isMatchedContact then Roact.createElement(ContactsListEntryModule, {
 				hasDivider = true,
 				contactName = Item.contactName,
 				contactId = Item.contactId,
@@ -201,9 +200,7 @@ return function(p1)
 				openProfilePeekView = p1.openProfilePeekView,
 				headshotThumbnailUrl = Item.headshotThumbnailUrl,
 				avatarThumbnailUrl = Item.avatarThumbnailUrl
-			})
-		else
-			return Roact.createElement(ContactsListInviteEntryModule, {
+			}) else Roact.createElement(ContactsListInviteEntryModule, {
 				hasDivider = true,
 				contactName = Item.contactName,
 				deviceContactId = Item.deviceContactId,
@@ -215,83 +212,85 @@ return function(p1)
 	
 	local function v64(p2)
 		-- upvalues: Roact (upval), StyledTextLabel (upval), UseStyleResult (copy)
-		if p2.section then
-			return Roact.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0) }, {
-				layout = Roact.createElement("UIListLayout", {
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					FillDirection = Enum.FillDirection.Vertical
-				}),
-				padding = if p2.section.sectionNumber == 1 then nil else Roact.createElement("Frame", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 1,
-					Size = UDim2.new(1, 0, 0, 24)
-				}),
-				Roact.createElement("Frame", {
-					LayoutOrder = 2,
-					BackgroundTransparency = 1,
-					Size = UDim2.new(1, 0, 0, 24)
-				}, {
-					sectionHeaderTextLabel = Roact.createElement(StyledTextLabel, {
-						fontStyle = UseStyleResult.Font.Header2,
-						colorStyle = UseStyleResult.Theme.TextDefault,
-						text = p2.section.title or ""
-					})
-				})
-			})
-		else
-			return Roact.createElement("Frame", {
+		return if p2.section then Roact.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0) }, {
+			layout = Roact.createElement("UIListLayout", {
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				FillDirection = Enum.FillDirection.Vertical
+			}),
+			padding = if p2.section.sectionNumber == 1 then nil else Roact.createElement("Frame", {
+				BackgroundTransparency = 1,
+				LayoutOrder = 1,
+				Size = UDim2.new(1, 0, 0, 24)
+			}),
+			Roact.createElement("Frame", {
+				LayoutOrder = 2,
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, 24)
 			}, {
-				divider = Roact.createElement("Frame", {
-					BorderSizePixel = 0,
-					Size = UDim2.new(1, 0, 0, 1),
-					Position = UDim2.new(0, 0, 0.5, 0),
-					BackgroundColor3 = UseStyleResult.Theme.Divider.Color,
-					BackgroundTransparency = UseStyleResult.Theme.Divider.Transparency
+				sectionHeaderTextLabel = Roact.createElement(StyledTextLabel, {
+					fontStyle = UseStyleResult.Font.Header2,
+					colorStyle = UseStyleResult.Theme.TextDefault,
+					text = p2.section.title or ""
 				})
 			})
-		end
+		}) else Roact.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 0, 24)
+		}, {
+			divider = Roact.createElement("Frame", {
+				BorderSizePixel = 0,
+				Size = UDim2.new(1, 0, 0, 1),
+				Position = UDim2.new(0, 0, 0.5, 0),
+				BackgroundColor3 = UseStyleResult.Theme.Divider.Color,
+				BackgroundTransparency = UseStyleResult.Theme.Divider.Transparency
+			})
+		})
 	end
 	
 	local function v65(p2)
-		-- upvalues: p1 (copy), ButtonType (upval), Dash (upval), UseIsRemoveCloseButtonExperimentEnabledResult (copy), OnActivated (copy), v62 (copy)
-		return if p1.isFetching then {
-			{
-				buttonType = ButtonType.PrimarySystem,
-				props = { isLoading = true, onActivated = Dash.noop }
-			}
-		} elseif p1.showAddFriendsButton and v62() then if UseIsRemoveCloseButtonExperimentEnabledResult then {
-			{
-				buttonType = ButtonType.PrimarySystem,
-				props = {
-					onActivated = p1.onAddFriendsActivated,
-					text = p2.goToAddFriends
+		-- upvalues: p1 (copy), ButtonType (upval), Dash (upval), UseIsRemoveCloseButtonExperimentEnabledResult (copy), OnActivated (copy)
+		if p1.isFetching then
+			return {
+				{
+					buttonType = ButtonType.PrimarySystem,
+					props = { isLoading = true, onActivated = Dash.noop }
 				}
 			}
-		} else {
-			{
-				buttonType = ButtonType.PrimarySystem,
-				props = {
-					onActivated = p1.onAddFriendsActivated,
-					text = p2.goToAddFriends
+		elseif p1.showAddFriendsButton and #p1.matchedContacts + #p1.deviceContacts == 0 then
+			return if UseIsRemoveCloseButtonExperimentEnabledResult then {
+				{
+					buttonType = ButtonType.PrimarySystem,
+					props = {
+						onActivated = p1.onAddFriendsActivated,
+						text = p2.goToAddFriends
+					}
 				}
-			},
-			{
-				buttonType = ButtonType.Secondary,
-				props = { onActivated = OnActivated, text = p2.closeModal }
+			} else {
+				{
+					buttonType = ButtonType.PrimarySystem,
+					props = {
+						onActivated = p1.onAddFriendsActivated,
+						text = p2.goToAddFriends
+					}
+				},
+				{
+					buttonType = ButtonType.Secondary,
+					props = { onActivated = OnActivated, text = p2.closeModal }
+				}
 			}
-		} elseif UseIsRemoveCloseButtonExperimentEnabledResult then {} else {
-			{
-				buttonType = ButtonType.PrimarySystem,
-				props = { onActivated = OnActivated, text = p2.closeModal }
+		else
+			return if UseIsRemoveCloseButtonExperimentEnabledResult then {} else {
+				{
+					buttonType = ButtonType.PrimarySystem,
+					props = { onActivated = OnActivated, text = p2.closeModal }
+				}
 			}
-		}
+		end
 	end
 	
 	local Y = UserInputService.StatusBarSize.Y
 	local UseIsVisibleResult = ContactsSyncWarningMessageModule.useIsVisible()
-	local Data = {
+	local config = {
 		layout = Roact.createElement("UIListLayout", {
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -300,7 +299,7 @@ return function(p1)
 		contactsSyncWarning = if UseIsVisibleResult then React.createElement(ContactsSyncWarningMessageModule.Component, { layoutOrder = -1 }) else nil
 	}
 	local Ref = React.createRef()
-	local Data1 = {
+	local config1 = {
 		layout = Roact.createElement("UIListLayout", {
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -361,7 +360,7 @@ return function(p1)
 			LayoutOrder = 7,
 			Size = UDim2.new(1, 0, 0, 16)
 		}),
-		contactsList = if #T == 0 then Roact.createElement(ContactsEmptyListModule, {
+		contactsList = if #t == 0 then Roact.createElement(ContactsEmptyListModule, {
 			layoutOrder = 8,
 			errorTextKey = TextKeysModule.NO_RESULTS
 		}) else Roact.createElement(SectionList, {
@@ -370,7 +369,7 @@ return function(p1)
 			sections = List,
 			renderSectionHeader = if #FilterResult > 0 then v64 else nil,
 			renderItem = RenderItem,
-			CanvasSize = UDim2.new(1, 0, 0, #T * 73),
+			CanvasSize = UDim2.new(1, 0, 0, #t * 73),
 			contentContainerStyle = { BackgroundTransparency = 1, BorderSizePixel = 0 },
 			style = {
 				BackgroundTransparency = 1,
@@ -384,14 +383,14 @@ return function(p1)
 	
 	if p1.isFetching then
 		for _, LayoutOrder in { 1, 2, 3 } do
-			Data["glimmer" .. LayoutOrder] = Roact.createElement(ContactsGlimmerModule, { layoutOrder = LayoutOrder })
+			config["glimmer" .. LayoutOrder] = Roact.createElement(ContactsGlimmerModule, { layoutOrder = LayoutOrder })
 		end
-	elseif p1.hasUploadError and (if v62() then true else false) then
-		Data.errorModal = Roact.createElement(ContactsUploadErrorModalModule)
-	elseif if v62() then true else false then
-		Data.emptyList = Roact.createElement(ContactsEmptyListModule)
+	elseif p1.hasUploadError and #p1.matchedContacts + #p1.deviceContacts == 0 then
+		config.errorModal = Roact.createElement(ContactsUploadErrorModalModule)
+	elseif #p1.matchedContacts + #p1.deviceContacts == 0 then
+		config.emptyList = Roact.createElement(ContactsEmptyListModule)
 	else
-		Data = Data1
+		config = config1
 	end
 	return Roact.createElement(FullPageModal, {
 		marginSize = 0,
@@ -410,7 +409,7 @@ return function(p1)
 			size = UDim2.new(1, 0, 1, 0),
 			position = UDim2.new(0, 0, 0, 0)
 		}, {
-			contentFrame = Roact.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, Data),
+			contentFrame = Roact.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, config),
 			gradientFrame = Roact.createElement("Frame", {
 				BackgroundTransparency = 0,
 				BorderSizePixel = 0,

@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local ReactModule = require(CorePackages.Packages.React)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
 local OtterModule = require(CorePackages.Packages.Otter)
-local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local Parent = script.Parent.Parent
 local WithLayoutValuesFunction = require(Parent.Connection.LayoutValues).WithLayoutValues
 local DropDownButtonModule = require(script.Parent.DropDownButton)
@@ -18,7 +14,7 @@ local LocalPlayer = game:GetService("Players").LocalPlayer
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local OnBlockButtonActivatedModule = require(RobloxGui.Modules.Settings.onBlockButtonActivated)
-local Images = UIBloxModule.App.ImageSet.Images
+local Images = require(CorePackages.Packages.UIBlox).App.ImageSet.Images
 local IsNewInGameMenuEnabledModule = require(RobloxGui.Modules.isNewInGameMenuEnabled)
 local Parent1 = Parent.Parent
 local ClosePlayerDropDownModule = require(Parent1.Actions.ClosePlayerDropDown)
@@ -99,6 +95,8 @@ function PlayerDropDown.createBlockButton(p1, PlayerRelationship)
 			-- upvalues: PlayerRelationship (copy), p1 (copy), SelectedPlayer (copy), OnBlockButtonActivatedModule (upval)
 			if PlayerRelationship.isBlocked then
 				p1.props.unblockPlayer(SelectedPlayer)
+				
+				return
 			else
 				OnBlockButtonActivatedModule(SelectedPlayer, nil, p1.__componentName, {
 					onBlockingSuccess = function()
@@ -125,6 +123,8 @@ function PlayerDropDown.createReportButton(p1)
 			-- upvalues: IsNewInGameMenuEnabledModule (upval), RobloxGui (upval), SelectedPlayer (copy), p1 (copy)
 			if IsNewInGameMenuEnabledModule() then
 				require(RobloxGui.Modules.InGameMenuInit).openReportDialog(SelectedPlayer, p1.__componentName)
+				
+				return
 			else
 				require(RobloxGui.Modules.Settings.Pages.ReportAbuseMenuContainerPage):ReportPlayer(SelectedPlayer, p1.__componentName)
 				p1.props.closeDropDown()
@@ -160,7 +160,7 @@ function PlayerDropDown.render(p1)
 		if not SelectedPlayer or p1.props.isTenFootInterface then
 			return nil
 		end
-		local Data = {
+		local config = {
 			UIListLayout = RoactModule.createElement("UIListLayout", {
 				Padding = UDim.new(0, p2.DropDownButtonPadding),
 				SortOrder = Enum.SortOrder.LayoutOrder
@@ -172,16 +172,16 @@ function PlayerDropDown.render(p1)
 		
 		if SelectedPlayer ~= LocalPlayer then
 			if not PlayerRelationship.isBlocked then
-				Data.FriendButton = p1:createFriendButton(PlayerRelationship)
+				config.FriendButton = p1:createFriendButton(PlayerRelationship)
 				NewDropDownButtonPadding = NewDropDownButtonPadding + p2.DropDownButtonPadding + p2.DropDownButtonSizeY
 			end
-			Data.BlockButton = p1:createBlockButton(PlayerRelationship)
+			config.BlockButton = p1:createBlockButton(PlayerRelationship)
 			local NewNewDropDownButtonPadding = NewDropDownButtonPadding + p2.DropDownButtonPadding + p2.DropDownButtonSizeY
-			Data.ReportButton = p1:createReportButton()
+			config.ReportButton = p1:createReportButton()
 			NewDropDownButtonPadding = NewNewDropDownButtonPadding + p2.DropDownButtonPadding + p2.DropDownButtonSizeY
 		end
 		if p1.props.inspectMenuEnabled then
-			Data.InspectButton = p1:createInspectButton()
+			config.InspectButton = p1:createInspectButton()
 			NewDropDownButtonPadding = NewDropDownButtonPadding + p2.DropDownButtonPadding + p2.DropDownButtonSizeY
 		end
 		local YOffset = NewDropDownButtonPadding - p2.DropDownButtonPadding
@@ -205,7 +205,7 @@ function PlayerDropDown.render(p1)
 				BackgroundTransparency = 1,
 				ClipsDescendants = true,
 				[RoactModule.Ref] = p1.innerFrameRef
-			}, Data)
+			}, config)
 		})
 	end)
 end
@@ -273,8 +273,4 @@ local function mapDispatchToProps(Callback)
 	}
 end
 
-if FFlagPlayerListReduceRerendersModule then
-	return ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PlayerDropDown))
-else
-	return RoactRoduxModule.UNSTABLE_connect2(mapStateToProps, mapDispatchToProps)(PlayerDropDown)
-end
+return if FFlagPlayerListReduceRerendersModule then ReactModule.memo(RoactRoduxModule.connect(mapStateToProps, mapDispatchToProps)(PlayerDropDown)) else RoactRoduxModule.UNSTABLE_connect2(mapStateToProps, mapDispatchToProps)(PlayerDropDown)

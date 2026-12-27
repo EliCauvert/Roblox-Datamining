@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local CancelSubscriptionApp = script:FindFirstAncestor("CancelSubscriptionApp")
+﻿local CancelSubscriptionApp = script:FindFirstAncestor("CancelSubscriptionApp")
 local Parent = CancelSubscriptionApp.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -11,23 +8,23 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local IconsStatusErrorLarge = UIBloxModule.App.ImageSet.Images["icons/status/error_large"]
 local UseScreenSizeFunction = require(Parent.EconomyCommonCoreScriptHooks).useScreenSize
 local ErrorStateEnumModule = require(CancelSubscriptionApp.Enums.ErrorStateEnum)
-local Map = {
+local config = {
 	[ErrorStateEnumModule.Expiring] = "CoreScripts.CancelUserSubscriptionPrompt.ExpiringPrompt.Heading",
 	[ErrorStateEnumModule.Unsubscribed] = "CoreScripts.CancelUserSubscriptionPrompt.UnsubscribedPrompt.Heading",
 	[ErrorStateEnumModule.ErrorCancelling] = "CoreScripts.CancelUserSubscriptionPrompt.ErrorCancellingPrompt.Heading"
 }
-local Map1 = {
+local config1 = {
 	[ErrorStateEnumModule.Expiring] = "CoreScripts.CancelUserSubscriptionPrompt.ExpiringPrompt.Body",
 	[ErrorStateEnumModule.Unsubscribed] = "CoreScripts.CancelUserSubscriptionPrompt.UnsubscribedPrompt.Body",
 	[ErrorStateEnumModule.ErrorCancelling] = "CoreScripts.CancelUserSubscriptionPrompt.ErrorCancellingPrompt.Body"
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Map (copy), Map1 (copy), ReactModule (copy), InteractiveAlert (copy), IconsStatusErrorLarge (copy), ButtonType (copy), UseScreenSizeFunction (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), config1 (copy), ReactModule (copy), InteractiveAlert (copy), IconsStatusErrorLarge (copy), ButtonType (copy), UseScreenSizeFunction (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		buttonText = "CoreScripts.CancelUserSubscriptionPrompt.Error.ButtonText",
-		heading = Map[p1.errorState],
-		bodyText = Map1[p1.errorState]
+		heading = config[p1.errorState],
+		bodyText = config1[p1.errorState]
 	})
 	
 	return ReactModule.createElement(InteractiveAlert, {

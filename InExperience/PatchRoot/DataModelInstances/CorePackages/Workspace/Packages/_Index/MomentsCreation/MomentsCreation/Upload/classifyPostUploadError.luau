@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local List = {
+﻿local list = {
 	{
 		pattern = "failed with status 429",
 		status = "UploadQuotaReached"
@@ -51,12 +48,12 @@ local List = {
 }
 
 return function(p1)
-	-- upvalues: List (copy)
+	-- upvalues: list (copy)
 	local Text = tostring(p1)
 	
-	for _, Value in List do
-		if string.find(Text, Value.pattern, 1, true) then
-			return Value.status
+	for _, value in list do
+		if string.find(Text, value.pattern, 1, true) then
+			return value.status
 		end
 	end
 	return "GenericFailure"

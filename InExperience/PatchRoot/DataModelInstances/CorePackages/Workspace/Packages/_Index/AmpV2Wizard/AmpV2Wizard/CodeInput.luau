@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
@@ -50,6 +47,8 @@ return function(Frame)
 					Current:CaptureFocus()
 				end
 			end)
+			
+			return
 		end
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function()
@@ -87,7 +86,7 @@ return function(Frame)
 			OnComplete(D)
 		end
 	end, { OnChangedFunction, OnComplete, Length })
-	local T = {}
+	local t = {}
 	
 	for i = 1, Length do
 		local Segment = Value:sub(i, i)
@@ -95,20 +94,20 @@ return function(Frame)
 		local IsIMatch: boolean = UseStateResult and i == #Value + 1
 		local Text1: string = `Box_{i}`
 		local CreateElementFunction = ReactModule.createElement
-		local Data = {
+		local config = {
 			tag = "col align-x-center align-y-center gap-small size-0-full padding-small radius-medium bg-shift-200",
 			testId = "code-input-box",
 			flexItem = { FlexMode = Enum.UIFlexMode.Fill },
 			onAbsoluteSizeChanged = if FFlagAmpV2WizardCodeInputAspectRatioModule and i == 1 then UseResult else nil
 		}
-		Data.LayoutOrder = i
-		Data.onActivated = UseResult1
-		Data.stroke = if IsIMatch then {
+		config.LayoutOrder = i
+		config.onActivated = UseResult1
+		config.stroke = if IsIMatch then {
 			Color = UseTokensResult.Color.System.Emphasis.Color3,
 			Transparency = UseTokensResult.Color.System.Emphasis.Transparency,
 			Thickness = UseTokensResult.Stroke.Thick
 		} else nil
-		T[Text1] = CreateElementFunction(View, Data, {
+		t[Text1] = CreateElementFunction(View, config, {
 			Digit = if IsNotSegmentMatch and not IsMasked then ReactModule.createElement(Text, {
 				tag = "auto-xy text-title-large content-emphasis",
 				Text = Segment
@@ -127,7 +126,7 @@ return function(Frame)
 		end) else UDim2.new(1, 0, 0, 64),
 		LayoutOrder = Frame.LayoutOrder
 	}, {
-		Boxes = ReactModule.createElement(View, { tag = "row gap-medium size-full" }, T),
+		Boxes = ReactModule.createElement(View, { tag = "row gap-medium size-full" }, t),
 		HiddenInput = ReactModule.createElement("TextBox", {
 			Size = UDim2.fromOffset(1, 1),
 			BackgroundTransparency = 1,

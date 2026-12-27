@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
+﻿local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
 local Parent = ServerTriggeredModals.Parent
 local DeepLinkModule = require(Parent.DeepLink)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -90,8 +87,8 @@ return function(Callback, EntryPoint)
 		local NewPromise = nil
 		NewPromise = PromiseModule.new(function(Callback3, Callback2, Callback1: (any) -> ())
 			-- upvalues: Callback (copy), ModalMetadataUrl (copy), LogResponseLatencyModule (upval), parseResponseToMetadata (upval), ModalSignalStoreModule (copy), EntryPoint (copy), LogResponseStatusModule (upval)
-			local Get = Callback(ModalMetadataUrl, "GET")
-			Get:andThen(function(Result)
+			local GET = Callback(ModalMetadataUrl, "GET")
+			GET:andThen(function(Result)
 				-- upvalues: LogResponseLatencyModule (upval), Callback2 (copy), parseResponseToMetadata (upval), ModalSignalStoreModule (upval), EntryPoint (upval), Callback3 (copy)
 				local ResponseCode = Result and Result.responseCode or nil
 				LogResponseLatencyModule("modals-api/v1/modal", Result.responseTimeMs, ResponseCode)
@@ -106,6 +103,8 @@ return function(Callback, EntryPoint)
 				if ParseResponseToMetadataResult.metadata then
 					ModalSignalStoreModule.setMetadata(EntryPoint, ParseResponseToMetadataResult.metadata)
 					Callback3(ParseResponseToMetadataResult)
+					
+					return
 				else
 					Callback2(`Failed to parse modal metadata response: {ParseResponseToMetadataResult.errorMessage}`)
 				end
@@ -115,8 +114,8 @@ return function(Callback, EntryPoint)
 				Callback2(`Failed to fetch modal metadata: {Err}`)
 			end)
 			Callback1(function()
-				-- upvalues: Get (copy)
-				Get:cancel()
+				-- upvalues: GET (copy)
+				GET:cancel()
 			end)
 		end)
 		Promises[EntryPoint] = NewPromise

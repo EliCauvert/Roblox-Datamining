@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local RoactModule = require(Parent.Roact)
 local ReactModule = require(Parent.React)
 local TModule = require(Parent.t)
@@ -121,23 +118,22 @@ function PlayButton.renderWithLocalization(p1, p2)
 			},
 			testId = p1.props.testId
 		})
-	end
-	local Element = RoactModule.createElement(Button, {
-		size = if FFlagLuaAppPlayLoadingClickTelemetryMobile then UDim2.fromScale(1, 1) else Size,
-		layoutOrder = LayoutOrder,
-		isLoading = IsLoading,
-		icon = Icon,
-		text = Unavailable,
-		buttonType = PrimaryContextual,
-		userInteractionEnabled = not IsDisabled,
-		isDisabled = IsDisabled,
-		onActivated = if IsDisabled then function() end else OnPlayButtonActivated,
-		[ReactModule.Tag] = if p1.props.testId then `data-testid={p1.props.testId}` else nil,
-		DO_NOT_USE_useUIBloxButton = if GetFFlagUIBloxUseFoundationButtonFunction() or FFlagLuaAppPlayButtonOptOutFoundationButton then true else nil
-	})
-	
-	if FFlagLuaAppPlayLoadingClickTelemetryMobile then
-		return RoactModule.createElement("Frame", {
+	else
+		local Element = RoactModule.createElement(Button, {
+			size = if FFlagLuaAppPlayLoadingClickTelemetryMobile then UDim2.fromScale(1, 1) else Size,
+			layoutOrder = LayoutOrder,
+			isLoading = IsLoading,
+			icon = Icon,
+			text = Unavailable,
+			buttonType = PrimaryContextual,
+			userInteractionEnabled = not IsDisabled,
+			isDisabled = IsDisabled,
+			onActivated = if IsDisabled then function() end else OnPlayButtonActivated,
+			[ReactModule.Tag] = if p1.props.testId then `data-testid={p1.props.testId}` else nil,
+			DO_NOT_USE_useUIBloxButton = if GetFFlagUIBloxUseFoundationButtonFunction() or FFlagLuaAppPlayButtonOptOutFoundationButton then true else nil
+		})
+		
+		return if FFlagLuaAppPlayLoadingClickTelemetryMobile then RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			Size = Size,
@@ -153,9 +149,7 @@ function PlayButton.renderWithLocalization(p1, p2)
 				ZIndex = 2,
 				[RoactModule.Event.Activated] = OnPlayButtonActivated
 			}) else nil
-		})
-	else
-		return Element
+		}) else Element
 	end
 end
 

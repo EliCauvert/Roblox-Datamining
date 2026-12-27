@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local _ = require(Moments.Components.Feed.FeedTypes)
 local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
 
@@ -16,36 +13,36 @@ return function(Callback2, Tbl, MomentsSessionId, p1, Sink, p2)
 	local Copy = table.clone(Tbl)
 	local v1 = nil
 	local Flag = false
-	local Data = if FFlagMomentsCommentLevelEventsModule and Sink ~= nil then { sink = Sink, visibleComments = {}, openImpressions = {} } else nil
+	local Config = if FFlagMomentsCommentLevelEventsModule and Sink ~= nil then { sink = Sink, visibleComments = {}, openImpressions = {} } else nil
 	
 	local function syncImpressions()
-		-- upvalues: Data (copy), v1 (ref), Flag (ref), Callback (copy), Copy (copy), Callback1 (copy)
-		if Data == nil then return end
-		local Sink = Data.sink
-		local VisibleComments = Data.visibleComments
-		local OpenImpressions = Data.openImpressions
+		-- upvalues: Config (copy), v1 (ref), Flag (ref), Callback (copy), Copy (copy), Callback1 (copy)
+		if Config == nil then return end
+		local Sink = Config.sink
+		local VisibleComments = Config.visibleComments
+		local OpenImpressions = Config.openImpressions
 		local NoFlag: boolean = v1 ~= nil and not Flag
 		local CallbackResult = Callback()
 		
-		for CommentId, OpenImpression in OpenImpressions do
+		for CommentId, openImpression in OpenImpressions do
 			if not NoFlag or VisibleComments[CommentId] == nil then
 				OpenImpressions[CommentId] = nil
 				Sink.logImpression({
-					eventId = OpenImpression.eventId,
+					eventId = openImpression.eventId,
 					commentId = CommentId,
 					feedItemId = Copy.itemId,
-					commentPosition = OpenImpression.position,
-					durationSeconds = math.max(0, CallbackResult - OpenImpression.startedAt),
+					commentPosition = openImpression.position,
+					durationSeconds = math.max(0, CallbackResult - openImpression.startedAt),
 					sourceSurface = Sink.sourceSurface
 				})
 			end
 		end
 		if NoFlag then
-			for i, VisibleComment in VisibleComments do
+			for i, visibleComment in VisibleComments do
 				if OpenImpressions[i] == nil then
 					OpenImpressions[i] = {
 						eventId = Callback1(),
-						position = VisibleComment,
+						position = visibleComment,
 						startedAt = CallbackResult
 					}
 				end
@@ -77,16 +74,18 @@ return function(Callback2, Tbl, MomentsSessionId, p1, Sink, p2)
 					momentsSessionId = MomentsSessionId,
 					commentSectionOpenDurationSeconds = math.max(0, Callback() - v2)
 				})
+				
+				return
 			end
 		end,
 		cancel = function()
-			-- upvalues: Flag (ref), v1 (ref), FFlagMomentsCommentLevelEventsModule (upval), Data (copy)
+			-- upvalues: Flag (ref), v1 (ref), FFlagMomentsCommentLevelEventsModule (upval), Config (copy)
 			Flag = true
 			v1 = nil
 			
-			if FFlagMomentsCommentLevelEventsModule and Data ~= nil then
-				table.clear(Data.openImpressions)
-				table.clear(Data.visibleComments)
+			if FFlagMomentsCommentLevelEventsModule and Config ~= nil then
+				table.clear(Config.openImpressions)
+				table.clear(Config.visibleComments)
 			end
 		end,
 		logComment = function(CommentText)
@@ -105,13 +104,13 @@ return function(Callback2, Tbl, MomentsSessionId, p1, Sink, p2)
 			end
 		end,
 		setVisibleComments = function(List)
-			-- upvalues: Flag (ref), Data (copy), syncImpressions (copy)
-			if Flag or Data == nil then return end
-			local VisibleComments = Data.visibleComments
+			-- upvalues: Flag (ref), Config (copy), syncImpressions (copy)
+			if Flag or Config == nil then return end
+			local VisibleComments = Config.visibleComments
 			table.clear(VisibleComments)
 			
-			for _, Value in List do
-				VisibleComments[Value.commentId] = Value.position
+			for _, value in List do
+				VisibleComments[value.commentId] = value.position
 			end
 			syncImpressions()
 		end,
@@ -127,6 +126,8 @@ return function(Callback2, Tbl, MomentsSessionId, p1, Sink, p2)
 					isOwnComment = IsOwnComment,
 					sourceSurface = Sink.sourceSurface
 				})
+				
+				return
 			end
 		end
 	}

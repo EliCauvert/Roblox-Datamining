@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local GameConfigurationActionsModule = require(BuildExperience.utils.GameConfigurationActions)
 local ConfigurationActionTelemetryModule = require(BuildExperience.Telemetry.ConfigurationActionTelemetry)
@@ -23,20 +20,20 @@ return function(p1)
 		confirm = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), Context (copy), GameConfigurationActionsModule (upval), FailureReason (upval), UseStateResult2 (copy)
 			if UseStateResult ~= nil then
-				local Data = if FFlagBuildExperienceActionOutcomeTelemetryModule then { universeId = UseStateResult } else nil
+				local Config = if FFlagBuildExperienceActionOutcomeTelemetryModule then { universeId = UseStateResult } else nil
 				
 				if FFlagBuildExperienceActionOutcomeTelemetryModule then
-					ConfigurationActionTelemetryModule.sendClick(Action.ArchiveGame, Data, Context)
+					ConfigurationActionTelemetryModule.sendClick(Action.ArchiveGame, Config, Context)
 				end
 				local ArchiveGameResult = GameConfigurationActionsModule.archiveGame(UseStateResult)
 				
 				if FFlagBuildExperienceActionOutcomeTelemetryModule then
 					ArchiveGameResult:andThen(function()
-						-- upvalues: ConfigurationActionTelemetryModule (upval), Action (upval), Data (copy), Context (upval)
-						ConfigurationActionTelemetryModule.sendSuccess(Action.ArchiveGame, Data, Context)
+						-- upvalues: ConfigurationActionTelemetryModule (upval), Action (upval), Config (copy), Context (upval)
+						ConfigurationActionTelemetryModule.sendSuccess(Action.ArchiveGame, Config, Context)
 					end):catch(function(Err)
-						-- upvalues: ConfigurationActionTelemetryModule (upval), Action (upval), Data (copy), FailureReason (upval), Context (upval)
-						ConfigurationActionTelemetryModule.sendFailure(Action.ArchiveGame, Data, { reason = FailureReason.RequestFailed, error = Err }, Context)
+						-- upvalues: ConfigurationActionTelemetryModule (upval), Action (upval), Config (copy), FailureReason (upval), Context (upval)
+						ConfigurationActionTelemetryModule.sendFailure(Action.ArchiveGame, Config, { reason = FailureReason.RequestFailed, error = Err }, Context)
 					end)
 				end
 			end

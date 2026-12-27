@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local AssetTypeNameToIdString = require(script:FindFirstAncestor("AvatarExperienceRodux").Parent.AvatarExperienceCommon).Constants.ASSET_TYPE_NAME_TO_ID_STRING
+﻿local ASSETTYPENAMETOIDSTRING = require(script:FindFirstAncestor("AvatarExperienceRodux").Parent.AvatarExperienceCommon).Constants.ASSET_TYPE_NAME_TO_ID_STRING
 local AssetCategory = { LCTops = "LCTops", LCBottoms = "LCBottoms" }
-local Map = {
+local AssetCategoryToAssetTypes = {
 	[AssetCategory.LCTops] = {
-		AssetTypeNameToIdString.ShirtAccessory,
-		AssetTypeNameToIdString.TShirtAccessory,
-		AssetTypeNameToIdString.SweaterAccessory
+		ASSETTYPENAMETOIDSTRING.ShirtAccessory,
+		ASSETTYPENAMETOIDSTRING.TShirtAccessory,
+		ASSETTYPENAMETOIDSTRING.SweaterAccessory
 	},
 	[AssetCategory.LCBottoms] = {
-		AssetTypeNameToIdString.PantsAccessory,
-		AssetTypeNameToIdString.ShortsAccessory,
-		AssetTypeNameToIdString.DressSkirtAccessory
+		ASSETTYPENAMETOIDSTRING.PantsAccessory,
+		ASSETTYPENAMETOIDSTRING.ShortsAccessory,
+		ASSETTYPENAMETOIDSTRING.DressSkirtAccessory
 	}
 }
 local AssetTypeToAssetCategory = {}
 
-for i, Value in Map do
-	for _, Value1 in Value do
-		AssetTypeToAssetCategory[Value1] = i
+for i, assetCategoryToAssetType in AssetCategoryToAssetTypes do
+	for _, value in assetCategoryToAssetType do
+		AssetTypeToAssetCategory[value] = i
 	end
 end
 return {
 	AssetCategory = AssetCategory,
-	AssetCategoryToAssetTypes = Map,
+	AssetCategoryToAssetTypes = AssetCategoryToAssetTypes,
 	AssetTypeToAssetCategory = AssetTypeToAssetCategory
 }

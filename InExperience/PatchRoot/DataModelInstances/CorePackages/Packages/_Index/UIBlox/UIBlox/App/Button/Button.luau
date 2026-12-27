@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -26,7 +23,7 @@ local WithSelectionCursorProviderModule = require(Parent1.SelectionImage.withSel
 local UseCursorModule = require(Parent2.App.SelectionCursor.useCursor)
 local UIBloxConfigModule = require(Parent2.UIBloxConfig)
 local Button = ReactModule.PureComponent:extend("Button")
-local Map = {
+local config = {
 	[ButtonTypeModule.Alert] = { [ControlStateModule.Default] = "Alert" },
 	[ButtonTypeModule.PrimaryContextual] = {
 		[ControlStateModule.Default] = "ContextualPrimaryDefault",
@@ -41,7 +38,7 @@ local Map = {
 		[ControlStateModule.Hover] = "SecondaryOnHover"
 	}
 }
-local Map1 = {
+local config1 = {
 	[ButtonTypeModule.Alert] = { [ControlStateModule.Default] = "Alert" },
 	[ButtonTypeModule.PrimaryContextual] = {
 		[ControlStateModule.Default] = "ContextualPrimaryContent"
@@ -52,17 +49,17 @@ local Map1 = {
 		[ControlStateModule.Hover] = "SecondaryOnHover"
 	}
 }
-local Map2 = {
+local config2 = {
 	[ButtonTypeModule.Alert] = ImagesModule["component_assets/circle_17_stroke_1"],
 	[ButtonTypeModule.PrimaryContextual] = ImagesModule["component_assets/circle_17"],
 	[ButtonTypeModule.PrimarySystem] = ImagesModule["component_assets/circle_17"],
 	[ButtonTypeModule.Secondary] = ImagesModule["component_assets/circle_17_stroke_1"]
 }
-local Map3 = {
+local config3 = {
 	[ButtonTypeModule.PrimaryContextual] = ImagesModule["component_assets/bulletRight_17"],
 	[ButtonTypeModule.PrimarySystem] = ImagesModule["component_assets/bulletRight_17"]
 }
-local Map4 = {
+local config4 = {
 	[ButtonTypeModule.Alert] = false,
 	[ButtonTypeModule.PrimaryContextual] = true,
 	[ButtonTypeModule.PrimarySystem] = false,
@@ -115,9 +112,9 @@ Button.defaultProps = {
 }
 
 function Button.render(p1)
-	-- upvalues: WithSelectionCursorProviderModule (copy), ReactModule (copy), RoactGamepadModule (copy), GenericButtonModule (copy), CursorKindModule (copy), Map4 (copy), Map2 (copy), Map3 (copy), Map (copy), Map1 (copy)
+	-- upvalues: WithSelectionCursorProviderModule (copy), ReactModule (copy), RoactGamepadModule (copy), GenericButtonModule (copy), CursorKindModule (copy), config4 (copy), config2 (copy), config3 (copy), config (copy), config1 (copy)
 	return WithSelectionCursorProviderModule(function(Callback)
-		-- upvalues: p1 (copy), ReactModule (upval), RoactGamepadModule (upval), GenericButtonModule (upval), CursorKindModule (upval), Map4 (upval), Map2 (upval), Map3 (upval), Map (upval), Map1 (upval)
+		-- upvalues: p1 (copy), ReactModule (upval), RoactGamepadModule (upval), GenericButtonModule (upval), CursorKindModule (upval), config4 (upval), config2 (upval), config3 (upval), config (upval), config1 (upval)
 		return ReactModule.createElement(if p1.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable[GenericButtonModule] else GenericButtonModule, {
 			[ReactModule.Tag] = p1.props[ReactModule.Tag],
 			Size = p1.props.size,
@@ -134,17 +131,17 @@ function Button.render(p1)
 			fontStyle = p1.props.fontStyle,
 			isDisabled = p1.props.isDisabled,
 			isLoading = p1.props.isLoading,
-			isHoverBackgroundEnabled = Map4[p1.props.buttonType],
+			isHoverBackgroundEnabled = config4[p1.props.buttonType],
 			isDelayedInput = p1.props.isDelayedInput,
 			enableInputDelayed = p1.props.enableInputDelayed,
 			delayInputSeconds = p1.props.delayInputSeconds,
 			onActivated = p1.props.onActivated,
 			onStateChanged = p1.props.onStateChanged,
 			userInteractionEnabled = p1.props.userInteractionEnabled,
-			buttonImage = Map2[p1.props.buttonType],
-			delayedInputImage = Map3[p1.props.buttonType],
-			buttonStateColorMap = Map[p1.props.buttonType],
-			contentStateColorMap = Map1[p1.props.buttonType],
+			buttonImage = config2[p1.props.buttonType],
+			delayedInputImage = config3[p1.props.buttonType],
+			buttonStateColorMap = config[p1.props.buttonType],
+			contentStateColorMap = config1[p1.props.buttonType],
 			buttonTextOverride = p1.props.buttonTextOverride,
 			Selectable = p1.props.Selectable,
 			NextSelectionUp = p1.props.NextSelectionUp,
@@ -161,9 +158,7 @@ end
 
 local function v31(p1)
 	-- upvalues: UseCursorModule (copy), _UDim (copy), CryoModule (copy), ReactModule (copy), Button (copy)
-	local JoinResult = CryoModule.Dictionary.join({ cursor = UseCursorModule(_UDim) }, p1)
-	
-	return ReactModule.createElement(Button, JoinResult)
+	return ReactModule.createElement(Button, (CryoModule.Dictionary.join({ cursor = UseCursorModule(_UDim) }, p1)))
 end
 
 local ForwardRefResult = ReactModule.forwardRef(function(p1, p2)
@@ -181,7 +176,7 @@ local ForwardRefResult = ReactModule.forwardRef(function(p1, p2)
 			
 			if MaxWidth and ButtonRef and typeof(ButtonRef) == "table" and ButtonRef.current then
 				UISizeConstraint = Instance.new("UISizeConstraint")
-				UISizeConstraint.MaxSize = Vector2.new(MaxWidth, math.huge)
+				UISizeConstraint.MaxSize = Vector2.new(MaxWidth, 1e999)
 				UISizeConstraint.Parent = ButtonRef.current
 			end
 			return function()

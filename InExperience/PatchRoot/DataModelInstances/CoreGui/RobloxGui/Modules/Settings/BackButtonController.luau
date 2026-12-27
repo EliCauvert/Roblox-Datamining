@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local AdService = game:GetService("AdService")
+﻿local AdService = game:GetService("AdService")
 local TeleportService = game:GetService("TeleportService")
 local CorePackages = game:GetService("CorePackages")
 local PromiseModule = require(CorePackages.Packages.Promise)
@@ -12,33 +9,33 @@ local FFlagMoveTraversalButtonToSideSheet = require(CorePackages.Workspace.Packa
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
 local GetGameNameAndDescriptionFunction = require(CorePackages.Workspace.Packages.GameDetailRodux).GetGameNameAndDescription
 local Flag = false
-local A = 0
+local v2 = 0
 local AdTeleportInfo, AdTeleportInfo2 = AdService:GetAdTeleportInfo()
 
 if AdTeleportInfo > 0 and (AdTeleportInfo2 == 0 or AdTeleportInfo2 == game.GameId) then
-	A = AdTeleportInfo
+	v2 = AdTeleportInfo
 	
 	if TeleportHistoryButtonsEngineFeature then
 		Flag = true
 	end
 end
-if TeleportHistoryButtonsEngineFeature and A == 0 then
+if TeleportHistoryButtonsEngineFeature and v2 == 0 then
 	local ThirdPartyTeleportInfo, _ = TeleportService:GetThirdPartyTeleportInfo(false)
 	
 	if ThirdPartyTeleportInfo > 0 then
-		A = ThirdPartyTeleportInfo
+		v2 = ThirdPartyTeleportInfo
 	end
 	Flag = false
 end
-local function truncateWithEllipsis(Text: string, A: number): string
-	return if A < #Text then string.sub(Text, 1, A - 3) .. "..." else Text
+local function _(Text: string, p1: number): string
+	return if p1 < #Text then string.sub(Text, 1, p1 - 3) .. "..." else Text
 end
 
 local Name = nil
 local DeferResult = PromiseModule.defer(function(Callback: () -> ())
-	-- upvalues: A (ref), GetGameNameAndDescriptionFunction (copy), v1 (copy), Name (ref), TeleportHistoryButtonsEngineFeature (copy)
-	if A > 0 then
-		GetGameNameAndDescriptionFunction(v1, A):andThen(function(Result)
+	-- upvalues: v2 (ref), GetGameNameAndDescriptionFunction (copy), v1 (copy), Name (ref), TeleportHistoryButtonsEngineFeature (copy)
+	if v2 > 0 then
+		GetGameNameAndDescriptionFunction(v1, v2):andThen(function(Result)
 			-- upvalues: Name (upval), TeleportHistoryButtonsEngineFeature (upval)
 			Name = Result.Name
 			
@@ -48,52 +45,50 @@ local DeferResult = PromiseModule.defer(function(Callback: () -> ())
 			end
 		end):await()
 		Callback()
+		
+		return
 	else
 		Callback()
 	end
 end)
-local Module = {
+local BackButtonController = {
 	getTooltipText = function()
 		-- upvalues: Name (ref), RobloxTranslatorModule (copy)
-		if Name == nil then
-			return RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnFallback")
-		else
-			return RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnTo", { placeName = Name })
-		end
+		return if Name == nil then RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnFallback") else RobloxTranslatorModule:FormatByKey("InGame.CommonUI.Label.ReturnTo", { placeName = Name })
 	end
 }
 
-function Module.getTooltipTextTimeout()
-	-- upvalues: Name (ref), PromiseModule (copy), DeferResult (copy), Module (copy)
+function BackButtonController.getTooltipTextTimeout()
+	-- upvalues: Name (ref), PromiseModule (copy), DeferResult (copy), BackButtonController (copy)
 	if Name == nil then
 		PromiseModule.any({ DeferResult, PromiseModule.delay(1) }):await()
 	end
-	return Module.getTooltipText()
+	return BackButtonController.getTooltipText()
 end
 
 if FFlagMoveTraversalButtonToSideSheet then
-	function Module.onTooltipTextReady(p1)
+	function BackButtonController.onTooltipTextReady(p1)
 		-- upvalues: DeferResult (copy)
 		DeferResult:andThen(p1)
 	end
 end
-function Module.getMenuText()
-	-- upvalues: RoactModule (copy), Module (copy), Name (ref), DeferResult (copy)
-	local Binding, Binding2 = RoactModule.createBinding(Module.getTooltipText())
+function BackButtonController.getMenuText()
+	-- upvalues: RoactModule (copy), BackButtonController (copy), Name (ref), DeferResult (copy)
+	local Binding, Binding2 = RoactModule.createBinding(BackButtonController.getTooltipText())
 	
 	if Name == nil then
 		pcall(function()
-			-- upvalues: DeferResult (upval), Binding2 (copy), Module (upval)
+			-- upvalues: DeferResult (upval), Binding2 (copy), BackButtonController (upval)
 			DeferResult:andThen(function()
-				-- upvalues: Binding2 (upval), Module (upval)
-				Binding2(Module.getTooltipText())
+				-- upvalues: Binding2 (upval), BackButtonController (upval)
+				Binding2(BackButtonController.getTooltipText())
 			end)
 		end)
 	end
 	return Binding
 end
 
-function Module.initiateBackButtonTeleport(AdTeleportMethod)
+function BackButtonController.initiateBackButtonTeleport(AdTeleportMethod)
 	-- upvalues: TeleportHistoryButtonsEngineFeature (copy), Flag (ref), AdService (copy), TeleportService (copy)
 	if TeleportHistoryButtonsEngineFeature then
 		if Flag then
@@ -105,9 +100,9 @@ function Module.initiateBackButtonTeleport(AdTeleportMethod)
 	AdService:ReturnToPublisherExperience(AdTeleportMethod)
 end
 
-function Module.hasReturnUniverse(): boolean
-	-- upvalues: A (ref)
-	return A > 0
+function BackButtonController.hasReturnUniverse(): boolean
+	-- upvalues: v2 (ref)
+	return v2 > 0
 end
 
-return Module
+return BackButtonController

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local SelectedUsersContextModule = require(Parent.SelectedUsersContext)
 local ReactModule = require(Parent1.React)
@@ -16,20 +13,20 @@ return function(p1)
 	})
 	local UseResult = ReactModule.useCallback(function(List)
 		-- upvalues: UseUserProfilesFetchResult (copy), UserProfilesModule (upval), p1 (copy)
-		local T = {}
+		local t = {}
 		local CombinedNameFromId = ""
 		
-		for _, Value in pairs(List) do
+		for _, value in pairs(List) do
 			if UseUserProfilesFetchResult.data then
-				CombinedNameFromId = UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, Value)
+				CombinedNameFromId = UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, value)
 			end
-			T[Value] = {
+			t[value] = {
 				displayName = CombinedNameFromId,
-				layoutOrder = #T + 1,
+				layoutOrder = #t + 1,
 				unremovable = p1.preselectedUsersUnremovable
 			}
 		end
-		return T
+		return t
 	end, nil)
 	local UseRefResult = ReactModule.useRef(if p1.preselectedUsers then #p1.preselectedUsers else 0)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(if p1.preselectedUsers then UseResult(p1.preselectedUsers) else {})

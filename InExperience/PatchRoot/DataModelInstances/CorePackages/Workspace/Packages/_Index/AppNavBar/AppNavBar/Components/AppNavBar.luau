@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local CryoModule = require(Parent1.Cryo)
@@ -31,20 +28,20 @@ local FFlagEnableNavRailTooltipAndTruncation = require(Parent1.SharedFlags).FFla
 local AppNavBarGateFooterVisibleOnPlacement = game:DefineFastFlag("AppNavBarGateFooterVisibleOnPlacement", false)
 local AppNavBarFooterVisibleWithoutScrollAway = game:DefineFastFlag("AppNavBarFooterVisibleWithoutScrollAway", false)
 
-local function addItems(p1, p2, p3, p4)
+local function _(p1, p2, p3, p4)
 	-- upvalues: CryoModule (copy)
 	return CryoModule.List.join(p1, p3, p2), p4 + #p1
 end
 
-local Config = {
+local config = {
 	selectedIndex = 1,
 	isVisible = true,
 	clipsDescendants = true
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), FFlagEnableNavRailTooltipAndTruncation (copy), UseTokensFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), RoactServiceTagsModule (copy), ReactModule (copy), StudioCTAIconModule (copy), WebViewRedesignEnabledEngineFeature (copy), ConstantsModule (copy), AppNavItemModule (copy), FFlagShrinkAppNavBar (copy), PopoverSide (copy), PopoverAlign (copy), GetScrollAwayEnabledModule (copy), AppNavBarFooterVisibleWithoutScrollAway (copy), VisibilityControlModule (copy), AppNavBarGateFooterVisibleOnPlacement (copy), PlacementModule (copy), AppNavTelemetryModule (copy), NavigationBar (copy), NavigationBarAlignment (copy), NavigationRailV2 (copy), NavigationRailAlignment (copy), FFlagAddGamepadBumperNavigation (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), FFlagEnableNavRailTooltipAndTruncation (copy), UseTokensFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), RoactServiceTagsModule (copy), ReactModule (copy), StudioCTAIconModule (copy), WebViewRedesignEnabledEngineFeature (copy), ConstantsModule (copy), AppNavItemModule (copy), FFlagShrinkAppNavBar (copy), PopoverSide (copy), PopoverAlign (copy), GetScrollAwayEnabledModule (copy), AppNavBarFooterVisibleWithoutScrollAway (copy), VisibilityControlModule (copy), AppNavBarGateFooterVisibleOnPlacement (copy), PlacementModule (copy), AppNavTelemetryModule (copy), NavigationBar (copy), NavigationBarAlignment (copy), NavigationRailV2 (copy), NavigationRailAlignment (copy), FFlagAddGamepadBumperNavigation (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = if FFlagEnableNavRailTooltipAndTruncation then UseTokensFunction() else nil
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.getShowStudioCTA()
@@ -69,22 +66,21 @@ return ReactModule.memo(function(p1)
 		UseRoactServiceResult1,
 		JoinResult.buildCreatorWebNavUrl
 	})
-	local MenuItems = {}
 	local List = {}
+	local List1 = {}
 	
 	if JoinResult.menuItem ~= nil then
-		table.insert(MenuItems, JoinResult.menuItem)
+		table.insert(List, JoinResult.menuItem)
 	end
 	if UseAppPolicyResult then
-		table.insert(List, {
+		table.insert(List1, {
 			isSecondary = true,
 			renderIcon = UseResult,
 			onActivated = UseResult1
 		})
 	end
-	local SelectedIndex = JoinResult.selectedIndex
-	local JoinResult1 = CryoModule.List.join(MenuItems, JoinResult.items, List)
-	local NewSelectedIndex = SelectedIndex + #MenuItems
+	local JoinResult1 = CryoModule.List.join(List, JoinResult.items, List1)
+	local NewSelectedIndex = JoinResult.selectedIndex + #List
 	local Element = nil
 	local UseResult2 = ReactModule.useCallback(function(Item, IsChecked)
 		-- upvalues: ReactModule (upval), AppNavItemModule (upval), FFlagShrinkAppNavBar (upval), JoinResult (copy), FFlagEnableNavRailTooltipAndTruncation (upval)

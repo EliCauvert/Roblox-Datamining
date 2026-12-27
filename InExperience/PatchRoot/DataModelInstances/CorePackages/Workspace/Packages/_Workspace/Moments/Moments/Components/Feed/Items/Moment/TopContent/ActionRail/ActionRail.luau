@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
 local SignalsReactModule = require(Parent.SignalsReact)
 local BuilderIconsModule = require(Parent.BuilderIcons)
-local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapabilities
 local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
 local UseSignalStateFunction = SignalsReactModule.useSignalState
@@ -86,17 +82,17 @@ return ReactModule.memo(function(Frame)
 		UseSignalStateResult4,
 		MomentsPreferencesStoreModule.toggleFeedGlobalMute
 	})
-	local T = {}
+	local t = {}
 	
 	if UseSignalStateResult1 and not UseSignalStateResult3 and not IsAd then
-		T.React = ReactModule.createElement(ReactionButtonModule, {
+		t.React = ReactModule.createElement(ReactionButtonModule, {
 			animationRatio = AnimationRatio,
 			isDisabled = UseSignalStateResult2_1,
 			LayoutOrder = NextOrder()
 		})
 	end
 	if FFlagMomentsComments and NoComments then
-		T.Comment = ReactModule.createElement(RailItemModule, {
+		t.Comment = ReactModule.createElement(RailItemModule, {
 			testId = "moments-comment-button",
 			LayoutOrder = NextOrder(),
 			slot = SpeechBubbleAlignLeft,
@@ -113,7 +109,7 @@ return ReactModule.memo(function(Frame)
 		})
 	end
 	if not UseSignalStateResult3 then
-		T.Share = ReactModule.createElement(RailItemModule, {
+		t.Share = ReactModule.createElement(RailItemModule, {
 			LayoutOrder = NextOrder(),
 			slot = ArrowThickToRight,
 			count = if UseSignalStateResult then UseSignalBindingResult else nil,
@@ -121,7 +117,7 @@ return ReactModule.memo(function(Frame)
 			isDisabled = UseSignalStateResult2_1_1,
 			onActivated = UseShareMomentModuleResult.onShareActivated
 		})
-		T.Music = ReactModule.createElement(require(script.Parent.MusicButton), {
+		t.Music = ReactModule.createElement(require(script.Parent.MusicButton), {
 			LayoutOrder = NextOrder(),
 			moment = Frame.moment,
 			animationRatio = AnimationRatio,
@@ -129,7 +125,7 @@ return ReactModule.memo(function(Frame)
 		})
 	end
 	if Frame.moment ~= nil then
-		T.ContextualMenu = ReactModule.createElement(ContextualMenuModule, {
+		t.ContextualMenu = ReactModule.createElement(ContextualMenuModule, {
 			isFeedMuteEnabled = NoFeedMuteVariantModule,
 			isFeedMuteButtonAnalyticsEnabled = FeedMuteButtonAnalyticsEnabled,
 			isDisabled = UseSignalStateResult2,
@@ -141,11 +137,11 @@ return ReactModule.memo(function(Frame)
 		})
 	end
 	if FeedMuteVariantModule == "UnderMore" then
-		T.ContextualMenu = ReactModule.createElement(View, {
+		t.ContextualMenu = ReactModule.createElement(View, {
 			tag = "col align-x-center gap-xsmall auto-xy",
 			LayoutOrder = NextOrder()
 		}, {
-			ContextualMenu = T.ContextualMenu,
+			ContextualMenu = t.ContextualMenu,
 			FeedMuteToggle = ReactModule.createElement(FeedMuteToggleContainerModule, { placement = "UnderMore", LayoutOrder = NextOrder() })
 		})
 	end
@@ -153,5 +149,5 @@ return ReactModule.memo(function(Frame)
 		LayoutOrder = Frame.LayoutOrder,
 		tag = if FFlagMomentsActionRailNarrowWidthModule then if FFlagMomentsActionRailSpacingModule then "col align-x-center gap-large size-1000-0 auto-y" else "col align-x-center size-1000-0 auto-y" elseif FFlagMomentsActionRailSpacingModule then "col align-x-center gap-large size-1200-0 auto-y" else "col size-1200-0 auto-y",
 		testId = if FFlagMomentsActionRailSpacingModule or FFlagMomentsActionRailNarrowWidthModule then "moments-action-rail" else nil
-	}, T)
+	}, t)
 end)

@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
-local InputUiModule = require(Parent.InputUi)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
@@ -17,7 +13,7 @@ local UseProfileScrollContextModule = require(ProfilePlatform.Contexts.ProfileSc
 local UseProfileCardWidthModule = require(ProfilePlatform.Hooks.useProfileCardWidth)
 local UseProfileCardWidthFunction = require(Parent.ProfilePlatformCommon).Hooks.useProfileCardWidth
 local GetPeekViewOpenHeightByProfileTypeModule = require(ProfilePlatform.Utils.getPeekViewOpenHeightByProfileType)
-local GetSafeAreaSizeFunction = InputUiModule.getSafeAreaSize
+local GetSafeAreaSizeFunction = require(Parent.InputUi).getSafeAreaSize
 local UseProfilePeekViewHeightModule = require(ProfilePlatform.Hooks.useProfilePeekViewHeight)
 local UseShouldShowContextualInformationModule = require(ProfilePlatform.Hooks.useShouldShowContextualInformation)
 local ConstantsModule = require(ProfilePlatform.Common.Constants)
@@ -40,10 +36,10 @@ local GetResult = require(Parent.DataHydration).Presence.PresenceStore.get()
 local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
 local SplitPaneModule = if FFlagEnableSplitPane then require(Parent.SplitPane) else nil
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local Flags = { skipFetch = true }
+local config = { skipFetch = true }
 
 return function(_)
-	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileScrollContextModule (copy), UseScreenSizeFunction (copy), UseTopBarHeightFunction (copy), ReactModule (copy), UseSelectorFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagEnableSplitPane (copy), SplitPaneModule (copy), UseSignalStateFunction (copy), ProfilePlatformPageModule (copy), ProfileTopBarModule (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), Flags (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseShouldShowContextualInformationModule (copy), UseProfilePeekViewHeightModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), ProfileFullViewModule (copy), ProfileModalViewModule (copy), ProfilePeekViewModule (copy), FFlagProfileInspectAvatarSlideIn (copy), FFlagProfileInspectAvatarShopChip (copy), FFlagProfilePlatformSeededPymk (copy), IsPeekViewStateFullyOpenModule (copy)
+	-- upvalues: UseProfileWrapperContextModule (copy), UseProfileScrollContextModule (copy), UseScreenSizeFunction (copy), UseTopBarHeightFunction (copy), ReactModule (copy), UseSelectorFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagEnableSplitPane (copy), SplitPaneModule (copy), UseSignalStateFunction (copy), ProfilePlatformPageModule (copy), ProfileTopBarModule (copy), GetSafeAreaSizeFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), UseEffectOnMountFunction (copy), GetResult (copy), UseGetPresenceByUserIdFunction (copy), config (copy), ConvertPresenceEnumModule (copy), PresenceModule (copy), UseShouldShowContextualInformationModule (copy), UseProfilePeekViewHeightModule (copy), GetPeekViewOpenHeightByProfileTypeModule (copy), ProfileFullViewModule (copy), ProfileModalViewModule (copy), ProfilePeekViewModule (copy), FFlagProfileInspectAvatarSlideIn (copy), FFlagProfileInspectAvatarShopChip (copy), FFlagProfilePlatformSeededPymk (copy), IsPeekViewStateFullyOpenModule (copy)
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local UseProfileScrollContextModuleResult = UseProfileScrollContextModule()
 	local ProfileType = UseProfileWrapperContextModuleResult.profileType
@@ -94,49 +90,43 @@ return function(_)
 			-- upvalues: GetResult (upval), ProfileId (copy)
 			GetResult.RefreshPresenceByUserId((tostring(ProfileId)))
 		end)
-		local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, Flags)
+		local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(ProfileId, config)
 		v1 = UseProfilePeekViewHeightModule(UseProfileCardWidthResult, (UseShouldShowContextualInformationModule((ConvertPresenceEnumModule(UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.userPresenceType or PresenceModule.Enums.PresenceType.Offline, UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.universeId ~= "" and tonumber(UseGetPresenceByUserIdResult.universeId) or nil)))))
 	end
 	local PeekViewOpenHeightByProfileTypeModule = if FFlagProfilePlatformNewProfileHeader and ProfileType == EnumsModule.ProfileTypes.User then v1 else GetPeekViewOpenHeightByProfileTypeModule(ProfileType)
 	local _UDim: UDim = if PeekViewOpenHeightByProfileTypeModule > SafeAreaSize.Y.Offset - UseTopBarHeightResult then UDim.new(1, 0) else UDim.new(0, PeekViewOpenHeightByProfileTypeModule)
 	
-	if UseProfileFormFactorModuleResult.isFullView then
-		return ReactModule.createElement(ProfileFullViewModule, { renderContent = UseResult2, navigateBack = UseResult })
-	elseif IsFormFactorMatch then
-		return ReactModule.createElement(ProfileModalViewModule, {
-			renderContent = UseResult2,
-			renderTopBar = UseResult3,
-			topBarHeight = UseTopBarHeightResult,
-			viewWidth = UseProfileCardWidthResult,
-			fillPane = HasProfileSplitPaneEligibility,
-			navigateBack = UseResult
-		})
-	else
-		return ReactModule.createElement(ProfilePeekViewModule, {
-			bottomDockedContainerHeight = 0,
-			briefViewContentHeight = _UDim,
-			contentSlot = UseResult2(),
-			fullViewContentHeight = UDim.new(1, 0),
-			mountAsFullView = MountAsFullView,
-			onClosed = UseResult1,
-			onViewStateChanged = if FFlagProfileInspectAvatarSlideIn or FFlagProfileInspectAvatarShopChip or FFlagProfilePlatformSeededPymk then function(p1)
-				-- upvalues: FFlagProfileInspectAvatarSlideIn (upval), FFlagProfileInspectAvatarShopChip (upval), UseProfileScrollContextModuleResult (copy), IsPeekViewStateFullyOpenModule (upval), FFlagProfilePlatformSeededPymk (upval)
-				if FFlagProfileInspectAvatarSlideIn or FFlagProfileInspectAvatarShopChip then
-					UseProfileScrollContextModuleResult.setIsPeekViewFullyOpen(IsPeekViewStateFullyOpenModule(p1))
-				end
-				if FFlagProfilePlatformSeededPymk and UseProfileScrollContextModuleResult.setPeekViewState then
-					UseProfileScrollContextModuleResult.setPeekViewState(p1)
-				end
-			end else nil,
-			peekViewState = if FFlagProfilePlatformSeededPymk then UseProfileScrollContextModuleResult.peekViewState else nil,
-			topBarHeight = UseTopBarHeightResult,
-			topBarSlot = UseResult3(),
-			viewWidth = UDim.new(0, SafeAreaSize.X.Offset),
-			transitionPercentCallback = function(p1)
-				-- upvalues: UseProfileScrollContextModuleResult (copy)
-				UseProfileScrollContextModuleResult.setPeekViewOpenPercent(p1)
-			end,
-			profileType = if FFlagProfilePlatformNewProfileHeader then ProfileType else nil
-		})
-	end
+	return if UseProfileFormFactorModuleResult.isFullView then ReactModule.createElement(ProfileFullViewModule, { renderContent = UseResult2, navigateBack = UseResult }) elseif IsFormFactorMatch then ReactModule.createElement(ProfileModalViewModule, {
+		renderContent = UseResult2,
+		renderTopBar = UseResult3,
+		topBarHeight = UseTopBarHeightResult,
+		viewWidth = UseProfileCardWidthResult,
+		fillPane = HasProfileSplitPaneEligibility,
+		navigateBack = UseResult
+	}) else ReactModule.createElement(ProfilePeekViewModule, {
+		bottomDockedContainerHeight = 0,
+		briefViewContentHeight = _UDim,
+		contentSlot = UseResult2(),
+		fullViewContentHeight = UDim.new(1, 0),
+		mountAsFullView = MountAsFullView,
+		onClosed = UseResult1,
+		onViewStateChanged = if FFlagProfileInspectAvatarSlideIn or FFlagProfileInspectAvatarShopChip or FFlagProfilePlatformSeededPymk then function(p1)
+			-- upvalues: FFlagProfileInspectAvatarSlideIn (upval), FFlagProfileInspectAvatarShopChip (upval), UseProfileScrollContextModuleResult (copy), IsPeekViewStateFullyOpenModule (upval), FFlagProfilePlatformSeededPymk (upval)
+			if FFlagProfileInspectAvatarSlideIn or FFlagProfileInspectAvatarShopChip then
+				UseProfileScrollContextModuleResult.setIsPeekViewFullyOpen(IsPeekViewStateFullyOpenModule(p1))
+			end
+			if FFlagProfilePlatformSeededPymk and UseProfileScrollContextModuleResult.setPeekViewState then
+				UseProfileScrollContextModuleResult.setPeekViewState(p1)
+			end
+		end else nil,
+		peekViewState = if FFlagProfilePlatformSeededPymk then UseProfileScrollContextModuleResult.peekViewState else nil,
+		topBarHeight = UseTopBarHeightResult,
+		topBarSlot = UseResult3(),
+		viewWidth = UDim.new(0, SafeAreaSize.X.Offset),
+		transitionPercentCallback = function(p1)
+			-- upvalues: UseProfileScrollContextModuleResult (copy)
+			UseProfileScrollContextModuleResult.setPeekViewOpenPercent(p1)
+		end,
+		profileType = if FFlagProfilePlatformNewProfileHeader then ProfileType else nil
+	})
 end

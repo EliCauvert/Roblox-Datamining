@@ -1,24 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local SocialExperienceJoin = script:FindFirstAncestor("SocialExperienceJoin")
+﻿local SocialExperienceJoin = script:FindFirstAncestor("SocialExperienceJoin")
 local Parent = SocialExperienceJoin.Parent
 local GameDetailRoduxModule = require(Parent.GameDetailRodux)
 local ReactModule = require(Parent.React)
-local RoactServiceTagsModule = require(Parent.RoactServiceTags)
 local RoactUtilsModule = require(Parent.RoactUtils)
-local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
-local SignalsReactModule = require(Parent.SignalsReact)
 local NetworkingGamesModule = require(SocialExperienceJoin.Networking.NetworkingGames)
 local JoinCardCacheStoreModule = require(SocialExperienceJoin.Stores.JoinCardCacheStore)
 local PlayabilityStatusEnum = require(Parent.DiscoveryTypes).PlayabilityStatusEnum
 local FetchUserSettingsAndOptionsFunction = GameDetailRoduxModule.FetchUserSettingsAndOptions
 local ApiFetchAgeRecommendations = GameDetailRoduxModule.AgeRecommendations.ApiFetchAgeRecommendations
-local RoactNetworking = RoactServiceTagsModule.RoactNetworking
+local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
-local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local FFlagLuaAppPlayButtonAmpAgeCheckFlow = require(Parent.SharedFlags).FFlagLuaAppPlayButtonAmpAgeCheckFlow
 local FFlagLuaAppPlayButtonWizardCloseDelay = require(Parent.SharedFlags).FFlagLuaAppPlayButtonWizardCloseDelay
 local FIntLuaAppPlayButtonWizardCloseDelayMs = require(Parent.SharedFlags).FIntLuaAppPlayButtonWizardCloseDelayMs
@@ -28,24 +22,22 @@ local AmpUpsellModule = require(Parent.AmpUpsell)
 local OpenAmpWizardContainerFunction = AmpUpsellModule.OpenAmpWizardContainer
 local AccessResponseEnum = AmpUpsellModule.AmpEnums.AccessResponseEnum
 local DelayedAmpWizardCompletionCallbackOverrideFunction = require(Parent.GamePlayButton).delayedAmpWizardCompletionCallbackOverride
-local T = {}
-local function parseContentMaturityMapping(Text: string)
-	local T = {}
+local t = {}
+local v1 = (function(Text: string)
+	local t = {}
 	
 	if Text == "" then
-		return T
+		return t
 	end
-	for _, Value in string.split(Text, ",") do
-		local Parts = string.split(Value, "=")
+	for _, value in string.split(Text, ",") do
+		local Parts = string.split(value, "=")
 		
 		if #Parts == 2 and Parts[1] ~= "" and Parts[2] ~= "" then
-			T[Parts[1]] = Parts[2]
+			t[Parts[1]] = Parts[2]
 		end
 	end
-	return T
-end
-
-local v1 = parseContentMaturityMapping((game:DefineFastString("LuaAppUpsellMaturityRatingToSettingMapping", "mild=NinePlus,moderate=ThirteenPlus,restricted=SeventeenPlus,unrated=ThirteenPlus")))
+	return t
+end)((game:DefineFastString("LuaAppUpsellMaturityRatingToSettingMapping", "mild=NinePlus,moderate=ThirteenPlus,restricted=SeventeenPlus,unrated=ThirteenPlus")))
 
 local function parentalControlsRequiresAgeCheck(p1, p2): boolean
 	-- upvalues: v1 (copy)
@@ -62,16 +54,16 @@ local function parentalControlsRequiresAgeCheck(p1, p2): boolean
 	if not OptionValue then
 		return false
 	end
-	for _, Option in ContentAgeRestriction.options do
-		if Option and Option.option and Option.option.optionValue == OptionValue then
-			return Option.requirement == "ContentAgeRestrictionVerification"
+	for _, option in ContentAgeRestriction.options do
+		if option and option.option and option.option.optionValue == OptionValue then
+			return option.requirement == "ContentAgeRestrictionVerification"
 		end
 	end
 	return false
 end
 
 return function(p3, Callback)
-	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), JoinCardCacheStoreModule (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), NetworkingGamesModule (copy), PlayabilityStatusEnum (copy), ApiFetchAgeRecommendations (copy), FetchUserSettingsAndOptionsFunction (copy), T (copy), parentalControlsRequiresAgeCheck (copy), FFlagLuaAppPlayButtonAmpAgeCheckFlow (copy), AccessResponseEnum (copy), OpenAmpWizardContainerFunction (copy), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (copy), FFlagLuaAppPlayButtonWizardCloseDelay (copy), DelayedAmpWizardCompletionCallbackOverrideFunction (copy), FIntLuaAppPlayButtonWizardCloseDelayMs (copy)
+	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), JoinCardCacheStoreModule (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), NetworkingGamesModule (copy), PlayabilityStatusEnum (copy), ApiFetchAgeRecommendations (copy), FetchUserSettingsAndOptionsFunction (copy), t (copy), parentalControlsRequiresAgeCheck (copy), FFlagLuaAppPlayButtonAmpAgeCheckFlow (copy), AccessResponseEnum (copy), OpenAmpWizardContainerFunction (copy), FStringLuaAppPlayButtonAgeCheckAmpFeatureName (copy), FStringLuaAppPlayButtonAgeCheckAmpNameSpace (copy), FFlagLuaAppPlayButtonWizardCloseDelay (copy), DelayedAmpWizardCompletionCallbackOverrideFunction (copy), FIntLuaAppPlayButtonWizardCloseDelayMs (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -109,6 +101,8 @@ return function(p3, Callback)
 				-- upvalues: UseStateResult2 (upval)
 				UseStateResult2(true)
 			end)
+			
+			return
 		else
 			UseStateResult2(true)
 			UseStateResult2_1(GetResult.getUserSettings(false) ~= nil)
@@ -122,6 +116,8 @@ return function(p3, Callback)
 				-- upvalues: UseStateResult2_1 (upval)
 				UseStateResult2_1(true)
 			end)
+			
+			return
 		end
 	end, {
 		UseDispatchResult,
@@ -130,7 +126,7 @@ return function(p3, Callback)
 		UseSignalStateResultEntry
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: p3 (copy), UseSignalStateResultEntry (copy), PlayabilityStatusEnum (upval), GetResult (copy), FetchUserSettingsAndOptionsFunction (upval), UseRoactServiceResult (copy), T (upval)
+		-- upvalues: p3 (copy), UseSignalStateResultEntry (copy), PlayabilityStatusEnum (upval), GetResult (copy), FetchUserSettingsAndOptionsFunction (upval), UseRoactServiceResult (copy), t (upval)
 		if p3 == "" then return end
 		if (UseSignalStateResultEntry and UseSignalStateResultEntry.playabilityStatus) ~= PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls then return end
 		if GetResult.getUserSettings(false) == nil then
@@ -138,9 +134,11 @@ return function(p3, Callback)
 				-- upvalues: GetResult (upval)
 				GetResult.setUserSettings(Result)
 			end):catch(function()
-				-- upvalues: GetResult (upval), T (upval)
-				GetResult.setUserSettings(T)
+				-- upvalues: GetResult (upval), t (upval)
+				GetResult.setUserSettings(t)
 			end)
+			
+			return
 		end
 	end, {
 		UseRoactServiceResult,
@@ -151,7 +149,7 @@ return function(p3, Callback)
 	local ParentalControlsRequiresAgeCheckResult = UseSignalStateResultEntry ~= nil and (UseSignalStateResultEntry.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls and parentalControlsRequiresAgeCheck(UseSignalStateResult1, UseSelectorResult))
 	local IsPlayabilityStatusMatch = UseSignalStateResultEntry ~= nil and (UseSignalStateResultEntry.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityUnverifiedSeventeenPlusUser or (FFlagLuaAppPlayButtonAmpAgeCheckFlow and UseSignalStateResultEntry.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeCheckRequired or ParentalControlsRequiresAgeCheckResult))
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p3 (copy), UseDispatchResult (copy), NetworkingGamesModule (upval), GetResult (copy), FetchUserSettingsAndOptionsFunction (upval), UseRoactServiceResult (copy), T (upval)
+		-- upvalues: p3 (copy), UseDispatchResult (copy), NetworkingGamesModule (upval), GetResult (copy), FetchUserSettingsAndOptionsFunction (upval), UseRoactServiceResult (copy), t (upval)
 		if p3 ~= "" then
 			UseDispatchResult(NetworkingGamesModule.GetExperiencesPlayabilityStatus.API({ p3 })):andThen(function(Result)
 				-- upvalues: GetResult (upval), p3 (upval)
@@ -168,9 +166,11 @@ return function(p3, Callback)
 				-- upvalues: GetResult (upval)
 				GetResult.setUserSettings(Result)
 			end):catch(function()
-				-- upvalues: GetResult (upval), T (upval)
-				GetResult.setUserSettings(T)
+				-- upvalues: GetResult (upval), t (upval)
+				GetResult.setUserSettings(t)
 			end)
+			
+			return
 		end
 	end, { UseDispatchResult, UseRoactServiceResult, p3, GetResult })
 	local UseResult1 = ReactModule.useCallback(function()

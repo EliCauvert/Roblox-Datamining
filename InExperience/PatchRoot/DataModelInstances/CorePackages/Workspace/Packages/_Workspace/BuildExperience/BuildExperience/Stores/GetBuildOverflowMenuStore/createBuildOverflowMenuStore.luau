@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -21,35 +18,32 @@ local FFlagBuildExperienceAnalytics = require(Parent.SharedFlags).FFlagBuildExpe
 local FFlagBuildExperienceDisableNonPublicStatsModule = require(BuildExperience.Flags.FFlagBuildExperienceDisableNonPublicStats)
 local PrivacyType = UniverseConfigurationModule.PrivacyType
 
-local function isInApp(): boolean --[[ Line: 98 | Recovered 5 calls inlined by the compiler ]]
+local function _(): boolean
 	return game.GameId == 0
 end
 
-local function isInGame(): boolean
-	-- upvalues: isInApp (copy)
-	return not isInApp()
+local _ = function(): boolean
+	return not (game.GameId == 0)
 end
 
 local function isAssistantDisabled(_): boolean
-	-- upvalues: isInApp (copy)
-	return not not isInApp()
+	return not not (game.GameId == 0)
 end
 
-local function isPlaytestDisabled(p1): boolean --[[ Line: 110 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: isInApp (copy)
-	return not isInApp() or (p1.placeId == nil or p1.isNewGameTarget and not p1.hasPublishedTurn)
+local function isPlaytestDisabled(p1): boolean
+	return not (game.GameId == 0) or (p1.placeId == nil or p1.isNewGameTarget and not p1.hasPublishedTurn)
 end
 
-local function isStatsDisabled(p1): boolean --[[ Line: 114 | Recovered 1 call inlined by the compiler ]]
+local function isStatsDisabled(p1): boolean
 	-- upvalues: PrivacyType (copy)
 	return p1.shareAudience ~= PrivacyType.Public
 end
 
-local function isVersionHistoryDisabled(p1): boolean --[[ Line: 118 | Recovered 1 call inlined by the compiler ]]
+local function isVersionHistoryDisabled(p1): boolean
 	return p1.placeId == nil
 end
 
-local function hasExistingRoster(p1): boolean --[[ Line: 123 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1): boolean
 	-- upvalues: GetPrivatePlaytestersStoreFunction (copy)
 	local AndFetchInvitedPlayers = GetPrivatePlaytestersStoreFunction(false).getAndFetchInvitedPlayers(p1.universeId)
 	
@@ -57,29 +51,30 @@ local function hasExistingRoster(p1): boolean --[[ Line: 123 | Recovered 2 calls
 end
 
 local function isInviteToPlaytestDisabled(p1): boolean
-	-- upvalues: GetPrivatePlaytestersStoreFunction (copy), hasExistingRoster (copy)
-	if hasExistingRoster(p1) then
+	-- upvalues: GetPrivatePlaytestersStoreFunction (copy)
+	local AndFetchInvitedPlayers = GetPrivatePlaytestersStoreFunction(false).getAndFetchInvitedPlayers(p1.universeId)
+	
+	if AndFetchInvitedPlayers.status(false) == "Ready" and #AndFetchInvitedPlayers.players(false) > 0 then
 		return false
 	else
 		local PrivatePlaytestersStore = GetPrivatePlaytestersStoreFunction(false)
-		local Count = #PrivatePlaytestersStore.getAndFetchInvitedPlayers(p1.universeId).players(false)
 		
-		return PrivatePlaytestersStore.MAX_INVITES <= Count
+		return PrivatePlaytestersStore.MAX_INVITES <= #PrivatePlaytestersStore.getAndFetchInvitedPlayers(p1.universeId).players(false)
 	end
 end
 
 local function omitInviteToPlaytest(Tbl)
 	local Copy = table.clone(Tbl)
 	
-	for i, Value in Copy do
+	for i, value in Copy do
 		local Items = {}
 		local Flag = false
 		
-		for _, Item in Value.items do
-			if Item.id == "invite-to-playtest" then
+		for _, item in value.items do
+			if item.id == "invite-to-playtest" then
 				Flag = true
 			else
-				table.insert(Items, Item)
+				table.insert(Items, item)
 			end
 		end
 		if Flag then
@@ -94,21 +89,21 @@ local function getPublishText(p1)
 	return if PublishStatusModule.isPublishLatest(p1.hasPublishedVersion, p1.hasPublishedTurn) then LocalizationStringsModule.BUILD_MENU_PUBLISH_LATEST else LocalizationStringsModule.BUILD_MENU_PUBLISH
 end
 
-local function getShareAudience(p1)
+local _ = function(p1)
 	-- upvalues: UniverseConfigurationModule (copy), GameConfigurationLabelsModule (copy)
 	return GameConfigurationLabelsModule.getAudience((UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(p1.universeId).data()))
 end
 
-local function isShareUnavailable(p1): boolean --[[ Line: 172 | Recovered 1 call inlined by the compiler ]]
+local function isShareUnavailable(p1): boolean
 	-- upvalues: PrivacyType (copy)
 	return p1.shareAudience == nil or p1.shareAudience == PrivacyType.Private
 end
 
 local function onShareActivated(p1)
-	-- upvalues: PrivacyType (copy), UniverseConfigurationModule (copy), GameConfigurationLabelsModule (copy), isShareUnavailable (copy)
+	-- upvalues: PrivacyType (copy), UniverseConfigurationModule (copy), GameConfigurationLabelsModule (copy)
 	if p1.placeId == nil then
 		return nil
-	elseif isShareUnavailable(p1) then
+	elseif p1.shareAudience == nil or p1.shareAudience == PrivacyType.Private then
 		return nil
 	else
 		local Audience = GameConfigurationLabelsModule.getAudience((UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(p1.universeId).data()))
@@ -118,13 +113,12 @@ local function onShareActivated(p1)
 end
 
 local function onAssistantActivated(_)
-	-- upvalues: isInApp (copy)
-	return if not not isInApp() then nil else { type = "leaveExperience" }
+	return if not not (game.GameId == 0) then nil else { type = "leaveExperience" }
 end
 
 local function onPlaytestActivated(p1)
-	-- upvalues: SendBuildExperienceEventModule (copy), LaunchPlaytestWithLoadingStateModule (copy), isInApp (copy), isPlaytestDisabled (copy)
-	if isPlaytestDisabled(p1) or p1.placeId == nil then
+	-- upvalues: SendBuildExperienceEventModule (copy), LaunchPlaytestWithLoadingStateModule (copy)
+	if not (game.GameId == 0) or (p1.placeId == nil or p1.isNewGameTarget and not p1.hasPublishedTurn) or p1.placeId == nil then
 		return nil
 	else
 		SendBuildExperienceEventModule("PLAYTEST_CLICK", {
@@ -139,11 +133,10 @@ local function onPlaytestActivated(p1)
 end
 
 local function onVersionHistoryActivated(p1)
-	-- upvalues: isVersionHistoryDisabled (copy)
-	return if isVersionHistoryDisabled(p1) then nil else { type = "openVersionHistory" }
+	return if p1.placeId == nil then nil else { type = "openVersionHistory" }
 end
 
-local Data = {
+local config = {
 	id = "get-users",
 	requiredPermission = "canAdvertise",
 	text = LocalizationStringsModule.BUILD_MENU_GET_USERS,
@@ -160,8 +153,8 @@ local Data = {
 }
 
 return function()
-	-- upvalues: LocalizationStringsModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), isShareUnavailable (copy), onShareActivated (copy), isVersionHistoryDisabled (copy), onVersionHistoryActivated (copy), isInviteToPlaytestDisabled (copy), SendBuildExperienceEventModule (copy), GetPrivatePlaytestersStoreFunction (copy), FFlagBuildExperienceDisableNonPublicStatsModule (copy), isStatsDisabled (copy), PrivacyType (copy), FFlagBuildExperienceMenuImprovementsModule (copy), isAssistantDisabled (copy), onAssistantActivated (copy), isPlaytestDisabled (copy), onPlaytestActivated (copy), getPublishText (copy), FFlagBuildExperienceAnalytics (copy), FFlagBuildExperienceManageDevProductModule (copy), SignalsModule (copy), ReactModule (copy), UniverseConfigurationModule (copy), SignalsReactModule (copy), GameConfigurationLabelsModule (copy), FFlagEnableBuildAdPromotionModule (copy), Data (copy), omitInviteToPlaytest (copy), hasExistingRoster (copy)
-	local Data1 = {
+	-- upvalues: LocalizationStringsModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), isShareUnavailable (copy), onShareActivated (copy), isVersionHistoryDisabled (copy), onVersionHistoryActivated (copy), isInviteToPlaytestDisabled (copy), SendBuildExperienceEventModule (copy), GetPrivatePlaytestersStoreFunction (copy), FFlagBuildExperienceDisableNonPublicStatsModule (copy), isStatsDisabled (copy), PrivacyType (copy), FFlagBuildExperienceMenuImprovementsModule (copy), isAssistantDisabled (copy), onAssistantActivated (copy), isPlaytestDisabled (copy), onPlaytestActivated (copy), getPublishText (copy), FFlagBuildExperienceAnalytics (copy), FFlagBuildExperienceManageDevProductModule (copy), SignalsModule (copy), ReactModule (copy), UniverseConfigurationModule (copy), SignalsReactModule (copy), GameConfigurationLabelsModule (copy), FFlagEnableBuildAdPromotionModule (copy), config (copy), omitInviteToPlaytest (copy)
+	local config1 = {
 		id = "settings",
 		requiredPermission = "canEdit",
 		text = LocalizationStringsModule.BUILD_MENU_SETTINGS,
@@ -169,7 +162,7 @@ return function()
 			return { type = "openPage", page = "settings" }
 		end
 	}
-	local Data2 = {
+	local config2 = {
 		id = "share",
 		text = LocalizationStringsModule.BUILD_MENU_SHARE,
 		isDisabled = if FFlagBuildExperiencePrivateInvitesModule then nil else isShareUnavailable,
@@ -178,41 +171,46 @@ return function()
 			return if FFlagBuildExperiencePrivateInvitesModule then { type = "share" } else onShareActivated(p1)
 		end
 	}
-	local Data3 = {
+	local config3 = {
 		id = "version-history",
 		requiredPermission = "canEdit",
 		text = LocalizationStringsModule.BUILD_MENU_VERSIONS,
 		isDisabled = isVersionHistoryDisabled,
 		onActivated = onVersionHistoryActivated
 	}
-	local Data4 = {
+	local config4 = {
 		id = "invite-to-playtest",
 		requiredPermission = "canEdit",
 		text = LocalizationStringsModule.BUILD_MENU_INVITE_TO_PLAYTEST,
 		isDisabled = isInviteToPlaytestDisabled,
 		onActivated = function(p1)
-			-- upvalues: SendBuildExperienceEventModule (upval), GetPrivatePlaytestersStoreFunction (upval), hasExistingRoster (upval)
+			-- upvalues: SendBuildExperienceEventModule (upval), GetPrivatePlaytestersStoreFunction (upval)
 			SendBuildExperienceEventModule("ADD_TO_PLAYTEST_CLICK", {
 				universeId = p1.universeId,
 				placeId = p1.placeId,
 				conversationId = p1.sessionId
 			}, { source = "overflow_menu" })
-			local HasExistingRoster: boolean = hasExistingRoster(p1)
+			local AndFetchInvitedPlayers = GetPrivatePlaytestersStoreFunction(false).getAndFetchInvitedPlayers(p1.universeId)
+			local v1: boolean = AndFetchInvitedPlayers.status(false) == "Ready" and #AndFetchInvitedPlayers.players(false) > 0
 			
-			return if HasExistingRoster then { type = "openInviteManagement" } else { type = "openInvitePicker" }
+			return if v1 then { type = "openInviteManagement" } else { type = "openInvitePicker" }
 		end
 	}
-	local Data5 = {
+	local config5 = {
 		id = "stats",
 		requiredPermission = "canViewAnalytics",
 		text = LocalizationStringsModule.BUILD_MENU_STATS,
 		isDisabled = if FFlagBuildExperienceDisableNonPublicStatsModule then isStatsDisabled else nil,
 		onActivated = function(p1)
-			-- upvalues: FFlagBuildExperienceDisableNonPublicStatsModule (upval), PrivacyType (upval), isStatsDisabled (upval)
-			return if FFlagBuildExperienceDisableNonPublicStatsModule and isStatsDisabled(p1) then nil else { type = "openPage", page = "stats" }
+			-- upvalues: FFlagBuildExperienceDisableNonPublicStatsModule (upval), PrivacyType (upval)
+			if FFlagBuildExperienceDisableNonPublicStatsModule and p1.shareAudience ~= PrivacyType.Public then
+				return nil
+			else
+				return { type = "openPage", page = "stats" }
+			end
 		end
 	}
-	local Data6 = {
+	local config6 = {
 		id = "monetization",
 		requiredPermission = "canMonetize",
 		text = LocalizationStringsModule.BUILD_MENU_MONETIZATION,
@@ -235,15 +233,15 @@ return function()
 							return { type = "openPage", page = "publish" }
 						end
 					},
-					Data2,
-					Data3,
-					Data1
+					config2,
+					config3,
+					config1
 				}
 			}
 		}
 		
 		if FFlagBuildExperiencePrivateInvitesModule then
-			table.insert(List[1].items, 3, Data4)
+			table.insert(List[1].items, 3, config4)
 		end
 	else
 		List = {
@@ -266,7 +264,7 @@ return function()
 			},
 			{
 				items = {
-					Data1,
+					config1,
 					{
 						id = "publish",
 						requiredPermission = "canPublish",
@@ -276,29 +274,29 @@ return function()
 							return { type = "openPage", page = "publish" }
 						end
 					},
-					Data2,
-					Data3
+					config2,
+					config3
 				}
 			}
 		}
 		
 		if FFlagBuildExperiencePrivateInvitesModule then
-			table.insert(List[2].items, 2, Data4)
+			table.insert(List[2].items, 2, config4)
 		end
 		if FFlagBuildExperienceAnalytics then
-			Value = { items = { Data5 } }
+			Value = { items = { config5 } }
 			table.insert(List, Value)
 		end
 	end
 	if FFlagBuildExperienceManageDevProductModule and not FFlagBuildExperienceMenuImprovementsModule then
-		table.insert(List, 1, { items = { Data6 } })
+		table.insert(List, 1, { items = { config6 } })
 	end
 	local Signal = SignalsModule.createSignal(List)
 	
 	return {
 		getItems = Signal,
 		useItems = function(p1)
-			-- upvalues: ReactModule (upval), SignalsModule (upval), FFlagBuildExperiencePrivateInvitesModule (upval), UniverseConfigurationModule (upval), SignalsReactModule (upval), GetPrivatePlaytestersStoreFunction (upval), FFlagBuildExperienceAnalytics (upval), GameConfigurationLabelsModule (upval), Signal (copy), FFlagEnableBuildAdPromotionModule (upval), FFlagBuildExperienceMenuImprovementsModule (upval), FFlagBuildExperienceDisableNonPublicStatsModule (upval), PrivacyType (upval), Data5 (copy), FFlagBuildExperienceManageDevProductModule (upval), Data6 (copy), Data (upval), omitInviteToPlaytest (upval), Value (ref)
+			-- upvalues: ReactModule (upval), SignalsModule (upval), FFlagBuildExperiencePrivateInvitesModule (upval), UniverseConfigurationModule (upval), SignalsReactModule (upval), GetPrivatePlaytestersStoreFunction (upval), FFlagBuildExperienceAnalytics (upval), GameConfigurationLabelsModule (upval), Signal (copy), FFlagEnableBuildAdPromotionModule (upval), FFlagBuildExperienceMenuImprovementsModule (upval), FFlagBuildExperienceDisableNonPublicStatsModule (upval), PrivacyType (upval), config5 (copy), FFlagBuildExperienceManageDevProductModule (upval), config6 (copy), config (upval), omitInviteToPlaytest (upval), Value (ref)
 			local UniverseId = if p1 == nil then nil else p1.universeId
 			local IsGroup = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 				-- upvalues: SignalsModule (upval), FFlagBuildExperiencePrivateInvitesModule (upval), UniverseId (copy), UniverseConfigurationModule (upval)
@@ -313,51 +311,34 @@ return function()
 					end
 				end)
 			end, { UniverseId }))) == "Group"
-			local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-				-- upvalues: SignalsModule (upval), FFlagBuildExperiencePrivateInvitesModule (upval), UniverseId (copy), UniverseConfigurationModule (upval), GetPrivatePlaytestersStoreFunction (upval)
-				return SignalsModule.createComputed(function(p2): number
-					-- upvalues: FFlagBuildExperiencePrivateInvitesModule (upval), UniverseId (upval), UniverseConfigurationModule (upval), GetPrivatePlaytestersStoreFunction (upval)
-					if FFlagBuildExperiencePrivateInvitesModule and UniverseId ~= nil then
-						local DataResult = UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(UniverseId).data(p2)
-						
-						return if DataResult == nil or DataResult.creatorType ~= "Group" then #GetPrivatePlaytestersStoreFunction(false).getAndFetchInvitedPlayers(UniverseId).players(p2) else 0
-					else
-						return 0
-					end
-				end)
-			end, { UniverseId })))
-			local UseSignalStateResult1 = if FFlagBuildExperienceAnalytics then SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+			local UseSignalStateResult = if FFlagBuildExperienceAnalytics then SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 				-- upvalues: SignalsModule (upval), UniverseId (copy), UniverseConfigurationModule (upval), GameConfigurationLabelsModule (upval)
 				return SignalsModule.createComputed(function(p2)
 					-- upvalues: UniverseId (upval), UniverseConfigurationModule (upval), GameConfigurationLabelsModule (upval)
-					if UniverseId == nil then
-						return nil
-					else
-						return GameConfigurationLabelsModule.getAudience((UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(UniverseId).data(p2)))
-					end
+					return if UniverseId == nil then nil else GameConfigurationLabelsModule.getAudience((UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(UniverseId).data(p2)))
 				end)
 			end, { UniverseId }))) else nil
-			local UseSignalStateResult2 = SignalsReactModule.useSignalState(Signal)
+			local UseSignalStateResult1 = SignalsReactModule.useSignalState(Signal)
 			local IsGetUsersUserEligible: boolean = FFlagEnableBuildAdPromotionModule and (p1 ~= nil and (p1.canOpenGetUsers == true and p1.getUsersUserEligible == true))
 			local IsGroup1: boolean = FFlagBuildExperiencePrivateInvitesModule and IsGroup
 			local UseMemoResult = ReactModule.useMemo(function()
-				-- upvalues: FFlagBuildExperienceMenuImprovementsModule (upval), FFlagBuildExperienceAnalytics (upval), FFlagBuildExperienceDisableNonPublicStatsModule (upval), UseSignalStateResult1 (ref), PrivacyType (upval), Data5 (upval), FFlagBuildExperienceManageDevProductModule (upval), Data6 (upval), IsGetUsersUserEligible (copy), Data (upval), FFlagBuildExperiencePrivateInvitesModule (upval), UseSignalStateResult2 (copy), IsGroup1 (copy), omitInviteToPlaytest (upval), Value (upval)
+				-- upvalues: FFlagBuildExperienceMenuImprovementsModule (upval), FFlagBuildExperienceAnalytics (upval), FFlagBuildExperienceDisableNonPublicStatsModule (upval), UseSignalStateResult (ref), PrivacyType (upval), config5 (upval), FFlagBuildExperienceManageDevProductModule (upval), config6 (upval), IsGetUsersUserEligible (copy), config (upval), FFlagBuildExperiencePrivateInvitesModule (upval), UseSignalStateResult1 (copy), IsGroup1 (copy), omitInviteToPlaytest (upval), Value (upval)
 				if FFlagBuildExperienceMenuImprovementsModule then
 					local List = {}
 					
-					if FFlagBuildExperienceAnalytics and (FFlagBuildExperienceDisableNonPublicStatsModule or UseSignalStateResult1 == PrivacyType.Public) then
-						table.insert(List, Data5)
+					if FFlagBuildExperienceAnalytics and (FFlagBuildExperienceDisableNonPublicStatsModule or UseSignalStateResult == PrivacyType.Public) then
+						table.insert(List, config5)
 					end
 					if FFlagBuildExperienceManageDevProductModule then
-						table.insert(List, Data6)
+						table.insert(List, config6)
 					end
 					if IsGetUsersUserEligible then
-						table.insert(List, Data)
+						table.insert(List, config)
 					end
 					if #List == 0 and not FFlagBuildExperiencePrivateInvitesModule then
-						return UseSignalStateResult2
+						return UseSignalStateResult1
 					end
-					local Copy = table.clone(UseSignalStateResult2)
+					local Copy = table.clone(UseSignalStateResult1)
 					
 					if #List > 0 then
 						table.insert(Copy, 1, { items = List })
@@ -367,12 +348,12 @@ return function()
 					end
 					return Copy
 				else
-					local IsNotUseSignalStateResultMatch: boolean = FFlagBuildExperienceAnalytics and (not FFlagBuildExperienceDisableNonPublicStatsModule and UseSignalStateResult1 ~= PrivacyType.Public)
+					local IsNotUseSignalStateResultMatch: boolean = FFlagBuildExperienceAnalytics and (not FFlagBuildExperienceDisableNonPublicStatsModule and UseSignalStateResult ~= PrivacyType.Public)
 					
 					if not FFlagBuildExperiencePrivateInvitesModule and not IsNotUseSignalStateResultMatch and not IsGetUsersUserEligible then
-						return UseSignalStateResult2
+						return UseSignalStateResult1
 					end
-					local Copy = table.clone(UseSignalStateResult2)
+					local Copy = table.clone(UseSignalStateResult1)
 					
 					if IsNotUseSignalStateResultMatch then
 						local FoundIndex: number? = table.find(Copy, Value)
@@ -386,7 +367,7 @@ return function()
 						
 						if Entry ~= nil then
 							local Copy1 = table.clone(Entry.items)
-							table.insert(Copy1, Data)
+							table.insert(Copy1, config)
 							Copy[1] = { items = Copy1 }
 						end
 					end
@@ -396,9 +377,21 @@ return function()
 					return Copy
 				end
 			end, {
-				UseSignalStateResult2,
-				UseSignalStateResult,
 				UseSignalStateResult1,
+				SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+					-- upvalues: SignalsModule (upval), FFlagBuildExperiencePrivateInvitesModule (upval), UniverseId (copy), UniverseConfigurationModule (upval), GetPrivatePlaytestersStoreFunction (upval)
+					return SignalsModule.createComputed(function(p2): number
+						-- upvalues: FFlagBuildExperiencePrivateInvitesModule (upval), UniverseId (upval), UniverseConfigurationModule (upval), GetPrivatePlaytestersStoreFunction (upval)
+						if FFlagBuildExperiencePrivateInvitesModule and UniverseId ~= nil then
+							local DataResult = UniverseConfigurationModule.getUniverseConfigurationStore().getAndFetchSummary(UniverseId).data(p2)
+							
+							return if DataResult == nil or DataResult.creatorType ~= "Group" then #GetPrivatePlaytestersStoreFunction(false).getAndFetchInvitedPlayers(UniverseId).players(p2) else 0
+						else
+							return 0
+						end
+					end)
+				end, { UniverseId }))),
+				UseSignalStateResult,
 				IsGetUsersUserEligible,
 				IsGroup1
 			})

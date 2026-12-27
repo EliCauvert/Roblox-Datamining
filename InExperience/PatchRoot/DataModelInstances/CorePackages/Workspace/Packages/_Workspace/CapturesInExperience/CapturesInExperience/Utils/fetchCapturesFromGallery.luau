@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CaptureService = game:GetService("CaptureService")
 local _ = require(Parent.Types)
 local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags.FFlagEnableCapturesGalleryRetrievalCoreScript)
@@ -24,8 +21,8 @@ return function()
 		end
 		local List = {}
 		
-		for _, Value in ipairs((Result:GetCurrentPage())) do
-			table.insert(List, Value)
+		for _, value in ipairs((Result:GetCurrentPage())) do
+			table.insert(List, value)
 		end
 		return List
 	elseif not FFlagCaptureServiceRetrieveCapturesSafeguardModule then

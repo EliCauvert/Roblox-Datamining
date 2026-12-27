@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ConstantsModule = require(script.Parent.Parent.TopBar.Constants)
-local Module = {
+﻿local ConstantsModule = require(script.Parent.Parent.TopBar.Constants)
+local WideViewModule = {
 	UseContainerAspectRatio = false,
 	ContainerBackgroundTransparency = 0.3,
 	ContainerAspectRatio = 0.9,
@@ -15,14 +12,14 @@ local Module = {
 	BorderPaddingSize = 40,
 	AssetTextMaxSize = 18,
 	ContainerBackgroundColor = require(script.Parent.Colors).Black,
-	ContainerSize = function(Scale): UDim2
+	ContainerSize = function(p1): UDim2
 		-- upvalues: ConstantsModule (copy)
-		return UDim2.new(0.7, 0, 0.95, -ConstantsModule.TopBarHeight * Scale)
+		return UDim2.new(0.7, 0, 0.95, -ConstantsModule.TopBarHeight * p1)
 	end,
 	ContainerAnchorPoint = Vector2.new(0.5, 0.5),
-	ContainerPosition = function(Scale): UDim2
+	ContainerPosition = function(p1): UDim2
 		-- upvalues: ConstantsModule (copy)
-		return UDim2.new(0.5, 0, 0.5, ConstantsModule.TopBarHeight * Scale)
+		return UDim2.new(0.5, 0, 0.5, ConstantsModule.TopBarHeight * p1)
 	end,
 	PlayerViewportSize = UDim2.new(0.33, 0, 1, -42),
 	AssetListSize = UDim2.new(0.67, 0, 1, -42),
@@ -40,11 +37,11 @@ local Module = {
 	TryOnPosition = UDim2.new(0, 25, 0, 30),
 	TryOnSize = UDim2.new(0.4, 0, 1, -30)
 }
-setmetatable(Module, {
+setmetatable(WideViewModule, {
 	__newindex = function(_, _, _) end,
 	__index = function(_, p1)
 		error("WideView table has no value: " .. tostring(p1))
 	end
 })
 
-return Module
+return WideViewModule

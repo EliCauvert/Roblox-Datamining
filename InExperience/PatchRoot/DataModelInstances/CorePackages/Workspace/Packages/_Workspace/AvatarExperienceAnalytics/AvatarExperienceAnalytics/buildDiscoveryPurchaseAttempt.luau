@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local UnifiedEventLogEnumsModule = require(script.Parent.UnifiedEventLogEnums)
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local MutedErrorFunction = require(Parent.Loggers).mutedError
@@ -18,7 +15,7 @@ return function(p1)
 	if Surface ~= UnifiedLoggingSurface.DISCOVERY_HOMEPAGE and (Surface ~= UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS and (not FFlagUserLibrary or Surface ~= UnifiedLoggingSurface.USER_LIBRARY)) or p1.hasWidgetAttribution then
 		return nil
 	elseif p1.itemId == nil then
-		local Data = {
+		local config = {
 			reason = "missingItemId",
 			surface = tostring(Surface),
 			itemType = tostring(p1.itemType),
@@ -26,8 +23,8 @@ return function(p1)
 			bundleType = tostring(p1.bundleType),
 			hasItemPrice = tostring(p1.itemPrice ~= nil)
 		}
-		MutedErrorFunction("buildDiscoveryPurchaseAttempt: dropped discovery PURCHASE_ATTEMPT with no itemId", Data)
-		SendAXCounterV2Module("DiscoveryPurchaseAttemptDropped", Data)
+		MutedErrorFunction("buildDiscoveryPurchaseAttempt: dropped discovery PURCHASE_ATTEMPT with no itemId", config)
+		SendAXCounterV2Module("DiscoveryPurchaseAttemptDropped", config)
 		
 		return nil
 	else

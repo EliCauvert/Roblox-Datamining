@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ReactModule = require(VirtualEvents.Parent.React)
 local UIBloxModule = require(VirtualEvents.Parent.UIBlox)
 local Skeleton = require(VirtualEvents.Parent.Foundation).Skeleton
@@ -15,8 +12,6 @@ local _UDim2 = UDim2.new(0, 150, 0, 210)
 return function(p1)
 	-- upvalues: UseStyleFunction (copy), UseLocalizationFunction (copy), UseTextSizeOffsetFunction (copy), _UDim2 (copy), ReactModule (copy), StyledTextLabel (copy), Skeleton (copy), ExperienceTileV3 (copy)
 	local UseStyleResult = UseStyleFunction()
-	local UseLocalizationResult = UseLocalizationFunction({ header = "Feature.VirtualEvents.DescriptionLabel" })
-	local Size = _UDim2 + UDim2.fromOffset(0, UseTextSizeOffsetFunction() * 2)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -28,7 +23,7 @@ return function(p1)
 		}),
 		DescriptionHeader = ReactModule.createElement(StyledTextLabel, {
 			layoutOrder = 0,
-			text = UseLocalizationResult.header,
+			text = UseLocalizationFunction({ header = "Feature.VirtualEvents.DescriptionLabel" }).header,
 			automaticSize = Enum.AutomaticSize.XY,
 			fontStyle = UseStyleResult.Font.Header1,
 			colorStyle = UseStyleResult.Theme.TextEmphasis
@@ -40,7 +35,11 @@ return function(p1)
 			fontStyle = UseStyleResult.Font.Body,
 			colorStyle = UseStyleResult.Theme.TextDefault
 		}) else ReactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 0, UseStyleResult.Font.BaseSize) }),
-		ExperienceTileWrapper = ReactModule.createElement("Frame", { LayoutOrder = 2, BackgroundTransparency = 1, Size = Size }, {
+		ExperienceTileWrapper = ReactModule.createElement("Frame", {
+			LayoutOrder = 2,
+			BackgroundTransparency = 1,
+			Size = _UDim2 + UDim2.fromOffset(0, UseTextSizeOffsetFunction() * 2)
+		}, {
 			ExperienceTile = ReactModule.createElement(ExperienceTileV3, {
 				experienceName = p1.experienceName,
 				thumbnail = p1.experienceThumbnail,

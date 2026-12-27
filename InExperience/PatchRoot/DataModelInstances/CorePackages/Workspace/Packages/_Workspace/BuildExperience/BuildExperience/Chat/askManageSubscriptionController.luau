@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local DeveloperSubscriptionModule = require(Parent.DataHydration.DeveloperSubscription)
 local PromiseModule = require(Parent.Promise)
@@ -12,14 +9,14 @@ local CreateManageSubscriptionStoreModule = require(script.Parent.createManageSu
 local CreateMonetizationToolControllerModule = require(script.Parent.createMonetizationToolController)
 local ToolControllerUtilsModule = require(script.Parent.toolControllerUtils)
 local ProductStatusType = DeveloperSubscriptionModule.ProductStatusType
-local Data = {
+local config = {
 	consumable = DeveloperSubscriptionModule.DeveloperSubscriptionProductType.Consumable,
 	currency = DeveloperSubscriptionModule.DeveloperSubscriptionProductType.Currency,
 	durable = DeveloperSubscriptionModule.DeveloperSubscriptionProductType.Durable
 }
 local v1 = nil
 
-local function getStore() --[[ Line: 26 | Recovered 6 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: v1 (ref), CreateManageSubscriptionStoreModule (copy)
 	if v1 == nil then
 		v1 = CreateManageSubscriptionStoreModule()
@@ -37,13 +34,16 @@ local function deletionResult(Id, p1)
 	}
 end
 
-local Data1 = {
+local config1 = {
 	itemKind = "subscription",
 	resultKey = "subscription",
 	tool = if FFlagBuildExperienceManageMonetizationTool then CreatorAgentChatModule.StudioManageMonetizationTool.forKind("subscription") else CreatorAgentChatModule.StudioManageSubscriptionTool,
 	list = function(p1)
-		-- upvalues: v1 (ref), CreateManageSubscriptionStoreModule (copy), PromiseModule (copy), getStore (copy)
-		return getStore().list(p1):andThen(function(Result)
+		-- upvalues: v1 (ref), CreateManageSubscriptionStoreModule (copy), PromiseModule (copy)
+		if v1 == nil then
+			v1 = CreateManageSubscriptionStoreModule()
+		end
+		return v1.list(p1):andThen(function(Result)
 			return {
 				count = #Result.developerSubscriptions,
 				subscriptions = Result.developerSubscriptions,
@@ -52,31 +52,30 @@ local Data1 = {
 			}
 		end, function(p2)
 			-- upvalues: PromiseModule (upval)
-			if typeof(p2) == "table" and p2.code == "IncompleteDeveloperSubscriptionList" then
-				return {
-					truncated = true,
-					count = #p2.developerSubscriptions,
-					subscriptions = p2.developerSubscriptions,
-					nextCursor = p2.nextCursor,
-					truncatedReason = p2.message
-				}
-			else
-				return PromiseModule.reject(p2)
-			end
+			return if typeof(p2) == "table" and p2.code == "IncompleteDeveloperSubscriptionList" then {
+				truncated = true,
+				count = #p2.developerSubscriptions,
+				subscriptions = p2.developerSubscriptions,
+				nextCursor = p2.nextCursor,
+				truncatedReason = p2.message
+			} else PromiseModule.reject(p2)
 		end)
 	end,
 	mutate = function(p1, p2)
-		-- upvalues: ToolControllerUtilsModule (copy), v1 (ref), CreateManageSubscriptionStoreModule (copy), Data (copy), DeveloperSubscriptionModule (copy), deletionResult (copy), PromiseModule (copy), getStore (copy)
+		-- upvalues: ToolControllerUtilsModule (copy), v1 (ref), CreateManageSubscriptionStoreModule (copy), config (copy), DeveloperSubscriptionModule (copy), deletionResult (copy), PromiseModule (copy)
 		local SubscriptionId = p2.subscriptionId
 		
 		if p2.action == "create" then
 			return ToolControllerUtilsModule.withGeneratedImage(p2.imageAssetId, "The subscription image could not be loaded. No subscription was created.", function(ImageFile)
-				-- upvalues: v1 (upval), CreateManageSubscriptionStoreModule (upval), p1 (copy), p2 (copy), Data (upval), DeveloperSubscriptionModule (upval), getStore (upval)
-				return getStore().create(p1, {
+				-- upvalues: v1 (upval), CreateManageSubscriptionStoreModule (upval), p1 (copy), p2 (copy), config (upval), DeveloperSubscriptionModule (upval)
+				if v1 == nil then
+					v1 = CreateManageSubscriptionStoreModule()
+				end
+				return v1.create(p1, {
 					isRegionalPricingEnabled = true,
 					name = p2.name,
 					description = p2.description,
-					productType = Data[p2.productType],
+					productType = config[p2.productType],
 					currencyType = DeveloperSubscriptionModule.CurrencyType.Robux,
 					priceInRobux = p2.priceInRobux,
 					imageFile = ImageFile
@@ -85,8 +84,11 @@ local Data1 = {
 		end
 		if p2.action == "update" then
 			return ToolControllerUtilsModule.withGeneratedImage(p2.imageAssetId, "The subscription image could not be loaded. No changes were made.", function(ImageFile)
-				-- upvalues: v1 (upval), CreateManageSubscriptionStoreModule (upval), p1 (copy), SubscriptionId (copy), p2 (copy), DeveloperSubscriptionModule (upval), getStore (upval)
-				return getStore().update(p1, SubscriptionId, {
+				-- upvalues: v1 (upval), CreateManageSubscriptionStoreModule (upval), p1 (copy), SubscriptionId (copy), p2 (copy), DeveloperSubscriptionModule (upval)
+				if v1 == nil then
+					v1 = CreateManageSubscriptionStoreModule()
+				end
+				return v1.update(p1, SubscriptionId, {
 					description = p2.description,
 					currencyType = if p2.priceInRobux == nil then nil else DeveloperSubscriptionModule.CurrencyType.Robux,
 					priceInRobux = p2.priceInRobux,
@@ -96,16 +98,25 @@ local Data1 = {
 			end)
 		end
 		if p2.action == "activate" then
-			return getStore().activate(p1, SubscriptionId)
+			if v1 == nil then
+				v1 = CreateManageSubscriptionStoreModule()
+			end
+			return v1.activate(p1, SubscriptionId)
 		elseif p2.action == "deactivate" then
-			return getStore().deactivate(p1, SubscriptionId, p2.cancelRenewals == true)
+			if v1 == nil then
+				v1 = CreateManageSubscriptionStoreModule()
+			end
+			return v1.deactivate(p1, SubscriptionId, p2.cancelRenewals == true)
 		else
 			if p2.action ~= "delete" then
 				return PromiseModule.reject({
 					errorMessage = ("Unsupported action '%s'."):format((tostring(p2.action)))
 				})
 			end
-			return getStore().delete(p1, SubscriptionId):andThen(function(Result)
+			if v1 == nil then
+				v1 = CreateManageSubscriptionStoreModule()
+			end
+			return v1.delete(p1, SubscriptionId):andThen(function(Result)
 				-- upvalues: deletionResult (upval), SubscriptionId (copy)
 				return (deletionResult(SubscriptionId, Result))
 			end)
@@ -124,6 +135,6 @@ local Data1 = {
 }
 
 return function(p1, p2, p3, p4)
-	-- upvalues: CreateMonetizationToolControllerModule (copy), Data1 (copy)
-	return CreateMonetizationToolControllerModule(Data1, p1, p2, p3, p4)
+	-- upvalues: CreateMonetizationToolControllerModule (copy), config1 (copy)
+	return CreateMonetizationToolControllerModule(config1, p1, p2, p3, p4)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local UrlBuilderModule = require(Parent.UrlBuilder)
 local TModule = require(Parent.t)
@@ -11,7 +8,7 @@ local HttpRequestModule = require(CurrencyTransfers.NetworkRequests.HttpRequest)
 local UrlBuilder = UrlBuilderModule.UrlBuilder
 local UrlBase = UrlBuilderModule.UrlBase
 
-local function processTransferUrl(p1)
+local function _(p1)
 	-- upvalues: UrlBuilder (copy), UrlBase (copy)
 	return UrlBuilder.new({
 		base = UrlBase.APIS,

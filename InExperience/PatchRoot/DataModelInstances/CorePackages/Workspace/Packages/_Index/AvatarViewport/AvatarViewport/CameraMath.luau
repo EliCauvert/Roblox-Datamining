@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ConstantsModule = require(script.Parent.Constants)
-local Module = {
+﻿local ConstantsModule = require(script.Parent.Constants)
+local CameraMathModule = {
 	clampYRotDeg = function(Value: number): number
 		-- upvalues: ConstantsModule (copy)
 		return (math.clamp(Value, -ConstantsModule.YRotMaxDeg, ConstantsModule.YRotMaxDeg))
@@ -11,13 +8,13 @@ local Module = {
 		-- upvalues: ConstantsModule (copy)
 		return (math.clamp(Value, ConstantsModule.ZoomMinScale, ConstantsModule.ZoomMaxScale))
 	end,
-	getSliderValueFromYRotDeg = function(Scale): number
+	getSliderValueFromYRotDeg = function(p1): number
 		-- upvalues: ConstantsModule (copy)
-		return (math.clamp(Scale * ConstantsModule.SliderMax / ConstantsModule.YRotMaxDeg, -ConstantsModule.SliderMax, ConstantsModule.SliderMax))
+		return (math.clamp(p1 * ConstantsModule.SliderMax / ConstantsModule.YRotMaxDeg, -ConstantsModule.SliderMax, ConstantsModule.SliderMax))
 	end,
-	getYRotDegFromSliderValue = function(Scale): number
+	getYRotDegFromSliderValue = function(p1): number
 		-- upvalues: ConstantsModule (copy)
-		return (math.clamp(Scale * ConstantsModule.YRotMaxDeg / ConstantsModule.SliderMax, -ConstantsModule.YRotMaxDeg, ConstantsModule.YRotMaxDeg))
+		return (math.clamp(p1 * ConstantsModule.YRotMaxDeg / ConstantsModule.SliderMax, -ConstantsModule.YRotMaxDeg, ConstantsModule.YRotMaxDeg))
 	end,
 	getCameraDistanceScaleFromSliderValue = function(ClampedValue): number
 		-- upvalues: ConstantsModule (copy)
@@ -31,16 +28,16 @@ local Module = {
 	end
 }
 
-function Module.adjustDistanceScaleByZoomGesture(p1, Scale: number)
-	-- upvalues: Module (copy), ConstantsModule (copy)
-	return Module.clampDistanceScale(Module.getCameraDistanceScaleFromSliderValue((math.clamp(Module.getSliderValueFromCameraDistanceScale(p1) + Scale * 2, -ConstantsModule.SliderMax, ConstantsModule.SliderMax))))
+function CameraMathModule.adjustDistanceScaleByZoomGesture(p1, p2: number)
+	-- upvalues: CameraMathModule (copy), ConstantsModule (copy)
+	return CameraMathModule.clampDistanceScale(CameraMathModule.getCameraDistanceScaleFromSliderValue((math.clamp(CameraMathModule.getSliderValueFromCameraDistanceScale(p1) + p2 * 2, -ConstantsModule.SliderMax, ConstantsModule.SliderMax))))
 end
 
-function Module.adjustDistanceScaleBySliderStep(p1, p2)
-	-- upvalues: Module (copy), ConstantsModule (copy)
-	return Module.clampDistanceScale(Module.getCameraDistanceScaleFromSliderValue((math.clamp(Module.getSliderValueFromCameraDistanceScale(p1) + p2, -ConstantsModule.SliderMax, ConstantsModule.SliderMax))))
+function CameraMathModule.adjustDistanceScaleBySliderStep(p1, p2)
+	-- upvalues: CameraMathModule (copy), ConstantsModule (copy)
+	return CameraMathModule.clampDistanceScale(CameraMathModule.getCameraDistanceScaleFromSliderValue((math.clamp(CameraMathModule.getSliderValueFromCameraDistanceScale(p1) + p2, -ConstantsModule.SliderMax, ConstantsModule.SliderMax))))
 end
 
-Module.PINCH_DELTA_TO_ZOOM_DELTA = 0.05
+CameraMathModule.PINCH_DELTA_TO_ZOOM_DELTA = 0.05
 
-return Module
+return CameraMathModule

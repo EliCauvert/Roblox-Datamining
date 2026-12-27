@@ -1,31 +1,28 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local StatsService = game:GetService("Stats")
-local Module = {}
-Module.__index = Module
-Module.EventName = {
+local AnalyticsModule = {}
+AnalyticsModule.__index = AnalyticsModule
+AnalyticsModule.EventName = {
 	MenuOpened = "emoteMenuOpened",
 	EmotePlayed = "emoteTriggered",
 	EmoteFailed = "emoteTriggerFailed"
 }
 
-function Module.new()
-	-- upvalues: Module (copy)
-	local Config = { eventStreamImpl = nil }
-	setmetatable(Config, Module)
+function AnalyticsModule.new()
+	-- upvalues: AnalyticsModule (copy)
+	local config = { eventStreamImpl = nil }
+	setmetatable(config, AnalyticsModule)
 	
-	return Config
+	return config
 end
 
-function Module:withEventStream(EventStreamImpl)
+function AnalyticsModule:withEventStream(EventStreamImpl)
 	self.eventStreamImpl = EventStreamImpl
 	
 	return self
 end
 
-function Module:onMenuOpened()
+function AnalyticsModule:onMenuOpened()
 	-- upvalues: Players (copy), StatsService (copy)
 	self:_getEventStream():setRBXEventStream("emoteMenu", self.EventName.MenuOpened, {
 		pid = tostring(game.PlaceId),
@@ -34,7 +31,7 @@ function Module:onMenuOpened()
 	})
 end
 
-function Module:onEmotePlayed(SlotNumber, AssetID)
+function AnalyticsModule:onEmotePlayed(SlotNumber, AssetID)
 	-- upvalues: Players (copy), StatsService (copy)
 	self:_getEventStream():setRBXEventStream("emoteMenu", self.EventName.EmotePlayed, {
 		pid = tostring(game.PlaceId),
@@ -45,7 +42,7 @@ function Module:onEmotePlayed(SlotNumber, AssetID)
 	})
 end
 
-function Module:onEmoteFailed(SlotNumber, AssetID, ErrorType)
+function AnalyticsModule:onEmoteFailed(SlotNumber, AssetID, ErrorType)
 	-- upvalues: Players (copy), StatsService (copy)
 	self:_getEventStream():setRBXEventStream("emoteMenu", self.EventName.EmoteFailed, {
 		invokedByCoreGui = true,
@@ -58,10 +55,10 @@ function Module:onEmoteFailed(SlotNumber, AssetID, ErrorType)
 	})
 end
 
-function Module:_getEventStream()
+function AnalyticsModule:_getEventStream()
 	assert(self.eventStreamImpl, "EventStream implementation not found. Did you forget to construct withEventStream?")
 	
 	return self.eventStreamImpl
 end
 
-return Module
+return AnalyticsModule

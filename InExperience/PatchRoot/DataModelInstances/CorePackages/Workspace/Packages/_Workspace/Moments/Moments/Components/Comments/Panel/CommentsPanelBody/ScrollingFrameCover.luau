@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
-local FoundationModule = require(Parent.Foundation)
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 
 return function(p1)
 	-- upvalues: ReactModule (copy), ReactRobloxModule (copy), View (copy)
@@ -54,39 +50,35 @@ return function(p1)
 			
 			return function()
 				-- upvalues: Connections (copy)
-				for _, Connection in Connections do
-					Connection:Disconnect()
+				for _, connection in Connections do
+					connection:Disconnect()
 				end
 			end
 		end
 	end, { ScrollingFrame, UseStateResult })
 	
-	if UseStateResult == nil then
-		return nil
-	else
-		return ReactRobloxModule.createPortal({
-			ScrollingFrameCover = ReactModule.createElement("Folder", nil, {
-				Bounds = ReactModule.createElement("ScrollingFrame", {
-					Active = false,
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					ScrollBarThickness = 0,
-					ScrollingEnabled = false,
-					Selectable = false,
-					CanvasSize = UDim2.new(),
-					Size = UDim2.fromScale(1, 1),
-					ZIndex = UseBindingResult,
-					ref = UseRefResult
-				}, {
-					Cover = ReactModule.createElement(View, {
-						tag = "bg-surface-100",
-						Position = UseBindingResult1,
-						Size = UseBindingResult3,
-						Visible = p1.Visible,
-						testId = p1.testId
-					}, p1.children)
-				})
+	return if UseStateResult == nil then nil else ReactRobloxModule.createPortal({
+		ScrollingFrameCover = ReactModule.createElement("Folder", nil, {
+			Bounds = ReactModule.createElement("ScrollingFrame", {
+				Active = false,
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				ScrollBarThickness = 0,
+				ScrollingEnabled = false,
+				Selectable = false,
+				CanvasSize = UDim2.new(),
+				Size = UDim2.fromScale(1, 1),
+				ZIndex = UseBindingResult,
+				ref = UseRefResult
+			}, {
+				Cover = ReactModule.createElement(View, {
+					tag = "bg-surface-100",
+					Position = UseBindingResult1,
+					Size = UseBindingResult3,
+					Visible = p1.Visible,
+					testId = p1.testId
+				}, p1.children)
 			})
-		}, UseStateResult)
-	end
+		})
+	}, UseStateResult)
 end

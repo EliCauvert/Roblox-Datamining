@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local PromiseModule = require(Parent.Parent.Promise)
 game:DefineFastInt("UGCValidationCanPublishRequestPageSize", 50)
 game:DefineFastInt("UGCValidationMaxAssetSizeAllowed", 500)
 local AnalyticsModule = require(Parent.Analytics)
-local APIUtilModule = require(Parent.util.APIUtil)
 local _ = require(Parent.util.Types)
 local HttpService = game:GetService("HttpService")
-local Formatted = string.format("https://apis.%s", (APIUtilModule.getBaseDomain()))
+local Formatted = string.format("https://apis.%s", (require(Parent.util.APIUtil).getBaseDomain()))
 local UGCValidationCanPublishRequestPageSizeFastInt = game:GetFastInt("UGCValidationCanPublishRequestPageSize")
 local UGCValidationMaxAssetSizeAllowedFastInt = game:GetFastInt("UGCValidationMaxAssetSizeAllowed")
 local ConstantsModule = require(Parent.Constants)
@@ -19,47 +15,45 @@ local GetFFlagUGCValidateRejectUnsupportedCreatorTypesModule = require(Parent.fl
 
 local function getWhitelistIds()
 	-- upvalues: GetFStringUGCValidationReferenceMeshIdWhitelistForIECModule (copy)
-	local T = {}
+	local t = {}
 	local FStringUGCValidationReferenceMeshIdWhitelistForIECModule: string = GetFStringUGCValidationReferenceMeshIdWhitelistForIECModule()
 	
 	if #FStringUGCValidationReferenceMeshIdWhitelistForIECModule == 0 then
-		return T
+		return t
 	end
 	for i in string.gmatch(FStringUGCValidationReferenceMeshIdWhitelistForIECModule, "([^,%s]+)") do
-		T[i] = true
+		t[i] = true
 	end
-	return T
+	return t
 end
 
-local function createCanPublishPromise(Url, AssetIds, RestrictedEntities, p1, UniverseId)
+local function _(Url, AssetIds, RestrictedEntities, p1, UniverseId)
 	-- upvalues: PromiseModule (copy), HttpService (copy), ConstantsModule (copy)
-	if #AssetIds == 0 then
-		return PromiseModule.resolve()
-	else
-		return PromiseModule.new(function(Callback1, Callback)
-			-- upvalues: HttpService (upval), AssetIds (copy), RestrictedEntities (copy), UniverseId (copy), Url (copy), ConstantsModule (upval), p1 (copy)
-			HttpService:RequestInternal({
-				Method = "POST",
-				Url = Url,
-				Body = HttpService:JSONEncode({
-					assetIds = AssetIds,
-					restrictedEntities = RestrictedEntities,
-					universeId = UniverseId
-				}),
-				Headers = {
-					[ConstantsModule.ExperienceAuthHeaderKey] = p1,
-					[ConstantsModule.ContentType] = ConstantsModule.ApplicationJson
-				}
-			}):Start(function(p2, p3)
-				-- upvalues: HttpService (upval), Callback1 (copy), Callback (copy)
-				if p2 and p3.StatusCode == 200 then
-					Callback1((HttpService:JSONDecode(p3.Body)))
-				else
-					Callback()
-				end
-			end)
+	return if #AssetIds == 0 then PromiseModule.resolve() else PromiseModule.new(function(Callback1, Callback)
+		-- upvalues: HttpService (upval), AssetIds (copy), RestrictedEntities (copy), UniverseId (copy), Url (copy), ConstantsModule (upval), p1 (copy)
+		HttpService:RequestInternal({
+			Method = "POST",
+			Url = Url,
+			Body = HttpService:JSONEncode({
+				assetIds = AssetIds,
+				restrictedEntities = RestrictedEntities,
+				universeId = UniverseId
+			}),
+			Headers = {
+				[ConstantsModule.ExperienceAuthHeaderKey] = p1,
+				[ConstantsModule.ContentType] = ConstantsModule.ApplicationJson
+			}
+		}):Start(function(p2, p3)
+			-- upvalues: HttpService (upval), Callback1 (copy), Callback (copy)
+			if p2 and p3.StatusCode == 200 then
+				Callback1((HttpService:JSONDecode(p3.Body)))
+				
+				return
+			else
+				Callback()
+			end
 		end)
-	end
+	end)
 end
 
 return function(List, p1)
@@ -70,34 +64,34 @@ return function(List, p1)
 	local UniverseId = p1.universeId
 	
 	if GetFFlagUGCValidateRejectUnsupportedCreatorTypesModule() then
-		for _, RestrictedUserId in RestrictedUserIds do
-			if RestrictedUserId.creatorType == "Experience" then
+		for _, restrictedUserId in RestrictedUserIds do
+			if restrictedUserId.creatorType == "Experience" then
 				return false, {
-					`Experience creators are not supported. CreatorType: Experience, CreatorId: {tostring(RestrictedUserId.id)}.`
+					`Experience creators are not supported. CreatorType: Experience, CreatorId: {tostring(restrictedUserId.id)}.`
 				}
-			elseif RestrictedUserId.creatorType ~= "User" and RestrictedUserId.creatorType ~= "Group" then
+			elseif restrictedUserId.creatorType ~= "User" and restrictedUserId.creatorType ~= "Group" then
 				return false, {
-					`Unsupported creator type. CreatorType: {tostring(RestrictedUserId.creatorType)}, CreatorId: {tostring(RestrictedUserId.id)}.`
+					`Unsupported creator type. CreatorType: {tostring(restrictedUserId.creatorType)}, CreatorId: {tostring(restrictedUserId.id)}.`
 				}
 			end
 		end
 	else
-		local Config = { User = {}, Group = {} }
+		local config = { User = {}, Group = {} }
 		
-		for _, RestrictedUserId in ipairs(RestrictedUserIds) do
-			Config[RestrictedUserId.creatorType][tonumber(RestrictedUserId.id)] = true
+		for _, restrictedUserId1 in ipairs(RestrictedUserIds) do
+			config[restrictedUserId1.creatorType][tonumber(restrictedUserId1.id)] = true
 		end
 	end
 	local Text = Formatted .. (if IsServer then "packages-api/v1/rcc/canPublish" else "packages-api/v1/canPublish")
 	local NewFailureReasonsAccumulator = FailureReasonsAccumulatorModule.new()
-	local T = {}
-	local ResolveResults = {}
+	local t = {}
+	local List1 = {}
 	local Count = 0
 	
 	for i, _ in List do
-		if not T[i] then
+		if not t[i] then
 			Count += 1
-			T[i] = true
+			t[i] = true
 		end
 	end
 	if UGCValidationMaxAssetSizeAllowedFastInt < Count then
@@ -109,11 +103,11 @@ return function(List, p1)
 	end
 	local AssetIds = {}
 	
-	for i, _ in T do
-		table.insert(AssetIds, i)
+	for i1, _ in t do
+		table.insert(AssetIds, i1)
 		
 		if UGCValidationCanPublishRequestPageSizeFastInt <= #AssetIds then
-			table.insert(ResolveResults, if #AssetIds == 0 then PromiseModule.resolve() else PromiseModule.new(function(Callback1, Callback)
+			table.insert(List1, if #AssetIds == 0 then PromiseModule.resolve() else PromiseModule.new(function(Callback1, Callback)
 				-- upvalues: HttpService (upval), AssetIds (copy), RestrictedUserIds (copy), UniverseId (copy), Text (copy), ConstantsModule (upval), Token (copy)
 				HttpService:RequestInternal({
 					Method = "POST",
@@ -131,6 +125,8 @@ return function(List, p1)
 					-- upvalues: HttpService (upval), Callback1 (copy), Callback (copy)
 					if p2 and p3.StatusCode == 200 then
 						Callback1((HttpService:JSONDecode(p3.Body)))
+						
+						return
 					else
 						Callback()
 					end
@@ -140,7 +136,7 @@ return function(List, p1)
 		end
 	end
 	if #AssetIds > 0 then
-		table.insert(ResolveResults, if #AssetIds == 0 then PromiseModule.resolve() else PromiseModule.new(function(Callback1, Callback)
+		table.insert(List1, if #AssetIds == 0 then PromiseModule.resolve() else PromiseModule.new(function(Callback1, Callback)
 			-- upvalues: HttpService (upval), AssetIds (copy), RestrictedUserIds (copy), UniverseId (copy), Text (copy), ConstantsModule (upval), Token (copy)
 			HttpService:RequestInternal({
 				Method = "POST",
@@ -158,13 +154,15 @@ return function(List, p1)
 				-- upvalues: HttpService (upval), Callback1 (copy), Callback (copy)
 				if p2 and p3.StatusCode == 200 then
 					Callback1((HttpService:JSONDecode(p3.Body)))
+					
+					return
 				else
 					Callback()
 				end
 			end)
 		end))
 	end
-	local v1, v2 = PromiseModule.all(ResolveResults):await()
+	local v1, v2 = PromiseModule.all(List1):await()
 	
 	if not v1 then
 		AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validateAssetCreator_FailedToLoad, nil, p1)
@@ -175,17 +173,16 @@ return function(List, p1)
 	end
 	local IsNotFStringUGCValidationReferenceMeshIdWhitelistForIECModuleMatch = GetFStringUGCValidationReferenceMeshIdWhitelistForIECModule() ~= ""
 	local WhitelistIds = if IsNotFStringUGCValidationReferenceMeshIdWhitelistForIECModuleMatch then getWhitelistIds() else {}
-	
-	for _, Value1 in v2 do
-		for i1, Value in pairs(Value1.result) do
-			local v3 = if IsNotFStringUGCValidationReferenceMeshIdWhitelistForIECModuleMatch then Value or WhitelistIds[i1] else Value
+	for _, value1 in v2 do
+		for i2, value in pairs(value1.result) do
+			local v3 = if IsNotFStringUGCValidationReferenceMeshIdWhitelistForIECModuleMatch then value or WhitelistIds[i2] else value
 			
 			if not v3 then
 				AnalyticsModule.reportFailure(AnalyticsModule.ErrorType.validateAssetCreator_DependencyNotOwnedByCreator, nil, p1)
 			end
-			local Item = List[i1]
+			local Entry = List[i2]
 			NewFailureReasonsAccumulator:updateReasons(v3, {
-				(string.format("%s.%s ( %s ) being used is not owned by the experience creator or player. You can only publish assets that you own.", Item.instance:GetFullName(), Item.fieldName, i1))
+				(string.format("%s.%s ( %s ) being used is not owned by the experience creator or player. You can only publish assets that you own.", Entry.instance:GetFullName(), Entry.fieldName, i2))
 			})
 		end
 	end

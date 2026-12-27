@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local SocialContextToasts = script:FindFirstAncestor("SocialContextToasts")
 local Parent = SocialContextToasts.Parent
@@ -11,16 +8,15 @@ local SocialContextToastDispatcherModule = require(SocialContextToasts.SocialCon
 local ToastRootModule = require(SocialContextToasts.ToastRoot)
 local ToastTypesModule = require(SocialContextToasts.Enums.ToastTypes)
 local ConfirmationModalRootModule = require(SocialContextToasts.ConfirmationModalRoot)
-local DisplayOrderModule = require(Parent.DisplayOrder)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local ReactModule = require(Parent.React)
 local RoduxModule = require(Parent.Rodux)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local CryoModule = require(Parent.Cryo)
-local DisplayOrderEnum = DisplayOrderModule.DisplayOrderEnum
+local DisplayOrderEnum = require(Parent.DisplayOrder).DisplayOrderEnum
 local StyleProviderWithDefaultTheme = require(Parent.Style).StyleProviderWithDefaultTheme
 
-local function renderWithStyleProvider(p1)
+local function _(p1)
 	-- upvalues: ReactModule (copy), StyleProviderWithDefaultTheme (copy)
 	return ReactModule.createElement(StyleProviderWithDefaultTheme, {}, p1)
 end

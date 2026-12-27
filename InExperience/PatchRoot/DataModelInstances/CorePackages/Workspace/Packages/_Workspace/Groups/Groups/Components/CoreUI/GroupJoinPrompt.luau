@@ -1,21 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.5ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local EnumsModule = require(Parent.ProfilePlatform.Enums)
 local FoundationModule = require(Parent.Foundation)
 local GetTextSizeFunction = require(Parent.Style).GetTextSize
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
-local UIBloxModule = require(Parent.UIBlox)
 local UserLibModule = require(Parent.UserLib)
 local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthumbWithTypeSizeAndOptions
 local Constants = UserLibModule.Utils.Constants
 local VerifiedBadgesModule = require(Parent.VerifiedBadges)
 local MouseIconOverrideService = require(Parent.CoreScriptsCommon).MouseIconOverrideService
 local UseScreenSizeFunction = require(Parent.CoreScriptsRoactCommon).useScreenSize
-local LoadableImage = UIBloxModule.App.Loading.LoadableImage
+local LoadableImage = require(Parent.UIBlox).App.Loading.LoadableImage
 local Dialog = FoundationModule.Dialog
 local DialogSize = FoundationModule.Enums.DialogSize
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
@@ -27,7 +23,7 @@ local Skeleton = FoundationModule.Skeleton
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local _ = require(Groups.Common.Types)
 local ConstantsModule = require(Groups.Common.constants)
-local Map = {
+local config = {
 	[EnumsModule.DisabledReasons.BannedFromCommunity] = "subTextBannedFromCommunity",
 	[EnumsModule.DisabledReasons.CommunityIsClosed] = "subTextGroupClosed",
 	[EnumsModule.DisabledReasons.MaxCommunitiesJoined] = "subTextPremiumMaxGroups",
@@ -42,10 +38,10 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseScreenSizeFunction (copy), ConstantsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), MouseIconOverrideService (copy), EnumsModule (copy), Map (copy), GetTextSizeFunction (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), View (copy), LoadableImage (copy), Text (copy), Skeleton (copy), VerifiedBadgesModule (copy), UseAbbreviatedNumberLocalizationFunction (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy)
+	-- upvalues: UseTokensFunction (copy), UseScreenSizeFunction (copy), ConstantsModule (copy), UseLocalizationFunction (copy), ReactModule (copy), MouseIconOverrideService (copy), EnumsModule (copy), config (copy), GetTextSizeFunction (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), View (copy), LoadableImage (copy), Text (copy), Skeleton (copy), VerifiedBadgesModule (copy), UseAbbreviatedNumberLocalizationFunction (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local NoEnableInputDelayed = p1.enableInputDelayed == nil or p1.enableInputDelayed
-	local ThumbnailSizeSmall = if UseScreenSizeFunction().Y < ConstantsModule.SMALL_SCREEN_HEIGHT_THRESHOLD then ConstantsModule.THUMBNAIL_SIZE_SMALL else ConstantsModule.THUMBNAIL_SIZE
+	local THUMBNAILSIZESMALL = if UseScreenSizeFunction().Y < ConstantsModule.SMALL_SCREEN_HEIGHT_THRESHOLD then ConstantsModule.THUMBNAIL_SIZE_SMALL else ConstantsModule.THUMBNAIL_SIZE
 	local Data = p1.data
 	local NoData = Data == nil
 	local GroupName = if Data then Data.groupName else nil
@@ -167,7 +163,7 @@ return function(p1)
 		end
 	end, { UseStateResult1 })
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: HasPendingRequest (copy), UseLocalizationResult (copy), IsAlreadyMember (copy), IsEligible (copy), DisabledReason (copy), EnumsModule (upval), Map (upval)
+		-- upvalues: HasPendingRequest (copy), UseLocalizationResult (copy), IsAlreadyMember (copy), IsEligible (copy), DisabledReason (copy), EnumsModule (upval), config (upval)
 		if HasPendingRequest then
 			return UseLocalizationResult.subTextPendingRequest
 		end
@@ -177,7 +173,7 @@ return function(p1)
 		local DisabledReason1 = EnumsModule.DisabledReasons[DisabledReason]
 		
 		if DisabledReason1 then
-			local Entry = Map[DisabledReason1]
+			local Entry = config[DisabledReason1]
 			
 			if Entry then
 				return UseLocalizationResult[Entry]
@@ -211,7 +207,7 @@ return function(p1)
 	local Medium = UseTokensResult.Padding.Medium
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult1 (copy), UseStateResult (copy), GetTextSizeFunction (upval), FontSize (copy), HeadingSmallFont (copy)
-		return if UseMemoResult1 and UseMemoResult1 ~= "" and UseStateResult and UseStateResult > 0 then GetTextSizeFunction(UseMemoResult1, FontSize, HeadingSmallFont, Vector2.new(UseStateResult, math.huge), { addTemporaryPadding = false }) else nil
+		return if UseMemoResult1 and UseMemoResult1 ~= "" and UseStateResult and UseStateResult > 0 then GetTextSizeFunction(UseMemoResult1, FontSize, HeadingSmallFont, Vector2.new(UseStateResult, 1e999), { addTemporaryPadding = false }) else nil
 	end, {
 		UseMemoResult1,
 		UseStateResult,
@@ -224,7 +220,7 @@ return function(p1)
 			local UseStateResultDelta = UseStateResult1 - Medium * 2
 			
 			if UseStateResultDelta > 0 then
-				return (GetTextSizeFunction(UseMemoResult, FontSize1, BodyMediumFont, Vector2.new(UseStateResultDelta, math.huge), { addTemporaryPadding = false }))
+				return (GetTextSizeFunction(UseMemoResult, FontSize1, BodyMediumFont, Vector2.new(UseStateResultDelta, 1e999), { addTemporaryPadding = false }))
 			end
 		end
 		return nil
@@ -237,19 +233,19 @@ return function(p1)
 	})
 	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult2 (copy), UseMemoResult3 (copy)
-		local T = {}
+		local t = {}
 		
 		if UseMemoResult2 then
-			T.title = UseMemoResult2
+			t.title = UseMemoResult2
 		end
 		if UseMemoResult3 then
-			T.subText = UseMemoResult3
+			t.subText = UseMemoResult3
 		end
-		return T
+		return t
 	end, { UseMemoResult2, UseMemoResult3 })
 	local RbxthumbWithTypeSizeAndOptions = if p1.groupId then GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(p1.groupId), Constants.RbxthumbTypes.GroupIcon, ConstantsModule.THUMBNAIL_SIZE) else nil
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: RbxthumbWithTypeSizeAndOptions (copy), ReactModule (upval), View (upval), UseTokensResult (copy), ThumbnailSizeSmall (copy), LoadableImage (upval)
+		-- upvalues: RbxthumbWithTypeSizeAndOptions (copy), ReactModule (upval), View (upval), UseTokensResult (copy), THUMBNAILSIZESMALL (copy), LoadableImage (upval)
 		return if RbxthumbWithTypeSizeAndOptions then ReactModule.createElement(View, {
 			tag = "col size-full-0 auto-y align-x-center",
 			LayoutOrder = 0
@@ -259,10 +255,10 @@ return function(p1)
 				PaddingBottom = UDim.new(0, UseTokensResult.Padding.Medium)
 			}),
 			ImageContainer = ReactModule.createElement(View, {
-				Size = UDim2.new(0, ThumbnailSizeSmall, 0, ThumbnailSizeSmall)
+				Size = UDim2.new(0, THUMBNAILSIZESMALL, 0, THUMBNAILSIZESMALL)
 			}, {
 				UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-					MaxSize = Vector2.new(ThumbnailSizeSmall, ThumbnailSizeSmall)
+					MaxSize = Vector2.new(THUMBNAILSIZESMALL, THUMBNAILSIZESMALL)
 				}),
 				LoadableImage = ReactModule.createElement(LoadableImage, {
 					BackgroundTransparency = 1,
@@ -277,7 +273,7 @@ return function(p1)
 	end, {
 		RbxthumbWithTypeSizeAndOptions,
 		UseTokensResult,
-		ThumbnailSizeSmall
+		THUMBNAILSIZESMALL
 	})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: ReactModule (upval), View (upval), UseRefResult (copy), UseMemoResult1 (copy), NoData (copy), UseMemoResult4 (copy), Text (upval), UseTokensResult (copy), UseStateResult (copy), Skeleton (upval), FontSize (copy)
@@ -296,7 +292,7 @@ return function(p1)
 				AutomaticSize = Enum.AutomaticSize.None
 			}, {
 				UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-					MaxSize = Vector2.new(if UseStateResult then UseStateResult else math.huge, math.huge)
+					MaxSize = Vector2.new(if UseStateResult then UseStateResult else 1e999, 1e999)
 				})
 			}) elseif UseMemoResult1 and UseMemoResult1 ~= "" and not NoData then ReactModule.createElement(Text, {
 				tag = "size-full-0 auto-y text-align-x-left",
@@ -359,7 +355,7 @@ return function(p1)
 				AutomaticSize = Enum.AutomaticSize.None
 			}, {
 				UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-					MaxSize = Vector2.new(if UseStateResult1 then UseStateResult1 - UseTokensResult.Padding.Medium * 2 else math.huge, math.huge)
+					MaxSize = Vector2.new(if UseStateResult1 then UseStateResult1 - UseTokensResult.Padding.Medium * 2 else 1e999, 1e999)
 				})
 			})
 		})
@@ -385,41 +381,6 @@ return function(p1)
 			p1.onClose()
 		end
 	end, { p1.onClose, UseStateResult3 })
-	local UseMemoResult5 = ReactModule.useMemo(function()
-		-- upvalues: NoData (copy), ButtonVariant (upval), IsAlreadyMember (copy), IsEligible (copy), HasPendingRequest (copy), UseLocalizationResult (copy), UseResult5 (copy), UseStateResult3 (copy), NoData1 (copy), UseResult4 (copy), NoEnableInputDelayed (copy), ConstantsModule (upval)
-		return if NoData then {
-			{
-				isLoading = true,
-				isDisabled = true,
-				variant = ButtonVariant.Standard
-			}
-		} elseif IsAlreadyMember or not IsEligible or HasPendingRequest then {
-			{
-				variant = ButtonVariant.Standard,
-				text = UseLocalizationResult.closeButton,
-				onActivated = UseResult5,
-				isDisabled = UseStateResult3
-			}
-		} else {
-			{
-				variant = ButtonVariant.Emphasis,
-				text = NoData1 and UseLocalizationResult.joinGroup or UseLocalizationResult.followGroup,
-				onActivated = UseResult4,
-				inputDelay = if NoEnableInputDelayed then ConstantsModule.ACCEPT_DELAY_SECONDS else nil,
-				isLoading = UseStateResult3,
-				isDisabled = UseStateResult3
-			},
-			{
-				variant = ButtonVariant.Standard,
-				text = UseLocalizationResult.notNowButton,
-				onActivated = UseResult5,
-				isDisabled = UseStateResult3
-			}
-		}
-	end, {
-		UseLocalizationResult, UseResult4, UseResult5, NoEnableInputDelayed,
-		HasPendingRequest, IsEligible, IsAlreadyMember, UseStateResult3, NoData1
-	})
 	
 	return ReactModule.createElement(Dialog.Root, { size = DialogSize.Small, onClose = UseResult5 }, {
 		DialogContent = ReactModule.createElement(Dialog.Content, { LayoutOrder = 1 }, {
@@ -435,6 +396,43 @@ return function(p1)
 				SubContent = UseResult3()
 			})
 		}),
-		DialogActions = ReactModule.createElement(Dialog.Actions, { LayoutOrder = 2, actions = UseMemoResult5 })
+		DialogActions = ReactModule.createElement(Dialog.Actions, {
+			LayoutOrder = 2,
+			actions = ReactModule.useMemo(function()
+				-- upvalues: NoData (copy), ButtonVariant (upval), IsAlreadyMember (copy), IsEligible (copy), HasPendingRequest (copy), UseLocalizationResult (copy), UseResult5 (copy), UseStateResult3 (copy), NoData1 (copy), UseResult4 (copy), NoEnableInputDelayed (copy), ConstantsModule (upval)
+				return if NoData then {
+					{
+						isLoading = true,
+						isDisabled = true,
+						variant = ButtonVariant.Standard
+					}
+				} elseif IsAlreadyMember or not IsEligible or HasPendingRequest then {
+					{
+						variant = ButtonVariant.Standard,
+						text = UseLocalizationResult.closeButton,
+						onActivated = UseResult5,
+						isDisabled = UseStateResult3
+					}
+				} else {
+					{
+						variant = ButtonVariant.Emphasis,
+						text = NoData1 and UseLocalizationResult.joinGroup or UseLocalizationResult.followGroup,
+						onActivated = UseResult4,
+						inputDelay = if NoEnableInputDelayed then ConstantsModule.ACCEPT_DELAY_SECONDS else nil,
+						isLoading = UseStateResult3,
+						isDisabled = UseStateResult3
+					},
+					{
+						variant = ButtonVariant.Standard,
+						text = UseLocalizationResult.notNowButton,
+						onActivated = UseResult5,
+						isDisabled = UseStateResult3
+					}
+				}
+			end, {
+				UseLocalizationResult, UseResult4, UseResult5, NoEnableInputDelayed,
+				HasPendingRequest, IsEligible, IsAlreadyMember, UseStateResult3, NoData1
+			})
+		})
 	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -42,7 +39,7 @@ return function(p1)
 			Body = ReactModule.createElement(View, {
 				tag = "col gap-large size-full-0 auto-y padding-top-medium"
 			}, {
-				Navigation = if Navigation == nil or not (Navigation.count > 1) then nil else ReactModule.createElement(View, {
+				Navigation = if Navigation == nil or Navigation.count <= 1 then nil else ReactModule.createElement(View, {
 					LayoutOrder = 0,
 					tag = "row align-x-right gap-small size-full-0 auto-y",
 					testId = `{TestId}.Navigation`

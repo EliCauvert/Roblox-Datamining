@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local Parent = script:FindFirstAncestor("AppBlox").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -45,8 +42,7 @@ return function(p1)
 	elseif UseUiModeInfoResult.uiMode == UiMode.TenFoot and not p1.supportTenFootUi then
 		return nil
 	else
-		local Data = { useLargeDropShadow = true, bodyText = p1.hoverText }
-		local Data1 = {
+		local config = {
 			DisplayOrder = 10,
 			delayTime = 0.2,
 			preferredOrientation = p1.tooltipOrientation,
@@ -56,19 +52,17 @@ return function(p1)
 		}
 		local Size = p1.size or UDim2.new(0, Size600, 0, Size600)
 		
-		return WithHoverTooltipFunction(Data, Data1, function(Callback, Callback1)
+		return WithHoverTooltipFunction({ useLargeDropShadow = true, bodyText = p1.hoverText }, config, function(Callback, Callback1)
 			-- upvalues: LuaAppGateTooltipPositionTracking (upval), UseRefResult (copy), ControlState (upval), UseRefResult1 (copy), ReactModule (upval), Size (copy), p1 (copy), GetFFlagTenFootUiSupportSortHeaderTooltipFunction (upval), UseCursorResult (copy), ImageSetLabel (upval), IconsActionsInfo (upval), EmphasisColor3 (copy), Interactable (upval), _Vector2 (upval)
-			local v1 = nil
-			local OnStateChanged = nil
 			if LuaAppGateTooltipPositionTracking then
-				v1 = function(p2)
+				local function v24(p2)
 					-- upvalues: UseRefResult (upval), Callback (copy)
 					if UseRefResult.current then
 						Callback(p2)
 					end
 				end
 				
-				OnStateChanged = function(p2, Hover)
+				local function OnStateChanged(p2, Hover)
 					-- upvalues: UseRefResult (upval), ControlState (upval), UseRefResult1 (upval), Callback (copy), Callback1 (copy)
 					UseRefResult.current = Hover == ControlState.Hover or Hover == ControlState.Selected
 					
@@ -78,8 +72,8 @@ return function(p1)
 					Callback1(p2, Hover)
 				end
 			else
-				v1 = Callback
-				OnStateChanged = Callback1
+				local v1: (any) -> () = Callback
+				local OnStateChanged: (any, any) -> () = Callback1
 			end
 			return ReactModule.createElement("Frame", {
 				Size = Size,

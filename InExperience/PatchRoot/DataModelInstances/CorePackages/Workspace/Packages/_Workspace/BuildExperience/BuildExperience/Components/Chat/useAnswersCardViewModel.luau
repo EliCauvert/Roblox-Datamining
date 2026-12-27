@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local LocalizationModule = require(Parent.Localization)
@@ -20,24 +17,24 @@ return function(Frame)
 	end, {})
 	local Rows = {}
 	
-	for _, Prompt in Frame.prompts do
-		local Answers = {}
+	for _, prompt in Frame.prompts do
+		local List = {}
 		
-		if Prompt.customResponseText == nil then
-			local SelectedOptionId = Prompt.selectedOptionId
+		if prompt.customResponseText == nil then
+			local SelectedOptionId = prompt.selectedOptionId
 			
-			for _, Option in Prompt.question.options do
-				if if typeof(SelectedOptionId) == "table" then table.find(SelectedOptionId, Option.id) ~= nil else SelectedOptionId == Option.id then
-					table.insert(Answers, {
-						title = Option.title,
-						description = if Option.description == "" then nil else Option.description
+			for _, option in prompt.question.options do
+				if if typeof(SelectedOptionId) == "table" then table.find(SelectedOptionId, option.id) ~= nil else SelectedOptionId == option.id then
+					table.insert(List, {
+						title = option.title,
+						description = if option.description == "" then nil else option.description
 					})
 				end
 			end
 		else
-			table.insert(Answers, { title = Prompt.customResponseText })
+			table.insert(List, { title = prompt.customResponseText })
 		end
-		table.insert(Rows, { question = Prompt.question.question, answers = Answers })
+		table.insert(Rows, { question = prompt.question.question, answers = List })
 	end
 	return {
 		LayoutOrder = Frame.LayoutOrder,

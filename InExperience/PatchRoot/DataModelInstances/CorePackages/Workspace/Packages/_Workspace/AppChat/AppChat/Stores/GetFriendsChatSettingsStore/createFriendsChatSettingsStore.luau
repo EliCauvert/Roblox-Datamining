@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -26,13 +23,7 @@ return function()
 		end
 		return DataResult ~= nil and (SignalResult ~= Enum.ChatRestrictionStatus.Unknown and (DataResult.isChatEnabled == true and SignalResult == Enum.ChatRestrictionStatus.NotRestricted))
 	end)
-	local Computed1 = SignalsModule.createComputed(function(p1): boolean
-		-- upvalues: FriendsChatMetadataStoreModule (copy), Signal3 (copy)
-		local DataResult = FriendsChatMetadataStoreModule.getCachedFriendsChatMetadata(p1).data(p1)
-		
-		return (DataResult ~= nil and (DataResult.isChatEnabled == true and DataResult.isGroupChatEnabledByPrivacySetting == "enabled")) ~= Signal3(p1)
-	end)
-	local Computed2 = SignalsModule.createComputed(function(p1)
+	local Computed1 = SignalsModule.createComputed(function(p1)
 		-- upvalues: FriendsChatMetadataStoreModule (copy)
 		local DataResult = FriendsChatMetadataStoreModule.getCachedFriendsChatMetadata(p1).data(p1)
 		
@@ -42,8 +33,13 @@ return function()
 	return {
 		getThirdPartyChatRestrictionStatus = Signal,
 		getChatEnabled = Computed,
-		getGroupChatEnabled = Computed1,
-		getChatUserMessagesEnabled = Computed2,
+		getGroupChatEnabled = SignalsModule.createComputed(function(p1): boolean
+			-- upvalues: FriendsChatMetadataStoreModule (copy), Signal3 (copy)
+			local DataResult = FriendsChatMetadataStoreModule.getCachedFriendsChatMetadata(p1).data(p1)
+			
+			return (DataResult ~= nil and (DataResult.isChatEnabled == true and DataResult.isGroupChatEnabledByPrivacySetting == "enabled")) ~= Signal3(p1)
+		end),
+		getChatUserMessagesEnabled = Computed1,
 		getRetrievalStatus = SignalsModule.createComputed(function(p1)
 			-- upvalues: FriendsChatMetadataStoreModule (copy), Signal1 (copy), RetrievalStatus (upval)
 			return if FriendsChatMetadataStoreModule.getCachedFriendsChatMetadata(p1).data(p1) == nil or Signal1(p1) == nil then RetrievalStatus.NotStarted else RetrievalStatus.Done
@@ -92,9 +88,9 @@ return function()
 			Signal2_2(false)
 		end,
 		dispose = if SharedFlagsModule.FFlagDebugFriendsChat then SignalsModule.createEffect(function(p1)
-			-- upvalues: FriendsChatMetadataStoreModule (copy), NewResult (upval), Computed (copy), Signal (copy), Computed2 (copy)
+			-- upvalues: FriendsChatMetadataStoreModule (copy), NewResult (upval), Computed (copy), Signal (copy), Computed1 (copy)
 			local DataResult = FriendsChatMetadataStoreModule.getCachedFriendsChatMetadata(p1).data(p1)
-			NewResult:debug(`Friends Chat eligibility: chatEnabled={tostring(Computed(p1))}` .. ` (accountChatEnabled={tostring(if DataResult then DataResult.isChatEnabled else nil)},` .. ` privacySetting={tostring(if DataResult then DataResult.isChatEnabledByPrivacySetting else nil)},` .. ` globalRules={tostring(if DataResult then DataResult.isChatEnabledByGlobalRules else nil)},` .. ` thirdPartyStatus={tostring(Signal(p1))});` .. ` chatUserMessagesEnabled={tostring(Computed2(p1))}`)
+			NewResult:debug(`Friends Chat eligibility: chatEnabled={tostring(Computed(p1))}` .. ` (accountChatEnabled={tostring(if DataResult then DataResult.isChatEnabled else nil)},` .. ` privacySetting={tostring(if DataResult then DataResult.isChatEnabledByPrivacySetting else nil)},` .. ` globalRules={tostring(if DataResult then DataResult.isChatEnabledByGlobalRules else nil)},` .. ` thirdPartyStatus={tostring(Signal(p1))});` .. ` chatUserMessagesEnabled={tostring(Computed1(p1))}`)
 		end) else function() end
 	}
 end

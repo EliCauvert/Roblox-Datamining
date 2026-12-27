@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -9,10 +6,9 @@ local LocalizationModule = require(Parent.Localization)
 local DataHydrationModule = require(Parent.DataHydration)
 local SignalsModule = require(Parent.Signals)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local UserProfilesModule = require(Parent.UserProfiles)
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
-local UseIsRobloxSubscriberFunction = UserProfilesModule.Hooks.useIsRobloxSubscriber
+local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local TrustedConnectionsStore = DataHydrationModule.TrustedConnections.TrustedConnectionsStore
 local View = FoundationModule.View
@@ -23,7 +19,7 @@ local BadgeShape = FoundationModule.Enums.BadgeShape
 local IconVariant = FoundationModule.Enums.IconVariant
 local IconPosition = FoundationModule.Enums.IconPosition
 local IconName = FoundationModule.Enums.IconName
-local List = {
+local list = {
 	{
 		key = "trusted",
 		testIdSuffix = "trusted",
@@ -47,14 +43,14 @@ local List = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), TrustedConnectionsStore (copy), SignalsModule (copy), UseSignalStateFunction (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), List (copy), Badge (copy), IconVariant (copy), IconPosition (copy), BadgeVariant (copy), BadgeSize (copy), BadgeShape (copy), View (copy)
+	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), TrustedConnectionsStore (copy), SignalsModule (copy), UseSignalStateFunction (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), list (copy), Badge (copy), IconVariant (copy), IconPosition (copy), BadgeVariant (copy), BadgeSize (copy), BadgeShape (copy), View (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		trusted = TextKeysModule.InsigniaTrusted,
 		verified = TextKeysModule.InsigniaVerified,
 		robloxPlus = TextKeysModule.InsigniaPlus,
 		robloxAdmin = TextKeysModule.InsigniaRobloxAdmin
 	})
-	local Data = {
+	local config = {
 		trusted = UseSignalStateFunction((ReactModule.useMemo(function()
 			-- upvalues: TrustedConnectionsStore (upval), SignalsModule (upval), p1 (copy)
 			local GetResult = TrustedConnectionsStore.get()
@@ -71,30 +67,26 @@ return function(p1)
 	local TestId = p1.testId or "--about-badges"
 	local Elements = {}
 	
-	for LayoutOrder, Value in List do
-		if Data[Value.key] then
-			Elements[Value.key] = ReactModule.createElement(Badge, {
+	for LayoutOrder, value in list do
+		if config[value.key] then
+			Elements[value.key] = ReactModule.createElement(Badge, {
 				LayoutOrder = LayoutOrder,
-				text = UseLocalizationResult[Value.key],
+				text = UseLocalizationResult[value.key],
 				icon = {
-					name = Value.icon,
+					name = value.icon,
 					variant = IconVariant.Regular,
 					position = IconPosition.Left
 				},
 				variant = BadgeVariant.Standard,
 				size = BadgeSize.Small,
 				shape = BadgeShape.Pill,
-				testId = `{TestId}--{Value.testIdSuffix}`
+				testId = `{TestId}--{value.testIdSuffix}`
 			})
 		end
 	end
-	if next(Elements) == nil then
-		return nil
-	else
-		return ReactModule.createElement(View, {
-			tag = "row wrap gap-small size-full-0 auto-y",
-			LayoutOrder = p1.layoutOrder,
-			testId = TestId
-		}, Elements)
-	end
+	return if next(Elements) == nil then nil else ReactModule.createElement(View, {
+		tag = "row wrap gap-small size-full-0 auto-y",
+		LayoutOrder = p1.layoutOrder,
+		testId = TestId
+	}, Elements)
 end

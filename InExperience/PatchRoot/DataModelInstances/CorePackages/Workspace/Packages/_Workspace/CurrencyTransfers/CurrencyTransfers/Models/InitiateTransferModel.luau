@@ -1,30 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
-local Parent = CurrencyTransfers.Parent
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local _ = require(CurrencyTransfers.types)
-local TModule = require(Parent.t)
+local TModule = require(CurrencyTransfers.Parent.t)
 local FFlagShowRemainingTransfersForNonPlusModule = require(CurrencyTransfers.Flags.FFlagShowRemainingTransfersForNonPlus)
 local TransferBenefitSourceModule = require(CurrencyTransfers.Enums.TransferBenefitSource)
-local Module = {}
+local InitiateTransferModelModule = {}
 
-function Module.new(p1)
-	-- upvalues: Module (copy)
-	assert(Module.isValid(p1))
-	Module.__index = Module
-	setmetatable(p1, Module)
+function InitiateTransferModelModule.new(p1)
+	-- upvalues: InitiateTransferModelModule (copy)
+	assert(InitiateTransferModelModule.isValid(p1))
+	InitiateTransferModelModule.__index = InitiateTransferModelModule
+	setmetatable(p1, InitiateTransferModelModule)
 	
 	return p1
 end
 
-function Module.mock(p1)
-	-- upvalues: Module (copy)
-	local p2 = p1 or {}
-	local RobuxTransfer = p2.robuxTransfer or {}
+function InitiateTransferModelModule.mock(p1)
+	-- upvalues: InitiateTransferModelModule (copy)
+	local P1 = p1 or {}
+	local RobuxTransfer = P1.robuxTransfer or {}
 	
-	return (Module.new({
-		transferRequestId = p2.transferRequestId or "RXT-1234567890",
+	return (InitiateTransferModelModule.new({
+		transferRequestId = P1.transferRequestId or "RXT-1234567890",
 		robuxTransfer = {
 			transferId = RobuxTransfer.transferId or 1234567890,
 			sender = RobuxTransfer.sender or {
@@ -40,21 +36,21 @@ function Module.mock(p1)
 				type = 1
 			}
 		},
-		userRelationshipDetail = p2.userRelationshipDetail or {
+		userRelationshipDetail = P1.userRelationshipDetail or {
 			mutualFriendsCount = 0,
 			userAccountSinceYear = 0,
 			areFriends = false
 		},
-		senderRobuxBalance = p2.senderRobuxBalance or 0
+		senderRobuxBalance = P1.senderRobuxBalance or 0
 	}))
 end
 
-function Module.format(p1)
-	-- upvalues: Module (copy), FFlagShowRemainingTransfersForNonPlusModule (copy), TransferBenefitSourceModule (copy)
+function InitiateTransferModelModule.format(p1)
+	-- upvalues: InitiateTransferModelModule (copy), FFlagShowRemainingTransfersForNonPlusModule (copy), TransferBenefitSourceModule (copy)
 	local RobuxTransfer = p1.robuxTransfer
 	local Sender = RobuxTransfer.sender
 	
-	return (Module.new({
+	return (InitiateTransferModelModule.new({
 		transferRequestId = p1.transferRequestId,
 		robuxTransfer = {
 			transferId = RobuxTransfer.transferId,
@@ -91,7 +87,7 @@ function Module.format(p1)
 	}))
 end
 
-Module.isValid = TModule.strictInterface({
+InitiateTransferModelModule.isValid = TModule.strictInterface({
 	transferRequestId = TModule.string,
 	robuxTransfer = TModule.strictInterface({
 		transferId = TModule.number,
@@ -126,4 +122,4 @@ Module.isValid = TModule.strictInterface({
 	numFreeTransfersRemaining = TModule.optional(TModule.number)
 })
 
-return Module
+return InitiateTransferModelModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local MotionModule = require(Parent.Motion)
 local ReactModule = require(Parent.React)
@@ -60,6 +57,8 @@ return function(Frame)
 			if ReducedMotion or not IsNotCurrentMatch or IsNotCurrentMatch1 then
 				UseStateResult2({ isAnimating = false, isMounted = IsOpen1 })
 				UseMotionResult2(if IsOpen1 then UseMemoResult.openAtOnce else UseMemoResult.closedAtOnce)
+				
+				return
 			else
 				local Open = if IsOpen1 then UseMemoResult.open else UseMemoResult.closed
 				UseStateResult2({ isMounted = true, isAnimating = true })
@@ -71,6 +70,8 @@ return function(Frame)
 						end
 					end
 				})
+				
+				return
 			end
 		elseif IsOpen1 and not IsOpen and (IsNotCurrentMatch or IsNotCurrentMatch1) then
 			UseRefResult3.current += 1

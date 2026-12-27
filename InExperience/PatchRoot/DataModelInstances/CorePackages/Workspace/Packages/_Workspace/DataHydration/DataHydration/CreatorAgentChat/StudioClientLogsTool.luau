@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.types)
 
-local function valueLooksLikeToolName(Text: string): boolean --[[ Line: 39 | Recovered 4 calls inlined by the compiler ]]
+local function _(Text: string): boolean
 	return typeof(Text) == "string" and string.lower(Text) == "ask_for_logs"
 end
 
-local function decodePersistedToolResultText(p1)
+local _ = function(p1)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(HttpService.JSONDecode, HttpService, p1)
 	
@@ -22,9 +19,9 @@ local function getPersistedToolResultText(ToolCall)
 	end
 	local List = {}
 	
-	for _, Value in ToolCall.content do
-		if Value.type == "content" and Value.content ~= nil then
-			local Content = Value.content
+	for _, value in ToolCall.content do
+		if value.type == "content" and value.content ~= nil then
+			local Content = value.content
 			
 			if Content.type == "text" and typeof(Content.text) == "string" then
 				local Success, Result = pcall(HttpService.JSONDecode, HttpService, Content.text)
@@ -51,7 +48,6 @@ return {
 		}
 	},
 	toolCallLooksLikeClientLogsRequest = function(p1): boolean
-		-- upvalues: valueLooksLikeToolName (copy)
 		local Kind: string = p1.kind
 		
 		if typeof(Kind) ~= "string" or string.lower(Kind) ~= "ask_for_logs" then
@@ -64,62 +60,62 @@ return {
 					return false
 				end
 				local Name: string = RawInput.name
-				local ValueLooksLikeToolNameResult: boolean = valueLooksLikeToolName(Name)
+				local IsAskForLogs: boolean = typeof(Name) == "string" and string.lower(Name) == "ask_for_logs"
 				
-				if not ValueLooksLikeToolNameResult then
+				if not IsAskForLogs then
 					local ToolName: string = RawInput.toolName
-					ValueLooksLikeToolNameResult = valueLooksLikeToolName(ToolName)
+					IsAskForLogs = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_for_logs"
 				end
-				return ValueLooksLikeToolNameResult
+				return IsAskForLogs
 			end
 		end
 		return true
 	end,
 	findClientLogsRequestInTurnState = function(p1, p2)
-		-- upvalues: getPersistedToolResultText (copy), valueLooksLikeToolName (copy)
+		-- upvalues: getPersistedToolResultText (copy)
 		local List = {}
 		
-		for ToolCall in p1.toolCalls do
-			table.insert(List, ToolCall)
+		for toolCall in p1.toolCalls do
+			table.insert(List, toolCall)
 		end
 		table.sort(List)
-		local ToolCall1 = nil
+		local ToolCall = nil
 		
-		for _, Value in List do
-			if not p2 or not p2[Value] then
-				ToolCall1 = p1.toolCalls[Value]
+		for _, value in List do
+			local IsCompleted = p2 and p2[value]
+			
+			if not IsCompleted then
+				ToolCall = p1.toolCalls[value]
+				IsCompleted = ToolCall.status == "completed" or ToolCall.status == "failed" or ToolCall.status == "cancelled" or getPersistedToolResultText(ToolCall) ~= nil
+			end
+			if not IsCompleted then
+				local Kind: string = ToolCall.kind
+				local IsAskForLogs: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_for_logs"
 				
-				if ToolCall1.status ~= "completed" and ToolCall1.status ~= "failed" and ToolCall1.status ~= "cancelled" and getPersistedToolResultText(ToolCall1) == nil then
-					local Kind: string = ToolCall1.kind
-					local Flag = nil
+				if not IsAskForLogs then
+					local Title: string = ToolCall.title
+					IsAskForLogs = typeof(Title) == "string" and string.lower(Title) == "ask_for_logs"
+				end
+				local IsAskForLogs1 = nil
+				if IsAskForLogs then
+					IsAskForLogs1 = true
+				else
+					local RawInput = ToolCall.rawInput
 					
-					if typeof(Kind) ~= "string" or string.lower(Kind) ~= "ask_for_logs" then
-						local Title: string = ToolCall1.title
+					if typeof(RawInput) == "table" then
+						local Name: string = RawInput.name
+						IsAskForLogs1 = typeof(Name) == "string" and string.lower(Name) == "ask_for_logs"
 						
-						if typeof(Title) ~= "string" or string.lower(Title) ~= "ask_for_logs" then
-							local RawInput = ToolCall1.rawInput
-							
-							if typeof(RawInput) == "table" then
-								local Name: string = RawInput.name
-								Flag = valueLooksLikeToolName(Name)
-								
-								if not Flag then
-									local ToolName: string = RawInput.toolName
-									Flag = valueLooksLikeToolName(ToolName)
-								end
-							else
-								Flag = false
-							end
-							if Flag then
-								return Value, ToolCall1.rawInput, ToolCall1.turnId, ToolCall1.referenceId
-							end
-							continue
+						if not IsAskForLogs1 then
+							local ToolName: string = RawInput.toolName
+							IsAskForLogs1 = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_for_logs"
 						end
+					else
+						IsAskForLogs1 = false
 					end
-					Flag = true
-					if Flag then
-						return Value, ToolCall1.rawInput, ToolCall1.turnId, ToolCall1.referenceId
-					end
+				end
+				if IsAskForLogs1 then
+					return value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
 				end
 			end
 		end

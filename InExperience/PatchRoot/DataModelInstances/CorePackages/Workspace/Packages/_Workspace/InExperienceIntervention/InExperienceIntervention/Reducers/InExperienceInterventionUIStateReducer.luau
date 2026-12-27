@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
-local Parent = InExperienceIntervention.Parent
+﻿local InExperienceIntervention = script:FindFirstAncestor("InExperienceIntervention")
 local _ = require(InExperienceIntervention.Utils.Types)
-local Constants = require(Parent.InterventionShared).Utils.Constants
+local Constants = require(InExperienceIntervention.Parent.InterventionShared).Utils.Constants
 local UIStateActions = Constants.UIStateActions
 local ChatInterventionUIRateLimitWindowSec = game:DefineFastInt("ChatInterventionUIRateLimitWindowSec", 5)
 local RateLimitNudgeToast = game:DefineFastFlag("RateLimitNudgeToast", false)
@@ -18,17 +14,17 @@ return function(Tbl, p1)
 	local Type = p1.type
 	local IsUnixTimestampBelow = DateTime.now().UnixTimestamp - Tbl.dispatchTimestamp < ChatInterventionUIRateLimitWindowSec
 	local IsTreatmentTypeMatch = p1.treatmentType == Tbl.treatmentType
-	local Enabled = false
+	local v1 = false
 	
 	if RateLimitTimeoutToast then
 		local IsTreatmentTypeMatch1: boolean = p1.treatmentType == Constants.TreatmentType.ChatTimeoutChatAttempt and Tbl.treatmentType == Constants.TreatmentType.ChatTimeoutGameJoin or p1.treatmentType == Constants.TreatmentType.ChatTimeoutGameJoin and Tbl.treatmentType == Constants.TreatmentType.ChatTimeoutChatAttempt
 		local IsTreatmentTypeMatch2: boolean = p1.treatmentType == Constants.TreatmentType.ChatTimeoutChatAttempt or p1.treatmentType == Constants.TreatmentType.ChatTimeoutGameJoin
-		Enabled = IsTreatmentTypeMatch and IsTreatmentTypeMatch2 or IsTreatmentTypeMatch1
+		v1 = IsTreatmentTypeMatch and IsTreatmentTypeMatch2 or IsTreatmentTypeMatch1
 	end
 	local IsTreatmentTypeMatch3: boolean = if RateLimitNudgeToast then p1.treatmentType == Constants.TreatmentType.ChatNudgeToast and IsTreatmentTypeMatch else false
 	local IsTreatmentTypeMatch4: boolean = if RateLimitNudgeDialog then p1.treatmentType == Constants.TreatmentType.ChatNudgeDialog and IsTreatmentTypeMatch else false
 	local IsTreatmentTypeMatch5: boolean = if RateLimitTimeoutDialog then p1.treatmentType == Constants.TreatmentType.ChatTimeoutDialog and IsTreatmentTypeMatch else false
-	local IsUnixTimestampBelow1: boolean = if Enabled or IsTreatmentTypeMatch3 or IsTreatmentTypeMatch4 then IsUnixTimestampBelow else IsTreatmentTypeMatch5 and IsUnixTimestampBelow
+	local IsUnixTimestampBelow1: boolean = if v1 or IsTreatmentTypeMatch3 or IsTreatmentTypeMatch4 then IsUnixTimestampBelow else IsTreatmentTypeMatch5 and IsUnixTimestampBelow
 	
 	if Type == UIStateActions.ToggleNotificationDialog and not IsUnixTimestampBelow1 then
 		Copy.isShown = p1.isShown

@@ -1,15 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local AppStorageService = game:GetService("AppStorageService")
 local MessageBusService = game:GetService("MessageBusService")
 local Parent1 = Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local ReactModule = require(Parent1.React)
 local DashModule = require(Parent1.Dash)
-local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
-local SocialCommonModule = require(Parent1.SocialCommon)
 local SocialLuaAnalyticsModule = require(Parent1.SocialLuaAnalytics)
 local AnalyticsFactory = SocialLuaAnalyticsModule.Analytics.AnalyticsFactory
 local DefaultAnalyticsService = SocialLuaAnalyticsModule.Analytics.DefaultAnalyticsService
@@ -17,10 +12,10 @@ local EventTypes = SocialLuaAnalyticsModule.Analytics.Enums.EventTypes
 local Contexts = SocialLuaAnalyticsModule.Analytics.Enums.Contexts
 local UseFetchContactImporterInfoOnceFunction = require(Parent.Utils).useFetchContactImporterInfoOnce
 local UseAutoSyncContactsFunction = require(Parent.Utils).useAutoSyncContacts
-local UserIdExistsFunction = SocialCommonModule.Utils.userIdExists
+local UserIdExistsFunction = require(Parent1.SocialCommon).Utils.userIdExists
 local PermissionsProtocol = require(Parent1.PermissionsProtocol).PermissionsProtocol
 local UserProfilesModule = require(Parent1.UserProfiles)
-local UseLocalUserIdFunction = RobloxAppHooksModule.useLocalUserId
+local UseLocalUserIdFunction = require(Parent1.RobloxAppHooks).useLocalUserId
 local UniversalAppPolicy = DependenciesModule.UniversalAppPolicy
 local GetAppFeaturePoliciesFunction = require(Parent1.UniversalAppPolicy).getAppFeaturePolicies
 local EarlierFetchTimeForFriendsCarouselV1 = game:DefineFastFlag("EarlierFetchTimeForFriendsCarousel_v1", false)
@@ -66,22 +61,21 @@ end)(function(p1)
 		end, {})
 	end
 	if PrefetchProfileNamesOnStartupV2 then
-		local Friends1 = Friends
 		ReactModule.useEffect(function()
-			-- upvalues: UserIdExistsFunction (upval), UseLocalUserIdResult (copy), Friends1 (copy), GetResult1 (upval)
+			-- upvalues: UserIdExistsFunction (upval), UseLocalUserIdResult (copy), Friends (copy), GetResult1 (upval)
 			if UserIdExistsFunction(UseLocalUserIdResult) then
 				local List = { (tostring(UseLocalUserIdResult)) }
 				
-				if Friends1 then
-					for _, Value in Friends1 do
-						if Value and Value.id then
-							table.insert(List, (tostring(Value.id)))
+				if Friends then
+					for _, friend in Friends do
+						if friend and friend.id then
+							table.insert(List, (tostring(friend.id)))
 						end
 					end
 				end
 				GetResult1.fetchNamesByUserIds(List)
 			end
-		end, { UseLocalUserIdResult, Friends1 })
+		end, { UseLocalUserIdResult, Friends })
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: GetAppFeaturePoliciesFunction (upval), FriendsRecommendationsStore (upval), DataSource (upval)

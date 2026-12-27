@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RoactModule = require(Parent.Roact)
 local WithLocalizationFunction = require(Parent.Localization).withLocalization
@@ -128,64 +125,60 @@ return function(p1)
 		if p1.rightPaddingOverride ~= nil then
 			_UDim1 = UDim.new(0, p1.rightPaddingOverride)
 		end
-		local MapResult = if FFlagAppIaScrollAway and not IsInExperienceScreenProps and AppNavBarModule.getScrollAwayEnabled() then VisibilityControl.getHeaderBinding():map(function(A: number): UDim2
+		local MapResult = if FFlagAppIaScrollAway and not IsInExperienceScreenProps and AppNavBarModule.getScrollAwayEnabled() then VisibilityControl.getHeaderBinding():map(function(p3: number): UDim2
 			-- upvalues: TopBarHeightScreenProps (upval)
-			return UDim2.new(0, 0, 0, (A - 1) * (TopBarHeightScreenProps + 36))
+			return UDim2.new(0, 0, 0, (p3 - 1) * (TopBarHeightScreenProps + 36))
 		end) else nil
 		local NoHasRenderCenter1: boolean = FlyoutSidePanelIXP.isFlyoutSidePanelEnabled() and (not IsInExperienceScreenProps and NoHasRenderCenter)
 		
-		if NavigateToRootStackScreenProps then
-			return RoactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				LayoutOrder = -1,
-				Size = UDim2.new(1, 0, 0, TopBarHeightScreenProps),
-				ZIndex = if FFlagAppIaScrollAway then 2 else nil,
-				Position = if FFlagAppIaScrollAway then MapResult else nil
-			}, {
-				BackgroundSlot = if UseThemeBackgroundResult then RoactModule.createElement(ThemeBackgroundModule.ThemeBackgroundHeaderSlot) else nil,
-				headerBar = WithStyleFunction(function(p3)
-					-- upvalues: RoactModule (upval), HeaderBar (upval), p1 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoOpt (ref), v38 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
-					return RoactModule.createElement(HeaderBar, {
-						title = if p1.conversationId or NoHasRenderCenter1 then nil else HeaderText1,
-						barHeight = TopBarHeightScreenProps,
-						renderLeft = if p1.conversationId then nil else NoOpt,
-						isSecondary = p1.isSecondary,
-						renderCenter = if p1.conversationId then v38 else RenderCenter,
-						renderRight = if p1.conversationId then nil else RenderRight,
-						paddingLeft = _UDim,
-						paddingRight = _UDim1,
-						isTitleCentered = not p1.isTitleLeftAligned,
-						contentPaddingRight = UDim.new(0, 0),
-						backgroundTransparency = if UseThemeBackgroundResult then 1 elseif FFlagAppIaScrollAway and not IsInExperienceScreenProps and not p1.isDialog then nil else p3.Tokens.Color.None.Transparency
-					})
-				end)
-			})
-		else
-			return RoactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				LayoutOrder = -1,
-				Size = UDim2.new(1, 0, 0, TopBarHeightScreenProps),
-				ZIndex = if FFlagAppIaScrollAway then 2 else nil,
-				Position = if FFlagAppIaScrollAway then MapResult else nil
-			}, {
-				BackgroundSlot = if UseThemeBackgroundResult then RoactModule.createElement(ThemeBackgroundModule.ThemeBackgroundHeaderSlot) else nil,
-				headerBar = WithStyleFunction(function(p3)
-					-- upvalues: RoactModule (upval), HeaderBar (upval), p1 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoHasRenderCenter (copy), NoOpt (ref), v38 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
-					return RoactModule.createElement(HeaderBar, {
-						title = if p1.conversationId or NoHasRenderCenter1 then nil else HeaderText1,
-						barHeight = TopBarHeightScreenProps,
-						renderLeft = if p1.conversationId then nil elseif NoHasRenderCenter then nil else NoOpt or nil,
-						isSecondary = p1.isSecondary,
-						renderCenter = if p1.conversationId then v38 else RenderCenter,
-						renderRight = if p1.conversationId then nil else RenderRight,
-						paddingLeft = _UDim,
-						paddingRight = _UDim1,
-						isTitleCentered = not p1.isTitleLeftAligned,
-						contentPaddingRight = UDim.new(0, 0),
-						backgroundTransparency = if UseThemeBackgroundResult then 1 elseif FFlagAppIaScrollAway and not IsInExperienceScreenProps and not p1.isDialog then nil else p3.Tokens.Color.None.Transparency
-					})
-				end)
-			})
-		end
+		return if NavigateToRootStackScreenProps then RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			LayoutOrder = -1,
+			Size = UDim2.new(1, 0, 0, TopBarHeightScreenProps),
+			ZIndex = if FFlagAppIaScrollAway then 2 else nil,
+			Position = if FFlagAppIaScrollAway then MapResult else nil
+		}, {
+			BackgroundSlot = if UseThemeBackgroundResult then RoactModule.createElement(ThemeBackgroundModule.ThemeBackgroundHeaderSlot) else nil,
+			headerBar = WithStyleFunction(function(p3)
+				-- upvalues: RoactModule (upval), HeaderBar (upval), p1 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoOpt (ref), v38 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
+				return RoactModule.createElement(HeaderBar, {
+					title = if p1.conversationId or NoHasRenderCenter1 then nil else HeaderText1,
+					barHeight = TopBarHeightScreenProps,
+					renderLeft = if p1.conversationId then nil else NoOpt,
+					isSecondary = p1.isSecondary,
+					renderCenter = if p1.conversationId then v38 else RenderCenter,
+					renderRight = if p1.conversationId then nil else RenderRight,
+					paddingLeft = _UDim,
+					paddingRight = _UDim1,
+					isTitleCentered = not p1.isTitleLeftAligned,
+					contentPaddingRight = UDim.new(0, 0),
+					backgroundTransparency = if UseThemeBackgroundResult then 1 elseif FFlagAppIaScrollAway and not IsInExperienceScreenProps and not p1.isDialog then nil else p3.Tokens.Color.None.Transparency
+				})
+			end)
+		}) else RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			LayoutOrder = -1,
+			Size = UDim2.new(1, 0, 0, TopBarHeightScreenProps),
+			ZIndex = if FFlagAppIaScrollAway then 2 else nil,
+			Position = if FFlagAppIaScrollAway then MapResult else nil
+		}, {
+			BackgroundSlot = if UseThemeBackgroundResult then RoactModule.createElement(ThemeBackgroundModule.ThemeBackgroundHeaderSlot) else nil,
+			headerBar = WithStyleFunction(function(p3)
+				-- upvalues: RoactModule (upval), HeaderBar (upval), p1 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoHasRenderCenter (copy), NoOpt (ref), v38 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
+				return RoactModule.createElement(HeaderBar, {
+					title = if p1.conversationId or NoHasRenderCenter1 then nil else HeaderText1,
+					barHeight = TopBarHeightScreenProps,
+					renderLeft = if p1.conversationId then nil elseif NoHasRenderCenter then nil else NoOpt or nil,
+					isSecondary = p1.isSecondary,
+					renderCenter = if p1.conversationId then v38 else RenderCenter,
+					renderRight = if p1.conversationId then nil else RenderRight,
+					paddingLeft = _UDim,
+					paddingRight = _UDim1,
+					isTitleCentered = not p1.isTitleLeftAligned,
+					contentPaddingRight = UDim.new(0, 0),
+					backgroundTransparency = if UseThemeBackgroundResult then 1 elseif FFlagAppIaScrollAway and not IsInExperienceScreenProps and not p1.isDialog then nil else p3.Tokens.Color.None.Transparency
+				})
+			end)
+		})
 	end)
 end

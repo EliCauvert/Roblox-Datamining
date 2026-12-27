@@ -1,27 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local GameSettings = UserSettings().GameSettings
+﻿local GameSettings = UserSettings().GameSettings
 local SettingsServiceModule = require(game:GetService("CorePackages").Workspace.Packages.SettingsService)
 local ValueChangedSignal = SettingsServiceModule.ValueChangedSignal
 local AvailabilitySignal = SettingsServiceModule.AvailabilitySignal
 local SettingEnum = SettingsServiceModule.SettingEnum
-local LayoutOrder = require(script:FindFirstAncestor("Settings").Integrations.Constants).GAMESETTINGS.LAYOUT_ORDER
+local LAYOUTORDER = require(script:FindFirstAncestor("Settings").Integrations.Constants).GAMESETTINGS.LAYOUT_ORDER
 
-local function CameraInvertedValue()
+local function _()
 	-- upvalues: ValueChangedSignal (copy), GameSettings (copy)
 	local NewValueChangedSignal = ValueChangedSignal.new(GameSettings.CameraYInverted)
 	NewValueChangedSignal:connect(function(CameraYInverted)
 		-- upvalues: GameSettings (upval)
 		if GameSettings.CameraYInverted ~= CameraYInverted then
 			GameSettings.CameraYInverted = CameraYInverted
+			
+			return
 		end
 	end, true)
 	
 	return NewValueChangedSignal
 end
 
-local function CameraInvertedAvailability()
+local _ = function()
 	-- upvalues: AvailabilitySignal (copy), GameSettings (copy)
 	local NewAvailabilitySignal = AvailabilitySignal.new(GameSettings.IsUsingCameraYInverted)
 	GameSettings.Changed:Connect(function(p1)
@@ -34,7 +33,7 @@ local function CameraInvertedAvailability()
 	return NewAvailabilitySignal
 end
 
-local Module = {
+local CameraInvertedModule = {
 	id = "camera-inverted",
 	label = "CoreScripts.InGameMenu.GameSettings.InvertedCamera",
 	alreadyLocalized = false,
@@ -45,9 +44,11 @@ NewValueChangedSignal:connect(function(CameraYInverted)
 	-- upvalues: GameSettings (copy)
 	if GameSettings.CameraYInverted ~= CameraYInverted then
 		GameSettings.CameraYInverted = CameraYInverted
+		
+		return
 	end
 end, true)
-Module.onChanged = NewValueChangedSignal
+CameraInvertedModule.onChanged = NewValueChangedSignal
 local NewAvailabilitySignal = AvailabilitySignal.new(GameSettings.IsUsingCameraYInverted)
 GameSettings.Changed:Connect(function(p1)
 	-- upvalues: NewAvailabilitySignal (copy), GameSettings (copy)
@@ -55,7 +56,7 @@ GameSettings.Changed:Connect(function(p1)
 		NewAvailabilitySignal:set(GameSettings.IsUsingCameraYInverted)
 	end
 end)
-Module.availability = NewAvailabilitySignal
-Module.layoutOrder = LayoutOrder.CameraInvertedFrame
+CameraInvertedModule.availability = NewAvailabilitySignal
+CameraInvertedModule.layoutOrder = LAYOUTORDER.CameraInvertedFrame
 
-return Module
+return CameraInvertedModule

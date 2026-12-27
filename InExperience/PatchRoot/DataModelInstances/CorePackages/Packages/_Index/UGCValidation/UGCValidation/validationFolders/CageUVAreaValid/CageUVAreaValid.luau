@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -17,8 +14,8 @@ return {
 	expectedFailures = {},
 	run = function(p1, p2)
 		-- upvalues: UGCValidationService (copy), ErrorSourceStringsModule (copy)
-		for PartName, Value in p2.outerCagesData do
-			if not UGCValidationService:ValidateEditableMeshCageUVTriangleArea(Value.editable) then
+		for PartName, value in p2.outerCagesData do
+			if not UGCValidationService:ValidateEditableMeshCageUVTriangleArea(value.editable) then
 				p1:fail(ErrorSourceStringsModule.Keys.CageUV_ZeroAreaTriangle, { partName = PartName })
 			end
 		end

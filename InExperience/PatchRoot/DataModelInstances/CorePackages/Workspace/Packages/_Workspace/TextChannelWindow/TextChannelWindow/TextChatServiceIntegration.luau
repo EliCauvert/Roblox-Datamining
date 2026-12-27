@@ -1,24 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local MessageModule = require(script.Parent.Message)
+﻿local MessageModule = require(script.Parent.Message)
 
 return {
 	mapTextChatMessage = function(p1, p2)
 		-- upvalues: MessageModule (copy)
-		if p1.TextSource then
-			return MessageModule.createUserMessageFromTextChatMessage(p1, p2)
-		else
-			return MessageModule.createSystemMessageFromTextChatMessage(p1)
-		end
+		return if p1.TextSource then MessageModule.createUserMessageFromTextChatMessage(p1, p2) else MessageModule.createSystemMessageFromTextChatMessage(p1)
 	end,
 	mapSendingMessage = function(p1, p2)
 		-- upvalues: MessageModule (copy)
 		return MessageModule.createUserMessageFromTextChatMessage(p1, p2)
 	end,
 	applyMessage = function(Tbl, p1)
-		for i, Value in Tbl do
-			if Value.messageId == p1.messageId then
+		for i, value in Tbl do
+			if value.messageId == p1.messageId then
 				local Copy = table.clone(Tbl)
 				
 				if p1.content == "" then

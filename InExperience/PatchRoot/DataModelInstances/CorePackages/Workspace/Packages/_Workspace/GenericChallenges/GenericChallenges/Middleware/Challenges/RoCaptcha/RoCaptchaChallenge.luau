@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
+﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local Parent = GenericChallenges.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -50,6 +47,8 @@ return function(p1)
 			end
 			if UseRefResult.current then
 				UseRefResult.current()
+				
+				return
 			end
 		else
 			UseResult(RoCaptchaChallengeContextModule.ChallengeDisplayed)
@@ -85,13 +84,9 @@ return function(p1)
 		end
 	end, { UseResult })
 	
-	if UseMemoResult == nil then
-		return nil
-	else
-		return ReactModule.createElement(RoCaptchaChallengeViewModule, {
-			onJoin = UseResult1,
-			onAbandon = UseResult2,
-			waitForFrame = p1.waitForFrame
-		})
-	end
+	return if UseMemoResult == nil then nil else ReactModule.createElement(RoCaptchaChallengeViewModule, {
+		onJoin = UseResult1,
+		onAbandon = UseResult2,
+		waitForFrame = p1.waitForFrame
+	})
 end

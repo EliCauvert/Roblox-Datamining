@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local PromiseUtilities = require(Parent.AppCommonLib).Utils.PromiseUtilities
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
 local GameDetailRoduxModule = require(Parent.GameDetailRodux)
@@ -20,105 +17,102 @@ local PromiseModule = require(Parent.Promise)
 local FFlagLuaAppPlayButtonCoalescePlayabilityFetch = require(Parent.SharedFlags).FFlagLuaAppPlayButtonCoalescePlayabilityFetch
 local GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction = require(Parent.SharedFlags).GetFIntLuaAppThrottleRefreshPlayabilityIntervalSeconds
 local RunService = game:GetService("RunService")
-local Meta = setmetatable({}, { __mode = "k" })
+local self = setmetatable({}, { __mode = "k" })
 
-local function hasInFlightBatch(p1, p2): boolean --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Meta (copy)
-	local Entry = Meta[p1]
+local function _(p1, p2): boolean
+	-- upvalues: self (copy)
+	local SelfEntry = self[p1]
 	
-	return Entry ~= nil and Entry[p2] ~= nil
+	return SelfEntry ~= nil and SelfEntry[p2] ~= nil
 end
 
 local function startInFlightBatch(Key, Key1)
-	-- upvalues: Meta (copy)
-	local Entry = Meta[Key]
+	-- upvalues: self (copy)
+	local SelfEntry = self[Key]
 	
-	if Entry == nil then
-		Entry = {}
-		Meta[Key] = Entry
+	if SelfEntry == nil then
+		SelfEntry = {}
+		self[Key] = SelfEntry
 	end
-	local Entry1 = Entry[Key1]
+	local SelfEntry1 = SelfEntry[Key1]
 	
-	if Entry1 == nil then
-		Entry1 = { count = 0, hadFailure = false }
-		Entry[Key1] = Entry1
+	if SelfEntry1 == nil then
+		SelfEntry1 = { count = 0, hadFailure = false }
+		SelfEntry[Key1] = SelfEntry1
 	end
-	Entry1.count += 1
+	SelfEntry1.count += 1
 end
 
-local function finishInFlightBatch(p1, Key, p2) --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Meta (copy)
-	local Entry = Meta[p1]
-	local Entry1 = if Entry then Entry[Key] else nil
+local _ = function(p1, Key, p2)
+	-- upvalues: self (copy)
+	local SelfEntry = self[p1]
+	local SelfEntry1 = if SelfEntry then SelfEntry[Key] else nil
 	
-	if Entry == nil or Entry1 == nil then
+	if SelfEntry == nil or SelfEntry1 == nil then
 		return p2
 	end
-	Entry1.count -= 1
+	SelfEntry1.count -= 1
 	
 	if not p2 then
-		Entry1.hadFailure = true
+		SelfEntry1.hadFailure = true
 	end
-	if Entry1.count > 0 then
+	if SelfEntry1.count > 0 then
 		return false
 	else
-		Entry[Key] = nil
+		SelfEntry[Key] = nil
 		
-		return not Entry1.hadFailure
+		return not SelfEntry1.hadFailure
 	end
 end
 
-local function hasContentMaturity(p1, p2): boolean
+local function hasContentMaturity(State, p1): boolean
 	-- upvalues: DataHydrationModule (copy)
-	local AgeRecommendation = p1.AgeRecommendations and p1.AgeRecommendations[p2]
+	local AgeRecommendation = State.AgeRecommendations and State.AgeRecommendations[p1]
 	
 	if AgeRecommendation and AgeRecommendation.summary and AgeRecommendation.summary.ageRecommendation and AgeRecommendation.summary.ageRecommendation.contentMaturity then
 		return true
 	else
-		local DataResult = DataHydrationModule.Game.getGameInfoStore(false).getGameInfo(p2).data(false)
+		local DataResult = DataHydrationModule.Game.getGameInfoStore(false).getGameInfo(p1).data(false)
 		
 		return DataResult ~= nil and DataResult.contentMaturity ~= nil
 	end
 end
 
-local function shouldFetchAgeRecommendations(State, p1, PlayabilityStatus): boolean --[[ Line: 87 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1, p2, ContextualPlayabilityAgeRecommendationParentalControls): boolean
 	-- upvalues: PlayabilityStatusEnum (copy), hasContentMaturity (copy)
-	return PlayabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls and not hasContentMaturity(State, p1)
+	return ContextualPlayabilityAgeRecommendationParentalControls == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls and not hasContentMaturity(p1, p2)
 end
 
 local function playButtonDataFetchPromises(p1, p2, p3, p4, p5)
-	-- upvalues: ApiFetchGameDetails (copy), RetrievalStatus (copy), FetchGamePlayabilityAndProductInfo (copy), PlayabilityStatusEnum (copy), hasContentMaturity (copy), ApiFetchAgeRecommendations (copy), PromiseModule (copy), ApiFetchShowAgeVerificationOverlay (copy), FetchUserGameVotes (copy), shouldFetchAgeRecommendations (copy)
-	local DispatchResults = {}
+	-- upvalues: ApiFetchGameDetails (copy), RetrievalStatus (copy), FetchGamePlayabilityAndProductInfo (copy), PlayabilityStatusEnum (copy), hasContentMaturity (copy), ApiFetchAgeRecommendations (copy), PromiseModule (copy), ApiFetchShowAgeVerificationOverlay (copy), FetchUserGameVotes (copy)
+	local List = {}
 	
 	if ApiFetchGameDetails.GetFetchingStatus(p2:getState(), p3) ~= RetrievalStatus.Fetching and (p4 or p2:getState().GameDetails[p3] == nil) then
-		table.insert(DispatchResults, p2:dispatch(ApiFetchGameDetails.Fetch(p1, { p3 })))
+		table.insert(List, p2:dispatch(ApiFetchGameDetails.Fetch(p1, { p3 })))
 	end
 	local FetchingStatus = FetchGamePlayabilityAndProductInfo.GetFetchingStatus(p2:getState(), p3)
 	
 	if p4 or p5 or FetchingStatus == RetrievalStatus.NotStarted or FetchingStatus == RetrievalStatus.Failed then
-		table.insert(DispatchResults, (p2:dispatch(FetchGamePlayabilityAndProductInfo.Fetch(p1, p3)):andThen(function(Result)
-			-- upvalues: p2 (copy), p3 (copy), PlayabilityStatusEnum (upval), hasContentMaturity (upval), ApiFetchAgeRecommendations (upval), p1 (copy), PromiseModule (upval), shouldFetchAgeRecommendations (upval)
+		table.insert(List, (p2:dispatch(FetchGamePlayabilityAndProductInfo.Fetch(p1, p3)):andThen(function(Result)
+			-- upvalues: p2 (copy), p3 (copy), PlayabilityStatusEnum (upval), hasContentMaturity (upval), ApiFetchAgeRecommendations (upval), p1 (copy), PromiseModule (upval)
 			local State = p2:getState()
+			local Inverted: boolean = Result == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls and not hasContentMaturity(State, p3)
 			
-			if shouldFetchAgeRecommendations(State, p3, Result) then
-				return p2:dispatch(ApiFetchAgeRecommendations.Fetch(p1, p3))
-			else
-				return PromiseModule.resolve(Result)
-			end
+			return if Inverted then p2:dispatch(ApiFetchAgeRecommendations.Fetch(p1, p3)) else PromiseModule.resolve(Result)
 		end)))
 	end
 	if game:GetEngineFeature("VoiceChatSupported") and ApiFetchShowAgeVerificationOverlay.GetFetchingStatus(p2:getState(), p3) ~= RetrievalStatus.Fetching and (p4 or p2:getState().ShowAgeVerificationOverlay[p3] == nil) then
-		table.insert(DispatchResults, p2:dispatch(ApiFetchShowAgeVerificationOverlay.Fetch(p1, p3)))
+		table.insert(List, p2:dispatch(ApiFetchShowAgeVerificationOverlay.Fetch(p1, p3)))
 	end
 	if FetchUserGameVotes.GetFetchingStatus(p2:getState(), p3) ~= RetrievalStatus.Fetching and (p4 or p2:getState().UserGameVotes[p3] == nil) then
 		p2:dispatch(FetchUserGameVotes.Fetch(p1, p3))
 	end
-	return DispatchResults
+	return List
 end
 
 return {
 	IsLoading = function(p1, p2): boolean
-		-- upvalues: ApiFetchGameDetails (copy), RetrievalStatus (copy), FetchGamePlayabilityAndProductInfo (copy), PlayabilityStatusEnum (copy), hasContentMaturity (copy), ApiFetchAgeRecommendations (copy), ApiFetchShowAgeVerificationOverlay (copy), shouldFetchAgeRecommendations (copy)
+		-- upvalues: ApiFetchGameDetails (copy), RetrievalStatus (copy), FetchGamePlayabilityAndProductInfo (copy), PlayabilityStatusEnum (copy), hasContentMaturity (copy), ApiFetchAgeRecommendations (copy), ApiFetchShowAgeVerificationOverlay (copy)
 		local FetchingStatus = ApiFetchGameDetails.GetFetchingStatus(p1, p2)
 		
 		if FetchingStatus == RetrievalStatus.NotStarted or FetchingStatus == RetrievalStatus.Fetching then
@@ -131,7 +125,7 @@ return {
 		end
 		local PlayabilityStatusEntry = p1.PlayabilityStatus and p1.PlayabilityStatus[p2]
 		
-		if PlayabilityStatusEntry and shouldFetchAgeRecommendations(p1, p2, PlayabilityStatusEntry.playabilityStatus) then
+		if PlayabilityStatusEntry and (PlayabilityStatusEntry.playabilityStatus == PlayabilityStatusEnum.ContextualPlayabilityAgeRecommendationParentalControls and not hasContentMaturity(p1, p2)) then
 			local FetchingStatus2 = ApiFetchAgeRecommendations.GetFetchingStatus(p1, p2)
 			
 			if FetchingStatus2 == RetrievalStatus.NotStarted or FetchingStatus2 == RetrievalStatus.Fetching then
@@ -148,9 +142,9 @@ return {
 		return false
 	end,
 	Fetch = function(p1, p2, p3)
-		-- upvalues: NextDataExpirationTimeReducer (copy), ExpirationTimeNamespace (copy), FFlagLuaAppPlayButtonCoalescePlayabilityFetch (copy), Meta (copy), playButtonDataFetchPromises (copy), RunService (copy), startInFlightBatch (copy), PromiseUtilities (copy), GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction (copy), SetNextDataExpirationTimeFunction (copy), hasInFlightBatch (copy), finishInFlightBatch (copy)
+		-- upvalues: NextDataExpirationTimeReducer (copy), ExpirationTimeNamespace (copy), FFlagLuaAppPlayButtonCoalescePlayabilityFetch (copy), self (copy), playButtonDataFetchPromises (copy), RunService (copy), startInFlightBatch (copy), PromiseUtilities (copy), GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction (copy), SetNextDataExpirationTimeFunction (copy)
 		return function(p4)
-			-- upvalues: NextDataExpirationTimeReducer (upval), ExpirationTimeNamespace (upval), p2 (copy), FFlagLuaAppPlayButtonCoalescePlayabilityFetch (upval), Meta (upval), p3 (copy), playButtonDataFetchPromises (upval), p1 (copy), RunService (upval), startInFlightBatch (upval), PromiseUtilities (upval), GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction (upval), SetNextDataExpirationTimeFunction (upval), hasInFlightBatch (upval), finishInFlightBatch (upval)
+			-- upvalues: NextDataExpirationTimeReducer (upval), ExpirationTimeNamespace (upval), p2 (copy), FFlagLuaAppPlayButtonCoalescePlayabilityFetch (upval), self (upval), p3 (copy), playButtonDataFetchPromises (upval), p1 (copy), RunService (upval), startInFlightBatch (upval), PromiseUtilities (upval), GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction (upval), SetNextDataExpirationTimeFunction (upval)
 			local CurrentTime = tick()
 			local Floored = nil
 			local PersonalizationEntry = p4:getState().Personalization[NextDataExpirationTimeReducer.key][ExpirationTimeNamespace.GameDetailPlayability]
@@ -161,7 +155,9 @@ return {
 			local NoFloored: boolean = Floored == nil or Floored < CurrentTime
 			
 			if FFlagLuaAppPlayButtonCoalescePlayabilityFetch then
-				if hasInFlightBatch(p4, p2) and not p3 then
+				local SelfEntry = self[p4]
+				
+				if SelfEntry ~= nil and SelfEntry[p2] ~= nil and not p3 then
 					NoFloored = false
 				end
 			end
@@ -176,13 +172,30 @@ return {
 				startInFlightBatch(p4, p2)
 			end
 			return (PromiseUtilities.Batch(PlayButtonDataFetchPromisesResult, Warn):andThen(function(Result)
-				-- upvalues: PromiseUtilities (upval), FFlagLuaAppPlayButtonCoalescePlayabilityFetch (upval), p4 (copy), p2 (upval), Meta (upval), CurrentTime (ref), Floored (ref), GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction (upval), SetNextDataExpirationTimeFunction (upval), ExpirationTimeNamespace (upval), finishInFlightBatch (upval)
+				-- upvalues: PromiseUtilities (upval), FFlagLuaAppPlayButtonCoalescePlayabilityFetch (upval), p4 (copy), p2 (upval), self (upval), CurrentTime (ref), Floored (ref), GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction (upval), SetNextDataExpirationTimeFunction (upval), ExpirationTimeNamespace (upval)
 				local FailureCount = PromiseUtilities.CountResults(Result).failureCount
 				local IsFailureCountMatch = FailureCount == 0
 				
 				if FFlagLuaAppPlayButtonCoalescePlayabilityFetch then
 					local IsFailureCountMatch1 = FailureCount == 0
-					IsFailureCountMatch = finishInFlightBatch(p4, p2, IsFailureCountMatch1)
+					local SelfEntry = self[p4]
+					local SelfEntry1 = if SelfEntry then SelfEntry[p2] else nil
+					
+					if SelfEntry == nil or SelfEntry1 == nil then
+						IsFailureCountMatch = IsFailureCountMatch1
+					else
+						SelfEntry1.count -= 1
+						
+						if not IsFailureCountMatch1 then
+							SelfEntry1.hadFailure = true
+						end
+						if SelfEntry1.count > 0 then
+							IsFailureCountMatch = false
+						else
+							SelfEntry[p2] = nil
+							IsFailureCountMatch = not SelfEntry1.hadFailure
+						end
+					end
 				end
 				if IsFailureCountMatch then
 					CurrentTime = tick()

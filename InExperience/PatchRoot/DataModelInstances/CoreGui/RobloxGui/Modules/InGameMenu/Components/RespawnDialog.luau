@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
+﻿local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local RoactRodux = InGameMenuDependenciesModule.RoactRodux
 local IGMRespawnControllerBarModule = require(script.Parent.IGMRespawnControllerBar)
@@ -33,7 +30,7 @@ end, function(Callback)
 	}
 end)(function(p1)
 	-- upvalues: Roact (copy), IGMRespawnControllerBarModule (copy), WithLocalizationModule (copy), ConfirmationDialogModule (copy)
-	local function renderRespawnDialogControllerBar()
+	local function _()
 		-- upvalues: Roact (upval), IGMRespawnControllerBarModule (upval), p1 (copy)
 		return Roact.createElement(IGMRespawnControllerBarModule, { inputType = p1.inputType })
 	end

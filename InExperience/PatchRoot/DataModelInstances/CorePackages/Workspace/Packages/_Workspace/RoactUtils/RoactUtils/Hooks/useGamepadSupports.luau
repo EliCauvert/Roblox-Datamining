@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(script:FindFirstAncestor("RoactUtils").Parent.React)
 local UseExternalEventModule = require(script.Parent.useExternalEvent)
 local DoesGamepadSupportKeyCodesModule = require(script.Parent.doesGamepadSupportKeyCodes)

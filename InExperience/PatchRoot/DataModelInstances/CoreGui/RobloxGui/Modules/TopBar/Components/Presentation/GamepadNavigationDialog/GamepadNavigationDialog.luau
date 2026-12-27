@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local _ = game:GetService("LocalizationService")
 local ContextActionService = game:GetService("ContextActionService")
@@ -15,7 +12,7 @@ local Default = require(TopBar.Analytics).default
 local _ = require(TopBar.TokenMappers.MenuNavigationPromptTokenMapper)
 local Button = UIBloxModule.App.Button.Button
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
-local ButtonConfig = {
+local config = {
 	ButtonSelect = "CoreScripts.InGameMenu.Label.ViewButton",
 	ButtonTouchpad = "CoreScripts.InGameMenu.Label.TouchpadButton",
 	ButtonShare = "CoreScripts.InGameMenu.Label.ShareButton"
@@ -55,16 +52,11 @@ local function HeaderArea()
 end
 
 local function GamepadImageArea()
-	-- upvalues: UseDesignTokensFunction (copy), UserInputService (copy), ButtonConfig (copy), UseLocalizationFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
+	-- upvalues: UseDesignTokensFunction (copy), UserInputService (copy), config (copy), UseLocalizationFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
 	local MenuNavigationPrompt = UseDesignTokensFunction().LuaApps.MenuNavigationPrompt
 	local Typography = MenuNavigationPrompt.Typography
-	local Color = MenuNavigationPrompt.Color
 	local Size = MenuNavigationPrompt.Size
 	local Space = MenuNavigationPrompt.Space
-	local UseLocalizationResult = UseLocalizationFunction({
-		ButtonLabelText = ButtonConfig[UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonSelect)] or "CoreScripts.InGameMenu.Label.ViewButton"
-	})
-	local ImageForKeyCode = UserInputService:GetImageForKeyCode(Enum.KeyCode.ButtonSelect)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -93,16 +85,18 @@ local function GamepadImageArea()
 			Icon = ReactModule.createElement("ImageLabel", {
 				LayoutOrder = 0,
 				BackgroundTransparency = 1,
-				Image = ImageForKeyCode,
+				Image = UserInputService:GetImageForKeyCode(Enum.KeyCode.ButtonSelect),
 				Size = UDim2.fromOffset(Size.iconSize, Size.iconSize)
 			}),
 			ControllerButtonLabel = ReactModule.createElement("TextLabel", {
 				LayoutOrder = 100,
 				BackgroundTransparency = 1,
-				Text = UseLocalizationResult.ButtonLabelText,
+				Text = UseLocalizationFunction({
+					ButtonLabelText = config[UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonSelect)] or "CoreScripts.InGameMenu.Label.ViewButton"
+				}).ButtonLabelText,
 				FontFace = NormalizeFontFaceFunction(Typography.label.Font),
 				TextSize = Typography.label.FontSize,
-				TextColor3 = Color.textColor.Color3,
+				TextColor3 = MenuNavigationPrompt.Color.textColor.Color3,
 				Size = UDim2.fromOffset(0, 0),
 				AutomaticSize = Enum.AutomaticSize.XY,
 				TextXAlignment = Enum.TextXAlignment.Center,
@@ -125,13 +119,13 @@ local function GamepadImageArea()
 end
 
 local function Body(p1)
-	-- upvalues: UseDesignTokensFunction (copy), UserInputService (copy), ButtonConfig (copy), UseLocalizationFunction (copy), ReactModule (copy), GamepadImageArea (copy), NormalizeFontFaceFunction (copy), Button (copy), ButtonType (copy)
+	-- upvalues: UseDesignTokensFunction (copy), UserInputService (copy), config (copy), UseLocalizationFunction (copy), ReactModule (copy), GamepadImageArea (copy), NormalizeFontFaceFunction (copy), Button (copy), ButtonType (copy)
 	local MenuNavigationPrompt = UseDesignTokensFunction().LuaApps.MenuNavigationPrompt
 	local Typography = MenuNavigationPrompt.Typography
 	local Color = MenuNavigationPrompt.Color
 	local Size = MenuNavigationPrompt.Size
 	local Space = MenuNavigationPrompt.Space
-	local _ = ButtonConfig[UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonSelect)] or "CoreScripts.InGameMenu.Label.ViewButton"
+	local _ = config[UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonSelect)] or "CoreScripts.InGameMenu.Label.ViewButton"
 	local UseLocalizationResult = UseLocalizationFunction({
 		OkText = "CoreScripts.InGameMenu.Ok",
 		Description = "CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description"
@@ -230,7 +224,7 @@ return function(p1)
 		}),
 		Body = ReactModule.createElement(Body, p1),
 		UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-			MaxSize = Vector2.new(math.huge, math.huge),
+			MaxSize = Vector2.new(1e999, 1e999),
 			MinSize = Vector2.new(Size.imageWidth + 2 * Space.bodyPadding, 1)
 		})
 	})

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local _ = require(script.Parent.chatTypes)
 local FFlagBuildExperienceDevProductRecoveryModule = require(BuildExperience.Flags.FFlagBuildExperienceDevProductRecovery)
@@ -16,9 +13,9 @@ local function getAnswerTexts(p1)
 	end
 	local SelectedOptionId = p1.selectedOptionId
 	
-	for _, Option in p1.question.options do
-		if if typeof(SelectedOptionId) == "table" then table.find(SelectedOptionId, Option.id) ~= nil else SelectedOptionId == Option.id then
-			table.insert(List, Option.title)
+	for _, option in p1.question.options do
+		if if typeof(SelectedOptionId) == "table" then table.find(SelectedOptionId, option.id) ~= nil else SelectedOptionId == option.id then
+			table.insert(List, option.title)
 		end
 	end
 	return List
@@ -31,10 +28,11 @@ local function getAnswers(p2)
 	if p2.isActive then
 		return List
 	end
-	for _, Value in if p2.answeredPrompts then if p2.answerStackPrompt == nil then p2.answeredPrompts else { p2.answerStackPrompt } elseif p2.answerStackPrompt == nil then {} else { p2.answerStackPrompt } do
+	local AnsweredPrompts = if p2.answeredPrompts then if p2.answerStackPrompt == nil then p2.answeredPrompts else { p2.answerStackPrompt } elseif p2.answerStackPrompt == nil then {} else { p2.answerStackPrompt }
+	for _, answeredPrompt in AnsweredPrompts do
 		table.insert(List, {
-			question = Value.question.question,
-			answers = getAnswerTexts(Value)
+			question = answeredPrompt.question.question,
+			answers = getAnswerTexts(answeredPrompt)
 		})
 	end
 	return List
@@ -47,8 +45,8 @@ local function areFieldsEqual(DevProduct, DevProduct1): boolean
 	if DevProduct == nil or DevProduct1 == nil then
 		return false
 	end
-	for i, Value in DevProduct do
-		if DevProduct1[i] ~= Value then
+	for i, value in DevProduct do
+		if DevProduct1[i] ~= value then
 			return false
 		end
 	end
@@ -60,7 +58,7 @@ local function areFieldsEqual(DevProduct, DevProduct1): boolean
 	return true
 end
 
-local ManageConfig = {
+local config = {
 	manage_developer_product = "manage_developer_product",
 	manage_game_pass = "manage_game_pass",
 	manage_subscription = "manage_subscription",
@@ -68,7 +66,7 @@ local ManageConfig = {
 }
 
 local function getProductToolName(p3)
-	-- upvalues: ManageConfig (copy)
+	-- upvalues: config (copy)
 	local RawInput = p3.rawInput
 	local List = { p3.title, p3.kind }
 	
@@ -77,8 +75,8 @@ local function getProductToolName(p3)
 		table.insert(List, RawInput.toolName)
 	end
 	for _, Text in List do
-		if typeof(Text) == "string" and ManageConfig[string.lower(Text)] ~= nil then
-			return ManageConfig[string.lower(Text)]
+		if typeof(Text) == "string" and config[string.lower(Text)] ~= nil then
+			return config[string.lower(Text)]
 		end
 	end
 	return nil
@@ -93,35 +91,35 @@ return {
 		if List == nil or List1 == nil then
 			return false
 		end
-		for i, Value in List do
-			local Item = List1[i]
+		for i, value in List do
+			local Entry = List1[i]
 			
-			if Item == nil or Value.isWaiting ~= Item.isWaiting or Value.isFailed ~= Item.isFailed then
+			if Entry == nil or value.isWaiting ~= Entry.isWaiting or value.isFailed ~= Entry.isFailed then
 				return false
 			end
-			if not areFieldsEqual(Value.devProduct, Item.devProduct) then
+			if not areFieldsEqual(value.devProduct, Entry.devProduct) then
 				return false
 			end
-			local Plan = Value.plan
-			local Plan1 = Item.plan
+			local Plan = value.plan
+			local Plan1 = Entry.plan
 			
 			if Plan ~= Plan1 and (Plan == nil or Plan1 == nil or Plan.title ~= Plan1.title or Plan.summary ~= Plan1.summary or Plan.textContent ~= Plan1.textContent or Plan.isDefaultTitle ~= Plan1.isDefaultTitle) then
 				return false
 			end
-			local Answers = Value.answers
-			local Answers1 = Item.answers
+			local Answers = value.answers
+			local Answers1 = Entry.answers
 			
-			if (Answers == nil) ~= (Answers1 == nil) then
+			if Answers == nil ~= (Answers1 == nil) then
 				return false
 			end
 			if Answers ~= nil and Answers1 ~= nil then
 				if #Answers ~= #Answers1 then
 					return false
 				end
-				for i1, Answer in Answers do
-					local Answer1 = Answers1[i1]
+				for i1, answer in Answers do
+					local Answer = Answers1[i1]
 					
-					if Answer.question ~= Answer1.question or table.concat(Answer.answers, "\n") ~= table.concat(Answer1.answers, "\n") then
+					if answer.question ~= Answer.question or table.concat(answer.answers, "\n") ~= table.concat(Answer.answers, "\n") then
 						return false
 					end
 				end
@@ -166,26 +164,26 @@ return {
 	end,
 	fromSegments = function(List)
 		-- upvalues: getAnswers (copy)
-		local Flags = { isWaiting = false }
+		local config = { isWaiting = false }
 		local Answers = {}
 		
-		for _, Value in List do
-			if Value.isActive then
-				Flags.isWaiting = true
+		for _, value in List do
+			if value.isActive then
+				config.isWaiting = true
 			end
-			for _, Value1 in getAnswers(Value) do
-				table.insert(Answers, Value1)
+			for _, value1 in getAnswers(value) do
+				table.insert(Answers, value1)
 			end
-			local PlanProposal = Value.planProposal
+			local PlanProposal = value.planProposal
 			
-			if PlanProposal ~= nil and not Value.isActive then
-				Flags.plan = PlanProposal
+			if PlanProposal ~= nil and not value.isActive then
+				config.plan = PlanProposal
 			end
 		end
 		if #Answers > 0 then
-			Flags.answers = Answers
+			config.answers = Answers
 		end
-		return Flags
+		return config
 	end,
 	fromDevProduct = function(DevProduct, p4, p5, p6)
 		-- upvalues: FFlagBuildExperienceDevProductRecoveryModule (copy)

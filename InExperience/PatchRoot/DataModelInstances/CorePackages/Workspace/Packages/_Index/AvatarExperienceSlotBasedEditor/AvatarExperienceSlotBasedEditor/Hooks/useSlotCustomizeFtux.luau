@@ -1,20 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
+﻿local AvatarExperienceSlotBasedEditor = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor")
 local Parent = AvatarExperienceSlotBasedEditor.Parent
 local ReactModule = require(Parent.React)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseSlotBasedEditorContextModule = require(AvatarExperienceSlotBasedEditor.Context.useSlotBasedEditorContext)
 local ScreenLayoutModule = require(AvatarExperienceSlotBasedEditor.Enums.ScreenLayout)
-local NavigationModule = require(Parent.Navigation)
 local AXCommonModule = require(Parent.AXCommon)
 local SlotBasedEditorAnalytics = require(Parent.AvatarExperienceAnalytics).Surfaces.SlotBasedEditorAnalytics
 local SafeAppStorageService = AXCommonModule.Lib.SafeAppStorageService
 local AvatarExperienceNavigationModule = require(Parent.AvatarExperienceNavigation)
 local AvatarScreen = AvatarExperienceNavigationModule.Enums.AvatarScreen
 local UseAvatarRouteFunction = AvatarExperienceNavigationModule.AvatarRoute.Hooks.useAvatarRoute
-local UseNavigationFunction = NavigationModule.useNavigation
+local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local SelectIsFullViewFunction = AXCommonModule.State.Selectors.selectIsFullView
 local UseIsSpatialFunction = require(Parent.Responsive).useIsSpatial
 local MenuItemEnum = require(Parent.AXControlBar).Enums.MenuItemEnum
@@ -22,17 +18,17 @@ local AXSlotBasedEditorCustomizeFtuxUseMemStorage2 = game:DefineFastFlag("AXSlot
 local AXSlotBasedEditorCustomizeFtuxDelayRatio = game:DefineFastInt("AXSlotBasedEditorCustomizeFtuxDelay2", 3000) / 1000
 local AXSlotBasedEditorAvatarSwitcherFtuxDelayRatio = game:DefineFastInt("AXSlotBasedEditorAvatarSwitcherFtuxDelay2", 1000) / 1000
 
-local function getScreenSize(p1)
+local function v14(p1)
 	return p1.ScreenSize
 end
 
 return function(Callback)
-	-- upvalues: UseNavigationFunction (copy), UseAvatarRouteFunction (copy), UseSlotBasedEditorContextModule (copy), UseSelectorFunction (copy), getScreenSize (copy), UseIsSpatialFunction (copy), ReactModule (copy), SelectIsFullViewFunction (copy), SafeAppStorageService (copy), AXSlotBasedEditorCustomizeFtuxUseMemStorage2 (copy), AvatarScreen (copy), ScreenLayoutModule (copy), AXSlotBasedEditorCustomizeFtuxDelayRatio (copy), SlotBasedEditorAnalytics (copy), AXSlotBasedEditorAvatarSwitcherFtuxDelayRatio (copy), MenuItemEnum (copy)
+	-- upvalues: UseNavigationFunction (copy), UseAvatarRouteFunction (copy), UseSlotBasedEditorContextModule (copy), UseSelectorFunction (copy), v14 (copy), UseIsSpatialFunction (copy), ReactModule (copy), SelectIsFullViewFunction (copy), SafeAppStorageService (copy), AXSlotBasedEditorCustomizeFtuxUseMemStorage2 (copy), AvatarScreen (copy), ScreenLayoutModule (copy), AXSlotBasedEditorCustomizeFtuxDelayRatio (copy), SlotBasedEditorAnalytics (copy), AXSlotBasedEditorAvatarSwitcherFtuxDelayRatio (copy), MenuItemEnum (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseAvatarRouteResult = UseAvatarRouteFunction()
 	local UseSlotBasedEditorContextModuleResult = UseSlotBasedEditorContextModule()
 	local ScreenLayout = UseSlotBasedEditorContextModuleResult and UseSlotBasedEditorContextModuleResult.screenLayout
-	local UseSelectorResult = UseSelectorFunction(getScreenSize)
+	local UseSelectorResult = UseSelectorFunction(v14)
 	local Inverted = not UseIsSpatialFunction()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseAvatarRouteResult (copy)

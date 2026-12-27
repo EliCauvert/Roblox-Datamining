@@ -1,24 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
-local Signal = require(Parent.AppCommonLib).Signal
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local FFlagLuaAppSduiSearchAutocomplete = require(Parent.SharedFlags).FFlagLuaAppSduiSearchAutocomplete
-local NewSignal = Signal.new()
+local NewResult = require(Parent.AppCommonLib).Signal.new()
 local List = {}
 
 local function connectAutocompleteHost(ConfirmSearch, SuggestionClicked)
 	-- upvalues: List (copy)
-	local Data = {
+	local config = {
 		confirmSearch = ConfirmSearch,
 		suggestionClicked = SuggestionClicked
 	}
-	table.insert(List, Data)
+	table.insert(List, config)
 	
 	return {
 		disconnect = function(_)
-			-- upvalues: List (upval), Data (copy)
-			local FoundIndex: number? = table.find(List, Data)
+			-- upvalues: List (upval), config (copy)
+			local FoundIndex: number? = table.find(List, config)
 			
 			if FoundIndex then
 				table.remove(List, FoundIndex)
@@ -38,9 +34,9 @@ end
 
 return {
 	run = function(p5, p6, Enabled, p7)
-		-- upvalues: FFlagLuaAppSduiSearchAutocomplete (copy), List (copy), NewSignal (copy)
+		-- upvalues: FFlagLuaAppSduiSearchAutocomplete (copy), List (copy), NewResult (copy)
 		if not FFlagLuaAppSduiSearchAutocomplete then
-			NewSignal:fire(p5, p6)
+			NewResult:fire(p5, p6)
 			
 			return
 		end
@@ -49,11 +45,11 @@ return {
 				if List[i].confirmSearch(p5, p7) then return end
 			end
 		end
-		NewSignal:fire(p5, p6, Enabled == true, p7)
+		NewResult:fire(p5, p6, Enabled == true, p7)
 	end,
 	connect = function(p8)
-		-- upvalues: NewSignal (copy)
-		return NewSignal:connect(p8)
+		-- upvalues: NewResult (copy)
+		return NewResult:connect(p8)
 	end,
 	connectAutocompleteHost = if FFlagLuaAppSduiSearchAutocomplete then connectAutocompleteHost else nil,
 	runSuggestionClicked = if FFlagLuaAppSduiSearchAutocomplete then runSuggestionClicked else nil

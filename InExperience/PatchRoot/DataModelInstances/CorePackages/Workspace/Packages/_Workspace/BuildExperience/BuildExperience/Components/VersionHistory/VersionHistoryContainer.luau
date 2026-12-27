@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local LocalizationModule = require(Parent.Localization)
@@ -40,27 +37,14 @@ end
 
 local function formatLocalizedBadge(p3, BadgeKind, p4)
 	-- upvalues: LocalizationStringsModule (copy), VersionHistoryUtilsModule (copy)
-	if BadgeKind == "published" then
-		return p4:Format(LocalizationStringsModule.VERSION_HISTORY_PUBLISHED)
-	elseif BadgeKind == "previouslyPublished" then
-		return p4:Format(LocalizationStringsModule.VERSION_HISTORY_PREVIOUSLY_PUBLISHED)
-	elseif BadgeKind == "restored" and p3.parentAssetVersionId ~= nil then
-		return p4:Format(LocalizationStringsModule.VERSION_HISTORY_RESTORED_BADGE, {
-			VERSION = VersionHistoryUtilsModule.formatVersionNumber(p3.parentAssetVersionId, p4)
-		})
-	elseif BadgeKind == "autosaved" then
-		return p4:Format(LocalizationStringsModule.VERSION_HISTORY_AUTOSAVED)
-	else
-		return nil
-	end
+	return if BadgeKind == "published" then p4:Format(LocalizationStringsModule.VERSION_HISTORY_PUBLISHED) elseif BadgeKind == "previouslyPublished" then p4:Format(LocalizationStringsModule.VERSION_HISTORY_PREVIOUSLY_PUBLISHED) elseif BadgeKind == "restored" and p3.parentAssetVersionId ~= nil then p4:Format(LocalizationStringsModule.VERSION_HISTORY_RESTORED_BADGE, {
+		VERSION = VersionHistoryUtilsModule.formatVersionNumber(p3.parentAssetVersionId, p4)
+	}) elseif BadgeKind == "autosaved" then p4:Format(LocalizationStringsModule.VERSION_HISTORY_AUTOSAVED) else nil
 end
 
 local function mapLocalizedVersionToEntry(p3, p4, p5, p6)
 	-- upvalues: VersionHistoryUtilsModule (copy), LocalizationStringsModule (copy), formatLocalizedCreatedDate (copy), formatLocalizedBadge (copy)
 	local VersionNumber = VersionHistoryUtilsModule.getVersionNumber(p3)
-	local FormatResult = if p3.title == nil or p3.title == "" then p6:Format(LocalizationStringsModule.VERSION_HISTORY_VERSION_TITLE, { VERSION = VersionNumber }) else p3.title
-	local Description = if p3.description == nil or p3.description == "" then p5 else p3.description
-	local FormatLocalizedCreatedDateResult = formatLocalizedCreatedDate(p3.createdTime, p4, p6)
 	local BadgeKind = VersionHistoryUtilsModule.getBadgeKind(p3)
 	
 	return {
@@ -68,10 +52,10 @@ local function mapLocalizedVersionToEntry(p3, p4, p5, p6)
 		versionNumber = VersionNumber,
 		versionLabel = p6:Format(LocalizationStringsModule.VERSION_HISTORY_VERSION_LABEL, {
 			VERSION = VersionHistoryUtilsModule.formatVersionNumber(VersionNumber, p6),
-			CREATED_DATE = FormatLocalizedCreatedDateResult
+			CREATED_DATE = formatLocalizedCreatedDate(p3.createdTime, p4, p6)
 		}),
-		title = FormatResult,
-		description = Description,
+		title = if p3.title == nil or p3.title == "" then p6:Format(LocalizationStringsModule.VERSION_HISTORY_VERSION_TITLE, { VERSION = VersionNumber }) else p3.title,
+		description = if p3.description == nil or p3.description == "" then p5 else p3.description,
 		noteTitle = p3.title,
 		noteDescription = p3.description,
 		badgeText = formatLocalizedBadge(p3, BadgeKind, p6),
@@ -87,20 +71,20 @@ local function mapLocalizedHistoryToEntries(UseSignalStateResult, p3, FallbackDe
 	end
 	local List = {}
 	
-	for _, PlaceVersion in UseSignalStateResult.placeVersions do
-		table.insert(List, (mapLocalizedVersionToEntry(PlaceVersion, p3, FallbackDescription, UseContextResult)))
+	for _, placeVersion in UseSignalStateResult.placeVersions do
+		table.insert(List, (mapLocalizedVersionToEntry(placeVersion, p3, FallbackDescription, UseContextResult)))
 	end
 	return List
 end
 
-local function getStatusText(UseSignalStateResult, UseMemoResult) --[[ Line: 131 | Recovered 1 call inlined by the compiler ]]
+local function _(Failed, p4)
 	-- upvalues: DataStatus (copy), LocalizationStringsModule (copy)
-	return if UseSignalStateResult == DataStatus.NotReady then LocalizationStringsModule.VERSION_HISTORY_LOADING elseif UseSignalStateResult == DataStatus.Failed then LocalizationStringsModule.VERSION_HISTORY_LOAD_FAILED elseif #UseMemoResult == 0 then LocalizationStringsModule.VERSION_HISTORY_EMPTY else nil
+	return if Failed == DataStatus.NotReady then LocalizationStringsModule.VERSION_HISTORY_LOADING elseif Failed == DataStatus.Failed then LocalizationStringsModule.VERSION_HISTORY_LOAD_FAILED elseif #p4 == 0 then LocalizationStringsModule.VERSION_HISTORY_EMPTY else nil
 end
 
-local function localizeStatusText(VersionHistoryEmpty, Loading, LoadFailed, Empty) --[[ Line: 143 | Recovered 1 call inlined by the compiler ]]
+local _ = function(VERSIONHISTORYEMPTY, p4, p5, p6)
 	-- upvalues: LocalizationStringsModule (copy)
-	return if VersionHistoryEmpty == LocalizationStringsModule.VERSION_HISTORY_LOADING then Loading elseif VersionHistoryEmpty == LocalizationStringsModule.VERSION_HISTORY_LOAD_FAILED then LoadFailed elseif VersionHistoryEmpty == LocalizationStringsModule.VERSION_HISTORY_EMPTY then Empty else VersionHistoryEmpty
+	return if VERSIONHISTORYEMPTY == LocalizationStringsModule.VERSION_HISTORY_LOADING then p4 elseif VERSIONHISTORYEMPTY == LocalizationStringsModule.VERSION_HISTORY_LOAD_FAILED then p5 elseif VERSIONHISTORYEMPTY == LocalizationStringsModule.VERSION_HISTORY_EMPTY then p6 else VERSIONHISTORYEMPTY
 end
 
 local function useAgentRollbackRestore(p4, RestoreFailed, UseSignalStateResult)
@@ -152,7 +136,7 @@ local function useAgentRollbackRestore(p4, RestoreFailed, UseSignalStateResult)
 end
 
 return function(p4)
-	-- upvalues: UseLocalizationFunction (copy), DateHelper (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationModule (copy), PlaceVersionHistoryModule (copy), SignalsReactModule (copy), UseNextHistoryPageModule (copy), UseScrollToTopAfterRestoreModule (copy), GetPlaytestLoadingStoreModule (copy), UseLiveVersionCardViewModelModule (copy), useAgentRollbackRestore (copy), mapLocalizedHistoryToEntries (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseLatestVersionCardViewModelModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), DataStatus (copy), VersionHistoryBottomSheetModule (copy), AgentRollbackSnackbarModule (copy), getStatusText (copy), localizeStatusText (copy)
+	-- upvalues: UseLocalizationFunction (copy), DateHelper (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationModule (copy), PlaceVersionHistoryModule (copy), SignalsReactModule (copy), UseNextHistoryPageModule (copy), UseScrollToTopAfterRestoreModule (copy), GetPlaytestLoadingStoreModule (copy), UseLiveVersionCardViewModelModule (copy), useAgentRollbackRestore (copy), mapLocalizedHistoryToEntries (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseLatestVersionCardViewModelModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), DataStatus (copy), VersionHistoryBottomSheetModule (copy), AgentRollbackSnackbarModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction(DateHelper.MonthsLocalizationKeys)
 	local UseLocalizationResult1 = UseLocalizationFunction({
 		empty = LocalizationStringsModule.VERSION_HISTORY_EMPTY,
@@ -210,7 +194,7 @@ return function(p4)
 		permissions = UseGamePermissionsModuleResult,
 		testId = if p4.testId then `{p4.testId}-latest-version-card` else nil
 	})
-	local StatusText = getStatusText(UseSignalStateResult1, UseMemoResult2)
+	local VERSIONHISTORYLOADING = if UseSignalStateResult1 == DataStatus.NotReady then LocalizationStringsModule.VERSION_HISTORY_LOADING elseif UseSignalStateResult1 == DataStatus.Failed then LocalizationStringsModule.VERSION_HISTORY_LOAD_FAILED elseif #UseMemoResult2 == 0 then LocalizationStringsModule.VERSION_HISTORY_EMPTY else nil
 	local Loading = UseLocalizationResult1.loading
 	local LoadFailed = UseLocalizationResult1.loadFailed
 	local Empty = UseLocalizationResult1.empty
@@ -219,7 +203,7 @@ return function(p4)
 		BottomSheet = ReactModule.createElement(VersionHistoryBottomSheetModule, {
 			isOpen = p4.isOpen,
 			entries = UseMemoResult2,
-			statusText = localizeStatusText(StatusText, Loading, LoadFailed, Empty),
+			statusText = if VERSIONHISTORYLOADING == LocalizationStringsModule.VERSION_HISTORY_LOADING then Loading elseif VERSIONHISTORYLOADING == LocalizationStringsModule.VERSION_HISTORY_LOAD_FAILED then LoadFailed elseif VERSIONHISTORYLOADING == LocalizationStringsModule.VERSION_HISTORY_EMPTY then Empty else VERSIONHISTORYLOADING,
 			isRestoreDisabled = UseAgentRollbackRestoreResult.isPending or (UseSignalStateResult2 or not NoFFlagBuildCheckGamePermissionsModule),
 			onClose = p4.onClose,
 			onRestore = UseAgentRollbackRestoreResult.onRestore,

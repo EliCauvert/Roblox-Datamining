@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
+﻿local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
 local Parent = StreamNotifications.Parent
 local ConstantsModule = require(StreamNotifications.constants)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -25,12 +22,12 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagStreamNotificationUXSettingsHeader = SharedFlagsModule.FFlagStreamNotificationUXSettingsHeader
 local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
 
-local function getSettingsButtonSize(HeaderHeight, Padding: number): number --[[ Line: 36 | Recovered 5 calls inlined by the compiler ]]
-	return HeaderHeight - Padding * 2
+local function _(p1, p2: number): number
+	return p1 - p2 * 2
 end
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), UserInputService (copy), UseLocalizationFunction (copy), ConstantsModule (copy), StreamNotificationDropdownExperimentationModule (copy), FFlagStreamNotificationUXSettingsHeader (copy), UseDispatchFunction (copy), StreamNotificationSettingsExperimentationModule (copy), StreamNotificationSettingsActivationModule (copy), ReactModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), IconButton (copy), IconSize (copy), NotificationHelper (copy), EventStream (copy), AnalyticsConstantsModule (copy), getSettingsButtonSize (copy)
+	-- upvalues: UseStyleFunction (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), UserInputService (copy), UseLocalizationFunction (copy), ConstantsModule (copy), StreamNotificationDropdownExperimentationModule (copy), FFlagStreamNotificationUXSettingsHeader (copy), UseDispatchFunction (copy), StreamNotificationSettingsExperimentationModule (copy), StreamNotificationSettingsActivationModule (copy), ReactModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), IconButton (copy), IconSize (copy), NotificationHelper (copy), EventStream (copy), AnalyticsConstantsModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = UseTokensFunction()
 	local NormalizeFontFaceResult = NormalizeFontFaceFunction(UseTokensResult.Typography.HeadingSmall.Font)
@@ -43,13 +40,12 @@ return function(p1)
 	local function OnActivated() end
 	
 	if FFlagStreamNotificationUXSettingsHeader then
-		local UseDispatchResult = UseDispatchFunction()
 		SettingsGearEnabled = StreamNotificationSettingsExperimentationModule.getSettingsGearEnabled()
-		OnActivated = StreamNotificationSettingsActivationModule.createOnSettingsActivated(SettingsGearEnabled, DropdownEnabled, p1.displayStream, UseDispatchResult)
+		OnActivated = StreamNotificationSettingsActivationModule.createOnSettingsActivated(SettingsGearEnabled, DropdownEnabled, p1.displayStream, (UseDispatchFunction()))
 	end
 	if DropdownEnabled then
 		local HeaderMinHeight = ConstantsModule.Dropdown.HeaderMinHeight
-		local SettingsButtonSize = getSettingsButtonSize(HeaderMinHeight, ConstantsModule.DefaultPadding)
+		local XOffset = HeaderMinHeight - ConstantsModule.DefaultPadding * 2
 		
 		return ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -63,7 +59,7 @@ return function(p1)
 				TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				TextYAlignment = Enum.TextYAlignment.Center,
-				Size = UDim2.new(1, -(if SettingsGearEnabled then SettingsButtonSize else 0), 1, 0),
+				Size = UDim2.new(1, -(if SettingsGearEnabled then XOffset else 0), 1, 0),
 				BackgroundTransparency = 1,
 				[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then "data-testid=--stream-notifications-header-title" else nil
 			}),
@@ -72,7 +68,7 @@ return function(p1)
 				iconSize = IconSize.Medium,
 				icon = ConstantsModule.Modal.SettingsIcon,
 				position = UDim2.new(1, 0, 0.5, 0),
-				size = UDim2.fromOffset(SettingsButtonSize, SettingsButtonSize),
+				size = UDim2.fromOffset(XOffset, XOffset),
 				onActivated = OnActivated
 			}) else nil
 		})
@@ -92,7 +88,7 @@ return function(p1)
 					anchorPoint = Vector2.new(0, 0),
 					iconSize = IconSize.Medium,
 					icon = if p1.isSmallScreen then ConstantsModule.Modal.BackIcon else ConstantsModule.Modal.CloseIcon,
-					size = UDim2.new(0, getSettingsButtonSize(ConstantsModule.Modal.HeaderHeight, ConstantsModule.Modal.Padding), 0, getSettingsButtonSize(ConstantsModule.Modal.HeaderHeight, ConstantsModule.Modal.Padding)),
+					size = UDim2.new(0, ConstantsModule.Modal.HeaderHeight - ConstantsModule.Modal.Padding * 2, 0, ConstantsModule.Modal.HeaderHeight - ConstantsModule.Modal.Padding * 2),
 					position = UDim2.fromOffset(ConstantsModule.Modal.Padding, ConstantsModule.Modal.Padding),
 					onActivated = function()
 						-- upvalues: p1 (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval)
@@ -118,7 +114,7 @@ return function(p1)
 					iconSize = IconSize.Medium,
 					icon = ConstantsModule.Modal.SettingsIcon,
 					position = UDim2.new(1, -ConstantsModule.Modal.Padding, 0, ConstantsModule.Modal.Padding),
-					size = UDim2.fromOffset(getSettingsButtonSize(ConstantsModule.Modal.HeaderHeight, ConstantsModule.Modal.Padding), getSettingsButtonSize(ConstantsModule.Modal.HeaderHeight, ConstantsModule.Modal.Padding)),
+					size = UDim2.fromOffset(ConstantsModule.Modal.HeaderHeight - ConstantsModule.Modal.Padding * 2, ConstantsModule.Modal.HeaderHeight - ConstantsModule.Modal.Padding * 2),
 					onActivated = OnActivated
 				}) else nil
 			})

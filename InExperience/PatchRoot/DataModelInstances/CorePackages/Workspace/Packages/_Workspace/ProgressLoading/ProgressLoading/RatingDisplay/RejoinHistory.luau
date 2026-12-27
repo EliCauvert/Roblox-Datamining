@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local _ = require(ProgressLoading.Parent.DataHydration.ExperienceGuidelines)
 local _ = require(script.Parent.RatingDisplayControllerTypes)
 local FIntIarcRejoinWindowDaysModule = require(ProgressLoading.Flags.FIntIarcRejoinWindowDays)
 local FIntIarcRejoinMaxGamesPerUserModule = require(ProgressLoading.Flags.FIntIarcRejoinMaxGamesPerUser)
 local FIntIarcRejoinMaxUsersPerDeviceModule = require(ProgressLoading.Flags.FIntIarcRejoinMaxUsersPerDevice)
 
-local function hasStorageKey()
+local function _()
 	-- upvalues: ProgressLoading (copy)
 	return require(ProgressLoading.Flags.EngineFeatureIarcRejoinHistoryStorageKey)
 end
 
-local function emptyHistory()
+local _ = function()
 	return { v = 1, users = {} }
 end
 
@@ -22,31 +19,27 @@ local function readHistory()
 		local HttpService = game:GetService("HttpService")
 		local IarcRejoinHistoryItem = game:GetService("AppStorageService"):GetItem("IarcRejoinHistory")
 		
-		if IarcRejoinHistoryItem == nil or IarcRejoinHistoryItem == "" then
-			return { v = 1, users = {} }
-		else
-			return HttpService:JSONDecode(IarcRejoinHistoryItem)
-		end
+		return if IarcRejoinHistoryItem == nil or IarcRejoinHistoryItem == "" then { v = 1, users = {} } else HttpService:JSONDecode(IarcRejoinHistoryItem)
 	end)
 	
 	if not Success or type(Result) ~= "table" or Result.v ~= 1 or type(Result.users) ~= "table" then
 		return nil, false
 	end
-	for i, User in Result.users do
-		if type(User) ~= "table" then
+	for i, user in Result.users do
+		if type(user) ~= "table" then
 			Result.users[i] = nil
 			continue
 		end
-		for i1, Value in User do
-			if type(Value) ~= "table" then
-				User[i1] = nil
+		for i1, value in user do
+			if type(value) ~= "table" then
+				user[i1] = nil
 			end
 		end
 	end
 	return Result, true
 end
 
-local function writeHistory(p1)
+local _ = function(p1)
 	return (pcall(function()
 		-- upvalues: p1 (copy)
 		local AppStorageService = game:GetService("AppStorageService")
@@ -58,8 +51,8 @@ end
 local function removeOldest(User, Largest, Callback)
 	local List = {}
 	
-	for Key, Value in User do
-		table.insert(List, { key = Key, t = Callback(Value) })
+	for Key, value in User do
+		table.insert(List, { key = Key, t = Callback(value) })
 	end
 	if #List <= Largest then return end
 	table.sort(List, function(A, B): boolean
@@ -71,27 +64,26 @@ local function removeOldest(User, Largest, Callback)
 	end
 end
 
-local function entryTime(p1) --[[ Line: 99 | Recovered 1 call inlined by the compiler ]]
+local function entryTime(p1)
 	return if type(p1.t) == "number" then p1.t else 0
 end
 
 local function latestTime(List): number
-	-- upvalues: entryTime (copy)
 	local Largest = 0
 	
-	for _, Value in List do
-		Largest = math.max(Largest, entryTime(Value))
+	for _, value in List do
+		Largest = math.max(Largest, if type(value.t) == "number" then value.t else 0)
 	end
 	return Largest
 end
 
-local function evictOldest(Input, Str) --[[ Line: 112 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1, p2)
 	-- upvalues: removeOldest (copy), FIntIarcRejoinMaxGamesPerUserModule (copy), entryTime (copy), FIntIarcRejoinMaxUsersPerDeviceModule (copy), latestTime (copy)
-	removeOldest(Input.users[Str], math.max(1, FIntIarcRejoinMaxGamesPerUserModule), entryTime)
-	removeOldest(Input.users, math.max(1, FIntIarcRejoinMaxUsersPerDeviceModule), latestTime)
+	removeOldest(p1.users[p2], math.max(1, FIntIarcRejoinMaxGamesPerUserModule), entryTime)
+	removeOldest(p1.users, math.max(1, FIntIarcRejoinMaxUsersPerDeviceModule), latestTime)
 end
 
-local Set = {
+local config = {
 	universeId = true,
 	widthPx = true,
 	heightPx = true,
@@ -104,8 +96,8 @@ local function serializeList(List): string
 	-- upvalues: Callback (ref)
 	local List1 = {}
 	
-	for _, Value in List do
-		table.insert(List1, Callback(Value))
+	for _, value in List do
+		table.insert(List1, Callback(value))
 	end
 	table.sort(List1)
 	
@@ -113,14 +105,14 @@ local function serializeList(List): string
 end
 
 local function serializeMap(List): string
-	-- upvalues: Set (copy), Callback (ref)
+	-- upvalues: config (copy), Callback (ref)
 	local List1 = {}
 	
-	for i, Value in List do
+	for i, value in List do
 		local Text = tostring(i)
 		
-		if not Set[Text] then
-			table.insert(List1, `{#Text}:{Text}={Callback(Value)}`)
+		if not config[Text] then
+			table.insert(List1, `{#Text}:{Text}={Callback(value)}`)
 		end
 	end
 	table.sort(List1)
@@ -168,7 +160,7 @@ return {
 		local Floored = if type(T) == "number" then math.floor((p3 - T) / 86400) else nil
 		local IsNotRMatch = UserEntry.r ~= R
 		
-		local function show(Reason)
+		local function _(Reason)
 			-- upvalues: Floored (copy), IsNotRMatch (copy)
 			return {
 				skip = false,
@@ -224,7 +216,7 @@ return {
 		}
 	end,
 	record = function(p1: number, p2, p3, p4)
-		-- upvalues: ProgressLoading (copy), readHistory (copy), removeOldest (copy), FIntIarcRejoinMaxGamesPerUserModule (copy), entryTime (copy), FIntIarcRejoinMaxUsersPerDeviceModule (copy), latestTime (copy), evictOldest (copy)
+		-- upvalues: ProgressLoading (copy), readHistory (copy), removeOldest (copy), FIntIarcRejoinMaxGamesPerUserModule (copy), entryTime (copy), FIntIarcRejoinMaxUsersPerDeviceModule (copy), latestTime (copy)
 		if p1 <= 0 or not require(ProgressLoading.Flags.EngineFeatureIarcRejoinHistoryStorageKey) then
 			return false
 		else
@@ -233,7 +225,8 @@ return {
 			local User = History.users[Text] or {}
 			History.users[Text] = User
 			User[tostring(p2)] = { r = p3, t = p4 }
-			evictOldest(History, Text)
+			removeOldest(History.users[Text], math.max(1, FIntIarcRejoinMaxGamesPerUserModule), entryTime)
+			removeOldest(History.users, math.max(1, FIntIarcRejoinMaxUsersPerDeviceModule), latestTime)
 			
 			return (pcall(function()
 				-- upvalues: History (copy)

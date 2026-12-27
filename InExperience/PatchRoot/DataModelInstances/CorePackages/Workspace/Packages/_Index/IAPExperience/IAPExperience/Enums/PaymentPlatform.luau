@@ -1,11 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Parent = script.Parent.Parent
-local Parent1 = Parent.Parent
-local AddRawValueMethodToEnumModule: (any, any) -> () = require(Parent.Utility.addRawValueMethodToEnum)
-local EnumerateModule = require(Parent1.enumerate)
-local Config = {
+﻿local Parent = script.Parent.Parent
+local config = {
 	None = "None",
 	Apple = "Apple",
 	Google = "Google",
@@ -16,7 +10,7 @@ local Config = {
 	Maquettes = "Maquettes",
 	Palisades = "Palisades"
 }
-local EnumerateModuleResult = EnumerateModule(script.Name, Config)
-AddRawValueMethodToEnumModule(EnumerateModuleResult, Config)
+local v1 = require(Parent.Parent.enumerate)(script.Name, config)
+require(Parent.Utility.addRawValueMethodToEnum)(v1, config)
 
-return EnumerateModuleResult
+return v1

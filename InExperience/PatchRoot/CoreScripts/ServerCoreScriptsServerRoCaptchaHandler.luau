@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local Players = game:GetService("Players")
 local ServerStorage = game:GetService("ServerStorage")
@@ -21,19 +18,19 @@ if game:GetService("RunService"):IsStudio() then return end
 if not RoCaptchaUtilsModule.isUniverseAllowed(FStringRoCaptchaUniverseIdsModule, game.GameId) then return end
 local Text = Url.APIS_URL .. "rocaptcha-service/v1/challenge/"
 local Text1 = Url.APIS_URL .. "challenge/v1/continue"
-local Set = {
+local config = {
 	[Enum.TeleportResult.Failure] = true,
 	[Enum.TeleportResult.Flooded] = true,
 	[Enum.TeleportResult.IsTeleporting] = true
 }
-local Set1 = {
+local config1 = {
 	[Enum.TeleportResult.GameEnded] = true,
 	[Enum.TeleportResult.GameFull] = true
 }
 
-local function postJson(ApiUrl, ChallengeInfo)
+local function postJson(ApiUrl, Input)
 	-- upvalues: HttpRbxApiService (copy), HttpService (copy)
-	local Data = HttpService:JSONDecode((HttpRbxApiService:PostAsyncFullUrl(ApiUrl, HttpService:JSONEncode(ChallengeInfo), Enum.ThrottlingPriority.Default, Enum.HttpContentType.ApplicationJson)))
+	local Data = HttpService:JSONDecode((HttpRbxApiService:PostAsyncFullUrl(ApiUrl, HttpService:JSONEncode(Input), Enum.ThrottlingPriority.Default, Enum.HttpContentType.ApplicationJson)))
 	
 	if type(Data) ~= "table" then
 		error("unexpected response body")
@@ -62,7 +59,7 @@ local function withRetry(p1, p2)
 	return false, v1
 end
 
-local function callValidate(ChallengeId, UserId)
+local function _(ChallengeId, UserId)
 	-- upvalues: withRetry (copy), postJson (copy), Text (copy)
 	return withRetry("validate", function()
 		-- upvalues: postJson (upval), Text (upval), ChallengeId (copy), UserId (copy)
@@ -74,7 +71,7 @@ local function callValidate(ChallengeId, UserId)
 	end)
 end
 
-local function callVerify(ChallengeId, SolvingUserId)
+local _ = function(ChallengeId, SolvingUserId)
 	-- upvalues: withRetry (copy), postJson (copy), Text (copy)
 	return withRetry("verify", function()
 		-- upvalues: postJson (upval), Text (upval), ChallengeId (copy), SolvingUserId (copy)
@@ -86,7 +83,7 @@ local function callVerify(ChallengeId, SolvingUserId)
 	end)
 end
 
-local function callGcsContinue(ChallengeId)
+local _ = function(ChallengeId)
 	-- upvalues: withRetry (copy), postJson (copy), Text1 (copy)
 	return withRetry("continue", function()
 		-- upvalues: postJson (upval), Text1 (upval), ChallengeId (copy)
@@ -98,7 +95,7 @@ local function callGcsContinue(ChallengeId)
 	end)
 end
 
-local T = {}
+local t = {}
 local MountResult = if FFlagRoCaptchaTraceModule then RoCaptchaTraceModule.mount({
 	ServerStorage = ServerStorage,
 	traceUrl = Text .. "trace",
@@ -135,34 +132,36 @@ local function createSession(Player: Player)
 	} else nil
 end
 
-local function kick(Player: Player, Str) --[[ Line: 237 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: T (copy)
-	warn("[RoCaptcha] Kicking player, reason:", Str)
-	T[Player] = nil
+local _ = function(Player: Player, p3)
+	-- upvalues: t (copy)
+	warn("[RoCaptcha] Kicking player, reason:", p3)
+	t[Player] = nil
 	
 	if Player.Parent then
 		Player:Kick()
 	end
 end
 
-local T1 = {}
+local t1 = {}
 
-local function reject(Key, Reason, Detail) --[[ Line: 254 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: T (copy), T1 (copy)
+local _ = function(Key, Reason, Detail)
+	-- upvalues: t (copy), t1 (copy)
 	warn("[RoCaptcha] Rejecting player, reason:", Reason, Detail)
-	T[Key] = nil
+	t[Key] = nil
 	
 	if Key.Parent then
-		T1[Key] = { reason = Reason, detail = Detail }
+		t1[Key] = { reason = Reason, detail = Detail }
+		
+		return
 	end
 end
 
 local function onPlayerAdded(Player: Player)
-	-- upvalues: createSession (copy), RoCaptchaExperienceValidate1 (copy), T (copy), T1 (copy), withRetry (copy), postJson (copy), Text (copy), FFlagRoCaptchaTraceModule (copy), MountResult (copy), kick (copy)
+	-- upvalues: createSession (copy), RoCaptchaExperienceValidate1 (copy), t (copy), t1 (copy), withRetry (copy), postJson (copy), Text (copy), FFlagRoCaptchaTraceModule (copy), MountResult (copy)
 	local Session = createSession(Player)
 	
 	if Session then
-		T[Player] = Session
+		t[Player] = Session
 		local ChallengeId = Session.challengeId
 		local UserId = Player.UserId
 		local Validate, Validate2 = withRetry("validate", function()
@@ -174,7 +173,7 @@ local function onPlayerAdded(Player: Player)
 			}))
 		end)
 		
-		if T[Player] ~= Session then return end
+		if t[Player] ~= Session then return end
 		if not Validate then
 			warn("[RoCaptcha] validate unavailable - deferring to verify")
 			Session.state = "Ready"
@@ -182,51 +181,66 @@ local function onPlayerAdded(Player: Player)
 			if FFlagRoCaptchaTraceModule and MountResult then
 				MountResult.startSession(Player, Session.challengeId)
 			end
+			return
 		elseif Validate2.valid == true then
 			Session.state = "Ready"
 			
 			if FFlagRoCaptchaTraceModule and MountResult then
 				MountResult.startSession(Player, Session.challengeId)
 			end
+			return
 		elseif RoCaptchaExperienceValidate1 then
 			local FailureReason = Validate2.failureReason
 			warn("[RoCaptcha] Rejecting player, reason:", "validate_failed", FailureReason)
-			T[Player] = nil
+			t[Player] = nil
 			
 			if Player.Parent then
-				T1[Player] = { reason = "validate_failed", detail = FailureReason }
+				t1[Player] = { reason = "validate_failed", detail = FailureReason }
 				
 				return
 			end
+			return
 		else
-			kick(Player, "validate_failed:" .. tostring(Validate2.failureReason))
+			warn("[RoCaptcha] Kicking player, reason:", "validate_failed:" .. tostring(Validate2.failureReason))
+			t[Player] = nil
+			
+			if Player.Parent then
+				Player:Kick()
+			end
+			return
 		end
 	elseif RoCaptchaExperienceValidate1 then
 		warn("[RoCaptcha] Rejecting player, reason:", "invalid_launch_data", nil)
-		T[Player] = nil
+		t[Player] = nil
 		
 		if Player.Parent then
-			T1[Player] = { reason = "invalid_launch_data", detail = nil }
+			t1[Player] = { reason = "invalid_launch_data", detail = nil }
 			
 			return
 		end
+		return
 	else
-		kick(Player, "invalid_launch_data")
+		warn("[RoCaptcha] Kicking player, reason:", "invalid_launch_data")
+		t[Player] = nil
+		
+		if Player.Parent then
+			Player:Kick()
+		end
 	end
 end
 
 local NewResults = {}
 
-local function startValidation(Player) --[[ Line: 314 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: NewResults (copy), PromiseModule (copy), onPlayerAdded (copy), T (copy), T1 (copy)
-	local NewResult = NewResults[Player]
+local _ = function(Key)
+	-- upvalues: NewResults (copy), PromiseModule (copy), onPlayerAdded (copy), t (copy), t1 (copy)
+	local NewResult = NewResults[Key]
 	
 	if not NewResult then
 		NewResult = PromiseModule.new(function(Callback: (any) -> ())
-			-- upvalues: onPlayerAdded (upval), Player (copy), T (upval), T1 (upval)
-			onPlayerAdded(Player)
-			local v2 = T[Player]
-			local v3 = T1[Player]
+			-- upvalues: onPlayerAdded (upval), Key (copy), t (upval), t1 (upval)
+			onPlayerAdded(Key)
+			local v2 = t[Key]
+			local v3 = t1[Key]
 			
 			if v2 and v2.state == "Ready" then
 				Callback({ valid = true })
@@ -235,25 +249,27 @@ local function startValidation(Player) --[[ Line: 314 | Recovered 1 call inlined
 			end
 			if v3 then
 				Callback({ valid = false, reason = v3.reason, detail = v3.detail })
+				
+				return
 			else
 				Callback({ valid = false, reason = "no_session" })
 			end
 		end)
-		NewResults[Player] = NewResult
+		NewResults[Key] = NewResult
 	end
 	return NewResult
 end
 
-local function onPlayerJoined(Player: Player)
-	-- upvalues: RoCaptchaExperienceValidate (copy), NewResults (copy), PromiseModule (copy), onPlayerAdded (copy), T (copy), T1 (copy)
+local function onPlayerJoined(Player)
+	-- upvalues: RoCaptchaExperienceValidate (copy), NewResults (copy), PromiseModule (copy), onPlayerAdded (copy), t (copy), t1 (copy)
 	if not RoCaptchaExperienceValidate then
 		onPlayerAdded(Player)
 	elseif not NewResults[Player] then
 		NewResults[Player] = PromiseModule.new(function(Callback: (any) -> ())
-			-- upvalues: onPlayerAdded (upval), Player (copy), T (upval), T1 (upval)
+			-- upvalues: onPlayerAdded (upval), Player (copy), t (upval), t1 (upval)
 			onPlayerAdded(Player)
-			local v2 = T[Player]
-			local v3 = T1[Player]
+			local v2 = t[Player]
+			local v3 = t1[Player]
 			
 			if v2 and v2.state == "Ready" then
 				Callback({ valid = true })
@@ -262,23 +278,27 @@ local function onPlayerJoined(Player: Player)
 			end
 			if v3 then
 				Callback({ valid = false, reason = v3.reason, detail = v3.detail })
+				
+				return
 			else
 				Callback({ valid = false, reason = "no_session" })
 			end
 		end)
+		
+		return
 	end
 end
 
 Players.PlayerAdded:Connect(onPlayerJoined)
 
-for _, Player in Players:GetPlayers() do
-	task.spawn(onPlayerJoined, Player)
+for _, player in Players:GetPlayers() do
+	task.spawn(onPlayerJoined, player)
 end
 Players.PlayerRemoving:Connect(function(Player)
-	-- upvalues: T (copy), NewResults (copy), T1 (copy), FFlagRoCaptchaTraceModule (copy), MountResult (copy)
-	T[Player] = nil
+	-- upvalues: t (copy), NewResults (copy), t1 (copy), FFlagRoCaptchaTraceModule (copy), MountResult (copy)
+	t[Player] = nil
 	NewResults[Player] = nil
-	T1[Player] = nil
+	t1[Player] = nil
 	
 	if FFlagRoCaptchaTraceModule and MountResult then
 		MountResult.endSession(Player)
@@ -308,38 +328,42 @@ local function teleportBack(Player, p3)
 	return Success
 end
 
-local function isTeleporting(p3): boolean --[[ Line: 381 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p3): boolean
 	local TeleportStartedAt = p3.teleportStartedAt
 	
 	return TeleportStartedAt ~= nil and os.clock() - TeleportStartedAt < 30
 end
 
-local function giveUpTeleport(p3, p4) --[[ Line: 388 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p3, p4)
 	p3.teleportStartedAt = nil
 	warn("[RoCaptcha] Teleport back failed, reason:", p4)
 end
 
 TeleportService.TeleportInitFailed:Connect(function(Player: Player, TeleportResult, ErrorMessage)
-	-- upvalues: T (copy), Set1 (copy), Set (copy), teleportBack (copy), isTeleporting (copy), giveUpTeleport (copy)
+	-- upvalues: t (copy), config1 (copy), config (copy), teleportBack (copy)
 	if not Player:IsA("Player") then return end
-	local Entry = T[Player]
+	local Entry = t[Player]
 	
 	if Entry and Entry.state == "Done" then
-		if isTeleporting(Entry) and not Entry.retryPending then
+		local TeleportStartedAt = Entry.teleportStartedAt
+		
+		if TeleportStartedAt ~= nil and os.clock() - TeleportStartedAt < 30 and not Entry.retryPending then
 			warn("[RoCaptcha] TeleportInitFailed:", TeleportResult, ErrorMessage)
-			local IsEntry: boolean = Entry.serverInstanceId ~= nil and Set1[TeleportResult] == true
+			local IsEntry: boolean = Entry.serverInstanceId ~= nil and config1[TeleportResult] == true
 			
 			if IsEntry then
 				warn("[RoCaptcha] Target server unavailable - falling back to any server:", TeleportResult)
 				Entry.serverInstanceId = nil
 			end
-			if not Set[TeleportResult] and not IsEntry then
-				giveUpTeleport(Entry, "teleport_failed:" .. tostring(TeleportResult))
+			if not config[TeleportResult] and not IsEntry then
+				Entry.teleportStartedAt = nil
+				warn("[RoCaptcha] Teleport back failed, reason:", "teleport_failed:" .. tostring(TeleportResult))
 				
 				return
 			end
 			if Entry.teleportInitRetries >= 3 then
-				giveUpTeleport(Entry, "teleport_retries_exhausted:" .. tostring(TeleportResult))
+				Entry.teleportStartedAt = nil
+				warn("[RoCaptcha] Teleport back failed, reason:", "teleport_retries_exhausted:" .. tostring(TeleportResult))
 				
 				return
 			end
@@ -348,9 +372,10 @@ TeleportService.TeleportInitFailed:Connect(function(Player: Player, TeleportResu
 			task.wait(2 ^ (Entry.teleportInitRetries - 1) * 0.5)
 			Entry.retryPending = false
 			
-			if Player.Parent and T[Player] == Entry then
+			if Player.Parent and t[Player] == Entry then
 				teleportBack(Player, Entry)
 			end
+			return
 		end
 	end
 end)
@@ -358,11 +383,11 @@ local RoCaptchaVerify = Instance.new("BindableFunction")
 RoCaptchaVerify.Name = "RoCaptchaVerify"
 
 function RoCaptchaVerify.OnInvoke(Player: Player)
-	-- upvalues: T (copy), teleportBack (copy), withRetry (copy), postJson (copy), Text (copy), RoCaptchaExperienceValidate1 (copy), T1 (copy), Text1 (copy), kick (copy), reject (copy), isTeleporting (copy)
+	-- upvalues: t (copy), teleportBack (copy), withRetry (copy), postJson (copy), Text (copy), RoCaptchaExperienceValidate1 (copy), t1 (copy), Text1 (copy)
 	if typeof(Player) ~= "Instance" or not Player:IsA("Player") then
 		return { success = false, reason = "invalid_player" }
 	end
-	local Entry = T[Player]
+	local Entry = t[Player]
 	
 	if not Entry then
 		return { success = false, reason = "no_session" }
@@ -371,9 +396,10 @@ function RoCaptchaVerify.OnInvoke(Player: Player)
 		return { success = false, reason = "not_validated" }
 	end
 	if Entry.state == "Done" then
-		local IsTeleporting: boolean = isTeleporting(Entry)
+		local TeleportStartedAt = Entry.teleportStartedAt
+		local IsClockTimeBelow: boolean = TeleportStartedAt ~= nil and os.clock() - TeleportStartedAt < 30
 		
-		return if IsTeleporting then { success = false, reason = "teleport_in_progress" } elseif teleportBack(Player, Entry) then { success = true } else { success = false, reason = "teleport_error" }
+		return if IsClockTimeBelow then { success = false, reason = "teleport_in_progress" } elseif teleportBack(Player, Entry) then { success = true } else { success = false, reason = "teleport_error" }
 	end
 	if Entry.state ~= "Ready" then
 		return { success = false, reason = "already_in_progress" }
@@ -412,9 +438,19 @@ function RoCaptchaVerify.OnInvoke(Player: Player)
 	else
 		if RoCaptchaExperienceValidate1 then
 			local FailureReason = Verify2.failureReason
-			reject(Player, "verify_failed", FailureReason)
+			warn("[RoCaptcha] Rejecting player, reason:", "verify_failed", FailureReason)
+			t[Player] = nil
+			
+			if Player.Parent then
+				t1[Player] = { reason = "verify_failed", detail = FailureReason }
+			end
 		else
-			kick(Player, "verify_failed:" .. tostring(Verify2.failureReason))
+			warn("[RoCaptcha] Kicking player, reason:", "verify_failed:" .. tostring(Verify2.failureReason))
+			t[Player] = nil
+			
+			if Player.Parent then
+				Player:Kick()
+			end
 		end
 		return {
 			success = false,
@@ -431,14 +467,38 @@ if RoCaptchaExperienceValidate then
 	RoCaptchaValidate.Name = "RoCaptchaValidate"
 	
 	function RoCaptchaValidate.OnInvoke(Player: Player)
-		-- upvalues: NewResults (copy), PromiseModule (copy), onPlayerAdded (copy), T (copy), T1 (copy), startValidation (copy)
+		-- upvalues: NewResults (copy), PromiseModule (copy), onPlayerAdded (copy), t (copy), t1 (copy)
 		if typeof(Player) ~= "Instance" or not Player:IsA("Player") then
 			return { valid = false, reason = "invalid_player" }
 		end
 		if not Player.Parent then
 			return { valid = false, reason = "no_session" }
 		end
-		local v2, v3 = startValidation(Player):await()
+		local NewResult = NewResults[Player]
+		
+		if not NewResult then
+			NewResult = PromiseModule.new(function(Callback: (any) -> ())
+				-- upvalues: onPlayerAdded (upval), Player (copy), t (upval), t1 (upval)
+				onPlayerAdded(Player)
+				local v2 = t[Player]
+				local v3 = t1[Player]
+				
+				if v2 and v2.state == "Ready" then
+					Callback({ valid = true })
+					
+					return
+				end
+				if v3 then
+					Callback({ valid = false, reason = v3.reason, detail = v3.detail })
+					
+					return
+				else
+					Callback({ valid = false, reason = "no_session" })
+				end
+			end)
+			NewResults[Player] = NewResult
+		end
+		local v2, v3 = NewResult:await()
 		
 		return if v2 then v3 else { valid = false, reason = "no_session" }
 	end

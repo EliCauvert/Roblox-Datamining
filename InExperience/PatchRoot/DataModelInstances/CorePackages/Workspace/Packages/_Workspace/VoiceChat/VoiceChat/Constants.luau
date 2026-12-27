@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-return {
+﻿return {
 	USER_INELIGIBLE_WARNING = "Current Player is not eligible to use Spatial Voice",
 	PLACE_INELIGIBLE_WARNING = "Current place is not eligible for Spatial Voice. Spatial Voice is available for places with Max Players <= 30.",
 	MIN_VOICE_CHAT_API_VERSION = 3,

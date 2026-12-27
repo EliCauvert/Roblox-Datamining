@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
-
-return {
+﻿return {
 	PULL_CANVAS_RANGE = 10000,
 	PULL_LIMIT = 64,
 	PULL_RESISTANCE = 0.55,
@@ -11,5 +8,5 @@ return {
 	ANIMATION_SPEED = 4,
 	POSITION_THRESHOLD = 0.5,
 	VELOCITY_THRESHOLD = 1,
-	MAX_SPRING_DELTA = 1 / 30
+	MAX_SPRING_DELTA = 0.03333333333333333
 }

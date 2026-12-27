@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local VersionModule = require(script.Parent.Version)
+﻿local VersionModule = require(script.Parent.Version)
 
 return {
 	parse_dsn = function(p1)
@@ -13,11 +10,11 @@ return {
 		if not Protocol or not v1 or not v2 then
 			return nil, "Invalid DSN format"
 		end
-		local Public_key, Str = v1:match("^([^:]+):(.+)$")
+		local Public_key, v3 = v1:match("^([^:]+):(.+)$")
 		
 		if not Public_key then
 			Public_key = v1
-			Str = ""
+			v3 = ""
 		end
 		if not Public_key or Public_key == "" then
 			return nil, "Invalid DSN format"
@@ -33,7 +30,7 @@ return {
 			return {
 				protocol = Protocol,
 				public_key = Public_key,
-				secret_key = Str or "",
+				secret_key = v3 or "",
 				host = Host,
 				path = Path,
 				project_id = D

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script:FindFirstAncestor("InExperienceShop").Parent
+﻿local Parent = script:FindFirstAncestor("InExperienceShop").Parent
 local Jest = require(Parent.Dev.JestGlobals).jest
 
 return function()
@@ -10,16 +7,16 @@ return function()
 		return {
 			Hooks = {
 				useLocalization = function(List)
-					local T = {}
+					local t = {}
 					
-					for i, Value in List do
-						if typeof(Value) == "table" then
-							T[i] = Value[1]
+					for i, value in List do
+						if typeof(value) == "table" then
+							t[i] = value[1]
 						else
-							T[i] = Value
+							t[i] = value
 						end
 					end
-					return T
+					return t
 				end
 			},
 			NumberLocalization = {

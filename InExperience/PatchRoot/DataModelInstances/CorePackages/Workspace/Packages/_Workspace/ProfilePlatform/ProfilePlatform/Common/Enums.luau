@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local FFlagAddIEMProfilePage = require(Parent.SharedFlags).FFlagAddIEMProfilePage
 local FFlagProfilePlatformEnableCurrencyTransfer = require(Parent.SharedFlags).FFlagProfilePlatformEnableCurrencyTransfer
@@ -11,16 +8,16 @@ local FFlagProfilePlatformEnableEditAppearanceMenuModule = require(ProfilePlatfo
 local FFlagProfilePlatformEditBackgroundMenuItemModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEditBackgroundMenuItem)
 local FFlagSocialEnableProfileInspectAndBuy = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuy
 local FFlagProfilePlatformEnableMomentsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableMoments)
-local FFlagFriendsCallingClientGateDev = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingClientGateDEV = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
 local FFlagUseUserCtaCommonEnums = require(Parent.SharedFlags).FFlagUseUserCtaCommonEnums
 local FFlagJoinabilityCTARefactor = require(Parent.SharedFlags).FFlagJoinabilityCTARefactor
 local UserCtaCommonModule = require(Parent.UserCtaCommon)
 local UserCtaAction = if FFlagUseUserCtaCommonEnums then UserCtaCommonModule.Enums.UserCtaAction else nil
 
 local function buildSharedProfileActions()
-	-- upvalues: UserCtaAction (copy), FFlagFriendsCallingClientGateDev (copy), FFlagProfilePlatformEnableEditAppearanceMenuModule (copy), FFlagProfilePlatformEditBackgroundMenuItemModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), FFlagJoinabilityCTARefactor (copy)
+	-- upvalues: UserCtaAction (copy), FFlagFriendsCallingClientGateDEV (copy), FFlagProfilePlatformEnableEditAppearanceMenuModule (copy), FFlagProfilePlatformEditBackgroundMenuItemModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), FFlagJoinabilityCTARefactor (copy)
 	local Copy = table.clone(UserCtaAction)
-	Copy.Call = if FFlagFriendsCallingClientGateDev then UserCtaAction.Call else ""
+	Copy.Call = if FFlagFriendsCallingClientGateDEV then UserCtaAction.Call else ""
 	Copy.EditAppearance = if FFlagProfilePlatformEnableEditAppearanceMenuModule then UserCtaAction.EditAppearance else ""
 	Copy.EditEmotes = if FFlagProfilePlatformEnableEditAppearanceMenuModule then UserCtaAction.EditEmotes else ""
 	Copy.SwitchAvatar = if FFlagProfilePlatformEnableEditAppearanceMenuModule then UserCtaAction.SwitchAvatar else ""
@@ -78,7 +75,7 @@ return {
 		PendingIncomingTrustedConnection = "PendingIncomingTrustedConnection",
 		Block = "Block",
 		CannotAddFriend = "CannotAddFriend",
-		Call = if FFlagFriendsCallingClientGateDev then "Call" else "",
+		Call = if FFlagFriendsCallingClientGateDEV then "Call" else "",
 		Chat = "Chat",
 		EditAlias = "EditAlias",
 		EditAppearance = if FFlagProfilePlatformEnableEditAppearanceMenuModule then "EditAppearance" else "",

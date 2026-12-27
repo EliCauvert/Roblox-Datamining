@@ -1,29 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
-local DataHydrationModule = require(Parent.DataHydration)
-local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local FoundationModule = require(Parent.Foundation)
-local Game1 = DataHydrationModule.Game
+local Game1 = require(Parent.DataHydration).Game
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local GetSduiClientPageScopeFunction = SduiCoreSystemModule.getSduiClientPageScope
-local GameVoteFunction = DiscoveryAnalyticsModule.Events.gameVote
+local GameVoteFunction = require(Parent.DiscoveryAnalytics).Events.gameVote
 local GetSduiPageEntrySnackbarStoreFunction = require(Parent.SduiSharedUtilities).getSduiPageEntrySnackbarStore
 local GetFFlagEdpPlayerFeedbackEnabledFunction = SharedFlagsModule.GetFFlagEdpPlayerFeedbackEnabled
 local FFlagLuaAppAddUniverseIdToEngagementEvents = SharedFlagsModule.FFlagLuaAppAddUniverseIdToEngagementEvents
 
-local function convertBooleanToVoteForAnalytics(Enabled): string --[[ Line: 28 | Recovered 2 calls inlined by the compiler ]]
+local function _(Enabled): string
 	return if Enabled == true then "UpVoted" elseif Enabled == false then "DownVoted" else "NotVoted"
 end
 
 return function(p1, _, p2, _)
-	-- upvalues: SduiErrorType (copy), SduiActionType (copy), Game1 (copy), Players (copy), GameVoteFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), GetFFlagEdpPlayerFeedbackEnabledFunction (copy), GetSduiClientPageScopeFunction (copy), SignalsModule (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FoundationModule (copy), convertBooleanToVoteForAnalytics (copy)
+	-- upvalues: SduiErrorType (copy), SduiActionType (copy), Game1 (copy), Players (copy), GameVoteFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), GetFFlagEdpPlayerFeedbackEnabledFunction (copy), GetSduiClientPageScopeFunction (copy), SignalsModule (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FoundationModule (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -54,8 +49,8 @@ return function(p1, _, p2, _)
 	GameVoteFunction({
 		uid = tostring(Players.LocalPlayer and Players.LocalPlayer.UserId),
 		placeId = tostring(PlaceId),
-		vote = convertBooleanToVoteForAnalytics(VoteDirection1),
-		prevVote = convertBooleanToVoteForAnalytics(UserVote),
+		vote = if VoteDirection1 == true then "UpVoted" elseif VoteDirection1 == false then "DownVoted" else "NotVoted",
+		prevVote = if UserVote == true then "UpVoted" elseif UserVote == false then "DownVoted" else "NotVoted",
 		targetId = if FFlagLuaAppAddUniverseIdToEngagementEvents then UniverseId else nil
 	}, Ctx)
 	
@@ -67,9 +62,9 @@ return function(p1, _, p2, _)
 		end
 	end
 	local UpdateUserVoteResult = VotesStore.updateUserVote(UniverseId, VoteDirection1)
-	local T = {}
-	T.dispose = SignalsModule.createEffect(function(p3)
-		-- upvalues: UpdateUserVoteResult (copy), p2 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), GetFFlagEdpPlayerFeedbackEnabledFunction (upval), PlaceId (copy), Game1 (upval), GetSduiClientPageScopeFunction (upval), T (copy)
+	local t = {}
+	t.dispose = SignalsModule.createEffect(function(p3)
+		-- upvalues: UpdateUserVoteResult (copy), p2 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), GetFFlagEdpPlayerFeedbackEnabledFunction (upval), PlaceId (copy), Game1 (upval), GetSduiClientPageScopeFunction (upval), t (copy)
 		local UpdateUserVoteResultResult = UpdateUserVoteResult(p3)
 		
 		if UpdateUserVoteResultResult == nil then return end
@@ -77,18 +72,18 @@ return function(p1, _, p2, _)
 			local ConfigKey = p2.configKey
 			
 			if ConfigKey then
-				local Str = "Feature.Toast.VoteError.Default"
+				local v1 = "Feature.Toast.VoteError.Default"
 				local ReasonForNotVoteable = UpdateUserVoteResultResult.reasonForNotVoteable
 				
 				if ReasonForNotVoteable == "PlayGame" then
-					Str = "Feature.Toast.VoteError.PlayGame"
+					v1 = "Feature.Toast.VoteError.PlayGame"
 				elseif ReasonForNotVoteable == "FloodCheckThresholdMet" then
-					Str = "Feature.Toast.VoteError.FloodCheckThresholdMet"
+					v1 = "Feature.Toast.VoteError.FloodCheckThresholdMet"
 				elseif ReasonForNotVoteable == "AssetNotVoteable" then
-					Str = "Feature.Toast.VoteError.AssetNotVoteable"
+					v1 = "Feature.Toast.VoteError.AssetNotVoteable"
 				end
 				GetSduiPageEntrySnackbarStoreFunction().show(ConfigKey, {
-					title = p2.dependencies.localization:Format(Str),
+					title = p2.dependencies.localization:Format(v1),
 					icon = FoundationModule.Enums.IconName.TriangleExclamation
 				})
 			end
@@ -103,11 +98,11 @@ return function(p1, _, p2, _)
 				end
 			end
 		end
-		local DisposeFunction: () -> () = T.dispose
+		local DisposeFunction: () -> () = t.dispose
 		
 		if DisposeFunction then
 			DisposeFunction()
-			T.dispose = nil
+			t.dispose = nil
 		end
 	end)
 end

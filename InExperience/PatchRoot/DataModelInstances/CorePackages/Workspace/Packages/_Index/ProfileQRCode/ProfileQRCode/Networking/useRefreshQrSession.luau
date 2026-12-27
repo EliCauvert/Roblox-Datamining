@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
+﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local UseDispatchFunction = require(ProfileQRCode.Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local RefreshQrSessionModule = require(ProfileQRCode.Networking.refreshQrSession)
 

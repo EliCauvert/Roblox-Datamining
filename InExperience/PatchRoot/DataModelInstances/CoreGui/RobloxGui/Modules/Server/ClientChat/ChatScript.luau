@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local StarterGui = game:GetService("StarterGui")
+﻿local StarterGui = game:GetService("StarterGui")
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ChatSettingsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatSettings"))
@@ -9,27 +6,27 @@ local ChatSettingsModule = require(game:GetService("Chat"):WaitForChild("ClientC
 local function DoEverything()
 	-- upvalues: ChatSettingsModule (copy)
 	local ChatMainModule = require(script:WaitForChild("ChatMain"))
-	local Config = { ChatWindow = {}, SetCore = {}, GetCore = {} }
-	Config.ChatWindow.ChatTypes = {}
-	Config.ChatWindow.ChatTypes.BubbleChatEnabled = ChatSettingsModule.BubbleChatEnabled
-	Config.ChatWindow.ChatTypes.ClassicChatEnabled = ChatSettingsModule.ClassicChatEnabled
+	local config = { ChatWindow = {}, SetCore = {}, GetCore = {} }
+	config.ChatWindow.ChatTypes = {}
+	config.ChatWindow.ChatTypes.BubbleChatEnabled = ChatSettingsModule.BubbleChatEnabled
+	config.ChatWindow.ChatTypes.ClassicChatEnabled = ChatSettingsModule.ClassicChatEnabled
 	
-	local function ConnectEvent(Name)
-		-- upvalues: Config (copy), ChatMainModule (copy)
+	local function _(Name)
+		-- upvalues: config (copy), ChatMainModule (copy)
 		local BindableEvent = Instance.new("BindableEvent")
 		BindableEvent.Name = Name
-		Config.ChatWindow[Name] = BindableEvent
+		config.ChatWindow[Name] = BindableEvent
 		BindableEvent.Event:connect(function(...)
 			-- upvalues: ChatMainModule (upval), Name (copy)
 			ChatMainModule[Name](ChatMainModule, ...)
 		end)
 	end
 	
-	local function ConnectFunction(Name)
-		-- upvalues: Config (copy), ChatMainModule (copy)
+	local _ = function(Name)
+		-- upvalues: config (copy), ChatMainModule (copy)
 		local BindableFunction = Instance.new("BindableFunction")
 		BindableFunction.Name = Name
-		Config.ChatWindow[Name] = BindableFunction
+		config.ChatWindow[Name] = BindableFunction
 		
 		function BindableFunction.OnInvoke(...)
 			-- upvalues: ChatMainModule (upval), Name (copy)
@@ -37,44 +34,44 @@ local function DoEverything()
 		end
 	end
 	
-	local function ReverseConnectEvent(Name)
-		-- upvalues: Config (copy), ChatMainModule (copy)
+	local _ = function(Name)
+		-- upvalues: config (copy), ChatMainModule (copy)
 		local BindableEvent = Instance.new("BindableEvent")
 		BindableEvent.Name = Name
-		Config.ChatWindow[Name] = BindableEvent
+		config.ChatWindow[Name] = BindableEvent
 		ChatMainModule[Name]:connect(function(...)
 			-- upvalues: BindableEvent (copy)
 			BindableEvent:Fire(...)
 		end)
 	end
 	
-	local function ConnectSignal(Name)
-		-- upvalues: Config (copy), ChatMainModule (copy)
+	local _ = function(Name)
+		-- upvalues: config (copy), ChatMainModule (copy)
 		local BindableEvent = Instance.new("BindableEvent")
 		BindableEvent.Name = Name
-		Config.ChatWindow[Name] = BindableEvent
+		config.ChatWindow[Name] = BindableEvent
 		BindableEvent.Event:connect(function(...)
 			-- upvalues: ChatMainModule (upval), Name (copy)
 			ChatMainModule[Name]:fire(...)
 		end)
 	end
 	
-	local function ConnectSetCore(Name)
-		-- upvalues: Config (copy), ChatMainModule (copy)
+	local _ = function(Name)
+		-- upvalues: config (copy), ChatMainModule (copy)
 		local BindableEvent = Instance.new("BindableEvent")
 		BindableEvent.Name = Name
-		Config.SetCore[Name] = BindableEvent
+		config.SetCore[Name] = BindableEvent
 		BindableEvent.Event:connect(function(...)
 			-- upvalues: ChatMainModule (upval), Name (copy)
 			ChatMainModule[Name .. "Event"]:fire(...)
 		end)
 	end
 	
-	local function ConnectGetCore(Name)
-		-- upvalues: Config (copy), ChatMainModule (copy)
+	local _ = function(Name)
+		-- upvalues: config (copy), ChatMainModule (copy)
 		local BindableFunction = Instance.new("BindableFunction")
 		BindableFunction.Name = Name
-		Config.GetCore[Name] = BindableFunction
+		config.GetCore[Name] = BindableFunction
 		
 		function BindableFunction.OnInvoke(...)
 			-- upvalues: ChatMainModule (upval), Name (copy)
@@ -84,7 +81,7 @@ local function DoEverything()
 	
 	local ToggleVisibility = Instance.new("BindableEvent")
 	ToggleVisibility.Name = "ToggleVisibility"
-	Config.ChatWindow.ToggleVisibility = ToggleVisibility
+	config.ChatWindow.ToggleVisibility = ToggleVisibility
 	local Name = "ToggleVisibility"
 	ToggleVisibility.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name (copy)
@@ -92,7 +89,7 @@ local function DoEverything()
 	end)
 	local SetVisible = Instance.new("BindableEvent")
 	SetVisible.Name = "SetVisible"
-	Config.ChatWindow.SetVisible = SetVisible
+	config.ChatWindow.SetVisible = SetVisible
 	local Name1 = "SetVisible"
 	SetVisible.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name1 (copy)
@@ -100,7 +97,7 @@ local function DoEverything()
 	end)
 	local FocusChatBar = Instance.new("BindableEvent")
 	FocusChatBar.Name = "FocusChatBar"
-	Config.ChatWindow.FocusChatBar = FocusChatBar
+	config.ChatWindow.FocusChatBar = FocusChatBar
 	local Name2 = "FocusChatBar"
 	FocusChatBar.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name2 (copy)
@@ -108,7 +105,7 @@ local function DoEverything()
 	end)
 	local EnterWhisperState = Instance.new("BindableEvent")
 	EnterWhisperState.Name = "EnterWhisperState"
-	Config.ChatWindow.EnterWhisperState = EnterWhisperState
+	config.ChatWindow.EnterWhisperState = EnterWhisperState
 	local Name3 = "EnterWhisperState"
 	EnterWhisperState.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name3 (copy)
@@ -116,7 +113,7 @@ local function DoEverything()
 	end)
 	local GetVisibility = Instance.new("BindableFunction")
 	GetVisibility.Name = "GetVisibility"
-	Config.ChatWindow.GetVisibility = GetVisibility
+	config.ChatWindow.GetVisibility = GetVisibility
 	local Name4 = "GetVisibility"
 	
 	function GetVisibility.OnInvoke(...)
@@ -126,7 +123,7 @@ local function DoEverything()
 	
 	local GetMessageCount = Instance.new("BindableFunction")
 	GetMessageCount.Name = "GetMessageCount"
-	Config.ChatWindow.GetMessageCount = GetMessageCount
+	config.ChatWindow.GetMessageCount = GetMessageCount
 	local Name5 = "GetMessageCount"
 	
 	function GetMessageCount.OnInvoke(...)
@@ -136,7 +133,7 @@ local function DoEverything()
 	
 	local TopbarEnabledChanged = Instance.new("BindableEvent")
 	TopbarEnabledChanged.Name = "TopbarEnabledChanged"
-	Config.ChatWindow.TopbarEnabledChanged = TopbarEnabledChanged
+	config.ChatWindow.TopbarEnabledChanged = TopbarEnabledChanged
 	local Name6 = "TopbarEnabledChanged"
 	TopbarEnabledChanged.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name6 (copy)
@@ -144,7 +141,7 @@ local function DoEverything()
 	end)
 	local IsFocused = Instance.new("BindableFunction")
 	IsFocused.Name = "IsFocused"
-	Config.ChatWindow.IsFocused = IsFocused
+	config.ChatWindow.IsFocused = IsFocused
 	local Name7 = "IsFocused"
 	
 	function IsFocused.OnInvoke(...)
@@ -154,35 +151,35 @@ local function DoEverything()
 	
 	local ChatBarFocusChanged = Instance.new("BindableEvent")
 	ChatBarFocusChanged.Name = "ChatBarFocusChanged"
-	Config.ChatWindow.ChatBarFocusChanged = ChatBarFocusChanged
+	config.ChatWindow.ChatBarFocusChanged = ChatBarFocusChanged
 	ChatMainModule.ChatBarFocusChanged:connect(function(...)
 		-- upvalues: ChatBarFocusChanged (copy)
 		ChatBarFocusChanged:Fire(...)
 	end)
 	local VisibilityStateChanged = Instance.new("BindableEvent")
 	VisibilityStateChanged.Name = "VisibilityStateChanged"
-	Config.ChatWindow.VisibilityStateChanged = VisibilityStateChanged
+	config.ChatWindow.VisibilityStateChanged = VisibilityStateChanged
 	ChatMainModule.VisibilityStateChanged:connect(function(...)
 		-- upvalues: VisibilityStateChanged (copy)
 		VisibilityStateChanged:Fire(...)
 	end)
 	local MessagesChanged = Instance.new("BindableEvent")
 	MessagesChanged.Name = "MessagesChanged"
-	Config.ChatWindow.MessagesChanged = MessagesChanged
+	config.ChatWindow.MessagesChanged = MessagesChanged
 	ChatMainModule.MessagesChanged:connect(function(...)
 		-- upvalues: MessagesChanged (copy)
 		MessagesChanged:Fire(...)
 	end)
 	local MessagePosted = Instance.new("BindableEvent")
 	MessagePosted.Name = "MessagePosted"
-	Config.ChatWindow.MessagePosted = MessagePosted
+	config.ChatWindow.MessagePosted = MessagePosted
 	ChatMainModule.MessagePosted:connect(function(...)
 		-- upvalues: MessagePosted (copy)
 		MessagePosted:Fire(...)
 	end)
 	local CoreGuiEnabled = Instance.new("BindableEvent")
 	CoreGuiEnabled.Name = "CoreGuiEnabled"
-	Config.ChatWindow.CoreGuiEnabled = CoreGuiEnabled
+	config.ChatWindow.CoreGuiEnabled = CoreGuiEnabled
 	local Name8 = "CoreGuiEnabled"
 	CoreGuiEnabled.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name8 (copy)
@@ -190,7 +187,7 @@ local function DoEverything()
 	end)
 	local ChatMakeSystemMessage = Instance.new("BindableEvent")
 	ChatMakeSystemMessage.Name = "ChatMakeSystemMessage"
-	Config.SetCore.ChatMakeSystemMessage = ChatMakeSystemMessage
+	config.SetCore.ChatMakeSystemMessage = ChatMakeSystemMessage
 	local Name9 = "ChatMakeSystemMessage"
 	ChatMakeSystemMessage.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name9 (copy)
@@ -198,7 +195,7 @@ local function DoEverything()
 	end)
 	local ChatWindowPosition = Instance.new("BindableEvent")
 	ChatWindowPosition.Name = "ChatWindowPosition"
-	Config.SetCore.ChatWindowPosition = ChatWindowPosition
+	config.SetCore.ChatWindowPosition = ChatWindowPosition
 	local Name10 = "ChatWindowPosition"
 	ChatWindowPosition.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name10 (copy)
@@ -206,7 +203,7 @@ local function DoEverything()
 	end)
 	local ChatWindowSize = Instance.new("BindableEvent")
 	ChatWindowSize.Name = "ChatWindowSize"
-	Config.SetCore.ChatWindowSize = ChatWindowSize
+	config.SetCore.ChatWindowSize = ChatWindowSize
 	local Name11 = "ChatWindowSize"
 	ChatWindowSize.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name11 (copy)
@@ -214,7 +211,7 @@ local function DoEverything()
 	end)
 	local ChatWindowPosition1 = Instance.new("BindableFunction")
 	ChatWindowPosition1.Name = "ChatWindowPosition"
-	Config.GetCore.ChatWindowPosition = ChatWindowPosition1
+	config.GetCore.ChatWindowPosition = ChatWindowPosition1
 	local Name12 = "ChatWindowPosition"
 	
 	function ChatWindowPosition1.OnInvoke(...)
@@ -224,7 +221,7 @@ local function DoEverything()
 	
 	local ChatWindowSize1 = Instance.new("BindableFunction")
 	ChatWindowSize1.Name = "ChatWindowSize"
-	Config.GetCore.ChatWindowSize = ChatWindowSize1
+	config.GetCore.ChatWindowSize = ChatWindowSize1
 	local Name13 = "ChatWindowSize"
 	
 	function ChatWindowSize1.OnInvoke(...)
@@ -234,7 +231,7 @@ local function DoEverything()
 	
 	local ChatBarDisabled = Instance.new("BindableEvent")
 	ChatBarDisabled.Name = "ChatBarDisabled"
-	Config.SetCore.ChatBarDisabled = ChatBarDisabled
+	config.SetCore.ChatBarDisabled = ChatBarDisabled
 	local Name14 = "ChatBarDisabled"
 	ChatBarDisabled.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name14 (copy)
@@ -242,7 +239,7 @@ local function DoEverything()
 	end)
 	local ChatBarDisabled1 = Instance.new("BindableFunction")
 	ChatBarDisabled1.Name = "ChatBarDisabled"
-	Config.GetCore.ChatBarDisabled = ChatBarDisabled1
+	config.GetCore.ChatBarDisabled = ChatBarDisabled1
 	local Name15 = "ChatBarDisabled"
 	
 	function ChatBarDisabled1.OnInvoke(...)
@@ -252,13 +249,13 @@ local function DoEverything()
 	
 	local SpecialKeyPressed = Instance.new("BindableEvent")
 	SpecialKeyPressed.Name = "SpecialKeyPressed"
-	Config.ChatWindow.SpecialKeyPressed = SpecialKeyPressed
+	config.ChatWindow.SpecialKeyPressed = SpecialKeyPressed
 	local Name16 = "SpecialKeyPressed"
 	SpecialKeyPressed.Event:connect(function(...)
 		-- upvalues: ChatMainModule (copy), Name16 (copy)
 		ChatMainModule[Name16](ChatMainModule, ...)
 	end)
-	SetCoreGuiChatConnections(Config)
+	SetCoreGuiChatConnections(config)
 end
 
 function SetCoreGuiChatConnections(Value)
@@ -290,11 +287,13 @@ if GuiService:IsTenFootInterface() then
 	return
 end
 if checkBothChatTypesDisabled() then
-	local Config = { ChatWindow = {} }
-	Config.ChatWindow.ChatTypes = {}
-	Config.ChatWindow.ChatTypes.BubbleChatEnabled = false
-	Config.ChatWindow.ChatTypes.ClassicChatEnabled = false
-	SetCoreGuiChatConnections(Config)
+	local config = { ChatWindow = {} }
+	config.ChatWindow.ChatTypes = {}
+	config.ChatWindow.ChatTypes.BubbleChatEnabled = false
+	config.ChatWindow.ChatTypes.ClassicChatEnabled = false
+	SetCoreGuiChatConnections(config)
+	
+	return
 else
 	DoEverything()
 end

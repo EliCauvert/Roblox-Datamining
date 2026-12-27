@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local CreateSignalFunction = require(AvatarWorkshop.Parent.Signals).createSignal
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local SaveAvatarFlowStepEnumModule = require(AvatarWorkshop.Enums.SaveAvatarFlowStepEnum)
@@ -25,7 +22,7 @@ return function(p1)
 	local Flag1 = false
 	local Count = 0
 	
-	local function close()
+	local function _()
 		-- upvalues: Count (ref), v1 (ref), v2 (ref), Flag (ref), OnSaved (ref), Flag1 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), Signal2_3 (copy), Signal2_4 (copy)
 		Count += 1
 		v1 = nil
@@ -40,12 +37,12 @@ return function(p1)
 		Signal2_4(false)
 	end
 	
-	local function canRetry(Failure) --[[ Line: 108 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(InvalidName)
 		-- upvalues: SaveOutfitFailureEnumModule (upval), Flag (ref)
-		return if Failure == SaveOutfitFailureEnumModule.InvalidName then Flag else Failure == SaveOutfitFailureEnumModule.SaveInProgress
+		return if InvalidName == SaveOutfitFailureEnumModule.InvalidName then Flag else InvalidName == SaveOutfitFailureEnumModule.SaveInProgress
 	end
 	
-	local function showDuplicateNoticeIfWorn(): boolean --[[ Line: 117 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(): boolean
 		-- upvalues: Flag1 (ref), p1 (copy), Signal2_1 (copy), Signal2 (copy), SaveAvatarFlowStepEnumModule (upval)
 		if Flag1 then
 			return false
@@ -63,7 +60,7 @@ return function(p1)
 	end
 	
 	local function save()
-		-- upvalues: v1 (ref), Count (ref), Signal2_3 (copy), Signal2_4 (copy), Signal2 (copy), SaveAvatarFlowStepEnumModule (upval), p1 (copy), v2 (ref), OnSaved (ref), Flag (ref), Flag1 (ref), Signal2_1 (copy), Signal2_2 (copy), FFlagAXAvatarWorkshopPinningModule (upval), Signal2_5 (copy), SaveOutfitFailureEnumModule (upval), canRetry (copy)
+		-- upvalues: v1 (ref), Count (ref), Signal2_3 (copy), Signal2_4 (copy), Signal2 (copy), SaveAvatarFlowStepEnumModule (upval), p1 (copy), v2 (ref), OnSaved (ref), Flag (ref), Flag1 (ref), Signal2_1 (copy), Signal2_2 (copy), FFlagAXAvatarWorkshopPinningModule (upval), Signal2_5 (copy), SaveOutfitFailureEnumModule (upval)
 		local v3 = v1
 		
 		if v3 ~= nil then
@@ -72,7 +69,7 @@ return function(p1)
 			Signal2_4(false)
 			Signal2(SaveAvatarFlowStepEnumModule.Saving)
 			p1.outfitSaverStore.saveAvatarAsOutfit(v3, v2):andThen(function(Result)
-				-- upvalues: Count (upval), Count1 (copy), OnSaved (upval), v2 (upval), v1 (upval), Flag (upval), Flag1 (upval), Signal2 (upval), Signal2_1 (upval), Signal2_2 (upval), Signal2_3 (upval), Signal2_4 (upval), FFlagAXAvatarWorkshopPinningModule (upval), Signal2_5 (upval), SaveOutfitFailureEnumModule (upval), SaveAvatarFlowStepEnumModule (upval), canRetry (upval)
+				-- upvalues: Count (upval), Count1 (copy), OnSaved (upval), v2 (upval), v1 (upval), Flag (upval), Flag1 (upval), Signal2 (upval), Signal2_1 (upval), Signal2_2 (upval), Signal2_3 (upval), Signal2_4 (upval), FFlagAXAvatarWorkshopPinningModule (upval), Signal2_5 (upval), SaveOutfitFailureEnumModule (upval), SaveAvatarFlowStepEnumModule (upval)
 				if Count ~= Count1 then return end
 				if Result.success then
 					local Callback: (any) -> () = OnSaved
@@ -95,14 +92,18 @@ return function(p1)
 					if Callback then
 						if FFlagAXAvatarWorkshopPinningModule then
 							Callback(Result.outfitId)
+							
+							return
 						else
 							Callback()
+							
+							return
 						end
 					end
 				else
 					local Failure = Result.failure or SaveOutfitFailureEnumModule.Other
 					Signal2_3(Failure)
-					Signal2_4(canRetry(Failure))
+					Signal2_4(if Failure == SaveOutfitFailureEnumModule.InvalidName then Flag else Failure == SaveOutfitFailureEnumModule.SaveInProgress)
 					Signal2(SaveAvatarFlowStepEnumModule.SaveFailed)
 				end
 			end):catch(function(Err)
@@ -112,8 +113,12 @@ return function(p1)
 					Signal2_3(SaveOutfitFailureEnumModule.Other)
 					Signal2_4(false)
 					Signal2(SaveAvatarFlowStepEnumModule.SaveFailed)
+					
+					return
 				end
 			end)
+			
+			return
 		end
 	end
 	
@@ -129,7 +134,7 @@ return function(p1)
 			Signal2_5(nil)
 		end,
 		start = function(p2)
-			-- upvalues: Signal (copy), SaveAvatarFlowStepEnumModule (upval), Count (ref), v1 (ref), v2 (ref), Flag (ref), OnSaved (ref), Flag1 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), Signal2_3 (copy), Signal2_4 (copy), Signal2_5 (copy), p1 (copy), showDuplicateNoticeIfWorn (copy)
+			-- upvalues: Signal (copy), SaveAvatarFlowStepEnumModule (upval), Count (ref), v1 (ref), v2 (ref), Flag (ref), OnSaved (ref), Flag1 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), Signal2_3 (copy), Signal2_4 (copy), Signal2_5 (copy), p1 (copy)
 			local SignalResult = Signal(false)
 			
 			if SignalResult ~= nil and SignalResult ~= SaveAvatarFlowStepEnumModule.SaveFailed then return end
@@ -146,8 +151,22 @@ return function(p1)
 			Signal2_4(false)
 			Signal2_5(nil)
 			OnSaved = if p2 then p2.onSaved else nil
-			local ShowDuplicateNoticeIfWornResult: boolean = showDuplicateNoticeIfWorn()
-			if not ShowDuplicateNoticeIfWornResult then
+			local Flag2 = nil
+			
+			if Flag1 then
+				Flag2 = false
+			else
+				local WornOutfit = p1.wornOutfitStore.getWornOutfit(false)
+				
+				if WornOutfit == nil then
+					Flag2 = false
+				else
+					Signal2_1(WornOutfit.itemName or "")
+					Signal2(SaveAvatarFlowStepEnumModule.DuplicateNotice)
+					Flag2 = true
+				end
+			end
+			if not Flag2 then
 				Signal2(SaveAvatarFlowStepEnumModule.AddAvatar)
 			end
 		end,
@@ -159,15 +178,30 @@ return function(p1)
 			end
 		end,
 		confirmAvatar = function(p2, p3)
-			-- upvalues: Signal (copy), SaveAvatarFlowStepEnumModule (upval), Flag1 (ref), p1 (copy), Signal2_1 (copy), Signal2 (copy), v1 (ref), Flag (ref), v2 (ref), save (copy), showDuplicateNoticeIfWorn (copy)
+			-- upvalues: Signal (copy), SaveAvatarFlowStepEnumModule (upval), Flag1 (ref), p1 (copy), Signal2_1 (copy), Signal2 (copy), v1 (ref), Flag (ref), v2 (ref), save (copy)
 			if Signal(false) ~= SaveAvatarFlowStepEnumModule.AddAvatar then return end
-			local ShowDuplicateNoticeIfWornResult: boolean = showDuplicateNoticeIfWorn()
-			if ShowDuplicateNoticeIfWornResult then return end
+			local Flag2 = nil
+			if Flag1 then
+				Flag2 = false
+			else
+				local WornOutfit = p1.wornOutfitStore.getWornOutfit(false)
+				
+				if WornOutfit == nil then
+					Flag2 = false
+				else
+					Signal2_1(WornOutfit.itemName or "")
+					Signal2(SaveAvatarFlowStepEnumModule.DuplicateNotice)
+					Flag2 = true
+				end
+			end
+			if Flag2 then return end
 			v1 = p2
 			Flag = p3
 			
 			if Flag then
 				Signal2(SaveAvatarFlowStepEnumModule.NameAvatar)
+				
+				return
 			else
 				v2 = ""
 				save()
@@ -178,6 +212,8 @@ return function(p1)
 			if Signal(false) == SaveAvatarFlowStepEnumModule.NameAvatar then
 				v2 = p2
 				save()
+				
+				return
 			end
 		end,
 		retry = function()
@@ -188,6 +224,8 @@ return function(p1)
 				Signal2_4(false)
 				Signal2_2(v2)
 				Signal2(SaveAvatarFlowStepEnumModule.NameAvatar)
+				
+				return
 			else
 				save()
 			end

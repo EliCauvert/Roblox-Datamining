@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Object = require(script.Parent.Parent.Parent.LuauPolyfill).Object
+﻿local Object = require(script.Parent.Parent.Parent.LuauPolyfill).Object
 local NaturalCompareFunction = require(script.Parent.naturalCompare).naturalCompare
 local Module = {}
 
@@ -35,18 +32,18 @@ Module.__index = Module
 
 function Module.new(Text: string)
 	-- upvalues: Module (copy), Callback (ref)
-	local Meta = setmetatable({}, Module)
-	Meta._input = Text
-	Meta._inputLowerCase = Text:lower()
-	Meta._inputArray = Callback(Meta._inputLowerCase)
+	local self = setmetatable({}, Module)
+	self._input = Text
+	self._inputLowerCase = Text:lower()
+	self._inputArray = Callback(self._inputLowerCase)
 	local Length: number = Text:len()
-	Meta._rows = {
+	self._rows = {
 		table.create(Length + 1, 0),
 		table.create(Length + 1, 0),
 		table.create(Length + 1, 0)
 	}
 	
-	return Meta
+	return self
 end
 
 function Module:measure(Text: string, NewFloored)
@@ -63,9 +60,9 @@ function Module:measure(Text: string, NewFloored)
 	local InputArray = self._inputArray
 	
 	if #CallbackResult < #InputArray then
-		local Temp = CallbackResult
+		local CallbackResult1 = CallbackResult
 		CallbackResult = InputArray
-		InputArray = Temp
+		InputArray = CallbackResult1
 	end
 	local CountCallbackResult = #CallbackResult
 	local CountInputArray = #InputArray
@@ -78,24 +75,24 @@ function Module:measure(Text: string, NewFloored)
 	for i = 0, CountInputArray do
 		Rows[1][i + 1] = i
 	end
-	for i = 1, CountCallbackResult do
-		local Row = Rows[(i - 1) % 3 + 1]
-		local Row1 = Rows[i % 3 + 1]
-		Row1[1] = i
-		local i2: number = i
+	for i1 = 1, CountCallbackResult do
+		local Row = Rows[(i1 - 1) % 3 + 1]
+		local Row1 = Rows[i1 % 3 + 1]
+		Row1[1] = i1
+		local i3: number = i1
 		
-		for i1 = 1, CountInputArray do
-			local Smallest = math.min(Row[i1 + 1] + 1, Row1[i1] + 1, Row[i1] + (if CallbackResult[i] == InputArray[i1] then 0 else 1))
+		for i2 = 1, CountInputArray do
+			local Smallest = math.min(Row[i2 + 1] + 1, Row1[i2] + 1, Row[i2] + (if CallbackResult[i1] == InputArray[i2] then 0 else 1))
 			
-			if i > 1 and i1 > 1 and CallbackResult[i] == InputArray[i1 - 1] and CallbackResult[i - 1] == InputArray[i1] then
-				Smallest = math.min(Smallest, Rows[(i - 2) % 3 + 1][i1 - 1] + 1)
+			if i1 > 1 and i2 > 1 and CallbackResult[i1] == InputArray[i2 - 1] and CallbackResult[i1 - 1] == InputArray[i2] then
+				Smallest = math.min(Smallest, Rows[(i1 - 2) % 3 + 1][i2 - 1] + 1)
 			end
-			if Smallest < i2 then
-				i2 = Smallest
+			if Smallest < i3 then
+				i3 = Smallest
 			end
-			Row1[i1 + 1] = Smallest
+			Row1[i2 + 1] = Smallest
 		end
-		if NewFloored < i2 then
+		if NewFloored < i3 then
 			return nil
 		end
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("InExperienceShop").Parent
+﻿local Parent = script:FindFirstAncestor("InExperienceShop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Image = FoundationModule.Image
@@ -12,7 +9,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 return function(Frame)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Image (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
-	local FlooredThicker = math.floor(UseTokensResult.Stroke.Thicker)
+	local Floored = math.floor(UseTokensResult.Stroke.Thicker)
 	local IsIsEmphasis = Frame.isEmphasis == true
 	
 	return ReactModule.createElement(View, {
@@ -28,11 +25,11 @@ return function(Frame)
 		LayoutOrder = Frame.LayoutOrder,
 		ref = Frame.chipRef,
 		testId = Frame.testId,
-		sizeConstraint = if Frame.maxWidth == nil then nil else { MaxSize = Vector2.new(Frame.maxWidth, math.huge) },
+		sizeConstraint = if Frame.maxWidth == nil then nil else { MaxSize = Vector2.new(Frame.maxWidth, 1e999) },
 		cursor = {
 			radius = UDim.new(0, UseTokensResult.Radius.Circle),
-			offset = FlooredThicker * 2,
-			borderWidth = FlooredThicker
+			offset = Floored * 2,
+			borderWidth = Floored
 		}
 	}, {
 		Leading = ReactModule.createElement(View, {

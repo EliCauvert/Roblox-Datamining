@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -19,14 +16,14 @@ local PlayerServiceConnector = RoactModule.PureComponent:extend("PlayerServiceCo
 
 function PlayerServiceConnector.didMount(p1)
 	-- upvalues: Players (copy), FFlagBadgeVisibilitySettingEnabled (copy), RobloxReplicatedStorage (copy), DeferPlayerInfoRequests (copy)
-	for _, Player in ipairs((Players:GetPlayers())) do
-		p1.props.addPlayer(Player)
-		p1.props.makePlayerInfoRequests(Player)
+	for _, player in ipairs((Players:GetPlayers())) do
+		p1.props.addPlayer(player)
+		p1.props.makePlayerInfoRequests(player)
 	end
 	if FFlagBadgeVisibilitySettingEnabled then
 		spawn(function()
 			-- upvalues: RobloxReplicatedStorage (upval), p1 (copy), Players (upval), DeferPlayerInfoRequests (upval)
-			p1.sendPlayerProfileSettingsConnection = RobloxReplicatedStorage:WaitForChild("SendPlayerProfileSettings", math.huge).OnClientEvent:Connect(function(p2)
+			p1.sendPlayerProfileSettingsConnection = RobloxReplicatedStorage:WaitForChild("SendPlayerProfileSettings", 1e999).OnClientEvent:Connect(function(p2)
 				-- upvalues: Players (upval), DeferPlayerInfoRequests (upval), p1 (upval)
 				local Player = Players:GetPlayerByUserId((tonumber(p2)))
 				
@@ -69,8 +66,8 @@ end
 
 function PlayerServiceConnector.willUnmount(p2)
 	-- upvalues: Players (copy), FFlagBadgeVisibilitySettingEnabled (copy)
-	for _, Player in ipairs((Players:GetPlayers())) do
-		p2.props.removePlayer(Player)
+	for _, player in ipairs((Players:GetPlayers())) do
+		p2.props.removePlayer(player)
 	end
 	if FFlagBadgeVisibilitySettingEnabled and p2.sendPlayerProfileSettingsConnection then
 		p2.sendPlayerProfileSettingsConnection:Disconnect()

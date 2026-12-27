@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local PromiseModule = require(Parent.Promise)
 local PurchaseWarningModule = require(Parent.Enums.PurchaseWarning)
 local FFlagRefreshPriceOnRetryAfterUpsellModule = require(Parent.Flags.FFlagRefreshPriceOnRetryAfterUpsell)
@@ -234,23 +231,19 @@ local function GetLookDetailsV2ProductInfo(_)
 	})
 end
 
-local Module = {}
-Module.__index = Module
+local MockNetworkModule = {}
+MockNetworkModule.__index = MockNetworkModule
 
-function Module.new(p1, p2)
+function MockNetworkModule.new(p1, p2)
 	-- upvalues: PromiseModule (copy), FFlagRefreshPriceOnRetryAfterUpsellModule (copy), getABTestGroup (copy), getProductInfo (copy), getPlayerOwns (copy), performPurchase (copy), loadAssetForEquip (copy), getAccountInfo (copy), getBalanceInfo (copy), getBundleDetails (copy), getProductPurchasableDetails (copy), getCatalogItemDetails (copy), getResellers (copy), getRobuxUpsellProductWithUniverseItemInfo (copy), getPurchaseWarning (copy), postPurchaseWarningAcknowledge (copy), checkUserPurchaseSettings (copy), getUnifiedPurchaseFlowUserEligibility (copy), getSubscriptionProductInfo (copy), GetLookDetailsV2ProductInfo (copy)
-	local Data = nil
+	local config = nil
 	if p2 or p1 then
 		local function CheckUserPurchaseSettings()
 			-- upvalues: p1 (copy), PromiseModule (upval), p2 (copy)
-			if p1 then
-				return PromiseModule.resolve(p1)
-			else
-				return PromiseModule.reject(p2)
-			end
+			return if p1 then PromiseModule.resolve(p1) else PromiseModule.reject(p2)
 		end
 		
-		Data = {
+		config = {
 			getABTestGroup = CheckUserPurchaseSettings,
 			getProductInfo = CheckUserPurchaseSettings,
 			getPlayerOwns = CheckUserPurchaseSettings,
@@ -270,7 +263,7 @@ function Module.new(p1, p2)
 			getSubscriptionProductInfo = CheckUserPurchaseSettings
 		}
 	else
-		Data = {
+		config = {
 			getABTestGroup = getABTestGroup,
 			getProductInfo = getProductInfo,
 			getPlayerOwns = getPlayerOwns,
@@ -291,13 +284,13 @@ function Module.new(p1, p2)
 			GetLookDetailsV2ProductInfo = GetLookDetailsV2ProductInfo
 		}
 	end
-	setmetatable(Data, {
+	setmetatable(config, {
 		__tostring = function(): string
 			return "MockService(Network)"
 		end
 	})
 	
-	return Data
+	return config
 end
 
-return Module
+return MockNetworkModule

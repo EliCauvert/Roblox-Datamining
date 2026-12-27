@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 38.5ms ]]
-
-local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -37,7 +34,7 @@ local FFlagExperienceGuidelinesRatingDisplayStoreModule = require(Parent.DataHyd
 local UseGetFullRatingIcon = if FFlagSocialPlayIarcRatingLogo and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetFullRatingIcon else nil
 local AppendIarcRatingIconFunction = require(Parent.SocialCommon).Components.appendIarcRatingIcon
 
-local function readMinimizedRatingIcon(p1)
+local function _(p1)
 	-- upvalues: UseGetFullRatingIcon (copy)
 	if UseGetFullRatingIcon == nil then
 		return nil, nil
@@ -62,7 +59,7 @@ local MobileGameJoinCardHideUserAvatar = game:DefineFastFlag("MobileGameJoinCard
 local MobileGameJoinCardShowExperienceNameOnly = game:DefineFastFlag("MobileGameJoinCardShowExperienceNameOnly", false)
 local FFlagMobileGameJoinCardEDPFromTitleModule = require(GameJoinCard.Flags.FFlagMobileGameJoinCardEDPFromTitle)
 local FFlagMobileGameJoinCardTrapGamepadFocusModule = require(GameJoinCard.Flags.FFlagMobileGameJoinCardTrapGamepadFocus)
-local SelectionBehaviorInfo = if FFlagMobileGameJoinCardTrapGamepadFocusModule then {
+local Config = if FFlagMobileGameJoinCardTrapGamepadFocusModule then {
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
@@ -81,7 +78,7 @@ local ContextCopyTextKeysModule = require(GameJoinCard.Components.Actions.Contex
 local UserCtaAction = require(Parent.UserCtaCommon).Enums.UserCtaAction
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagSocialPlayIarcRatingLogo (copy), UseGetFullRatingIcon (copy), ReactModule (copy), FFlagMobileGameJoinCardThumbnailModule (copy), FoundationModule (copy), GuiService (copy), FFlagGameJoinCardContent (copy), FFlagMobileGameJoinCardGamepadSupport (copy), UseGameJoinCardGamepadNavigationFunction (ref), FFlagGameJoinCardOptionalActions (copy), GameJoinCardTTIModule (copy), ViewProfileSourceValues (copy), FFlagMobileGameJoinCardEDPFromThumbnailModule (copy), ViewEDPsourceValues (copy), FFlagMobileGameJoinCardEDPFromTitleModule (copy), FFlagJoinabilityCTARefactor (copy), UserCtaAction (copy), UseJoinCardCtaLoadTimeModule (copy), CtaType (copy), UseLocalizationFunction (copy), FFlagCoplayHistoryGameJoinCard (copy), ContextCopyTextKeysModule (copy), Skeleton (copy), AssignPrimaryFocusRefFunction (ref), BuildJoinCardActionsComponentModule (copy), Button (copy), FFlagLuaAppAddTestIdsForArrow (copy), FFlagJoinabilityCTAContextCopy (copy), OverlayProvider (copy), Sheet (copy), View (copy), MobileGameJoinCardSelection (copy), SelectionBehaviorInfo (copy), MobileGameJoinCardHideUserAvatar (copy), AppendIarcRatingIconFunction (copy), Image (copy), StateLayerAffordance (copy), FFlagMobileGameJoinCardVideo (copy), JoinCardBannerVideoContainerModule (copy), MobileGameJoinCardShowExperienceNameOnly (copy), Text (copy), UserTile (copy), LayoutMode (copy), AgeCheckUpsellCTAModule (copy), ButtonVariant (copy), InputSize (copy), MobileGameCardDontShowChatWith (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagSocialPlayIarcRatingLogo (copy), UseGetFullRatingIcon (copy), ReactModule (copy), FFlagMobileGameJoinCardThumbnailModule (copy), FoundationModule (copy), GuiService (copy), FFlagGameJoinCardContent (copy), FFlagMobileGameJoinCardGamepadSupport (copy), UseGameJoinCardGamepadNavigationFunction (ref), FFlagGameJoinCardOptionalActions (copy), GameJoinCardTTIModule (copy), ViewProfileSourceValues (copy), FFlagMobileGameJoinCardEDPFromThumbnailModule (copy), ViewEDPsourceValues (copy), FFlagMobileGameJoinCardEDPFromTitleModule (copy), FFlagJoinabilityCTARefactor (copy), UserCtaAction (copy), UseJoinCardCtaLoadTimeModule (copy), CtaType (copy), UseLocalizationFunction (copy), FFlagCoplayHistoryGameJoinCard (copy), ContextCopyTextKeysModule (copy), Skeleton (copy), AssignPrimaryFocusRefFunction (ref), BuildJoinCardActionsComponentModule (copy), Button (copy), FFlagLuaAppAddTestIdsForArrow (copy), FFlagJoinabilityCTAContextCopy (copy), OverlayProvider (copy), Sheet (copy), View (copy), MobileGameJoinCardSelection (copy), Config (copy), MobileGameJoinCardHideUserAvatar (copy), AppendIarcRatingIconFunction (copy), Image (copy), StateLayerAffordance (copy), FFlagMobileGameJoinCardVideo (copy), JoinCardBannerVideoContainerModule (copy), MobileGameJoinCardShowExperienceNameOnly (copy), Text (copy), UserTile (copy), LayoutMode (copy), AgeCheckUpsellCTAModule (copy), ButtonVariant (copy), InputSize (copy), MobileGameCardDontShowChatWith (copy)
 	local UseTokensResult = UseTokensFunction()
 	local v1 = nil
 	local v2 = nil
@@ -141,6 +138,8 @@ return function(p1)
 		-- upvalues: Content (copy), FFlagGameJoinCardOptionalActions (upval), p1 (copy), GameJoinCardTTIModule (upval)
 		if Content == nil and (not FFlagGameJoinCardOptionalActions or not p1.disableAppTelemetry) then
 			GameJoinCardTTIModule.trackCardMounted()
+			
+			return
 		end
 	end, {
 		Content ~= nil,
@@ -150,24 +149,32 @@ return function(p1)
 		-- upvalues: FFlagGameJoinCardOptionalActions (upval), p1 (copy), ViewProfileSourceValues (upval)
 		if not FFlagGameJoinCardOptionalActions or p1.onViewProfile ~= nil then
 			p1.onViewProfile(ViewProfileSourceValues.UserTile)
+			
+			return
 		end
 	end, { p1 })
 	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: FFlagGameJoinCardOptionalActions (upval), p1 (copy), ViewProfileSourceValues (upval)
 		if not FFlagGameJoinCardOptionalActions or p1.onViewProfile ~= nil then
 			p1.onViewProfile(ViewProfileSourceValues.ViewProfileButton)
+			
+			return
 		end
 	end, { p1 })
 	local UseResult4 = if FFlagMobileGameJoinCardEDPFromThumbnailModule then ReactModule.useCallback(function()
 		-- upvalues: FFlagGameJoinCardOptionalActions (upval), p1 (copy), ViewEDPsourceValues (upval)
 		if not FFlagGameJoinCardOptionalActions or p1.onViewExperienceDetails ~= nil then
 			p1.onViewExperienceDetails(ViewEDPsourceValues.Thumbnail)
+			
+			return
 		end
 	end, { p1.onViewExperienceDetails }) else nil
 	local UseResult5 = if FFlagMobileGameJoinCardEDPFromTitleModule then ReactModule.useCallback(function()
 		-- upvalues: FFlagGameJoinCardOptionalActions (upval), p1 (copy), ViewEDPsourceValues (upval)
 		if not FFlagGameJoinCardOptionalActions or p1.onViewExperienceDetails ~= nil then
 			p1.onViewExperienceDetails(ViewEDPsourceValues.Title)
+			
+			return
 		end
 	end, { p1.onViewExperienceDetails }) else nil
 	local ScaledFontSize = UseTokensResult.Typography.TitleMedium.FontSize * UseTokensResult.Typography.TitleMedium.LineHeight
@@ -176,8 +183,8 @@ return function(p1)
 	local Flag = false
 	
 	if FFlagJoinabilityCTARefactor then
-		for _, Action in p1.actions do
-			if Action.id == UserCtaAction.UnlockExperience then
+		for _, action in p1.actions do
+			if action.id == UserCtaAction.UnlockExperience then
 				Flag = true
 				break
 			end
@@ -221,17 +228,17 @@ return function(p1)
 		}
 	})
 	local UseLocalizationResult1 = if FFlagCoplayHistoryGameJoinCard then UseLocalizationFunction(ContextCopyTextKeysModule) else nil
-	local T = {}
+	local t = {}
 	local v7 = nil
 	
 	if FFlagJoinabilityCTARefactor or Content ~= nil then
 		if p1.areActionsLoading then
-			T.ActionsLoading = ReactModule.createElement(Skeleton, {
+			t.ActionsLoading = ReactModule.createElement(Skeleton, {
 				LayoutOrder = 1,
 				Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_600)
 			})
 		else
-			T, v89 = BuildJoinCardActionsComponentModule(PrimaryButtonFocusRef and AssignPrimaryFocusRefFunction(p1.actions, PrimaryButtonFocusRef) or p1.actions, if FFlagCoplayHistoryGameJoinCard then UseLocalizationResult1 else {
+			t, v89 = BuildJoinCardActionsComponentModule(PrimaryButtonFocusRef and AssignPrimaryFocusRefFunction(p1.actions, PrimaryButtonFocusRef) or p1.actions, if FFlagCoplayHistoryGameJoinCard then UseLocalizationResult1 else {
 				playTogether = UseLocalizationResult.playTogether,
 				playTogetherSoon = UseLocalizationResult.playTogetherSoon,
 				differentServer = UseLocalizationResult.differentServer
@@ -275,7 +282,7 @@ return function(p1)
 					Layout = ReactModule.createElement(View, {
 						tag = "col gap-medium size-full-0 auto-y",
 						testId = MobileGameJoinCardSelection,
-						selectionGroup = SelectionBehaviorInfo
+						selectionGroup = Config
 					}, {
 						BannerImageContainer = ReactModule.createElement(View, {
 							tag = "size-full-0",
@@ -391,7 +398,7 @@ return function(p1)
 						Buttons = ReactModule.createElement(View, {
 							tag = "col gap-small size-full-0 auto-y",
 							LayoutOrder = if FFlagJoinabilityCTAContextCopy1 and v7 ~= nil then 4 else 3
-						}, if FFlagJoinabilityCTARefactor or Content ~= nil then T else {
+						}, if FFlagJoinabilityCTARefactor or Content ~= nil then t else {
 							PrimaryButton = if Flag1 then ReactModule.createElement(AgeCheckUpsellCTAModule, {
 								LayoutOrder = 1,
 								onUnlockPressed = p1.onAgeCheckPressed or function() end,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.parser.block.BlockParserFactory)
 local DefinitionsModule = require(CommonMark.internal.Definitions)
 local _ = require(CommonMark.parser.delimiter.DelimiterProcessor)
@@ -17,12 +14,12 @@ local InlineParserImplModule = require(CommonMark.internal.InlineParserImpl)
 local _ = require(CommonMark.parser.beta.LinkProcessor)
 local _ = require(CommonMark.node.Node)
 local _ = require(CommonMark.parser.PostProcessor)
-local Module = {}
-Module.__index = Module
+local ParserModule = {}
+ParserModule.__index = ParserModule
 
-function Module.new(p1)
-	-- upvalues: DocumentParserModule (copy), Module (copy), InlineParserContextImplModule (copy), DefinitionsModule (copy)
-	local Meta = setmetatable({
+function ParserModule.new(p1)
+	-- upvalues: DocumentParserModule (copy), ParserModule (copy), InlineParserContextImplModule (copy), DefinitionsModule (copy)
+	local self = setmetatable({
 		_blockParserFactories = DocumentParserModule.calculateBlockParserFactories(p1._blockParserFactories, p1._enabledBlockTypes),
 		_inlineParserFactory = p1:getInlineParserFactory(),
 		_postProcessors = p1._postProcessors,
@@ -35,42 +32,42 @@ function Module.new(p1)
 		_maxInlineNesting = p1._maxInlineNesting,
 		_enabledInlineTypes = p1._enabledInlineTypes,
 		_linkReferenceDefinitions = p1._linkReferenceDefinitions
-	}, Module)
-	Meta._inlineParserFactory:create((InlineParserContextImplModule.new(Meta._inlineContentParserFactories, Meta._delimiterProcessors, Meta._linkProcessors, Meta._linkMarkers, Meta._maxInlineNesting, DefinitionsModule.new(), Meta._enabledInlineTypes)))
+	}, ParserModule)
+	self._inlineParserFactory:create((InlineParserContextImplModule.new(self._inlineContentParserFactories, self._delimiterProcessors, self._linkProcessors, self._linkMarkers, self._maxInlineNesting, DefinitionsModule.new(), self._enabledInlineTypes)))
 	
-	return Meta
+	return self
 end
 
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module.builder()
-	-- upvalues: Module1 (copy)
-	return Module1.new()
+function ParserModule.builder()
+	-- upvalues: Module (copy)
+	return Module.new()
 end
 
-function Module:parse(p1)
+function ParserModule:parse(p1)
 	return self:postProcess((self:createDocumentParser():parse(p1)))
 end
 
-function Module:parseReader(p1)
+function ParserModule:parseReader(p1)
 	return self:postProcess((self:createDocumentParser():parseReader(p1)))
 end
 
-function Module:createDocumentParser()
+function ParserModule:createDocumentParser()
 	-- upvalues: DocumentParserModule (copy)
 	return DocumentParserModule.new(self._blockParserFactories, self._inlineParserFactory, self._inlineContentParserFactories, self._delimiterProcessors, self._linkProcessors, self._linkMarkers, self._includeSourceSpans, self._maxOpenBlockParsers, self._maxInlineNesting, self._enabledInlineTypes, self._linkReferenceDefinitions)
 end
 
-function Module.postProcess(p1, ParseReaderResult)
-	for _, PostProcessor in ipairs(p1._postProcessors) do
-		ParseReaderResult = PostProcessor:process(ParseReaderResult)
+function ParserModule.postProcess(p1, ParseReaderResult)
+	for _, postProcessor in ipairs(p1._postProcessors) do
+		ParseReaderResult = postProcessor:process(ParseReaderResult)
 	end
 	return ParseReaderResult
 end
 
-function Module1.new()
-	-- upvalues: DocumentParserModule (copy), IncludeSourceSpansModule (copy), Module1 (copy)
+function Module.new()
+	-- upvalues: DocumentParserModule (copy), IncludeSourceSpansModule (copy), Module (copy)
 	return (setmetatable({
 		_enabledInlineTypes = nil,
 		_linkReferenceDefinitions = true,
@@ -85,17 +82,17 @@ function Module1.new()
 		_linkMarkers = {},
 		_enabledBlockTypes = DocumentParserModule.getDefaultBlockParserTypes(),
 		_includeSourceSpans = IncludeSourceSpansModule.NONE
-	}, Module1))
+	}, Module))
 end
 
-function Module1.build(p2)
-	-- upvalues: Module (copy)
-	return Module.new(p2)
+function Module.build(p2)
+	-- upvalues: ParserModule (copy)
+	return ParserModule.new(p2)
 end
 
-function Module1.extensions(p2, List)
-	for _, Value in ipairs(List) do
-		local ExtendParserFunction: (any) -> () = Value.extendParser
+function Module.extensions(p2, List)
+	for _, value in ipairs(List) do
+		local ExtendParserFunction: (any) -> () = value.extendParser
 		
 		if ExtendParserFunction ~= nil then
 			ExtendParserFunction(p2)
@@ -104,7 +101,7 @@ function Module1.extensions(p2, List)
 	return p2
 end
 
-function Module1:enabledBlockTypes(_enabledBlockTypes)
+function Module:enabledBlockTypes(_enabledBlockTypes)
 	-- upvalues: DocumentParserModule (copy)
 	DocumentParserModule.checkEnabledBlockTypes(_enabledBlockTypes)
 	self._enabledBlockTypes = _enabledBlockTypes
@@ -112,7 +109,7 @@ function Module1:enabledBlockTypes(_enabledBlockTypes)
 	return self
 end
 
-function Module1:enabledInlineTypes(_enabledInlineTypes)
+function Module:enabledInlineTypes(_enabledInlineTypes)
 	-- upvalues: InlineParserImplModule (copy)
 	if _enabledInlineTypes ~= nil then
 		InlineParserImplModule.checkEnabledInlineTypes(_enabledInlineTypes)
@@ -122,19 +119,19 @@ function Module1:enabledInlineTypes(_enabledInlineTypes)
 	return self
 end
 
-function Module1:linkReferenceDefinitions(_linkReferenceDefinitions)
+function Module:linkReferenceDefinitions(_linkReferenceDefinitions)
 	self._linkReferenceDefinitions = _linkReferenceDefinitions
 	
 	return self
 end
 
-function Module1:includeSourceSpans(_includeSourceSpans)
+function Module:includeSourceSpans(_includeSourceSpans)
 	self._includeSourceSpans = _includeSourceSpans
 	
 	return self
 end
 
-function Module1:maxOpenBlockParsers(_maxOpenBlockParsers: number)
+function Module:maxOpenBlockParsers(_maxOpenBlockParsers: number)
 	if _maxOpenBlockParsers < 0 then
 		error("maxOpenBlockParsers must be >= 0")
 	end
@@ -143,7 +140,7 @@ function Module1:maxOpenBlockParsers(_maxOpenBlockParsers: number)
 	return self
 end
 
-function Module1:maxInlineNesting(_maxInlineNesting: number)
+function Module:maxInlineNesting(_maxInlineNesting: number)
 	if _maxInlineNesting < 0 then
 		error("maxInlineNesting must be >= 0")
 	end
@@ -152,62 +149,62 @@ function Module1:maxInlineNesting(_maxInlineNesting: number)
 	return self
 end
 
-function Module1:customBlockParserFactory(p3)
+function Module:customBlockParserFactory(p3)
 	table.insert(self._blockParserFactories, p3)
 	
 	return self
 end
 
-function Module1:customInlineContentParserFactory(p3)
+function Module:customInlineContentParserFactory(p3)
 	table.insert(self._inlineContentParserFactories, p3)
 	
 	return self
 end
 
-function Module1:customDelimiterProcessor(p3)
+function Module:customDelimiterProcessor(p3)
 	table.insert(self._delimiterProcessors, p3)
 	
 	return self
 end
 
-function Module1:linkProcessor(p3)
+function Module:linkProcessor(p3)
 	table.insert(self._linkProcessors, p3)
 	
 	return self
 end
 
-function Module1:linkMarker(p3)
+function Module:linkMarker(p3)
 	self._linkMarkers[p3] = true
 	
 	return self
 end
 
-function Module1:postProcessor(p3)
+function Module:postProcessor(p3)
 	table.insert(self._postProcessors, p3)
 	
 	return self
 end
 
-function Module1:inlineParserFactory(_inlineParserFactory)
+function Module:inlineParserFactory(_inlineParserFactory)
 	self._inlineParserFactory = _inlineParserFactory
 	
 	return self
 end
 
-local Methods = {
+local config = {
 	create = function(_, p3)
 		-- upvalues: InlineParserImplModule (copy)
 		return (InlineParserImplModule.new(p3))
 	end
 }
 
-function Module1:getInlineParserFactory()
-	-- upvalues: Methods (copy)
+function Module:getInlineParserFactory()
+	-- upvalues: config (copy)
 	local InlineParserFactory = self._inlineParserFactory
 	
-	return if InlineParserFactory == nil then Methods else InlineParserFactory
+	return if InlineParserFactory == nil then config else InlineParserFactory
 end
 
-Module.Builder = Module1
+ParserModule.Builder = Module
 
-return Module
+return ParserModule

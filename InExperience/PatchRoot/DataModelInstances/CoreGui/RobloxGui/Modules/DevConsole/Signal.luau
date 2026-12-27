@@ -1,38 +1,35 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+﻿local ImmutableModule = require(script.Parent.Immutable)
+local SignalModule = {}
+SignalModule.__index = SignalModule
 
-local ImmutableModule = require(script.Parent.Immutable)
-local Module = {}
-Module.__index = Module
-
-function Module.new()
-	-- upvalues: Module (copy)
-	local Config = { _listeners = {} }
-	setmetatable(Config, Module)
+function SignalModule.new()
+	-- upvalues: SignalModule (copy)
+	local config = { _listeners = {} }
+	setmetatable(config, SignalModule)
 	
-	return Config
+	return config
 end
 
-function Module:Connect(Callback)
+function SignalModule:Connect(Callback)
 	-- upvalues: ImmutableModule (copy)
-	local Data = { isConnected = true, callback = Callback }
-	self._listeners = ImmutableModule.Append(self._listeners, Data)
+	local config = { isConnected = true, callback = Callback }
+	self._listeners = ImmutableModule.Append(self._listeners, config)
 	
 	return {
 		Disconnect = function()
-			-- upvalues: Data (copy), self (copy), ImmutableModule (upval)
-			Data.isConnected = false
-			self._listeners = ImmutableModule.RemoveValueFromList(self._listeners, Data)
+			-- upvalues: config (copy), self (copy), ImmutableModule (upval)
+			config.isConnected = false
+			self._listeners = ImmutableModule.RemoveValueFromList(self._listeners, config)
 		end
 	}
 end
 
-function Module.Fire(p1, ...)
-	for _, Listener in ipairs(p1._listeners) do
-		if Listener.isConnected then
-			Listener.callback(...)
+function SignalModule.Fire(p1, ...)
+	for _, listener in ipairs(p1._listeners) do
+		if listener.isConnected then
+			listener.callback(...)
 		end
 	end
 end
 
-return Module
+return SignalModule

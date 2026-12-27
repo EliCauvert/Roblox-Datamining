@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
-local CollectionViewsModule = require(Parent.CollectionViews)
 local FoundationModule = require(Parent.Foundation)
 local NavigationModule = require(Parent.Navigation)
 local _ = require(Parent.DataHydration.MomentsStoreTypes)
@@ -16,7 +12,7 @@ local UseDynamicSizeMarginModule = require(ProfilePlatform.Hooks.useDynamicSizeM
 local UseProfileFormFactorModule = require(ProfilePlatform.Hooks.useProfileFormFactor)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local FFlagProfileMomentSceneOutfitPoster = require(Parent.SharedFlags).FFlagProfileMomentSceneOutfitPoster
-local CollectionCarousel = CollectionViewsModule.CollectionCarousel
+local CollectionCarousel = require(Parent.CollectionViews).CollectionCarousel
 local UseNavigationFocusFunction = NavigationModule.useNavigationFocus
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
@@ -39,8 +35,8 @@ return function(p1)
 	local UseRefResult4 = ReactModule.useRef(nil)
 	local UseMemoResult = ReactModule.useMemo(function(): boolean
 		-- upvalues: Moments (copy), FFlagProfileMomentSceneOutfitPoster (upval), IsPlayableVideoMomentModule (upval)
-		for _, Moment in Moments do
-			if if FFlagProfileMomentSceneOutfitPoster then IsPlayableVideoMomentModule(Moment) else Moment.metadata.captureType == Enum.CaptureType.Video then
+		for _, moment in Moments do
+			if if FFlagProfileMomentSceneOutfitPoster then IsPlayableVideoMomentModule(moment) else moment.metadata.captureType == Enum.CaptureType.Video then
 				return true
 			end
 		end
@@ -48,11 +44,11 @@ return function(p1)
 	end, { Moments })
 	local Moment = Moments[UseStateResult1]
 	local IsPlayableVideoMomentModule1 = if FFlagProfileMomentSceneOutfitPoster then Moment ~= nil and IsPlayableVideoMomentModule(Moment) else Moment ~= nil and Moment.metadata.captureType == Enum.CaptureType.Video
-	local UseResult = ReactModule.useCallback(function(A: number): number
+	local UseResult = ReactModule.useCallback(function(p2: number): number
 		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(A)
+		UseStateResult2(p2)
 		
-		return A * 1.5 + 48
+		return p2 * 1.5 + 48
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: OnTileImpressionFunction (copy), UseStateResult (copy), UseRefResult (copy), GetVisibleTileRangeModule (upval), NumColumns (copy), FractionalItemAmount (copy), Moments (copy), UseRefResult3 (copy)
@@ -95,6 +91,8 @@ return function(p1)
 			if Current ~= nil then
 				UseStateResult2_1((math.clamp(math.round(Current.CanvasPosition.X / (UseStateResult + 12)) + 1, 1, #Moments)))
 				UseResult1()
+				
+				return
 			end
 		end)
 	end, { UseStateResult, #Moments, UseResult1 })
@@ -108,28 +106,6 @@ return function(p1)
 			end
 		end
 	end, {})
-	local UseResult3 = ReactModule.useCallback(function(Moment, LayoutOrder, ItemSize)
-		-- upvalues: ReactModule (upval), MomentTileModule (upval), UseNavigationFocusResult (copy), UseStateResult1 (copy), UseRefResult2 (copy), p1 (copy)
-		return ReactModule.createElement(MomentTileModule, {
-			moment = Moment,
-			layoutOrder = LayoutOrder,
-			itemSize = ItemSize,
-			isActive = UseNavigationFocusResult and LayoutOrder == UseStateResult1,
-			onActivated = function()
-				-- upvalues: UseRefResult2 (upval), p1 (upval), LayoutOrder (copy)
-				local Current = UseRefResult2.current
-				
-				if Current ~= nil then
-					Current.release()
-				end
-				p1.onSelectMoment(LayoutOrder)
-			end
-		}), Moment.momentId
-	end, {
-		UseNavigationFocusResult,
-		UseStateResult1,
-		p1.onSelectMoment
-	})
 	local Frame = ReactModule.createElement("Frame", {
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundTransparency = 1,
@@ -142,7 +118,28 @@ return function(p1)
 			title = "Moments",
 			columnGap = 12,
 			items = Moments,
-			renderItem = UseResult3,
+			renderItem = ReactModule.useCallback(function(Moment, LayoutOrder, ItemSize)
+				-- upvalues: ReactModule (upval), MomentTileModule (upval), UseNavigationFocusResult (copy), UseStateResult1 (copy), UseRefResult2 (copy), p1 (copy)
+				return ReactModule.createElement(MomentTileModule, {
+					moment = Moment,
+					layoutOrder = LayoutOrder,
+					itemSize = ItemSize,
+					isActive = UseNavigationFocusResult and LayoutOrder == UseStateResult1,
+					onActivated = function()
+						-- upvalues: UseRefResult2 (upval), p1 (upval), LayoutOrder (copy)
+						local Current = UseRefResult2.current
+						
+						if Current ~= nil then
+							Current.release()
+						end
+						p1.onSelectMoment(LayoutOrder)
+					end
+				}), Moment.momentId
+			end, {
+				UseNavigationFocusResult,
+				UseStateResult1,
+				p1.onSelectMoment
+			}),
 			getItemHeight = UseResult,
 			scrollingFrameRef = UseRefResult,
 			onChangeCanvasPosition = UseResult2,
@@ -153,15 +150,11 @@ return function(p1)
 		})
 	})
 	
-	if UseNavigationFocusResult and UseMemoResult then
-		return ReactModule.createElement(MomentsCarouselMediaProviderModule, {
-			moments = Moments,
-			activeIndex = UseStateResult1,
-			playbackActive = IsPlayableVideoMomentModule1,
-			mediaCornerRadius = UseTokensResult.Radius.Large,
-			handoffRef = UseRefResult2
-		}, { Carousel = Frame })
-	else
-		return Frame
-	end
+	return if UseNavigationFocusResult and UseMemoResult then ReactModule.createElement(MomentsCarouselMediaProviderModule, {
+		moments = Moments,
+		activeIndex = UseStateResult1,
+		playbackActive = IsPlayableVideoMomentModule1,
+		mediaCornerRadius = UseTokensResult.Radius.Large,
+		handoffRef = UseRefResult2
+	}, { Carousel = Frame }) else Frame
 end

@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local _ = require(script:FindFirstAncestor("Markdown").Types)
+﻿local _ = require(script:FindFirstAncestor("Markdown").Types)
 local InsertFunction = table.insert
 
 return function(Text: string)
 	-- upvalues: InsertFunction (copy)
-	local Map = {
+	local config = {
 		["\n"] = {
 			{ "LINE_BREAK", "^\n", "^\n", 1 },
 			{ "HEADING", "^[#]+", "^([#]+)" },
@@ -63,45 +60,45 @@ return function(Text: string)
 	}
 	local Offset = 0
 	local Offset1 = 0
-	local T = {}
+	local t = {}
 	local Segment = nil
-	local A = nil
+	local v1 = nil
 	local Segment1 = nil
-	local MatchResult = nil
 	local Flag = nil
 	while Offset <= #Text do
 		Segment = if Offset == 0 then "\n" else Text:sub(Offset, Offset)
-		local Entry = Map[Segment]
+		local Entry = config[Segment]
 		Flag = false
 		
 		if Entry then
-			A = if Segment == "\n" then 1 else 0
-			Segment1 = Text:sub(Offset + A)
+			v1 = if Segment == "\n" then 1 else 0
+			Segment1 = Text:sub(Offset + v1)
+			local MatchResult = nil
 			
-			for _, Value in Entry do
-				MatchResult = Segment1:match(Value[2])
+			for _, value in Entry do
+				MatchResult = Segment1:match(value[2])
 				
 				if MatchResult then
-					local Entry1 = Value[1]
-					local Entry11 = Value[3]
-					local B = #MatchResult - (Value[4] or 0)
+					local Entry1 = value[1]
+					local Entry11 = value[3]
+					local v2 = #MatchResult - (value[4] or 0)
 					
 					if Offset ~= Offset1 then
-						InsertFunction(T, {
+						InsertFunction(t, {
 							name = "TEXT",
 							text = Text:sub(Offset1, Offset - 1),
 							offset = Offset1
 						})
 					end
-					local Data = {
+					local config1 = {
 						name = Entry1,
 						text = MatchResult,
 						capture = if Entry11 then { Segment1:match(Entry11) } else nil,
 						isBlock = Segment == "\n"
 					}
-					Data.offset = Offset
-					InsertFunction(T, Data)
-					Offset += A + B
+					config1.offset = Offset
+					InsertFunction(t, config1)
+					Offset += v1 + v2
 					Offset1 = Offset
 					Flag = true
 					break
@@ -113,11 +110,11 @@ return function(Text: string)
 		end
 	end
 	if Offset ~= Offset1 then
-		InsertFunction(T, {
+		InsertFunction(t, {
 			name = "TEXT",
 			text = Text:sub(Offset1, Offset - 1),
 			offset = Offset1
 		})
 	end
-	return T
+	return t
 end

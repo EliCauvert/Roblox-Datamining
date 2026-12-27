@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local StatusCodes = require(Parent.Http).StatusCodes
@@ -48,9 +45,7 @@ end
 
 local function listPage(p1, PageToken, p2)
 	-- upvalues: CreatorApiHttpModule (copy), collectionUrl (copy)
-	local WithQueryResult = CreatorApiHttpModule.withQuery(("%s/creator"):format(collectionUrl(CreatorApiHttpModule.baseUrl(p2), p1)), { pageToken = PageToken })
-	
-	return CreatorApiHttpModule.get(p2, WithQueryResult, "game-pass.list", function(p3)
+	return CreatorApiHttpModule.get(p2, CreatorApiHttpModule.withQuery(("%s/creator"):format(collectionUrl(CreatorApiHttpModule.baseUrl(p2), p1)), { pageToken = PageToken }), "game-pass.list", function(p3)
 		return p3
 	end)
 end
@@ -59,35 +54,35 @@ return {
 	list = function(p1, p2)
 		-- upvalues: listPage (copy), FFlagDataHydrationPreserveIncompleteCatalogResultsModule (copy), PromiseModule (copy), IncompleteListCodeModule (copy)
 		local GamePasses = {}
-		local T = {}
-		local T1 = {}
+		local t = {}
+		local t1 = {}
 		
-		local function fetchNext(NextPageToken, A)
-			-- upvalues: listPage (upval), p1 (copy), p2 (copy), FFlagDataHydrationPreserveIncompleteCatalogResultsModule (upval), T1 (copy), GamePasses (copy), T (copy), PromiseModule (upval), IncompleteListCodeModule (upval), fetchNext (copy)
+		local function fetchNext(NextPageToken, p3)
+			-- upvalues: listPage (upval), p1 (copy), p2 (copy), FFlagDataHydrationPreserveIncompleteCatalogResultsModule (upval), t1 (copy), GamePasses (copy), t (copy), PromiseModule (upval), IncompleteListCodeModule (upval), fetchNext (copy)
 			return listPage(p1, NextPageToken, p2):andThen(function(Result)
-				-- upvalues: FFlagDataHydrationPreserveIncompleteCatalogResultsModule (upval), T1 (upval), GamePasses (upval), T (upval), A (copy), PromiseModule (upval), IncompleteListCodeModule (upval), fetchNext (upval)
-				for _, GamePass in Result.gamePasses do
+				-- upvalues: FFlagDataHydrationPreserveIncompleteCatalogResultsModule (upval), t1 (upval), GamePasses (upval), t (upval), p3 (copy), PromiseModule (upval), IncompleteListCodeModule (upval), fetchNext (upval)
+				for _, gamePass in Result.gamePasses do
 					if FFlagDataHydrationPreserveIncompleteCatalogResultsModule then
-						assert(not T1[GamePass.gamePassId], "Game Pass list contains a duplicate ID")
-						T1[GamePass.gamePassId] = true
+						assert(not t1[gamePass.gamePassId], "Game Pass list contains a duplicate ID")
+						t1[gamePass.gamePassId] = true
 					end
-					table.insert(GamePasses, GamePass)
+					table.insert(GamePasses, gamePass)
 				end
 				local NextPageToken = Result.nextPageToken
 				
 				if NextPageToken == nil or NextPageToken == "" then
 					return { gamePasses = GamePasses }
-				elseif T[NextPageToken] or A >= 50 then
+				elseif t[NextPageToken] or p3 >= 50 then
 					return PromiseModule.reject({
 						code = IncompleteListCodeModule,
-						message = if T[NextPageToken] then "Repeated page token" else "Page limit reached",
+						message = if t[NextPageToken] then "Repeated page token" else "Page limit reached",
 						gamePasses = GamePasses,
 						nextPageToken = NextPageToken
 					})
 				else
-					T[NextPageToken] = true
+					t[NextPageToken] = true
 					
-					return fetchNext(NextPageToken, A + 1)
+					return fetchNext(NextPageToken, p3 + 1)
 				end
 			end)
 		end
@@ -107,30 +102,28 @@ return {
 		-- upvalues: CreatorApiHttpModule (copy), collectionUrl (copy)
 		return CreatorApiHttpModule.json(CreatorApiHttpModule.mutatingNetwork(p4), "POST", ("%s/creator:batchGet"):format(collectionUrl(CreatorApiHttpModule.baseUrl(p4), p3)), { gamePassIds = GamePassIds }, "game-pass.batch-get", CreatorApiHttpModule.jsonDecoder(function(p5)
 			-- upvalues: GamePassIds (copy)
-			local T = {}
+			local t = {}
 			
-			for _, GamePassId in GamePassIds do
-				T[GamePassId] = true
+			for _, gamePassId in GamePassIds do
+				t[gamePassId] = true
 			end
-			for _, GamePass in p5.gamePasses do
-				assert(T[GamePass.gamePassId], "Game Pass batch contains an unexpected or duplicate ID")
-				T[GamePass.gamePassId] = nil
+			for _, gamePass in p5.gamePasses do
+				assert(t[gamePass.gamePassId], "Game Pass batch contains an unexpected or duplicate ID")
+				t[gamePass.gamePassId] = nil
 			end
 			return p5
 		end))
 	end,
 	create = function(p6, p7, p8)
 		-- upvalues: requestParts (copy), CreatorApiHttpModule (copy)
-		local RequestPartsResult = requestParts({
+		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p8), "POST", ("%s/game-passes/v1/universes/%d/game-passes"):format(CreatorApiHttpModule.baseUrl(p8), p6), requestParts({
 			name = p7.name,
 			description = p7.description,
 			priceInRobux = p7.priceInRobux,
 			isForSale = p7.isForSale ~= nil and p7.isForSale,
 			isManagedPricingEnabled = p7.isManagedPricingEnabled,
 			imageFile = p7.imageFile
-		})
-		
-		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p8), "POST", ("%s/game-passes/v1/universes/%d/game-passes"):format(CreatorApiHttpModule.baseUrl(p8), p6), RequestPartsResult, "game-pass.create", CreatorApiHttpModule.jsonDecoder(function(p9)
+		}), "game-pass.create", CreatorApiHttpModule.jsonDecoder(function(p9)
 			assert(type(p9.gamePassId) == "number" and p9.gamePassId % 1 == 0 and p9.gamePassId > 0, "Created Game Pass response has an invalid ID")
 			
 			return p9

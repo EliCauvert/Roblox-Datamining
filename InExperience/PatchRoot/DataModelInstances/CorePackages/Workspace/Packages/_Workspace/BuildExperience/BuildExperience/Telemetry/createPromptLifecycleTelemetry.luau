@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local FFlagBuildExperiencePromptIsInExperienceTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptIsInExperienceTelemetry)
 local FFlagBuildChatPromptAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatPromptAttachmentTelemetry)
 local AttachmentTelemetryModule = require(BuildExperience.Telemetry.attachmentTelemetry)
@@ -21,7 +18,7 @@ return function(Callback, p1)
 	local Flag1 = false
 	local DelayedThread = nil
 	
-	local function cancelStallTimer() --[[ Line: 47 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: DelayedThread (ref)
 		if DelayedThread ~= nil then
 			task.cancel(DelayedThread)
@@ -29,33 +26,33 @@ return function(Callback, p1)
 		end
 	end
 	
-	local function getMsSince(ClockTime): number --[[ Line: 54 | Recovered 3 calls inlined by the compiler ]]
-		return if ClockTime == nil then 0 else math.max(0, (math.round((os.clock() - ClockTime) * 1000)))
+	local _ = function(p2): number
+		return if p2 == nil then 0 else math.max(0, (math.round((os.clock() - p2) * 1000)))
 	end
 	
 	local function getLifecycleParameters()
-		-- upvalues: ClockTime (ref), v1 (ref), Flag (ref), getMsSince (copy)
+		-- upvalues: ClockTime (ref), v1 (ref), Flag (ref)
 		local ClockTime1 = ClockTime
-		local Data = {
-			elapsedMs = tostring(getMsSince(ClockTime1)),
+		local config = {
+			elapsedMs = tostring(if ClockTime1 == nil then 0 else math.max(0, (math.round((os.clock() - ClockTime1) * 1000)))),
 			receivedResponse = tostring(v1 ~= nil),
 			stalled = tostring(Flag)
 		}
 		
 		if v1 ~= nil then
-			Data.firstResponseMs = tostring(v1)
+			config.firstResponseMs = tostring(v1)
 		end
-		return Data
+		return config
 	end
 	
-	local function reportStall(PromptStallSeconds)
-		-- upvalues: Flag (ref), getLifecycleParameters (copy), v1 (ref), ClockTime1 (ref), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), Callback (copy), getMsSince (copy)
+	local function reportStall(PROMPTSTALLSECONDS)
+		-- upvalues: Flag (ref), getLifecycleParameters (copy), v1 (ref), ClockTime1 (ref), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), Callback (copy)
 		Flag = true
 		local LifecycleParameters = getLifecycleParameters()
 		LifecycleParameters.stage = if v1 == nil then "first_response" else "mid_turn"
 		local ClockTime = ClockTime1
-		LifecycleParameters.idleMs = tostring(getMsSince(ClockTime))
-		LifecycleParameters.thresholdSeconds = tostring(PromptStallSeconds)
+		LifecycleParameters.idleMs = tostring(if ClockTime == nil then 0 else math.max(0, (math.round((os.clock() - ClockTime) * 1000))))
+		LifecycleParameters.thresholdSeconds = tostring(PROMPTSTALLSECONDS)
 		
 		if FFlagBuildExperiencePromptIsInExperienceTelemetryModule then
 			LifecycleParameters.isInExperience = if game.GameId == 0 then "false" else "true"
@@ -70,13 +67,15 @@ return function(Callback, p1)
 			DelayedThread = nil
 			
 			if Flag1 or IsWaitingOnUser or ClockTime1 == nil then return end
-			local PromptStallSeconds = ChatConstantsModule.PROMPT_STALL_SECONDS
-			local PromptStallSecondsDelta = PromptStallSeconds - (os.clock() - ClockTime1)
+			local PROMPTSTALLSECONDS = ChatConstantsModule.PROMPT_STALL_SECONDS
+			local PROMPTSTALLSECONDSDelta = PROMPTSTALLSECONDS - (os.clock() - ClockTime1)
 			
-			if PromptStallSecondsDelta > 0 then
-				scheduleStallCheck(PromptStallSecondsDelta)
+			if PROMPTSTALLSECONDSDelta > 0 then
+				scheduleStallCheck(PROMPTSTALLSECONDSDelta)
+				
+				return
 			else
-				reportStall(PromptStallSeconds)
+				reportStall(PROMPTSTALLSECONDS)
 			end
 		end)
 	end
@@ -90,9 +89,9 @@ return function(Callback, p1)
 			
 			if FFlagBuildChatPromptAttachmentTelemetryModule then
 				local CallbackResult = Callback()
-				local p2 = p1 or {}
-				SendBuildExperienceEventModule("SEND_PROMPT_START", CallbackResult, GetPromptStartParametersModule(p2, true))
-				AttachmentTelemetryModule.get().logSent(CallbackResult, p2)
+				local P0 = p1 or {}
+				SendBuildExperienceEventModule("SEND_PROMPT_START", CallbackResult, GetPromptStartParametersModule(P0, true))
+				AttachmentTelemetryModule.get().logSent(CallbackResult, P0)
 			else
 				SendBuildExperienceEventModule("SEND_PROMPT_START", Callback(), if FFlagBuildExperiencePromptIsInExperienceTelemetryModule then {
 					isInExperience = if game.GameId == 0 then "false" else "true"
@@ -103,32 +102,36 @@ return function(Callback, p1)
 				DelayedThread = nil
 				
 				if Flag1 or IsWaitingOnUser or ClockTime1 == nil then return end
-				local PromptStallSeconds = ChatConstantsModule.PROMPT_STALL_SECONDS
-				local PromptStallSecondsDelta = PromptStallSeconds - (os.clock() - ClockTime1)
+				local PROMPTSTALLSECONDS = ChatConstantsModule.PROMPT_STALL_SECONDS
+				local PROMPTSTALLSECONDSDelta = PROMPTSTALLSECONDS - (os.clock() - ClockTime1)
 				
-				if PromptStallSecondsDelta > 0 then
-					scheduleStallCheck(PromptStallSecondsDelta)
+				if PROMPTSTALLSECONDSDelta > 0 then
+					scheduleStallCheck(PROMPTSTALLSECONDSDelta)
+					
+					return
 				else
-					reportStall(PromptStallSeconds)
+					reportStall(PROMPTSTALLSECONDS)
 				end
 			end)
 		end,
 		markActivity = function(p2)
-			-- upvalues: ClockTime (ref), Flag1 (ref), ClockTime1 (ref), IsWaitingOnUser (ref), v1 (ref), ReportPromptFirstResponseLatencyModule (upval), Flag (ref), DelayedThread (ref), ChatConstantsModule (upval), scheduleStallCheck (copy), reportStall (copy), getMsSince (copy)
+			-- upvalues: ClockTime (ref), Flag1 (ref), ClockTime1 (ref), IsWaitingOnUser (ref), v1 (ref), ReportPromptFirstResponseLatencyModule (upval), Flag (ref), DelayedThread (ref), ChatConstantsModule (upval), scheduleStallCheck (copy), reportStall (copy)
 			if ClockTime == nil or Flag1 then return end
 			ClockTime1 = os.clock()
 			IsWaitingOnUser = p2.isWaitingOnUser
 			
 			if p2.hasResponse and v1 == nil then
 				local ClockTime2 = ClockTime
-				local MsSince: number = getMsSince(ClockTime2)
-				v1 = MsSince
-				ReportPromptFirstResponseLatencyModule(MsSince, Flag)
+				local Largest: number = if ClockTime2 == nil then 0 else math.max(0, (math.round((os.clock() - ClockTime2) * 1000)))
+				v1 = Largest
+				ReportPromptFirstResponseLatencyModule(Largest, Flag)
 			end
 			if IsWaitingOnUser then
 				if DelayedThread ~= nil then
 					task.cancel(DelayedThread)
 					DelayedThread = nil
+					
+					return
 				end
 			elseif DelayedThread == nil then
 				DelayedThread = task.delay(ChatConstantsModule.PROMPT_STALL_SECONDS, function()
@@ -136,19 +139,21 @@ return function(Callback, p1)
 					DelayedThread = nil
 					
 					if Flag1 or IsWaitingOnUser or ClockTime1 == nil then return end
-					local PromptStallSeconds = ChatConstantsModule.PROMPT_STALL_SECONDS
-					local PromptStallSecondsDelta = PromptStallSeconds - (os.clock() - ClockTime1)
+					local PROMPTSTALLSECONDS = ChatConstantsModule.PROMPT_STALL_SECONDS
+					local PROMPTSTALLSECONDSDelta = PROMPTSTALLSECONDS - (os.clock() - ClockTime1)
 					
-					if PromptStallSecondsDelta > 0 then
-						scheduleStallCheck(PromptStallSecondsDelta)
+					if PROMPTSTALLSECONDSDelta > 0 then
+						scheduleStallCheck(PROMPTSTALLSECONDSDelta)
+						
+						return
 					else
-						reportStall(PromptStallSeconds)
+						reportStall(PROMPTSTALLSECONDS)
 					end
 				end)
 			end
 		end,
 		reportUserStop = function()
-			-- upvalues: ClockTime (ref), Flag1 (ref), getLifecycleParameters (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), Callback (copy), DelayedThread (ref), cancelStallTimer (copy)
+			-- upvalues: ClockTime (ref), Flag1 (ref), getLifecycleParameters (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), SendBuildExperienceEventModule (upval), Callback (copy), DelayedThread (ref)
 			if ClockTime == nil or Flag1 then return end
 			local LifecycleParameters = getLifecycleParameters()
 			
@@ -157,12 +162,20 @@ return function(Callback, p1)
 			end
 			SendBuildExperienceEventModule("SEND_PROMPT_STOPPED", Callback(), LifecycleParameters)
 			Flag1 = true
-			cancelStallTimer()
+			
+			if DelayedThread ~= nil then
+				task.cancel(DelayedThread)
+				DelayedThread = nil
+			end
 		end,
 		finish = function()
-			-- upvalues: Flag1 (ref), DelayedThread (ref), cancelStallTimer (copy)
+			-- upvalues: Flag1 (ref), DelayedThread (ref)
 			Flag1 = true
-			cancelStallTimer()
+			
+			if DelayedThread ~= nil then
+				task.cancel(DelayedThread)
+				DelayedThread = nil
+			end
 		end,
 		getLifecycleParameters = getLifecycleParameters
 	}

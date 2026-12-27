@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -17,11 +14,7 @@ return function(p1, p2, p3)
 		-- upvalues: SignalsModule (upval), p1 (copy), BuildModelSelectionStoreModule (copy), p2 (copy)
 		return SignalsModule.createComputed(function(p4)
 			-- upvalues: p1 (upval), BuildModelSelectionStoreModule (upval), p2 (upval)
-			if p1 ~= nil and p1 > 0 then
-				return BuildModelSelectionStoreModule.getUniverse(p1, p4)
-			else
-				return if p2 == nil then nil else BuildModelSelectionStoreModule.getDraft(p2, p4)
-			end
+			return if p1 == nil or p1 <= 0 then if p2 == nil then nil else BuildModelSelectionStoreModule.getDraft(p2, p4) else BuildModelSelectionStoreModule.getUniverse(p1, p4)
 		end)
 	end, { BuildModelSelectionStoreModule, p1, p2 })))
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()

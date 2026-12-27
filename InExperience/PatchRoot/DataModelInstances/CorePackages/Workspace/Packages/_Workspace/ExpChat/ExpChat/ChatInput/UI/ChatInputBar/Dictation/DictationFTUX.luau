@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -13,13 +10,12 @@ local UseIsChatBackgroundVisibleModule = require(ExpChat.Stores.GetTransparencyS
 
 return ReactModule.memo(function(p1)
 	-- upvalues: UseIsChatBackgroundVisibleModule (copy), FoundationModule (copy), LocalizationModule (copy), ReactModule (copy), Popover (copy), PopoverSide (copy), PopoverAlign (copy)
-	local UseIsChatBackgroundVisibleModuleResult = UseIsChatBackgroundVisibleModule()
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = LocalizationModule.useLocalization({
 		longPressHint = "CoreScripts.TextChat.ChatWindow.HandFreeTranscriptionFTUX"
 	})
 	
-	return ReactModule.createElement(Popover.Root, { isOpen = UseIsChatBackgroundVisibleModuleResult }, {
+	return ReactModule.createElement(Popover.Root, { isOpen = UseIsChatBackgroundVisibleModule() }, {
 		Anchor = ReactModule.createElement(Popover.Anchor, { anchorRef = p1.anchorRef }),
 		Content = ReactModule.createElement(Popover.Content, {
 			hasArrow = true,
@@ -32,7 +28,7 @@ return ReactModule.memo(function(p1)
 		}, ReactModule.createElement(FoundationModule.View, {
 			tag = "col gap-xsmall auto-xy padding-x-small padding-y-xsmall radius-small",
 			backgroundStyle = UseTokensResult.Inverse.Surface.Surface_0,
-			sizeConstraint = { MaxSize = Vector2.new(320, math.huge) },
+			sizeConstraint = { MaxSize = Vector2.new(320, 1e999) },
 			onActivated = p1.onDismiss
 		}, {
 			Title = ReactModule.createElement(FoundationModule.Text, {

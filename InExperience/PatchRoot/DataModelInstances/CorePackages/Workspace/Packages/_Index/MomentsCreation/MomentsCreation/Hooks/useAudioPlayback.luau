@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local RunService = game:GetService("RunService")
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -17,17 +14,17 @@ local UseStateFunction = ReactModule.useState
 local UseToggleStateFunction = MomentsCommonModule.Hooks.useToggleState
 local LocalPlayer = game:GetService("Players").LocalPlayer
 
-local function assetIdAsContent(p1) --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	return if p1 == nil then nil else `rbxassetid://{p1}`
 end
 
 return function(p1, p2, p3)
-	-- upvalues: UseRefFunction (copy), UseToggleStateFunction (copy), UseStateFunction (copy), UseMemoFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), StartAudioOnLoadModule (copy), LocalPlayer (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FadeVolumeModule (copy), RunService (copy), assetIdAsContent (copy)
-	local p4 = p3 or {}
-	local Autoplay = p4.autoplay ~= nil and p4.autoplay
-	local Looping = p4.looping ~= nil and p4.looping
-	local PlaybackRegion = p4.playbackRegion or NumberRange.new(0, math.huge)
-	local DuckScalar = if p4.duckScalar == nil then 1 else p4.duckScalar
+	-- upvalues: UseRefFunction (copy), UseToggleStateFunction (copy), UseStateFunction (copy), UseMemoFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), StartAudioOnLoadModule (copy), LocalPlayer (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FadeVolumeModule (copy), RunService (copy)
+	local P3 = p3 or {}
+	local Autoplay = P3.autoplay ~= nil and P3.autoplay
+	local Looping = P3.looping ~= nil and P3.looping
+	local PlaybackRegion = P3.playbackRegion or NumberRange.new(0, 1e999)
+	local DuckScalar = if P3.duckScalar == nil then 1 else P3.duckScalar
 	local UseRefResult = UseRefFunction(nil)
 	local UseToggleStateResult = UseToggleStateFunction(Autoplay)
 	local UseToggleStateResult1 = UseToggleStateFunction(false)
@@ -38,15 +35,15 @@ return function(p1, p2, p3)
 	local UseStateResult3, UseStateResult2_2 = UseStateFunction(0)
 	local UseStateResult4, UseStateResult2_3 = UseStateFunction(0)
 	local UseMemoResult = UseMemoFunction(function()
-		-- upvalues: p2 (copy), assetIdAsContent (upval)
-		return assetIdAsContent(p2)
+		-- upvalues: p2 (copy)
+		return if p2 == nil then nil else `rbxassetid://{p2}`
 	end, { p2 })
-	local UseCallbackResult = UseCallbackFunction(function(p5)
+	local UseCallbackResult = UseCallbackFunction(function(p4)
 		-- upvalues: UseRefResult (copy), PlaybackRegion (copy), UseStateResult (copy)
 		local Current = UseRefResult.current
 		
 		if Current then
-			Current.TimePosition = math.clamp(p5 + PlaybackRegion.Min, 0, UseStateResult)
+			Current.TimePosition = math.clamp(p4 + PlaybackRegion.Min, 0, UseStateResult)
 		end
 	end, { UseStateResult, PlaybackRegion })
 	local UseCallbackResult1 = UseCallbackFunction(function()
@@ -93,6 +90,8 @@ return function(p1, p2, p3)
 			
 			if not Flag then
 				Folder.Parent = PlayerGui
+				
+				return
 			end
 		end)
 		
@@ -137,6 +136,8 @@ return function(p1, p2, p3)
 				
 				if not Current.IsPlaying then
 					Current:Play()
+					
+					return
 				end
 			else
 				Current.PlaybackSpeed = 0

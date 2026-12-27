@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local UnifiedEventEnumsModule = require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.UnifiedEventEnums)
+﻿local UnifiedEventEnumsModule = require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.UnifiedEventEnums)
 local PayloadKeyChecks = {
 	action = {
 		toEnum = UnifiedEventEnumsModule.toMarketplaceUnifiedAction
@@ -342,7 +339,7 @@ local PayloadShapes = {
 	}
 }
 table.freeze(PayloadShapes)
-local Set = {
+local PassthroughSurfaces = {
 	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.COMMUNITY_PROFILE] = true,
 	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.USER_PROFILE] = true,
 	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.DISCOVERY_HOMEPAGE] = true,
@@ -362,12 +359,12 @@ local Set = {
 	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.INVENTORY_SEARCH_LANDING_PAGE] = true,
 	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.FAVORITES_SAVED_PAGE] = true
 }
-table.freeze(Set)
+table.freeze(PassthroughSurfaces)
 
 return table.freeze({
 	MarketplaceUnifiedAction = UnifiedEventEnumsModule.MarketplaceUnifiedAction,
 	MarketplaceUnifiedActionNumbers = UnifiedEventEnumsModule.MarketplaceUnifiedActionNumbers,
-	PassthroughSurfaces = Set,
+	PassthroughSurfaces = PassthroughSurfaces,
 	PayloadKeyChecks = PayloadKeyChecks,
 	PayloadShapes = PayloadShapes
 })

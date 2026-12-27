@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("Foundation").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("Foundation").Parent.React)
 local _ = require(script.Parent.ScreenRegion)
 local _ = require(script.Parent.ScreenRegionKind)
 local ScreenRegionContext = require(script.Parent.ScreenRegionProvider).ScreenRegionContext
 local Count = 0
-local Flags = { isVisible = false, isDismissed = false }
+local config = { isVisible = false, isDismissed = false }
 
 return function(p1, p2)
-	-- upvalues: ReactModule (copy), ScreenRegionContext (copy), Count (ref), Flags (copy)
+	-- upvalues: ReactModule (copy), ScreenRegionContext (copy), Count (ref), config (copy)
 	local UseContextResult = ReactModule.useContext(ScreenRegionContext)
 	local UseMemoResult = ReactModule.useMemo(function(): number
 		-- upvalues: Count (upval)
@@ -17,7 +14,7 @@ return function(p1, p2)
 		
 		return Count
 	end, {})
-	local UseStateResult, UseStateResult2 = ReactModule.useState(Flags)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(config)
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: UseContextResult (copy), p1 (copy), UseMemoResult (copy), p2 (copy), UseStateResult2 (copy)
 		if UseContextResult == nil or p1 == nil then

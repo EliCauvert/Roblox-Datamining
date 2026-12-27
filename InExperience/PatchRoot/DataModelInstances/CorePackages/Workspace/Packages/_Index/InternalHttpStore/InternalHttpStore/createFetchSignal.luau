@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local SignalsModule = require(Parent1.Signals)
 local HttpSignalsModule = require(Parent1.HttpSignals)
@@ -10,14 +7,14 @@ local StatusCodes = HttpModule.StatusCodes
 local _ = require(Parent.HttpStoreTypes)
 local CreateParsedResponseModule = require(Parent.createParsedResponse)
 local MrRouterHeaders = HttpModule.MrRouterHeaders
-local Set = {
+local config = {
 	[StatusCodes.REQUEST_TIMEOUT] = true,
 	[StatusCodes.SERVICE_UNAVAILABLE] = true,
 	[StatusCodes.GATEWAY_TIMEOUT] = true
 }
 
 local function createHttpFetchWithRetry(Tbl)
-	-- upvalues: SignalsModule (copy), HttpSignalsModule (copy), Set (copy), StatusCodes (copy)
+	-- upvalues: SignalsModule (copy), HttpSignalsModule (copy), config (copy), StatusCodes (copy)
 	local MaxRetryCount = Tbl.MaxRetryCount or 4
 	local RetryJitterMinMs = Tbl.RetryJitterMinMs or 0
 	local RetryJitterMaxMs = Tbl.RetryJitterMaxMs or 4000
@@ -26,7 +23,7 @@ local function createHttpFetchWithRetry(Tbl)
 	local Signal, Signal2 = SignalsModule.createSignal(0)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(false)
 	
-	local function cleanupCurrentFetch() --[[ Line: 44 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: DelayedThread (ref), Callback (ref)
 		if DelayedThread ~= nil then
 			task.cancel(DelayedThread)
@@ -49,14 +46,14 @@ local function createHttpFetchWithRetry(Tbl)
 		DelayedThread = task.delay(Delay, function()
 			-- upvalues: DelayedThread (upval), Signal2 (upval)
 			DelayedThread = nil
-			Signal2(function(A: number): number
-				return A + 1
+			Signal2(function(p1: number): number
+				return p1 + 1
 			end)
 		end)
 	end
 	
 	local Computed = SignalsModule.createComputed(function(p1)
-		-- upvalues: Signal (copy), Tbl (copy), DelayedThread (ref), Callback (ref), HttpSignalsModule (upval), cleanupCurrentFetch (copy)
+		-- upvalues: Signal (copy), Tbl (copy), DelayedThread (ref), Callback (ref), HttpSignalsModule (upval)
 		local SignalResult: number = Signal(p1)
 		local Tbl1 = Tbl
 		
@@ -66,7 +63,14 @@ local function createHttpFetchWithRetry(Tbl)
 			Copy["X-Retry-Attempt"] = tostring(SignalResult)
 			Tbl1.Headers = Copy
 		end
-		cleanupCurrentFetch()
+		if DelayedThread ~= nil then
+			task.cancel(DelayedThread)
+			DelayedThread = nil
+		end
+		if Callback ~= nil then
+			Callback()
+			Callback = nil
+		end
 		local FetchResult, FetchResult2 = HttpSignalsModule.fetch(Tbl1)
 		Callback = FetchResult2
 		
@@ -74,7 +78,7 @@ local function createHttpFetchWithRetry(Tbl)
 	end)
 	
 	return SignalsModule.createComputed(function(p1)
-		-- upvalues: Signal1 (copy), Computed (copy), Signal (copy), MaxRetryCount (copy), Set (upval), scheduleRetry (copy), StatusCodes (upval)
+		-- upvalues: Signal1 (copy), Computed (copy), Signal (copy), MaxRetryCount (copy), config (upval), scheduleRetry (copy), StatusCodes (upval)
 		if Signal1(p1) then
 			return {
 				status = "error",
@@ -97,7 +101,7 @@ local function createHttpFetchWithRetry(Tbl)
 				return v1
 			end
 			if Signal() < MaxRetryCount then
-				if Set[StatusCode] then
+				if config[StatusCode] then
 					scheduleRetry()
 					
 					return { status = "pending" }
@@ -128,9 +132,17 @@ local function createHttpFetchWithRetry(Tbl)
 			return v1
 		end
 	end), function()
-		-- upvalues: Signal2_1 (copy), DelayedThread (ref), Callback (ref), cleanupCurrentFetch (copy)
+		-- upvalues: Signal2_1 (copy), DelayedThread (ref), Callback (ref)
 		Signal2_1(true)
-		cleanupCurrentFetch()
+		
+		if DelayedThread ~= nil then
+			task.cancel(DelayedThread)
+			DelayedThread = nil
+		end
+		if Callback ~= nil then
+			Callback()
+			Callback = nil
+		end
 	end
 end
 

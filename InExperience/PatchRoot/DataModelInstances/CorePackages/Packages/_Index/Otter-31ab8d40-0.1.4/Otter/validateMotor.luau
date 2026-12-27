@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-return function(p1)
+﻿return function(p1)
 	assert(typeof(p1) == "table")
 	assert(typeof(p1.start) == "function")
 	assert(typeof(p1.stop) == "function")

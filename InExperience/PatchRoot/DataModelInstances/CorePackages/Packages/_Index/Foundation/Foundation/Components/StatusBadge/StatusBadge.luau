@@ -1,11 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
-local StatusBadgeShapeModule = require(Foundation.Enums.StatusBadgeShape)
-local StatusBadgeSizeModule = require(Foundation.Enums.StatusBadgeSize)
-local StatusBadgeVariantModule = require(Foundation.Enums.StatusBadgeVariant)
 local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
@@ -14,18 +8,17 @@ local UseStatusBadgeVariantsModule = require(script.Parent.useStatusBadgeVariant
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Data = {
+local config = {
 	testId = "--foundation-status-badge",
-	variant = StatusBadgeVariantModule.Standard,
-	shape = StatusBadgeShapeModule.Utility,
-	size = StatusBadgeSizeModule.Small
+	variant = require(Foundation.Enums.StatusBadgeVariant).Standard,
+	shape = require(Foundation.Enums.StatusBadgeShape).Utility,
+	size = require(Foundation.Enums.StatusBadgeSize).Small
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseStatusBadgeVariantsModule (copy), UseScaledValueModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), TextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseStatusBadgeVariantsModule (copy), UseScaledValueModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStatusBadgeVariantsModuleResult = UseStatusBadgeVariantsModule(UseTokensModule(), WithDefaultsModuleResult.variant, WithDefaultsModuleResult.shape, WithDefaultsModuleResult.size)
-	local UseScaledValueModuleResult = UseScaledValueModule(200)
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = UseStatusBadgeVariantsModuleResult.container.tag,
@@ -56,9 +49,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Text = WithDefaultsModuleResult.text,
 				tag = UseStatusBadgeVariantsModuleResult.text.tag,
 				textStyle = UseStatusBadgeVariantsModuleResult.text.style,
-				sizeConstraint = {
-					MaxSize = Vector2.new(UseScaledValueModuleResult, math.huge)
-				},
+				sizeConstraint = { MaxSize = Vector2.new(UseScaledValueModule(200), 1e999) },
 				testId = `{WithDefaultsModuleResult.testId}--text`
 			})
 		})

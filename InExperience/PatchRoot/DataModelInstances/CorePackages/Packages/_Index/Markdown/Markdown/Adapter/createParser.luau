@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
-local Parent = Markdown.Parent
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local ParentModule = require(script.Parent)
-local CommonMarkModule = require(Parent.CommonMark)
+local CommonMarkModule = require(Markdown.Parent.CommonMark)
 local _ = require(Markdown.Types)
 
 return function(p1)
@@ -23,43 +19,38 @@ return function(p1)
 	local BuildResult = ParentModule.build(Tbl)
 	local Buffer = table.create(#Tbl)
 	
-	for _, Value in Tbl do
-		local PrepareSource = Value.prepareSource
+	for _, value in Tbl do
+		local PrepareSource = value.prepareSource
 		
 		if PrepareSource ~= nil then
 			table.insert(Buffer, PrepareSource)
 		end
 	end
-	local Data = {
+	local config = {
 		parseOptions = T1,
 		parseDocument = function(p2, p3)
 			-- upvalues: Buffer (copy), T1 (copy), CommonMarkModule (upval)
-			local p4 = p3 or {}
-			
-			for _, Value in Buffer do
-				p2 = Value(p2, p4, T1)
+			local P2 = p3 or {}
+			for _, value in Buffer do
+				p2 = value(p2, P2, T1)
 			end
 			return CommonMarkModule.parse(p2, T1)
 		end,
-		toRendererAst = function(ParseDocumentResult, p5)
+		toRendererAst = function(ParseDocumentResult, p4)
 			-- upvalues: BuildResult (copy)
-			return BuildResult.toRendererAst(ParseDocumentResult, p5)
+			return BuildResult.toRendererAst(ParseDocumentResult, p4)
 		end
 	}
 	
-	function Data.parse(p5, ParseOptions)
-		-- upvalues: Data (copy)
-		return (Data.toRendererAst(Data.parseDocument(p5, ParseOptions), ParseOptions))
+	function config.parse(p4, ParseOptions)
+		-- upvalues: config (copy)
+		return (config.toRendererAst(config.parseDocument(p4, ParseOptions), ParseOptions))
 	end
 	
-	function Data.safeParse(p5, p6)
-		-- upvalues: Data (copy)
-		if p6 == nil then
-			return pcall(Data.parse, p5)
-		else
-			return pcall(Data.parse, p5, p6)
-		end
+	function config.safeParse(p4, p5)
+		-- upvalues: config (copy)
+		return if p5 == nil then pcall(config.parse, p4) else pcall(config.parse, p4, p5)
 	end
 	
-	return Data
+	return config
 end

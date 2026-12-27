@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local SharedFlagsModule = require(ProfilePlatform.Parent.SharedFlags)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local ProfileTypes = EnumsModule.ProfileTypes
@@ -14,7 +11,7 @@ local FFlagProfilePlatformEnableCurrencyTransfer = SharedFlagsModule.FFlagProfil
 local FFlagProfilePlatformEnableTradeItemsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableTradeItems)
 local FFlagProfilePlatformAddTC = SharedFlagsModule.FFlagProfilePlatformAddTC
 local FFlagProfilePlatformEnableUserFollowModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableUserFollow)
-local FFlagFriendsCallingClientGateDev = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
 local FFlagJoinabilityCTARefactor = SharedFlagsModule.FFlagJoinabilityCTARefactor
 local FFlagDisableProfilePlayExperienceActionModule = require(ProfilePlatform.Flags.FFlagDisableProfilePlayExperienceAction)
 local List = {
@@ -34,7 +31,7 @@ local List = {
 	EnumsModule.ProfileActions.UnlockChat
 }
 
-if FFlagFriendsCallingClientGateDev then
+if FFlagFriendsCallingClientGateDEV then
 	table.insert(List, EnumsModule.ProfileActions.Call)
 end
 if FFlagJoinabilityCTARefactor and not FFlagDisableProfilePlayExperienceActionModule then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -17,10 +14,10 @@ local _ = require(BuildExperience.Analytics.AnalyticsWindow)
 local UseExperienceMetricSeriesModule = require(BuildExperience.Analytics.useExperienceMetricSeries)
 local FFlagBuildAnalyticsCreatorHubWindowFixModule = require(BuildExperience.Flags.FFlagBuildAnalyticsCreatorHubWindowFix)
 local MetricChartModule = require(script.Parent.MetricChart)
-local PlotHeight = require(Parent.AnalyticsMetricChart).chartLayout.PLOT_HEIGHT
+local PLOTHEIGHT = require(Parent.AnalyticsMetricChart).chartLayout.PLOT_HEIGHT
 
 local function MetricChartSkeleton(p1)
-	-- upvalues: ReactModule (copy), View (copy), Skeleton (copy), Radius (copy), PlotHeight (copy)
+	-- upvalues: ReactModule (copy), View (copy), Skeleton (copy), Radius (copy), PLOTHEIGHT (copy)
 	return ReactModule.createElement(View, {
 		tag = "col gap-xsmall size-full-0 auto-y",
 		testId = "MetricChart.Skeleton",
@@ -44,7 +41,7 @@ local function MetricChartSkeleton(p1)
 		Plot = ReactModule.createElement(Skeleton, {
 			LayoutOrder = 4,
 			radius = Radius.Medium,
-			Size = UDim2.new(1, 0, 0, PlotHeight)
+			Size = UDim2.new(1, 0, 0, PLOTHEIGHT)
 		})
 	})
 end
@@ -73,10 +70,10 @@ return function(p1)
 		return ReactModule.createElement(MetricChartEmpty, { layoutOrder = p1.layoutOrder, message = NoData })
 	elseif UseExperienceMetricSeriesModuleResult.status == DataStatus.NotReady then
 		return ReactModule.createElement(MetricChartSkeleton, { layoutOrder = p1.layoutOrder })
-	elseif if FFlagBuildAnalyticsCreatorHubWindowFixModule then not UseExperienceMetricSeriesModuleResult.hasData else UseExperienceMetricSeriesModuleResult.status == DataStatus.Failed or not UseExperienceMetricSeriesModuleResult.hasData then
-		return ReactModule.createElement(MetricChartEmpty, { layoutOrder = p1.layoutOrder, message = NoData })
 	else
-		return ReactModule.createElement(MetricChartModule, {
+		local NoHasData: boolean = if FFlagBuildAnalyticsCreatorHubWindowFixModule then not UseExperienceMetricSeriesModuleResult.hasData else UseExperienceMetricSeriesModuleResult.status == DataStatus.Failed or not UseExperienceMetricSeriesModuleResult.hasData
+		
+		return if NoHasData then ReactModule.createElement(MetricChartEmpty, { layoutOrder = p1.layoutOrder, message = NoData }) else ReactModule.createElement(MetricChartModule, {
 			series = UseExperienceMetricSeriesModuleResult.series,
 			hasData = UseExperienceMetricSeriesModuleResult.hasData,
 			latest = UseExperienceMetricSeriesModuleResult.latest,

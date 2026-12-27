@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local SignalsModule = require(Parent.Signals)
 local CreateSessionScopedSignalFunction = require(Parent.SignalsUtils).createSessionScopedSignal
@@ -12,7 +9,7 @@ local FFlagBuildAdsNotificationRouting = require(Parent.SharedFlags).FFlagBuildA
 
 return function()
 	-- upvalues: CreateSessionScopedSignalFunction (copy), SignalsModule (copy), FFlagBuildAdsNotificationRouting (copy), CanCreateCampaignFunction (copy)
-	local T = {}
+	local t = {}
 	local SessionScopedSignal, SessionScopedSignal2 = CreateSessionScopedSignalFunction(nil)
 	local Idle, Idle2 = CreateSessionScopedSignalFunction("idle")
 	local SessionScopedSignal1, SessionScopedSignal2_1 = CreateSessionScopedSignalFunction(function()
@@ -24,8 +21,8 @@ return function()
 		getRequest = SessionScopedSignal,
 		getStatus = Idle,
 		hasVisibleChat = function(UniverseId): boolean
-			-- upvalues: T (copy)
-			for i in T do
+			-- upvalues: t (copy)
+			for i in t do
 				local v1 = i(false)
 				
 				if v1 ~= nil and v1.isPageVisible and v1.universeId == UniverseId then
@@ -80,7 +77,7 @@ return function()
 			end
 		end,
 		createChat = function()
-			-- upvalues: CreateSessionScopedSignalFunction (upval), SignalsModule (upval), FFlagBuildAdsNotificationRouting (upval), T (copy), SessionScopedSignal (copy), Idle2 (copy), Idle (copy), SessionScopedSignal2 (copy), SessionScopedSignal3 (copy), SessionScopedSignal2_2 (copy), CanCreateCampaignFunction (upval)
+			-- upvalues: CreateSessionScopedSignalFunction (upval), SignalsModule (upval), FFlagBuildAdsNotificationRouting (upval), t (copy), SessionScopedSignal (copy), Idle2 (copy), Idle (copy), SessionScopedSignal2 (copy), SessionScopedSignal3 (copy), SessionScopedSignal2_2 (copy), CanCreateCampaignFunction (upval)
 			local SessionScopedSignal1, SessionScopedSignal2_1 = CreateSessionScopedSignalFunction(nil)
 			local Signal, Signal2 = SignalsModule.createSignal(0)
 			local SessionScopedSignal4, SessionScopedSignal2_3 = CreateSessionScopedSignalFunction(nil)
@@ -91,7 +88,7 @@ return function()
 				updateScope = function(UniverseId, SessionId, IsPageVisible, CanPresent)
 					-- upvalues: SessionScopedSignal1 (copy), SessionScopedSignal4 (copy), SessionScopedSignal5 (copy), SessionScopedSignal2_4 (copy), SessionScopedSignal2_3 (copy), Signal2 (copy), SessionScopedSignal2_1 (copy)
 					local SessionScopedSignalResult = SessionScopedSignal1(false)
-					local Data = {
+					local config = {
 						universeId = UniverseId,
 						sessionId = SessionId,
 						isPageVisible = IsPageVisible,
@@ -107,22 +104,22 @@ return function()
 								local SessionScopedSignalResult1 = SessionScopedSignal5(false)
 								
 								if SessionScopedSignalResult1 ~= nil and SessionScopedSignalResult1.universeId == UniverseId and SessionScopedSignalResult1.sessionId == SessionScopedSignalResult.sessionId then
-									SessionScopedSignal2_4(Data)
+									SessionScopedSignal2_4(config)
 								end
 							else
 								SessionScopedSignal2_3(nil)
-								Signal2(function(A: number): number
-									return A + 1
+								Signal2(function(p1: number): number
+									return p1 + 1
 								end)
 							end
 						end
 					end
-					SessionScopedSignal2_1(Data)
+					SessionScopedSignal2_1(config)
 				end,
 				connect = function(p1, Callback, Callback1)
-					-- upvalues: FFlagBuildAdsNotificationRouting (upval), T (upval), SessionScopedSignal1 (copy), SessionScopedSignal (upval), Idle2 (upval), Idle (upval), SessionScopedSignal2 (upval), SignalsModule (upval), SessionScopedSignal3 (upval), SessionScopedSignal2_2 (upval), CanCreateCampaignFunction (upval), SessionScopedSignal2_3 (copy)
+					-- upvalues: FFlagBuildAdsNotificationRouting (upval), t (upval), SessionScopedSignal1 (copy), SessionScopedSignal (upval), Idle2 (upval), Idle (upval), SessionScopedSignal2 (upval), SignalsModule (upval), SessionScopedSignal3 (upval), SessionScopedSignal2_2 (upval), CanCreateCampaignFunction (upval), SessionScopedSignal2_3 (copy)
 					if FFlagBuildAdsNotificationRouting then
-						T[SessionScopedSignal1] = true
+						t[SessionScopedSignal1] = true
 					end
 					local v2 = nil
 					local v3 = nil
@@ -226,14 +223,22 @@ return function()
 									if v2 ~= nil and v2.id == SessionScopedSignalResult.id then
 										local Eligibility = p1.fetchEligibility(SessionScopedSignalResult.universeId)
 										IsNotReady = IsNotReady or Eligibility.status(false) == "NotReady"
+										
+										return
 									end
 								end)
+								
+								return
 							else
 								local Eligibility1 = p1.fetchEligibility(SessionScopedSignalResult.universeId)
 								IsNotReady = IsNotReady or Eligibility1.status(false) == "NotReady"
+								
+								return
 							end
 						elseif StatusResult == "NotReady" then
 							IsNotReady = true
+							
+							return
 						else
 							if StatusResult == "Ready" then
 								if v4 == "Ready" and DataResult == v3 then return end
@@ -241,6 +246,8 @@ return function()
 								if complete(if CanCreateCampaignFunction(DataResult) then "eligible" else "ineligible") and Callback1(DataResult) then
 									SessionScopedSignal2_3(SessionScopedSignalResult.id)
 									Callback("AD_CAMPAIGN_DEEP_LINK_PRESENTED", { universeId = SessionScopedSignalResult.universeId }, { requestId = SessionScopedSignalResult.id })
+									
+									return
 								end
 							elseif StatusResult == "Failed" and (v4 ~= "Failed" or IsNotReady) then
 								complete("failed")
@@ -249,8 +256,8 @@ return function()
 					end)
 					
 					return function()
-						-- upvalues: T (upval), SessionScopedSignal1 (upval), Effect (copy), complete (copy)
-						T[SessionScopedSignal1] = nil
+						-- upvalues: t (upval), SessionScopedSignal1 (upval), Effect (copy), complete (copy)
+						t[SessionScopedSignal1] = nil
 						Effect()
 						complete("cancelled")
 					end

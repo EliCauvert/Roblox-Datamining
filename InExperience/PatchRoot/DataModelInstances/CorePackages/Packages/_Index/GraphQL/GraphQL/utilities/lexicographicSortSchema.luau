@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Map = LuauPolyfillModule.Map
@@ -46,13 +43,7 @@ local function lexicographicSortSchema(p1)
 	
 	local function replaceType(Type)
 		-- upvalues: IsListTypeFunction (upval), GraphQLList (upval), replaceType (copy), IsNonNullTypeFunction (upval), GraphQLNonNull (upval), Callback3 (ref)
-		if IsListTypeFunction(Type) then
-			return GraphQLList.new(replaceType(Type.ofType))
-		elseif IsNonNullTypeFunction(Type) then
-			return GraphQLNonNull.new(replaceType(Type.ofType))
-		else
-			return Callback3(Type)
-		end
+		return if IsListTypeFunction(Type) then GraphQLList.new(replaceType(Type.ofType)) elseif IsNonNullTypeFunction(Type) then GraphQLNonNull.new(replaceType(Type.ofType)) else Callback3(Type)
 	end
 	
 	Callback3 = function(p2)
@@ -186,10 +177,10 @@ Callback2 = function(Values, Callback1)
 	-- upvalues: Map (copy), Callback (ref)
 	local NewMap = Map.new()
 	
-	for _, Value in ipairs((Callback(Values:keys(), function(p1)
+	for _, value in ipairs((Callback(Values:keys(), function(p1)
 		return p1
 	end))) do
-		NewMap[Value] = Callback1(Values[Value])
+		NewMap[value] = Callback1(Values[value])
 	end
 	return NewMap
 end

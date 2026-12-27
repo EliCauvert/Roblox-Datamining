@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local TextChatService = game:GetService("TextChatService")
+﻿local TextChatService = game:GetService("TextChatService")
 local UserInputService = game:GetService("UserInputService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -164,10 +161,10 @@ local function areChannelTabsEqual(AllChannelTabs, AllChannelTabs1): boolean
 	if AllChannelTabs == AllChannelTabs1 then
 		return true
 	end
-	for i, AllChannelTab in AllChannelTabs do
-		local AllChannelTab1 = AllChannelTabs1[i]
+	for i, allChannelTab in AllChannelTabs do
+		local AllChannelTab = AllChannelTabs1[i]
 		
-		if AllChannelTab1 == nil or AllChannelTab1.tabIndex ~= AllChannelTab.tabIndex or AllChannelTab1.type ~= AllChannelTab.type or AllChannelTab1.HasUnreadMessages ~= AllChannelTab.HasUnreadMessages then
+		if AllChannelTab == nil or AllChannelTab.tabIndex ~= allChannelTab.tabIndex or AllChannelTab.type ~= allChannelTab.type or AllChannelTab.HasUnreadMessages ~= allChannelTab.HasUnreadMessages then
 			return false
 		end
 	end
@@ -198,8 +195,4 @@ local function ChannelBarAppWithSignals(p1)
 	end, {}))))))
 end
 
-if FFlagExpChatUseChannelTabsStore then
-	return ReactModule.memo(ChannelBarAppWithSignals)
-else
-	return v1
-end
+return if FFlagExpChatUseChannelTabsStore then ReactModule.memo(ChannelBarAppWithSignals) else v1

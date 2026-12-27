@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent.Parent
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -38,6 +35,8 @@ function DetailsText.setText(p1)
 		if BundleInfo[BundleId] then
 			p1.name = BundleInfo[BundleId].name or ""
 			p1.creator = BundleInfo[BundleId].creatorName or ""
+			
+			return
 		end
 	elseif AssetInfo then
 		p1.name = AssetInfo.name or ""
@@ -53,12 +52,12 @@ function DetailsText.render(p1)
 	local AssetInfo = p1.props.assetInfo or {}
 	local HasParentBundleId = AssetInfo.parentBundleId ~= nil
 	local AssetBundle = p1.props.assetBundles[AssetInfo.assetId]
-	local Enabled: boolean = HasParentBundleId and #AssetBundle > 1
+	local v1: boolean = HasParentBundleId and #AssetBundle > 1
 	local HasPremiumPricing = AssetInfo.premiumPricing ~= nil
 	local NewRegular: number = HasPremiumPricing and IconSize.Regular + 5 or 0
 	local IsRigTypeMatch: boolean = ConstantsModule.LayeredAssetTypes[AssetInfo.assetTypeId] ~= nil and (p1.props.localPlayerModel and p1.props.localPlayerModel.Humanoid.RigType == Enum.HumanoidRigType.R6)
 	local IsLimited1Point0 = UtilityFunctionsModule.isLimited1Point0(AssetInfo)
-	local MultipleBundleNoticeKey = if Enabled then ConstantsModule.NotificationKeys.MultipleBundleNoticeKey elseif HasParentBundleId then ConstantsModule.NotificationKeys.SingleBundleNoticeKey elseif IsLimited1Point0 then ConstantsModule.NotificationKeys.LimitedItemNoticeKey elseif IsRigTypeMatch then ConstantsModule.NotificationKeys.LayeredClothingOnR6Key else nil
+	local MultipleBundleNoticeKey = if v1 then ConstantsModule.NotificationKeys.MultipleBundleNoticeKey elseif HasParentBundleId then ConstantsModule.NotificationKeys.SingleBundleNoticeKey elseif IsLimited1Point0 then ConstantsModule.NotificationKeys.LimitedItemNoticeKey elseif IsRigTypeMatch then ConstantsModule.NotificationKeys.LayeredClothingOnR6Key else nil
 	
 	return RoactModule.createElement(InspectAndBuyContextModule.Consumer, {
 		render = function(p2)

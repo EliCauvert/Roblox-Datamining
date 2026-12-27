@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
@@ -27,20 +24,19 @@ return function(Frame)
 	local Elements = {}
 	
 	if #Frame.rows > 0 then
-		for LayoutOrder, Row in Frame.rows do
-			local Element = if FFlagBuildExperienceUnreadServiceModule and Row.hasUnseenAttention then if FFlagBuildExperienceUnreadDotPolishModule then ReactModule.createElement(AttentionDotSlotModule, { testId = `PreviewsTab.AttentionDot.{Row.universeId}` }) else ReactModule.createElement(StatusIndicator, {
-				variant = StatusIndicatorVariant.Emphasis,
-				shape = StatusIndicatorShape.Circle,
-				testId = `PreviewsTab.AttentionDot.{Row.universeId}`
-			}) else nil
-			Elements[`U{Row.universeId}`] = ReactModule.createElement(List.Item, {
+		for LayoutOrder, row in Frame.rows do
+			Elements[`U{row.universeId}`] = ReactModule.createElement(List.Item, {
 				LayoutOrder = LayoutOrder,
-				leading = { iconName = Row.gameIcon },
-				title = Row.title,
-				description = Row.description,
-				trailing = Element,
-				testId = `PreviewsTab.PreviewRow.{Row.universeId}`,
-				onActivated = Row.onActivated
+				leading = { iconName = row.gameIcon },
+				title = row.title,
+				description = row.description,
+				trailing = if FFlagBuildExperienceUnreadServiceModule and row.hasUnseenAttention then if FFlagBuildExperienceUnreadDotPolishModule then ReactModule.createElement(AttentionDotSlotModule, { testId = `PreviewsTab.AttentionDot.{row.universeId}` }) else ReactModule.createElement(StatusIndicator, {
+					variant = StatusIndicatorVariant.Emphasis,
+					shape = StatusIndicatorShape.Circle,
+					testId = `PreviewsTab.AttentionDot.{row.universeId}`
+				}) else nil,
+				testId = `PreviewsTab.PreviewRow.{row.universeId}`,
+				onActivated = row.onActivated
 			})
 		end
 	elseif Frame.listStatus == DataStatus.NotReady then
@@ -64,56 +60,54 @@ return function(Frame)
 		})
 	end
 	local IsLoadingMore = Frame.isLoadingMore
-	local Element = ReactModule.createElement(RefreshScrollingFrame, {
-		usesBuilderIcon = true,
-		refresh = Frame.refresh,
-		onCanvasPositionChangedCallback = Frame.loadMoreIfNeeded,
-		onCanvasSizeChangedCallback = Frame.loadMoreIfNeeded,
-		createFooter = ReactModule.useCallback(function()
-			-- upvalues: IsLoadingMore (copy), ReactModule (upval), ExperienceResultsLoadingSkeletonModule (upval)
-			if IsLoadingMore then
-				return ReactModule.createElement(ExperienceResultsLoadingSkeletonModule, { LayoutOrder = 1, index = 1, testIdPrefix = "PreviewsTab" })
-			else
-				return nil
-			end
-		end, { IsLoadingMore }),
-		scrollingElementProps = {
-			LayoutOrder = 1,
-			ZIndex = 1,
-			Size = UDim2.fromScale(1, 1),
-			BackgroundTransparency = 1,
-			ScrollBarThickness = 0,
-			CanvasSize = UDim2.new(1, 0, 1, 1),
-			AutomaticCanvasSize = Enum.AutomaticSize.XY,
-			ScrollingDirection = Enum.ScrollingDirection.Y,
-			[ReactModule.Tag] = "fill"
-		}
-	}, {
-		ContentLayout = ReactModule.createElement(View, {
-			tag = "composition-layout-detail size-full-0 auto-y",
-			testId = "PreviewsTab.ContentLayout"
-		}, {
-			ContentBody = ReactModule.createElement(View, { tag = "composition-content-body col size-full-0 auto-y" }, if IsListStatusMatch then {
-				EmptyContent = ReactModule.createElement(View, { tag = "col size-full" }, {
-					EmptyState = ReactModule.createElement(View, {
-						tag = "col align-x-center align-y-center fill size-full-0 padding-large",
-						testId = "PreviewsTab.Empty"
-					}, {
-						Content = ReactModule.createElement(BuildEmptyStateModule, { message = Frame.emptyText })
-					})
-				})
-			} else {
-				List = ReactModule.createElement(List.Root, {
-					hasDivider = false,
-					isContained = { isContained = false, hasMargin = false },
-					size = InputSize.Large
-				}, Elements)
-			})
-		})
-	})
 	
 	return ReactModule.createElement(View, {
 		tag = "col fill size-full",
 		LayoutOrder = Frame.LayoutOrder
-	}, { Filter = Frame.filterHeader, Results = Element })
+	}, {
+		Filter = Frame.filterHeader,
+		Results = ReactModule.createElement(RefreshScrollingFrame, {
+			usesBuilderIcon = true,
+			refresh = Frame.refresh,
+			onCanvasPositionChangedCallback = Frame.loadMoreIfNeeded,
+			onCanvasSizeChangedCallback = Frame.loadMoreIfNeeded,
+			createFooter = ReactModule.useCallback(function()
+				-- upvalues: IsLoadingMore (copy), ReactModule (upval), ExperienceResultsLoadingSkeletonModule (upval)
+				return if IsLoadingMore then ReactModule.createElement(ExperienceResultsLoadingSkeletonModule, { LayoutOrder = 1, index = 1, testIdPrefix = "PreviewsTab" }) else nil
+			end, { IsLoadingMore }),
+			scrollingElementProps = {
+				LayoutOrder = 1,
+				ZIndex = 1,
+				Size = UDim2.fromScale(1, 1),
+				BackgroundTransparency = 1,
+				ScrollBarThickness = 0,
+				CanvasSize = UDim2.new(1, 0, 1, 1),
+				AutomaticCanvasSize = Enum.AutomaticSize.XY,
+				ScrollingDirection = Enum.ScrollingDirection.Y,
+				[ReactModule.Tag] = "fill"
+			}
+		}, {
+			ContentLayout = ReactModule.createElement(View, {
+				tag = "composition-layout-detail size-full-0 auto-y",
+				testId = "PreviewsTab.ContentLayout"
+			}, {
+				ContentBody = ReactModule.createElement(View, { tag = "composition-content-body col size-full-0 auto-y" }, if IsListStatusMatch then {
+					EmptyContent = ReactModule.createElement(View, { tag = "col size-full" }, {
+						EmptyState = ReactModule.createElement(View, {
+							tag = "col align-x-center align-y-center fill size-full-0 padding-large",
+							testId = "PreviewsTab.Empty"
+						}, {
+							Content = ReactModule.createElement(BuildEmptyStateModule, { message = Frame.emptyText })
+						})
+					})
+				} else {
+					List = ReactModule.createElement(List.Root, {
+						hasDivider = false,
+						isContained = { isContained = false, hasMargin = false },
+						size = InputSize.Large
+					}, Elements)
+				})
+			})
+		})
+	})
 end

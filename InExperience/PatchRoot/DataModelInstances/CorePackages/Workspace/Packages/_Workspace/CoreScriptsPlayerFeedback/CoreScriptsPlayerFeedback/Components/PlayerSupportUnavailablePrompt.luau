@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
+﻿local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
 local Parent = CoreScriptsPlayerFeedback.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -18,7 +15,7 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local UseEscapeDismissModule = require(CoreScriptsPlayerFeedback.Hooks.useEscapeDismiss)
 local FFlagPlayerSupportPromptEventIngestModule = require(CoreScriptsPlayerFeedback.Flags.FFlagPlayerSupportPromptEventIngest)
 local PlayerSupportPromptTelemetryModule = require(CoreScriptsPlayerFeedback.Telemetry.PlayerSupportPromptTelemetry)
-local TicketCreationConfig = {
+local config = {
 	TICKET_CREATION_TEXT_FILTER_ERROR = {
 		titleKey = "TextFilterTitle",
 		bodyKey = "TextFilterBody",
@@ -39,9 +36,9 @@ local TicketCreationConfig = {
 		bodyKey = "RateLimitedBody"
 	}
 }
-local Config = { titleKey = "DefaultTitle", bodyKey = "DefaultBody" }
+local config1 = { titleKey = "DefaultTitle", bodyKey = "DefaultBody" }
 
-local function openAbuseReportPage()
+local function _()
 	pcall(function()
 		local RobloxGui = game:GetService("CoreGui"):FindFirstChild("RobloxGui")
 		local Modules = RobloxGui and RobloxGui:FindFirstChild("Modules") or nil
@@ -51,12 +48,14 @@ local function openAbuseReportPage()
 		if SettingsHub then
 			local Module = require(SettingsHub)
 			Module:SetVisibility(true, false, Module.Instance.ReportAbusePage)
+			
+			return
 		end
 	end)
 end
 
 return (ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), TicketCreationConfig (copy), Config (copy), FFlagPlayerSupportPromptEventIngestModule (copy), ReactModule (copy), PlayerSupportPromptTelemetryModule (copy), UseEscapeDismissModule (copy), Dialog (copy), View (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), IconVariant (copy), Text (copy), ButtonVariant (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), config1 (copy), FFlagPlayerSupportPromptEventIngestModule (copy), ReactModule (copy), PlayerSupportPromptTelemetryModule (copy), UseEscapeDismissModule (copy), Dialog (copy), View (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), IconVariant (copy), Text (copy), ButtonVariant (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		BackButton = "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton",
@@ -75,11 +74,11 @@ return (ReactModule.memo(function(p1)
 		GibberishBody = "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Gibberish.Body",
 		TextFilterLink = "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.ReportAbuse.Link"
 	})
-	local TicketCreationSetting = TicketCreationConfig[p1.reason or ""] or Config
-	local Data = {
-		title = UseLocalizationResult[TicketCreationSetting.titleKey],
-		body = UseLocalizationResult[TicketCreationSetting.bodyKey],
-		hasReportLink = TicketCreationSetting.hasReportLink
+	local Entry = config[p1.reason or ""] or config1
+	local config2 = {
+		title = UseLocalizationResult[Entry.titleKey],
+		body = UseLocalizationResult[Entry.bodyKey],
+		hasReportLink = Entry.hasReportLink
 	}
 	local Reason = p1.reason or ""
 	
@@ -121,6 +120,8 @@ return (ReactModule.memo(function(p1)
 			if SettingsHub then
 				local Module = require(SettingsHub)
 				Module:SetVisibility(true, false, Module.Instance.ReportAbusePage)
+				
+				return
 			end
 		end)
 	end, if FFlagPlayerSupportPromptEventIngestModule then { p1.closePrompt, Reason } else { p1.closePrompt })
@@ -146,7 +147,7 @@ return (ReactModule.memo(function(p1)
 					TitleText = ReactModule.createElement(Text, {
 						tag = "auto-xy text-heading-small text-align-x-left",
 						LayoutOrder = 2,
-						Text = Data.title,
+						Text = config2.title,
 						TextYAlignment = Enum.TextYAlignment.Center,
 						textStyle = UseTokensResult.Color.Content.Emphasis
 					})
@@ -154,10 +155,10 @@ return (ReactModule.memo(function(p1)
 				Paragraph = ReactModule.createElement(Text, {
 					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left",
 					LayoutOrder = 2,
-					Text = Data.body,
+					Text = config2.body,
 					textStyle = UseTokensResult.Color.Content.Default
 				}),
-				LinkRow = if Data.hasReportLink then ReactModule.createElement(Text, {
+				LinkRow = if config2.hasReportLink then ReactModule.createElement(Text, {
 					RichText = true,
 					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left",
 					LayoutOrder = 3,

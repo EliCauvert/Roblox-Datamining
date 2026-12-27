@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -22,14 +19,14 @@ return function(Frame)
 	local LineHeightsModule1, LineHeightsModule2 = GetLineHeightsModule(UseTokensResult.Typography.BodyMedium)
 	local Elements = {}
 	
-	for LayoutOrder, BodyLineWidth in Frame.bodyLineWidths do
+	for LayoutOrder, bodyLineWidth in Frame.bodyLineWidths do
 		Elements[`Line{LayoutOrder}`] = ReactModule.createElement(View, {
 			tag = "row align-y-center",
 			LayoutOrder = LayoutOrder,
 			Size = UDim2.new(1, 0, 0, if LayoutOrder == 1 then LineHeightsModule1 else LineHeightsModule2)
 		}, {
 			Bar = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(BodyLineWidth, 0, 0, Size300),
+				Size = UDim2.new(bodyLineWidth, 0, 0, Size300),
 				radius = Radius.Medium,
 				testId = `{Frame.testId}--body-line-{LayoutOrder}`
 			})

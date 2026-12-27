@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local ChatMuteModule = require(Parent.ChatMute)
 local ExpChatSharedModule = require(Parent.ExpChatShared)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagExpChatUseChatMuteStore = SharedFlagsModule.FFlagExpChatUseChatMuteStore
 local FFlagAbuseReportVoiceMute = SharedFlagsModule.FFlagAbuseReportVoiceMute
 
-local function voiceMutePlayer(p1, p2)
+local function _(p1, p2)
 	-- upvalues: FFlagAbuseReportVoiceMute (copy)
 	if not FFlagAbuseReportVoiceMute or not p2 then return end
 	local Participants = p2.participants

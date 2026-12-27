@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ExpChatSharedModule = require(Parent.ExpChatShared)
@@ -17,35 +14,35 @@ local function buildPresetTrayItems(CategoryGroups, PresetClickCounts, ViewedGro
 	-- upvalues: FFlagExpChatPresetTrayDismissAnalyticsModule (copy), EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint (copy), EmojiUnicodeToIdModule (copy)
 	local List = {}
 	
-	for _, CategoryGroup in CategoryGroups do
-		if not FFlagExpChatPresetTrayDismissAnalyticsModule or ViewedGroupIds[CategoryGroup.categoryGroupId] then
-			for _, Category in CategoryGroup.categories do
-				local Name = Category.name or Category.categoryId
-				
-				for i, Value in if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then Category.contents else Category.messages do
+	for _, categoryGroup in CategoryGroups do
+		if not FFlagExpChatPresetTrayDismissAnalyticsModule or ViewedGroupIds[categoryGroup.categoryGroupId] then
+			for _, category in categoryGroup.categories do
+				local Name = category.name or category.categoryId
+				local Contents = if EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint then category.contents else category.messages
+				for i, content in Contents do
 					if FFlagExpChatPresetTrayDismissAnalyticsModule then
-						local IsEmoji: boolean = EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint and Value.kind == "Emoji"
-						local EmojiUnicodeToIdModuleResult = if IsEmoji then EmojiUnicodeToIdModule(Value.unicode) else Value.presetId
+						local IsEmoji: boolean = EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint and content.kind == "Emoji"
+						local EmojiUnicodeToIdModuleResult = if IsEmoji then EmojiUnicodeToIdModule(content.unicode) else content.presetId
 						table.insert(List, {
 							category = Name,
-							tab = CategoryGroup.name or CategoryGroup.categoryGroupId,
+							tab = categoryGroup.name or categoryGroup.categoryGroupId,
 							preset_id = EmojiUnicodeToIdModuleResult,
 							index = i - 1,
 							click = math.min(PresetClickCounts[EmojiUnicodeToIdModuleResult] or 0, 1)
 						})
-					elseif EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint and Value.kind == "Emoji" then
+					elseif EngineFeaturePresetChatUseExpressionTrayOptionsEndpoint and content.kind == "Emoji" then
 						table.insert(List, {
 							category = Name,
-							emote_id = Value.emoteId,
+							emote_id = content.emoteId,
 							index = i - 1,
-							click = PresetClickCounts[Value.emoteId] or 0
+							click = PresetClickCounts[content.emoteId] or 0
 						})
 					else
 						table.insert(List, {
 							category = Name,
-							preset_id = Value.presetId,
+							preset_id = content.presetId,
 							index = i - 1,
-							click = PresetClickCounts[Value.presetId] or 0
+							click = PresetClickCounts[content.presetId] or 0
 						})
 					end
 				end
@@ -72,6 +69,8 @@ return function(p1, IsTrayOpen)
 			event_type = ConstantsModule.Analytics.EventTypes.Show,
 			component = ConstantsModule.Analytics.Components.PresetTray
 		}, ExpChatSharedModule.Analytics.DefaultStandardizedFields)
+		
+		return
 	else
 		ExpChatSharedModule.Analytics:TelemetryLogEvent(ExpChatSharedModule.Analytics.ExpChatPresetActionConfig, {
 			event_type = ConstantsModule.Analytics.EventTypes.Dismiss,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.0ms ]]
-
-local UserProfiles = script:FindFirstAncestor("UserProfiles")
+﻿local UserProfiles = script:FindFirstAncestor("UserProfiles")
 local Parent = UserProfiles.Parent
 local LumberyakModule = require(Parent.Lumberyak)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -35,7 +32,7 @@ local Computed = CreateComputedFunction(function(_)
 		path = "user-profile-api/v1/user/profiles/get-profiles",
 		base = UrlBase.APIS
 	})()
-	local Data = {
+	local config = {
 		USERNAME = "names.username",
 		DISPLAY_NAME = "names.displayName",
 		COMBINED_NAME = "names.combinedName",
@@ -48,11 +45,11 @@ local Computed = CreateComputedFunction(function(_)
 		HAS_ROBLOX_SUBSCRIPTION = if FFlagEnableBlackbirdCheck then "hasRobloxSubscription" else nil
 	}
 	local CreateResults = {}
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	local Flag = false
 	
-	local function getOrCreateByUserId(Key)
+	local function _(Key)
 		-- upvalues: CreateResults (copy), UserProfileStore (copy), UserProfileModelModule (upval)
 		local CreateResult = CreateResults[Key]
 		
@@ -69,38 +66,39 @@ local Computed = CreateComputedFunction(function(_)
 		end
 	end
 	
-	local Tbl = { Data.PLATFORM_NAME, Data.PLATFORM_PROFILE_ID }
+	local Tbl = { config.PLATFORM_NAME, config.PLATFORM_PROFILE_ID }
 	local Copy = table.clone(Tbl)
 	table.sort(Copy)
 	local Joined = table.concat(Copy, ",")
 	
 	local function performBatchFetch(p1, Text: string, List, p2)
-		-- upvalues: UserProfileStore (copy), T (copy), FIntUserProfileStoreBatchSize (upval), FFlagUserProfilePlatformProfile (upval), PlatformProfileRequestModule (upval), HttpService (copy), Url (copy), UserProfileStoreHttpTimeout (copy), CreateResults (copy), UserProfileModelModule (upval), FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), Joined (copy), performBatchFetch (copy)
+		-- upvalues: UserProfileStore (copy), t (copy), FIntUserProfileStoreBatchSize (upval), FFlagUserProfilePlatformProfile (upval), PlatformProfileRequestModule (upval), HttpService (copy), Url (copy), UserProfileStoreHttpTimeout (copy), CreateResults (copy), UserProfileModelModule (upval), FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), Joined (copy), performBatchFetch (copy)
 		if #p1 == 0 then
 			UserProfileStore:trace("No more ids to fetch. Setting result.")
 			
-			for _, Value in ipairs(List) do
+			for _, value in ipairs(List) do
 				local Data = {}
-				local Entry = T[Text]
+				local Entry = t[Text]
 				
-				for _, UserId in Value.userIds do
-					local Entry1 = Entry[UserId]
+				for _, userId in value.userIds do
+					local Entry1 = Entry[userId]
 					
 					if Entry1 then
-						UserProfileStore:trace("Found cached profile: {}", UserId)
+						UserProfileStore:trace("Found cached profile: {}", userId)
 						table.insert(Data, Entry1)
 					else
-						UserProfileStore:debug("Expected cached profile: {}", UserId)
+						UserProfileStore:debug("Expected cached profile: {}", userId)
 					end
 				end
-				local Data1 = { status = if p2 then "success" else "failed", data = Data }
-				Value.setResult(Data1)
-				local CallbackFunction: (any) -> () = Value.callback
+				local config = { status = if p2 then "success" else "failed", data = Data }
+				value.setResult(config)
+				local CallbackFunction: (any) -> () = value.callback
 				
 				if CallbackFunction ~= nil then
-					CallbackFunction(Data1)
+					CallbackFunction(config)
 				end
 			end
+			return
 		else
 			local UserIds = {}
 			local List1 = {}
@@ -111,8 +109,8 @@ local Computed = CreateComputedFunction(function(_)
 				for i = 1, FIntUserProfileStoreBatchSize do
 					table.insert(UserIds, p1[i])
 				end
-				for i = FIntUserProfileStoreBatchSize + 1, #p1 do
-					table.insert(List1, p1[i])
+				for i1 = FIntUserProfileStoreBatchSize + 1, #p1 do
+					table.insert(List1, p1[i1])
 				end
 			else
 				UserIds = p1
@@ -137,7 +135,7 @@ local Computed = CreateComputedFunction(function(_)
 				},
 				RequestType = Enum.HttpRequestType.Default
 			}):Start(function(Enabled, p3)
-				-- upvalues: HttpService (upval), UserProfileStore (upval), Json (copy), FFlagUserProfilePlatformProfile (upval), PlatformProfileRequestModule (upval), Parts (copy), T (upval), Text (copy), CreateResults (upval), UserProfileModelModule (upval), FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), Joined (upval), UserIds (ref), performBatchFetch (upval), List1 (copy), List (copy), p2 (copy)
+				-- upvalues: HttpService (upval), UserProfileStore (upval), Json (copy), FFlagUserProfilePlatformProfile (upval), PlatformProfileRequestModule (upval), Parts (copy), t (upval), Text (copy), CreateResults (upval), UserProfileModelModule (upval), FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), Joined (upval), UserIds (ref), performBatchFetch (upval), List1 (copy), List (copy), p2 (copy)
 				if Enabled == true then
 					local Body = p3.Body
 					
@@ -155,10 +153,10 @@ local Computed = CreateComputedFunction(function(_)
 								if FFlagUserProfilePlatformProfile then
 									ProfileDetails = PlatformProfileRequestModule.normalizeProfiles(ProfileDetails, Parts)
 								end
-								local Entry = T[Text]
+								local Entry = t[Text]
 								
-								for _, ProfileDetail in ipairs(ProfileDetails) do
-									local Text1 = tostring(ProfileDetail.userId)
+								for _, profileDetail in ipairs(ProfileDetails) do
+									local Text1 = tostring(profileDetail.userId)
 									local CreateResult = CreateResults[Text1]
 									
 									if CreateResult == nil then
@@ -168,26 +166,26 @@ local Computed = CreateComputedFunction(function(_)
 									else
 										UserProfileStore:trace("Found profile: {}", Text1)
 									end
-									if ProfileDetail then
+									if profileDetail then
 										UserProfileStore:trace("Updating profile: {}", Text1)
-										UserProfileModelModule.update(CreateResult, ProfileDetail)
+										UserProfileModelModule.update(CreateResult, profileDetail)
 									end
 									Entry[Text1] = CreateResult
 								end
 								if FFlagUserProfileStoreSplitPlatformFieldsModule1 and Text == Joined then
-									for _, UserId in UserIds do
-										if Entry[UserId] == nil then
-											local CreateResult = CreateResults[UserId]
+									for _, userId in UserIds do
+										if Entry[userId] == nil then
+											local CreateResult = CreateResults[userId]
 											
 											if CreateResult == nil then
-												UserProfileStore:trace("Creating profile: {}", UserId)
-												CreateResult = UserProfileModelModule.create(UserId)
-												CreateResults[UserId] = CreateResult
+												UserProfileStore:trace("Creating profile: {}", userId)
+												CreateResult = UserProfileModelModule.create(userId)
+												CreateResults[userId] = CreateResult
 											else
-												UserProfileStore:trace("Found profile: {}", UserId)
+												UserProfileStore:trace("Found profile: {}", userId)
 											end
-											UserProfileModelModule.update(CreateResult, PlatformProfileRequestModule.normalizeProfiles({ { userId = UserId } }, Parts)[1])
-											Entry[UserId] = CreateResult
+											UserProfileModelModule.update(CreateResult, PlatformProfileRequestModule.normalizeProfiles({ { userId = userId } }, Parts)[1])
+											Entry[userId] = CreateResult
 										end
 									end
 								end
@@ -203,44 +201,44 @@ local Computed = CreateComputedFunction(function(_)
 	end
 	
 	local function processQueuedRequests()
-		-- upvalues: T1 (ref), UserProfileStore (copy), T (copy), performBatchFetch (copy)
-		for i, Value in pairs(T1) do
-			UserProfileStore:trace("Processing requests ({}) for fields: {}", #Value, i)
-			local T2 = {}
+		-- upvalues: t1 (ref), UserProfileStore (copy), t (copy), performBatchFetch (copy)
+		for i, value in pairs(t1) do
+			UserProfileStore:trace("Processing requests ({}) for fields: {}", #value, i)
+			local t2 = {}
 			local List = {}
-			local Entry = T[i]
+			local Entry = t[i]
 			
-			for _, Value1 in ipairs(Value) do
-				for _, UserId in ipairs(Value1.userIds) do
-					if T2[UserId] == nil then
-						T2[UserId] = UserId
+			for _, value1 in ipairs(value) do
+				for _, userId in ipairs(value1.userIds) do
+					if t2[userId] == nil then
+						t2[userId] = userId
 						
-						if Entry[UserId] == nil then
-							table.insert(List, UserId)
+						if Entry[userId] == nil then
+							table.insert(List, userId)
 						end
 					end
 				end
 			end
-			performBatchFetch(List, i, table.clone(Value), true)
+			performBatchFetch(List, i, table.clone(value), true)
 		end
-		T1 = {}
+		t1 = {}
 	end
 	
 	local function fetchByUserIds(UserIds, List, Callback: (any) -> ())
-		-- upvalues: T (copy), CreateResults (copy), UserProfileStore (copy), UserProfileModelModule (upval), CreateSignalFunction (upval), T1 (ref), Flag (ref), FFlagEnableBlackbirdCheck (upval), processQueuedRequests (copy), UserProfileStoreQueueProcessDelay (upval)
+		-- upvalues: t (copy), CreateResults (copy), UserProfileStore (copy), UserProfileModelModule (upval), CreateSignalFunction (upval), t1 (ref), Flag (ref), FFlagEnableBlackbirdCheck (upval), processQueuedRequests (copy), UserProfileStoreQueueProcessDelay (upval)
 		table.sort(List)
 		local Joined = table.concat(List, ",")
-		local Entry = T[Joined]
+		local Entry = t[Joined]
 		
 		if Entry == nil then
 			Entry = {}
-			T[Joined] = Entry
+			t[Joined] = Entry
 		end
 		local Data = {}
 		local Enabled = false
 		
-		for _, UserId in UserIds do
-			local Entry1 = Entry[UserId]
+		for _, userId in UserIds do
+			local Entry1 = Entry[userId]
 			
 			if Entry1 == nil and Enabled == false then
 				Enabled = true
@@ -248,35 +246,35 @@ local Computed = CreateComputedFunction(function(_)
 			local CreateResult = Entry1
 			
 			if not CreateResult then
-				CreateResult = CreateResults[UserId]
+				CreateResult = CreateResults[userId]
 				
 				if CreateResult == nil then
-					UserProfileStore:trace("Creating profile: {}", UserId)
-					CreateResult = UserProfileModelModule.create(UserId)
-					CreateResults[UserId] = CreateResult
+					UserProfileStore:trace("Creating profile: {}", userId)
+					CreateResult = UserProfileModelModule.create(userId)
+					CreateResults[userId] = CreateResult
 				else
-					UserProfileStore:trace("Found profile: {}", UserId)
+					UserProfileStore:trace("Found profile: {}", userId)
 				end
 			end
 			table.insert(Data, CreateResult)
 		end
 		if Enabled == false then
 			UserProfileStore:trace("All requested profiles are cached. Calling back early")
-			local Data1 = { status = "success", data = Data }
-			local Signal = CreateSignalFunction(Data1)
+			local config = { status = "success", data = Data }
+			local Signal = CreateSignalFunction(config)
 			
 			if Callback ~= nil then
-				Callback(Data1)
+				Callback(config)
 			end
 			return Signal
 		else
-			local Data2 = { status = "fetching", data = Data }
-			local Signal1, Signal2 = CreateSignalFunction(Data2)
-			local Entry2 = T1[Joined]
+			local config1 = { status = "fetching", data = Data }
+			local Signal1, Signal2 = CreateSignalFunction(config1)
+			local Entry2 = t1[Joined]
 			
 			if Entry2 == nil then
 				Entry2 = {}
-				T1[Joined] = Entry2
+				t1[Joined] = Entry2
 			end
 			table.insert(Entry2, {
 				userIds = UserIds,
@@ -303,38 +301,38 @@ local Computed = CreateComputedFunction(function(_)
 				end
 			end
 			if Callback ~= nil then
-				Callback(Data2)
+				Callback(config1)
 			end
 			return Signal1
 		end
 	end
 	
 	local function getNameFields(p3)
-		-- upvalues: Data (copy), FFlagUserProfilePlatformProfile (upval), FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), FFlagEnableVerifiedBadgeStore (upval), FFlagEnableBlackbirdCheck (upval)
+		-- upvalues: config (copy), FFlagUserProfilePlatformProfile (upval), FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), FFlagEnableVerifiedBadgeStore (upval), FFlagEnableBlackbirdCheck (upval)
 		local List = {
-			Data.COMBINED_NAME, Data.DISPLAY_NAME, Data.USERNAME,
-			Data.IN_EXPERIENCE_COMBINED_NAME, Data.CONTACT_NAME, Data.ALIAS
+			config.COMBINED_NAME, config.DISPLAY_NAME, config.USERNAME,
+			config.IN_EXPERIENCE_COMBINED_NAME, config.CONTACT_NAME, config.ALIAS
 		}
 		
 		if not FFlagUserProfilePlatformProfile or p3 and not FFlagUserProfileStoreSplitPlatformFieldsModule1 then
-			table.insert(List, Data.PLATFORM_NAME)
-			table.insert(List, Data.PLATFORM_PROFILE_ID)
+			table.insert(List, config.PLATFORM_NAME)
+			table.insert(List, config.PLATFORM_PROFILE_ID)
 		end
 		if FFlagEnableVerifiedBadgeStore then
-			table.insert(List, Data.IS_VERIFIED)
+			table.insert(List, config.IS_VERIFIED)
 		end
 		if FFlagEnableBlackbirdCheck then
-			table.insert(List, Data.HAS_ROBLOX_SUBSCRIPTION)
+			table.insert(List, config.HAS_ROBLOX_SUBSCRIPTION)
 		end
 		return List
 	end
 	
-	local function getPlatformFields()
+	local _ = function()
 		-- upvalues: Tbl (copy)
 		return table.clone(Tbl)
 	end
 	
-	local function combineFetchResults(p3, p4)
+	local _ = function(p3, p4)
 		return {
 			status = if p3.status == "fetching" or p4.status == "fetching" then "fetching" elseif p3.status == "failed" or p4.status == "failed" then "failed" else "success",
 			data = p3.data
@@ -347,19 +345,19 @@ local Computed = CreateComputedFunction(function(_)
 		local v2 = nil
 		local Status = nil
 		
-		local function report()
+		local function _()
 			-- upvalues: Callback (copy), v1 (ref), v2 (ref), Status (ref)
 			if Callback == nil or v1 == nil or v2 == nil then return end
 			local v3 = v1
 			local v4 = v2
-			local Data = {
+			local config = {
 				status = if v3.status == "fetching" or v4.status == "fetching" then "fetching" elseif v3.status == "failed" or v4.status == "failed" then "failed" else "success",
 				data = v3.data
 			}
 			
-			if Data.status ~= Status then
-				Status = Data.status
-				Callback(Data)
+			if config.status ~= Status then
+				Status = config.status
+				Callback(config)
 			end
 		end
 		
@@ -371,14 +369,14 @@ local Computed = CreateComputedFunction(function(_)
 				if v2 == nil then return end
 				local v3 = v1
 				local v4 = v2
-				local Data = {
+				local config = {
 					status = if v3.status == "fetching" or v4.status == "fetching" then "fetching" elseif v3.status == "failed" or v4.status == "failed" then "failed" else "success",
 					data = v3.data
 				}
 				
-				if Data.status ~= Status then
-					Status = Data.status
-					Callback(Data)
+				if config.status ~= Status then
+					Status = config.status
+					Callback(config)
 				end
 			end
 		end)
@@ -390,14 +388,14 @@ local Computed = CreateComputedFunction(function(_)
 				if v2 == nil then return end
 				local v3 = v1
 				local v4 = v2
-				local Data = {
+				local config = {
 					status = if v3.status == "fetching" or v4.status == "fetching" then "fetching" elseif v3.status == "failed" or v4.status == "failed" then "failed" else "success",
 					data = v3.data
 				}
 				
-				if Data.status ~= Status then
-					Status = Data.status
-					Callback(Data)
+				if config.status ~= Status then
+					Status = config.status
+					Callback(config)
 				end
 			end
 		end)
@@ -415,30 +413,26 @@ local Computed = CreateComputedFunction(function(_)
 	end
 	
 	local function invalidateCachedProfiles(List, List1)
-		-- upvalues: T (copy)
+		-- upvalues: t (copy)
 		table.sort(List)
-		local Entry = T[table.concat(List, ",")]
+		local Entry = t[table.concat(List, ",")]
 		
 		if Entry == nil then return end
 		if List1 == nil then return end
-		for _, Value in List1 do
-			Entry[Value] = nil
+		for _, value in List1 do
+			Entry[value] = nil
 		end
 	end
 	
 	return {
 		fetchNamesByUserIds = function(UserIds, Callback, p3)
 			-- upvalues: FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), fetchNamesAndPlatformFieldsByUserIds (copy), fetchByUserIds (copy), getNameFields (copy)
-			if FFlagUserProfileStoreSplitPlatformFieldsModule1 and p3 then
-				return fetchNamesAndPlatformFieldsByUserIds(UserIds, Callback)
-			else
-				return (fetchByUserIds(UserIds, getNameFields(p3), Callback))
-			end
+			return if FFlagUserProfileStoreSplitPlatformFieldsModule1 and p3 then fetchNamesAndPlatformFieldsByUserIds(UserIds, Callback) else fetchByUserIds(UserIds, getNameFields(p3), Callback)
 		end,
 		updateFromHydration = function(List)
 			-- upvalues: CreateResults (copy), UserProfileStore (copy), UserProfileModelModule (upval)
-			for i, Value in List do
-				local Text = if Value.userId == nil then i else tostring(Value.userId)
+			for i, value in List do
+				local Text = if value.userId == nil then i else tostring(value.userId)
 				local CreateResult = CreateResults[Text]
 				
 				if CreateResult == nil then
@@ -450,10 +444,10 @@ local Computed = CreateComputedFunction(function(_)
 				end
 				UserProfileModelModule.update(CreateResult, {
 					names = {
-						username = Value.username,
-						displayName = Value.displayName
+						username = value.username,
+						displayName = value.displayName
 					},
-					isVerified = Value.isVerified
+					isVerified = value.isVerified
 				})
 			end
 		end,
@@ -462,7 +456,7 @@ local Computed = CreateComputedFunction(function(_)
 			return CreateResults[p3]
 		end,
 		invalidateCachedNamesForUserIds = function(p3)
-			-- upvalues: FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), invalidateCachedProfiles (copy), getNameFields (copy), Tbl (copy), FFlagUserProfilePlatformProfile (upval), Data (copy)
+			-- upvalues: FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), invalidateCachedProfiles (copy), getNameFields (copy), Tbl (copy), FFlagUserProfilePlatformProfile (upval), config (copy)
 			if FFlagUserProfileStoreSplitPlatformFieldsModule1 then
 				invalidateCachedProfiles(getNameFields(false), p3)
 				invalidateCachedProfiles(table.clone(Tbl), p3)
@@ -472,11 +466,13 @@ local Computed = CreateComputedFunction(function(_)
 			if FFlagUserProfilePlatformProfile then
 				invalidateCachedProfiles(getNameFields(false), p3)
 				invalidateCachedProfiles(getNameFields(true), p3)
+				
+				return
 			else
 				invalidateCachedProfiles({
-					Data.COMBINED_NAME, Data.DISPLAY_NAME, Data.USERNAME,
-					Data.IN_EXPERIENCE_COMBINED_NAME, Data.CONTACT_NAME, Data.ALIAS,
-					Data.PLATFORM_NAME, Data.PLATFORM_PROFILE_ID
+					config.COMBINED_NAME, config.DISPLAY_NAME, config.USERNAME,
+					config.IN_EXPERIENCE_COMBINED_NAME, config.CONTACT_NAME, config.ALIAS,
+					config.PLATFORM_NAME, config.PLATFORM_PROFILE_ID
 				}, p3)
 			end
 		end

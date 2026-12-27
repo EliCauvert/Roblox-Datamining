@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local CloseCentralOverlayFunction = require(Parent.CentralOverlay).Thunks.CloseCentralOverlay
 local ResponsiveModule = require(Parent.Responsive)
 local GetInputModeStoreFunction = ResponsiveModule.GetInputModeStore
@@ -18,6 +15,8 @@ return function(p1, _, p2)
 	
 	if GetInputModeStoreFunction(false).getLastInputType(false) == ResponsiveModule.Input.Touch and IsPortraitOrientation then
 		DispatchFunction(OpenInfoPeekViewFunction(TooltipTitle, TooltipInfoText))
+		
+		return
 	else
 		DispatchFunction(OpenCloseOnlyInteractiveAlertFunction(TooltipTitle, TooltipInfoText, function()
 			-- upvalues: DispatchFunction (copy), CloseCentralOverlayFunction (upval)

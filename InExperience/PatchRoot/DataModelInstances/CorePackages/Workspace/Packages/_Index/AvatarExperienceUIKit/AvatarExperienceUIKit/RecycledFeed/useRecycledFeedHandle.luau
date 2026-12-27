@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local TweenService = game:GetService("TweenService")
+﻿local TweenService = game:GetService("TweenService")
 local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.ViewRecycler)
 local _ = require(script.Parent.RecycledFeedTypes)
 local GetUserSettingsModule = require(script.Parent.Parent.Utils.getUserSettings)
 local FFlagViewRecyclerReact084Module = require(script.Parent.FFlagViewRecyclerReact084)
-local Config = { animated = true, frequency = 5, jumpDistance = 2 }
+local config = { animated = true, frequency = 5, jumpDistance = 2 }
 local _TweenInfo = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
 return function(p1, p2, Callback)
-	-- upvalues: ReactModule (copy), GetUserSettingsModule (copy), FFlagViewRecyclerReact084Module (copy), Config (copy), TweenService (copy), _TweenInfo (copy)
+	-- upvalues: ReactModule (copy), GetUserSettingsModule (copy), FFlagViewRecyclerReact084Module (copy), config (copy), TweenService (copy), _TweenInfo (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(Callback)
 	UseRefResult1.current = Callback
@@ -89,7 +86,7 @@ return function(p1, p2, Callback)
 		end
 	end, { UseResult, UseResult1 })
 	local UseResult3 = ReactModule.useCallback(function(p3: number, p4)
-		-- upvalues: UseResult (copy), p1 (copy), UseRefResult (copy), GetUserSettingsModule (upval), FFlagViewRecyclerReact084Module (upval), Config (upval), TweenService (upval), _TweenInfo (upval), UseRefResult3 (copy)
+		-- upvalues: UseResult (copy), p1 (copy), UseRefResult (copy), GetUserSettingsModule (upval), FFlagViewRecyclerReact084Module (upval), config (upval), TweenService (upval), _TweenInfo (upval), UseRefResult3 (copy)
 		UseResult()
 		local Current = p1.current
 		local Current1 = UseRefResult.current
@@ -122,12 +119,18 @@ return function(p1, p2, Callback)
 				return
 			end
 			if p3 <= 0 then
-				Current.scrollToStart(Config)
+				Current.scrollToStart(config)
+				
+				return
 			else
-				Current.scrollToOffset(p3, Config)
+				Current.scrollToOffset(p3, config)
+				
+				return
 			end
 		elseif p3 <= 0 then
 			Current.scrollToStart()
+			
+			return
 		else
 			Current.scrollToOffset(p3)
 		end

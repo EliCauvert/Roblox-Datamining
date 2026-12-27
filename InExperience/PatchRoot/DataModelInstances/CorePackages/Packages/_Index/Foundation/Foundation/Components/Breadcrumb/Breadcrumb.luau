@@ -1,13 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
-local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
-local Icon = BuilderIconsModule.Icon
+local Icon = require(Parent.BuilderIcons).Icon
 local ButtonVariantModule = require(Foundation.Enums.ButtonVariant)
-local InputSizeModule = require(Foundation.Enums.InputSize)
 local LinkVariantModule = require(Foundation.Enums.LinkVariant)
 local IconModule = require(Foundation.Components.Icon)
 local IconButtonModule = require(Foundation.Components.IconButton)
@@ -21,9 +16,9 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local BreadcrumbAccessoryModule = require(script.Parent.BreadcrumbAccessory)
 local UseBreadcrumbVariantsModule = require(script.Parent.useBreadcrumbVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
-local Data = {
+local config = {
 	testId = "--foundation-breadcrumb",
-	size = InputSizeModule.Medium
+	size = require(Foundation.Enums.InputSize).Medium
 }
 
 local function BreadcrumbItem(Frame)
@@ -31,20 +26,6 @@ local function BreadcrumbItem(Frame)
 	local Item = Frame.item
 	local VariantProps = Frame.variantProps
 	local TestId = Frame.testId
-	local Element = if Frame.isCurrent or Item.onActivated == nil then ReactModule.createElement(TextModule, {
-		LayoutOrder = 1,
-		Text = Item.text,
-		tag = if Frame.isCurrent then VariantProps.current.tag else VariantProps.label.tag,
-		testId = `{TestId}--text`
-	}) else ReactModule.createElement(LinkModule, {
-		hasUnderline = false,
-		LayoutOrder = 1,
-		text = Item.text,
-		onActivated = Item.onActivated,
-		variant = LinkVariantModule.Standard,
-		size = Frame.size,
-		testId = `{TestId}--link`
-	})
 	
 	return ReactModule.createElement(ViewModule, {
 		tag = VariantProps.item.tag,
@@ -60,7 +41,20 @@ local function BreadcrumbItem(Frame)
 			testId = `{TestId}--leading`
 		}),
 		ItemText = ReactModule.createElement(ViewModule, { LayoutOrder = 2, tag = VariantProps.itemText.tag }, {
-			Text = Element,
+			Text = if Frame.isCurrent or Item.onActivated == nil then ReactModule.createElement(TextModule, {
+				LayoutOrder = 1,
+				Text = Item.text,
+				tag = if Frame.isCurrent then VariantProps.current.tag else VariantProps.label.tag,
+				testId = `{TestId}--text`
+			}) else ReactModule.createElement(LinkModule, {
+				hasUnderline = false,
+				LayoutOrder = 1,
+				text = Item.text,
+				onActivated = Item.onActivated,
+				variant = LinkVariantModule.Standard,
+				size = Frame.size,
+				testId = `{TestId}--link`
+			}),
 			Chevron = if Frame.hasDropdown then ReactModule.createElement(IconModule, {
 				LayoutOrder = 2,
 				name = Icon.ChevronLargeDown,
@@ -73,8 +67,8 @@ local function BreadcrumbItem(Frame)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseBreadcrumbVariantsModule (copy), ReactModule (copy), IconButtonModule (copy), Icon (copy), ButtonVariantModule (copy), BreadcrumbItem (copy), ViewModule (copy), TextModule (copy), MenuModule (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseBreadcrumbVariantsModule (copy), ReactModule (copy), IconButtonModule (copy), Icon (copy), ButtonVariantModule (copy), BreadcrumbItem (copy), ViewModule (copy), TextModule (copy), MenuModule (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseBreadcrumbVariantsModuleResult = UseBreadcrumbVariantsModule(UseTokensModule(), WithDefaultsModuleResult.size)
 	local CountItems = #WithDefaultsModuleResult.items
 	local IsCountItemsAbove = CountItems > 4
@@ -119,8 +113,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end
 		local List = {}
 		
-		for Index, Item in WithDefaultsModuleResult.items do
-			table.insert(List, { item = Item, index = Index })
+		for Index, item in WithDefaultsModuleResult.items do
+			table.insert(List, { item = item, index = Index })
 		end
 		return List
 	end, {
@@ -150,8 +144,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	})
 	local Elements = {}
 	
-	for i, Value in UseMemoResult do
-		if Value.overflow then
+	for i, value in UseMemoResult do
+		if value.overflow then
 			Elements.Overflow = ReactModule.createElement(IconButtonModule, {
 				icon = Icon.ThreeDotsHorizontal,
 				onActivated = UseResult,
@@ -162,8 +156,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				testId = `{WithDefaultsModuleResult.testId}--overflow`
 			})
 		else
-			local Item = Value.item
-			local Index = Value.index
+			local Item = value.item
+			local Index = value.index
 			local IsIndexMatch = Index == CountItems
 			Elements[`Item{Index}`] = ReactModule.createElement(BreadcrumbItem, {
 				item = Item,
@@ -177,7 +171,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			})
 		end
 		if i ~= #UseMemoResult then
-			local Overflow = if Value.overflow then "overflow" else Value.index
+			local Overflow = if value.overflow then "overflow" else value.index
 			Elements[`Separator{Overflow}`] = ReactModule.createElement(ViewModule, {
 				tag = UseBreadcrumbVariantsModuleResult.separator.tag,
 				LayoutOrder = 2 * i,

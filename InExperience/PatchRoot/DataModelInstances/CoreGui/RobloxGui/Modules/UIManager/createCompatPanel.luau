@@ -1,24 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local CurvedSurfaceGuisEnabledEngineFeature = game:GetEngineFeature("CurvedSurfaceGuisEnabled")
+﻿local CurvedSurfaceGuisEnabledEngineFeature = game:GetEngineFeature("CurvedSurfaceGuisEnabled")
 local CoreGui = game:GetService("CoreGui")
 local ConstantsModule = require(script.Parent.Constants)
 local SpatialUIType = ConstantsModule.SpatialUIType
 local Object = require(game:GetService("CorePackages").Packages.LuauPolyfill).Object
 local VRService = game:GetService("VRService")
-local Data = {
+local config = {
 	spatialPanelProps = nil,
 	screenGuiProps = nil,
 	type = SpatialUIType.ScreenUI
 }
-local ScreenGuiInfo = {
+local config1 = {
 	Name = "ScreenGui",
 	ResetOnSpawn = false,
 	DisplayOrder = 0,
 	ZIndexBehavior = nil
 }
-local Data1 = {
+local config2 = {
 	name = "",
 	alwaysOnTop = true,
 	hidden = false,
@@ -45,18 +42,18 @@ local function createPanelPart(AssignResult)
 	return Part
 end
 
-local function createPanel(CompatPanelProps)
-	-- upvalues: Object (copy), Data (copy), SpatialUIType (copy), Data1 (copy), createPanelPart (copy), CoreGui (copy), CurvedSurfaceGuisEnabledEngineFeature (copy), ScreenGuiInfo (copy)
-	local AssignResult = Object.assign({}, Data, CompatPanelProps)
+local function createPanel(COMPATPANELPROPS)
+	-- upvalues: Object (copy), config (copy), SpatialUIType (copy), config2 (copy), createPanelPart (copy), CoreGui (copy), CurvedSurfaceGuisEnabledEngineFeature (copy), config1 (copy)
+	local AssignResult = Object.assign({}, config, COMPATPANELPROPS)
 	
 	if AssignResult.type == SpatialUIType.SpatialUIPartOnly then
 		return {
 			type = AssignResult.type,
-			panelObject = createPanelPart((Object.assign({}, Data1, AssignResult.spatialPanelProps)))
+			panelObject = createPanelPart((Object.assign({}, config2, AssignResult.spatialPanelProps)))
 		}
 	end
 	if AssignResult.type == SpatialUIType.SpatialUI then
-		local AssignResult1 = Object.assign({}, Data1, AssignResult.spatialPanelProps)
+		local AssignResult1 = Object.assign({}, config2, AssignResult.spatialPanelProps)
 		local PanelPart = createPanelPart(AssignResult1)
 		local SurfaceGui = Instance.new("SurfaceGui", CoreGui)
 		SurfaceGui.Name = AssignResult1.name .. "_SurfaceGui"
@@ -79,7 +76,7 @@ local function createPanel(CompatPanelProps)
 			
 			return nil
 		end
-		local AssignResult2 = Object.assign({}, ScreenGuiInfo, AssignResult.screenGuiProps)
+		local AssignResult2 = Object.assign({}, config1, AssignResult.screenGuiProps)
 		local ScreenGui = Instance.new("ScreenGui", CoreGui)
 		ScreenGui.Name = AssignResult2.Name
 		ScreenGui.ResetOnSpawn = AssignResult2.ResetOnSpawn

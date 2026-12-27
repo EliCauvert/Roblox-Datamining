@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local PlayerFeedback = script:FindFirstAncestor("PlayerFeedback")
+﻿local PlayerFeedback = script:FindFirstAncestor("PlayerFeedback")
 local Parent = PlayerFeedback.Parent
 local PromiseModule = require(Parent.Promise)
 local PerformFetch = require(Parent.Http).PerformFetch
@@ -12,19 +9,19 @@ local TModule = require(Parent.t)
 local FlaggedMutedErrorFunction = require(Parent.Loggers).flaggedMutedError
 local _ = require(PlayerFeedback.Types)
 
-local function fetchKeymapper(Text): string
+local function _(Text): string
 	return "luaapp.asset-review-api.channels" .. Text
 end
 
-local Map = {
+local config = {
 	[VoteStatus.VotedUp] = "Upvote",
 	[VoteStatus.VotedDown] = "Downvote"
 }
 
-local function findCategoryByType(List, Type)
-	for _, Value in ipairs(List) do
-		if Value.type == Type then
-			return Value
+local _ = function(List, Type)
+	for _, value in ipairs(List) do
+		if value.type == Type then
+			return value
 		end
 	end
 	return nil
@@ -57,11 +54,11 @@ local InterfaceResult = TModule.interface({
 
 return {
 	Get = function(p1, _, RootPlaceId, p2)
-		-- upvalues: PerformFetch (copy), GameGetPlayerFeedbackMetadataModule (copy), FeedbackChannelModule (copy), InterfaceResult (copy), FlaggedMutedErrorFunction (copy), PromiseModule (copy), Map (copy)
+		-- upvalues: PerformFetch (copy), GameGetPlayerFeedbackMetadataModule (copy), FeedbackChannelModule (copy), InterfaceResult (copy), FlaggedMutedErrorFunction (copy), PromiseModule (copy), config (copy)
 		return PerformFetch.Single("luaapp.asset-review-api.channels" .. RootPlaceId, function(_)
-			-- upvalues: GameGetPlayerFeedbackMetadataModule (upval), p1 (copy), FeedbackChannelModule (upval), RootPlaceId (copy), InterfaceResult (upval), FlaggedMutedErrorFunction (upval), PromiseModule (upval), Map (upval), p2 (copy)
+			-- upvalues: GameGetPlayerFeedbackMetadataModule (upval), p1 (copy), FeedbackChannelModule (upval), RootPlaceId (copy), InterfaceResult (upval), FlaggedMutedErrorFunction (upval), PromiseModule (upval), config (upval), p2 (copy)
 			return GameGetPlayerFeedbackMetadataModule(p1, FeedbackChannelModule.ExperienceDiscoveryPage, RootPlaceId):andThen(function(Result)
-				-- upvalues: InterfaceResult (upval), FlaggedMutedErrorFunction (upval), PromiseModule (upval), Map (upval), p2 (upval), RootPlaceId (upval)
+				-- upvalues: InterfaceResult (upval), FlaggedMutedErrorFunction (upval), PromiseModule (upval), config (upval), p2 (upval), RootPlaceId (upval)
 				local ResponseBody = Result and Result.responseBody
 				local InterfaceResultResult, InterfaceResultResult2 = InterfaceResult(ResponseBody)
 				
@@ -70,12 +67,12 @@ return {
 					
 					return PromiseModule.reject({ HttpError = Enum.HttpError.OK })
 				end
-				local Entry = Map[p2]
+				local Entry = config[p2]
 				local Category = nil
 				
-				for _, Category1 in ipairs(ResponseBody.categories) do
-					if Category1.type == Entry then
-						Category = Category1
+				for _, category in ipairs(ResponseBody.categories) do
+					if category.type == Entry then
+						Category = category
 						break
 					end
 				end

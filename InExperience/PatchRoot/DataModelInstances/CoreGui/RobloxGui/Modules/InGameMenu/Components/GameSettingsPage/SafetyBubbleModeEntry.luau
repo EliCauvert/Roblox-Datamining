@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GameSettings = UserSettings().GameSettings
 local LuauPolyfillModule = require(CorePackages.Packages.LuauPolyfill)
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
@@ -18,7 +15,7 @@ local WithLocalizationModule = require(Parent.Localization.withLocalization)
 local SendAnalyticsModule = require(Parent.Utility.SendAnalytics)
 local ConstantsModule = require(Parent.Resources.Constants)
 local v1 = require(Parent.Flags.FFlagFixSafetyBubbleWidth)()
-local Map = {
+local config = {
 	Title = "CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeTitle",
 	Description = "CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription",
 	["Enum.VRSafetyBubbleMode.NoOne"] = "CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeNoOne",
@@ -27,12 +24,12 @@ local Map = {
 }
 local EnumItems = Enum.VRSafetyBubbleMode:GetEnumItems()
 
-local function getSafetyBubbleModeIndex(p1)
+local function _(p1)
 	-- upvalues: LuauPolyfillModule (copy), EnumItems (copy)
 	return LuauPolyfillModule.Array.indexOf(EnumItems, p1)
 end
 
-local function setSafetyBubbleModeByIndex(p1) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: EnumItems (copy), GameSettings (copy), SendAnalyticsModule (copy), ConstantsModule (copy)
 	local EnumItem = EnumItems[p1]
 	GameSettings.VRSafetyBubbleMode = EnumItem
@@ -50,9 +47,9 @@ function SafetyBubbleModeEntry.init(p1)
 end
 
 function SafetyBubbleModeEntry.render(p1)
-	-- upvalues: WithLocalizationModule (copy), Map (copy), RoactModule (copy), ExternalEventConnectionModule (copy), VRSafetyBubbleModePropertyChangedSignal (copy), GameSettings (copy), LuauPolyfillModule (copy), EnumItems (copy), InputLabelModule (copy), ThemedTextLabelModule (copy), RadioButtonList (copy), SendAnalyticsModule (copy), ConstantsModule (copy), v1 (copy), setSafetyBubbleModeByIndex (copy)
-	return WithLocalizationModule(Map)(function(p2)
-		-- upvalues: RoactModule (upval), ExternalEventConnectionModule (upval), VRSafetyBubbleModePropertyChangedSignal (upval), p1 (copy), GameSettings (upval), LuauPolyfillModule (upval), EnumItems (upval), InputLabelModule (upval), Map (upval), ThemedTextLabelModule (upval), RadioButtonList (upval), SendAnalyticsModule (upval), ConstantsModule (upval), v1 (upval), setSafetyBubbleModeByIndex (upval)
+	-- upvalues: WithLocalizationModule (copy), config (copy), RoactModule (copy), ExternalEventConnectionModule (copy), VRSafetyBubbleModePropertyChangedSignal (copy), GameSettings (copy), LuauPolyfillModule (copy), EnumItems (copy), InputLabelModule (copy), ThemedTextLabelModule (copy), RadioButtonList (copy), SendAnalyticsModule (copy), ConstantsModule (copy), v1 (copy)
+	return WithLocalizationModule(config)(function(p2)
+		-- upvalues: RoactModule (upval), ExternalEventConnectionModule (upval), VRSafetyBubbleModePropertyChangedSignal (upval), p1 (copy), GameSettings (upval), LuauPolyfillModule (upval), EnumItems (upval), InputLabelModule (upval), config (upval), ThemedTextLabelModule (upval), RadioButtonList (upval), SendAnalyticsModule (upval), ConstantsModule (upval), v1 (upval)
 		return RoactModule.createFragment({
 			VRSafetyBubbleModeListener = RoactModule.createElement(ExternalEventConnectionModule, {
 				event = VRSafetyBubbleModePropertyChangedSignal,
@@ -84,7 +81,7 @@ function SafetyBubbleModeEntry.render(p1)
 				}),
 				InputLabel = RoactModule.createElement(InputLabelModule, {
 					LayoutOrder = 1,
-					localizationKey = Map.Title,
+					localizationKey = config.Title,
 					Size = UDim2.new(1, 0, 0, 0),
 					Position = UDim2.new(0, 0, 0, 0),
 					AnchorPoint = Vector2.new(0, 0)
@@ -107,8 +104,10 @@ function SafetyBubbleModeEntry.render(p1)
 						return { label = p2[tostring(p3)] }
 					end),
 					onActivated = function(p3)
-						-- upvalues: EnumItems (upval), GameSettings (upval), SendAnalyticsModule (upval), ConstantsModule (upval), setSafetyBubbleModeByIndex (upval)
-						setSafetyBubbleModeByIndex(p3)
+						-- upvalues: EnumItems (upval), GameSettings (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
+						local EnumItem = EnumItems[p3]
+						GameSettings.VRSafetyBubbleMode = EnumItem
+						SendAnalyticsModule(ConstantsModule.AnalyticsSettingsChangeName, ConstantsModule.AnalyticsSettingsSafetyBubbleModeChangeName, { mode = tostring(EnumItem) })
 					end,
 					currentValue = p1.state.selectedMode,
 					padding = UDim.new(0, 20),

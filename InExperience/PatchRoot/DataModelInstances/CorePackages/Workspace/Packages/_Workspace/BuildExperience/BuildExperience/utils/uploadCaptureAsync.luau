@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local PromiseModule = require(Parent.Promise)
 local Debug = require(Parent.DataHydration.CreatorAgentChat).debug
 local CaptureService = game:GetService("CaptureService")

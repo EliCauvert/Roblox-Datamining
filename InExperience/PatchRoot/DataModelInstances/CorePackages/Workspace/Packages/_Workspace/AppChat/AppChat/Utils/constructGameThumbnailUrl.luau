@@ -1,6 +1,3 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
-
-return function(p1, p2, p3): string
+﻿return function(p1, p2, p3): string
 	return `rbxthumb://type=GameThumbnail&id={p1}&w={p2}&h={p3}`
 end

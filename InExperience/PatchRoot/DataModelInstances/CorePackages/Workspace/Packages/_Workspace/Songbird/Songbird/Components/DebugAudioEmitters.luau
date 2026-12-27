@@ -1,48 +1,44 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Songbird = script:FindFirstAncestor("Songbird")
+﻿local Songbird = script:FindFirstAncestor("Songbird")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local ReactModule = require(Songbird.Parent.React)
 local GetFFlagDebugMusicSampleSoundsModule = require(Songbird.Flags.getFFlagDebugMusicSampleSounds)
-local UseEffectFunction = ReactModule.useEffect
-local List = {
+local UseEffectFunction = require(Songbird.Parent.React).useEffect
+local list = {
 	{
 		className = "Sound",
 		title = "Beach Morning LoFi",
 		assetId = "rbxassetid://83784623771159",
-		position = Vector3.new(50, 0, 0)
+		position = vector.create(50, 0, 0)
 	},
 	{
 		className = "AudioPlayer",
 		title = "Mirage Portal",
 		assetId = "rbxassetid://75793628822368",
-		position = Vector3.new(-50, 0, 0)
+		position = vector.create(-50, 0, 0)
 	},
 	{
 		className = "Sound",
 		title = "Altogether Elsewhere",
 		assetId = "rbxassetid://73856926671353",
-		position = Vector3.new(0, 0, 50)
+		position = vector.create(0, 0, 50)
 	},
 	{
 		className = "Sound",
 		title = "Shiawase",
 		assetId = "rbxassetid://5409360995",
-		position = Vector3.new(0, 0, -50)
+		position = vector.create(0, 0, -50)
 	},
 	{
 		className = "Sound",
 		title = "Life in an Elevator",
 		assetId = "rbxassetid://1841647093",
-		position = Vector3.new(100, 0, 0),
+		position = vector.create(100, 0, 0),
 		shouldSurfaceToUser = false
 	},
 	{
 		className = "Sound",
 		title = "Explosion",
 		assetId = "rbxassetid://157878578",
-		position = Vector3.new(0, 0, 100),
+		position = vector.create(0, 0, 100),
 		shouldSurfaceToUser = false
 	}
 }
@@ -80,7 +76,7 @@ local function spawnAudioEmitter(p1)
 end
 
 return function()
-	-- upvalues: GetFFlagDebugMusicSampleSoundsModule (copy), UseEffectFunction (copy), List (copy), spawnAudioEmitter (copy), ReplicatedStorage (copy)
+	-- upvalues: GetFFlagDebugMusicSampleSoundsModule (copy), UseEffectFunction (copy), list (copy), spawnAudioEmitter (copy), ReplicatedStorage (copy)
 	if GetFFlagDebugMusicSampleSoundsModule() then
 		UseEffectFunction(function()
 			local AudioListener = Instance.new("AudioListener")
@@ -93,21 +89,21 @@ return function()
 			AudioListener.Parent = workspace.CurrentCamera
 		end, {})
 		UseEffectFunction(function()
-			-- upvalues: List (upval), spawnAudioEmitter (upval), ReplicatedStorage (upval)
+			-- upvalues: list (upval), spawnAudioEmitter (upval), ReplicatedStorage (upval)
 			local Adornees = {}
 			
-			for _, Value in List do
-				local SpawnAudioEmitterResult = spawnAudioEmitter(Value)
+			for _, value in list do
+				local SpawnAudioEmitterResult = spawnAudioEmitter(value)
 				local Billboard = Instance.new("BillboardGui")
-				Billboard.ExtentsOffsetWorldSpace = Vector3.new(0, 10, 0)
+				Billboard.ExtentsOffsetWorldSpace = vector.create(0, 10, 0)
 				Billboard.Size = UDim2.fromScale(10, 2)
 				Billboard.Adornee = SpawnAudioEmitterResult
 				local Label = Instance.new("TextLabel")
-				Label.Text = Value.title
+				Label.Text = value.title
 				Label.Size = UDim2.fromScale(1, 1)
 				Label.Font = Enum.Font.BuilderSansBold
 				Label.TextScaled = true
-				Label.TextColor3 = if Value.shouldSurfaceToUser == false then Color3.fromHex("#c4474f") else Color3.fromHex("#fff")
+				Label.TextColor3 = if value.shouldSurfaceToUser == false then Color3.fromHex("#c4474f") else Color3.fromHex("#fff")
 				Label.BackgroundTransparency = 1
 				Label.Parent = Billboard
 				local Stroke = Instance.new("UIStroke")
@@ -128,8 +124,8 @@ return function()
 				-- upvalues: Sound (copy), Adornees (copy)
 				Sound:Destroy()
 				
-				for _, Adornee in Adornees do
-					Adornee:Destroy()
+				for _, adornee in Adornees do
+					adornee:Destroy()
 				end
 			end
 		end, {})

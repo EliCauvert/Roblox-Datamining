@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script:FindFirstAncestor("GameDetail").Parent
+﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -94,23 +91,6 @@ return ReactModule.memo(function(p1)
 	end, { UseDispatchResult, UseSignalStateResult })
 	local ShowBackButtonFromPropsOrNavigationParams = ExperienceDetailsPageUtilsModule.getFromPropsOrNavigationParams(PageProps, "showBackButton")
 	local UseSignalStateResult1 = if ShowBackButtonFromPropsOrNavigationParams == nil then UseSignalStateResult else ShowBackButtonFromPropsOrNavigationParams
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseSignalStateResult1 (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval), OnCloseFunction (copy)
-		if not UseSignalStateResult1 then
-			OnCloseFunction()
-			
-			return
-		end
-		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.back()
-		else
-			UseDispatchResult(NavigateBackFunction())
-		end
-	end, {
-		UseSignalStateResult1,
-		UseDispatchResult,
-		OnCloseFunction
-	})
 	
 	return ReactModule.createElement(View, {
 		tag = "row align-y-center size-full",
@@ -125,7 +105,25 @@ return ReactModule.memo(function(p1)
 			icon = if UseSignalStateResult1 then IconName.ChevronLargeLeft else IconName.X,
 			variant = ButtonVariant.Utility,
 			size = ButtonSize.Medium,
-			onActivated = UseResult
+			onActivated = ReactModule.useCallback(function()
+				-- upvalues: UseSignalStateResult1 (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval), OnCloseFunction (copy)
+				if not UseSignalStateResult1 then
+					OnCloseFunction()
+					
+					return
+				end
+				if FFlagSignalsNavP3Dispatch then
+					NavigationCommands.back()
+					
+					return
+				else
+					UseDispatchResult(NavigateBackFunction())
+				end
+			end, {
+				UseSignalStateResult1,
+				UseDispatchResult,
+				OnCloseFunction
+			})
 		})
 	})
 end)

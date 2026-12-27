@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local BaseMenuModule = require(Foundation.Components.BaseMenu)
 local PopoverModule = require(Foundation.Components.Popover)
@@ -9,20 +6,17 @@ local _ = require(Foundation.Components.Types)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local InputSizeModule = require(Foundation.Enums.InputSize)
-local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
-local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 local RadiusModule = require(Foundation.Enums.Radius)
-local Data = {
+local config = {
 	testId = "--foundation-menu",
-	size = InputSizeModule.Medium,
-	side = PopoverSideModule.Bottom,
-	align = PopoverAlignModule.Start
+	size = require(Foundation.Enums.InputSize).Medium,
+	side = require(Foundation.Enums.PopoverSide).Bottom,
+	align = require(Foundation.Enums.PopoverAlign).Start
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), PopoverModule (copy), WithCommonPropsModule (copy), RadiusModule (copy), BaseMenuModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), PopoverModule (copy), WithCommonPropsModule (copy), RadiusModule (copy), BaseMenuModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	
 	return ReactModule.createElement(PopoverModule.Root, {

@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Regex = require(AppChat.Parent.UrlMatching).Regex
 local FFlagAppChatResolveShareLinkV2Module = require(AppChat.Flags.FFlagAppChatResolveShareLinkV2)
 local FFlagAppChatPlusReferralAssetCardModule = require(AppChat.Flags.FFlagAppChatPlusReferralAssetCard)
 local FFlagAppChatEarlyTestingLinksModule = require(AppChat.Flags.FFlagAppChatEarlyTestingLinks)
 local FFlagAppChatGenericShareLinkCardModule = require(AppChat.Flags.FFlagAppChatGenericShareLinkCard)
-local List = { "ExperienceDetails" }
+local list = { "ExperienceDetails" }
 local AZAZ: string = if FFlagAppChatGenericShareLinkCardModule then "[a-zA-Z0-9-]+" else "[a-fA-F0-9-]+"
 
-local function isHexCode(Text: string): boolean
+local function _(Text: string): boolean
 	return string.match(Text, "^[a-fA-F0-9-]+$") ~= nil
 end
 
-local List1 = if FFlagAppChatResolveShareLinkV2Module then {
+local List = if FFlagAppChatResolveShareLinkV2Module then {
 	{ name = "code", pattern = AZAZ },
 	{
 		name = "type",
 		optional = true,
-		pattern = Regex.oneOf(List)
+		pattern = Regex.oneOf(list)
 	},
 	{
 		name = "v",
@@ -28,7 +25,7 @@ local List1 = if FFlagAppChatResolveShareLinkV2Module then {
 	}
 } else {
 	{ name = "code", pattern = "[a-fA-F0-9]+" },
-	{ name = "type", pattern = Regex.oneOf(List) }
+	{ name = "type", pattern = Regex.oneOf(list) }
 }
 
 return {
@@ -58,21 +55,37 @@ return {
 		end
 	},
 	["/share"] = {
-		queryParams = List1,
+		queryParams = List,
 		paramCallback = function(p1)
 			-- upvalues: FFlagAppChatResolveShareLinkV2Module (copy), FFlagAppChatGenericShareLinkCardModule (copy)
-			return if FFlagAppChatResolveShareLinkV2Module then if p1.v == "v2" then { shareLink = { version = 2, linkId = p1.code } } elseif p1.type then if FFlagAppChatGenericShareLinkCardModule and string.match(p1.code, "^[a-fA-F0-9-]+$") == nil then nil else {
-				shareLink = { version = 1, linkId = p1.code, linkType = p1.type }
-			} else nil else { shareLink = { linkId = p1.code, linkType = p1.type } }
+			if not FFlagAppChatResolveShareLinkV2Module then
+				return { shareLink = { linkId = p1.code, linkType = p1.type } }
+			elseif p1.v == "v2" then
+				return { shareLink = { version = 2, linkId = p1.code } }
+			elseif not p1.type then
+				return nil
+			elseif FFlagAppChatGenericShareLinkCardModule and string.match(p1.code, "^[a-fA-F0-9-]+$") == nil then
+				return nil
+			else
+				return {
+					shareLink = { version = 1, linkId = p1.code, linkType = p1.type }
+				}
+			end
 		end
 	},
 	["/plus-referral"] = if FFlagAppChatPlusReferralAssetCardModule then {
-		queryParams = List1,
+		queryParams = List,
 		paramCallback = function(p1)
 			-- upvalues: FFlagAppChatGenericShareLinkCardModule (copy)
-			return if p1.code and p1.code ~= "" then if FFlagAppChatGenericShareLinkCardModule and string.match(p1.code, "^[a-fA-F0-9-]+$") == nil then nil else {
-				shareLink = { linkType = "PlusReferral", version = 2, linkId = p1.code }
-			} else nil
+			if not p1.code or p1.code == "" then
+				return nil
+			elseif FFlagAppChatGenericShareLinkCardModule and string.match(p1.code, "^[a-fA-F0-9-]+$") == nil then
+				return nil
+			else
+				return {
+					shareLink = { linkType = "PlusReferral", version = 2, linkId = p1.code }
+				}
+			end
 		end
 	} else nil
 }

@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local StarterGui = game:GetService("StarterGui")
-local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local Signal = require(CorePackages.Workspace.Packages.AppCommonLib).Signal
 local _ = require(CorePackages.Workspace.Packages.Chrome)
-local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
+local FFlagEnableConsoleExpControls = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableConsoleExpControls
 local AvailabilitySignalState = { Unavailable = 0, Loading = 1, Available = 2, Pinned = 3 }
 local Module = {}
 Module.__index = Module
@@ -118,10 +114,10 @@ function Module1:clear()
 end
 
 function Module1:fireCount(Value)
-	local CountInfo = { type = "count", value = Value }
+	local config = { type = "count", value = Value }
 	
-	if self._value ~= CountInfo then
-		self._value = CountInfo
+	if self._value ~= config then
+		self._value = config
 		self._changeSignal:fire(self._value)
 	end
 end
@@ -242,6 +238,8 @@ function setCoreGuiAvailability(p1, CoreGuiType, Callback: (any) -> ())
 		end
 		if CoreGuiEnabled then
 			p1.availability:available()
+			
+			return
 		else
 			p1.availability:unavailable()
 		end

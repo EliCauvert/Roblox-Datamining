@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local PromiseModule = require(Parent.Promise)
 local ReactModule = require(Parent.React)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiVerticalFeed = require(Parent.SduiSharedContent).SduiVerticalFeed
 local OptionSelectorFeedContextModule = require(script.Parent.OptionSelectorFeedContext)
-local Config = { optionId = nil }
+local config = { optionId = nil }
 
 local function isVisible(Current): boolean
 	local Parent = Current
@@ -21,17 +18,17 @@ local function isVisible(Current): boolean
 end
 
 return ReactModule.memo(function(Tbl)
-	-- upvalues: ReactModule (copy), Config (copy), SduiCoreSystemModule (copy), PromiseModule (copy), isVisible (copy), OptionSelectorFeedContextModule (copy), SduiVerticalFeed (copy)
+	-- upvalues: ReactModule (copy), config (copy), SduiCoreSystemModule (copy), PromiseModule (copy), isVisible (copy), OptionSelectorFeedContextModule (copy), SduiVerticalFeed (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local ScrollingFrameRef = Tbl.scrollingFrameRef or UseRefResult
 	local UseRefResult1 = ReactModule.useRef(false)
 	local UseRefResult2 = ReactModule.useRef(0)
 	local UseRefResult3 = ReactModule.useRef(false)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
-	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(Config)
+	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(config)
 	local OptionId = UseStateResult1.optionId
 	local PendingFeedItems = Tbl.pendingFeedItems
-	local Enabled: boolean = PendingFeedItems ~= nil and #PendingFeedItems > 0
+	local v1: boolean = PendingFeedItems ~= nil and #PendingFeedItems > 0
 	local IsResetScrollOnSelection = Tbl.resetScrollOnSelection == true
 	local SduiContext = Tbl.sduiContext
 	ReactModule.useLayoutEffect(function()
@@ -44,7 +41,7 @@ return ReactModule.memo(function(Tbl)
 		end
 	end, {})
 	local UseResult = ReactModule.useCallback(function(p1, OptionId)
-		-- upvalues: UseRefResult1 (copy), SduiContext (copy), SduiCoreSystemModule (upval), PromiseModule (upval), UseRefResult2 (copy), Enabled (copy), UseStateResult2_1 (copy), UseRefResult3 (copy), IsResetScrollOnSelection (copy), UseStateResult2 (copy), Config (upval)
+		-- upvalues: UseRefResult1 (copy), SduiContext (copy), SduiCoreSystemModule (upval), PromiseModule (upval), UseRefResult2 (copy), v1 (copy), UseStateResult2_1 (copy), UseRefResult3 (copy), IsResetScrollOnSelection (copy), UseStateResult2 (copy), config (upval)
 		if UseRefResult1.current then
 			return nil
 		end
@@ -68,7 +65,7 @@ return ReactModule.memo(function(Tbl)
 		UseRefResult2.current += 1
 		local Current = UseRefResult2.current
 		
-		if Enabled and OptionId then
+		if v1 and OptionId then
 			UseStateResult2_1({ optionId = OptionId })
 		end
 		Result:andThen(function(Enabled)
@@ -78,16 +75,16 @@ return ReactModule.memo(function(Tbl)
 			end
 		end, function() end)
 		Result:finally(function()
-			-- upvalues: UseRefResult1 (upval), UseRefResult3 (upval), Enabled (upval), OptionId (copy), UseStateResult2_1 (upval), Config (upval)
+			-- upvalues: UseRefResult1 (upval), UseRefResult3 (upval), v1 (upval), OptionId (copy), UseStateResult2_1 (upval), config (upval)
 			UseRefResult1.current = false
 			
-			if UseRefResult3.current and Enabled and OptionId then
-				UseStateResult2_1(Config)
+			if UseRefResult3.current and v1 and OptionId then
+				UseStateResult2_1(config)
 			end
 		end)
 		
 		return Result
-	end, { IsResetScrollOnSelection, Enabled, SduiContext })
+	end, { IsResetScrollOnSelection, v1, SduiContext })
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: ScrollingFrameRef (copy), isVisible (upval)
 		local Current = ScrollingFrameRef.current
@@ -116,7 +113,7 @@ return ReactModule.memo(function(Tbl)
 	local Copy = table.clone(Tbl)
 	Copy.ownedScrollingFrameRef = UseRefResult
 	
-	if OptionId and Enabled then
+	if OptionId and v1 then
 		Copy.loadingFeedItems = PendingFeedItems
 		Copy.onScrollToEnd = nil
 		Copy.gapAfterFirstFeedItem = Tbl.pendingGapAfterFirstFeedItem

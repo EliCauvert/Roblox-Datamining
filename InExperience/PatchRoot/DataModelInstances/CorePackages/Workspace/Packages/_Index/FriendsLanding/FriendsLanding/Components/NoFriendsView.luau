@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local FFlagFontFaceSocialFriends = require(Parent.SharedFlags).FFlagFontFaceSocialFriends
 local DependenciesModule = require(FriendsLanding.dependencies)
@@ -27,7 +24,7 @@ local FoundationCloudAssetsModule = require(Parent.FoundationCloudAssets)
 local Assets = FoundationCloudAssetsModule.Assets
 local PreloadAssetFunction = FoundationCloudAssetsModule.preloadAsset
 local MigrateNoFriendsViewToFoundation = game:DefineFastFlag("MigrateNoFriendsViewToFoundation", false)
-local Data = {
+local config = {
 	layoutOrder = 0,
 	pageLoadingTimeReport = nil,
 	pageRenderReport = nil,
@@ -37,7 +34,7 @@ local Data = {
 	noFriendsTextLabelKey = TextKeysModule.NO_FRIENDS_TEXT
 }
 
-local function loadFoundationCloudAsset(p1)
+local function _(p1)
 	-- upvalues: PreloadAssetFunction (copy), Assets (copy)
 	PreloadAssetFunction(p1)
 	local Asset = Assets[p1]
@@ -46,8 +43,8 @@ local function loadFoundationCloudAsset(p1)
 end
 
 return function(p1)
-	-- upvalues: Dash (copy), Data (copy), MigrateNoFriendsViewToFoundation (copy), PreloadAssetFunction (copy), Assets (copy), React (copy), UseLocalizationFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), Image (copy), ImageSetLabel (copy), Images (copy), Colors (copy), StyledTextLabel (copy), FFlagFontFaceSocialFriends (copy), AppFonts (copy), NormalizeFontFaceFunction (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy)
-	local JoinResult = Dash.join(Data, p1 or {})
+	-- upvalues: Dash (copy), config (copy), MigrateNoFriendsViewToFoundation (copy), PreloadAssetFunction (copy), Assets (copy), React (copy), UseLocalizationFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), Image (copy), ImageSetLabel (copy), Images (copy), Colors (copy), StyledTextLabel (copy), FFlagFontFaceSocialFriends (copy), AppFonts (copy), NormalizeFontFaceFunction (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy)
+	local JoinResult = Dash.join(config, p1 or {})
 	local Collaborators = if MigrateNoFriendsViewToFoundation then "pictograms/collaborators" else nil
 	local AssetId = nil
 	local Size = nil

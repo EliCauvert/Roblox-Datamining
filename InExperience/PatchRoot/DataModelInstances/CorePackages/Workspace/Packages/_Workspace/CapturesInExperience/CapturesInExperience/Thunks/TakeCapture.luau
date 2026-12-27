@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local GuiService = game:GetService("GuiService")
 local HttpService = game:GetService("HttpService")
@@ -39,9 +36,7 @@ local DebugAPPEXP4747B = game:DefineFastFlag("DebugAPPEXP4747B", false)
 local function saveScreenshotCapture(Json)
 	-- upvalues: FFlagCapturesInExpAttachScene3DSnapshotModule (copy), CaptureServiceModule (copy), SaveSnapshotWithScreenshotModule (copy)
 	if FFlagCapturesInExpAttachScene3DSnapshotModule then
-		local SaveScreenshotCaptureWithIdResult = if Json == nil then CaptureServiceModule:SaveScreenshotCaptureWithId() else CaptureServiceModule:SaveScreenshotCaptureWithId(Json)
-		
-		return SaveSnapshotWithScreenshotModule.listen(SaveScreenshotCaptureWithIdResult)
+		return SaveSnapshotWithScreenshotModule.listen(if Json == nil then CaptureServiceModule:SaveScreenshotCaptureWithId() else CaptureServiceModule:SaveScreenshotCaptureWithId(Json))
 	end
 	if Json == nil then
 		CaptureServiceModule:SaveScreenshotCapture()
@@ -51,28 +46,28 @@ local function saveScreenshotCapture(Json)
 	return nil
 end
 
-local function hideGui(Custom) --[[ Line: 68 | Recovered 3 calls inlined by the compiler ]]
+local function _(GuiType)
 	-- upvalues: GuiService (copy)
-	if GuiService:GetGuiIsVisible(Custom) then
-		GuiService:ToggleGuiIsVisibleForCaptures(Custom)
+	if GuiService:GetGuiIsVisible(GuiType) then
+		GuiService:ToggleGuiIsVisibleForCaptures(GuiType)
 	end
 end
 
-local function showGui(CustomBillboards) --[[ Line: 74 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(GuiType)
 	-- upvalues: GuiService (copy)
-	if not GuiService:GetGuiIsVisible(CustomBillboards) then
-		GuiService:ToggleGuiIsVisibleForCaptures(CustomBillboards)
+	if not GuiService:GetGuiIsVisible(GuiType) then
+		GuiService:ToggleGuiIsVisibleForCaptures(GuiType)
 	end
 end
 
-local function hidePlayerGui()
+local _ = function()
 	-- upvalues: GuiService (copy)
 	if GuiService:GetGuiIsVisible(Enum.GuiType.Custom) then
 		GuiService:ToggleGuiIsVisibleForCaptures(Enum.GuiType.Custom)
 	end
 end
 
-local function showPlayerGui()
+local _ = function()
 	-- upvalues: GuiService (copy)
 	if not GuiService:GetGuiIsVisible(Enum.GuiType.Custom) then
 		GuiService:ToggleGuiIsVisibleForCaptures(Enum.GuiType.Custom)
@@ -80,9 +75,9 @@ local function showPlayerGui()
 end
 
 return function(p1)
-	-- upvalues: FFlagBuildExperienceInGameCaptureToChat (copy), PendingCaptureToastActionModule (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), CaptureGenerationsModule (copy), CanCreateMomentsModule (copy), CheckMomentsEligibilityModule (copy), UserInputService (copy), GetScreenshotHudModule (copy), DebugAPPEXP4747B (copy), GuiService (copy), RemoveCoreUIModule (copy), OverlayActivatedModule (copy), CaptureServiceModule (copy), GetAvatarAssetsModule (copy), GetUserMetadataModule (copy), FFlagCapturesInExpAttachScene3DSnapshotModule (copy), SaveSnapshotWithScreenshotModule (copy), saveScreenshotCapture (copy), HttpService (copy), OverlayFlashActivatedModule (copy), CaptureSnapshotTree (copy), OverlayFlashDeactivatedModule (copy), OverlayDeactivatedModule (copy), IXPServiceWrapper (copy), FStringSocialCaptureTakenIXPLayer (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), LogCaptureEndExposureWhenEligibleModule (copy), IsEligibleForMomentsModule (copy), ConstantsModule (copy), LogCaptureEndLayerExposureModule (copy), hideGui (copy), showGui (copy)
+	-- upvalues: FFlagBuildExperienceInGameCaptureToChat (copy), PendingCaptureToastActionModule (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), CaptureGenerationsModule (copy), CanCreateMomentsModule (copy), CheckMomentsEligibilityModule (copy), UserInputService (copy), GetScreenshotHudModule (copy), DebugAPPEXP4747B (copy), GuiService (copy), RemoveCoreUIModule (copy), OverlayActivatedModule (copy), CaptureServiceModule (copy), GetAvatarAssetsModule (copy), GetUserMetadataModule (copy), FFlagCapturesInExpAttachScene3DSnapshotModule (copy), SaveSnapshotWithScreenshotModule (copy), saveScreenshotCapture (copy), HttpService (copy), OverlayFlashActivatedModule (copy), CaptureSnapshotTree (copy), OverlayFlashDeactivatedModule (copy), OverlayDeactivatedModule (copy), IXPServiceWrapper (copy), FStringSocialCaptureTakenIXPLayer (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), LogCaptureEndExposureWhenEligibleModule (copy), IsEligibleForMomentsModule (copy), ConstantsModule (copy), LogCaptureEndLayerExposureModule (copy)
 	return function(p2)
-		-- upvalues: FFlagBuildExperienceInGameCaptureToChat (upval), PendingCaptureToastActionModule (upval), p1 (copy), ToastTriggeredModule (upval), CapturesToastTypeModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), CanCreateMomentsModule (upval), CheckMomentsEligibilityModule (upval), UserInputService (upval), GetScreenshotHudModule (upval), DebugAPPEXP4747B (upval), GuiService (upval), RemoveCoreUIModule (upval), OverlayActivatedModule (upval), CaptureServiceModule (upval), GetAvatarAssetsModule (upval), GetUserMetadataModule (upval), FFlagCapturesInExpAttachScene3DSnapshotModule (upval), SaveSnapshotWithScreenshotModule (upval), saveScreenshotCapture (upval), HttpService (upval), OverlayFlashActivatedModule (upval), CaptureSnapshotTree (upval), OverlayFlashDeactivatedModule (upval), OverlayDeactivatedModule (upval), IXPServiceWrapper (upval), FStringSocialCaptureTakenIXPLayer (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), ConstantsModule (upval), LogCaptureEndLayerExposureModule (upval), hideGui (upval), showGui (upval)
+		-- upvalues: FFlagBuildExperienceInGameCaptureToChat (upval), PendingCaptureToastActionModule (upval), p1 (copy), ToastTriggeredModule (upval), CapturesToastTypeModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), CanCreateMomentsModule (upval), CheckMomentsEligibilityModule (upval), UserInputService (upval), GetScreenshotHudModule (upval), DebugAPPEXP4747B (upval), GuiService (upval), RemoveCoreUIModule (upval), OverlayActivatedModule (upval), CaptureServiceModule (upval), GetAvatarAssetsModule (upval), GetUserMetadataModule (upval), FFlagCapturesInExpAttachScene3DSnapshotModule (upval), SaveSnapshotWithScreenshotModule (upval), saveScreenshotCapture (upval), HttpService (upval), OverlayFlashActivatedModule (upval), CaptureSnapshotTree (upval), OverlayFlashDeactivatedModule (upval), OverlayDeactivatedModule (upval), IXPServiceWrapper (upval), FStringSocialCaptureTakenIXPLayer (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), ConstantsModule (upval), LogCaptureEndLayerExposureModule (upval)
 		local Flag = false
 		local Flag1 = false
 		
@@ -104,7 +99,9 @@ return function(p1)
 		local ScreenshotHudModule = GetScreenshotHudModule()
 		
 		if not DebugAPPEXP4747B and (not ScreenshotHudModule or ScreenshotHudModule.HidePlayerGuiForCaptures) then
-			hideGui(Enum.GuiType.Custom)
+			if GuiService:GetGuiIsVisible(Enum.GuiType.Custom) then
+				GuiService:ToggleGuiIsVisibleForCaptures(Enum.GuiType.Custom)
+			end
 			Flag1 = true
 		end
 		local Callback: () -> () = nil
@@ -115,9 +112,15 @@ return function(p1)
 				Flag = true
 			end
 			local CustomBillboards = Enum.GuiType.CustomBillboards
-			hideGui(CustomBillboards)
+			
+			if GuiService:GetGuiIsVisible(CustomBillboards) then
+				GuiService:ToggleGuiIsVisibleForCaptures(CustomBillboards)
+			end
 			local PlayerNameplates = Enum.GuiType.PlayerNameplates
-			hideGui(PlayerNameplates)
+			
+			if GuiService:GetGuiIsVisible(PlayerNameplates) then
+				GuiService:ToggleGuiIsVisibleForCaptures(PlayerNameplates)
+			end
 		end
 		p2:dispatch(OverlayActivatedModule())
 		CaptureServiceModule:OnCaptureBegan()
@@ -166,14 +169,22 @@ return function(p1)
 			Callback()
 		end
 		local CustomBillboards = Enum.GuiType.CustomBillboards
-		showGui(CustomBillboards)
+		
+		if not GuiService:GetGuiIsVisible(CustomBillboards) then
+			GuiService:ToggleGuiIsVisibleForCaptures(CustomBillboards)
+		end
 		local PlayerNameplates = Enum.GuiType.PlayerNameplates
-		showGui(PlayerNameplates)
+		
+		if not GuiService:GetGuiIsVisible(PlayerNameplates) then
+			GuiService:ToggleGuiIsVisibleForCaptures(PlayerNameplates)
+		end
 		IXPServiceWrapper:LogUserLayerExposure(FStringSocialCaptureTakenIXPLayer)
 		
 		if FFlagCapturesInExpLazyMomentsEligibilityModule then
 			if FFlagMomentsCaptureEndIxpEnabledModule then
 				p2:dispatch(LogCaptureEndExposureWhenEligibleModule(StartScreenshotResult))
+				
+				return
 			end
 		elseif FFlagMomentsCaptureEndIxpEnabledModule and IsEligibleForMomentsModule(p2:getState()[ConstantsModule.RoduxKey].MomentsEligibility) then
 			LogCaptureEndLayerExposureModule()

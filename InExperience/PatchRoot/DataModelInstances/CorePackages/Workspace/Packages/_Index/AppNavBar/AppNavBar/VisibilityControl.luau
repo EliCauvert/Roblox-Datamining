@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.9ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local OtterModule = require(Parent.Otter)
@@ -12,7 +9,7 @@ local FFlagAppIaScrollAwayPinHeader = SharedFlagsModule.FFlagAppIaScrollAwayPinH
 local FFlagAppIaScopedScrollAway = SharedFlagsModule.FFlagAppIaScopedScrollAway
 local FFlagEnableScrollAwayContentScrollableFix = SharedFlagsModule.FFlagEnableScrollAwayContentScrollableFix
 local FFlagPauseScrollAwayForNotificationsDropdown = SharedFlagsModule.FFlagPauseScrollAwayForNotificationsDropdown
-local Config = {
+local config = {
 	dampingRatio = 1,
 	frequency = 3,
 	restingVelocityLimit = 0.1,
@@ -26,10 +23,10 @@ function Module.create(p1)
 	local Binding, Binding2 = ReactModule.createBinding(p1)
 	local SingleMotor = OtterModule.createSingleMotor(p1)
 	SingleMotor:onStep(Binding2)
-	local Data = { binding = Binding, motor = SingleMotor }
-	setmetatable(Data, Module)
+	local config = { binding = Binding, motor = SingleMotor }
+	setmetatable(config, Module)
 	
-	return Data
+	return config
 end
 
 function Module.destroy(p1)
@@ -41,13 +38,13 @@ function Module.getBinding(p1)
 end
 
 function Module.show(p1)
-	-- upvalues: OtterModule (copy), Config (copy)
-	p1.motor:setGoal(OtterModule.spring(1, Config))
+	-- upvalues: OtterModule (copy), config (copy)
+	p1.motor:setGoal(OtterModule.spring(1, config))
 end
 
 function Module.hide(p1)
-	-- upvalues: OtterModule (copy), Config (copy)
-	p1.motor:setGoal(OtterModule.spring(0, Config))
+	-- upvalues: OtterModule (copy), config (copy)
+	p1.motor:setGoal(OtterModule.spring(0, config))
 end
 
 function Module.update(p1, p2)
@@ -58,6 +55,8 @@ end
 function Module.finishUp(p1)
 	if p1.binding:getValue() < 0.5 then
 		p1:hide()
+		
+		return
 	else
 		p1:show()
 	end
@@ -96,6 +95,8 @@ function Module1.onTouchMoved(p1, p2)
 		p1.header:update(v1)
 	elseif not p1.headerScrollAwayDisabled then
 		p1.header:update(v1)
+		
+		return
 	end
 end
 
@@ -109,6 +110,8 @@ function Module1.onTouchEnded(p1)
 		p1.header:finishUp()
 	elseif not p1.headerScrollAwayDisabled then
 		p1.header:finishUp()
+		
+		return
 	end
 end
 
@@ -134,24 +137,25 @@ function Module1.connectTouch(p1)
 			local Y = Touch.Position.Y
 			
 			if p1.moving then
-				local YDelta = Y - p1.touchPositionY
 				p1.touchPositionY = Y
-				p1:onTouchMoved(YDelta)
+				p1:onTouchMoved(Y - p1.touchPositionY)
 				
 				return
 			end
 			if AppIaScrollAwayIgnoreHorizontal then
-				local AbsoluteX = math.abs(Touch.Position.X - p1.touchPositionX)
-				local AbsoluteY = math.abs(Y - p1.touchPositionY)
+				local Magnitude = math.abs(Touch.Position.X - p1.touchPositionX)
+				local Magnitude1 = math.abs(Y - p1.touchPositionY)
 				
-				if AppIaScrollAwayThreshold < AbsoluteX and AbsoluteY < AbsoluteX then
+				if AppIaScrollAwayThreshold < Magnitude and Magnitude1 < Magnitude then
 					p1.horizontalLocked = true
 					
 					return
 				end
-				if AppIaScrollAwayThreshold < AbsoluteY then
+				if AppIaScrollAwayThreshold < Magnitude1 then
 					p1.moving = true
 					p1.touchPositionY = Y
+					
+					return
 				end
 			elseif AppIaScrollAwayThreshold < math.abs(Y - p1.touchPositionY) then
 				p1.moving = true
@@ -169,13 +173,15 @@ function Module1.connectTouch(p1)
 			end
 			p1:onTouchEnded()
 		end)
+		
+		return
 	end
 end
 
 function Module1.disconnectTouch(p1)
 	if p1.connections == nil then return end
-	for _, Connection in pairs(p1.connections) do
-		Connection:Disconnect()
+	for _, connection in pairs(p1.connections) do
+		connection:Disconnect()
 	end
 	p1.connections = nil
 end
@@ -197,9 +203,13 @@ function Module1.setEnabled(p2, Enabled)
 		end
 	elseif not FFlagAppIaScopedScrollAway then
 		p2:connectTouch()
+		
+		return
 	else
 		if not p2.globalTouchDisabled then
 			p2:connectTouch()
+			
+			return
 		end
 	end
 end
@@ -211,6 +221,8 @@ function Module1.setGlobalTouchEnabled(p2, p3)
 		p2:disconnectTouch()
 	elseif p2.enabled then
 		p2:connectTouch()
+		
+		return
 	end
 end
 
@@ -228,6 +240,8 @@ function Module1.setFooterVisible(p2, FooterVisible)
 	
 	if FooterVisible then
 		p2.footer:show()
+		
+		return
 	else
 		p2.footer:hide()
 	end
@@ -294,6 +308,8 @@ function Module1.pause(p2)
 		if not Flag then
 			Flag = true
 			p2.pauseCount -= 1
+			
+			return
 		end
 	end
 end
@@ -325,6 +341,8 @@ end
 function Module1.setScrollDistance(p2, ScrollDistance)
 	if ScrollDistance ~= 0 then
 		p2.scrollDistance = ScrollDistance
+		
+		return
 	end
 end
 

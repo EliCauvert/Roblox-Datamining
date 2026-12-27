@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
+﻿local LuauPolyfillModule = require(script.Parent.Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Set = LuauPolyfillModule.Set
 local Map = LuauPolyfillModule.Map
 local Error1 = LuauPolyfillModule.Error
-local Module = {}
+local EntryModule = {}
 local Proxy = newproxy(true)
 
 getmetatable(Proxy).__tostring = function(): string
@@ -35,7 +32,7 @@ local MaybeUnsubscribeFunction = HelpersModule.maybeUnsubscribe
 local ToArrayFunction = HelpersModule.toArray
 local List = {}
 
-local function _assert(p1, p2) --[[ Line: 73 | Named "assert" | Recovered 3 calls inlined by the compiler ]]
+local function _(p1, p2)
 	-- upvalues: Error1 (copy)
 	if not p1 then
 		error(Error1.new(p2 or "assertion failure"))
@@ -45,7 +42,7 @@ end
 local _ = require(script.Parent.entryTypes)
 local _ = require(script.Parent.anyEntryTypes)
 
-local function valueIs(p1, p2): boolean
+local _ = function(p1, p2): boolean
 	local CountP2 = #p1
 	
 	return CountP2 > 0 and CountP2 == #p2 and p1[CountP2] == p2[CountP2]
@@ -60,36 +57,38 @@ local function valueGet(Entry)
 	end
 	if Entry[1] == nil then
 		error(Error1.new("unknown value"))
+		
+		return
 	else
 		return if Entry[1] == Proxy then nil else Entry[1]
 	end
 end
 
-local function valueCopy(Tbl) --[[ Line: 123 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Tbl)
 	return (table.clone(Tbl))
 end
 
-local Module1 = {}
-Module1.__index = Module1
-Module1.count = 0
+local Module = {}
+Module.__index = Module
+Module.count = 0
 
-function Module1.new(Fn)
-	-- upvalues: Module1 (copy), Set (copy), Map (copy)
-	local Meta = setmetatable({}, Module1)
-	Meta.parents = Set.new()
-	Meta.childValues = Map.new(nil)
-	Meta.dirtyChildren = nil
-	Meta.dirty = true
-	Meta.recomputing = false
-	Meta.value = {}
-	Meta.deps = nil
-	Meta.fn = Fn
-	Module1.count += 1
+function Module.new(Fn)
+	-- upvalues: Module (copy), Set (copy), Map (copy)
+	local self = setmetatable({}, Module)
+	self.parents = Set.new()
+	self.childValues = Map.new(nil)
+	self.dirtyChildren = nil
+	self.dirty = true
+	self.recomputing = false
+	self.value = {}
+	self.deps = nil
+	self.fn = Fn
+	Module.count += 1
 	
-	return Meta
+	return self
 end
 
-function Module1:peek()
+function Module:peek()
 	-- upvalues: Callback1 (ref), Callback2 (ref)
 	if #self.value == 1 and not Callback1(self) then
 		Callback2(self)
@@ -100,31 +99,29 @@ function Module1:peek()
 	end
 end
 
-function Module1:recompute(p1)
+function Module:recompute(p1)
 	-- upvalues: Error1 (copy), Callback2 (ref), Callback1 (ref), Callback3 (ref), valueGet (copy)
 	if self.recomputing then
 		error(Error1.new("already recomputing"))
 	end
 	Callback2(self)
 	
-	if Callback1(self) then
-		return Callback3(self, p1)
-	else
-		return valueGet(self.value)
-	end
+	return if Callback1(self) then Callback3(self, p1) else valueGet(self.value)
 end
 
-function Module1:setDirty()
+function Module:setDirty()
 	-- upvalues: Callback4 (ref), MaybeUnsubscribeFunction (copy)
 	if not self.dirty then
 		self.dirty = true
 		self.value = {}
 		Callback4(self)
 		MaybeUnsubscribeFunction(self)
+		
+		return
 	end
 end
 
-function Module1:dispose()
+function Module:dispose()
 	-- upvalues: Callback (ref), Callback5 (ref), Callback6 (ref)
 	self:setDirty()
 	Callback(self)
@@ -137,11 +134,11 @@ function Module1:dispose()
 	end)
 end
 
-function Module1:forget()
+function Module:forget()
 	self:dispose()
 end
 
-function Module1:dependOn(p1)
+function Module:dependOn(p1)
 	-- upvalues: List (copy), Set (copy)
 	p1:add(self)
 	
@@ -151,7 +148,7 @@ function Module1:dependOn(p1)
 	self.deps:add(p1)
 end
 
-function Module1:forgetDeps()
+function Module:forgetDeps()
 	-- upvalues: Array (copy), ToArrayFunction (copy), List (copy)
 	if self.deps then
 		Array.forEach(ToArrayFunction(self.deps), function(p1)
@@ -164,7 +161,7 @@ function Module1:forgetDeps()
 	end
 end
 
-Module.Entry = Module1
+EntryModule.Entry = Module
 
 Callback2 = function(p1)
 	-- upvalues: ParentEntrySlot (copy), Callback1 (ref), Callback7 (ref), Callback8 (ref)
@@ -229,6 +226,8 @@ Callback10 = function(p1)
 	
 	if not Callback1(p1) then
 		Callback11(p1)
+		
+		return
 	end
 end
 
@@ -256,20 +255,24 @@ Callback5 = function(p1, Callback: (any, any) -> ())
 end
 
 Callback7 = function(p2, p3)
-	-- upvalues: Error1 (copy), Callback1 (ref), List (copy), Set (copy), Callback4 (ref), _assert (copy)
+	-- upvalues: Error1 (copy), Callback1 (ref), List (copy), Set (copy), Callback4 (ref)
 	if _G.__DEV__ then
 		local HasResult, HasResult2 = p2.childValues:has(p3)
-		_assert(HasResult, HasResult2)
+		
+		if not HasResult then
+			error(Error1.new(HasResult2 or "assertion failure"))
+		end
 		local CallbackResult, CallbackResult2 = Callback1(p3)
-		_assert(CallbackResult, CallbackResult2)
+		
+		if not CallbackResult then
+			error(Error1.new(CallbackResult2 or "assertion failure"))
+		end
 	end
 	local Inverted = not Callback1(p2)
 	
 	if not p2.dirtyChildren then
 		p2.dirtyChildren = table.remove(List) or Set.new()
-	elseif p2.dirtyChildren:has(p3) then
-		return
-	end
+	elseif p2.dirtyChildren:has(p3) then return end
 	p2.dirtyChildren:add(p3)
 	
 	if Inverted then
@@ -278,10 +281,13 @@ Callback7 = function(p2, p3)
 end
 
 Callback8 = function(p2, p3)
-	-- upvalues: Error1 (copy), Callback1 (ref), Callback12 (ref), Callback11 (ref), _assert (copy), valueCopy (copy)
+	-- upvalues: Error1 (copy), Callback1 (ref), Callback12 (ref), Callback11 (ref)
 	if _G.__DEV__ then
 		local HasResult, HasResult2 = p2.childValues:has(p3)
-		_assert(HasResult, HasResult2)
+		
+		if not HasResult then
+			error(Error1.new(HasResult2 or "assertion failure"))
+		end
 		if Callback1(p3) then
 			error(Error1.new("assertion failure"))
 		end
@@ -289,12 +295,12 @@ Callback8 = function(p2, p3)
 	local GetResult = p2.childValues:get(p3)
 	
 	if #GetResult == 0 then
-		p2.childValues:set(p3, valueCopy(p3.value))
+		p2.childValues:set(p3, (table.clone(p3.value)))
 	else
 		local Value = p3.value
 		local CountGetResult = #GetResult
 		
-		if not (CountGetResult > 0 and (CountGetResult == #Value and GetResult[CountGetResult] == Value[CountGetResult])) then
+		if CountGetResult <= 0 or (CountGetResult ~= #Value or GetResult[CountGetResult] ~= Value[CountGetResult]) then
 			p2:setDirty()
 		end
 	end
@@ -302,6 +308,8 @@ Callback8 = function(p2, p3)
 	
 	if not Callback1(p2) then
 		Callback11(p2)
+		
+		return
 	end
 end
 
@@ -360,4 +368,4 @@ Callback9 = function(p2, p3): boolean
 	end
 end
 
-return Module
+return EntryModule

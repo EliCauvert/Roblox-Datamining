@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local DependenciesModule = require(Squads.dependencies)
 local NetworkingSquads = DependenciesModule.NetworkingSquads
@@ -15,29 +12,32 @@ local GetSquadExperienceInviteStoreFunction = require(Parent.SquadsCore.Stores).
 local FFlagUseSignalsForSquadExperienceInviteStatus = DependenciesModule.SharedFlags.FFlagUseSignalsForSquadExperienceInviteStatus
 local FFlagUseSignalsForSquadExperienceInvite = DependenciesModule.SharedFlags.FFlagUseSignalsForSquadExperienceInvite
 
-local function getCurrentSquadId(p1) --[[ Line: 20 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1)
 	local Squad = p1.Squad and p1.Squad.Squad
 	
 	return Squad and (Squad.currentSquad and Squad.currentSquad.squadId)
 end
 
 local function selectHasCurrentSquadId(p1): boolean
-	-- upvalues: getCurrentSquadId (copy)
-	return getCurrentSquadId(p1) ~= nil
+	local Squad = p1.Squad and p1.Squad.Squad
+	
+	return (Squad and (Squad.currentSquad and Squad.currentSquad.squadId)) ~= nil
 end
 
 local function selectIsCreateExperienceInviteFetching(p1): boolean
-	-- upvalues: NetworkingSquads (copy), NetworkStatus (copy), getCurrentSquadId (copy)
-	local CurrentSquadId = getCurrentSquadId(p1)
+	-- upvalues: NetworkingSquads (copy), NetworkStatus (copy)
+	local Squad = p1.Squad and p1.Squad.Squad
+	local SquadId = Squad and (Squad.currentSquad and Squad.currentSquad.squadId)
 	
-	return CurrentSquadId ~= nil and NetworkingSquads.CreateExperienceInvite.getStatus(p1, CurrentSquadId) == NetworkStatus.Fetching
+	return SquadId ~= nil and NetworkingSquads.CreateExperienceInvite.getStatus(p1, SquadId) == NetworkStatus.Fetching
 end
 
 local function selectHasInFlightOrExistingInvite(p1): boolean
-	-- upvalues: NetworkingSquads (copy), NetworkStatus (copy), getCurrentSquadId (copy)
-	local CurrentSquadId = getCurrentSquadId(p1)
+	-- upvalues: NetworkingSquads (copy), NetworkStatus (copy)
+	local Squad = p1.Squad and p1.Squad.Squad
+	local SquadId = Squad and (Squad.currentSquad and Squad.currentSquad.squadId)
 	
-	return if CurrentSquadId then NetworkingSquads.CreateExperienceInvite.getStatus(p1, CurrentSquadId) == NetworkStatus.Fetching or p1.Squad.Squad.currentExperienceInvite ~= nil else false
+	return if SquadId then NetworkingSquads.CreateExperienceInvite.getStatus(p1, SquadId) == NetworkStatus.Fetching or p1.Squad.Squad.currentExperienceInvite ~= nil else false
 end
 
 return function()

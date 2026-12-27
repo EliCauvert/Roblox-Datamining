@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RunService = game:GetService("RunService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -50,7 +47,7 @@ end
 function ErrorToaster.render(p1)
 	-- upvalues: ConstantsModule (copy), InviteStatus (copy), RoactModule (copy), ThemeModule (copy), Translator (copy)
 	local FailedInvites = p1.props.failedInvites
-	local ToastHeight = ConstantsModule.LayoutSpecific[p1.props.deviceLayout].TOAST_HEIGHT
+	local TOASTHEIGHT = ConstantsModule.LayoutSpecific[p1.props.deviceLayout].TOAST_HEIGHT
 	
 	if #FailedInvites == 0 then return end
 	local v1: string? = nil
@@ -71,7 +68,7 @@ function ErrorToaster.render(p1)
 			AnchorPoint = Vector2.new(0.5, 0),
 			BackgroundColor3 = ConstantsModule.Color.RED,
 			Position = UDim2.new(0.5, 0, 0, 0),
-			Size = UDim2.new(0.5, 0, 0, ToastHeight)
+			Size = UDim2.new(0.5, 0, 0, TOASTHEIGHT)
 		}, {
 			InnerTextPadding = RoactModule.createElement("UIPadding", {
 				PaddingLeft = UDim.new(0, 6),

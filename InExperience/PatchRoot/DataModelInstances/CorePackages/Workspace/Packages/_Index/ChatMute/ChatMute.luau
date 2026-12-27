@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+﻿local GetMutedUsersStoreModule = require(script.GetMutedUsersStore)
 
-local GetMutedUsersStoreModule = require(script.GetMutedUsersStore)
-
-local function store()
+local function _()
 	-- upvalues: GetMutedUsersStoreModule (copy)
 	return GetMutedUsersStoreModule(false)
 end

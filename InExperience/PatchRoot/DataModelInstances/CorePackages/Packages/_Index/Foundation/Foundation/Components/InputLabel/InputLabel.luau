@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local TextModule = require(Foundation.Components.Text)
-local ReactModule = require(Parent.React)
+local ReactModule = require(Foundation.Parent.React)
 local TranslatorModule = require(Foundation.Utility.Localization.Translator)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
 local _ = require(Foundation.Components.Types)
@@ -13,19 +9,19 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local InputLabelSizeModule = require(Foundation.Enums.InputLabelSize)
 
-local function labelText(InputLabel, IsRequired) --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+local function _(InputLabel, None)
 	-- upvalues: ReactModule (copy), TranslatorModule (copy)
-	return if IsRequired == nil or IsRequired == ReactModule.None then InputLabel elseif IsRequired then InputLabel .. " *" else TranslatorModule:FormatByKey("CommonUI.Controls.Input.Optional", { inputLabel = InputLabel })
+	return if None == nil or None == ReactModule.None then InputLabel elseif None then InputLabel .. " *" else TranslatorModule:FormatByKey("CommonUI.Controls.Input.Optional", { inputLabel = InputLabel })
 end
 
-local Data = {
+local config = {
 	testId = "--foundation-input-label",
 	size = InputLabelSizeModule.Medium
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), ControlStateModule (copy), TextModule (copy), WithCommonPropsModule (copy), TranslatorModule (copy), StateLayerAffordanceModule (copy), InputLabelSizeModule (copy), labelText (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), ControlStateModule (copy), TextModule (copy), WithCommonPropsModule (copy), TranslatorModule (copy), StateLayerAffordanceModule (copy), InputLabelSizeModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy), ControlStateModule (upval)
 		return if WithDefaultsModuleResult.onHover == nil then nil else function(Hover)
@@ -37,7 +33,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local IsRequired = WithDefaultsModuleResult.isRequired
 	
 	return ReactModule.createElement(TextModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		Text = labelText(Text, IsRequired),
+		Text = if IsRequired == nil or IsRequired == ReactModule.None then Text elseif IsRequired then Text .. " *" else TranslatorModule:FormatByKey("CommonUI.Controls.Input.Optional", { inputLabel = Text }),
 		RichText = WithDefaultsModuleResult.RichText,
 		selection = { Selectable = false },
 		onActivated = if WithDefaultsModuleResult.isDisabled then nil else WithDefaultsModuleResult.onActivated,

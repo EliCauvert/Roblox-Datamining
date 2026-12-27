@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Responsive = script:FindFirstAncestor("Responsive")
+﻿local Responsive = script:FindFirstAncestor("Responsive")
 local ReactModule = require(Responsive.Parent.React)
 local InputModeModule = require(Responsive.InputMode)
 

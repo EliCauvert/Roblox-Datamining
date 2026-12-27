@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local TopicContentsRodux = script:FindFirstAncestor("TopicContentsRodux")
+﻿local TopicContentsRodux = script:FindFirstAncestor("TopicContentsRodux")
 local TopicContentsEntryModelModule = require(TopicContentsRodux.TopicContentsEntryModel)
 local Parent = TopicContentsRodux.Parent
 local DiscoveryTypesModule = require(Parent.DiscoveryTypes)
@@ -12,7 +9,7 @@ local FFlagLuaAppEnableNxMRoduxApportioning = require(Parent.SharedFlags).FFlagL
 local FFlagLuaAppEnableOneByTwoTileFunnelTelemetry = require(Parent.SharedFlags).FFlagLuaAppEnableOneByTwoTileFunnelTelemetry
 local FFlagLuaAppEnableFlexibleFeatureTileVariants = require(Parent.SharedFlags).FFlagLuaAppEnableFlexibleFeatureTileVariants
 local FFlagLuaAppDropUnsupportedTwoByOneAdLinks = require(Parent.SharedFlags).FFlagLuaAppDropUnsupportedTwoByOneAdLinks
-local Module = {
+local TopicContentsModelModule = {
 	new = function()
 		return {
 			entries = {},
@@ -25,20 +22,20 @@ local Module = {
 	end
 }
 
-function Module.mock()
-	-- upvalues: Module (copy), TopicContentsEntryModelModule (copy)
-	local NewModule = Module.new()
-	NewModule.entries = { TopicContentsEntryModelModule.mock() }
-	NewModule.rowsRequested = 1
-	NewModule.hasMoreRows = false
-	NewModule.nextPageExclusiveStartId = 0
-	NewModule.updatedTimestamp = nil
-	NewModule.nextPageToken = ""
+function TopicContentsModelModule.mock()
+	-- upvalues: TopicContentsModelModule (copy), TopicContentsEntryModelModule (copy)
+	local NewTopicContentsModel = TopicContentsModelModule.new()
+	NewTopicContentsModel.entries = { TopicContentsEntryModelModule.mock() }
+	NewTopicContentsModel.rowsRequested = 1
+	NewTopicContentsModel.hasMoreRows = false
+	NewTopicContentsModel.nextPageExclusiveStartId = 0
+	NewTopicContentsModel.updatedTimestamp = nil
+	NewTopicContentsModel.nextPageToken = ""
 	
-	return NewModule
+	return NewTopicContentsModel
 end
 
-function Module.fromData(p1)
+function TopicContentsModelModule.fromData(p1)
 	return {
 		entries = p1.entries,
 		rowsRequested = p1.rowsRequested,
@@ -49,20 +46,20 @@ function Module.fromData(p1)
 	}
 end
 
-function Module.fromContentList(List, Callback, Callback1, UpdatedTimestamp, p1)
-	-- upvalues: Module (copy), TopicContentsEntryModelModule (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), GameCollectionItemType (copy), DiscoveryEventErrorLogger (copy), OmniRecommendationsContentType (copy), FFlagLuaAppDropUnsupportedTwoByOneAdLinks (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (copy)
-	local NewModule = Module.new()
-	NewModule.updatedTimestamp = UpdatedTimestamp
-	NewModule.entries = {}
-	NewModule.hasMoreRows = false
+function TopicContentsModelModule.fromContentList(List, Callback, Callback1, UpdatedTimestamp, p1)
+	-- upvalues: TopicContentsModelModule (copy), TopicContentsEntryModelModule (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), GameCollectionItemType (copy), DiscoveryEventErrorLogger (copy), OmniRecommendationsContentType (copy), FFlagLuaAppDropUnsupportedTwoByOneAdLinks (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (copy)
+	local NewTopicContentsModel = TopicContentsModelModule.new()
+	NewTopicContentsModel.updatedTimestamp = UpdatedTimestamp
+	NewTopicContentsModel.entries = {}
+	NewTopicContentsModel.hasMoreRows = false
 	
 	if List then
-		for _, Value in ipairs(List) do
-			if NewModule.hasMoreRows then
-				return NewModule
+		for _, value in ipairs(List) do
+			if NewTopicContentsModel.hasMoreRows then
+				return NewTopicContentsModel
 			end
-			TopicContentsEntryModelModule.fromOmniRecommendations(Value, if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then p1 else nil):match(function(p2)
-				-- upvalues: FFlagLuaAppEnableNxMRoduxApportioning (upval), GameCollectionItemType (upval), DiscoveryEventErrorLogger (upval), OmniRecommendationsContentType (upval), FFlagLuaAppDropUnsupportedTwoByOneAdLinks (upval), FFlagLuaAppEnableFlexibleFeatureTileVariants (upval), NewModule (copy), Value (copy), Callback (copy), Callback1 (copy)
+			TopicContentsEntryModelModule.fromOmniRecommendations(value, if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then p1 else nil):match(function(p2)
+				-- upvalues: FFlagLuaAppEnableNxMRoduxApportioning (upval), GameCollectionItemType (upval), DiscoveryEventErrorLogger (upval), OmniRecommendationsContentType (upval), FFlagLuaAppDropUnsupportedTwoByOneAdLinks (upval), FFlagLuaAppEnableFlexibleFeatureTileVariants (upval), NewTopicContentsModel (copy), value (copy), Callback (copy), Callback1 (copy)
 				if FFlagLuaAppEnableNxMRoduxApportioning and p2.componentType == GameCollectionItemType.OneByTwoTile and (not p2.primaryVideoAssetId or not p2.primaryImageAssetId) then
 					DiscoveryEventErrorLogger.reportError("TopicContentsModel_OneByTwoTileMissingAssets", "OneByTwoTile entry dropped: missing primaryVideoAssetId or primaryImageAssetId", {
 						contentType = tostring(p2.contentType),
@@ -86,19 +83,21 @@ function Module.fromContentList(List, Callback, Callback1, UpdatedTimestamp, p1)
 					if p2.universeId ~= nil then
 						DiscoveryEventErrorLogger.reportError("TopicContentsModel_AdLinkUnexpectedUniverseId", "AdLink entry unexpectedly has universe ID")
 					end
-					table.insert(NewModule.entries, p2)
+					table.insert(NewTopicContentsModel.entries, p2)
+					
+					return
 				else
-					local CallbackResult = Callback(Value.contentType)
+					local CallbackResult = Callback(value.contentType)
 					
 					if CallbackResult ~= nil then
 						local CallbackResult1 = Callback1(p2, CallbackResult)
 						
 						if CallbackResult1 ~= nil then
-							table.insert(NewModule.entries, CallbackResult1)
+							table.insert(NewTopicContentsModel.entries, CallbackResult1)
 							
 							return
 						end
-						NewModule.hasMoreRows = true
+						NewTopicContentsModel.hasMoreRows = true
 					end
 				end
 			end):matchError(function(p2)
@@ -106,7 +105,7 @@ function Module.fromContentList(List, Callback, Callback1, UpdatedTimestamp, p1)
 			end)
 		end
 	end
-	return NewModule
+	return NewTopicContentsModel
 end
 
-return Module
+return TopicContentsModelModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local UserProfileStore = require(script:FindFirstAncestor("FriendsChat").Parent.UserProfiles).Stores.UserProfileStore
+﻿local UserProfileStore = require(script:FindFirstAncestor("FriendsChat").Parent.UserProfiles).Stores.UserProfileStore
 local _ = require(script.Parent.NameInfo)
 
 local function resolveProfileNameInfo(p1, p2)
@@ -25,22 +22,22 @@ end
 return function(List, p1)
 	-- upvalues: UserProfileStore (copy), resolveProfileNameInfo (copy)
 	local List1 = {}
-	local T = {}
+	local t = {}
 	local List2 = {}
 	
-	for _, Value in List do
-		if not T[Value] then
-			T[Value] = true
-			table.insert(List1, Value)
-			table.insert(List2, (tostring(Value)))
+	for _, value in List do
+		if not t[value] then
+			t[value] = true
+			table.insert(List1, value)
+			table.insert(List2, (tostring(value)))
 		end
 	end
 	local v1 = UserProfileStore.get().fetchNamesByUserIds(List2)(p1)
 	local Data = if v1 and v1.data then v1.data else {}
-	local T1 = {}
+	local t1 = {}
 	
-	for i, Value in List1 do
-		T1[Value] = resolveProfileNameInfo(Data[i], p1)
+	for i, value1 in List1 do
+		t1[value1] = resolveProfileNameInfo(Data[i], p1)
 	end
-	return T1
+	return t1
 end

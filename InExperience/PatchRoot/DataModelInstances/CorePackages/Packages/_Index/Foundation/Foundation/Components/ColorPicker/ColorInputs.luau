@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -24,43 +21,39 @@ local function createNumberInputElement(p1, ControlsVariant, p2)
 	-- upvalues: ReactModule (copy), NumberInputModule (copy), DashModule (copy)
 	local Value = p1.value:getValue()
 	
-	if Value == nil then
-		return ReactModule.createElement(NumberInputModule, DashModule.join({
-			value = -1,
-			onChanged = function(p3)
-				-- upvalues: p1 (copy)
-				if p3 ~= -1 then
-					p1.handler(p3, p1.component)
-				end
-			end,
-			controlsVariant = ControlsVariant,
-			minimum = p1.minimum or 0,
-			maximum = p1.maximum or 255,
-			step = p1.step or 1,
-			precision = p1.precision or 0,
-			formatAsString = function(_): string
-				return ""
-			end
-		}, p2))
-	else
-		return ReactModule.createElement(NumberInputModule, DashModule.join({
-			value = Value,
-			onChanged = function(p3)
-				-- upvalues: p1 (copy)
+	return if Value == nil then ReactModule.createElement(NumberInputModule, DashModule.join({
+		value = -1,
+		onChanged = function(p3)
+			-- upvalues: p1 (copy)
+			if p3 ~= -1 then
 				p1.handler(p3, p1.component)
-			end,
-			controlsVariant = ControlsVariant,
-			minimum = p1.minimum or 0,
-			maximum = p1.maximum or 255,
-			step = p1.step or 1,
-			precision = p1.precision or 0
-		}, p2))
-	end
+			end
+		end,
+		controlsVariant = ControlsVariant,
+		minimum = p1.minimum or 0,
+		maximum = p1.maximum or 255,
+		step = p1.step or 1,
+		precision = p1.precision or 0,
+		formatAsString = function(_): string
+			return ""
+		end
+	}, p2)) else ReactModule.createElement(NumberInputModule, DashModule.join({
+		value = Value,
+		onChanged = function(p3)
+			-- upvalues: p1 (copy)
+			p1.handler(p3, p1.component)
+		end,
+		controlsVariant = ControlsVariant,
+		minimum = p1.minimum or 0,
+		maximum = p1.maximum or 255,
+		step = p1.step or 1,
+		precision = p1.precision or 0
+	}, p2))
 end
 
 local function renderInput(_, p1, LayoutOrder, Lowered, TestId)
 	-- upvalues: InputSizeModule (copy), ColorInputModeModule (copy), ReactModule (copy), ViewModule (copy), TextInputModule (copy), createNumberInputElement (copy), NumberInputControlsVariantModule (copy)
-	local Data = {
+	local config = {
 		label = "",
 		size = InputSizeModule.XSmall,
 		width = UDim.new(1, 0),
@@ -68,39 +61,35 @@ local function renderInput(_, p1, LayoutOrder, Lowered, TestId)
 		testId = `{TestId}-{Lowered}{if Lowered == p1.key:lower() then "" else `-{p1.key:lower()}`}`
 	}
 	
-	if p1.key == ColorInputModeModule.Hex then
-		return ReactModule.createElement(ViewModule, { tag = "grow-1 size-0-full", LayoutOrder = LayoutOrder }, {
-			Input = ReactModule.createElement(TextInputModule, {
-				label = "",
-				text = p1.value:getValue(),
-				onChanged = function(p2)
-					-- upvalues: p1 (copy)
-					p1.handler(p2, p1.component)
-				end,
-				placeholder = p1.placeholder or "#000000",
-				size = InputSizeModule.XSmall,
-				width = UDim.new(1, 0),
-				testId = `{TestId}-{Lowered}`
-			})
+	return if p1.key == ColorInputModeModule.Hex then ReactModule.createElement(ViewModule, { tag = "grow-1 size-0-full", LayoutOrder = LayoutOrder }, {
+		Input = ReactModule.createElement(TextInputModule, {
+			label = "",
+			text = p1.value:getValue(),
+			onChanged = function(p2)
+				-- upvalues: p1 (copy)
+				p1.handler(p2, p1.component)
+			end,
+			placeholder = p1.placeholder or "#000000",
+			size = InputSizeModule.XSmall,
+			width = UDim.new(1, 0),
+			testId = `{TestId}-{Lowered}`
 		})
-	else
-		return ReactModule.createElement(ViewModule, { tag = "grow-1 size-0-full", LayoutOrder = LayoutOrder }, {
-			Input = createNumberInputElement(p1, NumberInputControlsVariantModule.None, Data)
-		})
-	end
+	}) else ReactModule.createElement(ViewModule, { tag = "grow-1 size-0-full", LayoutOrder = LayoutOrder }, {
+		Input = createNumberInputElement(p1, NumberInputControlsVariantModule.None, config)
+	})
 end
 
-local Config = { alpha = ReactModule.createBinding(1) }
+local config = { alpha = ReactModule.createBinding(1) }
 
 return function(p2)
-	-- upvalues: ColorInputModeModule (copy), WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), ReactModule (copy), ColorUtilsModule (copy), ViewModule (copy), TextInputModule (copy), InputSizeModule (copy), ColorInputUtilsModule (copy), renderInput (copy), WithCommonPropsModule (copy), DashModule (copy), DropdownModule (copy)
+	-- upvalues: ColorInputModeModule (copy), WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ColorUtilsModule (copy), ViewModule (copy), TextInputModule (copy), InputSizeModule (copy), ColorInputUtilsModule (copy), renderInput (copy), WithCommonPropsModule (copy), DashModule (copy), DropdownModule (copy)
 	local AvailableModes = p2.availableModes or {
 		ColorInputModeModule.RGB,
 		ColorInputModeModule.HSV,
 		ColorInputModeModule.Hex,
 		ColorInputModeModule.Brick
 	}
-	local WithDefaultsModuleResult = WithDefaultsModule(p2, Config)
+	local WithDefaultsModuleResult = WithDefaultsModule(p2, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local Mode = WithDefaultsModuleResult.mode or ColorInputModeModule.RGB
 	local Color = WithDefaultsModuleResult.color
@@ -141,11 +130,7 @@ return function(p2)
 		end
 	end)
 	local MapResult2 = MapResult:map(function(p3): string
-		if p3.r == nil or p3.g == nil or p3.b == nil then
-			return ""
-		else
-			return string.format("#%02X%02X%02X", p3.r, p3.g, p3.b)
-		end
+		return if p3.r == nil or p3.g == nil or p3.b == nil then "" else string.format("#%02X%02X%02X", p3.r, p3.g, p3.b)
 	end)
 	local UseResult1 = ReactModule.useCallback(function(Value: number, Key)
 		-- upvalues: MapResult (copy), UseResult (copy)
@@ -154,6 +139,8 @@ return function(p2)
 		
 		if Copy.r ~= nil and Copy.g ~= nil and Copy.b ~= nil then
 			UseResult((Color3.fromRGB(Copy.r, Copy.g, Copy.b)))
+			
+			return
 		end
 	end, { MapResult, UseResult })
 	local UseResult2 = ReactModule.useCallback(function(p3)
@@ -169,6 +156,8 @@ return function(p2)
 		if Copy[Key] ~= nil or Value ~= 0 then
 			Copy[Key] = math.clamp(Value, 0, if Key == "h" then 360 else 100)
 			UseResult((Color3.fromHSV(Copy.h / 360, (Copy.s or 100) / 100, (Copy.v or 100) / 100)))
+			
+			return
 		end
 	end, { MapResult1, UseResult })
 	local UseResult4 = ReactModule.useCallback(function(Text: string)
@@ -217,12 +206,12 @@ return function(p2)
 		end
 		local List1 = {}
 		
-		for _, Value in List do
-			local Id = Value.id
+		for _, value in List do
+			local Id = value.id
 			
-			for _, AvailableMode in AvailableModes do
-				if Id == AvailableMode or Id == ColorInputModeModule.RGBA and (AvailableMode == ColorInputModeModule.RGB and HasOnAlphaChanged) then
-					table.insert(List1, Value)
+			for _, availableMode in AvailableModes do
+				if Id == availableMode or Id == ColorInputModeModule.RGBA and (availableMode == ColorInputModeModule.RGB and HasOnAlphaChanged) then
+					table.insert(List1, value)
 					break
 				end
 			end
@@ -273,11 +262,11 @@ return function(p2)
 		if not InputConfig then
 			return nil
 		end
-		local T = {}
+		local t = {}
 		
-		for i, Value in ipairs(InputConfig) do
-			T[Value.key .. "Input"] = renderInput(UseTokensModuleResult, Value, i, Mode:lower(), WithDefaultsModuleResult.testId)
+		for i, value in ipairs(InputConfig) do
+			t[value.key .. "Input"] = renderInput(UseTokensModuleResult, value, i, Mode:lower(), WithDefaultsModuleResult.testId)
 		end
-		return T
+		return t
 	end)())))
 end

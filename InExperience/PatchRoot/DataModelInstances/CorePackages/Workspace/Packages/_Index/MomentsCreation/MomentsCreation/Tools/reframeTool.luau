@@ -1,11 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
-local CreationFlowStateModule = require(MomentsCreation.Enums.CreationFlowState)
 local ReframePanelModule = require(MomentsCreation.Components.Reframe.ReframePanel)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local CreateReframeSessionModule = require(MomentsCreation.Reframe.createReframeSession)
@@ -16,11 +11,11 @@ return {
 	presentation = "Step",
 	zIndex = 1,
 	layout = "SidePanel",
-	step = CreationFlowStateModule.Reframe,
+	step = require(MomentsCreation.Enums.CreationFlowState).Reframe,
 	cta = {
 		localizationKey = "Feature.Moments.Reframe.Tool.Cta",
 		order = 0,
-		icon = BuilderIconsModule.Icon.FrameCamera
+		icon = require(Parent.BuilderIcons).Icon.FrameCamera
 	},
 	supportedCaptureTypes = { Enum.CaptureType.Video },
 	isAvailable = function(p1)

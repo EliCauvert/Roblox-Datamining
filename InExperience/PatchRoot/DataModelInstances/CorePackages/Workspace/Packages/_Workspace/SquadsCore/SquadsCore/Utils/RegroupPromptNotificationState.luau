@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local Active = nil
 local Active1 = nil
-local Module = {
+local RegroupPromptNotificationStateModule = {
 	setActive = function(Value, Value1)
 		-- upvalues: Active (ref), Active1 (ref)
 		Active = Value
@@ -27,15 +24,17 @@ local Module = {
 	end
 }
 
-function Module.dismissNotification(NotificationId)
-	-- upvalues: GuiService (copy), Module (copy)
+function RegroupPromptNotificationStateModule.dismissNotification(NotificationId)
+	-- upvalues: GuiService (copy), RegroupPromptNotificationStateModule (copy)
 	if NotificationId ~= nil then
 		pcall(function()
 			-- upvalues: GuiService (upval), NotificationId (copy)
 			GuiService:DismissNotification(NotificationId)
 		end)
-		Module.clearActive(NotificationId)
+		RegroupPromptNotificationStateModule.clearActive(NotificationId)
+		
+		return
 	end
 end
 
-return Module
+return RegroupPromptNotificationStateModule

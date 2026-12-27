@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LinkingProtocolModule = require(Parent.LinkingProtocol)
 local DeepLinkSource = LinkingProtocolModule.Enums.DeepLinkSource
 local Default = LinkingProtocolModule.LinkingProtocol.default
@@ -17,6 +14,8 @@ return function(p1, p2)
 				if not Result then return end
 				if Default:isInternalDlicEnabled() then
 					Default:detectDeeplinkIntent((Default:createInternalDlic(p1, DeepLinkSource.LuaInternal)))
+					
+					return
 				else
 					Default:detectURL(p1)
 				end
@@ -34,11 +33,15 @@ return function(p1, p2)
 				-- upvalues: Default (upval), InternalDlic (copy)
 				if Result then
 					Default:detectDeeplinkIntent(InternalDlic)
+					
+					return
 				else
 					game:Shutdown()
 					Default:detectDeeplinkIntent(InternalDlic)
 				end
 			end)
+			
+			return
 		else
 			if not IsSubjectToDesktopPoliciesFunction() then
 				game:Shutdown()
@@ -47,6 +50,8 @@ return function(p1, p2)
 				-- upvalues: Default (upval), p1 (upval)
 				if Result then
 					Default:detectURL(p1)
+					
+					return
 				else
 					game:Shutdown()
 					Default:detectURL(p1)

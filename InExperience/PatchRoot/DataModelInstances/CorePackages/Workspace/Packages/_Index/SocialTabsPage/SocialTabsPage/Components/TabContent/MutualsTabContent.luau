@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
+﻿local SocialTabsPage = script:FindFirstAncestor("SocialTabsPage")
 local Parent = SocialTabsPage.Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
@@ -56,20 +53,16 @@ return function()
 			UseCTAActionHandlersModuleResult
 		})
 	end
-	if UseMutualsListModuleResult.isLoading and #UseMemoResult == 0 then
-		return ReactModule.createElement(View, { tag = "col align-x-center align-y-center size-full" }, { LoadingIndicator = ReactModule.createElement(Loading) })
-	else
-		return ReactModule.createElement(View, { tag = "col size-full padding-x-xlarge" }, {
-			MutualsList = ReactModule.createElement(UserListLayoutAdaptor, {
-				isScrollEnabled = true,
-				entities = UseSortedEntitiesByPresenceModuleResult,
-				layoutMode = LayoutMode.Vertical,
-				hasMore = UseMutualsListModuleResult.hasMore,
-				onLoadMore = if UseMutualsListModuleResult.hasMore then UseMutualsListModuleResult.loadMore else nil,
-				renderRow = UseResult,
-				ctaConfig = if FFlagUserListCtaIntegrationEnabled then SocialTabsCtaConfigModule.Mutuals else nil,
-				rowSelectionConfig = SocialTabsCtaConfigModule.RowSelection
-			})
+	return if UseMutualsListModuleResult.isLoading and #UseMemoResult == 0 then ReactModule.createElement(View, { tag = "col align-x-center align-y-center size-full" }, { LoadingIndicator = ReactModule.createElement(Loading) }) else ReactModule.createElement(View, { tag = "col size-full padding-x-xlarge" }, {
+		MutualsList = ReactModule.createElement(UserListLayoutAdaptor, {
+			isScrollEnabled = true,
+			entities = UseSortedEntitiesByPresenceModuleResult,
+			layoutMode = LayoutMode.Vertical,
+			hasMore = UseMutualsListModuleResult.hasMore,
+			onLoadMore = if UseMutualsListModuleResult.hasMore then UseMutualsListModuleResult.loadMore else nil,
+			renderRow = UseResult,
+			ctaConfig = if FFlagUserListCtaIntegrationEnabled then SocialTabsCtaConfigModule.Mutuals else nil,
+			rowSelectionConfig = SocialTabsCtaConfigModule.RowSelection
 		})
-	end
+	})
 end

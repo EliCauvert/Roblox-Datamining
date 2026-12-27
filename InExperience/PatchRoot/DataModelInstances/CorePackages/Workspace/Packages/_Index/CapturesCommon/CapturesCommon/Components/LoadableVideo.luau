@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ContentProvider = game:GetService("ContentProvider")
 local FoundationModule = require(Parent1.Foundation)
@@ -55,36 +52,32 @@ return function(Frame: Frame)
 		Frame.onLoaded(p1)
 	end, { UseStateResult1, Frame.onLoaded })
 	
-	if UseStateResult1 == LoadingStateModule.Failed then
-		return Frame.renderOnFailed()
-	else
-		return ReactModule.createElement(View, {
-			ClipsDescendants = true,
-			isDisabled = true,
-			AnchorPoint = Frame.AnchorPoint,
-			BackgroundTransparency = Frame.BackgroundTransparency,
-			onAbsoluteSizeChanged = UseResult,
-			Position = Frame.Position,
-			Size = Frame.Size,
-			ZIndex = Frame.ZIndex
+	return if UseStateResult1 == LoadingStateModule.Failed then Frame.renderOnFailed() else ReactModule.createElement(View, {
+		ClipsDescendants = true,
+		isDisabled = true,
+		AnchorPoint = Frame.AnchorPoint,
+		BackgroundTransparency = Frame.BackgroundTransparency,
+		onAbsoluteSizeChanged = UseResult,
+		Position = Frame.Position,
+		Size = Frame.Size,
+		ZIndex = Frame.ZIndex
+	}, {
+		VideoFrame = ReactModule.createElement("VideoFrame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundTransparency = 1,
+			Looped = Frame.Looped == nil or Frame.Looped,
+			Playing = Frame.Playing,
+			Position = UDim2.fromScale(0.5, 0.5),
+			ref = Frame.videoRef,
+			Size = if Frame.scaleType == Enum.ScaleType.Fit then GetFitSizeModule(UseStateResult, UseStateResult3) elseif Frame.scaleType == Enum.ScaleType.Crop then GetCropSizeModule(UseStateResult, UseStateResult3) else UDim2.fromScale(1, 1),
+			Video = Frame.Video,
+			VideoContent = if FFlagUseRbxStorageInCapturesCommonModule then Frame.VideoContent else nil,
+			Visible = UseStateResult3.X > 0 and UseStateResult3.Y > 0,
+			[ReactModule.Change.Resolution] = UseResult1,
+			[ReactModule.Event.Loaded] = UseResult2
 		}, {
-			VideoFrame = ReactModule.createElement("VideoFrame", {
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				BackgroundTransparency = 1,
-				Looped = Frame.Looped == nil or Frame.Looped,
-				Playing = Frame.Playing,
-				Position = UDim2.fromScale(0.5, 0.5),
-				ref = Frame.videoRef,
-				Size = if Frame.scaleType == Enum.ScaleType.Fit then GetFitSizeModule(UseStateResult, UseStateResult3) elseif Frame.scaleType == Enum.ScaleType.Crop then GetCropSizeModule(UseStateResult, UseStateResult3) else UDim2.fromScale(1, 1),
-				Video = Frame.Video,
-				VideoContent = if FFlagUseRbxStorageInCapturesCommonModule then Frame.VideoContent else nil,
-				Visible = UseStateResult3.X > 0 and UseStateResult3.Y > 0,
-				[ReactModule.Change.Resolution] = UseResult1,
-				[ReactModule.Event.Loaded] = UseResult2
-			}, {
-				Corner = if Frame.cornerRadius then ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, Frame.cornerRadius) }) else nil
-			}),
-			Shimmer = if UseStateResult1 == LoadingStateModule.Finished then nil else ReactModule.createElement(Skeleton, { ZIndex = 2, Size = UDim2.fromScale(1, 1) })
-		})
-	end
+			Corner = if Frame.cornerRadius then ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, Frame.cornerRadius) }) else nil
+		}),
+		Shimmer = if UseStateResult1 == LoadingStateModule.Finished then nil else ReactModule.createElement(Skeleton, { ZIndex = 2, Size = UDim2.fromScale(1, 1) })
+	})
 end

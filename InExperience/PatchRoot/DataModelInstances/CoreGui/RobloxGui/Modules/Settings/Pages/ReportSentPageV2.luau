@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
-local Modules = RobloxGui:WaitForChild("Modules")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local EventIngestService = game:GetService("EventIngestService")
 local NewResult = require(CorePackages.Workspace.Packages.Analytics).Analytics.new(RbxAnalyticsService)
 local EventIngest = require(CorePackages.Workspace.Packages.Analytics).AnalyticsReporters.EventIngest
 local RoactModule = require(CorePackages.Packages.Roact)
 local Settings = script:FindFirstAncestor("Settings")
-local SettingsPageFactoryModule = require(Modules.Settings.SettingsPageFactory)
+local SettingsPageFactoryModule = require(RobloxGui:WaitForChild("Modules").Settings.SettingsPageFactory)
 local CreateFunction = require(CorePackages.Workspace.Packages.AppCommonLib).Create
 local ReportAbuseAnalytics = require(RobloxGui.Modules.AbuseReportMenu).ReportAbuseAnalytics
 local BlockingAnalyticsModule = require(Settings.Analytics.BlockingAnalytics)
@@ -26,7 +22,7 @@ local ServiceModule = if EnabledResult then require(Chrome.Service) else nil
 local FFlagEnableConsoleExpControls = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableConsoleExpControls
 local ReportSentPageV2 = nil
 
-local function v23() --[[ Line: 33 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: ReportSentPageV2 (ref), RoactModule (copy)
 	if ReportSentPageV2 ~= nil then
 		RoactModule.unmount(ReportSentPageV2)
@@ -41,7 +37,7 @@ while not LocalPlayer do
 end
 local NewReportAbuseAnalytics = ReportAbuseAnalytics.new(EventIngest.new(EventIngestService), NewResult.Diag, ReportAbuseAnalytics.MenuContexts.LegacySentPage)
 local NewBlockingAnalytics = BlockingAnalyticsModule.new(LocalPlayer.UserId, { EventStream = RbxAnalyticsService })
-local function Initialize()
+local v1 = (function()
 	-- upvalues: SettingsPageFactoryModule (copy), CreateFunction (copy)
 	local NewPage = SettingsPageFactoryModule:CreateNewPage()
 	NewPage.TabHeader = nil
@@ -60,14 +56,16 @@ local function Initialize()
 	})
 	
 	return NewPage
-end
-
-local v1 = Initialize()
+end)()
 
 function v1.UpdateMenu(p1)
-	-- upvalues: ReportSentPageV2 (ref), RoactModule (copy), NewReportAbuseAnalytics (copy), NewBlockingAnalytics (copy), CoreScriptsRootProvider (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReportConfirmationContainerModule (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), ServiceModule (copy), v23 (copy)
+	-- upvalues: ReportSentPageV2 (ref), RoactModule (copy), NewReportAbuseAnalytics (copy), NewBlockingAnalytics (copy), CoreScriptsRootProvider (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), ReportConfirmationContainerModule (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), ServiceModule (copy)
 	local ReportedPlayer = p1.ReportedPlayer
-	v23()
+	
+	if ReportSentPageV2 ~= nil then
+		RoactModule.unmount(ReportSentPageV2)
+		ReportSentPageV2 = nil
+	end
 	if p1.settingsShowChangedSignal then
 		p1.settingsShowChangedSignal:disconnect()
 		p1.settingsShowChangedSignal = nil
@@ -123,11 +121,14 @@ function v1.ShowReportedPlayer(p1, ReportedPlayer, IsVoiceReport)
 end
 
 function v1.HandleDone(p1)
-	-- upvalues: EnabledResult (copy), FFlagEnableConsoleExpControls (copy), ServiceModule (copy), ReportSentPageV2 (ref), RoactModule (copy), v23 (copy)
+	-- upvalues: EnabledResult (copy), FFlagEnableConsoleExpControls (copy), ServiceModule (copy), ReportSentPageV2 (ref), RoactModule (copy)
 	if EnabledResult and FFlagEnableConsoleExpControls then
 		ServiceModule:setHideShortcutBar("ReportSentPageV2", false)
 	end
-	v23()
+	if ReportSentPageV2 ~= nil then
+		RoactModule.unmount(ReportSentPageV2)
+		ReportSentPageV2 = nil
+	end
 	if p1.settingsShowChangedSignal then
 		p1.settingsShowChangedSignal:disconnect()
 		p1.settingsShowChangedSignal = nil

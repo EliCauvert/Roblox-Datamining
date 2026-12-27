@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local NotificationsOrchestrator = script:FindFirstAncestor("NotificationsOrchestrator")
 local Parent = NotificationsOrchestrator.Parent
@@ -12,14 +9,14 @@ local FIntNotificationsOrchestratorExposureTrackerVersionModule = require(Notifi
 local _ = require(NotificationsOrchestrator.Types)
 local SessionScopedSignal, SessionScopedSignal2 = CreateSessionScopedSignalFunction({})
 
-local function currentUserId() --[[ Line: 60 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: LocalUserIdStore (copy), Players (copy)
 	local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
 	
 	if CurrentUserId == "" then
 		local LocalPlayer = Players.LocalPlayer
 		
-		return if LocalPlayer == nil or not (LocalPlayer.UserId > 0) then "default_userid" else tostring(LocalPlayer.UserId)
+		return if LocalPlayer == nil or LocalPlayer.UserId <= 0 then "default_userid" else tostring(LocalPlayer.UserId)
 	else
 		return CurrentUserId
 	end
@@ -36,12 +33,12 @@ local function now()
 	return Callback()
 end
 
-local function currentVersionKey(): string --[[ Line: 83 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(): string
 	-- upvalues: FIntNotificationsOrchestratorExposureTrackerVersionModule (copy)
 	return (tostring(FIntNotificationsOrchestratorExposureTrackerVersionModule))
 end
 
-local function emptyRecord()
+local _ = function()
 	return { count = 0, lastShownAt = 0, shownAt = {} }
 end
 
@@ -51,9 +48,9 @@ local function decodeShownAt(ShownAt)
 	end
 	local List = {}
 	
-	for _, Value in ShownAt do
-		if typeof(Value) == "number" then
-			table.insert(List, Value)
+	for _, value in ShownAt do
+		if typeof(value) == "number" then
+			table.insert(List, value)
 		end
 	end
 	return List
@@ -70,18 +67,18 @@ end
 
 local function decodeRecords(List)
 	-- upvalues: decodeRecord (copy)
-	local T = {}
+	local t = {}
 	
-	for i, Value in List do
+	for i, value in List do
 		if typeof(i) == "string" then
-			local DecodeRecordResult = decodeRecord(Value)
+			local DecodeRecordResult = decodeRecord(value)
 			
 			if DecodeRecordResult ~= nil then
-				T[i] = DecodeRecordResult
+				t[i] = DecodeRecordResult
 			end
 		end
 	end
-	return T
+	return t
 end
 
 local function readTracker()
@@ -99,23 +96,23 @@ local function readTracker()
 	if not Success or typeof(Result) ~= "table" then
 		return {}
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in Result do
+	for i, value in Result do
 		if typeof(i) == "string" then
-			T[i] = Value
+			t[i] = value
 		end
 	end
-	return T
+	return t
 end
 
-local function writeTracker(Input) --[[ Line: 163 | Recovered 9 calls inlined by the compiler ]]
+local _ = function(Input)
 	-- upvalues: SafeAppStorageService (copy), HttpService (copy)
 	SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Input))
 	SafeAppStorageService.flush()
 end
 
-local function dropOlderVersions(List): boolean --[[ Line: 170 | Recovered 8 calls inlined by the compiler ]]
+local _ = function(List): boolean
 	-- upvalues: FIntNotificationsOrchestratorExposureTrackerVersionModule (copy)
 	local Flag = false
 	
@@ -130,69 +127,130 @@ local function dropOlderVersions(List): boolean --[[ Line: 170 | Recovered 8 cal
 	return Flag
 end
 
-local function loadTracker()
-	-- upvalues: readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), dropOlderVersions (copy), writeTracker (copy)
+local _ = function()
+	-- upvalues: readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy)
 	local Tracker = readTracker()
-	if dropOlderVersions(Tracker) then
-		writeTracker(Tracker)
+	local Flag = false
+	
+	for i in Tracker do
+		local Number: number? = tonumber(i)
+		
+		if Number ~= nil and Number < FIntNotificationsOrchestratorExposureTrackerVersionModule then
+			Tracker[i] = nil
+			Flag = true
+		end
+	end
+	if Flag then
+		SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+		SafeAppStorageService.flush()
 	end
 	return Tracker
 end
 
-local function recordsForCurrentUser(p1)
-	-- upvalues: FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), LocalUserIdStore (copy), Players (copy), decodeRecords (copy), currentUserId (copy), currentVersionKey (copy)
-	local v1 = p1[currentVersionKey()]
+local function recordsForCurrentUser(Input)
+	-- upvalues: FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), LocalUserIdStore (copy), Players (copy), decodeRecords (copy)
+	local InputEntry = Input[tostring(FIntNotificationsOrchestratorExposureTrackerVersionModule)]
 	
-	if typeof(v1) ~= "table" then
+	if typeof(InputEntry) ~= "table" then
 		return {}
 	end
-	local CurrentUserIdResult: string = currentUserId()
-	local v2 = v1[CurrentUserIdResult]
+	local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+	local DefaultUserid = nil
 	
-	return if typeof(v2) == "table" then decodeRecords(v2) else {}
+	if CurrentUserId == "" then
+		local LocalPlayer = Players.LocalPlayer
+		DefaultUserid = if LocalPlayer == nil or LocalPlayer.UserId <= 0 then "default_userid" else tostring(LocalPlayer.UserId)
+	else
+		DefaultUserid = CurrentUserId
+	end
+	local InputEntry1 = InputEntry[DefaultUserid]
+	
+	return if typeof(InputEntry1) == "table" then decodeRecords(InputEntry1) else {}
 end
 
-local function readPersistedRecords()
-	-- upvalues: recordsForCurrentUser (copy), readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), dropOlderVersions (copy), writeTracker (copy)
+local _ = function()
+	-- upvalues: recordsForCurrentUser (copy), readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy)
 	local Tracker = readTracker()
-	if dropOlderVersions(Tracker) then
-		writeTracker(Tracker)
+	local Flag = false
+	
+	for i in Tracker do
+		local Number: number? = tonumber(i)
+		
+		if Number ~= nil and Number < FIntNotificationsOrchestratorExposureTrackerVersionModule then
+			Tracker[i] = nil
+			Flag = true
+		end
+	end
+	if Flag then
+		SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+		SafeAppStorageService.flush()
 	end
 	return (recordsForCurrentUser(Tracker))
 end
 
 local function writePersistedRecords(p1)
-	-- upvalues: readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), LocalUserIdStore (copy), Players (copy), currentUserId (copy), dropOlderVersions (copy), writeTracker (copy), currentVersionKey (copy)
+	-- upvalues: readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), LocalUserIdStore (copy), Players (copy)
 	local Tracker = readTracker()
-	if dropOlderVersions(Tracker) then
-		writeTracker(Tracker)
+	local Flag = false
+	
+	for i in Tracker do
+		local Number: number? = tonumber(i)
+		
+		if Number ~= nil and Number < FIntNotificationsOrchestratorExposureTrackerVersionModule then
+			Tracker[i] = nil
+			Flag = true
+		end
 	end
-	local CurrentVersionKeyResult: string = currentVersionKey()
-	local T = {}
-	local TrackerEntry = Tracker[CurrentVersionKeyResult]
+	if Flag then
+		SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+		SafeAppStorageService.flush()
+	end
+	local Text = tostring(FIntNotificationsOrchestratorExposureTrackerVersionModule)
+	local t = {}
+	local TrackerEntry = Tracker[Text]
 	
 	if typeof(TrackerEntry) == "table" then
-		for i, Value in TrackerEntry do
-			if typeof(i) == "string" then
-				T[i] = Value
+		for i1, value in TrackerEntry do
+			if typeof(i1) == "string" then
+				t[i1] = value
 			end
 		end
 	end
-	local CurrentUserIdResult: string = currentUserId()
-	T[CurrentUserIdResult] = p1
-	Tracker[CurrentVersionKeyResult] = T
-	writeTracker(Tracker)
+	local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+	local DefaultUserid = nil
+	
+	if CurrentUserId == "" then
+		local LocalPlayer = Players.LocalPlayer
+		DefaultUserid = if LocalPlayer == nil or LocalPlayer.UserId <= 0 then "default_userid" else tostring(LocalPlayer.UserId)
+	else
+		DefaultUserid = CurrentUserId
+	end
+	t[DefaultUserid] = p1
+	Tracker[Text] = t
+	SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+	SafeAppStorageService.flush()
 end
 
 local function initialize()
-	-- upvalues: readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), dropOlderVersions (copy), writeTracker (copy)
+	-- upvalues: readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy)
 	local Tracker = readTracker()
-	if dropOlderVersions(Tracker) then
-		writeTracker(Tracker)
+	local Flag = false
+	
+	for i in Tracker do
+		local Number: number? = tonumber(i)
+		
+		if Number ~= nil and Number < FIntNotificationsOrchestratorExposureTrackerVersionModule then
+			Tracker[i] = nil
+			Flag = true
+		end
+	end
+	if Flag then
+		SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+		SafeAppStorageService.flush()
 	end
 end
 
-local function snapshot(p2) --[[ Line: 228 | Recovered 5 calls inlined by the compiler ]]
+local _ = function(p2)
 	return if p2 == nil then { count = 0, lastShownAt = 0, shownAt = {} } else {
 		count = p2.count,
 		lastShownAt = p2.lastShownAt,
@@ -200,23 +258,23 @@ local function snapshot(p2) --[[ Line: 228 | Recovered 5 calls inlined by the co
 	}
 end
 
-local function retainRecent(ShownAt, LastShownAt, Seconds) --[[ Line: 239 | Recovered 2 calls inlined by the compiler ]]
-	local LastShownAtDelta = LastShownAt - Seconds
-	local List = {}
+local _ = function(List, p2, p3)
+	local v1 = p2 - p3
+	local List1 = {}
 	
-	for _, Value in ShownAt do
-		if LastShownAtDelta <= Value then
-			table.insert(List, Value)
+	for _, value in List do
+		if v1 <= value then
+			table.insert(List1, value)
 		end
 	end
-	return List
+	return List1
 end
 
-local function record(Key, p2)
-	-- upvalues: Callback (ref), SessionScopedSignal (copy), SessionScopedSignal2 (copy), recordsForCurrentUser (copy), readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), writePersistedRecords (copy), dropOlderVersions (copy), retainRecent (copy), writeTracker (copy), snapshot (copy)
+local function record(Key, p4)
+	-- upvalues: Callback (ref), SessionScopedSignal (copy), SessionScopedSignal2 (copy), recordsForCurrentUser (copy), readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), writePersistedRecords (copy)
 	local CallbackResult = Callback()
 	
-	if p2 == "session" then
+	if p4 == "session" then
 		local Copy = table.clone(SessionScopedSignal(false))
 		local Entry = Copy[Key]
 		Copy[Key] = {
@@ -229,63 +287,132 @@ local function record(Key, p2)
 		return
 	end
 	local Tracker = readTracker()
-	if dropOlderVersions(Tracker) then
-		writeTracker(Tracker)
+	local Flag = false
+	
+	for i in Tracker do
+		local Number: number? = tonumber(i)
+		
+		if Number ~= nil and Number < FIntNotificationsOrchestratorExposureTrackerVersionModule then
+			Tracker[i] = nil
+			Flag = true
+		end
+	end
+	if Flag then
+		SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+		SafeAppStorageService.flush()
 	end
 	local RecordsForCurrentUserResult = recordsForCurrentUser(Tracker)
 	local RecordsForCurrentUserResultEntry = RecordsForCurrentUserResult[Key]
-	local Config = if RecordsForCurrentUserResultEntry == nil then { count = 0, lastShownAt = 0, shownAt = {} } else snapshot(RecordsForCurrentUserResultEntry)
+	local Config = if RecordsForCurrentUserResultEntry == nil then { count = 0, lastShownAt = 0, shownAt = {} } elseif RecordsForCurrentUserResultEntry == nil then { count = 0, lastShownAt = 0, shownAt = {} } else {
+		count = RecordsForCurrentUserResultEntry.count,
+		lastShownAt = RecordsForCurrentUserResultEntry.lastShownAt,
+		shownAt = table.clone(RecordsForCurrentUserResultEntry.shownAt)
+	}
 	Config.count += 1
 	Config.lastShownAt = CallbackResult
 	
-	if typeof(p2) == "table" and p2.kind == "rolling" then
+	if typeof(p4) == "table" and p4.kind == "rolling" then
 		table.insert(Config.shownAt, CallbackResult)
-		Config.shownAt = retainRecent(Config.shownAt, CallbackResult, p2.seconds)
+		local CallbackResultDelta = CallbackResult - p4.seconds
+		local ShownAt = {}
+		
+		for _, value in Config.shownAt do
+			if CallbackResultDelta <= value then
+				table.insert(ShownAt, value)
+			end
+		end
+		Config.shownAt = ShownAt
 	end
 	RecordsForCurrentUserResult[Key] = Config
 	writePersistedRecords(RecordsForCurrentUserResult)
 end
 
-local function getExposure(p2, p3)
-	-- upvalues: SessionScopedSignal (copy), recordsForCurrentUser (copy), readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), dropOlderVersions (copy), writeTracker (copy), snapshot (copy)
-	if p3 == "session" then
-		local SessionScopedSignalResultEntry = SessionScopedSignal(false)[p2]
+local function getExposure(p5, p6)
+	-- upvalues: SessionScopedSignal (copy), recordsForCurrentUser (copy), readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy)
+	if p6 == "session" then
+		local SessionScopedSignalResultEntry = SessionScopedSignal(false)[p5]
 		
-		return snapshot(SessionScopedSignalResultEntry)
+		return if SessionScopedSignalResultEntry == nil then { count = 0, lastShownAt = 0, shownAt = {} } else {
+			count = SessionScopedSignalResultEntry.count,
+			lastShownAt = SessionScopedSignalResultEntry.lastShownAt,
+			shownAt = table.clone(SessionScopedSignalResultEntry.shownAt)
+		}
 	end
 	local Tracker = readTracker()
-	if dropOlderVersions(Tracker) then
-		writeTracker(Tracker)
-	end
-	local RecordsForCurrentUserResultEntry = recordsForCurrentUser(Tracker)[p2]
+	local Flag = false
 	
-	return snapshot(RecordsForCurrentUserResultEntry)
+	for i in Tracker do
+		local Number: number? = tonumber(i)
+		
+		if Number ~= nil and Number < FIntNotificationsOrchestratorExposureTrackerVersionModule then
+			Tracker[i] = nil
+			Flag = true
+		end
+	end
+	if Flag then
+		SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+		SafeAppStorageService.flush()
+	end
+	local RecordsForCurrentUserResultEntry = recordsForCurrentUser(Tracker)[p5]
+	
+	return if RecordsForCurrentUserResultEntry == nil then { count = 0, lastShownAt = 0, shownAt = {} } else {
+		count = RecordsForCurrentUserResultEntry.count,
+		lastShownAt = RecordsForCurrentUserResultEntry.lastShownAt,
+		shownAt = table.clone(RecordsForCurrentUserResultEntry.shownAt)
+	}
 end
 
-local function getCount(p2, p3)
-	-- upvalues: SessionScopedSignal (copy), recordsForCurrentUser (copy), readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), Callback (ref), dropOlderVersions (copy), retainRecent (copy), writeTracker (copy), snapshot (copy)
-	local SnapshotResult = nil
-	if p3 == "session" then
-		local SessionScopedSignalResultEntry = SessionScopedSignal(false)[p2]
-		SnapshotResult = snapshot(SessionScopedSignalResultEntry)
+local function getCount(p7, p8)
+	-- upvalues: SessionScopedSignal (copy), recordsForCurrentUser (copy), readTracker (copy), FIntNotificationsOrchestratorExposureTrackerVersionModule (copy), SafeAppStorageService (copy), HttpService (copy), Callback (ref)
+	local Config = nil
+	if p8 == "session" then
+		local SessionScopedSignalResultEntry = SessionScopedSignal(false)[p7]
+		Config = if SessionScopedSignalResultEntry == nil then { count = 0, lastShownAt = 0, shownAt = {} } else {
+			count = SessionScopedSignalResultEntry.count,
+			lastShownAt = SessionScopedSignalResultEntry.lastShownAt,
+			shownAt = table.clone(SessionScopedSignalResultEntry.shownAt)
+		}
 	else
 		local Tracker = readTracker()
-		if dropOlderVersions(Tracker) then
-			writeTracker(Tracker)
+		local Flag = false
+		
+		for i in Tracker do
+			local Number: number? = tonumber(i)
+			
+			if Number ~= nil and Number < FIntNotificationsOrchestratorExposureTrackerVersionModule then
+				Tracker[i] = nil
+				Flag = true
+			end
 		end
-		local RecordsForCurrentUserResultEntry = recordsForCurrentUser(Tracker)[p2]
-		SnapshotResult = snapshot(RecordsForCurrentUserResultEntry)
+		if Flag then
+			SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+			SafeAppStorageService.flush()
+		end
+		local RecordsForCurrentUserResultEntry = recordsForCurrentUser(Tracker)[p7]
+		Config = if RecordsForCurrentUserResultEntry == nil then { count = 0, lastShownAt = 0, shownAt = {} } else {
+			count = RecordsForCurrentUserResultEntry.count,
+			lastShownAt = RecordsForCurrentUserResultEntry.lastShownAt,
+			shownAt = table.clone(RecordsForCurrentUserResultEntry.shownAt)
+		}
 	end
-	if typeof(p3) ~= "table" or p3.kind ~= "rolling" then
-		return SnapshotResult.count
+	if typeof(p8) ~= "table" or p8.kind ~= "rolling" then
+		return Config.count
 	end
-	local ShownAt = SnapshotResult.shownAt
-	return #retainRecent(ShownAt, Callback(), p3.seconds)
+	local ShownAt = Config.shownAt
+	local CallbackResultDelta = Callback() - p8.seconds
+	local List = {}
+	
+	for _, value in ShownAt do
+		if CallbackResultDelta <= value then
+			table.insert(List, value)
+		end
+	end
+	return #List
 end
 
-local function setNowForTesting(p2)
+local function setNowForTesting(p9)
 	-- upvalues: Callback (ref), systemNow (copy)
-	Callback = p2 or systemNow
+	Callback = p9 or systemNow
 end
 
 local function resetForTesting()
@@ -295,8 +422,19 @@ local function resetForTesting()
 end
 
 local Tracker = readTracker()
-if dropOlderVersions(Tracker) then
-	writeTracker(Tracker)
+local Flag = false
+
+for i in Tracker do
+	local Number: number? = tonumber(i)
+	
+	if Number ~= nil and Number < FIntNotificationsOrchestratorExposureTrackerVersionModule then
+		Tracker[i] = nil
+		Flag = true
+	end
+end
+if Flag then
+	SafeAppStorageService.setItem("NotificationsOrchestratorGlobalTracker", HttpService:JSONEncode(Tracker))
+	SafeAppStorageService.flush()
 end
 return {
 	STORAGE_KEY = "NotificationsOrchestratorGlobalTracker",

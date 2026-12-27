@@ -1,13 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-return function(Callback, p1)
+﻿return function(Callback, p1)
 	return function(p2, ...)
 		-- upvalues: p1 (copy), Callback (copy)
-		if p2 == p1 then
-			return Callback(p1, ...)
-		else
-			return Callback(p1, p2, ...)
-		end
+		return if p2 == p1 then Callback(p1, ...) else Callback(p1, p2, ...)
 	end
 end

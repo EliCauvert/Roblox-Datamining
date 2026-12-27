@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local _ = require(script.Parent.Types.model)
+﻿local _ = require(script.Parent.Types.model)
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
 
-local function isAmount(A: number): boolean
-	return typeof(A) == "number" and A >= 0 and A <= 9007199254740991
+local function _(p1: number): boolean
+	return typeof(p1) == "number" and p1 >= 0 and p1 <= 9007199254740991
 end
 
 return function(p1)

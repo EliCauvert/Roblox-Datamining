@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,25 +12,6 @@ local Orientation = FoundationModule.Enums.Orientation
 
 return function(p1)
 	-- upvalues: ReactModule (copy), View (copy), FoundationModule (copy), AvatarPreviewContainerModule (copy), Orientation (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy)
-	local Element = if p1.previewProps == nil and p1.hasLoadFailed then ReactModule.createElement(View, { tag = "size-full padding-medium" }, {
-		ErrorState = ReactModule.createElement(FoundationModule.Empty, {
-			testId = "avatar-workshop-add-avatar-dialog-load-failed",
-			text = p1.previewFailedText,
-			button = { text = p1.tryAgainText, onActivated = p1.onRetryLoad }
-		})
-	}) elseif p1.previewProps == nil then ReactModule.createElement(View, {
-		tag = "row align-x-center align-y-center size-full",
-		testId = "avatar-workshop-add-avatar-dialog-preview-loading"
-	}, {
-		Loading = ReactModule.createElement(FoundationModule.Loading)
-	}) elseif p1.hasPreviewFailed then ReactModule.createElement(View, { tag = "size-full padding-medium" }, {
-		ErrorState = ReactModule.createElement(FoundationModule.Empty, {
-			testId = "avatar-workshop-add-avatar-dialog-preview-failed",
-			text = p1.previewFailedText,
-			button = { text = p1.tryAgainText, onActivated = p1.onRetryPreview }
-		})
-	}) else ReactModule.createElement(AvatarPreviewContainerModule, p1.previewProps)
-	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		hasBackdrop = true,
@@ -53,7 +31,26 @@ return function(p1)
 					AspectType = Enum.AspectType.ScaleWithParentSize,
 					DominantAxis = Enum.DominantAxis.Width
 				}
-			}, { Preview = Element })
+			}, {
+				Preview = if p1.previewProps == nil and p1.hasLoadFailed then ReactModule.createElement(View, { tag = "size-full padding-medium" }, {
+					ErrorState = ReactModule.createElement(FoundationModule.Empty, {
+						testId = "avatar-workshop-add-avatar-dialog-load-failed",
+						text = p1.previewFailedText,
+						button = { text = p1.tryAgainText, onActivated = p1.onRetryLoad }
+					})
+				}) elseif p1.previewProps == nil then ReactModule.createElement(View, {
+					tag = "row align-x-center align-y-center size-full",
+					testId = "avatar-workshop-add-avatar-dialog-preview-loading"
+				}, {
+					Loading = ReactModule.createElement(FoundationModule.Loading)
+				}) elseif p1.hasPreviewFailed then ReactModule.createElement(View, { tag = "size-full padding-medium" }, {
+					ErrorState = ReactModule.createElement(FoundationModule.Empty, {
+						testId = "avatar-workshop-add-avatar-dialog-preview-failed",
+						text = p1.previewFailedText,
+						button = { text = p1.tryAgainText, onActivated = p1.onRetryPreview }
+					})
+				}) else ReactModule.createElement(AvatarPreviewContainerModule, p1.previewProps)
+			})
 		}),
 		DialogActions = ReactModule.createElement(Dialog.Actions, {
 			LayoutOrder = 1,

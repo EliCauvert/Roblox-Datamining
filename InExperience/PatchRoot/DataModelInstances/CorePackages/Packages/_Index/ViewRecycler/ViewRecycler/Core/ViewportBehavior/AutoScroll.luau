@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local AutoScrollPolicyModule = require(ViewRecycler.Core.Enums.AutoScrollPolicy)
 local AutoScrollTargetModule = require(ViewRecycler.Core.Enums.AutoScrollTarget)
 local _ = require(ViewRecycler.Core.Types)
-local Module = {
+local AutoScrollModule = {
 	followedEdge = function(WhenAtEnd)
 		-- upvalues: AutoScrollPolicyModule (copy), AutoScrollTargetModule (copy)
 		return if WhenAtEnd == AutoScrollPolicyModule.WhenAtStart then AutoScrollTargetModule.Start elseif WhenAtEnd == AutoScrollPolicyModule.WhenAtEnd then AutoScrollTargetModule.End else nil
@@ -16,25 +13,25 @@ local Module = {
 	end
 }
 
-function Module.validate(p1)
-	-- upvalues: Module (copy)
-	assert(p1 == nil or Module.followedEdge(p1) ~= nil, "Virtualizer: autoScrollOnChange must be AutoScrollPolicy.WhenAtStart or AutoScrollPolicy.WhenAtEnd")
+function AutoScrollModule.validate(p1)
+	-- upvalues: AutoScrollModule (copy)
+	assert(p1 == nil or AutoScrollModule.followedEdge(p1) ~= nil, "Virtualizer: autoScrollOnChange must be AutoScrollPolicy.WhenAtStart or AutoScrollPolicy.WhenAtEnd")
 end
 
-function Module.resolveTarget(p1, p2, p3)
-	-- upvalues: Module (copy)
-	local FollowedEdgeResult = Module.followedEdge(p1)
+function AutoScrollModule.resolveTarget(p1, p2, p3)
+	-- upvalues: AutoScrollModule (copy)
+	local FollowedEdgeResult = AutoScrollModule.followedEdge(p1)
 	
-	return FollowedEdgeResult ~= nil and Module.distanceFromEdge(FollowedEdgeResult, p2) <= p3 and FollowedEdgeResult
+	return FollowedEdgeResult ~= nil and AutoScrollModule.distanceFromEdge(FollowedEdgeResult, p2) <= p3 and FollowedEdgeResult
 end
 
-function Module.getTargetOffset(Start, p1, p2): number
+function AutoScrollModule.getTargetOffset(Start, p1, p2): number
 	-- upvalues: AutoScrollTargetModule (copy)
 	return if Start == AutoScrollTargetModule.Start then 0 else math.max(0, p1 - p2)
 end
 
-function Module.create()
-	-- upvalues: Module (copy)
+function AutoScrollModule.create()
+	-- upvalues: AutoScrollModule (copy)
 	local v1 = nil
 	local Flag = false
 	
@@ -66,29 +63,27 @@ function Module.create()
 			Flag = true
 		end,
 		getSettleOffset = function(p1, p2)
-			-- upvalues: v1 (ref), Module (upval)
+			-- upvalues: v1 (ref), AutoScrollModule (upval)
 			local v2 = v1
 			
-			if v2 == nil then
-				return nil
-			else
-				return Module.getTargetOffset(v2, p1, p2)
-			end
+			return if v2 == nil then nil else AutoScrollModule.getTargetOffset(v2, p1, p2)
 		end,
 		onScrollOffsetChanged = function(p1, p2, p3)
-			-- upvalues: v1 (ref), Module (upval), Flag (ref)
+			-- upvalues: v1 (ref), AutoScrollModule (upval), Flag (ref)
 			local v2 = v1
 			
-			if v2 ~= nil and Module.distanceFromEdge(v2, p1) <= p2 then return end
-			if p3 ~= nil and Module.distanceFromEdge(p3, p1) <= p2 then
-				Flag = Flag and p3 == v1
-				v1 = p3
-			else
+			if v2 ~= nil and AutoScrollModule.distanceFromEdge(v2, p1) <= p2 then return end
+			if p3 == nil or AutoScrollModule.distanceFromEdge(p3, p1) > p2 then
 				Flag = Flag and v1 == nil
 				v1 = nil
+				
+				return
+			else
+				Flag = Flag and p3 == v1
+				v1 = p3
 			end
 		end
 	}
 end
 
-return Module
+return AutoScrollModule

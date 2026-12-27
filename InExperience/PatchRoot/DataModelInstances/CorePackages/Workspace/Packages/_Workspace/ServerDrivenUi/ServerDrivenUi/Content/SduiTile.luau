@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 23.6ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
+﻿local ContentProvider = game:GetService("ContentProvider")
 local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local ReactModule = require(Parent.React)
@@ -10,26 +7,23 @@ local GetInputModeStoreFunction = ResponsiveModule.GetInputModeStore
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
-local UIBloxModule = require(Parent.UIBlox)
 local CryoModule = require(Parent.Cryo)
-local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
+local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
 local TextSizeModule = require(Parent.TextSize)
-local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SignalsReactModule = require(Parent.SignalsReact)
-local GetSduiComponentWrapperFunction = SduiCoreSystemModule.getSduiComponentWrapper
+local GetSduiComponentWrapperFunction = require(Parent.SduiCoreSystem).getSduiComponentWrapper
 local HoldDetector = require(Parent.HoldToPlay).HoldDetector
 local SduiDefaultTileImageModule = require(script.Parent.SduiDefaultTileImage)
 local UseTileHoldActionModule = require(script.Parent.useTileHoldAction)
 local FFlagSduiTileDisableLegacyHover = require(ServerDrivenUi.Flags).FFlagSduiTileDisableLegacyHover
 local FFlagSduiGameTileEnableHoverInVR = require(Parent.SharedFlags).FFlagSduiGameTileEnableHoverInVR
 local FFlagLuaAppHomePageFirstImageLoadObserver = require(Parent.SharedFlags).FFlagLuaAppHomePageFirstImageLoadObserver
-local FFlagSduiPreloadImageClientHint = require(Parent.SharedFlags).FFlagSduiPreloadImageClientHint
 local FFlagSduiTileThumbnailPadding = require(Parent.SharedFlags).FFlagSduiTileThumbnailPadding
 local FFlagLuaAppSduiGameTileFeedback = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileFeedback
 local FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay = require(Parent.SharedFlags).FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay
 local SduiTileInsetImageModule = require(script.Parent.SduiTileInsetImage)
-local T = {}
-local IsRobloxContentUrl = if FFlagSduiPreloadImageClientHint then require(Parent.SduiSharedUtilities).isRobloxContentUrl else function(Text: string): boolean
+local t = {}
+local IsRobloxContentUrl = if require(Parent.SharedFlags).FFlagSduiPreloadImageClientHint then require(Parent.SduiSharedUtilities).isRobloxContentUrl else function(Text: string): boolean
 	return string.match(Text, "^rbxthumb://") ~= nil or string.match(Text, "^rbxasset") ~= nil
 end
 
@@ -70,25 +64,21 @@ end
 
 local function DirectionalFocusThumbnailOverlay(p1)
 	-- upvalues: SignalsReactModule (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), ReactModule (copy), GetSduiComponentWrapperFunction (copy)
-	if SignalsReactModule.useSignalState(GetInputModeStoreFunction(false).getLastInputType) == ResponsiveModule.Input.Directional then
-		return ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			ZIndex = 2,
-			Size = UDim2.fromScale(1, 1)
-		}, {
-			Content = ReactModule.createElement(GetSduiComponentWrapperFunction(p1.componentConfig), {
-				debugName = "SduiTile.FocusThumbnailOverlay",
-				componentConfig = p1.componentConfig,
-				sduiContext = p1.sduiContext
-			})
+	return if SignalsReactModule.useSignalState(GetInputModeStoreFunction(false).getLastInputType) == ResponsiveModule.Input.Directional then ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		ZIndex = 2,
+		Size = UDim2.fromScale(1, 1)
+	}, {
+		Content = ReactModule.createElement(GetSduiComponentWrapperFunction(p1.componentConfig), {
+			debugName = "SduiTile.FocusThumbnailOverlay",
+			componentConfig = p1.componentConfig,
+			sduiContext = p1.sduiContext
 		})
-	else
-		return nil
-	end
+	}) else nil
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), IsRobloxContentUrl (copy), ContentProvider (copy), TextSizeModule (copy), UseTokensFunction (copy), FFlagSduiGameTileEnableHoverInVR (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay (copy), UseTileHoldActionModule (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiTileDisableLegacyHover (copy), SduiTileInsetImageModule (copy), FFlagSduiTileThumbnailPadding (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), ImageSetLabel (copy), SduiDefaultTileImageModule (copy), GetSduiComponentWrapperFunction (copy), DirectionalFocusThumbnailOverlay (copy), maybeLayoutForButton (copy), NormalizeFontFaceFunction (copy), CryoModule (copy), T (copy), HoldDetector (copy)
+	-- upvalues: ReactModule (copy), IsRobloxContentUrl (copy), ContentProvider (copy), TextSizeModule (copy), UseTokensFunction (copy), FFlagSduiGameTileEnableHoverInVR (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay (copy), UseTileHoldActionModule (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiTileDisableLegacyHover (copy), SduiTileInsetImageModule (copy), FFlagSduiTileThumbnailPadding (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), ImageSetLabel (copy), SduiDefaultTileImageModule (copy), GetSduiComponentWrapperFunction (copy), DirectionalFocusThumbnailOverlay (copy), maybeLayoutForButton (copy), NormalizeFontFaceFunction (copy), CryoModule (copy), t (copy), HoldDetector (copy)
 	local LayoutOrder = p1.layoutOrder
 	local AnchorPoint = p1.anchorPoint
 	local AutomaticSize = p1.automaticSize
@@ -115,12 +105,12 @@ return ReactModule.memo(function(p1)
 	local CornerRadius = p1.cornerRadius or UseTokensResult.Radius.Medium
 	local TitleFont = p1.titleFont or UseTokensResult.Typography.TitleMedium
 	local Emphasis = UseTokensResult.Color.Content.Emphasis
-	local CeiledTitleLines = math.ceil(TitleLines * (TitleFont.LineHeight * TitleFont.FontSize + TextSizeOffset))
+	local Ceiled = math.ceil(TitleLines * (TitleFont.LineHeight * TitleFont.FontSize + TextSizeOffset))
 	local HasCtaButtonComponent = p1.ctaButtonComponent ~= nil
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local IsContained = p1.isContained
-	local BackgroundStyle = nil
 	local BackgroundStyleColor3 = nil
+	local BackgroundStyle = nil
 	
 	if p1.backgroundStyle == nil then
 		BackgroundStyle = UseTokensResult.Color.Surface.Surface_100
@@ -243,10 +233,9 @@ return ReactModule.memo(function(p1)
 		UseResult5 = ReactModule.useCallback(function()
 			-- upvalues: p1 (copy), UseRefResult (copy)
 			if p1.onTouchLongPress and not p1.isDisabled then
-				local Current = UseRefResult.current
 				UseRefResult.current = true
 				
-				if not Current then
+				if not UseRefResult.current then
 					p1.onTouchLongPress()
 				end
 			end
@@ -384,7 +373,7 @@ return ReactModule.memo(function(p1)
 			}),
 			["1_Title"] = if p1.titleComponent then p1.titleComponent elseif p1.titleText and p1.titleText ~= "" then ReactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 0, CeiledTitleLines),
+				Size = UDim2.new(1, 0, 0, Ceiled),
 				Text = p1.titleText,
 				FontFace = NormalizeFontFaceFunction(TitleFont.Font),
 				TextSize = TitleFont.FontSize,
@@ -423,7 +412,7 @@ return ReactModule.memo(function(p1)
 				ExtraOverflow = p1.renderLegacyHoverState(Offset, BackgroundStyleColor3, CornerRadius)
 			}) else nil
 		}, p1.ctaButtonComponent, UseTokensResult.Gap.Small, if IsContained then ContainmentPadding else 0, v1))),
-		ExtraChildren = if p1.focusNavActionsComponent or p1.children then ReactModule.createElement(ReactModule.Fragment, nil, CryoModule.Dictionary.join(p1.children or T, { focusNavActions = p1.focusNavActionsComponent })) else nil,
+		ExtraChildren = if p1.focusNavActionsComponent or p1.children then ReactModule.createElement(ReactModule.Fragment, nil, CryoModule.Dictionary.join(p1.children or t, { focusNavActions = p1.focusNavActionsComponent })) else nil,
 		HoldDetector = if UseTileHoldActionModuleResult and UseTileHoldActionModuleResult.holdDetectorProps then ReactModule.createElement(HoldDetector, UseTileHoldActionModuleResult.holdDetectorProps) else nil
 	})
 end)

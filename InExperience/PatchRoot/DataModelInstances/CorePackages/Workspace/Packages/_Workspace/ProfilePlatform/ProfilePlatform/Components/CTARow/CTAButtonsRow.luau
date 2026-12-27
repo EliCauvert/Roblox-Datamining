@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local _ = require(ProfilePlatform.Components.CTARow.Types)
 local _ = require(ProfilePlatform.Common.Enums)
@@ -20,27 +17,14 @@ return function(p1)
 	local UseTokensResult = if FFlagEnableProfilePlatformDisabledReasonTextModule then UseTokensFunction() else nil
 	local UseMemoResult = if FFlagEnableProfilePlatformDisabledReasonTextModule then ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
-		for _, Value in p1.buttonList do
-			if Value.disabledReason then
-				return Value.disabledReason
+		for _, value in p1.buttonList do
+			if value.disabledReason then
+				return value.disabledReason
 			end
 		end
 		return nil
 	end, { p1.buttonList }) else nil
 	local UseDisabledReasonTextModuleResult = if FFlagEnableProfilePlatformDisabledReasonTextModule then UseDisabledReasonTextModule(UseMemoResult) else nil
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), CTAButtonModule (upval), PopoverAlign (upval)
-		local Elements = {}
-		
-		for LayoutOrder, ButtonItem in p1.buttonList do
-			Elements[`CTAButton_{LayoutOrder}`] = ReactModule.createElement(CTAButtonModule, {
-				buttonItem = ButtonItem,
-				layoutOrder = LayoutOrder,
-				align = if LayoutOrder <= #p1.buttonList / 2 then PopoverAlign.Start else PopoverAlign.End
-			})
-		end
-		return Elements
-	end, { p1.buttonList })
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-small size-full-0 auto-y",
@@ -49,7 +33,19 @@ return function(p1)
 		ButtonRow = ReactModule.createElement(View, {
 			tag = "row gap-small size-full-0 auto-y",
 			LayoutOrder = 0
-		}, UseMemoResult1),
+		}, (ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), ReactModule (upval), CTAButtonModule (upval), PopoverAlign (upval)
+			local Elements = {}
+			
+			for LayoutOrder, ButtonItem in p1.buttonList do
+				Elements[`CTAButton_{LayoutOrder}`] = ReactModule.createElement(CTAButtonModule, {
+					buttonItem = ButtonItem,
+					layoutOrder = LayoutOrder,
+					align = if LayoutOrder <= #p1.buttonList / 2 then PopoverAlign.Start else PopoverAlign.End
+				})
+			end
+			return Elements
+		end, { p1.buttonList }))),
 		DisabledReasonText = if FFlagEnableProfilePlatformDisabledReasonTextModule and UseDisabledReasonTextModuleResult and UseTokensResult then ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			TextWrapped = true,

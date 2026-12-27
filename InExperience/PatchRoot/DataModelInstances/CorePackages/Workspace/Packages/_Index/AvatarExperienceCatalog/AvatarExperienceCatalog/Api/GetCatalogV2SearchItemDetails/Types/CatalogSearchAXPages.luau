@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local _ = require(script.Parent.AXPagesTypes)
+﻿local _ = require(script.Parent.AXPagesTypes)
 local AXPagesImplModule = require(script.Parent.AXPagesImpl)
 local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local _ = require(AvatarExperienceCatalog.Parent.LuauPolyfill)

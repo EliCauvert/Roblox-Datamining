@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local List = {
+﻿local list = {
 	{ 192, 591 },
 	{ 880, 1023 },
 	{ 1024, 1327 },
@@ -15,15 +12,15 @@ local List = {
 }
 
 local function isWordCodepoint(Codepoint: number): boolean
-	-- upvalues: List (copy)
+	-- upvalues: list (copy)
 	if Codepoint < 128 then
 		return string.find(string.char(Codepoint), "[%w_]") ~= nil
 	end
 	if Codepoint == 215 or Codepoint == 247 then
 		return false
 	end
-	for _, Value in List do
-		if Value[1] <= Codepoint and Codepoint <= Value[2] then
+	for _, value in list do
+		if value[1] <= Codepoint and Codepoint <= value[2] then
 			return true
 		end
 	end
@@ -43,32 +40,34 @@ local function isWordBefore(Text: string, EndIndex: number, HasLength)
 	end
 end
 
-local function isWordAt(Text: string, Index: number, p1)
+local function _(Text: string, Index: number, p1)
 	-- upvalues: isWordCodepoint (copy)
 	return #Text >= Index and (if p1 then isWordCodepoint(utf8.codepoint(Text, Index)) else string.find(string.sub(Text, Index, Index), "[%w_]") ~= nil)
 end
 
-local function stripEmphasis(Text: string, Str): string
+local function stripEmphasis(Text: string, p1): string
 	-- upvalues: isWordBefore (copy), isWordCodepoint (copy)
 	local HasLength = utf8.len(Text) ~= nil
-	local Text1: string = `{Str}+([^{Str}%s][^{Str}]-){Str}+`
+	local Text1: string = `{p1}+([^{p1}%s][^{p1}]-){p1}+`
 	local List = {}
 	local StartIndex = 1
 	while true do
 		local StartIndex1, EndIndex, FoundAt3 = string.find(Text, Text1, StartIndex)
 		if StartIndex1 == nil or (EndIndex == nil or FoundAt3 == nil) then break end
-		if not isWordBefore(Text, StartIndex1, HasLength) then
+		local IsWordBefore = isWordBefore(Text, StartIndex1, HasLength)
+		
+		if not IsWordBefore then
 			local Index = EndIndex + 1
-			
-			if #Text < Index or not (if HasLength then isWordCodepoint(utf8.codepoint(Text, Index)) else string.find(string.sub(Text, Index, Index), "[%w_]") ~= nil) then
-				table.insert(List, (string.sub(Text, StartIndex, StartIndex1 - 1)))
-				table.insert(List, FoundAt3)
-				StartIndex = EndIndex + 1
-				continue
-			end
+			IsWordBefore = Index <= #Text and (if HasLength then isWordCodepoint(utf8.codepoint(Text, Index)) else string.find(string.sub(Text, Index, Index), "[%w_]") ~= nil)
 		end
-		table.insert(List, (string.sub(Text, StartIndex, StartIndex1)))
-		StartIndex = StartIndex1 + 1
+		if IsWordBefore then
+			table.insert(List, (string.sub(Text, StartIndex, StartIndex1)))
+			StartIndex = StartIndex1 + 1
+		else
+			table.insert(List, (string.sub(Text, StartIndex, StartIndex1 - 1)))
+			table.insert(List, FoundAt3)
+			StartIndex = EndIndex + 1
+		end
 	end
 	table.insert(List, (string.sub(Text, StartIndex)))
 	

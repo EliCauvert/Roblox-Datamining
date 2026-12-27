@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ViewModule = require(Foundation.Components.View)
 local _ = require(Foundation.Enums.PaginationSize)
@@ -9,7 +6,7 @@ local PaginationDirectionModule = require(Foundation.Enums.PaginationDirection)
 local NavButtonModule = require(script.Parent.NavButton)
 local PaginationSlotsUtilsModule = require(script.Parent.Parent.paginationSlotsUtils)
 local _ = require(script.Parent.Parent.usePaginationSelectionChain)
-local Data = {
+local config = {
 	start = {
 		PaginationDirectionModule.First,
 		PaginationDirectionModule.Backward
@@ -19,39 +16,39 @@ local Data = {
 		PaginationDirectionModule.Last
 	}
 }
-local Config = { start = "left-nav", ["end"] = "right-nav" }
+local config1 = { start = "left-nav", ["end"] = "right-nav" }
 
-local function shouldShowNavButton(Direction, Frame) --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
+local function _(First, p1)
 	-- upvalues: PaginationDirectionModule (copy)
-	return Direction ~= PaginationDirectionModule.First and Direction ~= PaginationDirectionModule.Last or Frame.hasFirstLastButtons
+	return First ~= PaginationDirectionModule.First and First ~= PaginationDirectionModule.Last or p1.hasFirstLastButtons
 end
 
-local function getIsDisabled(Direction, Frame) --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Backward, p1)
 	-- upvalues: PaginationDirectionModule (copy)
-	return if Direction == PaginationDirectionModule.First then Frame.isFirstDisabled elseif Direction == PaginationDirectionModule.Backward then Frame.isBackDisabled elseif Direction == PaginationDirectionModule.Forward then Frame.isForwardDisabled else Frame.isLastDisabled
+	return if Backward == PaginationDirectionModule.First then p1.isFirstDisabled elseif Backward == PaginationDirectionModule.Backward then p1.isBackDisabled elseif Backward == PaginationDirectionModule.Forward then p1.isForwardDisabled else p1.isLastDisabled
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: Data (copy), PaginationDirectionModule (copy), PaginationSlotsUtilsModule (copy), ReactModule (copy), NavButtonModule (copy), ViewModule (copy), Config (copy), shouldShowNavButton (copy), getIsDisabled (copy)
-	local Entry = Data[Frame.side]
+	-- upvalues: config (copy), PaginationDirectionModule (copy), PaginationSlotsUtilsModule (copy), ReactModule (copy), NavButtonModule (copy), ViewModule (copy), config1 (copy)
+	local Entry = config[Frame.side]
 	local Elements = {}
 	local LayoutOrder = 0
 	
 	for i = 1, #Entry do
 		local Entry1 = Entry[i]
 		
-		if shouldShowNavButton(Entry1, Frame) then
+		if Entry1 ~= PaginationDirectionModule.First and Entry1 ~= PaginationDirectionModule.Last or Frame.hasFirstLastButtons then
 			LayoutOrder += 1
-			local NavSlotId = PaginationSlotsUtilsModule.NAV_SLOT_IDS[Entry1]
-			local SlotBindings = Frame.selection.getSlotBindings(NavSlotId)
+			local NAVSLOTID = PaginationSlotsUtilsModule.NAV_SLOT_IDS[Entry1]
+			local SlotBindings = Frame.selection.getSlotBindings(NAVSLOTID)
 			Elements[Entry1] = ReactModule.createElement(NavButtonModule, {
 				baseTestId = Frame.testId,
 				slotSize = Frame.size,
 				direction = Entry1,
-				isDisabled = getIsDisabled(Entry1, Frame),
+				isDisabled = if Entry1 == PaginationDirectionModule.First then Frame.isFirstDisabled elseif Entry1 == PaginationDirectionModule.Backward then Frame.isBackDisabled elseif Entry1 == PaginationDirectionModule.Forward then Frame.isForwardDisabled else Frame.isLastDisabled,
 				LayoutOrder = LayoutOrder,
 				onDirectionActivated = Frame.onDirectionActivated,
-				ref = Frame.selection.getSlotRef(NavSlotId),
+				ref = Frame.selection.getSlotRef(NAVSLOTID),
 				Selectable = SlotBindings.Selectable,
 				NextSelectionLeft = SlotBindings.NextSelectionLeft,
 				NextSelectionRight = SlotBindings.NextSelectionRight,
@@ -63,6 +60,6 @@ return ReactModule.memo(function(Frame)
 	return ReactModule.createElement(ViewModule, {
 		tag = "row gap-xsmall auto-xy",
 		LayoutOrder = Frame.LayoutOrder,
-		testId = `{Frame.testId}--{Config[Frame.side]}`
+		testId = `{Frame.testId}--{config1[Frame.side]}`
 	}, Elements)
 end)

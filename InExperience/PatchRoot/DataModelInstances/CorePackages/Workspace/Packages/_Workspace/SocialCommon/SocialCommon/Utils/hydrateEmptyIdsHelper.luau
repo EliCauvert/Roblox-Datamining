@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script:FindFirstAncestor("SocialCommon").Parent
+﻿local Parent = script:FindFirstAncestor("SocialCommon").Parent
 local PromiseModule = require(Parent.Promise)
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.LuauPolyfill)

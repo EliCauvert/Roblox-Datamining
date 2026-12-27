@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
 
 return function()
@@ -12,14 +9,14 @@ return function()
 	end)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2 (copy), UserInputService (upval)
-		local function update() --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
+		local function update()
 			-- upvalues: UseStateResult2 (upval), UserInputService (upval)
 			UseStateResult2(if UserInputService.OnScreenKeyboardVisible then UserInputService.OnScreenKeyboardSize.Y else 0)
 		end
 		
 		local Connection = UserInputService:GetPropertyChangedSignal("OnScreenKeyboardVisible"):Connect(update)
 		local Connection1 = UserInputService:GetPropertyChangedSignal("OnScreenKeyboardSize"):Connect(update)
-		update()
+		UseStateResult2(if UserInputService.OnScreenKeyboardVisible then UserInputService.OnScreenKeyboardSize.Y else 0)
 		
 		return function()
 			-- upvalues: Connection (copy), Connection1 (copy)

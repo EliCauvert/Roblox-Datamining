@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
 local StyledTextLabel = require(Parent.UIBlox).App.Text.StyledTextLabel
 local LineItemLayoutModule = require(script.Parent.LineItemLayout)
-local PriceDeprecatedModule = require(script.Parent.Price_DEPRECATED)
+local PriceDEPRECATEDModule = require(script.Parent.Price_DEPRECATED)
 local PriceBoxLineVariantEnumModule = require(BulkPurchaseApp.Enums.PriceBoxLineVariantEnum)
 
 return function(Frame)
-	-- upvalues: UseDesignTokensFunction (copy), PriceBoxLineVariantEnumModule (copy), ReactModule (copy), LineItemLayoutModule (copy), StyledTextLabel (copy), PriceDeprecatedModule (copy)
+	-- upvalues: UseDesignTokensFunction (copy), PriceBoxLineVariantEnumModule (copy), ReactModule (copy), LineItemLayoutModule (copy), StyledTextLabel (copy), PriceDEPRECATEDModule (copy)
 	local UseDesignTokensResult = UseDesignTokensFunction()
-	local Data = if Frame.variant == PriceBoxLineVariantEnumModule.Danger then {
+	local Config = if Frame.variant == PriceBoxLineVariantEnumModule.Danger then {
 		LineHeight = UseDesignTokensResult.Typography.BodyLarge.LineHeight,
 		Font = UseDesignTokensResult.Typography.TitleLarge.Font,
 		FontSize = UseDesignTokensResult.Typography.BodyLarge.FontSize,
@@ -24,13 +21,13 @@ return function(Frame)
 	return ReactModule.createElement(LineItemLayoutModule, {
 		LayoutOrder = Frame.LayoutOrder,
 		startSlot = ReactModule.createElement(StyledTextLabel, {
-			fontStyle = Data,
+			fontStyle = Config,
 			colorStyle = Emphasis,
 			text = Frame.text
 		}),
-		endSlot = ReactModule.createElement(PriceDeprecatedModule, {
+		endSlot = ReactModule.createElement(PriceDEPRECATEDModule, {
 			colorStyle = Emphasis,
-			fontStyle = Data,
+			fontStyle = Config,
 			amount = Frame.amount
 		})
 	})

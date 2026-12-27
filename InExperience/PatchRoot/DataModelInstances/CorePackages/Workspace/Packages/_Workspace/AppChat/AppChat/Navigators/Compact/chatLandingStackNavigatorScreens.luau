@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local SquadQuickStartExperimentation = require(Parent.SocialExperiments).SquadQuickStartExperimentation
 local EnumScreensModule = require(AppChat.EnumScreens)
@@ -14,7 +11,6 @@ local EditChatMembersScreenModule = require(AppChat.Components.EditChatMembers.E
 local SquadInviteFriendsScreenModule = require(AppChat.Components.Squads.SquadInviteFriendsScreen)
 local SquadLobbyScreenModule = require(AppChat.Components.Squads.SquadLobbyScreen)
 local QuickStartSquadInviteFriendsScreenModule = require(AppChat.Components.Squads.QuickStartSquadInviteFriendsScreen)
-local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 local GetFFlagAppChatRemoveDynamicRequiresModule = require(AppChat.Flags.getFFlagAppChatRemoveDynamicRequires)
 local FFlagEnablePartyQuickStartButton = require(Parent.SharedFlags).FFlagEnablePartyQuickStartButton
 local List = {
@@ -68,7 +64,7 @@ local List = {
 	}
 }
 
-if GetFFlagIsSquadEnabledFunction() then
+if require(Parent.SharedFlags).GetFFlagIsSquadEnabled() then
 	table.insert(List, {
 		[EnumScreensModule.SquadLobby] = {
 			screen = SquadLobbyScreenModule.CompactSquadLobbyScreen,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local CentralOverlayModule = require(Parent.CentralOverlay)
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
 local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
@@ -41,7 +38,7 @@ return function(p1, _, p2, _)
 	local LinkingProtocol = p2.dependencies.linkingProtocol
 	local OnContinue = if FFlagSafetyResourceBannerTelemetry then ActionParams.onContinue else nil
 	
-	local function openInBrowser()
+	local function _()
 		-- upvalues: LinkingProtocol (copy), Url (copy), p2 (copy), SduiErrorType (upval), SduiActionType (upval)
 		LinkingProtocol:openURL(Url):catch(function(Err)
 			-- upvalues: p2 (upval), SduiErrorType (upval), SduiActionType (upval)
@@ -60,6 +57,8 @@ return function(p1, _, p2, _)
 				message = if typeof(Err) == "string" then Err else "Unknown reason"
 			}, p2.appPage)
 		end)
+		
+		return
 	else
 		DispatchFunction(SetCentralOverlayFunction(CentralOverlayType.LeaveRobloxAlert, {
 			continueFunc = function()

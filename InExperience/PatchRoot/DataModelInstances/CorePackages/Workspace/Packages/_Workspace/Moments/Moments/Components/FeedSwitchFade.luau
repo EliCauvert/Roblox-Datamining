@@ -1,26 +1,23 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Data = { duration = 0.2, easingStyle = Enum.EasingStyle.Sine }
+local config = { duration = 0.2, easingStyle = Enum.EasingStyle.Sine }
 
 local function FadeCover(p1)
-	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), Data (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), config (copy), FoundationModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local OnFadedFunction = p1.onFaded
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, function(A: number)
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0, function(p2: number)
 		-- upvalues: OnFadedFunction (copy)
-		if A >= 1 then
+		if p2 >= 1 then
 			OnFadedFunction()
 		end
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Data (upval)
-		UseAnimatedBindingResult2((ReactOtterModule.ease(1, Data)))
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval)
+		UseAnimatedBindingResult2((ReactOtterModule.ease(1, config)))
 	end, {})
 	local Surface0 = UseTokensResult.Color.Surface.Surface_0
 	
@@ -52,15 +49,11 @@ return function(p1)
 		UseStateResult2_1(UseStateResult)
 	end, { UseStateResult })
 	
-	if UseStateResult1 == UseStateResult then
-		return nil
-	else
-		return ReactModule.createElement(FoundationModule.View, {
-			tag = "size-full",
-			backgroundStyle = { Transparency = 1 },
-			ZIndex = p1.ZIndex
-		}, {
-			[`Cover{UseStateResult}`] = ReactModule.createElement(FadeCover, { onFaded = UseResult })
-		})
-	end
+	return if UseStateResult1 == UseStateResult then nil else ReactModule.createElement(FoundationModule.View, {
+		tag = "size-full",
+		backgroundStyle = { Transparency = 1 },
+		ZIndex = p1.ZIndex
+	}, {
+		[`Cover{UseStateResult}`] = ReactModule.createElement(FadeCover, { onFaded = UseResult })
+	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
+﻿local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
 local GetCurrentExperienceProjectModule = require(script.Parent.getCurrentExperienceProject)
 local GetDefaultTemplatePlaceIdModule = require(script.Parent.getDefaultTemplatePlaceId)
 local Debug = CreatorAgentChatModule.debug
@@ -18,29 +15,28 @@ end
 
 local function runSyncRpc(Method, Callback, Callback1)
 	-- upvalues: awaitRequestHandle (copy)
-	local ClockTime = os.clock()
 	local AwaitRequestHandleResult = awaitRequestHandle(Callback().state, os.clock() + 30)
-	local FlooredClockTime = math.floor((os.clock() - ClockTime) * 1000)
+	local Floored = math.floor((os.clock() - os.clock()) * 1000)
 	
 	return if AwaitRequestHandleResult.status == "succeeded" then {
 		status = "ok",
 		method = Method,
 		detail = if Callback1 then Callback1(AwaitRequestHandleResult.result) else "succeeded",
-		elapsedMs = FlooredClockTime
+		elapsedMs = Floored
 	} elseif AwaitRequestHandleResult.status == "pending" then {
 		status = "fail",
 		detail = "timed out (still pending)",
 		method = Method,
-		elapsedMs = FlooredClockTime
+		elapsedMs = Floored
 	} else {
 		status = "fail",
 		method = Method,
 		detail = AwaitRequestHandleResult.error or "failed",
-		elapsedMs = FlooredClockTime
+		elapsedMs = Floored
 	}
 end
 
-local function skipResult(Method, Detail)
+local function _(Method, Detail)
 	return {
 		status = "skip",
 		elapsedMs = nil,
@@ -49,28 +45,24 @@ local function skipResult(Method, Detail)
 	}
 end
 
-local function formatResultLine(p1): string --[[ Line: 91 | Recovered 1 call inlined by the compiler ]]
-	local Ok: string = if p1.status == "ok" then "OK" elseif p1.status == "skip" then "SKIP" else "FAIL"
-	local Text: string = if p1.elapsedMs then ` ({p1.elapsedMs}ms)` else ""
-	
-	return `[{Ok}] {p1.method}{Text} — {p1.detail}`
+local _ = function(p1): string
+	return `[{if p1.status == "ok" then "OK" elseif p1.status == "skip" then "SKIP" else "FAIL"}] {p1.method}{if p1.elapsedMs then ` ({p1.elapsedMs}ms)` else ""} — {p1.detail}`
 end
 
 local function buildSummary(Url, List): string
-	-- upvalues: formatResultLine (copy)
 	local List1 = { "CAS API smoke test", Url, "" }
 	
-	for _, Value in List do
-		table.insert(List1, formatResultLine(Value))
+	for _, value in List do
+		table.insert(List1, `[{if value.status == "ok" then "OK" elseif value.status == "skip" then "SKIP" else "FAIL"}] {value.method}{if value.elapsedMs then ` ({value.elapsedMs}ms)` else ""} — {value.detail}`)
 	end
 	local Count = 0
 	local Count1 = 0
 	local Count2 = 0
 	
-	for _, Value1 in List do
-		if Value1.status == "ok" then
+	for _, value1 in List do
+		if value1.status == "ok" then
 			Count += 1
-		elseif Value1.status == "skip" then
+		elseif value1.status == "skip" then
 			Count2 += 1
 		else
 			Count1 += 1
@@ -82,7 +74,7 @@ local function buildSummary(Url, List): string
 	return table.concat(List1, "\n")
 end
 
-local function runSessionPromptSmoke(p1, SessionId, UniverseId)
+local function runSessionPromptSmoke(p2, SessionId, UniverseId)
 	if SessionId == nil then
 		return {
 			method = "session/prompt",
@@ -92,14 +84,14 @@ local function runSessionPromptSmoke(p1, SessionId, UniverseId)
 		}
 	end
 	local ClockTime = os.clock()
-	local Data = { prompt = "smoke test", sessionId = SessionId }
+	local config = { prompt = "smoke test", sessionId = SessionId }
 	
 	if UniverseId ~= nil then
-		Data._meta = {
+		config._meta = {
 			_roblox = { providerConfig = { universeId = UniverseId } }
 		}
 	end
-	local SessionPromptResult = p1.sessionPrompt(Data)
+	local SessionPromptResult = p2.sessionPrompt(config)
 	local NewClockTime = os.clock() + 30
 	while SessionPromptResult.state(false).status == "queued" do
 		if NewClockTime <= os.clock() then
@@ -123,56 +115,56 @@ local function runSessionPromptSmoke(p1, SessionId, UniverseId)
 		end
 		task.wait()
 	end
-	local FlooredClockTime = math.floor((os.clock() - ClockTime) * 1000)
+	local Floored = math.floor((os.clock() - ClockTime) * 1000)
 	local StateResult = SessionPromptResult.state(false)
 	
 	return if StateResult.status == "failed" then {
 		method = "session/prompt",
 		status = "fail",
 		detail = StateResult.error or "POST failed",
-		elapsedMs = FlooredClockTime
+		elapsedMs = Floored
 	} else {
 		method = "session/prompt",
 		status = "ok",
 		detail = if StateResult.isDone then `CAP completed ({StateResult.status}, stopReason={StateResult.stopReason or "?"})` else "POST accepted (202); CAP stream not completed in window",
-		elapsedMs = FlooredClockTime
+		elapsedMs = Floored
 	}
 end
 
-return function(p2, p3, p4)
+return function(p3, p4, p5)
 	-- upvalues: CreatorAgentChatModule (copy), GetCurrentExperienceProjectModule (copy), GetDefaultTemplatePlaceIdModule (copy), Debug (copy), runSyncRpc (copy), runSessionPromptSmoke (copy), buildSummary (copy)
 	local ResolveCreatorAgentAcpResult = CreatorAgentChatModule.resolveCreatorAgentAcp()
 	local List = {}
 	local CurrentExperienceProjectModule = GetCurrentExperienceProjectModule()
-	local p5 = p3 or CurrentExperienceProjectModule.universeId
-	local p6 = p4 or (CurrentExperienceProjectModule.placeId or GetDefaultTemplatePlaceIdModule())
+	local P11 = p4 or CurrentExperienceProjectModule.universeId
+	local P12 = p5 or (CurrentExperienceProjectModule.placeId or GetDefaultTemplatePlaceIdModule())
 	Debug.log("info", "CAS smoke test starting", {
 		acpUrl = ResolveCreatorAgentAcpResult.url,
-		universeId = p5,
-		placeId = p6
+		universeId = P11,
+		placeId = P12
 	})
 	local SessionId = nil
 	table.insert(List, (runSyncRpc("initialize", function()
-		-- upvalues: p2 (copy)
-		return p2.initialize({ protocolVersion = 2 })
-	end, function(p7): string
-		return if typeof(p7) == "table" and typeof(p7.agentInfo) == "table" then `agent={p7.agentInfo.name or "?"} v{p7.agentInfo.version or "?"}` else "succeeded"
+		-- upvalues: p3 (copy)
+		return p3.initialize({ protocolVersion = 2 })
+	end, function(p6): string
+		return if typeof(p6) == "table" and typeof(p6.agentInfo) == "table" then `agent={p6.agentInfo.name or "?"} v{p6.agentInfo.version or "?"}` else "succeeded"
 	end)))
-	local Config = if p5 == nil then {
+	local Config = if P11 == nil then {
 		method = "session/new",
 		status = "skip",
 		detail = "requires universeId (game.GameId is 0 or not in an experience)",
 		elapsedMs = nil
 	} else runSyncRpc("session/new", function()
-		-- upvalues: p2 (copy), p5 (copy), p6 (copy)
-		return p2.sessionNew({
+		-- upvalues: p3 (copy), P11 (copy), P12 (copy)
+		return p3.sessionNew({
 			application = "build",
-			project = { universeId = p5, placeId = p6 }
+			project = { universeId = P11, placeId = P12 }
 		})
-	end, function(p7): string
+	end, function(p6): string
 		-- upvalues: SessionId (ref)
-		if typeof(p7) == "table" and typeof(p7.sessionId) == "string" and p7.sessionId ~= "" then
-			SessionId = p7.sessionId
+		if typeof(p6) == "table" and typeof(p6.sessionId) == "string" and p6.sessionId ~= "" then
+			SessionId = p6.sessionId
 			
 			return `sessionId={SessionId}`
 		else
@@ -192,10 +184,10 @@ return function(p2, p3, p4)
 	end
 	table.insert(List, Config)
 	table.insert(List, (runSyncRpc("session/list", function()
-		-- upvalues: p2 (copy)
-		return p2.sessionList()
-	end, function(p7): string
-		return `{#(if typeof(p7) == "table" and p7.sessions then p7.sessions else {})} session(s)`
+		-- upvalues: p3 (copy)
+		return p3.sessionList()
+	end, function(p6): string
+		return `{#(if typeof(p6) == "table" and p6.sessions then p6.sessions else {})} session(s)`
 	end)))
 	
 	if SessionId == nil then
@@ -231,21 +223,21 @@ return function(p2, p3, p4)
 		})
 	else
 		table.insert(List, (runSyncRpc("session/load", function()
-			-- upvalues: p2 (copy), SessionId (ref)
-			return p2.sessionLoad(SessionId)
+			-- upvalues: p3 (copy), SessionId (ref)
+			return p3.sessionLoad(SessionId)
 		end)))
 		table.insert(List, (runSyncRpc("_roblox/session/update_info", function()
-			-- upvalues: p2 (copy), SessionId (ref)
-			return p2.sessionUpdateInfo(SessionId, "BuildExperience smoke test")
+			-- upvalues: p3 (copy), SessionId (ref)
+			return p3.sessionUpdateInfo(SessionId, "BuildExperience smoke test")
 		end)))
-		table.insert(List, (runSessionPromptSmoke(p2, SessionId, p5)))
+		table.insert(List, (runSessionPromptSmoke(p3, SessionId, P11)))
 		table.insert(List, (runSyncRpc("session/cancel", function()
-			-- upvalues: p2 (copy), SessionId (ref)
-			return p2.sessionCancel(SessionId)
+			-- upvalues: p3 (copy), SessionId (ref)
+			return p3.sessionCancel(SessionId)
 		end)))
 		table.insert(List, (runSyncRpc("_roblox/session/delete", function()
-			-- upvalues: p2 (copy), SessionId (ref)
-			return p2.sessionDelete(SessionId)
+			-- upvalues: p3 (copy), SessionId (ref)
+			return p3.sessionDelete(SessionId)
 		end)))
 	end
 	local Summary = buildSummary(ResolveCreatorAgentAcpResult.url, List)

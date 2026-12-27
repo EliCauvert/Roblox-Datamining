@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local UIBlox = InGameMenuDependenciesModule.UIBlox
@@ -20,7 +17,7 @@ local GetFFlagLuaAppEnableOpenTypeIGMFixFunction = require(CorePackages.Workspac
 local ThemedTextLabelModule = require(Parent.Components.ThemedTextLabel)
 local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local Image = FoundationModule.Image
-local Properties = {
+local config = {
 	AnchorPoint = Vector2.new(0, 1),
 	Position = UDim2.new(0, 24, 1, 1),
 	Size = UDim2.new(0, 56, 0, 56)
@@ -64,7 +61,7 @@ function PlayerLabelV2.renderButtons(p1)
 end
 
 function PlayerLabelV2.renderWithSelectionCursor(p1, Callback)
-	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), FFlagLuaMenuPerfImprovementsModule (copy), Roact (copy), CursorType (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), Cryo (copy), Properties (copy), ImageSetLabel (copy), ThemedTextLabelModule (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), GetFFlagLuaAppEnableOpenTypeIGMFixFunction (copy), OpenTypeSupport (copy)
+	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), FFlagLuaMenuPerfImprovementsModule (copy), Roact (copy), CursorType (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), Image (copy), Cryo (copy), config (copy), ImageSetLabel (copy), ThemedTextLabelModule (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), GetFFlagLuaAppEnableOpenTypeIGMFixFunction (copy), OpenTypeSupport (copy)
 	local Props = p1.props
 	local Username = if Props.displayName == "" then Props.username else Props.displayName or Props.username
 	
@@ -82,7 +79,7 @@ function PlayerLabelV2.renderWithSelectionCursor(p1, Callback)
 			}
 		}
 	end, function(p2)
-		-- upvalues: p1 (copy), FFlagLuaMenuPerfImprovementsModule (upval), Roact (upval), Props (copy), Callback (copy), CursorType (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), Image (upval), Cryo (upval), Properties (upval), ImageSetLabel (upval), ThemedTextLabelModule (upval), Username (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (upval), GetFFlagLuaAppEnableOpenTypeIGMFixFunction (upval), OpenTypeSupport (upval)
+		-- upvalues: p1 (copy), FFlagLuaMenuPerfImprovementsModule (upval), Roact (upval), Props (copy), Callback (copy), CursorType (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), Image (upval), Cryo (upval), config (upval), ImageSetLabel (upval), ThemedTextLabelModule (upval), Username (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (upval), GetFFlagLuaAppEnableOpenTypeIGMFixFunction (upval), OpenTypeSupport (upval)
 		local BackgroundOnHover = if p1.props.isSelected then p2.Theme.BackgroundOnHover else p2.Theme.BackgroundContrast
 		
 		return Roact.createElement("TextButton", {
@@ -99,14 +96,14 @@ function PlayerLabelV2.renderWithSelectionCursor(p1, Callback)
 			[Roact.Ref] = p1.props.forwardRef,
 			SelectionImageObject = Callback(CursorType.Square)
 		}, {
-			PlayerIcon = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, Cryo.Dictionary.join(Properties, {
+			PlayerIcon = if FFlagCoreUiMigrateUIBloxToFoundation then Roact.createElement(Image, Cryo.Dictionary.join(config, {
 				ZIndex = 2,
 				Image = Props.userId > 0 and "rbxthumb://type=AvatarHeadShot&id=" .. Props.userId .. "&w=60&h=60" or "",
 				imageStyle = {
 					Transparency = 0,
 					Color3 = Props.isOnline and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(115, 115, 115)
 				}
-			})) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(Properties, {
+			})) else Roact.createElement(ImageSetLabel, Cryo.Dictionary.join(config, {
 				BackgroundTransparency = 1,
 				ZIndex = 2,
 				ImageColor3 = Props.isOnline and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(115, 115, 115),

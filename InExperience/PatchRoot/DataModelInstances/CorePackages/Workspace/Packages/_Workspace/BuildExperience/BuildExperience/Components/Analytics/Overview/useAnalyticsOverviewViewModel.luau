@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local NumberLocalization = LocalizationModule.NumberLocalization
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local IconName = FoundationModule.Enums.IconName
+local IconName = require(Parent.Foundation).Enums.IconName
 local DataStatus = require(Parent.DataHydration.CreatorAnalytics).DataStatus
 local AnalyticsKeysModule = require(BuildExperience.Analytics.AnalyticsKeys)
 local AnalyticsMetricModule = require(BuildExperience.Analytics.AnalyticsMetric)
@@ -25,8 +21,8 @@ local MetricValueRoundsToZeroModule = require(BuildExperience.Analytics.metricVa
 local ScaleValueToUnitModule = require(BuildExperience.Analytics.scaleValueToUnit)
 local Ids = {}
 
-for _, OverviewMetric in AnalyticsMetricModule.OverviewMetrics do
-	table.insert(Ids, OverviewMetric.id)
+for _, overviewMetric in AnalyticsMetricModule.OverviewMetrics do
+	table.insert(Ids, overviewMetric.id)
 end
 local NoDataPlaceholderModule = require(BuildExperience.Components.Analytics.noDataPlaceholder)
 
@@ -46,46 +42,46 @@ return function(UniverseId, Window, Id, MetricId, Callback)
 		[AnalyticsWindowModule.LastMonth.id] = AnalyticsWindowModule.LastMonth.labelKey
 	})
 	
-	for _, OverviewMetric in AnalyticsMetricModule.OverviewMetrics do
-		Copy[OverviewMetric.id] = OverviewMetric.titleKey
+	for _, overviewMetric in AnalyticsMetricModule.OverviewMetrics do
+		Copy[overviewMetric.id] = overviewMetric.titleKey
 	end
 	local UseLocalizationResult = UseLocalizationFunction(Copy)
 	
-	local function copy(p1)
+	local function _(p1)
 		-- upvalues: UseLocalizationResult (copy)
 		return UseLocalizationResult[p1]
 	end
 	
-	local function titleFor(p1) --[[ Line: 95 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p1)
 		-- upvalues: UseLocalizationResult (copy)
 		return UseLocalizationResult[p1.id]
 	end
 	
 	local StatsCards = {}
 	
-	for LayoutOrder, OverviewMetric1 in AnalyticsMetricModule.OverviewMetrics do
-		local UseOverviewStatsModuleResultEntry = UseOverviewStatsModuleResult[OverviewMetric1.id]
-		local ScaleValueToUnitModuleResult = ScaleValueToUnitModule(UseOverviewStatsModuleResultEntry.latest or 0, OverviewMetric1.unit)
-		local HasLatestByMetricEntry: boolean = UseMetricMetadataModuleResult.latestByMetric ~= nil and UseMetricMetadataModuleResult.latestByMetric[OverviewMetric1.id] ~= nil
+	for LayoutOrder, overviewMetric1 in AnalyticsMetricModule.OverviewMetrics do
+		local UseOverviewStatsModuleResultEntry = UseOverviewStatsModuleResult[overviewMetric1.id]
+		local ScaleValueToUnitModuleResult = ScaleValueToUnitModule(UseOverviewStatsModuleResultEntry.latest or 0, overviewMetric1.unit)
+		local HasLatestByMetricEntry: boolean = UseMetricMetadataModuleResult.latestByMetric ~= nil and UseMetricMetadataModuleResult.latestByMetric[overviewMetric1.id] ~= nil
 		local IsStatusMatch: boolean = UseMetricMetadataModuleResult.status == DataStatus.NotReady or UseMetricMetadataModuleResult.status == DataStatus.Ready and (HasLatestByMetricEntry and UseOverviewStatsModuleResultEntry.status == DataStatus.NotReady)
-		local ScaleValueToUnitModuleResult1 = if UseOverviewStatsModuleResultEntry.priorValue == nil then nil else ScaleValueToUnitModule(UseOverviewStatsModuleResultEntry.priorValue, OverviewMetric1.unit)
-		local NoScaleValueToUnitModuleResult: boolean = ScaleValueToUnitModuleResult1 == nil or not MetricValueRoundsToZeroModule(ScaleValueToUnitModuleResult1, OverviewMetric1.unit, nil, RobloxLocaleId)
+		local ScaleValueToUnitModuleResult1 = if UseOverviewStatsModuleResultEntry.priorValue == nil then nil else ScaleValueToUnitModule(UseOverviewStatsModuleResultEntry.priorValue, overviewMetric1.unit)
+		local NoScaleValueToUnitModuleResult: boolean = ScaleValueToUnitModuleResult1 == nil or not MetricValueRoundsToZeroModule(ScaleValueToUnitModuleResult1, overviewMetric1.unit, nil, RobloxLocaleId)
 		StatsCards[LayoutOrder] = {
-			title = titleFor(OverviewMetric1),
+			title = UseLocalizationResult[overviewMetric1.id],
 			statValue = ScaleValueToUnitModuleResult,
-			statUnit = OverviewMetric1.unit,
-			statIcon = OverviewMetric1.icon,
+			statUnit = overviewMetric1.unit,
+			statIcon = overviewMetric1.icon,
 			deltaValue = if NoScaleValueToUnitModuleResult then UseOverviewStatsModuleResultEntry.trendPct else ScaleValueToUnitModuleResult,
-			deltaUnit = if NoScaleValueToUnitModuleResult then AnalyticsUnitModule.Percent else OverviewMetric1.unit,
+			deltaUnit = if NoScaleValueToUnitModuleResult then AnalyticsUnitModule.Percent else overviewMetric1.unit,
 			hasData = UseOverviewStatsModuleResultEntry.hasData,
 			isLoading = IsStatusMatch,
-			isSelected = OverviewMetric1.id == Id,
+			isSelected = overviewMetric1.id == Id,
 			onActivated = if UseOverviewStatsModuleResultEntry.hasData then function()
-				-- upvalues: Callback (copy), OverviewMetric1 (copy)
-				Callback(OverviewMetric1.id)
+				-- upvalues: Callback (copy), overviewMetric1 (copy)
+				Callback(overviewMetric1.id)
 			end else nil,
 			layoutOrder = LayoutOrder,
-			testId = "stat-" .. OverviewMetric1.id
+			testId = "stat-" .. overviewMetric1.id
 		}
 	end
 	local Visits = UseLocalizationResult.visits
@@ -93,9 +89,9 @@ return function(UniverseId, Window, Id, MetricId, Callback)
 	local Likes = UseLocalizationResult.likes
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Visits (copy), IconName (upval), UseInstantStatsModuleResult (copy), Players (copy), Likes (copy), NumberLocalization (upval), RobloxLocaleId (copy), NoDataPlaceholderModule (upval)
-		local T = {}
+		local t = {}
 		
-		for i, Value in {
+		for i, value in {
 			{
 				key = "visits",
 				label = Visits,
@@ -118,15 +114,15 @@ return function(UniverseId, Window, Id, MetricId, Callback)
 				isLoading = UseInstantStatsModuleResult.likesLoading
 			}
 		} do
-			T[i] = {
-				label = Value.label,
-				valueText = if Value.value == nil then NoDataPlaceholderModule else NumberLocalization.localize(Value.value, RobloxLocaleId),
-				icon = Value.icon,
-				isLoading = Value.isLoading,
-				testId = "instant-" .. Value.key
+			t[i] = {
+				label = value.label,
+				valueText = if value.value == nil then NoDataPlaceholderModule else NumberLocalization.localize(value.value, RobloxLocaleId),
+				icon = value.icon,
+				isLoading = value.isLoading,
+				testId = "instant-" .. value.key
 			}
 		end
-		return T
+		return t
 	end, {
 		UseInstantStatsModuleResult,
 		RobloxLocaleId,
@@ -136,8 +132,8 @@ return function(UniverseId, Window, Id, MetricId, Callback)
 	})
 	local Windows = {}
 	
-	for i, Window1 in AnalyticsWindowModule.Windows do
-		Windows[i] = { id = Window1.id, label = titleFor(Window1) }
+	for i, window in AnalyticsWindowModule.Windows do
+		Windows[i] = { id = window.id, label = UseLocalizationResult[window.id] }
 	end
 	return {
 		overviewTitle = UseLocalizationResult.overviewTitle,

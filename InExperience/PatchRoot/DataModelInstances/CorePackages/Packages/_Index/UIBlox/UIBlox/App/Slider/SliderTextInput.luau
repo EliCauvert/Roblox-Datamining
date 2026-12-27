@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local TModule = require(Parent.t)
@@ -34,15 +31,13 @@ function SliderTextInput.render(p1)
 	-- upvalues: WithStyleModule (copy), DivideTransparencyModule (copy), RoactModule (copy), ImageSetComponentModule (copy), ImagesModule (copy), NormalizeFontFaceFunction (copy), EventConnection (copy), UserInputService (copy)
 	return WithStyleModule(function(p2)
 		-- upvalues: p1 (copy), DivideTransparencyModule (upval), RoactModule (upval), ImageSetComponentModule (upval), ImagesModule (upval), NormalizeFontFaceFunction (upval), EventConnection (upval), UserInputService (upval)
-		local A: number = if p1.props.disabled then 2 else 1
-		local DivideTransparencyModuleResult = DivideTransparencyModule(p2.Theme.TextDefault.Transparency, A)
-		local DivideTransparencyModuleResult1 = DivideTransparencyModule(p2.Theme.Divider.Transparency, A)
+		local v1: number = if p1.props.disabled then 2 else 1
 		
 		return RoactModule.createElement(ImageSetComponentModule.Label, {
 			BackgroundTransparency = 1,
 			Image = ImagesModule["component_assets/circle_16"],
 			ImageColor3 = p2.Theme.BackgroundUIContrast.Color,
-			ImageTransparency = DivideTransparencyModule(p2.Theme.BackgroundUIContrast.Transparency, A),
+			ImageTransparency = DivideTransparencyModule(p2.Theme.BackgroundUIContrast.Transparency, v1),
 			Position = p1.props.position,
 			AnchorPoint = p1.props.anchorPoint,
 			ScaleType = Enum.ScaleType.Slice,
@@ -54,7 +49,7 @@ function SliderTextInput.render(p1)
 				BackgroundTransparency = 1,
 				Image = ImagesModule["component_assets/circle_17_stroke_1"],
 				ImageColor3 = p2.Theme.Divider.Color,
-				ImageTransparency = DivideTransparencyModuleResult1,
+				ImageTransparency = DivideTransparencyModule(p2.Theme.Divider.Transparency, v1),
 				ScaleType = Enum.ScaleType.Slice,
 				Size = UDim2.fromScale(1, 1),
 				SliceCenter = Rect.new(8, 8, 8, 8)
@@ -66,7 +61,7 @@ function SliderTextInput.render(p1)
 				FontFace = NormalizeFontFaceFunction(p2.Font.Body.Font),
 				TextSize = p2.Font.Body.RelativeSize * p2.Font.BaseSize,
 				TextColor3 = p2.Theme.TextDefault.Color,
-				TextTransparency = DivideTransparencyModuleResult,
+				TextTransparency = DivideTransparencyModule(p2.Theme.TextDefault.Transparency, v1),
 				Size = UDim2.fromScale(1, 1),
 				Text = tostring(p1.props.value),
 				TextScaled = true,
@@ -81,6 +76,8 @@ function SliderTextInput.render(p1)
 					
 					if Number == nil then
 						p3.Text = tostring(p1.props.value)
+						
+						return
 					else
 						p1.props.onValueChanged((math.clamp(math.floor(Number / p1.props.stepInterval + 0.5) * p1.props.stepInterval, p1.props.min, p1.props.max)))
 					end
@@ -97,21 +94,21 @@ function SliderTextInput.render(p1)
 					-- upvalues: UserInputService (upval), p1 (upval)
 					if Input.UserInputType ~= Enum.UserInputType.Keyboard then return end
 					if UserInputService:GetFocusedTextBox() ~= p1.textBoxRef.current then return end
-					local A = 0
+					local v2 = 0
 					
 					if Input.KeyCode == Enum.KeyCode.Up then
-						A = 1
+						v2 = 1
 					elseif Input.KeyCode == Enum.KeyCode.Down then
-						A = -1
+						v2 = -1
 					end
 					if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.RightShift) then
-						A *= 10
+						v2 *= 10
 					end
-					if A ~= 0 then
-						local ClampedStepInterval = math.clamp(math.floor((p1.props.value + p1.props.stepInterval * A) / p1.props.stepInterval + 0.5) * p1.props.stepInterval, p1.props.min, p1.props.max)
+					if v2 ~= 0 then
+						local ClampedValue = math.clamp(math.floor((p1.props.value + p1.props.stepInterval * v2) / p1.props.stepInterval + 0.5) * p1.props.stepInterval, p1.props.min, p1.props.max)
 						
-						if ClampedStepInterval ~= p1.props.value then
-							p1.props.onValueChanged(ClampedStepInterval)
+						if ClampedValue ~= p1.props.value then
+							p1.props.onValueChanged(ClampedValue)
 						end
 					end
 				end

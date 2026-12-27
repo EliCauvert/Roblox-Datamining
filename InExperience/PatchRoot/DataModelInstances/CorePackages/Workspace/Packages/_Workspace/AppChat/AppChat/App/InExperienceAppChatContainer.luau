@@ -1,15 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
-
-local NotificationService = game:GetService("NotificationService")
+﻿local NotificationService = game:GetService("NotificationService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local AppCommonLibModule = require(Parent.AppCommonLib)
 local FormFactorModule = require(Parent.FormFactor)
 local ReactModule = require(Parent.React)
-local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
 local ResponsiveModule = require(Parent.Responsive)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local IconSize = FoundationModule.Enums.IconSize
@@ -20,7 +14,7 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local Loading = FoundationModule.Loading
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local SetFormFactorFunction = FormFactorModule.Actions.SetFormFactor
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local AppChatEntryPointModule = require(AppChat.AppChatEntryPoint)
 local ChatEventReceiverModule = require(AppChat.Components.EventReceivers.ChatEventReceiver)
 local ChatExternalEventReceiverModule = require(AppChat.App.Components.ChatExternalEventReceiver)
@@ -33,8 +27,8 @@ local UseAppChatIsWideModeModule = require(AppChat.Hooks.useAppChatIsWideMode)
 local UseIsChatBesideSideSheetModule = require(AppChat.App.useIsChatBesideSideSheet)
 local ParentContainerContextModule = require(AppChat.Contexts.ParentContainer.ParentContainerContext)
 local LocalPlayer = game:GetService("Players").LocalPlayer
-local RobloxEventReceiver = RealtimeDeliveryModule.RobloxEventReceiver
-local Signal = AppCommonLibModule.Signal
+local RobloxEventReceiver = require(Parent.RealtimeDelivery).RobloxEventReceiver
+local Signal = require(Parent.AppCommonLib).Signal
 local SquadAppChatEventReceiver = require(Parent.SquadsCore.Components).SquadAppChatEventReceiver
 local UseMemoFunction = ReactModule.useMemo
 local UseStateFunction = ReactModule.useState
@@ -53,18 +47,18 @@ local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebu
 local GetRootedNavigationStoreModule = require(AppChat.Stores.GetRootedNavigationStore)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
 
-local function hasRoomForWideChat(Vector): boolean --[[ Line: 63 | Recovered 3 calls inlined by the compiler ]]
+local function _(Vector): boolean
 	-- upvalues: FIntAppChatWideBreakpointMinWidthModule (copy), FIntAppChatWideBreakpointMinHeightModule (copy)
 	return Vector.Y > 0 and (Vector.Y <= Vector.X and FIntAppChatWideBreakpointMinWidthModule <= Vector.X) and FIntAppChatWideBreakpointMinHeightModule <= Vector.Y
 end
 
-local function getEnumScreens()
+local _ = function()
 	-- upvalues: AppChat (copy)
 	return require(AppChat.EnumScreens)
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseContextFunction (copy), ParentContainerContextModule (copy), UseStateFunction (copy), UseExternalNavigationByScreenModule (copy), UseMemoFunction (copy), Signal (copy), RobloxEventReceiver (copy), NotificationService (copy), ReactModule (copy), ResponsiveModule (copy), FIntAppChatWideBreakpointMinWidthModule (copy), FIntAppChatWideBreakpointMinHeightModule (copy), FFlagAppChatInExpSelectChatMembersMobileHeightModule (copy), UseAppChatIsWideModeModule (copy), AppChat (copy), UseRefFunction (copy), UseParentContainerExtentsModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseIsChatBesideSideSheetModule (copy), UseEffectFunction (copy), UseSignalStateFunction (copy), GetRootedNavigationStoreModule (copy), PartyPageCarouselExperimentation (copy), SetFormFactorFunction (copy), FormFactorModule (copy), UseCallbackFunction (copy), AppChatInExperienceMountMinLoadingTimeMs (copy), AppChatEntryPointModule (copy), LocalPlayer (copy), ChatPlacementContextModule (copy), Loading (copy), IconSize (copy), IconButton (copy), IconName (copy), ButtonSize (copy), ButtonVariant (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ChatEventReceiverModule (copy), ChatExternalEventReceiverModule (copy), ContainerModule (copy), FFlagSquadAppChatRTNFix (copy), SquadAppChatEventReceiver (copy), hasRoomForWideChat (copy)
+	-- upvalues: UseDispatchFunction (copy), UseContextFunction (copy), ParentContainerContextModule (copy), UseStateFunction (copy), UseExternalNavigationByScreenModule (copy), UseMemoFunction (copy), Signal (copy), RobloxEventReceiver (copy), NotificationService (copy), ReactModule (copy), ResponsiveModule (copy), FIntAppChatWideBreakpointMinWidthModule (copy), FIntAppChatWideBreakpointMinHeightModule (copy), FFlagAppChatInExpSelectChatMembersMobileHeightModule (copy), UseAppChatIsWideModeModule (copy), AppChat (copy), UseRefFunction (copy), UseParentContainerExtentsModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseIsChatBesideSideSheetModule (copy), UseEffectFunction (copy), UseSignalStateFunction (copy), GetRootedNavigationStoreModule (copy), PartyPageCarouselExperimentation (copy), SetFormFactorFunction (copy), FormFactorModule (copy), UseCallbackFunction (copy), AppChatInExperienceMountMinLoadingTimeMs (copy), AppChatEntryPointModule (copy), LocalPlayer (copy), ChatPlacementContextModule (copy), Loading (copy), IconSize (copy), IconButton (copy), IconName (copy), ButtonSize (copy), ButtonVariant (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ChatEventReceiverModule (copy), ChatExternalEventReceiverModule (copy), ContainerModule (copy), FFlagSquadAppChatRTNFix (copy), SquadAppChatEventReceiver (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local HideParentContainerFunction = UseContextFunction(ParentContainerContextModule).hideParentContainer
 	local UseStateResult, UseStateResult2 = UseStateFunction(0)
@@ -86,11 +80,7 @@ return function(p1)
 			minHeight = FIntAppChatWideBreakpointMinHeightModule
 		}
 	}) == "wide"
-	local NoFFlagAppChatInExpSelectChatMembersMobileHeightModule = not FFlagAppChatInExpSelectChatMembersMobileHeightModule or UseAppChatIsWideModeModule(true)
-	
-	if not FFlagAppChatInExpSelectChatMembersMobileHeightModule and (UseOrientationResult == ResponsiveModule.Keys.Portrait or not IsWide) then
-		NoFFlagAppChatInExpSelectChatMembersMobileHeightModule = false
-	end
+	local NoFFlagAppChatInExpSelectChatMembersMobileHeightModule = if FFlagAppChatInExpSelectChatMembersMobileHeightModule or UseOrientationResult ~= ResponsiveModule.Keys.Portrait and IsWide then not FFlagAppChatInExpSelectChatMembersMobileHeightModule or UseAppChatIsWideModeModule(true) else false
 	local IsRooted: boolean = p1.requestedRoute ~= nil and (p1.requestedRoute.screen == require(AppChat.EnumScreens).ChatDetails and (p1.requestedRoute.params ~= nil and p1.requestedRoute.params.rooted == true))
 	local UseRefResult1 = UseRefFunction(false)
 	
@@ -99,28 +89,28 @@ return function(p1)
 	end
 	local UseParentContainerExtentsModuleResult, UseParentContainerExtentsModuleResult2 = UseParentContainerExtentsModule()
 	local UseIsChatBesideSideSheetModuleResult = if FFlagKeepSideSheetOpenBesideMenu then UseIsChatBesideSideSheetModule() else false
-	local Enabled = false
+	local v1 = false
 	
 	if FFlagKeepSideSheetOpenBesideMenu then
 		local UseStateResult1, UseStateResult2_1 = UseStateFunction(function(): boolean
-			-- upvalues: UseParentContainerExtentsModuleResult (copy), FIntAppChatWideBreakpointMinWidthModule (upval), FIntAppChatWideBreakpointMinHeightModule (upval), hasRoomForWideChat (upval)
+			-- upvalues: UseParentContainerExtentsModuleResult (copy), FIntAppChatWideBreakpointMinWidthModule (upval), FIntAppChatWideBreakpointMinHeightModule (upval)
 			local Value = UseParentContainerExtentsModuleResult:getValue()
 			
-			return hasRoomForWideChat(Value)
+			return Value.Y > 0 and (Value.Y <= Value.X and FIntAppChatWideBreakpointMinWidthModule <= Value.X) and FIntAppChatWideBreakpointMinHeightModule <= Value.Y
 		end)
 		UseEffectFunction(function()
-			-- upvalues: UseStateResult2_1 (copy), UseParentContainerExtentsModuleResult (copy), FIntAppChatWideBreakpointMinWidthModule (upval), FIntAppChatWideBreakpointMinHeightModule (upval), ReactModule (upval), hasRoomForWideChat (upval)
+			-- upvalues: UseStateResult2_1 (copy), UseParentContainerExtentsModuleResult (copy), FIntAppChatWideBreakpointMinWidthModule (upval), FIntAppChatWideBreakpointMinHeightModule (upval), ReactModule (upval)
 			local Value = UseParentContainerExtentsModuleResult:getValue()
-			UseStateResult2_1(hasRoomForWideChat(Value))
+			UseStateResult2_1(Value.Y > 0 and (Value.Y <= Value.X and FIntAppChatWideBreakpointMinWidthModule <= Value.X) and FIntAppChatWideBreakpointMinHeightModule <= Value.Y)
 			
 			return ReactModule.__subscribeToBinding(UseParentContainerExtentsModuleResult, function(Vector)
-				-- upvalues: UseStateResult2_1 (upval), FIntAppChatWideBreakpointMinWidthModule (upval), FIntAppChatWideBreakpointMinHeightModule (upval), hasRoomForWideChat (upval)
-				UseStateResult2_1(hasRoomForWideChat(Vector))
+				-- upvalues: UseStateResult2_1 (upval), FIntAppChatWideBreakpointMinWidthModule (upval), FIntAppChatWideBreakpointMinHeightModule (upval)
+				UseStateResult2_1(Vector.Y > 0 and (Vector.Y <= Vector.X and FIntAppChatWideBreakpointMinWidthModule <= Vector.X) and FIntAppChatWideBreakpointMinHeightModule <= Vector.Y)
 			end)
 		end, { UseParentContainerExtentsModuleResult })
-		Enabled = UseStateResult1
+		v1 = UseStateResult1
 	end
-	local NoFFlagAppChatInExpSelectChatMembersMobileHeightModule1: boolean = not UseRefResult1.current and (if UseIsChatBesideSideSheetModuleResult then Enabled else NoFFlagAppChatInExpSelectChatMembersMobileHeightModule)
+	local NoFFlagAppChatInExpSelectChatMembersMobileHeightModule1 = not UseRefResult1.current and (if UseIsChatBesideSideSheetModuleResult then v1 else NoFFlagAppChatInExpSelectChatMembersMobileHeightModule)
 	local UseSignalStateResult = UseSignalStateFunction(GetRootedNavigationStoreModule(false).getIsNavigationPending)
 	UseEffectFunction(function()
 		-- upvalues: PartyPageCarouselExperimentation (upval), NoFFlagAppChatInExpSelectChatMembersMobileHeightModule1 (copy), UseDispatchResult (copy), SetFormFactorFunction (upval), FormFactorModule (upval)

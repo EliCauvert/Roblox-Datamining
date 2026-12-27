@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local ChatSettingsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatSettings"))
+﻿local ChatSettingsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatSettings"))
 local CurveUtilModule = require(script.Parent:WaitForChild("CurveUtil"))
 local Module = {}
 Module.__index = Module
@@ -123,6 +120,8 @@ function Module.UpdateMessagePostedInChannel(p1, Enabled)
 		local Quad = Enum.EasingStyle.Quad
 		NewMessageIcon.Position = UDim2.new(0, 0, -0.15, 0)
 		NewMessageIcon:TweenPosition(UDim2.new(0, 0, 0, 0), Out, Quad, 0.15, true)
+		
+		return
 	end
 end
 
@@ -135,6 +134,8 @@ function Module.SetActive(p1, Active)
 		p1.UnreadMessageCount = 0
 		p1.NewMessageIcon.Visible = false
 		p1.NameTag.Font = Enum.Font.SourceSansBold
+		
+		return
 	else
 		p1.NameTag.Font = Enum.Font.SourceSans
 	end
@@ -212,30 +213,30 @@ end
 return {
 	new = function(Text: string)
 		-- upvalues: Module (copy), CreateGuiObjects (copy), ChatSettingsModule (copy)
-		local Meta = setmetatable({}, Module)
+		local self = setmetatable({}, Module)
 		local GuiObjects7
-		Meta.GuiObject, Meta.NameTag, Meta.NameTagNonSelect, Meta.NameTagSelect, Meta.NewMessageIcon, Meta.UnselectedFrame, GuiObjects7 = CreateGuiObjects()
-		Meta.SelectedFrame = GuiObjects7
-		Meta.BlueBarLeft = GuiObjects7.BlueBarLeft
-		Meta.BlueBarRight = GuiObjects7.BlueBarRight
-		Meta.BackgroundImage = GuiObjects7.BackgroundImage
-		Meta.WhiteTextNewMessageNotification = Meta.NewMessageIcon.TextLabel
-		Meta.ChannelName = Text
-		Meta.UnreadMessageCount = 0
-		Meta.Active = false
-		Meta.GuiObject.Name = "Frame_" .. Meta.ChannelName
+		self.GuiObject, self.NameTag, self.NameTagNonSelect, self.NameTagSelect, self.NewMessageIcon, self.UnselectedFrame, GuiObjects7 = CreateGuiObjects()
+		self.SelectedFrame = GuiObjects7
+		self.BlueBarLeft = GuiObjects7.BlueBarLeft
+		self.BlueBarRight = GuiObjects7.BlueBarRight
+		self.BackgroundImage = GuiObjects7.BackgroundImage
+		self.WhiteTextNewMessageNotification = self.NewMessageIcon.TextLabel
+		self.ChannelName = Text
+		self.UnreadMessageCount = 0
+		self.Active = false
+		self.GuiObject.Name = "Frame_" .. self.ChannelName
 		
 		if ChatSettingsModule.MaxChannelNameLength < string.len(Text) then
 			Text = string.sub(Text, 1, ChatSettingsModule.MaxChannelNameLength - 3) .. "..."
 		end
-		Meta.NameTag.Text = ""
-		Meta.NameTagNonSelect.Text = Text
-		Meta.NameTagSelect.Text = Text
-		Meta.AnimParams = {}
-		Meta:InitializeAnimParams()
-		Meta:AnimGuiObjects()
-		Meta:SetActive(false)
+		self.NameTag.Text = ""
+		self.NameTagNonSelect.Text = Text
+		self.NameTagSelect.Text = Text
+		self.AnimParams = {}
+		self:InitializeAnimParams()
+		self:AnimGuiObjects()
+		self:SetActive(false)
 		
-		return Meta
+		return self
 	end
 }

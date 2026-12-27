@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local CollectionService = game:GetService("CollectionService")
+﻿local CollectionService = game:GetService("CollectionService")
 local ConstantsModule = require(script.Parent.Constants)
 local _ = require(script.Parent.sponsoredAdViewabilityTypes)
-local T = {}
+local t = {}
 local Count = 0
 
 return {
 	bind = function(Object, p1)
-		-- upvalues: Count (ref), T (copy), ConstantsModule (copy), CollectionService (copy)
+		-- upvalues: Count (ref), t (copy), ConstantsModule (copy), CollectionService (copy)
 		local IsVideo = p1.mediaType == "video"
 		
 		if p1.mediaType ~= "image" and not IsVideo then
@@ -21,35 +18,35 @@ return {
 		else
 			Count += 1
 			local Text = tostring(Count)
-			T[Text] = p1
+			t[Text] = p1
 			Object:SetAttribute(ConstantsModule.ViewabilityTargetIdAttribute, Text)
 			CollectionService:AddTag(Object, ConstantsModule.CandidateTag)
 			
 			return function()
-				-- upvalues: Object (copy), ConstantsModule (upval), Text (copy), CollectionService (upval), T (upval)
+				-- upvalues: Object (copy), ConstantsModule (upval), Text (copy), CollectionService (upval), t (upval)
 				if Object:GetAttribute(ConstantsModule.ViewabilityTargetIdAttribute) == Text then
 					CollectionService:RemoveTag(Object, ConstantsModule.CandidateTag)
 					Object:SetAttribute(ConstantsModule.ViewabilityTargetIdAttribute, nil)
 				end
-				T[Text] = nil
+				t[Text] = nil
 			end
 		end
 	end,
 	get = function(p1)
-		-- upvalues: T (copy)
-		return T[p1]
+		-- upvalues: t (copy)
+		return t[p1]
 	end,
 	_clear = function()
-		-- upvalues: T (copy)
-		for i in T do
-			T[i] = nil
+		-- upvalues: t (copy)
+		for i in t do
+			t[i] = nil
 		end
 	end,
 	_size = function(): number
-		-- upvalues: T (copy)
+		-- upvalues: t (copy)
 		local Count = 0
 		
-		for _ in T do
+		for _ in t do
 			Count += 1
 		end
 		return Count

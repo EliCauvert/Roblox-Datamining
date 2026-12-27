@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local SocialLibraries = script:FindFirstAncestor("SocialLibraries")
+﻿local SocialLibraries = script:FindFirstAncestor("SocialLibraries")
 local DependenciesModule = require(SocialLibraries.dependencies)
 local Roact = DependenciesModule.Roact
 local Cryo = DependenciesModule.Cryo
@@ -46,22 +43,22 @@ function AlertViewBuilder.init(p1)
 	
 	function p1.flushTextMeasurements()
 		-- upvalues: p1 (copy), GetTextBoundsAsyncFunction (upval)
-		for i, TextMeasurement in p1.textMeasurements do
+		for i, textMeasurement in p1.textMeasurements do
 			if not p1.props.textboxes[i] then
 				p1.textMeasurements[i] = nil
 				continue
 			end
-			for i1, Value in TextMeasurement do
-				if Value.height == nil and not Value.inFlight then
-					Value.inFlight = true
+			for i1, value in textMeasurement do
+				if value.height == nil and not value.inFlight then
+					value.inFlight = true
 					task.spawn(function()
-						-- upvalues: GetTextBoundsAsyncFunction (upval), Value (copy), p1 (upval), i (copy), i1 (copy)
-						local TextBoundsAsync = GetTextBoundsAsyncFunction(Value.text, Value.font, Value.fontSize, Value.width)
-						Value.inFlight = false
+						-- upvalues: GetTextBoundsAsyncFunction (upval), value (copy), p1 (upval), i (copy), i1 (copy)
+						local TextBoundsAsync = GetTextBoundsAsyncFunction(value.text, value.font, value.fontSize, value.width)
+						value.inFlight = false
 						local TextMeasurement = p1.textMeasurements[i]
 						
-						if TextBoundsAsync and p1.isMounted and TextMeasurement and TextMeasurement[i1] == Value then
-							Value.height = TextBoundsAsync.Y
+						if TextBoundsAsync and p1.isMounted and TextMeasurement and TextMeasurement[i1] == value then
+							value.height = TextBoundsAsync.Y
 							p1:setState(function(p2)
 								return {
 									textMeasurementVersion = (p2.textMeasurementVersion or 0) + 1
@@ -86,6 +83,8 @@ function AlertViewBuilder.init(p1)
 					p1.flushTextMeasurements()
 				end
 			end)
+			
+			return
 		end
 	end
 	
@@ -146,32 +145,34 @@ function AlertViewBuilder.willUnmount(p2)
 end
 
 function AlertViewBuilder.reset(p2)
-	for _, Ref in pairs(p2.refs) do
-		if Ref.current then
-			Ref.current.Text = ""
+	for _, ref in pairs(p2.refs) do
+		if ref.current then
+			ref.current.Text = ""
 		end
 	end
 end
 
 function AlertViewBuilder.makeButtonTable(p3)
 	-- upvalues: Cryo (copy)
-	local Config = { buttons = {} }
+	local config = { buttons = {} }
 	
-	for LayoutOrder, Button in ipairs(p3.props.buttons) do
-		table.insert(Config.buttons, {})
-		Config.buttons[LayoutOrder] = Cryo.Dictionary.join(Button, {
-			props = Cryo.Dictionary.join(Button.props, {
+	for LayoutOrder, button in ipairs(p3.props.buttons) do
+		table.insert(config.buttons, {})
+		config.buttons[LayoutOrder] = Cryo.Dictionary.join(button, {
+			props = Cryo.Dictionary.join(button.props, {
 				layoutOrder = LayoutOrder,
 				onActivated = function()
-					-- upvalues: p3 (copy), Button (copy)
+					-- upvalues: p3 (copy), button (copy)
 					p3.props.onActivated()
-					local T = {}
+					local t = {}
 					
-					for i, Ref in pairs(p3.refs) do
-						T[i] = Ref.current and Ref.current.Text or ""
+					for i, ref in pairs(p3.refs) do
+						t[i] = ref.current and ref.current.Text or ""
 					end
-					if Button.props.onActivated(T) then
+					if button.props.onActivated(t) then
 						p3.props.onModalStayOpen()
+						
+						return
 					else
 						p3:reset()
 						p3:setState({ displayingModal = false })
@@ -181,42 +182,41 @@ function AlertViewBuilder.makeButtonTable(p3)
 			})
 		})
 	end
-	return Config
+	return config
 end
 
 function AlertViewBuilder.makeTextboxList(p4, p5)
 	-- upvalues: Roact (copy), FitFrameVerticalModule (copy), AlertViewTextboxModule (copy), AlertViewLabelModule (copy)
 	local Elements = {}
 	local Color = if p4.props.inputLengthExceeded then p5.Theme.Alert.Color else p5.Theme.TextDefault.Color
-	
-	for i, Textbox in pairs(p4.props.textboxes) do
-		local BelowText = p4.calcTextboxTextHeight(p5, Textbox.belowText, i, "belowText")
-		local WarningText = p4.calcTextboxTextHeight(p5, Textbox.warningText, i, "warningText")
+	for i, textbox in pairs(p4.props.textboxes) do
+		local BelowText = p4.calcTextboxTextHeight(p5, textbox.belowText, i, "belowText")
+		local WarningText = p4.calcTextboxTextHeight(p5, textbox.warningText, i, "warningText")
 		Elements[i] = Roact.createElement(FitFrameVerticalModule, {
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
 			width = UDim.new(1, 0),
-			LayoutOrder = Textbox.LayoutOrder
+			LayoutOrder = textbox.LayoutOrder
 		}, {
 			[i] = Roact.createElement(AlertViewTextboxModule, {
-				onTextChanged = Textbox.onTextChanged,
-				PlaceholderText = Textbox.PlaceholderText,
-				Text = Textbox.Text,
+				onTextChanged = textbox.onTextChanged,
+				PlaceholderText = textbox.PlaceholderText,
+				Text = textbox.Text,
 				LayoutOrder = 1,
 				[Roact.Ref] = p4.refs[i]
 			}),
-			[i .. " Below Text"] = Textbox.belowText and Textbox.belowText ~= "" and Roact.createElement(AlertViewLabelModule, {
+			[i .. " Below Text"] = textbox.belowText and textbox.belowText ~= "" and Roact.createElement(AlertViewLabelModule, {
 				BackgroundTransparency = 1,
 				LayoutOrder = 2,
-				Text = Textbox.belowText,
-				TextXAlignment = Textbox.belowTextAlignment or Enum.TextXAlignment.Left,
+				Text = textbox.belowText,
+				TextXAlignment = textbox.belowTextAlignment or Enum.TextXAlignment.Left,
 				Size = UDim2.new(1, 0, 0, BelowText),
 				TextColor3 = Color
 			}) or nil,
-			[i .. " Warning Text"] = Textbox.warningText and Textbox.warningText ~= "" and Roact.createElement(AlertViewLabelModule, {
+			[i .. " Warning Text"] = textbox.warningText and textbox.warningText ~= "" and Roact.createElement(AlertViewLabelModule, {
 				BackgroundTransparency = 1,
 				LayoutOrder = 3,
-				Text = Textbox.warningText,
+				Text = textbox.warningText,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				Size = UDim2.new(1, 0, 0, WarningText),
 				TextColor3 = p5.Theme.Alert.Color
@@ -253,9 +253,6 @@ function AlertViewBuilder.render(p6)
 	
 	return UIBlox.Style.withStyle(function(p7)
 		-- upvalues: p6 (copy), Roact (upval), AlertViewSoakAreaModule (upval), InteractiveAlert (upval)
-		local ButtonTable = p6:makeButtonTable()
-		local MiddleContent = p6:makeMiddleContent(p7)
-		
 		return Roact.createElement(AlertViewSoakAreaModule, {
 			BackgroundColor3 = p6.props.soakAreaColor3,
 			BackgroundTransparency = p6.props.soakAreaTransparency,
@@ -264,8 +261,8 @@ function AlertViewBuilder.render(p6)
 			alertView = Roact.createElement(InteractiveAlert, {
 				title = p6.props.title,
 				bodyText = if p6.props.bodyText == "" then nil else p6.props.bodyText or nil,
-				middleContent = MiddleContent,
-				buttonStackInfo = ButtonTable,
+				middleContent = p6:makeMiddleContent(p7),
+				buttonStackInfo = p6:makeButtonTable(),
 				screenSize = p6.props.screenSize
 			})
 		})

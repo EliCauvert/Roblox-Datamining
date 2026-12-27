@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Module = {
+﻿local ReactSymbolsModule = {
 	REACT_ELEMENT_TYPE = 60103,
 	REACT_PORTAL_TYPE = 60106,
 	REACT_FRAGMENT_TYPE = 60107,
@@ -25,9 +22,9 @@ local Module = {
 	REACT_BINDING_TYPE = 60132
 }
 
-function Module.getIteratorFn(p1)
-	-- upvalues: Module (copy)
-	return if typeof(p1) == "table" then if p1["$$typeof"] == Module.REACT_PORTAL_TYPE then nil else function()
+function ReactSymbolsModule.getIteratorFn(p1)
+	-- upvalues: ReactSymbolsModule (copy)
+	return if typeof(p1) == "table" then if p1["$$typeof"] == ReactSymbolsModule.REACT_PORTAL_TYPE then nil else function()
 		-- upvalues: p1 (copy)
 		local Key = nil
 		local Value = nil
@@ -43,4 +40,4 @@ function Module.getIteratorFn(p1)
 	end else nil
 end
 
-return Module
+return ReactSymbolsModule

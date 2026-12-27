@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local ChatConstantsModule = require(script.Parent.Parent:WaitForChild("ChatConstants"))
+﻿local ChatConstantsModule = require(script.Parent.Parent:WaitForChild("ChatConstants"))
 local Module = {}
 Module.__index = Module
 
@@ -25,13 +22,13 @@ end
 return ({
 	new = function()
 		-- upvalues: Module (copy)
-		local Meta = setmetatable({}, Module)
-		Meta.COMMAND_MODULES_VERSION = 1
-		Meta.KEY_COMMAND_PROCESSOR_TYPE = "ProcessorType"
-		Meta.KEY_PROCESSOR_FUNCTION = "ProcessorFunction"
-		Meta.IN_PROGRESS_MESSAGE_PROCESSOR = 0
-		Meta.COMPLETED_MESSAGE_PROCESSOR = 1
+		local self = setmetatable({}, Module)
+		self.COMMAND_MODULES_VERSION = 1
+		self.KEY_COMMAND_PROCESSOR_TYPE = "ProcessorType"
+		self.KEY_PROCESSOR_FUNCTION = "ProcessorFunction"
+		self.IN_PROGRESS_MESSAGE_PROCESSOR = 0
+		self.COMPLETED_MESSAGE_PROCESSOR = 1
 		
-		return Meta
+		return self
 	end
 }).new()

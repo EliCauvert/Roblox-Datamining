@@ -1,33 +1,30 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+﻿local TModule = require(script:FindFirstAncestor("RoduxGames").Parent.t)
+local GameMediaModelModule = {}
 
-local TModule = require(script:FindFirstAncestor("RoduxGames").Parent.t)
-local Module = {}
-
-function Module.new(p1)
-	-- upvalues: Module (copy)
-	assert(Module.isValid(p1))
-	Module.__index = Module
-	setmetatable(p1, Module)
+function GameMediaModelModule.new(p1)
+	-- upvalues: GameMediaModelModule (copy)
+	assert(GameMediaModelModule.isValid(p1))
+	GameMediaModelModule.__index = GameMediaModelModule
+	setmetatable(p1, GameMediaModelModule)
 	
 	return p1
 end
 
-function Module.mock(p1)
-	-- upvalues: Module (copy)
-	local p2 = p1 or {}
+function GameMediaModelModule.mock(p1)
+	-- upvalues: GameMediaModelModule (copy)
+	local P1 = p1 or {}
 	
-	return (Module.new({
-		assetTypeId = p2.assetTypeId or 1,
-		assetType = p2.assetType or "Image",
-		imageId = p2.imageId or 1234567890,
-		approved = p2.approved or false
+	return (GameMediaModelModule.new({
+		assetTypeId = P1.assetTypeId or 1,
+		assetType = P1.assetType or "Image",
+		imageId = P1.imageId or 1234567890,
+		approved = P1.approved or false
 	}))
 end
 
-function Module.format(p1)
-	-- upvalues: Module (copy)
-	return (Module.new({
+function GameMediaModelModule.format(p1)
+	-- upvalues: GameMediaModelModule (copy)
+	return (GameMediaModelModule.new({
 		assetTypeId = p1.assetTypeId,
 		assetType = p1.assetType,
 		imageId = p1.imageId,
@@ -38,7 +35,7 @@ function Module.format(p1)
 	}))
 end
 
-Module.isValid = TModule.strictInterface({
+GameMediaModelModule.isValid = TModule.strictInterface({
 	assetTypeId = TModule.optional(TModule.number),
 	assetType = TModule.string,
 	imageId = TModule.optional(TModule.number),
@@ -48,4 +45,4 @@ Module.isValid = TModule.strictInterface({
 	altText = TModule.optional(TModule.string)
 })
 
-return Module
+return GameMediaModelModule

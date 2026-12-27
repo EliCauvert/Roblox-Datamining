@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local HttpService = game:GetService("HttpService")
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -44,13 +41,15 @@ local function postForFragment(p1, Input)
 		
 		if v2 then
 			Callback1(v2)
+			
+			return
 		else
 			Callback("Failed to decode wizard flow response as JSON")
 		end
 	end)
 end
 
-local function serializeEntrypoint(p1)
+local function _(p1)
 	return {
 		target = p1.target,
 		flow = p1.flow,
@@ -60,7 +59,7 @@ local function serializeEntrypoint(p1)
 	}
 end
 
-local function serializeContinue(p1)
+local _ = function(p1)
 	return {
 		flowId = p1.flowId,
 		state = p1.state,

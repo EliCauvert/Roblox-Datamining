@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -35,6 +32,8 @@ function UserInputServiceConnector.render(p1)
 				
 				if HasGamepad ~= p1.props.isUsingGamepad then
 					p1.props.setIsUsingGamepad(HasGamepad)
+					
+					return
 				end
 			end
 		})

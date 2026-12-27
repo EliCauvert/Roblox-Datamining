@@ -1,31 +1,28 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local v1 = nil
+﻿local v1 = nil
 local v2 = nil
 local Flag = false
-local Data = nil
+local Config = nil
 
 local function defaultClock(): number
 	return os.clock()
 end
 
-local Module = {
+local WebViewStateTrackerModule = {
 	_setClockForTesting = function(p1)
 		-- upvalues: defaultClock (ref)
 		defaultClock = p1
 	end,
 	markClosed = function()
-		-- upvalues: Flag (ref), v1 (ref), defaultClock (ref), Data (ref)
+		-- upvalues: Flag (ref), v1 (ref), defaultClock (ref), Config (ref)
 		if Flag or v1 == nil then
 			v1 = defaultClock()
 		end
 		Flag = false
-		Data = nil
+		Config = nil
 	end,
 	updateMetadata = function(Url, Title, IsVisible, HasBackButton)
-		-- upvalues: Data (ref)
-		Data = {
+		-- upvalues: Config (ref)
+		Config = {
 			url = Url,
 			title = Title,
 			isVisible = IsVisible,
@@ -34,43 +31,43 @@ local Module = {
 	end
 }
 
-function Module.markOpen(Url, Title, IsVisible, HasBackButton)
-	-- upvalues: Flag (ref), v2 (ref), defaultClock (ref), Module (copy)
+function WebViewStateTrackerModule.markOpen(Url, Title, IsVisible, HasBackButton)
+	-- upvalues: Flag (ref), v2 (ref), defaultClock (ref), WebViewStateTrackerModule (copy)
 	if not Flag or v2 == nil then
 		v2 = defaultClock()
 	end
 	Flag = true
-	Module.updateMetadata(Url, Title, IsVisible, HasBackButton)
+	WebViewStateTrackerModule.updateMetadata(Url, Title, IsVisible, HasBackButton)
 end
 
-function Module.isOpen()
+function WebViewStateTrackerModule.isOpen()
 	-- upvalues: Flag (ref)
 	return Flag
 end
 
-function Module.wasLastClosed()
+function WebViewStateTrackerModule.wasLastClosed()
 	-- upvalues: v1 (ref), defaultClock (ref)
 	return if v1 == nil then -1 else defaultClock() - v1
 end
 
-function Module.getOpenDuration()
+function WebViewStateTrackerModule.getOpenDuration()
 	-- upvalues: v2 (ref), defaultClock (ref)
 	return if v2 == nil then -1 else defaultClock() - v2
 end
 
-function Module.wasClosedWithin(p1): boolean
+function WebViewStateTrackerModule.wasClosedWithin(p1): boolean
 	-- upvalues: v1 (ref), defaultClock (ref)
 	return v1 ~= nil and defaultClock() - v1 <= p1
 end
 
-function Module.isOpenNoLongerThan(p1, p2)
+function WebViewStateTrackerModule.isOpenNoLongerThan(p1, p2)
 	-- upvalues: Flag (ref), v2 (ref), defaultClock (ref)
-	return not (p1 and (v2 == nil or Flag and p2 <= defaultClock() - v2)) and Flag
+	return (not p1 or v2 ~= nil and (not Flag or p2 > defaultClock() - v2)) and Flag
 end
 
-function Module.getWebViewMetadata()
-	-- upvalues: Data (ref)
-	return Data
+function WebViewStateTrackerModule.getWebViewMetadata()
+	-- upvalues: Config (ref)
+	return Config
 end
 
-return Module
+return WebViewStateTrackerModule

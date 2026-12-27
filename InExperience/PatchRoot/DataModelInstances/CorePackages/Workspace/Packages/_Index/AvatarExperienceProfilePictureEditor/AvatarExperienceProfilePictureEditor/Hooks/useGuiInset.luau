@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
 local DisplayModule = require(Parent.Display)
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -42,8 +39,8 @@ return {
 			
 			return function()
 				-- upvalues: Connections (copy)
-				for _, Connection in Connections do
-					Connection:Disconnect()
+				for _, connection in Connections do
+					connection:Disconnect()
 				end
 			end
 		end, {})

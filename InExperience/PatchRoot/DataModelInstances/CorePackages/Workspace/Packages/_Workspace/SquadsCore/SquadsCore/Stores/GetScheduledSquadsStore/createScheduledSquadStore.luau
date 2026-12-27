@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
@@ -15,7 +12,7 @@ return function()
 	local Signal, Signal2 = SignalsModule.createSignal({})
 	local Signal1, Signal2_1 = SignalsModule.createSignal({})
 	
-	local function v9(p1) --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
+	local function _(p1)
 		-- upvalues: Signal1 (copy), Signal2_1 (copy), CryoModule (upval)
 		Signal2_1(CryoModule.Dictionary.join(Signal1(false), { [p1.scheduledGroupUpId] = p1 }))
 	end
@@ -37,10 +34,10 @@ return function()
 			end, nil)
 		end,
 		fetchAndCacheScheduledSquadStatus = function(p1, Callback)
-			-- upvalues: GetScheduledSquadStatusFunction (upval), Signal1 (copy), Signal2_1 (copy), CryoModule (upval), v9 (copy)
+			-- upvalues: GetScheduledSquadStatusFunction (upval), Signal1 (copy), Signal2_1 (copy), CryoModule (upval)
 			GetScheduledSquadStatusFunction(p1, function(p2)
-				-- upvalues: Signal1 (upval), Signal2_1 (upval), CryoModule (upval), Callback (copy), v9 (upval)
-				v9(p2)
+				-- upvalues: Signal1 (upval), Signal2_1 (upval), CryoModule (upval), Callback (copy)
+				Signal2_1(CryoModule.Dictionary.join(Signal1(false), { [p2.scheduledGroupUpId] = p2 }))
 				
 				if Callback then
 					Callback()

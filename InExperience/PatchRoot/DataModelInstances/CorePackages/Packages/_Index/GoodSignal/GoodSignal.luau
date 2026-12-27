@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Thread = nil
+﻿local Thread = nil
 
 local function acquireRunnerThreadAndCallEventHandler(Callback: (any) -> (), ...)
 	-- upvalues: Thread (ref)
@@ -18,20 +15,20 @@ local function runEventHandlerInFreeThread()
 	end
 end
 
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1.new(_signal, _fn)
-	-- upvalues: Module1 (copy)
+function Module.new(_signal, _fn)
+	-- upvalues: Module (copy)
 	return (setmetatable({
 		_connected = true,
 		_next = false,
 		_signal = _signal,
 		_fn = _fn
-	}, Module1))
+	}, Module))
 end
 
-function Module1:Disconnect()
+function Module:Disconnect()
 	self._connected = false
 	
 	if self._signal._handlerListHead == self then
@@ -48,7 +45,7 @@ function Module1:Disconnect()
 	end
 end
 
-setmetatable(Module1, {
+setmetatable(Module, {
 	__index = function(_, p1)
 		error(("Attempt to get Connection::%s (not a valid member)"):format((tostring(p1))), 2)
 	end,
@@ -56,17 +53,17 @@ setmetatable(Module1, {
 		error(("Attempt to set Connection::%s (not a valid member)"):format((tostring(p1))), 2)
 	end
 })
-local Module = {}
-Module.__index = Module
+local GoodSignalModule = {}
+GoodSignalModule.__index = GoodSignalModule
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({ _handlerListHead = false }, Module))
+function GoodSignalModule.new()
+	-- upvalues: GoodSignalModule (copy)
+	return (setmetatable({ _handlerListHead = false }, GoodSignalModule))
 end
 
-function Module:Connect(Fn)
-	-- upvalues: Module1 (copy)
-	local NewModule = Module1.new(self, Fn)
+function GoodSignalModule:Connect(Fn)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new(self, Fn)
 	
 	if self._handlerListHead then
 		NewModule._next = self._handlerListHead
@@ -80,11 +77,11 @@ function Module:Connect(Fn)
 	end
 end
 
-function Module:DisconnectAll()
+function GoodSignalModule:DisconnectAll()
 	self._handlerListHead = false
 end
 
-function Module:Fire(...)
+function GoodSignalModule:Fire(...)
 	-- upvalues: Thread (ref), runEventHandlerInFreeThread (copy)
 	local HandlerListHead = self._handlerListHead
 	while HandlerListHead do
@@ -99,7 +96,7 @@ function Module:Fire(...)
 	end
 end
 
-function Module:Wait()
+function GoodSignalModule:Wait()
 	local CurrentThread = coroutine.running()
 	local Connection = nil
 	Connection = self:Connect(function(...)
@@ -111,7 +108,7 @@ function Module:Wait()
 	return coroutine.yield()
 end
 
-function Module:Once(Callback)
+function GoodSignalModule:Once(Callback)
 	local Connection = nil
 	Connection = self:Connect(function(...)
 		-- upvalues: Connection (ref), Callback (copy)
@@ -124,7 +121,7 @@ function Module:Once(Callback)
 	return Connection
 end
 
-setmetatable(Module, {
+setmetatable(GoodSignalModule, {
 	__index = function(_, p1)
 		error(("Attempt to get Signal::%s (not a valid member)"):format((tostring(p1))), 2)
 	end,
@@ -133,4 +130,4 @@ setmetatable(Module, {
 	end
 })
 
-return Module
+return GoodSignalModule

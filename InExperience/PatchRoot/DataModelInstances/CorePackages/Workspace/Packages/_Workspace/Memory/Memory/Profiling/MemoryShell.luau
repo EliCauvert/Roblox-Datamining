@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local DevShellModule = require(script:FindFirstAncestor("Memory").Parent.DevShell)
+﻿local DevShellModule = require(script:FindFirstAncestor("Memory").Parent.DevShell)
 local MemoryTrackerModule = require(script.Parent.Parent.Common.MemoryTracker)
 local GarbageCollectorModule = require(script.Parent.Parent.Common.GarbageCollector)
 
-local function getMemoryTracker()
+local function _()
 	-- upvalues: MemoryTrackerModule (copy)
 	return MemoryTrackerModule()
 end
@@ -16,22 +13,14 @@ local Methods = {
 		GarbageCollectorModule.collect()
 		local MemoryTrackerModuleResult = MemoryTrackerModule()
 		
-		if MemoryTrackerModuleResult then
-			return MemoryTrackerModuleResult.getLuaHeapOnly()
-		else
-			return { luaHeapMb = "-1" }
-		end
+		return if MemoryTrackerModuleResult then MemoryTrackerModuleResult.getLuaHeapOnly() else { luaHeapMb = "-1" }
 	end,
 	getSnapshot = function()
 		-- upvalues: GarbageCollectorModule (copy), MemoryTrackerModule (copy)
 		GarbageCollectorModule.collect()
 		local MemoryTrackerModuleResult = MemoryTrackerModule()
 		
-		if MemoryTrackerModuleResult then
-			return MemoryTrackerModuleResult.getSnapshot()
-		else
-			return { luaHeapMb = "-1" }
-		end
+		return if MemoryTrackerModuleResult then MemoryTrackerModuleResult.getSnapshot() else { luaHeapMb = "-1" }
 	end,
 	forceGC = function(): string
 		-- upvalues: GarbageCollectorModule (copy)

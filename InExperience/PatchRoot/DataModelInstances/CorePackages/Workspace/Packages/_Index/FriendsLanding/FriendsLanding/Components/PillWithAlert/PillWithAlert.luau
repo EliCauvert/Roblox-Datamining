@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local DependenciesModule = require(script:FindFirstAncestor("FriendsLanding").dependencies)
+﻿local DependenciesModule = require(script:FindFirstAncestor("FriendsLanding").dependencies)
 local Roact = DependenciesModule.Roact
 local T = DependenciesModule.t
 local TextService = DependenciesModule.TextService
@@ -23,15 +20,15 @@ local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local function v16(p1, ControlState1, p2)
 	-- upvalues: ControlState (copy)
 	local v1 = p1[ControlState1] or p1[ControlState.Default]
-	local Properties = {
+	local config = {
 		Color = p2.Theme[v1].Color,
 		Transparency = p2.Theme[v1].Transparency
 	}
 	
 	if ControlState1 == ControlState.Disabled or ControlState1 == ControlState.Pressed then
-		Properties.Transparency = 0.5 * Properties.Transparency + 0.5
+		config.Transparency = 0.5 * config.Transparency + 0.5
 	end
-	return Properties
+	return config
 end
 
 local Pill = Roact.PureComponent:extend("Pill")
@@ -65,11 +62,11 @@ function Pill.render(p1)
 		local Icon = p1.props.icon
 		local Text: string = p1.props.text
 		local OnActivated = p1.props.onActivated
-		local Map = {
+		local config = {
 			[ControlState.Default] = if IsSelected then "SystemPrimaryContent" else "TextDefault",
 			[ControlState.Hover] = if IsSelected then "SystemPrimaryContent" else "TextEmphasis"
 		}
-		local Map1 = {
+		local config1 = {
 			[ControlState.Default] = if IsSelected then "SystemPrimaryDefault" else "BackgroundUIDefault",
 			[ControlState.Hover] = if IsSelected then "SystemPrimaryOnHover" else "BackgroundUIDefault"
 		}
@@ -77,8 +74,8 @@ function Pill.render(p1)
 			[ControlState.Default] = if IsSelected then "SystemPrimaryContent" else "IconDefault",
 			[ControlState.Hover] = if IsSelected then "SystemPrimaryContent" else "IconEmphasis"
 		}, p1.state.controlState, p2)
-		local ColorStyle = v16(Map, p1.state.controlState, p2)
-		local v2 = v16(Map1, p1.state.controlState, p2)
+		local ColorStyle = v16(config, p1.state.controlState, p2)
+		local v2 = v16(config1, p1.state.controlState, p2)
 		local IconSize1: number = GetIconSizeFunction(IconSize.Small)
 		local ScaledRelativeSize = _Font.CaptionHeader.RelativeSize * _Font.BaseSize
 		local X: number = TextService:GetTextSize(Text, ScaledRelativeSize, _Font.CaptionHeader.Font, Vector2.new(10000, 10000)).X

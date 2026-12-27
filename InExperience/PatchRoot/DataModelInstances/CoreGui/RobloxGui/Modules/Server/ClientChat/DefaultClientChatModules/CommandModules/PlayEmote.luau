@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local Chat = game:GetService("Chat")
+﻿local Chat = game:GetService("Chat")
 local Players = game:GetService("Players")
 local UtilModule = require(script.Parent:WaitForChild("Util"))
 local ChatLocalizationModule = nil
@@ -12,13 +9,13 @@ end)
 
 if ChatLocalizationModule == nil then
 	ChatLocalizationModule = {
-		Get = function(_, _, p1)
-			return p1
+		Get = function(_, _, InGameChatResponseEmotesTemporarilyUnavailable)
+			return InGameChatResponseEmotesTemporarilyUnavailable
 		end
 	}
 end
 local LocalPlayer = Players.LocalPlayer
-local Set = {
+local config = {
 	wave = true,
 	point = true,
 	dance = true,
@@ -27,7 +24,7 @@ local Set = {
 	laugh = true,
 	cheer = true
 }
-local Map = {
+local config1 = {
 	["InGame.Chat.Response.EmotesNotSupported"] = "You can't use Emotes here.",
 	["InGame.Chat.Response.EmotesWrongAvatarType"] = "Only R15 avatars can use Emotes.",
 	["InGame.Chat.ErrorMessageSwitchToR15"] = "Switch to your R15 avatar to play Emote.",
@@ -37,28 +34,28 @@ local Map = {
 }
 local _Color3 = Color3.fromRGB(245, 50, 50)
 
-local function getEmoteName(Text: string) --[[ Line: 48 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string)
 	return if string.sub(Text, 1, 3) == "/e " then string.sub(Text, 4) elseif string.sub(Text, 1, 7) == "/emote " then string.sub(Text, 8) else nil
 end
 
-local function sendErrorMessage(CurrentChannel, Str) --[[ Line: 58 | Recovered 9 calls inlined by the compiler ]]
-	-- upvalues: ChatLocalizationModule (ref), Map (copy), _Color3 (copy), UtilModule (copy)
-	UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get(Str, Map[Str]), CurrentChannel, { ChatColor = _Color3 })
+local _ = function(p1, p2)
+	-- upvalues: ChatLocalizationModule (ref), config1 (copy), _Color3 (copy), UtilModule (copy)
+	UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get(p2, config1[p2]), p1, { ChatColor = _Color3 })
 end
 
 return {
 	[UtilModule.KEY_COMMAND_PROCESSOR_TYPE] = UtilModule.COMPLETED_MESSAGE_PROCESSOR,
-	[UtilModule.KEY_PROCESSOR_FUNCTION] = function(p1: string, p2, _): boolean
-		-- upvalues: Set (copy), LocalPlayer (copy), ChatLocalizationModule (ref), Map (copy), _Color3 (copy), UtilModule (copy), sendErrorMessage (copy), getEmoteName (copy)
-		local EmoteName = getEmoteName(p1)
+	[UtilModule.KEY_PROCESSOR_FUNCTION] = function(Text: string, p1, _): boolean
+		-- upvalues: config (copy), LocalPlayer (copy), ChatLocalizationModule (ref), config1 (copy), _Color3 (copy), UtilModule (copy)
+		local Segment = if string.sub(Text, 1, 3) == "/e " then string.sub(Text, 4) elseif string.sub(Text, 1, 7) == "/emote " then string.sub(Text, 8) else nil
 		
-		if not EmoteName then
+		if not Segment then
 			return false
 		end
-		if Set[EmoteName] then
+		if config[Segment] then
 			return true
 		end
-		local CurrentChannel = p2:GetCurrentChannel()
+		local CurrentChannel = p1:GetCurrentChannel()
 		
 		if not CurrentChannel then
 			return true
@@ -66,78 +63,78 @@ return {
 		local Character = LocalPlayer.Character
 		
 		if not Character then
-			sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmotesTemporarilyUnavailable")
+			UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmotesTemporarilyUnavailable", config1["InGame.Chat.Response.EmotesTemporarilyUnavailable"]), CurrentChannel, { ChatColor = _Color3 })
 			
 			return true
 		end
 		local Animate = Character:FindFirstChild("Animate")
 		
 		if not Animate then
-			sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmotesNotSupported")
+			UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmotesNotSupported", config1["InGame.Chat.Response.EmotesNotSupported"]), CurrentChannel, { ChatColor = _Color3 })
 			
 			return true
 		end
 		if not Animate:FindFirstChild("PlayEmote") then
-			sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmotesNotSupported")
+			UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmotesNotSupported", config1["InGame.Chat.Response.EmotesNotSupported"]), CurrentChannel, { ChatColor = _Color3 })
 			
 			return true
 		end
 		local Humanoid = Character:FindFirstChildOfClass("Humanoid")
 		
 		if not Humanoid then
-			sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmotesTemporarilyUnavailable")
+			UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmotesTemporarilyUnavailable", config1["InGame.Chat.Response.EmotesTemporarilyUnavailable"]), CurrentChannel, { ChatColor = _Color3 })
 			
 			return true
 		end
 		if Humanoid.RigType ~= Enum.HumanoidRigType.R15 then
-			sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmotesWrongAvatarType")
+			UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmotesWrongAvatarType", config1["InGame.Chat.Response.EmotesWrongAvatarType"]), CurrentChannel, { ChatColor = _Color3 })
 			
 			return true
 		end
 		local HumanoidDescription = Humanoid:FindFirstChildOfClass("HumanoidDescription")
 		
 		if not HumanoidDescription then
-			sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmotesTemporarilyUnavailable")
+			UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmotesTemporarilyUnavailable", config1["InGame.Chat.Response.EmotesTemporarilyUnavailable"]), CurrentChannel, { ChatColor = _Color3 })
 			
 			return true
 		end
-		local T = {}
+		local t = {}
 		
 		for i, _ in pairs((HumanoidDescription:GetEmotes())) do
-			T[string.lower(i)] = i
+			t[string.lower(i)] = i
 		end
-		local Number: number? = tonumber(EmoteName)
+		local Number: number? = tonumber(Segment)
 		
 		if Number then
-			for _, EquippedEmote in pairs((HumanoidDescription:GetEquippedEmotes())) do
-				if EquippedEmote.Slot == Number then
-					EmoteName = EquippedEmote.Name
+			for _, equippedEmote in pairs((HumanoidDescription:GetEquippedEmotes())) do
+				if equippedEmote.Slot == Number then
+					Segment = equippedEmote.Name
 				end
 			end
 		end
-		local EmoteName1 = T[string.lower(EmoteName)]
+		local EmoteName = t[string.lower(Segment)]
 		
-		if EmoteName1 then
+		if EmoteName then
 			spawn(function()
-				-- upvalues: Humanoid (copy), EmoteName1 (ref), CurrentChannel (copy), ChatLocalizationModule (upval), Map (upval), _Color3 (upval), UtilModule (upval), sendErrorMessage (upval)
+				-- upvalues: Humanoid (copy), EmoteName (ref), CurrentChannel (copy), ChatLocalizationModule (upval), config1 (upval), _Color3 (upval), UtilModule (upval)
 				local Success, Result = pcall(function()
-					-- upvalues: Humanoid (upval), EmoteName1 (upval)
-					return Humanoid:PlayEmote(EmoteName1)
+					-- upvalues: Humanoid (upval), EmoteName (upval)
+					return Humanoid:PlayEmote(EmoteName)
 				end)
 				
 				if not Success then
-					sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmotesNotSupported")
+					UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmotesNotSupported", config1["InGame.Chat.Response.EmotesNotSupported"]), CurrentChannel, { ChatColor = _Color3 })
 					
 					return
 				end
 				if not Result then
-					sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmotesTemporarilyUnavailable")
+					UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmotesTemporarilyUnavailable", config1["InGame.Chat.Response.EmotesTemporarilyUnavailable"]), CurrentChannel, { ChatColor = _Color3 })
 				end
 			end)
 			
 			return true
 		else
-			sendErrorMessage(CurrentChannel, "InGame.Chat.Response.EmoteNotAvailable")
+			UtilModule:SendSystemMessageToSelf(ChatLocalizationModule:Get("InGame.Chat.Response.EmoteNotAvailable", config1["InGame.Chat.Response.EmoteNotAvailable"]), CurrentChannel, { ChatColor = _Color3 })
 			
 			return true
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 27.2ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local CoreGui = game:GetService("CoreGui")
@@ -20,7 +17,6 @@ local IconSize = FoundationModule.Enums.IconSize
 local Loading = FoundationModule.Loading
 local FoundationProvider = FoundationModule.FoundationProvider
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
-local Localization = require(Parent.InExperienceLocales).Localization
 local LocalizationProvider = require(Parent.Localization).LocalizationProvider
 local AutoTranslateBadgeModule = require(ProgressLoading.Components.AutoTranslateBadge)
 local LoadingScreenTelemetryModule = require(ProgressLoading.LoadingScreenTelemetry)
@@ -29,16 +25,16 @@ local ServerStatusModule = require(ProgressLoading.Components.ServerStatus)
 local ServerStatusWithCountdownModule = require(ProgressLoading.Components.ServerStatusWithCountdown)
 local RatingBadgeSlotModule = require(ProgressLoading.RatingDisplay.RatingBadgeSlot)
 local ConstantsModule = require(ProgressLoading.Constants)
-local NewLocalization = Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
+local NewResult = require(Parent.InExperienceLocales).Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
 local QueueExperimentation = require(Parent.SocialExperiments).QueueExperimentation
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagLoadingScreenControlMilestones = SharedFlagsModule.FFlagLoadingScreenControlMilestones
 local FFlagLoadingScreenRatingBadge = SharedFlagsModule.FFlagLoadingScreenRatingBadge
 local ConstantsModule1 = require(ProgressLoading.LoadingScreenMilestones.Constants)
-local LoadingScreenDisplayOrder = ConstantsModule.LOADING_SCREEN_DISPLAY_ORDER
+local LOADINGSCREENDISPLAYORDER = ConstantsModule.LOADING_SCREEN_DISPLAY_ORDER
 local _Vector2 = Vector2.new(768, 432)
 local _Color3 = Color3.fromRGB(101, 102, 104)
-local Config = {
+local config = {
 	MOBILE_PORTRAIT = { TOP = 44, BOTTOM = 44, LEFT = 24, RIGHT = 24 },
 	MOBILE_LANDSCAPE = { TOP = 24, BOTTOM = 24, LEFT = 44, RIGHT = 44 },
 	DESKTOP = { TOP = 24, BOTTOM = 24, LEFT = 24, RIGHT = 24 },
@@ -47,17 +43,17 @@ local Config = {
 local IsTenFootInterface = require(Parent.AppCommonLib).isTenFootInterface()
 local Platform = UserInputService:GetPlatform()
 local IsPlatformMatch: boolean = Platform == Enum.Platform.IOS or Platform == Enum.Platform.Android
-local List = { 150, 256 }
+local list = { 150, 256 }
 local InputBeganConnection = nil
-local A = 0
-local CurrentTime = math.huge
+local v1 = 0
+local CurrentTime = 1e999
 
-local function getPadding(IsPortrait) --[[ Line: 101 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: IsPlatformMatch (copy), Config (copy), IsTenFootInterface (copy)
-	return if IsPlatformMatch then IsPortrait and Config.MOBILE_PORTRAIT or Config.MOBILE_LANDSCAPE elseif IsTenFootInterface then Config.CONSOLE else Config.DESKTOP
+local function _(p1)
+	-- upvalues: IsPlatformMatch (copy), config (copy), IsTenFootInterface (copy)
+	return if IsPlatformMatch then p1 and config.MOBILE_PORTRAIT or config.MOBILE_LANDSCAPE elseif IsTenFootInterface then config.CONSOLE else config.DESKTOP
 end
 
-local function lerp(Entry, Value: number) --[[ Line: 111 | Recovered 19 calls inlined by the compiler ]]
+local _ = function(Entry, Value: number)
 	if type(Entry) == "table" and #Entry >= 2 then
 		local ClampedValue = math.clamp(Value, 0, 1)
 		
@@ -67,102 +63,213 @@ local function lerp(Entry, Value: number) --[[ Line: 111 | Recovered 19 calls in
 	end
 end
 
-local Methods = {
-	FadeIn = function(A: number, _, Bindings, Callback: () -> ())
-		-- upvalues: lerp (copy)
-		local List = { 1, 1 }
-		local List1 = { 1, 0 }
-		local List2 = { 1, 0.2 }
+local config1 = {
+	FadeIn = function(p1: number, _, Bindings, Callback: () -> ())
+		local list = { 1, 1 }
+		local list1 = { 1, 0 }
+		local list2 = { 1, 0.2 }
 		
-		if not (A <= 0.6) then
-			Bindings.iconTransparency(if type(List1) == "table" and #List1 >= 2 then List1[1] * 0 + List1[2] * 1 else 0)
-			Bindings.iconSize(if type(List) == "table" and #List >= 2 then List[1] * 0 + List[2] * 1 else 0)
-			Bindings.infoFrameTransparency(if type(List2) == "table" and #List2 >= 2 then List2[1] * 0 + List2[2] * 1 else 0)
-			Bindings.thumbnailTransparency(if type(List1) == "table" and #List1 >= 2 then List1[1] * 0 + List1[2] * 1 else 0)
-			Bindings.placeTextTransparency(if type(List1) == "table" and #List1 >= 2 then List1[1] * 0 + List1[2] * 1 else 0)
-			Bindings.placeTextSize(if type(List) == "table" and #List >= 2 then List[1] * 0 + List[2] * 1 else 0)
-			Bindings.creatorTextTransparency(if type(List1) == "table" and #List1 >= 2 then List1[1] * 0 + List1[2] * 1 else 0)
-			Bindings.creatorTextSize(if type(List) == "table" and #List >= 2 then List[1] * 0 + List[2] * 1 else 0)
+		if p1 > 0.6 then
+			Bindings.iconTransparency(if type(list1) == "table" and #list1 >= 2 then list1[1] * 0 + list1[2] * 1 else 0)
+			Bindings.iconSize(if type(list) == "table" and #list >= 2 then list[1] * 0 + list[2] * 1 else 0)
+			Bindings.infoFrameTransparency(if type(list2) == "table" and #list2 >= 2 then list2[1] * 0 + list2[2] * 1 else 0)
+			Bindings.thumbnailTransparency(if type(list1) == "table" and #list1 >= 2 then list1[1] * 0 + list1[2] * 1 else 0)
+			Bindings.placeTextTransparency(if type(list1) == "table" and #list1 >= 2 then list1[1] * 0 + list1[2] * 1 else 0)
+			Bindings.placeTextSize(if type(list) == "table" and #list >= 2 then list[1] * 0 + list[2] * 1 else 0)
+			Bindings.creatorTextTransparency(if type(list1) == "table" and #list1 >= 2 then list1[1] * 0 + list1[2] * 1 else 0)
+			Bindings.creatorTextSize(if type(list) == "table" and #list >= 2 then list[1] * 0 + list[2] * 1 else 0)
 			Callback()
 			
 			return
 		end
-		local B = A / 0.6
+		local Value = p1 / 0.6
 		local IconTransparencyFunction: (any) -> () = Bindings.iconTransparency
-		local LerpResult: number = lerp(List1, B)
-		IconTransparencyFunction(LerpResult)
+		local v2 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v2 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v2 = 0
+		end
+		IconTransparencyFunction(v2)
 		local IconSizeFunction: (any) -> () = Bindings.iconSize
-		local LerpResult1: number = lerp(List, B)
-		IconSizeFunction(LerpResult1)
+		local v3 = nil
+		
+		if type(list) == "table" and #list >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v3 = list[1] * (1 - ClampedValue) + list[2] * ClampedValue
+		else
+			v3 = 0
+		end
+		IconSizeFunction(v3)
 		local InfoFrameTransparencyFunction: (any) -> () = Bindings.infoFrameTransparency
-		local LerpResult2: number = lerp(List2, B)
-		InfoFrameTransparencyFunction(LerpResult2)
+		local v4 = nil
+		
+		if type(list2) == "table" and #list2 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v4 = list2[1] * (1 - ClampedValue) + list2[2] * ClampedValue
+		else
+			v4 = 0
+		end
+		InfoFrameTransparencyFunction(v4)
 		local ThumbnailTransparencyFunction: (any) -> () = Bindings.thumbnailTransparency
-		local LerpResult3: number = lerp(List1, B)
-		ThumbnailTransparencyFunction(LerpResult3)
+		local v5 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v5 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v5 = 0
+		end
+		ThumbnailTransparencyFunction(v5)
 		local PlaceTextTransparencyFunction: (any) -> () = Bindings.placeTextTransparency
-		local LerpResult4: number = lerp(List1, B)
-		PlaceTextTransparencyFunction(LerpResult4)
+		local v6 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v6 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v6 = 0
+		end
+		PlaceTextTransparencyFunction(v6)
 		local PlaceTextSizeFunction: (any) -> () = Bindings.placeTextSize
-		local LerpResult5: number = lerp(List, B)
-		PlaceTextSizeFunction(LerpResult5)
+		local v7 = nil
+		
+		if type(list) == "table" and #list >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v7 = list[1] * (1 - ClampedValue) + list[2] * ClampedValue
+		else
+			v7 = 0
+		end
+		PlaceTextSizeFunction(v7)
 		local CreatorTextTransparencyFunction: (any) -> () = Bindings.creatorTextTransparency
-		local LerpResult6: number = lerp(List1, B)
-		CreatorTextTransparencyFunction(LerpResult6)
+		local v8 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v8 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v8 = 0
+		end
+		CreatorTextTransparencyFunction(v8)
 		local CreatorTextSizeFunction: (any) -> () = Bindings.creatorTextSize
-		local LerpResult7: number = lerp(List, B)
-		CreatorTextSizeFunction(LerpResult7)
+		local v9 = nil
+		
+		if type(list) == "table" and #list >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v9 = list[1] * (1 - ClampedValue) + list[2] * ClampedValue
+		else
+			v9 = 0
+		end
+		CreatorTextSizeFunction(v9)
 	end,
 	FadeOut = function(p1, _, Bindings, Callback: () -> ())
-		-- upvalues: ConstantsModule (copy), RunService (copy), lerp (copy)
-		local LoadingScreenFadeOutSeconds = ConstantsModule.LOADING_SCREEN_FADE_OUT_SECONDS
-		local List = { 1, 0.6 }
-		local List1 = { 0, 1 }
-		local List2 = { 0.2, 1 }
+		-- upvalues: ConstantsModule (copy), RunService (copy)
+		local LOADINGSCREENFADEOUTSECONDS = ConstantsModule.LOADING_SCREEN_FADE_OUT_SECONDS
+		local list = { 1, 0.6 }
+		local list1 = { 0, 1 }
+		local list2 = { 0.2, 1 }
 		
-		if not (p1 <= LoadingScreenFadeOutSeconds) then
+		if p1 > LOADINGSCREENFADEOUTSECONDS then
 			RunService:SetRobloxGuiFocused(false)
-			Bindings.iconTransparency(if type(List1) == "table" and #List1 >= 2 then List1[1] * 0 + List1[2] * 1 else 0)
-			Bindings.iconSize(if type(List) == "table" and #List >= 2 then List[1] * 0 + List[2] * 1 else 0)
-			Bindings.infoFrameTransparency(if type(List2) == "table" and #List2 >= 2 then List2[1] * 0 + List2[2] * 1 else 0)
-			Bindings.thumbnailTransparency(if type(List1) == "table" and #List1 >= 2 then List1[1] * 0 + List1[2] * 1 else 0)
-			Bindings.placeTextTransparency(if type(List1) == "table" and #List1 >= 2 then List1[1] * 0 + List1[2] * 1 else 0)
-			Bindings.placeTextSize(if type(List) == "table" and #List >= 2 then List[1] * 0 + List[2] * 1 else 0)
-			Bindings.creatorTextTransparency(if type(List1) == "table" and #List1 >= 2 then List1[1] * 0 + List1[2] * 1 else 0)
-			Bindings.creatorTextSize(if type(List) == "table" and #List >= 2 then List[1] * 0 + List[2] * 1 else 0)
+			Bindings.iconTransparency(if type(list1) == "table" and #list1 >= 2 then list1[1] * 0 + list1[2] * 1 else 0)
+			Bindings.iconSize(if type(list) == "table" and #list >= 2 then list[1] * 0 + list[2] * 1 else 0)
+			Bindings.infoFrameTransparency(if type(list2) == "table" and #list2 >= 2 then list2[1] * 0 + list2[2] * 1 else 0)
+			Bindings.thumbnailTransparency(if type(list1) == "table" and #list1 >= 2 then list1[1] * 0 + list1[2] * 1 else 0)
+			Bindings.placeTextTransparency(if type(list1) == "table" and #list1 >= 2 then list1[1] * 0 + list1[2] * 1 else 0)
+			Bindings.placeTextSize(if type(list) == "table" and #list >= 2 then list[1] * 0 + list[2] * 1 else 0)
+			Bindings.creatorTextTransparency(if type(list1) == "table" and #list1 >= 2 then list1[1] * 0 + list1[2] * 1 else 0)
+			Bindings.creatorTextSize(if type(list) == "table" and #list >= 2 then list[1] * 0 + list[2] * 1 else 0)
 			Callback()
 			
 			return
 		end
-		local A = p1 / LoadingScreenFadeOutSeconds
+		local Value = p1 / LOADINGSCREENFADEOUTSECONDS
 		local IconTransparencyFunction: (any) -> () = Bindings.iconTransparency
-		local LerpResult: number = lerp(List1, A)
-		IconTransparencyFunction(LerpResult)
+		local v2 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v2 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v2 = 0
+		end
+		IconTransparencyFunction(v2)
 		local IconSizeFunction: (any) -> () = Bindings.iconSize
-		local LerpResult1: number = lerp(List, A)
-		IconSizeFunction(LerpResult1)
+		local v3 = nil
+		
+		if type(list) == "table" and #list >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v3 = list[1] * (1 - ClampedValue) + list[2] * ClampedValue
+		else
+			v3 = 0
+		end
+		IconSizeFunction(v3)
 		local InfoFrameTransparencyFunction: (any) -> () = Bindings.infoFrameTransparency
-		local LerpResult2: number = lerp(List2, A)
-		InfoFrameTransparencyFunction(LerpResult2)
+		local v4 = nil
+		
+		if type(list2) == "table" and #list2 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v4 = list2[1] * (1 - ClampedValue) + list2[2] * ClampedValue
+		else
+			v4 = 0
+		end
+		InfoFrameTransparencyFunction(v4)
 		local ThumbnailTransparencyFunction: (any) -> () = Bindings.thumbnailTransparency
-		local LerpResult3: number = lerp(List1, A)
-		ThumbnailTransparencyFunction(LerpResult3)
+		local v5 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v5 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v5 = 0
+		end
+		ThumbnailTransparencyFunction(v5)
 		local PlaceTextTransparencyFunction: (any) -> () = Bindings.placeTextTransparency
-		local LerpResult4: number = lerp(List1, A)
-		PlaceTextTransparencyFunction(LerpResult4)
+		local v6 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v6 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v6 = 0
+		end
+		PlaceTextTransparencyFunction(v6)
 		local PlaceTextSizeFunction: (any) -> () = Bindings.placeTextSize
-		local LerpResult5: number = lerp(List, A)
-		PlaceTextSizeFunction(LerpResult5)
+		local v7 = nil
+		
+		if type(list) == "table" and #list >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v7 = list[1] * (1 - ClampedValue) + list[2] * ClampedValue
+		else
+			v7 = 0
+		end
+		PlaceTextSizeFunction(v7)
 		local CreatorTextTransparencyFunction: (any) -> () = Bindings.creatorTextTransparency
-		local LerpResult6: number = lerp(List1, A)
-		CreatorTextTransparencyFunction(LerpResult6)
+		local v8 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v8 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v8 = 0
+		end
+		CreatorTextTransparencyFunction(v8)
 		local CreatorTextSizeFunction: (any) -> () = Bindings.creatorTextSize
-		local LerpResult7: number = lerp(List, A)
-		CreatorTextSizeFunction(LerpResult7)
+		local v9 = nil
+		
+		if type(list) == "table" and #list >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v9 = list[1] * (1 - ClampedValue) + list[2] * ClampedValue
+		else
+			v9 = 0
+		end
+		CreatorTextSizeFunction(v9)
 	end
 }
 
-local function disconnectAndCloseHealthStat() --[[ Line: 182 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: InputBeganConnection (ref), GuiService (copy)
 	if InputBeganConnection then
 		InputBeganConnection:disconnect()
@@ -201,15 +308,10 @@ function LoadingScreenView.stopAnimation(p1)
 end
 
 function LoadingScreenView.renderBackground(p1, p2)
-	-- upvalues: RoactModule (copy), LoadingScreenDisplayOrder (copy), ExternalEventConnection (copy), RunService (copy)
-	local ThumbnailScaledWidth = p1.state.thumbnailScaledWidth
-	local ThumbnailScaledHeight = p1.state.thumbnailScaledHeight
-	local ThumbnailPositionX = p1.state.thumbnailPositionX
-	local GameThumbnailName: string = if p1.props.placeId and p1.props.placeId > 0 then ("rbxthumb://type=GameThumbnail&id=%d&w=768&h=432"):format(p1.props.placeId) else ""
-	
+	-- upvalues: RoactModule (copy), LOADINGSCREENDISPLAYORDER (copy), ExternalEventConnection (copy), RunService (copy)
 	return RoactModule.createElement("ScreenGui", {
 		IgnoreGuiInset = true,
-		DisplayOrder = p1.props.displayOrder or LoadingScreenDisplayOrder,
+		DisplayOrder = p1.props.displayOrder or LOADINGSCREENDISPLAYORDER,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	}, {
 		RoactModule.createElement("Frame", {
@@ -225,10 +327,10 @@ function LoadingScreenView.renderBackground(p1, p2)
 		}, {
 			ThumbnailImage = RoactModule.createElement("ImageLabel", {
 				BackgroundTransparency = 1,
-				Image = GameThumbnailName,
+				Image = if p1.props.placeId and p1.props.placeId > 0 then ("rbxthumb://type=GameThumbnail&id=%d&w=768&h=432"):format(p1.props.placeId) else "",
 				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = UDim2.fromScale(ThumbnailPositionX, 0.5),
-				Size = UDim2.fromOffset(ThumbnailScaledWidth, ThumbnailScaledHeight),
+				Position = UDim2.fromScale(p1.state.thumbnailPositionX, 0.5),
+				Size = UDim2.fromOffset(p1.state.thumbnailScaledWidth, p1.state.thumbnailScaledHeight),
 				ImageTransparency = p1.bindings.thumbnailTransparency
 			}),
 			renderStepped = not p2.Settings.ReducedMotion and RoactModule.createElement(ExternalEventConnection, {
@@ -240,9 +342,9 @@ function LoadingScreenView.renderBackground(p1, p2)
 end
 
 function LoadingScreenView:showConnnectionHealthDebugMenu(_)
-	-- upvalues: A (ref), CurrentTime (ref), IsPlatformMatch (copy), GuiService (copy)
-	if A == 0 then
-		A = 1
+	-- upvalues: v1 (ref), CurrentTime (ref), IsPlatformMatch (copy), GuiService (copy)
+	if v1 == 0 then
+		v1 = 1
 		CurrentTime = tick()
 		
 		return
@@ -250,19 +352,18 @@ function LoadingScreenView:showConnnectionHealthDebugMenu(_)
 	if IsPlatformMatch and tick() - CurrentTime <= 0.5 then
 		GuiService:ShowStatsBasedOnInputString("ConnectionHealth")
 	end
-	A = 0
-	CurrentTime = math.huge
+	v1 = 0
+	CurrentTime = 1e999
 end
 
 function LoadingScreenView.renderPlaceIcon(p1, p2)
-	-- upvalues: RoactModule (copy), _Color3 (copy), ExternalEventConnection (copy), RunService (copy), lerp (copy)
+	-- upvalues: RoactModule (copy), _Color3 (copy), ExternalEventConnection (copy), RunService (copy)
 	local ShimPos = p1.state.shimPos
 	local Value: number = p1.bindings.iconTransparency:getValue()
 	local RbxthumbName: string = if p1.props.universeId and p1.props.universeId > 0 then ("rbxthumb://type=GameIcon&id=%d&w=256&h=256"):format(p1.props.universeId) else ""
-	local ReducedMotion = p2.Settings.ReducedMotion
 	local CreateElementFunction = RoactModule.createElement
-	local Str = "Frame"
-	local Properties = {
+	local v2 = "Frame"
+	local config = {
 		Name = "IconFrame",
 		BorderSizePixel = 0,
 		Active = true,
@@ -272,13 +373,13 @@ function LoadingScreenView.renderPlaceIcon(p1, p2)
 		Position = UDim2.fromScale(0.5, 0),
 		AnchorPoint = Vector2.new(0.5, 0.5)
 	}
-	local T = {}
-	local NoReducedMotion = not ReducedMotion
+	local t = {}
+	local NoReducedMotion = not p2.Settings.ReducedMotion
 	
 	if NoReducedMotion then
 		local CreateElementFunction2 = RoactModule.createElement
-		local Str1 = "Frame"
-		local Properties1 = {
+		local v3 = "Frame"
+		local config1 = {
 			BackgroundTransparency = 0,
 			ZIndex = 2,
 			AnchorPoint = Vector2.new(0.5, 0.5),
@@ -286,10 +387,10 @@ function LoadingScreenView.renderPlaceIcon(p1, p2)
 			Size = UDim2.fromScale(1, 1),
 			BackgroundColor3 = Color3.new(1, 1, 1)
 		}
-		local Config = { Corner = RoactModule.createElement("UICorner") }
+		local config2 = { Corner = RoactModule.createElement("UICorner") }
 		local CreateElementFunction1 = RoactModule.createElement
-		local Str2 = "UIGradient"
-		local Properties2 = {
+		local v4 = "UIGradient"
+		local config3 = {
 			Rotation = 25,
 			Color = ColorSequence.new({
 				ColorSequenceKeypoint.new(0, Color3.new(0.5, 0.5, 0.5)),
@@ -298,33 +399,54 @@ function LoadingScreenView.renderPlaceIcon(p1, p2)
 			})
 		}
 		local NewFunction = NumberSequence.new
-		local T1 = {}
-		local NewFunction1 = NumberSequenceKeypoint.new
-		local A = 0
-		local List = { 0.7, 1 }
-		local LerpResult: number = lerp(List, Value)
-		local NewResult = NewFunction1(A, LerpResult)
+		local t1 = {}
 		local NewFunction2 = NumberSequenceKeypoint.new
-		local B = 0.5
-		local List1 = { 0.3, 1 }
-		local LerpResult1: number = lerp(List1, Value)
-		local NewResult1 = NewFunction2(B, LerpResult1)
+		local v5 = 0
+		local list = { 0.7, 1 }
+		local v6 = nil
+		
+		if type(list) == "table" and #list >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v6 = list[1] * (1 - ClampedValue) + list[2] * ClampedValue
+		else
+			v6 = 0
+		end
+		local NewResult = NewFunction2(v5, v6)
 		local NewFunction3 = NumberSequenceKeypoint.new
-		local C = 1
-		local List2 = { 0.7, 1 }
-		local LerpResult2: number = lerp(List2, Value)
-		SETLIST_FALLBACK(T1, 1, NewResult, NewResult1, NewFunction3(C, LerpResult2))
-		Properties2.Transparency = NewFunction(T1)
-		Properties2.Offset = Vector2.new(ShimPos, 0)
-		Config.Gradient = CreateElementFunction1(Str2, Properties2)
-		Config.renderStepped = RoactModule.createElement(ExternalEventConnection, {
+		local v7 = 0.5
+		local list1 = { 0.3, 1 }
+		local v8 = nil
+		
+		if type(list1) == "table" and #list1 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			v8 = list1[1] * (1 - ClampedValue) + list1[2] * ClampedValue
+		else
+			v8 = 0
+		end
+		local NewResult1 = NewFunction3(v7, v8)
+		local NewFunction1 = NumberSequenceKeypoint.new
+		local v9 = 1
+		local list2 = { 0.7, 1 }
+		local NewClampedValue = nil
+		
+		if type(list2) == "table" and #list2 >= 2 then
+			local ClampedValue = math.clamp(Value, 0, 1)
+			NewClampedValue = list2[1] * (1 - ClampedValue) + list2[2] * ClampedValue
+		else
+			NewClampedValue = 0
+		end
+		SETLIST_FALLBACK(t1, 1, NewResult, NewResult1, NewFunction1(v9, NewClampedValue))
+		config3.Transparency = NewFunction(t1)
+		config3.Offset = Vector2.new(ShimPos, 0)
+		config2.Gradient = CreateElementFunction1(v4, config3)
+		config2.renderStepped = RoactModule.createElement(ExternalEventConnection, {
 			event = RunService.RenderStepped,
 			callback = p1.renderShimmerCallback
 		})
-		NoReducedMotion = CreateElementFunction2(Str1, Properties1, Config)
+		NoReducedMotion = CreateElementFunction2(v3, config1, config2)
 	end
-	T.LoadingOverlay = NoReducedMotion
-	T.GameIconImage = RoactModule.createElement("ImageLabel", {
+	t.LoadingOverlay = NoReducedMotion
+	t.GameIconImage = RoactModule.createElement("ImageLabel", {
 		BackgroundTransparency = 1,
 		Image = RbxthumbName,
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -332,13 +454,13 @@ function LoadingScreenView.renderPlaceIcon(p1, p2)
 		Size = UDim2.fromScale(1, 1),
 		ImageTransparency = p1.bindings.iconTransparency
 	}, { Corner = RoactModule.createElement("UICorner") })
-	T.Corner = RoactModule.createElement("UICorner")
+	t.Corner = RoactModule.createElement("UICorner")
 	
-	return CreateElementFunction(Str, Properties, T)
+	return CreateElementFunction(v2, config, t)
 end
 
 function LoadingScreenView.renderInfoFrame(p1, p2)
-	-- upvalues: VerifiedBadgesModule (copy), List (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), IsPlatformMatch (copy)
+	-- upvalues: VerifiedBadgesModule (copy), list (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), IsPlatformMatch (copy)
 	local ProductInfo = p1.props.productInfo
 	local Name = ProductInfo and ProductInfo.Name or ""
 	local Name1 = ProductInfo and ProductInfo.Creator.Name or ""
@@ -370,7 +492,7 @@ function LoadingScreenView.renderInfoFrame(p1, p2)
 			BackgroundColor3 = p2.Theme.BackgroundMuted.Color,
 			AnchorPoint = Vector2.new(0.5, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
-			Position = UDim2.new(0.5, 0, 0, math.clamp(math.max(p1.state.absoluteSize.X, p1.state.absoluteSize.Y) / 1024 * List[1], List[1], List[2]) / 2),
+			Position = UDim2.new(0.5, 0, 0, math.clamp(math.max(p1.state.absoluteSize.X, p1.state.absoluteSize.Y) / 1024 * list[1], list[1], list[2]) / 2),
 			Size = UDim2.fromScale(1, 0)
 		}, {
 			PlaceLabel = RoactModule.createElement("TextLabel", {
@@ -431,14 +553,14 @@ function LoadingScreenView.renderInfoFrame(p1, p2)
 end
 
 function LoadingScreenView.renderMain(p1, p2)
-	-- upvalues: IsPlatformMatch (copy), Config (copy), IsTenFootInterface (copy), RoactModule (copy), LoadingScreenDisplayOrder (copy), Loading (copy), IconSize (copy), FFlagLoadingScreenRatingBadge (copy), getPadding (copy)
+	-- upvalues: IsPlatformMatch (copy), config (copy), IsTenFootInterface (copy), RoactModule (copy), LOADINGSCREENDISPLAYORDER (copy), Loading (copy), IconSize (copy), FFlagLoadingScreenRatingBadge (copy)
 	local IsPortrait = p1.isPortrait
-	local Padding = getPadding(IsPortrait)
+	local MOBILEPORTRAIT = if IsPlatformMatch then IsPortrait and config.MOBILE_PORTRAIT or config.MOBILE_LANDSCAPE elseif IsTenFootInterface then config.CONSOLE else config.DESKTOP
 	
 	return RoactModule.createElement("ScreenGui", {
 		IgnoreGuiInset = true,
 		OnTopOfCoreBlur = true,
-		DisplayOrder = (p1.props.displayOrder or LoadingScreenDisplayOrder) + 1,
+		DisplayOrder = (p1.props.displayOrder or LOADINGSCREENDISPLAYORDER) + 1,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	}, {
 		DarkGradient = RoactModule.createElement("Frame", {
@@ -482,10 +604,10 @@ function LoadingScreenView.renderMain(p1, p2)
 			closeBtn = p1:renderCloseBtn(p2),
 			gamepadCancelBtn = p1:renderGamepadCancelBtn(p2),
 			Padding = RoactModule.createElement("UIPadding", {
-				PaddingLeft = UDim.new(0, Padding.LEFT),
-				PaddingRight = UDim.new(0, Padding.RIGHT),
-				PaddingTop = UDim.new(0, Padding.TOP),
-				PaddingBottom = UDim.new(0, Padding.BOTTOM)
+				PaddingLeft = UDim.new(0, MOBILEPORTRAIT.LEFT),
+				PaddingRight = UDim.new(0, MOBILEPORTRAIT.RIGHT),
+				PaddingTop = UDim.new(0, MOBILEPORTRAIT.TOP),
+				PaddingBottom = UDim.new(0, MOBILEPORTRAIT.BOTTOM)
 			})
 		})
 	})
@@ -515,7 +637,7 @@ function LoadingScreenView.renderCloseBtn(p1, _)
 end
 
 function LoadingScreenView.renderServerFrame(p1, p2)
-	-- upvalues: IsTenFootInterface (copy), RoactModule (copy), FFlagLoadingScreenRatingBadge (copy), NormalizeFontFaceFunction (copy), NewLocalization (copy), CoreGui (copy)
+	-- upvalues: IsTenFootInterface (copy), RoactModule (copy), FFlagLoadingScreenRatingBadge (copy), NormalizeFontFaceFunction (copy), NewResult (copy), CoreGui (copy)
 	local TextSize: number = if IsTenFootInterface then 16 else 12
 	local TextSize1: number = if IsTenFootInterface then 16 else 12
 	
@@ -549,7 +671,7 @@ function LoadingScreenView.renderServerFrame(p1, p2)
 			FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.CaptionSmall.Font),
 			TextSize = TextSize1,
 			TextColor3 = p2.Theme.TextDefault.Color,
-			Text = NewLocalization:Format("Authentication.Login.WeChat.AntiAddictionText"),
+			Text = NewResult:Format("Authentication.Login.WeChat.AntiAddictionText"),
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextYAlignment = Enum.TextYAlignment.Center
 		}),
@@ -577,7 +699,7 @@ function LoadingScreenView.renderServerFrame(p1, p2)
 end
 
 function LoadingScreenView.renderGamepadCancelBtn(p1, p2)
-	-- upvalues: ResponsiveModule (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), NewLocalization (copy)
+	-- upvalues: ResponsiveModule (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), NewResult (copy)
 	return p1.props.preferredInputRef.current == ResponsiveModule.Input.Directional and (not p1.state.gamepadCancelPressed and RoactModule.createElement("Frame", {
 		Name = "GamepadCancelFrame",
 		BackgroundTransparency = 1,
@@ -607,7 +729,7 @@ function LoadingScreenView.renderGamepadCancelBtn(p1, p2)
 			Size = UDim2.fromScale(1, 1),
 			FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.TitleLarge.Font),
 			TextColor3 = p2.Theme.TextEmphasis.Color,
-			Text = NewLocalization:Format("CoreScripts.TopBar.Back"),
+			Text = NewResult:Format("CoreScripts.TopBar.Back"),
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Center
 		}),
@@ -622,14 +744,14 @@ function LoadingScreenView.renderGamepadCancelBtn(p1, p2)
 end
 
 function LoadingScreenView.init(p1)
-	-- upvalues: _Vector2 (copy), IsTenFootInterface (copy), QueueExperimentation (copy), RoactModule (copy), List (copy), IsPlatformMatch (copy), GuiService (copy), ContextActionService (copy)
+	-- upvalues: _Vector2 (copy), IsTenFootInterface (copy), QueueExperimentation (copy), RoactModule (copy), list (copy), IsPlatformMatch (copy), GuiService (copy), ContextActionService (copy)
 	p1.thumbnailMoveSpd = 0.05
 	p1.fadeinComplete = false
 	p1.isPortrait = false
 	p1.startTime = tick()
 	p1.fadeOutTriggered = false
 	p1.numberOfTaps = 0
-	p1.lastTapTime = math.huge
+	p1.lastTapTime = 1e999
 	p1:setState({
 		visible = true,
 		thumbnailPositionX = 0.5,
@@ -663,20 +785,20 @@ function LoadingScreenView.init(p1)
 	p1.bindings = {
 		thumbnailTransparency = Binding,
 		iconTransparency = Binding1,
-		iconSize = Binding3:map(function(Scale): UDim2
-			-- upvalues: p1 (copy), List (upval)
-			local ClampedValue = math.clamp(math.max(p1.state.absoluteSize.X, p1.state.absoluteSize.Y) / 1024 * List[1], List[1], List[2])
+		iconSize = Binding3:map(function(p2): UDim2
+			-- upvalues: p1 (copy), list (upval)
+			local ClampedValue = math.clamp(math.max(p1.state.absoluteSize.X, p1.state.absoluteSize.Y) / 1024 * list[1], list[1], list[2])
 			
-			return UDim2.fromOffset(ClampedValue * Scale, ClampedValue * Scale)
+			return UDim2.fromOffset(ClampedValue * p2, ClampedValue * p2)
 		end),
 		placeTextTransparency = Binding4,
-		placeTextSize = Binding5:map(function(Scale)
+		placeTextSize = Binding5:map(function(p2)
 			-- upvalues: IsPlatformMatch (upval)
-			return (if IsPlatformMatch then 20 else 36) * Scale
+			return (if IsPlatformMatch then 20 else 36) * p2
 		end),
 		creatorTextTransparency = Binding6,
-		creatorTextSize = Binding7:map(function(Scale: number): number
-			return 20 * Scale
+		creatorTextSize = Binding7:map(function(p2: number): number
+			return 20 * p2
 		end),
 		infoFrameTransparency = Binding8,
 		infoFrameAbsoluteSize = Binding9
@@ -693,7 +815,7 @@ function LoadingScreenView.init(p1)
 		updateInfoFrameAbsoluteSize = Binding2_8
 	}
 	
-	function p1.renderBackgroundSteppedCallback(Scale)
+	function p1.renderBackgroundSteppedCallback(p2)
 		-- upvalues: p1 (copy), _Vector2 (upval)
 		local AbsoluteSize = p1.state.absoluteSize
 		local ScaledX = AbsoluteSize.x * 1.5
@@ -706,7 +828,7 @@ function LoadingScreenView.init(p1)
 		local ScaledXRatio = ScaledX / AbsoluteSize.x / 2
 		local Largest = math.max(ScaledXRatio, 1 - ScaledXRatio)
 		local Smallest = math.min(ScaledXRatio, 1 - ScaledXRatio)
-		local NewThumbnailPositionX = p1.state.thumbnailPositionX + p1.thumbnailMoveSpd * Scale
+		local NewThumbnailPositionX = p1.state.thumbnailPositionX + p1.thumbnailMoveSpd * p2
 		
 		if Largest <= NewThumbnailPositionX or NewThumbnailPositionX <= Smallest then
 			p1.thumbnailMoveSpd = -p1.thumbnailMoveSpd
@@ -719,9 +841,9 @@ function LoadingScreenView.init(p1)
 		})
 	end
 	
-	function p1.renderShimmerCallback(Scale: number)
+	function p1.renderShimmerCallback(p2: number)
 		-- upvalues: p1 (copy)
-		local NewShimPos = p1.state.shimPos + Scale * 1
+		local NewShimPos = p1.state.shimPos + p2 * 1
 		
 		if NewShimPos > 1 then
 			NewShimPos = -1
@@ -775,57 +897,43 @@ end
 
 function LoadingScreenView.renderRatingBadge(p1)
 	-- upvalues: ReactModule (copy), RatingBadgeSlotModule (copy)
-	if p1.props.ratingDisplay then
-		return ReactModule.createElement(RatingBadgeSlotModule, {
-			variant = "Card",
-			ratingDisplay = p1.props.ratingDisplay,
-			AnchorPoint = if p1.isQueueTreatmentEnabled then Vector2.new(0.5, 1) else nil,
-			Position = if p1.isQueueTreatmentEnabled then UDim2.fromScale(0.5, 0.8) else nil,
-			LayoutOrder = if p1.isQueueTreatmentEnabled then nil else 2
-		})
-	else
-		return nil
-	end
+	return if p1.props.ratingDisplay then ReactModule.createElement(RatingBadgeSlotModule, {
+		variant = "Card",
+		ratingDisplay = p1.props.ratingDisplay,
+		AnchorPoint = if p1.isQueueTreatmentEnabled then Vector2.new(0.5, 1) else nil,
+		Position = if p1.isQueueTreatmentEnabled then UDim2.fromScale(0.5, 0.8) else nil,
+		LayoutOrder = if p1.isQueueTreatmentEnabled then nil else 2
+	}) else nil
 end
 
 function LoadingScreenView.renderPolicyContainer(p1)
 	-- upvalues: ReactModule (copy), PolicyContainerModule (copy)
-	if p1.props.isSubjectToChinaPolicies then
-		return ReactModule.createElement(PolicyContainerModule, { position = UDim2.new(0, 0, 0, 32) })
-	else
-		return nil
-	end
+	return if p1.props.isSubjectToChinaPolicies then ReactModule.createElement(PolicyContainerModule, { position = UDim2.new(0, 0, 0, 32) }) else nil
 end
 
 function LoadingScreenView.renderServerStatus(p1)
 	-- upvalues: QueueExperimentation (copy), RoactModule (copy), ServerStatusWithCountdownModule (copy), ServerStatusModule (copy)
-	if QueueExperimentation.getIsAutoJoinNewServerEnabled() then
-		return RoactModule.createElement(ServerStatusWithCountdownModule, {
-			anchorPoint = Vector2.new(0.5, 1),
-			isSubjectToChinaPolicies = p1.props.isSubjectToChinaPolicies,
-			placeId = p1.props.placeId,
-			position = UDim2.fromScale(0.5, 1),
-			size = UDim2.fromScale(1, 0.2),
-			universeId = p1.props.universeId
-		})
-	elseif QueueExperimentation.getIsJoinNewServerButtonEnabled() then
-		return RoactModule.createElement(ServerStatusModule, {
-			anchorPoint = Vector2.new(0.5, 1),
-			isSubjectToChinaPolicies = p1.props.isSubjectToChinaPolicies,
-			placeId = p1.props.placeId,
-			position = UDim2.fromScale(0.5, 1),
-			size = UDim2.fromScale(1, 0.2),
-			universeId = p1.props.universeId
-		})
-	else
-		return nil
-	end
+	return if QueueExperimentation.getIsAutoJoinNewServerEnabled() then RoactModule.createElement(ServerStatusWithCountdownModule, {
+		anchorPoint = Vector2.new(0.5, 1),
+		isSubjectToChinaPolicies = p1.props.isSubjectToChinaPolicies,
+		placeId = p1.props.placeId,
+		position = UDim2.fromScale(0.5, 1),
+		size = UDim2.fromScale(1, 0.2),
+		universeId = p1.props.universeId
+	}) elseif QueueExperimentation.getIsJoinNewServerButtonEnabled() then RoactModule.createElement(ServerStatusModule, {
+		anchorPoint = Vector2.new(0.5, 1),
+		isSubjectToChinaPolicies = p1.props.isSubjectToChinaPolicies,
+		placeId = p1.props.placeId,
+		position = UDim2.fromScale(0.5, 1),
+		size = UDim2.fromScale(1, 0.2),
+		universeId = p1.props.universeId
+	}) else nil
 end
 
 function LoadingScreenView.renderMainWithProviders(p1, p2)
-	-- upvalues: RoactModule (copy), FoundationProvider (copy), FoundationModule (copy), LocalizationProvider (copy), NewLocalization (copy)
+	-- upvalues: RoactModule (copy), FoundationProvider (copy), FoundationModule (copy), LocalizationProvider (copy), NewResult (copy)
 	return RoactModule.createElement(FoundationProvider, { theme = FoundationModule.Enums.Theme.Dark }, {
-		RoactModule.createElement(LocalizationProvider, { localization = NewLocalization }, p1:renderMain(p2))
+		RoactModule.createElement(LocalizationProvider, { localization = NewResult }, p1:renderMain(p2))
 	})
 end
 
@@ -843,7 +951,7 @@ end
 function LoadingScreenView:willUpdate(_, _) end
 
 function LoadingScreenView.maybeStartFadeOut(p1)
-	-- upvalues: IsTenFootInterface (copy), ContextActionService (copy), Methods (copy), FFlagLoadingScreenControlMilestones (copy), ConstantsModule1 (copy)
+	-- upvalues: IsTenFootInterface (copy), ContextActionService (copy), config1 (copy), FFlagLoadingScreenControlMilestones (copy), ConstantsModule1 (copy)
 	if p1.props.shouldStartFadeOut and not p1.fadeOutTriggered then
 		p1.fadeOutTriggered = true
 		
@@ -851,12 +959,12 @@ function LoadingScreenView.maybeStartFadeOut(p1)
 			ContextActionService:UnbindCoreAction("CancelGameLoad")
 		end
 		task.spawn(function()
-			-- upvalues: p1 (copy), Methods (upval), FFlagLoadingScreenControlMilestones (upval), ConstantsModule1 (upval)
+			-- upvalues: p1 (copy), config1 (upval), FFlagLoadingScreenControlMilestones (upval), ConstantsModule1 (upval)
 			while not p1.fadeinComplete do
 				wait()
 			end
 			p1:stopAnimation()
-			p1:playAnimation(Methods.FadeOut, {}, function()
+			p1:playAnimation(config1.FadeOut, {}, function()
 				-- upvalues: FFlagLoadingScreenControlMilestones (upval), p1 (upval), ConstantsModule1 (upval)
 				if FFlagLoadingScreenControlMilestones and p1.props.milestones then
 					p1.props.milestones.record(ConstantsModule1.Milestone.ScreenHidden)
@@ -872,14 +980,14 @@ function LoadingScreenView.didUpdate(p2, _, _)
 end
 
 function LoadingScreenView.didMount(p2)
-	-- upvalues: FFlagLoadingScreenControlMilestones (copy), ConstantsModule1 (copy), RunService (copy), Methods (copy)
+	-- upvalues: FFlagLoadingScreenControlMilestones (copy), ConstantsModule1 (copy), RunService (copy), config1 (copy)
 	if FFlagLoadingScreenControlMilestones and p2.props.milestones then
 		p2.props.milestones.record(ConstantsModule1.Milestone.ScreenVisible)
 	end
 	if p2.props.manageRobloxGuiFocus then
 		RunService:SetRobloxGuiFocused(true)
 	end
-	p2:playAnimation(Methods.FadeIn, {}, function()
+	p2:playAnimation(config1.FadeIn, {}, function()
 		-- upvalues: p2 (copy)
 		p2.fadeinComplete = true
 	end)
@@ -887,7 +995,7 @@ function LoadingScreenView.didMount(p2)
 end
 
 function LoadingScreenView.willUnmount(p2)
-	-- upvalues: FFlagLoadingScreenControlMilestones (copy), ConstantsModule1 (copy), ContextActionService (copy), RunService (copy), InputBeganConnection (ref), UserInputService (copy), GuiService (copy), disconnectAndCloseHealthStat (copy)
+	-- upvalues: FFlagLoadingScreenControlMilestones (copy), ConstantsModule1 (copy), ContextActionService (copy), RunService (copy), InputBeganConnection (ref), UserInputService (copy), GuiService (copy)
 	if FFlagLoadingScreenControlMilestones and p2.props.milestones then
 		p2.props.milestones.abort(ConstantsModule1.AbortReason.Unmounted)
 	end
@@ -898,8 +1006,12 @@ function LoadingScreenView.willUnmount(p2)
 	end
 	if not InputBeganConnection then
 		InputBeganConnection = UserInputService.InputBegan:Connect(function()
-			-- upvalues: InputBeganConnection (upval), GuiService (upval), disconnectAndCloseHealthStat (upval)
-			disconnectAndCloseHealthStat()
+			-- upvalues: InputBeganConnection (upval), GuiService (upval)
+			if InputBeganConnection then
+				InputBeganConnection:disconnect()
+				InputBeganConnection = nil
+				GuiService:CloseStatsBasedOnInputString("ConnectionHealth")
+			end
 		end)
 	end
 end

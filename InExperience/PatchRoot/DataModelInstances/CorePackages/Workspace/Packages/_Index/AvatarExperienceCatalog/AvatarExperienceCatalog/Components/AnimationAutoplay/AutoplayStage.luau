@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local TweenService = game:GetService("TweenService")
+﻿local TweenService = game:GetService("TweenService")
 local AnimationAutoplayTuningModule = require(script.Parent.AnimationAutoplayTuning)
 local _ = require(script.Parent.Types)
 local _Color3 = Color3.fromRGB(218, 203, 173)
@@ -10,7 +7,7 @@ local v1 = nil
 local v2 = nil
 local v3 = nil
 
-local function cancelTween() --[[ Line: 32 | Recovered 5 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: v3 (ref)
 	if v3 then
 		v3:Cancel()
@@ -31,7 +28,7 @@ local function createStage()
 	Viewport.BackgroundTransparency = 1
 	Viewport.Ambient = _Color3_1
 	Viewport.LightColor = _Color3
-	Viewport.LightDirection = Vector3.new(-1, -1, 2)
+	Viewport.LightDirection = vector.create(-1, -1, 2)
 	Viewport.ZIndex = 2
 	Viewport.Parent = AnimationAutoplayStage
 	local Corner = Instance.new("UICorner")
@@ -60,7 +57,7 @@ local function createStage()
 	}
 end
 
-local function getStage() --[[ Line: 86 | Recovered 3 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: v1 (ref), createStage (copy)
 	if v1 == nil then
 		v1 = createStage()
@@ -68,9 +65,12 @@ local function getStage() --[[ Line: 86 | Recovered 3 calls inlined by the compi
 	return v1
 end
 
-local function reset(Stage) --[[ Line: 93 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: v3 (ref), cancelTween (copy)
-	cancelTween()
+local _ = function(Stage)
+	-- upvalues: v3 (ref)
+	if v3 then
+		v3:Cancel()
+		v3 = nil
+	end
 	Stage.worldModel:ClearAllChildren()
 	Stage.frame.Visible = false
 	Stage.viewport.ImageTransparency = 0
@@ -78,22 +78,36 @@ end
 
 return {
 	acquire = function(Parent, Offset)
-		-- upvalues: v1 (ref), createStage (copy), v3 (ref), v2 (ref), TweenService (copy), cancelTween (copy), getStage (copy), reset (copy)
-		local Stage = getStage()
+		-- upvalues: v1 (ref), createStage (copy), v3 (ref), v2 (ref), TweenService (copy)
+		if v1 == nil then
+			v1 = createStage()
+		end
+		local Stage = v1
 		
 		if not pcall(function()
 			-- upvalues: Stage (ref), Parent (copy)
 			Stage.frame.Parent = Parent
 		end) then
 			v1 = nil
-			Stage = getStage()
+			
+			if v1 == nil then
+				v1 = createStage()
+			end
+			Stage = v1
 			Stage.frame.Parent = Parent
 		end
 		local Stage1 = Stage
-		reset(Stage1)
+		
+		if v3 then
+			v3:Cancel()
+			v3 = nil
+		end
+		Stage1.worldModel:ClearAllChildren()
+		Stage1.frame.Visible = false
+		Stage1.viewport.ImageTransparency = 0
 		Stage.corner.CornerRadius = UDim.new(0, Offset)
-		local T = {}
-		v2 = T
+		local t = {}
+		v2 = t
 		
 		return {
 			worldModel = Stage.worldModel,
@@ -105,45 +119,58 @@ return {
 				return if AbsoluteSize.X > 0 and AbsoluteSize.Y > 0 then AbsoluteSize.X / AbsoluteSize.Y else 1
 			end,
 			warmUp = function()
-				-- upvalues: v2 (upval), T (copy), Stage (ref)
-				if v2 == T then
+				-- upvalues: v2 (upval), t (copy), Stage (ref)
+				if v2 == t then
 					Stage.viewport.ImageTransparency = 0.99
 					Stage.frame.Visible = true
 				end
 			end,
 			show = function()
-				-- upvalues: v2 (upval), T (copy), v3 (upval), Stage (ref), cancelTween (upval)
-				if v2 == T then
-					cancelTween()
+				-- upvalues: v2 (upval), t (copy), v3 (upval), Stage (ref)
+				if v2 == t then
+					if v3 then
+						v3:Cancel()
+						v3 = nil
+					end
 					Stage.viewport.ImageTransparency = 0
 					Stage.frame.Visible = true
 				end
 			end,
 			fadeIn = function(Info, Callback)
-				-- upvalues: v2 (upval), T (copy), v3 (upval), Stage (ref), TweenService (upval), cancelTween (upval)
-				if v2 ~= T then return end
-				cancelTween()
+				-- upvalues: v2 (upval), t (copy), v3 (upval), Stage (ref), TweenService (upval)
+				if v2 ~= t then return end
+				if v3 then
+					v3:Cancel()
+					v3 = nil
+				end
 				Stage.frame.Visible = true
 				local Tween = TweenService:Create(Stage.viewport, Info, { ImageTransparency = 0 })
 				v3 = Tween
 				Tween.Completed:Connect(function(PlaybackState)
-					-- upvalues: v2 (upval), T (upval), Callback (copy)
-					if PlaybackState == Enum.PlaybackState.Completed and v2 == T then
+					-- upvalues: v2 (upval), t (upval), Callback (copy)
+					if PlaybackState == Enum.PlaybackState.Completed and v2 == t then
 						Callback()
 					end
 				end)
 				Tween:Play()
 			end,
 			isCurrent = function(): boolean
-				-- upvalues: v2 (upval), T (copy)
-				return v2 == T
+				-- upvalues: v2 (upval), t (copy)
+				return v2 == t
 			end,
 			release = function()
-				-- upvalues: v2 (upval), T (copy), Stage (ref), v3 (upval), cancelTween (upval), reset (upval)
-				if v2 ~= T then return end
+				-- upvalues: v2 (upval), t (copy), Stage (ref), v3 (upval)
+				if v2 ~= t then return end
 				v2 = nil
 				local Stage1 = Stage
-				reset(Stage1)
+				
+				if v3 then
+					v3:Cancel()
+					v3 = nil
+				end
+				Stage1.worldModel:ClearAllChildren()
+				Stage1.frame.Visible = false
+				Stage1.viewport.ImageTransparency = 0
 				pcall(function()
 					-- upvalues: Stage (upval)
 					Stage.frame.Parent = nil
@@ -152,7 +179,10 @@ return {
 		}
 	end,
 	getFrame = function()
-		-- upvalues: v1 (ref), createStage (copy), getStage (copy)
-		return getStage().frame
+		-- upvalues: v1 (ref), createStage (copy)
+		if v1 == nil then
+			v1 = createStage()
+		end
+		return v1.frame
 	end
 }

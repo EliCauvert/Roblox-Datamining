@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local DisplayModule = require(Parent.Display)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
-local UIBloxModule = require(Parent.UIBlox)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
 local UseThemeBackgroundFunction = require(Parent.ThemeBackground).useThemeBackground
-local HeaderBar = UIBloxModule.App.Bar.HeaderBar
+local HeaderBar = require(Parent.UIBlox).App.Bar.HeaderBar
 local Button = FoundationModule.Button
 local IconButton = FoundationModule.IconButton
 local View = FoundationModule.View
@@ -102,22 +98,14 @@ end
 
 local function HeaderCenter(p1)
 	-- upvalues: DisplayModule (copy), SignalsReactModule (copy), ReactModule (copy), HeaderSearch (copy), GetSearchQueryStoreModule (copy)
-	if SignalsReactModule.useSignalState(DisplayModule.GetDisplayStore(false).getDisplaySize) == Enum.DisplaySize.Small then
-		return nil
-	else
-		return ReactModule.createElement(HeaderSearch, {
-			searchQueryStore = p1.searchQueryStore or GetSearchQueryStoreModule()
-		})
-	end
+	return if SignalsReactModule.useSignalState(DisplayModule.GetDisplayStore(false).getDisplaySize) == Enum.DisplaySize.Small then nil else ReactModule.createElement(HeaderSearch, {
+		searchQueryStore = p1.searchQueryStore or GetSearchQueryStoreModule()
+	})
 end
 
 local function CompactHeaderSearch(p1)
 	-- upvalues: SignalsReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), View (copy), SearchBarContainerModule (copy)
 	local SearchQueryStore = p1.searchQueryStore
-	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(SearchQueryStore.getDraftQuery)
-	local UseLocalizationResult = UseLocalizationFunction({
-		searchbarPlaceholder = LocalizationStringsModule.BUILD_SEARCH_PLACEHOLDER
-	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Back = ReactModule.createElement(IconButton, {
@@ -133,8 +121,10 @@ local function CompactHeaderSearch(p1)
 			SearchBar = ReactModule.createElement(SearchBarContainerModule, {
 				clear = SearchQueryStore.clear,
 				onFocusGained = SearchQueryStore.beginSearch,
-				placeholder = UseLocalizationResult.searchbarPlaceholder,
-				query = UseSignalBindingResult,
+				placeholder = UseLocalizationFunction({
+					searchbarPlaceholder = LocalizationStringsModule.BUILD_SEARCH_PLACEHOLDER
+				}).searchbarPlaceholder,
+				query = SignalsReactModule.useSignalBinding(SearchQueryStore.getDraftQuery),
 				setQuery = SearchQueryStore.setQuery,
 				shouldFocus = p1.shouldFocus
 			})
@@ -206,19 +196,19 @@ return function(Frame)
 			tag = "composition-content-header size-full",
 			testId = "BuildPageHeader.DefaultBar",
 			GroupTransparency = UseBuildPageHeaderSearchModuleResult.fadeProgress,
-			Visible = UseBuildPageHeaderSearchModuleResult.fadeProgress:map(function(A: number): boolean
-				return A < 1
+			Visible = UseBuildPageHeaderSearchModuleResult.fadeProgress:map(function(p1: number): boolean
+				return p1 < 1
 			end)
 		}, { HeaderBar = Element }),
 		CompactSearch = ReactModule.createElement(View, {
 			ZIndex = 2,
 			tag = "composition-content-header row align-y-center gap-small size-full",
 			testId = "BuildPageHeader.CompactSearchContainer",
-			GroupTransparency = UseBuildPageHeaderSearchModuleResult.fadeProgress:map(function(A: number): number
-				return 1 - A
+			GroupTransparency = UseBuildPageHeaderSearchModuleResult.fadeProgress:map(function(p1: number): number
+				return 1 - p1
 			end),
-			Visible = if UseBuildPageHeaderSearchModuleResult.isCompactSearchOpen then true else UseBuildPageHeaderSearchModuleResult.fadeProgress:map(function(A: number): boolean
-				return A > 0
+			Visible = if UseBuildPageHeaderSearchModuleResult.isCompactSearchOpen then true else UseBuildPageHeaderSearchModuleResult.fadeProgress:map(function(p1: number): boolean
+				return p1 > 0
 			end)
 		}, {
 			Content = ReactModule.createElement(CompactHeaderSearch, {

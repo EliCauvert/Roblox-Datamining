@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Parent = AvatarExperienceAnalytics.Parent
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.AvatarExperienceCommon)
@@ -18,7 +15,7 @@ local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local FFlagAXUnifiedEventStrictPayloads = AvatarExperienceFlagsModule.FFlagAXUnifiedEventStrictPayloads
 local FFlagAXEditorRecommendedItemsUnifiedImpressions = AvatarExperienceFlagsModule.FFlagAXEditorRecommendedItemsUnifiedImpressions
 
-local function joinIds(List) --[[ Line: 71 | Recovered 4 calls inlined by the compiler ]]
+local function _(List)
 	return if List then table.concat(List, ",") else nil
 end
 
@@ -57,7 +54,7 @@ local function isReadyToLog(p1): boolean
 end
 
 local function buildFields(p1)
-	-- upvalues: FFlagAXUnifiedEventStrictPayloads (copy), GetMarketplaceUnifiedAssetTypeModule (copy), GetMarketplaceUnifiedBundleTypeModule (copy), GetMarketplaceUnifiedItemTypeModule (copy), GetItemSelectionActionModule (copy), FFlagAXEditorRecommendedItemsUnifiedImpressions (copy), GetMarketplaceUnifiedLookTypeModule (copy), UnifiedEventLoggingUtilsModule (copy), GetTimedOptionForItemDataModule (copy), CryoModule (copy), joinIds (copy)
+	-- upvalues: FFlagAXUnifiedEventStrictPayloads (copy), GetMarketplaceUnifiedAssetTypeModule (copy), GetMarketplaceUnifiedBundleTypeModule (copy), GetMarketplaceUnifiedItemTypeModule (copy), GetItemSelectionActionModule (copy), FFlagAXEditorRecommendedItemsUnifiedImpressions (copy), GetMarketplaceUnifiedLookTypeModule (copy), UnifiedEventLoggingUtilsModule (copy), GetTimedOptionForItemDataModule (copy), CryoModule (copy)
 	local ItemData = p1.itemData
 	local LookData = p1.lookData
 	local HydratedContent = p1.hydratedContent
@@ -72,7 +69,7 @@ local function buildFields(p1)
 		gridPositionColumn = p1.gridPositionColumn,
 		itemPosition = p1.itemPosition
 	}
-	local Data = {
+	local config = {
 		itemType = GetMarketplaceUnifiedItemTypeModule(p1.itemType),
 		action = GetItemSelectionActionModule(p1.isSelected == true),
 		category = p1.impressionsCategory,
@@ -87,63 +84,63 @@ local function buildFields(p1)
 	if WidgetAnalyticsInfo and AssetAndBundleIds then
 		if FFlagAXUnifiedEventStrictPayloads then
 			local AssetIds1 = AssetAndBundleIds.assetIds
-			AssetIds = joinIds(AssetIds1)
+			AssetIds = if AssetIds1 then table.concat(AssetIds1, ",") else nil
 		else
 			AssetIds = AssetAndBundleIds.assetIds
 		end
 	else
 		AssetIds = nil
 	end
-	Data.assetIds = AssetIds
+	config.assetIds = AssetIds
 	local BundleIds = nil
 	
 	if WidgetAnalyticsInfo and AssetAndBundleIds then
 		if FFlagAXUnifiedEventStrictPayloads then
 			local BundleIds1 = AssetAndBundleIds.bundleIds
-			BundleIds = joinIds(BundleIds1)
+			BundleIds = if BundleIds1 then table.concat(BundleIds1, ",") else nil
 		else
 			BundleIds = AssetAndBundleIds.bundleIds
 		end
 	else
 		BundleIds = nil
 	end
-	Data.bundleIds = BundleIds
+	config.bundleIds = BundleIds
 	local AssetIds2 = nil
 	
 	if IsOrganic and AssetAndBundleIds then
 		if FFlagAXUnifiedEventStrictPayloads then
 			local AssetIds21 = AssetAndBundleIds.assetIds
-			AssetIds2 = joinIds(AssetIds21)
+			AssetIds2 = if AssetIds21 then table.concat(AssetIds21, ",") else nil
 		else
 			AssetIds2 = AssetAndBundleIds.assetIds
 		end
 	else
 		AssetIds2 = nil
 	end
-	Data.organicAssetIds = AssetIds2
+	config.organicAssetIds = AssetIds2
 	local BundleIds2 = nil
 	
 	if IsOrganic and AssetAndBundleIds then
 		if FFlagAXUnifiedEventStrictPayloads then
 			local BundleIds21 = AssetAndBundleIds.bundleIds
-			BundleIds2 = joinIds(BundleIds21)
+			BundleIds2 = if BundleIds21 then table.concat(BundleIds21, ",") else nil
 		else
 			BundleIds2 = AssetAndBundleIds.bundleIds
 		end
 	else
 		BundleIds2 = nil
 	end
-	Data.organicBundleIds = BundleIds2
-	Data.organicLookType = if IsOrganic and LookData and LookData.lookType then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedLookTypeModule(LookData.lookType) else UnifiedEventLoggingUtilsModule.formatLookTypeAttribute(LookData.lookType) else nil
-	Data.widgetLookType = if LookData and LookData.lookType and not IsOrganic then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedLookTypeModule(LookData.lookType) else UnifiedEventLoggingUtilsModule.formatLookTypeAttribute(LookData.lookType) else nil
-	Data.organicItemPrice = if IsOrganic then if LookData then LookData.totalPrice elseif ItemData then ItemData.lowestPrice or ItemData.priceInRobux else nil else nil
-	Data.widgetItemPrice = if WidgetAnalyticsInfo then if LookData then LookData.totalPrice elseif HydratedContent then HydratedContent.price else nil else nil
-	Data.organicTimedOption = if IsOrganic and ItemData then GetTimedOptionForItemDataModule(ItemData) else nil
-	Data.widgetTimedOption = if IsOrganic or not ItemData then nil else GetTimedOptionForItemDataModule(ItemData)
-	Data.widgetAssetType = if IsOrganic or not ItemData then nil elseif FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedAssetTypeModule(ItemData.assetType) else ItemData.assetType
-	Data.widgetBundleType = if IsOrganic or not ItemData then nil elseif FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedBundleTypeModule(ItemData.bundleType) else ItemData.bundleType
+	config.organicBundleIds = BundleIds2
+	config.organicLookType = if IsOrganic and LookData and LookData.lookType then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedLookTypeModule(LookData.lookType) else UnifiedEventLoggingUtilsModule.formatLookTypeAttribute(LookData.lookType) else nil
+	config.widgetLookType = if LookData and LookData.lookType and not IsOrganic then if FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedLookTypeModule(LookData.lookType) else UnifiedEventLoggingUtilsModule.formatLookTypeAttribute(LookData.lookType) else nil
+	config.organicItemPrice = if IsOrganic then if LookData then LookData.totalPrice elseif ItemData then ItemData.lowestPrice or ItemData.priceInRobux else nil else nil
+	config.widgetItemPrice = if WidgetAnalyticsInfo then if LookData then LookData.totalPrice elseif HydratedContent then HydratedContent.price else nil else nil
+	config.organicTimedOption = if IsOrganic and ItemData then GetTimedOptionForItemDataModule(ItemData) else nil
+	config.widgetTimedOption = if IsOrganic or not ItemData then nil else GetTimedOptionForItemDataModule(ItemData)
+	config.widgetAssetType = if IsOrganic or not ItemData then nil elseif FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedAssetTypeModule(ItemData.assetType) else ItemData.assetType
+	config.widgetBundleType = if IsOrganic or not ItemData then nil elseif FFlagAXUnifiedEventStrictPayloads then GetMarketplaceUnifiedBundleTypeModule(ItemData.bundleType) else ItemData.bundleType
 	
-	return (CryoModule.Dictionary.join(WidgetAnalyticsInfo1, Data))
+	return (CryoModule.Dictionary.join(WidgetAnalyticsInfo1, config))
 end
 
 return function(p1)

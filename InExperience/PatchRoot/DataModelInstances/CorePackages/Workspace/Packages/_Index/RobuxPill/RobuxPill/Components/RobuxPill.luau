@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local RobuxPill = script:FindFirstAncestor("RobuxPill")
+﻿local RobuxPill = script:FindFirstAncestor("RobuxPill")
 local Parent = RobuxPill.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -17,7 +14,7 @@ local InputSize = FoundationModule.Enums.InputSize
 local Radius = FoundationModule.Enums.Radius
 local FFlagRobuxPillSingleFocusTargetModule = require(RobuxPill.Flags.FFlagRobuxPillSingleFocusTarget)
 
-local function numWithCommas(p1)
+local function _(p1)
 	return tostring(p1):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
 end
 

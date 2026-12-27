@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.9ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local T = {}
+local t = {}
 local Module = {}
 Module.__index = Module
 
@@ -37,35 +34,35 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), T (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), t (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v15 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v15 = ProtoModule.readVarInt(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
-				NewModule.kind = { type = "peek_view", value = T.PeekView.decode(Buffer1) }
+				Buffer1, v15 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.kind = { type = "peek_view", value = t.PeekView.decode(Buffer1) }
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
-				NewModule.kind = { type = "full_page", value = T.FullPage.decode(Buffer2) }
+				Buffer2, v15 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.kind = { type = "full_page", value = t.FullPage.decode(Buffer2) }
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v15 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v15 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -74,47 +71,47 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.kind ~= nil then
 		if self.kind.type == "peek_view" then
-			T.peekView = self.kind.value:jsonEncode()
+			t.peekView = self.kind.value:jsonEncode()
 			
-			return T
+			return t
 		end
 		if self.kind.type == "full_page" then
-			T.fullPage = self.kind.value:jsonEncode()
+			t.fullPage = self.kind.value:jsonEncode()
 		end
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), T (copy)
+	-- upvalues: Module (copy), t (copy)
 	local NewModule = Module.new()
 	
 	if self.peek_view ~= nil then
 		NewModule.kind = {
 			type = "peek_view",
-			value = T.PeekView.jsonDecode(self.peek_view)
+			value = t.PeekView.jsonDecode(self.peek_view)
 		}
 	end
 	if self.peekView ~= nil then
 		NewModule.kind = {
 			type = "peek_view",
-			value = T.PeekView.jsonDecode(self.peekView)
+			value = t.PeekView.jsonDecode(self.peekView)
 		}
 	end
 	if self.full_page ~= nil then
 		NewModule.kind = {
 			type = "full_page",
-			value = T.FullPage.jsonDecode(self.full_page)
+			value = t.FullPage.jsonDecode(self.full_page)
 		}
 	end
 	if self.fullPage ~= nil then
 		NewModule.kind = {
 			type = "full_page",
-			value = T.FullPage.jsonDecode(self.fullPage)
+			value = t.FullPage.jsonDecode(self.fullPage)
 		}
 	end
 	return NewModule
@@ -124,8 +121,8 @@ Module.descriptor = {
 	name = "Surfacing",
 	fullName = "roblox.apppageplatform.shared.v1beta1.Surfacing"
 }
-T.Surfacing = Module
-TypeRegistryModule.default:register(T.Surfacing)
+t.Surfacing = Module
+TypeRegistryModule.default:register(t.Surfacing)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -154,27 +151,27 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy)
 	local NewModule = Module1.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v2 = 0
+	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v32 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.height_offset, A = ProtoModule.readVarIntI32(Buf, A)
+				NewModule.height_offset, v32 = ProtoModule.readVarIntI32(Buf, v2)
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v32 = ProtoModule.readVarInt(Buf, v2)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-			A = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
+			v2 = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v32 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v32 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -183,12 +180,12 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.height_offset ~= nil then
-		T.heightOffset = self.height_offset
+		t.heightOffset = self.height_offset
 	end
-	return T
+	return t
 end
 
 function Module1:jsonDecode()
@@ -208,8 +205,8 @@ Module1.descriptor = {
 	name = "PeekView",
 	fullName = "roblox.apppageplatform.shared.v1beta1.PeekView"
 }
-T.PeekView = Module1
-TypeRegistryModule.default:register(T.PeekView)
+t.PeekView = Module1
+TypeRegistryModule.default:register(t.PeekView)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -248,35 +245,35 @@ end
 function Module2.decode(Buf)
 	-- upvalues: Module2 (copy), ProtoModule (copy)
 	local NewModule = Module2.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v3 = 0
+	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v51 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.content_top_padding, A = ProtoModule.readVarIntI32(Buf, A)
+				NewModule.content_top_padding, v51 = ProtoModule.readVarIntI32(Buf, v3)
 			elseif Tag == 2 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v51 = ProtoModule.readVarInt(Buf, v3)
 				NewModule.cover_bottom_navigation = VarInt ~= 0
 			elseif Tag == 3 then
 				local VarInt1
-				VarInt1, A = ProtoModule.readVarInt(Buf, A)
+				VarInt1, v51 = ProtoModule.readVarInt(Buf, v3)
 				NewModule.force_dark_mode = VarInt1 ~= 0
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v51 = ProtoModule.readVarInt(Buf, v3)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
-			A = VarInt2_1 + VarInt2
+			local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v3)
+			v3 = VarInt2_1 + VarInt2
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v51 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v51 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -285,18 +282,18 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.content_top_padding ~= nil then
-		T.contentTopPadding = self.content_top_padding
+		t.contentTopPadding = self.content_top_padding
 	end
 	if self.cover_bottom_navigation ~= nil then
-		T.coverBottomNavigation = self.cover_bottom_navigation
+		t.coverBottomNavigation = self.cover_bottom_navigation
 	end
 	if self.force_dark_mode ~= nil then
-		T.forceDarkMode = self.force_dark_mode
+		t.forceDarkMode = self.force_dark_mode
 	end
-	return T
+	return t
 end
 
 function Module2:jsonDecode()
@@ -328,11 +325,11 @@ Module2.descriptor = {
 	name = "FullPage",
 	fullName = "roblox.apppageplatform.shared.v1beta1.FullPage"
 }
-T.FullPage = Module2
-TypeRegistryModule.default:register(T.FullPage)
+t.FullPage = Module2
+TypeRegistryModule.default:register(t.FullPage)
 
 return {
-	Surfacing = T.Surfacing,
-	PeekView = T.PeekView,
-	FullPage = T.FullPage
+	Surfacing = t.Surfacing,
+	PeekView = t.PeekView,
+	FullPage = t.FullPage
 }

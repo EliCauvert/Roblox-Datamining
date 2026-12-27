@@ -1,26 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local UserLib = script:FindFirstAncestor("UserLib")
-local Parent = UserLib.Parent
+﻿local UserLib = script:FindFirstAncestor("UserLib")
 local UserModule = require(UserLib.Models.User)
 local WebPresenceMapModule = require(UserLib.Enum.WebPresenceMap)
-local ConvertUniverseIdToStringFunction = require(Parent.SharedFlags).ConvertUniverseIdToString
+local ConvertUniverseIdToStringFunction = require(UserLib.Parent.SharedFlags).ConvertUniverseIdToString
 game:DefineFastFlag("LuaAppFixActiveGameLoadingCheck", false)
 
 return function(List, p1)
 	-- upvalues: ConvertUniverseIdToStringFunction (copy), WebPresenceMapModule (copy), UserModule (copy)
-	local PlaceIds = {}
+	local List1 = {}
 	
 	if game:GetFastFlag("LuaAppFixActiveGameLoadingCheck") and not p1:getState().UniversePlaceInfos then
-		return PlaceIds
+		return List1
 	end
-	for _, Value in pairs(List) do
-		local ConvertUniverseIdToStringResult = ConvertUniverseIdToStringFunction(Value.universeId)
+	for _, value in pairs(List) do
+		local ConvertUniverseIdToStringResult = ConvertUniverseIdToStringFunction(value.universeId)
 		
-		if WebPresenceMapModule[Value.userPresenceType] == UserModule.PresenceType.IN_GAME and not p1:getState().UniversePlaceInfos[ConvertUniverseIdToStringResult] then
-			table.insert(PlaceIds, Value.placeId)
+		if WebPresenceMapModule[value.userPresenceType] == UserModule.PresenceType.IN_GAME and not p1:getState().UniversePlaceInfos[ConvertUniverseIdToStringResult] then
+			table.insert(List1, value.placeId)
 		end
 	end
-	return PlaceIds
+	return List1
 end

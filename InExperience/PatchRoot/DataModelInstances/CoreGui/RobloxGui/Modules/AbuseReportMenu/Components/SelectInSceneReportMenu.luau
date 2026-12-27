@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local StyledTextLabel = UIBloxModule.App.Text.StyledTextLabel
@@ -16,20 +13,23 @@ local NewResult = if require(CorePackages.Workspace.Packages.SharedFlags).FFlagH
 
 local function v11(Variant, p1)
 	-- upvalues: RobloxTranslatorModule (copy), HighlightModeVariants (copy), NewResult (ref), CryoModule (copy), ReactModule (copy), StyledTextLabel (copy)
-	local List = {
+	local config = {
+		Layout = ReactModule.createElement("UIListLayout", {
+			FillDirection = Enum.FillDirection.Vertical,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+			Padding = UDim.new(0, 30)
+		})
+	}
+	
+	for i, value in ipairs((CryoModule.List.map(if Variant == HighlightModeVariants.Default then {
 		RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectInSceneDescription1"),
 		RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectInSceneDescription2"),
 		RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectInSceneDescription3")
-	}
-	
-	if Variant ~= HighlightModeVariants.Default then
-		List = {
-			NewResult:Format("Feature.ReportAbuse.Label.SelectInSceneDescriptionPrecise1"),
-			RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectInSceneDescription2"),
-			RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectInSceneDescription3")
-		}
-	end
-	local MapResult = CryoModule.List.map(List, function(Text, LayoutOrder)
+	} else {
+		NewResult:Format("Feature.ReportAbuse.Label.SelectInSceneDescriptionPrecise1"),
+		RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectInSceneDescription2"),
+		RobloxTranslatorModule:FormatByKey("Feature.ReportAbuse.Label.SelectInSceneDescription3")
+	}, function(Text, LayoutOrder)
 		-- upvalues: ReactModule (upval), StyledTextLabel (upval), p1 (copy)
 		return ReactModule.createElement(StyledTextLabel, {
 			text = "• " .. Text,
@@ -38,17 +38,8 @@ local function v11(Variant, p1)
 			layoutOrder = LayoutOrder,
 			automaticSize = Enum.AutomaticSize.XY
 		})
-	end)
-	local Data = {
-		Layout = ReactModule.createElement("UIListLayout", {
-			FillDirection = Enum.FillDirection.Vertical,
-			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, 30)
-		})
-	}
-	
-	for i, Value in ipairs(MapResult) do
-		Data["Subheading" .. i] = Value
+	end))) do
+		config["Subheading" .. i] = value
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -56,7 +47,7 @@ local function v11(Variant, p1)
 		AutomaticSize = Enum.AutomaticSize.XY,
 		Position = UDim2.new(0.5, 0, 0, 0),
 		AnchorPoint = Vector2.new(0.5, 0)
-	}, Data)
+	}, config)
 end
 
 return function(p2)

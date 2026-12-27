@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local TModule = require(CorePackages.Packages.t)
 local VerifiedBadgesModule = require(CorePackages.Workspace.Packages.VerifiedBadges)
@@ -14,10 +11,9 @@ local CreateShallowEqualAndTablesModule = require(Parent.createShallowEqualAndTa
 local FFlagPlayerListReduceRerendersModule = require(Parent.Flags.FFlagPlayerListReduceRerenders)
 local UseVerifiedBadgeFunction = require(CorePackages.Workspace.Packages.UserProfiles).Hooks.useVerifiedBadge
 local FFlagEnableVerifiedBadgeStore = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableVerifiedBadgeStore
-local PlayerInterfaceModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Interfaces.playerInterface)
 local PlayerNameTag = ReactModule.PureComponent:extend("PlayerNameTag")
 PlayerNameTag.validateProps = TModule.strictInterface({
-	player = PlayerInterfaceModule,
+	player = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Interfaces.playerInterface),
 	isTitleEntry = TModule.boolean,
 	isHovered = TModule.boolean,
 	layoutOrder = TModule.integer,
@@ -44,18 +40,18 @@ function PlayerNameTag.render(p1)
 		local IconSelectedColor = if p1.props.isHovered then p2.IconSelectedColor else p2.IconUnSelectedColor
 		local FontFace = p1.props.textFont.FontFace
 		local Size = p1.props.textFont.Size
-		local T = {}
+		local t = {}
 		local PlatformName = p1.props.player.PlatformName
 		local HasVerifiedBadge = if FFlagEnableVerifiedBadgeStore then p1.props.hasVerifiedBadge else UserLibModule.Utils.isPlayerVerified(p1.props.player)
 		
 		if p2.IsTenFoot and PlatformName ~= "" then
-			T.VerticalLayout = ReactModule.createElement("UIListLayout", {
+			t.VerticalLayout = ReactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Vertical,
 				VerticalAlignment = Enum.VerticalAlignment.Center,
 				Padding = UDim.new(0, 10)
 			})
-			T.PlayerPlatformName = ReactModule.createElement("TextLabel", {
+			t.PlayerPlatformName = ReactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 2,
 				Position = UDim2.new(0, 0, 0, 0),
@@ -69,7 +65,7 @@ function PlayerNameTag.render(p1)
 				TextStrokeTransparency = p1.props.textStyle.StrokeTransparency,
 				Text = PlatformName
 			})
-			T.RobloxNameFrame = ReactModule.createElement("Frame", {
+			t.RobloxNameFrame = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 2,
 				Size = UDim2.new(1, 0, 0.45, 0)
@@ -114,7 +110,7 @@ function PlayerNameTag.render(p1)
 				})
 			})
 		else
-			T.PlayerNameContainer = ReactModule.createElement(VerifiedBadgesModule.EmojiWrapper, {
+			t.PlayerNameContainer = ReactModule.createElement(VerifiedBadgesModule.EmojiWrapper, {
 				mockIsEnrolled = true,
 				emoji = if HasVerifiedBadge then VerifiedBadgesModule.emoji.verified else "",
 				anchorPoint = Vector2.new(0, 0.5),
@@ -144,17 +140,16 @@ function PlayerNameTag.render(p1)
 			BackgroundTransparency = 1,
 			LayoutOrder = p1.props.layoutOrder,
 			Size = p2.PlayerNameSize
-		}, T)
+		}, t)
 	end)
 end
 
 local function PlayerNameTagContainer(p1)
 	-- upvalues: UsePlayerCombinedNameModule (copy), FFlagEnableVerifiedBadgeStore (copy), UseVerifiedBadgeFunction (copy), ReactModule (copy), PlayerNameTag (copy), CryoModule (copy)
-	local UsePlayerCombinedNameModuleResult = UsePlayerCombinedNameModule(tostring(p1.player.UserId), p1.player.DisplayName)
 	local UseVerifiedBadgeResult = if FFlagEnableVerifiedBadgeStore then UseVerifiedBadgeFunction(p1.player) else nil
 	
 	return ReactModule.createElement(PlayerNameTag, CryoModule.Dictionary.join(p1, {
-		name = UsePlayerCombinedNameModuleResult,
+		name = UsePlayerCombinedNameModule(tostring(p1.player.UserId), p1.player.DisplayName),
 		hasVerifiedBadge = if FFlagEnableVerifiedBadgeStore then UseVerifiedBadgeResult else nil
 	}))
 end

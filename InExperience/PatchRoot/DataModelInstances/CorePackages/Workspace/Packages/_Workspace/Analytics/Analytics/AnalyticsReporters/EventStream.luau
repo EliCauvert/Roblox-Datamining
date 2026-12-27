@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script:FindFirstAncestor("Analytics").Parent
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local GetPlatformTargetModule = nil
-GetPlatformTargetModule = if require(Parent.SharedFlags).GetFFlagShareGetPlatformTargetImpl() then require(script.Parent.Parent.getPlatformTarget) else function(): string
+GetPlatformTargetModule = if require(script:FindFirstAncestor("Analytics").Parent.SharedFlags).GetFFlagShareGetPlatformTargetImpl() then require(script.Parent.Parent.getPlatformTarget) else function(): string
 	-- upvalues: UserInputService (copy)
-	local Str = "unknownLua"
+	local v1 = "unknownLua"
 	local None = Enum.Platform.None
 	pcall(function()
 		-- upvalues: None (ref), UserInputService (upval)
@@ -16,81 +12,81 @@ GetPlatformTargetModule = if require(Parent.SharedFlags).GetFFlagShareGetPlatfor
 	local IsNoneMatch1: boolean = None == Enum.Platform.IOS or None == Enum.Platform.Android or None == Enum.Platform.UWP
 	local IsNoneMatch2: boolean = None == Enum.Platform.XBox360 or None == Enum.Platform.XBoxOne or (None == Enum.Platform.PS3 or (None == Enum.Platform.PS4 or game:GetEngineFeature("PlatformEnumPS5") and None == Enum.Platform.PS5)) or None == Enum.Platform.WiiU
 	
-	return if IsNoneMatch then "client" elseif IsNoneMatch1 then "mobile" elseif IsNoneMatch2 then "console" else Str .. tostring(None)
+	return if IsNoneMatch then "client" elseif IsNoneMatch1 then "mobile" elseif IsNoneMatch2 then "console" else v1 .. tostring(None)
 end
-local Module = {}
-Module.__index = Module
+local EventStreamModule = {}
+EventStreamModule.__index = EventStreamModule
 
-function Module.new(_reporter)
-	-- upvalues: Module (copy)
+function EventStreamModule.new(_reporter)
+	-- upvalues: EventStreamModule (copy)
 	local ValueType = type(_reporter)
 	assert(ValueType == "table" or ValueType == "userdata", "Unexpected value for reportingService")
-	local Data = { _isEnabled = true, _reporter = _reporter }
-	setmetatable(Data, Module)
+	local config = { _isEnabled = true, _reporter = _reporter }
+	setmetatable(config, EventStreamModule)
 	
-	return Data
+	return config
 end
 
-function Module:setEnabled(_isEnabled)
+function EventStreamModule:setEnabled(_isEnabled)
 	assert(type(_isEnabled) == "boolean", "Expected isEnabled to be a boolean")
 	self._isEnabled = _isEnabled
 end
 
-function Module:setRBXEvent(EventContext, EventName, p1)
+function EventStreamModule:setRBXEvent(EventContext, EventName, p1)
 	-- upvalues: GetPlatformTargetModule (ref)
 	local PlatformTargetModule = GetPlatformTargetModule()
-	local p2 = p1 or {}
+	local P6 = p1 or {}
 	assert(type(EventContext) == "string", "Expected eventContext to be a string")
 	assert(type(EventName) == "string", "Expected eventName to be a string")
-	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+	assert(type(P6) == "table", "Expected additionalArgs to be a table")
 	assert(self._isEnabled, "This reporting service is disabled")
-	self._reporter:SetRBXEvent(PlatformTargetModule, EventContext, EventName, p2)
+	self._reporter:SetRBXEvent(PlatformTargetModule, EventContext, EventName, P6)
 end
 
-function Module:setRBXEventStream(EventContext, EventName, p1)
+function EventStreamModule:setRBXEventStream(EventContext, EventName, p1)
 	-- upvalues: GetPlatformTargetModule (ref)
 	local PlatformTargetModule = GetPlatformTargetModule()
-	local p2 = p1 or {}
+	local P10 = p1 or {}
 	assert(type(EventContext) == "string", "Expected eventContext to be a string")
 	assert(type(EventName) == "string", "Expected eventName to be a string")
-	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+	assert(type(P10) == "table", "Expected additionalArgs to be a table")
 	assert(self._isEnabled, "This reporting service is disabled")
-	self._reporter:SetRBXEventStream(PlatformTargetModule, EventContext, EventName, p2)
+	self._reporter:SetRBXEventStream(PlatformTargetModule, EventContext, EventName, P10)
 end
 
-function Module:releaseRBXEventStream()
+function EventStreamModule:releaseRBXEventStream()
 	-- upvalues: GetPlatformTargetModule (ref)
 	assert(self._isEnabled, "This reporting service is disabled")
 	self._reporter:ReleaseRBXEventStream(GetPlatformTargetModule())
 end
 
-function Module:sendEventDeferred(EventContext, EventName, p1)
+function EventStreamModule:sendEventDeferred(EventContext, EventName, p1)
 	-- upvalues: GetPlatformTargetModule (ref)
 	local PlatformTargetModule = GetPlatformTargetModule()
-	local p2 = p1 or {}
+	local P15 = p1 or {}
 	assert(type(EventContext) == "string", "Expected eventContext to be a string")
 	assert(type(EventName) == "string", "Expected eventName to be a string")
-	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+	assert(type(P15) == "table", "Expected additionalArgs to be a table")
 	assert(self._isEnabled, "This reporting service is disabled")
-	self._reporter:SendEventDeferred(PlatformTargetModule, EventContext, EventName, p2)
+	self._reporter:SendEventDeferred(PlatformTargetModule, EventContext, EventName, P15)
 end
 
-function Module:sendEventImmediately(EventContext, EventName, p1)
+function EventStreamModule:sendEventImmediately(EventContext, EventName, p1)
 	-- upvalues: GetPlatformTargetModule (ref)
 	local PlatformTargetModule = GetPlatformTargetModule()
-	local p2 = p1 or {}
+	local P19 = p1 or {}
 	assert(type(EventContext) == "string", "Expected eventContext to be a string")
 	assert(type(EventName) == "string", "Expected eventName to be a string")
-	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+	assert(type(P19) == "table", "Expected additionalArgs to be a table")
 	assert(self._isEnabled, "This reporting service is disabled")
-	self._reporter:SendEventImmediately(PlatformTargetModule, EventContext, EventName, p2)
+	self._reporter:SendEventImmediately(PlatformTargetModule, EventContext, EventName, P19)
 end
 
-function Module:updateHeartbeatObject(p1)
-	local p2 = p1 or {}
-	assert(type(p2) == "table", "Expected additionalArgs to be a table")
+function EventStreamModule:updateHeartbeatObject(p1)
+	local P21 = p1 or {}
+	assert(type(P21) == "table", "Expected additionalArgs to be a table")
 	assert(self._isEnabled, "This reporting service is disabled")
-	self._reporter:UpdateHeartbeatObject(p2)
+	self._reporter:UpdateHeartbeatObject(P21)
 end
 
-return Module
+return EventStreamModule

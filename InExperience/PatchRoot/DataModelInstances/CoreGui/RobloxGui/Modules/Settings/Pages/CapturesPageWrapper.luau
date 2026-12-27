@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
@@ -19,12 +16,12 @@ local GetFFlagFixIGMTabTransitionsModule = require(script.Parent.Parent.Flags.Ge
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
 local NewPage = SettingsPageFactoryModule:CreateNewPage()
 NewPage.TabHeader.Name = "CapturesTab"
-local ImageInfo = {
+local config = {
 	name = "image",
 	variant = FoundationModule.Enums.IconVariant.Regular
 }
-NewPage.TabHeader.TabLabel.Icon.Text = ImageInfo.name
-NewPage.TabHeader.TabLabel.Icon.FontFace = BuilderIconsModule.Font[ImageInfo.variant]
+NewPage.TabHeader.TabLabel.Icon.Text = config.name
+NewPage.TabHeader.TabLabel.Icon.FontFace = BuilderIconsModule.Font[config.variant]
 NewPage.TabHeader.TabLabel.Title.AutoLocalize = false
 NewPage.TabHeader.TabLabel.Title.Text = RobloxTranslatorModule:FormatByKey("Feature.Captures.Title.Gallery")
 NewPage.PageListLayout.Parent = nil

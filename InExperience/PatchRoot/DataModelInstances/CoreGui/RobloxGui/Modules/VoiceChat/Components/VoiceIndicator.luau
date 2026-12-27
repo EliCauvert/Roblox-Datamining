@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -33,12 +30,8 @@ end
 
 function VoiceIndicator.init(p1)
 	-- upvalues: RoactModule (copy), HttpService (copy), RunService (copy), ConstantsModule (copy), Default (copy)
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.level = Binding
-	p1.updateLevel = Binding2
-	local Binding1, Binding2_1 = RoactModule.createBinding(p1.props.voiceState)
-	p1.voiceState = Binding1
-	p1.updateVoiceState = Binding2_1
+	p1.level, p1.updateLevel = RoactModule.createBinding(0)
+	p1.voiceState, p1.updateVoiceState = RoactModule.createBinding(p1.props.voiceState)
 	p1.renderStepName = HttpService:GenerateGUID()
 	RunService:BindToRenderStep(p1.renderStepName, 1, function()
 		-- upvalues: p1 (copy)
@@ -49,17 +42,7 @@ function VoiceIndicator.init(p1)
 		local Entry1 = Entry[1]
 		local Entry2: number = Entry[2]
 		
-		if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then
-			return Default:GetIcon("Muted", p1.props.iconStyle)
-		elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING then
-			return Default:GetIcon("Connecting", p1.props.iconStyle)
-		elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then
-			return Default:GetIcon("Unmuted0", p1.props.iconStyle)
-		elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then
-			return Default:GetIcon("Unmuted" .. tostring(math.floor(Entry2 * 5 + 0.5) * 20), p1.props.iconStyle)
-		else
-			return Default:GetIcon("Error", p1.props.iconStyle)
-		end
+		return if Entry1 == ConstantsModule.VOICE_STATE.MUTED or Entry1 == ConstantsModule.VOICE_STATE.LOCAL_MUTED then Default:GetIcon("Muted", p1.props.iconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.CONNECTING then Default:GetIcon("Connecting", p1.props.iconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.INACTIVE then Default:GetIcon("Unmuted0", p1.props.iconStyle) elseif Entry1 == ConstantsModule.VOICE_STATE.TALKING then Default:GetIcon("Unmuted" .. tostring(math.floor(Entry2 * 5 + 0.5) * 20), p1.props.iconStyle) else Default:GetIcon("Error", p1.props.iconStyle)
 	end)
 end
 
@@ -73,9 +56,9 @@ function VoiceIndicator.renderWithSelectionCursor(p1, Callback)
 	local MapResult = if p1.props.voiceState == ConstantsModule.VOICE_STATE.LOCAL_MUTED then 0.5 else 0
 	
 	if p1.props.iconTransparency then
-		MapResult = if ReactIsModule.isBinding(p1.props.iconTransparency) then p1.props.iconTransparency:map(function(A: number): number
+		MapResult = if ReactIsModule.isBinding(p1.props.iconTransparency) then p1.props.iconTransparency:map(function(p2: number): number
 			-- upvalues: MapResult (copy)
-			return 1 - (1 - A) * (1 - MapResult)
+			return 1 - (1 - p2) * (1 - MapResult)
 		end) else 1 - (1 - p1.props.iconTransparency) * (1 - MapResult)
 	end
 	return RoactModule.createElement("ImageButton", {

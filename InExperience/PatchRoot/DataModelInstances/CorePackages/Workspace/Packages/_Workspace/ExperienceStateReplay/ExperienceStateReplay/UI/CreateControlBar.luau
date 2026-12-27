@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-return {
+﻿return {
 	createControlBar = function(p1)
 		p1.ControlBarContainer = Instance.new("Frame")
 		p1.ControlBarContainer.Name = "ControlBarContainer"
@@ -82,6 +79,8 @@ return {
 					end
 					p1.firstBoundaryCheck = false
 				end)
+				
+				return
 			else
 				warn("No current camera found in workspace")
 			end

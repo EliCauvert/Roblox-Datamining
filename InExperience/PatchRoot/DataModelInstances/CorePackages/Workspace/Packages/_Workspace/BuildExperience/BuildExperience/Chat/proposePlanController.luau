@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
+﻿local CreatorAgentChatModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.CreatorAgentChat)
 local _ = require(script.Parent.chatTypes)
 local ChatConstantsModule = require(script.Parent.chatConstants)
 local _ = require(script.Parent.localToolOverlay)
@@ -11,7 +8,7 @@ local Debug = CreatorAgentChatModule.debug
 local AwaitRequestStateFunction = ToolControllerUtilsModule.awaitRequestState
 local GetToolCallOrderFunction = ToolControllerUtilsModule.getToolCallOrder
 
-local function buildOptimisticPlanTool(p1)
+local function _(p1)
 	return {
 		toolCallId = p1.toolCallId,
 		callOrder = p1.proposal.callOrder or 0,
@@ -20,20 +17,20 @@ local function buildOptimisticPlanTool(p1)
 	}
 end
 
-local function createPlanProposalSync(p1, p2, p3)
+local _ = function(p1, p2, p3)
 	-- upvalues: StudioProposePlanTool (copy), Debug (copy), GetToolCallOrderFunction (copy)
 	local v1 = nil
 	local v2 = nil
-	local Enabled = false
+	local v3 = false
 	
 	return function(p4): boolean
-		-- upvalues: StudioProposePlanTool (upval), p3 (copy), Enabled (ref), Debug (upval), v1 (ref), v2 (ref), p1 (copy), p2 (copy), GetToolCallOrderFunction (upval)
+		-- upvalues: StudioProposePlanTool (upval), p3 (copy), v3 (ref), Debug (upval), v1 (ref), v2 (ref), p1 (copy), p2 (copy), GetToolCallOrderFunction (upval)
 		local PlanInTurnState, PlanInTurnState2, PlanInTurnState3, PlanInTurnState4, PlanInTurnState5 = StudioProposePlanTool.findPlanInTurnState(p4, p3())
 		
 		if PlanInTurnState == nil or PlanInTurnState2 == nil then
-			if Enabled then
+			if v3 then
 				Debug.log("info", "present_plan proposal cleared", { turn = Debug.formatTurnState(p4) })
-				Enabled = false
+				v3 = false
 				v1 = nil
 				v2 = nil
 				p1(nil)
@@ -41,12 +38,12 @@ local function createPlanProposalSync(p1, p2, p3)
 			end
 			return false
 		else
-			Enabled = true
+			v3 = true
 			
 			if PlanInTurnState2 ~= v1 or PlanInTurnState3 ~= v2 then
 				v1 = PlanInTurnState2
 				v2 = PlanInTurnState3
-				local Data = {
+				local config = {
 					submitted = false,
 					sessionId = p4.sessionId,
 					toolCallId = PlanInTurnState2,
@@ -61,8 +58,8 @@ local function createPlanProposalSync(p1, p2, p3)
 						callOrder = GetToolCallOrderFunction(p4, PlanInTurnState2)
 					}
 				}
-				p2(Data)
-				p1(Data.proposal)
+				p2(config)
+				p1(config.proposal)
 				Debug.log("info", "present_plan proposal displayed", {
 					toolCallId = PlanInTurnState2,
 					turnId = PlanInTurnState4,
@@ -106,65 +103,72 @@ return function(p1, p2, p3, Callback)
 				feedbackText = p4.proposal.feedbackText
 			})
 			Callback(p5, ErrorCode)
+			
+			return
 		end
 	end
 	
-	local function submitPlanResult(p4, FormatAcceptedContentResult, ResultKind, p5)
+	local function submitPlanResult(PlanFlow1, FormatAcceptedContentResult, ResultKind, FeedbackText)
 		-- upvalues: Debug (upval), p1 (copy), recoverFailedSubmission (copy), AwaitRequestStateFunction (upval), ChatConstantsModule (upval), p2 (copy), p3 (copy), PlanFlow (ref)
 		Debug.log("info", "present_plan tool_result submitting", {
-			sessionId = p4.sessionId,
-			toolCallId = p4.toolCallId,
-			turnId = p4.turnId,
-			referenceId = p4.referenceId,
+			sessionId = PlanFlow1.sessionId,
+			toolCallId = PlanFlow1.toolCallId,
+			turnId = PlanFlow1.turnId,
+			referenceId = PlanFlow1.referenceId,
 			resultKind = ResultKind
 		})
 		local ClockTime = os.clock()
-		local SubmitActiveToolResultResult = p1.submitActiveToolResult(FormatAcceptedContentResult, false, p4.turnId, p4.referenceId)
+		local SubmitActiveToolResultResult = p1.submitActiveToolResult(FormatAcceptedContentResult, false, PlanFlow1.turnId, PlanFlow1.referenceId)
 		
 		if SubmitActiveToolResultResult == nil then
-			Debug.log("warn", "present_plan tool_result submit aborted (no active session)", { toolCallId = p4.toolCallId, resultKind = ResultKind })
-			recoverFailedSubmission(p4, p5, nil)
+			Debug.log("warn", "present_plan tool_result submit aborted (no active session)", {
+				toolCallId = PlanFlow1.toolCallId,
+				resultKind = ResultKind
+			})
+			recoverFailedSubmission(PlanFlow1, FeedbackText, nil)
 			
 			return
 		end
 		local AwaitRequestStateResult = AwaitRequestStateFunction(SubmitActiveToolResultResult.state, os.clock() + ChatConstantsModule.CAS_RPC_TIMEOUT_SECONDS)
-		local FlooredClockTime = math.floor((os.clock() - ClockTime) * 1000 + 0.5)
+		local Floored = math.floor((os.clock() - ClockTime) * 1000 + 0.5)
 		
 		if AwaitRequestStateResult.status == "succeeded" then
 			Debug.log("info", "present_plan tool_result submitted", {
-				sessionId = p4.sessionId,
-				toolCallId = p4.toolCallId,
-				turnId = p4.turnId,
-				referenceId = p4.referenceId,
-				durationMs = FlooredClockTime,
+				sessionId = PlanFlow1.sessionId,
+				toolCallId = PlanFlow1.toolCallId,
+				turnId = PlanFlow1.turnId,
+				referenceId = PlanFlow1.referenceId,
+				durationMs = Floored,
 				resultKind = ResultKind
 			})
-			p2[p4.toolCallId] = true
-			p3.markSubmitted(p4.toolCallId)
-			p3.removePlanAction(p4.toolCallId)
+			p2[PlanFlow1.toolCallId] = true
+			p3.markSubmitted(PlanFlow1.toolCallId)
+			p3.removePlanAction(PlanFlow1.toolCallId)
 			PlanFlow = nil
+			
+			return
 		else
-			recoverFailedSubmission(p4, p5, AwaitRequestStateResult.errorCode)
+			recoverFailedSubmission(PlanFlow1, FeedbackText, AwaitRequestStateResult.errorCode)
 			Debug.log("warn", "present_plan tool_result submit failed", {
-				sessionId = p4.sessionId,
-				toolCallId = p4.toolCallId,
-				turnId = p4.turnId,
-				referenceId = p4.referenceId,
-				durationMs = FlooredClockTime,
+				sessionId = PlanFlow1.sessionId,
+				toolCallId = PlanFlow1.toolCallId,
+				turnId = PlanFlow1.turnId,
+				referenceId = PlanFlow1.referenceId,
+				durationMs = Floored,
 				state = Debug.formatRequestState(AwaitRequestStateResult),
 				resultKind = ResultKind
 			})
 		end
 	end
 	
-	local function submitPlanAccepted(PlanFlow) --[[ Line: 195 | Recovered 1 call inlined by the compiler ]]
+	local function _(p4)
 		-- upvalues: submitPlanResult (copy), StudioProposePlanTool (upval)
-		submitPlanResult(PlanFlow, StudioProposePlanTool.formatAcceptedContent(), "accept", nil)
+		submitPlanResult(p4, StudioProposePlanTool.formatAcceptedContent(), "accept", nil)
 	end
 	
-	local function submitPlanFeedback(PlanFlow, FeedbackText) --[[ Line: 199 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p4, p5)
 		-- upvalues: submitPlanResult (copy), StudioProposePlanTool (upval)
-		submitPlanResult(PlanFlow, StudioProposePlanTool.formatFeedbackContent(FeedbackText), "feedback", FeedbackText)
+		submitPlanResult(p4, StudioProposePlanTool.formatFeedbackContent(p5), "feedback", p5)
 	end
 	
 	local function setCurrentPlanProposal(Proposal)
@@ -176,6 +180,7 @@ return function(p1, p2, p3, Callback)
 				p3.removePlanTool(PlanFlow2.toolCallId)
 				p3.removePlanAction(PlanFlow2.toolCallId)
 			end
+			return
 		else
 			local PlanFlow1 = PlanFlow
 			
@@ -198,10 +203,10 @@ return function(p1, p2, p3, Callback)
 	
 	local ToolCallId = nil
 	local v1 = nil
-	local Enabled = false
+	local v2 = false
 	
 	OnPlanAcceptedImpl = function()
-		-- upvalues: PlanFlow (ref), setCurrentPlanProposal (copy), submitPlanResult (copy), StudioProposePlanTool (upval), submitPlanAccepted (copy)
+		-- upvalues: PlanFlow (ref), setCurrentPlanProposal (copy), submitPlanResult (copy), StudioProposePlanTool (upval)
 		local PlanFlow1 = PlanFlow
 		
 		if PlanFlow1 ~= nil and not PlanFlow1.submitted then
@@ -217,21 +222,23 @@ return function(p1, p2, p3, Callback)
 			}
 			setCurrentPlanProposal(PlanFlow1.proposal)
 			task.spawn(function()
-				-- upvalues: PlanFlow1 (copy), submitPlanResult (upval), StudioProposePlanTool (upval), submitPlanAccepted (upval)
-				submitPlanAccepted(PlanFlow1)
+				-- upvalues: PlanFlow1 (copy), submitPlanResult (upval), StudioProposePlanTool (upval)
+				submitPlanResult(PlanFlow1, StudioProposePlanTool.formatAcceptedContent(), "accept", nil)
 			end)
+			
+			return
 		end
 	end
 	
 	return {
 		syncPlanProposal = function(p4): boolean
-			-- upvalues: StudioProposePlanTool (upval), getSubmittedToolCallIds (copy), Enabled (ref), Debug (upval), ToolCallId (ref), v1 (ref), setCurrentPlanProposal (copy), setPlanFlow (copy), GetToolCallOrderFunction (upval)
+			-- upvalues: StudioProposePlanTool (upval), getSubmittedToolCallIds (copy), v2 (ref), Debug (upval), ToolCallId (ref), v1 (ref), setCurrentPlanProposal (copy), setPlanFlow (copy), GetToolCallOrderFunction (upval)
 			local PlanInTurnState, PlanInTurnState2, PlanInTurnState3, PlanInTurnState4, PlanInTurnState5 = StudioProposePlanTool.findPlanInTurnState(p4, getSubmittedToolCallIds())
 			
 			if PlanInTurnState == nil or PlanInTurnState2 == nil then
-				if Enabled then
+				if v2 then
 					Debug.log("info", "present_plan proposal cleared", { turn = Debug.formatTurnState(p4) })
-					Enabled = false
+					v2 = false
 					ToolCallId = nil
 					v1 = nil
 					setCurrentPlanProposal(nil)
@@ -239,12 +246,12 @@ return function(p1, p2, p3, Callback)
 				end
 				return false
 			else
-				Enabled = true
+				v2 = true
 				
 				if PlanInTurnState2 ~= ToolCallId or PlanInTurnState3 ~= v1 then
 					ToolCallId = PlanInTurnState2
 					v1 = PlanInTurnState3
-					local Data = {
+					local config = {
 						submitted = false,
 						sessionId = p4.sessionId,
 						toolCallId = PlanInTurnState2,
@@ -259,8 +266,8 @@ return function(p1, p2, p3, Callback)
 							callOrder = GetToolCallOrderFunction(p4, PlanInTurnState2)
 						}
 					}
-					setPlanFlow(Data)
-					setCurrentPlanProposal(Data.proposal)
+					setPlanFlow(config)
+					setCurrentPlanProposal(config.proposal)
 					Debug.log("info", "present_plan proposal displayed", {
 						toolCallId = PlanInTurnState2,
 						turnId = PlanInTurnState4,
@@ -287,7 +294,7 @@ return function(p1, p2, p3, Callback)
 			end
 		end,
 		trySubmitComposerText = function(FeedbackText): boolean
-			-- upvalues: PlanFlow (ref), setCurrentPlanProposal (copy), submitPlanResult (copy), StudioProposePlanTool (upval), submitPlanFeedback (copy)
+			-- upvalues: PlanFlow (ref), setCurrentPlanProposal (copy), submitPlanResult (copy), StudioProposePlanTool (upval)
 			local PlanFlow1 = PlanFlow
 			
 			if PlanFlow1 == nil or PlanFlow1.submitted then
@@ -305,8 +312,8 @@ return function(p1, p2, p3, Callback)
 				}
 				setCurrentPlanProposal(PlanFlow1.proposal)
 				task.spawn(function()
-					-- upvalues: PlanFlow1 (copy), FeedbackText (copy), submitPlanResult (upval), StudioProposePlanTool (upval), submitPlanFeedback (upval)
-					submitPlanFeedback(PlanFlow1, FeedbackText)
+					-- upvalues: PlanFlow1 (copy), FeedbackText (copy), submitPlanResult (upval), StudioProposePlanTool (upval)
+					submitPlanResult(PlanFlow1, StudioProposePlanTool.formatFeedbackContent(FeedbackText), "feedback", FeedbackText)
 				end)
 				
 				return true

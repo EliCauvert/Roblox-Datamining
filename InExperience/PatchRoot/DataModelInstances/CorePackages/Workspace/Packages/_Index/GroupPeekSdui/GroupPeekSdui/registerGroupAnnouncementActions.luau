@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local GroupPeekSdui = script:FindFirstAncestor("GroupPeekSdui")
+﻿local GroupPeekSdui = script:FindFirstAncestor("GroupPeekSdui")
 local Parent = GroupPeekSdui.Parent
 local GroupPeekSduiConstantsModule = require(GroupPeekSdui.GroupPeekSduiConstants)
 local SharedFlagsModule = require(Parent.SharedFlags)

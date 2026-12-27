@@ -1,19 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local MemoFunction = ReactModule.memo
 local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local BaseCellModule = require(script.Parent.BaseCell)
-local TestStyle = require(AppChat.SocialLibraries).Components.TestStyle
 local _ = require(AppChat.types)
-local Data = {
+local config = {
 	Text = "titleText",
 	primaryIconSize = 32,
 	isDisabled = false,
@@ -26,16 +21,15 @@ local Data = {
 	onActivated = function()
 		print("IconWithTextCell onActivated")
 	end,
-	style = CryoModule.Dictionary.join(TestStyle, { Tokens = { Color = { None = {} } } })
+	style = CryoModule.Dictionary.join(require(AppChat.SocialLibraries).Components.TestStyle, { Tokens = { Color = { None = {} } } })
 }
 
-return MemoFunction(function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseTokensFunction (copy), ReactModule (copy), BaseCellModule (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+return ReactModule.memo(function(p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), ReactModule (copy), BaseCellModule (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local Style = JoinResult.style
 	local Theme = Style.Theme
 	local StyleFont = Style.Font
-	local UseTokensResult = UseTokensFunction()
 	local NoPrimaryIcon = JoinResult.primaryIcon == nil
 	
 	return ReactModule.createElement(BaseCellModule, {
@@ -86,7 +80,7 @@ return MemoFunction(function(p1)
 				Size = UDim2.new(1, if NoPrimaryIcon then 0 else -JoinResult.iconCellWidth, 1, 0),
 				Text = JoinResult.Text,
 				TextSize = StyleFont.Header2.RelativeSize * StyleFont.BaseSize,
-				FontFace = NormalizeFontFaceFunction(UseTokensResult.Typography.TitleLarge.Font),
+				FontFace = NormalizeFontFaceFunction(UseTokensFunction().Typography.TitleLarge.Font),
 				TextColor3 = Theme.TextEmphasis.Color,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				TextTruncate = Enum.TextTruncate.AtEnd

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script:FindFirstAncestor("GamePlayButton").Parent
+﻿local Parent = script:FindFirstAncestor("GamePlayButton").Parent
 local TModule = require(Parent.t)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local StrictInterfaceResult = TModule.strictInterface({

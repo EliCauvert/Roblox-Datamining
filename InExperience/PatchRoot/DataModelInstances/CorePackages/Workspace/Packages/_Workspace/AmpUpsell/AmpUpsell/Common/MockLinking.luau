@@ -1,43 +1,40 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+﻿local PromiseModule = require(script:FindFirstAncestor("AmpUpsell").Parent.Promise)
+local MockLinkingModule = {}
+MockLinkingModule.__index = MockLinkingModule
 
-local PromiseModule = require(script:FindFirstAncestor("AmpUpsell").Parent.Promise)
-local Module = {}
-Module.__index = Module
-
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function MockLinkingModule.new()
+	-- upvalues: MockLinkingModule (copy)
+	return (setmetatable({}, MockLinkingModule))
 end
 
-function Module:registerURL(_) end
+function MockLinkingModule:registerURL(_) end
 
-function Module:detectURL(_) end
+function MockLinkingModule:detectURL(_) end
 
-function Module:isInternalDlicEnabled(): boolean
+function MockLinkingModule:isInternalDlicEnabled(): boolean
 	return false
 end
 
-function Module:createInternalDlic(_, _): string
+function MockLinkingModule:createInternalDlic(_, _): string
 	return "mock-deeplink-id"
 end
 
-function Module:detectDeeplinkIntent(_) end
+function MockLinkingModule:detectDeeplinkIntent(_) end
 
-function Module:listenForLuaURLs(_) end
+function MockLinkingModule:listenForLuaURLs(_) end
 
-function Module:stopListeningForLuaURLs() end
+function MockLinkingModule:stopListeningForLuaURLs() end
 
-function Module:openURL(LastOpenedURL)
+function MockLinkingModule:openURL(LastOpenedURL)
 	-- upvalues: PromiseModule (copy)
 	self.lastOpenedURL = LastOpenedURL
 	
 	return PromiseModule.resolve(true)
 end
 
-function Module:isURLRegistered(_)
+function MockLinkingModule:isURLRegistered(_)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.resolve(true)
 end
 
-return Module
+return MockLinkingModule

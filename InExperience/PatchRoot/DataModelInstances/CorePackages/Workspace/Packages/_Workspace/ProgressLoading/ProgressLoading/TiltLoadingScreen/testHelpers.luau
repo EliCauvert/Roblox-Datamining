@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("ProgressLoading").Parent
+﻿local Parent = script:FindFirstAncestor("ProgressLoading").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -36,7 +33,7 @@ return {
 		}
 	end,
 	makeStatusPanelProps = function(List)
-		local Data = {
+		local config = {
 			status = "",
 			statusText = "",
 			queuePosition = nil,
@@ -50,15 +47,15 @@ return {
 		}
 		
 		if List then
-			for i, Value in List do
-				Data[i] = Value
+			for i, value in List do
+				config[i] = value
 			end
 		end
-		return Data
+		return config
 	end,
 	makeRatingDisplay = function(List)
 		-- upvalues: SignalsModule (copy), ExperienceGuidelinesRatingDisplayMocksModule (copy)
-		local Data = {
+		local config = {
 			controller = {
 				getPhase = SignalsModule.createSignal("Displaying"),
 				getDisplayRating = SignalsModule.createSignal(ExperienceGuidelinesRatingDisplayMocksModule.PEGI_7),
@@ -74,11 +71,11 @@ return {
 		}
 		
 		if List then
-			for i, Value in List do
-				Data[i] = Value
+			for i, value in List do
+				config[i] = value
 			end
 		end
-		return Data
+		return config
 	end,
 	renderWithFoundation = function(Callback, Subject)
 		-- upvalues: ReactModule (copy), FoundationModule (copy), LocalizationModule (copy), InExperienceLocalesModule (copy), LocalizationService (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local HttpRequestModule = require(script:FindFirstAncestor("DataHydration").Parent.HttpRequest)
+﻿local HttpRequestModule = require(script:FindFirstAncestor("DataHydration").Parent.HttpRequest)
 local GameDeveloperProductUrlBuilderModule = require(script.Parent.GameDeveloperProductUrlBuilder)
 local ConfigResult = HttpRequestModule.config({
 	requestFunction = function(p1, p2, p3)
@@ -11,21 +8,21 @@ local ConfigResult = HttpRequestModule.config({
 })
 
 local function parseStatusCounts(ResponseBody)
-	local T = {}
+	local t = {}
 	
 	if typeof(ResponseBody) ~= "table" then
-		return T
+		return t
 	end
-	for _, Value in ipairs(ResponseBody) do
-		if typeof(Value) == "table" and Value.actionArgs and Value.receipt then
-			for _, ActionArg in ipairs(Value.actionArgs) do
-				if ActionArg.Key == "productId" and ActionArg.Value then
-					T[tostring(ActionArg.Value)] = (T[tostring(ActionArg.Value)] or 0) + 1
+	for _, value in ipairs(ResponseBody) do
+		if typeof(value) == "table" and value.actionArgs and value.receipt then
+			for _, actionArg in ipairs(value.actionArgs) do
+				if actionArg.Key == "productId" and actionArg.Value then
+					t[tostring(actionArg.Value)] = (t[tostring(actionArg.Value)] or 0) + 1
 				end
 			end
 		end
 	end
-	return T
+	return t
 end
 
 return {

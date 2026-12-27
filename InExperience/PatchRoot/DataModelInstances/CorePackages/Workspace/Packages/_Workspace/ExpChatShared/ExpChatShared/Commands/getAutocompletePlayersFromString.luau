@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("ExpChatShared").Parent
+﻿local Parent = script:FindFirstAncestor("ExpChatShared").Parent
 local Dictionary = require(Parent.llama).Dictionary
 local List = require(Parent.llama).List
 
@@ -17,12 +14,12 @@ return function(p1, Text: string)
 			return string.find(Text, "^" .. Segment) ~= nil
 		end))
 	else
-		for _, Value in pairs((Dictionary.filter(p1.byDisplayName, function(_, Text: string): boolean
+		for _, value in pairs((Dictionary.filter(p1.byDisplayName, function(_, Text: string): boolean
 			-- upvalues: Lowered (copy)
 			return string.find(Text, "^" .. Lowered) ~= nil
 		end))) do
-			for _, Value1 in ipairs(Value) do
-				table.insert(ValuesResult, Value1)
+			for _, value1 in ipairs(value) do
+				table.insert(ValuesResult, value1)
 			end
 		end
 	end

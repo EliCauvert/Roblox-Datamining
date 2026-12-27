@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local LocalizationModule = require(Parent.Localization)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local _ = require(script.Parent.LibraryTypes)
-local Data = {
+local config = {
 	title = LocalizationStringsModule.LIBRARY_TITLE,
 	empty = LocalizationStringsModule.LIBRARY_EMPTY,
 	image = LocalizationStringsModule.LIBRARY_IMAGES_2D,
@@ -15,7 +12,7 @@ local Data = {
 	modelUnavailable = LocalizationStringsModule.LIBRARY_MODEL_UNAVAILABLE,
 	searchPlaceholder = LocalizationStringsModule.LIBRARY_SEARCH_PLACEHOLDER
 }
-local Data1 = {
+local config1 = {
 	model = {
 		LocalizationStringsModule.LIBRARY_OBJECTS_3D,
 		"3D Objects"
@@ -37,14 +34,13 @@ local Data1 = {
 }
 
 return function()
-	-- upvalues: LocalizationModule (copy), Data (copy), ReactModule (copy), Data1 (copy)
-	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization(Data)
+	-- upvalues: LocalizationModule (copy), config (copy), ReactModule (copy), config1 (copy)
 	local UseContextResult = ReactModule.useContext(LocalizationModule.LocalizationRoactContext)
-	local Copy = table.clone(UseLocalizationResult)
+	local Copy = table.clone((LocalizationModule.Hooks.useLocalization(config)))
 	
-	for i, Value in Data1 do
-		local v1 = Value[1]
-		local v2 = Value[2]
+	for i, value in config1 do
+		local v1 = value[1]
+		local v2 = value[2]
 		local Success, Result = pcall(function()
 			-- upvalues: UseContextResult (copy), v1 (copy)
 			assert(UseContextResult ~= nil, "Library localization context is unavailable")
@@ -55,8 +51,8 @@ return function()
 	end
 	local UseRefResult = ReactModule.useRef(Copy)
 	
-	for i1, Value1 in Copy do
-		if UseRefResult.current[i1] ~= Value1 then
+	for i1, value1 in Copy do
+		if UseRefResult.current[i1] ~= value1 then
 			UseRefResult.current = Copy
 			break
 		end

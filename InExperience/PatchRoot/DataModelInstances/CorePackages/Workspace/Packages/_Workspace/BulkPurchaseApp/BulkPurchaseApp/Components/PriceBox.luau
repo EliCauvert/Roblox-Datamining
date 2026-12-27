@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
+﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local Parent = BulkPurchaseApp.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -19,7 +16,7 @@ local FIntBulkPurchaseEnabledCountdownMSModule = require(BulkPurchaseApp.Flags.F
 local FFlagAXAddPlusUpsellToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddPlusUpsellToBulkPurchase)
 local FFlagAXAddOffersToBulkPurchaseModule = require(BulkPurchaseApp.Flags.FFlagAXAddOffersToBulkPurchase)
 local FFlagBulkPurchaseTestPurchaseHintModule = require(BulkPurchaseApp.Flags.FFlagBulkPurchaseTestPurchaseHint)
-local Config = {
+local config = {
 	heading = "CoreScripts.BulkPurchasePrompt.RequestPrompt.PriceBox.TotalCost",
 	currentBalanceLine = "CoreScripts.BulkPurchasePrompt.RequestPrompt.PriceBox.CurrentBalance",
 	projectedBalanceLine = "CoreScripts.BulkPurchasePrompt.RequestPrompt.PriceBox.NewBalance",
@@ -31,8 +28,8 @@ local Config = {
 local _ = require(BulkPurchaseApp.Store.Types)
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseDiscountSummaryPropsModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), OfferExpiryBadge (copy), View (copy), PriceBoxLineModule (copy), PriceBoxLineVariantEnumModule (copy), DiscountSummary (copy), FFlagAddTimerToBulkPurchaseBuyButtonModule (copy), FIntBulkPurchaseEnabledCountdownMSModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), BlackbirdUpsellBanner (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseDiscountSummaryPropsModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), OfferExpiryBadge (copy), View (copy), PriceBoxLineModule (copy), PriceBoxLineVariantEnumModule (copy), DiscountSummary (copy), FFlagAddTimerToBulkPurchaseBuyButtonModule (copy), FIntBulkPurchaseEnabledCountdownMSModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), BlackbirdUpsellBanner (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseDiscountSummaryPropsModuleResult = UseDiscountSummaryPropsModule(p1.discountInformation, p1.totalCost, if FFlagAXAddOffersToBulkPurchaseModule and p1.offerData then p1.offerData.savingsSummary else nil)
 	local UseMemoResult = nil
 	
@@ -45,7 +42,7 @@ return function(p1)
 			local ToggleOfferSelectedFunction = p1.toggleOfferSelected
 			
 			if OffersAvailable and ToggleOfferSelectedFunction then
-				for i, Value in OffersAvailable do
+				for i, value in OffersAvailable do
 					TextButtons["Offer_" .. i] = ReactModule.createElement("TextButton", {
 						Text = "",
 						AutomaticSize = Enum.AutomaticSize.XY,
@@ -64,17 +61,17 @@ return function(p1)
 						}, {
 							Checkbox = ReactModule.createElement(FoundationModule.Checkbox, {
 								LayoutOrder = 1,
-								label = Value.localizedDescription,
-								isChecked = Value.selected,
+								label = value.localizedDescription,
+								isChecked = value.selected,
 								onActivated = function()
 									-- upvalues: ToggleOfferSelectedFunction (copy), i (copy)
 									ToggleOfferSelectedFunction(i)
 								end,
 								size = FoundationModule.Enums.InputSize.Small
 							}),
-							ExpiryBadge = if Value.expirationTimeUtc then ReactModule.createElement(OfferExpiryBadge, {
+							ExpiryBadge = if value.expirationTimeUtc then ReactModule.createElement(OfferExpiryBadge, {
 								layoutOrder = 2,
-								expirationTimeInUTC = Value.expirationTimeUtc
+								expirationTimeInUTC = value.expirationTimeUtc
 							}) else nil
 						})
 					})

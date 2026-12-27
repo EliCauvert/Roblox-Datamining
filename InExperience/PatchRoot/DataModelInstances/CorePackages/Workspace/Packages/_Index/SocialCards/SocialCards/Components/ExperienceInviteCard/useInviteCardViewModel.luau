@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local SocialCards = Parent:FindFirstAncestor("SocialCards")
 local Parent1 = SocialCards.Parent
 local ReactModule = require(Parent1.React)
@@ -13,22 +10,17 @@ local GameGetPlayabilityStoreModule = require(Parent1.DataHydration.GameGetPlaya
 local LocalizationModule = require(Parent1.Localization)
 local TrimFunction = require(Parent1.LuauPolyfill).String.trim
 local FFlagExperienceInviteCardFollowInviterModule = require(SocialCards.Flags.FFlagExperienceInviteCardFollowInviter)
-local InviteTypesModule = require(Parent.InviteTypes)
 local WithFollowInviterParamsModule = require(Parent.withFollowInviterParams)
 local JoinInviteModule = require(Parent.joinInvite)
 local ResolveInviteLinkModule = require(Parent.resolveInviteLink)
-local InviteCardStatus = InviteTypesModule.InviteCardStatus
+local InviteCardStatus = require(Parent.InviteTypes).InviteCardStatus
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 
-local function getFirstLine(p1)
+local function _(p1)
 	-- upvalues: TrimFunction (copy)
-	if p1 == nil then
-		return ""
-	else
-		return TrimFunction(string.match(TrimFunction(p1), "^[^\r\n]*") or "")
-	end
+	return if p1 == nil then "" else TrimFunction(string.match(TrimFunction(p1), "^[^\r\n]*") or "")
 end
 
 local function isSameExperience(p1, p2): boolean
@@ -39,24 +31,24 @@ local function isSamePlayability(p1, p2): boolean
 	return p1.isPlayable == p2.isPlayable and p1.isLoading == p2.isLoading
 end
 
-local function isPartialEntry(p1): boolean --[[ Line: 79 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1): boolean
 	return p1 ~= nil and (p1.rootPlaceId == nil and not p1.isUnavailable)
 end
 
 local function createGetters(Callback)
-	-- upvalues: SignalsModule (copy), GameGetGameInfoStoreModule (copy), InviteCardStatus (copy), TrimFunction (copy), isSameExperience (copy), GameGetPlayabilityStoreModule (copy), isSamePlayability (copy), isPartialEntry (copy)
+	-- upvalues: SignalsModule (copy), GameGetGameInfoStoreModule (copy), InviteCardStatus (copy), TrimFunction (copy), isSameExperience (copy), GameGetPlayabilityStoreModule (copy), isSamePlayability (copy)
 	local Computed = SignalsModule.createComputed(function(p1)
 		-- upvalues: Callback (copy)
 		return Callback(p1).universeId
 	end)
-	local T = {}
+	local t = {}
 	local Computed1 = SignalsModule.createComputed(function(p1)
-		-- upvalues: Computed (copy), GameGetGameInfoStoreModule (upval), T (copy), InviteCardStatus (upval), TrimFunction (upval), isPartialEntry (upval)
+		-- upvalues: Computed (copy), GameGetGameInfoStoreModule (upval), t (copy), InviteCardStatus (upval), TrimFunction (upval)
 		local ComputedResult = Computed(p1)
 		local AndFetchGameInfo = GameGetGameInfoStoreModule(p1).getAndFetchGameInfo(ComputedResult, function(p2): boolean
-			-- upvalues: T (upval), ComputedResult (copy), isPartialEntry (upval)
-			if isPartialEntry(p2) and not T[ComputedResult] then
-				T[ComputedResult] = true
+			-- upvalues: t (upval), ComputedResult (copy)
+			if p2 ~= nil and (p2.rootPlaceId == nil and not p2.isUnavailable) and not t[ComputedResult] then
+				t[ComputedResult] = true
 				
 				return true
 			else
@@ -154,19 +146,19 @@ return function(Callback, ConversationId)
 		
 		if RootPlaceId == nil or UseRefResult.current then return end
 		local CallbackResult = Callback(false)
-		local Data = {
+		local config = {
 			universeId = CallbackResult.universeId,
 			rootPlaceId = RootPlaceId,
 			conversationId = ConversationId
 		}
 		
-		local function join(p1)
-			-- upvalues: FFlagExperienceInviteCardFollowInviterModule (upval), DataHydrationUtilsModule (upval), WithFollowInviterParamsModule (upval), CallbackResult (copy), JoinInviteModule (upval), Data (copy)
+		local function _(p1)
+			-- upvalues: FFlagExperienceInviteCardFollowInviterModule (upval), DataHydrationUtilsModule (upval), WithFollowInviterParamsModule (upval), CallbackResult (copy), JoinInviteModule (upval), config (copy)
 			if FFlagExperienceInviteCardFollowInviterModule then
 				local LocalPlayerUserId = DataHydrationUtilsModule.getLocalPlayerUserId()
 				p1 = WithFollowInviterParamsModule(p1, CallbackResult.actorId, if LocalPlayerUserId then tostring(LocalPlayerUserId) else nil)
 			end
-			JoinInviteModule(p1, Data)
+			JoinInviteModule(p1, config)
 		end
 		
 		if CallbackResult.shareLinkId ~= nil then
@@ -175,7 +167,7 @@ return function(Callback, ConversationId)
 				universeId = CallbackResult.universeId,
 				rootPlaceId = RootPlaceId
 			}):andThen(function(Result)
-				-- upvalues: UseRefResult (upval), RootPlaceId (copy), FFlagExperienceInviteCardFollowInviterModule (upval), DataHydrationUtilsModule (upval), WithFollowInviterParamsModule (upval), CallbackResult (copy), JoinInviteModule (upval), Data (copy)
+				-- upvalues: UseRefResult (upval), RootPlaceId (copy), FFlagExperienceInviteCardFollowInviterModule (upval), DataHydrationUtilsModule (upval), WithFollowInviterParamsModule (upval), CallbackResult (copy), JoinInviteModule (upval), config (copy)
 				UseRefResult.current = false
 				local Result1 = Result or { placeId = RootPlaceId }
 				
@@ -183,18 +175,18 @@ return function(Callback, ConversationId)
 					local LocalPlayerUserId = DataHydrationUtilsModule.getLocalPlayerUserId()
 					Result1 = WithFollowInviterParamsModule(Result1, CallbackResult.actorId, if LocalPlayerUserId then tostring(LocalPlayerUserId) else nil)
 				end
-				JoinInviteModule(Result1, Data)
+				JoinInviteModule(Result1, config)
 			end)
 			
 			return
 		end
-		local Data1 = { placeId = RootPlaceId }
+		local config1 = { placeId = RootPlaceId }
 		
 		if FFlagExperienceInviteCardFollowInviterModule then
 			local LocalPlayerUserId = DataHydrationUtilsModule.getLocalPlayerUserId()
-			Data1 = WithFollowInviterParamsModule(Data1, CallbackResult.actorId, if LocalPlayerUserId then tostring(LocalPlayerUserId) else nil)
+			config1 = WithFollowInviterParamsModule(config1, CallbackResult.actorId, if LocalPlayerUserId then tostring(LocalPlayerUserId) else nil)
 		end
-		JoinInviteModule(Data1, Data)
+		JoinInviteModule(config1, config)
 	end, { Callback, UseMemoResult, ConversationId })
 	
 	return {

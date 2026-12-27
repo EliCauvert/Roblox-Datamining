@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 28.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local ReactModule = require(Parent.React)
@@ -21,7 +18,7 @@ local CreateServerQueueTelemetryModule = require(BuildExperience.Telemetry.creat
 local FFlagBuildExperiencePromptQueueEditModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueueEdit)
 local FFlagBuildExperiencePromptQueueSteerModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueueSteer)
 local ServerQueueMode = CreatorAgentChatModule.ServerQueue.serverQueueMode
-local Config = {
+local config = {
 	edit = "Couldn't edit. Try again.",
 	send_now = "Couldn't send now. Try again.",
 	resume = "Couldn't resume. Try again."
@@ -38,7 +35,7 @@ local function defaultDelay(Delay, p1)
 	end
 end
 
-local function useExpiringFlag(A, Callback)
+local function useExpiringFlag(p1, Callback)
 	-- upvalues: ReactModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(0)
@@ -59,8 +56,8 @@ local function useExpiringFlag(A, Callback)
 		end
 	end, {})
 	
-	return UseStateResult, (ReactModule.useCallback(function(p1)
-		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseStateResult2 (copy), Callback (copy), A (copy)
+	return UseStateResult, (ReactModule.useCallback(function(p2)
+		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseStateResult2 (copy), Callback (copy), p1 (copy)
 		UseRefResult.current += 1
 		local Current = UseRefResult.current
 		
@@ -69,10 +66,10 @@ local function useExpiringFlag(A, Callback)
 			UseRefResult1.current = nil
 		end
 		if not UseRefResult2.current then return end
-		UseStateResult2(p1)
+		UseStateResult2(p2)
 		
-		if p1 then
-			UseRefResult1.current = Callback(A, function()
+		if p2 then
+			UseRefResult1.current = Callback(p1, function()
 				-- upvalues: UseRefResult (upval), Current (copy), UseRefResult2 (upval), UseRefResult1 (upval), UseStateResult2 (upval)
 				if UseRefResult.current == Current and UseRefResult2.current then
 					UseRefResult1.current = nil
@@ -80,14 +77,14 @@ local function useExpiringFlag(A, Callback)
 				end
 			end)
 		end
-	end, { A, Callback }))
+	end, { p1, Callback }))
 end
 
-local function trimMessage(Text: string): string --[[ Line: 167 | Recovered 3 calls inlined by the compiler ]]
+local function _(Text: string): string
 	return (string.gsub(Text, "^%s*(.-)%s*$", "%1"))
 end
 
-local function defaultCreateStore(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: CreateServerQueuePersistenceModule (copy), CreatorAgentChatModule (copy)
 	return function(UserId, SessionId)
 		-- upvalues: CreateServerQueuePersistenceModule (upval), p2 (copy), CreatorAgentChatModule (upval), p1 (copy)
@@ -121,7 +118,7 @@ local function toRestoredItem(Item, ClientCopy)
 end
 
 return function(p1, p2)
-	-- upvalues: SignalsReactModule (copy), ServerQueueMode (copy), ReactModule (copy), ResolvePromptQueueUserIdModule (copy), PromptQueueLogModule (copy), ServerQueueStoreRegistryModule (copy), CreatorAgentChatModule (copy), CreateServerQueueTelemetryModule (copy), CreateServerQueuePersistenceModule (copy), Signal (copy), defaultDelay (copy), Signal1 (copy), UsePromptQueueComposerBridgeModule (copy), CreateServerQueueSendNowModule (copy), toRestoredItem (copy), ServerQueueItemsModule (copy), useExpiringFlag (copy), Config (copy), FFlagBuildExperiencePromptQueueEditModule (copy), FFlagBuildExperiencePromptQueueSteerModule (copy), trimMessage (copy)
+	-- upvalues: SignalsReactModule (copy), ServerQueueMode (copy), ReactModule (copy), ResolvePromptQueueUserIdModule (copy), PromptQueueLogModule (copy), ServerQueueStoreRegistryModule (copy), CreatorAgentChatModule (copy), CreateServerQueueTelemetryModule (copy), CreateServerQueuePersistenceModule (copy), Signal (copy), defaultDelay (copy), Signal1 (copy), UsePromptQueueComposerBridgeModule (copy), CreateServerQueueSendNowModule (copy), toRestoredItem (copy), ServerQueueItemsModule (copy), useExpiringFlag (copy), config (copy), FFlagBuildExperiencePromptQueueEditModule (copy), FFlagBuildExperiencePromptQueueSteerModule (copy)
 	SignalsReactModule.useSignalState(ServerQueueMode.getUnavailableReason)
 	local IsActive = if p2.enabled == nil then ServerQueueMode.isActive(p1.serverQueueCapability, false) else p2.enabled
 	local PromptQueueSender = p1.promptQueueSender
@@ -155,14 +152,14 @@ return function(p1, p2)
 	local UseRefResult1 = ReactModule.useRef(IsActive)
 	UseRefResult1.current = IsActive
 	
-	local function track(Lowered, p3) --[[ Line: 252 | Recovered 15 calls inlined by the compiler ]]
+	local function _(p3, p4)
 		-- upvalues: UseRefResult (copy)
-		UseRefResult.current.track(Lowered, p3)
+		UseRefResult.current.track(p3, p4)
 	end
 	
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: CasSessionId (ref), UseMemoResult1 (copy), UseStateResult2 (copy), p2 (copy), Log (copy), CreateServerQueuePersistenceModule (upval), CreatorAgentChatModule (upval), Registry (copy), UseMemoResult (copy), UseRefResult (copy), UseRefResult1 (copy), track (copy)
+		-- upvalues: CasSessionId (ref), UseMemoResult1 (copy), UseStateResult2 (copy), p2 (copy), Log (copy), CreateServerQueuePersistenceModule (upval), CreatorAgentChatModule (upval), Registry (copy), UseMemoResult (copy), UseRefResult (copy), UseRefResult1 (copy)
 		if CasSessionId == nil or UseMemoResult1 == nil then
 			UseStateResult2(nil)
 			
@@ -191,14 +188,14 @@ return function(p1, p2)
 		UseStateResult2(AcquireResult)
 		
 		return function()
-			-- upvalues: AcquireResult (copy), UseRefResult (upval), Registry (upval), UseStateResult2 (upval), UseRefResult1 (upval), track (upval)
+			-- upvalues: AcquireResult (copy), UseRefResult (upval), Registry (upval), UseStateResult2 (upval), UseRefResult1 (upval)
 			local IsHoldersMatch = AcquireResult.holders == 1
 			
 			if IsHoldersMatch then
 				local State = AcquireResult.store.getState(false)
 				
 				if State.outboxCount > 0 or #State.items > 0 then
-					track("abandoned", {
+					UseRefResult.current.track("abandoned", {
 						count = tostring(#State.items),
 						unsent = tostring(State.outboxCount)
 					})
@@ -211,7 +208,7 @@ return function(p1, p2)
 				local OutboxCount: number = AcquireResult.store.getState(false).outboxCount
 				
 				if OutboxCount > 0 then
-					track("abandoned", { reason = "queue_off", unsent = tostring(OutboxCount) })
+					UseRefResult.current.track("abandoned", { reason = "queue_off", unsent = tostring(OutboxCount) })
 				end
 				AcquireResult.extra.persistence.save({})
 			end
@@ -261,6 +258,8 @@ return function(p1, p2)
 				visible = IsIsVisible,
 				turnRunning = IsAssistantResponding
 			})
+			
+			return
 		end
 	end, { Store, IsIsVisible, IsAssistantResponding })
 	local UseRefResult5 = ReactModule.useRef(IsAssistantResponding)
@@ -328,7 +327,7 @@ return function(p1, p2)
 	local PutBackInComposerFunction = UsePromptQueueComposerBridgeModuleResult.putBackInComposer
 	local UseRefResult8 = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: Store (copy), CasSessionId (ref), CreateServerQueueSendNowModule (upval), UseRefResult2 (copy), CreatorAgentChatModule (upval), UseRefResult (copy), p2 (copy), Log (copy), UseRefResult8 (copy), track (copy)
+		-- upvalues: Store (copy), CasSessionId (ref), CreateServerQueueSendNowModule (upval), UseRefResult2 (copy), CreatorAgentChatModule (upval), UseRefResult (copy), p2 (copy), Log (copy), UseRefResult8 (copy)
 		if Store == nil or CasSessionId == nil then return end
 		local ServerQueueSendNowModule = CreateServerQueueSendNowModule({
 			store = Store,
@@ -337,14 +336,14 @@ return function(p1, p2)
 				return UseRefResult2.current
 			end,
 			onQueueOff = function(p3)
-				-- upvalues: CreatorAgentChatModule (upval), UseRefResult (upval), track (upval)
+				-- upvalues: CreatorAgentChatModule (upval), UseRefResult (upval)
 				CreatorAgentChatModule.ServerQueue.serverQueueMode.markUnavailable(`claim_{p3}`)
-				track("unavailable", { reason = `claim_{p3}` })
+				UseRefResult.current.track("unavailable", { reason = `claim_{p3}` })
 			end,
 			delay = p2.delay,
 			emit = function(Text: string, p3)
-				-- upvalues: UseRefResult (upval), track (upval)
-				track(string.lower((string.gsub(Text, "^QUEUE_", ""))), p3)
+				-- upvalues: UseRefResult (upval)
+				UseRefResult.current.track(string.lower((string.gsub(Text, "^QUEUE_", ""))), p3)
 			end,
 			log = Log
 		})
@@ -364,49 +363,48 @@ return function(p1, p2)
 	local UseRefResult10 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult9 (copy), Current1 (copy), UseRefResult10 (copy), UseRefResult2 (copy), UseRefResult3 (copy), Log (copy)
-		local Current = UseRefResult9.current
 		UseRefResult9.current = Current1
 		
-		if Current <= Current1 then return end
+		if UseRefResult9.current <= Current1 then return end
 		if UseRefResult10.current then
 			UseRefResult10.current = false
 			
 			return
 		end
-		local Current2 = UseRefResult2.current
+		local Current = UseRefResult2.current
 		
-		if Current2 ~= nil and Current2.refreshHistory ~= nil and not UseRefResult3.current then
+		if Current ~= nil and Current.refreshHistory ~= nil and not UseRefResult3.current then
 			Log("[ServerQueue] the server took a prompt: reading the history")
-			Current2.refreshHistory()
+			Current.refreshHistory()
 		end
 	end, { Current1, Log })
 	ReactModule.useEffect(function()
-		-- upvalues: Store (copy), toRestoredItem (upval), PutBackInComposerFunction (copy), Log (copy), UseRefResult (copy), CreatorAgentChatModule (upval), track (copy)
+		-- upvalues: Store (copy), toRestoredItem (upval), PutBackInComposerFunction (copy), Log (copy), UseRefResult (copy), CreatorAgentChatModule (upval)
 		if Store == nil then return end
 		return Store.subscribeEvents(function(p3)
-			-- upvalues: toRestoredItem (upval), PutBackInComposerFunction (upval), Log (upval), UseRefResult (upval), CreatorAgentChatModule (upval), track (upval)
+			-- upvalues: toRestoredItem (upval), PutBackInComposerFunction (upval), Log (upval), UseRefResult (upval), CreatorAgentChatModule (upval)
 			if p3.kind == "rejected" and p3.item ~= nil then
 				task.defer(PutBackInComposerFunction, { (toRestoredItem(p3.item, p3.clientCopy)) })
 				Log(`[ServerQueue] restored_rejected outcome={p3.outcome or "unknown"}`)
-				track("enqueued", { rejected = p3.outcome or "unknown" })
+				UseRefResult.current.track("enqueued", { rejected = p3.outcome or "unknown" })
 				
 				return
 			end
 			if p3.kind == "disabled" then
 				CreatorAgentChatModule.ServerQueue.serverQueueMode.markUnavailable(p3.reason or "disabled")
-				track("unavailable", { reason = p3.reason or "disabled" })
+				UseRefResult.current.track("unavailable", { reason = p3.reason or "disabled" })
 				
 				return
 			end
 			if p3.kind == "outbox_dropped" then
 				Log(`[ServerQueue] outbox_dropped outcome={p3.outcome or "unknown"}`)
-				track("outbox_dropped", { outcome = p3.outcome or "unknown" })
+				UseRefResult.current.track("outbox_dropped", { outcome = p3.outcome or "unknown" })
 			end
 		end)
 	end, { Store, PutBackInComposerFunction, Log })
 	local UseRefResult11 = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(p3): boolean
-		-- upvalues: Store (copy), UsePromptQueueComposerBridgeModuleResult (copy), ServerQueueItemsModule (upval), Log (copy), UseRefResult11 (copy), UseRefResult (copy), track (copy)
+		-- upvalues: Store (copy), UsePromptQueueComposerBridgeModuleResult (copy), ServerQueueItemsModule (upval), Log (copy), UseRefResult11 (copy), UseRefResult (copy)
 		if Store == nil then
 			return false
 		end
@@ -439,7 +437,7 @@ return function(p1, p2)
 				Store.resumeInOrder()
 			end
 		end
-		track("enqueued", { pending = tostring(#Store.getState(false).items) })
+		UseRefResult.current.track("enqueued", { pending = tostring(#Store.getState(false).items) })
 		
 		return true
 	end, {
@@ -457,8 +455,8 @@ return function(p1, p2)
 		SetQueueRefusalHandlerFunction(function()
 			-- upvalues: Store (upval), UseStateResult2_2 (upval)
 			Store.refresh("queue_nonempty")
-			UseStateResult2_2(function(A: number): number
-				return A + 1
+			UseStateResult2_2(function(p3: number): number
+				return p3 + 1
 			end)
 		end)
 		
@@ -469,10 +467,12 @@ return function(p1, p2)
 	end, { Store, p1.setQueueRefusalHandler })
 	local UseRefResult12 = ReactModule.useRef(0)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult3 (copy), UseRefResult12 (copy), UseResult (copy), p1 (copy), trimMessage (upval)
+		-- upvalues: UseStateResult3 (copy), UseRefResult12 (copy), UseResult (copy), p1 (copy)
 		if UseStateResult3 ~= UseRefResult12.current then
 			UseRefResult12.current = UseStateResult3
-			UseResult(trimMessage(p1.composerText:getValue()))
+			UseResult((string.gsub(p1.composerText:getValue(), "^%s*(.-)%s*$", "%1")))
+			
+			return
 		end
 	end, { UseStateResult3, UseResult, p1.composerText })
 	local CanSendWhileResponding = p1.canSendWhileResponding
@@ -482,13 +482,13 @@ return function(p1, p2)
 		return UseRefResult13.current
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function(p3)
-		-- upvalues: UseRefResult13 (copy), CanSendWhileResponding (copy), p1 (copy), IsAssistantResponding (copy), Current (copy), UseResult (copy), trimMessage (upval)
+		-- upvalues: UseRefResult13 (copy), CanSendWhileResponding (copy), p1 (copy), IsAssistantResponding (copy), Current (copy), UseResult (copy)
 		UseRefResult13.current = false
 		
 		if CanSendWhileResponding then
 			return p1.sendMessage(p3)
 		elseif IsAssistantResponding or Current then
-			local UseResultResult = UseResult(trimMessage(p1.composerText:getValue()))
+			local UseResultResult = UseResult((string.gsub(p1.composerText:getValue(), "^%s*(.-)%s*$", "%1")))
 			UseRefResult13.current = UseResultResult
 			
 			return UseResultResult
@@ -500,22 +500,22 @@ return function(p1, p2)
 		Current, UseResult
 	})
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseResult (copy), p1 (copy), trimMessage (upval)
-		return UseResult(trimMessage(p1.composerText:getValue()))
+		-- upvalues: UseResult (copy), p1 (copy)
+		return UseResult((string.gsub(p1.composerText:getValue(), "^%s*(.-)%s*$", "%1")))
 	end, { UseResult, p1.composerText })
 	local UseResult4 = ReactModule.useCallback(function(p3)
-		-- upvalues: Store (copy), UseRefResult10 (copy), UseRefResult (copy), track (copy)
+		-- upvalues: Store (copy), UseRefResult10 (copy), UseRefResult (copy)
 		if Store ~= nil then
 			UseRefResult10.current = true
 			Store.remove(p3)
-			track("removed", {})
+			UseRefResult.current.track("removed", {})
 		end
 	end, { Store })
 	local UseResult5 = ReactModule.useCallback(function(p3, p4)
-		-- upvalues: Store (copy), UseRefResult (copy), track (copy)
+		-- upvalues: Store (copy), UseRefResult (copy)
 		if Store ~= nil then
 			Store.move(p3, p4)
-			track("reordered", {})
+			UseRefResult.current.track("reordered", {})
 		end
 	end, { Store })
 	local UseRefResult14 = ReactModule.useRef(nil)
@@ -523,8 +523,8 @@ return function(p1, p2)
 	local UseExpiringFlagResult, UseExpiringFlagResult2 = useExpiringFlag(4, p2.delay or defaultDelay)
 	local UseRefResult16 = ReactModule.useRef(nil)
 	local UseResult6 = ReactModule.useCallback(function(p3)
-		-- upvalues: UseRefResult16 (copy), Config (upval), UseExpiringFlagResult2 (copy)
-		UseRefResult16.current = Config[p3]
+		-- upvalues: UseRefResult16 (copy), config (upval), UseExpiringFlagResult2 (copy)
+		UseRefResult16.current = config[p3]
 		UseExpiringFlagResult2(true)
 	end, { UseExpiringFlagResult2 })
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(nil)
@@ -645,7 +645,7 @@ return function(p1, p2)
 		end
 	end, { IsComposerFilled })
 	local UseResult9 = ReactModule.useCallback(function(Id)
-		-- upvalues: Store (copy), IsComposerFilled (copy), Log (copy), UseResult8 (copy), UseResult7 (copy), UseResult6 (copy), PutBackInComposerFunction (copy), toRestoredItem (upval), UseRefResult11 (copy), UseRefResult (copy), UsePromptQueueComposerBridgeModuleResult (copy), track (copy)
+		-- upvalues: Store (copy), IsComposerFilled (copy), Log (copy), UseResult8 (copy), UseResult7 (copy), UseResult6 (copy), PutBackInComposerFunction (copy), toRestoredItem (upval), UseRefResult11 (copy), UseRefResult (copy), UsePromptQueueComposerBridgeModuleResult (copy)
 		if Store == nil then return end
 		if IsComposerFilled then
 			Log(`[ServerQueue] edit_refused id={Id} reason=composer_filled`)
@@ -656,17 +656,17 @@ return function(p1, p2)
 		local State = Store.getState(false)
 		local Index = 1
 		
-		for i, Item in State.items do
-			if Item.id == Id then
+		for i, item in State.items do
+			if item.id == Id then
 				Index = i
 			end
 		end
 		local NoPaused = not State.paused
 		
-		local function take()
-			-- upvalues: Store (upval), Id (copy), UseResult7 (upval), Log (upval), UseResult6 (upval), NoPaused (copy), PutBackInComposerFunction (upval), toRestoredItem (upval), State (copy), UseRefResult11 (upval), Index (ref), UseRefResult (upval), UsePromptQueueComposerBridgeModuleResult (upval), track (upval)
+		local function _()
+			-- upvalues: Store (upval), Id (copy), UseResult7 (upval), Log (upval), UseResult6 (upval), NoPaused (copy), PutBackInComposerFunction (upval), toRestoredItem (upval), State (copy), UseRefResult11 (upval), Index (ref), UseRefResult (upval), UsePromptQueueComposerBridgeModuleResult (upval)
 			Store.takeForEdit(Id, function(p3, p4)
-				-- upvalues: UseResult7 (upval), Log (upval), Id (upval), UseResult6 (upval), NoPaused (upval), Store (upval), PutBackInComposerFunction (upval), toRestoredItem (upval), State (upval), UseRefResult11 (upval), Index (upval), UseRefResult (upval), UsePromptQueueComposerBridgeModuleResult (upval), track (upval)
+				-- upvalues: UseResult7 (upval), Log (upval), Id (upval), UseResult6 (upval), NoPaused (upval), Store (upval), PutBackInComposerFunction (upval), toRestoredItem (upval), State (upval), UseRefResult11 (upval), Index (upval), UseRefResult (upval), UsePromptQueueComposerBridgeModuleResult (upval)
 				UseResult7()
 				
 				if p3 == nil then
@@ -676,6 +676,7 @@ return function(p1, p2)
 					if NoPaused then
 						Store.resume()
 					end
+					return
 				else
 					PutBackInComposerFunction({ (toRestoredItem(p3, (Store.getClientCopy(Id)))) })
 					
@@ -690,7 +691,7 @@ return function(p1, p2)
 							resumeAfter = NoPaused
 						}
 					end
-					track("edited", {})
+					UseRefResult.current.track("edited", {})
 					UsePromptQueueComposerBridgeModuleResult.focusComposer()
 				end
 			end)
@@ -710,6 +711,7 @@ return function(p1, p2)
 						if NoPaused then
 							Store.resume()
 						end
+						return
 					else
 						PutBackInComposerFunction({ (toRestoredItem(p3, (Store.getClientCopy(Id)))) })
 						
@@ -724,7 +726,7 @@ return function(p1, p2)
 								resumeAfter = NoPaused
 							}
 						end
-						track("edited", {})
+						UseRefResult.current.track("edited", {})
 						UsePromptQueueComposerBridgeModuleResult.focusComposer()
 					end
 				end)
@@ -741,6 +743,7 @@ return function(p1, p2)
 					if NoPaused then
 						Store.resume()
 					end
+					return
 				else
 					PutBackInComposerFunction({ (toRestoredItem(p3, (Store.getClientCopy(Id)))) })
 					
@@ -755,7 +758,7 @@ return function(p1, p2)
 							resumeAfter = NoPaused
 						}
 					end
-					track("edited", {})
+					UseRefResult.current.track("edited", {})
 					UsePromptQueueComposerBridgeModuleResult.focusComposer()
 				end
 			end)
@@ -770,7 +773,7 @@ return function(p1, p2)
 	local IsCanStop1: boolean = (if p2.steerEnabled == nil then FFlagBuildExperiencePromptQueueSteerModule else p2.steerEnabled) and (Store ~= nil and (PromptQueueSender ~= nil and (not CanSendWhileResponding and (IsAssistantResponding and IsCanStop or Paused and not IsAssistantResponding))))
 	local _ = nil
 	
-	local function v109(Current, A: number)
+	local function v109(Current, p3: number)
 		-- upvalues: UseRefResult14 (copy), UseRefResult8 (copy), UseRefResult15 (copy), p2 (copy), defaultDelay (upval), v109 (ref)
 		if UseRefResult14.current ~= Current then return end
 		local Current1 = UseRefResult8.current
@@ -780,18 +783,20 @@ return function(p1, p2)
 			
 			return
 		end
-		if A >= 20 then
+		if p3 >= 20 then
 			UseRefResult14.current = nil
+			
+			return
 		else
 			(p2.delay or defaultDelay)(0.5, function()
-				-- upvalues: v109 (upval), Current (copy), A (copy)
-				v109(Current, A + 1)
+				-- upvalues: v109 (upval), Current (copy), p3 (copy)
+				v109(Current, p3 + 1)
 			end)
 		end
 	end
 	
 	local UseResult10 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult2 (copy), IsCanStop1 (copy), Store (copy), UseRefResult3 (copy), Log (copy), UseResult8 (copy), UseRefResult15 (copy), UseRefResult14 (copy), UseRefResult20 (copy), UseRefResult21 (copy), UseRefResult22 (copy), UseExpiringFlagResult2_1 (copy), UseRefResult (copy), v109 (ref), track (copy)
+		-- upvalues: UseRefResult2 (copy), IsCanStop1 (copy), Store (copy), UseRefResult3 (copy), Log (copy), UseResult8 (copy), UseRefResult15 (copy), UseRefResult14 (copy), UseRefResult20 (copy), UseRefResult21 (copy), UseRefResult22 (copy), UseExpiringFlagResult2_1 (copy), UseRefResult (copy), v109 (ref)
 		local Current1 = UseRefResult2.current
 		
 		if not IsCanStop1 or Store == nil or Current1 == nil then return end
@@ -800,9 +805,9 @@ return function(p1, p2)
 		if Current2 and Current1.stop == nil then return end
 		local IsNotIsPending = false
 		
-		for _, Item in Store.getState(false).items do
-			if Item.id == Current then
-				IsNotIsPending = Item.isPending ~= true
+		for _, item in Store.getState(false).items do
+			if item.id == Current then
+				IsNotIsPending = item.isPending ~= true
 				break
 			end
 		end
@@ -822,10 +827,12 @@ return function(p1, p2)
 			UseRefResult22.current = false
 			UseExpiringFlagResult2_1(true)
 		end
-		track("send_now", {})
+		UseRefResult.current.track("send_now", {})
 		
 		if Current2 then
 			Current1.stop()
+			
+			return
 		else
 			v109(Current, 1)
 		end
@@ -842,6 +849,8 @@ return function(p1, p2)
 		
 		if Current ~= nil and not IsAssistantResponding then
 			v109(Current, 1)
+			
+			return
 		end
 	end, { IsAssistantResponding, Store })
 	ReactModule.useEffect(function()
@@ -851,8 +860,8 @@ return function(p1, p2)
 			local HasUseSignalStateResult: boolean = UseStateResult4.itemId ~= nil and UseSignalStateResult ~= nil
 			
 			if HasUseSignalStateResult and UseSignalStateResult ~= nil then
-				for _, Item in UseSignalStateResult.items do
-					if Item.id == UseStateResult4.itemId then
+				for _, item in UseSignalStateResult.items do
+					if item.id == UseStateResult4.itemId then
 						HasUseSignalStateResult = false
 						break
 					end
@@ -866,6 +875,8 @@ return function(p1, p2)
 					UseResult6("send_now")
 				end
 				UseResult7()
+				
+				return
 			end
 		elseif UseStateResult4.kind == "resume" and UseSignalStateResult ~= nil and not UseSignalStateResult.paused then
 			UseResult7()
@@ -912,8 +923,8 @@ return function(p1, p2)
 		end
 		local Flag = false
 		
-		for _, Item in UseSignalStateResult.items do
-			if Item.id == Current then
+		for _, item in UseSignalStateResult.items do
+			if item.id == Current then
 				Flag = true
 				break
 			end
@@ -924,8 +935,11 @@ return function(p1, p2)
 			if UseRefResult14.current == nil and (Current1 == nil or not Current1.isInFlight()) then
 				UseExpiringFlagResult2_1(false)
 			end
+			return
 		elseif IsAssistantResponding then
 			UseRefResult22.current = true
+			
+			return
 		else
 			if UseRefResult22.current then
 				UseExpiringFlagResult2_1(false)
@@ -938,26 +952,26 @@ return function(p1, p2)
 		UseExpiringFlagResult2_1
 	})
 	local UseResult11 = ReactModule.useCallback(function()
-		-- upvalues: Store (copy), UseResult8 (copy), UseRefResult (copy), track (copy)
+		-- upvalues: Store (copy), UseResult8 (copy), UseRefResult (copy)
 		if Store ~= nil then
 			UseResult8("resume", nil)
 			Store.resume()
-			track("resumed", {})
+			UseRefResult.current.track("resumed", {})
 		end
 	end, { Store, UseResult8 })
 	local PauseReason = if UseSignalStateResult == nil or not UseSignalStateResult.paused then nil else UseSignalStateResult.pauseReason or "unknown"
 	local UseRefResult23 = ReactModule.useRef(PauseReason)
 	ReactModule.useEffect(function()
-		-- upvalues: PauseReason (copy), UseRefResult23 (copy), UseRefResult (copy), track (copy)
+		-- upvalues: PauseReason (copy), UseRefResult23 (copy), UseRefResult (copy)
 		if PauseReason ~= nil and UseRefResult23.current ~= PauseReason then
-			track("paused", { reason = PauseReason })
+			UseRefResult.current.track("paused", { reason = PauseReason })
 		end
 		UseRefResult23.current = PauseReason
 	end, { PauseReason })
 	ReactModule.useEffect(function()
-		-- upvalues: Store (copy), UseRefResult (copy), track (copy)
+		-- upvalues: Store (copy), UseRefResult (copy)
 		if Store ~= nil then
-			track("mode", { mode = "server" })
+			UseRefResult.current.track("mode", { mode = "server" })
 		end
 	end, { Store })
 	
@@ -967,13 +981,13 @@ return function(p1, p2)
 	local Inverted: boolean = PauseReason ~= nil and not (UseExpiringFlagResult1 and PauseReason == "stopped")
 	local Items = {}
 	
-	for Number, Item in UseSignalStateResult.items do
+	for Number, item in UseSignalStateResult.items do
 		table.insert(Items, {
-			id = Item.id,
+			id = item.id,
 			number = Number,
-			text = Item.text,
-			attachmentCount = ServerQueueItemsModule.countAttachments(Item),
-			isPending = if Item.isPending then true else nil
+			text = item.text,
+			attachmentCount = ServerQueueItemsModule.countAttachments(item),
+			isPending = if item.isPending then true else nil
 		})
 	end
 	return {

@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local ReactGlobalsModule = require(script.Parent.Parent.Parent.ReactGlobals)
+﻿local ReactGlobalsModule = require(script.Parent.Parent.Parent.ReactGlobals)
 local ExtraStackFrame = nil
-local Module = {
+local ReactDebugCurrentFrameModule = {
 	setExtraStackFrame = function(Value)
 		-- upvalues: ReactGlobalsModule (copy), ExtraStackFrame (ref)
 		if ReactGlobalsModule.__DEV__ then
@@ -13,16 +10,16 @@ local Module = {
 }
 
 if ReactGlobalsModule.__DEV__ then
-	Module.getCurrentStack = nil
+	ReactDebugCurrentFrameModule.getCurrentStack = nil
 	
-	function Module.getStackAddendum(): string
-		-- upvalues: ExtraStackFrame (ref), Module (copy)
+	function ReactDebugCurrentFrameModule.getStackAddendum(): string
+		-- upvalues: ExtraStackFrame (ref), ReactDebugCurrentFrameModule (copy)
 		local Text = ""
 		
 		if ExtraStackFrame then
 			Text ..= ExtraStackFrame
 		end
-		local GetCurrentStackFunction = Module.getCurrentStack
+		local GetCurrentStackFunction = ReactDebugCurrentFrameModule.getCurrentStack
 		
 		if GetCurrentStackFunction then
 			Text ..= GetCurrentStackFunction() or ""
@@ -30,4 +27,4 @@ if ReactGlobalsModule.__DEV__ then
 		return Text
 	end
 end
-return Module
+return ReactDebugCurrentFrameModule

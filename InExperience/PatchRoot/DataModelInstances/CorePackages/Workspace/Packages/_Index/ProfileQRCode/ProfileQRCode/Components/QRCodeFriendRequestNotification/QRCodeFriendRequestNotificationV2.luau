@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
+﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local Parent = ProfileQRCode.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -55,7 +52,7 @@ return function(p1)
 		ZIndex = 2,
 		tag = "col gap-medium size-full-0 auto-y padding-medium stroke-standard stroke-default radius-medium bg-surface-0",
 		sizeConstraint = {
-			MaxSize = Vector2.new(640, math.huge),
+			MaxSize = Vector2.new(640, 1e999),
 			MinSize = Vector2.new(0, 0)
 		}
 	}, {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local CreateNextOrderFunction = require(Parent.ReactUtils).createNextOrder
@@ -9,34 +6,34 @@ local CreateNextOrderFunction = require(Parent.ReactUtils).createNextOrder
 return ReactModule.memo(function(Frame)
 	-- upvalues: FoundationModule (copy), ReactModule (copy), CreateNextOrderFunction (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
-	local Enabled = #Frame.tabs > 1
+	local v1 = #Frame.tabs > 1
 	local Elements = {}
 	
-	for LayoutOrder, Tab in Frame.tabs do
-		local IsIdMatch = Tab.id == Frame.activeTabId
-		local IsIdMatch1: boolean = IsIdMatch or not Enabled
-		Elements["Tab_" .. Tab.id] = ReactModule.createElement(FoundationModule.View, {
+	for LayoutOrder, tab in Frame.tabs do
+		local IsIdMatch = tab.id == Frame.activeTabId
+		local IsIdMatch1: boolean = IsIdMatch or not v1
+		Elements["Tab_" .. tab.id] = ReactModule.createElement(FoundationModule.View, {
 			tag = "auto-xy padding-x-small",
 			LayoutOrder = LayoutOrder,
-			testId = "expressionTab_" .. Tab.id,
+			testId = "expressionTab_" .. tab.id,
 			stateLayer = {
 				affordance = FoundationModule.Enums.StateLayerAffordance.None
 			},
 			onActivated = function()
-				-- upvalues: Frame (copy), Tab (copy)
-				Frame.onTabActivated(Tab.id)
+				-- upvalues: Frame (copy), tab (copy)
+				Frame.onTabActivated(tab.id)
 			end,
-			selection = if Frame.focusNavEnabled and not Enabled then { Selectable = false } else nil
+			selection = if Frame.focusNavEnabled and not v1 then { Selectable = false } else nil
 		}, {
 			Label = ReactModule.createElement(FoundationModule.Text, {
-				Text = Tab.text,
+				Text = tab.text,
 				tag = {
 					["auto-xy text-label-medium"] = true,
 					["content-emphasis"] = IsIdMatch1,
 					["content-muted"] = not IsIdMatch1
 				}
 			}),
-			Indicator = if IsIdMatch and Enabled then ReactModule.createElement(FoundationModule.View, {
+			Indicator = if IsIdMatch and v1 then ReactModule.createElement(FoundationModule.View, {
 				testId = "presetTabIndicator",
 				tag = "anchor-bottom-center",
 				Position = UDim2.new(0.5, 0, 1, 0),

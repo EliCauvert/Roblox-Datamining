@@ -1,6 +1,3 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local FFlagAXUnifiedEventStrictPayloadsModule = require(script.Parent.FFlagAXUnifiedEventStrictPayloads)
+﻿local FFlagAXUnifiedEventStrictPayloadsModule = require(script.Parent.FFlagAXUnifiedEventStrictPayloads)
 
 return game:DefineFastFlag("AXSduiCatalogItemTypeIds", false) and FFlagAXUnifiedEventStrictPayloadsModule

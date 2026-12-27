@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Home = script:FindFirstAncestor("Home")
+﻿local Home = script:FindFirstAncestor("Home")
 local Parent = Home.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -21,12 +18,8 @@ return function(RequestIntent, ContextualFeatures, Enabled)
 		contextualFeatures = ContextualFeatures
 	})
 	
-	if HomePageModule then
-		return HomePageModule:finally(function()
-			-- upvalues: LoadTimer (copy)
-			LoadTimer.logRefreshComplete()
-		end)
-	else
-		return nil
-	end
+	return if HomePageModule then HomePageModule:finally(function()
+		-- upvalues: LoadTimer (copy)
+		LoadTimer.logRefreshComplete()
+	end) else nil
 end

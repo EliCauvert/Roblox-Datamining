@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local _ = require(CorePackages.Packages.React)
 local RoactModule = require(CorePackages.Packages.Roact)
 local Parent = script.Parent.Parent
@@ -14,26 +11,26 @@ local CellPadding = InputDebugConstantsModule.CellPadding
 local HeaderFrameHeight = InputDebugConstantsModule.HeaderFrameHeight
 local EntryFrameHeight = InputDebugConstantsModule.EntryFrameHeight
 
-local function columnOffsets(List)
-	local Totals = {}
+local function _(Amounts)
+	local List = {}
 	local Total = 0
 	
-	for _, Value in ipairs(List) do
-		table.insert(Totals, Total)
-		Total += Value
+	for _, amount in ipairs(Amounts) do
+		table.insert(List, Total)
+		Total += amount
 	end
-	return Totals
+	return List
 end
 
-local function verticalLines(Totals, YOffset)
+local function verticalLines(p1, YOffset)
 	-- upvalues: LineWidth (copy), RoactModule (copy), LineColor (copy)
 	local Frames = {}
 	local _UDim2: UDim2 = if YOffset == nil then UDim2.new(0, LineWidth, 1, 0) else UDim2.fromOffset(LineWidth, YOffset)
-	for i = 2, #Totals do
+	for i = 2, #p1 do
 		Frames[string.format("VerticalLine_%d", i)] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			Size = _UDim2,
-			Position = UDim2.fromScale(Totals[i], 0),
+			Position = UDim2.fromScale(p1[i], 0),
 			BackgroundColor3 = LineColor
 		})
 	end
@@ -50,37 +47,37 @@ local function horizontalLine(YScale, YOffset)
 	})
 end
 
-return function(p1)
+return function(p2)
 	-- upvalues: RoactModule (copy), verticalLines (copy), HeaderFrameHeight (copy), HeaderButtonModule (copy), CellPadding (copy), horizontalLine (copy), LineWidth (copy), InputDebugConstantsModule (copy), EntryFrameHeight (copy), CellLabelModule (copy)
-	local Headers = p1.headers
-	local CellWidths = p1.cellWidths
-	local Rows = p1.rows
-	local Totals = {}
+	local Headers = p2.headers
+	local CellWidths = p2.cellWidths
+	local Rows = p2.rows
+	local List = {}
 	local Total = 0
 	
-	for _, CellWidth in ipairs(CellWidths) do
-		table.insert(Totals, Total)
-		Total += CellWidth
+	for _, cellWidth in ipairs(CellWidths) do
+		table.insert(List, Total)
+		Total += cellWidth
 	end
-	local Data = {
+	local config = {
 		Layout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			SortOrder = Enum.SortOrder.LayoutOrder
 		})
 	}
-	local VerticalLinesResult = verticalLines(Totals, HeaderFrameHeight)
+	local VerticalLinesResult = verticalLines(List, HeaderFrameHeight)
 	
-	for i, Header in ipairs(Headers) do
-		VerticalLinesResult[Header] = RoactModule.createElement(HeaderButtonModule, {
-			text = Header,
+	for i, header in ipairs(Headers) do
+		VerticalLinesResult[header] = RoactModule.createElement(HeaderButtonModule, {
+			text = header,
 			size = UDim2.new(CellWidths[i], -CellPadding, 0, HeaderFrameHeight),
-			pos = UDim2.new(Totals[i], CellPadding, 0, 0)
+			pos = UDim2.new(List[i], CellPadding, 0, 0)
 		})
 	end
 	VerticalLinesResult.upperHorizontalLine = horizontalLine(0, 0)
 	VerticalLinesResult.lowerHorizontalLine = horizontalLine(1, -LineWidth)
-	Data.Header = RoactModule.createElement("Frame", {
+	config.Header = RoactModule.createElement("Frame", {
 		BackgroundTransparency = 0,
 		BorderSizePixel = 0,
 		LayoutOrder = 1,
@@ -89,7 +86,7 @@ return function(p1)
 	}, VerticalLinesResult)
 	
 	if #Rows == 0 then
-		Data.Empty = RoactModule.createElement("Frame", {
+		config.Empty = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 0,
 			BorderSizePixel = 0,
 			LayoutOrder = 2,
@@ -97,25 +94,25 @@ return function(p1)
 			BackgroundColor3 = InputDebugConstantsModule.RowColor
 		}, {
 			Label = RoactModule.createElement(CellLabelModule, {
-				text = p1.emptyText or "None",
+				text = p2.emptyText or "None",
 				size = UDim2.new(1, -CellPadding, 1, 0),
 				pos = UDim2.fromOffset(CellPadding, 0)
 			})
 		})
 	else
-		for i1, Row in ipairs(Rows) do
-			local VerticalLinesResult1 = verticalLines(Totals)
+		for i1, row in ipairs(Rows) do
+			local VerticalLinesResult1 = verticalLines(List)
 			
-			for i2, Text in ipairs(Row) do
+			for i2, Text in ipairs(row) do
 				VerticalLinesResult1[string.format("Cell_%d", i2)] = RoactModule.createElement(CellLabelModule, {
 					text = Text,
 					size = UDim2.new(CellWidths[i2], -CellPadding, 0, EntryFrameHeight),
-					pos = UDim2.new(Totals[i2], CellPadding, 0, 0),
+					pos = UDim2.new(List[i2], CellPadding, 0, 0),
 					automaticSize = Enum.AutomaticSize.Y
 				})
 			end
 			VerticalLinesResult1.lowerHorizontalLine = horizontalLine(1, -LineWidth)
-			Data[string.format("Row_%d", i1)] = RoactModule.createElement("Frame", {
+			config[string.format("Row_%d", i1)] = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 0,
 				BorderSizePixel = 0,
 				Size = UDim2.fromScale(1, 0),
@@ -129,6 +126,6 @@ return function(p1)
 		BackgroundTransparency = 1,
 		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
-		LayoutOrder = p1.layoutOrder
-	}, Data)
+		LayoutOrder = p2.layoutOrder
+	}, config)
 end

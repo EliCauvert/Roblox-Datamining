@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local SignalsModule = require(Parent1.Signals)
@@ -15,11 +12,11 @@ local FFlagLuaAppEnableWindowsHandheldScale = game:DefineFastFlag("FFlagLuaAppEn
 local DebugLuaAppEnableScale = game:DefineFastFlag("DebugLuaAppEnableScale", false)
 local DebugLuaAppEnableScale1 = DebugLuaAppEnableScale or FFlagLuaAppEnableWindowsHandheldScale and EnableDisplaySizeEngineFeature
 local FFlagDebugForceConsoleSafeInsets = require(Parent1.SharedFlags).FFlagDebugForceConsoleSafeInsets
-local A: number = if FFlagDisableLuaAppConsoleScaleModule then 1 else 1.5
+local v1: number = if FFlagDisableLuaAppConsoleScaleModule then 1 else 1.5
 local IsTenFootInterface = AppCommonLibModule.isTenFootInterface()
 
 local function forceConsoleSafeInsets(Vector)
-	-- upvalues: Parent1 (copy), A (copy)
+	-- upvalues: Parent1 (copy), v1 (copy)
 	local MessageBus = require(Parent1.MessageBus).MessageBus
 	local TModule = require(Parent1.t)
 	MessageBus.publish({
@@ -31,15 +28,15 @@ local function forceConsoleSafeInsets(Vector)
 			bottom = TModule.number
 		})
 	}, {
-		left = Vector.X * 0.05 / A,
-		top = Vector.Y * 0.05 / A,
-		right = Vector.X * 0.05 / A,
-		bottom = Vector.Y * 0.05 / A
+		left = Vector.X * 0.05 / v1,
+		top = Vector.Y * 0.05 / v1,
+		right = Vector.X * 0.05 / v1,
+		bottom = Vector.Y * 0.05 / v1
 	})
 end
 
 return function()
-	-- upvalues: SignalsModule (copy), AppCommonLibModule (copy), GuiService (copy), VRConstantsModule (copy), FFlagDebugForceConsoleSafeInsets (copy), forceConsoleSafeInsets (copy), EnableDisplaySizeEngineFeature (copy), GetGlobalGuiInsetModule (copy), DebugLuaAppEnableScale (copy), FIntLuaAppSmallScreenDesignWidthModule (copy), DebugLuaAppEnableScale1 (copy), IsTenFootInterface (copy), A (copy)
+	-- upvalues: SignalsModule (copy), AppCommonLibModule (copy), GuiService (copy), VRConstantsModule (copy), FFlagDebugForceConsoleSafeInsets (copy), forceConsoleSafeInsets (copy), EnableDisplaySizeEngineFeature (copy), GetGlobalGuiInsetModule (copy), DebugLuaAppEnableScale (copy), FIntLuaAppSmallScreenDesignWidthModule (copy), DebugLuaAppEnableScale1 (copy), IsTenFootInterface (copy), v1 (copy)
 	local Connection = nil
 	local Signal, Signal2 = SignalsModule.createSignal(workspace.CurrentCamera)
 	Connection = workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
@@ -123,12 +120,8 @@ return function()
 		end
 	end)
 	local Computed1 = SignalsModule.createComputed(function(p1)
-		-- upvalues: IsTenFootInterface (upval), A (upval), Computed (copy)
-		if IsTenFootInterface then
-			return A
-		else
-			return Computed(p1)
-		end
+		-- upvalues: IsTenFootInterface (upval), v1 (upval), Computed (copy)
+		return if IsTenFootInterface then v1 else Computed(p1)
 	end)
 	
 	return {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local DependenciesModule = require(FriendsLanding.dependencies)
 local UIBlox = DependenciesModule.UIBlox
 local Roact = DependenciesModule.Roact
@@ -71,19 +68,19 @@ function FriendsLandingFilter.init(p1)
 	
 	function p1.getAlertPlacement(Id, List, p2: number, p3): UDim2
 		-- upvalues: TextService (upval)
-		local A = 0
+		local v1 = 0
 		local String = ""
 		
-		for i, Value in ipairs(List) do
-			if Value.id == Id then
-				A = i
-				String = Value.text
+		for i, value in ipairs(List) do
+			if value.id == Id then
+				v1 = i
+				String = value.text
 				break
 			end
 		end
-		assert(A ~= 0, "getAlertPlacement expects alertFilterId to have an entry in filterButtons")
+		assert(v1 ~= 0, "getAlertPlacement expects alertFilterId to have an entry in filterButtons")
 		
-		return UDim2.fromOffset(24 + TextService:GetTextSize(String, p3.Header2.RelativeSize * p3.BaseSize, p3.Header2.Font, Vector2.new(10000, 10000)).X + 12, (A - 1) * 57 + math.floor(28 - p2 / 2))
+		return UDim2.fromOffset(24 + TextService:GetTextSize(String, p3.Header2.RelativeSize * p3.BaseSize, p3.Header2.Font, Vector2.new(10000, 10000)).X + 12, (v1 - 1) * 57 + math.floor(28 - p2 / 2))
 	end
 	
 	function p1.showInactiveFilterOption()

@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local MarkdownCoreModule = require(script:FindFirstAncestor("RecycledInlineLayout").Parent.MarkdownCore)
+﻿local MarkdownCoreModule = require(script:FindFirstAncestor("RecycledInlineLayout").Parent.MarkdownCore)
 local TextService = game:GetService("TextService")
 local Tbl = {}
 local Count = 0
 
-local function fontKey(p1): string --[[ Line: 14 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): string
 	return if p1 == nil then "" else `{p1.Family}|{p1.Weight.Value}|{p1.Style.Value}`
 end
 
@@ -42,11 +39,11 @@ local function measure(Text, p1, Size, Enabled)
 end
 
 return function(p1, p2, Size, p3)
-	-- upvalues: Tbl (copy), Count (ref), measure (copy), fontKey (copy)
+	-- upvalues: Tbl (copy), Count (ref), measure (copy)
 	if typeof(p2) == "EnumItem" then
 		p2 = Font.fromEnum(p2)
 	end
-	local Text: string = `{Size}|{if p3 then 1 else 0}|{fontKey(p2)}|{p1}`
+	local Text: string = `{Size}|{if p3 then 1 else 0}|{if p2 == nil then "" else `{p2.Family}|{p2.Weight.Value}|{p2.Style.Value}`}|{p1}`
 	local Entry = Tbl[Text]
 	
 	if Entry then

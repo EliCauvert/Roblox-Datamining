@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 39.9ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
-local SignalsReactModule = require(Parent.SignalsReact)
 local FoundationProvider = FoundationModule.FoundationProvider
 local Icon = FoundationModule.Icon
 local View = FoundationModule.View
@@ -31,7 +27,7 @@ local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCrea
 local IsAvatarMomentModule = require(MomentsCreation.Utils.isAvatarMoment)
 local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
 local GetFFlagMomentsCreationSaveDraftFunction = MomentsCommonModule.Flags.GetFFlagMomentsCreationSaveDraft
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local CreationControllerModule = require(MomentsCreation.CreationController)
 local CreationControllerProvider = CreationControllerModule.CreationControllerProvider
 local UseCreationControllerFunction = CreationControllerModule.useCreationController
@@ -152,12 +148,12 @@ local function CreationFlowContent(p1)
 			UseStateResult2(Frame.AbsoluteSize.X >= 760)
 		end, { UseDescriptionKeyboardInsetModuleResult2 })
 	end
-	local A = 0
+	local v2 = 0
 	local Value = nil
 	
 	if FFlagMomentsCreationMusicEditorRedesignModule then
 		local UseStateResult2_1
-		A, UseStateResult2_1 = ReactModule.useState(0)
+		v2, UseStateResult2_1 = ReactModule.useState(0)
 		Value = UseMemoFunction(function()
 			-- upvalues: UseStateResult2_1 (copy)
 			return { setDockedEditorHeight = UseStateResult2_1 }
@@ -253,6 +249,8 @@ local function CreationFlowContent(p1)
 					onConfirm = UseCreationControllerResult.exit
 				}
 			})
+			
+			return
 		else
 			UseCreationControllerResult.exit()
 		end
@@ -273,6 +271,8 @@ local function CreationFlowContent(p1)
 				StepField.totalCaptureCount = tostring(Count1)
 			end
 			FireAnalyticsEventModule(EventNames.EditingFlowGalleryPageAppear, withCreationSession(StepField))
+			
+			return
 		else
 			if UseSignalStateResult == CreationFlowStateModule.Preview then
 				if Current ~= CreationFlowStateModule.Trimming and (Current ~= CreationFlowStateModule.Music and (Current ~= CreationFlowStateModule.TextOverlay and ((not GetFFlagMomentsStickerButtonFunction() or Current ~= CreationFlowStateModule.StickerOverlay) and ((not GetFFlagMomentsTTSAudioOverlayModule or Current ~= CreationFlowStateModule.Voice) and (not FFlagMomentsReframeToolModule or Current ~= CreationFlowStateModule.Reframe))))) then
@@ -286,6 +286,8 @@ local function CreationFlowContent(p1)
 					end
 					if FFlagMomentsCreationToolsIxpEnabled3Module and not p1.disableExperimentExposure then
 						LogMomentsLayerExposureFunction(FStringMomentsCreationToolsIxpLayer3Module)
+						
+						return
 					end
 				end
 			elseif UseSignalStateResult == CreationFlowStateModule.Description then
@@ -301,27 +303,9 @@ local function CreationFlowContent(p1)
 	end, { UseSignalStateResult, UseToggleStateResult.disable })
 	local UseCallbackResult10 = UseCallbackFunction(function()
 		-- upvalues: UseSignalStateResult6 (copy), DialogTypeModule (upval), ReactModule (upval), ExitConfirmationDialogModule (upval), FFlagMomentsCreateAvatarPosts (upval), UseSignalStateResult2 (copy), CryoModule (upval), TextFilteredDialogModule (upval), GenerateTextOptionsDialogModule (upval), VoiceoverErrorDialogModule (upval), VoiceoverDeleteConfirmDialogModule (upval), VoiceSelectorDialogModule (upval), FFlagMomentsReframeToolModule (upval), ReframeDiscardDialogModule (upval)
-		if not UseSignalStateResult6 or not UseSignalStateResult6.modalType then
-			return nil
-		elseif UseSignalStateResult6.modalType == DialogTypeModule.ExitCreationConfirmation then
-			return ReactModule.createElement(ExitConfirmationDialogModule, if FFlagMomentsCreateAvatarPosts and UseSignalStateResult2 ~= nil then CryoModule.Dictionary.join(UseSignalStateResult6.modalProps, {
-				bodyLocalizationKey = "Feature.Moments.Description.LeaveAvatarMomentsCreation"
-			}) else UseSignalStateResult6.modalProps)
-		elseif UseSignalStateResult6.modalType == DialogTypeModule.TextFiltered then
-			return ReactModule.createElement(TextFilteredDialogModule, UseSignalStateResult6.modalProps)
-		elseif UseSignalStateResult6.modalType == DialogTypeModule.GenerateTextOptions then
-			return ReactModule.createElement(GenerateTextOptionsDialogModule, UseSignalStateResult6.modalProps)
-		elseif UseSignalStateResult6.modalType == DialogTypeModule.VoiceoverError then
-			return ReactModule.createElement(VoiceoverErrorDialogModule, UseSignalStateResult6.modalProps)
-		elseif UseSignalStateResult6.modalType == DialogTypeModule.VoiceoverDelete then
-			return ReactModule.createElement(VoiceoverDeleteConfirmDialogModule, UseSignalStateResult6.modalProps)
-		elseif UseSignalStateResult6.modalType == DialogTypeModule.VoiceSelector then
-			return ReactModule.createElement(VoiceSelectorDialogModule, UseSignalStateResult6.modalProps)
-		elseif FFlagMomentsReframeToolModule and UseSignalStateResult6.modalType == DialogTypeModule.ReframeDiscard then
-			return ReactModule.createElement(ReframeDiscardDialogModule, UseSignalStateResult6.modalProps)
-		else
-			return nil
-		end
+		return if UseSignalStateResult6 and UseSignalStateResult6.modalType then if UseSignalStateResult6.modalType == DialogTypeModule.ExitCreationConfirmation then ReactModule.createElement(ExitConfirmationDialogModule, if FFlagMomentsCreateAvatarPosts and UseSignalStateResult2 ~= nil then CryoModule.Dictionary.join(UseSignalStateResult6.modalProps, {
+			bodyLocalizationKey = "Feature.Moments.Description.LeaveAvatarMomentsCreation"
+		}) else UseSignalStateResult6.modalProps) elseif UseSignalStateResult6.modalType == DialogTypeModule.TextFiltered then ReactModule.createElement(TextFilteredDialogModule, UseSignalStateResult6.modalProps) elseif UseSignalStateResult6.modalType == DialogTypeModule.GenerateTextOptions then ReactModule.createElement(GenerateTextOptionsDialogModule, UseSignalStateResult6.modalProps) elseif UseSignalStateResult6.modalType == DialogTypeModule.VoiceoverError then ReactModule.createElement(VoiceoverErrorDialogModule, UseSignalStateResult6.modalProps) elseif UseSignalStateResult6.modalType == DialogTypeModule.VoiceoverDelete then ReactModule.createElement(VoiceoverDeleteConfirmDialogModule, UseSignalStateResult6.modalProps) elseif UseSignalStateResult6.modalType == DialogTypeModule.VoiceSelector then ReactModule.createElement(VoiceSelectorDialogModule, UseSignalStateResult6.modalProps) elseif FFlagMomentsReframeToolModule and UseSignalStateResult6.modalType == DialogTypeModule.ReframeDiscard then ReactModule.createElement(ReframeDiscardDialogModule, UseSignalStateResult6.modalProps) else nil else nil
 	end, {
 		UseSignalStateResult6,
 		if FFlagMomentsCreateAvatarPosts then UseSignalStateResult2 else nil
@@ -391,9 +375,9 @@ local function CreationFlowContent(p1)
 		-- upvalues: UseSignalStateResult4 (copy), UseCreationControllerResult (copy), UseMemoResult3 (copy)
 		local RenderPreviewLayerResults = {}
 		
-		for _, Value in UseSignalStateResult4 do
-			if Value.renderPreviewLayer ~= nil then
-				RenderPreviewLayerResults[Value.kind .. "PreviewLayer"] = Value.renderPreviewLayer(UseCreationControllerResult, UseMemoResult3)
+		for _, value in UseSignalStateResult4 do
+			if value.renderPreviewLayer ~= nil then
+				RenderPreviewLayerResults[value.kind .. "PreviewLayer"] = value.renderPreviewLayer(UseCreationControllerResult, UseMemoResult3)
 			end
 		end
 		return RenderPreviewLayerResults
@@ -404,7 +388,11 @@ local function CreationFlowContent(p1)
 	})
 	local Fit = if UseToggleStateResult.enabled then Enum.ScaleType.Fit else Enum.ScaleType.Crop
 	local AvatarMomentContainerModule = require(MomentsCreation.Components.AvatarMomentContainer)
-	local Element = ReactModule.createElement(View, {
+	
+	return ReactModule.createElement(CreationMediaProviderModule, {
+		preview = UseCreationControllerResult.preview,
+		getSelectedCapture = UseCreationControllerResult.getSelectedCapture
+	}, (ReactModule.createElement(View, {
 		tag = "position-center-center anchor-center-center size-full-full",
 		testId = "moments-creation-background-scrim",
 		backgroundStyle = UseTokensResult.Color.Common.Scrim,
@@ -424,7 +412,7 @@ local function CreationFlowContent(p1)
 			stateLayer = StateLayer
 		}, {
 			VoiceBackControls = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then ReactModule.createElement(VoiceBackControlsModule) else nil,
-			CloseButtonContainer = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then nil elseif A > 0 then nil elseif IsStepMatch then nil elseif FFlagMomentsTextOverlayDragToDeleteRefinementModule and UseSignalStateResult9 then nil elseif FFlagMomentsTextOverlayTopNavModule and UseSignalStateResult == CreationFlowStateModule.TextOverlay then nil else ReactModule.createElement(View, {
+			CloseButtonContainer = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then nil elseif v2 > 0 then nil elseif IsStepMatch then nil elseif FFlagMomentsTextOverlayDragToDeleteRefinementModule and UseSignalStateResult9 then nil elseif FFlagMomentsTextOverlayTopNavModule and UseSignalStateResult == CreationFlowStateModule.TextOverlay then nil else ReactModule.createElement(View, {
 				tag = "position-top-right anchor-top-right auto-xy",
 				padding = {
 					top = UDim.new(0, UseDeviceInsetsResult.top + UseTokensResult.Padding.Medium),
@@ -458,8 +446,8 @@ local function CreationFlowContent(p1)
 						["col align-x-center"] = Beside ~= "Beside"
 					} else "col align-x-center",
 					Size = UseDescriptionKeyboardInsetModuleResult:map(function(p2): UDim2
-						-- upvalues: A (ref)
-						return UDim2.new(1, 0, 1, -(p2 + A))
+						-- upvalues: v2 (ref)
+						return UDim2.new(1, 0, 1, -(p2 + v2))
 					end)
 				}, {
 					PreviewContainer = ReactModule.createElement("CanvasGroup", {
@@ -526,15 +514,15 @@ local function CreationFlowContent(p1)
 								preview = UseCreationControllerResult.preview,
 								toggleFitMode = UseToggleStateResult.toggle,
 								isFitMode = UseToggleStateResult.enabled,
-								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(A: number)
+								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(p2: number)
 									-- upvalues: UseCreationControllerResult (copy)
 									local TtsAudio = UseCreationControllerResult.ttsAudio
 									
 									if TtsAudio == nil then return end
 									local TimeLength: number = TtsAudio.getTimeLength(false)
 									
-									if TimeLength > 0 and A >= 0 and A < TimeLength then
-										TtsAudio.seek(A)
+									if TimeLength > 0 and p2 >= 0 and p2 < TimeLength then
+										TtsAudio.seek(p2)
 									end
 								end else nil
 							}) elseif IsStepMatch then if UseSignalStateResult9 then nil else ReactModule.createElement(PlaybackControlsModule, {
@@ -542,15 +530,15 @@ local function CreationFlowContent(p1)
 								preview = UseCreationControllerResult.preview,
 								toggleFitMode = UseToggleStateResult.toggle,
 								isFitMode = UseToggleStateResult.enabled,
-								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(A: number)
+								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(p2: number)
 									-- upvalues: UseCreationControllerResult (copy)
 									local TtsAudio = UseCreationControllerResult.ttsAudio
 									
 									if TtsAudio == nil then return end
 									local TimeLength: number = TtsAudio.getTimeLength(false)
 									
-									if TimeLength > 0 and A >= 0 and A < TimeLength then
-										TtsAudio.seek(A)
+									if TimeLength > 0 and p2 >= 0 and p2 < TimeLength then
+										TtsAudio.seek(p2)
 									end
 								end else nil
 							}) else nil elseif IsStepMatch then if UseAutoDismissStateModuleResult or GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then if UseSignalStateResult9 then nil else ReactModule.createElement(PlaybackControlsModule, {
@@ -558,15 +546,15 @@ local function CreationFlowContent(p1)
 								preview = UseCreationControllerResult.preview,
 								toggleFitMode = UseToggleStateResult.toggle,
 								isFitMode = UseToggleStateResult.enabled,
-								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(A: number)
+								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(p2: number)
 									-- upvalues: UseCreationControllerResult (copy)
 									local TtsAudio = UseCreationControllerResult.ttsAudio
 									
 									if TtsAudio == nil then return end
 									local TimeLength: number = TtsAudio.getTimeLength(false)
 									
-									if TimeLength > 0 and A >= 0 and A < TimeLength then
-										TtsAudio.seek(A)
+									if TimeLength > 0 and p2 >= 0 and p2 < TimeLength then
+										TtsAudio.seek(p2)
 									end
 								end else nil
 							}) elseif IsStepMatch then if UseSignalStateResult9 then nil else ReactModule.createElement(PlaybackControlsModule, {
@@ -574,15 +562,15 @@ local function CreationFlowContent(p1)
 								preview = UseCreationControllerResult.preview,
 								toggleFitMode = UseToggleStateResult.toggle,
 								isFitMode = UseToggleStateResult.enabled,
-								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(A: number)
+								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(p2: number)
 									-- upvalues: UseCreationControllerResult (copy)
 									local TtsAudio = UseCreationControllerResult.ttsAudio
 									
 									if TtsAudio == nil then return end
 									local TimeLength: number = TtsAudio.getTimeLength(false)
 									
-									if TimeLength > 0 and A >= 0 and A < TimeLength then
-										TtsAudio.seek(A)
+									if TimeLength > 0 and p2 >= 0 and p2 < TimeLength then
+										TtsAudio.seek(p2)
 									end
 								end else nil
 							}) else nil else nil else nil
@@ -631,12 +619,7 @@ local function CreationFlowContent(p1)
 			})
 		}),
 		Modal = UseCallbackResult10()
-	})
-	
-	return ReactModule.createElement(CreationMediaProviderModule, {
-		preview = UseCreationControllerResult.preview,
-		getSelectedCapture = UseCreationControllerResult.getSelectedCapture
-	}, Element)
+	})))
 end
 
 return function(p2)

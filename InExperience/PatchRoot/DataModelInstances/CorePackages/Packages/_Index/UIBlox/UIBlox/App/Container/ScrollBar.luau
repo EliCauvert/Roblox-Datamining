@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.Parent.React)
@@ -42,10 +39,12 @@ return function(p1)
 		-- upvalues: UseStateResult2 (copy)
 		local Parent = Frame.Parent
 		
-		if Parent ~= nil and math.ceil(Frame.AbsoluteSize.Y) < Parent.AbsoluteSize.Y then
-			UseStateResult2(true)
-		else
+		if Parent == nil or math.ceil(Frame.AbsoluteSize.Y) >= Parent.AbsoluteSize.Y then
 			UseStateResult2(false)
+			
+			return
+		else
+			UseStateResult2(true)
 		end
 	end, { UseStateResult2 })
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -77,11 +76,10 @@ return function(p1)
 		-- upvalues: UserInteractionEnabled (copy), UseStateResult1 (copy), UseRefResult (copy), UseBindingResult (copy), PaddingStartEnd (copy), ViewSize (copy), UseRefResult1 (copy), CanvasSize (copy), OnDraggingFunction (copy)
 		if not UserInteractionEnabled or not UseStateResult1 then return end
 		if Input.UserInputType == Enum.UserInputType.MouseMovement then
-			local YRatio = (Input.Position.Y - UseRefResult.current) / (UseBindingResult:getValue() - PaddingStartEnd)
-			local Y = ViewSize:getValue().Y
-			local Current = UseRefResult1.current
-			local Y1 = CanvasSize:getValue().Y
-			OnDraggingFunction((math.clamp(Current + YRatio * Y1, 0, Y1 - Y)))
+			local Y = CanvasSize:getValue().Y
+			OnDraggingFunction((math.clamp(UseRefResult1.current + (Input.Position.Y - UseRefResult.current) / (UseBindingResult:getValue() - PaddingStartEnd) * Y, 0, Y - ViewSize:getValue().Y)))
+			
+			return
 		end
 	end, {
 		UserInteractionEnabled, UseStateResult1, UseRefResult, UseBindingResult,
@@ -92,6 +90,8 @@ return function(p1)
 		if not UserInteractionEnabled or not UseStateResult1 then return end
 		if not Input or Input.UserInputType == Enum.UserInputType.MouseButton1 then
 			UseStateResult2_1(false)
+			
+			return
 		end
 	end, {
 		UserInteractionEnabled,

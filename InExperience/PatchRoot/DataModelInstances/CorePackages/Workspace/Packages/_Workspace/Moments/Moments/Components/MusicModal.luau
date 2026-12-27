@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -21,7 +18,7 @@ local MusicThumbnailIconSize = MomentsCommonModule.Enums.MusicThumbnailIconSize
 local FFlagMomentsAudioSaveButton = MomentsCommonModule.Flags.FFlagMomentsAudioSaveButton
 local FFlagMomentsAudioSaveSongbirdAnalyticsModule = require(Moments.Flags.FFlagMomentsAudioSaveSongbirdAnalytics)
 local _ = require(Moments.Hooks.useMusicInfo)
-local Config = { title = "Feature.Moments.Label.Music" }
+local config = { title = "Feature.Moments.Label.Music" }
 
 local function SaveButtonWithAnalytics(p1)
 	-- upvalues: ReactModule (copy), SendAudioPlayerAnalyticsFunction (copy), AnalyticActions (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy)
@@ -49,7 +46,7 @@ local function SaveButtonWithAnalytics(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), ReactModule (copy), Sheet (copy), Text (copy), View (copy), MusicThumbnailIcon (copy), MusicThumbnailIconSize (copy), FFlagMomentsAudioSaveButton (copy), FFlagMomentsAudioSaveSongbirdAnalyticsModule (copy), SaveButtonWithAnalytics (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), ReactModule (copy), Sheet (copy), Text (copy), View (copy), MusicThumbnailIcon (copy), MusicThumbnailIconSize (copy), FFlagMomentsAudioSaveButton (copy), FFlagMomentsAudioSaveSongbirdAnalyticsModule (copy), SaveButtonWithAnalytics (copy), IconButton (copy), BuilderIconsModule (copy), FoundationModule (copy)
 	local MusicInfo = p1.musicInfo
 	
 	return ReactModule.createElement(Sheet.Root, {
@@ -60,7 +57,7 @@ return function(p1)
 		Header = ReactModule.createElement(Sheet.Header, nil, {
 			Title = ReactModule.createElement(Text, {
 				tag = "auto-xy text-heading-small content-emphasis",
-				Text = UseLocalizationFunction(Config).title
+				Text = UseLocalizationFunction(config).title
 			})
 		}),
 		Content = ReactModule.createElement(Sheet.Content, nil, {

@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
-local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
-local Normalize = AvatarExperienceCommonModule.Utils.normalize
+local Normalize = require(Parent.AvatarExperienceCommon).Utils.normalize
 local NormalizeBoolean = Normalize.normalizeBoolean
 local NormalizeString = Normalize.normalizeString
 local NormalizeNotEmptyString = Normalize.normalizeNotEmptyString
@@ -19,7 +15,7 @@ local MakeRequiredFunction = Normalize.makeRequired
 local FFlagAXHeroUnitActionButton = AvatarExperienceFlagsModule.FFlagAXHeroUnitActionButton
 local _ = require(AvatarExperienceCatalog.Models.WidgetListInfo)
 
-local function makeNormalizeResponsiveValueFn(Default)
+local function _(Default)
 	-- upvalues: MakeNormalizeTableFnFunction (copy)
 	return MakeNormalizeTableFnFunction({
 		default = Default,
@@ -34,7 +30,7 @@ local function makeNormalizeResponsiveValueFn(Default)
 	})
 end
 
-local function makeNormalizedThemeValueFn(Dark)
+local _ = function(Dark)
 	-- upvalues: MakeNormalizeTableFnFunction (copy)
 	return MakeNormalizeTableFnFunction({ default = Dark, light = Dark, dark = Dark })
 end
@@ -212,14 +208,14 @@ return (MakeNormalizeTableFnFunction({
 		if typeof(List) ~= "table" then
 			return nil, nil
 		end
-		local T = {}
+		local t = {}
 		local List1 = {}
 		
-		for i, Value in List do
-			local NormalizeTableFnResult, NormalizeTableFnResult2 = NormalizeTableFn111(Value)
+		for i, value in List do
+			local NormalizeTableFnResult, NormalizeTableFnResult2 = NormalizeTableFn111(value)
 			table.insert(List1, NormalizeTableFnResult2)
-			T[tostring(tonumber(i) + 1)] = NormalizeTableFnResult
+			t[tostring(tonumber(i) + 1)] = NormalizeTableFnResult
 		end
-		return T, if next(List1) then table.concat(List1, " ") else nil
+		return t, if next(List1) then table.concat(List1, " ") else nil
 	end
 }))

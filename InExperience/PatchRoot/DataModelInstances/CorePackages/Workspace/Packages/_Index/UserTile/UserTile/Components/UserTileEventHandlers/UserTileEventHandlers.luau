@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script:FindFirstAncestor("UserTile").Parent
+﻿local Parent = script:FindFirstAncestor("UserTile").Parent
 local ReactModule = require(Parent.React)
 local HoldDetector = require(Parent.HoldToPlay).HoldDetector
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local InputHandlersModule = require(Parent.InputHandlers)
 local _ = require(Parent.FocusNavigationUtils)
-local Data = {
+local config = {
 	primary = Enum.KeyCode.ButtonA,
 	secondary = Enum.KeyCode.ButtonX
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), Data (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), HoldDetector (copy)
+	-- upvalues: ReactModule (copy), config (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), HoldDetector (copy)
 	local TileRef = p1.tileRef
 	local Buttons = p1.buttons
 	local OnTileActivatedFunction = p1.onTileActivated
@@ -38,6 +35,8 @@ return function(p1)
 		-- upvalues: UseRefResult (copy), OnTileActivatedFunction (copy)
 		if not UseRefResult.current then
 			OnTileActivatedFunction()
+			
+			return
 		end
 	end, { OnTileActivatedFunction })
 	local UseResult2 = ReactModule.useCallback(function()
@@ -53,11 +52,11 @@ return function(p1)
 		end
 	end, { UseMemoResult2 })
 	local UseMemoResult1, UseMemoResult2_1 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult2 (copy), Data (upval), InputHandlersModule (upval), UseResult3 (copy)
+		-- upvalues: UseMemoResult2 (copy), config (upval), InputHandlersModule (upval), UseResult3 (copy)
 		local FocusEventName = if UseMemoResult2 then UseMemoResult2.focusEventName else nil
 		
 		if FocusEventName then
-			return { [Data.secondary] = FocusEventName }, {
+			return { [config.secondary] = FocusEventName }, {
 				[FocusEventName] = { handler = InputHandlersModule.onRelease(UseResult3) }
 			}
 		else
@@ -76,7 +75,7 @@ return function(p1)
 		end
 	end, { UseEventHandlerMapResult, TileRef })
 	ReactModule.useEffect(function()
-		-- upvalues: TileRef (copy), UseRefResult (copy), p1 (copy), Data (upval)
+		-- upvalues: TileRef (copy), UseRefResult (copy), p1 (copy), config (upval)
 		if not TileRef then return end
 		local Current = TileRef.current
 		
@@ -91,10 +90,10 @@ return function(p1)
 			end
 		end)
 		local InputBeganConnection = Current.InputBegan:Connect(function(Input)
-			-- upvalues: Data (upval), UseRefResult (upval), p1 (upval)
+			-- upvalues: config (upval), UseRefResult (upval), p1 (upval)
 			local UserInputType = Input.UserInputType
 			local IsUserInputTypeMatch: boolean = UserInputType == Enum.UserInputType.MouseButton1 or UserInputType == Enum.UserInputType.Touch
-			local IsKeyCodeMatch = Input.KeyCode == Data.primary
+			local IsKeyCodeMatch = Input.KeyCode == config.primary
 			
 			if Input.UserInputState == Enum.UserInputState.Begin and (IsUserInputTypeMatch or IsKeyCodeMatch) then
 				if not UseRefResult.current then return end
@@ -119,7 +118,7 @@ return function(p1)
 		onHoldDetected = UseResult2,
 		onRegularActivated = UseResult1,
 		setDisabledForHold = UseResult,
-		keyCode = Data.primary,
+		keyCode = config.primary,
 		focusNavigationEventName = FocusEventName,
 		disableRegularActionOnHoldIntent = p1.disableRegularActionOnHoldIntent
 	}) else nil

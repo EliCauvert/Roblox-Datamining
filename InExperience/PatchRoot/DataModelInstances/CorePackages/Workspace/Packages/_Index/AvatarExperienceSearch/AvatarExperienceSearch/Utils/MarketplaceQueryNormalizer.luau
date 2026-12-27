@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local List = {
+﻿local list = {
 	{ 9, 13 },
 	{ 32, 32 },
 	{ 133, 133 },
@@ -13,7 +10,7 @@ local List = {
 	{ 8287, 8287 },
 	{ 12288, 12288 }
 }
-local List1 = {
+local list1 = {
 	{ 65, 90, 32 },
 	{ 192, 214, 32 },
 	{ 216, 222, 32 },
@@ -28,7 +25,7 @@ local List1 = {
 	{ 1040, 1071, 32 },
 	{ 1168, 1168, 1 }
 }
-local List2 = {
+local list2 = {
 	{ 34, 34 },
 	{ 39, 41 },
 	{ 42, 42 },
@@ -45,7 +42,7 @@ local List2 = {
 	{ 8216, 8217 },
 	{ 8220, 8221 }
 }
-local List3 = {
+local list3 = {
 	{ 0, 8 },
 	{ 14, 31 },
 	{ 127, 132 },
@@ -63,7 +60,7 @@ local List3 = {
 	{ 65279, 65279 },
 	{ 65529, 65531 }
 }
-local List4 = {
+local list4 = {
 	{ 48, 57 },
 	{ 97, 122 },
 	{ 192, 214 },
@@ -130,9 +127,9 @@ local List4 = {
 	{ 201552, 205743 }
 }
 
-local function inRanges(p1, List): boolean
-	for _, Value in List do
-		if Value[1] <= p1 and p1 <= Value[2] then
+local function _(p1, List): boolean
+	for _, value in List do
+		if value[1] <= p1 and p1 <= value[2] then
 			return true
 		end
 	end
@@ -140,23 +137,23 @@ local function inRanges(p1, List): boolean
 end
 
 local function fold(p2: number): number
-	-- upvalues: List1 (copy)
+	-- upvalues: list1 (copy)
 	if p2 >= 65281 and p2 <= 65374 then
 		p2 -= 65248
 	end
-	for _, Value in List1 do
-		if Value[1] <= p2 and p2 <= Value[2] then
-			return p2 + Value[3]
+	for _, value in list1 do
+		if value[1] <= p2 and p2 <= value[2] then
+			return p2 + value[3]
 		end
 	end
 	return p2
 end
 
-local function codepointsOf(p3) --[[ Line: 165 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p3)
 	local List = {}
 	
-	for _, Value in utf8.codes(p3) do
-		table.insert(List, Value)
+	for _, value in utf8.codes(p3) do
+		table.insert(List, value)
 	end
 	return List
 end
@@ -164,46 +161,46 @@ end
 local function fromCodepoints(Codepoints): string
 	local Buffer = table.create(#Codepoints)
 	
-	for i, Codepoint in Codepoints do
-		Buffer[i] = utf8.char(Codepoint)
+	for i, codepoint in Codepoints do
+		Buffer[i] = utf8.char(codepoint)
 	end
 	return table.concat(Buffer)
 end
 
 local function collapseWhitespace(MoveResult)
-	-- upvalues: List (copy)
-	local List1 = {}
+	-- upvalues: list (copy)
+	local List = {}
 	local Flag = false
 	local Flag1 = nil
 	
-	for _, Value in MoveResult do
+	for _, value in MoveResult do
 		Flag1 = false
 		
-		for _, Value1 in List do
-			if Value1[1] <= Value and Value <= Value1[2] then
+		for _, value1 in list do
+			if value1[1] <= value and value <= value1[2] then
 				Flag1 = true
 				break
 			end
 		end
 		if Flag1 then
-			Flag = #List1 > 0
+			Flag = #List > 0
 		else
 			if Flag then
-				table.insert(List1, 32)
+				table.insert(List, 32)
 				Flag = false
 			end
-			table.insert(List1, Value)
+			table.insert(List, value)
 		end
 	end
-	return List1
+	return List
 end
 
-local function sameCodepoints(List, p4): boolean
+local _ = function(List, p4): boolean
 	if #List ~= #p4 then
 		return false
 	end
-	for i, Value in List do
-		if Value ~= p4[i] then
+	for i, value in List do
+		if value ~= p4[i] then
 			return false
 		end
 	end
@@ -211,30 +208,30 @@ local function sameCodepoints(List, p4): boolean
 end
 
 local function trimDecorativeBoundaries(p5)
-	-- upvalues: List2 (copy), collapseWhitespace (copy)
-	local Index = 1
+	-- upvalues: list2 (copy), collapseWhitespace (copy)
+	local Count = 1
 	local CountP8 = #p5
 	local Flag = nil
 	local Flag1 = nil
-	while Index <= CountP8 do
-		local v1 = p5[Index]
+	while Count <= CountP8 do
+		local v1 = p5[Count]
 		Flag1 = false
 		
-		for _, Value in List2 do
-			if Value[1] <= v1 and v1 <= Value[2] then
+		for _, value in list2 do
+			if value[1] <= v1 and v1 <= value[2] then
 				Flag1 = true
 				break
 			end
 		end
 		if not Flag1 then break end
-		Index += 1
+		Count += 1
 	end
-	while Index <= CountP8 do
+	while Count <= CountP8 do
 		local v2 = p5[CountP8]
 		Flag = false
 		
-		for _, Value1 in List2 do
-			if Value1[1] <= v2 and v2 <= Value1[2] then
+		for _, value1 in list2 do
+			if value1[1] <= v2 and v2 <= value1[2] then
 				Flag = true
 				break
 			end
@@ -242,66 +239,71 @@ local function trimDecorativeBoundaries(p5)
 		if not Flag then break end
 		CountP8 -= 1
 	end
-	return (collapseWhitespace(table.move(p5, Index, CountP8, 1, {})))
+	return (collapseWhitespace(table.move(p5, Count, CountP8, 1, {})))
 end
 
 return {
 	specVersion = "marketplace-query-v2",
 	normalizeQueryWhitespace = function(Text)
-		-- upvalues: fromCodepoints (copy), collapseWhitespace (copy), codepointsOf (copy)
+		-- upvalues: fromCodepoints (copy), collapseWhitespace (copy)
 		if Text == nil or utf8.len(Text) == nil then
 			return nil
 		end
-		return fromCodepoints((collapseWhitespace(codepointsOf(Text))))
+		local List = {}
+		
+		for _, value in utf8.codes(Text) do
+			table.insert(List, value)
+		end
+		return fromCodepoints((collapseWhitespace(List)))
 	end,
 	canonicalizeMarketplaceQuery = function(Text)
-		-- upvalues: fold (copy), List (copy), List3 (copy), trimDecorativeBoundaries (copy), List4 (copy), fromCodepoints (copy)
+		-- upvalues: fold (copy), list (copy), list3 (copy), trimDecorativeBoundaries (copy), list4 (copy), fromCodepoints (copy)
 		if Text == nil or utf8.len(Text) == nil then
 			return nil
 		end
-		local List1 = {}
+		local List = {}
 		local Flag = false
 		local Flag1 = nil
 		local Flag2 = nil
 		
-		for _, Value in utf8.codes(Text) do
-			local FoldResult = fold(Value)
+		for _, value in utf8.codes(Text) do
+			local FoldResult = fold(value)
 			Flag1 = false
 			
-			for _, Value1 in List do
-				if Value1[1] <= FoldResult and FoldResult <= Value1[2] then
+			for _, value1 in list do
+				if value1[1] <= FoldResult and FoldResult <= value1[2] then
 					Flag1 = true
 					break
 				end
 			end
 			if Flag1 then
-				Flag = #List1 > 0
+				Flag = #List > 0
 			else
 				Flag2 = false
 				
-				for _, Value2 in List3 do
-					if Value2[1] <= FoldResult and FoldResult <= Value2[2] then
+				for _, value2 in list3 do
+					if value2[1] <= FoldResult and FoldResult <= value2[2] then
 						Flag2 = true
 						break
 					end
 				end
 				if not Flag2 then
 					if Flag then
-						table.insert(List1, 32)
+						table.insert(List, 32)
 						Flag = false
 					end
-					table.insert(List1, FoldResult)
+					table.insert(List, FoldResult)
 				end
 			end
 		end
-		local TrimDecorativeBoundariesResult = trimDecorativeBoundaries(List1)
+		local TrimDecorativeBoundariesResult = trimDecorativeBoundaries(List)
 		local Flag3 = nil
 		while true do
-			if #TrimDecorativeBoundariesResult == #List1 then
+			if #TrimDecorativeBoundariesResult == #List then
 				Flag3 = true
 				
-				for i, Value3 in TrimDecorativeBoundariesResult do
-					if Value3 ~= List1[i] then
+				for i, value3 in TrimDecorativeBoundariesResult do
+					if value3 ~= List[i] then
 						Flag3 = false
 						break
 					end
@@ -310,21 +312,21 @@ return {
 				Flag3 = false
 			end
 			if Flag3 then break end
-			List1 = TrimDecorativeBoundariesResult
-			TrimDecorativeBoundariesResult = trimDecorativeBoundaries(List1)
+			List = TrimDecorativeBoundariesResult
+			TrimDecorativeBoundariesResult = trimDecorativeBoundaries(List)
 		end
 		local Flag4 = nil
-		for _, Value4 in List1 do
+		for _, value4 in List do
 			Flag4 = false
 			
-			for _, Value5 in List4 do
-				if Value5[1] <= Value4 and Value4 <= Value5[2] then
+			for _, value5 in list4 do
+				if value5[1] <= value4 and value4 <= value5[2] then
 					Flag4 = true
 					break
 				end
 			end
 			if Flag4 then
-				return fromCodepoints(List1)
+				return fromCodepoints(List)
 			end
 		end
 		return nil

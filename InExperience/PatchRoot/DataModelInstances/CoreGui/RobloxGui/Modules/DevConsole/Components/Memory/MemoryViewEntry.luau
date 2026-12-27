@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local CellLabelModule = require(Components.CellLabel)
 local BannerButtonModule = require(Components.BannerButton)
@@ -18,11 +15,8 @@ local ConvertTimeStampModule = require(script.Parent.Parent.Parent.Util.convertT
 
 return function(p1)
 	-- upvalues: DepthIndent (copy), ValueCellWidth (copy), RoactModule (copy), BannerButtonModule (copy), EntryFrameHeight (copy), CellLabelModule (copy), CellPadding (copy), LineWidth (copy), LineColor (copy), ValuePadding (copy), LineGraphModule (copy), ConvertTimeStampModule (copy)
-	local Size = p1.size
 	local ShowGraph = p1.showGraph
 	local DataStats = p1.dataStats
-	local LayoutOrder = p1.layoutOrder
-	local OnButtonPress = p1.onButtonPress
 	local FormatValueStrFunction = p1.formatValueStr
 	local GetX = p1.getX
 	local GetY = p1.getY
@@ -32,14 +26,14 @@ return function(p1)
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		Size = Size,
-		LayoutOrder = LayoutOrder
+		Size = p1.size,
+		LayoutOrder = p1.layoutOrder
 	}, {
 		button = RoactModule.createElement(BannerButtonModule, {
 			size = UDim2.new(1, -ScaledDepth, 0, EntryFrameHeight),
 			pos = UDim2.new(0, ScaledDepth, 0, 0),
 			isExpanded = ShowGraph,
-			onButtonPress = OnButtonPress
+			onButtonPress = p1.onButtonPress
 		}, {
 			name = RoactModule.createElement(CellLabelModule, {
 				text = Name,

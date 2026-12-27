@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsCalling").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsCalling").Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -31,9 +28,5 @@ return function(p1)
 	-- upvalues: UseBugBashReportViewModelModule (copy), ReactModule (copy), BugBashReportViewModule (copy), InExperienceFocusNavigation (copy)
 	local Element = ReactModule.createElement(BugBashReportViewModule, (UseBugBashReportViewModelModule(p1)))
 	
-	if p1.isInExperience then
-		return ReactModule.createElement(InExperienceFocusNavigation, nil, { BugBashReport = Element })
-	else
-		return Element
-	end
+	return if p1.isInExperience then ReactModule.createElement(InExperienceFocusNavigation, nil, { BugBashReport = Element }) else Element
 end

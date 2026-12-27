@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
@@ -21,8 +18,8 @@ local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 
 local function _(): boolean
 	-- upvalues: GetCaptureShortcutSetupKeysModule (copy), UserInputService (copy)
-	for _, Value in GetCaptureShortcutSetupKeysModule() do
-		if UserInputService:IsKeyDown(Value) then
+	for _, value in GetCaptureShortcutSetupKeysModule() do
+		if UserInputService:IsKeyDown(value) then
 			return true
 		end
 	end
@@ -64,8 +61,8 @@ return function()
 			if UserInputState == Enum.UserInputState.Begin then
 				local Flag = false
 				
-				for _, Value in GetCaptureShortcutSetupKeysModule() do
-					if UserInputService:IsKeyDown(Value) then
+				for _, value in GetCaptureShortcutSetupKeysModule() do
+					if UserInputService:IsKeyDown(value) then
 						Flag = true
 						break
 					end

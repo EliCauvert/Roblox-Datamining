@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local AvatarAssetTypeMappingsModule = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings)
 local _ = require(AvatarWorkshop.PreBuildFilters.PreBuildFilterTypes)
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
@@ -60,16 +57,16 @@ end
 
 return function(p3, List, p4): boolean
 	-- upvalues: getSignature (copy)
-	local Data = {
+	local config = {
 		humanoidDescription = p3.humanoidDescription:Clone(),
 		rigType = p3.rigType,
 		gearId = p3.gearId
 	}
 	
-	for _, Value in List do
-		Data = Value(Data)
+	for _, value in List do
+		config = value(config)
 	end
-	local p5 = p4 or "full"
+	local P5 = p4 or "full"
 	
-	return getSignature(Data, p5, Data.rigType) ~= getSignature(p3, p5, Data.rigType)
+	return getSignature(config, P5, config.rigType) ~= getSignature(p3, P5, config.rigType)
 end

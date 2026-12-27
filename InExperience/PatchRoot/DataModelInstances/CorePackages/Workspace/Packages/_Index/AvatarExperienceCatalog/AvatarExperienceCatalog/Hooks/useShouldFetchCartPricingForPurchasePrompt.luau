@@ -1,22 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
-local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
-local AvatarExperienceNavigationModule = require(Parent.AvatarExperienceNavigation)
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
-local ItemRestrictions = AvatarExperienceCommonModule.Enums.ItemRestrictions
-local AvatarScreen = AvatarExperienceNavigationModule.Enums.AvatarScreen
+local ItemRestrictions = require(Parent.AvatarExperienceCommon).Enums.ItemRestrictions
+local AvatarScreen = require(Parent.AvatarExperienceNavigation).Enums.AvatarScreen
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local UseHasAtLeastOneCatalogOfferModule = require(script.Parent.useHasAtLeastOneCatalogOffer)
 
-local function isFree(p1): boolean --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	local PriceInRobux: number = p1.priceInRobux
 	
 	return PriceInRobux == nil or PriceInRobux <= 0
 end
 
-local function isLimitedCollectible(p1): boolean --[[ Line: 59 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1): boolean
 	-- upvalues: ItemRestrictions (copy)
 	local ItemRestrictions1 = p1.itemRestrictions
 	
@@ -24,7 +19,7 @@ local function isLimitedCollectible(p1): boolean --[[ Line: 59 | Recovered 1 cal
 end
 
 return function(p1)
-	-- upvalues: UseHasAtLeastOneCatalogOfferModule (copy), UseNavigationFunction (copy), AvatarExperienceFlagsModule (copy), ItemRestrictions (copy), AvatarScreen (copy), isFree (copy), isLimitedCollectible (copy)
+	-- upvalues: UseHasAtLeastOneCatalogOfferModule (copy), UseNavigationFunction (copy), AvatarExperienceFlagsModule (copy), ItemRestrictions (copy), AvatarScreen (copy)
 	local UseHasAtLeastOneCatalogOfferModuleResult = UseHasAtLeastOneCatalogOfferModule()
 	local UseNavigationResult = UseNavigationFunction()
 	
@@ -32,12 +27,16 @@ return function(p1)
 		return false
 	end
 	if AvatarExperienceFlagsModule.FFlagPurchasePromptCartPricingSkipFreeItems then
-		if isFree(p1) then
+		local PriceInRobux: number = p1.priceInRobux
+		
+		if PriceInRobux == nil or PriceInRobux <= 0 then
 			return false
 		end
 	end
 	if AvatarExperienceFlagsModule.FFlagPurchasePromptCartPricingSkipLimitedCollectibles then
-		if isLimitedCollectible(p1) then
+		local ItemRestrictions1 = p1.itemRestrictions
+		
+		if ItemRestrictions1 ~= nil and (ItemRestrictions1[ItemRestrictions.Limited] == true or (ItemRestrictions1[ItemRestrictions.LimitedUnique] == true or ItemRestrictions1[ItemRestrictions.Collectible] == true)) then
 			return false
 		end
 	end

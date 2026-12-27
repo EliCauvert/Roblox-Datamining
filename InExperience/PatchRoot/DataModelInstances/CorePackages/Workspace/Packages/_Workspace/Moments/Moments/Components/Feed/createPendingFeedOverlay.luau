@@ -1,149 +1,181 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local _ = require(script:FindFirstAncestor("Moments").Parent.MomentsTypes)
+﻿local _ = require(script:FindFirstAncestor("Moments").Parent.MomentsTypes)
 local _ = require(script.Parent.FeedTypes)
 
-local function matches(Moment, Published): boolean --[[ Line: 17 | Recovered 1 call inlined by the compiler ]]
-	if Published == nil then
+local function _(p1, p2): boolean
+	if p2 == nil then
 		return false
 	else
-		local FeedItemId = Published.recommendationMetadata.feedItemId
+		local FeedItemId = p2.recommendationMetadata.feedItemId
 		
-		return Moment.momentId == Published.momentId or FeedItemId ~= nil and (FeedItemId ~= "" and Moment.recommendationMetadata.feedItemId == FeedItemId)
+		return p1.momentId == p2.momentId or FeedItemId ~= nil and (FeedItemId ~= "" and p1.recommendationMetadata.feedItemId == FeedItemId)
 	end
 end
 
 return function()
-	-- upvalues: matches (copy)
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
-	local function identity(MomentInfo)
-		-- upvalues: T (copy), matches (upval)
-		if MomentInfo.kind ~= "moment" then
+	local function identity(p1)
+		-- upvalues: t (copy)
+		if p1.kind ~= "moment" then
 			return nil
 		end
-		for i, Value in T do
-			if MomentInfo.moment.momentId ~= i then
-				local Moment = MomentInfo.moment
-				local Published = Value.published
-				local MatchesResult: boolean = matches(Moment, Published)
-				if not MatchesResult then
+		for i, value in t do
+			if p1.moment.momentId ~= i then
+				local Moment = p1.moment
+				local Published = value.published
+				local IsMomentIdMatch = nil
+				
+				if Published == nil then
+					IsMomentIdMatch = false
+				else
+					local FeedItemId = Published.recommendationMetadata.feedItemId
+					IsMomentIdMatch = Moment.momentId == Published.momentId or FeedItemId ~= nil and (FeedItemId ~= "" and Moment.recommendationMetadata.feedItemId == FeedItemId)
+				end
+				if not IsMomentIdMatch then
 					continue
 				end
 			end
 			return i
 		end
-		return MomentInfo.moment.momentId
+		return p1.moment.momentId
 	end
 	
 	return {
-		update = function(p1, List): boolean
-			-- upvalues: T1 (ref), T (copy)
+		update = function(p2, List): boolean
+			-- upvalues: t1 (ref), t (copy)
 			local Flag = false
-			T1 = p1
+			t1 = p2
 			
-			for _, Value in T1 do
-				local Moment = Value.moment
-				local Entry = T[Moment.momentId]
+			for _, value in t1 do
+				local Moment = value.moment
+				local Entry = t[Moment.momentId]
 				
 				if Entry == nil then
 					Entry = { retired = false, admitted = false }
-					T[Moment.momentId] = Entry
+					t[Moment.momentId] = Entry
 					Flag = true
 				end
-				if Value.publishedMoment ~= nil then
-					Entry.published = Value.publishedMoment
+				if value.publishedMoment ~= nil then
+					Entry.published = value.publishedMoment
 				end
 			end
-			for _, Value in T do
-				if Value.published ~= nil and table.find(List, Value.published.momentId) ~= nil then
-					Value.retired = true
+			for _, value1 in t do
+				if value1.published ~= nil and table.find(List, value1.published.momentId) ~= nil then
+					value1.retired = true
 				end
 			end
 			return Flag
 		end,
 		retireMissing = function(List)
-			-- upvalues: identity (copy), T (copy)
-			local T1 = {}
+			-- upvalues: identity (copy), t (copy)
+			local t2 = {}
 			
-			for i, Value in List do
-				local IdentityResult = identity(Value)
+			for i, value in List do
+				local IdentityResult = identity(value)
 				
 				if IdentityResult ~= nil then
-					T1[IdentityResult] = true
+					t2[IdentityResult] = true
 				end
 			end
-			for i, Value1 in T do
-				if Value1.admitted and not T1[i] then
-					Value1.retired = true
+			for i, value1 in t do
+				if value1.admitted and not t2[i] then
+					value1.retired = true
 				end
 			end
 		end,
 		merge = function(List)
-			-- upvalues: T (copy), T1 (ref), identity (copy)
-			for _, Value in T do
-				Value.admitted = false
+			-- upvalues: t (copy), t2 (ref), identity (copy)
+			for _, value in t do
+				value.admitted = false
 			end
-			local T2 = {}
+			local t3 = {}
 			
-			for _, Value1 in T1 do
-				T2[Value1.moment.momentId] = true
+			for _, value1 in t2 do
+				t3[value1.moment.momentId] = true
 			end
-			local T3 = {}
+			local t4 = {}
 			
-			for _, MomentInfo in List do
-				local IdentityResult = identity(MomentInfo)
+			for _, value2 in List do
+				local IdentityResult = identity(value2)
+				local NoIdentityResult = IdentityResult == nil
+				local Entry = nil
 				
-				if IdentityResult ~= nil then
-					T3[IdentityResult] = true
-					local Entry = T[IdentityResult]
-					
-					if Entry ~= nil and MomentInfo.kind == "moment" and MomentInfo.moment.momentId ~= IdentityResult then
-						Entry.published = MomentInfo.moment
-					end
+				if not NoIdentityResult then
+					t4[IdentityResult] = true
+					Entry = t[IdentityResult]
+					NoIdentityResult = Entry == nil or value2.kind ~= "moment" or value2.moment.momentId == IdentityResult
+				end
+				if not NoIdentityResult then
+					Entry.published = value2.moment
 				end
 			end
 			local List1 = {}
-			local T4 = {}
+			local t5 = {}
 			
-			local function append(MomentInfo) --[[ Line: 106 | Recovered 3 calls inlined by the compiler ]]
-				-- upvalues: identity (upval), T4 (copy), List1 (copy)
-				local IdentityResult = identity(MomentInfo)
+			local function _(p3)
+				-- upvalues: identity (upval), t5 (copy), List1 (copy)
+				local IdentityResult = identity(p3)
 				
 				if IdentityResult ~= nil then
-					if T4[IdentityResult] then return end
-					T4[IdentityResult] = true
+					if t5[IdentityResult] then return end
+					t5[IdentityResult] = true
 				end
-				table.insert(List1, MomentInfo)
+				table.insert(List1, p3)
 			end
 			
-			for _, Value2 in T1 do
-				local Moment = Value2.moment
+			for _, value3 in t2 do
+				local Moment = value3.moment
 				local MomentId = Moment.momentId
-				local Entry = T[MomentId]
+				local Entry = t[MomentId]
 				
-				if not T3[MomentId] and not Entry.retired then
-					local MomentInfo = { kind = "moment", moment = Entry.published or Moment }
-					append(MomentInfo)
-					Entry.admitted = true
+				if not t4[MomentId] and not Entry.retired then
+					local config = { kind = "moment", moment = Entry.published or Moment }
+					local IdentityResult = identity(config)
+					
+					if IdentityResult ~= nil then
+						if not t5[IdentityResult] then
+							t5[IdentityResult] = true
+						else
+							Entry.admitted = true
+							continue
+						end
+					end
+					table.insert(List1, config)
 				end
 			end
-			for _, MomentInfo in List do
-				local IdentityResult = identity(MomentInfo)
-				local Entry = if IdentityResult == nil then nil else T[IdentityResult]
+			for _, value4 in List do
+				local IdentityResult = identity(value4)
+				local Entry = if IdentityResult == nil then nil else t[IdentityResult]
 				
-				if Entry ~= nil and MomentInfo.kind == "moment" then
-					if not Entry.retired and (T2[IdentityResult] or MomentInfo.moment.momentId ~= IdentityResult) then
-						local Published = Entry.published or MomentInfo.moment
-						local MomentInfo1 = if Published == MomentInfo.moment then MomentInfo else { kind = "moment", moment = Published }
-						append(MomentInfo1)
-						Entry.admitted = true
+				if Entry ~= nil and value4.kind == "moment" then
+					if not Entry.retired and (t3[IdentityResult] or value4.moment.momentId ~= IdentityResult) then
+						local Published = Entry.published or value4.moment
+						local Value = if Published == value4.moment then value4 else { kind = "moment", moment = Published }
+						local IdentityResult1 = identity(Value)
+						
+						if IdentityResult1 ~= nil then
+							if not t5[IdentityResult1] then
+								t5[IdentityResult1] = true
+							else
+								Entry.admitted = true
+								continue
+							end
+						end
+						table.insert(List1, Value)
 					end
 					continue
 				end
-				append(MomentInfo)
+				local IdentityResult1 = identity(value4)
+				
+				if IdentityResult1 ~= nil then
+					if not t5[IdentityResult1] then
+						t5[IdentityResult1] = true
+					else
+						continue
+					end
+				end
+				table.insert(List1, value4)
 			end
 			return List1
 		end,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local function v0() end
+﻿local function v0() end
 
 local DevOnly = script:FindFirstChild("DevOnly")
 local Flag = false
@@ -22,12 +19,12 @@ return {
 			return v1 or v0
 		else
 			Flag = true
-			local List = { (require(DevOnly.TagAnnotation.TagAnnotationSection)) }
+			local list = { (require(DevOnly.TagAnnotation.TagAnnotationSection)) }
 			
 			v1 = function()
-				-- upvalues: List (copy), Flag (upval), v1 (upval)
-				for _, Value in List do
-					Value()
+				-- upvalues: list (copy), Flag (upval), v1 (upval)
+				for _, value in list do
+					value()
 				end
 				Flag = false
 				v1 = nil

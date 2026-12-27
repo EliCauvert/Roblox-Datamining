@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.0ms ]]
-
-local Workspace = game:GetService("Workspace")
+﻿local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 local CreateTemporaryOverlayModule = require(script.Parent.CreateTemporaryOverlay)
 local AimAlignmentProbeModule = require(script.Parent.AimAlignmentProbe)
@@ -16,20 +13,20 @@ local FFlagExperienceStateReplayRecordedViewportEventModule = require(script.Par
 return {
 	create = function()
 		-- upvalues: RecordedReticleAlignmentModule (copy), FFlagExperienceStateReplayRecordedViewportEventModule (copy), ExperienceStateReplayCenterRecordedReticle (copy), ExperienceStateReplayAimAlignmentProbe (copy), RecordedScreenContextModule (copy), Workspace (copy), Players (copy), FFlagExperienceStateReplayRestoreRecordedClothingModule (copy), AimAlignmentProbeModule (copy), FFlagExperienceStateReplayUseRecordedCurrentCameraModule (copy), CreateTemporaryOverlayModule (copy)
-		local T = {}
+		local t = {}
 		local Model = nil
 		local Flag = false
 		local DescendantAddedConnection = nil
 		local DescendantRemovingConnection = nil
-		local T1 = {}
-		local Data = nil
+		local T = {}
+		local Config = nil
 		local Object = nil
 		local Flag1 = false
 		local v1 = nil
 		local Count = 0
 		local v2 = nil
 		local Flag2 = false
-		local IsRecordedPovViewmodel = false
+		local IsRECORDEDPOVVIEWMODEL = false
 		local Count1 = 0
 		local NewRecordedReticleAlignment = RecordedReticleAlignmentModule.create()
 		local StartResult = if FFlagExperienceStateReplayRecordedViewportEventModule and (ExperienceStateReplayCenterRecordedReticle or ExperienceStateReplayAimAlignmentProbe) then RecordedScreenContextModule.start() else nil
@@ -44,33 +41,44 @@ return {
 			"Trail"
 		}
 		
-		local function clearRecordedPovCameraState() --[[ Line: 58 | Recovered 3 calls inlined by the compiler ]]
-			-- upvalues: Data (ref), Object (ref)
-			if Data ~= nil then
-				local Camera = Data.camera
+		local function _()
+			-- upvalues: Config (ref), Object (ref)
+			if Config ~= nil then
+				local Camera = Config.camera
 				
 				if Camera.Parent ~= nil then
-					Camera.CameraType = Data.cameraType
-					Camera.CameraSubject = Data.cameraSubject
-					Camera.Focus = Data.focus
-					Camera.FieldOfView = Data.fieldOfView
+					Camera.CameraType = Config.cameraType
+					Camera.CameraSubject = Config.cameraSubject
+					Camera.Focus = Config.focus
+					Camera.FieldOfView = Config.fieldOfView
 				end
-				Data = nil
+				Config = nil
 			end
 			Object = nil
 		end
 		
 		local function captureRecordedPovCameraState(Camera: Camera)
-			-- upvalues: Data (ref), Object (ref), v1 (ref), Count (ref), v2 (ref), clearRecordedPovCameraState (copy)
-			if Data ~= nil and Data.camera == Camera then return end
-			clearRecordedPovCameraState()
+			-- upvalues: Config (ref), Object (ref), v1 (ref), Count (ref), v2 (ref)
+			if Config ~= nil and Config.camera == Camera then return end
+			if Config ~= nil then
+				local Camera1 = Config.camera
+				
+				if Camera1.Parent ~= nil then
+					Camera1.CameraType = Config.cameraType
+					Camera1.CameraSubject = Config.cameraSubject
+					Camera1.Focus = Config.focus
+					Camera1.FieldOfView = Config.fieldOfView
+				end
+				Config = nil
+			end
+			Object = nil
 			v1 = nil
 			Count = 0
 			
 			if v2 ~= nil and v2.camera ~= Camera then
 				v2 = nil
 			end
-			Data = {
+			Config = {
 				camera = Camera,
 				cameraType = Camera.CameraType,
 				cameraSubject = Camera.CameraSubject,
@@ -79,7 +87,7 @@ return {
 			}
 		end
 		
-		local function restoreViewmodelPart(p1, Part: Part) --[[ Line: 94 | Recovered 1 call inlined by the compiler ]]
+		local _ = function(p1, Part: Part)
 			local OriginalProperty = p1.originalProperties[Part]
 			
 			if OriginalProperty ~= nil then
@@ -90,17 +98,17 @@ return {
 			end
 		end
 		
-		local function hasLocalTransparencyModifier(Object): boolean
+		local _ = function(Object): boolean
 			-- upvalues: ClassNames (copy)
-			for _, ClassName in ClassNames do
-				if Object:IsA(ClassName) then
+			for _, className in ClassNames do
+				if Object:IsA(className) then
 					return true
 				end
 			end
 			return false
 		end
 		
-		local function removeCachedViewmodelPart(p1, Part)
+		local _ = function(p1, Part)
 			local PartIndice = p1.partIndices[Part]
 			
 			if PartIndice == nil then return end
@@ -116,104 +124,111 @@ return {
 		end
 		
 		local function getViewmodelParts(Key)
-			-- upvalues: T (ref), ClassNames (copy), restoreViewmodelPart (copy)
-			local Entry = T[Key]
+			-- upvalues: t (ref), ClassNames (copy)
+			local Entry = t[Key]
 			
 			if Entry ~= nil then
 				return Entry.parts
 			end
-			local Config = { parts = {}, partIndices = {}, originalProperties = {} }
+			local config = { parts = {}, partIndices = {}, originalProperties = {} }
 			
 			local function addPart(Descendant: Part)
-				-- upvalues: ClassNames (upval), Config (ref)
+				-- upvalues: ClassNames (upval), config (ref)
 				local Flag = false
 				
-				for _, ClassName in ClassNames do
-					if Descendant:IsA(ClassName) then
+				for _, className in ClassNames do
+					if Descendant:IsA(className) then
 						Flag = true
 						break
 					end
 				end
-				if Flag and Config.partIndices[Descendant] == nil then
-					table.insert(Config.parts, Descendant)
-					Config.partIndices[Descendant] = #Config.parts
-					Config.originalProperties[Descendant] = {
+				if Flag and config.partIndices[Descendant] == nil then
+					table.insert(config.parts, Descendant)
+					config.partIndices[Descendant] = #config.parts
+					config.originalProperties[Descendant] = {
 						anchored = if Descendant:IsA("BasePart") then Descendant.Anchored else nil,
 						localTransparencyModifier = Descendant.LocalTransparencyModifier
 					}
 				end
 			end
 			
-			for _, Descendant in Key:GetDescendants() do
-				addPart(Descendant)
+			for _, descendant in Key:GetDescendants() do
+				addPart(descendant)
 			end
-			Config.descendantAdded = Key.DescendantAdded:Connect(addPart)
-			Config.descendantRemoving = Key.DescendantRemoving:Connect(function(Descendant: Part)
-				-- upvalues: Config (ref), restoreViewmodelPart (upval)
-				restoreViewmodelPart(Config, Descendant)
-				local Config1 = Config
-				local PartIndice = Config1.partIndices[Descendant]
+			config.descendantAdded = Key.DescendantAdded:Connect(addPart)
+			config.descendantRemoving = Key.DescendantRemoving:Connect(function(Descendant: Part)
+				-- upvalues: config (ref)
+				local OriginalProperty = config.originalProperties[Descendant]
+				
+				if OriginalProperty ~= nil then
+					if OriginalProperty.anchored ~= nil and Descendant:IsA("BasePart") then
+						Descendant.Anchored = OriginalProperty.anchored
+					end
+					Descendant.LocalTransparencyModifier = OriginalProperty.localTransparencyModifier
+				end
+				local config1 = config
+				local PartIndice = config1.partIndices[Descendant]
 				
 				if PartIndice == nil then return end
-				local Part = Config1.parts[#Config1.parts]
-				Config1.parts[PartIndice] = Part
-				Config1.parts[#Config1.parts] = nil
-				Config1.partIndices[Descendant] = nil
+				local Part = config1.parts[#config1.parts]
+				config1.parts[PartIndice] = Part
+				config1.parts[#config1.parts] = nil
+				config1.partIndices[Descendant] = nil
 				
 				if Part ~= Descendant then
-					Config1.partIndices[Part] = PartIndice
+					config1.partIndices[Part] = PartIndice
 				end
-				Config1.originalProperties[Descendant] = nil
+				config1.originalProperties[Descendant] = nil
 			end)
-			T[Key] = Config
+			t[Key] = config
 			
-			return Config.parts
+			return config.parts
 		end
 		
 		local function clearViewmodelPartState(Key)
-			-- upvalues: T (ref)
-			local Entry = T[Key]
+			-- upvalues: t (ref)
+			local Entry = t[Key]
 			
 			if Entry == nil then return end
 			Entry.descendantAdded:Disconnect()
 			Entry.descendantRemoving:Disconnect()
 			
-			for OriginalProperty1 in Entry.originalProperties do
-				local OriginalProperty = Entry.originalProperties[OriginalProperty1]
+			for originalProperty in Entry.originalProperties do
+				local OriginalProperty = Entry.originalProperties[originalProperty]
 				
 				if OriginalProperty ~= nil then
-					if OriginalProperty.anchored ~= nil and OriginalProperty1:IsA("BasePart") then
-						OriginalProperty1.Anchored = OriginalProperty.anchored
+					if OriginalProperty.anchored ~= nil and originalProperty:IsA("BasePart") then
+						originalProperty.Anchored = OriginalProperty.anchored
 					end
-					OriginalProperty1.LocalTransparencyModifier = OriginalProperty.localTransparencyModifier
+					originalProperty.LocalTransparencyModifier = OriginalProperty.localTransparencyModifier
 				end
 			end
-			T[Key] = nil
+			t[Key] = nil
 		end
 		
 		local function clearViewmodelPartStates()
-			-- upvalues: T (ref), Model (ref), Flag (ref), T1 (ref), DescendantAddedConnection (ref), DescendantRemovingConnection (ref)
-			local T2 = T
-			T = {}
+			-- upvalues: t (ref), Model (ref), Flag (ref), T (ref), DescendantAddedConnection (ref), DescendantRemovingConnection (ref)
+			local t1 = t
+			t = {}
 			
-			for _, Value in T2 do
-				Value.descendantAdded:Disconnect()
-				Value.descendantRemoving:Disconnect()
+			for _, value in t1 do
+				value.descendantAdded:Disconnect()
+				value.descendantRemoving:Disconnect()
 				
-				for OriginalProperty1 in Value.originalProperties do
-					local OriginalProperty = Value.originalProperties[OriginalProperty1]
+				for originalProperty in value.originalProperties do
+					local OriginalProperty = value.originalProperties[originalProperty]
 					
 					if OriginalProperty ~= nil then
-						if OriginalProperty.anchored ~= nil and OriginalProperty1:IsA("BasePart") then
-							OriginalProperty1.Anchored = OriginalProperty.anchored
+						if OriginalProperty.anchored ~= nil and originalProperty:IsA("BasePart") then
+							originalProperty.Anchored = OriginalProperty.anchored
 						end
-						OriginalProperty1.LocalTransparencyModifier = OriginalProperty.localTransparencyModifier
+						originalProperty.LocalTransparencyModifier = OriginalProperty.localTransparencyModifier
 					end
 				end
 			end
 			Model = nil
 			Flag = false
-			T1 = {}
+			T = {}
 			
 			if DescendantAddedConnection ~= nil then
 				DescendantAddedConnection:Disconnect()
@@ -225,53 +240,53 @@ return {
 			end
 		end
 		
-		local function clearHiddenAvatarParts() --[[ Line: 199 | Recovered 3 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: LocalTransparencyModifiers (ref), Ancestor (ref)
-			for i, LocalTransparencyModifier in LocalTransparencyModifiers do
-				i.LocalTransparencyModifier = LocalTransparencyModifier
+			for i, localTransparencyModifier in LocalTransparencyModifiers do
+				i.LocalTransparencyModifier = localTransparencyModifier
 			end
 			LocalTransparencyModifiers = {}
 			Ancestor = nil
 		end
 		
 		local function considerFirstPersonViewmodel(Descendant: Model)
-			-- upvalues: Model (ref), clearViewmodelPartState (copy), Workspace (upval), T1 (ref)
+			-- upvalues: Model (ref), clearViewmodelPartState (copy), Workspace (upval), T (ref)
 			if not Descendant:IsA("Model") or Descendant.Name ~= "FirstPerson" then return end
 			if Model ~= nil and Model ~= Descendant then
 				local Object = Model
 				clearViewmodelPartState(Object)
 				
 				if Object:IsDescendantOf(Workspace) then
-					T1[Object] = true
+					T[Object] = true
 				end
 			end
 			Model = Descendant
-			T1[Descendant] = nil
+			T[Descendant] = nil
 		end
 		
 		local function reconsiderPendingFirstPersonModels(Key)
-			-- upvalues: T1 (ref), Workspace (upval), Model (ref), clearViewmodelPartState (copy)
-			local Models = T1
-			T1 = {}
+			-- upvalues: T (ref), Workspace (upval), Model (ref), clearViewmodelPartState (copy)
+			local Models = T
+			T = {}
 			
-			for Model1 in Models do
-				if Model1:IsDescendantOf(Workspace) and (Key == nil or not Model1:IsDescendantOf(Key)) and Model1:IsA("Model") and Model1.Name == "FirstPerson" then
-					if Model ~= nil and Model ~= Model1 then
+			for model in Models do
+				if model:IsDescendantOf(Workspace) and (Key == nil or not model:IsDescendantOf(Key)) and model:IsA("Model") and model.Name == "FirstPerson" then
+					if Model ~= nil and Model ~= model then
 						local Object = Model
 						clearViewmodelPartState(Object)
 						
 						if Object:IsDescendantOf(Workspace) then
-							T1[Object] = true
+							T[Object] = true
 						end
 					end
-					Model = Model1
-					T1[Model1] = nil
+					Model = model
+					T[model] = nil
 				end
 			end
 		end
 		
 		local function findFirstPersonViewmodel()
-			-- upvalues: Model (ref), Workspace (upval), clearViewmodelPartState (copy), reconsiderPendingFirstPersonModels (copy), DescendantAddedConnection (ref), considerFirstPersonViewmodel (copy), DescendantRemovingConnection (ref), T1 (ref), Flag (ref)
+			-- upvalues: Model (ref), Workspace (upval), clearViewmodelPartState (copy), reconsiderPendingFirstPersonModels (copy), DescendantAddedConnection (ref), considerFirstPersonViewmodel (copy), DescendantRemovingConnection (ref), T (ref), Flag (ref)
 			if Model ~= nil then
 				if Model:IsDescendantOf(Workspace) then
 					return Model
@@ -284,8 +299,8 @@ return {
 			if DescendantAddedConnection == nil then
 				DescendantAddedConnection = Workspace.DescendantAdded:Connect(considerFirstPersonViewmodel)
 				DescendantRemovingConnection = Workspace.DescendantRemoving:Connect(function(Descendant)
-					-- upvalues: T1 (upval), Model (upval), clearViewmodelPartState (upval), reconsiderPendingFirstPersonModels (upval)
-					T1[Descendant] = nil
+					-- upvalues: T (upval), Model (upval), clearViewmodelPartState (upval), reconsiderPendingFirstPersonModels (upval)
+					T[Descendant] = nil
 					
 					if Descendant == Model then
 						clearViewmodelPartState(Descendant)
@@ -299,7 +314,7 @@ return {
 			
 			if FirstPerson ~= nil and FirstPerson:IsA("Model") then
 				Model = FirstPerson
-				T1[FirstPerson] = nil
+				T[FirstPerson] = nil
 				
 				return Model
 			end
@@ -313,11 +328,11 @@ return {
 							clearViewmodelPartState(Object)
 							
 							if Object:IsDescendantOf(Workspace) then
-								T1[Object] = true
+								T[Object] = true
 							end
 						end
 						Model = Model2
-						T1[Model2] = nil
+						T[Model2] = nil
 					end
 				end
 			end
@@ -360,59 +375,66 @@ return {
 			end
 		end
 		
-		local function isUnsetFocus(Focus): boolean --[[ Line: 337 | Recovered 2 calls inlined by the compiler ]]
-			return Focus == CFrame.new() or Focus == CFrame.new(0, 0, -5)
+		local _ = function(p1): boolean
+			return p1 == CFrame.new() or p1 == CFrame.new(0, 0, -5)
 		end
 		
 		local function stepAvatarVisibility(CurrentCamera)
-			-- upvalues: Players (upval), Ancestor (ref), LocalTransparencyModifiers (ref), clearHiddenAvatarParts (copy)
+			-- upvalues: Players (upval), Ancestor (ref), LocalTransparencyModifiers (ref)
 			if CurrentCamera == nil then return end
 			local Position = CurrentCamera.CFrame.Position
 			local Ancestor1 = nil
-			local A = 1.8
+			local v3 = 1.8
 			
-			for _, Player in Players:GetPlayers() do
-				local Character = Player.Character
+			for _, player in Players:GetPlayers() do
+				local Character = player.Character
+				local IsLocalPlayerMatch: boolean = player == Players.LocalPlayer or Character == nil
+				local Head = nil
 				
-				if Player ~= Players.LocalPlayer and Character ~= nil then
-					local Head = Character:FindFirstChild("Head")
+				if not IsLocalPlayerMatch then
+					Head = Character:FindFirstChild("Head")
+					IsLocalPlayerMatch = Head == nil or not Head:IsA("BasePart")
+				end
+				if not IsLocalPlayerMatch then
+					local Distance = (Head.Position - Position).Magnitude
 					
-					if Head ~= nil and Head:IsA("BasePart") then
-						local Distance = (Head.Position - Position).Magnitude
-						
-						if Distance < A then
-							Ancestor1 = Character
-							A = Distance
-						end
+					if Distance < v3 then
+						Ancestor1 = Character
+						v3 = Distance
 					end
 				end
 			end
 			if Ancestor1 ~= Ancestor then
-				clearHiddenAvatarParts()
+				for i, localTransparencyModifier in LocalTransparencyModifiers do
+					i.LocalTransparencyModifier = localTransparencyModifier
+				end
+				LocalTransparencyModifiers = {}
+				Ancestor = nil
+				
 				if Ancestor1 ~= nil then
-					print("[CAMVIS] hiding camera-occupying avatar distance=" .. tostring(A))
+					print("[CAMVIS] hiding camera-occupying avatar distance=" .. tostring(v3))
 				end
 				Ancestor = Ancestor1
 			end
 			if Ancestor == nil then return end
-			for i, LocalTransparencyModifier in LocalTransparencyModifiers do
-				if not i:IsDescendantOf(Ancestor) then
-					i.LocalTransparencyModifier = LocalTransparencyModifier
-					LocalTransparencyModifiers[i] = nil
+			for i1, localTransparencyModifier1 in LocalTransparencyModifiers do
+				if not i1:IsDescendantOf(Ancestor) then
+					i1.LocalTransparencyModifier = localTransparencyModifier1
+					LocalTransparencyModifiers[i1] = nil
 				end
 			end
-			for _, Descendant in Ancestor:GetDescendants() do
-				if (Descendant:IsA("BasePart") or Descendant:IsA("Decal")) and Descendant:FindFirstAncestorOfClass("Tool") == nil then
-					if LocalTransparencyModifiers[Descendant] == nil then
-						LocalTransparencyModifiers[Descendant] = Descendant.LocalTransparencyModifier
+			for _, descendant in Ancestor:GetDescendants() do
+				if (descendant:IsA("BasePart") or descendant:IsA("Decal")) and descendant:FindFirstAncestorOfClass("Tool") == nil then
+					if LocalTransparencyModifiers[descendant] == nil then
+						LocalTransparencyModifiers[descendant] = descendant.LocalTransparencyModifier
 					end
-					Descendant.LocalTransparencyModifier = 1
+					descendant.LocalTransparencyModifier = 1
 				end
 			end
 		end
 		
 		local function syncRecordedCamera()
-			-- upvalues: Workspace (upval), findRecordedCamera (copy), captureRecordedPovCameraState (copy), v2 (ref), Flag1 (ref), isUnsetFocus (copy)
+			-- upvalues: Workspace (upval), findRecordedCamera (copy), captureRecordedPovCameraState (copy), v2 (ref), Flag1 (ref)
 			local CurrentCamera = Workspace.CurrentCamera
 			
 			if CurrentCamera == nil then return end
@@ -435,19 +457,20 @@ return {
 							CurrentCamera.FieldOfView = v2.fieldOfView
 						end
 					end
+					return
 				else
 					Flag1 = true
 					CurrentCamera.CFrame = RecordedCamera.CFrame
 					local Focus = RecordedCamera.Focus
-					local IsUnsetFocus: boolean = isUnsetFocus(Focus)
-					CurrentCamera.Focus = if IsUnsetFocus then RecordedCamera.CFrame else Focus
+					local IsFocusMatch: boolean = Focus == CFrame.new() or Focus == CFrame.new(0, 0, -5)
+					CurrentCamera.Focus = if IsFocusMatch then RecordedCamera.CFrame else Focus
 					CurrentCamera.FieldOfView = RecordedCamera.FieldOfView
 				end
 			end
 		end
 		
 		local function stepRecordedPov()
-			-- upvalues: syncRecordedCamera (copy), Workspace (upval), FFlagExperienceStateReplayRestoreRecordedClothingModule (upval), stepAvatarVisibility (copy), Object (ref), v1 (ref), Count (ref), Flag1 (ref), ExperienceStateReplayCenterRecordedReticle (upval), Flag3 (ref), FFlagExperienceStateReplayRecordedViewportEventModule (upval), NewRecordedReticleAlignment (copy), findRecordedViewport (copy), findRecordedCamera (copy), ExperienceStateReplayAimAlignmentProbe (upval), Count1 (ref), AimAlignmentProbeModule (upval), IsRecordedPovViewmodel (ref), findFirstPersonViewmodel (copy), getViewmodelParts (copy)
+			-- upvalues: syncRecordedCamera (copy), Workspace (upval), FFlagExperienceStateReplayRestoreRecordedClothingModule (upval), stepAvatarVisibility (copy), Object (ref), v1 (ref), Count (ref), Flag1 (ref), ExperienceStateReplayCenterRecordedReticle (upval), Flag3 (ref), FFlagExperienceStateReplayRecordedViewportEventModule (upval), NewRecordedReticleAlignment (copy), findRecordedViewport (copy), findRecordedCamera (copy), ExperienceStateReplayAimAlignmentProbe (upval), Count1 (ref), AimAlignmentProbeModule (upval), IsRECORDEDPOVVIEWMODEL (ref), findFirstPersonViewmodel (copy), getViewmodelParts (copy)
 			syncRecordedCamera()
 			local CurrentCamera = Workspace.CurrentCamera
 			
@@ -496,11 +519,12 @@ return {
 					end
 				end
 			end
-			if not IsRecordedPovViewmodel then return end
+			if not IsRECORDEDPOVVIEWMODEL then return end
 			local FirstPersonViewmodel = findFirstPersonViewmodel()
 			
 			if CurrentCamera == nil then return end
-			for _, Part in if FirstPersonViewmodel == nil then {} else getViewmodelParts(FirstPersonViewmodel) do
+			local T = if FirstPersonViewmodel == nil then {} else getViewmodelParts(FirstPersonViewmodel)
+			for _, Part in T do
 				if Part:IsA("BasePart") then
 					Part.Anchored = true
 				end
@@ -510,16 +534,32 @@ return {
 		
 		return {
 			activate = function(p1, Callback: (any, any, any) -> (), Enabled)
-				-- upvalues: LocalTransparencyModifiers (ref), Ancestor (ref), clearViewmodelPartStates (copy), Data (ref), Object (ref), Flag1 (ref), v1 (ref), v2 (ref), Flag2 (ref), Count (ref), IsRecordedPovViewmodel (ref), Count1 (ref), NewRecordedReticleAlignment (copy), Flag3 (ref), FFlagExperienceStateReplayUseRecordedCurrentCameraModule (upval), CreateTemporaryOverlayModule (upval), stepRecordedPov (copy), Workspace (upval), findRecordedCamera (copy), syncRecordedCamera (copy), clearRecordedPovCameraState (copy), clearHiddenAvatarParts (copy)
-				clearHiddenAvatarParts()
+				-- upvalues: LocalTransparencyModifiers (ref), Ancestor (ref), clearViewmodelPartStates (copy), Config (ref), Object (ref), Flag1 (ref), v1 (ref), v2 (ref), Flag2 (ref), Count (ref), IsRECORDEDPOVVIEWMODEL (ref), Count1 (ref), NewRecordedReticleAlignment (copy), Flag3 (ref), FFlagExperienceStateReplayUseRecordedCurrentCameraModule (upval), CreateTemporaryOverlayModule (upval), stepRecordedPov (copy), Workspace (upval), findRecordedCamera (copy), syncRecordedCamera (copy)
+				for i, localTransparencyModifier in LocalTransparencyModifiers do
+					i.LocalTransparencyModifier = localTransparencyModifier
+				end
+				LocalTransparencyModifiers = {}
+				Ancestor = nil
 				clearViewmodelPartStates()
-				clearRecordedPovCameraState()
+				
+				if Config ~= nil then
+					local Camera = Config.camera
+					
+					if Camera.Parent ~= nil then
+						Camera.CameraType = Config.cameraType
+						Camera.CameraSubject = Config.cameraSubject
+						Camera.Focus = Config.focus
+						Camera.FieldOfView = Config.fieldOfView
+					end
+					Config = nil
+				end
+				Object = nil
 				Flag1 = false
 				v1 = nil
 				v2 = nil
 				Flag2 = false
 				Count = 0
-				IsRecordedPovViewmodel = false
+				IsRECORDEDPOVVIEWMODEL = false
 				Count1 = 0
 				NewRecordedReticleAlignment.clear()
 				Flag3 = false
@@ -533,7 +573,7 @@ return {
 					warn("Unsupported headless replay camera mode: " .. Replaced .. "; using RECORDED_POV_VIEWMODEL")
 					Replaced = "RECORDED_POV_VIEWMODEL"
 				end
-				IsRecordedPovViewmodel = Replaced == "RECORDED_POV_VIEWMODEL"
+				IsRECORDEDPOVVIEWMODEL = Replaced == "RECORDED_POV_VIEWMODEL"
 				CreateTemporaryOverlayModule.hideOverlay()
 				Callback("ReplayCam", Enum.RenderPriority.Last.Value, stepRecordedPov)
 				
@@ -546,16 +586,32 @@ return {
 				end
 			end,
 			clear = function()
-				-- upvalues: LocalTransparencyModifiers (ref), Ancestor (ref), clearViewmodelPartStates (copy), Data (ref), Object (ref), Flag1 (ref), v1 (ref), v2 (ref), Flag2 (ref), Count (ref), IsRecordedPovViewmodel (ref), Count1 (ref), NewRecordedReticleAlignment (copy), Flag3 (ref), clearRecordedPovCameraState (copy), clearHiddenAvatarParts (copy)
-				clearHiddenAvatarParts()
+				-- upvalues: LocalTransparencyModifiers (ref), Ancestor (ref), clearViewmodelPartStates (copy), Config (ref), Object (ref), Flag1 (ref), v1 (ref), v2 (ref), Flag2 (ref), Count (ref), IsRECORDEDPOVVIEWMODEL (ref), Count1 (ref), NewRecordedReticleAlignment (copy), Flag3 (ref)
+				for i, localTransparencyModifier in LocalTransparencyModifiers do
+					i.LocalTransparencyModifier = localTransparencyModifier
+				end
+				LocalTransparencyModifiers = {}
+				Ancestor = nil
 				clearViewmodelPartStates()
-				clearRecordedPovCameraState()
+				
+				if Config ~= nil then
+					local Camera = Config.camera
+					
+					if Camera.Parent ~= nil then
+						Camera.CameraType = Config.cameraType
+						Camera.CameraSubject = Config.cameraSubject
+						Camera.Focus = Config.focus
+						Camera.FieldOfView = Config.fieldOfView
+					end
+					Config = nil
+				end
+				Object = nil
 				Flag1 = false
 				v1 = nil
 				v2 = nil
 				Flag2 = false
 				Count = 0
-				IsRecordedPovViewmodel = false
+				IsRECORDEDPOVVIEWMODEL = false
 				Count1 = 0
 				NewRecordedReticleAlignment.clear()
 				Flag3 = false
@@ -572,20 +628,20 @@ return {
 				return Flag1
 			end,
 			noteAppliedProjection = function()
-				-- upvalues: Flag2 (ref), Workspace (upval), findRecordedCamera (copy), v2 (ref), Flag1 (ref), isUnsetFocus (copy)
+				-- upvalues: Flag2 (ref), Workspace (upval), findRecordedCamera (copy), v2 (ref), Flag1 (ref)
 				if not Flag2 then return end
 				local CurrentCamera = Workspace.CurrentCamera
 				
 				if CurrentCamera == nil or findRecordedCamera(CurrentCamera) ~= CurrentCamera then return end
 				local Focus = CurrentCamera.Focus
-				local Data = {
+				local config = {
 					camera = CurrentCamera,
 					cframe = CurrentCamera.CFrame,
-					focus = if IsUnsetFocus then CurrentCamera.CFrame else Focus,
+					focus = if IsFocusMatch then CurrentCamera.CFrame else Focus,
 					fieldOfView = CurrentCamera.FieldOfView
 				}
-				local IsUnsetFocus: boolean = isUnsetFocus(Focus)
-				v2 = Data
+				local IsFocusMatch: boolean = Focus == CFrame.new() or Focus == CFrame.new(0, 0, -5)
+				v2 = config
 				
 				if not Flag1 then
 					Flag1 = true

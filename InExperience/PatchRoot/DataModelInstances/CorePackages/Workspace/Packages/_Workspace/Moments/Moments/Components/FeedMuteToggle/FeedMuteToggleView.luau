@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -22,9 +19,5 @@ return function(Frame)
 		testId = if IsPlayButton then "--moments-feed-mute-toggle" else "--moments-feed-mute-toggle-under-more"
 	})
 	
-	if IsPlayButton then
-		return ReactModule.createElement(View, { tag = "auto-xy radius-circle bg-over-media-0" }, { Button = Element })
-	else
-		return Element
-	end
+	return if IsPlayButton then ReactModule.createElement(View, { tag = "auto-xy radius-circle bg-over-media-0" }, { Button = Element }) else Element
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
-
-local Parent = script:FindFirstAncestor("ProfileCard").Parent
+﻿local Parent = script:FindFirstAncestor("ProfileCard").Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -34,23 +31,14 @@ return ReactModule.memo(function(p1)
 		return p2.getShowUncheckedBadge()
 	end) else nil
 	local LocalUserModel = p1.localUserModel
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: LocalUserModel (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (upval), p1 (copy)
-		if LocalUserModel and LocalUserModel.id then
-			return GetStandardSizeAvatarHeadShotRbxthumbFunction(LocalUserModel.id, p1.useProfileFrameThumbnail == true)
-		else
-			return nil
-		end
-	end, { LocalUserModel, p1.useProfileFrameThumbnail })
-	local UseMemoResult1 = ReactModule.useMemo(function(): boolean
+	local UseMemoResult = ReactModule.useMemo(function(): boolean
 		-- upvalues: LocalUserModel (copy)
 		return LocalUserModel and LocalUserModel.membership == Enum.MembershipType.Premium
 	end, { LocalUserModel })
 	local Size1000 = if p1.isCompact then UseTokensResult.Size.Size_1000 else UseTokensResult.Size.Size_1600
 	local Name = LocalUserModel and LocalUserModel.name or ""
-	local DisplayName = LocalUserModel and LocalUserModel.displayName or ""
 	local IsIsRobloxSubscriber: boolean = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber == true else false
-	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (UseMemoResult1 and not IsIsRobloxSubscriber)
+	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (UseMemoResult and not IsIsRobloxSubscriber)
 	local OnProfileActivatedFunction = p1.onProfileActivated
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: OnProfileActivatedFunction (copy)
@@ -67,7 +55,10 @@ return ReactModule.memo(function(p1)
 		Size = UDim2.fromOffset(Size1000, Size1000),
 		BackgroundColor3 = UseTokensResult.Color.Common.Shimmer.Color3,
 		BackgroundTransparency = UseTokensResult.Color.Common.Shimmer.Transparency,
-		Image = UseMemoResult,
+		Image = ReactModule.useMemo(function()
+			-- upvalues: LocalUserModel (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (upval), p1 (copy)
+			return if LocalUserModel and LocalUserModel.id then GetStandardSizeAvatarHeadShotRbxthumbFunction(LocalUserModel.id, p1.useProfileFrameThumbnail == true) else nil
+		end, { LocalUserModel, p1.useProfileFrameThumbnail }),
 		cornerRadius = UDim.new(0.5, 0)
 	})
 	
@@ -137,7 +128,7 @@ return ReactModule.memo(function(p1)
 							["size-0-500 auto-x"] = IsProfileHandleEnabled,
 							["shrink text-truncate-split"] = FFlagEnableFlyoutUncheckedBadge
 						},
-						Text = DisplayName
+						Text = LocalUserModel and LocalUserModel.displayName or ""
 					}),
 					PremiumIcon = if NoIsIsRobloxSubscriber then ReactModule.createElement(Icon, {
 						LayoutOrder = 2,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local ReactModule = require(MomentsCreation.Parent.React)
 local UseEffectFunction = ReactModule.useEffect
 local ConstantsModule = require(MomentsCreation.Constants)
@@ -10,35 +7,35 @@ local SegmentSelectorWidth = ConstantsModule.AudioWaveform.SegmentSelectorWidth
 local WaveformWidth = ConstantsModule.AudioWaveform.WaveformWidth
 local WaveformPadding = ConstantsModule.AudioWaveform.WaveformPadding
 
-local function assetIdAsContent(p1): string --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): string
 	return `rbxassetid://{p1}`
 end
 
 local function normalizeWaveform(List)
 	local Largest = 0
-	local Largests = {}
+	local List1 = {}
 	
-	for _, Value in List do
-		local Largest1 = math.max(0, Value)
-		table.insert(Largests, Largest1)
+	for _, value in List do
+		local Largest1 = math.max(0, value)
+		table.insert(List1, Largest1)
 		Largest = math.max(Largest, Largest1)
 	end
 	if Largest == 0 then
-		return Largests
+		return List1
 	end
-	local List1 = {}
+	local List2 = {}
 	
-	for _, Largest2 in Largests do
-		table.insert(List1, Largest2 / Largest)
+	for _, value1 in List1 do
+		table.insert(List2, value1 / Largest)
 	end
-	return List1
+	return List2
 end
 
 return function(p1, p2)
-	-- upvalues: ReactModule (copy), UseEffectFunction (copy), SegmentSelectorWidth (copy), WaveformWidth (copy), WaveformPadding (copy), LocalPlayer (copy), normalizeWaveform (copy), assetIdAsContent (copy)
+	-- upvalues: ReactModule (copy), UseEffectFunction (copy), SegmentSelectorWidth (copy), WaveformWidth (copy), WaveformPadding (copy), LocalPlayer (copy), normalizeWaveform (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState({})
 	UseEffectFunction(function()
-		-- upvalues: UseStateResult2 (copy), p2 (copy), SegmentSelectorWidth (upval), WaveformWidth (upval), WaveformPadding (upval), p1 (copy), LocalPlayer (upval), normalizeWaveform (upval), assetIdAsContent (upval)
+		-- upvalues: UseStateResult2 (copy), p2 (copy), SegmentSelectorWidth (upval), WaveformWidth (upval), WaveformPadding (upval), p1 (copy), LocalPlayer (upval), normalizeWaveform (upval)
 		UseStateResult2({})
 		
 		if p2 <= 0 then
@@ -48,7 +45,7 @@ return function(p1, p2)
 		local AudioWaveform = Instance.new("Folder")
 		AudioWaveform.Name = "AudioWaveform"
 		local AudioPlayer = Instance.new("AudioPlayer")
-		AudioPlayer.Asset = assetIdAsContent(p1)
+		AudioPlayer.Asset = `rbxassetid://{p1}`
 		AudioPlayer.Parent = AudioWaveform
 		AudioWaveform.Parent = LocalPlayer:WaitForChild("PlayerGui")
 		local Flag = false
@@ -66,6 +63,8 @@ return function(p1, p2)
 						UseStateResult2((normalizeWaveform(Result)))
 					end
 				end)
+				
+				return
 			end
 		end)
 		

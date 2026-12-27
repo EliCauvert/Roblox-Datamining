@@ -1,26 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local ReactModule = require(Parent.React)
-local ReactUtilsModule = require(Parent.ReactUtils)
 local UserLibModule = require(Parent.UserLib)
 local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthumbWithTypeSizeAndOptions
 local Constants = UserLibModule.Utils.Constants
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FFlagAddCommunityDeactivatedToJoinPrompt = require(Parent.SharedFlags).FFlagAddCommunityDeactivatedToJoinPrompt
 local UseContextFunction = ReactModule.useContext
-local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
+local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
 local EnumsModule = require(Parent.ProfilePlatform.Enums)
 local FetchGroupDetailsModule = require(Groups.Common.fetchGroupDetails)
 local PostJoinGroupModule = require(Groups.Common.postJoinGroup)
 local FetchGroupActionsModule = require(Groups.Common.fetchGroupActions)
 local ServiceOverrideContextModule = require(Groups.Components.CoreUI.ServiceOverrideContext)
 local _ = require(Groups.Common.Types)
-local ThumbnailSize = require(Groups.Common.constants).THUMBNAIL_SIZE
+local THUMBNAILSIZE = require(Groups.Common.constants).THUMBNAIL_SIZE
 
 local function parseMembershipStatusFromActions(Actions)
 	-- upvalues: EnumsModule (copy)
@@ -66,7 +62,7 @@ local function buildGroupJoinPromptData(p1)
 end
 
 return function(p1)
-	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), UseContextFunction (copy), ServiceOverrideContextModule (copy), UseLocalizationFunction (copy), FFlagAddCommunityDeactivatedToJoinPrompt (copy), ReactModule (copy), PostJoinGroupModule (copy), FetchGroupActionsModule (copy), parseMembershipStatusFromActions (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), ThumbnailSize (copy), FetchGroupDetailsModule (copy), buildGroupJoinPromptData (copy), UseEventConnectionFunction (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), UseContextFunction (copy), ServiceOverrideContextModule (copy), UseLocalizationFunction (copy), FFlagAddCommunityDeactivatedToJoinPrompt (copy), ReactModule (copy), PostJoinGroupModule (copy), FetchGroupActionsModule (copy), parseMembershipStatusFromActions (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy), THUMBNAILSIZE (copy), FetchGroupDetailsModule (copy), buildGroupJoinPromptData (copy), UseEventConnectionFunction (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseContextResult = UseContextFunction(ServiceOverrideContextModule)
 	local GroupService = UseContextResult.groupService
@@ -84,35 +80,36 @@ return function(p1)
 	})
 	local UseRefResult = ReactModule.useRef(nil)
 	
-	local function closePrompt() --[[ Line: 129 | Recovered 3 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: UseRefResult (copy), p1 (copy)
 		UseRefResult.current = nil
 		p1.closePrompt()
 	end
 	
 	local UseResult = ReactModule.useCallback(function(GroupId, ErrorMessage, Title)
-		-- upvalues: GroupService (copy), GuiService (copy), UseRefResult (copy), p1 (copy), closePrompt (copy)
+		-- upvalues: GroupService (copy), GuiService (copy), UseRefResult (copy), p1 (copy)
 		GroupService:PromptJoinCompleted(GroupId, false, Enum.GroupMembershipStatus.None, ErrorMessage)
 		GuiService:SendNotification({
 			Icon = "rbxasset://textures/ui/ErrorIcon.png",
 			Title = Title
 		})
-		closePrompt()
+		UseRefResult.current = nil
+		p1.closePrompt()
 	end, { GroupService, GuiService, p1.closePrompt })
 	local UseResult1 = ReactModule.useCallback(function(p2, p3, p4, p5)
 		-- upvalues: UseLocalizationResult (copy), UseResult (copy)
 		UseResult(p2, p4, if p5 then UseLocalizationResult.notificationFailedToLoad elseif p3 then UseLocalizationResult.notificationFailedToJoin else UseLocalizationResult.notificationFailedToFollow)
 	end, { UseResult })
 	local UseResult2 = ReactModule.useCallback(function(GroupId, GroupJoinPromptData)
-		-- upvalues: PostJoinGroupModule (upval), UseRoactServiceResult (copy), FetchGroupActionsModule (upval), UseResult1 (copy), parseMembershipStatusFromActions (upval), UseLocalizationResult (copy), GroupService (copy), UseRefResult (copy), p1 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), ThumbnailSize (upval), GuiService (copy), closePrompt (copy)
+		-- upvalues: PostJoinGroupModule (upval), UseRoactServiceResult (copy), FetchGroupActionsModule (upval), UseResult1 (copy), parseMembershipStatusFromActions (upval), UseLocalizationResult (copy), GroupService (copy), UseRefResult (copy), p1 (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), THUMBNAILSIZE (upval), GuiService (copy)
 		return function()
-			-- upvalues: GroupJoinPromptData (copy), PostJoinGroupModule (upval), UseRoactServiceResult (upval), GroupId (copy), FetchGroupActionsModule (upval), UseResult1 (upval), parseMembershipStatusFromActions (upval), UseLocalizationResult (upval), GroupService (upval), UseRefResult (upval), p1 (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), ThumbnailSize (upval), GuiService (upval), closePrompt (upval)
+			-- upvalues: GroupJoinPromptData (copy), PostJoinGroupModule (upval), UseRoactServiceResult (upval), GroupId (copy), FetchGroupActionsModule (upval), UseResult1 (upval), parseMembershipStatusFromActions (upval), UseLocalizationResult (upval), GroupService (upval), UseRefResult (upval), p1 (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), THUMBNAILSIZE (upval), GuiService (upval)
 			local NoGroupJoinPromptData = not GroupJoinPromptData or GroupJoinPromptData.hasSocialModules == nil or GroupJoinPromptData.hasSocialModules
 			local GroupName = GroupJoinPromptData and GroupJoinPromptData.groupName or ""
 			PostJoinGroupModule(UseRoactServiceResult, GroupId):andThen(function()
-				-- upvalues: FetchGroupActionsModule (upval), UseRoactServiceResult (upval), GroupId (upval), UseResult1 (upval), NoGroupJoinPromptData (copy), parseMembershipStatusFromActions (upval), UseLocalizationResult (upval), GroupService (upval), UseRefResult (upval), p1 (upval), GroupName (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), ThumbnailSize (upval), GuiService (upval), closePrompt (upval)
+				-- upvalues: FetchGroupActionsModule (upval), UseRoactServiceResult (upval), GroupId (upval), UseResult1 (upval), NoGroupJoinPromptData (copy), parseMembershipStatusFromActions (upval), UseLocalizationResult (upval), GroupService (upval), UseRefResult (upval), p1 (upval), GroupName (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), THUMBNAILSIZE (upval), GuiService (upval)
 				return FetchGroupActionsModule(UseRoactServiceResult, GroupId):andThen(function(Result)
-					-- upvalues: UseResult1 (upval), GroupId (upval), NoGroupJoinPromptData (upval), parseMembershipStatusFromActions (upval), UseLocalizationResult (upval), GroupService (upval), UseRefResult (upval), p1 (upval), GroupName (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), ThumbnailSize (upval), GuiService (upval), closePrompt (upval)
+					-- upvalues: UseResult1 (upval), GroupId (upval), NoGroupJoinPromptData (upval), parseMembershipStatusFromActions (upval), UseLocalizationResult (upval), GroupService (upval), UseRefResult (upval), p1 (upval), GroupName (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), THUMBNAILSIZE (upval), GuiService (upval)
 					if Result.errors then
 						UseResult1(GroupId, NoGroupJoinPromptData, "Network error on join prompt: Some group components failed to load", false)
 						
@@ -135,10 +132,11 @@ return function(p1)
 						Text = UseLocalizationResult.notificationJoinRequestPending
 					end
 					GroupService:PromptJoinCompleted(GroupId, true, JoinRequestPending, "")
-					closePrompt()
+					UseRefResult.current = nil
+					p1.closePrompt()
 					GuiService:SendNotification({
 						Title = string.gsub(Text, "{groupName}", GroupName),
-						Icon = GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(GroupId), Constants.RbxthumbTypes.GroupIcon, ThumbnailSize)
+						Icon = GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(GroupId), Constants.RbxthumbTypes.GroupIcon, THUMBNAILSIZE)
 					})
 				end, function(p2)
 					-- upvalues: UseResult1 (upval), GroupId (upval), NoGroupJoinPromptData (upval)
@@ -154,16 +152,17 @@ return function(p1)
 		GuiService, p1.closePrompt
 	})
 	local UseResult3 = ReactModule.useCallback(function(GroupId, GroupJoinPromptData)
-		-- upvalues: GroupService (copy), UseRefResult (copy), p1 (copy), closePrompt (copy)
+		-- upvalues: GroupService (copy), UseRefResult (copy), p1 (copy)
 		return function()
-			-- upvalues: GroupJoinPromptData (copy), GroupService (upval), GroupId (copy), UseRefResult (upval), p1 (upval), closePrompt (upval)
-			local Enabled: boolean = if GroupJoinPromptData and GroupJoinPromptData.isAlreadyMember then true else false
-			local Enabled1: boolean = if GroupJoinPromptData and GroupJoinPromptData.hasPendingRequest then true else false
-			GroupService:PromptJoinCompleted(GroupId, true, if Enabled then Enum.GroupMembershipStatus.AlreadyMember elseif Enabled1 then Enum.GroupMembershipStatus.JoinRequestPending else Enum.GroupMembershipStatus.None, "")
-			closePrompt()
+			-- upvalues: GroupJoinPromptData (copy), GroupService (upval), GroupId (copy), UseRefResult (upval), p1 (upval)
+			local v1: boolean = if GroupJoinPromptData and GroupJoinPromptData.isAlreadyMember then true else false
+			local v2: boolean = if GroupJoinPromptData and GroupJoinPromptData.hasPendingRequest then true else false
+			GroupService:PromptJoinCompleted(GroupId, true, if v1 then Enum.GroupMembershipStatus.AlreadyMember elseif v2 then Enum.GroupMembershipStatus.JoinRequestPending else Enum.GroupMembershipStatus.None, "")
+			UseRefResult.current = nil
+			p1.closePrompt()
 		end
 	end, { GroupService, p1.closePrompt })
-	local UseResult4 = ReactModule.useCallback(function(p2)
+	UseEventConnectionFunction(GroupService.ShowJoinPrompt, (ReactModule.useCallback(function(p2)
 		-- upvalues: UseRefResult (copy), UseResult2 (copy), UseResult3 (copy), p1 (copy), FetchGroupDetailsModule (upval), UseRoactServiceResult (copy), FFlagAddCommunityDeactivatedToJoinPrompt (upval), UseResult1 (copy), UseResult (copy), UseLocalizationResult (copy), buildGroupJoinPromptData (upval)
 		local Current = {}
 		UseRefResult.current = Current
@@ -187,6 +186,7 @@ return function(p1)
 					
 					return
 				end
+				return
 			elseif HasNextEntry then
 				if HasCommunityDeactivated then
 					if UseRefResult.current == Current then
@@ -194,35 +194,43 @@ return function(p1)
 						
 						return
 					end
+					return
 				elseif HasCommunityLocked then
 					if UseRefResult.current == Current then
 						UseResult(p2, "Group is currently moderated", UseLocalizationResult.notificationGroupModerated)
 						
 						return
 					end
+					return
 				elseif UseRefResult.current == Current then
 					local GroupJoinPromptData = buildGroupJoinPromptData(Result)
 					p1.openGroupJoinPrompt(p2, GroupJoinPromptData, {
 						onJoin = UseResult2(p2, GroupJoinPromptData),
 						onClose = UseResult3(p2, GroupJoinPromptData)
 					})
+					
+					return
 				else
 					return
 				end
 			elseif UseRefResult.current == Current then
 				UseResult(p2, "Group does not exist", UseLocalizationResult.notificationGroupDoesNotExist)
+				
+				return
+			else
 			end
 		end, function(p3)
 			-- upvalues: UseRefResult (upval), Current (copy), UseResult (upval), p2 (copy), UseLocalizationResult (upval)
 			if UseRefResult.current == Current then
 				UseResult(p2, "Network error on join prompt: " .. p3.StatusMessage, UseLocalizationResult.notificationFailedToLoad)
+				
+				return
 			end
 		end)
 	end, {
 		p1.openGroupJoinPrompt, UseRoactServiceResult, UseLocalizationResult,
 		UseResult2, UseResult3, UseResult, UseResult1
-	})
-	UseEventConnectionFunction(GroupService.ShowJoinPrompt, UseResult4)
+	})))
 	
 	return ReactModule.createElement(ReactModule.Fragment, {}, {})
 end

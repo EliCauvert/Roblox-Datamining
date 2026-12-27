@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
+﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local Parent = TrustedContacts.Parent
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -30,39 +27,13 @@ local function TrustedFriendsVPCPrologue(p1)
 		-- upvalues: p1 (copy)
 		p1.externalNavigation.closeModal()
 	end, { p1.externalNavigation })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), UseResult (copy)
-		FireAnalyticsEventFunction(EventNames.TrustedFriendsVPCCancelClicked)
-		UseResult()
-	end, { UseResult, FireAnalyticsEventFunction })
-	local UseResult2 = ReactModule.useCallback(function(_, _)
+	local UseResult1 = ReactModule.useCallback(function(_, _)
 		-- upvalues: FFlagTCUpdateProfileCTAButton (upval), p1 (copy)
 		if FFlagTCUpdateProfileCTAButton and p1.completionCallback then
 			p1.completionCallback()
 		end
 	end, {
 		if FFlagTCUpdateProfileCTAButton then p1.completionCallback else nil
-	})
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), UseResult (copy), p1 (copy), UseResult2 (copy), Contexts (upval), FStringConnectionGraphCoreAmpNameSpace (upval)
-		FireAnalyticsEventFunction(EventNames.TrustedFriendsVPCAskClicked)
-		UseResult()
-		p1.externalNavigation.openAmpWizard({
-			featureName = "TriggerTrustedFriendVPCRecourse",
-			completionCallback = UseResult2,
-			recourseData = { targetUserId = p1.userId },
-			entryPointEventCtx = Contexts.TrustedFriendsVPCPrologue,
-			extraParameters = {
-				{ name = "targetUser", type = "UserId", value = p1.userId }
-			},
-			nameSpace = FStringConnectionGraphCoreAmpNameSpace
-		})
-	end, {
-		FireAnalyticsEventFunction,
-		UseResult,
-		p1.externalNavigation,
-		p1.userId,
-		UseResult2
 	})
 	
 	return ReactModule.createElement(Dialog.Root, { size = DialogSize.Small }, {
@@ -79,12 +50,36 @@ local function TrustedFriendsVPCPrologue(p1)
 				{
 					text = UseLocalizationResult.ask,
 					variant = ButtonVariant.Emphasis,
-					onActivated = UseResult3
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), UseResult (copy), p1 (copy), UseResult1 (copy), Contexts (upval), FStringConnectionGraphCoreAmpNameSpace (upval)
+						FireAnalyticsEventFunction(EventNames.TrustedFriendsVPCAskClicked)
+						UseResult()
+						p1.externalNavigation.openAmpWizard({
+							featureName = "TriggerTrustedFriendVPCRecourse",
+							completionCallback = UseResult1,
+							recourseData = { targetUserId = p1.userId },
+							entryPointEventCtx = Contexts.TrustedFriendsVPCPrologue,
+							extraParameters = {
+								{ name = "targetUser", type = "UserId", value = p1.userId }
+							},
+							nameSpace = FStringConnectionGraphCoreAmpNameSpace
+						})
+					end, {
+						FireAnalyticsEventFunction,
+						UseResult,
+						p1.externalNavigation,
+						p1.userId,
+						UseResult1
+					})
 				},
 				{
 					text = UseLocalizationResult.cancel,
 					variant = ButtonVariant.Standard,
-					onActivated = UseResult1
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: FireAnalyticsEventFunction (copy), EventNames (upval), UseResult (copy)
+						FireAnalyticsEventFunction(EventNames.TrustedFriendsVPCCancelClicked)
+						UseResult()
+					end, { UseResult, FireAnalyticsEventFunction })
 				}
 			}
 		})

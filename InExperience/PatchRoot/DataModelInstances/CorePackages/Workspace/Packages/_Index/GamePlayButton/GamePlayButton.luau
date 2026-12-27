@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local _ = require(script.PlayButtonTypes)
+﻿local _ = require(script.PlayButtonTypes)
 local _ = require(script.usePlayButtonState)
-local FFlagEnablePlayWithRewardComponent = require(script.Parent.SharedFlags).FFlagEnablePlayWithRewardComponent
 
 return {
 	Flags = require(script.Flags),
@@ -22,7 +18,7 @@ return {
 	usePlayButtonState = require(script.usePlayButtonState),
 	usePlayButtonContextualMessage = require(script.usePlayButtonContextualMessage),
 	PlayButtonContextualMessageImpressionsDetector = require(script.PlayButtonContextualMessageImpressionsDetector),
-	usePlayButtonLaunchGame = if FFlagEnablePlayWithRewardComponent then require(script.PlayButtonLaunchChecks.usePlayButtonLaunchGame) else nil,
+	usePlayButtonLaunchGame = if require(script.Parent.SharedFlags).FFlagEnablePlayWithRewardComponent then require(script.PlayButtonLaunchChecks.usePlayButtonLaunchGame) else nil,
 	LaunchUnlessNotPlayable = require(script.LaunchUnlessNotPlayable),
 	["jest.config"] = script["jest.config"]
 }

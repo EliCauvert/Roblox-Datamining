@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local HorizontalPageMargin = require(Parent.UIBlox).App.Container.HorizontalPageMargin
@@ -31,22 +28,18 @@ return function(p1)
 		})
 	end)
 	
-	if FFlagAXEnableProfileTab and UseIsMeTabModuleResult then
-		return ReactModule.createElement(CTAButtonsRowModule, {
-			buttonList = UseMapJsonToButtonListModuleResult,
-			layoutOrder = p1.layoutOrder
+	return if FFlagAXEnableProfileTab and UseIsMeTabModuleResult then ReactModule.createElement(CTAButtonsRowModule, {
+		buttonList = UseMapJsonToButtonListModuleResult,
+		layoutOrder = p1.layoutOrder
+	}) else ReactModule.createElement(HorizontalPageMargin, {
+		backgroundTransparency = 1,
+		useAutomaticSizing = true,
+		size = UDim2.new(1, 0, 0, 0),
+		layoutOrder = p1.layoutOrder
+	}, {
+		Content = ReactModule.createElement(CTAButtonsRowModule, {
+			layoutOrder = 1,
+			buttonList = UseMapJsonToButtonListModuleResult
 		})
-	else
-		return ReactModule.createElement(HorizontalPageMargin, {
-			backgroundTransparency = 1,
-			useAutomaticSizing = true,
-			size = UDim2.new(1, 0, 0, 0),
-			layoutOrder = p1.layoutOrder
-		}, {
-			Content = ReactModule.createElement(CTAButtonsRowModule, {
-				layoutOrder = 1,
-				buttonList = UseMapJsonToButtonListModuleResult
-			})
-		})
-	end
+	})
 end

@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local ConstantsModule = require(InExperienceShop.Constants)
 local _ = require(InExperienceShop.Types)
 
-local function formatCurrencyAmountStr(CurrencySymbol, Amount): string --[[ Line: 10 | Recovered 1 call inlined by the compiler ]]
-	return CurrencySymbol .. string.format("%.2f", Amount)
+local function _(Text, p1): string
+	return Text .. string.format("%.2f", p1)
 end
 
-local function warnParseFailure(p1, Text) --[[ Line: 14 | Recovered 5 calls inlined by the compiler ]]
+local _ = function(p1, Text)
 	warn("[Shop] toRobuxPackageItem failed (" .. Text .. ") id=" .. tostring(p1.id))
 end
 
-local function parseBonusItem(p1) --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	local BonusItem = p1.bonusItem
 	
 	if BonusItem == nil then
@@ -29,14 +26,14 @@ end
 
 return {
 	toRobuxPackageItem = function(p1)
-		-- upvalues: ConstantsModule (copy), parseBonusItem (copy), warnParseFailure (copy), formatCurrencyAmountStr (copy)
+		-- upvalues: ConstantsModule (copy)
 		if p1.type ~= "Robux" then
 			return nil
 		end
 		local Info = p1.info
 		
 		if Info == nil then
-			warnParseFailure(p1, "missing info")
+			warn("[Shop] toRobuxPackageItem failed (" .. "missing info" .. ") id=" .. tostring(p1.id))
 			
 			return nil
 		end
@@ -46,38 +43,48 @@ return {
 		local Price = Info.price
 		
 		if typeof(Robux) ~= "number" or typeof(ProductId) ~= "number" then
-			warnParseFailure(p1, "invalid robux or productId")
+			warn("[Shop] toRobuxPackageItem failed (" .. "invalid robux or productId" .. ") id=" .. tostring(p1.id))
 			
 			return nil
 		end
 		if typeof(ProviderProductId) ~= "string" or ProviderProductId == "" then
-			warnParseFailure(p1, "missing providerProductId")
+			warn("[Shop] toRobuxPackageItem failed (" .. "missing providerProductId" .. ") id=" .. tostring(p1.id))
 			
 			return nil
 		end
 		if Price == nil or typeof(Price.amount) ~= "number" then
-			warnParseFailure(p1, "missing price.amount")
+			warn("[Shop] toRobuxPackageItem failed (" .. "missing price.amount" .. ") id=" .. tostring(p1.id))
 			
 			return nil
 		end
 		local Currency = Price.currency
 		
 		if Currency == nil or typeof(Currency.currencySymbol) ~= "string" or Currency.currencySymbol == "" then
-			warnParseFailure(p1, "missing price.currency.currencySymbol")
+			warn("[Shop] toRobuxPackageItem failed (" .. "missing price.currency.currencySymbol" .. ") id=" .. tostring(p1.id))
 			
 			return nil
 		end
-		local Data = {
+		local config = {
 			id = tostring(p1.id),
 			robuxAmount = Robux,
-			currencyAmountStr = formatCurrencyAmountStr(Currency.currencySymbol, Price.amount),
+			currencyAmountStr = Currency.currencySymbol .. string.format("%.2f", Price.amount),
 			robuxImage = ConstantsModule.ROBUX_PACKAGE_IMAGE,
 			productId = ProductId,
 			mobileProductId = ProviderProductId
 		}
-		local ParseBonusItemResult = parseBonusItem(p1)
-		Data.bonusItem = ParseBonusItemResult
+		local BonusItem = p1.bonusItem
+		local BonusItem1 = nil
 		
-		return Data
+		if BonusItem == nil then
+			BonusItem1 = nil
+		elseif BonusItem.type == "GamePass" then
+			BonusItem1 = BonusItem
+		else
+			warn("[Shop] toRobuxPackageItem ignored bonusItem with invalid type=" .. tostring(BonusItem.type) .. " id=" .. tostring(p1.id))
+			BonusItem1 = nil
+		end
+		config.bonusItem = BonusItem1
+		
+		return config
 	end
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.9ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
@@ -14,7 +11,7 @@ while LocalPlayer == nil do
 	LocalPlayer = Players.LocalPlayer
 end
 local PlayerGui = CoreUtilityModule.waitForChildOfClass(LocalPlayer, "PlayerGui")
-local Map = {
+local config = {
 	[Enum.KeyCode.Backspace] = "rbxasset://textures/ui/Controls/backspace.png",
 	[Enum.KeyCode.Return] = "rbxasset://textures/ui/Controls/return.png",
 	[Enum.KeyCode.LeftShift] = "rbxasset://textures/ui/Controls/shift.png",
@@ -23,19 +20,19 @@ local Map = {
 }
 
 if UserInputService:GetPlatform() == Enum.Platform.OSX then
-	Map[Enum.KeyCode.LeftMeta] = "rbxasset://textures/ui/Controls/command.png"
-	Map[Enum.KeyCode.RightMeta] = "rbxasset://textures/ui/Controls/command.png"
-	Map[Enum.KeyCode.LeftAlt] = "rbxasset://textures/ui/Controls/option.png"
-	Map[Enum.KeyCode.RightAlt] = "rbxasset://textures/ui/Controls/option.png"
+	config[Enum.KeyCode.LeftMeta] = "rbxasset://textures/ui/Controls/command.png"
+	config[Enum.KeyCode.RightMeta] = "rbxasset://textures/ui/Controls/command.png"
+	config[Enum.KeyCode.LeftAlt] = "rbxasset://textures/ui/Controls/option.png"
+	config[Enum.KeyCode.RightAlt] = "rbxasset://textures/ui/Controls/option.png"
 end
-local Map1 = {
+local config1 = {
 	["'"] = "rbxasset://textures/ui/Controls/apostrophe.png",
 	[","] = "rbxasset://textures/ui/Controls/comma.png",
 	["`"] = "rbxasset://textures/ui/Controls/graveaccent.png",
 	["."] = "rbxasset://textures/ui/Controls/period.png",
 	[" "] = "rbxasset://textures/ui/Controls/spacebar.png"
 }
-local Map2 = {
+local config2 = {
 	[Enum.KeyCode.LeftControl] = "Ctrl",
 	[Enum.KeyCode.RightControl] = "Ctrl",
 	[Enum.KeyCode.LeftAlt] = "Alt",
@@ -59,7 +56,7 @@ local Map2 = {
 	[Enum.KeyCode.Insert] = "Ins",
 	[Enum.KeyCode.Delete] = "Del"
 }
-local Map3 = {
+local config3 = {
 	[Enum.KeyCode.LeftControl] = 12,
 	[Enum.KeyCode.RightControl] = 12,
 	[Enum.KeyCode.LeftAlt] = 12,
@@ -81,7 +78,7 @@ local _TweenInfo = TweenInfo.new(0.06, Enum.EasingStyle.Linear, Enum.EasingDirec
 local _TweenInfo1 = TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local _TweenInfo2 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
-local function getScreenGui() --[[ Line: 99 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: PlayerGui (copy)
 	local ProximityPrompts = PlayerGui:FindFirstChild("ProximityPrompts")
 	
@@ -95,11 +92,11 @@ local function getScreenGui() --[[ Line: 99 | Recovered 2 calls inlined by the c
 	return ProximityPrompts
 end
 
-local function createProgressBarGradient(Frame, Enabled, List, List1)
+local function createProgressBarGradient(Frame, p1, List, List1)
 	-- upvalues: TweenService (copy), _TweenInfo (copy)
 	local Frame1 = Instance.new("Frame")
 	Frame1.Size = UDim2.fromScale(0.5, 1)
-	Frame1.Position = UDim2.fromScale(if Enabled then 0 else 0.5, 0)
+	Frame1.Position = UDim2.fromScale(if p1 then 0 else 0.5, 0)
 	Frame1.BackgroundTransparency = 1
 	Frame1.ClipsDescendants = true
 	Frame1.Visible = false
@@ -107,7 +104,7 @@ local function createProgressBarGradient(Frame, Enabled, List, List1)
 	local Image = Instance.new("ImageLabel")
 	Image.BackgroundTransparency = 1
 	Image.Size = UDim2.fromScale(2, 1)
-	Image.Position = UDim2.fromScale(if Enabled then 0 else -1, 0)
+	Image.Position = UDim2.fromScale(if p1 then 0 else -1, 0)
 	Image.Image = "rbxasset://textures/ui/Controls/RadialFill.png"
 	Image.Parent = Frame1
 	local Gradient = Instance.new("UIGradient")
@@ -117,7 +114,7 @@ local function createProgressBarGradient(Frame, Enabled, List, List1)
 		NumberSequenceKeypoint.new(0.51, 1),
 		NumberSequenceKeypoint.new(1, 1)
 	})
-	Gradient.Rotation = if Enabled then 180 else 0
+	Gradient.Rotation = if p1 then 180 else 0
 	Gradient.Parent = Image
 	table.insert(List, TweenService:Create(Image, _TweenInfo, { ImageTransparency = 1 }))
 	table.insert(List1, TweenService:Create(Image, _TweenInfo, { ImageTransparency = 0 }))
@@ -151,7 +148,7 @@ local function createCircularProgressBar(CreateResults, CreateResults1)
 end
 
 local function createPrompt(Prompt, ProximityPromptInputType, Parent)
-	-- upvalues: _Color3 (copy), TweenService (copy), _TweenInfo2 (copy), AppFonts (copy), _Color3_1 (copy), _Color3_2 (copy), _TweenInfo (copy), UserInputService (copy), Map (copy), Map1 (copy), Map2 (copy), Map3 (copy), createCircularProgressBar (copy), _TweenInfo1 (copy), RunService (copy)
+	-- upvalues: _Color3 (copy), TweenService (copy), _TweenInfo2 (copy), AppFonts (copy), _Color3_1 (copy), _Color3_2 (copy), _TweenInfo (copy), UserInputService (copy), config (copy), config1 (copy), config2 (copy), config3 (copy), createCircularProgressBar (copy), _TweenInfo1 (copy), RunService (copy)
 	local CreateResults = {}
 	local CreateResults1 = {}
 	local CreateResults2 = {}
@@ -292,13 +289,13 @@ local function createPrompt(Prompt, ProximityPromptInputType, Parent)
 		table.insert(CreateResults2, TweenService:Create(ButtonImage, _TweenInfo, { ImageTransparency = 1 }))
 		table.insert(CreateResults3, TweenService:Create(ButtonImage, _TweenInfo, { ImageTransparency = 0 }))
 		local StringForKeyCode = UserInputService:GetStringForKeyCode(Prompt.KeyboardKeyCode)
-		local Entry1 = Map[Prompt.KeyboardKeyCode]
+		local Entry1 = config[Prompt.KeyboardKeyCode]
 		
 		if Entry1 == nil then
-			Entry1 = Map1[StringForKeyCode]
+			Entry1 = config1[StringForKeyCode]
 		end
 		if Entry1 == nil then
-			local Entry = Map2[Prompt.KeyboardKeyCode]
+			local Entry = config2[Prompt.KeyboardKeyCode]
 			
 			if Entry then
 				StringForKeyCode = Entry
@@ -325,7 +322,7 @@ local function createPrompt(Prompt, ProximityPromptInputType, Parent)
 			ButtonText.Position = UDim2.fromOffset(0, -1)
 			ButtonText.Size = UDim2.fromScale(1, 1)
 			ButtonText.Font = AppFonts.default:getMedium()
-			local Entry = Map3[Prompt.KeyboardKeyCode]
+			local Entry = config3[Prompt.KeyboardKeyCode]
 			
 			if Entry == nil then
 				Entry = 14
@@ -379,34 +376,34 @@ local function createPrompt(Prompt, ProximityPromptInputType, Parent)
 	if Prompt.HoldDuration > 0 then
 		Connection = Prompt.PromptButtonHoldBegan:Connect(function()
 			-- upvalues: CreateResults (copy)
-			for _, CreateResult in ipairs(CreateResults) do
-				CreateResult:Play()
+			for _, createResult in ipairs(CreateResults) do
+				createResult:Play()
 			end
 		end)
 		Connection1 = Prompt.PromptButtonHoldEnded:Connect(function()
 			-- upvalues: CreateResults1 (copy)
-			for _, Value in ipairs(CreateResults1) do
-				Value:Play()
+			for _, value in ipairs(CreateResults1) do
+				value:Play()
 			end
 		end)
 	end
 	TriggeredConnection = Prompt.Triggered:Connect(function()
 		-- upvalues: CreateResults2 (copy)
-		for _, Value in ipairs(CreateResults2) do
-			Value:Play()
+		for _, value in ipairs(CreateResults2) do
+			value:Play()
 		end
 	end)
 	TriggerEndedConnection = Prompt.TriggerEnded:Connect(function()
 		-- upvalues: CreateResults3 (copy)
-		for _, Value in ipairs(CreateResults3) do
-			Value:Play()
+		for _, value in ipairs(CreateResults3) do
+			value:Play()
 		end
 	end)
 	
 	local function updateUIFromPrompt()
 		-- upvalues: Prompt (copy), ActionText (copy), ObjectText (copy), Padding (copy), Prompt1 (copy), RunService (upval), Frame (copy)
 		local X = 72
-		local A = 24
+		local v1 = 24
 		local YOffset: number = if Prompt.ObjectText == nil or Prompt.ObjectText == "" then 0 else 9
 		ActionText.Text = Prompt.ActionText
 		ObjectText.Text = Prompt.ObjectText
@@ -414,7 +411,7 @@ local function createPrompt(Prompt, ProximityPromptInputType, Parent)
 		ActionText.RootLocalizationTable = Prompt.RootLocalizationTable
 		ObjectText.AutoLocalize = Prompt.AutoLocalize
 		ObjectText.RootLocalizationTable = Prompt.RootLocalizationTable
-		local Offset = A - YOffset
+		local Offset = v1 - YOffset
 		
 		if (Prompt.ActionText == nil or Prompt.ActionText == "") and (Prompt.ObjectText == nil or Prompt.ObjectText == "") then
 			Padding.PaddingRight = UDim.new(0, 0)
@@ -444,8 +441,8 @@ local function createPrompt(Prompt, ProximityPromptInputType, Parent)
 		Prompt1.Adornee = Prompt.Parent
 	end)
 	
-	for _, Value in ipairs(CreateResults3) do
-		Value:Play()
+	for _, value in ipairs(CreateResults3) do
+		value:Play()
 	end
 	return function()
 		-- upvalues: Connection (ref), Connection1 (ref), TriggeredConnection (ref), TriggerEndedConnection (ref), ChangedConnection (copy), AncestryChangedConnection (copy), CreateResults2 (copy), Prompt1 (copy)
@@ -460,8 +457,8 @@ local function createPrompt(Prompt, ProximityPromptInputType, Parent)
 		ChangedConnection:Disconnect()
 		AncestryChangedConnection:Disconnect()
 		
-		for _, Value in ipairs(CreateResults2) do
-			Value:Play()
+		for _, value in ipairs(CreateResults2) do
+			value:Play()
 		end
 		wait(0.2)
 		Prompt1.Parent = nil
@@ -502,27 +499,36 @@ local function createIndicator(p1, Parent)
 		Indicator.Adornee = p1.Parent
 	end)
 	
-	for _, Value in ipairs(CreateResults1) do
-		Value:Play()
+	for _, value in ipairs(CreateResults1) do
+		value:Play()
 	end
 	return function()
 		-- upvalues: AncestryChangedConnection (copy), CreateResults (copy), Indicator (copy)
 		AncestryChangedConnection:Disconnect()
 		
-		for _, CreateResult in ipairs(CreateResults) do
-			CreateResult:Play()
+		for _, createResult in ipairs(CreateResults) do
+			createResult:Play()
 		end
 		wait(0.2)
 		Indicator.Parent = nil
 	end
 end
 
-local function onLoad()
-	-- upvalues: ProximityPromptService (copy), PlayerGui (copy), createPrompt (copy), createIndicator (copy), getScreenGui (copy)
+;(function()
+	-- upvalues: ProximityPromptService (copy), PlayerGui (copy), createPrompt (copy), createIndicator (copy)
 	ProximityPromptService.PromptShown:Connect(function(Prompt, ProximityPromptInputType)
-		-- upvalues: PlayerGui (upval), createPrompt (upval), getScreenGui (upval)
+		-- upvalues: PlayerGui (upval), createPrompt (upval)
 		if Prompt.Style == Enum.ProximityPromptStyle.Custom then return end
-		local Prompt1: () -> () = createPrompt(Prompt, ProximityPromptInputType, getScreenGui())
+		local ProximityPrompts = PlayerGui:FindFirstChild("ProximityPrompts")
+		
+		if ProximityPrompts == nil then
+			ProximityPrompts = Instance.new("ScreenGui")
+			ProximityPrompts.Name = "ProximityPrompts"
+			ProximityPrompts.ResetOnSpawn = false
+			ProximityPrompts.Parent = PlayerGui
+			ProximityPrompts.IgnoreGuiInset = true
+		end
+		local Prompt1: () -> () = createPrompt(Prompt, ProximityPromptInputType, ProximityPrompts)
 		local BindableEvent = Instance.new("BindableEvent")
 		local PromptHiddenConnection = Prompt.PromptHidden:Connect(function()
 			-- upvalues: BindableEvent (copy)
@@ -538,9 +544,18 @@ local function onLoad()
 		Prompt1()
 	end)
 	ProximityPromptService.IndicatorShown:Connect(function(p2)
-		-- upvalues: PlayerGui (upval), createIndicator (upval), getScreenGui (upval)
+		-- upvalues: PlayerGui (upval), createIndicator (upval)
 		if p2.Style == Enum.ProximityPromptStyle.Custom then return end
-		local Indicator: () -> () = createIndicator(p2, getScreenGui())
+		local ProximityPrompts = PlayerGui:FindFirstChild("ProximityPrompts")
+		
+		if ProximityPrompts == nil then
+			ProximityPrompts = Instance.new("ScreenGui")
+			ProximityPrompts.Name = "ProximityPrompts"
+			ProximityPrompts.ResetOnSpawn = false
+			ProximityPrompts.Parent = PlayerGui
+			ProximityPrompts.IgnoreGuiInset = true
+		end
+		local Indicator: () -> () = createIndicator(p2, ProximityPrompts)
 		local BindableEvent = Instance.new("BindableEvent")
 		local IndicatorHiddenConnection = p2.IndicatorHidden:Connect(function()
 			-- upvalues: BindableEvent (copy)
@@ -555,6 +570,4 @@ local function onLoad()
 		DestroyingConnection:Disconnect()
 		Indicator()
 	end)
-end
-
-onLoad()
+end)()

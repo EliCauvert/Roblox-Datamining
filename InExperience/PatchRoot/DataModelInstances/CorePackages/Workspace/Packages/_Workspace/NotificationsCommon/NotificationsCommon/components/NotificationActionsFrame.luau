@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Context = Parent.context
-local DependenciesModule = require(Parent.dependencies)
 local ReactModule = require(Parent.Parent.React)
-local UIBlox = DependenciesModule.UIBlox
+local UIBlox = require(Parent.dependencies).UIBlox
 local FoundationModule = require(Parent.Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local TypeModule = require(Parent.type)
@@ -21,28 +17,28 @@ local DefaultButtonHeight = ConstantsModule.DefaultButtonHeight
 local UseNotificationCardStateModule = require(Context.useNotificationCardState)
 local UseNotificationCardDataModule = require(Context.useNotificationCardData)
 
-local function v18(ButtonStyle) --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
+local function _(Alert)
 	-- upvalues: TypeModule (copy), ButtonType (copy)
-	return if ButtonStyle == TypeModule.SENDERButtonStyleEnum.Growth then ButtonType.PrimaryContextual elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Primary then ButtonType.PrimarySystem elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Secondary then ButtonType.Secondary elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Alert then ButtonType.Alert else ButtonType.Secondary
+	return if Alert == TypeModule.SENDERButtonStyleEnum.Growth then ButtonType.PrimaryContextual elseif Alert == TypeModule.SENDERButtonStyleEnum.Primary then ButtonType.PrimarySystem elseif Alert == TypeModule.SENDERButtonStyleEnum.Secondary then ButtonType.Secondary elseif Alert == TypeModule.SENDERButtonStyleEnum.Alert then ButtonType.Alert else ButtonType.Secondary
 end
 
-local function v19(Button, Callback, NotificationPayload)
-	-- upvalues: UseTokensFunction (copy), TypeModule (copy), ButtonType (copy), v18 (copy)
+local function v18(Button, Callback, NotificationPayload)
+	-- upvalues: UseTokensFunction (copy), TypeModule (copy), ButtonType (copy)
 	local CaptionLarge = UseTokensFunction().Typography.CaptionLarge
 	local List = {}
 	
 	if Button then
-		for _, Value in ipairs(Button) do
-			local ButtonStyle = Value.buttonStyle
+		for _, value in ipairs(Button) do
+			local ButtonStyle = value.buttonStyle
 			table.insert(List, {
-				buttonType = v18(ButtonStyle),
+				buttonType = if ButtonStyle == TypeModule.SENDERButtonStyleEnum.Growth then ButtonType.PrimaryContextual elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Primary then ButtonType.PrimarySystem elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Secondary then ButtonType.Secondary elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Alert then ButtonType.Alert else ButtonType.Secondary,
 				props = {
-					text = Value.label.text,
+					text = value.label.text,
 					fontStyle = CaptionLarge,
 					onActivated = function()
-						-- upvalues: Callback (copy), NotificationPayload (copy), Value (copy)
+						-- upvalues: Callback (copy), NotificationPayload (copy), value (copy)
 						if Callback and NotificationPayload then
-							Callback(Value, NotificationPayload)
+							Callback(value, NotificationPayload)
 						end
 					end
 				}
@@ -63,20 +59,22 @@ local function StreamCtaExposureLogger()
 		if not Flag and FStringStreamNotifCTARevampIxpLayerModule ~= "" then
 			Flag = true
 			IXPServiceWrapper:LogFlagLinkedUserLayerExposure(FStringStreamNotifCTARevampIxpLayerModule)
+			
+			return
 		end
 	end, {})
 	
 	return nil
 end
 
-local function getFoundationVariant(ButtonVariant) --[[ Line: 78 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: FoundationModule (copy)
-	return if ButtonVariant == "soft_emphasis" then FoundationModule.Enums.ButtonVariant.SoftEmphasis elseif ButtonVariant == "alert" then FoundationModule.Enums.ButtonVariant.Alert else FoundationModule.Enums.ButtonVariant.Standard
+	return if p1 == "soft_emphasis" then FoundationModule.Enums.ButtonVariant.SoftEmphasis elseif p1 == "alert" then FoundationModule.Enums.ButtonVariant.Alert else FoundationModule.Enums.ButtonVariant.Standard
 end
 
 local function renderFoundationButtons(Button, Callback, NotificationPayload)
-	-- upvalues: ReactModule (copy), DefaultContentPadding (copy), FoundationModule (copy), getFoundationVariant (copy)
-	local Data = {
+	-- upvalues: ReactModule (copy), DefaultContentPadding (copy), FoundationModule (copy)
+	local config = {
 		Layout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -84,18 +82,18 @@ local function renderFoundationButtons(Button, Callback, NotificationPayload)
 		})
 	}
 	
-	for LayoutOrder, Value in ipairs(Button) do
-		local ButtonVariant = Value.buttonVariant
-		Data["Button" .. LayoutOrder] = ReactModule.createElement(FoundationModule.Button, {
+	for LayoutOrder, value in ipairs(Button) do
+		local ButtonVariant = value.buttonVariant
+		config["Button" .. LayoutOrder] = ReactModule.createElement(FoundationModule.Button, {
 			LayoutOrder = LayoutOrder,
-			text = Value.label.text,
-			variant = getFoundationVariant(ButtonVariant),
+			text = value.label.text,
+			variant = if ButtonVariant == "soft_emphasis" then FoundationModule.Enums.ButtonVariant.SoftEmphasis elseif ButtonVariant == "alert" then FoundationModule.Enums.ButtonVariant.Alert else FoundationModule.Enums.ButtonVariant.Standard,
 			size = FoundationModule.Enums.InputSize.Small,
 			fillBehavior = FoundationModule.Enums.FillBehavior.Fill,
 			onActivated = function()
-				-- upvalues: Callback (copy), NotificationPayload (copy), Value (copy)
+				-- upvalues: Callback (copy), NotificationPayload (copy), value (copy)
 				if Callback and NotificationPayload then
-					Callback(Value, NotificationPayload)
+					Callback(value, NotificationPayload)
 				end
 			end
 		})
@@ -104,15 +102,15 @@ local function renderFoundationButtons(Button, Callback, NotificationPayload)
 		BackgroundTransparency = 1,
 		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y
-	}, Data)
+	}, config)
 end
 
 return function()
-	-- upvalues: UseNotificationCardStateModule (copy), UseNotificationCardDataModule (copy), v19 (copy), ReactModule (copy), DefaultContentPadding (copy), FFlagStreamNotifCTARevampModule (copy), renderFoundationButtons (copy), ButtonStack (copy), DefaultButtonHeight (copy), GetFFlagStreamNotifCTARevampExposureModule (copy), StreamCtaExposureLogger (copy)
+	-- upvalues: UseNotificationCardStateModule (copy), UseNotificationCardDataModule (copy), v18 (copy), ReactModule (copy), DefaultContentPadding (copy), FFlagStreamNotifCTARevampModule (copy), renderFoundationButtons (copy), ButtonStack (copy), DefaultButtonHeight (copy), GetFFlagStreamNotifCTARevampExposureModule (copy), StreamCtaExposureLogger (copy)
 	local Button = UseNotificationCardStateModule("button")
 	local UseNotificationCardDataModuleResult = UseNotificationCardDataModule()
 	local HandleActions = UseNotificationCardDataModuleResult.handleActions
-	local Buttons = v19(Button, HandleActions, UseNotificationCardDataModuleResult.notificationPayload)
+	local Buttons = v18(Button, HandleActions, UseNotificationCardDataModuleResult.notificationPayload)
 	
 	return if #Buttons > 0 then ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

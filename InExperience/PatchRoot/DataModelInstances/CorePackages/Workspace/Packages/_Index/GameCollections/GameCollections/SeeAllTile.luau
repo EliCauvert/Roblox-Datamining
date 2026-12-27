@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("GameCollections").Parent
+﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local FoundationModule = require(Parent.Foundation)
@@ -22,7 +19,6 @@ function SeeAllTile(p1)
 	local UseTokensResult = if FFlagSduiComponentsUseFoundationTokens then UseTokensFunction() else UseDesignTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({ seeAll = "Feature.Home.ActionSeeAll" })
 	local _UDim = UDim.new(0, UseTokensResult.Size.Size_200)
-	local UseCursorResult = UseCursorFunction(_UDim)
 	local TitleLarge = UseTokensResult.Typography.TitleLarge
 	local Size900 = UseTokensResult.Size.Size_900
 	
@@ -34,7 +30,7 @@ function SeeAllTile(p1)
 		BackgroundTransparency = UseTokensResult.Color.Surface.Surface_300.Transparency,
 		BackgroundColor3 = UseTokensResult.Color.Surface.Surface_300.Color3,
 		[ReactModule.Event.Activated] = p1.onActivated,
-		SelectionImageObject = UseCursorResult
+		SelectionImageObject = UseCursorFunction(_UDim)
 	}, {
 		UICorner = ReactModule.createElement("UICorner", { CornerRadius = _UDim }),
 		UIListLayout = ReactModule.createElement("UIListLayout", {

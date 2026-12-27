@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local LuauPolyfillModule = require(script.Parent.Parent.LuauPolyfill)
+﻿local LuauPolyfillModule = require(script.Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
 local Error = LuauPolyfillModule.Error
-local Meta = nil
-Meta = setmetatable({}, { __index = Error })
-Meta.__index = Meta
+local self = nil
+self = setmetatable({}, { __index = Error })
+self.__index = self
 
-function Meta.new(Errors, p1)
-	-- upvalues: Error (copy), Meta (ref)
-	local Meta1 = setmetatable(Error.new(if p1 == nil then "" else p1), Meta)
-	Meta1.errors = Errors
-	Meta1.name = "AggregateError"
-	Error.captureStackTrace(Meta1, Meta.new)
+function self.new(Errors, p1)
+	-- upvalues: Error (copy), self (ref)
+	local self1 = setmetatable(Error.new(if p1 == nil then "" else p1), self)
+	self1.errors = Errors
+	self1.name = "AggregateError"
+	Error.captureStackTrace(self1, self.new)
 	
-	return Meta1
+	return self1
 end
 
 return {
-	AggregateError = setmetatable(Meta, {
+	AggregateError = setmetatable(self, {
 		__call = function(_, Errors, p1)
-			-- upvalues: Meta (ref)
-			return Meta.new(Errors, p1)
+			-- upvalues: self (ref)
+			return self.new(Errors, p1)
 		end
 	}),
 	isAggregateError = function(p1)

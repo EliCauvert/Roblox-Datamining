@@ -1,15 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
-local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local Packages = CorePackages.Packages
 local UseLocalizationFunction = require(CorePackages.Workspace.Packages.Localization).Hooks.useLocalization
 local ReactModule = require(Packages.React)
-local RoactUtilsModule = require(CorePackages.Workspace.Packages.RoactUtils)
 local UseAppPolicyFunction = require(CorePackages.Workspace.Packages.UniversalAppPolicy).useAppPolicy
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local UseSelectorFunction = require(CorePackages.Workspace.Packages.RoactUtils).Hooks.RoactRodux.useSelector
 local LuauPolyfillModule = require(Packages.LuauPolyfill)
 local SetTimeoutFunction = LuauPolyfillModule.setTimeout
 local ClearTimeoutFunction = LuauPolyfillModule.clearTimeout
@@ -43,7 +38,7 @@ local FFlagAlignSideSheetWindowCloseRight = require(CorePackages.Workspace.Packa
 local GetWindowCloseButtonLayoutModule = require(script.Parent.Parent.getWindowCloseButtonLayout)
 local FFlagTopBarSignalizeScreenSize = require(CorePackages.Workspace.Packages.CoreGuiCommon).Flags.FFlagTopBarSignalizeScreenSize
 local ReactDevtoolsFixTopbar = game:DefineFastFlag("ReactDevtoolsFixTopbar", true)
-local NewResult = require(RobloxGui.Modules.SelfView.Analytics).new()
+local NewResult = require(CoreGui:WaitForChild("RobloxGui").Modules.SelfView.Analytics).new()
 local IconsActionsPreviewShrink = Images["icons/actions/previewShrink"]
 local IconsActionsPreviewExpand = Images["icons/actions/previewExpand"]
 local FaceCloneModule = require(script.Parent.FaceClone)
@@ -55,7 +50,7 @@ return function(p1)
 	local Theme = UseStyleResult.Theme
 	local UseStyleResultFont = UseStyleResult.Font
 	local WindowCloseButtonLayoutModule = if FFlagAlignSideSheetWindowCloseRight then GetWindowCloseButtonLayoutModule() else nil
-	local CloseButtonFrame = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().CLOSE_BUTTON_FRAME else ConstantsModule.CLOSE_BUTTON_FRAME
+	local CLOSEBUTTONFRAME = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().CLOSE_BUTTON_FRAME else ConstantsModule.CLOSE_BUTTON_FRAME
 	local UseLocalizationResult = UseLocalizationFunction({
 		robloxPermissionErrorHeader = "CoreScripts.TopBar.RobloxPermissionErrorHeader",
 		dynamicAvatarMissingErrorHeader = "CoreScripts.TopBar.DynamicAvatarMissingErrorHeader",
@@ -88,7 +83,7 @@ return function(p1)
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(nil)
 	
-	local function v66() --[[ Line: 140 | Recovered 3 calls inlined by the compiler ]]
+	local function v64()
 		-- upvalues: UseRefResult (copy), ClearTimeoutFunction (upval), UseStateResult2 (copy), SetTimeoutFunction (upval)
 		if UseRefResult.current then
 			ClearTimeoutFunction(UseRefResult.current)
@@ -101,8 +96,16 @@ return function(p1)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), ClearTimeoutFunction (upval), UseStateResult2 (copy), SetTimeoutFunction (upval), v66 (copy)
-		v66()
+		-- upvalues: UseRefResult (copy), ClearTimeoutFunction (upval), UseStateResult2 (copy), SetTimeoutFunction (upval)
+		if UseRefResult.current then
+			ClearTimeoutFunction(UseRefResult.current)
+		end
+		UseStateResult2(true)
+		UseRefResult.current = SetTimeoutFunction(function()
+			-- upvalues: UseStateResult2 (upval)
+			UseStateResult2(false)
+		end, 2000)
+		
 		return function()
 			-- upvalues: UseRefResult (upval), ClearTimeoutFunction (upval)
 			if UseRefResult.current then
@@ -111,15 +114,23 @@ return function(p1)
 		end
 	end, { UseRefResult })
 	
-	local function v67(Enabled)
-		-- upvalues: UseRefResult (copy), ClearTimeoutFunction (upval), UseStateResult2 (copy), SetTimeoutFunction (upval), FaceChatUtilsModule (upval), UseTooltipDismissalModuleResult4 (copy), UseLocalizationResult (copy), UseLocalPlayerModuleResult (copy), ModelUtilsModule (upval), NewResult (upval), v66 (copy)
-		v66()
-		if not FaceChatUtilsModule.getPermissions().userCamEnabled and not Enabled then
+	local function v65(p2)
+		-- upvalues: UseRefResult (copy), ClearTimeoutFunction (upval), UseStateResult2 (copy), SetTimeoutFunction (upval), FaceChatUtilsModule (upval), UseTooltipDismissalModuleResult4 (copy), UseLocalizationResult (copy), UseLocalPlayerModuleResult (copy), ModelUtilsModule (upval), NewResult (upval)
+		if UseRefResult.current then
+			ClearTimeoutFunction(UseRefResult.current)
+		end
+		UseStateResult2(true)
+		UseRefResult.current = SetTimeoutFunction(function()
+			-- upvalues: UseStateResult2 (upval)
+			UseStateResult2(false)
+		end, 2000)
+		
+		if not FaceChatUtilsModule.getPermissions().userCamEnabled and not p2 then
 			UseTooltipDismissalModuleResult4(UseLocalizationResult.robloxPermissionErrorHeader, UseLocalizationResult.robloxPermissionErrorBody)
 			
 			return
 		end
-		if UseLocalPlayerModuleResult.Character and not ModelUtilsModule.hasDynamicHead(UseLocalPlayerModuleResult.Character) and not FaceChatUtilsModule.isCameraOn() and not Enabled then
+		if UseLocalPlayerModuleResult.Character and not ModelUtilsModule.hasDynamicHead(UseLocalPlayerModuleResult.Character) and not FaceChatUtilsModule.isCameraOn() and not p2 then
 			UseTooltipDismissalModuleResult4(UseLocalizationResult.dynamicAvatarMissingErrorHeader, UseLocalizationResult.dynamicAvatarMissingErrorBody)
 		end
 		NewResult:setLastCtx("SelfView")
@@ -127,8 +138,8 @@ return function(p1)
 	end
 	
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: v67 (copy)
-		v67(false)
+		-- upvalues: v65 (copy)
+		v65(false)
 	end, {
 		FaceChatUtilsModule,
 		ModelUtilsModule,
@@ -136,9 +147,16 @@ return function(p1)
 		UseLocalPlayerModuleResult
 	})
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult (copy), ClearTimeoutFunction (upval), UseStateResult2 (copy), SetTimeoutFunction (upval), v66 (copy)
-		v66()
-	end, { v66, UseStateResult, p1.windowSize })
+		-- upvalues: UseRefResult (copy), ClearTimeoutFunction (upval), UseStateResult2 (copy), SetTimeoutFunction (upval)
+		if UseRefResult.current then
+			ClearTimeoutFunction(UseRefResult.current)
+		end
+		UseStateResult2(true)
+		UseRefResult.current = SetTimeoutFunction(function()
+			-- upvalues: UseStateResult2 (upval)
+			UseStateResult2(false)
+		end, 2000)
+	end, { v64, UseStateResult, p1.windowSize })
 	local UseRefResult1 = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
 		-- upvalues: FaceCloneModule (upval), UseLocalPlayerModuleResult (copy), UseRefResult1 (copy)
@@ -191,14 +209,14 @@ return function(p1)
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = UseStyleResult.Theme.BackgroundUIDefault.Color,
 		BackgroundTransparency = 0,
-		[ReactModule.Event.MouseEnter] = v66,
-		[ReactModule.Event.MouseMoved] = v66,
+		[ReactModule.Event.MouseEnter] = v64,
+		[ReactModule.Event.MouseMoved] = v64,
 		ref = UseRefResult1
 	}, {}, {
 		CloseButtonWrapper = UseStateResult and ReactModule.createElement("Frame", {
 			ZIndex = 2,
 			BackgroundTransparency = 1,
-			Size = CloseButtonFrame,
+			Size = CLOSEBUTTONFRAME,
 			AnchorPoint = if WindowCloseButtonLayoutModule then WindowCloseButtonLayoutModule.close.anchorPoint else nil,
 			Position = if WindowCloseButtonLayoutModule then WindowCloseButtonLayoutModule.close.position else nil
 		}, {
@@ -250,7 +268,7 @@ return function(p1)
 		ExpandButtonWrapper = if UseStateResult then ReactModule.createElement("Frame", {
 			ZIndex = 2,
 			BackgroundTransparency = 1,
-			Size = CloseButtonFrame,
+			Size = CLOSEBUTTONFRAME,
 			AnchorPoint = if WindowCloseButtonLayoutModule then WindowCloseButtonLayoutModule.expand.anchorPoint else Vector2.new(1, 0),
 			Position = if WindowCloseButtonLayoutModule then WindowCloseButtonLayoutModule.expand.position else UDim2.new(1, 0, 0, 0)
 		}, {
@@ -329,7 +347,7 @@ return function(p1)
 		IconFrame = UseStateResult and UseMemoResult and ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			ZIndex = 2,
-			Size = CloseButtonFrame,
+			Size = CLOSEBUTTONFRAME,
 			Position = UDim2.fromScale(0.5, 1),
 			AnchorPoint = Vector2.new(0.5, 1)
 		}, {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("AppChat").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("AppChat").Parent.React)
 local MessageListV2ViewModule = require(script.Parent.MessageListV2View)
 local UseMessageListV2ViewModelModule = require(script.Parent.useMessageListV2ViewModel)
 

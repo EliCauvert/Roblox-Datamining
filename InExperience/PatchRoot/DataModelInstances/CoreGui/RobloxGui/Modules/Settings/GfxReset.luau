@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local GameSettings = UserSettings().GameSettings
+﻿local GameSettings = UserSettings().GameSettings
 local IGMResetGfxQuality = game:DefineFastFlag("IGMResetGfxQuality", false)
 local IGMRevertGfxQuality = game:DefineFastFlag("IGMRevertGfxQuality", false)
 local IGMRevertGfxLv5Only = game:DefineFastFlag("IGMRevertGfxLv5Only", false)
@@ -9,10 +6,10 @@ local IGMResetGfxLv5Only = game:DefineFastFlag("IGMResetGfxLv5Only", false)
 local IGMAlwaysResetGfxLv5 = game:DefineFastFlag("IGMAlwaysResetGfxLv5", false)
 local IGMTempOverrideGfxLv5 = game:DefineFastInt("IGMTempOverrideGfxLv5", 0)
 
-local function SavedQualitySettingEnumFromValue(p1)
-	for _, EnumItem in Enum.SavedQualitySetting:GetEnumItems() do
-		if EnumItem.Value == p1 then
-			return EnumItem
+local function _(p1)
+	for _, enumItem in Enum.SavedQualitySetting:GetEnumItems() do
+		if enumItem.Value == p1 then
+			return enumItem
 		end
 	end
 	return Enum.SavedQualitySetting.Automatic
@@ -29,25 +26,22 @@ local function RunGfxReset()
 		if IGMRevertGfxQuality then
 			if GameSettings.QualityResetLevel >= 0 then
 				local QualityResetLevel = GameSettings.QualityResetLevel
-				local SavedQualityLevel = nil
+				local Automatic = nil
 				
-				for _, EnumItem in Enum.SavedQualitySetting:GetEnumItems() do
-					if EnumItem.Value == QualityResetLevel then
-						SavedQualityLevel = EnumItem
-						if IGMRevertGfxLv5Only and SavedQualityLevel == Enum.SavedQualitySetting.QualityLevel5 or IGMRevertGfxLv5Only == false then
-							GameSettings.SavedQualityLevel = SavedQualityLevel
+				for _, enumItem in Enum.SavedQualitySetting:GetEnumItems() do
+					if enumItem.Value == QualityResetLevel then
+						Automatic = enumItem
+						if IGMRevertGfxLv5Only and Automatic == Enum.SavedQualitySetting.QualityLevel5 or IGMRevertGfxLv5Only == false then
+							GameSettings.SavedQualityLevel = Automatic
 							GameSettings.QualityResetLevel = -1
 							
 							return
 						end
-						return
+					else
+						continue
 					end
 				end
-				SavedQualityLevel = Enum.SavedQualitySetting.Automatic
-				if IGMRevertGfxLv5Only and SavedQualityLevel == Enum.SavedQualitySetting.QualityLevel5 or IGMRevertGfxLv5Only == false then
-					GameSettings.SavedQualityLevel = SavedQualityLevel
-					GameSettings.QualityResetLevel = -1
-				end
+				Automatic = Enum.SavedQualitySetting.Automatic
 			end
 		elseif IGMResetGfxQuality then
 			local QualityResetLevel: number = GameSettings.QualityResetLevel

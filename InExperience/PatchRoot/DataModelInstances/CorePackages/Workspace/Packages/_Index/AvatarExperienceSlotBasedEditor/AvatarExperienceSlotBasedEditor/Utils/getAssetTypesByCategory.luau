@@ -1,25 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local CryoModule = require(script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent.Cryo)
+﻿local CryoModule = require(script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent.Cryo)
 local CategoriesModule = require(script.Parent.Parent.Enums.Categories)
 local _ = require(script.Parent.Parent.Types)
 local BodyAssetTypes = require(script.Parent.Parent.Constants).BodyAssetTypes
 
 return function(Body, List)
 	-- upvalues: CategoriesModule (copy), CryoModule (copy), BodyAssetTypes (copy)
-	local T = {}
+	local t = {}
 	local MapResult = if Body == CategoriesModule.Body then CryoModule.List.map(BodyAssetTypes, function(p1): string
 		return (tostring(p1.Value))
 	end) else {}
-	
-	for _, Value in List do
-		MapResult = CryoModule.List.join(MapResult or {}, CryoModule.List.map(CryoModule.List.filter(Value.assetTypes, function(Key): boolean
-			-- upvalues: T (copy)
-			if T[Key] then
+	for _, value in List do
+		MapResult = CryoModule.List.join(MapResult or {}, CryoModule.List.map(CryoModule.List.filter(value.assetTypes, function(Key): boolean
+			-- upvalues: t (copy)
+			if t[Key] then
 				return false
 			else
-				T[Key] = true
+				t[Key] = true
 				
 				return true
 			end

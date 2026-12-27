@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local ReactModule = require(Parent.React)
-local UIBloxModule = require(Parent.UIBlox)
 local FoundationModule = require(Parent.Foundation)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
@@ -14,7 +10,7 @@ local IconSize = FoundationModule.Enums.IconSize
 local IconName = FoundationModule.Enums.IconName
 local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local LoadableImage = UIBloxModule.App.Loading.LoadableImage
+local LoadableImage = require(Parent.UIBlox).App.Loading.LoadableImage
 local FlyoutAnalyticsModule = require(script.Parent.Parent.Analytics.FlyoutAnalytics)
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local AppEventIngestService = require(Parent.RoactServiceTags).AppEventIngestService
@@ -39,20 +35,6 @@ return function(p1)
 	local UseRoactServiceResult = UseRoactServiceFunction(AppEventIngestService)
 	local LocalUserModel = p1.localUserModel
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), LocalUserModel (copy), FlyoutAnalyticsModule (upval), UseRoactServiceResult (copy)
-		p1.closeDrawer()
-		
-		if p1.onProfileActivated then
-			p1.onProfileActivated()
-			FlyoutAnalyticsModule.sendMoreLegacyAndFlyoutItemClickEvent(UseRoactServiceResult, "Profile", LocalUserModel and LocalUserModel.id or "")
-		end
-	end, {
-		LocalUserModel,
-		p1.onProfileActivated,
-		p1.closeDrawer,
-		UseRoactServiceResult
-	})
-	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy)
 		p1.closeDrawer()
 		
@@ -60,20 +42,12 @@ return function(p1)
 			p1.onSwitchAccountActivated()
 		end
 	end, { p1.onSwitchAccountActivated, p1.closeDrawer })
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: LocalUserModel (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (upval), FFlagFlyoutSidePanelUseProfileFrameThumbnail (upval)
-		if LocalUserModel and LocalUserModel.id then
-			return GetStandardSizeAvatarHeadShotRbxthumbFunction(LocalUserModel.id, FFlagFlyoutSidePanelUseProfileFrameThumbnail)
-		else
-			return nil
-		end
-	end, { LocalUserModel })
-	local UseMemoResult1 = ReactModule.useMemo(function(): boolean
+	local UseMemoResult = ReactModule.useMemo(function(): boolean
 		-- upvalues: LocalUserModel (copy)
 		return LocalUserModel and LocalUserModel.membership == Enum.MembershipType.Premium
 	end, { LocalUserModel })
 	local IsIsRobloxSubscriber: boolean = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber == true else false
-	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (UseMemoResult1 and not IsIsRobloxSubscriber)
+	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (UseMemoResult and not IsIsRobloxSubscriber)
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = {
@@ -89,7 +63,20 @@ return function(p1)
 			Text = "",
 			AutomaticSize = if FFlagEnableFlyoutUncheckedBadge then Enum.AutomaticSize.Y else Enum.AutomaticSize.XY,
 			LayoutOrder = if FFlagEnableFlyoutUncheckedBadge then 1 else nil,
-			[ReactModule.Event.Activated] = UseResult,
+			[ReactModule.Event.Activated] = ReactModule.useCallback(function()
+				-- upvalues: p1 (copy), LocalUserModel (copy), FlyoutAnalyticsModule (upval), UseRoactServiceResult (copy)
+				p1.closeDrawer()
+				
+				if p1.onProfileActivated then
+					p1.onProfileActivated()
+					FlyoutAnalyticsModule.sendMoreLegacyAndFlyoutItemClickEvent(UseRoactServiceResult, "Profile", LocalUserModel and LocalUserModel.id or "")
+				end
+			end, {
+				LocalUserModel,
+				p1.onProfileActivated,
+				p1.closeDrawer,
+				UseRoactServiceResult
+			}),
 			[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then GetTestIdFunction("core-ui-flyout-profile-card") else nil
 		}, {
 			UIPadding = ReactModule.createElement("UIPadding", {
@@ -110,7 +97,10 @@ return function(p1)
 				Size = UDim2.new(0, UseTokensResult.Size.Size_1600, 0, UseTokensResult.Size.Size_1600),
 				BackgroundColor3 = UseTokensResult.Color.Common.Shimmer.Color3,
 				BackgroundTransparency = UseTokensResult.Color.Common.Shimmer.Transparency,
-				Image = UseMemoResult,
+				Image = ReactModule.useMemo(function()
+					-- upvalues: LocalUserModel (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (upval), FFlagFlyoutSidePanelUseProfileFrameThumbnail (upval)
+					return if LocalUserModel and LocalUserModel.id then GetStandardSizeAvatarHeadShotRbxthumbFunction(LocalUserModel.id, FFlagFlyoutSidePanelUseProfileFrameThumbnail) else nil
+				end, { LocalUserModel }),
 				cornerRadius = UDim.new(0.5, 0)
 			}),
 			UserInfoContainer = ReactModule.createElement(FoundationModule.View, {
@@ -167,7 +157,7 @@ return function(p1)
 			variant = BadgeVariant.Neutral
 		}) else nil,
 		SwitchAccountButton = if p1.onSwitchAccountActivated then ReactModule.createElement(ChevronSmallDownButtonModule, {
-			onActivated = UseResult1,
+			onActivated = UseResult,
 			layoutOrder = if FFlagEnableFlyoutUncheckedBadge then 3 else nil
 		}) else nil
 	})

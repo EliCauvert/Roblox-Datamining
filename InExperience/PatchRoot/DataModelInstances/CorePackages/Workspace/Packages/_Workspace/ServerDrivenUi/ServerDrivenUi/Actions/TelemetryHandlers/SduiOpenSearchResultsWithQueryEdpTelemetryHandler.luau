@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local GameDetailsSubpageFunction = require(Parent.DiscoveryAnalytics).Events.gameDetailsSubpage
@@ -21,17 +18,17 @@ return function(p1, p2, p3)
 	local UniverseId = GetActionTelemetryFieldValueFunction(p1, p2, "universeId")
 	local PlaceId = GetActionTelemetryFieldValueFunction(p1, p2, "placeId")
 	local EventContext = GetActionTelemetryFieldValueFunction(p1, p2, "eventContext")
-	local Str = nil
+	local v1 = nil
 	
 	if typeof(EventContext) == "string" and EventContext ~= "" then
-		Str = EventContext
+		v1 = EventContext
 	else
 		p3.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			name = "SduiOpenSearchResultsWithQueryEdpTelemetryHandler",
 			message = "Missing or non-string `eventContext` (set on analyticsData for EDP subpage taps)",
 			propName = "eventContext"
 		}, p3.appPage)
-		Str = ""
+		v1 = ""
 	end
 	if typeof(Subpage) ~= "string" or Subpage == "" then
 		p3.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
@@ -66,5 +63,5 @@ return function(p1, p2, p3)
 		subpage = Subpage,
 		universeId = tostring(UniverseId),
 		action = ResolveSearchQueryResult
-	}, Str)
+	}, v1)
 end

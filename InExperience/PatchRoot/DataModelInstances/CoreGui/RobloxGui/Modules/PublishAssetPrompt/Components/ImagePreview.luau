@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local Image = FoundationModule.Image
@@ -43,9 +40,9 @@ return function(p1)
 					task.wait(AutoRotateSecondsRatio)
 					
 					if UseRefResult.current then break end
-					UseStateResult2(function(A: number): number
+					UseStateResult2(function(p2: number): number
 						-- upvalues: UseMemoResult (upval)
-						return A % #UseMemoResult + 1
+						return p2 % #UseMemoResult + 1
 					end)
 				end
 			end)
@@ -91,25 +88,25 @@ return function(p1)
 	})
 	local Elements = {}
 	
-	for LayoutOrder, Value in UseMemoResult do
-		Elements[Value.id] = ReactModule.createElement(View, {
+	for LayoutOrder, value in UseMemoResult do
+		Elements[value.id] = ReactModule.createElement(View, {
 			LayoutOrder = LayoutOrder,
 			tag = {
 				["size-350 radius-small"] = true,
 				["stroke-thick stroke-emphasis"] = LayoutOrder == UseStateResult,
 				["stroke-standard stroke-default"] = LayoutOrder ~= UseStateResult
 			},
-			backgroundStyle = Value.style,
+			backgroundStyle = value.style,
 			onActivated = function()
 				-- upvalues: UseRefResult (copy), UseStateResult2 (copy), LayoutOrder (copy)
 				UseRefResult.current = true
 				UseStateResult2(LayoutOrder)
 			end,
-			testId = `ImagePreviewBackgroundSwatch{Value.id}`
+			testId = `ImagePreviewBackgroundSwatch{value.id}`
 		}, {
-			Checkerboard = Value.image and ReactModule.createElement(Image, {
+			Checkerboard = value.image and ReactModule.createElement(Image, {
 				tag = "size-full radius-small",
-				Image = Value.image,
+				Image = value.image,
 				ScaleType = Enum.ScaleType.Tile,
 				TileSize = UDim2.fromOffset(UseTokensResult.Size.Size_150, UseTokensResult.Size.Size_150)
 			}) or nil

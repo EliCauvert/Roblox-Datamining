@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
+﻿local ReactModule = require(script:FindFirstAncestor("DiscoveryHeroUnit").Parent.React)
 
-local ReactModule = require(script:FindFirstAncestor("DiscoveryHeroUnit").Parent.React)
-
-local function customEasing(ClampedValue: number, Scale, Scale1, Scale2, Scale3) --[[ Line: 99 | Recovered 2 calls inlined by the compiler ]]
-	return (1 - ClampedValue) ^ 3 * Scale + 3 * (1 - ClampedValue) ^ 2 * ClampedValue * Scale1 + 3 * (1 - ClampedValue) * ClampedValue ^ 2 * Scale2 + ClampedValue ^ 3 * Scale3
+local function _(p1: number, p2, p3, p4, p5)
+	return (1 - p1) ^ 3 * p2 + 3 * (1 - p1) ^ 2 * p1 * p3 + 3 * (1 - p1) * p1 ^ 2 * p4 + p1 ^ 3 * p5
 end
 
 return {
@@ -21,35 +18,42 @@ return {
 				local Y = Current1.AbsolutePosition.Y
 				local Y1 = Current1.AbsoluteWindowSize.Y
 				
-				local function calculateOffset() --[[ Line: 48 | Recovered 3 calls inlined by the compiler ]]
+				local function _()
 					-- upvalues: Current (copy), Current1 (copy), Y (ref)
 					return Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
 				end
 				
-				local Offset = calculateOffset()
+				local YDelta = Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
 				
-				local function updateBinding() --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
-					-- upvalues: Y1 (ref), Offset (ref), Current1 (copy), UseBindingResult2 (upval)
+				local function updateBinding()
+					-- upvalues: Y1 (ref), YDelta (ref), Current1 (copy), UseBindingResult2 (upval)
 					if Y1 ~= 0 then
-						UseBindingResult2((Offset - Current1.CanvasPosition.Y) / Y1)
+						UseBindingResult2((YDelta - Current1.CanvasPosition.Y) / Y1)
+						
+						return
 					end
 				end
 				
 				local function updateWindowParams()
-					-- upvalues: Y (ref), Current1 (copy), Y1 (ref), Offset (ref), Current (copy), UseBindingResult2 (upval), calculateOffset (copy)
+					-- upvalues: Y (ref), Current1 (copy), Y1 (ref), YDelta (ref), Current (copy), UseBindingResult2 (upval)
 					Y = Current1.AbsolutePosition.Y
 					Y1 = Current1.AbsoluteWindowSize.Y
-					Offset = calculateOffset()
+					YDelta = Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
 					
 					if Y1 ~= 0 then
-						UseBindingResult2((Offset - Current1.CanvasPosition.Y) / Y1)
+						UseBindingResult2((YDelta - Current1.CanvasPosition.Y) / Y1)
+						
+						return
 					end
 				end
 				
 				Y = Current1.AbsolutePosition.Y
 				Y1 = Current1.AbsoluteWindowSize.Y
-				Offset = calculateOffset()
-				updateBinding()
+				YDelta = Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
+				
+				if Y1 ~= 0 then
+					UseBindingResult2((YDelta - Current1.CanvasPosition.Y) / Y1)
+				end
 				Connections = {
 					Current1:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateWindowParams),
 					Current1:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(updateWindowParams),
@@ -59,27 +63,26 @@ return {
 			end
 			return function()
 				-- upvalues: Connections (ref)
-				for _, Connection in Connections do
-					Connection:Disconnect()
+				for _, connection in Connections do
+					connection:Disconnect()
 				end
 			end
 		end, { p2, p1 })
 		
 		return UseBindingResult
 	end,
-	getYPositionOffsetForMotion = function(Value: number, Scale, Scale1, Scale2)
-		-- upvalues: customEasing (copy)
+	getYPositionOffsetForMotion = function(Value: number, p3, p4, p5)
 		local ClampedValue = math.clamp(Value, -1, 1)
 		
 		if ClampedValue >= 0 then
-			local CustomEasingResult: number = customEasing(ClampedValue, 0, 0.3, 0.6, 1)
+			local NewClampedValue = (1 - ClampedValue) ^ 3 * 0 + 3 * (1 - ClampedValue) ^ 2 * ClampedValue * 0.3 + 3 * (1 - ClampedValue) * ClampedValue ^ 2 * 0.6 + ClampedValue ^ 3 * 1
 			
-			return Scale1 * CustomEasingResult + Scale2 * (1 - CustomEasingResult)
+			return p4 * NewClampedValue + p5 * (1 - NewClampedValue)
 		else
 			local Negated = -ClampedValue
-			local CustomEasingResult: number = customEasing(Negated, 0, 0.3, 0.6, 1)
+			local NewNegated = (1 - Negated) ^ 3 * 0 + 3 * (1 - Negated) ^ 2 * Negated * 0.3 + 3 * (1 - Negated) * Negated ^ 2 * 0.6 + Negated ^ 3 * 1
 			
-			return Scale * CustomEasingResult + Scale2 * (1 - CustomEasingResult)
+			return p3 * NewNegated + p5 * (1 - NewNegated)
 		end
 	end,
 	getNormalizedTopPosition = function(ScrollFrame, Frame)

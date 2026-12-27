@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local Parent = Markdown.Parent
 local DashModule = require(Parent.Dash)
 local _ = require(Markdown.Types)

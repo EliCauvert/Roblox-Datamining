@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local ReactModule = require(CorePackages.Packages.React)
-local ReactUtilsModule = require(CorePackages.Packages.ReactUtils)
 local SignalsModule = require(CorePackages.Packages.Signals)
-local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
+local UseEventConnectionFunction = require(CorePackages.Packages.ReactUtils).useEventConnection
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ServiceModule = require(Chrome.Service)
 local ViewportUtilModule = require(Chrome.ChromeShared.Service.ViewportUtil)
@@ -21,16 +17,15 @@ local AvatarSwitcherContainer = require(CorePackages.Workspace.Packages.AvatarSw
 local FFlagAvatarWorkshopReplacesAvatarSwitcher = require(CorePackages.Workspace.Packages.SharedFlags).FFlagAvatarWorkshopReplacesAvatarSwitcher
 local AvatarWorkshopWindow = if FFlagAvatarWorkshopReplacesAvatarSwitcher then require(CorePackages.Workspace.Packages.AvatarWorkshop).Components.AvatarWorkshopWindow else nil
 
-local function shouldUseVerticalLayout(GetResult): boolean --[[ Line: 39 | Recovered 2 calls inlined by the compiler ]]
-	return GetResult.X.Offset / GetResult.Y.Offset < 1.2
+local function _(Vector): boolean
+	return Vector.X.Offset / Vector.Y.Offset < 1.2
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), RobloxGui (copy), GuiService (copy), FFlagKeepSideSheetOpenBesideMenu (copy), InExperienceSideSheetModule (copy), UseEventConnectionFunction (copy), ViewportUtilModule (copy), SignalsModule (copy), FFlagAvatarWorkshopReplacesAvatarSwitcher (copy), AvatarWorkshopWindow (copy), FoundationModule (copy), CloseWindowBesideSideSheetModule (copy), ConstantsModule (copy), ServiceModule (copy), AvatarSwitcherContainer (copy), shouldUseVerticalLayout (copy)
+	-- upvalues: ReactModule (copy), RobloxGui (copy), GuiService (copy), FFlagKeepSideSheetOpenBesideMenu (copy), InExperienceSideSheetModule (copy), UseEventConnectionFunction (copy), ViewportUtilModule (copy), SignalsModule (copy), FFlagAvatarWorkshopReplacesAvatarSwitcher (copy), AvatarWorkshopWindow (copy), FoundationModule (copy), CloseWindowBesideSideSheetModule (copy), ConstantsModule (copy), ServiceModule (copy), AvatarSwitcherContainer (copy)
 	local WindowSize = p1.windowSize
-	local UseStateFunction = ReactModule.useState
 	local GetResult = WindowSize:get()
-	local UseStateResult, UseStateResult2 = UseStateFunction(shouldUseVerticalLayout(GetResult))
+	local UseStateResult, UseStateResult2 = ReactModule.useState(GetResult.X.Offset / GetResult.Y.Offset < 1.2)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local SettingsHubModule = require(RobloxGui.Modules.Settings.SettingsHub)
 	local UseResult = ReactModule.useCallback(function(Vector)
@@ -66,11 +61,11 @@ return function(p1)
 		UseResult(ViewportUtilModule.screenSize:get())
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: ViewportUtilModule (upval), UseResult (copy), WindowSize (copy), UseStateResult2 (copy), FFlagKeepSideSheetOpenBesideMenu (upval), SignalsModule (upval), InExperienceSideSheetModule (upval), shouldUseVerticalLayout (upval)
+		-- upvalues: ViewportUtilModule (upval), UseResult (copy), WindowSize (copy), UseStateResult2 (copy), FFlagKeepSideSheetOpenBesideMenu (upval), SignalsModule (upval), InExperienceSideSheetModule (upval)
 		local ScreenSizeConnection = ViewportUtilModule.screenSize:connect(UseResult)
-		local Connection = WindowSize:connect(function(p2)
-			-- upvalues: UseStateResult2 (upval), shouldUseVerticalLayout (upval)
-			UseStateResult2(shouldUseVerticalLayout(p2))
+		local Connection = WindowSize:connect(function(Vector)
+			-- upvalues: UseStateResult2 (upval)
+			UseStateResult2(Vector.X.Offset / Vector.Y.Offset < 1.2)
 		end)
 		local Callback = nil
 		
@@ -94,44 +89,44 @@ return function(p1)
 		end
 	end, { UseResult })
 	
-	if FFlagAvatarWorkshopReplacesAvatarSwitcher and AvatarWorkshopWindow then
-		return ReactModule.createElement(FoundationModule.View, {
-			tag = {
-				["size-full"] = true,
-				["padding-x-large padding-bottom-xlarge padding-top-medium"] = UseStateResult1
-			}
-		}, {
-			AvatarWorkshopWindow = ReactModule.createElement(AvatarWorkshopWindow, {
-				verticalLayout = UseStateResult,
-				onClose = function()
-					-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), CloseWindowBesideSideSheetModule (upval), ConstantsModule (upval), ServiceModule (upval)
-					if FFlagKeepSideSheetOpenBesideMenu then
-						CloseWindowBesideSideSheetModule(ConstantsModule.AVATAR_SWITCHER_ID)
-					else
-						ServiceModule:toggleWindow(ConstantsModule.AVATAR_SWITCHER_ID)
-					end
-				end,
-				getRespawnBehaviour = SettingsHubModule.GetRespawnBehaviour,
-				respawnBehaviorChangedEvent = SettingsHubModule.RespawnBehaviourChangedEvent
-			})
+	return if FFlagAvatarWorkshopReplacesAvatarSwitcher and AvatarWorkshopWindow then ReactModule.createElement(FoundationModule.View, {
+		tag = {
+			["size-full"] = true,
+			["padding-x-large padding-bottom-xlarge padding-top-medium"] = UseStateResult1
+		}
+	}, {
+		AvatarWorkshopWindow = ReactModule.createElement(AvatarWorkshopWindow, {
+			verticalLayout = UseStateResult,
+			onClose = function()
+				-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), CloseWindowBesideSideSheetModule (upval), ConstantsModule (upval), ServiceModule (upval)
+				if FFlagKeepSideSheetOpenBesideMenu then
+					CloseWindowBesideSideSheetModule(ConstantsModule.AVATAR_SWITCHER_ID)
+					
+					return
+				else
+					ServiceModule:toggleWindow(ConstantsModule.AVATAR_SWITCHER_ID)
+				end
+			end,
+			getRespawnBehaviour = SettingsHubModule.GetRespawnBehaviour,
+			respawnBehaviorChangedEvent = SettingsHubModule.RespawnBehaviourChangedEvent
 		})
-	else
-		return ReactModule.createElement(FoundationModule.View, {
-			tag = `size-full {if UseStateResult1 then "padding-x-large padding-top-medium padding-bottom-xlarge" else ""}`
-		}, {
-			AvatarSwitcherContainer = ReactModule.createElement(AvatarSwitcherContainer, {
-				getRespawnBehaviour = SettingsHubModule.GetRespawnBehaviour,
-				respawnBehaviorChangedEvent = SettingsHubModule.RespawnBehaviourChangedEvent,
-				toggleWindow = function()
-					-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), CloseWindowBesideSideSheetModule (upval), ConstantsModule (upval), ServiceModule (upval)
-					if FFlagKeepSideSheetOpenBesideMenu then
-						CloseWindowBesideSideSheetModule(ConstantsModule.AVATAR_SWITCHER_ID)
-					else
-						ServiceModule:toggleWindow(ConstantsModule.AVATAR_SWITCHER_ID)
-					end
-				end,
-				verticalLayout = UseStateResult
-			})
+	}) else ReactModule.createElement(FoundationModule.View, {
+		tag = `size-full {if UseStateResult1 then "padding-x-large padding-top-medium padding-bottom-xlarge" else ""}`
+	}, {
+		AvatarSwitcherContainer = ReactModule.createElement(AvatarSwitcherContainer, {
+			getRespawnBehaviour = SettingsHubModule.GetRespawnBehaviour,
+			respawnBehaviorChangedEvent = SettingsHubModule.RespawnBehaviourChangedEvent,
+			toggleWindow = function()
+				-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), CloseWindowBesideSideSheetModule (upval), ConstantsModule (upval), ServiceModule (upval)
+				if FFlagKeepSideSheetOpenBesideMenu then
+					CloseWindowBesideSideSheetModule(ConstantsModule.AVATAR_SWITCHER_ID)
+					
+					return
+				else
+					ServiceModule:toggleWindow(ConstantsModule.AVATAR_SWITCHER_ID)
+				end
+			end,
+			verticalLayout = UseStateResult
 		})
-	end
+	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local MediaGallery = script:FindFirstAncestor("MediaGallery")
+﻿local MediaGallery = script:FindFirstAncestor("MediaGallery")
 local Parent = MediaGallery.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -49,6 +46,8 @@ return ReactModule.memo(function(p1)
 				videoHash = p1.videoHash or "",
 				videoTitle = p1.videoTitle
 			})
+			
+			return
 		end
 	end, {
 		p1.videoHash,

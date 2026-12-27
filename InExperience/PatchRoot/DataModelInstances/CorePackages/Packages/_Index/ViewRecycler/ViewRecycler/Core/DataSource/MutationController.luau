@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local _ = require(ViewRecycler.Core.Types)
 local CreateEventModule = require(ViewRecycler.Internal.createEvent)
 
@@ -25,29 +22,40 @@ return function(Callback1, Callback2, Callback3, Callback)
 		})
 	end
 	
-	local function queueChanges(List1, p1) --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
+	local function _(List1, p1)
 		-- upvalues: List (ref), v1 (ref)
 		if #List == 0 then
 			v1 = p1
 		end
-		for _, Value in List1 do
-			table.insert(List, Value)
+		for _, value in List1 do
+			table.insert(List, value)
 		end
 	end
 	
 	return {
 		subscribe = EventModule.connect,
 		emit = function(p2, p3)
-			-- upvalues: List (ref), v1 (ref), Count (ref), flush (copy), queueChanges (copy)
-			local List1 = { p2 }
-			queueChanges(List1, p3)
+			-- upvalues: List (ref), v1 (ref), Count (ref), flush (copy)
+			local list = { p2 }
+			
+			if #List == 0 then
+				v1 = p3
+			end
+			for _, value in list do
+				table.insert(List, value)
+			end
 			if Count == 0 then
 				flush()
 			end
 		end,
-		emitMany = function(p2, p3)
-			-- upvalues: List (ref), v1 (ref), Count (ref), flush (copy), queueChanges (copy)
-			queueChanges(p2, p3)
+		emitMany = function(List1, p4)
+			-- upvalues: List (ref), v1 (ref), Count (ref), flush (copy)
+			if #List == 0 then
+				v1 = p4
+			end
+			for _, value in List1 do
+				table.insert(List, value)
+			end
 			if Count == 0 then
 				flush()
 			end

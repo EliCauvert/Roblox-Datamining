@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local DiscoveryAnalytics = script:FindFirstAncestor("DiscoveryAnalytics")
+﻿local DiscoveryAnalytics = script:FindFirstAncestor("DiscoveryAnalytics")
 local Parent = DiscoveryAnalytics.Parent
 local CalculateRowPositionFieldsFunction = require(Parent.UnifiedLogging).calculateRowPositionFields
 local DwellTrackerModule = require(script.Parent.DwellTracker)
@@ -18,9 +15,7 @@ local function itemFromAnalytics(p1, Cell, ItemData)
 	end
 	local Number: number? = tonumber(ItemData.universeId)
 	
-	if not Number or Number <= 0 or ItemData.tileType == "Blank" then
-		return nil
-	else
+	if Number and Number > 0 and ItemData.tileType ~= "Blank" then
 		local RowPositionFields = CalculateRowPositionFieldsFunction(Cell, p1.itemsPerRow, p1.startRowNumber)
 		local Number1: number? = tonumber(ItemData.topicContentsIndex)
 		local AdFlag: string = ItemData.adFlag
@@ -37,6 +32,8 @@ local function itemFromAnalytics(p1, Cell, ItemData)
 			adFlag = if IsAdFlag then 1 else 0,
 			adId = if IsAdFlag then tostring(ItemData.adId or "0") else "0"
 		}
+	else
+		return nil
 	end
 end
 
@@ -51,8 +48,8 @@ return function(p1)
 		if not v2 then return end
 		v1 = nil
 		
-		for _, Connection in v2.connections do
-			Connection:Disconnect()
+		for _, connection in v2.connections do
+			connection:Disconnect()
 		end
 		if FFlagLuaAppSduiGameDwellDeferSend and v2.scrollConnection then
 			v2.scrollConnection:disconnect()
@@ -67,7 +64,7 @@ return function(p1)
 	
 	local function createTracker(p3, p4: number, p5)
 		-- upvalues: p1 (copy), itemFromAnalytics (upval), GameDwellItemModule (upval), FFlagLuaAppSduiGameDwellDeferSend (upval), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), DwellTrackerModule (upval)
-		local Data = {
+		local config = {
 			measurementVersion = 1,
 			gameSetTypeId = tostring(p3.collectionId),
 			sortPos = tonumber(p3.collectionPosition) or -1,
@@ -76,7 +73,7 @@ return function(p1)
 		}
 		
 		if p1.collectionItemSize then
-			Data.collectionItemSize = p1.collectionItemSize
+			config.collectionItemSize = p1.collectionItemSize
 		end
 		local HttpService = game:GetService("HttpService")
 		
@@ -97,24 +94,24 @@ return function(p1)
 			end,
 			identity = GameDwellItemModule.identity,
 			sendStarts = if FFlagLuaAppSduiGameDwellDeferSend then function(p6)
-				-- upvalues: p5 (copy), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), Data (copy), p1 (upval)
+				-- upvalues: p5 (copy), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (copy), p1 (upval)
 				p5.enqueue(function()
-					-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), Data (upval), p6 (copy), p1 (upval)
-					SendGameDwellEventModule("gameDwellStart", BuildGameDwellEventModule.starts(Data, p6), p1.pageContext)
+					-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (upval), p6 (copy), p1 (upval)
+					SendGameDwellEventModule("gameDwellStart", BuildGameDwellEventModule.starts(config, p6), p1.pageContext)
 				end)
 			end else function(p6)
-				-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), Data (copy), p1 (upval)
-				SendGameDwellEventModule("gameDwellStart", BuildGameDwellEventModule.starts(Data, p6), p1.pageContext)
+				-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (copy), p1 (upval)
+				SendGameDwellEventModule("gameDwellStart", BuildGameDwellEventModule.starts(config, p6), p1.pageContext)
 			end,
 			sendEnds = if FFlagLuaAppSduiGameDwellDeferSend then function(p6)
-				-- upvalues: p5 (copy), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), Data (copy), p1 (upval)
+				-- upvalues: p5 (copy), SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (copy), p1 (upval)
 				p5.enqueue(function()
-					-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), Data (upval), p6 (copy), p1 (upval)
-					SendGameDwellEventModule("gameDwellEnd", BuildGameDwellEventModule.ends(Data, p6), p1.pageContext)
+					-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (upval), p6 (copy), p1 (upval)
+					SendGameDwellEventModule("gameDwellEnd", BuildGameDwellEventModule.ends(config, p6), p1.pageContext)
 				end)
 			end else function(p6)
-				-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), Data (copy), p1 (upval)
-				SendGameDwellEventModule("gameDwellEnd", BuildGameDwellEventModule.ends(Data, p6), p1.pageContext)
+				-- upvalues: SendGameDwellEventModule (upval), BuildGameDwellEventModule (upval), config (copy), p1 (upval)
+				SendGameDwellEventModule("gameDwellEnd", BuildGameDwellEventModule.ends(config, p6), p1.pageContext)
 			end
 		})
 	end
@@ -130,76 +127,78 @@ return function(p1)
 				return function() end
 			else
 				local DeferredDwellSenderModule = if FFlagLuaAppSduiGameDwellDeferSend then CreateDeferredDwellSenderModule() else nil
-				local Data = {
+				local config = {
 					blocked = {},
 					connections = {},
 					scrollConnection = if FFlagLuaAppSduiGameDwellDeferSend and p1.scrollViewPositionChangedSignal then p1.scrollViewPositionChangedSignal:connect(DeferredDwellSenderModule.recordScrollActivity) else nil,
 					tracker = createTracker(table.clone(CollectionData), p3, if FFlagLuaAppSduiGameDwellDeferSend then DeferredDwellSenderModule else nil),
 					deferredSender = if FFlagLuaAppSduiGameDwellDeferSend then DeferredDwellSenderModule else nil
 				}
-				v1 = Data
+				v1 = config
 				
-				local function boundary(p4, IsBlockedEntry)
-					-- upvalues: v1 (upval), Data (copy), FFlagLuaAppSduiGameDwellDeferSend (upval), Callback (copy)
-					if v1 ~= Data or (Data.blocked[p4] == true) == IsBlockedEntry then return end
-					Data.blocked[p4] = if IsBlockedEntry then true else nil
+				local function _(p4, IsBlockedEntry)
+					-- upvalues: v1 (upval), config (copy), FFlagLuaAppSduiGameDwellDeferSend (upval), Callback (copy)
+					if v1 ~= config or config.blocked[p4] == true == IsBlockedEntry then return end
+					config.blocked[p4] = if IsBlockedEntry then true else nil
 					
 					if IsBlockedEntry then
-						Data.tracker.close(p4)
+						config.tracker.close(p4)
 						
 						if FFlagLuaAppSduiGameDwellDeferSend then
-							Data.deferredSender.flushAll()
+							config.deferredSender.flushAll()
+							
+							return
 						end
-					elseif next(Data.blocked) == nil then
+					elseif next(config.blocked) == nil then
 						Callback()
 					end
 				end
 				
 				local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 				local ExperienceService = game:GetService("ExperienceService")
-				Data.connections = {
+				config.connections = {
 					AppLifecycleObserverService.OnHide:Connect(function()
-						-- upvalues: v1 (upval), Data (copy), FFlagLuaAppSduiGameDwellDeferSend (upval)
-						if v1 == Data then
-							if Data.blocked.background == true then return end
-							Data.blocked.background = true
-							Data.tracker.close("background")
+						-- upvalues: v1 (upval), config (copy), FFlagLuaAppSduiGameDwellDeferSend (upval)
+						if v1 == config then
+							if config.blocked.background == true then return end
+							config.blocked.background = true
+							config.tracker.close("background")
 							
 							if FFlagLuaAppSduiGameDwellDeferSend then
-								Data.deferredSender.flushAll()
+								config.deferredSender.flushAll()
 							end
 						end
 					end),
 					AppLifecycleObserverService.OnUnhide:Connect(function()
-						-- upvalues: v1 (upval), Data (copy), Callback (copy)
-						if v1 == Data then
-							if Data.blocked.background ~= true then return end
-							Data.blocked.background = nil
+						-- upvalues: v1 (upval), config (copy), Callback (copy)
+						if v1 == config then
+							if config.blocked.background ~= true then return end
+							config.blocked.background = nil
 							
-							if next(Data.blocked) == nil then
+							if next(config.blocked) == nil then
 								Callback()
 							end
 						end
 					end),
 					ExperienceService:RegisterForExperienceJoin(function()
-						-- upvalues: v1 (upval), Data (copy), FFlagLuaAppSduiGameDwellDeferSend (upval)
-						if v1 == Data then
-							if Data.blocked.experience == true then return end
-							Data.blocked.experience = true
-							Data.tracker.close("experience")
+						-- upvalues: v1 (upval), config (copy), FFlagLuaAppSduiGameDwellDeferSend (upval)
+						if v1 == config then
+							if config.blocked.experience == true then return end
+							config.blocked.experience = true
+							config.tracker.close("experience")
 							
 							if FFlagLuaAppSduiGameDwellDeferSend then
-								Data.deferredSender.flushAll()
+								config.deferredSender.flushAll()
 							end
 						end
 					end),
 					ExperienceService:RegisterForExperienceLeave(function()
-						-- upvalues: v1 (upval), Data (copy), Callback (copy)
-						if v1 == Data then
-							if Data.blocked.experience ~= true then return end
-							Data.blocked.experience = nil
+						-- upvalues: v1 (upval), config (copy), Callback (copy)
+						if v1 == config then
+							if config.blocked.experience ~= true then return end
+							config.blocked.experience = nil
 							
-							if next(Data.blocked) == nil then
+							if next(config.blocked) == nil then
 								Callback()
 							end
 						end
@@ -207,8 +206,8 @@ return function(p1)
 				}
 				
 				return function(p4)
-					-- upvalues: v1 (upval), Data (copy), detach (upval)
-					if v1 == Data then
+					-- upvalues: v1 (upval), config (copy), detach (upval)
+					if v1 == config then
 						detach(p4)
 					end
 				end
@@ -224,6 +223,8 @@ return function(p1)
 				
 				if FFlagLuaAppSduiGameDwellDeferSend then
 					v3.deferredSender.flushAll()
+					
+					return
 				end
 			elseif next(v3.blocked) == nil then
 				v3.tracker.sample(p3)

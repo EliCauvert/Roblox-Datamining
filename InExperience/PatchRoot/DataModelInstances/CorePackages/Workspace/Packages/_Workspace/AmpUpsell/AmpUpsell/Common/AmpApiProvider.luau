@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local HttpService = game:GetService("HttpService")
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
@@ -52,13 +49,13 @@ local NewUrlBuilder1 = UrlBuilder.new({
 	} else { featureNames = "{featureNames}" }
 })
 
-local function getUpsellFeatureAccessFromFeatureName(FeatureName, p1, NameSpace, ExtraParameters)
+local function _(FeatureName, List, NameSpace, ExtraParameters)
 	-- upvalues: FetchFunction (copy), PromiseModule (copy), NewUrlBuilder (copy), Response (copy)
 	return PromiseModule.new(function(Callback1: (any) -> (), Callback: (any) -> ())
-		-- upvalues: p1 (copy), NewUrlBuilder (upval), FeatureName (copy), NameSpace (copy), ExtraParameters (copy), FetchFunction (copy), Response (upval)
+		-- upvalues: List (copy), NewUrlBuilder (upval), FeatureName (copy), NameSpace (copy), ExtraParameters (copy), FetchFunction (copy), Response (upval)
 		local v1 = FetchFunction(NewUrlBuilder({
 			featureName = FeatureName,
-			successfulActions = table.concat(p1, ","),
+			successfulActions = table.concat(List, ","),
 			nameSpace = NameSpace,
 			extraParameters = ExtraParameters
 		}), { method = "GET" }):catch(function()
@@ -87,6 +84,8 @@ local function getUpsellFeatureAccessFromFeatureName(FeatureName, p1, NameSpace,
 				recourses = v2.recourses,
 				shouldPrompt = v2.shouldPrompt
 			})
+			
+			return
 		else
 			Callback("Failed to decode HTTP response as JSON for AMP Upsell Feature Access API")
 		end
@@ -131,6 +130,8 @@ return {
 					recourses = v2.recourses,
 					shouldPrompt = v2.shouldPrompt
 				})
+				
+				return
 			else
 				Callback("Failed to decode HTTP response as JSON for AMP Upsell Feature Access API")
 			end
@@ -188,8 +189,8 @@ return {
 			end
 			local FeatureAccessList = {}
 			
-			for _, Feature in v2.features do
-				table.insert(FeatureAccessList, { feature = Feature.featureName, access = Feature.access })
+			for _, feature in v2.features do
+				table.insert(FeatureAccessList, { feature = feature.featureName, access = feature.access })
 			end
 			Callback1({ featureAccessList = FeatureAccessList })
 		end):catch(function(_)

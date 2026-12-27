@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-return {
+﻿return {
 	VRControllerModel = require(script.VRControllerModel),
 	LaserPointer = require(script.LaserPointer),
 	Panel3D = require(script.Panel3D),

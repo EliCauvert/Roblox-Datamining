@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local MediaPlayback = script:FindFirstAncestor("MediaPlayback")
+﻿local MediaPlayback = script:FindFirstAncestor("MediaPlayback")
 local CryoModule = require(MediaPlayback.Parent.Cryo)
 local SignalsModule = require(MediaPlayback.Parent.Signals)
 

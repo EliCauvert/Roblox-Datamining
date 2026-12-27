@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local Dictionary = require(Parent.llama).Dictionary
 local RoactModule = require(Parent.Roact)
@@ -14,9 +11,7 @@ local BlankBubble = RoactModule.PureComponent:extend("BlankBubble")
 function BlankBubble.init(p1, p2)
 	-- upvalues: RoactModule (copy), OtterModule (copy)
 	p1.state = {}
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.width = Binding
-	p1.updateWidth = Binding2
+	p1.width, p1.updateWidth = RoactModule.createBinding(0)
 	p1.widthMotor = OtterModule.createSingleMotor(0)
 	p1.widthMotor:onStep(function(Value: number)
 		-- upvalues: p1 (copy)
@@ -24,20 +19,12 @@ function BlankBubble.init(p1, p2)
 	end)
 	p1.frameSize = p1.width:map(function(XOffset): UDim2
 		-- upvalues: p1 (copy)
-		if p1.props.insertSize then
-			return UDim2.fromOffset(XOffset, p1.props.insertSize.Y + p1.props.chatSettings.Padding * 2)
-		else
-			return UDim2.fromOffset(XOffset, 0)
-		end
+		return if p1.props.insertSize then UDim2.fromOffset(XOffset, p1.props.insertSize.Y + p1.props.chatSettings.Padding * 2) else UDim2.fromOffset(XOffset, 0)
 	end)
-	local Binding1, Binding2_1 = RoactModule.createBinding(1)
-	p1.transparency = Binding1
-	p1.updateTransparency = Binding2_1
+	p1.transparency, p1.updateTransparency = RoactModule.createBinding(1)
 	p1.transparencyMotor = OtterModule.createSingleMotor(1)
 	p1.transparencyMotor:onStep(p1.updateTransparency)
-	local Binding3, Binding2_2 = RoactModule.createBinding(1)
-	p1.backgroundTransparency = Binding3
-	p1.updateBackgroundTransparency = Binding2_2
+	p1.backgroundTransparency, p1.updateBackgroundTransparency = RoactModule.createBinding(1)
 	p1.backgroundTransparencyMotor = OtterModule.createSingleMotor(1)
 	p1.backgroundTransparencyMotor:onStep(p1.updateBackgroundTransparency)
 	

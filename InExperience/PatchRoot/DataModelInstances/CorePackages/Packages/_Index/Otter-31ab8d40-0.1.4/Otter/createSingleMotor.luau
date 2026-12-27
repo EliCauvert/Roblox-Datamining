@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local CreateSignalModule = require(script.Parent.createSignal)
-local Config = { prototype = {} }
-Config.__index = Config.prototype
+local config = { prototype = {} }
+config.__index = config.prototype
 
 local function createSingleMotor(Value)
-	-- upvalues: CreateSignalModule (copy), Config (copy)
+	-- upvalues: CreateSignalModule (copy), config (copy)
 	assert(typeof(Value) == "number")
-	local Metatable = {
+	local config1 = {
 		__goal = nil,
 		__running = false,
 		__state = { complete = true, value = Value },
 		__onComplete = CreateSignalModule(),
 		__onStep = CreateSignalModule()
 	}
-	setmetatable(Metatable, Config)
+	setmetatable(config1, config)
 	
-	return Metatable
+	return config1
 end
 
-function Config.prototype.start(p1)
+function config.prototype.start(p1)
 	-- upvalues: RunService (copy)
 	if not p1.__running then
 		p1.__connection = RunService.Heartbeat:Connect(function(DeltaTime)
@@ -29,17 +26,19 @@ function Config.prototype.start(p1)
 			p1:step(DeltaTime)
 		end)
 		p1.__running = true
+		
+		return
 	end
 end
 
-function Config.prototype.stop(p1)
+function config.prototype.stop(p1)
 	if p1.__connection ~= nil then
 		p1.__connection:Disconnect()
 	end
 	p1.__running = false
 end
 
-function Config.prototype.step(p1, p2)
+function config.prototype.step(p1, p2)
 	assert(typeof(p2) == "number")
 	
 	if p1.__state.complete then return end
@@ -57,25 +56,25 @@ function Config.prototype.step(p1, p2)
 	end
 end
 
-function Config.prototype.setGoal(p1, p2)
+function config.prototype.setGoal(p1, p2)
 	p1.__goal = p2
 	p1.__state.complete = false
 	p1:start()
 end
 
-function Config.prototype.onStep(p1, p2)
+function config.prototype.onStep(p1, p2)
 	assert(typeof(p2) == "function")
 	
 	return p1.__onStep:subscribe(p2)
 end
 
-function Config.prototype.onComplete(p1, p2)
+function config.prototype.onComplete(p1, p2)
 	assert(typeof(p2) == "function")
 	
 	return p1.__onComplete:subscribe(p2)
 end
 
-function Config.prototype.destroy(p1)
+function config.prototype.destroy(p1)
 	p1:stop()
 end
 

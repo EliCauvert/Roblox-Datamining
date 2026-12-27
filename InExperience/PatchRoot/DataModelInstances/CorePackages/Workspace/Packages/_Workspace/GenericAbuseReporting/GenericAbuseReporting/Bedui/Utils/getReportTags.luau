@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local DashModule = require(Parent.Dash)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -16,19 +13,19 @@ local FFlagGenericAbuseReportingUnifyReportTagsModule = require(GenericAbuseRepo
 
 local function v12(p1)
 	-- upvalues: FFlagGenericAbuseReportingUnifyReportTagsModule (copy), ValueToAbuseCategoryModule (copy), AbuseCategoryModule (copy)
-	local Data = {
+	local config = {
 		ENTRY_POINT = "in-app",
 		SUBMITTER_USER_ID = p1.localPlayerUserId
 	}
 	
 	if FFlagGenericAbuseReportingUnifyReportTagsModule then
-		Data.REPORTED_ABUSE_CATEGORY = ValueToAbuseCategoryModule[p1.formData.legacy_abuse_category] or (p1.formData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID)
+		config.REPORTED_ABUSE_CATEGORY = ValueToAbuseCategoryModule[p1.formData.legacy_abuse_category] or (p1.formData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID)
 	else
-		Data.REPORTED_ABUSE_CATEGORY = p1.formData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID
+		config.REPORTED_ABUSE_CATEGORY = p1.formData.abuse_category or AbuseCategoryModule.ABUSE_CATEGORY_INVALID
 	end
-	Data.REPORTER_COMMENT = p1.formData.free_comment or ""
+	config.REPORTER_COMMENT = p1.formData.free_comment or ""
 	
-	return Data
+	return config
 end
 
 local function v13(p1)
@@ -99,6 +96,8 @@ return function(p1)
 		if not p2.tagKey or p2.tagKey == "" or not p2.tagValue or p2.tagValue == "" then return end
 		if TagValues[p2.tagKey] == nil then
 			TagValues[p2.tagKey] = p2.tagValue
+			
+			return
 		else
 			TagValues[p2.tagKey] ..= "," .. p2.tagValue
 		end

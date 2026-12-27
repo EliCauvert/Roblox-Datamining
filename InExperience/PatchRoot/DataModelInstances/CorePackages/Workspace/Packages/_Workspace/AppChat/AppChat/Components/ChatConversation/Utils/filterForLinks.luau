@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -15,15 +12,7 @@ return function(p1, p2)
 	ArgCheckModule.isType(p1, "table", "filterForLinks.text")
 	ArgCheckModule.isType(p2, "table", "filterForLinks.whitelistedDomains")
 	
-	if p1.messageType == EnumMessageTypesModule.System then
-		return { p1 }
-	elseif p1.messageType == EnumMessageTypesModule.Link and (not p1.gameLink or not p1.gameLink.universeId) then
-		return {
-			CryoModule.Dictionary.join(p1, { messageType = CryoModule.None })
-		}
-	elseif p1.content and not p1.moderated and (p1.content:lower():match("%/games[^%d]*(%d+)/?") or p1.content:match("%/share%?.*code=([%w%-]+)") or FFlagAppChatPlusReferralAssetCardModule and p1.content:match("%/plus%-referral%?.*code=([%w%-]+)")) then
-		return FormatMessagesModule(SeparateRobloxUrlsFromTextModule(p1.content), p1)
-	else
-		return { p1 }
-	end
+	return if p1.messageType == EnumMessageTypesModule.System then { p1 } elseif p1.messageType == EnumMessageTypesModule.Link and (not p1.gameLink or not p1.gameLink.universeId) then {
+		CryoModule.Dictionary.join(p1, { messageType = CryoModule.None })
+	} elseif p1.content and not p1.moderated and (p1.content:lower():match("%/games[^%d]*(%d+)/?") or p1.content:match("%/share%?.*code=([%w%-]+)") or FFlagAppChatPlusReferralAssetCardModule and p1.content:match("%/plus%-referral%?.*code=([%w%-]+)")) then FormatMessagesModule(SeparateRobloxUrlsFromTextModule(p1.content), p1) else { p1 }
 end

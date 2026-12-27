@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -35,57 +32,7 @@ end
 
 function ExtendResult:getErrorMessage(p1, ErrorType, EconomicRestrictionError)
 	-- upvalues: PurchaseErrorTypeModule (copy)
-	if ErrorType == PurchaseErrorTypeModule.AlreadyOwn then
-		return p1.alreadyOwnText
-	elseif ErrorType == PurchaseErrorTypeModule.FailedGrant then
-		return p1.failedGrantText
-	elseif ErrorType == PurchaseErrorTypeModule.FailedGrantUnknown then
-		return p1.failedGrantUnknownText
-	elseif ErrorType == PurchaseErrorTypeModule.Limited then
-		return p1.limitedText
-	elseif ErrorType == PurchaseErrorTypeModule.NotEnoughRobux then
-		return p1.notEnoughRobuxText
-	elseif ErrorType == PurchaseErrorTypeModule.NotForSale then
-		return p1.notForSaleText
-	elseif ErrorType == PurchaseErrorTypeModule.NotForSaleExperience then
-		return p1.notForSaleExperienceText
-	elseif ErrorType == PurchaseErrorTypeModule.PremiumOnly then
-		return p1.premiumOnlyText
-	elseif ErrorType == PurchaseErrorTypeModule.ThirdPartyDisabled then
-		return p1.thirdPartyDisabledText
-	elseif ErrorType == PurchaseErrorTypeModule.Under13 then
-		return p1.under13Text
-	elseif ErrorType == PurchaseErrorTypeModule.PremiumPlatformUnavailable then
-		return p1.premiumPlatformUnavailable
-	elseif ErrorType == PurchaseErrorTypeModule.AlreadyPremium then
-		return p1.alreadyPremium
-	elseif ErrorType == PurchaseErrorTypeModule.PurchaseLimit then
-		return p1.purchaseLimitText
-	elseif ErrorType == PurchaseErrorTypeModule.ParentalLimit then
-		return p1.parentalLimitText
-	elseif ErrorType == PurchaseErrorTypeModule.FailedRobuxPurchase then
-		return p1.robuxFailedPurchaseText
-	elseif ErrorType == PurchaseErrorTypeModule.AlreadySubscribed then
-		return p1.alreadySubscribedText
-	elseif ErrorType == PurchaseErrorTypeModule.SubscriptionNotForSale then
-		return p1.subscriptionNotForSaleText
-	elseif ErrorType == PurchaseErrorTypeModule.SubscriptionExceededUserSpendLimit then
-		return p1.parentalRestrictionSubscriptionText
-	elseif ErrorType == PurchaseErrorTypeModule.SubscriptionUnsupportedLocale then
-		return p1.subscriptionUnsupportedLocaleText
-	elseif ErrorType == PurchaseErrorTypeModule.RestrictedUser then
-		return p1.restrictedUserText
-	elseif ErrorType == PurchaseErrorTypeModule.SubscriptionPurchasePlatformNotSupported or ErrorType == PurchaseErrorTypeModule.SubscriptionInvalidSaleLocation then
-		return p1.subscriptionUnsupportedPlatformText
-	elseif ErrorType == PurchaseErrorTypeModule.VpcRequired then
-		return p1.vpcRequiredText
-	elseif ErrorType == PurchaseErrorTypeModule.ExceedParentalSpendLimit then
-		return p1.exceedParentalSpendLimitText
-	elseif ErrorType == PurchaseErrorTypeModule.EconomicRestriction then
-		return formatEconomicRestrictionText(p1, EconomicRestrictionError)
-	else
-		return p1.unknownText
-	end
+	return if ErrorType == PurchaseErrorTypeModule.AlreadyOwn then p1.alreadyOwnText elseif ErrorType == PurchaseErrorTypeModule.FailedGrant then p1.failedGrantText elseif ErrorType == PurchaseErrorTypeModule.FailedGrantUnknown then p1.failedGrantUnknownText elseif ErrorType == PurchaseErrorTypeModule.Limited then p1.limitedText elseif ErrorType == PurchaseErrorTypeModule.NotEnoughRobux then p1.notEnoughRobuxText elseif ErrorType == PurchaseErrorTypeModule.NotForSale then p1.notForSaleText elseif ErrorType == PurchaseErrorTypeModule.NotForSaleExperience then p1.notForSaleExperienceText elseif ErrorType == PurchaseErrorTypeModule.PremiumOnly then p1.premiumOnlyText elseif ErrorType == PurchaseErrorTypeModule.ThirdPartyDisabled then p1.thirdPartyDisabledText elseif ErrorType == PurchaseErrorTypeModule.Under13 then p1.under13Text elseif ErrorType == PurchaseErrorTypeModule.PremiumPlatformUnavailable then p1.premiumPlatformUnavailable elseif ErrorType == PurchaseErrorTypeModule.AlreadyPremium then p1.alreadyPremium elseif ErrorType == PurchaseErrorTypeModule.PurchaseLimit then p1.purchaseLimitText elseif ErrorType == PurchaseErrorTypeModule.ParentalLimit then p1.parentalLimitText elseif ErrorType == PurchaseErrorTypeModule.FailedRobuxPurchase then p1.robuxFailedPurchaseText elseif ErrorType == PurchaseErrorTypeModule.AlreadySubscribed then p1.alreadySubscribedText elseif ErrorType == PurchaseErrorTypeModule.SubscriptionNotForSale then p1.subscriptionNotForSaleText elseif ErrorType == PurchaseErrorTypeModule.SubscriptionExceededUserSpendLimit then p1.parentalRestrictionSubscriptionText elseif ErrorType == PurchaseErrorTypeModule.SubscriptionUnsupportedLocale then p1.subscriptionUnsupportedLocaleText elseif ErrorType == PurchaseErrorTypeModule.RestrictedUser then p1.restrictedUserText elseif ErrorType == PurchaseErrorTypeModule.SubscriptionPurchasePlatformNotSupported or ErrorType == PurchaseErrorTypeModule.SubscriptionInvalidSaleLocation then p1.subscriptionUnsupportedPlatformText elseif ErrorType == PurchaseErrorTypeModule.VpcRequired then p1.vpcRequiredText elseif ErrorType == PurchaseErrorTypeModule.ExceedParentalSpendLimit then p1.exceedParentalSpendLimitText elseif ErrorType == PurchaseErrorTypeModule.EconomicRestriction then formatEconomicRestrictionText(p1, EconomicRestrictionError) else p1.unknownText
 end
 
 function formatEconomicRestrictionText(p1, p2)
@@ -97,7 +44,12 @@ function formatEconomicRestrictionText(p1, p2)
 		appContext = GetAppContextModule()
 	})
 	
-	if not TimeoutMinutes or not ViolationType then
+	if TimeoutMinutes and ViolationType then
+		local EconomicRestrictionViolationLabel = getEconomicRestrictionViolationLabel(p1, ViolationType)
+		local Ceiled = math.ceil(TimeoutMinutes / 60)
+		
+		return if Ceiled >= 24 then p1.economicRestrictionBaseTextDays:gsub("{day}", (tostring((math.ceil(Ceiled / 24))))):gsub("{violation}", EconomicRestrictionViolationLabel) else p1.economicRestrictionBaseTextHours:gsub("{hour}", (tostring(Ceiled))):gsub("{violation}", EconomicRestrictionViolationLabel)
+	else
 		LoggerModule.error({
 			error = "Timeout and violationType is required for economic restriction text. Showing unknown error.",
 			timeoutMinutes = TimeoutMinutes,
@@ -105,14 +57,6 @@ function formatEconomicRestrictionText(p1, p2)
 		})
 		
 		return p1.unknownText
-	end
-	local EconomicRestrictionViolationLabel = getEconomicRestrictionViolationLabel(p1, ViolationType)
-	local CeiledTimeoutMinutes = math.ceil(TimeoutMinutes / 60)
-	
-	if CeiledTimeoutMinutes >= 24 then
-		return p1.economicRestrictionBaseTextDays:gsub("{day}", (tostring((math.ceil(CeiledTimeoutMinutes / 24))))):gsub("{violation}", EconomicRestrictionViolationLabel)
-	else
-		return p1.economicRestrictionBaseTextHours:gsub("{hour}", (tostring(CeiledTimeoutMinutes))):gsub("{violation}", EconomicRestrictionViolationLabel)
 	end
 end
 

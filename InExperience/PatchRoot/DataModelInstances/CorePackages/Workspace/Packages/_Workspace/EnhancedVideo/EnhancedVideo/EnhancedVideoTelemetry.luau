@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddPlaceId,
 	Enum.TelemetryStandardizedField.AddUniverseId,
 	Enum.TelemetryStandardizedField.AddOsInfo,
 	Enum.TelemetryStandardizedField.AddSessionInfo
 }
-local Data = {
+local config = {
 	eventName = "ServeEnhancedVideoError",
 	description = "        This is fired when there is an error calling /serve-enhanced-video.\n    ",
 	backends = { "Points" },
@@ -18,8 +15,8 @@ local Data = {
 
 return {
 	logServeEnhancedVideoError = function(p1)
-		-- upvalues: TelemetryService (copy), Data (copy), StandardizedFields (copy)
-		TelemetryService:LogEvent(Data, {
+		-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+		TelemetryService:LogEvent(config, {
 			standardizedFields = StandardizedFields,
 			customFields = { error = p1 }
 		})

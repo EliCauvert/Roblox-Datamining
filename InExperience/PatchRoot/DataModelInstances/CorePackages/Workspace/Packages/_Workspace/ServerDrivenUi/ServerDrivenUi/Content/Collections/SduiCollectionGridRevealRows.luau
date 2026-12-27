@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local CollectionGrid = require(Parent.CollectionViews).CollectionGrid
@@ -14,47 +11,58 @@ local FindAnalyticsFieldInAncestorsFunction = SduiCoreSystemModule.findAnalytics
 local GetSduiComponentWrapperFunction = SduiCoreSystemModule.getSduiComponentWrapper
 local FIntLuaAppGameGridRevealMoreButtonGapPx = require(Parent.SharedFlags).FIntLuaAppGameGridRevealMoreButtonGapPx
 
-local function isPositive(InitialFeedVisibleRows: number): boolean --[[ Line: 41 | Recovered 2 calls inlined by the compiler ]]
-	return InitialFeedVisibleRows ~= nil and InitialFeedVisibleRows > 0
+local function _(p1: number): boolean
+	return p1 ~= nil and p1 > 0
 end
 
-local function getTotalRowsInGrid(ItemCount, ItemsPerRow: number, MaxNumRows: number): number? --[[ Line: 45 | Recovered 1 call inlined by the compiler ]]
-	if ItemsPerRow <= 0 then
+local _ = function(p1, p2: number, p3: number): number?
+	if p2 <= 0 then
 		return nil
 	end
-	local CeiledItemCount = math.ceil(ItemCount / ItemsPerRow)
+	local Ceiled = math.ceil(p1 / p2)
 	
-	if MaxNumRows ~= nil and MaxNumRows > 0 then
-		CeiledItemCount = math.min(CeiledItemCount, MaxNumRows)
+	if p3 ~= nil and p3 > 0 then
+		Ceiled = math.min(Ceiled, p3)
 	end
-	return CeiledItemCount
+	return Ceiled
 end
 
-local function getInitialVisibleRowsInGrid(p1, p2: number)
+local _ = function(p1, p2: number)
 	if p1 == nil or p2 == nil then
 		return nil, false
 	end
-	local A = p1 - (p2 - 1)
+	local v1 = p1 - (p2 - 1)
 	
-	if A <= 0 then
+	if v1 <= 0 then
 		return nil, true
 	else
-		return A, false
+		return v1, false
 	end
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), DiscoveryEventErrorLogger (copy), ReactFocusNavigationModule (copy), FindAnalyticsFieldInAncestorsFunction (copy), GuiService (copy), ShowMoreClickEventFunction (copy), GetSduiComponentWrapperFunction (copy), FIntLuaAppGameGridRevealMoreButtonGapPx (copy), CollectionGrid (copy), CryoModule (copy), getTotalRowsInGrid (copy), isPositive (copy)
+	-- upvalues: ReactModule (copy), DiscoveryEventErrorLogger (copy), ReactFocusNavigationModule (copy), FindAnalyticsFieldInAncestorsFunction (copy), GuiService (copy), ShowMoreClickEventFunction (copy), GetSduiComponentWrapperFunction (copy), FIntLuaAppGameGridRevealMoreButtonGapPx (copy), CollectionGrid (copy), CryoModule (copy)
 	local ItemCount = p1.itemCount
 	local ItemsPerRow: number = p1.itemsPerRow
 	local MaxNumRows: number = p1.maxNumRows
-	local TotalRowsInGrid: number? = getTotalRowsInGrid(ItemCount, ItemsPerRow, MaxNumRows)
-	local InitialFeedVisibleRows: number = p1.initialFeedVisibleRows
-	local IsPositive: boolean = isPositive(InitialFeedVisibleRows)
+	local TotalNumberOfRows = nil
 	
-	if IsPositive then
+	if ItemsPerRow <= 0 then
+		TotalNumberOfRows = nil
+	else
+		local Ceiled = math.ceil(ItemCount / ItemsPerRow)
+		
+		if MaxNumRows ~= nil and MaxNumRows > 0 then
+			Ceiled = math.min(Ceiled, MaxNumRows)
+		end
+		TotalNumberOfRows = Ceiled
+	end
+	local InitialFeedVisibleRows: number = p1.initialFeedVisibleRows
+	local IsInitialFeedVisibleRowsAbove: boolean = InitialFeedVisibleRows ~= nil and InitialFeedVisibleRows > 0
+	
+	if IsInitialFeedVisibleRowsAbove then
 		local VisibleRowsPerReveal: number = p1.visibleRowsPerReveal
-		IsPositive = isPositive(VisibleRowsPerReveal)
+		IsInitialFeedVisibleRowsAbove = VisibleRowsPerReveal ~= nil and VisibleRowsPerReveal > 0
 	end
 	local InitialFeedVisibleRows1 = p1.initialFeedVisibleRows
 	local StartRow: number = p1.startRow
@@ -87,17 +95,22 @@ return ReactModule.memo(function(p1)
 		p1.sduiContext.dataUpdatedTimestamp
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: IsPositive (copy), Flag (copy), DiscoveryEventErrorLogger (upval), p1 (copy)
-		if IsPositive and Flag then
+		-- upvalues: IsInitialFeedVisibleRowsAbove (copy), Flag (copy), DiscoveryEventErrorLogger (upval), p1 (copy)
+		if IsInitialFeedVisibleRowsAbove and Flag then
 			DiscoveryEventErrorLogger.reportError("SduiCollectionGridRevealRowsInvalidFeedThreshold", "Unable to reveal CollectionGrid rows because the grid starts after the feed threshold", {
 				initialFeedVisibleRows = p1.initialFeedVisibleRows,
 				startRow = p1.startRow
 			})
 		end
-	end, { IsPositive, Flag, p1.initialFeedVisibleRows, p1.startRow })
-	local HasUseStateResult: boolean = IsPositive and (not Flag and (TotalRowsInGrid ~= nil and UseStateResult ~= nil))
-	local Smallest = if HasUseStateResult then math.min(UseStateResult, TotalRowsInGrid) else nil
-	local IsSmallestBelow: boolean = HasUseStateResult and Smallest < TotalRowsInGrid
+	end, {
+		IsInitialFeedVisibleRowsAbove,
+		Flag,
+		p1.initialFeedVisibleRows,
+		p1.startRow
+	})
+	local HasUseStateResult: boolean = IsInitialFeedVisibleRowsAbove and (not Flag and (TotalNumberOfRows ~= nil and UseStateResult ~= nil))
+	local Smallest = if HasUseStateResult then math.min(UseStateResult, TotalNumberOfRows) else nil
+	local IsSmallestBelow: boolean = HasUseStateResult and Smallest < TotalNumberOfRows
 	local Smallest1 = if IsSmallestBelow then Smallest else nil
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: p1 (copy), Smallest1 (copy)
@@ -124,12 +137,12 @@ return ReactModule.memo(function(p1)
 			layoutOrder = 2,
 			zIndex = 1,
 			onActivated = ReactModule.useCallback(function()
-				-- upvalues: Smallest (copy), TotalRowsInGrid (copy), p1 (copy), GuiService (upval), UseFocusGuiObjectResult (copy), UseStateResult2 (copy), CollectionId (copy), CollectionPosition (copy), ShowMoreClickEventFunction (upval), DiscoveryEventErrorLogger (upval)
-				if Smallest == nil or TotalRowsInGrid == nil or p1.visibleRowsPerReveal == nil then return end
+				-- upvalues: Smallest (copy), TotalNumberOfRows (copy), p1 (copy), GuiService (upval), UseFocusGuiObjectResult (copy), UseStateResult2 (copy), CollectionId (copy), CollectionPosition (copy), ShowMoreClickEventFunction (upval), DiscoveryEventErrorLogger (upval)
+				if Smallest == nil or TotalNumberOfRows == nil or p1.visibleRowsPerReveal == nil then return end
 				if GuiService.SelectedCoreObject ~= nil and p1.containerFrame ~= nil then
 					UseFocusGuiObjectResult(p1.containerFrame)
 				end
-				local Smallest1 = math.min(Smallest + p1.visibleRowsPerReveal, TotalRowsInGrid)
+				local Smallest1 = math.min(Smallest + p1.visibleRowsPerReveal, TotalNumberOfRows)
 				UseStateResult2(Smallest1)
 				
 				if typeof(CollectionId) == "string" and typeof(CollectionPosition) == "number" then
@@ -139,13 +152,15 @@ return ReactModule.memo(function(p1)
 						previousVisibleRows = Smallest,
 						newVisibleRows = Smallest1,
 						visibleRowsPerReveal = p1.visibleRowsPerReveal,
-						totalNumberOfRows = TotalRowsInGrid
+						totalNumberOfRows = TotalNumberOfRows
 					})
+					
+					return
 				else
 					DiscoveryEventErrorLogger.reportError("SduiCollectionGridRevealRowsMissingAnalytics", "Revealed CollectionGrid rows without valid collection analytics", { topicId = CollectionId, sortIndex = CollectionPosition })
 				end
 			end, {
-				TotalRowsInGrid, UseFocusGuiObjectResult, p1.containerFrame, p1.sduiContext,
+				TotalNumberOfRows, UseFocusGuiObjectResult, p1.containerFrame, p1.sduiContext,
 				p1.visibleRowsPerReveal, CollectionPosition, CollectionId, Smallest
 			})
 		}

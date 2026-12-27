@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
-local RoduxModule = require(BulkPurchaseApp.Parent.Rodux)
+﻿local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
 local _ = require(BulkPurchaseApp.Enums.ErrorCodeEnum)
 
-return RoduxModule.makeActionCreator("BulkPurchaseFailed", function(ErrorCode, ErrorMetadata)
+return require(BulkPurchaseApp.Parent.Rodux).makeActionCreator("BulkPurchaseFailed", function(ErrorCode, ErrorMetadata)
 	return { errorCode = ErrorCode, errorMetadata = ErrorMetadata }
 end)

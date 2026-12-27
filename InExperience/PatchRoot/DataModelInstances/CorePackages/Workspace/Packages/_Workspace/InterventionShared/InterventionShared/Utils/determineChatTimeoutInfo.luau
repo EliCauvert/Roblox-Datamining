@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script:FindFirstAncestor("InterventionShared").Parent
-local LocalizationService = game:GetService("LocalizationService")
-local NewResult = require(Parent.RobloxAppLocales).Localization.new(LocalizationService.RobloxLocaleId)
-local List = {
+﻿local LocalizationService = game:GetService("LocalizationService")
+local NewResult = require(script:FindFirstAncestor("InterventionShared").Parent.RobloxAppLocales).Localization.new(LocalizationService.RobloxLocaleId)
+local list = {
 	{
 		threshold = 86400,
 		headingPlural = "Feature.InExperienceIntervention.Heading.ChatSuspension.Plural",
@@ -12,8 +8,8 @@ local List = {
 		descriptionActive = "Feature.InExperienceIntervention.Description.ChatSuspension.Days",
 		descriptionExpired = "Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired",
 		unitInSeconds = 86400,
-		descriptionActiveFormatFunction = function(A: number): string
-			return (tostring((math.ceil(A / 86400))))
+		descriptionActiveFormatFunction = function(p1: number): string
+			return (tostring((math.ceil(p1 / 86400))))
 		end
 	},
 	{
@@ -42,20 +38,20 @@ local List = {
 	}
 }
 
-local function v4(A, Enabled)
-	-- upvalues: NewResult (copy), List (copy)
-	if Enabled then
+local function v3(UnitInSeconds, p1)
+	-- upvalues: NewResult (copy), list (copy)
+	if p1 then
 		return NewResult:Format("Feature.InExperienceIntervention.Heading.ChatSuspension.Expired")
 	end
 	local FormatResult = ""
 	
-	for _, Value in List do
-		if A == Value.unitInSeconds then
-			FormatResult = NewResult:Format(Value.headingSingle)
+	for _, value in list do
+		if UnitInSeconds == value.unitInSeconds then
+			FormatResult = NewResult:Format(value.headingSingle)
 			
 			return FormatResult
-		elseif Value.threshold < A then
-			FormatResult = NewResult:Format(Value.headingPlural, { number = math.ceil(A / Value.unitInSeconds) })
+		elseif value.threshold < UnitInSeconds then
+			FormatResult = NewResult:Format(value.headingPlural, { number = math.ceil(UnitInSeconds / value.unitInSeconds) })
 			
 			return FormatResult
 		end
@@ -63,27 +59,27 @@ local function v4(A, Enabled)
 	return FormatResult
 end
 
-return function(p1, p2: number)
-	-- upvalues: v4 (copy), List (copy), NewResult (copy)
-	if p1 == nil or p2 == nil then
+return function(p2, p3: number)
+	-- upvalues: v3 (copy), list (copy), NewResult (copy)
+	if p2 == nil or p3 == nil then
 		return 0, "", ""
 	end
-	local Largest = math.max(p1.UnixTimestamp - DateTime.now().UnixTimestamp, 0)
-	local A = p2 / 1000000000
+	local Largest = math.max(p2.UnixTimestamp - DateTime.now().UnixTimestamp, 0)
+	local v1 = p3 / 1000000000
 	local IsLargestBelow = Largest <= 0
 	local FormatResult = ""
-	local v1 = v4(A, IsLargestBelow)
+	local v2 = v3(v1, IsLargestBelow)
 	
-	for _, Value in List do
+	for _, value in list do
 		if IsLargestBelow then
-			if Value.threshold <= A then
-				FormatResult = NewResult:Format(Value.descriptionExpired, { number = math.ceil(A / Value.unitInSeconds) })
+			if value.threshold <= v1 then
+				FormatResult = NewResult:Format(value.descriptionExpired, { number = math.ceil(v1 / value.unitInSeconds) })
 				break
 			end
-		elseif Value.threshold <= Largest then
-			FormatResult = NewResult:Format(Value.descriptionActive, { number = Value.descriptionActiveFormatFunction(Largest) })
+		elseif value.threshold <= Largest then
+			FormatResult = NewResult:Format(value.descriptionActive, { number = value.descriptionActiveFormatFunction(Largest) })
 			break
 		end
 	end
-	return Largest, v1, FormatResult
+	return Largest, v2, FormatResult
 end

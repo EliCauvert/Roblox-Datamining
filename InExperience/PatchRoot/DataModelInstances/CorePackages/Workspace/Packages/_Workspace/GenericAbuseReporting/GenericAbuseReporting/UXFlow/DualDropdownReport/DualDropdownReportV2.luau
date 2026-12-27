@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.9ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local DashModule = require(Parent.Dash)
 local DsaIllegalContentReportingModule = require(Parent.DsaIllegalContentReporting)
@@ -50,73 +47,28 @@ return ReactModule.memo(function(p1)
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: None2 (copy)
-		None2("Problem")
-	end, {})
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: None2 (copy)
 		None2("Surface")
 	end, {})
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), p1 (copy)
 		UseStateResult2(false)
 		task.wait(0.3)
 		p1.onClose()
 	end, { p1.onClose })
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: None2 (copy)
 		None2("None")
 	end, {})
-	local UseResult5 = ReactModule.useCallback(function(p2)
-		-- upvalues: None (copy), DashModule (upval), p1 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseResult4 (copy)
-		if None == "Problem" then
-			UseStateResult2_1((DashModule.find(p1.problems, function(p3): boolean
-				-- upvalues: p2 (copy)
-				return p3.value == p2
-			end)))
-		else
-			UseStateResult2_2((DashModule.find(p1.surfaces, function(p3): boolean
-				-- upvalues: p2 (copy)
-				return p3.value == p2
-			end)))
-		end
-		UseResult4()
-	end, { None, p1.problems, p1.surfaces, UseResult4 })
 	local IsIpInfringement: boolean = UseStateResult1 and UseStateResult1.value == "ip infringement"
-	local UseResult6 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult1 (copy), UseStateResult3 (copy), None2_1 (copy), IsIpInfringement (copy), UseResult3 (copy), p1 (copy), UseStateResult4 (copy)
-		local Value = if UseStateResult1 == nil then "" else UseStateResult1.value
-		local Value1 = if UseStateResult3 == nil then "" else UseStateResult3.value
-		
-		if Value == "" and Value1 == "" then
-			None2_1("Both")
-			
-			return
-		end
-		if Value == "" then
-			None2_1("Problem")
-			
-			return
-		end
-		if Value1 == "" and not IsIpInfringement then
-			None2_1("Surface")
-		else
-			None2_1("None")
-			UseResult3()
-			p1.onSubmit(Value, Value1, UseStateResult4)
-		end
-	end, {
-		UseStateResult1, UseStateResult3, UseStateResult4, UseResult3, p1.onSubmit,
-		IsIpInfringement
-	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		MainSheet = ReactModule.createElement(Sheet.Root, { isOpen = UseStateResult, onClose = UseResult3 }, {
+		MainSheet = ReactModule.createElement(Sheet.Root, { isOpen = UseStateResult, onClose = UseResult2 }, {
 			Header = ReactModule.createElement(Sheet.Header, { hasCloseAffordance = false }, ReactModule.createElement(View, { tag = "size-full-0 auto-y row gap-medium align-y-center" }, {
 				Icon = ReactModule.createElement(IconButton, {
 					LayoutOrder = 1,
 					variant = ButtonVariant.Utility,
 					icon = IconName.X,
-					onActivated = UseResult3
+					onActivated = UseResult2
 				}),
 				Title = ReactModule.createElement(Text, {
 					RichText = true,
@@ -138,7 +90,10 @@ return ReactModule.memo(function(p1)
 					ProblemDropdownButton = ReactModule.createElement(SideModalDropdownButtonModule, {
 						layoutOrder = 2,
 						text = UseStateResult1 and UseStateResult1.label or UseLocalizationResult.chooseOne,
-						onActivated = UseResult1,
+						onActivated = ReactModule.useCallback(function()
+							-- upvalues: None2 (copy)
+							None2("Problem")
+						end, {}),
 						isDropdownError = None1 == "Problem" or None1 == "Both"
 					}),
 					ProblemSubtext = ReactModule.createElement(Text, {
@@ -161,7 +116,7 @@ return ReactModule.memo(function(p1)
 					SurfaceDropdownButton = ReactModule.createElement(SideModalDropdownButtonModule, {
 						layoutOrder = 2,
 						text = UseStateResult3 and UseStateResult3.label or UseLocalizationResult.chooseOne,
-						onActivated = UseResult2,
+						onActivated = UseResult1,
 						isDropdownError = None1 == "Surface" or None1 == "Both"
 					}),
 					SurfaceSubtext = ReactModule.createElement(Text, {
@@ -187,7 +142,34 @@ return ReactModule.memo(function(p1)
 					SubmitButton = ReactModule.createElement(Button, {
 						LayoutOrder = 0,
 						text = if IsIpInfringement then UseLocalizationResult.continueButton else UseLocalizationResult.submitButton,
-						onActivated = UseResult6,
+						onActivated = ReactModule.useCallback(function()
+							-- upvalues: UseStateResult1 (copy), UseStateResult3 (copy), None2_1 (copy), IsIpInfringement (copy), UseResult2 (copy), p1 (copy), UseStateResult4 (copy)
+							local Value = if UseStateResult1 == nil then "" else UseStateResult1.value
+							local Value1 = if UseStateResult3 == nil then "" else UseStateResult3.value
+							
+							if Value == "" and Value1 == "" then
+								None2_1("Both")
+								
+								return
+							end
+							if Value == "" then
+								None2_1("Problem")
+								
+								return
+							end
+							if Value1 == "" and not IsIpInfringement then
+								None2_1("Surface")
+								
+								return
+							else
+								None2_1("None")
+								UseResult2()
+								p1.onSubmit(Value, Value1, UseStateResult4)
+							end
+						end, {
+							UseStateResult1, UseStateResult3, UseStateResult4, UseResult2, p1.onSubmit,
+							IsIpInfringement
+						}),
 						variant = ButtonVariant.Emphasis,
 						width = UDim.new(1, 0)
 					}),
@@ -195,13 +177,13 @@ return ReactModule.memo(function(p1)
 				})
 			})
 		}),
-		OptionSheet = ReactModule.createElement(Sheet.Root, { isOpen = None ~= "None", onClose = UseResult4 }, {
+		OptionSheet = ReactModule.createElement(Sheet.Root, { isOpen = None ~= "None", onClose = UseResult3 }, {
 			Header = ReactModule.createElement(Sheet.Header, { hasCloseAffordance = false }, ReactModule.createElement(View, { tag = "auto-xy row gap-medium align-y-center" }, {
 				Icon = ReactModule.createElement(IconButton, {
 					LayoutOrder = 1,
 					variant = ButtonVariant.Utility,
 					icon = IconName.ChevronLargeLeft,
-					onActivated = UseResult4
+					onActivated = UseResult3
 				}),
 				Title = ReactModule.createElement(Text, {
 					RichText = true,
@@ -215,7 +197,21 @@ return ReactModule.memo(function(p1)
 				OptionsList = ReactModule.createElement(OptionSelectorGroup.Root, {
 					LayoutOrder = 2,
 					value = if None == "Problem" and UseStateResult1 ~= nil then UseStateResult1.value elseif None == "Surface" and UseStateResult3 ~= nil then UseStateResult3.value else "",
-					onValueChanged = UseResult5
+					onValueChanged = ReactModule.useCallback(function(p2)
+						-- upvalues: None (copy), DashModule (upval), p1 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), UseResult3 (copy)
+						if None == "Problem" then
+							UseStateResult2_1((DashModule.find(p1.problems, function(p3): boolean
+								-- upvalues: p2 (copy)
+								return p3.value == p2
+							end)))
+						else
+							UseStateResult2_2((DashModule.find(p1.surfaces, function(p3): boolean
+								-- upvalues: p2 (copy)
+								return p3.value == p2
+							end)))
+						end
+						UseResult3()
+					end, { None, p1.problems, p1.surfaces, UseResult3 })
 				}, DashModule.map(p1[if None == "Problem" then "problems" else "surfaces"], function(p2)
 					-- upvalues: ReactModule (upval), OptionSelectorGroup (upval), InputSize (upval)
 					return ReactModule.createElement(OptionSelectorGroup.Item, {

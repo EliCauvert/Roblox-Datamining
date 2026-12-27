@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -13,33 +10,33 @@ local FFlagExpChatMessageListInlineMetricsModule = require(ChatUIPrimitives.Flag
 local _ = require(script.Parent.Parent.Types)
 local UseIdentityNameStyleModule = require(script.Parent.useIdentityNameStyle)
 local TextBadgeModule = require(script.Parent.TextBadge)
-local T = {}
+local t = {}
 local Size500500StrokeStandardStrokeDefaultRadiusCircle: string = if FFlagExpChatMessageListInlineMetricsModule then "size-500-500 stroke-standard stroke-default radius-circle" else "size-400-400 stroke-standard stroke-default radius-circle"
 
 return function(Frame)
-	-- upvalues: CreateNextOrderFunction (copy), SignalsReactModule (copy), UseIdentityNameStyleModule (copy), T (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), ReactModule (copy), SignalsModule (copy), TextBadgeModule (copy), FoundationModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy), Size500500StrokeStandardStrokeDefaultRadiusCircle (copy)
+	-- upvalues: CreateNextOrderFunction (copy), SignalsReactModule (copy), UseIdentityNameStyleModule (copy), t (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), ReactModule (copy), SignalsModule (copy), TextBadgeModule (copy), FoundationModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy), Size500500StrokeStandardStrokeDefaultRadiusCircle (copy)
 	local NextOrder = CreateNextOrderFunction()
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(Frame.getIdentity)
 	local UseIdentityNameStyleModuleResult = UseIdentityNameStyleModule(UseSignalBindingResult)
 	local UseSignalStateResult = if FFlagExpChatTextChannelWindowPlayerRoles then SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), Frame (copy), T (upval)
+		-- upvalues: SignalsModule (upval), Frame (copy), t (upval)
 		return SignalsModule.createComputed(function(p1)
-			-- upvalues: Frame (upval), T (upval)
+			-- upvalues: Frame (upval), t (upval)
 			local Identity = Frame.getIdentity(p1)
 			
-			return if Identity and Identity.roles then Identity.roles else T
+			return if Identity and Identity.roles then Identity.roles else t
 		end)
-	end, { Frame.getIdentity }))) else T
-	local Enabled: boolean = FFlagExpChatTextChannelWindowPlayerRoles and #UseSignalStateResult > 0
+	end, { Frame.getIdentity }))) else t
+	local v1: boolean = FFlagExpChatTextChannelWindowPlayerRoles and #UseSignalStateResult > 0
 	local Elements = nil
 	
-	if Enabled then
+	if v1 then
 		Elements = {}
 		
-		for LayoutOrder, Value in UseSignalStateResult do
+		for LayoutOrder, value in UseSignalStateResult do
 			Elements["role" .. LayoutOrder] = ReactModule.createElement(TextBadgeModule, {
-				text = Value.displayText,
-				color = Value.color,
+				text = value.displayText,
+				color = value.color,
 				LayoutOrder = LayoutOrder
 			})
 		end
@@ -59,13 +56,13 @@ return function(Frame)
 		displayName = ReactModule.createElement(FoundationModule.Text, {
 			tag = "auto-xy",
 			Text = UseSignalBindingResult:map(function(p1)
-				-- upvalues: Enabled (copy)
-				return if p1 then if Enabled then p1.displayName else `{p1.displayName}:` else ""
+				-- upvalues: v1 (copy)
+				return if p1 then if v1 then p1.displayName else `{p1.displayName}:` else ""
 			end),
 			textStyle = UseIdentityNameStyleModuleResult,
 			LayoutOrder = NextOrder()
 		}),
-		roles = if Enabled then ReactModule.createElement(FoundationModule.View, {
+		roles = if v1 then ReactModule.createElement(FoundationModule.View, {
 			tag = "row align-y-center gap-xxsmall auto-xy",
 			LayoutOrder = NextOrder()
 		}, {

@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local GetFFlagDevConsoleVoiceDebugRoleSwitcherModule = require(script.Parent.Parent.GetFFlagDevConsoleVoiceDebugRoleSwitcher)
 local VoiceDebugViewerRoleModule = require(script.Parent.VoiceDebugViewerRole)
 local VoiceDebugRoleConstantsModule = require(script.Parent.VoiceDebugRoleConstants)
-local Map = {
+local config = {
 	[VoiceDebugViewerRoleModule.Player] = VoiceDebugRoleConstantsModule.Text.RoleSwitcherPlayer,
 	[VoiceDebugViewerRoleModule.Creator] = VoiceDebugRoleConstantsModule.Text.RoleSwitcherCreator,
 	[VoiceDebugViewerRoleModule.Builder] = VoiceDebugRoleConstantsModule.Text.RoleSwitcherBuilder
 }
 
 local function Segment(SelectedRole, IsSelectedRoleMatch, LayoutOrder, p1)
-	-- upvalues: RoactModule (copy), Map (copy), VoiceDebugRoleConstantsModule (copy), ConstantsModule (copy)
+	-- upvalues: RoactModule (copy), config (copy), VoiceDebugRoleConstantsModule (copy), ConstantsModule (copy)
 	return RoactModule.createElement("TextButton", {
-		Text = Map[SelectedRole] or SelectedRole,
+		Text = config[SelectedRole] or SelectedRole,
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.new(0, 0, 0, VoiceDebugRoleConstantsModule.ROLE_SWITCHER_SEGMENT_HEIGHT),
 		LayoutOrder = LayoutOrder,
@@ -50,19 +47,19 @@ return function(p1)
 	if #PermittedRolesResult < VoiceDebugRoleConstantsModule.MIN_SWITCHABLE_ROLES then
 		return nil
 	end
-	local Data = {
+	local config = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			SortOrder = Enum.SortOrder.LayoutOrder
 		})
 	}
 	
-	for i, Value in PermittedRolesResult do
-		local IsSelectedRoleMatch = p1.selectedRole == Value
-		Data[Value] = Segment(Value, IsSelectedRoleMatch, i, function()
-			-- upvalues: IsSelectedRoleMatch (copy), p1 (copy), Value (copy)
+	for i, value in PermittedRolesResult do
+		local IsSelectedRoleMatch = p1.selectedRole == value
+		config[value] = Segment(value, IsSelectedRoleMatch, i, function()
+			-- upvalues: IsSelectedRoleMatch (copy), p1 (copy), value (copy)
 			if not IsSelectedRoleMatch then
-				p1.onRoleSelected(Value)
+				p1.onRoleSelected(value)
 			end
 		end)
 	end
@@ -71,5 +68,5 @@ return function(p1)
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.new(0, 0, 0, VoiceDebugRoleConstantsModule.ROLE_SWITCHER_SEGMENT_HEIGHT),
 		LayoutOrder = p1.layoutOrder
-	}, Data)
+	}, config)
 end

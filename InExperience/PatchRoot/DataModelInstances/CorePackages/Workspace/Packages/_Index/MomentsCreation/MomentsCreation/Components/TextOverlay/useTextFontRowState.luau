@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local DashModule = require(Parent.Dash)
-local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
@@ -14,7 +10,7 @@ local UseMemoFunction = ReactModule.useMemo
 local UseRefFunction = ReactModule.useRef
 local UseStateFunction = ReactModule.useState
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
-local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local UseFormFactorFunction = MomentsCommonModule.Hooks.useFormFactor
 local FormFactor = MomentsCommonModule.Enums.FormFactor
 local EventNames = MomentsCommonModule.Analytics.EventNames
@@ -64,6 +60,8 @@ return function(p1)
 		if ScrollFrame.AbsoluteWindowSize.X ~= 0 then
 			UseStateResult2(ScrollFrame.CanvasPosition.X > 0)
 			UseStateResult2_1(ScrollFrame.AbsoluteWindowSize.X + ScrollFrame.CanvasPosition.X < ScrollFrame.AbsoluteCanvasSize.X - 1)
+			
+			return
 		end
 	end, {})
 	local UseMotorResult = ReactOtterModule.useMotor(0, function(X)
@@ -72,18 +70,22 @@ return function(p1)
 		
 		if Current ~= nil then
 			Current.CanvasPosition = Vector2.new(X, 0)
+			
+			return
 		end
 	end)
-	local UseCallbackResult2 = UseCallbackFunction(function(Scale)
+	local UseCallbackResult2 = UseCallbackFunction(function(p2)
 		-- upvalues: UseRefResult (copy), UseMotorResult (copy), ReactOtterModule (upval), UseTokensResult (copy)
 		local Current = UseRefResult.current
 		
 		if Current ~= nil then
-			UseMotorResult(ReactOtterModule.ease(math.clamp(Current.CanvasPosition.X + Scale * (Current.AbsoluteWindowSize.X * 0.8), 0, (math.max(Current.AbsoluteCanvasSize.X - Current.AbsoluteWindowSize.X, 0))), {
+			UseMotorResult(ReactOtterModule.ease(math.clamp(Current.CanvasPosition.X + p2 * (Current.AbsoluteWindowSize.X * 0.8), 0, (math.max(Current.AbsoluteCanvasSize.X - Current.AbsoluteWindowSize.X, 0))), {
 				duration = UseTokensResult.Time.Time_200,
 				easingStyle = Enum.EasingStyle.Quad,
 				startingValue = Current.CanvasPosition.X
 			}))
+			
+			return
 		end
 	end, { UseTokensResult, UseMotorResult })
 	

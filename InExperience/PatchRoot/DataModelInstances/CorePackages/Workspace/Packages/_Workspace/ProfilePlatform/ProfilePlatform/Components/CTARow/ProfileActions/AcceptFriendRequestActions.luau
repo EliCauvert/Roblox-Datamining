@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
-local FoundationModule = require(Parent.Foundation)
 local Images = require(Parent.UIBlox).App.ImageSet.Images
-local ButtonVariant = FoundationModule.Enums.ButtonVariant
+local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local NetworkingFriendsModule = require(ProfilePlatform.Networking.NetworkingFriends)
 local RefreshProfilePlatformActionInfoModule = require(ProfilePlatform.Networking.refreshProfilePlatformActionInfo)

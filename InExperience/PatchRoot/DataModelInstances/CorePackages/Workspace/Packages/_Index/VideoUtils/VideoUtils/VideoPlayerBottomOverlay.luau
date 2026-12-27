@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local Parent = script:FindFirstAncestor("VideoUtils").Parent
+﻿local Parent = script:FindFirstAncestor("VideoUtils").Parent
 local ReactModule = require(Parent.React)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local Icon = BuilderIconsModule.Icon
@@ -37,7 +34,7 @@ return function(p1)
 		AnchorPoint = Vector2.new(1, 1),
 		Position = UDim2.fromScale(1, 1)
 	}) else nil
-	local Data = if FFlagLuaAppEdpMediaGalleryFullScreen then {
+	local Config = if FFlagLuaAppEdpMediaGalleryFullScreen then {
 		Layout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			Padding = UDim.new(0, XSmall),
@@ -119,7 +116,7 @@ return function(p1)
 			BorderSizePixel = 0,
 			ZIndex = 10,
 			Size = UDim2.fromScale(1, 1)
-		}, if FFlagLuaAppEdpMediaGalleryFullScreen then Data else {
+		}, if FFlagLuaAppEdpMediaGalleryFullScreen then Config else {
 			Padding = ReactModule.createElement("UIPadding", {
 				PaddingTop = UDim.new(0, XXLarge),
 				PaddingBottom = UDim.new(0, Medium),

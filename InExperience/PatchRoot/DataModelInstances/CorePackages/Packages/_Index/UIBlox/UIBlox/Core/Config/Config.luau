@@ -1,53 +1,50 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+﻿local Config = {}
 
-local Module = {}
-
-function Module.new(DefaultConfig)
-	-- upvalues: Module (copy)
-	local Data = { defaultConfig = DefaultConfig, defaultConfigKeys = {} }
+function Config.new(DefaultConfig)
+	-- upvalues: Config (copy)
+	local config = { defaultConfig = DefaultConfig, defaultConfigKeys = {} }
 	
 	for i in pairs(DefaultConfig) do
-		table.insert(Data.defaultConfigKeys, i)
+		table.insert(config.defaultConfigKeys, i)
 	end
-	Data._currentConfig = setmetatable({}, {
+	config._currentConfig = setmetatable({}, {
 		__index = function(_, p1)
-			-- upvalues: Data (copy)
-			error(("Invalid global configuration key %q. Valid configuration keys are: %s"):format(tostring(p1), table.concat(Data.defaultConfigKeys, ", ")), 3)
+			-- upvalues: config (copy)
+			error(("Invalid global configuration key %q. Valid configuration keys are: %s"):format(tostring(p1), table.concat(config.defaultConfigKeys, ", ")), 3)
 		end
 	})
 	
-	function Data.set(...)
-		-- upvalues: Module (upval), Data (copy)
-		return Module.set(Data, ...)
+	function config.set(...)
+		-- upvalues: Config (upval), config (copy)
+		return Config.set(config, ...)
 	end
 	
-	function Data.get(...)
-		-- upvalues: Module (upval), Data (copy)
-		return Module.get(Data, ...)
+	function config.get(...)
+		-- upvalues: Config (upval), config (copy)
+		return Config.get(config, ...)
 	end
 	
-	function Data.scoped(...)
-		-- upvalues: Module (upval), Data (copy)
-		return Module.scoped(Data, ...)
+	function config.scoped(...)
+		-- upvalues: Config (upval), config (copy)
+		return Config.scoped(config, ...)
 	end
 	
-	Data.set(DefaultConfig)
+	config.set(DefaultConfig)
 	
-	return Data
+	return config
 end
 
-function Module.set(p1, List)
+function Config.set(p1, List)
 	local List1 = {}
 	local List2 = {}
 	
-	for i, Value in pairs(List) do
+	for i, value in pairs(List) do
 		if p1.defaultConfig[i] == nil then
 			table.insert(List1, i)
-		elseif typeof(Value) == "boolean" then
-			p1._currentConfig[i] = Value
+		elseif typeof(value) == "boolean" then
+			p1._currentConfig[i] = value
 		else
-			table.insert(List2, tostring(i) .. " (type " .. typeof(Value) .. ")")
+			table.insert(List2, tostring(i) .. " (type " .. typeof(value) .. ")")
 		end
 	end
 	if next(List1) ~= nil then
@@ -58,8 +55,8 @@ function Module.set(p1, List)
 	end
 end
 
-function Module.get(p2)
+function Config.get(p2)
 	return p2._currentConfig
 end
 
-return Module
+return Config

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local FoundationModule = require(Parent.Foundation)
@@ -14,7 +11,7 @@ local ButtonSize = FoundationModule.Enums.ButtonSize
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local FillBehavior = FoundationModule.Enums.FillBehavior
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Config = {
+local config = {
 	stiffness = 400,
 	damping = 40,
 	mass = 1,
@@ -22,36 +19,24 @@ local Config = {
 	restingVelocityLimit = 0.1
 }
 
-local function isFullWidth(A: number): boolean
-	return A < 540
+local function _(p1: number): boolean
+	return p1 < 540
 end
 
 local function getAnchorPoint(ScreenSize): Vector2
-	if ScreenSize.X < 540 then
-		return Vector2.new(0.5, 1)
-	else
-		return Vector2.new(0, 0)
-	end
+	return if ScreenSize.X < 540 then Vector2.new(0.5, 1) else Vector2.new(0, 0)
 end
 
 local function getSize(ScreenSize, XOffset, YOffset): UDim2
-	if ScreenSize.X < 540 then
-		return UDim2.new(0, ScreenSize.X, 0, YOffset)
-	else
-		return UDim2.new(0, XOffset, 0, ScreenSize.Y)
-	end
+	return if ScreenSize.X < 540 then UDim2.new(0, ScreenSize.X, 0, YOffset) else UDim2.new(0, XOffset, 0, ScreenSize.Y)
 end
 
 local function getPosition(ScreenSize, Width): UDim2
-	if ScreenSize.X < 540 then
-		return UDim2.new(0.5, 0, 1, 0)
-	else
-		return UDim2.new(1, -Width, 0, 0)
-	end
+	return if ScreenSize.X < 540 then UDim2.new(0.5, 0, 1, 0) else UDim2.new(1, -Width, 0, 0)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), getAnchorPoint (copy), getSize (copy), getPosition (copy), ReactOtterModule (copy), Config (copy), View (copy), IconButton (copy), IconSize (copy), Text (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), FillBehavior (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), getAnchorPoint (copy), getSize (copy), getPosition (copy), ReactOtterModule (copy), config (copy), View (copy), IconButton (copy), IconSize (copy), Text (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), FillBehavior (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(getAnchorPoint(p1.screenSize))
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(getSize(p1.screenSize, p1.width, p1.height))
@@ -62,13 +47,15 @@ return function(p1)
 		-- upvalues: p1 (copy)
 		return if p1.footerContent then p1.footerContent() else nil
 	end, { p1.footerContent })
-	local A: number = if UseMemoResult then 35 else 0
+	local v1: number = if UseMemoResult then 35 else 0
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(1, function()
 		-- upvalues: UseStateResult4 (copy), UseStateResult5 (copy), p1 (copy)
 		if not UseStateResult4 then
 			if UseStateResult5 then
 				if p1.buttonProps then
 					p1.buttonProps.onActivated()
+					
+					return
 				end
 			elseif p1.onAbandon then
 				p1.onAbandon()
@@ -86,8 +73,8 @@ return function(p1)
 		end
 	end, { p1.closeWithAnimation })
 	ReactModule.useEffect(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult1 (copy), Config (upval)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult1, Config))
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult1 (copy), config (upval)
+		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult1, config))
 	end, { UseMemoResult1 })
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2 (copy), getAnchorPoint (upval), p1 (copy), UseStateResult2_1 (copy), getSize (upval), UseStateResult2_2 (copy), getPosition (upval)
@@ -104,14 +91,16 @@ return function(p1)
 		if not p1.buttonProps or not p1.buttonProps.validateState or p1.buttonProps.validateState() then
 			UseStateResult2_4(true)
 			UseStateResult2_3(false)
+			
+			return
 		end
 	end, { UseStateResult2_3, UseStateResult2_4, p1.buttonProps })
 	
 	return ReactModule.createElement("TextButton", {
 		AutoButtonColor = false,
 		BorderSizePixel = 0,
-		BackgroundTransparency = UseAnimatedBindingResult:map(function(A: number): number
-			return A + 0.3
+		BackgroundTransparency = UseAnimatedBindingResult:map(function(p2: number): number
+			return p2 + 0.3
 		end),
 		BackgroundColor3 = Color3.fromHex("#000000"),
 		Text = "",
@@ -123,9 +112,9 @@ return function(p1)
 		SideModalContainer = ReactModule.createElement(View, {
 			tag = "size-full",
 			AnchorPoint = Vector2.new(1, 0),
-			Position = UseAnimatedBindingResult:map(function(Scale): UDim2
+			Position = UseAnimatedBindingResult:map(function(p2): UDim2
 				-- upvalues: p1 (copy)
-				return if p1.screenSize.X < 540 then UDim2.new(1, 0, 0, p1.height * Scale) else UDim2.new(1, p1.width * Scale, 0, 0)
+				return if p1.screenSize.X < 540 then UDim2.new(1, 0, 0, p1.height * p2) else UDim2.new(1, p1.width * p2, 0, 0)
 			end)
 		}, {
 			SideModal = ReactModule.createElement(View, {
@@ -164,7 +153,7 @@ return function(p1)
 					ClipsDescendants = true,
 					tag = "padding-x-medium",
 					LayoutOrder = 2,
-					Size = if p1.buttonProps then UDim2.new(1, 0, 1, -116 - A) else UDim2.new(1, 0, 1, -84 - A)
+					Size = if p1.buttonProps then UDim2.new(1, 0, 1, -116 - v1) else UDim2.new(1, 0, 1, -84 - v1)
 				}, {
 					MiddleContent = ReactModule.createElement(View, { tag = "size-full" }, p1.children)
 				}),

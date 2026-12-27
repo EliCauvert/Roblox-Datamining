@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local Players = game:GetService("Players")
 local TranslatorForPlayer = nil
 local LocalPlayer = nil
@@ -9,7 +6,7 @@ local LocaleId = nil
 local Connection = nil
 local BindableEvent = Instance.new("BindableEvent")
 
-local function handlePlayerOrLocaleChanged() --[[ Line: 11 | Recovered 3 calls inlined by the compiler ]]
+local function handlePlayerOrLocaleChanged()
 	-- upvalues: LocalPlayer (ref), LocaleId (ref), BindableEvent (copy)
 	if LocalPlayer and LocalPlayer.LocaleId ~= LocaleId then
 		LocaleId = LocalPlayer.LocaleId
@@ -17,7 +14,7 @@ local function handlePlayerOrLocaleChanged() --[[ Line: 11 | Recovered 3 calls i
 	end
 end
 
-local function reset() --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: TranslatorForPlayer (ref), LocalPlayer (ref), Connection (ref)
 	TranslatorForPlayer = nil
 	LocalPlayer = nil
@@ -28,139 +25,170 @@ local function reset() --[[ Line: 18 | Recovered 1 call inlined by the compiler 
 	end
 end
 
-local function getTranslator() --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: TranslatorForPlayer (ref), LocalPlayer (ref), Players (copy), LocalizationService (copy), LocaleId (ref), BindableEvent (copy), Connection (ref), handlePlayerOrLocaleChanged (copy)
 	if not TranslatorForPlayer then
 		LocalPlayer = Players.LocalPlayer
 		
 		if LocalPlayer then
 			TranslatorForPlayer = LocalizationService:GetTranslatorForPlayer(LocalPlayer)
-			handlePlayerOrLocaleChanged()
+			
+			if LocalPlayer and LocalPlayer.LocaleId ~= LocaleId then
+				LocaleId = LocalPlayer.LocaleId
+				BindableEvent:Fire(LocaleId)
+			end
 			Connection = LocalPlayer:GetPropertyChangedSignal("LocaleId"):Connect(handlePlayerOrLocaleChanged)
 		end
 	end
 	return TranslatorForPlayer
 end
 
-local T = {}
+local t = {}
 
-local function unregisterGui(Key)
-	-- upvalues: T (copy)
-	local Entry = T[Key]
+local _ = function(Key)
+	-- upvalues: t (copy)
+	local Entry = t[Key]
 	
 	if Entry then
 		Entry.connection:Disconnect()
-		T[Key] = nil
+		t[Key] = nil
+		
+		return
 	end
 end
 
-local function makeAncestryChangedHandler(p1, p2)
-	-- upvalues: T (copy)
+local _ = function(p1, p2)
+	-- upvalues: t (copy)
 	return function(_, _)
-		-- upvalues: p1 (copy), p2 (copy), T (upval)
+		-- upvalues: p1 (copy), p2 (copy), t (upval)
 		if game:IsAncestorOf(p1) then
 			p2.hasBeenAdded = true
 		elseif p2.hasBeenAdded then
-			local v1 = T[p1]
+			local v1 = t[p1]
 			
 			if v1 then
 				v1.connection:Disconnect()
-				T[p1] = nil
+				t[p1] = nil
 				
 				return
 			end
+			return
 		end
 	end
 end
 
-local function updateRegistryInfo(p1, Context, Text) --[[ Line: 64 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1, Context, Text)
 	p1.context = Context
 	p1.text = Text
 end
 
 local function makeRegistryInfo(Key, Context, Text)
-	-- upvalues: T (copy)
-	local Data = {
+	-- upvalues: t (copy)
+	local config = {
 		hasBeenAdded = game:IsAncestorOf(Key),
 		context = Context,
 		text = Text
 	}
-	Data.connection = Key.AncestryChanged:Connect(function(_, _)
-		-- upvalues: Key (copy), Data (copy), T (upval)
+	config.connection = Key.AncestryChanged:Connect(function(_, _)
+		-- upvalues: Key (copy), config (copy), t (upval)
 		if game:IsAncestorOf(Key) then
-			Data.hasBeenAdded = true
-		elseif Data.hasBeenAdded then
-			local v1 = T[Key]
+			config.hasBeenAdded = true
+		elseif config.hasBeenAdded then
+			local v1 = t[Key]
 			
 			if v1 then
 				v1.connection:Disconnect()
-				T[Key] = nil
+				t[Key] = nil
 				
 				return
 			end
+			return
 		end
 	end)
 	
-	return Data
+	return config
 end
 
-local function registerGui(Key, Context, p1)
-	-- upvalues: T (copy), makeRegistryInfo (copy), updateRegistryInfo (copy)
-	if T[Key] == nil then
-		T[Key] = makeRegistryInfo(Key, Context, p1)
+local _ = function(Key, Context, Text)
+	-- upvalues: t (copy), makeRegistryInfo (copy)
+	if t[Key] == nil then
+		t[Key] = makeRegistryInfo(Key, Context, Text)
+		
+		return
 	else
-		local Entry = T[Key]
-		updateRegistryInfo(Entry, Context, p1)
+		local Entry = t[Key]
+		Entry.context = Context
+		Entry.text = Text
 	end
 end
 
 Players:GetPropertyChangedSignal("LocalPlayer"):Connect(function()
-	-- upvalues: TranslatorForPlayer (ref), LocalPlayer (ref), Connection (ref), Players (copy), LocalizationService (copy), LocaleId (ref), BindableEvent (copy), handlePlayerOrLocaleChanged (copy), reset (copy)
-	reset()
+	-- upvalues: TranslatorForPlayer (ref), LocalPlayer (ref), Connection (ref), Players (copy), LocalizationService (copy), LocaleId (ref), BindableEvent (copy), handlePlayerOrLocaleChanged (copy)
+	TranslatorForPlayer = nil
+	LocalPlayer = nil
+	
+	if Connection then
+		Connection:Disconnect()
+		Connection = nil
+	end
 	if not TranslatorForPlayer then
 		LocalPlayer = Players.LocalPlayer
 		
 		if LocalPlayer then
 			TranslatorForPlayer = LocalizationService:GetTranslatorForPlayer(LocalPlayer)
-			handlePlayerOrLocaleChanged()
+			
+			if LocalPlayer and LocalPlayer.LocaleId ~= LocaleId then
+				LocaleId = LocalPlayer.LocaleId
+				BindableEvent:Fire(LocaleId)
+			end
 			Connection = LocalPlayer:GetPropertyChangedSignal("LocaleId"):Connect(handlePlayerOrLocaleChanged)
 		end
 	end
 end)
-local Module = {
+local GameTranslatorModule = {
 	LocaleChanged = BindableEvent.Event,
 	TranslateGameText = function(_, Context, p1)
-		-- upvalues: TranslatorForPlayer (ref), LocalPlayer (ref), Players (copy), LocalizationService (copy), LocaleId (ref), BindableEvent (copy), Connection (ref), handlePlayerOrLocaleChanged (copy), getTranslator (copy)
-		local Translator = getTranslator()
-		
-		if Translator then
-			return Translator:RobloxOnlyTranslate(Context, p1)
-		else
-			return p1
+		-- upvalues: TranslatorForPlayer (ref), LocalPlayer (ref), Players (copy), LocalizationService (copy), LocaleId (ref), BindableEvent (copy), Connection (ref), handlePlayerOrLocaleChanged (copy)
+		if not TranslatorForPlayer then
+			LocalPlayer = Players.LocalPlayer
+			
+			if LocalPlayer then
+				TranslatorForPlayer = LocalizationService:GetTranslatorForPlayer(LocalPlayer)
+				
+				if LocalPlayer and LocalPlayer.LocaleId ~= LocaleId then
+					LocaleId = LocalPlayer.LocaleId
+					BindableEvent:Fire(LocaleId)
+				end
+				Connection = LocalPlayer:GetPropertyChangedSignal("LocaleId"):Connect(handlePlayerOrLocaleChanged)
+			end
 		end
+		local TranslatorForPlayer1 = TranslatorForPlayer
+		
+		return if TranslatorForPlayer1 then TranslatorForPlayer1:RobloxOnlyTranslate(Context, p1) else p1
 	end
 }
 LocalizationService.AutoTranslateWillRun:Connect(function()
-	-- upvalues: T (copy), Module (copy)
-	for i, Value in pairs(T) do
-		i.Text = Module:TranslateGameText(Value.context, Value.text)
+	-- upvalues: t (copy), GameTranslatorModule (copy)
+	for i, value in pairs(t) do
+		i.Text = GameTranslatorModule:TranslateGameText(value.context, value.text)
 	end
 end)
 
-function Module.TranslateAndRegister(p1, Key, Context, p2)
-	-- upvalues: T (copy), makeRegistryInfo (copy), updateRegistryInfo (copy)
-	Key.Text = p1:TranslateGameText(Context, p2)
+function GameTranslatorModule.TranslateAndRegister(p1, Key, Context, Text)
+	-- upvalues: t (copy), makeRegistryInfo (copy)
+	Key.Text = p1:TranslateGameText(Context, Text)
 	
-	if T[Key] == nil then
-		T[Key] = makeRegistryInfo(Key, Context, p2)
+	if t[Key] == nil then
+		t[Key] = makeRegistryInfo(Key, Context, Text)
 		
-		return p2
+		return Text
 	else
-		local Entry = T[Key]
-		updateRegistryInfo(Entry, Context, p2)
+		local Entry = t[Key]
+		Entry.context = Context
+		Entry.text = Text
 		
-		return p2
+		return Text
 	end
 end
 
-return Module
+return GameTranslatorModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
 local Parent = ExperienceStoreServerDrivenUi.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
@@ -12,23 +9,23 @@ local SduiActionType = SduiCoreSystemModule.SduiActionType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local FFlagGameItemDetailsHideErrorSnackbarIconModule = require(ExperienceStoreServerDrivenUi.Flags.FFlagGameItemDetailsHideErrorSnackbarIcon)
 local FFlagGameItemDetailsBuyGamePassVoteMessageModule = require(ExperienceStoreServerDrivenUi.Flags.FFlagGameItemDetailsBuyGamePassVoteMessage)
-local Config = {
+local config = {
 	FloodCheckThresholdMet = "Feature.Toast.VoteError.FloodCheckThresholdMet"
 }
 
 if FFlagGameItemDetailsBuyGamePassVoteMessageModule then
-	Config.BuyGamePass = "Feature.VotingPanel.Label.BuyGamePassMessage"
+	config.BuyGamePass = "Feature.VotingPanel.Label.BuyGamePassMessage"
 end
 local function showVoteErrorSnackbar(p1, ReasonForNotVoteable)
-	-- upvalues: Config (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FFlagGameItemDetailsHideErrorSnackbarIconModule (copy), FoundationModule (copy), SduiErrorType (copy), SduiActionType (copy)
+	-- upvalues: config (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FFlagGameItemDetailsHideErrorSnackbarIconModule (copy), FoundationModule (copy), SduiErrorType (copy), SduiActionType (copy)
 	local ConfigKey = p1.configKey
 	
 	if ConfigKey == nil then return end
-	local Setting = ReasonForNotVoteable and Config[ReasonForNotVoteable] or "Feature.Toast.VoteError.NotSaved"
+	local Entry = ReasonForNotVoteable and config[ReasonForNotVoteable] or "Feature.Toast.VoteError.NotSaved"
 	local Success, Result = pcall(function()
-		-- upvalues: GetSduiPageEntrySnackbarStoreFunction (upval), ConfigKey (copy), p1 (copy), Setting (copy), FFlagGameItemDetailsHideErrorSnackbarIconModule (upval), FoundationModule (upval)
+		-- upvalues: GetSduiPageEntrySnackbarStoreFunction (upval), ConfigKey (copy), p1 (copy), Entry (copy), FFlagGameItemDetailsHideErrorSnackbarIconModule (upval), FoundationModule (upval)
 		GetSduiPageEntrySnackbarStoreFunction().show(ConfigKey, {
-			title = p1.dependencies.localization:Format(Setting),
+			title = p1.dependencies.localization:Format(Entry),
 			icon = if FFlagGameItemDetailsHideErrorSnackbarIconModule then nil else FoundationModule.Enums.IconName.X
 		})
 	end)
@@ -71,14 +68,14 @@ return function(p1, _, p2)
 	local DataResult = GamePassVoteStore.getGamePassVote(Text).data(false)
 	local UserVote = if DataResult then DataResult.userVote else nil
 	local UpdateUserVoteResult = GamePassVoteStore.updateUserVote(Text, if UserVote == VoteDirection then nil else VoteDirection, ActionParams.isOwned == false)
-	local T = {}
+	local t = {}
 	local Flag = false
 	
-	local function stopWatching() --[[ Line: 98 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: Flag (ref), Effects (upval), T (copy)
+	local function _()
+		-- upvalues: Flag (ref), Effects (upval), t (copy)
 		Flag = true
-		local Effect: () -> () = Effects[T]
-		Effects[T] = nil
+		local Effect: () -> () = Effects[t]
+		Effects[t] = nil
 		
 		if Effect then
 			Effect()
@@ -86,11 +83,17 @@ return function(p1, _, p2)
 	end
 	
 	local Effect: () -> () = SignalsModule.createEffect(function(p3)
-		-- upvalues: UpdateUserVoteResult (copy), Flag (ref), Effects (upval), T (copy), showVoteErrorSnackbar (upval), p2 (copy), stopWatching (copy)
+		-- upvalues: UpdateUserVoteResult (copy), Flag (ref), Effects (upval), t (copy), showVoteErrorSnackbar (upval), p2 (copy)
 		local UpdateUserVoteResultResult = UpdateUserVoteResult(p3)
 		
 		if UpdateUserVoteResultResult == nil then return end
-		stopWatching()
+		Flag = true
+		local Effect: () -> () = Effects[t]
+		Effects[t] = nil
+		
+		if Effect then
+			Effect()
+		end
 		if UpdateUserVoteResultResult.type == "error" then
 			showVoteErrorSnackbar(p2, UpdateUserVoteResultResult.reasonForNotVoteable)
 		end
@@ -99,6 +102,6 @@ return function(p1, _, p2)
 	if Flag then
 		Effect()
 	else
-		Effects[T] = Effect
+		Effects[t] = Effect
 	end
 end

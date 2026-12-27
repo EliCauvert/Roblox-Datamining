@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local _ = require(Parent1.SettingsService)
 local FoundationModule = require(Parent1.Foundation)
@@ -23,19 +20,19 @@ return function(p1)
 	local NextOrder = CreateNextOrderFunction()
 	local _UDim2 = UDim2.fromScale(0.5, 1)
 	local _UDim2_1 = UDim2.fromScale(0.5, 1)
-	local Properties = {
+	local config = {
 		Transparency = 0.9,
 		Color3 = UseTokensResult.Color.Extended.Gray.Gray_700.Color3
 	}
-	local Properties1 = { Transparency = 1, Color3 = Properties.Color3 }
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Properties1)
+	local config1 = { Transparency = 1, Color3 = config.Color3 }
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(config1)
 	
 	return ReactModule.createElement(View, {
 		tag = "auto-y row size-full-1300 radius-medium",
 		backgroundStyle = UseBindingResult,
 		onStateChanged = ReactModule.useCallback(function(Default)
-			-- upvalues: UseBindingResult2 (copy), ControlState (upval), Properties1 (copy), Properties (copy)
-			UseBindingResult2(if Default == ControlState.Default then Properties1 else Properties)
+			-- upvalues: UseBindingResult2 (copy), ControlState (upval), config1 (copy), config (copy)
+			UseBindingResult2(if Default == ControlState.Default then config1 else config)
 		end, { UseBindingResult2 }),
 		stateLayer = { affordance = StateLayerAffordance.None },
 		Visible = SignalsReactModule.useSignalBinding(p1.subscribeVisible),

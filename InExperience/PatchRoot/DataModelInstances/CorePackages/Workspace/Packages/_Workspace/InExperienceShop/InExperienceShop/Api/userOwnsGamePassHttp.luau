@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local HttpRbxApiService = game:GetService("HttpRbxApiService")
+﻿local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
@@ -26,7 +23,7 @@ return function(GamePassId)
 				return
 			end
 			local UserId = LocalPlayer.UserId
-			local Data = {
+			local config = {
 				ownershipIdentifiers = { { userId = UserId, gamePassId = GamePassId } }
 			}
 			ShopDebugLoggerModule.logLazy(function(): string
@@ -35,8 +32,8 @@ return function(GamePassId)
 			end)
 			local StartTimerResult = ShopDebugLoggerModule.startTimer()
 			local Success, Result = pcall(function()
-				-- upvalues: HttpRbxApiService (upval), Text (upval), HttpService (upval), Data (copy)
-				return HttpRbxApiService:PostAsyncFullUrl(Text, HttpService:JSONEncode(Data))
+				-- upvalues: HttpRbxApiService (upval), Text (upval), HttpService (upval), config (copy)
+				return HttpRbxApiService:PostAsyncFullUrl(Text, HttpService:JSONEncode(config))
 			end)
 			
 			if not Success then
@@ -70,8 +67,8 @@ return function(GamePassId)
 				
 				return
 			end
-			for _, OwnershipIdentifier in Result1.ownershipIdentifiers do
-				if typeof(OwnershipIdentifier) == "table" and OwnershipIdentifier.userId == UserId and OwnershipIdentifier.gamePassId == GamePassId then
+			for _, ownershipIdentifier in Result1.ownershipIdentifiers do
+				if typeof(ownershipIdentifier) == "table" and ownershipIdentifier.userId == UserId and ownershipIdentifier.gamePassId == GamePassId then
 					ShopDebugLoggerModule.logLazy(function(): string
 						-- upvalues: GamePassId (upval)
 						return "userOwnsGamePassHttp: owns=true gamePassId=" .. GamePassId

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent
@@ -16,7 +13,7 @@ local CursorTypeModule = require(Parent.SelectionCursor.CursorType)
 local ImagesModule = require(Parent1.UIBlox.App.ImageSet.Images)
 local ScrollBarTypeModule = require(script.Parent.Enum.ScrollBarType)
 local ScrollBarModule = require(script.Parent.ScrollBar)
-local Config = { frequency = 3, dampingRatio = 1.5 }
+local config = { frequency = 3, dampingRatio = 1.5 }
 local VerticalScrollView = RoactModule.Component:extend("VerticalScrollView")
 VerticalScrollView.validateProps = TModule.strictInterface({
 	size = TModule.optional(TModule.UDim2),
@@ -52,28 +49,22 @@ VerticalScrollView.defaultProps = {
 }
 
 function VerticalScrollView.init(p1)
-	-- upvalues: RoactModule (copy), OtterModule (copy), Config (copy), UserInputService (copy), RunService (copy)
+	-- upvalues: RoactModule (copy), OtterModule (copy), config (copy), UserInputService (copy), RunService (copy)
 	p1.parentFrameRef = RoactModule.createRef()
 	p1.mainCanvasRef = RoactModule.createRef()
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.scrollPosition = Binding
-	p1.updateScroll = Binding2
-	local Binding1, Binding2_1 = RoactModule.createBinding(Vector2.new(0, 0))
-	p1.mainCanvasSize = Binding1
-	p1.updateCanvasSize = Binding2_1
+	p1.scrollPosition, p1.updateScroll = RoactModule.createBinding(0)
+	p1.mainCanvasSize, p1.updateCanvasSize = RoactModule.createBinding(Vector2.new(0, 0))
 	p1:setState({ scrollingWithTouch = false })
-	local Binding3, Binding2_2 = RoactModule.createBinding(1)
-	p1.scrollBarImageTransparency = Binding3
-	p1.updateScrollBarImageTransparency = Binding2_2
+	p1.scrollBarImageTransparency, p1.updateScrollBarImageTransparency = RoactModule.createBinding(1)
 	p1.scrollBarImageTransparencyMotor = OtterModule.createSingleMotor(0)
 	p1.scrollBarImageTransparencyMotor:onStep(p1.updateScrollBarImageTransparency)
 	p1.lastTimeCanvasPositionChanged = tick()
 	p1.waitToHideSidebarConnection = nil
 	
 	function p1.waitToHideSidebar()
-		-- upvalues: p1 (copy), OtterModule (upval), Config (upval)
+		-- upvalues: p1 (copy), OtterModule (upval), config (upval)
 		if tick() - p1.lastTimeCanvasPositionChanged > 0.7 then
-			p1.scrollBarImageTransparencyMotor:setGoal(OtterModule.spring(1, Config))
+			p1.scrollBarImageTransparencyMotor:setGoal(OtterModule.spring(1, config))
 			p1.disconnectWaitToHideSidebar()
 		end
 	end
@@ -148,12 +139,8 @@ function VerticalScrollView.init(p1)
 		end)
 	end
 	
-	local Binding4, Binding2_3 = RoactModule.createBinding(Vector2.new(0, 0))
-	p1.viewSize = Binding4
-	p1.updateViewSize = Binding2_3
-	local Binding5, Binding2_4 = RoactModule.createBinding(Vector2.new(0, 0))
-	p1.mainCanvasPosition = Binding5
-	p1.updateMainCanvasPosition = Binding2_4
+	p1.viewSize, p1.updateViewSize = RoactModule.createBinding(Vector2.new(0, 0))
+	p1.mainCanvasPosition, p1.updateMainCanvasPosition = RoactModule.createBinding(Vector2.new(0, 0))
 	
 	function p1.onScrollBarDragging(Y)
 		-- upvalues: p1 (copy)
@@ -174,6 +161,8 @@ function VerticalScrollView.init(p1)
 		end
 		if p2 or Object:IsDescendantOf(Ancestor) then
 			p1.onGamepadFocused()
+			
+			return
 		else
 			p1.onGamepadFocusLost()
 		end

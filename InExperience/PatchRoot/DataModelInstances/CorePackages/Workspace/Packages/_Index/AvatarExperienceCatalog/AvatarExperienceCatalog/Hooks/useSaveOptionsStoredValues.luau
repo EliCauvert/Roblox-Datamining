@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SafeAppStorageService = require(script:FindFirstAncestor("AvatarExperienceCatalog").Parent.AvatarExperienceCommon).Lib.SafeAppStorageService
 local AXCatalogSaveOptionsUseMemStorage = game:DefineFastFlag("AXCatalogSaveOptionsUseMemStorage", false)
 
@@ -12,16 +9,16 @@ local function getStorage()
 	if not AXCatalogCheckoutPageSaveOptionValuesItem or AXCatalogCheckoutPageSaveOptionValuesItem == "" then
 		AXCatalogCheckoutPageSaveOptionValuesItem = "{}"
 	end
-	local T = {}
+	local t = {}
 	pcall(function()
-		-- upvalues: T (ref), HttpService (upval), AXCatalogCheckoutPageSaveOptionValuesItem (ref)
-		T = HttpService:JSONDecode(AXCatalogCheckoutPageSaveOptionValuesItem)
+		-- upvalues: t (ref), HttpService (upval), AXCatalogCheckoutPageSaveOptionValuesItem (ref)
+		t = HttpService:JSONDecode(AXCatalogCheckoutPageSaveOptionValuesItem)
 	end)
 	
-	return T
+	return t
 end
 
-local function setStorage(p1)
+local function _(p1)
 	-- upvalues: HttpService (copy), SafeAppStorageService (copy), AXCatalogSaveOptionsUseMemStorage (copy)
 	pcall(function()
 		-- upvalues: HttpService (upval), p1 (copy), SafeAppStorageService (upval), AXCatalogSaveOptionsUseMemStorage (upval)

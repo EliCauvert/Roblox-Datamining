@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
-
-local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
+﻿local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
 local Parent = InExperienceOffers.Parent
 local _ = require(Parent.Promise)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -29,23 +26,23 @@ local function normalizePresentationData(PresentationData)
 	if PresentationData == nil then
 		return nil
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Value in PresentationData do
-		if Value.banner ~= nil then
-			T.banner = Value.banner
+	for _, value in PresentationData do
+		if value.banner ~= nil then
+			t.banner = value.banner
 		end
-		if Value.menuBadge ~= nil then
-			T.menuBadge = Value.menuBadge
+		if value.menuBadge ~= nil then
+			t.menuBadge = value.menuBadge
 		end
-		if Value.tooltip ~= nil then
-			T.tooltip = Value.tooltip
+		if value.tooltip ~= nil then
+			t.tooltip = value.tooltip
 		end
 	end
-	return T
+	return t
 end
 
-local function normalizeOffer(p1)
+local function _(p1)
 	-- upvalues: normalizePresentationData (copy)
 	return {
 		offerId = p1.offerId,
@@ -58,40 +55,39 @@ end
 
 local function bucketResponse(p1)
 	-- upvalues: normalizePresentationData (copy)
-	local T = {}
+	local t = {}
 	
-	for _, Offer in p1.offers do
-		local Data = {
-			offerId = Offer.offerId,
-			offerStatus = Offer.offerStatus,
-			featureKeys = Offer.featureKeys,
-			expirationTimeInUTC = Offer.expirationTimeInUTC,
-			presentationData = normalizePresentationData(Offer.presentationData)
+	for _, offer in p1.offers do
+		local config = {
+			offerId = offer.offerId,
+			offerStatus = offer.offerStatus,
+			featureKeys = offer.featureKeys,
+			expirationTimeInUTC = offer.expirationTimeInUTC,
+			presentationData = normalizePresentationData(offer.presentationData)
 		}
 		
-		for _, FeatureKey in Data.featureKeys do
-			local List = T[FeatureKey]
+		for _, featureKey in config.featureKeys do
+			local List = t[featureKey]
 			
 			if List == nil then
 				List = {}
-				T[FeatureKey] = List
+				t[featureKey] = List
 			end
-			table.insert(List, Data)
+			table.insert(List, config)
 		end
 	end
-	return T
+	return t
 end
 
 local function mergeRequestedKeys(Tbl, p2, List)
 	local T = if Tbl == nil then {} else table.clone(Tbl)
-	
-	for _, Value in List do
-		T[Value] = p2[Value]
+	for _, value in List do
+		T[value] = p2[value]
 	end
 	return T
 end
 
-local function keysOf(List) --[[ Line: 166 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(List)
 	local List1 = {}
 	
 	for i in List do
@@ -101,7 +97,7 @@ local function keysOf(List) --[[ Line: 166 | Recovered 2 calls inlined by the co
 end
 
 return function()
-	-- upvalues: CreateSessionScopedSignalFunction (copy), SignalsModule (copy), FFlagHideOfferNotificationsWhenShopEmpty (copy), FFlagOffersShopScopedNotificationModule (copy), FeatureKeyModule (copy), IsNotificationEligibleModule (copy), NotificationLocationModule (copy), FFlagUseMockUserOffersModule (copy), MockGetAllUserOffersModule (copy), GetAllUserOffersModule (copy), normalizePresentationData (copy), bucketResponse (copy), mergeRequestedKeys (copy), FFlagOffersMergeStoreResultsModule (copy), OffersDebugLoggerModule (copy), FIntOfferExpirationRefetchMaxCountModule (copy), FIntOfferExpirationRefetchBufferSecondsModule (copy), FIntOfferExpirationRefetchJitterSecondsModule (copy), GetSecondsUntilAnyKeyEmptiesModule (copy), FFlagOffersPerKeyExpiryRefetchModule (copy), GetSecondsUntilNextExpirationModule (copy), keysOf (copy)
+	-- upvalues: CreateSessionScopedSignalFunction (copy), SignalsModule (copy), FFlagHideOfferNotificationsWhenShopEmpty (copy), FFlagOffersShopScopedNotificationModule (copy), FeatureKeyModule (copy), IsNotificationEligibleModule (copy), NotificationLocationModule (copy), FFlagUseMockUserOffersModule (copy), MockGetAllUserOffersModule (copy), GetAllUserOffersModule (copy), normalizePresentationData (copy), bucketResponse (copy), mergeRequestedKeys (copy), FFlagOffersMergeStoreResultsModule (copy), OffersDebugLoggerModule (copy), FIntOfferExpirationRefetchMaxCountModule (copy), FIntOfferExpirationRefetchBufferSecondsModule (copy), FIntOfferExpirationRefetchJitterSecondsModule (copy), GetSecondsUntilAnyKeyEmptiesModule (copy), FFlagOffersPerKeyExpiryRefetchModule (copy), GetSecondsUntilNextExpirationModule (copy)
 	local SessionScopedSignal, SessionScopedSignal2 = CreateSessionScopedSignalFunction(nil)
 	local SessionScopedSignal1, SessionScopedSignal2_1 = CreateSessionScopedSignalFunction(nil)
 	local SessionScopedSignal3, SessionScopedSignal2_2 = CreateSessionScopedSignalFunction(false)
@@ -115,7 +111,7 @@ return function()
 	local Count1 = 0
 	local Callback = nil
 	
-	local function cancelExpirationRefetch() --[[ Line: 343 | Recovered 4 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: DelayedThread (ref)
 		if DelayedThread ~= nil then
 			pcall(task.cancel, DelayedThread)
@@ -125,35 +121,34 @@ return function()
 	
 	local function commitOffers(p3)
 		-- upvalues: normalizePresentationData (upval), SessionScopedSignal2 (copy), Callback (ref)
-		local T = {}
+		local t = {}
 		
-		for _, Offer in p3.offers do
-			local Data = {
-				offerId = Offer.offerId,
-				offerStatus = Offer.offerStatus,
-				featureKeys = Offer.featureKeys,
-				expirationTimeInUTC = Offer.expirationTimeInUTC,
-				presentationData = normalizePresentationData(Offer.presentationData)
+		for _, offer in p3.offers do
+			local config = {
+				offerId = offer.offerId,
+				offerStatus = offer.offerStatus,
+				featureKeys = offer.featureKeys,
+				expirationTimeInUTC = offer.expirationTimeInUTC,
+				presentationData = normalizePresentationData(offer.presentationData)
 			}
 			
-			for _, FeatureKey in Data.featureKeys do
-				local List = T[FeatureKey]
+			for _, featureKey in config.featureKeys do
+				local List = t[featureKey]
 				
 				if List == nil then
 					List = {}
-					T[FeatureKey] = List
+					t[featureKey] = List
 				end
-				table.insert(List, Data)
+				table.insert(List, config)
 			end
 		end
-		SessionScopedSignal2(T)
-		Callback(T)
+		SessionScopedSignal2(t)
+		Callback(t)
 	end
 	
-	local function commitMergedOffers(p4, p5) --[[ Line: 379 | Recovered 4 calls inlined by the compiler ]]
+	local _ = function(p4, p5)
 		-- upvalues: bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref)
-		local BucketResponseResult = bucketResponse(p5)
-		local MergeRequestedKeysResult = mergeRequestedKeys(SessionScopedSignal(false), BucketResponseResult, p4)
+		local MergeRequestedKeysResult = mergeRequestedKeys(SessionScopedSignal(false), bucketResponse(p5), p4)
 		SessionScopedSignal2(MergeRequestedKeysResult)
 		Callback(MergeRequestedKeysResult)
 	end
@@ -163,46 +158,62 @@ return function()
 		local SessionScopedSignalResult = SessionScopedSignal(false)
 		
 		if SessionScopedSignalResult == nil or SessionScopedSignalResult[FeatureKeyModule.RobloxShop] == nil then return end
-		local T = {}
+		local t = {}
 		
-		for i, Value in SessionScopedSignalResult do
+		for i, value in SessionScopedSignalResult do
 			if i ~= FeatureKeyModule.RobloxShop then
-				T[i] = Value
+				t[i] = value
 			end
 		end
-		SessionScopedSignal2(T)
+		SessionScopedSignal2(t)
 	end
 	
-	local function commitOffersIfCurrent(Count, p4)
+	local _ = function(Count, p4)
 		-- upvalues: Count1 (ref), commitOffers (copy)
 		if Count == Count1 then
 			commitOffers(p4)
+			
+			return
 		end
 	end
 	
-	local function commitMergedOffersIfCurrent(Count, p4, p5)
-		-- upvalues: Count1 (ref), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref), commitMergedOffers (copy)
+	local _ = function(Count, p4, p5)
+		-- upvalues: Count1 (ref), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref)
 		if Count == Count1 then
-			commitMergedOffers(p4, p5)
+			local MergeRequestedKeysResult = mergeRequestedKeys(SessionScopedSignal(false), bucketResponse(p5), p4)
+			SessionScopedSignal2(MergeRequestedKeysResult)
+			Callback(MergeRequestedKeysResult)
+			
+			return
 		end
 	end
 	
 	local function fetchOffers(p4)
-		-- upvalues: v1 (ref), DelayedThread (ref), Count1 (ref), MockGetAllUserOffersModule1 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref), commitOffers (copy), OffersDebugLoggerModule (upval), cancelExpirationRefetch (copy), commitMergedOffers (copy)
+		-- upvalues: v1 (ref), DelayedThread (ref), Count1 (ref), MockGetAllUserOffersModule1 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref), commitOffers (copy), OffersDebugLoggerModule (upval)
 		v1 = p4
-		cancelExpirationRefetch()
+		
+		if DelayedThread ~= nil then
+			pcall(task.cancel, DelayedThread)
+			DelayedThread = nil
+		end
 		Count1 += 1
 		local Count: number = Count1
 		MockGetAllUserOffersModule1(p4):andThen(function(Result)
-			-- upvalues: FFlagOffersMergeStoreResultsModule (upval), Count (copy), p4 (copy), Count1 (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval), commitMergedOffers (upval)
+			-- upvalues: FFlagOffersMergeStoreResultsModule (upval), Count (copy), p4 (copy), Count1 (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval)
 			if FFlagOffersMergeStoreResultsModule then
 				if Count == Count1 then
-					commitMergedOffers(p4, Result)
+					local MergeRequestedKeysResult = mergeRequestedKeys(SessionScopedSignal(false), bucketResponse(Result), p4)
+					SessionScopedSignal2(MergeRequestedKeysResult)
+					Callback(MergeRequestedKeysResult)
 					
 					return
 				end
+				return
 			elseif Count == Count1 then
 				commitOffers(Result)
+				
+				return
+			else
 			end
 		end):catch(function(Err)
 			-- upvalues: OffersDebugLoggerModule (upval), Count (copy), Count1 (upval), SessionScopedSignal (upval), Callback (upval)
@@ -219,7 +230,7 @@ return function()
 	end
 	
 	local function armExpirationRefetch(p4, p5)
-		-- upvalues: Count (ref), FIntOfferExpirationRefetchMaxCountModule (upval), FIntOfferExpirationRefetchBufferSecondsModule (upval), FIntOfferExpirationRefetchJitterSecondsModule (upval), DelayedThread (ref), Count1 (ref), MockGetAllUserOffersModule1 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref), commitOffers (copy), OffersDebugLoggerModule (upval), commitMergedOffers (copy)
+		-- upvalues: Count (ref), FIntOfferExpirationRefetchMaxCountModule (upval), FIntOfferExpirationRefetchBufferSecondsModule (upval), FIntOfferExpirationRefetchJitterSecondsModule (upval), DelayedThread (ref), Count1 (ref), MockGetAllUserOffersModule1 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref), commitOffers (copy), OffersDebugLoggerModule (upval)
 		if FIntOfferExpirationRefetchMaxCountModule <= Count then return end
 		local NewFIntOfferExpirationRefetchBufferSecondsModule = p5 + FIntOfferExpirationRefetchBufferSecondsModule
 		
@@ -227,20 +238,26 @@ return function()
 			NewFIntOfferExpirationRefetchBufferSecondsModule += math.random() * FIntOfferExpirationRefetchJitterSecondsModule
 		end
 		DelayedThread = task.delay(NewFIntOfferExpirationRefetchBufferSecondsModule, function()
-			-- upvalues: DelayedThread (upval), Count (upval), Count1 (upval), MockGetAllUserOffersModule1 (upval), p4 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval), OffersDebugLoggerModule (upval), commitMergedOffers (upval)
+			-- upvalues: DelayedThread (upval), Count (upval), Count1 (upval), MockGetAllUserOffersModule1 (upval), p4 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval), OffersDebugLoggerModule (upval)
 			DelayedThread = nil
 			Count += 1
 			local Count2 = Count1
 			MockGetAllUserOffersModule1(p4):andThen(function(Result)
-				-- upvalues: FFlagOffersMergeStoreResultsModule (upval), Count2 (copy), p4 (upval), Count1 (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval), commitMergedOffers (upval)
+				-- upvalues: FFlagOffersMergeStoreResultsModule (upval), Count2 (copy), p4 (upval), Count1 (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval)
 				if FFlagOffersMergeStoreResultsModule then
 					if Count2 == Count1 then
-						commitMergedOffers(p4, Result)
+						local MergeRequestedKeysResult = mergeRequestedKeys(SessionScopedSignal(false), bucketResponse(Result), p4)
+						SessionScopedSignal2(MergeRequestedKeysResult)
+						Callback(MergeRequestedKeysResult)
 						
 						return
 					end
+					return
 				elseif Count2 == Count1 then
 					commitOffers(Result)
+					
+					return
+				else
 				end
 			end):catch(function(Err)
 				-- upvalues: Count2 (copy), Count1 (upval), OffersDebugLoggerModule (upval), SessionScopedSignal (upval), Callback (upval)
@@ -255,27 +272,48 @@ return function()
 		end)
 	end
 	
-	local function scheduleExpirationRefetchPerKey(p4)
-		-- upvalues: DelayedThread (ref), GetSecondsUntilAnyKeyEmptiesModule (upval), armExpirationRefetch (copy), cancelExpirationRefetch (copy), keysOf (upval)
-		cancelExpirationRefetch()
-		local SecondsUntilAnyKeyEmptiesModule = GetSecondsUntilAnyKeyEmptiesModule(p4)
+	local _ = function(List)
+		-- upvalues: DelayedThread (ref), GetSecondsUntilAnyKeyEmptiesModule (upval), armExpirationRefetch (copy)
+		if DelayedThread ~= nil then
+			pcall(task.cancel, DelayedThread)
+			DelayedThread = nil
+		end
+		local SecondsUntilAnyKeyEmptiesModule = GetSecondsUntilAnyKeyEmptiesModule(List)
 		
 		if SecondsUntilAnyKeyEmptiesModule == nil then return end
-		armExpirationRefetch(keysOf(p4), SecondsUntilAnyKeyEmptiesModule)
+		local List1 = {}
+		
+		for i in List do
+			table.insert(List1, i)
+		end
+		armExpirationRefetch(List1, SecondsUntilAnyKeyEmptiesModule)
 	end
 	
-	Callback = function(p4)
-		-- upvalues: FFlagOffersPerKeyExpiryRefetchModule (upval), DelayedThread (ref), GetSecondsUntilAnyKeyEmptiesModule (upval), armExpirationRefetch (copy), v1 (ref), GetSecondsUntilNextExpirationModule (upval), Count (ref), FIntOfferExpirationRefetchMaxCountModule (upval), FIntOfferExpirationRefetchBufferSecondsModule (upval), FIntOfferExpirationRefetchJitterSecondsModule (upval), Count1 (ref), MockGetAllUserOffersModule1 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref), commitOffers (copy), OffersDebugLoggerModule (upval), expireShopOffers (copy), cancelExpirationRefetch (copy), commitMergedOffers (copy), keysOf (upval)
+	Callback = function(List)
+		-- upvalues: FFlagOffersPerKeyExpiryRefetchModule (upval), DelayedThread (ref), GetSecondsUntilAnyKeyEmptiesModule (upval), armExpirationRefetch (copy), v1 (ref), GetSecondsUntilNextExpirationModule (upval), Count (ref), FIntOfferExpirationRefetchMaxCountModule (upval), FIntOfferExpirationRefetchBufferSecondsModule (upval), FIntOfferExpirationRefetchJitterSecondsModule (upval), Count1 (ref), MockGetAllUserOffersModule1 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (copy), SessionScopedSignal2 (copy), Callback (ref), commitOffers (copy), OffersDebugLoggerModule (upval), expireShopOffers (copy)
 		if FFlagOffersPerKeyExpiryRefetchModule then
-			cancelExpirationRefetch()
-			local SecondsUntilAnyKeyEmptiesModule = GetSecondsUntilAnyKeyEmptiesModule(p4)
+			if DelayedThread ~= nil then
+				pcall(task.cancel, DelayedThread)
+				DelayedThread = nil
+			end
+			local SecondsUntilAnyKeyEmptiesModule = GetSecondsUntilAnyKeyEmptiesModule(List)
 			
 			if SecondsUntilAnyKeyEmptiesModule == nil then return end
-			armExpirationRefetch(keysOf(p4), SecondsUntilAnyKeyEmptiesModule)
+			local List1 = {}
+			
+			for i in List do
+				table.insert(List1, i)
+			end
+			armExpirationRefetch(List1, SecondsUntilAnyKeyEmptiesModule)
+			
+			return
 		else
-			cancelExpirationRefetch()
+			if DelayedThread ~= nil then
+				pcall(task.cancel, DelayedThread)
+				DelayedThread = nil
+			end
 			local v2 = v1
-			local SecondsUntilNextExpirationModule = GetSecondsUntilNextExpirationModule(p4)
+			local SecondsUntilNextExpirationModule = GetSecondsUntilNextExpirationModule(List)
 			
 			if v2 == nil or SecondsUntilNextExpirationModule == nil then return end
 			if FIntOfferExpirationRefetchMaxCountModule <= Count then return end
@@ -285,26 +323,34 @@ return function()
 				NewSecondsUntilNextExpirationModule += math.random() * FIntOfferExpirationRefetchJitterSecondsModule
 			end
 			DelayedThread = task.delay(NewSecondsUntilNextExpirationModule, function()
-				-- upvalues: DelayedThread (upval), Count (upval), Count1 (upval), MockGetAllUserOffersModule1 (upval), v2 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval), OffersDebugLoggerModule (upval), expireShopOffers (upval), commitMergedOffers (upval)
+				-- upvalues: DelayedThread (upval), Count (upval), Count1 (upval), MockGetAllUserOffersModule1 (upval), v2 (copy), FFlagOffersMergeStoreResultsModule (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval), OffersDebugLoggerModule (upval), expireShopOffers (upval)
 				DelayedThread = nil
 				Count += 1
 				local Count2 = Count1
 				MockGetAllUserOffersModule1(v2):andThen(function(Result)
-					-- upvalues: FFlagOffersMergeStoreResultsModule (upval), Count2 (copy), v2 (upval), Count1 (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval), commitMergedOffers (upval)
+					-- upvalues: FFlagOffersMergeStoreResultsModule (upval), Count2 (copy), v2 (upval), Count1 (upval), bucketResponse (upval), mergeRequestedKeys (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), commitOffers (upval)
 					if FFlagOffersMergeStoreResultsModule then
 						if Count2 == Count1 then
-							commitMergedOffers(v2, Result)
+							local MergeRequestedKeysResult = mergeRequestedKeys(SessionScopedSignal(false), bucketResponse(Result), v2)
+							SessionScopedSignal2(MergeRequestedKeysResult)
+							Callback(MergeRequestedKeysResult)
 							
 							return
 						end
+						return
 					elseif Count2 == Count1 then
 						commitOffers(Result)
+						
+						return
+					else
 					end
 				end):catch(function(Err)
 					-- upvalues: Count2 (copy), Count1 (upval), OffersDebugLoggerModule (upval), expireShopOffers (upval)
 					if Count2 == Count1 then
 						OffersDebugLoggerModule.log("expiration refetch failed, expiring shop offers: " .. tostring(Err))
 						expireShopOffers()
+						
+						return
 					end
 				end)
 			end)
@@ -331,17 +377,17 @@ return function()
 				local SessionScopedSignalResultEntry = SessionScopedSignalResult[FeatureKeyModule.RobloxShop]
 				
 				if SessionScopedSignalResultEntry ~= nil then
-					for _, Value in SessionScopedSignalResultEntry do
-						if IsNotificationEligibleModule(Value, SessionScopedSignalResult1) then
+					for _, value in SessionScopedSignalResultEntry do
+						if IsNotificationEligibleModule(value, SessionScopedSignalResult1) then
 							return true
 						end
 					end
 				end
 				return false
 			else
-				for _, Value1 in SessionScopedSignalResult do
-					for _, Value2 in Value1 do
-						if IsNotificationEligibleModule(Value2, SessionScopedSignalResult1) then
+				for _, value1 in SessionScopedSignalResult do
+					for _, value2 in value1 do
+						if IsNotificationEligibleModule(value2, SessionScopedSignalResult1) then
 							return true
 						end
 					end
@@ -374,17 +420,17 @@ return function()
 				local SessionScopedSignalResultEntry = SessionScopedSignalResult[FeatureKeyModule.RobloxShop]
 				
 				if SessionScopedSignalResultEntry ~= nil then
-					for _, Value in SessionScopedSignalResultEntry do
-						if IsNotificationEligibleModule(Value, SessionScopedSignalResult1) then
+					for _, value in SessionScopedSignalResultEntry do
+						if IsNotificationEligibleModule(value, SessionScopedSignalResult1) then
 							return GlobalIcon
 						end
 					end
 				end
 				return NotificationLocationModule.None
 			else
-				for _, Value1 in SessionScopedSignalResult do
-					for _, Value2 in Value1 do
-						if IsNotificationEligibleModule(Value2, SessionScopedSignalResult1) then
+				for _, value1 in SessionScopedSignalResult do
+					for _, value2 in value1 do
+						if IsNotificationEligibleModule(value2, SessionScopedSignalResult1) then
 							return GlobalIcon
 						end
 					end

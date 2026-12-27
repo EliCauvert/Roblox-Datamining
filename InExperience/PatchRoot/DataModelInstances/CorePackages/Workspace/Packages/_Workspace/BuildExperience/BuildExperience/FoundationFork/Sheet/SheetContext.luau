@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+﻿local _ = require(script.Parent.SheetType)
 
-local ReactModule = require(game:GetService("CorePackages").Packages._Index.Foundation.Foundation.Parent.React)
-local _ = require(script.Parent.SheetType)
-
-return ReactModule.createContext({
+return require(game:GetService("CorePackages").Packages._Index.Foundation.Foundation.Parent.React).createContext({
 	sheetHeightAvailable = nil,
 	actionsHeight = nil,
 	hasActionsDivider = nil,

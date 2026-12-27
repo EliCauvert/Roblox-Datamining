@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -25,23 +22,22 @@ return function(p1)
 		p1.navigation.dispatch(RoactNavigationModule.Actions.back(nil))
 	end, { p1.navigation })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseResult (copy), p1 (copy)
-		UseResult()
-		p1.onConfirm()
-	end, { p1.onConfirm, UseResult })
-	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseResult (copy)
 		UseResult()
 	end, { UseResult })
 	
 	return ReactModule.createElement(AXPartialPageModal, {
-		onBackgroundPress = UseResult2,
+		onBackgroundPress = UseResult1,
 		buttonStackProps = {
 			rowLayout = false,
 			buttons = {
 				{
 					props = {
-						onActivated = UseResult1,
+						onActivated = ReactModule.useCallback(function()
+							-- upvalues: UseResult (copy), p1 (copy)
+							UseResult()
+							p1.onConfirm()
+						end, { p1.onConfirm, UseResult }),
 						text = UseLocalizationResult.confirmButtonText,
 						variant = ButtonVariant.Emphasis,
 						size = InputSize.Medium
@@ -49,7 +45,7 @@ return function(p1)
 				},
 				{
 					props = {
-						onActivated = UseResult2,
+						onActivated = UseResult1,
 						text = UseLocalizationResult.cancelButtonText,
 						variant = ButtonVariant.Standard,
 						size = InputSize.Medium

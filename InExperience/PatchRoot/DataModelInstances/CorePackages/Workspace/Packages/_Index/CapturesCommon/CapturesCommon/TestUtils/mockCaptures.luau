@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local DashModule = require(Parent.Parent.Dash)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local _ = require(Parent.Types)
-local List = {
+local list = {
 	{
 		contentId = "rbxasset://textures/AvatarEditorImages/AvatarEditor.png",
 		filePath = "c://some/path/to/2231221_1818_1234598400000.png",
@@ -17,7 +14,7 @@ local List = {
 		type = CaptureTypeModule.Screenshot
 	}
 }
-local List1 = {
+local list1 = {
 	{
 		SourceUniverseId = 1,
 		SourcePlaceId = 1,
@@ -36,18 +33,18 @@ local List1 = {
 }
 
 return function(p1, p2)
-	-- upvalues: DashModule (copy), List1 (copy), List (copy)
+	-- upvalues: DashModule (copy), list1 (copy), list (copy)
 	local JoinDeepResults = {}
 	
 	if p2 then
 		for i = 1, p1 do
-			table.insert(JoinDeepResults, (DashModule.joinDeep(List1[i % #List1 + 1], {})))
+			table.insert(JoinDeepResults, (DashModule.joinDeep(list1[i % #list1 + 1], {})))
 		end
 		return JoinDeepResults
 	else
 		for i1 = 1, p1 do
-			local JoinDeepResult = DashModule.joinDeep(List[i1 % #List + 1], {})
-			JoinDeepResult.contentId = "rbxasset://textures/" .. ("/./"):rep((math.floor(i1 / #List))) .. string.sub(JoinDeepResult.contentId, 21)
+			local JoinDeepResult = DashModule.joinDeep(list[i1 % #list + 1], {})
+			JoinDeepResult.contentId = "rbxasset://textures/" .. ("/./"):rep((math.floor(i1 / #list))) .. string.sub(JoinDeepResult.contentId, 21)
 			table.insert(JoinDeepResults, JoinDeepResult)
 		end
 		return JoinDeepResults

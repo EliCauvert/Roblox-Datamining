@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local Players = game:GetService("Players")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
@@ -33,8 +30,8 @@ local DisableRCCAntiHarrasmentAllowList = game:DefineFastFlag("DisableRCCAntiHar
 local ShouldShowFriendJoinedPlayerToastModule = require(RobloxGui.Modules.Server.shouldShowFriendJoinedPlayerToast)
 local PartyInviteNudgeModule = require(RobloxGui.Modules.Server.PartyInviteNudge)
 local GatePrivateServerNudge = game:DefineFastFlag("GatePrivateServerNudge", false)
-local T = {}
-local Config = {
+local t = {}
+local config = {
 	Admin = { GroupId = 1200769 },
 	Intern = { GroupId = 2868472, GroupRank = 100 },
 	Star = { GroupId = 4199740 },
@@ -45,13 +42,13 @@ local Config = {
 }
 
 if game.CreatorType == Enum.CreatorType.Group then
-	Config.PlaceCreator = { GroupRank = 255, GroupId = game.CreatorId }
+	config.PlaceCreator = { GroupRank = 255, GroupId = game.CreatorId }
 end
-local T1 = {}
-local T2 = {}
-local T3 = {}
+local t1 = {}
+local t2 = {}
+local t3 = {}
 local CurrentTimes = {}
-local T4 = {}
+local t4 = {}
 game:DefineFastInt("MaxBlockListSize", 500)
 local CanChatWith = Instance.new("RemoteEvent")
 CanChatWith.Name = "CanChatWith"
@@ -121,90 +118,88 @@ if FFlagEnableSummarySystemMessageOnLua or FFlagAIRephraseSettingEnabled or FFla
 	ExpChatFeatureValueChanged.Name = "ExpChatFeatureValueChanged"
 	ExpChatFeatureValueChanged.Parent = RobloxReplicatedStorage
 end
-local T5 = {}
+local t5 = {}
 
-local function verifyUserId(UserId): boolean --[[ Line: 174 | Recovered 1 call inlined by the compiler ]]
-	return type(UserId) == "number"
+local function _(p1): boolean
+	return type(p1) == "number"
 end
 
 local function verifyBlockList(UserIds): boolean
 	if #UserIds == 0 or game:GetFastInt("MaxBlockListSize") < #UserIds then
 		return false
 	end
-	for _, UserId in pairs(UserIds) do
-		if type(UserId) ~= "number" then
+	for _, userId in pairs(UserIds) do
+		if type(userId) ~= "number" then
 			return false
 		end
 	end
 	return true
 end
 
-local function sendPlayerAllGroupDetails(Player) --[[ Line: 191 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: NewPlayerGroupDetails (copy), T1 (copy)
-	NewPlayerGroupDetails:FireClient(Player, T1)
+local _ = function(Player)
+	-- upvalues: NewPlayerGroupDetails (copy), t1 (copy)
+	NewPlayerGroupDetails:FireClient(Player, t1)
 end
 
 local function getPlayerGroupDetails(Player)
-	-- upvalues: Config (copy), T1 (copy), NewPlayerGroupDetails (copy)
-	local T = {}
+	-- upvalues: config (copy), t1 (copy), NewPlayerGroupDetails (copy)
+	local t = {}
 	
-	for i, PlaceCreator in pairs(Config) do
+	for i, PlaceCreator in pairs(config) do
 		if PlaceCreator.GroupRank == nil then
 			local Success1, Result1 = pcall(function()
 				-- upvalues: Player (copy), PlaceCreator (copy)
 				return Player:IsInGroupAsync(PlaceCreator.GroupId)
 			end)
-			T[i] = Success1 and Result1
+			t[i] = Success1 and Result1
 		else
 			local Success, Result = pcall(function(): boolean
 				-- upvalues: Player (copy), PlaceCreator (copy)
-				local RankInGroupAsync = Player:GetRankInGroupAsync(PlaceCreator.GroupId)
-				
-				return PlaceCreator.GroupRank <= RankInGroupAsync
+				return PlaceCreator.GroupRank <= Player:GetRankInGroupAsync(PlaceCreator.GroupId)
 			end)
-			T[i] = Success and Result
+			t[i] = Success and Result
 		end
 	end
 	if Player.Parent then
 		local Text = tostring(Player.UserId)
-		T1[Text] = T
-		NewPlayerGroupDetails:FireAllClients({ [Text] = T })
+		t1[Text] = t
+		NewPlayerGroupDetails:FireAllClients({ [Text] = t })
 	end
 end
 
 local function sendCanChatWith(Player: Player)
 	-- upvalues: Players (copy), UseNewDirectChatAPI (copy), TextChatService (copy), CanChatWith (copy), Chat (copy)
-	local T = {}
+	local t = {}
 	
-	for _, Player1 in ipairs(Players:GetPlayers()) do
+	for _, player in ipairs(Players:GetPlayers()) do
 		if UseNewDirectChatAPI then
 			local Success, Result = pcall(function()
-				-- upvalues: TextChatService (upval), Player (copy), Player1 (copy)
-				return TextChatService:CanUsersDirectChatAsync(Player.UserId, { Player1.UserId })
+				-- upvalues: TextChatService (upval), Player (copy), player (copy)
+				return TextChatService:CanUsersDirectChatAsync(Player.UserId, { player.UserId })
 			end)
-			T[Player1.UserId] = Success and #Result > 0
-			CanChatWith:FireClient(Player1, { [Player.UserId] = Success and #Result > 0 })
+			t[player.UserId] = Success and #Result > 0
+			CanChatWith:FireClient(player, { [Player.UserId] = Success and #Result > 0 })
 		else
 			local Success1, Result1 = pcall(function()
-				-- upvalues: Chat (upval), Player (copy), Player1 (copy)
-				return Chat:CanUsersChatAsync(Player.UserId, Player1.UserId)
+				-- upvalues: Chat (upval), Player (copy), player (copy)
+				return Chat:CanUsersChatAsync(Player.UserId, player.UserId)
 			end)
-			T[Player1.userId] = Success1 and Result1
-			CanChatWith:FireClient(Player1, { [Player.userId] = Success1 and Result1 })
+			t[player.userId] = Success1 and Result1
+			CanChatWith:FireClient(player, { [Player.userId] = Success1 and Result1 })
 		end
 	end
-	CanChatWith:FireClient(Player, T)
+	CanChatWith:FireClient(Player, t)
 end
 
 local function sendPlayerAllCanManage(Player)
-	-- upvalues: T2 (copy), NewPlayerCanManageDetails (copy)
-	for i, Value in pairs(T2) do
-		NewPlayerCanManageDetails:FireClient(Player, i, Value)
+	-- upvalues: t2 (copy), NewPlayerCanManageDetails (copy)
+	for i, value in pairs(t2) do
+		NewPlayerCanManageDetails:FireClient(Player, i, value)
 	end
 end
 
 local function getPlayerCanManage(Player: Player)
-	-- upvalues: T2 (copy), NewPlayerCanManageDetails (copy)
+	-- upvalues: t2 (copy), NewPlayerCanManageDetails (copy)
 	if Player.UserId <= 0 or not Player.Parent then return end
 	local Flag = false
 	local Success, Result = pcall(Player.GetCanManageAsync, Player)
@@ -213,29 +208,29 @@ local function getPlayerCanManage(Player: Player)
 		Flag = true
 	end
 	local Text = tostring(Player.UserId)
-	T2[Text] = Flag
+	t2[Text] = Flag
 	NewPlayerCanManageDetails:FireAllClients(Text, Flag)
 end
 
 local function sendPlayerBlockList(Player: Player)
 	-- upvalues: Players (copy), UpdateLocalPlayerBlockList (copy), SendPlayerBlockList (copy)
 	if Player.UserId <= 0 then return end
-	local function scanAndSendBlockList(Enabled)
+	local function scanAndSendBlockList(p1)
 		-- upvalues: Player (copy), Players (upval), UpdateLocalPlayerBlockList (upval), SendPlayerBlockList (upval)
 		if not Player.Parent then return end
-		local T = {}
+		local t = {}
 		
-		for _, Player1 in Players:GetPlayers() do
-			if Player1 ~= Player then
-				if Player:HasBlockedPlayer(Player1.UserId) then
-					T[Player1.UserId] = true
+		for _, player in Players:GetPlayers() do
+			if player ~= Player then
+				if Player:HasBlockedPlayer(player.UserId) then
+					t[player.UserId] = true
 				end
-				if Enabled and Player1:HasBlockedPlayer(Player.UserId) then
-					UpdateLocalPlayerBlockList:FireClient(Player1, Player.UserId, true)
+				if p1 and player:HasBlockedPlayer(Player.UserId) then
+					UpdateLocalPlayerBlockList:FireClient(player, Player.UserId, true)
 				end
 			end
 		end
-		SendPlayerBlockList:FireClient(Player, T)
+		SendPlayerBlockList:FireClient(Player, t)
 	end
 	
 	local Flag = false
@@ -243,6 +238,8 @@ local function sendPlayerBlockList(Player: Player)
 		-- upvalues: Flag (ref), scanAndSendBlockList (copy)
 		if Flag then
 			scanAndSendBlockList(false)
+			
+			return
 		else
 			scanAndSendBlockList(true)
 			Flag = true
@@ -256,13 +253,13 @@ local function sendPlayerBlockList(Player: Player)
 end
 
 local function sendPlayerAllInExperienceNameEnabled(Player)
-	-- upvalues: T3 (copy), SendPlayerProfileSettings (copy)
-	for i, IsInExperienceNameEnabled in pairs(T3) do
+	-- upvalues: t3 (copy), SendPlayerProfileSettings (copy)
+	for i, IsInExperienceNameEnabled in pairs(t3) do
 		SendPlayerProfileSettings:FireClient(Player, i, { isInExperienceNameEnabled = IsInExperienceNameEnabled })
 	end
 end
 
-local function _(Player: Player)
+local _ = function(Player: Player)
 	-- upvalues: Url (copy), HttpRbxApiService (copy), HttpService (copy)
 	return pcall(function()
 		-- upvalues: Player (copy), Url (upval), HttpRbxApiService (upval), HttpService (upval)
@@ -271,7 +268,7 @@ local function _(Player: Player)
 end
 
 local function Callback(Player: Player)
-	-- upvalues: FStringRccInExperienceNameEnabledAllowListModule (copy), DisableRCCAntiHarrasmentAllowList (copy), Url (copy), HttpRbxApiService (copy), HttpService (copy), T3 (copy), SendPlayerProfileSettings (copy)
+	-- upvalues: FStringRccInExperienceNameEnabledAllowListModule (copy), DisableRCCAntiHarrasmentAllowList (copy), Url (copy), HttpRbxApiService (copy), HttpService (copy), t3 (copy), SendPlayerProfileSettings (copy)
 	if Player.UserId <= 0 then return end
 	local IsInExperienceNameEnabled = false
 	
@@ -286,18 +283,20 @@ local function Callback(Player: Player)
 		end
 	end
 	local Text = tostring(Player.UserId)
-	T3[Text] = IsInExperienceNameEnabled
+	t3[Text] = IsInExperienceNameEnabled
 	SendPlayerProfileSettings:FireAllClients(Text, { isInExperienceNameEnabled = IsInExperienceNameEnabled })
 end
 
 if FFlagInExperienceRequestProfileSettingsModule then
 	RequestPlayerProfileSettings.OnServerEvent:Connect(function(Player: Player)
-		-- upvalues: T3 (copy), SendPlayerProfileSettings (copy), Callback (copy)
+		-- upvalues: t3 (copy), SendPlayerProfileSettings (copy), Callback (copy)
 		local Text = tostring(Player.UserId)
-		local Entry = T3[Text]
+		local Entry = t3[Text]
 		
 		if Entry == nil then
 			coroutine.wrap(Callback)(Player)
+			
+			return
 		else
 			SendPlayerProfileSettings:FireClient(Player, Text, { isInExperienceNameEnabled = Entry })
 		end
@@ -321,7 +320,7 @@ local function v65(InviterId, InviteeId, NudgeType)
 	end)
 end
 
-local function canCreatePartyNudge(p1)
+local _ = function(p1)
 	-- upvalues: PartyInviteNudgeModule (copy)
 	return if p1 then p1.PartyId == "" and PartyInviteNudgeModule.isOnPartySupportedDevice(p1) else false
 end
@@ -337,14 +336,14 @@ local function Callback1(Player: Player)
 			break
 		end
 	end
-	local Enabled = false
+	local v1 = false
 	
 	if FFlagEnablePartyNudgeAfterJoin and EnableCreatePartyNudge and (if Player1 and Player1.PartyId == "" then PartyInviteNudgeModule.isOnPartySupportedDevice(Player1) else false) and (if Player and Player.PartyId == "" then PartyInviteNudgeModule.isOnPartySupportedDevice(Player) else false) then
 		local UserId = Player.UserId
 		local UserId1 = Player1.UserId
 		local NudgeType = "OneToOneNudgeInExperience"
 		local Result
-		Enabled, Result = pcall(function()
+		v1, Result = pcall(function()
 			-- upvalues: Url (upval), HttpService (upval), UserId (copy), UserId1 (copy), NudgeType (copy), EnableCreatePartyNudgeWithVersion (upval), GatePrivateServerNudge (upval), HttpRbxApiService (upval)
 			return HttpService:JSONDecode((HttpRbxApiService:PostAsyncFullUrl(string.format(Url.APIS_URL .. "group-up/v1/create-party-nudge"), (HttpService:JSONEncode({
 				inviterId = UserId,
@@ -359,7 +358,7 @@ local function Callback1(Player: Player)
 			})))))
 		end)
 		
-		if Enabled and Result and Result.shouldAutoCreateOrJoinGroupUp then
+		if v1 and Result and Result.shouldAutoCreateOrJoinGroupUp then
 			CreateOrJoinParty:FireClient(Player, "PartyNudge", Result.nudge)
 		end
 	end
@@ -367,13 +366,13 @@ local function Callback1(Player: Player)
 	local TryCreateResult = false
 	
 	if EnablePartyMemberInviteNudge and FFlagEnablePartyNudgeAfterJoin and EnableCreatePartyNudge then
-		if not Enabled and #Players1 > 0 then
+		if not v1 and #Players1 > 0 then
 			ShowPlayerJoinedFriendsToast:FireClient(Player)
 			Flag = true
 		end
 		TryCreateResult = PartyInviteNudgeModule.tryCreate(Player1, Player, v65)
 	end
-	if not Enabled and #Players1 > 0 then
+	if not v1 and #Players1 > 0 then
 		if Player1 and not TryCreateResult and (not FFlagShowFriendJoinedYouToastForNonReferredJoins or ShouldShowFriendJoinedPlayerToastModule(Player)) then
 			ShowFriendJoinedPlayerToast:FireClient(Player1, Player)
 		end
@@ -384,9 +383,9 @@ local function Callback1(Player: Player)
 end
 
 local function onPlayerAdded(Player: Player)
-	-- upvalues: sendPlayerBlockList (copy), NewPlayerGroupDetails (copy), T1 (copy), getPlayerGroupDetails (copy), sendPlayerAllInExperienceNameEnabled (copy), Callback (copy), sendPlayerAllCanManage (copy), getPlayerCanManage (copy), sendCanChatWith (copy), FFlagEnablePartyNudgeAfterJoin (copy), FFlagShowFriendJoinedYouToastForNonReferredJoins (copy), Callback1 (copy), sendPlayerAllGroupDetails (copy)
+	-- upvalues: sendPlayerBlockList (copy), NewPlayerGroupDetails (copy), t1 (copy), getPlayerGroupDetails (copy), sendPlayerAllInExperienceNameEnabled (copy), Callback (copy), sendPlayerAllCanManage (copy), getPlayerCanManage (copy), sendCanChatWith (copy), FFlagEnablePartyNudgeAfterJoin (copy), FFlagShowFriendJoinedYouToastForNonReferredJoins (copy), Callback1 (copy)
 	coroutine.wrap(sendPlayerBlockList)(Player)
-	sendPlayerAllGroupDetails(Player)
+	NewPlayerGroupDetails:FireClient(Player, t1)
 	
 	if Player.UserId > 0 then
 		coroutine.wrap(getPlayerGroupDetails)(Player)
@@ -412,28 +411,27 @@ SetPlayerBlockList.OnServerEvent:Connect(function(Player, UserIds)
 	end
 end)
 UpdatePlayerBlockList.OnServerEvent:Connect(function(Player, UserId, Blocked)
-	-- upvalues: verifyUserId (copy)
-	if type(Blocked) == "boolean" and verifyUserId(UserId) then
+	if type(Blocked) == "boolean" and type(UserId) == "number" then
 		Player:UpdatePlayerBlocked(UserId, Blocked)
 	end
 end)
 
 if FFlagBadgeVisibilitySettingEnabled then
 	UpdatePlayerProfileSettings.OnServerEvent:Connect(function(Player, p1)
-		-- upvalues: ProfileSettingsSlidingWindowRateLimit (copy), T4 (copy), ProfileSettingsRateLimitWindowSeconds (copy), ProfileSettingsMaxRequestsPerWindow (copy), CurrentTimes (copy), ProfileSettingsRateLimitSeconds (copy), T3 (copy), SendPlayerProfileSettings (copy)
+		-- upvalues: ProfileSettingsSlidingWindowRateLimit (copy), t4 (copy), ProfileSettingsRateLimitWindowSeconds (copy), ProfileSettingsMaxRequestsPerWindow (copy), CurrentTimes (copy), ProfileSettingsRateLimitSeconds (copy), t3 (copy), SendPlayerProfileSettings (copy)
 		if type(p1) ~= "table" then return end
-		local T = {}
+		local t = {}
 		
 		if type(p1.isInExperienceNameEnabled) ~= "boolean" then return end
-		T.isInExperienceNameEnabled = p1.isInExperienceNameEnabled
+		t.isInExperienceNameEnabled = p1.isInExperienceNameEnabled
 		local Text = tostring(Player.UserId)
 		local CurrentTime = tick()
 		
 		if ProfileSettingsSlidingWindowRateLimit then
-			if not T4[Text] then
-				T4[Text] = {}
+			if not t4[Text] then
+				t4[Text] = {}
 			end
-			local Entry = T4[Text]
+			local Entry = t4[Text]
 			local CurrentTimeDelta = CurrentTime - ProfileSettingsRateLimitWindowSeconds
 			
 			for i = #Entry, 1, -1 do
@@ -449,8 +447,8 @@ if FFlagBadgeVisibilitySettingEnabled then
 			if CurrentTime1 and CurrentTime - CurrentTime1 < ProfileSettingsRateLimitSeconds then return end
 			CurrentTimes[Text] = CurrentTime
 		end
-		T3[Text] = T.isInExperienceNameEnabled
-		SendPlayerProfileSettings:FireAllClients(Text, T)
+		t3[Text] = t.isInExperienceNameEnabled
+		SendPlayerProfileSettings:FireAllClients(Text, t)
 	end)
 end
 if FFlagEnableModerateChatRemoteEvent then
@@ -473,30 +471,32 @@ if FFlagEnableSummarySystemMessageOnLua or FFlagAIRephraseSettingEnabled or FFla
 end
 Players.PlayerAdded:connect(onPlayerAdded)
 
-for _, Player in pairs(Players:GetPlayers()) do
-	onPlayerAdded(Player)
+for _, player in pairs(Players:GetPlayers()) do
+	onPlayerAdded(player)
 end
 Players.PlayerRemoving:connect(function(Player)
-	-- upvalues: T (copy), T5 (copy), T1 (copy), T2 (copy), T3 (copy), FFlagBadgeVisibilitySettingEnabled (copy), ProfileSettingsSlidingWindowRateLimit (copy), T4 (copy), CurrentTimes (copy)
+	-- upvalues: t (copy), t5 (copy), t1 (copy), t2 (copy), t3 (copy), FFlagBadgeVisibilitySettingEnabled (copy), ProfileSettingsSlidingWindowRateLimit (copy), t4 (copy), CurrentTimes (copy)
 	local Text = tostring(Player.UserId)
 	
-	if T[Text] then
-		T[Text] = nil
-		T5[Text] = nil
+	if t[Text] then
+		t[Text] = nil
+		t5[Text] = nil
 	end
-	if T1[Text] then
-		T1[Text] = nil
+	if t1[Text] then
+		t1[Text] = nil
 	end
-	if T2[Text] ~= nil then
-		T2[Text] = nil
+	if t2[Text] ~= nil then
+		t2[Text] = nil
 	end
-	if T3[Text] ~= nil then
-		T3[Text] = nil
+	if t3[Text] ~= nil then
+		t3[Text] = nil
 	end
 	if FFlagBadgeVisibilitySettingEnabled then
 		if ProfileSettingsSlidingWindowRateLimit then
-			if T4[Text] ~= nil then
-				T4[Text] = nil
+			if t4[Text] ~= nil then
+				t4[Text] = nil
+				
+				return
 			end
 		elseif CurrentTimes[Text] ~= nil then
 			CurrentTimes[Text] = nil

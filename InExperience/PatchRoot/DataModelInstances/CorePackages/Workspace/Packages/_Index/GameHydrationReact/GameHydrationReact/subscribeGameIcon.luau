@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("GameHydrationReact").Parent
+﻿local Parent = script:FindFirstAncestor("GameHydrationReact").Parent
 local SignalsModule = require(Parent.Signals)
 local DataHydrationModule = require(Parent.DataHydration)
 
-local function toId(UniverseId) --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
-	return if UniverseId == nil then nil else tostring(UniverseId)
+local function _(p1)
+	return if p1 == nil then nil else tostring(p1)
 end
 
 return function(p1)
-	-- upvalues: DataHydrationModule (copy), SignalsModule (copy), toId (copy)
+	-- upvalues: DataHydrationModule (copy), SignalsModule (copy)
 	local GameIconStore = DataHydrationModule.Game.getGameIconStore(false)
 	local UniverseId = p1.universeId
-	local Signal, Signal2 = SignalsModule.createSignal(toId(UniverseId))
+	local Signal, Signal2 = SignalsModule.createSignal(if UniverseId == nil then nil else tostring(UniverseId))
 	local DataResult = nil
 	local Flag = true
 	
@@ -23,8 +20,8 @@ return function(p1)
 			return DataResult
 		end,
 		update = function(p2)
-			-- upvalues: Signal2 (copy), toId (upval)
-			Signal2(toId(p2))
+			-- upvalues: Signal2 (copy)
+			Signal2(if p2 == nil then nil else tostring(p2))
 		end,
 		dispose = SignalsModule.createEffect(function(p2)
 			-- upvalues: Signal (copy), DataResult (ref), GameIconStore (copy), p1 (copy), Flag (ref)
@@ -33,6 +30,8 @@ return function(p1)
 			
 			if Flag then
 				Flag = false
+				
+				return
 			else
 				p1.onChange(DataResult)
 			end

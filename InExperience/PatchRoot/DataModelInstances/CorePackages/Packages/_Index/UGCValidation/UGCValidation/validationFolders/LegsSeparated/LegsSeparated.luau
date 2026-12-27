@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -11,7 +8,7 @@ local BoundsCalculatorModule = require(Parent.util.BoundsCalculator)
 local GetFFlagUGCValidateHeadAboveTorsoModule = require(Parent.flags.getFFlagUGCValidateHeadAboveTorso)
 local GetFStringUGCValidateLegHipAttachmentRangeModule = require(Parent.flags.GetFStringUGCValidateLegHipAttachmentRange)
 local GetFStringUGCValidateAllowedLegOverlapMultiplierModule = require(Parent.flags.GetFStringUGCValidateAllowedLegOverlapMultiplier)
-local Module = {
+local LegsSeparatedModule = {
 	categories = {
 		ValidationEnumsModule.UploadCategory.TORSO_AND_LIMBS,
 		ValidationEnumsModule.UploadCategory.FULL_BODY
@@ -23,11 +20,11 @@ local Module = {
 }
 
 if GetFFlagUGCValidateHeadAboveTorsoModule() then
-	Module.conditionalData = {
+	LegsSeparatedModule.conditionalData = {
 		ValidationEnumsModule.SharedDataMember.fullBodyPartsMetrics
 	}
 end
-Module.expectedFailures = {}
+LegsSeparatedModule.expectedFailures = {}
 
 local function validateAttachmentPosition(p1, RootInstance, AssetType)
 	-- upvalues: GetFStringUGCValidateLegHipAttachmentRangeModule (copy), ErrorSourceStringsModule (copy)
@@ -41,6 +38,8 @@ local function validateAttachmentPosition(p1, RootInstance, AssetType)
 				currentValue = string.format("%.2f", RootInstance.RightUpperLeg.RightHipRigAttachment.CFrame.Position.X),
 				cutoff = string.format("%.2f", ScaledX)
 			})
+			
+			return
 		end
 	elseif AssetType == Enum.AssetType.LeftLeg then
 		local ScaledAsNumberResult = -RootInstance.LeftUpperLeg.Size.X * GetFStringUGCValidateLegHipAttachmentRangeModule.asNumber()
@@ -60,23 +59,23 @@ local function calculateBounds(p1, List)
 	-- upvalues: BoundsDataUtilsModule (copy)
 	local CombineBoundsResult = {}
 	
-	for _, Value in List do
-		CombineBoundsResult = BoundsDataUtilsModule.combineBounds(CombineBoundsResult, p1[Value].boundsData)
+	for _, value in List do
+		CombineBoundsResult = BoundsDataUtilsModule.combineBounds(CombineBoundsResult, p1[value].boundsData)
 	end
 	return CombineBoundsResult
 end
 
 local function buildEditableMeshesFromSharedData(p2)
-	local T = {}
+	local t = {}
 	
-	for ChildName, Value in p2.renderMeshesData do
+	for ChildName, value in p2.renderMeshesData do
 		local Child = p2.rootInstance:FindFirstChild(ChildName, true)
 		
-		if Child and Value.editable then
-			T[Child] = { MeshId = { created = false, instance = Value.editable } }
+		if Child and value.editable then
+			t[Child] = { MeshId = { created = false, instance = value.editable } }
 		end
 	end
-	return T
+	return t
 end
 
 local function createAllBodyPartsFromRootInstance(RootInstance)
@@ -133,15 +132,17 @@ local function validateFullBodySeparation(p3, p4)
 			
 			return
 		end
+		return
 	else
-		local AllBodyPartsFromRootInstance = createAllBodyPartsFromRootInstance(p4.rootInstance)
-		local IndividualFullBodyPartsData, IndividualFullBodyPartsData2, IndividualFullBodyPartsData3 = BoundsCalculatorModule.calculateIndividualFullBodyPartsData(AllBodyPartsFromRootInstance, {
+		local IndividualFullBodyPartsData, IndividualFullBodyPartsData2, IndividualFullBodyPartsData3 = BoundsCalculatorModule.calculateIndividualFullBodyPartsData(createAllBodyPartsFromRootInstance(p4.rootInstance), {
 			isServer = p4.consumerConfig.consumerEnv == ValidationEnumsModule.ConsumerEnv.Backend,
 			editableMeshes = buildEditableMeshesFromSharedData(p4)
 		}, nil, false)
 		
 		if IndividualFullBodyPartsData then
 			checkLegOverlap(p3, IndividualFullBodyPartsData3)
+			
+			return
 		else
 			p3:fail(ErrorSourceStringsModule.Keys.LegsSeparated_BoundsCalculationFailed, {
 				details = if IndividualFullBodyPartsData2 then table.concat(IndividualFullBodyPartsData2, "; ") else "Unknown error"
@@ -150,23 +151,25 @@ local function validateFullBodySeparation(p3, p4)
 	end
 end
 
-local function getAssetTypeFromUploadEnum(p3) --[[ Line: 167 | Recovered 1 call inlined by the compiler ]]
+local function _(p3)
 	return if p3.uploadEnum and p3.uploadEnum.assetType then p3.uploadEnum.assetType else nil
 end
 
-function Module.run(p3, p4)
-	-- upvalues: ValidationEnumsModule (copy), validateFullBodySeparation (copy), validateAttachmentPosition (copy), getAssetTypeFromUploadEnum (copy)
+function LegsSeparatedModule.run(p3, p4)
+	-- upvalues: ValidationEnumsModule (copy), validateFullBodySeparation (copy), validateAttachmentPosition (copy)
 	if p4.uploadCategory == ValidationEnumsModule.UploadCategory.FULL_BODY then
 		validateFullBodySeparation(p3, p4)
 		
 		return
 	end
-	local AssetTypeFromUploadEnum = getAssetTypeFromUploadEnum(p4)
+	local AssetType = if p4.uploadEnum and p4.uploadEnum.assetType then p4.uploadEnum.assetType else nil
 	
-	if not AssetTypeFromUploadEnum then return end
-	if AssetTypeFromUploadEnum == Enum.AssetType.RightLeg or AssetTypeFromUploadEnum == Enum.AssetType.LeftLeg then
-		validateAttachmentPosition(p3, p4.rootInstance, AssetTypeFromUploadEnum)
+	if not AssetType then return end
+	if AssetType == Enum.AssetType.RightLeg or AssetType == Enum.AssetType.LeftLeg then
+		validateAttachmentPosition(p3, p4.rootInstance, AssetType)
+		
+		return
 	end
 end
 
-return Module
+return LegsSeparatedModule

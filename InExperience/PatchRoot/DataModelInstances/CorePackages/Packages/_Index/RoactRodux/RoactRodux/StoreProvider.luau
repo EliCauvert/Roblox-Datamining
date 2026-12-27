@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local RoactModule = require(script.Parent.Parent.Roact)
+﻿local RoactModule = require(script.Parent.Parent.Roact)
 local StoreContextModule = require(script.Parent.StoreContext)
 local StoreProvider = RoactModule.Component:extend("StoreProvider")
 

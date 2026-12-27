@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local EdpFallbackActionBarPlayButtonWidth = game:DefineFastInt("EdpFallbackActionBarPlayButtonWidth", 236)
+﻿local EdpFallbackActionBarPlayButtonWidth = game:DefineFastInt("EdpFallbackActionBarPlayButtonWidth", 236)
 local EdpFallbackIconSize = game:DefineFastInt("EdpFallbackIconSize", 140)
 local Parent = script:FindFirstAncestor("GameDetail").Parent
 local ReactModule = require(Parent.React)
@@ -58,8 +55,8 @@ return ReactModule.memo(function(p1)
 	end, {}) else nil
 	local IsUseLastInputResultMatch: boolean = if FFlagLuaAppMediaGalleryGamepadSupport then ResponsiveModule.useLastInput() == ResponsiveModule.Input.Directional else false
 	local Size1400 = if IsSmallScreen then UseTokensResult.Size.Size_1400 elseif FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch and EdpFallbackIconSize > 0 then if FFlagSduiScalePlayButtonAndImageSizes then EdpFallbackIconSize * UseTokensResult.Config.UI.Scale else EdpFallbackIconSize else UseTokensResult.Size.Size_2500 * 2
-	local A: number = if IsSmallScreen then 150 elseif FFlagSduiScalePlayButtonAndImageSizes and Size1400 > 256 then 512 else 256
-	local Formatted = string.format("rbxthumb://type=GameIcon&id=%s&w=%d&h=%d", p1.universeId, A, A)
+	local v1: number = if IsSmallScreen then 150 elseif FFlagSduiScalePlayButtonAndImageSizes and Size1400 > 256 then 512 else 256
+	local Formatted = string.format("rbxthumb://type=GameIcon&id=%s&w=%d&h=%d", p1.universeId, v1, v1)
 	local UseImageLoadFadeModuleResult = UseImageLoadFadeModule()
 	local Element = ReactModule.createElement(View, {
 		LayoutOrder = 1,
@@ -142,39 +139,6 @@ return ReactModule.memo(function(p1)
 			radius = Radius.Small
 		})
 	end
-	local Element4 = if IsSmallScreen then nil else ReactModule.createElement(View, {
-		tag = "row align-y-center gap-small auto-xy",
-		LayoutOrder = 4
-	}, {
-		PlayBtn = ReactModule.createElement(PlayButton, {
-			useUIBloxButton = true,
-			launchOnReleaseAfterUnmount = true,
-			expandWidthForSecondaryPlayButton = true,
-			LayoutOrder = 1,
-			testId = "--edp-fallback-feed-play-button",
-			universeId = p1.universeId,
-			referralSource = p1.referralSource,
-			launchSource = p1.launchSource,
-			experienceJoinData = p1.experienceJoinData,
-			placeId = p1.placeIdOverride,
-			buttonSize = ButtonSize.Large,
-			width = UDim.new(0, if FFlagSduiScalePlayButtonAndImageSizes then EdpFallbackActionBarPlayButtonWidth * UseTokensResult.Config.UI.Scale else EdpFallbackActionBarPlayButtonWidth),
-			launchWhenLoading = if FFlagLuaAppLaunchWhenLoadingEdp then true else nil,
-			onRegisterActivation = if FFlagLuaAppEdpFallbackPrimaryActivation then UseResult else nil,
-			enableEarlyAccessPlusTooltip = if FFlagEnableGameJoinEarlyAccess then true else nil
-		}),
-		OverflowSkeleton1 = if IsIsLoading then ReactModule.createElement(Skeleton, {
-			LayoutOrder = 2,
-			Size = UDim2.fromOffset(UseTokensResult.Size.Size_1200, UseTokensResult.Size.Size_1200),
-			radius = Radius.Medium
-		}) else nil,
-		OverflowSkeleton2 = if IsIsLoading then ReactModule.createElement(Skeleton, {
-			LayoutOrder = 3,
-			Size = UDim2.fromOffset(UseTokensResult.Size.Size_1200, UseTokensResult.Size.Size_1200),
-			radius = Radius.Medium
-		}) else nil
-	})
-	
 	return ReactModule.createElement(View, {
 		LayoutOrder = 1,
 		tag = {
@@ -197,7 +161,38 @@ return ReactModule.memo(function(p1)
 			Title = Element1,
 			Creator = Element2,
 			AgeRating = Element3,
-			ActionRow = Element4
+			ActionRow = if IsSmallScreen then nil else ReactModule.createElement(View, {
+				tag = "row align-y-center gap-small auto-xy",
+				LayoutOrder = 4
+			}, {
+				PlayBtn = ReactModule.createElement(PlayButton, {
+					useUIBloxButton = true,
+					launchOnReleaseAfterUnmount = true,
+					expandWidthForSecondaryPlayButton = true,
+					LayoutOrder = 1,
+					testId = "--edp-fallback-feed-play-button",
+					universeId = p1.universeId,
+					referralSource = p1.referralSource,
+					launchSource = p1.launchSource,
+					experienceJoinData = p1.experienceJoinData,
+					placeId = p1.placeIdOverride,
+					buttonSize = ButtonSize.Large,
+					width = UDim.new(0, if FFlagSduiScalePlayButtonAndImageSizes then EdpFallbackActionBarPlayButtonWidth * UseTokensResult.Config.UI.Scale else EdpFallbackActionBarPlayButtonWidth),
+					launchWhenLoading = if FFlagLuaAppLaunchWhenLoadingEdp then true else nil,
+					onRegisterActivation = if FFlagLuaAppEdpFallbackPrimaryActivation then UseResult else nil,
+					enableEarlyAccessPlusTooltip = if FFlagEnableGameJoinEarlyAccess then true else nil
+				}),
+				OverflowSkeleton1 = if IsIsLoading then ReactModule.createElement(Skeleton, {
+					LayoutOrder = 2,
+					Size = UDim2.fromOffset(UseTokensResult.Size.Size_1200, UseTokensResult.Size.Size_1200),
+					radius = Radius.Medium
+				}) else nil,
+				OverflowSkeleton2 = if IsIsLoading then ReactModule.createElement(Skeleton, {
+					LayoutOrder = 3,
+					Size = UDim2.fromOffset(UseTokensResult.Size.Size_1200, UseTokensResult.Size.Size_1200),
+					radius = Radius.Medium
+				}) else nil
+			})
 		})
 	})
 end)

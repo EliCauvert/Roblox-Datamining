@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local Players = game:GetService("Players")
 local Parent = script.Parent.Parent
@@ -49,7 +46,7 @@ function AssetDetails.getInfoRowProps(p1)
 	local AssetInfo = p1.props.assetInfo or {}
 	local Locale = p1.props.locale
 	local HasParentBundleId = AssetInfo.parentBundleId ~= nil
-	local Data = {
+	local config = {
 		LayoutOrder = 1,
 		Selectable = false,
 		infoName = RobloxTranslatorModule:FormatByKeyForLocale("Feature.Catalog.Label.Filter.Creator", Locale),
@@ -89,7 +86,7 @@ function AssetDetails.getInfoRowProps(p1)
 		end
 	end
 	return {
-		Data,
+		config,
 		v1,
 		{
 			LayoutOrder = 3,
@@ -168,7 +165,7 @@ function AssetDetails.render(p1)
 		render = function(p2)
 			-- upvalues: View (copy), GetFFlagDisplayCollectiblesIconModule (upval), UtilityFunctionsModule (upval), AssetInfo (copy), p1 (copy), Players (upval), TutilsModule (upval), ControllerBarHeight (upval), ThemeModule (upval), RoactModule (upval), ColorsModule (upval), DetailsInformation (copy), DetailsButtonsModule (upval), LocalPlayerModel (copy), ScrollingEnabled (copy), DetailsThumbnailModule (upval), IsInExperienceUIVREnabled (upval), TryOnViewportModule (upval), DetailsTextModule (upval), ImageRectSizeRatio (copy), ImageSetLabel (upval), IconsStatusItemOwned (copy), RobloxTranslatorModule (upval), Locale (copy), AppFonts (upval), DetailsDescriptionModule (upval), ItemInfoList (upval)
 			local v1 = p2[View]
-			local A = 0
+			local v2 = 0
 			local FieldCountResult = 0
 			
 			if GetFFlagDisplayCollectiblesIconModule() and UtilityFunctionsModule.isCollectibles(AssetInfo) then
@@ -179,13 +176,13 @@ function AssetDetails.render(p1)
 			local IsLimited2Point0_Or_LimitedCollectible = UtilityFunctionsModule.isLimited2Point0_Or_LimitedCollectible(AssetInfo)
 			
 			if p1.props.gamepadEnabled then
-				A = -1 * ControllerBarHeight
+				v2 = -1 * ControllerBarHeight
 			end
 			return RoactModule.createElement("Frame", {
 				BackgroundTransparency = 0,
 				BorderSizePixel = 0,
 				Position = UDim2.new(0, v1.BorderPaddingSize, 0, 0),
-				Size = UDim2.new(1, -(2 * v1.BorderPaddingSize), 1, A + -ThemeModule.DefaultCornerRadius.Offset),
+				Size = UDim2.new(1, -(2 * v1.BorderPaddingSize), 1, v2 + -ThemeModule.DefaultCornerRadius.Offset),
 				BackgroundColor3 = ColorsModule.Carbon,
 				Visible = DetailsInformation.viewingDetails
 			}, {

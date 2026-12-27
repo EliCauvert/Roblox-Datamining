@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
+﻿local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
 local HttpService = game:GetService("HttpService")
 local _ = require(GraphQLServer.Parent.LuauPolyfill)
 local _ = require(GraphQLServer.graphql.generatedTypes)
@@ -41,6 +38,8 @@ return {
 			
 			if v2 then
 				Callback1(v2)
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for VirtualEvent matching id: %s.", Id1)))
 			end
@@ -73,6 +72,8 @@ return {
 			
 			if v2 then
 				Callback1({ cursor = v2.nextPageCursor, virtualEvents = v2.data })
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for experience matching universeId: %i", Id)))
 			end
@@ -100,6 +101,8 @@ return {
 			
 			if v2 then
 				Callback1(v2.data)
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for RSVPs matching VirtualEvent id: %s.", Id)))
 			end
@@ -127,6 +130,8 @@ return {
 			
 			if v2 then
 				Callback1(v2.counters)
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for RSVP counters matching VirtualEvent id: %s.", Id)))
 			end
@@ -164,6 +169,8 @@ return {
 					shouldSeeNotificationsUpsellModal = v2.shouldSeeNotificationsUpsellModal,
 					virtualEvent = { id = Id, userRsvpStatus = v2.rsvpStatus }
 				})
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for RSVP status matching VirtualEvent id: %s.", Id)))
 			end
@@ -180,6 +187,8 @@ return {
 				return Response.error()
 			end):expect().ok then
 				Callback1(true)
+				
+				return
 			else
 				Callback(GraphQLError.new("Failed to update modal history"))
 			end
@@ -203,6 +212,8 @@ return {
 				return Response.error()
 			end):expect().ok then
 				Callback1(true)
+				
+				return
 			else
 				Callback(GraphQLError.new("Failed to update notification preferences"))
 			end

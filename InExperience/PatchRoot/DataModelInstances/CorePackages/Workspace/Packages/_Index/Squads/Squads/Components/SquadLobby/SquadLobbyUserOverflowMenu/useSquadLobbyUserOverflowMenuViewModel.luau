@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Squads = script:FindFirstAncestor("Squads")
+﻿local Squads = script:FindFirstAncestor("Squads")
 local Parent = Squads.Parent
 local ReactModule = require(Parent.React)
 local CrossExperienceVoiceModule = require(Parent.CrossExperienceVoice)
@@ -30,11 +27,11 @@ local GetFFlagEnableCrossExpVoiceFunction = DependenciesModule.SharedFlags.GetFF
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
-local List = {
+local list = {
 	"MuteVoiceButton",
 	"ReportButton",
 	"RemoveUserButton",
@@ -42,7 +39,7 @@ local List = {
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SquadExternalContractContext (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseLocalUserIdFunction (copy), UseVoiceStatusFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), UseSquadUserDropdownMenuButtonsModule (copy), UseIsParticipantMutedLocallyFunction (copy), UseLocalizationFunction (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseBackgroundExperienceFunction (copy), UseParticipantsFunction (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), SquadPromptType (copy), Default (copy), List (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy)
+	-- upvalues: ReactModule (copy), SquadExternalContractContext (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseLocalUserIdFunction (copy), UseVoiceStatusFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), UseSquadUserDropdownMenuButtonsModule (copy), UseIsParticipantMutedLocallyFunction (copy), UseLocalizationFunction (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseBackgroundExperienceFunction (copy), UseParticipantsFunction (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), SquadPromptType (copy), Default (copy), list (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy)
 	local UserId = p1.userId
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
@@ -69,12 +66,12 @@ return function(p1)
 		local UseParticipantsResult = UseParticipantsFunction() or {}
 		UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: UseParticipantsResult (copy)
-			local UserIds = {}
+			local List = {}
 			
-			for _, Value in pairs(UseParticipantsResult) do
-				table.insert(UserIds, Value.userId)
+			for _, value in pairs(UseParticipantsResult) do
+				table.insert(List, value.userId)
 			end
-			return UserIds
+			return List
 		end, { UseParticipantsResult })
 		VoiceChannelId = if UseBackgroundExperienceResult then UseBackgroundExperienceResult.voiceChannelId else nil
 		VoiceSessionId = if UseBackgroundExperienceResult then UseBackgroundExperienceResult.voiceSessionId else nil
@@ -84,12 +81,6 @@ return function(p1)
 		UseStateResult2(false)
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(function(p2): boolean
-			return not p2
-		end)
-	end, {})
-	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseContextResult (copy), EventNamesModule (upval), UseCurrentSquadParentChannelIdResult (copy), SquadPartySheetActionEnumModule (upval), UseVoiceStatusResult (copy), UseStoreResult (copy), SquadPromptType (upval), UserId (copy), UseDispatchResult (copy)
 		UseContextResult.fireSquadAnalytics(EventNamesModule.PartySheetAction, {
 			parentChannelId = UseCurrentSquadParentChannelIdResult,
@@ -117,7 +108,7 @@ return function(p1)
 		UseContextResult, UseStoreResult, UseDispatchResult,
 		UseCurrentSquadParentChannelIdResult, UserId, UseVoiceStatusResult
 	})
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), UseLocalUserIdResult (copy), UserId (copy), VoiceChannelId (ref), VoiceSessionId (ref), UseMemoResult (ref)
 		p1.openSquadVoiceAbuseReport({
 			submitterUserId = tostring(UseLocalUserIdResult),
@@ -132,13 +123,15 @@ return function(p1)
 		p1.openSquadVoiceAbuseReport, UseLocalUserIdResult, UserId, VoiceChannelId,
 		VoiceSessionId, UseMemoResult
 	})
-	local UseResult4 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: UserId (copy), UseIsParticipantMutedLocallyResult (copy), Default (upval)
 		local Number: number? = tonumber(UserId)
 		
 		if not Number then return end
 		if UseIsParticipantMutedLocallyResult then
 			Default:unmuteVoiceParticipant(Number)
+			
+			return
 		else
 			Default:muteVoiceParticipant(Number)
 		end
@@ -147,8 +140,8 @@ return function(p1)
 	return {
 		isOpen = UseStateResult,
 		items = ReactModule.useMemo(function()
-			-- upvalues: UseResult (copy), UseIsParticipantMutedLocallyResult (copy), UseLocalizationResult (copy), UseResult4 (copy), UseResult3 (copy), UseResult2 (copy), List (upval), UseSquadUserDropdownMenuButtonsModuleResult (copy)
-			local function closeThen(Callback)
+			-- upvalues: UseResult (copy), UseIsParticipantMutedLocallyResult (copy), UseLocalizationResult (copy), UseResult3 (copy), UseResult2 (copy), UseResult1 (copy), list (upval), UseSquadUserDropdownMenuButtonsModuleResult (copy)
+			local function _(Callback)
 				-- upvalues: UseResult (upval)
 				return function()
 					-- upvalues: UseResult (upval), Callback (copy)
@@ -157,32 +150,32 @@ return function(p1)
 				end
 			end
 			
-			local Data = {
+			local config = {
 				MuteVoiceButton = {
 					id = "MuteVoiceButton",
 					text = if UseIsParticipantMutedLocallyResult then UseLocalizationResult.unmuteVoice else UseLocalizationResult.muteVoice,
-					onActivated = function()
-						-- upvalues: UseResult (upval), UseResult4 (copy)
-						UseResult()
-						UseResult4()
-					end
-				},
-				ReportButton = {
-					id = "ReportButton",
-					text = UseLocalizationResult.reportUser,
 					onActivated = function()
 						-- upvalues: UseResult (upval), UseResult3 (copy)
 						UseResult()
 						UseResult3()
 					end
 				},
-				RemoveUserButton = {
-					id = "RemoveUserButton",
-					text = UseLocalizationResult.removeFromGroup,
+				ReportButton = {
+					id = "ReportButton",
+					text = UseLocalizationResult.reportUser,
 					onActivated = function()
 						-- upvalues: UseResult (upval), UseResult2 (copy)
 						UseResult()
 						UseResult2()
+					end
+				},
+				RemoveUserButton = {
+					id = "RemoveUserButton",
+					text = UseLocalizationResult.removeFromGroup,
+					onActivated = function()
+						-- upvalues: UseResult (upval), UseResult1 (copy)
+						UseResult()
+						UseResult1()
 					end
 				},
 				VoiceIneligibleButton = {
@@ -191,27 +184,32 @@ return function(p1)
 					text = UseLocalizationResult.voiceIneligible
 				}
 			}
-			local List1 = {}
+			local List = {}
 			
-			for _, Value in List do
-				if table.find(UseSquadUserDropdownMenuButtonsModuleResult, Value) then
-					table.insert(List1, Data[Value])
+			for _, value in list do
+				if table.find(UseSquadUserDropdownMenuButtonsModuleResult, value) then
+					table.insert(List, config[value])
 				end
 			end
-			return List1
+			return List
 		end, {
 			UseSquadUserDropdownMenuButtonsModuleResult, UseLocalizationResult,
-			UseIsParticipantMutedLocallyResult, UseResult, UseResult2, UseResult3,
-			UseResult4
+			UseIsParticipantMutedLocallyResult, UseResult, UseResult1, UseResult2,
+			UseResult3
 		}),
-		onTriggerActivated = UseResult1,
+		onTriggerActivated = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2 (copy)
+			UseStateResult2(function(p2): boolean
+				return not p2
+			end)
+		end, {}),
 		onClose = UseResult,
 		menuRef = UseFocusRootFunction({
 			isAutoFocusRoot = true,
 			shouldRestoreFocus = false,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.ContextualMenu,
 			isFocusable = UseStateResult,
-			eventMap = Map,
+			eventMap = EventMap,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseResult (copy)
 				return {

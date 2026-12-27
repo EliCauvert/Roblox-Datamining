@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local FakeInstanceModule = require(script.Parent.FakeInstance)
+﻿local FakeInstanceModule = require(script.Parent.FakeInstance)
 local CreateFakeSignalModule = require(script.Parent.createFakeSignal)
-local Module = {
+local FakeCharactersModule = {
 	createStreamTrack = function()
 		return {
 			Priority = nil,
@@ -35,33 +32,39 @@ local Module = {
 	end
 }
 
-function Module.createAnimator()
-	-- upvalues: FakeInstanceModule (copy), Module (copy)
+function FakeCharactersModule.createAnimator()
+	-- upvalues: FakeInstanceModule (copy), FakeCharactersModule (copy)
 	local Animator = FakeInstanceModule.new("Animator")
 	Animator.loadedTracks = {}
 	
-	local function load() --[[ Line: 43 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: Module (upval), Animator (copy)
-		local StreamTrack = Module.createStreamTrack()
+	local function _()
+		-- upvalues: FakeCharactersModule (upval), Animator (copy)
+		local StreamTrack = FakeCharactersModule.createStreamTrack()
 		table.insert(Animator.loadedTracks, StreamTrack)
 		
 		return StreamTrack
 	end
 	
 	function Animator:LoadStreamAnimation(_)
-		-- upvalues: Module (upval), Animator (copy), load (copy)
-		return load()
+		-- upvalues: FakeCharactersModule (upval), Animator (copy)
+		local StreamTrack = FakeCharactersModule.createStreamTrack()
+		table.insert(Animator.loadedTracks, StreamTrack)
+		
+		return StreamTrack
 	end
 	
 	function Animator:LoadStreamAnimationV2(_, _)
-		-- upvalues: Module (upval), Animator (copy), load (copy)
-		return load()
+		-- upvalues: FakeCharactersModule (upval), Animator (copy)
+		local StreamTrack = FakeCharactersModule.createStreamTrack()
+		table.insert(Animator.loadedTracks, StreamTrack)
+		
+		return StreamTrack
 	end
 	
 	return Animator
 end
 
-function Module.createHumanoid()
+function FakeCharactersModule.createHumanoid()
 	-- upvalues: FakeInstanceModule (copy), CreateFakeSignalModule (copy)
 	local Humanoid = FakeInstanceModule.new("Humanoid")
 	Humanoid.EmoteTriggered = CreateFakeSignalModule()
@@ -70,27 +73,27 @@ function Module.createHumanoid()
 	return Humanoid
 end
 
-function Module.createCharacter(p1)
-	-- upvalues: FakeInstanceModule (copy), Module (copy)
-	local p2 = p1 or {}
+function FakeCharactersModule.createCharacter(p1)
+	-- upvalues: FakeInstanceModule (copy), FakeCharactersModule (copy)
+	local P14 = p1 or {}
 	local Model = FakeInstanceModule.new("Model", "Character")
 	local MeshPart = FakeInstanceModule.new("MeshPart", "Head")
 	MeshPart:setParent(Model)
 	local FaceControls = nil
 	
-	if p2.faceControls then
+	if P14.faceControls then
 		FaceControls = FakeInstanceModule.new("FaceControls")
 		FaceControls:setParent(MeshPart)
 	end
 	local Humanoid = nil
 	local Animator = nil
 	
-	if p2.humanoid ~= false then
-		Humanoid = Module.createHumanoid()
+	if P14.humanoid ~= false then
+		Humanoid = FakeCharactersModule.createHumanoid()
 		Humanoid:setParent(Model)
 		
-		if p2.animator ~= false then
-			Animator = Module.createAnimator()
+		if P14.animator ~= false then
+			Animator = FakeCharactersModule.createAnimator()
 			Animator:setParent(Humanoid)
 		end
 	end
@@ -103,7 +106,7 @@ function Module.createCharacter(p1)
 	}
 end
 
-function Module.createPlayer(UserId, p1)
+function FakeCharactersModule.createPlayer(UserId, p1)
 	-- upvalues: CreateFakeSignalModule (copy)
 	return {
 		Character = nil,
@@ -115,13 +118,13 @@ function Module.createPlayer(UserId, p1)
 	}
 end
 
-function Module.spawn(Player: Player, p1, p2)
+function FakeCharactersModule.spawn(Player: Player, p1, p2)
 	p1.model:setParent(p2)
 	Player.Character = p1.model
 	Player.CharacterAdded:Fire(p1.model)
 end
 
-function Module.despawn(Player: Player)
+function FakeCharactersModule.despawn(Player: Player)
 	local Character = Player.Character
 	
 	if Character then
@@ -131,7 +134,7 @@ function Module.despawn(Player: Player)
 	end
 end
 
-function Module.createPlayersService()
+function FakeCharactersModule.createPlayersService()
 	-- upvalues: CreateFakeSignalModule (copy)
 	return {
 		LocalPlayer = nil,
@@ -156,4 +159,4 @@ function Module.createPlayersService()
 	}
 end
 
-return Module
+return FakeCharactersModule

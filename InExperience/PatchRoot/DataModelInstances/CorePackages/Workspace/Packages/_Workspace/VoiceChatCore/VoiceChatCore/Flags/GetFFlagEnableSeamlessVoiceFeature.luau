@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local ConstantsModule = require(script:FindFirstAncestor("VoiceChatCore").Constants)
+﻿local ConstantsModule = require(script:FindFirstAncestor("VoiceChatCore").Constants)
 game:DefineFastFlag("EnableSeamlessVoiceFeature", false)
 game:DefineFastFlag("EnableConnectDisconnect", false)
 game:DefineFastFlag("EnableHearingWithoutMicPermissions", false)
@@ -10,7 +7,7 @@ game:DefineFastFlag("EnableJoinVoiceIsMutedMic", false)
 game:DefineFastFlag("EnableJoinVoiceTooltip", false)
 game:DefineFastFlag("EnableInitialJoinVoiceButton", false)
 game:DefineFastFlag("EnableHideJoinToastSubtitle", false)
-local Methods = {
+local config = {
 	[ConstantsModule.SeamlessVoiceFeatures.ConnectDisconnect] = function()
 		return game:GetFastFlag("EnableConnectDisconnect")
 	end,
@@ -35,17 +32,17 @@ local Methods = {
 }
 
 return function(List)
-	-- upvalues: Methods (copy)
+	-- upvalues: config (copy)
 	if type(List) == "string" then
 		List = { List }
 	end
 	if List == nil or #List == 0 or not game:GetFastFlag("EnableSeamlessVoiceFeature") then
 		return game:GetFastFlag("EnableSeamlessVoiceFeature")
 	end
-	for _, Value in pairs(List) do
-		local Method = Methods[Value]
+	for _, value in pairs(List) do
+		local Entry = config[value]
 		
-		if not Method or not Method() then
+		if not Entry or not Entry() then
 			return false
 		end
 	end

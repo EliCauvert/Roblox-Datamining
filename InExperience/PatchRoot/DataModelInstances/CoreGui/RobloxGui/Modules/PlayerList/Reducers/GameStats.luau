@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
+﻿local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 local Parent = script.Parent.Parent
 local Actions = Parent.Actions
 local AddGameStatModule = require(Actions.AddGameStat)
@@ -34,7 +31,7 @@ local Count = 0
 
 return function(p1, p2)
 	-- upvalues: AddGameStatModule (copy), FormatStatStringModule (copy), FFlagLeaderstatsWithASideOfClientModule (copy), Count (ref), CryoModule (copy), gameStatsComp (copy), RemoveGameStatModule (copy), SetGameStatTextModule (copy), SetGameStatAddIdModule (copy)
-	local p3 = p1 or {}
+	local P2 = p1 or {}
 	
 	if p2.type == AddGameStatModule.name then
 		local AddId = nil
@@ -42,16 +39,16 @@ return function(p1, p2)
 		local FormatStatStringModuleResult = FormatStatStringModule(nil)
 		local List = {}
 		
-		for _, Value in ipairs(p3) do
-			if Value.name == p2.statName then
-				AddId = Value.addId
-				FormatStatStringModuleResult = Value.text
+		for _, value in ipairs(P2) do
+			if value.name == p2.statName then
+				AddId = value.addId
+				FormatStatStringModuleResult = value.text
 				
 				if FFlagLeaderstatsWithASideOfClientModule then
-					ServerAddId = Value.serverAddId
+					ServerAddId = value.serverAddId
 				end
 			else
-				table.insert(List, Value)
+				table.insert(List, value)
 			end
 		end
 		Count += 1
@@ -69,24 +66,24 @@ return function(p1, p2)
 		
 		return JoinResult
 	elseif p2.type == RemoveGameStatModule.name then
-		return CryoModule.List.filter(p3, function(p4): boolean
+		return CryoModule.List.filter(P2, function(p3): boolean
 			-- upvalues: p2 (copy)
-			return p4.name ~= p2.statName
+			return p3.name ~= p2.statName
 		end)
 	elseif p2.type == SetGameStatTextModule.name then
-		return CryoModule.List.map(p3, function(p4)
+		return CryoModule.List.map(P2, function(p3)
 			-- upvalues: p2 (copy), CryoModule (upval)
-			return p4.name == p2.statName and CryoModule.Dictionary.join(p4, { text = p2.text }) or p4
+			return p3.name == p2.statName and CryoModule.Dictionary.join(p3, { text = p2.text }) or p3
 		end)
 	elseif FFlagLeaderstatsWithASideOfClientModule and p2.type == SetGameStatAddIdModule.name then
-		local MapResult = CryoModule.List.map(p3, function(p4)
+		local MapResult = CryoModule.List.map(P2, function(p3)
 			-- upvalues: p2 (copy), CryoModule (upval)
-			return p4.name == p2.statName and CryoModule.Dictionary.join(p4, { serverAddId = p2.serverAddId }) or p4
+			return p3.name == p2.statName and CryoModule.Dictionary.join(p3, { serverAddId = p2.serverAddId }) or p3
 		end)
 		table.sort(MapResult, gameStatsComp)
 		
 		return MapResult
 	else
-		return p3
+		return P2
 	end
 end

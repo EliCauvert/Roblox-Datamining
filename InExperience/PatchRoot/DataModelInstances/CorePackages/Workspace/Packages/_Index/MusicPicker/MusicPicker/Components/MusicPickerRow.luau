@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local MusicPicker = script:FindFirstAncestor("MusicPicker")
+﻿local MusicPicker = script:FindFirstAncestor("MusicPicker")
 local Parent = MusicPicker.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -30,14 +27,6 @@ return function(p1)
 	local RbxThumb = GetRbxThumbFunction(FoundationModule.Enums.ThumbnailType.Asset, Item.thumbnailAssetId)
 	local IsUseAssetFetchStatusResultMatch = UseAssetFetchStatusFunction(RbxThumb) == Enum.AssetFetchStatus.Success
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), Item (copy)
-		p1.onSelect(Item.id)
-	end, { p1.onSelect, Item.id })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseContextResult (copy), Item (copy)
-		UseContextResult.togglePreview(Item.id)
-	end, { UseContextResult.togglePreview, Item.id })
-	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseContextResult (copy), Item (copy)
 		UseContextResult.toggleSaved(Item.id)
 	end, { UseContextResult.toggleSaved, Item.id })
@@ -45,7 +34,10 @@ return function(p1)
 	return ReactModule.createElement(View, {
 		tag = "row align-x-left align-y-center gap-medium size-full-0 auto-y padding-x-xsmall padding-y-small radius-medium",
 		LayoutOrder = p1.layoutOrder,
-		onActivated = UseResult
+		onActivated = ReactModule.useCallback(function()
+			-- upvalues: p1 (copy), Item (copy)
+			p1.onSelect(Item.id)
+		end, { p1.onSelect, Item.id })
 	}, {
 		Thumbnail = ReactModule.createElement(Image, {
 			BackgroundTransparency = 1,
@@ -78,7 +70,10 @@ return function(p1)
 				isCircular = true,
 				LayoutOrder = 1,
 				icon = if IsPreviewingIdMatch then PauseLarge else PlayLarge,
-				onActivated = UseResult1,
+				onActivated = ReactModule.useCallback(function()
+					-- upvalues: UseContextResult (copy), Item (copy)
+					UseContextResult.togglePreview(Item.id)
+				end, { UseContextResult.togglePreview, Item.id }),
 				size = FoundationModule.Enums.IconSize.Small,
 				variant = FoundationModule.Enums.ButtonVariant.Standard
 			}),
@@ -89,7 +84,7 @@ return function(p1)
 					name = Bookmark,
 					variant = if IsSavedId then BuilderIconsModule.IconVariant.Filled else BuilderIconsModule.IconVariant.Regular
 				},
-				onActivated = UseResult2,
+				onActivated = UseResult,
 				size = FoundationModule.Enums.IconSize.Small,
 				variant = FoundationModule.Enums.ButtonVariant.Utility
 			}) else nil

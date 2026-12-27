@@ -1,39 +1,36 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local ShouldShowVoiceDebugRoleViewsModule = require(script.Parent.Parent.ShouldShowVoiceDebugRoleViews)
+﻿local ShouldShowVoiceDebugRoleViewsModule = require(script.Parent.Parent.ShouldShowVoiceDebugRoleViews)
 local VoiceDebugViewerRoleModule = require(script.Parent.VoiceDebugViewerRole)
 local VoiceDebugOperationLabelsModule = require(script.Parent.VoiceDebugOperationLabels)
 local VoiceDebugRoleConstantsModule = require(script.Parent.VoiceDebugRoleConstants)
 local EventName = VoiceDebugRoleConstantsModule.EventName
 local OperationType = VoiceDebugRoleConstantsModule.OperationType
 local Text = VoiceDebugRoleConstantsModule.Text
-local Map = {
+local config = {
 	[EventName.VoiceSetupFailed] = Text.VoiceSetupFailedLabel,
 	[EventName.ReJoinedVoice] = Text.Reconnected,
 	[EventName.ReJoinedVoiceV2] = Text.Reconnected,
 	[EventName.ClientRetryJoin] = Text.Reconnecting,
 	[EventName.ClientRetryJoinWithConfig] = Text.Reconnecting
 }
-local Set = {
+local config1 = {
 	[EventName.ClientRetryJoin] = true,
 	[EventName.ClientRetryJoinWithConfig] = true
 }
-local Set1 = {
+local config2 = {
 	[EventName.ReJoinedVoice] = true,
 	[EventName.ReJoinedVoiceV2] = true,
 	[EventName.JoinedVoice] = true,
 	[EventName.JoinedVoiceV2] = true,
 	[EventName.VoiceSetupFailed] = true
 }
-local Map1 = {
+local config3 = {
 	[EventName.JoinedVoice] = Text.JoinSucceededNote,
 	[EventName.JoinedVoiceV2] = Text.JoinSucceededNote,
 	[EventName.VoiceChatSubscriptionInitialBatchEmpty] = Text.JoinedHearsNoOneNote,
 	[EventName.VoiceMigration] = Text.MigrationNote,
 	[EventName.ACSCleanup] = Text.TeardownConfirmedNote
 }
-local Map2 = {
+local config4 = {
 	[OperationType.ClientJoinOperation] = Text.JoinedVoiceLabel,
 	[OperationType.ClientLeaveOperation] = Text.LeftVoiceLabel,
 	[OperationType.ClientMuteUnmuteOperation] = Text.MicToggledLabel,
@@ -42,51 +39,43 @@ local Map2 = {
 
 return {
 	getPlayerEventLabels = function()
-		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), Map (copy)
-		return if ShouldShowVoiceDebugRoleViewsModule() then Map else {}
+		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), config (copy)
+		return if ShouldShowVoiceDebugRoleViewsModule() then config else {}
 	end,
 	getCreatorEventNotes = function()
-		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), Map1 (copy)
-		return if ShouldShowVoiceDebugRoleViewsModule() then Map1 else {}
+		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), config3 (copy)
+		return if ShouldShowVoiceDebugRoleViewsModule() then config3 else {}
 	end,
 	getPlayerOperationLabels = function()
-		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), Map2 (copy)
-		return if ShouldShowVoiceDebugRoleViewsModule() then Map2 else {}
+		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), config4 (copy)
+		return if ShouldShowVoiceDebugRoleViewsModule() then config4 else {}
 	end,
 	labelForEvent = function(Player, p1)
-		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugViewerRoleModule (copy), Map (copy), VoiceDebugOperationLabelsModule (copy), Map1 (copy), Text (copy)
+		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugViewerRoleModule (copy), config (copy), VoiceDebugOperationLabelsModule (copy), config3 (copy), Text (copy)
 		if not ShouldShowVoiceDebugRoleViewsModule() then
 			return ""
 		elseif Player == VoiceDebugViewerRoleModule.Player then
-			return Map[p1] or VoiceDebugOperationLabelsModule.labelForEventName(p1)
+			return config[p1] or VoiceDebugOperationLabelsModule.labelForEventName(p1)
 		else
 			local LabelForEventNameResult = VoiceDebugOperationLabelsModule.labelForEventName(p1)
-			local Entry = Map1[p1]
+			local Entry = config3[p1]
 			
 			return if Entry then LabelForEventNameResult .. Text.CreatorNoteSeparator .. Entry else LabelForEventNameResult
 		end
 	end,
 	labelForOperation = function(Player, p1, p2)
-		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugViewerRoleModule (copy), Map2 (copy), VoiceDebugOperationLabelsModule (copy), Text (copy)
-		if not ShouldShowVoiceDebugRoleViewsModule() then
-			return ""
-		elseif Player == VoiceDebugViewerRoleModule.Player then
-			return Map2[p1] or VoiceDebugOperationLabelsModule.labelForOperationType(p1)
-		else
-			local v1 = p2:match("::(.+)$") or p2
-			
-			return VoiceDebugOperationLabelsModule.labelForOperationType(p1) .. Text.OperationStateSeparator .. VoiceDebugOperationLabelsModule.humanizeName(v1)
-		end
+		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), VoiceDebugViewerRoleModule (copy), config4 (copy), VoiceDebugOperationLabelsModule (copy), Text (copy)
+		return if ShouldShowVoiceDebugRoleViewsModule() then if Player == VoiceDebugViewerRoleModule.Player then config4[p1] or VoiceDebugOperationLabelsModule.labelForOperationType(p1) else VoiceDebugOperationLabelsModule.labelForOperationType(p1) .. Text.OperationStateSeparator .. VoiceDebugOperationLabelsModule.humanizeName(p2:match("::(.+)$") or p2) else ""
 	end,
 	isReconnecting = function(List): boolean
-		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), Set (copy), Set1 (copy)
+		-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), config1 (copy), config2 (copy)
 		if not ShouldShowVoiceDebugRoleViewsModule() then
 			return false
 		end
-		for _, Value in List do
-			if Set[Value] then
+		for _, value in List do
+			if config1[value] then
 				return true
-			elseif Set1[Value] then
+			elseif config2[value] then
 				return false
 			end
 		end

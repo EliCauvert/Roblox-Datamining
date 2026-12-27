@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local EdpStoreAnalytics = script:FindFirstAncestor("EdpStoreAnalytics")
+﻿local EdpStoreAnalytics = script:FindFirstAncestor("EdpStoreAnalytics")
 local Parent = EdpStoreAnalytics.Parent
 local CryoModule = require(Parent.Cryo)
 local AvatarExperienceAnalyticsModule = require(Parent.AvatarExperienceAnalytics)
@@ -15,8 +12,7 @@ return function(Edp)
 	return function(p1)
 		-- upvalues: SendUnifiedEventLogForInstanceFunction (upval), CryoModule (upval), UnifiedEventLogEnums (upval), Edp (copy), ConstantsModule (upval), UnifiedLoggingSurface (upval)
 		local VisibleInstance = p1.visibleInstance
-		local Attributes = VisibleInstance:GetAttributes() or {}
-		SendUnifiedEventLogForInstanceFunction(VisibleInstance, CryoModule.Dictionary.join(Attributes, {
+		SendUnifiedEventLogForInstanceFunction(VisibleInstance, CryoModule.Dictionary.join(VisibleInstance:GetAttributes() or {}, {
 			action = UnifiedEventLogEnums.MarketplaceUnifiedAction.ITEM_IMPRESSION,
 			surface = if Edp == ConstantsModule.StoreEnums.LocationType.Edp then UnifiedLoggingSurface.EDP_PREVIEW else UnifiedLoggingSurface.EDP_STORE
 		}), {

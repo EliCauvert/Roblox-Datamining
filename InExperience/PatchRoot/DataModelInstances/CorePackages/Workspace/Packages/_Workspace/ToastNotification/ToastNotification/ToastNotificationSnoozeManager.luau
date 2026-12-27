@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local AnalyticsServiceModule = require(Parent.analytics.analyticsService)
@@ -14,21 +11,20 @@ local NotificationModalsManager = DependenciesModule.NotificationModalsManager
 local FFlagKeepSideSheetOpenBesideMenu = DependenciesModule.SharedFlags.FFlagKeepSideSheetOpenBesideMenu
 local Images = DependenciesModule.UIBlox.App.ImageSet.Images
 local LocalStorageKey = LocalStorage.Enums.LocalStorageKey
-local Module = {}
-Module.__index = Module
+local ToastNotificationSnoozeManager = {}
+ToastNotificationSnoozeManager.__index = ToastNotificationSnoozeManager
 
-function Module:_batchNotificationAction(p1, Mute)
+function ToastNotificationSnoozeManager:_batchNotificationAction(p1, Mute)
 	-- upvalues: TypeModule (copy), NotificationSnoozedSignal (copy), FFlagKeepSideSheetOpenBesideMenu (copy)
 	local NotificationType = if type(p1.notificationType) == "table" then p1.notificationType else { p1.notificationType }
-	
-	for _, Value in ipairs(NotificationType) do
+	for _, value in ipairs(NotificationType) do
 		if Mute == TypeModule.SnoozeActionEnum.Mute then
-			self.snoozedNotificationTypes[Value] = {
+			self.snoozedNotificationTypes[value] = {
 				durationMinutes = p1.durationMinutes,
 				snoozedTimestampMs = DateTime.now().UnixTimestampMillis
 			}
-		elseif Mute == TypeModule.SnoozeActionEnum.Unmute and self.snoozedNotificationTypes[Value] then
-			self.snoozedNotificationTypes[Value] = nil
+		elseif Mute == TypeModule.SnoozeActionEnum.Unmute and self.snoozedNotificationTypes[value] then
+			self.snoozedNotificationTypes[value] = nil
 		end
 	end
 	self:_updateAppStorage()
@@ -52,11 +48,11 @@ function Module:_batchNotificationAction(p1, Mute)
 	end
 end
 
-function Module:_isExpiredSnooze(): boolean
+function ToastNotificationSnoozeManager:_isExpiredSnooze(): boolean
 	return self.durationMinutes ~= -1 and self.durationMinutes * 60 <= (DateTime.now().UnixTimestampMillis - self.snoozedTimestampMs) / 1000
 end
 
-function Module:_showNotificationsModal(ToastTitle, DisplayOrder)
+function ToastNotificationSnoozeManager:_showNotificationsModal(ToastTitle, DisplayOrder)
 	-- upvalues: NotificationModalsManager (copy), Images (copy), FFlagKeepSideSheetOpenBesideMenu (copy)
 	NotificationModalsManager.SetUIBloxToast({
 		iconImage = Images["icons/common/notificationOn"],
@@ -64,23 +60,23 @@ function Module:_showNotificationsModal(ToastTitle, DisplayOrder)
 	}, if FFlagKeepSideSheetOpenBesideMenu then DisplayOrder else nil)
 end
 
-function Module:_updateAppStorage()
+function ToastNotificationSnoozeManager:_updateAppStorage()
 	-- upvalues: LocalStorageKey (copy), HttpService (copy)
 	self._appStorageService:SetItem(LocalStorageKey.SnoozedNotificationTypesLocalStorageKey, HttpService:JSONEncode(self.snoozedNotificationTypes))
 	self._appStorageService:Flush()
 end
 
-function Module:unmuteNotification(p2)
+function ToastNotificationSnoozeManager:unmuteNotification(p2)
 	-- upvalues: TypeModule (copy)
 	self:_batchNotificationAction(p2, TypeModule.SnoozeActionEnum.Unmute)
 end
 
-function Module:snoozeNotification(p2)
+function ToastNotificationSnoozeManager:snoozeNotification(p2)
 	-- upvalues: TypeModule (copy)
 	self:_batchNotificationAction(p2, TypeModule.SnoozeActionEnum.Mute)
 end
 
-function Module:isSnoozedNotificationType(p2): boolean
+function ToastNotificationSnoozeManager:isSnoozedNotificationType(p2): boolean
 	-- upvalues: Cryo (copy)
 	if not self.snoozedNotificationTypes[p2] then
 		return false
@@ -94,20 +90,20 @@ function Module:isSnoozedNotificationType(p2): boolean
 	end
 end
 
-function Module.new(_appStorageService)
-	-- upvalues: AnalyticsServiceModule (copy), Module (copy), LocalStorageKey (copy), HttpService (copy)
-	local Data = {
+function ToastNotificationSnoozeManager.new(_appStorageService)
+	-- upvalues: AnalyticsServiceModule (copy), ToastNotificationSnoozeManager (copy), LocalStorageKey (copy), HttpService (copy)
+	local config = {
 		_appStorageService = _appStorageService,
 		_eventStream = AnalyticsServiceModule.EventStream,
 		snoozedNotificationTypes = {}
 	}
-	setmetatable(Data, Module)
-	local T = {}
+	setmetatable(config, ToastNotificationSnoozeManager)
+	local t = {}
 	local SnoozedNotificationTypes = {}
 	local Flag = false
 	local Success, Result = pcall(function()
-		-- upvalues: Data (copy), LocalStorageKey (upval)
-		return Data._appStorageService:GetItem(LocalStorageKey.SnoozedNotificationTypesLocalStorageKey)
+		-- upvalues: config (copy), LocalStorageKey (upval)
+		return config._appStorageService:GetItem(LocalStorageKey.SnoozedNotificationTypesLocalStorageKey)
 	end)
 	
 	if Success and Result ~= "" then
@@ -117,24 +113,24 @@ function Module.new(_appStorageService)
 		end)
 		
 		if Success1 then
-			T = Result1
+			t = Result1
 		end
 	end
-	for i, Value in pairs(T) do
-		if Data._isExpiredSnooze(Value) then
+	for i, value in pairs(t) do
+		if config._isExpiredSnooze(value) then
 			Flag = true
 		else
-			SnoozedNotificationTypes[i] = Value
+			SnoozedNotificationTypes[i] = value
 		end
 	end
-	Data.snoozedNotificationTypes = SnoozedNotificationTypes
+	config.snoozedNotificationTypes = SnoozedNotificationTypes
 	
 	if Flag then
-		Data:_updateAppStorage()
+		config:_updateAppStorage()
 	end
-	return Data
+	return config
 end
 
-Module.default = Module.new(AppStorageService)
+ToastNotificationSnoozeManager.default = ToastNotificationSnoozeManager.new(AppStorageService)
 
-return Module
+return ToastNotificationSnoozeManager

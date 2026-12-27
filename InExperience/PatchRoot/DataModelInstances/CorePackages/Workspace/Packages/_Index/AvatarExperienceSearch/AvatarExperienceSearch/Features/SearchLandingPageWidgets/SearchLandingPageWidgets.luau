@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
+﻿local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
 local ReactModule = require(Parent.React)
 local AXCommonModule = require(Parent.AXCommon)
-local UIBloxModule = require(Parent.UIBlox)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local IxpUtilsModule = require(Parent.IxpUtils)
-local GridMetrics = UIBloxModule.App.Grid.GridMetrics
+local GridMetrics = require(Parent.UIBlox).App.Grid.GridMetrics
 local _ = require(AvatarExperienceSearch.Components.SuggestedItemList)
 local RecentSearchTermsWidgetModule = require(AvatarExperienceSearch.Features.RecentSearchTermsWidget.RecentSearchTermsWidget)
 local RecentlyViewedSearchItemsWidgetModule = require(AvatarExperienceSearch.Features.RecentlyViewedSearchItemsWidget.RecentlyViewedSearchItemsWidget)
@@ -26,7 +22,7 @@ return function(p1)
 		return GridMetrics.getSmallMetrics(math.max(UseStateResult - UseTokensResult.Size.Size_400 * 2, 0), UseTokensResult.Size.Size_250)
 	end, { UseStateResult })
 	
-	local function v18(Frame)
+	local function v17(Frame)
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(Frame.AbsoluteSize.X)
 	end
@@ -47,7 +43,7 @@ return function(p1)
 		Size = UDim2.fromScale(1, 1),
 		ScrollBarThickness = 0,
 		ScrollingDirection = Enum.ScrollingDirection.Y,
-		[ReactModule.Change.AbsoluteSize] = v18
+		[ReactModule.Change.AbsoluteSize] = v17
 	}, {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,

@@ -1,54 +1,50 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local CameraUtilityModule = require(script.Parent.CameraUtility)
+﻿local CameraUtilityModule = require(script.Parent.CameraUtility)
 local CFrameUtilityModule = require(script.Parent.CFrameUtility)
 local CharacterUtilityModule = require(script.Parent.CharacterUtility)
 local MannequinUtilityModule = require(script.Parent.MannequinUtility)
 local CameraPresetHeadshotExtentScaleHundredths = game:DefineFastInt("CameraPresetHeadshotExtentScaleHundredths", 130)
 
-local function getTorsoOrUpperTorso(Object) --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
+local function _(Object)
 	return Object:FindFirstChild("Torso") or Object:FindFirstChild("UpperTorso")
 end
 
 local function getMannequinBodyParts(Object, Humanoid: Humanoid)
 	-- upvalues: MannequinUtilityModule (copy)
-	local Children = {}
+	local List = {}
 	
 	if Humanoid.RigType == Enum.HumanoidRigType.R6 then
 		for ChildName, _ in MannequinUtilityModule.CharacterPartNames.R6 do
 			if ChildName ~= "CharacterMesh" and ChildName ~= "HumanoidRootPart" then
-				table.insert(Children, (Object:FindFirstChild(ChildName)))
+				table.insert(List, (Object:FindFirstChild(ChildName)))
 			end
 		end
-		return Children
+		return List
 	else
 		if Humanoid.RigType == Enum.HumanoidRigType.R15 then
-			for ChildName, _ in MannequinUtilityModule.CharacterPartNames.R15 do
-				if ChildName ~= "HumanoidRootPart" then
-					table.insert(Children, (Object:FindFirstChild(ChildName)))
+			for ChildName1, _ in MannequinUtilityModule.CharacterPartNames.R15 do
+				if ChildName1 ~= "HumanoidRootPart" then
+					table.insert(List, (Object:FindFirstChild(ChildName1)))
 				end
 			end
 		end
-		return Children
+		return List
 	end
 end
 
-local Module = {
+local CameraPresetsUtilityModule = {
 	GOLDEN_RATIO = game:DefineFastInt("AvatarGoldenRatio", 618) / 1000,
 	UPVECTOR_ORENTATION_TRESHOLD = game:DefineFastInt("UpVectorOrentationThreshold1", -60) / 100,
 	AVATAR_ROTATION_DEGREE = game:DefineFastInt("LookAvatarRotationDegree1", 23),
-	GetCharacterTorsoCFrame = function(p1)
-		-- upvalues: getTorsoOrUpperTorso (copy)
-		return getTorsoOrUpperTorso(p1).CFrame
+	GetCharacterTorsoCFrame = function(Object)
+		return (Object:FindFirstChild("Torso") or Object:FindFirstChild("UpperTorso")).CFrame
 	end
 }
 
-function Module.GetFullBodyCameraCFrame(Object, Callback: () -> (), p1, p2, p3)
-	-- upvalues: Module (copy), getMannequinBodyParts (copy), CharacterUtilityModule (copy), CameraUtilityModule (copy), getTorsoOrUpperTorso (copy)
-	local p4 = p2 or 56
-	local p5 = p3 or Module.GetCharacterTorsoCFrame(Object)
-	local LookVector = p5.LookVector
+function CameraPresetsUtilityModule.GetFullBodyCameraCFrame(Object, Callback: () -> (), p1, p2, p3)
+	-- upvalues: CameraPresetsUtilityModule (copy), getMannequinBodyParts (copy), CharacterUtilityModule (copy), CameraUtilityModule (copy)
+	local P6 = p2 or 56
+	local P7 = p3 or CameraPresetsUtilityModule.GetCharacterTorsoCFrame(Object)
+	local LookVector = P7.LookVector
 	
 	if type(Callback) == "function" then
 		Callback()
@@ -57,18 +53,17 @@ function Module.GetFullBodyCameraCFrame(Object, Callback: () -> (), p1, p2, p3)
 	
 	if not Humanoid then return end
 	local MannequinBodyParts = getMannequinBodyParts(Object, Humanoid)
-	local _CFrame = getTorsoOrUpperTorso(Object).CFrame
+	local _CFrame = (Object:FindFirstChild("Torso") or Object:FindFirstChild("UpperTorso")).CFrame
 	local UpVector = _CFrame.UpVector
 	local Rx, Ry, Rz = Object:FindFirstChild("Head").CFrame:ToEulerAnglesXYZ()
 	
 	if p1 then
-		Object:PivotTo(p5 * CFrame.Angles(0, math.rad(Module.AVATAR_ROTATION_DEGREE * -1), 0))
+		Object:PivotTo(P7 * CFrame.Angles(0, math.rad(CameraPresetsUtilityModule.AVATAR_ROTATION_DEGREE * -1), 0))
 	end
 	local BodyPartsExtents, BodyPartsExtents2 = CharacterUtilityModule.CalculateBodyPartsExtents(_CFrame, MannequinBodyParts)
-	local Tangent = math.tan((math.rad(p4 / 2)))
-	local Interpolated = BodyPartsExtents:Lerp(BodyPartsExtents2, Module.GOLDEN_RATIO)
-	local Interpolated1 = BodyPartsExtents:Lerp(BodyPartsExtents2, 0.5)
-	local _Vector3 = Vector3.new(Interpolated1.X, Interpolated.Y, Interpolated1.Z)
+	local Tangent = math.tan((math.rad(P6 / 2)))
+	local Interpolated = BodyPartsExtents:Lerp(BodyPartsExtents2, 0.5)
+	local _Vector3 = Vector3.new(Interpolated.X, BodyPartsExtents:Lerp(BodyPartsExtents2, CameraPresetsUtilityModule.GOLDEN_RATIO).Y, Interpolated.Z)
 	local v1 = _CFrame:PointToWorldSpace(_Vector3)
 	local NewPosition = _CFrame - _CFrame.Position + v1
 	
@@ -81,25 +76,25 @@ function Module.GetFullBodyCameraCFrame(Object, Callback: () -> (), p1, p2, p3)
 	local LargestRatio = Largest * CameraUtilityModule.DefaultBodyMarginScale / Tangent
 	local LargestRatio1 = Largest1 * CameraUtilityModule.DefaultBodyMarginScale / Tangent
 	local Largest2: number = LargestRatio
-	local IsXBelow = UpVector.X < Module.UPVECTOR_ORENTATION_TRESHOLD
+	local IsXBelow = UpVector.X < CameraPresetsUtilityModule.UPVECTOR_ORENTATION_TRESHOLD
 	
-	if UpVector.Y < Module.UPVECTOR_ORENTATION_TRESHOLD or IsXBelow then
+	if UpVector.Y < CameraPresetsUtilityModule.UPVECTOR_ORENTATION_TRESHOLD or IsXBelow then
 		Largest2 = math.max(LargestRatio, LargestRatio1)
 	end
 	return CameraUtilityModule.GetCameraCFrame(NewPosition, Largest2 * CameraUtilityModule.DistanceScaleForFullBody * LookVector)
 end
 
-Module.GetCameraCFrame_ForAvatarR15Action_LookAtGoldenRatioOfTheHumanoid = Module.GetFullBodyCameraCFrame
+CameraPresetsUtilityModule.GetCameraCFrame_ForAvatarR15Action_LookAtGoldenRatioOfTheHumanoid = CameraPresetsUtilityModule.GetFullBodyCameraCFrame
 
-function Module.GetHeadshotCameraCFrame(Object, Callback: () -> (), p1, p2)
-	-- upvalues: Module (copy), CFrameUtilityModule (copy), CharacterUtilityModule (copy), CameraUtilityModule (copy), CameraPresetHeadshotExtentScaleHundredths (copy)
-	local p3 = p2 or 30
+function CameraPresetsUtilityModule.GetHeadshotCameraCFrame(Object, Callback: () -> (), p1, p2)
+	-- upvalues: CameraPresetsUtilityModule (copy), CFrameUtilityModule (copy), CharacterUtilityModule (copy), CameraUtilityModule (copy), CameraPresetHeadshotExtentScaleHundredths (copy)
+	local P10 = p2 or 30
 	
 	if type(Callback) == "function" then
 		Callback()
 	end
 	if p1 then
-		Object:PivotTo(Module.GetCharacterTorsoCFrame(Object) * CFrame.Angles(0, math.rad(Module.AVATAR_ROTATION_DEGREE * -1), 0))
+		Object:PivotTo(CameraPresetsUtilityModule.GetCharacterTorsoCFrame(Object) * CFrame.Angles(0, math.rad(CameraPresetsUtilityModule.AVATAR_ROTATION_DEGREE * -1), 0))
 	end
 	local Head = Object:FindFirstChild("Head")
 	
@@ -119,9 +114,9 @@ function Module.GetHeadshotCameraCFrame(Object, Callback: () -> (), p1, p2)
 		maxExtent = HeadExtents2,
 		minExtent = HeadExtents,
 		optCameraXRot = CameraUtilityModule.XRotForCloseup,
-		optFieldOfView = p3,
+		optFieldOfView = P10,
 		targetCFrame = TargetCFrame
 	})
 end
 
-return Module
+return CameraPresetsUtilityModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -31,17 +28,17 @@ local GetEffectivePriceFunction = InspectAvatarUtilsModule.getEffectivePrice
 local GetStatusKindFunction = CalloutItemInfoModule.getStatusKind
 local GetCurrentPriceLineFunction = CalloutItemInfoModule.getCurrentPriceLine
 
-local function yawFacingCamera(Normal): number --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
-	return (math.deg((math.atan2(Normal.X, -Normal.Z))))
+local function _(Vector): number
+	return (math.deg((math.atan2(Vector.X, -Vector.Z))))
 end
 
-local T = {}
+local t = {}
 
-for i, PriceStatusLocalizationKey in require(script.Parent.Parent.ItemDisplayHelpers).PRICE_STATUS_LOCALIZATION_KEYS do
-	T[i] = PriceStatusLocalizationKey
+for i, pRICESTATUSLOCALIZATIONKEY in require(script.Parent.Parent.ItemDisplayHelpers).PRICE_STATUS_LOCALIZATION_KEYS do
+	t[i] = pRICESTATUSLOCALIZATIONKEY
 end
 return function(p1)
-	-- upvalues: RunService (copy), UserInputService (copy), UsePreferencesFunction (copy), ReactModule (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), T (copy), ItemAnchorsModule (copy), AnchorSurfaceSnapModule (copy), GetEffectivePriceFunction (copy), CalloutScoringModule (copy), GetStatusKindFunction (copy), AvatarSpinPhysicsModule (copy), GetInspectAvatarSpinIntroStoreModule (copy), UseSpinRenderLoopModule (copy), TapTargetsModule (copy), UseSpinDragInputModule (copy), GetCurrentPriceLineFunction (copy), IsItemPurchasableFunction (copy), yawFacingCamera (copy)
+	-- upvalues: RunService (copy), UserInputService (copy), UsePreferencesFunction (copy), ReactModule (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), t (copy), ItemAnchorsModule (copy), AnchorSurfaceSnapModule (copy), GetEffectivePriceFunction (copy), CalloutScoringModule (copy), GetStatusKindFunction (copy), AvatarSpinPhysicsModule (copy), GetInspectAvatarSpinIntroStoreModule (copy), UseSpinRenderLoopModule (copy), TapTargetsModule (copy), UseSpinDragInputModule (copy), GetCurrentPriceLineFunction (copy), IsItemPurchasableFunction (copy)
 	local ServiceOverrides = p1.serviceOverrides
 	local RunService1 = if ServiceOverrides and ServiceOverrides.runService then ServiceOverrides.runService else RunService
 	local UserInputService1 = if ServiceOverrides and ServiceOverrides.userInputService then ServiceOverrides.userInputService else UserInputService
@@ -55,7 +52,7 @@ return function(p1)
 		buy = "Feature.Catalog.Action.Buy",
 		rotate = "Feature.Avatar.Action.Rotate"
 	})
-	local UseLocalizationResult1 = UseLocalizationFunction(T)
+	local UseLocalizationResult1 = UseLocalizationFunction(t)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -67,59 +64,55 @@ return function(p1)
 	UseRefResult5.current = UseStateResult3
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
-		local T = {}
+		local t = {}
 		
-		for _, DisplayItem in p1.displayItems do
-			if DisplayItem.id then
-				T[DisplayItem.id] = DisplayItem
+		for _, displayItem in p1.displayItems do
+			if displayItem.id then
+				t[displayItem.id] = displayItem
 			end
 		end
-		return T
+		return t
 	end, { p1.displayItems })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
-		local T = {}
+		local t = {}
 		
-		for i, DisplayItem in p1.displayItems do
-			if DisplayItem.id then
-				T[DisplayItem.id] = i
+		for i, displayItem in p1.displayItems do
+			if displayItem.id then
+				t[displayItem.id] = i
 			end
 		end
-		return T
+		return t
 	end, { p1.displayItems })
 	local FindAccessory = if ServiceOverrides then ServiceOverrides.findAccessory else nil
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), ItemAnchorsModule (upval), p1 (copy), FindAccessory (copy), AnchorSurfaceSnapModule (upval)
-		if UseStateResult then
-			return AnchorSurfaceSnapModule.snap(UseStateResult.worldModel, ItemAnchorsModule.resolve(UseStateResult.character, p1.displayItems, FindAccessory), UseStateResult.character:GetPivot(), UseStateResult.camera.CFrame.Position)
-		else
-			return {}
-		end
+		return if UseStateResult then AnchorSurfaceSnapModule.snap(UseStateResult.worldModel, ItemAnchorsModule.resolve(UseStateResult.character, p1.displayItems, FindAccessory), UseStateResult.character:GetPivot(), UseStateResult.camera.CFrame.Position) else {}
 	end, { UseStateResult, p1.displayItems, FindAccessory })
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult (copy), GetEffectivePriceFunction (upval), CalloutScoringModule (upval), GetStatusKindFunction (upval)
-		local T = {}
+		local t = {}
 		
-		for i, Value in UseMemoResult do
-			T[i] = GetEffectivePriceFunction(Value)
+		for i, value in UseMemoResult do
+			t[i] = GetEffectivePriceFunction(value)
 		end
-		local PriceRanksResult = CalloutScoringModule.priceRanks(T)
-		local T1 = {}
+		local PriceRanksResult = CalloutScoringModule.priceRanks(t)
+		local t1 = {}
 		
-		for i1, Value1 in UseMemoResult do
-			T1[i1] = {
-				statusKind = GetStatusKindFunction(Value1),
+		for i1, value1 in UseMemoResult do
+			t1[i1] = {
+				statusKind = GetStatusKindFunction(value1),
 				priceRank = PriceRanksResult[i1]
 			}
 		end
-		return T1
+		return t1
 	end, { UseMemoResult })
 	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult2 (copy), CalloutScoringModule (upval)
 		local ViewCoverageResults = {}
 		
-		for _, Value in UseMemoResult2 do
-			ViewCoverageResults[Value.itemId] = CalloutScoringModule.viewCoverage(Value.anchors)
+		for _, value in UseMemoResult2 do
+			ViewCoverageResults[value.itemId] = CalloutScoringModule.viewCoverage(value.anchors)
 		end
 		return ViewCoverageResults
 	end, { UseMemoResult2 })
@@ -127,8 +120,8 @@ return function(p1)
 		-- upvalues: UseMemoResult2 (copy)
 		local ItemIds = {}
 		
-		for _, Value in UseMemoResult2 do
-			table.insert(ItemIds, Value.itemId)
+		for _, value in UseMemoResult2 do
+			table.insert(ItemIds, value.itemId)
 		end
 		return ItemIds
 	end, { UseMemoResult2 })
@@ -183,6 +176,8 @@ return function(p1)
 		if IsIsClosing and Current then
 			UseRefResult4.current = nil
 			Current:tweenBy(AvatarSpinPhysicsModule.shortestDelta(Current.angle, 0), 0.28)
+			
+			return
 		end
 	end, { IsIsClosing })
 	local OnCalloutsShownFunction = p1.onCalloutsShown
@@ -206,8 +201,8 @@ return function(p1)
 			if not OnCalloutsShownFunction then return end
 			local List1 = {}
 			
-			for _, Value in List do
-				local UseMemoResultEntry = UseMemoResult[Value.id]
+			for _, value in List do
+				local UseMemoResultEntry = UseMemoResult[value.id]
 				
 				if UseMemoResultEntry then
 					table.insert(List1, UseMemoResultEntry)
@@ -232,6 +227,8 @@ return function(p1)
 		
 		if p3 then
 			OpenItemDetailsFunction(p2, ItemType, UseMemoResult1[p2], p3)
+			
+			return
 		else
 			OpenItemDetailsFunction(p2, ItemType, UseMemoResult1[p2])
 		end
@@ -265,6 +262,8 @@ return function(p1)
 			
 			if TappedItem and UseMemoResult[TappedItem] then
 				UseResult1(TappedItem)
+				
+				return
 			else
 				UseStateResult2_2(nil)
 			end
@@ -278,13 +277,13 @@ return function(p1)
 		onSpinStarted = p1.onSpinStarted
 	})
 	local UseResult3 = ReactModule.useCallback(function(Current): boolean
-		-- upvalues: UseRefResult2 (copy), UseMemoResult2 (copy), UseRefResult5 (copy), UseStateResult2_2 (copy), AvatarSpinPhysicsModule (upval), UseRefResult (copy), yawFacingCamera (upval)
+		-- upvalues: UseRefResult2 (copy), UseMemoResult2 (copy), UseRefResult5 (copy), UseStateResult2_2 (copy), AvatarSpinPhysicsModule (upval), UseRefResult (copy)
 		local Current1 = UseRefResult2.current
 		local v1 = nil
 		
-		for _, Value1 in UseMemoResult2 do
-			if Value1.itemId == Current then
-				v1 = Value1
+		for _, value in UseMemoResult2 do
+			if value.itemId == Current then
+				v1 = value
 				break
 			end
 		end
@@ -295,10 +294,10 @@ return function(p1)
 		local Angle = Current1.angle
 		local Value: number? = nil
 		
-		for _, Anchor in v1.anchors do
-			if Anchor.normal and Anchor.weight >= 0.85 then
-				local Normal = Anchor.normal
-				local ShortestDeltaResult: number = AvatarSpinPhysicsModule.shortestDelta(Angle, yawFacingCamera(Normal))
+		for _, anchor in v1.anchors do
+			if anchor.normal and anchor.weight >= 0.85 then
+				local Normal = anchor.normal
+				local ShortestDeltaResult: number = AvatarSpinPhysicsModule.shortestDelta(Angle, (math.deg((math.atan2(Normal.X, -Normal.Z)))))
 				
 				if Value == nil or math.abs(ShortestDeltaResult) < math.abs(Value) then
 					Value = ShortestDeltaResult
@@ -345,11 +344,11 @@ return function(p1)
 			if IsIsClosing then
 				return List
 			end
-			for _, Placement in Placements do
-				local UseMemoResultEntry = UseMemoResult[Placement.id]
+			for _, placement in Placements do
+				local UseMemoResultEntry = UseMemoResult[placement.id]
 				
 				if UseMemoResultEntry then
-					local Id = Placement.id
+					local Id = placement.id
 					table.insert(List, {
 						id = Id,
 						name = UseMemoResultEntry.name or "",
@@ -364,9 +363,9 @@ return function(p1)
 							UseResult1(Id, "callout")
 						end,
 						isFocused = Id == UseStateResult3,
-						position = Vector2.new(Placement.x, Placement.y),
-						size = Vector2.new(Placement.width, Placement.height),
-						attachPoint = Vector2.new(Placement.attachX, Placement.attachY)
+						position = Vector2.new(placement.x, placement.y),
+						size = Vector2.new(placement.width, placement.height),
+						attachPoint = Vector2.new(placement.attachX, placement.attachY)
 					})
 				end
 			end

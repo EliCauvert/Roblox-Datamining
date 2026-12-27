@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local PromiseModule = require(game:GetService("CorePackages").Packages.Promise)
-local _CFrame = CFrame.new(Vector3.new(0, 150, 0))
+local _CFrame = CFrame.new(vector.create(0, 150, 0))
 local InspectAndBuyClusterCompositionTimeoutMs = game:DefineFastInt("InspectAndBuyClusterCompositionTimeoutMs", 3000)
-local Module = {}
-Module.__index = Module
+local CharacterModelPoolModule = {}
+CharacterModelPoolModule.__index = CharacterModelPoolModule
 
 local function setupCharacterModels(X)
 	-- upvalues: Players (copy), RobloxReplicatedStorage (copy)
@@ -25,27 +22,27 @@ local function setupCharacterModels(X)
 	return HumanoidModelFromDescriptionAsync, HumanoidModelFromDescriptionAsync1
 end
 
-function Module.new(WorldModelRef, p1, AvatarType, MockApplyDescription)
-	-- upvalues: Module (copy), setupCharacterModels (copy), RobloxReplicatedStorage (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T.mockApplyDescription = MockApplyDescription
+function CharacterModelPoolModule.new(WorldModelRef, p1, AvatarType, MockApplyDescription)
+	-- upvalues: CharacterModelPoolModule (copy), setupCharacterModels (copy), RobloxReplicatedStorage (copy)
+	local t = {}
+	setmetatable(t, CharacterModelPoolModule)
+	t.mockApplyDescription = MockApplyDescription
 	local SetupCharacterModelsResult2
-	T.r6, SetupCharacterModelsResult2 = setupCharacterModels(p1)
-	T.r15current = SetupCharacterModelsResult2
-	T.r15offScreen = SetupCharacterModelsResult2:Clone()
-	T.r15offScreen.Parent = RobloxReplicatedStorage
-	T.avatarType = AvatarType
-	T.worldModelRef = WorldModelRef
-	T.inProgressPromise = nil
-	T.waitingPromise = nil
-	T.r6Promise = nil
-	T.destroyed = false
+	t.r6, SetupCharacterModelsResult2 = setupCharacterModels(p1)
+	t.r15current = SetupCharacterModelsResult2
+	t.r15offScreen = SetupCharacterModelsResult2:Clone()
+	t.r15offScreen.Parent = RobloxReplicatedStorage
+	t.avatarType = AvatarType
+	t.worldModelRef = WorldModelRef
+	t.inProgressPromise = nil
+	t.waitingPromise = nil
+	t.r6Promise = nil
+	t.destroyed = false
 	
-	return T
+	return t
 end
 
-function Module:setupAnimations(p1, Object)
+function CharacterModelPoolModule:setupAnimations(p1, Object)
 	p1.Parent = self.r6
 	Object.Parent = self.r15current
 	Object.Archivable = true
@@ -55,15 +52,15 @@ function Module:setupAnimations(p1, Object)
 	Object.Archivable = false
 end
 
-function Module.getCurrentCharacter(p1)
+function CharacterModelPoolModule.getCurrentCharacter(p1)
 	return if p1.avatarType == Enum.HumanoidRigType.R15 then p1.r15current else p1.r6
 end
 
-function Module:isR15(): boolean
+function CharacterModelPoolModule:isR15(): boolean
 	return self.avatarType == Enum.HumanoidRigType.R15
 end
 
-function Module:syncRotation(Character, Character1)
+function CharacterModelPoolModule:syncRotation(Character, Character1)
 	local _, _, _, ComponentsResult4, ComponentsResult5, ComponentsResult6, ComponentsResult7, ComponentsResult8, ComponentsResult9, ComponentsResult10, ComponentsResult11, ComponentsResult12 = Character.HumanoidRootPart.CFrame:components()
 	local P = Character1.HumanoidRootPart.CFrame.p
 	Character1.HumanoidRootPart.CFrame = CFrame.new(P.X, P.Y, P.Z, ComponentsResult4, ComponentsResult5, ComponentsResult6, ComponentsResult7, ComponentsResult8, ComponentsResult9, ComponentsResult10, ComponentsResult11, ComponentsResult12)
@@ -79,24 +76,24 @@ local function hasLayeredAccessoryUpdates(Humanoid: Humanoid, Humanoid1: Humanoi
 	if #Accessories ~= #Accessories1 then
 		return true
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Accessory in ipairs(Accessories) do
-		T[Accessory.AssetId] = true
+	for _, accessory in ipairs(Accessories) do
+		t[accessory.AssetId] = true
 	end
-	for _, Value in ipairs(Accessories1) do
-		if not T[Value.AssetId] then
+	for _, value in ipairs(Accessories1) do
+		if not t[value.AssetId] then
 			return true
 		end
 	end
 	return false
 end
 
-local function hasWrapLayer(Character): boolean --[[ Line: 139 | Recovered 1 call inlined by the compiler ]]
-	return Character:FindFirstChildWhichIsA("WrapLayer", true) ~= nil
+local function _(Object): boolean
+	return Object:FindFirstChildWhichIsA("WrapLayer", true) ~= nil
 end
 
-function Module._doUpdateR6(p1, HumanoidDescription)
+function CharacterModelPoolModule._doUpdateR6(p1, HumanoidDescription)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), _)
 		-- upvalues: p1 (copy), HumanoidDescription (copy)
@@ -111,7 +108,7 @@ function Module._doUpdateR6(p1, HumanoidDescription)
 	end)
 end
 
-function Module._doSimpleUpdateR15(p1, Humanoid)
+function CharacterModelPoolModule._doSimpleUpdateR15(p1, Humanoid)
 	-- upvalues: PromiseModule (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), _)
 		-- upvalues: p1 (copy), Humanoid (copy)
@@ -126,7 +123,7 @@ function Module._doSimpleUpdateR15(p1, Humanoid)
 	end)
 end
 
-function Module._updateOffscreenR15(p1, Humanoid)
+function CharacterModelPoolModule._updateOffscreenR15(p1, Humanoid)
 	-- upvalues: PromiseModule (copy), _CFrame (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), _)
 		-- upvalues: p1 (copy), _CFrame (upval), Humanoid (copy)
@@ -143,20 +140,16 @@ function Module._updateOffscreenR15(p1, Humanoid)
 end
 
 local function waitForClusterCompositionFinished(Result)
-	-- upvalues: PromiseModule (copy), InspectAndBuyClusterCompositionTimeoutMs (copy), hasWrapLayer (copy)
-	if hasWrapLayer(Result) then
-		return PromiseModule.race({
-			PromiseModule.fromEvent(Result.Humanoid.ClusterCompositionFinished),
-			PromiseModule.delay(InspectAndBuyClusterCompositionTimeoutMs * 0.001)
-		}):andThen(function(): boolean
-			return true
-		end)
-	else
-		return PromiseModule.resolve(false)
-	end
+	-- upvalues: PromiseModule (copy), InspectAndBuyClusterCompositionTimeoutMs (copy)
+	return if Result:FindFirstChildWhichIsA("WrapLayer", true) ~= nil then PromiseModule.race({
+		PromiseModule.fromEvent(Result.Humanoid.ClusterCompositionFinished),
+		PromiseModule.delay(InspectAndBuyClusterCompositionTimeoutMs * 0.001)
+	}):andThen(function(): boolean
+		return true
+	end) else PromiseModule.resolve(false)
 end
 
-function Module:_completeUpdate()
+function CharacterModelPoolModule:_completeUpdate()
 	-- upvalues: _CFrame (copy), RobloxReplicatedStorage (copy)
 	self.r15offScreen.HumanoidRootPart.CFrame = self.r15current.HumanoidRootPart.CFrame
 	self.r15current.HumanoidRootPart.CFrame = _CFrame
@@ -168,7 +161,7 @@ function Module:_completeUpdate()
 	return self.r15current
 end
 
-function Module:_doUpdateR15(Humanoid)
+function CharacterModelPoolModule:_doUpdateR15(Humanoid)
 	-- upvalues: hasLayeredAccessoryUpdates (copy), waitForClusterCompositionFinished (copy)
 	if hasLayeredAccessoryUpdates(self.r15current.Humanoid:GetAppliedDescription(), Humanoid) then
 		self.inProgressPromise = self:_updateOffscreenR15(Humanoid):andThen(waitForClusterCompositionFinished):andThen(function()
@@ -182,7 +175,7 @@ function Module:_doUpdateR15(Humanoid)
 	end
 end
 
-function Module:maybeUpdateCharacter(p1)
+function CharacterModelPoolModule:maybeUpdateCharacter(p1)
 	-- upvalues: PromiseModule (copy)
 	if self.avatarType == Enum.HumanoidRigType.R6 then
 		self.r6Promise = self:_doUpdateR6(p1)
@@ -204,7 +197,7 @@ function Module:maybeUpdateCharacter(p1)
 	return self.waitingPromise
 end
 
-function Module:switchAvatarType(AvatarType)
+function CharacterModelPoolModule:switchAvatarType(AvatarType)
 	-- upvalues: RobloxReplicatedStorage (copy)
 	if AvatarType == self.avatarType then
 		return self:getCurrentCharacter()
@@ -228,28 +221,36 @@ function Module:switchAvatarType(AvatarType)
 	return R6
 end
 
-function Module:start() end
+function CharacterModelPoolModule:start() end
 
-local function cancelPromise(InProgressPromise) --[[ Line: 288 | Recovered 3 calls inlined by the compiler ]]
-	if InProgressPromise then
-		InProgressPromise:cancel()
+local _ = function(p1)
+	if p1 then
+		p1:cancel()
 	end
 end
 
-function Module:_cancelPromises()
-	-- upvalues: cancelPromise (copy)
+function CharacterModelPoolModule:_cancelPromises()
 	local InProgressPromise = self.inProgressPromise
-	cancelPromise(InProgressPromise)
+	
+	if InProgressPromise then
+		InProgressPromise:cancel()
+	end
 	local WaitingPromise = self.waitingPromise
-	cancelPromise(WaitingPromise)
+	
+	if WaitingPromise then
+		WaitingPromise:cancel()
+	end
 	local R6Promise = self.r6Promise
-	cancelPromise(R6Promise)
+	
+	if R6Promise then
+		R6Promise:cancel()
+	end
 	self.inProgressPromise = nil
 	self.waitingPromise = nil
 	self.r6Promise = nil
 end
 
-function Module:stop()
+function CharacterModelPoolModule:stop()
 	-- upvalues: RobloxReplicatedStorage (copy)
 	self.r6.Parent = RobloxReplicatedStorage
 	self.r15current.Parent = RobloxReplicatedStorage
@@ -257,11 +258,11 @@ function Module:stop()
 	self:_cancelPromises()
 end
 
-function Module:onDestroy()
+function CharacterModelPoolModule:onDestroy()
 	self:_cancelPromises()
 	self.r6:Destroy()
 	self.r15current:Destroy()
 	self.r15offScreen:Destroy()
 end
 
-return Module
+return CharacterModelPoolModule

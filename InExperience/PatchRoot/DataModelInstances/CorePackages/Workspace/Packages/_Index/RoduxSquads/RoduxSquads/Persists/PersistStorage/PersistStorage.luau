@@ -1,33 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local MemStorageService = game:GetService("MemStorageService")
+﻿local MemStorageService = game:GetService("MemStorageService")
 local HttpService = game:GetService("HttpService")
-local Module = {}
-Module.__index = Module
+local PersistStorageModule = {}
+PersistStorageModule.__index = PersistStorageModule
 
-function Module.new(MemStorageKey)
-	-- upvalues: Module (copy)
-	return (setmetatable({ memStorageKey = MemStorageKey }, Module))
+function PersistStorageModule.new(MemStorageKey)
+	-- upvalues: PersistStorageModule (copy)
+	return (setmetatable({ memStorageKey = MemStorageKey }, PersistStorageModule))
 end
 
-function Module.getItem(p1)
+function PersistStorageModule.getItem(p1)
 	-- upvalues: MemStorageService (copy), HttpService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: MemStorageService (upval), p1 (copy), HttpService (upval)
 		local Item = MemStorageService:GetItem(p1.memStorageKey)
 		
-		if Item and Item ~= "" then
-			return HttpService:JSONDecode(Item)
-		else
-			return nil
-		end
+		return if Item and Item ~= "" then HttpService:JSONDecode(Item) else nil
 	end)
 	
 	return if Success then Result else nil
 end
 
-function Module.setItem(p1, Input)
+function PersistStorageModule.setItem(p1, Input)
 	-- upvalues: MemStorageService (copy), HttpService (copy)
 	local Success, _ = pcall(function()
 		-- upvalues: MemStorageService (upval), p1 (copy), Input (copy), HttpService (upval)
@@ -37,7 +30,7 @@ function Module.setItem(p1, Input)
 	return Success
 end
 
-function Module:bindAndFire(Callback)
+function PersistStorageModule:bindAndFire(Callback)
 	-- upvalues: MemStorageService (copy), HttpService (copy)
 	return (MemStorageService:BindAndFire(self.memStorageKey, function(Input)
 		-- upvalues: HttpService (upval), Callback (copy)
@@ -49,4 +42,4 @@ function Module:bindAndFire(Callback)
 	end))
 end
 
-return Module
+return PersistStorageModule

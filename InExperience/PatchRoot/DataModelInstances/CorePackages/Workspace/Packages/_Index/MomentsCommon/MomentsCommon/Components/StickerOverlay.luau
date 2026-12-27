@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script:FindFirstAncestor("MomentsCommon").Parent
+﻿local Parent = script:FindFirstAncestor("MomentsCommon").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local View = FoundationModule.View
@@ -44,20 +41,16 @@ return function(p1)
 	}, {
 		UIDragDetector = ReactModule.useMemo(function()
 			-- upvalues: p1 (copy), ReactModule (upval), UseRefResult (copy), UseCallbackResult (copy), UseCallbackResult1 (copy)
-			if p1.draggable then
-				return ReactModule.createElement("UIDragDetector", {
-					BoundingBehavior = Enum.UIDragDetectorBoundingBehavior.EntireObject,
-					BoundingUI = p1.boundingUI,
-					DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane,
-					ref = UseRefResult,
-					ReferenceUIInstance = p1.referenceUI or p1.boundingUI,
-					ResponseStyle = Enum.UIDragDetectorResponseStyle.Scale,
-					[ReactModule.Event.DragStart] = UseCallbackResult,
-					[ReactModule.Event.DragEnd] = UseCallbackResult1
-				})
-			else
-				return nil
-			end
+			return if p1.draggable then ReactModule.createElement("UIDragDetector", {
+				BoundingBehavior = Enum.UIDragDetectorBoundingBehavior.EntireObject,
+				BoundingUI = p1.boundingUI,
+				DragStyle = Enum.UIDragDetectorDragStyle.TranslatePlane,
+				ref = UseRefResult,
+				ReferenceUIInstance = p1.referenceUI or p1.boundingUI,
+				ResponseStyle = Enum.UIDragDetectorResponseStyle.Scale,
+				[ReactModule.Event.DragStart] = UseCallbackResult,
+				[ReactModule.Event.DragEnd] = UseCallbackResult1
+			}) else nil
 		end, {
 			p1.boundingUI,
 			p1.draggable,

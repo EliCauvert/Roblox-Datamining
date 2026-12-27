@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CorePackages = game:GetService("CorePackages")
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
@@ -41,16 +38,16 @@ return function(p1, p2, p3, List1, IsSmallPortraitViewport)
 	if FFlagReportFocusNavIEMButtonsModule then
 		List = {}
 		
-		for _, Value in List1 do
-			if Value.getIsVisible(p1) then
-				table.insert(List, Value)
+		for _, value in List1 do
+			if value.getIsVisible(p1) then
+				table.insert(List, value)
 			end
 		end
 	end
-	for LayoutOrder, Value in List do
-		if FFlagReportFocusNavIEMButtonsModule or Value.getIsVisible(p1) then
-			local ComponentType = Value.componentType
-			local ComponentName = Value.componentName
+	for LayoutOrder, value1 in List do
+		if FFlagReportFocusNavIEMButtonsModule or value1.getIsVisible(p1) then
+			local ComponentType = value1.componentType
+			local ComponentName = value1.componentName
 			
 			if ComponentType ~= "generic" then
 				if ComponentType == "freeComments" then
@@ -61,24 +58,24 @@ return function(p1, p2, p3, List1, IsSmallPortraitViewport)
 						menuContainerWidth = p3.menuWidth,
 						isSmallPortraitViewport = IsSmallPortraitViewport,
 						onUpdate = function(p4)
-							-- upvalues: Value (copy), p1 (copy), p2 (copy), p3 (copy)
-							Value.onUpdate(p4, p1, p2, p3)
+							-- upvalues: value1 (copy), p1 (copy), p2 (copy), p3 (copy)
+							value1.onUpdate(p4, p1, p2, p3)
 						end,
 						ref = if FFlagReportFocusNavIEMButtonsModule and LayoutOrder == #List then UseRefResult else nil
 					})
 				elseif ComponentType == "button" then
-					local IconSrc = Value.getIconSrc(p3)
+					local IconSrc = value1.getIconSrc(p3)
 					Elements[ComponentName] = ReactModule.createElement(ButtonReportMenuItemModule, {
-						label = if Value.fieldLabel == "" then Value.fieldLabel else UseLocalizationResult[Value.fieldLabel],
+						label = if value1.fieldLabel == "" then value1.fieldLabel else UseLocalizationResult[value1.fieldLabel],
 						button = ReactModule.createElement(FoundationModule.Button, {
-							variant = if Value.variant == "primary" then ButtonVariant.SubEmphasis else ButtonVariant.Subtle,
-							text = UseLocalizationResult[Value.getButtonLabel(p3)],
+							variant = if value1.variant == "primary" then ButtonVariant.SubEmphasis else ButtonVariant.Subtle,
+							text = UseLocalizationResult[value1.getButtonLabel(p3)],
 							icon = if IconSrc == "" then nil else IconSrc,
 							width = UDim.new(1, 0),
-							isDisabled = Value.getIsDisabled ~= nil and Value.getIsDisabled(p1, p3),
+							isDisabled = value1.getIsDisabled ~= nil and value1.getIsDisabled(p1, p3),
 							onActivated = function()
-								-- upvalues: Value (copy), p1 (copy), p2 (copy), p3 (copy)
-								Value.onClick(p1, p2, p3)
+								-- upvalues: value1 (copy), p1 (copy), p2 (copy), p3 (copy)
+								value1.onClick(p1, p2, p3)
 							end,
 							ref = if FFlagReportFocusNavIEMButtonsModule and LayoutOrder == #List then UseRefResult else nil
 						}),
@@ -88,28 +85,28 @@ return function(p1, p2, p3, List1, IsSmallPortraitViewport)
 					})
 				elseif ComponentType == "dropdown" then
 					Elements[ComponentName] = ReactModule.createElement(DropdownReportMenuItemModule, {
-						label = UseLocalizationResult[Value.fieldLabel],
+						label = UseLocalizationResult[value1.fieldLabel],
 						placeholderText = UseLocalizationResult.ChooseOne,
 						layoutOrder = LayoutOrder,
 						onSelect = function(p4)
-							-- upvalues: Value (copy), p1 (copy), p2 (copy), p3 (copy)
-							Value.onUpdateSelectedOption(p4, p1, p2, p3)
+							-- upvalues: value1 (copy), p1 (copy), p2 (copy), p3 (copy)
+							value1.onUpdateSelectedOption(p4, p1, p2, p3)
 						end,
 						onMenuOpenChange = UseResult,
 						menuContainerWidth = p3.menuWidth,
-						readonlyValue = UseLocalizationResult[Value.readonlyValue],
-						selections = Value.getMenuItems(p1),
+						readonlyValue = UseLocalizationResult[value1.readonlyValue],
+						selections = value1.getMenuItems(p1),
 						isSmallPortraitViewport = IsSmallPortraitViewport,
 						minHeight = if IsSmallPortraitViewport then 0 else ConstantsModule.MenuItemHeight,
 						ref = if FFlagReportFocusNavIEMButtonsModule and LayoutOrder == #List then UseRefResult else nil
 					})
 				elseif ComponentType == "modalSelector" then
 					Elements[ComponentName] = ReactModule.createElement(ModalBasedSelectorMenuItemModule, {
-						label = UseLocalizationResult[Value.fieldLabel],
+						label = UseLocalizationResult[value1.fieldLabel],
 						layoutOrder = LayoutOrder,
 						onSelect = function(Label, SubLabel, Identifier)
-							-- upvalues: Value (copy), p1 (copy), p2 (copy), p3 (copy)
-							Value.onUpdateSelectedOption({
+							-- upvalues: value1 (copy), p1 (copy), p2 (copy), p3 (copy)
+							value1.onUpdateSelectedOption({
 								label = Label,
 								subLabel = SubLabel,
 								identifier = Identifier
@@ -118,8 +115,8 @@ return function(p1, p2, p3, List1, IsSmallPortraitViewport)
 						onMenuOpenChange = UseResult,
 						menuContainerWidth = p3.menuWidth,
 						selectorHeight = ConstantsModule.MenuItemHeight,
-						selectedValue = Value.getSelectedValue and (UseLocalizationResult[Value.getSelectedValue(p1)] or Value.getSelectedValue(p1)) or nil,
-						selections = Value.getMenuItems(p1, UseLocalizationResult),
+						selectedValue = value1.getSelectedValue and (UseLocalizationResult[value1.getSelectedValue(p1)] or value1.getSelectedValue(p1)) or nil,
+						selections = value1.getMenuItems(p1, UseLocalizationResult),
 						viewportHeight = p3.viewportDimension.height,
 						viewportWidth = p3.viewportDimension.width,
 						isSmallPortraitViewport = IsSmallPortraitViewport,

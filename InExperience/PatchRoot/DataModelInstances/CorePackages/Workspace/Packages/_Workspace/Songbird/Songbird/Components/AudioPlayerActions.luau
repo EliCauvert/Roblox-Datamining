@@ -1,20 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Songbird = script:FindFirstAncestor("Songbird")
+﻿local Songbird = script:FindFirstAncestor("Songbird")
 local CoreGui = game:GetService("CoreGui")
 local ReactModule = require(Songbird.Parent.React)
 local ReactUtilsModule = require(Songbird.Parent.ReactUtils)
 local ReactRobloxModule = require(Songbird.Parent.ReactRoblox)
 local FoundationModule = require(Songbird.Parent.Foundation)
-local LocalizationModule = require(Songbird.Parent.Localization)
 local CustomFoundationChipModule = require(Songbird.Components.CustomFoundationChip)
 local AnalyticActionsModule = require(Songbird.Analytics.AnalyticActions)
 local SendAudioPlayerAnalyticsModule = require(Songbird.Analytics.sendAudioPlayerAnalytics)
 local _ = require(Songbird.types)
 local ReportSongDialogModule = require(Songbird.Components.ReportSongDialog)
 local GetFFlagSongDetailsPageDesignPassFunction = require(Songbird.Parent.SharedFlags).GetFFlagSongDetailsPageDesignPass
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Songbird.Parent.Localization).Hooks.useLocalization
 local UseCallbackFunction = ReactModule.useCallback
 local UseStateFunction = ReactModule.useState
 local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
@@ -47,6 +43,8 @@ return function(Frame)
 			if Frame.onUnlike then
 				UseCallbackResult(AnalyticActionsModule.Unlike)
 				Frame.onUnlike()
+				
+				return
 			end
 		elseif Frame.onLike then
 			UseCallbackResult(AnalyticActionsModule.Like)

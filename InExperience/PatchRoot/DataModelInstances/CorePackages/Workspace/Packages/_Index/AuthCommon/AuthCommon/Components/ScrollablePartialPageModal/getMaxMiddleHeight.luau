@@ -1,22 +1,25 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local function getButtonStackHeight(ButtonStackProps) --[[ Line: 26 | Recovered 1 call inlined by the compiler ]]
-	if ButtonStackProps == nil or ButtonStackProps.buttons == nil then
+﻿local function _(p1)
+	if p1 == nil or p1.buttons == nil then
 		return 0
 	else
-		local CountButtons = #ButtonStackProps.buttons
+		local CountButtons = #p1.buttons
 		
-		return if CountButtons == 0 then 0 else CountButtons * (ButtonStackProps.buttonHeight or 36) + (CountButtons - 1) * (ButtonStackProps.marginBetween or 12)
+		return if CountButtons == 0 then 0 else CountButtons * (p1.buttonHeight or 36) + (CountButtons - 1) * (p1.marginBetween or 12)
 	end
 end
 
 return {
 	SCROLL_GAP = 12,
 	getMaxMiddleHeight = function(p1, p2): number
-		-- upvalues: getButtonStackHeight (copy)
 		local ButtonStackProps = p1.buttonStackProps
-		local ButtonStackHeight = getButtonStackHeight(ButtonStackProps)
-		return (math.max((p2 or p1.screenSize.Y) - (ButtonStackHeight + 72 + 24 + 12), 48))
+		local v1 = nil
+		
+		if ButtonStackProps == nil or ButtonStackProps.buttons == nil then
+			v1 = 0
+		else
+			local CountButtons = #ButtonStackProps.buttons
+			v1 = if CountButtons == 0 then 0 else CountButtons * (ButtonStackProps.buttonHeight or 36) + (CountButtons - 1) * (ButtonStackProps.marginBetween or 12)
+		end
+		return (math.max((p2 or p1.screenSize.Y) - (v1 + 72 + 24 + 12), 48))
 	end
 }

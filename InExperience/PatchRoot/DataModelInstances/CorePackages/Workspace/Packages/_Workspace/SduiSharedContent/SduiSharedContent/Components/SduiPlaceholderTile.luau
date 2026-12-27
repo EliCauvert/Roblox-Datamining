@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local _ = require(Parent.SduiCompat)
@@ -11,35 +8,34 @@ return ReactModule.memo(function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), SduiPlaceholderModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ImageAspectRatio = if p1.imageAspectRatio and p1.imageAspectRatio > 0 then p1.imageAspectRatio else 1
-	local LineGap = p1.lineGap or UseTokensResult.Gap.XSmall
 	local ScaledScale = (p1.lineHeight or 8) * UseTokensResult.Config.UI.Scale
 	local Largest = math.max(p1.titleLineCount or 1, 0)
-	local ClampedTitleLineWidthFraction = math.clamp(p1.titleLineWidthFraction or 0.7, 0, 1)
-	local ClampedValue = math.clamp(p1.subtitleLineWidthFraction or 0.55, 0, 1)
-	local Data = {
+	local ClampedValue = math.clamp(p1.titleLineWidthFraction or 0.7, 0, 1)
+	local ClampedValue1 = math.clamp(p1.subtitleLineWidthFraction or 0.55, 0, 1)
+	local config = {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, LineGap)
+			Padding = UDim.new(0, p1.lineGap or UseTokensResult.Gap.XSmall)
 		})
 	}
 	
 	for i = 1, Largest do
-		Data[`TitleLine{i}`] = ReactModule.createElement(SduiPlaceholderModule, {
+		config[`TitleLine{i}`] = ReactModule.createElement(SduiPlaceholderModule, {
 			backgroundStyle = p1.backgroundStyle,
 			cornerRadius = p1.cornerRadius,
 			layoutOrder = i,
-			size = UDim2.new(ClampedTitleLineWidthFraction, 0, 0, ScaledScale),
+			size = UDim2.new(ClampedValue, 0, 0, ScaledScale),
 			transparencyBinding = p1.transparencyBinding
 		})
 	end
 	if p1.showSubtitle then
-		Data.SubtitleLine = ReactModule.createElement(SduiPlaceholderModule, {
+		config.SubtitleLine = ReactModule.createElement(SduiPlaceholderModule, {
 			backgroundStyle = p1.backgroundStyle,
 			cornerRadius = p1.cornerRadius,
 			layoutOrder = Largest + 1,
-			size = UDim2.new(ClampedValue, 0, 0, ScaledScale),
+			size = UDim2.new(ClampedValue1, 0, 0, ScaledScale),
 			transparencyBinding = p1.transparencyBinding
 		})
 	end
@@ -77,6 +73,6 @@ return ReactModule.memo(function(p1)
 			LayoutOrder = 2,
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Size = UDim2.fromScale(1, 0)
-		}, Data)
+		}, config)
 	})
 end)

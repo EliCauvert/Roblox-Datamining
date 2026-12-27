@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.1ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
+﻿local ContentProvider = game:GetService("ContentProvider")
 local HttpService = game:GetService("HttpService")
 local OpenCloudService = game:GetService("OpenCloudService")
 local RunService = game:GetService("RunService")
@@ -15,43 +12,19 @@ function InvalidArgumentError(Message)
 end
 
 function verifyTable(p1, p2)
-	if p1 == nil then
-		return nil
-	elseif typeof(p1) == "table" then
-		return nil
-	else
-		return InvalidArgumentError(`Argument not a table: {p2}.`)
-	end
+	return if p1 == nil then nil elseif typeof(p1) == "table" then nil else InvalidArgumentError(`Argument not a table: {p2}.`)
 end
 
 function verifyNumber(p1, p2)
-	if p1 == nil then
-		return nil
-	elseif typeof(p1) == "number" then
-		return nil
-	else
-		return InvalidArgumentError(`Argument not a number: {p2}.`)
-	end
+	return if p1 == nil then nil elseif typeof(p1) == "number" then nil else InvalidArgumentError(`Argument not a number: {p2}.`)
 end
 
 function verifyString(p1, p2)
-	if p1 == nil then
-		return nil
-	elseif typeof(p1) == "string" then
-		return nil
-	else
-		return InvalidArgumentError(`Argument not a string: {p2}.`)
-	end
+	return if p1 == nil then nil elseif typeof(p1) == "string" then nil else InvalidArgumentError(`Argument not a string: {p2}.`)
 end
 
 function verifyEnum(p1, p2)
-	if p1 == nil then
-		return nil
-	elseif typeof(p1) == "number" or typeof(p1) == "string" then
-		return nil
-	else
-		return InvalidArgumentError(`Argument not an enum: {p2}.`)
-	end
+	return if p1 == nil then nil elseif typeof(p1) == "number" or typeof(p1) == "string" then nil else InvalidArgumentError(`Argument not an enum: {p2}.`)
 end
 
 function getApisUrl(): string
@@ -82,13 +55,7 @@ function verifyGetUniverseRequest(p1, p2)
 end
 
 function getUniverseUrl(p1, p2)
-	if p1.path == nil then
-		return InvalidArgumentError("URL parameter provided was nil: getUniverseRequest.path.")
-	elseif string.match(p1.path, "^universes/([^/]+)$") == nil then
-		return InvalidArgumentError("URL parameter was not formatted correctly: getUniverseRequest.path.")
-	else
-		return (string.format("%s%s/cloud/v2/%s", getApisUrl(), getUrlPrefix(p2), (tostring(p1.path))))
-	end
+	return if p1.path == nil then InvalidArgumentError("URL parameter provided was nil: getUniverseRequest.path.") elseif string.match(p1.path, "^universes/([^/]+)$") == nil then InvalidArgumentError("URL parameter was not formatted correctly: getUniverseRequest.path.") else string.format("%s%s/cloud/v2/%s", getApisUrl(), getUrlPrefix(p2), (tostring(p1.path)))
 end
 
 function getUniverse(p1, Headers)
@@ -98,19 +65,16 @@ function getUniverse(p1, Headers)
 	end
 	local GetUniverseRequest = verifyGetUniverseRequest(p1, "getUniverseRequest")
 	
-	if GetUniverseRequest ~= nil then
-		return GetUniverseRequest
-	end
-	local UniverseUrl = getUniverseUrl(p1, Headers)
-	
-	if typeof(UniverseUrl) == "string" then
-		return OpenCloudService:HttpRequestAsync({
+	if GetUniverseRequest == nil then
+		local UniverseUrl = getUniverseUrl(p1, Headers)
+		
+		return if typeof(UniverseUrl) == "string" then OpenCloudService:HttpRequestAsync({
 			Url = UniverseUrl,
 			Request_Type = "GET",
 			Headers = Headers
-		})
+		}) else UniverseUrl
 	else
-		return UniverseUrl
+		return GetUniverseRequest
 	end
 end
 
@@ -147,8 +111,8 @@ function verifyTranslateTextRequest(p1, p2)
 		return VerifyStringResult2
 	end
 	local VerifyStringResult3 = nil
-	for i, TargetLanguageCode in p1.targetLanguageCodes do
-		VerifyStringResult3 = verifyString(TargetLanguageCode, `{p2}.targetLanguageCodes[{i}]`)
+	for i, targetLanguageCode in p1.targetLanguageCodes do
+		VerifyStringResult3 = verifyString(targetLanguageCode, `{p2}.targetLanguageCodes[{i}]`)
 		
 		if VerifyStringResult3 ~= nil then
 			return VerifyStringResult3
@@ -158,13 +122,7 @@ function verifyTranslateTextRequest(p1, p2)
 end
 
 function translateTextUrl(p3)
-	if p3.path == nil then
-		return InvalidArgumentError("URL parameter provided was nil: translateTextRequest.path.")
-	elseif string.match(p3.path, "^universes/([^/]+)$") == nil then
-		return InvalidArgumentError("URL parameter was not formatted correctly: translateTextRequest.path.")
-	else
-		return (string.format("%s%s/cloud/v2/%s:translateText", getApisUrl(), getUrlPrefix(), (tostring(p3.path))))
-	end
+	return if p3.path == nil then InvalidArgumentError("URL parameter provided was nil: translateTextRequest.path.") elseif string.match(p3.path, "^universes/([^/]+)$") == nil then InvalidArgumentError("URL parameter was not formatted correctly: translateTextRequest.path.") else string.format("%s%s/cloud/v2/%s:translateText", getApisUrl(), getUrlPrefix(), (tostring(p3.path)))
 end
 
 function translateText(Input)
@@ -174,19 +132,16 @@ function translateText(Input)
 	end
 	local TranslateTextRequest = verifyTranslateTextRequest(Input, "translateTextRequest")
 	
-	if TranslateTextRequest ~= nil then
-		return TranslateTextRequest
-	end
-	local TranslateTextUrlResult = translateTextUrl(Input)
-	
-	if typeof(TranslateTextUrlResult) == "string" then
-		return OpenCloudService:HttpRequestAsync({
+	if TranslateTextRequest == nil then
+		local TranslateTextUrlResult = translateTextUrl(Input)
+		
+		return if typeof(TranslateTextUrlResult) == "string" then OpenCloudService:HttpRequestAsync({
 			Url = TranslateTextUrlResult,
 			Request_Type = "POST",
 			Body = HttpService:JSONEncode(Input)
-		})
+		}) else TranslateTextUrlResult
 	else
-		return TranslateTextUrlResult
+		return TranslateTextRequest
 	end
 end
 
@@ -249,13 +204,7 @@ function verifyGeneratedSpeechStyle(p3, p4)
 end
 
 function generateSpeechUrl(p3)
-	if p3.path == nil then
-		return InvalidArgumentError("URL parameter provided was nil: generateSpeechRequest.path.")
-	elseif string.match(p3.path, "^universes/([^/]+)$") == nil then
-		return InvalidArgumentError("URL parameter was not formatted correctly: generateSpeechRequest.path.")
-	else
-		return (string.format("%s%s/cloud/v2/%s:generateSpeech", getApisUrl(), getUrlPrefix(), (tostring(p3.path))))
-	end
+	return if p3.path == nil then InvalidArgumentError("URL parameter provided was nil: generateSpeechRequest.path.") elseif string.match(p3.path, "^universes/([^/]+)$") == nil then InvalidArgumentError("URL parameter was not formatted correctly: generateSpeechRequest.path.") else string.format("%s%s/cloud/v2/%s:generateSpeech", getApisUrl(), getUrlPrefix(), (tostring(p3.path)))
 end
 
 function generateSpeech(Input)
@@ -265,19 +214,16 @@ function generateSpeech(Input)
 	end
 	local GenerateSpeechRequest = verifyGenerateSpeechRequest(Input, "generateSpeechRequest")
 	
-	if GenerateSpeechRequest ~= nil then
-		return GenerateSpeechRequest
-	end
-	local SpeechUrl = generateSpeechUrl(Input)
-	
-	if typeof(SpeechUrl) == "string" then
-		return OpenCloudService:HttpRequestAsync({
+	if GenerateSpeechRequest == nil then
+		local SpeechUrl = generateSpeechUrl(Input)
+		
+		return if typeof(SpeechUrl) == "string" then OpenCloudService:HttpRequestAsync({
 			Url = SpeechUrl,
 			Request_Type = "POST",
 			Body = HttpService:JSONEncode(Input)
-		})
+		}) else SpeechUrl
 	else
-		return SpeechUrl
+		return GenerateSpeechRequest
 	end
 end
 
@@ -342,13 +288,7 @@ function verifyGenerateTextRequest(p3, p4)
 end
 
 function generateTextUrl(p3)
-	if p3.path == nil then
-		return InvalidArgumentError("URL parameter provided was nil: generateTextRequest.path.")
-	elseif string.match(p3.path, "^universes/([^/]+)$") == nil then
-		return InvalidArgumentError("URL parameter was not formatted correctly: generateTextRequest.path.")
-	else
-		return (string.format("%s%s/cloud/v2/%s:generateText", getApisUrl(), getUrlPrefix(), (tostring(p3.path))))
-	end
+	return if p3.path == nil then InvalidArgumentError("URL parameter provided was nil: generateTextRequest.path.") elseif string.match(p3.path, "^universes/([^/]+)$") == nil then InvalidArgumentError("URL parameter was not formatted correctly: generateTextRequest.path.") else string.format("%s%s/cloud/v2/%s:generateText", getApisUrl(), getUrlPrefix(), (tostring(p3.path)))
 end
 
 function generateText(Input)
@@ -358,19 +298,16 @@ function generateText(Input)
 	end
 	local GenerateTextRequest = verifyGenerateTextRequest(Input, "generateTextRequest")
 	
-	if GenerateTextRequest ~= nil then
-		return GenerateTextRequest
-	end
-	local TextUrl = generateTextUrl(Input)
-	
-	if typeof(TextUrl) == "string" then
-		return OpenCloudService:HttpRequestAsync({
+	if GenerateTextRequest == nil then
+		local TextUrl = generateTextUrl(Input)
+		
+		return if typeof(TextUrl) == "string" then OpenCloudService:HttpRequestAsync({
 			Url = TextUrl,
 			Request_Type = "POST",
 			Body = HttpService:JSONEncode(Input)
-		})
+		}) else TextUrl
 	else
-		return TextUrl
+		return GenerateTextRequest
 	end
 end
 
@@ -394,13 +331,7 @@ function verifyGetPlaceRequest(p3, p4)
 end
 
 function getPlaceUrl(p3, p4)
-	if p3.path == nil then
-		return InvalidArgumentError("URL parameter provided was nil: getPlaceRequest.path.")
-	elseif string.match(p3.path, "^universes/([^/]+)/places/([^/]+)$") == nil then
-		return InvalidArgumentError("URL parameter was not formatted correctly: getPlaceRequest.path.")
-	else
-		return (string.format("%s%s/cloud/v2/%s", getApisUrl(), getUrlPrefix(p4), (tostring(p3.path))))
-	end
+	return if p3.path == nil then InvalidArgumentError("URL parameter provided was nil: getPlaceRequest.path.") elseif string.match(p3.path, "^universes/([^/]+)/places/([^/]+)$") == nil then InvalidArgumentError("URL parameter was not formatted correctly: getPlaceRequest.path.") else string.format("%s%s/cloud/v2/%s", getApisUrl(), getUrlPrefix(p4), (tostring(p3.path)))
 end
 
 function getPlace(p3, Headers)
@@ -410,15 +341,12 @@ function getPlace(p3, Headers)
 	end
 	local GetPlaceRequest = verifyGetPlaceRequest(p3, "getPlaceRequest")
 	
-	if GetPlaceRequest ~= nil then
-		return GetPlaceRequest
-	end
-	local PlaceUrl = getPlaceUrl(p3, Headers)
-	
-	if typeof(PlaceUrl) == "string" then
-		return OpenCloudService:HttpRequestAsync({ Url = PlaceUrl, Request_Type = "GET", Headers = Headers })
+	if GetPlaceRequest == nil then
+		local PlaceUrl = getPlaceUrl(p3, Headers)
+		
+		return if typeof(PlaceUrl) == "string" then OpenCloudService:HttpRequestAsync({ Url = PlaceUrl, Request_Type = "GET", Headers = Headers }) else PlaceUrl
 	else
-		return PlaceUrl
+		return GetPlaceRequest
 	end
 end
 
@@ -442,13 +370,7 @@ function verifyGetGroupRequest(p3, p4)
 end
 
 function getGroupUrl(p3, p4)
-	if p3.path == nil then
-		return InvalidArgumentError("URL parameter provided was nil: getGroupRequest.path.")
-	elseif string.match(p3.path, "^groups/([^/]+)$") == nil then
-		return InvalidArgumentError("URL parameter was not formatted correctly: getGroupRequest.path.")
-	else
-		return (string.format("%s%s/cloud/v2/%s", getApisUrl(), getUrlPrefix(p4), (tostring(p3.path))))
-	end
+	return if p3.path == nil then InvalidArgumentError("URL parameter provided was nil: getGroupRequest.path.") elseif string.match(p3.path, "^groups/([^/]+)$") == nil then InvalidArgumentError("URL parameter was not formatted correctly: getGroupRequest.path.") else string.format("%s%s/cloud/v2/%s", getApisUrl(), getUrlPrefix(p4), (tostring(p3.path)))
 end
 
 function getGroup(p3, Headers)
@@ -458,15 +380,12 @@ function getGroup(p3, Headers)
 	end
 	local GetGroupRequest = verifyGetGroupRequest(p3, "getGroupRequest")
 	
-	if GetGroupRequest ~= nil then
-		return GetGroupRequest
-	end
-	local GroupUrl = getGroupUrl(p3, Headers)
-	
-	if typeof(GroupUrl) == "string" then
-		return OpenCloudService:HttpRequestAsync({ Url = GroupUrl, Request_Type = "GET", Headers = Headers })
+	if GetGroupRequest == nil then
+		local GroupUrl = getGroupUrl(p3, Headers)
+		
+		return if typeof(GroupUrl) == "string" then OpenCloudService:HttpRequestAsync({ Url = GroupUrl, Request_Type = "GET", Headers = Headers }) else GroupUrl
 	else
-		return GroupUrl
+		return GetGroupRequest
 	end
 end
 
@@ -538,19 +457,16 @@ function listInventoryItems(p3, Headers)
 	end
 	local ListInventoryItemsRequest = verifyListInventoryItemsRequest(p3, "listInventoryItemsRequest")
 	
-	if ListInventoryItemsRequest ~= nil then
-		return ListInventoryItemsRequest
-	end
-	local ListInventoryItemsUrlResult = listInventoryItemsUrl(p3, Headers)
-	
-	if typeof(ListInventoryItemsUrlResult) == "string" then
-		return OpenCloudService:HttpRequestAsync({
+	if ListInventoryItemsRequest == nil then
+		local ListInventoryItemsUrlResult = listInventoryItemsUrl(p3, Headers)
+		
+		return if typeof(ListInventoryItemsUrlResult) == "string" then OpenCloudService:HttpRequestAsync({
 			Url = ListInventoryItemsUrlResult,
 			Request_Type = "GET",
 			Headers = Headers
-		})
+		}) else ListInventoryItemsUrlResult
 	else
-		return ListInventoryItemsUrlResult
+		return ListInventoryItemsRequest
 	end
 end
 
@@ -622,19 +538,16 @@ function listGroupMemberships(p3, Headers)
 	end
 	local ListGroupMembershipsRequest = verifyListGroupMembershipsRequest(p3, "listGroupMembershipsRequest")
 	
-	if ListGroupMembershipsRequest ~= nil then
-		return ListGroupMembershipsRequest
-	end
-	local ListGroupMembershipsUrlResult = listGroupMembershipsUrl(p3, Headers)
-	
-	if typeof(ListGroupMembershipsUrlResult) == "string" then
-		return OpenCloudService:HttpRequestAsync({
+	if ListGroupMembershipsRequest == nil then
+		local ListGroupMembershipsUrlResult = listGroupMembershipsUrl(p3, Headers)
+		
+		return if typeof(ListGroupMembershipsUrlResult) == "string" then OpenCloudService:HttpRequestAsync({
 			Url = ListGroupMembershipsUrlResult,
 			Request_Type = "GET",
 			Headers = Headers
-		})
+		}) else ListGroupMembershipsUrlResult
 	else
-		return ListGroupMembershipsUrlResult
+		return ListGroupMembershipsRequest
 	end
 end
 
@@ -658,13 +571,7 @@ function verifyGetOperationRequest(p3, p4)
 end
 
 function getOperationUrl(p3, p4)
-	if p3.path == nil then
-		return InvalidArgumentError("URL parameter provided was nil: getOperationRequest.path.")
-	elseif string.match(p3.path, "^users/([^/]+)/operations/([^/]+)$") == nil then
-		return InvalidArgumentError("URL parameter was not formatted correctly: getOperationRequest.path.")
-	else
-		return (string.format("%s%s/cloud/v2/%s", getApisUrl(), getUrlPrefix(p4), (tostring(p3.path))))
-	end
+	return if p3.path == nil then InvalidArgumentError("URL parameter provided was nil: getOperationRequest.path.") elseif string.match(p3.path, "^users/([^/]+)/operations/([^/]+)$") == nil then InvalidArgumentError("URL parameter was not formatted correctly: getOperationRequest.path.") else string.format("%s%s/cloud/v2/%s", getApisUrl(), getUrlPrefix(p4), (tostring(p3.path)))
 end
 
 function getOperation(p3, Headers)
@@ -674,19 +581,16 @@ function getOperation(p3, Headers)
 	end
 	local GetOperationRequest = verifyGetOperationRequest(p3, "getOperationRequest")
 	
-	if GetOperationRequest ~= nil then
-		return GetOperationRequest
-	end
-	local OperationUrl = getOperationUrl(p3, Headers)
-	
-	if typeof(OperationUrl) == "string" then
-		return OpenCloudService:HttpRequestAsync({
+	if GetOperationRequest == nil then
+		local OperationUrl = getOperationUrl(p3, Headers)
+		
+		return if typeof(OperationUrl) == "string" then OpenCloudService:HttpRequestAsync({
 			Url = OperationUrl,
 			Request_Type = "GET",
 			Headers = Headers
-		})
+		}) else OperationUrl
 	else
-		return OperationUrl
+		return GetOperationRequest
 	end
 end
 
@@ -758,19 +662,16 @@ function generateUserThumbnail(p3, Headers)
 	end
 	local GenerateUserThumbnailRequest = verifyGenerateUserThumbnailRequest(p3, "generateUserThumbnailRequest")
 	
-	if GenerateUserThumbnailRequest ~= nil then
-		return GenerateUserThumbnailRequest
-	end
-	local UserThumbnailUrl = generateUserThumbnailUrl(p3, Headers)
-	
-	if typeof(UserThumbnailUrl) == "string" then
-		return OpenCloudService:HttpRequestAsync({
+	if GenerateUserThumbnailRequest == nil then
+		local UserThumbnailUrl = generateUserThumbnailUrl(p3, Headers)
+		
+		return if typeof(UserThumbnailUrl) == "string" then OpenCloudService:HttpRequestAsync({
 			Url = UserThumbnailUrl,
 			Request_Type = "GET",
 			Headers = Headers
-		})
+		}) else UserThumbnailUrl
 	else
-		return UserThumbnailUrl
+		return GenerateUserThumbnailRequest
 	end
 end
 

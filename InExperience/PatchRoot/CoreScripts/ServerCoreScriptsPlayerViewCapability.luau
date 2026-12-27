@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local Players = game:GetService("Players")
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui", math.huge)
+local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui", 1e999)
 assert(RobloxGui ~= nil, "RobloxGui should exist")
 local GetFFlagPlayerViewRemoteEnabledModule = require(RobloxGui.Modules.Common.Flags.GetFFlagPlayerViewRemoteEnabled)
 local EnablePlayerViewRemoteEventUserIdValidation2 = game:DefineFastFlag("EnablePlayerViewRemoteEventUserIdValidation2", false)
@@ -21,6 +18,8 @@ RequestDeviceCameraOrientationCapability.OnServerEvent:Connect(function(Player: 
 		ClockTimes[Player.UserId] = ClockTime
 		local OsPlatform = Player1.OsPlatform
 		RequestDeviceCameraOrientationCapability:FireClient(Player, Player1, OsPlatform == "iOS" or OsPlatform == "Android")
+		
+		return
 	end
 end)
 Players.PlayerRemoving:Connect(function(Player)
@@ -35,39 +34,37 @@ if GetFFlagPlayerViewRemoteEnabledModule() then
 	local ReplicateDeviceCameraCFrame = Instance.new("UnreliableRemoteEvent")
 	ReplicateDeviceCameraCFrame.Name = "ReplicateDeviceCameraCFrame"
 	ReplicateDeviceCameraCFrame.Parent = RobloxReplicatedStorage
-	local T = {}
+	local t = {}
 	Players.PlayerRemoving:Connect(function(Player)
-		-- upvalues: T (copy)
-		T[tostring(Player.UserId)] = nil
+		-- upvalues: t (copy)
+		t[tostring(Player.UserId)] = nil
 	end)
 	RequestDeviceCameraCFrame.OnServerEvent:Connect(function(Player: Player, Value: number)
-		-- upvalues: EnablePlayerViewRemoteEventUserIdValidation2 (copy), Players (copy), T (copy), RequestDeviceCameraCFrame (copy)
+		-- upvalues: EnablePlayerViewRemoteEventUserIdValidation2 (copy), Players (copy), t (copy), RequestDeviceCameraCFrame (copy)
 		if EnablePlayerViewRemoteEventUserIdValidation2 then
 			if typeof(Value) ~= "number" or Value <= 0 or Player.UserId == Value or math.floor(Value) ~= Value then return end
-		elseif typeof(Value) ~= "number" or Value <= 0 or Player.UserId == Value then
-			return
-		end
+		elseif typeof(Value) ~= "number" or Value <= 0 or Player.UserId == Value then return end
 		local Player1 = Players:GetPlayerByUserId(Value)
 		
 		if not Player1 then return end
 		local Text = tostring(Player1.UserId)
 		
-		if not T[Text] then
-			T[Text] = {}
+		if not t[Text] then
+			t[Text] = {}
 		end
-		T[Text][tostring(Player.UserId)] = os.clock()
+		t[Text][tostring(Player.UserId)] = os.clock()
 		RequestDeviceCameraCFrame:FireClient(Player1)
 	end)
 	ReplicateDeviceCameraCFrame.OnServerEvent:Connect(function(Player, Player1, Player2: number)
-		-- upvalues: T (copy), Players (copy), ReplicateDeviceCameraCFrame (copy)
+		-- upvalues: t (copy), Players (copy), ReplicateDeviceCameraCFrame (copy)
 		if typeof(Player1) ~= "CFrame" or typeof(Player2) ~= "number" or Player2 <= 0 then return end
 		local Text = tostring(Player.UserId)
 		
-		if T[Text] then
+		if t[Text] then
 			local List = {}
 			
-			for i, Value in T[Text] do
-				if os.clock() - Value > 5 then
+			for i, value in t[Text] do
+				if os.clock() - value > 5 then
 					table.insert(List, i)
 				else
 					local Number: number? = tonumber(i)
@@ -81,8 +78,8 @@ if GetFFlagPlayerViewRemoteEnabledModule() then
 					end
 				end
 			end
-			for _, Value1 in List do
-				T[Text][Value1] = nil
+			for _, value1 in List do
+				t[Text][value1] = nil
 			end
 		end
 	end)

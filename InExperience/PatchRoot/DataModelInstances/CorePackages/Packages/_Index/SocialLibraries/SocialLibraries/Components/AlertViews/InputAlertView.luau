@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local SocialLibraries = script:FindFirstAncestor("SocialLibraries")
+﻿local SocialLibraries = script:FindFirstAncestor("SocialLibraries")
 local DependenciesModule = require(SocialLibraries.dependencies)
 local Roact = DependenciesModule.Roact
 local ButtonType = DependenciesModule.UIBlox.App.Button.Enum.ButtonType
@@ -64,6 +61,8 @@ function InputAlertView.init(p1)
 				-- upvalues: p1 (upval)
 				if p1.isMounted and not p1.closing then
 					p1.updateModalPosition()
+					
+					return
 				end
 			end)
 		end)

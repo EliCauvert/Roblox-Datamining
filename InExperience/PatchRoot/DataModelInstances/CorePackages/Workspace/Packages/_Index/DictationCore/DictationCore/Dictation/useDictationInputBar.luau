@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local DictationCore = script:FindFirstAncestor("DictationCore")
+﻿local DictationCore = script:FindFirstAncestor("DictationCore")
 local Parent = DictationCore.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)

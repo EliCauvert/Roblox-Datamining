@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local CoreGui = game:GetService("CoreGui")
 local LocalizationModule = require(Parent1.Localization)
@@ -44,20 +41,6 @@ return function(p1)
 			end
 		end
 	end, { UseAnalyticsModuleResult.fireEvent })
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), p1 (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), CoreGui (upval)
-		if UseStateResult then
-			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesMigratedLegacyVideoRecordDeactivated)
-		else
-			p1.closeSettingsMenu()
-			UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesMigratedLegacyVideoRecordActivated)
-		end
-		CoreGui:ToggleRecording()
-	end, {
-		UseAnalyticsModuleResult.fireEvent,
-		UseStateResult,
-		p1.closeSettingsMenu
-	})
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -108,7 +91,20 @@ return function(p1)
 		}, {
 			RecordButton = ReactModule.createElement(Button, {
 				buttonType = ButtonType.Secondary,
-				onActivated = UseResult,
+				onActivated = ReactModule.useCallback(function()
+					-- upvalues: UseStateResult (copy), p1 (copy), UseAnalyticsModuleResult (copy), EventNamesModule (upval), CoreGui (upval)
+					if UseStateResult then
+						UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesMigratedLegacyVideoRecordDeactivated)
+					else
+						p1.closeSettingsMenu()
+						UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesMigratedLegacyVideoRecordActivated)
+					end
+					CoreGui:ToggleRecording()
+				end, {
+					UseAnalyticsModuleResult.fireEvent,
+					UseStateResult,
+					p1.closeSettingsMenu
+				}),
 				size = UDim2.fromScale(1, 1),
 				text = if UseStateResult then UseLocalizationResult.stopRecording else UseLocalizationResult.startRecording
 			})

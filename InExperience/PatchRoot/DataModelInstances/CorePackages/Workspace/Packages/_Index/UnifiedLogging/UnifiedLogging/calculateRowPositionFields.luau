@@ -1,21 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local function calculateRowOnPage(Ceiled, A): number --[[ Line: 1 | Recovered 1 call inlined by the compiler ]]
-	return if A and typeof(A) == "number" then A + Ceiled - 1 else -1
+﻿local function _(p1, p2): number
+	return if p2 and typeof(p2) == "number" then p2 + p1 - 1 else -1
 end
 
-return function(A: number, B: number, C: number)
-	-- upvalues: calculateRowOnPage (copy)
-	if not A or typeof(A) ~= "number" or A <= 0 or not B or typeof(B) ~= "number" or B <= 0 then
-		return { positionInRow = -1, rowInSort = -1, rowOnPage = -1 }
-	else
-		local Ceiled = math.ceil(A / B)
+return function(p1: number, p2: number, p3: number)
+	if p1 and typeof(p1) == "number" and p1 > 0 and p2 and typeof(p2) == "number" and p2 > 0 then
+		local Ceiled = math.ceil(p1 / p2)
 		
 		return {
-			positionInRow = (A - 1) % B + 1,
+			positionInRow = (p1 - 1) % p2 + 1,
 			rowInSort = Ceiled,
-			rowOnPage = calculateRowOnPage(Ceiled, C)
+			rowOnPage = if p3 and typeof(p3) == "number" then p3 + Ceiled - 1 else -1
 		}
+	else
+		return { positionInRow = -1, rowInSort = -1, rowOnPage = -1 }
 	end
 end

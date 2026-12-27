@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local SessionService = game:GetService("SessionService")
+﻿local SessionService = game:GetService("SessionService")
 local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
 local CryoModule = require(Parent.Cryo)
 local IsRunningInStudioFunction = require(Parent.AppCommonLib).isRunningInStudio
@@ -56,9 +53,7 @@ return function(p1, p2, p3)
 	end
 	if IsRunningInStudioFunction() and not AXSendUnifiedEventsInStudio then return end
 	if FFlagAXUnifiedEventCounters then
-		local FilterResult = if p3 == nil or p3.filterPassed == nil then AXUnifiedEventFilterModule.filter(JoinResult, { skipReporting = true }) else p3.filterPassed
-		local CheckUnifiedEventFieldsModuleResult = if FFlagAXUnifiedEventStrictPayloads and (p3 == nil or not p3.skipConformanceCheck) then CheckUnifiedEventFieldsModule(JoinResult) else nil
-		UnifiedEventCounterAggregatorModule.record(JoinResult, FilterResult, CheckUnifiedEventFieldsModuleResult)
+		UnifiedEventCounterAggregatorModule.record(JoinResult, if p3 == nil or p3.filterPassed == nil then AXUnifiedEventFilterModule.filter(JoinResult, { skipReporting = true }) else p3.filterPassed, if FFlagAXUnifiedEventStrictPayloads and (p3 == nil or not p3.skipConformanceCheck) then CheckUnifiedEventFieldsModule(JoinResult) else nil)
 	end
 	AnalyticsServiceModule.EventStream:sendTelemetryEvent(UnifiedEventLogConstantsModule.EVENT_NAME, UnifiedEventLogConstantsModule.EVENT_NAME, JoinResult)
 end

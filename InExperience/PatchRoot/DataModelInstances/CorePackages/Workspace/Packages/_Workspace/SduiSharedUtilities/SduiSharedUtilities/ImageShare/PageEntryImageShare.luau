@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
+﻿local ContentProvider = game:GetService("ContentProvider")
 local CoreGui = game:GetService("CoreGui")
 local RunService = game:GetService("RunService")
 local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
@@ -50,19 +47,19 @@ local function getImages(Current)
 	-- upvalues: isShown (copy)
 	local List = {}
 	
-	for _, Descendant in Current:GetDescendants() do
-		if Descendant:IsA("ImageLabel") and Descendant.Image ~= "" and isShown(Descendant, Current) then
-			table.insert(List, Descendant)
-		elseif Descendant:IsA("ImageButton") and Descendant.Image ~= "" and isShown(Descendant, Current) then
-			table.insert(List, Descendant)
+	for _, descendant in Current:GetDescendants() do
+		if descendant:IsA("ImageLabel") and descendant.Image ~= "" and isShown(descendant, Current) then
+			table.insert(List, descendant)
+		elseif descendant:IsA("ImageButton") and descendant.Image ~= "" and isShown(descendant, Current) then
+			table.insert(List, descendant)
 		end
 	end
 	return List
 end
 
-local function areImagesLoaded(Frames): boolean
-	for _, Frame in Frames do
-		if not Frame.IsLoaded or Frame.AbsoluteSize.Y <= 0 then
+local function _(Frames): boolean
+	for _, frame in Frames do
+		if not frame.IsLoaded or frame.AbsoluteSize.Y <= 0 then
 			return false
 		end
 	end
@@ -83,10 +80,10 @@ local function waitForRender(UseRefResult, UseRefResult1, Callback)
 			local Images1 = getImages(Current)
 			local List = {}
 			
-			for _, Value in Images1 do
-				if Images[Value] ~= Value.Image then
-					Images[Value] = Value.Image
-					table.insert(List, Value)
+			for _, value in Images1 do
+				if Images[value] ~= value.Image then
+					Images[value] = value.Image
+					table.insert(List, value)
 				end
 			end
 			if #List > 0 then
@@ -174,12 +171,12 @@ return ReactModule.memo(function(p1)
 	local UseRefResult5 = ReactModule.useRef(nil)
 	local UseRefResult6 = ReactModule.useRef(nil)
 	
-	local function clearRequest() --[[ Line: 211 | Recovered 5 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(nil)
 	end
 	
-	local function cancelHold() --[[ Line: 218 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: UseRefResult1 (copy), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval)
 		local Current = UseRefResult1.current
 		UseRefResult1.current = nil
@@ -190,7 +187,7 @@ return ReactModule.memo(function(p1)
 	end
 	
 	local function finishCapture(Current, p2)
-		-- upvalues: UseRefResult4 (copy), UseStateResult2 (copy), UseRefResult5 (copy), UseRefResult1 (copy), UseStateResult2_1 (copy), PromiseModule (upval), UseRefResult3 (copy), clearRequest (copy)
+		-- upvalues: UseRefResult4 (copy), UseStateResult2 (copy), UseRefResult5 (copy), UseRefResult1 (copy), UseStateResult2_1 (copy), PromiseModule (upval), UseRefResult3 (copy)
 		local Current1 = UseRefResult4.current
 		
 		if Current1 ~= nil then
@@ -199,7 +196,7 @@ return ReactModule.memo(function(p1)
 		local HoldSpinnerUntil = Current.holdSpinnerUntil
 		
 		if HoldSpinnerUntil == nil then
-			clearRequest()
+			UseStateResult2(nil)
 			Current.resolve(p2)
 			
 			return
@@ -212,20 +209,20 @@ return ReactModule.memo(function(p1)
 		UseRefResult1.current = Current
 		UseStateResult2_1(true)
 		PromiseModule.resolve(HoldSpinnerUntil):finally(function()
-			-- upvalues: UseRefResult1 (upval), Current (copy), UseRefResult3 (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), p2 (copy), clearRequest (upval)
+			-- upvalues: UseRefResult1 (upval), Current (copy), UseRefResult3 (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), p2 (copy)
 			if UseRefResult1.current ~= Current then return end
 			UseRefResult1.current = nil
 			
 			if UseRefResult3.current then
 				UseStateResult2_1(false)
-				clearRequest()
+				UseStateResult2(nil)
 			end
 			Current.resolve(p2)
 		end):catch(function() end)
 	end
 	
 	local function holdFailedCapture(Current, HoldSpinnerUntil, p2)
-		-- upvalues: UseRefResult5 (copy), UseRefResult1 (copy), UseStateResult2_1 (copy), PromiseModule (upval), UseRefResult3 (copy), UseStateResult2 (copy), clearRequest (copy)
+		-- upvalues: UseRefResult5 (copy), UseRefResult1 (copy), UseStateResult2_1 (copy), PromiseModule (upval), UseRefResult3 (copy), UseStateResult2 (copy)
 		local Current1 = UseRefResult5.current
 		
 		if Current1 ~= nil then
@@ -234,40 +231,45 @@ return ReactModule.memo(function(p1)
 		UseRefResult1.current = Current
 		UseStateResult2_1(true)
 		PromiseModule.resolve(HoldSpinnerUntil):finally(function()
-			-- upvalues: UseRefResult1 (upval), Current (copy), UseRefResult3 (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), p2 (copy), clearRequest (upval)
+			-- upvalues: UseRefResult1 (upval), Current (copy), UseRefResult3 (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), p2 (copy)
 			if UseRefResult1.current ~= Current then return end
 			UseRefResult1.current = nil
 			
 			if UseRefResult3.current then
 				UseStateResult2_1(false)
-				clearRequest()
+				UseStateResult2(nil)
 			end
 			Current.reject(p2)
 		end):catch(function() end)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult3 (copy), UseRefResult1 (copy), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (copy), cancelHold (copy)
+		-- upvalues: UseRefResult3 (copy), UseRefResult1 (copy), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (copy)
 		UseRefResult3.current = true
 		
 		return function()
-			-- upvalues: UseRefResult3 (upval), UseRefResult1 (upval), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (upval), cancelHold (upval)
+			-- upvalues: UseRefResult3 (upval), UseRefResult1 (upval), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (upval)
 			UseRefResult3.current = false
-			cancelHold()
-			local Current = UseRefResult.current
+			local Current = UseRefResult1.current
+			UseRefResult1.current = nil
 			
-			if Current ~= nil and not Current.started then
+			if Current ~= nil then
+				Current.reject(if FFlagSduiImageShareLinkFallback or FFlagSduiImageShareFunnelTelemetry then ImageShareErrorModule.new(ImageShareErrorModule.Reason.Cancelled, "PageEntryImageShare was cancelled") else "PageEntryImageShare was cancelled")
+			end
+			local Current1 = UseRefResult.current
+			
+			if Current1 ~= nil and not Current1.started then
 				UseRefResult.current = nil
-				Current.reject(if FFlagSduiImageShareLinkFallback or FFlagSduiImageShareFunnelTelemetry then ImageShareErrorModule.new(ImageShareErrorModule.Reason.Cancelled, "PageEntryImageShare was unmounted") else "PageEntryImageShare was unmounted")
+				Current1.reject(if FFlagSduiImageShareLinkFallback or FFlagSduiImageShareFunnelTelemetry then ImageShareErrorModule.new(ImageShareErrorModule.Reason.Cancelled, "PageEntryImageShare was unmounted") else "PageEntryImageShare was unmounted")
 			end
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: RegisterHostFunction (upval), p1 (copy), PromiseModule (upval), UseRefResult3 (copy), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (copy), UseRefResult2 (copy), UseRefResult1 (copy), UseStateResult2_1 (copy), UseStateResult2 (copy), cancelHold (copy)
+		-- upvalues: RegisterHostFunction (upval), p1 (copy), PromiseModule (upval), UseRefResult3 (copy), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (copy), UseRefResult2 (copy), UseRefResult1 (copy), UseStateResult2_1 (copy), UseStateResult2 (copy)
 		return RegisterHostFunction(p1.configKey, function(Identifier, Current)
-			-- upvalues: PromiseModule (upval), UseRefResult3 (upval), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (upval), UseRefResult2 (upval), UseRefResult1 (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), cancelHold (upval)
+			-- upvalues: PromiseModule (upval), UseRefResult3 (upval), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (upval), UseRefResult2 (upval), UseRefResult1 (upval), UseStateResult2_1 (upval), UseStateResult2 (upval)
 			return PromiseModule.new(function(Resolve, Callback: (any) -> ())
-				-- upvalues: UseRefResult3 (upval), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (upval), UseRefResult2 (upval), Identifier (copy), Current (copy), UseRefResult1 (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), cancelHold (upval)
+				-- upvalues: UseRefResult3 (upval), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseRefResult (upval), UseRefResult2 (upval), Identifier (copy), Current (copy), UseRefResult1 (upval), UseStateResult2_1 (upval), UseStateResult2 (upval)
 				if not UseRefResult3.current then
 					Callback(if FFlagSduiImageShareLinkFallback or FFlagSduiImageShareFunnelTelemetry then ImageShareErrorModule.new(ImageShareErrorModule.Reason.Cancelled, "PageEntryImageShare was unmounted") else "PageEntryImageShare was unmounted")
 					
@@ -293,14 +295,19 @@ return ReactModule.memo(function(p1)
 					onCaptured = if FFlagSduiImageShareFunnelTelemetry and Current ~= nil then Current.onCaptured else nil
 				}
 				UseRefResult.current = Current1
-				cancelHold()
+				local Current2 = UseRefResult1.current
+				UseRefResult1.current = nil
+				
+				if Current2 ~= nil then
+					Current2.reject(if FFlagSduiImageShareLinkFallback or FFlagSduiImageShareFunnelTelemetry then ImageShareErrorModule.new(ImageShareErrorModule.Reason.Cancelled, "PageEntryImageShare was cancelled") else "PageEntryImageShare was cancelled")
+				end
 				UseStateResult2_1(false)
 				UseStateResult2(Current1)
 			end)
 		end)
 	end, { p1.configKey })
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult (copy), UseRefResult5 (copy), UseRefResult4 (copy), waitForRender (upval), UseRefResult6 (copy), FFlagSduiImageShareFunnelTelemetry (upval), CaptureScreenshotToShareableFileAsyncModule (upval), UseRefResult (copy), UseRefResult3 (copy), finishCapture (copy), FFlagSduiImageShareLinkFallback (upval), holdFailedCapture (copy), UseStateResult2 (copy), ImageShareErrorModule (upval), clearRequest (copy)
+		-- upvalues: UseStateResult (copy), UseRefResult5 (copy), UseRefResult4 (copy), waitForRender (upval), UseRefResult6 (copy), FFlagSduiImageShareFunnelTelemetry (upval), CaptureScreenshotToShareableFileAsyncModule (upval), UseRefResult (copy), UseRefResult3 (copy), finishCapture (copy), FFlagSduiImageShareLinkFallback (upval), holdFailedCapture (copy), UseStateResult2 (copy), ImageShareErrorModule (upval)
 		if UseStateResult == nil then
 			return nil
 		end
@@ -317,7 +324,7 @@ return ReactModule.memo(function(p1)
 		end
 		local Flag = false
 		task.spawn(function()
-			-- upvalues: waitForRender (upval), UseRefResult4 (upval), UseRefResult6 (upval), Flag (ref), FFlagSduiImageShareFunnelTelemetry (upval), UseStateResult (copy), UseRefResult5 (upval), CaptureScreenshotToShareableFileAsyncModule (upval), UseRefResult (upval), UseRefResult3 (upval), finishCapture (upval), FFlagSduiImageShareLinkFallback (upval), holdFailedCapture (upval), UseStateResult2 (upval), ImageShareErrorModule (upval), clearRequest (upval)
+			-- upvalues: waitForRender (upval), UseRefResult4 (upval), UseRefResult6 (upval), Flag (ref), FFlagSduiImageShareFunnelTelemetry (upval), UseStateResult (copy), UseRefResult5 (upval), CaptureScreenshotToShareableFileAsyncModule (upval), UseRefResult (upval), UseRefResult3 (upval), finishCapture (upval), FFlagSduiImageShareLinkFallback (upval), holdFailedCapture (upval), UseStateResult2 (upval), ImageShareErrorModule (upval)
 			local Success, Result = pcall(function()
 				-- upvalues: waitForRender (upval), UseRefResult4 (upval), UseRefResult6 (upval), Flag (upval), FFlagSduiImageShareFunnelTelemetry (upval), UseStateResult (upval), UseRefResult5 (upval), CaptureScreenshotToShareableFileAsyncModule (upval)
 				local WaitForRenderResult = waitForRender(UseRefResult4, UseRefResult6, function()
@@ -387,7 +394,7 @@ return ReactModule.memo(function(p1)
 				return
 			end
 			if UseRefResult3.current then
-				clearRequest()
+				UseStateResult2(nil)
 			end
 			UseStateResult.reject(if Flag and (FFlagSduiImageShareLinkFallback or FFlagSduiImageShareFunnelTelemetry) then ImageShareErrorModule.new(ImageShareErrorModule.Reason.Cancelled, "PageEntryImageShare was cancelled") elseif Flag then "PageEntryImageShare was cancelled" else Result)
 		end)
@@ -399,9 +406,14 @@ return ReactModule.memo(function(p1)
 	end, { UseStateResult })
 	
 	local function handleRouteBlur()
-		-- upvalues: UseStateResult2 (copy), UseRefResult1 (copy), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseStateResult2_1 (copy), cancelHold (copy), clearRequest (copy)
-		clearRequest()
-		cancelHold()
+		-- upvalues: UseStateResult2 (copy), UseRefResult1 (copy), FFlagSduiImageShareLinkFallback (upval), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareErrorModule (upval), UseStateResult2_1 (copy)
+		UseStateResult2(nil)
+		local Current = UseRefResult1.current
+		UseRefResult1.current = nil
+		
+		if Current ~= nil then
+			Current.reject(if FFlagSduiImageShareLinkFallback or FFlagSduiImageShareFunnelTelemetry then ImageShareErrorModule.new(ImageShareErrorModule.Reason.Cancelled, "PageEntryImageShare was cancelled") else "PageEntryImageShare was cancelled")
+		end
 		UseStateResult2_1(false)
 	end
 	
@@ -410,27 +422,28 @@ return ReactModule.memo(function(p1)
 	if UseStateResult == nil then
 		return ReactModule.createElement(ReactModule.Fragment, nil, { RouteBlurWatcher = Element })
 	else
-		local Frame = ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
-			Content = ReactModule.createElement(SduiFeatureEntryPointModule, {
-				shouldDisplayLoading = false,
-				shouldDisplayError = false,
-				ref = UseRefResult6,
-				configKey = p1.configKey,
-				identifier = UseStateResult.identifier,
-				appPage = p1.appPage,
-				Size = UDim2.fromScale(1, 1),
-				AutomaticSize = Enum.AutomaticSize.None
-			}),
-			InputSink = ReactModule.createElement("TextButton", {
-				BackgroundTransparency = 1,
-				AutoButtonColor = false,
-				Text = "",
-				ZIndex = 2,
-				Active = true,
-				Size = UDim2.fromScale(1, 1)
+		local config = {
+			[`Entry{UseStateResult.id}`] = ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
+				Content = ReactModule.createElement(SduiFeatureEntryPointModule, {
+					shouldDisplayLoading = false,
+					shouldDisplayError = false,
+					ref = UseRefResult6,
+					configKey = p1.configKey,
+					identifier = UseStateResult.identifier,
+					appPage = p1.appPage,
+					Size = UDim2.fromScale(1, 1),
+					AutomaticSize = Enum.AutomaticSize.None
+				}),
+				InputSink = ReactModule.createElement("TextButton", {
+					BackgroundTransparency = 1,
+					AutoButtonColor = false,
+					Text = "",
+					ZIndex = 2,
+					Active = true,
+					Size = UDim2.fromScale(1, 1)
+				})
 			})
-		})
-		local Map = { [`Entry{UseStateResult.id}`] = Frame }
+		}
 		
 		return ReactModule.createElement(ReactModule.Fragment, nil, {
 			RouteBlurWatcher = Element,
@@ -471,7 +484,7 @@ return ReactModule.memo(function(p1)
 						BackgroundColor3 = UseStateResult.captureBackgroundColor or UseTokensResult.Color.Surface.Surface_0.Color3,
 						Image = UseStateResult.captureBackgroundImage or "",
 						ScaleType = Enum.ScaleType.Crop
-					}, Map)
+					}, config)
 				})
 			}), CoreGui)
 		})

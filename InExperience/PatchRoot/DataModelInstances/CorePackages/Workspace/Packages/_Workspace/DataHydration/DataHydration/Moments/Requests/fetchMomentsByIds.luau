@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
@@ -21,17 +18,17 @@ local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 return function(List, Network, FeedItemId)
 	-- upvalues: ConstructApiUrlModule (copy), MomentsFixBatchedGetMomentsQueryParams (copy), ShareLinkTargetIdType (copy), MomentGetIdType (copy), HttpModule (copy), HttpClientModule (copy), ConvertApiMomentsToMomentItemsModule (copy), ExtractReactionsByMomentIdModule (copy), ExtractShareInfoByMomentIdModule (copy), FFlagMomentsComments (copy), ExtractCommentsByFeedItemIdModule (copy)
 	local GetMoments, GetMoments2 = ConstructApiUrlModule("content-captures-api/v2/moments/get-moments")
-	local Data = { Ids = table.concat(List, ",") }
+	local config = { Ids = table.concat(List, ",") }
 	
 	if MomentsFixBatchedGetMomentsQueryParams then
-		Data.Ids = List
+		config.Ids = List
 	end
-	Data.type = if FeedItemId == ShareLinkTargetIdType.FeedItemId then MomentGetIdType.FeedItemId else MomentGetIdType.MomentId
+	config.type = if FeedItemId == ShareLinkTargetIdType.FeedItemId then MomentGetIdType.FeedItemId else MomentGetIdType.MomentId
 	
 	return HttpClientModule.fetch({
 		method = "GET",
 		analyticsKey = "moments.get-moments",
-		url = `{GetMoments}?{HttpModule.Url:makeQueryString(Data)}`,
+		url = `{GetMoments}?{HttpModule.Url:makeQueryString(config)}`,
 		headers = GetMoments2,
 		network = Network,
 		decode = function(p1)

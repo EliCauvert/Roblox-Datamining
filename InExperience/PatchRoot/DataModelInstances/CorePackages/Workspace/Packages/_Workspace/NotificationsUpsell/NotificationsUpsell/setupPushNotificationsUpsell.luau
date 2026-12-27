@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.3ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local AppStorageService = game:GetService("AppStorageService")
 local Parent = script.Parent.Parent
 local NotificationModalsManagerModule = require(Parent.NotificationModalsManager)
@@ -62,45 +59,39 @@ local function shouldShowUpsellHome(p1)
 	end
 	local PushUpsellPromptedCount: number = PushNotificationsUpsellUtilsModule.getPushUpsellPromptedCount(AppStorageService, NotificationsUpsellConstantsModule.LocalStorageKeys.PromptShownCount)
 	local PushEduUpsellResponseTimestamp = if p1 then PushNotificationsUpsellUtilsModule.getPushEduUpsellResponseTimestamp(AppStorageService) else PushNotificationsUpsellUtilsModule.getPushSysUpsellPromptTimestamp(AppStorageService)
-	local Enabled = false
+	local v1 = false
 	
 	if PushUpsellPromptedCount >= 0 and PushEduUpsellResponseTimestamp >= 0 then
 		local TimestampRatio = (os.time() - PushEduUpsellResponseTimestamp) / 86400
-		Enabled = PushUpsellPromptedCount < FIntPushUpsellMaxPromptCountModule and (FIntPushUpsellCooldownPeriodModule <= TimestampRatio or PushEduUpsellResponseTimestamp == 0)
+		v1 = PushUpsellPromptedCount < FIntPushUpsellMaxPromptCountModule and (FIntPushUpsellCooldownPeriodModule <= TimestampRatio or PushEduUpsellResponseTimestamp == 0)
 	end
-	if not Enabled then
+	return if v1 then if FFlagPushNotificationsUpsellPassClientAttributesToPrompts then getPushNotificationPermissionUpsellStatus():andThen(function(Result)
+		-- upvalues: PromiseModule (upval), Default (upval)
+		return PromiseModule.resolve(Result == Default.UpsellStatus.SHOW)
+	end) else Default:shouldShowUpsell({ Default.Permissions.POST_NOTIFICATIONS }):andThen(function(Result)
+		-- upvalues: Default (upval), PromiseModule (upval), CacheShouldShowPushUpsellHideResponse (upval), Flag (upval), Timestamp (upval)
+		if Result.upsellStatus and Result.upsellStatus == Default.UpsellStatus.SHOW then
+			return PromiseModule.resolve(true)
+		end
+		if CacheShouldShowPushUpsellHideResponse then
+			Flag = true
+			Timestamp = os.time()
+		end
 		return PromiseModule.resolve(false)
-	elseif FFlagPushNotificationsUpsellPassClientAttributesToPrompts then
-		return getPushNotificationPermissionUpsellStatus():andThen(function(Result)
-			-- upvalues: PromiseModule (upval), Default (upval)
-			return PromiseModule.resolve(Result == Default.UpsellStatus.SHOW)
-		end)
-	else
-		return Default:shouldShowUpsell({ Default.Permissions.POST_NOTIFICATIONS }):andThen(function(Result)
-			-- upvalues: Default (upval), PromiseModule (upval), CacheShouldShowPushUpsellHideResponse (upval), Flag (upval), Timestamp (upval)
-			if Result.upsellStatus and Result.upsellStatus == Default.UpsellStatus.SHOW then
-				return PromiseModule.resolve(true)
-			end
-			if CacheShouldShowPushUpsellHideResponse then
-				Flag = true
-				Timestamp = os.time()
-			end
-			return PromiseModule.resolve(false)
-		end, function(_)
-			-- upvalues: PromiseModule (upval)
-			return PromiseModule.resolve(false)
-		end)
-	end
+	end, function(_)
+		-- upvalues: PromiseModule (upval)
+		return PromiseModule.resolve(false)
+	end) else PromiseModule.resolve(false)
 end
 
-local function userHasRespondedToPushUpsellChat(): boolean --[[ Line: 136 | Recovered 1 call inlined by the compiler ]]
+local function _(): boolean
 	-- upvalues: PushNotificationsUpsellUtilsModule (copy), AppStorageService (copy), NotificationsUpsellConstantsModule (copy), FIntPushUpsellChatMaxPromptCountModule (copy)
 	local PushUpsellPromptedCount: number = PushNotificationsUpsellUtilsModule.getPushUpsellPromptedCount(AppStorageService, NotificationsUpsellConstantsModule.LocalStorageKeys.ChatPromptShownCount)
 	
 	return PushUpsellPromptedCount < 0 or FIntPushUpsellChatMaxPromptCountModule <= PushUpsellPromptedCount
 end
 
-local function userHasRespondedToUpsellPromptLessThanCooldownPeriod(): boolean --[[ Line: 144 | Recovered 1 call inlined by the compiler ]]
+local _ = function(): boolean
 	-- upvalues: PushNotificationsUpsellUtilsModule (copy), AppStorageService (copy), FIntPushUpsellChatCooldownPeriodModule (copy)
 	local PushSysUpsellPromptTimestamp: number = PushNotificationsUpsellUtilsModule.getPushSysUpsellPromptTimestamp(AppStorageService)
 	
@@ -119,9 +110,13 @@ local function shouldShowRationale()
 end
 
 local function shouldShowUpsellChat(_)
-	-- upvalues: PushNotificationsUpsellUtilsModule (copy), AppStorageService (copy), NotificationsUpsellConstantsModule (copy), FIntPushUpsellChatMaxPromptCountModule (copy), FIntPushUpsellChatCooldownPeriodModule (copy), PromiseModule (copy), shouldShowRationale (copy), userHasRespondedToPushUpsellChat (copy), userHasRespondedToUpsellPromptLessThanCooldownPeriod (copy)
-	if not userHasRespondedToPushUpsellChat() then
-		if not userHasRespondedToUpsellPromptLessThanCooldownPeriod() then
+	-- upvalues: PushNotificationsUpsellUtilsModule (copy), AppStorageService (copy), NotificationsUpsellConstantsModule (copy), FIntPushUpsellChatMaxPromptCountModule (copy), FIntPushUpsellChatCooldownPeriodModule (copy), PromiseModule (copy), shouldShowRationale (copy)
+	local PushUpsellPromptedCount: number = PushNotificationsUpsellUtilsModule.getPushUpsellPromptedCount(AppStorageService, NotificationsUpsellConstantsModule.LocalStorageKeys.ChatPromptShownCount)
+	
+	if PushUpsellPromptedCount >= 0 and PushUpsellPromptedCount < FIntPushUpsellChatMaxPromptCountModule then
+		local PushSysUpsellPromptTimestamp: number = PushNotificationsUpsellUtilsModule.getPushSysUpsellPromptTimestamp(AppStorageService)
+		
+		if PushSysUpsellPromptTimestamp < 0 or (os.time() - PushSysUpsellPromptTimestamp) / 86400 >= FIntPushUpsellChatCooldownPeriodModule then
 			return shouldShowRationale():andThen(function(Result)
 				-- upvalues: PromiseModule (upval)
 				return if Result then PromiseModule.resolve(true) else PromiseModule.resolve(false)
@@ -182,6 +177,8 @@ return {
 				},
 				Localization = Localization.new(LocalizationService.RobloxLocaleId)
 			})
+			
+			return
 		else
 			if not GetFFlagLuaAppPushUpsellDeprecateOldEventsFunction() then
 				SendEventDeferredFunction(ModalEventConstantsModule.ModalContextSysUpsell, ModalEventConstantsModule.OptInPushEventName, {
@@ -215,6 +212,8 @@ return {
 						[ModalEventConstantsModule.ActionType] = ModalEventConstantsModule.RequestFailed
 					}, ExtraEventFields), ModalEventConstantsModule.ModalContextSysUpsell)
 				end)
+				
+				return
 			else
 				Default:requestPermissions({ Default.Permissions.POST_NOTIFICATIONS }):andThen(function(_)
 					-- upvalues: PushNotificationsUpsellUtilsModule (upval), AppStorageService (upval), NotificationsUpsellConstantsModule (upval), GetFFlagLuaAppPushUpsellDeprecateOldEventsFunction (upval), SendEventDeferredFunction (upval), ModalEventConstantsModule (upval), Default1 (upval), PushUpsellEventNameModule (upval), MergeEventFieldsModule (upval), ExtraEventFields (copy)
@@ -258,9 +257,7 @@ return {
 			return PromiseModule.resolve(false)
 		elseif PushUpsellChat == NotificationsUpsellConstantsModule.ModalKey.PushUpsellHome then
 			return shouldShowUpsellHome(p1)
-		elseif PushUpsellChat ~= NotificationsUpsellConstantsModule.ModalKey.PushUpsellChat then
-			return
-		end
+		elseif PushUpsellChat ~= NotificationsUpsellConstantsModule.ModalKey.PushUpsellChat then return end
 		return shouldShowUpsellChat(p1)
 	end,
 	GetPushNotificationPermissionUpsellStatus = if FFlagPushNotificationsUpsellPassClientAttributesToPrompts then getPushNotificationPermissionUpsellStatus else nil

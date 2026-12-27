@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 
-local function getCurrentUser(): string --[[ Line: 5 | Recovered 1 call inlined by the compiler ]]
+local function _(): string
 	-- upvalues: Players (copy)
 	return if Players.LocalPlayer and Players.LocalPlayer.UserId > 0 then tostring(Players.LocalPlayer.UserId) else "0"
 end
 
-local function getUserKey(UserId): string --[[ Line: 14 | Recovered 2 calls inlined by the compiler ]]
-	return "u_" .. tostring(UserId or "0")
+local _ = function(p1): string
+	return "u_" .. tostring(p1 or "0")
 end
 
 local function getValuesForAllUsers(Key)
@@ -25,29 +22,29 @@ local function getValuesForAllUsers(Key)
 	return if Success and type(Result) == "table" then Result else { default = Item }
 end
 
-local function setValuesForAllUsers(Key, Input) --[[ Line: 32 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Key, Input)
 	-- upvalues: HttpService (copy), AppStorageService (copy)
 	AppStorageService:SetItem(Key, (HttpService:JSONEncode(Input)))
 end
 
-local Module = {}
-Module.__index = Module
+local UserLocalStore = {}
+UserLocalStore.__index = UserLocalStore
 
-function Module.new(Str: string)
-	-- upvalues: Players (copy), Module (copy), getCurrentUser (copy)
-	if not Str then
-		Str = getCurrentUser()
+function UserLocalStore.new(p1: string)
+	-- upvalues: Players (copy), UserLocalStore (copy)
+	if not p1 then
+		p1 = if Players.LocalPlayer and Players.LocalPlayer.UserId > 0 then tostring(Players.LocalPlayer.UserId) else "0"
 	end
-	local Data = { userId = tostring(Str) }
-	setmetatable(Data, Module)
+	local config = { userId = tostring(p1) }
+	setmetatable(config, UserLocalStore)
 	
-	return Data
+	return config
 end
 
-function Module:GetItem(Key)
-	-- upvalues: getValuesForAllUsers (copy), getUserKey (copy)
+function UserLocalStore:GetItem(Key)
+	-- upvalues: getValuesForAllUsers (copy)
 	local ValuesForAllUsers = getValuesForAllUsers(Key)
-	local ValuesForAllUser = ValuesForAllUsers[getUserKey(self.userId)]
+	local ValuesForAllUser = ValuesForAllUsers["u_" .. tostring(self.userId or "0")]
 	
 	if ValuesForAllUser == nil then
 		ValuesForAllUser = ValuesForAllUsers.default
@@ -55,20 +52,20 @@ function Module:GetItem(Key)
 	return ValuesForAllUser
 end
 
-function Module:SetItem(Key, Json)
-	-- upvalues: getValuesForAllUsers (copy), HttpService (copy), AppStorageService (copy), setValuesForAllUsers (copy), getUserKey (copy)
+function UserLocalStore:SetItem(Key, Json)
+	-- upvalues: getValuesForAllUsers (copy), HttpService (copy), AppStorageService (copy)
 	local ValuesForAllUsers = getValuesForAllUsers(Key)
-	ValuesForAllUsers[getUserKey(self.userId)] = Json
-	setValuesForAllUsers(Key, ValuesForAllUsers)
+	ValuesForAllUsers["u_" .. tostring(self.userId or "0")] = Json
+	AppStorageService:SetItem(Key, (HttpService:JSONEncode(ValuesForAllUsers)))
 end
 
-function Module:Flush()
+function UserLocalStore:Flush()
 	-- upvalues: AppStorageService (copy)
 	AppStorageService:Flush()
 end
 
-Module.getItem = Module.GetItem
-Module.setItem = Module.SetItem
-Module.flush = Module.Flush
+UserLocalStore.getItem = UserLocalStore.GetItem
+UserLocalStore.setItem = UserLocalStore.SetItem
+UserLocalStore.flush = UserLocalStore.Flush
 
-return Module
+return UserLocalStore

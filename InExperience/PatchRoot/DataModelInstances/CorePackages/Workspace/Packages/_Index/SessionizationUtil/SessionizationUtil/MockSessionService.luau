@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+﻿local Signal = require(script:FindFirstAncestor("SessionizationUtil").Parent.AppCommonLib).Signal
+local Module = {}
+Module.__index = Module
 
-local Signal = require(script:FindFirstAncestor("SessionizationUtil").Parent.AppCommonLib).Signal
-local Module1 = {}
-Module1.__index = Module1
-
-function Module1.new(Sid, Tag)
-	-- upvalues: Module1 (copy)
-	local Data = {
+function Module.new(Sid, Tag)
+	-- upvalues: Module (copy)
+	local config = {
 		parent = nil,
 		sid = Sid,
 		tag = Tag,
@@ -15,24 +12,24 @@ function Module1.new(Sid, Tag)
 		children = {},
 		timestamp = tick()
 	}
-	setmetatable(Data, { __index = Module1 })
+	setmetatable(config, { __index = Module })
 	
-	return Data
+	return config
 end
 
-function Module1:addChild(Sid, Tag)
-	-- upvalues: Module1 (copy)
-	local NewModule = Module1.new(Sid, Tag)
+function Module:addChild(Sid, Tag)
+	-- upvalues: Module (copy)
+	local NewModule = Module.new(Sid, Tag)
 	NewModule.parent = self
 	self.children[Sid] = NewModule
 end
 
-function Module1:dump(Text, DumpResult)
+function Module:dump(Text, DumpResult)
 	local Text1 = DumpResult .. `{Text} sid: {self.sid}, tag: {self.tag}\n`
 	local Text2 = Text .. "----"
 	
-	for _, Child in self.children do
-		Text1 = Child:dump(Text2, Text1)
+	for _, child in self.children do
+		Text1 = child:dump(Text2, Text1)
 	end
 	return Text1
 end
@@ -42,8 +39,8 @@ function findSid(p1, Sid)
 		return p1
 	end
 	local Sid1 = nil
-	for _, Child in p1.children do
-		Sid1 = findSid(Child, Sid)
+	for _, child in p1.children do
+		Sid1 = findSid(child, Sid)
 		
 		if Sid1 ~= nil then
 			return Sid1
@@ -52,46 +49,42 @@ function findSid(p1, Sid)
 	return nil
 end
 
-local Module = { MOCK_ROOT_SID = "MOCK_ROOT_SID" }
-Module.__index = Module
+local MockSessionService = { MOCK_ROOT_SID = "MOCK_ROOT_SID" }
+MockSessionService.__index = MockSessionService
 
-function Module.new()
-	-- upvalues: Module1 (copy), Module (copy), Signal (copy)
-	local Data = {
-		mockRootNode = Module1.new(Module.MOCK_ROOT_SID, Module.MOCK_ROOT_SID),
+function MockSessionService.new()
+	-- upvalues: Module (copy), MockSessionService (copy), Signal (copy)
+	local config = {
+		mockRootNode = Module.new(MockSessionService.MOCK_ROOT_SID, MockSessionService.MOCK_ROOT_SID),
 		SessionChangedSignal = Signal.new()
 	}
-	setmetatable(Data, { __index = Module })
+	setmetatable(config, { __index = MockSessionService })
 	
-	return Data
+	return config
 end
 
-function Module:_resetMockData()
-	-- upvalues: Module1 (copy), Module (copy)
-	self.mockRootNode = Module1.new(Module.MOCK_ROOT_SID, Module.MOCK_ROOT_SID)
+function MockSessionService:_resetMockData()
+	-- upvalues: Module (copy), MockSessionService (copy)
+	self.mockRootNode = Module.new(MockSessionService.MOCK_ROOT_SID, MockSessionService.MOCK_ROOT_SID)
 end
 
-function Module:_findSid(p2)
+function MockSessionService:_findSid(p2)
 	return findSid(self.mockRootNode, p2)
 end
 
-function Module:_dumpSessionTree()
-	if self.mockRootNode == nil then
-		return "Root node is nil!"
-	else
-		return self.mockRootNode:dump("", "")
-	end
+function MockSessionService._dumpSessionTree(p2)
+	return if p2.mockRootNode == nil then "Root node is nil!" else p2.mockRootNode:dump("", "")
 end
 
-function Module:GetRootSID()
+function MockSessionService:GetRootSID()
 	return self.MOCK_ROOT_SID
 end
 
-function Module:SetSession(p2, p3, p4)
+function MockSessionService:SetSession(p2, p3, p4)
 	(findSid(self.mockRootNode, p2) or self.mockRootNode):addChild(p3, p4)
 end
 
-function Module:ReplaceSession(p2, p3)
+function MockSessionService:ReplaceSession(p2, p3)
 	local Sid = findSid(self.mockRootNode, p2)
 	
 	if Sid ~= nil and Sid.parent ~= nil then
@@ -100,7 +93,7 @@ function Module:ReplaceSession(p2, p3)
 	end
 end
 
-function Module:RemoveSession(Sid)
+function MockSessionService:RemoveSession(Sid)
 	local Sid1 = findSid(self.mockRootNode, Sid)
 	
 	if Sid1 ~= nil then
@@ -112,13 +105,13 @@ function Module:RemoveSession(Sid)
 	end
 end
 
-function Module:GetMetadata(p2, p3)
+function MockSessionService:GetMetadata(p2, p3)
 	local Sid = findSid(self.mockRootNode, p2)
 	
 	return if Sid == nil then nil else Sid.metadata[p3]
 end
 
-function Module:SetMetadata(p2, p3, p4)
+function MockSessionService:SetMetadata(p2, p3, p4)
 	local Sid = findSid(self.mockRootNode, p2)
 	
 	if Sid ~= nil then
@@ -126,11 +119,11 @@ function Module:SetMetadata(p2, p3, p4)
 	end
 end
 
-function Module:SessionExists(p2): boolean
+function MockSessionService:SessionExists(p2): boolean
 	return findSid(self.mockRootNode, p2) ~= nil
 end
 
-function Module:RemoveSessionsWithMetadataKey(p2)
+function MockSessionService:RemoveSessionsWithMetadataKey(p2)
 	if p2 == nil then return end
 	local function findNodeWithMetadataKey(p3, MockRootNode)
 		-- upvalues: findNodeWithMetadataKey (copy)
@@ -139,8 +132,8 @@ function Module:RemoveSessionsWithMetadataKey(p2)
 				return MockRootNode
 			end
 			local NodeWithMetadataKey = nil
-			for _, Child in MockRootNode.children do
-				NodeWithMetadataKey = findNodeWithMetadataKey(p3, Child)
+			for _, child in MockRootNode.children do
+				NodeWithMetadataKey = findNodeWithMetadataKey(p3, child)
 				
 				if NodeWithMetadataKey ~= nil then
 					return NodeWithMetadataKey
@@ -157,14 +150,14 @@ function Module:RemoveSessionsWithMetadataKey(p2)
 	end
 end
 
-function Module:generateSessionInfoString(_, _, _, _): string
+function MockSessionService:generateSessionInfoString(_, _, _, _): string
 	return ""
 end
 
-function Module:GetSessionTag(p4)
+function MockSessionService:GetSessionTag(p4)
 	local Sid = findSid(self.mockRootNode, p4)
 	
 	return if Sid == nil then "" else Sid.tag
 end
 
-return Module
+return MockSessionService

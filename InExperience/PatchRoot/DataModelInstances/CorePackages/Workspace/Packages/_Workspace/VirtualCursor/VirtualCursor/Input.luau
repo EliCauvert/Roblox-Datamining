@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local Parent = script.Parent
-local Parent1 = Parent.Parent
+﻿local Parent = script.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local GamepadService = game:GetService("GamepadService")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
-local FFlagVirtualCursorForTVRemoteKeycodes = require(Parent1.SharedFlags).FFlagVirtualCursorForTVRemoteKeycodes
+local FFlagVirtualCursorForTVRemoteKeycodes = require(Parent.Parent.SharedFlags).FFlagVirtualCursorForTVRemoteKeycodes
 local PropertiesModule = require(Parent.Properties)
 local InterfaceModule = require(Parent.Interface)
 local GetDirectionalMoveVectorModule = require(Parent.getDirectionalMoveVector)
-local Module = {}
+local InputModule = {}
 local _Vector2 = Vector2.new()
 local _Vector2_1 = Vector2.new()
 local Flag = false
@@ -32,10 +28,10 @@ local function processThumbstickInput(Vector): Vector2
 	
 	if PropertiesModule.ThumbstickDeadzone <= Vector.Magnitude then
 		local Angle = math.atan2(Vector.y, Vector.x)
-		local AbsoluteThumbstickDeadzone = math.abs(math.cos(Angle) * PropertiesModule.ThumbstickDeadzone)
-		local AbsoluteThumbstickDeadzone1 = math.abs(math.sin(Angle) * PropertiesModule.ThumbstickDeadzone)
-		X = math.max(math.abs(Vector.x) - AbsoluteThumbstickDeadzone, 0) / (1 - AbsoluteThumbstickDeadzone) * math.sign(Vector.x)
-		ScaledLargest = math.max(math.abs(Vector.y) - AbsoluteThumbstickDeadzone1, 0) / (1 - AbsoluteThumbstickDeadzone1) * math.sign(Vector.y)
+		local Magnitude = math.abs(math.cos(Angle) * PropertiesModule.ThumbstickDeadzone)
+		local Magnitude1 = math.abs(math.sin(Angle) * PropertiesModule.ThumbstickDeadzone)
+		X = math.max(math.abs(Vector.x) - Magnitude, 0) / (1 - Magnitude) * math.sign(Vector.x)
+		ScaledLargest = math.max(math.abs(Vector.y) - Magnitude1, 0) / (1 - Magnitude1) * math.sign(Vector.y)
 	end
 	return Vector2.new(X, -ScaledLargest)
 end
@@ -53,19 +49,19 @@ local function onThumbstick2Input(_, UserInputState, p1)
 	end
 end
 
-local function getRectCenter(SelectionRect2D) --[[ Line: 58 | Recovered 4 calls inlined by the compiler ]]
-	return (SelectionRect2D.Min + SelectionRect2D.Max) / 2
+local function _(p1)
+	return (p1.Min + p1.Max) / 2
 end
 
 local function processPreviewEnabled(NoSelectedCoreObject)
-	-- upvalues: Flag1 (ref), SelectedObject (ref), InterfaceModule (copy), GuiService (copy), Connection1 (ref), getRectCenter (copy)
+	-- upvalues: Flag1 (ref), SelectedObject (ref), InterfaceModule (copy), GuiService (copy), Connection1 (ref)
 	if NoSelectedCoreObject and not Flag1 then
 		if SelectedObject then
 			local SelectionRect2D = SelectedObject.SelectionRect2D
-			InterfaceModule:EnableUI(getRectCenter(SelectionRect2D))
+			InterfaceModule:EnableUI((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 		else
 			local SelectionRect2D = GuiService.SelectedObject.SelectionRect2D
-			InterfaceModule:EnableUI(getRectCenter(SelectionRect2D))
+			InterfaceModule:EnableUI((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 		end
 		Flag1 = true
 	elseif not NoSelectedCoreObject and Flag1 then
@@ -78,16 +74,16 @@ local function processPreviewEnabled(NoSelectedCoreObject)
 	if Flag1 and GuiService.SelectedObject then
 		local SelectedObject1 = GuiService.SelectedObject
 		Connection1 = SelectedObject1:GetPropertyChangedSignal("SelectionRect2D"):Connect(function()
-			-- upvalues: SelectedObject1 (copy), Flag1 (upval), InterfaceModule (upval), getRectCenter (upval)
+			-- upvalues: SelectedObject1 (copy), Flag1 (upval), InterfaceModule (upval)
 			if SelectedObject1 and Flag1 then
 				local SelectionRect2D = SelectedObject1.SelectionRect2D
-				InterfaceModule:TweenCursorPosition(getRectCenter(SelectionRect2D))
+				InterfaceModule:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 			end
 		end)
 	end
 	if NoSelectedCoreObject then
 		local SelectionRect2D = GuiService.SelectedObject.SelectionRect2D
-		InterfaceModule:TweenCursorPosition(getRectCenter(SelectionRect2D))
+		InterfaceModule:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 	end
 end
 
@@ -105,6 +101,8 @@ local function onThumbstick1Input()
 			Flag2 = false
 		end
 		processPreviewEnabled(ZeroVector ~= Vector2.zero and (Flag2 and GuiService.SelectedCoreObject == nil))
+		
+		return
 	else
 		if Flag1 then
 			InterfaceModule:DisableUI()
@@ -119,7 +117,7 @@ local function onThumbstick1Input()
 				-- upvalues: SelectedObject (copy), Flag1 (upval), InterfaceModule (upval)
 				if SelectedObject and Flag1 then
 					local SelectionRect2D = SelectedObject.SelectionRect2D
-					InterfaceModule:TweenCursorPosition(getRectCenter(SelectionRect2D))
+					InterfaceModule:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 				end
 			end)
 		end
@@ -163,6 +161,8 @@ UserInputService.InputEnded:Connect(function(Input)
 	if Flag then
 		if Input.UserInputType == Enum.UserInputType.Gamepad1 and (Input.KeyCode == Enum.KeyCode.ButtonA or FFlagVirtualCursorForTVRemoteKeycodes and Input.KeyCode == Enum.KeyCode.ButtonCenter) then
 			InterfaceModule:PlayCursorTweenDefault()
+			
+			return
 		end
 	elseif Input.UserInputType == Enum.UserInputType.Gamepad1 and Input.KeyCode == Enum.KeyCode.Thumbstick1 then
 		onThumbstick1Input()
@@ -176,22 +176,22 @@ UserInputService.InputChanged:Connect(function(Input)
 	end
 end)
 
-function Module:GetThumbstickVector()
+function InputModule:GetThumbstickVector()
 	-- upvalues: _Vector2 (ref)
 	return _Vector2
 end
 
-function Module:GetThumbstick2Vector()
+function InputModule:GetThumbstick2Vector()
 	-- upvalues: _Vector2_1 (ref)
 	return _Vector2_1
 end
 
-function Module:EnablePreview()
+function InputModule:EnablePreview()
 	-- upvalues: Connection (ref), GuiService (copy), onSelectedObjectChanged (copy)
 	Connection = GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(onSelectedObjectChanged)
 end
 
-function Module:DisablePreview()
+function InputModule:DisablePreview()
 	-- upvalues: Connection (ref)
 	if Connection then
 		Connection:Disconnect()
@@ -199,7 +199,7 @@ function Module:DisablePreview()
 	end
 end
 
-function Module:EnableInput()
+function InputModule:EnableInput()
 	-- upvalues: GamepadThumbstick1ChangedConnection (ref), GamepadService (copy), _Vector2 (ref), processThumbstickInput (copy), ContextActionService (copy), onThumbstick2Input (copy), FFlagVirtualCursorForTVRemoteKeycodes (copy), onDirectionalButtonsInput (copy), Flag (ref)
 	GamepadThumbstick1ChangedConnection = GamepadService.GamepadThumbstick1Changed:Connect(function(Event)
 		-- upvalues: _Vector2 (upval), processThumbstickInput (upval)
@@ -214,7 +214,7 @@ function Module:EnableInput()
 	Flag = true
 end
 
-function Module:DisableInput()
+function InputModule:DisableInput()
 	-- upvalues: GamepadThumbstick1ChangedConnection (ref), _Vector2 (ref), _Vector2_1 (ref), ContextActionService (copy), FFlagVirtualCursorForTVRemoteKeycodes (copy), Tbl (copy), Flag (ref)
 	if GamepadThumbstick1ChangedConnection then
 		GamepadThumbstick1ChangedConnection:Disconnect()
@@ -239,4 +239,4 @@ function Module:DisableInput()
 	Flag = false
 end
 
-return Module
+return InputModule

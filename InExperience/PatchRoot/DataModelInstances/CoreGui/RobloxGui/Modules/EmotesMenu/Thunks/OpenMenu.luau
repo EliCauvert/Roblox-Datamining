@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local VRService = game:GetService("VRService")
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local Parent = script.Parent.Parent
 local Actions = Parent.Actions
 local Parent1 = Parent.Parent
@@ -14,7 +10,7 @@ local FFlagEnableNewBackpack = require(CorePackages.Workspace.Packages.SharedFla
 local Features = if FFlagEnableNewBackpack then require(CorePackages.Workspace.Packages.System).Features else nil
 local BackpackScriptModule = if FFlagEnableNewBackpack then nil else require(Parent1.BackpackScript)
 local ShowMenuModule = require(Actions.ShowMenu)
-local WithEventStreamResult = AnalyticsModule.new():withEventStream(EventStream.new(RbxAnalyticsService))
+local WithEventStreamResult = AnalyticsModule.new():withEventStream(EventStream.new((game:GetService("RbxAnalyticsService"))))
 
 return function(_)
 	-- upvalues: GuiService (copy), VRService (copy), FFlagEnableNewBackpack (copy), Features (copy), BackpackScriptModule (copy), WithEventStreamResult (copy), ShowMenuModule (copy)

@@ -1,31 +1,28 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿local CommonMark = script:FindFirstAncestor("CommonMark")
 local DocumentParserModule = require(CommonMark.internal.DocumentParser)
 local _ = require(CommonMark.Extension)
 local _ = require(CommonMark.parser.IncludeSourceSpans)
 local ParserModule = require(CommonMark.parser.Parser)
-local Module = {
+local ApiOptionsModule = {
 	inCanonicalOrder = function(List)
 		-- upvalues: DocumentParserModule (copy)
-		local T = {}
+		local t = {}
 		
-		for _, Value in ipairs(List) do
-			T[Value] = true
+		for _, value in ipairs(List) do
+			t[value] = true
 		end
 		local List1 = {}
 		
-		for _, Value1 in ipairs(DocumentParserModule.getDefaultBlockParserTypes()) do
-			if T[Value1] then
-				table.insert(List1, Value1)
-				T[Value1] = nil
+		for _, value1 in ipairs(DocumentParserModule.getDefaultBlockParserTypes()) do
+			if t[value1] then
+				table.insert(List1, value1)
+				t[value1] = nil
 			end
 		end
-		for _, Value2 in ipairs(List) do
-			if T[Value2] then
-				table.insert(List1, Value2)
-				T[Value2] = nil
+		for _, value2 in ipairs(List) do
+			if t[value2] then
+				table.insert(List1, value2)
+				t[value2] = nil
 			end
 		end
 		return List1
@@ -33,14 +30,14 @@ local Module = {
 }
 
 local function buildParser(p1)
-	-- upvalues: ParserModule (copy), Module (copy)
+	-- upvalues: ParserModule (copy), ApiOptionsModule (copy)
 	local Er = ParserModule.builder()
 	
 	if p1.extensions ~= nil then
 		Er:extensions(p1.extensions)
 	end
 	if p1.enabledBlockTypes ~= nil then
-		Er:enabledBlockTypes(Module.inCanonicalOrder(p1.enabledBlockTypes))
+		Er:enabledBlockTypes(ApiOptionsModule.inCanonicalOrder(p1.enabledBlockTypes))
 	end
 	if p1.enabledInlineTypes ~= nil then
 		Er:enabledInlineTypes(p1.enabledInlineTypes)
@@ -84,31 +81,31 @@ end
 
 local Frozen = table.freeze({ __mode = "k" })
 local Frozen1 = table.freeze({})
-local Meta = setmetatable({}, Frozen)
-local Meta1 = setmetatable({}, Frozen)
+local self = setmetatable({}, Frozen)
+local self1 = setmetatable({}, Frozen)
 
-function Module.getParser(p1)
-	-- upvalues: Frozen1 (copy), Meta (copy), buildParser (copy)
+function ApiOptionsModule.getParser(p1)
+	-- upvalues: Frozen1 (copy), self (copy), buildParser (copy)
 	local Frozen = if p1 == nil then Frozen1 else p1
-	local Entry = Meta[Frozen]
+	local SelfEntry = self[Frozen]
 	
-	if Entry == nil then
-		Entry = buildParser(Frozen)
-		Meta[Frozen] = Entry
+	if SelfEntry == nil then
+		SelfEntry = buildParser(Frozen)
+		self[Frozen] = SelfEntry
 	end
-	return Entry
+	return SelfEntry
 end
 
-function Module.getHtmlRenderer(p1)
-	-- upvalues: Frozen1 (copy), Meta1 (copy), buildHtmlRenderer (copy)
+function ApiOptionsModule.getHtmlRenderer(p1)
+	-- upvalues: Frozen1 (copy), self1 (copy), buildHtmlRenderer (copy)
 	local Frozen = if p1 == nil then Frozen1 else p1
-	local Entry = Meta1[Frozen]
+	local SelfEntry = self1[Frozen]
 	
-	if Entry == nil then
-		Entry = buildHtmlRenderer(Frozen)
-		Meta1[Frozen] = Entry
+	if SelfEntry == nil then
+		SelfEntry = buildHtmlRenderer(Frozen)
+		self1[Frozen] = SelfEntry
 	end
-	return Entry
+	return SelfEntry
 end
 
-return Module
+return ApiOptionsModule

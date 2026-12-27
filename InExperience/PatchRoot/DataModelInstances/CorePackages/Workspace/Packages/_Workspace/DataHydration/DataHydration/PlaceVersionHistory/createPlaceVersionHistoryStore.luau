@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.HttpClient)
@@ -13,33 +10,33 @@ local _ = require(script.Parent.PlaceVersionHistoryStoreTypes)
 
 return function(p1)
 	-- upvalues: CreateSingleEntityResolverModule (copy), FetchPlaceVersionHistoryModule (copy), PromiseModule (copy), SignalsModule (copy), CryoModule (copy)
-	local p2 = p1 or {}
-	local Data = {
-		network = p2.network,
-		baseUrl = p2.baseUrl,
-		developBaseUrl = p2.developBaseUrl
+	local P0 = p1 or {}
+	local config = {
+		network = P0.network,
+		baseUrl = P0.baseUrl,
+		developBaseUrl = P0.developBaseUrl
 	}
-	local SingleEntityResolverModule = CreateSingleEntityResolverModule(function(p3)
-		-- upvalues: FetchPlaceVersionHistoryModule (upval), Data (copy)
-		return FetchPlaceVersionHistoryModule.fetchHistory(p3, Data)
+	local SingleEntityResolverModule = CreateSingleEntityResolverModule(function(p2)
+		-- upvalues: FetchPlaceVersionHistoryModule (upval), config (copy)
+		return FetchPlaceVersionHistoryModule.fetchHistory(p2, config)
 	end)
-	local SingleEntityResolverModule1 = CreateSingleEntityResolverModule(function(p3)
-		-- upvalues: FetchPlaceVersionHistoryModule (upval), Data (copy)
-		return FetchPlaceVersionHistoryModule.fetchHistory(p3, Data, { isPublished = true, pageSize = 1 }):andThen(function(Result)
+	local SingleEntityResolverModule1 = CreateSingleEntityResolverModule(function(p2)
+		-- upvalues: FetchPlaceVersionHistoryModule (upval), config (copy)
+		return FetchPlaceVersionHistoryModule.fetchHistory(p2, config, { isPublished = true, pageSize = 1 }):andThen(function(Result)
 			return { placeVersion = Result.placeVersions[1] }
 		end)
 	end, { resolver = { replaceItems = true } })
-	local T = {}
+	local t = {}
 	local ResolveResult = PromiseModule.resolve()
 	
-	local function getFetchingMoreHistorySignal(Key) --[[ Line: 73 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: T (copy), SignalsModule (upval)
-		local Entry = T[Key]
+	local function _(Key)
+		-- upvalues: t (copy), SignalsModule (upval)
+		local Entry = t[Key]
 		
 		if Entry == nil then
 			local Signal, Signal2 = SignalsModule.createSignal(false)
 			Entry = { getIsFetching = Signal, setIsFetching = Signal2 }
-			T[Key] = Entry
+			t[Key] = Entry
 		end
 		return Entry
 	end
@@ -49,30 +46,30 @@ return function(p1)
 		fetchHistory = SingleEntityResolverModule.fetch,
 		getAndFetchHistory = SingleEntityResolverModule.getAndFetch,
 		updateHistory = SingleEntityResolverModule.update,
-		fetchPageHistory = function(p3, p4)
-			-- upvalues: FetchPlaceVersionHistoryModule (upval), Data (copy), SingleEntityResolverModule (copy)
-			return FetchPlaceVersionHistoryModule.fetchHistory(p3, Data, p4):andThen(function(Result)
-				-- upvalues: SingleEntityResolverModule (upval), p3 (copy)
-				SingleEntityResolverModule.update(p3, Result)
+		fetchPageHistory = function(p2, p3)
+			-- upvalues: FetchPlaceVersionHistoryModule (upval), config (copy), SingleEntityResolverModule (copy)
+			return FetchPlaceVersionHistoryModule.fetchHistory(p2, config, p3):andThen(function(Result)
+				-- upvalues: SingleEntityResolverModule (upval), p2 (copy)
+				SingleEntityResolverModule.update(p2, Result)
 				
 				return Result
 			end)
 		end,
 		fetchMoreHistory = function(Key, Cursor)
-			-- upvalues: SingleEntityResolverModule (copy), T (copy), SignalsModule (upval), ResolveResult (copy), FetchPlaceVersionHistoryModule (upval), Data (copy), CryoModule (upval)
+			-- upvalues: SingleEntityResolverModule (copy), t (copy), SignalsModule (upval), ResolveResult (copy), FetchPlaceVersionHistoryModule (upval), config (copy), CryoModule (upval)
 			local DataResult = SingleEntityResolverModule.get(Key).data(false)
-			local Entry = T[Key]
+			local Entry = t[Key]
 			
 			if Entry == nil then
 				local Signal, Signal2 = SignalsModule.createSignal(false)
 				Entry = { getIsFetching = Signal, setIsFetching = Signal2 }
-				T[Key] = Entry
+				t[Key] = Entry
 			end
 			if DataResult == nil or not DataResult.hasMore or DataResult.nextCursor ~= Cursor or Cursor == "" or Entry.getIsFetching(false) then
 				return ResolveResult
 			else
 				Entry.setIsFetching(true)
-				local Promise = FetchPlaceVersionHistoryModule.fetchHistory(Key, Data, {
+				local Promise = FetchPlaceVersionHistoryModule.fetchHistory(Key, config, {
 					cursor = Cursor,
 					pageSize = FetchPlaceVersionHistoryModule.DEFAULT_HISTORY_PAGE_SIZE
 				}):andThen(function(Result)
@@ -93,65 +90,72 @@ return function(p1)
 				return Promise
 			end
 		end,
-		getIsFetchingMoreHistory = function(p3)
-			-- upvalues: T (copy), SignalsModule (upval), getFetchingMoreHistorySignal (copy)
-			return getFetchingMoreHistorySignal(p3).getIsFetching
+		getIsFetchingMoreHistory = function(Key)
+			-- upvalues: t (copy), SignalsModule (upval)
+			local Entry = t[Key]
+			
+			if Entry == nil then
+				local Signal, Signal2 = SignalsModule.createSignal(false)
+				Entry = { getIsFetching = Signal, setIsFetching = Signal2 }
+				t[Key] = Entry
+			end
+			return Entry.getIsFetching
 		end,
 		getLiveVersion = SingleEntityResolverModule1.get,
 		fetchLiveVersion = SingleEntityResolverModule1.fetch,
 		getAndFetchLiveVersion = SingleEntityResolverModule1.getAndFetch,
 		revertVersion = function(AssetId, AssetId1, AssetVersionNumber)
-			-- upvalues: FetchPlaceVersionHistoryModule (upval), Data (copy), SingleEntityResolverModule (copy)
-			return FetchPlaceVersionHistoryModule.revertVersion(AssetId1, AssetVersionNumber, Data):andThen(function(_)
+			-- upvalues: FetchPlaceVersionHistoryModule (upval), config (copy), SingleEntityResolverModule (copy)
+			return FetchPlaceVersionHistoryModule.revertVersion(AssetId1, AssetVersionNumber, config):andThen(function(_)
 				-- upvalues: AssetId1 (copy), AssetVersionNumber (copy), SingleEntityResolverModule (upval), AssetId (copy)
-				local Data = {
+				local config = {
 					assetId = AssetId1,
 					assetVersionNumber = AssetVersionNumber
 				}
 				SingleEntityResolverModule.fetch(AssetId)
 				
-				return Data
+				return config
 			end):catch(function(Err)
 				error(Err)
 			end)
 		end,
-		rollbackPlace = function(p3, p4, p5, p6)
-			-- upvalues: FetchPlaceVersionHistoryModule (upval), Data (copy), SingleEntityResolverModule (copy)
-			return FetchPlaceVersionHistoryModule.rollbackPlace(p3, p4, p5, p6, Data):andThen(function(Result)
-				-- upvalues: SingleEntityResolverModule (upval), p3 (copy)
-				SingleEntityResolverModule.fetch(p3)
+		rollbackPlace = function(p2, p3, p4, p5)
+			-- upvalues: FetchPlaceVersionHistoryModule (upval), config (copy), SingleEntityResolverModule (copy)
+			return FetchPlaceVersionHistoryModule.rollbackPlace(p2, p3, p4, p5, config):andThen(function(Result)
+				-- upvalues: SingleEntityResolverModule (upval), p2 (copy)
+				SingleEntityResolverModule.fetch(p2)
 				
 				return Result
 			end):catch(function(Err)
 				error(Err)
 			end)
 		end,
-		addVersionNote = function(p3, Version, p4)
-			-- upvalues: FetchPlaceVersionHistoryModule (upval), Data (copy), SingleEntityResolverModule (copy)
-			return FetchPlaceVersionHistoryModule.addVersionNote(p3, Version, p4, Data):andThen(function(Result)
-				-- upvalues: SingleEntityResolverModule (upval), p3 (copy), Version (copy), p4 (copy)
-				local DataResult = SingleEntityResolverModule.get(p3).data(false)
+		addVersionNote = function(p2, Version, p3)
+			-- upvalues: FetchPlaceVersionHistoryModule (upval), config (copy), SingleEntityResolverModule (copy)
+			return FetchPlaceVersionHistoryModule.addVersionNote(p2, Version, p3, config):andThen(function(Result)
+				-- upvalues: SingleEntityResolverModule (upval), p2 (copy), Version (copy), p3 (copy)
+				local DataResult = SingleEntityResolverModule.get(p2).data(false)
 				
 				if DataResult == nil or typeof(DataResult.placeVersions) ~= "table" then
 					return Result
 				end
 				local PlaceVersions = {}
 				
-				for i, PlaceVersion in DataResult.placeVersions do
-					if PlaceVersion.version ~= Version then
-						PlaceVersions[i] = PlaceVersion
+				for i, placeVersion in DataResult.placeVersions do
+					if placeVersion.version ~= Version then
+						PlaceVersions[i] = placeVersion
 						continue
 					end
-					local T = {}
+					local t = {}
 					
-					for i1, Value in PlaceVersion do
-						T[i1] = Value
+					for i1, value in placeVersion do
+						t[i1] = value
 					end
-					T.title = p4.title
-					T.description = p4.description
-					PlaceVersions[i] = T
+					t.title = p3.title
+					t.description = p3.description
+					PlaceVersions[i] = t
 				end
-				SingleEntityResolverModule.cache.replaceItem(tostring(p3), {
+				SingleEntityResolverModule.cache.replaceItem(tostring(p2), {
 					hasMore = DataResult.hasMore,
 					nextCursor = DataResult.nextCursor,
 					placeVersions = PlaceVersions

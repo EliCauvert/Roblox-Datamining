@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local UserSearch = script:FindFirstAncestor("UserSearch")
+﻿local UserSearch = script:FindFirstAncestor("UserSearch")
 local Parent = UserSearch.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -43,20 +40,20 @@ return function(p1)
 		end
 		if FFlagSduiUserSearchTile then
 			local ProfileInfoBoost = if FFlagPlayerSearchEnableOnlineFrequentsForAll then "profile_info_boost" else nil
-			local Data = {
+			local config = {
 				rankingStrategy = ProfileInfoBoost,
 				count = if FFlagUserSearchClassmatesInsight and ProfileInfoBoost then 3 else nil
 			}
 			
-			for _, Value in UseMemoResult do
-				GetResult1.GetIsFollowing(Value)
-				GetResult2.GetProfileInsight(Value, Data)
+			for _, value in UseMemoResult do
+				GetResult1.GetIsFollowing(value)
+				GetResult2.GetProfileInsight(value, config)
 			end
 		else
 			UseDispatchResult(HydrateFollowingStatusesModule(UseMemoResult))
 		end
-		for _, Value1 in UseMemoResult do
-			GetResult.GetFriendshipStatus(Value1)
+		for _, value1 in UseMemoResult do
+			GetResult.GetFriendshipStatus(value1)
 		end
 	end, { UseMemoResult })
 	

@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.3ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact08
 local DiagnosticsModule = require(script:FindFirstAncestor("ViewRecycler").Core.Diagnostics)
 local Frozen = table.freeze({})
 
-local function validCapacity(Capacity: number): boolean --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
-	return Capacity == nil or Capacity >= 0 and Capacity % 1 == 0
+local function _(p1: number): boolean
+	return p1 == nil or p1 >= 0 and p1 % 1 == 0
 end
 
-local function appendChange(List, Evict, ViewType, A, B, C) --[[ Line: 68 | Recovered 12 calls inlined by the compiler ]]
+local _ = function(List, p1, p2, p3, p4, p5)
 	table.insert(List, {
-		Evict,
-		ViewType,
-		A,
-		B,
-		C
+		p1,
+		p2,
+		p3,
+		p4,
+		p5
 	})
 end
 
 return function(p1)
-	-- upvalues: DiagnosticsModule (copy), FFlagViewRecyclerReact084 (copy), Frozen (copy), FFlagViewRecyclerReact08 (copy), appendChange (copy), validCapacity (copy)
+	-- upvalues: DiagnosticsModule (copy), FFlagViewRecyclerReact084 (copy), Frozen (copy), FFlagViewRecyclerReact08 (copy)
 	local Adapter = p1.adapter
 	local Tbl = {}
 	local Tbl1 = {}
@@ -42,7 +39,7 @@ return function(p1)
 		return Entry
 	end
 	
-	local function forget(Key)
+	local function _(Key)
 		-- upvalues: Tbl1 (copy)
 		Tbl1[Key] = nil
 	end
@@ -67,7 +64,7 @@ return function(p1)
 		else
 			local v1 = nil
 			
-			local function captureFailure(p4, p5) --[[ Line: 121 | Recovered 2 calls inlined by the compiler ]]
+			local function _(p4, p5)
 				-- upvalues: v1 (ref)
 				if not p4 and v1 == nil then
 					v1 = p5
@@ -75,10 +72,10 @@ return function(p1)
 			end
 			
 			local Packed = table.pack(pcall(Batch, function()
-				-- upvalues: p2 (copy), notify (upval), v1 (ref), Enabled (copy), CreateResults (copy), Adapter (upval), p3 (copy), captureFailure (copy)
+				-- upvalues: p2 (copy), notify (upval), v1 (ref), Enabled (copy), CreateResults (copy), Adapter (upval), p3 (copy)
 				if p2 ~= nil then
-					for _, Value in p2 do
-						local Success, Result = pcall(notify, Value[1], Value[2], Value[3], Value[4], Value[5])
+					for _, value in p2 do
+						local Success, Result = pcall(notify, value[1], value[2], value[3], value[4], value[5])
 						
 						if not Success and v1 == nil then
 							v1 = Result
@@ -87,10 +84,13 @@ return function(p1)
 				end
 				if Enabled ~= false and #CreateResults > 0 and Adapter.onEvicted ~= nil then
 					local Success1, Result1 = pcall(Adapter.onEvicted, CreateResults)
-					captureFailure(Success1, Result1)
+					
+					if not Success1 and v1 == nil then
+						v1 = Result1
+					end
 				end
-				for _, CreateResult in CreateResults do
-					local Success2, Result2 = pcall(Adapter.destroy, CreateResult)
+				for _, createResult in CreateResults do
+					local Success2, Result2 = pcall(Adapter.destroy, createResult)
 					
 					if not Success2 and v1 == nil then
 						v1 = Result2
@@ -98,7 +98,10 @@ return function(p1)
 				end
 				if p3 ~= nil and #p3 > 0 and Adapter.onCreated ~= nil then
 					local Success3, Result3 = pcall(Adapter.onCreated, p3)
-					captureFailure(Success3, Result3)
+					
+					if not Success3 and v1 == nil then
+						v1 = Result3
+					end
 				end
 				if v1 ~= nil then
 					error(v1, 0)
@@ -109,8 +112,8 @@ return function(p1)
 		end
 	end
 	
-	local function trimPoolExcess(p4, Capacity, List, p5)
-		-- upvalues: Tbl1 (copy), DiagnosticsModule (upval), appendChange (upval)
+	local function trimPoolExcess(p4, Capacity, List, List1)
+		-- upvalues: Tbl1 (copy), DiagnosticsModule (upval)
 		while Capacity < p4.last - p4.first + 1 do
 			local Item = p4.items[p4.first]
 			p4.items[p4.first] = nil
@@ -118,8 +121,14 @@ return function(p1)
 			Tbl1[Item] = nil
 			table.insert(List, Item)
 			
-			if p5 ~= nil then
-				appendChange(p5, DiagnosticsModule.PoolAction.Evict, p4.viewType, 0, -1, -1)
+			if List1 ~= nil then
+				table.insert(List1, {
+					DiagnosticsModule.PoolAction.Evict,
+					p4.viewType,
+					0,
+					-1,
+					-1
+				})
 			end
 		end
 	end
@@ -138,8 +147,8 @@ return function(p1)
 				return nil
 			end
 		end
-		for i, Releas in Releases do
-			local Entry1 = Tbl1[Releas]
+		for i1, releas in Releases do
+			local Entry1 = Tbl1[releas]
 			
 			if Entry1 == nil or not Entry1.active then
 				error("RecyclingScope: can only release an active view", 3)
@@ -147,34 +156,34 @@ return function(p1)
 			if Entry1.viewType ~= ViewType then
 				return nil
 			end
-			for i1 = 1, i - 1 do
-				if Releases[i1] == Releas then
+			for i2 = 1, i1 - 1 do
+				if Releases[i2] == releas then
 					error("RecyclingScope: cannot release one view more than once", 3)
 				end
 			end
 		end
 		local Buffer = table.create(CountReleases)
 		
-		for i = 1, CountReleases do
-			Buffer[i] = Releases[CountReleases - i + 1]
+		for i3 = 1, CountReleases do
+			Buffer[i3] = Releases[CountReleases - i3 + 1]
 		end
 		return { releasedCount = 0, acquired = Buffer }
 	end
 	
 	local EvictDestroyedVacancies = if FFlagViewRecyclerReact084 then function(List)
-		-- upvalues: Adapter (copy), p1 (copy), Tbl (copy), Tbl1 (copy), DiagnosticsModule (upval), Flag1 (ref), finalize (copy), appendChange (upval)
+		-- upvalues: Adapter (copy), p1 (copy), Tbl (copy), Tbl1 (copy), DiagnosticsModule (upval), Flag1 (ref), finalize (copy)
 		local IsDestroyedFunction = Adapter.isDestroyed
 		
 		if IsDestroyedFunction == nil or #List == 0 then return end
 		local Items = {}
 		local T = if p1.onPoolChanged == nil then nil else {}
-		local T1 = {}
+		local t = {}
 		
-		for _, Value in List do
-			local Entry = Tbl[Value.viewType]
+		for _, value in List do
+			local Entry = Tbl[value.viewType]
 			
-			if Entry ~= nil and not T1[Value.viewType] then
-				T1[Value.viewType] = true
+			if Entry ~= nil and not t[value.viewType] then
+				t[value.viewType] = true
 				local First = Entry.first
 				
 				for i = Entry.first, Entry.last do
@@ -186,7 +195,13 @@ return function(p1)
 						table.insert(Items, Item)
 						
 						if T ~= nil then
-							appendChange(T, DiagnosticsModule.PoolAction.Evict, Entry.viewType, 0, -1, -1)
+							table.insert(T, {
+								DiagnosticsModule.PoolAction.Evict,
+								Entry.viewType,
+								0,
+								-1,
+								-1
+							})
 						end
 					else
 						Entry.items[First] = Item
@@ -209,33 +224,39 @@ return function(p1)
 	local Tbl2 = {}
 	local Tbl3 = {}
 	
-	local function exchangeWithoutCreation(Releases, Requests, p6)
-		-- upvalues: Tbl1 (copy), Tbl2 (copy), DiagnosticsModule (upval), Frozen (upval), Tbl3 (copy), Tbl (copy), appendChange (upval)
+	local function exchangeWithoutCreation(Releases, Requests, List)
+		-- upvalues: Tbl1 (copy), Tbl2 (copy), DiagnosticsModule (upval), Frozen (upval), Tbl3 (copy), Tbl (copy)
 		if #Requests == 0 then
-			for _, Releas in Releases do
-				local Entry = Tbl1[Releas]
+			for _, releas in Releases do
+				local Entry = Tbl1[releas]
 				
 				if Entry == nil or not Entry.active then
 					table.clear(Tbl2)
 					error("RecyclingScope: can only release an active view", 3)
 				end
-				if Tbl2[Releas] then
+				if Tbl2[releas] then
 					table.clear(Tbl2)
 					error("RecyclingScope: cannot release one view more than once", 3)
 				end
-				Tbl2[Releas] = true
+				Tbl2[releas] = true
 			end
 			table.clear(Tbl2)
 			
-			for _, Releas in Releases do
-				local Entry = Tbl1[Releas]
+			for _, releas1 in Releases do
+				local Entry = Tbl1[releas1]
 				Entry.active = false
 				local Pool = Entry.pool
 				Pool.last += 1
-				Pool.items[Pool.last] = Releas
+				Pool.items[Pool.last] = releas1
 				
-				if p6 ~= nil then
-					appendChange(p6, DiagnosticsModule.PoolAction.Release, Entry.viewType, -1, 1, 0)
+				if List ~= nil then
+					table.insert(List, {
+						DiagnosticsModule.PoolAction.Release,
+						Entry.viewType,
+						-1,
+						1,
+						0
+					})
 				end
 			end
 			return { acquired = Frozen, releasedCount = #Releases }
@@ -245,8 +266,8 @@ return function(p1)
 			end
 			local Flag = true
 			
-			for _, Request in Requests do
-				local ViewType = Request.viewType
+			for _, request in Requests do
+				local ViewType = request.viewType
 				local Entry = Tbl3[ViewType]
 				
 				if Entry == nil then
@@ -258,6 +279,7 @@ return function(p1)
 					break
 				else
 					Tbl3[ViewType] = Entry - 1
+					continue
 				end
 			end
 			table.clear(Tbl3)
@@ -267,16 +289,22 @@ return function(p1)
 			end
 			local Buffer = table.create(#Requests)
 			
-			for i, Request1 in Requests do
-				local Entry = Tbl[Request1.viewType]
+			for i, request1 in Requests do
+				local Entry = Tbl[request1.viewType]
 				local Item = Entry.items[Entry.last]
 				Entry.items[Entry.last] = nil
 				Entry.last -= 1
 				Tbl1[Item].active = true
 				Buffer[i] = Item
 				
-				if p6 ~= nil then
-					appendChange(p6, DiagnosticsModule.PoolAction.Acquire, Request1.viewType, 1, -1, 0)
+				if List ~= nil then
+					table.insert(List, {
+						DiagnosticsModule.PoolAction.Acquire,
+						request1.viewType,
+						1,
+						-1,
+						0
+					})
 				end
 			end
 			return { releasedCount = 0, acquired = Buffer }
@@ -284,14 +312,14 @@ return function(p1)
 	end
 	
 	return {
-		bind = function(p7)
-			-- upvalues: Flag (ref), Flag1 (ref), FFlagViewRecyclerReact084 (upval), Adapter (copy), uniformDirectReuse (copy), FFlagViewRecyclerReact08 (upval), p1 (copy), Tbl (copy), trimPoolExcess (copy), finalize (copy), EvictDestroyedVacancies (ref), exchangeWithoutCreation (copy), Frozen (upval), Tbl1 (copy), DiagnosticsModule (upval), poolFor (copy), appendChange (upval), validCapacity (upval)
+		bind = function(p5)
+			-- upvalues: Flag (ref), Flag1 (ref), FFlagViewRecyclerReact084 (upval), Adapter (copy), uniformDirectReuse (copy), FFlagViewRecyclerReact08 (upval), p1 (copy), Tbl (copy), trimPoolExcess (copy), finalize (copy), EvictDestroyedVacancies (ref), exchangeWithoutCreation (copy), Frozen (upval), Tbl1 (copy), DiagnosticsModule (upval), poolFor (copy)
 			assert(not Flag, "RecyclingScope: cannot bind after disposal")
 			assert(not Flag1, "RecyclingScope: cannot bind reentrantly")
-			local Capacity: number = p7.capacity
-			assert(validCapacity(Capacity), "RecyclingScope: capacity must be a non-negative integer")
-			local Releases = p7.releases
-			local Requests = p7.requests
+			local Capacity: number = p5.capacity
+			assert(Capacity == nil or Capacity >= 0 and Capacity % 1 == 0, "RecyclingScope: capacity must be a non-negative integer")
+			local Releases = p5.releases
+			local Requests = p5.requests
 			local UniformDirectReuseResult = nil
 			local v2 = nil
 			
@@ -299,11 +327,11 @@ return function(p1)
 				v2 = nil
 				
 				if Adapter.isDestroyed ~= nil then
-					for _, Releas in Releases do
-						if Adapter.isDestroyed(Releas) then
-							local v3 = v2 or {}
-							v3[Releas] = true
-							v2 = v3
+					for _, releas in Releases do
+						if Adapter.isDestroyed(releas) then
+							local V60 = v2 or {}
+							V60[releas] = true
+							v2 = V60
 						end
 					end
 				end
@@ -315,11 +343,11 @@ return function(p1)
 					v2 = nil
 					
 					if Adapter.isDestroyed ~= nil then
-						for _, Releas in Releases do
-							if Adapter.isDestroyed(Releas) then
-								local v4 = v2 or {}
-								v4[Releas] = true
-								v2 = v4
+						for _, releas1 in Releases do
+							if Adapter.isDestroyed(releas1) then
+								local V60 = v2 or {}
+								V60[releas1] = true
+								v2 = V60
 							end
 						end
 					end
@@ -337,63 +365,63 @@ return function(p1)
 				
 				if ExchangeWithoutCreationResult == nil then
 					Flag1 = true
-					local T2 = {}
-					local T3 = {}
+					local t = {}
+					local t1 = {}
 					
-					for _, Releas in Releases do
-						local Entry = Tbl1[Releas]
+					for _, releas2 in Releases do
+						local Entry = Tbl1[releas2]
 						
 						if Entry == nil or not Entry.active then
 							Flag1 = false
 							error("RecyclingScope: can only release an active view", 2)
 						end
-						if T3[Releas] then
+						if t1[releas2] then
 							Flag1 = false
 							error("RecyclingScope: cannot release one view more than once", 2)
 						end
-						T3[Releas] = true
+						t1[releas2] = true
 						
-						if not (if FFlagViewRecyclerReact084 then v2 ~= nil and v2[Releas] else FFlagViewRecyclerReact08) or not FFlagViewRecyclerReact084 and (v2 == nil or not v2[Releas]) then
-							local List = T2[Entry.viewType]
+						if not (if FFlagViewRecyclerReact084 then v2 ~= nil and v2[releas2] else FFlagViewRecyclerReact08) or not FFlagViewRecyclerReact084 and (v2 == nil or not v2[releas2]) then
+							local List = t[Entry.viewType]
 							
 							if List == nil then
 								List = {}
-								T2[Entry.viewType] = List
+								t[Entry.viewType] = List
 							end
-							table.insert(List, Releas)
+							table.insert(List, releas2)
 						end
 					end
-					local T1 = {}
-					local T4 = {}
-					local T5 = {}
-					local T6 = {}
+					local t2 = {}
+					local t3 = {}
+					local t4 = {}
+					local t5 = {}
 					local CreateResults = {}
-					local T7 = {}
+					local t6 = {}
 					local Success, Result = pcall(function()
-						-- upvalues: Requests (copy), T2 (copy), T4 (copy), T6 (copy), T1 (copy), Tbl (upval), T5 (copy), Adapter (upval), Tbl1 (upval), T7 (copy), CreateResults (copy)
-						for i, Request in Requests do
-							local Entry = T2[Request.viewType]
+						-- upvalues: Requests (copy), t (copy), t3 (copy), t5 (copy), t2 (copy), Tbl (upval), t4 (copy), Adapter (upval), Tbl1 (upval), t6 (copy), CreateResults (copy)
+						for i, request in Requests do
+							local Entry = t[request.viewType]
 							local Removed = if Entry == nil then nil else table.remove(Entry)
 							
 							if Removed ~= nil then
-								T4[i] = Removed
-								T6[Removed] = true
+								t3[i] = Removed
+								t5[Removed] = true
 								continue
 							end
-							local Entry1 = T1[Request.viewType]
+							local Entry1 = t2[request.viewType]
 							
 							if Entry1 == nil then
-								local Entry11 = Tbl[Request.viewType]
+								local Entry11 = Tbl[request.viewType]
 								Entry1 = if Entry11 == nil then 0 else Entry11.last - Entry11.first + 1
 							end
 							if Entry1 > 0 then
-								T1[Request.viewType] = Entry1 - 1
-								T5[i] = true
+								t2[request.viewType] = Entry1 - 1
+								t4[i] = true
 							else
-								T1[Request.viewType] = 0
-								local NewAdapter = Adapter.create(Request.viewType)
-								assert(Tbl1[NewAdapter] == nil and not T7[NewAdapter], "RecyclingScope: create must return a new view")
-								T7[NewAdapter] = true
+								t2[request.viewType] = 0
+								local NewAdapter = Adapter.create(request.viewType)
+								assert(Tbl1[NewAdapter] == nil and not t6[NewAdapter], "RecyclingScope: create must return a new view")
+								t6[NewAdapter] = true
 								CreateResults[i] = NewAdapter
 							end
 						end
@@ -404,126 +432,185 @@ return function(p1)
 						Flag1 = false
 						error(Result, 0)
 					end
-					local Data = {
+					local config = {
 						releasedCount = 0,
 						acquired = if #Requests == 0 then Frozen else table.create(#Requests)
 					}
-					local T8 = if p1.onPoolChanged == nil then nil else {}
+					local T1 = if p1.onPoolChanged == nil then nil else {}
 					local List1 = {}
 					
-					for _, Releas in Releases do
+					for _, releas3 in Releases do
 						if FFlagViewRecyclerReact084 then
-							if v2 ~= nil and v2[Releas] then
-								local Entry = Tbl1[Releas]
-								Tbl1[Releas] = nil
-								table.insert(List1, Releas)
+							if v2 == nil or not v2[releas3] then
+								local Entry = t5[releas3]
+								local Entry2 = nil
 								
-								if T8 ~= nil then
-									appendChange(T8, DiagnosticsModule.PoolAction.Evict, Entry.viewType, -1, 0, -1)
+								if not Entry then
+									Entry2 = Tbl1[releas3]
+									Entry2.active = false
+									local Pool = Entry2.pool
+									Pool.last += 1
+									Pool.items[Pool.last] = releas3
+									config.releasedCount += 1
+									Entry = T1 == nil
 								end
-							elseif not T6[Releas] then
-								local Entry = Tbl1[Releas]
-								Entry.active = false
-								local Pool = Entry.pool
-								Pool.last += 1
-								Pool.items[Pool.last] = Releas
-								Data.releasedCount += 1
+								if not Entry then
+									table.insert(T1, {
+										DiagnosticsModule.PoolAction.Release,
+										Entry2.viewType,
+										-1,
+										1,
+										0
+									})
+								end
+							else
+								local Entry1 = Tbl1[releas3]
+								Tbl1[releas3] = nil
+								table.insert(List1, releas3)
 								
-								if T8 ~= nil then
-									appendChange(T8, DiagnosticsModule.PoolAction.Release, Entry.viewType, -1, 1, 0)
+								if T1 ~= nil then
+									table.insert(T1, {
+										DiagnosticsModule.PoolAction.Evict,
+										Entry1.viewType,
+										-1,
+										0,
+										-1
+									})
+									continue
 								end
 							end
 						else
 							if FFlagViewRecyclerReact08 then
-								if v2 ~= nil and v2[Releas] then
-									local Entry = Tbl1[Releas]
-									Tbl1[Releas] = nil
-									table.insert(List1, Releas)
+								if v2 == nil or not v2[releas3] then
+									local Entry4 = t5[releas3]
+									local Entry6 = nil
 									
-									if T8 ~= nil then
-										appendChange(T8, DiagnosticsModule.PoolAction.Evict, Entry.viewType, -1, 0, -1)
+									if not Entry4 then
+										Entry6 = Tbl1[releas3]
+										Entry6.active = false
+										local Pool = Entry6.pool
+										Pool.last += 1
+										Pool.items[Pool.last] = releas3
+										config.releasedCount += 1
+										Entry4 = T1 == nil
 									end
-								elseif not T6[Releas] then
-									local Entry = Tbl1[Releas]
-									Entry.active = false
-									local Pool = Entry.pool
-									Pool.last += 1
-									Pool.items[Pool.last] = Releas
-									Data.releasedCount += 1
+									if not Entry4 then
+										table.insert(T1, {
+											DiagnosticsModule.PoolAction.Release,
+											Entry6.viewType,
+											-1,
+											1,
+											0
+										})
+									end
+								else
+									local Entry5 = Tbl1[releas3]
+									Tbl1[releas3] = nil
+									table.insert(List1, releas3)
 									
-									if T8 ~= nil then
-										appendChange(T8, DiagnosticsModule.PoolAction.Release, Entry.viewType, -1, 1, 0)
+									if T1 ~= nil then
+										table.insert(T1, {
+											DiagnosticsModule.PoolAction.Evict,
+											Entry5.viewType,
+											-1,
+											0,
+											-1
+										})
+										continue
 									end
 								end
-							elseif not T6[Releas] then
-								local Entry = Tbl1[Releas]
-								Entry.active = false
-								local Pool = Entry.pool
-								Pool.last += 1
-								Pool.items[Pool.last] = Releas
-								Data.releasedCount += 1
+							else
+								local Entry3 = t5[releas3]
+								local Entry7 = nil
 								
-								if T8 ~= nil then
-									appendChange(T8, DiagnosticsModule.PoolAction.Release, Entry.viewType, -1, 1, 0)
+								if not Entry3 then
+									Entry7 = Tbl1[releas3]
+									Entry7.active = false
+									local Pool = Entry7.pool
+									Pool.last += 1
+									Pool.items[Pool.last] = releas3
+									config.releasedCount += 1
+									Entry3 = T1 == nil
+								end
+								if not Entry3 then
+									table.insert(T1, {
+										DiagnosticsModule.PoolAction.Release,
+										Entry7.viewType,
+										-1,
+										1,
+										0
+									})
 								end
 							end
 						end
 					end
-					for i, Request in Requests do
-						local Entry = T4[i]
+					for i, request in Requests do
+						local Entry8 = t3[i]
 						
-						if Entry == nil and T5[i] then
-							local Entry1 = Tbl[Request.viewType]
-							Entry = Entry1.items[Entry1.last]
-							Entry1.items[Entry1.last] = nil
-							Entry1.last -= 1
-							Tbl1[Entry].active = true
+						if Entry8 == nil and t4[i] then
+							local Entry9 = Tbl[request.viewType]
+							Entry8 = Entry9.items[Entry9.last]
+							Entry9.items[Entry9.last] = nil
+							Entry9.last -= 1
+							Tbl1[Entry8].active = true
 							
-							if T8 ~= nil then
-								appendChange(T8, DiagnosticsModule.PoolAction.Acquire, Request.viewType, 1, -1, 0)
+							if T1 ~= nil then
+								table.insert(T1, {
+									DiagnosticsModule.PoolAction.Acquire,
+									request.viewType,
+									1,
+									-1,
+									0
+								})
 							end
-						elseif Entry == nil then
-							Entry = CreateResults[i]
-							Tbl1[Entry] = {
+						elseif Entry8 == nil then
+							Entry8 = CreateResults[i]
+							Tbl1[Entry8] = {
 								active = true,
-								viewType = Request.viewType,
-								pool = poolFor(Request.viewType)
+								viewType = request.viewType,
+								pool = poolFor(request.viewType)
 							}
 							
-							if T8 ~= nil then
-								appendChange(T8, DiagnosticsModule.PoolAction.Create, Request.viewType, 1, 0, 1)
+							if T1 ~= nil then
+								table.insert(T1, {
+									DiagnosticsModule.PoolAction.Create,
+									request.viewType,
+									1,
+									0,
+									1
+								})
 							end
 						end
-						table.insert(Data.acquired, Entry)
+						table.insert(config.acquired, Entry8)
 					end
-					local Capacity1 = p7.capacity
+					local Capacity1 = p5.capacity
 					
 					if Capacity1 ~= nil then
-						for _, Value2 in Tbl do
-							trimPoolExcess(Value2, Capacity1, List1, T8)
+						for _, value2 in Tbl do
+							trimPoolExcess(value2, Capacity1, List1, T1)
 						end
 					end
 					local List2 = {}
 					
-					for _, CreateResult in CreateResults do
-						table.insert(List2, CreateResult)
+					for _, createResult in CreateResults do
+						table.insert(List2, createResult)
 					end
-					local FinalizeResult3, FinalizeResult2_2 = finalize(T8, List1, List2)
+					local FinalizeResult3, FinalizeResult2_2 = finalize(T1, List1, List2)
 					Flag1 = false
 					
 					if not FinalizeResult3 then
 						error(FinalizeResult2_2, 0)
 					end
-					return Data
+					return config
 				else
 					local Frozen1 = Frozen
-					local Capacity2 = p7.capacity
+					local Capacity2 = p5.capacity
 					
 					if Capacity2 ~= nil then
 						Frozen1 = {}
 						
-						for _, Value1 in Tbl do
-							trimPoolExcess(Value1, Capacity2, Frozen1, T)
+						for _, value1 in Tbl do
+							trimPoolExcess(value1, Capacity2, Frozen1, T)
 						end
 					end
 					Flag1 = true
@@ -536,18 +623,17 @@ return function(p1)
 					return ExchangeWithoutCreationResult
 				end
 			else
-				local Capacity3 = p7.capacity
+				local Capacity3 = p5.capacity
 				
 				if Capacity3 ~= nil then
-					local T = {}
-					local T1 = if p1.onPoolChanged == nil then nil else {}
-					
-					for _, Value in Tbl do
-						trimPoolExcess(Value, Capacity3, T, T1)
+					local t = {}
+					local T = if p1.onPoolChanged == nil then nil else {}
+					for _, value in Tbl do
+						trimPoolExcess(value, Capacity3, t, T)
 					end
-					if #T > 0 then
+					if #t > 0 then
 						Flag1 = true
-						local FinalizeResult, FinalizeResult2 = finalize(T1, T, nil)
+						local FinalizeResult, FinalizeResult2 = finalize(T, t, nil)
 						Flag1 = false
 						
 						if not FinalizeResult then
@@ -559,18 +645,17 @@ return function(p1)
 			end
 		end,
 		dispose = function()
-			-- upvalues: Flag (ref), Flag1 (ref), p1 (copy), Tbl1 (copy), Tbl (copy), DiagnosticsModule (upval), finalize (copy), appendChange (upval)
+			-- upvalues: Flag (ref), Flag1 (ref), p1 (copy), Tbl1 (copy), Tbl (copy), DiagnosticsModule (upval), finalize (copy)
 			if Flag then return end
 			assert(not Flag1, "RecyclingScope: cannot dispose during bind")
 			Flag = true
 			local List = {}
 			local T = if p1.onPoolChanged == nil then nil else {}
-			
-			for i, Value in Tbl1 do
+			for i, value in Tbl1 do
 				table.insert(List, i)
 				
 				if T ~= nil then
-					table.insert(T, { viewType = Value.viewType, occupied = Value.active })
+					table.insert(T, { viewType = value.viewType, occupied = value.active })
 				end
 			end
 			table.clear(Tbl1)
@@ -578,8 +663,14 @@ return function(p1)
 			local Buffer = if T == nil then nil else table.create(#List)
 			
 			if Buffer ~= nil then
-				for _, Value in T do
-					appendChange(Buffer, DiagnosticsModule.PoolAction.Evict, Value.viewType, if Value.occupied then -1 else 0, if Value.occupied then 0 else -1, -1)
+				for _, value1 in T do
+					table.insert(Buffer, {
+						DiagnosticsModule.PoolAction.Evict,
+						value1.viewType,
+						if value1.occupied then -1 else 0,
+						if value1.occupied then 0 else -1,
+						-1
+					})
 				end
 			end
 			local FinalizeResult, FinalizeResult2 = finalize(Buffer, List, nil)

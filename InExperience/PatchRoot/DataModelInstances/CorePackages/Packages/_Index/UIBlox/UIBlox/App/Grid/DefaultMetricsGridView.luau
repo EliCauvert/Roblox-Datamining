@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local CryoModule = require(Parent1.Cryo)
@@ -9,10 +6,10 @@ local TModule = require(Parent1.t)
 local GridViewModule = require(Parent.GridView)
 
 local function validateWindowHeight(Props)
-	if Props.windowHeight ~= nil and Props.maxHeight < Props.windowHeight then
-		return false, ("windowHeight must be less than or equal to maxHeight\nmaxHeight: %f\nwindowHeight: %f"):format(Props.maxHeight, Props.windowHeight)
-	else
+	if Props.windowHeight == nil or Props.maxHeight >= Props.windowHeight then
 		return true
+	else
+		return false, ("windowHeight must be less than or equal to maxHeight\nmaxHeight: %f\nwindowHeight: %f"):format(Props.maxHeight, Props.windowHeight)
 	end
 end
 
@@ -37,7 +34,7 @@ DefaultMetricsGridView.validateProps = TModule.strictInterface({
 	defaultChildIndex = TModule.optional(TModule.numberMin(1)),
 	isRoactGamepadEnabled = TModule.optional(TModule.boolean)
 })
-DefaultMetricsGridView.defaultProps = { maxHeight = math.huge, isRoactGamepadEnabled = true }
+DefaultMetricsGridView.defaultProps = { maxHeight = 1e999, isRoactGamepadEnabled = true }
 
 function DefaultMetricsGridView.init(p1)
 	-- upvalues: RoactModule (copy)
@@ -50,13 +47,12 @@ function DefaultMetricsGridView.render(p1)
 	-- upvalues: validateWindowHeight (copy), RoactModule (copy), GridViewModule (copy)
 	assert(validateWindowHeight(p1.props))
 	local ItemMetrics = p1.props.getItemMetrics(p1.state.containerWidth, p1.props.itemPadding.X)
-	local ItemHeight: number = p1.props.getItemHeight(ItemMetrics.itemWidth)
 	
 	return RoactModule.createElement(GridViewModule, {
 		renderItem = p1.props.renderItem,
 		windowHeight = p1.props.windowHeight,
 		maxHeight = p1.props.maxHeight,
-		itemSize = Vector2.new(math.max(0, ItemMetrics.itemWidth), (math.max(0, ItemHeight))),
+		itemSize = Vector2.new(math.max(0, ItemMetrics.itemWidth), (math.max(0, (p1.props.getItemHeight(ItemMetrics.itemWidth))))),
 		itemPadding = p1.props.itemPadding,
 		items = p1.props.items,
 		LayoutOrder = p1.props.LayoutOrder,

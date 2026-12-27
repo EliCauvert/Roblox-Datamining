@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local FoundationModule = require(AvatarWorkshop.Parent.Foundation)
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local ScreensModule = require(AvatarWorkshop.Navigation.Screens)
-local IconName = FoundationModule.Enums.IconName
+local IconName = require(AvatarWorkshop.Parent.Foundation).Enums.IconName
 local Inventory = ScreensModule.Inventory
 
 return {

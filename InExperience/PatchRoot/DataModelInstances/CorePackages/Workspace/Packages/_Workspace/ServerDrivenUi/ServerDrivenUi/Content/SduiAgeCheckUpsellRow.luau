@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local IXPService = game:GetService("IXPService")
+﻿local IXPService = game:GetService("IXPService")
 local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -23,9 +20,5 @@ return ReactModule.memo(function(p1)
 			end
 		end, { UseSignalStateResult })
 	end
-	if UseSignalStateResult then
-		return nil
-	else
-		return ReactModule.createElement(SduiContentRow, p1)
-	end
+	return if UseSignalStateResult then nil else ReactModule.createElement(SduiContentRow, p1)
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
@@ -13,7 +10,7 @@ local Cryo = DependenciesModule.Cryo
 local TimeTrigger = DependenciesModule.ToastNotificationProtocolEnums.TimeTrigger
 local FFlagFriendshipNotifsUseSendrExperiment = require(Parent1.SharedFlags).FFlagFriendshipNotifsUseSendrExperiment
 
-local function v11(List, p1) --[[ Line: 43 | Recovered 1 call inlined by the compiler ]]
+local function _(List, p1)
 	if List then
 		table.insert(List, p1)
 		
@@ -23,12 +20,11 @@ local function v11(List, p1) --[[ Line: 43 | Recovered 1 call inlined by the com
 	end
 end
 
-local function v12(VisualItems): string --[[ Line: 55 | Recovered 1 call inlined by the compiler ]]
+local _ = function(VisualItems): string
 	return if VisualItems.button == nil then if VisualItems.textBody == nil then if VisualItems.thumbnail == nil then if VisualItems.metaAction == nil then if VisualItems.singleMetaAction == nil then "unknown" else "singleMetaAction" else "metaAction" else "thumbnail" else "textBody" else "button"
 end
 
 local function v13(State)
-	-- upvalues: v11 (copy), v12 (copy)
 	if not State then
 		return nil
 	end
@@ -40,14 +36,21 @@ local function v13(State)
 		singleMetaAction = nil
 	}
 	
-	for _, VisualItem in ipairs(State.visualItems) do
-		local Str: string = v12(VisualItem)
+	for _, visualItem in ipairs(State.visualItems) do
+		local Unknown: string = if visualItem.button == nil then if visualItem.textBody == nil then if visualItem.thumbnail == nil then if visualItem.metaAction == nil then if visualItem.singleMetaAction == nil then "unknown" else "singleMetaAction" else "metaAction" else "thumbnail" else "textBody" else "button"
 		
-		if Str ~= "unknown" then
-			local VisualItem1 = VisualItems[Str]
-			local VisualItemEntry = VisualItem[Str]
-			local v1 = v11(VisualItem1, VisualItemEntry)
-			VisualItems[Str] = v1
+		if Unknown ~= "unknown" then
+			local List = VisualItems[Unknown]
+			local VisualItemEntry = visualItem[Unknown]
+			local List1 = nil
+			
+			if List then
+				table.insert(List, VisualItemEntry)
+				List1 = List
+			else
+				List1 = { VisualItemEntry }
+			end
+			VisualItems[Unknown] = List1
 		end
 	end
 	return {
@@ -58,28 +61,28 @@ local function v13(State)
 	}
 end
 
-local PositionConfig = {
+local config = {
 	positionX = 1,
 	positionXOffset = -5,
 	positionY = 0,
 	anchorX = 1,
 	anchorY = 0
 }
-local PositionConfig1 = {
+local config1 = {
 	positionX = 1,
 	positionXOffset = 20,
 	positionY = 0,
 	anchorX = 0,
 	anchorY = 0
 }
-local PositionConfig2 = {
+local config2 = {
 	positionX = 0.5,
 	positionXOffset = 0,
 	positionY = 0,
 	anchorX = 0.5,
 	anchorY = 0
 }
-local PositionConfig3 = {
+local config3 = {
 	positionX = 0.5,
 	positionXOffset = 0,
 	positionY = 0,
@@ -88,73 +91,58 @@ local PositionConfig3 = {
 }
 local _Vector2 = Vector2.new(800, 600)
 
-local function v19(p1) --[[ Line: 159 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: ConstantsModule (copy)
 	return p1.Y * (ConstantsModule.FRRToastPosition.NotificationFrameTopScale + ConstantsModule.FRRToastPosition.NotificationFrameHeightScale) - ConstantsModule.FRRToastPosition.NotificationRightInset
 end
 
-local function v20(p1)
-	-- upvalues: ConstantsModule (copy), v19 (copy)
-	return -ConstantsModule.FRRToastPosition.NotificationRightInset, v19(p1) - p1.Y
+local function v20(Vector)
+	-- upvalues: ConstantsModule (copy)
+	return -ConstantsModule.FRRToastPosition.NotificationRightInset, Vector.Y * (ConstantsModule.FRRToastPosition.NotificationFrameTopScale + ConstantsModule.FRRToastPosition.NotificationFrameHeightScale) - ConstantsModule.FRRToastPosition.NotificationRightInset - Vector.Y
 end
 
-local function v21(p1, p2, p3)
-	-- upvalues: ConstantsModule (copy), v19 (copy)
-	local PositionYOffset = v19(p3) - p3.Y
-	local PositionInfo = {
+local function v21(p1, p2, Vector)
+	-- upvalues: ConstantsModule (copy)
+	local YDelta = Vector.Y * (ConstantsModule.FRRToastPosition.NotificationFrameTopScale + ConstantsModule.FRRToastPosition.NotificationFrameHeightScale) - ConstantsModule.FRRToastPosition.NotificationRightInset - Vector.Y
+	local config = {
 		positionX = 1,
 		positionY = 1,
 		anchorX = 1,
 		anchorY = 1,
 		positionXOffset = -ConstantsModule.FRRToastPosition.NotificationRightInset,
-		positionYOffset = PositionYOffset
+		positionYOffset = YDelta
 	}
-	local PositionInfo1 = {
+	local config1 = {
 		positionX = 1,
 		positionXOffset = 20,
 		positionY = 1,
 		anchorX = 0,
 		anchorY = 1,
-		positionYOffset = PositionYOffset
+		positionYOffset = YDelta
 	}
 	
-	return if p1 then PositionInfo elseif p2 then PositionInfo else PositionInfo1
+	return if p1 then config elseif p2 then config else config1
 end
 
 return {
 	calculateToastPosition = function(p1, p2, PositionYOffset, p3, p4, p5)
-		-- upvalues: FFlagFriendshipNotifsUseSendrExperiment (copy), _Vector2 (copy), v21 (copy), GuiService (copy), Cryo (copy), PositionConfig (copy), PositionConfig2 (copy), PositionConfig1 (copy), PositionConfig3 (copy)
+		-- upvalues: FFlagFriendshipNotifsUseSendrExperiment (copy), _Vector2 (copy), v21 (copy), GuiService (copy), Cryo (copy), config (copy), config2 (copy), config1 (copy), config3 (copy)
 		if FFlagFriendshipNotifsUseSendrExperiment and p4 == "legacyBottomRight" then
 			return (v21(p1, p3, p5 or (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or _Vector2)))
-		end
-		local GuiInset = if GuiService then GuiService:GetGuiInset() else Vector2.new(0, 0)
-		local NewY: number = if GuiService then GuiInset.Y + 20 else 60
-		
-		if p1 then
-			if p2 then
-				return Cryo.Dictionary.union(PositionConfig, { positionYOffset = PositionYOffset })
-			else
-				return Cryo.Dictionary.union(PositionConfig2, { positionYOffset = PositionYOffset + GuiInset.Y })
-			end
-		elseif p2 then
-			if p3 then
-				return Cryo.Dictionary.union(PositionConfig, { positionYOffset = PositionYOffset })
-			else
-				return Cryo.Dictionary.union(PositionConfig1, { positionYOffset = PositionYOffset })
-			end
-		elseif p3 then
-			return Cryo.Dictionary.union(PositionConfig2, { positionYOffset = PositionYOffset + GuiInset.Y })
 		else
-			return Cryo.Dictionary.union(PositionConfig3, { positionYOffset = -1 * NewY })
+			local GuiInset = if GuiService then GuiService:GetGuiInset() else Vector2.new(0, 0)
+			local NewY: number = if GuiService then GuiInset.Y + 20 else 60
+			
+			return if p1 then if p2 then Cryo.Dictionary.union(config, { positionYOffset = PositionYOffset }) else Cryo.Dictionary.union(config2, { positionYOffset = PositionYOffset + GuiInset.Y }) elseif p2 then if p3 then Cryo.Dictionary.union(config, { positionYOffset = PositionYOffset }) else Cryo.Dictionary.union(config1, { positionYOffset = PositionYOffset }) elseif p3 then Cryo.Dictionary.union(config2, { positionYOffset = PositionYOffset + GuiInset.Y }) else Cryo.Dictionary.union(config3, { positionYOffset = -1 * NewY })
 		end
 	end,
 	getNotificationScript2LegacyToastOffsets = if FFlagFriendshipNotifsUseSendrExperiment then v20 else nil,
 	calculateTimeRemaining = function(TimerFromCardData, p1, p2): number
 		-- upvalues: TimeTrigger (copy)
-		local p3 = p1 or DateTime.now().UnixTimestampMillis
-		local p4 = p2 or DateTime.now().UnixTimestampMillis
+		local P24 = p1 or DateTime.now().UnixTimestampMillis
+		local P25 = p2 or DateTime.now().UnixTimestampMillis
 		
-		return (math.max(if TimerFromCardData.trigger == TimeTrigger.OnReceive then TimerFromCardData.timespanMs - (DateTime.now().UnixTimestampMillis - p3) elseif TimerFromCardData.trigger == TimeTrigger.OnDisplay then TimerFromCardData.timespanMs - (DateTime.now().UnixTimestampMillis - p4) else 0, 0))
+		return (math.max(if TimerFromCardData.trigger == TimeTrigger.OnReceive then TimerFromCardData.timespanMs - (DateTime.now().UnixTimestampMillis - P24) elseif TimerFromCardData.trigger == TimeTrigger.OnDisplay then TimerFromCardData.timespanMs - (DateTime.now().UnixTimestampMillis - P25) else 0, 0))
 	end,
 	getDeviceOrientation = function(Vector)
 		-- upvalues: TypeModule (copy)
@@ -162,19 +150,11 @@ return {
 	end,
 	getNotificationSize = function(p1, p2: number): UDim2
 		-- upvalues: ConstantsModule (copy)
-		if p2 < ConstantsModule.FullWidthDeviceThreshold then
-			return UDim2.new(0, p2 - 24, 0, 0)
-		elseif not p1 then
-			return UDim2.new(0, ConstantsModule.InAppToastWidth, 0, 0)
-		elseif p2 < ConstantsModule.CompactCardThreashold then
-			return UDim2.new(0, ConstantsModule.InExperienceToastWidth, 0, 0)
-		else
-			return UDim2.new(0, ConstantsModule.InAppToastWidth, 0, 0)
-		end
+		return if p2 < ConstantsModule.FullWidthDeviceThreshold then UDim2.new(0, p2 - 24, 0, 0) elseif p1 and p2 < ConstantsModule.CompactCardThreashold then UDim2.new(0, ConstantsModule.InExperienceToastWidth, 0, 0) else UDim2.new(0, ConstantsModule.InAppToastWidth, 0, 0)
 	end,
 	marshalNotificationData = function(p1)
 		-- upvalues: v13 (copy)
-		local Data = {
+		local config = {
 			currentState = p1.content.currentState,
 			notificationType = p1.content.notificationType,
 			id = p1.content.id,
@@ -187,9 +167,9 @@ return {
 		}
 		
 		if p1.content.states then
-			Data.state = v13(p1.content.states[p1.content.currentState])
+			config.state = v13(p1.content.states[p1.content.currentState])
 		end
-		return Data
+		return config
 	end,
 	isToastToRight = function(Landscape): boolean
 		-- upvalues: TypeModule (copy)

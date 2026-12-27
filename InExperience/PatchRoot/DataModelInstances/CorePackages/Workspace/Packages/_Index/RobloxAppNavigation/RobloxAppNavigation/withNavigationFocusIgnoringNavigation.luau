@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("RobloxAppNavigation").Parent
+﻿local Parent = script:FindFirstAncestor("RobloxAppNavigation").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local TutilsModule = require(Parent.tutils)
-local Flags = { navigation = true }
+local config = { navigation = true }
 
 local function arePropsEqualIgnoringNavigation(p1, p2)
-	-- upvalues: TutilsModule (copy), Flags (copy)
-	return TutilsModule.shallowEqual(p1, p2, Flags)
+	-- upvalues: TutilsModule (copy), config (copy)
+	return TutilsModule.shallowEqual(p1, p2, config)
 end
 
 return function(p1)

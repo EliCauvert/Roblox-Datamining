@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.4ms ]]
-
-local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
+﻿local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
 local Parent = StreamNotifications.Parent
 local ReactModule = require(Parent.React)
 local StreamNotificationsModule = require(StreamNotifications.StreamNotifications)
@@ -43,13 +40,13 @@ local FFlagPauseScrollAwayForNotificationsDropdown = SharedFlagsModule.FFlagPaus
 local VisibilityControl = require(Parent.AppNavBar).VisibilityControl
 local IconsCommonNotificationOff = Images["icons/common/notificationOff"]
 
-local function GetIsFriendCommunicationRestricted(): boolean --[[ Line: 50 | Recovered 3 calls inlined by the compiler ]]
+local function _(): boolean
 	-- upvalues: ThirdPartyUserService (copy)
 	return ThirdPartyUserService and (ThirdPartyUserService:IsChatRestrictionSupported() and ThirdPartyUserService.FriendCommunicationRestrictionStatus ~= Enum.ChatRestrictionStatus.NotRestricted)
 end
 
 local function v37(p1)
-	-- upvalues: ReactModule (copy), FFlagStreamNotificationDropdownSingleOwner (copy), FFlagStreamNotificationDropdownFocusedOwner (copy), HttpService (copy), StreamNotificationStoreModule (copy), FFlagEnableNotificationsDeeplink (copy), UseSignalStateFunction (copy), StreamNotificationDropdownExperimentationModule (copy), UseTokensFunction (copy), FFlagStreamNotificationBellEntryPoint (copy), FFlagSignalsNavP3bTopBar (copy), NotificationHelper (copy), EventStream (copy), AnalyticsConstantsModule (copy), ConstantsModule (copy), StreamNotificationsModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FFlagPauseScrollAwayForNotificationsDropdown (copy), GetFFlagNotificationsComplianceShouldRestrictStreamFunction (copy), IsAppNavEnabledFunction (copy), VisibilityControl (copy), ThirdPartyUserService (copy), IxpHelper (copy), GetFStringNotificationsStreamNotificationUXLayerFunction (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FoundationModule (copy), Popover (copy), PopoverSide (copy), PopoverAlign (copy), IconsCommonNotificationOff (copy), UtilityActionIcon (copy), IconButton (copy), IconSize (copy), Badge (copy), BadgeVariant (copy), GetIsFriendCommunicationRestricted (copy)
+	-- upvalues: ReactModule (copy), FFlagStreamNotificationDropdownSingleOwner (copy), FFlagStreamNotificationDropdownFocusedOwner (copy), HttpService (copy), StreamNotificationStoreModule (copy), FFlagEnableNotificationsDeeplink (copy), UseSignalStateFunction (copy), StreamNotificationDropdownExperimentationModule (copy), UseTokensFunction (copy), FFlagStreamNotificationBellEntryPoint (copy), FFlagSignalsNavP3bTopBar (copy), NotificationHelper (copy), EventStream (copy), AnalyticsConstantsModule (copy), ConstantsModule (copy), StreamNotificationsModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FFlagPauseScrollAwayForNotificationsDropdown (copy), GetFFlagNotificationsComplianceShouldRestrictStreamFunction (copy), IsAppNavEnabledFunction (copy), VisibilityControl (copy), ThirdPartyUserService (copy), IxpHelper (copy), GetFStringNotificationsStreamNotificationUXLayerFunction (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FoundationModule (copy), Popover (copy), PopoverSide (copy), PopoverAlign (copy), IconsCommonNotificationOff (copy), UtilityActionIcon (copy), IconButton (copy), IconSize (copy), Badge (copy), BadgeVariant (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local Current = nil
 	
@@ -93,8 +90,12 @@ local function v37(p1)
 				if UseStateResult1 then
 					StreamNotificationStoreModule.setActiveBellId(nil)
 					StreamNotificationStoreModule.setStreamPresented(false)
+					
+					return
 				else
 					StreamNotificationStoreModule.setActiveBellId(StreamNotificationStoreModule.PrimaryBellId)
+					
+					return
 				end
 			elseif not FFlagEnableNotificationsDeeplink and UseStateResult then
 				UseStateResult2(false)
@@ -107,31 +108,27 @@ local function v37(p1)
 			UseStateResult
 		})
 	end
-	local function readEntryPoint() --[[ Line: 150 | Recovered 3 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: FFlagStreamNotificationBellEntryPoint (upval), FFlagSignalsNavP3bTopBar (upval), p1 (copy)
 		return if FFlagStreamNotificationBellEntryPoint then if FFlagSignalsNavP3bTopBar and p1.getEntryPoint then p1.getEntryPoint() else p1.entryPoint else nil
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: Number (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval), ConstantsModule (upval), FFlagStreamNotificationBellEntryPoint (upval), FFlagSignalsNavP3bTopBar (upval), p1 (copy), readEntryPoint (copy)
+		-- upvalues: Number (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval), ConstantsModule (upval), FFlagStreamNotificationBellEntryPoint (upval), FFlagSignalsNavP3bTopBar (upval), p1 (copy)
 		if Number > 0 then
 			NotificationHelper.fireEvent(EventStream, AnalyticsConstantsModule.Context.seen, AnalyticsConstantsModule.EventNames.openCTAShown, {
 				count = Number,
 				sendrVersion = ConstantsModule.SENDRVersion,
-				entryPoint = readEntryPoint()
+				entryPoint = if FFlagStreamNotificationBellEntryPoint then if FFlagSignalsNavP3bTopBar and p1.getEntryPoint then p1.getEntryPoint() else p1.entryPoint else nil
 			})
 		end
 	end, { Number })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: IsOpen (ref), ReactModule (upval), StreamNotificationsModule (upval), FFlagEnableNotificationsDeeplink (upval), StreamNotificationStoreModule (upval), UseStateResult2 (copy), FFlagKeepSideSheetOpenBesideMenu (upval), p1 (copy)
-		if IsOpen then
-			return ReactModule.createElement(StreamNotificationsModule, {
-				displayStream = if FFlagEnableNotificationsDeeplink then StreamNotificationStoreModule.setStreamPresented else UseStateResult2,
-				displayOrder = if FFlagKeepSideSheetOpenBesideMenu then p1.displayOrder else nil
-			})
-		else
-			return nil
-		end
+		return if IsOpen then ReactModule.createElement(StreamNotificationsModule, {
+			displayStream = if FFlagEnableNotificationsDeeplink then StreamNotificationStoreModule.setStreamPresented else UseStateResult2,
+			displayOrder = if FFlagKeepSideSheetOpenBesideMenu then p1.displayOrder else nil
+		}) else nil
 	end, {
 		IsOpen,
 		if FFlagKeepSideSheetOpenBesideMenu then p1.displayOrder else nil
@@ -142,21 +139,17 @@ local function v37(p1)
 		local NoShouldRestrictStream: boolean = IsOpen and (DropdownEnabled and (IsAppNavEnabledFunction() and not ShouldRestrictStream))
 		ReactModule.useEffect(function()
 			-- upvalues: NoShouldRestrictStream (copy), VisibilityControl (upval)
-			if NoShouldRestrictStream then
-				return VisibilityControl.pause()
-			else
-				return nil
-			end
+			return if NoShouldRestrictStream then VisibilityControl.pause() else nil
 		end, { NoShouldRestrictStream })
 	end
 	if GetFFlagNotificationsComplianceShouldRestrictStreamFunction() and p1.shouldRestrictStream then
 		return nil
 	end
-	local IsFriendCommunicationRestricted: boolean = GetIsFriendCommunicationRestricted()
-	local Number1 = if IsFriendCommunicationRestricted then nil elseif Number > 0 then Number else nil
+	local IsNotFriendCommunicationRestrictionStatusMatch: boolean = ThirdPartyUserService and (ThirdPartyUserService:IsChatRestrictionSupported() and ThirdPartyUserService.FriendCommunicationRestrictionStatus ~= Enum.ChatRestrictionStatus.NotRestricted)
+	local Number1 = if IsNotFriendCommunicationRestrictionStatusMatch then nil elseif Number > 0 then Number else nil
 	
 	local function onBellActivated()
-		-- upvalues: StreamNotificationDropdownExperimentationModule (upval), IxpHelper (upval), GetFStringNotificationsStreamNotificationUXLayerFunction (upval), DropdownEnabled (copy), FFlagEnableNotificationsDeeplink (upval), FFlagStreamNotificationDropdownSingleOwner (upval), StreamNotificationStoreModule (upval), IsOpen (ref), Current (ref), UseStateResult2 (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval), Number (copy), ConstantsModule (upval), FFlagStreamNotificationBellEntryPoint (upval), FFlagSignalsNavP3bTopBar (upval), p1 (copy), readEntryPoint (copy)
+		-- upvalues: StreamNotificationDropdownExperimentationModule (upval), IxpHelper (upval), GetFStringNotificationsStreamNotificationUXLayerFunction (upval), DropdownEnabled (copy), FFlagEnableNotificationsDeeplink (upval), FFlagStreamNotificationDropdownSingleOwner (upval), StreamNotificationStoreModule (upval), IsOpen (ref), Current (ref), UseStateResult2 (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval), Number (copy), ConstantsModule (upval), FFlagStreamNotificationBellEntryPoint (upval), FFlagSignalsNavP3bTopBar (upval), p1 (copy)
 		StreamNotificationDropdownExperimentationModule.logExposure()
 		IxpHelper.logUserLayerExposure(GetFStringNotificationsStreamNotificationUXLayerFunction())
 		
@@ -177,7 +170,7 @@ local function v37(p1)
 				NotificationHelper.fireEvent(EventStream, AnalyticsConstantsModule.Context.click, AnalyticsConstantsModule.EventNames.openContent, {
 					countOfUnreadNotification = Number,
 					sendrVersion = ConstantsModule.SENDRVersion,
-					entryPoint = readEntryPoint()
+					entryPoint = if FFlagStreamNotificationBellEntryPoint then if FFlagSignalsNavP3bTopBar and p1.getEntryPoint then p1.getEntryPoint() else p1.entryPoint else nil
 				})
 			end
 		else
@@ -192,7 +185,7 @@ local function v37(p1)
 			NotificationHelper.fireEvent(EventStream, AnalyticsConstantsModule.Context.click, AnalyticsConstantsModule.EventNames.openContent, {
 				countOfUnreadNotification = Number,
 				sendrVersion = ConstantsModule.SENDRVersion,
-				entryPoint = readEntryPoint()
+				entryPoint = if FFlagStreamNotificationBellEntryPoint then if FFlagSignalsNavP3bTopBar and p1.getEntryPoint then p1.getEntryPoint() else p1.entryPoint else nil
 			})
 		end
 		if p1.onActivated then
@@ -216,22 +209,14 @@ local function v37(p1)
 	end
 	
 	if FFlagEnableHeaderBarButtonsUpdate then
-		local CreateElementFunction = ReactModule.createElement
-		local View = FoundationModule.View
-		local Data = {
-			tag = "auto-xy radius-circle",
-			LayoutOrder = LayoutOrder or 3,
-			ref = p1.buttonRef,
-			testId = p1.testId
-		}
-		local Data1 = {
+		local config = {
 			IconButton = ReactModule.createElement(FoundationModule.IconButton, {
 				ZIndex = 1,
 				isCircular = true,
 				icon = FoundationModule.Enums.IconName.Bell,
 				onActivated = onBellActivated
 			}),
-			Badge = if IsFriendCommunicationRestricted then nil elseif Number > 0 then ReactModule.createElement(FoundationModule.StatusIndicator, {
+			Badge = if IsNotFriendCommunicationRestrictionStatusMatch then nil elseif Number > 0 then ReactModule.createElement(FoundationModule.StatusIndicator, {
 				ZIndex = 2,
 				max = 99,
 				AnchorPoint = Vector2.new(0, 1),
@@ -241,8 +226,13 @@ local function v37(p1)
 			}) else nil,
 			DisplayStreamNotifications = if DropdownEnabled then nil else UseMemoResult
 		}
-		local IsFriendCommunicationRestricted1: boolean = GetIsFriendCommunicationRestricted()
-		local Element = CreateElementFunction(View, Data, Data1)
+		local IsNotFriendCommunicationRestrictionStatusMatch1: boolean = ThirdPartyUserService and (ThirdPartyUserService:IsChatRestrictionSupported() and ThirdPartyUserService.FriendCommunicationRestrictionStatus ~= Enum.ChatRestrictionStatus.NotRestricted)
+		local Element = ReactModule.createElement(FoundationModule.View, {
+			tag = "auto-xy radius-circle",
+			LayoutOrder = LayoutOrder or 3,
+			ref = p1.buttonRef,
+			testId = p1.testId
+		}, config)
 		
 		return if IsAppNavEnabledFunction() and DropdownEnabled then ReactModule.createElement(Popover.Root, { isOpen = IsOpen }, {
 			Anchor = ReactModule.createElement(Popover.Anchor, nil, { BellIcon = Element }),
@@ -280,26 +270,24 @@ local function v37(p1)
 			buttonRef = p1.buttonRef
 		}, { DisplayStreamNotifications = UseMemoResult })
 	else
-		local CreateElementFunction1 = ReactModule.createElement
-		local Data = {
-			size = UDim2.new(0, XOffset, 1, 0),
-			icon = IconsCommonNotificationOff,
-			iconSize = IconSize.Medium,
-			layoutOrder = LayoutOrder or 3,
-			onActivated = onBellActivated,
-			buttonRef = p1.buttonRef
-		}
-		local Data2 = {
-			notificationBadge = if IsFriendCommunicationRestricted1 then nil elseif Number > 0 then ReactModule.createElement(Badge, {
+		local config = {
+			notificationBadge = if IsNotFriendCommunicationRestrictionStatusMatch1 then nil elseif Number > 0 then ReactModule.createElement(Badge, {
 				position = UDim2.new(0.5, 0, 0.5, 0),
 				anchorPoint = Vector2.new(0, 1),
 				value = Number,
 				badgeVariant = BadgeVariant.Alert
 			}) else nil
 		}
-		local IsFriendCommunicationRestricted1: boolean = GetIsFriendCommunicationRestricted()
+		local IsNotFriendCommunicationRestrictionStatusMatch1: boolean = ThirdPartyUserService and (ThirdPartyUserService:IsChatRestrictionSupported() and ThirdPartyUserService.FriendCommunicationRestrictionStatus ~= Enum.ChatRestrictionStatus.NotRestricted)
 		
-		return (CreateElementFunction1(IconButton, Data, Data2, { UseMemoResult }))
+		return (ReactModule.createElement(IconButton, {
+			size = UDim2.new(0, XOffset, 1, 0),
+			icon = IconsCommonNotificationOff,
+			iconSize = IconSize.Medium,
+			layoutOrder = LayoutOrder or 3,
+			onActivated = onBellActivated,
+			buttonRef = p1.buttonRef
+		}, config, { UseMemoResult }))
 	end
 end
 

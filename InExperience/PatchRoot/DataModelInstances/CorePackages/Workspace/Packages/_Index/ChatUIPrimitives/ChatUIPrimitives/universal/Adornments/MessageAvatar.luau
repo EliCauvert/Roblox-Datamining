@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.Signals)
@@ -29,18 +26,14 @@ end
 
 return ReactModule.memo(function(Frame: Frame)
 	-- upvalues: ReactModule (copy), FoundationModule (copy), AvatarImage (copy)
-	if Frame.visible then
-		return ReactModule.createElement(AvatarImage, {
-			getIdentity = Frame.getIdentity,
-			sizeTag = Frame.sizeTag,
-			LayoutOrder = Frame.LayoutOrder,
-			testId = Frame.testId
-		})
-	else
-		return ReactModule.createElement(FoundationModule.View, {
-			tag = Frame.gutterTag or Frame.sizeTag,
-			LayoutOrder = Frame.LayoutOrder,
-			testId = Frame.testId
-		})
-	end
+	return if Frame.visible then ReactModule.createElement(AvatarImage, {
+		getIdentity = Frame.getIdentity,
+		sizeTag = Frame.sizeTag,
+		LayoutOrder = Frame.LayoutOrder,
+		testId = Frame.testId
+	}) else ReactModule.createElement(FoundationModule.View, {
+		tag = Frame.gutterTag or Frame.sizeTag,
+		LayoutOrder = Frame.LayoutOrder,
+		testId = Frame.testId
+	})
 end)

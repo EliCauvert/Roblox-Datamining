@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿local AvatarEditorService = game:GetService("AvatarEditorService")
 local Parent = script.Parent.Parent
 local CloseOpenPromptModule = require(Parent.Actions.CloseOpenPrompt)
 local PromptTypeModule = require(Parent.PromptType)

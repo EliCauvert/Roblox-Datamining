@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local DependenciesModule = require(FriendsLanding.dependencies)
 local Llama = DependenciesModule.llama
@@ -77,6 +74,8 @@ function ShowMoreWrapper.init(p1)
 		end
 		if p1.props.handleShowMore then
 			p1.props.handleShowMore(FriendsPerRowModule(Dictionary.join({ width = p1.state.width }, p1.props)))
+			
+			return
 		else
 			p1:setState(function(p2, p3)
 				-- upvalues: Dictionary (upval), LoadFriendGroupModule (upval)
@@ -92,20 +91,16 @@ function ShowMoreWrapper.init(p1)
 			-- upvalues: Callback (copy), p3 (copy), p2 (copy), Roact (upval), ShowMoreButtonModule (upval), p1 (upval)
 			local CallbackResult = Callback and Callback(p3)
 			
-			if p3 < p2 or CallbackResult then
-				return Roact.createElement(ShowMoreButtonModule, {
-					layoutOrder = LayoutOrder,
-					onSizeChange = p1.updateWidth,
-					onActivated = p1.showMore
-				})
-			else
-				return Roact.createElement("Frame", {
-					Name = "showMoreSpacing",
-					BackgroundTransparency = 1,
-					Size = UDim2.fromOffset(0, p1.props.spacingIfEmpty),
-					LayoutOrder = LayoutOrder
-				})
-			end
+			return if p3 < p2 or CallbackResult then Roact.createElement(ShowMoreButtonModule, {
+				layoutOrder = LayoutOrder,
+				onSizeChange = p1.updateWidth,
+				onActivated = p1.showMore
+			}) else Roact.createElement("Frame", {
+				Name = "showMoreSpacing",
+				BackgroundTransparency = 1,
+				Size = UDim2.fromOffset(0, p1.props.spacingIfEmpty),
+				LayoutOrder = LayoutOrder
+			})
 		end
 	end)
 	
@@ -145,11 +140,7 @@ return function(p1)
 	local GridVerticalSpacing = UseDesignTokensResult.LuaApps.FriendsLanding.FriendsLandingPage.GridVerticalSpacing
 	local UseMemoResult = React.useMemo(function()
 		-- upvalues: IsUiModeMatch (copy), GridMetrics (upval), GridViewItemMetrics (copy)
-		if IsUiModeMatch then
-			return GridMetrics.makeCustomMetricsGetter(GridViewItemMetrics)
-		else
-			return nil
-		end
+		return if IsUiModeMatch then GridMetrics.makeCustomMetricsGetter(GridViewItemMetrics) else nil
 	end, { IsUiModeMatch, GridViewItemMetrics })
 	local UseStateResult, UseStateResult2 = React.useState(100)
 	

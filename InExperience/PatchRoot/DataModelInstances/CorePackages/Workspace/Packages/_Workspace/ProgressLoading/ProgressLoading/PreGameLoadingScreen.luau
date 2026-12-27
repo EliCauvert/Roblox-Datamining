@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local ColorMode = require(Parent.Foundation).Enums.ColorMode
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -21,12 +18,11 @@ local PregameOverrideModule = require(script.Parent.Stores.PregameOverride)
 local GetJoiningPlaceModule = require(script.Parent.getJoiningPlace)
 local CreateNetworkingModule = require(script.Parent.createNetworking)
 local Url = require(Parent.Http).Url
-local EngineFeatureEnableDeferredAssetManagerServiceModule = require(ProgressLoading.Flags.EngineFeatureEnableDeferredAssetManagerService)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 local EngineFeatureDeferredRbxmLuaControlledSwapModule = require(ProgressLoading.Flags.EngineFeatureDeferredRbxmLuaControlledSwap)
 local FFlagPregameHoldSwitchToGameModule = require(ProgressLoading.Flags.FFlagPregameHoldSwitchToGame)
 local UseHoldSwitchToGameModule = require(ProgressLoading.Hooks.useHoldSwitchToGame)
-local DeferredAssetManagerService = if EngineFeatureEnableDeferredAssetManagerServiceModule then game:GetService("DeferredAssetManagerService") else nil
+local DeferredAssetManagerService = if require(ProgressLoading.Flags.EngineFeatureEnableDeferredAssetManagerService) then game:GetService("DeferredAssetManagerService") else nil
 local NewResult = RoduxModule.Store.new(function(p1)
 	return p1 or {}
 end, {})
@@ -155,41 +151,33 @@ return ReactModule.memo(function(_)
 		end
 	end, {})
 	
-	if not UseSignalStateResult or JoiningPlaceId <= 0 then
-		return nil
-	elseif FFlagBuildExperienceLibrary and UseSignalStateResult1 ~= nil and UseRefResult.current ~= nil and PregameOverrideModule.claims(UseSignalStateResult1, JoiningPlaceId, UseRefResult.current) then
-		return ReactModule.createElement(PregameOverrideScreen, { override = UseSignalStateResult1 })
-	elseif IsTiltLoadingScreenEnabledModule() then
-		return ReactModule.createElement(require(script.Parent.TiltLoadingScreen.TiltLoadingScreenContainer), {
-			key = tostring(JoiningPlaceId),
-			placeId = JoiningPlaceId,
-			deferredJoin = {
+	return if UseSignalStateResult and JoiningPlaceId > 0 then if FFlagBuildExperienceLibrary and UseSignalStateResult1 ~= nil and UseRefResult.current ~= nil and PregameOverrideModule.claims(UseSignalStateResult1, JoiningPlaceId, UseRefResult.current) then ReactModule.createElement(PregameOverrideScreen, { override = UseSignalStateResult1 }) elseif IsTiltLoadingScreenEnabledModule() then ReactModule.createElement(require(script.Parent.TiltLoadingScreen.TiltLoadingScreenContainer), {
+		key = tostring(JoiningPlaceId),
+		placeId = JoiningPlaceId,
+		deferredJoin = {
+			displayOrder = 9999,
+			universeId = JoiningUniverseId,
+			assetService = DeferredAssetManagerService
+		},
+		onCancel = onCancel
+	}) else ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = NewResult }, {
+		StyleProvider = ReactModule.createElement(UiModeStyleProvider, {
+			style = {
+				themeName = ColorMode.Dark,
+				fontName = Constants.FontName.Gotham
+			}
+		}, {
+			LoadingScreen = ReactModule.createElement(LoadingScreenViewModule, {
 				displayOrder = 9999,
-				universeId = JoiningUniverseId,
-				assetService = DeferredAssetManagerService
-			},
-			onCancel = onCancel
-		})
-	else
-		return ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = NewResult }, {
-			StyleProvider = ReactModule.createElement(UiModeStyleProvider, {
-				style = {
-					themeName = ColorMode.Dark,
-					fontName = Constants.FontName.Gotham
-				}
-			}, {
-				LoadingScreen = ReactModule.createElement(LoadingScreenViewModule, {
-					displayOrder = 9999,
-					manageRobloxGuiFocus = true,
-					placeId = JoiningPlaceId,
-					universeId = if JoiningUniverseId > 0 then JoiningUniverseId else UseStateResult1,
-					productInfo = UseStateResult,
-					isSubjectToChinaPolicies = UseStateResult3,
-					preferredInputRef = UseRefResult1,
-					onCloseButtonActivated = onCancel,
-					onGamepadCancel = onCancel
-				})
+				manageRobloxGuiFocus = true,
+				placeId = JoiningPlaceId,
+				universeId = if JoiningUniverseId > 0 then JoiningUniverseId else UseStateResult1,
+				productInfo = UseStateResult,
+				isSubjectToChinaPolicies = UseStateResult3,
+				preferredInputRef = UseRefResult1,
+				onCloseButtonActivated = onCancel,
+				onGamepadCancel = onCancel
 			})
 		})
-	end
+	}) else nil
 end)

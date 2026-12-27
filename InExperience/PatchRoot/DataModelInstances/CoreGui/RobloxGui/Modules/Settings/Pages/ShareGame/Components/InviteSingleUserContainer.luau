@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.1ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
@@ -10,7 +7,7 @@ local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Modules = game:GetService("CoreGui").RobloxGui.Modules
 local RenderWithCoreScriptsStyleProviderModule = require(Modules.Common.renderWithCoreScriptsStyleProvider)
 local ShareGame = Modules.Settings.Pages.ShareGame
-local Colors = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Constants.COLORS
+local COLORS = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Constants.COLORS
 local ConstantsModule = require(ShareGame.Constants)
 local GameInviteEvents = require(CorePackages.Workspace.Packages.GameInvite).GameInviteEvents
 local InviteStatus = ConstantsModule.InviteStatus
@@ -39,7 +36,7 @@ local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local _Color3 = Color3.fromRGB(41, 41, 41)
 
 local function v35(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), FFlagFixPromptGameInviteUIMissingDisplayName (copy), UserProfileStore (copy), SignalsModule (copy), SignalsReactModule (copy), ConstantsModule (copy), GameInviteEvents (copy), InviteStatus (copy), GetFFlagAbuseReportAnalyticsHasLaunchDataModule (copy), Players (copy), GetFFlagSingleUserInvitePageKeybindModule (copy), ContextActionService (copy), GetFFlagThrottleInviteSendEndpointModule (copy), ThrottleFunctionCallModule (copy), GetFIntThrottleInviteSendEndpointDelayModule (copy), RetrievalStatus (copy), LoadingModalModule (copy), _Color3 (copy), StyledTextLabel (copy), Translator (copy), Colors (copy), SingleUserThumbnailModule (copy), Button (copy), ButtonType (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), FFlagFixPromptGameInviteUIMissingDisplayName (copy), UserProfileStore (copy), SignalsModule (copy), SignalsReactModule (copy), ConstantsModule (copy), GameInviteEvents (copy), InviteStatus (copy), GetFFlagAbuseReportAnalyticsHasLaunchDataModule (copy), Players (copy), GetFFlagSingleUserInvitePageKeybindModule (copy), ContextActionService (copy), GetFFlagThrottleInviteSendEndpointModule (copy), ThrottleFunctionCallModule (copy), GetFIntThrottleInviteSendEndpointDelayModule (copy), RetrievalStatus (copy), LoadingModalModule (copy), _Color3 (copy), StyledTextLabel (copy), Translator (copy), COLORS (copy), SingleUserThumbnailModule (copy), Button (copy), ButtonType (copy)
 	local Friend = p1.friends[tostring(p1.inviteUserId)]
 	local Invite = Friend and p1.invites[Friend.id]
 	local UseStyleResult = UseStyleFunction()
@@ -107,13 +104,15 @@ local function v35(p1)
 				UseStateResult2(false)
 				
 				if not Result then return end
-				local List = { Friend.id }
+				local list = { Friend.id }
 				
 				if Players.LocalPlayer and Result.conversationId then
-					Analytics:onActivatedInviteSent(Players.LocalPlayer.UserId, Result.conversationId, List)
+					Analytics:onActivatedInviteSent(Players.LocalPlayer.UserId, Result.conversationId, list)
 				end
 				UseResult()
 			end, UseResult)
+			
+			return
 		end
 	end, {
 		p1.inviteUser, p1.inviteMessageId, p1.launchData, p1.analytics,
@@ -167,7 +166,7 @@ local function v35(p1)
 				BackgroundColor3 = _Color3
 			}, {
 				SizeConstraint = ReactModule.createElement("UISizeConstraint", {
-					MaxSize = Vector2.new(442, math.huge),
+					MaxSize = Vector2.new(442, 1e999),
 					MinSize = Vector2.new(0, 0)
 				}),
 				Corner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 8) }),
@@ -187,7 +186,7 @@ local function v35(p1)
 					BorderSizePixel = 0,
 					Position = UDim2.new(0, 0, 0, 48),
 					Size = UDim2.new(1, 0, 0, 1),
-					BackgroundColor3 = Colors.GRAPHITE
+					BackgroundColor3 = COLORS.GRAPHITE
 				}),
 				Wrapper = ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
@@ -262,11 +261,7 @@ end, function(Callback)
 			local HttpRequestModuleResult = HttpRequestModule(HttpRbxApiService)
 			local Text = tostring(game.PlaceId)
 			
-			if GetFFlagEnableNewInviteSendEndpointModule() then
-				return Callback(InviteUserIdToPlaceIdCustomizedModule(HttpRequestModuleResult, p1, Text, p2, ConstantsModule.Triggers.DeveloperSingle, p3, p4))
-			else
-				return Callback(InviteUserIdToPlaceIdModule(HttpRequestModuleResult, p1, Text))
-			end
+			return if GetFFlagEnableNewInviteSendEndpointModule() then Callback(InviteUserIdToPlaceIdCustomizedModule(HttpRequestModuleResult, p1, Text, p2, ConstantsModule.Triggers.DeveloperSingle, p3, p4)) else Callback(InviteUserIdToPlaceIdModule(HttpRequestModuleResult, p1, Text))
 		end
 	}
 end)(function(p1)

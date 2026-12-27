@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("AppChat").Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local CryoModule = require(Parent.Cryo)
 local StandardizedFields = {
@@ -9,7 +6,7 @@ local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddOsInfo
 }
 
-local function defaultFormatCounter(_, p1)
+local function _(_, p1)
 	return {
 		placement = p1.placement,
 		entryPoint = p1.entryPoint,
@@ -37,7 +34,7 @@ local function namedCounterConfigurationAndFormat(p1, Callback)
 	}
 end
 
-local function defaultFormatStat(_, p1)
+local _ = function(_, p1)
 	return {
 		placement = p1.placement,
 		entryPoint = p1.entryPoint,
@@ -45,7 +42,7 @@ local function defaultFormatStat(_, p1)
 	}
 end
 
-local function defaultEventIngestFormat(_, p1)
+local _ = function(_, p1)
 	return p1
 end
 

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local IAPExperience = script:FindFirstAncestor("IAPExperience")
+﻿local IAPExperience = script:FindFirstAncestor("IAPExperience")
 local Parent = IAPExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -14,12 +11,12 @@ local PriceLineItemModule = require(IAPExperience.Generic.PriceLineItem)
 local DiscountType = require(IAPExperience.ProductPurchase.PricingTypes).DiscountType
 local IconRichText = GetIconRichTextFunction(IconName.Robux)
 
-local function resolveLabel(Label, DiscountLabel) --[[ Line: 29 | Recovered 2 calls inlined by the compiler ]]
-	return if Label == nil or Label == "" then DiscountLabel else Label
+local function _(p1, p2)
+	return if p1 == nil or p1 == "" then p2 else p1
 end
 
 local function RobloxSubscriptionDiscountRow(Frame)
-	-- upvalues: LocalizationService (copy), ReactModule (copy), IconRichText (copy), FormatNumberModule (copy), UseLocalizationFunction (copy), PriceLineItemModule (copy), resolveLabel (copy)
+	-- upvalues: LocalizationService (copy), ReactModule (copy), IconRichText (copy), FormatNumberModule (copy), UseLocalizationFunction (copy), PriceLineItemModule (copy)
 	local Discount = Frame.discount
 	local RobloxLocaleId = LocalizationService.RobloxLocaleId
 	local UseMemoResult = ReactModule.useMemo(function(): string
@@ -37,14 +34,14 @@ local function RobloxSubscriptionDiscountRow(Frame)
 	}).discountLabel
 	
 	return CreateElementFunction(PriceLineItemModule, {
-		label = resolveLabel(Label, DiscountLabel),
+		label = if Label == nil or Label == "" then DiscountLabel else Label,
 		amount = UseMemoResult,
 		LayoutOrder = Frame.LayoutOrder
 	})
 end
 
 local function GenericDiscountRow(Frame)
-	-- upvalues: LocalizationService (copy), ReactModule (copy), IconRichText (copy), FormatNumberModule (copy), UseLocalizationFunction (copy), PriceLineItemModule (copy), resolveLabel (copy)
+	-- upvalues: LocalizationService (copy), ReactModule (copy), IconRichText (copy), FormatNumberModule (copy), UseLocalizationFunction (copy), PriceLineItemModule (copy)
 	local Discount = Frame.discount
 	local RobloxLocaleId = LocalizationService.RobloxLocaleId
 	local UseMemoResult = ReactModule.useMemo(function(): string
@@ -62,18 +59,18 @@ local function GenericDiscountRow(Frame)
 	}).discountLabel
 	
 	return CreateElementFunction(PriceLineItemModule, {
-		label = resolveLabel(Label, DiscountLabel),
+		label = if Label == nil or Label == "" then DiscountLabel else Label,
 		amount = UseMemoResult,
 		LayoutOrder = Frame.LayoutOrder
 	})
 end
 
-local Map = {
+local config = {
 	[DiscountType.BlackbirdSubscription] = RobloxSubscriptionDiscountRow,
 	[DiscountType.RobloxPlusSubscription] = RobloxSubscriptionDiscountRow
 }
 
 return function(p1)
-	-- upvalues: Map (copy), GenericDiscountRow (copy), ReactModule (copy)
-	return ReactModule.createElement(Map[p1.discount.type] or GenericDiscountRow, p1)
+	-- upvalues: config (copy), GenericDiscountRow (copy), ReactModule (copy)
+	return ReactModule.createElement(config[p1.discount.type] or GenericDiscountRow, p1)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script:FindFirstAncestor("RobloxAppHooks").Parent
+﻿local Parent = script:FindFirstAncestor("RobloxAppHooks").Parent
 local ExperienceService = require(Parent.ExperienceService).ExperienceService
 local ReactModule = require(Parent.React)
 
@@ -23,9 +20,9 @@ return function(p1)
 		
 		return function()
 			-- upvalues: Connections (copy)
-			for _, Connection in Connections do
-				if Connection and Connection.Disconnect then
-					Connection:Disconnect()
+			for _, connection in Connections do
+				if connection and connection.Disconnect then
+					connection:Disconnect()
 				end
 			end
 		end

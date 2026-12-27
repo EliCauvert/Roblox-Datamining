@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("InExperienceDetailsPrompt").Parent
+﻿local Parent = script:FindFirstAncestor("InExperienceDetailsPrompt").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -12,13 +9,13 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local EnumGameDetailErrorTypes = require(Parent.DiscoveryTypes).EnumGameDetailErrorTypes
 
-local function getErrorDisplayMessage(ErrorType, p1) --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
+local function _(ExperienceUnavailable, p1)
 	-- upvalues: EnumGameDetailErrorTypes (copy)
-	return if ErrorType == EnumGameDetailErrorTypes.ExperienceUnavailable then p1.experienceUnavailable else p1.noInternet
+	return if ExperienceUnavailable == EnumGameDetailErrorTypes.ExperienceUnavailable then p1.experienceUnavailable else p1.noInternet
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), EnumGameDetailErrorTypes (copy), ReactModule (copy), View (copy), Icon (copy), Enums (copy), Text (copy), getErrorDisplayMessage (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), EnumGameDetailErrorTypes (copy), ReactModule (copy), View (copy), Icon (copy), Enums (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		experienceUnavailable = "Feature.GamePage.QuickLaunch.LaunchError.TemporarilyUnavailable",
@@ -36,7 +33,7 @@ return function(p1)
 		Message = ReactModule.createElement(Text, {
 			tag = "text-body-large size-full-0 auto-y text-center text-wrap",
 			layoutOrder = 2,
-			Text = getErrorDisplayMessage(p1.errorType, UseLocalizationResult)
+			Text = if p1.errorType == EnumGameDetailErrorTypes.ExperienceUnavailable then UseLocalizationResult.experienceUnavailable else UseLocalizationResult.noInternet
 		})
 	})
 end

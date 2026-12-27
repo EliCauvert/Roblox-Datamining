@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 17.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local LocalizationService = game:GetService("LocalizationService")
@@ -34,7 +31,7 @@ local FFlagBuyRobuxPageFitToViewportModule = require(Parent1.Flags.FFlagBuyRobux
 local ExtendResult = RoactModule.Component:extend(script.Name)
 local IconsCommonGoldrobux = Images["icons/common/goldrobux"]
 local IconsLogoBlock = Images["icons/logo/block"]
-local List = {
+local list = {
 	Images["icons/graphic/robuxcoin1_xxlarge"],
 	Images["icons/graphic/robuxcoin2_xxlarge"],
 	Images["icons/graphic/robuxcoin3_xxlarge"],
@@ -52,9 +49,7 @@ function ExtendResult.init(p1)
 	
 	if FFlagBuyRobuxPageFitToViewportModule then
 		p1.packageLayoutRef = RoactModule.createRef()
-		local Binding, Binding2 = RoactModule.createBinding(UDim2.new())
-		p1.canvasSize = Binding
-		p1.setCanvasSize = Binding2
+		p1.canvasSize, p1.setCanvasSize = RoactModule.createBinding(UDim2.new())
 		
 		function p1.updateCanvasSize()
 			-- upvalues: p1 (copy)
@@ -169,6 +164,7 @@ function ExtendResult.movePackageToAttentionArea(p1, Frame: Frame)
 			Current.CanvasPosition = Vector2.new(X1 + NewXDelta - X, 0)
 			p1:reportScrollingFrameCompensationHappened()
 		end
+		return
 	else
 		local XDelta = Frame.AbsolutePosition.X - ScaledScale
 		
@@ -181,6 +177,8 @@ function ExtendResult.movePackageToAttentionArea(p1, Frame: Frame)
 		if X < Frame.AbsolutePosition.X + Frame.AbsoluteSize.X + ScaledScale then
 			Current.CanvasPosition = Vector2.new(XDelta, 0)
 			p1:reportScrollingFrameCompensationHappened()
+			
+			return
 		end
 	end
 end
@@ -191,22 +189,24 @@ function ExtendResult.reportScrollingFrameCompensationHappened(p1)
 	
 	if Props.onAnalyticEvent then
 		Props.onAnalyticEvent("UserPurchaseFlow", (GetUserInputEventDataModule(Props.analyticId, "", "BuyRobux", "ScrollingFrame", "Compensated")))
+		
+		return
 	end
 end
 
 function ExtendResult.renderWithLocale(p1, p2, Callback)
-	-- upvalues: FFlagBuyRobuxPageFitToViewportModule (copy), WithStyleFunction (copy), RoactModule (copy), RobuxPackageModule (copy), List (copy), ColorMode (copy), ImageSetButton (copy), IconsNavigationClose (copy), CursorKind (copy), AnimatorModule (copy), ImageSetLabel (copy), IconsLogoBlock (copy), FitTextLabel (copy), FitFrameHorizontal (copy), IconsCommonGoldrobux (copy), FormatNumberModule (copy), LocalizationService (copy), NormalizeFontFaceFunction (copy), FullscreenFrame (copy)
+	-- upvalues: FFlagBuyRobuxPageFitToViewportModule (copy), WithStyleFunction (copy), RoactModule (copy), RobuxPackageModule (copy), list (copy), ColorMode (copy), ImageSetButton (copy), IconsNavigationClose (copy), CursorKind (copy), AnimatorModule (copy), ImageSetLabel (copy), IconsLogoBlock (copy), FitTextLabel (copy), FitFrameHorizontal (copy), IconsCommonGoldrobux (copy), FormatNumberModule (copy), LocalizationService (copy), NormalizeFontFaceFunction (copy), FullscreenFrame (copy)
 	local Props = p1.props
 	local IsConsoleSize = FFlagBuyRobuxPageFitToViewportModule and Props.isConsoleSize
 	
 	return WithStyleFunction(function(p3)
-		-- upvalues: Props (copy), p1 (copy), IsConsoleSize (copy), RoactModule (upval), RobuxPackageModule (upval), List (upval), ColorMode (upval), ImageSetButton (upval), IconsNavigationClose (upval), Callback (copy), CursorKind (upval), AnimatorModule (upval), ImageSetLabel (upval), IconsLogoBlock (upval), FitTextLabel (upval), p2 (copy), FitFrameHorizontal (upval), IconsCommonGoldrobux (upval), FormatNumberModule (upval), LocalizationService (upval), NormalizeFontFaceFunction (upval), FullscreenFrame (upval)
+		-- upvalues: Props (copy), p1 (copy), IsConsoleSize (copy), RoactModule (upval), RobuxPackageModule (upval), list (upval), ColorMode (upval), ImageSetButton (upval), IconsNavigationClose (upval), Callback (copy), CursorKind (upval), AnimatorModule (upval), ImageSetLabel (upval), IconsLogoBlock (upval), FitTextLabel (upval), p2 (copy), FitFrameHorizontal (upval), IconsCommonGoldrobux (upval), FormatNumberModule (upval), LocalizationService (upval), NormalizeFontFaceFunction (upval), FullscreenFrame (upval)
 		local Theme = p3.Theme
 		local _Font = p3.Font
 		local HasRobuxPackages = Props.robuxPackages ~= nil
 		local CountRobuxPackages: number = if Props.robuxPackages == nil then 6 else #Props.robuxPackages
 		local ScaledScale = 32 * p1:getScale()
-		local Data = {
+		local config = {
 			LeadingPadding = not IsConsoleSize and RoactModule.createElement("Frame", {
 				BorderSizePixel = 0,
 				BackgroundTransparency = 1,
@@ -233,7 +233,7 @@ function ExtendResult.renderWithLocale(p1, p2, Callback)
 		for i = 1, CountRobuxPackages do
 			local NewI = i + 1
 			local CreateElementFunction = RoactModule.createElement
-			local Data1 = {
+			local config1 = {
 				layoutOrder = i,
 				scale = p1:getScale(),
 				fitToViewport = if IsConsoleSize then true else nil,
@@ -243,33 +243,35 @@ function ExtendResult.renderWithLocale(p1, p2, Callback)
 				currencyAmountStr = if HasRobuxPackages then Props.robuxPackages[i].currencyAmountStr else nil,
 				robuxMoreAmount = if HasRobuxPackages then Props.robuxPackages[i].robuxMoreAmount else nil
 			}
-			Data1.robuxImage = List[i]
-			Data1.forwardRef = p1.buttonRefs[i]
-			Data1.nextSelectionLeft = p1.getGamepadNextSelectionLeft(i)
-			Data1.nextSelectionRight = p1.getGamepadNextSelectionRight(i)
+			config1.robuxImage = list[i]
+			config1.forwardRef = p1.buttonRefs[i]
+			config1.nextSelectionLeft = p1.getGamepadNextSelectionLeft(i)
+			config1.nextSelectionRight = p1.getGamepadNextSelectionRight(i)
 			
-			function Data1.onActivated(p4)
+			function config1.onActivated(p4)
 				-- upvalues: Props (upval)
 				Props.robuxPackageActivated(p4)
 			end
 			
-			function Data1.onSelect(p4)
+			function config1.onSelect(p4)
 				-- upvalues: p1 (upval)
 				p1:movePackageToAttentionArea(p4:getValue())
 			end
 			
-			function Data1.onHover(p4, p5)
+			function config1.onHover(p4, p5)
 				-- upvalues: p1 (upval)
 				if not p5 then
 					p1:setState({ selectedPackage = "" })
 				elseif p1.state.selectedPackage ~= p4:getValue() then
 					p1:setState({ selectedPackage = p4:getValue() })
+					
+					return
 				end
 			end
 			
-			Data[NewI] = CreateElementFunction(RobuxPackageModule, Data1)
+			config[NewI] = CreateElementFunction(RobuxPackageModule, config1)
 		end
-		local Data2 = {
+		local config2 = {
 			BuyRobuxPageBackground = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 0,
 				ZIndex = 0,
@@ -427,11 +429,11 @@ function ExtendResult.renderWithLocale(p1, p2, Callback)
 				BackgroundTransparency = 1,
 				[RoactModule.Ref] = p1.scrollingFrameRef,
 				[RoactModule.Change.AbsoluteSize] = if IsConsoleSize then p1.updateCanvasSize else nil
-			}, Data)
+			}, config)
 		}
 		
 		if IsConsoleSize then
-			Data2.Content = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
+			config2.Content = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
 				BottomPadding = RoactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0.07, 0) }),
 				UIListLayout = RoactModule.createElement("UIListLayout", {
 					FillDirection = Enum.FillDirection.Vertical,
@@ -443,10 +445,10 @@ function ExtendResult.renderWithLocale(p1, p2, Callback)
 					LayoutOrder = 0,
 					Size = UDim2.fromScale(1, 0.1)
 				}, {
-					CloseButton = Data2.CloseButton,
-					RobuxBalanceFrame = Data2.RobuxBalanceFrame
+					CloseButton = config2.CloseButton,
+					RobuxBalanceFrame = config2.RobuxBalanceFrame
 				}),
-				BannerFrame = Data2.BannerFrame,
+				BannerFrame = config2.BannerFrame,
 				RobuxList = RoactModule.createElement("Frame", {
 					LayoutOrder = 3,
 					BackgroundTransparency = 1,
@@ -466,18 +468,18 @@ function ExtendResult.renderWithLocale(p1, p2, Callback)
 						BackgroundTransparency = 1,
 						Size = UDim2.fromScale(0, 0.1)
 					}),
-					RobuxPackageTilesFrame = Data2.RobuxPackageTilesFrame
+					RobuxPackageTilesFrame = config2.RobuxPackageTilesFrame
 				})
 			})
-			Data2.CloseButton = nil
-			Data2.RobuxBalanceFrame = nil
-			Data2.BannerFrame = nil
-			Data2.RobuxPackageTilesFrame = nil
+			config2.CloseButton = nil
+			config2.RobuxBalanceFrame = nil
+			config2.BannerFrame = nil
+			config2.RobuxPackageTilesFrame = nil
 		end
 		return RoactModule.createElement(FullscreenFrame, {
 			BackgroundTransparency = 0,
 			BackgroundColor3 = Theme.BackgroundDefault.Color
-		}, Data2)
+		}, config2)
 	end)
 end
 

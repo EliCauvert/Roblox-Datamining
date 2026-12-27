@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
+﻿local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
 local FStringPartyPageCarouselExpLayer = game:DefineFastString("FStringPartyPageCarouselExpLayer", "Party.Coordination.UI")
 local PartyPageCarouselVariant = game:DefineFastString("PartyPageCarouselVariant", "enablePartyCoordinationUi")
 local ForceEnableSocialCarouselPartyPage5 = game:DefineFastFlag("ForceEnableSocialCarouselPartyPage5", false)
 local EnablePartyPageCarouselExperimentation4 = game:DefineFastFlag("EnablePartyPageCarouselExperimentation4", false)
 
-local function getIsUserInTreatment(p1)
+local function _(p1)
 	-- upvalues: ExperimentCacheManager (copy), FStringPartyPageCarouselExpLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(FStringPartyPageCarouselExpLayer)
 	

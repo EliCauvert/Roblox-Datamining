@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -30,25 +27,24 @@ local FFlagAppChatMessageListV2ScrollParityModule = require(AppChat.Flags.FFlagA
 local FFlagAppChatMessageListV2FollowIncomingModule = require(AppChat.Flags.FFlagAppChatMessageListV2FollowIncoming)
 local FFlagAppChatMessageListV2ShowBeforeMeasuredModule = require(AppChat.Flags.FFlagAppChatMessageListV2ShowBeforeMeasured)
 local FIntAppChatMessageListV2OverscanRowsModule = require(AppChat.Flags.FIntAppChatMessageListV2OverscanRows)
-local FIntAppChatMessageListV2StartReachedViewportsModule: number = require(AppChat.Flags.FIntAppChatMessageListV2StartReachedViewports)
 local FIntAppChatMessageInitialFetchMinMessagesModule = require(AppChat.Flags.FIntAppChatMessageInitialFetchMinMessages)
 local StartReachedThreshold = {
-	viewportFraction = math.max(0, FIntAppChatMessageListV2StartReachedViewportsModule)
+	viewportFraction = math.max(0, (require(AppChat.Flags.FIntAppChatMessageListV2StartReachedViewports)))
 }
 
 local function noop() end
 
-local function isIncomingChatMessage(p1): boolean --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: EnumMessageTypesModule (copy)
 	return p1.isIncoming == true and (p1.messageType == EnumMessageTypesModule.PlainText or p1.messageType == EnumMessageTypesModule.Link)
 end
 
-local function findNewestIncomingChatMessageId(p1)
-	-- upvalues: EnumMessageTypesModule (copy), isIncomingChatMessage (copy)
+local _ = function(p1)
+	-- upvalues: EnumMessageTypesModule (copy)
 	for i = #p1, 1, -1 do
 		local v1 = p1[i]
 		
-		if isIncomingChatMessage(v1) then
+		if v1.isIncoming == true and (v1.messageType == EnumMessageTypesModule.PlainText or v1.messageType == EnumMessageTypesModule.Link) then
 			return p1[i].messageId
 		end
 	end
@@ -59,73 +55,53 @@ local function useStableRowCallbacks(UseRefResult, HasOpenMomentsDeepLink)
 	-- upvalues: ReactModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseRefResult (copy)
-		local function forward(p2)
+		local function _(p2)
 			-- upvalues: UseRefResult (upval)
 			return function(...)
 				-- upvalues: UseRefResult (upval), p2 (copy)
 				local CurrentEntry = UseRefResult.current[p2]
 				
-				if CurrentEntry == nil then
-					return nil
-				else
-					return CurrentEntry(...)
-				end
+				return if CurrentEntry == nil then nil else CurrentEntry(...)
 			end
 		end
 		
-		local Str = "closeKeyboard"
+		local v2 = "closeKeyboard"
 		
 		local function CloseKeyboard(...)
-			-- upvalues: UseRefResult (upval), Str (copy)
-			local CurrentEntry = UseRefResult.current[Str]
+			-- upvalues: UseRefResult (upval), v2 (copy)
+			local CurrentEntry = UseRefResult.current[v2]
 			
-			if CurrentEntry == nil then
-				return nil
-			else
-				return CurrentEntry(...)
-			end
+			return if CurrentEntry == nil then nil else CurrentEntry(...)
 		end
 		
-		local Str1 = "onDetailsOpened"
+		local v3 = "onDetailsOpened"
 		
 		local function OnDetailsOpened(...)
-			-- upvalues: UseRefResult (upval), Str1 (copy)
-			local CurrentEntry = UseRefResult.current[Str1]
+			-- upvalues: UseRefResult (upval), v3 (copy)
+			local CurrentEntry = UseRefResult.current[v3]
 			
-			if CurrentEntry == nil then
-				return nil
-			else
-				return CurrentEntry(...)
-			end
+			return if CurrentEntry == nil then nil else CurrentEntry(...)
 		end
 		
-		local Str2 = "openGameDetailsPage"
+		local v4 = "openGameDetailsPage"
 		
 		local function OpenGameDetailsPage(...)
-			-- upvalues: UseRefResult (upval), Str2 (copy)
-			local CurrentEntry = UseRefResult.current[Str2]
+			-- upvalues: UseRefResult (upval), v4 (copy)
+			local CurrentEntry = UseRefResult.current[v4]
 			
-			if CurrentEntry == nil then
-				return nil
-			else
-				return CurrentEntry(...)
-			end
+			return if CurrentEntry == nil then nil else CurrentEntry(...)
 		end
 		
-		local Str3 = "openMomentsDeepLink"
+		local v5 = "openMomentsDeepLink"
 		
 		local function OpenMomentsDeepLink(...)
-			-- upvalues: UseRefResult (upval), Str3 (copy)
-			local CurrentEntry = UseRefResult.current[Str3]
+			-- upvalues: UseRefResult (upval), v5 (copy)
+			local CurrentEntry = UseRefResult.current[v5]
 			
-			if CurrentEntry == nil then
-				return nil
-			else
-				return CurrentEntry(...)
-			end
+			return if CurrentEntry == nil then nil else CurrentEntry(...)
 		end
 		
-		local Str4 = "openViewProfile"
+		local v6 = "openViewProfile"
 		
 		return {
 			closeKeyboard = CloseKeyboard,
@@ -133,14 +109,10 @@ local function useStableRowCallbacks(UseRefResult, HasOpenMomentsDeepLink)
 			openGameDetailsPage = OpenGameDetailsPage,
 			openMomentsDeepLink = OpenMomentsDeepLink,
 			openViewProfile = function(...)
-				-- upvalues: UseRefResult (upval), Str4 (copy)
-				local CurrentEntry = UseRefResult.current[Str4]
+				-- upvalues: UseRefResult (upval), v6 (copy)
+				local CurrentEntry = UseRefResult.current[v6]
 				
-				if CurrentEntry == nil then
-					return nil
-				else
-					return CurrentEntry(...)
-				end
+				return if CurrentEntry == nil then nil else CurrentEntry(...)
 			end
 		}
 	end, {})
@@ -250,7 +222,7 @@ return function(Current)
 			if Metadata == nil or Metadata.fetchedOldest ~= true then
 				local Count = #ConversationMessageListStore.getOrderedIds(ConversationId, p2)
 				
-				return if IsOpenAtStart or not (FIntAppChatMessageInitialFetchMinMessagesModule <= Count) then Count else nil
+				return if IsOpenAtStart or FIntAppChatMessageInitialFetchMinMessagesModule > Count then Count else nil
 			else
 				return nil
 			end
@@ -478,43 +450,6 @@ return function(Current)
 	if not IsIsInitialMessageLoading then
 		UseRefResult19.current = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1
 	end
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: ViewRecyclerModule (upval), StartReachedThreshold (upval), Current2 (ref), Items (copy), ListItemsModule (upval), UseMessageListLayoutModuleResult (copy), MessageRowTypesModule (upval), UseRefResult10 (copy), FIntAppChatMessageListV2OverscanRowsModule (upval), HasLoadNext (copy), UseResult (copy), UseResult2 (copy), UseViewportResizeCompensationModuleResult (ref), FFlagAppChatScrollToLatestModule (upval), UseResult4 (copy), UseResult5 (copy), UseResult6 (copy), FFlagAppChatMessageListV2ShowBeforeMeasuredModule1 (copy)
-		local Copy = table.clone(ViewRecyclerModule.ChatPreset.create({ startReachedThreshold = StartReachedThreshold }))
-		Copy.initialScrollAlignment = Current2 or Copy.initialScrollAlignment
-		Copy.data = { items = Items, getItemKey = ListItemsModule.getKey }
-		Copy.layout = UseMessageListLayoutModuleResult
-		Copy.axis = ViewRecyclerModule.Axis.Y
-		Copy.itemType = MessageRowTypesModule.MessageRowType
-		Copy.pinnedEndItem = MessageRowTypesModule.EndSpacerItem
-		Copy.listRef = UseRefResult10
-		Copy.overscan = FIntAppChatMessageListV2OverscanRowsModule
-		Copy.onStartReached = if HasLoadNext then UseResult else nil
-		Copy.onScrollOffsetChanged = UseResult2
-		
-		if UseViewportResizeCompensationModuleResult ~= nil then
-			Copy.onContentLengthChanged = UseViewportResizeCompensationModuleResult.onContentLengthChanged
-		end
-		if FFlagAppChatScrollToLatestModule then
-			Copy.onContentLengthChanged = UseResult4
-		end
-		Copy.onViewportChanged = UseResult5
-		Copy.scrollingFrameRef = UseResult6
-		Copy.scrollingFrameProps = {
-			Name = "MessageList",
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			ScrollBarThickness = 0,
-			Visible = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1
-		}
-		
-		return Copy
-	end, {
-		UseResult6, HasLoadNext, Current2,
-		FFlagAppChatMessageListV2ShowBeforeMeasuredModule1, Items,
-		UseMessageListLayoutModuleResult, UseResult4, UseResult2, UseResult5,
-		UseResult, UseViewportResizeCompensationModuleResult
-	})
 	local UseStableRowCallbacksResult = if FFlagAppChatMessageListV2StableRowCallbacksModule then useStableRowCallbacks(UseRefResult, Current.openMomentsDeepLink ~= nil) else Current
 	
 	return {
@@ -550,7 +485,43 @@ return function(Current)
 			Current.messageDefaultNoticeText, Current.messageModeratedNoticeText,
 			Current.messageHiddenNoticeText, Current.unknownUserText
 		}),
-		listProps = UseMemoResult1,
+		listProps = ReactModule.useMemo(function()
+			-- upvalues: ViewRecyclerModule (upval), StartReachedThreshold (upval), Current2 (ref), Items (copy), ListItemsModule (upval), UseMessageListLayoutModuleResult (copy), MessageRowTypesModule (upval), UseRefResult10 (copy), FIntAppChatMessageListV2OverscanRowsModule (upval), HasLoadNext (copy), UseResult (copy), UseResult2 (copy), UseViewportResizeCompensationModuleResult (ref), FFlagAppChatScrollToLatestModule (upval), UseResult4 (copy), UseResult5 (copy), UseResult6 (copy), FFlagAppChatMessageListV2ShowBeforeMeasuredModule1 (copy)
+			local Copy = table.clone(ViewRecyclerModule.ChatPreset.create({ startReachedThreshold = StartReachedThreshold }))
+			Copy.initialScrollAlignment = Current2 or Copy.initialScrollAlignment
+			Copy.data = { items = Items, getItemKey = ListItemsModule.getKey }
+			Copy.layout = UseMessageListLayoutModuleResult
+			Copy.axis = ViewRecyclerModule.Axis.Y
+			Copy.itemType = MessageRowTypesModule.MessageRowType
+			Copy.pinnedEndItem = MessageRowTypesModule.EndSpacerItem
+			Copy.listRef = UseRefResult10
+			Copy.overscan = FIntAppChatMessageListV2OverscanRowsModule
+			Copy.onStartReached = if HasLoadNext then UseResult else nil
+			Copy.onScrollOffsetChanged = UseResult2
+			
+			if UseViewportResizeCompensationModuleResult ~= nil then
+				Copy.onContentLengthChanged = UseViewportResizeCompensationModuleResult.onContentLengthChanged
+			end
+			if FFlagAppChatScrollToLatestModule then
+				Copy.onContentLengthChanged = UseResult4
+			end
+			Copy.onViewportChanged = UseResult5
+			Copy.scrollingFrameRef = UseResult6
+			Copy.scrollingFrameProps = {
+				Name = "MessageList",
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				ScrollBarThickness = 0,
+				Visible = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1
+			}
+			
+			return Copy
+		end, {
+			UseResult6, HasLoadNext, Current2,
+			FFlagAppChatMessageListV2ShowBeforeMeasuredModule1, Items,
+			UseMessageListLayoutModuleResult, UseResult4, UseResult2, UseResult5,
+			UseResult, UseViewportResizeCompensationModuleResult
+		}),
 		isLoading = IsIsInitialMessageLoading,
 		isListVisible = FFlagAppChatMessageListV2ShowBeforeMeasuredModule1,
 		showLoadingSkeleton = FFlagAppChatConversationLoadingSkeletonModule

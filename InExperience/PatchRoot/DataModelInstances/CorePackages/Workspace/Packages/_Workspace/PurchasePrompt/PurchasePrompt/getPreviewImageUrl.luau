@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ItemTypeModule = require(script.Parent.Enums.ItemType)
+﻿local ItemTypeModule = require(script.Parent.Enums.ItemType)
 local Replaced = string.gsub(game:GetService("ContentProvider").BaseUrl:lower(), "https?://m.", "https?://www.")
 local Text = Replaced .. "thumbs/asset.ashx?assetid="
 local Text1 = Replaced .. "outfit-thumbnail/image?userOutfitId=%s&width=100&height=100&format=png"

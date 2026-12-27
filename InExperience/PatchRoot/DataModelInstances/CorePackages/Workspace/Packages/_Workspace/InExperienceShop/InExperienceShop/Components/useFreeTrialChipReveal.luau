@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local ReactModule = require(InExperienceShop.Parent.React)
 local FFlagFreeTrialChipBuyAnimationModule = require(InExperienceShop.Flags.FFlagFreeTrialChipBuyAnimation)
 game:DefineFastInt("FreeTrialChipRevealDurationMs", 300)
 
-local function easeOut(Value: number)
+local function _(Value: number)
 	-- upvalues: TweenService (copy)
 	return TweenService:GetValue(math.clamp(Value, 0, 1), Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 end
@@ -43,6 +40,8 @@ return function(p1, Current)
 		
 		if LayerCollector == nil or game:GetFastInt("FreeTrialChipRevealDurationMs") <= 0 then
 			UseStateResult2_2(true)
+			
+			return
 		else
 			UseStateResult2(LayerCollector)
 		end
@@ -90,22 +89,21 @@ return function(p1, Current)
 		local Current1 = UseRefResult5.current
 		
 		if UseStateResult3 or not HasUseStateResult or UseStateResult == nil or Current == nil or Current1 == nil then return end
-		local function getRestPosition() --[[ Line: 120 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: Current1 (copy), UseStateResult (copy)
 			return Current1.AbsolutePosition - UseStateResult.AbsolutePosition
 		end
 		
 		local FreeTrialChipRevealDurationMsFastInt = game:GetFastInt("FreeTrialChipRevealDurationMs")
 		local X = UseStateResult.AbsoluteSize.X
-		Current.Position = UDim2.fromOffset(X, getRestPosition().Y)
+		Current.Position = UDim2.fromOffset(X, (Current1.AbsolutePosition - UseStateResult.AbsolutePosition).Y)
 		local Total = 0
 		local Connection = nil
 		Connection = RunService.Heartbeat:Connect(function(DeltaTime: number)
-			-- upvalues: Total (ref), Current1 (copy), UseStateResult (copy), FreeTrialChipRevealDurationMsFastInt (copy), TweenService (upval), Current (copy), X (copy), Connection (ref), UseRefResult2 (upval), UseRefResult1 (upval), UseStateResult2_2 (upval), getRestPosition (copy)
+			-- upvalues: Total (ref), Current1 (copy), UseStateResult (copy), FreeTrialChipRevealDurationMsFastInt (copy), TweenService (upval), Current (copy), X (copy), Connection (ref), UseRefResult2 (upval), UseRefResult1 (upval), UseStateResult2_2 (upval)
 			Total += DeltaTime * 1000
-			local RestPosition = getRestPosition()
-			local Value = if FreeTrialChipRevealDurationMsFastInt > 0 then TweenService:GetValue(math.clamp(Total / FreeTrialChipRevealDurationMsFastInt, 0, 1), Enum.EasingStyle.Quad, Enum.EasingDirection.Out) else 1
-			Current.Position = UDim2.fromOffset(X + (RestPosition.X - X) * Value, RestPosition.Y)
+			local AbsolutePositionDelta = Current1.AbsolutePosition - UseStateResult.AbsolutePosition
+			Current.Position = UDim2.fromOffset(X + (AbsolutePositionDelta.X - X) * (if FreeTrialChipRevealDurationMsFastInt > 0 then TweenService:GetValue(math.clamp(Total / FreeTrialChipRevealDurationMsFastInt, 0, 1), Enum.EasingStyle.Quad, Enum.EasingDirection.Out) else 1), AbsolutePositionDelta.Y)
 			
 			if FreeTrialChipRevealDurationMsFastInt <= Total then
 				if Connection ~= nil then
@@ -146,12 +144,14 @@ return function(p1, Current)
 			local Current2 = UseRefResult4.current
 			local LayerCollector = if Current2 == nil then nil else Current2:FindFirstAncestorWhichIsA("LayerCollector")
 			
-			if not (LayerCollector == nil or game:GetFastInt("FreeTrialChipRevealDurationMs") <= 0) then
+			if LayerCollector ~= nil and game:GetFastInt("FreeTrialChipRevealDurationMs") > 0 then
 				UseRefResult2.current = UseRefResult.current
 				UseRefResult3.current = true
 				UseRefResult1.current = false
 				UseStateResult2(LayerCollector)
 				UseStateResult2_2(false)
+				
+				return
 			end
 		end, { p1, Current, UseStateResult2, UseStateResult2_2 })
 	end

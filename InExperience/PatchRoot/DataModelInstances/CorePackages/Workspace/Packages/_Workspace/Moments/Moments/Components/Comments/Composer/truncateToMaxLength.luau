@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-return function(Text: string, Value: number): string
+﻿return function(Text: string, Value: number): string
 	local Largest = math.max(0, (math.floor(Value)))
 	local Length = utf8.len(Text)
 	

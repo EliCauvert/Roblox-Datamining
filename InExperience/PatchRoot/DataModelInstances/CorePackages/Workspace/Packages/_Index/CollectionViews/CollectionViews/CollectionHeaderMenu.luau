@@ -1,24 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("CollectionViews").Parent
 local ReactModule = require(Parent.React)
 local AppBloxModule = require(Parent.AppBlox)
 local _ = require(Parent.Foundation)
-local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local ResponsiveModule = require(Parent.Responsive)
 local FFlagLuaAppCollectionHeaderMenuFocusFix = require(Parent.SharedFlags).FFlagLuaAppCollectionHeaderMenuFocusFix
-local NavigateBack = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
-local Map = {
+local NavigateBack = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum.NavigateBack
+local config = {
 	[Enum.KeyCode.ButtonB] = NavigateBack,
 	[Enum.KeyCode.Escape] = NavigateBack
 }
 
-local function useMenuKey()
+local function _()
 	-- upvalues: ReactModule (copy), HttpService (copy)
 	return (ReactModule.useState(function(): string
 		-- upvalues: HttpService (upval)
@@ -27,7 +23,7 @@ local function useMenuKey()
 end
 
 local function useMenuFocusNavigation(UseStateResult)
-	-- upvalues: FFlagLuaAppCollectionHeaderMenuFocusFix (copy), ReactModule (copy), ResponsiveModule (copy), AppBloxModule (copy), ReactFocusNavigationModule (copy), Map (copy), NavigateBack (copy), InputHandlersModule (copy), GuiService (copy)
+	-- upvalues: FFlagLuaAppCollectionHeaderMenuFocusFix (copy), ReactModule (copy), ResponsiveModule (copy), AppBloxModule (copy), ReactFocusNavigationModule (copy), config (copy), NavigateBack (copy), InputHandlersModule (copy), GuiService (copy)
 	local Ancestor = nil
 	local Callback = nil
 	local UseLastInputResult = nil
@@ -44,7 +40,6 @@ local function useMenuFocusNavigation(UseStateResult)
 		-- upvalues: UseResult (copy)
 		return UseResult
 	end, { UseResult })
-	local UseEventMapResult = ReactFocusNavigationModule.useEventMap(Map)
 	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(ReactModule.useMemo(function()
 		-- upvalues: NavigateBack (upval), InputHandlersModule (upval), FFlagLuaAppCollectionHeaderMenuFocusFix (upval), UseResult (copy)
 		return {
@@ -56,7 +51,7 @@ local function useMenuFocusNavigation(UseStateResult)
 				end else UseResult)
 			}
 		}
-	end, { UseResult }), UseEventMapResult)
+	end, { UseResult }), (ReactFocusNavigationModule.useEventMap(config)))
 	
 	if not FFlagLuaAppCollectionHeaderMenuFocusFix then
 		ReactModule.useEffect(function()
@@ -72,7 +67,7 @@ local function useMenuFocusNavigation(UseStateResult)
 			end
 			local Flag = false
 			
-			local function onSelectionChanged() --[[ Line: 81 | Recovered 1 call inlined by the compiler ]]
+			local function onSelectionChanged()
 				-- upvalues: GuiService (upval), Ancestor (upval), Flag (ref), UseResult (upval)
 				local SelectedCoreObject = GuiService.SelectedCoreObject
 				
@@ -86,9 +81,13 @@ local function useMenuFocusNavigation(UseStateResult)
 				end
 			end
 			
+			local SelectedCoreObject = GuiService.SelectedCoreObject
 			
-			
-			onSelectionChanged()
+			if SelectedCoreObject and SelectedCoreObject:IsDescendantOf(Ancestor) then
+				Flag = true
+			elseif Flag then
+				UseResult()
+			end
 			local Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(onSelectionChanged)
 			
 			return function()

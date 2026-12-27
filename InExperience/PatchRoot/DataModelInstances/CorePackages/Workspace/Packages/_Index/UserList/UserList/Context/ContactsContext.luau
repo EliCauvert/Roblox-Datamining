@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local UserList = script:FindFirstAncestor("UserList")
-local ReactModule = require(UserList.Parent.React)
+﻿local UserList = script:FindFirstAncestor("UserList")
 local _ = require(UserList.Common.Types)
 
-return (ReactModule.createContext({ contacts = {} }))
+return (require(UserList.Parent.React).createContext({ contacts = {} }))

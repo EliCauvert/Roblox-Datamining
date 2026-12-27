@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local SwitchServerTelemetryThrottleHundrethsPercent = game:DefineFastInt("SwitchServerTelemetryThrottleHundrethsPercent", 10000)
-local Data = {
+local config = {
 	SwitchServerButtonActions = {
 		eventName = "coreui_switch_server_button_actions",
 		description = "Event fired every time the User engages with the People tab switch server button",
@@ -21,12 +18,12 @@ local Data = {
 		lastUpdated = { 7, 15, 26 }
 	}
 }
-local Module = {}
-Module.__index = Module
+local SwitchServerTelemetryModule = {}
+SwitchServerTelemetryModule.__index = SwitchServerTelemetryModule
 
-function Module.sendSwitchServerButtonActions(CustomFields)
-	-- upvalues: TelemetryService (copy), Data (copy)
-	TelemetryService:LogEvent(Data.SwitchServerButtonActions, {
+function SwitchServerTelemetryModule.sendSwitchServerButtonActions(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy)
+	TelemetryService:LogEvent(config.SwitchServerButtonActions, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddPlaceId,
 			Enum.TelemetryStandardizedField.AddUniverseId,
@@ -37,9 +34,9 @@ function Module.sendSwitchServerButtonActions(CustomFields)
 	})
 end
 
-function Module.sendSwitchServerConfirmationActions(CustomFields)
-	-- upvalues: TelemetryService (copy), Data (copy)
-	TelemetryService:LogEvent(Data.SwitchServerConfirmationActions, {
+function SwitchServerTelemetryModule.sendSwitchServerConfirmationActions(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy)
+	TelemetryService:LogEvent(config.SwitchServerConfirmationActions, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddPlaceId,
 			Enum.TelemetryStandardizedField.AddUniverseId,
@@ -50,4 +47,4 @@ function Module.sendSwitchServerConfirmationActions(CustomFields)
 	})
 end
 
-return Module
+return SwitchServerTelemetryModule

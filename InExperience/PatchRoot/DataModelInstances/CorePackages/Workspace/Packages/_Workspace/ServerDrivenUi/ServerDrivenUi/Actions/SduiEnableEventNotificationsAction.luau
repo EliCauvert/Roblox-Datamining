@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local VirtualEventsModule = require(Parent.VirtualEvents)
 local CloseCentralOverlayFunction = require(Parent.CentralOverlay).Thunks.CloseCentralOverlay
@@ -17,6 +14,8 @@ return function(p1, _, p2)
 			name = "EnableEventNotifications",
 			message = "Missing actionParams"
 		}, p2.appPage)
+		
+		return
 	else
 		assert(ActionParams, "actionParams must exist")
 		local EventId = ActionParams.eventId

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -16,7 +13,7 @@ local UseVideoPlaybackModule = require(MomentsCommon.Hooks.useVideoPlayback)
 local SignalModule = require(MomentsCommon.Utils.Signal)
 local ConstantsModule = require(MomentsCommon.Constants)
 local _ = require(MomentsCommon.Types)
-local Config = {
+local config = {
 	autoplay = false,
 	looping = false,
 	content = nil,
@@ -25,8 +22,8 @@ local Config = {
 }
 
 return function(p1, p2)
-	-- upvalues: CryoModule (copy), Config (copy), UseToggleStateModule (copy), UseRefFunction (copy), SignalModule (copy), UseMemoFunction (copy), ConstantsModule (copy), UseAudioPlaybackModule (copy), UseVideoPlaybackModule (copy), UseImageDisplayModule (copy), UseCallbackFunction (copy), UseEffectFunction (copy)
-	local UnionResult = CryoModule.Dictionary.union(Config, p2)
+	-- upvalues: CryoModule (copy), config (copy), UseToggleStateModule (copy), UseRefFunction (copy), SignalModule (copy), UseMemoFunction (copy), ConstantsModule (copy), UseAudioPlaybackModule (copy), UseVideoPlaybackModule (copy), UseImageDisplayModule (copy), UseCallbackFunction (copy), UseEffectFunction (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p2)
 	local UseToggleStateModuleResult = UseToggleStateModule(false)
 	local UseToggleStateModuleResult1 = UseToggleStateModule(false)
 	local UseRefResult = UseRefFunction(SignalModule.new())
@@ -36,22 +33,12 @@ return function(p1, p2)
 	end, { UnionResult.edits })
 	local UseMemoResult1 = UseMemoFunction(function(): NumberRange
 		-- upvalues: UnionResult (copy), ConstantsModule (upval)
-		if UnionResult.captureType == Enum.CaptureType.Screenshot then
-			return NumberRange.new(0, ConstantsModule.ScreenshotMusicDuration)
-		elseif UnionResult.edits.trim then
-			return NumberRange.new(UnionResult.edits.trim.startTime, UnionResult.edits.trim.endTime)
-		else
-			return NumberRange.new(0, math.huge)
-		end
+		return if UnionResult.captureType == Enum.CaptureType.Screenshot then NumberRange.new(0, ConstantsModule.ScreenshotMusicDuration) elseif UnionResult.edits.trim then NumberRange.new(UnionResult.edits.trim.startTime, UnionResult.edits.trim.endTime) else NumberRange.new(0, 1e999)
 	end, { UnionResult.edits, UnionResult.captureType })
 	local UseAudioPlaybackModuleResult = UseAudioPlaybackModule(p1, UseMemoResult, {
 		playbackRegion = UseMemoFunction(function(): NumberRange
 			-- upvalues: UnionResult (copy), UseMemoResult1 (copy)
-			if UnionResult.edits.music then
-				return NumberRange.new(UnionResult.edits.music.startTime, UnionResult.edits.music.startTime + (UseMemoResult1.Max - UseMemoResult1.Min))
-			else
-				return NumberRange.new(0, math.huge)
-			end
+			return if UnionResult.edits.music then NumberRange.new(UnionResult.edits.music.startTime, UnionResult.edits.music.startTime + (UseMemoResult1.Max - UseMemoResult1.Min)) else NumberRange.new(0, 1e999)
 		end, { UnionResult.edits, UseMemoResult1 }),
 		looping = p2.looping
 	})
@@ -62,6 +49,8 @@ return function(p1, p2)
 		if UseVideoPlaybackModuleResult.ref.current and UseVideoPlaybackModuleResult.ref.current.IsLoaded then
 			UseVideoPlaybackModuleResult.timeline.seek(p3)
 			UseAudioPlaybackModuleResult.timeline.seek(p3)
+			
+			return
 		end
 	end, {
 		UseVideoPlaybackModuleResult.timeline.seek,
@@ -72,6 +61,8 @@ return function(p1, p2)
 		if (not UseVideoPlaybackModuleResult.ref.current or not UseVideoPlaybackModuleResult.ref.current.IsLoaded) and (not UseImageDisplayModuleResult.ref.current or not UseImageDisplayModuleResult.isLoadedRef.current) then return end
 		if p1 then
 			UseToggleStateModuleResult.enable()
+			
+			return
 		else
 			UseToggleStateModuleResult.disable()
 		end
@@ -82,6 +73,8 @@ return function(p1, p2)
 		if UseToggleStateModuleResult.enabled then
 			UseVideoPlaybackModuleResult.playback.play()
 			UseAudioPlaybackModuleResult.playback.play()
+			
+			return
 		else
 			UseVideoPlaybackModuleResult.playback.pause()
 			UseAudioPlaybackModuleResult.playback.pause()
@@ -96,6 +89,8 @@ return function(p1, p2)
 		end
 		if UseMemoResult or UseToggleStateModuleResult1.enabled then
 			UseVideoPlaybackModuleResult.volume.mute()
+			
+			return
 		else
 			UseVideoPlaybackModuleResult.volume.unmute()
 		end
@@ -134,8 +129,8 @@ return function(p1, p2)
 		end
 		return function()
 			-- upvalues: CurrentConnections (copy)
-			for _, CurrentConnection in CurrentConnections do
-				CurrentConnection.disconnect()
+			for _, currentConnection in CurrentConnections do
+				currentConnection.disconnect()
 			end
 		end
 	end, {

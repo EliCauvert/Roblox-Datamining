@@ -1,23 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local MessageBusService = game:GetService("MessageBusService")
+﻿local MessageBusService = game:GetService("MessageBusService")
 local Players = game:GetService("Players")
 local Parent = script.Parent
-local Parent1 = Parent.Parent
 local _ = require(Parent.ToastNotificationProtocolTypes)
 local ToastNotificationProtocolConstantsModule = require(Parent.ToastNotificationProtocolConstants)
-local GetPlatformTargetFunction = require(Parent1.Analytics).getPlatformTarget
-local Module = {}
-Module.__index = Module
+local GetPlatformTargetFunction = require(Parent.Parent.Analytics).getPlatformTarget
+local ToastNotificationProtocolModule = {}
+ToastNotificationProtocolModule.__index = ToastNotificationProtocolModule
 game:DefineFastFlag("LuaAppInitializeToastNotificationEventParams2", false)
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function ToastNotificationProtocolModule.new()
+	-- upvalues: ToastNotificationProtocolModule (copy)
+	return (setmetatable({}, ToastNotificationProtocolModule))
 end
 
-function Module:setupNotifications(Channels)
+function ToastNotificationProtocolModule:setupNotifications(Channels)
 	-- upvalues: GetPlatformTargetFunction (copy), Players (copy), MessageBusService (copy), ToastNotificationProtocolConstantsModule (copy)
 	if #Channels > 0 then
 		local UserId: string? = nil
@@ -35,37 +31,37 @@ function Module:setupNotifications(Channels)
 	end
 end
 
-function Module:updateNotification(NotificationId, StateName)
+function ToastNotificationProtocolModule:updateNotification(NotificationId, StateName)
 	-- upvalues: MessageBusService (copy), ToastNotificationProtocolConstantsModule (copy)
 	if NotificationId and StateName then
 		MessageBusService:Publish(ToastNotificationProtocolConstantsModule.MESSAGE_UPDATE_TOAST_NOTIF, { notificationId = NotificationId, stateName = StateName })
 	end
 end
 
-function Module:voltronBroadcast(Mid, p1)
+function ToastNotificationProtocolModule:voltronBroadcast(Mid, p1)
 	-- upvalues: MessageBusService (copy)
 	if Mid then
 		MessageBusService:Publish(Mid, p1)
 	end
 end
 
-function Module:dismissNotification(NotificationId)
+function ToastNotificationProtocolModule:dismissNotification(NotificationId)
 	-- upvalues: MessageBusService (copy), ToastNotificationProtocolConstantsModule (copy)
 	if NotificationId then
 		MessageBusService:Publish(ToastNotificationProtocolConstantsModule.MESSAGE_DISMISS_TOAST_NOTIF, { notificationId = NotificationId })
 	end
 end
 
-function Module:listenToDisplayNotification(Callback)
+function ToastNotificationProtocolModule:listenToDisplayNotification(Callback)
 	-- upvalues: MessageBusService (copy), ToastNotificationProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(ToastNotificationProtocolConstantsModule.MESSAGE_DISPLAY_TOAST_NOTIF, Callback, false, true)
 end
 
-function Module:listenToDismissNotification(Callback)
+function ToastNotificationProtocolModule:listenToDismissNotification(Callback)
 	-- upvalues: MessageBusService (copy), ToastNotificationProtocolConstantsModule (copy)
 	return MessageBusService:Subscribe(ToastNotificationProtocolConstantsModule.MESSAGE_DISMISS_TOAST_NOTIF, Callback, false, true)
 end
 
-Module.default = Module.new()
+ToastNotificationProtocolModule.default = ToastNotificationProtocolModule.new()
 
-return Module
+return ToastNotificationProtocolModule

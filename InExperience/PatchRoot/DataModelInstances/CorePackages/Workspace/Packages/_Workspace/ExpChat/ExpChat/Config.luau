@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local IsTenFootInterfaceFunction = require(Parent.AppCommonLib).isTenFootInterface
-local Config = require(Parent.ExpChatShared).Config
+local Config1 = require(Parent.ExpChatShared).Config
 local FFlagExpChatWindowLayoutRulesModule = require(ExpChat.Flags.FFlagExpChatWindowLayoutRules)
-local Module = {
+local Config = {
 	ChatInputBarFont = Enum.Font.BuilderSansMedium,
 	ChatInputBarFontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal),
 	ChatInputBarTextColor3 = Color3.fromRGB(255, 255, 255),
@@ -33,7 +30,7 @@ local Module = {
 	ChatWindowBackgroundTransparency = 0.3,
 	ChatWindowBackgroundFadeOutTime = 3.5,
 	ChatWindowTextFadeOutTime = 30,
-	ChatWindowMessageHideRootFadeThreshold = Config.ChatWindowMessageHideRootFadeThreshold,
+	ChatWindowMessageHideRootFadeThreshold = Config1.ChatWindowMessageHideRootFadeThreshold,
 	ChatWindowMaxWidth = 475,
 	ChatWindowMaxHeight = 275,
 	ChatWindowScrollBarThickness = 8,
@@ -58,7 +55,7 @@ local Module = {
 		DividerColor3 = Color3.fromRGB(255, 255, 255),
 		BorderColor3 = Color3.fromRGB(100, 100, 100)
 	},
-	DefaultChannelNames = Config.DefaultChannelNames,
+	DefaultChannelNames = Config1.DefaultChannelNames,
 	MessageCharacterLimit = 200,
 	VERIFIED_EMOJI = utf8.char(57344),
 	LOCK_EMOJI = utf8.char(128274),
@@ -161,21 +158,21 @@ local Module = {
 }
 
 if IsTenFootInterfaceFunction() then
-	Module.ChatWindowSize = UDim2.fromScale(0.4, 0.4)
-	Module.ChatWindowMaxWidth = 768
-	Module.ChatWindowMaxHeight = 432
+	Config.ChatWindowSize = UDim2.fromScale(0.4, 0.4)
+	Config.ChatWindowMaxWidth = 768
+	Config.ChatWindowMaxHeight = 432
 end
 if FFlagExpChatWindowLayoutRulesModule then
-	local Copy = table.clone(Module)
+	local Copy = table.clone(Config)
 	
 	function Copy.resetToDefaults()
-		-- upvalues: Module (copy), Copy (copy)
-		for i, Value in Module do
-			Copy[i] = Value
+		-- upvalues: Config (copy), Copy (copy)
+		for i, value in Config do
+			Copy[i] = value
 		end
 	end
 	
 	return Copy
 else
-	return Module
+	return Config
 end

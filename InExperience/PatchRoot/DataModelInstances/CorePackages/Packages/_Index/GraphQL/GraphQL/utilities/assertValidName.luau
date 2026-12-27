@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local DevAssertFunction = require(Parent.jsutils.devAssert).devAssert
 local GraphQLError = require(Parent.error.GraphQLError).GraphQLError
 local Callback = nil
@@ -22,13 +19,11 @@ Callback = function(Text: string)
 	
 	if string.len(Text) > 1 and Text:sub(1, 1) == "_" and Text:sub(2, 2) == "_" then
 		return GraphQLError.new("Name \"" .. Text .. "\" must not begin with \"__\", which is reserved by GraphQL introspection.")
-	end
-	local StartIndex, EndIndex = string.find(Text, "[_%a][_%a%d]*")
-	
-	if StartIndex == 1 and string.len(Text) == EndIndex then
-		return nil
 	else
-		return GraphQLError.new("Names must match [_%a][_%a%d]* but \"" .. Text .. "\" does not.")
+		local StartIndex, EndIndex = string.find(Text, "[_%a][_%a%d]*")
+		local IsLengthMatch: boolean = StartIndex == 1 and string.len(Text) == EndIndex
+		
+		return if IsLengthMatch then nil else GraphQLError.new("Names must match [_%a][_%a%d]* but \"" .. Text .. "\" does not.")
 	end
 end
 

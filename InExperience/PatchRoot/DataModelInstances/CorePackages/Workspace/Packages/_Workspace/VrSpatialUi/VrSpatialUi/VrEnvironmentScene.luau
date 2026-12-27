@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local GetSceneOverridesStoreFunction = require(script:FindFirstAncestor("VrSpatialUi").Parent.Style).getSceneOverridesStore
+﻿local GetSceneOverridesStoreFunction = require(script:FindFirstAncestor("VrSpatialUi").Parent.Style).getSceneOverridesStore
 local SubscribeResult = nil
 
 local function applyColorToBaseParts(CorePlatform, LargerShapes)
@@ -15,15 +12,15 @@ end
 local function applySceneOverrides(SceneOverrides)
 	-- upvalues: applyColorToBaseParts (copy)
 	if not SceneOverrides then return end
-	local VrEnvironment = workspace:FindFirstChild("VR Environment")
+	local VREnvironment = workspace:FindFirstChild("VR Environment")
 	
-	if not VrEnvironment then return end
-	local CorePlatform = VrEnvironment:FindFirstChild("Core_Platform")
+	if not VREnvironment then return end
+	local CorePlatform = VREnvironment:FindFirstChild("Core_Platform")
 	
 	if CorePlatform then
 		applyColorToBaseParts(CorePlatform, SceneOverrides.LargerShapes)
 	end
-	local MidGroundCubeFloor = VrEnvironment:FindFirstChild("MidGround_CubeFloor")
+	local MidGroundCubeFloor = VREnvironment:FindFirstChild("MidGround_CubeFloor")
 	
 	if MidGroundCubeFloor then
 		applyColorToBaseParts(MidGroundCubeFloor, SceneOverrides.LargerShapes)

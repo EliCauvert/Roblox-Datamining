@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("Gifting").Parent
+﻿local Parent = script:FindFirstAncestor("Gifting").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local GiftSheetLayoutViewModule = require(script.Parent.Parent.GiftSheetLayout.GiftSheetLayoutView)
@@ -17,17 +14,17 @@ return ReactModule.memo(function(p1)
 		-- upvalues: p1 (copy), ReactModule (upval), RecipientRowViewModule (upval)
 		local Elements = {}
 		
-		for LayoutOrder, Row in p1.rows do
-			Elements[`Recipient_{Row.userId}`] = ReactModule.createElement(RecipientRowViewModule, {
-				userId = Row.userId,
-				displayName = Row.displayName,
-				username = Row.username,
-				isAvailable = Row.isAvailable,
+		for LayoutOrder, row in p1.rows do
+			Elements[`Recipient_{row.userId}`] = ReactModule.createElement(RecipientRowViewModule, {
+				userId = row.userId,
+				displayName = row.displayName,
+				username = row.username,
+				isAvailable = row.isAvailable,
 				unavailableLabel = p1.unavailableLabel,
 				avatarBackgroundStyle = p1.avatarBackgroundStyle,
 				onActivated = function()
-					-- upvalues: p1 (upval), Row (copy)
-					p1.onRecipientSelected(Row.userId)
+					-- upvalues: p1 (upval), row (copy)
+					p1.onRecipientSelected(row.userId)
 				end,
 				LayoutOrder = LayoutOrder
 			})

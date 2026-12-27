@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -37,10 +34,10 @@ end
 
 return function(p1)
 	-- upvalues: renderStep (copy), ReactModule (copy), View (copy), Text (copy), ChatCaptureToolbarIllustrationModule (copy)
-	local T = {}
+	local t = {}
 	
-	for i, HowToStep in p1.howToSteps do
-		T[`Step-{i}`] = renderStep(i, HowToStep)
+	for i, howToStep in p1.howToSteps do
+		t[`Step-{i}`] = renderStep(i, howToStep)
 	end
 	return ReactModule.createElement(View, {
 		tag = "col gap-large size-full-0 auto-y padding-bottom-medium",
@@ -65,6 +62,6 @@ return function(p1)
 		Steps = ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = "col gap-medium size-full-0 auto-y"
-		}, T)
+		}, t)
 	})
 end

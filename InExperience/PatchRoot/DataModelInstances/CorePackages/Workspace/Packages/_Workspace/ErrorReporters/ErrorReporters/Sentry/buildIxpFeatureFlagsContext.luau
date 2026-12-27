@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local function sortedKeys(List)
+﻿local function sortedKeys(List)
 	local List1 = {}
 	
 	for i in List do
@@ -41,18 +38,18 @@ return function(IXPService)
 	end
 	local Values = {}
 	
-	for _, Value in sortedKeys(Result) do
-		if Result[Value] == Enum.IXPLoadingStatus.Initialized then
+	for _, value in sortedKeys(Result) do
+		if Result[value] == Enum.IXPLoadingStatus.Initialized then
 			local Success1, Result1 = pcall(function()
-				-- upvalues: IXPService (copy), Value (copy)
-				return IXPService:GetUserLayerVariables(Value)
+				-- upvalues: IXPService (copy), value (copy)
+				return IXPService:GetUserLayerVariables(value)
 			end)
 			
 			if Success1 and type(Result1) == "table" then
-				for _, Value1 in sortedKeys(Result1) do
-					local VariableEvaluations = buildVariableEvaluations(string.format("ixp.%s.%s", Value, Value1), Result1[Value1])
+				for _, value1 in sortedKeys(Result1) do
+					local VariableEvaluations = buildVariableEvaluations(string.format("ixp.%s.%s", value, value1), Result1[value1])
 					
-					if not (VariableEvaluations == nil or #Values + #VariableEvaluations > 100) then
+					if VariableEvaluations ~= nil and #Values + #VariableEvaluations <= 100 then
 						table.move(VariableEvaluations, 1, #VariableEvaluations, #Values + 1, Values)
 					end
 				end

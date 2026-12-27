@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.renderer.html.AttributeProvider)
 local _ = require(CommonMark.renderer.html.AttributeProviderContext)
 local _ = require(CommonMark.renderer.html.AttributeProviderFactory)
@@ -17,55 +14,51 @@ local _ = require(CommonMark.node.Node)
 local _ = require(CommonMark.renderer.NodeRenderer)
 local NodeRendererMapModule = require(CommonMark.internal.renderer.NodeRendererMap)
 local _ = require(CommonMark.renderer.html.UrlSanitizer)
+local HtmlRendererModule = {}
+HtmlRendererModule.__index = HtmlRendererModule
 local Module = {}
 Module.__index = Module
-local Module1 = {}
-Module1.__index = Module1
 
-function Module1.new(_renderer, _htmlWriter)
-	-- upvalues: NodeRendererMapModule (copy), Module1 (copy)
-	local Meta = setmetatable({
+function Module.new(_renderer, _htmlWriter)
+	-- upvalues: NodeRendererMapModule (copy), Module (copy)
+	local self = setmetatable({
 		_renderer = _renderer,
 		_htmlWriter = _htmlWriter,
 		_attributeProviders = {},
 		_nodeRendererMap = NodeRendererMapModule.new()
-	}, Module1)
+	}, Module)
 	
-	for _, AttributeProviderFactory in ipairs(_renderer._attributeProviderFactories) do
-		table.insert(Meta._attributeProviders, AttributeProviderFactory:create(Meta))
+	for _, attributeProviderFactory in ipairs(_renderer._attributeProviderFactories) do
+		table.insert(self._attributeProviders, attributeProviderFactory:create(self))
 	end
-	for _, NodeRendererFactory in ipairs(_renderer._nodeRendererFactories) do
-		Meta._nodeRendererMap:add((NodeRendererFactory:create(Meta)))
+	for _, nodeRendererFactory in ipairs(_renderer._nodeRendererFactories) do
+		self._nodeRendererMap:add((nodeRendererFactory:create(self)))
 	end
-	return Meta
+	return self
 end
 
-function Module1:shouldEscapeHtml()
+function Module:shouldEscapeHtml()
 	return self._renderer._escapeHtml
 end
 
-function Module1:shouldOmitSingleParagraphP()
+function Module:shouldOmitSingleParagraphP()
 	return self._renderer._omitSingleParagraphP
 end
 
-function Module1:shouldSanitizeUrls()
+function Module:shouldSanitizeUrls()
 	return self._renderer._sanitizeUrls
 end
 
-function Module1:urlSanitizer()
+function Module:urlSanitizer()
 	return self._renderer._urlSanitizer
 end
 
-function Module1:encodeUrl(p1)
+function Module.encodeUrl(p1, p2)
 	-- upvalues: EscapingModule (copy)
-	if self._renderer._percentEncodeUrls then
-		return EscapingModule.percentEncodeUrl(p1)
-	else
-		return p1
-	end
+	return if p1._renderer._percentEncodeUrls then EscapingModule.percentEncodeUrl(p2) else p2
 end
 
-function Module1:extendAttributes(p1, p2, p3)
+function Module:extendAttributes(p1, p2, p3)
 	-- upvalues: LinkedHashMapModule (copy)
 	local Map = LinkedHashMapModule.newMap(p3)
 	self:setCustomAttributes(p1, p2, Map)
@@ -73,81 +66,81 @@ function Module1:extendAttributes(p1, p2, p3)
 	return Map
 end
 
-function Module1:getWriter()
+function Module:getWriter()
 	return self._htmlWriter
 end
 
-function Module1:getSoftbreak()
+function Module:getSoftbreak()
 	return self._renderer._softbreak
 end
 
-function Module1:render(p1)
+function Module:render(p1)
 	self._nodeRendererMap:render(p1)
 end
 
-function Module1:beforeRoot(p1)
+function Module:beforeRoot(p1)
 	self._nodeRendererMap:beforeRoot(p1)
 end
 
-function Module1:afterRoot(p1)
+function Module:afterRoot(p1)
 	self._nodeRendererMap:afterRoot(p1)
 end
 
-function Module1.setCustomAttributes(p1, p2, p3, p4)
-	for _, AttributeProvider in ipairs(p1._attributeProviders) do
-		AttributeProvider:setAttributes(p2, p3, p4)
+function Module.setCustomAttributes(p1, p2, p3, Map)
+	for _, attributeProvider in ipairs(p1._attributeProviders) do
+		attributeProvider:setAttributes(p2, p3, Map)
 	end
 end
 
-local Methods = {
-	create = function(_, p5)
+local config = {
+	create = function(_, p4)
 		-- upvalues: CoreHtmlNodeRendererModule (copy)
-		return (CoreHtmlNodeRendererModule.new(p5))
+		return (CoreHtmlNodeRendererModule.new(p4))
 	end
 }
 
-function Module.new(p5)
-	-- upvalues: Methods (copy), Module (copy)
-	local Copy = table.clone(p5._nodeRendererFactories)
-	table.insert(Copy, Methods)
+function HtmlRendererModule.new(p4)
+	-- upvalues: config (copy), HtmlRendererModule (copy)
+	local Copy = table.clone(p4._nodeRendererFactories)
+	table.insert(Copy, config)
 	
 	return (setmetatable({
-		_softbreak = p5._softbreak,
-		_escapeHtml = p5._escapeHtml,
-		_percentEncodeUrls = p5._percentEncodeUrls,
-		_omitSingleParagraphP = p5._omitSingleParagraphP,
-		_sanitizeUrls = p5._sanitizeUrls,
-		_urlSanitizer = p5._urlSanitizer,
-		_attributeProviderFactories = table.clone(p5._attributeProviderFactories),
+		_softbreak = p4._softbreak,
+		_escapeHtml = p4._escapeHtml,
+		_percentEncodeUrls = p4._percentEncodeUrls,
+		_omitSingleParagraphP = p4._omitSingleParagraphP,
+		_sanitizeUrls = p4._sanitizeUrls,
+		_urlSanitizer = p4._urlSanitizer,
+		_attributeProviderFactories = table.clone(p4._attributeProviderFactories),
 		_nodeRendererFactories = Copy
-	}, Module))
+	}, HtmlRendererModule))
 end
 
-local Module2 = {}
-Module2.__index = Module2
+local Module1 = {}
+Module1.__index = Module1
 
-function Module.builder()
-	-- upvalues: Module2 (copy)
-	return Module2.new()
+function HtmlRendererModule.builder()
+	-- upvalues: Module1 (copy)
+	return Module1.new()
 end
 
-function Module.renderAppendable(Renderer, p5, p6)
-	-- upvalues: Module1 (copy), HtmlWriterModule (copy)
-	local NewModule = Module1.new(Renderer, HtmlWriterModule.new(p6))
-	NewModule:beforeRoot(p5)
-	NewModule:render(p5)
-	NewModule:afterRoot(p5)
+function HtmlRendererModule.renderAppendable(Renderer, p4, p5)
+	-- upvalues: Module (copy), HtmlWriterModule (copy)
+	local NewModule = Module.new(Renderer, HtmlWriterModule.new(p5))
+	NewModule:beforeRoot(p4)
+	NewModule:render(p4)
+	NewModule:afterRoot(p4)
 end
 
-function Module:render(p5): string
+function HtmlRendererModule:render(p4): string
 	local List = {}
-	self:renderAppendable(p5, List)
+	self:renderAppendable(p4, List)
 	
 	return table.concat(List)
 end
 
-function Module2.new()
-	-- upvalues: DefaultUrlSanitizerModule (copy), Module2 (copy)
+function Module1.new()
+	-- upvalues: DefaultUrlSanitizerModule (copy), Module1 (copy)
 	return (setmetatable({
 		_softbreak = "\n",
 		_escapeHtml = false,
@@ -157,73 +150,73 @@ function Module2.new()
 		_urlSanitizer = DefaultUrlSanitizerModule.new(),
 		_attributeProviderFactories = {},
 		_nodeRendererFactories = {}
-	}, Module2))
+	}, Module1))
 end
 
-function Module2.build(p5)
-	-- upvalues: Module (copy)
-	return Module.new(p5)
+function Module1.build(p4)
+	-- upvalues: HtmlRendererModule (copy)
+	return HtmlRendererModule.new(p4)
 end
 
-function Module2:softbreak(_softbreak)
+function Module1:softbreak(_softbreak)
 	self._softbreak = _softbreak
 	
 	return self
 end
 
-function Module2:escapeHtml(_escapeHtml)
+function Module1:escapeHtml(_escapeHtml)
 	self._escapeHtml = _escapeHtml
 	
 	return self
 end
 
-function Module2:sanitizeUrls(_sanitizeUrls)
+function Module1:sanitizeUrls(_sanitizeUrls)
 	self._sanitizeUrls = _sanitizeUrls
 	
 	return self
 end
 
-function Module2:urlSanitizer(_urlSanitizer)
+function Module1:urlSanitizer(_urlSanitizer)
 	self._urlSanitizer = _urlSanitizer
 	
 	return self
 end
 
-function Module2:percentEncodeUrls(_percentEncodeUrls)
+function Module1:percentEncodeUrls(_percentEncodeUrls)
 	self._percentEncodeUrls = _percentEncodeUrls
 	
 	return self
 end
 
-function Module2:omitSingleParagraphP(_omitSingleParagraphP)
+function Module1:omitSingleParagraphP(_omitSingleParagraphP)
 	self._omitSingleParagraphP = _omitSingleParagraphP
 	
 	return self
 end
 
-function Module2:attributeProviderFactory(p5)
-	table.insert(self._attributeProviderFactories, p5)
+function Module1:attributeProviderFactory(p4)
+	table.insert(self._attributeProviderFactories, p4)
 	
 	return self
 end
 
-function Module2:nodeRendererFactory(p5)
-	table.insert(self._nodeRendererFactories, p5)
+function Module1:nodeRendererFactory(p4)
+	table.insert(self._nodeRendererFactories, p4)
 	
 	return self
 end
 
-function Module2.extensions(p5, List)
-	for _, Value in ipairs(List) do
-		local ExtendHtmlRendererFunction: (any) -> () = Value.extendHtmlRenderer
+function Module1.extensions(p4, List)
+	for _, value in ipairs(List) do
+		local ExtendHtmlRendererFunction: (any) -> () = value.extendHtmlRenderer
 		
 		if ExtendHtmlRendererFunction ~= nil then
-			ExtendHtmlRendererFunction(p5)
+			ExtendHtmlRendererFunction(p4)
 		end
 	end
-	return p5
+	return p4
 end
 
-Module.Builder = Module2
+HtmlRendererModule.Builder = Module1
 
-return Module
+return HtmlRendererModule

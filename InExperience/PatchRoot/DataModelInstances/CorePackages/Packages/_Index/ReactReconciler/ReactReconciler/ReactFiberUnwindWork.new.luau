@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(script.Parent.ReactInternalTypes)
 local _ = require(script.Parent.ReactFiberLane)
 local _ = require(script.Parent["ReactFiberSuspenseComponent.new"])
@@ -120,10 +117,13 @@ function unwindInterruptedWork(p1)
 			
 			return
 		end
+		return
 	elseif p1.tag == ReactWorkTagsModule.HostRoot then
 		PopHostContainerFunction(p1)
 		PopTopLevelContextObjectFunction(p1)
 		ResetWorkInProgressVersionsFunction()
+		
+		return
 	else
 		if p1.tag == ReactWorkTagsModule.HostComponent then
 			PopHostContextFunction(p1)
@@ -152,6 +152,8 @@ function unwindInterruptedWork(p1)
 		end
 		if p1.tag == ReactWorkTagsModule.OffscreenComponent or p1.tag == ReactWorkTagsModule.LegacyHiddenComponent then
 			v13(p1)
+			
+			return
 		end
 	end
 end

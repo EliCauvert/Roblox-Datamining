@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 
-local function splitInputType(Input)
+local function _(Input)
 	local IsUserInputTypeMatch = Input.UserInputType == Enum.UserInputType.MouseButton1
 	local IsUserInputTypeMatch1 = Input.UserInputType == Enum.UserInputType.MouseButton2
 	
@@ -97,7 +94,7 @@ function InteractionFrame.addActivePointerInput(p1, Input, p2, LastTime)
 	else
 		p1.activeTouchInputs[Input] = CryoModule.Dictionary.join(ActiveMouseInput, {
 			lastDeltaTime = 0,
-			lastDeltaPosition = Vector3.new(0, 0, 0)
+			lastDeltaPosition = vector.create(0, 0, 0)
 		})
 		p1.numActiveTouchInputs += 1
 	end
@@ -133,8 +130,8 @@ function InteractionFrame.init(p1)
 	
 	function p1:setInputNotChanged()
 		-- upvalues: p1 (copy)
-		for _, ActiveTouchInput in p1.activeTouchInputs do
-			ActiveTouchInput.changedThisFrame = false
+		for _, activeTouchInput in p1.activeTouchInputs do
+			activeTouchInput.changedThisFrame = false
 		end
 	end
 	
@@ -231,11 +228,12 @@ function InteractionFrame.init(p1)
 		if Entry[2] == nil then return end
 		if UserInputState == Enum.UserInputState.Begin then
 			p1.lastPinchDistance = (Entry[1] - Entry[2]).Magnitude
+			
+			return
 		else
 			local Distance = (Entry[1] - Entry[2]).Magnitude
-			local DistanceDelta = Distance - p1.lastPinchDistance
 			p1.lastPinchDistance = Distance
-			p1.props.zoomToPoint(DistanceDelta * -0.05, (Entry[1] + Entry[2]) / 2)
+			p1.props.zoomToPoint((Distance - p1.lastPinchDistance) * -0.05, (Entry[1] + Entry[2]) / 2)
 		end
 	end
 end

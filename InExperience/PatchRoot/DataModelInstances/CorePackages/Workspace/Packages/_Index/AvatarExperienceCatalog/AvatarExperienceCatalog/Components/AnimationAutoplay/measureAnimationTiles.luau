@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local Workspace = game:GetService("Workspace")
+﻿local Workspace = game:GetService("Workspace")
 local _ = require(script.Parent.Types)
 local CarouselMinVisibleFraction = require(script.Parent.AnimationAutoplayTuning).carouselMinVisibleFraction
 
@@ -11,16 +8,16 @@ local function getVisibleSize(p1, List)
 	local Right = p1.right
 	local Bottom = p1.bottom
 	
-	for _, Value in List do
-		Left = math.max(Left, Value.left)
-		Top = math.max(Top, Value.top)
-		Right = math.min(Right, Value.right)
-		Bottom = math.min(Bottom, Value.bottom)
+	for _, value in List do
+		Left = math.max(Left, value.left)
+		Top = math.max(Top, value.top)
+		Right = math.min(Right, value.right)
+		Bottom = math.min(Bottom, value.bottom)
 	end
 	return Right - Left, Bottom - Top
 end
 
-local function boundsOf(Vector, Vector1)
+local function _(Vector, Vector1)
 	return {
 		left = Vector.X,
 		top = Vector.Y,
@@ -86,87 +83,96 @@ return {
 		-- upvalues: Workspace (copy), getVisibleSize (copy), CarouselMinVisibleFraction (copy), inspect (copy)
 		local CurrentCamera = Workspace.CurrentCamera
 		local ViewportSize = if CurrentCamera then CurrentCamera.ViewportSize else Vector2.new(1920, 1080)
-		local Data = {
+		local config = {
 			left = 0,
 			top = 0,
 			right = ViewportSize.X,
 			bottom = ViewportSize.Y
 		}
-		local T = {}
+		local t = {}
 		local Count = 0
 		
-		local function idOf(Key) --[[ Line: 86 | Recovered 1 call inlined by the compiler ]]
-			-- upvalues: T (copy), Count (ref)
-			local Entry = T[Key]
+		local function _(Key)
+			-- upvalues: t (copy), Count (ref)
+			local Entry = t[Key]
 			
 			if Entry == nil then
 				Count += 1
 				Entry = Count
-				T[Key] = Entry
+				t[Key] = Entry
 			end
 			return Entry
 		end
 		
 		local List = {}
 		
-		for Key, Frame in Frames do
-			local AbsoluteSize = Frame.AbsoluteSize
+		for Key, frame in Frames do
+			local AbsoluteSize = frame.AbsoluteSize
+			local NoParent: boolean = frame.Parent == nil or AbsoluteSize.X <= 0 or AbsoluteSize.Y <= 0
+			local AbsolutePosition = nil
 			
-			if not (Frame.Parent == nil or AbsoluteSize.X <= 0 or AbsoluteSize.Y <= 0) then
-				local AbsolutePosition = Frame.AbsolutePosition
+			if not NoParent then
+				AbsolutePosition = frame.AbsolutePosition
 				local VisibleSize, VisibleSize2 = getVisibleSize({
 					left = AbsolutePosition.X,
 					top = AbsolutePosition.Y,
 					right = AbsolutePosition.X + AbsoluteSize.X,
 					bottom = AbsolutePosition.Y + AbsoluteSize.Y
-				}, { Data })
+				}, { config })
+				NoParent = VisibleSize2 <= 0 or VisibleSize < AbsoluteSize.X * CarouselMinVisibleFraction
+			end
+			if not NoParent then
+				local InspectResult, InspectResult2, InspectResult3, InspectResult4 = inspect(frame)
 				
-				if not (VisibleSize2 <= 0 or VisibleSize < AbsoluteSize.X * CarouselMinVisibleFraction) then
-					local InspectResult, InspectResult2, InspectResult3, InspectResult4 = inspect(Frame)
+				if InspectResult then
+					table.insert(InspectResult2, config)
+					local VisibleSize1, VisibleSize2_1 = getVisibleSize({
+						left = AbsolutePosition.X,
+						top = AbsolutePosition.Y,
+						right = AbsolutePosition.X + AbsoluteSize.X,
+						bottom = AbsolutePosition.Y + AbsoluteSize.Y
+					}, InspectResult2)
 					
-					if InspectResult then
-						table.insert(InspectResult2, Data)
-						local VisibleSize1, VisibleSize2_1 = getVisibleSize({
-							left = AbsolutePosition.X,
-							top = AbsolutePosition.Y,
-							right = AbsolutePosition.X + AbsoluteSize.X,
-							bottom = AbsolutePosition.Y + AbsoluteSize.Y
-						}, InspectResult2)
+					if VisibleSize2_1 > 0 and VisibleSize1 >= AbsoluteSize.X * CarouselMinVisibleFraction then
+						local config1 = {
+							key = Key,
+							x = AbsolutePosition.X,
+							y = AbsolutePosition.Y,
+							height = AbsoluteSize.Y,
+							visibleHeight = VisibleSize2_1
+						}
+						local FormatResult = nil
 						
-						if not (VisibleSize2_1 <= 0 or VisibleSize1 < AbsoluteSize.X * CarouselMinVisibleFraction) then
-							local Data1 = {
-								key = Key,
-								x = AbsolutePosition.X,
-								y = AbsolutePosition.Y,
-								height = AbsoluteSize.Y,
-								visibleHeight = VisibleSize2_1
-							}
-							local FormatResult = nil
+						if InspectResult4 then
+							local v3 = "carousel:%*"
+							local Entry = t[InspectResult4]
 							
-							if InspectResult4 then
-								local Str = "carousel:%*"
-								FormatResult = Str:format(idOf(InspectResult4))
-							else
-								local Str1 = "grid:%*"
-								local Entry = nil
-								
-								if InspectResult3 then
-									Entry = T[InspectResult3]
-									
-									if Entry == nil then
-										Count += 1
-										Entry = Count
-										T[InspectResult3] = Entry
-									end
-								else
-									Entry = 0
-								end
-								FormatResult = Str1:format(Entry)
+							if Entry == nil then
+								Count += 1
+								Entry = Count
+								t[InspectResult4] = Entry
 							end
-							Data1.groupId = FormatResult
-							Data1.isCarousel = InspectResult4 ~= nil
-							table.insert(List, Data1)
+							FormatResult = v3:format(Entry)
+						else
+							local v4 = "grid:%*"
+							local Entry = nil
+							
+							if InspectResult3 then
+								Entry = t[InspectResult3]
+								
+								if Entry == nil then
+									Count += 1
+									Entry = Count
+									t[InspectResult3] = Entry
+								end
+							else
+								Entry = 0
+							end
+							FormatResult = v4:format(Entry)
 						end
+						config1.groupId = FormatResult
+						config1.isCarousel = InspectResult4 ~= nil
+						table.insert(List, config1)
 					end
 				end
 			end

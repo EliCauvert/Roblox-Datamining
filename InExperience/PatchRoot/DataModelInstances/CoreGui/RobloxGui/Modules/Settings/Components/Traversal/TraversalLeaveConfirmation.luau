@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
-local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
 local SignalsModule = require(CorePackages.Packages.Signals)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
@@ -13,7 +9,7 @@ local DataHydrationModule = require(CorePackages.Workspace.Packages.DataHydratio
 local CoreScriptsRoactCommonModule = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon)
 local LocalizationModule = require(CorePackages.Workspace.Packages.Localization)
 local ResponsiveModule = require(CorePackages.Workspace.Packages.Responsive)
-local View = FoundationModule.View
+local View = require(CorePackages.Packages.Foundation).View
 local GetGameInfoStoreFunction = DataHydrationModule.Game.getGameInfoStore
 local Traversal = CoreScriptsRoactCommonModule.Traversal
 local Constants = Traversal.Constants
@@ -56,7 +52,7 @@ return ReactModule.memo(function(p1)
 			local LastInputType1 = GetInputModeStoreFunction(p2).getLastInputType(p2)
 			local IsLastInputTypeMatch: boolean = LastInputType1 == Input.Directional or LastInputType1 == Input.Pointer and LastInputType == Enum.UserInputType.Keyboard
 			
-			if Number == nil or not (Constants.NO_PLACE_ID < Number) then
+			if Number == nil or Constants.NO_PLACE_ID >= Number then
 				if IsLastInputTypeMatch then
 					ContextActionService:UnbindCoreAction("FREEZE_CONTROLLER")
 					ContextActionService:UnbindCoreAction("EXIT_DIALOG")
@@ -65,6 +61,8 @@ return ReactModule.memo(function(p1)
 				ContextActionService:BindCoreAction("FREEZE_CONTROLLER", function() end, false, Enum.UserInputType.Gamepad1)
 				ContextActionService:BindCoreAction("EXIT_DIALOG", UseResult, false, Enum.KeyCode.ButtonB)
 				GuiService.SelectedCoreObject = UseRefResult.current
+				
+				return
 			end
 		end)
 		

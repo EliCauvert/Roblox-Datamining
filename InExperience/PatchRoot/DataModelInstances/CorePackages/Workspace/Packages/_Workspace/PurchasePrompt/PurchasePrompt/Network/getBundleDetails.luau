@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local PurchaseErrorModule = require(Parent.Enums.PurchaseError)
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.Parent.LuauPolyfill)
@@ -19,11 +16,11 @@ local function convertDiscountInfoToPriceDiscountDetails(DiscountInformation)
 	end
 	local List = {}
 	
-	for _, Discount in ipairs(DiscountInformation.discounts) do
+	for _, discount in ipairs(DiscountInformation.discounts) do
 		table.insert(List, {
-			Type = Discount.discountCampaign,
-			AmountInRobux = Discount.robuxDiscountAmount,
-			Percent = Discount.robuxDiscountPercentage
+			Type = discount.discountCampaign,
+			AmountInRobux = discount.robuxDiscountAmount,
+			Percent = discount.robuxDiscountPercentage
 		})
 	end
 	return List
@@ -45,17 +42,13 @@ return function(p1, p2, p3, Callback)
 	-- upvalues: FFlagEnableFetchCartPricingDuringInExperience (copy), normalizeBundleFields (copy), PromiseModule (copy), PurchaseErrorModule (copy), FFlagRefreshPriceOnRetryAfterUpsellModule (copy), GetCatalogItemDetailsModule (copy), GetResellersModule (copy), FFlagFixTimedOptionRefreshModule (copy), ResolveRefreshedProductInfoModule (copy), ResolveRefreshedExpectedPriceModule (copy)
 	local BundleDetails = p1.getBundleDetails(p2):andThen(function(Result)
 		-- upvalues: FFlagEnableFetchCartPricingDuringInExperience (upval), Callback (copy), normalizeBundleFields (upval), PromiseModule (upval)
-		if FFlagEnableFetchCartPricingDuringInExperience and Result.collectibleItemDetail and Result.collectibleItemDetail.collectibleItemId and Callback then
-			return Callback(Result.collectibleItemDetail.collectibleItemId):andThen(function()
-				-- upvalues: normalizeBundleFields (upval), Result (copy)
-				return (normalizeBundleFields(Result))
-			end):catch(function()
-				-- upvalues: normalizeBundleFields (upval), Result (copy)
-				return (normalizeBundleFields(Result))
-			end)
-		else
-			return PromiseModule.resolve((normalizeBundleFields(Result)))
-		end
+		return if FFlagEnableFetchCartPricingDuringInExperience and Result.collectibleItemDetail and Result.collectibleItemDetail.collectibleItemId and Callback then Callback(Result.collectibleItemDetail.collectibleItemId):andThen(function()
+			-- upvalues: normalizeBundleFields (upval), Result (copy)
+			return (normalizeBundleFields(Result))
+		end):catch(function()
+			-- upvalues: normalizeBundleFields (upval), Result (copy)
+			return (normalizeBundleFields(Result))
+		end) else PromiseModule.resolve((normalizeBundleFields(Result)))
 	end):catch(function(_)
 		-- upvalues: PromiseModule (upval), PurchaseErrorModule (upval)
 		return PromiseModule.reject(PurchaseErrorModule.UnknownFailure)
@@ -76,11 +69,7 @@ return function(p1, p2, p3, Callback)
 				end) else PromiseModule.resolve(nil)
 			}):andThen(function(Result)
 				-- upvalues: FFlagFixTimedOptionRefreshModule (upval), ResolveRefreshedProductInfoModule (upval), CollectibleItemInstanceId (copy), p3 (copy), ResolveRefreshedExpectedPriceModule (upval)
-				if FFlagFixTimedOptionRefreshModule then
-					return ResolveRefreshedProductInfoModule(Result.catalogItemDetails, Result.resellersData, CollectibleItemInstanceId, p3.timedOptionDays)
-				else
-					return (ResolveRefreshedExpectedPriceModule(Result.catalogItemDetails, Result.resellersData, CollectibleItemInstanceId, p3.timedOptionDays))
-				end
+				return if FFlagFixTimedOptionRefreshModule then ResolveRefreshedProductInfoModule(Result.catalogItemDetails, Result.resellersData, CollectibleItemInstanceId, p3.timedOptionDays) else ResolveRefreshedExpectedPriceModule(Result.catalogItemDetails, Result.resellersData, CollectibleItemInstanceId, p3.timedOptionDays)
 			end)
 		}):andThen(function(Result)
 			-- upvalues: FFlagFixTimedOptionRefreshModule (upval)
@@ -90,8 +79,8 @@ return function(p1, p2, p3, Callback)
 				local RefreshedExpectedPrice = Result.refreshedExpectedPrice
 				
 				if RefreshedExpectedPrice ~= nil then
-					for i, Value in pairs(RefreshedExpectedPrice) do
-						BundleDetails[i] = Value
+					for i, value in pairs(RefreshedExpectedPrice) do
+						BundleDetails[i] = value
 					end
 					return BundleDetails
 				end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local AssetService = game:GetService("AssetService")
+﻿local AssetService = game:GetService("AssetService")
 local AvatarCreationService = game:GetService("AvatarCreationService")
 local ExperienceAuthService = game:GetService("ExperienceAuthService")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
@@ -76,30 +73,46 @@ return function(p1)
 			if Metadata.instanceToPublish then
 				if FFlagUseSignalsForPublishAssetPromptModule then
 					p1.openPublishAssetPrompt(Metadata.instanceToPublish, Metadata.assetType, Guid, Entry)
+					
+					return
 				else
 					p1:dispatch(OpenPublishAssetPromptModule(Metadata.instanceToPublish, Metadata.assetType, Guid, Entry))
+					
+					return
 				end
 			elseif Metadata.serializedInstance then
 				local DeserializeInstanceResult = AssetService:DeserializeInstance(Metadata.serializedInstance)
 				
 				if FFlagUseSignalsForPublishAssetPromptModule then
 					p1.openPublishAssetPrompt(DeserializeInstanceResult, Metadata.assetType, Guid, Entry)
+					
+					return
 				else
 					p1:dispatch(OpenPublishAssetPromptModule(DeserializeInstanceResult, Metadata.assetType, Guid, Entry))
+					
+					return
 				end
 			elseif Metadata.outfitToPublish then
 				if FFlagUseSignalsForPublishAssetPromptModule then
 					p1.openPublishAvatarPrompt(Guid, Entry)
+					
+					return
 				else
 					p1:dispatch(OpenPublishAvatarPromptModule(Guid, Entry))
+					
+					return
 				end
 			elseif Metadata.makeupLookToPublish then
 				local MakeupEntries = Metadata.makeupEntries
 				
 				if FFlagUseSignalsForPublishAssetPromptModule then
 					p1.openPublishMakeupLookPrompt(Guid, Entry, MakeupEntries)
+					
+					return
 				else
 					p1:dispatch(OpenPublishMakeupLookPromptModule(Guid, Entry, MakeupEntries))
+					
+					return
 				end
 			elseif Metadata.accessoryToPublish then
 				local AccessoryType = Metadata.accessoryType
@@ -117,6 +130,8 @@ return function(p1)
 		-- upvalues: FFlagUseSignalsForPublishAssetPromptModule (upval), p1 (copy), p1 (copy), OpenResultModalModule (upval)
 		if FFlagUseSignalsForPublishAssetPromptModule then
 			p1.openResultModal(ResultType)
+			
+			return
 		else
 			p1:dispatch(OpenResultModalModule(ResultType))
 		end
@@ -161,6 +176,7 @@ return function(p1)
 				if Price then
 					p1:dispatch(SetPriceInRobuxModule(Price))
 				end
+				return
 			elseif IsGuidMatch then
 				local DeserializeAvatarModelResult1 = AvatarCreationService:DeserializeAvatarModel(SerializedModel)
 				updateModelAttachmentsWithWrapDeformers(DeserializeAvatarModelResult1)

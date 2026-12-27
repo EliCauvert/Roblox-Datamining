@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local _ = require(script:FindFirstAncestor("ViewRecycler").Core.Types)
+﻿local _ = require(script:FindFirstAncestor("ViewRecycler").Core.Types)
 
 return table.freeze({
 	Edge = table.freeze({ Start = "start", End = "end" }),

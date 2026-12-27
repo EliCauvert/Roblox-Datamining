@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local _ = require(Parent.DataHydration.PlaceVersionHistory)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -19,6 +16,8 @@ return function(p1, p2, p3)
 				-- upvalues: UseStateResult2 (upval), NextCursor (copy)
 				UseStateResult2(NextCursor)
 			end)
+			
+			return
 		end
 	end, {
 		p1,

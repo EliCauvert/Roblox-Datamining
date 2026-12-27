@@ -1,19 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local TelemetryService = game:GetService("TelemetryService")
 local DiscoveryUtils = script:FindFirstAncestor("DiscoveryUtils")
 local DiscoveryEventErrorLoggerModule = require(DiscoveryUtils.Telemetry.DiscoveryEventErrorLogger)
-local LocalStorageKey = require(DiscoveryUtils.Parent.LocalStorage).Enums.LocalStorageKey
 local LuaAppDiscoveryClientAppStorageCacheTtlDays = game:DefineFastInt("LuaAppDiscoveryClientAppStorageCacheTtlDays", 30)
 local LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry = game:DefineFastFlag("LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry", false)
 local DiscoveryClientAppStorageGetItemErrorThrottleHundredthsPercent = game:DefineFastInt("DiscoveryClientAppStorageGetItemErrorThrottleHundredthsPercent", 10000)
 local CacheKey = {
-	HomeOmniFeedCache = LocalStorageKey.DiscoveryClientFallbackCache
+	HomeOmniFeedCache = require(DiscoveryUtils.Parent.LocalStorage).Enums.LocalStorageKey.DiscoveryClientFallbackCache
 }
-local Data = LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry and {
+local Config = LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry and {
 	eventName = "discoveryClientAppStorageEmptyCache",
 	description = "Cached data not found after omni recommendations fetch fails",
 	backends = { "EventIngest" },
@@ -22,7 +18,7 @@ local Data = LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry and {
 } or nil
 
 function getJsonStorageData(CacheKey, Version)
-	-- upvalues: AppStorageService (copy), LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry (copy), TelemetryService (copy), Data (copy), HttpService (copy), DiscoveryEventErrorLoggerModule (copy), LuaAppDiscoveryClientAppStorageCacheTtlDays (copy)
+	-- upvalues: AppStorageService (copy), LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry (copy), TelemetryService (copy), Config (copy), HttpService (copy), DiscoveryEventErrorLoggerModule (copy), LuaAppDiscoveryClientAppStorageCacheTtlDays (copy)
 	if not game:GetEngineFeature("UniversalAppDiscoveryClientFallbackCacheStorageKey") then
 		return nil
 	end
@@ -30,7 +26,7 @@ function getJsonStorageData(CacheKey, Version)
 	
 	if Item == nil or Item == "" then
 		if LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry then
-			TelemetryService:LogEvent(Data, {
+			TelemetryService:LogEvent(Config, {
 				standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
 				customFields = { cacheKey = CacheKey }
 			})
@@ -54,7 +50,7 @@ function getJsonStorageData(CacheKey, Version)
 			DiscoveryEventErrorLoggerModule.reportError("DiscoveryClientAppStorageDataError", `Cached data time not found for key: {CacheKey}`)
 			error(`Cached data time not found for key: {CacheKey}`)
 		end
-		return if Result.version == Version and not (Result.lastUpdatedTime and Result.lastUpdatedTime < os.time() - 86400 * LuaAppDiscoveryClientAppStorageCacheTtlDays) then Result.data else nil
+		return if Result.version == Version and (not Result.lastUpdatedTime or Result.lastUpdatedTime >= os.time() - 86400 * LuaAppDiscoveryClientAppStorageCacheTtlDays) then Result.data else nil
 	end
 end
 
@@ -66,6 +62,8 @@ function setJsonStorageData(Key, Data, Version)
 			lastUpdatedTime = os.time(),
 			version = Version
 		})))
+		
+		return
 	end
 end
 

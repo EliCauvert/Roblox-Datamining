@@ -1,39 +1,35 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local VerifiedBadges = script:FindFirstAncestor("VerifiedBadges")
-local RoduxModule = require(VerifiedBadges.Parent.Rodux)
+﻿local VerifiedBadges = script:FindFirstAncestor("VerifiedBadges")
 local CryoModule = require(VerifiedBadges.Parent.Cryo)
 local DependenciesModule = require(VerifiedBadges.dependencies)
 
-local function v4(p1, List)
+local function v3(p1, List)
 	-- upvalues: CryoModule (copy)
 	local Nones = {}
 	
-	for _, Value in ipairs(List) do
-		Nones[tostring(Value.id)] = if Value.hasVerifiedBadge then true else CryoModule.None
+	for _, value in ipairs(List) do
+		Nones[tostring(value.id)] = if value.hasVerifiedBadge then true else CryoModule.None
 	end
 	return CryoModule.Dictionary.join(p1, Nones)
 end
 
-return RoduxModule.createReducer({}, {
+return require(VerifiedBadges.Parent.Rodux).createReducer({}, {
 	[DependenciesModule.UsersNetworking.GetUserV2FromUserId.Succeeded.name] = function(p2, p3)
-		-- upvalues: v4 (copy)
-		return v4(p2, { p3.responseBody })
+		-- upvalues: v3 (copy)
+		return v3(p2, { p3.responseBody })
 	end,
 	[DependenciesModule.FriendsNetworking.GetFriendsFromUserId.Succeeded.name] = function(p2, p3)
-		-- upvalues: v4 (copy)
-		return v4(p2, p3.responseBody.data)
+		-- upvalues: v3 (copy)
+		return v3(p2, p3.responseBody.data)
 	end,
 	AddGameDetails = function(p2, p3)
 		-- upvalues: CryoModule (copy)
 		local Nones = {}
 		
-		for _, GameDetail in pairs(p3.gameDetails) do
-			local Text = tostring(GameDetail.creator.id)
-			local HasVerifiedBadge = GameDetail.creator.hasVerifiedBadge
+		for _, gameDetail in pairs(p3.gameDetails) do
+			local Text = tostring(gameDetail.creator.id)
+			local HasVerifiedBadge = gameDetail.creator.hasVerifiedBadge
 			
-			if GameDetail.creator.type == Enum.CreatorType.User.Name then
+			if gameDetail.creator.type == Enum.CreatorType.User.Name then
 				Nones[Text] = if HasVerifiedBadge then true else CryoModule.None
 			end
 		end
@@ -43,11 +39,11 @@ return RoduxModule.createReducer({}, {
 		-- upvalues: CryoModule (copy)
 		local Nones = {}
 		
-		for _, GameDetail in pairs(p5.gameDetails) do
-			local Text = tostring(GameDetail.creator.id)
-			local HasVerifiedBadge = GameDetail.creator.hasVerifiedBadge
+		for _, gameDetail in pairs(p5.gameDetails) do
+			local Text = tostring(gameDetail.creator.id)
+			local HasVerifiedBadge = gameDetail.creator.hasVerifiedBadge
 			
-			if GameDetail.creator.type == Enum.CreatorType.User.Name then
+			if gameDetail.creator.type == Enum.CreatorType.User.Name then
 				Nones[Text] = if HasVerifiedBadge then true else CryoModule.None
 			end
 		end
@@ -55,12 +51,8 @@ return RoduxModule.createReducer({}, {
 	end,
 	SetAssetInfoFromCatalogItemAction = function(p6, p7)
 		-- upvalues: CryoModule (copy)
-		if p7.assetData.creatorType == Enum.CreatorType.User.Name then
-			return CryoModule.Dictionary.join(p6, {
-				[tostring(p7.assetData.creatorTargetId)] = if p7.assetData.creatorHasVerifiedBadge then true else CryoModule.None
-			})
-		else
-			return p6
-		end
+		return if p7.assetData.creatorType == Enum.CreatorType.User.Name then CryoModule.Dictionary.join(p6, {
+			[tostring(p7.assetData.creatorTargetId)] = if p7.assetData.creatorHasVerifiedBadge then true else CryoModule.None
+		}) else p6
 	end
 })

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 19.4ms ]]
-
-local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -49,7 +46,7 @@ local FormFactor = MomentsCommonModule.Enums.FormFactor
 local ConstantsModule = require(MomentsCreationFlow.Constants)
 local CreationFlowLocalizationModule = require(MomentsCreationFlow.Enums.CreationFlowLocalization)
 local EventNamesModule = require(MomentsCreationFlow.Analytics.EventNames)
-local Data = {
+local config = {
 	rotation = 0,
 	scale = 1,
 	text = "",
@@ -64,7 +61,7 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), UseToggleStateFunction (copy), UseAutoDismissStateModule (copy), ReactModule (copy), CreationFlowContextModule (copy), UseCallbackFunction (copy), UseRefFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseMemoFunction (copy), UseUnifiedPlaybackFunction (copy), GetContentFromCaptureModule (copy), EventNamesModule (copy), CreationFlowStateUpdatedModule (copy), CreationFlowStateModule (copy), DialogTypeModule (copy), MakeMomentMetadataModule (copy), MakeRegistrationInfoModule (copy), ClearEditsModule (copy), TrimEditUpdatedModule (copy), MusicEditUpdatedModule (copy), TextOverlayEditsUpdatedModule (copy), Data (copy), SelectedCaptureUpdatedModule (copy), View (copy), FoundationModule (copy), CreationFlowLocalizationModule (copy), ExitConfirmationDialogModule (copy), TextFilteredDialogModule (copy), FormFactor (copy), Icon (copy), MusicChipModule (copy), PlaybackControlsModule (copy), TextOverlayEditorModule (copy), CaptureViewModule (copy), TextOverlayDisplay (copy), EditCTABarModule (copy), GalleryViewModule (copy), PreviewViewModule (copy), TrimmingViewModule (copy), TextOverlayViewModule (copy), DescriptionViewModule (copy), MusicOverlayModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), UseToggleStateFunction (copy), UseAutoDismissStateModule (copy), ReactModule (copy), CreationFlowContextModule (copy), UseCallbackFunction (copy), UseRefFunction (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseMemoFunction (copy), UseUnifiedPlaybackFunction (copy), GetContentFromCaptureModule (copy), EventNamesModule (copy), CreationFlowStateUpdatedModule (copy), CreationFlowStateModule (copy), DialogTypeModule (copy), MakeMomentMetadataModule (copy), MakeRegistrationInfoModule (copy), ClearEditsModule (copy), TrimEditUpdatedModule (copy), MusicEditUpdatedModule (copy), TextOverlayEditsUpdatedModule (copy), config (copy), SelectedCaptureUpdatedModule (copy), View (copy), FoundationModule (copy), CreationFlowLocalizationModule (copy), ExitConfirmationDialogModule (copy), TextFilteredDialogModule (copy), FormFactor (copy), Icon (copy), MusicChipModule (copy), PlaybackControlsModule (copy), TextOverlayEditorModule (copy), CaptureViewModule (copy), TextOverlayDisplay (copy), EditCTABarModule (copy), GalleryViewModule (copy), PreviewViewModule (copy), TrimmingViewModule (copy), TextOverlayViewModule (copy), DescriptionViewModule (copy), MusicOverlayModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
@@ -271,9 +268,9 @@ return function(p1)
 		UseDispatchResult(CreationFlowStateUpdatedModule(CreationFlowStateModule.TextOverlay))
 	end, { UseSelectorResult2 })
 	ReactModule.useEffect(function()
-		-- upvalues: UseSelectorResult (copy), CreationFlowStateModule (upval), UseStateResult2_3 (copy), UseSelectorResult2 (copy), Data (upval)
+		-- upvalues: UseSelectorResult (copy), CreationFlowStateModule (upval), UseStateResult2_3 (copy), UseSelectorResult2 (copy), config (upval)
 		if UseSelectorResult == CreationFlowStateModule.TextOverlay then
-			UseStateResult2_3(UseSelectorResult2 or { Data })
+			UseStateResult2_3(UseSelectorResult2 or { config })
 		end
 	end, { UseSelectorResult2, UseSelectorResult })
 	local UseCallbackResult18 = UseCallbackFunction(function()
@@ -331,6 +328,8 @@ return function(p1)
 					onConfirm = onExitCreation
 				}
 			})
+			
+			return
 		else
 			onExitCreation()
 		end
@@ -505,15 +504,7 @@ return function(p1)
 		}),
 		Modal = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult3 (copy), DialogTypeModule (upval), ReactModule (upval), ExitConfirmationDialogModule (upval), TextFilteredDialogModule (upval)
-			if not UseStateResult3 then
-				return nil
-			elseif UseStateResult3.modalType == DialogTypeModule.ExitCreationConfirmation then
-				return ReactModule.createElement(ExitConfirmationDialogModule, UseStateResult3.modalProps)
-			elseif UseStateResult3.modalType == DialogTypeModule.TextFiltered then
-				return ReactModule.createElement(TextFilteredDialogModule, UseStateResult3.modalProps)
-			else
-				return nil
-			end
+			return if UseStateResult3 then if UseStateResult3.modalType == DialogTypeModule.ExitCreationConfirmation then ReactModule.createElement(ExitConfirmationDialogModule, UseStateResult3.modalProps) elseif UseStateResult3.modalType == DialogTypeModule.TextFiltered then ReactModule.createElement(TextFilteredDialogModule, UseStateResult3.modalProps) else nil else nil
 		end, { UseStateResult3 })()
 	})
 end

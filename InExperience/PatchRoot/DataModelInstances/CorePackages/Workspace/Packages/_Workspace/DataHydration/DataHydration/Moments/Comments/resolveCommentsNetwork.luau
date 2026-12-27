@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local DataHydration = script:FindFirstAncestor("DataHydration")
-local SharedFlagsModule = require(DataHydration.Parent.SharedFlags)
 local _ = require(DataHydration.Moments.MomentsStoreTypes)
-local FFlagMomentsCommentsUseMockNetwork = SharedFlagsModule.FFlagMomentsCommentsUseMockNetwork
+local FFlagMomentsCommentsUseMockNetwork = require(DataHydration.Parent.SharedFlags).FFlagMomentsCommentsUseMockNetwork
 local MomentsCommentsMockLatency = game:DefineFastFlag("MomentsCommentsMockLatency", false)
 local MomentsCommentsMockPostedViewer = game:DefineFastFlag("MomentsCommentsMockPostedViewer", false)
 local v1 = nil

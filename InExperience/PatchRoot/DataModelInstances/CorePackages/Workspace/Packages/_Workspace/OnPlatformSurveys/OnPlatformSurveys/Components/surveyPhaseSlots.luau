@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
+﻿local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
 local Parent = OnPlatformSurveys.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -43,13 +40,6 @@ end
 local function QuestionBody(p1)
 	-- upvalues: QuestionRenderersModule (copy), PhaseModule (copy), ReactModule (copy), View (copy), Text (copy)
 	local Question = p1.state.questions[p1.state.index]
-	local RenderQuestionResult = QuestionRenderersModule.renderQuestion({
-		layoutOrder = 2,
-		question = Question,
-		answer = p1.state.answer,
-		onAnswerChanged = p1.onAnswerChanged,
-		isDisabled = p1.state.phase == PhaseModule.Submitting
-	})
 	
 	return ReactModule.createElement(View, { tag = "col gap-xlarge size-full-0 auto-y" }, {
 		Title = ReactModule.createElement(Text, {
@@ -57,7 +47,13 @@ local function QuestionBody(p1)
 			LayoutOrder = 1,
 			Text = Question.title
 		}),
-		Input = RenderQuestionResult
+		Input = QuestionRenderersModule.renderQuestion({
+			layoutOrder = 2,
+			question = Question,
+			answer = p1.state.answer,
+			onAnswerChanged = p1.onAnswerChanged,
+			isDisabled = p1.state.phase == PhaseModule.Submitting
+		})
 	})
 end
 

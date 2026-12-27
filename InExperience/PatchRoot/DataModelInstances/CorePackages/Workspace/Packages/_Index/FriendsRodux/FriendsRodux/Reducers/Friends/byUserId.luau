@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local FriendsRodux = script:FindFirstAncestor("FriendsRodux")
+﻿local FriendsRodux = script:FindFirstAncestor("FriendsRodux")
 local Parent = FriendsRodux.Parent
 local RoduxModule = require(Parent.Rodux)
 local LlamaModule = require(Parent.llama)
@@ -13,13 +10,13 @@ local AddUserModule = require(script.Parent.utils.addUser)
 local RemoveUserModule = require(script.Parent.utils.removeUser)
 local SetFriendshipsInStoreModule = require(script.Parent.utils.setFriendshipsInStore)
 local RemoveTargetUserFriendshipInStoreModule = require(script.Parent.utils.removeTargetUserFriendshipInStore)
-local T = {}
+local t = {}
 
 return function(p1)
-	-- upvalues: RoduxModule (copy), T (copy), FriendshipCreatedModule (copy), LlamaModule (copy), AddUserModule (copy), FriendshipDestroyedModule (copy), RemoveUserModule (copy), SetFriendshipsInStoreModule (copy), RemoveTargetUserFriendshipInStoreModule (copy)
+	-- upvalues: RoduxModule (copy), t (copy), FriendshipCreatedModule (copy), LlamaModule (copy), AddUserModule (copy), FriendshipDestroyedModule (copy), RemoveUserModule (copy), SetFriendshipsInStoreModule (copy), RemoveTargetUserFriendshipInStoreModule (copy)
 	local FriendsNetworking = p1.friendsNetworking
 	
-	return RoduxModule.createReducer(T, {
+	return RoduxModule.createReducer(t, {
 		[FriendshipCreatedModule.name] = function(p2, p3)
 			-- upvalues: LlamaModule (upval), AddUserModule (upval)
 			assert(type(p3.payload.userId1) == "string", "Expected userId1 to be a string")

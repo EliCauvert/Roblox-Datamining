@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
-
-local VRService = game:GetService("VRService")
+﻿local VRService = game:GetService("VRService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
@@ -15,13 +12,9 @@ local DebugImmersionModeNonVR = game:DefineFastFlag("DebugImmersionModeNonVR", f
 local VRAvatarGesturesFixFirstPersonHeadScale = game:DefineFastFlag("VRAvatarGesturesFixFirstPersonHeadScale", false)
 local VRAvatarGesturesAnalyticsThrottleHundrethsPercent = game:DefineFastInt("VRAvatarGesturesAnalyticsThrottleHundrethsPercent", 0)
 
-local function isVRFirstPerson(p1)
+local function _(p1)
 	-- upvalues: FFlagVRAvatarUseExtractedModulesModule (copy), VRGesturesMathModule (copy), VRAvatarGesturesFixFirstPersonHeadScale (copy)
-	if FFlagVRAvatarUseExtractedModulesModule then
-		return VRGesturesMathModule.isVRFirstPerson(p1.CFrame.Position, p1.Focus.Position, p1.HeadScale, VRAvatarGesturesFixFirstPersonHeadScale)
-	else
-		return (p1.CFrame.Position - p1.Focus.Position).Magnitude <= (if VRAvatarGesturesFixFirstPersonHeadScale then 5 * p1.HeadScale else 5)
-	end
+	return if FFlagVRAvatarUseExtractedModulesModule then VRGesturesMathModule.isVRFirstPerson(p1.CFrame.Position, p1.Focus.Position, p1.HeadScale, VRAvatarGesturesFixFirstPersonHeadScale) else (p1.CFrame.Position - p1.Focus.Position).Magnitude <= (if VRAvatarGesturesFixFirstPersonHeadScale then 5 * p1.HeadScale else 5)
 end
 
 local Module = {}
@@ -29,19 +22,19 @@ Module.__index = Module
 
 function Module.new()
 	-- upvalues: Module (copy), ConnectionUtil (copy), VRService (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.partCFrameMap = {}
-	Meta.connections = ConnectionUtil.new()
-	Meta.analyticsSendEnabled = true
-	Meta.connections:connect("AvatarGestures", VRService:GetPropertyChangedSignal("AvatarGestures"), function()
-		-- upvalues: Meta (copy)
-		Meta:onAvatarGesturesChanged()
+	local self = setmetatable({}, Module)
+	self.partCFrameMap = {}
+	self.connections = ConnectionUtil.new()
+	self.analyticsSendEnabled = true
+	self.connections:connect("AvatarGestures", VRService:GetPropertyChangedSignal("AvatarGestures"), function()
+		-- upvalues: self (copy)
+		self:onAvatarGesturesChanged()
 	end)
 	
 	if VRService.AvatarGestures then
-		Meta:onAvatarGesturesChanged()
+		self:onAvatarGesturesChanged()
 	end
-	return Meta
+	return self
 end
 
 function Module:onCharacterChanged(Character)
@@ -88,6 +81,8 @@ function Module:onCharacterChanged(Character)
 				VRService:RecenterUserHeadCFrame()
 			end
 		end)
+		
+		return
 	end
 end
 
@@ -119,6 +114,8 @@ function Module:onAvatarGesturesChanged()
 			if self.analyticsSendEnabled then
 				self.analyticsSendEnabled = nil
 				RbxAnalyticsService:ReportInfluxSeries("VRAvatarGestures", { calledFrom = "ClientJoined", placeId = game.PlaceId }, VRAvatarGesturesAnalyticsThrottleHundrethsPercent)
+				
+				return
 			end
 		end
 	else
@@ -169,7 +166,7 @@ function Module:updateCFrames(Text, p1)
 			if Text == "TrackedHead" then
 				Child1.CFrame = ScaledNewRotation
 			else
-				Child1.CFrame = ScaledNewRotation * CFrame.Angles(math.pi / 2, 0, 0)
+				Child1.CFrame = ScaledNewRotation * CFrame.Angles(1.5707963267948966, 0, 0)
 			end
 		else
 			local UserCFrame = VRService:GetUserCFrame(Enum.UserCFrame.Head)
@@ -187,7 +184,7 @@ function Module:updateCFrames(Text, p1)
 			else
 				local WorldPoint = Head.CFrame:ToWorldSpace(ScaledRotation:ToObjectSpace(ScaledNewRotation))
 				Child.Position = WorldPoint.Position
-				Child1.CFrame = WorldPoint * CFrame.Angles(math.pi / 2, 0, 0)
+				Child1.CFrame = WorldPoint * CFrame.Angles(1.5707963267948966, 0, 0)
 			end
 		end
 	else
@@ -203,8 +200,8 @@ function Module:updateCFrames(Text, p1)
 end
 
 function Module:steppedCframes()
-	for i, Value in pairs(self.partCFrameMap) do
-		self:updateCFrames(i, Value)
+	for i, value in pairs(self.partCFrameMap) do
+		self:updateCFrames(i, value)
 	end
 end
 

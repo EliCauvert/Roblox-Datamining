@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(script.Parent.BuildChatCarouselTypes)
@@ -13,14 +10,14 @@ return function(Frame)
 	local CardSize = Frame.cardSize
 	local Elements = {}
 	
-	for LayoutOrder, Card in Frame.cards do
+	for LayoutOrder, card in Frame.cards do
 		Elements[`Card{LayoutOrder}`] = ReactModule.createElement(View, {
 			tag = "radius-large clip",
 			LayoutOrder = LayoutOrder,
 			Size = UDim2.fromOffset(CardSize.X, CardSize.Y),
 			testId = `{TestId}.Card{LayoutOrder}`
 		}, {
-			Content = Card.render({
+			Content = card.render({
 				isSelected = LayoutOrder == Frame.selectedIndex,
 				distanceFromSelected = math.abs(LayoutOrder - Frame.selectedIndex)
 			})

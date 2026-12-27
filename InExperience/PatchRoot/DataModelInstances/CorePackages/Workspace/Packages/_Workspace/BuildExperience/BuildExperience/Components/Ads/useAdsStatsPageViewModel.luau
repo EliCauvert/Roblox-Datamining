@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local LocalizationModule = require(Parent.Localization)
@@ -30,20 +27,20 @@ local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.F
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local IconName = FoundationModule.Enums.IconName
 local IconPosition = FoundationModule.Enums.IconPosition
-local MsPerDay = AdCampaignScheduleUtilsModule.MS_PER_DAY
+local MSPERDAY = AdCampaignScheduleUtilsModule.MS_PER_DAY
 local ToStartMsFunction = AdCampaignScheduleUtilsModule.toStartMs
 local CampaignEndMsFunction = AdCampaignScheduleUtilsModule.campaignEndMs
 local CampaignEndExclusiveMsFunction = AdCampaignScheduleUtilsModule.campaignEndExclusiveMs
-local WindowDays = CampaignStatsModule.WINDOW_DAYS
-local Config = {
+local WINDOWDAYS = CampaignStatsModule.WINDOW_DAYS
+local config = {
 	plays = 0,
 	adClicks = 0,
 	adViews = 0,
 	playtimeSeconds = 0
 }
 
-local function toPlaytimeMinutes(A: number): number
-	return A / 60
+local function _(p1: number): number
+	return p1 / 60
 end
 
 local function formatDateRange(Text: string, StartMs: number, EndMs): string?
@@ -51,19 +48,19 @@ local function formatDateRange(Text: string, StartMs: number, EndMs): string?
 	if StartMs == nil or EndMs == nil or StartMs <= 0 then
 		return nil
 	else
-		local Data = {
+		local config = {
 			startDate = LocalizationStringsModule.formatCampaignDate(StartMs),
 			endDate = LocalizationStringsModule.formatCampaignDate(EndMs)
 		}
 		
 		return (string.gsub(Text, "{(%w+)}", function(Match)
-			-- upvalues: Data (copy)
-			return Data[Match] or "{" .. Match .. "}"
+			-- upvalues: config (copy)
+			return config[Match] or "{" .. Match .. "}"
 		end))
 	end
 end
 
-local function scalarCard(Title, StatValue, StatIcon, HasData)
+local _ = function(Title, StatValue, StatIcon, HasData)
 	-- upvalues: AnalyticsUnitModule (copy), StatsCardValueFormatModule (copy), IconPosition (copy)
 	return {
 		deltaValue = 0,
@@ -79,15 +76,15 @@ local function scalarCard(Title, StatValue, StatIcon, HasData)
 end
 
 return function(UniverseId, p1, p2, p3, p4, p5)
-	-- upvalues: UseGetAdCampaignsModule (copy), UseGetCampaignStatsModule (copy), UseGetAdCampaignEligibilityModule (copy), UseCreateAdCampaignModule (copy), ReactModule (copy), FFlagEnablePaidAdsModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), LocalizationModule (copy), WindowDays (copy), MsPerDay (copy), Config (copy), ToStartMsFunction (copy), CampaignEndMsFunction (copy), CampaignEndExclusiveMsFunction (copy), IconName (copy), AnalyticsUnitModule (copy), StatsCardValueFormatModule (copy), IconPosition (copy), formatDateRange (copy), AdCampaignEligibilityUtilsModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), GetAdsManagerUrlModule (copy), UseOpenWebViewWithResumeRefreshModule (copy), SendBuildExperienceEventModule (copy)
+	-- upvalues: UseGetAdCampaignsModule (copy), UseGetCampaignStatsModule (copy), UseGetAdCampaignEligibilityModule (copy), UseCreateAdCampaignModule (copy), ReactModule (copy), FFlagEnablePaidAdsModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), LocalizationModule (copy), WINDOWDAYS (copy), MSPERDAY (copy), config (copy), ToStartMsFunction (copy), CampaignEndMsFunction (copy), CampaignEndExclusiveMsFunction (copy), IconName (copy), AnalyticsUnitModule (copy), StatsCardValueFormatModule (copy), IconPosition (copy), formatDateRange (copy), AdCampaignEligibilityUtilsModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), GetAdsManagerUrlModule (copy), UseOpenWebViewWithResumeRefreshModule (copy), SendBuildExperienceEventModule (copy)
 	local UseGetAdCampaignsModuleResult, UseGetAdCampaignsModuleResult2 = UseGetAdCampaignsModule(p1)
 	local Flag = false
 	
 	if UseGetAdCampaignsModuleResult ~= nil and UniverseId ~= nil then
 		local Text = tostring(UniverseId)
 		
-		for _, Value in UseGetAdCampaignsModuleResult do
-			if Value.targetUniverseId == Text then
+		for _, value in UseGetAdCampaignsModuleResult do
+			if value.targetUniverseId == Text then
 				Flag = true
 				break
 			end
@@ -195,28 +192,26 @@ return function(UniverseId, p1, p2, p3, p4, p5)
 	local AdClicks = UseLocalizationResult.adClicks
 	local AdViews = UseLocalizationResult.adViews
 	local PlayTime = UseLocalizationResult.playTime
-	local PastCampaigns = UseLocalizationResult.pastCampaigns
-	local Error = UseLocalizationResult.error
 	local DateRange = UseLocalizationResult.dateRange
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseGetAdCampaignsModuleResult (copy), UseGetCampaignStatsModuleResult (copy), UseMemoResult (copy), WindowDays (upval), MsPerDay (upval), UniverseId (copy), Config (upval), ToStartMsFunction (upval), CampaignEndMsFunction (upval), CampaignEndExclusiveMsFunction (upval), GamePlays (copy), IconName (upval), UseGetCampaignStatsModuleResult3 (copy), AnalyticsUnitModule (upval), StatsCardValueFormatModule (upval), IconPosition (upval), AdClicks (copy), AdViews (copy), PlayTime (copy), formatDateRange (upval), DateRange (copy)
+		-- upvalues: UseGetAdCampaignsModuleResult (copy), UseGetCampaignStatsModuleResult (copy), UseMemoResult (copy), WINDOWDAYS (upval), MSPERDAY (upval), UniverseId (copy), config (upval), ToStartMsFunction (upval), CampaignEndMsFunction (upval), CampaignEndExclusiveMsFunction (upval), GamePlays (copy), IconName (upval), UseGetCampaignStatsModuleResult3 (copy), AnalyticsUnitModule (upval), StatsCardValueFormatModule (upval), IconPosition (upval), AdClicks (copy), AdViews (copy), PlayTime (copy), formatDateRange (upval), DateRange (copy)
 		local UseGetCampaignStatsModuleResult1 = UseGetCampaignStatsModuleResult or {}
-		local UseMemoResultDelta = UseMemoResult - WindowDays * MsPerDay
+		local UseMemoResultDelta = UseMemoResult - WINDOWDAYS * MSPERDAY
 		local Text = if UniverseId == nil then nil else tostring(UniverseId)
 		local List = {}
 		local List1 = {}
 		
-		for _, Value in UseGetAdCampaignsModuleResult or {} do
-			if Text ~= nil and Value.targetUniverseId == Text then
-				local UseGetCampaignStatsModuleResultEntry = UseGetCampaignStatsModuleResult1[Value.id] or Config
-				local StartMs = ToStartMsFunction(Value.schedule.startTime)
-				local CampaignEndMsResult = CampaignEndMsFunction(StartMs, Value.schedule.durationInDays)
-				local IsCancelled = Value.status == "CANCELLED"
-				local CampaignEndExclusiveMsResult = CampaignEndExclusiveMsFunction(StartMs, Value.schedule.durationInDays)
+		for _, value in UseGetAdCampaignsModuleResult or {} do
+			if Text ~= nil and value.targetUniverseId == Text then
+				local UseGetCampaignStatsModuleResultEntry = UseGetCampaignStatsModuleResult1[value.id] or config
+				local StartMs = ToStartMsFunction(value.schedule.startTime)
+				local CampaignEndMsResult = CampaignEndMsFunction(StartMs, value.schedule.durationInDays)
+				local IsCANCELLED = value.status == "CANCELLED"
+				local CampaignEndExclusiveMsResult = CampaignEndExclusiveMsFunction(StartMs, value.schedule.durationInDays)
 				
-				if not IsCancelled and CampaignEndExclusiveMsResult > UseMemoResult then
+				if not IsCANCELLED and CampaignEndExclusiveMsResult > UseMemoResult then
 					table.insert(List, {
-						id = Value.id,
+						id = value.id,
 						stats = UseGetCampaignStatsModuleResultEntry,
 						startMs = StartMs,
 						endMs = CampaignEndMsResult
@@ -288,21 +283,21 @@ return function(UniverseId, p1, p2, p3, p4, p5)
 		
 		local ActiveCampaigns = {}
 		
-		for _, Value in List do
+		for _, value1 in List do
 			table.insert(ActiveCampaigns, {
-				id = Value.id,
-				dateText = formatDateRange(DateRange, Value.startMs, Value.endMs) or "",
-				summaryCards = buildSummaryCards(Value.stats)
+				id = value1.id,
+				dateText = formatDateRange(DateRange, value1.startMs, value1.endMs) or "",
+				summaryCards = buildSummaryCards(value1.stats)
 			})
 		end
 		local PastCampaigns = {}
 		
-		for _, Value1 in List1 do
+		for _, value2 in List1 do
 			table.insert(PastCampaigns, {
-				dateText = formatDateRange(DateRange, Value1.startMs, Value1.endMs) or "",
-				adViews = if UseGetCampaignStatsModuleResult3.adViews then nil else Value1.stats.adViews,
-				adClicks = if UseGetCampaignStatsModuleResult3.adClicks then nil else Value1.stats.adClicks,
-				gamePlays = if UseGetCampaignStatsModuleResult3.plays then nil else Value1.stats.plays,
+				dateText = formatDateRange(DateRange, value2.startMs, value2.endMs) or "",
+				adViews = if UseGetCampaignStatsModuleResult3.adViews then nil else value2.stats.adViews,
+				adClicks = if UseGetCampaignStatsModuleResult3.adClicks then nil else value2.stats.adClicks,
+				gamePlays = if UseGetCampaignStatsModuleResult3.plays then nil else value2.stats.plays,
 				labels = {
 					adViews = AdViews,
 					adClicks = AdClicks,
@@ -339,9 +334,9 @@ return function(UniverseId, p1, p2, p3, p4, p5)
 	return {
 		activeCampaigns = UseMemoResult1.activeCampaigns,
 		universeId = if FFlagBuildAdsManagerUniverseUrlModule then UniverseId else nil,
-		pastCampaignsTitle = PastCampaigns,
+		pastCampaignsTitle = UseLocalizationResult.pastCampaigns,
 		pastCampaigns = UseMemoResult1.pastCampaigns,
-		errorText = Error,
+		errorText = UseLocalizationResult.error,
 		isLoading = IsNotReady,
 		isFailed = IsFailed,
 		hasCampaigns = HasCampaigns,
@@ -360,7 +355,7 @@ return function(UniverseId, p1, p2, p3, p4, p5)
 		adCampaignEstimatedPriceRobux = if Offer == nil then nil else Offer.displayAmountRobux,
 		adCampaignOffers = AdCampaignOffers,
 		adCampaignRunStartTimeMs = UseStateResult1,
-		adCampaignRunEndTimeMs = if UseStateResult1 == nil or DurationDays == nil then nil else UseStateResult1 + math.max(0, DurationDays - 1) * MsPerDay,
+		adCampaignRunEndTimeMs = if UseStateResult1 == nil or DurationDays == nil then nil else UseStateResult1 + math.max(0, DurationDays - 1) * MSPERDAY,
 		onCreatePrimary = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult3 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), SendBuildExperienceEventModule (upval), UniverseId (copy), CanCreateCampaign (copy), UseStateResult2_3 (copy), FFlagEnablePaidAdsModule (upval), UseCreateAdCampaignModuleResult (copy), UseStateResult2_1 (copy), Callback (ref), SelectableOffers (copy), UseStateResult2 (copy), UseOpenWebViewWithResumeRefreshModuleResult (ref)
 			if UseStateResult3 then return end
@@ -401,17 +396,17 @@ return function(UniverseId, p1, p2, p3, p4, p5)
 		onCreateCampaign = ReactModule.useCallback(function(p6)
 			-- upvalues: FFlagBuildExperienceAdsAndRobuxTelemetryModule (upval), UseRefResult2 (copy), FFlagEnablePaidAdsModule (upval), SendBuildExperienceEventModule (upval), UniverseId (copy), UseRefResult (copy), UseGetAdCampaignEligibilityModuleResult (copy), UseCreateAdCampaignModuleResult (copy)
 			if FFlagBuildExperienceAdsAndRobuxTelemetryModule then
-				local Data = {
+				local config = {
 					context = "get_users",
 					isInExperience = if game.GameId == 0 then "false" else "true",
 					isRetry = if UseRefResult2 == nil or not UseRefResult2.current then "false" else "true"
 				}
 				
 				if FFlagEnablePaidAdsModule and p6 ~= nil then
-					Data.campaignOption = p6.campaignOption
-					Data.fundingType = p6.paymentType
+					config.campaignOption = p6.campaignOption
+					config.fundingType = p6.paymentType
 				end
-				SendBuildExperienceEventModule("AD_CAMPAIGN_CREATE_CLICK", { universeId = UniverseId }, Data)
+				SendBuildExperienceEventModule("AD_CAMPAIGN_CREATE_CLICK", { universeId = UniverseId }, config)
 			end
 			UseRefResult.current = UseGetAdCampaignEligibilityModuleResult
 			UseCreateAdCampaignModuleResult.createCampaign(if FFlagEnablePaidAdsModule then p6 else nil)

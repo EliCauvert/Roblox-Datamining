@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Object = require(Parent1.LuauPolyfill).Object
 local PromiseModule = require(Parent1.Promise)
@@ -11,7 +8,7 @@ local UseStateFunction = ReactModule.useState
 local ViewModule = require(Parent.Components.View.View)
 local FlatListModule = require(script.Parent.FlatList)
 
-local function _getLength(p1)
+local function _(p1)
 	return function(AbsoluteSize)
 		-- upvalues: p1 (copy)
 		return if p1 then AbsoluteSize.X else AbsoluteSize.Y
@@ -78,6 +75,8 @@ return {
 					-- upvalues: UseRefResult2 (upval), PromiseFn1 (upval), p (copy)
 					UseRefResult2.current = PromiseFn1():andThen(p)
 				end)
+				
+				return
 			else
 				UseRefResult2.current = PromiseFn1():andThen(p)
 			end
@@ -109,6 +108,8 @@ return {
 					-- upvalues: UseRefResult3 (upval), PromiseFn (upval), p (copy)
 					UseRefResult3.current = PromiseFn():andThen(p)
 				end)
+				
+				return
 			else
 				UseRefResult3.current = PromiseFn():andThen(p)
 			end
@@ -133,9 +134,9 @@ return {
 						end
 						
 						if Item.shouldResizeOnMount and Current then
-							local A: number = v50(Frame.AbsoluteSize)
+							local v1: number = v50(Frame.AbsoluteSize)
 							
-							if A <= 0 or Current == nil then
+							if v1 <= 0 or Current == nil then
 								Item.shouldResizeOnMount = false
 								
 								return
@@ -151,9 +152,8 @@ return {
 								
 								return
 							end
-							local _Vector2: Vector2 = if Tbl.inverted then if Tbl.horizontal then Vector2.new(CanvasPosition.X - A, CanvasPosition.Y) else Vector2.new(CanvasPosition.X, CanvasPosition.Y - A) elseif Tbl.horizontal then Vector2.new(CanvasPosition.X + A, CanvasPosition.Y) else Vector2.new(CanvasPosition.X, CanvasPosition.Y + A)
 							Item.shouldResizeOnMount = false
-							Current.CanvasPosition = _Vector2
+							Current.CanvasPosition = if Tbl.inverted then if Tbl.horizontal then Vector2.new(CanvasPosition.X - v1, CanvasPosition.Y) else Vector2.new(CanvasPosition.X, CanvasPosition.Y - v1) elseif Tbl.horizontal then Vector2.new(CanvasPosition.X + v1, CanvasPosition.Y) else Vector2.new(CanvasPosition.X, CanvasPosition.Y + v1)
 						end
 					end,
 					AutomaticSize = if Tbl.horizontal then Enum.AutomaticSize.X else Enum.AutomaticSize.Y,
@@ -163,47 +163,41 @@ return {
 			ref = Ref,
 			ListHeaderComponent = function()
 				-- upvalues: NoShowDefaultLoadingIndicators (copy), ListHeaderComponent (copy), ReactModule (upval), UseStateResult (copy), HeaderLoadingIndicator (copy)
-				if NoShowDefaultLoadingIndicators then
-					if not UseStateResult then
-						return nil
-					end
-					if HeaderLoadingIndicator then
-						return ReactModule.createElement(HeaderLoadingIndicator, nil)
-					end
-					if _G.__DEV__ then
-						warn("default activity indicator not available")
-					end
-					return nil
-				elseif ListHeaderComponent then
-					return ReactModule.createElement(ListHeaderComponent, nil)
-				else
+				if not NoShowDefaultLoadingIndicators then
+					return if ListHeaderComponent then ReactModule.createElement(ListHeaderComponent, nil) else nil
+				end
+				if not UseStateResult then
 					return nil
 				end
+				if HeaderLoadingIndicator then
+					return ReactModule.createElement(HeaderLoadingIndicator, nil)
+				end
+				if _G.__DEV__ then
+					warn("default activity indicator not available")
+				end
+				return nil
 			end,
 			ListFooterComponent = function()
 				-- upvalues: NoShowDefaultLoadingIndicators (copy), ListFooterComponent (copy), ReactModule (upval), UseStateResult1 (copy), FooterLoadingIndicator (copy)
-				if NoShowDefaultLoadingIndicators then
-					if not UseStateResult1 then
-						return nil
-					end
-					if FooterLoadingIndicator then
-						return ReactModule.createElement(FooterLoadingIndicator, nil)
-					end
-					if _G.__DEV__ then
-						warn("default activity indicator not available")
-					end
-					return nil
-				elseif ListFooterComponent then
-					return ReactModule.createElement(ListFooterComponent, nil)
-				else
+				if not NoShowDefaultLoadingIndicators then
+					return if ListFooterComponent then ReactModule.createElement(ListFooterComponent, nil) else nil
+				end
+				if not UseStateResult1 then
 					return nil
 				end
+				if FooterLoadingIndicator then
+					return ReactModule.createElement(FooterLoadingIndicator, nil)
+				end
+				if _G.__DEV__ then
+					warn("default activity indicator not available")
+				end
+				return nil
 			end,
 			onEndReached = Object.None,
 			onScroll = function(ScrollFrame)
 				-- upvalues: UseStateResult2_2 (copy), OnScrollFunction (copy), Tbl (copy), OnStartReachedThreshold (copy), OnEndReachedThreshold (copy), maybeCallOnStartReached (copy), EnableRetryOnStartReached (copy), Data (copy), UseRefResult (copy), maybeCallOnEndReached (copy), EnableRetryOnEndReached (copy), UseRefResult1 (copy)
-				UseStateResult2_2(function(A: number): number
-					return A + 1
+				UseStateResult2_2(function(p1: number): number
+					return p1 + 1
 				end)
 				
 				if OnScrollFunction then

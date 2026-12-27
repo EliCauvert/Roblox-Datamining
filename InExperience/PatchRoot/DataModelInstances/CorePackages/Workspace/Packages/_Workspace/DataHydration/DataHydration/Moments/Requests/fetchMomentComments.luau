@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
@@ -13,8 +10,8 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagEnableMomentsCommentReporting = SharedFlagsModule.FFlagEnableMomentsCommentReporting
 local FFlagMomentsCommentsListCountRefresh = SharedFlagsModule.FFlagMomentsCommentsListCountRefresh
 
-local function commentsPath(FeedItemId): string --[[ Line: 26 | Recovered 1 call inlined by the compiler ]]
-	return `moment-comments-api/v1/moments/{FeedItemId}/comments`
+local function _(p1): string
+	return `moment-comments-api/v1/moments/{p1}/comments`
 end
 
 local function decodeCommentsPage(p1)
@@ -22,8 +19,8 @@ local function decodeCommentsPage(p1)
 	local Comments = {}
 	
 	if type(p1) == "table" and type(p1.comments) == "table" then
-		for _, Comment in p1.comments do
-			local ConvertApiCommentToCommentModuleResult = ConvertApiCommentToCommentModule(Comment)
+		for _, comment in p1.comments do
+			local ConvertApiCommentToCommentModuleResult = ConvertApiCommentToCommentModule(comment)
 			
 			if ConvertApiCommentToCommentModuleResult ~= nil then
 				table.insert(Comments, ConvertApiCommentToCommentModuleResult)
@@ -43,15 +40,14 @@ local function decodeCommentsPage(p1)
 end
 
 return function(p2, Network)
-	-- upvalues: ConstructApiUrlModule (copy), HttpModule (copy), HttpClientModule (copy), decodeCommentsPage (copy), commentsPath (copy)
-	local ConstructApiUrlModuleResult, ConstructApiUrlModuleResult2 = ConstructApiUrlModule(commentsPath(p2.feedItemId))
+	-- upvalues: ConstructApiUrlModule (copy), HttpModule (copy), HttpClientModule (copy), decodeCommentsPage (copy)
+	local ConstructApiUrlModuleResult, ConstructApiUrlModuleResult2 = ConstructApiUrlModule(`moment-comments-api/v1/moments/{p2.feedItemId}/comments`)
 	local QueryString = HttpModule.Url:makeQueryString({ cursor = p2.cursor, limit = p2.limit, sort = p2.sort })
-	local ConstructApiUrlModuleResult1 = if QueryString == "" then ConstructApiUrlModuleResult else `{ConstructApiUrlModuleResult}?{QueryString}`
 	
 	return HttpClientModule.fetch({
 		method = "GET",
 		analyticsKey = "moments.get-comments",
-		url = ConstructApiUrlModuleResult1,
+		url = if QueryString == "" then ConstructApiUrlModuleResult else `{ConstructApiUrlModuleResult}?{QueryString}`,
 		headers = ConstructApiUrlModuleResult2,
 		network = Network,
 		decode = decodeCommentsPage

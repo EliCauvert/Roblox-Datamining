@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script:FindFirstAncestor("GameJoinCard").Parent
+﻿local Parent = script:FindFirstAncestor("GameJoinCard").Parent
 local ReactModule = require(Parent.React)
 local FFlagBlockEDPClickthrough = require(Parent.SharedFlags).FFlagBlockEDPClickthrough
 
@@ -17,13 +14,14 @@ return function(Object, p1, p2)
 		end
 		local GuiService = game:GetService("GuiService")
 		
-		local function checkFocus() --[[ Line: 16 | Recovered 1 call inlined by the compiler ]]
+		local function checkFocus()
 			-- upvalues: GuiService (copy), UseStateResult2 (upval), Object (upval)
 			local SelectedCoreObject = GuiService.SelectedCoreObject
 			UseStateResult2(SelectedCoreObject ~= nil and (if SelectedCoreObject == Object then SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") ~= nil else SelectedCoreObject:IsDescendantOf(Object) and SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") ~= nil))
 		end
 		
-		checkFocus()
+		local SelectedCoreObject = GuiService.SelectedCoreObject
+		UseStateResult2(SelectedCoreObject ~= nil and (if SelectedCoreObject == Object then SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") ~= nil else SelectedCoreObject:IsDescendantOf(Object) and SelectedCoreObject:FindFirstAncestorOfClass("CoreGui") ~= nil))
 		local Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(checkFocus)
 		
 		return function()
@@ -50,6 +48,7 @@ return function(Object, p1, p2)
 					Content.NextSelectionDown = PlatformName
 					PlatformName.NextSelectionUp = Content
 				end
+				return
 			else
 				local Thumbnail = Object:FindFirstChild("Thumbnail", true)
 				local GameName = Object:FindFirstChild("GameName", true)

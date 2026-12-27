@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.9ms ]]
-
-local ChromeShared = script:FindFirstAncestor("ChromeShared")
+﻿local ChromeShared = script:FindFirstAncestor("ChromeShared")
 local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local UserInputService = game:GetService("UserInputService")
@@ -43,7 +40,7 @@ local Panel3DInSpatialUI = nil
 local PanelType = nil
 local TooltipOrientation = nil
 local TooltipCallout = nil
-local SpatialTooltipSpacing = nil
+local SPATIALTOOLTIPSPACING = nil
 local NewResult = nil
 
 if IsInExperienceUIVREnabled then
@@ -53,10 +50,9 @@ if IsInExperienceUIVREnabled then
 	PanelType = VrSpatialUiModule.Constants.PanelType
 	TooltipOrientation = UIBloxModule.App.Dialog.Enum.TooltipOrientation
 	TooltipCallout = UIBloxModule.App.Dialog.TooltipCallout
-	SpatialTooltipSpacing = VrSpatialUiModule.Constants.SPATIAL_TOOLTIP_SPACING
-	local UIManager = VrSpatialUiModule.UIManager
+	SPATIALTOOLTIPSPACING = VrSpatialUiModule.Constants.SPATIAL_TOOLTIP_SPACING
 	local MappedSignal = require(ChromeShared.Service.ChromeUtils).MappedSignal
-	local BottomBarVisibility = UIManager.getInstance():getBottomBarVisibility()
+	local BottomBarVisibility = VrSpatialUiModule.UIManager.getInstance():getBottomBarVisibility()
 	
 	if BottomBarVisibility and IsSpatialFunction() then
 		NewResult = MappedSignal.new(BottomBarVisibility, function()
@@ -66,14 +62,14 @@ if IsInExperienceUIVREnabled then
 	end
 end
 local MenuIconContextModule = if FFlagEnableConsoleExpControls then require(ChromeShared.Parent.Parent.TopBar.Components.MenuIconContext) else nil
-local T = {}
+local t = {}
 
 function areTooltipsDisplaying(): boolean
-	-- upvalues: T (copy)
+	-- upvalues: t (copy)
 	local CurrentTime = tick()
 	
-	for _, Value in T do
-		if Value.displaying or CurrentTime - Value.time < 0.15 then
+	for _, value in t do
+		if value.displaying or CurrentTime - value.time < 0.15 then
 			return true
 		end
 	end
@@ -81,9 +77,9 @@ function areTooltipsDisplaying(): boolean
 end
 
 function logTooltipState(Key, Displaying)
-	-- upvalues: T (copy)
-	if not T[Key] or T[Key].displaying ~= Displaying then
-		T[Key] = { displaying = Displaying, time = tick() }
+	-- upvalues: t (copy)
+	if not t[Key] or t[Key].displaying ~= Displaying then
+		t[Key] = { displaying = Displaying, time = tick() }
 	end
 end
 
@@ -114,22 +110,22 @@ function NotificationBadge(p1)
 			Connection:disconnect()
 		end
 	end, { p1.integration.integration.id })
-	local IconBadgeOffsetX = nil
-	local IconBadgeOffsetY = nil
+	local ICONBADGEOFFSETX = nil
+	local ICONBADGEOFFSETY = nil
 	
 	if FFlagTokenizeUnibarConstantsWithStyleProvider then
 		local UseResult = UnibarStyle.use()
-		IconBadgeOffsetX = UseResult.ICON_BADGE_OFFSET_X
-		IconBadgeOffsetY = UseResult.ICON_BADGE_OFFSET_Y
+		ICONBADGEOFFSETX = UseResult.ICON_BADGE_OFFSET_X
+		ICONBADGEOFFSETY = UseResult.ICON_BADGE_OFFSET_Y
 	else
-		IconBadgeOffsetX = ConstantsModule.ICON_BADGE_OFFSET_X
-		IconBadgeOffsetY = ConstantsModule.ICON_BADGE_OFFSET_Y
+		ICONBADGEOFFSETX = ConstantsModule.ICON_BADGE_OFFSET_X
+		ICONBADGEOFFSETY = ConstantsModule.ICON_BADGE_OFFSET_Y
 	end
 	local MinBadgeCount = p1.minBadgeCount or 0
 	local UseStateResult1 = UseStateResult or MinBadgeCount > 0
-	local MapResult = UseBindingResult:map(function(A: number): number
+	local MapResult = UseBindingResult:map(function(p2: number): number
 		-- upvalues: MinBadgeCount (copy)
-		return (math.min(math.max(A, MinBadgeCount), 99))
+		return (math.min(math.max(p2, MinBadgeCount), 99))
 	end)
 	
 	return ReactModule.createElement("Frame", {
@@ -144,11 +140,11 @@ function NotificationBadge(p1)
 			value = MapResult,
 			variant = StatusIndicatorVariant.Emphasis,
 			AnchorPoint = Vector2.new(0, 0),
-			Position = UDim2.new(0, IconBadgeOffsetX, 0, IconBadgeOffsetY)
+			Position = UDim2.new(0, ICONBADGEOFFSETX, 0, ICONBADGEOFFSETY)
 		}) else nil,
 		ActivityIndicator = if FFlagChromeNineDotActivityIndicator and p1.integration.id == "nine_dot" then ReactModule.createElement(NineDotActivityIndicatorModule, {
 			hasNotificationBadge = UseStateResult1,
-			position = UDim2.new(0, IconBadgeOffsetX, 0, IconBadgeOffsetY),
+			position = UDim2.new(0, ICONBADGEOFFSETX, 0, ICONBADGEOFFSETY),
 			visible = p1.showNineDotActivityIndicator == true
 		}) else nil
 	})
@@ -176,12 +172,10 @@ end
 
 function HighlightCircle(p1)
 	-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy)
-	local IconHighlightSize = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_HIGHLIGHT_SIZE else ConstantsModule.ICON_HIGHLIGHT_SIZE
-	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
 		Name = p1.name or "Highlighter",
-		Size = IconHighlightSize,
+		Size = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_HIGHLIGHT_SIZE else ConstantsModule.ICON_HIGHLIGHT_SIZE,
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0.5, 0, 0.5, 0),
 		BackgroundColor3 = p1.color.Color,
@@ -193,9 +187,9 @@ function HighlightCircle(p1)
 end
 
 function TooltipButton(p1)
-	-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy), UseTimeHysteresisModule (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (ref), UseObservableValueModule (copy), ServiceModule (copy), NewResult (ref), ControlState (copy), ChromeAnalyticsModule (copy), UserInputService (copy), ShouldRejectMultiTouchModule (copy), FFlagEnableConsoleExpControls (copy), MenuIconContextModule (copy), Interactable (copy), FFlagUnibarMenuOpenHamburger (copy), FFlagUnibarMenuOpenSubmenu (copy), UseCursorFunction (copy), FoundationModule (copy), Panel3DInSpatialUI (ref), PanelType (ref), SpatialTooltipSpacing (ref), TooltipCallout (ref), TooltipOrientation (ref), WithTooltipFunction (copy), CoreGui (copy)
-	local IconHighlightSize = nil
-	IconHighlightSize = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_HIGHLIGHT_SIZE else ConstantsModule.ICON_HIGHLIGHT_SIZE
+	-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy), UseTimeHysteresisModule (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (ref), UseObservableValueModule (copy), ServiceModule (copy), NewResult (ref), ControlState (copy), ChromeAnalyticsModule (copy), UserInputService (copy), ShouldRejectMultiTouchModule (copy), FFlagEnableConsoleExpControls (copy), MenuIconContextModule (copy), Interactable (copy), FFlagUnibarMenuOpenHamburger (copy), FFlagUnibarMenuOpenSubmenu (copy), UseCursorFunction (copy), FoundationModule (copy), Panel3DInSpatialUI (ref), PanelType (ref), SPATIALTOOLTIPSPACING (ref), TooltipCallout (ref), TooltipOrientation (ref), WithTooltipFunction (copy), CoreGui (copy)
+	local ICONHIGHLIGHTSIZE = nil
+	ICONHIGHLIGHTSIZE = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_HIGHLIGHT_SIZE else ConstantsModule.ICON_HIGHLIGHT_SIZE
 	local UseRefResult = ReactModule.useRef(nil)
 	local SecondaryAction = p1.integration.integration.secondaryAction
 	local Draggable = p1.integration.integration.draggable or false
@@ -303,12 +297,12 @@ function TooltipButton(p1)
 	logTooltipState(p1.integration.id, NoUseTimeHysteresisModuleResult3)
 	local UseContextResult = if FFlagEnableConsoleExpControls then ReactModule.useContext(MenuIconContextModule) else nil
 	local UseResult3 = ReactModule.useCallback(function(p2)
-		-- upvalues: FFlagEnableConsoleExpControls (upval), ServiceModule (upval), ReactModule (upval), Interactable (upval), ConstantsModule (upval), p1 (copy), IconHighlightSize (ref), UseResult (copy), UseRefResult (copy), FFlagUnibarMenuOpenHamburger (upval), FFlagUnibarMenuOpenSubmenu (upval), UseCursorFunction (upval), FoundationModule (upval), NoUseTimeHysteresisModuleResult3 (ref), SecondaryAction (copy), UseContextResult (copy), UseResult1 (copy), UseResult2 (copy), IsInExperienceUIVREnabled (upval), IsSpatial (copy), Flag (ref), UseTimeHysteresisModuleResult2_2 (copy), UseRefResult1 (copy)
+		-- upvalues: FFlagEnableConsoleExpControls (upval), ServiceModule (upval), ReactModule (upval), Interactable (upval), ConstantsModule (upval), p1 (copy), ICONHIGHLIGHTSIZE (ref), UseResult (copy), UseRefResult (copy), FFlagUnibarMenuOpenHamburger (upval), FFlagUnibarMenuOpenSubmenu (upval), UseCursorFunction (upval), FoundationModule (upval), NoUseTimeHysteresisModuleResult3 (ref), SecondaryAction (copy), UseContextResult (copy), UseResult1 (copy), UseResult2 (copy), IsInExperienceUIVREnabled (upval), IsSpatial (copy), Flag (ref), UseTimeHysteresisModuleResult2_2 (copy), UseRefResult1 (copy)
 		local Id = if FFlagEnableConsoleExpControls then ServiceModule:menuList():get()[1].id else nil
 		
 		return ReactModule.createElement(Interactable, {
 			Name = (if FFlagEnableConsoleExpControls then ConstantsModule.ICON_NAME_PREFIX else "IconHitArea_") .. p1.integration.id,
-			Size = IconHighlightSize,
+			Size = ICONHIGHLIGHTSIZE,
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
@@ -363,7 +357,7 @@ function TooltipButton(p1)
 		local MouseLeaveConnection = nil
 		local DestroyingConnection = nil
 		
-		local function v103()
+		local function v101()
 			-- upvalues: MouseEnterConnection (ref), MouseLeaveConnection (ref), DestroyingConnection (ref)
 			if MouseEnterConnection then
 				MouseEnterConnection:disconnect()
@@ -380,7 +374,7 @@ function TooltipButton(p1)
 		end
 		
 		if Frame ~= UseRefResult2.current then
-			pcall(v103)
+			pcall(v101)
 			
 			if Frame then
 				MouseEnterConnection = Frame.MouseEnter:Connect(function()
@@ -399,12 +393,14 @@ function TooltipButton(p1)
 			UseRefResult2.current = Frame
 		end
 	end, { UseTimeHysteresisModuleResult2_1 })
-	local Data = if SecondaryAction then {
+	local Config = if SecondaryAction then {
 		text = SecondaryAction.label,
 		onStateChanged = function(_, p2)
 			-- upvalues: ControlState (upval), UseStateResult2 (copy)
 			if p2 == ControlState.Selected then
 				UseStateResult2(true)
+				
+				return
 			else
 				UseStateResult2(false)
 			end
@@ -427,16 +423,16 @@ function TooltipButton(p1)
 			VRSpatialTooltip = if NoUseTimeHysteresisModuleResult3 and Panel3DInSpatialUI then ReactModule.createElement(Panel3DInSpatialUI, {
 				panelType = PanelType.ToolTipsContainer,
 				renderFunction = function(p2)
-					-- upvalues: UseBindingResult (copy), UseBindingResult1 (copy), SpatialTooltipSpacing (upval), ReactModule (upval), TooltipCallout (upval), p1 (copy), TooltipOrientation (upval), Data (copy), SecondaryAction (copy), UseResult4 (copy)
+					-- upvalues: UseBindingResult (copy), UseBindingResult1 (copy), SPATIALTOOLTIPSPACING (upval), ReactModule (upval), TooltipCallout (upval), p1 (copy), TooltipOrientation (upval), Config (copy), SecondaryAction (copy), UseResult4 (copy)
 					return ReactModule.createElement(TooltipCallout, {
 						distanceOffset = 0,
 						textAlignment = Enum.TextXAlignment.Center,
 						headerText = p1.integration.integration.label,
 						orientation = TooltipOrientation.Top,
-						triggerPointCenter = Vector2.new(UseBindingResult:getValue().X + UseBindingResult1:getValue().X / 2, p2.Y - SpatialTooltipSpacing),
+						triggerPointCenter = Vector2.new(UseBindingResult:getValue().X + UseBindingResult1:getValue().X / 2, p2.Y - SPATIALTOOLTIPSPACING),
 						contentOffsetVector = Vector2.zero,
 						triggerPointRadius = Vector2.zero,
-						buttonProps = Data,
+						buttonProps = Config,
 						ref = if SecondaryAction then UseResult4 else nil
 					})
 				end
@@ -452,7 +448,7 @@ function TooltipButton(p1)
 			headerText = p1.integration.integration.label,
 			hotkeyCodes = p1.integration.integration.hotkeyCodes,
 			textAlignment = Enum.TextXAlignment.Left,
-			buttonProps = Data,
+			buttonProps = Config,
 			ref = if SecondaryAction then UseResult4 else nil
 		}, {
 			DisplayOrder = 10,
@@ -470,13 +466,13 @@ function IconHost(IconHostProps)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(false)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(true)
 	local BackgroundOnHover = UseStyleFunction().Theme.BackgroundOnHover
-	local IconCellWidth = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_CELL_WIDTH else ConstantsModule.ICON_CELL_WIDTH
+	local ICONCELLWIDTH = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_CELL_WIDTH else ConstantsModule.ICON_CELL_WIDTH
 	local UseMappedObservableValueBindingModuleResult = UseMappedObservableValueBindingModule(ServiceModule:currentSubMenu(), function(Id): boolean
 		-- upvalues: IconHostProps (copy)
 		return Id == IconHostProps.integration.id
 	end)
 	local IsIsDisabled: boolean = FFlagAllowGrayUnsupportedFeatures and IconHostProps.integration.integration.isDisabled == true
-	local List = {
+	local list = {
 		ReactModule.createElement(if FFlagAllowGrayUnsupportedFeatures and IsIsDisabled then "CanvasGroup" else "Frame", {
 			Name = "IntegrationIconFrame",
 			BorderSizePixel = 0,
@@ -519,26 +515,22 @@ function IconHost(IconHostProps)
 			isCurrentlyOpenSubMenu = UseMappedObservableValueBindingModuleResult
 		})
 	}
-	local Properties = {
+	local config = {
 		BorderSizePixel = 0,
 		BackgroundTransparency = 1,
-		Size = UDim2.new(0, IconCellWidth, 0, IconCellWidth),
+		Size = UDim2.new(0, ICONCELLWIDTH, 0, ICONCELLWIDTH),
 		LayoutOrder = IconHostProps.integration.order,
 		Position = IconHostProps.position,
 		Visible = IconHostProps.visible,
 		ZIndex = if FFlagEnableConsoleExpControls then nil else IconHostProps.integration.order
 	}
 	
-	if FFlagEnableWhatsNew then
-		return ReactModule.createElement("Frame", Properties, {
-			WhatsNewAnchor = ReactModule.createElement(WhatsNewAnchor, {
-				tag = "size-full",
-				anchorId = IconHostProps.integration.id
-			}, List)
-		})
-	else
-		return ReactModule.createElement("Frame", Properties, List)
-	end
+	return if FFlagEnableWhatsNew then ReactModule.createElement("Frame", config, {
+		WhatsNewAnchor = ReactModule.createElement(WhatsNewAnchor, {
+			tag = "size-full",
+			anchorId = IconHostProps.integration.id
+		}, list)
+	}) else ReactModule.createElement("Frame", config, list)
 end
 
 return IconHost

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.3ms ]]
-
-local Parent = script:FindFirstAncestor("AnalyticsMetricChart").Parent
+﻿local Parent = script:FindFirstAncestor("AnalyticsMetricChart").Parent
 local FoundationModule = require(Parent.Foundation)
 local GraphingModule = require(Parent.Graphing)
 local ReactModule = require(Parent.React)
@@ -17,9 +14,9 @@ local View = FoundationModule.View
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local IconVariant = FoundationModule.Enums.IconVariant
-local PlotHeight: number = require(script.Parent.chartLayout).PLOT_HEIGHT
-local PlotHeightDelta = PlotHeight - 28
-local YOffset = PlotHeightDelta + -1
+local PLOTHEIGHT: number = require(script.Parent.chartLayout).PLOT_HEIGHT
+local PLOTHEIGHTDelta = PLOTHEIGHT - 28
+local YOffset = PLOTHEIGHTDelta + -1
 
 local function renderTooltip(Position, Tooltip, Colors, TestId, Name, OnAbsoluteSizeChanged)
 	-- upvalues: ReactModule (copy), View (copy), Text (copy), Icon (copy), IconSize (copy)
@@ -59,7 +56,7 @@ local function renderTooltip(Position, Tooltip, Colors, TestId, Name, OnAbsolute
 	})
 end
 
-local function renderTitleBlock(p1, p2)
+local function _(p1, p2)
 	-- upvalues: ReactModule (copy), Text (copy)
 	return ReactModule.createElement(Text, {
 		LayoutOrder = 1,
@@ -69,7 +66,7 @@ local function renderTitleBlock(p1, p2)
 	})
 end
 
-local function renderSummary(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: ReactModule (copy), Text (copy)
 	return ReactModule.createElement(Text, {
 		LayoutOrder = 2,
@@ -134,25 +131,25 @@ local function measureGutter(YTicks, LabelFontSize, LabelFont): number
 	-- upvalues: StyleModule (copy)
 	local Value = 0
 	
-	for _, YTick in YTicks do
-		Value = math.max(Value, StyleModule.GetTextSize(YTick.label, LabelFontSize, LabelFont, Vector2.new(1000, 100), { addTemporaryPadding = false }).X)
+	for _, yTick in YTicks do
+		Value = math.max(Value, StyleModule.GetTextSize(yTick.label, LabelFontSize, LabelFont, Vector2.new(1000, 100), { addTemporaryPadding = false }).X)
 	end
 	return (math.max(60, math.ceil(Value) + 2 + 12))
 end
 
 local function renderYAxisLabels(p1)
-	-- upvalues: PlotHeight (copy), ReactModule (copy), Text (copy)
+	-- upvalues: PLOTHEIGHT (copy), ReactModule (copy), Text (copy)
 	local AxisLabel = p1.colors.axisLabel
-	local PlotHeightDelta = PlotHeight - 12 - 28
+	local PLOTHEIGHTDelta = PLOTHEIGHT - 12 - 28
 	local Largest = math.max(p1.maxY - p1.minY, 0.000001)
 	local Elements = {}
 	
-	for _, YTick in p1.yTicks do
-		Elements[`YLabel_{YTick.position}`] = ReactModule.createElement(Text, {
+	for _, yTick in p1.yTicks do
+		Elements[`YLabel_{yTick.position}`] = ReactModule.createElement(Text, {
 			tag = "anchor-center-left auto-xy text-body-small",
 			ZIndex = 4,
-			Position = UDim2.new(0, 2, 0, 12 + (p1.maxY - YTick.position) / Largest * PlotHeightDelta),
-			Text = YTick.label,
+			Position = UDim2.new(0, 2, 0, 12 + (p1.maxY - yTick.position) / Largest * PLOTHEIGHTDelta),
+			Text = yTick.label,
 			textStyle = AxisLabel,
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Center
@@ -170,32 +167,32 @@ local function selectXAxisTicks(XAxisLabels, p2: number, p3, p4)
 	end
 	local Largest = 0
 	
-	for _, XAxisLabel in XAxisLabels do
-		Largest = math.max(Largest, StyleModule.GetTextSize(XAxisLabel, p3, p4, Vector2.new(1000, 100), { addTemporaryPadding = false }).X)
+	for _, xAxisLabel in XAxisLabels do
+		Largest = math.max(Largest, StyleModule.GetTextSize(xAxisLabel, p3, p4, Vector2.new(1000, 100), { addTemporaryPadding = false }).X)
 	end
 	if p2 < Largest then
 		return {}
 	end
 	local NewLargest = Largest + 24
-	local A = p2 / (CountXAxisLabels - 1)
-	local ClampedValues = nil
+	local v1 = p2 / (CountXAxisLabels - 1)
+	local List = nil
 	local IsIMatch = nil
 	
 	for i = math.min(3, CountXAxisLabels - 2), 1, -1 do
-		ClampedValues = {}
-		local T = {}
+		List = {}
+		local t = {}
 		
 		for i1 = 1, i do
 			local ClampedValue = math.clamp(math.round(CountXAxisLabels * i1 / (i + 1)), 1, CountXAxisLabels - 2)
 			
-			if not T[ClampedValue] then
-				T[ClampedValue] = true
-				table.insert(ClampedValues, ClampedValue)
+			if not t[ClampedValue] then
+				t[ClampedValue] = true
+				table.insert(List, ClampedValue)
 			end
 		end
-		IsIMatch = #ClampedValues == i
-		for i2 = 2, #ClampedValues do
-			if not ((ClampedValues[i2] - ClampedValues[i2 - 1]) * A < NewLargest) then
+		IsIMatch = #List == i
+		for i2 = 2, #List do
+			if (List[i2] - List[i2 - 1]) * v1 >= NewLargest then
 				continue
 			end
 			IsIMatch = false
@@ -204,31 +201,28 @@ local function selectXAxisTicks(XAxisLabels, p2: number, p3, p4)
 		if not IsIMatch then
 			continue
 		end
-		local List = {}
+		local List1 = {}
 		
-		for _, ClampedValue in ClampedValues do
-			table.insert(List, {
-				position = ClampedValue,
-				label = XAxisLabels[ClampedValue + 1]
-			})
+		for _, Position in List do
+			table.insert(List1, { position = Position, label = XAxisLabels[Position + 1] })
 		end
-		return List
+		return List1
 	end
 	return {}
 end
 
 local function renderXAxisLabels(p5, Offset, p6, LabelFontSize, LabelFont)
-	-- upvalues: selectXAxisTicks (copy), ReactModule (copy), Text (copy), PlotHeightDelta (copy)
+	-- upvalues: selectXAxisTicks (copy), ReactModule (copy), Text (copy), PLOTHEIGHTDelta (copy)
 	local AxisLabel = p5.colors.axisLabel
 	local Largest = math.max(p5.maxX - p5.minX, 0.000001)
 	local Elements = {}
 	
-	for _, Value in selectXAxisTicks(p5.xAxisLabels, p6, LabelFontSize, LabelFont) do
-		Elements[`XLabel_{Value.position}`] = ReactModule.createElement(Text, {
+	for _, value in selectXAxisTicks(p5.xAxisLabels, p6, LabelFontSize, LabelFont) do
+		Elements[`XLabel_{value.position}`] = ReactModule.createElement(Text, {
 			tag = "anchor-top-center auto-xy text-body-small",
 			ZIndex = 4,
-			Position = UDim2.new(0, Offset + (Value.position - p5.minX) / Largest * p6, 0, PlotHeightDelta + 4),
-			Text = Value.label,
+			Position = UDim2.new(0, Offset + (value.position - p5.minX) / Largest * p6, 0, PLOTHEIGHTDelta + 4),
+			Text = value.label,
 			textStyle = AxisLabel,
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextYAlignment = Enum.TextYAlignment.Top
@@ -238,14 +232,14 @@ local function renderXAxisLabels(p5, Offset, p6, LabelFontSize, LabelFont)
 end
 
 return function(p7)
-	-- upvalues: ReactModule (copy), renderValueRow (copy), measureGutter (copy), Curve (copy), InputDetector (copy), GridLine (copy), renderYAxisLabels (copy), renderXAxisLabels (copy), Point (copy), YOffset (copy), renderTooltip (copy), Canvas (copy), View (copy), PlotHeight (copy), Text (copy)
+	-- upvalues: ReactModule (copy), renderValueRow (copy), measureGutter (copy), Curve (copy), InputDetector (copy), GridLine (copy), renderYAxisLabels (copy), renderXAxisLabels (copy), Point (copy), YOffset (copy), renderTooltip (copy), Canvas (copy), View (copy), PLOTHEIGHT (copy), Text (copy)
 	local TestId = p7.testId or "MetricChartView"
 	local Colors = p7.colors
 	local LabelFont = p7.labelFont
 	local LabelFontSize = p7.labelFontSize
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
-	local Data = {
+	local config = {
 		ValueRow = if p7.hideHeader then nil else renderValueRow(p7, TestId)
 	}
 	
@@ -253,10 +247,10 @@ return function(p7)
 		local MeasureGutterResult: number = measureGutter(p7.yTicks, LabelFontSize, LabelFont)
 		local Points = {}
 		
-		for i, Point1 in p7.points do
-			Points[i] = { Position = Point1 }
+		for i, point in p7.points do
+			Points[i] = { Position = point }
 		end
-		local Data1 = {
+		local config1 = {
 			Curve = ReactModule.createElement(Curve, {
 				Thickness = 3,
 				ZIndex = 3,
@@ -277,54 +271,54 @@ return function(p7)
 			})
 		}
 		
-		for _, YTick in p7.yTicks do
-			Data1[`Grid_{YTick.position}`] = ReactModule.createElement(GridLine, {
+		for _, yTick in p7.yTicks do
+			config1[`Grid_{yTick.position}`] = ReactModule.createElement(GridLine, {
 				Orientation = "Horizontal",
 				Thickness = 1,
 				ZIndex = 1,
-				Position = YTick.position,
+				Position = yTick.position,
 				Color3 = Colors.grid.Color3,
 				Transparency = Colors.grid.Transparency
 			})
 		end
 		local RenderYAxisLabelsResult = renderYAxisLabels(p7)
 		
-		for i1, Value in renderXAxisLabels(p7, MeasureGutterResult, UseStateResult - MeasureGutterResult - 8, LabelFontSize, LabelFont) do
-			RenderYAxisLabelsResult[i1] = Value
+		for i1, value in renderXAxisLabels(p7, MeasureGutterResult, UseStateResult - MeasureGutterResult - 8, LabelFontSize, LabelFont) do
+			RenderYAxisLabelsResult[i1] = value
 		end
 		local ChildrenUnclipped = {}
 		local Tooltip = nil
 		local InspectedIndex: number = p7.inspectedIndex
 		
 		if InspectedIndex ~= nil and InspectedIndex >= 1 and InspectedIndex <= #p7.points then
-			local Point2 = p7.points[InspectedIndex]
+			local Point1 = p7.points[InspectedIndex]
 			ChildrenUnclipped.InspectionLine = ReactModule.createElement(GridLine, {
 				Orientation = "Vertical",
 				Transparency = 0,
 				Thickness = 2,
 				ZIndex = 5,
-				Position = Point2.X,
+				Position = Point1.X,
 				Color3 = Colors.emphasis.Color3
 			})
 			ChildrenUnclipped.InspectionPoint = ReactModule.createElement(Point, {
 				OutlineThickness = 2,
 				Size = 7,
 				ZIndex = 6,
-				Position = Point2,
+				Position = Point1,
 				Color3 = Colors.line.Color3,
 				OutlineColor3 = Colors.surface.Color3,
 				Tag = `data-testid={TestId}.InspectionPoint`
 			})
 			
 			if p7.tooltip ~= nil then
-				local XRatio = (Point2.X - p7.minX) / math.max(p7.maxX - p7.minX, 0.000001)
+				local XRatio = (Point1.X - p7.minX) / math.max(p7.maxX - p7.minX, 0.000001)
 				local UseStateResultDelta = UseStateResult - 8
-				Tooltip = renderTooltip(UseBindingResult:map(function(A: number): UDim2
+				Tooltip = renderTooltip(UseBindingResult:map(function(p8: number): UDim2
 					-- upvalues: MeasureGutterResult (copy), XRatio (copy), UseStateResultDelta (copy), YOffset (upval)
 					local NewMeasureGutterResult = MeasureGutterResult + XRatio * (UseStateResultDelta - MeasureGutterResult)
-					local B = A / 2
-					local NewMeasureGutterResult1 = MeasureGutterResult + B
-					local UseStateResultDeltaDelta = UseStateResultDelta - B
+					local v2 = p8 / 2
+					local NewMeasureGutterResult1 = MeasureGutterResult + v2
+					local UseStateResultDeltaDelta = UseStateResultDelta - v2
 					
 					return UDim2.new(0, if NewMeasureGutterResult1 <= UseStateResultDeltaDelta then math.clamp(NewMeasureGutterResult, NewMeasureGutterResult1, UseStateResultDeltaDelta) else (MeasureGutterResult + UseStateResultDelta) / 2, 0, YOffset)
 				end), p7.tooltip, Colors, TestId, p7.icon, function(Frame)
@@ -342,12 +336,12 @@ return function(p7)
 			ViewportPaddingTop = UDim.new(0, 12),
 			ViewportPaddingBottom = UDim.new(0, 28),
 			childrenUnclipped = ChildrenUnclipped
-		}, Data1)
+		}, config1)
 		RenderYAxisLabelsResult.Tooltip = Tooltip
-		Data.Chart = ReactModule.createElement(View, {
+		config.Chart = ReactModule.createElement(View, {
 			LayoutOrder = 2,
 			tag = "clip",
-			Size = UDim2.new(1, 0, 0, PlotHeight),
+			Size = UDim2.new(1, 0, 0, PLOTHEIGHT),
 			testId = `{TestId}.Chart`,
 			onAbsoluteSizeChanged = function(Frame)
 				-- upvalues: UseStateResult2 (copy)
@@ -380,6 +374,6 @@ return function(p7)
 		Slot = ReactModule.createElement(View, {
 			LayoutOrder = 2,
 			tag = "col gap-large size-full-0 auto-y"
-		}, Data)
+		}, config)
 	})
 end

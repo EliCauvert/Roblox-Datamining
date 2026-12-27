@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Songbird = script:FindFirstAncestor("Songbird")
+﻿local Songbird = script:FindFirstAncestor("Songbird")
 local ReactModule = require(Songbird.Parent.React)
 local FoundationModule = require(Songbird.Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens

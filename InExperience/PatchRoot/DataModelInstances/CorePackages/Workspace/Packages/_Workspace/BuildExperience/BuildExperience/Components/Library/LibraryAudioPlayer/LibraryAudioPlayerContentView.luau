@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -18,20 +15,21 @@ local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local InputSize = FoundationModule.Enums.InputSize
 
-local function formatTime(Value: number): string --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
+local function formatTime(Value: number): string
 	local Largest = math.max(0, (math.floor(Value)))
 	
 	return `{math.floor(Largest / 60)}:{string.format("%02d", Largest % 60)}`
 end
 
-local function formatRemaining(A: number): string
-	-- upvalues: formatTime (copy)
-	local Ceiled = math.ceil(A - 0.001)
+local function _(p1: number): string
+	local Ceiled = math.ceil(p1 - 0.001)
 	
 	if Ceiled <= 0 then
 		return `{0}:{string.format("%02d", 0)}`
 	else
-		return `-{formatTime(Ceiled)}`
+		local Largest = math.max(0, (math.floor(Ceiled)))
+		
+		return `-{`{math.floor(Largest / 60)}:{string.format("%02d", Largest % 60)}`}`
 	end
 end
 
@@ -40,18 +38,13 @@ return function(Frame)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseScaledValueResult = FoundationModule.Hooks.useScaledValue(168)
 	local IsIsCompact = Frame.isCompact == true
-	local MapResult = Frame.elapsed:map(function(p1): number
-		-- upvalues: Frame (copy)
-		return if Frame.duration <= 0 then 0 else math.clamp(p1 / Frame.duration, 0, 1)
-	end)
-	
-	if FFlagBuildExperienceLibraryAudioScrubModule and Frame.progress ~= nil then
-		MapResult = Frame.progress
-	end
 	local Element = ReactModule.createElement(Slider, {
 		LayoutOrder = 1,
 		testId = "Library.AudioPlayer.Timeline.Slider",
-		value = MapResult,
+		value = if FFlagBuildExperienceLibraryAudioScrubModule and Frame.progress ~= nil then Frame.progress else Frame.elapsed:map(function(p1): number
+			-- upvalues: Frame (copy)
+			return if Frame.duration <= 0 then 0 else math.clamp(p1 / Frame.duration, 0, 1)
+		end),
 		onValueChanged = Frame.onSeek,
 		onDragStarted = Frame.onSeekStarted,
 		onDragEnded = Frame.onSeekEnded,
@@ -152,13 +145,15 @@ return function(Frame)
 						LayoutOrder = 2,
 						tag = "auto-xy text-caption-large content-default",
 						Text = Frame.elapsed:map(function(p1): string
-							-- upvalues: Frame (copy), formatTime (upval)
-							local CeiledDuration = math.ceil(Frame.duration - p1 - 0.001)
+							-- upvalues: Frame (copy)
+							local Ceiled = math.ceil(Frame.duration - p1 - 0.001)
 							
-							if CeiledDuration <= 0 then
+							if Ceiled <= 0 then
 								return `{0}:{string.format("%02d", 0)}`
 							else
-								return `-{formatTime(CeiledDuration)}`
+								local Largest = math.max(0, (math.floor(Ceiled)))
+								
+								return `-{`{math.floor(Largest / 60)}:{string.format("%02d", Largest % 60)}`}`
 							end
 						end)
 					})

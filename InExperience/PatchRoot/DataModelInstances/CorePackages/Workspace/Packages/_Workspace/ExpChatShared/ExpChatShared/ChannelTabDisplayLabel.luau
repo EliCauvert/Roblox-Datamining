@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local TabTypesModule = require(script.Parent.TabTypes)
+﻿local TabTypesModule = require(script.Parent.TabTypes)
 local GetOtherDisplayNameInWhisperChannelModule = require(script.Parent.getOtherDisplayNameInWhisperChannel)
 
 return {

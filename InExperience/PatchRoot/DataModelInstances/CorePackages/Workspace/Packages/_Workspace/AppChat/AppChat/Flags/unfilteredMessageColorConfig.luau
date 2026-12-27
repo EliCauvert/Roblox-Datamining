@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-game:DefineFastString("UnfilteredMessageLightHexColor", "335FFF")
+﻿game:DefineFastString("UnfilteredMessageLightHexColor", "335FFF")
 game:DefineFastString("UnfilteredMessagePressedLightHexColor", "0031E5")
 game:DefineFastString("UnfilteredMessageDarkHexColor", "335FFF")
 game:DefineFastString("UnfilteredMessagePressedDarkHexColor", "0031E5")

@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local SceneUnderstanding = script:FindFirstAncestor("SceneUnderstanding")
+﻿local SceneUnderstanding = script:FindFirstAncestor("SceneUnderstanding")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local SafelyAccessPropertyModule = require(SceneUnderstanding.safelyAccessProperty)
 local GetOutputWiresModule = require(SceneUnderstanding.wiring.getOutputWires)
 local _ = require(SceneUnderstanding.wiring.types)
 local ToWirableInstanceModule = require(SceneUnderstanding.wiring.toWirableInstance)
 
-local function calculateSoundPotentialAudibility(Sound) --[[ Line: 13 | Recovered 1 call inlined by the compiler ]]
+local function _(Sound)
 	-- upvalues: SafelyAccessPropertyModule (copy)
 	if not Sound.IsPlaying then
 		return 0
@@ -29,8 +26,8 @@ local function getOutputsOf(AudioEmitter)
 	end
 	local List = {}
 	
-	for _, Value in GetOutputWiresModule(AudioEmitter) do
-		local WirableInstanceModule = ToWirableInstanceModule(Value.TargetInstance)
+	for _, value in GetOutputWiresModule(AudioEmitter) do
+		local WirableInstanceModule = ToWirableInstanceModule(value.TargetInstance)
 		
 		if WirableInstanceModule then
 			table.insert(List, WirableInstanceModule)
@@ -39,11 +36,11 @@ local function getOutputsOf(AudioEmitter)
 	return List
 end
 
-local function getAudibilityMultiplierFor(AudioEmitter): number
+local _ = function(AudioEmitter): number
 	local NewAudibilityFor = 0
 	
-	for _, InteractingListener in AudioEmitter:GetInteractingListeners() do
-		NewAudibilityFor += InteractingListener:GetAudibilityFor(AudioEmitter)
+	for _, interactingListener in AudioEmitter:GetInteractingListeners() do
+		NewAudibilityFor += interactingListener:GetAudibilityFor(AudioEmitter)
 	end
 	return NewAudibilityFor
 end
@@ -64,8 +61,8 @@ local function getAudibilityOf(Object, p1): number
 		elseif Object:IsA("AudioEmitter") then
 			NewAudibilityFor = 0
 			
-			for _, InteractingListener in Object:GetInteractingListeners() do
-				NewAudibilityFor += InteractingListener:GetAudibilityFor(Object)
+			for _, interactingListener in Object:GetInteractingListeners() do
+				NewAudibilityFor += interactingListener:GetAudibilityFor(Object)
 			end
 		elseif Object:IsA("AudioDeviceOutput") then
 			return 1
@@ -73,21 +70,31 @@ local function getAudibilityOf(Object, p1): number
 	end
 	local Total = 0
 	
-	for _, Value in getOutputsOf(Object) do
-		Total += NewAudibilityFor * getAudibilityOf(Value, T)
+	for _, value in getOutputsOf(Object) do
+		Total += NewAudibilityFor * getAudibilityOf(value, T)
 	end
 	return Total
 end
 
 return function(Sound: Sound)
-	-- upvalues: SafelyAccessPropertyModule (copy), UserGameSettings (copy), getAudibilityOf (copy), calculateSoundPotentialAudibility (copy)
+	-- upvalues: SafelyAccessPropertyModule (copy), UserGameSettings (copy), getAudibilityOf (copy)
 	local MasterVolume = SafelyAccessPropertyModule(UserGameSettings, "MasterVolume", 0)
-	local SoundPotentialAudibility = nil
+	local AudibilityOf = nil
 	
 	if Sound:IsA("Sound") then
-		SoundPotentialAudibility = calculateSoundPotentialAudibility(Sound)
+		if Sound.IsPlaying then
+			local RollOffGain = SafelyAccessPropertyModule(Sound, "RollOffGain", 0)
+			local Volume = if Sound.SoundGroup then Sound.SoundGroup.Volume else 1
+			
+			if RollOffGain < 1 then
+				RollOffGain /= 10
+			end
+			AudibilityOf = Volume * Sound.Volume * RollOffGain
+		else
+			AudibilityOf = 0
+		end
 	else
-		SoundPotentialAudibility = getAudibilityOf(Sound)
+		AudibilityOf = getAudibilityOf(Sound)
 	end
-	return MasterVolume * SoundPotentialAudibility
+	return MasterVolume * AudibilityOf
 end

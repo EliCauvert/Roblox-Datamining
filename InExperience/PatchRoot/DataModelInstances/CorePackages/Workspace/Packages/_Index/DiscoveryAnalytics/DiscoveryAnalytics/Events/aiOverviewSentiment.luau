@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local DiscoveryAnalytics = script:FindFirstAncestor("DiscoveryAnalytics")
 local Parent = DiscoveryAnalytics.Parent
 local TModule = require(Parent.t)

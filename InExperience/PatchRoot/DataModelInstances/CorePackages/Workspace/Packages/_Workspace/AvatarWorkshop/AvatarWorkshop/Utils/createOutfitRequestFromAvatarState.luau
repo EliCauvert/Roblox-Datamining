@@ -1,23 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local _ = require(AvatarWorkshop.Utils.HumanoidDescriptionAssets)
 
-local function toHex(HeadColor): string --[[ Line: 67 | Recovered 6 calls inlined by the compiler ]]
-	return "#" .. string.upper(HeadColor:ToHex())
+local function _(p1): string
+	return "#" .. string.upper(p1:ToHex())
 end
 
-local function roundToEndpointIncrement(BodyTypeScale: number): number --[[ Line: 73 | Recovered 6 calls inlined by the compiler ]]
-	return math.round(BodyTypeScale * 100) / 100
+local _ = function(p1: number): number
+	return math.round(p1 * 100) / 100
 end
 
-local function toVector(Position, Vector) --[[ Line: 77 | Recovered 3 calls inlined by the compiler ]]
-	return if Position == nil or Position == Vector then nil else { X = Position.X, Y = Position.Y, Z = Position.Z }
+local _ = function(Vector, Vector1)
+	return if Vector == nil or Vector == Vector1 then nil else { X = Vector.X, Y = Vector.Y, Z = Vector.Z }
 end
 
-local function addAsset(List, Id, Meta) --[[ Line: 84 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(List, Id, Meta)
 	if Id ~= 0 then
 		table.insert(List, { id = Id, meta = Meta })
 	end
@@ -45,31 +42,33 @@ local function getDynamicHeadMeta(HumanoidDescription)
 end
 
 local function getAccessoryMeta(p1)
-	-- upvalues: toVector (copy)
 	local Position = p1.Position
-	local Vector = toVector(Position, Vector3.new(0, 0, 0))
+	local Config = if Position == nil or Position == vector.create(0, 0, 0) then nil else { X = Position.X, Y = Position.Y, Z = Position.Z }
 	local Rotation = p1.Rotation
-	local Vector1 = toVector(Rotation, Vector3.new(0, 0, 0))
+	local Config1 = if Rotation == nil or Rotation == vector.create(0, 0, 0) then nil else { X = Rotation.X, Y = Rotation.Y, Z = Rotation.Z }
 	local Scale = p1.Scale
-	local Data = {
+	local config = {
 		version = 1,
 		order = if p1.IsLayered then p1.Order else nil,
 		puffiness = if p1.IsLayered then p1.Puffiness else nil,
-		position = Vector,
-		rotation = Vector1,
-		scale = toVector(Scale, Vector3.new(1, 1, 1))
+		position = Config,
+		rotation = Config1,
+		scale = if Scale == nil or Scale == vector.create(1, 1, 1) then nil else { X = Scale.X, Y = Scale.Y, Z = Scale.Z }
 	}
 	
-	return if Data.order == nil and Data.puffiness == nil and Data.position == nil and Data.rotation == nil and Data.scale == nil then nil else Data
+	return if config.order == nil and config.puffiness == nil and config.position == nil and config.rotation == nil and config.scale == nil then nil else config
 end
 
 local function getAssets(p1)
-	-- upvalues: getDynamicHeadMeta (copy), getAccessoryMeta (copy), addAsset (copy)
+	-- upvalues: getDynamicHeadMeta (copy), getAccessoryMeta (copy)
 	local HumanoidDescription = p1.humanoidDescription
 	local List = {}
 	local Head = HumanoidDescription.Head
 	local DynamicHeadMeta = getDynamicHeadMeta(HumanoidDescription)
-	addAsset(List, Head, DynamicHeadMeta)
+	
+	if Head ~= 0 then
+		table.insert(List, { id = Head, meta = DynamicHeadMeta })
+	end
 	for _, Id in {
 		HumanoidDescription.Torso, HumanoidDescription.LeftArm,
 		HumanoidDescription.RightArm, HumanoidDescription.LeftLeg,
@@ -85,21 +84,24 @@ local function getAssets(p1)
 			table.insert(List, { meta = nil, id = Id })
 		end
 	end
-	for _, Accessory in HumanoidDescription:GetAccessories(true) do
-		local AssetId = Accessory.AssetId
-		local AccessoryMeta = getAccessoryMeta(Accessory)
+	for _, accessory in HumanoidDescription:GetAccessories(true) do
+		local AssetId = accessory.AssetId
+		local AccessoryMeta = getAccessoryMeta(accessory)
 		
 		if AssetId ~= 0 then
 			table.insert(List, { id = AssetId, meta = AccessoryMeta })
 		end
 	end
-	for _, Child in HumanoidDescription:GetChildren() do
-		if Child:IsA("MakeupDescription") then
-			local AssetId = Child.AssetId
-			local Data = { version = 1, order = Child.Order }
-			addAsset(List, AssetId, Data)
-		elseif Child:IsA("AvatarEffectDescription") then
-			local AssetId = Child.AssetId
+	for _, child in HumanoidDescription:GetChildren() do
+		if child:IsA("MakeupDescription") then
+			local AssetId = child.AssetId
+			local Meta = { version = 1, order = child.Order }
+			
+			if AssetId ~= 0 then
+				table.insert(List, { id = AssetId, meta = Meta })
+			end
+		elseif child:IsA("AvatarEffectDescription") then
+			local AssetId = child.AssetId
 			
 			if AssetId ~= 0 then
 				table.insert(List, { meta = nil, id = AssetId })
@@ -115,7 +117,7 @@ local function getAssets(p1)
 end
 
 return function(p2, Name)
-	-- upvalues: getAssets (copy), toHex (copy), roundToEndpointIncrement (copy)
+	-- upvalues: getAssets (copy)
 	local HumanoidDescription = p2.humanoidDescription
 	
 	return {
@@ -123,21 +125,21 @@ return function(p2, Name)
 			updateOutfitModel = {
 				name = Name,
 				bodyColors = {
-					headColor = toHex(HumanoidDescription.HeadColor),
-					torsoColor = toHex(HumanoidDescription.TorsoColor),
-					rightArmColor = toHex(HumanoidDescription.RightArmColor),
-					leftArmColor = toHex(HumanoidDescription.LeftArmColor),
-					rightLegColor = toHex(HumanoidDescription.RightLegColor),
-					leftLegColor = toHex(HumanoidDescription.LeftLegColor)
+					headColor = "#" .. string.upper(HumanoidDescription.HeadColor:ToHex()),
+					torsoColor = "#" .. string.upper(HumanoidDescription.TorsoColor:ToHex()),
+					rightArmColor = "#" .. string.upper(HumanoidDescription.RightArmColor:ToHex()),
+					leftArmColor = "#" .. string.upper(HumanoidDescription.LeftArmColor:ToHex()),
+					rightLegColor = "#" .. string.upper(HumanoidDescription.RightLegColor:ToHex()),
+					leftLegColor = "#" .. string.upper(HumanoidDescription.LeftLegColor:ToHex())
 				},
 				assets = getAssets(p2),
 				scale = {
-					height = roundToEndpointIncrement(HumanoidDescription.HeightScale),
-					width = roundToEndpointIncrement(HumanoidDescription.WidthScale),
-					head = roundToEndpointIncrement(HumanoidDescription.HeadScale),
-					depth = roundToEndpointIncrement(HumanoidDescription.DepthScale),
-					proportion = roundToEndpointIncrement(HumanoidDescription.ProportionScale),
-					bodyType = roundToEndpointIncrement(HumanoidDescription.BodyTypeScale)
+					height = math.round(HumanoidDescription.HeightScale * 100) / 100,
+					width = math.round(HumanoidDescription.WidthScale * 100) / 100,
+					head = math.round(HumanoidDescription.HeadScale * 100) / 100,
+					depth = math.round(HumanoidDescription.DepthScale * 100) / 100,
+					proportion = math.round(HumanoidDescription.ProportionScale * 100) / 100,
+					bodyType = math.round(HumanoidDescription.BodyTypeScale * 100) / 100
 				},
 				playerAvatarType = if p2.rigType == Enum.HumanoidRigType.R6 then 1 else 3
 			}

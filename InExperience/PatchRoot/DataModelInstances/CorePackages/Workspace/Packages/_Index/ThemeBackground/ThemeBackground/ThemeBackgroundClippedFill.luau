@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local ReactModule = require(Parent.Parent.React)
 local ThemeBackgroundFillModule = require(Parent.ThemeBackgroundFill)
 
@@ -18,10 +15,10 @@ return function(p1)
 		if Current == nil then return end
 		local Value = UseBindingResult:getValue()
 		local NewX = Current.AbsoluteSize.X + Value
-		local ClampedX = math.clamp(Current.AbsolutePosition.X + NewX - ClipRight, 0, NewX)
+		local ClampedValue = math.clamp(Current.AbsolutePosition.X + NewX - ClipRight, 0, NewX)
 		
-		if ClampedX ~= Value then
-			UseBindingResult2(ClampedX)
+		if ClampedValue ~= Value then
+			UseBindingResult2(ClampedValue)
 		end
 	end, { UseBindingResult, ClipRight })
 	local UseResult1 = ReactModule.useCallback(function(Current)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local RoactFitComponentsModule = require(Parent1.RoactFitComponents)
@@ -49,7 +46,7 @@ local function createItemBadge(_, p1)
 		Image = Image,
 		ImageColor3 = Color3.fromRGB(0, 0, 0)
 	}) else nil
-	local Data = {
+	local config = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -80,7 +77,7 @@ local function createItemBadge(_, p1)
 	}
 	
 	if Element then
-		Data.PopularIcon = Element
+		config.PopularIcon = Element
 	end
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 0,
@@ -89,7 +86,7 @@ local function createItemBadge(_, p1)
 		BackgroundColor3 = Color3.fromRGB(239, 215, 109),
 		AutomaticSize = Enum.AutomaticSize.XY,
 		AnchorPoint = Vector2.new(0, 1)
-	}, Data)
+	}, config)
 end
 
 local function createItemIconComponent(IconsStatusImageunavailable1, XOffset, YOffset, Theme, _)
@@ -114,7 +111,7 @@ end
 
 local function createItemDetailsComponent(Props, MaximumWidth: number, Theme, p1)
 	-- upvalues: RoactModule (copy), FitTextLabel (copy), FitFrameVertical (copy), ImageSetLabel (copy), IconsCommonRobux (copy), getPopularityThreshold (copy), createItemBadge (copy)
-	local Data = {
+	local config = {
 		ItemName = RoactModule.createElement(FitTextLabel, {
 			LayoutOrder = 1,
 			BackgroundTransparency = 1,
@@ -159,12 +156,8 @@ local function createItemDetailsComponent(Props, MaximumWidth: number, Theme, p1
 		})
 	}
 	
-	if Props.userVariant and Props.catalogSize and Props.salesRank then
-		local PopularityThreshold = getPopularityThreshold(Props.catalogSize, Props.userVariant)
-		
-		if Props.salesRank <= PopularityThreshold then
-			Data.ItemBadge = createItemBadge(p1, Props)
-		end
+	if Props.userVariant and Props.catalogSize and Props.salesRank and Props.salesRank <= getPopularityThreshold(Props.catalogSize, Props.userVariant) then
+		config.ItemBadge = createItemBadge(p1, Props)
 	end
 	return RoactModule.createElement(FitFrameVertical, {
 		LayoutOrder = 2,
@@ -174,7 +167,7 @@ local function createItemDetailsComponent(Props, MaximumWidth: number, Theme, p1
 		HorizontalAlignment = Enum.HorizontalAlignment.Left,
 		VerticalAlignment = Enum.VerticalAlignment.Center,
 		contentPadding = UDim.new(0, 5)
-	}, Data)
+	}, config)
 end
 
 function ExtendResult.render(p1)
@@ -188,12 +181,6 @@ function ExtendResult.render(p1)
 		local Large = if Props.model == nil and Props.itemIcon == nil then IconSize.Large else ConstantsModule.NORMAL_ICON_SIZE
 		local ItemIconWidth = GetEnableCondenseRobuxUpsellModule() and Props.itemIconWidth or Large
 		local ItemIconHeight = GetEnableCondenseRobuxUpsellModule() and Props.itemIconHeight or Large
-		local ItemIconComponent = if Props.model == nil then createItemIconComponent(Props.itemIcon or IconsStatusImageunavailable, ItemIconWidth, ItemIconHeight, Theme, Props) else RoactModule.createElement(ModelViewportModule, {
-			model = Props.model,
-			Position = UDim2.fromOffset(5, 5),
-			Size = UDim2.fromOffset(ItemIconWidth, ItemIconHeight)
-		})
-		local ItemDetailsComponent = createItemDetailsComponent(Props, p1.state.contentSize.X, Theme, _Font)
 		
 		return RoactModule.createElement(FitFrameVertical, {
 			LayoutOrder = Props.layoutOrder,
@@ -213,8 +200,14 @@ function ExtendResult.render(p1)
 				HorizontalAlignment = Enum.HorizontalAlignment.Right,
 				VerticalAlignment = Enum.VerticalAlignment.Center,
 				margin = { top = 0, bottom = 0, left = 0, right = 20 }
-			}, { ItemIcon = ItemIconComponent }),
-			ItemDetailsFrame = ItemDetailsComponent
+			}, {
+				ItemIcon = if Props.model == nil then createItemIconComponent(Props.itemIcon or IconsStatusImageunavailable, ItemIconWidth, ItemIconHeight, Theme, Props) else RoactModule.createElement(ModelViewportModule, {
+					model = Props.model,
+					Position = UDim2.fromOffset(5, 5),
+					Size = UDim2.fromOffset(ItemIconWidth, ItemIconHeight)
+				})
+			}),
+			ItemDetailsFrame = createItemDetailsComponent(Props, p1.state.contentSize.X, Theme, _Font)
 		})
 	end)
 end

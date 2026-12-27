@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local NavigationModule = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
@@ -61,13 +58,11 @@ local function useCreateAdAction(p1)
 			UseStateResult2_1(false)
 			UseStateResult2_2(function(p2)
 				-- upvalues: HasCreateError (upval), AdCampaignEligibilityUtilsModule (upval), UseGetAdCampaignEligibilityModuleResult (upval)
-				if HasCreateError and p2 ~= nil then
-					return p2
-				else
-					return AdCampaignEligibilityUtilsModule.campaignSheetTerms(UseGetAdCampaignEligibilityModuleResult, DateTime.now().UnixTimestampMillis)
-				end
+				return if HasCreateError and p2 ~= nil then p2 else AdCampaignEligibilityUtilsModule.campaignSheetTerms(UseGetAdCampaignEligibilityModuleResult, DateTime.now().UnixTimestampMillis)
 			end)
 			UseStateResult2(true)
+			
+			return
 		else
 			UseOpenWebViewResult(GetAdsManagerUrlFunction(p1), AdsManager)
 		end
@@ -82,6 +77,8 @@ local function useCreateAdAction(p1)
 		
 		if FFlagBuildAdsFundedNotCreatedError then
 			DismissCreateErrorFunction()
+			
+			return
 		else
 			ClearCreateErrorFunction()
 		end
@@ -97,10 +94,9 @@ local function useCreateAdAction(p1)
 	local UseRefResult1 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult1 (copy), IsCreatePending (copy), HasCreateError (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseStateResult2_3 (copy), UseRefResult (copy)
-		local Current = UseRefResult1.current
 		UseRefResult1.current = IsCreatePending
 		
-		if Current and not IsCreatePending and not HasCreateError then
+		if UseRefResult1.current and not IsCreatePending and not HasCreateError then
 			UseStateResult2(false)
 			UseStateResult2_1(true)
 			UseStateResult2_3(UseRefResult.current ~= nil)
@@ -178,6 +174,8 @@ local function useSellItemsAction(UniverseId, UseNavigationResult, Target)
 		-- upvalues: FFlagBuildExperienceMonetizationNativeUIModule (upval), UseNavigationResult (copy), Target (copy), UseOpenWebViewResult (copy), DeveloperProducts (upval), UniverseId (copy), CreatorHub (copy)
 		if FFlagBuildExperienceMonetizationNativeUIModule and UseNavigationResult ~= nil and Target ~= nil then
 			UseNavigationResult.navigate("BuildMonetization", { target = Target })
+			
+			return
 		else
 			UseOpenWebViewResult(DeveloperProducts({ universeId = UniverseId }), CreatorHub)
 		end

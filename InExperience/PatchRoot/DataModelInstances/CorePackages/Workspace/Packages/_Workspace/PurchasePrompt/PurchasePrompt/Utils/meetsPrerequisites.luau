@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
-local Parent1 = Parent.Parent
 local ConstantsModule = require(Parent.Misc.Constants)
 local PurchaseErrorModule = require(Parent.Enums.PurchaseError)
 local ProductTypeEnum = require(Parent.types).ProductTypeEnum
-local FFlagEnableUnifiedPurchaseFlowForDevSubs = require(Parent1.SharedFlags).FFlagEnableUnifiedPurchaseFlowForDevSubs
+local FFlagEnableUnifiedPurchaseFlowForDevSubs = require(Parent.Parent.SharedFlags).FFlagEnableUnifiedPurchaseFlowForDevSubs
 local GetFFlagEnableCreatorStorePurchasingCutoverModule = require(Parent.Flags.GetFFlagEnableCreatorStorePurchasingCutover)
 local FFlagPurchasePromptSkipThirdPartyCheckForMissingCreatorModule = require(Parent.Flags.FFlagPurchasePromptSkipThirdPartyCheckForMissingCreator)
 

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Stores.BuildLibrary.createBuildLibraryStore)
 local _ = require(BuildExperience.Chat.chatTypes)
 local ClientDataModelCollectorModule = require(BuildExperience.Chat.clientDataModelCollector)

@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local RobuxUpsellModule = require(script.Parent.Parent.Models.RobuxUpsell)
-local Module = {
+﻿local RobuxUpsellModule = require(script.Parent.Parent.Models.RobuxUpsell)
+local RobuxUpsellSuggestionsModule = {
 	new = function(Products)
 		return { products = Products }
 	end
 }
 
-function Module.fromJson(p1)
-	-- upvalues: RobuxUpsellModule (copy), Module (copy)
+function RobuxUpsellSuggestionsModule.fromJson(p1)
+	-- upvalues: RobuxUpsellModule (copy), RobuxUpsellSuggestionsModule (copy)
 	local FromJsonResults = {}
 	
-	for i, Product in pairs(p1.products) do
-		FromJsonResults[i] = RobuxUpsellModule.fromJson(Product)
+	for i, product in pairs(p1.products) do
+		FromJsonResults[i] = RobuxUpsellModule.fromJson(product)
 	end
-	return Module.new(FromJsonResults)
+	return RobuxUpsellSuggestionsModule.new(FromJsonResults)
 end
 
-return Module
+return RobuxUpsellSuggestionsModule

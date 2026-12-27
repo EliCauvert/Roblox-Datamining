@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Mouse = game:GetService("Players").LocalPlayer:GetMouse()
+﻿local Mouse = game:GetService("Players").LocalPlayer:GetMouse()
 local TweenService = game:GetService("TweenService")
 
 return {
@@ -33,6 +30,8 @@ return {
 					-- upvalues: createTween (upval)
 					createTween()
 				end)
+				
+				return
 			else
 				error("Failed to create tween for control visibility")
 			end
@@ -45,7 +44,7 @@ return {
 				if not CreateResult then
 					error("No current tween for control visibility")
 				end
-				if Flag or not (os.time() - Timestamp > 2) then
+				if Flag or os.time() - Timestamp <= 2 then
 					if Flag1 then
 						Flag1 = false
 						CreateResult:Cancel()

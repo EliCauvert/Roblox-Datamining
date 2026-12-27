@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("ExpChatIntegration").Parent
+﻿local Parent = script:FindFirstAncestor("ExpChatIntegration").Parent
 local SignalsModule = require(Parent.Signals)
 local FFlagFriendsChatSuggestedUsersXSmallRows = require(Parent.SharedFlags).FFlagFriendsChatSuggestedUsersXSmallRows
 local _ = require(script.Parent.ChatPlatformTypes)
@@ -9,12 +6,12 @@ local CreateDefaultChatPlatformValueModule = require(script.Parent.createDefault
 
 return function(p1)
 	-- upvalues: CreateDefaultChatPlatformValueModule (copy), SignalsModule (copy), FFlagFriendsChatSuggestedUsersXSmallRows (copy)
-	local p2 = p1 or {}
+	local P0 = p1 or {}
 	local DefaultChatPlatformValueModule = CreateDefaultChatPlatformValueModule()
-	local GetChatInputBarSettings = if p2.chatInputBarSettings == nil then DefaultChatPlatformValueModule.getChatInputBarSettings else SignalsModule.createSignal(p2.chatInputBarSettings)
-	local GetInterpolators = if p2.interpolators == nil then DefaultChatPlatformValueModule.getInterpolators else SignalsModule.createSignal(p2.interpolators)
+	local GetChatInputBarSettings = if P0.chatInputBarSettings == nil then DefaultChatPlatformValueModule.getChatInputBarSettings else SignalsModule.createSignal(P0.chatInputBarSettings)
+	local GetInterpolators = if P0.interpolators == nil then DefaultChatPlatformValueModule.getInterpolators else SignalsModule.createSignal(P0.interpolators)
 	local GetTransparencyStore: (any) -> any = DefaultChatPlatformValueModule.getTransparencyStore
-	local TransparencyStore = p2.transparencyStore
+	local TransparencyStore = P0.transparencyStore
 	
 	if TransparencyStore ~= nil then
 		GetTransparencyStore = function(_)
@@ -23,9 +20,9 @@ return function(p1)
 		end
 	end
 	return {
-		getChatWindowWidth = if FFlagFriendsChatSuggestedUsersXSmallRows then p2.getChatWindowWidth or DefaultChatPlatformValueModule.getChatWindowWidth else nil,
+		getChatWindowWidth = if FFlagFriendsChatSuggestedUsersXSmallRows then P0.getChatWindowWidth or DefaultChatPlatformValueModule.getChatWindowWidth else nil,
 		getChatInputBarSettings = GetChatInputBarSettings,
-		chatWindowSettings = p2.chatWindowSettings or DefaultChatPlatformValueModule.chatWindowSettings,
+		chatWindowSettings = P0.chatWindowSettings or DefaultChatPlatformValueModule.chatWindowSettings,
 		getInterpolators = GetInterpolators,
 		getTransparencyStore = GetTransparencyStore
 	}

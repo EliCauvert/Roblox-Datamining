@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Logging = require(script.Parent.Parent.AppCommonLib).Logging
-local Set = {
+﻿local Logging = require(script.Parent.Parent.AppCommonLib).Logging
+local AgreementTypes = {
 	TermsOfService = true,
 	PrivacyPolicy = true,
 	RiderTerms = true,
@@ -14,7 +11,7 @@ local Set = {
 	PersonalInformationPolicy = true,
 	StudioTermsForVNGSKU = true
 }
-setmetatable(Set, {
+setmetatable(AgreementTypes, {
 	__index = function(_, p1): boolean
 		-- upvalues: Logging (copy)
 		Logging.warn(string.format("Unknown User Agreement Type: %s", (tostring(p1))))
@@ -24,9 +21,9 @@ setmetatable(Set, {
 })
 
 return {
-	agreementTypes = Set,
+	agreementTypes = AgreementTypes,
 	CheckAgreementTypeExists = function(p1)
-		-- upvalues: Set (copy)
-		return Set[p1]
+		-- upvalues: AgreementTypes (copy)
+		return AgreementTypes[p1]
 	end
 }

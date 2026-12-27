@@ -1,35 +1,34 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local UserInputService = require(script:FindFirstAncestor("Foundation").Utility.Wrappers.Services).UserInputService
+﻿local UserInputService = require(script:FindFirstAncestor("Foundation").Utility.Wrappers.Services).UserInputService
 local ConstantsModule = require(script.Parent.constants)
 
-local function getActiveGamepad() --[[ Line: 7 | Recovered 10 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: UserInputService (copy)
 	local LastInputType = UserInputService:GetLastInputType()
 	
 	return if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
 end
 
-local function isHeld(Down, DPadDown) --[[ Line: 18 | Recovered 8 calls inlined by the compiler ]]
-	-- upvalues: UserInputService (copy), getActiveGamepad (copy)
-	if UserInputService:IsKeyDown(Down) then
+local _ = function(KeyCode, GamepadKeyCode)
+	-- upvalues: UserInputService (copy)
+	if UserInputService:IsKeyDown(KeyCode) then
 		return true
 	else
-		local ActiveGamepad = getActiveGamepad()
+		local LastInputType = UserInputService:GetLastInputType()
+		local LastInputType1 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
 		
-		return ActiveGamepad ~= nil and UserInputService:IsGamepadButtonDown(ActiveGamepad, DPadDown)
+		return LastInputType1 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType1, GamepadKeyCode)
 	end
 end
 
 local function getThumbstickDirection(p1): number
-	-- upvalues: UserInputService (copy), ConstantsModule (copy), getActiveGamepad (copy)
-	local ActiveGamepad = getActiveGamepad()
+	-- upvalues: UserInputService (copy), ConstantsModule (copy)
+	local LastInputType = UserInputService:GetLastInputType()
+	local LastInputType1 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
 	
-	if not ActiveGamepad then
+	if not LastInputType1 then
 		return 0
 	end
-	for _, Input in UserInputService:GetGamepadState(ActiveGamepad) do
+	for _, Input in UserInputService:GetGamepadState(LastInputType1) do
 		if Input.KeyCode == Enum.KeyCode.Thumbstick1 then
 			local X = Input.Position.X
 			local Y = Input.Position.Y
@@ -43,38 +42,94 @@ local function getThumbstickDirection(p1): number
 end
 
 return function(p2)
-	-- upvalues: UserInputService (copy), getThumbstickDirection (copy), getActiveGamepad (copy), isHeld (copy)
-	local IsHeld = nil
+	-- upvalues: UserInputService (copy), getThumbstickDirection (copy)
+	local IsGamepadButtonDown = nil
 	if p2 then
 		local DPadUp = Enum.KeyCode.DPadUp
-		IsHeld = isHeld(Enum.KeyCode.Up, DPadUp)
-		if not IsHeld then
-			local DPadRight = Enum.KeyCode.DPadRight
-			IsHeld = isHeld(Enum.KeyCode.Right, DPadRight)
+		
+		if UserInputService:IsKeyDown(Enum.KeyCode.Up) then
+			IsGamepadButtonDown = true
+		else
+			local LastInputType = UserInputService:GetLastInputType()
+			local LastInputType1 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
+			IsGamepadButtonDown = LastInputType1 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType1, DPadUp)
+		end
+		if not IsGamepadButtonDown then
+			local DPadRight1 = Enum.KeyCode.DPadRight
+			
+			if UserInputService:IsKeyDown(Enum.KeyCode.Right) then
+				IsGamepadButtonDown = true
+			else
+				local LastInputType = UserInputService:GetLastInputType()
+				local LastInputType2 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
+				IsGamepadButtonDown = LastInputType2 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType2, DPadRight1)
+			end
 		end
 	else
 		local DPadRight = Enum.KeyCode.DPadRight
-		IsHeld = isHeld(Enum.KeyCode.Right, DPadRight)
-		if not IsHeld then
+		
+		if UserInputService:IsKeyDown(Enum.KeyCode.Right) then
+			IsGamepadButtonDown = true
+		else
+			local LastInputType = UserInputService:GetLastInputType()
+			local LastInputType3 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
+			IsGamepadButtonDown = LastInputType3 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType3, DPadRight)
+		end
+		if not IsGamepadButtonDown then
 			local DPadDown = Enum.KeyCode.DPadDown
-			IsHeld = isHeld(Enum.KeyCode.Down, DPadDown)
+			
+			if UserInputService:IsKeyDown(Enum.KeyCode.Down) then
+				IsGamepadButtonDown = true
+			else
+				local LastInputType = UserInputService:GetLastInputType()
+				local LastInputType5 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
+				IsGamepadButtonDown = LastInputType5 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType5, DPadDown)
+			end
 		end
 	end
-	local IsHeld1 = nil
+	local IsGamepadButtonDown1 = nil
 	if p2 then
 		local DPadDown = Enum.KeyCode.DPadDown
-		IsHeld1 = isHeld(Enum.KeyCode.Down, DPadDown)
-		if not IsHeld1 then
-			local DPadLeft = Enum.KeyCode.DPadLeft
-			IsHeld1 = isHeld(Enum.KeyCode.Left, DPadLeft)
+		
+		if UserInputService:IsKeyDown(Enum.KeyCode.Down) then
+			IsGamepadButtonDown1 = true
+		else
+			local LastInputType = UserInputService:GetLastInputType()
+			local LastInputType6 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
+			IsGamepadButtonDown1 = LastInputType6 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType6, DPadDown)
+		end
+		if not IsGamepadButtonDown1 then
+			local DPadLeft1 = Enum.KeyCode.DPadLeft
+			
+			if UserInputService:IsKeyDown(Enum.KeyCode.Left) then
+				IsGamepadButtonDown1 = true
+			else
+				local LastInputType = UserInputService:GetLastInputType()
+				local LastInputType4 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
+				IsGamepadButtonDown1 = LastInputType4 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType4, DPadLeft1)
+			end
 		end
 	else
 		local DPadLeft = Enum.KeyCode.DPadLeft
-		IsHeld1 = isHeld(Enum.KeyCode.Left, DPadLeft)
-		if not IsHeld1 then
+		
+		if UserInputService:IsKeyDown(Enum.KeyCode.Left) then
+			IsGamepadButtonDown1 = true
+		else
+			local LastInputType = UserInputService:GetLastInputType()
+			local LastInputType7 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
+			IsGamepadButtonDown1 = LastInputType7 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType7, DPadLeft)
+		end
+		if not IsGamepadButtonDown1 then
 			local DPadUp = Enum.KeyCode.DPadUp
-			IsHeld1 = isHeld(Enum.KeyCode.Up, DPadUp)
+			
+			if UserInputService:IsKeyDown(Enum.KeyCode.Up) then
+				IsGamepadButtonDown1 = true
+			else
+				local LastInputType = UserInputService:GetLastInputType()
+				local LastInputType8 = if LastInputType.Name:match("^Gamepad") and table.find(UserInputService:GetConnectedGamepads(), LastInputType) ~= nil then LastInputType else nil
+				IsGamepadButtonDown1 = LastInputType8 ~= nil and UserInputService:IsGamepadButtonDown(LastInputType8, DPadUp)
+			end
 		end
 	end
-	return if IsHeld then 1 elseif IsHeld1 then -1 else getThumbstickDirection(p2)
+	return if IsGamepadButtonDown then 1 elseif IsGamepadButtonDown1 then -1 else getThumbstickDirection(p2)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local SwitchServer = script:FindFirstAncestor("SwitchServer")
@@ -9,12 +6,12 @@ local Parent = SwitchServer.Parent
 local CoreScriptsCommonModule = require(Parent.CoreScriptsCommon)
 local SignalsModule = require(Parent.Signals)
 local SwitchServerTelemetryModule = require(SwitchServer.Telemetry.SwitchServerTelemetry)
-local StandardServer = CoreScriptsCommonModule.Constants.STANDARD_SERVER
+local STANDARDSERVER = CoreScriptsCommonModule.Constants.STANDARD_SERVER
 
-local function fetchAndUpdateShouldSwitchServer(p1)
-	-- upvalues: RunService (copy), Players (copy), RobloxReplicatedStorage (copy), StandardServer (copy)
+local function _(p1)
+	-- upvalues: RunService (copy), Players (copy), RobloxReplicatedStorage (copy), STANDARDSERVER (copy)
 	task.spawn(function()
-		-- upvalues: RunService (upval), Players (upval), RobloxReplicatedStorage (upval), StandardServer (upval), p1 (copy)
+		-- upvalues: RunService (upval), Players (upval), RobloxReplicatedStorage (upval), STANDARDSERVER (upval), p1 (copy)
 		if RunService:IsStudio() or not game:GetEngineFeature("GameIdToExcludeAvailable") or Players.MaxPlayers == 1 then return end
 		local GetServerType = RobloxReplicatedStorage:WaitForChild("GetServerType", 2)
 		
@@ -25,16 +22,16 @@ local function fetchAndUpdateShouldSwitchServer(p1)
 		end)
 		
 		if Success then
-			p1(Result == StandardServer)
+			p1(Result == STANDARDSERVER)
 		end
 	end)
 end
 
 return function()
-	-- upvalues: SignalsModule (copy), RunService (copy), Players (copy), RobloxReplicatedStorage (copy), StandardServer (copy), SwitchServerTelemetryModule (copy)
+	-- upvalues: SignalsModule (copy), RunService (copy), Players (copy), RobloxReplicatedStorage (copy), STANDARDSERVER (copy), SwitchServerTelemetryModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(false)
 	task.spawn(function()
-		-- upvalues: RunService (upval), Players (upval), RobloxReplicatedStorage (upval), StandardServer (upval), Signal2 (copy)
+		-- upvalues: RunService (upval), Players (upval), RobloxReplicatedStorage (upval), STANDARDSERVER (upval), Signal2 (copy)
 		if RunService:IsStudio() or not game:GetEngineFeature("GameIdToExcludeAvailable") or Players.MaxPlayers == 1 then return end
 		local GetServerType = RobloxReplicatedStorage:WaitForChild("GetServerType", 2)
 		
@@ -45,7 +42,7 @@ return function()
 		end)
 		
 		if Success then
-			Signal2(Result == StandardServer)
+			Signal2(Result == STANDARDSERVER)
 		end
 	end)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(false)

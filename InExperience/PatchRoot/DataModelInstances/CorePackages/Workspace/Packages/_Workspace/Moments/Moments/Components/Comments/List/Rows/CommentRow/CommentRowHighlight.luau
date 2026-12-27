@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -9,15 +6,15 @@ local ReactOtterModule = require(Parent.ReactOtter)
 local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEngagementToasts)
 local CommentLongPressTimingModule = require(script.Parent.CommentLongPressTiming)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Data = { duration = 0.08, easingStyle = Enum.EasingStyle.Quad }
-local Data1 = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
+local config = { duration = 0.08, easingStyle = Enum.EasingStyle.Quad }
+local config1 = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), CommentLongPressTimingModule (copy), Data (copy), Data1 (copy), FFlagMomentsEngagementToastsModule (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), CommentLongPressTimingModule (copy), config (copy), config1 (copy), FFlagMomentsEngagementToastsModule (copy), FoundationModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), CommentLongPressTimingModule (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Data (upval), Data1 (upval)
+		-- upvalues: p1 (copy), CommentLongPressTimingModule (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), config1 (upval)
 		if p1.phase == "Charging" then
 			local DelayedThread = task.delay(CommentLongPressTimingModule.CHARGE_DELAY_SECONDS, function()
 				-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), CommentLongPressTimingModule (upval)
@@ -32,7 +29,7 @@ return ReactModule.memo(function(p1)
 				task.cancel(DelayedThread)
 			end
 		else
-			UseAnimatedBindingResult2(ReactOtterModule.ease(if p1.phase == "Active" then 1 else 0, if p1.phase == "Active" then Data else Data1))
+			UseAnimatedBindingResult2(ReactOtterModule.ease(if p1.phase == "Active" then 1 else 0, if p1.phase == "Active" then config else config1))
 			
 			return nil
 		end

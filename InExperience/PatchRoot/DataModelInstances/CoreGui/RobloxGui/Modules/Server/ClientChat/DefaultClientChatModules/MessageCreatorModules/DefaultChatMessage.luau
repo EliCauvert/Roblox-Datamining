@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
-
-local Result1 = false
+﻿local Result1 = false
 local Success, Result = pcall(function()
 	return UserSettings():IsUserFeatureEnabled("UserIsChatTranslationEnabled2")
 end)
@@ -62,18 +59,15 @@ function CreateMessageLabel(p1, OriginalChannel, Callback)
 		local Formatted1 = string.format("{%s}", p1.OriginalChannel)
 		AddChannelButtonToBaseMessageResult = UtilModule:AddChannelButtonToBaseMessage(BaseMessage2, ChannelColor, Formatted1, p1.OriginalChannel)
 		_UDim2 = UDim2.new(0, AddChannelButtonToBaseMessageResult.Size.X.Offset + UtilModule:GetStringTextBounds(" ", _Font, TextSize).X, 0, 0)
-		local NumberOfSpaces: number = UtilModule:GetNumberOfSpaces(Formatted1, _Font, TextSize)
-		NewNumberOfSpaces = NewNumberOfSpaces + NumberOfSpaces + 1
+		NewNumberOfSpaces = NewNumberOfSpaces + UtilModule:GetNumberOfSpaces(Formatted1, _Font, TextSize) + 1
 	end
 	local AddTagLabelToBaseMessageResults = {}
 	
-	for _, Tag in pairs(Tags) do
-		local TagColor = Tag.TagColor or Color3.fromRGB(255, 0, 255)
-		local Formatted2 = string.format("[%s] ", Tag.TagText or "???")
-		local AddTagLabelToBaseMessageResult = UtilModule:AddTagLabelToBaseMessage(BaseMessage2, TagColor, Formatted2)
+	for _, tag in pairs(Tags) do
+		local Formatted2 = string.format("[%s] ", tag.TagText or "???")
+		local AddTagLabelToBaseMessageResult = UtilModule:AddTagLabelToBaseMessage(BaseMessage2, tag.TagColor or Color3.fromRGB(255, 0, 255), Formatted2)
 		AddTagLabelToBaseMessageResult.Position = _UDim2
-		local NumberOfSpaces: number = UtilModule:GetNumberOfSpaces(Formatted2, _Font, TextSize)
-		NewNumberOfSpaces += NumberOfSpaces
+		NewNumberOfSpaces += UtilModule:GetNumberOfSpaces(Formatted2, _Font, TextSize)
 		_UDim2 += UDim2.new(0, AddTagLabelToBaseMessageResult.Size.X.Offset, 0, 0)
 		table.insert(AddTagLabelToBaseMessageResults, AddTagLabelToBaseMessageResult)
 	end
@@ -95,12 +89,14 @@ function CreateMessageLabel(p1, OriginalChannel, Callback)
 		
 		if p1.IsFiltered then
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p2.Message)
+			
+			return
 		else
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. string.rep("_", p2.MessageLengthUtf8 or p2.MessageLength)
 		end
 	end
 	
-	local function useTranslatedText(p2) --[[ Line: 122 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p2)
 		-- upvalues: AddTranslationButtonToBaseMessageResult (ref), NewNumberOfSpaces (ref), Flag (ref), useOriginalText (copy), BaseMessage2 (copy), UtilModule (upval)
 		if AddTranslationButtonToBaseMessageResult == nil then return end
 		if AddTranslationButtonToBaseMessageResult.Visible == false then
@@ -111,12 +107,14 @@ function CreateMessageLabel(p1, OriginalChannel, Callback)
 		
 		if p2.TranslatedMessage == "" then
 			useOriginalText(p2)
+			
+			return
 		else
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p2.TranslatedMessage)
 		end
 	end
 	
-	local function UpdateTextFunction_Chat(p2)
+	local _ = function(p2)
 		-- upvalues: p1 (copy), AddTranslationButtonToBaseMessageResult (ref), NewNumberOfSpaces (ref), Flag (ref), useOriginalText (copy), BaseMessage2 (copy), UtilModule (upval)
 		p1.TranslatedMessage = p2.TranslatedMessage
 		
@@ -134,6 +132,8 @@ function CreateMessageLabel(p1, OriginalChannel, Callback)
 		
 		if p2.TranslatedMessage == "" then
 			useOriginalText(p2)
+			
+			return
 		else
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p2.TranslatedMessage)
 		end
@@ -158,22 +158,38 @@ function CreateMessageLabel(p1, OriginalChannel, Callback)
 			
 			if p2.TranslatedMessage == "" then
 				useOriginalText(p2)
+				
+				return
 			else
 				BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p2.TranslatedMessage)
+				
+				return
 			end
 		elseif p1.IsFiltered then
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p2.Message)
+			
+			return
 		else
 			BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. string.rep("_", p2.MessageLengthUtf8 or p2.MessageLength)
 		end
 	end
 	
-	local function toggleTranslation() --[[ Line: 164 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: Flag (ref), p1 (copy), AddTranslationButtonToBaseMessageResult (ref), NewNumberOfSpaces (ref), useOriginalText (copy), BaseMessage2 (copy), UtilModule (upval), Callback (copy), useTranslatedText (copy)
+	local _ = function()
+		-- upvalues: Flag (ref), p1 (copy), AddTranslationButtonToBaseMessageResult (ref), NewNumberOfSpaces (ref), useOriginalText (copy), BaseMessage2 (copy), UtilModule (upval), Callback (copy)
 		if Flag or not p1.TranslatedMessage then
 			useOriginalText(p1)
-		else
-			useTranslatedText(p1)
+		elseif AddTranslationButtonToBaseMessageResult ~= nil then
+			if AddTranslationButtonToBaseMessageResult.Visible == false then
+				NewNumberOfSpaces += 6
+			end
+			AddTranslationButtonToBaseMessageResult.Visible = true
+			Flag = true
+			
+			if p1.TranslatedMessage == "" then
+				useOriginalText(p1)
+			else
+				BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p1.TranslatedMessage)
+			end
 		end
 		if Callback then
 			Callback()
@@ -182,8 +198,25 @@ function CreateMessageLabel(p1, OriginalChannel, Callback)
 	
 	if Result1 and AddTranslationButtonToBaseMessageResult ~= nil then
 		local MouseButton1ClickConnection = AddTranslationButtonToBaseMessageResult.MouseButton1Click:connect(function()
-			-- upvalues: Flag (ref), p1 (copy), AddTranslationButtonToBaseMessageResult (ref), NewNumberOfSpaces (ref), useOriginalText (copy), BaseMessage2 (copy), UtilModule (upval), Callback (copy), useTranslatedText (copy), toggleTranslation (copy)
-			toggleTranslation()
+			-- upvalues: Flag (ref), p1 (copy), AddTranslationButtonToBaseMessageResult (ref), NewNumberOfSpaces (ref), useOriginalText (copy), BaseMessage2 (copy), UtilModule (upval), Callback (copy)
+			if Flag or not p1.TranslatedMessage then
+				useOriginalText(p1)
+			elseif AddTranslationButtonToBaseMessageResult ~= nil then
+				if AddTranslationButtonToBaseMessageResult.Visible == false then
+					NewNumberOfSpaces += 6
+				end
+				AddTranslationButtonToBaseMessageResult.Visible = true
+				Flag = true
+				
+				if p1.TranslatedMessage == "" then
+					useOriginalText(p1)
+				else
+					BaseMessage2.Text = UtilModule:CreateLeadingSpaces(NewNumberOfSpaces) .. UtilModule:SanitizeForRichText(p1.TranslatedMessage)
+				end
+			end
+			if Callback then
+				Callback()
+			end
 		end)
 		local Connection = nil
 		Connection = AddTranslationButtonToBaseMessageResult.Changed:connect(function(p2)
@@ -201,7 +234,7 @@ function CreateMessageLabel(p1, OriginalChannel, Callback)
 		return UtilModule:GetMessageHeight(BaseMessage2, BaseMessage, p2)
 	end
 	
-	local Map = {
+	local config = {
 		[AddNameButtonToBaseMessageResult] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
@@ -209,27 +242,27 @@ function CreateMessageLabel(p1, OriginalChannel, Callback)
 	}
 	
 	if Result1 and AddTranslationButtonToBaseMessageResult ~= nil then
-		Map[AddTranslationButtonToBaseMessageResult] = { ImageTransparency = { FadedIn = 0, FadedOut = 1 } }
+		config[AddTranslationButtonToBaseMessageResult] = { ImageTransparency = { FadedIn = 0, FadedOut = 1 } }
 	end
-	Map[BaseMessage2] = {
+	config[BaseMessage2] = {
 		TextTransparency = { FadedIn = 0, FadedOut = 1 },
 		TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
 	}
 	
-	for i, AddTagLabelToBaseMessageResult in pairs(AddTagLabelToBaseMessageResults) do
+	for i, addTagLabelToBaseMessageResult in pairs(AddTagLabelToBaseMessageResults) do
 		local _ = string.format("Tag%d", i)
-		Map[AddTagLabelToBaseMessageResult] = {
+		config[addTagLabelToBaseMessageResult] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
 		}
 	end
 	if AddChannelButtonToBaseMessageResult then
-		Map[AddChannelButtonToBaseMessageResult] = {
+		config[AddChannelButtonToBaseMessageResult] = {
 			TextTransparency = { FadedIn = 0, FadedOut = 1 },
 			TextStrokeTransparency = { FadedIn = 0.75, FadedOut = 1 }
 		}
 	end
-	local FadeFunctions, FadeFunctions2, FadeFunctions3 = UtilModule:CreateFadeFunctions(Map)
+	local FadeFunctions, FadeFunctions2, FadeFunctions3 = UtilModule:CreateFadeFunctions(config)
 	
 	return {
 		[UtilModule.KEY_BASE_FRAME] = BaseMessage,

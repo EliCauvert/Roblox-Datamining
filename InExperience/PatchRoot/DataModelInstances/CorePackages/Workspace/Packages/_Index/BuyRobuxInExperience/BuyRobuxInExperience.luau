@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local BuyRobuxRoutingModule = require(script.Parent.BuyRobuxRouting)
+﻿local BuyRobuxRoutingModule = require(script.Parent.BuyRobuxRouting)
 
 return {
 	openBuyRobux = function(p1, Callback: (any) -> (), p2)
@@ -11,6 +8,8 @@ return {
 		
 		if ResolveAndLogDestinationResult.kind == "web" then
 			Callback(ResolveAndLogDestinationResult.url)
+			
+			return
 		else
 			Callback(BuyRobuxRoutingModule.fallbackWebUrl(p1))
 		end

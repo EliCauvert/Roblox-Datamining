@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local Input = {}
 local Count = 0
@@ -16,12 +13,14 @@ end
 
 updateStats()
 
-local function addLeaderstat(Key)
+local function _(Key)
 	-- upvalues: Input (copy), Count (ref)
 	if not Input[Key] then
 		Input[Key] = Count
 		Count += 1
 		updateStats()
+		
+		return
 	end
 end
 
@@ -29,25 +28,25 @@ local function isValidStat(Object)
 	return Object:IsA("StringValue") or (Object:IsA("IntValue") or (Object:IsA("BoolValue") or (Object:IsA("NumberValue") or (Object:IsA("DoubleConstrainedValue") or Object:IsA("IntConstrainedValue")))))
 end
 
-local function isValidContainer(Object)
+local _ = function(Object)
 	return Object:IsA("ValueBase") or (Object:IsA("Folder") or (Object:IsA("Configuration") or Object:IsA("Model")))
 end
 
-local T = {}
+local t = {}
 
-local function getLeaderstatConnections(p1, p2) --[[ Line: 62 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: T (copy)
-	return if T[p1] then T[p1].leaderstats[p2] else nil
+local _ = function(p1, p2)
+	-- upvalues: t (copy)
+	return if t[p1] then t[p1].leaderstats[p2] else nil
 end
 
 local function leaderstatChildAdded(p1, p2, Object)
-	-- upvalues: isValidStat (copy), T (copy), Input (copy), Count (ref), getLeaderstatConnections (copy)
+	-- upvalues: isValidStat (copy), t (copy), Input (copy), Count (ref)
 	if not isValidStat(Object) then return end
-	local LeaderstatConnections = getLeaderstatConnections(p1, p2)
+	local Leaderstat = if t[p1] then t[p1].leaderstats[p2] else nil
 	
-	if not LeaderstatConnections then return end
-	assert(LeaderstatConnections ~= nil)
-	LeaderstatConnections.leaderStatNameChanged[Object] = Object:GetPropertyChangedSignal("Name"):Connect(function()
+	if not Leaderstat then return end
+	assert(Leaderstat ~= nil)
+	Leaderstat.leaderStatNameChanged[Object] = Object:GetPropertyChangedSignal("Name"):Connect(function()
 		-- upvalues: Object (copy), Input (upval), Count (upval)
 		local Name = Object.Name
 		
@@ -55,6 +54,8 @@ local function leaderstatChildAdded(p1, p2, Object)
 			Input[Name] = Count
 			Count += 1
 			updateStats()
+			
+			return
 		end
 	end)
 	local Name = Object.Name
@@ -63,104 +64,119 @@ local function leaderstatChildAdded(p1, p2, Object)
 		Input[Name] = Count
 		Count += 1
 		updateStats()
+		
+		return
 	end
 end
 
-local function leaderstatChildRemoved(p1, p2, p3)
-	-- upvalues: T (copy), getLeaderstatConnections (copy)
-	local LeaderstatConnections = getLeaderstatConnections(p1, p2)
+local _ = function(p1, p2, p3)
+	-- upvalues: t (copy)
+	local Leaderstat = if t[p1] then t[p1].leaderstats[p2] else nil
 	
-	if not LeaderstatConnections then return end
-	assert(LeaderstatConnections ~= nil)
+	if not Leaderstat then return end
+	assert(Leaderstat ~= nil)
 	
-	if LeaderstatConnections.leaderStatNameChanged[p3] then
-		LeaderstatConnections.leaderStatNameChanged[p3]:Disconnect()
-		LeaderstatConnections.leaderStatNameChanged[p3] = nil
+	if Leaderstat.leaderStatNameChanged[p3] then
+		Leaderstat.leaderStatNameChanged[p3]:Disconnect()
+		Leaderstat.leaderStatNameChanged[p3] = nil
+		
+		return
 	end
 end
 
 local function leaderstatsAdded(p1, Object)
-	-- upvalues: T (copy), leaderstatChildAdded (copy), getLeaderstatConnections (copy)
-	if not T[p1] then return end
-	T[p1].leaderstats[Object] = {
+	-- upvalues: t (copy), leaderstatChildAdded (copy)
+	if not t[p1] then return end
+	t[p1].leaderstats[Object] = {
 		childAdded = Object.ChildAdded:Connect(function(Child)
 			-- upvalues: leaderstatChildAdded (upval), p1 (copy), Object (copy)
 			leaderstatChildAdded(p1, Object, Child)
 		end),
 		childRemoved = Object.ChildRemoved:Connect(function(Child)
-			-- upvalues: p1 (copy), Object (copy), T (upval), getLeaderstatConnections (upval)
-			local LeaderstatConnections = getLeaderstatConnections(p1, Object)
+			-- upvalues: p1 (copy), Object (copy), t (upval)
+			local Leaderstat = if t[p1] then t[p1].leaderstats[Object] else nil
 			
-			if not LeaderstatConnections then return end
-			assert(LeaderstatConnections ~= nil)
+			if not Leaderstat then return end
+			assert(Leaderstat ~= nil)
 			
-			if LeaderstatConnections.leaderStatNameChanged[Child] then
-				LeaderstatConnections.leaderStatNameChanged[Child]:Disconnect()
-				LeaderstatConnections.leaderStatNameChanged[Child] = nil
+			if Leaderstat.leaderStatNameChanged[Child] then
+				Leaderstat.leaderStatNameChanged[Child]:Disconnect()
+				Leaderstat.leaderStatNameChanged[Child] = nil
+				
+				return
 			end
 		end),
 		leaderStatNameChanged = {}
 	}
 	
-	for _, Child in Object:GetChildren() do
-		leaderstatChildAdded(p1, Object, Child)
+	for _, child in Object:GetChildren() do
+		leaderstatChildAdded(p1, Object, child)
 	end
 end
 
-local function disconnectTableOfConnections(LeaderStatNameChanged) --[[ Line: 125 | Recovered 7 calls inlined by the compiler ]]
-	for _, Connection in LeaderStatNameChanged do
-		Connection:Disconnect()
+local _ = function(Connections)
+	for _, connection in Connections do
+		connection:Disconnect()
 	end
 end
 
-local function leaderstatsRemoved(p2, p3)
-	-- upvalues: T (copy), disconnectTableOfConnections (copy)
-	if not T[p2] then return end
-	local Leaderstat = T[p2].leaderstats[p3]
+local _ = function(p2, p3)
+	-- upvalues: t (copy)
+	if not t[p2] then return end
+	local Leaderstat = t[p2].leaderstats[p3]
 	
 	if not Leaderstat then return end
 	Leaderstat.childAdded:Disconnect()
 	Leaderstat.childRemoved:Disconnect()
-	disconnectTableOfConnections(Leaderstat.leaderStatNameChanged)
-	T[p2].leaderstats[p3] = nil
+	
+	for _, Connection in Leaderstat.leaderStatNameChanged do
+		Connection:Disconnect()
+	end
+	t[p2].leaderstats[p3] = nil
 end
 
-local function playerChildNameChanged(p2, p3)
-	-- upvalues: leaderstatsAdded (copy), T (copy), disconnectTableOfConnections (copy)
-	if p3.Name == "leaderstats" then
-		leaderstatsAdded(p2, p3)
+local _ = function(p4, p5)
+	-- upvalues: leaderstatsAdded (copy), t (copy)
+	if p5.Name == "leaderstats" then
+		leaderstatsAdded(p4, p5)
 		
 		return
 	end
-	if not T[p2] then return end
-	local Leaderstat = T[p2].leaderstats[p3]
+	if not t[p4] then return end
+	local Leaderstat = t[p4].leaderstats[p5]
 	
 	if not Leaderstat then return end
 	Leaderstat.childAdded:Disconnect()
 	Leaderstat.childRemoved:Disconnect()
-	disconnectTableOfConnections(Leaderstat.leaderStatNameChanged)
-	T[p2].leaderstats[p3] = nil
+	
+	for _, Connection in Leaderstat.leaderStatNameChanged do
+		Connection:Disconnect()
+	end
+	t[p4].leaderstats[p5] = nil
 end
 
 local function playerChildAdded(Key, Object)
-	-- upvalues: T (copy), leaderstatsAdded (copy), disconnectTableOfConnections (copy)
+	-- upvalues: t (copy), leaderstatsAdded (copy)
 	if not Object:IsA("ValueBase") and (not Object:IsA("Folder") and (not Object:IsA("Configuration") and not Object:IsA("Model"))) then return end
-	if not T[Key] then return end
-	T[Key].namedChanged[Object] = Object:GetPropertyChangedSignal("Name"):Connect(function()
-		-- upvalues: Key (copy), Object (copy), leaderstatsAdded (upval), T (upval), disconnectTableOfConnections (upval)
+	if not t[Key] then return end
+	t[Key].namedChanged[Object] = Object:GetPropertyChangedSignal("Name"):Connect(function()
+		-- upvalues: Key (copy), Object (copy), leaderstatsAdded (upval), t (upval)
 		if Object.Name == "leaderstats" then
 			leaderstatsAdded(Key, Object)
 			
 			return
 		end
-		if not T[Key] then return end
-		local Leaderstat = T[Key].leaderstats[Object]
+		if not t[Key] then return end
+		local Leaderstat = t[Key].leaderstats[Object]
 		
 		if not Leaderstat then return end
 		Leaderstat.childAdded:Disconnect()
 		Leaderstat.childRemoved:Disconnect()
-		disconnectTableOfConnections(Leaderstat.leaderStatNameChanged)
-		T[Key].leaderstats[Object] = nil
+		
+		for _, Connection in Leaderstat.leaderStatNameChanged do
+			Connection:Disconnect()
+		end
+		t[Key].leaderstats[Object] = nil
 	end)
 	
 	if Object.Name == "leaderstats" then
@@ -168,89 +184,101 @@ local function playerChildAdded(Key, Object)
 		
 		return
 	end
-	if not T[Key] then return end
-	local Leaderstat = T[Key].leaderstats[Object]
+	if not t[Key] then return end
+	local Leaderstat = t[Key].leaderstats[Object]
 	
 	if not Leaderstat then return end
 	Leaderstat.childAdded:Disconnect()
 	Leaderstat.childRemoved:Disconnect()
-	disconnectTableOfConnections(Leaderstat.leaderStatNameChanged)
-	T[Key].leaderstats[Object] = nil
+	
+	for _, Connection in Leaderstat.leaderStatNameChanged do
+		Connection:Disconnect()
+	end
+	t[Key].leaderstats[Object] = nil
 end
 
-local function playerChildRemoved(p2, p3)
-	-- upvalues: T (copy), disconnectTableOfConnections (copy)
-	if not T[p2] then return end
-	if T[p2].namedChanged[p3] then
-		T[p2].namedChanged[p3]:Disconnect()
-		T[p2].namedChanged[p3] = nil
+local _ = function(p6, p7)
+	-- upvalues: t (copy)
+	if not t[p6] then return end
+	if t[p6].namedChanged[p7] then
+		t[p6].namedChanged[p7]:Disconnect()
+		t[p6].namedChanged[p7] = nil
 	end
-	if p3.Name == "leaderstats" then
-		if not T[p2] then return end
-		local Leaderstat = T[p2].leaderstats[p3]
+	if p7.Name == "leaderstats" then
+		if not t[p6] then return end
+		local Leaderstat = t[p6].leaderstats[p7]
 		
 		if not Leaderstat then return end
-		Leaderstat.childAdded:Disconnect()
-		Leaderstat.childRemoved:Disconnect()
-		disconnectTableOfConnections(Leaderstat.leaderStatNameChanged)
-		T[p2].leaderstats[p3] = nil
-	end
-end
-
-local function playerAdded(Player)
-	-- upvalues: T (copy), playerChildAdded (copy), disconnectTableOfConnections (copy)
-	T[Player] = {
-		childAdded = Player.ChildAdded:Connect(function(Child)
-			-- upvalues: playerChildAdded (upval), Player (copy)
-			playerChildAdded(Player, Child)
-		end),
-		childRemoved = Player.ChildRemoved:Connect(function(Child)
-			-- upvalues: Player (copy), T (upval), disconnectTableOfConnections (upval)
-			if not T[Player] then return end
-			if T[Player].namedChanged[Child] then
-				T[Player].namedChanged[Child]:Disconnect()
-				T[Player].namedChanged[Child] = nil
-			end
-			if Child.Name == "leaderstats" then
-				if not T[Player] then return end
-				local Leaderstat = T[Player].leaderstats[Child]
-				
-				if not Leaderstat then return end
-				Leaderstat.childAdded:Disconnect()
-				Leaderstat.childRemoved:Disconnect()
-				disconnectTableOfConnections(Leaderstat.leaderStatNameChanged)
-				T[Player].leaderstats[Child] = nil
-			end
-		end),
-		namedChanged = {},
-		leaderstats = {}
-	}
-	
-	for _, Child in Player:GetChildren() do
-		playerChildAdded(Player, Child)
-	end
-end
-
-local function playerRemoving(Player)
-	-- upvalues: T (copy), disconnectTableOfConnections (copy)
-	if not T[Player] then return end
-	T[Player].childAdded:Disconnect()
-	T[Player].childRemoved:Disconnect()
-	disconnectTableOfConnections(T[Player].namedChanged)
-	for _, Leaderstat in T[Player].leaderstats do
 		Leaderstat.childAdded:Disconnect()
 		Leaderstat.childRemoved:Disconnect()
 		
 		for _, Connection in Leaderstat.leaderStatNameChanged do
 			Connection:Disconnect()
 		end
+		t[p6].leaderstats[p7] = nil
 	end
-	T[Player] = nil
+end
+
+local function playerAdded(Player)
+	-- upvalues: t (copy), playerChildAdded (copy)
+	t[Player] = {
+		childAdded = Player.ChildAdded:Connect(function(Child)
+			-- upvalues: playerChildAdded (upval), Player (copy)
+			playerChildAdded(Player, Child)
+		end),
+		childRemoved = Player.ChildRemoved:Connect(function(Child)
+			-- upvalues: Player (copy), t (upval)
+			if not t[Player] then return end
+			if t[Player].namedChanged[Child] then
+				t[Player].namedChanged[Child]:Disconnect()
+				t[Player].namedChanged[Child] = nil
+			end
+			if Child.Name == "leaderstats" then
+				if not t[Player] then return end
+				local Leaderstat = t[Player].leaderstats[Child]
+				
+				if not Leaderstat then return end
+				Leaderstat.childAdded:Disconnect()
+				Leaderstat.childRemoved:Disconnect()
+				
+				for _, Connection in Leaderstat.leaderStatNameChanged do
+					Connection:Disconnect()
+				end
+				t[Player].leaderstats[Child] = nil
+			end
+		end),
+		namedChanged = {},
+		leaderstats = {}
+	}
+	
+	for _, child in Player:GetChildren() do
+		playerChildAdded(Player, child)
+	end
+end
+
+local function playerRemoving(Player)
+	-- upvalues: t (copy)
+	if not t[Player] then return end
+	t[Player].childAdded:Disconnect()
+	t[Player].childRemoved:Disconnect()
+	
+	for _, Connection in t[Player].namedChanged do
+		Connection:Disconnect()
+	end
+	for _, leaderstat in t[Player].leaderstats do
+		leaderstat.childAdded:Disconnect()
+		leaderstat.childRemoved:Disconnect()
+		
+		for _, Connection1 in leaderstat.leaderStatNameChanged do
+			Connection1:Disconnect()
+		end
+	end
+	t[Player] = nil
 end
 
 Players.PlayerAdded:Connect(playerAdded)
 Players.PlayerRemoving:Connect(playerRemoving)
 
-for _, Player in Players:GetPlayers() do
-	playerAdded(Player)
+for _, player in Players:GetPlayers() do
+	playerAdded(player)
 end

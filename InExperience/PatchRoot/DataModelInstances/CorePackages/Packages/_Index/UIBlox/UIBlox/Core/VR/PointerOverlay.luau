@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -9,7 +6,7 @@ local RoactModule = require(Parent1.Roact)
 local EventConnection = require(Parent1.ReactUtils).EventConnection
 local Object = require(Parent1.LuauPolyfill).Object
 local _ = require(Parent.Constants)
-local Data = {
+local config = {
 	VRService = game:GetService("VRService"),
 	UpdateEvent = game:GetService("RunService").Heartbeat
 }
@@ -22,14 +19,16 @@ local function setLaserPointerModeBasedOnUserCFrame(UseRefResult, VRService)
 	end
 	if VRService:GetUserCFrameEnabled(Enum.UserCFrame.RightHand) or VRService:GetUserCFrameEnabled(Enum.UserCFrame.LeftHand) then
 		UseRefResult.current:setMode(UseRefResult.current.Mode.Pointer)
+		
+		return
 	else
 		UseRefResult.current:setMode(UseRefResult.current.Mode.Disabled)
 	end
 end
 
 return function(p1)
-	-- upvalues: Object (copy), Data (copy), ReactModule (copy), setLaserPointerModeBasedOnUserCFrame (copy), ContextActionService (copy), RoactModule (copy), EventConnection (copy)
-	local AssignResult = Object.assign({}, Data, p1)
+	-- upvalues: Object (copy), config (copy), ReactModule (copy), setLaserPointerModeBasedOnUserCFrame (copy), ContextActionService (copy), RoactModule (copy), EventConnection (copy)
+	local AssignResult = Object.assign({}, config, p1)
 	local LaserPointer = AssignResult.LaserPointer
 	local VRControllerModel = AssignResult.VRControllerModel
 	local VRService = AssignResult.VRService

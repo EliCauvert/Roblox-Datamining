@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local SignalsModule = require(Parent.Signals)
-local SignalsReactModule = require(Parent.SignalsReact)
 local GameGetGameInfoStoreModule = require(Parent.DataHydration.GameGetGameInfoStore)
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local Computed = SignalsModule.createComputed(function()
 	return nil
 end)

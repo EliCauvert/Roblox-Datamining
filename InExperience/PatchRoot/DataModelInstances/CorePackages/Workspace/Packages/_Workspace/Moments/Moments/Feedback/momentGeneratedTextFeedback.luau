@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
-local HttpModule = require(Parent.Http)
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local HttpClientModule = require(Parent.HttpClient)
-local Text = HttpModule.Url.APIS_URL .. "content-captures-api/v1/moment-generated-text-feedback"
+local Text = require(Parent.Http).Url.APIS_URL .. "content-captures-api/v1/moment-generated-text-feedback"
 
 return function(GenerationToken, Reason, Network)
 	-- upvalues: HttpClientModule (copy), Text (copy)

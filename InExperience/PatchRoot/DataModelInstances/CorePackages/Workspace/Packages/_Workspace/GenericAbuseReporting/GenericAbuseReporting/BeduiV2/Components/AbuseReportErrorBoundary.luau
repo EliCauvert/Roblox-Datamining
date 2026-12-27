@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
-local ReactModule = require(GenericAbuseReporting.Parent.React)
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local ForwardErrorToScriptContextModule = require(GenericAbuseReporting.BeduiV2.Analytics.forwardErrorToScriptContext)
-local AbuseReportErrorBoundary = ReactModule.Component:extend("AbuseReportErrorBoundary")
+local AbuseReportErrorBoundary = require(GenericAbuseReporting.Parent.React).Component:extend("AbuseReportErrorBoundary")
 
 function AbuseReportErrorBoundary:getDerivedStateFromError()
 	return { hasError = true }

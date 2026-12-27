@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local SignalsModule = require(Parent.Signals)
 local UseSignalBindingFunction = require(Parent.SignalsReact).useSignalBinding
@@ -10,7 +7,7 @@ local ReactModule = require(Parent.React)
 local _ = require(AppChat.types)
 local UseFoundationPresenceModule = require(script.Parent.useFoundationPresence)
 
-local function createUserProfileNameGetter(p1, p2, p3)
+local function _(p1, p2, p3)
 	-- upvalues: SignalsModule (copy)
 	return SignalsModule.createComputed(function(p4)
 		-- upvalues: p2 (copy), p1 (copy), p3 (copy)
@@ -35,10 +32,9 @@ return function(p1)
 	local UseSignalBindingResult = UseSignalBindingFunction(Computed)
 	
 	local function v13(p2)
-		local DisplayName = p2.getDisplayName(false)
 		local Username = p2.getUsername(false)
 		
-		return DisplayName or Username
+		return p2.getDisplayName(false) or Username
 	end
 	
 	local UseSignalBindingResult1 = UseSignalBindingFunction((SignalsModule.createComputed(function(p2)

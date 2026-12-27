@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local Players = game:GetService("Players")
 local AppStorageService = game:GetService("AppStorageService")
@@ -12,7 +9,7 @@ local SpawnEffectTooltipAppModule = require(script.SpawnEffectTooltipApp)
 local SpawnEffectTooltipDelaySeconds = game:DefineFastInt("SpawnEffectTooltipDelaySeconds", 3)
 local SpawnEffectTooltipMaxPollSeconds = game:DefineFastInt("SpawnEffectTooltipMaxPollSeconds", 60)
 
-local function hasSeenTooltip(): boolean
+local function _(): boolean
 	-- upvalues: AppStorageService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: AppStorageService (upval)
@@ -22,7 +19,7 @@ local function hasSeenTooltip(): boolean
 	return Success and Result == "true"
 end
 
-local function markTooltipSeen()
+local _ = function()
 	-- upvalues: AppStorageService (copy)
 	pcall(function()
 		-- upvalues: AppStorageService (upval)
@@ -75,18 +72,18 @@ return function()
 		Success = Result == "true"
 	end
 	if not Success then
-		local function hasSpawnEffectPlayed()
+		local function _()
 			-- upvalues: LocalPlayer (copy)
 			return LocalPlayer:HasSpawnEffectPlayed()
 		end
 		
 		task.spawn(function()
 			-- upvalues: LocalPlayer (copy), SpawnEffectTooltipMaxPollSeconds (upval), SpawnEffectTooltipDelaySeconds (upval), AppStorageService (upval), showToast (upval)
-			local A = 0
+			local Count = 0
 			while not LocalPlayer:HasSpawnEffectPlayed() do
-				if SpawnEffectTooltipMaxPollSeconds <= A then return end
+				if SpawnEffectTooltipMaxPollSeconds <= Count then return end
 				task.wait(0.5)
-				A += 0.5
+				Count += 0.5
 			end
 			task.delay(SpawnEffectTooltipDelaySeconds, function()
 				-- upvalues: AppStorageService (upval), showToast (upval)
@@ -103,5 +100,7 @@ return function()
 				end
 			end)
 		end)
+		
+		return
 	end
 end

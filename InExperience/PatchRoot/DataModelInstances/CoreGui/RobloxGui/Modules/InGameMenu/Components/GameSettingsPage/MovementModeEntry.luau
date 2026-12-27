@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local ComputerMovementModePropertyChangedSignal = UserGameSettings:GetPropertyChangedSignal("ComputerMovementMode")
-local CoreUtilityModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.CoreUtility)
 local LocalPlayer = game:GetService("Players").LocalPlayer
-local PlayerScripts = CoreUtilityModule.waitForChildOfClass(LocalPlayer, "PlayerScripts")
+local PlayerScripts = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.CoreUtility).waitForChildOfClass(LocalPlayer, "PlayerScripts")
 local DevComputerMovementModePropertyChangedSignal = LocalPlayer:GetPropertyChangedSignal("DevComputerMovementMode")
 local InGameMenuDependenciesModule = require(game:GetService("CorePackages").Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
@@ -18,12 +14,12 @@ local DeveloperLockLabelModule = require(script.Parent.DeveloperLockLabel)
 local WithLocalizationModule = require(Parent.Localization.withLocalization)
 local SendAnalyticsModule = require(Parent.Utility.SendAnalytics)
 local ConstantsModule = require(Parent.Resources.Constants)
-local Map = {
+local config = {
 	[Enum.ComputerMovementMode.KeyboardMouse] = "CoreScripts.InGameMenu.GameSettings.ComputerMoveModeKeyboardMouse",
 	[Enum.ComputerMovementMode.ClickToMove] = "CoreScripts.InGameMenu.GameSettings.ComputerMoveModeClickToMove",
 	[Enum.ComputerMovementMode.Default] = "CoreScripts.InGameMenu.GameSettings.Default"
 }
-local Map1 = {
+local config1 = {
 	[Enum.DevComputerMovementMode.KeyboardMouse] = "CoreScripts.InGameMenu.GameSettings.ComputerMoveModeKeyboardMouse",
 	[Enum.DevComputerMovementMode.ClickToMove] = "CoreScripts.InGameMenu.GameSettings.ComputerMoveModeClickToMove"
 }
@@ -45,8 +41,8 @@ function MovementModeEntry.init(p1)
 end
 
 function MovementModeEntry.render(p1)
-	-- upvalues: Roact (copy), ExternalEventConnectionModule (copy), ComputerMovementModePropertyChangedSignal (copy), UserGameSettings (copy), PlayerScripts (copy), DevComputerMovementModePropertyChangedSignal (copy), LocalPlayer (copy), Map (copy), InputLabelModule (copy), WithLocalizationModule (copy), Map1 (copy), DropDownSelectionModule (copy), SendAnalyticsModule (copy), ConstantsModule (copy), DeveloperLockLabelModule (copy)
-	local Data = {
+	-- upvalues: Roact (copy), ExternalEventConnectionModule (copy), ComputerMovementModePropertyChangedSignal (copy), UserGameSettings (copy), PlayerScripts (copy), DevComputerMovementModePropertyChangedSignal (copy), LocalPlayer (copy), config (copy), InputLabelModule (copy), WithLocalizationModule (copy), config1 (copy), DropDownSelectionModule (copy), SendAnalyticsModule (copy), ConstantsModule (copy), DeveloperLockLabelModule (copy)
+	local config2 = {
 		ComputerMovementModeListener = Roact.createElement(ExternalEventConnectionModule, {
 			event = ComputerMovementModePropertyChangedSignal,
 			callback = function()
@@ -77,23 +73,23 @@ function MovementModeEntry.render(p1)
 	}
 	
 	if #p1.state.computerOptions == 0 then
-		return Roact.createFragment(Data)
+		return Roact.createFragment(config2)
 	end
 	local IsNotDeveloperComputerModeMatch = p1.state.developerComputerMode ~= Enum.DevComputerMovementMode.UserChoice
 	local Selections = {}
 	local SelectedIndex = 0
 	
 	if not IsNotDeveloperComputerModeMatch then
-		for i, ComputerOption in ipairs(p1.state.computerOptions) do
-			Selections[i] = Map[ComputerOption]
-			assert(Selections[i] ~= nil, "Movement mode " .. ComputerOption.Name .. " has no localization key")
+		for i, computerOption in ipairs(p1.state.computerOptions) do
+			Selections[i] = config[computerOption]
+			assert(Selections[i] ~= nil, "Movement mode " .. computerOption.Name .. " has no localization key")
 			
-			if p1.state.selectedComputerMode.Value == ComputerOption.Value then
+			if p1.state.selectedComputerMode.Value == computerOption.Value then
 				SelectedIndex = i
 			end
 		end
 	end
-	Data.MovementModeEntrySelector = Roact.createElement("Frame", {
+	config2.MovementModeEntrySelector = Roact.createElement("Frame", {
 		BackgroundTransparency = 1,
 		ZIndex = 2,
 		Size = UDim2.new(1, 0, 0, 120),
@@ -110,7 +106,7 @@ function MovementModeEntry.render(p1)
 			AnchorPoint = Vector2.new(0, 0)
 		}),
 		Dropdown = WithLocalizationModule({
-			placeholder = IsNotDeveloperComputerModeMatch and Map1[p1.state.developerComputerMode] or nil
+			placeholder = IsNotDeveloperComputerModeMatch and config1[p1.state.developerComputerMode] or nil
 		})(function(p2)
 			-- upvalues: Roact (upval), DropDownSelectionModule (upval), Selections (copy), SelectedIndex (ref), IsNotDeveloperComputerModeMatch (copy), p1 (copy), UserGameSettings (upval), SendAnalyticsModule (upval), ConstantsModule (upval)
 			return Roact.createElement(DropDownSelectionModule, {
@@ -138,7 +134,7 @@ function MovementModeEntry.render(p1)
 		})
 	})
 	
-	return Roact.createFragment(Data)
+	return Roact.createFragment(config2)
 end
 
 return MovementModeEntry

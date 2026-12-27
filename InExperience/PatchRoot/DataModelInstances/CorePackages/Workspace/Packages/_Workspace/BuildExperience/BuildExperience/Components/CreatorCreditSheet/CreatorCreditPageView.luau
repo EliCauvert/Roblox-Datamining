@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local FoundationModule = require(Parent.Foundation)
@@ -25,19 +22,19 @@ local ProgressSize = FoundationModule.Enums.ProgressSize
 
 local function noop() end
 
-local function clampPct(PctUsed: number): number --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
-	return if PctUsed < 0 then 0 elseif PctUsed > 100 then 100 else PctUsed
+local function _(p1: number): number
+	return if p1 < 0 then 0 elseif p1 > 100 then 100 else p1
 end
 
-local function formatNumber(Value: number)
+local _ = function(Value: number)
 	-- upvalues: NumberLocalization (copy), LocalizationService (copy)
 	return NumberLocalization.localize(string.format("%.0f", (math.floor(Value))), LocalizationService.RobloxLocaleId)
 end
 
 local function FreeUsageCard(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceFreeTrialResetPeriodModule (copy), ReactModule (copy), View (copy), Text (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), clampPct (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceFreeTrialResetPeriodModule (copy), ReactModule (copy), View (copy), Text (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy)
 	local PctUsed: number = Frame.pctUsed
-	local ClampPctResult = clampPct(PctUsed)
+	local PctUsed1 = if PctUsed < 0 then 0 elseif PctUsed > 100 then 100 else PctUsed
 	local UseLocalizationResult = UseLocalizationFunction({
 		caption = LocalizationStringsModule.CREATOR_CREDIT_FREE_USAGE_CAPTION,
 		captionWeekly = LocalizationStringsModule.CREATOR_CREDIT_FREE_USAGE_CAPTION_WEEKLY,
@@ -45,7 +42,7 @@ local function FreeUsageCard(Frame)
 		label = LocalizationStringsModule.CREATOR_CREDIT_FREE_USAGE_LABEL,
 		percentUsed = {
 			LocalizationStringsModule.CREATOR_CREDIT_PERCENT_USED,
-			PERCENT = math.floor(ClampPctResult + 0.5)
+			PERCENT = math.floor(PctUsed1 + 0.5)
 		},
 		resetHours = if Frame.resetHours == 1 then LocalizationStringsModule.CREATOR_CREDIT_RESET_ONE_HOUR elseif Frame.resetHours == nil then nil else {
 			LocalizationStringsModule.CREATOR_CREDIT_RESET_HOURS,
@@ -59,10 +56,10 @@ local function FreeUsageCard(Frame)
 	if FFlagBuildExperienceFreeTrialResetPeriodModule then
 		local CaptionWeekly = if Frame.resetPeriod == "Weekly" then UseLocalizationResult.captionWeekly elseif Frame.resetPeriod == "Monthly" then UseLocalizationResult.captionMonthly else UseLocalizationResult.caption
 		local NoResetPeriod: boolean = Frame.resetPeriod == nil or Frame.resetPeriod == "Daily"
-		ResetHours = if NoResetPeriod and math.floor(ClampPctResult + 0.5) > 0 and Frame.resetHours ~= nil then UseLocalizationResult.resetHours else CaptionWeekly
+		ResetHours = if NoResetPeriod and math.floor(PctUsed1 + 0.5) > 0 and Frame.resetHours ~= nil then UseLocalizationResult.resetHours else CaptionWeekly
 	else
 		local Caption = UseLocalizationResult.caption
-		ResetHours = if math.floor(ClampPctResult + 0.5) > 0 and Frame.resetHours ~= nil then UseLocalizationResult.resetHours else Caption
+		ResetHours = if math.floor(PctUsed1 + 0.5) > 0 and Frame.resetHours ~= nil then UseLocalizationResult.resetHours else Caption
 	end
 	return ReactModule.createElement(View, {
 		tag = "col gap-small size-full-0 auto-y padding-large radius-large bg-shift-100",
@@ -86,7 +83,7 @@ local function FreeUsageCard(Frame)
 			testId = "creator-credit-page-daily-progress",
 			shape = ProgressShape.Bar,
 			size = ProgressSize.Medium,
-			value = ClampPctResult,
+			value = PctUsed1,
 			width = UDim.new(1, 0)
 		}),
 		Caption = ReactModule.createElement(Text, {
@@ -170,7 +167,7 @@ local function AdditionalUsageCard(Frame)
 	local HasDailyLimit: boolean = Frame.additionalEnabled and Frame.dailyLimit ~= nil
 	local HasDailyLimit1: boolean = HasDailyLimit or Frame.additionalEnabled and Frame.hasLimitConfigured == true
 	local NoHasDailyLimit: boolean = HasDailyLimit1 and not HasDailyLimit
-	local Data = {
+	local config = {
 		Header = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "row align-y-center size-full-0 auto-y"
@@ -204,7 +201,7 @@ local function AdditionalUsageCard(Frame)
 	
 	if HasDailyLimit then
 		assert(Frame.dailyLimit ~= nil, "dailyLimit must be provided when a numeric limit is configured")
-		Data.UsageLine = ReactModule.createElement(RobuxLine, {
+		config.UsageLine = ReactModule.createElement(RobuxLine, {
 			LayoutOrder = 2,
 			kind = "used",
 			amount = Frame.additionalUsed,
@@ -212,14 +209,14 @@ local function AdditionalUsageCard(Frame)
 			isEnabled = Frame.additionalEnabled
 		})
 	elseif NoHasDailyLimit then
-		Data.UsageLine = ReactModule.createElement(RobuxLine, {
+		config.UsageLine = ReactModule.createElement(RobuxLine, {
 			LayoutOrder = 2,
 			kind = "usedNoLimit",
 			amount = Frame.additionalUsed,
 			isEnabled = Frame.additionalEnabled
 		})
 	else
-		Data.AvailableLine = ReactModule.createElement(RobuxLine, {
+		config.AvailableLine = ReactModule.createElement(RobuxLine, {
 			LayoutOrder = 2,
 			kind = "available",
 			amount = Frame.robuxAvailable,
@@ -227,7 +224,7 @@ local function AdditionalUsageCard(Frame)
 		})
 	end
 	if Frame.additionalEnabled then
-		Data.ActionsRow = ReactModule.createElement(View, {
+		config.ActionsRow = ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = "row align-x-left align-y-center gap-small size-full-0 auto-y"
 		}, {
@@ -251,14 +248,14 @@ local function AdditionalUsageCard(Frame)
 			})
 		})
 	else
-		Data.Description = ReactModule.createElement(Text, {
+		config.Description = ReactModule.createElement(Text, {
 			LayoutOrder = 3,
 			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-muted",
 			Text = Description
 		})
 	end
 	if Frame.settingsError then
-		Data.SettingsError = ReactModule.createElement(Text, {
+		config.SettingsError = ReactModule.createElement(Text, {
 			LayoutOrder = 4,
 			tag = "size-full-0 auto-y text-caption-medium text-wrap text-align-x-left content-system-alert",
 			testId = "creator-credit-page-settings-error",
@@ -273,7 +270,7 @@ local function AdditionalUsageCard(Frame)
 			["bg-shift-100"] = Frame.additionalEnabled,
 			["stroke-standard stroke-default"] = not Frame.additionalEnabled
 		}
-	}, Data)
+	}, config)
 end
 
 return function(p1)

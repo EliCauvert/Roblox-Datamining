@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -20,20 +17,10 @@ return function(p1, Callback, _)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseStyleResult = UseStyleFunction()
-	local p2 = p1 or "ProfileExperienceTile_"
+	local P0 = p1 or "ProfileExperienceTile_"
 	
-	return (ReactModule.useCallback(function(p3, LayoutOrder, _, p4)
-		-- upvalues: Callback (copy), UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseNavigationResult (copy), Constants (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), ReactModule (upval), ExperienceTileV3 (upval), UseStyleResult (copy), p2 (ref)
-		local function OnActivated()
-			-- upvalues: Callback (upval), p3 (copy), LayoutOrder (copy), p4 (copy), UseDispatchResult (upval), OpenGameDetailsFunction (upval), UseNavigationResult (upval)
-			if Callback then
-				Callback(p3, LayoutOrder, p4)
-			end
-			UseDispatchResult(OpenGameDetailsFunction(p3.experienceId, UseNavigationResult, { mountAsFullView = false, showBackButton = true }))
-		end
-		
-		local RbxthumbWithTypeSizeAndOptions = GetRbxthumbWithTypeSizeAndOptionsFunction(p3.experienceId, Constants.RbxthumbTypes.GameIcon, 150)
-		
+	return (ReactModule.useCallback(function(p2, LayoutOrder, _, p3)
+		-- upvalues: Callback (copy), UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseNavigationResult (copy), Constants (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), ReactModule (upval), ExperienceTileV3 (upval), UseStyleResult (copy), P0 (ref)
 		return ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = LayoutOrder,
@@ -44,9 +31,15 @@ return function(p1, Callback, _)
 				hasBackground = false,
 				isHoverEnabled = false,
 				hasOutline = false,
-				experienceName = p3.name,
-				thumbnail = RbxthumbWithTypeSizeAndOptions,
-				onActivated = OnActivated,
+				experienceName = p2.name,
+				thumbnail = GetRbxthumbWithTypeSizeAndOptionsFunction(p2.experienceId, Constants.RbxthumbTypes.GameIcon, 150),
+				onActivated = function()
+					-- upvalues: Callback (upval), p2 (copy), LayoutOrder (copy), p3 (copy), UseDispatchResult (upval), OpenGameDetailsFunction (upval), UseNavigationResult (upval)
+					if Callback then
+						Callback(p2, LayoutOrder, p3)
+					end
+					UseDispatchResult(OpenGameDetailsFunction(p2.experienceId, UseNavigationResult, { mountAsFullView = false, showBackButton = true }))
+				end,
 				styleProps = {
 					bottomContentPadding = {
 						Left = 0,
@@ -56,12 +49,12 @@ return function(p1, Callback, _)
 					}
 				}
 			})
-		}), `{p2}{p3.experienceId}_`
+		}), `{P0}{p2.experienceId}_`
 	end, {
 		UseDispatchResult,
 		UseNavigationResult,
 		UseStyleResult.Tokens.Padding.Small,
 		Callback,
-		p2
+		P0
 	}))
 end

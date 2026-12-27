@@ -1,27 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local LocalizationService = game:GetService("LocalizationService")
-local AppCommonLibModule = require(Parent1.AppCommonLib)
 local IXPServiceWrapper = require(Parent1.IXPServiceWrapper).IXPServiceWrapper
 local ReactModule = require(Parent1.React)
 local RoactUtilsModule = require(Parent1.RoactUtils)
-local RobloxAppHooksModule = require(Parent1.RobloxAppHooks)
 local UIBloxModule = require(Parent1.UIBlox)
 local NormalizeFontFaceFunction = require(Parent1.Foundation).Utility.normalizeFontFace
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetButton = UIBloxModule.Core.ImageSet.ImageSetButton
-local Signal = AppCommonLibModule.Signal
+local Signal = require(Parent1.AppCommonLib).Signal
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseCallbackFunction = ReactModule.useCallback
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseEffectFunction = ReactModule.useEffect
 local UseEffectOnceFunction = RoactUtilsModule.Hooks.useEffectOnce
 local UseRefFunction = ReactModule.useRef
-local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
+local UseScreenSizeFunction = require(Parent1.RobloxAppHooks).useScreenSize
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseStateFunction = ReactModule.useState
 local CapturesCarouselModule = require(Parent.Components.CapturesCarousel.CapturesCarousel)

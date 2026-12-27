@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,33 +12,15 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local View = FoundationModule.View
 local UseIsSlideAnimatingFunction = SlideTransitionContextModule.useIsSlideAnimating
 local Context = ReactModule.createContext(false)
-local ForwardRefResult = ReactModule.forwardRef(function(p1, _)
-	-- upvalues: ReactModule (copy), TextWithTranslationModule (copy)
-	return ReactModule.createElement(TextWithTranslationModule, {
-		tag = "size-full-0 auto-y text-heading-medium",
-		input = p1.input,
-		layoutOrder = p1.layoutOrder
-	})
-end)
-local ForwardRefResult1 = ReactModule.forwardRef(function(p1, _)
-	-- upvalues: ReactModule (copy), View (copy), TextWithTranslationModule (copy), SubtitleModule (copy)
-	return ReactModule.createElement(View, {
-		tag = "col gap-xsmall size-full-0 auto-y",
-		LayoutOrder = p1.layoutOrder
-	}, {
-		Title = ReactModule.createElement(TextWithTranslationModule, {
-			tag = "size-full-0 auto-y text-title-large",
+local SheetSlots = {
+	Title = ReactModule.forwardRef(function(p1, _)
+		-- upvalues: ReactModule (copy), TextWithTranslationModule (copy)
+		return ReactModule.createElement(TextWithTranslationModule, {
+			tag = "size-full-0 auto-y text-heading-medium",
 			input = p1.input,
 			layoutOrder = p1.layoutOrder
-		}),
-		Subtitle = p1.subtitle and ReactModule.createElement(SubtitleModule, {
-			subtitle = p1.subtitle,
-			layoutOrder = if p1.layoutOrder then p1.layoutOrder + 1 else 2
 		})
-	})
-end)
-local SheetSlots = {
-	Title = ForwardRefResult,
+	end),
 	Layout = ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: ReactModule (copy), Sheet (copy)
 		return ReactModule.createElement(ReactModule.Fragment, nil, {
@@ -57,68 +36,83 @@ local SheetSlots = {
 		}, p1.children)
 	end)
 }
-local InlineSlots = {
-	Title = ForwardRefResult1,
-	Layout = ReactModule.forwardRef(function(p1, Ref)
-		-- upvalues: ReactModule (copy), Context (copy), UseTokensFunction (copy), UseIsSlideAnimatingFunction (copy), View (copy)
-		local UseContextResult = ReactModule.useContext(Context)
-		local UseTokensResult = UseTokensFunction()
-		
-		return ReactModule.createElement(View, { tag = "col size-full", ref = Ref }, {
-			BodyWrapper = ReactModule.createElement(View, { tag = "fill size-full-0", LayoutOrder = 1 }, ReactModule.createElement("ScrollingFrame", {
-				ZIndex = 2,
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				Selectable = false,
-				ScrollBarThickness = 1,
-				Size = UDim2.new(1, 0, 1, 0),
-				AutomaticCanvasSize = Enum.AutomaticSize.Y,
-				CanvasSize = UDim2.new(1, 0, 0, 0),
-				ScrollingDirection = Enum.ScrollingDirection.Y,
-				ScrollBarImageTransparency = UseIsSlideAnimatingFunction():map(function(p2): number
-					return if p2 then 1 else 0
-				end)
-			}, ReactModule.createElement(View, {
-				tag = {
-					["align-x-center size-full-0 auto-y margin-bottom-medium"] = true,
-					["padding-top-large"] = UseContextResult
-				}
-			}, ReactModule.createElement(View, {
-				Size = if UseContextResult then UDim2.new(0, 468 * UseTokensResult.Config.UI.Scale, 0, 0) else nil,
-				tag = {
-					["col gap-medium auto-y"] = true,
-					["size-full-0"] = not UseContextResult
-				}
-			}, {
-				Body = p1.body,
-				LandscapeActions = if UseContextResult and p1.actions ~= nil then ReactModule.createElement(View, {
-					tag = "auto-xy padding-bottom-small padding-top-small",
-					LayoutOrder = 1000
-				}, p1.actions) else nil
-			})))),
-			PortraitActionsWrapper = if UseContextResult or p1.actions == nil then nil else ReactModule.createElement(View, {
-				tag = "align-x-center size-full-0 auto-y padding-bottom-small",
-				LayoutOrder = 2
-			}, ReactModule.createElement(View, {
-				tag = "row gap-medium position-bottom-center size-full-0 auto-y",
-				ZIndex = 2
-			}, p1.actions))
-		})
-	end),
-	ContentInset = ReactModule.forwardRef(function(p1, _)
-		-- upvalues: ReactModule (copy), View (copy)
-		return ReactModule.createElement(View, {
-			tag = "col gap-medium size-full-0 auto-y",
-			LayoutOrder = p1.layoutOrder
-		}, p1.children)
-	end)
-}
 local Context1 = ReactModule.createContext(SheetSlots)
 
 return {
 	INLINE_LANDSCAPE_WIDTH = 468,
 	sheetSlots = SheetSlots,
-	inlineSlots = InlineSlots,
+	inlineSlots = {
+		Title = ReactModule.forwardRef(function(p1, _)
+			-- upvalues: ReactModule (copy), View (copy), TextWithTranslationModule (copy), SubtitleModule (copy)
+			return ReactModule.createElement(View, {
+				tag = "col gap-xsmall size-full-0 auto-y",
+				LayoutOrder = p1.layoutOrder
+			}, {
+				Title = ReactModule.createElement(TextWithTranslationModule, {
+					tag = "size-full-0 auto-y text-title-large",
+					input = p1.input,
+					layoutOrder = p1.layoutOrder
+				}),
+				Subtitle = p1.subtitle and ReactModule.createElement(SubtitleModule, {
+					subtitle = p1.subtitle,
+					layoutOrder = if p1.layoutOrder then p1.layoutOrder + 1 else 2
+				})
+			})
+		end),
+		Layout = ReactModule.forwardRef(function(p1, Ref)
+			-- upvalues: ReactModule (copy), Context (copy), UseTokensFunction (copy), UseIsSlideAnimatingFunction (copy), View (copy)
+			local UseContextResult = ReactModule.useContext(Context)
+			local UseTokensResult = UseTokensFunction()
+			
+			return ReactModule.createElement(View, { tag = "col size-full", ref = Ref }, {
+				BodyWrapper = ReactModule.createElement(View, { tag = "fill size-full-0", LayoutOrder = 1 }, ReactModule.createElement("ScrollingFrame", {
+					ZIndex = 2,
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					Selectable = false,
+					ScrollBarThickness = 1,
+					Size = UDim2.new(1, 0, 1, 0),
+					AutomaticCanvasSize = Enum.AutomaticSize.Y,
+					CanvasSize = UDim2.new(1, 0, 0, 0),
+					ScrollingDirection = Enum.ScrollingDirection.Y,
+					ScrollBarImageTransparency = UseIsSlideAnimatingFunction():map(function(p2): number
+						return if p2 then 1 else 0
+					end)
+				}, ReactModule.createElement(View, {
+					tag = {
+						["align-x-center size-full-0 auto-y margin-bottom-medium"] = true,
+						["padding-top-large"] = UseContextResult
+					}
+				}, ReactModule.createElement(View, {
+					Size = if UseContextResult then UDim2.new(0, 468 * UseTokensResult.Config.UI.Scale, 0, 0) else nil,
+					tag = {
+						["col gap-medium auto-y"] = true,
+						["size-full-0"] = not UseContextResult
+					}
+				}, {
+					Body = p1.body,
+					LandscapeActions = if UseContextResult and p1.actions ~= nil then ReactModule.createElement(View, {
+						tag = "auto-xy padding-bottom-small padding-top-small",
+						LayoutOrder = 1000
+					}, p1.actions) else nil
+				})))),
+				PortraitActionsWrapper = if UseContextResult or p1.actions == nil then nil else ReactModule.createElement(View, {
+					tag = "align-x-center size-full-0 auto-y padding-bottom-small",
+					LayoutOrder = 2
+				}, ReactModule.createElement(View, {
+					tag = "row gap-medium position-bottom-center size-full-0 auto-y",
+					ZIndex = 2
+				}, p1.actions))
+			})
+		end),
+		ContentInset = ReactModule.forwardRef(function(p1, _)
+			-- upvalues: ReactModule (copy), View (copy)
+			return ReactModule.createElement(View, {
+				tag = "col gap-medium size-full-0 auto-y",
+				LayoutOrder = p1.layoutOrder
+			}, p1.children)
+		end)
+	},
 	LayoutSlotsProvider = function(p1)
 		-- upvalues: ReactModule (copy), Context1 (copy)
 		return ReactModule.createElement(Context1.Provider, { value = p1.slots }, p1.children)

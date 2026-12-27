@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local Parent = PurchasePrompt.Parent
@@ -43,7 +40,7 @@ local FFlagEnableGameItemDetailsSdui = require(Parent.SharedFlags).FFlagEnableGa
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(Parent.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
 local RobloxTranslatorModule = require(Parent.RobloxTranslator)
 local ProductPurchaseSurface = require(Parent.PurchasePromptLite).Enums.ProductPurchaseSurface
-local Map = {
+local config = {
 	[ProductPurchaseSurface.EDP] = "ExperienceDetailPage",
 	[ProductPurchaseSurface.EDPPreview] = if FFlagEnableEdpPreviewPurchaseSurface then "ExperienceDetailPagePreview" else nil,
 	[ProductPurchaseSurface.ExperienceStore] = if FFlagEnableExperienceStoreRequestLocationTypeModule then "ExperienceStore" else "ExperienceDetailPage",
@@ -53,10 +50,10 @@ local Map = {
 	[ProductPurchaseSurface.GameItemDetailsPage] = if FFlagEnableGameItemDetailsSdui then "GameItemDetailsPage" else nil
 }
 
-local function decodePurchasePayload(PurchasePayload) --[[ Line: 86 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: HttpService (copy)
-	if type(PurchasePayload) == "string" and PurchasePayload ~= "" then
-		local Success, Result = pcall(HttpService.JSONDecode, HttpService, PurchasePayload)
+	if type(p1) == "string" and p1 ~= "" then
+		local Success, Result = pcall(HttpService.JSONDecode, HttpService, p1)
 		
 		return if Success and type(Result) == "table" and type(Result.surface) == "table" then Result else nil
 	else
@@ -66,7 +63,7 @@ end
 
 local ParseEconomicRestrictionsFailureReasonFunction = IAPExperienceModule.Utility.parseEconomicRestrictionsFailureReason
 local ParseEconomicRestrictionsExpirationTimeInMinutesFunction = IAPExperienceModule.Utility.parseEconomicRestrictionsExpirationTimeInMinutes
-local List = { NetworkModule, AnalyticsModule }
+local list = { NetworkModule, AnalyticsModule }
 
 local function handleGenericPurchaseError(p1, p2, Kind)
 	-- upvalues: IsEconomicRestrictionResponseFunction (copy), ParseEconomicRestrictionsFailureReasonFunction (copy), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (copy), SetEconomicRestrictionErrorModule (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), HandlePriceChangedErrorModule (copy)
@@ -79,15 +76,17 @@ local function handleGenericPurchaseError(p1, p2, Kind)
 	if HandlePriceChangedErrorModule(p1, p2, Kind) then return end
 	if PurchaseErrorModule.isMember(p2) then
 		p1:dispatch(ErrorOccurredModule(p2))
+		
+		return
 	else
 		p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.UnknownFailure))
 	end
 end
 
 return function()
-	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), AnalyticsModule (copy), ConstantsModule (copy), FFlagSendIdempotencyKeyForEdpDevProductPurchaseModule (copy), FFlagEnableRequestLocationTypeForSduiPurchaseModule (copy), Map (copy), HttpService (copy), PerformDevProductEdpPurchaseModule (copy), CompletePurchaseModule (copy), PromiseModule (copy), handleGenericPurchaseError (copy), FFlagEnablePriceChangedErrorHandlingModule (copy), ProductTypeEnum (copy), PerformExperiencePurchaseModule (copy), FFlagPurchasePromptFetchCartPricingForLooks (copy), SelectProductPriceModule (copy), DeriveSelectedOfferIdsFromCartPricingModule (copy), ApplyCartPricingOffersToLineItemsModule (copy), PerformLookPurchaseModule (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), PerformDeveloperSubscriptionRobuxPurchaseModule (copy), PerformDeveloperSubscriptionFiatPurchaseModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), RobloxTranslatorModule (copy), Players (copy), PerformVIPServerPurchaseModule (copy), VIPServerCreatedModule (copy), decodePurchasePayload (copy)
-	return ThunkModule.new(script.Name, List, function(p1, p2)
-		-- upvalues: NetworkModule (upval), AnalyticsModule (upval), ConstantsModule (upval), FFlagSendIdempotencyKeyForEdpDevProductPurchaseModule (upval), FFlagEnableRequestLocationTypeForSduiPurchaseModule (upval), Map (upval), HttpService (upval), PerformDevProductEdpPurchaseModule (upval), CompletePurchaseModule (upval), PromiseModule (upval), handleGenericPurchaseError (upval), FFlagEnablePriceChangedErrorHandlingModule (upval), ProductTypeEnum (upval), PerformExperiencePurchaseModule (upval), FFlagPurchasePromptFetchCartPricingForLooks (upval), SelectProductPriceModule (upval), DeriveSelectedOfferIdsFromCartPricingModule (upval), ApplyCartPricingOffersToLineItemsModule (upval), PerformLookPurchaseModule (upval), FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), PerformDeveloperSubscriptionRobuxPurchaseModule (upval), PerformDeveloperSubscriptionFiatPurchaseModule (upval), FFlagLuaAppsEnablePromptVIPServerPurchase (upval), RobloxTranslatorModule (upval), Players (upval), PerformVIPServerPurchaseModule (upval), VIPServerCreatedModule (upval), decodePurchasePayload (upval)
+	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), AnalyticsModule (copy), ConstantsModule (copy), FFlagSendIdempotencyKeyForEdpDevProductPurchaseModule (copy), FFlagEnableRequestLocationTypeForSduiPurchaseModule (copy), config (copy), HttpService (copy), PerformDevProductEdpPurchaseModule (copy), CompletePurchaseModule (copy), PromiseModule (copy), handleGenericPurchaseError (copy), FFlagEnablePriceChangedErrorHandlingModule (copy), ProductTypeEnum (copy), PerformExperiencePurchaseModule (copy), FFlagPurchasePromptFetchCartPricingForLooks (copy), SelectProductPriceModule (copy), DeriveSelectedOfferIdsFromCartPricingModule (copy), ApplyCartPricingOffersToLineItemsModule (copy), PerformLookPurchaseModule (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), PerformDeveloperSubscriptionRobuxPurchaseModule (copy), PerformDeveloperSubscriptionFiatPurchaseModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), RobloxTranslatorModule (copy), Players (copy), PerformVIPServerPurchaseModule (copy), VIPServerCreatedModule (copy)
+	return ThunkModule.new(script.Name, list, function(p1, p2)
+		-- upvalues: NetworkModule (upval), AnalyticsModule (upval), ConstantsModule (upval), FFlagSendIdempotencyKeyForEdpDevProductPurchaseModule (upval), FFlagEnableRequestLocationTypeForSduiPurchaseModule (upval), config (upval), HttpService (upval), PerformDevProductEdpPurchaseModule (upval), CompletePurchaseModule (upval), PromiseModule (upval), handleGenericPurchaseError (upval), FFlagEnablePriceChangedErrorHandlingModule (upval), ProductTypeEnum (upval), PerformExperiencePurchaseModule (upval), FFlagPurchasePromptFetchCartPricingForLooks (upval), SelectProductPriceModule (upval), DeriveSelectedOfferIdsFromCartPricingModule (upval), ApplyCartPricingOffersToLineItemsModule (upval), PerformLookPurchaseModule (upval), FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), PerformDeveloperSubscriptionRobuxPurchaseModule (upval), PerformDeveloperSubscriptionFiatPurchaseModule (upval), FFlagLuaAppsEnablePromptVIPServerPurchase (upval), RobloxTranslatorModule (upval), Players (upval), PerformVIPServerPurchaseModule (upval), VIPServerCreatedModule (upval)
 		local v1 = p2[NetworkModule]
 		local v2 = p2[AnalyticsModule]
 		local State = p1:getState()
@@ -99,24 +98,31 @@ return function()
 		local ProductPayload = State.productPayload
 		
 		if ProductPayload.kind == "Product" then
-			local Data = {
+			local config1 = {
 				expectedCurrency = ConstantsModule.Currency.Robux,
 				expectedPrice = Price,
 				saleLocationId = ProductPayload.universeId
 			}
 			
 			if FFlagSendIdempotencyKeyForEdpDevProductPurchaseModule then
-				Data.idempotencyKey = PromptRequest.idempotencyKey
+				config1.idempotencyKey = PromptRequest.idempotencyKey
 			end
 			if FFlagEnableRequestLocationTypeForSduiPurchaseModule then
 				local Surface = State.purchaseAnalyticsMetadata and State.purchaseAnalyticsMetadata.surface
-				Data.requestLocationType = if Surface == nil then "" else Map[Surface] or ""
+				config1.requestLocationType = if Surface == nil then "" else config[Surface] or ""
 			end
 			local PurchasePayload = ProductPayload.purchasePayload
-			local DecodePurchasePayloadResult = decodePurchasePayload(PurchasePayload)
-			Data.purchasePayload = DecodePurchasePayloadResult
+			local PurchasePayload1 = nil
 			
-			return PerformDevProductEdpPurchaseModule(v1, ProductId, Data):andThen(function(Result)
+			if type(PurchasePayload) == "string" and PurchasePayload ~= "" then
+				local Success, Result = pcall(HttpService.JSONDecode, HttpService, PurchasePayload)
+				PurchasePayload1 = if Success and type(Result) == "table" and type(Result.surface) == "table" then Result else nil
+			else
+				PurchasePayload1 = nil
+			end
+			config1.purchasePayload = PurchasePayload1
+			
+			return PerformDevProductEdpPurchaseModule(v1, ProductId, config1):andThen(function(Result)
 				-- upvalues: p1 (copy), CompletePurchaseModule (upval), v2 (copy), Id (copy), PromiseModule (upval)
 				p1:dispatch(CompletePurchaseModule(Result))
 				v2.signalPurchaseSuccess(Id, Enum.InfoType.Product, nil, Result)
@@ -194,18 +200,16 @@ return function()
 					-- upvalues: handleGenericPurchaseError (upval), p1 (copy), FFlagEnablePriceChangedErrorHandlingModule (upval), ProductPayload (copy)
 					handleGenericPurchaseError(p1, Err, if FFlagEnablePriceChangedErrorHandlingModule then ProductPayload.kind else nil)
 				end)
-			elseif not FFlagLuaAppsEnablePromptVIPServerPurchase or ProductPayload.kind ~= ProductTypeEnum.VIPServer then
-				return
-			end
-			local Data = {
+			elseif not FFlagLuaAppsEnablePromptVIPServerPurchase or ProductPayload.kind ~= ProductTypeEnum.VIPServer then return end
+			local config2 = {
 				name = RobloxTranslatorModule:FormatByKey("Feature.PrivateServers.Label.OwnersServer", { displayName = Players.LocalPlayer.DisplayName }),
 				expectedPrice = Price,
 				idempotencyKey = PromptRequest.idempotencyKey
 			}
 			
-			return PerformVIPServerPurchaseModule(v1, ProductPayload.universeId, Data):andThen(function(Result)
-				-- upvalues: Data (copy), p1 (copy), VIPServerCreatedModule (upval), CompletePurchaseModule (upval), PromiseModule (upval)
-				p1:dispatch(VIPServerCreatedModule(Result.vipServerId, if type(Result.name) == "string" then Result.name else Data.name, if type(Result.accessCode) == "string" then Result.accessCode else nil))
+			return PerformVIPServerPurchaseModule(v1, ProductPayload.universeId, config2):andThen(function(Result)
+				-- upvalues: config2 (copy), p1 (copy), VIPServerCreatedModule (upval), CompletePurchaseModule (upval), PromiseModule (upval)
+				p1:dispatch(VIPServerCreatedModule(Result.vipServerId, if type(Result.name) == "string" then Result.name else config2.name, if type(Result.accessCode) == "string" then Result.accessCode else nil))
 				p1:dispatch(CompletePurchaseModule(Result))
 				
 				return PromiseModule.resolve(Result)

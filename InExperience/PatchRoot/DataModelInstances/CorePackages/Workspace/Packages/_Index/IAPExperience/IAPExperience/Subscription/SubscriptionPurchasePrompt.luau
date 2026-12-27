@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local UrlBuilder = require(Parent1.UrlBuilder).UrlBuilder
 local NavigateDownFunction = require(Parent1.NavigationRodux).Thunks.NavigateDown
@@ -32,8 +29,6 @@ local FFlagEnableDevSubsFastFollowFixes = require(Parent.Parent.SharedFlags).FFl
 
 local function generateTestmodeDisclaimer(FooterText, _, Theme, X, p1)
 	-- upvalues: GetTextSizeFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy)
-	local NewY = GetTextSizeFunction(FooterText, 12, p1.Typography.CaptionSmall.Font, Vector2.new(X, math.huge), { addTemporaryPadding = false }).Y + 2
-	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
 		BackgroundTransparency = 1,
@@ -48,7 +43,7 @@ local function generateTestmodeDisclaimer(FooterText, _, Theme, X, p1)
 			BackgroundTransparency = 1,
 			TextWrapped = true,
 			TextSize = 12,
-			Size = UDim2.new(1, 0, 0, NewY),
+			Size = UDim2.new(1, 0, 0, GetTextSizeFunction(FooterText, 12, p1.Typography.CaptionSmall.Font, Vector2.new(X, 1e999), { addTemporaryPadding = false }).Y + 2),
 			FontFace = NormalizeFontFaceFunction(p1.Typography.CaptionSmall.Font),
 			TextXAlignment = Enum.TextXAlignment.Left,
 			Text = FooterText,
@@ -74,7 +69,7 @@ local function generatePromptText(p1, _, Theme, XOffset, Callback, p2, p3)
 		RichText = true,
 		[ReactModule.Change.AbsoluteSize] = function(Frame)
 			-- upvalues: GetTextSizeFunction (upval), p3 (copy), Callback (copy)
-			Callback(GetTextSizeFunction(Frame.Text, Frame.TextSize, p3.Typography.BodyLarge.Font, Vector2.new(Frame.AbsoluteSize.X, math.huge), { addTemporaryPadding = false }).Y)
+			Callback(GetTextSizeFunction(Frame.Text, Frame.TextSize, p3.Typography.BodyLarge.Font, Vector2.new(Frame.AbsoluteSize.X, 1e999), { addTemporaryPadding = false }).Y)
 		end
 	})
 end
@@ -163,8 +158,7 @@ end
 
 local function renderNewModalDesign(p1, p2, Theme, p3, p4, YOffset: number, OnActivated, CalculatePromptHeight, p5)
 	-- upvalues: VerifiedBadgesModule (copy), GetIconRichTextFunction (copy), Enums (copy), ReactModule (copy), PartialPageModal (copy), createSubscribeButtonStacks (copy), generateTestmodeDisclaimer (copy), FFlagEnableDevSubsFastFollowFixes (copy), generateDisclosure (copy), ImageSetLabel (copy), View (copy), Text (copy), FFlagHideDevSubsPriceIfSubscribed (copy), FoundationModule (copy), generatePromptText (copy)
-	local Text1 = if p1.creatorName then p1.creatorName .. " " .. (p1.creatorVerified and VerifiedBadgesModule.emoji.verified or "") else nil
-	local Text2 = (if p1.isRobuxSubscription then GetIconRichTextFunction(Enums.IconName.Robux) .. " " else "") .. p1.displayPrice .. p1.period
+	local Text1 = (if p1.isRobuxSubscription then GetIconRichTextFunction(Enums.IconName.Robux) .. " " else "") .. p1.displayPrice .. p1.period
 	
 	return ReactModule.createElement(PartialPageModal, {
 		screenSize = p1.screenSize,
@@ -177,13 +171,7 @@ local function renderNewModalDesign(p1, p2, Theme, p3, p4, YOffset: number, OnAc
 		onCloseClicked = p1.cancelPurchaseActivated,
 		footerContent = function()
 			-- upvalues: p1 (copy), generateTestmodeDisclaimer (upval), p2 (copy), p3 (copy), Theme (copy), p4 (copy), p5 (copy), FFlagEnableDevSubsFastFollowFixes (upval), generateDisclosure (upval), OnActivated (copy)
-			if p1.isTestingMode then
-				return generateTestmodeDisclaimer(p2.footerText, p3, Theme, p4, p5)
-			elseif FFlagEnableDevSubsFastFollowFixes then
-				return nil
-			else
-				return generateDisclosure(p2, OnActivated)
-			end
+			return if p1.isTestingMode then generateTestmodeDisclaimer(p2.footerText, p3, Theme, p4, p5) elseif FFlagEnableDevSubsFastFollowFixes then nil else generateDisclosure(p2, OnActivated)
 		end
 	}, {
 		ReactModule.createElement("Frame", {
@@ -240,14 +228,14 @@ local function renderNewModalDesign(p1, p2, Theme, p3, p4, YOffset: number, OnAc
 					CreatorName = ReactModule.createElement(Text, {
 						LayoutOrder = 2,
 						tag = "auto-xy content-default text-align-x-left",
-						Text = Text1,
+						Text = if p1.creatorName then p1.creatorName .. " " .. (p1.creatorVerified and VerifiedBadgesModule.emoji.verified or "") else nil,
 						fontStyle = p5.Typography.TitleLarge
 					}),
 					PriceRow = if p1.disablePurchase and FFlagHideDevSubsPriceIfSubscribed then nil else ReactModule.createElement(Text, {
 						LayoutOrder = 3,
 						RichText = true,
 						tag = "auto-xy content-emphasis text-align-x-left",
-						Text = Text2,
+						Text = Text1,
 						fontStyle = p5.Typography.TitleLarge
 					})
 				}),
@@ -284,24 +272,28 @@ return function(p1)
 	
 	local function openTermsOfUse()
 		-- upvalues: UrlBuilder (upval), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-		local Data = {
+		local config = {
 			name = AppPage.GenericWebPage,
 			detail = UrlBuilder.static.about.terms()
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end
 	
-	local function calculatePromptHeight(A: number)
+	local function calculatePromptHeight(p2: number)
 		-- upvalues: p1 (copy), UseStateResult2 (copy), SubscriptionTitleModule (upval)
 		if p1.shouldUseNewModalDesign then
-			UseStateResult2(338 + A + 24)
+			UseStateResult2(338 + p2 + 24)
+			
+			return
 		else
-			UseStateResult2(24 + SubscriptionTitleModule:getTitleHeight(p1.screenSize.Y - 240) + 24 + A)
+			UseStateResult2(24 + SubscriptionTitleModule:getTitleHeight(p1.screenSize.Y - 240) + 24 + p2)
 		end
 	end
 	
@@ -339,71 +331,61 @@ return function(p1)
 				local _Font = p3.Font
 				local PartialPageModalMiddleContentWidth = GetPartialPageModalMiddleContentWidthFunction(p1.screenSize.X)
 				
-				if p1.shouldUseNewModalDesign then
-					return renderNewModalDesign(p1, p2, Theme, _Font, PartialPageModalMiddleContentWidth, UseStateResult, openTermsOfUse, calculatePromptHeight, UseTokensResult)
-				else
-					return ReactModule.createElement(PartialPageModal, {
-						title = p2.titleText,
-						screenSize = p1.screenSize,
-						contentPadding = UDim.new(0, 24),
-						buttonStackProps = {
-							buttonHeight = 48,
-							buttons = createSubscribeButtonStacks(p1, p2),
-							forcedFillDirection = Enum.FillDirection.Vertical
-						},
-						onCloseClicked = p1.cancelPurchaseActivated,
-						footerContent = function()
-							-- upvalues: p1 (upval), generateTestmodeDisclaimer (upval), p2 (upval), _Font (copy), Theme (copy), PartialPageModalMiddleContentWidth (copy), UseTokensResult (upval), FFlagEnableDevSubsFastFollowFixes (upval), generateDisclosure (upval), openTermsOfUse (upval)
-							if p1.isTestingMode then
-								return generateTestmodeDisclaimer(p2.footerText, _Font, Theme, PartialPageModalMiddleContentWidth, UseTokensResult)
-							elseif FFlagEnableDevSubsFastFollowFixes then
-								return nil
-							else
-								return generateDisclosure(p2, openTermsOfUse)
-							end
-						end
+				return if p1.shouldUseNewModalDesign then renderNewModalDesign(p1, p2, Theme, _Font, PartialPageModalMiddleContentWidth, UseStateResult, openTermsOfUse, calculatePromptHeight, UseTokensResult) else ReactModule.createElement(PartialPageModal, {
+					title = p2.titleText,
+					screenSize = p1.screenSize,
+					contentPadding = UDim.new(0, 24),
+					buttonStackProps = {
+						buttonHeight = 48,
+						buttons = createSubscribeButtonStacks(p1, p2),
+						forcedFillDirection = Enum.FillDirection.Vertical
+					},
+					onCloseClicked = p1.cancelPurchaseActivated,
+					footerContent = function()
+						-- upvalues: p1 (upval), generateTestmodeDisclaimer (upval), p2 (upval), _Font (copy), Theme (copy), PartialPageModalMiddleContentWidth (copy), UseTokensResult (upval), FFlagEnableDevSubsFastFollowFixes (upval), generateDisclosure (upval), openTermsOfUse (upval)
+						return if p1.isTestingMode then generateTestmodeDisclaimer(p2.footerText, _Font, Theme, PartialPageModalMiddleContentWidth, UseTokensResult) elseif FFlagEnableDevSubsFastFollowFixes then nil else generateDisclosure(p2, openTermsOfUse)
+					end
+				}, {
+					ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						Size = UDim2.new(1, 0, 0, 0),
+						AutomaticSize = Enum.AutomaticSize.Y
 					}, {
-						ReactModule.createElement("Frame", {
+						PromptScroll = ReactModule.createElement("ScrollingFrame", {
 							BackgroundTransparency = 1,
-							Size = UDim2.new(1, 0, 0, 0),
-							AutomaticSize = Enum.AutomaticSize.Y
+							LayoutOrder = 3,
+							BorderSizePixel = 0,
+							ZIndex = 2,
+							Selectable = false,
+							Size = UDim2.new(1, 0, 0, (math.min(UseStateResult, p1.screenSize.Y - 240))),
+							ScrollingEnabled = p1.screenSize.Y - 240 < UseStateResult,
+							ScrollBarThickness = if p1.screenSize.Y - 240 < UseStateResult then 5 else nil,
+							ScrollingDirection = Enum.ScrollingDirection.Y,
+							CanvasSize = UDim2.new(1, 0, 0, UseStateResult)
 						}, {
-							PromptScroll = ReactModule.createElement("ScrollingFrame", {
-								BackgroundTransparency = 1,
-								LayoutOrder = 3,
-								BorderSizePixel = 0,
-								ZIndex = 2,
-								Selectable = false,
-								Size = UDim2.new(1, 0, 0, (math.min(UseStateResult, p1.screenSize.Y - 240))),
-								ScrollingEnabled = p1.screenSize.Y - 240 < UseStateResult,
-								ScrollBarThickness = if p1.screenSize.Y - 240 < UseStateResult then 5 else nil,
-								ScrollingDirection = Enum.ScrollingDirection.Y,
-								CanvasSize = UDim2.new(1, 0, 0, UseStateResult)
-							}, {
-								Padding = ReactModule.createElement("UIPadding", {
-									PaddingTop = UDim.new(0, 24),
-									PaddingBottom = UDim.new(0, 24)
-								}),
-								Layout = ReactModule.createElement("UIListLayout", {
-									SortOrder = Enum.SortOrder.LayoutOrder,
-									HorizontalAlignment = Enum.HorizontalAlignment.Center,
-									Padding = UDim.new(0, 24)
-								}),
-								SubscriptionTitleSection = ReactModule.createElement(SubscriptionTitleModule, {
-									layoutOrder = 2,
-									subscriptionProviderName = p1.subscriptionProviderName,
-									name = p1.name,
-									displayPrice = p1.displayPrice,
-									period = p1.period,
-									disclaimerText = p1.disclaimerText,
-									contentHeight = p1.screenSize.Y - 240,
-									itemIcon = p1.itemIcon
-								}),
-								generatePromptText(p1, _Font, Theme, PartialPageModalMiddleContentWidth, calculatePromptHeight, 2, UseTokensResult)
-							})
+							Padding = ReactModule.createElement("UIPadding", {
+								PaddingTop = UDim.new(0, 24),
+								PaddingBottom = UDim.new(0, 24)
+							}),
+							Layout = ReactModule.createElement("UIListLayout", {
+								SortOrder = Enum.SortOrder.LayoutOrder,
+								HorizontalAlignment = Enum.HorizontalAlignment.Center,
+								Padding = UDim.new(0, 24)
+							}),
+							SubscriptionTitleSection = ReactModule.createElement(SubscriptionTitleModule, {
+								layoutOrder = 2,
+								subscriptionProviderName = p1.subscriptionProviderName,
+								name = p1.name,
+								displayPrice = p1.displayPrice,
+								period = p1.period,
+								disclaimerText = p1.disclaimerText,
+								contentHeight = p1.screenSize.Y - 240,
+								itemIcon = p1.itemIcon
+							}),
+							generatePromptText(p1, _Font, Theme, PartialPageModalMiddleContentWidth, calculatePromptHeight, 2, UseTokensResult)
 						})
 					})
-				end
+				})
 			end)
 		end
 	})

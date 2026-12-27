@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local FilterChipModule = require(Components.FilterChip)
 local InfoBannerModule = require(Components.InfoBanner)
@@ -13,27 +10,27 @@ local VoiceDebugOperationLabelsModule = require(script.Parent.VoiceDebugOperatio
 
 local function mergeChronologically(Sent, Received)
 	local Buffer = table.create(#Sent + #Received)
-	local Index = 1
-	local Index1 = 1
-	while Index <= #Sent or Index1 <= #Received do
-		if Index <= #Sent and (#Received < Index1 or Sent[Index].timestampSeconds <= Received[Index1].timestampSeconds) then
-			local SentEntry = Sent[Index]
+	local Count = 1
+	local Count1 = 1
+	while Count <= #Sent or Count1 <= #Received do
+		if Count <= #Sent and (#Received < Count1 or Sent[Count].timestampSeconds <= Received[Count1].timestampSeconds) then
+			local SentEntry = Sent[Count]
 			Buffer[#Buffer + 1] = {
 				tag = "snt",
 				name = SentEntry.name,
 				timestampSeconds = SentEntry.timestampSeconds,
 				timestampText = SentEntry.timestampText
 			}
-			Index += 1
+			Count += 1
 		else
-			local ReceivedEntry = Received[Index1]
+			local ReceivedEntry = Received[Count1]
 			Buffer[#Buffer + 1] = {
 				tag = "srv",
 				name = ReceivedEntry.name,
 				timestampSeconds = ReceivedEntry.timestampSeconds,
 				timestampText = ReceivedEntry.timestampText
 			}
-			Index1 += 1
+			Count1 += 1
 		end
 	end
 	return Buffer
@@ -92,15 +89,15 @@ function RemoteOperationsPanel.render(p1)
 	local Elements = {}
 	local LayoutOrder1 = 0
 	
-	for ObservedName in p1.state.observedNames do
+	for observedName in p1.state.observedNames do
 		LayoutOrder1 += 1
-		Elements["chip" .. ObservedName] = RoactModule.createElement(FilterChipModule, {
-			name = VoiceDebugOperationLabelsModule.labelForEventName(ObservedName),
-			isOn = not ExcludedNames[ObservedName],
+		Elements["chip" .. observedName] = RoactModule.createElement(FilterChipModule, {
+			name = VoiceDebugOperationLabelsModule.labelForEventName(observedName),
+			isOn = not ExcludedNames[observedName],
 			layoutOrder = LayoutOrder1,
 			onActivated = function()
-				-- upvalues: p1 (copy), ObservedName (copy)
-				p1.onChipActivated(ObservedName)
+				-- upvalues: p1 (copy), observedName (copy)
+				p1.onChipActivated(observedName)
 			end
 		})
 	end

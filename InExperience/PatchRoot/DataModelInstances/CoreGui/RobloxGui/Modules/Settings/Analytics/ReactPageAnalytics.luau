@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local TelemetryService = game:GetService("TelemetryService")
 local LoggingProtocolModule = require(game:GetService("CorePackages").Workspace.Packages.LoggingProtocol)
 local TelemetryServicePlaySessionInfoEnabledEngineFeature = game:GetEngineFeature("TelemetryServicePlaySessionInfoEnabled")
-local Module = {}
-Module.__index = Module
-Module.configs = {
+local ReactPageAnalyticsModule = {}
+ReactPageAnalyticsModule.__index = ReactPageAnalyticsModule
+ReactPageAnalyticsModule.configs = {
 	openPage = {
 		eventName = "ingame_menu_action",
 		description = "Fires when a React menu page is opened",
@@ -24,38 +21,38 @@ Module.configs = {
 	}
 }
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function ReactPageAnalyticsModule.new()
+	-- upvalues: ReactPageAnalyticsModule (copy)
+	return (setmetatable({}, ReactPageAnalyticsModule))
 end
 
-function Module:_logEventWithStandardizedFields(ClosePage, EventContext, p1)
+function ReactPageAnalyticsModule:_logEventWithStandardizedFields(ClosePage, EventContext, p1)
 	-- upvalues: TelemetryServicePlaySessionInfoEnabledEngineFeature (copy), RbxAnalyticsService (copy), TelemetryService (copy)
 	local StandardizedFields = {
 		Enum.TelemetryStandardizedField.AddPlaceId,
 		Enum.TelemetryStandardizedField.AddUniverseId,
 		Enum.TelemetryStandardizedField.AddSessionInfo
 	}
-	local p2 = p1 or {}
+	local P3 = p1 or {}
 	
 	if TelemetryServicePlaySessionInfoEnabledEngineFeature then
 		table.insert(StandardizedFields, Enum.TelemetryStandardizedField.AddPlaySessionId)
 	else
-		p2.playsessionid = RbxAnalyticsService:GetPlaySessionId()
+		P3.playsessionid = RbxAnalyticsService:GetPlaySessionId()
 	end
 	TelemetryService:LogEvent(ClosePage, {
 		eventContext = EventContext,
 		standardizedFields = StandardizedFields,
-		customFields = p2
+		customFields = P3
 	})
 end
 
-function Module:openPage(p1)
+function ReactPageAnalyticsModule:openPage(p1)
 	self:_logEventWithStandardizedFields(self.configs.openPage, `open_{p1}_page`)
 end
 
-function Module:closePage(p1)
+function ReactPageAnalyticsModule:closePage(p1)
 	self:_logEventWithStandardizedFields(self.configs.closePage, `close_{p1}_page`)
 end
 
-return Module
+return ReactPageAnalyticsModule

@@ -1,35 +1,32 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local LocalUserIdStore = require(BuildExperience.Parent.LocalUserIdStore).LocalUserIdStore
 local BuildAppStorageKeyEngineFeature = game:GetEngineFeature("BuildAppStorageKey")
 local BuildAppStorageModule = if BuildAppStorageKeyEngineFeature then require(BuildExperience.Storage.BuildAppStorage) else nil
-local T = {}
+local t = {}
 
-local function getUserKey() --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: LocalUserIdStore (copy)
 	return LocalUserIdStore.getCurrentUserId(false) or ""
 end
 
 return {
 	hasBeenTold = function()
-		-- upvalues: LocalUserIdStore (copy), T (ref), BuildAppStorageKeyEngineFeature (copy), BuildAppStorageModule (copy), getUserKey (copy)
-		local UserKey = getUserKey()
+		-- upvalues: LocalUserIdStore (copy), t (ref), BuildAppStorageKeyEngineFeature (copy), BuildAppStorageModule (copy)
+		local CurrentUserId = LocalUserIdStore.getCurrentUserId(false) or ""
 		
-		return T[UserKey] == true or BuildAppStorageKeyEngineFeature and (UserKey ~= "" and BuildAppStorageModule.getDictationU13PolicyShown(UserKey))
+		return t[CurrentUserId] == true or BuildAppStorageKeyEngineFeature and (CurrentUserId ~= "" and BuildAppStorageModule.getDictationU13PolicyShown(CurrentUserId))
 	end,
 	markTold = function()
-		-- upvalues: LocalUserIdStore (copy), T (ref), BuildAppStorageKeyEngineFeature (copy), BuildAppStorageModule (copy), getUserKey (copy)
-		local UserKey = getUserKey()
-		T[UserKey] = true
+		-- upvalues: LocalUserIdStore (copy), t (ref), BuildAppStorageKeyEngineFeature (copy), BuildAppStorageModule (copy)
+		local CurrentUserId = LocalUserIdStore.getCurrentUserId(false) or ""
+		t[CurrentUserId] = true
 		
-		if BuildAppStorageKeyEngineFeature and UserKey ~= "" then
-			BuildAppStorageModule.setDictationU13PolicyShown(UserKey)
+		if BuildAppStorageKeyEngineFeature and CurrentUserId ~= "" then
+			BuildAppStorageModule.setDictationU13PolicyShown(CurrentUserId)
 		end
 	end,
 	reset = function()
-		-- upvalues: T (ref)
-		T = {}
+		-- upvalues: t (ref)
+		t = {}
 	end
 }

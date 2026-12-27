@@ -1,6 +1,3 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
-
-local FFlagUIBloxAddNavigationTabTooltipAndTruncation = require(script.Parent.UIBlox).FFlagUIBloxAddNavigationTabTooltipAndTruncation
+﻿local FFlagUIBloxAddNavigationTabTooltipAndTruncation = require(script.Parent.UIBlox).FFlagUIBloxAddNavigationTabTooltipAndTruncation
 
 return game:DefineFastFlag("EnableNavRailTooltipAndTruncation", false) and FFlagUIBloxAddNavigationTabTooltipAndTruncation

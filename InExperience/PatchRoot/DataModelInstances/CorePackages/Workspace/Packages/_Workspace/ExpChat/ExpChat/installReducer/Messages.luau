@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 21.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -113,7 +110,7 @@ local function mapByMessageIdInOrderHelper(p1, p2, ChannelNameOverride)
 		OriginalText = p2.originalText
 	end
 	if ByMessageId[MessageId] then
-		local Data = {
+		local config = {
 			userId = UserId,
 			prefixText = p2.prefixText,
 			text = p2.text,
@@ -137,7 +134,7 @@ local function mapByMessageIdInOrderHelper(p1, p2, ChannelNameOverride)
 			presetId = if FFlagExpChatPresetChatEnabled then p2.presetId else nil,
 			presetChatVersion = if FFlagExpChatPresetChatEnabled then p2.presetChatVersion else nil
 		}
-		ByMessageId = Dictionary.join(ByMessageId, { [MessageId] = Data })
+		ByMessageId = Dictionary.join(ByMessageId, { [MessageId] = config })
 		
 		if UserId and MessagesBySenderId[UserId] then
 			local Where: number = List.findWhere(MessagesBySenderId[UserId], function(p3, _): boolean
@@ -147,7 +144,7 @@ local function mapByMessageIdInOrderHelper(p1, p2, ChannelNameOverride)
 			
 			if Where and Where > 0 then
 				MessagesBySenderId = Dictionary.join(MessagesBySenderId, {
-					[UserId] = List.set(MessagesBySenderId[UserId], Where, Data)
+					[UserId] = List.set(MessagesBySenderId[UserId], Where, config)
 				})
 			end
 		end
@@ -316,13 +313,15 @@ local function mapByMessageIdInOrder(p1, p2)
 		TextAndTranslationModule2 = if GetFFlagExpChatProtectedChatInternalAPIsFunction() then TextChatMessage.TranslationInternal else TextChatMessage.Translation
 	end
 	local Text = if TextChatMessage.TextSource then tostring(TextChatMessage.TextSource.UserId) elseif FFlagExpChatFixLocalUserVerifiedBadgeModule and p2.type == OutgoingMessageSentModule.name and Players.LocalPlayer then tostring(Players.LocalPlayer.UserId) else nil
-	local NoText: boolean = Text == nil or ((p1.canLocalUserChat or FFlagExpChatPresetChatEnabled and (TextChatMessage.PresetId or "") ~= "") and (TextChatMessage.Status == Enum.TextChatMessageStatus.Success or TextChatMessage.Status == Enum.TextChatMessageStatus.Sending) or false)
 	local HasResult = if Text then Set.has(p1._mutedUserIds, Text) else false
-	local NoHasResult: boolean = NoText and not HasResult
-	local IsStatusMatch: boolean = (if FFlagExpChatUseChatConfigStore then GetChatConfigurationStoreModule(false).getIsBubbleChatEnabled(false) else p1.isBubbleChatEnabled) and NoHasResult and (not FFlagEnableInExpChatSummaryOnLuaModule or Text ~= nil) and (TextChatMessage.Status == Enum.TextChatMessageStatus.Success or TextChatMessage.Status == Enum.TextChatMessageStatus.Sending) or false
+	local NoHasResult: boolean = (Text == nil or ((p1.canLocalUserChat or FFlagExpChatPresetChatEnabled and (TextChatMessage.PresetId or "") ~= "") and (TextChatMessage.Status == Enum.TextChatMessageStatus.Success or TextChatMessage.Status == Enum.TextChatMessageStatus.Sending) or false)) and not HasResult
+	local Flag = false
 	
+	if (if FFlagExpChatUseChatConfigStore then GetChatConfigurationStoreModule(false).getIsBubbleChatEnabled(false) else p1.isBubbleChatEnabled) and NoHasResult and (not FFlagEnableInExpChatSummaryOnLuaModule or Text ~= nil) and (TextChatMessage.Status == Enum.TextChatMessageStatus.Success or TextChatMessage.Status == Enum.TextChatMessageStatus.Sending) then
+		Flag = true
+	end
 	if FFlagExpChatDisableUniverseBubbleChat and GetFFlagTextChatEnableUniverseChatTabsFunction() and p2.isUniverseChat == true and (not FFlagExpChatGlobalTabDefaultModule or not IsGlobalBubbleChatEnabledModule()) then
-		IsStatusMatch = false
+		Flag = false
 	end
 	if not p2.isUniverseChat and p2.channelNameOverride == nil and not ShouldRenderTextChannelInDefaultWindowFunction(TextChatMessage.TextChannel, GetTextChannelDisplayModeFunction()) then
 		NoHasResult = false
@@ -342,7 +341,7 @@ local function mapByMessageIdInOrder(p1, p2)
 		messageId = TextChatMessage.MessageId,
 		status = TextChatMessage.Status,
 		timestamp = TextChatMessage.Timestamp,
-		isVisibleInBubbleChat = IsStatusMatch,
+		isVisibleInBubbleChat = Flag,
 		isVisibleInChatWindow = NoHasResult,
 		bubbleChatMessageProperties = TextChatMessage.BubbleChatMessageProperties,
 		chatWindowMessageProperties = TextChatMessage.ChatWindowMessageProperties,
@@ -372,11 +371,7 @@ return RoduxModule.createReducer({
 }, {
 	[ChannelTabsConfigurationEnabledModule.name] = function(p1, p2)
 		-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (copy), Dictionary (copy)
-		if GetFFlagTextChatEnableUniverseChatTabsFunction() then
-			return Dictionary.join(p1, { channelTabsConfigurationEnabled = p2.enabled })
-		else
-			return p1
-		end
+		return if GetFFlagTextChatEnableUniverseChatTabsFunction() then Dictionary.join(p1, { channelTabsConfigurationEnabled = p2.enabled }) else p1
 	end,
 	[IncomingMessageReceivedModule.name] = mapByMessageIdInOrder,
 	[IncomingBubbleChatMessageReceivedModule.name] = function(p1, p2)
@@ -412,24 +407,19 @@ return RoduxModule.createReducer({
 	end,
 	[PlayerRemoved.name] = function(p1, p2)
 		-- upvalues: Dictionary (copy), Set (copy)
-		local FilterResult = Dictionary.filter(p1.bubbleMessagesInOrderBySenderId, function(_, UserId): boolean
-			-- upvalues: p2 (copy)
-			return UserId ~= p2.userId
-		end)
-		local FilterResult1 = Dictionary.filter(p1.messagesBySenderId, function(_, UserId): boolean
+		local FilterResult = Dictionary.filter(p1.messagesBySenderId, function(_, UserId): boolean
 			-- upvalues: p2 (copy)
 			return UserId ~= p2.userId
 		end)
 		local Inverted = not Set.has(p1._mutedUserIds, p2.userId)
 		
-		if #FilterResult == 0 and #FilterResult1 == 0 and Inverted then
-			return p1
-		else
-			return Dictionary.join(p1, {
-				messagesBySenderId = FilterResult1,
-				_mutedUserIds = Set.subtract(p1._mutedUserIds, p2.userId)
-			})
-		end
+		return if #Dictionary.filter(p1.bubbleMessagesInOrderBySenderId, function(_, UserId): boolean
+			-- upvalues: p2 (copy)
+			return UserId ~= p2.userId
+		end) == 0 and #FilterResult == 0 and Inverted then p1 else Dictionary.join(p1, {
+			messagesBySenderId = FilterResult,
+			_mutedUserIds = Set.subtract(p1._mutedUserIds, p2.userId)
+		})
 	end,
 	[ChatPrivacySettingsReceivedModule.name] = function(p1, p2)
 		-- upvalues: Dictionary (copy)
@@ -447,23 +437,15 @@ return RoduxModule.createReducer({
 	end,
 	[BubbleChatSettingsChangedModule.name] = function(p1, p2)
 		-- upvalues: Dictionary (copy)
-		if p2.property == "Enabled" then
-			return Dictionary.join(p1, {
-				byMessageId = Dictionary.map(p1.byMessageId, function(p3)
-					-- upvalues: Dictionary (upval), p2 (copy)
-					if p3.shouldOverrideBubbleChatSettings then
-						return p3
-					else
-						return Dictionary.join(p3, {
-							isVisibleInBubbleChat = p2.value and p3.isVisibleInChatWindow
-						})
-					end
-				end),
-				isBubbleChatEnabled = p2.value
-			})
-		else
-			return p1
-		end
+		return if p2.property == "Enabled" then Dictionary.join(p1, {
+			byMessageId = Dictionary.map(p1.byMessageId, function(p3)
+				-- upvalues: Dictionary (upval), p2 (copy)
+				return if p3.shouldOverrideBubbleChatSettings then p3 else Dictionary.join(p3, {
+					isVisibleInBubbleChat = p2.value and p3.isVisibleInChatWindow
+				})
+			end),
+			isBubbleChatEnabled = p2.value
+		}) else p1
 	end,
 	[ChatWindowMessagesCleared.name] = function(p1, _)
 		-- upvalues: Dictionary (copy)
@@ -480,13 +462,13 @@ return RoduxModule.createReducer({
 		-- upvalues: GetFFlagExpChatTelemetryEventTriggerModule (copy), FFlagEnableInExpChatRewriteModule (copy), FFlagEnableInExpChatSummaryOnLuaModule (copy), FFlagExpChatPresetChatEnabled (copy), Dictionary (copy)
 		local UseTranslation = p2.useTranslation
 		local ByMessageId = p1.byMessageId
-		local T = {}
+		local t = {}
 		
 		for i, _ in pairs(ByMessageId) do
 			local ByMessageIdEntry = ByMessageId[i]
 			
 			if ByMessageIdEntry ~= nil then
-				T[i] = {
+				t[i] = {
 					prefixText = ByMessageIdEntry.prefixText,
 					text = ByMessageIdEntry.text,
 					translation = ByMessageIdEntry.translation,
@@ -511,7 +493,7 @@ return RoduxModule.createReducer({
 				}
 			end
 		end
-		return Dictionary.join(p1, { byMessageId = Dictionary.join(ByMessageId, T) })
+		return Dictionary.join(p1, { byMessageId = Dictionary.join(ByMessageId, t) })
 	end,
 	[ChatTranslationMessageToggledModule.name] = function(p3, p4)
 		-- upvalues: Dictionary (copy), GetFFlagExpChatTelemetryEventTriggerModule (copy), FFlagEnableInExpChatRewriteModule (copy), FFlagEnableInExpChatSummaryOnLuaModule (copy), FFlagExpChatPresetChatEnabled (copy)
@@ -520,37 +502,33 @@ return RoduxModule.createReducer({
 		local ByMessageId = p3.byMessageId
 		local ByMessageIdEntry = ByMessageId[MessageId]
 		
-		if ByMessageIdEntry == nil then
-			return nil
-		else
-			return Dictionary.join(p3, {
-				byMessageId = Dictionary.join(ByMessageId, {
-					[MessageId] = {
-						prefixText = ByMessageIdEntry.prefixText,
-						text = ByMessageIdEntry.text,
-						translation = ByMessageIdEntry.translation,
-						useTranslation = UseTranslation,
-						messageId = ByMessageIdEntry.messageId,
-						status = ByMessageIdEntry.status,
-						timestamp = ByMessageIdEntry.timestamp,
-						isVisibleInBubbleChat = ByMessageIdEntry.isVisibleInBubbleChat,
-						isVisibleInChatWindow = ByMessageIdEntry.isVisibleInChatWindow,
-						partOrModel = ByMessageIdEntry.partOrModel,
-						shouldOverrideBubbleChatSettings = ByMessageIdEntry.shouldOverrideBubbleChatSettings,
-						bubbleChatMessageProperties = ByMessageIdEntry.bubbleChatMessageProperties,
-						chatWindowMessageProperties = ByMessageIdEntry.chatWindowMessageProperties,
-						userId = ByMessageIdEntry.userId,
-						textChannel = ByMessageIdEntry.textChannel,
-						textChatMessageInstance = if GetFFlagExpChatTelemetryEventTriggerModule() then ByMessageIdEntry.textChatMessageInstance else nil,
-						wasRewritten = if FFlagEnableInExpChatRewriteModule then ByMessageIdEntry.wasRewritten else nil,
-						originalText = if FFlagEnableInExpChatRewriteModule then ByMessageIdEntry.originalText else nil,
-						chatActionType = if FFlagEnableInExpChatSummaryOnLuaModule then ByMessageIdEntry.chatActionType else nil,
-						presetId = if FFlagExpChatPresetChatEnabled then ByMessageIdEntry.presetId else nil,
-						presetChatVersion = if FFlagExpChatPresetChatEnabled then ByMessageIdEntry.presetChatVersion else nil
-					}
-				})
+		return if ByMessageIdEntry == nil then nil else Dictionary.join(p3, {
+			byMessageId = Dictionary.join(ByMessageId, {
+				[MessageId] = {
+					prefixText = ByMessageIdEntry.prefixText,
+					text = ByMessageIdEntry.text,
+					translation = ByMessageIdEntry.translation,
+					useTranslation = UseTranslation,
+					messageId = ByMessageIdEntry.messageId,
+					status = ByMessageIdEntry.status,
+					timestamp = ByMessageIdEntry.timestamp,
+					isVisibleInBubbleChat = ByMessageIdEntry.isVisibleInBubbleChat,
+					isVisibleInChatWindow = ByMessageIdEntry.isVisibleInChatWindow,
+					partOrModel = ByMessageIdEntry.partOrModel,
+					shouldOverrideBubbleChatSettings = ByMessageIdEntry.shouldOverrideBubbleChatSettings,
+					bubbleChatMessageProperties = ByMessageIdEntry.bubbleChatMessageProperties,
+					chatWindowMessageProperties = ByMessageIdEntry.chatWindowMessageProperties,
+					userId = ByMessageIdEntry.userId,
+					textChannel = ByMessageIdEntry.textChannel,
+					textChatMessageInstance = if GetFFlagExpChatTelemetryEventTriggerModule() then ByMessageIdEntry.textChatMessageInstance else nil,
+					wasRewritten = if FFlagEnableInExpChatRewriteModule then ByMessageIdEntry.wasRewritten else nil,
+					originalText = if FFlagEnableInExpChatRewriteModule then ByMessageIdEntry.originalText else nil,
+					chatActionType = if FFlagEnableInExpChatSummaryOnLuaModule then ByMessageIdEntry.chatActionType else nil,
+					presetId = if FFlagExpChatPresetChatEnabled then ByMessageIdEntry.presetId else nil,
+					presetChatVersion = if FFlagExpChatPresetChatEnabled then ByMessageIdEntry.presetChatVersion else nil
+				}
 			})
-		end
+		})
 	end,
 	[LegacyBubbleCreatedModule.name] = function(p3, p4)
 		-- upvalues: mapByMessageIdInOrderHelper (copy)
@@ -648,11 +626,7 @@ return RoduxModule.createReducer({
 		if FFlagExpChatClearHiddenMessagesPostAgeCheckModule then
 			local MapResult = Dictionary.map(p3.byMessageId, function(p4)
 				-- upvalues: Dictionary (upval)
-				if p4.isHiddenMessage then
-					return Dictionary.join(p4, { isVisibleInChatWindow = false })
-				else
-					return p4
-				end
+				return if p4.isHiddenMessage then Dictionary.join(p4, { isVisibleInChatWindow = false }) else p4
 			end)
 			
 			return Dictionary.join(p3, {

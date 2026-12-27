@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("SquadsCore").Parent
+﻿local Parent = script:FindFirstAncestor("SquadsCore").Parent
 local GuiService = game:GetService("GuiService")
 local CryoModule = require(Parent.Cryo)
 local GetStandardSizeAvatarHeadShotRbxthumbFunction = require(Parent.UserLib).Utils.getStandardSizeAvatarHeadShotRbxthumb
 local ReactModule = require(Parent.React)
-local RoduxSquadsModule = require(Parent.RoduxSquads)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UserProfileStore = require(Parent.UserProfiles).Stores.UserProfileStore
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
-local UseCurrentSquadSelectorFunction = RoduxSquadsModule.Hooks.useCurrentSquadSelector
+local UseCurrentSquadSelectorFunction = require(Parent.RoduxSquads).Hooks.useCurrentSquadSelector
 
 return function()
 	-- upvalues: UseCurrentSquadSelectorFunction (copy), UseLocalUserIdFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), CryoModule (copy), GuiService (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), UserProfileStore (copy)
@@ -36,8 +32,8 @@ return function()
 			end))
 			local List = {}
 			
-			for _, Member in Members do
-				local Text = tostring(Member.userId)
+			for _, member in Members do
+				local Text = tostring(member.userId)
 				
 				if not Set[Text] and Text ~= UseLocalUserIdResult and not UseSelectorResult[Text] then
 					table.insert(List, Text)

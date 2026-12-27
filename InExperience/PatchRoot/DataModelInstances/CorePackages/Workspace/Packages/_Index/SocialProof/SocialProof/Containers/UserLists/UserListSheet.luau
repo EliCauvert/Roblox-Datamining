@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script:FindFirstAncestor("SocialProof").Parent
+﻿local Parent = script:FindFirstAncestor("SocialProof").Parent
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local NavigateBackFunction = require(Parent.NavigationRodux).Thunks.NavigateBack
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UserListModule = require(Parent.UserList)
 local VerticalUserList = UserListModule.VerticalUserList.VerticalUserList
 local EntityType = UserListModule.Enums.EntityType
@@ -26,26 +22,13 @@ return function(p1)
 		-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateBackFunction (upval)
 		if FFlagSignalsNavP3Dispatch then
 			NavigationCommands.back(true)
+			
+			return
 		else
 			UseDispatchResult(NavigateBackFunction(true))
 		end
 	end, { UseDispatchResult })
 	local UseLocalizationResult = UseLocalizationFunction({ showMore = "Feature.Friends.Action.ShowMore" })
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), EntityType (upval)
-		local List = {}
-		
-		for _, User in ipairs(p1.users) do
-			table.insert(List, { id = tostring(User), type = EntityType.User })
-		end
-		return List
-	end, { p1.users })
-	local UseResult1 = ReactModule.useCallback(function(p2)
-		-- upvalues: p1 (copy)
-		if p1.onUserSelected then
-			p1.onUserSelected(p2)
-		end
-	end, { p1.onUserSelected })
 	
 	return ReactModule.createElement(Sheet.Root, {
 		preferCenterSheet = true,
@@ -64,8 +47,21 @@ return function(p1)
 			ListContainer = ReactModule.createElement(View, { tag = "size-full auto-y padding-y-large" }, {
 				UserList = ReactModule.createElement(VerticalUserList, {
 					layoutOrder = 1,
-					entities = UseMemoResult,
-					onRowSelected = UseResult1,
+					entities = ReactModule.useMemo(function()
+						-- upvalues: p1 (copy), EntityType (upval)
+						local List = {}
+						
+						for _, user in ipairs(p1.users) do
+							table.insert(List, { id = tostring(user), type = EntityType.User })
+						end
+						return List
+					end, { p1.users }),
+					onRowSelected = ReactModule.useCallback(function(p2)
+						-- upvalues: p1 (copy)
+						if p1.onUserSelected then
+							p1.onUserSelected(p2)
+						end
+					end, { p1.onUserSelected }),
 					initialRowCount = #p1.users
 				}),
 				ShowMoreButton = if p1.hasMore and p1.onLoadMore then ReactModule.createElement(Button, {

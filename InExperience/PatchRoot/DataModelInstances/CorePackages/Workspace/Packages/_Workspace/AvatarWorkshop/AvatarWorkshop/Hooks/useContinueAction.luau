@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
@@ -19,6 +16,8 @@ return function()
 		-- upvalues: UseSignalStateResult (copy), UseSignalStateResult1 (copy), OnCloseFunction (copy)
 		if UseSignalStateResult.getHasChanges(false) or UseSignalStateResult.getHasPendingAvatar(false) then
 			UseSignalStateResult1.setIsRespawnDialogOpen(true)
+			
+			return
 		else
 			OnCloseFunction()
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(RobloxGui.Modules.Settings.Pages.ShareGame.Constants)
 local SearchBox = RoactModule.Component:extend("SearchBox")
@@ -11,9 +8,8 @@ local SearchBorderFrame = ShareGameIconsModule:GetFrame("search_border")
 local _Rect = Rect.new(3, 3, 4, 4)
 local SearchSmallFrame = ShareGameIconsModule:GetFrame("search_small")
 local ClearFrame = ShareGameIconsModule:GetFrame("clear")
-local ShareGame = RobloxGui.Modules.Settings.Pages.ShareGame
 local ThemeModule = require(RobloxGui.Modules.Settings.Theme)
-local Translator = require(ShareGame.getTranslator)()
+local Translator = require(RobloxGui.Modules.Settings.Pages.ShareGame.getTranslator)()
 
 function SearchBox.init(p1)
 	p1.state = { isTextWritten = false }

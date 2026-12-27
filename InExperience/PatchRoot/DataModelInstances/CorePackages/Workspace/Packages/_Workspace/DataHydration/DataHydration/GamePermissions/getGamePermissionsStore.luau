@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+﻿local CreateGamePermissionsStoreModule = require(script.Parent.createGamePermissionsStore)
 
-local SignalsModule = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
-local CreateGamePermissionsStoreModule = require(script.Parent.createGamePermissionsStore)
-
-return SignalsModule.createComputed(function()
+return require(script:FindFirstAncestor("DataHydration").Parent.Signals).createComputed(function()
 	-- upvalues: CreateGamePermissionsStoreModule (copy)
 	return CreateGamePermissionsStoreModule()
 end)

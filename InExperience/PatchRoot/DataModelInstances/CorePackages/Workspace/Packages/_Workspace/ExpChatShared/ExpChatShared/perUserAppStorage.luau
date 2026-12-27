@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 
-local function getLocalUserKey(): string --[[ Line: 12 | Recovered 2 calls inlined by the compiler ]]
+local function _(): string
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
@@ -47,29 +44,33 @@ end
 
 return {
 	getEntry = function(p1)
-		-- upvalues: Players (copy), readLookup (copy), getLocalUserKey (copy)
-		local LocalUserKey: string = getLocalUserKey()
+		-- upvalues: Players (copy), readLookup (copy)
+		local LocalPlayer = Players.LocalPlayer
+		local Text: string = if LocalPlayer == nil then "" else tostring(LocalPlayer.UserId)
 		
-		if LocalUserKey == "" then
+		if Text == "" then
 			return {}
 		else
-			local LookupEntry = readLookup(p1)[LocalUserKey]
+			local LookupEntry = readLookup(p1)[Text]
 			
 			return if type(LookupEntry) == "table" then LookupEntry else {}
 		end
 	end,
 	updateEntry = function(p1, Callback)
-		-- upvalues: Players (copy), readLookup (copy), writeLookup (copy), getLocalUserKey (copy)
-		local LocalUserKey: string = getLocalUserKey()
+		-- upvalues: Players (copy), readLookup (copy), writeLookup (copy)
+		local LocalPlayer = Players.LocalPlayer
+		local Text: string = if LocalPlayer == nil then "" else tostring(LocalPlayer.UserId)
 		
-		if LocalUserKey == "" then return end
+		if Text == "" then return end
 		local Lookup = readLookup(p1)
-		local LookupEntry = Lookup[LocalUserKey]
+		local LookupEntry = Lookup[Text]
 		local CallbackResult = Callback(if type(LookupEntry) == "table" then LookupEntry else {})
 		
 		if CallbackResult ~= nil then
-			Lookup[LocalUserKey] = CallbackResult
+			Lookup[Text] = CallbackResult
 			writeLookup(p1, Lookup)
+			
+			return
 		end
 	end
 }

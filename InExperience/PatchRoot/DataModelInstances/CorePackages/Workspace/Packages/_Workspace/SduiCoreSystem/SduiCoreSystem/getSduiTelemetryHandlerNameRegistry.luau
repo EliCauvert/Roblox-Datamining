@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local _ = require(script:FindFirstAncestor("SduiCoreSystem").SduiBuilderTypes)
+﻿local _ = require(script:FindFirstAncestor("SduiCoreSystem").SduiBuilderTypes)
 
 local function createSduiTelemetryHandlerNameRegistry()
 	local Tbl = {}
@@ -25,8 +22,8 @@ local function createSduiTelemetryHandlerNameRegistry()
 		end,
 		registerTelemetryHandlers = function(List)
 			-- upvalues: Tbl (copy)
-			for i, Value in List do
-				Tbl[i] = Value
+			for i, value in List do
+				Tbl[i] = value
 			end
 		end,
 		debug_clear = function()

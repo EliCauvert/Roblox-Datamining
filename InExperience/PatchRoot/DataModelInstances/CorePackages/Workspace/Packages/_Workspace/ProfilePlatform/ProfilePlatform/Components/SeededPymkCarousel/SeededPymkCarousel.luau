@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local _ = require(Parent.AppCommonLib)
 local CollectionLayoutStoreProvider = require(Parent.CollectionViews).CollectionLayoutStoreProvider
@@ -46,32 +43,28 @@ return ReactModule.memo(function(p1)
 		p1.scrollViewPositionChangedSignal
 	})
 	
-	if UseComponentConfigResult == nil then
-		return nil
-	else
-		return ReactModule.createElement(HorizontalPageMargin, {
-			backgroundTransparency = 1,
-			useAutomaticSizing = true,
-			size = UDim2.new(1, 0, 0, 0),
-			layoutOrder = p1.layoutOrder
+	return if UseComponentConfigResult == nil then nil else ReactModule.createElement(HorizontalPageMargin, {
+		backgroundTransparency = 1,
+		useAutomaticSizing = true,
+		size = UDim2.new(1, 0, 0, 0),
+		layoutOrder = p1.layoutOrder
+	}, {
+		Row = ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			ref = UseStateResult2
 		}, {
-			Row = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				Size = UDim2.new(1, 0, 0, 0),
-				AutomaticSize = Enum.AutomaticSize.Y,
-				ref = UseStateResult2
-			}, {
-				CollectionLayoutStoreProvider = ReactModule.createElement(CollectionLayoutStoreProvider, { container = UseStateResult }, {
-					SduiFeatureEntryPoint = ReactModule.createElement(SduiFeatureEntryPoint, {
-						shouldDisplayLoading = false,
-						shouldDisplayError = false,
-						appPage = p1.appPage,
-						configKey = ConfigKey,
-						extraLocalProps = UseMemoResult
-					})
+			CollectionLayoutStoreProvider = ReactModule.createElement(CollectionLayoutStoreProvider, { container = UseStateResult }, {
+				SduiFeatureEntryPoint = ReactModule.createElement(SduiFeatureEntryPoint, {
+					shouldDisplayLoading = false,
+					shouldDisplayError = false,
+					appPage = p1.appPage,
+					configKey = ConfigKey,
+					extraLocalProps = UseMemoResult
 				})
 			})
 		})
-	end
+	})
 end)

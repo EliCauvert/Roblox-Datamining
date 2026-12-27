@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local TelemetryService = game:GetService("TelemetryService")
 local LocalizationService = game:GetService("LocalizationService")
 local Parent = script:FindFirstAncestor("SocialServerDrivenUi").Parent
@@ -52,5 +49,7 @@ return function(p1, p2, p3)
 				sortPosition = CollectionPosition
 			}
 		})
+		
+		return
 	end
 end

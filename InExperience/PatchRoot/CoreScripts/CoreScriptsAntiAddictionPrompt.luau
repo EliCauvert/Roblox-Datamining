@@ -1,43 +1,39 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local _ = game:GetService("RunService")
+﻿local _ = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
 local RobloxGui = game:GetService("CoreGui").RobloxGui
 local NotificationService = game:GetService("NotificationService")
 local HttpService = game:GetService("HttpService")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
-local ErrorPromptModule = require(RobloxGui.Modules.ErrorPrompt)
 local Url = require(game:GetService("CorePackages").Workspace.Packages.CoreScriptsCommon).Url
 
-local function leaveGame() --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: GuiService (copy)
 	GuiService.SelectedCoreObject = nil
 	game:Shutdown()
 end
 
-local Config = { Warning = 1, Lockout = 2 }
+local config = { Warning = 1, Lockout = 2 }
 
-local function parseResponse(p1)
+local _ = function(p1)
 	return {
 		State = p1.response.state.type,
 		Messages = p1.response.state.messages
 	}
 end
 
-local function markRead(Text)
+local _ = function(Text)
 	-- upvalues: Url (copy), HttpRbxApiService (copy)
 	local _, _ = pcall(HttpRbxApiService.GetAsyncFullUrl, HttpRbxApiService, Url.RCS_URL .. "screen-time-api/v1/messages/mark-read" .. "?" .. ("mesasgeId=" .. Text))
 end
 
-local Data = {
+local config1 = {
 	displaying = nil,
 	displayMessageCallback = nil,
 	pendingResolveMessage = {},
 	resolvedMessage = {},
 	update = function(p1, Messages)
-		for _, Message in pairs(Messages) do
-			table.insert(p1.pendingResolveMessage, { id = Message.id, message = Message.text })
+		for _, message in pairs(Messages) do
+			table.insert(p1.pendingResolveMessage, { id = message.id, message = message.text })
 		end
 		p1:processNext()
 	end,
@@ -68,32 +64,32 @@ local Data = {
 		p2:processNext()
 	end
 }
-local Default = ErrorPromptModule.new("Default", {
+local Default = require(RobloxGui.Modules.ErrorPrompt).new("Default", {
 	MessageTextScaled = true,
 	HideErrorCode = true,
 	MenuIsOpenKey = "AnitAddictionPrompt"
 })
 Default:setParent(RobloxGui)
-local List = {
+local list = {
 	{
 		Text = "OK",
 		LocalizationKey = "InGame.CommonUI.Button.Ok",
 		LayoutOrder = 1,
 		Primary = true,
 		Callback = function()
-			-- upvalues: Default (copy), Data (copy)
+			-- upvalues: Default (copy), config1 (copy)
 			Default:_close()
-			Data:resolve()
+			config1:resolve()
 		end
 	}
 }
 
-function Data.displayMessageCallback(Message)
+function config1.displayMessageCallback(Message)
 	-- upvalues: Default (copy)
 	Default:_open(Message)
 end
 
-Default:updateButtons(List)
+Default:updateButtons(list)
 Default:setErrorTitle("Warning", "InGame.CommonUI.Title.Warning")
 local X = RobloxGui.AbsoluteSize.X
 local Y = RobloxGui.AbsoluteSize.Y
@@ -122,37 +118,39 @@ if Default then
 end
 local Connection = nil
 
-local function antiAddictionStatesUpdated(p2)
-	-- upvalues: Connection (ref), GuiService (copy), Data (copy), leaveGame (copy)
-	local Data1 = {
+local _ = function(p2)
+	-- upvalues: Connection (ref), GuiService (copy), config1 (copy)
+	local config = {
 		State = p2.response.state.type,
 		Messages = p2.response.state.messages
 	}
 	
-	if Data1.State == 2 then
+	if config.State == 2 then
 		if Connection then
 			Connection:Disconnect()
 		end
-		leaveGame()
+		GuiService.SelectedCoreObject = nil
+		game:Shutdown()
 	end
-	Data:update(Data1.Messages)
+	config1:update(config.Messages)
 end
 
 Connection = NotificationService.RobloxEventReceived:Connect(function(EventData)
-	-- upvalues: HttpService (copy), Config (copy), Connection (ref), GuiService (copy), Data (copy), leaveGame (copy)
+	-- upvalues: HttpService (copy), config (copy), Connection (ref), GuiService (copy), config1 (copy)
 	if EventData.namespace == "AntiAddictionNotifications" then
-		local Data1 = HttpService:JSONDecode(EventData.detail)
-		local Data2 = {
-			State = Data1.response.state.type,
-			Messages = Data1.response.state.messages
+		local Data = HttpService:JSONDecode(EventData.detail)
+		local config2 = {
+			State = Data.response.state.type,
+			Messages = Data.response.state.messages
 		}
 		
-		if Data2.State == Config.Lockout then
+		if config2.State == config.Lockout then
 			if Connection then
 				Connection:Disconnect()
 			end
-			leaveGame()
+			GuiService.SelectedCoreObject = nil
+			game:Shutdown()
 		end
-		Data:update(Data2.Messages)
+		config1:update(config2.Messages)
 	end
 end)

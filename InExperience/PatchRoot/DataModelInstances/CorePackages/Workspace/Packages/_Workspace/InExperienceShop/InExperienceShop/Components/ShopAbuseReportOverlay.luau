@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("InExperienceShop").Parent
 local ReactModule = require(Parent.React)
 local RequestInternalWrapperFunction = require(Parent.Http).NetworkLayers.requestInternalWrapper
@@ -14,7 +11,7 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local DynamicReportContainerModule = require(Parent.GenericAbuseReporting.DynamicReportContainer)
 local _ = require(Parent.GenericAbuseReporting.AbuseVector)
-local Methods = {
+local config = {
 	isFocused = function(): boolean
 		return true
 	end,
@@ -24,7 +21,7 @@ local Methods = {
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), CoreScriptsRootProvider (copy), RoactNavigationModule (copy), Methods (copy), RoactServices (copy), RoactNetworking (copy), RequestInternalWrapperFunction (copy), HttpService (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), DynamicReportContainerModule (copy)
+	-- upvalues: ReactModule (copy), CoreScriptsRootProvider (copy), RoactNavigationModule (copy), config (copy), RoactServices (copy), RoactNetworking (copy), RequestInternalWrapperFunction (copy), HttpService (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), DynamicReportContainerModule (copy)
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
@@ -32,7 +29,7 @@ return function(p1)
 		Size = UDim2.fromScale(1, 1)
 	}, {
 		Providers = ReactModule.createElement(CoreScriptsRootProvider, {}, {
-			Navigation = ReactModule.createElement(RoactNavigationModule.Provider, { value = Methods }, {
+			Navigation = ReactModule.createElement(RoactNavigationModule.Provider, { value = config }, {
 				Services = ReactModule.createElement(RoactServices.ServiceProvider, {
 					services = {
 						[RoactNetworking] = RequestInternalWrapperFunction(HttpService)

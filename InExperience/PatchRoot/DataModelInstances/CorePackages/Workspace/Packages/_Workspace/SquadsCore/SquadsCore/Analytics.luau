@@ -1,20 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("SquadsCore").Parent.SocialLuaAnalytics)
-local AnalyticsFactory = SocialLuaAnalyticsModule.Analytics.AnalyticsFactory
-local DefaultAnalyticsService = SocialLuaAnalyticsModule.Analytics.DefaultAnalyticsService
+﻿local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("SquadsCore").Parent.SocialLuaAnalytics)
 local PlaySessionId = game:GetService("RbxAnalyticsService"):GetPlaySessionId()
 
 return {
-	Analytics = AnalyticsFactory.setUpAnalyticsFactory({
+	Analytics = SocialLuaAnalyticsModule.Analytics.AnalyticsFactory.setUpAnalyticsFactory({
 		eventLists = {
 			Diag = nil,
 			EventStream = require(script.EventStreamActionList)
 		},
 		analyticsImpl = {
 			Diag = nil,
-			EventStream = DefaultAnalyticsService.EventStream
+			EventStream = SocialLuaAnalyticsModule.Analytics.DefaultAnalyticsService.EventStream
 		},
 		staticInfoForAllEvents = {
 			playSessionId = if PlaySessionId == "" then nil else PlaySessionId,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
-
-return {
+﻿return {
 	in_experience_flow_open = "in_experience_flow_open",
 	in_app_flow_open = "in_app_flow_open",
 	input_shown = "input_shown",

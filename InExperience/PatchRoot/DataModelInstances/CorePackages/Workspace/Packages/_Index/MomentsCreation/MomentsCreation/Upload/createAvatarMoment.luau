@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local PromiseModule = require(Parent.Promise)
-local EventNames = MomentsCommonModule.Analytics.EventNames
+local EventNames = require(Parent.MomentsCommon).Analytics.EventNames
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
 local CreateAvatarMomentLookModule = require(MomentsCreation.Requests.createAvatarMomentLook)
@@ -18,12 +14,12 @@ local GetAvatarLookPublishErrorMessageKeyModule = require(MomentsCreation.Upload
 
 local function fireAvatarMomentFailure(p1, Url, p2)
 	-- upvalues: MakeCreationEventFieldsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy)
-	local Data = { status = "GenericFailure", error = `{p1}: {Url}` }
+	local config = { status = "GenericFailure", error = `{p1}: {Url}` }
 	
-	for i, Value in MakeCreationEventFieldsModule.makeCreationBaseFields(p2) do
-		Data[i] = Value
+	for i, value in MakeCreationEventFieldsModule.makeCreationBaseFields(p2) do
+		config[i] = value
 	end
-	FireAnalyticsEventModule(EventNames.UploadCaptureFailed, Data)
+	FireAnalyticsEventModule(EventNames.UploadCaptureFailed, config)
 end
 
 local function postAvatarMoment(p3, OutfitId, Edits, Description, p4, CommentsEnabled, p5): boolean
@@ -83,48 +79,49 @@ return function(p3, Edits, Description, p4, CommentsEnabled, p5)
 					end
 				end
 				return false
-			elseif Result.outfitId == nil or Result.outfitId <= 0 then
+			else
+				if Result.outfitId ~= nil and Result.outfitId > 0 then
+					return (postAvatarMoment(p3, Result.outfitId, Edits, Description, p4, CommentsEnabled, p5))
+				end
 				warn("[MomentsCreation] Avatar Look response is missing a positive outfitId")
-				local Config = {
+				local config = {
 					status = "GenericFailure",
 					error = "AvatarPostLookCreationFailed: MissingPositiveOutfitId"
 				}
 				
-				for i, Value in MakeCreationEventFieldsModule.makeCreationBaseFields(p4) do
-					Config[i] = Value
+				for i, value in MakeCreationEventFieldsModule.makeCreationBaseFields(p4) do
+					config[i] = value
 				end
-				FireAnalyticsEventModule(EventNames.UploadCaptureFailed, Config)
+				FireAnalyticsEventModule(EventNames.UploadCaptureFailed, config)
 				
 				return false
-			else
-				return (postAvatarMoment(p3, Result.outfitId, Edits, Description, p4, CommentsEnabled, p5))
 			end
 		end):catch(function(Err): boolean
 			-- upvalues: p4 (copy), MakeCreationEventFieldsModule (upval), FireAnalyticsEventModule (upval), EventNames (upval)
 			warn(`[MomentsCreation] Avatar Look request failed: {tostring(Err)}`)
-			local Data = {
+			local config = {
 				status = "GenericFailure",
 				error = `AvatarPostLookCreationFailed: {tostring(Err)}`
 			}
 			
-			for i, Value in MakeCreationEventFieldsModule.makeCreationBaseFields(p4) do
-				Data[i] = Value
+			for i, value in MakeCreationEventFieldsModule.makeCreationBaseFields(p4) do
+				config[i] = value
 			end
-			FireAnalyticsEventModule(EventNames.UploadCaptureFailed, Data)
+			FireAnalyticsEventModule(EventNames.UploadCaptureFailed, config)
 			
 			return false
 		end)
 	end
 	warn(`[MomentsCreation] Failed to build Avatar Look request: {tostring(Result)}`)
-	local Data = {
+	local config = {
 		status = "GenericFailure",
 		error = `AvatarPostLookCreationFailed: {tostring(Result)}`
 	}
 	
-	for i, Value in MakeCreationEventFieldsModule.makeCreationBaseFields(p4) do
-		Data[i] = Value
+	for i, value in MakeCreationEventFieldsModule.makeCreationBaseFields(p4) do
+		config[i] = value
 	end
-	FireAnalyticsEventModule(EventNames.UploadCaptureFailed, Data)
+	FireAnalyticsEventModule(EventNames.UploadCaptureFailed, config)
 	
 	return PromiseModule.resolve(false)
 end

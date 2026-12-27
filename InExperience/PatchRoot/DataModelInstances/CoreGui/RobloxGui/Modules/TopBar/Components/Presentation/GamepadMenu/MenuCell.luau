@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local TModule = require(CorePackages.Packages.t)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
@@ -26,7 +23,6 @@ function MenuCell.render(p1)
 		-- upvalues: RobloxTranslatorModule (upval), p1 (copy), RoactModule (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval)
 		local Theme = p2.Theme
 		local _Font = p2.Font
-		local FormatByKeyResult = RobloxTranslatorModule:FormatByKey(p1.props.localizationKey)
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -98,7 +94,7 @@ function MenuCell.render(p1)
 					BackgroundTransparency = 1,
 					LayoutOrder = 2,
 					Size = UDim2.new(1, -48, 1, 0),
-					Text = FormatByKeyResult,
+					Text = RobloxTranslatorModule:FormatByKey(p1.props.localizationKey),
 					FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.TitleLarge.Font),
 					TextSize = _Font.BaseSize * _Font.Header2.RelativeSize,
 					TextColor3 = Theme.TextEmphasis.Color,

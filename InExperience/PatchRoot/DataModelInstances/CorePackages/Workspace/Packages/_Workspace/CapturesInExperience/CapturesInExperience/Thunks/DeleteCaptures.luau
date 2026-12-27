@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CaptureService = game:GetService("CaptureService")
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local RetrieveCapturesModule = require(Parent.Thunks.RetrieveCaptures)
@@ -13,13 +10,13 @@ return function(List)
 	-- upvalues: FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), FFlagUseRbxstorageInGalleryModule (copy), CaptureTypeModule (copy), CaptureService (copy), RetrieveCapturesModule (copy)
 	local List1 = {}
 	
-	for _, Value in ipairs(List) do
+	for _, value in ipairs(List) do
 		if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then
-			table.insert(List1, Value)
-		elseif FFlagUseRbxstorageInGalleryModule and Value.type == CaptureTypeModule.Video then
-			table.insert(List1, Value.videoCapture)
-		elseif Value.type == CaptureTypeModule.Screenshot then
-			table.insert(List1, Value.filePath)
+			table.insert(List1, value)
+		elseif FFlagUseRbxstorageInGalleryModule and value.type == CaptureTypeModule.Video then
+			table.insert(List1, value.videoCapture)
+		elseif value.type == CaptureTypeModule.Screenshot then
+			table.insert(List1, value.filePath)
 		end
 	end
 	return function(p1)

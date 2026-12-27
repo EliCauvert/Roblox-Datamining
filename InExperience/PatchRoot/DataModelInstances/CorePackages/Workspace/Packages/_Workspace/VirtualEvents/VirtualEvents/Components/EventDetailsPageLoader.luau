@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
-local ApolloClientModule = require(VirtualEvents.Parent.ApolloClient)
+﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local AppUserLayers = require(VirtualEvents.Parent.ExperimentLayers).AppUserLayers
 local CryoModule = require(VirtualEvents.Parent.Cryo)
 local ReactModule = require(VirtualEvents.Parent.React)
@@ -15,7 +11,7 @@ local EventDetailsVerticalPageModule = require(VirtualEvents.Components.EventDet
 local EventNotFoundModalModule = require(VirtualEvents.Components.EventNotFoundModal)
 local RequestsModule = require(VirtualEvents.requests)
 local GetRetrievalStatusFromApolloQueryModule = require(VirtualEvents.Common.getRetrievalStatusFromApolloQuery)
-local UseQueryFunction = ApolloClientModule.useQuery
+local UseQueryFunction = require(VirtualEvents.Parent.ApolloClient).useQuery
 local LoadingStateContainer = UIBloxModule.App.Container.LoadingStateContainer
 local RetrievalStatus = UIBloxModule.App.Loading.Enum.RetrievalStatus
 local EmptyState = UIBloxModule.App.Indicator.EmptyState
@@ -36,7 +32,7 @@ return function(p1)
 	local v2 = nil
 	
 	if FFlagLuaAppCreatorSuccessVirtualEventsLayerUseRoactExperimentModule then
-		v1, v22 = UseUserExperimentFunction({ AppUserLayers.CreatorSuccessVirtualEvents }, function(p2)
+		v1, v21 = UseUserExperimentFunction({ AppUserLayers.CreatorSuccessVirtualEvents }, function(p2)
 			-- upvalues: AppUserLayers (upval)
 			local v3 = p2[AppUserLayers.CreatorSuccessVirtualEvents] or {}
 			
@@ -53,19 +49,15 @@ return function(p1)
 				notifyMeUseEmphasisVariant = if FFlagLuaAppCreatorSuccessVirtualEventsLayerUseRoactExperimentModule then v2 else false
 			})
 			
-			if if FFlagLuaAppCreatorSuccessVirtualEventsLayerUseRoactExperimentModule then v1 else false then
-				return ReactModule.createElement(ReactModule.Fragment, nil, {
-					FoundationProvider = ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
-						AppStyleProvider = ReactModule.createElement(AppStyleProvider, { style = { themeName = "dark" } }, {
-							EventDetailsPage = ReactModule.createElement(EventDetailsVerticalPageModule, JoinResult)
-						})
+			return if if FFlagLuaAppCreatorSuccessVirtualEventsLayerUseRoactExperimentModule then v1 else false then ReactModule.createElement(ReactModule.Fragment, nil, {
+				FoundationProvider = ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
+					AppStyleProvider = ReactModule.createElement(AppStyleProvider, { style = { themeName = "dark" } }, {
+						EventDetailsPage = ReactModule.createElement(EventDetailsVerticalPageModule, JoinResult)
 					})
 				})
-			else
-				return ReactModule.createElement(ReactModule.Fragment, nil, {
-					EventDetailsPage = ReactModule.createElement(EventDetailsPageModule, JoinResult)
-				})
-			end
+			}) else ReactModule.createElement(ReactModule.Fragment, nil, {
+				EventDetailsPage = ReactModule.createElement(EventDetailsPageModule, JoinResult)
+			})
 		end,
 		renderOnFailed = function()
 			-- upvalues: FFlagLuaAppFixEventNotFoundErrorStateExitModule (upval), ReactModule (upval), EventNotFoundModalModule (upval), p1 (copy), EmptyState (upval), UseLocalizationResult (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local SduiFoundation = script:FindFirstAncestor("SduiFoundation")
+﻿local SduiFoundation = script:FindFirstAncestor("SduiFoundation")
 local Parent = SduiFoundation.Parent
 local FoundationModule = require(Parent.Foundation)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)

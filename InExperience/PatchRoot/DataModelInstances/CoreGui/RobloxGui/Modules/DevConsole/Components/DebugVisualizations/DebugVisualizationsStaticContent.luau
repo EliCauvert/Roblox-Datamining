@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local AreConfig = {
+﻿local config = {
 	AreCollisionCostsShown = {
 		name = "AreCollisionCostsShown",
 		description = "Highlights assemblies in the world with color from green to red based on how costly the collision computation is.",
@@ -83,10 +80,10 @@ local AreConfig = {
 }
 
 if game:DefineFastFlag("SlimDevConsole2", false) then
-	for i, Value in pairs(AreConfig) do
-		Value.learnMoreUrl = "https://create.roblox.com/docs/reference/engine/classes/PhysicsSettings#" .. i
+	for i, value in pairs(config) do
+		value.learnMoreUrl = "https://create.roblox.com/docs/reference/engine/classes/PhysicsSettings#" .. i
 	end
-	AreConfig.SlimTintMode = {
+	config.SlimTintMode = {
 		name = "SlimTintMode",
 		description = "Color-codes meshes by the selected debug criterion. Select a mode from the dropdown to visualize SLIM streaming behavior.",
 		learnMoreUrl = "https://create.roblox.com/docs/reference/engine/enums/SlimTintMode",
@@ -98,4 +95,4 @@ if game:DefineFastFlag("SlimDevConsole2", false) then
 		tags = { "Performance" }
 	}
 end
-return AreConfig
+return config

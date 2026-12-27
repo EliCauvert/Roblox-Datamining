@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local TModule = require(Parent.t)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
@@ -38,15 +35,15 @@ ModalBottomSheetButton.defaultProps = {
 
 function ModalBottomSheetButton.init(p1)
 	-- upvalues: RoactModule (copy)
-	local Binding, Binding2 = RoactModule.createBinding(false)
-	p1.pressed = Binding
-	p1.updatePressed = Binding2
+	p1.pressed, p1.updatePressed = RoactModule.createBinding(false)
 	p1.ref = RoactModule.createRef()
 	
 	function p1.onColorChange(ImageColor3)
 		-- upvalues: p1 (copy)
 		if p1.ref.current then
 			p1.ref.current.ImageColor3 = ImageColor3
+			
+			return
 		end
 	end
 	
@@ -104,87 +101,6 @@ function ModalBottomSheetButton.render(p1)
 		local _Font = p2.Font
 		local Color = Theme.TextEmphasis.Color
 		local Transparency = Theme.TextEmphasis.Transparency
-		local ImageButton = RoactModule.createElement("ImageButton", {
-			AutoButtonColor = false,
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			ScaleType = Enum.ScaleType.Slice,
-			SliceCenter = SliceCenter,
-			Image = ImagesModule["component_assets/circle_17"].Image,
-			ImageColor3 = p1.pressed:map(function(p3)
-				-- upvalues: Theme (copy)
-				return if p3 then Theme.BackgroundOnPress.Color else Theme.BackgroundUIDefault.Color
-			end),
-			ImageRectSize = ImageRectSize1,
-			ImageRectOffset = NewVector,
-			ImageTransparency = p1.pressed:map(function(p3)
-				-- upvalues: Theme (copy)
-				return if p3 then Theme.BackgroundOnPress.Transparency else Theme.BackgroundUIDefault.Transparency
-			end),
-			Size = UDim2.fromScale(1, 1),
-			LayoutOrder = p1.props.LayoutOrder,
-			[RoactModule.Ref] = p1.ref,
-			[RoactModule.Event.Activated] = p1.props.onActivatedAndDismissed,
-			[RoactModule.Event.InputBegan] = function(_, Input)
-				-- upvalues: p1 (upval)
-				if p1.onInputBegan(Input) then
-					p1.updatePressed(true)
-				end
-			end,
-			[RoactModule.Event.InputEnded] = function(_, Input)
-				-- upvalues: p1 (upval)
-				if p1.onInputEnd(Input) then
-					p1.updatePressed(false)
-				end
-			end
-		}, {
-			buttonContents = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
-				horizontalLayout = RoactModule.createElement("UIListLayout", {
-					FillDirection = Enum.FillDirection.Horizontal,
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					Padding = UDim.new(0, Offset)
-				}),
-				padding = RoactModule.createElement("UIPadding", {
-					PaddingLeft = UDim.new(0, Offset),
-					PaddingTop = UDim.new(0.1, 0),
-					PaddingBottom = UDim.new(0.1, 0)
-				}),
-				icon = p1.props.showImage and RoactModule.createElement(ImageSetComponentModule.Label, {
-					BackgroundTransparency = 1,
-					LayoutOrder = 1,
-					Image = p1.props.icon,
-					ImageColor3 = Color,
-					ImageTransparency = Transparency,
-					Size = UDim2.new(0, XOffset, 0, XOffset)
-				}) or nil,
-				textLabel = RoactModule.createElement("TextLabel", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 2,
-					TextXAlignment = Enum.TextXAlignment.Left,
-					Size = UDim2.new(1, -Offset1, 1, 0),
-					Text = p1.props.text,
-					TextTransparency = Transparency,
-					FontFace = NormalizeFontFaceFunction(_Font.Header2.Font),
-					TextColor3 = Color,
-					TextSize = _Font.Header2.RelativeSize * _Font.BaseSize,
-					TextTruncate = Enum.TextTruncate.AtEnd
-				}),
-				rightContainer = p1.props.renderRightElement and RoactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					LayoutOrder = 3,
-					Size = UDim2.new(0, XOffset, 0, XOffset)
-				}, { hint = p1.props.renderRightElement() })
-			}),
-			bottomBorder = not HasRoundBottom and RoactModule.createElement("Frame", {
-				LayoutOrder = 0,
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				BackgroundColor3 = Theme.Divider.Color,
-				Size = UDim2.new(1, 0, 0, 1),
-				AnchorPoint = Vector2.new(0, 1),
-				Position = UDim2.new(0, 0, 1, 0)
-			})
-		})
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -198,7 +114,87 @@ function ModalBottomSheetButton.render(p1)
 				topCornerRadius = if HasRoundTop then UDim.new(0, ScaledImagesResolutionScale2) else nil,
 				bottomCornerRadius = if HasRoundBottom then UDim.new(0, ScaledImagesResolutionScale2) else nil
 			}),
-			Button = ImageButton
+			Button = RoactModule.createElement("ImageButton", {
+				AutoButtonColor = false,
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				ScaleType = Enum.ScaleType.Slice,
+				SliceCenter = SliceCenter,
+				Image = ImagesModule["component_assets/circle_17"].Image,
+				ImageColor3 = p1.pressed:map(function(p3)
+					-- upvalues: Theme (copy)
+					return if p3 then Theme.BackgroundOnPress.Color else Theme.BackgroundUIDefault.Color
+				end),
+				ImageRectSize = ImageRectSize1,
+				ImageRectOffset = NewVector,
+				ImageTransparency = p1.pressed:map(function(p3)
+					-- upvalues: Theme (copy)
+					return if p3 then Theme.BackgroundOnPress.Transparency else Theme.BackgroundUIDefault.Transparency
+				end),
+				Size = UDim2.fromScale(1, 1),
+				LayoutOrder = p1.props.LayoutOrder,
+				[RoactModule.Ref] = p1.ref,
+				[RoactModule.Event.Activated] = p1.props.onActivatedAndDismissed,
+				[RoactModule.Event.InputBegan] = function(_, Input)
+					-- upvalues: p1 (upval)
+					if p1.onInputBegan(Input) then
+						p1.updatePressed(true)
+					end
+				end,
+				[RoactModule.Event.InputEnded] = function(_, Input)
+					-- upvalues: p1 (upval)
+					if p1.onInputEnd(Input) then
+						p1.updatePressed(false)
+					end
+				end
+			}, {
+				buttonContents = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
+					horizontalLayout = RoactModule.createElement("UIListLayout", {
+						FillDirection = Enum.FillDirection.Horizontal,
+						SortOrder = Enum.SortOrder.LayoutOrder,
+						Padding = UDim.new(0, Offset)
+					}),
+					padding = RoactModule.createElement("UIPadding", {
+						PaddingLeft = UDim.new(0, Offset),
+						PaddingTop = UDim.new(0.1, 0),
+						PaddingBottom = UDim.new(0.1, 0)
+					}),
+					icon = p1.props.showImage and RoactModule.createElement(ImageSetComponentModule.Label, {
+						BackgroundTransparency = 1,
+						LayoutOrder = 1,
+						Image = p1.props.icon,
+						ImageColor3 = Color,
+						ImageTransparency = Transparency,
+						Size = UDim2.new(0, XOffset, 0, XOffset)
+					}) or nil,
+					textLabel = RoactModule.createElement("TextLabel", {
+						BackgroundTransparency = 1,
+						LayoutOrder = 2,
+						TextXAlignment = Enum.TextXAlignment.Left,
+						Size = UDim2.new(1, -Offset1, 1, 0),
+						Text = p1.props.text,
+						TextTransparency = Transparency,
+						FontFace = NormalizeFontFaceFunction(_Font.Header2.Font),
+						TextColor3 = Color,
+						TextSize = _Font.Header2.RelativeSize * _Font.BaseSize,
+						TextTruncate = Enum.TextTruncate.AtEnd
+					}),
+					rightContainer = p1.props.renderRightElement and RoactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						LayoutOrder = 3,
+						Size = UDim2.new(0, XOffset, 0, XOffset)
+					}, { hint = p1.props.renderRightElement() })
+				}),
+				bottomBorder = not HasRoundBottom and RoactModule.createElement("Frame", {
+					LayoutOrder = 0,
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					BackgroundColor3 = Theme.Divider.Color,
+					Size = UDim2.new(1, 0, 0, 1),
+					AnchorPoint = Vector2.new(0, 1),
+					Position = UDim2.new(0, 0, 1, 0)
+				})
+			})
 		})
 	end)
 end

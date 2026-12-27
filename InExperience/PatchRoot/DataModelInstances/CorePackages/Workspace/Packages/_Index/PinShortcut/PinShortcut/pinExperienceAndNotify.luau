@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ShowPinExperienceResultModule = require(script.Parent.showPinExperienceResult)
+﻿local ShowPinExperienceResultModule = require(script.Parent.showPinExperienceResult)
 
 local function pinExperienceAndNotify(PlaceId, UniverseId, ExperienceName, p1, PinShortcutService)
 	-- upvalues: ShowPinExperienceResultModule (copy), pinExperienceAndNotify (copy)
@@ -33,6 +30,8 @@ local function pinExperienceAndNotify(PlaceId, UniverseId, ExperienceName, p1, P
 					pinExperienceAndNotify(PlaceId, UniverseId, ExperienceName, p1, PinShortcutService1)
 				end
 			})
+			
+			return
 		end
 	end)
 	

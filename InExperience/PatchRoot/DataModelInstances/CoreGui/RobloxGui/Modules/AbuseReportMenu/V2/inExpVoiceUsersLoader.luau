@@ -1,13 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
-local FoundationModule = require(CorePackages.Packages.Foundation)
-local RobloxGui = game:GetService("CoreGui").RobloxGui
-local AccessoryType = FoundationModule.Enums.AccessoryType
+local AccessoryType = require(CorePackages.Packages.Foundation).Enums.AccessoryType
 local PromiseModule = require(CorePackages.Packages.Promise)
-local Default = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
+local Default = require(game:GetService("CoreGui").RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
 
 return {
 	type = "listItem",
@@ -27,8 +22,8 @@ return {
 		local LocalPlayer = Players.LocalPlayer
 		local List = {}
 		
-		for _, Value in pairs(Result) do
-			local Player = Value.player
+		for _, value in pairs(Result) do
+			local Player = value.player
 			local IsUserIdMatch: boolean = if LocalPlayer then Player.UserId == LocalPlayer.UserId else false
 			
 			if Player and not IsUserIdMatch then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local Parent = AvatarExperienceInspectAndBuy.Parent
 local _ = require(AvatarExperienceInspectAndBuy.Types)
 local AXCommonModule = require(AvatarExperienceInspectAndBuy.Parent.AXCommon)
@@ -16,13 +13,13 @@ return function(p1, p2)
 	local AssetsInBundle = {}
 	
 	if p1.assetsInBundle then
-		for _, Value in p1.assetsInBundle do
+		for _, value in p1.assetsInBundle do
 			table.insert(AssetsInBundle, {
-				id = tostring(Value.id),
-				assetType = tostring(Value.assetType),
-				isIncluded = Value.isIncluded,
-				meta = Value.meta,
-				name = Value.name
+				id = tostring(value.id),
+				assetType = tostring(value.assetType),
+				isIncluded = value.isIncluded,
+				meta = value.meta,
+				name = value.name
 			})
 		end
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
@@ -37,11 +34,11 @@ local FFlagRefreshPriceOnRetryAfterUpsellModule = require(PurchasePrompt.Flags.F
 local ApplyRefreshedPriceModule = if FFlagRefreshPriceOnRetryAfterUpsellModule then require(PurchasePrompt.Utils.applyRefreshedPrice) else nil
 local GetRobloxSubscriptionProductsFunction = require(Parent.RobloxSubscriptionPurchaseApp).Network.getRobloxSubscriptionProducts
 local PurchaseFlowUUIDTelemetryModule = require(PurchasePrompt.Events.PurchaseFlowUUIDTelemetry)
-local List = { NetworkModule, ExternalSettingsModule }
+local list = { NetworkModule, ExternalSettingsModule }
 
 return function(p1, p2, p3, CollectibleItemId, CollectibleItemInstanceId, p4, p5, p6)
-	-- upvalues: ThunkModule (copy), List (copy), NetworkModule (copy), ExternalSettingsModule (copy), HasPendingRequestModule (copy), BuildProductPayloadFromInitiateArgsModule (copy), SetProductPayloadModule (copy), FFlagEnablePurchaseFlowUUIDMigrationModule (copy), HttpService (copy), SetPurchaseFlowUUIDModule (copy), LoggingProtocolModule (copy), PurchaseFlowUUIDTelemetryModule (copy), RequestBundlePurchaseModule (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), FFlagEnableInExperiencePurchaseModalMetricsModule (copy), TrackInExperiencePurchaseStartModule (copy), FFlagUnifiedPurchaseOptimizeTTIMarketplace (copy), FFlagRefreshPriceOnRetryAfterUpsellModule (copy), FFlagEnableFetchCartPricingDuringInExperience (copy), FetchCartPricingModule (copy), FFlagAXFetchCartPricingDuringInExperienceExposure (copy), IXPServiceWrapper (copy), FStringAXFetchCartPricingDuringInExperienceLayerName (copy), PromiseModule (copy), GetBundleDetailsModule (copy), Players (copy), GetBalanceInfoModule (copy), GetIsAlreadyOwnedModule (copy), GetUnifiedPurchaseFlowEligibilityModule (copy), GetRobloxSubscriptionProductsFunction (copy), ApplyRefreshedPriceModule (copy), ResolveBundlePromptStateModule (copy), GetProductPurchasableDetailsModule (copy)
-	return ThunkModule.new(script.Name, List, function(p7, p8)
+	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), ExternalSettingsModule (copy), HasPendingRequestModule (copy), BuildProductPayloadFromInitiateArgsModule (copy), SetProductPayloadModule (copy), FFlagEnablePurchaseFlowUUIDMigrationModule (copy), HttpService (copy), SetPurchaseFlowUUIDModule (copy), LoggingProtocolModule (copy), PurchaseFlowUUIDTelemetryModule (copy), RequestBundlePurchaseModule (copy), ErrorOccurredModule (copy), PurchaseErrorModule (copy), FFlagEnableInExperiencePurchaseModalMetricsModule (copy), TrackInExperiencePurchaseStartModule (copy), FFlagUnifiedPurchaseOptimizeTTIMarketplace (copy), FFlagRefreshPriceOnRetryAfterUpsellModule (copy), FFlagEnableFetchCartPricingDuringInExperience (copy), FetchCartPricingModule (copy), FFlagAXFetchCartPricingDuringInExperienceExposure (copy), IXPServiceWrapper (copy), FStringAXFetchCartPricingDuringInExperienceLayerName (copy), PromiseModule (copy), GetBundleDetailsModule (copy), Players (copy), GetBalanceInfoModule (copy), GetIsAlreadyOwnedModule (copy), GetUnifiedPurchaseFlowEligibilityModule (copy), GetRobloxSubscriptionProductsFunction (copy), ApplyRefreshedPriceModule (copy), ResolveBundlePromptStateModule (copy), GetProductPurchasableDetailsModule (copy)
+	return ThunkModule.new(script.Name, list, function(p7, p8)
 		-- upvalues: NetworkModule (upval), ExternalSettingsModule (upval), HasPendingRequestModule (upval), p6 (copy), BuildProductPayloadFromInitiateArgsModule (upval), p1 (copy), p2 (copy), p3 (copy), CollectibleItemId (copy), CollectibleItemInstanceId (copy), p4 (copy), p5 (copy), SetProductPayloadModule (upval), FFlagEnablePurchaseFlowUUIDMigrationModule (upval), HttpService (upval), SetPurchaseFlowUUIDModule (upval), LoggingProtocolModule (upval), PurchaseFlowUUIDTelemetryModule (upval), RequestBundlePurchaseModule (upval), ErrorOccurredModule (upval), PurchaseErrorModule (upval), FFlagEnableInExperiencePurchaseModalMetricsModule (upval), TrackInExperiencePurchaseStartModule (upval), FFlagUnifiedPurchaseOptimizeTTIMarketplace (upval), FFlagRefreshPriceOnRetryAfterUpsellModule (upval), FFlagEnableFetchCartPricingDuringInExperience (upval), FetchCartPricingModule (upval), FFlagAXFetchCartPricingDuringInExperienceExposure (upval), IXPServiceWrapper (upval), FStringAXFetchCartPricingDuringInExperienceLayerName (upval), PromiseModule (upval), GetBundleDetailsModule (upval), Players (upval), GetBalanceInfoModule (upval), GetIsAlreadyOwnedModule (upval), GetUnifiedPurchaseFlowEligibilityModule (upval), GetRobloxSubscriptionProductsFunction (upval), ApplyRefreshedPriceModule (upval), ResolveBundlePromptStateModule (upval), GetProductPurchasableDetailsModule (upval)
 		local v1 = p8[NetworkModule]
 		local v2 = p8[ExternalSettingsModule]
@@ -139,6 +136,8 @@ return function(p1, p2, p3, CollectibleItemId, CollectibleItemInstanceId, p4, p5
 				p7:dispatch(ErrorOccurredModule(PurchaseErrorModule.NotForSale))
 			elseif FFlagUnifiedPurchaseOptimizeTTIMarketplace then
 				p7:dispatch(ResolveBundlePromptStateModule(nil, Result.bundleDetails, Result.accountInfo, Result.balanceInfo, v5, Result.alreadyOwned, Result.isUserEligibleForUnifiedPurchaseFlow, Result.robloxSubscriptionProducts))
+				
+				return
 			else
 				GetProductPurchasableDetailsModule(v1, Result.bundleDetails.product.id):andThen(function(Result1)
 					-- upvalues: p7 (upval), ResolveBundlePromptStateModule (upval), Result (copy), v5 (ref)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 17.6ms ]]
-
-local ChromeShared = script:FindFirstAncestor("ChromeShared")
+﻿local ChromeShared = script:FindFirstAncestor("ChromeShared")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
@@ -28,13 +25,12 @@ local IXPServiceWrapper = require(CorePackages.Workspace.Packages.IxpServiceWrap
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local UseCursorFunction = FoundationModule.Hooks.useCursor
 local ServiceModule = require(ChromeShared.Service)
-local ChromeModule = require(CorePackages.Workspace.Packages.Chrome)
 local ViewportUtilModule = require(ChromeShared.Service.ViewportUtil)
 local ConstantsModule = require(ChromeShared.Unibar.Constants)
 local MenuIconContextModule = if FFlagEnableConsoleExpControls then require(ChromeShared.Parent.Parent.TopBar.Components.MenuIconContext) else nil
 local SubMenuContextModule = require(ChromeShared.Unibar.SubMenuContext)
 local MenuTrailingBadgeModule = if FFlagEnableMenuTrailingBadge then require(ChromeShared.Unibar.MenuTrailingBadge) else nil
-local UnibarStyle = ChromeModule.UnibarStyle
+local UnibarStyle = require(CorePackages.Workspace.Packages.Chrome).UnibarStyle
 local UserInputService = game:GetService("UserInputService")
 local UseChromeMenuItemsModule = require(ChromeShared.Hooks.useChromeMenuItems)
 local UseObservableValueModule = require(ChromeShared.Hooks.useObservableValue)
@@ -52,9 +48,9 @@ local Ancestors = {}
 
 local function isOverDisabledRow(Vector): boolean
 	-- upvalues: CoreGui (copy), Ancestors (copy)
-	for _, Value in CoreGui:GetGuiObjectsAtPosition(Vector.X, Vector.Y) do
-		for Ancestor in Ancestors do
-			if Value == Ancestor or Value:IsDescendantOf(Ancestor) then
+	for _, value in CoreGui:GetGuiObjectsAtPosition(Vector.X, Vector.Y) do
+		for ancestor in Ancestors do
+			if value == ancestor or value:IsDescendantOf(ancestor) then
 				return true
 			end
 		end
@@ -68,38 +64,38 @@ local v1 = nil
 function MenuRow(Integration)
 	-- upvalues: UseStyleFunction (copy), FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule (copy), ReactModule (copy), SubMenuContextModule (copy), FFlagEnableConsoleExpControls (copy), MenuIconContextModule (copy), ControlState (copy), FFlagEnableMenuTrailingBadge (copy), FFlagAllowGrayUnsupportedFeatures (copy), Ancestors (copy), ServiceModule (copy), GuiService (copy), StyledTextLabel (copy), IconHostModule (copy), MenuTrailingBadgeModule (copy), IsInExperienceUIVREnabled (copy), InExperienceUIVRIXP (copy), UIManager (ref), Interactable (copy), UseCursorFunction (copy), RoundedSlot (copy), FixChromeIntegrationLayoutBug (copy)
 	local Theme = UseStyleFunction().Theme
-	local Properties = { Transparency = 1, Color = Color3.new(0, 0, 0) }
-	local IconSize = nil
-	local SubMenuRowHeight = nil
-	local SubmenuRowLabelFont = nil
-	local SubmenuPaddingLeft = nil
-	local SubmenuRowCornerRadius = nil
-	local SubmenuPaddingRight = nil
-	local SubmenuRowPadding = nil
+	local config = { Transparency = 1, Color = Color3.new(0, 0, 0) }
+	local ICONSIZE = nil
+	local SUBMENUROWHEIGHT = nil
+	local SUBMENUROWLABELFONT = nil
+	local SUBMENUPADDINGLEFT = nil
+	local SUBMENUROWCORNERRADIUS = nil
+	local SUBMENUPADDINGRIGHT = nil
+	local SUBMENUROWPADDING = nil
 	
 	if FFlagTokenizeUnibarConstantsWithStyleProvider then
 		local UseResult = UnibarStyle.use()
-		IconSize = UseResult.ICON_SIZE
-		SubMenuRowHeight = UseResult.SUB_MENU_ROW_HEIGHT
-		SubmenuPaddingLeft = UseResult.SUBMENU_PADDING_LEFT
-		SubmenuPaddingRight = UseResult.SUBMENU_PADDING_RIGHT
-		SubmenuRowLabelFont = UseResult.SUBMENU_ROW_LABEL_FONT
-		SubmenuRowPadding = UseResult.SUBMENU_ROW_PADDING
-		SubmenuRowCornerRadius = UseResult.SUBMENU_ROW_CORNER_RADIUS
+		ICONSIZE = UseResult.ICON_SIZE
+		SUBMENUROWHEIGHT = UseResult.SUB_MENU_ROW_HEIGHT
+		SUBMENUPADDINGLEFT = UseResult.SUBMENU_PADDING_LEFT
+		SUBMENUPADDINGRIGHT = UseResult.SUBMENU_PADDING_RIGHT
+		SUBMENUROWLABELFONT = UseResult.SUBMENU_ROW_LABEL_FONT
+		SUBMENUROWPADDING = UseResult.SUBMENU_ROW_PADDING
+		SUBMENUROWCORNERRADIUS = UseResult.SUBMENU_ROW_CORNER_RADIUS
 	else
-		IconSize = ConstantsModule.ICON_SIZE
-		SubMenuRowHeight = ConstantsModule.SUB_MENU_ROW_HEIGHT
-		SubmenuPaddingLeft = ConstantsModule.SUBMENU_PADDING_LEFT
-		SubmenuPaddingRight = ConstantsModule.SUBMENU_PADDING_RIGHT
-		SubmenuRowLabelFont = ConstantsModule.SUBMENU_ROW_LABEL_FONT
-		SubmenuRowPadding = ConstantsModule.SUBMENU_ROW_PADDING
-		SubmenuRowCornerRadius = ConstantsModule.SUBMENU_ROW_CORNER_RADIUS
+		ICONSIZE = ConstantsModule.ICON_SIZE
+		SUBMENUROWHEIGHT = ConstantsModule.SUB_MENU_ROW_HEIGHT
+		SUBMENUPADDINGLEFT = ConstantsModule.SUBMENU_PADDING_LEFT
+		SUBMENUPADDINGRIGHT = ConstantsModule.SUBMENU_PADDING_RIGHT
+		SUBMENUROWLABELFONT = ConstantsModule.SUBMENU_ROW_LABEL_FONT
+		SUBMENUROWPADDING = ConstantsModule.SUBMENU_ROW_PADDING
+		SUBMENUROWCORNERRADIUS = ConstantsModule.SUBMENU_ROW_CORNER_RADIUS
 	end
 	local UseContextResult = ReactModule.useContext(SubMenuContextModule)
 	local UseContextResult1 = if FFlagEnableConsoleExpControls then ReactModule.useContext(MenuIconContextModule) else nil
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Properties)
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(config)
 	local UseResult = ReactModule.useCallback(function(_, Hover)
-		-- upvalues: ControlState (upval), UseBindingResult2 (copy), Theme (copy), Properties (copy)
+		-- upvalues: ControlState (upval), UseBindingResult2 (copy), Theme (copy), config (copy)
 		if Hover == ControlState.Pressed then
 			UseBindingResult2(Theme.BackgroundOnPress)
 			
@@ -107,8 +103,10 @@ function MenuRow(Integration)
 		end
 		if Hover == ControlState.Hover then
 			UseBindingResult2(Theme.BackgroundOnHover)
+			
+			return
 		else
-			UseBindingResult2(Properties)
+			UseBindingResult2(config)
 		end
 	end)
 	local MenuTrailingBadgeConfig = if FFlagEnableMenuTrailingBadge then Integration.integration.menuTrailingBadgeConfig else nil
@@ -132,38 +130,17 @@ function MenuRow(Integration)
 			end
 		end, { IsIsDisabled })
 	end
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: FFlagAllowGrayUnsupportedFeatures (upval), IsIsDisabled (copy), Integration (copy), FFlagEnableConsoleExpControls (upval), ServiceModule (upval), GuiService (upval)
-		if FFlagAllowGrayUnsupportedFeatures and IsIsDisabled then
-			if Integration.integration.disabledActivated then
-				Integration.integration.disabledActivated(Integration.integration)
-			end
-		elseif FFlagEnableConsoleExpControls then
-			ServiceModule:disableFocusNav()
-			GuiService.SelectedCoreObject = nil
-			ServiceModule:setShortcutBar(nil)
-			ServiceModule:selectedItem():set(nil)
-			Integration.activated()
-		else
-			Integration.activated()
-		end
-	end, if FFlagAllowGrayUnsupportedFeatures then {
-		Integration.id,
-		Integration.activated,
-		Integration.integration,
-		IsIsDisabled
-	} else { Integration.id })
 	local Element = ReactModule.createElement(StyledTextLabel, {
 		lineHeight = 1,
 		fluidSizing = true,
 		richText = true,
-		size = if FFlagEnableMenuTrailingBadge then UDim2.fromScale(1, 1) else UDim2.new(1, -IconSize - SubmenuPaddingLeft - SubmenuPaddingRight, 1, 0),
-		fontStyle = SubmenuRowLabelFont,
+		size = if FFlagEnableMenuTrailingBadge then UDim2.fromScale(1, 1) else UDim2.new(1, -ICONSIZE - SUBMENUPADDINGLEFT - SUBMENUPADDINGRIGHT, 1, 0),
+		fontStyle = SUBMENUROWLABELFONT,
 		colorStyle = if UseContextResult then {
 			Color = Theme.TextEmphasis.Color,
-			Transparency = UseContextResult:map(function(A: number): number
+			Transparency = UseContextResult:map(function(p1: number): number
 				-- upvalues: FFlagAllowGrayUnsupportedFeatures (upval), IsIsDisabled (copy)
-				return if FFlagAllowGrayUnsupportedFeatures and IsIsDisabled then 1 - A * 0.5 else 1 - A
+				return if FFlagAllowGrayUnsupportedFeatures and IsIsDisabled then 1 - p1 * 0.5 else 1 - p1
 			end)
 		} elseif FFlagAllowGrayUnsupportedFeatures and IsIsDisabled then {
 			Color = Theme.TextEmphasis.Color,
@@ -175,14 +152,14 @@ function MenuRow(Integration)
 	})
 	local Element1 = ReactModule.createElement(ReactModule.Fragment, nil, {
 		UIPadding = ReactModule.createElement("UIPadding", {
-			PaddingLeft = UDim.new(0, SubmenuPaddingLeft),
-			PaddingRight = UDim.new(0, SubmenuPaddingRight)
+			PaddingLeft = UDim.new(0, SUBMENUPADDINGLEFT),
+			PaddingRight = UDim.new(0, SUBMENUPADDINGRIGHT)
 		}),
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
-			Padding = UDim.new(0, SubmenuRowPadding)
+			Padding = UDim.new(0, SUBMENUROWPADDING)
 		}),
 		IconHost = ReactModule.createElement(IconHostModule, { disableButtonBehaviors = true, integration = Integration }),
 		Label = if FFlagEnableMenuTrailingBadge then ReactModule.createElement("Frame", {
@@ -198,10 +175,9 @@ function MenuRow(Integration)
 			config = MenuTrailingBadgeConfig
 		}) else nil
 	})
-	local AdditionalCameraScaleIfNeeded = if IsInExperienceUIVREnabled and not InExperienceUIVRIXP:isSpatialUIScalingFixEnabled() then UIManager.getInstance():getAdditionalCameraScaleIfNeeded() else 1
 	
 	return ReactModule.createElement(Interactable, {
-		Size = UDim2.new(1, 0, 0, SubMenuRowHeight * AdditionalCameraScaleIfNeeded),
+		Size = UDim2.new(1, 0, 0, SUBMENUROWHEIGHT * (if IsInExperienceUIVREnabled and not InExperienceUIVRIXP:isSpatialUIScalingFixEnabled() then UIManager.getInstance():getAdditionalCameraScaleIfNeeded() else 1)),
 		BorderSizePixel = 0,
 		BackgroundTransparency = UseBindingResult:map(function(p1)
 			return p1.Transparency
@@ -210,13 +186,36 @@ function MenuRow(Integration)
 			return p1.Color
 		end),
 		SelectionImageObject = UseCursorFunction(RoundedSlot),
-		[ReactModule.Event.Activated] = UseResult1,
+		[ReactModule.Event.Activated] = ReactModule.useCallback(function()
+			-- upvalues: FFlagAllowGrayUnsupportedFeatures (upval), IsIsDisabled (copy), Integration (copy), FFlagEnableConsoleExpControls (upval), ServiceModule (upval), GuiService (upval)
+			if FFlagAllowGrayUnsupportedFeatures and IsIsDisabled then
+				if Integration.integration.disabledActivated then
+					Integration.integration.disabledActivated(Integration.integration)
+				end
+				return
+			elseif FFlagEnableConsoleExpControls then
+				ServiceModule:disableFocusNav()
+				GuiService.SelectedCoreObject = nil
+				ServiceModule:setShortcutBar(nil)
+				ServiceModule:selectedItem():set(nil)
+				Integration.activated()
+				
+				return
+			else
+				Integration.activated()
+			end
+		end, if FFlagAllowGrayUnsupportedFeatures then {
+			Integration.id,
+			Integration.activated,
+			Integration.integration,
+			IsIsDisabled
+		} else { Integration.id }),
 		ref = if FFlagAllowGrayUnsupportedFeatures then UseRefResult else nil,
 		LayoutOrder = Integration.order,
 		onStateChanged = UseResult,
 		NextSelectionLeft = if FFlagEnableConsoleExpControls then UseContextResult1.menuIconRef else nil
 	}, {
-		UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, SubmenuRowCornerRadius) }),
+		UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, SUBMENUROWCORNERRADIUS) }),
 		RowLabel = if FixChromeIntegrationLayoutBug then ReactModule.createElement("Frame", {
 			BorderSizePixel = 0,
 			BackgroundTransparency = 1,
@@ -237,40 +236,40 @@ function SubMenu(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseObservableValueModuleResult = UseObservableValueModule(ViewportUtilModule.screenSize)
 	local UseTopbarInsetHeightModuleResult: number = UseTopbarInsetHeightModule()
-	local UnibarLeftMargin = nil
-	local UnibarEndPadding = nil
-	local IconCellWidth = nil
-	local SubmenuBottomPadding = nil
-	local SubMenuRowHeight = nil
-	local SubmenuCornerRadius = nil
+	local UNIBARLEFTMARGIN = nil
+	local UNIBARENDPADDING = nil
+	local ICONCELLWIDTH = nil
+	local SUBMENUBOTTOMPADDING = nil
+	local SUBMENUROWHEIGHT = nil
+	local SUBMENUCORNERRADIUS = nil
 	
 	if FFlagTokenizeUnibarConstantsWithStyleProvider then
 		local UseResult = UnibarStyle.use()
-		UnibarLeftMargin = UseResult.UNIBAR_LEFT_MARGIN
-		IconCellWidth = UseResult.ICON_CELL_WIDTH
-		UnibarEndPadding = UseResult.UNIBAR_END_PADDING
-		SubMenuRowHeight = UseResult.SUB_MENU_ROW_HEIGHT
-		SubmenuCornerRadius = UseResult.SUBMENU_CORNER_RADIUS
-		SubmenuBottomPadding = UseResult.SUBMENU_BOTTOM_PADDING
+		UNIBARLEFTMARGIN = UseResult.UNIBAR_LEFT_MARGIN
+		ICONCELLWIDTH = UseResult.ICON_CELL_WIDTH
+		UNIBARENDPADDING = UseResult.UNIBAR_END_PADDING
+		SUBMENUROWHEIGHT = UseResult.SUB_MENU_ROW_HEIGHT
+		SUBMENUCORNERRADIUS = UseResult.SUBMENU_CORNER_RADIUS
+		SUBMENUBOTTOMPADDING = UseResult.SUBMENU_BOTTOM_PADDING
 	else
-		UnibarLeftMargin = ConstantsModule.UNIBAR_LEFT_MARGIN
-		IconCellWidth = ConstantsModule.ICON_CELL_WIDTH
-		UnibarEndPadding = ConstantsModule.UNIBAR_END_PADDING
-		SubMenuRowHeight = ConstantsModule.SUB_MENU_ROW_HEIGHT
-		SubmenuCornerRadius = ConstantsModule.SUBMENU_CORNER_RADIUS
-		SubmenuBottomPadding = ConstantsModule.SUBMENU_BOTTOM_PADDING
+		UNIBARLEFTMARGIN = ConstantsModule.UNIBAR_LEFT_MARGIN
+		ICONCELLWIDTH = ConstantsModule.ICON_CELL_WIDTH
+		UNIBARENDPADDING = ConstantsModule.UNIBAR_END_PADDING
+		SUBMENUROWHEIGHT = ConstantsModule.SUB_MENU_ROW_HEIGHT
+		SUBMENUCORNERRADIUS = ConstantsModule.SUBMENU_CORNER_RADIUS
+		SUBMENUBOTTOMPADDING = ConstantsModule.SUBMENU_BOTTOM_PADDING
 	end
-	local ScaledSubMenuRowHeight = SubMenuRowHeight * 0.5
+	local ScaledSUBMENUROWHEIGHT = SUBMENUROWHEIGHT * 0.5
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), GuiService (upval), ServiceModule (upval), FFlagEnableConsoleExpControls (upval), UserInputService (upval), GamepadUtils (upval)
-		local function moveLeft() --[[ Line: 339 | Recovered 1 call inlined by the compiler ]]
+		local function _()
 			-- upvalues: UseRefResult (upval), GuiService (upval), ServiceModule (upval)
 			if UseRefResult.current and UseRefResult.current:IsAncestorOf(GuiService.SelectedCoreObject) then
 				ServiceModule:setSelectedByOffset(-1)
 			end
 		end
 		
-		local function moveRight()
+		local _ = function()
 			-- upvalues: UseRefResult (upval), GuiService (upval), ServiceModule (upval)
 			if UseRefResult.current and UseRefResult.current:IsAncestorOf(GuiService.SelectedCoreObject) then
 				ServiceModule:setSelectedByOffset(1)
@@ -278,13 +277,15 @@ function SubMenu(p1)
 		end
 		
 		local InputChangedConnection = if FFlagEnableConsoleExpControls then UserInputService.InputChanged:Connect(function(_)
-			-- upvalues: UserInputService (upval), GamepadUtils (upval), UseRefResult (upval), GuiService (upval), ServiceModule (upval), moveLeft (copy)
+			-- upvalues: UserInputService (upval), GamepadUtils (upval), UseRefResult (upval), GuiService (upval), ServiceModule (upval)
 			for _, Input in UserInputService:GetGamepadState(Enum.UserInputType.Gamepad1) do
 				if Input.KeyCode == Enum.KeyCode.Thumbstick1 then
 					local X: number = GamepadUtils.normalizeStickByDeadzone(Vector2.new(Input.Position.X, Input.Position.Y)).X
 					
 					if X < -0.5 then
-						moveLeft()
+						if UseRefResult.current and UseRefResult.current:IsAncestorOf(GuiService.SelectedCoreObject) then
+							ServiceModule:setSelectedByOffset(-1)
+						end
 					elseif X > 0.5 and (UseRefResult.current and UseRefResult.current:IsAncestorOf(GuiService.SelectedCoreObject)) then
 						ServiceModule:setSelectedByOffset(1)
 					end
@@ -298,6 +299,8 @@ function SubMenu(p1)
 			if KeyCode == Enum.KeyCode.Left or KeyCode == Enum.KeyCode.DPadLeft then
 				if UseRefResult.current and UseRefResult.current:IsAncestorOf(GuiService.SelectedCoreObject) then
 					ServiceModule:setSelectedByOffset(-1)
+					
+					return
 				end
 			elseif (KeyCode == Enum.KeyCode.Right or KeyCode == Enum.KeyCode.DPadRight) and (UseRefResult.current and UseRefResult.current:IsAncestorOf(GuiService.SelectedCoreObject)) then
 				ServiceModule:setSelectedByOffset(1)
@@ -319,18 +322,18 @@ function SubMenu(p1)
 			IXPServiceWrapper:LogFlagLinkedUserLayerExposure(AvatarSwitcherIXPLayer)
 		end, {})
 	end
-	local NewUseTopbarInsetHeightModuleResult = UseTopbarInsetHeightModuleResult + IconCellWidth
-	local ScaledSubMenuRowHeight1: number = if p1 and p1.items then SubMenuRowHeight * #p1.items else 0
-	local ScaledScaledSubMenuRowHeight = ScaledSubMenuRowHeight1 * (if IsInExperienceUIVREnabled and not InExperienceUIVRIXP:isSpatialUIScalingFixEnabled() then UIManager.getInstance():getAdditionalCameraScaleIfNeeded() else 1)
-	local Y = if p1.panelSize then p1.panelSize.Y else ScaledScaledSubMenuRowHeight
+	local NewUseTopbarInsetHeightModuleResult = UseTopbarInsetHeightModuleResult + ICONCELLWIDTH
+	local ScaledSUBMENUROWHEIGHT1: number = if p1 and p1.items then SUBMENUROWHEIGHT * #p1.items else 0
+	local ScaledScaledSUBMENUROWHEIGHT = ScaledSUBMENUROWHEIGHT1 * (if IsInExperienceUIVREnabled and not InExperienceUIVRIXP:isSpatialUIScalingFixEnabled() then UIManager.getInstance():getAdditionalCameraScaleIfNeeded() else 1)
+	local Y = if p1.panelSize then p1.panelSize.Y else ScaledScaledSUBMENUROWHEIGHT
 	local IsSpatial = IsInExperienceUIVREnabled and IsSpatialFunction()
-	local Smallest: number = if IsSpatial then math.min(ScaledScaledSubMenuRowHeight, Y) else math.min(UseObservableValueModuleResult.Y - NewUseTopbarInsetHeightModuleResult, ScaledSubMenuRowHeight1)
+	local Smallest: number = if IsSpatial then math.min(ScaledScaledSUBMENUROWHEIGHT, Y) else math.min(UseObservableValueModuleResult.Y - NewUseTopbarInsetHeightModuleResult, ScaledSUBMENUROWHEIGHT1)
 	
-	if not IsSpatial and UseObservableValueModuleResult.Y - NewUseTopbarInsetHeightModuleResult < ScaledSubMenuRowHeight1 then
-		local FlooredY = math.floor((UseObservableValueModuleResult.Y - NewUseTopbarInsetHeightModuleResult) / SubMenuRowHeight)
-		Smallest = if SubMenuRowHeight * FlooredY + ScaledSubMenuRowHeight <= UseObservableValueModuleResult.Y - NewUseTopbarInsetHeightModuleResult then SubMenuRowHeight * FlooredY + ScaledSubMenuRowHeight else SubMenuRowHeight * FlooredY - ScaledSubMenuRowHeight
+	if not IsSpatial and UseObservableValueModuleResult.Y - NewUseTopbarInsetHeightModuleResult < ScaledSUBMENUROWHEIGHT1 then
+		local Floored = math.floor((UseObservableValueModuleResult.Y - NewUseTopbarInsetHeightModuleResult) / SUBMENUROWHEIGHT)
+		Smallest = if SUBMENUROWHEIGHT * Floored + ScaledSUBMENUROWHEIGHT <= UseObservableValueModuleResult.Y - NewUseTopbarInsetHeightModuleResult then SUBMENUROWHEIGHT * Floored + ScaledSUBMENUROWHEIGHT else SUBMENUROWHEIGHT * Floored - ScaledSUBMENUROWHEIGHT
 	end
-	local Data = {
+	local config = {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -338,45 +341,45 @@ function SubMenu(p1)
 			SortOrder = Enum.SortOrder.LayoutOrder
 		}),
 		UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-			MinSize = if UserGameSettings.ReducedMotion or not p1.menuTransition then Vector2.new(0, Smallest) else p1.menuTransition:map(function(Scale): Vector2
+			MinSize = if UserGameSettings.ReducedMotion or not p1.menuTransition then Vector2.new(0, Smallest) else p1.menuTransition:map(function(p2): Vector2
 				-- upvalues: Smallest (ref)
-				return Vector2.new(0, Smallest * Scale)
+				return Vector2.new(0, Smallest * p2)
 			end)
 		}),
 		BottomPadding = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 10000,
-			Size = UDim2.new(0, 0, 0, SubmenuBottomPadding)
+			Size = UDim2.new(0, 0, 0, SUBMENUBOTTOMPADDING)
 		})
 	}
 	
-	for _, Item in p1.items do
-		Data[Item.id] = ReactModule.createElement(MenuRow, Item)
+	for _, item in p1.items do
+		config[item.id] = ReactModule.createElement(MenuRow, item)
 	end
 	local UseMappedObservableValueModuleResult = UseMappedObservableValueModule(ServiceModule:orderAlignment(), isLeft)
 	local ScaledTransparency = UseStyleResult.Theme.BackgroundUIContrast.Transparency * UseStyleResult.Settings.PreferredTransparency
 	
 	return ReactModule.createElement("Frame", {
-		Size = if IsSpatial then UDim2.new(1, 0, 0, if IsSpatial then math.min(ScaledScaledSubMenuRowHeight, Y) else ScaledScaledSubMenuRowHeight) else UDim2.new(0, IconCellWidth * 4 + UnibarLeftMargin + UnibarEndPadding * 2, 0, 0),
+		Size = if IsSpatial then UDim2.new(1, 0, 0, if IsSpatial then math.min(ScaledScaledSUBMENUROWHEIGHT, Y) else ScaledScaledSUBMENUROWHEIGHT) else UDim2.new(0, ICONCELLWIDTH * 4 + UNIBARLEFTMARGIN + UNIBARENDPADDING * 2, 0, 0),
 		AnchorPoint = if IsSpatial then Vector2.new(0, 1) elseif UseMappedObservableValueModuleResult then Vector2.zero else Vector2.new(1, 0),
-		Position = if IsSpatial then UDim2.new(0, 0, 1, 0) else UDim2.new(0, -UseTopbarInsetHeightModuleResult - 2 + UnibarLeftMargin, 0, 0),
+		Position = if IsSpatial then UDim2.new(0, 0, 1, 0) else UDim2.new(0, -UseTopbarInsetHeightModuleResult - 2 + UNIBARLEFTMARGIN, 0, 0),
 		BackgroundColor3 = Theme.BackgroundUIContrast.Color,
-		BackgroundTransparency = if p1.menuTransition then p1.menuTransition:map(function(A: number): number
+		BackgroundTransparency = if p1.menuTransition then p1.menuTransition:map(function(p2: number): number
 			-- upvalues: ScaledTransparency (copy)
-			return ScaledTransparency + (1 - ScaledTransparency) * (1 - A)
+			return ScaledTransparency + (1 - ScaledTransparency) * (1 - p2)
 		end) else ScaledTransparency,
 		AutomaticSize = if IsSpatial then nil else Enum.AutomaticSize.Y,
 		ref = UseRefResult,
 		SelectionGroup = if FFlagEnableConsoleExpControls then true else nil,
 		SelectionBehaviorDown = if FFlagEnableConsoleExpControls then Enum.SelectionBehavior.Stop else nil
 	}, {
-		UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, SubmenuCornerRadius) }),
+		UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, SUBMENUCORNERRADIUS) }),
 		ScrollingFrame = ReactModule.createElement(VerticalScrollView, {
 			selectable = false,
 			size = UDim2.new(1, 0, 1, 0),
-			canvasSizeY = UDim.new(0, if IsSpatial then ScaledScaledSubMenuRowHeight else ScaledSubMenuRowHeight1),
+			canvasSizeY = UDim.new(0, if IsSpatial then ScaledScaledSUBMENUROWHEIGHT else ScaledSUBMENUROWHEIGHT1),
 			scrollBarType = ScrollBarType.Compact
-		}, Data)
+		}, config)
 	})
 end
 
@@ -450,9 +453,9 @@ return function(p2)
 	end, { UseObservableValueModuleResult })
 	
 	if UseObservableValueModuleResult and UseChromeMenuItemsModuleResult then
-		for _, Value in UseChromeMenuItemsModuleResult do
-			if UseObservableValueModuleResult == Value.id then
-				Children = Value.children
+		for _, value in UseChromeMenuItemsModuleResult do
+			if UseObservableValueModuleResult == value.id then
+				Children = value.children
 				break
 			end
 		end

@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.1ms ]]
-
-local SnapScroll = script:FindFirstAncestor("SnapScroll")
-local Parent = SnapScroll.Parent
+﻿local SnapScroll = script:FindFirstAncestor("SnapScroll")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
-local ReactModule = require(Parent.React)
+local ReactModule = require(SnapScroll.Parent.React)
 local SnapMathModule = require(SnapScroll.snapMath)
 local FFlagSnapScrollInputImprovementsModule = require(SnapScroll.Flags.FFlagSnapScrollInputImprovements)
 local FFlagSnapScrollOnSnapStartModule = require(SnapScroll.Flags.FFlagSnapScrollOnSnapStart)
@@ -27,7 +23,7 @@ local function isShown(ScrollingFrame)
 	return false
 end
 
-local function isWithinFrame(Frame: Frame, Vector): boolean
+local function _(Frame: Frame, Vector): boolean
 	-- upvalues: isShown (copy)
 	if isShown(Frame) then
 		local AbsolutePosition = Frame.AbsolutePosition
@@ -67,7 +63,7 @@ return function(Current)
 		springFromGesture = false
 	}) else nil
 	local UseRefResult15 = ReactModule.useRef(0)
-	local UseRefResult16 = ReactModule.useRef(-math.huge)
+	local UseRefResult16 = ReactModule.useRef(-1e999)
 	local UseResult = ReactModule.useCallback(function(ScrollFrame, Y)
 		-- upvalues: UseRefResult10 (copy)
 		UseRefResult10.current = Y
@@ -119,6 +115,8 @@ return function(Current)
 			ScrollingFrame:ResetScrollVelocity()
 			UseResult(ScrollingFrame, OffsetForIndexResult)
 			UseResult1(ClampIndexResult)
+			
+			return
 		else
 			UseRefResult8.current = ScrollingFrame.CanvasPosition.Y
 			UseRefResult9.current = Current
@@ -131,7 +129,7 @@ return function(Current)
 					return
 				end
 				ScrollingFrame:ResetScrollVelocity()
-				local StepSpringResult, StepSpringResult2 = SnapMathModule.stepSpring(UseRefResult8.current, UseRefResult9.current, OffsetForIndexResult, math.min(DeltaTime, 1 / 30), UseRefResult.current.springFrequency or 3)
+				local StepSpringResult, StepSpringResult2 = SnapMathModule.stepSpring(UseRefResult8.current, UseRefResult9.current, OffsetForIndexResult, math.min(DeltaTime, 0.03333333333333333), UseRefResult.current.springFrequency or 3)
 				UseRefResult8.current = StepSpringResult
 				UseRefResult9.current = StepSpringResult2
 				
@@ -139,6 +137,8 @@ return function(Current)
 					UseResult2()
 					UseResult(ScrollingFrame, OffsetForIndexResult)
 					UseResult1(ClampIndexResult)
+					
+					return
 				else
 					UseResult(ScrollingFrame, StepSpringResult)
 				end
@@ -153,8 +153,10 @@ return function(Current)
 		-- upvalues: UseRefResult (copy), SnapMathModule (upval), UseResult3 (copy)
 		local Current = UseRefResult.current
 		
-		if not (Current.distanceBetweenItemStarts <= 0) then
+		if Current.distanceBetweenItemStarts > 0 then
 			UseResult3(SnapMathModule.resolveReleaseIndex(p1, p2, p3, Current.distanceBetweenItemStarts, Current.count, Current.releaseConfig, p4, p5), p3)
+			
+			return
 		end
 	end, { UseResult3 })
 	ReactModule.useLayoutEffect(function()
@@ -188,6 +190,8 @@ return function(Current)
 		
 		if (not UseRefResult12.current or IsNotScrollingFrameMatch) and (not IsClampIndexResultMatch or IsNotDistanceBetweenItemStartsMatch) then
 			UseResult3(ClampIndexResult, 0, true)
+			
+			return
 		end
 	end, {
 		ScrollingFrame,
@@ -227,10 +231,9 @@ return function(Current)
 						IsYBelow = false
 					end
 					if IsYBelow then
-						local NoNextEntry = next(UseRefResult11.current) == nil
 						UseRefResult11.current[Input] = true
 						
-						if NoNextEntry then
+						if next(UseRefResult11.current) == nil then
 							UseRefResult12.current = true
 							UseRefResult13.current = ScrollingFrame.CanvasPosition.Y
 							
@@ -241,6 +244,7 @@ return function(Current)
 							end
 							UseResult2()
 						end
+						return
 					end
 				end
 			end)
@@ -257,6 +261,8 @@ return function(Current)
 					local Current = UseRefResult14.current
 					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated, Current.interruptedTarget, Current.interruptedFromGesture)
 					Current.springFromGesture = true
+					
+					return
 				else
 					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated)
 				end
@@ -302,6 +308,7 @@ return function(Current)
 						if IsClockTimeAbove and Z ~= 0 then
 							UseResult3(UseRefResult1.current + (if Z > 0 then -1 else 1), 0)
 						end
+						return
 					end
 				end
 			end)
@@ -318,23 +325,24 @@ return function(Current)
 			if not ScrollingFrame then return end
 			UseRefResult11.current = {}
 			
-			local function isNativeScrolling() --[[ Line: 443 | Recovered 6 calls inlined by the compiler ]]
+			local function _()
 				-- upvalues: NativeScrollEnabled (upval), IsNativeScrollFollowsTouch (upval), UseRefResult11 (upval)
 				return NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
 			end
 			
-			local function applyNativeScrolling() --[[ Line: 448 | Recovered 4 calls inlined by the compiler ]]
-				-- upvalues: IsNativeScrollFollowsTouch (upval), ScrollingFrame (copy), NativeScrollEnabled (upval), UseRefResult11 (upval), isNativeScrolling (copy)
+			local _ = function()
+				-- upvalues: IsNativeScrollFollowsTouch (upval), ScrollingFrame (copy), NativeScrollEnabled (upval), UseRefResult11 (upval)
 				if IsNativeScrollFollowsTouch then
-					ScrollingFrame.ScrollingEnabled = isNativeScrolling()
+					ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
 				end
 			end
 			
-			
-			applyNativeScrolling()
+			if IsNativeScrollFollowsTouch then
+				ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
+			end
 			local Current = 0
 			
-			local function beginDrag() --[[ Line: 457 | Recovered 1 call inlined by the compiler ]]
+			local _ = function()
 				-- upvalues: UseRefResult12 (upval), UseRefResult13 (upval), ScrollingFrame (copy), Current (ref), UseRefResult15 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseRefResult7 (upval), UseRefResult1 (upval), UseResult2 (upval)
 				UseRefResult12.current = true
 				UseRefResult13.current = ScrollingFrame.CanvasPosition.Y
@@ -348,19 +356,21 @@ return function(Current)
 				UseResult2()
 			end
 			
-			local function settleDrag(p1)
+			local _ = function(p1)
 				-- upvalues: FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseResult5 (upval), UseRefResult13 (upval), ScrollingFrame (copy)
 				if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
 					local Current = UseRefResult14.current
 					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, p1, Current.interruptedTarget, Current.interruptedFromGesture)
 					Current.springFromGesture = true
+					
+					return
 				else
 					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, p1)
 				end
 			end
 			
 			local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
-				-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult11 (upval), IsNativeScrollFollowsTouch (upval), NativeScrollEnabled (upval), UseRefResult12 (upval), UseRefResult13 (upval), Current (ref), UseRefResult15 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseRefResult7 (upval), UseRefResult1 (upval), UseResult2 (upval), beginDrag (copy), isNativeScrolling (copy), applyNativeScrolling (copy)
+				-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult11 (upval), IsNativeScrollFollowsTouch (upval), NativeScrollEnabled (upval), UseRefResult12 (upval), UseRefResult13 (upval), Current (ref), UseRefResult15 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseRefResult7 (upval), UseRefResult1 (upval), UseResult2 (upval)
 				if Input.UserInputType == Enum.UserInputType.Touch then
 					local Position = Input.Position
 					local IsYBelow = nil
@@ -375,21 +385,37 @@ return function(Current)
 					if IsYBelow then
 						local NoNextEntry = next(UseRefResult11.current) == nil
 						UseRefResult11.current[Input] = true
-						applyNativeScrolling()
-						if NoNextEntry and isNativeScrolling() then
-							beginDrag()
+						
+						if IsNativeScrollFollowsTouch then
+							ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
 						end
+						if NoNextEntry and (NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil) then
+							UseRefResult12.current = true
+							UseRefResult13.current = ScrollingFrame.CanvasPosition.Y
+							Current = UseRefResult15.current
+							
+							if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
+								local Current1 = UseRefResult14.current
+								Current1.interruptedTarget = if UseRefResult7.current then UseRefResult1.current else nil
+								Current1.interruptedFromGesture = Current1.springFromGesture
+							end
+							UseResult2()
+						end
+						return
 					end
 				end
 			end)
 			local InputEndedConnection = UserInputService.InputEnded:Connect(function(Input)
-				-- upvalues: UseRefResult11 (upval), ScrollingFrame (copy), IsNativeScrollFollowsTouch (upval), NativeScrollEnabled (upval), UseRefResult12 (upval), Current (ref), UseRefResult15 (upval), UseResult3 (upval), UseRefResult1 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseResult5 (upval), UseRefResult13 (upval), isNativeScrolling (copy), applyNativeScrolling (copy)
+				-- upvalues: UseRefResult11 (upval), ScrollingFrame (copy), IsNativeScrollFollowsTouch (upval), NativeScrollEnabled (upval), UseRefResult12 (upval), Current (ref), UseRefResult15 (upval), UseResult3 (upval), UseRefResult1 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseResult5 (upval), UseRefResult13 (upval)
 				if not UseRefResult11.current[Input] then return end
 				UseRefResult11.current[Input] = nil
 				
 				if next(UseRefResult11.current) ~= nil then return end
 				local Negated = -ScrollingFrame:GetScrollVelocity().Y
-				applyNativeScrolling()
+				
+				if IsNativeScrollFollowsTouch then
+					ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
+				end
 				if not UseRefResult12.current then return end
 				UseRefResult12.current = false
 				
@@ -402,12 +428,14 @@ return function(Current)
 					local Current1 = UseRefResult14.current
 					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated, Current1.interruptedTarget, Current1.interruptedFromGesture)
 					Current1.springFromGesture = true
+					
+					return
 				else
 					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated)
 				end
 			end)
 			local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
-				-- upvalues: ScrollingFrame (copy), isShown (upval), NativeScrollEnabled (upval), IsNativeScrollFollowsTouch (upval), UseRefResult11 (upval), UseRefResult16 (upval), UseResult3 (upval), UseRefResult1 (upval), isNativeScrolling (copy)
+				-- upvalues: ScrollingFrame (copy), isShown (upval), NativeScrollEnabled (upval), IsNativeScrollFollowsTouch (upval), UseRefResult11 (upval), UseRefResult16 (upval), UseResult3 (upval), UseRefResult1 (upval)
 				if Input.UserInputType == Enum.UserInputType.MouseWheel then
 					local Position = Input.Position
 					local IsYBelow = nil
@@ -420,7 +448,7 @@ return function(Current)
 						IsYBelow = false
 					end
 					if IsYBelow then
-						if isNativeScrolling() then return end
+						if NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil then return end
 						local ClockTime = os.clock()
 						local IsClockTimeAbove = ClockTime - UseRefResult16.current > 0.3
 						UseRefResult16.current = ClockTime
@@ -429,18 +457,22 @@ return function(Current)
 						if IsClockTimeAbove and Z ~= 0 then
 							UseResult3(UseRefResult1.current + (if Z > 0 then -1 else 1), 0)
 						end
+						return
 					end
 				end
 			end)
 			
 			return function()
-				-- upvalues: InputBeganConnection (copy), InputEndedConnection (copy), InputChangedConnection (copy), UseRefResult11 (upval), UseRefResult12 (upval), IsNativeScrollFollowsTouch (upval), ScrollingFrame (copy), NativeScrollEnabled (upval), isNativeScrolling (copy), applyNativeScrolling (copy)
+				-- upvalues: InputBeganConnection (copy), InputEndedConnection (copy), InputChangedConnection (copy), UseRefResult11 (upval), UseRefResult12 (upval), IsNativeScrollFollowsTouch (upval), ScrollingFrame (copy), NativeScrollEnabled (upval)
 				InputBeganConnection:Disconnect()
 				InputEndedConnection:Disconnect()
 				InputChangedConnection:Disconnect()
 				UseRefResult11.current = {}
 				UseRefResult12.current = false
-				applyNativeScrolling()
+				
+				if IsNativeScrollFollowsTouch then
+					ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
+				end
 			end
 		end, {
 			ScrollingFrame, NativeScrollEnabled, IsNativeScrollFollowsTouch, UseResult5,
@@ -455,15 +487,19 @@ return function(Current)
 			local Current = UseRefResult10.current
 			local Y = ScrollingFrame.CanvasPosition.Y
 			
-			if not (UseRefResult12.current or UseRefResult7.current ~= nil or Current ~= nil and math.abs(Y - Current) < 0.5) then
+			if not UseRefResult12.current and UseRefResult7.current == nil and (Current == nil or math.abs(Y - Current) >= 0.5) then
 				UseRefResult15.current += 1
 				local Current1 = UseRefResult15.current
 				task.delay(0.15, function()
 					-- upvalues: Current1 (copy), UseRefResult15 (upval), UseRefResult12 (upval), UseRefResult (upval), UseResult5 (upval), SnapMathModule (upval), UseRefResult1 (upval), ScrollingFrame (upval)
 					if Current1 == UseRefResult15.current and not UseRefResult12.current then
 						UseResult5(SnapMathModule.offsetForIndex(UseRefResult1.current, UseRefResult.current.distanceBetweenItemStarts), ScrollingFrame.CanvasPosition.Y, 0)
+						
+						return
 					end
 				end)
+				
+				return
 			end
 		end)
 		

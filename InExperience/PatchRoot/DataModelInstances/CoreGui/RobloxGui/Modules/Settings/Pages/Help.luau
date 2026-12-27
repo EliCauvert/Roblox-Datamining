@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 19.4ms ]]
-
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 local TextService = game:GetService("TextService")
@@ -22,7 +19,7 @@ local NoFFlagResponsiveUnitsDeprecateTenFoot: boolean = require(RobloxGui.Module
 local IsSpatialFunction = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local NewResult = if IsInExperienceUIVREnabled then require(CorePackages.Workspace.Packages.InExperienceLocales).Localization.new(game:GetService("LocalizationService").RobloxLocaleId) else nil
 local HelpConstantsModule = if IsInExperienceUIVREnabled then require(RobloxGui.Modules.Settings.Resources.HelpConstants) else nil
-local function Initialize()
+v1 = (function()
 	-- upvalues: RobloxGui (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), UserInputService (copy), CreateFunction (copy), ThemeModule (copy), RobloxTranslatorModule (copy), CachedPolicyServiceModule (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), TextService (copy), UtilityModule (copy), GuiService (copy), HelpConstantsModule (copy), NewResult (ref), GameSettings (copy), Uiblox (copy), BuilderIconsModule (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	NewPage.HelpPages = {}
@@ -49,7 +46,7 @@ local function Initialize()
 			-- upvalues: CreateFunction (upval), ThemeModule (upval)
 			local Parent = CreateFunction("Frame")({
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1 / 3, -4, 0, 0),
+				Size = UDim2.new(0.3333333333333333, -4, 0, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				Name = "PCGroupFrame" .. tostring(Text)
 			})
@@ -158,7 +155,7 @@ local function Initialize()
 			[3] = { ["Drop Tool"] = "Backspace" },
 			[4] = { ["Use Tool"] = "Left Mouse Button" }
 		})
-		Accessories.Position = UDim2.new(1 / 3, 4, 0, 0)
+		Accessories.Position = UDim2.new(0.3333333333333333, 4, 0, 0)
 		Accessories.Parent = Parent
 		Accessories.LayoutOrder = 2
 		local List = {}
@@ -197,7 +194,7 @@ local function Initialize()
 			})
 		end
 		local Misc = createPCGroup("Misc", List)
-		Misc.Position = UDim2.new(2 / 3, 8, 0, 0)
+		Misc.Position = UDim2.new(0.6666666666666666, 8, 0, 0)
 		Misc.Parent = Parent
 		Misc.LayoutOrder = 3
 		local CameraMovement = createPCGroup("Camera Movement", {
@@ -223,7 +220,7 @@ local function Initialize()
 				Chat = UserInputService:GetStringForKeyCode(Enum.KeyCode.Slash)
 			}
 		})
-		MenuItems.Position = UDim2.new(1 / 3, 4, CharacterMovement.Size.Y.Scale, CharacterMovement.Size.Y.Offset + 50)
+		MenuItems.Position = UDim2.new(0.3333333333333333, 4, CharacterMovement.Size.Y.Scale, CharacterMovement.Size.Y.Offset + 50)
 		MenuItems.Parent = Parent
 		MenuItems.LayoutOrder = 5
 		Parent.Size = UDim2.new(Parent.Size.X.Scale, Parent.Size.X.Offset, 0, MenuItems.Size.Y.Offset + MenuItems.Position.Y.Offset)
@@ -265,15 +262,15 @@ local function Initialize()
 			})
 			Label.TextWrapped = true
 			local X = TextService:GetTextSize(Text, TextSizeResult, ThemeModule.font(Enum.Font.SourceSansBold, "Bold"), Vector2.new(0, 0)).X
-			local AbsoluteOffset = math.abs(Position.X.Offset)
+			local Magnitude = math.abs(Position.X.Offset)
 			
 			local function updateNameLabelSize()
-				-- upvalues: p2 (copy), Frame (copy), AbsoluteOffset (copy), Label (copy), TextSizeResult (upval), X (copy), FontSizeResult (upval)
-				local XDelta: number = p2 and Frame.AbsoluteSize.X / 2 + 30 - AbsoluteOffset or Frame.AbsoluteSize.X / 2 - 30 - AbsoluteOffset
+				-- upvalues: p2 (copy), Frame (copy), Magnitude (copy), Label (copy), TextSizeResult (upval), X (copy), FontSizeResult (upval)
+				local XDelta: number = p2 and Frame.AbsoluteSize.X / 2 + 30 - Magnitude or Frame.AbsoluteSize.X / 2 - 30 - Magnitude
 				Label.Size = UDim2.new(Label.Size.X.Scale, XDelta, Label.Size.Y.Scale, TextSizeResult * 2)
 				Label.TextScaled = false
 				
-				if not (XDelta < X) then
+				if XDelta >= X then
 					Label.FontSize = FontSizeResult
 				end
 			end
@@ -308,18 +305,18 @@ local function Initialize()
 		if NewPage.HelpPages.Touch then
 			local Touch = NewPage.HelpPageContents.Touch
 			
-			local function hideUneeded(p2)
+			local function _(p2)
 				-- upvalues: Touch (copy)
 				if p2 then
-					for i, Value in pairs(Touch) do
-						Value.Visible = not p2[i]
+					for i, value in pairs(Touch) do
+						value.Visible = not p2[i]
 					end
 				end
 			end
-			local Flags = nil
+			local config = nil
 			
 			if TouchMovementMode == Enum.TouchMovementMode.DynamicThumbstick or TouchMovementMode == Enum.TouchMovementMode.Default then
-				Flags = { MoveImageCTM = true }
+				config = { MoveImageCTM = true }
 				Touch.MoveLabel.Position = IsPortrait and UDim2.new(0.25, -Touch.MoveLabel.AbsoluteSize.x / 2, 0.75, -50) or UDim2.new(0.15, -Touch.MoveLabel.AbsoluteSize.x / 2, 0.85, -Touch.MoveLabel.AbsoluteSize.y)
 				Touch.JumpLabel.Position = IsPortrait and UDim2.new(0.75, -Touch.JumpLabel.AbsoluteSize.x / 2, 0.75, -50) or UDim2.new(0.85, -60, 0.85, -Touch.JumpLabel.AbsoluteSize.y)
 				Touch.RotateLabel.Position = IsPortrait and UDim2.new(1, -Touch.RotateLabel.AbsoluteSize.x - 20, 0.02, 0) or UDim2.new(0.85, -Touch.RotateLabel.AbsoluteSize.x / 2, 0.02, 0)
@@ -327,14 +324,14 @@ local function Initialize()
 				Touch.EquipLabel.Position = IsPortrait and UDim2.new(0.5, -60, 0.75, 50) or UDim2.new(0.5, -60, 0.64, 0)
 				Touch.ZoomLabel.Position = IsPortrait and UDim2.new(0, 20, 0.02, 0) or UDim2.new(0.15, -60, 0.02, 0)
 			elseif TouchMovementMode == Enum.TouchMovementMode.ClickToMove then
-				Flags = { MoveImageDTS = true, JumpLabel = true }
+				config = { MoveImageDTS = true, JumpLabel = true }
 				Touch.MoveLabel.Position = IsPortrait and UDim2.new(0.25, -Touch.MoveLabel.AbsoluteSize.x / 2, 0.5, 0) or UDim2.new(0.25, -Touch.MoveLabel.AbsoluteSize.x / 2, 0.5, 40)
 				Touch.RotateLabel.Position = IsPortrait and UDim2.new(1, -Touch.RotateLabel.AbsoluteSize.x - 20, 0.02, 0) or UDim2.new(0.5, -60, 0.02, 0)
 				Touch.UseToolLabel.Position = IsPortrait and UDim2.new(0.75, -Touch.UseToolLabel.AbsoluteSize.x / 2, 0.5, 0) or UDim2.new(0.85, -60, 0.02, 0)
 				Touch.EquipLabel.Position = IsPortrait and UDim2.new(0.5, -60, 0.75, 50) or UDim2.new(0.5, -60, 0.64, 0)
 				Touch.ZoomLabel.Position = IsPortrait and UDim2.new(0, 20, 0.02, 0) or UDim2.new(0.15, -60, 0.02, 0)
 			else
-				Flags = {
+				config = {
 					MoveImageDTS = true,
 					MoveImageCTM = true,
 					JumpImage = true
@@ -346,22 +343,18 @@ local function Initialize()
 				Touch.EquipLabel.Position = IsPortrait and UDim2.new(0.5, -60, 0.75, 50) or UDim2.new(0.5, -60, 0.64, 0)
 				Touch.ZoomLabel.Position = IsPortrait and UDim2.new(0, 20, 0.02, 0) or UDim2.new(0.15, -60, 0.02, 0)
 			end
-			for i, Value in pairs(Touch) do
-				Value.Visible = not Flags[i]
+			if config then
+				for i, value in pairs(Touch) do
+					value.Visible = not config[i]
+				end
 			end
 		end
 	end
 	
 	local function createTouchHelp(Parent)
 		-- upvalues: UtilityModule (upval), GuiService (upval), CreateFunction (upval), ThemeModule (upval)
-		local T = {}
 		local IsSmallTouchScreen = UtilityModule:IsSmallTouchScreen()
-		local YDelta = GuiService:GetScreenResolution().y - 350
-		
-		if IsSmallTouchScreen then
-			YDelta = GuiService:GetScreenResolution().y - 100
-		end
-		Parent.Size = UDim2.new(1, 0, 0, YDelta)
+		Parent.Size = UDim2.new(1, 0, 0, if IsSmallTouchScreen then GuiService:GetScreenResolution().y - 100 else GuiService:GetScreenResolution().y - 350)
 		
 		local function createTouchLabel(Text, Position, Size, Parent)
 			-- upvalues: CreateFunction (upval), ThemeModule (upval), IsSmallTouchScreen (copy)
@@ -407,7 +400,7 @@ local function Initialize()
 			return Parent1
 		end
 		
-		local function createTouchGestureImage(Name, Image, Position, Size, Parent)
+		local function _(Name, Image, Position, Size, Parent)
 			-- upvalues: CreateFunction (upval)
 			return (CreateFunction("ImageLabel")({
 				BackgroundTransparency = 1,
@@ -420,69 +413,71 @@ local function Initialize()
 			}))
 		end
 		
-		local A: number = if IsSmallTouchScreen then 0 else 30
-		T.MoveLabel = createTouchLabel("Move", UDim2.new(0.06, 0, 0.58, 0), UDim2.new(0, A + 77, 0, 25), Parent)
-		T.MoveImageDTS = CreateFunction("ImageLabel")({
+		local v2: number = if IsSmallTouchScreen then 0 else 30
+		local config = {
+			MoveLabel = createTouchLabel("Move", UDim2.new(0.06, 0, 0.58, 0), UDim2.new(0, v2 + 77, 0, 25), Parent)
+		}
+		config.MoveImageDTS = CreateFunction("ImageLabel")({
 			Name = "MoveImageDTS",
 			BackgroundTransparency = 1,
 			Image = "rbxasset://textures/ui/Settings/Help/RotateCameraGesture.png",
 			ZIndex = 2,
 			Size = UDim2.new(0, 65, 0, 48),
 			Position = UDim2.new(0.5, -32, 1, 3),
-			Parent = T.MoveLabel
+			Parent = config.MoveLabel
 		})
-		T.MoveImageCTM = CreateFunction("ImageLabel")({
+		config.MoveImageCTM = CreateFunction("ImageLabel")({
 			Name = "MoveImageCTM",
 			BackgroundTransparency = 1,
 			Image = "rbxasset://textures/ui/Settings/Help/UseToolGesture.png",
 			ZIndex = 2,
 			Size = UDim2.new(0, 38, 0, 52),
 			Position = UDim2.new(0.5, -19, 1, 3),
-			Parent = T.MoveLabel
+			Parent = config.MoveLabel
 		})
-		T.JumpLabel = createTouchLabel("Jump", UDim2.new(0.8, 0, 0.58, 0), UDim2.new(0, A + 77, 0, 25), Parent)
-		T.JumpImage = CreateFunction("ImageLabel")({
+		config.JumpLabel = createTouchLabel("Jump", UDim2.new(0.8, 0, 0.58, 0), UDim2.new(0, v2 + 77, 0, 25), Parent)
+		config.JumpImage = CreateFunction("ImageLabel")({
 			Name = "JumpImage",
 			BackgroundTransparency = 1,
 			Image = "rbxasset://textures/ui/Settings/Help/UseToolGesture.png",
 			ZIndex = 2,
 			Size = UDim2.new(0, 38, 0, 52),
 			Position = UDim2.new(0.5, -19, 1, 3),
-			Parent = T.JumpLabel
+			Parent = config.JumpLabel
 		})
-		T.EquipLabel = createTouchLabel("Equip/Unequip Tools", UDim2.new(0.5, -60, 0.64, 0), UDim2.new(0, A + 120, 0, 25), Parent)
-		T.ZoomLabel = createTouchLabel("Zoom In/Out", UDim2.new(0.15, -60, 0.02, 0), UDim2.new(0, 120, 0, 25), Parent)
-		T.ZoomImage = CreateFunction("ImageLabel")({
+		config.EquipLabel = createTouchLabel("Equip/Unequip Tools", UDim2.new(0.5, -60, 0.64, 0), UDim2.new(0, v2 + 120, 0, 25), Parent)
+		config.ZoomLabel = createTouchLabel("Zoom In/Out", UDim2.new(0.15, -60, 0.02, 0), UDim2.new(0, 120, 0, 25), Parent)
+		config.ZoomImage = CreateFunction("ImageLabel")({
 			Name = "ZoomImage",
 			BackgroundTransparency = 1,
 			Image = "rbxasset://textures/ui/Settings/Help/ZoomGesture.png",
 			ZIndex = 2,
 			Size = UDim2.new(0, 53, 0, 59),
 			Position = UDim2.new(0.5, -26, 1, 3),
-			Parent = T.ZoomLabel
+			Parent = config.ZoomLabel
 		})
-		T.RotateLabel = createTouchLabel("Rotate Camera", UDim2.new(0.5, -60, 0.02, 0), UDim2.new(0, 120, 0, 25), Parent)
-		T.RotateImage = CreateFunction("ImageLabel")({
+		config.RotateLabel = createTouchLabel("Rotate Camera", UDim2.new(0.5, -60, 0.02, 0), UDim2.new(0, 120, 0, 25), Parent)
+		config.RotateImage = CreateFunction("ImageLabel")({
 			Name = "RotateImage",
 			BackgroundTransparency = 1,
 			Image = "rbxasset://textures/ui/Settings/Help/RotateCameraGesture.png",
 			ZIndex = 2,
 			Size = UDim2.new(0, 65, 0, 48),
 			Position = UDim2.new(0.5, -32, 1, 3),
-			Parent = T.RotateLabel
+			Parent = config.RotateLabel
 		})
-		T.UseToolLabel = createTouchLabel("Use Tool", UDim2.new(0.85, -60, 0.02, 0), UDim2.new(0, 120, 0, 25), Parent)
-		T.ToolImage = CreateFunction("ImageLabel")({
+		config.UseToolLabel = createTouchLabel("Use Tool", UDim2.new(0.85, -60, 0.02, 0), UDim2.new(0, 120, 0, 25), Parent)
+		config.ToolImage = CreateFunction("ImageLabel")({
 			Name = "ToolImage",
 			BackgroundTransparency = 1,
 			Image = "rbxasset://textures/ui/Settings/Help/UseToolGesture.png",
 			ZIndex = 2,
 			Size = UDim2.new(0, 38, 0, 52),
 			Position = UDim2.new(0.5, -19, 1, 3),
-			Parent = T.UseToolLabel
+			Parent = config.UseToolLabel
 		})
 		
-		return T
+		return config
 	end
 	
 	local function createSpatialGamepadHelp(Parent)
@@ -508,16 +503,16 @@ local function Initialize()
 		local UIPadding = NewPage.Page:FindFirstChildOfClass("UIPadding")
 		Parent.Size = UDim2.new(Parent.Size.X.Scale, Parent.Size.X.Offset, 0, (NewPage.Page.AbsoluteSize.X - (if UIPadding then UIPadding.PaddingLeft.Offset + UIPadding.PaddingRight.Offset else 0)) * HeightRatio)
 		
-		for _, Value in LabelsInfo do
+		for _, value in LabelsInfo do
 			CreateFunction("TextLabel")({
 				BackgroundTransparency = 1,
 				ZIndex = 2,
 				TextScaled = true,
-				Name = Value.labelKey,
-				Position = UDim2.fromScale(Value.xPosition, Value.yPosition),
-				Size = UDim2.fromScale(Value.width, LabelRelativeTextHeight),
-				Text = NewResult:Format(LocalizationKeyPrefix .. Value.labelKey),
-				TextXAlignment = Value.xAlignment or Enum.TextXAlignment.Right,
+				Name = value.labelKey,
+				Position = UDim2.fromScale(value.xPosition, value.yPosition),
+				Size = UDim2.fromScale(value.width, LabelRelativeTextHeight),
+				Text = NewResult:Format(LocalizationKeyPrefix .. value.labelKey),
+				TextXAlignment = value.xAlignment or Enum.TextXAlignment.Right,
 				Font = ThemeModule.font(nil, "HelpGamepad"),
 				TextColor3 = ThemeModule.color("TextEmphasis"),
 				TextTransparency = ThemeModule.transparency("TextEmphasis"),
@@ -559,16 +554,16 @@ local function Initialize()
 	
 	local function displayHelp(HelpPage)
 		-- upvalues: NewPage (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (upval), UserInputService (upval)
-		for _, HelpPage1 in pairs(NewPage.HelpPages) do
-			if HelpPage1 == HelpPage then
-				HelpPage1.Parent = NewPage.Page
-				NewPage.Page.Size = HelpPage1.Size
+		for _, helpPage in pairs(NewPage.HelpPages) do
+			if helpPage == HelpPage then
+				helpPage.Parent = NewPage.Page
+				NewPage.Page.Size = helpPage.Size
 				
 				if NoFFlagResponsiveUnitsDeprecateTenFoot then
-					NewPage.Page.Size = UDim2.new(HelpPage1.Size.X.Scale, HelpPage1.Size.X.Offset, HelpPage1.Size.Y.Scale, 0)
+					NewPage.Page.Size = UDim2.new(helpPage.Size.X.Scale, helpPage.Size.X.Offset, helpPage.Size.Y.Scale, 0)
 				end
 			else
-				HelpPage1.Parent = nil
+				helpPage.Parent = nil
 			end
 		end
 		if UserInputService:GetPlatform() == Enum.Platform.XBoxOne then
@@ -589,6 +584,8 @@ local function Initialize()
 				
 				if NewPage.ActiveHelpScheme ~= TouchMovementMode then
 					updateTouchLayout(TouchMovementMode)
+					
+					return
 				end
 			end
 		else
@@ -597,24 +594,24 @@ local function Initialize()
 		end
 	end
 	
-	local function showTypeOfHelp() --[[ Line: 678 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: switchToHelp (copy), NewPage (copy)
 		switchToHelp(NewPage:GetCurrentInputType())
 	end
 	
 	function NewPage:PageDisplayed()
-		-- upvalues: NewPage (copy), UserInputService (upval), LastInputType (ref), switchToHelp (copy), showTypeOfHelp (copy)
+		-- upvalues: NewPage (copy), UserInputService (upval), LastInputType (ref), switchToHelp (copy)
 		if not NewPage.LastInputTypeChangedConnection then
 			NewPage.LastInputTypeChangedConnection = UserInputService.LastInputTypeChanged:Connect(function(UserInputType)
-				-- upvalues: LastInputType (upval), switchToHelp (upval), NewPage (upval), showTypeOfHelp (upval)
+				-- upvalues: LastInputType (upval), switchToHelp (upval), NewPage (upval)
 				if UserInputType ~= Enum.UserInputType.Focus and UserInputType ~= Enum.UserInputType.None then
 					LastInputType = UserInputType
-					showTypeOfHelp()
+					switchToHelp(NewPage:GetCurrentInputType())
 				end
 			end)
 		end
 		LastInputType = UserInputService:GetLastInputType()
-		showTypeOfHelp()
+		switchToHelp(NewPage:GetCurrentInputType())
 	end
 	
 	function NewPage:PageHidden()
@@ -630,8 +627,8 @@ local function Initialize()
 		if NewPage:GetCurrentInputType() == "Touch" then
 			local TouchMovementMode = GameSettings.TouchMovementMode
 			local IsSmallTouchScreen = UtilityModule:IsSmallTouchScreen()
-			local p3 = p2 or GuiService:GetScreenResolution()
-			NewPage.HelpPages.Touch.Size = UDim2.new(1, 0, 0, if IsSmallTouchScreen then p3.y - 120 else p3.y - 350)
+			local P28 = p2 or GuiService:GetScreenResolution()
+			NewPage.HelpPages.Touch.Size = UDim2.new(1, 0, 0, if IsSmallTouchScreen then P28.y - 120 else P28.y - 350)
 			updateTouchLayout(TouchMovementMode)
 		end
 	end
@@ -650,9 +647,7 @@ local function Initialize()
 	end)
 	
 	return NewPage
-end
-
-v1 = Initialize()
+end)()
 v1.Displayed.Event:connect(function()
 	-- upvalues: v1 (ref)
 	v1:PageDisplayed()

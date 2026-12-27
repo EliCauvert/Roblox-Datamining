@@ -1,28 +1,27 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local GameSettings = UserSettings().GameSettings
 local SettingsServiceModule = require(game:GetService("CorePackages").Workspace.Packages.SettingsService)
 local ValueChangedSignal = SettingsServiceModule.ValueChangedSignal
 local AvailabilitySignal = SettingsServiceModule.AvailabilitySignal
 local SettingEnum = SettingsServiceModule.SettingEnum
-local LayoutOrder = require(script:FindFirstAncestor("Settings").Integrations.Constants).GAMESETTINGS.LAYOUT_ORDER
+local LAYOUTORDER = require(script:FindFirstAncestor("Settings").Integrations.Constants).GAMESETTINGS.LAYOUT_ORDER
 
-local function UINavValue()
+local function _()
 	-- upvalues: ValueChangedSignal (copy), GameSettings (copy)
 	local NewValueChangedSignal = ValueChangedSignal.new(GameSettings.UiNavigationKeyBindEnabled)
 	NewValueChangedSignal:connect(function(UiNavigationKeyBindEnabled)
 		-- upvalues: GameSettings (upval)
 		if GameSettings.UiNavigationKeyBindEnabled ~= UiNavigationKeyBindEnabled then
 			GameSettings.UiNavigationKeyBindEnabled = UiNavigationKeyBindEnabled
+			
+			return
 		end
 	end)
 	
 	return NewValueChangedSignal
 end
 
-local function UINavAvailability()
+local _ = function()
 	-- upvalues: AvailabilitySignal (copy), UserInputService (copy)
 	local NewAvailabilitySignal = AvailabilitySignal.new(UserInputService.KeyboardEnabled)
 	UserInputService:GetPropertyChangedSignal("KeyboardEnabled"):Connect(function()
@@ -33,7 +32,7 @@ local function UINavAvailability()
 	return NewAvailabilitySignal
 end
 
-local Module = {
+local UINavToggleModule = {
 	id = "ui-nav-toggle",
 	label = "CoreScripts.InGameMenu.GameSettings.UINavToggle",
 	description = "CoreScripts.InGameMenu.GameSettings.UINavToggleDescription",
@@ -45,15 +44,17 @@ NewValueChangedSignal:connect(function(UiNavigationKeyBindEnabled)
 	-- upvalues: GameSettings (copy)
 	if GameSettings.UiNavigationKeyBindEnabled ~= UiNavigationKeyBindEnabled then
 		GameSettings.UiNavigationKeyBindEnabled = UiNavigationKeyBindEnabled
+		
+		return
 	end
 end)
-Module.onChanged = NewValueChangedSignal
+UINavToggleModule.onChanged = NewValueChangedSignal
 local NewAvailabilitySignal = AvailabilitySignal.new(UserInputService.KeyboardEnabled)
 UserInputService:GetPropertyChangedSignal("KeyboardEnabled"):Connect(function()
 	-- upvalues: NewAvailabilitySignal (copy), UserInputService (copy)
 	NewAvailabilitySignal:set(UserInputService.KeyboardEnabled)
 end)
-Module.availability = NewAvailabilitySignal
-Module.layoutOrder = LayoutOrder.UiNavigationKeyBindEnabledFrame
+UINavToggleModule.availability = NewAvailabilitySignal
+UINavToggleModule.layoutOrder = LAYOUTORDER.UiNavigationKeyBindEnabledFrame
 
-return Module
+return UINavToggleModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local SignalsReactModule = require(BuildExperience.Parent.SignalsReact)
 local _ = require(script.Parent.Parent.LibraryCategories)
 local _ = require(script.Parent.LibraryCategoryView)
@@ -24,8 +21,8 @@ return function(p1)
 	if FFlagBuildExperienceLibraryTilePlaybackModule then
 		local VisibleSoundIds = {}
 		
-		for _, Value in UseLibraryItemsModuleResult do
-			local LibraryTileSoundIdModule = GetLibraryTileSoundIdModule(Value)
+		for _, value in UseLibraryItemsModuleResult do
+			local LibraryTileSoundIdModule = GetLibraryTileSoundIdModule(value)
 			
 			if LibraryTileSoundIdModule ~= nil then
 				table.insert(VisibleSoundIds, LibraryTileSoundIdModule)
@@ -39,24 +36,26 @@ return function(p1)
 	end
 	local Items = {}
 	
-	for _, Value1 in UseLibraryItemsModuleResult do
-		local LibraryTileSoundIdModule = if v1 == nil then nil else GetLibraryTileSoundIdModule(Value1)
+	for _, value1 in UseLibraryItemsModuleResult do
+		local LibraryTileSoundIdModule = if v1 == nil then nil else GetLibraryTileSoundIdModule(value1)
 		table.insert(Items, {
-			tileKey = `library-item-{Value1.id}`,
-			itemId = Value1.id,
-			itemKind = Value1.kind,
-			isFolder = Value1.className == "Folder",
-			folderPreview = GetFolderPreviewModule(Value1, UseSignalStateResult),
-			displayName = Value1.displayName,
+			tileKey = `library-item-{value1.id}`,
+			itemId = value1.id,
+			itemKind = value1.kind,
+			isFolder = value1.className == "Folder",
+			folderPreview = GetFolderPreviewModule(value1, UseSignalStateResult),
+			displayName = value1.displayName,
 			unavailableText = UseLibraryStringsModuleResult.modelUnavailable,
-			thumbnail = Value1.image,
-			model = Value1.model,
+			thumbnail = value1.image,
+			model = value1.model,
 			onActivated = function()
-				-- upvalues: Value1 (copy), p1 (copy)
-				if Value1.className ~= "Folder" then
-					p1.onOpenItem(Value1.id, Value1.kind)
+				-- upvalues: value1 (copy), p1 (copy)
+				if value1.className ~= "Folder" then
+					p1.onOpenItem(value1.id, value1.kind)
 				elseif p1.onOpenCategory ~= nil then
-					p1.onOpenCategory(Value1.kind, Value1.id, Value1.displayName, Value1.id)
+					p1.onOpenCategory(value1.kind, value1.id, value1.displayName, value1.id)
+					
+					return
 				end
 			end,
 			isSoundPlaying = if v1 == nil or LibraryTileSoundIdModule == nil then nil else v1.playingSoundId == LibraryTileSoundIdModule,

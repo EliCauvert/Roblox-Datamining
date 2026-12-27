@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.6ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local T = {}
+local t = {}
 local ClientCapabilitiesModule = require(script.Parent.Parent.Parent.shared.v1beta1.client_capabilities)
 local HydrationContentModule = require(script.Parent.Parent.Parent.shared.v1beta1.hydration_content)
 local PageEntryContentModule = require(script.Parent.Parent.Parent.shared.v1beta1.page_entry_content)
@@ -40,11 +37,11 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeBuffer(WriteTagResult3, WriteTagResult2_2, EncodeResult, buffer.len(EncodeResult))
 	end
 	if self.cached_roblox_component_to_template_id ~= nil and next(self.cached_roblox_component_to_template_id) ~= nil then
-		for i, Value in self.cached_roblox_component_to_template_id do
+		for i, value in self.cached_roblox_component_to_template_id do
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(buffer.create(0), 0, 1, ProtoModule.wireTypes.lengthDelimited)
 			local WriteStringResult, WriteStringResult2 = ProtoModule.writeString(WriteTagResult4, WriteTagResult2_3, i)
 			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(WriteStringResult, WriteStringResult2, 2, ProtoModule.wireTypes.lengthDelimited)
-			local WriteStringResult1, WriteStringResult2_1 = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, Value)
+			local WriteStringResult1, WriteStringResult2_1 = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, value)
 			local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult6, WriteTagResult2_5, WriteStringResult1, WriteStringResult2_1)
 		end
@@ -56,44 +53,44 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), ClientCapabilitiesModule (copy), T (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), ClientCapabilitiesModule (copy), t (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v32 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v32 = ProtoModule.readVarInt(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v32 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.payment_session_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v32 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.purchase_flow_id = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v32 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.client_capabilities = ClientCapabilitiesModule.ClientCapabilities.decode(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, A = ProtoModule.readBuffer(Buf, A)
-				local DecodeResult = T.GetBuyRobuxSduiPageRequest_CachedRobloxComponentToTemplateIdEntry.decode(Buffer4)
+				Buffer4, v32 = ProtoModule.readBuffer(Buf, v1)
+				local DecodeResult = t.GetBuyRobuxSduiPageRequest_CachedRobloxComponentToTemplateIdEntry.decode(Buffer4)
 				NewModule.cached_roblox_component_to_template_id[DecodeResult.key or ""] = DecodeResult.value or ""
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v32 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v32 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -102,26 +99,26 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.payment_session_id ~= nil then
-		T.paymentSessionId = self.payment_session_id
+		t.paymentSessionId = self.payment_session_id
 	end
 	if self.purchase_flow_id ~= nil then
-		T.purchaseFlowId = self.purchase_flow_id
+		t.purchaseFlowId = self.purchase_flow_id
 	end
 	if self.client_capabilities ~= nil then
-		T.clientCapabilities = self.client_capabilities:jsonEncode()
+		t.clientCapabilities = self.client_capabilities:jsonEncode()
 	end
 	if self.cached_roblox_component_to_template_id ~= nil and next(self.cached_roblox_component_to_template_id) ~= nil then
 		local CachedRobloxComponentToTemplateId = {}
 		
-		for i, Value in self.cached_roblox_component_to_template_id do
-			CachedRobloxComponentToTemplateId[i] = Value
+		for i, value in self.cached_roblox_component_to_template_id do
+			CachedRobloxComponentToTemplateId[i] = value
 		end
-		T.cachedRobloxComponentToTemplateId = CachedRobloxComponentToTemplateId
+		t.cachedRobloxComponentToTemplateId = CachedRobloxComponentToTemplateId
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -149,16 +146,16 @@ function Module:jsonDecode()
 	if self.cached_roblox_component_to_template_id ~= nil then
 		local Cached_roblox_component_to_template_id = {}
 		
-		for i, Value in self.cached_roblox_component_to_template_id do
-			Cached_roblox_component_to_template_id[i] = Value
+		for i, value in self.cached_roblox_component_to_template_id do
+			Cached_roblox_component_to_template_id[i] = value
 		end
 		NewModule.cached_roblox_component_to_template_id = Cached_roblox_component_to_template_id
 	end
 	if self.cachedRobloxComponentToTemplateId ~= nil then
 		local Cached_roblox_component_to_template_id = {}
 		
-		for i1, Value1 in self.cachedRobloxComponentToTemplateId do
-			Cached_roblox_component_to_template_id[i1] = Value1
+		for i1, value1 in self.cachedRobloxComponentToTemplateId do
+			Cached_roblox_component_to_template_id[i1] = value1
 		end
 		NewModule.cached_roblox_component_to_template_id = Cached_roblox_component_to_template_id
 	end
@@ -169,8 +166,8 @@ Module.descriptor = {
 	name = "GetBuyRobuxSduiPageRequest",
 	fullName = "roblox.apppageplatform.buyrobux.v1beta1.GetBuyRobuxSduiPageRequest"
 }
-T.GetBuyRobuxSduiPageRequest = Module
-TypeRegistryModule.default:register(T.GetBuyRobuxSduiPageRequest)
+t.GetBuyRobuxSduiPageRequest = Module
+TypeRegistryModule.default:register(t.GetBuyRobuxSduiPageRequest)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -204,33 +201,33 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy)
 	local NewModule = Module1.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v2 = 0
+	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v57 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v57 = ProtoModule.readVarInt(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v57 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v57 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.value = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
+				v2 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v57 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v57 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -239,15 +236,15 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.key ~= nil and self.key ~= "" then
-		T.key = self.key
+		t.key = self.key
 	end
 	if self.value ~= nil and self.value ~= "" then
-		T.value = self.value
+		t.value = self.value
 	end
-	return T
+	return t
 end
 
 function Module1:jsonDecode()
@@ -267,8 +264,8 @@ Module1.descriptor = {
 	name = "GetBuyRobuxSduiPageRequest_CachedRobloxComponentToTemplateIdEntry",
 	fullName = "roblox.apppageplatform.buyrobux.v1beta1.CachedRobloxComponentToTemplateIdEntry"
 }
-T.GetBuyRobuxSduiPageRequest_CachedRobloxComponentToTemplateIdEntry = Module1
-TypeRegistryModule.default:register(T.GetBuyRobuxSduiPageRequest_CachedRobloxComponentToTemplateIdEntry)
+t.GetBuyRobuxSduiPageRequest_CachedRobloxComponentToTemplateIdEntry = Module1
+TypeRegistryModule.default:register(t.GetBuyRobuxSduiPageRequest_CachedRobloxComponentToTemplateIdEntry)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -288,8 +285,8 @@ function Module2:encode()
 	local Count = 0
 	
 	if self.page_entries ~= nil and #self.page_entries > 0 then
-		for _, PageEntry in self.page_entries do
-			local EncodeResult = PageEntry:encode()
+		for _, pageEntry in self.page_entries do
+			local EncodeResult = pageEntry:encode()
 			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -300,10 +297,10 @@ function Module2:encode()
 		Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 	end
 	if self.templates ~= nil and next(self.templates) ~= nil then
-		for i, Template in self.templates do
+		for i, template in self.templates do
 			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(buffer.create(0), 0, 1, ProtoModule.wireTypes.lengthDelimited)
 			local WriteStringResult, WriteStringResult2 = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, i)
-			local EncodeResult = Template:encode()
+			local EncodeResult = template:encode()
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(WriteStringResult, WriteStringResult2, 2, ProtoModule.wireTypes.lengthDelimited)
 			local WriteBufferResult, WriteBufferResult2 = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
@@ -311,11 +308,11 @@ function Module2:encode()
 		end
 	end
 	if self.localized_literals ~= nil and next(self.localized_literals) ~= nil then
-		for i1, LocalizedLiteral in self.localized_literals do
+		for i1, localizedLiteral in self.localized_literals do
 			local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(buffer.create(0), 0, 1, ProtoModule.wireTypes.lengthDelimited)
 			local WriteStringResult1, WriteStringResult2_1 = ProtoModule.writeString(WriteTagResult6, WriteTagResult2_5, i1)
 			local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(WriteStringResult1, WriteStringResult2_1, 2, ProtoModule.wireTypes.lengthDelimited)
-			local WriteStringResult3, WriteStringResult2_2 = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, LocalizedLiteral)
+			local WriteStringResult3, WriteStringResult2_2 = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, localizedLiteral)
 			local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult8, WriteTagResult2_7, WriteStringResult3, WriteStringResult2_2)
 		end
@@ -327,46 +324,46 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), PageEntryContentModule (copy), HydrationContentModule (copy), T (copy), TemplateEntryModule (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), PageEntryContentModule (copy), HydrationContentModule (copy), t (copy), TemplateEntryModule (copy)
 	local NewModule = Module2.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v3 = 0
+	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v99 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v99 = ProtoModule.readVarInt(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v99 = ProtoModule.readBuffer(Buf, v3)
 				table.insert(NewModule.page_entries, PageEntryContentModule.UniversalPageEntry.decode(Buffer1))
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v99 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.hydration_data = HydrationContentModule.HydrationContent.decode(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
-				local DecodeResult = T.GetBuyRobuxSduiPageResponse_TemplatesEntry.decode(Buffer3)
+				Buffer3, v99 = ProtoModule.readBuffer(Buf, v3)
+				local DecodeResult = t.GetBuyRobuxSduiPageResponse_TemplatesEntry.decode(Buffer3)
 				local NewResult = TemplateEntryModule.TemplateEntry.new()
 				NewModule.templates[DecodeResult.key or ""] = DecodeResult.value or NewResult
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, A = ProtoModule.readBuffer(Buf, A)
-				local DecodeResult = T.GetBuyRobuxSduiPageResponse_LocalizedLiteralsEntry.decode(Buffer4)
+				Buffer4, v99 = ProtoModule.readBuffer(Buf, v3)
+				local DecodeResult = t.GetBuyRobuxSduiPageResponse_LocalizedLiteralsEntry.decode(Buffer4)
 				NewModule.localized_literals[DecodeResult.key or ""] = DecodeResult.value or ""
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
+				v3 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v99 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v99 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -375,36 +372,36 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.page_entries ~= nil and #self.page_entries > 0 then
 		local PageEntries = {}
 		
-		for _, PageEntry in self.page_entries do
-			table.insert(PageEntries, PageEntry:jsonEncode())
+		for _, pageEntry in self.page_entries do
+			table.insert(PageEntries, pageEntry:jsonEncode())
 		end
-		T.pageEntries = PageEntries
+		t.pageEntries = PageEntries
 	end
 	if self.hydration_data ~= nil then
-		T.hydrationData = self.hydration_data:jsonEncode()
+		t.hydrationData = self.hydration_data:jsonEncode()
 	end
 	if self.templates ~= nil and next(self.templates) ~= nil then
 		local Templates = {}
 		
-		for i, Template in self.templates do
-			Templates[i] = Template:jsonEncode()
+		for i, template in self.templates do
+			Templates[i] = template:jsonEncode()
 		end
-		T.templates = Templates
+		t.templates = Templates
 	end
 	if self.localized_literals ~= nil and next(self.localized_literals) ~= nil then
 		local LocalizedLiterals = {}
 		
-		for i1, LocalizedLiteral in self.localized_literals do
-			LocalizedLiterals[i1] = LocalizedLiteral
+		for i1, localizedLiteral in self.localized_literals do
+			LocalizedLiterals[i1] = localizedLiteral
 		end
-		T.localizedLiterals = LocalizedLiterals
+		t.localizedLiterals = LocalizedLiterals
 	end
-	return T
+	return t
 end
 
 function Module2:jsonDecode()
@@ -414,16 +411,16 @@ function Module2:jsonDecode()
 	if self.page_entries ~= nil then
 		local Page_entries = {}
 		
-		for _, PageEntry in self.page_entries do
-			table.insert(Page_entries, PageEntryContentModule.UniversalPageEntry.jsonDecode(PageEntry))
+		for _, pageEntry in self.page_entries do
+			table.insert(Page_entries, PageEntryContentModule.UniversalPageEntry.jsonDecode(pageEntry))
 		end
 		NewModule.page_entries = Page_entries
 	end
 	if self.pageEntries ~= nil then
 		local Page_entries = {}
 		
-		for _, PageEntry1 in self.pageEntries do
-			table.insert(Page_entries, PageEntryContentModule.UniversalPageEntry.jsonDecode(PageEntry1))
+		for _, pageEntry1 in self.pageEntries do
+			table.insert(Page_entries, PageEntryContentModule.UniversalPageEntry.jsonDecode(pageEntry1))
 		end
 		NewModule.page_entries = Page_entries
 	end
@@ -436,24 +433,24 @@ function Module2:jsonDecode()
 	if self.templates ~= nil then
 		local Templates = {}
 		
-		for i, Template in self.templates do
-			Templates[i] = TemplateEntryModule.TemplateEntry.jsonDecode(Template)
+		for i, template in self.templates do
+			Templates[i] = TemplateEntryModule.TemplateEntry.jsonDecode(template)
 		end
 		NewModule.templates = Templates
 	end
 	if self.localized_literals ~= nil then
 		local Localized_literals = {}
 		
-		for i1, LocalizedLiteral in self.localized_literals do
-			Localized_literals[i1] = LocalizedLiteral
+		for i1, localizedLiteral in self.localized_literals do
+			Localized_literals[i1] = localizedLiteral
 		end
 		NewModule.localized_literals = Localized_literals
 	end
 	if self.localizedLiterals ~= nil then
 		local Localized_literals = {}
 		
-		for i2, LocalizedLiteral1 in self.localizedLiterals do
-			Localized_literals[i2] = LocalizedLiteral1
+		for i2, localizedLiteral1 in self.localizedLiterals do
+			Localized_literals[i2] = localizedLiteral1
 		end
 		NewModule.localized_literals = Localized_literals
 	end
@@ -464,8 +461,8 @@ Module2.descriptor = {
 	name = "GetBuyRobuxSduiPageResponse",
 	fullName = "roblox.apppageplatform.buyrobux.v1beta1.GetBuyRobuxSduiPageResponse"
 }
-T.GetBuyRobuxSduiPageResponse = Module2
-TypeRegistryModule.default:register(T.GetBuyRobuxSduiPageResponse)
+t.GetBuyRobuxSduiPageResponse = Module2
+TypeRegistryModule.default:register(t.GetBuyRobuxSduiPageResponse)
 local Module3 = {}
 Module3.__index = Module3
 
@@ -500,33 +497,33 @@ end
 function Module3.decode(Buf)
 	-- upvalues: Module3 (copy), ProtoModule (copy), TemplateEntryModule (copy)
 	local NewModule = Module3.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v4 = 0
+	while v4 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v132 = ProtoModule.readTag(Buf, v4)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v132 = ProtoModule.readVarInt(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v132 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v132 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.value = TemplateEntryModule.TemplateEntry.decode(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
+				v4 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v132 = ProtoModule.readFixed32(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v132 = ProtoModule.readFixed64(Buf, v4)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -535,15 +532,15 @@ function Module3.decode(Buf)
 end
 
 function Module3:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.key ~= nil and self.key ~= "" then
-		T.key = self.key
+		t.key = self.key
 	end
 	if self.value ~= nil then
-		T.value = self.value:jsonEncode()
+		t.value = self.value:jsonEncode()
 	end
-	return T
+	return t
 end
 
 function Module3:jsonDecode()
@@ -563,8 +560,8 @@ Module3.descriptor = {
 	name = "GetBuyRobuxSduiPageResponse_TemplatesEntry",
 	fullName = "roblox.apppageplatform.buyrobux.v1beta1.TemplatesEntry"
 }
-T.GetBuyRobuxSduiPageResponse_TemplatesEntry = Module3
-TypeRegistryModule.default:register(T.GetBuyRobuxSduiPageResponse_TemplatesEntry)
+t.GetBuyRobuxSduiPageResponse_TemplatesEntry = Module3
+TypeRegistryModule.default:register(t.GetBuyRobuxSduiPageResponse_TemplatesEntry)
 local Module4 = {}
 Module4.__index = Module4
 
@@ -598,33 +595,33 @@ end
 function Module4.decode(Buf)
 	-- upvalues: Module4 (copy), ProtoModule (copy)
 	local NewModule = Module4.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v5 = 0
+	while v5 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v151 = ProtoModule.readTag(Buf, v5)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v151 = ProtoModule.readVarInt(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v151 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v151 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.value = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
+				v5 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v151 = ProtoModule.readFixed32(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v151 = ProtoModule.readFixed64(Buf, v5)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -633,15 +630,15 @@ function Module4.decode(Buf)
 end
 
 function Module4:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.key ~= nil and self.key ~= "" then
-		T.key = self.key
+		t.key = self.key
 	end
 	if self.value ~= nil and self.value ~= "" then
-		T.value = self.value
+		t.value = self.value
 	end
-	return T
+	return t
 end
 
 function Module4:jsonDecode()
@@ -661,10 +658,10 @@ Module4.descriptor = {
 	name = "GetBuyRobuxSduiPageResponse_LocalizedLiteralsEntry",
 	fullName = "roblox.apppageplatform.buyrobux.v1beta1.LocalizedLiteralsEntry"
 }
-T.GetBuyRobuxSduiPageResponse_LocalizedLiteralsEntry = Module4
-TypeRegistryModule.default:register(T.GetBuyRobuxSduiPageResponse_LocalizedLiteralsEntry)
+t.GetBuyRobuxSduiPageResponse_LocalizedLiteralsEntry = Module4
+TypeRegistryModule.default:register(t.GetBuyRobuxSduiPageResponse_LocalizedLiteralsEntry)
 
 return {
-	GetBuyRobuxSduiPageRequest = T.GetBuyRobuxSduiPageRequest,
-	GetBuyRobuxSduiPageResponse = T.GetBuyRobuxSduiPageResponse
+	GetBuyRobuxSduiPageRequest = t.GetBuyRobuxSduiPageRequest,
+	GetBuyRobuxSduiPageResponse = t.GetBuyRobuxSduiPageResponse
 }

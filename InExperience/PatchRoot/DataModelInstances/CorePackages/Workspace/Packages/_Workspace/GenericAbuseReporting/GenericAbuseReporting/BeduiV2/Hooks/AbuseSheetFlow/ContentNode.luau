@@ -1,12 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
-local AbuseReportAnalyticsContextModule = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext)
-local AnalyticsServiceModule = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService)
 local _ = require(script.Parent.AbuseSheetFlowTypes)
 local CommentNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes.CommentNode)
 local ConfirmationNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes.ConfirmationNode)
@@ -14,8 +9,8 @@ local ListNodeV2Module = require(GenericAbuseReporting.BeduiV2.Components.Nodes.
 local ParagraphNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes.ParagraphNode)
 local ReviewNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes.ReviewNode)
 local TabListNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes.TabListNode)
-local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
-local UseAbuseReportAnalyticsFunction = AbuseReportAnalyticsContextModule.useAbuseReportAnalytics
+local TelemetryEventType = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService).TelemetryEventType
+local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
 local FFlagSupportSubmissionOnAllReportNodes = require(Parent.SharedFlags).FFlagSupportSubmissionOnAllReportNodes
 local FFlagAbuseReportInExpPlayerListV3 = require(Parent.SharedFlags).FFlagAbuseReportInExpPlayerListV3
 local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)

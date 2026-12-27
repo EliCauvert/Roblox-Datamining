@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local LocalizationService = game:GetService("LocalizationService")
 local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
@@ -12,8 +9,7 @@ local FStringAXUnifiedAutocompleteVariant = require(Parent.AvatarExperienceFlags
 return function(Callback, Input)
 	-- upvalues: FStringApisCdnUrl (copy), GetAutocompleteLocaleModule (copy), LocalizationService (copy), HttpService (copy), FStringAXUnifiedAutocompleteVariant (copy)
 	local Formatted = string.format("%sunified-autocomplete-service/v2/%s/suggest", FStringApisCdnUrl, "avatar")
-	local AutocompleteLocaleModule = GetAutocompleteLocaleModule(LocalizationService.RobloxLocaleId)
-	local Text = "?prefix=" .. HttpService:UrlEncode(Input) .. "&locale=" .. HttpService:UrlEncode(AutocompleteLocaleModule)
+	local Text = "?prefix=" .. HttpService:UrlEncode(Input) .. "&locale=" .. HttpService:UrlEncode((GetAutocompleteLocaleModule(LocalizationService.RobloxLocaleId)))
 	
 	if FStringAXUnifiedAutocompleteVariant ~= "" then
 		Text ..= "&variant=" .. HttpService:UrlEncode(FStringAXUnifiedAutocompleteVariant)

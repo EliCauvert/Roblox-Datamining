@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
-local Parent = SduiSharedUtilities.Parent
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local SduiPageAnalyticsModule = require(SduiSharedUtilities.SduiPageAnalytics)
 local _ = require(SduiSharedUtilities.SduiIntegrationTypes)
-local FFlagLuaAppSduiStreamingFirstDataTiming = require(Parent.SharedFlags).FFlagLuaAppSduiStreamingFirstDataTiming
+local FFlagLuaAppSduiStreamingFirstDataTiming = require(SduiSharedUtilities.Parent.SharedFlags).FFlagLuaAppSduiStreamingFirstDataTiming
 
 return {
 	createLoadTimer = function(PageKey, Callback)
@@ -14,146 +10,164 @@ return {
 		local ClockTime1 = nil
 		local ClockTimes = {}
 		local v1 = nil
-		local Str = "NotStarted"
+		local v2 = "NotStarted"
 		local RequestStatus = nil
-		local v2 = nil
+		local v3 = nil
 		
-		local function calculateDuration(Str, Str1) --[[ Line: 100 | Recovered 7 calls inlined by the compiler ]]
+		local function _(p1, p2)
 			-- upvalues: ClockTimes (copy)
-			local ClockTime = ClockTimes[Str]
-			local ClockTime1 = ClockTimes[Str1]
+			local ClockTime = ClockTimes[p1]
+			local ClockTime1 = ClockTimes[p2]
 			
 			return if ClockTime and ClockTime1 then (ClockTime1 - ClockTime) * 1000 else nil
 		end
 		
 		local function finish()
-			-- upvalues: Str (ref), ClockTime (ref), ClockTime1 (ref), FFlagLuaAppSduiStreamingFirstDataTiming (upval), ClockTimes (copy), v1 (ref), RequestStatus (ref), PageKey (copy), v2 (ref), Callback (copy), SduiPageAnalyticsModule (upval), calculateDuration (copy)
-			if Str ~= "Running" or ClockTime == nil then return end
-			Str = "Finished"
+			-- upvalues: v2 (ref), ClockTime (ref), ClockTime1 (ref), FFlagLuaAppSduiStreamingFirstDataTiming (upval), ClockTimes (copy), v1 (ref), RequestStatus (ref), PageKey (copy), v3 (ref), Callback (copy), SduiPageAnalyticsModule (upval)
+			if v2 ~= "Running" or ClockTime == nil then return end
+			v2 = "Finished"
 			ClockTime1 = os.clock()
 			local ScaledClockTime = (ClockTime1 - ClockTime) * 1000
 			local Smallest = nil
 			
 			if FFlagLuaAppSduiStreamingFirstDataTiming then
-				local UiRequestQueued = calculateDuration("UiRequestQueued", "UiStreamChunkReceived")
-				local UiRequestQueued1 = calculateDuration("UiRequestQueued", "UiResponseReceived")
-				Smallest = if UiRequestQueued and UiRequestQueued1 then math.min(UiRequestQueued, UiRequestQueued1) else UiRequestQueued or UiRequestQueued1
+				local UiRequestQueued = ClockTimes.UiRequestQueued
+				local UiStreamChunkReceived = ClockTimes.UiStreamChunkReceived
+				local ScaledUiStreamChunkReceived = if UiRequestQueued and UiStreamChunkReceived then (UiStreamChunkReceived - UiRequestQueued) * 1000 else nil
+				local UiRequestQueued1 = ClockTimes.UiRequestQueued
+				local UiResponseReceived = ClockTimes.UiResponseReceived
+				local ScaledUiResponseReceived = if UiRequestQueued1 and UiResponseReceived then (UiResponseReceived - UiRequestQueued1) * 1000 else nil
+				Smallest = if ScaledUiStreamChunkReceived and ScaledUiResponseReceived then math.min(ScaledUiStreamChunkReceived, ScaledUiResponseReceived) else ScaledUiStreamChunkReceived or ScaledUiResponseReceived
 			else
-				Smallest = calculateDuration("UiRequestQueued", "UiResponseReceived")
+				local UiRequestQueued = ClockTimes.UiRequestQueued
+				local UiResponseReceived = ClockTimes.UiResponseReceived
+				Smallest = if UiRequestQueued and UiResponseReceived then (UiResponseReceived - UiRequestQueued) * 1000 else nil
 			end
-			local ResponseDecodeBegin = calculateDuration("ResponseDecodeBegin", "ResponseDecodeEnd")
-			local ResponseDataUpdateBegin = calculateDuration("ResponseDataUpdateBegin", "ResponseDataUpdateEnd")
-			local SduiTreeBuildBegin = calculateDuration("SduiTreeBuildBegin", "SduiTreeBuildEnd")
-			local Data = {
+			local ResponseDecodeBegin = ClockTimes.ResponseDecodeBegin
+			local ResponseDecodeEnd = ClockTimes.ResponseDecodeEnd
+			local ScaledResponseDecodeEnd = if ResponseDecodeBegin and ResponseDecodeEnd then (ResponseDecodeEnd - ResponseDecodeBegin) * 1000 else nil
+			local ResponseDataUpdateBegin = ClockTimes.ResponseDataUpdateBegin
+			local ResponseDataUpdateEnd = ClockTimes.ResponseDataUpdateEnd
+			local ScaledResponseDataUpdateEnd = if ResponseDataUpdateBegin and ResponseDataUpdateEnd then (ResponseDataUpdateEnd - ResponseDataUpdateBegin) * 1000 else nil
+			local SduiTreeBuildBegin = ClockTimes.SduiTreeBuildBegin
+			local SduiTreeBuildEnd = ClockTimes.SduiTreeBuildEnd
+			local ScaledSduiTreeBuildEnd = if SduiTreeBuildBegin and SduiTreeBuildEnd then (SduiTreeBuildEnd - SduiTreeBuildBegin) * 1000 else nil
+			local SduiClientHintsBegin = ClockTimes.SduiClientHintsBegin
+			local SduiClientHintsEnd = ClockTimes.SduiClientHintsEnd
+			local config = {
 				totalDurationMs = ScaledClockTime,
 				uiRequestDurationMs = Smallest,
-				responseDecodeDurationMs = ResponseDecodeBegin,
-				sduiTreeBuildDurationMs = SduiTreeBuildBegin,
-				dataUpdateDurationMs = ResponseDataUpdateBegin,
+				responseDecodeDurationMs = ScaledResponseDecodeEnd,
+				sduiTreeBuildDurationMs = ScaledSduiTreeBuildEnd,
+				dataUpdateDurationMs = ScaledResponseDataUpdateEnd,
 				netRoundTripTimeMs = v1 and (v1.RoundTripTime and v1.RoundTripTime * 1000),
 				netDurationReceiveResponseMs = v1 and (v1.DurationReceiveResponse and v1.DurationReceiveResponse * 1000),
 				requestStatus = RequestStatus,
 				pageKey = PageKey,
-				startSource = v2 or "unknown",
-				clientHintsDurationMs = calculateDuration("SduiClientHintsBegin", "SduiClientHintsEnd")
+				startSource = v3 or "unknown",
+				clientHintsDurationMs = if SduiClientHintsBegin and SduiClientHintsEnd then (SduiClientHintsEnd - SduiClientHintsBegin) * 1000 else nil
 			}
 			
 			if Callback then
-				Callback(Data)
+				Callback(config)
+				
+				return
 			else
-				SduiPageAnalyticsModule.sendLoadTimerEvent(Data)
+				SduiPageAnalyticsModule.sendLoadTimerEvent(config)
 			end
 		end
 		
-		local function logTimestamp(Key) --[[ Line: 174 | Recovered 15 calls inlined by the compiler ]]
+		local _ = function(Key)
 			-- upvalues: ClockTimes (copy)
 			ClockTimes[Key] = os.clock()
 		end
 		
 		return {
 			start = function(p1)
-				-- upvalues: ClockTime (ref), Str (ref), v2 (ref)
+				-- upvalues: ClockTime (ref), v2 (ref), v3 (ref)
 				ClockTime = os.clock()
-				Str = "Running"
-				v2 = p1
+				v2 = "Running"
+				v3 = p1
 			end,
 			logUiRequestQueued = function()
-				-- upvalues: Str (ref), ClockTime (ref), v2 (ref), ClockTimes (copy), logTimestamp (copy)
-				if Str == "NotStarted" then
+				-- upvalues: v2 (ref), ClockTime (ref), v3 (ref), ClockTimes (copy)
+				if v2 == "NotStarted" then
 					ClockTime = os.clock()
-					Str = "Running"
-					v2 = "UiRequestQueued"
+					v2 = "Running"
+					v3 = "UiRequestQueued"
 				end
-				logTimestamp("UiRequestQueued")
+				ClockTimes.UiRequestQueued = os.clock()
 			end,
 			logUiRequestSent = function()
-				-- upvalues: Str (ref), ClockTime (ref), v2 (ref), ClockTimes (copy), logTimestamp (copy)
-				if Str == "NotStarted" then
+				-- upvalues: v2 (ref), ClockTime (ref), v3 (ref), ClockTimes (copy)
+				if v2 == "NotStarted" then
 					ClockTime = os.clock()
-					Str = "Running"
-					v2 = "UiRequestSent"
+					v2 = "Running"
+					v3 = "UiRequestSent"
 				end
-				logTimestamp("UiRequestSent")
+				ClockTimes.UiRequestSent = os.clock()
 			end,
 			logUiResponseReceived = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("UiResponseReceived")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.UiResponseReceived = os.clock()
 			end,
 			logUiStreamChunkReceived = function()
-				-- upvalues: FFlagLuaAppSduiStreamingFirstDataTiming (upval), ClockTimes (copy), logTimestamp (copy)
+				-- upvalues: FFlagLuaAppSduiStreamingFirstDataTiming (upval), ClockTimes (copy)
 				if not FFlagLuaAppSduiStreamingFirstDataTiming or ClockTimes.UiStreamChunkReceived == nil then
-					logTimestamp("UiStreamChunkReceived")
+					ClockTimes.UiStreamChunkReceived = os.clock()
+					
+					return
 				end
 			end,
 			logResponseDecodeBegin = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("ResponseDecodeBegin")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.ResponseDecodeBegin = os.clock()
 			end,
 			logResponseDecodeEnd = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("ResponseDecodeEnd")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.ResponseDecodeEnd = os.clock()
 			end,
 			logResponseDataUpdateBegin = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("ResponseDataUpdateBegin")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.ResponseDataUpdateBegin = os.clock()
 			end,
 			logResponseDataUpdateEnd = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("ResponseDataUpdateEnd")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.ResponseDataUpdateEnd = os.clock()
 			end,
 			logSduiTreeBuildBegin = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("SduiTreeBuildBegin")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.SduiTreeBuildBegin = os.clock()
 			end,
 			logSduiTreeBuildEnd = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("SduiTreeBuildEnd")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.SduiTreeBuildEnd = os.clock()
 			end,
 			logSduiClientHintsBegin = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("SduiClientHintsBegin")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.SduiClientHintsBegin = os.clock()
 			end,
 			logSduiClientHintsEnd = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("SduiClientHintsEnd")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.SduiClientHintsEnd = os.clock()
 			end,
 			logComponentMounted = function()
-				-- upvalues: ClockTimes (copy), logTimestamp (copy)
-				logTimestamp("SduiComponentMounted")
+				-- upvalues: ClockTimes (copy)
+				ClockTimes.SduiComponentMounted = os.clock()
 			end,
 			logComponentReady = function()
-				-- upvalues: ClockTimes (copy), Str (ref), finish (copy), logTimestamp (copy)
-				logTimestamp("SduiComponentReady")
+				-- upvalues: ClockTimes (copy), v2 (ref), finish (copy)
+				ClockTimes.SduiComponentReady = os.clock()
 				
-				if Str == "Running" then
+				if v2 == "Running" then
 					finish()
 				end
 			end,
 			logRefreshComplete = function()
-				-- upvalues: ClockTimes (copy), Str (ref), finish (copy), logTimestamp (copy)
-				logTimestamp("RefreshComplete")
+				-- upvalues: ClockTimes (copy), v2 (ref), finish (copy)
+				ClockTimes.RefreshComplete = os.clock()
 				
-				if Str == "Running" then
+				if v2 == "Running" then
 					finish()
 				end
 			end,

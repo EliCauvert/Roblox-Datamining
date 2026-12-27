@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script:FindFirstAncestor("Gifting").Parent
+﻿local Parent = script:FindFirstAncestor("Gifting").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Divider = FoundationModule.Divider
@@ -53,8 +50,8 @@ return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), PriceLine (copy), View (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Text (copy), Divider (copy)
 	local Elements = {}
 	
-	for i, Discount in p1.discounts do
-		Elements[`Discount-{i}`] = ReactModule.createElement(PriceLine, { line = Discount, LayoutOrder = i + 1 })
+	for i, discount in p1.discounts do
+		Elements[`Discount-{i}`] = ReactModule.createElement(PriceLine, { line = discount, LayoutOrder = i + 1 })
 	end
 	return ReactModule.createElement(View, {
 		tag = "col size-full-0 auto-y stroke-default radius-medium clip",

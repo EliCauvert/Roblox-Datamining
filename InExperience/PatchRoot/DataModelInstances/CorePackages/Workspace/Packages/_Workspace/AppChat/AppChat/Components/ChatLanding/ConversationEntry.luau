@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
-local MemoFunction = ReactModule.memo
 local UseMemoFunction = ReactModule.useMemo
 local UseIsUserPendingModule = require(AppChat.Hooks.useIsUserPending)
 local UseRelativeTimestampBindingModule = require(AppChat.Hooks.useRelativeTimestampBinding)
@@ -47,15 +43,15 @@ local OverlayTypesModule = require(AppChat.Stores.GetOverlayStore.OverlayTypes)
 local UseChatPlacementContextFunction = require(AppChat.Contexts.ChatPlacementContext).useChatPlacementContext
 local UseCanAccessPartyModule = require(Parent.Squads.useCanAccessParty)
 local _ = require(AppChat.types)
-local Data = {
+local config = {
 	entryHeight = 64,
 	boldTitle = true,
 	onSquadJoinButtonActivated = function() end
 }
 
-return MemoFunction(function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseTextSizeOffsetFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseIsUserPendingModule (copy), GetBoldTextThemeModule (copy), UseDispatchFunction (copy), UseChatPlacementContextFunction (copy), UseChatPagePaddingModule (copy), UseRelativeTimestampBindingModule (copy), UseMemoFunction (copy), GetTextSizeFunction (copy), FFlagAppChatTimestampInSubtitleModule (copy), ReactModule (copy), UseNavigationFunction (copy), GetOverlayStoreModule (copy), EnumScreensModule (copy), OverlayTypesModule (copy), ConversationModule (copy), RemovedConversationModule (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), ShouldShowOSAForConversationModule (copy), HttpService (copy), FFlagAppChatEnableU13ChatOptIn (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), UseCanAccessPartyModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), SquadButtonSourceEnum (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ConversationCell (copy), GetFFlagDebugAppChatModule (copy), ConversationRelativeTimestampModule (copy), FoundationModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+return ReactModule.memo(function(p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseTextSizeOffsetFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseIsUserPendingModule (copy), GetBoldTextThemeModule (copy), UseDispatchFunction (copy), UseChatPlacementContextFunction (copy), UseChatPagePaddingModule (copy), UseRelativeTimestampBindingModule (copy), UseMemoFunction (copy), GetTextSizeFunction (copy), FFlagAppChatTimestampInSubtitleModule (copy), ReactModule (copy), UseNavigationFunction (copy), GetOverlayStoreModule (copy), EnumScreensModule (copy), OverlayTypesModule (copy), ConversationModule (copy), RemovedConversationModule (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), ShouldShowOSAForConversationModule (copy), HttpService (copy), FFlagAppChatEnableU13ChatOptIn (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), UseCanAccessPartyModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), SquadButtonSourceEnum (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ConversationCell (copy), GetFFlagDebugAppChatModule (copy), ConversationRelativeTimestampModule (copy), FoundationModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseTextSizeOffsetResult = UseTextSizeOffsetFunction()
@@ -104,7 +100,7 @@ return MemoFunction(function(p1)
 			conversationId = ConversationId
 		})
 	end, { UseNavigationResult })
-	UseResult1 = ReactModule.useCallback(function(ConversationId, ImpressionId, ModalVariant, MultiUserConversation, Callback)
+	UseResult1 = ReactModule.useCallback(function(ConversationId, ImpressionId, ModalVariant, MULTIUSERCONVERSATION, Callback)
 		-- upvalues: OverlayStoreModule (copy), OverlayTypesModule (upval), UseResult (copy), ConversationModule (upval), UseDispatchResult (copy), RemovedConversationModule (upval)
 		OverlayStoreModule.showOverlay(OverlayTypesModule.GroupOSADialog, {
 			conversationId = ConversationId,
@@ -116,20 +112,45 @@ return MemoFunction(function(p1)
 				
 				if Callback then
 					Callback(ConversationId)
+					
+					return
 				else
 					UseResult(ConversationId)
 				end
 			end,
 			onDecline = function()
-				-- upvalues: ConversationId (copy), MultiUserConversation (copy), ConversationModule (upval), UseDispatchResult (upval), RemovedConversationModule (upval), OverlayStoreModule (upval)
-				if ConversationId and MultiUserConversation == ConversationModule.Type.MULTI_USER_CONVERSATION then
+				-- upvalues: ConversationId (copy), MULTIUSERCONVERSATION (copy), ConversationModule (upval), UseDispatchResult (upval), RemovedConversationModule (upval), OverlayStoreModule (upval)
+				if ConversationId and MULTIUSERCONVERSATION == ConversationModule.Type.MULTI_USER_CONVERSATION then
 					UseDispatchResult(RemovedConversationModule(ConversationId))
 				end
 				OverlayStoreModule.dismissOverlay()
 			end
 		})
 	end, { UseResult, UseDispatchResult })
+	local OnSquadJoinButtonActivatedFunction = JoinResult.onSquadJoinButtonActivated
 	local UseResult2 = ReactModule.useCallback(function(p2)
+		-- upvalues: ShouldShowOSAForConversationModule (upval), Conversation (copy), ConstantsModule (upval), FFlagAppChatEnableU13ChatOptIn (upval), ShouldShowU13ChatOptInForConversationModule (upval), ConversationModule (upval), UseResult1 (ref), HttpService (upval), OnSquadJoinButtonActivatedFunction (copy)
+		local ChatOptInInfoCard = nil
+		
+		if ShouldShowOSAForConversationModule(Conversation) then
+			ChatOptInInfoCard = ConstantsModule.OptInVariant.OsaContextCard
+		elseif FFlagAppChatEnableU13ChatOptIn and ShouldShowU13ChatOptInForConversationModule(Conversation) and Conversation.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION then
+			ChatOptInInfoCard = ConstantsModule.OptInVariant.ChatOptInInfoCard
+		end
+		if ChatOptInInfoCard and UseResult1 then
+			UseResult1(p2, HttpService:GenerateGUID(false), ChatOptInInfoCard, Conversation.conversationType, OnSquadJoinButtonActivatedFunction)
+			
+			return
+		end
+		if OnSquadJoinButtonActivatedFunction then
+			OnSquadJoinButtonActivatedFunction(p2)
+		end
+	end, {
+		UseResult1,
+		Conversation,
+		OnSquadJoinButtonActivatedFunction
+	})
+	local UseResult3 = ReactModule.useCallback(function(p2)
 		-- upvalues: ShouldShowU13ChatOptInForConversationModule (upval), ConstantsModule (upval), ShouldShowOSAForConversationModule (upval), HttpService (upval), UseResult1 (ref), JoinResult (copy), UseTelemetryModuleResult (copy)
 		local Guid = nil
 		local ChatOptInInfoCard = nil
@@ -152,34 +173,11 @@ return MemoFunction(function(p1)
 		JoinResult.fireClickEvent,
 		UseTelemetryModuleResult
 	})
-	local OnSquadJoinButtonActivatedFunction = JoinResult.onSquadJoinButtonActivated
-	local UseResult3 = ReactModule.useCallback(function(p2)
-		-- upvalues: ShouldShowOSAForConversationModule (upval), Conversation (copy), ConstantsModule (upval), FFlagAppChatEnableU13ChatOptIn (upval), ShouldShowU13ChatOptInForConversationModule (upval), ConversationModule (upval), UseResult1 (ref), HttpService (upval), OnSquadJoinButtonActivatedFunction (copy)
-		local ChatOptInInfoCard = nil
-		
-		if ShouldShowOSAForConversationModule(Conversation) then
-			ChatOptInInfoCard = ConstantsModule.OptInVariant.OsaContextCard
-		elseif FFlagAppChatEnableU13ChatOptIn and ShouldShowU13ChatOptInForConversationModule(Conversation) and Conversation.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION then
-			ChatOptInInfoCard = ConstantsModule.OptInVariant.ChatOptInInfoCard
-		end
-		if ChatOptInInfoCard and UseResult1 then
-			UseResult1(p2, HttpService:GenerateGUID(false), ChatOptInInfoCard, Conversation.conversationType, OnSquadJoinButtonActivatedFunction)
-			
-			return
-		end
-		if OnSquadJoinButtonActivatedFunction then
-			OnSquadJoinButtonActivatedFunction(p2)
-		end
-	end, {
-		UseResult1,
-		Conversation,
-		OnSquadJoinButtonActivatedFunction
-	})
 	
 	if FFlagAppChatUseActivationOnFocus then
 		UseActivationOnFocusFunction(WideModeScreenProps, UseRefResult, function()
-			-- upvalues: UseResult2 (copy), Conversation (copy)
-			UseResult2(Conversation)
+			-- upvalues: UseResult3 (copy), Conversation (copy)
+			UseResult3(Conversation)
 		end, function(p2)
 			return if p2 then p2.cell else nil
 		end, function()
@@ -189,12 +187,12 @@ return MemoFunction(function(p1)
 	else
 		local UseContextResult = ReactModule.useContext(ReactFocusNavigationModule.FocusNavigationContext)
 		ReactModule.useEffect(function()
-			-- upvalues: WideModeScreenProps (ref), UseResult2 (copy), UseContextResult (copy), UseRefResult (copy), Conversation (copy)
-			if WideModeScreenProps and UseResult2 and UseContextResult then
+			-- upvalues: WideModeScreenProps (ref), UseResult3 (copy), UseContextResult (copy), UseRefResult (copy), Conversation (copy)
+			if WideModeScreenProps and UseResult3 and UseContextResult then
 				local SubscribeResult = UseContextResult.focusedGuiObject:subscribe(function(Cell)
-					-- upvalues: UseRefResult (upval), UseResult2 (upval), Conversation (upval)
+					-- upvalues: UseRefResult (upval), UseResult3 (upval), Conversation (upval)
 					if UseRefResult.current and Cell == UseRefResult.current.cell then
-						UseResult2(Conversation)
+						UseResult3(Conversation)
 					end
 				end)
 				
@@ -205,7 +203,7 @@ return MemoFunction(function(p1)
 			else
 				return function() end
 			end
-		end, { UseResult2, WideModeScreenProps, UseContextResult })
+		end, { UseResult3, WideModeScreenProps, UseContextResult })
 	end
 	local Children = JoinResult.children or {}
 	local Size1900 = UseTokensResult.Size.Size_1900
@@ -231,7 +229,7 @@ return MemoFunction(function(p1)
 				Selectable = false,
 				shouldAnimate = false,
 				conversationId = Conversation.id,
-				onActivated = UseResult3,
+				onActivated = UseResult2,
 				squadLocation = UseChatPlacementContextResult.chatPlacement,
 				squadButtonSource = SquadButtonSourceEnum.ConversationEntry,
 				testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingConversationEntrySquadButton(Conversation.title) else nil
@@ -251,7 +249,7 @@ return MemoFunction(function(p1)
 			childWidth = NewRight,
 			subTitleText = if GetFFlagDebugAppChatModule() then JoinResult.conversation.id else JoinResult.conversation.lastMessageContent,
 			subTitleTimestamp = UseRelativeTimestampBindingModuleResult1,
-			onActivated = UseResult2,
+			onActivated = UseResult3,
 			style = BoldTextThemeModule,
 			boldTitle = NoNoUseIsUserPendingModuleResult,
 			onSquadJoinButtonActivated = JoinResult.onSquadJoinButtonActivated,

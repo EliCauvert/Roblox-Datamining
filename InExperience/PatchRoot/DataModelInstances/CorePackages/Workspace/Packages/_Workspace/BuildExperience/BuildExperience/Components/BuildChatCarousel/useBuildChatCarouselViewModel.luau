@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -11,10 +8,10 @@ local BuildChatCarouselSnapModule = require(script.Parent.buildChatCarouselSnap)
 local UseBuildChatCarouselDragModule = require(script.Parent.useBuildChatCarouselDrag)
 local FFlagBuildChatCardCarouselTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatCardCarouselTelemetry)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Config = { frequency = 3, dampingRatio = 1 }
+local config = { frequency = 3, dampingRatio = 1 }
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ReactOtterModule (copy), BuildChatCarouselSnapModule (copy), Config (copy), FFlagBuildChatCardCarouselTelemetryModule (copy), UseBuildChatCarouselDragModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ReactOtterModule (copy), BuildChatCarouselSnapModule (copy), config (copy), FFlagBuildChatCardCarouselTelemetryModule (copy), UseBuildChatCarouselDragModule (copy)
 	local Medium = UseTokensFunction().Gap.Medium
 	local CountCards = #Frame.cards
 	local UseStateResult, UseStateResult2 = ReactModule.useState(1)
@@ -42,13 +39,15 @@ return function(Frame)
 		return BuildChatCarouselSnapModule.offsetForIndex(p1, UseRefResult3.current.cardWidth, Medium)
 	end, { Medium })
 	local UseResult1 = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: UseResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval)
+		-- upvalues: UseResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval)
 		local UseResultResult = UseResult(p1)
 		
 		if p2 then
 			UseAnimatedBindingResult2((ReactOtterModule.instant(UseResultResult)))
+			
+			return
 		else
-			UseAnimatedBindingResult2((ReactOtterModule.spring(UseResultResult, Config)))
+			UseAnimatedBindingResult2((ReactOtterModule.spring(UseResultResult, config)))
 		end
 	end, { UseResult, UseAnimatedBindingResult2 })
 	local UseResult2 = ReactModule.useCallback(function(p1, p2)
@@ -76,6 +75,7 @@ return function(Frame)
 			if Card ~= nil and Card.onSelected ~= nil then
 				Card.onSelected(Current.setComposerText)
 			end
+			return
 		elseif p2 and Current.onSelectedIndexChanged ~= nil then
 			Current.onSelectedIndexChanged(ClampIndexResult, #Current.cards)
 		end
@@ -106,12 +106,11 @@ return function(Frame)
 		local Current = UseRefResult3.current
 		
 		if Key == Current.selectedKey then return end
-		local IsSelectedKeyIndexMatch = Current.selectedKeyIndex == UseStateResult
 		Current.selectedKey = Key
 		Current.selectedKeyIndex = UseStateResult
 		local Card = Current.cards[UseStateResult]
 		
-		if IsSelectedKeyIndexMatch and Card ~= nil and Card.onSelected ~= nil then
+		if Current.selectedKeyIndex == UseStateResult and Card ~= nil and Card.onSelected ~= nil then
 			Card.onSelected(Current.setComposerText)
 		end
 	end, { Key, UseStateResult })
@@ -150,6 +149,8 @@ return function(Frame)
 				
 				if UseRefResult2.current then
 					UseResult2(BuildChatCarouselSnapModule.resolveSnapIndex(UseRefResult1.current, UseRefResult.current + p1 - UseResult(UseRefResult1.current), p2, Current.cardWidth + Medium, #Current.cards, p1), true)
+					
+					return
 				else
 					UseResult2(Current.selectedIndex)
 				end

@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
-
-local Parent = script:FindFirstAncestor("SharedFlags").Parent
-local Players = game:GetService("Players")
-local ThrottleUserIdFunction = require(Parent.AppCommonLib).ThrottleUserId
+﻿local Players = game:GetService("Players")
+local ThrottleUserIdFunction = require(script:FindFirstAncestor("SharedFlags").Parent.AppCommonLib).ThrottleUserId
 
 return function()
 	-- upvalues: ThrottleUserIdFunction (copy), Players (copy)

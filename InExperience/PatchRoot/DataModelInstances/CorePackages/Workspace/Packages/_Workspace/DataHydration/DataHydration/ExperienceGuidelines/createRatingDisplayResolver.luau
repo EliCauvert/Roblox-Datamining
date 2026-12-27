@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local _ = require(DataHydration.Parent.HttpClient)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -9,17 +6,17 @@ local _ = require(DataHydration.DataHydrationTypes)
 local FetchRatingDisplayModule = require(script.Parent.fetchRatingDisplay)
 local _ = require(script.Parent.ExperienceGuidelinesStoreTypes)
 
-local function toIds(List) --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
+local function _(List)
 	local Buffer = table.create(#List)
 	
-	for i, Value in List do
-		Buffer[i] = tostring(Value)
+	for i, value in List do
+		Buffer[i] = tostring(value)
 	end
 	return Buffer
 end
 
 return function(p1)
-	-- upvalues: CreateDataResolverModule (copy), CreateDataCacheModule (copy), FetchRatingDisplayModule (copy), toIds (copy)
+	-- upvalues: CreateDataResolverModule (copy), CreateDataCacheModule (copy), FetchRatingDisplayModule (copy)
 	local DataResolverModule = CreateDataResolverModule({
 		queueProcessDelaySec = 0,
 		replaceItems = true,
@@ -27,12 +24,12 @@ return function(p1)
 		cache = CreateDataCacheModule(),
 		fetchFn = function(List)
 			-- upvalues: FetchRatingDisplayModule (upval), p1 (copy)
-			local Numbers = {}
+			local List1 = {}
 			
 			for i in List do
-				table.insert(Numbers, (tonumber(i)))
+				table.insert(List1, (tonumber(i)))
 			end
-			return FetchRatingDisplayModule.fetchBatchRatingDisplay(Numbers, p1)
+			return FetchRatingDisplayModule.fetchBatchRatingDisplay(List1, p1)
 		end
 	})
 	
@@ -45,10 +42,15 @@ return function(p1)
 			-- upvalues: DataResolverModule (copy)
 			return (DataResolverModule.getAndFetchItem((tostring(p2))))
 		end,
-		getAndFetchRatingDisplays = function(p2)
-			-- upvalues: DataResolverModule (copy), toIds (upval)
+		getAndFetchRatingDisplays = function(List)
+			-- upvalues: DataResolverModule (copy)
 			local GetAndFetchItemsFunction = DataResolverModule.getAndFetchItems
-			return GetAndFetchItemsFunction(toIds(p2))
+			local Buffer = table.create(#List)
+			
+			for i, value in List do
+				Buffer[i] = tostring(value)
+			end
+			return GetAndFetchItemsFunction(Buffer)
 		end,
 		fetchRatingDisplay = function(p2)
 			-- upvalues: DataResolverModule (copy)

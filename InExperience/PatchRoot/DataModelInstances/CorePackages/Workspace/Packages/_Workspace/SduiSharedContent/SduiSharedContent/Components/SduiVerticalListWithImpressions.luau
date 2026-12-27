@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AppCommonLib)
@@ -39,24 +36,22 @@ local function ImpressionTaggedSduiItem(p1)
 			ImpressionsTagUtility.RemoveTag(UseRefResult, p1.impressionsTag, p1.index)
 		end
 	end, { p1.impressionsTag, p1.index })
-	local UseResult = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult (copy), p1 (copy), ImpressionsTagUtility (upval)
-		UseRefResult.current = Current
-		
-		if Current and p1.impressionsTag then
-			ImpressionsTagUtility.AddTag(UseRefResult, p1.impressionsTag, p1.index)
-		end
-	end, { p1.impressionsTag, p1.index })
-	local SduiComponentWrapper = GetSduiComponentWrapperFunction(p1.item)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		ref = UseResult,
+		ref = ReactModule.useCallback(function(Current)
+			-- upvalues: UseRefResult (copy), p1 (copy), ImpressionsTagUtility (upval)
+			UseRefResult.current = Current
+			
+			if Current and p1.impressionsTag then
+				ImpressionsTagUtility.AddTag(UseRefResult, p1.impressionsTag, p1.index)
+			end
+		end, { p1.impressionsTag, p1.index }),
 		LayoutOrder = p1.index,
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y
 	}, {
-		Item = ReactModule.createElement(SduiComponentWrapper, {
+		Item = ReactModule.createElement(GetSduiComponentWrapperFunction(p1.item), {
 			componentConfig = p1.item,
 			sduiContext = p1.sduiContext,
 			parentAnalyticsContext = if p1.item.__isClientBinding then nil else p1.collectionAnalyticsContext,
@@ -121,11 +116,10 @@ return ReactModule.memo(function(p1)
 			return
 		end
 		if List and #List > 0 then
-			local StringifyValueResult = if UseCollectionAnalyticsContextModuleResult then SduiParseHelpers.stringifyValue(UseCollectionAnalyticsContextModuleResult.analyticsData) else nil
 			SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogImpressions, {
 				componentType = ComponentType,
 				name = ResolveImpressionsTagResult,
-				message = `Failed to log impressions. No configs. indexes: {table.concat(List, ",")} analytics: {StringifyValueResult}`
+				message = `Failed to log impressions. No configs. indexes: {table.concat(List, ",")} analytics: {if UseCollectionAnalyticsContextModuleResult then SduiParseHelpers.stringifyValue(UseCollectionAnalyticsContextModuleResult.analyticsData) else nil}`
 			}, SduiContext.appPage)
 		end
 	end, {
@@ -139,8 +133,8 @@ return ReactModule.memo(function(p1)
 		local Elements = {}
 		local Current = {}
 		
-		for Index, Item in Items do
-			if not Item then
+		for Index, item in Items do
+			if not item then
 				SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilItem, {
 					componentType = ComponentType,
 					name = ResolveImpressionsTagResult,
@@ -148,7 +142,7 @@ return ReactModule.memo(function(p1)
 				}, SduiContext.appPage)
 				continue
 			end
-			local ComponentType1 = FindAnalyticsFieldFunction("componentType", Item.analyticsData or Frozen) or SduiBuilder.getComponentType(Item, SduiContext)
+			local ComponentType1 = FindAnalyticsFieldFunction("componentType", item.analyticsData or Frozen) or SduiBuilder.getComponentType(item, SduiContext)
 			
 			if ComponentType1 then
 				local LocalAnalyticsData = {
@@ -156,9 +150,9 @@ return ReactModule.memo(function(p1)
 					itemComponentType = ComponentType1,
 					componentType = ComponentType1
 				}
-				Current[Index] = SduiCollectionAnalyticsBuilder.buildAndValidateItemAnalyticsData(SduiContext, Item.analyticsData, nil, LocalAnalyticsData, ComponentType1, nil, if FFlagSduiErrorPaths then Item.errorContext else nil)
+				Current[Index] = SduiCollectionAnalyticsBuilder.buildAndValidateItemAnalyticsData(SduiContext, item.analyticsData, nil, LocalAnalyticsData, ComponentType1, nil, if FFlagSduiErrorPaths then item.errorContext else nil)
 				Elements[`Item_{Index}`] = ReactModule.createElement(ImpressionTaggedSduiItem, {
-					item = Item,
+					item = item,
 					index = Index,
 					debugName = p1.debugName,
 					impressionsTag = ResolveImpressionsTagResult,
@@ -169,16 +163,16 @@ return ReactModule.memo(function(p1)
 					verticalScrollingFrameRef = VerticalScrollingFrameRef
 				})
 			else
-				local Data = {
+				local config = {
 					componentType = ComponentType,
 					name = ResolveImpressionsTagResult,
 					message = `Nil componentType in SduiVerticalListWithImpressions at index {Index}`
 				}
 				
 				if FFlagSduiErrorPaths then
-					AddSduiErrorContextFieldsFunction(Data, Item.errorContext)
+					AddSduiErrorContextFieldsFunction(config, item.errorContext)
 				end
-				SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, Data, SduiContext.appPage)
+				SduiContext.dependencies.logger.reportError(SduiErrors.SduiErrorType.NilComponentType, config, SduiContext.appPage)
 			end
 		end
 		UseRefResult1.current = Current

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local PresenceType = require(Parent.DataHydration).Presence.PresenceEnums.PresenceType
@@ -16,18 +13,18 @@ local function useOnlineFriendsInGameByUniverseId()
 	
 	return ReactModule.useMemo(function()
 		-- upvalues: UseGetOnlineFriendsResult (copy), PresenceType (upval)
-		local T = {}
-		
-		for _, Value in UseGetOnlineFriendsResult or {} do
-			local Presence = Value.presence
+		local t = {}
+		local UseGetOnlineFriendsResult1 = UseGetOnlineFriendsResult or {}
+		for _, value in UseGetOnlineFriendsResult1 do
+			local Presence = value.presence
 			
 			if Presence and Presence.userPresenceType == PresenceType.InGame and Presence.universeId and Presence.universeId ~= "" then
-				local Entry = T[Presence.universeId] or {}
-				Entry[Value.id] = Value.id
-				T[Presence.universeId] = Entry
+				local Entry = t[Presence.universeId] or {}
+				Entry[value.id] = value.id
+				t[Presence.universeId] = Entry
 			end
 		end
-		return T
+		return t
 	end, { UseGetOnlineFriendsResult })
 end
 
@@ -42,21 +39,21 @@ local function useFriendsInGame()
 	
 	return ReactModule.useMemo(function()
 		-- upvalues: UseSelectorResult1 (copy), UseSelectorResult (copy)
-		local T = {}
+		local t = {}
 		
-		for i, Value in UseSelectorResult1 do
-			local T1 = {}
+		for i, value in UseSelectorResult1 do
+			local t1 = {}
 			
-			for i1, _ in Value do
+			for i1, _ in value do
 				if i1 ~= tostring(UseSelectorResult) then
-					T1[i1] = i1
+					t1[i1] = i1
 				end
 			end
-			if next(T1) then
-				T[tostring(i)] = T1
+			if next(t1) then
+				t[tostring(i)] = t1
 			end
 		end
-		return T
+		return t
 	end, { UseSelectorResult, UseSelectorResult1 })
 end
 

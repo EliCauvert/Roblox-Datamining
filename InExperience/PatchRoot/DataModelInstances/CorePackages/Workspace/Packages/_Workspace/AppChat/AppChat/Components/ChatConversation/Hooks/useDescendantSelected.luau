@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
+﻿local ReactModule = require(script:FindFirstAncestor("AppChat").Parent.React)
 
-local ReactModule = require(script:FindFirstAncestor("AppChat").Parent.React)
-
-local function isSelectionWithin(Ancestor, p1, Object) --[[ Line: 15 | Recovered 1 call inlined by the compiler ]]
+local function _(Ancestor, p1, Object)
 	return p1 or Object ~= nil and Object:IsDescendantOf(Ancestor)
 end
 
 return {
 	useDescendantSelected = function()
-		-- upvalues: ReactModule (copy), isSelectionWithin (copy)
+		-- upvalues: ReactModule (copy)
 		local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 		local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 		local UseResult = ReactModule.useCallback(function(p1)
@@ -17,13 +14,13 @@ return {
 			UseStateResult2(p1)
 		end, {})
 		ReactModule.useEffect(function()
-			-- upvalues: UseStateResult2_1 (copy), UseStateResult (copy), isSelectionWithin (upval)
+			-- upvalues: UseStateResult2_1 (copy), UseStateResult (copy)
 			UseStateResult2_1(false)
 			
 			if not UseStateResult then return end
-			local SelectionChangedConnection = UseStateResult.SelectionChanged:Connect(function(p1, _, p2)
-				-- upvalues: UseStateResult2_1 (upval), UseStateResult (upval), isSelectionWithin (upval)
-				UseStateResult2_1(isSelectionWithin(UseStateResult, p1, p2))
+			local SelectionChangedConnection = UseStateResult.SelectionChanged:Connect(function(p1, _, Object)
+				-- upvalues: UseStateResult2_1 (upval), UseStateResult (upval)
+				UseStateResult2_1(p1 or Object ~= nil and Object:IsDescendantOf(UseStateResult))
 			end)
 			
 			return function()

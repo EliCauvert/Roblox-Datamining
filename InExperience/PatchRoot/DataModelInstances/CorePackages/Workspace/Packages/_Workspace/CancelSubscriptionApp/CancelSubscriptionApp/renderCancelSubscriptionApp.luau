@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local CancelSubscriptionApp = script:FindFirstAncestor("CancelSubscriptionApp")
 local Parent = CancelSubscriptionApp.Parent
@@ -26,7 +23,7 @@ local NetworkContext = require(Parent.EconomyCommonCoreScriptHooks).NetworkConte
 local FFlagLuaAppDefaultHttpRetry = require(Parent.SharedFlags).FFlagLuaAppDefaultHttpRetry
 local Style = { themeName = "dark", fontName = "gotham" }
 
-local function createFocusNavigationService()
+local function _()
 	-- upvalues: ReactFocusNavigationModule (copy)
 	return ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 end
@@ -42,7 +39,7 @@ local function createNetworkImpl()
 	})
 end
 
-local function createStore()
+local _ = function()
 	-- upvalues: RoduxModule (copy), CancelSubscriptionReducerModule (copy)
 	return RoduxModule.Store.new(CancelSubscriptionReducerModule, nil, { RoduxModule.makeThunkMiddleware() })
 end
@@ -52,21 +49,25 @@ return function()
 	local CancelSubscriptionApp = Instance.new("Folder")
 	CancelSubscriptionApp.Name = "CancelSubscriptionApp"
 	CancelSubscriptionApp.Parent = CoreGui
-	local NewResult = RoduxModule.Store.new(CancelSubscriptionReducerModule, nil, { RoduxModule.makeThunkMiddleware() })
-	local NetworkImpl = createNetworkImpl()
-	local NewResult1 = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-	local Element = ReactModule.createElement(LocalizationProvider, {
-		localization = Localization.new(LocalizationService.RobloxLocaleId)
-	}, {
-		StyleProvider = ReactModule.createElement(AppStyleProvider, { style = Style }, {
-			NetworkProvider = ReactModule.createElement(NetworkContext.Provider, { value = NetworkImpl }, {
-				StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = NewResult }, {
-					DesignTokenProvider = ReactModule.createElement(DesignTokenProvider, { tokenMappers = {} }, {
-						CursorProvider = ReactModule.createElement(SelectionCursorProvider, {}, {
-							NewCursorProvider = ReactModule.createElement(CursorProvider, {}, {
-								FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult1 }, {
-									FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
-										CancelSubscriptionApp = ReactModule.createElement(CancelSubscriptionAppModule)
+	local Root = ReactRobloxModule.createRoot(CancelSubscriptionApp)
+	Root:render((ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
+		LocalizationProvider = ReactModule.createElement(LocalizationProvider, {
+			localization = Localization.new(LocalizationService.RobloxLocaleId)
+		}, {
+			StyleProvider = ReactModule.createElement(AppStyleProvider, { style = Style }, {
+				NetworkProvider = ReactModule.createElement(NetworkContext.Provider, { value = createNetworkImpl() }, {
+					StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, {
+						store = RoduxModule.Store.new(CancelSubscriptionReducerModule, nil, { RoduxModule.makeThunkMiddleware() })
+					}, {
+						DesignTokenProvider = ReactModule.createElement(DesignTokenProvider, { tokenMappers = {} }, {
+							CursorProvider = ReactModule.createElement(SelectionCursorProvider, {}, {
+								NewCursorProvider = ReactModule.createElement(CursorProvider, {}, {
+									FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, {
+										value = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
+									}, {
+										FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
+											CancelSubscriptionApp = ReactModule.createElement(CancelSubscriptionAppModule)
+										})
 									})
 								})
 							})
@@ -75,10 +76,7 @@ return function()
 				})
 			})
 		})
-	})
-	local Element1 = ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, { LocalizationProvider = Element })
-	local Root = ReactRobloxModule.createRoot(CancelSubscriptionApp)
-	Root:render(Element1)
+	})))
 	
 	return Root
 end

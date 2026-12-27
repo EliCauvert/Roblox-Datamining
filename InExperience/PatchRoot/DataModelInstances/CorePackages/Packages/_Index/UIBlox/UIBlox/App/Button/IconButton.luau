@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local App = script:FindFirstAncestor("App")
+﻿local App = script:FindFirstAncestor("App")
 local Parent = App.Parent
 local Core = Parent.Core
 local Parent1 = Parent.Parent
@@ -90,7 +87,7 @@ function IconButton.init(p1)
 		end
 	end
 	
-	local Map = {
+	local config = {
 		[IconSizeModule.Small] = 1,
 		[IconSizeModule.Medium] = 2,
 		[IconSizeModule.Large] = 3,
@@ -99,11 +96,11 @@ function IconButton.init(p1)
 	}
 	
 	function p1.getSize(X)
-		-- upvalues: p1 (copy), Map (copy)
+		-- upvalues: p1 (copy), config (copy)
 		if p1.props.size then
 			return p1.props.size
 		else
-			local NewX = X + 4 * Map[p1.props.iconSize]
+			local NewX = X + 4 * config[p1.props.iconSize]
 			
 			return UDim2.fromOffset(NewX, NewX)
 		end

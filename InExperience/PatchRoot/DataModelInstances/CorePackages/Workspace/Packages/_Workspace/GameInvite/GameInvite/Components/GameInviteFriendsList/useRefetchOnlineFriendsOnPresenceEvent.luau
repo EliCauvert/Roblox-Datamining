@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local GameInvite = script:FindFirstAncestor("GameInvite")
+﻿local GameInvite = script:FindFirstAncestor("GameInvite")
 local Parent = GameInvite.Parent
 local ReactModule = require(Parent.React)
 local DataHydrationModule = require(Parent.DataHydration)
@@ -10,7 +7,7 @@ local UserModel = require(Parent.UserLib).Models.UserModel
 local _ = require(script.Parent.GameInviteFriendRow)
 local FIntGameInviteOnlineFriendsRefetchThrottleSecModule = require(GameInvite.Flags.FIntGameInviteOnlineFriendsRefetchThrottleSec)
 
-local function isOfflineReport(p1): boolean
+local function _(p1): boolean
 	local PresenceReport = p1.PresenceReport
 	
 	return PresenceReport ~= nil and PresenceReport.userPresenceType == 0
@@ -20,13 +17,14 @@ local function hasListedFriendComeOnline(List, Current): boolean
 	-- upvalues: UserModel (copy)
 	for _, Player in List do
 		local CurrentEntry = Current[tostring(Player.UserId)]
+		local NoCurrentEntry: boolean = CurrentEntry == nil or CurrentEntry.presence ~= UserModel.PresenceType.OFFLINE
 		
-		if CurrentEntry ~= nil and CurrentEntry.presence == UserModel.PresenceType.OFFLINE then
+		if not NoCurrentEntry then
 			local PresenceReport = Player.PresenceReport
-			
-			if PresenceReport == nil or PresenceReport.userPresenceType ~= 0 then
-				return true
-			end
+			NoCurrentEntry = PresenceReport ~= nil and PresenceReport.userPresenceType == 0
+		end
+		if not NoCurrentEntry then
+			return true
 		end
 	end
 	return false
@@ -52,6 +50,8 @@ return function(Current)
 		
 		if FIntGameInviteOnlineFriendsRefetchThrottleSecModuleDelta <= 0 then
 			UseResult()
+			
+			return
 		else
 			UseRefResult2.current = task.delay(FIntGameInviteOnlineFriendsRefetchThrottleSecModuleDelta, UseResult)
 		end

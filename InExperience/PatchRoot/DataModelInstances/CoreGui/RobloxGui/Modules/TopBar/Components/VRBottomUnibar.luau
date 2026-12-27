@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
 local VrSpatialUiModule = require(CorePackages.Workspace.Packages.VrSpatialUi)
@@ -48,85 +45,77 @@ return ReactModule.memo(function(p1)
 			UseBindingResult2(p2.GroupTransparency < 1)
 		end, { UseBindingResult2 })
 	end
-	if Panel3DInSpatialUI then
-		return ReactModule.createElement(Panel3DInSpatialUI, {
-			panelType = PanelType.BottomBar,
-			keepVisibleWhenTopBarHidden = if FFlagExperienceAgeRatingBadge then IsShowBadgeOver else nil,
-			controlsVisible = if FFlagExperienceAgeRatingBadge then v1 else nil,
-			renderFunction = function(p2)
-				-- upvalues: ReactModule (upval), FFlagExperienceAgeRatingBadge (upval), v1 (ref), UseResult (ref), FFlagTopBarRefactor (upval), FoundationModule (upval), MenuIconWrapper (upval), p1 (copy), IsShowBadgeOver (copy), UnibarModule (upval), ExperienceAgeRatingBadgeModule (upval)
-				local Element = ReactModule.createElement(if FFlagExperienceAgeRatingBadge then "CanvasGroup" else "Frame", {
-					Name = if FFlagExperienceAgeRatingBadge then "AnimatablePanelManagedContent" else nil,
-					Visible = if FFlagExperienceAgeRatingBadge then v1 else nil,
-					[ReactModule.Change.GroupTransparency] = UseResult,
+	return if Panel3DInSpatialUI then ReactModule.createElement(Panel3DInSpatialUI, {
+		panelType = PanelType.BottomBar,
+		keepVisibleWhenTopBarHidden = if FFlagExperienceAgeRatingBadge then IsShowBadgeOver else nil,
+		controlsVisible = if FFlagExperienceAgeRatingBadge then v1 else nil,
+		renderFunction = function(p2)
+			-- upvalues: ReactModule (upval), FFlagExperienceAgeRatingBadge (upval), v1 (ref), UseResult (ref), FFlagTopBarRefactor (upval), FoundationModule (upval), MenuIconWrapper (upval), p1 (copy), IsShowBadgeOver (copy), UnibarModule (upval), ExperienceAgeRatingBadgeModule (upval)
+			local Element = ReactModule.createElement(if FFlagExperienceAgeRatingBadge then "CanvasGroup" else "Frame", {
+				Name = if FFlagExperienceAgeRatingBadge then "AnimatablePanelManagedContent" else nil,
+				Visible = if FFlagExperienceAgeRatingBadge then v1 else nil,
+				[ReactModule.Change.GroupTransparency] = UseResult,
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = if FFlagExperienceAgeRatingBadge then UDim2.fromOffset(0, p2.Y) elseif FFlagTopBarRefactor then UDim2.new(1, 0, 0, 0) else UDim2.new(1, 0, 1, 0),
+				AutomaticSize = if FFlagExperienceAgeRatingBadge then Enum.AutomaticSize.X elseif FFlagTopBarRefactor then Enum.AutomaticSize.Y else nil
+			}, {
+				ListLayout = ReactModule.createElement("UIListLayout", {
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					Padding = UDim.new(0, 8)
+				}),
+				MenuIconFrame = if FFlagTopBarRefactor then ReactModule.createElement(FoundationModule.View, {
+					Size = UDim2.new(0, 0, 1, 0),
+					AutomaticSize = Enum.AutomaticSize.X,
+					aspectRatio = {
+						AspectRatio = 1,
+						AspectType = Enum.AspectType.ScaleWithParentSize,
+						DominantAxis = Enum.DominantAxis.Height
+					}
+				}, {
+					MenuIcon = ReactModule.createElement(MenuIconWrapper, {
+						layout = 1,
+						showBadgeOver12 = p1.showBadgeOver12 and not IsShowBadgeOver
+					})
+				}) else ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
-					Size = if FFlagExperienceAgeRatingBadge then UDim2.fromOffset(0, p2.Y) elseif FFlagTopBarRefactor then UDim2.new(1, 0, 0, 0) else UDim2.new(1, 0, 1, 0),
-					AutomaticSize = if FFlagExperienceAgeRatingBadge then Enum.AutomaticSize.X elseif FFlagTopBarRefactor then Enum.AutomaticSize.Y else nil
+					Size = UDim2.new(0, 0, 1, 0),
+					AutomaticSize = Enum.AutomaticSize.X
 				}, {
-					ListLayout = ReactModule.createElement("UIListLayout", {
-						FillDirection = Enum.FillDirection.Horizontal,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						VerticalAlignment = Enum.VerticalAlignment.Center,
-						Padding = UDim.new(0, 8)
-					}),
-					MenuIconFrame = if FFlagTopBarRefactor then ReactModule.createElement(FoundationModule.View, {
-						Size = UDim2.new(0, 0, 1, 0),
-						AutomaticSize = Enum.AutomaticSize.X,
-						aspectRatio = {
-							AspectRatio = 1,
-							AspectType = Enum.AspectType.ScaleWithParentSize,
-							DominantAxis = Enum.DominantAxis.Height
-						}
-					}, {
-						MenuIcon = ReactModule.createElement(MenuIconWrapper, {
-							layout = 1,
-							showBadgeOver12 = p1.showBadgeOver12 and not IsShowBadgeOver
-						})
-					}) else ReactModule.createElement("Frame", {
-						BackgroundTransparency = 1,
-						BorderSizePixel = 0,
-						Size = UDim2.new(0, 0, 1, 0),
-						AutomaticSize = Enum.AutomaticSize.X
-					}, {
-						MenuIcon = ReactModule.createElement(MenuIconWrapper, {
-							layout = 1,
-							showBadgeOver12 = p1.showBadgeOver12 and not IsShowBadgeOver
-						})
-					}),
-					UnibarFrame = ReactModule.createElement("Frame", {
-						BackgroundTransparency = 1,
-						BorderSizePixel = 0,
-						Size = UDim2.new(0, 0, 0, 0),
-						AutomaticSize = Enum.AutomaticSize.XY
-					}, {
-						Unibar = ReactModule.createElement(UnibarModule, {
-							layoutOrder = 1,
-							onAreaChanged = function() end,
-							onMinWidthChanged = function() end
-						})
+					MenuIcon = ReactModule.createElement(MenuIconWrapper, {
+						layout = 1,
+						showBadgeOver12 = p1.showBadgeOver12 and not IsShowBadgeOver
+					})
+				}),
+				UnibarFrame = ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					Size = UDim2.new(0, 0, 0, 0),
+					AutomaticSize = Enum.AutomaticSize.XY
+				}, {
+					Unibar = ReactModule.createElement(UnibarModule, {
+						layoutOrder = 1,
+						onAreaChanged = function() end,
+						onMinWidthChanged = function() end
 					})
 				})
-				
-				if FFlagExperienceAgeRatingBadge then
-					return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
-						Layout = ReactModule.createElement("UIListLayout", {
-							FillDirection = Enum.FillDirection.Horizontal,
-							HorizontalAlignment = Enum.HorizontalAlignment.Center,
-							VerticalAlignment = Enum.VerticalAlignment.Center,
-							SortOrder = Enum.SortOrder.LayoutOrder,
-							Padding = UDim.new(0, 8)
-						}),
-						Controls = Element,
-						AgeRating = if IsShowBadgeOver then ReactModule.createElement(ExperienceAgeRatingBadgeModule, { layoutOrder = 1, universeId = tostring(game.GameId) }) else nil
-					})
-				else
-					return Element
-				end
-			end,
-			requireCanvasGroup = not FFlagExperienceAgeRatingBadge
-		})
-	else
-		return nil
-	end
+			})
+			
+			return if FFlagExperienceAgeRatingBadge then ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
+				Layout = ReactModule.createElement("UIListLayout", {
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					SortOrder = Enum.SortOrder.LayoutOrder,
+					Padding = UDim.new(0, 8)
+				}),
+				Controls = Element,
+				AgeRating = if IsShowBadgeOver then ReactModule.createElement(ExperienceAgeRatingBadgeModule, { layoutOrder = 1, universeId = tostring(game.GameId) }) else nil
+			}) else Element
+		end,
+		requireCanvasGroup = not FFlagExperienceAgeRatingBadge
+	}) else nil
 end)

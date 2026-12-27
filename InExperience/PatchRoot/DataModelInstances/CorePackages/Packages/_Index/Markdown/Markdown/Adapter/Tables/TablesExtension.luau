@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
-local Parent = Markdown.Parent
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local _ = require(Markdown.Adapter.AdapterTypes)
-local CommonMarkModule = require(Parent.CommonMark)
+local CommonMarkModule = require(Markdown.Parent.CommonMark)
 local RulesModule = require(Markdown.Adapter.Rules)
 local StreamingHeaderModule = require(script.Parent.StreamingHeader)
 local TableKindModule = require(script.Parent.TableKind)

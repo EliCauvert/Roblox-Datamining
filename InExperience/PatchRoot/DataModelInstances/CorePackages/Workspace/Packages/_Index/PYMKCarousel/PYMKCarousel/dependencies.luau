@@ -1,25 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
+﻿local PYMKCarousel = script:FindFirstAncestor("PYMKCarousel")
 local Parent = PYMKCarousel.Parent
 local LuaSocialLibrariesDepsModule = require(Parent.LuaSocialLibrariesDeps)
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
-local LumberyakModule = require(Parent.Lumberyak)
 local HttpRequest = LuaSocialLibrariesDepsModule.httpRequest
 local MigratePymkCarouselHttpRequestToRequestInternal = game:DefineFastFlag("MigratePymkCarouselHttpRequestToRequestInternal", false)
 local ChallengeRequestWrapperFunction = require(Parent.GenericChallenges).Middleware.ChallengeRequestWrapper
-local PYMKCarouselNetworking = LumberyakModule.Logger.new(nil, "PYMKCarousel"):new("PYMKCarousel Networking")
+local PYMKCarouselNetworking = require(Parent.Lumberyak).Logger.new(nil, "PYMKCarousel"):new("PYMKCarousel Networking")
 local ConfigResult = HttpRequest.config({
 	requestFunction = function(p1, p2, p3)
 		-- upvalues: PYMKCarouselNetworking (copy), MigratePymkCarouselHttpRequestToRequestInternal (copy), HttpRequest (copy)
 		PYMKCarouselNetworking:info("Fetching: {}", string.format("[ requestMethod = %q, url = %q ]", p2, p1))
 		
-		if MigratePymkCarouselHttpRequestToRequestInternal then
-			return HttpRequest.requestFunctions.RequestInternal(p1, p2, p3)
-		else
-			return HttpRequest.requestFunctions.HttpRbxApi(p1, p2, p3)
-		end
+		return if MigratePymkCarouselHttpRequestToRequestInternal then HttpRequest.requestFunctions.RequestInternal(p1, p2, p3) else HttpRequest.requestFunctions.HttpRbxApi(p1, p2, p3)
 	end,
 	postRequestFunction = function(p1, p2)
 		-- upvalues: PYMKCarouselNetworking (copy)
@@ -27,9 +19,9 @@ local ConfigResult = HttpRequest.config({
 	end,
 	maxRetryCount = game:DefineFastInt("PYMKCarouselHttpRetryCount", 3)
 })
-local RoduxKey = require(PYMKCarousel.Common.Constants).RODUX_KEY
+local RODUXKEY = require(PYMKCarousel.Common.Constants).RODUX_KEY
 local ConfigResult1 = LuaSocialLibrariesDepsModule.RoduxNetworking.config({
-	keyPath = RoduxKey .. ".NetworkStatus",
+	keyPath = RODUXKEY .. ".NetworkStatus",
 	networkImpl = if game:DefineFastFlag("EnablePymkCarouselChallengeInterceptor", false) then ChallengeRequestWrapperFunction(ConfigResult) else ConfigResult
 })
 
@@ -44,11 +36,11 @@ return {
 	llama = LuaSocialLibrariesDepsModule.llama,
 	Dash = require(Parent.Dash),
 	RoduxNetworking = ConfigResult1,
-	RoduxFriends = require(Parent.FriendsRodux).config({ keyPath = RoduxKey .. ".Friends" }),
-	RoduxUsers = LuaSocialLibrariesDepsModule.RoduxUsers.config({ keyPath = RoduxKey .. ".Users" }),
+	RoduxFriends = require(Parent.FriendsRodux).config({ keyPath = RODUXKEY .. ".Friends" }),
+	RoduxUsers = LuaSocialLibrariesDepsModule.RoduxUsers.config({ keyPath = RODUXKEY .. ".Users" }),
 	NetworkingFriendsEnums = require(Parent.FriendsNetworking).Enums,
 	NetworkingFriends = require(Parent.FriendsNetworking).config({ roduxNetworking = ConfigResult1 }),
-	RoduxAnalytics = SocialLuaAnalyticsModule.Analytics.RoduxAnalytics.config({ keyPath = RoduxKey .. ".Analytics" }),
+	RoduxAnalytics = SocialLuaAnalyticsModule.Analytics.RoduxAnalytics.config({ keyPath = RODUXKEY .. ".Analytics" }),
 	Players = game:GetService("Players"),
 	convertActions = require(Parent.SocialReducerAdaptors).convertActions,
 	usersActionAdaptor = require(Parent.SocialReducerAdaptors).usersActionAdaptor,

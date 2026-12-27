@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local EventPropagationModule = require(Parent.EventPropagation)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FocusNavigationRefocusSuppression = require(Parent.SafeFlags).createGetFFlag("FocusNavigationRefocusSuppression")
@@ -11,15 +8,15 @@ local GetAncestorsFunction = FocusNavigationUtilsModule.getAncestors
 local MockableWarnFunction = FocusNavigationUtilsModule.mockableWarn
 local IsValidFocusTargetModule = require(script.Parent.isValidFocusTarget)
 local _ = require(script.Parent.types)
-local Module = {}
-Module.__index = Module
+local FocusNavigationService = {}
+FocusNavigationService.__index = FocusNavigationService
 
-function Module.new(_engineInterface, p1)
-	-- upvalues: CreateSignalFunction (copy), EventPropagationModule (copy), Module (copy)
+function FocusNavigationService.new(_engineInterface, p1)
+	-- upvalues: CreateSignalFunction (copy), EventPropagationModule (copy), FocusNavigationService (copy)
 	local Signal, Signal2 = CreateSignalFunction({})
 	local Signal1, Signal2_1 = CreateSignalFunction(_engineInterface.getSelection())
 	local Signal3, Signal2_2 = CreateSignalFunction(nil)
-	local Meta = setmetatable({
+	local self = setmetatable({
 		_silentFocusTarget = nil,
 		_silentBlurTarget = nil,
 		_eventPropagationService = EventPropagationModule.new(),
@@ -34,13 +31,13 @@ function Module.new(_engineInterface, p1)
 		activeEventMap = Signal,
 		focusedGuiObject = Signal1,
 		eventDispatched = Signal3
-	}, Module)
-	Meta:_connectToInputEvents()
+	}, FocusNavigationService)
+	self:_connectToInputEvents()
 	
-	return Meta
+	return self
 end
 
-function Module:_fireInputEvent(Target, Input, WasProcessed)
+function FocusNavigationService:_fireInputEvent(Target, Input, WasProcessed)
 	local Entry = self.activeEventMap:getValue()[Input.KeyCode]
 	
 	if Entry then
@@ -62,7 +59,7 @@ function Module:_fireInputEvent(Target, Input, WasProcessed)
 	end
 end
 
-function Module:_connectToInputEvents()
+function FocusNavigationService:_connectToInputEvents()
 	local function forwardInputEvent(Input, GameProcessed)
 		-- upvalues: self (copy)
 		local Selection = self._engineInterface.getSelection()
@@ -100,7 +97,7 @@ function Module:_connectToInputEvents()
 	end))
 end
 
-function Module:_cancelHandler(p1, p2)
+function FocusNavigationService:_cancelHandler(p1, p2)
 	if p2 ~= "blur" and p2 ~= "focus" then
 		self._eventPropagationService:propagateEvent(p1, p2, {
 			KeyCode = Enum.KeyCode.None,
@@ -110,31 +107,31 @@ function Module:_cancelHandler(p1, p2)
 	end
 end
 
-function Module:_updateActiveEventMap(SilentBlurTarget)
+function FocusNavigationService:_updateActiveEventMap(SilentBlurTarget)
 	-- upvalues: GetAncestorsFunction (copy), ShallowEqualFunction (copy)
-	local T = {}
+	local t = {}
 	local Selection = self._engineInterface.getSelection()
 	
 	if Selection then
 		local Ancestors = GetAncestorsFunction(Selection)
-		local T1 = {}
+		local t1 = {}
 		
 		for i = #Ancestors, 1, -1 do
 			local Ancestor = Ancestors[i]
 			local EventMapByInstanceEntry = self._eventMapByInstance[Ancestor]
 			
 			if EventMapByInstanceEntry then
-				for i1, Value1 in EventMapByInstanceEntry do
-					T1[i1] = Value1
-					T[i1] = nil
+				for i1, value in EventMapByInstanceEntry do
+					t1[i1] = value
+					t[i1] = nil
 				end
 			end
 			local RegisteredEventHandlers = self._eventPropagationService:getRegisteredEventHandlers(Ancestor)
 			
 			if RegisteredEventHandlers then
-				for i2, Value2 in T1 do
-					if RegisteredEventHandlers[Value2] then
-						T[i2] = Value2
+				for i2, value1 in t1 do
+					if RegisteredEventHandlers[value1] then
+						t[i2] = value1
 					end
 				end
 			end
@@ -142,64 +139,62 @@ function Module:_updateActiveEventMap(SilentBlurTarget)
 	end
 	local Value = self.activeEventMap:getValue()
 	
-	if not ShallowEqualFunction(Value, T) then
+	if not ShallowEqualFunction(Value, t) then
 		if SilentBlurTarget then
-			for i, Value3 in Value do
-				if not T[i] then
-					self:_cancelHandler(SilentBlurTarget, Value3)
+			for i3, value2 in Value do
+				if not t[i3] then
+					self:_cancelHandler(SilentBlurTarget, value2)
 				end
 			end
 		end
-		self._fireActiveEventMapSignal(T)
+		self._fireActiveEventMapSignal(t)
 	end
 end
 
-function Module:registerEventMap(p1, List)
+function FocusNavigationService:registerEventMap(p1, List)
 	-- upvalues: MockableWarnFunction (copy)
 	local EventMapByInstanceEntry = self._eventMapByInstance[p1] or {}
-	
-	for i, Value in List do
-		if EventMapByInstanceEntry[i] and EventMapByInstanceEntry[i] ~= Value and _G.__DEV__ then
-			MockableWarnFunction(string.format("New event will replace existing registered event mapped to %s:\n\t     new event: %s\n\texisting event: %s", tostring(i), Value, EventMapByInstanceEntry[i]))
+	for i, value in List do
+		if EventMapByInstanceEntry[i] and EventMapByInstanceEntry[i] ~= value and _G.__DEV__ then
+			MockableWarnFunction(string.format("New event will replace existing registered event mapped to %s:\n\t     new event: %s\n\texisting event: %s", tostring(i), value, EventMapByInstanceEntry[i]))
 		end
-		EventMapByInstanceEntry[i] = Value
+		EventMapByInstanceEntry[i] = value
 	end
 	self._eventMapByInstance[p1] = EventMapByInstanceEntry
 	self:_updateActiveEventMap()
 end
 
-function Module:deregisterEventMap(p2, List)
+function FocusNavigationService:deregisterEventMap(p2, List)
 	-- upvalues: MockableWarnFunction (copy)
 	local EventMapByInstanceEntry = self._eventMapByInstance[p2] or {}
-	
-	for i, Value in List do
-		if EventMapByInstanceEntry[i] == Value then
+	for i, value in List do
+		if EventMapByInstanceEntry[i] == value then
 			EventMapByInstanceEntry[i] = nil
 		elseif _G.__DEV__ then
-			MockableWarnFunction(string.format("Cannot deregister non-matching event input %s:\n\t  provided event: %s\n\tregistered event: %s", tostring(i), Value, EventMapByInstanceEntry[i]))
+			MockableWarnFunction(string.format("Cannot deregister non-matching event input %s:\n\t  provided event: %s\n\tregistered event: %s", tostring(i), value, EventMapByInstanceEntry[i]))
 		end
 	end
 	self._eventMapByInstance[p2] = EventMapByInstanceEntry
 	self:_updateActiveEventMap(self.focusedGuiObject:getValue())
 end
 
-function Module:registerEventHandler(p3, p4, p5, p6)
+function FocusNavigationService:registerEventHandler(p3, p4, p5, p6)
 	self._eventPropagationService:registerEventHandler(p3, p4, p5, p6)
 	self:_updateActiveEventMap()
 end
 
-function Module:deregisterEventHandler(p3, p4, p5, p6)
+function FocusNavigationService:deregisterEventHandler(p3, p4, p5, p6)
 	self:_cancelHandler(p3, p4)
 	self._eventPropagationService:deregisterEventHandler(p3, p4, p5, p6)
 	self:_updateActiveEventMap(self.focusedGuiObject:getValue())
 end
 
-function Module:registerEventHandlers(p3, p4)
+function FocusNavigationService:registerEventHandlers(p3, p4)
 	self._eventPropagationService:registerEventHandlers(p3, p4)
 	self:_updateActiveEventMap()
 end
 
-function Module:deregisterEventHandlers(p3, List)
+function FocusNavigationService:deregisterEventHandlers(p3, List)
 	for i, _ in List do
 		self:_cancelHandler(p3, i)
 	end
@@ -207,7 +202,7 @@ function Module:deregisterEventHandlers(p3, List)
 	self:_updateActiveEventMap(self.focusedGuiObject:getValue())
 end
 
-function Module:registerFocusBehavior(Ancestor, Behavior)
+function FocusNavigationService:registerFocusBehavior(Ancestor, Behavior)
 	-- upvalues: MockableWarnFunction (copy), FocusNavigationRefocusSuppression (copy), IsValidFocusTargetModule (copy)
 	if _G.__DEV__ then
 		local FocusBehaviorByInstanceEntry = self._focusBehaviorByInstance[Ancestor]
@@ -225,9 +220,9 @@ function Module:registerFocusBehavior(Ancestor, Behavior)
 					local Flag = false
 					
 					if not (if FocusNavigationRefocusSuppression() then self._shouldSuppressContainerRefocus and self._shouldSuppressContainerRefocus() else false) then
-						for _, Value in Behavior.getTargets() do
-							if IsValidFocusTargetModule(Value) then
-								self:focusGuiObject(Value, false)
+						for _, value in Behavior.getTargets() do
+							if IsValidFocusTargetModule(value) then
+								self:focusGuiObject(value, false)
 								Flag = true
 								break
 							end
@@ -235,6 +230,8 @@ function Module:registerFocusBehavior(Ancestor, Behavior)
 					end
 					if not Flag and Behavior.onDescendantFocusChanged then
 						Behavior.onDescendantFocusChanged(Object1)
+						
+						return
 					end
 				elseif Behavior.onDescendantFocusChanged then
 					Behavior.onDescendantFocusChanged(Object1)
@@ -244,7 +241,7 @@ function Module:registerFocusBehavior(Ancestor, Behavior)
 	}
 end
 
-function Module:deregisterFocusBehavior(p4, Behavior)
+function FocusNavigationService:deregisterFocusBehavior(p4, Behavior)
 	-- upvalues: MockableWarnFunction (copy)
 	local FocusBehaviorByInstanceEntry = self._focusBehaviorByInstance[p4]
 	
@@ -262,7 +259,7 @@ function Module:deregisterFocusBehavior(p4, Behavior)
 	end
 end
 
-function Module:focusGuiObject(_silentFocusTarget, p4)
+function FocusNavigationService:focusGuiObject(_silentFocusTarget, p4)
 	if p4 then
 		self._silentBlurTarget = self._engineInterface.getSelection()
 		self._silentFocusTarget = _silentFocusTarget
@@ -273,27 +270,27 @@ function Module:focusGuiObject(_silentFocusTarget, p4)
 	self._engineInterface.setSelection(_silentFocusTarget)
 end
 
-function Module.teardown(p4)
-	for _, EngineEventConnection in p4._engineEventConnections do
-		EngineEventConnection:Disconnect()
+function FocusNavigationService.teardown(p4)
+	for _, engineEventConnection in p4._engineEventConnections do
+		engineEventConnection:Disconnect()
 	end
-	for _, Value in p4._focusBehaviorByInstance do
-		Value.connection:Disconnect()
+	for _, value in p4._focusBehaviorByInstance do
+		value.connection:Disconnect()
 	end
 end
 
-function Module:canDispatchEvent(EventName, Target): boolean
+function FocusNavigationService:canDispatchEvent(EventName, Target): boolean
 	-- upvalues: GetAncestorsFunction (copy)
 	if not Target then
 		return false
 	end
-	for _, Value in GetAncestorsFunction(Target) do
-		local EventMapByInstanceEntry = self._eventMapByInstance[Value]
+	for _, value in GetAncestorsFunction(Target) do
+		local EventMapByInstanceEntry = self._eventMapByInstance[value]
 		
 		if EventMapByInstanceEntry then
-			for _, Value1 in EventMapByInstanceEntry do
-				if Value1 == EventName then
-					local RegisteredEventHandlers = self._eventPropagationService:getRegisteredEventHandlers(Value)
+			for _, value1 in EventMapByInstanceEntry do
+				if value1 == EventName then
+					local RegisteredEventHandlers = self._eventPropagationService:getRegisteredEventHandlers(value)
 					
 					if RegisteredEventHandlers and RegisteredEventHandlers[EventName] then
 						return true
@@ -305,7 +302,7 @@ function Module:canDispatchEvent(EventName, Target): boolean
 	return false
 end
 
-function Module:dispatchSyntheticEvent(EventName, Target, EventData): boolean
+function FocusNavigationService:dispatchSyntheticEvent(EventName, Target, EventData): boolean
 	-- upvalues: MockableWarnFunction (copy)
 	if Target then
 		if self:canDispatchEvent(EventName, Target) then
@@ -331,4 +328,4 @@ function Module:dispatchSyntheticEvent(EventName, Target, EventData): boolean
 	end
 end
 
-return Module
+return FocusNavigationService

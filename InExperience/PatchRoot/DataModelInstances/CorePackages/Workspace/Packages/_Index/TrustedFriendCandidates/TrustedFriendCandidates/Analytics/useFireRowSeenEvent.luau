@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("TrustedFriendCandidates").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("TrustedFriendCandidates").Parent.React)
 local EventNamesModule = require(script.Parent.EventNames)
 local FireAnalyticsEventModule = require(script.Parent.fireAnalyticsEvent)
 
@@ -14,12 +11,12 @@ local function fireRowSeenEvent(Infos)
 	local FriendRequestOriginSource = ""
 	local CandidateState = ""
 	
-	for _, Info in Infos do
-		TargetUserId ..= Info.targetUserId .. ","
-		AbsolutePosition ..= Info.absolutePosition .. ","
-		ContextType ..= Info.contextType or "" .. ","
-		FriendRequestOriginSource ..= Info.friendRequestOriginSource or "" .. ","
-		CandidateState ..= Info.candidateState or "" .. ","
+	for _, info in Infos do
+		TargetUserId ..= info.targetUserId .. ","
+		AbsolutePosition ..= info.absolutePosition .. ","
+		ContextType ..= info.contextType or "" .. ","
+		FriendRequestOriginSource ..= info.friendRequestOriginSource or "" .. ","
+		CandidateState ..= info.candidateState or "" .. ","
 	end
 	FireAnalyticsEventModule(EventNamesModule.RowSeen, {
 		targetUserId = TargetUserId,
@@ -49,8 +46,8 @@ return function()
 			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), fireRowSeenEvent (upval)
 			local Infos = {}
 			
-			for _, Value in List do
-				local CurrentEntry = UseRefResult.current[Value]
+			for _, value in List do
+				local CurrentEntry = UseRefResult.current[value]
 				
 				if CurrentEntry and UseRefResult1.current[CurrentEntry.info.targetUserId] == nil then
 					UseRefResult1.current[CurrentEntry.info.targetUserId] = CurrentEntry.isReady

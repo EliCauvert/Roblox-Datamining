@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local PresenceTypes = require(Parent.Analytics.Enums).PresenceTypes
 local PresenceType = DependenciesModule.RoduxPresence.Enums.PresenceType
-local Map = {
+local config = {
 	[PresenceType.InGame] = PresenceTypes.InGame.rawValue(),
 	[PresenceType.InStudio] = PresenceTypes.InStudio.rawValue(),
 	[PresenceType.Offline] = PresenceTypes.Offline.rawValue(),
@@ -13,6 +10,6 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: Map (copy)
-	return Map[p1]
+	-- upvalues: config (copy)
+	return config[p1]
 end

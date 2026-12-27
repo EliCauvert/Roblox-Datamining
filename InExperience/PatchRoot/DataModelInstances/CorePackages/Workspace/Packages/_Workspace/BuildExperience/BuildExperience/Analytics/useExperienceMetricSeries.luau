@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -23,8 +20,7 @@ return function(p1, p2, p3, p4, p5)
 			if p4 == nil then
 				return { series = nil, status = DataStatus.NotReady }
 			else
-				local MetricQueryParamsModule = GetMetricQueryParamsModule(p1, p2, p3, p4)
-				local AndFetchMetric = GetCreatorAnalyticsStoreFunction(p6).getAndFetchMetric(MetricQueryParamsModule)
+				local AndFetchMetric = GetCreatorAnalyticsStoreFunction(p6).getAndFetchMetric((GetMetricQueryParamsModule(p1, p2, p3, p4)))
 				
 				return {
 					series = AndFetchMetric.data(p6),

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(Parent.AppChatNetworking)
 local CryoModule = require(Parent.Cryo)
@@ -16,8 +13,8 @@ local FFlagAppChatIngestConversationMessagesModule = require(AppChat.Flags.FFlag
 local SearchIntroducedConversationIdsModule = require(AppChat.Stores.searchIntroducedConversationIds)
 local FFlagAppChatAnyServerSideConversationSearchModule = require(AppChat.Flags.FFlagAppChatAnyServerSideConversationSearch)
 
-local function isInitialCursor(Cursor): boolean --[[ Line: 25 | Recovered 3 calls inlined by the compiler ]]
-	return Cursor == nil or Cursor == ""
+local function _(p1): boolean
+	return p1 == nil or p1 == ""
 end
 
 local function upsertConversationResponse(p1, p2)
@@ -48,37 +45,37 @@ end
 
 return {
 	beginFetch = function(p1, p2)
-		-- upvalues: CryoModule (copy), isInitialCursor (copy)
+		-- upvalues: CryoModule (copy)
 		p1.setListStatus({
 			isFetchingConversations = true,
-			isFetchingNextPage = not isInitialCursor(p2),
+			isFetchingNextPage = not (p2 == nil or p2 == ""),
 			error = CryoModule.None
 		})
 	end,
 	ingestSuccess = function(p1, Cursor, p2)
-		-- upvalues: GetResponseBodyModule (copy), upsertConversationResponse (copy), CryoModule (copy), isInitialCursor (copy)
+		-- upvalues: GetResponseBodyModule (copy), upsertConversationResponse (copy), CryoModule (copy)
 		local ResponseBodyModule = GetResponseBodyModule(p2)
 		local NextCursor = if ResponseBodyModule == nil then nil else ResponseBodyModule.next_cursor
 		local CountConversations: number = if ResponseBodyModule == nil or ResponseBodyModule.conversations == nil then 0 else #ResponseBodyModule.conversations
-		local IsInitialCursor: boolean = isInitialCursor(NextCursor)
+		local NoNextCursor: boolean = NextCursor == nil or NextCursor == ""
 		local ListStatus = p1.getListStatus(false)
 		
 		if ResponseBodyModule ~= nil and ResponseBodyModule.conversations ~= nil then
-			for _, Conversation in ResponseBodyModule.conversations do
-				upsertConversationResponse(p1, Conversation)
+			for _, conversation in ResponseBodyModule.conversations do
+				upsertConversationResponse(p1, conversation)
 			end
 		end
-		local Data = {
+		local config = {
 			isFetchingConversations = false,
 			isFetchingNextPage = false,
-			hasFetchedInitialPage = if IsInitialCursor then true else ListStatus.hasFetchedInitialPage,
-			oldestConversationIsFetched = IsInitialCursor,
-			isExhausted = IsInitialCursor,
-			nextCursor = if IsInitialCursor then CryoModule.None else NextCursor,
+			hasFetchedInitialPage = if NoCursor then true else ListStatus.hasFetchedInitialPage,
+			oldestConversationIsFetched = NoNextCursor,
+			isExhausted = NoNextCursor,
+			nextCursor = if NoNextCursor then CryoModule.None else NextCursor,
 			error = CryoModule.None
 		}
-		local IsInitialCursor1: boolean = isInitialCursor(Cursor)
-		p1.setListStatus(Data)
+		local NoCursor: boolean = Cursor == nil or Cursor == ""
+		p1.setListStatus(config)
 		
 		return {
 			cursor = Cursor,
@@ -97,8 +94,8 @@ return {
 	ingestConversationResponses = function(p3, p4)
 		-- upvalues: upsertConversationResponse (copy)
 		if p4 == nil or p4.conversations == nil then return end
-		for _, Conversation in p4.conversations do
-			upsertConversationResponse(p3, Conversation)
+		for _, conversation in p4.conversations do
+			upsertConversationResponse(p3, conversation)
 		end
 	end,
 	ingestConversationDetails = upsertConversationResponse

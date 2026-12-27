@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script:FindFirstAncestor("PlaceInfoRodux").Parent
+﻿local Parent = script:FindFirstAncestor("PlaceInfoRodux").Parent
 local PromiseModule = require(Parent.Promise)
-local HttpModule = require(Parent.Http)
 local HttpRequestModule = require(Parent.HttpRequest)
 local _ = require(Parent.LuauPolyfill)
-local Url = HttpModule.Url
-local Module = {}
-Module.__index = Module
+local Url = require(Parent.Http).Url
+local UniverseVotesController = {}
+UniverseVotesController.__index = UniverseVotesController
 
-function Module.new(p1)
-	-- upvalues: HttpRequestModule (copy), Module (copy)
+function UniverseVotesController.new(p1)
+	-- upvalues: HttpRequestModule (copy), UniverseVotesController (copy)
 	local ConfigResult = HttpRequestModule.config({
 		requestFunction = function(p2, p3, p4)
 			-- upvalues: HttpRequestModule (upval)
@@ -19,27 +15,27 @@ function Module.new(p1)
 		end
 	})
 	
-	return (setmetatable({ _universeVotes = {}, _requestImpl = p1 or ConfigResult }, Module))
+	return (setmetatable({ _universeVotes = {}, _requestImpl = p1 or ConfigResult }, UniverseVotesController))
 end
 
-function Module:upVotes(p1)
+function UniverseVotesController:upVotes(p1)
 	return self:_getVotes(p1, "upVotes")
 end
 
-function Module:downVotes(p1)
+function UniverseVotesController:downVotes(p1)
 	return self:_getVotes(p1, "downVotes")
 end
 
-function Module:rating(p1)
+function UniverseVotesController:rating(p1)
 	return self:_getVotes(p1, "rating")
 end
 
-function Module:_fetchUniversesVotes(UniverseIds)
+function UniverseVotesController:_fetchUniversesVotes(UniverseIds)
 	-- upvalues: Url (copy)
 	return self._requestImpl(string.format("%sv1/games/votes?%s", Url.GAME_URL, (Url:makeQueryString({ universeIds = UniverseIds }))), "GET")
 end
 
-function Module:getUniversesVotes(UniverseIds)
+function UniverseVotesController:getUniversesVotes(UniverseIds)
 	-- upvalues: PromiseModule (copy)
 	local NewPromise = PromiseModule.new(function(Callback, Callback1)
 		-- upvalues: self (copy), UniverseIds (copy)
@@ -50,19 +46,19 @@ function Module:getUniversesVotes(UniverseIds)
 				
 				return
 			end
-			local T = {}
+			local t = {}
 			
-			for _, Entry in Result.responseBody.data do
-				local Data = {
-					universeId = Entry.id,
-					upVotes = Entry.upVotes,
-					downVotes = Entry.downVotes,
-					rating = if Entry.upVotes + Entry.downVotes == 0 then 0 else Entry.upVotes / (Entry.upVotes + Entry.downVotes)
+			for _, entry in Result.responseBody.data do
+				local config = {
+					universeId = entry.id,
+					upVotes = entry.upVotes,
+					downVotes = entry.downVotes,
+					rating = if entry.upVotes + entry.downVotes == 0 then 0 else entry.upVotes / (entry.upVotes + entry.downVotes)
 				}
-				T[Entry.id] = Data
-				self._universeVotes[Entry.id] = Data
+				t[entry.id] = config
+				self._universeVotes[entry.id] = config
 			end
-			Callback(T)
+			Callback(t)
 		end):catch(function(Err)
 			-- upvalues: Callback1 (copy)
 			Callback1(Err)
@@ -70,37 +66,31 @@ function Module:getUniversesVotes(UniverseIds)
 	end)
 	local ResolveResults = {}
 	
-	for _, UniverseId in UniverseIds do
-		if self._universeVotes[UniverseId] then
-			ResolveResults[UniverseId] = PromiseModule.resolve(self._universeVotes[UniverseId])
+	for _, universeId in UniverseIds do
+		if self._universeVotes[universeId] then
+			ResolveResults[universeId] = PromiseModule.resolve(self._universeVotes[universeId])
 		else
-			self._universeVotes[UniverseId] = NewPromise:andThen(function(Result)
-				-- upvalues: UniverseId (copy)
-				return Result[UniverseId]
+			self._universeVotes[universeId] = NewPromise:andThen(function(Result)
+				-- upvalues: universeId (copy)
+				return Result[universeId]
 			end)
-			ResolveResults[UniverseId] = self._universeVotes[UniverseId]
+			ResolveResults[universeId] = self._universeVotes[universeId]
 		end
 	end
 	return ResolveResults
 end
 
-function Module:_getVotes(p1, p2)
+function UniverseVotesController._getVotes(p1, p2, p3)
 	-- upvalues: PromiseModule (copy)
-	if self._universeVotes[p1] and self._universeVotes[p1][p2] then
-		return PromiseModule.resolve(self._universeVotes[p1][p2])
-	elseif self._universeVotes[p1] then
-		return self._universeVotes[p1]:andThen(function(_)
-			-- upvalues: self (copy), p1 (copy), p2 (copy)
-			return self._universeVotes[p1][p2]
-		end)
-	else
-		return (self:getUniversesVotes({ p1 })[p1]:andThen(function(Result)
-			-- upvalues: p2 (copy)
-			return Result[p2]
-		end))
-	end
+	return if p1._universeVotes[p2] and p1._universeVotes[p2][p3] then PromiseModule.resolve(p1._universeVotes[p2][p3]) elseif p1._universeVotes[p2] then p1._universeVotes[p2]:andThen(function(_)
+		-- upvalues: p1 (copy), p2 (copy), p3 (copy)
+		return p1._universeVotes[p2][p3]
+	end) else p1:getUniversesVotes({ p2 })[p2]:andThen(function(Result)
+		-- upvalues: p3 (copy)
+		return Result[p3]
+	end)
 end
 
-Module.default = Module.new()
+UniverseVotesController.default = UniverseVotesController.new()
 
-return Module
+return UniverseVotesController

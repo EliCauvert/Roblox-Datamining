@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local CommonMark = script:FindFirstAncestor("CommonMark")
-local AbstractBlockParserModule = require(CommonMark.parser.block.AbstractBlockParser)
+﻿local CommonMark = script:FindFirstAncestor("CommonMark")
 local BlockContinueModule = require(CommonMark.parser.block.BlockContinue)
 local _ = require(CommonMark.parser.block.BlockParserFactory)
 local BlockStartModule = require(CommonMark.parser.block.BlockStart)
@@ -21,11 +17,13 @@ local TableHeadModule = require(CommonMark.ext.gfm.tables.TableHead)
 local TableRowModule = require(CommonMark.ext.gfm.tables.TableRow)
 local ByteFunction = string.byte
 local ConcatFunction = table.concat
-local Meta = setmetatable({}, { __index = AbstractBlockParserModule })
-Meta.__index = Meta
+local self = setmetatable({}, {
+	__index = require(CommonMark.parser.block.AbstractBlockParser)
+})
+self.__index = self
 
 local function new(_columns, p1, _maxCells)
-	-- upvalues: TableBlockModule (copy), Meta (copy)
+	-- upvalues: TableBlockModule (copy), self (copy)
 	return (setmetatable({
 		_cells = 0,
 		_canHaveLazyContinuationLines = true,
@@ -33,18 +31,18 @@ local function new(_columns, p1, _maxCells)
 		_rowLines = { p1 },
 		_columns = _columns,
 		_maxCells = _maxCells
-	}, Meta))
+	}, self))
 end
 
-function Meta.canHaveLazyContinuationLines(p1)
+function self.canHaveLazyContinuationLines(p1)
 	return p1._canHaveLazyContinuationLines
 end
 
-function Meta.getBlock(p1)
+function self.getBlock(p1)
 	return p1._block
 end
 
-function Meta.tryContinue(p1, p2)
+function self.tryContinue(p1, p2)
 	-- upvalues: CharactersModule (copy), BlockContinueModule (copy)
 	local Content = p2:getLine():getContent()
 	local FindResult: number = CharactersModule.find(124, Content, p2:getNextNonSpaceIndex())
@@ -60,18 +58,18 @@ function Meta.tryContinue(p1, p2)
 	end
 end
 
-function Meta.addLine(p1, p2)
+function self.addLine(p1, p2)
 	table.insert(p1._rowLines, p2)
 end
 
-local function flushRun(List, Text: string, SkipSpaceTabResult: number, EndIndex: number) --[[ Line: 112 | Recovered 3 calls inlined by the compiler ]]
-	if SkipSpaceTabResult < EndIndex then
-		table.insert(List, (string.sub(Text, SkipSpaceTabResult + 1, EndIndex)))
+local function _(List, Text: string, p1: number, EndIndex: number)
+	if p1 < EndIndex then
+		table.insert(List, (string.sub(Text, p1 + 1, EndIndex)))
 	end
 end
 
 local function split(p1)
-	-- upvalues: CharactersModule (copy), ByteFunction (copy), SourceLineModule (copy), ConcatFunction (copy), flushRun (copy)
+	-- upvalues: CharactersModule (copy), ByteFunction (copy), SourceLineModule (copy), ConcatFunction (copy)
 	local Content: string = p1:getContent()
 	local SkipSpaceTabResult: number = CharactersModule.skipSpaceTab(Content, 0, #Content)
 	local SkipSpaceTabResult1: number = SkipSpaceTabResult
@@ -81,36 +79,42 @@ local function split(p1)
 		SkipSpaceTabResult1 = SkipSpaceTabResult + 1
 		CountContent = CharactersModule.skipSpaceTabBackwards(Content, #Content - 1, SkipSpaceTabResult1) + 1
 	end
-	local OfResults = {}
 	local List = {}
+	local List1 = {}
+	local EndIndex: number = SkipSpaceTabResult1
 	local SkipSpaceTabResult2: number = SkipSpaceTabResult1
-	local SkipSpaceTabResult21: number = SkipSpaceTabResult1
-	while SkipSpaceTabResult2 < CountContent do
-		local ByteResult = ByteFunction(Content, SkipSpaceTabResult2 + 1)
+	while EndIndex < CountContent do
+		local ByteResult = ByteFunction(Content, EndIndex + 1)
 		
 		if ByteResult == 92 then
-			flushRun(List, Content, SkipSpaceTabResult21, SkipSpaceTabResult2)
-			if SkipSpaceTabResult2 + 1 < CountContent and ByteFunction(Content, SkipSpaceTabResult2 + 2) == 124 then
-				table.insert(List, "|")
-				SkipSpaceTabResult2 += 1
-			else
-				table.insert(List, "\\")
+			if SkipSpaceTabResult2 < EndIndex then
+				table.insert(List1, (string.sub(Content, SkipSpaceTabResult2 + 1, EndIndex)))
 			end
-			SkipSpaceTabResult21 = SkipSpaceTabResult2 + 1
+			if EndIndex + 1 < CountContent and ByteFunction(Content, EndIndex + 2) == 124 then
+				table.insert(List1, "|")
+				EndIndex += 1
+			else
+				table.insert(List1, "\\")
+			end
+			SkipSpaceTabResult2 = EndIndex + 1
 		elseif ByteResult == 124 then
-			flushRun(List, Content, SkipSpaceTabResult21, SkipSpaceTabResult2)
-			table.insert(OfResults, SourceLineModule.of(ConcatFunction(List), p1:substring(SkipSpaceTabResult1, SkipSpaceTabResult2):getSourceSpan()))
-			table.clear(List)
-			SkipSpaceTabResult1 = SkipSpaceTabResult2 + 1
-			SkipSpaceTabResult21 = SkipSpaceTabResult2 + 1
+			if SkipSpaceTabResult2 < EndIndex then
+				table.insert(List1, (string.sub(Content, SkipSpaceTabResult2 + 1, EndIndex)))
+			end
+			table.insert(List, SourceLineModule.of(ConcatFunction(List1), p1:substring(SkipSpaceTabResult1, EndIndex):getSourceSpan()))
+			table.clear(List1)
+			SkipSpaceTabResult1 = EndIndex + 1
+			SkipSpaceTabResult2 = EndIndex + 1
 		end
-		SkipSpaceTabResult2 += 1
+		EndIndex += 1
 	end
-	flushRun(List, Content, SkipSpaceTabResult21, CountContent)
-	if #List > 0 then
-		table.insert(OfResults, SourceLineModule.of(ConcatFunction(List), p1:substring(SkipSpaceTabResult1, #p1:getContent()):getSourceSpan()))
+	if SkipSpaceTabResult2 < CountContent then
+		table.insert(List1, (string.sub(Content, SkipSpaceTabResult2 + 1, CountContent)))
 	end
-	return OfResults
+	if #List1 > 0 then
+		table.insert(List, SourceLineModule.of(ConcatFunction(List1), p1:substring(SkipSpaceTabResult1, #p1:getContent()):getSourceSpan()))
+	end
+	return List
 end
 
 local function parseCell(p2, p3, p4: number, p5)
@@ -142,7 +146,7 @@ local function parseCell(p2, p3, p4: number, p5)
 	return NewTableCell
 end
 
-function Meta.parseInlines(p2, p3)
+function self.parseInlines(p2, p3)
 	-- upvalues: TableHeadModule (copy), TableRowModule (copy), split (copy), parseCell (copy), SourceLineModule (copy), TableBodyModule (copy)
 	local Block = p2._block
 	local RowLines = p2._rowLines
@@ -167,16 +171,16 @@ function Meta.parseInlines(p2, p3)
 	end
 	local v1 = nil
 	
-	for i = 2, #RowLines - 1 do
-		local SourceSpan1 = SourceSpans[i + 1]
-		local SplitResult1 = split(RowLines[i + 1])
+	for i1 = 2, #RowLines - 1 do
+		local SourceSpan1 = SourceSpans[i1 + 1]
+		local SplitResult1 = split(RowLines[i1 + 1])
 		local TableRowModuleResult1 = TableRowModule()
 		
 		if SourceSpan1 ~= nil then
 			TableRowModuleResult1:addSourceSpan(SourceSpan1)
 		end
-		for i1 = 0, CountSplitResult - 1 do
-			TableRowModuleResult1:appendChild((parseCell(p2, SplitResult1[i1 + 1] or SourceLineModule.of("", nil), i1, p3)))
+		for i2 = 0, CountSplitResult - 1 do
+			TableRowModuleResult1:appendChild((parseCell(p2, SplitResult1[i2 + 1] or SourceLineModule.of("", nil), i2, p3)))
 		end
 		if v1 == nil then
 			v1 = TableBodyModule()
@@ -196,7 +200,7 @@ local function parseSeparator(Content)
 	local Count = 0
 	local Flag = false
 	local Count1 = 0
-	local Width = 0
+	local Count2 = 0
 	local CountContent = #Content
 	while Count1 < CountContent do
 		local ByteResult = ByteFunction(Content, Count1 + 1)
@@ -219,12 +223,12 @@ local function parseSeparator(Content)
 			if ByteResult == 58 then
 				Flag1 = true
 				Count1 += 1
-				Width += 1
+				Count2 += 1
 			end
 			local Flag2 = false
 			while Count1 < CountContent and ByteFunction(Content, Count1 + 1) == 45 do
 				Count1 += 1
-				Width += 1
+				Count2 += 1
 				Flag2 = true
 			end
 			if not Flag2 then
@@ -233,13 +237,13 @@ local function parseSeparator(Content)
 			if Count1 < CountContent and ByteFunction(Content, Count1 + 1) == 58 then
 				Flag11 = true
 				Count1 += 1
-				Width += 1
+				Count2 += 1
 			end
 			table.insert(List, {
 				alignment = if Flag1 and Flag11 then TableCellModule.Alignment.CENTER elseif Flag1 then TableCellModule.Alignment.LEFT elseif Flag11 then TableCellModule.Alignment.RIGHT else nil,
-				width = Width
+				width = Count2
 			})
-			Width = 0
+			Count2 = 0
 			Count = 0
 		else
 			if ByteResult ~= 32 and ByteResult ~= 9 then
@@ -281,6 +285,6 @@ function Module:tryStart(p4, p5)
 	return BlockStartModule.none()
 end
 
-Meta.Factory = Module
+self.Factory = Module
 
-return Meta
+return self

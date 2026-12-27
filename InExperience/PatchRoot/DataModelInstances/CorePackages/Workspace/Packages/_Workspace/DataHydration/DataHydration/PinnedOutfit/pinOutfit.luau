@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
 
@@ -11,15 +8,14 @@ end
 
 return function(UniverseId, OutfitId, p1)
 	-- upvalues: HttpModule (copy), HttpClientModule (copy), decodeNothing (copy)
-	local p2 = p1 or {}
-	local FetchResult = HttpClientModule.fetch({
+	local P2 = p1 or {}
+	
+	return HttpClientModule.asPromise((HttpClientModule.fetch({
 		method = "PUT",
 		analyticsKey = "avatar.pinned-outfit.pin",
-		network = p2.network,
-		url = `{string.gsub(p2.baseUrl or HttpModule.Url.AVATAR_URL, "/$", "")}/v4/outfits/pin`,
+		network = P2.network,
+		url = `{string.gsub(P2.baseUrl or HttpModule.Url.AVATAR_URL, "/$", "")}/v4/outfits/pin`,
 		body = { universeId = UniverseId, outfitId = OutfitId },
 		decode = decodeNothing
-	})
-	
-	return HttpClientModule.asPromise(FetchResult)
+	})))
 end

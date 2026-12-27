@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -36,33 +33,33 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v11 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v11 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.can_join = VarInt ~= 0
 			elseif Tag == 2 then
 				local VarInt1
-				VarInt1, A = ProtoModule.readVarInt(Buf, A)
+				VarInt1, v11 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_pending_approval = VarInt1 ~= 0
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v11 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
-			A = VarInt2_1 + VarInt2
+			local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v1)
+			v1 = VarInt2_1 + VarInt2
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v11 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v11 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -71,15 +68,15 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.can_join then
-		T.canJoin = self.can_join
+		t.canJoin = self.can_join
 	end
 	if self.is_pending_approval then
-		T.isPendingApproval = self.is_pending_approval
+		t.isPendingApproval = self.is_pending_approval
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -105,9 +102,9 @@ Module.descriptor = {
 	name = "CommunityUserMembershipData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CommunityUserMembershipData"
 }
-local Data = { CommunityUserMembershipData = Module }
-TypeRegistryModule.default:register(Data.CommunityUserMembershipData)
+local config = { CommunityUserMembershipData = Module }
+TypeRegistryModule.default:register(config.CommunityUserMembershipData)
 
 return {
-	CommunityUserMembershipData = Data.CommunityUserMembershipData
+	CommunityUserMembershipData = config.CommunityUserMembershipData
 }

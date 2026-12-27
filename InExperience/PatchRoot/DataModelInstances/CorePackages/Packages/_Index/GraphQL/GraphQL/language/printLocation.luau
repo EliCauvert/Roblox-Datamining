@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local LuauPolyfillModule = require(Parent.Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local String1 = LuauPolyfillModule.String
@@ -27,18 +24,7 @@ Callback = function(Source, p1): string
 	local SplitResult = String1.split(Text1, { "\r\n", "\n", "\r" })
 	local Text: string = SplitResult[NewLine]
 	
-	if string.len(Text) > 120 then
-		local NewFlooredNewColumn = math.floor(NewColumn / 80) + 1
-		local NewColumnRemainder = NewColumn % 80
-		local SliceResults = {}
-		
-		for i = 1, string.len(Text), 80 do
-			table.insert(SliceResults, String1.slice(Text, i, i + 80))
-		end
-		return Text2 .. Callback2(Array.concat({ { tostring(NewLine1), SliceResults[1] } }, Array.map(Array.slice(SliceResults, 2, NewFlooredNewColumn + 1), function(p2)
-			return { "", p2 }
-		end), { { " ", Callback1(NewColumnRemainder - 1) .. "^" } }, { { "", SliceResults[NewFlooredNewColumn + 1] } }))
-	else
+	if string.len(Text) <= 120 then
 		return Text2 .. Callback2({
 			{ NewLine1 - 1, SplitResult[NewLine - 1] },
 			{ NewLine1, Text },
@@ -46,6 +32,16 @@ Callback = function(Source, p1): string
 			{ NewLine1 + 1, SplitResult[NewLine + 1] }
 		})
 	end
+	local NewFloored = math.floor(NewColumn / 80) + 1
+	local NewColumnRemainder = NewColumn % 80
+	local List = {}
+	
+	for i = 1, string.len(Text), 80 do
+		table.insert(List, String1.slice(Text, i, i + 80))
+	end
+	return Text2 .. Callback2(Array.concat({ { tostring(NewLine1), List[1] } }, Array.map(Array.slice(List, 2, NewFloored + 1), function(p2)
+		return { "", p2 }
+	end), { { " ", Callback1(NewColumnRemainder - 1) .. "^" } }, { { "", List[NewFloored + 1] } }))
 end
 
 Callback2 = function(ConcatResult)

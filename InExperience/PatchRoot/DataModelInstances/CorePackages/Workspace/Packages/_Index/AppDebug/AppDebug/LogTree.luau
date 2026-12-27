@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local AppDebug = script:FindFirstAncestor("AppDebug")
+﻿local AppDebug = script:FindFirstAncestor("AppDebug")
 local Parent = AppDebug.Parent
 local DashModule = require(Parent.Dash)
 local LumberyakModule = require(Parent.Lumberyak)
@@ -9,56 +6,54 @@ local Levels = LumberyakModule.Logger.Levels
 local SharedSinkModule = require(AppDebug.SharedSink)
 local Root = LumberyakModule.Logger.new(nil, "root")
 local CurrentTime = tick()
-local Map = { ["*"] = Root }
+local NewResults = { ["*"] = Root }
 Root:setContext({
 	tostring = function(p1)
 		-- upvalues: DashModule (copy)
 		if typeof(p1) == "string" then
 			return p1
-		end
-		local Meta = getmetatable(p1)
-		
-		if Meta and Meta.__tostring then
-			return (tostring(p1))
 		else
-			return DashModule.pretty(p1)
+			local Meta = getmetatable(p1)
+			
+			return if Meta and Meta.__tostring then tostring(p1) else DashModule.pretty(p1)
 		end
 	end
 })
 
-local function newLogger(Root, Key) --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: LumberyakModule (copy), Map (copy)
-	local NewResult = LumberyakModule.Logger.new(Root, Key)
-	Map[Key] = NewResult
+local function _(p1, Key)
+	-- upvalues: LumberyakModule (copy), NewResults (copy)
+	local NewResult = LumberyakModule.Logger.new(p1, Key)
+	NewResults[Key] = NewResult
 	
 	return NewResult
 end
 
 local function createLoggerTree(Text: string)
-	-- upvalues: Root (copy), Map (copy), LumberyakModule (copy), newLogger (copy)
+	-- upvalues: Root (copy), NewResults (copy), LumberyakModule (copy)
 	local Text1 = ""
 	local Root1 = Root
 	
-	for i, Value in Text:split(".") do
-		if Value == "" then
+	for i, value in Text:split(".") do
+		if value == "" then
 			error("Invalid log tag: " .. Text)
 		end
 		if i == 1 then
-			Text1 = Value
+			Text1 = value
 		else
-			Text1 ..= "." .. Value
+			Text1 ..= "." .. value
 		end
-		local Entry = Map[Text1]
+		local NewResult = NewResults[Text1]
 		
-		if not Entry then
-			Entry = newLogger(Root1, Text1)
+		if not NewResult then
+			NewResult = LumberyakModule.Logger.new(Root1, Text1)
+			NewResults[Text1] = NewResult
 		end
-		Root1 = Entry
+		Root1 = NewResult
 	end
 	return Root1
 end
 
-local function parseTag(Text: string)
+local _ = function(Text: string)
 	-- upvalues: DashModule (copy), Levels (copy)
 	local v1 = Text:split(":")
 	
@@ -73,7 +68,7 @@ local function parseTag(Text: string)
 	end
 end
 
-local function splitNonEmpty(p1)
+local _ = function(p1)
 	-- upvalues: DashModule (copy)
 	return DashModule.filter(DashModule.splitOn(p1, "%s+"), function(p2): boolean
 		return #p2 > 0
@@ -82,8 +77,8 @@ end
 
 return {
 	logger = function(p1)
-		-- upvalues: Map (copy), createLoggerTree (copy)
-		return Map[p1] or createLoggerTree(p1)
+		-- upvalues: NewResults (copy), createLoggerTree (copy)
+		return NewResults[p1] or createLoggerTree(p1)
 	end,
 	formatLog = function(p1, p2, p3): string
 		-- upvalues: CurrentTime (copy)
@@ -101,12 +96,14 @@ return {
 		
 		if Level == Levels.Error or Level == Levels.Warning then
 			warn(Formatted)
+			
+			return
 		else
 			print(Formatted)
 		end
 	end,
 	setLogTags = function(p1, p2)
-		-- upvalues: SharedSinkModule (copy), DashModule (copy), Levels (copy), Map (copy), createLoggerTree (copy)
+		-- upvalues: SharedSinkModule (copy), DashModule (copy), Levels (copy), NewResults (copy), createLoggerTree (copy)
 		local NewSharedSink = SharedSinkModule.new(p2)
 		
 		for _, Text in DashModule.filter(DashModule.splitOn(p1, "%s+"), function(p3): boolean
@@ -127,7 +124,7 @@ return {
 			end
 			if TrimResult ~= nil then
 				local Text1 = tostring(TrimResult);
-				(Map[Text1] or createLoggerTree(Text1)):addSink((NewSharedSink:newSink(FromStringResult)))
+				(NewResults[Text1] or createLoggerTree(Text1)):addSink((NewSharedSink:newSink(FromStringResult)))
 			end
 		end
 	end

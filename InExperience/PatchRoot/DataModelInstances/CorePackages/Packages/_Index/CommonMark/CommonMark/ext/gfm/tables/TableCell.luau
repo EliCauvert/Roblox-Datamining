@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local CustomNodeModule = require(script:FindFirstAncestor("CommonMark").node.CustomNode)
+﻿local CustomNodeModule = require(script:FindFirstAncestor("CommonMark").node.CustomNode)
 
 return {
 	Alignment = table.freeze({ LEFT = "LEFT", CENTER = "CENTER", RIGHT = "RIGHT" }),

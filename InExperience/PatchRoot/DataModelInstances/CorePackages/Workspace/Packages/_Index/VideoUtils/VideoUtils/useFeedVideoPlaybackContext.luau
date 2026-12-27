@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local ExperienceService = game:GetService("ExperienceService")
+﻿local ExperienceService = game:GetService("ExperienceService")
 local AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent

@@ -1,16 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
-local Parent2 = Parent1.Parent
 local CryoModule = require(CorePackages.Packages.Cryo)
 local ReactModule = require(CorePackages.Packages.React)
 local SignalsModule = require(CorePackages.Packages.Signals)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
-local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local InExperienceCapabilities = require(CorePackages.Workspace.Packages.InExperienceCapabilities).InExperienceCapabilities
 local SharedFlags = CorePackages.Workspace.Packages.SharedFlags
 local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
@@ -18,20 +13,20 @@ local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
 local _ = require(CorePackages.Workspace.Packages.PlayerIconInfoStore)
 local EnabledFunction = require(CorePackages.Workspace.Packages.Chrome).Enabled
 local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
-local UseStyleFunction = UIBloxModule.Core.Style.useStyle
+local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ControlState = FoundationModule.Enums.ControlState
 local View = FoundationModule.View
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local EntryFrameView = PlayerListModule.Presentation.EntryFrameView
-local StatEntryContainerModule = require(Parent2.Components.Container.StatEntryContainer)
+local StatEntryContainerModule = require(Parent1.Parent.Components.Container.StatEntryContainer)
 local CellExtenderModule = require(Parent1.Presentation.CellExtender)
 local PlayerIconModule = require(Parent.PlayerIcon)
 local PlayerNameTagModule = require(Parent1.Presentation.PlayerNameTag)
 local Constants = PlayerListModule.Common.Constants
 local GetFFlagGateLeaderboardPlayerDropdownViaGUACFunction = require(SharedFlags).GetFFlagGateLeaderboardPlayerDropdownViaGUAC
-local Properties = { Transparency = 1, Color = Color3.new(1, 1, 1) }
+local config = { Transparency = 1, Color = Color3.new(1, 1, 1) }
 local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), PlayerIconModule (copy), PlayerNameTagModule (copy)
 	return ReactModule.createElement(ReactModule.Fragment, {}, {
@@ -74,16 +69,16 @@ local MemoResult1 = ReactModule.memo(function(p1)
 	local GameStats = p1.gameStats
 	local PlayerStats = p1.playerStats
 	local Elements = {}
-	local Data = {
+	local config = {
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		FillDirection = Enum.FillDirection.Horizontal,
 		VerticalAlignment = Enum.VerticalAlignment.Center
 	}
 	
 	if IsDirectionalPreferred then
-		Data.Padding = UDim.new(0, LayoutValues.PlayerEntryPadding)
+		config.Padding = UDim.new(0, LayoutValues.PlayerEntryPadding)
 	end
-	Elements.Layout = ReactModule.createElement("UIListLayout", Data)
+	Elements.Layout = ReactModule.createElement("UIListLayout", config)
 	local Element = ReactModule.createElement(MemoResult, {
 		player = p1.player,
 		playerIconInfo = p1.playerIconInfo,
@@ -94,17 +89,17 @@ local MemoResult1 = ReactModule.memo(function(p1)
 		playerNameFont = PlayerNameFont,
 		layoutValues = LayoutValues
 	})
-	local Config = { LayoutOrder = 0, BackgroundTransparency = 1 }
+	local config1 = { LayoutOrder = 0, BackgroundTransparency = 1 }
 	
 	if IsSmallTouchDevice then
-		Config.Size = UDim2.new(0, LayoutValues.PlayerNameSizeXMobile, 0, LayoutValues.PlayerEntrySizeY)
+		config1.Size = UDim2.new(0, LayoutValues.PlayerNameSizeXMobile, 0, LayoutValues.PlayerEntrySizeY)
 	else
-		Config.Size = UDim2.new(0, p1.entrySizeX, 0, LayoutValues.PlayerEntrySizeY)
+		config1.Size = UDim2.new(0, p1.entrySizeX, 0, LayoutValues.PlayerEntrySizeY)
 	end
-	Elements.NameFrame = ReactModule.createElement("Frame", Config, Element)
+	Elements.NameFrame = ReactModule.createElement("Frame", config1, Element)
 	
 	if IsDirectionalPreferred then
-		Elements.NameFrame = ReactModule.createElement("Frame", Config, {
+		Elements.NameFrame = ReactModule.createElement("Frame", config1, {
 			Shadow = ReactModule.createElement("ImageLabel", {
 				BackgroundTransparency = 1,
 				Image = LayoutValues.ShadowImage,
@@ -118,32 +113,32 @@ local MemoResult1 = ReactModule.memo(function(p1)
 		})
 	end
 	local MaxLeaderstats = LayoutValues.MaxLeaderstats
-	local Data1 = {
+	local config2 = {
 		isTeamEntry = false,
 		showStatTitle = p1.titlePlayerEntry and IsDirectionalPreferred,
 		textStyle = TextStyle
 	}
 	
 	if IsDirectionalPreferred then
-		Data1.backgroundStyle = BackgroundStyle
-		Data1.overlayStyle = OverlayStyle
-		Data1.doubleOverlay = IsPressed
+		config2.backgroundStyle = BackgroundStyle
+		config2.overlayStyle = OverlayStyle
+		config2.doubleOverlay = IsPressed
 	end
 	local UseSignalStateResult = SignalsReactModule.useSignalState(SignalsModule.createComputed(function(p2)
-		-- upvalues: GameStats (copy)
-		return if GameStats then GameStats.getAllData(p2) else {}
-	end))
-	local UseSignalStateResult1 = SignalsReactModule.useSignalState(SignalsModule.createComputed(function(p2)
 		-- upvalues: PlayerStats (copy)
 		return if PlayerStats then PlayerStats.getAllData(p2) else {}
 	end))
 	
-	for StatName, Value in UseSignalStateResult do
-		if MaxLeaderstats < Value.order(false) then continue end
-		Elements["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, CryoModule.Dictionary.join(Data1, {
-			statName = StatName,
-			stat = UseSignalStateResult1[StatName]
-		}))
+	for StatName, value in SignalsReactModule.useSignalState(SignalsModule.createComputed(function(p2)
+		-- upvalues: GameStats (copy)
+		return if GameStats then GameStats.getAllData(p2) else {}
+	end)) do
+		if MaxLeaderstats >= value.order(false) then
+			Elements["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, CryoModule.Dictionary.join(config2, {
+				statName = StatName,
+				stat = UseSignalStateResult[StatName]
+			}))
+		end
 	end
 	if not IsSmallTouchDevice and not IsDirectionalPreferred then
 		Elements.BackgroundExtender = ReactModule.createElement(CellExtenderModule, {
@@ -158,7 +153,7 @@ local MemoResult1 = ReactModule.memo(function(p1)
 end)
 
 return ReactModule.memo(function(p2)
-	-- upvalues: SignalsReactModule (copy), SignalsModule (copy), ReactModule (copy), EnabledFunction (copy), UseLayoutValuesFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), Players (copy), Constants (copy), GetFFlagGateLeaderboardPlayerDropdownViaGUACFunction (copy), InExperienceCapabilities (copy), ControlState (copy), Properties (copy), NormalizeFontFaceFunction (copy), View (copy), MemoResult1 (ref), EntryFrameView (copy), CryoModule (copy)
+	-- upvalues: SignalsReactModule (copy), SignalsModule (copy), ReactModule (copy), EnabledFunction (copy), UseLayoutValuesFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), Players (copy), Constants (copy), GetFFlagGateLeaderboardPlayerDropdownViaGUACFunction (copy), InExperienceCapabilities (copy), ControlState (copy), config (copy), NormalizeFontFaceFunction (copy), View (copy), MemoResult1 (ref), EntryFrameView (copy), CryoModule (copy)
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(SignalsModule.createComputed(function(p3): number
 		-- upvalues: p2 (copy)
 		return p2.playerData.order(p3) * 2 - 1
@@ -211,6 +206,8 @@ return ReactModule.memo(function(p2)
 				
 				if p2.setDropDownPlayerDimensionY then
 					p2.setDropDownPlayerDimensionY(_Vector2)
+					
+					return
 				end
 			end
 		end
@@ -257,66 +254,6 @@ return ReactModule.memo(function(p2)
 			Color = UseLayoutValuesResult.RowDefaultColor
 		}
 	end, { UseLayoutValuesResult })
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: IsSmallTouchDevice (copy), UseStateResult (copy), UseStateResult1 (copy), UseMemoResult2 (copy), UseMemoResult3 (copy), IsTenFoot (copy), UseMemoResult1 (copy), p2 (copy), UseLayoutValuesResult (copy)
-		if IsSmallTouchDevice then
-			return (UseStateResult or UseStateResult1) and UseMemoResult2 or UseMemoResult3
-		end
-		if not IsTenFoot then
-			return UseMemoResult1
-		end
-		local IsSelectedPlayerMatch: boolean = p2.dropdownOpen and p2.selectedPlayer == p2.player
-		
-		if p2.titlePlayerEntry and UseLayoutValuesResult.BackgroundStyle then
-			if UseStateResult and UseLayoutValuesResult.BackgroundStyle.HoveredTitle then
-				return UseLayoutValuesResult.BackgroundStyle.HoveredTitle
-			elseif UseLayoutValuesResult.BackgroundStyle.Title then
-				return UseLayoutValuesResult.BackgroundStyle.Title
-			end
-		end
-		return if IsSelectedPlayerMatch and UseLayoutValuesResult.BackgroundStyle and UseLayoutValuesResult.BackgroundStyle.Selected then UseLayoutValuesResult.BackgroundStyle.Selected or UseLayoutValuesResult.BackgroundStyle.Default elseif UseStateResult and UseLayoutValuesResult.BackgroundStyle and UseLayoutValuesResult.BackgroundStyle.Hovered then UseLayoutValuesResult.BackgroundStyle.Hovered elseif UseLayoutValuesResult.BackgroundStyle and UseLayoutValuesResult.BackgroundStyle.Default then UseLayoutValuesResult.BackgroundStyle.Default else UseMemoResult1
-	end, {
-		UseMemoResult1, IsSmallTouchDevice, p2.dropdownOpen, p2.selectedPlayer,
-		p2.player, p2.titlePlayerEntry, UseStateResult, UseStateResult1
-	})
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: IsTenFoot (copy), UseStateResult (copy), UseLayoutValuesResult (copy), IsPlayerMatch (copy), UseStyleResult (copy)
-		if IsTenFoot then
-			if UseStateResult then
-				return UseLayoutValuesResult.HoveredTextStyle, UseLayoutValuesResult.PlayerNameTextSize
-			else
-				return UseLayoutValuesResult.DefaultTextStyle, UseLayoutValuesResult.PlayerNameTextSize
-			end
-		elseif IsPlayerMatch then
-			return UseStyleResult.Theme.TextEmphasis, UseLayoutValuesResult.PlayerNameTextSize
-		else
-			return UseStyleResult.Theme.TextDefault, UseLayoutValuesResult.PlayerNameTextSize
-		end
-	end, {
-		UseStateResult,
-		IsPlayerMatch,
-		IsTenFoot,
-		UseLayoutValuesResult,
-		UseStyleResult
-	})
-	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: IsTenFoot (copy), p2 (copy), UseStateResult1 (copy), UseStyleResult (copy), UseStateResult (copy), Properties (upval)
-		if not IsTenFoot then
-			local IsSelectedPlayerMatch: boolean = p2.dropdownOpen and p2.selectedPlayer == p2.player
-			
-			if UseStateResult1 then
-				return UseStyleResult.Theme.BackgroundOnPress
-			elseif IsSelectedPlayerMatch then
-				return UseStyleResult.Theme.BackgroundOnPress
-			elseif UseStateResult then
-				return UseStyleResult.Theme.BackgroundOnHover
-			end
-		end
-		return Properties
-	end, {
-		UseStateResult, UseStateResult1, p2.dropdownOpen, p2.selectedPlayer, p2.player,
-		UseStyleResult, IsTenFoot
-	})
 	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: IsSmallTouchDevice (copy), IsPlayerMatch (copy), UseStyleResult (copy), NormalizeFontFaceFunction (upval), UseTokensResult (copy), UseLayoutValuesResult (copy), IsTenFoot (copy), p2 (copy)
 		return if IsSmallTouchDevice then if IsPlayerMatch then {
@@ -354,35 +291,92 @@ return ReactModule.memo(function(p2)
 		IsSmallTouchDevice, IsTenFoot, IsPlayerMatch, UseStyleResult,
 		UseLayoutValuesResult, UseTokensResult
 	})
-	local UseResultResult = UseResult2()
-	local UseResultResult1 = UseResult3()
-	local UseResultResult2 = UseResult4()
+	local BackgroundStyle = ReactModule.useCallback(function()
+		-- upvalues: IsSmallTouchDevice (copy), UseStateResult (copy), UseStateResult1 (copy), UseMemoResult2 (copy), UseMemoResult3 (copy), IsTenFoot (copy), UseMemoResult1 (copy), p2 (copy), UseLayoutValuesResult (copy)
+		if IsSmallTouchDevice then
+			return (UseStateResult or UseStateResult1) and UseMemoResult2 or UseMemoResult3
+		end
+		if not IsTenFoot then
+			return UseMemoResult1
+		end
+		local IsSelectedPlayerMatch: boolean = p2.dropdownOpen and p2.selectedPlayer == p2.player
+		
+		if p2.titlePlayerEntry and UseLayoutValuesResult.BackgroundStyle then
+			if UseStateResult and UseLayoutValuesResult.BackgroundStyle.HoveredTitle then
+				return UseLayoutValuesResult.BackgroundStyle.HoveredTitle
+			elseif UseLayoutValuesResult.BackgroundStyle.Title then
+				return UseLayoutValuesResult.BackgroundStyle.Title
+			end
+		end
+		return if IsSelectedPlayerMatch and UseLayoutValuesResult.BackgroundStyle and UseLayoutValuesResult.BackgroundStyle.Selected then UseLayoutValuesResult.BackgroundStyle.Selected or UseLayoutValuesResult.BackgroundStyle.Default elseif UseStateResult and UseLayoutValuesResult.BackgroundStyle and UseLayoutValuesResult.BackgroundStyle.Hovered then UseLayoutValuesResult.BackgroundStyle.Hovered elseif UseLayoutValuesResult.BackgroundStyle and UseLayoutValuesResult.BackgroundStyle.Default then UseLayoutValuesResult.BackgroundStyle.Default else UseMemoResult1
+	end, {
+		UseMemoResult1, IsSmallTouchDevice, p2.dropdownOpen, p2.selectedPlayer,
+		p2.player, p2.titlePlayerEntry, UseStateResult, UseStateResult1
+	})()
+	local TextStyle = ReactModule.useCallback(function()
+		-- upvalues: IsTenFoot (copy), UseStateResult (copy), UseLayoutValuesResult (copy), IsPlayerMatch (copy), UseStyleResult (copy)
+		if IsTenFoot then
+			if UseStateResult then
+				return UseLayoutValuesResult.HoveredTextStyle, UseLayoutValuesResult.PlayerNameTextSize
+			else
+				return UseLayoutValuesResult.DefaultTextStyle, UseLayoutValuesResult.PlayerNameTextSize
+			end
+		elseif IsPlayerMatch then
+			return UseStyleResult.Theme.TextEmphasis, UseLayoutValuesResult.PlayerNameTextSize
+		else
+			return UseStyleResult.Theme.TextDefault, UseLayoutValuesResult.PlayerNameTextSize
+		end
+	end, {
+		UseStateResult,
+		IsPlayerMatch,
+		IsTenFoot,
+		UseLayoutValuesResult,
+		UseStyleResult
+	})()
+	local OverlayStyle = ReactModule.useCallback(function()
+		-- upvalues: IsTenFoot (copy), p2 (copy), UseStateResult1 (copy), UseStyleResult (copy), UseStateResult (copy), config (upval)
+		if not IsTenFoot then
+			local IsSelectedPlayerMatch: boolean = p2.dropdownOpen and p2.selectedPlayer == p2.player
+			
+			if UseStateResult1 then
+				return UseStyleResult.Theme.BackgroundOnPress
+			elseif IsSelectedPlayerMatch then
+				return UseStyleResult.Theme.BackgroundOnPress
+			elseif UseStateResult then
+				return UseStyleResult.Theme.BackgroundOnHover
+			end
+		end
+		return config
+	end, {
+		UseStateResult, UseStateResult1, p2.dropdownOpen, p2.selectedPlayer, p2.player,
+		UseStyleResult, IsTenFoot
+	})()
 	local UseMemoResult5 = ReactModule.useMemo(function()
-		-- upvalues: p2 (copy), UseLayoutValuesResult (copy), UseResultResult (copy), UseResultResult2 (copy), UseStateResult1 (copy), UseResult (copy), UseResult1 (copy)
+		-- upvalues: p2 (copy), UseLayoutValuesResult (copy), BackgroundStyle (copy), OverlayStyle (copy), UseStateResult1 (copy), UseResult (copy), UseResult1 (copy)
 		return {
 			isTeamFrame = false,
 			size = UDim2.new(0, p2.entrySizeX, 0, UseLayoutValuesResult.PlayerEntrySizeY),
-			backgroundStyle = UseResultResult,
-			overlayStyle = UseResultResult2,
+			backgroundStyle = BackgroundStyle,
+			overlayStyle = OverlayStyle,
 			doubleOverlay = UseStateResult1,
 			onActivated = UseResult,
 			onStateChanged = UseResult1
 		}
 	end, {
-		p2.entrySizeX, UseLayoutValuesResult.PlayerEntrySizeY, UseResultResult,
-		UseResultResult2, UseStateResult1, UseResult, UseResult1
+		p2.entrySizeX, UseLayoutValuesResult.PlayerEntrySizeY, BackgroundStyle,
+		OverlayStyle, UseStateResult1, UseResult, UseResult1
 	})
 	local UseMemoResult6 = ReactModule.useMemo(function()
-		-- upvalues: IsSmallTouchDevice (copy), IsTenFoot (copy), UseLayoutValuesResult (copy), UseResultResult1 (copy), UseMemoResult4 (copy), UseStateResult (copy), UseResultResult (copy), UseResultResult2 (copy), UseStateResult1 (copy), p2 (copy), UseMemoResult5 (copy)
+		-- upvalues: IsSmallTouchDevice (copy), IsTenFoot (copy), UseLayoutValuesResult (copy), TextStyle (copy), UseMemoResult4 (copy), UseStateResult (copy), BackgroundStyle (copy), OverlayStyle (copy), UseStateResult1 (copy), p2 (copy), UseMemoResult5 (copy)
 		return {
 			isSmallTouchDevice = IsSmallTouchDevice,
 			isDirectionalPreferred = IsTenFoot,
 			layoutValues = UseLayoutValuesResult,
-			textStyle = UseResultResult1,
+			textStyle = TextStyle,
 			playerNameFont = UseMemoResult4,
 			isHovered = UseStateResult,
-			backgroundStyle = UseResultResult,
-			overlayStyle = UseResultResult2,
+			backgroundStyle = BackgroundStyle,
+			overlayStyle = OverlayStyle,
 			isPressed = UseStateResult1,
 			player = p2.player,
 			playerIconInfo = p2.playerIconInfo,
@@ -394,11 +388,10 @@ return ReactModule.memo(function(p2)
 			backgroundFrameProps = UseMemoResult5
 		}
 	end, {
-		IsSmallTouchDevice, IsTenFoot, UseLayoutValuesResult, UseResultResult1,
-		UseMemoResult4, UseStateResult, UseResultResult, UseResultResult2,
-		UseStateResult1, p2.player, p2.playerIconInfo, p2.playerRelationship,
-		p2.titlePlayerEntry, p2.entrySizeX, p2.playerData.stats, p2.gameStats,
-		UseMemoResult5
+		IsSmallTouchDevice, IsTenFoot, UseLayoutValuesResult, TextStyle,
+		UseMemoResult4, UseStateResult, BackgroundStyle, OverlayStyle, UseStateResult1,
+		p2.player, p2.playerIconInfo, p2.playerRelationship, p2.titlePlayerEntry,
+		p2.entrySizeX, p2.playerData.stats, p2.gameStats, UseMemoResult5
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: p2 (copy)
@@ -409,7 +402,7 @@ return ReactModule.memo(function(p2)
 			end
 		end
 	end, { p2.unregisterPlayerInstance, p2.player })
-	local UseResult5 = ReactModule.useCallback(function(Current)
+	local UseResult2 = ReactModule.useCallback(function(Current)
 		-- upvalues: p2 (copy), UseRefResult (copy)
 		if p2.registerPlayerInstance then
 			p2.registerPlayerInstance(p2.player.UserId, Current, p2.playerData.order)
@@ -417,42 +410,36 @@ return ReactModule.memo(function(p2)
 		UseRefResult.current = Current
 	end, { p2.player, p2.playerData, p2.registerPlayerInstance })
 	
-	if IsSmallTouchDevice then
-		return ReactModule.createElement(View, {
-			AutoButtonColor = false,
-			BorderSizePixel = 0,
-			Image = "",
-			Size = Size,
-			BackgroundColor3 = UseResultResult.Color,
-			BackgroundTransparency = UseResultResult.Transparency,
-			LayoutOrder = UseMemoResult,
-			ref = UseResult5,
-			onActivated = UseResult,
-			onStateChanged = UseResult1
-		}, {
-			ChildrenFrame = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = UDim2.fromScale(1, 1),
-				Position = UDim2.new(0, 0, 0, 0)
-			}, ReactModule.createElement(MemoResult1, UseMemoResult6))
-		})
-	elseif IsTenFoot then
-		return ReactModule.createElement("Frame", {
+	return if IsSmallTouchDevice then ReactModule.createElement(View, {
+		AutoButtonColor = false,
+		BorderSizePixel = 0,
+		Image = "",
+		Size = Size,
+		BackgroundColor3 = BackgroundStyle.Color,
+		BackgroundTransparency = BackgroundStyle.Transparency,
+		LayoutOrder = UseMemoResult,
+		ref = UseResult2,
+		onActivated = UseResult,
+		onStateChanged = UseResult1
+	}, {
+		ChildrenFrame = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
-			Size = Size,
-			LayoutOrder = UseMemoResult,
-			ref = UseResult5
+			Size = UDim2.fromScale(1, 1),
+			Position = UDim2.new(0, 0, 0, 0)
 		}, ReactModule.createElement(MemoResult1, UseMemoResult6))
-	else
-		return ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			Size = Size,
-			LayoutOrder = UseMemoResult,
-			ref = UseResult5
-		}, {
-			PlayerEntryContentFrame = ReactModule.createElement(EntryFrameView, CryoModule.Dictionary.join(UseMemoResult5, {
-				size = UDim2.new(1, 0, 0, UseLayoutValuesResult.PlayerEntrySizeY)
-			}), ReactModule.createElement(MemoResult1, UseMemoResult6))
-		})
-	end
+	}) elseif IsTenFoot then ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		Size = Size,
+		LayoutOrder = UseMemoResult,
+		ref = UseResult2
+	}, ReactModule.createElement(MemoResult1, UseMemoResult6)) else ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		Size = Size,
+		LayoutOrder = UseMemoResult,
+		ref = UseResult2
+	}, {
+		PlayerEntryContentFrame = ReactModule.createElement(EntryFrameView, CryoModule.Dictionary.join(UseMemoResult5, {
+			size = UDim2.new(1, 0, 0, UseLayoutValuesResult.PlayerEntrySizeY)
+		}), ReactModule.createElement(MemoResult1, UseMemoResult6))
+	})
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local ReactModule = require(MomentsCommon.Parent.React)
 local UseScreenSizeModule = require(script.Parent.useScreenSize)
 local FormFactorModule = require(MomentsCommon.Enums.FormFactor)

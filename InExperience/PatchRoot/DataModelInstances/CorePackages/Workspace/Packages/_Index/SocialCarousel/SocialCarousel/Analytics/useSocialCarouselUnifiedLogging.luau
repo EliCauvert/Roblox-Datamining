@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
+﻿local SocialCarousel = script:FindFirstAncestor("SocialCarousel")
 local Parent = SocialCarousel.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local CollectionViewsModule = require(Parent.CollectionViews)
 local UnifiedLoggingModule = require(Parent.UnifiedLogging)
 local ImpressionsModule = require(Parent.Impressions)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local Tile = require(SocialCarousel.Common.Enums).Tile
 local TopicContentsReducer = require(Parent.TopicContentsRodux).TopicContentsReducer
-local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseCollectionImpressionsSignalFunction = CollectionViewsModule.useCollectionImpressionsSignal
 local ScreenSizeImpressionsTracker = ImpressionsModule.ScreenSizeImpressionsTracker
 local FrameBoundsImpressionsTracker = ImpressionsModule.FrameBoundsImpressionsTracker
@@ -32,6 +28,8 @@ return function(p1, p2, p3, p4, p5)
 					-- upvalues: CryoModule (upval), Tile (upval)
 					return CryoModule.Dictionary.join(p7, { isFriend = p7.tileType == Tile.Friend })
 				end), p3.appPage, p3.sortIndex, p3.sortId, p3.impressionTag)
+				
+				return
 			end
 		end, {
 			p2, p1, p4.tiles, p3.appPage, p3.sortIndex, p3.sortId, p3.impressionTag,

@@ -1,11 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
-local SetContactImporterDisplayLogicModule = require(Parent.Actions.SetContactImporterDisplayLogic)
 local UpdateContactImporterModalLogic = DependenciesModule.SocialModalsCommon.Actions.UpdateContactImporterModalLogic
-local SetIsPhoneVerifiedModule = require(Parent.Actions.SetIsPhoneVerified)
 local UpdateIsDiscoverabilityUnset = DependenciesModule.SocialModalsCommon.Actions.UpdateIsDiscoverabilityUnset
 local Rodux = DependenciesModule.Rodux
 local Llama = DependenciesModule.llama
@@ -18,7 +13,7 @@ return Rodux.createReducer({
 	isPhoneVerified = false,
 	isDiscoverabilityUnset = false
 }, {
-	[SetContactImporterDisplayLogicModule.name] = function(_, p1)
+	[require(Parent.Actions.SetContactImporterDisplayLogic).name] = function(_, p1)
 		-- upvalues: ConstantsModule (copy)
 		local HasOSPermissions = p1.hasOSPermissions
 		local ShouldShowContactImporterUpsellAgain = p1.shouldShowContactImporterUpsellAgain
@@ -38,7 +33,7 @@ return Rodux.createReducer({
 			[ConstantsModule.SHOULD_SHOW_CONTACT_IMPORTER_UPSELL_MODAL] = p2[ConstantsModule.SHOULD_SHOW_CONTACT_IMPORTER_UPSELL_MODAL]
 		}))
 	end,
-	[SetIsPhoneVerifiedModule.name] = function(p1, p2)
+	[require(Parent.Actions.SetIsPhoneVerified).name] = function(p1, p2)
 		-- upvalues: Llama (copy)
 		return Llama.Dictionary.join(p1, { isPhoneVerified = p2.isPhoneVerified })
 	end,

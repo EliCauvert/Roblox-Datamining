@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+﻿local CreateDeveloperProductStoreModule = require(script.Parent.createDeveloperProductStore)
 
-local SignalsModule = require(script:FindFirstAncestor("DataHydration").Parent.Signals)
-local CreateDeveloperProductStoreModule = require(script.Parent.createDeveloperProductStore)
-
-return SignalsModule.createComputed(function()
+return require(script:FindFirstAncestor("DataHydration").Parent.Signals).createComputed(function()
 	-- upvalues: CreateDeveloperProductStoreModule (copy)
 	return CreateDeveloperProductStoreModule()
 end)

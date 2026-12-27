@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.5ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local UserInputService = game:GetService("UserInputService")
@@ -73,6 +70,8 @@ function InspectAndBuy:pushMouseIconOverride()
 	-- upvalues: UserInputService (copy), MouseIconOverrideService (copy), OverrideCursorInspectMenu (copy)
 	if UserInputService:GetLastInputType().Name:find("Gamepad") then
 		MouseIconOverrideService.push(OverrideCursorInspectMenu, Enum.OverrideMouseIconBehavior.ForceHide)
+		
+		return
 	else
 		MouseIconOverrideService.push(OverrideCursorInspectMenu, Enum.OverrideMouseIconBehavior.ForceShow)
 	end
@@ -87,6 +86,8 @@ function InspectAndBuy.configureInputType(p1, p2)
 	-- upvalues: UserInputService (copy), SetGamepadEnabledModule (copy)
 	if (p2 or UserInputService:GetLastInputType()).Name:find("Gamepad") then
 		p1.state.store:dispatch(SetGamepadEnabledModule(true))
+		
+		return
 	else
 		p1.state.store:dispatch(SetGamepadEnabledModule(false))
 	end
@@ -98,6 +99,8 @@ function InspectAndBuy.updateView(p1)
 	
 	if FFlagAXEnableNewInspectAndBuyContainerModule then
 		p1.state.store:dispatch(SetViewModule(GetViewTypeFunction(ViewportSize)))
+		
+		return
 	else
 		p1.state.store:dispatch(SetViewModule(if ViewportSize.X < 600 then ConstantsModule.View.Compact elseif ViewportSize.Y < ViewportSize.X and ViewportSize.X < 800 then ConstantsModule.View.WideLandscape else ConstantsModule.View.Wide))
 	end
@@ -264,8 +267,8 @@ function InspectAndBuy.willUnmount(p1)
 	-- upvalues: ContextActionService (copy), FFlagEnableConsoleExpControls (copy), EnabledFunction (copy), ServiceModule (copy)
 	p1.isMounted = false
 	
-	for _, Connection in pairs(p1.connections) do
-		Connection:disconnect()
+	for _, connection in pairs(p1.connections) do
+		connection:disconnect()
 	end
 	ContextActionService:UnbindCoreAction("BackButtonInspectMenu")
 	p1:popMouseIconOverride()
@@ -279,9 +282,19 @@ function InspectAndBuy.render(p2)
 	-- upvalues: FFlagAXEnableNewInspectAndBuyContainerModule (copy), RoactModule (copy), CoreScriptsRootProvider (copy), FFlagAXEnableInspectAndBuyFocusNavigation (copy), RoactRoduxModule (copy), InspectAndBuyBaseContainerModule (copy), FFlagAXInspectAndBuyAvatarBackground (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), InspectAndBuyContextModule (copy), RenderWithCoreScriptsStyleProviderModule (copy), SelectionCursorProvider (copy), ContainerModule (copy)
 	local LocalPlayerModel = p2.localPlayerModel
 	
-	if FFlagAXEnableNewInspectAndBuyContainerModule then
-		return RoactModule.createElement("Folder", { Name = "InspectAndBuyApp" }, {
-			CoreScriptsRootProvider = RoactModule.createElement(CoreScriptsRootProvider, {}, if FFlagAXEnableInspectAndBuyFocusNavigation then {
+	return if FFlagAXEnableNewInspectAndBuyContainerModule then RoactModule.createElement("Folder", { Name = "InspectAndBuyApp" }, {
+		CoreScriptsRootProvider = RoactModule.createElement(CoreScriptsRootProvider, {}, if FFlagAXEnableInspectAndBuyFocusNavigation then {
+			StoreProvider = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = p2.state.store }, {
+				Container = RoactModule.createElement(InspectAndBuyBaseContainerModule, {
+					localPlayerModel = LocalPlayerModel,
+					analytics = p2.analytics,
+					playerId = if FFlagAXInspectAndBuyAvatarBackground then p2.props.playerId else nil
+				})
+			})
+		} else {
+			FocusNavigationWrapper = RoactModule.createElement(FocusRoot, {
+				surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay
+			}, {
 				StoreProvider = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = p2.state.store }, {
 					Container = RoactModule.createElement(InspectAndBuyBaseContainerModule, {
 						localPlayerModel = LocalPlayerModel,
@@ -289,31 +302,17 @@ function InspectAndBuy.render(p2)
 						playerId = if FFlagAXInspectAndBuyAvatarBackground then p2.props.playerId else nil
 					})
 				})
-			} else {
-				FocusNavigationWrapper = RoactModule.createElement(FocusRoot, {
-					surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.CentralOverlay
-				}, {
-					StoreProvider = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = p2.state.store }, {
-						Container = RoactModule.createElement(InspectAndBuyBaseContainerModule, {
-							localPlayerModel = LocalPlayerModel,
-							analytics = p2.analytics,
-							playerId = if FFlagAXInspectAndBuyAvatarBackground then p2.props.playerId else nil
-						})
-					})
+			})
+		})
+	}) else RoactModule.createElement(InspectAndBuyContextModule.Provider, { value = p2.state.views }, {
+		StoreProvider = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = p2.state.store }, {
+			ThemeProvider = RenderWithCoreScriptsStyleProviderModule({
+				CursorProvider = RoactModule.createElement(SelectionCursorProvider, {}, {
+					Container = RoactModule.createElement(ContainerModule, { localPlayerModel = LocalPlayerModel })
 				})
 			})
 		})
-	else
-		return RoactModule.createElement(InspectAndBuyContextModule.Provider, { value = p2.state.views }, {
-			StoreProvider = RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = p2.state.store }, {
-				ThemeProvider = RenderWithCoreScriptsStyleProviderModule({
-					CursorProvider = RoactModule.createElement(SelectionCursorProvider, {}, {
-						Container = RoactModule.createElement(ContainerModule, { localPlayerModel = LocalPlayerModel })
-					})
-				})
-			})
-		})
-	end
+	})
 end
 
 function InspectAndBuy.bindButtonB(p2)

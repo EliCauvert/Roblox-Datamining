@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
@@ -25,15 +22,15 @@ end
 return function(PartyId, List, InExperience, PartyCoplayEvent, Callback: (any, any) -> ())
 	-- upvalues: SquadLocationEnumModule (copy), Players (copy), FFlagEncodeSquadMembersUpdatedModule (copy), EncodeUserIdsModule (copy), EncodeSquadMembersModule (copy), CryoModule (copy), EventNamesModule (copy)
 	if InExperience == SquadLocationEnumModule.InExperience then
-		local T = {}
-		local UserIds = {}
+		local t = {}
+		local List1 = {}
 		
-		for _, Value in ipairs(List) do
-			T[Value.userId] = true
+		for _, value in ipairs(List) do
+			t[value.userId] = true
 		end
-		for _, Player in Players:GetPlayers() do
-			if T[Player.UserId] then
-				table.insert(UserIds, Player.UserId)
+		for _, player in Players:GetPlayers() do
+			if t[player.UserId] then
+				table.insert(List1, player.UserId)
 			end
 		end
 		local MapResult = nil
@@ -41,19 +38,19 @@ return function(PartyId, List, InExperience, PartyCoplayEvent, Callback: (any, a
 		local EncodeUserIdsModuleResult = nil
 		
 		if FFlagEncodeSquadMembersUpdatedModule then
-			EncodeUserIdsModuleResult = EncodeUserIdsModule(UserIds)
+			EncodeUserIdsModuleResult = EncodeUserIdsModule(List1)
 			EncodeSquadMembersModuleResult = EncodeSquadMembersModule(List)
 		else
 			MapResult = CryoModule.List.map(List, function(p1)
 				return p1.userId
 			end)
-			EncodeUserIdsModuleResult = EncodeUserIdsModule(UserIds)
+			EncodeUserIdsModuleResult = EncodeUserIdsModule(List1)
 			EncodeSquadMembersModuleResult = EncodeUserIdsModule(MapResult)
 		end
 		Callback(EventNamesModule.PartyCoplay, {
 			partyCoplayEvent = PartyCoplayEvent,
 			partyId = PartyId,
-			partyPlayersInGameInstanceCount = #UserIds,
+			partyPlayersInGameInstanceCount = #List1,
 			partyPlayersInGameInstanceUserIds = EncodeUserIdsModuleResult,
 			partyTotalSize = if FFlagEncodeSquadMembersUpdatedModule then #List else #MapResult,
 			partyTotalSizeUserIds = EncodeSquadMembersModuleResult

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local TModule = require(Parent.t)
 local CryoModule = require(Parent.Cryo)
@@ -58,6 +55,8 @@ function InputButton.init(p1)
 		if Default == ControlStateModule.Hover then
 			if not p1.props.isDisabled then
 				p1:setState({ outerImageColor = p1.props.selectedColor })
+				
+				return
 			end
 		elseif Default == ControlStateModule.Default then
 			p1:setState({ outerImageColor = p1.props.imageColor })
@@ -65,13 +64,16 @@ function InputButton.init(p1)
 	end
 	
 	if not p1.props.size then
-		local Binding, Binding2 = RoactModule.createBinding(UDim2.new(1, 0, 0, 26))
-		p1.sizeBinding = Binding
-		p1.updateSizeBinding = Binding2
+		p1.sizeBinding, p1.updateSizeBinding = RoactModule.createBinding(UDim2.new(1, 0, 0, 26))
 		
 		function p1.textAbsoluteSizeChanged(Frame: Frame)
 			-- upvalues: p1 (copy)
-			p1.updateSizeBinding(UDim2.new(1, 0, 0, if Frame.AbsoluteSize.Y > 26 then Frame.AbsoluteSize.Y else 26))
+			local YOffset = 26
+			
+			if YOffset < Frame.AbsoluteSize.Y then
+				YOffset = Frame.AbsoluteSize.Y
+			end
+			p1.updateSizeBinding(UDim2.new(1, 0, 0, YOffset))
 		end
 	end
 end
@@ -82,7 +84,7 @@ function InputButton.render(p1)
 		-- upvalues: p1 (copy), NormalizeFontFaceFunction (upval), CryoModule (upval), RoactModule (upval), FitFrameHorizontal (upval), FitTextLabel (upval), RoactGamepadModule (upval), ControllableModule (upval), ImageSetComponentModule (upval)
 		local _Font = p2.Font
 		local BodyFont = _Font.Body.Font
-		local Data = {
+		local config = {
 			LayoutOrder = 2,
 			BackgroundTransparency = 1,
 			TextWrapped = true,
@@ -93,23 +95,23 @@ function InputButton.render(p1)
 			TextColor3 = p1.props.textColor,
 			TextTransparency = p1.props.transparency
 		}
-		local Str = "Frame"
+		local v1 = "Frame"
 		local Flag = false
 		local Component = nil
 		local JoinResult = nil
 		
 		if p1.props.size then
 			Component = "TextButton"
-			JoinResult = CryoModule.Dictionary.join(Data, {
+			JoinResult = CryoModule.Dictionary.join(config, {
 				Size = UDim2.new(1, -34, 0, 26),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				[RoactModule.Event.Activated] = if p1.props.isDisabled then nil else p1.props.onActivated or nil
 			})
 		else
 			Flag = true
-			Str = FitFrameHorizontal
+			v1 = FitFrameHorizontal
 			Component = FitTextLabel
-			JoinResult = CryoModule.Dictionary.join(Data, {
+			JoinResult = CryoModule.Dictionary.join(config, {
 				Font = NormalizeFontFaceFunction(BodyFont),
 				FontFace = CryoModule.None,
 				width = FitTextLabel.Width.FitToText,
@@ -119,7 +121,7 @@ function InputButton.render(p1)
 		end
 		local FillImage = p1.props.fillImage
 		
-		return RoactModule.createElement(if p1.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable[Str] else Str, {
+		return RoactModule.createElement(if p1.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable[v1] else v1, {
 			Size = if Flag then nil else p1.props.size or (p1.sizeBinding or nil),
 			height = Flag and UDim.new(0, 26) or nil,
 			AutomaticSize = Enum.AutomaticSize.Y,

@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local FFlagExpChatMessageListTranslationAndRephraseModule = require(script:FindFirstAncestor("ChatUIPrimitives").Flags.FFlagExpChatMessageListTranslationAndRephrase)
+﻿local FFlagExpChatMessageListTranslationAndRephraseModule = require(script:FindFirstAncestor("ChatUIPrimitives").Flags.FFlagExpChatMessageListTranslationAndRephrase)
 local _ = require(script.Parent.Parent.Parent.Types)
 local _ = require(script.Parent.PlainTextTypes)
-local Module = {
+local PlainTextContentModelModule = {
 	detailFromText = function(FallbackText, p1)
 		-- upvalues: FFlagExpChatMessageListTranslationAndRephraseModule (copy)
 		local v1 = if FFlagExpChatMessageListTranslationAndRephraseModule then p1 else nil
@@ -22,32 +19,30 @@ local Module = {
 	end
 }
 
-function Module.fromText(FallbackText, p1)
-	-- upvalues: Module (copy)
-	return { plainText = Module.detailFromText(FallbackText, p1) }
+function PlainTextContentModelModule.fromText(FallbackText, p1)
+	-- upvalues: PlainTextContentModelModule (copy)
+	return {
+		plainText = PlainTextContentModelModule.detailFromText(FallbackText, p1)
+	}
 end
 
-function Module.draftFromText(Text)
+function PlainTextContentModelModule.draftFromText(Text)
 	return { plainText = { text = Text } }
 end
 
-function Module.getDetail(p1)
+function PlainTextContentModelModule.getDetail(p1)
 	return p1.plainText
 end
 
-function Module.getDraft(p1)
+function PlainTextContentModelModule.getDraft(p1)
 	return p1.plainText
 end
 
-function Module.fromDraft(p1)
-	-- upvalues: Module (copy)
-	local Draft = Module.getDraft(p1)
+function PlainTextContentModelModule.fromDraft(p1)
+	-- upvalues: PlainTextContentModelModule (copy)
+	local Draft = PlainTextContentModelModule.getDraft(p1)
 	
-	if Draft == nil then
-		return nil
-	else
-		return Module.fromText(Draft.text)
-	end
+	return if Draft == nil then nil else PlainTextContentModelModule.fromText(Draft.text)
 end
 
-return Module
+return PlainTextContentModelModule

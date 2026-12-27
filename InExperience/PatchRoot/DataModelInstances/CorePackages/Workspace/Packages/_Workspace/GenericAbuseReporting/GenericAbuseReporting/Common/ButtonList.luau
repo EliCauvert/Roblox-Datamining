@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
+﻿local Parent = script:FindFirstAncestor("GenericAbuseReporting").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -20,15 +17,15 @@ local function createButtons(UseMemoResult, p1, Callback, Callback1, DefaultValu
 	local Elements = {}
 	local UseStateResult, UseStateResult2 = ReactModule.useState(DefaultValue or "")
 	
-	for i, Value in pairs(UseMemoResult) do
+	for i, value in pairs(UseMemoResult) do
 		local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 		local UseResult = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy), Value (copy), Callback (copy), Callback1 (copy), p1 (copy), UseStateResult2_1 (copy)
-			UseStateResult2(Value.value)
-			Callback(Value.value, Value.text)
+			-- upvalues: UseStateResult2 (copy), value (copy), Callback (copy), Callback1 (copy), p1 (copy), UseStateResult2_1 (copy)
+			UseStateResult2(value.value)
+			Callback(value.value, value.text)
 			
 			if Callback1 then
-				Callback1(p1[Value.value])
+				Callback1(p1[value.value])
 			end
 			UseStateResult2_1(true)
 		end, { Callback, Callback1, UseStateResult2_1 })
@@ -39,6 +36,8 @@ local function createButtons(UseMemoResult, p1, Callback, Callback1, DefaultValu
 					-- upvalues: ControlState (upval), UseStateResult2_1 (copy)
 					if Hover == ControlState.Hover or Hover == ControlState.Pressed then
 						UseStateResult2_1(true)
+						
+						return
 					else
 						UseStateResult2_1(false)
 					end
@@ -52,13 +51,13 @@ local function createButtons(UseMemoResult, p1, Callback, Callback1, DefaultValu
 					PaddingBottom = UDim.new(0, 10)
 				}),
 				Button = ReactModule.createElement(InputLabel, {
-					Text = Value.text,
+					Text = value.text,
 					textStyle = if UseStateResult1 then UseTokensResult.Color.Content.Emphasis else UseTokensResult.Color.Content.Default,
 					onActivated = UseResult,
 					onHover = UseStateResult2_1,
 					size = InputLabelSize.Medium
 				}),
-				Icon = if Value.value == UseStateResult then ReactModule.createElement(Icon, {
+				Icon = if value.value == UseStateResult then ReactModule.createElement(Icon, {
 					name = "icons/status/success_small",
 					size = IconSize.Small
 				}) else nil
@@ -81,17 +80,15 @@ return function(p2)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), p2 (copy)
 		return CryoModule.Dictionary.map(p2.options, function(p3)
-			return p3.localizationKey, p3.value
-		end)
-	end)
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: CryoModule (upval), p2 (copy)
-		return CryoModule.Dictionary.map(p2.options, function(p3)
 			return p3.descriptionLocalizationKey, p3.value
 		end)
 	end)
-	local UseLocalizationResult = UseLocalizationFunction(UseMemoResult)
-	local UseLocalizationResult1 = UseLocalizationFunction(UseMemoResult1)
+	local UseLocalizationResult = UseLocalizationFunction((ReactModule.useMemo(function()
+		-- upvalues: CryoModule (upval), p2 (copy)
+		return CryoModule.Dictionary.map(p2.options, function(p3)
+			return p3.localizationKey, p3.value
+		end)
+	end)))
 	
 	return ReactModule.createElement(View, { tag = "size-full col" }, {
 		(createButtons(ReactModule.useMemo(function()
@@ -103,6 +100,6 @@ return function(p2)
 					value = p3.value
 				}
 			end)
-		end, { p2.options, UseLocalizationResult }), UseLocalizationResult1, p2.onSelected, p2.setDescription, p2.defaultValue))
+		end, { p2.options, UseLocalizationResult }), UseLocalizationFunction(UseMemoResult), p2.onSelected, p2.setDescription, p2.defaultValue))
 	})
 end

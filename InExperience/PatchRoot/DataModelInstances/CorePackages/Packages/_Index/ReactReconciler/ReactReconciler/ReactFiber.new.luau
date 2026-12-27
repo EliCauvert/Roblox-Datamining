@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
-
-local Parent = script.Parent.Parent
-local ReactGlobalsModule = require(Parent.ReactGlobals)
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Object = LuauPolyfillModule.Object
 local Array = LuauPolyfillModule.Array
 local InspectFunction = LuauPolyfillModule.util.inspect
-local Dev = ReactGlobalsModule.__DEV__
+local DEV = require(Parent.ReactGlobals).__DEV__
 local Console = require(Parent.Shared).console
 local _ = require(Parent.Shared)
 local _ = require(script.Parent.ReactInternalTypes)
@@ -62,20 +58,20 @@ local ProfileMode = ReactTypeOfModeModule.ProfileMode
 local StrictMode = ReactTypeOfModeModule.StrictMode
 local BlockingMode = ReactTypeOfModeModule.BlockingMode
 local ReactSymbols = require(Parent.Shared).ReactSymbols
-local ReactForwardRefType = ReactSymbols.REACT_FORWARD_REF_TYPE
-local ReactFragmentType = ReactSymbols.REACT_FRAGMENT_TYPE
-local ReactElementType = ReactSymbols.REACT_ELEMENT_TYPE
-local ReactDebugTracingModeType = ReactSymbols.REACT_DEBUG_TRACING_MODE_TYPE
-local ReactStrictModeType = ReactSymbols.REACT_STRICT_MODE_TYPE
-local ReactProfilerType = ReactSymbols.REACT_PROFILER_TYPE
-local ReactProviderType = ReactSymbols.REACT_PROVIDER_TYPE
-local ReactContextType = ReactSymbols.REACT_CONTEXT_TYPE
-local ReactSuspenseType = ReactSymbols.REACT_SUSPENSE_TYPE
-local ReactSuspenseListType = ReactSymbols.REACT_SUSPENSE_LIST_TYPE
-local ReactMemoType = ReactSymbols.REACT_MEMO_TYPE
-local ReactLazyType = ReactSymbols.REACT_LAZY_TYPE
-local ReactOffscreenType = ReactSymbols.REACT_OFFSCREEN_TYPE
-local ReactLegacyHiddenType = ReactSymbols.REACT_LEGACY_HIDDEN_TYPE
+local REACTFORWARDREFTYPE = ReactSymbols.REACT_FORWARD_REF_TYPE
+local REACTFRAGMENTTYPE = ReactSymbols.REACT_FRAGMENT_TYPE
+local REACTELEMENTTYPE = ReactSymbols.REACT_ELEMENT_TYPE
+local REACTDEBUGTRACINGMODETYPE = ReactSymbols.REACT_DEBUG_TRACING_MODE_TYPE
+local REACTSTRICTMODETYPE = ReactSymbols.REACT_STRICT_MODE_TYPE
+local REACTPROFILERTYPE = ReactSymbols.REACT_PROFILER_TYPE
+local REACTPROVIDERTYPE = ReactSymbols.REACT_PROVIDER_TYPE
+local REACTCONTEXTTYPE = ReactSymbols.REACT_CONTEXT_TYPE
+local REACTSUSPENSETYPE = ReactSymbols.REACT_SUSPENSE_TYPE
+local REACTSUSPENSELISTTYPE = ReactSymbols.REACT_SUSPENSE_LIST_TYPE
+local REACTMEMOTYPE = ReactSymbols.REACT_MEMO_TYPE
+local REACTLAZYTYPE = ReactSymbols.REACT_LAZY_TYPE
+local REACTOFFSCREENTYPE = ReactSymbols.REACT_OFFSCREEN_TYPE
+local REACTLEGACYHIDDENTYPE = ReactSymbols.REACT_LEGACY_HIDDEN_TYPE
 local Callback = nil
 local Callback2 = nil
 local Callback1 = nil
@@ -84,8 +80,8 @@ local Callback4 = nil
 local _debugID = 1
 
 local function createFiber(Tag, PendingProps, Key, Mode, ElementType, ElementType1, StateNode, p1)
-	-- upvalues: NoFlags (copy), NoLanes (copy), EnableProfilerTimer (copy), Dev (copy), _debugID (ref)
-	local Data = {
+	-- upvalues: NoFlags (copy), NoLanes (copy), EnableProfilerTimer (copy), DEV (copy), _debugID (ref)
+	local config = {
 		index = 1,
 		tag = Tag,
 		key = Key,
@@ -101,20 +97,20 @@ local function createFiber(Tag, PendingProps, Key, Mode, ElementType, ElementTyp
 	}
 	
 	if EnableProfilerTimer then
-		Data.actualDuration = 0
-		Data.actualStartTime = -1
-		Data.selfBaseDuration = 0
-		Data.treeBaseDuration = 0
+		config.actualDuration = 0
+		config.actualStartTime = -1
+		config.selfBaseDuration = 0
+		config.treeBaseDuration = 0
 	end
-	if Dev then
-		Data._debugID = _debugID
+	if DEV then
+		config._debugID = _debugID
 		_debugID += 1
-		Data._debugSource = nil
-		Data._debugOwner = nil
-		Data._debugNeedsRemount = false
-		Data._debugHookTypes = nil
+		config._debugSource = nil
+		config._debugOwner = nil
+		config._debugNeedsRemount = false
+		config._debugHookTypes = nil
 	end
-	return Data
+	return config
 end
 
 function _shouldConstruct(Callback): boolean
@@ -122,44 +118,44 @@ function _shouldConstruct(Callback): boolean
 end
 
 local function createFiberFromTypeAndProps(ElementType, Key, PendingProps, _debugOwner, Value: number, p1)
-	-- upvalues: IndeterminateComponent (copy), Dev (copy), ResolveFunctionForHotReloadingFunction (copy), ClassComponent (copy), ResolveClassForHotReloadingFunction (copy), HostComponent (copy), ReactFragmentType (copy), Callback2 (ref), ReactDebugTracingModeType (copy), Mode (copy), DebugTracingMode (copy), ReactStrictModeType (copy), StrictMode (copy), ReactProfilerType (copy), Callback (ref), ReactSuspenseType (copy), Callback1 (ref), ReactOffscreenType (copy), Callback3 (ref), ReactLegacyHiddenType (copy), Callback4 (ref), ReactProviderType (copy), ContextProvider (copy), ReactContextType (copy), ContextConsumer (copy), ReactForwardRefType (copy), ForwardRef (copy), ResolveForwardRefForHotReloadingFunction (copy), ReactMemoType (copy), MemoComponent (copy), ReactLazyType (copy), LazyComponent (copy), Object (copy), InspectFunction (copy), GetComponentNameFunction (copy), Array (copy), ReactElementType (copy), InvariantFunction (copy), createFiber (copy)
+	-- upvalues: IndeterminateComponent (copy), DEV (copy), ResolveFunctionForHotReloadingFunction (copy), ClassComponent (copy), ResolveClassForHotReloadingFunction (copy), HostComponent (copy), REACTFRAGMENTTYPE (copy), Callback2 (ref), REACTDEBUGTRACINGMODETYPE (copy), Mode (copy), DebugTracingMode (copy), REACTSTRICTMODETYPE (copy), StrictMode (copy), REACTPROFILERTYPE (copy), Callback (ref), REACTSUSPENSETYPE (copy), Callback1 (ref), REACTOFFSCREENTYPE (copy), Callback3 (ref), REACTLEGACYHIDDENTYPE (copy), Callback4 (ref), REACTPROVIDERTYPE (copy), ContextProvider (copy), REACTCONTEXTTYPE (copy), ContextConsumer (copy), REACTFORWARDREFTYPE (copy), ForwardRef (copy), ResolveForwardRefForHotReloadingFunction (copy), REACTMEMOTYPE (copy), MemoComponent (copy), REACTLAZYTYPE (copy), LazyComponent (copy), Object (copy), InspectFunction (copy), GetComponentNameFunction (copy), Array (copy), REACTELEMENTTYPE (copy), InvariantFunction (copy), createFiber (copy)
 	local Tag = IndeterminateComponent
 	local ElementType1 = ElementType
 	local ValueType = type(ElementType)
 	
 	if ValueType == "function" then
-		if Dev then
+		if DEV then
 			ElementType1 = ResolveFunctionForHotReloadingFunction(ElementType1)
 		end
 	elseif ValueType == "table" and ElementType.isReactComponent then
 		Tag = ClassComponent
 		
-		if Dev then
+		if DEV then
 			ElementType1 = ResolveClassForHotReloadingFunction(ElementType1)
 		end
 	elseif ValueType == "string" then
 		Tag = HostComponent
 	else
-		if ElementType == ReactFragmentType then
+		if ElementType == REACTFRAGMENTTYPE then
 			return Callback2(PendingProps.children, Value, p1, Key)
 		end
-		if ElementType == ReactDebugTracingModeType then
+		if ElementType == REACTDEBUGTRACINGMODETYPE then
 			Tag = Mode
 			Value = bit32.bor(Value, DebugTracingMode)
-		elseif ElementType == ReactStrictModeType then
+		elseif ElementType == REACTSTRICTMODETYPE then
 			Tag = Mode
 			Value = bit32.bor(Value, StrictMode)
 		else
-			if ElementType == ReactProfilerType then
+			if ElementType == REACTPROFILERTYPE then
 				return Callback(PendingProps, Value, p1, Key)
 			end
-			if ElementType == ReactSuspenseType then
+			if ElementType == REACTSUSPENSETYPE then
 				return Callback1(PendingProps, Value, p1, Key)
 			end
-			if ElementType == ReactOffscreenType then
+			if ElementType == REACTOFFSCREENTYPE then
 				return Callback3(PendingProps, Value, p1, Key)
 			end
-			if ElementType == ReactLegacyHiddenType then
+			if ElementType == REACTLEGACYHIDDENTYPE then
 				return Callback4(PendingProps, Value, p1, Key)
 			end
 			local Flag = false
@@ -168,23 +164,23 @@ local function createFiberFromTypeAndProps(ElementType, Key, PendingProps, _debu
 			if ValueType == "table" then
 				Typeof1 = ElementType["$$typeof"]
 				
-				if Typeof1 == ReactProviderType then
+				if Typeof1 == REACTPROVIDERTYPE then
 					Tag = ContextProvider
 					Flag = true
-				elseif Typeof1 == ReactContextType then
+				elseif Typeof1 == REACTCONTEXTTYPE then
 					Tag = ContextConsumer
 					Flag = true
-				elseif Typeof1 == ReactForwardRefType then
+				elseif Typeof1 == REACTFORWARDREFTYPE then
 					Tag = ForwardRef
 					
-					if Dev then
+					if DEV then
 						ElementType1 = ResolveForwardRefForHotReloadingFunction(ElementType1)
 					end
 					Flag = true
-				elseif Typeof1 == ReactMemoType then
+				elseif Typeof1 == REACTMEMOTYPE then
 					Tag = MemoComponent
 					Flag = true
-				elseif Typeof1 == ReactLazyType then
+				elseif Typeof1 == REACTLAZYTYPE then
 					Tag = LazyComponent
 					ElementType1 = nil
 					Flag = true
@@ -193,7 +189,7 @@ local function createFiberFromTypeAndProps(ElementType, Key, PendingProps, _debu
 			if not Flag then
 				local Text = ""
 				
-				if Dev then
+				if DEV then
 					if ElementType == nil or ValueType == "table" and #Object.keys(ElementType) == 0 then
 						Text ..= " You likely forgot to export your component from the file " .. "it's defined in, or you might have mixed up default and " .. "named imports."
 					elseif ElementType ~= nil and ValueType == "table" then
@@ -214,7 +210,7 @@ local function createFiberFromTypeAndProps(ElementType, Key, PendingProps, _debu
 					Formatted = "nil"
 				elseif Array.isArray(ElementType) then
 					Formatted = "array"
-				elseif ValueType == "table" and Typeof1 == ReactElementType then
+				elseif ValueType == "table" and Typeof1 == REACTELEMENTTYPE then
 					Formatted = string.format("<%s />", GetComponentNameFunction(ElementType.type) or "Unknown")
 					Text = " Did you accidentally export a JSX literal or Element instead of a component?"
 				else
@@ -226,7 +222,7 @@ local function createFiberFromTypeAndProps(ElementType, Key, PendingProps, _debu
 	end
 	local Fiber = createFiber(Tag, PendingProps, Key, Value, ElementType, ElementType1, nil, p1)
 	
-	if Dev then
+	if DEV then
 		Fiber._debugOwner = _debugOwner
 	end
 	return Fiber
@@ -237,32 +233,32 @@ Callback2 = function(Children, Mode, p1, Key)
 	return (createFiber(Fragment, Children, Key, Mode, nil, nil, nil, p1))
 end
 
-local function createFiberFromScope(ElementType, PendingProps, Mode, p1, Key)
+local function _(ElementType, PendingProps, Mode, p1, Key)
 	-- upvalues: createFiber (copy), ScopeComponent (copy)
 	return (createFiber(ScopeComponent, PendingProps, Key, Mode, ElementType, ElementType, nil, p1))
 end
 
 Callback = function(PendingProps, Value: number, p1, Key)
-	-- upvalues: Dev (copy), Console (copy), createFiber (copy), Profiler (copy), ProfileMode (copy), ReactProfilerType (copy), EnableProfilerTimer (copy)
-	if Dev and typeof(PendingProps.id) ~= "string" then
+	-- upvalues: DEV (copy), Console (copy), createFiber (copy), Profiler (copy), ProfileMode (copy), REACTPROFILERTYPE (copy), EnableProfilerTimer (copy)
+	if DEV and typeof(PendingProps.id) ~= "string" then
 		Console.error("Profiler must specify an \"id\" as a prop")
 	end
-	return (createFiber(Profiler, PendingProps, Key, bit32.bor(Value, ProfileMode), ReactProfilerType, ReactProfilerType, if EnableProfilerTimer then { effectDuration = 0, passiveEffectDuration = 0 } else nil, p1))
+	return (createFiber(Profiler, PendingProps, Key, bit32.bor(Value, ProfileMode), REACTPROFILERTYPE, REACTPROFILERTYPE, if EnableProfilerTimer then { effectDuration = 0, passiveEffectDuration = 0 } else nil, p1))
 end
 
 Callback1 = function(PendingProps, Mode, p1, Key)
-	-- upvalues: createFiber (copy), SuspenseComponent (copy), ReactSuspenseType (copy)
-	return (createFiber(SuspenseComponent, PendingProps, Key, Mode, ReactSuspenseType, ReactSuspenseType, nil, p1))
+	-- upvalues: createFiber (copy), SuspenseComponent (copy), REACTSUSPENSETYPE (copy)
+	return (createFiber(SuspenseComponent, PendingProps, Key, Mode, REACTSUSPENSETYPE, REACTSUSPENSETYPE, nil, p1))
 end
 
 Callback3 = function(PendingProps, Mode, p1, Key)
-	-- upvalues: createFiber (copy), OffscreenComponent (copy), ReactOffscreenType (copy), Dev (copy)
-	return (createFiber(OffscreenComponent, PendingProps, Key, Mode, ReactOffscreenType, if Dev then ReactOffscreenType else nil, nil, p1))
+	-- upvalues: createFiber (copy), OffscreenComponent (copy), REACTOFFSCREENTYPE (copy), DEV (copy)
+	return (createFiber(OffscreenComponent, PendingProps, Key, Mode, REACTOFFSCREENTYPE, if DEV then REACTOFFSCREENTYPE else nil, nil, p1))
 end
 
 Callback4 = function(PendingProps, Mode, p1, Key)
-	-- upvalues: createFiber (copy), LegacyHiddenComponent (copy), ReactLegacyHiddenType (copy), Dev (copy)
-	return (createFiber(LegacyHiddenComponent, PendingProps, Key, Mode, ReactLegacyHiddenType, if Dev then ReactLegacyHiddenType else nil, nil, p1))
+	-- upvalues: createFiber (copy), LegacyHiddenComponent (copy), REACTLEGACYHIDDENTYPE (copy), DEV (copy)
+	return (createFiber(LegacyHiddenComponent, PendingProps, Key, Mode, REACTLEGACYHIDDENTYPE, if DEV then REACTLEGACYHIDDENTYPE else nil, nil, p1))
 end
 
 return {
@@ -270,7 +266,7 @@ return {
 		return type(Callback) == "function"
 	end,
 	resolveLazyComponentTag = function(p1)
-		-- upvalues: FunctionComponent (copy), ClassComponent (copy), ReactForwardRefType (copy), ForwardRef (copy), ReactMemoType (copy), MemoComponent (copy), IndeterminateComponent (copy)
+		-- upvalues: FunctionComponent (copy), ClassComponent (copy), REACTFORWARDREFTYPE (copy), ForwardRef (copy), REACTMEMOTYPE (copy), MemoComponent (copy), IndeterminateComponent (copy)
 		local ValueType = typeof(p1)
 		
 		if ValueType == "function" then
@@ -282,22 +278,22 @@ return {
 			end
 			local Typeof1 = p1["$$typeof"]
 			
-			if Typeof1 == ReactForwardRefType then
+			if Typeof1 == REACTFORWARDREFTYPE then
 				return ForwardRef
-			elseif Typeof1 == ReactMemoType then
+			elseif Typeof1 == REACTMEMOTYPE then
 				return MemoComponent
 			end
 		end
 		return IndeterminateComponent
 	end,
 	createWorkInProgress = function(Alternate, PendingProps)
-		-- upvalues: createFiber (copy), Dev (copy), ReactFeatureFlags (copy), NoFlags (copy), EnableProfilerTimer (copy), StaticMask (copy), IndeterminateComponent (copy), FunctionComponent (copy), SimpleMemoComponent (copy), ResolveFunctionForHotReloadingFunction (copy), ClassComponent (copy), ResolveClassForHotReloadingFunction (copy), ForwardRef (copy), ResolveForwardRefForHotReloadingFunction (copy)
+		-- upvalues: createFiber (copy), DEV (copy), ReactFeatureFlags (copy), NoFlags (copy), EnableProfilerTimer (copy), StaticMask (copy), IndeterminateComponent (copy), FunctionComponent (copy), SimpleMemoComponent (copy), ResolveFunctionForHotReloadingFunction (copy), ClassComponent (copy), ResolveClassForHotReloadingFunction (copy), ForwardRef (copy), ResolveForwardRefForHotReloadingFunction (copy)
 		local Alternate1 = Alternate.alternate
 		
 		if Alternate1 == nil then
 			Alternate1 = createFiber(Alternate.tag, PendingProps, Alternate.key, Alternate.mode, Alternate.elementType, Alternate.type, Alternate.stateNode)
 			
-			if Dev then
+			if DEV then
 				Alternate1._debugID = Alternate._debugID
 				Alternate1._debugSource = Alternate._debugSource
 				Alternate1._debugOwner = Alternate._debugOwner
@@ -384,7 +380,7 @@ return {
 			Alternate1.selfBaseDuration = Alternate.selfBaseDuration
 			Alternate1.treeBaseDuration = Alternate.treeBaseDuration
 		end
-		if Dev then
+		if DEV then
 			Alternate1._debugNeedsRemount = Alternate._debugNeedsRemount
 			
 			if Alternate1.tag == IndeterminateComponent or Alternate1.tag == FunctionComponent or Alternate1.tag == SimpleMemoComponent then
@@ -463,10 +459,10 @@ return {
 	end,
 	createFiberFromTypeAndProps = createFiberFromTypeAndProps,
 	createFiberFromElement = function(p1, p2, p3, p4)
-		-- upvalues: Dev (copy), ReactFeatureFlags (copy), createFiberFromTypeAndProps (copy)
-		local FiberFromTypeAndProps = createFiberFromTypeAndProps(p1.type, if ReactFeatureFlags.fixStableKeyMutation and p4 ~= nil then p4 else p1.key, p1.props, if Dev then p1._owner else nil, p2, p3)
+		-- upvalues: DEV (copy), ReactFeatureFlags (copy), createFiberFromTypeAndProps (copy)
+		local FiberFromTypeAndProps = createFiberFromTypeAndProps(p1.type, if ReactFeatureFlags.fixStableKeyMutation and p4 ~= nil then p4 else p1.key, p1.props, if DEV then p1._owner else nil, p2, p3)
 		
-		if Dev then
+		if DEV then
 			FiberFromTypeAndProps._debugSource = p1._source
 			FiberFromTypeAndProps._debugOwner = p1._owner
 		end
@@ -479,8 +475,8 @@ return {
 	end,
 	createFiberFromSuspense = Callback1,
 	createFiberFromSuspenseList = function(PendingProps, Mode, p1, Key)
-		-- upvalues: createFiber (copy), SuspenseListComponent (copy), ReactSuspenseListType (copy), Dev (copy)
-		return (createFiber(SuspenseListComponent, PendingProps, Key, Mode, ReactSuspenseListType, if Dev then ReactSuspenseListType else nil, nil, p1))
+		-- upvalues: createFiber (copy), SuspenseListComponent (copy), REACTSUSPENSELISTTYPE (copy), DEV (copy)
+		return (createFiber(SuspenseListComponent, PendingProps, Key, Mode, REACTSUSPENSELISTTYPE, if DEV then REACTSUSPENSELISTTYPE else nil, nil, p1))
 	end,
 	createFiberFromOffscreen = Callback3,
 	createFiberFromLegacyHidden = Callback4,

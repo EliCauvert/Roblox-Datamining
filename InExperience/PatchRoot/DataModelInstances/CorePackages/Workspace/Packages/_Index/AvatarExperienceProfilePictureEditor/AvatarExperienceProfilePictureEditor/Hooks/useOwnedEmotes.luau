@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local EditProfileImageAnalyticsModule = require(AvatarExperienceProfilePictureEditor.Analytics.EditProfileImageAnalytics)
 local AvatarEditorService = game:GetService("AvatarEditorService")
 
-local function getEmoteLabel(p1) --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	local Name = p1.Name or p1.name
 	
 	return if typeof(Name) == "string" and Name ~= "" then Name else ""
 end
 
 local function getCurrentPageItems(Pages)
-	-- upvalues: getEmoteLabel (copy)
 	local List = {}
 	
-	for _, Value in Pages:GetCurrentPage() do
+	for _, value in Pages:GetCurrentPage() do
+		local Name = value.Name or value.name
 		table.insert(List, {
-			id = tostring(Value.AssetId),
-			label = getEmoteLabel(Value)
+			id = tostring(value.AssetId),
+			label = if typeof(Name) == "string" and Name ~= "" then Name else ""
 		})
 	end
 	return List
@@ -42,8 +39,8 @@ return function()
 		-- upvalues: UseStateResult2 (copy), CryoModule (upval)
 		UseStateResult2(function(List)
 			-- upvalues: Id (copy), CryoModule (upval), p1 (copy)
-			for _, Value in List do
-				if Value.id == Id then
+			for _, value in List do
+				if value.id == Id then
 					return List
 				end
 			end
@@ -59,8 +56,8 @@ return function()
 		UseStateResult2_3(false)
 		UseStateResult2_4(false)
 		UseStateResult2_5(false)
-		UseStateResult2_6(function(A: number): number
-			return A + 1
+		UseStateResult2_6(function(p2: number): number
+			return p2 + 1
 		end)
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function()
@@ -88,10 +85,14 @@ return function()
 						return CryoModule.List.join(p2, Result)
 					end)
 					UseStateResult2_3(not Current.IsFinished)
+					
+					return
 				else
 					UseStateResult2_5(true)
 				end
 			end)
+			
+			return
 		end
 	end, {})
 	ReactModule.useEffect(function()

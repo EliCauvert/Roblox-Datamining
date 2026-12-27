@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local ContentProvider = game:GetService("ContentProvider")
 local GuiService = game:GetService("GuiService")
@@ -19,7 +16,7 @@ end)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local GetFStringVNGWebshopUrlFunction = SharedFlagsModule.GetFStringVNGWebshopUrl
 
-local function isInExperienceBuyRobuxRoutingEnabled() --[[ Line: 21 | Recovered 4 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: SharedFlagsModule (copy)
 	return SharedFlagsModule.FFlagEnableBuyRobuxNewRouting and SharedFlagsModule.FFlagEnableBuyRobuxNewRoutingInExperience
 end
@@ -28,12 +25,12 @@ local UrlBuilder = require(Parent.PurchasePromptDeps).UrlBuilder.UrlBuilder
 local Replaced = string.gsub(ContentProvider.BaseUrl:lower(), "/m.", "/www.")
 
 local function addContextToUrl(Text: string, List): string
-	for i, Value in List do
-		if Value then
+	for i, value in List do
+		if value then
 			if Text:find("?") then
-				Text ..= ("&%s=%s"):format(i, Value)
+				Text ..= ("&%s=%s"):format(i, value)
 			else
-				Text ..= ("?%s=%s"):format(i, Value)
+				Text ..= ("?%s=%s"):format(i, value)
 			end
 		end
 	end
@@ -42,60 +39,66 @@ end
 
 return {
 	new = function()
-		-- upvalues: PurchaseFlowModule (copy), GuiService (copy), Replaced (copy), SharedFlagsModule (copy), Parent (copy), addContextToUrl (copy), Base64Module (copy), UrlBuilder (copy), HttpService (copy), ConstantsModule (copy), BrowserService (copy), MarketplaceService (copy), PlatformService (ref), GetFStringVNGWebshopUrlFunction (copy), isInExperienceBuyRobuxRoutingEnabled (copy)
-		local T = {}
-		setmetatable(T, {
+		-- upvalues: PurchaseFlowModule (copy), GuiService (copy), Replaced (copy), SharedFlagsModule (copy), Parent (copy), addContextToUrl (copy), Base64Module (copy), UrlBuilder (copy), HttpService (copy), ConstantsModule (copy), BrowserService (copy), MarketplaceService (copy), PlatformService (ref), GetFStringVNGWebshopUrlFunction (copy)
+		local t = {}
+		setmetatable(t, {
 			__tostring = function(): string
 				return "Service(PlatformInterface)"
 			end
 		})
 		
-		function T.startRobuxUpsellWebByFlow(LargeRobuxUpsell, ProductId)
-			-- upvalues: PurchaseFlowModule (upval), GuiService (upval), Replaced (upval), SharedFlagsModule (upval), Parent (upval), isInExperienceBuyRobuxRoutingEnabled (upval)
+		function t.startRobuxUpsellWebByFlow(LargeRobuxUpsell, ProductId)
+			-- upvalues: PurchaseFlowModule (upval), GuiService (upval), Replaced (upval), SharedFlagsModule (upval), Parent (upval)
 			if LargeRobuxUpsell == PurchaseFlowModule.RobuxUpsellV2 or LargeRobuxUpsell == PurchaseFlowModule.LargeRobuxUpsell then
 				GuiService:OpenBrowserWindow(("%supgrades/paymentmethods?ap=%s"):format(Replaced, ProductId))
 				
 				return
 			end
-			if isInExperienceBuyRobuxRoutingEnabled() then
+			if SharedFlagsModule.FFlagEnableBuyRobuxNewRouting and SharedFlagsModule.FFlagEnableBuyRobuxNewRoutingInExperience then
 				require(Parent.BuyRobuxInExperience).openBuyRobux({ productId = ProductId }, function(Url)
 					-- upvalues: GuiService (upval)
 					GuiService:OpenBrowserWindow(Url)
 				end, "PurchasePrompt.startRobuxUpsellWebByFlow")
+				
+				return
 			else
 				GuiService:OpenBrowserWindow(("%sUpgrades/Robux.aspx?product_id=%s"):format(Replaced, ProductId))
 			end
 		end
 		
-		function T.startRobuxUpsellWebByFlowWithContext(p1, LargeRobuxUpsell, ProductId)
-			-- upvalues: PurchaseFlowModule (upval), SharedFlagsModule (upval), Parent (upval), GuiService (upval), Replaced (upval), addContextToUrl (upval), isInExperienceBuyRobuxRoutingEnabled (upval)
+		function t.startRobuxUpsellWebByFlowWithContext(p1, LargeRobuxUpsell, ProductId)
+			-- upvalues: PurchaseFlowModule (upval), SharedFlagsModule (upval), Parent (upval), GuiService (upval), Replaced (upval), addContextToUrl (upval)
 			local IsLargeRobuxUpsellMatch: boolean = LargeRobuxUpsell == PurchaseFlowModule.RobuxUpsellV2 or LargeRobuxUpsell == PurchaseFlowModule.LargeRobuxUpsell
 			
-			if isInExperienceBuyRobuxRoutingEnabled() and not IsLargeRobuxUpsellMatch then
+			if SharedFlagsModule.FFlagEnableBuyRobuxNewRouting and SharedFlagsModule.FFlagEnableBuyRobuxNewRoutingInExperience and not IsLargeRobuxUpsellMatch then
 				require(Parent.BuyRobuxInExperience).openBuyRobux({ productId = ProductId, analyticId = p1.analyticId }, function(Url)
 					-- upvalues: GuiService (upval)
 					GuiService:OpenBrowserWindow(Url)
 				end, "PurchasePrompt.startRobuxUpsellWebByFlowWithContext")
+				
+				return
 			else
 				GuiService:OpenBrowserWindow((addContextToUrl(if IsLargeRobuxUpsellMatch then ("%supgrades/paymentmethods?ap=%s"):format(Replaced, ProductId) else ("%sUpgrades/Robux.aspx?product_id=%s"):format(Replaced, ProductId), p1)))
 			end
 		end
 		
-		function T.openSecuritySettings(p1)
+		function t.openSecuritySettings(p1)
 			-- upvalues: Base64Module (upval), Replaced (upval), GuiService (upval)
 			if p1 then
 				GuiService:OpenBrowserWindow((("%smy/account?challenge=%s#!/security"):format(Replaced, (Base64Module.Encode(p1)))))
+				
+				return
 			else
 				GuiService:OpenBrowserWindow((("%smy/account#!/security"):format(Replaced)))
 			end
 		end
 		
-		function T.openTermsOfUse()
+		function t.openTermsOfUse()
 			-- upvalues: UrlBuilder (upval), GuiService (upval)
 			GuiService:OpenBrowserWindow((UrlBuilder.static.about.terms()))
 		end
 		
-		function T.openTermsOfUseDMCCA()
+		function t.openTermsOfUseDMCCA()
 			-- upvalues: HttpService (upval), ConstantsModule (upval), BrowserService (upval)
 			BrowserService:SendCommand((HttpService:JSONEncode({
 				command = "open",
@@ -103,21 +106,23 @@ return {
 			})))
 		end
 		
-		function T.openRobuxStore()
-			-- upvalues: SharedFlagsModule (upval), Parent (upval), GuiService (upval), Replaced (upval), isInExperienceBuyRobuxRoutingEnabled (upval)
-			if isInExperienceBuyRobuxRoutingEnabled() then
+		function t.openRobuxStore()
+			-- upvalues: SharedFlagsModule (upval), Parent (upval), GuiService (upval), Replaced (upval)
+			if SharedFlagsModule.FFlagEnableBuyRobuxNewRouting and SharedFlagsModule.FFlagEnableBuyRobuxNewRoutingInExperience then
 				require(Parent.BuyRobuxInExperience).openBuyRobux({}, function(Url)
 					-- upvalues: GuiService (upval)
 					GuiService:OpenBrowserWindow(Url)
 				end, "PurchasePrompt.openRobuxStore")
+				
+				return
 			else
 				GuiService:OpenBrowserWindow(("%sUpgrades/Robux.aspx"):format(Replaced))
 			end
 		end
 		
-		function T.openRobuxStoreWithContext(p1, ProductId)
-			-- upvalues: SharedFlagsModule (upval), Parent (upval), GuiService (upval), Replaced (upval), addContextToUrl (upval), isInExperienceBuyRobuxRoutingEnabled (upval)
-			if isInExperienceBuyRobuxRoutingEnabled() then
+		function t.openRobuxStoreWithContext(p1, ProductId)
+			-- upvalues: SharedFlagsModule (upval), Parent (upval), GuiService (upval), Replaced (upval), addContextToUrl (upval)
+			if SharedFlagsModule.FFlagEnableBuyRobuxNewRouting and SharedFlagsModule.FFlagEnableBuyRobuxNewRoutingInExperience then
 				require(Parent.BuyRobuxInExperience).openBuyRobux({ productId = ProductId, analyticId = p1.analyticId }, function(Url)
 					-- upvalues: GuiService (upval)
 					GuiService:OpenBrowserWindow(Url)
@@ -133,27 +138,27 @@ return {
 			GuiService:OpenBrowserWindow((addContextToUrl(SUpgradesName, p1)))
 		end
 		
-		function T.openPaymentsPageWithContext(p1, p2)
+		function t.openPaymentsPageWithContext(p1, p2)
 			-- upvalues: Replaced (upval), addContextToUrl (upval), GuiService (upval)
 			GuiService:OpenBrowserWindow((addContextToUrl(("%supgrades/paymentmethods?ap=%s"):format(Replaced, p2), p1)))
 		end
 		
-		function T.promptNativePurchaseWithLocalPlayer(ProductId)
+		function t.promptNativePurchaseWithLocalPlayer(ProductId)
 			-- upvalues: MarketplaceService (upval)
 			return MarketplaceService:PromptNativePurchaseWithLocalPlayer(ProductId)
 		end
 		
-		function T.promptNativePurchase(Player, ProductId)
+		function t.promptNativePurchase(Player, ProductId)
 			-- upvalues: MarketplaceService (upval)
 			return MarketplaceService:PromptNativePurchase(Player, ProductId)
 		end
 		
-		function T.beginPlatformStorePurchase(p1)
+		function t.beginPlatformStorePurchase(p1)
 			-- upvalues: PlatformService (upval)
 			return PlatformService:BeginPlatformStorePurchase(p1)
 		end
 		
-		function T.openVngStore(Url)
+		function t.openVngStore(Url)
 			-- upvalues: GetFStringVNGWebshopUrlFunction (upval), GuiService (upval)
 			if not Url or Url == "" then
 				Url = GetFStringVNGWebshopUrlFunction()
@@ -161,6 +166,6 @@ return {
 			GuiService:OpenBrowserWindow(Url)
 		end
 		
-		return T
+		return t
 	end
 }

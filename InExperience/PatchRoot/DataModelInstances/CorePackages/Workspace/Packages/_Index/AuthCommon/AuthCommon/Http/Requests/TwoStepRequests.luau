@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local HttpService = game:GetService("HttpService")
 local Url = require(Parent.Http).Url
@@ -53,10 +50,6 @@ return {
 			} else nil
 		})
 		
-		if AppFeaturePolicies.getUseSingleSignOn() and AppFeaturePolicies.getLinkedAuthEndpointsEnabled() then
-			return ConsoleAuthRequestWrapperFunction(Callback, Formatted, "POST", { maxRetryCount = 0, postBody = Json })
-		else
-			return Callback(Formatted, "POST", { maxRetryCount = 0, postBody = Json })
-		end
+		return if AppFeaturePolicies.getUseSingleSignOn() and AppFeaturePolicies.getLinkedAuthEndpointsEnabled() then ConsoleAuthRequestWrapperFunction(Callback, Formatted, "POST", { maxRetryCount = 0, postBody = Json }) else Callback(Formatted, "POST", { maxRetryCount = 0, postBody = Json })
 	end
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local ShareSheet = script:FindFirstAncestor("ShareSheet")
+﻿local ShareSheet = script:FindFirstAncestor("ShareSheet")
 local Parent = ShareSheet.Parent
 local DataHydrationUtilsModule = require(Parent.DataHydration.DataHydrationUtils)
 local FriendsModule = require(Parent.DataHydration.Friends)
@@ -36,17 +33,17 @@ local function createFriendsSearchRecipientList(Query)
 		}):andThen(function(Result)
 			-- upvalues: Cursor (copy), Signal (upval), Signal2 (upval), ListRecipientsStatusModule (upval)
 			local Copy = if Cursor then table.clone(Signal(false).userIds) else {}
-			local T = {}
+			local t = {}
 			
-			for _, Value in Copy do
-				T[Value] = true
+			for _, value in Copy do
+				t[value] = true
 			end
 			if Result and Result.PageItems then
-				for _, PageItem in Result.PageItems do
-					local Text = tostring(PageItem.id)
+				for _, pageItem in Result.PageItems do
+					local Text = tostring(pageItem.id)
 					
-					if Text ~= "-1" and not T[Text] then
-						T[Text] = true
+					if Text ~= "-1" and not t[Text] then
+						t[Text] = true
 						table.insert(Copy, Text)
 					end
 				end
@@ -98,9 +95,9 @@ return function()
 			local UserIds = {}
 			
 			if AllFriendsResult ~= nil then
-				for _, Friend in AllFriendsResult.friends do
-					if Friend.id ~= "-1" then
-						table.insert(UserIds, Friend.id)
+				for _, friend in AllFriendsResult.friends do
+					if friend.id ~= "-1" then
+						table.insert(UserIds, friend.id)
 					end
 				end
 			end

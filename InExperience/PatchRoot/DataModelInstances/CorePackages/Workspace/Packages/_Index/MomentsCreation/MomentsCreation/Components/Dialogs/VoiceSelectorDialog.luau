@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -32,7 +29,7 @@ local _ = require(MomentsCreation.Components.Voice.voiceCatalog)
 local Speaker = BuilderIconsModule.Icon.Speaker
 local PlaySmall = BuilderIconsModule.Icon.PlaySmall
 local SnapPoints = { 0.9 }
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
@@ -41,26 +38,6 @@ local function VoiceRow(Frame)
 	-- upvalues: ReactModule (copy), View (copy), Loading (copy), IconSize (copy), IconButton (copy), PlaySmall (copy), ButtonVariant (copy), InputSize (copy), Icon (copy), Speaker (copy), Text (copy)
 	local Id = Frame.voice.id
 	local OnAuditionFunction = Frame.onAudition
-	local Element = if OnAuditionFunction == nil then nil elseif Frame.isAuditioning then ReactModule.createElement(View, {
-		tag = "align-x-center align-y-center size-800-800",
-		LayoutOrder = 2
-	}, {
-		Spinner = ReactModule.createElement(Loading, {
-			size = IconSize.Small,
-			testId = `voice-audition-loading-{Id}`
-		})
-	}) else ReactModule.createElement(IconButton, {
-		isCircular = true,
-		LayoutOrder = 2,
-		icon = PlaySmall,
-		variant = ButtonVariant.Standard,
-		size = InputSize.Small,
-		onActivated = function()
-			-- upvalues: OnAuditionFunction (copy), Id (copy)
-			OnAuditionFunction(Id)
-		end,
-		testId = `voice-audition-{Id}`
-	})
 	
 	return ReactModule.createElement(View, {
 		tag = "row align-y-center gap-medium size-full-0 auto-y padding-y-small radius-medium",
@@ -88,12 +65,31 @@ local function VoiceRow(Frame)
 				Text = Frame.voice.name
 			})
 		}),
-		Play = Element
+		Play = if OnAuditionFunction == nil then nil elseif Frame.isAuditioning then ReactModule.createElement(View, {
+			tag = "align-x-center align-y-center size-800-800",
+			LayoutOrder = 2
+		}, {
+			Spinner = ReactModule.createElement(Loading, {
+				size = IconSize.Small,
+				testId = `voice-audition-loading-{Id}`
+			})
+		}) else ReactModule.createElement(IconButton, {
+			isCircular = true,
+			LayoutOrder = 2,
+			icon = PlaySmall,
+			variant = ButtonVariant.Standard,
+			size = InputSize.Small,
+			onActivated = function()
+				-- upvalues: OnAuditionFunction (copy), Id (copy)
+				OnAuditionFunction(Id)
+			end,
+			testId = `voice-audition-{Id}`
+		})
 	})
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UseDefaultFocusBehaviorFunction (copy), UseLastInputModeFunction (copy), SignalsModule (copy), SignalsReactModule (copy), VoiceRow (copy), Sheet (copy), DialogSize (copy), SnapPoints (copy), Text (copy), View (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), UseLastInputModeFunction (copy), SignalsModule (copy), SignalsReactModule (copy), VoiceRow (copy), Sheet (copy), DialogSize (copy), SnapPoints (copy), Text (copy), View (copy)
 	local OnSelect = p1.onSelect
 	local OnAudition = p1.onAudition
 	local OnCloseFunction = p1.onClose
@@ -102,7 +98,7 @@ return function(p1)
 		isAutoFocusRoot = true,
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		eventMap = Map,
+		eventMap = EventMap,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCloseFunction (copy)
 			return {
@@ -124,13 +120,13 @@ return function(p1)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.getAuditioningVoiceId or UseMemoResult)
 	local Elements = {}
 	
-	for LayoutOrder, Voice in p1.voices do
-		Elements[`Voice_{Voice.id}`] = ReactModule.createElement(VoiceRow, {
-			voice = Voice,
+	for LayoutOrder, voice in p1.voices do
+		Elements[`Voice_{voice.id}`] = ReactModule.createElement(VoiceRow, {
+			voice = voice,
 			onSelect = OnSelect,
 			onAudition = OnAudition,
-			isAuditioning = UseSignalStateResult == Voice.id,
-			focusRef = if Voice.id == p1.selectedVoiceId then UseDefaultFocusBehaviorResult else nil,
+			isAuditioning = UseSignalStateResult == voice.id,
+			focusRef = if voice.id == p1.selectedVoiceId then UseDefaultFocusBehaviorResult else nil,
 			LayoutOrder = LayoutOrder
 		})
 	end

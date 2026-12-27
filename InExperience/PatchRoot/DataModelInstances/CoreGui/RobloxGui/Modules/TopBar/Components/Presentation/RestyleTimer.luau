@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Chrome = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Chrome
 local Stores = require(CorePackages.Workspace.Packages.CoreGuiCommon).Stores
 local ReactModule = require(CorePackages.Packages.React)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local CryoModule = require(Parent.Cryo)
@@ -39,14 +36,10 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), p1 (copy), CryoModule (upval)
-		if UseStateResult then
-			return CryoModule.List.filter(p1.captures, function(p2): boolean
-				-- upvalues: UseStateResult (upval)
-				return p2.CaptureType == UseStateResult
-			end)
-		else
-			return p1.captures
-		end
+		return if UseStateResult then CryoModule.List.filter(p1.captures, function(p2): boolean
+			-- upvalues: UseStateResult (upval)
+			return p2.CaptureType == UseStateResult
+		end) else p1.captures
 	end, { p1.captures, UseStateResult })
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseRefResult (copy), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval)
@@ -60,49 +53,11 @@ return function(p1)
 		p1.onCaptureSelected(p2)
 	end, { p1.onCaptureSelected })
 	local ReframeBadgeLabel = if FFlagMomentsReframeToolModule then UseCreationFlowStringsModuleResult.ReframeBadgeLabel else nil
-	local ReframeBadgeLabels = { p1.selectedCapture, UseCallbackResult }
+	local List = { p1.selectedCapture, UseCallbackResult }
 	
 	if FFlagMomentsReframeToolModule then
-		table.insert(ReframeBadgeLabels, ReframeBadgeLabel)
+		table.insert(List, ReframeBadgeLabel)
 	end
-	local UseCallbackResult1 = UseCallbackFunction(function(Capture, _)
-		-- upvalues: ReactModule (upval), CaptureItemModule (upval), UseCallbackResult (copy), p1 (copy), ReframeBadgeLabel (copy)
-		return ReactModule.createElement(CaptureItemModule, {
-			zIndex = 1,
-			capture = Capture,
-			onActivated = UseCallbackResult,
-			selected = p1.selectedCapture == Capture,
-			dmrTagLabel = ReframeBadgeLabel
-		})
-	end, ReframeBadgeLabels)
-	local UseCallbackResult2 = UseCallbackFunction(function()
-		-- upvalues: ReactModule (upval), View (upval), Text (upval), UseCreationFlowStringsModuleResult (copy)
-		return ReactModule.createElement(View, { tag = "shrink size-full-full" }, {
-			EmptyState = ReactModule.createElement(Text, {
-				tag = "position-top-center anchor-top-center auto-xy padding-large text-body-medium text-align-x-center text-align-y-center content-action-emphasis",
-				Text = UseCreationFlowStringsModuleResult.GeneralEmptyStateText
-			})
-		})
-	end, { UseCreationFlowStringsModuleResult })
-	local UseCallbackResult3 = UseCallbackFunction(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(nil)
-	end, {})
-	local UseCallbackResult4 = UseCallbackFunction(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Enum.CaptureType.Screenshot)
-	end, {})
-	local UseCallbackResult5 = UseCallbackFunction(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Enum.CaptureType.Video)
-	end, {})
-	local UseCallbackResult6 = UseCallbackFunction(function()
-		-- upvalues: p1 (copy)
-		if p1.onShowMore then
-			p1.onShowMore()
-		end
-	end, { p1.onShowMore })
-	
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center align-y-bottom shrink gap-large position-bottom-center anchor-bottom-center size-full-0 auto-y",
 		LayoutOrder = p1.layoutOrder,
@@ -122,7 +77,10 @@ return function(p1)
 			AllChip = ReactModule.createElement(Chip, {
 				LayoutOrder = 1,
 				isChecked = UseStateResult == nil,
-				onActivated = UseCallbackResult3,
+				onActivated = UseCallbackFunction(function()
+					-- upvalues: UseStateResult2 (copy)
+					UseStateResult2(nil)
+				end, {}),
 				size = FoundationModule.Enums.ChipSize.Small,
 				text = UseCreationFlowStringsModuleResult.GeneralAllChipLabel
 			}),
@@ -130,7 +88,10 @@ return function(p1)
 				LayoutOrder = 2,
 				isChecked = UseStateResult == Enum.CaptureType.Screenshot,
 				leading = Image,
-				onActivated = UseCallbackResult4,
+				onActivated = UseCallbackFunction(function()
+					-- upvalues: UseStateResult2 (copy)
+					UseStateResult2(Enum.CaptureType.Screenshot)
+				end, {}),
 				size = FoundationModule.Enums.ChipSize.Small,
 				text = UseCreationFlowStringsModuleResult.GeneralPhotosChipLabel
 			}),
@@ -138,7 +99,10 @@ return function(p1)
 				LayoutOrder = 3,
 				isChecked = UseStateResult == Enum.CaptureType.Video,
 				leading = VideoCamera,
-				onActivated = UseCallbackResult5,
+				onActivated = UseCallbackFunction(function()
+					-- upvalues: UseStateResult2 (copy)
+					UseStateResult2(Enum.CaptureType.Video)
+				end, {}),
 				size = FoundationModule.Enums.ChipSize.Small,
 				text = UseCreationFlowStringsModuleResult.GeneralVideosChipLabel
 			})
@@ -161,10 +125,32 @@ return function(p1)
 					minItemWidth = 100
 				},
 				items = UseMemoResult,
-				onShowMoreCallback = UseCallbackResult6,
+				onShowMoreCallback = UseCallbackFunction(function()
+					-- upvalues: p1 (copy)
+					if p1.onShowMore then
+						p1.onShowMore()
+					end
+				end, { p1.onShowMore }),
 				padding = { bottom = UDim.new(0, UseTokensResult.Padding.Large) },
-				renderEmptyState = UseCallbackResult2,
-				renderItem = UseCallbackResult1,
+				renderEmptyState = UseCallbackFunction(function()
+					-- upvalues: ReactModule (upval), View (upval), Text (upval), UseCreationFlowStringsModuleResult (copy)
+					return ReactModule.createElement(View, { tag = "shrink size-full-full" }, {
+						EmptyState = ReactModule.createElement(Text, {
+							tag = "position-top-center anchor-top-center auto-xy padding-large text-body-medium text-align-x-center text-align-y-center content-action-emphasis",
+							Text = UseCreationFlowStringsModuleResult.GeneralEmptyStateText
+						})
+					})
+				end, { UseCreationFlowStringsModuleResult }),
+				renderItem = UseCallbackFunction(function(Capture, _)
+					-- upvalues: ReactModule (upval), CaptureItemModule (upval), UseCallbackResult (copy), p1 (copy), ReframeBadgeLabel (copy)
+					return ReactModule.createElement(CaptureItemModule, {
+						zIndex = 1,
+						capture = Capture,
+						onActivated = UseCallbackResult,
+						selected = p1.selectedCapture == Capture,
+						dmrTagLabel = ReframeBadgeLabel
+					})
+				end, List),
 				shouldShowShowMoreButton = p1.hasMoreCaptures == true,
 				showMoreButtonText = UseCreationFlowStringsModuleResult.GeneralCtaShowMore
 			})

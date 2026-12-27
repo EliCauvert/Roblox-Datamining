@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
+﻿local CircularBufferModule = require(script.Parent.Parent.Parent.CircularBuffer)
 local SignalModule = require(script.Parent.Parent.Parent.Signal)
 local ChartHeaderNames = require(script.Parent.Parent.Parent.Constants).ServerJobsFormatting.ChartHeaderNames
 local Number: number? = tonumber(settings():GetFVariable("NewDevConsoleMaxGraphCount"))
-local Methods = {
+local config = {
 	[ChartHeaderNames[1]] = function(p1, p2): boolean
 		return p1.name < p2.name
 	end,
@@ -22,103 +19,105 @@ local Methods = {
 local MinOfTableModule = require(script.Parent.Parent.Parent.Util.minOfTable)
 local MaxOfTableModule = require(script.Parent.Parent.Parent.Util.maxOfTable)
 local GetClientReplicatorModule = require(script.Parent.Parent.Parent.Util.getClientReplicator)
-local Module = {}
-Module.__index = Module
+local ServerJobsDataModule = {}
+ServerJobsDataModule.__index = ServerJobsDataModule
 
-function Module.new()
-	-- upvalues: Module (copy), SignalModule (copy), ChartHeaderNames (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T._serverJobsUpdated = SignalModule.new()
-	T._serverJobsData = {}
-	T._sortedJobsData = {}
-	T._sortType = ChartHeaderNames[1]
-	T._lastUpdate = 0
-	T._isRunning = false
+function ServerJobsDataModule.new()
+	-- upvalues: ServerJobsDataModule (copy), SignalModule (copy), ChartHeaderNames (copy)
+	local t = {}
+	setmetatable(t, ServerJobsDataModule)
+	t._serverJobsUpdated = SignalModule.new()
+	t._serverJobsData = {}
+	t._sortedJobsData = {}
+	t._sortType = ChartHeaderNames[1]
+	t._lastUpdate = 0
+	t._isRunning = false
 	
-	return T
+	return t
 end
 
-function Module:setSortType(_sortType)
-	-- upvalues: Methods (copy)
-	if Methods[_sortType] then
+function ServerJobsDataModule:setSortType(_sortType)
+	-- upvalues: config (copy)
+	if config[_sortType] then
 		self._sortType = _sortType
-		table.sort(self._sortedJobsData, Methods[self._sortType])
+		table.sort(self._sortedJobsData, config[self._sortType])
+		
+		return
 	else
 		error(string.format("attempted to pass invalid sortType: %s", (tostring(_sortType))), 2)
 	end
 end
 
-function Module:getSortType()
+function ServerJobsDataModule:getSortType()
 	return self._sortType
 end
 
-function Module:Signal()
+function ServerJobsDataModule:Signal()
 	return self._serverJobsUpdated
 end
 
-function Module:getCurrentData()
+function ServerJobsDataModule:getCurrentData()
 	return self._sortedJobsData
 end
 
-function Module:updateServerJobsData(Jobs)
+function ServerJobsDataModule:updateServerJobsData(Jobs)
 	-- upvalues: CircularBufferModule (copy), Number (copy), MaxOfTableModule (copy), MinOfTableModule (copy)
 	self._lastUpdate = os.time()
 	
-	for Name, Job in pairs(Jobs) do
+	for Name, job in pairs(Jobs) do
 		if not self._serverJobsData[Name] then
 			local NewCircularBuffer = CircularBufferModule.new(Number)
-			NewCircularBuffer:push_back({ data = Job, time = self._lastUpdate })
-			self._serverJobsData[Name] = { max = Job, min = Job, dataSet = NewCircularBuffer }
+			NewCircularBuffer:push_back({ data = job, time = self._lastUpdate })
+			self._serverJobsData[Name] = { max = job, min = job, dataSet = NewCircularBuffer }
 			table.insert(self._sortedJobsData, { name = Name, dataStats = self._serverJobsData[Name] })
 			continue
 		end
-		local T = {}
+		local t = {}
 		
-		for i, Value in pairs(self._serverJobsData[Name].max) do
-			T[i] = Value
+		for i, value in pairs(self._serverJobsData[Name].max) do
+			t[i] = value
 		end
-		local T1 = {}
+		local t1 = {}
 		
-		for i1, Value1 in pairs(self._serverJobsData[Name].min) do
-			T1[i1] = Value1
+		for i1, value1 in pairs(self._serverJobsData[Name].min) do
+			t1[i1] = value1
 		end
-		local Push_backResult = self._serverJobsData[Name].dataSet:push_back({ data = Job, time = self._lastUpdate })
+		local Push_backResult = self._serverJobsData[Name].dataSet:push_back({ data = job, time = self._lastUpdate })
 		
 		if Push_backResult then
-			for i2, Entry in pairs(Push_backResult.data) do
-				if T[i2] == Entry then
+			for i2, entry in pairs(Push_backResult.data) do
+				if t[i2] == entry then
 					local IteratorResult = self._serverJobsData[Name].dataSet:iterator()
 					local Key = IteratorResult:next()
-					T[i2] = T1[i2]
+					t[i2] = t1[i2]
 					while Key do
-						T[i2] = Key.data[i2] < T[i2] and T[i2] or Key.data[i2]
+						t[i2] = Key.data[i2] < t[i2] and t[i2] or Key.data[i2]
 						Key = IteratorResult:next()
 					end
 				end
 			end
-			for i3, Entry1 in pairs(Push_backResult.data) do
-				if T1[i3] == Entry1 then
+			for i3, entry1 in pairs(Push_backResult.data) do
+				if t1[i3] == entry1 then
 					local IteratorResult = self._serverJobsData[Name].dataSet:iterator()
 					local Key = IteratorResult:next()
-					T1[i3] = T[i3]
+					t1[i3] = t[i3]
 					while Key do
-						T1[i3] = T1[i3] < Key.data[i3] and T1[i3] or Key.data[i3]
+						t1[i3] = t1[i3] < Key.data[i3] and t1[i3] or Key.data[i3]
 						Key = IteratorResult:next()
 					end
 				end
 			end
 		end
-		self._serverJobsData[Name].max = MaxOfTableModule(T, Job)
-		self._serverJobsData[Name].min = MinOfTableModule(T1, Job)
+		self._serverJobsData[Name].max = MaxOfTableModule(t, job)
+		self._serverJobsData[Name].min = MinOfTableModule(t1, job)
 	end
 end
 
-function Module:isRunning()
+function ServerJobsDataModule:isRunning()
 	return self._isRunning
 end
 
-function Module:start()
+function ServerJobsDataModule:start()
 	-- upvalues: GetClientReplicatorModule (copy)
 	local ClientReplicatorModule = GetClientReplicatorModule()
 	
@@ -137,7 +136,7 @@ function Module:start()
 	end
 end
 
-function Module:stop()
+function ServerJobsDataModule:stop()
 	if self._statsListenerConnection then
 		self._statsListenerConnection:Disconnect()
 		self._statsListenerConnection = nil
@@ -145,4 +144,4 @@ function Module:stop()
 	end
 end
 
-return Module
+return ServerJobsDataModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -85,6 +82,8 @@ function ExpandableTextArea.applyFit(p1, Y1)
 	
 	if Width then
 		Current.Size = UDim2.new(Width.Scale, Width.Offset, 0, NewY)
+		
+		return
 	else
 		Current.Size = UDim2.new(1, 0, 0, NewY)
 	end
@@ -240,9 +239,7 @@ end
 
 return RoactModule.forwardRef(function(p1, FrameRef)
 	-- upvalues: UseCursorByTypeModule (copy), CursorTypeModule (copy), CryoModule (copy), RoactModule (copy), ExpandableTextArea (copy)
-	local JoinResult = CryoModule.Dictionary.join(p1, {
+	return RoactModule.createElement(ExpandableTextArea, CryoModule.Dictionary.join(CryoModule.Dictionary.join(p1, {
 		selectionCursor = UseCursorByTypeModule(CursorTypeModule.RoundedRect)
-	})
-	
-	return RoactModule.createElement(ExpandableTextArea, CryoModule.Dictionary.join(JoinResult, { frameRef = FrameRef }))
+	}), { frameRef = FrameRef }))
 end)

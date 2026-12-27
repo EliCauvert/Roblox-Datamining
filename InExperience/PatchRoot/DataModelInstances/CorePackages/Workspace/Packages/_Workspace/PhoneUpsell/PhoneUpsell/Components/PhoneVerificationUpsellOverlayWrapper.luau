@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local ReactModule = require(Parent.React)
 local _ = require(PhoneUpsell.Components.PhoneVerificationUpsellOverlay)
@@ -14,14 +11,14 @@ local UIBloxModule = require(Parent.UIBlox)
 local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local FFlagFixUpsellVerificationToNavigateToOverlaysModule = require(PhoneUpsell.Flags.FFlagFixUpsellVerificationToNavigateToOverlays)
-local Methods = {
+local config = {
 	onSuccess = function() end,
 	closeUpsell = function() end
 }
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), Methods (copy), ReactModule (copy), ImageSetLabel (copy), Images (copy), FFlagFixUpsellVerificationToNavigateToOverlaysModule (copy), UseLocalizationFunction (copy), UpsellContainerModule (copy), CryoModule (copy), PhoneVerificationStatusOverlayModule (copy)
-	local MergePropsModuleResult = MergePropsModule(Methods, p1)
+	-- upvalues: MergePropsModule (copy), config (copy), ReactModule (copy), ImageSetLabel (copy), Images (copy), FFlagFixUpsellVerificationToNavigateToOverlaysModule (copy), UseLocalizationFunction (copy), UpsellContainerModule (copy), CryoModule (copy), PhoneVerificationStatusOverlayModule (copy)
+	local MergePropsModuleResult = MergePropsModule(config, p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local Element = ReactModule.createElement(ImageSetLabel, {
 		BackgroundTransparency = 1,
@@ -37,6 +34,8 @@ return function(p1)
 			if FFlagFixUpsellVerificationToNavigateToOverlaysModule then
 				MergePropsModuleResult.closeUpsell()
 				MergePropsModuleResult.onSuccess()
+				
+				return
 			else
 				MergePropsModuleResult.onSuccess()
 				MergePropsModuleResult.closeUpsell()

@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local EnumHelpersModule = require(script.Parent.Parent.EnumHelpers)
-local AssetTypeConfig = {
+﻿local EnumHelpersModule = require(script.Parent.Parent.EnumHelpers)
+local AssetTypeNumbers = {
 	ASSET_TYPE_INVALID = 0,
 	ASSET_TYPE_IMAGE = 1,
 	ASSET_TYPE_TSHIRT = 2,
@@ -99,7 +96,7 @@ local MarketplaceFiltersCreatorsNumbers = { CREATORS_ALL = 0, CREATORS_BY_USERNA
 local MarketplaceFiltersPriceNumbers = { PRICE_ANY = 0, PRICE_RANGE = 1 }
 local MarketplaceFiltersSalesTypeNumbers = { SALES_TYPE_ALL = 0, SALES_TYPE_LIMITED = 1 }
 local MarketplaceFiltersUnavailableItemsNumbers = { UNAVAILABLE_ITEMS_HIDE = 0, UNAVAILABLE_ITEMS_SHOW = 1 }
-local LookTypeConfig = {
+local MarketplaceLookTypeNumbers = {
 	LOOK_TYPE_INVALID = 0,
 	LOOK_TYPE_OUTFIT = 1,
 	LOOK_TYPE_AVATAR = 2,
@@ -118,7 +115,7 @@ local MarketplaceSortsNumbers = {
 	PRICE_HIGH_TO_LOW = 9,
 	RECENTLY_CREATED = 10
 }
-local DaysConfig = { PERMANENT = 0, DAYS_3 = 1, DAYS_7 = 2, DAYS_14 = 3 }
+local MarketplaceTimedOptionNumbers = { PERMANENT = 0, DAYS_3 = 1, DAYS_7 = 2, DAYS_14 = 3 }
 local MarketplaceUnifiedActionNumbers = {
 	UNDEFINED_ACTION = 0,
 	UI_ELEMENT_CLICK = 1,
@@ -182,9 +179,9 @@ local WidgetUiTreatmentNumbers = {
 }
 
 return table.freeze({
-	AssetType = EnumHelpersModule.nameTyped(AssetTypeConfig),
-	AssetTypeNumbers = AssetTypeConfig,
-	toAssetType = EnumHelpersModule.validator(AssetTypeConfig),
+	AssetType = EnumHelpersModule.nameTyped(AssetTypeNumbers),
+	AssetTypeNumbers = AssetTypeNumbers,
+	toAssetType = EnumHelpersModule.validator(AssetTypeNumbers),
 	MarketplaceBundleType = EnumHelpersModule.nameTyped(MarketplaceBundleTypeNumbers),
 	MarketplaceBundleTypeNumbers = MarketplaceBundleTypeNumbers,
 	toMarketplaceBundleType = EnumHelpersModule.validator(MarketplaceBundleTypeNumbers),
@@ -200,15 +197,15 @@ return table.freeze({
 	MarketplaceFiltersUnavailableItems = EnumHelpersModule.nameTyped(MarketplaceFiltersUnavailableItemsNumbers),
 	MarketplaceFiltersUnavailableItemsNumbers = MarketplaceFiltersUnavailableItemsNumbers,
 	toMarketplaceFiltersUnavailableItems = EnumHelpersModule.validator(MarketplaceFiltersUnavailableItemsNumbers),
-	MarketplaceLookType = EnumHelpersModule.nameTyped(LookTypeConfig),
-	MarketplaceLookTypeNumbers = LookTypeConfig,
-	toMarketplaceLookType = EnumHelpersModule.validator(LookTypeConfig),
+	MarketplaceLookType = EnumHelpersModule.nameTyped(MarketplaceLookTypeNumbers),
+	MarketplaceLookTypeNumbers = MarketplaceLookTypeNumbers,
+	toMarketplaceLookType = EnumHelpersModule.validator(MarketplaceLookTypeNumbers),
 	MarketplaceSorts = EnumHelpersModule.nameTyped(MarketplaceSortsNumbers),
 	MarketplaceSortsNumbers = MarketplaceSortsNumbers,
 	toMarketplaceSorts = EnumHelpersModule.validator(MarketplaceSortsNumbers),
-	MarketplaceTimedOption = EnumHelpersModule.nameTyped(DaysConfig),
-	MarketplaceTimedOptionNumbers = DaysConfig,
-	toMarketplaceTimedOption = EnumHelpersModule.validator(DaysConfig),
+	MarketplaceTimedOption = EnumHelpersModule.nameTyped(MarketplaceTimedOptionNumbers),
+	MarketplaceTimedOptionNumbers = MarketplaceTimedOptionNumbers,
+	toMarketplaceTimedOption = EnumHelpersModule.validator(MarketplaceTimedOptionNumbers),
 	MarketplaceUnifiedAction = EnumHelpersModule.nameTyped(MarketplaceUnifiedActionNumbers),
 	MarketplaceUnifiedActionNumbers = MarketplaceUnifiedActionNumbers,
 	toMarketplaceUnifiedAction = EnumHelpersModule.validator(MarketplaceUnifiedActionNumbers),

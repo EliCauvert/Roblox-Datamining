@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedUtilities").Parent
 local ReactModule = require(Parent.React)
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local InputHandlersModule = require(Parent.InputHandlers)
@@ -9,13 +6,11 @@ local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusN
 
 local function useOnNavigateBack(Callback, p1)
 	-- upvalues: ReactModule (copy), InputHandlersModule (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy)
-	local UseResult = ReactModule.useCallback(InputHandlersModule.onRelease(function(p2)
+	return ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.NavigateBack, ReactModule.useCallback(InputHandlersModule.onRelease(function(p2)
 		-- upvalues: Callback (copy)
 		p2:cancel()
 		Callback()
-	end), { Callback })
-	
-	return ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.NavigateBack, UseResult, nil, p1)
+	end), { Callback }), nil, p1)
 end
 
 return {

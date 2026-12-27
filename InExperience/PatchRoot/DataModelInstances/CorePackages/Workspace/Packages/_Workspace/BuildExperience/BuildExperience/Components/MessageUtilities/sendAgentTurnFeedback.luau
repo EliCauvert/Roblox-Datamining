@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local _ = require(BuildExperience.Chat.chatTypes)
 local _ = require(script.Parent.FeedbackAction)
-local Debug = CreatorAgentChatModule.debug
-local Data = {
+local Debug = require(BuildExperience.Parent.DataHydration.CreatorAgentChat).debug
+local config = {
 	eventName = "agentTurnFeedback",
 	description = "Fires when a user interacts with an agent turn (thumbs up, thumbs down, copy, or revert).",
 	backends = { "Points", "EventIngest" },
@@ -16,7 +12,7 @@ local Data = {
 }
 
 return function(Action, p1)
-	-- upvalues: Debug (copy), TelemetryService (copy), Data (copy)
+	-- upvalues: Debug (copy), TelemetryService (copy), config (copy)
 	local CustomFields = {
 		action = Action,
 		universeid = p1.universeId,
@@ -26,5 +22,5 @@ return function(Action, p1)
 		turnId = p1.turnId
 	}
 	Debug.log("info", "agent_turn_feedback sending event", { customFields = CustomFields })
-	TelemetryService:LogEvent(Data, { customFields = CustomFields })
+	TelemetryService:LogEvent(config, { customFields = CustomFields })
 end

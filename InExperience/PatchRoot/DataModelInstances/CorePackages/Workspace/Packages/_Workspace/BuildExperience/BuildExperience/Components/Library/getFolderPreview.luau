@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local _ = require(script.Parent.LibraryTypes)
+﻿local _ = require(script.Parent.LibraryTypes)
 
 local function getFolderPreview(p1, List)
 	-- upvalues: getFolderPreview (copy)
@@ -10,17 +7,17 @@ local function getFolderPreview(p1, List)
 	end
 	local List1 = {}
 	
-	for _, Value in List do
-		if Value.folderId == p1.id and Value.kind == p1.kind then
-			if Value.className ~= "Folder" then
-				return Value
+	for _, value in List do
+		if value.folderId == p1.id and value.kind == p1.kind then
+			if value.className ~= "Folder" then
+				return value
 			end
-			table.insert(List1, Value)
+			table.insert(List1, value)
 		end
 	end
 	local FolderPreview = nil
-	for _, Value in List1 do
-		FolderPreview = getFolderPreview(Value, List)
+	for _, value1 in List1 do
+		FolderPreview = getFolderPreview(value1, List)
 		
 		if FolderPreview ~= nil then
 			return FolderPreview

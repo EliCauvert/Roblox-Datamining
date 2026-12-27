@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("SocialCarousel").Parent
+﻿local Parent = script:FindFirstAncestor("SocialCarousel").Parent
 local ReactModule = require(Parent.React)
-local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
 local FFlagEnableOnScreenAPIIntegration = require(Parent.SharedFlags).FFlagEnableOnScreenAPIIntegration
 local UseIsRouteOnScreen = if FFlagEnableOnScreenAPIIntegration then require(Parent.RobloxAppNavigation).useIsRouteOnScreen else nil
-local UseScreenSizeFunction = RobloxAppHooksModule.useScreenSize
+local UseScreenSizeFunction = require(Parent.RobloxAppHooks).useScreenSize
 
 return function(p1, p2)
 	-- upvalues: FFlagEnableOnScreenAPIIntegration (copy), UseIsRouteOnScreen (copy), UseNavigationFocusFunction (copy), UseScreenSizeFunction (copy), ReactModule (copy)

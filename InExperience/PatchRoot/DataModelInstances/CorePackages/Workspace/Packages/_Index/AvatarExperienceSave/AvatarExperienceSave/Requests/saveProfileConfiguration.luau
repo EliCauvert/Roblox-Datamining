@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿local AvatarEditorService = game:GetService("AvatarEditorService")
 local Parent = script:FindFirstAncestor("AvatarExperienceSave").Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.LuauPolyfill)
@@ -10,33 +7,33 @@ local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local BuildProfileConfigurationApplyConfigModule = require(script.Parent.buildProfileConfigurationApplyConfig)
 local ReportAvatarEventCounterNoAnalyticsArgumentFunction = AvatarExperienceAnalyticsModule.reportAvatarEventCounterNoAnalyticsArgument
 local ReportAvatarEditorServiceCounterFunction = AvatarExperienceAnalyticsModule.reportAvatarEditorServiceCounter
-local AvatarEditorServiceErrors = AvatarExperienceAnalyticsModule.Constants.AVATAR_EDITOR_SERVICE_ERRORS
-local AvatarEditorServiceEvents = AvatarExperienceAnalyticsModule.Constants.AVATAR_EDITOR_SERVICE_EVENTS
-local AvatarEditorServiceCounterStatus = AvatarExperienceAnalyticsModule.Constants.AVATAR_EDITOR_SERVICE_COUNTER_STATUS
+local AVATAREDITORSERVICEERRORS = AvatarExperienceAnalyticsModule.Constants.AVATAR_EDITOR_SERVICE_ERRORS
+local AVATAREDITORSERVICEEVENTS = AvatarExperienceAnalyticsModule.Constants.AVATAR_EDITOR_SERVICE_EVENTS
+local AVATAREDITORSERVICECOUNTERSTATUS = AvatarExperienceAnalyticsModule.Constants.AVATAR_EDITOR_SERVICE_COUNTER_STATUS
 local FFlagAXAvatarEditorServiceTelemetryV2 = AvatarExperienceFlagsModule.FFlagAXAvatarEditorServiceTelemetryV2
 local FFlagAXDeprecateAvatarEditorServiceTelemetryV1 = AvatarExperienceFlagsModule.FFlagAXDeprecateAvatarEditorServiceTelemetryV1
 
 return function(BackgroundAssetId)
-	-- upvalues: PromiseModule (copy), AvatarExperienceFlagsModule (copy), BuildProfileConfigurationApplyConfigModule (copy), FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AvatarEditorServiceEvents (copy), AvatarEditorServiceCounterStatus (copy), AvatarEditorService (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), AvatarEditorServiceErrors (copy)
+	-- upvalues: PromiseModule (copy), AvatarExperienceFlagsModule (copy), BuildProfileConfigurationApplyConfigModule (copy), FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), AvatarEditorService (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), AVATAREDITORSERVICEERRORS (copy)
 	return PromiseModule.new(function(Callback: (any) -> (), Callback1: (any) -> ())
-		-- upvalues: AvatarExperienceFlagsModule (upval), BuildProfileConfigurationApplyConfigModule (upval), BackgroundAssetId (copy), FFlagAXAvatarEditorServiceTelemetryV2 (upval), ReportAvatarEditorServiceCounterFunction (upval), AvatarEditorServiceEvents (upval), AvatarEditorServiceCounterStatus (upval), AvatarEditorService (upval), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (upval), ReportAvatarEventCounterNoAnalyticsArgumentFunction (upval), AvatarEditorServiceErrors (upval)
+		-- upvalues: AvatarExperienceFlagsModule (upval), BuildProfileConfigurationApplyConfigModule (upval), BackgroundAssetId (copy), FFlagAXAvatarEditorServiceTelemetryV2 (upval), ReportAvatarEditorServiceCounterFunction (upval), AVATAREDITORSERVICEEVENTS (upval), AVATAREDITORSERVICECOUNTERSTATUS (upval), AvatarEditorService (upval), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (upval), ReportAvatarEventCounterNoAnalyticsArgumentFunction (upval), AVATAREDITORSERVICEERRORS (upval)
 		local ProfileConfigurationApplyConfigModule = if AvatarExperienceFlagsModule.FFlagAXProfileConfigurationMultiFieldApply then BuildProfileConfigurationApplyConfigModule(BackgroundAssetId) else { BackgroundAssetId = BackgroundAssetId }
 		
 		if FFlagAXAvatarEditorServiceTelemetryV2 then
-			ReportAvatarEditorServiceCounterFunction(AvatarEditorServiceEvents.NoPromptApplyProfileConfiguration, AvatarEditorServiceCounterStatus.Request)
+			ReportAvatarEditorServiceCounterFunction(AVATAREDITORSERVICEEVENTS.NoPromptApplyProfileConfiguration, AVATAREDITORSERVICECOUNTERSTATUS.Request)
 		end
 		local NoPromptApplyProfileConfigurationResult = AvatarEditorService:NoPromptApplyProfileConfiguration(ProfileConfigurationApplyConfigModule)
 		while not NoPromptApplyProfileConfigurationResult do
 			if FFlagAXAvatarEditorServiceTelemetryV2 then
-				ReportAvatarEditorServiceCounterFunction(AvatarEditorServiceEvents.NoPromptApplyProfileConfiguration, AvatarEditorServiceCounterStatus.Error)
+				ReportAvatarEditorServiceCounterFunction(AVATAREDITORSERVICEEVENTS.NoPromptApplyProfileConfiguration, AVATAREDITORSERVICECOUNTERSTATUS.Error)
 			end
 			AvatarEditorService.PromptApplyProfileConfigurationCompleted:Wait()
 			
 			if not FFlagAXDeprecateAvatarEditorServiceTelemetryV1 then
-				ReportAvatarEventCounterNoAnalyticsArgumentFunction(AvatarEditorServiceErrors.NoPromptApplyProfileConfiguration)
+				ReportAvatarEventCounterNoAnalyticsArgumentFunction(AVATAREDITORSERVICEERRORS.NoPromptApplyProfileConfiguration)
 			end
 			if FFlagAXAvatarEditorServiceTelemetryV2 then
-				ReportAvatarEditorServiceCounterFunction(AvatarEditorServiceEvents.NoPromptApplyProfileConfiguration, AvatarEditorServiceCounterStatus.Request)
+				ReportAvatarEditorServiceCounterFunction(AVATAREDITORSERVICEEVENTS.NoPromptApplyProfileConfiguration, AVATAREDITORSERVICECOUNTERSTATUS.Request)
 			end
 			NoPromptApplyProfileConfigurationResult = AvatarEditorService:NoPromptApplyProfileConfiguration(ProfileConfigurationApplyConfigModule)
 		end
@@ -44,15 +41,17 @@ return function(BackgroundAssetId)
 		
 		if Result == Enum.AvatarPromptResult.Success then
 			if FFlagAXAvatarEditorServiceTelemetryV2 then
-				ReportAvatarEditorServiceCounterFunction(AvatarEditorServiceEvents.NoPromptApplyProfileConfiguration, AvatarEditorServiceCounterStatus.Success)
+				ReportAvatarEditorServiceCounterFunction(AVATAREDITORSERVICEEVENTS.NoPromptApplyProfileConfiguration, AVATAREDITORSERVICECOUNTERSTATUS.Success)
 			end
 			Callback({ avatarPromptResult = Result })
+			
+			return
 		else
 			if not FFlagAXDeprecateAvatarEditorServiceTelemetryV1 then
-				ReportAvatarEventCounterNoAnalyticsArgumentFunction(AvatarEditorServiceErrors.PromptApplyProfileConfigurationCompleted)
+				ReportAvatarEventCounterNoAnalyticsArgumentFunction(AVATAREDITORSERVICEERRORS.PromptApplyProfileConfigurationCompleted)
 			end
 			if FFlagAXAvatarEditorServiceTelemetryV2 then
-				ReportAvatarEditorServiceCounterFunction(AvatarEditorServiceEvents.NoPromptApplyProfileConfiguration, AvatarEditorServiceCounterStatus.Error, Result)
+				ReportAvatarEditorServiceCounterFunction(AVATAREDITORSERVICEEVENTS.NoPromptApplyProfileConfiguration, AVATAREDITORSERVICECOUNTERSTATUS.Error, Result)
 			end
 			Callback1({ avatarPromptResult = Result })
 		end

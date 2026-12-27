@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local function cloneTokenValue(List)
+﻿local function cloneTokenValue(List)
 	-- upvalues: cloneTokenValue (copy)
 	if type(List) ~= "table" then
 		return List
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in List do
-		T[i] = cloneTokenValue(Value)
+	for i, value in List do
+		t[i] = cloneTokenValue(value)
 	end
-	return T
+	return t
 end
 
 return {
-	getDeprecatedSemanticTokens = function(p1, Scale: number)
+	getDeprecatedSemanticTokens = function(p1, p2: number)
 		-- upvalues: cloneTokenValue (copy)
 		return (cloneTokenValue({
 			Color = {
@@ -121,7 +118,7 @@ return {
 					Medium = p1.Size.Size_900,
 					Large = p1.Size.Size_1200,
 					XLarge = p1.Size.Size_2400,
-					XXLarge = Scale * 192
+					XXLarge = p2 * 192
 				}
 			},
 			Offset = {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local ReactModule = require(Parent.React)
 local FFlagEnableInlineSurveyOnUserReport = require(Parent.SharedFlags).FFlagEnableInlineSurveyOnUserReport
@@ -46,18 +43,12 @@ return (ReactModule.forwardRef(function(p1, p2)
 		end
 	end, { UseAbuseSheetFlowModuleResult, p1.onResolveError })
 	
-	if UseAbuseSheetFlowModuleResult then
-		local Element = ReactModule.createElement(AbuseReportDialogModule, {
-			abuseVector = p1.abuseVector,
-			onClose = p1.onClose,
-			abuseReportFlow = UseAbuseSheetFlowModuleResult,
-			takeoverFocus = p1.takeoverFocus
-		})
-		
-		return ReactModule.createElement(ArTranslationProvider, {
-			translations = UseAbuseSheetFlowModuleResult.config.translations
-		}, ReactModule.createElement(AbuseReportAnalyticsProvider, { analytics = UseAbuseSheetFlowModuleResult.analytics }, ReactModule.createElement(LoaderProvider, { loaders = {}, open = p1.open }, ReactModule.createElement(LayoutSlotsProvider, { slots = SheetSlots }, Element))))
-	else
-		return nil
-	end
+	return if UseAbuseSheetFlowModuleResult then ReactModule.createElement(ArTranslationProvider, {
+		translations = UseAbuseSheetFlowModuleResult.config.translations
+	}, ReactModule.createElement(AbuseReportAnalyticsProvider, { analytics = UseAbuseSheetFlowModuleResult.analytics }, ReactModule.createElement(LoaderProvider, { loaders = {}, open = p1.open }, ReactModule.createElement(LayoutSlotsProvider, { slots = SheetSlots }, (ReactModule.createElement(AbuseReportDialogModule, {
+		abuseVector = p1.abuseVector,
+		onClose = p1.onClose,
+		abuseReportFlow = UseAbuseSheetFlowModuleResult,
+		takeoverFocus = p1.takeoverFocus
+	})))))) else nil
 end))

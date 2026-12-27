@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -13,18 +10,13 @@ local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local v1 = if FFlagSduiContentRatingLabelIarcSupport then ", " else nil
-local Callback = if FFlagSduiContentRatingLabelIarcSupport then function(p1, p2, Separator: string): string?
+local Callback = if FFlagSduiContentRatingLabelIarcSupport then function(p1, p2, Separator: string)
 	-- upvalues: CryoModule (copy)
-	local JoinResult = CryoModule.List.join(if type(p1) == "table" then p1 else {}, if type(p2) == "table" then p2 else {})
-	local FilterResult = CryoModule.List.filter(JoinResult, function(p3): boolean
+	local FilterResult = CryoModule.List.filter(CryoModule.List.join(if type(p1) == "table" then p1 else {}, if type(p2) == "table" then p2 else {}), function(p3): boolean
 		return type(p3) == "string" and p3 ~= ""
 	end)
 	
-	if #FilterResult > 0 then
-		return table.concat(FilterResult, Separator)
-	else
-		return nil
-	end
+	return if #FilterResult > 0 then table.concat(FilterResult, Separator) else nil
 end else nil
 
 return ReactModule.memo(function(p1)
@@ -38,7 +30,7 @@ return ReactModule.memo(function(p1)
 		
 		return ReactModule.createElement(View, {
 			tag = "row align-y-center gap-medium size-full-0 auto-y padding-medium stroke-default radius-medium",
-			sizeConstraint = { MaxSize = Vector2.new(UseScaledValueResult, math.huge) },
+			sizeConstraint = { MaxSize = Vector2.new(UseScaledValueResult, 1e999) },
 			onActivated = p1.onActivated,
 			stateLayer = {
 				affordance = FoundationModule.Enums.StateLayerAffordance.None
@@ -72,7 +64,7 @@ return ReactModule.memo(function(p1)
 			LayoutOrder = p1.layoutOrder
 		}, {
 			SizeConstraint = ReactModule.createElement("UISizeConstraint", {
-				MaxSize = Vector2.new(UseScaledValueResult, math.huge),
+				MaxSize = Vector2.new(UseScaledValueResult, 1e999),
 				MinSize = Vector2.new(0, UseTokensResult.Size.Size_1700)
 			}),
 			RatingImage = if p1.image then ReactModule.createElement(Image, {

@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local _ = require(script.Parent.Types)
+﻿local _ = require(script.Parent.Types)
 local OnboardingAccountAge = game:DefineFastInt("OnboardingAccountAge", 28)
-local Config = {
+local config = {
 	maxTourTips = 4,
 	maxOptOutCount = 3,
 	learnMoreLabel = "Learn more"
 }
 
 if not require(script.Parent.Flags.FFlagWhatsNewSkipTextLengthValidation) then
-	Config.textMaxLength = 280
+	config.textMaxLength = 280
 end
 return {
-	DEFAULT = Config,
+	DEFAULT = config,
 	OnboardingAccountAge = OnboardingAccountAge,
 	WarningCodes = {
 		GATEWAY_COPY_FALLBACK = "W_GATEWAY_COPY_FALLBACK",

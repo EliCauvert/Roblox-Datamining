@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local RunService = game:GetService("RunService")
@@ -9,28 +6,25 @@ local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local UserInputService = game:GetService("UserInputService")
 local OtterModule = require(Parent1.Otter)
 local ReactModule = require(Parent1.React)
-local ReactUtilsModule = require(Parent1.ReactUtils)
-local ResponsiveModule = require(Parent1.Responsive)
-local RoactUtilsModule = require(Parent1.RoactUtils)
 local SocialCommonModule = require(Parent1.SocialCommon)
 local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)
 local UseBindingFunction = ReactModule.useBinding
-local UseEffectOnceFunction = RoactUtilsModule.Hooks.useEffectOnce
-local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
+local UseEffectOnceFunction = require(Parent1.RoactUtils).Hooks.useEffectOnce
+local UseEventConnectionFunction = require(Parent1.ReactUtils).useEventConnection
 local UseIsHoveredFunction = SocialCommonModule.Hooks.useIsHovered
 local UseIsTouchDownFunction = SocialCommonModule.Hooks.useIsTouchDown
-local UseLastInputFunction = ResponsiveModule.useLastInput
+local UseLastInputFunction = require(Parent1.Responsive).useLastInput
 local EventNamesModule = require(Parent.Analytics.EventNames)
 local GetClosestItemToCenterModule = require(Parent.Utils.getClosestItemToCenter)
 local FFlagUseMediaPlayerInCarousel = require(Parent1.SharedFlags).FFlagUseMediaPlayerInCarousel
-local Config = { dampingRatio = 1, frequency = 4 }
+local config = { dampingRatio = 1, frequency = 4 }
 
-local function isWithinEpsilon(p1, p2, p3): boolean --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2, p3): boolean
 	return math.abs(p1 - p2) < p3
 end
 
 local function createController(CarouselRef, UseRefResult, Callback)
-	-- upvalues: OtterModule (copy), Config (copy), UserGameSettings (copy), GetClosestItemToCenterModule (copy), RunService (copy), isWithinEpsilon (copy)
+	-- upvalues: OtterModule (copy), config (copy), UserGameSettings (copy), GetClosestItemToCenterModule (copy), RunService (copy)
 	local RenderSteppedConnection = nil
 	local Flag = false
 	local SingleMotor = nil
@@ -39,7 +33,7 @@ local function createController(CarouselRef, UseRefResult, Callback)
 	local Flag1 = false
 	
 	local function resetMotor(X, p1, p2)
-		-- upvalues: SingleMotor (ref), OtterModule (upval), Flag (ref), ScaledX (ref), CarouselRef (copy), isWithinEpsilon (upval)
+		-- upvalues: SingleMotor (ref), OtterModule (upval), Flag (ref), ScaledX (ref), CarouselRef (copy)
 		if SingleMotor then
 			SingleMotor:destroy()
 			SingleMotor = nil
@@ -47,7 +41,7 @@ local function createController(CarouselRef, UseRefResult, Callback)
 		local SingleMotor1 = OtterModule.createSingleMotor(X)
 		SingleMotor = SingleMotor1
 		SingleMotor1:onStep(function(p3)
-			-- upvalues: SingleMotor (upval), SingleMotor1 (copy), Flag (upval), ScaledX (upval), p1 (copy), X (copy), CarouselRef (upval), isWithinEpsilon (upval)
+			-- upvalues: SingleMotor (upval), SingleMotor1 (copy), Flag (upval), ScaledX (upval), p1 (copy), X (copy), CarouselRef (upval)
 			if SingleMotor ~= SingleMotor1 then
 				SingleMotor1:destroy()
 				
@@ -59,12 +53,12 @@ local function createController(CarouselRef, UseRefResult, Callback)
 				
 				return
 			end
-			local Enabled: boolean = isWithinEpsilon(p3, ScaledX, 0.5)
-			local X1 = if Enabled then ScaledX else p3
+			local IsMagnitudeBelow = math.abs(p3 - ScaledX) < 0.5
+			local X = if IsMagnitudeBelow then ScaledX else p3
 			
-			if p1 and p1(X, X1) then return end
+			if p1 and p1(X, X) then return end
 			if CarouselRef.current then
-				CarouselRef.current.CanvasPosition = Vector2.new(X1, 0)
+				CarouselRef.current.CanvasPosition = Vector2.new(X, 0)
 			end
 		end)
 		
@@ -75,19 +69,21 @@ local function createController(CarouselRef, UseRefResult, Callback)
 	end
 	
 	local function setGoal(Vector, p1: number, p2)
-		-- upvalues: SingleMotor (ref), ScaledX (ref), OtterModule (upval), Config (upval)
+		-- upvalues: SingleMotor (ref), ScaledX (ref), OtterModule (upval), config (upval)
 		if not SingleMotor then return end
 		assert(SingleMotor ~= nil, "setGoal called before resetMotor")
 		ScaledX = Vector.X * (p1 - 1)
 		
 		if p2 then
 			SingleMotor:setGoal(OtterModule.instant(ScaledX))
+			
+			return
 		else
-			SingleMotor:setGoal(OtterModule.spring(ScaledX, Config))
+			SingleMotor:setGoal(OtterModule.spring(ScaledX, config))
 		end
 	end
 	
-	local Data = {
+	local config1 = {
 		carouselRef = CarouselRef,
 		getWasTouched = function()
 			-- upvalues: Flag1 (ref)
@@ -153,12 +149,14 @@ local function createController(CarouselRef, UseRefResult, Callback)
 					end)
 					SingleMotor:setGoal(OtterModule.spring(1, { frequency = 2 }))
 				end)
-				local A = p1 - 1
+				local v1 = p1 - 1
 				
 				if SingleMotor then
 					assert(SingleMotor ~= nil, "setGoal called before resetMotor")
-					ScaledX = Vector.X * (A - 1)
+					ScaledX = Vector.X * (v1 - 1)
 					SingleMotor:setGoal(OtterModule.instant(ScaledX))
+					
+					return
 				end
 			end
 			
@@ -170,6 +168,8 @@ local function createController(CarouselRef, UseRefResult, Callback)
 					SingleMotor:onStep(Callback2)
 					SingleMotor:onComplete(handleDeleteImagesFadeIn)
 					SingleMotor:setGoal(OtterModule.spring(0, { frequency = 6 }))
+					
+					return
 				end
 			end
 			
@@ -186,8 +186,8 @@ local function createController(CarouselRef, UseRefResult, Callback)
 			end
 			SingleMotor1:setGoal(OtterModule.spring(0, { frequency = Frequency }))
 		end,
-		handleInertialMove = function(Vector, A: number)
-			-- upvalues: CarouselRef (copy), Flag (ref), GetClosestItemToCenterModule (upval), SingleMotor (ref), OtterModule (upval), ScaledX (ref), Config (upval), RenderSteppedConnection (ref), RunService (upval), Callback (copy)
+		handleInertialMove = function(Vector, p1: number)
+			-- upvalues: CarouselRef (copy), Flag (ref), GetClosestItemToCenterModule (upval), SingleMotor (ref), OtterModule (upval), ScaledX (ref), config (upval), RenderSteppedConnection (ref), RunService (upval), Callback (copy)
 			local Negated = nil
 			local Current = CarouselRef.current
 			
@@ -197,7 +197,7 @@ local function createController(CarouselRef, UseRefResult, Callback)
 			Current:ClearInertialScrolling()
 			local ClosestItemToCenterModule, ClosestItemToCenterModule2 = GetClosestItemToCenterModule(Vector, Current)
 			
-			if math.abs(Negated) < 60 and ClosestItemToCenterModule == A then
+			if math.abs(Negated) < 60 and ClosestItemToCenterModule == p1 then
 				if ClosestItemToCenterModule2 > 0.5 then
 					local X = Current.CanvasPosition.X
 					
@@ -208,7 +208,7 @@ local function createController(CarouselRef, UseRefResult, Callback)
 					local SingleMotor1 = OtterModule.createSingleMotor(X)
 					SingleMotor = SingleMotor1
 					local v1 = nil
-					SingleMotor1:onStep(function(p1)
+					SingleMotor1:onStep(function(p2)
 						-- upvalues: SingleMotor (upval), SingleMotor1 (copy), Flag (upval), ScaledX (upval), v1 (copy), X (copy), CarouselRef (upval)
 						if SingleMotor ~= SingleMotor1 then
 							SingleMotor1:destroy()
@@ -221,29 +221,30 @@ local function createController(CarouselRef, UseRefResult, Callback)
 							
 							return
 						end
-						local Enabled: boolean = isWithinEpsilon(p1, ScaledX, 0.5)
-						local X1 = if Enabled then ScaledX else p1
+						local IsMagnitudeBelow = math.abs(p2 - ScaledX) < 0.5
+						local X = if IsMagnitudeBelow then ScaledX else p2
 						
-						if v1 and v1(X, X1) then return end
+						if v1 and v1(X, X) then return end
 						if CarouselRef.current then
-							CarouselRef.current.CanvasPosition = Vector2.new(X1, 0)
+							CarouselRef.current.CanvasPosition = Vector2.new(X, 0)
 						end
 					end)
 					SingleMotor1:start()
 					
 					if SingleMotor then
 						assert(SingleMotor ~= nil, "setGoal called before resetMotor")
-						ScaledX = Vector.X * (A - 1)
-						SingleMotor:setGoal(OtterModule.spring(ScaledX, Config))
+						ScaledX = Vector.X * (p1 - 1)
+						SingleMotor:setGoal(OtterModule.spring(ScaledX, config))
 					end
 				end
+				return
 			else
 				if RenderSteppedConnection then
 					RenderSteppedConnection:Disconnect()
 					RenderSteppedConnection = nil
 				end
 				RenderSteppedConnection = RunService.RenderStepped:Connect(function(DeltaTime: number)
-					-- upvalues: CarouselRef (upval), Flag (upval), RenderSteppedConnection (upval), GetClosestItemToCenterModule (upval), Vector (copy), Negated (ref), A (copy), SingleMotor (upval), OtterModule (upval), ScaledX (upval), Config (upval), Callback (upval)
+					-- upvalues: CarouselRef (upval), Flag (upval), RenderSteppedConnection (upval), GetClosestItemToCenterModule (upval), Vector (copy), Negated (ref), p1 (copy), SingleMotor (upval), OtterModule (upval), ScaledX (upval), config (upval), Callback (upval)
 					local Current = CarouselRef.current
 					
 					if not Current or Flag then
@@ -256,10 +257,10 @@ local function createController(CarouselRef, UseRefResult, Callback)
 					assert(Current ~= nil, "carousel should not be nil")
 					local ClosestItemToCenterModule, ClosestItemToCenterModule2 = GetClosestItemToCenterModule(Vector, Current)
 					
-					if not (math.abs(Negated) < 60) then
+					if math.abs(Negated) >= 60 then
 						Current.CanvasPosition += Vector2.new(Negated * DeltaTime, 0)
 						local Largest = math.max(ClosestItemToCenterModule2 / (Vector.X / 2) * 1.25, 0.85)
-						Negated *= (if math.abs(Negated) < 120 then 0.7 else Largest * 0.95) ^ (DeltaTime / 1 / 60)
+						Negated *= (if math.abs(Negated) < 120 then 0.7 else Largest * 0.95) ^ (DeltaTime / 0.016666666666666666)
 						
 						return
 					end
@@ -267,7 +268,7 @@ local function createController(CarouselRef, UseRefResult, Callback)
 					RenderSteppedConnection:Disconnect()
 					RenderSteppedConnection = nil
 					
-					if ClosestItemToCenterModule ~= A then
+					if ClosestItemToCenterModule ~= p1 then
 						Callback(ClosestItemToCenterModule)
 						
 						return
@@ -281,7 +282,7 @@ local function createController(CarouselRef, UseRefResult, Callback)
 					local SingleMotor1 = OtterModule.createSingleMotor(X)
 					SingleMotor = SingleMotor1
 					local Callback1 = nil
-					SingleMotor1:onStep(function(p1)
+					SingleMotor1:onStep(function(p2)
 						-- upvalues: SingleMotor (upval), SingleMotor1 (copy), Flag (upval), ScaledX (upval), Callback1 (copy), X (copy), CarouselRef (upval)
 						if SingleMotor ~= SingleMotor1 then
 							SingleMotor1:destroy()
@@ -294,20 +295,22 @@ local function createController(CarouselRef, UseRefResult, Callback)
 							
 							return
 						end
-						local Enabled: boolean = isWithinEpsilon(p1, ScaledX, 0.5)
-						local X1 = if Enabled then ScaledX else p1
+						local IsMagnitudeBelow = math.abs(p2 - ScaledX) < 0.5
+						local X = if IsMagnitudeBelow then ScaledX else p2
 						
-						if Callback1 and Callback1(X, X1) then return end
+						if Callback1 and Callback1(X, X) then return end
 						if CarouselRef.current then
-							CarouselRef.current.CanvasPosition = Vector2.new(X1, 0)
+							CarouselRef.current.CanvasPosition = Vector2.new(X, 0)
 						end
 					end)
 					SingleMotor1:start()
 					
 					if SingleMotor then
 						assert(SingleMotor ~= nil, "setGoal called before resetMotor")
-						ScaledX = Vector.X * (A - 1)
-						SingleMotor:setGoal(OtterModule.spring(ScaledX, Config))
+						ScaledX = Vector.X * (p1 - 1)
+						SingleMotor:setGoal(OtterModule.spring(ScaledX, config))
+						
+						return
 					end
 				end)
 			end
@@ -336,9 +339,9 @@ local function createController(CarouselRef, UseRefResult, Callback)
 			IsNavigationLocked = Enabled
 		end
 	}
-	Data.resetMotor(0)
+	config1.resetMotor(0)
 	
-	return Data
+	return config1
 end
 
 return function(p1, p2, Callback)
@@ -364,9 +367,11 @@ return function(p1, p2, Callback)
 		
 		if Current1 then
 			assert(Current1 ~= nil, "carousel should exist")
-			local Enabled: boolean = if UserGameSettings.ReducedMotion then true else false
+			local v1: boolean = if UserGameSettings.ReducedMotion then true else false
 			Current.resetMotor(Current1.CanvasPosition.X)
-			Current.setGoal(p1, p2, Enabled)
+			Current.setGoal(p1, p2, v1)
+			
+			return
 		end
 	end, { p2 })
 	UseEffectOnceFunction(function()
@@ -384,7 +389,7 @@ return function(p1, p2, Callback)
 			Current.handleInertialMove(p1, p2)
 		end
 	end, { UseIsTouchDownResult })
-	UseEventConnectionFunction(UserInputService.PointerAction, (ReactModule.useCallback(function(A: number)
+	UseEventConnectionFunction(UserInputService.PointerAction, (ReactModule.useCallback(function(p3: number)
 		-- upvalues: UseRefResult (copy), Current (copy), GetClosestItemToCenterModule (upval), p1 (copy), UseIsHoveredResult (copy), Callback (copy)
 		local Current1 = UseRefResult.current
 		
@@ -394,12 +399,12 @@ return function(p1, p2, Callback)
 		if Current.getIsNavigationLocked() then return end
 		local ClosestItemToCenterModule: number = GetClosestItemToCenterModule(p1, Current1)
 		
-		if UseIsHoveredResult and A > 0 then
+		if UseIsHoveredResult and p3 > 0 then
 			Callback(ClosestItemToCenterModule - 1)
 			
 			return
 		end
-		if UseIsHoveredResult and A < 0 then
+		if UseIsHoveredResult and p3 < 0 then
 			Callback(ClosestItemToCenterModule + 1)
 		end
 	end, { UseIsHoveredResult, p1 })))
@@ -460,6 +465,8 @@ return function(p1, p2, Callback)
 			if Current.getIsNavigationLocked() then return end
 			if UserGameSettings.ReducedMotion then
 				UseIsHoveredResult2(p3, Input)
+				
+				return
 			else
 				Current.onInputBegan(p3, Input)
 				UseIsHoveredResult2(p3, Input)

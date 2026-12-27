@@ -1,30 +1,27 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local ContextActionService = game:GetService("ContextActionService")
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local _ = require(script.Parent.VIPServerJoinView)
 local _ = require(PurchasePrompt.types)
-local Config = {
+local config = {
 	event_type = "show",
 	component = "join_private_server_modal"
 }
-local Config1 = {
+local config1 = {
 	event_type = "click",
 	component = "private_server_config",
 	subcomponent = "join_now_btn"
 }
-local Config2 = {
+local config2 = {
 	event_type = "click",
 	component = "private_server_config",
 	subcomponent = "not_now_btn"
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), Config (copy), Config1 (copy), Config2 (copy), ContextActionService (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), config (copy), config1 (copy), config2 (copy), ContextActionService (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		title = "Feature.PrivateServers.Label.YourPrivateServerIsReadyToJoin",
 		join = "Common.VisitGame.Label.Play",
@@ -35,8 +32,8 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(false)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), Config (upval)
-		p1.logEvent(Config)
+		-- upvalues: p1 (copy), config (upval)
+		p1.logEvent(config)
 	end, {})
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult1 (copy)
@@ -48,23 +45,25 @@ return function(p1)
 		end
 	end, {})
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), p1 (copy), Config1 (upval), UseRefResult1 (copy)
+		-- upvalues: UseRefResult (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), p1 (copy), config1 (upval), UseRefResult1 (copy)
 		if not UseRefResult.current then
 			UseRefResult.current = true
 			UseStateResult2(true)
 			UseStateResult2_1(false)
-			p1.logEvent(Config1)
+			p1.logEvent(config1)
 			UseRefResult1.current = p1.teleport(p1.vipServerAccessCode, function()
 				-- upvalues: UseRefResult (upval), UseStateResult2 (upval), UseStateResult2_1 (upval)
 				UseRefResult.current = false
 				UseStateResult2(false)
 				UseStateResult2_1(true)
 			end)
+			
+			return
 		end
 	end, { p1.teleport, p1.vipServerAccessCode, p1.logEvent })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), Config2 (upval)
-		p1.logEvent(Config2)
+		-- upvalues: p1 (copy), config2 (upval)
+		p1.logEvent(config2)
 		p1.onClose()
 	end, { p1.onClose, p1.logEvent })
 	local UseRefResult2 = ReactModule.useRef(UseResult1)

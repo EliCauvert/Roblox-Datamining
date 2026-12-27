@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local _ = require(script.Parent.ReactInternalTypes)
@@ -10,7 +7,7 @@ local ResetCurrentFiberFunction = ReactCurrentFiberModule.resetCurrentFiber
 local SetCurrentFiberFunction = ReactCurrentFiberModule.setCurrentFiber
 local GetComponentNameFunction = require(Parent.Shared).getComponentName
 local StrictMode = require(script.Parent.ReactTypeOfMode).StrictMode
-local Module = {
+local ReactStrictModeWarningsModule = {
 	recordUnsafeLifecycleWarnings = function(_, _) end,
 	flushPendingUnsafeLifecycleWarnings = function() end,
 	recordLegacyContextWarning = function(_, _) end,
@@ -49,11 +46,11 @@ if ReactGlobalsModule.__DEV__ then
 	local Tbl3 = {}
 	local Tbl4 = {}
 	local Tbl5 = {}
-	local T = {}
+	local t = {}
 	
-	function Module.recordUnsafeLifecycleWarnings(p1, p2)
-		-- upvalues: T (copy), Tbl (copy), StrictMode (copy), Tbl1 (copy), Tbl2 (copy), Tbl3 (copy), Tbl4 (copy), Tbl5 (copy)
-		if T[p1.type] then return end
+	function ReactStrictModeWarningsModule.recordUnsafeLifecycleWarnings(p1, p2)
+		-- upvalues: t (copy), Tbl (copy), StrictMode (copy), Tbl1 (copy), Tbl2 (copy), Tbl3 (copy), Tbl4 (copy), Tbl5 (copy)
+		if t[p1.type] then return end
 		if typeof(p2.componentWillMount) == "function" then
 			table.insert(Tbl, p1)
 		end
@@ -74,87 +71,87 @@ if ReactGlobalsModule.__DEV__ then
 		end
 	end
 	
-	function Module.flushPendingUnsafeLifecycleWarnings()
-		-- upvalues: Tbl (copy), GetComponentNameFunction (copy), T (copy), Tbl1 (copy), Tbl2 (copy), Tbl3 (copy), Tbl4 (copy), Tbl5 (copy), v7 (copy), Console (copy)
-		local T1 = {}
+	function ReactStrictModeWarningsModule.flushPendingUnsafeLifecycleWarnings()
+		-- upvalues: Tbl (copy), GetComponentNameFunction (copy), t (copy), Tbl1 (copy), Tbl2 (copy), Tbl3 (copy), Tbl4 (copy), Tbl5 (copy), v7 (copy), Console (copy)
+		local t1 = {}
 		
 		if #Tbl > 0 then
-			for _, Value in Tbl do
-				T1[GetComponentNameFunction(Value.type) or "Component"] = true
-				T[Value.type] = true
+			for _, value in Tbl do
+				t1[GetComponentNameFunction(value.type) or "Component"] = true
+				t[value.type] = true
 			end
 			table.clear(Tbl)
 		end
-		local T2 = {}
+		local t2 = {}
 		
 		if #Tbl1 > 0 then
-			for _, Value1 in Tbl1 do
-				T2[GetComponentNameFunction(Value1.type) or "Component"] = true
-				T[Value1.type] = true
+			for _, value1 in Tbl1 do
+				t2[GetComponentNameFunction(value1.type) or "Component"] = true
+				t[value1.type] = true
 			end
 			table.clear(Tbl1)
 		end
-		local T3 = {}
+		local t3 = {}
 		
 		if #Tbl2 > 0 then
-			for _, Value2 in Tbl2 do
-				T3[GetComponentNameFunction(Value2.type) or "Component"] = true
-				T[Value2.type] = true
+			for _, value2 in Tbl2 do
+				t3[GetComponentNameFunction(value2.type) or "Component"] = true
+				t[value2.type] = true
 			end
 			table.clear(Tbl2)
 		end
-		local T4 = {}
+		local t4 = {}
 		
 		if #Tbl3 > 0 then
-			for _, Value3 in Tbl3 do
-				T4[GetComponentNameFunction(Value3.type) or "Component"] = true
-				T[Value3.type] = true
+			for _, value3 in Tbl3 do
+				t4[GetComponentNameFunction(value3.type) or "Component"] = true
+				t[value3.type] = true
 			end
 			table.clear(Tbl3)
 		end
-		local T5 = {}
+		local t5 = {}
 		
 		if #Tbl4 > 0 then
-			for _, Value4 in Tbl4 do
-				T5[GetComponentNameFunction(Value4.type) or "Component"] = true
-				T[Value4.type] = true
+			for _, value4 in Tbl4 do
+				t5[GetComponentNameFunction(value4.type) or "Component"] = true
+				t[value4.type] = true
 			end
 			table.clear(Tbl4)
 		end
-		local T6 = {}
+		local t6 = {}
 		
 		if #Tbl5 > 0 then
-			for _, Value5 in Tbl5 do
-				T6[GetComponentNameFunction(Value5.type) or "Component"] = true
-				T[Value5.type] = true
+			for _, value5 in Tbl5 do
+				t6[GetComponentNameFunction(value5.type) or "Component"] = true
+				t[value5.type] = true
 			end
 			table.clear(Tbl5)
 		end
-		if next(T2) ~= nil then
-			Console.error("Using UNSAFE_componentWillMount in strict mode is not recommended and may indicate bugs in your code. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move code with side effects to componentDidMount, and set initial state in the constructor.\n\nPlease update the following components: %s", (v7(T2)))
+		if next(t2) ~= nil then
+			Console.error("Using UNSAFE_componentWillMount in strict mode is not recommended and may indicate bugs in your code. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move code with side effects to componentDidMount, and set initial state in the constructor.\n\nPlease update the following components: %s", (v7(t2)))
 		end
-		if next(T4) ~= nil then
-			Console.error("Using UNSAFE_componentWillReceiveProps in strict mode is not recommended and may indicate bugs in your code. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move data fetching code or side effects to componentDidUpdate.\n* If you're updating state whenever props change, refactor your code to use memoization techniques or move it to static getDerivedStateFromProps. Learn more at: https://reactjs.org/link/derived-state\n\nPlease update the following components: %s", (v7(T4)))
+		if next(t4) ~= nil then
+			Console.error("Using UNSAFE_componentWillReceiveProps in strict mode is not recommended and may indicate bugs in your code. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move data fetching code or side effects to componentDidUpdate.\n* If you're updating state whenever props change, refactor your code to use memoization techniques or move it to static getDerivedStateFromProps. Learn more at: https://reactjs.org/link/derived-state\n\nPlease update the following components: %s", (v7(t4)))
 		end
-		if next(T6) ~= nil then
-			Console.error("Using UNSAFE_componentWillUpdate in strict mode is not recommended and may indicate bugs in your code. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move data fetching code or side effects to componentDidUpdate.\n\nPlease update the following components: %s", (v7(T6)))
+		if next(t6) ~= nil then
+			Console.error("Using UNSAFE_componentWillUpdate in strict mode is not recommended and may indicate bugs in your code. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move data fetching code or side effects to componentDidUpdate.\n\nPlease update the following components: %s", (v7(t6)))
 		end
-		if next(T1) ~= nil then
-			Console.warn("componentWillMount has been renamed, and is not recommended for use. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move code with side effects to componentDidMount, and set initial state in the constructor.\n* Rename componentWillMount to UNSAFE_componentWillMount to suppress this warning in non-strict mode. In React 18.x, only the UNSAFE_ name will work.\n\nPlease update the following components: %s", (v7(T1)))
+		if next(t1) ~= nil then
+			Console.warn("componentWillMount has been renamed, and is not recommended for use. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move code with side effects to componentDidMount, and set initial state in the constructor.\n* Rename componentWillMount to UNSAFE_componentWillMount to suppress this warning in non-strict mode. In React 18.x, only the UNSAFE_ name will work.\n\nPlease update the following components: %s", (v7(t1)))
 		end
-		if next(T3) ~= nil then
-			Console.warn("componentWillReceiveProps has been renamed, and is not recommended for use. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move data fetching code or side effects to componentDidUpdate.\n* If you're updating state whenever props change, refactor your code to use memoization techniques or move it to static getDerivedStateFromProps. Learn more at: https://reactjs.org/link/derived-state\n* Rename componentWillReceiveProps to UNSAFE_componentWillReceiveProps to suppress this warning in non-strict mode. In React 18.x, only the UNSAFE_ name will work.\n\nPlease update the following components: %s", (v7(T3)))
+		if next(t3) ~= nil then
+			Console.warn("componentWillReceiveProps has been renamed, and is not recommended for use. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move data fetching code or side effects to componentDidUpdate.\n* If you're updating state whenever props change, refactor your code to use memoization techniques or move it to static getDerivedStateFromProps. Learn more at: https://reactjs.org/link/derived-state\n* Rename componentWillReceiveProps to UNSAFE_componentWillReceiveProps to suppress this warning in non-strict mode. In React 18.x, only the UNSAFE_ name will work.\n\nPlease update the following components: %s", (v7(t3)))
 		end
-		if next(T5) ~= nil then
-			Console.warn("componentWillUpdate has been renamed, and is not recommended for use. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move data fetching code or side effects to componentDidUpdate.\n* Rename componentWillUpdate to UNSAFE_componentWillUpdate to suppress this warning in non-strict mode. In React 18.x, only the UNSAFE_ name will work.\n\nPlease update the following components: %s", (v7(T5)))
+		if next(t5) ~= nil then
+			Console.warn("componentWillUpdate has been renamed, and is not recommended for use. See https://reactjs.org/link/unsafe-component-lifecycles for details.\n\n* Move data fetching code or side effects to componentDidUpdate.\n* Rename componentWillUpdate to UNSAFE_componentWillUpdate to suppress this warning in non-strict mode. In React 18.x, only the UNSAFE_ name will work.\n\nPlease update the following components: %s", (v7(t5)))
 		end
 	end
 	
 	local Tbl6 = {}
-	local T1 = {}
+	local t1 = {}
 	
-	function Module.recordLegacyContextWarning(Return, p1)
-		-- upvalues: StrictMode (copy), Console (copy), T1 (copy), Tbl6 (copy)
+	function ReactStrictModeWarningsModule.recordLegacyContextWarning(Return, p1)
+		-- upvalues: StrictMode (copy), Console (copy), t1 (copy), Tbl6 (copy)
 		local v2 = nil
 		local Return1 = Return
 		while Return1 ~= nil do
@@ -168,7 +165,7 @@ if ReactGlobalsModule.__DEV__ then
 			
 			return
 		end
-		if T1[Return.type] then return end
+		if t1[Return.type] then return end
 		local Entry = Tbl6[v2]
 		
 		if typeof(Return.type) ~= "function" and (Return.type.contextTypes ~= nil or Return.type.childContextTypes ~= nil or p1 ~= nil and typeof(p1.getChildContext) == "function") then
@@ -180,18 +177,18 @@ if ReactGlobalsModule.__DEV__ then
 		end
 	end
 	
-	function Module.flushLegacyContextWarning()
-		-- upvalues: Tbl6 (copy), GetComponentNameFunction (copy), T1 (copy), v7 (copy), SetCurrentFiberFunction (copy), Console (copy), ResetCurrentFiberFunction (copy)
-		for _, Value in Tbl6 do
-			if #Value == 0 then break end
-			local Entry = Value[1]
-			local T = {}
+	function ReactStrictModeWarningsModule.flushLegacyContextWarning()
+		-- upvalues: Tbl6 (copy), GetComponentNameFunction (copy), t1 (copy), v7 (copy), SetCurrentFiberFunction (copy), Console (copy), ResetCurrentFiberFunction (copy)
+		for _, value in Tbl6 do
+			if #value == 0 then break end
+			local Entry = value[1]
+			local t = {}
 			
-			for _, Value1 in Value do
-				T[GetComponentNameFunction(Value1.type) or "Component"] = true
-				T1[Value1.type] = true
+			for _, value1 in value do
+				t[GetComponentNameFunction(value1.type) or "Component"] = true
+				t1[value1.type] = true
 			end
-			local v3 = v7(T)
+			local v3 = v7(t)
 			local Success, Result = pcall(function()
 				-- upvalues: SetCurrentFiberFunction (upval), Entry (copy), Console (upval), v3 (copy)
 				SetCurrentFiberFunction(Entry)
@@ -205,7 +202,7 @@ if ReactGlobalsModule.__DEV__ then
 		end
 	end
 	
-	function Module.discardPendingWarnings()
+	function ReactStrictModeWarningsModule.discardPendingWarnings()
 		-- upvalues: Tbl (copy), Tbl1 (copy), Tbl2 (copy), Tbl3 (copy), Tbl4 (copy), Tbl5 (copy), Tbl6 (copy)
 		table.clear(Tbl)
 		table.clear(Tbl1)
@@ -216,4 +213,4 @@ if ReactGlobalsModule.__DEV__ then
 		table.clear(Tbl6)
 	end
 end
-return Module
+return ReactStrictModeWarningsModule

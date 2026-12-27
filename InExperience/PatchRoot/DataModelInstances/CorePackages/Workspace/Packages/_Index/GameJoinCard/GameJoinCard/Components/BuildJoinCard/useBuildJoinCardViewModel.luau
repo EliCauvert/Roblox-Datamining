@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -33,10 +30,10 @@ local EnteredChatFromEntryPointFunction = SocialCommonModule.Actions.EnteredChat
 local _UDim = UDim.new(1, 0)
 local GameJoinCardButtonAction = AnalyticsConstantsModule.GameJoinCardButtonAction
 
-local function logBuildCardButton(Chat, UserId) --[[ Line: 40 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1, FriendId)
 	-- upvalues: UseGameJoinCardAnalyticsModule (copy), FFlagSocialCarouselBuildPresence (copy), AnalyticsConstantsModule (copy)
-	UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(Chat, {
-		friendId = UserId,
+	UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(p1, {
+		friendId = FriendId,
 		cardType = if FFlagSocialCarouselBuildPresence then AnalyticsConstantsModule.JoinCardType.Build else nil
 	})
 end
@@ -52,7 +49,7 @@ local function renderViewProfileLink(p1, LayoutOrder)
 end
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseRoactServiceFunction (copy), AppGuiService (copy), FFlagSocialCarouselBuildPresence (copy), UseDispatchFunction (copy), UseAppPolicyFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UserCtaAction (copy), FFlagEnableSplitPane (copy), ButtonVariant (copy), InputSize (copy), _UDim (copy), GameJoinCardButtonAction (copy), UseGameJoinCardAnalyticsModule (copy), AnalyticsConstantsModule (copy), GoToBuildModule (copy), EnteredChatFromEntryPointFunction (copy), ChatEntryPointNames (copy), NotificationType (copy), renderViewProfileLink (copy), AppPage (copy), logBuildCardButton (copy)
+	-- upvalues: UseNavigationFunction (copy), UseRoactServiceFunction (copy), AppGuiService (copy), FFlagSocialCarouselBuildPresence (copy), UseDispatchFunction (copy), UseAppPolicyFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UserCtaAction (copy), FFlagEnableSplitPane (copy), ButtonVariant (copy), InputSize (copy), _UDim (copy), GameJoinCardButtonAction (copy), UseGameJoinCardAnalyticsModule (copy), AnalyticsConstantsModule (copy), GoToBuildModule (copy), EnteredChatFromEntryPointFunction (copy), ChatEntryPointNames (copy), NotificationType (copy), renderViewProfileLink (copy), AppPage (copy)
 	local UserId = p1.userId
 	local UseNavigationResult = UseNavigationFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppGuiService)
@@ -66,7 +63,7 @@ return function(p1)
 		viewProfile = TextKeysModule[UserCtaAction.ViewProfile]
 	})
 	local Push = if FFlagEnableSplitPane then UseNavigationResult.push else UseNavigationResult.navigate
-	local Data = {
+	local config = {
 		id = UserCtaAction.Chat,
 		text = UseLocalizationResult.chat,
 		variant = ButtonVariant.Standard,
@@ -74,8 +71,11 @@ return function(p1)
 		width = _UDim,
 		keepOpenOnActivate = p1.keepsOpenOnNavigation,
 		onActivated = function()
-			-- upvalues: GameJoinCardButtonAction (upval), UserId (copy), UseGameJoinCardAnalyticsModule (upval), FFlagSocialCarouselBuildPresence (upval), AnalyticsConstantsModule (upval), UseDispatchResult (copy), EnteredChatFromEntryPointFunction (upval), ChatEntryPointNames (upval), UseRoactServiceResult (copy), NotificationType (upval), logBuildCardButton (upval)
-			logBuildCardButton(GameJoinCardButtonAction.Chat, UserId)
+			-- upvalues: GameJoinCardButtonAction (upval), UserId (copy), UseGameJoinCardAnalyticsModule (upval), FFlagSocialCarouselBuildPresence (upval), AnalyticsConstantsModule (upval), UseDispatchResult (copy), EnteredChatFromEntryPointFunction (upval), ChatEntryPointNames (upval), UseRoactServiceResult (copy), NotificationType (upval)
+			UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(GameJoinCardButtonAction.Chat, {
+				friendId = UserId,
+				cardType = if FFlagSocialCarouselBuildPresence then AnalyticsConstantsModule.JoinCardType.Build else nil
+			})
 			
 			if FFlagSocialCarouselBuildPresence then
 				UseDispatchResult(EnteredChatFromEntryPointFunction(ChatEntryPointNames.BuildJoinCard))
@@ -83,18 +83,21 @@ return function(p1)
 			UseRoactServiceResult:BroadcastNotification(UserId, NotificationType.LAUNCH_CONVERSATION)
 		end
 	}
-	local Data1 = {
+	local config1 = {
 		id = UserCtaAction.ViewProfile,
 		text = UseLocalizationResult.viewProfile,
 		keepOpenOnActivate = p1.keepsOpenOnNavigation,
 		render = renderViewProfileLink,
 		onActivated = function()
-			-- upvalues: GameJoinCardButtonAction (upval), UserId (copy), UseGameJoinCardAnalyticsModule (upval), FFlagSocialCarouselBuildPresence (upval), AnalyticsConstantsModule (upval), Push (copy), AppPage (upval), logBuildCardButton (upval)
-			logBuildCardButton(GameJoinCardButtonAction.OpenProfileFromViewProfile, UserId)
+			-- upvalues: GameJoinCardButtonAction (upval), UserId (copy), UseGameJoinCardAnalyticsModule (upval), FFlagSocialCarouselBuildPresence (upval), AnalyticsConstantsModule (upval), Push (copy), AppPage (upval)
+			UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(GameJoinCardButtonAction.OpenProfileFromViewProfile, {
+				friendId = UserId,
+				cardType = if FFlagSocialCarouselBuildPresence then AnalyticsConstantsModule.JoinCardType.Build else nil
+			})
 			Push(AppPage.ProfilePlatform, { detail = UserId })
 		end
 	}
-	local Actions = {
+	local List = {
 		{
 			keepOpenOnActivate = true,
 			id = UserCtaAction.GoToBuild,
@@ -103,8 +106,11 @@ return function(p1)
 			inputSize = InputSize.Medium,
 			width = _UDim,
 			onActivated = function()
-				-- upvalues: GameJoinCardButtonAction (upval), UserId (copy), UseGameJoinCardAnalyticsModule (upval), FFlagSocialCarouselBuildPresence (upval), AnalyticsConstantsModule (upval), p1 (copy), GoToBuildModule (upval), UseNavigationResult (copy), logBuildCardButton (upval)
-				logBuildCardButton(GameJoinCardButtonAction.CreateInBuild, UserId)
+				-- upvalues: GameJoinCardButtonAction (upval), UserId (copy), UseGameJoinCardAnalyticsModule (upval), FFlagSocialCarouselBuildPresence (upval), AnalyticsConstantsModule (upval), p1 (copy), GoToBuildModule (upval), UseNavigationResult (copy)
+				UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(GameJoinCardButtonAction.CreateInBuild, {
+					friendId = UserId,
+					cardType = if FFlagSocialCarouselBuildPresence then AnalyticsConstantsModule.JoinCardType.Build else nil
+				})
 				p1.onClose()
 				GoToBuildModule(false, UseNavigationResult)
 			end
@@ -112,9 +118,9 @@ return function(p1)
 	}
 	
 	if UseAppPolicyResult then
-		table.insert(Actions, Data)
+		table.insert(List, config)
 	end
-	table.insert(Actions, Data1)
+	table.insert(List, config1)
 	
-	return { actions = Actions }
+	return { actions = List }
 end

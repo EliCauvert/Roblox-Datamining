@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local ImmutableModule = require(script.Parent.Parent.Immutable)
+﻿local ImmutableModule = require(script.Parent.Parent.Immutable)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local SetDevConsoleVisibilityModule = require(script.Parent.Parent.Actions.SetDevConsoleVisibility)
 local SetDevConsoleMinimizedModule = require(script.Parent.Parent.Actions.SetDevConsoleMinimized)
@@ -11,7 +8,7 @@ local SetActiveTabModule = require(script.Parent.Parent.Actions.SetActiveTab)
 
 return function(p1, p2)
 	-- upvalues: ConstantsModule (copy), SetDevConsoleVisibilityModule (copy), ImmutableModule (copy), SetDevConsolePositionModule (copy), SetDevConsoleMinimizedModule (copy), ChangeDevConsoleSizeModule (copy), SetActiveTabModule (copy)
-	local p3 = p1 or {
+	local P0 = p1 or {
 		isVisible = false,
 		isMinimized = false,
 		visibleStartTime = 0,
@@ -21,23 +18,23 @@ return function(p1, p2)
 	}
 	
 	if p2.type == SetDevConsoleVisibilityModule.name then
-		local Data = { isVisible = p2.isVisible }
+		local config = { isVisible = p2.isVisible }
 		
-		if Data.isVisible then
-			Data.isMinimized = false
-			Data.visibleStartTime = tick()
+		if config.isVisible then
+			config.isMinimized = false
+			config.visibleStartTime = tick()
 		end
-		return ImmutableModule.JoinDictionaries(p3, Data)
+		return ImmutableModule.JoinDictionaries(P0, config)
 	elseif p2.type == SetDevConsolePositionModule.name then
-		return (ImmutableModule.Set(p3, "position", p2.position))
+		return (ImmutableModule.Set(P0, "position", p2.position))
 	elseif p2.type == SetDevConsoleMinimizedModule.name then
-		return (ImmutableModule.Set(p3, "isMinimized", p2.isMinimized))
+		return (ImmutableModule.Set(P0, "isMinimized", p2.isMinimized))
 	elseif p2.type == ChangeDevConsoleSizeModule.name then
-		if p3.formFactor == ConstantsModule.FormFactor.Large then
-			return (ImmutableModule.Set(p3, "size", p2.newSize))
+		if P0.formFactor == ConstantsModule.FormFactor.Large then
+			return (ImmutableModule.Set(P0, "size", p2.newSize))
 		end
 	elseif p2.type == SetActiveTabModule.name then
-		return (ImmutableModule.Set(p3, "isMinimized", false))
+		return (ImmutableModule.Set(P0, "isMinimized", false))
 	end
-	return p3
+	return P0
 end

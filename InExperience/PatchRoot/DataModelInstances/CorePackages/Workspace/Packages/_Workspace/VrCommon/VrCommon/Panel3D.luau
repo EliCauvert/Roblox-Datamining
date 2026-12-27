@@ -1,22 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 26.3ms ]]
-
-local VrCommon = script:FindFirstAncestor("VrCommon")
-local Parent = VrCommon.Parent
+﻿local VrCommon = script:FindFirstAncestor("VrCommon")
 local VRService = game:GetService("VRService")
 local RunService = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
 local CoreGui = game:GetService("CoreGui")
 local VRUtilModule = require(VrCommon.VRUtil)
-local CreateFunction = require(Parent.AppCommonLib).Create
+local CreateFunction = require(VrCommon.Parent.AppCommonLib).Create
 local Text = "Panel3DRenderStep-" .. game:GetService("HttpService"):GenerateGUID()
 local _Vector2 = Vector2.new(0, 0)
 local _CFrame = CFrame.new(0, -0.5, -5.5)
 local _CFrame1 = CFrame.new(0, 0, -3)
-local v1 = CFrame.new(0, 0, -0.1) * CFrame.Angles(0, math.pi, 0)
+local v1 = CFrame.new(0, 0, -0.1) * CFrame.Angles(0, 3.141592653589793, 0)
 local ModalPanel = nil
 local ModalPanel1 = nil
-local LookAtDistance = math.huge
+local LookAtDistance = 1e999
 local v2 = nil
 local CursorPos: Vector2 = _Vector2
 local NewResults = {}
@@ -26,14 +22,14 @@ local Frame = CreateFunction("ImageLabel")({
 	ZIndex = 1000000000,
 	ImageColor3 = Color3.new(0, 1, 0)
 })
-local Parent1 = CreateFunction("Folder")({ Name = "VRCorePanelParts", Archivable = false })
+local Parent = CreateFunction("Folder")({ Name = "VRCorePanelParts", Archivable = false })
 local CoreEffectFolder = CreateFunction("Folder")({ Name = "VRCoreEffectParts", Archivable = false })
 pcall(function()
-	-- upvalues: GuiService (copy), Parent1 (copy), CoreEffectFolder (copy)
-	GuiService.CoreGuiFolder = Parent1
+	-- upvalues: GuiService (copy), Parent (copy), CoreEffectFolder (copy)
+	GuiService.CoreGuiFolder = Parent
 	GuiService.CoreEffectFolder = CoreEffectFolder
 end)
-local Module = {
+local Panel3DModule = {
 	Type = {
 		None = 0,
 		Standard = 1,
@@ -50,7 +46,7 @@ local Module = {
 		-- upvalues: VRService (copy)
 		local UserCFrame = VRService:GetUserCFrame(Enum.UserCFrame.Head)
 		local LookVector = UserCFrame.lookVector
-		local _CFrame = CFrame.Angles(0, math.atan2(-LookVector.Z, LookVector.X) - math.pi / 2, 0)
+		local _CFrame = CFrame.Angles(0, math.atan2(-LookVector.Z, LookVector.X) - 1.5707963267948966, 0)
 		
 		if p1 then
 			_CFrame += UserCFrame.p
@@ -59,13 +55,13 @@ local Module = {
 	end,
 	FindContainerOf = function(Descendant)
 		-- upvalues: NewResults (copy)
-		for _, NewResult in pairs(NewResults) do
-			if NewResult.gui and NewResult.gui:IsAncestorOf(Descendant) then
-				return NewResult
+		for _, newResult in pairs(NewResults) do
+			if newResult.gui and newResult.gui:IsAncestorOf(Descendant) then
+				return newResult
 			end
-			for _, Subpanel in pairs(NewResult.subpanels) do
-				if Subpanel.gui and Subpanel.gui:IsAncestorOf(Descendant) then
-					return NewResult
+			for _, subpanel in pairs(newResult.subpanels) do
+				if subpanel.gui and subpanel.gui:IsAncestorOf(Descendant) then
+					return newResult
 				end
 			end
 		end
@@ -94,29 +90,27 @@ local Module = {
 		local RayPlaneIntersectionResult = VRUtilModule.RayPlaneIntersection(p1, LookVector, RenderCFrame.p + LookVector * Z * 0.5)
 		
 		if RayPlaneIntersectionResult then
-			local X1 = Frame.AbsoluteSize.X
-			local Y1 = Frame.AbsoluteSize.Y
-			local NewVector = RenderCFrame:pointToObjectSpace(RayPlaneIntersectionResult) * Vector3.new(-1, 1, 1) + Vector3.new(X / 2, -Y / 2, 0)
-			local _Vector2 = Vector2.new(NewVector.X / X * X1, NewVector.Y / Y * -Y1)
-			local X2 = _Vector2.X
-			local Y2 = _Vector2.Y
-			local X21 = Frame1.AbsolutePosition.X
-			local Y21 = Frame1.AbsolutePosition.Y
-			local X3 = Frame1.AbsoluteSize.X
-			local Y3 = Frame1.AbsoluteSize.Y
+			local NewVector = RenderCFrame:pointToObjectSpace(RayPlaneIntersectionResult) * vector.create(-1, 1, 1) + Vector3.new(X / 2, -Y / 2, 0)
+			local _Vector2 = Vector2.new(NewVector.X / X * Frame.AbsoluteSize.X, NewVector.Y / Y * -Frame.AbsoluteSize.Y)
+			local X1 = _Vector2.X
+			local Y1 = _Vector2.Y
+			local X11 = Frame1.AbsolutePosition.X
+			local Y11 = Frame1.AbsolutePosition.Y
+			local X2 = Frame1.AbsoluteSize.X
+			local Y2 = Frame1.AbsoluteSize.Y
 			
-			return RayPlaneIntersectionResult, NewVector, _Vector2, Frame.Enabled and X21 <= X2 and X2 <= X21 + X3 and Y21 <= Y2 and Y2 <= Y21 + Y3 or false
+			return RayPlaneIntersectionResult, NewVector, _Vector2, Frame.Enabled and X11 <= X1 and X1 <= X11 + X2 and Y11 <= Y1 and Y1 <= Y11 + Y2 or false
 		else
 			return nil, nil, nil, false
 		end
 	end
 }
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1.new(Name)
-	-- upvalues: Module (copy), NewResults (copy), Module1 (copy)
-	local Data = {
+function Module.new(Name)
+	-- upvalues: Panel3DModule (copy), NewResults (copy), Module (copy)
+	local config = {
 		name = Name,
 		part = false,
 		gui = false,
@@ -124,7 +118,7 @@ function Module1.new(Name)
 		height = 1,
 		isVisible = false,
 		isEnabled = false,
-		panelType = Module.Type.None,
+		panelType = Panel3DModule.Type.None,
 		pixelScale = 1,
 		showCursor = true,
 		canFade = true,
@@ -142,7 +136,7 @@ function Module1.new(Name)
 		isOffscreen = true,
 		lookAtPixel = Vector2.new(-1, -1),
 		cursorPos = Vector2.new(-1, -1),
-		lookAtDistance = math.huge,
+		lookAtDistance = 1e999,
 		lookAtGuiElement = false,
 		isClosest = true,
 		localCF = CFrame.new(),
@@ -156,35 +150,35 @@ function Module1.new(Name)
 		lerpInitialSize = Vector2.new(0, 0),
 		FollowView = true,
 		LastFollowCF = nil,
-		LastCameraPos = Vector3.new(0, 0, 0),
+		LastCameraPos = vector.create(0, 0, 0),
 		wristTargetPosition = Vector3.new()
 	}
 	
 	if NewResults[Name] then
 		error("A panel by the name of " .. Name .. " already exists.")
 	end
-	NewResults[Name] = Data
+	NewResults[Name] = config
 	
-	return (setmetatable(Data, Module1))
+	return (setmetatable(config, Module))
 end
 
-function Module1:GetPart()
-	-- upvalues: CreateFunction (copy), Parent1 (copy)
+function Module:GetPart()
+	-- upvalues: CreateFunction (copy), Parent (copy)
 	if not self.part then
 		self.part = CreateFunction("Part")({
 			Transparency = 1,
 			CanCollide = false,
 			CanTouch = false,
 			Anchored = true,
-			Size = Vector3.new(1, 1, 0.20000000298023224),
+			Size = vector.create(1, 1, 0.20000000298023224),
 			Name = self.name,
-			Parent = Parent1
+			Parent = Parent
 		})
 	end
 	return self.part
 end
 
-function Module1:GetGUI()
+function Module:GetGUI()
 	-- upvalues: CreateFunction (copy), CoreGui (copy)
 	if not self.gui then
 		self.gui = CreateFunction("SurfaceGui")({
@@ -202,80 +196,82 @@ function Module1:GetGUI()
 	return self.gui
 end
 
-function Module1:FindHoveredGuiElement(Frames)
+function Module:FindHoveredGuiElement(Frames)
 	local X = self.lookAtPixel.X
 	local Y = self.lookAtPixel.Y
 	
-	for i, Frame in pairs(Frames) do
-		local AbsolutePosition = Frame.AbsolutePosition
-		local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize
+	for i, frame in pairs(Frames) do
+		local AbsolutePosition = frame.AbsolutePosition
+		local NewAbsolutePosition = frame.AbsolutePosition + frame.AbsoluteSize
 		
 		if AbsolutePosition.X <= X and X <= NewAbsolutePosition.X and AbsolutePosition.Y <= Y and Y <= NewAbsolutePosition.Y then
-			return Frame, i
+			return frame, i
 		end
 	end
 end
 
-function Module1:SetPartCFrame(ScaledLocalCF)
+function Module:SetPartCFrame(ScaledLocalCF)
 	-- upvalues: v1 (copy)
 	self:GetPart().CFrame = ScaledLocalCF * v1
 end
 
-function Module1:SetEnabled(IsEnabled)
-	-- upvalues: Parent1 (copy)
+function Module:SetEnabled(IsEnabled)
+	-- upvalues: Parent (copy)
 	if self.isEnabled == IsEnabled then return end
 	self.isEnabled = IsEnabled
 	
 	if IsEnabled then
-		self:GetPart().Parent = Parent1
+		self:GetPart().Parent = Parent
 		self:GetGUI().Enabled = true
 		
-		for _, Subpanel in pairs(self.subpanels) do
-			Subpanel:SetEnabled(Subpanel:GetEnabled())
+		for _, subpanel in pairs(self.subpanels) do
+			subpanel:SetEnabled(subpanel:GetEnabled())
 		end
 	else
 		self:GetPart().Parent = nil
 		self:GetGUI().Enabled = false
 		
-		for _, Subpanel1 in pairs(self.subpanels) do
-			Subpanel1:SetEnabled(Subpanel1:GetEnabled())
+		for _, subpanel1 in pairs(self.subpanels) do
+			subpanel1:SetEnabled(subpanel1:GetEnabled())
 		end
 	end
 	self:OnEnabled(IsEnabled)
 end
 
-function Module1:StartLerp(p1)
-	-- upvalues: Module (copy)
-	if self.panelType ~= Module.Type.UIManagerManaged then
+function Module:StartLerp(p1)
+	-- upvalues: Panel3DModule (copy)
+	if self.panelType ~= Panel3DModule.Type.UIManagerManaged then
 		self.lerpInitialCF = self:GetPart().CFrame * CFrame.new(0, -1.5, 0)
 		self.lerpTime = 1
 		self.lerpInitialSize = Vector2.new(self.width, self.height)
 		self.lerpScaleSize = p1 and p1 or Vector2.new(0, 0)
+		
+		return
 	end
 end
 
-function Module1:EvaluatePositioning(p1, Scale, p2, Scale1: number)
-	-- upvalues: Module (copy), _CFrame (copy), VRService (copy), _CFrame1 (copy), VRUtilModule (copy)
-	if self.panelType == Module.Type.UIManagerManaged then return end
-	if self.panelType == Module.Type.Fixed then
+function Module:EvaluatePositioning(p1, p2, p3, p4: number)
+	-- upvalues: Panel3DModule (copy), _CFrame (copy), VRService (copy), _CFrame1 (copy), VRUtilModule (copy)
+	if self.panelType == Panel3DModule.Type.UIManagerManaged then return end
+	if self.panelType == Panel3DModule.Type.Fixed then
 		self:SetPartCFrame(p1 * (self.localCF - self.localCF.p + self.localCF.p * workspace.CurrentCamera.HeadScale))
-	elseif self.panelType == Module.Type.HorizontalFollow then
-		self:SetPartCFrame(p1 * (CFrame.new(p2.p, p2.p + p2.lookVector * Vector3.new(1, 0, 1)) * self.angleFromForward * self.angleFromHorizon * CFrame.new(0, 0, workspace.CurrentCamera.HeadScale * -self.distance)))
-	elseif self.panelType == Module.Type.FixedToHead then
-		self:SetPartCFrame(Scale * (self.localCF - self.localCF.p + self.localCF.p * workspace.CurrentCamera.HeadScale))
-	elseif self.panelType == Module.Type.Standard then
+	elseif self.panelType == Panel3DModule.Type.HorizontalFollow then
+		self:SetPartCFrame(p1 * (CFrame.new(p3.p, p3.p + p3.lookVector * vector.create(1, 0, 1)) * self.angleFromForward * self.angleFromHorizon * CFrame.new(0, 0, workspace.CurrentCamera.HeadScale * -self.distance)))
+	elseif self.panelType == Panel3DModule.Type.FixedToHead then
+		self:SetPartCFrame(p2 * (self.localCF - self.localCF.p + self.localCF.p * workspace.CurrentCamera.HeadScale))
+	elseif self.panelType == Panel3DModule.Type.Standard then
 		if self.needsPositionUpdate or self.alwaysUpdatePosition then
 			self.needsPositionUpdate = false
-			self.originCF = Module.GetHeadLookXZ(true) * CFrame.new(_CFrame.Position * workspace.CurrentCamera.HeadScale)
+			self.originCF = Panel3DModule.GetHeadLookXZ(true) * CFrame.new(_CFrame.Position * workspace.CurrentCamera.HeadScale)
 		end
 		self:SetPartCFrame(p1 * self.originCF * self.localCF)
-	elseif self.panelType == Module.Type.NewStandard then
+	elseif self.panelType == Panel3DModule.Type.NewStandard then
 		if self.needsPositionUpdate or self.alwaysUpdatePosition then
 			self.needsPositionUpdate = false
 			self.originCF = VRService:GetUserCFrame(Enum.UserCFrame.Head) * CFrame.new(_CFrame1.Position * workspace.CurrentCamera.HeadScale)
 		end
 		self:SetPartCFrame(p1 * self.originCF * self.localCF)
-	elseif self.panelType == Module.Type.WristView then
+	elseif self.panelType == Panel3DModule.Type.WristView then
 		if VRService:GetUserCFrameEnabled(Enum.UserCFrame.LeftHand) then
 			if self.needsPositionUpdate or self.alwaysUpdatePosition then
 				self.needsPositionUpdate = false
@@ -288,12 +284,11 @@ function Module1:EvaluatePositioning(p1, Scale, p2, Scale1: number)
 				local _Vector3 = Vector3.new(Position.x, ScaledUserCFrame.Position.y - 0.33, Position.z)
 				Position = ScaledUserCFrame.Position + (_Vector3 - ScaledUserCFrame.Position).Unit * math.clamp((_Vector3 - ScaledUserCFrame.Position).Magnitude, self.distance - 0.5, self.distance + 0.5)
 			end
-			local _CFrame2 = CFrame.new(Position, (Vector3.new(ScaledUserCFrame.Position.x, Position.y, ScaledUserCFrame.Position.z)))
-			self:GetPart().CFrame = _CFrame2
+			self:GetPart().CFrame = CFrame.new(Position, (Vector3.new(ScaledUserCFrame.Position.x, Position.y, ScaledUserCFrame.Position.z)))
 		else
 			self:SetPartCFrame(p1 * (self.localCF - self.localCF.p + self.localCF.p * workspace.CurrentCamera.HeadScale))
 		end
-	elseif self.panelType == Module.Type.PositionLocked then
+	elseif self.panelType == Panel3DModule.Type.PositionLocked then
 		local UserCFrameWorldSpace = VRUtilModule.GetUserCFrameWorldSpace(Enum.UserCFrame.Head)
 		
 		if not self.LastFollowCF then
@@ -314,30 +309,30 @@ function Module1:EvaluatePositioning(p1, Scale, p2, Scale1: number)
 		end
 		local NewPosition = UserCFrameWorldSpace.Position + self.LastFollowCF.LookVector * (self.distance * workspace.CurrentCamera.HeadScale + 0.1)
 		local _Vector3 = Vector3.new(NewPosition.X, UserCFrameWorldSpace.Position.Y - 0.5 * workspace.CurrentCamera.HeadScale, NewPosition.Z)
-		local _CFrame3 = CFrame.new(_Vector3, (Vector3.new(UserCFrameWorldSpace.Position.x, _Vector3.y, UserCFrameWorldSpace.Position.z)))
-		self:GetPart().CFrame = _CFrame3
+		self:GetPart().CFrame = CFrame.new(_Vector3, (Vector3.new(UserCFrameWorldSpace.Position.x, _Vector3.y, UserCFrameWorldSpace.Position.z)))
 	end
 	if self.lerpInitialCF and self.lerpTime > 0 then
-		local _CFrame4 = self:GetPart().CFrame
-		self.lerpTime -= Scale1 * 4
-		local ClampedLerpTime = math.clamp(1 - self.lerpTime, 0, 1)
-		local Interpolated = self.lerpInitialCF:Lerp(_CFrame4, ClampedLerpTime)
-		self:GetPart().CFrame = Interpolated
+		local _CFrame2 = self:GetPart().CFrame
+		self.lerpTime -= p4 * 4
+		local ClampedValue = math.clamp(1 - self.lerpTime, 0, 1)
+		self:GetPart().CFrame = self.lerpInitialCF:Lerp(_CFrame2, ClampedValue)
 		
 		if self.lerpScaleSize.x > 0 or self.lerpScaleSize.y > 0 then
-			local Interpolated1 = self.lerpInitialSize:Lerp(self.lerpScaleSize, ClampedLerpTime)
-			self:ResizeStuds(Interpolated1.x, Interpolated1.y, self.pixelsPerStud)
+			local Interpolated = self.lerpInitialSize:Lerp(self.lerpScaleSize, ClampedValue)
+			self:ResizeStuds(Interpolated.x, Interpolated.y, self.pixelsPerStud)
 		end
 	end
 end
 
-function Module1:SetLookedAt(p1)
+function Module:SetLookedAt(p1)
 	if not self.isLookedAt and p1 then
 		self.isLookedAt = true
 		self:OnMouseEnter(self.lookAtPixel.X, self.lookAtPixel.Y)
 		
 		if self.forceShowUntilLookedAt then
 			self.forceShowUntilLookedAt = false
+			
+			return
 		end
 	elseif self.isLookedAt and not p1 then
 		self.isLookedAt = false
@@ -345,25 +340,25 @@ function Module1:SetLookedAt(p1)
 	end
 end
 
-function Module1:EvaluateGaze(Scale, p1, _, _, p2)
-	-- upvalues: _Vector2 (copy), Module (copy), CursorPos (ref), v2 (ref), VRService (copy), LookAtDistance (ref)
+function Module:EvaluateGaze(p1, p2, _, _, p3)
+	-- upvalues: _Vector2 (copy), Panel3DModule (copy), CursorPos (ref), v2 (ref), VRService (copy), LookAtDistance (ref)
 	self.isClosest = false
 	self.lookAtPixel = _Vector2
-	self.lookAtDistance = math.huge
+	self.lookAtDistance = 1e999
 	local v3 = nil
 	local DepthOffset = 0
 	
-	for _, Subpanel in pairs(self.subpanels) do
-		if Subpanel.part and Subpanel.guiElement then
-			local RaycastOntoPanelResult, _, RaycastOntoPanelResult3, RaycastOntoPanelResult4 = Module.RaycastOntoPanel(Subpanel.part, Subpanel.gui, Subpanel.guiElement, p2)
+	for _, subpanel in pairs(self.subpanels) do
+		if subpanel.part and subpanel.guiElement then
+			local RaycastOntoPanelResult, _, RaycastOntoPanelResult3, RaycastOntoPanelResult4 = Panel3DModule.RaycastOntoPanel(subpanel.part, subpanel.gui, subpanel.guiElement, p3)
 			
 			if RaycastOntoPanelResult then
-				Subpanel.lookAtPixel = RaycastOntoPanelResult3
-				Subpanel.cursorPos = RaycastOntoPanelResult3
+				subpanel.lookAtPixel = RaycastOntoPanelResult3
+				subpanel.cursorPos = RaycastOntoPanelResult3
 				
-				if RaycastOntoPanelResult4 and DepthOffset < Subpanel.depthOffset then
-					v3 = Subpanel
-					DepthOffset = Subpanel.depthOffset
+				if RaycastOntoPanelResult4 and DepthOffset < subpanel.depthOffset then
+					v3 = subpanel
+					DepthOffset = subpanel.depthOffset
 				end
 			end
 		end
@@ -372,41 +367,40 @@ function Module1:EvaluateGaze(Scale, p1, _, _, p2)
 		CursorPos = v3.cursorPos
 		v2 = v3
 		
-		for _, Subpanel in pairs(self.subpanels) do
-			if Subpanel ~= v3 then
-				Subpanel:SetLookedAt(false)
+		for _, subpanel1 in pairs(self.subpanels) do
+			if subpanel1 ~= v3 then
+				subpanel1:SetLookedAt(false)
 			end
 		end
 		v3:SetLookedAt(true)
 	end
-	if self.panelType == Module.Type.WristView then
+	if self.panelType == Panel3DModule.Type.WristView then
 		self.isWristHeldUp = false
 		local UserCFrame = VRService:GetUserCFrame(Enum.UserCFrame.LeftHand)
-		local ScaledScale = Scale * CFrame.new(UserCFrame.Position * workspace.CurrentCamera.HeadScale)
+		local v4 = p1 * CFrame.new(UserCFrame.Position * workspace.CurrentCamera.HeadScale)
 		
 		if self.distance == 0 then
-			local ScaledScale1 = Scale * VRService:GetUserCFrame(Enum.UserCFrame.Head)
-			local Position = ScaledScale.Position
-			local _Vector3 = Vector3.new(Position.x, ScaledScale1.Position.y - 0.33, Position.z)
-			self.isWristHeldUp = (ScaledScale1.Position + (_Vector3 - ScaledScale1.Position).Unit * math.clamp((_Vector3 - ScaledScale1.Position).Magnitude, 0.5, 1) - ScaledScale.Position).Magnitude < 0.25
+			local ScaledUserCFrame = p1 * VRService:GetUserCFrame(Enum.UserCFrame.Head)
+			local Position = v4.Position
+			local _Vector3 = Vector3.new(Position.x, ScaledUserCFrame.Position.y - 0.33, Position.z)
+			self.isWristHeldUp = (ScaledUserCFrame.Position + (_Vector3 - ScaledUserCFrame.Position).Unit * math.clamp((_Vector3 - ScaledUserCFrame.Position).Magnitude, 0.5, 1) - v4.Position).Magnitude < 0.25
 		else
 			local UserCFrame1 = VRService:GetUserCFrame(Enum.UserCFrame.RightHand)
-			local DotProduct = UserCFrame1.LookVector:Dot(UserCFrame.Position - UserCFrame1.Position)
 			
-			if (UserCFrame.Position - (UserCFrame1.Position + UserCFrame1.LookVector * DotProduct)).Magnitude < 0.5 then
+			if (UserCFrame.Position - (UserCFrame1.Position + UserCFrame1.LookVector * UserCFrame1.LookVector:Dot(UserCFrame.Position - UserCFrame1.Position))).Magnitude < 0.5 then
 				self.isWristHeldUp = true
 			end
 		end
 	end
-	local Gui = self:GetGUI()
-	local RaycastOntoPanelResult1, _, RaycastOntoPanelResult3_1, RaycastOntoPanelResult4_1 = Module.RaycastOntoPanel(self:GetPart(), Gui, Gui, p2)
+	local GUI = self:GetGUI()
+	local RaycastOntoPanelResult1, _, RaycastOntoPanelResult3_1, RaycastOntoPanelResult4_1 = Panel3DModule.RaycastOntoPanel(self:GetPart(), GUI, GUI, p3)
 	
 	if RaycastOntoPanelResult1 then
 		self.isOffscreen = false
 		self.lookAtPixel = RaycastOntoPanelResult3_1
 		self.cursorPos = RaycastOntoPanelResult3_1
 		self:SetLookedAt(RaycastOntoPanelResult4_1)
-		self.lookAtDistance = (RaycastOntoPanelResult1 - p1.p).magnitude
+		self.lookAtDistance = (RaycastOntoPanelResult1 - p2.p).magnitude
 		
 		if self.isLookedAt and self.lookAtDistance < LookAtDistance and self.showCursor then
 			LookAtDistance = self.lookAtDistance
@@ -414,6 +408,8 @@ function Module1:EvaluateGaze(Scale, p1, _, _, p2)
 			
 			if not v3 then
 				CursorPos = self.cursorPos
+				
+				return
 			end
 		end
 	else
@@ -426,9 +422,9 @@ function Module1:EvaluateGaze(Scale, p1, _, _, p2)
 	end
 end
 
-function Module1:EvaluateTransparency()
-	-- upvalues: Module (copy)
-	if self.panelType == Module.Type.UIManagerManaged then
+function Module:EvaluateTransparency()
+	-- upvalues: Panel3DModule (copy)
+	if self.panelType == Panel3DModule.Type.UIManagerManaged then
 		self.transparency = 1
 		
 		return
@@ -445,12 +441,14 @@ function Module1:EvaluateTransparency()
 	end
 	if self.isOffscreen then
 		self.transparency = 1
+		
+		return
 	else
 		self.transparency = self:CalculateTransparency()
 	end
 end
 
-function Module1:Update(p3, p4, p5, p6, p7, p8)
+function Module:Update(p4, p5, p6, p7, p8, p9)
 	-- upvalues: ModalPanel (ref)
 	if (self.forceShowUntilLookedAt or tick() < self.forceShowUntilTick) and not self.part then
 		self:GetPart()
@@ -467,36 +465,38 @@ function Module1:Update(p3, p4, p5, p6, p7, p8)
 		
 		return
 	end
-	self:PreUpdate(p3, p4, p5, p6, p8)
+	self:PreUpdate(p4, p5, p6, p7, p9)
 	
 	if self.isVisible then
-		self:EvaluatePositioning(p3, p4, p5, p8)
+		self:EvaluatePositioning(p4, p5, p6, p9)
 		
-		for _, Subpanel in pairs(self.subpanels) do
-			Subpanel:Update()
+		for _, subpanel in pairs(self.subpanels) do
+			subpanel:Update()
 		end
-		self:EvaluateGaze(p3, p4, p5, p6, p7)
-		self:EvaluateTransparency(p3, p4)
+		self:EvaluateGaze(p4, p5, p6, p7, p8)
+		self:EvaluateTransparency(p4, p5)
+		
+		return
 	elseif self.alwaysUpdatePosition then
-		self:EvaluatePositioning(p3, p4, p5, p8)
+		self:EvaluatePositioning(p4, p5, p6, p9)
 	end
 end
 
-function Module1:PreUpdate(_, _, _, _, _) end
+function Module:PreUpdate(_, _, _, _, _) end
 
-function Module1:OnUpdate(_) end
+function Module:OnUpdate(_) end
 
-function Module1:OnMouseEnter(_, _) end
+function Module:OnMouseEnter(_, _) end
 
-function Module1:OnMouseLeave(_, _) end
+function Module:OnMouseLeave(_, _) end
 
-function Module1:OnEnabled(_) end
+function Module:OnEnabled(_) end
 
-function Module1:OnModalChanged(_) end
+function Module:OnModalChanged(_) end
 
-function Module1:OnVisibilityChanged(_) end
+function Module:OnVisibilityChanged(_) end
 
-function Module1:CalculateTransparency(): number
+function Module:CalculateTransparency(): number
 	if not self.canFade then
 		return 0
 	end
@@ -516,130 +516,132 @@ function Module1:CalculateTransparency(): number
 	return (math.max(0, (math.min(1, (math.sqrt(Negated ^ 2 + Negated1 ^ 2) - 10) / 20))))
 end
 
-function Module1:ResizeStuds(Width, Height, PixelsPerStud)
-	-- upvalues: Module (copy)
-	if self.panelType == Module.Type.UIManagerManaged then return end
+function Module:ResizeStuds(Width, Height, PixelsPerStud)
+	-- upvalues: Panel3DModule (copy)
+	if self.panelType == Panel3DModule.Type.UIManagerManaged then return end
 	local PixelsPerStud1 = PixelsPerStud or 64
 	self.width = Width
 	self.height = Height
 	self.pixelScale = PixelsPerStud1 / 64
 	local Part = self:GetPart()
 	Part.Size = Vector3.new(self.width * workspace.CurrentCamera.HeadScale, self.height * workspace.CurrentCamera.HeadScale, 0.2)
-	local Gui = self:GetGUI()
-	Gui.CanvasSize = Vector2.new(PixelsPerStud1 * self.width, PixelsPerStud1 * self.height)
+	local GUI = self:GetGUI()
+	GUI.CanvasSize = Vector2.new(PixelsPerStud1 * self.width, PixelsPerStud1 * self.height)
 	
-	for _, Subpanel in pairs(self.subpanels) do
-		if Subpanel.part then
-			Subpanel.part.Size = Part.Size
+	for _, subpanel in pairs(self.subpanels) do
+		if subpanel.part then
+			subpanel.part.Size = Part.Size
 		end
-		if Subpanel.gui then
-			Subpanel.gui.CanvasSize = Gui.CanvasSize
+		if subpanel.gui then
+			subpanel.gui.CanvasSize = GUI.CanvasSize
 		end
 	end
 end
 
-function Module1:ResizePixels(p9, p10, p11)
-	local p12 = p11 or 64
-	self:ResizeStuds(p9 / p12, p10 / p12, p12)
+function Module:ResizePixels(p10, p11, p12)
+	local P67 = p12 or 64
+	self:ResizeStuds(p10 / P67, p11 / P67, P67)
 end
 
-function Module1:OnHeadScaleChanged()
+function Module:OnHeadScaleChanged()
 	self:ResizeStuds(self.width, self.height, self.pixelScale * 64)
 end
 
-function Module1:SetType(PanelType, p9)
-	-- upvalues: Module (copy)
+function Module:SetType(PanelType, p10)
+	-- upvalues: Panel3DModule (copy)
 	self.panelType = PanelType
 	self.localCF = CFrame.new()
 	self.angleFromHorizon = false
 	self.angleFromForward = false
 	self.distance = 0
 	
-	if not p9 then
-		p9 = {}
+	if not p10 then
+		p10 = {}
 	end
-	if PanelType == Module.Type.None then return end
-	if PanelType == Module.Type.Standard then
-		self.localCF = p9.CFrame or CFrame.new()
+	if PanelType == Panel3DModule.Type.None then return end
+	if PanelType == Panel3DModule.Type.Standard then
+		self.localCF = p10.CFrame or CFrame.new()
 		
 		return
 	end
-	if PanelType == Module.Type.Fixed then
-		self.localCF = p9.CFrame or CFrame.new()
+	if PanelType == Panel3DModule.Type.Fixed then
+		self.localCF = p10.CFrame or CFrame.new()
 		
 		return
 	end
-	if PanelType == Module.Type.HorizontalFollow then
-		self.angleFromHorizon = CFrame.Angles(p9.angleFromHorizon or 0, 0, 0)
-		self.angleFromForward = CFrame.Angles(0, p9.angleFromForward or 0, 0)
-		self.distance = p9.distance or 5
+	if PanelType == Panel3DModule.Type.HorizontalFollow then
+		self.angleFromHorizon = CFrame.Angles(p10.angleFromHorizon or 0, 0, 0)
+		self.angleFromForward = CFrame.Angles(0, p10.angleFromForward or 0, 0)
+		self.distance = p10.distance or 5
 		
 		return
 	end
-	if PanelType == Module.Type.FixedToHead then
-		self.localCF = p9.CFrame or CFrame.new()
+	if PanelType == Panel3DModule.Type.FixedToHead then
+		self.localCF = p10.CFrame or CFrame.new()
 		
 		return
 	end
-	if PanelType == Module.Type.NewStandard then
-		self.localCF = p9.CFrame or CFrame.new()
+	if PanelType == Panel3DModule.Type.NewStandard then
+		self.localCF = p10.CFrame or CFrame.new()
 		
 		return
 	end
-	if PanelType == Module.Type.WristView then
-		self.localCF = p9.CFrame or CFrame.new()
+	if PanelType == Panel3DModule.Type.WristView then
+		self.localCF = p10.CFrame or CFrame.new()
 		self.distance = 0
 		
 		return
 	end
-	if PanelType == Module.Type.PositionLocked then
-		self.localCF = p9.CFrame or CFrame.new()
+	if PanelType == Panel3DModule.Type.PositionLocked then
+		self.localCF = p10.CFrame or CFrame.new()
 		
 		return
 	end
-	if PanelType == Module.Type.UIManagerManaged then
-		self.part = p9.uiManagerPanelPart
+	if PanelType == Panel3DModule.Type.UIManagerManaged then
+		self.part = p10.uiManagerPanelPart
+		
+		return
 	else
 		error("Invalid Panel type")
 	end
 end
 
-function Module1:IsUIManagerManagedType(): boolean
-	-- upvalues: Module (copy)
-	return self.panelType == Module.Type.UIManagerManaged
+function Module:IsUIManagerManagedType(): boolean
+	-- upvalues: Panel3DModule (copy)
+	return self.panelType == Panel3DModule.Type.UIManagerManaged
 end
 
-function Module1:IsPositionLockedType(): boolean
-	-- upvalues: Module (copy)
-	return self.panelType == Module.Type.PositionLocked
+function Module:IsPositionLockedType(): boolean
+	-- upvalues: Panel3DModule (copy)
+	return self.panelType == Panel3DModule.Type.PositionLocked
 end
 
-function Module1:SetVisible(IsVisible, p9)
-	-- upvalues: Module (copy), VRService (copy), _CFrame1 (copy), ModalPanel (ref), ModalPanel1 (ref)
+function Module:SetVisible(IsVisible, p10)
+	-- upvalues: Panel3DModule (copy), VRService (copy), _CFrame1 (copy), ModalPanel (ref), ModalPanel1 (ref)
 	if IsVisible ~= self.isVisible then
 		self:OnVisibilityChanged(IsVisible)
 		
 		if IsVisible then
 			self.needsPositionUpdate = true
 			
-			if self.panelType == Module.Type.WristView then
+			if self.panelType == Panel3DModule.Type.WristView then
 				self.originCF = VRService:GetUserCFrame(Enum.UserCFrame.Head) * _CFrame1
 			end
 		else
-			Module.OnPanelClosed:Fire(self.name)
+			Panel3DModule.OnPanelClosed:Fire(self.name)
 		end
 	end
 	self.isVisible = IsVisible
 	self:SetEnabled(IsVisible)
 	
-	if IsVisible and p9 then
-		Module.SetModalPanel(self)
+	if IsVisible and p10 then
+		Panel3DModule.SetModalPanel(self)
 	end
 	if not IsVisible and ModalPanel == self then
-		if p9 then
-			Module.SetModalPanel(ModalPanel1)
+		if p10 then
+			Panel3DModule.SetModalPanel(ModalPanel1)
 		else
-			Module.SetModalPanel(nil)
+			Panel3DModule.SetModalPanel(nil)
 			
 			if ModalPanel1 == self then
 				ModalPanel1 = nil
@@ -651,28 +653,30 @@ function Module1:SetVisible(IsVisible, p9)
 	end
 end
 
-function Module1:IsVisible()
+function Module:IsVisible()
 	return self.isVisible
 end
 
-function Module1:LinkTo(LinkedTo)
-	-- upvalues: Module (copy)
+function Module:LinkTo(LinkedTo)
+	-- upvalues: Panel3DModule (copy)
 	if type(LinkedTo) == "string" then
-		self.linkedTo = Module.Get(LinkedTo)
+		self.linkedTo = Panel3DModule.Get(LinkedTo)
+		
+		return
 	else
 		self.linkedTo = LinkedTo
 	end
 end
 
-function Module1:ForceShowUntilLookedAt(p9)
+function Module:ForceShowUntilLookedAt(p10)
 	self:GetPart()
 	self:GetGUI()
-	self:SetVisible(true, p9)
+	self:SetVisible(true, p10)
 	self:RequestPositionUpdate()
 	self.forceShowUntilLookedAt = true
 end
 
-function Module1:ForceShowForSeconds(p9)
+function Module:ForceShowForSeconds(p10)
 	self:GetPart()
 	self:GetGUI()
 	self:SetVisible(true)
@@ -680,39 +684,39 @@ function Module1:ForceShowForSeconds(p9)
 	if self.forceShowUntilTick < tick() then
 		self:RequestPositionUpdate()
 	end
-	self.forceShowUntilTick = tick() + p9
+	self.forceShowUntilTick = tick() + p10
 end
 
-function Module1:SetCanFade(CanFade)
+function Module:SetCanFade(CanFade)
 	self.canFade = CanFade
 end
 
-function Module1:RequestPositionUpdate()
+function Module:RequestPositionUpdate()
 	self.needsPositionUpdate = true
 end
 
-function Module1:ForcePositionUpdate(AlwaysUpdatePosition)
+function Module:ForcePositionUpdate(AlwaysUpdatePosition)
 	self.alwaysUpdatePosition = AlwaysUpdatePosition
 end
 
-function Module1:GetGuiPositionInPanelSpace(p9): Vector3
+function Module:GetGuiPositionInPanelSpace(p10): Vector3
 	local AbsoluteSize: number = self.gui.AbsoluteSize
-	local ScaledAbsoluteSize = (p9 - AbsoluteSize / 2) / AbsoluteSize * Vector2.new(self.part.Size.X, self.part.Size.Y)
+	local ScaledAbsoluteSize = (p10 - AbsoluteSize / 2) / AbsoluteSize * Vector2.new(self.part.Size.X, self.part.Size.Y)
 	
 	return (Vector3.new(ScaledAbsoluteSize.X, ScaledAbsoluteSize.Y, 0.1))
 end
 
-function Module1.GetCFrameInCameraSpace(p9)
-	-- upvalues: Module (copy)
-	return if p9.panelType == Module.Type.Standard or p9.panelType == Module.Type.NewStandard then p9.originCF * p9.localCF else p9.localCF or CFrame.new()
+function Module.GetCFrameInCameraSpace(p10)
+	-- upvalues: Panel3DModule (copy)
+	return if p10.panelType == Panel3DModule.Type.Standard or p10.panelType == Panel3DModule.Type.NewStandard then p10.originCF * p10.localCF else p10.localCF or CFrame.new()
 end
 
-local Module2 = {}
-Module2.__index = Module2
+local Module1 = {}
+Module1.__index = Module1
 
-function Module2.new(ParentPanel, GuiElement)
-	-- upvalues: Module2 (copy)
-	local Data = {
+function Module1.new(ParentPanel, GuiElement)
+	-- upvalues: Module1 (copy)
+	local config = {
 		parentPanel = ParentPanel,
 		guiElement = GuiElement,
 		lastParent = GuiElement.Parent,
@@ -727,36 +731,36 @@ function Module2.new(ParentPanel, GuiElement)
 		guiSurrogate = nil,
 		depthOffset = 0
 	}
-	setmetatable(Data, Module2)
-	Data:GetGUI()
-	Data:UpdateSurrogate()
-	Data:WatchParent(Data.lastParent)
-	GuiElement.Parent = Data.guiSurrogate
+	setmetatable(config, Module1)
+	config:GetGUI()
+	config:UpdateSurrogate()
+	config:WatchParent(config.lastParent)
+	GuiElement.Parent = config.guiSurrogate
 	
 	local function ancestryCallback(_, NewParent)
-		-- upvalues: Data (copy), GuiElement (copy), ancestryCallback (copy)
-		Data:GetGUI().Enabled = Data.parentPanel:GetGUI():IsAncestorOf(Data.lastParent)
+		-- upvalues: config (copy), GuiElement (copy), ancestryCallback (copy)
+		config:GetGUI().Enabled = config.parentPanel:GetGUI():IsAncestorOf(config.lastParent)
 		
-		if Data:GetGUI().Enabled then
-			Data:GetPart().Parent = workspace.CurrentCamera
+		if config:GetGUI().Enabled then
+			config:GetPart().Parent = workspace.CurrentCamera
 		else
-			Data:GetPart().Parent = nil
+			config:GetPart().Parent = nil
 		end
 		if NewParent == GuiElement then
-			Data.ancestryConn:disconnect()
-			Data.lastParent = GuiElement.Parent
-			GuiElement.Parent = Data.guiSurrogate
-			Data:WatchParent(Data.lastParent)
-			Data.ancestryConn = GuiElement.AncestryChanged:connect(ancestryCallback)
+			config.ancestryConn:disconnect()
+			config.lastParent = GuiElement.Parent
+			GuiElement.Parent = config.guiSurrogate
+			config:WatchParent(config.lastParent)
+			config.ancestryConn = GuiElement.AncestryChanged:connect(ancestryCallback)
 		end
 	end
 	
-	Data.ancestryConn = GuiElement.AncestryChanged:connect(ancestryCallback)
+	config.ancestryConn = GuiElement.AncestryChanged:connect(ancestryCallback)
 	
-	return Data
+	return config
 end
 
-function Module2:Cleanup()
+function Module1:Cleanup()
 	self.guiElement.Parent = self.lastParent
 	
 	if self.part then
@@ -787,11 +791,11 @@ function Module2:Cleanup()
 	self.guiSurrogate = nil
 end
 
-function Module2:OnMouseEnter(_, _) end
+function Module1:OnMouseEnter(_, _) end
 
-function Module2:OnMouseLeave(_, _) end
+function Module1:OnMouseLeave(_, _) end
 
-function Module2:SetLookedAt(LookedAt)
+function Module1:SetLookedAt(LookedAt)
 	if LookedAt and not self.lookedAt then
 		self:OnMouseEnter(self.lookAtPixel.X, self.lookAtPixel.Y)
 	elseif not LookedAt and self.lookedAt then
@@ -800,37 +804,37 @@ function Module2:SetLookedAt(LookedAt)
 	self.lookedAt = LookedAt
 end
 
-function Module2:WatchParent(LastParent)
+function Module1:WatchParent(LastParent)
 	if self.changedConn then
 		self.changedConn:disconnect()
 	end
-	self.changedConn = LastParent.Changed:connect(function(p9)
+	self.changedConn = LastParent.Changed:connect(function(p10)
 		-- upvalues: self (copy)
-		if p9 == "AbsolutePosition" or p9 == "AbsoluteSize" or p9 == "Parent" then
+		if p10 == "AbsolutePosition" or p10 == "AbsoluteSize" or p10 == "Parent" then
 			self:UpdateSurrogate()
 		end
 	end)
 end
 
-function Module2:UpdateSurrogate()
+function Module1:UpdateSurrogate()
 	local LastParent = self.lastParent
 	self.guiSurrogate.Position = UDim2.new(0, LastParent.AbsolutePosition.X, 0, LastParent.AbsolutePosition.Y)
 	self.guiSurrogate.Size = UDim2.new(0, LastParent.AbsoluteSize.X, 0, LastParent.AbsoluteSize.Y)
 end
 
-function Module2:GetPart()
-	-- upvalues: Parent1 (copy)
+function Module1:GetPart()
+	-- upvalues: Parent (copy)
 	if self.part then
 		return self.part
 	else
 		self.part = self.parentPanel:GetPart():Clone()
-		self.part.Parent = Parent1
+		self.part.Parent = Parent
 		
 		return self.part
 	end
 end
 
-function Module2:GetGUI()
+function Module1:GetGUI()
 	-- upvalues: CreateFunction (copy), CoreGui (copy)
 	if self.gui then
 		return self.gui
@@ -856,11 +860,11 @@ function Module2:GetGUI()
 	end
 end
 
-function Module2:SetDepthOffset(DepthOffset)
+function Module1:SetDepthOffset(DepthOffset)
 	self.depthOffset = DepthOffset
 end
 
-function Module2:Update()
+function Module1:Update()
 	local Part = self:GetPart()
 	local Part1 = self.parentPanel:GetPart()
 	
@@ -869,59 +873,61 @@ function Module2:Update()
 	end
 end
 
-function Module2:SetEnabled(IsEnabled)
-	-- upvalues: Parent1 (copy)
+function Module1:SetEnabled(IsEnabled)
+	-- upvalues: Parent (copy)
 	self.isEnabled = IsEnabled
 	
 	if IsEnabled and self.parentPanel.isEnabled then
-		self:GetPart().Parent = Parent1
+		self:GetPart().Parent = Parent
 		self:GetGUI().Enabled = true
+		
+		return
 	else
 		self:GetPart().Parent = nil
 		self:GetGUI().Enabled = false
 	end
 end
 
-function Module2:GetEnabled()
+function Module1:GetEnabled()
 	return self.isEnabled
 end
 
-function Module2:GetPixelScale()
+function Module1:GetPixelScale()
 	return self.parentPanel:GetPixelScale()
 end
 
-function Module1:GetPixelScale()
+function Module:GetPixelScale()
 	return self.pixelScale
 end
 
-function Module1:AddSubpanel(GuiElement)
-	-- upvalues: Module2 (copy)
-	local NewModule = Module2.new(self, GuiElement)
+function Module:AddSubpanel(GuiElement)
+	-- upvalues: Module1 (copy)
+	local NewModule = Module1.new(self, GuiElement)
 	self.subpanels[GuiElement] = NewModule
 	
 	return NewModule
 end
 
-function Module1:RemoveSubpanel(p9)
-	local Subpanel = self.subpanels[p9]
+function Module:RemoveSubpanel(p10)
+	local Subpanel = self.subpanels[p10]
 	
 	if Subpanel then
 		Subpanel:Cleanup()
 	end
-	self.subpanels[p9] = nil
+	self.subpanels[p10] = nil
 end
 
-function Module1:SetSubpanelDepth(p9, DepthOffset)
-	local Subpanel = self.subpanels[p9]
+function Module:SetSubpanelDepth(p10, DepthOffset)
+	local Subpanel = self.subpanels[p10]
 	
 	if DepthOffset == 0 then
 		if Subpanel then
-			self:RemoveSubpanel(p9)
+			self:RemoveSubpanel(p10)
 		end
 		return nil
 	else
 		if not Subpanel then
-			Subpanel = self:AddSubpanel(p9)
+			Subpanel = self:AddSubpanel(p10)
 		end
 		Subpanel:SetDepthOffset(DepthOffset)
 		
@@ -929,12 +935,12 @@ function Module1:SetSubpanelDepth(p9, DepthOffset)
 	end
 end
 
-function Module.Get(LinkedTo)
-	-- upvalues: NewResults (copy), Module1 (copy)
+function Panel3DModule.Get(LinkedTo)
+	-- upvalues: NewResults (copy), Module (copy)
 	local NewResult = NewResults[LinkedTo]
 	
 	if not NewResults[LinkedTo] then
-		NewResults[LinkedTo] = Module1.new(LinkedTo)
+		NewResults[LinkedTo] = Module.new(LinkedTo)
 		NewResult = NewResults[LinkedTo]
 	end
 	return NewResult
@@ -949,7 +955,7 @@ local function onRenderStep()
 	local CurrentTimeDelta = CurrentTime1 - CurrentTime
 	CurrentTime = CurrentTime1
 	v2 = nil
-	LookAtDistance = math.huge
+	LookAtDistance = 1e999
 	local CurrentCamera = workspace.CurrentCamera
 	local CurrentCameraCFrame = CurrentCamera.CFrame
 	local RenderCFrame = CurrentCamera:GetRenderCFrame()
@@ -958,30 +964,30 @@ local function onRenderStep()
 	local ScaledCurrentCameraCFrame = CurrentCameraCFrame * VRService:GetUserCFrame(VRService.GuiInputUserCFrame)
 	local _Ray1 = Ray.new(ScaledCurrentCameraCFrame.p, ScaledCurrentCameraCFrame.lookVector)
 	
-	for _, NewResult in pairs(NewResults) do
-		NewResult:Update(CurrentCameraCFrame, RenderCFrame, UserCFrame, _Ray, _Ray1, CurrentTimeDelta)
+	for _, newResult in pairs(NewResults) do
+		newResult:Update(CurrentCameraCFrame, RenderCFrame, UserCFrame, _Ray, _Ray1, CurrentTimeDelta)
 	end
-	local T = {}
+	local t = {}
 	
-	for _, NewResult1 in pairs(NewResults) do
-		if not T[NewResult1] and NewResult1.linkedTo and NewResult1.isVisible and NewResult1.linkedTo.isVisible then
-			T[NewResult1] = true
-			T[NewResult1.linkedTo] = true
-			local Smallest = math.min(NewResult1.transparency, NewResult1.linkedTo.transparency)
-			NewResult1.transparency = Smallest
-			NewResult1.linkedTo.transparency = Smallest
+	for _, newResult1 in pairs(NewResults) do
+		if not t[newResult1] and newResult1.linkedTo and newResult1.isVisible and newResult1.linkedTo.isVisible then
+			t[newResult1] = true
+			t[newResult1.linkedTo] = true
+			local Smallest = math.min(newResult1.transparency, newResult1.linkedTo.transparency)
+			newResult1.transparency = Smallest
+			newResult1.linkedTo.transparency = Smallest
 		end
 	end
-	for _, NewResult2 in pairs(NewResults) do
-		if NewResult2.part and NewResult2.gui then
-			local IsModalPanelMatch = ModalPanel == NewResult2
+	for _, newResult2 in pairs(NewResults) do
+		if newResult2.part and newResult2.gui then
+			local IsModalPanelMatch = ModalPanel == newResult2
 			
-			if not IsModalPanelMatch and NewResult2.linkedTo and NewResult2.linkedTo == ModalPanel then
+			if not IsModalPanelMatch and newResult2.linkedTo and newResult2.linkedTo == ModalPanel then
 				IsModalPanelMatch = true
 			end
-			NewResult2:SetEnabled(if IsModalPanelMatch or not ModalPanel then if NewResult2.transparency >= 1 then if NewResult2.forceShowUntilLookedAt then not NewResult2.canFade and NewResult2.isVisible or true else not NewResult2.canFade and NewResult2.isVisible elseif NewResult2.forceShowUntilLookedAt then not NewResult2.canFade and NewResult2.isVisible or true else not NewResult2.canFade and NewResult2.isVisible or NewResult2.isVisible elseif NewResult2.transparency >= 1 then if NewResult2.forceShowUntilLookedAt then not NewResult2.canFade and NewResult2.isVisible or true else not NewResult2.canFade and NewResult2.isVisible elseif NewResult2.forceShowUntilLookedAt then not NewResult2.canFade and NewResult2.isVisible or true else not NewResult2.canFade and NewResult2.isVisible)
+			newResult2:SetEnabled(if IsModalPanelMatch or not ModalPanel then if newResult2.transparency >= 1 then if newResult2.forceShowUntilLookedAt then not newResult2.canFade and newResult2.isVisible or true else not newResult2.canFade and newResult2.isVisible elseif newResult2.forceShowUntilLookedAt then not newResult2.canFade and newResult2.isVisible or true else not newResult2.canFade and newResult2.isVisible or newResult2.isVisible elseif newResult2.transparency >= 1 then if newResult2.forceShowUntilLookedAt then not newResult2.canFade and newResult2.isVisible or true else not newResult2.canFade and newResult2.isVisible elseif newResult2.forceShowUntilLookedAt then not newResult2.canFade and newResult2.isVisible or true else not newResult2.canFade and newResult2.isVisible)
 		end
-		NewResult2:OnUpdate(CurrentTimeDelta)
+		newResult2:OnUpdate(CurrentTimeDelta)
 	end
 	if v2 then
 		local X = CursorPos.X
@@ -989,6 +995,8 @@ local function onRenderStep()
 		local PixelScale: number = v2:GetPixelScale()
 		Frame.Size = UDim2.new(0, 3 * PixelScale, 0, 3 * PixelScale)
 		Frame.Position = UDim2.new(0, X - Frame.AbsoluteSize.x * 0.5, 0, Y - Frame.AbsoluteSize.y * 0.5)
+		
+		return
 	else
 		Frame.Parent = nil
 	end
@@ -996,18 +1004,18 @@ end
 
 local Flag = true
 
-local function putFoldersIn(Parent11) --[[ Line: 1212 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: Parent1 (copy), CoreEffectFolder (copy)
-	Parent1.Parent = Parent11
-	CoreEffectFolder.Parent = Parent11
+local function _(Parent1)
+	-- upvalues: Parent (copy), CoreEffectFolder (copy)
+	Parent.Parent = Parent1
+	CoreEffectFolder.Parent = Parent1
 end
 
 local Connection = nil
 
-local function onHeadScaleChanged() --[[ Line: 1218 | Recovered 1 call inlined by the compiler ]]
+local function onHeadScaleChanged()
 	-- upvalues: NewResults (copy)
-	for _, NewResult in pairs(NewResults) do
-		NewResult:OnHeadScaleChanged()
+	for _, newResult in pairs(NewResults) do
+		newResult:OnHeadScaleChanged()
 	end
 end
 
@@ -1023,14 +1031,16 @@ local function onCameraCFrameChanged()
 	local ScaledCurrentCameraCFrame = CurrentCameraCFrame * VRService:GetUserCFrame(VRService.GuiInputUserCFrame)
 	local _Ray1 = Ray.new(ScaledCurrentCameraCFrame.p, ScaledCurrentCameraCFrame.lookVector)
 	
-	for _, NewResult in pairs(NewResults) do
-		NewResult:Update(CurrentCameraCFrame, RenderCFrame, UserCFrame, _Ray, _Ray1, 0)
+	for _, newResult in pairs(NewResults) do
+		newResult:Update(CurrentCameraCFrame, RenderCFrame, UserCFrame, _Ray, _Ray1, 0)
 	end
 end
 
 local function onCurrentCameraChanged()
-	-- upvalues: NewResults (copy), Connection (ref), onHeadScaleChanged (copy), Connection1 (ref), onCameraCFrameChanged (copy), VRService (copy), Flag (ref), Parent1 (copy), CoreEffectFolder (copy), putFoldersIn (copy)
-	onHeadScaleChanged()
+	-- upvalues: NewResults (copy), Connection (ref), onHeadScaleChanged (copy), Connection1 (ref), onCameraCFrameChanged (copy), VRService (copy), Flag (ref), Parent (copy), CoreEffectFolder (copy)
+	for _, newResult in pairs(NewResults) do
+		newResult:OnHeadScaleChanged()
+	end
 	if Connection then
 		Connection:disconnect()
 	end
@@ -1043,7 +1053,8 @@ local function onCurrentCameraChanged()
 	
 	if VRService.VREnabled and Flag then
 		local CurrentCamera = workspace.CurrentCamera
-		putFoldersIn(CurrentCamera)
+		Parent.Parent = CurrentCamera
+		CoreEffectFolder.Parent = CurrentCamera
 	end
 end
 
@@ -1051,7 +1062,7 @@ local Connection2 = nil
 local Flag1 = false
 
 local function onVREnabledChanged()
-	-- upvalues: VRService (copy), Flag (ref), onCurrentCameraChanged (copy), Connection2 (ref), Parent1 (copy), CoreEffectFolder (copy), Flag1 (ref), RunService (copy), Text (copy), onRenderStep (copy), putFoldersIn (copy)
+	-- upvalues: VRService (copy), Flag (ref), onCurrentCameraChanged (copy), Connection2 (ref), Parent (copy), CoreEffectFolder (copy), Flag1 (ref), RunService (copy), Text (copy), onRenderStep (copy)
 	if VRService.VREnabled then
 		while not Flag do
 			wait()
@@ -1061,18 +1072,22 @@ local function onVREnabledChanged()
 		end
 		Connection2 = workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(onCurrentCameraChanged)
 		local CurrentCamera = workspace.CurrentCamera
-		putFoldersIn(CurrentCamera)
+		Parent.Parent = CurrentCamera
+		CoreEffectFolder.Parent = CurrentCamera
 		
 		if not Flag1 then
 			RunService:BindToRenderStep(Text, Enum.RenderPriority.Last.Value, onRenderStep)
 			Flag1 = true
+			
+			return
 		end
 	else
 		if Connection2 then
 			Connection2:disconnect()
 			Connection2 = nil
 		end
-		putFoldersIn(nil)
+		Parent.Parent = nil
+		CoreEffectFolder.Parent = nil
 		
 		if Flag1 then
 			RunService:UnbindFromRenderStep(Text)
@@ -1096,4 +1111,4 @@ coroutine.wrap(function()
 	Flag = true
 end)()
 
-return Module
+return Panel3DModule

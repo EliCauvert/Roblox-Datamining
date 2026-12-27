@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FrameModule = require(AppChat.Components.Common.Frame)
@@ -16,27 +13,24 @@ local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationE
 return function(p1)
 	-- upvalues: ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FrameModule (copy), ChatAbuseReportModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local Navigation = p1.navigation
-	local ConversationIdParam = Navigation.getParam("conversationId", nil)
-	local ParticipantIdParam = Navigation.getParam("participantId", nil)
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Navigation (copy)
-		return {
-			[FocusNavigationEventNameEnum.NavigateBack] = {
-				handler = InputHandlersModule.onRelease(function(p2)
-					-- upvalues: Navigation (upval)
-					Navigation.pop()
-					p2:cancel()
-				end)
-			}
-		}
-	end, { Navigation })
 	
 	return ReactModule.createElement(AppFocusRoot, {
 		isIsolated = true,
 		isAutoFocusRoot = true,
 		isFocusable = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		customEventHandlers = UseMemoResult
+		customEventHandlers = ReactModule.useMemo(function()
+			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), Navigation (copy)
+			return {
+				[FocusNavigationEventNameEnum.NavigateBack] = {
+					handler = InputHandlersModule.onRelease(function(p2)
+						-- upvalues: Navigation (upval)
+						Navigation.pop()
+						p2:cancel()
+					end)
+				}
+			}
+		end, { Navigation })
 	}, {
 		(ReactModule.createElement(FrameModule, {
 			horizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -51,8 +45,8 @@ return function(p1)
 				PaddingRight = UDim.new(0, 12)
 			}),
 			abuseReportFlow = ReactModule.createElement(ChatAbuseReportModule, {
-				conversationId = ConversationIdParam,
-				participantId = ParticipantIdParam,
+				conversationId = Navigation.getParam("conversationId", nil),
+				participantId = Navigation.getParam("participantId", nil),
 				onAbandon = Navigation.pop,
 				onComplete = Navigation.pop
 			})

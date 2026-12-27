@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Error1 = require(Parent1.LuauPolyfill).Error
 local PromiseModule = require(Parent1.Promise)
@@ -15,7 +12,7 @@ local ValidateFunction = require(Parent.validation.validate).validate
 local ValidateSchemaFunction = require(Parent.type.validate).validateSchema
 local ExecuteFunction = require(Parent.execution.execute).execute
 local Callback = nil
-local Module = {
+local GraphqlModule = {
 	graphql = function(p1)
 		-- upvalues: PromiseModule (copy), Callback (ref)
 		return PromiseModule.new(function(Callback1)
@@ -55,15 +52,10 @@ Callback = function(p1)
 		Document = ParseFunction(Source)
 	end)
 	
-	if not Success then
-		return { errors = { Result } }
-	end
-	local ValidateResult = ValidateFunction(Schema, Document)
-	
-	if #ValidateResult > 0 then
-		return { errors = ValidateResult }
-	else
-		return ExecuteFunction({
+	if Success then
+		local ValidateResult = ValidateFunction(Schema, Document)
+		
+		return if #ValidateResult > 0 then { errors = ValidateResult } else ExecuteFunction({
 			schema = Schema,
 			document = Document,
 			rootValue = RootValue,
@@ -73,7 +65,9 @@ Callback = function(p1)
 			fieldResolver = FieldResolver,
 			typeResolver = TypeResolver
 		})
+	else
+		return { errors = { Result } }
 	end
 end
 
-return Module
+return GraphqlModule

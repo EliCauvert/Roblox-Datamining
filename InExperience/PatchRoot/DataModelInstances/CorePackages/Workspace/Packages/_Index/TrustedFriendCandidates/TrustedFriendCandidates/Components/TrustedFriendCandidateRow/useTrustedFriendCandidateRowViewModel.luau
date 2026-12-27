@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local TrustedFriendCandidates = script:FindFirstAncestor("TrustedFriendCandidates")
+﻿local TrustedFriendCandidates = script:FindFirstAncestor("TrustedFriendCandidates")
 local Parent = TrustedFriendCandidates.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -21,22 +18,18 @@ local DataStatus = DataHydrationModule.DataStatus
 local TrustedConnectionStatus = DataHydrationModule.TrustedConnections.TrustedConnectionsEnums.TrustedConnectionStatus
 local TrustedConnectionsStore = DataHydrationModule.TrustedConnections.TrustedConnectionsStore
 local ButtonTypes = UserListModule.Enums.ButtonTypes
-local Flags = { contextualInfo = true }
+local config = { contextualInfo = true }
 
 local function noop() end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagFriendsLandingRefreshKeepsFilter (copy), ReadCandidateProfileInsightModule (copy), ProfileInsightsStore (copy), SignalsReactModule (copy), TrustedConnectionsStore (copy), UseGetPresenceByUserIdFunction (copy), UseLocalizationFunction (copy), GetCandidateContextTextModule (copy), ContextualInfoTypes (copy), DataStatus (copy), TrustedConnectionStatus (copy), ButtonTypes (copy), FireAnalyticsEventModule (copy), EventNamesModule (copy), noop (copy), Flags (copy)
+	-- upvalues: ReactModule (copy), FFlagFriendsLandingRefreshKeepsFilter (copy), ReadCandidateProfileInsightModule (copy), ProfileInsightsStore (copy), SignalsReactModule (copy), TrustedConnectionsStore (copy), UseGetPresenceByUserIdFunction (copy), UseLocalizationFunction (copy), GetCandidateContextTextModule (copy), ContextualInfoTypes (copy), DataStatus (copy), TrustedConnectionStatus (copy), ButtonTypes (copy), FireAnalyticsEventModule (copy), EventNamesModule (copy), noop (copy), config (copy)
 	local Id = p1.entity.id
 	local OnAddPressFunction = p1.onAddPress
 	local OnAcceptPressFunction = p1.onAcceptPress
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagFriendsLandingRefreshKeepsFilter (upval), ReadCandidateProfileInsightModule (upval), Id (copy), ProfileInsightsStore (upval)
-		if FFlagFriendsLandingRefreshKeepsFilter then
-			return ReadCandidateProfileInsightModule(Id)
-		else
-			return ProfileInsightsStore.get().GetProfileInsight(Id, { rankingStrategy = "tf_candidates" })
-		end
+		return if FFlagFriendsLandingRefreshKeepsFilter then ReadCandidateProfileInsightModule(Id) else ProfileInsightsStore.get().GetProfileInsight(Id, { rankingStrategy = "tf_candidates" })
 	end, { Id })
 	local UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult.data)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseMemoResult.status)
@@ -142,7 +135,7 @@ return function(p1)
 			UseMemoResult3
 		}),
 		contextualInfo = UseMemoResult11,
-		loadingState = if UseSignalStateResult1 == DataStatus.NotReady then Flags else nil,
+		loadingState = if UseSignalStateResult1 == DataStatus.NotReady then config else nil,
 		presence = if UseGetPresenceByUserIdResult then UseGetPresenceByUserIdResult.userPresenceType else nil
 	}
 end

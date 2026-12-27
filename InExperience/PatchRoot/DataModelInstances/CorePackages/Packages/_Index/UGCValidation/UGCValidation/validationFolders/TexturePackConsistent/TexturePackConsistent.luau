@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -10,13 +7,13 @@ local TexturePackUtilsModule = require(Parent.util.TexturePackUtils)
 local GetFFlagUGCValidateTexturePackModule = require(Parent.flags.getFFlagUGCValidateTexturePack)
 local GetFFlagUGCValidateTexturePackOnRCCOnlyModule = require(Parent.flags.getFFlagUGCValidateTexturePackOnRCCOnly)
 local GetFFlagUGCValidationAllowFullVaasModule = require(Parent.flags.getFFlagUGCValidationAllowFullVaas)
-local Set = {
+local config = {
 	Publish = true,
 	Backend = true,
 	InExpServer = true,
 	Internal = true
 }
-local Set1 = { InExpServer = true, InExpClient = true }
+local config1 = { InExpServer = true, InExpClient = true }
 
 return {
 	categories = {
@@ -29,26 +26,26 @@ return {
 	requiredData = {},
 	expectedFailures = {},
 	run = function(p1, p2)
-		-- upvalues: GetFFlagUGCValidateTexturePackModule (copy), Set1 (copy), GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), Set (copy), GetFFlagUGCValidateTexturePackOnRCCOnlyModule (copy), TexturePackUtilsModule (copy), ErrorSourceStringsModule (copy), UGCValidationService (copy)
+		-- upvalues: GetFFlagUGCValidateTexturePackModule (copy), config1 (copy), GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), config (copy), GetFFlagUGCValidateTexturePackOnRCCOnlyModule (copy), TexturePackUtilsModule (copy), ErrorSourceStringsModule (copy), UGCValidationService (copy)
 		if not GetFFlagUGCValidateTexturePackModule() then return end
 		local RootInstance = p2.rootInstance
 		local ConsumerConfig = p2.consumerConfig
 		
-		if Set1[ConsumerConfig.source] == true then return end
+		if config1[ConsumerConfig.source] == true then return end
 		local IsVaaS = GetFFlagUGCValidationAllowFullVaasModule() and ConsumerConfig.isVaaS
-		local IsValidationEnvMatch: boolean = if IsVaaS then ConsumerConfig.validationEnv == ValidationEnumsModule.ValidationEnv.Backend else Set[ConsumerConfig.source] == true
+		local IsValidationEnvMatch: boolean = if IsVaaS then ConsumerConfig.validationEnv == ValidationEnumsModule.ValidationEnv.Backend else config[ConsumerConfig.source] == true
 		local UploadCategory = p2.uploadCategory
 		local IsUploadCategoryMatch: boolean = UploadCategory == ValidationEnumsModule.UploadCategory.TORSO_AND_LIMBS or UploadCategory == ValidationEnumsModule.UploadCategory.DYNAMIC_HEAD
 		
 		if GetFFlagUGCValidateTexturePackOnRCCOnlyModule() then
 			if IsValidationEnvMatch then
-				for _, Value in TexturePackUtilsModule.findSurfaceAppearancesMissingTexturePacks(RootInstance, IsUploadCategoryMatch) do
-					p1:fail(ErrorSourceStringsModule.Keys.TexturePackInvalidURL, { SurfaceAppearanceName = Value:GetFullName() }, Value)
+				for _, value in TexturePackUtilsModule.findSurfaceAppearancesMissingTexturePacks(RootInstance, IsUploadCategoryMatch) do
+					p1:fail(ErrorSourceStringsModule.Keys.TexturePackInvalidURL, { SurfaceAppearanceName = value:GetFullName() }, value)
 				end
 			end
 		else
-			for _, Value1 in TexturePackUtilsModule.findSurfaceAppearancesMissingTexturePacks(RootInstance, IsUploadCategoryMatch) do
-				p1:fail(ErrorSourceStringsModule.Keys.TexturePackInvalidURL, { SurfaceAppearanceName = Value1:GetFullName() }, Value1)
+			for _, value1 in TexturePackUtilsModule.findSurfaceAppearancesMissingTexturePacks(RootInstance, IsUploadCategoryMatch) do
+				p1:fail(ErrorSourceStringsModule.Keys.TexturePackInvalidURL, { SurfaceAppearanceName = value1:GetFullName() }, value1)
 			end
 		end
 		for _, Object in TexturePackUtilsModule.findSurfaceAppearancesWithTexturePacks(RootInstance) do

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 17.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -32,7 +29,7 @@ local InputSize = FoundationModule.Enums.InputSize
 local OptionSelectorGroupSize = FoundationModule.Enums.OptionSelectorGroupSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local SnapPoints = { 1 }
-local Config = { name = "u", attributes = {} }
+local config = { name = "u", attributes = {} }
 
 local function createLegalTextElement(Segment, FontStyle, TextStyle)
 	-- upvalues: TextElement (copy)
@@ -44,10 +41,10 @@ local function createLegalTextElement(Segment, FontStyle, TextStyle)
 end
 
 local function createLegalElements(Text: string, FontStyle, TextStyle, OnActivated, OnActivated1)
-	-- upvalues: CreateAdCampaignSheetConfigModule (copy), createLegalTextElement (copy), LinkElement (copy), TextElement (copy), Config (copy)
+	-- upvalues: CreateAdCampaignSheetConfigModule (copy), createLegalTextElement (copy), LinkElement (copy), TextElement (copy), config (copy)
 	local List = {}
 	local Init = 1
-	local List1 = {
+	local list = {
 		{
 			startMarker = CreateAdCampaignSheetConfigModule.ADVERTISING_TERMS_START_MARKER,
 			endMarker = CreateAdCampaignSheetConfigModule.ADVERTISING_TERMS_END_MARKER,
@@ -65,11 +62,11 @@ local function createLegalElements(Text: string, FontStyle, TextStyle, OnActivat
 		StartIndex = nil
 		local v2: number? = nil
 		
-		for _, Value in List1 do
-			local StartIndex1, EndIndex = string.find(Text, Value.startMarker, Init, true)
+		for _, value in list do
+			local StartIndex1, EndIndex = string.find(Text, value.startMarker, Init, true)
 			
 			if StartIndex1 ~= nil and (StartIndex == nil or StartIndex1 < StartIndex) then
-				v1 = Value
+				v1 = value
 				StartIndex = StartIndex1
 				v2 = EndIndex
 			end
@@ -94,7 +91,7 @@ local function createLegalElements(Text: string, FontStyle, TextStyle, OnActivat
 		table.insert(List, LinkElement.new({
 			TextElement.new({
 				Text = Segment,
-				EngineTags = { Config },
+				EngineTags = { config },
 				fontStyle = FontStyle,
 				textStyle = TextStyle
 			})
@@ -129,7 +126,7 @@ local function createBenefitRows(Benefits)
 	-- upvalues: ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy)
 	local Elements = {}
 	
-	for LayoutOrder, Benefit in Benefits do
+	for LayoutOrder, benefit in Benefits do
 		Elements[`Benefit{LayoutOrder}`] = ReactModule.createElement(View, {
 			tag = "row align-y-center gap-xxlarge size-full-0 auto-y padding-y-xsmall",
 			LayoutOrder = LayoutOrder
@@ -137,13 +134,13 @@ local function createBenefitRows(Benefits)
 			Icon = ReactModule.createElement(Icon, {
 				LayoutOrder = 1,
 				tag = "content-emphasis",
-				name = Benefit.icon,
+				name = benefit.icon,
 				size = IconSize.Large
 			}),
 			Label = ReactModule.createElement(Text, {
 				LayoutOrder = 2,
 				tag = "fill auto-y text-title-medium text-wrap text-align-x-left content-emphasis",
-				Text = Benefit.text
+				Text = benefit.text
 			})
 		})
 	end
@@ -154,65 +151,61 @@ local function CampaignPrice(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Icon (copy), FoundationModule (copy), IconSize (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	
-	if p1.option.originalPriceText == nil then
-		return ReactModule.createElement(View, {
+	return if p1.option.originalPriceText == nil then ReactModule.createElement(View, {
+		LayoutOrder = 1,
+		tag = "row align-y-center gap-xxsmall auto-xy",
+		testId = p1.testId
+	}, {
+		Icon = ReactModule.createElement(Icon, {
 			LayoutOrder = 1,
-			tag = "row align-y-center gap-xxsmall auto-xy",
-			testId = p1.testId
-		}, {
-			Icon = ReactModule.createElement(Icon, {
-				LayoutOrder = 1,
-				tag = "content-default",
-				name = FoundationModule.Enums.IconName.Robux,
-				size = IconSize.Small,
-				testId = `{p1.testId}-robux-icon`
-			}),
-			Amount = ReactModule.createElement(Text, {
-				LayoutOrder = 2,
-				tag = "auto-xy text-body-medium content-default",
-				Text = p1.option.priceText
-			})
+			tag = "content-default",
+			name = FoundationModule.Enums.IconName.Robux,
+			size = IconSize.Small,
+			testId = `{p1.testId}-robux-icon`
+		}),
+		Amount = ReactModule.createElement(Text, {
+			LayoutOrder = 2,
+			tag = "auto-xy text-body-medium content-default",
+			Text = p1.option.priceText
 		})
-	else
-		return ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "row align-y-center gap-small auto-xy",
-			testId = p1.testId
-		}, {
-			OriginalPrice = ReactModule.createElement(View, { LayoutOrder = 1, tag = "auto-xy" }, {
-				Content = ReactModule.createElement(View, {
-					ZIndex = 1,
-					tag = "row align-y-center gap-xxsmall auto-xy"
-				}, {
-					Icon = ReactModule.createElement(Icon, {
-						LayoutOrder = 1,
-						tag = "content-default",
-						name = FoundationModule.Enums.IconName.Robux,
-						size = IconSize.Small,
-						testId = `{p1.testId}-robux-icon`
-					}),
-					Amount = ReactModule.createElement(Text, {
-						LayoutOrder = 2,
-						tag = "auto-xy text-body-medium content-default",
-						Text = p1.option.originalPriceText
-					})
+	}) else ReactModule.createElement(View, {
+		LayoutOrder = 1,
+		tag = "row align-y-center gap-small auto-xy",
+		testId = p1.testId
+	}, {
+		OriginalPrice = ReactModule.createElement(View, { LayoutOrder = 1, tag = "auto-xy" }, {
+			Content = ReactModule.createElement(View, {
+				ZIndex = 1,
+				tag = "row align-y-center gap-xxsmall auto-xy"
+			}, {
+				Icon = ReactModule.createElement(Icon, {
+					LayoutOrder = 1,
+					tag = "content-default",
+					name = FoundationModule.Enums.IconName.Robux,
+					size = IconSize.Small,
+					testId = `{p1.testId}-robux-icon`
 				}),
-				Strikethrough = ReactModule.createElement(View, {
-					ZIndex = 2,
-					tag = "position-center-left anchor-center-left",
-					Size = UDim2.new(1, 0, 0, 1),
-					backgroundStyle = UseTokensResult.Color.Content.Default,
-					testId = `{p1.testId}-strikethrough`
+				Amount = ReactModule.createElement(Text, {
+					LayoutOrder = 2,
+					tag = "auto-xy text-body-medium content-default",
+					Text = p1.option.originalPriceText
 				})
 			}),
-			Free = ReactModule.createElement(Text, {
-				LayoutOrder = 2,
-				tag = "auto-xy text-title-medium content-emphasis",
-				Text = p1.option.priceText,
-				testId = `{p1.testId}-free`
+			Strikethrough = ReactModule.createElement(View, {
+				ZIndex = 2,
+				tag = "position-center-left anchor-center-left",
+				Size = UDim2.new(1, 0, 0, 1),
+				backgroundStyle = UseTokensResult.Color.Content.Default,
+				testId = `{p1.testId}-strikethrough`
 			})
+		}),
+		Free = ReactModule.createElement(Text, {
+			LayoutOrder = 2,
+			tag = "auto-xy text-title-medium content-emphasis",
+			Text = p1.option.priceText,
+			testId = `{p1.testId}-free`
 		})
-	end
+	})
 end
 
 local function CampaignOptionItem(Frame)
@@ -251,8 +244,7 @@ return function(p1)
 	local UseTokensResult = UseTokensFunction()
 	local IsTwoOptions = p1.variant == "twoOptions"
 	local SelectedOption = if FFlagBuildAdsFundedNotCreatedError and IsTwoOptions and p1.isOptionLocked then p1.selectedOption else nil
-	local CeiledFontSize = math.ceil(UseTokensResult.Typography.CaptionSmall.FontSize * UseTokensResult.Typography.CaptionSmall.LineHeight * 2)
-	local CeiledFontSize1 = math.ceil(UseTokensResult.Typography.CaptionMedium.FontSize * UseTokensResult.Typography.CaptionMedium.LineHeight * 2)
+	local Ceiled = math.ceil(UseTokensResult.Typography.CaptionMedium.FontSize * UseTokensResult.Typography.CaptionMedium.LineHeight * 2)
 	local TwoOptionsAdCampaign: string = if IsTwoOptions then "two-options-ad-campaign" else "create-ad-campaign"
 	local Element = ReactModule.createElement(Sheet.Root, {
 		preferCenterSheet = true,
@@ -454,7 +446,7 @@ return function(p1)
 				}) elseif p1.hasCreateError then ReactModule.createElement(Text, {
 					LayoutOrder = 0,
 					Text = p1.createErrorText,
-					Size = if IsTwoOptions then UDim2.new(1, 0, 0, CeiledFontSize1) else nil,
+					Size = if IsTwoOptions then UDim2.new(1, 0, 0, Ceiled) else nil,
 					tag = {
 						["auto-y text-caption-medium text-wrap text-align-x-left text-align-y-bottom content-system-alert"] = IsTwoOptions,
 						["size-full-0 auto-y text-caption-medium text-wrap text-align-x-left content-system-alert"] = not IsTwoOptions
@@ -507,19 +499,15 @@ return function(p1)
 					LayoutOrder = 3,
 					tag = "auto-y text-caption-small text-wrap text-align-x-left content-default",
 					Text = p1.moderationNotice,
-					Size = UDim2.new(1, 0, 0, CeiledFontSize),
+					Size = UDim2.new(1, 0, 0, (math.ceil(UseTokensResult.Typography.CaptionSmall.FontSize * UseTokensResult.Typography.CaptionSmall.LineHeight * 2))),
 					testId = `{TwoOptionsAdCampaign}-moderation-notice`
 				})
 			})
 		})
 	})
 	
-	if FFlagBuildAdsFundedNotCreatedError then
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			Sheet = Element,
-			FundedErrorDialog = if IsTwoOptions and p1.fundedErrorDialog ~= nil then ReactModule.createElement(FundedErrorDialogContainerModule, p1.fundedErrorDialog) else nil
-		})
-	else
-		return Element
-	end
+	return if FFlagBuildAdsFundedNotCreatedError then ReactModule.createElement(ReactModule.Fragment, nil, {
+		Sheet = Element,
+		FundedErrorDialog = if IsTwoOptions and p1.fundedErrorDialog ~= nil then ReactModule.createElement(FundedErrorDialogContainerModule, p1.fundedErrorDialog) else nil
+	}) else Element
 end

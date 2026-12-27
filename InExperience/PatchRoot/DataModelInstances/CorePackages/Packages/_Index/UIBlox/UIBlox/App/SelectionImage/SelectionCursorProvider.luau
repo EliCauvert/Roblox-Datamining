@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local RoactGamepadModule = require(Parent.RoactGamepad)
 local CryoModule = require(Parent.Cryo)
@@ -56,6 +53,8 @@ function SelectionCursorProvider.init(p1)
 					p1:setState({ currentCoreSelection = GuiService.SelectedCoreObject })
 				end
 			end)
+			
+			return
 		else
 			p1.selectionListener = GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
 				-- upvalues: p1 (upval), GuiService (upval)
@@ -88,10 +87,13 @@ function SelectionCursorProvider.render(p1)
 	
 	for i, _ in pairs(p1.state.mountedCursors) do
 		local RawValueResult = i.rawValue()
-		Elements[tostring(RawValueResult)] = RoactModule.createElement(RawValueResult, {
-			isVisible = p1.refs[i] ~= nil and (p1.state.currentSelection ~= nil and p1.refs[i].current == p1.state.currentSelection.SelectionImageObject or p1.state.currentCoreSelection ~= nil and p1.refs[i].current == p1.state.currentCoreSelection.SelectionImageObject),
-			cursorRef = p1.refs[i]
-		})
+		local Text = tostring(RawValueResult)
+		local IsVisible = false
+		
+		if p1.refs[i] ~= nil and (p1.state.currentSelection ~= nil and p1.refs[i].current == p1.state.currentSelection.SelectionImageObject or p1.state.currentCoreSelection ~= nil and p1.refs[i].current == p1.state.currentCoreSelection.SelectionImageObject) then
+			IsVisible = true
+		end
+		Elements[Text] = RoactModule.createElement(RawValueResult, { isVisible = IsVisible, cursorRef = p1.refs[i] })
 	end
 	return RoactModule.createElement(SelectionImageContextModule.Provider, { value = p1.getSelectionCursor }, {
 		CursorContainer = RoactModule.createElement("Frame", { Visible = false, Size = UDim2.new(0, 0, 0, 0) }, Elements),

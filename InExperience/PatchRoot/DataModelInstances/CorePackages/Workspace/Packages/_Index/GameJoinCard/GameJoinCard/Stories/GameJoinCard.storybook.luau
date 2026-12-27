@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
+﻿local GameJoinCard = script:FindFirstAncestor("GameJoinCard")
 local Parent = GameJoinCard.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.Dev.ReactRoblox)
@@ -12,7 +9,7 @@ local DesignTokenProvider = StyleModule.DesignTokenProvider
 local MockLocaleFunction = require(Parent.Dev.SocialTestHelpers).StoryHelpers.mockLocale
 local RoduxModule = require(Parent.Dev.Rodux)
 local RoactRoduxModule = require(Parent.Dev.RoactRodux)
-local T = {}
+local t = {}
 
 local function createStore(_)
 	-- upvalues: RoduxModule (copy)
@@ -31,9 +28,9 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapDefinition = function(p1)
-		-- upvalues: CryoModule (copy), T (copy)
+		-- upvalues: CryoModule (copy), t (copy)
 		return CryoModule.Dictionary.join(p1, {
-			controls = CryoModule.Dictionary.join(T, p1.controls or {})
+			controls = CryoModule.Dictionary.join(t, p1.controls or {})
 		})
 	end,
 	mapStory = function(p1)

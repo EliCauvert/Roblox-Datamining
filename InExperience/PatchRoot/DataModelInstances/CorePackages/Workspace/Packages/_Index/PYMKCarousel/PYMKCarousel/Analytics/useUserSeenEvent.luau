@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ConstantsModule = require(Parent.Common.Constants)
 local DependenciesModule = require(Parent.dependencies)
@@ -20,15 +17,15 @@ local FFlagPymkCarouselExtendProps = require(Parent1.SharedFlags).FFlagPymkCarou
 local Frozen = table.freeze({})
 local GetResult = if FFlagMigrateFriendshipStatusesPYMKModule then require(Parent1.DataHydration).Friends.FriendsStore.get() else nil
 
-local function getHydratedFriendshipStatus(Id) --[[ Line: 26 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: GetResult (copy)
-	local FriendshipStatus = GetResult.GetFriendshipStatus(Id, { skipFetch = true })
+	local FriendshipStatus = GetResult.GetFriendshipStatus(p1, { skipFetch = true })
 	
 	return if FriendshipStatus then FriendshipStatus.data(false) else nil
 end
 
 return function(Callback)
-	-- upvalues: React (copy), FFlagMigrateFriendshipStatusesPYMKModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), ConstantsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), Frozen (copy), FFlagLuaAppEnableSduiHomePage (copy), GetFFlagPYMKAddFriendsEntryFunction (copy), EventNamesModule (copy), RecommendationContextType (copy), GetFriendStatusModule (copy), GetResult (copy), FFlagPymkCarouselExtendProps (copy), Llama (copy), getHydratedFriendshipStatus (copy)
+	-- upvalues: React (copy), FFlagMigrateFriendshipStatusesPYMKModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), ConstantsModule (copy), FFlagPYMKCarouselStableSelectorsModule (copy), Frozen (copy), FFlagLuaAppEnableSduiHomePage (copy), GetFFlagPYMKAddFriendsEntryFunction (copy), EventNamesModule (copy), RecommendationContextType (copy), GetFriendStatusModule (copy), GetResult (copy), FFlagPymkCarouselExtendProps (copy), Llama (copy)
 	local UseRefResult = React.useRef({})
 	local UseSelectorResult = if FFlagMigrateFriendshipStatusesPYMKModule then nil else UseSelectorFunction(function(p1)
 		-- upvalues: GetDeepValueFunction (upval), ConstantsModule (upval), FFlagPYMKCarouselStableSelectorsModule (upval), Frozen (upval)
@@ -60,7 +57,7 @@ return function(Callback)
 	end)
 	
 	return React.useMemo(function()
-		-- upvalues: UseRefResult (copy), GetFFlagPYMKAddFriendsEntryFunction (upval), Callback (copy), EventNamesModule (upval), RecommendationContextType (upval), GetFriendStatusModule (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetResult (upval), UseSelectorResult (ref), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), UseSelectorResult1 (ref), UseSelectorResult2 (copy), Llama (upval), getHydratedFriendshipStatus (upval)
+		-- upvalues: UseRefResult (copy), GetFFlagPYMKAddFriendsEntryFunction (upval), Callback (copy), EventNamesModule (upval), RecommendationContextType (upval), GetFriendStatusModule (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetResult (upval), UseSelectorResult (ref), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), UseSelectorResult1 (ref), UseSelectorResult2 (copy), Llama (upval)
 		return {
 			{
 				viewabilityConfig = {
@@ -68,30 +65,31 @@ return function(Callback)
 					waitForInteraction = false
 				},
 				onViewableItemsChanged = function(p1)
-					-- upvalues: UseRefResult (upval), GetFFlagPYMKAddFriendsEntryFunction (upval), Callback (upval), EventNamesModule (upval), RecommendationContextType (upval), GetFriendStatusModule (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetResult (upval), UseSelectorResult (upval), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), UseSelectorResult1 (upval), UseSelectorResult2 (upval), Llama (upval), getHydratedFriendshipStatus (upval)
-					for _, Value in pairs(p1.changed) do
-						local Item = Value.item
+					-- upvalues: UseRefResult (upval), GetFFlagPYMKAddFriendsEntryFunction (upval), Callback (upval), EventNamesModule (upval), RecommendationContextType (upval), GetFriendStatusModule (upval), FFlagMigrateFriendshipStatusesPYMKModule (upval), GetResult (upval), UseSelectorResult (upval), FFlagPymkCarouselExtendProps (upval), FFlagLuaAppEnableSduiHomePage (upval), UseSelectorResult1 (upval), UseSelectorResult2 (upval), Llama (upval)
+					for _, value in pairs(p1.changed) do
+						local Item = value.item
 						local Current = UseRefResult.current or {}
 						
 						if if GetFFlagPYMKAddFriendsEntryFunction() then not Current[Item.id] and (not Item.isTooltip and not Item.isButtonTile) else not Current[Item.id] then
 							local UserSeen = EventNamesModule.UserSeen
-							local Data = {
+							local config = {
 								userId = Item.id,
 								contactId = if Item.recommendationContextType == RecommendationContextType.Contacts then Item.id else nil
 							}
-							local HydratedFriendshipStatus = nil
+							local DataResult = nil
 							
 							if FFlagMigrateFriendshipStatusesPYMKModule then
-								HydratedFriendshipStatus = getHydratedFriendshipStatus(Item.id)
+								local FriendshipStatus = GetResult.GetFriendshipStatus(Item.id, { skipFetch = true })
+								DataResult = if FriendshipStatus then FriendshipStatus.data(false) else nil
 							else
-								HydratedFriendshipStatus = UseSelectorResult[Item.id]
+								DataResult = UseSelectorResult[Item.id]
 							end
-							Data.friendStatus = GetFriendStatusModule(HydratedFriendshipStatus, if FFlagPymkCarouselExtendProps then if FFlagLuaAppEnableSduiHomePage or Item.hasIncomingFriendRequest ~= nil then Item.hasIncomingFriendRequest else UseSelectorResult1[Item.id] elseif FFlagLuaAppEnableSduiHomePage then Item.hasIncomingFriendRequest else UseSelectorResult1[Item.id])
-							Data.recommendationContextType = Item.recommendationContextType
-							Data.recommendationRank = Item.recommendationRank
-							Data.absolutePosition = Item.absolutePosition
-							Data.presence = (UseSelectorResult2[Item.id] or {}).userPresenceType
-							Callback(UserSeen, Data)
+							config.friendStatus = GetFriendStatusModule(DataResult, if FFlagPymkCarouselExtendProps then if FFlagLuaAppEnableSduiHomePage or Item.hasIncomingFriendRequest ~= nil then Item.hasIncomingFriendRequest else UseSelectorResult1[Item.id] elseif FFlagLuaAppEnableSduiHomePage then Item.hasIncomingFriendRequest else UseSelectorResult1[Item.id])
+							config.recommendationContextType = Item.recommendationContextType
+							config.recommendationRank = Item.recommendationRank
+							config.absolutePosition = Item.absolutePosition
+							config.presence = (UseSelectorResult2[Item.id] or {}).userPresenceType
+							Callback(UserSeen, config)
 							UseRefResult.current = Llama.Dictionary.join(UseRefResult.current, { [Item.id] = true })
 						end
 					end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SearchResultsModule = require(Parent.SearchResults)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -12,7 +9,7 @@ local SduiLoadTimer = SduiSharedUtilitiesModule.SduiLoadTimer
 local SearchGuidedPillRequest = SearchResultsModule.searchGuidedPillRequest
 local SearchPage = AppPage.SearchPage
 
-local function reportInvalidActionParams(p1, Message, PropName)
+local function _(p1, Message, PropName)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.RefreshSearchResultsGuidedPill,

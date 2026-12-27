@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Module = {}
+﻿local Module = {}
 Module.__index = Module
 
 function Module.GetInstance(p1, p2)
@@ -26,6 +23,8 @@ function Module.ReturnInstance(p1, Object)
 	end
 	if #p1.InstancePoolsByClass[Object.ClassName] < p1.PoolSizePerType then
 		table.insert(p1.InstancePoolsByClass[Object.ClassName], Object)
+		
+		return
 	else
 		Object:Destroy()
 	end

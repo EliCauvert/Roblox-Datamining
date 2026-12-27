@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local ReactModule = require(Parent.React)
 local Signal = require(Parent.AppCommonLib).Signal
 
@@ -19,7 +16,7 @@ return function()
 		local Flag = false
 		local DelayedThread = nil
 		
-		local function scheduleNext() --[[ Line: 37 | Recovered 1 call inlined by the compiler ]]
+		local function scheduleNext()
 			-- upvalues: Flag (ref), DelayedThread (ref), Current (upval), scheduleNext (copy)
 			if not Flag then
 				DelayedThread = task.delay(1, function()
@@ -27,13 +24,26 @@ return function()
 					if not Flag then
 						Current:fire()
 						scheduleNext()
+						
+						return
 					end
 				end)
+				
+				return
 			end
 		end
 		
-		
-		scheduleNext()
+		if not Flag then
+			DelayedThread = task.delay(1, function()
+				-- upvalues: Flag (ref), Current (upval), scheduleNext (copy)
+				if not Flag then
+					Current:fire()
+					scheduleNext()
+					
+					return
+				end
+			end)
+		end
 		return function()
 			-- upvalues: Flag (ref), DelayedThread (ref)
 			Flag = true

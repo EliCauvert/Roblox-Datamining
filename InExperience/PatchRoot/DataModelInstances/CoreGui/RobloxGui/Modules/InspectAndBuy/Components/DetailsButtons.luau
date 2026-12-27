@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local Parent = script.Parent.Parent
@@ -20,9 +17,9 @@ local GetFFlagIBGateUGC4ACollectibleAssetsBundlesModule = require(Parent.Flags.G
 local GetFFlagIBEnableCollectiblesSystemSupportModule = require(Parent.Flags.GetFFlagIBEnableCollectiblesSystemSupport)
 local DetailsButtons = RoactModule.PureComponent:extend("DetailsButtons")
 
-local function isAnimationAsset(AssetTypeId): boolean --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: ConstantsModule (copy)
-	return ConstantsModule.AnimationAssetTypes[AssetTypeId] ~= nil
+	return ConstantsModule.AnimationAssetTypes[p1] ~= nil
 end
 
 local function getBuyText(p1, p2, IsCollectibleQuantityLimitPerUserBelow, CollectibleLowestResalePrice)
@@ -100,7 +97,6 @@ end
 
 function DetailsButtons.calculateBuyStatusForLimitedItem(p1, AssetInfo, Locale, _)
 	-- upvalues: UtilityFunctionsModule (copy), TutilsModule (copy), Players (copy), getBuyText (copy), ConstantsModule (copy)
-	local IsLimited2Point0_Or_LimitedCollectible = UtilityFunctionsModule.isLimited2Point0_Or_LimitedCollectible(AssetInfo)
 	local IsLimited1Point0 = UtilityFunctionsModule.isLimited1Point0(AssetInfo) or UtilityFunctionsModule.isLimited1Point0_LimitedUnique(AssetInfo)
 	local IsCollectibleQuantityLimitPerUserBelow: boolean? = nil
 	local CollectibleLowestResalePrice = nil
@@ -109,7 +105,7 @@ function DetailsButtons.calculateBuyStatusForLimitedItem(p1, AssetInfo, Locale, 
 	local CollectibleItemId = nil
 	local IsForSale = nil
 	
-	if IsLimited2Point0_Or_LimitedCollectible then
+	if UtilityFunctionsModule.isLimited2Point0_Or_LimitedCollectible(AssetInfo) then
 		IsForSale = AssetInfo.isForSale
 		local ResellableInstances = p1.props.resellableInstances
 		local FieldCountResult = ResellableInstances and (ResellableInstances[AssetInfo.collectibleItemId] and TutilsModule.fieldCount(ResellableInstances[AssetInfo.collectibleItemId]))
@@ -147,7 +143,7 @@ function DetailsButtons.calculateBuyStatusForLimitedItem(p1, AssetInfo, Locale, 
 end
 
 function DetailsButtons.render(p1)
-	-- upvalues: UtilityFunctionsModule (copy), ConstantsModule (copy), GetFFlagIBGateUGC4ACollectibleAssetsBundlesModule (copy), RoactModule (copy), InspectAndBuyControllerBarModule (copy), FavoritesButtonModule (copy), TryOnButtonModule (copy), BuyButtonModule (copy), isAnimationAsset (copy)
+	-- upvalues: UtilityFunctionsModule (copy), ConstantsModule (copy), GetFFlagIBGateUGC4ACollectibleAssetsBundlesModule (copy), RoactModule (copy), InspectAndBuyControllerBarModule (copy), FavoritesButtonModule (copy), TryOnButtonModule (copy), BuyButtonModule (copy)
 	local Locale = p1.props.locale
 	local AssetInfo = p1.props.assetInfo
 	local ShowRobuxIcon = false
@@ -185,7 +181,7 @@ function DetailsButtons.render(p1)
 		CollectibleLowestAvailableResaleProductId = BuyStatusForLimitedItem.collectibleLowestAvailableResaleProductId
 		CollectibleLowestAvailableResaleItemInstanceId = BuyStatusForLimitedItem.collectibleLowestAvailableResaleItemInstanceId
 		CollectibleItemId = BuyStatusForLimitedItem.collectibleItemId
-		ShowTryOn = (ConstantsModule.AssetTypeIdStringToHumanoidDescriptionProp[AssetInfo.assetTypeId] ~= nil or ConstantsModule.AssetTypeIdToAccessoryTypeEnum[AssetInfo.assetTypeId] ~= nil) and not isAnimationAsset(AssetInfo.assetTypeId)
+		ShowTryOn = (ConstantsModule.AssetTypeIdStringToHumanoidDescriptionProp[AssetInfo.assetTypeId] ~= nil or ConstantsModule.AssetTypeIdToAccessoryTypeEnum[AssetInfo.assetTypeId] ~= nil) and not (ConstantsModule.AnimationAssetTypes[AssetInfo.assetTypeId] ~= nil)
 	end
 	local IsUnlimitedCollectibleAsset = if GetFFlagIBGateUGC4ACollectibleAssetsBundlesModule() then UtilityFunctionsModule.isUnlimitedCollectibleAsset(Asset, AssetInfo) or (UtilityFunctionsModule.isLimitedBundle(Asset, AssetInfo) or UtilityFunctionsModule.isUnlimitedCollectibleBundle(Asset, AssetInfo)) else nil
 	

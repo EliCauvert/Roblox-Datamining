@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -9,7 +6,7 @@ local ReactModule = require(Parent.React)
 local _ = require(AppChat.types)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
-local Data = {
+local config = {
 	actionText = "PLACEHOLDER Action",
 	bodyText = "PLACEHOLDER Body",
 	onActivated = function() end,
@@ -17,8 +14,8 @@ local Data = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseTokensFunction (copy), UseChatPagePaddingModule (copy), ReactModule (copy), FoundationModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseChatPagePaddingModule (copy), ReactModule (copy), FoundationModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local Medium = UseTokensFunction().Padding.Medium
 	local UseChatPagePaddingModuleResult = UseChatPagePaddingModule()
 	

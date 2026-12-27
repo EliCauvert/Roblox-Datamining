@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -39,11 +36,7 @@ return ReactModule.memo(function(Frame)
 				local SentAtUnixMilliseconds = GetSentAtUnixMillisecondsFunction(p1)
 				local CallbackResult = Callback(p1)
 				
-				if IsAbsolute then
-					return formatAbsolute(SentAtUnixMilliseconds, CallbackResult)
-				else
-					return GetRelativeTimestampLabelModule(SentAtUnixMilliseconds, CallbackResult, UseInExperienceLocalizationModuleResult, formatAbsolute)
-				end
+				return if IsAbsolute then formatAbsolute(SentAtUnixMilliseconds, CallbackResult) else GetRelativeTimestampLabelModule(SentAtUnixMilliseconds, CallbackResult, UseInExperienceLocalizationModuleResult, formatAbsolute)
 			end)
 		end, {
 			GetSentAtUnixMillisecondsFunction,

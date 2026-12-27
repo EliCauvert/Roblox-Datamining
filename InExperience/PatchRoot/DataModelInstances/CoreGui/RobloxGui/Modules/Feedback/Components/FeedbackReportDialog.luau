@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ExperienceStateCaptureService = game:GetService("ExperienceStateCaptureService")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -33,8 +30,8 @@ local GetFFlagEnableFeedbackShowSourceTextAndOtherUXImprovementsModule = require
 local EnableFeedbackSelectionUpdate = game:DefineFastFlag("EnableFeedbackSelectionUpdate", false)
 local FFlagTopBarSignalizeScreenSize = require(CorePackages.Workspace.Packages.CoreGuiCommon).Flags.FFlagTopBarSignalizeScreenSize
 
-local function getContentAssetUri(LocalizedImageContent) --[[ Line: 59 | Recovered 2 calls inlined by the compiler ]]
-	return if LocalizedImageContent == nil or LocalizedImageContent.SourceType ~= Enum.ContentSourceType.Uri then "" else LocalizedImageContent.Uri
+local function _(p1)
+	return if p1 == nil or p1.SourceType ~= Enum.ContentSourceType.Uri then "" else p1.Uri
 end
 
 local FeedbackReportDialog = RoactModule.PureComponent:extend("FeedbackReportDialog")
@@ -46,7 +43,7 @@ FeedbackReportDialog.validateProps = TModule.strictInterface({
 })
 
 function FeedbackReportDialog.init(p1)
-	-- upvalues: EnableFeedbackSelectionUpdate (copy), ExperienceStateCaptureService (copy), GetFFlagEnableSendImageFeedbackToBackendModule (copy), ConstantsModule (copy), BuildImageFeedbackFieldsModule (copy), FFlagTopBarSignalizeScreenSize (copy), DisplayModule (copy), SignalsModule (copy), getContentAssetUri (copy)
+	-- upvalues: EnableFeedbackSelectionUpdate (copy), ExperienceStateCaptureService (copy), GetFFlagEnableSendImageFeedbackToBackendModule (copy), ConstantsModule (copy), BuildImageFeedbackFieldsModule (copy), FFlagTopBarSignalizeScreenSize (copy), DisplayModule (copy), SignalsModule (copy)
 	if EnableFeedbackSelectionUpdate then
 		p1.state = {
 			feedbackText = "",
@@ -73,8 +70,8 @@ function FeedbackReportDialog.init(p1)
 			feedbackTranslatedImageUri = ""
 		}
 	end
-	function p1.calculateFieldHeight(Length: number, Scale: number, p2): number
-		return if Length < 180 and p2 then Scale * 5 else Scale * (Length / 45 + 2)
+	function p1.calculateFieldHeight(Length: number, p2: number, p3): number
+		return if Length < 180 and p3 then p2 * 5 else p2 * (Length / 45 + 2)
 	end
 	
 	function p1.resetLocalState()
@@ -97,7 +94,7 @@ function FeedbackReportDialog.init(p1)
 	end
 	
 	function p1.setInstanceRelatedReportDialogState(Object)
-		-- upvalues: p1 (copy), EnableFeedbackSelectionUpdate (upval), GetFFlagEnableSendImageFeedbackToBackendModule (upval), getContentAssetUri (upval)
+		-- upvalues: p1 (copy), EnableFeedbackSelectionUpdate (upval), GetFFlagEnableSendImageFeedbackToBackendModule (upval)
 		if Object:IsA("TextBox") then
 			p1:setState({
 				feedbackText = if Object.PlaceholderText == "" then Object.Text else Object.PlaceholderText,
@@ -107,6 +104,8 @@ function FeedbackReportDialog.init(p1)
 			
 			if EnableFeedbackSelectionUpdate then
 				p1:setState({ isGenericSelection = false })
+				
+				return
 			end
 		elseif Object:IsA("TextLabel") or Object:IsA("TextButton") then
 			p1:setState({
@@ -117,38 +116,44 @@ function FeedbackReportDialog.init(p1)
 			
 			if EnableFeedbackSelectionUpdate then
 				p1:setState({ isGenericSelection = false })
+				
+				return
 			end
 		elseif Object:IsA("ImageLabel") or Object:IsA("ImageButton") then
-			local Data = {
+			local config = {
 				shouldDisplayFeedbackImage = true,
 				feedbackImageUri = Object.Image
 			}
-			local ContentAssetUri = nil
+			local Uri = nil
 			
 			if GetFFlagEnableSendImageFeedbackToBackendModule() then
 				local LocalizedImageContent = Object.LocalizedImageContent
-				ContentAssetUri = getContentAssetUri(LocalizedImageContent)
+				Uri = if LocalizedImageContent == nil or LocalizedImageContent.SourceType ~= Enum.ContentSourceType.Uri then "" else LocalizedImageContent.Uri
 			else
-				ContentAssetUri = ""
+				Uri = ""
 			end
-			Data.feedbackTranslatedImageUri = ContentAssetUri
-			p1:setState(Data)
+			config.feedbackTranslatedImageUri = Uri
+			p1:setState(config)
+			
+			return
 		else
 			if Object:IsA("Decal") then
-				local Data = {
+				local config = {
 					shouldDisplayFeedbackImage = true,
 					feedbackImageUri = Object.Texture
 				}
-				local ContentAssetUri = nil
+				local Uri = nil
 				
 				if GetFFlagEnableSendImageFeedbackToBackendModule() then
 					local LocalizedTextureContent = Object.LocalizedTextureContent
-					ContentAssetUri = getContentAssetUri(LocalizedTextureContent)
+					Uri = if LocalizedTextureContent == nil or LocalizedTextureContent.SourceType ~= Enum.ContentSourceType.Uri then "" else LocalizedTextureContent.Uri
 				else
-					ContentAssetUri = ""
+					Uri = ""
 				end
-				Data.feedbackTranslatedImageUri = ContentAssetUri
-				p1:setState(Data)
+				config.feedbackTranslatedImageUri = Uri
+				p1:setState(config)
+				
+				return
 			elseif Object:IsA("MeshPart") then
 				if Object.TextureContent.SourceType == Enum.ContentSourceType.Uri then
 					p1:setState({
@@ -173,6 +178,8 @@ function FeedbackReportDialog.init(p1)
 						shouldDisplayFeedbackImage = true,
 						feedbackImageUri = SurfaceAppearance.ColorMap
 					})
+					
+					return
 				end
 			elseif EnableFeedbackSelectionUpdate then
 				p1:setState({
@@ -263,10 +270,10 @@ function FeedbackReportDialog.renderContents(p1, p2)
 		if GetFFlagEnableSendImageFeedbackToBackendModule() and p1.state.shouldDisplayFeedbackImage then
 			table.insert(RadioButtons, p2.imageQuality)
 		end
-		local Data = nil
+		local config = nil
 		if GetFFlagEnableFeedbackShowSourceTextAndOtherUXImprovementsModule() then
 			local NextOrder = ReactUtilsModule.createNextOrder()
-			Data = {
+			config = {
 				SelectedTextHeader = NextOrder(),
 				SelectedTextLabel = NextOrder(),
 				OriginalTextHeader = NextOrder(),
@@ -279,7 +286,7 @@ function FeedbackReportDialog.renderContents(p1, p2)
 				AdditionalCommentsTextEntryField = NextOrder()
 			}
 		else
-			Data = {
+			config = {
 				SelectedTextHeader = 1,
 				SelectedTextLabel = 2,
 				TranslationProblemsHeader = 3,
@@ -306,13 +313,13 @@ function FeedbackReportDialog.renderContents(p1, p2)
 				textYAlignment = Enum.TextYAlignment.Center,
 				fontStyle = _Font.Header2,
 				colorStyle = Theme.TextEmphasis,
-				layoutOrder = Data.SelectedTextHeader,
+				layoutOrder = config.SelectedTextHeader,
 				automaticSize = Enum.AutomaticSize.X
 			}),
 			SelectedTextLabel = if p1.state.shouldDisplayFeedbackImage then RoactModule.createElement("ImageLabel", {
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
-				LayoutOrder = Data.SelectedTextLabel,
+				LayoutOrder = config.SelectedTextLabel,
 				Size = UDim2.new(1, 0, 0, 72),
 				Image = if p1.state.feedbackTranslatedImageUri == nil or p1.state.feedbackTranslatedImageUri == "" then p1.state.feedbackImageUri else p1.state.feedbackTranslatedImageUri,
 				ScaleType = Enum.ScaleType.Fit
@@ -320,7 +327,7 @@ function FeedbackReportDialog.renderContents(p1, p2)
 				fontKey = "Body",
 				themeKey = "TextDefault",
 				TextWrapped = true,
-				LayoutOrder = Data.SelectedTextLabel,
+				LayoutOrder = config.SelectedTextLabel,
 				Size = UDim2.new(1, 0, 0, p1.calculateFieldHeight(string.len(p1.state.feedbackText), 14, false)),
 				Text = (if EnableFeedbackSelectionUpdate then if p1.state.isGenericSelection then p2.genericSelectionWrapper else p1.state.feedbackText else p1.state.feedbackText) or "",
 				TextXAlignment = Enum.TextXAlignment.Left
@@ -335,14 +342,14 @@ function FeedbackReportDialog.renderContents(p1, p2)
 				textYAlignment = Enum.TextYAlignment.Center,
 				fontStyle = _Font.Header2,
 				colorStyle = Theme.TextEmphasis,
-				layoutOrder = Data.OriginalTextHeader,
+				layoutOrder = config.OriginalTextHeader,
 				automaticSize = Enum.AutomaticSize.X
 			}) else nil,
 			OriginalTextLabel = if GetFFlagEnableFeedbackShowSourceTextAndOtherUXImprovementsModule() and IsNotFeedbackOriginalTextMatch then RoactModule.createElement(ThemedTextLabelModule, {
 				fontKey = "Body",
 				themeKey = "TextDefault",
 				TextWrapped = true,
-				LayoutOrder = Data.OriginalTextLabel,
+				LayoutOrder = config.OriginalTextLabel,
 				Size = UDim2.new(1, 0, 0, p1.calculateFieldHeight(string.len(p1.state.feedbackOriginalText), 14, false)),
 				Text = p1.state.feedbackOriginalText or "",
 				TextXAlignment = Enum.TextXAlignment.Left
@@ -357,13 +364,13 @@ function FeedbackReportDialog.renderContents(p1, p2)
 				textYAlignment = Enum.TextYAlignment.Center,
 				fontStyle = _Font.Header2,
 				colorStyle = Theme.TextEmphasis,
-				layoutOrder = Data.CorrectTranslationHeader,
+				layoutOrder = config.CorrectTranslationHeader,
 				automaticSize = Enum.AutomaticSize.X
 			}),
 			CorrectTranslationTextEntryField = RoactModule.createElement(TextEntryFieldModule, {
 				enabled = true,
 				autoFocusOnEnabled = false,
-				LayoutOrder = Data.CorrectTranslationTextEntryField,
+				LayoutOrder = config.CorrectTranslationTextEntryField,
 				text = p1.state.correctTranslationText,
 				textChanged = p1.onCorrectTranslationTextChanged,
 				maxTextLength = math.max(string.len(p1.state.correctTranslationText), 180),
@@ -380,13 +387,13 @@ function FeedbackReportDialog.renderContents(p1, p2)
 				textYAlignment = Enum.TextYAlignment.Center,
 				fontStyle = _Font.Header2,
 				colorStyle = Theme.TextEmphasis,
-				layoutOrder = Data.TranslationProblemsHeader,
+				layoutOrder = config.TranslationProblemsHeader,
 				automaticSize = Enum.AutomaticSize.X
 			}),
 			TranslationProblemsListFrame = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, #RadioButtons * 40),
-				LayoutOrder = Data.TranslationProblemsListFrame
+				LayoutOrder = config.TranslationProblemsListFrame
 			}, {
 				RadioButtonList = RoactModule.createElement(RadioButtonList, {
 					radioButtons = RadioButtons,
@@ -408,14 +415,14 @@ function FeedbackReportDialog.renderContents(p1, p2)
 				textYAlignment = Enum.TextYAlignment.Center,
 				fontStyle = _Font.Header2,
 				colorStyle = Theme.TextEmphasis,
-				layoutOrder = Data.AdditionalCommentsHeader,
+				layoutOrder = config.AdditionalCommentsHeader,
 				automaticSize = Enum.AutomaticSize.X
 			}),
 			AdditionalCommentsTextEntryField = RoactModule.createElement(TextEntryFieldModule, {
 				enabled = true,
 				maxTextLength = 180,
 				autoFocusOnEnabled = false,
-				LayoutOrder = Data.AdditionalCommentsTextEntryField,
+				LayoutOrder = config.AdditionalCommentsTextEntryField,
 				text = p1.state.additionalCommentsText,
 				textChanged = p1.onAdditionalCommentsTextChanged,
 				PlaceholderText = p2.additionalCommentsPlaceholder,
@@ -427,7 +434,7 @@ end
 
 function FeedbackReportDialog.render(p1)
 	-- upvalues: GetFFlagEnableFeedbackShowSourceTextAndOtherUXImprovementsModule (copy), WithLocalizationFunction (copy), RoactModule (copy), ModalDialogModule (copy), ConstantsModule (copy), FFlagTopBarSignalizeScreenSize (copy), VerticalScrollView (copy), GetFFlagEnableSendImageFeedbackToBackendModule (copy), ButtonStack (copy), ButtonType (copy)
-	local Data = {
+	local config = {
 		mainHeader = "CoreScripts.Feedback.FeedbackReportDialog.MainHeader",
 		cancel = "CoreScripts.Feedback.FeedbackReportDialog.Cancel",
 		submitFeedback = "CoreScripts.Feedback.FeedbackReportDialog.SubmitFeedback",
@@ -450,12 +457,12 @@ function FeedbackReportDialog.render(p1)
 	}
 	
 	if GetFFlagEnableFeedbackShowSourceTextAndOtherUXImprovementsModule() then
-		Data.originalTextHeader = {
+		config.originalTextHeader = {
 			"CoreScripts.Feedback.FeedbackReportDialog.OriginalTextHeader",
 			SourceLanguage = p1.props.sourceLanguageName
 		}
 	end
-	return WithLocalizationFunction(Data)(function(p2)
+	return WithLocalizationFunction(config)(function(p2)
 		-- upvalues: RoactModule (upval), ModalDialogModule (upval), p1 (copy), ConstantsModule (upval), FFlagTopBarSignalizeScreenSize (upval), VerticalScrollView (upval), GetFFlagEnableFeedbackShowSourceTextAndOtherUXImprovementsModule (upval), GetFFlagEnableSendImageFeedbackToBackendModule (upval), ButtonStack (upval), ButtonType (upval)
 		return RoactModule.createElement(ModalDialogModule, {
 			showCloseButton = true,

@@ -1,34 +1,27 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Autocomplete = script:FindFirstAncestor("Autocomplete")
+﻿local Autocomplete = script:FindFirstAncestor("Autocomplete")
 local FFlagExpChatAutocompleteSortedIndexModule = require(script:FindFirstAncestor("ExpChat").Flags.FFlagExpChatAutocompleteSortedIndex)
 local SortedPrefixIndexModule = require(Autocomplete.SortedPrefixIndex)
 local TrieModule = require(Autocomplete.Trie.Trie)
-local Module = {}
-Module.__index = Module
+local AutocompleteTextModule = {}
+AutocompleteTextModule.__index = AutocompleteTextModule
 
-function Module.new(Callback)
-	-- upvalues: Module (copy), FFlagExpChatAutocompleteSortedIndexModule (copy), SortedPrefixIndexModule (copy), TrieModule (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T.trie = if FFlagExpChatAutocompleteSortedIndexModule then SortedPrefixIndexModule.new() else TrieModule.new()
-	T.trie = Callback(T)
+function AutocompleteTextModule.new(Callback)
+	-- upvalues: AutocompleteTextModule (copy), FFlagExpChatAutocompleteSortedIndexModule (copy), SortedPrefixIndexModule (copy), TrieModule (copy)
+	local t = {}
+	setmetatable(t, AutocompleteTextModule)
+	t.trie = if FFlagExpChatAutocompleteSortedIndexModule then SortedPrefixIndexModule.new() else TrieModule.new()
+	t.trie = Callback(t)
 	
 	if FFlagExpChatAutocompleteSortedIndexModule then
-		T.trie:finalize()
+		t.trie:finalize()
 	end
-	return T
+	return t
 end
 
-function Module:getResults(p1, Callback)
+function AutocompleteTextModule:getResults(p1, Callback)
 	local AutocompleteResult = self.trie:autocomplete(p1)
 	
-	if Callback then
-		return Callback(AutocompleteResult)
-	else
-		return AutocompleteResult
-	end
+	return if Callback then Callback(AutocompleteResult) else AutocompleteResult
 end
 
-return Module
+return AutocompleteTextModule

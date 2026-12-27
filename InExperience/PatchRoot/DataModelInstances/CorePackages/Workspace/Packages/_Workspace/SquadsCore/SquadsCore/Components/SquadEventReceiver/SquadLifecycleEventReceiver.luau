@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local MessageBusService = game:GetService("MessageBusService")
 local ConstantsModule = require(SquadsCore.Common.Constants)
@@ -100,6 +97,8 @@ return function(p1)
 				end
 				if p2.Type == ConstantsModule.CHANNEL_PARTICIPANT_ADDED_DETAIL_TYPE or p2.Type == ConstantsModule.CHANNEL_PARTICIPANT_REMOVED_DETAIL_TYPE or p2.Type == ConstantsModule.CHANNEL_UPDATED_DETAIL_TYPE or p2.Type == ConstantsModule.CHANNEL_PARTICIPANT_INVITED_DETAIL_TYPE then
 					UseResult(p2.SequenceNumber)
+					
+					return
 				end
 			elseif UseSquadStateModuleResult ~= SquadStateModule.Initializing then
 				local IsIdMatch: boolean = p2.Actor and (p2.Actor.Type == "User" and p2.Actor.Id == tostring(Number))

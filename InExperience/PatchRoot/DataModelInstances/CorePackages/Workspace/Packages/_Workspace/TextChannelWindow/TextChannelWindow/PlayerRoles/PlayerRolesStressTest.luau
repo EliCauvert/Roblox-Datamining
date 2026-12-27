@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local _ = require(script.Parent.IdentityRoleTypes)
+﻿local _ = require(script.Parent.IdentityRoleTypes)
 local Repeated = string.rep("A", 40)
-local List = {
+local list = {
 	{ displayText = "VIP", color = Color3.fromHex("0D69AC") },
 	{
 		displayText = "CCCCCCCCCCCCCCCC",
@@ -48,7 +45,7 @@ local List = {
 		color = Color3.fromHex("393B3D")
 	}
 }
-local List1 = {
+local list1 = {
 	{
 		displayText = "Ultimate Monsters",
 		color = Color3.fromHex("393B3D")
@@ -59,24 +56,26 @@ local List1 = {
 	}
 }
 
-local function withName(Text: string, Repeated): string --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string, p1): string
 	local Match: string? = string.match(Text, "^(<font[^>]*>)")
 	
-	return if Match then `{Match}{Repeated}:</font>` else `{Repeated}:`
+	return if Match then `{Match}{p1}:</font>` else `{p1}:`
 end
 
 return {
 	LONG_NAME = Repeated,
-	formatPrefix = function(Str: string): string
-		-- upvalues: Repeated (copy), withName (copy)
-		return withName(Str, Repeated)
+	formatPrefix = function(Text: string): string
+		-- upvalues: Repeated (copy)
+		local Match: string? = string.match(Text, "^(<font[^>]*>)")
+		
+		return if Match then `{Match}{Repeated}:</font>` else `{Repeated}:`
 	end,
 	getRoles = function()
-		-- upvalues: List (copy)
-		return List
+		-- upvalues: list (copy)
+		return list
 	end,
 	getReferenceRoles = function()
-		-- upvalues: List1 (copy)
-		return List1
+		-- upvalues: list1 (copy)
+		return list1
 	end
 }

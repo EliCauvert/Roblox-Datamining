@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Reactions = script:FindFirstAncestor("Reactions")
+﻿local Reactions = script:FindFirstAncestor("Reactions")
 local Parent = Reactions.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,15 +12,15 @@ local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local ReactionPickerShiftHighlight = game:DefineFastFlag("ReactionPickerShiftHighlight", false)
 local _Vector2 = Vector2.new(0.5, 0.5)
-local Config = { frequency = 4, dampingRatio = 0.65 }
-local Config1 = { frequency = 4, dampingRatio = 1 }
+local config = { frequency = 4, dampingRatio = 0.65 }
+local config1 = { frequency = 4, dampingRatio = 1 }
 
-local function getCenter(Frame: Frame) --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
+local function _(Frame: Frame)
 	return Frame.AbsolutePosition + Frame.AbsoluteSize / 2
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), ReactModule (copy), ControlState (copy), ReactOtterModule (copy), Config1 (copy), Config (copy), View (copy), ReactionPickerShiftHighlight (copy), _Vector2 (copy), ReactionModule (copy), ReactionSizeModule (copy), getCenter (copy)
+	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), ReactModule (copy), ControlState (copy), ReactOtterModule (copy), config1 (copy), config (copy), View (copy), ReactionPickerShiftHighlight (copy), _Vector2 (copy), ReactionModule (copy), ReactionSizeModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -42,27 +39,29 @@ return ReactModule.memo(function(p1)
 	local IsIsHovered = p1.isHovered == true or UseStateResult
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	ReactModule.useEffect(function()
-		-- upvalues: IsIsHovered (copy), ReducedMotion (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config1 (upval)
-		local A: number = if IsIsHovered then 1 else 0
+		-- upvalues: IsIsHovered (copy), ReducedMotion (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config1 (upval)
+		local v1: number = if IsIsHovered then 1 else 0
 		
 		if ReducedMotion then
-			UseAnimatedBindingResult2((ReactOtterModule.instant(A)))
+			UseAnimatedBindingResult2((ReactOtterModule.instant(v1)))
+			
+			return
 		else
-			UseAnimatedBindingResult2((ReactOtterModule.spring(A, Config1)))
+			UseAnimatedBindingResult2((ReactOtterModule.spring(v1, config1)))
 		end
 	end, { IsIsHovered, ReducedMotion })
 	local EntryDelay = p1.entryDelay
 	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = ReactOtterModule.useAnimatedBinding(if EntryDelay == nil then 1 else 0)
 	ReactModule.useEffect(function()
-		-- upvalues: EntryDelay (copy), ReducedMotion (copy), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval), Config (upval)
+		-- upvalues: EntryDelay (copy), ReducedMotion (copy), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval), config (upval)
 		if EntryDelay == nil or ReducedMotion then
 			UseAnimatedBindingResult2_1((ReactOtterModule.instant(1)))
 			
 			return nil
 		else
 			local DelayedThread = task.delay(EntryDelay, function()
-				-- upvalues: UseAnimatedBindingResult2_1 (upval), ReactOtterModule (upval), Config (upval)
-				UseAnimatedBindingResult2_1((ReactOtterModule.spring(1, Config)))
+				-- upvalues: UseAnimatedBindingResult2_1 (upval), ReactOtterModule (upval), config (upval)
+				UseAnimatedBindingResult2_1((ReactOtterModule.spring(1, config)))
 			end)
 			
 			return function()
@@ -88,9 +87,9 @@ return ReactModule.memo(function(p1)
 			["size-1000-1000 radius-circle"] = true,
 			[if ReactionPickerShiftHighlight then "bg-shift-300" else "bg-surface-300"] = p1.isActive == true
 		},
-		onActivated = ReactModule.useCallback(function(Frame)
-			-- upvalues: OnActivatedFunction (copy), getCenter (upval)
-			OnActivatedFunction(getCenter(Frame))
+		onActivated = ReactModule.useCallback(function(Frame: Frame)
+			-- upvalues: OnActivatedFunction (copy)
+			OnActivatedFunction(Frame.AbsolutePosition + Frame.AbsoluteSize / 2)
 		end, { OnActivatedFunction }),
 		onStateChanged = UseResult,
 		cursor = UseMemoResult,

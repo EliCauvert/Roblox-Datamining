@@ -1,21 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local LoggingProtocolModule = require(script:FindFirstAncestor("DataHydration").Parent.LoggingProtocol)
-local Data = {
+﻿local LoggingProtocolModule = require(script:FindFirstAncestor("DataHydration").Parent.LoggingProtocol)
+local config = {
 	eventName = "joinUserActionsFetch",
 	description = "JoinUserActions request outcomes; status custom field is Success or Failed.",
 	backends = { LoggingProtocolModule.TelemetryBackends.Counter },
 	throttlingPercentage = game:DefineFastInt("JoinUserActionsFetchCounterThrottleHundredthsPercent", 10000),
 	lastUpdated = { 2026, 9, 30 }
 }
-local Set = { Success = true, Failed = true }
+local config1 = { Success = true, Failed = true }
 
 return {
 	logFetchResult = function(Status)
-		-- upvalues: Set (copy), LoggingProtocolModule (copy), Data (copy)
-		if Set[Status] then
-			LoggingProtocolModule.default:logRobloxTelemetryCounter(Data, nil, { status = Status })
+		-- upvalues: config1 (copy), LoggingProtocolModule (copy), config (copy)
+		if config1[Status] then
+			LoggingProtocolModule.default:logRobloxTelemetryCounter(config, nil, { status = Status })
+			
+			return
 		end
 	end
 }

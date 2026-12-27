@@ -1,11 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
-local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
-local FFlagAXTallTilesForAdvancedBodiesWidget = AvatarExperienceFlagsModule.FFlagAXTallTilesForAdvancedBodiesWidget
-local Module = {
+local WidgetConstantsModule = {
 	Templates = {
 		ItemGroup = "ItemGroup",
 		Carousel = "Carousel",
@@ -26,7 +21,7 @@ local Module = {
 		OrganicContent = "OrganicContent",
 		MakeupLooksWidget = "MakeupTabWidget",
 		SearchLandingPageRecentlyViewedWidget = "SearchLandingPageRecentlyViewedWidget",
-		AdvancedBodiesWidget = if FFlagAXTallTilesForAdvancedBodiesWidget then "AdvancedBodiesWidget" else nil
+		AdvancedBodiesWidget = if require(Parent.AvatarExperienceFlags).FFlagAXTallTilesForAdvancedBodiesWidget then "AdvancedBodiesWidget" else nil
 	},
 	ActionType = {
 		IMPRESSION = 0,
@@ -43,8 +38,8 @@ local Module = {
 		Look = "Look"
 	}
 }
-Module.TypeToImageInfo = {
-	[Module.Types.ProfilePictureEditorWidget] = {
+WidgetConstantsModule.TypeToImageInfo = {
+	[WidgetConstantsModule.Types.ProfilePictureEditorWidget] = {
 		backgroundImageDark = "rbxasset://textures/AvatarEditorImages/AvatarEditor.png",
 		backgroundImageLight = "rbxasset://textures/AvatarEditorImages/AvatarEditor_LightTheme.png",
 		contentImageDark = "rbxasset://textures/ui/AvatarExperience/Profile_Picture_Group.png",
@@ -53,7 +48,7 @@ Module.TypeToImageInfo = {
 		widthHeightRatio = 1.91
 	}
 }
-Module.ContextWidgets = {
+WidgetConstantsModule.ContextWidgets = {
 	MySharedAvatars = {
 		Title = "Feature.Avatar.Heading.MySharedAvatarsTitle",
 		RequestId = "4e42a6c6-84d9-4a0c-863d-8c1c12158645",
@@ -67,6 +62,6 @@ Module.ContextWidgets = {
 		Context = "SearchLandingPageRecentlyViewedWidget"
 	}
 }
-Module.WidgetExposureMetadata = AvatarExperienceCommonModule.Constants.IXP_WIDGET_LAYER_EXPOSURE
+WidgetConstantsModule.WidgetExposureMetadata = AvatarExperienceCommonModule.Constants.IXP_WIDGET_LAYER_EXPOSURE
 
-return Module
+return WidgetConstantsModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 27.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local NotificationService = game:GetService("NotificationService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -11,34 +8,34 @@ local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local CrossExperienceModule = require(CorePackages.Workspace.Packages.CrossExperience)
 local FStringTimeoutLoadingLocalPlayerInBackgroundDM = require(CorePackages.Workspace.Packages.SharedFlags).FStringTimeoutLoadingLocalPlayerInBackgroundDM
 local GetMemStorageKeyFunction = CrossExperienceModule.Utils.getMemStorageKey
-local CevJoinAttemptIdKey = CrossExperienceModule.Constants.CEV_JOIN_ATTEMPT_ID_KEY
-local LocalPlayerLoadingTimeoutEnum = CrossExperienceModule.Constants.LOCAL_PLAYER_LOADING_TIMEOUT_ENUM
+local CEVJOINATTEMPTIDKEY = CrossExperienceModule.Constants.CEV_JOIN_ATTEMPT_ID_KEY
+local LOCALPLAYERLOADINGTIMEOUTENUM = CrossExperienceModule.Constants.LOCAL_PLAYER_LOADING_TIMEOUT_ENUM
 local BackgroundDMLocalPlayerLoadingTimeoutSeconds = game:DefineFastInt("BackgroundDMLocalPlayerLoadingTimeoutSeconds", 12)
 local DelayAudioFocusReplication = game:DefineFastFlag("DelayAudioFocusReplication", false)
 local PlayerAudioFocusReplicationTimeoutSeconds = game:DefineFastInt("PlayerAudioFocusReplicationTimeoutSeconds", 10)
-local UserId = if FStringTimeoutLoadingLocalPlayerInBackgroundDM == LocalPlayerLoadingTimeoutEnum.Disable then Players.LocalPlayer and Players.LocalPlayer.UserId or -1 else nil
+local UserId = if FStringTimeoutLoadingLocalPlayerInBackgroundDM == LOCALPLAYERLOADINGTIMEOUTENUM.Disable then Players.LocalPlayer and Players.LocalPlayer.UserId or -1 else nil
 
 local function sendAnalyticsEvent(EventName, p1)
-	-- upvalues: GetMemStorageKeyFunction (copy), CevJoinAttemptIdKey (copy), FStringTimeoutLoadingLocalPlayerInBackgroundDM (copy), LocalPlayerLoadingTimeoutEnum (copy), UserId (ref), RbxAnalyticsService (copy)
-	local p2 = p1 or {}
-	p2.cevJoinAttemptId = GetMemStorageKeyFunction(CevJoinAttemptIdKey)
-	p2.clientTimeStamp = os.time()
-	p2.userId = if FStringTimeoutLoadingLocalPlayerInBackgroundDM == LocalPlayerLoadingTimeoutEnum.Disable then UserId else nil
-	RbxAnalyticsService:SendEventDeferred("client", "partyVoice", EventName, p2)
+	-- upvalues: GetMemStorageKeyFunction (copy), CEVJOINATTEMPTIDKEY (copy), FStringTimeoutLoadingLocalPlayerInBackgroundDM (copy), LOCALPLAYERLOADINGTIMEOUTENUM (copy), UserId (ref), RbxAnalyticsService (copy)
+	local P1 = p1 or {}
+	P1.cevJoinAttemptId = GetMemStorageKeyFunction(CEVJOINATTEMPTIDKEY)
+	P1.clientTimeStamp = os.time()
+	P1.userId = if FStringTimeoutLoadingLocalPlayerInBackgroundDM == LOCALPLAYERLOADINGTIMEOUTENUM.Disable then UserId else nil
+	RbxAnalyticsService:SendEventDeferred("client", "partyVoice", EventName, P1)
 end
 
-if FStringTimeoutLoadingLocalPlayerInBackgroundDM ~= LocalPlayerLoadingTimeoutEnum.Disable then
+if FStringTimeoutLoadingLocalPlayerInBackgroundDM ~= LOCALPLAYERLOADINGTIMEOUTENUM.Disable then
 	sendAnalyticsEvent("partyVoiceCEVChannelFileLoaded")
 end
 local NewResult = CrossExperienceModule.EventManager.new(CrossExperienceModule.Constants.EXPERIENCE_TYPE_VOICE, true)
 
-local function notifyVoiceStatusChange(Status, Detail) --[[ Line: 51 | Recovered 3 calls inlined by the compiler ]]
+local function _(Status, Detail)
 	-- upvalues: NewResult (copy), CrossExperienceModule (copy)
 	NewResult:notify(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_STATUS_CHANGED, { status = Status, detail = Detail })
 end
 
 local function ensureLocalPlayerWithTimeout()
-	-- upvalues: Players (copy), PromiseModule (copy), BackgroundDMLocalPlayerLoadingTimeoutSeconds (copy), sendAnalyticsEvent (copy), CrossExperienceModule (copy), NewResult (copy), notifyVoiceStatusChange (copy)
+	-- upvalues: Players (copy), PromiseModule (copy), BackgroundDMLocalPlayerLoadingTimeoutSeconds (copy), sendAnalyticsEvent (copy), CrossExperienceModule (copy), NewResult (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
 	if not LocalPlayer then
@@ -47,6 +44,8 @@ local function ensureLocalPlayerWithTimeout()
 				-- upvalues: Players (upval)
 				if Players.LocalPlayer then
 					Callback("loaded")
+					
+					return
 				else
 					local Connection = nil
 					Connection = Players:GetPropertyChangedSignal("LocalPlayer"):Connect(function()
@@ -62,17 +61,22 @@ local function ensureLocalPlayerWithTimeout()
 				return "timeout"
 			end))
 		}):andThen(function(Result)
-			-- upvalues: LocalPlayer (ref), Players (upval), sendAnalyticsEvent (upval), BackgroundDMLocalPlayerLoadingTimeoutSeconds (upval), CrossExperienceModule (upval), NewResult (upval), notifyVoiceStatusChange (upval)
+			-- upvalues: LocalPlayer (ref), Players (upval), sendAnalyticsEvent (upval), BackgroundDMLocalPlayerLoadingTimeoutSeconds (upval), CrossExperienceModule (upval), NewResult (upval)
 			if Result == "loaded" then
 				LocalPlayer = Players.LocalPlayer
 				sendAnalyticsEvent("cevDefaultChannelBackgroundDMLocalPlayerLoaded", {
 					timeoutSeconds = BackgroundDMLocalPlayerLoadingTimeoutSeconds
 				})
+				
+				return
 			else
 				sendAnalyticsEvent("backgroundDMLocalPlayerLoadingTimeout", {
 					timeoutSeconds = BackgroundDMLocalPlayerLoadingTimeoutSeconds
 				})
-				notifyVoiceStatusChange(CrossExperienceModule.Constants.VOICE_STATUS.ERROR_BACKGROUND_DM_LOAD_LOCALPLAYER_TIMEOUT, "LocalPlayer loading timed out after " .. BackgroundDMLocalPlayerLoadingTimeoutSeconds .. " seconds")
+				NewResult:notify(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_STATUS_CHANGED, {
+					status = CrossExperienceModule.Constants.VOICE_STATUS.ERROR_BACKGROUND_DM_LOAD_LOCALPLAYER_TIMEOUT,
+					detail = "LocalPlayer loading timed out after " .. BackgroundDMLocalPlayerLoadingTimeoutSeconds .. " seconds"
+				})
 				LocalPlayer = nil
 			end
 		end):await()
@@ -83,10 +87,10 @@ local function ensureLocalPlayerWithTimeout()
 	return LocalPlayer.UserId
 end
 
-if FStringTimeoutLoadingLocalPlayerInBackgroundDM ~= LocalPlayerLoadingTimeoutEnum.Disable then
+if FStringTimeoutLoadingLocalPlayerInBackgroundDM ~= LOCALPLAYERLOADINGTIMEOUTENUM.Disable then
 	UserId = -1
 end
-if FStringTimeoutLoadingLocalPlayerInBackgroundDM == LocalPlayerLoadingTimeoutEnum.Disable then
+if FStringTimeoutLoadingLocalPlayerInBackgroundDM == LOCALPLAYERLOADINGTIMEOUTENUM.Disable then
 	sendAnalyticsEvent("partyVoiceCEVChannelFileLoaded")
 end
 local RemoteEvent = nil
@@ -124,7 +128,7 @@ local NewResult2 = VoiceChatCoreModule.Analytics.new()
 local ObserveCurrentContextIdFunction: (any) -> () = CrossExperienceModule.Utils.observeCurrentContextId
 local VoiceChatService = game:GetService("VoiceChatService")
 local Constants = CrossExperienceModule.Constants
-local VoiceStatus = Constants.VOICE_STATUS
+local VOICESTATUS = Constants.VOICE_STATUS
 local FFlagFixPartyVoiceGetPermissions = SharedFlagsModule.GetFFlagFixPartyVoiceGetPermissions()
 local FFlagEnablePartyVoiceChangersInLua = SharedFlagsModule.FFlagEnablePartyVoiceChangersInLua
 local EnableCEVPersistMuteStateForAFM = game:DefineFastFlag("EnableCEVPersistMuteStateForAFM", false)
@@ -165,7 +169,7 @@ local function v52(Callback)
 	end)
 end
 
-local Config = { previousGroupId = nil, previousMutedState = false }
+local config = { previousGroupId = nil, previousMutedState = false }
 local BindableEvent = Instance.new("BindableEvent")
 local Flag = false
 local AddObserverResult = nil
@@ -285,14 +289,14 @@ local function Callback1(ActivityInfo)
 end
 
 local function Callback2(PreviousMutedState)
-	-- upvalues: EnableCEVPersistMuteStateForAFM (copy), Config (ref), CrossExperienceModule (copy), v52 (copy), NewResult (copy), UserId (ref)
+	-- upvalues: EnableCEVPersistMuteStateForAFM (copy), config (ref), CrossExperienceModule (copy), v52 (copy), NewResult (copy), UserId (ref)
 	if not EnableCEVPersistMuteStateForAFM then
-		Config.previousMutedState = PreviousMutedState
+		config.previousMutedState = PreviousMutedState
 	end
-	local PartyVoiceParticipantWasMuted = if PreviousMutedState then CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_WAS_MUTED else CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_WAS_UNMUTED
+	local PARTYVOICEPARTICIPANTWASMUTED = if PreviousMutedState then CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_WAS_MUTED else CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_WAS_UNMUTED
 	v52(function()
-		-- upvalues: NewResult (upval), PartyVoiceParticipantWasMuted (copy), UserId (upval)
-		NewResult:notify(PartyVoiceParticipantWasMuted, { isLocalUser = true, userId = UserId })
+		-- upvalues: NewResult (upval), PARTYVOICEPARTICIPANTWASMUTED (copy), UserId (upval)
+		NewResult:notify(PARTYVOICEPARTICIPANTWASMUTED, { isLocalUser = true, userId = UserId })
 	end)
 end
 
@@ -308,36 +312,36 @@ end
 
 local function Callback3(List)
 	-- upvalues: FFlagEnablePartyVoiceChangersInLua (copy), CrossExperienceModule (copy), UserId (ref), NewResult (copy)
-	for UserId1, Value in pairs(List) do
-		local IsSignalActive = Value.isSignalActive
-		local IsMuted = Value.isMuted
-		local IsVoiceChangerActive = if FFlagEnablePartyVoiceChangersInLua then Value.isVoiceChangerActive else nil
-		local PartyVoiceParticipantIsActive = if IsSignalActive then CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_IS_ACTIVE else CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_IS_INACTIVE
-		local PartyVoiceParticipantWasMuted = if IsMuted then CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_WAS_MUTED else CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_WAS_UNMUTED
-		local PartyVoiceChangerWasEnabled = if FFlagEnablePartyVoiceChangersInLua then if IsVoiceChangerActive then CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_CHANGER_WAS_ENABLED else CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_CHANGER_WAS_DISABLED else nil
-		local Data = { userId = UserId1, isLocalUser = UserId1 == UserId }
-		NewResult:notify(PartyVoiceParticipantWasMuted, Data)
-		NewResult:notify(PartyVoiceParticipantIsActive, Data)
+	for UserId1, value in pairs(List) do
+		local IsSignalActive = value.isSignalActive
+		local IsMuted = value.isMuted
+		local IsVoiceChangerActive = if FFlagEnablePartyVoiceChangersInLua then value.isVoiceChangerActive else nil
+		local PARTYVOICEPARTICIPANTISACTIVE = if IsSignalActive then CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_IS_ACTIVE else CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_IS_INACTIVE
+		local PARTYVOICEPARTICIPANTWASMUTED = if IsMuted then CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_WAS_MUTED else CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_PARTICIPANT_WAS_UNMUTED
+		local PARTYVOICECHANGERWASENABLED = if FFlagEnablePartyVoiceChangersInLua then if IsVoiceChangerActive then CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_CHANGER_WAS_ENABLED else CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_CHANGER_WAS_DISABLED else nil
+		local config = { userId = UserId1, isLocalUser = UserId1 == UserId }
+		NewResult:notify(PARTYVOICEPARTICIPANTWASMUTED, config)
+		NewResult:notify(PARTYVOICEPARTICIPANTISACTIVE, config)
 		
 		if FFlagEnablePartyVoiceChangersInLua then
-			NewResult:notify(PartyVoiceChangerWasEnabled, Data)
+			NewResult:notify(PARTYVOICECHANGERWASENABLED, config)
 		end
 	end
 end
 
 local function v67(p1)
-	-- upvalues: UserId (ref), v52 (copy), EnableCEVPersistMuteStateForAFM (copy), Config (ref), Default1 (copy)
+	-- upvalues: UserId (ref), v52 (copy), EnableCEVPersistMuteStateForAFM (copy), config (ref), Default1 (copy)
 	local Number: number? = tonumber(p1.userId)
 	local IsUserIdMatch = UserId == Number
 	v52(function()
-		-- upvalues: IsUserIdMatch (copy), EnableCEVPersistMuteStateForAFM (upval), Config (upval), Default1 (upval), Number (copy)
+		-- upvalues: IsUserIdMatch (copy), EnableCEVPersistMuteStateForAFM (upval), config (upval), Default1 (upval), Number (copy)
 		if not IsUserIdMatch then
 			Default1:ToggleMutePlayer(Number)
 			
 			return
 		end
 		if EnableCEVPersistMuteStateForAFM then
-			Config.previousMutedState = not Default1.localMuted
+			config.previousMutedState = not Default1.localMuted
 		end
 		Default1:ToggleMic("Squads")
 	end)
@@ -360,6 +364,8 @@ local function toggleVoiceChanger(p1)
 	
 	if UserId == Number then
 		Default1:ToggleVoiceChanger("Squads")
+		
+		return
 	else
 		Default1:ToggleVoiceChanger(Number)
 	end
@@ -371,6 +377,8 @@ local function toggleVoiceChangerHearMyself(p1)
 	
 	if UserId == Number then
 		Default1:ToggleVoiceChangerHearMyself("Squads")
+		
+		return
 	else
 		Default1:ToggleVoiceChangerHearMyself(Number)
 	end
@@ -385,11 +393,11 @@ function handleParticipants()
 	end)
 	Players.PlayerRemoving:Connect(Callback)
 	
-	for _, Player in pairs(Players:GetPlayers()) do
-		if Player:IsA("Player") then
-			v60(Player)
+	for _, player in pairs(Players:GetPlayers()) do
+		if player:IsA("Player") then
+			v60(player)
 			
-			if Player.UserId == UserId then
+			if player.UserId == UserId then
 				Default2:playSound("join")
 			end
 		end
@@ -447,30 +455,30 @@ local function v73()
 	return GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction() and (CaptureService and CaptureService:IsCapturingVideo())
 end
 
-local function isAuthorizedPermission(p1, p2): boolean --[[ Line: 561 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1, p2): boolean
 	-- upvalues: CryoModule (copy)
 	return if p1.missingPermissions then not CryoModule.List.find(p1.missingPermissions, p2) else false
 end
 
-local function requestPermissions(p1)
-	-- upvalues: PromiseModule (copy), Default (copy), CryoModule (copy), isAuthorizedPermission (copy)
-	local Flags = { hasMicPermissions = false }
+local _ = function(p1)
+	-- upvalues: PromiseModule (copy), Default (copy), CryoModule (copy)
+	local config = { hasMicPermissions = false }
 	
 	return PromiseModule.new(function(Callback, _)
-		-- upvalues: Default (upval), p1 (copy), Flags (copy), CryoModule (upval), isAuthorizedPermission (upval)
+		-- upvalues: Default (upval), p1 (copy), config (copy), CryoModule (upval)
 		Default:requestPermissions(p1):andThen(function(Result)
-			-- upvalues: Flags (upval), Default (upval), CryoModule (upval), Callback (copy), isAuthorizedPermission (upval)
-			local MicrophoneAccess = Default.Permissions.MICROPHONE_ACCESS
-			Flags.hasMicPermissions = isAuthorizedPermission(Result, MicrophoneAccess)
-			Callback(Flags)
+			-- upvalues: config (upval), Default (upval), CryoModule (upval), Callback (copy)
+			local MICROPHONEACCESS = Default.Permissions.MICROPHONE_ACCESS
+			config.hasMicPermissions = if Result.missingPermissions then not CryoModule.List.find(Result.missingPermissions, MICROPHONEACCESS) else false
+			Callback(config)
 		end):catch(function()
-			-- upvalues: Callback (copy), Flags (upval)
-			Callback(Flags)
+			-- upvalues: Callback (copy), config (upval)
+			Callback(config)
 		end)
 	end)
 end
 
-local function initializeParticipantBlockListener() --[[ Line: 586 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: NewResult (copy), CrossExperienceModule (copy), v71 (copy), v72 (copy)
 	NewResult:addObserver(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_BLOCK_PARTICIPANT, v71)
 	NewResult:addObserver(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_UNBLOCK_PARTICIPANT, v72)
@@ -482,7 +490,7 @@ function onCoreVoiceManagerInitialized()
 	Default1.participantsUpdate.Event:Connect(Callback3)
 end
 
-local function unmuteMicrophoneOnce()
+local _ = function()
 	-- upvalues: Default1 (copy), v52 (copy)
 	Default1.muteChanged.Event:Once(function(p1)
 		-- upvalues: v52 (upval), Default1 (upval)
@@ -556,43 +564,45 @@ local function getPlayerUsersIds(): string
 	-- upvalues: Players (copy)
 	local List = {}
 	
-	for _, Player in ipairs(Players:GetPlayers()) do
-		table.insert(List, Player.UserId)
+	for _, player in ipairs(Players:GetPlayers()) do
+		table.insert(List, player.UserId)
 	end
 	return table.concat(List, ", ")
 end
 
-local function getPermissions(p1)
-	-- upvalues: PromiseModule (copy), Default (copy), CryoModule (copy), isAuthorizedPermission (copy)
-	local Flags = { hasMicPermissions = false }
+local _ = function(p1)
+	-- upvalues: PromiseModule (copy), Default (copy), CryoModule (copy)
+	local config = { hasMicPermissions = false }
 	
 	return PromiseModule.new(function(Callback, _)
-		-- upvalues: Default (upval), p1 (copy), Flags (copy), CryoModule (upval), PromiseModule (upval), isAuthorizedPermission (upval)
+		-- upvalues: Default (upval), p1 (copy), config (copy), CryoModule (upval), PromiseModule (upval)
 		Default:hasPermissions(p1):andThen(function(Result)
-			-- upvalues: Flags (upval), Default (upval), CryoModule (upval), p1 (upval), PromiseModule (upval), Callback (copy), isAuthorizedPermission (upval)
-			local MicrophoneAccess = Default.Permissions.MICROPHONE_ACCESS
-			Flags.hasMicPermissions = isAuthorizedPermission(Result, MicrophoneAccess)
+			-- upvalues: config (upval), Default (upval), CryoModule (upval), p1 (upval), PromiseModule (upval), Callback (copy)
+			local MICROPHONEACCESS = Default.Permissions.MICROPHONE_ACCESS
+			config.hasMicPermissions = if Result.missingPermissions then not CryoModule.List.find(Result.missingPermissions, MICROPHONEACCESS) else false
 			
-			if Flags.hasMicPermissions then
-				Callback(Flags)
+			if config.hasMicPermissions then
+				Callback(config)
+				
+				return
 			else
-				local Flags1 = { hasMicPermissions = false }
+				local config = { hasMicPermissions = false }
 				PromiseModule.new(function(Callback, _)
-					-- upvalues: Default (upval), p1 (copy), Flags1 (copy), CryoModule (upval)
+					-- upvalues: Default (upval), p1 (copy), config (copy), CryoModule (upval)
 					Default:requestPermissions(p1):andThen(function(Result)
-						-- upvalues: Flags1 (upval), Default (upval), CryoModule (upval), Callback (copy), isAuthorizedPermission (upval)
-						local MicrophoneAccess = Default.Permissions.MICROPHONE_ACCESS
-						Flags1.hasMicPermissions = isAuthorizedPermission(Result, MicrophoneAccess)
-						Callback(Flags1)
+						-- upvalues: config (upval), Default (upval), CryoModule (upval), Callback (copy)
+						local MICROPHONEACCESS = Default.Permissions.MICROPHONE_ACCESS
+						config.hasMicPermissions = if Result.missingPermissions then not CryoModule.List.find(Result.missingPermissions, MICROPHONEACCESS) else false
+						Callback(config)
 					end):catch(function()
-						-- upvalues: Callback (copy), Flags1 (upval)
-						Callback(Flags1)
+						-- upvalues: Callback (copy), config (upval)
+						Callback(config)
 					end)
 				end):andThen(Callback)
 			end
 		end):catch(function()
-			-- upvalues: Callback (copy), Flags (upval)
-			Callback(Flags)
+			-- upvalues: Callback (copy), config (upval)
+			Callback(config)
 		end)
 	end)
 end
@@ -600,7 +610,7 @@ end
 local Flag2 = false
 
 local function setupListeners()
-	-- upvalues: Flag2 (ref), NewResult1 (copy), Default1 (copy), FFlagFixPartyVoiceGetPermissions (copy), PromiseModule (copy), Default (copy), CryoModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), FFlagPartyVoiceBlockSync (copy), NewResult (copy), CrossExperienceModule (copy), v71 (copy), v72 (copy), GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (copy), v52 (copy), EnableCrossExpVoiceDebug (copy), HttpService (copy), NewResult3 (copy), Constants (copy), getPlayerUsersIds (copy), UserId (ref), RbxAnalyticsService (copy), Players (copy), GetMemStorageKeyFunction (copy), CevJoinAttemptIdKey (copy), Config (ref), initializeParticipantBlockListener (copy), notifyVoiceStatusChange (copy)
+	-- upvalues: Flag2 (ref), NewResult1 (copy), Default1 (copy), FFlagFixPartyVoiceGetPermissions (copy), PromiseModule (copy), Default (copy), CryoModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), FFlagPartyVoiceBlockSync (copy), NewResult (copy), CrossExperienceModule (copy), v71 (copy), v72 (copy), GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (copy), v52 (copy), EnableCrossExpVoiceDebug (copy), HttpService (copy), NewResult3 (copy), Constants (copy), getPlayerUsersIds (copy), UserId (ref), RbxAnalyticsService (copy), Players (copy), GetMemStorageKeyFunction (copy), CEVJOINATTEMPTIDKEY (copy), config (ref)
 	if Flag2 then
 		NewResult1:debug("listeners already registered, skipping duplicate setup")
 		
@@ -611,36 +621,40 @@ local function setupListeners()
 	Default1:subscribe("GetPermissions", function(Callback: (any) -> (), p1)
 		-- upvalues: FFlagFixPartyVoiceGetPermissions (upval), PromiseModule (upval), Default (upval), CryoModule (upval)
 		if FFlagFixPartyVoiceGetPermissions then
-			local Flags = { hasMicPermissions = false }
+			local config = { hasMicPermissions = false }
 			PromiseModule.new(function(Callback, _)
-				-- upvalues: Default (upval), p1 (copy), Flags (copy), CryoModule (upval), PromiseModule (upval)
+				-- upvalues: Default (upval), p1 (copy), config (copy), CryoModule (upval), PromiseModule (upval)
 				Default:hasPermissions(p1):andThen(function(Result)
-					-- upvalues: Flags (upval), Default (upval), CryoModule (upval), p1 (upval), PromiseModule (upval), Callback (copy), isAuthorizedPermission (upval)
-					local MicrophoneAccess = Default.Permissions.MICROPHONE_ACCESS
-					Flags.hasMicPermissions = isAuthorizedPermission(Result, MicrophoneAccess)
+					-- upvalues: config (upval), Default (upval), CryoModule (upval), p1 (upval), PromiseModule (upval), Callback (copy)
+					local MICROPHONEACCESS = Default.Permissions.MICROPHONE_ACCESS
+					config.hasMicPermissions = if Result.missingPermissions then not CryoModule.List.find(Result.missingPermissions, MICROPHONEACCESS) else false
 					
-					if Flags.hasMicPermissions then
-						Callback(Flags)
+					if config.hasMicPermissions then
+						Callback(config)
+						
+						return
 					else
-						local Flags1 = { hasMicPermissions = false }
+						local config = { hasMicPermissions = false }
 						PromiseModule.new(function(Callback, _)
-							-- upvalues: Default (upval), p1 (copy), Flags1 (copy), CryoModule (upval)
+							-- upvalues: Default (upval), p1 (copy), config (copy), CryoModule (upval)
 							Default:requestPermissions(p1):andThen(function(Result)
-								-- upvalues: Flags1 (upval), Default (upval), CryoModule (upval), Callback (copy), isAuthorizedPermission (upval)
-								local MicrophoneAccess = Default.Permissions.MICROPHONE_ACCESS
-								Flags1.hasMicPermissions = isAuthorizedPermission(Result, MicrophoneAccess)
-								Callback(Flags1)
+								-- upvalues: config (upval), Default (upval), CryoModule (upval), Callback (copy)
+								local MICROPHONEACCESS = Default.Permissions.MICROPHONE_ACCESS
+								config.hasMicPermissions = if Result.missingPermissions then not CryoModule.List.find(Result.missingPermissions, MICROPHONEACCESS) else false
+								Callback(config)
 							end):catch(function()
-								-- upvalues: Callback (copy), Flags1 (upval)
-								Callback(Flags1)
+								-- upvalues: Callback (copy), config (upval)
+								Callback(config)
 							end)
 						end):andThen(Callback)
 					end
 				end):catch(function()
-					-- upvalues: Callback (copy), Flags (upval)
-					Callback(Flags)
+					-- upvalues: Callback (copy), config (upval)
+					Callback(config)
 				end)
 			end):andThen(Callback)
+			
+			return
 		else
 			Callback({ hasMicPermissions = true })
 		end
@@ -652,7 +666,8 @@ local function setupListeners()
 		handleVoiceChanger()
 	end
 	if FFlagPartyVoiceBlockSync then
-		initializeParticipantBlockListener()
+		NewResult:addObserver(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_BLOCK_PARTICIPANT, v71)
+		NewResult:addObserver(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_UNBLOCK_PARTICIPANT, v72)
 	end
 	if GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction() then
 		NewResult:addObserver(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_MUTE_ALL, function(p1)
@@ -685,9 +700,9 @@ local function setupListeners()
 				print("Is Talking", HttpService:JSONEncode({ value = Default1.isTalking }))
 				print("Muted Players", HttpService:JSONEncode(Default1.mutedPlayers))
 				
-				for AudioDevice in Default1.audioDevices do
-					if AudioDevice.Player then
-						print("Audio Device ", AudioDevice.Player.UserId, " Active:", AudioDevice.Active, " MutedByLocalPlayer:", AudioDevice.MutedByLocalUser)
+				for audioDevice in Default1.audioDevices do
+					if audioDevice.Player then
+						print("Audio Device ", audioDevice.Player.UserId, " Active:", audioDevice.Active, " MutedByLocalPlayer:", audioDevice.MutedByLocalUser)
 					end
 				end
 				print("Voice Enabled", HttpService:JSONEncode({ value = Default1.voiceEnabled }))
@@ -726,7 +741,7 @@ local function setupListeners()
 		})
 	end)
 	Default1:subscribe("OnStateChanged", function(_, VoiceChatState)
-		-- upvalues: Default1 (upval), getPlayerUsersIds (upval), NewResult (upval), CrossExperienceModule (upval), UserId (upval), Constants (upval), RbxAnalyticsService (upval), Players (upval), GetMemStorageKeyFunction (upval), CevJoinAttemptIdKey (upval), Config (upval)
+		-- upvalues: Default1 (upval), getPlayerUsersIds (upval), NewResult (upval), CrossExperienceModule (upval), UserId (upval), Constants (upval), RbxAnalyticsService (upval), Players (upval), GetMemStorageKeyFunction (upval), CEVJOINATTEMPTIDKEY (upval), config (upval)
 		if VoiceChatState == Enum.VoiceChatState.Joined then
 			NewResult:notify(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_STATUS_CHANGED, {
 				userId = UserId,
@@ -736,9 +751,9 @@ local function setupListeners()
 				voicePlaySessionId = RbxAnalyticsService:GetPlaySessionId(),
 				participants = getPlayerUsersIds(),
 				numberActive = #Players:GetPlayers(),
-				cevJoinAttemptId = GetMemStorageKeyFunction(CevJoinAttemptIdKey)
+				cevJoinAttemptId = GetMemStorageKeyFunction(CEVJOINATTEMPTIDKEY)
 			})
-			Config.previousGroupId = Default1.service:GetGroupId()
+			config.previousGroupId = Default1.service:GetGroupId()
 			
 			return
 		end
@@ -758,26 +773,29 @@ local function setupListeners()
 		end
 	end)
 	Default1:subscribe("OnReportJoinFailed", function(Detail)
-		-- upvalues: NewResult1 (upval), Constants (upval), NewResult (upval), CrossExperienceModule (upval), notifyVoiceStatusChange (upval)
+		-- upvalues: NewResult1 (upval), Constants (upval), NewResult (upval), CrossExperienceModule (upval)
 		NewResult1:error("CEV OnReportJoinFailed " .. Detail)
-		notifyVoiceStatusChange(Constants.VOICE_STATUS.ERROR_VOICE_JOIN, Detail)
+		NewResult:notify(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_STATUS_CHANGED, {
+			status = Constants.VOICE_STATUS.ERROR_VOICE_JOIN,
+			detail = Detail
+		})
 	end)
 end
 
 function initializeAFM()
-	-- upvalues: AudioFocusManagementEngineFeature (copy), CrossExperienceModule (copy), FIntPartyVoiceUndeafenDelayMS (copy), DelayedThread (ref), PartyVoiceFixCaptureVideoCheck (copy), GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (copy), CaptureService (copy), v73 (copy), Default1 (copy), EnableCEVPersistMuteStateForAFM (copy), Config (ref), NewResult1 (copy), v52 (copy), PromiseModule (copy)
+	-- upvalues: AudioFocusManagementEngineFeature (copy), CrossExperienceModule (copy), FIntPartyVoiceUndeafenDelayMS (copy), DelayedThread (ref), PartyVoiceFixCaptureVideoCheck (copy), GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (copy), CaptureService (copy), v73 (copy), Default1 (copy), EnableCEVPersistMuteStateForAFM (copy), config (ref), NewResult1 (copy), v52 (copy), PromiseModule (copy)
 	if AudioFocusManagementEngineFeature then
 		local Success, Result = pcall(function()
 			return game:GetService("AudioFocusService")
 		end)
 		
 		if Success and Result then
-			local ContextId = CrossExperienceModule.Constants.AUDIO_FOCUS_MANAGEMENT.CEV.CONTEXT_ID
-			local FocusPriority = CrossExperienceModule.Constants.AUDIO_FOCUS_MANAGEMENT.CEV.FOCUS_PRIORITY
-			Result:RegisterContextIdFromLua(ContextId)
+			local CONTEXTID = CrossExperienceModule.Constants.AUDIO_FOCUS_MANAGEMENT.CEV.CONTEXT_ID
+			local FOCUSPRIORITY = CrossExperienceModule.Constants.AUDIO_FOCUS_MANAGEMENT.CEV.FOCUS_PRIORITY
+			Result:RegisterContextIdFromLua(CONTEXTID)
 			
 			local function v118()
-				-- upvalues: FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), PartyVoiceFixCaptureVideoCheck (upval), GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (upval), CaptureService (upval), v73 (upval), Default1 (upval), EnableCEVPersistMuteStateForAFM (upval), Config (upval)
+				-- upvalues: FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), PartyVoiceFixCaptureVideoCheck (upval), GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (upval), CaptureService (upval), v73 (upval), Default1 (upval), EnableCEVPersistMuteStateForAFM (upval), config (upval)
 				if FIntPartyVoiceUndeafenDelayMS > 0 and DelayedThread then
 					task.cancel(DelayedThread)
 					DelayedThread = nil
@@ -785,13 +803,13 @@ function initializeAFM()
 				if PartyVoiceFixCaptureVideoCheck and (not GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction() or (not CaptureService or not CaptureService:IsCapturingVideo())) or not v73 then
 					Default1:MuteAll(true, "AudioFocusManagement - CEV deafenAll")
 				end
-				if not Default1.localMuted and (not EnableCEVPersistMuteStateForAFM or Config.previousMutedState == Default1.localMuted) then
+				if not Default1.localMuted and (not EnableCEVPersistMuteStateForAFM or config.previousMutedState == Default1.localMuted) then
 					Default1:ToggleMic("AudioFocusManagement - CEV deafenAll")
 				end
 			end
 			
 			local function v119()
-				-- upvalues: FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), PartyVoiceFixCaptureVideoCheck (upval), GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (upval), CaptureService (upval), v73 (upval), Default1 (upval), NewResult1 (upval), v52 (upval), EnableCEVPersistMuteStateForAFM (upval), Config (upval)
+				-- upvalues: FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), PartyVoiceFixCaptureVideoCheck (upval), GetFFlagEnableCrossExperienceVoiceCaptureMuteFunction (upval), CaptureService (upval), v73 (upval), Default1 (upval), NewResult1 (upval), v52 (upval), EnableCEVPersistMuteStateForAFM (upval), config (upval)
 				if FIntPartyVoiceUndeafenDelayMS > 0 and DelayedThread then
 					task.cancel(DelayedThread)
 					DelayedThread = nil
@@ -813,40 +831,42 @@ function initializeAFM()
 					
 					return
 				end
-				if Default1.localMuted and (not EnableCEVPersistMuteStateForAFM or Config.previousMutedState ~= Default1.localMuted) then
+				if Default1.localMuted and (not EnableCEVPersistMuteStateForAFM or config.previousMutedState ~= Default1.localMuted) then
 					NewResult1:info("CEV undeafenAll - Voice connected and muted - unmuting immediately")
 					Default1:ToggleMic("AudioFocusManagement - CEV undeafenAll")
 				end
 			end
 			
-			Result.OnDeafenVoiceAudio:Connect(function(ContextId1)
-				-- upvalues: ContextId (copy), FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), NewResult1 (upval), v118 (copy)
-				if ContextId1 == ContextId then
+			Result.OnDeafenVoiceAudio:Connect(function(ContextId)
+				-- upvalues: CONTEXTID (copy), FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), NewResult1 (upval), v118 (copy)
+				if ContextId == CONTEXTID then
 					if FIntPartyVoiceUndeafenDelayMS > 0 and DelayedThread then
 						task.cancel(DelayedThread)
 						DelayedThread = nil
 					end
-					NewResult1:info("CEV OnDeafenVoiceAudio fired" .. ContextId1)
+					NewResult1:info("CEV OnDeafenVoiceAudio fired" .. ContextId)
 					v118()
 				end
 			end)
-			Result.OnUndeafenVoiceAudio:Connect(function(ContextId1)
-				-- upvalues: ContextId (copy), NewResult1 (upval), FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), v119 (copy)
-				if ContextId1 == ContextId then
-					NewResult1:info("CEV OnUndeafenVoiceAudio fired for context: {} - expected: {}", ContextId1, ContextId)
+			Result.OnUndeafenVoiceAudio:Connect(function(ContextId)
+				-- upvalues: CONTEXTID (copy), NewResult1 (upval), FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), v119 (copy)
+				if ContextId == CONTEXTID then
+					NewResult1:info("CEV OnUndeafenVoiceAudio fired for context: {} - expected: {}", ContextId, CONTEXTID)
 					
 					if FIntPartyVoiceUndeafenDelayMS > 0 then
 						if DelayedThread then
 							task.cancel(DelayedThread)
 						end
 						DelayedThread = task.delay(FIntPartyVoiceUndeafenDelayMS / 1000, function()
-							-- upvalues: DelayedThread (upval), NewResult1 (upval), ContextId1 (copy), v119 (upval)
+							-- upvalues: DelayedThread (upval), NewResult1 (upval), ContextId (copy), v119 (upval)
 							DelayedThread = nil
-							NewResult1:info("CEV OnUndeafenVoiceAudio fired delayed" .. ContextId1)
+							NewResult1:info("CEV OnUndeafenVoiceAudio fired delayed" .. ContextId)
 							v119()
 						end)
+						
+						return
 					else
-						NewResult1:info("CEV OnUndeafenVoiceAudio fired" .. ContextId1)
+						NewResult1:info("CEV OnUndeafenVoiceAudio fired" .. ContextId)
 						v119()
 					end
 				end
@@ -863,6 +883,8 @@ function initializeAFM()
 					if Success then
 						NewResult1:info("CEV requestAudioFocusWithPromise - focusGranted: {}", Result1)
 						Callback(Result1)
+						
+						return
 					else
 						NewResult1:info("CEV requestAudioFocusWithPromise - rejected")
 						Callback1("Failed to call RequestFocus due to an error")
@@ -870,14 +892,16 @@ function initializeAFM()
 				end)
 			end
 			
-			NewResult1:info("CEV requestAudioFocusWithPromise - id: {} - priority: {}", ContextId, FocusPriority)
+			NewResult1:info("CEV requestAudioFocusWithPromise - id: {} - priority: {}", CONTEXTID, FOCUSPRIORITY)
 			PromiseModule.new(function(Callback: (any) -> (), Callback1: (any) -> ())
-				-- upvalues: Result (copy), ContextId (copy), FocusPriority (copy), NewResult1 (upval)
-				local Success, Result1 = pcall(Result.RequestFocus, Result, ContextId, FocusPriority)
+				-- upvalues: Result (copy), CONTEXTID (copy), FOCUSPRIORITY (copy), NewResult1 (upval)
+				local Success, Result1 = pcall(Result.RequestFocus, Result, CONTEXTID, FOCUSPRIORITY)
 				
 				if Success then
 					NewResult1:info("CEV requestAudioFocusWithPromise - focusGranted: {}", Result1)
 					Callback(Result1)
+					
+					return
 				else
 					NewResult1:info("CEV requestAudioFocusWithPromise - rejected")
 					Callback1("Failed to call RequestFocus due to an error")
@@ -892,6 +916,8 @@ function initializeAFM()
 							Default1:MuteAll(false, "AudioFocusManagement CEV")
 						end
 					end)
+					
+					return
 				else
 					NewResult1:info("CEV audio focus request denied, preparing to deafen.")
 					Default1.muteChanged.Event:Once(function(p1)
@@ -905,6 +931,8 @@ function initializeAFM()
 				-- upvalues: NewResult1 (upval)
 				NewResult1:info("[CEV] Error requesting focus inside CEV")
 			end)
+			
+			return
 		else
 			NewResult1:info("AudioFocusService did not initialize")
 		end
@@ -912,7 +940,7 @@ function initializeAFM()
 end
 
 function initializeVoice()
-	-- upvalues: Constants (copy), NewResult (copy), CrossExperienceModule (copy), Default1 (copy), initializeDefaultChannel (copy), NewResult1 (copy), notifyVoiceStatusChange (copy)
+	-- upvalues: Constants (copy), NewResult (copy), CrossExperienceModule (copy), Default1 (copy), initializeDefaultChannel (copy), NewResult1 (copy)
 	NewResult:notify(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_STATUS_CHANGED, {
 		detail = nil,
 		status = Constants.VOICE_STATUS.VOICE_CONNECTING
@@ -929,14 +957,17 @@ function initializeVoice()
 		end
 		initializeAFM()
 	end):catch(function(Err)
-		-- upvalues: NewResult1 (upval), Constants (upval), NewResult (upval), CrossExperienceModule (upval), notifyVoiceStatusChange (upval)
+		-- upvalues: NewResult1 (upval), Constants (upval), NewResult (upval), CrossExperienceModule (upval)
 		NewResult1:info("CoreVoiceManager did not initialize {}", Err)
-		notifyVoiceStatusChange(Constants.VOICE_STATUS.ERROR_VOICE_INIT, if Err then Err.code or Err else "INIT_ERROR_UNKNOWN")
+		NewResult:notify(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_STATUS_CHANGED, {
+			status = Constants.VOICE_STATUS.ERROR_VOICE_INIT,
+			detail = if Err then Err.code or Err else "INIT_ERROR_UNKNOWN"
+		})
 	end)
 end
 
 function rejoinVoice()
-	-- upvalues: Constants (copy), NewResult (copy), CrossExperienceModule (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), Default1 (copy), Config (ref)
+	-- upvalues: Constants (copy), NewResult (copy), CrossExperienceModule (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), Default1 (copy), config (ref)
 	NewResult:notify(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_STATUS_CHANGED, {
 		detail = nil,
 		status = Constants.VOICE_STATUS.VOICE_CONNECTING
@@ -945,15 +976,15 @@ function rejoinVoice()
 	if GetFFlagVoiceChatClientRewriteMasterLuaFunction() then
 		Default1:RejoinVoice()
 	else
-		Default1:RejoinChannel(Config.previousGroupId, Config.previousMutedState)
+		Default1:RejoinChannel(config.previousGroupId, config.previousMutedState)
 	end
-	Config = { previousGroupId = nil, previousMutedState = nil }
+	config = { previousGroupId = nil, previousMutedState = nil }
 end
 
 function startVoice()
-	-- upvalues: validateSetup (copy), FStringTimeoutLoadingLocalPlayerInBackgroundDM (copy), LocalPlayerLoadingTimeoutEnum (copy), UserId (ref), ensureLocalPlayerWithTimeout (copy), NewResult1 (copy), setupListeners (copy)
+	-- upvalues: validateSetup (copy), FStringTimeoutLoadingLocalPlayerInBackgroundDM (copy), LOCALPLAYERLOADINGTIMEOUTENUM (copy), UserId (ref), ensureLocalPlayerWithTimeout (copy), NewResult1 (copy), setupListeners (copy)
 	if validateSetup() then
-		if FStringTimeoutLoadingLocalPlayerInBackgroundDM ~= LocalPlayerLoadingTimeoutEnum.Disable then
+		if FStringTimeoutLoadingLocalPlayerInBackgroundDM ~= LOCALPLAYERLOADINGTIMEOUTENUM.Disable then
 			UserId = ensureLocalPlayerWithTimeout()
 			NewResult1:info("Delayed loading of LocalPlayer loaded with UserId: {}", UserId)
 		end
@@ -963,26 +994,26 @@ function startVoice()
 end
 
 NewResult:addObserver(CrossExperienceModule.Constants.EVENTS.PARTY_VOICE_RECONNECT_REQUESTED, function()
-	-- upvalues: NewResult3 (copy), VoiceStatus (copy), FFlagFixPartyVoiceGetPermissions (copy)
-	local VoiceStatus1 = NewResult3:getState().Squad.CrossExperienceVoice.Experience.voiceStatus
+	-- upvalues: NewResult3 (copy), VOICESTATUS (copy), FFlagFixPartyVoiceGetPermissions (copy)
+	local VoiceStatus = NewResult3:getState().Squad.CrossExperienceVoice.Experience.voiceStatus
 	
-	if VoiceStatus1 == VoiceStatus.ERROR_VOICE_SETUP then
+	if VoiceStatus == VOICESTATUS.ERROR_VOICE_SETUP then
 		startVoice()
 		
 		return
 	end
-	if VoiceStatus1 == VoiceStatus.ERROR_VOICE_INIT or FFlagFixPartyVoiceGetPermissions and VoiceStatus1 == VoiceStatus.ERROR_VOICE_MIC_REJECTED then
+	if VoiceStatus == VOICESTATUS.ERROR_VOICE_INIT or FFlagFixPartyVoiceGetPermissions and VoiceStatus == VOICESTATUS.ERROR_VOICE_MIC_REJECTED then
 		initializeVoice()
 		
 		return
 	end
-	if VoiceStatus1 == VoiceStatus.ERROR_VOICE_JOIN or not FFlagFixPartyVoiceGetPermissions and VoiceStatus1 == VoiceStatus.ERROR_VOICE_MIC_REJECTED or VoiceStatus1 == VoiceStatus.ERROR_VOICE_MODERATED or VoiceStatus1 == VoiceStatus.ERROR_VOICE_FAILED or VoiceStatus1 == VoiceStatus.ERROR_VOICE_DISCONNECTED then
+	if VoiceStatus == VOICESTATUS.ERROR_VOICE_JOIN or not FFlagFixPartyVoiceGetPermissions and VoiceStatus == VOICESTATUS.ERROR_VOICE_MIC_REJECTED or VoiceStatus == VOICESTATUS.ERROR_VOICE_MODERATED or VoiceStatus == VOICESTATUS.ERROR_VOICE_FAILED or VoiceStatus == VOICESTATUS.ERROR_VOICE_DISCONNECTED then
 		rejoinVoice()
 	end
 end)
 local Flag3 = false
 
-local function doStartVoice() --[[ Line: 1042 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: Flag3 (ref), AddObserverResult (ref), NewResult (copy), CrossExperienceModule (copy), NewResult1 (copy)
 	if Flag3 then return end
 	Flag3 = true
@@ -1000,7 +1031,17 @@ sendAnalyticsEvent("startingVoiceFromCEVDefaultChannel")
 if CevReadinessSyncEngineFeature then
 	if Flag then
 		NewResult1:info("Foreground was ready before setup finished. Starting voice now.")
-		doStartVoice()
+		
+		if not Flag3 then
+			Flag3 = true
+			
+			if AddObserverResult then
+				NewResult:removeObserver(AddObserverResult, CrossExperienceModule.Constants.EVENTS.FOREGROUND_UI_READY)
+				AddObserverResult = nil
+			end
+			NewResult1:info("Proceeding to start voice connection.")
+			startVoice()
+		end
 	else
 		NewResult1:info("Waiting for foreground UI readiness signal (with promise race)...")
 		PromiseModule.race({

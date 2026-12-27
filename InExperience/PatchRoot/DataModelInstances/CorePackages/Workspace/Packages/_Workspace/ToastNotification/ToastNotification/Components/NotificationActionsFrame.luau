@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Context = Parent.context
 local Hooks = Parent.Hooks
 local Utils = Parent.utils
@@ -26,41 +23,41 @@ local UseNotificationCardStateModule = require(Context.useNotificationCardState)
 local UseNotificationCardDataModule = require(Context.useNotificationCardData)
 local UseTimeRemainingMapModule = require(Hooks.useTimeRemainingMap)
 
-local function v20(ButtonStyle) --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
+local function _(Alert)
 	-- upvalues: TypeModule (copy), ButtonType (copy)
-	return if ButtonStyle == TypeModule.SENDERButtonStyleEnum.Growth then ButtonType.PrimaryContextual elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Primary then ButtonType.PrimarySystem elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Secondary then ButtonType.Secondary elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Alert then ButtonType.Alert else ButtonType.Secondary
+	return if Alert == TypeModule.SENDERButtonStyleEnum.Growth then ButtonType.PrimaryContextual elseif Alert == TypeModule.SENDERButtonStyleEnum.Primary then ButtonType.PrimarySystem elseif Alert == TypeModule.SENDERButtonStyleEnum.Secondary then ButtonType.Secondary elseif Alert == TypeModule.SENDERButtonStyleEnum.Alert then ButtonType.Alert else ButtonType.Secondary
 end
 
 local function v21(List, p1, Callback, UseRefResult)
-	-- upvalues: UseTokensFunction (copy), UseNotificationCardDataModule (copy), GetTimerFromCardDataFunction (copy), UseTimeRemainingMapModule (copy), TypeModule (copy), ButtonType (copy), v20 (copy)
+	-- upvalues: UseTokensFunction (copy), UseNotificationCardDataModule (copy), GetTimerFromCardDataFunction (copy), UseTimeRemainingMapModule (copy), TypeModule (copy), ButtonType (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseNotificationCardDataModuleResult = UseNotificationCardDataModule()
-	local T = {}
+	local t = {}
 	
-	for _, Value in ipairs(List) do
-		if Value.timer and Value.timer.showTimeOnElement then
-			T[Value.timer.showTimeOnElement] = GetTimerFromCardDataFunction(UseNotificationCardDataModuleResult, Value.timer.showTimeOnElement)
+	for _, value in ipairs(List) do
+		if value.timer and value.timer.showTimeOnElement then
+			t[value.timer.showTimeOnElement] = GetTimerFromCardDataFunction(UseNotificationCardDataModuleResult, value.timer.showTimeOnElement)
 		end
 	end
-	local UseTimeRemainingMapModuleResult = UseTimeRemainingMapModule(T, UseNotificationCardDataModuleResult)
+	local UseTimeRemainingMapModuleResult = UseTimeRemainingMapModule(t, UseNotificationCardDataModuleResult)
 	local List1 = {}
 	
 	if List then
-		for _, Value in ipairs(List) do
-			local ButtonStyle = Value.buttonStyle
-			local ButtonType1 = v20(ButtonStyle)
+		for _, value1 in ipairs(List) do
+			local ButtonStyle = value1.buttonStyle
+			local PrimaryContextual = if ButtonStyle == TypeModule.SENDERButtonStyleEnum.Growth then ButtonType.PrimaryContextual elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Primary then ButtonType.PrimarySystem elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Secondary then ButtonType.Secondary elseif ButtonStyle == TypeModule.SENDERButtonStyleEnum.Alert then ButtonType.Alert else ButtonType.Secondary
 			table.insert(List1, {
-				buttonType = ButtonType1,
+				buttonType = PrimaryContextual,
 				props = {
-					text = if Value and Value.timer and Value.timer.showTimeOnElement then `{Value.label.text} ({UseTimeRemainingMapModuleResult[Value.timer.showTimeOnElement]}{p1.secondsAbbreviated})` else Value and Value.label and Value.label.text or "",
+					text = if value1 and value1.timer and value1.timer.showTimeOnElement then `{value1.label.text} ({UseTimeRemainingMapModuleResult[value1.timer.showTimeOnElement]}{p1.secondsAbbreviated})` else value1 and value1.label and value1.label.text or "",
 					fontStyle = UseTokensResult.Typography.TitleLarge,
 					onActivated = function()
-						-- upvalues: Callback (copy), Value (copy)
+						-- upvalues: Callback (copy), value1 (copy)
 						if Callback then
-							Callback(Value)
+							Callback(value1)
 						end
 					end,
-					buttonRef = if ButtonType1 == ButtonType.PrimaryContextual then UseRefResult else nil
+					buttonRef = if PrimaryContextual == ButtonType.PrimaryContextual then UseRefResult else nil
 				}
 			})
 		end

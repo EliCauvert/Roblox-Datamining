@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local Parent = FriendsLanding.Parent
 local DependenciesModule = require(FriendsLanding.dependencies)
 local React = DependenciesModule.React
@@ -23,7 +20,7 @@ local Enums = FoundationModule.Enums
 local StateLayerAffordance = Enums.StateLayerAffordance
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(Parent.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
-local Config = {
+local config = {
 	userPresence = nil,
 	index = 1,
 	openPlayerProfile = nil,
@@ -33,8 +30,8 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: Llama (copy), Config (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), React (copy), View (copy), StateLayerAffordance (copy), PlayerTile (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), Skeleton (copy), Text (copy), VerifiedBadgesModule (copy), FFlagEnableBlackbirdCheck (copy), FoundationModule (copy), Enums (copy), PlayerContext (copy)
-	local JoinResult = Llama.Dictionary.join(Config, p1 or {})
+	-- upvalues: Llama (copy), config (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), React (copy), View (copy), StateLayerAffordance (copy), PlayerTile (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), Skeleton (copy), Text (copy), VerifiedBadgesModule (copy), FFlagEnableBlackbirdCheck (copy), FoundationModule (copy), Enums (copy), PlayerContext (copy)
+	local JoinResult = Llama.Dictionary.join(config, p1 or {})
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({

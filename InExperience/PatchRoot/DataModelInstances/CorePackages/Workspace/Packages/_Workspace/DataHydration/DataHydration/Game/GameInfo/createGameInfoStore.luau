@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local DashModule = require(Parent.Dash)
 local DiscoveryUtilsModule = require(Parent.DiscoveryUtils)
@@ -21,7 +18,7 @@ local FIntLuaAppThrottleRefreshPlayabilityIntervalSeconds = if FFlagLuaAppInExpe
 local Frozen = nil
 
 if FFlagSduiUniverseOnlyFetchFetchableFields then
-	local Set = {
+	local config = {
 		name = true,
 		rootPlaceId = true,
 		universeId = true,
@@ -30,11 +27,11 @@ if FFlagSduiUniverseOnlyFetchFetchableFields then
 	}
 	
 	if FFlagLuaAppInExperienceDetailsPrompt then
-		Set.description = true
-		Set.creator = true
-		Set.isUnavailable = true
+		config.description = true
+		config.creator = true
+		config.isUnavailable = true
 	end
-	Frozen = table.freeze(Set)
+	Frozen = table.freeze(config)
 end
 local function sanitizeGameInfo(p1)
 	-- upvalues: TrimFunction (copy)
@@ -46,12 +43,12 @@ end
 
 return function()
 	-- upvalues: FFlagLuaAppInExperienceDetailsPrompt (copy), CreateDataCacheModule (copy), FIntLuaAppThrottleRefreshPlayabilityIntervalSeconds (copy), sanitizeGameInfo (copy), CreateDataResolverModule (copy), LogResponseErrorFunction (copy), DiscoveryEventErrorLogger (copy), DashModule (copy), FetchGameDetailsModule (copy), GameInfoStoreTypesModule (copy), FFlagLuaAppDataHydrationUpdateItem (copy), Frozen (ref)
-	local T = {}
+	local t = {}
 	
-	local function indexPlaceId(p1, p2) --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: T (copy)
+	local function _(p1, p2)
+		-- upvalues: t (copy)
 		if p2 and p2.rootPlaceId then
-			T[tostring(p2.rootPlaceId)] = p1
+			t[tostring(p2.rootPlaceId)] = p1
 		end
 	end
 	
@@ -66,17 +63,19 @@ return function()
 				end
 				if p1.errorType and p1.errorMessage then
 					DiscoveryEventErrorLogger.reportError(p1.errorType, p1.errorMessage, p1.customFields)
+					
+					return
 				end
 			else
 				DiscoveryEventErrorLogger.reportError("FetchGameDetailsError", (tostring(p1)))
 			end
 		end else nil,
 		fetchFn = function(p1)
-			-- upvalues: DashModule (upval), FetchGameDetailsModule (upval), FFlagLuaAppInExperienceDetailsPrompt (upval), GameInfoStoreTypesModule (upval), T (copy)
+			-- upvalues: DashModule (upval), FetchGameDetailsModule (upval), FFlagLuaAppInExperienceDetailsPrompt (upval), GameInfoStoreTypesModule (upval), t (copy)
 			local KeysResult = DashModule.keys(p1)
 			
 			return FetchGameDetailsModule(KeysResult):andThen(function(Result)
-				-- upvalues: FFlagLuaAppInExperienceDetailsPrompt (upval), KeysResult (copy), GameInfoStoreTypesModule (upval), DashModule (upval), T (upval)
+				-- upvalues: FFlagLuaAppInExperienceDetailsPrompt (upval), KeysResult (copy), GameInfoStoreTypesModule (upval), DashModule (upval), t (upval)
 				if FFlagLuaAppInExperienceDetailsPrompt then
 					if not Result or not Result.responseBody then
 						error({
@@ -106,36 +105,36 @@ return function()
 						})
 					end
 				end
-				local T1 = {}
+				local t1 = {}
 				local Data = Result.responseBody.data
 				
 				if FFlagLuaAppInExperienceDetailsPrompt then
-					for _, Entry in Data do
-						if Entry then
-							T1[tostring(Entry.id)] = {
-								name = Entry.name,
-								rootPlaceId = tostring(Entry.rootPlaceId),
-								universeId = tostring(Entry.id),
-								description = Entry.description,
-								creator = if Entry.creator then {
-									id = tostring(Entry.creator.id),
-									name = Entry.creator.name,
-									hasVerifiedBadge = Entry.creator.hasVerifiedBadge
+					for _, entry in Data do
+						if entry then
+							t1[tostring(entry.id)] = {
+								name = entry.name,
+								rootPlaceId = tostring(entry.rootPlaceId),
+								universeId = tostring(entry.id),
+								description = entry.description,
+								creator = if entry.creator then {
+									id = tostring(entry.creator.id),
+									name = entry.creator.name,
+									hasVerifiedBadge = entry.creator.hasVerifiedBadge
 								} else nil,
-								playerCount = Entry.playing,
-								totalVisits = Entry.visits
+								playerCount = entry.playing,
+								totalVisits = entry.visits
 							}
 						end
 					end
-					for _, Value in KeysResult do
-						if not T1[tostring(Value)] then
-							T1[tostring(Value)] = { isUnavailable = true }
+					for _, value in KeysResult do
+						if not t1[tostring(value)] then
+							t1[tostring(value)] = { isUnavailable = true }
 						end
 					end
 				else
 					DashModule.forEach(Data, function(p2)
-						-- upvalues: T1 (copy)
-						T1[tostring(p2.id)] = {
+						-- upvalues: t1 (copy)
+						t1[tostring(p2.id)] = {
 							name = p2.name,
 							rootPlaceId = tostring(p2.rootPlaceId),
 							universeId = tostring(p2.id),
@@ -144,12 +143,12 @@ return function()
 						}
 					end)
 				end
-				for i, Value in T1 do
-					if Value and Value.rootPlaceId then
-						T[tostring(Value.rootPlaceId)] = i
+				for i, value1 in t1 do
+					if value1 and value1.rootPlaceId then
+						t[tostring(value1.rootPlaceId)] = i
 					end
 				end
-				return T1
+				return t1
 			end):catch(function(Err)
 				error(Err)
 			end)
@@ -157,8 +156,10 @@ return function()
 	})
 	
 	local function updateGameInfo(p2, p3, p4)
-		-- upvalues: T (copy), DataCacheModule (copy), indexPlaceId (copy)
-		indexPlaceId(p2, p3)
+		-- upvalues: t (copy), DataCacheModule (copy)
+		if p3 and p3.rootPlaceId then
+			t[tostring(p3.rootPlaceId)] = p2
+		end
 		DataCacheModule.updateItem(p2, p3, p4)
 	end
 	
@@ -187,17 +188,17 @@ return function()
 		getAndFetchGameInfos = DataResolverModule.getAndFetchItems,
 		updateGameInfo = if FFlagLuaAppDataHydrationUpdateItem then updateGameInfo else nil,
 		updateGameInfos = function(List, p2)
-			-- upvalues: T (copy), DataCacheModule (copy)
-			for i, Value in List do
-				if Value and Value.rootPlaceId then
-					T[tostring(Value.rootPlaceId)] = i
+			-- upvalues: t (copy), DataCacheModule (copy)
+			for i, value in List do
+				if value and value.rootPlaceId then
+					t[tostring(value.rootPlaceId)] = i
 				end
 			end
 			DataCacheModule.updateItems(List, p2)
 		end,
 		getUniverseIdForPlaceId = function(p3)
-			-- upvalues: T (copy)
-			return T[tostring(p3)]
+			-- upvalues: t (copy)
+			return t[tostring(p3)]
 		end,
 		fetchableFields = Frozen,
 		applyVoteChange = function(p3, Enabled1, Enabled)
@@ -206,7 +207,7 @@ return function()
 			local DataResult = CachedItem and CachedItem.data(false)
 			
 			if DataResult and DataResult.totalUpVotes ~= nil then
-				local Data = {
+				local config = {
 					totalUpVotes = DataResult.totalUpVotes,
 					totalDownVotes = DataResult.totalDownVotes
 				}
@@ -215,7 +216,7 @@ return function()
 					totalDownVotes = tostring((math.max(0, (tonumber(DataResult.totalDownVotes) or 0) + ((if Enabled == false then 1 else 0) - (if Enabled1 == false then 1 else 0)))))
 				}, false)
 				
-				return Data
+				return config
 			else
 				return nil
 			end

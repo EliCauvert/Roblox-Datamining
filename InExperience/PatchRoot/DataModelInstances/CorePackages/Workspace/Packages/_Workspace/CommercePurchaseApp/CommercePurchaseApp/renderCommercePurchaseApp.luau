@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local LocalizationService = game:GetService("LocalizationService")
 local CommercePurchaseApp = script:FindFirstAncestor("CommercePurchaseApp")
 local Parent = CommercePurchaseApp.Parent
@@ -24,7 +21,7 @@ local CommercePurchaseReducerModule = require(CommercePurchaseApp.Store.Reducers
 local NetworkContext = require(Parent.EconomyCommonCoreScriptHooks).NetworkContext
 local Style = { themeName = "dark", fontName = "gotham" }
 
-local function createFocusNavigationService()
+local function _()
 	-- upvalues: ReactFocusNavigationModule (copy)
 	return ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 end
@@ -41,7 +38,7 @@ local function createNetworkImpl()
 	})
 end
 
-local function createStore()
+local _ = function()
 	-- upvalues: RoduxModule (copy), CommercePurchaseReducerModule (copy)
 	return RoduxModule.Store.new(CommercePurchaseReducerModule, nil, { RoduxModule.makeThunkMiddleware() })
 end
@@ -51,19 +48,21 @@ return function()
 	local CommercePurchaseApp = Instance.new("Folder")
 	CommercePurchaseApp.Name = "CommercePurchaseApp"
 	CommercePurchaseApp.Parent = CoreGui
-	local NewResult = RoduxModule.Store.new(CommercePurchaseReducerModule, nil, { RoduxModule.makeThunkMiddleware() })
-	local NetworkImpl = createNetworkImpl()
-	local NewResult1 = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
-	local Element = ReactModule.createElement(LocalizationProvider, {
+	local Root = ReactRobloxModule.createRoot(CommercePurchaseApp)
+	Root:render((ReactModule.createElement(LocalizationProvider, {
 		localization = Localization.new(LocalizationService.RobloxLocaleId)
 	}, {
 		ReactModule.createElement(AppStyleProvider, { style = Style }, {
-			NetworkProvider = ReactModule.createElement(NetworkContext.Provider, { value = NetworkImpl }, {
-				StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = NewResult }, {
+			NetworkProvider = ReactModule.createElement(NetworkContext.Provider, { value = createNetworkImpl() }, {
+				StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, {
+					store = RoduxModule.Store.new(CommercePurchaseReducerModule, nil, { RoduxModule.makeThunkMiddleware() })
+				}, {
 					DesignTokenProvider = ReactModule.createElement(DesignTokenProvider, { tokenMappers = {} }, {
 						CursorProvider = ReactModule.createElement(SelectionCursorProvider, {}, {
 							NewCursorProvider = ReactModule.createElement(CursorProvider, {}, {
-								FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult1 }, {
+								FocusNavigationProvider = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, {
+									value = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
+								}, {
 									FocusNavigationRegistryProvider = ReactModule.createElement(Provider, nil, {
 										CommercePurchaseApp = ReactModule.createElement(CommercePurchaseAppModule)
 									})
@@ -74,9 +73,7 @@ return function()
 				})
 			})
 		})
-	})
-	local Root = ReactRobloxModule.createRoot(CommercePurchaseApp)
-	Root:render(Element)
+	})))
 	
 	return Root
 end

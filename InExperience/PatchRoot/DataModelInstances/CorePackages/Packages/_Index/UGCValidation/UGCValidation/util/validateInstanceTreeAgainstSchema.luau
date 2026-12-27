@@ -1,72 +1,68 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 
-local function checkName(List, Value): boolean --[[ Line: 6 | Recovered 2 calls inlined by the compiler ]]
+local function _(List, Value): boolean
 	return if type(List) == "table" then table.find(List, Value) ~= nil else List == Value
 end
 
-local function getReadableName(List)
-	if type(List) == "table" then
-		return table.concat(List, " or ")
-	else
-		return if type(List) == "string" then List else "*"
-	end
+local _ = function(List)
+	return if type(List) == "table" then table.concat(List, " or ") elseif type(List) == "string" then List else "*"
 end
 
 local function validateInstancesFromSchema(Object, p1, p2, p3, MissingErrorKey, SkipInstanceContext)
-	-- upvalues: validateInstancesFromSchema (copy), ErrorSourceStringsModule (copy), checkName (copy)
+	-- upvalues: validateInstancesFromSchema (copy), ErrorSourceStringsModule (copy)
 	p2[Object] = true
 	
 	if p1._ignoreDescendants then
 		assert(not p1._children, "if _ignoreDescendants is true, there should be no descendants in the schema as they would be ignored anyway")
 		
-		for _, Descendant in Object:GetDescendants() do
-			p2[Descendant] = true
+		for _, descendant in Object:GetDescendants() do
+			p2[descendant] = true
 		end
+		return
 	else
+		local Children = p1._children or {}
 		local Flag = nil
-		for _, Value in p1._children or {} do
+		for _, child in Children do
 			Flag = false
 			
-			for _, Child in Object:GetChildren() do
-				if p2[Child] == nil and Child.ClassName == Value.ClassName then
-					if Value.Name ~= nil then
-						local Name = Value.Name
-						local Name1 = Child.Name
-						
-						if not checkName(Name, Name1) then
-							continue
-						end
+			for _, child1 in Object:GetChildren() do
+				if p2[child1] == nil and child1.ClassName == child.ClassName then
+					local NoName = child.Name == nil
+					
+					if not NoName then
+						local Name = child.Name
+						local Name1 = child1.Name
+						NoName = if type(Name) == "table" then table.find(Name, Name1) ~= nil else Name == Name1
 					end
-					validateInstancesFromSchema(Child, Value, p2, p3, MissingErrorKey, SkipInstanceContext)
-					Flag = true
-					break
+					if NoName then
+						validateInstancesFromSchema(child1, child, p2, p3, MissingErrorKey, SkipInstanceContext)
+						Flag = true
+						break
+					end
 				end
 			end
-			if not Flag and not Value._optional then
+			if not Flag and not child._optional then
 				local Object1 = if SkipInstanceContext then nil else Object
 				local MissingErrorKey1 = MissingErrorKey or ErrorSourceStringsModule.Keys.AssetSchemaMissingItem
-				local Name = Value.Name
-				local Data = {
+				local Name = child.Name
+				local config = {
 					ParentPath = Object:GetFullName(),
-					ExpectedClass = Value.ClassName,
+					ExpectedClass = child.ClassName,
 					ExpectedName = if type(Name) == "table" then table.concat(Name, " or ") elseif type(Name) == "string" then Name else "*"
 				}
-				local RequiredName: string = `missing required {Value.ClassName}`
+				local RequiredName: string = `missing required {child.ClassName}`
 				local Named = nil
 				
-				if Value.Name then
-					local Name2 = Value.Name
+				if child.Name then
+					local Name2 = child.Name
 					Named = ` named '{if type(Name2) == "table" then table.concat(Name2, " or ") elseif type(Name2) == "string" then Name2 else "*"}'`
 				else
 					Named = ""
 				end
-				Data.detail = RequiredName .. Named .. ` inside '{Object.Name}'`
-				p3:fail(MissingErrorKey1, Data, Object1)
+				config.detail = RequiredName .. Named .. ` inside '{Object.Name}'`
+				p3:fail(MissingErrorKey1, config, Object1)
 			end
 		end
 	end
@@ -76,9 +72,9 @@ local function validateNoInstancesOutsideSchema(Object, p4, p5, UnauthorizedErro
 	-- upvalues: ErrorSourceStringsModule (copy)
 	local List = {}
 	
-	for _, Descendant in Object:GetDescendants() do
-		if p4[Descendant] == nil then
-			table.insert(List, Descendant:GetFullName())
+	for _, descendant in Object:GetDescendants() do
+		if p4[descendant] == nil then
+			table.insert(List, descendant:GetFullName())
 		end
 	end
 	if #List > 0 then
@@ -90,11 +86,11 @@ local function validateNoInstancesOutsideSchema(Object, p4, p5, UnauthorizedErro
 end
 
 return function(p6, p7, p8, p9)
-	-- upvalues: ErrorSourceStringsModule (copy), validateInstancesFromSchema (copy), validateNoInstancesOutsideSchema (copy), checkName (copy)
+	-- upvalues: ErrorSourceStringsModule (copy), validateInstancesFromSchema (copy), validateNoInstancesOutsideSchema (copy)
 	local MissingErrorKey = if p9 then p9.missingErrorKey else nil
 	local UnauthorizedErrorKey = if p9 then p9.unauthorizedErrorKey else nil
 	local SkipInstanceContext = if p9 then p9.skipInstanceContext else nil
-	local T = {}
+	local t = {}
 	
 	if not (if p9 then p9.skipRootClassCheck else nil) then
 		if p7.ClassName ~= p6.ClassName then
@@ -106,13 +102,13 @@ return function(p6, p7, p8, p9)
 			local Name = p7.Name
 			local Name1 = p6.Name
 			
-			if not checkName(Name, Name1) then
+			if not (if type(Name) == "table" then table.find(Name, Name1) ~= nil else Name == Name1) then
 				p8:fail(ErrorSourceStringsModule.Keys.AssetSchemaWrongRootName, { RootName = p6.Name, ExpectedName = p7.Name })
 				
 				return
 			end
 		end
 	end
-	validateInstancesFromSchema(p6, p7, T, p8, MissingErrorKey, SkipInstanceContext)
-	validateNoInstancesOutsideSchema(p6, T, p8, UnauthorizedErrorKey, SkipInstanceContext)
+	validateInstancesFromSchema(p6, p7, t, p8, MissingErrorKey, SkipInstanceContext)
+	validateNoInstancesOutsideSchema(p6, t, p8, UnauthorizedErrorKey, SkipInstanceContext)
 end

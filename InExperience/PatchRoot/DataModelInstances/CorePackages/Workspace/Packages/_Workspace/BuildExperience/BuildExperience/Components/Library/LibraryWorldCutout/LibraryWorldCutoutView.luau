@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Skeleton = FoundationModule.Skeleton
@@ -52,10 +49,9 @@ return function(Frame)
 	local OnActivatedFunction = Frame.onActivated
 	local UseResult = ReactModule.useCallback(function(_, p1)
 		-- upvalues: UseRefResult (copy), IsTapReleaseModule (upval), OnActivatedFunction (copy)
-		local Current = UseRefResult.current
 		UseRefResult.current = nil
 		
-		if IsTapReleaseModule(Current, p1) then
+		if IsTapReleaseModule(UseRefResult.current, p1) then
 			OnActivatedFunction()
 		end
 	end, { OnActivatedFunction })
@@ -92,9 +88,7 @@ return function(Frame)
 			tag = "size-full-0 auto-y",
 			padding = { left = _UDim, right = _UDim },
 			ref = UseStateResult2,
-			sizeConstraint = {
-				MaxSize = Vector2.new(Smallest + 2 * Frame.inset, math.huge)
-			}
+			sizeConstraint = { MaxSize = Vector2.new(Smallest + 2 * Frame.inset, 1e999) }
 		}, {
 			Window = if Frame.isLoading then ReactModule.createElement(View, {
 				testId = "Library.WorldCutout.Skeleton",

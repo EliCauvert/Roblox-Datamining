@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
+﻿local ContentProvider = game:GetService("ContentProvider")
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
@@ -13,19 +10,15 @@ local Skeleton = FoundationModule.Skeleton
 local View = FoundationModule.View
 local Radius = FoundationModule.Enums.Radius
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local Config = { frequency = 3, dampingRatio = 1 }
+local config = { frequency = 3, dampingRatio = 1 }
 
-local function getCornerRadius(Circle, p1): UDim
+local function _(Circle, p1): UDim
 	-- upvalues: Radius (copy)
-	if Circle == Radius.Circle then
-		return UDim.new(1, 0)
-	else
-		return UDim.new(0, p1.Radius[Circle])
-	end
+	return if Circle == Radius.Circle then UDim.new(1, 0) else UDim.new(0, p1.Radius[Circle])
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), Radius (copy), ReactModule (copy), ReactOtterModule (copy), ContentProvider (copy), Config (copy), FFlagMomentsImageWithSkeletonRetryModule (copy), View (copy), Image (copy), Skeleton (copy)
+	-- upvalues: UseTokensFunction (copy), Radius (copy), ReactModule (copy), ReactOtterModule (copy), ContentProvider (copy), config (copy), FFlagMomentsImageWithSkeletonRetryModule (copy), View (copy), Image (copy), Skeleton (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Radius1 = Frame.radius or Radius.Medium
 	local Image1 = Frame.Image
@@ -38,7 +31,7 @@ return ReactModule.memo(function(Frame)
 		end
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2 (copy), IsNotImageMatch (copy), Image1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval), ContentProvider (upval), FFlagMomentsImageWithSkeletonRetryModule (upval)
+		-- upvalues: UseStateResult2 (copy), IsNotImageMatch (copy), Image1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval), ContentProvider (upval), FFlagMomentsImageWithSkeletonRetryModule (upval)
 		UseStateResult2(IsNotImageMatch)
 		
 		if not IsNotImageMatch or Image1 == nil or Image1 == "" then
@@ -48,15 +41,17 @@ return ReactModule.memo(function(Frame)
 		end
 		local Flag = true
 		
-		local function fadeInImage() --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
-			-- upvalues: Flag (ref), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
+		local function fadeInImage()
+			-- upvalues: Flag (ref), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
 			if Flag then
-				UseAnimatedBindingResult2((ReactOtterModule.spring(1, Config)))
+				UseAnimatedBindingResult2((ReactOtterModule.spring(1, config)))
 			end
 		end
 		
 		if ContentProvider:GetAssetFetchStatus(Image1) == Enum.AssetFetchStatus.Success then
-			fadeInImage()
+			if Flag then
+				UseAnimatedBindingResult2((ReactOtterModule.spring(1, config)))
+			end
 			return function()
 				-- upvalues: Flag (ref)
 				Flag = false
@@ -83,19 +78,19 @@ return ReactModule.memo(function(Frame)
 				end
 			else
 				task.spawn(function()
-					-- upvalues: ContentProvider (upval), Image1 (upval), Flag (ref), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
+					-- upvalues: ContentProvider (upval), Image1 (upval), Flag (ref), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
 					pcall(function()
-						-- upvalues: ContentProvider (upval), Image1 (upval), Flag (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
+						-- upvalues: ContentProvider (upval), Image1 (upval), Flag (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
 						ContentProvider:PreloadAsync({ Image1 }, function(Image, AssetFetchStatus)
-							-- upvalues: Image1 (upval), Flag (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
+							-- upvalues: Image1 (upval), Flag (upval), UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
 							if Image == Image1 and AssetFetchStatus == Enum.AssetFetchStatus.Success and Flag then
-								UseAnimatedBindingResult2((ReactOtterModule.spring(1, Config)))
+								UseAnimatedBindingResult2((ReactOtterModule.spring(1, config)))
 							end
 						end)
 					end)
 					
 					if ContentProvider:GetAssetFetchStatus(Image1) == Enum.AssetFetchStatus.Success and Flag then
-						UseAnimatedBindingResult2((ReactOtterModule.spring(1, Config)))
+						UseAnimatedBindingResult2((ReactOtterModule.spring(1, config)))
 					end
 				end)
 				
@@ -107,16 +102,6 @@ return ReactModule.memo(function(Frame)
 		end
 	end, { Image1, IsNotImageMatch })
 	local ImageStyle = Frame.imageStyle
-	local MapResult = if IsNotImageMatch and ImageStyle ~= nil then ReactModule.joinBindings({ ImageStyle, UseAnimatedBindingResult }):map(function(Entry)
-		local Entry1 = Entry[1]
-		
-		return {
-			Color3 = Entry1.Color3,
-			Transparency = 1 - (1 - Entry1.Transparency) * Entry[2]
-		}
-	end) elseif IsNotImageMatch then UseAnimatedBindingResult:map(function(A: number)
-		return { Color3 = Color3.new(1, 1, 1), Transparency = 1 - A }
-	end) else ImageStyle
 	local UseAnimatedBindingResult1 = if ImageStyle == nil then UseAnimatedBindingResult else ReactModule.joinBindings({ UseAnimatedBindingResult, ImageStyle }):map(function(Entry): number
 		return 1 - (1 - Entry[1]) * (1 - (Entry[2].Transparency or 0))
 	end)
@@ -126,7 +111,16 @@ return ReactModule.memo(function(Frame)
 			tag = "size-full",
 			Image = Image1,
 			backgroundStyle = Frame.backgroundStyle,
-			imageStyle = MapResult,
+			imageStyle = if IsNotImageMatch and ImageStyle ~= nil then ReactModule.joinBindings({ ImageStyle, UseAnimatedBindingResult }):map(function(Entry)
+				local Entry1 = Entry[1]
+				
+				return {
+					Color3 = Entry1.Color3,
+					Transparency = 1 - (1 - Entry1.Transparency) * Entry[2]
+				}
+			end) elseif IsNotImageMatch then UseAnimatedBindingResult:map(function(p1: number)
+				return { Color3 = Color3.new(1, 1, 1), Transparency = 1 - p1 }
+			end) else ImageStyle,
 			cornerRadius = if Radius1 == Radius.Circle then UDim.new(1, 0) else UDim.new(0, UseTokensResult.Radius[Radius1]),
 			ScaleType = Frame.ScaleType or Enum.ScaleType.Crop
 		}),

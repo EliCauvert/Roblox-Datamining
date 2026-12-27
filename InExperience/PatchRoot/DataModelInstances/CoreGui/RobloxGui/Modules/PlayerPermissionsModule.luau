@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local Module = {}
+﻿local PlayerPermissionsModule = {}
 local Players = game:GetService("Players")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local _ = RobloxGui:WaitForChild("Modules")
@@ -14,24 +11,24 @@ local FFlagBadgeVisibilitySettingEnabled = require(CorePackages.Workspace.Packag
 local FFlagInExperienceRequestProfileSettingsModule = require(RobloxGui.Modules.Common.Flags.FFlagInExperienceRequestProfileSettings)
 local VerifiedBadgeDisplayStore = require(CorePackages.Workspace.Packages.UserProfiles).Stores.VerifiedBadgeDisplayStore
 local FFlagEnableVerifiedBadgeStore = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableVerifiedBadgeStore
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1.new(Player)
-	-- upvalues: Module1 (copy)
-	local Meta = setmetatable({}, Module1)
-	Meta.player = Player
-	Meta.pendingGroupData = {}
-	Meta.pendingCanManage = {}
-	Meta.pendingProfileSettings = {}
-	Meta.groupData = nil
-	Meta.canManage = nil
-	Meta.profileSettings = nil
+function Module.new(Player)
+	-- upvalues: Module (copy)
+	local self = setmetatable({}, Module)
+	self.player = Player
+	self.pendingGroupData = {}
+	self.pendingCanManage = {}
+	self.pendingProfileSettings = {}
+	self.groupData = nil
+	self.canManage = nil
+	self.profileSettings = nil
 	
-	return Meta
+	return self
 end
 
-function Module1:getGroupDataAsync()
+function Module:getGroupDataAsync()
 	if self.groupData then
 		return self.groupData
 	else
@@ -42,7 +39,7 @@ function Module1:getGroupDataAsync()
 	end
 end
 
-function Module1:getCanManageAsync()
+function Module:getCanManageAsync()
 	if self.canManage == nil then
 		table.insert(self.pendingCanManage, (coroutine.running()))
 		coroutine.yield()
@@ -53,7 +50,7 @@ function Module1:getCanManageAsync()
 	end
 end
 
-function Module1:getProfileSettingsAsync()
+function Module:getProfileSettingsAsync()
 	if self.profileSettings == nil then
 		table.insert(self.pendingProfileSettings, (coroutine.running()))
 		coroutine.yield()
@@ -64,112 +61,113 @@ function Module1:getProfileSettingsAsync()
 	end
 end
 
-function Module1:setGroupData(GroupData)
+function Module:setGroupData(GroupData)
 	self.groupData = GroupData
 	local PendingGroupData = self.pendingGroupData
 	self.pendingGroupData = {}
 	
-	for _, Value in pairs(PendingGroupData) do
-		coroutine.resume(Value)
+	for _, value in pairs(PendingGroupData) do
+		coroutine.resume(value)
 	end
 end
 
-function Module1:setCanManage(p1)
+function Module:setCanManage(p1)
 	self.canManage = if p1 then true else false
 	local PendingCanManage = self.pendingCanManage
 	self.pendingCanManage = {}
 	
-	for _, Value in pairs(PendingCanManage) do
-		coroutine.resume(Value)
+	for _, value in pairs(PendingCanManage) do
+		coroutine.resume(value)
 	end
 end
 
-function Module1:setProfileSettings(ProfileSettings)
+function Module:setProfileSettings(ProfileSettings)
 	self.profileSettings = ProfileSettings
 	local PendingProfileSettings = self.pendingProfileSettings
 	self.pendingProfileSettings = {}
 	
-	for _, PendingProfileSetting in pairs(PendingProfileSettings) do
-		coroutine.resume(PendingProfileSetting)
+	for _, pendingProfileSetting in pairs(PendingProfileSettings) do
+		coroutine.resume(pendingProfileSetting)
 	end
 end
 
-function Module1.destroy(p2)
-	for _, Value in pairs(p2.pendingGroupData) do
-		coroutine.resume(Value)
+function Module.destroy(p2)
+	for _, value in pairs(p2.pendingGroupData) do
+		coroutine.resume(value)
 	end
-	for _, Value1 in pairs(p2.pendingCanManage) do
-		coroutine.resume(Value1)
+	for _, value1 in pairs(p2.pendingCanManage) do
+		coroutine.resume(value1)
 	end
-	for _, PendingProfileSetting in pairs(p2.pendingProfileSettings) do
-		coroutine.resume(PendingProfileSetting)
+	for _, pendingProfileSetting in pairs(p2.pendingProfileSettings) do
+		coroutine.resume(pendingProfileSetting)
 	end
 end
 
 local NewResults = {}
 
-local function getPlayerInfo(Player)
-	-- upvalues: NewResults (copy), Module1 (copy)
+local function _(Player)
+	-- upvalues: NewResults (copy), Module (copy)
 	local NewResult = NewResults[Player]
 	
 	if not NewResult and Player.Parent ~= nil then
-		NewResult = Module1.new(Player)
+		NewResult = Module.new(Player)
 		NewResults[Player] = NewResult
 	end
 	return NewResult
 end
 
 spawn(function()
-	-- upvalues: Players (copy), NewResults (copy), Module1 (copy)
-	game:GetService("RobloxReplicatedStorage"):WaitForChild("NewPlayerGroupDetails", math.huge).OnClientEvent:Connect(function(...)
-		-- upvalues: Players (upval), NewResults (upval), Module1 (upval)
-		local List = { ... }
+	-- upvalues: Players (copy), NewResults (copy), Module (copy)
+	game:GetService("RobloxReplicatedStorage"):WaitForChild("NewPlayerGroupDetails", 1e999).OnClientEvent:Connect(function(...)
+		-- upvalues: Players (upval), NewResults (upval), Module (upval)
+		local list = { ... }
 		
-		if #List == 1 then
-			for i, Value in pairs(List[1]) do
+		if #list == 1 then
+			for i, value in pairs(list[1]) do
 				local Player1 = Players:GetPlayerByUserId((tonumber(i)))
 				
 				if Player1 then
 					local NewResult = NewResults[Player1]
 					
 					if not NewResult and Player1.Parent ~= nil then
-						NewResult = Module1.new(Player1)
+						NewResult = Module.new(Player1)
 						NewResults[Player1] = NewResult
 					end
 					if NewResult then
-						NewResult:setGroupData(Value)
+						NewResult:setGroupData(value)
 					end
 				end
 			end
+			return
 		else
-			local Item = List[2]
-			local Player = Players:GetPlayerByUserId((tonumber(List[1])))
+			local Entry = list[2]
+			local Player = Players:GetPlayerByUserId((tonumber(list[1])))
 			
 			if Player then
 				local NewResult = NewResults[Player]
 				
 				if not NewResult and Player.Parent ~= nil then
-					NewResult = Module1.new(Player)
+					NewResult = Module.new(Player)
 					NewResults[Player] = NewResult
 				end
 				if NewResult then
-					NewResult:setGroupData(Item)
+					NewResult:setGroupData(Entry)
 				end
 			end
 		end
 	end)
 end)
 coroutine.wrap(function()
-	-- upvalues: Players (copy), NewResults (copy), Module1 (copy)
-	game:GetService("RobloxReplicatedStorage"):WaitForChild("NewPlayerCanManageDetails", math.huge).OnClientEvent:Connect(function(p3, p4)
-		-- upvalues: Players (upval), NewResults (upval), Module1 (upval)
+	-- upvalues: Players (copy), NewResults (copy), Module (copy)
+	game:GetService("RobloxReplicatedStorage"):WaitForChild("NewPlayerCanManageDetails", 1e999).OnClientEvent:Connect(function(p3, p4)
+		-- upvalues: Players (upval), NewResults (upval), Module (upval)
 		local Player = Players:GetPlayerByUserId((tonumber(p3)))
 		
 		if Player then
 			local NewResult = NewResults[Player]
 			
 			if not NewResult and Player.Parent ~= nil then
-				NewResult = Module1.new(Player)
+				NewResult = Module.new(Player)
 				NewResults[Player] = NewResult
 			end
 			if NewResult then
@@ -179,17 +177,17 @@ coroutine.wrap(function()
 	end)
 end)()
 coroutine.wrap(function()
-	-- upvalues: Players (copy), NewResults (copy), Module1 (copy), FFlagEnableVerifiedBadgeStore (copy), VerifiedBadgeDisplayStore (copy), FFlagInExperienceRequestProfileSettingsModule (copy)
+	-- upvalues: Players (copy), NewResults (copy), Module (copy), FFlagEnableVerifiedBadgeStore (copy), VerifiedBadgeDisplayStore (copy), FFlagInExperienceRequestProfileSettingsModule (copy)
 	local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
-	RobloxReplicatedStorage:WaitForChild("SendPlayerProfileSettings", math.huge).OnClientEvent:Connect(function(p3, ProfileSettings)
-		-- upvalues: Players (upval), NewResults (upval), Module1 (upval), FFlagEnableVerifiedBadgeStore (upval), VerifiedBadgeDisplayStore (upval)
+	RobloxReplicatedStorage:WaitForChild("SendPlayerProfileSettings", 1e999).OnClientEvent:Connect(function(p3, ProfileSettings)
+		-- upvalues: Players (upval), NewResults (upval), Module (upval), FFlagEnableVerifiedBadgeStore (upval), VerifiedBadgeDisplayStore (upval)
 		local Player = Players:GetPlayerByUserId((tonumber(p3)))
 		
 		if Player then
 			local NewResult = NewResults[Player]
 			
 			if not NewResult and Player.Parent ~= nil then
-				NewResult = Module1.new(Player)
+				NewResult = Module.new(Player)
 				NewResults[Player] = NewResult
 			end
 			if NewResult then
@@ -202,26 +200,25 @@ coroutine.wrap(function()
 	end)
 	
 	if FFlagInExperienceRequestProfileSettingsModule then
-		RobloxReplicatedStorage:WaitForChild("RequestPlayerProfileSettings", math.huge):FireServer()
+		RobloxReplicatedStorage:WaitForChild("RequestPlayerProfileSettings", 1e999):FireServer()
 	end
 end)()
 Players.PlayerRemoving:Connect(function(Player)
 	-- upvalues: NewResults (copy)
 	if NewResults[Player] then
-		local NewResult = NewResults[Player]
 		NewResults[Player] = nil
-		NewResult:destroy()
+		NewResults[Player]:destroy()
 	end
 end)
 
-local function NewInGroupFunctionFactory(p3)
-	-- upvalues: NewResults (copy), Module1 (copy)
+local _ = function(p3)
+	-- upvalues: NewResults (copy), Module (copy)
 	return function(Player): boolean
-		-- upvalues: NewResults (upval), Module1 (upval), p3 (copy)
+		-- upvalues: NewResults (upval), Module (upval), p3 (copy)
 		local NewResult = NewResults[Player]
 		
 		if not NewResult and Player.Parent ~= nil then
-			NewResult = Module1.new(Player)
+			NewResult = Module.new(Player)
 			NewResults[Player] = NewResult
 		end
 		if NewResult then
@@ -235,74 +232,74 @@ local function NewInGroupFunctionFactory(p3)
 	end
 end
 
-local Str = "SpanishLocalizationExpert"
-local Str1 = "BrazilianLocalizationExpert"
-local Str2 = "FrenchLocalizationExpert"
-local Str3 = "GermanLocalizationExpert"
-local List = {
+local v1 = "SpanishLocalizationExpert"
+local v2 = "BrazilianLocalizationExpert"
+local v3 = "FrenchLocalizationExpert"
+local v4 = "GermanLocalizationExpert"
+local list = {
 	function(Player): boolean
-		-- upvalues: NewResults (copy), Module1 (copy), Str (copy)
+		-- upvalues: NewResults (copy), Module (copy), v1 (copy)
 		local NewResult = NewResults[Player]
 		
 		if not NewResult and Player.Parent ~= nil then
-			NewResult = Module1.new(Player)
+			NewResult = Module.new(Player)
 			NewResults[Player] = NewResult
 		end
 		if NewResult then
 			local GroupDataAsync = NewResult:getGroupDataAsync()
 			
-			if GroupDataAsync and GroupDataAsync[Str] then
+			if GroupDataAsync and GroupDataAsync[v1] then
 				return true
 			end
 		end
 		return false
 	end,
 	function(Player): boolean
-		-- upvalues: NewResults (copy), Module1 (copy), Str1 (copy)
+		-- upvalues: NewResults (copy), Module (copy), v2 (copy)
 		local NewResult = NewResults[Player]
 		
 		if not NewResult and Player.Parent ~= nil then
-			NewResult = Module1.new(Player)
+			NewResult = Module.new(Player)
 			NewResults[Player] = NewResult
 		end
 		if NewResult then
 			local GroupDataAsync = NewResult:getGroupDataAsync()
 			
-			if GroupDataAsync and GroupDataAsync[Str1] then
+			if GroupDataAsync and GroupDataAsync[v2] then
 				return true
 			end
 		end
 		return false
 	end,
 	function(Player): boolean
-		-- upvalues: NewResults (copy), Module1 (copy), Str2 (copy)
+		-- upvalues: NewResults (copy), Module (copy), v3 (copy)
 		local NewResult = NewResults[Player]
 		
 		if not NewResult and Player.Parent ~= nil then
-			NewResult = Module1.new(Player)
+			NewResult = Module.new(Player)
 			NewResults[Player] = NewResult
 		end
 		if NewResult then
 			local GroupDataAsync = NewResult:getGroupDataAsync()
 			
-			if GroupDataAsync and GroupDataAsync[Str2] then
+			if GroupDataAsync and GroupDataAsync[v3] then
 				return true
 			end
 		end
 		return false
 	end,
 	function(Player): boolean
-		-- upvalues: NewResults (copy), Module1 (copy), Str3 (copy)
+		-- upvalues: NewResults (copy), Module (copy), v4 (copy)
 		local NewResult = NewResults[Player]
 		
 		if not NewResult and Player.Parent ~= nil then
-			NewResult = Module1.new(Player)
+			NewResult = Module.new(Player)
 			NewResults[Player] = NewResult
 		end
 		if NewResult then
 			local GroupDataAsync = NewResult:getGroupDataAsync()
 			
-			if GroupDataAsync and GroupDataAsync[Str3] then
+			if GroupDataAsync and GroupDataAsync[v4] then
 				return true
 			end
 		end
@@ -310,12 +307,12 @@ local List = {
 	end
 }
 
-local function NewIsLocalizationExpertFunctionFactory()
-	-- upvalues: List (copy)
+local _ = function()
+	-- upvalues: list (copy)
 	return function(p3): boolean
-		-- upvalues: List (upval)
-		for i = 1, #List do
-			if List[i](p3) then
+		-- upvalues: list (upval)
+		for i = 1, #list do
+			if list[i](p3) then
 				return true
 			end
 		end
@@ -323,23 +320,23 @@ local function NewIsLocalizationExpertFunctionFactory()
 	end
 end
 
-local function IsPlaceOwnerFunctionFactory() --[[ Line: 246 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: NewResults (copy), Module1 (copy)
+local _ = function()
+	-- upvalues: NewResults (copy), Module (copy)
 	if game.CreatorType == Enum.CreatorType.Group then
-		local Str = "PlaceCreator"
+		local v5 = "PlaceCreator"
 		
 		return function(Player): boolean
-			-- upvalues: NewResults (upval), Module1 (upval), Str (copy)
+			-- upvalues: NewResults (upval), Module (upval), v5 (copy)
 			local NewResult = NewResults[Player]
 			
 			if not NewResult and Player.Parent ~= nil then
-				NewResult = Module1.new(Player)
+				NewResult = Module.new(Player)
 				NewResults[Player] = NewResult
 			end
 			if NewResult then
 				local GroupDataAsync = NewResult:getGroupDataAsync()
 				
-				if GroupDataAsync and GroupDataAsync[Str] then
+				if GroupDataAsync and GroupDataAsync[v5] then
 					return true
 				end
 			end
@@ -353,22 +350,22 @@ local function IsPlaceOwnerFunctionFactory() --[[ Line: 246 | Recovered 1 call i
 end
 
 local function CanPlayerManagePlace(Player)
-	-- upvalues: NewResults (copy), Module1 (copy)
+	-- upvalues: NewResults (copy), Module (copy)
 	local NewResult = NewResults[Player]
 	
 	if not NewResult and Player.Parent ~= nil then
-		NewResult = Module1.new(Player)
+		NewResult = Module.new(Player)
 		NewResults[Player] = NewResult
 	end
 	return NewResult and NewResult:getCanManageAsync() or false
 end
 
 local function IsPlayerInExperienceNameEnabled(Player)
-	-- upvalues: NewResults (copy), Module1 (copy)
+	-- upvalues: NewResults (copy), Module (copy)
 	local NewResult = NewResults[Player]
 	
 	if not NewResult and Player.Parent ~= nil then
-		NewResult = Module1.new(Player)
+		NewResult = Module.new(Player)
 		NewResults[Player] = NewResult
 	end
 	if NewResult then
@@ -385,7 +382,7 @@ local function SetPlayerInExperienceNameEnabled(_, IsInExperienceNameEnabled)
 	-- upvalues: Url (copy), HttpService (copy), HttpRbxApiService (copy)
 	pcall(function()
 		-- upvalues: Url (upval), HttpService (upval), IsInExperienceNameEnabled (copy), HttpRbxApiService (upval)
-		local UpdatePlayerProfileSettings = game:GetService("RobloxReplicatedStorage"):WaitForChild("UpdatePlayerProfileSettings", math.huge)
+		local UpdatePlayerProfileSettings = game:GetService("RobloxReplicatedStorage"):WaitForChild("UpdatePlayerProfileSettings", 1e999)
 		HttpRbxApiService:PostAsyncFullUrl(Url.APIS_URL .. "user-profile-api/v1/user/profiles/settings", HttpService:JSONEncode({
 			userProfileSettings = { isInExperienceNameEnabled = IsInExperienceNameEnabled }
 		}), Enum.ThrottlingPriority.Default, Enum.HttpContentType.ApplicationJson, Enum.HttpRequestType.Players)
@@ -393,83 +390,106 @@ local function SetPlayerInExperienceNameEnabled(_, IsInExperienceNameEnabled)
 	end)
 end
 
-local Str4 = "Admin"
+local v5 = "Admin"
 
-function Module.IsPlayerAdminAsync(Player): boolean
-	-- upvalues: NewResults (copy), Module1 (copy), Str4 (copy)
+function PlayerPermissionsModule.IsPlayerAdminAsync(Player): boolean
+	-- upvalues: NewResults (copy), Module (copy), v5 (copy)
 	local NewResult = NewResults[Player]
 	
 	if not NewResult and Player.Parent ~= nil then
-		NewResult = Module1.new(Player)
+		NewResult = Module.new(Player)
 		NewResults[Player] = NewResult
 	end
 	if NewResult then
 		local GroupDataAsync = NewResult:getGroupDataAsync()
 		
-		if GroupDataAsync and GroupDataAsync[Str4] then
+		if GroupDataAsync and GroupDataAsync[v5] then
 			return true
 		end
 	end
 	return false
 end
 
-local Str5 = "Intern"
+local v6 = "Intern"
 
-function Module.IsPlayerInternAsync(Player): boolean
-	-- upvalues: NewResults (copy), Module1 (copy), Str5 (copy)
+function PlayerPermissionsModule.IsPlayerInternAsync(Player): boolean
+	-- upvalues: NewResults (copy), Module (copy), v6 (copy)
 	local NewResult = NewResults[Player]
 	
 	if not NewResult and Player.Parent ~= nil then
-		NewResult = Module1.new(Player)
+		NewResult = Module.new(Player)
 		NewResults[Player] = NewResult
 	end
 	if NewResult then
 		local GroupDataAsync = NewResult:getGroupDataAsync()
 		
-		if GroupDataAsync and GroupDataAsync[Str5] then
+		if GroupDataAsync and GroupDataAsync[v6] then
 			return true
 		end
 	end
 	return false
 end
 
-local Str6 = "Star"
+local v7 = "Star"
 
-function Module.IsPlayerStarAsync(Player): boolean
-	-- upvalues: NewResults (copy), Module1 (copy), Str6 (copy)
+function PlayerPermissionsModule.IsPlayerStarAsync(Player): boolean
+	-- upvalues: NewResults (copy), Module (copy), v7 (copy)
 	local NewResult = NewResults[Player]
 	
 	if not NewResult and Player.Parent ~= nil then
-		NewResult = Module1.new(Player)
+		NewResult = Module.new(Player)
 		NewResults[Player] = NewResult
 	end
 	if NewResult then
 		local GroupDataAsync = NewResult:getGroupDataAsync()
 		
-		if GroupDataAsync and GroupDataAsync[Str6] then
+		if GroupDataAsync and GroupDataAsync[v7] then
 			return true
 		end
 	end
 	return false
 end
 
-function Module.IsPlayerLocalizationExpertAsync(p3): boolean
-	-- upvalues: List (copy)
-	for i = 1, #List do
-		if List[i](p3) then
+function PlayerPermissionsModule.IsPlayerLocalizationExpertAsync(p3): boolean
+	-- upvalues: list (copy)
+	for i = 1, #list do
+		if list[i](p3) then
 			return true
 		end
 	end
 	return false
 end
 
-
-local IsPlaceOwnerFunctionFactory1: (any) -> boolean = IsPlaceOwnerFunctionFactory()
-Module.IsPlayerPlaceOwnerAsync = IsPlaceOwnerFunctionFactory1
-Module.CanPlayerManagePlaceAsync = CanPlayerManagePlace
-Module.IsPlayerInExperienceNameEnabledAsync = IsPlayerInExperienceNameEnabled
+if game.CreatorType == Enum.CreatorType.Group then
+	local v8 = "PlaceCreator"
+	
+	local function IsPlayerPlaceOwnerAsync(Player): boolean
+		-- upvalues: NewResults (copy), Module (copy), v8 (copy)
+		local NewResult = NewResults[Player]
+		
+		if not NewResult and Player.Parent ~= nil then
+			NewResult = Module.new(Player)
+			NewResults[Player] = NewResult
+		end
+		if NewResult then
+			local GroupDataAsync = NewResult:getGroupDataAsync()
+			
+			if GroupDataAsync and GroupDataAsync[v8] then
+				return true
+			end
+		end
+		return false
+	end
+else
+	local function IsPlayerPlaceOwnerAsync(Player): boolean
+		return Player.UserId == game.CreatorId
+	end
+end
+PlayerPermissionsModule.IsPlayerPlaceOwnerAsync = IsPlayerPlaceOwnerAsync
+PlayerPermissionsModule.CanPlayerManagePlaceAsync = CanPlayerManagePlace
+PlayerPermissionsModule.IsPlayerInExperienceNameEnabledAsync = IsPlayerInExperienceNameEnabled
 
 if FFlagBadgeVisibilitySettingEnabled then
-	Module.SetPlayerInExperienceNameEnabled = SetPlayerInExperienceNameEnabled
+	PlayerPermissionsModule.SetPlayerInExperienceNameEnabled = SetPlayerInExperienceNameEnabled
 end
-return Module
+return PlayerPermissionsModule

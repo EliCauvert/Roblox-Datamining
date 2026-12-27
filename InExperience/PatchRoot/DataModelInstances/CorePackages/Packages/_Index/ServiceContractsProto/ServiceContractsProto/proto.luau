@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
-
-local Base64Module = require(script.base64)
+﻿local Base64Module = require(script.base64)
 local _ = require(script.message)
 local _ = require(script.typeRegistry)
 
@@ -20,7 +17,7 @@ local function readVarIntBytes(Buf, Offset: number)
 	return Value, Value1, Offset
 end
 
-local Module = {
+local ProtoModule = {
 	readVarIntU64 = function(p1, p2)
 		-- upvalues: readVarIntBytes (copy)
 		local VarIntBytes, VarIntBytes2, VarIntBytes3 = readVarIntBytes(p1, p2)
@@ -73,7 +70,7 @@ local Module = {
 			end
 		end
 		if Value1 > 4294967295 then
-			return -9.223372036854776e+18, VarIntBytes3
+			return -9223372036854775808, VarIntBytes3
 		end
 		local Bits = bit32.bor(bit32.rshift(Value, 1), (bit32.lshift(bit32.band(Value1, 1), 31)))
 		local Shifted = bit32.rshift(Value1, 1)
@@ -95,42 +92,42 @@ local Module = {
 		end
 	end
 }
-Module.readVarInt = Module.readVarIntI64
+ProtoModule.readVarInt = ProtoModule.readVarIntI64
 
-function Module.readFloat(Buf, Offset: number)
+function ProtoModule.readFloat(Buf, Offset: number)
 	return buffer.readf32(Buf, Offset), Offset + 4
 end
 
-function Module.readDouble(Buf, Offset: number)
+function ProtoModule.readDouble(Buf, Offset: number)
 	return buffer.readf64(Buf, Offset), Offset + 8
 end
 
-function Module.readFixed32(Buf, Offset: number)
+function ProtoModule.readFixed32(Buf, Offset: number)
 	return buffer.readu32(Buf, Offset), Offset + 4
 end
 
-function Module.readSignedFixed32(Buf, Offset: number)
+function ProtoModule.readSignedFixed32(Buf, Offset: number)
 	return buffer.readi32(Buf, Offset), Offset + 4
 end
 
-function Module.readFixed64(Buf, Offset: number)
+function ProtoModule.readFixed64(Buf, Offset: number)
 	return assert(tonumber(string.format("%08x", (buffer.readu32(Buf, Offset + 4))) .. string.format("%08x", (buffer.readu32(Buf, Offset))), 16), "Couldn't parse created hex"), Offset + 8
 end
 
-function Module:readSignedFixed64(_)
+function ProtoModule:readSignedFixed64(_)
 	error("TODO: Read sfixed64")
 end
 
-function Module.readTag(p1, p2)
-	-- upvalues: Module (copy)
-	local VarInt, VarInt2 = Module.readVarInt(p1, p2)
+function ProtoModule.readTag(p1, p2)
+	-- upvalues: ProtoModule (copy)
+	local VarInt, VarInt2 = ProtoModule.readVarInt(p1, p2)
 	
 	return bit32.rshift(VarInt, 3), bit32.band(VarInt, 7), VarInt2
 end
 
-function Module.readBuffer(Source, p1)
-	-- upvalues: Module (copy)
-	local VarInt, VarInt2 = Module.readVarInt(Source, p1)
+function ProtoModule.readBuffer(Source, p1)
+	-- upvalues: ProtoModule (copy)
+	local VarInt, VarInt2 = ProtoModule.readVarInt(Source, p1)
 	local Buf = buffer.create(VarInt)
 	buffer.copy(Buf, 0, Source, VarInt2, VarInt)
 	
@@ -148,7 +145,7 @@ local function reserveBuffer(Buf, Count, Count1)
 	end
 end
 
-Module.wireTypes = {
+ProtoModule.wireTypes = {
 	varint = 0,
 	i64 = 1,
 	lengthDelimited = 2,
@@ -157,7 +154,7 @@ Module.wireTypes = {
 	i32 = 5
 }
 
-function Module.writeVarInt(Buf, Offset: number, Count: number)
+function ProtoModule.writeVarInt(Buf, Offset: number, Count: number)
 	-- upvalues: reserveBuffer (copy)
 	if Count >= 0 then
 		while true do
@@ -195,7 +192,7 @@ function Module.writeVarInt(Buf, Offset: number, Count: number)
 	return Buf, Offset
 end
 
-function Module.writeVarIntZigZag(Buf, Offset: number, Value: number)
+function ProtoModule.writeVarIntZigZag(Buf, Offset: number, Value: number)
 	-- upvalues: reserveBuffer (copy)
 	local IsValueBelow = Value < 0
 	local Magnitude = math.abs(Value)
@@ -224,7 +221,7 @@ function Module.writeVarIntZigZag(Buf, Offset: number, Value: number)
 	return Buf, Offset
 end
 
-function Module.writeFloat(Buf, Offset: number, Value)
+function ProtoModule.writeFloat(Buf, Offset: number, Value)
 	-- upvalues: reserveBuffer (copy)
 	local ReserveBufferResult = reserveBuffer(Buf, Offset, 4)
 	buffer.writef32(ReserveBufferResult, Offset, Value)
@@ -232,7 +229,7 @@ function Module.writeFloat(Buf, Offset: number, Value)
 	return ReserveBufferResult, Offset + 4
 end
 
-function Module.writeDouble(Buf, Offset: number, Value)
+function ProtoModule.writeDouble(Buf, Offset: number, Value)
 	-- upvalues: reserveBuffer (copy)
 	local ReserveBufferResult = reserveBuffer(Buf, Offset, 8)
 	buffer.writef64(ReserveBufferResult, Offset, Value)
@@ -240,7 +237,7 @@ function Module.writeDouble(Buf, Offset: number, Value)
 	return ReserveBufferResult, Offset + 8
 end
 
-function Module.writeFixed32(Buf, Offset: number, Value)
+function ProtoModule.writeFixed32(Buf, Offset: number, Value)
 	-- upvalues: reserveBuffer (copy)
 	local ReserveBufferResult = reserveBuffer(Buf, Offset, 4)
 	buffer.writeu32(ReserveBufferResult, Offset, Value)
@@ -248,7 +245,7 @@ function Module.writeFixed32(Buf, Offset: number, Value)
 	return ReserveBufferResult, Offset + 4
 end
 
-function Module.writeSignedFixed32(Buf, Offset: number, Value)
+function ProtoModule.writeSignedFixed32(Buf, Offset: number, Value)
 	-- upvalues: reserveBuffer (copy)
 	local ReserveBufferResult = reserveBuffer(Buf, Offset, 4)
 	buffer.writei32(ReserveBufferResult, Offset, Value)
@@ -256,7 +253,7 @@ function Module.writeSignedFixed32(Buf, Offset: number, Value)
 	return ReserveBufferResult, Offset + 4
 end
 
-function Module.writeFixed64(Buf, Offset: number, p1)
+function ProtoModule.writeFixed64(Buf, Offset: number, p1)
 	-- upvalues: reserveBuffer (copy)
 	local ReserveBufferResult = reserveBuffer(Buf, Offset, 8)
 	local Formatted = string.format("%016x", p1)
@@ -266,42 +263,42 @@ function Module.writeFixed64(Buf, Offset: number, p1)
 	return ReserveBufferResult, Offset + 8
 end
 
-function Module:writeSignedFixed64(_, _)
+function ProtoModule:writeSignedFixed64(_, _)
 	error("TODO: Write sfixed64")
 end
 
-function Module.writeTag(Buf, Offset, Value: number, p1)
-	-- upvalues: Module (copy)
-	return Module.writeVarInt(Buf, Offset, bit32.lshift(Value, 3) + p1)
+function ProtoModule.writeTag(Buf, Offset, Value: number, p1)
+	-- upvalues: ProtoModule (copy)
+	return ProtoModule.writeVarInt(Buf, Offset, bit32.lshift(Value, 3) + p1)
 end
 
-function Module.writeBuffer(Buf, Offset, Source, Count)
-	-- upvalues: Module (copy), reserveBuffer (copy)
-	local WriteVarIntResult, WriteVarIntResult2 = Module.writeVarInt(Buf, Offset, Count)
+function ProtoModule.writeBuffer(Buf, Offset, Source, Count)
+	-- upvalues: ProtoModule (copy), reserveBuffer (copy)
+	local WriteVarIntResult, WriteVarIntResult2 = ProtoModule.writeVarInt(Buf, Offset, Count)
 	local ReserveBufferResult = reserveBuffer(WriteVarIntResult, WriteVarIntResult2, Count)
 	buffer.copy(ReserveBufferResult, WriteVarIntResult2, Source, 0, Count)
 	
 	return ReserveBufferResult, WriteVarIntResult2 + Count
 end
 
-function Module.writeString(p1, p2, p3)
-	-- upvalues: Module (copy)
-	return Module.writeBuffer(p1, p2, buffer.fromstring(p3), #p3)
+function ProtoModule.writeString(p1, p2, p3)
+	-- upvalues: ProtoModule (copy)
+	return ProtoModule.writeBuffer(p1, p2, buffer.fromstring(p3), #p3)
 end
 
-Module.json = {}
+ProtoModule.json = {}
 
-function Module.json.serializeNumber(p1)
-	return if p1 == math.huge then "Infinity" elseif p1 == -math.huge then "-Infinity" elseif p1 == p1 then p1 else "NaN"
+function ProtoModule.json.serializeNumber(p1)
+	return if p1 == 1e999 then "Infinity" elseif p1 == -1e999 then "-Infinity" elseif p1 == p1 then p1 else "NaN"
 end
 
-function Module.json.deserializeNumber(p1)
+function ProtoModule.json.deserializeNumber(p1)
 	if p1 == "Infinity" then
-		return math.huge
+		return 1e999
 	elseif p1 == "-Infinity" then
-		return -math.huge
+		return -1e999
 	elseif p1 == "NaN" then
-		return -math.nan
+		return -(0 / 0)
 	elseif typeof(p1) == "string" then
 		local Number: number? = tonumber(p1)
 		assert(Number ~= nil, "Number given that could not be parsed")
@@ -312,14 +309,14 @@ function Module.json.deserializeNumber(p1)
 	end
 end
 
-function Module.json.serializeBuffer(Buf)
+function ProtoModule.json.serializeBuffer(Buf)
 	-- upvalues: Base64Module (copy)
 	return Base64Module.encode(buffer.tostring(Buf))
 end
 
-function Module.json.deserializeBuffer(p1)
+function ProtoModule.json.deserializeBuffer(p1)
 	-- upvalues: Base64Module (copy)
 	return buffer.fromstring(Base64Module.decode(p1))
 end
 
-return Module
+return ProtoModule

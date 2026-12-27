@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local FFlagTTIEventStreamPlaySessionContext = require(ProgressLoading.Parent.SharedFlags).FFlagTTIEventStreamPlaySessionContext
 local _ = require(script.Parent.Types)
 local ConstantsModule = require(script.Parent.Constants)
@@ -15,13 +12,13 @@ local function getAddedWait(p1)
 	local DeltaMs1 = nil
 	
 	if Event and Event.milestones then
-		for _, Milestone in Event.milestones do
-			local Name = Milestone.name
+		for _, milestone in Event.milestones do
+			local Name = milestone.name
 			
 			if Name == ConstantsModule.Milestone.DismissRequested and DeltaMs == nil then
-				DeltaMs = Milestone.deltaMs
+				DeltaMs = milestone.deltaMs
 			elseif Name == ConstantsModule.Milestone.DismissStarted then
-				DeltaMs1 = Milestone.deltaMs
+				DeltaMs1 = milestone.deltaMs
 			end
 		end
 	end
@@ -35,13 +32,13 @@ local function getHoldGateHit(p2)
 	local DeltaMs1 = nil
 	
 	if Event and Event.milestones then
-		for _, Milestone in Event.milestones do
-			local Name = Milestone.name
+		for _, milestone in Event.milestones do
+			local Name = milestone.name
 			
-			if Name == ConstantsModule.Milestone.DismissRequested and Milestone.id == ConstantsModule.DismissSource.NormalReady and DeltaMs == nil then
-				DeltaMs = Milestone.deltaMs
+			if Name == ConstantsModule.Milestone.DismissRequested and milestone.id == ConstantsModule.DismissSource.NormalReady and DeltaMs == nil then
+				DeltaMs = milestone.deltaMs
 			elseif Name == ConstantsModule.Milestone.DismissGateReleased and DeltaMs1 == nil then
-				DeltaMs1 = Milestone.deltaMs
+				DeltaMs1 = milestone.deltaMs
 			end
 		end
 	end
@@ -81,15 +78,15 @@ return {
 			if DismissSource then
 				p3.updateMetadata(ConstantsModule.EVENT_NAME, { dismissSource = DismissSource })
 			end
-			local Data = {
+			local config = {
 				samplingRateOverride = FIntLoadingScreenMilestonesSampleRateModule
 			}
 			
 			if FFlagTTIEventStreamPlaySessionContext and p6 then
-				Data.playSessionId = p6.playSessionId
-				Data.universeId = p6.universeId
+				config.playSessionId = p6.playSessionId
+				config.universeId = p6.universeId
 			end
-			p3.trackEnd(ConstantsModule.EVENT_NAME, Data)
+			p3.trackEnd(ConstantsModule.EVENT_NAME, config)
 		end), v1, v2
 	end,
 	discardMilestoneTracker = function(p3)

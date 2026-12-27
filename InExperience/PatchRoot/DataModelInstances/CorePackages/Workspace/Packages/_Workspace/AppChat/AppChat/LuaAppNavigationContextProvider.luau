@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local LuaAppNavigationContextModule = require(script.Parent.LuaAppNavigationContext)
@@ -27,13 +24,15 @@ function generateNavigateToGroups(p1, Callback)
 		if Callback1 then
 			NewResult:info("Navigate To Groups from App Chat")
 			Callback1()
+			
+			return
 		else
 			NewResult:warning("Groups page was not set in navigateToLuaAppPages")
 		end
 	end
 end
 
-local function generateNavigateToUnfilteredThreadsLearnMore(p1, p2)
+local function _(p1, p2)
 	-- upvalues: EnumScreensModule (copy), OpenUnfilteredThreadsLearnMoreLinkModule (copy)
 	return function(Callback: (any, any, any) -> ())
 		-- upvalues: p1 (copy), p2 (copy), EnumScreensModule (upval), OpenUnfilteredThreadsLearnMoreLinkModule (upval)

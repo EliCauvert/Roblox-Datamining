@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local TelemetryService = require(script:FindFirstAncestor("AppShortcutBar").Parent.MockableProxyServices).TelemetryService
-local Config = {
+﻿local TelemetryService = require(script:FindFirstAncestor("AppShortcutBar").Parent.MockableProxyServices).TelemetryService
+local config = {
 	eventName = "UnifyShortcutBarExposureLoggedEvent",
 	throttlingPercentage = 10000,
 	links = "proto-schemas: production/eventstream/console/unify_shortcut_bar_exposure_logged.proto",
@@ -12,8 +9,8 @@ local Config = {
 }
 
 return function(Sticky_bar_enabled)
-	-- upvalues: TelemetryService (copy), Config (copy)
-	TelemetryService:LogEvent(Config, {
+	-- upvalues: TelemetryService (copy), config (copy)
+	TelemetryService:LogEvent(config, {
 		customFields = { sticky_bar_enabled = Sticky_bar_enabled }
 	})
 end

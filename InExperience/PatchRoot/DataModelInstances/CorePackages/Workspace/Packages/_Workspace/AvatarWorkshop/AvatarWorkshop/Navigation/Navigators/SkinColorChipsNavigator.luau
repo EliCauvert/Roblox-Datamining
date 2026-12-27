@@ -1,11 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local ScreensModule = require(AvatarWorkshop.Navigation.Screens)
-local ChipsNavigatorViewModule = require(AvatarWorkshop.Navigation.NavigatorViews.ChipsNavigatorView)
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local SkinColorPageModule = require(AvatarWorkshop.Components.SkinColor.SkinColorPage)
-local SkinColor = ScreensModule.SkinColor
+local SkinColor = require(AvatarWorkshop.Navigation.Screens).SkinColor
 
 local function createSkinColorRoute(All, BodyParts)
 	-- upvalues: SkinColorPageModule (copy)
@@ -17,7 +12,7 @@ local function createSkinColorRoute(All, BodyParts)
 	}
 end
 
-return require(script.Parent.createPagesNavigator)(ChipsNavigatorViewModule, {
+return require(script.Parent.createPagesNavigator)(require(AvatarWorkshop.Navigation.NavigatorViews.ChipsNavigatorView), {
 	createSkinColorRoute(SkinColor.All, require(AvatarWorkshop.Utils.BodyPartColors).BODY_PARTS),
 	createSkinColorRoute(SkinColor.Head, { Enum.BodyPart.Head }),
 	createSkinColorRoute(SkinColor.Torso, { Enum.BodyPart.Torso }),

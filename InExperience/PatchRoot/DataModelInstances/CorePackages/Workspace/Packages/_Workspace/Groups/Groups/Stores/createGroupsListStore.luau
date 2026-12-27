@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local SignalsModule = require(Parent.Signals)
 local CryoModule = require(Parent.Cryo)
 local _ = require(Groups.Common.Types)
 local GroupsWebApiModule = require(Groups.Networking.GroupsWebApi)
-local Config = {
+local config = {
 	isLoading = false,
 	loadFailure = false,
 	groupsList = nil,
@@ -46,7 +43,7 @@ local function compareNames(Text: string, Text1: string): boolean
 	return not IsSegmentBelow and IsSegmentBelow1 or (not IsSegmentBelow or IsSegmentBelow1) and Lowered < Lowered1
 end
 
-local function sortGroups(Tbl)
+local function _(Tbl)
 	-- upvalues: compareNames (copy)
 	local Copy = table.clone(Tbl)
 	table.sort(Copy, function(A, B)
@@ -66,19 +63,19 @@ local function getVisibleGroups(MapResult, p1)
 	if not p1 or not p1.groups then
 		return {}
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Value in ipairs(MapResult) do
-		T[Value.id] = Value
+	for _, value in ipairs(MapResult) do
+		t[value.id] = value
 	end
 	local List = {}
 	
-	for _, Group in ipairs(p1.groups) do
-		if Group and Group.canViewGroup and Group.groupId then
-			local Number: number? = tonumber(Group.groupId)
+	for _, group in ipairs(p1.groups) do
+		if group and group.canViewGroup and group.groupId then
+			local Number: number? = tonumber(group.groupId)
 			
-			if Number and T[Number] then
-				table.insert(List, T[Number])
+			if Number and t[Number] then
+				table.insert(List, t[Number])
 			end
 		end
 	end
@@ -88,8 +85,8 @@ end
 local function movePrimaryGroupToFront(List)
 	local v1 = nil
 	
-	for i, Value in ipairs(List) do
-		if Value.isPrimary then
+	for i, value in ipairs(List) do
+		if value.isPrimary then
 			v1 = i
 			break
 		end
@@ -100,15 +97,15 @@ local function movePrimaryGroupToFront(List)
 	local List1 = {}
 	table.insert(List1, List[v1])
 	
-	for i, Value1 in ipairs(List) do
-		if i ~= v1 then
-			table.insert(List1, Value1)
+	for i1, value1 in ipairs(List) do
+		if i1 ~= v1 then
+			table.insert(List1, value1)
 		end
 	end
 	return List1
 end
 
-local function deriveCanCreateGroup(p2): boolean --[[ Line: 159 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p2): boolean
 	if p2 then
 		local GroupLimit = p2.groupLimit
 		local CurrentGroupCount = p2.currentGroupCount
@@ -125,27 +122,27 @@ local function collectGroupIds(List)
 	end
 	local Ids = {}
 	
-	for _, Value in ipairs(List) do
-		if Value.group and Value.group.id then
-			table.insert(Ids, Value.group.id)
+	for _, value in ipairs(List) do
+		if value.group and value.group.id then
+			table.insert(Ids, value.group.id)
 		end
 	end
 	return Ids
 end
 
 return function()
-	-- upvalues: SignalsModule (copy), Config (copy), GroupsWebApiModule (copy), collectGroupIds (copy), CryoModule (copy), translateResultToGroup (copy), getVisibleGroups (copy), compareNames (copy), movePrimaryGroupToFront (copy), deriveCanCreateGroup (copy)
-	local Signal, Signal2 = SignalsModule.createSignal(Config)
+	-- upvalues: SignalsModule (copy), config (copy), GroupsWebApiModule (copy), collectGroupIds (copy), CryoModule (copy), translateResultToGroup (copy), getVisibleGroups (copy), compareNames (copy), movePrimaryGroupToFront (copy)
+	local Signal, Signal2 = SignalsModule.createSignal(config)
 	local Effects = {}
 	local List = {}
 	
 	local function cleanup()
 		-- upvalues: Effects (ref), List (ref)
-		for _, Effect in Effects do
-			Effect()
+		for _, effect in Effects do
+			effect()
 		end
-		for _, Value in List do
-			Value()
+		for _, value in List do
+			value()
 		end
 		Effects = {}
 		List = {}
@@ -154,7 +151,7 @@ return function()
 	return {
 		getState = Signal,
 		fetchGroups = function(p2)
-			-- upvalues: cleanup (copy), Signal2 (copy), GroupsWebApiModule (upval), List (ref), SignalsModule (upval), collectGroupIds (upval), CryoModule (upval), translateResultToGroup (upval), getVisibleGroups (upval), compareNames (upval), movePrimaryGroupToFront (upval), Effects (ref), deriveCanCreateGroup (upval)
+			-- upvalues: cleanup (copy), Signal2 (copy), GroupsWebApiModule (upval), List (ref), SignalsModule (upval), collectGroupIds (upval), CryoModule (upval), translateResultToGroup (upval), getVisibleGroups (upval), compareNames (upval), movePrimaryGroupToFront (upval), Effects (ref)
 			cleanup()
 			Signal2({
 				isLoading = true,
@@ -168,7 +165,7 @@ return function()
 			table.insert(List, GroupsMetadata2)
 			local Flag = false
 			table.insert(Effects, (SignalsModule.createEffect(function(p3)
-				-- upvalues: Flag (ref), UserGroupsWithRoles (copy), Signal2 (upval), collectGroupIds (upval), GroupsWebApiModule (upval), List (upval), SignalsModule (upval), GroupsMetadata (copy), CryoModule (upval), translateResultToGroup (upval), p2 (copy), getVisibleGroups (upval), compareNames (upval), movePrimaryGroupToFront (upval), Effects (upval), deriveCanCreateGroup (upval)
+				-- upvalues: Flag (ref), UserGroupsWithRoles (copy), Signal2 (upval), collectGroupIds (upval), GroupsWebApiModule (upval), List (upval), SignalsModule (upval), GroupsMetadata (copy), CryoModule (upval), translateResultToGroup (upval), p2 (copy), getVisibleGroups (upval), compareNames (upval), movePrimaryGroupToFront (upval), Effects (upval)
 				if Flag then return end
 				local UserGroupsWithRolesResult = UserGroupsWithRoles(p3)
 				
@@ -194,11 +191,13 @@ return function()
 						canCreateGroup = true,
 						groupsList = {}
 					})
+					
+					return
 				else
 					local GroupPolicies, GroupPolicies2 = GroupsWebApiModule.GetGroupPolicies((collectGroupIds(Data)))
 					table.insert(List, GroupPolicies2)
 					table.insert(Effects, (SignalsModule.createEffect(function(p4)
-						-- upvalues: Flag (upval), GroupPolicies (copy), GroupsMetadata (upval), CryoModule (upval), Data (copy), translateResultToGroup (upval), p2 (upval), getVisibleGroups (upval), compareNames (upval), Signal2 (upval), movePrimaryGroupToFront (upval), deriveCanCreateGroup (upval)
+						-- upvalues: Flag (upval), GroupPolicies (copy), GroupsMetadata (upval), CryoModule (upval), Data (copy), translateResultToGroup (upval), p2 (upval), getVisibleGroups (upval), compareNames (upval), Signal2 (upval), movePrimaryGroupToFront (upval)
 						if Flag then return end
 						local GroupPoliciesResult = GroupPolicies(p4)
 						
@@ -223,28 +222,46 @@ return function()
 						end)
 						
 						if #Copy == 0 then
-							local Config = { isLoading = false, loadFailure = false, groupsList = {} }
-							local DeriveCanCreateGroupResult: boolean = deriveCanCreateGroup(Data1)
-							Config.canCreateGroup = DeriveCanCreateGroupResult
-							Signal2(Config)
+							local config = { isLoading = false, loadFailure = false, groupsList = {} }
+							local CanCreateGroup = nil
+							
+							if Data1 then
+								local GroupLimit = Data1.groupLimit
+								local CurrentGroupCount = Data1.currentGroupCount
+								CanCreateGroup = not GroupLimit or not CurrentGroupCount or CurrentGroupCount < GroupLimit
+							else
+								CanCreateGroup = true
+							end
+							config.canCreateGroup = CanCreateGroup
+							Signal2(config)
+							
+							return
 						else
-							local Data3 = {
+							local config1 = {
 								isLoading = false,
 								loadFailure = false,
 								groupsList = movePrimaryGroupToFront(Copy)
 							}
-							local DeriveCanCreateGroupResult1: boolean = deriveCanCreateGroup(Data1)
-							Data3.canCreateGroup = DeriveCanCreateGroupResult1
-							Signal2(Data3)
+							local CanCreateGroup = nil
+							
+							if Data1 then
+								local GroupLimit = Data1.groupLimit
+								local CurrentGroupCount = Data1.currentGroupCount
+								CanCreateGroup = not GroupLimit or not CurrentGroupCount or CurrentGroupCount < GroupLimit
+							else
+								CanCreateGroup = true
+							end
+							config1.canCreateGroup = CanCreateGroup
+							Signal2(config1)
 						end
 					end)))
 				end
 			end)))
 		end,
 		reset = function()
-			-- upvalues: cleanup (copy), Signal2 (copy), Config (upval)
+			-- upvalues: cleanup (copy), Signal2 (copy), config (upval)
 			cleanup()
-			Signal2(Config)
+			Signal2(config)
 		end
 	}
 end

@@ -1,46 +1,51 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local function addToMap(Tbl, Callback, p1) --[[ Line: 16 | Recovered 1 call inlined by the compiler ]]
+﻿local function _(Tbl, Key, p1)
 	local Copy = table.clone(Tbl)
-	Copy[Callback] = p1
+	Copy[Key] = p1
 	
 	return Copy
 end
 
-local function removeFromMap(List, Callback) --[[ Line: 26 | Recovered 1 call inlined by the compiler ]]
-	local T = {}
+local _ = function(List, p1)
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		if i ~= Callback then
-			T[i] = Value
+	for i, value in pairs(List) do
+		if i ~= p1 then
+			t[i] = value
 		end
 	end
-	return T
+	return t
 end
 
 return function()
-	-- upvalues: addToMap (copy), removeFromMap (copy)
-	local T = {}
+	local Tbl = {}
 	
 	return {
 		subscribe = function(_, Callback)
-			-- upvalues: T (ref), addToMap (upval), removeFromMap (upval)
+			-- upvalues: Tbl (ref)
 			assert(typeof(Callback) == "function", "Can only subscribe to signals with a function.")
-			local Data = { disconnected = false, callback = Callback }
-			T = addToMap(T, Callback, Data)
+			local config = { disconnected = false, callback = Callback }
+			local Copy = table.clone(Tbl)
+			Copy[Callback] = config
+			Tbl = Copy
 			
 			return function()
-				-- upvalues: Data (copy), T (upval), Callback (copy), removeFromMap (upval)
-				assert(not Data.disconnected, "Listeners can only be disconnected once.")
-				Data.disconnected = true
-				T = removeFromMap(T, Callback)
+				-- upvalues: config (copy), Tbl (upval), Callback (copy)
+				assert(not config.disconnected, "Listeners can only be disconnected once.")
+				config.disconnected = true
+				local t = {}
+				
+				for i, value in pairs(Tbl) do
+					if i ~= Callback then
+						t[i] = value
+					end
+				end
+				Tbl = t
 			end
 		end,
 		fire = function(_, ...)
-			-- upvalues: T (ref)
-			for i, Value in pairs(T) do
-				if not Value.disconnected then
+			-- upvalues: Tbl (ref)
+			for i, value in pairs(Tbl) do
+				if not value.disconnected then
 					i(...)
 				end
 			end

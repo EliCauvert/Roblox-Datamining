@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local LoggerModule = require(Foundation.Utility.Logger)
 local InteractableModule = require(Foundation.Components.Interactable)
@@ -13,7 +10,7 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local WithGuiObjectPropsModule = require(Foundation.Utility.withGuiObjectProps)
 local UseStyleTagsModule = require(Foundation.Providers.Style.useStyleTags)
 local _ = require(Foundation.Enums.ControlState)
-local Data = {
+local config = {
 	AutoLocalize = false,
 	BorderSizePixel = 0,
 	isDisabled = false,
@@ -22,8 +19,8 @@ local Data = {
 local Flag = false
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), FlagsModule (copy), ReactModule (copy), Flag (ref), LoggerModule (copy), WithGuiObjectPropsModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), FlagsModule (copy), ReactModule (copy), Flag (ref), LoggerModule (copy), WithGuiObjectPropsModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStyleTagsModuleResult = UseStyleTagsModule((UseDefaultTagsModule(WithDefaultsModuleResult.tag, if WithDefaultsModuleResult.backgroundStyle == nil then "gui-object-defaults" else "gui-object-defaults x-default-transparency")))
 	local HasOnStateChanged: boolean = WithDefaultsModuleResult.onStateChanged ~= nil or WithDefaultsModuleResult.onActivated ~= nil or WithDefaultsModuleResult.onSecondaryActivated ~= nil
 	local IsTable = nil

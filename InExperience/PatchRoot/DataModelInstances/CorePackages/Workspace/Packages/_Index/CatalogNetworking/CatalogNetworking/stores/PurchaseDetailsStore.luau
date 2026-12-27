@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local CatalogNetworking = script:FindFirstAncestor("CatalogNetworking")
+﻿local CatalogNetworking = script:FindFirstAncestor("CatalogNetworking")
 local Parent = CatalogNetworking.Parent
 local SignalsModule = require(Parent.Signals)
 local PromiseModule = require(Parent.Promise)
@@ -15,8 +12,8 @@ local function mergeResponse(Result)
 	if Result and Result.look and Result.look.items then
 		local Copy = table.clone(Signal(false))
 		
-		for _, Item in Result.look.items do
-			Copy[tostring(Item.id)] = Item
+		for _, item in Result.look.items do
+			Copy[tostring(item.id)] = item
 		end
 		Signal2(Copy)
 	end
@@ -33,11 +30,7 @@ return {
 			return not SignalResult[tostring(p3.id)]
 		end)
 		
-		if #FilterResult == 0 then
-			return PromiseModule.resolve()
-		else
-			return FetchPurchaseDetailsModule(p1, FilterResult):andThen(mergeResponse)
-		end
+		return if #FilterResult == 0 then PromiseModule.resolve() else FetchPurchaseDetailsModule(p1, FilterResult):andThen(mergeResponse)
 	end,
 	fetchAll = function(p1, p2)
 		-- upvalues: FetchPurchaseDetailsModule (copy), mergeResponse (copy)
@@ -55,12 +48,12 @@ return {
 		-- upvalues: Signal (copy), Signal2 (copy)
 		local Copy = table.clone(Signal(false))
 		
-		for _, Value in List do
-			if Copy[Value] then
-				local Copy1 = table.clone(Copy[Value])
+		for _, value in List do
+			if Copy[value] then
+				local Copy1 = table.clone(Copy[value])
 				Copy1.quantityOwned = (Copy1.quantityOwned or 0) + 1
 				Copy1.isPurchasable = false
-				Copy[Value] = Copy1
+				Copy[value] = Copy1
 			end
 		end
 		Signal2(Copy)

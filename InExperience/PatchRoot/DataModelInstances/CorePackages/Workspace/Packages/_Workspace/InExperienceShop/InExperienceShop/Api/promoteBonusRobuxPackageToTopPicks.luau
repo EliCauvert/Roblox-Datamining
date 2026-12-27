@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local SharedFlagsModule = require(InExperienceShop.Parent.SharedFlags)
 local _ = require(InExperienceShop.Types)
 local FindTopPicksSectionIndexModule = require(InExperienceShop.Utils.findTopPicksSectionIndex)
@@ -12,13 +9,13 @@ local FFlagEnableBonusJwtInShop = SharedFlagsModule.FFlagEnableBonusJwtInShop
 local BonusPromotionEligibilityModule = require(InExperienceShop.Api.BonusPromotionEligibility)
 
 local function findFirstBonusRobuxPackageWithPaymentSession(List)
-	for _, Value in List do
-		local RobuxPackages = Value.robuxPackages
+	for _, value in List do
+		local RobuxPackages = value.robuxPackages
 		
 		if RobuxPackages ~= nil then
-			for _, RobuxPackage in RobuxPackages do
-				if RobuxPackage.bonusItem ~= nil then
-					return RobuxPackage, Value.paymentSessionId, Value.bonusJwt
+			for _, robuxPackage in RobuxPackages do
+				if robuxPackage.bonusItem ~= nil then
+					return robuxPackage, value.paymentSessionId, value.bonusJwt
 				end
 			end
 		end
@@ -54,7 +51,7 @@ local function withoutFeaturedPromotion(Tbl)
 	end
 end
 
-local function canPromoteBonusPackage(p1, p2): boolean
+local function _(p1, p2): boolean
 	-- upvalues: BonusPromotionEligibilityModule (copy)
 	local BonusItem = p1.bonusItem
 	local Text = if BonusItem == nil or BonusItem.type ~= "GamePass" then nil else tostring(BonusItem.id)
@@ -110,7 +107,7 @@ return {
 			end
 		end
 		local Copy = table.clone(Tbl)
-		local Data = {
+		local config = {
 			id = Entry.id,
 			name = Entry.name,
 			items = Entry.items,
@@ -124,12 +121,12 @@ return {
 		}
 		
 		if FirstBonusRobuxPackageWithPaymentSession2 ~= nil then
-			Data.paymentSessionId = FirstBonusRobuxPackageWithPaymentSession2
+			config.paymentSessionId = FirstBonusRobuxPackageWithPaymentSession2
 		end
 		if FFlagEnableBonusJwtInShop and FirstBonusRobuxPackageWithPaymentSession3 ~= nil then
-			Data.bonusJwt = FirstBonusRobuxPackageWithPaymentSession3
+			config.bonusJwt = FirstBonusRobuxPackageWithPaymentSession3
 		end
-		Copy[TopPicksSectionIndexModule] = Data
+		Copy[TopPicksSectionIndexModule] = config
 		
 		return Copy
 	end

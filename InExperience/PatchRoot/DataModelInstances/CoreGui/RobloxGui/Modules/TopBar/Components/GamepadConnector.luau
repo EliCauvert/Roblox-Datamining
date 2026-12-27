@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local GamepadService = game:GetService("GamepadService")
-local AppCommonLibModule = require(CorePackages.Workspace.Packages.AppCommonLib)
 local ResponsiveModule = require(CorePackages.Workspace.Packages.Responsive)
 local InputModeStore = ResponsiveModule.GetInputModeStore(false)
 local IXPServiceWrapper = require(CorePackages.Workspace.Packages.IxpServiceWrapper).IXPServiceWrapper
@@ -26,7 +22,7 @@ local FFlagUseObservableDefaultForChromeFocusedModule = require(TopBar.Flags.FFl
 local VRFlatPresentationModeAvailableEngineFeature = require(Parent.Flags.FFlagVRFlatPresentationCoreScripts) and game:GetEngineFeature("VRFlatPresentationModeAvailable")
 local VRService = if VRFlatPresentationModeAvailableEngineFeature then game:GetService("VRService") else nil
 local IsFlatVRPresentationModule = require(TopBar.IsFlatVRPresentation)
-local IsSpatialFunction = AppCommonLibModule.isSpatial
+local IsSpatialFunction = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local LogGamepadOpenExperienceControlsMenuFunction = require(TopBar:WaitForChild("Telemetry")).LogGamepadOpenExperienceControlsMenu
 local Chrome = Parent.Chrome
 local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()
@@ -56,7 +52,7 @@ task.spawn(function()
 	Toast = if ToastNotificationWrapper == nil then nil else ToastNotificationWrapper:FindFirstChild("Toast", true)
 end)
 
-local function createSelectedCoreObject()
+local function _()
 	-- upvalues: ObservableValue (copy), GuiService (copy)
 	local NewObservableValue = ObservableValue.new(GuiService.SelectedCoreObject)
 	GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
@@ -67,10 +63,10 @@ local function createSelectedCoreObject()
 	return NewObservableValue
 end
 
-local function isInputGamepad(p1): boolean
+local _ = function(p1): boolean
 	-- upvalues: ConstantsModule1 (copy)
-	for _, GamepadInputType in ConstantsModule1.GamepadInputTypes do
-		if p1 == GamepadInputType then
+	for _, gamepadInputType in ConstantsModule1.GamepadInputTypes do
+		if p1 == gamepadInputType then
 			return true
 		end
 	end
@@ -82,7 +78,7 @@ Module.__index = Module
 
 function Module.new()
 	-- upvalues: GuiService (copy), ServiceModule (copy), FFlagUseObservableDefaultForChromeFocusedModule (copy), ObservableValue (copy), EnabledResult (copy), FFlagEnableConsoleExpControls (copy), UserInputService (copy), ConstantsModule1 (copy), SettingsShowSignal (copy), PlayerListManagerModule (copy), IsSpatialFunction (copy), FFlagEnableUISelector (copy), GetUiSelectorSignalStore (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), IsFlatVRPresentationModule (copy), VRService (copy), MenuIconSelectedSignal (copy), FFlagAddTopBarScrimModule (copy), SignalsModule (copy), Module (copy)
-	local Data = {
+	local config = {
 		_loggedExperienceMenuGamepadExposure = false,
 		_devSetCoreGuiNavEnabled = GuiService.CoreGuiNavigationEnabled,
 		_chromeFocused = if ServiceModule then ServiceModule:inFocusNav() elseif FFlagUseObservableDefaultForChromeFocusedModule then ObservableValue.new(false) else false,
@@ -100,31 +96,31 @@ function Module.new()
 	else
 		NewResult = nil
 	end
-	Data._selectedCoreObject = NewResult
-	Data._connections = {}
+	config._selectedCoreObject = NewResult
+	config._connections = {}
 	
 	if EnabledResult and FFlagEnableConsoleExpControls then
 		local NewFunction = ObservableValue.new
 		local LastInputType = UserInputService:GetLastInputType()
 		local Flag = false
 		
-		for _, GamepadInputType in ConstantsModule1.GamepadInputTypes do
-			if LastInputType == GamepadInputType then
+		for _, gamepadInputType in ConstantsModule1.GamepadInputTypes do
+			if LastInputType == gamepadInputType then
 				Flag = true
 				break
 			end
 		end
-		Data._gamepadActive = NewFunction(Flag)
-		Data._tiltMenuOpen = ObservableValue.new(false)
-		Data._playerListModalOpen = ObservableValue.new(false)
-		Data._showTopBar = ObservableValue.new(true)
+		config._gamepadActive = NewFunction(Flag)
+		config._tiltMenuOpen = ObservableValue.new(false)
+		config._playerListModalOpen = ObservableValue.new(false)
+		config._showTopBar = ObservableValue.new(true)
 		UserInputService.LastInputTypeChanged:Connect(function(LastInputType)
-			-- upvalues: Data (copy), ConstantsModule1 (upval)
-			local GamepadActive = Data._gamepadActive
+			-- upvalues: config (copy), ConstantsModule1 (upval)
+			local GamepadActive = config._gamepadActive
 			local Flag = false
 			
-			for _, GamepadInputType in ConstantsModule1.GamepadInputTypes do
-				if LastInputType == GamepadInputType then
+			for _, gamepadInputType in ConstantsModule1.GamepadInputTypes do
+				if LastInputType == gamepadInputType then
 					Flag = true
 					break
 				end
@@ -132,56 +128,56 @@ function Module.new()
 			GamepadActive:set(Flag)
 		end)
 		SettingsShowSignal:connect(function(p2)
-			-- upvalues: Data (copy)
-			Data._tiltMenuOpen:set(p2)
+			-- upvalues: config (copy)
+			config._tiltMenuOpen:set(p2)
 		end)
 		PlayerListManagerModule:GetVisibilityChangedEvent().Event:Connect(function()
-			-- upvalues: PlayerListManagerModule (upval), Data (copy)
-			Data._playerListModalOpen:set(PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility())
+			-- upvalues: PlayerListManagerModule (upval), config (copy)
+			config._playerListModalOpen:set(PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility())
 		end)
 		
 		if not IsSpatialFunction() then
 			local function Callback()
-				-- upvalues: Data (copy), FFlagEnableUISelector (upval), GetUiSelectorSignalStore (upval), UserInputService (upval), FFlagShowUnibarOnVirtualCursor (upval), GamepadService (upval), IsFlatVRPresentationModule (upval), VRService (upval), GuiService (upval)
-				local Inverted = not Data._gamepadActive:get() or (Data._chromeFocused:get() or ((if Data._selectedCoreObject:get() == nil then UserInputService.TouchEnabled else not FFlagEnableUISelector or (not GetUiSelectorSignalStore(false).getVisibility() or UserInputService.TouchEnabled)) or (Data._tiltMenuOpen:get() or (Data._playerListModalOpen:get() or (FFlagShowUnibarOnVirtualCursor and GamepadService.GamepadCursorEnabled or (GamepadService.GamepadCursorEnabled or IsFlatVRPresentationModule(VRService)))))))
-				Data._showTopBar:set(Inverted)
+				-- upvalues: config (copy), FFlagEnableUISelector (upval), GetUiSelectorSignalStore (upval), UserInputService (upval), FFlagShowUnibarOnVirtualCursor (upval), GamepadService (upval), IsFlatVRPresentationModule (upval), VRService (upval), GuiService (upval)
+				local Inverted = not config._gamepadActive:get() or (config._chromeFocused:get() or ((if config._selectedCoreObject:get() == nil then UserInputService.TouchEnabled else not FFlagEnableUISelector or (not GetUiSelectorSignalStore(false).getVisibility() or UserInputService.TouchEnabled)) or (config._tiltMenuOpen:get() or (config._playerListModalOpen:get() or (FFlagShowUnibarOnVirtualCursor and GamepadService.GamepadCursorEnabled or (GamepadService.GamepadCursorEnabled or IsFlatVRPresentationModule(VRService)))))))
+				config._showTopBar:set(Inverted)
 				
 				if Inverted then
 					GuiService.CoreGuiNavigationEnabled = true
+					
+					return
 				else
-					GuiService.CoreGuiNavigationEnabled = Data._devSetCoreGuiNavEnabled
+					GuiService.CoreGuiNavigationEnabled = config._devSetCoreGuiNavEnabled
 				end
 			end
 			
-			Data._selectedCoreObject:connect(Callback)
-			Data._chromeFocused:connect(Callback)
-			Data._tiltMenuOpen:connect(Callback)
+			config._selectedCoreObject:connect(Callback)
+			config._chromeFocused:connect(Callback)
+			config._tiltMenuOpen:connect(Callback)
 			GamepadService:GetPropertyChangedSignal("GamepadCursorEnabled"):Connect(Callback)
 			
 			if VRService then
 				VRService:GetPropertyChangedSignal("VRSessionActive"):Connect(Callback)
 				VRService:GetPropertyChangedSignal("VREnabled"):Connect(Callback)
 			end
-			Data._gamepadActive:connect(Callback, true)
+			config._gamepadActive:connect(Callback, true)
 		end
 	end
 	if FFlagEnableConsoleExpControls then
 		GuiService:GetPropertyChangedSignal("CoreGuiNavigationEnabled"):Connect(function()
-			-- upvalues: Data (copy), GuiService (upval)
-			Data._devSetCoreGuiNavEnabled = GuiService.CoreGuiNavigationEnabled
+			-- upvalues: config (copy), GuiService (upval)
+			config._devSetCoreGuiNavEnabled = GuiService.CoreGuiNavigationEnabled
 		end)
 	end
-	function Data._isTopBarFocused()
-		-- upvalues: GamepadService (upval), Data (copy), MenuIconSelectedSignal (upval)
-		return not GamepadService.GamepadCursorEnabled and (Data._chromeFocused:get() or MenuIconSelectedSignal:get())
+	function config._isTopBarFocused()
+		-- upvalues: GamepadService (upval), config (copy), MenuIconSelectedSignal (upval)
+		return not GamepadService.GamepadCursorEnabled and (config._chromeFocused:get() or MenuIconSelectedSignal:get())
 	end
 	
 	if FFlagAddTopBarScrimModule then
-		local Signal, Signal2 = SignalsModule.createSignal((Data._isTopBarFocused()))
-		Data._topBarFocused = Signal
-		Data._setTopBarFocused = Signal2
+		config._topBarFocused, config._setTopBarFocused = SignalsModule.createSignal((config._isTopBarFocused()))
 	end
-	return (setmetatable(Data, Module))
+	return (setmetatable(config, Module))
 end
 
 function Module:connectToTopbar()
@@ -195,7 +191,7 @@ function Module:connectToTopbar()
 		if PTFBackButtonAlwaysAsButtonBEngineFeature then
 			ContextActionService:BindCoreAction("ToggleUISelector", self:_bindSelf(self._toggleUiSelector), false, Enum.KeyCode.ButtonB)
 		end
-		local function v59()
+		local function v56()
 			-- upvalues: self (copy), GuiService (upval), FFlagAddTopBarScrimModule (upval), ServiceModule (upval), ConstantsModule (upval)
 			local IsTopBarFocused = self:_isTopBarFocused()
 			GuiService:SetMenuIsOpen(IsTopBarFocused, "TopbarMenu")
@@ -206,20 +202,22 @@ function Module:connectToTopbar()
 			if IsTopBarFocused then
 				ServiceModule:setShortcutBar(ConstantsModule.UNIBAR_SHORTCUTBAR_ID)
 				self:_addDismissFocusConnections()
+				
+				return
 			else
 				self:_removeDismissFocusConnections()
 			end
 		end
 		
-		table.insert(self._connections, self._chromeFocused:connect(v59))
-		table.insert(self._connections, MenuIconSelectedSignal:connect(v59))
+		table.insert(self._connections, self._chromeFocused:connect(v56))
+		table.insert(self._connections, MenuIconSelectedSignal:connect(v56))
 	end
 end
 
 function Module:disconnectFromTopbar()
 	-- upvalues: ContextActionService (copy), PTFBackButtonAlwaysAsButtonBEngineFeature (copy)
-	for _, Connection in self._connections do
-		Connection:disconnect()
+	for _, connection in self._connections do
+		connection:disconnect()
 	end
 	self._connections = {}
 	self:_removeDismissFocusConnections()
@@ -264,8 +262,8 @@ function Module:_addDismissFocusConnections()
 end
 
 function Module:_removeDismissFocusConnections()
-	for _, DismissFocusConnection in self._dismissFocusConnections do
-		DismissFocusConnection:Disconnect()
+	for _, dismissFocusConnection in self._dismissFocusConnections do
+		dismissFocusConnection:Disconnect()
 	end
 	self._dismissFocusConnections = {}
 end
@@ -364,7 +362,7 @@ end
 
 function Module:_focusToastNotification(UserInputState): boolean
 	-- upvalues: Toast (ref), ToastNotificationConstants (copy)
-	local function buttonHoldTime(): number --[[ Line: 442 | Recovered 1 call inlined by the compiler ]]
+	local function _(): number
 		-- upvalues: self (copy)
 		return tick() - self._lastMenuButtonPress
 	end
@@ -376,7 +374,7 @@ function Module:_focusToastNotification(UserInputState): boolean
 		
 		return false
 	else
-		return UserInputState == Enum.UserInputState.End and (Visible and buttonHoldTime() < ToastNotificationConstants.MenuButtonPressHoldTime)
+		return UserInputState == Enum.UserInputState.End and (Visible and tick() - self._lastMenuButtonPress < ToastNotificationConstants.MenuButtonPressHoldTime)
 	end
 end
 

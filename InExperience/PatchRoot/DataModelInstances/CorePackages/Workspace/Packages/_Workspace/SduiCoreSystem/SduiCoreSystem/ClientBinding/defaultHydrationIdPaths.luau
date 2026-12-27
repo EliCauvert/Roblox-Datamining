@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
-local Parent = SduiCoreSystem.Parent
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local SduiDataBindingContentTypeModule = require(SduiCoreSystem.ClientBinding.SduiDataBindingContentType)
-local SharedFlagsModule = require(Parent.SharedFlags)
+local SharedFlagsModule = require(SduiCoreSystem.Parent.SharedFlags)
 local FFlagSduiMarketplaceCatalogCategorySupport = SharedFlagsModule.FFlagSduiMarketplaceCatalogCategorySupport
 local FFlagSduiMarketplaceCatalogSortSupport = SharedFlagsModule.FFlagSduiMarketplaceCatalogSortSupport
 local FFlagSduiAddCollectibleItemDataHydration = SharedFlagsModule.FFlagSduiAddCollectibleItemDataHydration

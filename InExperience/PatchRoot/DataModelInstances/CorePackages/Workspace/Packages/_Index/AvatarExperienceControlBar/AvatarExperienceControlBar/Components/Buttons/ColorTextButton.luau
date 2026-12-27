@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
+﻿local AvatarExperienceControlBar = script:FindFirstAncestor("AvatarExperienceControlBar")
 local Parent = AvatarExperienceControlBar.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -15,7 +12,6 @@ return (ReactModule.forwardRef(function(Frame, Ref)
 	-- upvalues: UseSemanticTokensModule (copy), UseHoverBindingModule (copy), UseLocalizationFunction (copy), ReactModule (copy), FoundationModule (copy), ColorItemModule (copy)
 	local UseSemanticTokensModuleResult = UseSemanticTokensModule()
 	local UseHoverBindingModuleResult, UseHoverBindingModuleResult2 = UseHoverBindingModule()
-	local Radius = if Frame.radius then Frame.radius else UseSemanticTokensModuleResult.defaultIconTextButtonRadius
 	local UseLocalizationResult = UseLocalizationFunction({ text = Frame.localizedTextKey })
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -37,7 +33,7 @@ return (ReactModule.forwardRef(function(Frame, Ref)
 			top = UDim.new(0, UseSemanticTokensModuleResult.textButtonPaddingY),
 			bottom = UDim.new(0, UseSemanticTokensModuleResult.textButtonPaddingY)
 		},
-		cornerRadius = UDim.new(0, Radius),
+		cornerRadius = UDim.new(0, if Frame.radius then Frame.radius else UseSemanticTokensModuleResult.defaultIconTextButtonRadius),
 		Visible = Frame.Visible,
 		LayoutOrder = Frame.LayoutOrder
 	}, {

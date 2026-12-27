@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local UserList = script:FindFirstAncestor("UserList")
+﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -15,7 +12,7 @@ local StyleProviderWithDefaultTheme = StyleModule.StyleProviderWithDefaultTheme
 local DesignTokenProvider = StyleModule.DesignTokenProvider
 local LocalizationProvider = require(Parent.Localization).LocalizationProvider
 local ColorMode = FoundationModule.Enums.ColorMode
-local Data = { Light = ColorMode.Light, Dark = ColorMode.Dark }
+local config = { Light = ColorMode.Light, Dark = ColorMode.Dark }
 local Localization = {
 	Format = function(_, p1)
 		return p1:match("[^%.]+$") or p1
@@ -66,11 +63,11 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(Callback)
-		-- upvalues: ReactModule (copy), LocalizationProvider (copy), Localization (copy), FoundationProvider (copy), Data (copy), ColorMode (copy), StyleProviderWithDefaultTheme (copy), RoactRoduxModule (copy), createStore (copy), mockNavigation (copy), DesignTokenProvider (copy)
+		-- upvalues: ReactModule (copy), LocalizationProvider (copy), Localization (copy), FoundationProvider (copy), config (copy), ColorMode (copy), StyleProviderWithDefaultTheme (copy), RoactRoduxModule (copy), createStore (copy), mockNavigation (copy), DesignTokenProvider (copy)
 		return function(p1)
-			-- upvalues: ReactModule (upval), LocalizationProvider (upval), Localization (upval), FoundationProvider (upval), Data (upval), ColorMode (upval), StyleProviderWithDefaultTheme (upval), RoactRoduxModule (upval), createStore (upval), mockNavigation (upval), DesignTokenProvider (upval), Callback (copy)
+			-- upvalues: ReactModule (upval), LocalizationProvider (upval), Localization (upval), FoundationProvider (upval), config (upval), ColorMode (upval), StyleProviderWithDefaultTheme (upval), RoactRoduxModule (upval), createStore (upval), mockNavigation (upval), DesignTokenProvider (upval), Callback (copy)
 			return ReactModule.createElement(LocalizationProvider, { localization = Localization }, {
-				FoundationProvider = ReactModule.createElement(FoundationProvider, { colorMode = Data[p1.theme] or ColorMode.Light }, {
+				FoundationProvider = ReactModule.createElement(FoundationProvider, { colorMode = config[p1.theme] or ColorMode.Light }, {
 					StyleProvider = ReactModule.createElement(StyleProviderWithDefaultTheme, { withDarkTheme = true, withUiModeSupport = false }, {
 						ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = createStore(nil) }, {
 							navigationProvider = mockNavigation(ReactModule.createElement(DesignTokenProvider, { tokenMappers = {} }, { Child = Callback(p1) }))

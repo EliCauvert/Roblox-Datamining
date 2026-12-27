@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
 local Parent = CollectionViews.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -57,7 +54,7 @@ local StrictInterfaceResult = TModule.strictInterface({
 	thresholdRowsFromBottom = TModule.optional(TModule.number),
 	onReachedThresholdFromEnd = TModule.optional(TModule.union(TModule.table, TModule.callback))
 })
-local Config = {
+local config = {
 	numColumns = 0,
 	columnGap = 0,
 	sideMargin = 0,
@@ -65,9 +62,9 @@ local Config = {
 }
 
 return (ReactModule.memo(function(p1)
-	-- upvalues: ValidatePropsFunction (copy), StrictInterfaceResult (copy), CryoModule (copy), Config (copy), UseCollectionLayoutModule (copy), ArgCheckModule (copy), FFlagSduiComponentsUseFoundationTokens (copy), UseTokensFunction (copy), UseDesignTokensFunction (copy), UseCollectionSizeBindingsModule (copy), ReactModule (copy), FFlagLuaAppRfyRevealRows (copy), FFlagSduiCollectionGridRevealRows (copy), CollectionHeaderModule (copy), FFlagLuaAppSortHeaderAnchorTag (copy), FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint (copy), GridOfCollectionItemsModule (copy)
+	-- upvalues: ValidatePropsFunction (copy), StrictInterfaceResult (copy), CryoModule (copy), config (copy), UseCollectionLayoutModule (copy), ArgCheckModule (copy), FFlagSduiComponentsUseFoundationTokens (copy), UseTokensFunction (copy), UseDesignTokensFunction (copy), UseCollectionSizeBindingsModule (copy), ReactModule (copy), FFlagLuaAppRfyRevealRows (copy), FFlagSduiCollectionGridRevealRows (copy), CollectionHeaderModule (copy), FFlagLuaAppSortHeaderAnchorTag (copy), FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint (copy), GridOfCollectionItemsModule (copy)
 	ValidatePropsFunction(StrictInterfaceResult, p1)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local SideMargin: number = JoinResult.sideMargin
 	local UseCollectionLayoutModuleResult = UseCollectionLayoutModule(JoinResult.collectionItemSize)
 	local NumColumns = p1.numColumns or UseCollectionLayoutModuleResult.itemsPerRow

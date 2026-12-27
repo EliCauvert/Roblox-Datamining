@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
 local ConnectImageLoadedModule = require(script.Parent.connectImageLoaded)
 local FFlagAXBackgroundImageOnLoaded = require(Parent.AvatarExperienceFlags).FFlagAXBackgroundImageOnLoaded
-local Data = {
+local config = {
 	resourceIdentifier = "",
 	anchorPoint = Vector2.new(0.5, 0.5),
 	color = Color3.fromRGB(255, 255, 255),
@@ -15,8 +12,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: DashModule (copy), Data (copy), FFlagAXBackgroundImageOnLoaded (copy), ReactModule (copy), ConnectImageLoadedModule (copy)
-	local JoinResult = DashModule.join(Data, p1)
+	-- upvalues: DashModule (copy), config (copy), FFlagAXBackgroundImageOnLoaded (copy), ReactModule (copy), ConnectImageLoadedModule (copy)
+	local JoinResult = DashModule.join(config, p1)
 	local UseResult = nil
 	
 	if FFlagAXBackgroundImageOnLoaded then
@@ -31,6 +28,8 @@ return function(p1)
 			end
 			if p2 and OnLoaded and ResourceIdentifier ~= "" then
 				UseRefResult.current = ConnectImageLoadedModule(p2, OnLoaded)
+				
+				return
 			end
 		end, { OnLoaded, ResourceIdentifier })
 	end

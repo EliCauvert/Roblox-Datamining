@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -16,28 +13,28 @@ local PopoverSide = FoundationModule.Enums.PopoverSide
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local FIntUnpublishedPlaytestModeTooltipDisplayLimit = SharedFlagsModule.FIntUnpublishedPlaytestModeTooltipDisplayLimit
 
-local function getCanShow(AnchorRef): boolean --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: FIntUnpublishedPlaytestModeTooltipDisplayLimit (copy), BuildModeLaunchModule (copy), BuildAppStorageModule (copy)
-	return FIntUnpublishedPlaytestModeTooltipDisplayLimit > 0 and (BuildModeLaunchModule:hasBuildMode() and (BuildAppStorageModule.getUnpublishedPlaytestModeTooltipDisplayCount() < FIntUnpublishedPlaytestModeTooltipDisplayLimit and (AnchorRef ~= nil and AnchorRef.current ~= nil)))
+	return FIntUnpublishedPlaytestModeTooltipDisplayLimit > 0 and (BuildModeLaunchModule:hasBuildMode() and (BuildAppStorageModule.getUnpublishedPlaytestModeTooltipDisplayCount() < FIntUnpublishedPlaytestModeTooltipDisplayLimit and (p1 ~= nil and p1.current ~= nil)))
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), FIntUnpublishedPlaytestModeTooltipDisplayLimit (copy), BuildModeLaunchModule (copy), BuildAppStorageModule (copy), OverlayProvider (copy), EducationalTooltip (copy), PopoverSide (copy), PopoverAlign (copy), getCanShow (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), FIntUnpublishedPlaytestModeTooltipDisplayLimit (copy), BuildModeLaunchModule (copy), BuildAppStorageModule (copy), OverlayProvider (copy), EducationalTooltip (copy), PopoverSide (copy), PopoverAlign (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		description = LocalizationStringsModule.UNPUBLISHED_PLAYTEST_MODE_TOOLTIP_DESCRIPTION,
 		title = LocalizationStringsModule.UNPUBLISHED_PLAYTEST_MODE_TOOLTIP_TITLE
 	})
 	local AnchorRef = p1.anchorRef
-	local UseStateResult, UseStateResult2 = ReactModule.useState(getCanShow(AnchorRef))
+	local UseStateResult, UseStateResult2 = ReactModule.useState(FIntUnpublishedPlaytestModeTooltipDisplayLimit > 0 and (BuildModeLaunchModule:hasBuildMode() and (BuildAppStorageModule.getUnpublishedPlaytestModeTooltipDisplayCount() < FIntUnpublishedPlaytestModeTooltipDisplayLimit and (AnchorRef ~= nil and AnchorRef.current ~= nil))))
 	local UseRefResult = ReactModule.useRef(false)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(false)
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2 (copy), p1 (copy), FIntUnpublishedPlaytestModeTooltipDisplayLimit (upval), BuildModeLaunchModule (upval), BuildAppStorageModule (upval), getCanShow (upval)
+		-- upvalues: UseStateResult2 (copy), p1 (copy), FIntUnpublishedPlaytestModeTooltipDisplayLimit (upval), BuildModeLaunchModule (upval), BuildAppStorageModule (upval)
 		local AnchorRef = p1.anchorRef
-		UseStateResult2(getCanShow(AnchorRef))
+		UseStateResult2(FIntUnpublishedPlaytestModeTooltipDisplayLimit > 0 and (BuildModeLaunchModule:hasBuildMode() and (BuildAppStorageModule.getUnpublishedPlaytestModeTooltipDisplayCount() < FIntUnpublishedPlaytestModeTooltipDisplayLimit and (AnchorRef ~= nil and AnchorRef.current ~= nil))))
 	end, { p1.anchorRef })
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult (copy), UseRefResult (copy), BuildAppStorageModule (upval)
@@ -47,22 +44,18 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UseStateResult })
 	
-	if UseStateResult then
-		return ReactModule.createElement(OverlayProvider, nil, {
-			Tooltip = ReactModule.createElement(EducationalTooltip, {
-				testId = "unpublished-playtest-mode-tooltip",
-				anchorRef = p1.anchorRef,
-				title = UseLocalizationResult.title,
-				text = UseLocalizationResult.description,
-				side = PopoverSide.Bottom,
-				align = PopoverAlign.Start,
-				isOpen = UseStateResult,
-				onClose = UseResult,
-				onPressedOutside = UseResult,
-				Visible = p1.isVisible
-			})
+	return if UseStateResult then ReactModule.createElement(OverlayProvider, nil, {
+		Tooltip = ReactModule.createElement(EducationalTooltip, {
+			testId = "unpublished-playtest-mode-tooltip",
+			anchorRef = p1.anchorRef,
+			title = UseLocalizationResult.title,
+			text = UseLocalizationResult.description,
+			side = PopoverSide.Bottom,
+			align = PopoverAlign.Start,
+			isOpen = UseStateResult,
+			onClose = UseResult,
+			onPressedOutside = UseResult,
+			Visible = p1.isVisible
 		})
-	else
-		return nil
-	end
+	}) else nil
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local DebugMyStatsExperienceAgentSpec = game:DefineFastFlag("DebugMyStatsExperienceAgentSpec", false)
+﻿local DebugMyStatsExperienceAgentSpec = game:DefineFastFlag("DebugMyStatsExperienceAgentSpec", false)
 local Parent = script:FindFirstAncestor("DataHydration").Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.Types.acpSession)
@@ -11,11 +8,11 @@ local FFlagBuildExperienceAdvancedPreviewSpecs = SharedFlagsModule.FFlagBuildExp
 local CreateSessionScopedSignal = if FFlagDataHydrationAccountReset and DebugMyStatsExperienceAgentSpec then require(Parent.SignalsUtils).createSessionScopedSignal else SignalsModule.createSignal
 local SessionScopedSignal, SessionScopedSignal2 = CreateSessionScopedSignal({})
 local SessionScopedSignal1, SessionScopedSignal2_1 = CreateSessionScopedSignal({})
-local T = {}
+local t = {}
 
 local function v13(_)
-	-- upvalues: T (copy)
-	return T
+	-- upvalues: t (copy)
+	return t
 end
 
 local function v14(_) end
@@ -47,7 +44,7 @@ local function writeDisplay(Key, p1, p2, SpecName)
 	SessionScopedSignal2(Copy)
 end
 
-local function setPendingFlag(Key, p1)
+local function _(Key, p1)
 	-- upvalues: SessionScopedSignal1 (copy), SessionScopedSignal2_1 (copy)
 	if (Key ~= nil and SessionScopedSignal1(false)[Key] == true) == p1 then return end
 	local Copy = table.clone(SessionScopedSignal1(false))
@@ -100,6 +97,8 @@ return {
 			local Copy1 = table.clone(SessionScopedSignal1(false))
 			Copy1[Key] = true
 			SessionScopedSignal2_1(Copy1)
+			
+			return
 		end
 	end,
 	getInternalSelection = function(p1, p2)
@@ -155,12 +154,16 @@ return {
 			local Copy = table.clone(SessionScopedSignal1(false))
 			Copy[Key] = true
 			SessionScopedSignal2_1(Copy)
+			
+			return
 		end
 	end,
 	hydrate = function(p1, p2, p3)
 		-- upvalues: SessionScopedSignal1 (copy), v13 (ref), writeDisplay (copy)
 		if p1 ~= nil and ((p1 == nil or SessionScopedSignal1(false)[p1] ~= true) and v13(false)[p1] == nil) then
 			writeDisplay(p1, p2, p3)
+			
+			return
 		end
 	end,
 	clear = function(Key)
@@ -186,6 +189,8 @@ return {
 			local Copy = table.clone(SessionScopedSignal1(false))
 			Copy[Key] = nil
 			SessionScopedSignal2_1(Copy)
+			
+			return
 		end
 	end,
 	move = function(Key, Key1)
@@ -221,14 +226,18 @@ return {
 	getExperiment = function(p1)
 		-- upvalues: getState (copy), FFlagBuildExperienceAdvancedPreviewSpecs (copy), v13 (ref), DebugMyStatsExperienceAgentSpec (copy), buildPromptPayload (copy)
 		local State = getState(p1, nil)
-		local Enabled: boolean = FFlagBuildExperienceAdvancedPreviewSpecs and (State.specName == "build-on-mobile-advanced" and v13(false)[p1] ~= false)
+		local v1: boolean = FFlagBuildExperienceAdvancedPreviewSpecs and (State.specName == "build-on-mobile-advanced" and v13(false)[p1] ~= false)
 		
-		return if DebugMyStatsExperienceAgentSpec and (State.specVersion ~= nil or Enabled) then buildPromptPayload(p1) else nil
+		return if DebugMyStatsExperienceAgentSpec and (State.specVersion ~= nil or v1) then buildPromptPayload(p1) else nil
 	end,
 	getPromptExperiment = function(p1)
 		-- upvalues: getState (copy), DebugMyStatsExperienceAgentSpec (copy), SessionScopedSignal1 (copy), buildPromptPayload (copy)
 		local State = getState(p1, nil)
 		
-		return if DebugMyStatsExperienceAgentSpec and (p1 ~= nil and SessionScopedSignal1(false)[p1] == true and State.isSet) then buildPromptPayload(p1) else nil
+		if DebugMyStatsExperienceAgentSpec and (p1 ~= nil and SessionScopedSignal1(false)[p1] == true and State.isSet) then
+			return (buildPromptPayload(p1))
+		else
+			return nil
+		end
 	end
 }

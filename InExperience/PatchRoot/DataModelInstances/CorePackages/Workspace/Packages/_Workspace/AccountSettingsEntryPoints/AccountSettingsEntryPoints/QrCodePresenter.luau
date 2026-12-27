@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
@@ -49,17 +46,17 @@ return {
 		-- upvalues: v1 (ref), hide (copy), GuiService (copy), FFlagAccountSettingsQrDialogFocusNavigation (copy), v2 (ref), Parent (copy), CoreGui (copy), ReactRobloxModule (copy), ReactModule (copy), FoundationModule (copy), Parent1 (copy)
 		local v3 = v1
 		hide()
-		local Data = {
+		local config = {
 			onClosed = OnClosed,
 			previousSelection = if v3 and v3.host then v3.previousSelection else GuiService.SelectedCoreObject
 		}
-		v1 = Data
+		v1 = config
 		
 		local function requestClose()
-			-- upvalues: v1 (upval), Data (copy), hide (upval)
+			-- upvalues: v1 (upval), config (copy), hide (upval)
 			task.defer(function()
-				-- upvalues: v1 (upval), Data (upval), hide (upval)
-				if v1 == Data then
+				-- upvalues: v1 (upval), config (upval), hide (upval)
+				if v1 == config then
 					hide()
 				end
 			end)
@@ -67,24 +64,23 @@ return {
 		
 		if FFlagAccountSettingsQrDialogFocusNavigation and v2 then
 			local Callback: (any) -> () = v2
-			Data.host = Callback
+			config.host = Callback
 			Callback({
 				page = Page,
 				onClose = requestClose,
-				previousSelection = Data.previousSelection
+				previousSelection = config.previousSelection
 			})
 			
 			return
 		end
-		local AccountSettingsQrDialogModule = require(Parent.AccountSettingsQrDialog)
 		local AccountSettingsQrCode = Instance.new("Folder")
 		AccountSettingsQrCode.Name = "AccountSettingsQrCode"
 		AccountSettingsQrCode.Parent = CoreGui
-		Data.container = AccountSettingsQrCode
+		config.container = AccountSettingsQrCode
 		local Root = ReactRobloxModule.createRoot(AccountSettingsQrCode)
-		Data.root = Root
+		config.root = Root
 		local Element = ReactModule.createElement(FoundationModule.FoundationProvider, { colorMode = FoundationModule.Enums.ColorMode.Dark }, {
-			QrDialog = ReactModule.createElement(AccountSettingsQrDialogModule, { page = Page, onClose = requestClose })
+			QrDialog = ReactModule.createElement(require(Parent.AccountSettingsQrDialog), { page = Page, onClose = requestClose })
 		})
 		
 		if FFlagAccountSettingsQrDialogFocusNavigation then
@@ -92,7 +88,7 @@ return {
 			local FocusNavigationUtilsModule = require(Parent1.FocusNavigationUtils)
 			local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 			
-			function Data.teardownFocusNavigation()
+			function config.teardownFocusNavigation()
 				-- upvalues: NewResult (copy)
 				NewResult:teardown()
 			end
@@ -100,6 +96,8 @@ return {
 			Root:render(ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
 				FocusRegistry = ReactModule.createElement(FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.Provider, nil, { Foundation = Element })
 			}))
+			
+			return
 		else
 			Root:render(Element)
 		end

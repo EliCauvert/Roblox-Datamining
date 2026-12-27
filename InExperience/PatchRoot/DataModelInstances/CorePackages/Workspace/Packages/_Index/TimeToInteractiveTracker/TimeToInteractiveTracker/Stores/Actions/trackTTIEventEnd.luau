@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
+﻿local TimeToInteractiveTracker = script:FindFirstAncestor("TimeToInteractiveTracker")
 local Parent = TimeToInteractiveTracker.Parent
 local NewResult = require(TimeToInteractiveTracker.Logger):new(script.Name)
 local _ = require(script.Parent.Parent.types)
@@ -15,15 +12,15 @@ local FFlagTTIEventStreamPlaySessionContext = require(Parent.SharedFlags).FFlagT
 
 return function(Callback, p1)
 	-- upvalues: FFlagLuaAppNavTTIMeasurementV2 (copy), NewResult (copy), NowModule (copy), FFlagTTIEventStreamPlaySessionContext (copy), UtilModule (copy), SendTTIStatAtFirstFrameModule (copy), SendTTIStatModule (copy), BuildTTIStatArgsModule (copy)
-	local function endEvent(StatName, p2, p3)
+	local function _(StatName, p2, p3)
 		-- upvalues: Callback (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (copy), NewResult (upval), NowModule (upval), FFlagTTIEventStreamPlaySessionContext (upval), UtilModule (upval), SendTTIStatAtFirstFrameModule (upval), SendTTIStatModule (upval), BuildTTIStatArgsModule (upval)
 		local v1 = nil
-		local Data = nil
+		local Config = nil
 		local IsNotSent = false
 		local NoP2 = not p2 or p2.cleanupAfterSend == nil or p2.cleanupAfterSend
 		local SamplingRateOverride = if p2 then p2.samplingRateOverride else nil
 		Callback(function(Tbl)
-			-- upvalues: StatName (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (upval), NewResult (upval), NowModule (upval), IsNotSent (ref), v1 (ref), Data (ref), SamplingRateOverride (copy), FFlagTTIEventStreamPlaySessionContext (upval), p2 (copy), NoP2 (copy), UtilModule (upval)
+			-- upvalues: StatName (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (upval), NewResult (upval), NowModule (upval), IsNotSent (ref), v1 (ref), Config (ref), SamplingRateOverride (copy), FFlagTTIEventStreamPlaySessionContext (upval), p2 (copy), NoP2 (copy), UtilModule (upval)
 			local Entry = Tbl[StatName]
 			
 			if Entry ~= nil then
@@ -38,7 +35,7 @@ return function(Callback, p1)
 				
 				if IsNotSent then
 					v1 = EndTime
-					Data = {
+					Config = {
 						statName = StatName,
 						startTime = Entry.startTime,
 						metaData = Entry.metadata,
@@ -75,23 +72,25 @@ return function(Callback, p1)
 			end
 		end)
 		
-		if Data == nil or v1 == nil then return end
+		if Config == nil or v1 == nil then return end
 		if p3 then
-			SendTTIStatAtFirstFrameModule(Data, if NoP2 then nil else Callback)
+			SendTTIStatAtFirstFrameModule(Config, if NoP2 then nil else Callback)
+			
+			return
 		else
-			SendTTIStatModule(BuildTTIStatArgsModule(Data, v1))
+			SendTTIStatModule(BuildTTIStatArgsModule(Config, v1))
 		end
 	end
 	
 	return function(StatName, p4)
 		-- upvalues: Callback (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (copy), NewResult (upval), NowModule (upval), FFlagTTIEventStreamPlaySessionContext (upval), UtilModule (upval), SendTTIStatModule (upval), BuildTTIStatArgsModule (upval)
 		local v2 = nil
-		local Data = nil
+		local Config = nil
 		local IsNotSent = false
 		local NoP5 = not p4 or p4.cleanupAfterSend == nil or p4.cleanupAfterSend
 		local SamplingRateOverride = if p4 then p4.samplingRateOverride else nil
 		Callback(function(Tbl)
-			-- upvalues: StatName (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (upval), NewResult (upval), NowModule (upval), IsNotSent (ref), v2 (ref), Data (ref), SamplingRateOverride (copy), FFlagTTIEventStreamPlaySessionContext (upval), p4 (copy), NoP5 (copy), UtilModule (upval)
+			-- upvalues: StatName (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (upval), NewResult (upval), NowModule (upval), IsNotSent (ref), v2 (ref), Config (ref), SamplingRateOverride (copy), FFlagTTIEventStreamPlaySessionContext (upval), p4 (copy), NoP5 (copy), UtilModule (upval)
 			local Entry = Tbl[StatName]
 			
 			if Entry ~= nil then
@@ -106,7 +105,7 @@ return function(Callback, p1)
 				
 				if IsNotSent then
 					v2 = EndTime
-					Data = {
+					Config = {
 						statName = StatName,
 						startTime = Entry.startTime,
 						metaData = Entry.metadata,
@@ -143,18 +142,20 @@ return function(Callback, p1)
 			end
 		end)
 		
-		if Data ~= nil and v2 ~= nil then
-			SendTTIStatModule(BuildTTIStatArgsModule(Data, v2))
+		if Config ~= nil and v2 ~= nil then
+			SendTTIStatModule(BuildTTIStatArgsModule(Config, v2))
+			
+			return
 		end
 	end, function(StatName, p5)
 		-- upvalues: Callback (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (copy), NewResult (upval), NowModule (upval), FFlagTTIEventStreamPlaySessionContext (upval), UtilModule (upval), SendTTIStatAtFirstFrameModule (upval)
 		local v3 = nil
-		local Data = nil
+		local Config = nil
 		local IsNotSent = false
 		local NoP7 = not p5 or p5.cleanupAfterSend == nil or p5.cleanupAfterSend
 		local SamplingRateOverride = if p5 then p5.samplingRateOverride else nil
 		Callback(function(Tbl)
-			-- upvalues: StatName (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (upval), NewResult (upval), NowModule (upval), IsNotSent (ref), v3 (ref), Data (ref), SamplingRateOverride (copy), FFlagTTIEventStreamPlaySessionContext (upval), p5 (copy), NoP7 (copy), UtilModule (upval)
+			-- upvalues: StatName (copy), FFlagLuaAppNavTTIMeasurementV2 (upval), p1 (upval), NewResult (upval), NowModule (upval), IsNotSent (ref), v3 (ref), Config (ref), SamplingRateOverride (copy), FFlagTTIEventStreamPlaySessionContext (upval), p5 (copy), NoP7 (copy), UtilModule (upval)
 			local Entry = Tbl[StatName]
 			
 			if Entry ~= nil then
@@ -169,7 +170,7 @@ return function(Callback, p1)
 				
 				if IsNotSent then
 					v3 = EndTime
-					Data = {
+					Config = {
 						statName = StatName,
 						startTime = Entry.startTime,
 						metaData = Entry.metadata,
@@ -206,8 +207,10 @@ return function(Callback, p1)
 			end
 		end)
 		
-		if Data ~= nil and v3 ~= nil then
-			SendTTIStatAtFirstFrameModule(Data, if NoP7 then nil else Callback)
+		if Config ~= nil and v3 ~= nil then
+			SendTTIStatAtFirstFrameModule(Config, if NoP7 then nil else Callback)
+			
+			return
 		end
 	end
 end

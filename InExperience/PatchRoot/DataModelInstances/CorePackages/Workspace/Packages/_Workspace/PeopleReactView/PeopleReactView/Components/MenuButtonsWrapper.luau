@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script:FindFirstAncestor("PeopleReactView").Parent
-local FoundationModule = require(Parent.Foundation)
+﻿local Parent = script:FindFirstAncestor("PeopleReactView").Parent
 local ReactModule = require(Parent.React)
 local PeopleServiceModule = require(Parent.PeopleService)
 local SignalsReactModule = require(Parent.SignalsReact)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local MenuButtonsModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui"):WaitForChild("Modules"):WaitForChild("Settings"):WaitForChild("Components"):WaitForChild("MenuButtons"):WaitForChild("MenuButtons"))
 
@@ -21,28 +17,20 @@ return function()
 		-- upvalues: UseMemoResult (copy)
 		local HubRefResult = UseMemoResult.hubRef()
 		
-		if HubRefResult then
-			return HubRefResult:GetExperienceControlStore()
-		else
-			return nil
-		end
+		return if HubRefResult then HubRefResult:GetExperienceControlStore() else nil
 	end, {})
 	
-	if UseMemoResult1 and UseSignalStateResult then
-		return ReactModule.createElement(View, { LayoutOrder = -1, tag = "size-full-1000" }, {
-			MenuButtonsContainer = ReactModule.createElement(MenuButtonsModule, {
-				onLeaveGame = UseMemoResult1.onLeaveGame,
-				onRespawn = UseMemoResult1.onRespawn,
-				onResume = UseMemoResult1.onResume,
-				setAddMenuKeyBindings = function() end,
-				setRemoveMenuKeyBindings = function() end,
-				getVisibility = function(): boolean
-					return true
-				end,
-				getCanRespawn = UseMemoResult1.getCanRespawn
-			})
+	return if UseMemoResult1 and UseSignalStateResult then ReactModule.createElement(View, { LayoutOrder = -1, tag = "size-full-1000" }, {
+		MenuButtonsContainer = ReactModule.createElement(MenuButtonsModule, {
+			onLeaveGame = UseMemoResult1.onLeaveGame,
+			onRespawn = UseMemoResult1.onRespawn,
+			onResume = UseMemoResult1.onResume,
+			setAddMenuKeyBindings = function() end,
+			setRemoveMenuKeyBindings = function() end,
+			getVisibility = function(): boolean
+				return true
+			end,
+			getCanRespawn = UseMemoResult1.getCanRespawn
 		})
-	else
-		return nil
-	end
+	}) else nil
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local _ = require(Parent.Otter)
 local ReactModule = require(Parent.React)
@@ -27,7 +24,7 @@ return function(Current, p1, p2, p3, p4)
 	local UseRefResult3 = ReactModule.useRef(nil)
 	local UseRefResult4 = ReactModule.useRef(nil)
 	
-	local function resetTransitionState(p5)
+	local function _(p5)
 		-- upvalues: UseRefResult3 (copy), UseRefResult1 (copy), UseRefResult2 (copy)
 		if UseRefResult3.current then
 			task.cancel(UseRefResult3.current)
@@ -88,12 +85,12 @@ return function(Current, p1, p2, p3, p4)
 		else
 			UseRefResult2.current = false
 			UseResult()
-			local Data = {
+			local config = {
 				easingStyle = Enum.EasingStyle.Linear,
 				duration = Time100
 			}
-			UseAnimatedBindingResult2(ReactOtterModule.ease(XDelta, Data))
-			UseAnimatedBindingResult2_1(ReactOtterModule.ease(X, Data))
+			UseAnimatedBindingResult2(ReactOtterModule.ease(XDelta, config))
+			UseAnimatedBindingResult2_1(ReactOtterModule.ease(X, config))
 		end
 		UseBindingResult2(Y)
 		UseBindingResult2_1(true)

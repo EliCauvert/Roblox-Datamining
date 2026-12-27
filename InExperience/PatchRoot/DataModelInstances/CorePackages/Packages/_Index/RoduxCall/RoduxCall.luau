@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local ActionsModule = require(script.Actions)
+﻿local ActionsModule = require(script.Actions)
 local EnumsModule = require(script.Enums)
 local ReducersModule = require(script.Reducers)
 local ModelsModule = require(script.Models)

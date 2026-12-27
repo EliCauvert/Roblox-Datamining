@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local ServiceModule = require(Chrome.Service)
 local ConstantsModule = require(Chrome.ChromeShared.Unibar.Constants)
 local UseMappedSignalFunction = require(game:GetService("CorePackages").Workspace.Packages.Chrome).Hooks.useMappedSignal

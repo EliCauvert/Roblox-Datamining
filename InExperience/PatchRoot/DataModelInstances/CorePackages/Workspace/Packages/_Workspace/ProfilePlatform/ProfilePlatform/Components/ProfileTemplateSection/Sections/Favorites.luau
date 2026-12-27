@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local DataHydrationModule = require(ProfilePlatform.Parent.DataHydration)
 local _ = require(ProfilePlatform.Components.ProfileTemplateSection.Types)
 
@@ -15,20 +12,20 @@ return {
 			return nil
 		end
 		local Experiences1 = {}
-		local Universe_ids = {}
+		local List = {}
 		
-		for _, Experience in Experiences do
-			if Experience.universeId then
-				local Text = tostring(Experience.universeId)
+		for _, experience in Experiences do
+			if experience.universeId then
+				local Text = tostring(experience.universeId)
 				table.insert(Experiences1, { universe_id = Text })
-				table.insert(Universe_ids, Text)
+				table.insert(List, Text)
 			end
 		end
 		if #Experiences1 == 0 then
 			return nil
 		else
-			DataHydrationModule.Game.getGameInfoStore(false).getAndFetchGameInfos(Universe_ids)
-			DataHydrationModule.Game.getVotesStore(false).getAndFetchVotes(Universe_ids)
+			DataHydrationModule.Game.getGameInfoStore(false).getAndFetchGameInfos(List)
+			DataHydrationModule.Game.getVotesStore(false).getAndFetchVotes(List)
 			
 			return { experiences = Experiences1 }
 		end

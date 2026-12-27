@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Parent = AvatarExperienceAnalytics.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -38,32 +35,33 @@ return function(p1)
 		local AvatarScreenProperty = AvatarScreenProperties[UseAvatarRouteResult.opaque.name]
 		local Flag: boolean? = nil
 		
-		for i, Attribute in VisibleInstance:GetAttributes() do
+		for i, attribute in VisibleInstance:GetAttributes() do
 			if UnifiedEventLoggingUtilsModule.isUnifiedLoggingAttribute(i) and UnifiedEventLoggingUtilsModule.getUnifiedLoggingFieldName(i) == "action" then
-				if Attribute == UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.WIDGET_IMPRESSION then
+				if attribute == UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.WIDGET_IMPRESSION then
 					Flag = true
 				end
-				if Attribute == UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.PURCHASE_ATTEMPT or Attribute == UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.UI_ELEMENT_CLICK then return end
+				if attribute == UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.PURCHASE_ATTEMPT or attribute == UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.UI_ELEMENT_CLICK then return end
 			end
 		end
 		if FFlagAXUnifiedImpressionsOnThumbnail then
 			local AvatarScreenProperty1 = AvatarScreenProperties[p1 or UseAvatarRouteResult.opaque.name]
-			local Data = {
+			local config = {
 				action = if Flag then UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.WIDGET_IMPRESSION else UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.ITEM_IMPRESSION,
 				keyword = UseSelectorSignalResult(false)
 			}
 			
 			if VisibleInstance:GetAttribute(UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "surface") == nil then
-				Data.surface = if AvatarScreenProperty1 and AvatarScreenProperty1.analyticsData then AvatarScreenProperty1.analyticsData.unifiedLoggingSurface else nil
+				config.surface = if AvatarScreenProperty1 and AvatarScreenProperty1.analyticsData then AvatarScreenProperty1.analyticsData.unifiedLoggingSurface else nil
 			end
-			if (Data.surface or VisibleInstance:GetAttribute(UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "surface")) ~= UnifiedLoggingSurface.SEARCH_RESULTS then
-				Data.keyword = nil
+			if (config.surface or VisibleInstance:GetAttribute(UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "surface")) ~= UnifiedLoggingSurface.SEARCH_RESULTS then
+				config.keyword = nil
 			end
-			local JoinResult = CryoModule.Dictionary.join(if FFlagAXUnifiedEventStrictPayloads then MapAnalyticsMetadataFieldsModule(UseSelectorSignalResult1(false), true) else UseSelectorSignalResult1(false), { selectedItemIndex = CryoModule.None })
-			SendUnifiedEventLogForInstanceModule(VisibleInstance, CryoModule.Dictionary.union(JoinResult, Data), {
+			SendUnifiedEventLogForInstanceModule(VisibleInstance, CryoModule.Dictionary.union(CryoModule.Dictionary.join(if FFlagAXUnifiedEventStrictPayloads then MapAnalyticsMetadataFieldsModule(UseSelectorSignalResult1(false), true) else UseSelectorSignalResult1(false), { selectedItemIndex = CryoModule.None }), config), {
 				includeScreenSize = true,
 				includeElementSizeAndPosition = true
 			})
+			
+			return
 		elseif FFlagAXUnifiedEventStrictPayloads then
 			SendUnifiedEventLogForInstanceModule(VisibleInstance, CryoModule.Dictionary.join(MapAnalyticsMetadataFieldsModule(UseSelectorSignalResult1(false), true), {
 				action = if Flag then UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.WIDGET_IMPRESSION else UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.ITEM_IMPRESSION,
@@ -73,6 +71,8 @@ return function(p1)
 				includeScreenSize = true,
 				includeElementSizeAndPosition = true
 			})
+			
+			return
 		else
 			SendUnifiedEventLogForInstanceModule(VisibleInstance, CryoModule.Dictionary.join(UseSelectorSignalResult1(false), {
 				action = if Flag then UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.WIDGET_IMPRESSION else UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.ITEM_IMPRESSION,

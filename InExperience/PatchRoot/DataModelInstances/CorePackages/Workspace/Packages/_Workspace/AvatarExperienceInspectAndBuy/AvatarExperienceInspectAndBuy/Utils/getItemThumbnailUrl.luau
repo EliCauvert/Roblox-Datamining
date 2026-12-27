@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
-local AvatarExperienceModelModule = require(AvatarExperienceInspectAndBuy.Parent.AvatarExperienceModel)
+﻿local AvatarExperienceInspectAndBuy = script:FindFirstAncestor("AvatarExperienceInspectAndBuy")
 local _ = require(AvatarExperienceInspectAndBuy.Types)
-local ItemTypeEnum = AvatarExperienceModelModule.Enums.ItemTypeEnum
+local ItemTypeEnum = require(AvatarExperienceInspectAndBuy.Parent.AvatarExperienceModel).Enums.ItemTypeEnum
 
 return function(p1)
 	-- upvalues: ItemTypeEnum (copy)

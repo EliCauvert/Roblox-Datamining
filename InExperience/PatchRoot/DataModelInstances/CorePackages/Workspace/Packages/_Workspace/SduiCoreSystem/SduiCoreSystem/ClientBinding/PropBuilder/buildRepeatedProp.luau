@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local FFlagSduiErrorPaths = require(Parent.SharedFlags).FFlagSduiErrorPaths
 local SignalsModule = require(Parent.Signals)
@@ -72,7 +69,7 @@ local function buildRepeatedProp(p1, p2, p3, p4, p5, p6, p7)
 				if Success then
 					return { data = Result }
 				end
-				local Data = {
+				local config = {
 					message = `Failed to build array_map: {SduiParseHelpersModule.stringifyValue(Result)}`,
 					name = p5.debugName,
 					componentType = CurrentComponentType,
@@ -80,9 +77,9 @@ local function buildRepeatedProp(p1, p2, p3, p4, p5, p6, p7)
 				}
 				
 				if FFlagSduiErrorPaths then
-					AddSduiErrorContextFieldsModule(Data, p5.errorContext)
+					AddSduiErrorContextFieldsModule(config, p5.errorContext)
 				end
-				SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, Data, p5.appPage)
+				SduiLoggerModule.reportError(SduiErrorsModule.SduiErrorType.FailedToParseProp, config, p5.appPage)
 				
 				return { data = {} }
 			end, TutilsModule.shallowEqual), PropResultCategory.PropSignal

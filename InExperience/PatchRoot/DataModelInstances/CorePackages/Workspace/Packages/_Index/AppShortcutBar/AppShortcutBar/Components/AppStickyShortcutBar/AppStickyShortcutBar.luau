@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local AppShortcutBar = script:FindFirstAncestor("AppShortcutBar")
+﻿local AppShortcutBar = script:FindFirstAncestor("AppShortcutBar")
 local Parent = AppShortcutBar.Parent
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ResponsiveModule = require(Parent.Responsive)
 local DisplayModule = require(Parent.Display)
-local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseFocusedTextBoxFunction = FocusNavigationUtilsModule.useFocusedTextBox
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
@@ -51,18 +47,8 @@ function AppStickyShortcutBar(p1)
 			bottom = math.ceil(UseSignalStateResult.bottom)
 		}
 	end
-	local IsLoggedInMatch = nil
-	
-	if DisallowStickyShortcutBarOnNotLoggedIn then
-		if FFlagUseSignalsForAuthenticationStatus then
-			local Callback = UseSignalStateFunction
-			local GetStatus = GetAuthenticationStatusStore(false).getStatus
-			IsLoggedInMatch = Callback(GetStatus) == LoginStatus.LOGGED_IN
-		else
-			IsLoggedInMatch = UseSelectorFunction(selectUserLoggedIn)
-		end
-	end
-	local NoUseIsStickyShortcutBarEnabledResult = if not p1.items then if FFlagEnableStickyShortcutBarOnAllPlatforms then not UseIsStickyShortcutBarEnabledResult else not p1.items elseif FFlagEnableStickyShortcutBarOnAllPlatforms then not UseIsStickyShortcutBarEnabledResult else #p1.items == 0 or (#p1.items == 1 and p1.items[1].eventName == FocusNavigationEventNameEnum.NavigateBack or (UseFocusedTextBoxResult or DisallowStickyShortcutBarOnNotLoggedIn and not IsLoggedInMatch))
+	local IsUseSignalStateResultMatch = if DisallowStickyShortcutBarOnNotLoggedIn then if FFlagUseSignalsForAuthenticationStatus then UseSignalStateFunction(GetAuthenticationStatusStore(false).getStatus) == LoginStatus.LOGGED_IN else UseSelectorFunction(selectUserLoggedIn) else nil
+	local NoUseIsStickyShortcutBarEnabledResult = if not p1.items then if FFlagEnableStickyShortcutBarOnAllPlatforms then not UseIsStickyShortcutBarEnabledResult else not p1.items elseif FFlagEnableStickyShortcutBarOnAllPlatforms then not UseIsStickyShortcutBarEnabledResult else #p1.items == 0 or (#p1.items == 1 and p1.items[1].eventName == FocusNavigationEventNameEnum.NavigateBack or (UseFocusedTextBoxResult or DisallowStickyShortcutBarOnNotLoggedIn and not IsUseSignalStateResultMatch))
 	ReactModule.useEffect(function()
 		-- upvalues: ShortcutBarStatusStoreModule (copy), NoUseIsStickyShortcutBarEnabledResult (ref)
 		ShortcutBarStatusStoreModule.setShortcutBarVisible(not NoUseIsStickyShortcutBarEnabledResult)
@@ -95,7 +81,7 @@ function AppStickyShortcutBar(p1)
 		return nil
 	end
 	local Element = nil
-	local Data = {
+	local config = {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Horizontal,
@@ -107,14 +93,14 @@ function AppStickyShortcutBar(p1)
 	local Smallest: number = if IsUsePreferredInputResultMatch then math.min(#Items, 4) else #Items
 	local Count = 0
 	
-	for _, Item in Items do
-		if Count < Smallest and Item.eventName ~= FocusNavigationEventNameEnum.NavigateBack then
+	for _, item in Items do
+		if Count < Smallest and item.eventName ~= FocusNavigationEventNameEnum.NavigateBack then
 			Count += 1
 			local NewSmallest: number = if IsUsePreferredInputResultMatch then Smallest - Count + 1 else Count
-			Data["Item_" .. tostring(NewSmallest)] = ReactModule.createElement(AppShortcut, { layoutOrder = NewSmallest, item = Item })
+			config["Item_" .. tostring(NewSmallest)] = ReactModule.createElement(AppShortcut, { layoutOrder = NewSmallest, item = item })
 		end
-		if Item.eventName == FocusNavigationEventNameEnum.NavigateBack then
-			Element = ReactModule.createElement(AppShortcut, { item = Item })
+		if item.eventName == FocusNavigationEventNameEnum.NavigateBack then
+			Element = ReactModule.createElement(AppShortcut, { item = item })
 		end
 	end
 	local NoIsLeftNavVisible: boolean = FFlagEnableStickyShortcutBarOnAllPlatforms and not p1.isLeftNavVisible
@@ -163,7 +149,7 @@ function AppStickyShortcutBar(p1)
 				AnchorPoint = Vector2.new(1, 0.5),
 				Position = UDim2.fromScale(1, 0.5),
 				AutomaticSize = Enum.AutomaticSize.X
-			}, Data)
+			}, config)
 		})
 	})
 end

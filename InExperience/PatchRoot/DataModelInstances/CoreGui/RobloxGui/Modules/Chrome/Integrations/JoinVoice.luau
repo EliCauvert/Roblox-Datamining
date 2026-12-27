@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
@@ -13,11 +10,11 @@ local CommonIconModule = require(Chrome.Integrations.CommonIcon)
 local CommonFtuxTooltipModule = require(Chrome.Integrations.CommonFtuxTooltip)
 local ConstantsModule1 = require(Chrome.ChromeShared.Unibar.Constants)
 local IsVoiceChatSupportedModule = require(Chrome.Integrations.isVoiceChatSupported)
-local VoiceJoinProgress = ConstantsModule.VOICE_JOIN_PROGRESS
+local VOICEJOINPROGRESS = ConstantsModule.VOICE_JOIN_PROGRESS
 local PromptTypeModule = require(RobloxGui.Modules.VoiceChatPrompt.PromptType)
 local ObserveCurrentContextIdFunction: (any) -> () = require(CorePackages.Workspace.Packages.CrossExperience).Utils.observeCurrentContextId
 local GetIconFunction = require(CorePackages.Workspace.Packages.VoiceChat).Utils.GetIcon
-local ContextId = require(CorePackages.Workspace.Packages.CrossExperience).Constants.AUDIO_FOCUS_MANAGEMENT.CEV.CONTEXT_ID
+local CONTEXTID = require(CorePackages.Workspace.Packages.CrossExperience).Constants.AUDIO_FOCUS_MANAGEMENT.CEV.CONTEXT_ID
 local GetFFlagIntegratePhoneUpsellJoinVoiceFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagIntegratePhoneUpsellJoinVoice
 local FFlagKeepSideSheetOpenBesideMenu = require(CorePackages.Workspace.Packages.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 local GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoice
@@ -35,7 +32,7 @@ local UnibarStyle = require(CorePackages.Workspace.Packages.Chrome).UnibarStyle
 local ChromeModule = require(CorePackages.Workspace.Packages.Chrome)
 local SideSheetOpenBehavior = ChromeModule.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromeModule.Enums.SideSheetPlacement
-local Enabled = false
+local v1 = false
 local Flag = false
 local Unavailable = ServiceModule.AvailabilitySignal.Unavailable
 
@@ -61,38 +58,36 @@ RegisterResult = ServiceModule:register({
 			local SettingsHubModule = if GetFFlagIntegratePhoneUpsellJoinVoiceFunction() then require(RobloxGui.Modules.Settings.SettingsHub) else nil
 			Default.pendingConnectionSource = ConstantsModule.VOICE_CONNECTION_SOURCE.IN_EXPERIENCE
 			Default:JoinVoice(SettingsHubModule)
+			
+			return
 		end
 	end,
 	components = {
 		Icon = function()
 			-- upvalues: FFlagTokenizeUnibarConstantsWithStyleProvider (copy), UnibarStyle (copy), ConstantsModule1 (copy), ReplaceJoinVoiceIconToMuted (copy), GetIconFunction (copy), EnableChromeJoinVoiceTooltip (copy), ReactModule (copy), FoundationModule (copy), CommonIconModule (copy), CommonFtuxTooltipModule (copy), UnibarJoinVoiceTooltipPriority (copy), JoinVoiceFtuxShowDelayMs (copy), JoinVoiceFtuxDismissDelayMs (copy), Default (copy), ConstantsModule (copy)
-			local IconSize = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_SIZE else ConstantsModule1.ICON_SIZE
+			local ICONSIZE = if FFlagTokenizeUnibarConstantsWithStyleProvider then UnibarStyle.use().ICON_SIZE else ConstantsModule1.ICON_SIZE
 			local Muted = if ReplaceJoinVoiceIconToMuted then GetIconFunction("Muted", "MicLight") else "icons/controls/publicAudioJoin"
 			
-			if EnableChromeJoinVoiceTooltip then
-				return ReactModule.createElement(FoundationModule.View, { Size = UDim2.new(0, IconSize, 0, IconSize) }, {
-					Icon = CommonIconModule(Muted),
-					Tooltip = CommonFtuxTooltipModule({
-						id = "JOIN_VOICE",
-						dismissOnOutsideInput = true,
-						headerKey = "CoreScripts.FTUX.Heading.JoinVoice",
-						bodyKey = "CoreScripts.FTUX.Label.JoinVoiceDescription",
-						priority = UnibarJoinVoiceTooltipPriority,
-						isIconVisible = getShouldShowJoinVoiceTooltip(),
-						showDelay = JoinVoiceFtuxShowDelayMs,
-						dismissDelay = JoinVoiceFtuxDismissDelayMs,
-						onDismissed = function()
+			return if EnableChromeJoinVoiceTooltip then ReactModule.createElement(FoundationModule.View, { Size = UDim2.new(0, ICONSIZE, 0, ICONSIZE) }, {
+				Icon = CommonIconModule(Muted),
+				Tooltip = CommonFtuxTooltipModule({
+					id = "JOIN_VOICE",
+					dismissOnOutsideInput = true,
+					headerKey = "CoreScripts.FTUX.Heading.JoinVoice",
+					bodyKey = "CoreScripts.FTUX.Label.JoinVoiceDescription",
+					priority = UnibarJoinVoiceTooltipPriority,
+					isIconVisible = getShouldShowJoinVoiceTooltip(),
+					showDelay = JoinVoiceFtuxShowDelayMs,
+					dismissDelay = JoinVoiceFtuxDismissDelayMs,
+					onDismissed = function()
+						-- upvalues: Default (upval), ConstantsModule (upval)
+						pcall(function()
 							-- upvalues: Default (upval), ConstantsModule (upval)
-							pcall(function()
-								-- upvalues: Default (upval), ConstantsModule (upval)
-								Default:RecordUserSeenModal(ConstantsModule.MODAL_IDS.IN_EXP_JOIN_VOICE_UPSELL)
-							end)
-						end
-					})
+							Default:RecordUserSeenModal(ConstantsModule.MODAL_IDS.IN_EXP_JOIN_VOICE_UPSELL)
+						end)
+					end
 				})
-			else
-				return (CommonIconModule(Muted))
-			end
+			}) else CommonIconModule(Muted)
 		end
 	}
 })
@@ -101,7 +96,7 @@ if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
 	return RegisterResult
 end
 local function setAvailability(Available)
-	-- upvalues: FFlagProactiveVoiceRestrictionsUFR (copy), Default (copy), RegisterResult (ref), Unavailable (ref), Enabled (ref), ServiceModule (copy)
+	-- upvalues: FFlagProactiveVoiceRestrictionsUFR (copy), Default (copy), RegisterResult (ref), Unavailable (ref), v1 (ref), ServiceModule (copy)
 	if FFlagProactiveVoiceRestrictionsUFR and Default:GetVoiceRestrictionState(false) ~= "normal" then
 		RegisterResult.availability:unavailable()
 		
@@ -109,7 +104,7 @@ local function setAvailability(Available)
 	end
 	Unavailable = Available
 	
-	if not Enabled then
+	if not v1 then
 		if Available == ServiceModule.AvailabilitySignal.Available then
 			RegisterResult.availability:available()
 			
@@ -122,18 +117,18 @@ local function setAvailability(Available)
 end
 
 local function HideOrShowJoinVoiceButton(Joined)
-	-- upvalues: FFlagProactiveVoiceRestrictionsUFR (copy), Default (copy), RegisterResult (ref), VoiceJoinProgress (copy), CheckShouldShowJoinVoiceInEvent (copy), setAvailability (copy), ServiceModule (copy), ConstantsModule (copy), PromptTypeModule (copy)
+	-- upvalues: FFlagProactiveVoiceRestrictionsUFR (copy), Default (copy), RegisterResult (ref), VOICEJOINPROGRESS (copy), CheckShouldShowJoinVoiceInEvent (copy), setAvailability (copy), ServiceModule (copy), ConstantsModule (copy), PromptTypeModule (copy)
 	if FFlagProactiveVoiceRestrictionsUFR and Default:GetVoiceRestrictionState(false) ~= "normal" then
 		RegisterResult.availability:unavailable()
 		
 		return
 	end
-	if Joined == VoiceJoinProgress.Suspended and (not CheckShouldShowJoinVoiceInEvent or Default:ShouldShowJoinVoice()) then
+	if Joined == VOICEJOINPROGRESS.Suspended and (not CheckShouldShowJoinVoiceInEvent or Default:ShouldShowJoinVoice()) then
 		setAvailability(ServiceModule.AvailabilitySignal.Available)
 		
 		return
 	end
-	if Joined == VoiceJoinProgress.Joined then
+	if Joined == VOICEJOINPROGRESS.Joined then
 		setAvailability(ServiceModule.AvailabilitySignal.Unavailable)
 		
 		if Default.inExpUpsellEntrypoint == ConstantsModule.IN_EXP_UPSELL_ENTRYPOINTS.JOIN_VOICE then
@@ -151,16 +146,18 @@ if FFlagProactiveVoiceRestrictionsUFR then
 		end
 	end)))
 end
-ObserveCurrentContextIdFunction(function(ContextId1)
-	-- upvalues: ContextId (copy), Enabled (ref), Unavailable (ref), RegisterResult (ref), setAvailability (copy)
-	local IsContextIdMatch = ContextId1 == ContextId
+ObserveCurrentContextIdFunction(function(CONTEXTID1)
+	-- upvalues: CONTEXTID (copy), v1 (ref), Unavailable (ref), RegisterResult (ref), setAvailability (copy)
+	local IsCONTEXTIDMatch = CONTEXTID1 == CONTEXTID
 	
-	if Enabled ~= IsContextIdMatch then
-		Enabled = IsContextIdMatch
+	if v1 ~= IsCONTEXTIDMatch then
+		v1 = IsCONTEXTIDMatch
 		
-		if Enabled then
+		if v1 then
 			Unavailable = RegisterResult.availability:get()
 			RegisterResult.availability:unavailable()
+			
+			return
 		else
 			setAvailability(Unavailable)
 		end

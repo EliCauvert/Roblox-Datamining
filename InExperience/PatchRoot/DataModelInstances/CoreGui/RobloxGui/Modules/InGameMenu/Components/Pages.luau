@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Images = require(CorePackages.Packages.InGameMenuDependencies).UIBlox.App.ImageSet.Images
 local FFlagCoreUiMigrateUIBloxToFoundation = require(CorePackages.Workspace.Packages.SharedFlags).FFlagCoreUiMigrateUIBloxToFoundation
 local ConstantsModule = require(script.Parent.Parent.Resources.Constants)
@@ -92,9 +89,9 @@ local PagesByIndex = {
 }
 local PagesByKey = {}
 
-for Index, Value in ipairs(PagesByIndex) do
-	Value.index = Index
-	assert(PagesByKey[Value.key] == nil, ("page key %s is duplicated"):format(Value.key))
-	PagesByKey[Value.key] = Value
+for Index, value in ipairs(PagesByIndex) do
+	value.index = Index
+	assert(PagesByKey[value.key] == nil, ("page key %s is duplicated"):format(value.key))
+	PagesByKey[value.key] = value
 end
 return { pagesByIndex = PagesByIndex, pagesByKey = PagesByKey }

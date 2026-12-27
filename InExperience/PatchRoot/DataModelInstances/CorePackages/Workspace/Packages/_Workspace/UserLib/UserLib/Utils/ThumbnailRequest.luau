@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local ConstantsModule = require(script:FindFirstAncestor("UserLib").Utils.Constants)
-local Module = {
+﻿local ConstantsModule = require(script:FindFirstAncestor("UserLib").Utils.Constants)
+local ThumbnailRequestModule = {
 	new = function()
 		-- upvalues: ConstantsModule (copy)
 		return {
@@ -12,13 +9,13 @@ local Module = {
 	end
 }
 
-function Module.fromData(ThumbnailType, ThumbnailSize)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	NewModule.thumbnailType = ThumbnailType
-	NewModule.thumbnailSize = ThumbnailSize
+function ThumbnailRequestModule.fromData(ThumbnailType, ThumbnailSize)
+	-- upvalues: ThumbnailRequestModule (copy)
+	local NewThumbnailRequest = ThumbnailRequestModule.new()
+	NewThumbnailRequest.thumbnailType = ThumbnailType
+	NewThumbnailRequest.thumbnailSize = ThumbnailSize
 	
-	return NewModule
+	return NewThumbnailRequest
 end
 
-return Module
+return ThumbnailRequestModule

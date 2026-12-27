@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
@@ -115,6 +112,8 @@ function ExtendResult.reportModalShown(p1)
 	
 	if p1.props.onAnalyticEvent then
 		Props.onAnalyticEvent("UserPurchaseFlow", (GetModalShownEventDataModule(State.analyticId, "", "BuyRobux", BuyRobuxFlowStateModule.toRawValue(Props.purchaseState))))
+		
+		return
 	end
 end
 
@@ -125,6 +124,8 @@ function ExtendResult.reportUserInput(p1, p2)
 	
 	if p1.props.onAnalyticEvent then
 		Props.onAnalyticEvent("UserPurchaseFlow", (GetUserInputEventDataModule(State.analyticId, "", "BuyRobux", BuyRobuxFlowStateModule.toRawValue(Props.purchaseState), p2)))
+		
+		return
 	end
 end
 
@@ -136,8 +137,6 @@ end
 function ExtendResult.render(p1)
 	-- upvalues: RoactModule (copy), BuyRobuxPageModule (copy), BuyRobuxFlowStateModule (copy), LoadingOverlayModule (copy)
 	local Props = p1.props
-	local State = p1.state
-	local PurchaseState = Props.purchaseState
 	local PurchaseStateToOverlayStateResult = p1:purchaseStateToOverlayState(Props.purchaseState)
 	
 	return RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
@@ -153,9 +152,9 @@ function ExtendResult.render(p1)
 				Props.purchaseRobux(p2)
 			end,
 			onPageClose = Props.onPageClose,
-			hasNativePurchaseSucceeded = PurchaseState == BuyRobuxFlowStateModule.Succeed,
+			hasNativePurchaseSucceeded = Props.purchaseState == BuyRobuxFlowStateModule.Succeed,
 			shouldAnimate = Props.shouldAnimate,
-			analyticId = State.analyticId,
+			analyticId = p1.state.analyticId,
 			onAnalyticEvent = Props.onAnalyticEvent
 		}),
 		LoadingOverlay = RoactModule.createElement(LoadingOverlayModule, {

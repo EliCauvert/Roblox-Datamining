@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("NetworkingSquads").Parent
+﻿local Parent = script:FindFirstAncestor("NetworkingSquads").Parent
 local CryoModule = require(Parent.Cryo)
 local Url = require(Parent.Http).Url
 local _ = require(script.Parent.Parent.networkingSquadTypes)

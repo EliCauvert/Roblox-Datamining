@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local _ = game:GetService("GuiService")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local _ = game:GetService("UserInputService")
@@ -11,12 +8,12 @@ local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 local Parent = script.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.Flags.GetFFlagEnableTopBarAnalytics)()
-local Module = {}
-Module.__index = Module
+local AnalyticsModule = {}
+AnalyticsModule.__index = AnalyticsModule
 
-function Module.new()
-	-- upvalues: RbxAnalyticsService (copy), Module (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), CryoModule (copy), ConstantsModule (copy)
-	local Meta = setmetatable({
+function AnalyticsModule.new()
+	-- upvalues: RbxAnalyticsService (copy), AnalyticsModule (copy), RbxAnalyticsServiceExposePlaySessionIdEngineFeature (copy), CryoModule (copy), ConstantsModule (copy)
+	local self = setmetatable({
 		_target = "client",
 		_context = "topbar",
 		_defaultProps = {
@@ -24,65 +21,64 @@ function Module.new()
 			placeid = tostring(game.PlaceId),
 			sessionid = RbxAnalyticsService:GetSessionId()
 		}
-	}, Module)
+	}, AnalyticsModule)
 	
 	if RbxAnalyticsServiceExposePlaySessionIdEngineFeature then
-		Meta._defaultProps.playsessionid = RbxAnalyticsService:GetPlaySessionId()
+		self._defaultProps.playsessionid = RbxAnalyticsService:GetPlaySessionId()
 	end
-	function Meta._sendEvent(DismissGamepadNavigationDialog, p1)
-		-- upvalues: CryoModule (upval), Meta (copy), RbxAnalyticsService (upval)
-		local JoinResult = CryoModule.Dictionary.join(Meta._defaultProps, p1 or {})
-		RbxAnalyticsService:SendEventDeferred(Meta._target, Meta._context, DismissGamepadNavigationDialog, JoinResult)
+	function self._sendEvent(DismissGamepadNavigationDialog, p1)
+		-- upvalues: CryoModule (upval), self (copy), RbxAnalyticsService (upval)
+		RbxAnalyticsService:SendEventDeferred(self._target, self._context, DismissGamepadNavigationDialog, (CryoModule.Dictionary.join(self._defaultProps, p1 or {})))
 		
 		return nil
 	end
 	
-	function Meta._onButtonActivated(Button, p1)
-		-- upvalues: Meta (copy), ConstantsModule (upval)
-		return Meta._sendEvent(ConstantsModule.Analytics.EventNameTopBarButtonActivated, {
+	function self._onButtonActivated(Button, p1)
+		-- upvalues: self (copy), ConstantsModule (upval)
+		return self._sendEvent(ConstantsModule.Analytics.EventNameTopBarButtonActivated, {
 			button = Button,
 			status = if p1 then ConstantsModule.Analytics.StatusActive else ConstantsModule.Analytics.StatusInactive
 		})
 	end
 	
-	return Meta
+	return self
 end
 
-function Module:onChatButtonActivated(p1)
+function AnalyticsModule:onChatButtonActivated(p1)
 	-- upvalues: ConstantsModule (copy)
 	return self._onButtonActivated(ConstantsModule.Analytics.ChatButtonName, p1)
 end
 
-function Module:onMoreMenuActivated()
+function AnalyticsModule:onMoreMenuActivated()
 	-- upvalues: ConstantsModule (copy)
 	return self._onButtonActivated(ConstantsModule.Analytics.MoreMenuButtonName, true)
 end
 
-function Module:onInventoryActivated(p1)
+function AnalyticsModule:onInventoryActivated(p1)
 	-- upvalues: ConstantsModule (copy)
 	return self._onButtonActivated(ConstantsModule.Analytics.InventoryButtonName, p1)
 end
 
-function Module:onLeaderboardActivated(p1)
+function AnalyticsModule:onLeaderboardActivated(p1)
 	-- upvalues: ConstantsModule (copy)
 	return self._onButtonActivated(ConstantsModule.Analytics.LeaderboardButtonName, p1)
 end
 
-function Module:onEmotesActivated(p1)
+function AnalyticsModule:onEmotesActivated(p1)
 	-- upvalues: ConstantsModule (copy)
 	return self._onButtonActivated(ConstantsModule.Analytics.EmotesButtonName, p1)
 end
 
-function Module:onShowGamepadNavigationDialog()
+function AnalyticsModule:onShowGamepadNavigationDialog()
 	-- upvalues: ConstantsModule (copy)
 	return self._sendEvent(ConstantsModule.Analytics.ShowGamepadNavigationDialog)
 end
 
-function Module:onDismissGamepadNavigationDialog()
+function AnalyticsModule:onDismissGamepadNavigationDialog()
 	-- upvalues: ConstantsModule (copy)
 	return self._sendEvent(ConstantsModule.Analytics.DismissGamepadNavigationDialog)
 end
 
-Module.default = Module.new()
+AnalyticsModule.default = AnalyticsModule.new()
 
-return Module
+return AnalyticsModule

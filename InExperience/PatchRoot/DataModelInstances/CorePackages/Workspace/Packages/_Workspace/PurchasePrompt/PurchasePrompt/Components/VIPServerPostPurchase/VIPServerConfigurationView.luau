@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local Parent = script:FindFirstAncestor("PurchasePrompt").Parent
+﻿local Parent = script:FindFirstAncestor("PurchasePrompt").Parent
 local ReactModule = require(Parent.React)
 local GetFirstFocusableDescendantFunction = require(Parent.FocusNavigationUtils).getFirstFocusableDescendant
 local FoundationModule = require(Parent.Foundation)
@@ -57,20 +54,20 @@ end
 
 local function renderPlayerList(ViewProps)
 	-- upvalues: renderPlayerRow (copy), ReactModule (copy), Text (copy)
-	local T = {}
+	local t = {}
 	
-	for i, Player in ViewProps.players do
-		T[`Player{Player.userId}`] = renderPlayerRow(ViewProps, Player, i)
+	for i, player in ViewProps.players do
+		t[`Player{player.userId}`] = renderPlayerRow(ViewProps, player, i)
 	end
 	if #ViewProps.players == 0 then
-		T.Empty = ReactModule.createElement(Text, {
+		t.Empty = ReactModule.createElement(Text, {
 			tag = "auto-xy text-body-medium text-align-x-left content-muted",
 			Text = ViewProps.locales.noOne
 		})
 	end
-	T.MaxHeight = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(math.huge, 180) })
+	t.MaxHeight = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(1e999, 180) })
 	
-	return T
+	return t
 end
 
 local function renderAddedPlayerChips(ViewProps)
@@ -80,16 +77,16 @@ local function renderAddedPlayerChips(ViewProps)
 	end
 	local Elements = {}
 	
-	for LayoutOrder, AddedPlayer in ViewProps.addedPlayers do
-		Elements[`Added{AddedPlayer.userId}`] = ReactModule.createElement(Chip, {
-			testId = `--purchase-prompt-chip-added-player-{AddedPlayer.userId}`,
-			text = AddedPlayer.displayName,
+	for LayoutOrder, addedPlayer in ViewProps.addedPlayers do
+		Elements[`Added{addedPlayer.userId}`] = ReactModule.createElement(Chip, {
+			testId = `--purchase-prompt-chip-added-player-{addedPlayer.userId}`,
+			text = addedPlayer.displayName,
 			leading = {
 				type = "AvatarGroup",
-				props = { avatars = { AddedPlayer.userId } }
+				props = { avatars = { addedPlayer.userId } }
 			},
 			trailing = IconName.X,
-			onActivated = AddedPlayer.onRemove,
+			onActivated = addedPlayer.onRemove,
 			LayoutOrder = LayoutOrder
 		})
 	end
@@ -110,11 +107,11 @@ local function PeopleSearch(Frame)
 		-- upvalues: SearchResults (copy), UseStateResult2_1 (copy)
 		local List = {}
 		
-		for i, SearchResult in SearchResults do
+		for i, searchResult in SearchResults do
 			table.insert(List, {
-				id = SearchResult.userId,
-				text = SearchResult.displayName,
-				leading = { type = "Avatar", userId = SearchResult.userId },
+				id = searchResult.userId,
+				text = searchResult.displayName,
+				leading = { type = "Avatar", userId = searchResult.userId },
 				ref = if i == 1 then UseStateResult2_1 else nil
 			})
 		end
@@ -122,9 +119,9 @@ local function PeopleSearch(Frame)
 	end, { SearchResults })
 	local UseResult = ReactModule.useCallback(function(UserId)
 		-- upvalues: SearchResults (copy)
-		for _, SearchResult in SearchResults do
-			if SearchResult.userId == UserId then
-				SearchResult.onSelected()
+		for _, searchResult in SearchResults do
+			if searchResult.userId == UserId then
+				searchResult.onSelected()
 				break
 			end
 		end
@@ -229,8 +226,6 @@ end
 
 return function(ViewProps)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Sheet (copy), SnapPoints (copy), Text (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), TextInput (copy), PeopleSearch (copy), renderAddedPlayerChips (copy), ScrollView (copy), renderPlayerList (copy), Toggle (copy), renderPrivateServerLink (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
-	local UseTokensResult = UseTokensFunction()
-	
 	return ReactModule.createElement(Sheet.Root, {
 		preferCenterSheet = true,
 		testId = "VIPServerConfigurationView",
@@ -293,7 +288,7 @@ return function(ViewProps)
 						AutomaticSize = Enum.AutomaticSize.Y,
 						layout = {
 							FillDirection = Enum.FillDirection.Vertical,
-							Padding = UDim.new(0, UseTokensResult.Gap.Small)
+							Padding = UDim.new(0, UseTokensFunction().Gap.Small)
 						},
 						scroll = {
 							ScrollingDirection = Enum.ScrollingDirection.Y,

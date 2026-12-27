@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RoactModule = require(CorePackages.Packages.Roact)
 local UtilityModule = require(RobloxGui.Modules.Settings.Utility)
@@ -25,7 +22,7 @@ local FFlagReportFocusNavCloseButtonModule = require(RobloxGui.Modules.AbuseRepo
 local FFlagStandardizeSafetyIcon = SharedFlagsModule.FFlagStandardizeSafetyIcon
 local SwitchOverToAbuseReportMenuV2 = game:DefineFastFlag("SwitchOverToAbuseReportMenuV2", false)
 local v1 = nil
-local function Initialize()
+v1 = (function()
 	-- upvalues: RobloxGui (copy), UtilityModule (copy), Uiblox (copy), FFlagStandardizeSafetyIcon (copy), IconName (copy), IconVariant (copy), BuilderIconsModule (copy), IsSideSheetEnabledModule (copy), SwitchOverToAbuseReportMenuV2 (copy), RoactModule (copy), AbuseReportMenuV2 (copy), LegacyAbuseReportMenu (copy), FFlagInExperienceReportClosingBugfix (copy), EnabledResult (copy), ServiceModule (copy), FFlagHideShortcutsOnReportDropdownModule (copy), FFlagReportFocusNavIEMButtonsModule (copy), FFlagReportFocusNavCloseButtonModule (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	
@@ -100,15 +97,15 @@ local function Initialize()
 	end
 	
 	NewPage.TabHeader.Name = "ReportAbuseTab"
-	local Data = if FFlagStandardizeSafetyIcon then { name = IconName.Flag, variant = IconVariant.Regular } else Uiblox["icons/actions/feedback"]
-	NewPage.TabHeader.TabLabel.Icon.Text = Data.name
-	NewPage.TabHeader.TabLabel.Icon.FontFace = BuilderIconsModule.Font[Data.variant]
+	local Config = if FFlagStandardizeSafetyIcon then { name = IconName.Flag, variant = IconVariant.Regular } else Uiblox["icons/actions/feedback"]
+	NewPage.TabHeader.TabLabel.Icon.Text = Config.name
+	NewPage.TabHeader.TabLabel.Icon.FontFace = BuilderIconsModule.Font[Config.variant]
 	NewPage.TabHeader.TabLabel.Title.Text = "Report"
 	NewPage.Page.Name = "ReportAbuseMenuNewContainerPage"
 	NewPage.ShouldShowBottomBar = not IsSideSheetEnabledModule
 	NewPage.ShouldShowHubBar = true
 	NewPage.ShouldDisableDefaultScroll = SwitchOverToAbuseReportMenuV2
-	local Element = RoactModule.createElement(if SwitchOverToAbuseReportMenuV2 then AbuseReportMenuV2 else LegacyAbuseReportMenu, {
+	RoactModule.mount(RoactModule.createElement(if SwitchOverToAbuseReportMenuV2 then AbuseReportMenuV2 else LegacyAbuseReportMenu, {
 		hideReportTab = function()
 			-- upvalues: NewPage (copy)
 			NewPage:HideMenu()
@@ -163,8 +160,7 @@ local function Initialize()
 			-- upvalues: NewPage (copy)
 			return NewPage.HubRef
 		end else nil
-	})
-	RoactModule.mount(Element, NewPage.Page, "AbuseReportMenu")
+	}), NewPage.Page, "AbuseReportMenu")
 	NewPage.Page.Size = UDim2.new(1, 0, 0, 0)
 	NewPage.Page.AutomaticSize = Enum.AutomaticSize.Y
 	NewPage.Page:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
@@ -173,9 +169,7 @@ local function Initialize()
 	end)
 	
 	return NewPage
-end
-
-v1 = Initialize()
+end)()
 v1.Displayed.Event:connect(function()
 	-- upvalues: v1 (ref)
 	v1:onDisplayed()

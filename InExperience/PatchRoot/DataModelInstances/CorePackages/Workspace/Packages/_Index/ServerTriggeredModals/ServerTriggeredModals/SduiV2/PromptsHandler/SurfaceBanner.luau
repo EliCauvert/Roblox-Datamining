@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
+﻿local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
 local Parent = ServerTriggeredModals.Parent
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
 local AppNavBarModule = require(Parent.AppNavBar)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local SignalsReactModule = require(Parent.SignalsReact)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local SduiFeatureEntryPoint = SduiSharedUtilitiesModule.SduiFeatureEntryPoint
 local UseComponentConfigFunction = SduiSharedUtilitiesModule.useComponentConfig
 local UseStatusBarHeightFunction = RobloxAppHooksModule.useStatusBarHeight
@@ -33,13 +29,13 @@ return ReactModule.memo(function(p1)
 	local BackgroundStyle = if UseComponentConfigResult1 and UseComponentConfigResult1.props then UseComponentConfigResult1.props.backgroundStyle else nil
 	local UseSignalStateResult = SignalsReactModule.useSignalState(if UseComponentConfigResult1 and UseComponentConfigResult1.propSignals and UseComponentConfigResult1.propSignals.backgroundStyle then UseComponentConfigResult1.propSignals.backgroundStyle else noopGetter)
 	local Data = if BackgroundStyle == nil then if UseSignalStateResult == nil then nil else UseSignalStateResult.data else BackgroundStyle
-	local MapResult = HeaderBinding:map(function(Scale): UDim2
+	local MapResult = HeaderBinding:map(function(p2): UDim2
 		-- upvalues: UseStatusBarHeightResult (copy), UseTopBarHeightResult (copy)
-		return UDim2.new(0, 0, 0, (math.max(UseStatusBarHeightResult, Scale * UseTopBarHeightResult)))
+		return UDim2.new(0, 0, 0, (math.max(UseStatusBarHeightResult, p2 * UseTopBarHeightResult)))
 	end)
-	local MapResult1 = HeaderBinding:map(function(Scale): UDim2
+	local MapResult1 = HeaderBinding:map(function(p2): UDim2
 		-- upvalues: UseStatusBarHeightResult (copy), UseTopBarHeightResult (copy)
-		return UDim2.new(1, 0, 0, (math.max(0, UseStatusBarHeightResult - Scale * UseTopBarHeightResult)))
+		return UDim2.new(1, 0, 0, (math.max(0, UseStatusBarHeightResult - p2 * UseTopBarHeightResult)))
 	end)
 	local SurfaceBannerContent = p1.surfaceBannerContent
 	local CanvasTopPadding = SurfaceBannerContent and SurfaceBannerContent.props and SurfaceBannerContent.props.canvasTopPadding or 0

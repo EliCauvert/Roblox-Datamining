@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent.Parent
@@ -18,10 +15,10 @@ local SettingsShowSignal = require(Parent.CoreScriptsCommon).SettingsShowSignal
 local GetFFlagManagerAddDisplayOrderAndBackgroundDismissModule = require(script.Parent.Parent.Flags.GetFFlagManagerAddDisplayOrderAndBackgroundDismiss)
 local GetFFlagEnablePushNotificationsUpsellModalFunction = require(Parent.SharedFlags).GetFFlagEnablePushNotificationsUpsellModal
 local GetFFlagNotificationModalSetMenuIsOpenFunction = require(Parent.SharedFlags).GetFFlagNotificationModalSetMenuIsOpen
-local Config = { stiffness = 400, damping = 40, mass = 1 }
+local config = { stiffness = 400, damping = 40, mass = 1 }
 
 return function(p1)
-	-- upvalues: UseStateFunction (copy), GuiService (copy), UseEffectFunction (copy), GetFFlagNotificationModalSetMenuIsOpenFunction (copy), SettingsShowSignal (copy), ReactOtterModule (copy), UserInputService (copy), UseMemoFunction (copy), Config (copy), ReactModule (copy), GetFFlagManagerAddDisplayOrderAndBackgroundDismissModule (copy), ReactRobloxModule (copy), LocalizationProvider (copy), GetFFlagEnablePushNotificationsUpsellModalFunction (copy), Localization (copy), LocalizationService (copy), StyleProviderWithDefaultTheme (copy)
+	-- upvalues: UseStateFunction (copy), GuiService (copy), UseEffectFunction (copy), GetFFlagNotificationModalSetMenuIsOpenFunction (copy), SettingsShowSignal (copy), ReactOtterModule (copy), UserInputService (copy), UseMemoFunction (copy), config (copy), ReactModule (copy), GetFFlagManagerAddDisplayOrderAndBackgroundDismissModule (copy), ReactRobloxModule (copy), LocalizationProvider (copy), GetFFlagEnablePushNotificationsUpsellModalFunction (copy), Localization (copy), LocalizationService (copy), StyleProviderWithDefaultTheme (copy)
 	local UseStateResult, UseStateResult2 = UseStateFunction({})
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction(GuiService.MenuIsOpen)
 	UseEffectFunction(function()
@@ -95,8 +92,8 @@ return function(p1)
 		return if p1.ModalKey == nil or UseStateResult1 then 0 else 1
 	end, { p1.ModalKey, UseStateResult1 })
 	UseEffectFunction(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult (copy), Config (upval), GetFFlagNotificationModalSetMenuIsOpenFunction (upval), p1 (copy), GuiService (upval)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult, Config))
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseMemoResult (copy), config (upval), GetFFlagNotificationModalSetMenuIsOpenFunction (upval), p1 (copy), GuiService (upval)
+		UseAnimatedBindingResult2(ReactOtterModule.spring(UseMemoResult, config))
 		
 		if GetFFlagNotificationModalSetMenuIsOpenFunction() then
 			if p1.Params and p1.Params.BlockNonCoreUserInput and UseMemoResult == 1 then
@@ -113,8 +110,8 @@ return function(p1)
 		ResetOnSpawn = false,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 		DisplayOrder = GetFFlagManagerAddDisplayOrderAndBackgroundDismissModule() and (UseStateResult.Params and UseStateResult.Params.DisplayOrder) or 0,
-		Enabled = UseAnimatedBindingResult:map(function(A: number): boolean
-			return A > 0
+		Enabled = UseAnimatedBindingResult:map(function(p2: number): boolean
+			return p2 > 0
 		end)
 	}, {
 		Background = ReactModule.createElement("Frame", {
@@ -122,8 +119,8 @@ return function(p1)
 			ZIndex = 0,
 			BackgroundColor3 = Color3.new(0, 0, 0),
 			Size = UDim2.new(1, 0, 1, 0),
-			BackgroundTransparency = UseAnimatedBindingResult:map(function(Scale: number): number
-				return 1 - Scale * 0.5
+			BackgroundTransparency = UseAnimatedBindingResult:map(function(p2: number): number
+				return 1 - p2 * 0.5
 			end)
 		}),
 		Container = ReactModule.createElement("TextButton", {
@@ -133,8 +130,8 @@ return function(p1)
 			Size = UDim2.new(1, 0, 1, 0),
 			Modal = true,
 			Selectable = false,
-			Position = UseAnimatedBindingResult:map(function(A: number): UDim2
-				return UDim2.new(0, 0, 1 - A, 0)
+			Position = UseAnimatedBindingResult:map(function(p2: number): UDim2
+				return UDim2.new(0, 0, 1 - p2, 0)
 			end),
 			[ReactRobloxModule.Event.Activated] = function()
 				-- upvalues: GetFFlagManagerAddDisplayOrderAndBackgroundDismissModule (upval), UseStateResult (copy), p1 (copy)

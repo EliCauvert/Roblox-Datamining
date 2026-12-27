@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-return function(Replaced, List)
+﻿return function(Replaced, List)
 	if type(Replaced) ~= "string" then
 		return ""
 	end
@@ -10,9 +7,9 @@ return function(Replaced, List)
 	end
 	local Text: string = Replaced
 	
-	for i, Value in pairs(List) do
-		if type(i) == "string" and type(Value) == "string" then
-			Text = string.gsub(Text, i, Value)
+	for i, value in pairs(List) do
+		if type(i) == "string" and type(value) == "string" then
+			Text = string.gsub(Text, i, value)
 		end
 	end
 	return Text

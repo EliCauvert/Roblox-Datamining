@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("CatalogNetworking").Parent
-local BuildApiSiteUrlFunction = require(Parent.SocialCommon).Utils.buildApiSiteUrl
 local DashModule = require(Parent.Dash)
-local Text = BuildApiSiteUrlFunction("apis") .. "/marketplace-items/v1/items/details"
+local Text = require(Parent.SocialCommon).Utils.buildApiSiteUrl("apis") .. "/marketplace-items/v1/items/details"
 
 return function(Callback, ItemIds)
 	-- upvalues: HttpService (copy), Text (copy), DashModule (copy)

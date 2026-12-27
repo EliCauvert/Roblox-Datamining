@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
 local Parent = SduiSharedContent.Parent
@@ -47,6 +44,8 @@ local function logExperienceDetailsShareAnalytics(PlaceId, Ctx, LinkId, Stamp, p
 			stamp = Stamp,
 			targetId = if FFlagLuaAppAddUniverseIdToEngagementEvents then p1 else nil
 		}, Ctx)
+		
+		return
 	else
 		GameShareExperienceLinkFunction({
 			shareToAppsflyer = true,
@@ -69,45 +68,39 @@ local function fetchLandingPageShareUrl(LinkType, LinkData)
 	})()
 	local Page = LinkData.page
 	
-	if type(Page) == "string" and Page ~= "" then
-		return HttpRequestModule.config({
-			requestFunction = function(p1, p2, p3)
-				-- upvalues: HttpRequestModule (upval)
-				return HttpRequestModule.requestFunctions.RequestInternal(p1, p2, p3)
-			end
-		})(v1, "POST", {
-			postBody = HttpService:JSONEncode({
-				linkType = 9,
-				targetId = Page,
-				customData = HttpService:JSONEncode(LinkData)
-			})
-		}):andThen(function(Result)
-			local ResponseBody = Result.responseBody or Result.result
-			
-			if ResponseBody and typeof(ResponseBody.link) == "string" then
-				return ResponseBody.link
-			else
-				error("Share link response missing link")
-			end
-		end)
-	else
-		return PromiseModule.reject(`Missing page in linkData (linkType={LinkType})`)
-	end
-end
-
-local function fetchShareLinkId(LinkType, LinkData)
-	-- upvalues: UrlBuilder (copy), UrlBase (copy), HttpService (copy), HttpRequestModule (copy)
-	local v1 = UrlBuilder.new({
-		path = "sharelinks/v1/get-or-create-link",
-		base = UrlBase.APIS
-	})()
-	
-	return HttpRequestModule.config({
+	return if type(Page) == "string" and Page ~= "" then HttpRequestModule.config({
 		requestFunction = function(p1, p2, p3)
 			-- upvalues: HttpRequestModule (upval)
 			return HttpRequestModule.requestFunctions.RequestInternal(p1, p2, p3)
 		end
 	})(v1, "POST", {
+		postBody = HttpService:JSONEncode({
+			linkType = 9,
+			targetId = Page,
+			customData = HttpService:JSONEncode(LinkData)
+		})
+	}):andThen(function(Result)
+		local ResponseBody = Result.responseBody or Result.result
+		
+		if ResponseBody and typeof(ResponseBody.link) == "string" then
+			return ResponseBody.link
+		else
+			error("Share link response missing link")
+		end
+	end) else PromiseModule.reject(`Missing page in linkData (linkType={LinkType})`)
+end
+
+local function fetchShareLinkId(LinkType, LinkData)
+	-- upvalues: UrlBuilder (copy), UrlBase (copy), HttpService (copy), HttpRequestModule (copy)
+	return HttpRequestModule.config({
+		requestFunction = function(p1, p2, p3)
+			-- upvalues: HttpRequestModule (upval)
+			return HttpRequestModule.requestFunctions.RequestInternal(p1, p2, p3)
+		end
+	})(UrlBuilder.new({
+		path = "sharelinks/v1/get-or-create-link",
+		base = UrlBase.APIS
+	})(), "POST", {
 		postBody = HttpService:JSONEncode({
 			linkType = LinkType,
 			data = HttpService:JSONEncode(LinkData)
@@ -142,15 +135,10 @@ local function resolveShareUrl(p1)
 	
 	if LinkType == nil then
 		return PromiseModule.resolve(p1.url)
-	end
-	local LinkData = p1.linkData
-	
-	if LinkData == nil then
-		return PromiseModule.reject(`Missing linkData in ShareLinkFetchData (linkType={LinkType})`)
-	elseif LinkType == "LandingPage" then
-		return fetchLandingPageShareUrl(LinkType, LinkData)
 	else
-		return fetchShortShareUrl(LinkType, LinkData)
+		local LinkData = p1.linkData
+		
+		return if LinkData == nil then PromiseModule.reject(`Missing linkData in ShareLinkFetchData (linkType={LinkType})`) elseif LinkType == "LandingPage" then fetchLandingPageShareUrl(LinkType, LinkData) else fetchShortShareUrl(LinkType, LinkData)
 	end
 end
 
@@ -231,6 +219,8 @@ local function shareEntryImage(ConfigKey, Template, ShareLinkData, EntryPointKey
 							ImageShareFunnelModule.aborted(Reason)
 						end
 						reportShareFailure(p3, EntryPointKey, p1)
+						
+						return
 					else
 						p1.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {
 							name = SduiActionType.Share,
@@ -263,6 +253,8 @@ local function shareEntryImage(ConfigKey, Template, ShareLinkData, EntryPointKey
 			-- upvalues: reportShareFailure (upval), EntryPointKey (copy), p1 (copy)
 			reportShareFailure(Err, EntryPointKey, p1)
 		end)
+		
+		return
 	else
 		PromiseModule.all({ RequestTemplateImageResult, Promise }):andThen(function(Entry)
 			-- upvalues: FFlagSduiImageShareFunnelTelemetry (upval), ImageShareFunnelModule (copy), Default (upval), ShareLinkData (copy)
@@ -286,6 +278,8 @@ local function shareEntryImage(ConfigKey, Template, ShareLinkData, EntryPointKey
 					ImageShareFunnelModule.aborted(ImageShareError.getReason(Err))
 				end
 				reportShareFailure(Err, EntryPointKey, p1)
+				
+				return
 			elseif FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
 				ImageShareFunnelModule.aborted(ImageShareError.Reason.Cancelled)
 			end
@@ -335,18 +329,18 @@ return function(p1, p2, p3)
 		elseif FFlagSduiImageShare and LinkType == "LandingPage" then
 			MissingUrlInShareLinkData = fetchLandingPageShareUrl(LinkType, LinkData)
 		elseif FFlagSduiImageShare then
-			local function v64(LinkId1, Stamp)
+			local function v63(LinkId1, Stamp)
 				-- upvalues: LinkId (ref), Text (ref)
 				LinkId = LinkId1
 				Text = Stamp
 			end
 			
 			MissingUrlInShareLinkData = fetchShareLinkId(LinkType, LinkData):andThen(function(Result)
-				-- upvalues: v64 (copy), UrlBuilder (upval), LinkType (copy)
+				-- upvalues: v63 (copy), UrlBuilder (upval), LinkType (copy)
 				local Text = tostring(DateTime.now().UnixTimestampMillis)
 				
-				if v64 then
-					v64(Result, Text)
+				if v63 then
+					v63(Result, Text)
 				end
 				return UrlBuilder.sharelinks.shortUrl({ linkId = Result, type = LinkType, stamp = Text })
 			end)
@@ -386,6 +380,8 @@ return function(p1, p2, p3)
 						UniverseId = ShareLinkData.linkData.universeId
 					end
 					logExperienceDetailsShareAnalytics(tostring(RootPlaceId), Ctx, LinkId, Text, if UniverseId == nil then nil else tostring(UniverseId))
+					
+					return
 				else
 					logExperienceDetailsShareAnalytics(tostring(RootPlaceId), Ctx, LinkId, Text)
 				end

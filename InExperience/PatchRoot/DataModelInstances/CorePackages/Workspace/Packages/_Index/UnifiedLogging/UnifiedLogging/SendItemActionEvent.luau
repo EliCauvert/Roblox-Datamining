@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local UnifiedLogging = script:FindFirstAncestor("UnifiedLogging")
 local Parent = UnifiedLogging.Parent
 local CryoModule = require(Parent.Cryo)
@@ -38,7 +35,7 @@ local function v11(p1, EntryIndex, RowNumber, ContentType, CollectionPosition, C
 	end
 end
 
-local function v12(p2, SourceCarousel) --[[ Line: 62 | Recovered 1 call inlined by the compiler ]]
+local function _(p2, SourceCarousel)
 	-- upvalues: UserEntryUtilsModule (copy)
 	local ExtractFieldsFromUserEntryResult = UserEntryUtilsModule.extractFieldsFromUserEntry(p2)
 	
@@ -54,6 +51,8 @@ local function v13(EventIngest, AppAnalytics, p2, RowNumber, EntryIndex, p3, Col
 	-- upvalues: DiscoveryEventErrorLogger (copy), v11 (copy), ItemActionEventModule (copy)
 	if EventIngest and AppAnalytics then
 		ItemActionEventModule(EventIngest, p3, ContentType, (v11(p2, EntryIndex, RowNumber, ContentType, CollectionPosition, CollectionId, TotalNumberOfItems, ActionType)))
+		
+		return
 	else
 		DiscoveryEventErrorLogger.reportError("SendItemActionEventNilServiceItemCollection", "Event Ingest or App Analytics was nil when trying to send an itemActionEvent for collection", { eventIngest = EventIngest, appAnalytics = AppAnalytics })
 	end
@@ -62,11 +61,18 @@ end
 return {
 	sendFromItemCollection = if FFlagEnableTopSongsSort then v13 else nil,
 	sendFromFriendsCarousel = function(EventIngest, AppAnalytics, p2, EntryIndex, p3, CollectionPosition, SortId, TotalNumberOfItems, SourceCarousel, ActionType)
-		-- upvalues: DiscoveryEventErrorLogger (copy), ContentTypeModule (copy), v11 (copy), UserEntryUtilsModule (copy), CryoModule (copy), ItemActionEventModule (copy), v12 (copy)
+		-- upvalues: DiscoveryEventErrorLogger (copy), ContentTypeModule (copy), v11 (copy), UserEntryUtilsModule (copy), CryoModule (copy), ItemActionEventModule (copy)
 		if EventIngest and AppAnalytics then
 			local User = ContentTypeModule.User
-			local v1 = v11(p2, EntryIndex, 1, User, CollectionPosition, SortId, TotalNumberOfItems, ActionType)
-			ItemActionEventModule(EventIngest, p3, User, (CryoModule.Dictionary.union(v1, v12(p2, SourceCarousel))))
+			local ExtractFieldsFromUserEntryResult = UserEntryUtilsModule.extractFieldsFromUserEntry(p2)
+			ItemActionEventModule(EventIngest, p3, User, (CryoModule.Dictionary.union(v11(p2, EntryIndex, 1, User, CollectionPosition, SortId, TotalNumberOfItems, ActionType), {
+				sourceCarousel = SourceCarousel,
+				presence = ExtractFieldsFromUserEntryResult.presence,
+				friendStatus = ExtractFieldsFromUserEntryResult.friendStatus,
+				presenceUniverseId = ExtractFieldsFromUserEntryResult.presenceUniverseId
+			})))
+			
+			return
 		else
 			DiscoveryEventErrorLogger.reportError("SendItemActionEventNilService", `Event Ingest or App Analytics was nil when trying to send an itemActionEvent for collection {SortId}`, {
 				eventIngest = EventIngest,
@@ -83,8 +89,7 @@ return {
 			return
 		end
 		local RowPositionFieldsModule = CalculateRowPositionFieldsModule(EntryIndex, p7, p9)
-		local v2 = v11(p4, EntryIndex, RowPositionFieldsModule.rowInSort, ContentType, CollectionPosition, CollectionId, TotalNumberOfItems, ActionType, p5.collectionComponentType, p4.itemComponentType, RowPositionFieldsModule.positionInRow, RowPositionFieldsModule.rowOnPage)
-		local JoinResult = CryoModule.Dictionary.join(p5, p4, p8 or {}, v2)
+		local JoinResult = CryoModule.Dictionary.join(p5, p4, p8 or {}, (v11(p4, EntryIndex, RowPositionFieldsModule.rowInSort, ContentType, CollectionPosition, CollectionId, TotalNumberOfItems, ActionType, p5.collectionComponentType, p4.itemComponentType, RowPositionFieldsModule.positionInRow, RowPositionFieldsModule.rowOnPage)))
 		local MobileAdvertisingIdItem = AppStorageService:GetItem("MobileAdvertisingId")
 		
 		if MobileAdvertisingIdItem and MobileAdvertisingIdItem ~= "" then

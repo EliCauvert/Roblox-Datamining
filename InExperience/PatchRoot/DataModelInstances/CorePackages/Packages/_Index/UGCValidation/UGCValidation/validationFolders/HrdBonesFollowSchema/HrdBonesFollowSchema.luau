@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -18,7 +15,6 @@ local RequiredData = {
 	ValidationEnumsModule.SharedDataMember.uploadEnum,
 	ValidationEnumsModule.SharedDataMember.consumerConfig
 }
-local CheckFlagEnabledForAllowHrd = R15plusUtilsModule.checkFlagEnabledForAllowHrd
 local UGCValidationRemoveHRDBlocker = game:DefineFastFlag("UGCValidationRemoveHRDBlocker", false)
 
 local function fillBoneTreeFlatList(Bone, p1, List)
@@ -35,19 +31,17 @@ end
 
 local function nameIsMappedInRigDescriptions(p2, HumanoidRigDescription, DigitsRigDescription): boolean
 	-- upvalues: R15plusUtilsModule (copy)
-	for _, Value in R15plusUtilsModule.getHrdJointLabels() do
-		if p2.Name == Value.Name then
-			local Joint = HumanoidRigDescription:GetJoint(Value)
+	for _, value in R15plusUtilsModule.getHrdJointLabels() do
+		if p2.Name == value.Name then
+			local Joint = HumanoidRigDescription:GetJoint(value)
 			
 			return Joint and Joint.UniqueId == p2.UniqueId
 		end
 	end
 	if DigitsRigDescription then
-		for _, Value in R15plusUtilsModule.getDrdJointLabels() do
-			local HandName: string = `{DigitsRigDescription.Side.Name}Hand{Value.Name}`
-			
-			if p2.Name == HandName then
-				local Joint = DigitsRigDescription:GetJoint(Value)
+		for _, value1 in R15plusUtilsModule.getDrdJointLabels() do
+			if p2.Name == `{DigitsRigDescription.Side.Name}Hand{value1.Name}` then
+				local Joint = DigitsRigDescription:GetJoint(value1)
 				
 				return Joint and Joint.UniqueId == p2.UniqueId
 			end
@@ -67,32 +61,32 @@ local function validateBonesForRoot(R15LegacyDuplicateRoot, p3)
 			p3:fail(ErrorSourceStringsModule.Keys.HrdCheck_TempR15BonesUploadNotAllowed, nil, HumanoidRigDescription)
 		end
 		if HumanoidRigDescription == nil then
-			for _, Value in GetAllInstancesIsAModule(Object, "Bone") do
-				p3:fail(ErrorSourceStringsModule.Keys.HrdCheck_BoneWithoutHrd, { bonePath = Value:GetFullName() }, Value)
+			for _, value in GetAllInstancesIsAModule(Object, "Bone") do
+				p3:fail(ErrorSourceStringsModule.Keys.HrdCheck_BoneWithoutHrd, { bonePath = value:GetFullName() }, value)
 			end
 			if DigitsRigDescription ~= nil then
 				p3:fail(ErrorSourceStringsModule.Keys.HrdCheck_DrdWithoutHrd, nil, DigitsRigDescription)
 			end
 		else
 			local SchemaFlatHierarchyList = R15plusUtilsModule.getSchemaFlatHierarchyList(R15plusUtilsModule.getAvatarBoneSchema(Name), { Name })
-			local T = {}
-			fillBoneTreeFlatList(Object, false, T)
-			local Map = { [Name] = true }
+			local t = {}
+			fillBoneTreeFlatList(Object, false, t)
+			local config = { [Name] = true }
 			
-			for _, Value1 in T do
-				p3:setReportingInstance(Value1)
-				local Name1 = Value1.Name
+			for _, value1 in t do
+				p3:setReportingInstance(value1)
+				local Name1 = value1.Name
 				local SchemaFlatHierarchy = SchemaFlatHierarchyList[Name1]
 				
 				if Name1 ~= R15plusUtilsModule.JointRotationName then
-					if SchemaFlatHierarchy == nil or SchemaFlatHierarchy.ClassName ~= Value1.ClassName then
-						p3:fail(ErrorSourceStringsModule.Keys.HrdCheck_UndefinedInstanceInBoneTree, { instName = Name1, className = Value1.ClassName })
-					elseif Map[Name1] then
+					if SchemaFlatHierarchy == nil or SchemaFlatHierarchy.ClassName ~= value1.ClassName then
+						p3:fail(ErrorSourceStringsModule.Keys.HrdCheck_UndefinedInstanceInBoneTree, { instName = Name1, className = value1.ClassName })
+					elseif config[Name1] then
 						p3:fail(ErrorSourceStringsModule.Keys.HrdCheck_DuplicateInstance, { instName = Name1 })
 					else
-						Map[Name1] = true
+						config[Name1] = true
 						
-						if SchemaFlatHierarchy.ClassName == "Bone" and not nameIsMappedInRigDescriptions(Value1, HumanoidRigDescription, DigitsRigDescription) then
+						if SchemaFlatHierarchy.ClassName == "Bone" and not nameIsMappedInRigDescriptions(value1, HumanoidRigDescription, DigitsRigDescription) then
 							p3:fail(ErrorSourceStringsModule.Keys.HrdCheck_BoneNotMappedInHRD, { boneName = Name1 })
 						end
 					end
@@ -104,14 +98,14 @@ local function validateBonesForRoot(R15LegacyDuplicateRoot, p3)
 				
 				if SchemaFlatHierarchy and Attachment:IsA("Attachment") and Attachment.Name ~= R15plusUtilsModule.JointRotationName then
 					local Path = SchemaFlatHierarchy.path
-					local A = #Path - 1
+					local Count = #Path - 1
 					
 					if Attachment.ClassName == "Attachment" then
-						while A > 1 and not Map[Path[A]] do
-							A -= 1
+						while Count > 1 and not config[Path[Count]] do
+							Count -= 1
 						end
 					end
-					local PathEntry = SchemaFlatHierarchy.path[A]
+					local PathEntry = SchemaFlatHierarchy.path[Count]
 					local Name2 = Attachment.Parent.Name
 					
 					if Name2 ~= PathEntry then
@@ -130,7 +124,7 @@ end
 return {
 	categories = Categories,
 	requiredData = RequiredData,
-	fflag = CheckFlagEnabledForAllowHrd,
+	fflag = R15plusUtilsModule.checkFlagEnabledForAllowHrd,
 	run = function(p4, p5)
 		-- upvalues: validateBonesForRoot (copy), GetEngineFeatureEngineUGCValidateInstanceTreesEquivalentModule (copy), ShouldValidateR15LegacyDuplicateModule (copy), ErrorSourceStringsModule (copy)
 		validateBonesForRoot(p5.rootInstance, p4)

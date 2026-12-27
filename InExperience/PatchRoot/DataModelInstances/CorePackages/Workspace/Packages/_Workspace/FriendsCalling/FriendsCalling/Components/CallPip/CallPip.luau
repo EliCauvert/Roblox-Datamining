@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
 local Parent = FriendsCalling.Parent
 local _ = require(Parent.FloatingWindow)
 local FoundationModule = require(Parent.Foundation)
@@ -27,7 +24,7 @@ local FoundationProvider = FoundationModule.FoundationProvider
 local UseSelectedThemeFunction = RoactUtilsModule.Hooks.useSelectedTheme
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 
-local function getPipCall(p1)
+local function _(p1)
 	return if p1 == nil or p1.callId == "" then nil else p1
 end
 

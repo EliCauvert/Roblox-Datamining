@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local WrappersModule = require(Foundation.Utility.Wrappers)
 local Connection = WrappersModule.Connection
@@ -32,7 +29,7 @@ return function(p1)
 		if not Frame then
 			Frame = Current
 		end
-		local function update() --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
+		local function update()
 			-- upvalues: Frame (ref), Current (copy), UseBindingResult2 (upval)
 			if Frame then
 				local AbsolutePosition = Current.AbsolutePosition
@@ -48,11 +45,14 @@ return function(p1)
 			table.insert(ConnectResults, Signal.Connect(WrappersModuleInstance.GetPropertyChangedSignal(Frame, "AbsolutePosition"), update))
 			table.insert(ConnectResults, Signal.Connect(WrappersModuleInstance.GetPropertyChangedSignal(Frame, "AbsoluteSize"), update))
 		end
-		update()
+		if Frame then
+			local AbsolutePosition = Current.AbsolutePosition
+			UseBindingResult2(Rect.new(Frame.AbsolutePosition - AbsolutePosition, Frame.AbsolutePosition + Frame.AbsoluteSize - AbsolutePosition))
+		end
 		return function()
 			-- upvalues: ConnectResults (copy), Connection (upval)
-			for _, ConnectResult in ConnectResults do
-				Connection.Disconnect(ConnectResult)
+			for _, connectResult in ConnectResults do
+				Connection.Disconnect(connectResult)
 			end
 		end
 	end, {})

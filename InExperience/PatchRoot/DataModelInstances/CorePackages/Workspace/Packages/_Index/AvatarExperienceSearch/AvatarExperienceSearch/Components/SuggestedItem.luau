@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
+﻿local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -48,7 +45,7 @@ local function getIconMap(p1)
 	}
 end
 
-local function getDisplayProps(Autocomplete, p1)
+local function _(Autocomplete, p1)
 	-- upvalues: getIconMap (copy), SuggestedItemTypeEnumModule (copy)
 	local IconMap = getIconMap(p1)
 	local Icon = nil

@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local ExperienceService = game:GetService("ExperienceService")
+﻿local ExperienceService = game:GetService("ExperienceService")
 local Parent = script.Parent
-local Parent1 = Parent.Parent
 local _ = require(Parent.GameProtocolTypes)
 local RatingClaimTelemetryModule = require(Parent.RatingClaimTelemetry)
-local FFlagGameJoinRatingContextParams = require(Parent1.SharedFlags).FFlagGameJoinRatingContextParams
+local FFlagGameJoinRatingContextParams = require(Parent.Parent.SharedFlags).FFlagGameJoinRatingContextParams
 
 return {
 	LaunchExperience = function(_, ReportResult, Source, Callback)
@@ -24,11 +20,17 @@ return {
 		if Source == nil then
 			if Callback == nil then
 				ExperienceService:LaunchExperience(ReportResult)
+				
+				return
 			else
 				ExperienceService:LaunchExperienceFromSourceWithCallback(ReportResult, "", Callback)
+				
+				return
 			end
 		elseif Callback == nil then
 			ExperienceService:LaunchExperienceFromSource(ReportResult, Source)
+			
+			return
 		else
 			ExperienceService:LaunchExperienceFromSourceWithCallback(ReportResult, Source, Callback)
 		end
@@ -49,11 +51,7 @@ return {
 	end,
 	ConsumePendingExperienceLeaveWithReason = function(_)
 		-- upvalues: ExperienceService (copy)
-		if game:GetEngineFeature("ExperienceLeaveReasonEnabled") then
-			return ExperienceService:ConsumePendingExperienceLeaveWithReason()
-		else
-			return nil
-		end
+		return if game:GetEngineFeature("ExperienceLeaveReasonEnabled") then ExperienceService:ConsumePendingExperienceLeaveWithReason() else nil
 	end,
 	GetPendingJoinAttempt = function(_)
 		-- upvalues: ExperienceService (copy)

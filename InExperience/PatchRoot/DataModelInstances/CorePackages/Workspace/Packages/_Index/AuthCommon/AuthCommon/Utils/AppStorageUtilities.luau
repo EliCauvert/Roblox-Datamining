@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local AuthLocalStorageKeysModule = require(AuthCommon.Enums.AuthLocalStorageKeys)
 local AppStorageService = game:GetService("AppStorageService")
@@ -9,7 +6,7 @@ local HttpService = game:GetService("HttpService")
 local GetFFlagEnableMultiPageSignupFunction = require(Parent.SharedFlags).GetFFlagEnableMultiPageSignup
 local _ = require(AuthCommon.Utils.PreviousAccountEntry)
 local GameParams = require(Parent.ExperienceService).GameParams
-local Module = {
+local AppStorageUtilitiesModule = {
 	setRobloxLocaleId = function(Value)
 		-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy)
 		AppStorageService:SetItem(AuthLocalStorageKeysModule.RobloxLocaleId, Value)
@@ -60,38 +57,38 @@ local Module = {
 	end
 }
 
-function Module.setAccountSwitchStartupQueryParams(AccountSwitchStartupQueryParams)
-	-- upvalues: HttpService (copy), Module (copy)
+function AppStorageUtilitiesModule.setAccountSwitchStartupQueryParams(AccountSwitchStartupQueryParams)
+	-- upvalues: HttpService (copy), AppStorageUtilitiesModule (copy)
 	if typeof(AccountSwitchStartupQueryParams) == "table" then
 		AccountSwitchStartupQueryParams = HttpService:JSONEncode(AccountSwitchStartupQueryParams)
 	end
 	if game:GetEngineFeature("AccountSwitcherMetadataMapKeyAvailable") then
-		local AccountSwitcherMetadataMap = Module.getAccountSwitcherMetadataMap()
-		local Data = nil
+		local AccountSwitcherMetadataMap = AppStorageUtilitiesModule.getAccountSwitcherMetadataMap()
+		local config = nil
 		
 		if AccountSwitcherMetadataMap == nil or AccountSwitcherMetadataMap == "" then
-			Data = {
+			config = {
 				AccountSwitchStartupQueryParams = AccountSwitchStartupQueryParams
 			}
 		else
-			Data = HttpService:JSONDecode(AccountSwitcherMetadataMap)
-			Data.AccountSwitchStartupQueryParams = AccountSwitchStartupQueryParams
+			config = HttpService:JSONDecode(AccountSwitcherMetadataMap)
+			config.AccountSwitchStartupQueryParams = AccountSwitchStartupQueryParams
 		end
-		Module.setAccountSwitcherMetadataMap(HttpService:JSONEncode(Data))
+		AppStorageUtilitiesModule.setAccountSwitcherMetadataMap(HttpService:JSONEncode(config))
 	end
 end
 
-function Module.clearAccountSwitchStartupGameParams()
-	-- upvalues: Module (copy)
-	Module.setAccountSwitchStartupQueryParams("")
+function AppStorageUtilitiesModule.clearAccountSwitchStartupGameParams()
+	-- upvalues: AppStorageUtilitiesModule (copy)
+	AppStorageUtilitiesModule.setAccountSwitchStartupQueryParams("")
 end
 
-function Module.getAccountSwitchStartupGameParams()
-	-- upvalues: Module (copy), HttpService (copy), GameParams (copy)
+function AppStorageUtilitiesModule.getAccountSwitchStartupGameParams()
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy), GameParams (copy)
 	if not game:GetEngineFeature("AccountSwitcherMetadataMapKeyAvailable") then
 		return nil
 	end
-	local AccountSwitcherMetadataMap = Module.getAccountSwitcherMetadataMap()
+	local AccountSwitcherMetadataMap = AppStorageUtilitiesModule.getAccountSwitcherMetadataMap()
 	
 	if AccountSwitcherMetadataMap == nil or AccountSwitcherMetadataMap == "" then
 		return nil
@@ -108,7 +105,7 @@ function Module.getAccountSwitchStartupGameParams()
 	end
 	local Data1 = HttpService:JSONDecode(AccountSwitchStartupQueryParams)
 	
-	local function v13(p1) --[[ Line: 124 | Recovered 1 call inlined by the compiler ]]
+	local function _(p1)
 		local Number: number? = tonumber(p1)
 		
 		return if Number then Number else p1 == "true" or p1 ~= "false" and p1
@@ -116,18 +113,19 @@ function Module.getAccountSwitchStartupGameParams()
 	
 	local FromParamsResult = GameParams.fromParams(Data1)
 	
-	for i, Entry in pairs(Data1) do
-		FromParamsResult[i] = v13(Entry)
+	for i, entry in pairs(Data1) do
+		local Number: number? = tonumber(entry)
+		FromParamsResult[i] = if Number then Number else entry == "true" or entry ~= "false" and entry
 	end
 	return FromParamsResult
 end
 
-function Module.getAccountSwitchTargetUsername()
-	-- upvalues: Module (copy), HttpService (copy)
+function AppStorageUtilitiesModule.getAccountSwitchTargetUsername()
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy)
 	if not game:GetEngineFeature("AccountSwitcherMetadataMapKeyAvailable") then
 		return ""
 	end
-	local AccountSwitcherMetadataMap = Module.getAccountSwitcherMetadataMap()
+	local AccountSwitcherMetadataMap = AppStorageUtilitiesModule.getAccountSwitcherMetadataMap()
 	
 	if AccountSwitcherMetadataMap == nil or AccountSwitcherMetadataMap == "" then
 		return ""
@@ -138,30 +136,30 @@ function Module.getAccountSwitchTargetUsername()
 	end
 end
 
-function Module.setAccountSwitchTargetUsername(AccountSwitchTargetUsername)
-	-- upvalues: Module (copy), HttpService (copy)
+function AppStorageUtilitiesModule.setAccountSwitchTargetUsername(AccountSwitchTargetUsername)
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy)
 	if game:GetEngineFeature("AccountSwitcherMetadataMapKeyAvailable") then
-		local AccountSwitcherMetadataMap = Module.getAccountSwitcherMetadataMap()
-		local Data = nil
+		local AccountSwitcherMetadataMap = AppStorageUtilitiesModule.getAccountSwitcherMetadataMap()
+		local config = nil
 		
 		if AccountSwitcherMetadataMap == nil or AccountSwitcherMetadataMap == "" then
-			Data = {
+			config = {
 				AccountSwitchTargetUsername = AccountSwitchTargetUsername
 			}
 		else
-			Data = HttpService:JSONDecode(AccountSwitcherMetadataMap)
-			Data.AccountSwitchTargetUsername = AccountSwitchTargetUsername
+			config = HttpService:JSONDecode(AccountSwitcherMetadataMap)
+			config.AccountSwitchTargetUsername = AccountSwitchTargetUsername
 		end
-		Module.setAccountSwitcherMetadataMap(HttpService:JSONEncode(Data))
+		AppStorageUtilitiesModule.setAccountSwitcherMetadataMap(HttpService:JSONEncode(config))
 	end
 end
 
-function Module.getAccountSwitchStatus()
-	-- upvalues: Module (copy), HttpService (copy)
+function AppStorageUtilitiesModule.getAccountSwitchStatus()
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy)
 	if not game:GetEngineFeature("AccountSwitcherMetadataMapKeyAvailable") then
 		return ""
 	end
-	local AccountSwitcherMetadataMap = Module.getAccountSwitcherMetadataMap()
+	local AccountSwitcherMetadataMap = AppStorageUtilitiesModule.getAccountSwitcherMetadataMap()
 	
 	if AccountSwitcherMetadataMap == nil or AccountSwitcherMetadataMap == "" then
 		return ""
@@ -172,35 +170,35 @@ function Module.getAccountSwitchStatus()
 	end
 end
 
-function Module.setAccountSwitchStatus(AccountSwitchStatus)
-	-- upvalues: Module (copy), HttpService (copy)
+function AppStorageUtilitiesModule.setAccountSwitchStatus(AccountSwitchStatus)
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy)
 	if game:GetEngineFeature("AccountSwitcherMetadataMapKeyAvailable") then
-		local AccountSwitcherMetadataMap = Module.getAccountSwitcherMetadataMap()
-		local Data = nil
+		local AccountSwitcherMetadataMap = AppStorageUtilitiesModule.getAccountSwitcherMetadataMap()
+		local config = nil
 		
 		if AccountSwitcherMetadataMap == nil or AccountSwitcherMetadataMap == "" then
-			Data = { AccountSwitchStatus = AccountSwitchStatus }
+			config = { AccountSwitchStatus = AccountSwitchStatus }
 		else
-			Data = HttpService:JSONDecode(AccountSwitcherMetadataMap)
-			Data.AccountSwitchStatus = AccountSwitchStatus
+			config = HttpService:JSONDecode(AccountSwitcherMetadataMap)
+			config.AccountSwitchStatus = AccountSwitchStatus
 		end
-		Module.setAccountSwitcherMetadataMap(HttpService:JSONEncode(Data))
+		AppStorageUtilitiesModule.setAccountSwitcherMetadataMap(HttpService:JSONEncode(config))
 	end
 end
 
-function Module.getMultipageSignupMetadataMap()
+function AppStorageUtilitiesModule.getMultipageSignupMetadataMap()
 	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy)
 	return AppStorageService:GetItem(AuthLocalStorageKeysModule.MultipageSignupMetadataMap) or ""
 end
 
-function Module.setMultipageSignupMetadataMap(Json)
+function AppStorageUtilitiesModule.setMultipageSignupMetadataMap(Json)
 	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy)
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.MultipageSignupMetadataMap, Json or "")
 end
 
-function Module.getIncompleteSignupUserId()
-	-- upvalues: Module (copy), HttpService (copy)
-	local MultipageSignupMetadataMap = Module.getMultipageSignupMetadataMap()
+function AppStorageUtilitiesModule.getIncompleteSignupUserId()
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy)
+	local MultipageSignupMetadataMap = AppStorageUtilitiesModule.getMultipageSignupMetadataMap()
 	
 	if MultipageSignupMetadataMap == nil or MultipageSignupMetadataMap == "" then
 		return ""
@@ -211,25 +209,25 @@ function Module.getIncompleteSignupUserId()
 	end
 end
 
-function Module.setIncompleteSignupUserId(IncompleteSignupUserId)
-	-- upvalues: GetFFlagEnableMultiPageSignupFunction (copy), Module (copy), HttpService (copy)
+function AppStorageUtilitiesModule.setIncompleteSignupUserId(IncompleteSignupUserId)
+	-- upvalues: GetFFlagEnableMultiPageSignupFunction (copy), AppStorageUtilitiesModule (copy), HttpService (copy)
 	if GetFFlagEnableMultiPageSignupFunction() then
-		local MultipageSignupMetadataMap = Module.getMultipageSignupMetadataMap()
-		local Data = nil
+		local MultipageSignupMetadataMap = AppStorageUtilitiesModule.getMultipageSignupMetadataMap()
+		local config = nil
 		
 		if MultipageSignupMetadataMap == nil or MultipageSignupMetadataMap == "" then
-			Data = { IncompleteSignupUserId = IncompleteSignupUserId }
+			config = { IncompleteSignupUserId = IncompleteSignupUserId }
 		else
-			Data = HttpService:JSONDecode(MultipageSignupMetadataMap)
-			Data.IncompleteSignupUserId = IncompleteSignupUserId
+			config = HttpService:JSONDecode(MultipageSignupMetadataMap)
+			config.IncompleteSignupUserId = IncompleteSignupUserId
 		end
-		Module.setMultipageSignupMetadataMap(HttpService:JSONEncode(Data))
+		AppStorageUtilitiesModule.setMultipageSignupMetadataMap(HttpService:JSONEncode(config))
 	end
 end
 
-function Module.getIncompleteSignupUsername()
-	-- upvalues: Module (copy), HttpService (copy)
-	local MultipageSignupMetadataMap = Module.getMultipageSignupMetadataMap()
+function AppStorageUtilitiesModule.getIncompleteSignupUsername()
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy)
+	local MultipageSignupMetadataMap = AppStorageUtilitiesModule.getMultipageSignupMetadataMap()
 	
 	if MultipageSignupMetadataMap == nil or MultipageSignupMetadataMap == "" then
 		return ""
@@ -240,25 +238,25 @@ function Module.getIncompleteSignupUsername()
 	end
 end
 
-function Module.setIncompleteSignupUsername(IncompleteSignupUsername)
-	-- upvalues: GetFFlagEnableMultiPageSignupFunction (copy), Module (copy), HttpService (copy)
+function AppStorageUtilitiesModule.setIncompleteSignupUsername(IncompleteSignupUsername)
+	-- upvalues: GetFFlagEnableMultiPageSignupFunction (copy), AppStorageUtilitiesModule (copy), HttpService (copy)
 	if GetFFlagEnableMultiPageSignupFunction() then
-		local MultipageSignupMetadataMap = Module.getMultipageSignupMetadataMap()
-		local Data = nil
+		local MultipageSignupMetadataMap = AppStorageUtilitiesModule.getMultipageSignupMetadataMap()
+		local config = nil
 		
 		if MultipageSignupMetadataMap == nil or MultipageSignupMetadataMap == "" then
-			Data = { IncompleteSignupUsername = IncompleteSignupUsername }
+			config = { IncompleteSignupUsername = IncompleteSignupUsername }
 		else
-			Data = HttpService:JSONDecode(MultipageSignupMetadataMap)
-			Data.IncompleteSignupUsername = IncompleteSignupUsername
+			config = HttpService:JSONDecode(MultipageSignupMetadataMap)
+			config.IncompleteSignupUsername = IncompleteSignupUsername
 		end
-		Module.setMultipageSignupMetadataMap(HttpService:JSONEncode(Data))
+		AppStorageUtilitiesModule.setMultipageSignupMetadataMap(HttpService:JSONEncode(config))
 	end
 end
 
 function getMultiPageSignupKey(p1)
-	-- upvalues: Module (copy), HttpService (copy)
-	local MultipageSignupMetadataMap = Module.getMultipageSignupMetadataMap()
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy)
+	local MultipageSignupMetadataMap = AppStorageUtilitiesModule.getMultipageSignupMetadataMap()
 	
 	if MultipageSignupMetadataMap == nil or MultipageSignupMetadataMap == "" then
 		return ""
@@ -270,30 +268,30 @@ function getMultiPageSignupKey(p1)
 end
 
 function setMultiPageSignupKey(Key, p1)
-	-- upvalues: Module (copy), HttpService (copy)
+	-- upvalues: AppStorageUtilitiesModule (copy), HttpService (copy)
 	if game:GetEngineFeature("MultipageSignupMetadataMapKeyAvailable") then
-		local MultipageSignupMetadataMap = Module.getMultipageSignupMetadataMap()
-		local Map = nil
+		local MultipageSignupMetadataMap = AppStorageUtilitiesModule.getMultipageSignupMetadataMap()
+		local config = nil
 		
 		if MultipageSignupMetadataMap == nil or MultipageSignupMetadataMap == "" then
-			Map = { [Key] = p1 }
+			config = { [Key] = p1 }
 		else
-			Map = HttpService:JSONDecode(MultipageSignupMetadataMap)
-			Map[Key] = p1
+			config = HttpService:JSONDecode(MultipageSignupMetadataMap)
+			config[Key] = p1
 		end
-		Module.setMultipageSignupMetadataMap(HttpService:JSONEncode(Map))
+		AppStorageUtilitiesModule.setMultipageSignupMetadataMap(HttpService:JSONEncode(config))
 	end
 end
 
-function Module.getPasskeySignupUsername()
+function AppStorageUtilitiesModule.getPasskeySignupUsername()
 	return getMultiPageSignupKey("PasskeySignupName")
 end
 
-function Module.setPasskeySignupUsername(p1)
+function AppStorageUtilitiesModule.setPasskeySignupUsername(p1)
 	setMultiPageSignupKey("PasskeySignupName", p1)
 end
 
-function Module.getPreviousAccountsList()
+function AppStorageUtilitiesModule.getPreviousAccountsList()
 	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy), HttpService (copy)
 	if game:GetEngineFeature("PreviousAccountsListAvailable") then
 		local Item = AppStorageService:GetItem(AuthLocalStorageKeysModule.PreviousAccountsList) or ""
@@ -304,7 +302,7 @@ function Module.getPreviousAccountsList()
 	end
 end
 
-function Module.setPreviousAccountsList(Input)
+function AppStorageUtilitiesModule.setPreviousAccountsList(Input)
 	-- upvalues: HttpService (copy), AppStorageService (copy), AuthLocalStorageKeysModule (copy)
 	if game:GetEngineFeature("PreviousAccountsListAvailable") then
 		AppStorageService:SetItem(AuthLocalStorageKeysModule.PreviousAccountsList, (HttpService:JSONEncode(Input)))
@@ -312,32 +310,28 @@ function Module.setPreviousAccountsList(Input)
 	end
 end
 
-function Module.getLastSuccessfulSignInMethod()
+function AppStorageUtilitiesModule.getLastSuccessfulSignInMethod()
 	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy)
-	if game:GetEngineFeature("LastSuccessfulSignInMethodKeyAvailable") then
-		return AppStorageService:GetItem(AuthLocalStorageKeysModule.LastSuccessfulSignInMethod)
-	else
-		return ""
-	end
+	return if game:GetEngineFeature("LastSuccessfulSignInMethodKeyAvailable") then AppStorageService:GetItem(AuthLocalStorageKeysModule.LastSuccessfulSignInMethod) else ""
 end
 
-function Module.setLastSuccessfulSignInMethod(Value)
+function AppStorageUtilitiesModule.setLastSuccessfulSignInMethod(Value)
 	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy)
 	if game:GetEngineFeature("LastSuccessfulSignInMethodKeyAvailable") then
 		AppStorageService:SetItem(AuthLocalStorageKeysModule.LastSuccessfulSignInMethod, Value)
 	end
 end
 
-function Module.setDiscoveryClientFallbackCache(Value)
+function AppStorageUtilitiesModule.setDiscoveryClientFallbackCache(Value)
 	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy)
 	if game:GetEngineFeature("UniversalAppDiscoveryClientFallbackCacheStorageKey") then
 		AppStorageService:SetItem(AuthLocalStorageKeysModule.DiscoveryClientFallbackCache, Value)
 	end
 end
 
-function Module.flush()
+function AppStorageUtilitiesModule.flush()
 	-- upvalues: AppStorageService (copy)
 	AppStorageService:Flush()
 end
 
-return Module
+return AppStorageUtilitiesModule

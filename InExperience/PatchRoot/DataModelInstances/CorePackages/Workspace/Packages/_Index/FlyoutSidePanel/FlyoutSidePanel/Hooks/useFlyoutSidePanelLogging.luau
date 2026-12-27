@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
-local Parent = FlyoutSidePanel.Parent
+﻿local FlyoutSidePanel = script:FindFirstAncestor("FlyoutSidePanel")
 local UseFlyoutTradesEntryExposureLoggingModule = require(FlyoutSidePanel.Hooks.useFlyoutTradesEntryExposureLogging)
 local UseFlyoutProfileEntryExposureLoggingModule = require(FlyoutSidePanel.Hooks.useFlyoutProfileEntryExposureLogging)
 local UseCTAChangeMorePageFlyoutButtonTextExposureLoggingModule = require(FlyoutSidePanel.Hooks.useCTAChangeMorePageFlyoutButtonTextExposureLogging)
@@ -14,7 +10,7 @@ local FFlagFlyoutTradesEntryImpressionLoggingModule = require(FlyoutSidePanel.Fl
 local FFlagFlyoutSidePanelIxpEnabledModule = require(FlyoutSidePanel.Flags.FFlagFlyoutSidePanelIxpEnabled)
 local FFlagEnableFlyoutSessionTrackingModule = require(FlyoutSidePanel.Flags.FFlagEnableFlyoutSessionTracking)
 local UseFlyoutSessionTrackingModule = if FFlagEnableFlyoutSessionTrackingModule then require(FlyoutSidePanel.Hooks.useFlyoutSessionTracking) else nil
-local SharedFlagsModule = require(Parent.SharedFlags)
+local SharedFlagsModule = require(FlyoutSidePanel.Parent.SharedFlags)
 local FFlagEnableMeTabProfile = SharedFlagsModule.FFlagEnableMeTabProfile
 local FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled
 local FFlagRenameMessagesToInboxIxpEnabled = SharedFlagsModule.FFlagRenameMessagesToInboxIxpEnabled

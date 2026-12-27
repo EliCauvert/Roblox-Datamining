@@ -1,53 +1,50 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("GameCollections").Parent
 local IsVRAppBuildFunction = require(Parent.AppCommonLib).IsVRAppBuild
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local FFlagAppIaHomeCampaignSubTab = require(Parent.SharedFlags).FFlagAppIaHomeCampaignSubTab
-local Str = "Other"
+local v1 = "Other"
 pcall(function()
-	-- upvalues: UserInputService (copy), Str (ref)
+	-- upvalues: UserInputService (copy), v1 (ref)
 	local Platform = UserInputService:GetPlatform()
 	
 	if Platform == Enum.Platform.Android then
-		Str = "Android"
+		v1 = "Android"
 		
 		return
 	end
 	if Platform == Enum.Platform.IOS then
-		Str = "iOS"
+		v1 = "iOS"
 		
 		return
 	end
 	if Platform == Enum.Platform.Windows then
-		Str = "Win"
+		v1 = "Win"
 		
 		return
 	end
 	if Platform == Enum.Platform.UWP then
-		Str = "UWP"
+		v1 = "UWP"
 		
 		return
 	end
 	if Platform == Enum.Platform.OSX then
-		Str = "Mac"
+		v1 = "Mac"
 		
 		return
 	end
 	if Platform == Enum.Platform.XBox360 or Platform == Enum.Platform.XBoxOne then
-		Str = "XBox"
+		v1 = "XBox"
 		
 		return
 	end
 	if Platform == Enum.Platform.PS4 or game:GetEngineFeature("PlatformEnumPS5") and Platform == Enum.Platform.PS5 then
-		Str = "PS"
+		v1 = "PS"
 	end
 end)
 
 return function(p1, Games, p2, p3)
-	-- upvalues: AppPage (copy), FFlagAppIaHomeCampaignSubTab (copy), Str (ref), IsVRAppBuildFunction (copy)
+	-- upvalues: AppPage (copy), FFlagAppIaHomeCampaignSubTab (copy), v1 (ref), IsVRAppBuildFunction (copy)
 	if not p1 or not p1.Diag then return end
 	if not Games then return end
 	local GamesList = "Other"
@@ -68,6 +65,5 @@ return function(p1, Games, p2, p3)
 	elseif FFlagAppIaHomeCampaignSubTab and Games == AppPage.Campaign then
 		GamesList = if p3 == 1 then "GamesList" else "Campaign"
 	end
-	local Vr = if IsVRAppBuildFunction() then "VR" else Str
-	p1.Diag:reportCounterSimple(Vr .. "-GameImps-" .. GamesList, p2)
+	p1.Diag:reportCounterSimple((if IsVRAppBuildFunction() then "VR" else v1) .. "-GameImps-" .. GamesList, p2)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local VRService = game:GetService("VRService")
 local _ = game:GetService("AppStorageService")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -31,7 +28,7 @@ local _ = game:DefineFastInt("InExperienceChatTooltipShowDelayMs", 1000)
 local _ = game:DefineFastInt("InExperienceChatTooltipDismissDelayMs", 7000)
 local GameSettings = UserSettings().GameSettings
 
-local function shouldShowEmptyBadge(): boolean --[[ Line: 40 | Recovered 2 calls inlined by the compiler ]]
+local function _(): boolean
 	return game:GetService("TextChatService").ChatVersion == Enum.ChatVersion.TextChatService
 end
 
@@ -66,9 +63,9 @@ function ChatIcon.init(p1)
 end
 
 function ChatIcon.render(p1)
-	-- upvalues: WithStyleFunction (copy), TenFootInterfaceModule (copy), VRService (copy), GetExperienceChatVisualConfigFunction (copy), Images (copy), FFlagTopBarSignalizeKeepOutAreas (copy), ConstantsModule (copy), RoactModule (copy), IconButtonModule (copy), Badge (copy), BadgeStates (copy), shouldShowEmptyBadge (copy)
+	-- upvalues: WithStyleFunction (copy), TenFootInterfaceModule (copy), VRService (copy), GetExperienceChatVisualConfigFunction (copy), Images (copy), FFlagTopBarSignalizeKeepOutAreas (copy), ConstantsModule (copy), RoactModule (copy), IconButtonModule (copy), Badge (copy), BadgeStates (copy)
 	return WithStyleFunction(function(_)
-		-- upvalues: p1 (copy), TenFootInterfaceModule (upval), VRService (upval), GetExperienceChatVisualConfigFunction (upval), Images (upval), FFlagTopBarSignalizeKeepOutAreas (upval), ConstantsModule (upval), RoactModule (upval), IconButtonModule (upval), Badge (upval), BadgeStates (upval), shouldShowEmptyBadge (upval)
+		-- upvalues: p1 (copy), TenFootInterfaceModule (upval), VRService (upval), GetExperienceChatVisualConfigFunction (upval), Images (upval), FFlagTopBarSignalizeKeepOutAreas (upval), ConstantsModule (upval), RoactModule (upval), IconButtonModule (upval), Badge (upval), BadgeStates (upval)
 		local NoVREnabled: boolean = p1.props.topBarEnabled and (p1.props.chatEnabled and (not TenFootInterfaceModule:IsEnabled() and not VRService.VREnabled))
 		local ExperienceChatVisualConfig = GetExperienceChatVisualConfigFunction()
 		local IconSize = ExperienceChatVisualConfig.iconSize
@@ -79,11 +76,17 @@ function ChatIcon.render(p1)
 			if NoVREnabled and Frame then
 				if FFlagTopBarSignalizeKeepOutAreas then
 					p1.keepOutAreasStore.setKeepOutArea(ConstantsModule.ChatIconKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
+					
+					return
 				else
 					p1.props.setKeepOutArea(ConstantsModule.ChatIconKeepOutAreaId, Frame.AbsolutePosition, Frame.AbsoluteSize)
+					
+					return
 				end
 			elseif FFlagTopBarSignalizeKeepOutAreas then
 				p1.keepOutAreasStore.removeKeepOutArea(ConstantsModule.ChatIconKeepOutAreaId)
+				
+				return
 			else
 				p1.props.removeKeepOutArea(ConstantsModule.ChatIconKeepOutAreaId)
 			end
@@ -100,17 +103,9 @@ function ChatIcon.render(p1)
 		if p1.buttonRef.current then
 			v34(p1.buttonRef.current)
 		end
-		local Element = RoactModule.createElement(IconButtonModule, {
-			icon = Image,
-			iconSize = IconSize,
-			onActivated = p1.chatIconActivated,
-			[RoactModule.Change.AbsoluteSize] = v34,
-			[RoactModule.Change.AbsolutePosition] = v34,
-			[RoactModule.Ref] = v35
-		})
-		local CreateElementFunction2 = RoactModule.createElement
-		local Str = "TextButton"
-		local Data = {
+		local CreateElementFunction1 = RoactModule.createElement
+		local v2 = "TextButton"
+		local config = {
 			Text = "",
 			BackgroundTransparency = 1,
 			Selectable = false,
@@ -118,31 +113,39 @@ function ChatIcon.render(p1)
 			Size = UDim2.new(0, 44, 1, 0),
 			LayoutOrder = p1.props.layoutOrder
 		}
-		local Data1 = { Background = Element }
-		local CreateElementFunction1 = RoactModule.createElement
-		local Str1 = "Frame"
-		local Properties = {
+		local config1 = {
+			Background = RoactModule.createElement(IconButtonModule, {
+				icon = Image,
+				iconSize = IconSize,
+				onActivated = p1.chatIconActivated,
+				[RoactModule.Change.AbsoluteSize] = v34,
+				[RoactModule.Change.AbsolutePosition] = v34,
+				[RoactModule.Ref] = v35
+			})
+		}
+		local CreateElementFunction = RoactModule.createElement
+		local v3 = "Frame"
+		local config2 = {
 			BackgroundTransparency = 1,
 			ZIndex = 2,
 			Size = UDim2.fromScale(1, 1)
 		}
-		local T = {}
-		local Badge1 = false
+		local t = {}
+		local Element = false
 		
 		if p1.props.unreadMessages > 0 then
-			local CreateElementFunction = RoactModule.createElement
-			local ShouldShowEmptyBadge: boolean = shouldShowEmptyBadge()
-			Badge1 = CreateElementFunction(Badge, {
+			local IsChatVersionMatch = game:GetService("TextChatService").ChatVersion == Enum.ChatVersion.TextChatService
+			Element = RoactModule.createElement(Badge, {
 				hasShadow = false,
-				position = UDim2.fromOffset(18, if ShouldShowEmptyBadge then 6 else 2),
+				position = UDim2.fromOffset(18, if IsChatVersionMatch then 6 else 2),
 				anchorPoint = Vector2.new(0, 0),
-				value = shouldShowEmptyBadge() and BadgeStates.isEmpty or p1.props.unreadMessages
+				value = game:GetService("TextChatService").ChatVersion == Enum.ChatVersion.TextChatService and BadgeStates.isEmpty or p1.props.unreadMessages
 			})
 		end
-		T.Badge = Badge1
-		Data1.BadgeContainer = CreateElementFunction1(Str1, Properties, T)
+		t.Badge = Element
+		config1.BadgeContainer = CreateElementFunction(v3, config2, t)
 		
-		return CreateElementFunction2(Str, Data, Data1)
+		return CreateElementFunction1(v2, config, config1)
 	end)
 end
 

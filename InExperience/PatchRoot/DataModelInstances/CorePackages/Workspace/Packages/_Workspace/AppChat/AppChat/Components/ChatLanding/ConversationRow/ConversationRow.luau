@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -49,8 +46,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 	end, { Callback, RowRef })
 	
 	if UseConversationRowPresentationModuleResult.hasConversation then
-		local _UDim = UDim.new(0, UseConversationRowPresentationModuleResult.pagePaddingLeft)
-		local _UDim1 = UDim.new(0, UseConversationRowPresentationModuleResult.pagePaddingRight)
+		local _UDim = UDim.new(0, UseConversationRowPresentationModuleResult.pagePaddingRight)
 		local ShowBackground = UseConversationRowPresentationModuleResult.showBackground
 		
 		return ReactModule.createElement(FoundationModule.View, {
@@ -78,8 +74,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 					tag = "row align-y-center gap-small size-full",
 					Size = if FFlagAppChatExtendConversationListRowDividersModule then nil else UDim2.fromScale(1, 1),
 					padding = {
-						left = _UDim,
-						right = if FFlagAppChatExtendConversationListRowDividersModule then nil else _UDim1
+						left = UDim.new(0, UseConversationRowPresentationModuleResult.pagePaddingLeft),
+						right = if FFlagAppChatExtendConversationListRowDividersModule then nil else _UDim
 					}
 				}, {
 					avatar = ReactModule.createElement(FoundationModule.View, { tag = "size-1000-1000", LayoutOrder = 0 }, {
@@ -100,7 +96,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 							tag = "row align-y-center fill gap-small size-full-0 clip",
 							Name = "mainContent",
 							LayoutOrder = 1,
-							padding = if FFlagAppChatExtendConversationListRowDividersModule then { right = _UDim1 } else nil
+							padding = if FFlagAppChatExtendConversationListRowDividersModule then { right = _UDim } else nil
 						}, {
 							info = ReactModule.createElement(FoundationModule.View, {
 								tag = "col align-y-center fill gap-xxsmall size-0-full clip",

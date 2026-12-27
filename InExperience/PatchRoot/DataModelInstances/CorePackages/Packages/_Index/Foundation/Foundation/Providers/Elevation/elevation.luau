@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
-local Map = if require(Foundation.Utility.Flags).FoundationFloatingElevationLayer then {
+local Config = if require(Foundation.Utility.Flags).FoundationFloatingElevationLayer then {
 	[ElevationLayerModule.Popover] = { start = 4, finish = 99, step = 1 },
 	[ElevationLayerModule.Floating] = { start = 100, finish = 199, step = 10 },
 	[ElevationLayerModule.Drawer] = { start = 200, finish = 299, step = 10 },
@@ -20,9 +17,9 @@ local Map = if require(Foundation.Utility.Flags).FoundationFloatingElevationLaye
 }
 
 return {
-	ELEVATION_LAYERS = Map,
+	ELEVATION_LAYERS = Config,
 	getRelativeIndex = function(p1)
-		-- upvalues: Map (copy)
-		return p1.zIndex - Map[p1.layer].start
+		-- upvalues: Config (copy)
+		return p1.zIndex - Config[p1.layer].start
 	end
 }

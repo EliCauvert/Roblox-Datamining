@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -46,41 +43,41 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v15 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v15 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.creator_has_verified_badge = VarInt ~= 0
 			elseif Tag == 4 then
-				NewModule.price, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.price, v15 = ProtoModule.readVarIntI64(Buf, v1)
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v15 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v15 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v15 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.creator_name = buffer.tostring(Buffer2)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v15 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v15 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -89,21 +86,21 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		T.id = self.id
+		t.id = self.id
 	end
 	if self.creator_name ~= nil then
-		T.creatorName = self.creator_name
+		t.creatorName = self.creator_name
 	end
 	if self.creator_has_verified_badge ~= nil then
-		T.creatorHasVerifiedBadge = self.creator_has_verified_badge
+		t.creatorHasVerifiedBadge = self.creator_has_verified_badge
 	end
 	if self.price ~= nil then
-		T.price = self.price
+		t.price = self.price
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -135,7 +132,7 @@ Module.descriptor = {
 	name = "MarketplaceLookData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.MarketplaceLookData"
 }
-local Data = { MarketplaceLookData = Module }
-TypeRegistryModule.default:register(Data.MarketplaceLookData)
+local config = { MarketplaceLookData = Module }
+TypeRegistryModule.default:register(config.MarketplaceLookData)
 
-return { MarketplaceLookData = Data.MarketplaceLookData }
+return { MarketplaceLookData = config.MarketplaceLookData }

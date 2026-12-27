@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Home = script:FindFirstAncestor("Home")
+﻿local Home = script:FindFirstAncestor("Home")
 local HttpService = game:GetService("HttpService")
 local BuildHomePromptClientAttributesModule = require(Home.buildHomePromptClientAttributes)
 local BuildHomeSystemContextFeaturesModule = require(Home.buildHomeSystemContextFeatures)
@@ -24,9 +21,9 @@ local function buildContextualFeatures(p1)
 		end
 	end
 	if typeof(p1.contextualFeatures) == "table" then
-		for i, ContextualFeature in p1.contextualFeatures do
-			if typeof(i) == "string" and ContextualFeature ~= nil then
-				HomeSystemContextFeaturesModule[i] = tostring(ContextualFeature)
+		for i, contextualFeature in p1.contextualFeatures do
+			if typeof(i) == "string" and contextualFeature ~= nil then
+				HomeSystemContextFeaturesModule[i] = tostring(contextualFeature)
 			end
 		end
 	end
@@ -38,27 +35,27 @@ end
 
 return function(p2, p3)
 	-- upvalues: buildContextualFeatures (copy)
-	local T = {}
+	local t = {}
 	
 	if p3 then
 		if p3.sessionId and p3.sessionId ~= "" then
-			T.session_id = p3.sessionId
+			t.session_id = p3.sessionId
 		end
-		T.topic_ids = p3.topicIds
-		T.contextual_features = buildContextualFeatures(p3)
+		t.topic_ids = p3.topicIds
+		t.contextual_features = buildContextualFeatures(p3)
 		
 		if p3.cachedRobloxComponentToTemplateId then
-			T.cached_roblox_component_to_template_id = p3.cachedRobloxComponentToTemplateId
+			t.cached_roblox_component_to_template_id = p3.cachedRobloxComponentToTemplateId
 		end
 		if p3.clientCapabilities then
-			T.client_capabilities = p3.clientCapabilities
+			t.client_capabilities = p3.clientCapabilities
 		end
 		if p3.collectionLayout then
-			T.collection_layout = p2.HomeCollectionLayoutInfo.new({
+			t.collection_layout = p2.HomeCollectionLayoutInfo.new({
 				items_per_row = p3.collectionLayout.items_per_row,
 				rows_above_fold = p3.collectionLayout.rows_above_fold
 			})
 		end
 	end
-	return p2.HomePageRequest.new(T)
+	return p2.HomePageRequest.new(t)
 end

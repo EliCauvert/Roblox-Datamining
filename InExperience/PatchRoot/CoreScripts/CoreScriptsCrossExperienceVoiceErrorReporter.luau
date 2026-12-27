@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
+﻿local ContentProvider = game:GetService("ContentProvider")
 local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
@@ -23,12 +20,12 @@ game:DefineFastInt("CEVBacktraceRepeatedErrorRateLimitPeriod", 60)
 game:DefineFastInt("CEVBacktraceRepeatedErrorRateLimitProcessIntervalTenths", 10)
 game:DefineFastInt("CEVBacktraceErrorReportPercentage", 100)
 
-local function CanReportCEVBacktrace(): boolean --[[ Line: 41 | Recovered 1 call inlined by the compiler ]]
+local function _(): boolean
 	return math.random(1, 100) <= math.clamp(game:GetFastInt("CEVBacktraceErrorReportPercentage"), 0, 100)
 end
 
-if not game:GetFastFlag("DisableCEVBacktraceReporting") and game:GetFastString("CoreScriptBacktraceErrorUploadToken") ~= "" and (if CanReportCEVBacktrace() then true else false) then
-	local Data = {
+if not game:GetFastFlag("DisableCEVBacktraceReporting") and game:GetFastString("CoreScriptBacktraceErrorUploadToken") ~= "" and math.random(1, 100) <= math.clamp(game:GetFastInt("CEVBacktraceErrorReportPercentage"), 0, 100) then
+	local config = {
 		AppName = "CrossExperienceVoice",
 		LocalVersion = RunService:GetRobloxVersion(),
 		BaseUrl = ContentProvider.BaseUrl,
@@ -50,8 +47,8 @@ if not game:GetFastFlag("DisableCEVBacktraceReporting") and game:GetFastString("
 		httpService = HttpService,
 		token = game:GetFastString("CoreScriptBacktraceErrorUploadToken"),
 		processErrorReportMethod = function(p1)
-			-- upvalues: Data (copy), Players (copy), RunService (copy)
-			p1:addAttributes(Data)
+			-- upvalues: config (copy), Players (copy), RunService (copy)
+			p1:addAttributes(config)
 			p1:addAttributes({
 				PlayerCount = #Players:GetPlayers(),
 				RobloxChannel = RunService:GetRobloxClientChannel()
@@ -88,5 +85,5 @@ if not game:GetFastFlag("DisableCEVBacktraceReporting") and game:GetFastString("
 			warn(("CEV error reporter failed to handle an error:\n%s"):format(Result))
 		end
 	end)
-	Data.ServerVersion = RobloxReplicatedStorage:WaitForChild("GetServerVersion", math.huge):InvokeServer()
+	config.ServerVersion = RobloxReplicatedStorage:WaitForChild("GetServerVersion", 1e999):InvokeServer()
 end

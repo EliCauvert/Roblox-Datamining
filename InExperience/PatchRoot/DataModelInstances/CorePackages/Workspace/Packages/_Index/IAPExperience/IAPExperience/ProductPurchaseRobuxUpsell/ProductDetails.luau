@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local RoactFitComponentsModule = require(Parent1.RoactFitComponents)
@@ -48,30 +45,6 @@ function ExtendResult.render(p1)
 			XOffset = Props.itemIconWidth == nil and Large or Props.itemIconWidth
 			YOffset = Props.itemIconHeight == nil and Large or Props.itemIconHeight
 		end
-		local Element = if Props.itemIcon then RoactModule.createElement(ImageSetLabel, {
-			BackgroundTransparency = 1,
-			ImageTransparency = 0,
-			Position = UDim2.new(0, 5, 0, 5),
-			Size = UDim2.new(0, XOffset, 0, YOffset),
-			ScaleType = Enum.ScaleType.Stretch,
-			Image = Props.itemIcon
-		}) else RoactModule.createElement(ImageSetLabel, {
-			BackgroundTransparency = 1,
-			Position = UDim2.new(0, 5, 0, 5),
-			Size = UDim2.new(0, XOffset, 0, YOffset),
-			ScaleType = Enum.ScaleType.Stretch,
-			Image = IconsStatusImageunavailable,
-			ImageColor3 = Theme.UIDefault.Color,
-			ImageTransparency = Theme.UIDefault.Transparency
-		})
-		
-		if Props.model ~= nil then
-			Element = RoactModule.createElement(ModelViewportModule, {
-				model = Props.model,
-				Position = UDim2.fromOffset(5, 5),
-				Size = UDim2.fromOffset(XOffset, YOffset)
-			})
-		end
 		return RoactModule.createElement(FitFrameVertical, {
 			LayoutOrder = Props.layoutOrder,
 			BackgroundTransparency = 1,
@@ -90,7 +63,28 @@ function ExtendResult.render(p1)
 				HorizontalAlignment = Enum.HorizontalAlignment.Right,
 				VerticalAlignment = Enum.VerticalAlignment.Center,
 				margin = { top = 0, bottom = 0, left = 0, right = 20 }
-			}, { ItemIcon = Element }),
+			}, {
+				ItemIcon = if Props.model == nil then if Props.itemIcon then RoactModule.createElement(ImageSetLabel, {
+					BackgroundTransparency = 1,
+					ImageTransparency = 0,
+					Position = UDim2.new(0, 5, 0, 5),
+					Size = UDim2.new(0, XOffset, 0, YOffset),
+					ScaleType = Enum.ScaleType.Stretch,
+					Image = Props.itemIcon
+				}) else RoactModule.createElement(ImageSetLabel, {
+					BackgroundTransparency = 1,
+					Position = UDim2.new(0, 5, 0, 5),
+					Size = UDim2.new(0, XOffset, 0, YOffset),
+					ScaleType = Enum.ScaleType.Stretch,
+					Image = IconsStatusImageunavailable,
+					ImageColor3 = Theme.UIDefault.Color,
+					ImageTransparency = Theme.UIDefault.Transparency
+				}) else RoactModule.createElement(ModelViewportModule, {
+					model = Props.model,
+					Position = UDim2.fromOffset(5, 5),
+					Size = UDim2.fromOffset(XOffset, YOffset)
+				})
+			}),
 			ItemDetailsFrame = RoactModule.createElement(FitFrameVertical, {
 				LayoutOrder = 2,
 				BackgroundTransparency = 1,

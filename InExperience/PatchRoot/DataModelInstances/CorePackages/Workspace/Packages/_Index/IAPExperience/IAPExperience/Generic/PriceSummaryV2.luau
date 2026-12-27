@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -17,10 +14,10 @@ local FFlagUnifiedPurchaseFlowMarketplaceUIImprovements = require(Parent.Parent.
 local _ = require(Parent.ProductPurchase.PricingTypes)
 local PriceSummaryV2UseLocalizedBreakdown = game:DefineFastFlag("PriceSummaryV2UseLocalizedBreakdown", false)
 
-local function shouldShowPriceBreakdown(ItemPrice): boolean --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
-	if ItemPrice then
-		local BasePriceInRobux = ItemPrice.basePriceInRobux
-		local PriceInRobux = ItemPrice.priceInRobux
+local function _(p1): boolean
+	if p1 then
+		local BasePriceInRobux = p1.basePriceInRobux
+		local PriceInRobux = p1.priceInRobux
 		
 		return typeof(BasePriceInRobux) == "number" and typeof(PriceInRobux) == "number" and PriceInRobux < BasePriceInRobux
 	else
@@ -29,36 +26,39 @@ local function shouldShowPriceBreakdown(ItemPrice): boolean --[[ Line: 42 | Reco
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), UsePlaceholderLocalizationModule (copy), PriceSummaryV2UseLocalizedBreakdown (copy), UseRobuxTextModule (copy), ReactModule (copy), PriceLineItemModule (copy), DiscountRowModule (copy), View (copy), Divider (copy), Text (copy), shouldShowPriceBreakdown (copy)
+	-- upvalues: UseLocalizationFunction (copy), FFlagUnifiedPurchaseFlowMarketplaceUIImprovements (copy), UsePlaceholderLocalizationModule (copy), PriceSummaryV2UseLocalizedBreakdown (copy), UseRobuxTextModule (copy), ReactModule (copy), PriceLineItemModule (copy), DiscountRowModule (copy), View (copy), Divider (copy), Text (copy)
 	local ItemPrice = p1.itemPrice
 	local PriceInRobux = if ItemPrice then ItemPrice.priceInRobux else p1.amount
-	local ShouldShowPriceBreakdown: boolean = shouldShowPriceBreakdown(ItemPrice)
+	local v1 = nil
+	
+	if ItemPrice then
+		local BasePriceInRobux = ItemPrice.basePriceInRobux
+		local PriceInRobux1 = ItemPrice.priceInRobux
+		v1 = typeof(BasePriceInRobux) == "number" and typeof(PriceInRobux1) == "number" and PriceInRobux1 < BasePriceInRobux
+	else
+		v1 = false
+	end
 	local UseLocalizationResult = UseLocalizationFunction({
 		Total = "Feature.Catalog.Label.TotalUnformatted",
 		TotalPrice = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then "IAPExperience.PurchasePrompt.Label.TotalPriceV2" else nil
 	})
-	local UsePlaceholderLocalizationModuleResult = UsePlaceholderLocalizationModule({
+	local UseLocalizationResult1 = if PriceSummaryV2UseLocalizedBreakdown then UseLocalizationFunction({
+		TotalLabel = "IAPExperience.PurchasePrompt.Label.Total",
+		SubtotalLabel = if p1.subtotalItemCount then {
+			"IAPExperience.PurchasePrompt.Label.SubtotalWithItemCount",
+			itemCount = p1.subtotalItemCount
+		} else "IAPExperience.PurchasePrompt.Label.Subtotal"
+	}) else UsePlaceholderLocalizationModule({
 		TotalLabel = "IAPExperience.PurchasePrompt.Label.Total",
 		SubtotalLabel = if p1.subtotalItemCount then {
 			"IAPExperience.PurchasePrompt.Label.SubtotalWithItemCount",
 			itemCount = p1.subtotalItemCount
 		} else "IAPExperience.PurchasePrompt.Label.Subtotal"
 	})
-	
-	if PriceSummaryV2UseLocalizedBreakdown then
-		UsePlaceholderLocalizationModuleResult = UseLocalizationFunction({
-			TotalLabel = "IAPExperience.PurchasePrompt.Label.Total",
-			SubtotalLabel = if p1.subtotalItemCount then {
-				"IAPExperience.PurchasePrompt.Label.SubtotalWithItemCount",
-				itemCount = p1.subtotalItemCount
-			} else "IAPExperience.PurchasePrompt.Label.Subtotal"
-		})
-	end
-	local BasePriceInRobux = if ShouldShowPriceBreakdown and ItemPrice then ItemPrice.basePriceInRobux else PriceInRobux or 0
 	local UseRobuxTextModuleResult = UseRobuxTextModule(PriceInRobux)
-	local UseRobuxTextModuleResult1 = UseRobuxTextModule(BasePriceInRobux or 0)
+	local UseRobuxTextModuleResult1 = UseRobuxTextModule((if v1 and ItemPrice then ItemPrice.basePriceInRobux else PriceInRobux or 0) or 0)
 	
-	if not ShouldShowPriceBreakdown or not ItemPrice then
+	if not v1 or not ItemPrice then
 		return ReactModule.createElement(View, {
 			tag = "size-full-1300 padding-left-xxsmall padding-right-xxsmall padding-top-small padding-bottom-large"
 		}, {
@@ -96,35 +96,35 @@ return function(p1)
 		})
 	end
 	local LayoutOrder = 1
-	local Data = {
+	local config = {
 		SubtotalRow = ReactModule.createElement(PriceLineItemModule, {
-			label = UsePlaceholderLocalizationModuleResult.SubtotalLabel,
+			label = UseLocalizationResult1.SubtotalLabel,
 			amount = UseRobuxTextModuleResult1,
 			LayoutOrder = LayoutOrder
 		})
 	}
 	local NewLayoutOrder = LayoutOrder + 1
 	
-	for i, Discount in ipairs(ItemPrice.discounts) do
-		if Discount.amountInRobux > 0 then
-			Data["DiscountRow_" .. tostring(i)] = ReactModule.createElement(DiscountRowModule, {
-				discount = Discount,
-				label = Discount.localizedDiscountAttribution,
+	for i, discount in ipairs(ItemPrice.discounts) do
+		if discount.amountInRobux > 0 then
+			config["DiscountRow_" .. tostring(i)] = ReactModule.createElement(DiscountRowModule, {
+				discount = discount,
+				label = discount.localizedDiscountAttribution,
 				LayoutOrder = NewLayoutOrder
 			})
 			NewLayoutOrder += 1
 		end
 	end
-	Data.BreakdownDivider = ReactModule.createElement(View, {
+	config.BreakdownDivider = ReactModule.createElement(View, {
 		tag = "col size-full-0 auto-y shrink-0 self-stretch padding-top-small",
 		LayoutOrder = NewLayoutOrder
 	}, {
 		Line = ReactModule.createElement(Divider, { tag = "size-full-0 auto-y" })
 	})
-	Data.TotalRow = ReactModule.createElement(PriceLineItemModule, {
+	config.TotalRow = ReactModule.createElement(PriceLineItemModule, {
 		textStyle = "text-title-medium",
 		tag = "row size-full-0 auto-y align-y-center padding-x-xsmall padding-y-xsmall",
-		label = UsePlaceholderLocalizationModuleResult.TotalLabel,
+		label = UseLocalizationResult1.TotalLabel,
 		amount = UseRobuxTextModuleResult,
 		LayoutOrder = NewLayoutOrder + 1
 	})
@@ -134,6 +134,6 @@ return function(p1)
 	}, {
 		BorderContainer = ReactModule.createElement(View, {
 			tag = "col size-full-0 auto-y shrink-0 radius-medium padding-x-large padding-y-small stroke-default gap-xsmall"
-		}, Data)
+		}, config)
 	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local JavascriptHybridModule = require(script:FindFirstAncestor("GenericChallenges").Types.JavascriptHybrid)
+﻿local JavascriptHybridModule = require(script:FindFirstAncestor("GenericChallenges").Types.JavascriptHybrid)
 local HttpService = game:GetService("HttpService")
 
 return function(p1)
@@ -24,8 +21,8 @@ return function(p1)
 			return
 		end
 		if p1.Hooks ~= nil then
-			for _, Hook in p1.Hooks do
-				if Hook(Params) then return end
+			for _, hook in p1.Hooks do
+				if hook(Params) then return end
 			end
 		end
 		if Params.feature == JavascriptHybridModule.Feature.ChallengeCompleted then
@@ -36,11 +33,17 @@ return function(p1)
 			end
 			if p1.OnChallengeAbandoned == nil then
 				p1.OnChallengeLoadFailed(Params)
+				
+				return
 			else
 				p1.OnChallengeAbandoned()
+				
+				return
 			end
 		elseif Params.feature == JavascriptHybridModule.Feature.ChallengeInvalidated then
 			p1.OnChallengeInvalidated(Params)
+			
+			return
 		else
 			if Data.params.params.feature == JavascriptHybridModule.Feature.ChallengeDisplayed and p1.OnChallengeDisplayed ~= nil then
 				p1.OnChallengeDisplayed(Params)

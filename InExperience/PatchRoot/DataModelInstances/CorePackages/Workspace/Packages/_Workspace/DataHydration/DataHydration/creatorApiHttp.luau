@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpService = game:GetService("HttpService")
 local HttpClientModule = require(Parent.HttpClient)
 local UrlBuilderModule = require(Parent.UrlBuilder)
 local UrlBase = UrlBuilderModule.UrlBase
 local WithCsrfRetryModule = require(DataHydration.withCsrfRetry)
-local Module = {
+local CreatorApiHttpModule = {
 	baseUrl = function(p1)
 		-- upvalues: UrlBase (copy)
 		return (p1 or {}).baseUrl or UrlBase.APIS
@@ -20,14 +17,14 @@ local Module = {
 				local Headers = nil
 				
 				if Tbl.headers ~= nil then
-					local T = {}
+					local t = {}
 					
-					for i, Header in Tbl.headers do
+					for i, header in Tbl.headers do
 						if string.lower(i) ~= "accept" then
-							T[i] = Header
+							t[i] = header
 						end
 					end
-					Headers = T
+					Headers = t
 				end
 				local Copy = table.clone(Tbl)
 				Copy.headers = Headers
@@ -38,28 +35,28 @@ local Module = {
 	end
 }
 
-function Module.readNetwork(p1)
-	-- upvalues: Module (copy), HttpClientModule (copy)
-	local p2 = p1 or {}
-	local ReadNetwork = p2.readNetwork or p2.network
+function CreatorApiHttpModule.readNetwork(p1)
+	-- upvalues: CreatorApiHttpModule (copy), HttpClientModule (copy)
+	local P3 = p1 or {}
+	local ReadNetwork = P3.readNetwork or P3.network
 	
 	if ReadNetwork == nil then
 		local RequestInternalNetwork = HttpClientModule.createRequestInternalNetwork()
 		
-		return Module.withoutRestrictedAcceptHeader(if p2.retryReads == false then RequestInternalNetwork else HttpClientModule.withRetry(RequestInternalNetwork))
+		return CreatorApiHttpModule.withoutRestrictedAcceptHeader(if P3.retryReads == false then RequestInternalNetwork else HttpClientModule.withRetry(RequestInternalNetwork))
 	else
-		return Module.withoutRestrictedAcceptHeader(ReadNetwork)
+		return CreatorApiHttpModule.withoutRestrictedAcceptHeader(ReadNetwork)
 	end
 end
 
-function Module.mutatingNetwork(p1)
-	-- upvalues: Module (copy), WithCsrfRetryModule (copy), HttpClientModule (copy)
-	local p2 = p1 or {}
+function CreatorApiHttpModule.mutatingNetwork(p1)
+	-- upvalues: CreatorApiHttpModule (copy), WithCsrfRetryModule (copy), HttpClientModule (copy)
+	local P4 = p1 or {}
 	
-	return Module.withoutRestrictedAcceptHeader(p2.mutatingNetwork or (p2.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())))
+	return CreatorApiHttpModule.withoutRestrictedAcceptHeader(P4.mutatingNetwork or (P4.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())))
 end
 
-function Module.imagePart(p1)
+function CreatorApiHttpModule.imagePart(p1)
 	return {
 		name = "imageFile",
 		value = p1.content,
@@ -68,18 +65,18 @@ function Module.imagePart(p1)
 	}
 end
 
-function Module.buildMultipartBody(List): string
+function CreatorApiHttpModule.buildMultipartBody(List): string
 	local List1 = {}
 	
-	for _, Value in List do
-		table.insert(List1, "--" .. "-------CreatorMonetizationFormBoundary" .. "\r\n" .. (if Value.fileName == nil then ("Content-Disposition: form-data; name=\"%s\""):format(Value.name) else ("Content-Disposition: form-data; name=\"%s\"; filename=\"%s\""):format(Value.name, Value.fileName)) .. "\r\n" .. (if Value.contentType == nil then "" else "Content-Type: " .. Value.contentType .. "\r\n") .. "\r\n" .. Value.value .. "\r\n")
+	for _, value in List do
+		table.insert(List1, "--" .. "-------CreatorMonetizationFormBoundary" .. "\r\n" .. (if value.fileName == nil then ("Content-Disposition: form-data; name=\"%s\""):format(value.name) else ("Content-Disposition: form-data; name=\"%s\"; filename=\"%s\""):format(value.name, value.fileName)) .. "\r\n" .. (if value.contentType == nil then "" else "Content-Type: " .. value.contentType .. "\r\n") .. "\r\n" .. value.value .. "\r\n")
 	end
 	table.insert(List1, "---------CreatorMonetizationFormBoundary--\r\n")
 	
 	return table.concat(List1)
 end
 
-local function tryJsonDecode(Buf) --[[ Line: 118 | Recovered 2 calls inlined by the compiler ]]
+local function _(Buf)
 	-- upvalues: HttpService (copy)
 	if Buf == nil or Buf == "" then
 		return nil
@@ -90,65 +87,78 @@ local function tryJsonDecode(Buf) --[[ Line: 118 | Recovered 2 calls inlined by 
 	end
 end
 
-local function isOk(StatusCode: number): boolean --[[ Line: 127 | Recovered 2 calls inlined by the compiler ]]
-	return StatusCode >= 200 and StatusCode < 300
+local _ = function(p1: number): boolean
+	return p1 >= 200 and p1 < 300
 end
 
-function Module.errorFrom(p1)
-	-- upvalues: HttpService (copy), tryJsonDecode (copy)
+function CreatorApiHttpModule.errorFrom(p1)
+	-- upvalues: HttpService (copy)
 	local ResponseBody = p1.responseBody
-	local TryJsonDecodeResult = tryJsonDecode(ResponseBody)
-	if typeof(TryJsonDecodeResult) == "table" then
-		local ErrorMessage = TryJsonDecodeResult.errorMessage or TryJsonDecodeResult.message
+	local v1 = nil
+	
+	if ResponseBody == nil or ResponseBody == "" then
+		v1 = nil
+	else
+		local Success, Result = pcall(HttpService.JSONDecode, HttpService, if typeof(ResponseBody) == "buffer" then buffer.tostring(ResponseBody) else ResponseBody)
+		v1 = if Success then Result else nil
+	end
+	if typeof(v1) == "table" then
+		local ErrorMessage = v1.errorMessage or v1.message
 		
 		if typeof(ErrorMessage) == "string" then
-			return if typeof(TryJsonDecodeResult.errorCode) == "string" then `{TryJsonDecodeResult.errorCode}: {ErrorMessage}` else ErrorMessage, p1.statusCode
+			return if typeof(v1.errorCode) == "string" then `{v1.errorCode}: {ErrorMessage}` else ErrorMessage, p1.statusCode
 		end
 	end
 	return ("http %d: %s"):format(p1.statusCode, if typeof(p1.responseBody) == "buffer" then buffer.tostring(p1.responseBody) else p1.responseBody or ""), p1.statusCode
 end
 
-function Module.jsonDecoder(Callback)
-	-- upvalues: Module (copy), HttpService (copy), tryJsonDecode (copy), isOk (copy)
+function CreatorApiHttpModule.jsonDecoder(Callback)
+	-- upvalues: CreatorApiHttpModule (copy), HttpService (copy)
 	return function(p1)
-		-- upvalues: Module (upval), Callback (copy), HttpService (upval), tryJsonDecode (upval), isOk (upval)
+		-- upvalues: CreatorApiHttpModule (upval), Callback (copy), HttpService (upval)
 		local StatusCode: number = p1.statusCode
 		
-		if isOk(StatusCode) then
-			local ResponseBody = p1.responseBody
-			local TryJsonDecodeResult = tryJsonDecode(ResponseBody)
-			return Callback(TryJsonDecodeResult), nil, nil
-		else
-			local ErrorFromResult, ErrorFromResult2 = Module.errorFrom(p1)
+		if StatusCode < 200 or StatusCode >= 300 then
+			local ErrorFromResult, ErrorFromResult2 = CreatorApiHttpModule.errorFrom(p1)
 			
 			return nil, ErrorFromResult, ErrorFromResult2
 		end
+		local ResponseBody = p1.responseBody
+		local v1 = nil
+		
+		if ResponseBody == nil or ResponseBody == "" then
+			v1 = nil
+		else
+			local Success, Result = pcall(HttpService.JSONDecode, HttpService, if typeof(ResponseBody) == "buffer" then buffer.tostring(ResponseBody) else ResponseBody)
+			v1 = if Success then Result else nil
+		end
+		return Callback(v1), nil, nil
 	end
 end
 
-function Module.noContentDecoder(Callback)
-	-- upvalues: Module (copy), isOk (copy)
+function CreatorApiHttpModule.noContentDecoder(Callback)
+	-- upvalues: CreatorApiHttpModule (copy)
 	return function(p1)
-		-- upvalues: Module (upval), Callback (copy), isOk (upval)
+		-- upvalues: CreatorApiHttpModule (upval), Callback (copy)
 		local StatusCode: number = p1.statusCode
 		
-		if isOk(StatusCode) then
+		if StatusCode >= 200 and StatusCode < 300 then
 			return Callback(), nil, nil
 		else
-			local ErrorFromResult, ErrorFromResult2 = Module.errorFrom(p1)
+			local ErrorFromResult, ErrorFromResult2 = CreatorApiHttpModule.errorFrom(p1)
 			
 			return nil, ErrorFromResult, ErrorFromResult2
 		end
 	end
 end
 
-function Module.multipart(NetworkImpl, Method, Url, p1, AnalyticsKey, Decode)
-	-- upvalues: HttpClientModule (copy), Module (copy)
+function CreatorApiHttpModule.multipart(NetworkImpl, Method, Url, p1, AnalyticsKey, Decode)
+	-- upvalues: HttpClientModule (copy), CreatorApiHttpModule (copy)
 	return HttpClientModule.asPromise(HttpClientModule.createRequest({
 		networkImpl = NetworkImpl,
 		method = Method,
 		url = Url,
-		body = Module.buildMultipartBody(p1),
+		body = CreatorApiHttpModule.buildMultipartBody(p1),
 		headers = {},
 		encode = HttpClientModule.encodeRaw("multipart/form-data; boundary=-------CreatorMonetizationFormBoundary"),
 		decode = Decode,
@@ -156,7 +166,7 @@ function Module.multipart(NetworkImpl, Method, Url, p1, AnalyticsKey, Decode)
 	}))
 end
 
-function Module.json(NetworkImpl, Method, Url, Body, AnalyticsKey, Decode)
+function CreatorApiHttpModule.json(NetworkImpl, Method, Url, Body, AnalyticsKey, Decode)
 	-- upvalues: HttpClientModule (copy)
 	return HttpClientModule.asPromise(HttpClientModule.createRequest({
 		networkImpl = NetworkImpl,
@@ -169,33 +179,29 @@ function Module.json(NetworkImpl, Method, Url, Body, AnalyticsKey, Decode)
 	}))
 end
 
-function Module.get(p1, Url, AnalyticsKey, p2)
-	-- upvalues: HttpClientModule (copy), Module (copy)
+function CreatorApiHttpModule.get(p1, Url, AnalyticsKey, p2)
+	-- upvalues: HttpClientModule (copy), CreatorApiHttpModule (copy)
 	return HttpClientModule.asPromise(HttpClientModule.createRequest({
 		method = "GET",
 		body = nil,
-		networkImpl = Module.readNetwork(p1),
+		networkImpl = CreatorApiHttpModule.readNetwork(p1),
 		url = Url,
 		headers = {},
 		analyticsKey = AnalyticsKey,
-		decode = Module.jsonDecoder(p2)
+		decode = CreatorApiHttpModule.jsonDecoder(p2)
 	}))
 end
 
-function Module.withQuery(p1, List)
+function CreatorApiHttpModule.withQuery(p1, List)
 	-- upvalues: UrlBuilderModule (copy)
-	local T = {}
+	local t = {}
 	
-	for i, Value in List do
-		if Value ~= nil and Value ~= "" then
-			T[i] = Value
+	for i, value in List do
+		if value ~= nil and value ~= "" then
+			t[i] = value
 		end
 	end
-	if next(T) == nil then
-		return p1
-	else
-		return UrlBuilderModule.UrlBuilder.addQueryString(p1, T)
-	end
+	return if next(t) == nil then p1 else UrlBuilderModule.UrlBuilder.addQueryString(p1, t)
 end
 
-return Module
+return CreatorApiHttpModule

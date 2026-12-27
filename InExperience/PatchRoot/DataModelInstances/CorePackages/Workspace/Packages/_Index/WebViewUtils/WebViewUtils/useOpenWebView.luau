@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("WebViewUtils").Parent
+﻿local Parent = script:FindFirstAncestor("WebViewUtils").Parent
 local ReactModule = require(Parent.React)
 local UseEffectFunction = ReactModule.useEffect
 local UseCallbackFunction = ReactModule.useCallback
@@ -51,6 +48,8 @@ return function()
 				end
 			end)
 			WebViewService:OpenWindow(Url, Title, true)
+			
+			return
 		else
 			BrowserService:SendCommand(HttpService:JSONEncode({
 				command = "open",

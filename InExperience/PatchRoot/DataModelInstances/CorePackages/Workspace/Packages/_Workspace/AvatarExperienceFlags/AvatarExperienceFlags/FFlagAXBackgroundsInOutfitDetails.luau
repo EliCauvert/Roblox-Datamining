@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local FFlagAXBackgroundsOutfitPersistenceModule = require(script.Parent.FFlagAXBackgroundsOutfitPersistence)
+﻿local FFlagAXBackgroundsOutfitPersistenceModule = require(script.Parent.FFlagAXBackgroundsOutfitPersistence)
 local AXBackgroundsInOutfitDetails = game:DefineFastFlag("AXBackgroundsInOutfitDetails", false)
 
 return require(script.Parent.FFlagAXBackgroundsRoot) and (FFlagAXBackgroundsOutfitPersistenceModule and AXBackgroundsInOutfitDetails)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -18,10 +15,10 @@ local ComponentSubtextModule = require(GenericAbuseReporting.Bedui.Components.Co
 local GetPlaceMediaAssetIdsModule = require(GenericAbuseReporting.Bedui.Utils.getPlaceMediaAssetIds)
 local UseFormDataModule = require(GenericAbuseReporting.Bedui.Provider.useFormData)
 local _UDim2 = UDim2.fromOffset(180, 101)
-local Map = { [AbuseVectorModule.Place] = "THUMBNAIL_IDS" }
+local config = { [AbuseVectorModule.Place] = "THUMBNAIL_IDS" }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseFormDataModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AbuseVectorModule (copy), GetPlaceMediaAssetIdsModule (copy), Map (copy), View (copy), Checkbox (copy), Image (copy), ScaleType (copy), _UDim2 (copy), Text (copy), ComponentSubtextModule (copy)
+	-- upvalues: ReactModule (copy), UseFormDataModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AbuseVectorModule (copy), GetPlaceMediaAssetIdsModule (copy), config (copy), View (copy), Checkbox (copy), Image (copy), ScaleType (copy), _UDim2 (copy), Text (copy), ComponentSubtextModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState({})
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState({})
 	local Custom = UseFormDataModule().custom
@@ -44,9 +41,9 @@ return ReactModule.memo(function(p1)
 		Custom and Custom.universeId
 	})
 	local UseResult = ReactModule.useCallback(function(Value)
-		-- upvalues: UseStateResult2_1 (copy), p1 (copy), AbuseVectorModule (upval), UpdateAdditionalReportTagsFunction (copy), UseRefResult (copy), Map (upval)
+		-- upvalues: UseStateResult2_1 (copy), p1 (copy), AbuseVectorModule (upval), UpdateAdditionalReportTagsFunction (copy), UseRefResult (copy), config (upval)
 		UseStateResult2_1(function(Tbl)
-			-- upvalues: Value (copy), p1 (upval), AbuseVectorModule (upval), UpdateAdditionalReportTagsFunction (upval), UseRefResult (upval), Map (upval)
+			-- upvalues: Value (copy), p1 (upval), AbuseVectorModule (upval), UpdateAdditionalReportTagsFunction (upval), UseRefResult (upval), config (upval)
 			local Copy = table.clone(Tbl)
 			local FoundIndex: number? = table.find(Copy, Value)
 			
@@ -59,7 +56,7 @@ return ReactModule.memo(function(p1)
 				local Joined = table.concat(Copy, ",")
 				
 				if UpdateAdditionalReportTagsFunction then
-					UpdateAdditionalReportTagsFunction(UseRefResult.current, { tagKey = Map[p1.abuseVector], tagValue = Joined })
+					UpdateAdditionalReportTagsFunction(UseRefResult.current, { tagKey = config[p1.abuseVector], tagValue = Joined })
 				end
 			end
 			return Copy
@@ -69,26 +66,26 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UseStateResult (copy), ReactModule (upval), View (upval), Checkbox (upval), UseStateResult1 (copy), UseResult (copy), Image (upval), ScaleType (upval), _UDim2 (upval)
 		local Elements = {}
 		
-		for LayoutOrder, Value in ipairs(UseStateResult) do
+		for LayoutOrder, value in ipairs(UseStateResult) do
 			table.insert(Elements, ReactModule.createElement(View, {
 				tag = "size-0-0 auto-xy row gap-small self-center border-radius-medium padding-small",
 				LayoutOrder = LayoutOrder
 			}, {
 				Checkbox = ReactModule.createElement(Checkbox, {
 					label = "",
-					isChecked = table.find(UseStateResult1, Value) ~= nil,
+					isChecked = table.find(UseStateResult1, value) ~= nil,
 					onActivated = function()
-						-- upvalues: UseResult (upval), Value (copy)
-						UseResult(Value)
+						-- upvalues: UseResult (upval), value (copy)
+						UseResult(value)
 					end
 				}),
 				Image = ReactModule.createElement(Image, {
-					Image = `rbxthumb://type=Asset&id={Value}&w=768&h=432`,
+					Image = `rbxthumb://type=Asset&id={value}&w=768&h=432`,
 					ScaleType = ScaleType.Fit,
 					Size = _UDim2,
 					onActivated = function()
-						-- upvalues: UseResult (upval), Value (copy)
-						UseResult(Value)
+						-- upvalues: UseResult (upval), value (copy)
+						UseResult(value)
 					end
 				})
 			}))

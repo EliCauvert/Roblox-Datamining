@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local PurchaseItemsSuccessModule = require(AvatarExperienceCatalog.State.Actions.PurchaseItemsSuccess)
@@ -17,17 +14,16 @@ local FFlagAXMISEnableMultiShoppingUnifiedEvents = AvatarExperienceFlagsModule.F
 local FFlagAXUnifiedEventStrictPayloads = AvatarExperienceFlagsModule.FFlagAXUnifiedEventStrictPayloads
 local FFlagAXMISSaveWearFix = AvatarExperienceFlagsModule.FFlagAXMISSaveWearFix
 local FFlagAXBackgroundsCustomizeHydration = AvatarExperienceFlagsModule.FFlagAXBackgroundsCustomizeHydration
-local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local ApplyProfileConfigurationFunction = require(Parent.AvatarExperienceRodux).Actions.ApplyProfileConfiguration
-local AvatarBackground = AvatarExperienceCommonModule.Constants.ASSET_TYPE_NAME_TO_ID_STRING.AvatarBackground
+local AvatarBackground = require(Parent.AvatarExperienceCommon).Constants.ASSET_TYPE_NAME_TO_ID_STRING.AvatarBackground
 
 local function maybeApplyPurchasedBackground(p1, EquippableAssets)
 	-- upvalues: AvatarBackground (copy), ApplyProfileConfigurationFunction (copy)
 	local Number: number? = nil
 	
-	for _, EquippableAsset in EquippableAssets do
-		if EquippableAsset.assetTypeId == AvatarBackground then
-			Number = tonumber(EquippableAsset.assetId)
+	for _, equippableAsset in EquippableAssets do
+		if equippableAsset.assetTypeId == AvatarBackground then
+			Number = tonumber(equippableAsset.assetId)
 		end
 	end
 	if Number then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local _ = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
+﻿local _ = require(script:FindFirstAncestor("DataHydration").Parent.MomentsTypes)
 
 local function decodeEmoji(p1)
 	return if type(p1) == "table" and (type(p1.id) == "string" and p1.id ~= "" and (type(p1.name) == "string" and p1.name ~= "")) then {
@@ -26,8 +23,8 @@ local function decodeEmojiSet(p1)
 	local EmojiPage = {}
 	
 	if type(p1.emoji_page) == "table" then
-		for _, Value in p1.emoji_page do
-			local DecodeEmojiResult = decodeEmoji(Value)
+		for _, value in p1.emoji_page do
+			local DecodeEmojiResult = decodeEmoji(value)
 			
 			if DecodeEmojiResult ~= nil then
 				table.insert(EmojiPage, DecodeEmojiResult)
@@ -49,8 +46,8 @@ return {
 		local EmojiSets = {}
 		
 		if type(p2) == "table" and type(p2.emoji_sets) == "table" then
-			for _, EmojiSet in p2.emoji_sets do
-				local DecodeEmojiSetResult = decodeEmojiSet(EmojiSet)
+			for _, emojiSet in p2.emoji_sets do
+				local DecodeEmojiSetResult = decodeEmojiSet(emojiSet)
 				
 				if DecodeEmojiSetResult ~= nil then
 					table.insert(EmojiSets, DecodeEmojiSetResult)
@@ -69,9 +66,9 @@ return {
 		end
 		local List = {}
 		
-		for _, EmojiSet in p3.emojiSets do
-			for _, Value in EmojiSet.emojiPage do
-				table.insert(List, Value)
+		for _, emojiSet in p3.emojiSets do
+			for _, value in emojiSet.emojiPage do
+				table.insert(List, value)
 			end
 		end
 		return List

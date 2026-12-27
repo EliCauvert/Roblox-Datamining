@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Localization = require(script.Parent.Parent.InExperienceLocales).Localization
+﻿local Localization = require(script.Parent.Parent.InExperienceLocales).Localization
 local NewLocalization = Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
 
 return {

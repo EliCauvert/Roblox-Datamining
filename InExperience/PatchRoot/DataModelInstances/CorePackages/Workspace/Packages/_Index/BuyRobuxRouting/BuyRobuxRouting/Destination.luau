@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local BuyRobuxRouting = script:FindFirstAncestor("BuyRobuxRouting")
+﻿local BuyRobuxRouting = script:FindFirstAncestor("BuyRobuxRouting")
 local Parent = BuyRobuxRouting.Parent
 local HttpService = game:GetService("HttpService")
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -18,7 +15,7 @@ local FFlagBypassBuyRobuxSduiSupportForWebRouting = SharedFlagsModule.FFlagBypas
 local LogBuyRobuxRoutingDecisionModule = require(script.Parent.logBuyRobuxRoutingDecision)
 local Replaced = string.gsub(game:GetService("ContentProvider").BaseUrl:lower(), "/m.", "/www.")
 
-local function isExcludedRegion() --[[ Line: 47 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: GetAppFeaturePoliciesFunction (copy)
 	local AppFeaturePolicies = GetAppFeaturePoliciesFunction()
 	
@@ -54,13 +51,15 @@ local function appendRoutingContext(Text: string, Input): string
 	return Text .. (if string.find(Text, "?", 1, true) then "&" else "?") .. table.concat(List, "&")
 end
 
-local function webDestination(Url, ShouldExpose)
+local _ = function(Url, ShouldExpose)
 	return { kind = "web", url = Url, shouldExpose = ShouldExpose }
 end
 
 local function resolveDestinationWithWebContext(p1)
-	-- upvalues: GetAppFeaturePoliciesFunction (copy), LogBuyRobuxRoutingDecisionModule (copy), appendRoutingContext (copy), buildUrl (copy), FFlagBypassBuyRobuxSduiSupportForWebRouting (copy), IsSduiBuyRobuxSupportedModule (copy), FFlagEnableBuyRobuxSdui (copy), FFlagBuyRobuxLatencyIxpEnabled (copy), FFlagEnableBuyRobuxNextJS (copy), isExcludedRegion (copy)
-	if isExcludedRegion() then
+	-- upvalues: GetAppFeaturePoliciesFunction (copy), LogBuyRobuxRoutingDecisionModule (copy), appendRoutingContext (copy), buildUrl (copy), FFlagBypassBuyRobuxSduiSupportForWebRouting (copy), IsSduiBuyRobuxSupportedModule (copy), FFlagEnableBuyRobuxSdui (copy), FFlagBuyRobuxLatencyIxpEnabled (copy), FFlagEnableBuyRobuxNextJS (copy)
+	local AppFeaturePolicies = GetAppFeaturePoliciesFunction()
+	
+	if AppFeaturePolicies.useLuobuAuthentication() or (AppFeaturePolicies.getUseVNGUserAgreementPopup() or (AppFeaturePolicies.getRedirectBuyRobuxToVNG() or AppFeaturePolicies.getShowVNGTosForRobuxUpsell())) then
 		LogBuyRobuxRoutingDecisionModule("controlWeb", "excludedRegion")
 		
 		return {
@@ -103,10 +102,11 @@ local function resolveDestinationWithWebContext(p1)
 end
 
 local function resolveDestination(p1)
-	-- upvalues: buildUrl (copy), GetAppFeaturePoliciesFunction (copy), LogBuyRobuxRoutingDecisionModule (copy), FFlagBypassBuyRobuxSduiSupportForWebRouting (copy), IsSduiBuyRobuxSupportedModule (copy), FFlagEnableBuyRobuxSdui (copy), FFlagBuyRobuxLatencyIxpEnabled (copy), FFlagEnableBuyRobuxNextJS (copy), isExcludedRegion (copy)
+	-- upvalues: buildUrl (copy), GetAppFeaturePoliciesFunction (copy), LogBuyRobuxRoutingDecisionModule (copy), FFlagBypassBuyRobuxSduiSupportForWebRouting (copy), IsSduiBuyRobuxSupportedModule (copy), FFlagEnableBuyRobuxSdui (copy), FFlagBuyRobuxLatencyIxpEnabled (copy), FFlagEnableBuyRobuxNextJS (copy)
 	local Robux = buildUrl("upgrades/robux", p1)
+	local AppFeaturePolicies = GetAppFeaturePoliciesFunction()
 	
-	if isExcludedRegion() then
+	if AppFeaturePolicies.useLuobuAuthentication() or (AppFeaturePolicies.getUseVNGUserAgreementPopup() or (AppFeaturePolicies.getRedirectBuyRobuxToVNG() or AppFeaturePolicies.getShowVNGTosForRobuxUpsell())) then
 		LogBuyRobuxRoutingDecisionModule("controlWeb", "excludedRegion")
 		
 		return { kind = "web", shouldExpose = false, url = Robux }

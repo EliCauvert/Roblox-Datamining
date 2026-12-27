@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local AvatarAssetTypeMappingsModule = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings)
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local AssetTypeToAccessoryType = AvatarAssetTypeMappingsModule.assetTypeToAccessoryType
@@ -16,12 +13,12 @@ local function getEquippedEmoteIds(HumanoidDescription)
 	end)
 	local List = {}
 	
-	for _, EquippedEmote in EquippedEmotes do
-		local Emote = Emotes[EquippedEmote.Name]
+	for _, equippedEmote in EquippedEmotes do
+		local Emote = Emotes[equippedEmote.Name]
 		
 		if Emote then
-			for _, Value in Emote do
-				table.insert(List, Value)
+			for _, value in Emote do
+				table.insert(List, value)
 			end
 		end
 	end
@@ -40,8 +37,8 @@ local function getEquippedMakeupIds(HumanoidDescription, p1, List)
 		return if A.Order == B.Order then A.AssetId < B.AssetId else A.Order < B.Order
 	end)
 	
-	for _, Value in List1 do
-		table.insert(List, (tostring(Value.AssetId)))
+	for _, value in List1 do
+		table.insert(List, (tostring(value.AssetId)))
 	end
 	return List
 end
@@ -50,30 +47,30 @@ return function(p2, List)
 	-- upvalues: AssetTypeToAccessoryType (copy), AssetTypeToMakeupType (copy), getEquippedMakeupIds (copy), getEquippedEmoteIds (copy), GetPropertyAssetFunction (copy)
 	local HumanoidDescription = p2.humanoidDescription
 	local List1 = {}
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
-	for _, Value in List do
-		local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[Value]
+	for _, value in List do
+		local AssetTypeToAccessoryTypeEntry = AssetTypeToAccessoryType[value]
 		
 		if AssetTypeToAccessoryTypeEntry then
-			T[AssetTypeToAccessoryTypeEntry] = true
+			t[AssetTypeToAccessoryTypeEntry] = true
 		end
-		local AssetTypeToMakeupTypeEntry = AssetTypeToMakeupType[Value]
+		local AssetTypeToMakeupTypeEntry = AssetTypeToMakeupType[value]
 		
 		if AssetTypeToMakeupTypeEntry then
-			T1[AssetTypeToMakeupTypeEntry] = true
+			t1[AssetTypeToMakeupTypeEntry] = true
 		end
 	end
-	if next(T) ~= nil then
-		for _, Accessory in HumanoidDescription:GetAccessories(true) do
-			if T[Accessory.AccessoryType] then
-				table.insert(List1, (tostring(Accessory.AssetId)))
+	if next(t) ~= nil then
+		for _, accessory in HumanoidDescription:GetAccessories(true) do
+			if t[accessory.AccessoryType] then
+				table.insert(List1, (tostring(accessory.AssetId)))
 			end
 		end
 	end
-	if next(T1) ~= nil then
-		List1 = getEquippedMakeupIds(HumanoidDescription, T1, List1)
+	if next(t1) ~= nil then
+		List1 = getEquippedMakeupIds(HumanoidDescription, t1, List1)
 	end
 	for _, AvatarAssetType in List do
 		if AvatarAssetType ~= Enum.AvatarAssetType.Gear then
@@ -82,11 +79,12 @@ return function(p2, List)
 				
 				if PropertyAsset and PropertyAsset ~= 0 and not table.find(List1, (tostring(PropertyAsset))) then
 					table.insert(List1, (tostring(PropertyAsset)))
+					continue
 				end
 				continue
 			end
-			for _, Value in getEquippedEmoteIds(HumanoidDescription) do
-				table.insert(List1, (tostring(Value)))
+			for _, value1 in getEquippedEmoteIds(HumanoidDescription) do
+				table.insert(List1, (tostring(value1)))
 			end
 		elseif p2.gearId then
 			table.insert(List1, (tostring(p2.gearId)))

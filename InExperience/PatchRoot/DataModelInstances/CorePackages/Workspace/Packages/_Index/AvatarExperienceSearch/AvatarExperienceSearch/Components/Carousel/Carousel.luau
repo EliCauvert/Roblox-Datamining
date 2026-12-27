@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local UserGameSettings = UserSettings():GetService("UserGameSettings")
+﻿local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Parent = script:FindFirstAncestor("AvatarExperienceSearch").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -17,7 +14,7 @@ local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Images = UIBloxModule.App.ImageSet.Images
 local IconsActionsCycleLeft = Images["icons/actions/cycleLeft"]
 local IconsActionsCycleRight = Images["icons/actions/cycleRight"]
-local Config = {
+local config = {
 	frequency = 2,
 	dampingRatio = 0.9,
 	restingPositionLimit = 0.5,
@@ -53,7 +50,7 @@ function CarouselScrollButton(p1)
 end
 
 function Carousel(p1)
-	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), ReactModule (copy), OtterModule (copy), UserGameSettings (copy), Config (copy), TutilsModule (copy), FoundationModule (copy), IconsActionsCycleLeft (copy), IconsActionsCycleRight (copy)
+	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), ReactModule (copy), OtterModule (copy), UserGameSettings (copy), config (copy), TutilsModule (copy), FoundationModule (copy), IconsActionsCycleLeft (copy), IconsActionsCycleRight (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLastInputResult = ResponsiveModule.useLastInput()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -73,9 +70,9 @@ function Carousel(p1)
 		local Frames = {}
 		local Flag = false
 		
-		for i, Value in p1.children or {} do
+		for i, value in p1.children or {} do
 			if Flag then
-				Frames[i] = Value
+				Frames[i] = value
 			else
 				Frames[i] = ReactModule.createElement("Frame", {
 					Size = UDim2.fromOffset(0, 0),
@@ -83,8 +80,8 @@ function Carousel(p1)
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
 					[ReactModule.Change.AbsoluteSize] = UseResult,
-					LayoutOrder = if Value.props and Value.props.LayoutOrder then Value.props.LayoutOrder else 1
-				}, Value)
+					LayoutOrder = if value.props and value.props.LayoutOrder then value.props.LayoutOrder else 1
+				}, value)
 				Flag = true
 			end
 		end
@@ -96,12 +93,12 @@ function Carousel(p1)
 		
 		return if Current and Current.CanvasPosition.X > 0 then math.floor(Current.CanvasPosition.X / (UseStateResult5 + p1.itemPadding)) + 1 else 1
 	end, { UseStateResult5, p1.itemPadding })
-	local UseResult2 = ReactModule.useCallback(function(A: number)
+	local UseResult2 = ReactModule.useCallback(function(p2: number)
 		-- upvalues: UseStateResult5 (copy), p1 (copy)
-		return (A - 1) * UseStateResult5 + (A - 1) * p1.itemPadding
+		return (p2 - 1) * UseStateResult5 + (p2 - 1) * p1.itemPadding
 	end, { UseStateResult5, p1.itemPadding })
 	local UseResult3 = ReactModule.useCallback(function(p2)
-		-- upvalues: p1 (copy), UseStateResult1 (copy), UseRefResult1 (copy), UseResult2 (copy), UserGameSettings (upval), UseStateResult2_1 (copy), UseRefResult2 (copy), OtterModule (upval), Config (upval)
+		-- upvalues: p1 (copy), UseStateResult1 (copy), UseRefResult1 (copy), UseResult2 (copy), UserGameSettings (upval), UseStateResult2_1 (copy), UseRefResult2 (copy), OtterModule (upval), config (upval)
 		if p1.isScrollingDisabled or UseStateResult1 or not UseRefResult1.current then return end
 		local Current = UseRefResult1.current
 		local X = Current.CanvasPosition.X
@@ -126,12 +123,14 @@ function Carousel(p1)
 			-- upvalues: UseStateResult2_1 (upval)
 			UseStateResult2_1(false)
 		end)
-		UseRefResult2.current:setGoal(OtterModule.spring(UseResultResult, Config))
+		UseRefResult2.current:setGoal(OtterModule.spring(UseResultResult, config))
 	end, { p1.isScrollingDisabled, UseStateResult1, UseResult2 })
-	local UseResult4 = ReactModule.useCallback(function(A: number)
+	local UseResult4 = ReactModule.useCallback(function(p2: number)
 		-- upvalues: UseStateResult1 (copy), TutilsModule (upval), UseMemoResult (copy), UseResult3 (copy)
 		if not UseStateResult1 then
-			UseResult3((math.max(1, (math.min(A, (TutilsModule.fieldCount(UseMemoResult)))))))
+			UseResult3((math.max(1, (math.min(p2, (TutilsModule.fieldCount(UseMemoResult)))))))
+			
+			return
 		end
 	end, { UseStateResult1, UseResult3, UseMemoResult })
 	local UseResult5 = ReactModule.useCallback(function(Frame: Frame)
@@ -182,12 +181,6 @@ function Carousel(p1)
 		}))
 	end, { UseStateResult3, UseStateResult5, p1.itemPadding })
 	local UseMemoResult1 = ReactModule.useMemo(function(): boolean
-		-- upvalues: UseRefResult1 (copy), UseStateResult (copy)
-		local Current = UseRefResult1.current
-		
-		return if Current then UseStateResult and Current.CanvasPosition.X > 0 else false
-	end, { UseStateResult, UseStateResult1 })
-	local UseMemoResult2 = ReactModule.useMemo(function(): boolean
 		-- upvalues: UseRefResult1 (copy), UseStateResult3 (copy), UseStateResult (copy)
 		local Current = UseRefResult1.current
 		
@@ -218,7 +211,12 @@ function Carousel(p1)
 			AnchorPoint = Vector2.new(0, 0),
 			Size = UDim2.new(0, UseTokensResult.Size.Size_1000, 1, 0)
 		}, {
-			ScrollLeftButton = if UseMemoResult1 then ReactModule.createElement(CarouselScrollButton, { icon = IconsActionsCycleLeft, onActivate = UseResult6 }) else nil
+			ScrollLeftButton = if ReactModule.useMemo(function(): boolean
+				-- upvalues: UseRefResult1 (copy), UseStateResult (copy)
+				local Current = UseRefResult1.current
+				
+				return if Current then UseStateResult and Current.CanvasPosition.X > 0 else false
+			end, { UseStateResult, UseStateResult1 }) then ReactModule.createElement(CarouselScrollButton, { icon = IconsActionsCycleLeft, onActivate = UseResult6 }) else nil
 		}),
 		CarouselScrollingFrame = ReactModule.createElement("ScrollingFrame", {
 			Size = UDim2.new(1, 0, 1, 0),
@@ -263,7 +261,7 @@ function Carousel(p1)
 			AnchorPoint = Vector2.new(1, 0),
 			Size = UDim2.new(0, UseTokensResult.Size.Size_1000, 1, 0)
 		}, {
-			ScrollRightButton = if UseMemoResult2 then ReactModule.createElement(CarouselScrollButton, { icon = IconsActionsCycleRight, onActivate = UseResult7 }) else nil
+			ScrollRightButton = if UseMemoResult1 then ReactModule.createElement(CarouselScrollButton, { icon = IconsActionsCycleRight, onActivate = UseResult7 }) else nil
 		})
 	})
 end

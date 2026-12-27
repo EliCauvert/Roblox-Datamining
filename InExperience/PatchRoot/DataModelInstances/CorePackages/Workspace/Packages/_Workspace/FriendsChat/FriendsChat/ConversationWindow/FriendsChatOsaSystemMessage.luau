@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
@@ -42,18 +39,18 @@ end
 local function buildDisplay(DisplayName, p1, Callback, SystemTextSize)
 	-- upvalues: UniversalAppPolicyModule (copy), FFlagFriendsChatDiscloseUpdateSecondVersion (copy), BuildRowDisplayModule (copy)
 	local CanSeeChatTerminology = UniversalAppPolicyModule.getAppFeaturePolicies().getCanSeeChatTerminology()
-	local p2 = p1 or DisplayName == nil
+	local P3 = p1 or DisplayName == nil
 	
 	return BuildRowDisplayModule({
 		kind = "systemMessage",
 		variant = "default",
-		body = `{Callback(if CanSeeChatTerminology then if p2 then if FFlagFriendsChatDiscloseUpdateSecondVersion then "Feature.Chat.Heading.FirstConversationWithThisUser" else "Feature.Chat.Heading.SafeChattingWithThisUser" elseif FFlagFriendsChatDiscloseUpdateSecondVersion then {
+		body = `{Callback(if CanSeeChatTerminology then if P3 then if FFlagFriendsChatDiscloseUpdateSecondVersion then "Feature.Chat.Heading.FirstConversationWithThisUser" else "Feature.Chat.Heading.SafeChattingWithThisUser" elseif FFlagFriendsChatDiscloseUpdateSecondVersion then {
 			"Feature.Chat.Heading.FirstConversationWith",
 			displayName = DisplayName
 		} else {
 			"Feature.Chat.Heading.SafeChattingWithUsername",
 			displayName = DisplayName
-		} elseif p2 then "Feature.Chat.Heading.FirstInteractionWithThisPerson" else {
+		} elseif P3 then "Feature.Chat.Heading.FirstInteractionWithThisPerson" else {
 			"Feature.Chat.Heading.FirstInteractionWith",
 			displayName = DisplayName
 		})}\n{Callback(if CanSeeChatTerminology then "Feature.Chat.Description.InlineContextCardDescription" else "Feature.Chat.Description.OSAContextCardDescription")}`

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -16,16 +13,16 @@ local WithStyleFunction = UIBloxModule.Core.Style.withStyle
 local MultiTextLocalizerModule = require(Parent1.Locale.MultiTextLocalizer)
 local LoadingOverlayStateModule = require(Parent.LoadingOverlayState)
 local ExtendResult = RoactModule.Component:extend(script.Name)
-local Config = { dampingRatio = 1, frequency = 1 }
+local config = { dampingRatio = 1, frequency = 1 }
 
 function ExtendResult.init(p1)
-	-- upvalues: RoactModule (copy), OtterModule (copy), Config (copy)
+	-- upvalues: RoactModule (copy), OtterModule (copy), config (copy)
 	local Binding, Binding2 = RoactModule.createBinding(0)
 	p1.motor = OtterModule.createSingleMotor(0)
 	p1.motor:start()
 	p1.motor:onStep(Binding2)
 	p1.animationProgress = Binding
-	p1.motor:setGoal(OtterModule.spring(if p1.props.loadingState == nil then 0 else 1, Config))
+	p1.motor:setGoal(OtterModule.spring(if p1.props.loadingState == nil then 0 else 1, config))
 end
 
 function ExtendResult:getLoadingMessage(p1, LoadingState)
@@ -34,11 +31,11 @@ function ExtendResult:getLoadingMessage(p1, LoadingState)
 end
 
 function ExtendResult.didUpdate(p1, p2, _)
-	-- upvalues: OtterModule (copy), Config (copy)
+	-- upvalues: OtterModule (copy), config (copy)
 	local Props = p1.props
 	
 	if p2.loadingState ~= Props.loadingState then
-		p1.motor:setGoal(OtterModule.spring(if Props.loadingState == nil then 0 else 1, Config))
+		p1.motor:setGoal(OtterModule.spring(if Props.loadingState == nil then 0 else 1, config))
 	end
 end
 
@@ -75,9 +72,9 @@ function ExtendResult.renderAlert(p1, p2)
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundColor3 = Theme.BackgroundUIContrast.Color,
-			BackgroundTransparency = p1.animationProgress:map(function(Scale)
+			BackgroundTransparency = p1.animationProgress:map(function(p4)
 				-- upvalues: Props (upval), Theme (copy)
-				return if Props.showOverlay then if Props.shouldAnimate then 1 - (1 - Theme.BackgroundUIContrast.Transparency) * Scale else Theme.BackgroundUIContrast.Transparency else 1
+				return if Props.showOverlay then if Props.shouldAnimate then 1 - (1 - Theme.BackgroundUIContrast.Transparency) * p4 else Theme.BackgroundUIContrast.Transparency else 1
 			end),
 			Size = UDim2.new(1, 0, 1, 0),
 			Visible = Props.showOverlay

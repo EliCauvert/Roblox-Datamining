@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local TweenService = game:GetService("TweenService")
+﻿local TweenService = game:GetService("TweenService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Parent = script:FindFirstAncestor("CollectionViews").Parent
 local ReactModule = require(Parent.React)
@@ -17,9 +14,9 @@ return function(p1, p2: number, p3, p4: number, p5, p6, p7)
 	local UseRefResult = ReactModule.useRef(0)
 	local Largest = math.max(0, p2 - p4)
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local UseResult = ReactModule.useCallback(function(A: number)
+	local UseResult = ReactModule.useCallback(function(p8: number)
 		-- upvalues: UseRefResult (copy), Largest (copy)
-		UseRefResult.current = math.max(0, (math.min(Largest, A)))
+		UseRefResult.current = math.max(0, (math.min(Largest, p8)))
 		
 		return UseRefResult.current
 	end, { Largest, UseRefResult })
@@ -68,15 +65,23 @@ return function(p1, p2: number, p3, p4: number, p5, p6, p7)
 						if UseRefResult1.current == Tween then
 							UseRefResult1.current = nil
 							UseResult1()
+							
+							return
 						end
 					end)
 					Tween:Play()
+					
+					return
 				else
-					UseRefResult1.current = Tween:Play()
+					local Connection = UseRefResult1
+					Connection.current = Tween:Play()
+					
+					return
 				end
 			else
 				Current.CanvasPosition = _Vector2
-				UseResult1()
+				local Connection: () -> () = UseResult1
+				Connection()
 			end
 		end
 	end, {
@@ -109,17 +114,17 @@ return function(p1, p2: number, p3, p4: number, p5, p6, p7)
 		if not p3 then
 			return nil
 		end
-		local Connections = {}
+		local List = {}
 		
 		if p1.current ~= nil then
 			local Current = p1.current
-			table.insert(Connections, Current:GetPropertyChangedSignal("CanvasSize"):Connect(function()
+			table.insert(List, Current:GetPropertyChangedSignal("CanvasSize"):Connect(function()
 				-- upvalues: UseResult (upval), UseRefResult (upval), UseResult2 (upval), UseResult1 (upval)
 				UseResult(UseRefResult.current)
 				UseResult2(UseRefResult.current)
 				UseResult1()
 			end))
-			table.insert(Connections, Current:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+			table.insert(List, Current:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
 				-- upvalues: FFlagFixCarouselScrollButtonPosition (upval), UseRefResult1 (upval), p5 (upval), p6 (upval), UseResult (upval), Current (copy), UseRefResult (upval), UseResult1 (upval)
 				if FFlagFixCarouselScrollButtonPosition then
 					if UseRefResult1.current == nil then
@@ -133,8 +138,8 @@ return function(p1, p2: number, p3, p4: number, p5, p6, p7)
 			end))
 		end
 		return function()
-			-- upvalues: Connections (copy)
-			for _, Connection in Connections do
+			-- upvalues: List (copy)
+			for _, Connection in List do
 				Connection:Disconnect()
 			end
 		end

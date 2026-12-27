@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
+﻿local PeopleReactView = script:FindFirstAncestor("PeopleReactView")
 local Parent = PeopleReactView.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,28 +12,28 @@ local function choosePopoverSideForViewport(p1, p2, Y, NewY, AbsolutePositionY, 
 	if p4 <= 0 then
 		return p1
 	end
-	local A = p4 + p5
+	local v1 = p4 + p5
 	local YDelta = Y - AbsolutePositionY
-	local v1 = p3 - NewY
+	local v2 = p3 - NewY
 	
-	local function spaceFor(Top) --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: PopoverSide (upval), YDelta (copy), v1 (copy)
-		return if Top == PopoverSide.Top then YDelta else v1
+	local function _(Top)
+		-- upvalues: PopoverSide (upval), YDelta (copy), v2 (copy)
+		return if Top == PopoverSide.Top then YDelta else v2
 	end
 	
-	local function fits(Bottom): boolean --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: PopoverSide (upval), YDelta (copy), v1 (copy), A (copy), spaceFor (copy)
-		return A <= spaceFor(Bottom)
+	local _ = function(Top): boolean
+		-- upvalues: PopoverSide (upval), YDelta (copy), v2 (copy), v1 (copy)
+		return v1 <= (if Top == PopoverSide.Top then YDelta else v2)
 	end
 	
 	local Top = if p2 == nil then p1 else p2
 	
-	if fits(Top) then
+	if v1 <= (if Top == PopoverSide.Top then YDelta else v2) then
 		return Top
 	else
 		local Bottom = if Top == PopoverSide.Top then PopoverSide.Bottom else PopoverSide.Top
 		
-		return if fits(Bottom) then Bottom elseif YDelta < v1 then PopoverSide.Bottom else PopoverSide.Top
+		return if v1 <= (if Bottom == PopoverSide.Top then YDelta else v2) then Bottom elseif YDelta < v2 then PopoverSide.Bottom else PopoverSide.Top
 	end
 end
 
@@ -59,7 +56,7 @@ return function(p1, p2, p3, p4, p5)
 			local AbsolutePositionY: number = UseSignalStateResult.getAbsolutePositionY(false)
 			local AbsoluteSizeY: number = UseSignalStateResult.getAbsoluteSizeY(false)
 			
-			if not (AbsoluteSizeY <= 0) then
+			if AbsoluteSizeY > 0 then
 				local Y = Current.AbsolutePosition.Y
 				local NewY = Y + Current.AbsoluteSize.Y
 				local NewAbsolutePositionY = AbsolutePositionY + AbsoluteSizeY
@@ -67,6 +64,8 @@ return function(p1, p2, p3, p4, p5)
 					-- upvalues: choosePopoverSideForViewport (upval), p2 (upval), Y (copy), NewY (copy), AbsolutePositionY (copy), NewAbsolutePositionY (copy), p4 (upval), p5 (upval)
 					return (choosePopoverSideForViewport(p2, p6, Y, NewY, AbsolutePositionY, NewAbsolutePositionY, p4, p5))
 				end)
+				
+				return
 			end
 		end
 		
@@ -77,17 +76,17 @@ return function(p1, p2, p3, p4, p5)
 			local _ = UseSignalStateResult.getAbsoluteSizeY(p6)
 			updateSide()
 		end)
-		local Connections = {}
+		local List = {}
 		
 		if p3.current then
-			table.insert(Connections, p3.current:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateSide))
-			table.insert(Connections, p3.current:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateSide))
+			table.insert(List, p3.current:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateSide))
+			table.insert(List, p3.current:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateSide))
 		end
 		return function()
-			-- upvalues: Effect (copy), Connections (copy)
+			-- upvalues: Effect (copy), List (copy)
 			Effect()
 			
-			for _, Connection in Connections do
+			for _, Connection in List do
 				Connection:Disconnect()
 			end
 		end

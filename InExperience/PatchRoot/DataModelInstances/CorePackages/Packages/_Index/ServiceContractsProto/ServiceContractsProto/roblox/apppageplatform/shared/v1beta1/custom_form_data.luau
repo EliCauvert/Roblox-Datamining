@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 31.9ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local T = {}
+local t = {}
 local Module = {}
 Module.__index = Module
 
@@ -53,49 +50,49 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), T (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), t (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v29 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 4 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v29 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_editable = VarInt ~= 0
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v29 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
-				NewModule.form_definition = T.CustomFormDefinitionData.decode(Buffer1)
+				Buffer1, v29 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.form_definition = t.CustomFormDefinitionData.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
-				NewModule.viewer_response = T.CustomFormResponseData.decode(Buffer2)
+				Buffer2, v29 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.viewer_response = t.CustomFormResponseData.decode(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
-				NewModule.results = T.CustomFormResultsData.decode(Buffer3)
+				Buffer3, v29 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.results = t.CustomFormResultsData.decode(Buffer3)
 			elseif Tag == 5 then
 				local Buffer4
-				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				Buffer4, v29 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.disabled_message = buffer.tostring(Buffer4)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v29 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v29 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -104,44 +101,44 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.form_definition ~= nil then
-		T.formDefinition = self.form_definition:jsonEncode()
+		t.formDefinition = self.form_definition:jsonEncode()
 	end
 	if self.viewer_response ~= nil then
-		T.viewerResponse = self.viewer_response:jsonEncode()
+		t.viewerResponse = self.viewer_response:jsonEncode()
 	end
 	if self.results ~= nil then
-		T.results = self.results:jsonEncode()
+		t.results = self.results:jsonEncode()
 	end
 	if self.is_editable ~= nil then
-		T.isEditable = self.is_editable
+		t.isEditable = self.is_editable
 	end
 	if self.disabled_message ~= nil then
-		T.disabledMessage = self.disabled_message
+		t.disabledMessage = self.disabled_message
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), T (copy)
+	-- upvalues: Module (copy), t (copy)
 	local NewModule = Module.new()
 	
 	if self.form_definition ~= nil then
-		NewModule.form_definition = T.CustomFormDefinitionData.jsonDecode(self.form_definition)
+		NewModule.form_definition = t.CustomFormDefinitionData.jsonDecode(self.form_definition)
 	end
 	if self.formDefinition ~= nil then
-		NewModule.form_definition = T.CustomFormDefinitionData.jsonDecode(self.formDefinition)
+		NewModule.form_definition = t.CustomFormDefinitionData.jsonDecode(self.formDefinition)
 	end
 	if self.viewer_response ~= nil then
-		NewModule.viewer_response = T.CustomFormResponseData.jsonDecode(self.viewer_response)
+		NewModule.viewer_response = t.CustomFormResponseData.jsonDecode(self.viewer_response)
 	end
 	if self.viewerResponse ~= nil then
-		NewModule.viewer_response = T.CustomFormResponseData.jsonDecode(self.viewerResponse)
+		NewModule.viewer_response = t.CustomFormResponseData.jsonDecode(self.viewerResponse)
 	end
 	if self.results ~= nil then
-		NewModule.results = T.CustomFormResultsData.jsonDecode(self.results)
+		NewModule.results = t.CustomFormResultsData.jsonDecode(self.results)
 	end
 	if self.is_editable ~= nil then
 		NewModule.is_editable = self.is_editable
@@ -162,8 +159,8 @@ Module.descriptor = {
 	name = "CustomFormData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormData"
 }
-T.CustomFormData = Module
-TypeRegistryModule.default:register(T.CustomFormData)
+t.CustomFormData = Module
+TypeRegistryModule.default:register(t.CustomFormData)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -195,8 +192,8 @@ function Module1:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.description)
 	end
 	if self.sections ~= nil and #self.sections > 0 then
-		for _, Section in self.sections do
-			local EncodeResult = Section:encode()
+		for _, section in self.sections do
+			local EncodeResult = section:encode()
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -208,43 +205,43 @@ function Module1:encode()
 end
 
 function Module1.decode(Buf)
-	-- upvalues: Module1 (copy), ProtoModule (copy), T (copy)
+	-- upvalues: Module1 (copy), ProtoModule (copy), t (copy)
 	local NewModule = Module1.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v2 = 0
+	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v56 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v56 = ProtoModule.readVarInt(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v56 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.form_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v56 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.title = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v56 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.description = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, A = ProtoModule.readBuffer(Buf, A)
-				table.insert(NewModule.sections, T.CustomFormSectionData.decode(Buffer4))
+				Buffer4, v56 = ProtoModule.readBuffer(Buf, v2)
+				table.insert(NewModule.sections, t.CustomFormSectionData.decode(Buffer4))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
+				v2 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v56 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v56 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -253,30 +250,30 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.form_id ~= nil and self.form_id ~= "" then
-		T.formId = self.form_id
+		t.formId = self.form_id
 	end
 	if self.title ~= nil then
-		T.title = self.title
+		t.title = self.title
 	end
 	if self.description ~= nil then
-		T.description = self.description
+		t.description = self.description
 	end
 	if self.sections ~= nil and #self.sections > 0 then
 		local Sections = {}
 		
-		for _, Section in self.sections do
-			table.insert(Sections, Section:jsonEncode())
+		for _, section in self.sections do
+			table.insert(Sections, section:jsonEncode())
 		end
-		T.sections = Sections
+		t.sections = Sections
 	end
-	return T
+	return t
 end
 
 function Module1:jsonDecode()
-	-- upvalues: Module1 (copy), T (copy)
+	-- upvalues: Module1 (copy), t (copy)
 	local NewModule = Module1.new()
 	
 	if self.form_id ~= nil then
@@ -294,8 +291,8 @@ function Module1:jsonDecode()
 	if self.sections ~= nil then
 		local Sections = {}
 		
-		for _, Section in self.sections do
-			table.insert(Sections, T.CustomFormSectionData.jsonDecode(Section))
+		for _, section in self.sections do
+			table.insert(Sections, t.CustomFormSectionData.jsonDecode(section))
 		end
 		NewModule.sections = Sections
 	end
@@ -306,8 +303,8 @@ Module1.descriptor = {
 	name = "CustomFormDefinitionData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormDefinitionData"
 }
-T.CustomFormDefinitionData = Module1
-TypeRegistryModule.default:register(T.CustomFormDefinitionData)
+t.CustomFormDefinitionData = Module1
+TypeRegistryModule.default:register(t.CustomFormDefinitionData)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -334,8 +331,8 @@ function Module2:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, self.header)
 	end
 	if self.fields ~= nil and #self.fields > 0 then
-		for _, Field in self.fields do
-			local EncodeResult = Field:encode()
+		for _, field in self.fields do
+			local EncodeResult = field:encode()
 			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult3, WriteTagResult2_2, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -347,39 +344,39 @@ function Module2:encode()
 end
 
 function Module2.decode(Buf)
-	-- upvalues: Module2 (copy), ProtoModule (copy), T (copy)
+	-- upvalues: Module2 (copy), ProtoModule (copy), t (copy)
 	local NewModule = Module2.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v3 = 0
+	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v82 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v82 = ProtoModule.readVarInt(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v82 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v82 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.header = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
-				table.insert(NewModule.fields, T.CustomFormFieldData.decode(Buffer3))
+				Buffer3, v82 = ProtoModule.readBuffer(Buf, v3)
+				table.insert(NewModule.fields, t.CustomFormFieldData.decode(Buffer3))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
+				v3 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v82 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v82 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -388,27 +385,27 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		T.id = self.id
+		t.id = self.id
 	end
 	if self.header ~= nil then
-		T.header = self.header
+		t.header = self.header
 	end
 	if self.fields ~= nil and #self.fields > 0 then
 		local Fields = {}
 		
-		for _, Field in self.fields do
-			table.insert(Fields, Field:jsonEncode())
+		for _, field in self.fields do
+			table.insert(Fields, field:jsonEncode())
 		end
-		T.fields = Fields
+		t.fields = Fields
 	end
-	return T
+	return t
 end
 
 function Module2:jsonDecode()
-	-- upvalues: Module2 (copy), T (copy)
+	-- upvalues: Module2 (copy), t (copy)
 	local NewModule = Module2.new()
 	
 	if self.id ~= nil then
@@ -420,8 +417,8 @@ function Module2:jsonDecode()
 	if self.fields ~= nil then
 		local Fields = {}
 		
-		for _, Field in self.fields do
-			table.insert(Fields, T.CustomFormFieldData.jsonDecode(Field))
+		for _, field in self.fields do
+			table.insert(Fields, t.CustomFormFieldData.jsonDecode(field))
 		end
 		NewModule.fields = Fields
 	end
@@ -432,23 +429,23 @@ Module2.descriptor = {
 	name = "CustomFormSectionData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormSectionData"
 }
-T.CustomFormSectionData = Module2
-TypeRegistryModule.default:register(T.CustomFormSectionData)
+t.CustomFormSectionData = Module2
+TypeRegistryModule.default:register(t.CustomFormSectionData)
 local Module3 = {}
 Module3.__index = Module3
 
 function Module3.new(p1)
-	-- upvalues: T (copy), Module3 (copy)
+	-- upvalues: t (copy), Module3 (copy)
 	return (setmetatable({
 		field_id = if p1 == nil or p1.field_id == nil then "" else p1.field_id,
-		field_type = if p1 == nil or p1.field_type == nil then assert(T.CustomFormFieldType.fromNumber(0), "Enum has no 0 default") else p1.field_type,
+		field_type = if p1 == nil or p1.field_type == nil then assert(t.CustomFormFieldType.fromNumber(0), "Enum has no 0 default") else p1.field_type,
 		label = if p1 == nil or p1.label == nil then nil else p1.label,
 		options = if p1 == nil or p1.options == nil then {} else p1.options
 	}, Module3))
 end
 
 function Module3:encode()
-	-- upvalues: ProtoModule (copy), T (copy)
+	-- upvalues: ProtoModule (copy), t (copy)
 	local Buf = buffer.create(0)
 	local Count = 0
 	
@@ -456,17 +453,17 @@ function Module3:encode()
 		local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
 		Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.field_id)
 	end
-	if self.field_type ~= nil and (self.field_type ~= nil and self.field_type ~= 0 or self.field_type ~= T.CustomFormFieldType.fromNumber(0)) then
+	if self.field_type ~= nil and (self.field_type ~= nil and self.field_type ~= 0 or self.field_type ~= t.CustomFormFieldType.fromNumber(0)) then
 		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.varint)
-		Buf, Count = ProtoModule.writeVarInt(WriteTagResult1, WriteTagResult2_1, T.CustomFormFieldType.toNumber(self.field_type))
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult1, WriteTagResult2_1, t.CustomFormFieldType.toNumber(self.field_type))
 	end
 	if self.label ~= nil then
 		local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
 		Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.label)
 	end
 	if self.options ~= nil and #self.options > 0 then
-		for _, Option in self.options do
-			local EncodeResult = Option:encode()
+		for _, option in self.options do
+			local EncodeResult = option:encode()
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -478,45 +475,45 @@ function Module3:encode()
 end
 
 function Module3.decode(Buf)
-	-- upvalues: Module3 (copy), ProtoModule (copy), T (copy)
+	-- upvalues: Module3 (copy), ProtoModule (copy), t (copy)
 	local NewModule = Module3.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v4 = 0
+	while v4 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v109 = ProtoModule.readTag(Buf, v4)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
 				local VarIntI32
-				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
-				NewModule.field_type = T.CustomFormFieldType.fromNumber(VarIntI32) or VarIntI32
+				VarIntI32, v109 = ProtoModule.readVarIntI32(Buf, v4)
+				NewModule.field_type = t.CustomFormFieldType.fromNumber(VarIntI32) or VarIntI32
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v109 = ProtoModule.readVarInt(Buf, v4)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v109 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.field_id = buffer.tostring(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v109 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.label = buffer.tostring(Buffer2)
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
-				table.insert(NewModule.options, T.CustomFormOptionData.decode(Buffer3))
+				Buffer3, v109 = ProtoModule.readBuffer(Buf, v4)
+				table.insert(NewModule.options, t.CustomFormOptionData.decode(Buffer3))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
+				v4 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v109 = ProtoModule.readFixed32(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v109 = ProtoModule.readFixed64(Buf, v4)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -525,31 +522,31 @@ function Module3.decode(Buf)
 end
 
 function Module3:jsonEncode()
-	-- upvalues: T (copy)
-	local T1 = {}
+	-- upvalues: t (copy)
+	local t1 = {}
 	
 	if self.field_id ~= nil and self.field_id ~= "" then
-		T1.fieldId = self.field_id
+		t1.fieldId = self.field_id
 	end
-	if self.field_type ~= nil and (self.field_type ~= nil and self.field_type ~= 0 or self.field_type ~= T.CustomFormFieldType.fromNumber(0)) then
-		T1.fieldType = if typeof(self.field_type) == "number" then self.field_type else T.CustomFormFieldType.toNumber(self.field_type)
+	if self.field_type ~= nil and (self.field_type ~= nil and self.field_type ~= 0 or self.field_type ~= t.CustomFormFieldType.fromNumber(0)) then
+		t1.fieldType = if typeof(self.field_type) == "number" then self.field_type else t.CustomFormFieldType.toNumber(self.field_type)
 	end
 	if self.label ~= nil then
-		T1.label = self.label
+		t1.label = self.label
 	end
 	if self.options ~= nil and #self.options > 0 then
 		local Options = {}
 		
-		for _, Option in self.options do
-			table.insert(Options, Option:jsonEncode())
+		for _, option in self.options do
+			table.insert(Options, option:jsonEncode())
 		end
-		T1.options = Options
+		t1.options = Options
 	end
-	return T1
+	return t1
 end
 
 function Module3:jsonDecode()
-	-- upvalues: Module3 (copy), T (copy)
+	-- upvalues: Module3 (copy), t (copy)
 	local NewModule = Module3.new()
 	
 	if self.field_id ~= nil then
@@ -559,10 +556,10 @@ function Module3:jsonDecode()
 		NewModule.field_id = self.fieldId
 	end
 	if self.field_type ~= nil then
-		NewModule.field_type = (if typeof(self.field_type) == "number" then T.CustomFormFieldType.fromNumber(self.field_type) else T.CustomFormFieldType.fromName(self.field_type)) or self.field_type
+		NewModule.field_type = (if typeof(self.field_type) == "number" then t.CustomFormFieldType.fromNumber(self.field_type) else t.CustomFormFieldType.fromName(self.field_type)) or self.field_type
 	end
 	if self.fieldType ~= nil then
-		NewModule.field_type = (if typeof(self.fieldType) == "number" then T.CustomFormFieldType.fromNumber(self.fieldType) else T.CustomFormFieldType.fromName(self.fieldType)) or self.fieldType
+		NewModule.field_type = (if typeof(self.fieldType) == "number" then t.CustomFormFieldType.fromNumber(self.fieldType) else t.CustomFormFieldType.fromName(self.fieldType)) or self.fieldType
 	end
 	if self.label ~= nil then
 		NewModule.label = self.label
@@ -570,8 +567,8 @@ function Module3:jsonDecode()
 	if self.options ~= nil then
 		local Options = {}
 		
-		for _, Option in self.options do
-			table.insert(Options, T.CustomFormOptionData.jsonDecode(Option))
+		for _, option in self.options do
+			table.insert(Options, t.CustomFormOptionData.jsonDecode(option))
 		end
 		NewModule.options = Options
 	end
@@ -582,8 +579,8 @@ Module3.descriptor = {
 	name = "CustomFormFieldData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormFieldData"
 }
-T.CustomFormFieldData = Module3
-TypeRegistryModule.default:register(T.CustomFormFieldData)
+t.CustomFormFieldData = Module3
+TypeRegistryModule.default:register(t.CustomFormFieldData)
 local Module4 = {}
 Module4.__index = Module4
 
@@ -617,33 +614,33 @@ end
 function Module4.decode(Buf)
 	-- upvalues: Module4 (copy), ProtoModule (copy)
 	local NewModule = Module4.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v5 = 0
+	while v5 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v132 = ProtoModule.readTag(Buf, v5)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v132 = ProtoModule.readVarInt(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v132 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.option_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v132 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.label = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
+				v5 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v132 = ProtoModule.readFixed32(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v132 = ProtoModule.readFixed64(Buf, v5)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -652,15 +649,15 @@ function Module4.decode(Buf)
 end
 
 function Module4:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.option_id ~= nil and self.option_id ~= "" then
-		T.optionId = self.option_id
+		t.optionId = self.option_id
 	end
 	if self.label ~= nil and self.label ~= "" then
-		T.label = self.label
+		t.label = self.label
 	end
-	return T
+	return t
 end
 
 function Module4:jsonDecode()
@@ -683,8 +680,8 @@ Module4.descriptor = {
 	name = "CustomFormOptionData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormOptionData"
 }
-T.CustomFormOptionData = Module4
-TypeRegistryModule.default:register(T.CustomFormOptionData)
+t.CustomFormOptionData = Module4
+TypeRegistryModule.default:register(t.CustomFormOptionData)
 local Module5 = {}
 Module5.__index = Module5
 
@@ -701,8 +698,8 @@ function Module5:encode()
 	local Count = 0
 	
 	if self.answers ~= nil and #self.answers > 0 then
-		for _, Answer in self.answers do
-			local EncodeResult = Answer:encode()
+		for _, answer in self.answers do
+			local EncodeResult = answer:encode()
 			local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult, WriteTagResult2, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -714,31 +711,31 @@ function Module5:encode()
 end
 
 function Module5.decode(Buf)
-	-- upvalues: Module5 (copy), ProtoModule (copy), T (copy)
+	-- upvalues: Module5 (copy), ProtoModule (copy), t (copy)
 	local NewModule = Module5.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v6 = 0
+	while v6 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v150 = ProtoModule.readTag(Buf, v6)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v150 = ProtoModule.readVarInt(Buf, v6)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
-				table.insert(NewModule.answers, T.CustomFormAnswerData.decode(Buffer1))
+				Buffer1, v150 = ProtoModule.readBuffer(Buf, v6)
+				table.insert(NewModule.answers, t.CustomFormAnswerData.decode(Buffer1))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
+				v6 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v150 = ProtoModule.readFixed32(Buf, v6)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v150 = ProtoModule.readFixed64(Buf, v6)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -747,28 +744,28 @@ function Module5.decode(Buf)
 end
 
 function Module5:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.answers ~= nil and #self.answers > 0 then
 		local Answers = {}
 		
-		for _, Answer in self.answers do
-			table.insert(Answers, Answer:jsonEncode())
+		for _, answer in self.answers do
+			table.insert(Answers, answer:jsonEncode())
 		end
-		T.answers = Answers
+		t.answers = Answers
 	end
-	return T
+	return t
 end
 
 function Module5:jsonDecode()
-	-- upvalues: Module5 (copy), T (copy)
+	-- upvalues: Module5 (copy), t (copy)
 	local NewModule = Module5.new()
 	
 	if self.answers ~= nil then
 		local Answers = {}
 		
-		for _, Answer in self.answers do
-			table.insert(Answers, T.CustomFormAnswerData.jsonDecode(Answer))
+		for _, answer in self.answers do
+			table.insert(Answers, t.CustomFormAnswerData.jsonDecode(answer))
 		end
 		NewModule.answers = Answers
 	end
@@ -779,8 +776,8 @@ Module5.descriptor = {
 	name = "CustomFormResponseData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormResponseData"
 }
-T.CustomFormResponseData = Module5
-TypeRegistryModule.default:register(T.CustomFormResponseData)
+t.CustomFormResponseData = Module5
+TypeRegistryModule.default:register(t.CustomFormResponseData)
 local Module6 = {}
 Module6.__index = Module6
 
@@ -802,9 +799,9 @@ function Module6:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.field_id)
 	end
 	if self.option_ids ~= nil and #self.option_ids > 0 then
-		for _, OptionId in self.option_ids do
+		for _, optionId in self.option_ids do
 			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, OptionId)
+			Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, optionId)
 		end
 	end
 	local Buf1 = buffer.create(Count)
@@ -816,33 +813,33 @@ end
 function Module6.decode(Buf)
 	-- upvalues: Module6 (copy), ProtoModule (copy)
 	local NewModule = Module6.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v7 = 0
+	while v7 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v170 = ProtoModule.readTag(Buf, v7)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v170 = ProtoModule.readVarInt(Buf, v7)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v170 = ProtoModule.readBuffer(Buf, v7)
 				NewModule.field_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v170 = ProtoModule.readBuffer(Buf, v7)
 				table.insert(NewModule.option_ids, buffer.tostring(Buffer2))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v7)
+				v7 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v170 = ProtoModule.readFixed32(Buf, v7)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v170 = ProtoModule.readFixed64(Buf, v7)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -851,20 +848,20 @@ function Module6.decode(Buf)
 end
 
 function Module6:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.field_id ~= nil and self.field_id ~= "" then
-		T.fieldId = self.field_id
+		t.fieldId = self.field_id
 	end
 	if self.option_ids ~= nil and #self.option_ids > 0 then
 		local OptionIds = {}
 		
-		for _, OptionId in self.option_ids do
-			table.insert(OptionIds, OptionId)
+		for _, optionId in self.option_ids do
+			table.insert(OptionIds, optionId)
 		end
-		T.optionIds = OptionIds
+		t.optionIds = OptionIds
 	end
-	return T
+	return t
 end
 
 function Module6:jsonDecode()
@@ -880,16 +877,16 @@ function Module6:jsonDecode()
 	if self.option_ids ~= nil then
 		local Option_ids = {}
 		
-		for _, OptionId in self.option_ids do
-			table.insert(Option_ids, OptionId)
+		for _, optionId in self.option_ids do
+			table.insert(Option_ids, optionId)
 		end
 		NewModule.option_ids = Option_ids
 	end
 	if self.optionIds ~= nil then
 		local Option_ids = {}
 		
-		for _, OptionId1 in self.optionIds do
-			table.insert(Option_ids, OptionId1)
+		for _, optionId1 in self.optionIds do
+			table.insert(Option_ids, optionId1)
 		end
 		NewModule.option_ids = Option_ids
 	end
@@ -900,8 +897,8 @@ Module6.descriptor = {
 	name = "CustomFormAnswerData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormAnswerData"
 }
-T.CustomFormAnswerData = Module6
-TypeRegistryModule.default:register(T.CustomFormAnswerData)
+t.CustomFormAnswerData = Module6
+TypeRegistryModule.default:register(t.CustomFormAnswerData)
 local Module7 = {}
 Module7.__index = Module7
 
@@ -923,8 +920,8 @@ function Module7:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult, WriteTagResult2, self.total_responses)
 	end
 	if self.field_results ~= nil and #self.field_results > 0 then
-		for _, FieldResult in self.field_results do
-			local EncodeResult = FieldResult:encode()
+		for _, fieldResult in self.field_results do
+			local EncodeResult = fieldResult:encode()
 			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -936,35 +933,35 @@ function Module7:encode()
 end
 
 function Module7.decode(Buf)
-	-- upvalues: Module7 (copy), ProtoModule (copy), T (copy)
+	-- upvalues: Module7 (copy), ProtoModule (copy), t (copy)
 	local NewModule = Module7.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v8 = 0
+	while v8 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v193 = ProtoModule.readTag(Buf, v8)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.total_responses, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.total_responses, v193 = ProtoModule.readVarIntI64(Buf, v8)
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v193 = ProtoModule.readVarInt(Buf, v8)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
-				table.insert(NewModule.field_results, T.CustomFormFieldResultData.decode(Buffer1))
+				Buffer1, v193 = ProtoModule.readBuffer(Buf, v8)
+				table.insert(NewModule.field_results, t.CustomFormFieldResultData.decode(Buffer1))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v8)
+				v8 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v193 = ProtoModule.readFixed32(Buf, v8)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v193 = ProtoModule.readFixed64(Buf, v8)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -973,24 +970,24 @@ function Module7.decode(Buf)
 end
 
 function Module7:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.total_responses ~= nil and self.total_responses ~= 0 then
-		T.totalResponses = self.total_responses
+		t.totalResponses = self.total_responses
 	end
 	if self.field_results ~= nil and #self.field_results > 0 then
 		local FieldResults = {}
 		
-		for _, FieldResult in self.field_results do
-			table.insert(FieldResults, FieldResult:jsonEncode())
+		for _, fieldResult in self.field_results do
+			table.insert(FieldResults, fieldResult:jsonEncode())
 		end
-		T.fieldResults = FieldResults
+		t.fieldResults = FieldResults
 	end
-	return T
+	return t
 end
 
 function Module7:jsonDecode()
-	-- upvalues: Module7 (copy), T (copy)
+	-- upvalues: Module7 (copy), t (copy)
 	local NewModule = Module7.new()
 	
 	if self.total_responses ~= nil then
@@ -1002,16 +999,16 @@ function Module7:jsonDecode()
 	if self.field_results ~= nil then
 		local Field_results = {}
 		
-		for _, FieldResult in self.field_results do
-			table.insert(Field_results, T.CustomFormFieldResultData.jsonDecode(FieldResult))
+		for _, fieldResult in self.field_results do
+			table.insert(Field_results, t.CustomFormFieldResultData.jsonDecode(fieldResult))
 		end
 		NewModule.field_results = Field_results
 	end
 	if self.fieldResults ~= nil then
 		local Field_results = {}
 		
-		for _, FieldResult1 in self.fieldResults do
-			table.insert(Field_results, T.CustomFormFieldResultData.jsonDecode(FieldResult1))
+		for _, fieldResult1 in self.fieldResults do
+			table.insert(Field_results, t.CustomFormFieldResultData.jsonDecode(fieldResult1))
 		end
 		NewModule.field_results = Field_results
 	end
@@ -1022,8 +1019,8 @@ Module7.descriptor = {
 	name = "CustomFormResultsData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormResultsData"
 }
-T.CustomFormResultsData = Module7
-TypeRegistryModule.default:register(T.CustomFormResultsData)
+t.CustomFormResultsData = Module7
+TypeRegistryModule.default:register(t.CustomFormResultsData)
 local Module8 = {}
 Module8.__index = Module8
 
@@ -1045,8 +1042,8 @@ function Module8:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.field_id)
 	end
 	if self.option_results ~= nil and #self.option_results > 0 then
-		for _, OptionResult in self.option_results do
-			local EncodeResult = OptionResult:encode()
+		for _, optionResult in self.option_results do
+			local EncodeResult = optionResult:encode()
 			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -1058,35 +1055,35 @@ function Module8:encode()
 end
 
 function Module8.decode(Buf)
-	-- upvalues: Module8 (copy), ProtoModule (copy), T (copy)
+	-- upvalues: Module8 (copy), ProtoModule (copy), t (copy)
 	local NewModule = Module8.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v9 = 0
+	while v9 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v215 = ProtoModule.readTag(Buf, v9)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v215 = ProtoModule.readVarInt(Buf, v9)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v215 = ProtoModule.readBuffer(Buf, v9)
 				NewModule.field_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
-				table.insert(NewModule.option_results, T.CustomFormOptionResultData.decode(Buffer2))
+				Buffer2, v215 = ProtoModule.readBuffer(Buf, v9)
+				table.insert(NewModule.option_results, t.CustomFormOptionResultData.decode(Buffer2))
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v9)
+				v9 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v215 = ProtoModule.readFixed32(Buf, v9)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v215 = ProtoModule.readFixed64(Buf, v9)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1095,24 +1092,24 @@ function Module8.decode(Buf)
 end
 
 function Module8:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.field_id ~= nil and self.field_id ~= "" then
-		T.fieldId = self.field_id
+		t.fieldId = self.field_id
 	end
 	if self.option_results ~= nil and #self.option_results > 0 then
 		local OptionResults = {}
 		
-		for _, OptionResult in self.option_results do
-			table.insert(OptionResults, OptionResult:jsonEncode())
+		for _, optionResult in self.option_results do
+			table.insert(OptionResults, optionResult:jsonEncode())
 		end
-		T.optionResults = OptionResults
+		t.optionResults = OptionResults
 	end
-	return T
+	return t
 end
 
 function Module8:jsonDecode()
-	-- upvalues: Module8 (copy), T (copy)
+	-- upvalues: Module8 (copy), t (copy)
 	local NewModule = Module8.new()
 	
 	if self.field_id ~= nil then
@@ -1124,16 +1121,16 @@ function Module8:jsonDecode()
 	if self.option_results ~= nil then
 		local Option_results = {}
 		
-		for _, OptionResult in self.option_results do
-			table.insert(Option_results, T.CustomFormOptionResultData.jsonDecode(OptionResult))
+		for _, optionResult in self.option_results do
+			table.insert(Option_results, t.CustomFormOptionResultData.jsonDecode(optionResult))
 		end
 		NewModule.option_results = Option_results
 	end
 	if self.optionResults ~= nil then
 		local Option_results = {}
 		
-		for _, OptionResult1 in self.optionResults do
-			table.insert(Option_results, T.CustomFormOptionResultData.jsonDecode(OptionResult1))
+		for _, optionResult1 in self.optionResults do
+			table.insert(Option_results, t.CustomFormOptionResultData.jsonDecode(optionResult1))
 		end
 		NewModule.option_results = Option_results
 	end
@@ -1144,8 +1141,8 @@ Module8.descriptor = {
 	name = "CustomFormFieldResultData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormFieldResultData"
 }
-T.CustomFormFieldResultData = Module8
-TypeRegistryModule.default:register(T.CustomFormFieldResultData)
+t.CustomFormFieldResultData = Module8
+TypeRegistryModule.default:register(t.CustomFormFieldResultData)
 local Module9 = {}
 Module9.__index = Module9
 
@@ -1184,35 +1181,35 @@ end
 function Module9.decode(Buf)
 	-- upvalues: Module9 (copy), ProtoModule (copy)
 	local NewModule = Module9.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v10 = 0
+	while v10 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v239 = ProtoModule.readTag(Buf, v10)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
-				NewModule.vote_count, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.vote_count, v239 = ProtoModule.readVarIntI64(Buf, v10)
 			elseif Tag == 3 then
-				NewModule.percentage, A = ProtoModule.readVarIntI32(Buf, A)
+				NewModule.percentage, v239 = ProtoModule.readVarIntI32(Buf, v10)
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v239 = ProtoModule.readVarInt(Buf, v10)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v239 = ProtoModule.readBuffer(Buf, v10)
 				NewModule.option_id = buffer.tostring(Buffer1)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v10)
+				v10 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v239 = ProtoModule.readFixed32(Buf, v10)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v239 = ProtoModule.readFixed64(Buf, v10)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -1221,18 +1218,18 @@ function Module9.decode(Buf)
 end
 
 function Module9:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.option_id ~= nil and self.option_id ~= "" then
-		T.optionId = self.option_id
+		t.optionId = self.option_id
 	end
 	if self.vote_count ~= nil and self.vote_count ~= 0 then
-		T.voteCount = self.vote_count
+		t.voteCount = self.vote_count
 	end
 	if self.percentage ~= nil and self.percentage ~= 0 then
-		T.percentage = self.percentage
+		t.percentage = self.percentage
 	end
-	return T
+	return t
 end
 
 function Module9:jsonDecode()
@@ -1261,9 +1258,9 @@ Module9.descriptor = {
 	name = "CustomFormOptionResultData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.CustomFormOptionResultData"
 }
-T.CustomFormOptionResultData = Module9
-TypeRegistryModule.default:register(T.CustomFormOptionResultData)
-T.CustomFormFieldType = {
+t.CustomFormOptionResultData = Module9
+TypeRegistryModule.default:register(t.CustomFormOptionResultData)
+t.CustomFormFieldType = {
 	fromNumber = function(p1)
 		return if p1 == 0 then "CUSTOM_FORM_FIELD_TYPE_INVALID" elseif p1 == 1 then "CUSTOM_FORM_FIELD_TYPE_RADIO" elseif p1 == 2 then "CUSTOM_FORM_FIELD_TYPE_CHECKBOX" else nil
 	end,
@@ -1276,15 +1273,15 @@ T.CustomFormFieldType = {
 }
 
 return {
-	CustomFormData = T.CustomFormData,
-	CustomFormDefinitionData = T.CustomFormDefinitionData,
-	CustomFormSectionData = T.CustomFormSectionData,
-	CustomFormFieldData = T.CustomFormFieldData,
-	CustomFormOptionData = T.CustomFormOptionData,
-	CustomFormResponseData = T.CustomFormResponseData,
-	CustomFormAnswerData = T.CustomFormAnswerData,
-	CustomFormResultsData = T.CustomFormResultsData,
-	CustomFormFieldResultData = T.CustomFormFieldResultData,
-	CustomFormOptionResultData = T.CustomFormOptionResultData,
-	CustomFormFieldType = T.CustomFormFieldType
+	CustomFormData = t.CustomFormData,
+	CustomFormDefinitionData = t.CustomFormDefinitionData,
+	CustomFormSectionData = t.CustomFormSectionData,
+	CustomFormFieldData = t.CustomFormFieldData,
+	CustomFormOptionData = t.CustomFormOptionData,
+	CustomFormResponseData = t.CustomFormResponseData,
+	CustomFormAnswerData = t.CustomFormAnswerData,
+	CustomFormResultsData = t.CustomFormResultsData,
+	CustomFormFieldResultData = t.CustomFormFieldResultData,
+	CustomFormOptionResultData = t.CustomFormOptionResultData,
+	CustomFormFieldType = t.CustomFormFieldType
 }

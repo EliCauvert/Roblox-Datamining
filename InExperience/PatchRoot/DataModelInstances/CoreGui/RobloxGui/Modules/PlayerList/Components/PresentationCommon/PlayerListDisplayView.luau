@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.6ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local Parent = script.Parent.Parent
@@ -30,10 +27,10 @@ local DisablePlayerListDisplayCloseBtn = game:DefineFastFlag("DisablePlayerListD
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListModule.Flags.FFlagPlayerListTwoTabsOnLegacy
 local LegacyTwoTabsBody = PlayerListModule.Presentation.LegacyTwoTabsBody
 local NoDisablePlayerListDisplayCloseBtn: boolean = EnabledFunction() and not DisablePlayerListDisplayCloseBtn
-local Config = { dampingRatio = 1, frequency = 4 }
+local config = { dampingRatio = 1, frequency = 4 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), UsePlayerListFocusNavigationFunction (copy), ReactModule (copy), OtterModule (copy), Config (copy), GuiService (copy), LocalPlayer (copy), PlayerEntryContainerModule (copy), TitleBarContainerModule (copy), TeamListContainerModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), EnabledFunction (copy), LegacyTwoTabsBody (copy), PlayerDropDownModule (copy), FFlagPlayerListDropDownGuardMissingRelationshipModule (copy), NoDisablePlayerListDisplayCloseBtn (copy), IconSize1 (copy), IconButton (copy), IconSize (copy), Images (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), UsePlayerListFocusNavigationFunction (copy), ReactModule (copy), OtterModule (copy), config (copy), GuiService (copy), LocalPlayer (copy), PlayerEntryContainerModule (copy), TitleBarContainerModule (copy), TeamListContainerModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), EnabledFunction (copy), LegacyTwoTabsBody (copy), PlayerDropDownModule (copy), FFlagPlayerListDropDownGuardMissingRelationshipModule (copy), NoDisablePlayerListDisplayCloseBtn (copy), IconSize1 (copy), IconButton (copy), IconSize (copy), Images (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseStyleResult = UseStyleFunction()
 	local ScaledPreferredTransparency = (UseLayoutValuesResult.OverrideBackgroundTransparency or 0) * UseStyleResult.Settings.PreferredTransparency
@@ -94,14 +91,14 @@ return ReactModule.memo(function(p1)
 		end)
 	end, { Binding2 })
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseStateResult2_3 (copy), UseRefResult1 (copy), OtterModule (upval), Config (upval)
+		-- upvalues: p1 (copy), UseStateResult2_3 (copy), UseRefResult1 (copy), OtterModule (upval), config (upval)
 		if p1.isSmallTouchDevice then
 			UseStateResult2_3(not p1.isMinimized)
 			
 			return
 		end
 		if UseRefResult1.current then
-			UseRefResult1.current:setGoal(OtterModule.spring(if p1.isMinimized then 1 else 0, Config))
+			UseRefResult1.current:setGoal(OtterModule.spring(if p1.isMinimized then 1 else 0, config))
 		end
 		if p1.isMinimized then
 			UseStateResult2_3(false)
@@ -143,6 +140,8 @@ return ReactModule.memo(function(p1)
 			local XDeltaDelta = XDelta + Y - Current.AbsoluteSize.Y
 			UseStateResult2_7(XDelta - XDeltaDelta)
 			UseStateResult2_8(Vector2.new(0, Current.CanvasPosition.Y + XDeltaDelta))
+			
+			return
 		else
 			UseStateResult2_7(XDelta)
 			UseStateResult2_8(nil)
@@ -167,8 +166,7 @@ return ReactModule.memo(function(p1)
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseRefResult (copy), GuiService (upval), UsePlayerListFocusNavigationResult (copy)
 		if not p1.isVisible then
-			local IsDescendantOf = UseRefResult.current and (GuiService.SelectedCoreObject and GuiService.SelectedCoreObject:IsDescendantOf(UseRefResult.current))
-			UsePlayerListFocusNavigationResult.cleanup(IsDescendantOf)
+			UsePlayerListFocusNavigationResult.cleanup(UseRefResult.current and (GuiService.SelectedCoreObject and GuiService.SelectedCoreObject:IsDescendantOf(UseRefResult.current)))
 		end
 	end, { UsePlayerListFocusNavigationResult, p1.isVisible })
 	local UseResult5 = ReactModule.useCallback(function(_, p2, _)
@@ -179,7 +177,7 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UsePlayerListFocusNavigationResult (copy)
 		UsePlayerListFocusNavigationResult.setTitlePlayerInstance(nil)
 	end, { UsePlayerListFocusNavigationResult })
-	local Data = {
+	local config1 = {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Vertical,
@@ -190,7 +188,7 @@ return ReactModule.memo(function(p1)
 	}
 	
 	if LocalPlayer and p1.isSmallTouchDevice and UseResult4() then
-		Data.TitlePlayer = ReactModule.createElement(PlayerEntryContainerModule, {
+		config1.TitlePlayer = ReactModule.createElement(PlayerEntryContainerModule, {
 			layoutOrder = -3,
 			titlePlayerEntry = true,
 			entrySizeX = p1.entrySizeX,
@@ -207,7 +205,7 @@ return ReactModule.memo(function(p1)
 			unregisterPlayerInstance = UseResult6,
 			setSelectedPlayerId = UsePlayerListFocusNavigationResult.setSelectedPlayerId
 		})
-		Data.BottomDiv = ReactModule.createElement("Frame", {
+		config1.BottomDiv = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 0.8,
 			LayoutOrder = -2,
 			Size = UDim2.new(1, 0, 0, 1),
@@ -217,7 +215,7 @@ return ReactModule.memo(function(p1)
 		})
 	end
 	if p1.isSmallTouchDevice then
-		Data.TitleBar = ReactModule.createElement(TitleBarContainerModule, {
+		config1.TitleBar = ReactModule.createElement(TitleBarContainerModule, {
 			layoutOrder = -1,
 			isSmallTouchDevice = true,
 			size = UDim2.new(1, 0, 0, UseLayoutValuesResult.TitleBarSizeY),
@@ -227,8 +225,8 @@ return ReactModule.memo(function(p1)
 	end
 	if p1.teamListCount > 0 then
 		p1.teamList.iterateData(function(TeamId, TeamData)
-			-- upvalues: Data (copy), ReactModule (upval), TeamListContainerModule (upval), p1 (copy), UseStateResult2_4 (copy), UsePlayerListFocusNavigationResult (copy)
-			Data["TeamList_" .. tostring(TeamId)] = ReactModule.createElement(TeamListContainerModule, {
+			-- upvalues: config1 (copy), ReactModule (upval), TeamListContainerModule (upval), p1 (copy), UseStateResult2_4 (copy), UsePlayerListFocusNavigationResult (copy)
+			config1["TeamList_" .. tostring(TeamId)] = ReactModule.createElement(TeamListContainerModule, {
 				entrySizeX = p1.entrySizeX,
 				teamId = TeamId,
 				teamData = TeamData,
@@ -269,26 +267,20 @@ return ReactModule.memo(function(p1)
 			ref = UseRefResult,
 			[ReactModule.Change.CanvasPosition] = UseResult2,
 			[ReactModule.Change.AbsoluteSize] = UseResult1
-		}, Data)
+		}, config1)
 		
-		if FFlagPlayerListTwoTabsOnLegacy then
-			local Color = if EnabledFunction() then UseStyleResult.Theme.BackgroundUIContrast.Color else UseStyleResult.Theme.BackgroundContrast.Color
-			
-			return ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				Size = UseLayoutValuesResult.PlayerScrollListSizeTwoTabsOnLegacy
-			}, {
-				TwoTabsBody = ReactModule.createElement(LegacyTwoTabsBody, {
-					serverBody = ScrollingFrame,
-					isVisible = p1.isVisible,
-					isDirectionalPreferred = p1.isDirectionalPreferred,
-					backgroundColor = Color,
-					backgroundTransparency = ScaledPreferredTransparency
-				})
+		return if FFlagPlayerListTwoTabsOnLegacy then ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			Size = UseLayoutValuesResult.PlayerScrollListSizeTwoTabsOnLegacy
+		}, {
+			TwoTabsBody = ReactModule.createElement(LegacyTwoTabsBody, {
+				serverBody = ScrollingFrame,
+				isVisible = p1.isVisible,
+				isDirectionalPreferred = p1.isDirectionalPreferred,
+				backgroundColor = if EnabledFunction() then UseStyleResult.Theme.BackgroundUIContrast.Color else UseStyleResult.Theme.BackgroundContrast.Color,
+				backgroundTransparency = ScaledPreferredTransparency
 			})
-		else
-			return ScrollingFrame
-		end
+		}) else ScrollingFrame
 	elseif p1.isDirectionalPreferred then
 		local ScrollingFrame = ReactModule.createElement("ScrollingFrame", {
 			Size = UDim2.new(1, 0, 1, 0),
@@ -306,7 +298,7 @@ return ReactModule.memo(function(p1)
 			CanvasPosition = p1.dropDownVisible and UseStateResult9 or UseStateResult,
 			ref = UseRefResult,
 			[ReactModule.Change.CanvasPosition] = UseResult2
-		}, Data)
+		}, config1)
 		
 		return ReactModule.createElement("Frame", {
 			Position = UseLayoutValuesResult.PlayerScrollListPosition,
@@ -374,7 +366,7 @@ return ReactModule.memo(function(p1)
 						AutomaticSize = Enum.AutomaticSize.Y,
 						BackgroundTransparency = 1,
 						[ReactModule.Change.AbsoluteSize] = UseResult
-					}, Data)
+					}, config1)
 				})
 			})
 		})
@@ -400,9 +392,9 @@ return ReactModule.memo(function(p1)
 				AnchorPoint = Vector2.new(0.5, 0.5)
 			}, {
 				UIScale = ReactModule.createElement("UIScale", {
-					Scale = Binding:map(function(Scale): number
+					Scale = Binding:map(function(p2): number
 						-- upvalues: FadedBackgroundScaleDelta (copy)
-						return 1 - FadedBackgroundScaleDelta * Scale
+						return 1 - FadedBackgroundScaleDelta * p2
 					end)
 				}),
 				UIListLayout = ReactModule.createElement("UIListLayout", {

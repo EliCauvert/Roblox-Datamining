@@ -1,13 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
-local ViewRecyclerReactModule = require(RecycledInlineLayout.Parent.ViewRecyclerReact)
-local MergedTextModule = require(RecycledInlineLayout.Leaves.MergedText)
-local RichTextModule = require(RecycledInlineLayout.Utils.RichText)
-local SplitTextModule = require(RecycledInlineLayout.Utils.SplitText)
+﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local TextBaseModule = require(RecycledInlineLayout.Leaves.TextBase)
-local TextViewModule = require(RecycledInlineLayout.Leaves.TextView)
 local _ = require(RecycledInlineLayout.Types)
 
 return {
@@ -17,8 +9,8 @@ return {
 	useReportedSize = require(RecycledInlineLayout.Hooks.useReportedSize),
 	useReportedFrameSize = require(RecycledInlineLayout.Hooks.useReportedFrameSize),
 	TextLeaf = {
-		View = TextViewModule,
-		label = MergedTextModule.definition,
+		View = require(RecycledInlineLayout.Leaves.TextView),
+		label = require(RecycledInlineLayout.Leaves.MergedText).definition,
 		createMerge = TextBaseModule.createMerge,
 		measure = TextBaseModule.measure,
 		measureFoundationText = TextBaseModule.measureFoundationText,
@@ -30,13 +22,13 @@ return {
 		foundationProps = TextBaseModule.foundationProps,
 		useLineHeight = TextBaseModule.useLineHeight
 	},
-	RichText = RichTextModule,
-	SplitText = SplitTextModule,
+	RichText = require(RecycledInlineLayout.Utils.RichText),
+	SplitText = require(RecycledInlineLayout.Utils.SplitText),
 	Utils = {
 		getFontFace = require(RecycledInlineLayout.Utils.getFontFace),
 		measureText = require(RecycledInlineLayout.Measure.measureText),
 		useTestId = require(RecycledInlineLayout.Utils.useTestId),
 		deepEqual = require(RecycledInlineLayout.Utils.deepEqual),
-		useRecyclingAssignment = ViewRecyclerReactModule.useRecyclingAssignment
+		useRecyclingAssignment = require(RecycledInlineLayout.Parent.ViewRecyclerReact).useRecyclingAssignment
 	}
 }

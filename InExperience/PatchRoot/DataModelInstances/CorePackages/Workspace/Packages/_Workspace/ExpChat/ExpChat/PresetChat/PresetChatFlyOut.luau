@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
@@ -40,6 +37,8 @@ return ReactModule.memo(function(p1)
 			-- upvalues: FFlagExpChatPresetTrayDismissAnalyticsModule (upval), SetIsPresetTrayOpenModule (upval), PresetChatStoreModule (upval)
 			if FFlagExpChatPresetTrayDismissAnalyticsModule then
 				SetIsPresetTrayOpenModule(PresetChatStoreModule, false)
+				
+				return
 			else
 				PresetChatStoreModule.setIsTrayOpen(false)
 			end

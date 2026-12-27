@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent
-local _ = require(script.Parent.Parent.Types)
+﻿local _ = require(script.Parent.Parent.Types)
 local SlotTypeModule = require(script.Parent.Parent.Enums.SlotType)
-local FFlagEnableSlotsHeadShapeThumbnail = require(Parent.AvatarExperienceFlags).FFlagEnableSlotsHeadShapeThumbnail
+local FFlagEnableSlotsHeadShapeThumbnail = require(script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent.AvatarExperienceFlags).FFlagEnableSlotsHeadShapeThumbnail
 
-local function buildSlotSubcategory(SlotSubcategory, ThumbnailUrl, CurrentAssetType)
+local function _(SlotSubcategory, ThumbnailUrl, CurrentAssetType)
 	return {
 		nameTranslationKey = SlotSubcategory.nameTranslationKey,
 		icon = SlotSubcategory.icon,
@@ -20,7 +16,7 @@ local function buildSlotSubcategory(SlotSubcategory, ThumbnailUrl, CurrentAssetT
 	}
 end
 
-local function buildLayeredSlotSubcategory(LayeredSlotSubcategory, ThumbnailUrl, CurrentAssetType, LayerIndex)
+local _ = function(LayeredSlotSubcategory, ThumbnailUrl, CurrentAssetType, LayerIndex)
 	-- upvalues: SlotTypeModule (copy)
 	return {
 		nameTranslationKey = LayeredSlotSubcategory.nameTranslationKey,
@@ -38,12 +34,12 @@ local function buildLayeredSlotSubcategory(LayeredSlotSubcategory, ThumbnailUrl,
 	}
 end
 
-local function getHeadShapeFromEquippedAssets(p1)
+local _ = function(p1)
 	local v1 = p1[tostring(Enum.AvatarAssetType.DynamicHead.Value)]
 	
 	if v1 then
-		for _, Value in v1 do
-			return if Value.headShape == "Default" then nil else Value.headShape
+		for _, value in v1 do
+			return if value.headShape == "Default" then nil else value.headShape
 		end
 	end
 	return nil
@@ -65,21 +61,19 @@ return function(List, p4)
 	local List1 = {}
 	local Flag = false
 	local Flag1 = false
-	local HeadShape = nil
 	local Flag3 = nil
-	local Flag2 = nil
 	
 	for _, LayeredSlotSubcategory in List do
 		if LayeredSlotSubcategory.slotType == SlotTypeModule.LayeredSlot then
 			for i = 0, LayeredSlotSubcategory.layerLimit - 1 do
 				Flag3 = false
 				
-				for _, AssetType in LayeredSlotSubcategory.assetTypes do
-					local v3 = p4[tostring(AssetType.Value)]
+				for _, assetType in LayeredSlotSubcategory.assetTypes do
+					local v3 = p4[tostring(assetType.Value)]
 					
 					if v3 ~= nil and next(v3) then
-						for i1, Value in v3 do
-							if Value.order == i then
+						for i1, value in v3 do
+							if value.order == i then
 								table.insert(List1, {
 									nameTranslationKey = LayeredSlotSubcategory.nameTranslationKey,
 									icon = LayeredSlotSubcategory.icon,
@@ -87,7 +81,7 @@ return function(List, p4)
 									assetTypes = LayeredSlotSubcategory.assetTypes,
 									editorSubcategory = LayeredSlotSubcategory.editorSubcategory,
 									eligibleSubcategories = LayeredSlotSubcategory.eligibleSubcategories,
-									currentAssetType = AssetType,
+									currentAssetType = assetType,
 									hide = LayeredSlotSubcategory.hide,
 									deselectable = LayeredSlotSubcategory.deselectable,
 									slotType = SlotTypeModule.LayeredSlot,
@@ -119,41 +113,35 @@ return function(List, p4)
 			end
 		else
 			local AssetTypes = LayeredSlotSubcategory.assetTypes
-			local Flag21 = false
+			local Flag2 = false
 			
-			for _, AssetType in AssetTypes do
-				local v4 = p4[tostring(AssetType.Value)]
+			for _, assetType1 in AssetTypes do
+				local v4 = p4[tostring(assetType1.Value)]
 				
 				if v4 ~= nil and next(v4) then
-					if AssetType == Enum.AvatarAssetType.Face then
+					if assetType1 == Enum.AvatarAssetType.Face then
 						Flag1 = true
 						continue
 					end
-					if AssetType == Enum.AvatarAssetType.DynamicHead then
+					if assetType1 == Enum.AvatarAssetType.DynamicHead then
 						Flag = true
 					end
-					for i, _ in v4 do
-						local RbxthumbName: string = `rbxthumb://type=Asset&id={i}&w=150&h=150`
+					for i2, _ in v4 do
+						local RbxthumbName: string = `rbxthumb://type=Asset&id={i2}&w=150&h=150`
 						
 						if Flag and FFlagEnableSlotsHeadShapeThumbnail then
 							local v5 = p4[tostring(Enum.AvatarAssetType.DynamicHead.Value)]
-							
-							if v5 then
-								Flag2 = false
-								
-								for _, Value1 in v5 do
-									HeadShape = if Value1.headShape == "Default" then nil else Value1.headShape
-									Flag2 = true
+							local HeadShape = nil
+							repeat
+								if not v5 then break end
+								for _, value1 in v5 do
+									HeadShape = if value1.headShape == "Default" then nil else value1.headShape
 									break
 								end
-								if not Flag2 then
-									HeadShape = nil
-								end
-							else
 								HeadShape = nil
-							end
+							until true
 							if HeadShape then
-								RbxthumbName = `rbxthumb://type=Asset&id={i}&headshape={HeadShape}&w=150&h=150`
+								RbxthumbName = `rbxthumb://type=Asset&id={i2}&headshape={HeadShape}&w=150&h=150`
 							end
 						end
 						table.insert(List1, {
@@ -163,16 +151,16 @@ return function(List, p4)
 							assetTypes = LayeredSlotSubcategory.assetTypes,
 							editorSubcategory = LayeredSlotSubcategory.editorSubcategory,
 							eligibleSubcategories = LayeredSlotSubcategory.eligibleSubcategories,
-							currentAssetType = AssetType,
+							currentAssetType = assetType1,
 							hide = LayeredSlotSubcategory.hide,
 							deselectable = LayeredSlotSubcategory.deselectable
 						})
-						Flag21 = true
+						Flag2 = true
 					end
 				end
 			end
-			for _, AssetType1 in AssetTypes do
-				if AssetType1 == Enum.AvatarAssetType.Face and (Flag or Flag1) then
+			for _, assetType2 in AssetTypes do
+				if assetType2 == Enum.AvatarAssetType.Face and (Flag or Flag1) then
 					table.insert(List1, {
 						nameTranslationKey = LayeredSlotSubcategory.nameTranslationKey,
 						icon = LayeredSlotSubcategory.icon,
@@ -180,14 +168,14 @@ return function(List, p4)
 						assetTypes = LayeredSlotSubcategory.assetTypes,
 						editorSubcategory = LayeredSlotSubcategory.editorSubcategory,
 						eligibleSubcategories = LayeredSlotSubcategory.eligibleSubcategories,
-						currentAssetType = AssetType1,
+						currentAssetType = assetType2,
 						hide = LayeredSlotSubcategory.hide,
 						deselectable = LayeredSlotSubcategory.deselectable
 					})
-					Flag21 = true
+					Flag2 = true
 				end
 			end
-			if not Flag21 then
+			if not Flag2 then
 				table.insert(List1, {
 					thumbnailUrl = nil,
 					currentAssetType = nil,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local HttpClientModule = require(Parent.HttpClient)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
@@ -28,7 +25,7 @@ return function(p1)
 	})
 	local T = {}
 	
-	local function cancelPendingRequests() --[[ Line: 37 | Recovered 3 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: T (ref)
 		local T1 = T
 		T = {}
@@ -39,26 +36,36 @@ return function(p1)
 	end
 	
 	local ObserveLocalPlayerUserIdResult = DataHydrationUtilsModule.observeLocalPlayerUserId(function()
-		-- upvalues: Count (ref), v1 (ref), T (ref), DataResolverModule (copy), cancelPendingRequests (copy)
+		-- upvalues: Count (ref), v1 (ref), T (ref), DataResolverModule (copy)
 		Count += 1
 		v1 = nil
-		cancelPendingRequests()
+		local T1 = T
+		T = {}
+		
+		for i in T1 do
+			i()
+		end
 		DataResolverModule.clear()
 	end)
 	
 	return {
 		searchAsync = function(p2, p3)
-			-- upvalues: Flag (ref), v1 (ref), Count (ref), T (ref), DataResolverModule (copy), DataHydrationUtilsModule (upval), HttpClientModule (upval), FetchSearchMomentsModule (upval), p1 (copy), DataCacheModule (copy), cancelPendingRequests (copy)
+			-- upvalues: Flag (ref), v1 (ref), Count (ref), T (ref), DataResolverModule (copy), DataHydrationUtilsModule (upval), HttpClientModule (upval), FetchSearchMomentsModule (upval), p1 (copy), DataCacheModule (copy)
 			assert(not Flag, "Search store is disposed")
-			local Enabled: boolean = p3 ~= nil and v1 == nil
+			local v2: boolean = p3 ~= nil and v1 == nil
 			
-			if Enabled then
+			if v2 then
 				p3 = nil
 			end
 			if p3 == nil then
 				Count += 1
 				v1 = nil
-				cancelPendingRequests()
+				local T1 = T
+				T = {}
+				
+				for i in T1 do
+					i()
+				end
 				DataResolverModule.clear()
 				v1 = p2
 			else
@@ -74,40 +81,41 @@ return function(p1)
 			end
 			
 			T[cancel] = true
-			local v2, v3 = AsPromiseResult:await()
+			local v3, v4 = AsPromiseResult:await()
 			T[cancel] = nil
 			
-			if not v2 then
-				if Enabled and Count1 == Count then
+			if not v3 then
+				if v2 and Count1 == Count then
 					v1 = nil
 				end
-				error(v3)
+				error(v4)
 			end
 			assert(not Flag and (Count1 == Count and LocalPlayerUserId == DataHydrationUtilsModule.getLocalPlayerUserId()), "Search request was superseded")
-			v3.reset = if Enabled then true else nil
-			local T1 = {}
+			v4.reset = if v2 then true else nil
+			local t = {}
 			
-			for _, Moment in v3.moments do
-				T1[Moment.momentId] = Moment
+			for _, moment in v4.moments do
+				t[moment.momentId] = moment
 			end
-			DataCacheModule.replaceItems(T1)
+			DataCacheModule.replaceItems(t)
 			
-			return v3
+			return v4
 		end,
 		getMoment = function(p4)
 			-- upvalues: Flag (ref), DataResolverModule (copy)
-			if Flag then
-				return nil
-			else
-				return DataResolverModule.getCachedItem(p4).data(false)
-			end
+			return if Flag then nil else DataResolverModule.getCachedItem(p4).data(false)
 		end,
 		dispose = function()
-			-- upvalues: Flag (ref), Count (ref), T (ref), ObserveLocalPlayerUserIdResult (copy), DataResolverModule (copy), cancelPendingRequests (copy)
+			-- upvalues: Flag (ref), Count (ref), T (ref), ObserveLocalPlayerUserIdResult (copy), DataResolverModule (copy)
 			if Flag then return end
 			Flag = true
 			Count += 1
-			cancelPendingRequests()
+			local T1 = T
+			T = {}
+			
+			for i in T1 do
+				i()
+			end
 			ObserveLocalPlayerUserIdResult()
 			DataResolverModule.dispose()
 		end

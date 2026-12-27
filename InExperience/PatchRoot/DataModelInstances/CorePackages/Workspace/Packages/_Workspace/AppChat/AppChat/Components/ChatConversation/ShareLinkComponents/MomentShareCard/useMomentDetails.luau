@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local MomentsTypesModule = require(Parent.MomentsTypes)
@@ -11,10 +8,10 @@ local GetMomentDetailsStoreModule = require(AppChat.Stores.GetMomentDetailsStore
 local MomentDetailsStatusModule = require(script.Parent.MomentDetailsStatus)
 local FFlagAppChatMomentShareCardEdgeCasesModule = require(AppChat.Flags.FFlagAppChatMomentShareCardEdgeCases)
 local MomentStatus = MomentsTypesModule.Enums.MomentStatus
-local Config = { metadata = {} }
+local config = { metadata = {} }
 
 return function(p1, p2)
-	-- upvalues: GetMomentDetailsStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), Config (copy), DataHydrationModule (copy), MomentDetailsStatusModule (copy), FFlagAppChatMomentShareCardEdgeCasesModule (copy), MomentStatus (copy)
+	-- upvalues: GetMomentDetailsStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), config (copy), DataHydrationModule (copy), MomentDetailsStatusModule (copy), FFlagAppChatMomentShareCardEdgeCasesModule (copy), MomentStatus (copy)
 	local MomentDetailsStoreModule = GetMomentDetailsStoreModule(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: MomentDetailsStoreModule (copy), p1 (copy), p2 (copy)
@@ -22,7 +19,7 @@ return function(p1, p2)
 	end, { MomentDetailsStoreModule, p1, p2 })
 	local UseSignalStateResult = SignalsReactModule.useSignalState(UseMemoResult.data)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseMemoResult.status)
-	local UseSignalStateResult2 = UseSignalStateResult or Config
+	local UseSignalStateResult2 = UseSignalStateResult or config
 	local Metadata = UseSignalStateResult2.metadata
 	local CreatorId = UseSignalStateResult2.creatorId
 	local Description = Metadata.description

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local HttpService = game:GetService("HttpService")
@@ -28,9 +25,9 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef({})
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseRefResult (copy), ConstantsModule (upval), HttpService (upval), UseContextResult (copy), EventNamesModule (upval), EncodeUserIdsModule (upval), UseDispatchResult (copy), CreateConversationModule (upval), ActOnPartyNudgeModule (upval), p1 (copy), UseIsChatEnabledResult (copy)
-		for _, Value in ipairs(UseRefResult.current) do
-			local PartySourceType = Value.partySourceType
-			local Data = Value.data
+		for _, value in ipairs(UseRefResult.current) do
+			local PartySourceType = value.partySourceType
+			local Data = value.data
 			
 			if PartySourceType == "PartyNudge" and Data.nudgeType == ConstantsModule.ONE_TO_ONE_NUDGE_IN_EXPERIENCE_TYPE then
 				local Guid = HttpService:GenerateGUID(false)
@@ -77,7 +74,7 @@ return function(p1)
 		local OnClientEventConnection = nil
 		coroutine.wrap(function()
 			-- upvalues: RobloxReplicatedStorage (upval), OnClientEventConnection (ref), UseIsLoadingChatSettingsResult (upval), UseRefResult (upval), UseIsChatEnabledResult (upval), UseResult (upval)
-			OnClientEventConnection = RobloxReplicatedStorage:WaitForChild("CreateOrJoinParty", math.huge).OnClientEvent:Connect(function(PartySourceType, Data)
+			OnClientEventConnection = RobloxReplicatedStorage:WaitForChild("CreateOrJoinParty", 1e999).OnClientEvent:Connect(function(PartySourceType, Data)
 				-- upvalues: UseIsLoadingChatSettingsResult (upval), UseRefResult (upval), UseIsChatEnabledResult (upval), UseResult (upval)
 				if UseIsLoadingChatSettingsResult then
 					table.insert(UseRefResult.current, { partySourceType = PartySourceType, data = Data })

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -59,14 +56,7 @@ return function(p1)
 		-- upvalues: UseOpenWebViewResult (copy), GameConfigurationActionsModule (upval), p1 (copy), CreatorHub (copy)
 		UseOpenWebViewResult(GameConfigurationActionsModule.getCreatorHubConfigureUrl(p1.universeId), CreatorHub)
 	end, { CreatorHub, UseOpenWebViewResult, p1.universeId })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseOpenWebViewResult (copy), GameConfigurationActionsModule (upval), p1 (copy), CreatorHub (copy), RefreshPublishEligibilityModule (upval)
-		UseOpenWebViewResult(GameConfigurationActionsModule.getExperienceQuestionnaireUrl(p1.universeId), CreatorHub, function()
-			-- upvalues: RefreshPublishEligibilityModule (upval), p1 (upval)
-			RefreshPublishEligibilityModule(p1.universeId)
-		end)
-	end, { CreatorHub, UseOpenWebViewResult, p1.universeId })
-	local UseResult2 = if FFlagBuildExperienceConfigurationRowTelemetryModule then ReactModule.useCallback(function(p2)
+	local UseResult1 = if FFlagBuildExperienceConfigurationRowTelemetryModule then ReactModule.useCallback(function(p2)
 		-- upvalues: SendConfigurationRowClickModule (upval), p1 (copy)
 		SendConfigurationRowClickModule("publish", {
 			universeId = p1.universeId,
@@ -80,10 +70,16 @@ return function(p1)
 		contentMaturityText = ContentMaturityText,
 		onOpenIconAndThumbnails = if FFlagMyStatsMediaSelector then p1.onOpenMediaSelectionPage else UseResult,
 		onOpenTitleDescriptionPage = p1.onOpenTitleDescriptionPage,
-		onOpenContentMaturity = UseResult1,
+		onOpenContentMaturity = ReactModule.useCallback(function()
+			-- upvalues: UseOpenWebViewResult (copy), GameConfigurationActionsModule (upval), p1 (copy), CreatorHub (copy), RefreshPublishEligibilityModule (upval)
+			UseOpenWebViewResult(GameConfigurationActionsModule.getExperienceQuestionnaireUrl(p1.universeId), CreatorHub, function()
+				-- upvalues: RefreshPublishEligibilityModule (upval), p1 (upval)
+				RefreshPublishEligibilityModule(p1.universeId)
+			end)
+		end, { CreatorHub, UseOpenWebViewResult, p1.universeId }),
 		onOpenVersionTitleDescriptionPage = p1.onOpenVersionTitleDescriptionPage,
 		onOpenVersionHistory = p1.onOpenVersionHistory,
-		onRowActivated = if FFlagBuildExperienceConfigurationRowTelemetryModule then UseResult2 else nil,
+		onRowActivated = if FFlagBuildExperienceConfigurationRowTelemetryModule then UseResult1 else nil,
 		isEditDisabled = FFlagBuildCheckGamePermissionsModule and not UseGamePermissionsModuleResult.canEdit,
 		isIconAndThumbnailsDisabled = FFlagBuildCheckGamePermissionsModule and (not FFlagMyStatsMediaSelector and not UseGamePermissionsModuleResult.canViewOnCreatorHub),
 		suggestedRatingUniverseId = if FFlagBuildExperienceSuggestedContentRatingModule and p1.universeId > 0 then p1.universeId else nil,

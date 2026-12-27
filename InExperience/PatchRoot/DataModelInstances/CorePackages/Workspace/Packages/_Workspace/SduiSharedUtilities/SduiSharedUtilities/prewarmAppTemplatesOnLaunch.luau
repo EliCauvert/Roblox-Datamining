@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -12,14 +9,14 @@ local SduiParseHelpers = SduiCoreSystemModule.SduiParseHelpers
 local SduiLoadTimerModule = require(SduiSharedUtilities.SduiLoadTimer)
 local FetchSduiTemplatesModule = require(SduiSharedUtilities.fetchSduiTemplates)
 
-local function makePrewarmTimerKey(ExperienceDetail): string --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
-	return `{ExperienceDetail}Prewarm`
+local function _(p1): string
+	return `{p1}Prewarm`
 end
 
-local List = {
+local list = {
 	{
 		surfaceKeys = { AppPage.ExperienceDetail },
-		timerKey = makePrewarmTimerKey(AppPage.ExperienceDetail),
+		timerKey = `{AppPage.ExperienceDetail}Prewarm`,
 		isEnabled = function()
 			-- upvalues: SharedFlagsModule (copy)
 			return SharedFlagsModule.FFlagSduiEdpTemplatePrewarm
@@ -45,13 +42,13 @@ local function prewarmSurface(p1)
 end
 
 return function()
-	-- upvalues: List (copy), prewarmSurface (copy)
-	local List1 = {}
+	-- upvalues: list (copy), prewarmSurface (copy)
+	local List = {}
 	
-	for _, Value in List do
-		if Value.isEnabled() then
-			table.insert(List1, (prewarmSurface(Value)))
+	for _, value in list do
+		if value.isEnabled() then
+			table.insert(List, (prewarmSurface(value)))
 		end
 	end
-	return List1
+	return List
 end

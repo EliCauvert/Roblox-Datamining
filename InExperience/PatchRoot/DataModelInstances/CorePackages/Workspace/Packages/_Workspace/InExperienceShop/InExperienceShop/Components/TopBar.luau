@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -23,33 +20,33 @@ local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local Chip = FoundationModule.Chip
 local ChipSize = FoundationModule.Enums.ChipSize
 local ChipVariant = FoundationModule.Enums.ChipVariant
-local OverflowIcon = ShopOverflowConstantsModule.OVERFLOW_ICON
-local ReportIcon = ShopOverflowConstantsModule.REPORT_ICON
-local ReportMenuItemId = ShopOverflowConstantsModule.REPORT_MENU_ITEM_ID
-local ContentPersonalizationMenuItemId = ShopOverflowConstantsModule.CONTENT_PERSONALIZATION_MENU_ITEM_ID
-local ContentPersonalizationIcon = ShopOverflowConstantsModule.CONTENT_PERSONALIZATION_ICON
-local Data = {
+local OVERFLOWICON = ShopOverflowConstantsModule.OVERFLOW_ICON
+local REPORTICON = ShopOverflowConstantsModule.REPORT_ICON
+local REPORTMENUITEMID = ShopOverflowConstantsModule.REPORT_MENU_ITEM_ID
+local CONTENTPERSONALIZATIONMENUITEMID = ShopOverflowConstantsModule.CONTENT_PERSONALIZATION_MENU_ITEM_ID
+local CONTENTPERSONALIZATIONICON = ShopOverflowConstantsModule.CONTENT_PERSONALIZATION_ICON
+local config = {
 	title = "Feature.Avatar.Action.Shop",
 	report = "Feature.Catalog.Action.Report",
 	contentPersonalization = if FFlagUseAccountSettingsVlopKeyModule then "Feature.AccountSettings.Heading.Tab.PersonalizedRecommendations" else "Feature.InExperienceShop.Label.ContentPersonalization"
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Data (copy), ReportMenuItemId (copy), ReportIcon (copy), FFlagEnableContentPersonalizationForExperienceShopModule (copy), ContentPersonalizationMenuItemId (copy), ContentPersonalizationIcon (copy), ReactModule (copy), View (copy), FFlagAlignSideSheetWindowCloseRight (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Menu (copy), PopoverSide (copy), PopoverAlign (copy), OverflowIcon (copy), Text (copy), Chip (copy), IconName (copy), IconVariant (copy), ChipSize (copy), ChipVariant (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Data)
-	local Items = {}
+	-- upvalues: UseLocalizationFunction (copy), config (copy), REPORTMENUITEMID (copy), REPORTICON (copy), FFlagEnableContentPersonalizationForExperienceShopModule (copy), CONTENTPERSONALIZATIONMENUITEMID (copy), CONTENTPERSONALIZATIONICON (copy), ReactModule (copy), View (copy), FFlagAlignSideSheetWindowCloseRight (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Menu (copy), PopoverSide (copy), PopoverAlign (copy), OVERFLOWICON (copy), Text (copy), Chip (copy), IconName (copy), IconVariant (copy), ChipSize (copy), ChipVariant (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
+	local List = {}
 	
 	if p1.isReportingEnabled then
-		table.insert(Items, {
-			id = ReportMenuItemId,
-			icon = ReportIcon,
+		table.insert(List, {
+			id = REPORTMENUITEMID,
+			icon = REPORTICON,
 			text = UseLocalizationResult.report
 		})
 	end
 	if FFlagEnableContentPersonalizationForExperienceShopModule and p1.isContentPersonalizationEnabled then
-		table.insert(Items, {
-			id = ContentPersonalizationMenuItemId,
-			icon = ContentPersonalizationIcon,
+		table.insert(List, {
+			id = CONTENTPERSONALIZATIONMENUITEMID,
+			icon = CONTENTPERSONALIZATIONICON,
 			text = UseLocalizationResult.contentPersonalization
 		})
 	end
@@ -101,7 +98,7 @@ return function(p1)
 				LayoutOrder = 2,
 				testId = "TopBar_OverflowMenu",
 				isOpen = p1.isOverflowMenuOpen,
-				items = Items,
+				items = List,
 				size = InputSize.Medium,
 				side = PopoverSide.Top,
 				align = PopoverAlign.End,
@@ -111,7 +108,7 @@ return function(p1)
 				Trigger = ReactModule.createElement(IconButton, {
 					isCircular = false,
 					testId = "TopBar_OverflowButton",
-					icon = OverflowIcon,
+					icon = OVERFLOWICON,
 					size = InputSize.Medium,
 					variant = ButtonVariant.Utility,
 					onActivated = p1.onOverflowActivated

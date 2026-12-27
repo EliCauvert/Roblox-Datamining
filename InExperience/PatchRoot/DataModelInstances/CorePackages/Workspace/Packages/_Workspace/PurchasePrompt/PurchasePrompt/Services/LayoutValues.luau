@@ -1,53 +1,50 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CreateSignalModule = require(Parent.Misc.createSignal)
 local StrictModule = require(Parent.strict)
 
-local function makeImageData(Text, SliceCenter)
+local function _(Text, SliceCenter)
 	return {
 		Path = "rbxasset://textures/" .. Text,
 		SliceCenter = SliceCenter
 	}
 end
 
-local Module = {
+local LayoutValuesModule = {
 	__tostring = function(): string
 		return "Service(LayoutValues)"
 	end
 }
 
-function Module.new(p1)
-	-- upvalues: Module (copy), CreateSignalModule (copy)
-	local T = {}
-	setmetatable(T, { __index = Module })
-	T.signal = CreateSignalModule()
-	T.layout = T:generate(p1)
+function LayoutValuesModule.new(p1)
+	-- upvalues: LayoutValuesModule (copy), CreateSignalModule (copy)
+	local t = {}
+	setmetatable(t, { __index = LayoutValuesModule })
+	t.signal = CreateSignalModule()
+	t.layout = t:generate(p1)
 	
-	return T
+	return t
 end
 
-function Module.update(p1, p2)
+function LayoutValuesModule.update(p1, p2)
 	p1.layout = p1:generate(p2)
 	p1.signal:fire(p1.layout)
 end
 
-function Module:generate(p1)
+function LayoutValuesModule:generate(p1)
 	-- upvalues: StrictModule (copy)
-	local A: number = if p1 then 3 else 1
-	local ButtonHeight = 44 * A
-	local YOffset1 = 30 * A
-	local B = 6 * A
-	local XOffset3 = 16 * A
-	local XOffset = 210 * A
-	local YOffset3 = 106 * A
-	local HorizontalPadding = 25 * A
-	local C = 2 * A
-	local XOffset1 = 64 * A
-	local YOffset2 = 64 * A
-	local NewXOffset = XOffset1 + 2 * C
-	local YOffset = YOffset2 + 2 * C
+	local v1: number = if p1 then 3 else 1
+	local ButtonHeight = 44 * v1
+	local YOffset1 = 30 * v1
+	local v2 = 6 * v1
+	local XOffset3 = 16 * v1
+	local XOffset = 210 * v1
+	local YOffset3 = 106 * v1
+	local HorizontalPadding = 25 * v1
+	local v3 = 2 * v1
+	local XOffset1 = 64 * v1
+	local YOffset2 = 64 * v1
+	local NewXOffset = XOffset1 + 2 * v3
+	local YOffset = YOffset2 + 2 * v3
 	local XOffset2 = NewXOffset + 2 * HorizontalPadding
 	local NewYOffset = YOffset + 2 * HorizontalPadding
 	
@@ -59,22 +56,22 @@ function Module:generate(p1)
 			ItemPreviewContainerFrame = UDim2.new(0, XOffset2, 0, NewYOffset),
 			HorizontalPadding = HorizontalPadding,
 			ProductDescription = UDim2.new(0, XOffset, 0, YOffset3),
-			ProductDescriptionPaddingTop = 18 * A,
-			RobuxIconContainerFrame = UDim2.new(0, XOffset3 + B, 0, XOffset3 + 2 * B),
+			ProductDescriptionPaddingTop = 18 * v1,
+			RobuxIconContainerFrame = UDim2.new(0, XOffset3 + v2, 0, XOffset3 + 2 * v2),
 			RobuxIcon = UDim2.new(0, XOffset3, 0, XOffset3),
-			PriceTextLabel = UDim2.new(0, XOffset - (XOffset3 + B), 0, XOffset3),
-			PurchasingAnimation = UDim2.new(0, 96 * A, 0, 20 * A),
-			ButtonIconPadding = 3 * A,
-			ButtonIconYOffset = 2 * A,
+			PriceTextLabel = UDim2.new(0, XOffset - (XOffset3 + v2), 0, XOffset3),
+			PurchasingAnimation = UDim2.new(0, 96 * v1, 0, 20 * v1),
+			ButtonIconPadding = 3 * v1,
+			ButtonIconYOffset = 2 * v1,
 			ButtonHeight = ButtonHeight,
 			Dialog = UDim2.new(0, XOffset2 + XOffset, 0, math.max(NewYOffset, YOffset3) + YOffset1 + ButtonHeight)
 		}, "LayoutValues.Size"),
 		TextSize = StrictModule({
-			Default = 18 * A,
-			ProductDescription = 18 * A,
-			Button = 24 * A,
-			AdditionalDetails = 14 * A,
-			Purchasing = 36 * A
+			Default = 18 * v1,
+			ProductDescription = 18 * v1,
+			Button = 24 * v1,
+			AdditionalDetails = 14 * v1,
+			Purchasing = 36 * v1
 		}, "LayoutValues.TextSize"),
 		TextColor = StrictModule({ PriceLabel = Color3.new(1, 1, 1) }, "LayoutValues.TextColor"),
 		Image = StrictModule({
@@ -170,4 +167,4 @@ function Module:generate(p1)
 	}, "LayoutValues"))
 end
 
-return Module
+return LayoutValuesModule

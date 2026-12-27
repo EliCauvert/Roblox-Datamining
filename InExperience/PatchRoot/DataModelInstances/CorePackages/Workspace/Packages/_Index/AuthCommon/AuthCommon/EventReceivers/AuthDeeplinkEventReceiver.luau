@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local ReactModule = require(Parent.React)
-local UseSignalState = require(Parent.SignalsReact).useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -33,10 +30,10 @@ local PreAuthDeepLinkUrlStore = require(AuthCommon.Stores).PreAuthDeepLinkUrlSto
 local FFlagEnablePreAuthDeepLinkHandlerModule = require(AuthCommon.Flags.FFlagEnablePreAuthDeepLinkHandler)
 
 return function(p1)
-	-- upvalues: UseRoactServiceFunction (copy), AppLinking (copy), RoactNetworking (copy), UseDispatchFunction (copy), AppOmniRecommendationsRequest (copy), RoactAnalytics (copy), UseAppPolicyFunction (copy), UseStateFunction (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalState (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), UseSelectorFunction (copy), FFlagUseSignalsForStartup (copy), GetStartupStore (copy), RetrievalStatus (copy), FFlagEnableDeepLinkHistoryWithModalAPI (copy), DeepLinkModule (copy), UseCallbackFunction (copy), PreAuthDeepLinkUrlStore (copy), PostAuthDeepLinkAvailableSignalModule (copy), PostAuthPendingLuaUrlAvailableSignalModule (copy), FFlagEnablePreAuthDeepLinkHandlerModule (copy), PreAuthDeepLinkHandlerModule (copy), UseEffectFunction (copy)
+	-- upvalues: UseRoactServiceFunction (copy), AppLinking (copy), RoactNetworking (copy), UseDispatchFunction (copy), AppOmniRecommendationsRequest (copy), RoactAnalytics (copy), UseAppPolicyFunction (copy), UseStateFunction (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), UseSelectorFunction (copy), FFlagUseSignalsForStartup (copy), GetStartupStore (copy), RetrievalStatus (copy), FFlagEnableDeepLinkHistoryWithModalAPI (copy), DeepLinkModule (copy), UseCallbackFunction (copy), PreAuthDeepLinkUrlStore (copy), PostAuthDeepLinkAvailableSignalModule (copy), PostAuthPendingLuaUrlAvailableSignalModule (copy), FFlagEnablePreAuthDeepLinkHandlerModule (copy), PreAuthDeepLinkHandlerModule (copy), UseEffectFunction (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(AppLinking)
 	local MonoDeps = p1.monoDeps
-	local Data = {
+	local config = {
 		networking = UseRoactServiceFunction(RoactNetworking),
 		launchApp = MonoDeps.LaunchApp,
 		dispatch = UseDispatchFunction(),
@@ -49,36 +46,21 @@ return function(p1)
 	}
 	local UseStateResult, UseStateResult2 = UseStateFunction({ url = nil, attributionUrl = nil })
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction({ hasPendingUrl = false, attributionUrl = nil, url = nil })
-	local IsCallbackResultMatch = nil
-	
-	if FFlagUseSignalsForAuthenticationStatus then
-		local Callback = UseSignalState
-		local GetStatus = GetAuthenticationStatusStore(false).getStatus
-		IsCallbackResultMatch = Callback(GetStatus) == LoginStatus.LOGGED_OUT
-	else
-		IsCallbackResultMatch = UseSelectorFunction(function(p2): boolean
-			-- upvalues: LoginStatus (upval)
-			return p2.AuthenticationStatus.status == LoginStatus.LOGGED_OUT
-		end)
-	end
-	local CallbackResult = nil
-	if FFlagUseSignalsForStartup then
-		local Callback1 = UseSignalState
-		local GetAppLoadingStarted = GetStartupStore(false).getAppLoadingStarted
-		CallbackResult = Callback1(GetAppLoadingStarted)
-	else
-		CallbackResult = UseSelectorFunction(function(p2): boolean
-			-- upvalues: RetrievalStatus (upval)
-			return p2.Startup.AppDataStatus ~= RetrievalStatus.NotStarted
-		end)
-	end
+	local IsUseSignalStateResultMatch = if FFlagUseSignalsForAuthenticationStatus then UseSignalStateFunction(GetAuthenticationStatusStore(false).getStatus) == LoginStatus.LOGGED_OUT else UseSelectorFunction(function(p2): boolean
+		-- upvalues: LoginStatus (upval)
+		return p2.AuthenticationStatus.status == LoginStatus.LOGGED_OUT
+	end)
+	local UseSignalStateResult = if FFlagUseSignalsForStartup then UseSignalStateFunction(GetStartupStore(false).getAppLoadingStarted) else UseSelectorFunction(function(p2): boolean
+		-- upvalues: RetrievalStatus (upval)
+		return p2.Startup.AppDataStatus ~= RetrievalStatus.NotStarted
+	end)
 	local DeepLinkLuaReceiverStatusStoreResult = if FFlagEnableDeepLinkHistoryWithModalAPI then DeepLinkModule.DeepLinkLuaReceiverStatusStore(false) else nil
 	local UseCallbackResult = UseCallbackFunction(function()
-		-- upvalues: UseRoactServiceResult (copy), IsCallbackResultMatch (copy), CallbackResult (copy), PreAuthDeepLinkUrlStore (upval), FFlagEnableDeepLinkHistoryWithModalAPI (upval), DeepLinkLuaReceiverStatusStoreResult (ref), DeepLinkModule (upval), UseStateResult (copy), PostAuthDeepLinkAvailableSignalModule (upval), UseStateResult2 (copy), UseStateResult1 (copy), PostAuthPendingLuaUrlAvailableSignalModule (upval), UseStateResult2_1 (copy), FFlagEnablePreAuthDeepLinkHandlerModule (upval), PreAuthDeepLinkHandlerModule (upval), Data (copy)
+		-- upvalues: UseRoactServiceResult (copy), IsUseSignalStateResultMatch (copy), UseSignalStateResult (copy), PreAuthDeepLinkUrlStore (upval), FFlagEnableDeepLinkHistoryWithModalAPI (upval), DeepLinkLuaReceiverStatusStoreResult (ref), DeepLinkModule (upval), UseStateResult (copy), PostAuthDeepLinkAvailableSignalModule (upval), UseStateResult2 (copy), UseStateResult1 (copy), PostAuthPendingLuaUrlAvailableSignalModule (upval), UseStateResult2_1 (copy), FFlagEnablePreAuthDeepLinkHandlerModule (upval), PreAuthDeepLinkHandlerModule (upval), config (copy)
 		if not UseRoactServiceResult then return end
-		local CallbackResult1 = not IsCallbackResultMatch and CallbackResult
+		local UseSignalStateResult1 = not IsUseSignalStateResultMatch and UseSignalStateResult
 		
-		if CallbackResult1 then
+		if UseSignalStateResult1 then
 			PreAuthDeepLinkUrlStore.setUrl(nil)
 			
 			if FFlagEnableDeepLinkHistoryWithModalAPI then
@@ -96,31 +78,35 @@ return function(p1)
 			DeepLinkLuaReceiverStatusStoreResult.setDeepLinkLuaPostAuthReceiverStatus(DeepLinkModule.DeepLinkLuaPostAuthReceiverStatus.Disconnected, nil)
 		end
 		UseRoactServiceResult:getAndClearLastPendingURL():andThen(function(Result)
-			-- upvalues: CallbackResult1 (copy), PreAuthDeepLinkUrlStore (upval), UseStateResult2_1 (upval), PostAuthPendingLuaUrlAvailableSignalModule (upval)
+			-- upvalues: UseSignalStateResult1 (copy), PreAuthDeepLinkUrlStore (upval), UseStateResult2_1 (upval), PostAuthPendingLuaUrlAvailableSignalModule (upval)
 			if not Result or not Result.hasPendingUrl then return end
-			if CallbackResult1 then
+			if UseSignalStateResult1 then
 				PostAuthPendingLuaUrlAvailableSignalModule:fire(Result)
+				
+				return
 			else
 				PreAuthDeepLinkUrlStore.setUrl(Result.url)
 				UseStateResult2_1(Result)
 			end
 		end)
 		UseRoactServiceResult:listenForLuaURLs(function(Url, AttributionUrl)
-			-- upvalues: FFlagEnablePreAuthDeepLinkHandlerModule (upval), PreAuthDeepLinkHandlerModule (upval), Data (upval), CallbackResult1 (copy), PreAuthDeepLinkUrlStore (upval), UseStateResult2 (upval), PostAuthDeepLinkAvailableSignalModule (upval)
+			-- upvalues: FFlagEnablePreAuthDeepLinkHandlerModule (upval), PreAuthDeepLinkHandlerModule (upval), config (upval), UseSignalStateResult1 (copy), PreAuthDeepLinkUrlStore (upval), UseStateResult2 (upval), PostAuthDeepLinkAvailableSignalModule (upval)
 			if FFlagEnablePreAuthDeepLinkHandlerModule and PreAuthDeepLinkHandlerModule.isPreauthDeeplink(Url) then
-				PreAuthDeepLinkHandlerModule.firePreauthDeeplink(Url, Data)
+				PreAuthDeepLinkHandlerModule.firePreauthDeeplink(Url, config)
 				
 				return
 			end
-			if CallbackResult1 then
+			if UseSignalStateResult1 then
 				PostAuthDeepLinkAvailableSignalModule:fire({ url = Url, attributionUrl = AttributionUrl })
+				
+				return
 			else
 				PreAuthDeepLinkUrlStore.setUrl(Url)
 				UseStateResult2({ url = Url, attributionUrl = AttributionUrl })
 			end
 		end)
 	end, {
-		UseRoactServiceResult, IsCallbackResultMatch, CallbackResult,
+		UseRoactServiceResult, IsUseSignalStateResultMatch, UseSignalStateResult,
 		PostAuthDeepLinkAvailableSignalModule, UseStateResult, UseStateResult1
 	})
 	UseEffectFunction(function()

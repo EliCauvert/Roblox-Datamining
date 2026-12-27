@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Llama = require(Parent.dependencies).llama
 local _ = require(script.Parent.Parent.Types)
@@ -16,26 +13,18 @@ local function _(p1)
 	-- upvalues: Llama (copy), IsEnumModule (copy)
 	return Llama.Dictionary.map(p1 or {}, function(p2)
 		-- upvalues: IsEnumModule (upval)
-		if IsEnumModule(p2) then
-			return p2.rawValue()
-		else
-			return p2
-		end
+		return if IsEnumModule(p2) then p2.rawValue() else p2
 	end)
 end
 
 local function v11(p1, FormatRulesForAdditionalInfo)
 	-- upvalues: Llama (copy)
-	if p1 and FormatRulesForAdditionalInfo then
-		return Llama.Dictionary.map(p1, function(p2, p3)
-			-- upvalues: FormatRulesForAdditionalInfo (copy), Llama (upval)
-			local FormatRulesForAdditional = FormatRulesForAdditionalInfo[p3]
-			
-			return if FormatRulesForAdditional then if type(FormatRulesForAdditional) == "function" then FormatRulesForAdditional(p2) else p2 else Llama.None
-		end)
-	else
-		return {}
-	end
+	return if p1 and FormatRulesForAdditionalInfo then Llama.Dictionary.map(p1, function(p2, p3)
+		-- upvalues: FormatRulesForAdditionalInfo (copy), Llama (upval)
+		local FormatRulesForAdditional = FormatRulesForAdditionalInfo[p3]
+		
+		return if FormatRulesForAdditional then if type(FormatRulesForAdditional) == "function" then FormatRulesForAdditional(p2) else p2 else Llama.None
+	end) else {}
 end
 
 local function v12(p1): string
@@ -65,7 +54,6 @@ return function(p1)
 	return function(p2, p3)
 		-- upvalues: EventInfoModule (copy), v13 (upval), p1 (copy), DashModule (upval), OptionallyLogModule (upval), v12 (upval), FFlagPymkCarouselExtendProps (upval), Llama (upval), IsEnumModule (upval), v11 (upval)
 		local EventInfoModuleResult = EventInfoModule(p2)
-		local InfoForAllEvents = if p1.getInfoForAllEvents then p1.getInfoForAllEvents() else p1.infoForAllEvents
 		local EventStreamImpl = p1.eventStreamImpl
 		local ShouldUseSendEventDeferred = p1.shouldUseSendEventDeferred
 		DashModule.pipe(function(p4)
@@ -82,13 +70,9 @@ return function(p1)
 		end, OptionallyLogModule(p1.loggerImpl, v12))({
 			context = if FFlagPymkCarouselExtendProps and p1.context then p1.context else EventInfoModuleResult.context,
 			eventType = EventInfoModuleResult.eventType,
-			additionalInfo = Llama.Dictionary.join(InfoForAllEvents or {}, Llama.Dictionary.map(EventInfoModuleResult.additionalInfo or {}, function(p4)
+			additionalInfo = Llama.Dictionary.join((if p1.getInfoForAllEvents then p1.getInfoForAllEvents() else p1.infoForAllEvents) or {}, Llama.Dictionary.map(EventInfoModuleResult.additionalInfo or {}, function(p4)
 				-- upvalues: IsEnumModule (upval)
-				if IsEnumModule(p4) then
-					return p4.rawValue()
-				else
-					return p4
-				end
+				return if IsEnumModule(p4) then p4.rawValue() else p4
 			end), v11(p3, EventInfoModuleResult.formatRulesForAdditionalInfo))
 		})
 		

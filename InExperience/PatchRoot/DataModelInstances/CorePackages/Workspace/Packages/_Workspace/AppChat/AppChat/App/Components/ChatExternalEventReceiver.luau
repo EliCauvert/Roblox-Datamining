@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 
 if require(AppChat.Flags.FFlagAppChatMigrateChatExternalEventReceiver) then
 	return (require(script.Parent.ChatExternalEventReceiver2))
@@ -15,20 +12,20 @@ else
 	local ChatFriendshipDestroyedModule = require(AppChat.App.Thunks.ChatFriendshipDestroyed)
 	local ChatFriendshipCreatedModule = require(AppChat.App.Thunks.ChatFriendshipCreated)
 	local GetResult = DataHydrationModule.Presence.PresenceStore.get()
-	local Config = { localUserId = 0 }
+	local config = { localUserId = 0 }
 	
 	function ChatExternalEventReceiver(p1)
-		-- upvalues: CryoModule (copy), Config (copy), UseDispatchFunction (copy), UseEffectFunction (copy), GetResult (copy), ChatFriendshipDestroyedModule (copy), ChatFriendshipCreatedModule (copy)
-		local JoinResult = CryoModule.Dictionary.join(Config, p1)
+		-- upvalues: CryoModule (copy), config (copy), UseDispatchFunction (copy), UseEffectFunction (copy), GetResult (copy), ChatFriendshipDestroyedModule (copy), ChatFriendshipCreatedModule (copy)
+		local JoinResult = CryoModule.Dictionary.join(config, p1)
 		local UseDispatchResult = UseDispatchFunction()
 		UseEffectFunction(function()
 			-- upvalues: JoinResult (copy), CryoModule (upval), GetResult (upval)
 			local PresenceBulkNotifications = JoinResult.robloxEventReceiver:observeEvent("PresenceBulkNotifications", function(p2)
 				-- upvalues: CryoModule (upval), GetResult (upval)
-				for _, Value in CryoModule.List.map(p2, function(Player): string
+				for _, value in CryoModule.List.map(p2, function(Player): string
 					return (tostring(Player.UserId))
 				end) do
-					GetResult.RefreshPresenceByUserId(Value)
+					GetResult.RefreshPresenceByUserId(value)
 				end
 			end)
 			

@@ -1,22 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local PlaceInfoRodux = script:FindFirstAncestor("PlaceInfoRodux")
-local Parent = PlaceInfoRodux.Parent
+﻿local PlaceInfoRodux = script:FindFirstAncestor("PlaceInfoRodux")
 local ReceivedMultiplePlaceInfos = require(PlaceInfoRodux.Actions).ReceivedMultiplePlaceInfos
-local Immutable = require(Parent.AppCommonLib).Immutable
+local Immutable = require(PlaceInfoRodux.Parent.AppCommonLib).Immutable
 
 return function(p1, p2)
 	-- upvalues: ReceivedMultiplePlaceInfos (copy), Immutable (copy)
-	local p3 = p1 or {}
+	local P0 = p1 or {}
 	
 	if p2.type == ReceivedMultiplePlaceInfos.name then
-		local T = {}
+		local t = {}
 		
-		for _, PlaceInfo in ipairs(p2.placeInfos) do
-			T[PlaceInfo.placeId] = PlaceInfo
+		for _, placeInfo in ipairs(p2.placeInfos) do
+			t[placeInfo.placeId] = placeInfo
 		end
-		p3 = Immutable.JoinDictionaries(p3, T)
+		P0 = Immutable.JoinDictionaries(P0, t)
 	end
-	return p3
+	return P0
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.1ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local CreateSignalFunction = require(Parent.Signals).createSignal
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
 local TurnStateModule = require(script.Parent.turnState)
@@ -15,21 +12,21 @@ return function(p1, RequestId, Cancel, p2, List)
 	-- upvalues: CreateSignalFunction (copy), TurnStateModule (copy), FFlagDataHydrationAccountReset (copy), DecodeFundingErrorModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), AcpProtocolModule (copy), FFlagBuildExperienceLibrary (copy)
 	local Signal, Signal2 = CreateSignalFunction(p2 or TurnStateModule.createEmptyTurnState(p1, RequestId))
 	local ExtractTurnIdResult = nil
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	local Count = 1
-	local T2 = {}
+	local t2 = {}
 	local v1 = nil
 	local v2 = nil
 	local Total = 0
 	local v3 = nil
 	
-	local function noteProcessedSequenceNumber(Key): boolean --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: T2 (copy), v1 (ref), v2 (ref), Total (ref)
-		if T2[Key] == true then
+	local function noteProcessedSequenceNumber(Key): boolean
+		-- upvalues: t2 (copy), v1 (ref), v2 (ref), Total (ref)
+		if t2[Key] == true then
 			return false
 		end
-		T2[Key] = true
+		t2[Key] = true
 		
 		if v1 == nil then
 			v1 = Key
@@ -52,19 +49,19 @@ return function(p1, RequestId, Cancel, p2, List)
 	end
 	
 	if List ~= nil then
-		for _, Value in List do
-			if typeof(Value) == "number" and T2[Value] ~= true then
-				T2[Value] = true
+		for _, value in List do
+			if typeof(value) == "number" and t2[value] ~= true then
+				t2[value] = true
 				
 				if v1 == nil then
-					v1 = Value
-					v2 = Value
-				elseif v1 < Value then
-					Total += Value - v1 - 1
-					v1 = Value
-				elseif Value < v2 then
-					Total += v2 - Value - 1
-					v2 = Value
+					v1 = value
+					v2 = value
+				elseif v1 < value then
+					Total += value - v1 - 1
+					v1 = value
+				elseif value < v2 then
+					Total += v2 - value - 1
+					v2 = value
 				else
 					Total -= 1
 				end
@@ -72,35 +69,35 @@ return function(p1, RequestId, Cancel, p2, List)
 		end
 	end
 	local function onNotification(p3)
-		-- upvalues: Count (ref), T (copy)
+		-- upvalues: Count (ref), t (copy)
 		local Count1: number = Count
 		Count += 1
-		T[Count1] = p3
+		t[Count1] = p3
 		
 		return function()
-			-- upvalues: T (upval), Count1 (copy)
-			T[Count1] = nil
+			-- upvalues: t (upval), Count1 (copy)
+			t[Count1] = nil
 		end
 	end
 	
 	local function onUpdate(p3)
-		-- upvalues: Count (ref), T1 (copy)
+		-- upvalues: Count (ref), t1 (copy)
 		local Count1: number = Count
 		Count += 1
-		T1[Count1] = p3
+		t1[Count1] = p3
 		
 		return function()
-			-- upvalues: T1 (upval), Count1 (copy)
-			T1[Count1] = nil
+			-- upvalues: t1 (upval), Count1 (copy)
+			t1[Count1] = nil
 		end
 	end
 	
-	local function fireUpdateHandlers(Update, p3)
-		-- upvalues: T1 (copy)
-		for _, Value in T1 do
+	local function fireUpdateHandlers(Update, SequenceId)
+		-- upvalues: t1 (copy)
+		for _, value in t1 do
 			local Success, Result = pcall(function()
-				-- upvalues: Value (copy), Update (copy), p3 (copy)
-				Value(Update, p3)
+				-- upvalues: value (copy), Update (copy), SequenceId (copy)
+				value(Update, SequenceId)
 			end)
 			
 			if not Success then
@@ -109,15 +106,15 @@ return function(p1, RequestId, Cancel, p2, List)
 		end
 	end
 	
-	local function mutate(p4)
+	local function _(p3)
 		-- upvalues: Signal2 (copy)
 		Signal2(function(Tbl)
-			-- upvalues: p4 (copy)
+			-- upvalues: p3 (copy)
 			if Tbl.isDone then
 				return Tbl
 			else
 				local Copy = table.clone(Tbl)
-				p4(Copy)
+				p3(Copy)
 				
 				return Copy
 			end
@@ -125,11 +122,11 @@ return function(p1, RequestId, Cancel, p2, List)
 	end
 	
 	local function fireHandlers(Notification)
-		-- upvalues: T (copy)
-		for _, Value in T do
+		-- upvalues: t (copy)
+		for _, value in t do
 			local Success, Result = pcall(function()
-				-- upvalues: Value (copy), Notification (copy)
-				Value(Notification)
+				-- upvalues: value (copy), Notification (copy)
+				value(Notification)
 			end)
 			
 			if not Success then
@@ -138,10 +135,10 @@ return function(p1, RequestId, Cancel, p2, List)
 		end
 	end
 	
-	local function completeFromResponse(Response) --[[ Line: 152 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p3)
 		-- upvalues: FFlagDataHydrationAccountReset (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Signal2 (copy)
-		if Response.error then
-			local Error = Response.error
+		if p3.error then
+			local Error = p3.error
 			
 			local function v44(p4)
 				-- upvalues: Error (copy), FFlagDataHydrationAccountReset (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval)
@@ -172,8 +169,8 @@ return function(p1, RequestId, Cancel, p2, List)
 		end
 	end
 	
-	local function getEventSequenceId(Update, p4) --[[ Line: 170 | Recovered 1 call inlined by the compiler ]]
-		local SequenceId = Update.sequenceId
+	local _ = function(p3, p4)
+		local SequenceId = p3.sequenceId
 		
 		if typeof(SequenceId) == "number" then
 			return SequenceId
@@ -184,18 +181,18 @@ return function(p1, RequestId, Cancel, p2, List)
 		end
 	end
 	
-	local function applyTerminalUpdate(Update) --[[ Line: 184 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p3)
 		-- upvalues: Signal (copy), Signal2 (copy)
-		local IsIdle: boolean = Update.sessionUpdate == "state_change" and Update.state == "idle"
+		local IsIdle: boolean = p3.sessionUpdate == "state_change" and p3.state == "idle"
 		
 		if IsIdle or Signal(false).status == "queued" then
 			local function v48(p4)
-				-- upvalues: IsIdle (copy), Update (copy)
+				-- upvalues: IsIdle (copy), p3 (copy)
 				if p4.status == "queued" then
 					p4.status = "streaming"
 				end
 				if IsIdle then
-					local StopReason = if typeof(Update.stop_reason) == "string" then Update.stop_reason else "end_turn"
+					local StopReason = if typeof(p3.stop_reason) == "string" then p3.stop_reason else "end_turn"
 					p4.stopReason = StopReason
 					p4.status = if StopReason == "cancelled" then "cancelled" else "succeeded"
 					p4.isDone = true
@@ -213,82 +210,167 @@ return function(p1, RequestId, Cancel, p2, List)
 					return Copy
 				end
 			end)
+			
+			return
 		end
 	end
 	
-	local function dispatchFrame(p4, p5, Enabled): boolean
-		-- upvalues: Signal (copy), AcpProtocolModule (upval), FFlagDataHydrationAccountReset (upval), v3 (ref), T2 (copy), v1 (ref), v2 (ref), Total (ref), ExtractTurnIdResult (ref), TurnStateModule (upval), Signal2 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), fireUpdateHandlers (copy), fireHandlers (copy), DecodeFundingErrorModule (upval), noteProcessedSequenceNumber (copy), completeFromResponse (copy), getEventSequenceId (copy), applyTerminalUpdate (copy)
+	local function dispatchFrame(p3, p4, Enabled): boolean
+		-- upvalues: Signal (copy), AcpProtocolModule (upval), FFlagDataHydrationAccountReset (upval), v3 (ref), t2 (copy), v1 (ref), v2 (ref), Total (ref), ExtractTurnIdResult (ref), TurnStateModule (upval), Signal2 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), fireUpdateHandlers (copy), fireHandlers (copy), DecodeFundingErrorModule (upval)
 		if Signal(false).isDone then
 			return false
 		end
 		local HasError = false
 		
-		if p4.kind == "notification" then
-			if p4.notification.method == AcpProtocolModule.Notifications.SessionUpdate then
-				local Update = p4.notification.params and p4.notification.params.update
+		if p3.kind == "notification" then
+			if p3.notification.method == AcpProtocolModule.Notifications.SessionUpdate then
+				local Update = p3.notification.params and p3.notification.params.update
 				
 				if Update ~= nil then
-					local EventSequenceId = getEventSequenceId(Update, p5)
-					if FFlagDataHydrationAccountReset and EventSequenceId ~= nil and v3 ~= nil and EventSequenceId <= v3 then
+					local SequenceId = Update.sequenceId
+					local SequenceId1 = nil
+					
+					if typeof(SequenceId) == "number" then
+						SequenceId1 = SequenceId
+					else
+						local SequenceNumber = if p4 == nil then nil else p4.sequenceNumber
+						SequenceId1 = if typeof(SequenceNumber) == "number" then SequenceNumber else nil
+					end
+					if FFlagDataHydrationAccountReset and SequenceId1 ~= nil and v3 ~= nil and SequenceId1 <= v3 then
 						return false
 					end
-					local Enabled1 = true
+					local Flag = true
 					
-					if EventSequenceId ~= nil then
-						Enabled1 = noteProcessedSequenceNumber(EventSequenceId)
+					if SequenceId1 ~= nil then
+						if t2[SequenceId1] == true then
+							Flag = false
+						else
+							t2[SequenceId1] = true
+							
+							if v1 == nil then
+								v1 = SequenceId1
+								v2 = SequenceId1
+							elseif v1 < SequenceId1 then
+								Total += SequenceId1 - v1 - 1
+								v1 = SequenceId1
+							elseif SequenceId1 < v2 then
+								Total += v2 - SequenceId1 - 1
+								v2 = SequenceId1
+							else
+								Total -= 1
+							end
+							Flag = true
+						end
 					end
-					if FFlagDataHydrationAccountReset and not Enabled1 then
+					if FFlagDataHydrationAccountReset and not Flag then
 						return false
 					end
 					if ExtractTurnIdResult == nil then
 						ExtractTurnIdResult = TurnStateModule.extractTurnId(Update)
 					end
-					applyTerminalUpdate(Update)
-					HasError = Enabled1
+					local IsIdle: boolean = Update.sessionUpdate == "state_change" and Update.state == "idle"
 					
-					if FFlagBuildExperiencePromptFailureTelemetry and Enabled1 then
-						fireUpdateHandlers(Update, EventSequenceId)
+					if IsIdle or Signal(false).status == "queued" then
+						local function v57(p5)
+							-- upvalues: IsIdle (copy), Update (copy)
+							if p5.status == "queued" then
+								p5.status = "streaming"
+							end
+							if IsIdle then
+								local StopReason = if typeof(Update.stop_reason) == "string" then Update.stop_reason else "end_turn"
+								p5.stopReason = StopReason
+								p5.status = if StopReason == "cancelled" then "cancelled" else "succeeded"
+								p5.isDone = true
+							end
+						end
+						
+						Signal2(function(Tbl)
+							-- upvalues: v57 (copy)
+							if Tbl.isDone then
+								return Tbl
+							else
+								local Copy = table.clone(Tbl)
+								v57(Copy)
+								
+								return Copy
+							end
+						end)
+					end
+					HasError = Flag
+					
+					if FFlagBuildExperiencePromptFailureTelemetry and Flag then
+						fireUpdateHandlers(Update, SequenceId1)
 					end
 				end
 			end
 			if Enabled ~= false then
-				fireHandlers(p4.notification)
+				fireHandlers(p3.notification)
 				
 				return HasError
 			end
-		elseif p4.kind == "response" then
-			local Response = p4.response
-			completeFromResponse(Response)
-			HasError = p4.response.error ~= nil
+		elseif p3.kind == "response" then
+			local Response = p3.response
+			
+			if Response.error then
+				local Error = Response.error
+				
+				local function v60(p5)
+					-- upvalues: Error (copy), FFlagDataHydrationAccountReset (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval)
+					p5.error = tostring(Error.message or "JSON-RPC error")
+					p5.errorCode = tonumber(Error.code)
+					
+					if FFlagDataHydrationAccountReset then
+						p5.fundingReason, p5.fundingDetails = DecodeFundingErrorModule(Error)
+					end
+					if FFlagBuildExperiencePromptFailureTelemetry then
+						p5.requestFailure = { kind = "rpc_error" }
+					end
+					p5.status = "failed"
+					p5.isDone = true
+				end
+				
+				Signal2(function(Tbl)
+					-- upvalues: v60 (copy)
+					if Tbl.isDone then
+						return Tbl
+					else
+						local Copy = table.clone(Tbl)
+						v60(Copy)
+						
+						return Copy
+					end
+				end)
+			end
+			HasError = p3.response.error ~= nil
 		end
 		return HasError
 	end
 	
-	local function fail(p4, ErrorCode, RequestFailure, FundingReason, FundingDetails)
+	local function fail(p3, ErrorCode, RequestFailure, FundingReason, FundingDetails)
 		-- upvalues: FFlagDataHydrationAccountReset (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Signal2 (copy)
-		local function v55(p5)
-			-- upvalues: p4 (copy), ErrorCode (copy), FFlagDataHydrationAccountReset (upval), FundingReason (copy), FundingDetails (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), RequestFailure (copy)
-			p5.error = p4
-			p5.errorCode = ErrorCode
+		local function v61(p4)
+			-- upvalues: p3 (copy), ErrorCode (copy), FFlagDataHydrationAccountReset (upval), FundingReason (copy), FundingDetails (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), RequestFailure (copy)
+			p4.error = p3
+			p4.errorCode = ErrorCode
 			
 			if FFlagDataHydrationAccountReset then
-				p5.fundingReason = FundingReason
-				p5.fundingDetails = FundingDetails
+				p4.fundingReason = FundingReason
+				p4.fundingDetails = FundingDetails
 			end
 			if FFlagBuildExperiencePromptFailureTelemetry then
-				p5.requestFailure = RequestFailure
+				p4.requestFailure = RequestFailure
 			end
-			p5.status = "failed"
-			p5.isDone = true
+			p4.status = "failed"
+			p4.isDone = true
 		end
 		
 		Signal2(function(Tbl)
-			-- upvalues: v55 (copy)
+			-- upvalues: v61 (copy)
 			if Tbl.isDone then
 				return Tbl
 			else
 				local Copy = table.clone(Tbl)
-				v55(Copy)
+				v61(Copy)
 				
 				return Copy
 			end
@@ -297,19 +379,19 @@ return function(p1, RequestId, Cancel, p2, List)
 	
 	local function markCancelled()
 		-- upvalues: Signal2 (copy)
-		local function v56(p4)
-			p4.status = "cancelled"
-			p4.stopReason = "cancelled"
-			p4.isDone = true
+		local function v62(p3)
+			p3.status = "cancelled"
+			p3.stopReason = "cancelled"
+			p3.isDone = true
 		end
 		
 		Signal2(function(Tbl)
-			-- upvalues: v56 (copy)
+			-- upvalues: v62 (copy)
 			if Tbl.isDone then
 				return Tbl
 			else
 				local Copy = table.clone(Tbl)
-				v56(Copy)
+				v62(Copy)
 				
 				return Copy
 			end
@@ -342,9 +424,9 @@ return function(p1, RequestId, Cancel, p2, List)
 		end,
 		hasSequenceGap = hasSequenceGap,
 		noteProcessedSequenceNumber = function(Key)
-			-- upvalues: T2 (copy), v1 (ref), v2 (ref), Total (ref)
-			if T2[Key] == true then return end
-			T2[Key] = true
+			-- upvalues: t2 (copy), v1 (ref), v2 (ref), Total (ref)
+			if t2[Key] == true then return end
+			t2[Key] = true
 			
 			if v1 == nil then
 				v1 = Key
@@ -361,14 +443,16 @@ return function(p1, RequestId, Cancel, p2, List)
 			if Key < v2 then
 				Total += v2 - Key - 1
 				v2 = Key
+				
+				return
 			else
 				Total -= 1
 			end
 		end,
-		setHistoryBoundary = if FFlagDataHydrationAccountReset then function(p4)
+		setHistoryBoundary = if FFlagDataHydrationAccountReset then function(p3)
 			-- upvalues: v3 (ref)
 			if v3 == nil then
-				v3 = p4
+				v3 = p3
 			end
 		end else nil,
 		cancel = Cancel,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -20,11 +17,11 @@ local FFlagMomentsSmartVideoFill = MomentsCommonModule.Flags.FFlagMomentsSmartVi
 local _UDim2 = UDim2.fromScale(1, 1)
 local _UDim2_1 = UDim2.fromScale(0.5, 0.5)
 
-local function scaleLayout(p1, Scale)
+local function _(p1, p2)
 	return {
-		scale = 1 + (p1.scale - 1) * Scale,
-		offsetY = p1.offsetY * Scale,
-		cornerRadius = p1.cornerRadius * Scale
+		scale = 1 + (p1.scale - 1) * p2,
+		offsetY = p1.offsetY * p2,
+		cornerRadius = p1.cornerRadius * p2
 	}
 end
 
@@ -35,7 +32,7 @@ local function useSettlingLayout(Callback, Time)
 		-- upvalues: UseBindingResult (copy), Time (copy), UseBindingResult2 (copy), RunService (upval), TweenService (upval), SignalsModule (upval), Callback (copy)
 		local HeartbeatConnection = nil
 		
-		local function stopSettling() --[[ Line: 54 | Recovered 3 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: HeartbeatConnection (ref)
 			if HeartbeatConnection ~= nil then
 				HeartbeatConnection:Disconnect()
@@ -44,36 +41,42 @@ local function useSettlingLayout(Callback, Time)
 		end
 		
 		local function settle()
-			-- upvalues: UseBindingResult (upval), HeartbeatConnection (ref), Time (upval), UseBindingResult2 (upval), RunService (upval), TweenService (upval), stopSettling (copy)
+			-- upvalues: UseBindingResult (upval), HeartbeatConnection (ref), Time (upval), UseBindingResult2 (upval), RunService (upval), TweenService (upval)
 			local Value = UseBindingResult:getValue()
 			
 			if Value == nil or HeartbeatConnection ~= nil then return end
 			if Time <= 0 then
 				UseBindingResult2(nil)
+				
+				return
 			else
 				local Total = 0
 				HeartbeatConnection = RunService.Heartbeat:Connect(function(DeltaTime)
-					-- upvalues: Total (ref), Time (upval), HeartbeatConnection (upval), UseBindingResult2 (upval), TweenService (upval), Value (copy), stopSettling (upval)
+					-- upvalues: Total (ref), Time (upval), HeartbeatConnection (upval), UseBindingResult2 (upval), TweenService (upval), Value (copy)
 					Total += DeltaTime
 					local TotalRatio = Total / Time
 					
-					if TotalRatio >= 1 then
-						stopSettling()
-						UseBindingResult2(nil)
-					else
-						local A = 1 - TweenService:GetValue(TotalRatio, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+					if TotalRatio < 1 then
+						local v1 = 1 - TweenService:GetValue(TotalRatio, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 						UseBindingResult2({
-							scale = 1 + (Value.scale - 1) * A,
-							offsetY = Value.offsetY * A,
-							cornerRadius = Value.cornerRadius * A
+							scale = 1 + (Value.scale - 1) * v1,
+							offsetY = Value.offsetY * v1,
+							cornerRadius = Value.cornerRadius * v1
 						})
+						
+						return
 					end
+					if HeartbeatConnection ~= nil then
+						HeartbeatConnection:Disconnect()
+						HeartbeatConnection = nil
+					end
+					UseBindingResult2(nil)
 				end)
 			end
 		end
 		
 		local Effect = SignalsModule.createEffect(function(p1)
-			-- upvalues: Callback (upval), settle (copy), HeartbeatConnection (ref), UseBindingResult2 (upval), stopSettling (copy)
+			-- upvalues: Callback (upval), settle (copy), HeartbeatConnection (ref), UseBindingResult2 (upval)
 			local CallbackResult = Callback(p1)
 			
 			if CallbackResult == nil then
@@ -81,13 +84,19 @@ local function useSettlingLayout(Callback, Time)
 				
 				return
 			end
-			stopSettling()
+			if HeartbeatConnection ~= nil then
+				HeartbeatConnection:Disconnect()
+				HeartbeatConnection = nil
+			end
 			UseBindingResult2(CallbackResult)
 		end)
 		
 		return function()
-			-- upvalues: HeartbeatConnection (ref), Effect (copy), stopSettling (copy)
-			stopSettling()
+			-- upvalues: HeartbeatConnection (ref), Effect (copy)
+			if HeartbeatConnection ~= nil then
+				HeartbeatConnection:Disconnect()
+				HeartbeatConnection = nil
+			end
 			Effect()
 		end
 	end, { Callback, Time, UseBindingResult, UseBindingResult2 })
@@ -125,13 +134,10 @@ return function(FeedItemId)
 			
 			if FeedItemId == nil or CommentsSheetStoreModule.getFeedItemId(p1) ~= FeedItemId then
 				return nil
-			end
-			local VideoLift = CommentsSheetStoreModule.getVideoLift(p1)
-			
-			if VideoLift == nil then
-				return nil
 			else
-				return ComputeVideoLiftLayoutModule({
+				local VideoLift = CommentsSheetStoreModule.getVideoLift(p1)
+				
+				return if VideoLift == nil then nil else ComputeVideoLiftLayoutModule({
 					lift = VideoLift,
 					itemTop = UseMemoResult.getTop(p1),
 					itemSize = UseMemoResult.getSize(p1),

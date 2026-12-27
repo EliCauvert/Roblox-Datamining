@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local ScriptContext = game:GetService("ScriptContext")
+﻿local ScriptContext = game:GetService("ScriptContext")
 local LuaAppCompressionEngineFeature = game:GetEngineFeature("LuaAppCompression")
 local Signal = require(script:FindFirstAncestor("AppStartup").Parent.AppCommonLib).Signal
-local Module = {}
-Module.__index = Module
+local AppStartupSequenceModule = {}
+AppStartupSequenceModule.__index = AppStartupSequenceModule
 
-function Module.new()
-	-- upvalues: Signal (copy), Module (copy)
-	local Config = { isInteractive = false, changed = Signal.new() }
-	setmetatable(Config, Module)
+function AppStartupSequenceModule.new()
+	-- upvalues: Signal (copy), AppStartupSequenceModule (copy)
+	local config = { isInteractive = false, changed = Signal.new() }
+	setmetatable(config, AppStartupSequenceModule)
 	
-	return Config
+	return config
 end
 
-function Module:setInteractive()
+function AppStartupSequenceModule:setInteractive()
 	-- upvalues: LuaAppCompressionEngineFeature (copy), ScriptContext (copy)
 	if self.isInteractive then return end
 	self.isInteractive = true
@@ -26,6 +23,6 @@ function Module:setInteractive()
 	self.changed:fire()
 end
 
-Module.default = Module.new()
+AppStartupSequenceModule.default = AppStartupSequenceModule.new()
 
-return Module
+return AppStartupSequenceModule

@@ -1,21 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+﻿local _ = require(script:FindFirstAncestor("Markdown").Types)
 
-local _ = require(script:FindFirstAncestor("Markdown").Types)
-
-local function assignIndex(p1, Index) --[[ Line: 4 | Recovered 1 call inlined by the compiler ]]
+local function assignIndex(p1, Index)
 	-- upvalues: assignIndex (copy)
 	p1.index = Index
 	
 	if p1.children then
-		for i, Child in p1.children do
-			assignIndex(Child, i)
+		for i, child in p1.children do
+			assignIndex(child, i)
 		end
 	end
 end
 
 return function(p2)
 	-- upvalues: assignIndex (copy)
-	assignIndex(p2, 1)
+	p2.index = 1
+	
+	if p2.children then
+		for i, child in p2.children do
+			assignIndex(child, i)
+		end
+	end
 	return p2
 end

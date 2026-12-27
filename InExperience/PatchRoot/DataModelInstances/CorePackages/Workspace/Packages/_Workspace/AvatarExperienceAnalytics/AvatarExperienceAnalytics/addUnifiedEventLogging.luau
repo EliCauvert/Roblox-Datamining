@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local CollectionService = game:GetService("CollectionService")
-local Parent = script:FindFirstAncestor("AvatarExperienceAnalytics").Parent
+﻿local CollectionService = game:GetService("CollectionService")
 local UnifiedEventLogConstantsModule = require(script.Parent.UnifiedEventLogConstants)
 local _ = require(script.Parent.Generated.UnifiedEventTypes)
-local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
+local AvatarExperienceFlagsModule = require(script:FindFirstAncestor("AvatarExperienceAnalytics").Parent.AvatarExperienceFlags)
 local FFlagAXMISEnableMultiShoppingUnifiedEvents = AvatarExperienceFlagsModule.FFlagAXMISEnableMultiShoppingUnifiedEvents
 local FFlagAXSkipTapDetection = AvatarExperienceFlagsModule.FFlagAXSkipTapDetection
 local FFlagAXUnifiedImpressionsOnThumbnail = AvatarExperienceFlagsModule.FFlagAXUnifiedImpressionsOnThumbnail
-local Set = {
+local config = {
 	table = true,
 	string = true,
 	number = true,
@@ -17,7 +13,7 @@ local Set = {
 }
 
 return function(p1, List, p2)
-	-- upvalues: CollectionService (copy), UnifiedEventLogConstantsModule (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), FFlagAXUnifiedImpressionsOnThumbnail (copy), FFlagAXSkipTapDetection (copy), Set (copy)
+	-- upvalues: CollectionService (copy), UnifiedEventLogConstantsModule (copy), FFlagAXMISEnableMultiShoppingUnifiedEvents (copy), FFlagAXUnifiedImpressionsOnThumbnail (copy), FFlagAXSkipTapDetection (copy), config (copy)
 	if not p1.current then return end
 	CollectionService:AddTag(p1.current, UnifiedEventLogConstantsModule.TAG_NAME)
 	
@@ -38,7 +34,7 @@ return function(p1, List, p2)
 	end
 	if List then
 		for i, _ in List do
-			if Set[type(List[i])] then
+			if config[type(List[i])] then
 				p1.current:SetAttribute(UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i, if type(List[i]) == "table" then table.concat(List[i], ",") else List[i])
 			end
 		end

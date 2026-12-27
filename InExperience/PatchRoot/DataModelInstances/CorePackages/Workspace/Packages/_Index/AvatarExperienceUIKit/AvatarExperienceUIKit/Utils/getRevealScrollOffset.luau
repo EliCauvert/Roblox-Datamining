@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-return function(A: number, B: number, C: number, D: number, E: number, Value: number)
-	if D <= 0 then
+﻿return function(p1: number, p2: number, p3: number, p4: number, p5: number, Value: number)
+	if p4 <= 0 then
 		return nil
 	else
-		local ClampedValue = math.clamp(Value, 0, (math.max(0, (D - B) * 0.5)))
-		local ClampedValue1 = math.clamp(if A - ClampedValue < C then A - ClampedValue elseif C + D < A + B + ClampedValue then A + B + ClampedValue - D else C, 0, (math.max(0, E - D)))
+		local ClampedValue = math.clamp(Value, 0, (math.max(0, (p4 - p2) * 0.5)))
+		local ClampedValue1 = math.clamp(if p1 - ClampedValue < p3 then p1 - ClampedValue elseif p3 + p4 < p1 + p2 + ClampedValue then p1 + p2 + ClampedValue - p4 else p3, 0, (math.max(0, p5 - p4)))
 		
-		return if math.abs(ClampedValue1 - C) < 1 then nil else ClampedValue1
+		return if math.abs(ClampedValue1 - p3) < 1 then nil else ClampedValue1
 	end
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local SharedFlagsModule = require(CurrencyTransfers.Parent.SharedFlags)
 local _ = require(CurrencyTransfers.Stores.createTransferStore)
 local AcceptTransferRequestModule = require(CurrencyTransfers.NetworkRequests.acceptTransferRequest)
@@ -28,13 +25,13 @@ return function(p1)
 	
 	if TransferRequestId then
 		SetPromptStateFunction(PromptStateModule.ReceiveRequested)
-		local Data = { transferRequestId = TransferRequestId }
+		local config = { transferRequestId = TransferRequestId }
 		LogCurrencyTransferCounterModule(p1, CurrencyTransferTelemetryModule.CurrencyTransferAcceptAttemptedCounter)
 		
 		if SharedFlagsModule.FFlagEnableRobuxTransferFlowEventIngest then
 			LogRobuxTransferFlowEventModule(p1, RobuxTransferFlowEventNameModule.accept_attempted)
 		end
-		return AcceptTransferRequestModule(Data, nil, NetworkImpl):andThen(function(Result)
+		return AcceptTransferRequestModule(config, nil, NetworkImpl):andThen(function(Result)
 			-- upvalues: SetPromptStateFunction (copy), PromptStateModule (upval), SetRobuxTransferFunction (copy), SetIsAlreadyAcceptedFunction (copy), LogCurrencyTransferCounterModule (upval), p1 (copy), CurrencyTransferTelemetryModule (upval), SharedFlagsModule (upval), LogRobuxTransferFlowEventModule (upval), RobuxTransferFlowEventNameModule (upval), HandleReceiveSuccessModule (upval), HandleReceiveErrorModule (upval)
 			SetPromptStateFunction(PromptStateModule.ReceiveStarted)
 			
@@ -50,6 +47,8 @@ return function(p1)
 					p1.triggerOnPromptDismissCommitted()
 				end
 				HandleReceiveSuccessModule(p1)
+				
+				return
 			else
 				LogCurrencyTransferCounterModule(p1, CurrencyTransferTelemetryModule.CurrencyTransferAcceptFailedCounter)
 				
@@ -72,6 +71,8 @@ return function(p1)
 			end
 			if Err.failureReason == FailureReasonModule.AmpRecourseAvailable and Err.ampRecourseActions and Err.ampFeatureCheck then
 				HandleReceiveBlockModule(p1, Err.ampRecourseActions, Err.ampFeatureCheck, TransferRetryOriginModule.AcceptTransfer)
+				
+				return
 			else
 				HandleReceiveErrorModule(p1, Err)
 			end

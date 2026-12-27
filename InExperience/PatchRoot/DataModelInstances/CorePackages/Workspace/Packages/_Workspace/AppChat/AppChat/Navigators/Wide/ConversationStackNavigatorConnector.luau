@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local EnumScreensModule = require(AppChat.EnumScreens)
-local ConfigureTopBarWithNavigationOptionsModule = require(AppChat.configureTopBarWithNavigationOptions)
 local ConversationStackNavigatorModule = require(script.Parent.conversationStackNavigator)
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local ChatConversationTopBarModule = require(AppChat.Components.TopBar.ChatConversationTopBar)
@@ -19,14 +15,14 @@ local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTra
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local UseChatWideModeFocusModule = require(AppChat.Contexts.ChatWideModeFocus.useChatWideModeFocus)
-local Data = {
-	configureTopBar = ConfigureTopBarWithNavigationOptionsModule,
+local config = {
+	configureTopBar = require(AppChat.configureTopBarWithNavigationOptions),
 	createNewNavigator = ConversationStackNavigatorModule
 }
 
 function ConversationStackNavigatorConnector(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseChatWideModeFocusModule (copy), ReactModule (copy), UserGameSettings (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), EnumScreensModule (copy), ChatConversationTopBarModule (copy), ChatTopBarBaseModule (copy), SquadAddFriendsIconButtonModule (copy), SystemMenuTopBarModule (copy), FFlagAppChatConsoleFocusFixesModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseChatWideModeFocusModule (copy), ReactModule (copy), UserGameSettings (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), EnumScreensModule (copy), ChatConversationTopBarModule (copy), ChatTopBarBaseModule (copy), SquadAddFriendsIconButtonModule (copy), SystemMenuTopBarModule (copy), FFlagAppChatConsoleFocusFixesModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseChatWideModeFocusModuleResult = UseChatWideModeFocusModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(UserGameSettings.ReducedMotion)

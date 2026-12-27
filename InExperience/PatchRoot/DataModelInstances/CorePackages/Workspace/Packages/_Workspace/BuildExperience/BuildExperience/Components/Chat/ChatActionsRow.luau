@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -67,6 +64,8 @@ return function(Frame: Frame)
 			-- upvalues: NoNoUseSignalStateResult1 (copy), UseStateResult2 (copy), Frame (copy)
 			if NoNoUseSignalStateResult1 then
 				UseStateResult2(true)
+				
+				return
 			else
 				Frame.onSend()
 			end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local VRService = game:GetService("VRService")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
@@ -32,7 +29,7 @@ else
 	PanelType = require(UIManager1.Constants).PanelType
 	UIManager = require(UIManager1.UIManager)
 end
-local A = (require(RobloxGui.Modules.Flags.GetFIntVRScaleGuiDistance) or 100)() * 0.01
+local v1 = (require(RobloxGui.Modules.Flags.GetFIntVRScaleGuiDistance) or 100)() * 0.01
 local FixVRActionBinding = game:DefineFastFlag("FixVRActionBinding", false)
 local FixUserGuiRenderingAfterVRDisabled = game:DefineFastFlag("FixUserGuiRenderingAfterVRDisabled", false)
 
@@ -42,18 +39,18 @@ if not VRService.VREnabled then
 	return nil
 end
 VRService.QuestDisplayRefreshRate = 90
-local Module = {
+local UserGuiModule = {
 	ModuleName = "UserGui",
 	KeepVRTopbarOpen = false,
 	VRIsExclusive = false,
 	VRClosesNonExclusive = false,
 	SetVisible = nil
 }
-VRHub:RegisterModule(Module)
+VRHub:RegisterModule(UserGuiModule)
 local _ = Vector2.new(4, 3)
-local _Vector2 = Vector2.new(2.66 * A, 2 * A)
+local _Vector2 = Vector2.new(2.66 * v1, 2 * v1)
 local Flag = false
-local GetResult = Panel3D.Get(Module.ModuleName)
+local GetResult = Panel3D.Get(UserGuiModule.ModuleName)
 GetResult:SetType(Panel3D.Type.NewStandard)
 GetResult:GetPart().CanQuery = false
 local _Vector2_1 = Vector2.new(2.7978, 2.09835)
@@ -75,63 +72,67 @@ GetResult1:ResizeStuds(_Vector2.x, _Vector2.y, 128)
 GetResult1:SetVisible(false)
 GetResult1.showCursor = true
 VRHub.ModuleOpened.Event:connect(function(ModuleName)
-	-- upvalues: Module (copy), VRHub (copy), GetResult (copy)
-	if ModuleName ~= Module.ModuleName and VRHub:GetModule(ModuleName).VRClosesNonExclusive and GetResult:IsVisible() then
-		Module:SetVisible(false, nil)
+	-- upvalues: UserGuiModule (copy), VRHub (copy), GetResult (copy)
+	if ModuleName ~= UserGuiModule.ModuleName and VRHub:GetModule(ModuleName).VRClosesNonExclusive and GetResult:IsVisible() then
+		UserGuiModule:SetVisible(false, nil)
 	end
 end)
 local Flag1 = false
 local Visible = false
 
-function Module:SetVisible(Value, GetResult)
-	-- upvalues: Visible (ref), VRHub (copy), Module (copy), Flag1 (ref), IsSpatialRobloxGuiEnabledModule (copy), CoreGui (copy)
+function UserGuiModule:SetVisible(Value, GetResult)
+	-- upvalues: Visible (ref), VRHub (copy), UserGuiModule (copy), Flag1 (ref), IsSpatialRobloxGuiEnabledModule (copy), CoreGui (copy)
 	Visible = Value
 	
 	if GetResult then
 		GetResult:SetVisible(Visible)
 	end
 	if Visible then
-		VRHub:FireModuleOpened(Module.ModuleName)
+		VRHub:FireModuleOpened(UserGuiModule.ModuleName)
 	else
-		VRHub:FireModuleClosed(Module.ModuleName)
+		VRHub:FireModuleClosed(UserGuiModule.ModuleName)
 	end
 	local NoFlag1: boolean = Visible and not Flag1
 	
 	if IsSpatialRobloxGuiEnabledModule then
 		CoreGui:SetUserGuiRendering(true, NoFlag1 and GetResult and GetResult:GetPart() or nil, Enum.NormalId.Back)
+		
+		return
 	else
 		CoreGui:SetUserGuiRendering(true, NoFlag1 and GetResult and GetResult:GetPart() or nil, Enum.NormalId.Front)
 	end
 end
 
-function Module:IsVisible()
+function UserGuiModule:IsVisible()
 	-- upvalues: Visible (ref)
 	return Visible
 end
 
-function Module.Update(p1)
+function UserGuiModule.Update(p1)
 	-- upvalues: Visible (ref)
 	p1:SetVisible(Visible)
 end
 
 local function onGuiSelection()
-	-- upvalues: FixUserGuiRenderingAfterVRDisabled (copy), VRService (copy), VRHub (copy), Module (copy), GetResult1 (ref), A (copy), Flag (ref), _Vector2 (copy), GuiService (copy)
+	-- upvalues: FixUserGuiRenderingAfterVRDisabled (copy), VRService (copy), VRHub (copy), UserGuiModule (copy), GetResult1 (ref), v1 (copy), Flag (ref), _Vector2 (copy), GuiService (copy)
 	if FixUserGuiRenderingAfterVRDisabled and not VRService.VREnabled then return end
 	VRHub.LaserPointer:updateInputUserCFrame()
 	
 	if VRHub.ShowTopBar then
-		Module:SetVisible(true, GetResult1)
+		UserGuiModule:SetVisible(true, GetResult1)
 		GetResult1.initialCFLerp = 1
 		GetResult1:ForcePositionUpdate(true)
-		GetResult1.distance = 2.5 * A
+		GetResult1.distance = 2.5 * v1
 		
 		if not Flag then
 			GetResult1:StartLerp(_Vector2)
 			Flag = true
+			
+			return
 		end
 	else
 		GetResult1:StartLerp(_Vector2 * 0.25)
-		Module:SetVisible(false, GetResult1)
+		UserGuiModule:SetVisible(false, GetResult1)
 		GuiService.SelectedObject = nil
 		Flag = false
 	end
@@ -194,11 +195,11 @@ if IsInExperienceUIVREnabled then
 	local Flag2 = false
 	local Flag3 = false
 	
-	function Module:isInputNeededForOpenVRMenu(Input): boolean
+	function UserGuiModule:isInputNeededForOpenVRMenu(Input): boolean
 		return Input.KeyCode == Enum.KeyCode.ButtonSelect
 	end
 	
-	function Module:getOpenVRMenuHandler()
+	function UserGuiModule:getOpenVRMenuHandler()
 		-- upvalues: InputHandlersModule (copy), Flag2 (ref), Flag3 (ref), UIManager (ref), VRHub (copy), RbxAnalyticsService (copy), InGameMenuModule (copy)
 		local HandleInputResult = InputHandlersModule.handleInput({
 			onPress = function()
@@ -240,7 +241,7 @@ if IsInExperienceUIVREnabled then
 end
 if FixVRActionBinding or IsInExperienceUIVREnabled then
 	if IsInExperienceUIVREnabled then
-		ContextActionService:BindCoreAction("OpenVRMenu", Module:getOpenVRMenuHandler(), false, Enum.KeyCode.ButtonSelect)
+		ContextActionService:BindCoreAction("OpenVRMenu", UserGuiModule:getOpenVRMenuHandler(), false, Enum.KeyCode.ButtonSelect)
 	else
 		ContextActionService:BindCoreAction("OpenVRMenu", handleAction, false, Enum.KeyCode.ButtonSelect)
 	end
@@ -250,11 +251,13 @@ end
 ContextActionService:BindAction("OpenIGMenu", handleAction, false, Enum.KeyCode.ButtonStart)
 
 local function OnVREnabledChanged()
-	-- upvalues: VRService (copy), GetResult (copy), CoreGui (copy), Module (copy), GetResult1 (ref), VRHub (copy)
+	-- upvalues: VRService (copy), GetResult (copy), CoreGui (copy), UserGuiModule (copy), GetResult1 (ref), VRHub (copy)
 	if VRService.VREnabled then
-		Module:SetVisible(false, GetResult)
-		Module:SetVisible(true, GetResult1)
+		UserGuiModule:SetVisible(false, GetResult)
+		UserGuiModule:SetVisible(true, GetResult1)
 		VRHub:SetShowTopBar(true)
+		
+		return
 	else
 		GetResult:SetVisible(false)
 		CoreGui:SetUserGuiRendering(false, nil, Enum.NormalId.Front)
@@ -264,21 +267,21 @@ end
 VRService:GetPropertyChangedSignal("VREnabled"):connect(OnVREnabledChanged)
 OnVREnabledChanged()
 VirtualKeyboardModule.OpenedEvent:connect(function()
-	-- upvalues: Flag1 (ref), Module (copy)
+	-- upvalues: Flag1 (ref), UserGuiModule (copy)
 	Flag1 = true
-	Module:Update()
+	UserGuiModule:Update()
 end)
 VirtualKeyboardModule.ClosedEvent:connect(function()
-	-- upvalues: Flag1 (ref), Module (copy)
+	-- upvalues: Flag1 (ref), UserGuiModule (copy)
 	Flag1 = false
-	Module:Update()
+	UserGuiModule:Update()
 end)
 VRHub:SetShowTopBar(true)
 onGuiSelection()
 
-function Module:getPanel()
+function UserGuiModule:getPanel()
 	-- upvalues: GetResult1 (ref)
 	return GetResult1
 end
 
-return Module
+return UserGuiModule

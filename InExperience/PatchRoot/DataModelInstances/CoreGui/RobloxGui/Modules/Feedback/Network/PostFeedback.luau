@@ -1,19 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local UrlModule = require(script.Parent.Parent.Parent.InGameMenu.Network.Url)
+﻿local UrlModule = require(script.Parent.Parent.Parent.InGameMenu.Network.Url)
 local ConstantsModule = require(script.Parent.Parent.Resources.Constants)
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local Promise = require(game:GetService("CorePackages").Packages.InGameMenuDependencies).Promise
 local GetFFlagEnableSendImageFeedbackToBackendModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Flags.GetFFlagEnableSendImageFeedbackToBackend)
 
-local function request(Options, p1, p2)
+local function _(Options, p1, p2)
 	-- upvalues: HttpService (copy)
 	return HttpService:RequestInternal(Options):Start(function(p3, p4)
 		-- upvalues: p1 (copy), p2 (copy)
 		if p3 then
 			p1()
+			
+			return
 		else
 			p2((tostring(p4.StatusMessage)))
 		end
@@ -22,7 +21,7 @@ end
 
 return function(ContentType, Value, Value1, ExternalId: string, Value2, Comments, ReasonType)
 	-- upvalues: GetFFlagEnableSendImageFeedbackToBackendModule (copy), Players (copy), ConstantsModule (copy), UrlModule (copy), HttpService (copy), Promise (copy)
-	local Data = nil
+	local config = nil
 	if GetFFlagEnableSendImageFeedbackToBackendModule() then
 		local InGameTranslations = ConstantsModule.ServiceSourceType.InGameTranslations
 		
@@ -33,7 +32,7 @@ return function(ContentType, Value, Value1, ExternalId: string, Value2, Comments
 		if ContentType == ConstantsModule.ContentType.Image then
 			InGameTranslations = ConstantsModule.ServiceSourceType.InGameUniverseAndImageAsset
 		end
-		Data = {
+		config = {
 			LocalizationFeedback = {
 				FeedbackTarget = {
 					ServiceSource = { Type = InGameTranslations, ExternalId = ExternalId },
@@ -56,7 +55,7 @@ return function(ContentType, Value, Value1, ExternalId: string, Value2, Comments
 			ExternalId = "UID_" .. game.GameId
 			Type = 2
 		end
-		Data = {
+		config = {
 			LocalizationFeedback = {
 				FeedbackTarget = {
 					ServiceSource = { Type = Type, ExternalId = ExternalId },
@@ -70,10 +69,10 @@ return function(ContentType, Value, Value1, ExternalId: string, Value2, Comments
 			}
 		}
 	end
-	local Data1 = {
+	local config1 = {
 		Method = "POST",
 		Url = string.format("%sfeedback-api/v1/feedback/create-localization", UrlModule.APIS_URL),
-		Body = HttpService:JSONEncode(Data),
+		Body = HttpService:JSONEncode(config),
 		Headers = {
 			["Content-Type"] = "application/json",
 			Accept = "application/json"
@@ -81,13 +80,15 @@ return function(ContentType, Value, Value1, ExternalId: string, Value2, Comments
 	}
 	
 	return Promise.new(function(Callback, Callback1)
-		-- upvalues: Data1 (copy), HttpService (upval)
+		-- upvalues: config1 (copy), HttpService (upval)
 		spawn(function()
-			-- upvalues: Data1 (upval), Callback (copy), Callback1 (copy), HttpService (upval)
-			local _ = HttpService:RequestInternal(Data1):Start(function(p1, p2)
+			-- upvalues: config1 (upval), Callback (copy), Callback1 (copy), HttpService (upval)
+			local _ = HttpService:RequestInternal(config1):Start(function(p1, p2)
 				-- upvalues: Callback (copy), Callback1 (copy)
 				if p1 then
 					Callback()
+					
+					return
 				else
 					Callback1((tostring(p2.StatusMessage)))
 				end

@@ -1,53 +1,50 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+﻿local KllSketchModule = {}
+KllSketchModule.__index = KllSketchModule
 
-local Module = {}
-Module.__index = Module
-
-function Module.new(A: number)
-	-- upvalues: Module (copy)
+function KllSketchModule.new(p1: number)
+	-- upvalues: KllSketchModule (copy)
 	return (setmetatable({
-		levels = { table.create(A) },
+		levels = { table.create(p1) },
 		weightedSketch = { totalWeight = 0, cached = false, weightTuples = {} },
-		maxSize = if A % 2 == 0 then A else A - 1
-	}, Module))
+		maxSize = if p1 % 2 == 0 then p1 else p1 - 1
+	}, KllSketchModule))
 end
 
-function Module:insert(p1)
+function KllSketchModule:insert(p1)
 	self.weightedSketch.cached = false
 	local Levels = self.levels
 	table.insert(Levels[1], p1)
 	
-	for i, Level in Levels do
-		if self.maxSize <= #Level then
+	for i, level in Levels do
+		if self.maxSize <= #level then
 			compressWeightedKll(Levels, i)
 		end
 	end
 end
 
-function compressWeightedKll(List1, A: number)
-	local List = List1[A]
+function compressWeightedKll(List1, Count: number)
+	local List = List1[Count]
 	table.sort(List)
 	local Buffer = table.create(#List // 2)
 	
 	for i = 1, #List, 2 do
 		table.insert(Buffer, List[math.random(2) - 1 + i])
 	end
-	if A == #List1 then
+	if Count == #List1 then
 		table.insert(List1, Buffer)
 	else
-		table.move(Buffer, 1, #Buffer, #List1[A + 1] + 1, List1[A + 1])
+		table.move(Buffer, 1, #Buffer, #List1[Count + 1] + 1, List1[Count + 1])
 	end
-	table.clear(List1[A])
+	table.clear(List1[Count])
 end
 
-function Module:generateWeightedSketch()
+function KllSketchModule:generateWeightedSketch()
 	local List = {}
 	local Weight = 1
 	local TotalWeight = 0
 	
-	for _, Level in self.levels do
-		for _, Value in Level do
+	for _, level in self.levels do
+		for _, Value in level do
 			table.insert(List, { value = Value, weight = Weight })
 			TotalWeight += Weight
 		end
@@ -63,23 +60,23 @@ function Module:generateWeightedSketch()
 	}
 end
 
-function Module:getPercentile(p2: number)
+function KllSketchModule:getPercentile(p2: number)
 	if not self.weightedSketch.cached then
 		self:generateWeightedSketch()
 	end
 	if #self.weightedSketch.weightTuples > 0 then
-		local FlooredTotalWeight = math.floor(p2 / 100 * self.weightedSketch.totalWeight)
+		local Floored = math.floor(p2 / 100 * self.weightedSketch.totalWeight)
 		local NewWeight = 0
 		
-		for _, WeightTuple in self.weightedSketch.weightTuples do
-			NewWeight += WeightTuple.weight
+		for _, weightTuple in self.weightedSketch.weightTuples do
+			NewWeight += weightTuple.weight
 			
-			if FlooredTotalWeight <= NewWeight then
-				return WeightTuple.value
+			if Floored <= NewWeight then
+				return weightTuple.value
 			end
 		end
 	end
 	return 0
 end
 
-return Module
+return KllSketchModule

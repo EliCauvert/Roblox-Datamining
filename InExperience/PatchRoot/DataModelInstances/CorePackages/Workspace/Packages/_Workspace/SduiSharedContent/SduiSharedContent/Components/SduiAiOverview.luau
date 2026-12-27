@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.AppCommonLib)
@@ -43,9 +40,9 @@ return ReactModule.memo(function(p1)
 		end
 		local CloneElementResults = {}
 		
-		for i, Value in List do
-			CloneElementResults[i] = ReactModule.cloneElement(Value, {
-				extraLocalProps = CryoModule.Dictionary.join(Value.props and Value.props.extraLocalProps or {}, UseMemoResult)
+		for i, value in List do
+			CloneElementResults[i] = ReactModule.cloneElement(value, {
+				extraLocalProps = CryoModule.Dictionary.join(value.props and value.props.extraLocalProps or {}, UseMemoResult)
 			})
 		end
 		return CloneElementResults
@@ -152,8 +149,8 @@ return ReactModule.memo(function(p1)
 					tag = "position-bottom-left anchor-bottom-left",
 					ZIndex = 2,
 					backgroundStyle = BackgroundStyle,
-					Size = UseAiOverviewExpansionModuleResult.animatedViewportHeight:map(function(Scale: number): UDim2
-						return UDim2.new(1, 0, 0, (math.ceil(Scale * 0.25)))
+					Size = UseAiOverviewExpansionModuleResult.animatedViewportHeight:map(function(p2: number): UDim2
+						return UDim2.new(1, 0, 0, (math.ceil(p2 * 0.25)))
 					end)
 				}, {
 					Gradient = ReactModule.createElement("UIGradient", {

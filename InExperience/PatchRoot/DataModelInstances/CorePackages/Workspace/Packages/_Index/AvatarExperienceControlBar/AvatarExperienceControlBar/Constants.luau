@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local FFlagAXResetAvatarButton = require(script:FindFirstAncestor("AvatarExperienceControlBar").Parent.AvatarExperienceFlags).FFlagAXResetAvatarButton
+﻿local FFlagAXResetAvatarButton = require(script:FindFirstAncestor("AvatarExperienceControlBar").Parent.AvatarExperienceFlags).FFlagAXResetAvatarButton
 local List = if FFlagAXResetAvatarButton then {
 	Enum.AssetType.Head, Enum.AssetType.Face, Enum.AssetType.Torso,
 	Enum.AssetType.RightArm, Enum.AssetType.LeftArm, Enum.AssetType.LeftLeg,
@@ -16,8 +13,8 @@ local List = if FFlagAXResetAvatarButton then {
 local AssetTypeStringsToKeep = {}
 
 if FFlagAXResetAvatarButton then
-	for _, Value in List do
-		table.insert(AssetTypeStringsToKeep, (tostring(Value.Value)))
+	for _, value in List do
+		table.insert(AssetTypeStringsToKeep, (tostring(value.Value)))
 	end
 end
 return {

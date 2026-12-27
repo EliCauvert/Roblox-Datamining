@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
+﻿local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
 local ReactModule = require(CoreScriptsPlayerFeedback.Parent.React)
 local _ = require(CoreScriptsPlayerFeedback.CaptureTypes)
 local FetchGalleryCapturesModule = require(CoreScriptsPlayerFeedback.Utils.fetchGalleryCaptures)
@@ -26,16 +23,16 @@ return function()
 		end
 		local Current1 = {}
 		
-		for i = 31, #Current do
-			table.insert(Current1, Current[i])
+		for i1 = 31, #Current do
+			table.insert(Current1, Current[i1])
 		end
 		UseRefResult2.current = Current1
 		UseStateResult2(function(Tbl)
 			-- upvalues: List (copy)
 			local Copy = table.clone(Tbl)
 			
-			for _, Value in List do
-				table.insert(Copy, Value)
+			for _, value in List do
+				table.insert(Copy, value)
 			end
 			return Copy
 		end)
@@ -47,6 +44,8 @@ return function()
 		if Current == nil or Current.IsFinished then
 			UseStateResult2_2(false)
 			UseStateResult2_1(false)
+			
+			return
 		else
 			UseStateResult2_1(true)
 			task.spawn(function()
@@ -62,9 +61,9 @@ return function()
 						
 						return
 					end
-					for _, Value in Current:GetCurrentPage() do
-						if GameId == 0 or Value.SourceUniverseId == GameId then
-							table.insert(UseRefResult2.current, Value)
+					for _, value in Current:GetCurrentPage() do
+						if GameId == 0 or value.SourceUniverseId == GameId then
+							table.insert(UseRefResult2.current, value)
 						end
 					end
 					if Current.IsFinished then break end
@@ -98,9 +97,9 @@ return function()
 					UseRefResult1.current = GalleryCapturesModule
 					local GameId = game.GameId
 					repeat
-						for _, Value in GalleryCapturesModule:GetCurrentPage() do
-							if GameId == 0 or Value.SourceUniverseId == GameId then
-								table.insert(UseRefResult2.current, Value)
+						for _, value in GalleryCapturesModule:GetCurrentPage() do
+							if GameId == 0 or value.SourceUniverseId == GameId then
+								table.insert(UseRefResult2.current, value)
 							end
 						end
 					until #UseRefResult2.current >= 30 or GalleryCapturesModule.IsFinished or not pcall(function()
@@ -111,6 +110,8 @@ return function()
 					UseStateResult2_2(#UseRefResult2.current > 0 or not GalleryCapturesModule.IsFinished)
 					UseStateResult2_1(false)
 				end)
+				
+				return
 			end
 		end, { UseStateResult1, UseResult }),
 		loadMore = ReactModule.useCallback(function()
@@ -120,6 +121,8 @@ return function()
 				UseResult()
 				local Current = UseRefResult1.current
 				UseStateResult2_2(#UseRefResult2.current > 0 or Current ~= nil and not Current.IsFinished)
+				
+				return
 			else
 				UseResult1()
 			end

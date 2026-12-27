@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Error1 = LuauPolyfillModule.Error
 local Array = LuauPolyfillModule.Array
@@ -16,6 +13,8 @@ return {
 			-- upvalues: Array (upval), Input (copy), p2 (copy), Json (ref), HttpService (upval)
 			if Array.isArray(Input) and #Input == 0 and p2 then
 				Json = "{}"
+				
+				return
 			else
 				Json = HttpService:JSONEncode(Input)
 			end

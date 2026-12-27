@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local PlaceVersionHistoryModule = require(Parent.DataHydration.PlaceVersionHistory)
 local _ = require(Parent.RobloxAppLocales)
@@ -10,19 +7,15 @@ local VersionHistoryConstantsModule = require(script.Parent.VersionHistoryConsta
 local PublishStatus = PlaceVersionHistoryModule.PublishStatus
 local SaveType = PlaceVersionHistoryModule.SaveType
 
-local function toNumber(Version) --[[ Line: 15 | Recovered 1 call inlined by the compiler ]]
-	return if type(Version) == "number" then Version elseif type(Version) == "string" then tonumber(Version) else nil
+local function _(p1)
+	return if type(p1) == "number" then p1 elseif type(p1) == "string" then tonumber(p1) else nil
 end
 
 return {
 	formatDate = function(p1, p2)
 		local _DateTime = DateTime.fromIsoDate(p1)
 		
-		if _DateTime == nil then
-			return ""
-		else
-			return _DateTime:FormatUniversalTime("MMM D", p2)
-		end
+		return if _DateTime == nil then "" else _DateTime:FormatUniversalTime("MMM D", p2)
 	end,
 	formatVersionNumber = function(p1: number, p2)
 		-- upvalues: LocalizationStringsModule (copy)
@@ -42,15 +35,14 @@ return {
 		return Number, Number1, Match
 	end,
 	getVersionNumber = function(p1)
-		-- upvalues: toNumber (copy)
 		local Version = p1.version
-		local Number = toNumber(Version)
-		assert(Number ~= nil, `Place version must be numeric: {p1.version}`)
+		local Version1 = if type(Version) == "number" then Version elseif type(Version) == "string" then tonumber(Version) else nil
+		assert(Version1 ~= nil, `Place version must be numeric: {p1.version}`)
 		
-		return Number
+		return Version1
 	end,
-	shouldShowEntry = function(AutosavedBadgeText, p1): boolean
+	shouldShowEntry = function(AUTOSAVEDBADGETEXT, p1): boolean
 		-- upvalues: VersionHistoryConstantsModule (copy)
-		return not p1 or AutosavedBadgeText ~= VersionHistoryConstantsModule.AUTOSAVED_BADGE_TEXT
+		return not p1 or AUTOSAVEDBADGETEXT ~= VersionHistoryConstantsModule.AUTOSAVED_BADGE_TEXT
 	end
 }

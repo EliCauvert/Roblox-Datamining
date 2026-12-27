@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -26,20 +23,20 @@ Module.__index = Module
 
 function Module.new(Message, p1)
 	-- upvalues: Module (copy), Error1 (copy), Callback1 (ref), Callback2 (ref), Callback3 (ref), Callback4 (ref), Callback6 (ref)
-	local Meta = setmetatable({}, Module)
+	local self = setmetatable({}, Module)
 	
 	if typeof(Message) ~= "function" then
 		error(Error1.new("DataLoader must be constructed with a function which accepts " .. ("Array<key> and returns Promise<Array<value>>, but got: %s."):format((tostring(Message)))))
 	end
-	Meta._batchLoadFn = Message
-	Meta._maxBatchSize = Callback1(p1)
-	Meta._batchScheduleFn = Callback2(p1)
-	Meta._cacheKeyFn = Callback3(p1)
-	Meta._cacheMap = Callback4(p1)
-	Meta._batch = nil
-	Meta.name = Callback6(p1)
+	self._batchLoadFn = Message
+	self._maxBatchSize = Callback1(p1)
+	self._batchScheduleFn = Callback2(p1)
+	self._cacheKeyFn = Callback3(p1)
+	self._cacheMap = Callback4(p1)
+	self._batch = nil
+	self.name = Callback6(p1)
 	
-	return Meta
+	return self
 end
 
 function Module:load(p1)
@@ -53,14 +50,18 @@ function Module:load(p1)
 	
 	if Boolean.toJSBoolean(CacheMap) then
 		local GetResult = CacheMap:get(CacheKeyFnResult)
+		local CacheHits = nil
 		
 		if Boolean.toJSBoolean(GetResult) then
-			local CacheHits = if Boolean.toJSBoolean(CallbackResult.cacheHits) then CallbackResult.cacheHits else nil
-			
-			if not CacheHits then
+			repeat
+				if Boolean.toJSBoolean(CallbackResult.cacheHits) then
+					CacheHits = CallbackResult.cacheHits
+					
+					if CacheHits then break end
+				end
 				CallbackResult.cacheHits = {}
 				CacheHits = CallbackResult.cacheHits
-			end
+			until true
 			return PromiseModule.new(function(Callback)
 				-- upvalues: CacheHits (copy), GetResult (copy)
 				table.insert(CacheHits, function()
@@ -149,14 +150,14 @@ Callback5 = function(p2)
 	local Batch = p2._batch
 	
 	if Batch == nil or Boolean.toJSBoolean(Batch.hasDispatched) or #Batch.keys >= p2._maxBatchSize then
-		local Config = { hasDispatched = false, keys = {}, callbacks = {} }
-		p2._batch = Config
+		local config = { hasDispatched = false, keys = {}, callbacks = {} }
+		p2._batch = config
 		p2._batchScheduleFn(function()
-			-- upvalues: Callback7 (upval), p2 (copy), Config (copy)
-			Callback7(p2, Config)
+			-- upvalues: Callback7 (upval), p2 (copy), config (copy)
+			Callback7(p2, config)
 		end)
 		
-		return Config
+		return config
 	else
 		return Batch
 	end
@@ -194,12 +195,12 @@ Callback7 = function(p2, _batch)
 			Callback8(_batch)
 			local Count = 0
 			while Count < #_batch.callbacks do
-				local Item = List[Count + 1]
+				local Entry = List[Count + 1]
 				
-				if InstanceofFunction(Item, Error2) then
-					_batch.callbacks[Count + 1].reject(Item)
+				if InstanceofFunction(Entry, Error2) then
+					_batch.callbacks[Count + 1].reject(Entry)
 				else
-					_batch.callbacks[Count + 1].resolve(Item)
+					_batch.callbacks[Count + 1].resolve(Entry)
 				end
 				Count += 1
 			end
@@ -238,15 +239,13 @@ end
 
 Callback1 = function(p5)
 	-- upvalues: Boolean (copy), Error1 (copy)
-	local Inverted: boolean = not Boolean.toJSBoolean(p5) or p5.batch ~= false
-	
-	if not Boolean.toJSBoolean(Inverted) then
+	if not Boolean.toJSBoolean(not Boolean.toJSBoolean(p5) or p5.batch ~= false) then
 		return 1
 	end
 	local MaxBatchSize = if Boolean.toJSBoolean(p5) then p5.maxBatchSize else p5
 	
 	if MaxBatchSize == nil then
-		return math.huge
+		return 1e999
 	end
 	if typeof(MaxBatchSize) ~= "number" or MaxBatchSize < 1 then
 		error(Error1.new(("maxBatchSize must be a positive number: %s"):format((tostring(MaxBatchSize)))))
@@ -284,9 +283,7 @@ end
 
 Callback4 = function(p5)
 	-- upvalues: Boolean (copy), Map (copy), Array (copy), Error1 (copy)
-	local Inverted: boolean = not Boolean.toJSBoolean(p5) or p5.cache ~= false
-	
-	if not Boolean.toJSBoolean(Inverted) then
+	if not Boolean.toJSBoolean(not Boolean.toJSBoolean(p5) or p5.cache ~= false) then
 		return nil
 	end
 	local CacheMap = if Boolean.toJSBoolean(p5) then p5.cacheMap else p5

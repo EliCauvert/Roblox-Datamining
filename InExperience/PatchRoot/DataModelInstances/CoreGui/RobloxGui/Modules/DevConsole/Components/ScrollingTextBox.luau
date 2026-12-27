@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UserInputService = game:GetService("UserInputService")
 local TextService = game:GetService("TextService")
 local CryoModule = require(CorePackages.Packages.Cryo)
@@ -18,11 +15,11 @@ function ScrollingTextBox.init(p1, Label)
 			local FontDims = p1.state.fontDims
 			local CursorPositionDelta = p1.textboxRef.current.CursorPosition - 1
 			local CursorPositionDeltaDelta = CursorPositionDelta - math.ceil(p1.state.innerXOffset / FontDims.X)
-			local FlooredX = math.floor(p1.clipBox.current.AbsoluteSize.X * 0.9 / FontDims.X)
+			local Floored = math.floor(p1.clipBox.current.AbsoluteSize.X * 0.9 / FontDims.X)
 			
-			if FlooredX < CursorPositionDeltaDelta then
+			if Floored < CursorPositionDeltaDelta then
 				p1:setState({
-					innerXOffset = (CursorPositionDelta - FlooredX) * FontDims.X
+					innerXOffset = (CursorPositionDelta - Floored) * FontDims.X
 				})
 				
 				return

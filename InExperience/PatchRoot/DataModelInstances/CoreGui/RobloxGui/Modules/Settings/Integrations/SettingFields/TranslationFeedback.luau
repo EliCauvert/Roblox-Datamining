@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local ExperienceStateCaptureService = game:GetService("ExperienceStateCaptureService")
 local SafetyService = game:GetService("SafetyService")
-local ConstantsModule = require(script:FindFirstAncestor("Settings").Integrations.Constants)
 local SettingsServiceModule = require(game:GetService("CorePackages").Workspace.Packages.SettingsService)
 local ValueChangedSignal = SettingsServiceModule.ValueChangedSignal
 local AvailabilitySignal = SettingsServiceModule.AvailabilitySignal
 local SettingEnum = SettingsServiceModule.SettingEnum
 local IsEnabled = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.TenFootInterface):IsEnabled()
-local LayoutOrder = ConstantsModule.GAMESETTINGS.LAYOUT_ORDER
+local LAYOUTORDER = require(script:FindFirstAncestor("Settings").Integrations.Constants).GAMESETTINGS.LAYOUT_ORDER
 
-local function TranslationFeedbackValue()
+local function _()
 	-- upvalues: ValueChangedSignal (copy), ExperienceStateCaptureService (copy), SafetyService (copy)
 	local NewValueChangedSignal = ValueChangedSignal.new()
 	NewValueChangedSignal:connect(function()
@@ -34,7 +30,7 @@ local function TranslationFeedbackValue()
 	return NewValueChangedSignal
 end
 
-local function TranslationFeedbackAvailability() --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
+local _ = function()
 	-- upvalues: AvailabilitySignal (copy), RunService (copy), IsEnabled (copy)
 	local NewAvailabilitySignal = AvailabilitySignal.new(true)
 	
@@ -60,6 +56,11 @@ NewValueChangedSignal:connect(function()
 		ExperienceStateCaptureService:ToggleCaptureMode()
 	end
 end)
+local NewAvailabilitySignal = AvailabilitySignal.new(true)
+
+if RunService:IsStudio() or game:GetEngineFeature("CaptureModeEnabled") == false or IsEnabled then
+	NewAvailabilitySignal:set(false)
+end
 return {
 	id = "translation-feedback",
 	label = "CoreScripts.InGameMenu.GameSettings.GiveTranslationFeedback",
@@ -67,6 +68,6 @@ return {
 	alreadyLocalized = false,
 	field_type = SettingEnum.TextButton,
 	onActivated = NewValueChangedSignal,
-	layoutOrder = LayoutOrder.FeedbackModeButton,
-	availability = TranslationFeedbackAvailability()
+	layoutOrder = LAYOUTORDER.FeedbackModeButton,
+	availability = NewAvailabilitySignal
 }

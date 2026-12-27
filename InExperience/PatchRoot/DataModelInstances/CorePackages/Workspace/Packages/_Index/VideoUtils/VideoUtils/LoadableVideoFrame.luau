@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
+﻿local ContentProvider = game:GetService("ContentProvider")
 local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent
 local EditedVideoFrameModule = require(VideoUtils.EditedVideoFrame)
@@ -97,55 +94,7 @@ local function LoadableVideoFrame(Image, p1)
 			UseRefResult1
 		})
 	end
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: FFlagLuaAppVideoLoadFailureFallback (upval), UseRefResult (ref), FFlagLuaAppEdpMediaGalleryAutoAdvance (upval), FFlagLuaAppEdpMediaGalleryFullScreen (upval), FFlagLuaAppEdpConsoleMediaGalleryVideo (upval), FFlagLuaAppEnableNxMRoduxApportioning (upval), p1 (copy), UseRefResult2 (copy), ArgCheckModule (upval), UseRefResult3 (copy), Image (copy), FFlagLuaAppVideoPlayerTrimAndMusic (upval), GetVideoEditsModule (upval), UseStateResult2 (copy)
-		if FFlagLuaAppVideoLoadFailureFallback and UseRefResult.current then
-			local Current = UseRefResult.current
-			
-			if Current.failed then return end
-			Current.finished = true
-			
-			if Current.connection then
-				Current.connection:Disconnect()
-			end
-		end
-		local Sound = nil
-		
-		if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagLuaAppEdpMediaGalleryFullScreen or FFlagLuaAppEdpConsoleMediaGalleryVideo or FFlagLuaAppEnableNxMRoduxApportioning then
-			if typeof(p1) == "table" then
-				Sound = p1.current
-			else
-				warn(`unsupported ref type: {typeof(p1)}`)
-			end
-		else
-			Sound = UseRefResult2.current
-		end
-		if Sound ~= nil then
-			local CurrentTime = tick()
-			ArgCheckModule.assert(UseRefResult3.current and UseRefResult3.current <= CurrentTime)
-			local CurrentTimeDelta: number = if UseRefResult3.current and UseRefResult3.current <= CurrentTime then CurrentTime - UseRefResult3.current else -1
-			
-			if Image.onVideoLoaded then
-				local TimeLength = nil
-				if FFlagLuaAppVideoPlayerTrimAndMusic and Image.edits and Image.edits.trim then
-					local PlaybackRange, PlaybackRange2 = GetVideoEditsModule.getPlaybackRange(Sound.TimeLength, Image.edits.trim)
-					TimeLength = PlaybackRange2 - PlaybackRange
-				else
-					TimeLength = Sound.TimeLength
-				end
-				Image.onVideoLoaded(if FFlagLuaAppVideoPlayerTrimAndMusic then TimeLength else Sound.TimeLength, CurrentTimeDelta)
-			end
-			UseStateResult2(true)
-		end
-	end, {
-		Image.onVideoLoaded,
-		if FFlagLuaAppVideoPlayerTrimAndMusic and Image.edits and Image.edits.trim then Image.edits.trim.startTime else nil,
-		if FFlagLuaAppVideoPlayerTrimAndMusic and Image.edits and Image.edits.trim then Image.edits.trim.endTime else nil,
-		if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagLuaAppEdpMediaGalleryFullScreen or FFlagLuaAppEdpConsoleMediaGalleryVideo or FFlagLuaAppEnableNxMRoduxApportioning then p1 else UseRefResult2,
-		UseRefResult3,
-		if FFlagLuaAppVideoLoadFailureFallback then UseRefResult else nil
-	})
-	local UseResult1 = if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagPromptsVideoSheetSupport then ReactModule.useCallback(function()
+	local UseResult = if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagPromptsVideoSheetSupport then ReactModule.useCallback(function()
 		-- upvalues: FFlagLuaAppEdpMediaGalleryAutoAdvance (upval), Image (copy), FFlagPromptsVideoSheetSupport (upval)
 		if FFlagLuaAppEdpMediaGalleryAutoAdvance and Image.onVideoEnded then
 			Image.onVideoEnded()
@@ -154,12 +103,6 @@ local function LoadableVideoFrame(Image, p1)
 			Image.onExclusiveVideoEnded()
 		end
 	end, { Image.onVideoEnded, Image.onExclusiveVideoEnded }) else nil
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: Image (copy)
-		if Image.onVideoLooped then
-			Image.onVideoLooped()
-		end
-	end, { Image.onVideoLooped })
 	
 	return ReactModule.createElement("Frame", {
 		[ReactModule.Tag] = if FFlagLuaAppHomePageFirstImageLoadObserver then "observed-image" else nil,
@@ -176,9 +119,61 @@ local function LoadableVideoFrame(Image, p1)
 			looped = Image.looped,
 			edits = if FFlagLuaAppVideoPlayerTrimAndMusic then Image.edits else nil,
 			volume = if Image.muted then 0 else nil,
-			onLoaded = UseResult,
-			onLooped = UseResult2,
-			onEnded = if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagPromptsVideoSheetSupport then UseResult1 else nil,
+			onLoaded = ReactModule.useCallback(function()
+				-- upvalues: FFlagLuaAppVideoLoadFailureFallback (upval), UseRefResult (ref), FFlagLuaAppEdpMediaGalleryAutoAdvance (upval), FFlagLuaAppEdpMediaGalleryFullScreen (upval), FFlagLuaAppEdpConsoleMediaGalleryVideo (upval), FFlagLuaAppEnableNxMRoduxApportioning (upval), p1 (copy), UseRefResult2 (copy), ArgCheckModule (upval), UseRefResult3 (copy), Image (copy), FFlagLuaAppVideoPlayerTrimAndMusic (upval), GetVideoEditsModule (upval), UseStateResult2 (copy)
+				if FFlagLuaAppVideoLoadFailureFallback and UseRefResult.current then
+					local Current = UseRefResult.current
+					
+					if Current.failed then return end
+					Current.finished = true
+					
+					if Current.connection then
+						Current.connection:Disconnect()
+					end
+				end
+				local Sound = nil
+				
+				if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagLuaAppEdpMediaGalleryFullScreen or FFlagLuaAppEdpConsoleMediaGalleryVideo or FFlagLuaAppEnableNxMRoduxApportioning then
+					if typeof(p1) == "table" then
+						Sound = p1.current
+					else
+						warn(`unsupported ref type: {typeof(p1)}`)
+					end
+				else
+					Sound = UseRefResult2.current
+				end
+				if Sound ~= nil then
+					local CurrentTime = tick()
+					ArgCheckModule.assert(UseRefResult3.current and UseRefResult3.current <= CurrentTime)
+					local CurrentTimeDelta: number = if UseRefResult3.current and UseRefResult3.current <= CurrentTime then CurrentTime - UseRefResult3.current else -1
+					
+					if Image.onVideoLoaded then
+						local TimeLength = nil
+						if FFlagLuaAppVideoPlayerTrimAndMusic and Image.edits and Image.edits.trim then
+							local PlaybackRange, PlaybackRange2 = GetVideoEditsModule.getPlaybackRange(Sound.TimeLength, Image.edits.trim)
+							TimeLength = PlaybackRange2 - PlaybackRange
+						else
+							TimeLength = Sound.TimeLength
+						end
+						Image.onVideoLoaded(if FFlagLuaAppVideoPlayerTrimAndMusic then TimeLength else Sound.TimeLength, CurrentTimeDelta)
+					end
+					UseStateResult2(true)
+				end
+			end, {
+				Image.onVideoLoaded,
+				if FFlagLuaAppVideoPlayerTrimAndMusic and Image.edits and Image.edits.trim then Image.edits.trim.startTime else nil,
+				if FFlagLuaAppVideoPlayerTrimAndMusic and Image.edits and Image.edits.trim then Image.edits.trim.endTime else nil,
+				if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagLuaAppEdpMediaGalleryFullScreen or FFlagLuaAppEdpConsoleMediaGalleryVideo or FFlagLuaAppEnableNxMRoduxApportioning then p1 else UseRefResult2,
+				UseRefResult3,
+				if FFlagLuaAppVideoLoadFailureFallback then UseRefResult else nil
+			}),
+			onLooped = ReactModule.useCallback(function()
+				-- upvalues: Image (copy)
+				if Image.onVideoLooped then
+					Image.onVideoLooped()
+				end
+			end, { Image.onVideoLooped }),
+			onEnded = if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagPromptsVideoSheetSupport then UseResult else nil,
 			cornerRadius = Image.cornerRadius
 		}),
 		VideoThumbnail = if Image.thumbnailComponentOverride then ReactModule.createElement("Frame", {
@@ -205,8 +200,4 @@ local function LoadableVideoFrame(Image, p1)
 	})
 end
 
-if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagLuaAppEdpMediaGalleryFullScreen or FFlagLuaAppEdpConsoleMediaGalleryVideo or FFlagLuaAppEnableNxMRoduxApportioning then
-	return ReactModule.forwardRef(LoadableVideoFrame)
-else
-	return LoadableVideoFrame
-end
+return if FFlagLuaAppEdpMediaGalleryAutoAdvance or FFlagLuaAppEdpMediaGalleryFullScreen or FFlagLuaAppEdpConsoleMediaGalleryVideo or FFlagLuaAppEnableNxMRoduxApportioning then ReactModule.forwardRef(LoadableVideoFrame) else LoadableVideoFrame

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.8ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Components.Chat.createComposerDictationTelemetry)
 local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
 local _ = require(BuildExperience.Chat.getPasteOutcome)
@@ -10,75 +7,95 @@ local SendBuildExperienceEventModule = require(script.Parent.sendBuildExperience
 local _ = require(BuildExperience.FilePicker.readTextFileAsync)
 local _ = require(BuildExperience.FilePicker.startPickedImageUpload)
 
-local function findCaptureImage(List, Capture)
-	for _, Value in List do
-		if Value.capture == Capture then
-			return Value
+local function _(List, Capture)
+	for _, value in List do
+		if value.capture == Capture then
+			return value
 		end
 	end
 	return nil
 end
 
-local Set = {
+local config = {
 	sizeBytes = true,
 	sizeUtf16 = true,
 	encodedSizeBytes = true
 }
-local List = { "sizeBytes", "sizeUtf16", "encodedSizeBytes", "assetId" }
+local list = { "sizeBytes", "sizeUtf16", "encodedSizeBytes", "assetId" }
 
-local function getPickedImageParameters(Id) --[[ Line: 126 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Id)
 	-- upvalues: GetAttachmentEventParametersModule (copy)
 	return GetAttachmentEventParametersModule.forImage({ id = Id })
 end
 
-local function getMilliseconds(Scale: number): string --[[ Line: 130 | Recovered 10 calls inlined by the compiler ]]
-	return (tostring((math.max(0, (math.round(Scale * 1000))))))
+local _ = function(p1: number): string
+	return (tostring((math.max(0, (math.round(p1 * 1000))))))
 end
 
-local function setMilliseconds(p1, Key, CompressSeconds: number) --[[ Line: 134 | Recovered 8 calls inlined by the compiler ]]
-	-- upvalues: getMilliseconds (copy)
-	if CompressSeconds ~= nil then
-		p1[Key] = getMilliseconds(CompressSeconds)
+local _ = function(p1, Key, p2: number)
+	if p2 ~= nil then
+		p1[Key] = tostring((math.max(0, (math.round(p2 * 1000)))))
 	end
 end
 
-local function setNumber(p1, Key, Value: number) --[[ Line: 140 | Recovered 10 calls inlined by the compiler ]]
+local _ = function(p1, Key, Value: number)
 	if Value ~= nil then
 		p1[Key] = tostring((math.round(Value)))
 	end
 end
 
 local function setPickedImageDurations(p1, Durations)
-	-- upvalues: getMilliseconds (copy), setMilliseconds (copy)
 	local LoadSeconds = Durations.loadSeconds
 	local UploadSeconds = Durations.uploadSeconds
 	local LoadSecondsDelta = if LoadSeconds == nil then nil else LoadSeconds - (Durations.compressSeconds or 0)
-	setMilliseconds(p1, "loadMs", LoadSecondsDelta)
+	
+	if LoadSecondsDelta ~= nil then
+		p1.loadMs = tostring((math.max(0, (math.round(LoadSecondsDelta * 1000)))))
+	end
 	local CompressSeconds: number = Durations.compressSeconds
-	setMilliseconds(p1, "compressMs", CompressSeconds)
+	
+	if CompressSeconds ~= nil then
+		p1.compressMs = tostring((math.max(0, (math.round(CompressSeconds * 1000)))))
+	end
 	local ReadSeconds: number = Durations.readSeconds
-	setMilliseconds(p1, "readMs", ReadSeconds)
+	
+	if ReadSeconds ~= nil then
+		p1.readMs = tostring((math.max(0, (math.round(ReadSeconds * 1000)))))
+	end
 	local UploadSecondsDelta = if UploadSeconds == nil then nil else UploadSeconds - (Durations.readSeconds or 0)
-	setMilliseconds(p1, "uploadMs", UploadSecondsDelta)
+	
+	if UploadSecondsDelta ~= nil then
+		p1.uploadMs = tostring((math.max(0, (math.round(UploadSecondsDelta * 1000)))))
+	end
 	local ModerationSeconds: number = Durations.moderationSeconds
-	setMilliseconds(p1, "moderationMs", ModerationSeconds)
+	
+	if ModerationSeconds ~= nil then
+		p1.moderationMs = tostring((math.max(0, (math.round(ModerationSeconds * 1000)))))
+	end
 end
 
-local function setTextFileSize(p1, p2)
-	-- upvalues: setNumber (copy)
+local _ = function(p1, p2)
 	if p2 ~= nil then
 		local SizeBytes: number = p2.sizeBytes
-		setNumber(p1, "sizeBytes", SizeBytes)
+		
+		if SizeBytes ~= nil then
+			p1.sizeBytes = tostring((math.round(SizeBytes)))
+		end
 		local SizeUtf16: number = p2.sizeUtf16
-		setNumber(p1, "sizeUtf16", SizeUtf16)
+		
+		if SizeUtf16 ~= nil then
+			p1.sizeUtf16 = tostring((math.round(SizeUtf16)))
+		end
 	end
 end
 
 local function setPickedImageDetails(p1, Details)
-	-- upvalues: setNumber (copy)
 	if Details == nil then return end
 	local SizeBytes: number = Details.sizeBytes
-	setNumber(p1, "sizeBytes", SizeBytes)
+	
+	if SizeBytes ~= nil then
+		p1.sizeBytes = tostring((math.round(SizeBytes)))
+	end
 	local Encoding = Details.encoding
 	
 	if Encoding == nil then return end
@@ -88,59 +105,79 @@ local function setPickedImageDetails(p1, Details)
 		p1.encodedMimeType = MimeType
 	end
 	local SizeBytes1: number = Encoding.sizeBytes
-	setNumber(p1, "encodedSizeBytes", SizeBytes1)
+	
+	if SizeBytes1 ~= nil then
+		p1.encodedSizeBytes = tostring((math.round(SizeBytes1)))
+	end
 	local Resolution = Encoding.resolution
 	
 	if Resolution ~= nil then
 		local X: number = Resolution.X
-		setNumber(p1, "encodedWidth", X)
+		
+		if X ~= nil then
+			p1.encodedWidth = tostring((math.round(X)))
+		end
 		local Y: number = Resolution.Y
-		setNumber(p1, "encodedHeight", Y)
+		
+		if Y ~= nil then
+			p1.encodedHeight = tostring((math.round(Y)))
+		end
 	end
 	local Quality: number = Encoding.quality
-	setNumber(p1, "encodeQuality", Quality)
+	
+	if Quality ~= nil then
+		p1.encodeQuality = tostring((math.round(Quality)))
+	end
 	local Attempts: number = Encoding.attempts
-	setNumber(p1, "encodeAttempts", Attempts)
+	
+	if Attempts ~= nil then
+		p1.encodeAttempts = tostring((math.round(Attempts)))
+	end
 	p1.encodeBudgetUnreachable = tostring(Encoding.isBudgetUnreachable)
 end
 
 local function createAttachmentTelemetry(p1)
-	-- upvalues: SendBuildExperienceEventModule (copy), List (copy), GetAttachmentEventParametersModule (copy), setPickedImageDetails (copy), setPickedImageDurations (copy), ChatTypesModule (copy), Set (copy), getMilliseconds (copy), getPickedImageParameters (copy), setNumber (copy), setMilliseconds (copy)
+	-- upvalues: SendBuildExperienceEventModule (copy), list (copy), GetAttachmentEventParametersModule (copy), setPickedImageDetails (copy), setPickedImageDurations (copy), ChatTypesModule (copy), config (copy)
 	local Callback = p1 or os.clock
-	local T = {}
-	local List1 = {}
+	local t = {}
+	local List = {}
 	
-	local function forgetRecord(Value) --[[ Line: 203 | Recovered 3 calls inlined by the compiler ]]
-		-- upvalues: T (copy), List1 (copy)
-		T[Value] = nil
-		local FoundIndex: number? = table.find(List1, Value)
+	local function _(Value)
+		-- upvalues: t (copy), List (copy)
+		t[Value] = nil
+		local FoundIndex: number? = table.find(List, Value)
 		
 		if FoundIndex ~= nil then
-			table.remove(List1, FoundIndex)
+			table.remove(List, FoundIndex)
 		end
 	end
 	
-	local function keepRecord(AttachmentId, p2) --[[ Line: 211 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: T (copy), List1 (copy), forgetRecord (copy)
-		forgetRecord(AttachmentId)
-		T[AttachmentId] = p2
-		table.insert(List1, AttachmentId)
+	local _ = function(Value, p2)
+		-- upvalues: t (copy), List (copy)
+		t[Value] = nil
+		local FoundIndex: number? = table.find(List, Value)
 		
-		if #List1 > 64 then
-			T[table.remove(List1, 1)] = nil
+		if FoundIndex ~= nil then
+			table.remove(List, FoundIndex)
+		end
+		t[Value] = p2
+		table.insert(List, Value)
+		
+		if #List > 64 then
+			t[table.remove(List, 1)] = nil
 		end
 	end
 	
 	local function getParameters(Tbl)
-		-- upvalues: T (copy)
+		-- upvalues: t (copy)
 		local Copy = table.clone(Tbl)
 		local AttachmentId = Tbl.attachmentId
-		local Entry = if AttachmentId == nil then nil else T[AttachmentId]
+		local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 		
 		if Entry ~= nil then
-			for i, Parameter in Entry.parameters do
+			for i, parameter in Entry.parameters do
 				if Copy[i] == nil then
-					Copy[i] = Parameter
+					Copy[i] = parameter
 				end
 			end
 		end
@@ -148,115 +185,137 @@ local function createAttachmentTelemetry(p1)
 	end
 	
 	local function logAdded(p2, Tbl, Surface, p3)
-		-- upvalues: Callback (copy), T (copy), List1 (copy), SendBuildExperienceEventModule (upval), forgetRecord (copy), keepRecord (copy)
+		-- upvalues: Callback (copy), t (copy), List (copy), SendBuildExperienceEventModule (upval)
 		local AttachmentId = Tbl.attachmentId
 		
 		if AttachmentId ~= nil then
-			local Data = {
+			local config = {
 				attempt = 1,
 				parameters = table.clone(Tbl),
 				loadingSince = if p3 then Callback() else nil
 			}
-			keepRecord(AttachmentId, Data)
+			t[AttachmentId] = nil
+			local FoundIndex: number? = table.find(List, AttachmentId)
+			
+			if FoundIndex ~= nil then
+				table.remove(List, FoundIndex)
+			end
+			t[AttachmentId] = config
+			table.insert(List, AttachmentId)
+			
+			if #List > 64 then
+				t[table.remove(List, 1)] = nil
+			end
 		end
 		local Copy = table.clone(Tbl)
 		Copy.surface = Surface
 		SendBuildExperienceEventModule("CHAT_ATTACHMENT_ADDED", p2, Copy)
 	end
 	
-	local function getRecord(ForImageResult) --[[ Line: 249 | Recovered 10 calls inlined by the compiler ]]
-		-- upvalues: T (copy)
-		local AttachmentId = ForImageResult.attachmentId
+	local _ = function(p2)
+		-- upvalues: t (copy)
+		local AttachmentId = p2.attachmentId
 		
-		return if AttachmentId == nil then nil else T[AttachmentId]
+		return if AttachmentId == nil then nil else t[AttachmentId]
 	end
 	
-	local function keepKnownParameters(ForImageResult, p2) --[[ Line: 255 | Recovered 3 calls inlined by the compiler ]]
-		-- upvalues: T (copy), List (upval), getRecord (copy)
-		local Record = getRecord(ForImageResult)
+	local _ = function(p2, p3)
+		-- upvalues: t (copy), list (upval)
+		local AttachmentId = p2.attachmentId
+		local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 		
-		if Record == nil then return end
-		for _, Value in List do
-			Record.parameters[Value] = p2[Value] or Record.parameters[Value]
+		if Entry == nil then return end
+		for _, value in list do
+			Entry.parameters[value] = p3[value] or Entry.parameters[value]
 		end
 	end
 	
 	local function getAttemptParameters(ForImageResult)
-		-- upvalues: T (copy), getRecord (copy)
-		local Record = getRecord(ForImageResult)
+		-- upvalues: t (copy)
+		local AttachmentId = ForImageResult.attachmentId
+		local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 		
-		return if Record == nil then {} else { attempt = tostring(Record.attempt) }
+		return if Entry == nil then {} else { attempt = tostring(Entry.attempt) }
 	end
 	
-	local function logLoaded(p3, ForImageResult, List1)
-		-- upvalues: getParameters (copy), T (copy), List (upval), SendBuildExperienceEventModule (upval), getRecord (copy), keepKnownParameters (copy)
+	local function logLoaded(p4, ForImageResult, List)
+		-- upvalues: getParameters (copy), t (copy), list (upval), SendBuildExperienceEventModule (upval)
 		local Parameters = getParameters(ForImageResult)
 		
-		for i, Value in List1 do
-			Parameters[i] = Value
+		for i, value in List do
+			Parameters[i] = value
 		end
-		keepKnownParameters(ForImageResult, List1)
-		local Record = getRecord(ForImageResult)
+		local AttachmentId = ForImageResult.attachmentId
+		local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 		
-		if Record ~= nil then
-			Record.loadingSince = nil
-			Record.getLoadingStep = nil
+		if Entry ~= nil then
+			for _, value1 in list do
+				Entry.parameters[value1] = List[value1] or Entry.parameters[value1]
+			end
 		end
-		SendBuildExperienceEventModule("CHAT_ATTACHMENT_LOADED", p3, Parameters)
+		local AttachmentId1 = ForImageResult.attachmentId
+		local Entry1 = if AttachmentId1 == nil then nil else t[AttachmentId1]
+		
+		if Entry1 ~= nil then
+			Entry1.loadingSince = nil
+			Entry1.getLoadingStep = nil
+		end
+		SendBuildExperienceEventModule("CHAT_ATTACHMENT_LOADED", p4, Parameters)
 	end
 	
-	local function logLoadFailed(p4, ForImageResult, Error, IsRetryablePickedImageError, List)
-		-- upvalues: getParameters (copy), T (copy), SendBuildExperienceEventModule (upval), getRecord (copy)
+	local function logLoadFailed(p5, ForImageResult, Error, IsRetryablePickedImageError, List)
+		-- upvalues: getParameters (copy), t (copy), SendBuildExperienceEventModule (upval)
 		local Parameters = getParameters(ForImageResult)
 		
 		if List ~= nil then
-			for i, Value in List do
-				Parameters[i] = Value
+			for i, value in List do
+				Parameters[i] = value
 			end
 		end
 		Parameters.error = Error
 		Parameters.retryable = tostring(IsRetryablePickedImageError)
-		local Record = getRecord(ForImageResult)
+		local AttachmentId = ForImageResult.attachmentId
+		local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 		
-		if Record ~= nil then
-			Record.loadingSince = nil
+		if Entry ~= nil then
+			Entry.loadingSince = nil
 		end
-		SendBuildExperienceEventModule("CHAT_ATTACHMENT_LOAD_FAILED", p4, Parameters)
+		SendBuildExperienceEventModule("CHAT_ATTACHMENT_LOAD_FAILED", p5, Parameters)
 	end
 	
 	return {
 		logAdded = logAdded,
-		logResourceAdded = function(p5, p6, p7, p8)
+		logResourceAdded = function(p6, p7, p8, p9)
 			-- upvalues: GetAttachmentEventParametersModule (upval), logAdded (copy)
-			local ForResourceResult = GetAttachmentEventParametersModule.forResource(p6)
+			local ForResourceResult = GetAttachmentEventParametersModule.forResource(p7)
 			
-			if p8 ~= nil then
-				ForResourceResult = GetAttachmentEventParametersModule.withPickedFile(ForResourceResult, p8)
+			if p9 ~= nil then
+				ForResourceResult = GetAttachmentEventParametersModule.withPickedFile(ForResourceResult, p9)
 			end
-			logAdded(p5, ForResourceResult, p7 or "other", p8 ~= nil)
+			logAdded(p6, ForResourceResult, p8 or "other", p9 ~= nil)
 		end,
-		logImageAdded = function(p5, p6, p7, p8)
+		logImageAdded = function(p6, p7, p8, p9)
 			-- upvalues: GetAttachmentEventParametersModule (upval), logAdded (copy)
-			local ForImageResult = GetAttachmentEventParametersModule.forImage(p6)
+			local ForImageResult = GetAttachmentEventParametersModule.forImage(p7)
 			
-			if p8 ~= nil then
-				ForImageResult = GetAttachmentEventParametersModule.withPickedFile(ForImageResult, p8)
+			if p9 ~= nil then
+				ForImageResult = GetAttachmentEventParametersModule.withPickedFile(ForImageResult, p9)
 			end
-			logAdded(p5, ForImageResult, p7 or "other", true)
+			logAdded(p6, ForImageResult, p8 or "other", true)
 		end,
-		logRemoved = function(p5, p6, State)
-			-- upvalues: getParameters (copy), T (copy), Callback (copy), List1 (copy), SendBuildExperienceEventModule (upval), forgetRecord (copy), getMilliseconds (upval)
-			local Parameters = getParameters(p6)
+		logRemoved = function(p6, p7, State)
+			-- upvalues: getParameters (copy), t (copy), Callback (copy), List (copy), SendBuildExperienceEventModule (upval)
+			local Parameters = getParameters(p7)
 			
 			if State ~= nil then
 				Parameters.state = State
 			end
-			local AttachmentId = p6.attachmentId
-			local Entry = if AttachmentId == nil then nil else T[AttachmentId]
+			local AttachmentId = p7.attachmentId
+			local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 			local LoadingSince = if Entry == nil then nil else Entry.loadingSince
 			
 			if State == "Loading" and LoadingSince ~= nil then
-				Parameters.loadingMs = getMilliseconds(Callback() - LoadingSince)
+				Parameters.loadingMs = tostring((math.max(0, (math.round((Callback() - LoadingSince) * 1000)))))
 			end
 			local GetLoadingStep = if Entry == nil then nil else Entry.getLoadingStep
 			local LoadingStep = if State == "Loading" and GetLoadingStep ~= nil then GetLoadingStep() else nil
@@ -265,149 +324,186 @@ local function createAttachmentTelemetry(p1)
 				Parameters.step = LoadingStep
 			end
 			if AttachmentId ~= nil then
-				forgetRecord(AttachmentId)
+				t[AttachmentId] = nil
+				local FoundIndex: number? = table.find(List, AttachmentId)
+				
+				if FoundIndex ~= nil then
+					table.remove(List, FoundIndex)
+				end
 			end
-			SendBuildExperienceEventModule("CHAT_ATTACHMENT_REMOVED", p5, Parameters)
+			SendBuildExperienceEventModule("CHAT_ATTACHMENT_REMOVED", p6, Parameters)
 		end,
-		logRetryClick = function(p5, p6)
-			-- upvalues: T (copy), Callback (copy), SendBuildExperienceEventModule (upval), getParameters (copy), getRecord (copy)
-			local Record = getRecord(p6)
+		logRetryClick = function(p6, p7)
+			-- upvalues: t (copy), Callback (copy), SendBuildExperienceEventModule (upval), getParameters (copy)
+			local AttachmentId = p7.attachmentId
+			local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 			
-			if Record ~= nil then
-				Record.loadingSince = Callback()
-				Record.attempt += 1
+			if Entry ~= nil then
+				Entry.loadingSince = Callback()
+				Entry.attempt += 1
 			end
-			SendBuildExperienceEventModule("CHAT_ATTACHMENT_RETRY_CLICK", p5, (getParameters(p6)))
+			SendBuildExperienceEventModule("CHAT_ATTACHMENT_RETRY_CLICK", p6, (getParameters(p7)))
 		end,
-		logPickedImageUpdate = function(p5, Id, p6)
-			-- upvalues: GetAttachmentEventParametersModule (upval), setPickedImageDetails (upval), T (copy), List (upval), setPickedImageDurations (upval), logLoaded (copy), logLoadFailed (copy), ChatTypesModule (upval), getRecord (copy), keepKnownParameters (copy)
+		logPickedImageUpdate = function(p6, Id, p7)
+			-- upvalues: GetAttachmentEventParametersModule (upval), setPickedImageDetails (upval), t (copy), list (upval), setPickedImageDurations (upval), logLoaded (copy), logLoadFailed (copy), ChatTypesModule (upval)
 			local ForImageResult = GetAttachmentEventParametersModule.forImage({ id = Id })
 			
-			if p6.status == "Loaded" then
-				local T1 = {}
-				setPickedImageDetails(T1, p6.details)
-				local Record = getRecord(ForImageResult)
+			if p7.status == "Loaded" then
+				local t1 = {}
+				setPickedImageDetails(t1, p7.details)
+				local AttachmentId = ForImageResult.attachmentId
+				local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 				
-				if Record == nil then return end
-				for _, Value in List do
-					Record.parameters[Value] = T1[Value] or Record.parameters[Value]
+				if Entry == nil then return end
+				for _, value in list do
+					Entry.parameters[value] = t1[value] or Entry.parameters[value]
 				end
+				return
 			else
-				if p6.status == "Approved" then
-					local Data = { assetId = p6.assetId, attempt = tostring(p6.attempt) }
-					setPickedImageDetails(Data, p6.details)
-					setPickedImageDurations(Data, p6.durations)
-					logLoaded(p5, ForImageResult, Data)
+				if p7.status == "Approved" then
+					local config = { assetId = p7.assetId, attempt = tostring(p7.attempt) }
+					setPickedImageDetails(config, p7.details)
+					setPickedImageDurations(config, p7.durations)
+					logLoaded(p6, ForImageResult, config)
 					
 					return
 				end
-				if p6.status == "Failed" then
-					local Data = { assetId = p6.assetId, attempt = tostring(p6.attempt) }
-					setPickedImageDurations(Data, p6.durations)
-					setPickedImageDetails(Data, p6.details)
-					keepKnownParameters(ForImageResult, Data)
-					logLoadFailed(p5, ForImageResult, p6.error, ChatTypesModule.isRetryablePickedImageError(p6.error), Data)
+				if p7.status == "Failed" then
+					local config = { assetId = p7.assetId, attempt = tostring(p7.attempt) }
+					setPickedImageDurations(config, p7.durations)
+					setPickedImageDetails(config, p7.details)
+					local AttachmentId = ForImageResult.attachmentId
+					local Entry = if AttachmentId == nil then nil else t[AttachmentId]
+					
+					if Entry ~= nil then
+						for _, value1 in list do
+							Entry.parameters[value1] = config[value1] or Entry.parameters[value1]
+						end
+					end
+					logLoadFailed(p6, ForImageResult, p7.error, ChatTypesModule.isRetryablePickedImageError(p7.error), config)
 				end
 			end
 		end,
 		watchPickedImageUpload = function(Id, GetLoadingStep)
-			-- upvalues: GetAttachmentEventParametersModule (upval), T (copy), getRecord (copy), getPickedImageParameters (upval)
-			local Record = getRecord(getPickedImageParameters(Id))
+			-- upvalues: GetAttachmentEventParametersModule (upval), t (copy)
+			local AttachmentId = GetAttachmentEventParametersModule.forImage({ id = Id }).attachmentId
+			local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 			
-			if Record ~= nil then
-				Record.getLoadingStep = GetLoadingStep
+			if Entry ~= nil then
+				Entry.getLoadingStep = GetLoadingStep
 			end
 		end,
-		logTextFileSettled = function(p7, p8, p9, p10: number)
-			-- upvalues: GetAttachmentEventParametersModule (upval), logLoaded (copy), T (copy), List (upval), logLoadFailed (copy), getRecord (copy), keepKnownParameters (copy), setNumber (upval), getMilliseconds (upval), setMilliseconds (upval)
-			local ForResourceResult = GetAttachmentEventParametersModule.forResource(p8)
-			local LoadError = if p8.type == "resource" then p8.loadError else nil
-			local Config = { attempt = "1" }
-			setMilliseconds(Config, "loadMs", p10)
-			if p9 ~= nil then
-				local SizeBytes: number = p9.sizeBytes
-				setNumber(Config, "sizeBytes", SizeBytes)
-				local SizeUtf16: number = p9.sizeUtf16
-				setNumber(Config, "sizeUtf16", SizeUtf16)
+		logTextFileSettled = function(p8, p9, p10, p11: number)
+			-- upvalues: GetAttachmentEventParametersModule (upval), logLoaded (copy), t (copy), list (upval), logLoadFailed (copy)
+			local ForResourceResult = GetAttachmentEventParametersModule.forResource(p9)
+			local LoadError = if p9.type == "resource" then p9.loadError else nil
+			local config = { attempt = "1" }
+			
+			if p11 ~= nil then
+				config.loadMs = tostring((math.max(0, (math.round(p11 * 1000)))))
+			end
+			if p10 ~= nil then
+				local SizeBytes: number = p10.sizeBytes
+				
+				if SizeBytes ~= nil then
+					config.sizeBytes = tostring((math.round(SizeBytes)))
+				end
+				local SizeUtf16: number = p10.sizeUtf16
+				
+				if SizeUtf16 ~= nil then
+					config.sizeUtf16 = tostring((math.round(SizeUtf16)))
+				end
 			end
 			if LoadError == nil then
-				logLoaded(p7, ForResourceResult, Config)
+				logLoaded(p8, ForResourceResult, config)
 				
 				return
 			end
-			keepKnownParameters(ForResourceResult, Config)
-			logLoadFailed(p7, ForResourceResult, LoadError, false, Config)
-		end,
-		logSent = function(p7, p8)
-			-- upvalues: SendBuildExperienceEventModule (upval), getParameters (copy), GetAttachmentEventParametersModule (upval)
-			local ResourceAttachments = p8.resourceAttachments or {}
+			local AttachmentId = ForResourceResult.attachmentId
+			local Entry = if AttachmentId == nil then nil else t[AttachmentId]
 			
-			for _, Value in p8.images or {} do
-				SendBuildExperienceEventModule("CHAT_ATTACHMENT_SENT", p7, (getParameters(GetAttachmentEventParametersModule.forImage(Value))))
+			if Entry ~= nil then
+				for _, value in list do
+					Entry.parameters[value] = config[value] or Entry.parameters[value]
+				end
 			end
-			for _, ResourceAttachment in ResourceAttachments do
-				SendBuildExperienceEventModule("CHAT_ATTACHMENT_SENT", p7, (getParameters(GetAttachmentEventParametersModule.forResource(ResourceAttachment))))
+			logLoadFailed(p8, ForResourceResult, LoadError, false, config)
+		end,
+		logSent = function(p12, p13)
+			-- upvalues: SendBuildExperienceEventModule (upval), getParameters (copy), GetAttachmentEventParametersModule (upval)
+			local Images = p13.images or {}
+			local ResourceAttachments = p13.resourceAttachments or {}
+			for _, image in Images do
+				SendBuildExperienceEventModule("CHAT_ATTACHMENT_SENT", p12, (getParameters(GetAttachmentEventParametersModule.forImage(image))))
+			end
+			for _, resourceAttachment in ResourceAttachments do
+				SendBuildExperienceEventModule("CHAT_ATTACHMENT_SENT", p12, (getParameters(GetAttachmentEventParametersModule.forResource(resourceAttachment))))
 			end
 		end,
-		logPreviewOpen = function(p9, List, PreviewFrom)
-			-- upvalues: getParameters (copy), Set (upval), SendBuildExperienceEventModule (upval)
-			local T = {}
+		logPreviewOpen = function(p14, List, PreviewFrom)
+			-- upvalues: getParameters (copy), config (upval), SendBuildExperienceEventModule (upval)
+			local t = {}
 			
 			if PreviewFrom == "Composer" then
-				T = getParameters(List)
+				t = getParameters(List)
 			else
 				local IsPhoto: boolean = List.kind == "Photo" or List.kind == "Capture"
-				
-				for i, Value in List do
-					if not Set[i] and (not IsPhoto or i ~= "attachmentId") then
-						T[i] = Value
+				for i, value in List do
+					if not config[i] and (not IsPhoto or i ~= "attachmentId") then
+						t[i] = value
 					end
 				end
 			end
-			T.previewFrom = PreviewFrom
-			SendBuildExperienceEventModule("CHAT_ATTACHMENT_PREVIEW_OPEN", p9, T)
+			t.previewFrom = PreviewFrom
+			SendBuildExperienceEventModule("CHAT_ATTACHMENT_PREVIEW_OPEN", p14, t)
 		end,
-		logPasteDetected = function(p10, p11, Outcome, p12, p13)
+		logPasteDetected = function(p15, p16, Outcome, p17, p18)
 			-- upvalues: SendBuildExperienceEventModule (upval)
-			SendBuildExperienceEventModule("CHAT_PASTE_DETECTED", p10, {
-				surface = p13 or "other",
-				characterCount = tostring(p11),
+			SendBuildExperienceEventModule("CHAT_PASTE_DETECTED", p15, {
+				surface = p18 or "other",
+				characterCount = tostring(p16),
 				outcome = Outcome,
-				atMaxAttachments = tostring(p12)
+				atMaxAttachments = tostring(p17)
 			})
 		end,
-		logCaptureUploaded = function(p10, List, Capture, AssetId, p11: number)
-			-- upvalues: GetAttachmentEventParametersModule (upval), getAttemptParameters (copy), logLoaded (copy), getMilliseconds (upval), setMilliseconds (upval)
+		logCaptureUploaded = function(p15, List, Capture, AssetId, p16: number)
+			-- upvalues: GetAttachmentEventParametersModule (upval), getAttemptParameters (copy), logLoaded (copy)
 			local v1 = nil
 			
-			for _, Value in List do
-				if Value.capture == Capture then
-					v1 = Value
+			for _, value in List do
+				if value.capture == Capture then
+					v1 = value
 					break
 				end
 			end
 			if v1 == nil then return end
 			local ForImageResult = GetAttachmentEventParametersModule.forImage(v1)
 			local AttemptParameters = getAttemptParameters(ForImageResult)
-			setMilliseconds(AttemptParameters, "uploadMs", p11)
+			
+			if p16 ~= nil then
+				AttemptParameters.uploadMs = tostring((math.max(0, (math.round(p16 * 1000)))))
+			end
 			AttemptParameters.assetId = AssetId
-			logLoaded(p10, ForImageResult, AttemptParameters)
+			logLoaded(p15, ForImageResult, AttemptParameters)
 		end,
-		logCaptureUploadFailed = function(p12, List, Capture, p13, p14: number)
-			-- upvalues: GetAttachmentEventParametersModule (upval), getAttemptParameters (copy), logLoadFailed (copy), getMilliseconds (upval), setMilliseconds (upval)
+		logCaptureUploadFailed = function(p17, List, Capture, p18, p19: number)
+			-- upvalues: GetAttachmentEventParametersModule (upval), getAttemptParameters (copy), logLoadFailed (copy)
 			local v2 = nil
 			
-			for _, Value in List do
-				if Value.capture == Capture then
-					v2 = Value
+			for _, value in List do
+				if value.capture == Capture then
+					v2 = value
 					break
 				end
 			end
 			if v2 == nil then return end
 			local ForImageResult = GetAttachmentEventParametersModule.forImage(v2)
 			local AttemptParameters = getAttemptParameters(ForImageResult)
-			setMilliseconds(AttemptParameters, "uploadMs", p14)
-			logLoadFailed(p12, ForImageResult, if p13 == "Upload timed out" then "UploadTimedOut" else "UploadFailed", true, AttemptParameters)
+			
+			if p19 ~= nil then
+				AttemptParameters.uploadMs = tostring((math.max(0, (math.round(p19 * 1000)))))
+			end
+			logLoadFailed(p17, ForImageResult, if p18 == "Upload timed out" then "UploadTimedOut" else "UploadFailed", true, AttemptParameters)
 		end
 	}
 end

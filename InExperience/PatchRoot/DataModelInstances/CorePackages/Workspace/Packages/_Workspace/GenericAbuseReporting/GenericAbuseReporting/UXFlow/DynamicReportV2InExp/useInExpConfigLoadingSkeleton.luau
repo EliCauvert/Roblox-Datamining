@@ -1,24 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
+﻿local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
 
-local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
-
-local function scheduleCancellableDelay(Delay, p1)
-	local Enabled = false
-	local Enabled1 = false
+local function _(Delay, p1)
+	local v1 = false
+	local v2 = false
 	local DelayedThread = task.delay(Delay, function()
-		-- upvalues: Enabled (ref), Enabled1 (ref), p1 (copy)
-		if not Enabled then
-			Enabled1 = true
+		-- upvalues: v1 (ref), v2 (ref), p1 (copy)
+		if not v1 then
+			v2 = true
 			p1()
 		end
 	end)
 	
 	return function()
-		-- upvalues: Enabled (ref), Enabled1 (ref), DelayedThread (copy)
-		Enabled = true
+		-- upvalues: v1 (ref), v2 (ref), DelayedThread (copy)
+		v1 = true
 		
-		if not Enabled1 then
+		if not v2 then
 			task.cancel(DelayedThread)
 		end
 	end
@@ -44,6 +41,8 @@ return {
 			if Current1 then
 				if Idle == "idle" then
 					Idle2("waiting")
+					
+					return
 				end
 			elseif Idle == "waiting" or Idle == "visible" then
 				Idle2("idle")
@@ -56,26 +55,28 @@ return {
 					-- upvalues: UseRefResult (upval), UseRefResult1 (upval), Idle2 (upval)
 					if UseRefResult.current and UseRefResult1.current then
 						Idle2("minimum")
+						
+						return
 					else
 						Idle2("idle")
 					end
 				end
 				
-				local Enabled = false
-				local Enabled1 = false
+				local Flag = false
+				local Flag1 = false
 				local DelayedThread = task.delay(0.35, function()
-					-- upvalues: Enabled (ref), Enabled1 (ref), v9 (copy)
-					if not Enabled then
-						Enabled1 = true
+					-- upvalues: Flag (ref), Flag1 (ref), v9 (copy)
+					if not Flag then
+						Flag1 = true
 						v9()
 					end
 				end)
 				
 				return function()
-					-- upvalues: Enabled (ref), Enabled1 (ref), DelayedThread (copy)
-					Enabled = true
+					-- upvalues: Flag (ref), Flag1 (ref), DelayedThread (copy)
+					Flag = true
 					
-					if not Enabled1 then
+					if not Flag1 then
 						task.cancel(DelayedThread)
 					end
 				end
@@ -84,26 +85,28 @@ return {
 					-- upvalues: UseRefResult (upval), UseRefResult1 (upval), Idle2 (upval)
 					if UseRefResult.current and UseRefResult1.current then
 						Idle2("visible")
+						
+						return
 					else
 						Idle2("idle")
 					end
 				end
 				
-				local Enabled2 = false
-				local Enabled3 = false
+				local Flag = false
+				local Flag1 = false
 				local DelayedThread1 = task.delay(0.5, function()
-					-- upvalues: Enabled2 (ref), Enabled3 (ref), v13 (copy)
-					if not Enabled2 then
-						Enabled3 = true
+					-- upvalues: Flag (ref), Flag1 (ref), v13 (copy)
+					if not Flag then
+						Flag1 = true
 						v13()
 					end
 				end)
 				
 				return function()
-					-- upvalues: Enabled2 (ref), Enabled3 (ref), DelayedThread1 (copy)
-					Enabled2 = true
+					-- upvalues: Flag (ref), Flag1 (ref), DelayedThread1 (copy)
+					Flag = true
 					
-					if not Enabled3 then
+					if not Flag1 then
 						task.cancel(DelayedThread1)
 					end
 				end

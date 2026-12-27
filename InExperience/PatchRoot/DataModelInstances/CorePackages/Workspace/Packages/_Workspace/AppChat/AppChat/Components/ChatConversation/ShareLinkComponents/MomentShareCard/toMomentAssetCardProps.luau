@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.React)
@@ -11,7 +8,7 @@ local MomentDetailsStatusModule = require(script.Parent.MomentDetailsStatus)
 local _ = require(script.Parent.MomentShareCardView)
 local IconName = FoundationModule.Enums.IconName
 local Status = AssetCardTypesModule.Status
-local Map = {
+local config = {
 	[MomentDetailsStatusModule.Loading] = Status.Loading,
 	[MomentDetailsStatusModule.Ready] = Status.Ready,
 	[MomentDetailsStatusModule.Unavailable] = Status.Error,
@@ -20,8 +17,8 @@ local Map = {
 }
 
 return function(p1, p2)
-	-- upvalues: Map (copy), Status (copy), MomentDetailsStatusModule (copy), IconName (copy)
-	local Entry = Map[p1.status] or Status.Loading
+	-- upvalues: config (copy), Status (copy), MomentDetailsStatusModule (copy), IconName (copy)
+	local Entry = config[p1.status] or Status.Loading
 	
 	return {
 		status = Entry,

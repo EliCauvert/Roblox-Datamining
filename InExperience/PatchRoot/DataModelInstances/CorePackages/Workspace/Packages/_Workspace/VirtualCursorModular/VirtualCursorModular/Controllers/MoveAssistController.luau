@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
-
-local SharedFlagsModule = require(script:FindFirstAncestor("VirtualCursorModular").Parent.SharedFlags)
+﻿local SharedFlagsModule = require(script:FindFirstAncestor("VirtualCursorModular").Parent.SharedFlags)
 local FFlagEnableVirtualCursorDebugging = SharedFlagsModule.FFlagEnableVirtualCursorDebugging
 local FFlagVirtualCursorMoveAssistIntentRamp = SharedFlagsModule.FFlagVirtualCursorMoveAssistIntentRamp
 local PropertiesModule = require(script.Parent.Parent.Properties)
 local MoveAssistMinInputMagnitude = PropertiesModule.MoveAssistMinInputMagnitude
 local ScaledCursorRadius = PropertiesModule.CursorRadius * 0.5
 
-local function normalizeSafe(Offset) --[[ Line: 50 | Recovered 4 calls inlined by the compiler ]]
+local function _(Offset)
 	local Magnitude: number = Offset.Magnitude
 	
 	return if Magnitude > 0.00001 then Offset / Magnitude else Vector2.zero
 end
 
-local function closestPointOnRect(Vector, Vector1, Vector3): Vector2
+local _ = function(Vector, Vector1, Vector3): Vector2
 	return Vector2.new(math.clamp(Vector.X, Vector1.X, Vector1.X + Vector3.X), (math.clamp(Vector.Y, Vector1.Y, Vector1.Y + Vector3.Y)))
 end
 
-local function smoothStep(ClampedMoveAssistRadius: number): number --[[ Line: 67 | Recovered 1 call inlined by the compiler ]]
-	return ClampedMoveAssistRadius * ClampedMoveAssistRadius * (3 - ClampedMoveAssistRadius * 2)
+local _ = function(p1: number): number
+	return p1 * p1 * (3 - p1 * 2)
 end
 
 local function computeAimPoint(Frame: Frame, Vector, X, X1)
@@ -29,83 +26,86 @@ local function computeAimPoint(Frame: Frame, Vector, X, X1)
 	local NewAbsoluteSize = AbsoluteSize + Vector2.new(X1, X1)
 	local _Vector2 = Vector2.new(math.clamp(Vector.X, AbsolutePositionDelta.X, AbsolutePositionDelta.X + NewAbsoluteSize.X), (math.clamp(Vector.Y, AbsolutePositionDelta.Y, AbsolutePositionDelta.Y + NewAbsoluteSize.Y)))
 	local NewAbsolutePosition = AbsolutePosition + AbsoluteSize / 2
-	local ClampedX1 = math.clamp(1 - math.max(AbsoluteSize.X, AbsoluteSize.Y) / X1 / 0.5, 0, 1)
+	local ClampedValue = math.clamp(1 - math.max(AbsoluteSize.X, AbsoluteSize.Y) / X1 / 0.5, 0, 1)
 	
-	return _Vector2:Lerp(NewAbsolutePosition, ClampedX1), (Vector2.new(math.clamp(Vector.X, AbsolutePosition.X, AbsolutePosition.X + AbsoluteSize.X), (math.clamp(Vector.Y, AbsolutePosition.Y, AbsolutePosition.Y + AbsoluteSize.Y))):Lerp(NewAbsolutePosition, ClampedX1))
+	return _Vector2:Lerp(NewAbsolutePosition, ClampedValue), (Vector2.new(math.clamp(Vector.X, AbsolutePosition.X, AbsolutePosition.X + AbsoluteSize.X), (math.clamp(Vector.Y, AbsolutePosition.Y, AbsolutePosition.Y + AbsoluteSize.Y))):Lerp(NewAbsolutePosition, ClampedValue))
 end
 
-local function scoreCandidate(Frame: Frame, CursorPosition, Vector, CursorRadius, A)
-	-- upvalues: computeAimPoint (copy), PropertiesModule (copy), normalizeSafe (copy), smoothStep (copy)
+local function scoreCandidate(Frame: Frame, CursorPosition, Vector, CursorRadius, p1)
+	-- upvalues: computeAimPoint (copy), PropertiesModule (copy)
 	local AbsoluteSize = Frame.AbsoluteSize
-	local XRatio = (AbsoluteSize.X * math.abs(Vector.Y) + AbsoluteSize.Y * math.abs(Vector.X)) / A
+	local XRatio = (AbsoluteSize.X * math.abs(Vector.Y) + AbsoluteSize.Y * math.abs(Vector.X)) / p1
 	
 	if XRatio >= 1 then
 		return nil
 	end
-	local ClampedXRatio = math.clamp(1 - XRatio ^ 2, 0, 1)
-	local AimPoint, AimPoint2 = computeAimPoint(Frame, CursorPosition, CursorRadius, A)
+	local ClampedValue = math.clamp(1 - XRatio ^ 2, 0, 1)
+	local AimPoint, AimPoint2 = computeAimPoint(Frame, CursorPosition, CursorRadius, p1)
 	local AimPointDelta = AimPoint - CursorPosition
 	local Magnitude = AimPointDelta.Magnitude
-	local NormalizeSafeResult = normalizeSafe(AimPointDelta)
-	local DotProduct: number = Vector:Dot(NormalizeSafeResult)
+	local Magnitude1: number = AimPointDelta.Magnitude
+	local AimPointDeltaRatio = if Magnitude1 > 0.00001 then AimPointDelta / Magnitude1 else Vector2.zero
+	local DotProduct: number = Vector:Dot(AimPointDeltaRatio)
 	local IsDotProductAbove: boolean = Magnitude < PropertiesModule.MoveAssistRadius and DotProduct > 0.25
 	local Influence = 0
 	
 	if IsDotProductAbove then
-		local ClampedMagnitude = math.clamp(1 - Magnitude / PropertiesModule.MoveAssistRadius, 0, 1)
-		Influence = smoothStep(ClampedMagnitude) * DotProduct * ClampedXRatio
+		local ClampedValue1 = math.clamp(1 - Magnitude / PropertiesModule.MoveAssistRadius, 0, 1)
+		Influence = ClampedValue1 * ClampedValue1 * (3 - ClampedValue1 * 2) * DotProduct * ClampedValue
 	end
 	return {
 		scored = IsDotProductAbove,
 		influence = Influence,
-		dirToButton = NormalizeSafeResult,
+		dirToButton = AimPointDeltaRatio,
 		distance = Magnitude,
 		dot = DotProduct,
 		aimPoint = AimPoint2
 	}
 end
 
-local function computeAssistStrength(BestInfluence: number, A: number, Dot: number, Distance, IsAssistTargetMatch, ClampedStrengthMultiplier, ClampedValue)
+local function computeAssistStrength(BestInfluence: number, p1: number, Dot: number, Distance, IsAssistTargetMatch, ClampedValue, ClampedValue1)
 	-- upvalues: ScaledCursorRadius (copy)
-	local BestInfluenceRatio = if BestInfluence > 0 then (BestInfluence - A) / BestInfluence else 0
-	local B: number = if IsAssistTargetMatch then 0.08 else 0.15
-	local ClampedBestInfluenceRatio = math.clamp((BestInfluenceRatio - B) / (0.4 - B), 0, 1)
-	local ClampedDot = math.clamp((Dot - 0.25) / 0.75, 0, 1)
-	local ClampedDistance = math.clamp(Distance / ScaledCursorRadius, 0, 1)
+	local BestInfluenceRatio = if BestInfluence > 0 then (BestInfluence - p1) / BestInfluence else 0
+	local v1: number = if IsAssistTargetMatch then 0.08 else 0.15
+	local ClampedValue2 = math.clamp((BestInfluenceRatio - v1) / (0.4 - v1), 0, 1)
+	local ClampedValue3 = math.clamp((Dot - 0.25) / 0.75, 0, 1)
+	local ClampedValue4 = math.clamp(Distance / ScaledCursorRadius, 0, 1)
 	
 	return {
-		assistStrength = math.clamp(ClampedStrengthMultiplier * ClampedValue * ClampedBestInfluenceRatio * ClampedDot * ClampedDistance, 0, 1),
+		assistStrength = math.clamp(ClampedValue * ClampedValue1 * ClampedValue2 * ClampedValue3 * ClampedValue4, 0, 1),
 		confidence = BestInfluenceRatio,
-		confidenceStrength = ClampedBestInfluenceRatio,
-		inputFollowStrength = ClampedDot,
-		arrivalFactor = ClampedDistance
+		confidenceStrength = ClampedValue2,
+		inputFollowStrength = ClampedValue3,
+		arrivalFactor = ClampedValue4
 	}
 end
 
-local Module = {}
-Module.__index = Module
+local MoveAssistController = {}
+MoveAssistController.__index = MoveAssistController
 
-function Module.new()
-	-- upvalues: Module (copy), FFlagEnableVirtualCursorDebugging (copy)
-	local Meta = setmetatable({ _assistTarget = nil, _debugSnapshot = nil }, Module)
+function MoveAssistController.new()
+	-- upvalues: MoveAssistController (copy), FFlagEnableVirtualCursorDebugging (copy)
+	local self = setmetatable({ _assistTarget = nil, _debugSnapshot = nil }, MoveAssistController)
 	
 	if FFlagEnableVirtualCursorDebugging then
 		print("[VirtualCursor] MoveAssistController created")
 	end
-	return Meta
+	return self
 end
 
-function Module:applyMoveAssist(Offset, _debugSnapshot)
-	-- upvalues: FFlagEnableVirtualCursorDebugging (copy), PropertiesModule (copy), FFlagVirtualCursorMoveAssistIntentRamp (copy), MoveAssistMinInputMagnitude (copy), scoreCandidate (copy), computeAssistStrength (copy), normalizeSafe (copy)
+function MoveAssistController:applyMoveAssist(Offset, _debugSnapshot)
+	-- upvalues: FFlagEnableVirtualCursorDebugging (copy), PropertiesModule (copy), FFlagVirtualCursorMoveAssistIntentRamp (copy), MoveAssistMinInputMagnitude (copy), scoreCandidate (copy), computeAssistStrength (copy)
 	local CursorPosition = _debugSnapshot.cursorPosition
 	local Candidates = _debugSnapshot.candidates
-	local ClampedStrengthMultiplier = math.clamp(_debugSnapshot.strengthMultiplier, 0, 1)
+	local ClampedValue = math.clamp(_debugSnapshot.strengthMultiplier, 0, 1)
 	local List = nil
 	
 	if FFlagEnableVirtualCursorDebugging then
 		local Candidates1 = {}
 		List = Candidates1
-		local NormalizeSafeResult = normalizeSafe(Offset)
+		local Magnitude: number = Offset.Magnitude
+		local OffsetRatio = if Magnitude > 0.00001 then Offset / Magnitude else Vector2.zero
+		local Magnitude1: number = Offset.Magnitude
 		self._debugSnapshot = {
 			active = false,
 			committed = nil,
@@ -118,14 +118,14 @@ function Module:applyMoveAssist(Offset, _debugSnapshot)
 			bestInfluence = 0,
 			cursorPosition = CursorPosition,
 			radius = PropertiesModule.MoveAssistRadius,
-			inputDir = NormalizeSafeResult,
-			finalDir = normalizeSafe(Offset),
+			inputDir = OffsetRatio,
+			finalDir = if Magnitude1 > 0.00001 then Offset / Magnitude1 else Vector2.zero,
 			inputMagnitude = Offset.Magnitude,
 			candidates = Candidates1,
-			masterGain = ClampedStrengthMultiplier
+			masterGain = ClampedValue
 		}
 	end
-	if ClampedStrengthMultiplier <= 0 or not Candidates or #Candidates == 0 then
+	if ClampedValue <= 0 or not Candidates or #Candidates == 0 then
 		self._assistTarget = nil
 		
 		return Offset
@@ -137,11 +137,11 @@ function Module:applyMoveAssist(Offset, _debugSnapshot)
 		
 		return Vector2.zero
 	end
-	local ClampedMagnitude = nil
+	local ClampedValue1 = nil
 	if FFlagVirtualCursorMoveAssistIntentRamp then
-		ClampedMagnitude = math.clamp((Magnitude - MoveAssistMinInputMagnitude) / (0.7 - MoveAssistMinInputMagnitude), 0, 1)
+		ClampedValue1 = math.clamp((Magnitude - MoveAssistMinInputMagnitude) / (0.7 - MoveAssistMinInputMagnitude), 0, 1)
 		
-		if ClampedMagnitude <= 0 then
+		if ClampedValue1 <= 0 then
 			self._assistTarget = nil
 			
 			return Offset
@@ -152,60 +152,60 @@ function Module:applyMoveAssist(Offset, _debugSnapshot)
 			
 			return Offset
 		end
-		ClampedMagnitude = 1
+		ClampedValue1 = 1
 	end
 	local CursorRadius: number = PropertiesModule.CursorRadius
 	local ScaledCursorRadius = CursorRadius * 2
 	local OffsetRatio = Offset / Magnitude
 	local BestInfluence = 0
-	local BestBestInfluence = 0
+	local v1 = 0
 	local ZeroVector = Vector2.zero
 	local Distance = 0
 	local Dot = 0
 	local Committed = nil
-	local BestMatch = nil
+	local v2 = nil
 	
-	for _, Candidate in Candidates do
-		local v1 = nil
+	for _, candidate in Candidates do
+		local v3 = nil
 		
 		if List then
-			local Data = {
+			local config = {
 				influence = 0,
 				aimPoint = nil,
 				state = "skipped",
-				position = Candidate.AbsolutePosition,
-				size = Candidate.AbsoluteSize
+				position = candidate.AbsolutePosition,
+				size = candidate.AbsoluteSize
 			}
-			v1 = Data
-			table.insert(List, Data)
+			v3 = config
+			table.insert(List, config)
 		end
-		local ScoreCandidateResult = scoreCandidate(Candidate, CursorPosition, OffsetRatio, CursorRadius, ScaledCursorRadius)
+		local ScoreCandidateResult = scoreCandidate(candidate, CursorPosition, OffsetRatio, CursorRadius, ScaledCursorRadius)
 		
 		if ScoreCandidateResult then
-			if v1 then
-				v1.aimPoint = ScoreCandidateResult.aimPoint
+			if v3 then
+				v3.aimPoint = ScoreCandidateResult.aimPoint
 				
 				if ScoreCandidateResult.scored then
-					v1.influence = ScoreCandidateResult.influence
-					v1.state = "scored"
+					v3.influence = ScoreCandidateResult.influence
+					v3.state = "scored"
 				end
 			end
 			if ScoreCandidateResult.scored then
 				local Influence = ScoreCandidateResult.influence
 				
-				if self._assistTarget ~= nil and Candidate == self._assistTarget then
+				if self._assistTarget ~= nil and candidate == self._assistTarget then
 					Influence *= 1.25
 				end
 				if BestInfluence < Influence then
-					BestBestInfluence = BestInfluence
+					v1 = BestInfluence
 					BestInfluence = Influence
 					ZeroVector = ScoreCandidateResult.dirToButton
 					Distance = ScoreCandidateResult.distance
 					Dot = ScoreCandidateResult.dot
-					Committed = Candidate
-					BestMatch = v1
-				elseif BestBestInfluence < Influence then
-					BestBestInfluence = Influence
+					Committed = candidate
+					v2 = v3
+				elseif v1 < Influence then
+					v1 = Influence
 				end
 			end
 		end
@@ -222,7 +222,7 @@ function Module:applyMoveAssist(Offset, _debugSnapshot)
 		
 		return Offset
 	end
-	local AssistStrength = computeAssistStrength(BestInfluence, BestBestInfluence, Dot, Distance, IsCommittedMatch, ClampedStrengthMultiplier, ClampedMagnitude)
+	local AssistStrength = computeAssistStrength(BestInfluence, v1, Dot, Distance, IsCommittedMatch, ClampedValue, ClampedValue1)
 	
 	if AssistStrength.assistStrength <= 0 then
 		self._assistTarget = nil
@@ -231,23 +231,24 @@ function Module:applyMoveAssist(Offset, _debugSnapshot)
 	end
 	self._assistTarget = Committed
 	local Interpolated = OffsetRatio:Lerp(ZeroVector, AssistStrength.assistStrength)
-	local NormalizeSafeResult = normalizeSafe(Interpolated)
+	local Magnitude1: number = Interpolated.Magnitude
+	local InterpolatedRatio = if Magnitude1 > 0.00001 then Interpolated / Magnitude1 else Vector2.zero
 	
-	if NormalizeSafeResult == Vector2.zero then
+	if InterpolatedRatio == Vector2.zero then
 		return Offset
 	end
-	local ScaledNormalizeSafeResult = NormalizeSafeResult * Magnitude
+	local ScaledInterpolatedRatio = InterpolatedRatio * Magnitude
 	
 	if FFlagEnableVirtualCursorDebugging then
-		if (ScaledNormalizeSafeResult - Offset).Magnitude > 0 then
-			print("Move input adjusted from", Offset, "to", ScaledNormalizeSafeResult)
+		if (ScaledInterpolatedRatio - Offset).Magnitude > 0 then
+			print("Move input adjusted from", Offset, "to", ScaledInterpolatedRatio)
 		end
 		local DebugSnapshot = self._debugSnapshot
 		
 		if DebugSnapshot then
 			DebugSnapshot.active = true
-			DebugSnapshot.finalDir = NormalizeSafeResult
-			DebugSnapshot.intentFactor = ClampedMagnitude
+			DebugSnapshot.finalDir = InterpolatedRatio
+			DebugSnapshot.intentFactor = ClampedValue1
 			DebugSnapshot.confidence = AssistStrength.confidence
 			DebugSnapshot.confidenceStrength = AssistStrength.confidenceStrength
 			DebugSnapshot.inputFollowStrength = AssistStrength.inputFollowStrength
@@ -256,15 +257,15 @@ function Module:applyMoveAssist(Offset, _debugSnapshot)
 			DebugSnapshot.bestInfluence = BestInfluence
 			DebugSnapshot.committed = Committed
 		end
-		if BestMatch then
-			BestMatch.state = "committed"
+		if v2 then
+			v2.state = "committed"
 		end
 	end
-	return ScaledNormalizeSafeResult
+	return ScaledInterpolatedRatio
 end
 
-function Module:clearDebugSnapshot()
+function MoveAssistController:clearDebugSnapshot()
 	self._debugSnapshot = nil
 end
 
-return Module
+return MoveAssistController

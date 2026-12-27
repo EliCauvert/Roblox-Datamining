@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local DiscoveryAnalytics = script:FindFirstAncestor("DiscoveryAnalytics")
+﻿local DiscoveryAnalytics = script:FindFirstAncestor("DiscoveryAnalytics")
 local Parent = DiscoveryAnalytics.Parent
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local TModule = require(Parent.t)
@@ -15,7 +12,7 @@ local StrictInterfaceResult = TModule.strictInterface({
 	sortIndex = TModule.number,
 	sortEntryIndex = TModule.optional(TModule.number)
 })
-local Data = {
+local config = {
 	eventName = "GameAttributionError",
 	description = "Tracks failures to resolve game attribution errors",
 	backends = {
@@ -27,13 +24,13 @@ local Data = {
 }
 
 return function(p1, p2)
-	-- upvalues: StrictInterfaceResult (copy), ReportWarningModule (copy), LoggingProtocolModule (copy), Data (copy)
+	-- upvalues: StrictInterfaceResult (copy), ReportWarningModule (copy), LoggingProtocolModule (copy), config (copy)
 	local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(p2)
 	
 	if not StrictInterfaceResultResult then
 		ReportWarningModule(LoggingProtocolModule.default, "EventLogging", StrictInterfaceResultResult2)
 	end
-	LoggingProtocolModule.default:logRobloxTelemetryEvent(Data, {
+	LoggingProtocolModule.default:logRobloxTelemetryEvent(config, {
 		Enum.TelemetryStandardizedField.AddSessionInfo,
 		Enum.TelemetryStandardizedField.AddOsInfo
 	}, p2, p1)

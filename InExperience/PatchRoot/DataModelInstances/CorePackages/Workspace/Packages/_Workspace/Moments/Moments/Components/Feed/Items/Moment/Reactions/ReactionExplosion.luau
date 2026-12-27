@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local ReactModule = require(Parent.React)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local Reaction = MomentsCommonModule.Components.Reaction
@@ -63,20 +60,17 @@ return ReactModule.memo(function(p1)
 	end, { p1.particleCount })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult (copy), ReactionExplosionMathModule (upval)
-		local T = {}
+		local t = {}
 		
 		for i = 1, UseMemoResult do
-			local NewI = (i - 1) * (math.tau / UseMemoResult) + (math.random() - 0.5) * ReactionExplosionMathModule.ANGLE_JITTER
-			local ScaledMaxReach = ReactionExplosionMathModule.MAX_REACH * (ReactionExplosionMathModule.REACH_MIN_FACTOR + math.random() * ReactionExplosionMathModule.REACH_RANGE)
-			local A: number = if math.random() < 0.5 then -1 else 1
-			T[i] = {
-				angle = NewI,
-				reach = ScaledMaxReach,
-				spin = (ReactionExplosionMathModule.SPIN_MIN + math.random() * ReactionExplosionMathModule.SPIN_RANGE) * A,
+			t[i] = {
+				angle = (i - 1) * (6.283185307179586 / UseMemoResult) + (math.random() - 0.5) * ReactionExplosionMathModule.ANGLE_JITTER,
+				reach = ReactionExplosionMathModule.MAX_REACH * (ReactionExplosionMathModule.REACH_MIN_FACTOR + math.random() * ReactionExplosionMathModule.REACH_RANGE),
+				spin = (ReactionExplosionMathModule.SPIN_MIN + math.random() * ReactionExplosionMathModule.SPIN_RANGE) * (if math.random() < 0.5 then -1 else 1),
 				sizeScale = ReactionExplosionMathModule.SIZE_MIN + math.random() * ReactionExplosionMathModule.SIZE_RANGE
 			}
 		end
-		return T
+		return t
 	end, { UseMemoResult })
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseRefResult = ReactModule.useRef(p1.onComplete)
@@ -91,10 +85,10 @@ return ReactModule.memo(function(p1)
 			if v1 == nil then
 				v1 = p2
 			end
-			local ClampedDuration = math.clamp((p2 - v1) / ReactionExplosionMathModule.DURATION, 0, 1)
-			UseBindingResult2(ClampedDuration)
+			local ClampedValue = math.clamp((p2 - v1) / ReactionExplosionMathModule.DURATION, 0, 1)
+			UseBindingResult2(ClampedValue)
 			
-			if ClampedDuration >= 1 and not Flag then
+			if ClampedValue >= 1 and not Flag then
 				Flag = true
 				Callback()
 				local CurrentFunction: () -> () = UseRefResult.current

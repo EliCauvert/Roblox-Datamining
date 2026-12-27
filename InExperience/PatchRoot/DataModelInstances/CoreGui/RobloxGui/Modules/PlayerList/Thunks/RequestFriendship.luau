@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -22,6 +19,8 @@ return function(Player, p1)
 				
 				if Player.Parent == Players then
 					LocalPlayer:RequestFriendship(Player)
+					
+					return
 				end
 			else
 				local FriendCountAsync: number = FriendingUtilityModule:GetFriendCountAsync(Player.UserId)
@@ -34,6 +33,8 @@ return function(Player, p1)
 					
 					if Player.Parent == Players then
 						LocalPlayer:RequestFriendship(Player)
+						
+						return
 					end
 				elseif FriendCountAsync1 >= 200 then
 					SendNotificationInfo:Fire({
@@ -41,6 +42,8 @@ return function(Player, p1)
 						Duration = 5,
 						Title = if p1 then "Cannot accept friend request" else "Cannot send friend request"
 					})
+					
+					return
 				else
 					if FriendCountAsync >= 200 then
 						SendNotificationInfo:Fire({

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local ResponsiveModule = require(Parent.Responsive)
 local AutocompleteModule = require(Parent.ChatUIPrimitives.Autocomplete)
@@ -18,38 +15,35 @@ return function(p1)
 	local DisabledOverlay = p1.disabledOverlay
 	local OnSend = p1.onSend
 	local WindowName = p1.windowName
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: CanChat (copy), DisabledOverlay (copy)
-		return {
-			canSend = CanChat,
-			upsell = if CanChat then nil else DisabledOverlay
-		}
-	end, { CanChat, DisabledOverlay })
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: SendMessageDraftModule (upval), TargetChannel (copy), CanChatFreely (copy), OnSend (copy)
-		return {
-			sendMessageDraft = function(p2)
-				-- upvalues: SendMessageDraftModule (upval), TargetChannel (upval), CanChatFreely (upval), OnSend (upval)
-				SendMessageDraftModule(p2, TargetChannel, CanChatFreely, OnSend)
-			end
-		}
-	end, { OnSend, TargetChannel, CanChatFreely })
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: AutocompleteModule (upval)
-		return {
-			sources = {
-				AutocompleteModule.BuiltIn.Emoji({ id = "textChannelWindowEmoji" })
-			}
-		}
-	end, {})
 	local IsUsePreferredInputResultMatch: boolean = if FFlagExpChatTextChannelWindowDictationHandsFreeModule then ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional else false
 	local NoIsUsePreferredInputResultMatch: boolean = FFlagExpChatTextChannelWindowDictationHandsFreeModule and not IsUsePreferredInputResultMatch
 	
 	return {
 		maximumCharacterLimit = 200,
-		chatAvailability = UseMemoResult,
-		messageDelivery = UseMemoResult1,
-		autocomplete = UseMemoResult2,
+		chatAvailability = ReactModule.useMemo(function()
+			-- upvalues: CanChat (copy), DisabledOverlay (copy)
+			return {
+				canSend = CanChat,
+				upsell = if CanChat then nil else DisabledOverlay
+			}
+		end, { CanChat, DisabledOverlay }),
+		messageDelivery = ReactModule.useMemo(function()
+			-- upvalues: SendMessageDraftModule (upval), TargetChannel (copy), CanChatFreely (copy), OnSend (copy)
+			return {
+				sendMessageDraft = function(p2)
+					-- upvalues: SendMessageDraftModule (upval), TargetChannel (upval), CanChatFreely (upval), OnSend (upval)
+					SendMessageDraftModule(p2, TargetChannel, CanChatFreely, OnSend)
+				end
+			}
+		end, { OnSend, TargetChannel, CanChatFreely }),
+		autocomplete = ReactModule.useMemo(function()
+			-- upvalues: AutocompleteModule (upval)
+			return {
+				sources = {
+					AutocompleteModule.BuiltIn.Emoji({ id = "textChannelWindowEmoji" })
+				}
+			}
+		end, {}),
 		expressionTray = p1.expressionTray,
 		dictation = ReactModule.useMemo(function()
 			-- upvalues: WindowName (copy), LoggerModule (upval), NoIsUsePreferredInputResultMatch (copy)

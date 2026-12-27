@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
 local Url = require(Parent.Http).Url
@@ -12,15 +9,15 @@ local Text = Url.THUMBNAILS_URL .. "v1/batch"
 
 return function(AssetId, p1)
 	-- upvalues: Debug (copy), PromiseModule (copy), FetchFunction (copy), Text (copy), AsPromiseFunction (copy)
-	local p2 = p1 or "420x420"
+	local P1 = p1 or "420x420"
 	Debug.log("info", "thumbnail_url polling", { assetId = AssetId })
 	
 	return PromiseModule.new(function(Callback1, Callback)
-		-- upvalues: FetchFunction (upval), Text (upval), AssetId (copy), p2 (copy), AsPromiseFunction (upval), Debug (upval)
+		-- upvalues: FetchFunction (upval), Text (upval), AssetId (copy), P1 (copy), AsPromiseFunction (upval), Debug (upval)
 		local Count = 0
 		
-		local function poll(A)
-			-- upvalues: FetchFunction (upval), Text (upval), AssetId (upval), p2 (upval), AsPromiseFunction (upval), Callback (copy), Debug (upval), Callback1 (copy), Count (ref), poll (copy)
+		local function poll(p2)
+			-- upvalues: FetchFunction (upval), Text (upval), AssetId (upval), P1 (upval), AsPromiseFunction (upval), Callback (copy), Debug (upval), Callback1 (copy), Count (ref), poll (copy)
 			AsPromiseFunction((FetchFunction({
 				method = "POST",
 				analyticsKey = "build-experience.get-thumbnail-url",
@@ -30,14 +27,14 @@ return function(AssetId, p1)
 						type = "Asset",
 						format = "Png",
 						targetId = AssetId,
-						size = p2
+						size = P1
 					}
 				},
 				decode = function(p3)
 					return p3
 				end
 			}))):andThen(function(Result)
-				-- upvalues: Callback (upval), Debug (upval), AssetId (upval), Callback1 (upval), Count (upval), poll (upval), A (copy)
+				-- upvalues: Callback (upval), Debug (upval), AssetId (upval), Callback1 (upval), Count (upval), poll (upval), p2 (copy)
 				local Data = Result and Result.data
 				
 				if not Data or #Data == 0 then
@@ -59,22 +56,30 @@ return function(AssetId, p1)
 					if Count >= 5 then
 						Debug.log("warn", "thumbnail_url in_review timeout", { assetId = AssetId })
 						Callback1({ status = "in_review", assetId = AssetId })
+						
+						return
 					else
 						task.delay(2, function()
-							-- upvalues: poll (upval), A (upval)
-							poll(A + 1)
+							-- upvalues: poll (upval), p2 (upval)
+							poll(p2 + 1)
 						end)
+						
+						return
 					end
 				elseif Entry.state ~= "Pending" then
 					Callback(`Thumbnail failed: {Entry.state}`)
+					
+					return
 				else
-					if A >= 15 then
+					if p2 >= 15 then
 						Debug.log("warn", "thumbnail_url timed out", { assetId = AssetId })
 						Callback("Thumbnail generation timed out")
+						
+						return
 					else
 						task.delay(2, function()
-							-- upvalues: poll (upval), A (upval)
-							poll(A + 1)
+							-- upvalues: poll (upval), p2 (upval)
+							poll(p2 + 1)
 						end)
 					end
 				end

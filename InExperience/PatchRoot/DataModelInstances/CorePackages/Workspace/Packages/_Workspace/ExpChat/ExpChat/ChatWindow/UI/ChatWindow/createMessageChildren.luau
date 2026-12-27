@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local Dictionary = require(Parent.llama).Dictionary
@@ -12,11 +9,11 @@ local EnableInExpChatRewriteEngineFeature = game:GetEngineFeature("EnableInExpCh
 local FFlagExpChatRewriteInlineModule = require(ExpChat.Flags.FFlagExpChatRewriteInline)
 local FFlagExpChatRenderHistoricalMessagesModule = require(ExpChat.Flags.FFlagExpChatRenderHistoricalMessages)
 
-local function getHistoricalCount(List): number
+local function _(List): number
 	local Count = 0
 	
-	for _, Value in ipairs(List) do
-		if not Value.isHistorical then break end
+	for _, value in ipairs(List) do
+		if not value.isHistorical then break end
 		Count += 1
 	end
 	return Count
@@ -37,8 +34,8 @@ return function(p1)
 	if FFlagExpChatRenderHistoricalMessagesModule then
 		Count = 0
 		
-		for _, Message in ipairs(Messages) do
-			if not Message.isHistorical then break end
+		for _, message in ipairs(Messages) do
+			if not message.isHistorical then break end
 			Count += 1
 		end
 	else

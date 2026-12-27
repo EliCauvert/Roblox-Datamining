@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Text = FoundationModule.Text
@@ -11,7 +8,7 @@ local ItemCardIconModule = require(script.Parent.ItemCardIcon)
 return function(Frame)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Text (copy), ItemCardIconModule (copy)
 	local UseTokensResult = UseTokensFunction()
-	local ItemCardBadgeInfo = {
+	local Elements = {
 		ItemCardBadgeCornerRadius = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
 		Border = if Frame.displayBorder then ReactModule.createElement("UIStroke", {
 			Color = UseTokensResult.Color.Stroke.Default.Color3,
@@ -33,15 +30,15 @@ return function(Frame)
 		})
 	}
 	
-	for LayoutOrder, Value in Frame.content do
-		if Value.type ~= "text" then
-			ItemCardBadgeInfo[Value.icon .. tostring(LayoutOrder)] = ReactModule.createElement(ItemCardIconModule, { icon = Value.icon, LayoutOrder = LayoutOrder })
-		elseif Value.text ~= "" then
-			ItemCardBadgeInfo[Value.text .. tostring(LayoutOrder)] = ReactModule.createElement(Text, {
+	for LayoutOrder, value in Frame.content do
+		if value.type ~= "text" then
+			Elements[value.icon .. tostring(LayoutOrder)] = ReactModule.createElement(ItemCardIconModule, { icon = value.icon, LayoutOrder = LayoutOrder })
+		elseif value.text ~= "" then
+			Elements[value.text .. tostring(LayoutOrder)] = ReactModule.createElement(Text, {
 				textStyle = UseTokensResult.Color.Content.Emphasis,
 				fontStyle = UseTokensResult.Typography.TitleSmall,
 				LayoutOrder = LayoutOrder,
-				Text = Value.text,
+				Text = value.text,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				Size = UDim2.fromScale(0, 0),
 				AutomaticSize = Enum.AutomaticSize.XY,
@@ -56,5 +53,5 @@ return function(Frame)
 		LayoutOrder = Frame.LayoutOrder,
 		Size = UDim2.fromScale(0, 0),
 		AutomaticSize = Enum.AutomaticSize.XY
-	}, ItemCardBadgeInfo)
+	}, Elements)
 end

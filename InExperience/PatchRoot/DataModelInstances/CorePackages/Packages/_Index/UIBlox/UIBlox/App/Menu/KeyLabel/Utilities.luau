@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -13,9 +10,9 @@ local GetTextSizeModule = require(Parent3.Core.Text.GetTextSize)
 local GetFontFromFontStyleModule = require(Parent3.Core.Text.GetFontFromFontStyle)
 local PlatformIconMapModule = require(Parent1.platformIconMap)
 local UserInputService = game:GetService("UserInputService")
-local DirectionalGamepadIcons = PlatformIconMapModule.DIRECTIONAL_GAMEPAD_ICONS
-local GamepadIcons = PlatformIconMapModule.GAMEPAD_ICONS
-local Map = {
+local DIRECTIONALGAMEPADICONS = PlatformIconMapModule.DIRECTIONAL_GAMEPAD_ICONS
+local GAMEPADICONS = PlatformIconMapModule.GAMEPAD_ICONS
+local config = {
 	[Enum.KeyCode.Escape] = "Esc",
 	[Enum.KeyCode.Print] = "Prt Sc",
 	[Enum.KeyCode.ScrollLock] = "Sc Lock",
@@ -42,20 +39,20 @@ local Map = {
 }
 
 local function getKeyCodeContent(KeyCode)
-	-- upvalues: DirectionalGamepadIcons (copy), GamepadIcons (copy), UserInputService (copy), Map (copy)
+	-- upvalues: DIRECTIONALGAMEPADICONS (copy), GAMEPADICONS (copy), UserInputService (copy), config (copy)
 	if type(KeyCode) == "table" then
 		return {
 			inputType = "gamepad",
-			content = DirectionalGamepadIcons[KeyCode.key][KeyCode.axis]
+			content = DIRECTIONALGAMEPADICONS[KeyCode.key][KeyCode.axis]
 		}
-	elseif GamepadIcons[KeyCode] then
-		return { inputType = "gamepad", content = GamepadIcons[KeyCode] }
+	elseif GAMEPADICONS[KeyCode] then
+		return { inputType = "gamepad", content = GAMEPADICONS[KeyCode] }
 	else
 		local StringForKeyCode = UserInputService:GetStringForKeyCode(KeyCode)
 		
 		return {
 			inputType = "keyboard",
-			content = Map[KeyCode] or (if StringForKeyCode == "" then KeyCode.Name else StringForKeyCode)
+			content = config[KeyCode] or (if StringForKeyCode == "" then KeyCode.Name else StringForKeyCode)
 		}
 	end
 end
@@ -74,10 +71,12 @@ local function getWidthFromContent(KeyCodeContent, p1)
 		return ConstantsModule.PREFERRED_WIDTH
 	elseif KeyCodeContent.inputType ~= "gamepad" then
 		assert(false, string.format("Unreachable: Invalid inputType value: %q", KeyCodeContent.inputType))
-	else
-		local DefaultGamepadIconSize = if typeof(KeyCodeContent.content) == "string" then ConstantsModule.DEFAULT_GAMEPAD_ICON_SIZE else KeyCodeContent.content.ImageRectSize
 		
-		return DefaultGamepadIconSize.X * ConstantsModule.HEIGHT / DefaultGamepadIconSize.Y
+		return
+	else
+		local DEFAULTGAMEPADICONSIZE = if typeof(KeyCodeContent.content) == "string" then ConstantsModule.DEFAULT_GAMEPAD_ICON_SIZE else KeyCodeContent.content.ImageRectSize
+		
+		return DEFAULTGAMEPADICONSIZE.X * ConstantsModule.HEIGHT / DEFAULTGAMEPADICONSIZE.Y
 	end
 end
 

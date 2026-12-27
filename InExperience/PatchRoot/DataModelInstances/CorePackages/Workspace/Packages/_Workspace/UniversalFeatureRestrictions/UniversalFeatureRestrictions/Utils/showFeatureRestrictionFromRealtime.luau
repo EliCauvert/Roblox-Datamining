@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local UniversalFeatureRestrictions = script:FindFirstAncestor("UniversalFeatureRestrictions")
-local Parent = UniversalFeatureRestrictions.Parent
+﻿local UniversalFeatureRestrictions = script:FindFirstAncestor("UniversalFeatureRestrictions")
 local _ = require(UniversalFeatureRestrictions.Common.AbuseVector)
-local _ = require(Parent.ModerationCommon.Types)
+local _ = require(UniversalFeatureRestrictions.Parent.ModerationCommon.Types)
 local ShowFeatureRestrictionModule = require(UniversalFeatureRestrictions.Utils.showFeatureRestriction)
 local ShowFeatureRestrictionDirectModule = require(UniversalFeatureRestrictions.Utils.showFeatureRestrictionDirect)
 
-local function hasContent(Body): boolean --[[ Line: 30 | Recovered 3 calls inlined by the compiler ]]
-	return type(Body) == "string" and Body ~= ""
+local function _(p1): boolean
+	return type(p1) == "string" and p1 ~= ""
 end
 
 local function buildEndDate(p1)
@@ -60,17 +56,17 @@ local function buildModerationDetail(ModerationDetail, EndDate, Duration)
 end
 
 return function(p1, ModerationDetail, p2)
-	-- upvalues: ShowFeatureRestrictionModule (copy), buildEndDate (copy), ShowFeatureRestrictionDirectModule (copy), buildModerationDetail (copy), hasContent (copy)
+	-- upvalues: ShowFeatureRestrictionModule (copy), buildEndDate (copy), ShowFeatureRestrictionDirectModule (copy), buildModerationDetail (copy)
 	if not ModerationDetail.acknowledgeable and (ModerationDetail.type == "nudge" or ModerationDetail.type == "timeout") then
 		local DecisionEventId = ModerationDetail.decisionEventId
 		
-		if hasContent(DecisionEventId) then
+		if type(DecisionEventId) == "string" and DecisionEventId ~= "" then
 			local Title = ModerationDetail.title
 			
-			if hasContent(Title) then
+			if type(Title) == "string" and Title ~= "" then
 				local Body = ModerationDetail.body
 				
-				if hasContent(Body) then
+				if type(Body) == "string" and Body ~= "" then
 					local EndDate, EndDate2 = buildEndDate(ModerationDetail)
 					
 					if EndDate == nil or EndDate2 == nil then

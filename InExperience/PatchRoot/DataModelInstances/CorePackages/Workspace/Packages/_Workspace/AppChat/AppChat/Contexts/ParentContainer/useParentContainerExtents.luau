@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
@@ -27,7 +24,9 @@ return function()
 	UseEffectFunction(function()
 		-- upvalues: ParentContainer (copy), UseLayerCollectorResult (copy), FFlagKeepSideSheetOpenBesideMenu (upval), GuiService (upval), ToScreenGuiPositionModule (upval), GetFFlagAppChatInExperienceTabBarAdjustmentModule (upval), IsUseOrientationResultMatch (copy), UseBindingResult2 (copy), UseBindingResult2_1 (copy)
 		if not ParentContainer then
-			return function() end
+			local function Connection2() end
+			
+			return Connection2
 		end
 		local Connection2 = nil
 		local Connection3 = nil

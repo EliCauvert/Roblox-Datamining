@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -65,8 +62,8 @@ return function(p1)
 							
 							return
 						end
-						for _, Value in UseSignalStateResult1 do
-							if Value == p2 then
+						for _, value in UseSignalStateResult1 do
+							if value == p2 then
 								UseShowToastModuleResult({
 									testId = "avatar-workshop-emote-already-assigned-toast",
 									title = AlreadyAssigned

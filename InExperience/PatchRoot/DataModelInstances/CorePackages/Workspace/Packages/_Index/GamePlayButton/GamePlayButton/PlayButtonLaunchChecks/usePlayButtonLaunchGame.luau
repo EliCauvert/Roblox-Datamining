@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
+﻿local GamePlayButton = script:FindFirstAncestor("GamePlayButton")
 local _ = require(GamePlayButton.PlayButtonTypes)
 local Parent = GamePlayButton.Parent
 local ReactModule = require(Parent.React)
@@ -83,7 +80,7 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 		
 		if CloudClientReservation == nil then
 			if FFlagLuaAppEnableStratusStreamingTestOnly then
-				local List = {
+				local list = {
 					{
 						name = AppPage.VideoServer,
 						placeId = if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p1 else p2,
@@ -95,9 +92,13 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 				}
 				
 				if FFlagSignalsNavP3Dispatch then
-					NavigationCommands.to(NavigationCommands.fromLegacyPage(List[#List]))
+					NavigationCommands.to(NavigationCommands.fromLegacyPage(list[#list]))
+					
+					return
 				else
-					UseDispatchResult(NavigateToRouteFunction(List))
+					UseDispatchResult(NavigateToRouteFunction(list))
+					
+					return
 				end
 			else
 				if IsVRAppBuildFunction() then
@@ -115,9 +116,10 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 				if UseSelectorResult and UseSelectorResult.reasonForNotVoteable == ReasonForNotVoteable.PlayGame then
 					UseDispatchResult(ClearUserGameVotesFunction(UniverseId))
 				end
+				return
 			end
 		else
-			local List = {
+			local list = {
 				{
 					name = AppPage.VideoServer,
 					placeId = if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p1 else p2,
@@ -131,9 +133,11 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 			}
 			
 			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.to(NavigationCommands.fromLegacyPage(List[#List]))
+				NavigationCommands.to(NavigationCommands.fromLegacyPage(list[#list]))
+				
+				return
 			else
-				UseDispatchResult(NavigateToRouteFunction(List))
+				UseDispatchResult(NavigateToRouteFunction(list))
 			end
 		end
 	end, {

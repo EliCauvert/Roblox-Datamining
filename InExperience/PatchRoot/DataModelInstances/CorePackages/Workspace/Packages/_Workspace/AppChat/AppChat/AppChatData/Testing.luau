@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local GetConversationMessageListStoreModule = require(AppChat.Stores.GetConversationMessageListStore)
 local GetConversationMessageStoreModule = require(AppChat.Stores.GetConversationMessageStore)
 local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
@@ -41,6 +38,8 @@ return {
 				PortsModule.current = Current
 				clearStores()
 				Restore = nil
+				
+				return
 			end
 		end
 		

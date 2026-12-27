@@ -1,6 +1,3 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-local FFlagAXItemDetailsSduiModule = require(script.Parent.FFlagAXItemDetailsSdui)
+﻿local FFlagAXItemDetailsSduiModule = require(script.Parent.FFlagAXItemDetailsSdui)
 
 return game:DefineFastFlag("AXItemDetailsSduiImpressionsAndExposure", false) and FFlagAXItemDetailsSduiModule

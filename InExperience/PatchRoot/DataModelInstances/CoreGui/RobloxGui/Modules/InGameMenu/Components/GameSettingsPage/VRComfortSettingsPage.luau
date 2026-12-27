@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local RoactRodux = InGameMenuDependenciesModule.RoactRodux
@@ -19,14 +16,14 @@ end
 local VRComfortSettingsPage = Roact.PureComponent:extend("VRComfortSettingsPage")
 VRComfortSettingsPage.validateProps = T.strictInterface({ closeMenu = T.callback, pageTitle = T.string })
 
-local function createLayoutOrderGenerator()
-	local Count = 0
+local function _()
+	local v1 = 0
 	
 	return function(): number
-		-- upvalues: Count (ref)
-		Count += 1
+		-- upvalues: v1 (ref)
+		v1 += 1
 		
-		return Count
+		return v1
 	end
 end
 
@@ -36,22 +33,20 @@ function VRComfortSettingsPage.render(p1)
 		return {}
 	end, function(_)
 		-- upvalues: Roact (upval), PageModule (upval), p1 (copy), ComfortSettingsEntryModule (upval), VRComfortAutoToggleEntryModule (upval)
-		local Count = 0
+		local v1 = 0
 		
 		local function v13(): number
-			-- upvalues: Count (ref)
-			Count += 1
+			-- upvalues: v1 (ref)
+			v1 += 1
 			
-			return Count
+			return v1
 		end
 		
-		local CreateElementFunction = Roact.createElement
-		local Data = {
+		return Roact.createElement(PageModule, {
 			zIndex = 2,
 			pageTitle = p1.props.pageTitle,
 			position = p1.props.position
-		}
-		local Data1 = {
+		}, {
 			Layout = Roact.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				HorizontalAlignment = Enum.HorizontalAlignment.Right,
@@ -78,9 +73,7 @@ function VRComfortSettingsPage.render(p1)
 				checkedValue = false,
 				LayoutOrder = v13()
 			}) else nil
-		}
-		
-		return CreateElementFunction(PageModule, Data, Data1)
+		})
 	end)
 end
 

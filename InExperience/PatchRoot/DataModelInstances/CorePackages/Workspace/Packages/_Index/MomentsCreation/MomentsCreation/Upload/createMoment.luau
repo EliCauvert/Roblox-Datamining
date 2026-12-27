@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local CaptureService = game:GetService("CaptureService")
+﻿local CaptureService = game:GetService("CaptureService")
 local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -18,49 +15,62 @@ local v1 = game
 local CaptureServiceUploadUniverseIdOverrideEngineFeature = game:GetEngineFeature("CaptureServiceUploadUniverseIdOverride")
 game:DefineFastString("MomentsUploadUniverseId", "8357232245")
 
-local function injectUniverseIdOverride(Tbl) --[[ Line: 72 | Recovered 1 call inlined by the compiler ]]
+local function _(Tbl)
 	-- upvalues: v1 (copy)
 	local GameId: number = v1.GameId
 	
-	if GameId ~= nil and GameId > 0 then
-		return Tbl
-	else
+	if GameId == nil or GameId <= 0 then
 		local Copy = table.clone(Tbl)
 		Copy.universeIdOverride = tonumber(game:GetFastString("MomentsUploadUniverseId"))
 		
 		return Copy
+	else
+		return Tbl
 	end
 end
 
-local function makePublishedFields(Capture, p1) --[[ Line: 85 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1, p2)
 	-- upvalues: MakeCreationEventFieldsModule (copy)
-	local CaptureDescriptorFields = MakeCreationEventFieldsModule.makeCaptureDescriptorFields(Capture)
+	local CaptureDescriptorFields = MakeCreationEventFieldsModule.makeCaptureDescriptorFields(p1)
 	
-	for i, Value in MakeCreationEventFieldsModule.makeCreationBaseFields(p1) do
-		CaptureDescriptorFields[i] = Value
+	for i, value in MakeCreationEventFieldsModule.makeCreationBaseFields(p2) do
+		CaptureDescriptorFields[i] = value
 	end
 	return CaptureDescriptorFields
 end
 
-return function(Capture, p2, FeedRegistrationInfo, p3, p4): boolean
-	-- upvalues: CaptureServiceUploadUniverseIdOverrideEngineFeature (copy), v1 (copy), NormalizeMomentMetadataModule (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), MakePostMetadataModule (copy), FFlagMomentsCreationSessionIdModule (copy), FFlagMomentsCreateMomentOutcomeEventsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), CaptureService (copy), injectUniverseIdOverride (copy), makePublishedFields (copy)
-	local InjectUniverseIdOverrideResult = nil
+return function(Capture, Tbl, FeedRegistrationInfo, p3, p4): boolean
+	-- upvalues: CaptureServiceUploadUniverseIdOverrideEngineFeature (copy), v1 (copy), NormalizeMomentMetadataModule (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), MakePostMetadataModule (copy), FFlagMomentsCreationSessionIdModule (copy), FFlagMomentsCreateMomentOutcomeEventsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), CaptureService (copy)
+	local Tbl1 = nil
 	if CaptureServiceUploadUniverseIdOverrideEngineFeature then
-		InjectUniverseIdOverrideResult = injectUniverseIdOverride(p2)
+		local GameId: number = v1.GameId
+		
+		if GameId == nil or GameId <= 0 then
+			local Copy = table.clone(Tbl)
+			Copy.universeIdOverride = tonumber(game:GetFastString("MomentsUploadUniverseId"))
+			Tbl1 = Copy
+		else
+			Tbl1 = Tbl
+		end
 	else
-		InjectUniverseIdOverrideResult = p2
+		Tbl1 = Tbl
 	end
-	local NormalizeMomentMetadataModuleResult = NormalizeMomentMetadataModule(InjectUniverseIdOverrideResult)
+	local NormalizeMomentMetadataModuleResult = NormalizeMomentMetadataModule(Tbl1)
 	local FFlagMomentsUseUploadPostAsync = GetFFlagMomentsUseUploadPostAsyncFunction()
 	local Success = nil
 	local Result = nil
 	
 	if FFlagMomentsUseUploadPostAsync then
-		local PostMetadataModule = MakePostMetadataModule(p2, Capture, if FFlagMomentsCreationSessionIdModule then p3 else nil)
+		local PostMetadataModule = MakePostMetadataModule(Tbl, Capture, if FFlagMomentsCreationSessionIdModule then p3 else nil)
 		
 		if FFlagMomentsCreateMomentOutcomeEventsModule then
 			local EditingFlowMomentPublished = EventNames.EditingFlowMomentPublished
-			FireAnalyticsEventModule(EditingFlowMomentPublished, makePublishedFields(Capture, p3))
+			local CaptureDescriptorFields = MakeCreationEventFieldsModule.makeCaptureDescriptorFields(Capture)
+			
+			for i, value in MakeCreationEventFieldsModule.makeCreationBaseFields(p3) do
+				CaptureDescriptorFields[i] = value
+			end
+			FireAnalyticsEventModule(EditingFlowMomentPublished, CaptureDescriptorFields)
 			Success, Result = pcall(function()
 				-- upvalues: p4 (copy), PostMetadataModule (copy)
 				return (p4 or game:GetService("MomentsService")):CreatePostAsync(PostMetadataModule)
@@ -81,38 +91,43 @@ return function(Capture, p2, FeedRegistrationInfo, p3, p4): boolean
 		if FFlagMomentsCreateMomentOutcomeEventsModule and FFlagMomentsUseUploadPostAsync then
 			local AssetId = if Result == nil then nil else Result.assetId
 			local OperationId = if Result == nil then nil else Result.operationId
-			local Data = {
+			local config = {
 				assetId = if AssetId == nil or AssetId == 0 then nil else tostring(AssetId),
 				localId = tostring(Capture.LocalId),
 				captureType = MakeCreationEventFieldsModule.enumName(Capture.CaptureType)
 			}
 			
 			if FFlagMomentsCreationSessionIdModule and OperationId ~= nil and OperationId ~= "" then
-				Data.correlationId = OperationId
+				config.correlationId = OperationId
 			end
-			for i1, Value1 in MakeCreationEventFieldsModule.makeCreationBaseFields(p3) do
-				Data[i1] = Value1
+			for i2, value2 in MakeCreationEventFieldsModule.makeCreationBaseFields(p3) do
+				config[i2] = value2
 			end
-			FireAnalyticsEventModule(EventNames.EditingFlowMomentPostedToFeed, Data)
+			FireAnalyticsEventModule(EventNames.EditingFlowMomentPostedToFeed, config)
 			
 			return true
 		else
-			FireAnalyticsEventModule(EventNames.EditingFlowMomentPublished, makePublishedFields(Capture, p3))
+			local CaptureDescriptorFields = MakeCreationEventFieldsModule.makeCaptureDescriptorFields(Capture)
+			
+			for i3, value3 in MakeCreationEventFieldsModule.makeCreationBaseFields(p3) do
+				CaptureDescriptorFields[i3] = value3
+			end
+			FireAnalyticsEventModule(EventNames.EditingFlowMomentPublished, CaptureDescriptorFields)
 			
 			return true
 		end
 	else
-		local Data = {
+		local config = {
 			status = "GenericFailure",
 			captureType = MakeCreationEventFieldsModule.enumName(Capture.CaptureType),
 			localId = tostring(Capture.LocalId),
 			error = tostring(Result)
 		}
 		
-		for i, Value in MakeCreationEventFieldsModule.makeCreationBaseFields(p3) do
-			Data[i] = Value
+		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields(p3) do
+			config[i1] = value1
 		end
-		FireAnalyticsEventModule(EventNames.UploadCaptureFailed, Data)
+		FireAnalyticsEventModule(EventNames.UploadCaptureFailed, config)
 		
 		return false
 	end

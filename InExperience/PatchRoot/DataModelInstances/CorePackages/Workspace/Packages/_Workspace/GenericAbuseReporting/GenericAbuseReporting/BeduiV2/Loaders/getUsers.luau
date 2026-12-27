@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
@@ -18,16 +15,16 @@ local function appendRecentlyLeftItems(List, p1, Tbl)
 		return A.username:lower() < B.username:lower()
 	end)
 	
-	for _, Value in ipairs(Copy) do
-		if not p1[tostring(Value.userId)] then
+	for _, value in ipairs(Copy) do
+		if not p1[tostring(value.userId)] then
 			table.insert(List, {
-				leading = { type = AccessoryType.Avatar, userId = Value.userId },
-				id = tostring(Value.userId),
-				label = Value.displayName,
-				description = Value.username,
+				leading = { type = AccessoryType.Avatar, userId = value.userId },
+				id = tostring(value.userId),
+				label = value.displayName,
+				description = value.username,
 				meta = {
-					username = Value.username,
-					displayName = Value.displayName
+					username = value.username,
+					displayName = value.displayName
 				}
 			})
 		end
@@ -46,12 +43,12 @@ return function()
 				return A.Name:lower() < B.Name:lower()
 			end)
 			local List = {}
-			local T = {}
+			local t = {}
 			
 			for _, Player in ipairs(Players1) do
 				if not LocalPlayer or Player.UserId ~= LocalPlayer.UserId then
 					if FFlagAbuseReportInExpPlayerListV3 then
-						T[tostring(Player.UserId)] = true
+						t[tostring(Player.UserId)] = true
 					end
 					table.insert(List, {
 						leading = { type = AccessoryType.Avatar, userId = Player.UserId },
@@ -63,13 +60,15 @@ return function()
 				end
 			end
 			if FFlagAbuseReportInExpPlayerListV3 then
-				appendRecentlyLeftItems(List, T, RecentlyLeftSignalsModule.getRecentlyLeft())
+				appendRecentlyLeftItems(List, t, RecentlyLeftSignalsModule.getRecentlyLeft())
 			end
 			return List
 		end)
 		
 		if Success then
 			Callback(Result)
+			
+			return
 		else
 			Callback1(Result)
 		end

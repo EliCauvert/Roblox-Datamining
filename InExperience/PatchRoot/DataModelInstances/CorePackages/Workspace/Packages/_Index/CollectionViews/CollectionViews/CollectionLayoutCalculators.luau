@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
 local Parent = CollectionViews.Parent
 local _ = require(Parent.Style)
 local _ = require(Parent.Foundation)
@@ -37,63 +34,63 @@ local SmallCollectionItemFractionalPercentRatio = game:DefineFastInt("SmallColle
 local XSmallCollectionItemFractionalPercentRatio = game:DefineFastInt("XSmallCollectionItemFractionalPercent", 15) / 100
 local FFlagLuaAppLayoutParamsInContext = require(Parent.SharedFlags).FFlagLuaAppLayoutParamsInContext
 
-local function scaleSizeForPlatform(LargeCollectionItemMinItemWidth, p1) --[[ Line: 58 | Recovered 18 calls inlined by the compiler ]]
+local function _(p1, p2)
 	-- upvalues: FFlagLuaAppLayoutParamsInContext (copy)
-	return LargeCollectionItemMinItemWidth * (if FFlagLuaAppLayoutParamsInContext then p1.Config.UI.Scale else p1.Stroke.Standard)
+	return p1 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard)
 end
 
 local function getLegacySideMargin(p1, p2)
-	-- upvalues: FFlagLuaAppLayoutParamsInContext (copy), scaleSizeForPlatform (copy)
-	return if p1 < scaleSizeForPlatform(1024, p2) then if FFlagLuaAppLayoutParamsInContext then p2.Padding.Medium else p2.Size.Size_300 elseif p1 < scaleSizeForPlatform(1280, p2) then scaleSizeForPlatform(18, p2) elseif p1 < scaleSizeForPlatform(1440, p2) then if FFlagLuaAppLayoutParamsInContext then p2.Margin.Medium else p2.Size.Size_600 elseif p1 < scaleSizeForPlatform(1920, p2) then scaleSizeForPlatform(34, p2) elseif p1 < scaleSizeForPlatform(2260, p2) then scaleSizeForPlatform(38, p2) elseif FFlagLuaAppLayoutParamsInContext then p2.Margin.Large else p2.Size.Size_1200
+	-- upvalues: FFlagLuaAppLayoutParamsInContext (copy)
+	return if p1 < 1024 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard) then if FFlagLuaAppLayoutParamsInContext then p2.Padding.Medium else p2.Size.Size_300 elseif p1 < 1280 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard) then 18 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard) elseif p1 < 1440 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard) then if FFlagLuaAppLayoutParamsInContext then p2.Margin.Medium else p2.Size.Size_600 elseif p1 < 1920 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard) then 34 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard) elseif p1 < 2260 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard) then 38 * (if FFlagLuaAppLayoutParamsInContext then p2.Config.UI.Scale else p2.Stroke.Standard) elseif FFlagLuaAppLayoutParamsInContext then p2.Margin.Large else p2.Size.Size_1200
 end
 
-local function getLegacyColumnGap(p1: number, p2) --[[ Line: 92 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1: number, p2)
 	-- upvalues: FFlagLuaAppLayoutParamsInContext (copy)
 	return if p1 < 1024 then if FFlagLuaAppLayoutParamsInContext then p2.Gap.Medium else p2.Size.Size_300 elseif p1 < 1280 then 18 elseif FFlagLuaAppLayoutParamsInContext then p2.Gap.XXLarge else p2.Size.Size_600
 end
 
 return {
-	calculateNumColumns = function(p1, Scale: number, p2, Small, p3)
-		-- upvalues: CollectionItemSize (copy), XLargeCollectionItemMinItemWidth (copy), FFlagLuaAppLayoutParamsInContext (copy), XLargeCollectionItemMinItemCount (copy), XLargeCollectionItemMaxItemCount (copy), LargeCollectionItemMinItemWidth (copy), LargeCollectionItemMinItemCount (copy), LargeCollectionItemMaxItemCount (copy), MediumCollectionItemMinItemWidth (copy), MediumCollectionItemMinItemCount (copy), MediumCollectionItemMaxItemCount (copy), ArgCheckModule (copy), SmallCollectionItemMinItemWidth (copy), SmallCollectionItemMinItemCount (copy), SmallCollectionItemMaxItemCount (copy), XSmallCollectionItemMinItemWidth (copy), XSmallCollectionItemMinItemCount (copy), XSmallCollectionItemMaxItemCount (copy), CalculateNumColumnsModule (copy), scaleSizeForPlatform (copy)
-		local ScaleSizeForPlatformResult = nil
+	calculateNumColumns = function(p1, p2: number, p3, Small, p4)
+		-- upvalues: CollectionItemSize (copy), XLargeCollectionItemMinItemWidth (copy), FFlagLuaAppLayoutParamsInContext (copy), XLargeCollectionItemMinItemCount (copy), XLargeCollectionItemMaxItemCount (copy), LargeCollectionItemMinItemWidth (copy), LargeCollectionItemMinItemCount (copy), LargeCollectionItemMaxItemCount (copy), MediumCollectionItemMinItemWidth (copy), MediumCollectionItemMinItemCount (copy), MediumCollectionItemMaxItemCount (copy), ArgCheckModule (copy), SmallCollectionItemMinItemWidth (copy), SmallCollectionItemMinItemCount (copy), SmallCollectionItemMaxItemCount (copy), XSmallCollectionItemMinItemWidth (copy), XSmallCollectionItemMinItemCount (copy), XSmallCollectionItemMaxItemCount (copy), CalculateNumColumnsModule (copy)
+		local ScaledXLargeCollectionItemMinItemWidth = nil
 		local XLargeCollectionItemMinItemCount1 = nil
 		local XLargeCollectionItemMaxItemCount1 = nil
 		if Small == CollectionItemSize.XLarge then
-			ScaleSizeForPlatformResult = scaleSizeForPlatform(XLargeCollectionItemMinItemWidth, p3)
+			ScaledXLargeCollectionItemMinItemWidth = XLargeCollectionItemMinItemWidth * (if FFlagLuaAppLayoutParamsInContext then p4.Config.UI.Scale else p4.Stroke.Standard)
 			XLargeCollectionItemMinItemCount1 = XLargeCollectionItemMinItemCount
 			XLargeCollectionItemMaxItemCount1 = XLargeCollectionItemMaxItemCount
 		elseif Small == CollectionItemSize.Large then
-			ScaleSizeForPlatformResult = scaleSizeForPlatform(LargeCollectionItemMinItemWidth, p3)
+			ScaledXLargeCollectionItemMinItemWidth = LargeCollectionItemMinItemWidth * (if FFlagLuaAppLayoutParamsInContext then p4.Config.UI.Scale else p4.Stroke.Standard)
 			XLargeCollectionItemMinItemCount1 = LargeCollectionItemMinItemCount
 			XLargeCollectionItemMaxItemCount1 = LargeCollectionItemMaxItemCount
 		elseif Small == CollectionItemSize.Medium then
-			ScaleSizeForPlatformResult = scaleSizeForPlatform(MediumCollectionItemMinItemWidth, p3)
+			ScaledXLargeCollectionItemMinItemWidth = MediumCollectionItemMinItemWidth * (if FFlagLuaAppLayoutParamsInContext then p4.Config.UI.Scale else p4.Stroke.Standard)
 			XLargeCollectionItemMinItemCount1 = MediumCollectionItemMinItemCount
 			XLargeCollectionItemMaxItemCount1 = MediumCollectionItemMaxItemCount
 		elseif Small == CollectionItemSize.Small then
 			ArgCheckModule.assert(Small == CollectionItemSize.Small)
-			ScaleSizeForPlatformResult = scaleSizeForPlatform(SmallCollectionItemMinItemWidth, p3)
+			ScaledXLargeCollectionItemMinItemWidth = SmallCollectionItemMinItemWidth * (if FFlagLuaAppLayoutParamsInContext then p4.Config.UI.Scale else p4.Stroke.Standard)
 			XLargeCollectionItemMinItemCount1 = SmallCollectionItemMinItemCount
 			XLargeCollectionItemMaxItemCount1 = SmallCollectionItemMaxItemCount
 		else
 			ArgCheckModule.assert(Small == CollectionItemSize.XSmall)
-			ScaleSizeForPlatformResult = scaleSizeForPlatform(XSmallCollectionItemMinItemWidth, p3)
+			ScaledXLargeCollectionItemMinItemWidth = XSmallCollectionItemMinItemWidth * (if FFlagLuaAppLayoutParamsInContext then p4.Config.UI.Scale else p4.Stroke.Standard)
 			XLargeCollectionItemMinItemCount1 = XSmallCollectionItemMinItemCount
 			XLargeCollectionItemMaxItemCount1 = XSmallCollectionItemMaxItemCount
 		end
-		return CalculateNumColumnsModule(ScaleSizeForPlatformResult, p2, XLargeCollectionItemMinItemCount1, XLargeCollectionItemMaxItemCount1, p1 - Scale * 2)
+		return CalculateNumColumnsModule(ScaledXLargeCollectionItemMinItemWidth, p3, XLargeCollectionItemMinItemCount1, XLargeCollectionItemMaxItemCount1, p1 - p2 * 2)
 	end,
 	calculateSideMargin = function(_, p1, p2)
 		-- upvalues: HasExtraPlatformInsetFunction (copy), FFlagLuaAppLayoutParamsInContext (copy), getLegacySideMargin (copy)
 		return if HasExtraPlatformInsetFunction() then if FFlagLuaAppLayoutParamsInContext then p1.Size.Size_1600 else p1.Size.Size_1600 else getLegacySideMargin(p2, p1)
 	end,
 	calculateColumnGap = function(_, p1, p2: number)
-		-- upvalues: FFlagLuaAppLayoutParamsInContext (copy), getLegacyColumnGap (copy)
-		return getLegacyColumnGap(p2, p1)
+		-- upvalues: FFlagLuaAppLayoutParamsInContext (copy)
+		return if p2 < 1024 then if FFlagLuaAppLayoutParamsInContext then p1.Gap.Medium else p1.Size.Size_300 elseif p2 < 1280 then 18 elseif FFlagLuaAppLayoutParamsInContext then p1.Gap.XXLarge else p1.Size.Size_600
 	end,
 	calculateVerticalPadding = function(p1, Large)
-		-- upvalues: CollectionItemSize (copy), XLargeCollectionItemVerticalGap (copy), FFlagLuaAppLayoutParamsInContext (copy), LargeCollectionItemVerticalGap (copy), MediumCollectionItemVerticalGap (copy), SmallCollectionItemVerticalGap (copy), XSmallCollectionItemVerticalGap (copy), scaleSizeForPlatform (copy)
-		return if Large == CollectionItemSize.XLarge then scaleSizeForPlatform(XLargeCollectionItemVerticalGap, p1) elseif Large == CollectionItemSize.Large then scaleSizeForPlatform(LargeCollectionItemVerticalGap, p1) elseif Large == CollectionItemSize.Medium then scaleSizeForPlatform(MediumCollectionItemVerticalGap, p1) elseif Large == CollectionItemSize.Small then scaleSizeForPlatform(SmallCollectionItemVerticalGap, p1) else scaleSizeForPlatform(XSmallCollectionItemVerticalGap, p1)
+		-- upvalues: CollectionItemSize (copy), XLargeCollectionItemVerticalGap (copy), FFlagLuaAppLayoutParamsInContext (copy), LargeCollectionItemVerticalGap (copy), MediumCollectionItemVerticalGap (copy), SmallCollectionItemVerticalGap (copy), XSmallCollectionItemVerticalGap (copy)
+		return if Large == CollectionItemSize.XLarge then XLargeCollectionItemVerticalGap * (if FFlagLuaAppLayoutParamsInContext then p1.Config.UI.Scale else p1.Stroke.Standard) elseif Large == CollectionItemSize.Large then LargeCollectionItemVerticalGap * (if FFlagLuaAppLayoutParamsInContext then p1.Config.UI.Scale else p1.Stroke.Standard) elseif Large == CollectionItemSize.Medium then MediumCollectionItemVerticalGap * (if FFlagLuaAppLayoutParamsInContext then p1.Config.UI.Scale else p1.Stroke.Standard) elseif Large == CollectionItemSize.Small then SmallCollectionItemVerticalGap * (if FFlagLuaAppLayoutParamsInContext then p1.Config.UI.Scale else p1.Stroke.Standard) else XSmallCollectionItemVerticalGap * (if FFlagLuaAppLayoutParamsInContext then p1.Config.UI.Scale else p1.Stroke.Standard)
 	end,
 	calculateFractionalItemAmount = function(Large, Directional)
 		-- upvalues: CollectionItemSize (copy), ResponsiveModule (copy), XLargeCollectionItemFractionalPercentRatio (copy), LargeCollectionItemFractionalPercentRatio (copy), MediumCollectionItemFractionalPercentRatio (copy), SmallCollectionItemFractionalPercentRatio (copy), XSmallCollectionItemFractionalPercentRatio (copy)
@@ -103,7 +100,7 @@ return {
 		-- upvalues: ResponsiveModule (copy)
 		return if Directional == ResponsiveModule.Input.Directional then 20 else nil
 	end,
-	calculateLoadMoreThreshold = function(A: number): number
-		return (math.max(1000, A))
+	calculateLoadMoreThreshold = function(p1: number): number
+		return (math.max(1000, p1))
 	end
 }

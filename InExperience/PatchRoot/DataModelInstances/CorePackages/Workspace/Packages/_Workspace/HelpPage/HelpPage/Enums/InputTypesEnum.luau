@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-local Module = {
+﻿local InputTypesEnumModule = {
 	InputType = {
 		KEYBOARD = "KEYBOARD",
 		GAMEPAD = "GAMEPAD",
@@ -9,7 +6,7 @@ local Module = {
 		SPATIAL_GAMEPAD = "SPATIAL_GAMEPAD"
 	}
 }
-table.freeze(Module.InputType)
-table.freeze(Module)
+table.freeze(InputTypesEnumModule.InputType)
+table.freeze(InputTypesEnumModule)
 
-return Module
+return InputTypesEnumModule

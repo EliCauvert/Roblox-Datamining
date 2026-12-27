@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local UserProfiles = script:FindFirstAncestor("UserProfiles")
+﻿local UserProfiles = script:FindFirstAncestor("UserProfiles")
 local Parent = UserProfiles.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -9,9 +6,8 @@ local RoactUtilsModule = require(Parent.RoactUtils)
 local SetupFireDiagModule = require(UserProfiles.Analytics.setupFireDiag)
 local EventNamesModule = require(UserProfiles.Analytics.EventNames)
 local UserProfilesAnalyticsModule = require(UserProfiles.Analytics.UserProfilesAnalytics)
-local SocialCommonModule = require(Parent.SocialCommon)
 local GetDeepValueFunction = require(Parent.LuaSocialLibrariesDeps).SocialLibraries.config({}).Dictionary.getDeepValue
-local UseApolloAutoRetryFunction = SocialCommonModule.Hooks.useApolloAutoRetry
+local UseApolloAutoRetryFunction = require(Parent.SocialCommon).Hooks.useApolloAutoRetry
 local UseEffectOnceFunction = RoactUtilsModule.Hooks.useEffectOnce
 local UseEffectOnMountFunction = RoactUtilsModule.Hooks.useEffectOnMount
 local UseQueryFunction = require(Parent.ApolloClient).useQuery

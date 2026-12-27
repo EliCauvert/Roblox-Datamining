@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -15,7 +12,7 @@ local MapSchemaFunction = require(script.Parent.mapSchema).mapSchema
 local _ = require(script.Parent.types)
 local Callback = nil
 local Callback1 = nil
-local Module = {
+local FilterSchemaModule = {
 	filterSchema = function(p1)
 		-- upvalues: MapSchemaFunction (copy), MapperKind (copy), Callback (ref), Boolean (copy), Callback1 (ref), GraphQLObjectType (copy), Object (copy), GraphQLInterfaceType (copy), GraphQLInputObjectType (copy)
 		local TypeFilter = if p1.typeFilter == nil then function(...): boolean
@@ -76,15 +73,15 @@ Callback = function(p1, p2, Callback, Callback1)
 	end
 	local Config = p1:toConfig()
 	
-	for _, Field in Config.fields do
-		local Unpacked = table.unpack(Field)
+	for _, field in Config.fields do
+		local Unpacked = table.unpack(field)
 		local GetResult = Config.fields:get(Unpacked)
 		
 		if if Callback then not Callback(p2, Unpacked, (Config.fields:get(Unpacked))) else Callback then
 			Config.fields:delete(Unpacked)
 		elseif Boolean.toJSBoolean(if Boolean.toJSBoolean(Callback1) then GetResult.args else Callback1) then
-			for _, Arg in GetResult.args do
-				local Unpacked1 = table.unpack(Arg)
+			for _, arg in GetResult.args do
+				local Unpacked1 = table.unpack(arg)
 				
 				if not Callback1(p2, Unpacked, Unpacked1, GetResult.args:get(Unpacked1)) then
 					GetResult.args:delete(Unpacked1)
@@ -102,15 +99,15 @@ Callback1 = function(GraphQLInputObjectType, p3, Callback, Callback1)
 	end
 	local Config = p3:toConfig()
 	
-	for _, Field in Config.fields do
-		local Unpacked = table.unpack(Field)
+	for _, field in Config.fields do
+		local Unpacked = table.unpack(field)
 		local GetResult = Config.fields:get(Unpacked)
 		
 		if Boolean.toJSBoolean(if Callback then not Callback(p3.name, Unpacked, Config.fields:get(Unpacked)) else Callback) then
 			Config.fields:delete(Unpacked)
 		elseif Boolean.toJSBoolean(if Boolean.toJSBoolean(Callback1) then Array.indexOf(Object.keys(GetResult), "args") ~= -1 else Callback1) then
-			for _, Arg in GetResult.args do
-				local Unpacked1 = table.unpack(Arg)
+			for _, arg in GetResult.args do
+				local Unpacked1 = table.unpack(arg)
 				
 				if not Boolean.toJSBoolean(Callback1(p3.name, Unpacked, Unpacked1, GetResult.args:get(Unpacked1))) then
 					GetResult.args:delete(Unpacked1)
@@ -121,4 +118,4 @@ Callback1 = function(GraphQLInputObjectType, p3, Callback, Callback1)
 	return GraphQLInputObjectType.new(Config)
 end
 
-return Module
+return FilterSchemaModule

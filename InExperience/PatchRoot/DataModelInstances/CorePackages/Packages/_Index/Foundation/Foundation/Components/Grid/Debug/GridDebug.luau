@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local BreakpointModule = require(Foundation.Enums.Breakpoint)
 local GridDebugStyleSheetModule = require(script.Parent.GridDebugStyleSheet)
-local ReactModule = require(Parent.React)
+local ReactModule = require(Foundation.Parent.React)
 local StyleSheetContextModule = require(Foundation.Providers.Style.StyleSheetContext)
 local TextModule = require(Foundation.Components.Text)
 local ViewModule = require(Foundation.Components.View)
@@ -25,11 +21,11 @@ local function DebugCol(Frame)
 	})
 end
 
-local Config = { debugTransparency = 0.7 }
+local config = { debugTransparency = 0.7 }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), ReactModule (copy), UseResponsiveModule (copy), UseBreakpointModule (copy), GetGridMetricsModule (copy), BreakpointModule (copy), DebugCol (copy), ViewModule (copy), GridDebugStyleSheetModule (copy), TextModule (copy), StyleSheetContextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), UseResponsiveModule (copy), UseBreakpointModule (copy), GetGridMetricsModule (copy), BreakpointModule (copy), DebugCol (copy), ViewModule (copy), GridDebugStyleSheetModule (copy), TextModule (copy), StyleSheetContextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseResponsiveModuleResult = UseResponsiveModule()
@@ -63,7 +59,7 @@ return function(p1)
 			ref = UseStateResult2
 		}),
 		GridDebugMeasureWrapper = ReactModule.createElement(ViewModule, { tag = "size-full-0", ref = UseStateResult2_1 }, {
-			GridMeasureSizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(Width, math.huge) })
+			GridMeasureSizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(Width, 1e999) })
 		}),
 		GridDebugMeasure = ReactModule.createElement(ViewModule, {
 			Size = UDim2.new(1, 0, 0, 4),
@@ -72,7 +68,7 @@ return function(p1)
 				Transparency = WithDefaultsModuleResult.debugTransparency
 			}
 		}),
-		GridDebugSizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(Width, math.huge) }),
+		GridDebugSizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(Width, 1e999) }),
 		GridDebugSizeLabel = ReactModule.createElement(TextModule, {
 			tag = "position-top-center anchor-top-center auto-xy padding-xxsmall text-label-small text-truncate-end bg-over-media-300",
 			Text = `breakpoint: {UseResponsiveModuleResult.config.breakpoint.shortNames[UseBreakpointModuleResult]}, width: {UseBreakpointModuleResult2.X}, columns: {GridMetricsModule.full.colCount}, maxWidth: {Width}, margin: {GridMetricsModule.margin}, gapWidth: {GridMetricsModule.gutterWidth}`

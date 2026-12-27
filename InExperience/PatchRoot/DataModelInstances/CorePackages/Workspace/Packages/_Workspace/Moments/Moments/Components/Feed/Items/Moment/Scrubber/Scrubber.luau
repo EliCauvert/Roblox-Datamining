@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -28,10 +25,10 @@ return ReactModule.memo(function(Frame)
 		if Current == nil then
 			return 0
 		else
-			local ClampedX = math.clamp((p1.X - Current.AbsolutePosition.X) / Current.AbsoluteSize.X, 0, 1)
-			UseMomentResult.store.setScrubPosition(ClampedX)
+			local ClampedValue = math.clamp((p1.X - Current.AbsolutePosition.X) / Current.AbsoluteSize.X, 0, 1)
+			UseMomentResult.store.setScrubPosition(ClampedValue)
 			
-			return ClampedX
+			return ClampedValue
 		end
 	end, { UseMomentResult.store.setScrubPosition })
 	local MapResult = ReactModule.joinBindings({

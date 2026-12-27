@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local Parent = script.Parent.Parent
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -36,7 +33,6 @@ end
 function AssetList.render(p1)
 	-- upvalues: RoactModule (copy), AssetCardModule (copy), Skeleton (copy)
 	local View = p1.props.views[p1.props.view]
-	local Assets = p1.props.assets
 	local MaxAssetCardsPerRow = View.MaxAssetCardsPerRow
 	local AssetCardSizeX = p1.state.assetCardSizeX
 	local AssetCardSizeY = p1.state.assetCardSizeY
@@ -52,9 +48,9 @@ function AssetList.render(p1)
 		})
 	}
 	
-	for _, Asset in pairs(Assets) do
+	for _, asset in pairs(p1.props.assets) do
 		Count += 1
-		Elements[Asset.assetId] = RoactModule.createElement(AssetCardModule, { assetInfo = Asset, assetCardSizeX = AssetCardSizeX })
+		Elements[asset.assetId] = RoactModule.createElement(AssetCardModule, { assetInfo = asset, assetCardSizeX = AssetCardSizeX })
 	end
 	if Count == 0 then
 		for i = 1, 30 do
@@ -96,8 +92,8 @@ function AssetList.updateAssetsFromBundles(p2)
 	if not Bundles or CryoModule.isEmpty(Bundles) then return end
 	local Count = 1
 	
-	for _, Bundle in pairs(Bundles) do
-		local AssetIds = Bundle.assetIds
+	for _, bundle in pairs(Bundles) do
+		local AssetIds = bundle.assetIds
 		
 		for i = 1, #AssetIds do
 			local Text = tostring(AssetIds[i])
@@ -106,7 +102,7 @@ function AssetList.updateAssetsFromBundles(p2)
 				local AssetBundle = AssetBundles[Text] or {}
 				
 				if #AssetBundle == 1 or Count == 1 and #AssetBundle > 1 and Assets[Text] and Assets[Text].parentBundleId == nil then
-					p2.props.dispatchSetAssetFromBundleInfo(Text, Bundle)
+					p2.props.dispatchSetAssetFromBundleInfo(Text, bundle)
 				end
 			end
 		end
@@ -137,9 +133,9 @@ function AssetList.resize(p3)
 	
 	if Current then
 		local MaxAssetCardsPerRow: number = View.MaxAssetCardsPerRow
-		local FlooredX = math.floor((Current.AbsoluteSize.X - 10 * (MaxAssetCardsPerRow - 1)) / MaxAssetCardsPerRow)
-		local Smallest = math.min(FlooredX, View.AssetCardMaxSizeX)
-		local Smallest1 = math.min(FlooredX / 0.68, View.AssetCardMaxSizeY)
+		local Floored = math.floor((Current.AbsoluteSize.X - 10 * (MaxAssetCardsPerRow - 1)) / MaxAssetCardsPerRow)
+		local Smallest = math.min(Floored, View.AssetCardMaxSizeX)
+		local Smallest1 = math.min(Floored / 0.68, View.AssetCardMaxSizeY)
 		
 		if p3.state.assetCardSizeX ~= Smallest or p3.state.assetCardSizeY ~= Smallest1 then
 			p3:setState({ assetCardSizeX = Smallest, assetCardSizeY = Smallest1 })
@@ -170,9 +166,7 @@ end)(function(p3)
 	return RoactModule.createElement(InspectAndBuyContextModule.Consumer, {
 		render = function(Views)
 			-- upvalues: CryoModule (upval), p3 (copy), RoactModule (upval), AssetList (upval)
-			local JoinResult = CryoModule.Dictionary.join(p3, { views = Views })
-			
-			return RoactModule.createElement(AssetList, JoinResult)
+			return RoactModule.createElement(AssetList, (CryoModule.Dictionary.join(p3, { views = Views })))
 		end
 	})
 end)

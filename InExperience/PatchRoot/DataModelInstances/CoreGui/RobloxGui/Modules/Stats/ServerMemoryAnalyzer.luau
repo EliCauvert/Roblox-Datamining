@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local BaseMemoryAnalyzerModule = require(CoreGui.RobloxGui.Modules.Stats.BaseMemoryAnalyzer)
 local TreeViewItemModule = require(CoreGui.RobloxGui.Modules.Stats.TreeViewItem)
 local _ = require(CoreGui.RobloxGui.Modules.Common.CommonUtil)
@@ -9,22 +6,22 @@ local _ = require(CoreGui.RobloxGui.Modules.Common.CommonUtil)
 local function __ReadAndSumValues(CoreTreeViewItem, List): number
 	local Total = 0
 	
-	for i, Value in pairs(List) do
-		local A = Value / 1048576
-		Total += A
-		CoreTreeViewItem:getOrMakeChildById(i):setLabelAndValue(i, A)
+	for i, value in pairs(List) do
+		local Amount = value / 1048576
+		Total += Amount
+		CoreTreeViewItem:getOrMakeChildById(i):setLabelAndValue(i, Amount)
 	end
 	return Total
 end
 
-local Module = {}
-setmetatable(Module, BaseMemoryAnalyzerModule)
-Module.__index = Module
+local ServerMemoryAnalyzerModule = {}
+setmetatable(ServerMemoryAnalyzerModule, BaseMemoryAnalyzerModule)
+ServerMemoryAnalyzerModule.__index = ServerMemoryAnalyzerModule
 
-function Module.new(p1)
-	-- upvalues: BaseMemoryAnalyzerModule (copy), Module (copy)
+function ServerMemoryAnalyzerModule.new(p1)
+	-- upvalues: BaseMemoryAnalyzerModule (copy), ServerMemoryAnalyzerModule (copy)
 	local NewBaseMemoryAnalyzer = BaseMemoryAnalyzerModule.new(p1)
-	setmetatable(NewBaseMemoryAnalyzer, Module)
+	setmetatable(NewBaseMemoryAnalyzer, ServerMemoryAnalyzerModule)
 	NewBaseMemoryAnalyzer._cachedRootTreeViewItem = nil
 	NewBaseMemoryAnalyzer._coreTreeViewItem = nil
 	NewBaseMemoryAnalyzer._placeTreeViewItem = nil
@@ -34,13 +31,13 @@ function Module.new(p1)
 	return NewBaseMemoryAnalyzer
 end
 
-function Module:filterServerMemoryTreeStats(p1)
+function ServerMemoryAnalyzerModule:filterServerMemoryTreeStats(p1)
 	return if p1.ServerMemoryTree == nil then {} else p1.ServerMemoryTree
 end
 
-function Module:updateWithTreeStats(List)
+function ServerMemoryAnalyzerModule:updateWithTreeStats(List)
 	-- upvalues: TreeViewItemModule (copy), __ReadAndSumValues (copy)
-	local A = 0
+	local v1 = 0
 	
 	if self._cachedRootTreeViewItem == nil then
 		self._cachedRootTreeViewItem = TreeViewItemModule.new("root", nil)
@@ -48,25 +45,25 @@ function Module:updateWithTreeStats(List)
 		self._placeTreeViewItem = self._cachedRootTreeViewItem:getOrMakeChildById("PlaceMemory")
 		self._untrackedTreeViewItem = self._cachedRootTreeViewItem:getOrMakeChildById("UntrackedMemory")
 	end
-	for i, Value in pairs(List) do
+	for i, value in pairs(List) do
 		if i == "totalServerMemory" then
-			A = Value / 1048576
+			v1 = value / 1048576
 		elseif i == "developerTags" then
-			self._placeTreeViewItem:setLabelAndValue("PlaceMemory", (__ReadAndSumValues(self._placeTreeViewItem, Value)))
+			self._placeTreeViewItem:setLabelAndValue("PlaceMemory", (__ReadAndSumValues(self._placeTreeViewItem, value)))
 		elseif i == "internalCategories" then
-			self._coreTreeViewItem:setLabelAndValue("CoreMemory", (__ReadAndSumValues(self._coreTreeViewItem, Value)))
+			self._coreTreeViewItem:setLabelAndValue("CoreMemory", (__ReadAndSumValues(self._coreTreeViewItem, value)))
 		end
 	end
-	self._cachedRootTreeViewItem:setLabelAndValue("Memory", A)
-	self._untrackedTreeViewItem:setLabelAndValue("UntrackedMemory", A - (self._coreTreeViewItem:getValue() + self._placeTreeViewItem:getValue()))
+	self._cachedRootTreeViewItem:setLabelAndValue("Memory", v1)
+	self._untrackedTreeViewItem:setLabelAndValue("UntrackedMemory", v1 - (self._coreTreeViewItem:getValue() + self._placeTreeViewItem:getValue()))
 	self:renderUpdates()
 end
 
-function Module:getMemoryUsageTree()
+function ServerMemoryAnalyzerModule:getMemoryUsageTree()
 	return self._cachedRootTreeViewItem
 end
 
-function Module:setVisible(_isVisible)
+function ServerMemoryAnalyzerModule:setVisible(_isVisible)
 	self._isVisible = _isVisible
 	
 	if self._isVisible then
@@ -74,4 +71,4 @@ function Module:setVisible(_isVisible)
 	end
 end
 
-return Module
+return ServerMemoryAnalyzerModule

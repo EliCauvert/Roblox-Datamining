@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local _ = require(ViewRecyclerReact.Parent.ViewRecycler)
 local DestinationModule = require(script.Parent.Destination)
@@ -59,18 +56,18 @@ return {
 				end
 				local Buffer = table.create(#List)
 				
-				for i, Value in List do
-					assert(typeof(Value.position) == "Vector2", "RectPlacement: slot position must be a Vector2")
-					assert(typeof(Value.size) == "Vector2", "RectPlacement: slot size must be a Vector2")
+				for i, value in List do
+					assert(typeof(value.position) == "Vector2", "RectPlacement: slot position must be a Vector2")
+					assert(typeof(value.size) == "Vector2", "RectPlacement: slot size must be a Vector2")
 					Buffer[i] = {
-						key = Value.key,
-						viewType = Value.viewType,
-						value = Value.item,
+						key = value.key,
+						viewType = value.viewType,
+						value = value.item,
 						destination = Frozen,
 						geometry = {
-							position = Value.position,
-							size = Value.size,
-							zIndex = Value.zIndex or 1
+							position = value.position,
+							size = value.size,
+							zIndex = value.zIndex or 1
 						}
 					}
 				end

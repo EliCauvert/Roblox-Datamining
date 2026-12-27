@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Boolean = require(Parent.LuauPolyfill).Boolean
 local GraphQLModule = require(Parent.GraphQL)
 local DoTypesOverlapFunction = GraphQLModule.doTypesOverlap
@@ -19,11 +16,7 @@ return {
 			local ToJSBooleanFunction = Boolean.toJSBoolean
 			local IsCompositeType = IsCompositeTypeFunction(p2)
 			
-			if ToJSBooleanFunction(if Boolean.toJSBoolean(IsCompositeType) then IsCompositeTypeFunction(p3) else IsCompositeType) then
-				return DoTypesOverlapFunction(p1, p2, p3)
-			else
-				return false
-			end
+			return if ToJSBooleanFunction(if Boolean.toJSBoolean(IsCompositeType) then IsCompositeTypeFunction(p3) else IsCompositeType) then DoTypesOverlapFunction(p1, p2, p3) else false
 		end
 	end
 }

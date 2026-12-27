@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local GetProtoVariableMapperFunction = require(Parent.SduiCoreSystem).getProtoVariableMapper
@@ -26,8 +23,8 @@ local function camelCaseKeysDeep(p1)
 	end
 	local CamelCaseKeysResult = GetProtoVariableMapperFunction().camelCaseKeys(p1)
 	
-	for i, Value in CamelCaseKeysResult do
-		CamelCaseKeysResult[i] = camelCaseKeysDeep(Value)
+	for i, value in CamelCaseKeysResult do
+		CamelCaseKeysResult[i] = camelCaseKeysDeep(value)
 	end
 	return CamelCaseKeysResult
 end
@@ -36,24 +33,24 @@ local function parseListContentPropNames(ListContent)
 	-- upvalues: GetProtoVariableMapperFunction (copy)
 	local ProtoVariableMapper = GetProtoVariableMapperFunction()
 	
-	local function map(GapAfterFirstItemProp) --[[ Line: 74 | Recovered 4 calls inlined by the compiler ]]
+	local function _(p2)
 		-- upvalues: ProtoVariableMapper (copy)
-		return if GapAfterFirstItemProp == nil then nil else ProtoVariableMapper.mapPropName(GapAfterFirstItemProp)
+		return if p2 == nil then nil else ProtoVariableMapper.mapPropName(p2)
 	end
 	
 	local ItemsProp = ListContent.itemsProp
-	local MapResult = map(ItemsProp)
+	local MapPropNameResult = if ItemsProp == nil then nil else ProtoVariableMapper.mapPropName(ItemsProp)
 	local ItemGapProp = ListContent.itemGapProp
-	local MapResult1 = map(ItemGapProp)
+	local MapPropNameResult1 = if ItemGapProp == nil then nil else ProtoVariableMapper.mapPropName(ItemGapProp)
 	local GapAfterFirstItemProp = ListContent.gapAfterFirstItemProp
-	local MapResult2 = map(GapAfterFirstItemProp)
+	local MapPropNameResult2 = if GapAfterFirstItemProp == nil then nil else ProtoVariableMapper.mapPropName(GapAfterFirstItemProp)
 	local SamePoolItemGapProp = ListContent.samePoolItemGapProp
 	
 	return {
-		itemsProp = MapResult,
-		itemGapProp = MapResult1,
-		gapAfterFirstItemProp = MapResult2,
-		samePoolItemGapProp = map(SamePoolItemGapProp)
+		itemsProp = MapPropNameResult,
+		itemGapProp = MapPropNameResult1,
+		gapAfterFirstItemProp = MapPropNameResult2,
+		samePoolItemGapProp = if SamePoolItemGapProp == nil then nil else ProtoVariableMapper.mapPropName(SamePoolItemGapProp)
 	}
 end
 
@@ -74,15 +71,15 @@ local function parseSurfacing(Surfacing)
 			[ProtoVariableMapper.mapPropName(Kind.type)] = ProtoVariableMapper.camelCaseKeys(Kind.value)
 		}
 	end
-	local Map = {
+	local config = {
 		[ProtoVariableMapper.mapPropName(Kind.type)] = camelCaseKeysDeep(Kind.value)
 	}
-	local FullPage = Map.fullPage
+	local FullPage = config.fullPage
 	
 	if FullPage ~= nil and FullPage.listContent ~= nil then
 		FullPage.listContent = parseListContentPropNames(FullPage.listContent)
 	end
-	return Map
+	return config
 end
 
 local Callback = nil
@@ -103,12 +100,12 @@ local function unwrapSandboxValue(p2)
 	if Kind.type ~= "list_value" then
 		return Kind.value
 	end
-	local T = {}
-	
-	for i, Value in if typeof(Kind.value) == "table" and typeof(Kind.value.values) == "table" then Kind.value.values else {} do
-		T[i] = unwrapSandboxValue(Value)
+	local t = {}
+	local Values = if typeof(Kind.value) == "table" and typeof(Kind.value.values) == "table" then Kind.value.values else {}
+	for i, value in Values do
+		t[i] = unwrapSandboxValue(value)
 	end
-	return T
+	return t
 end
 
 Callback = function(p3)
@@ -116,12 +113,12 @@ Callback = function(p3)
 	if typeof(p3) ~= "table" or typeof(p3.fields) ~= "table" then
 		return p3
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Field in p3.fields do
-		T[i] = unwrapSandboxValue(Field)
+	for i, field in p3.fields do
+		t[i] = unwrapSandboxValue(field)
 	end
-	return T
+	return t
 end
 
 return {
@@ -146,26 +143,26 @@ return {
 		local List = {}
 		
 		if p4.page_entries then
-			for _, PageEntry in p4.page_entries do
-				local RobloxComponent = PageEntry.page_entry.roblox_component
-				local Value = PageEntry.input_data and (PageEntry.input_data.kind and PageEntry.input_data.kind.value)
+			for _, pageEntry in p4.page_entries do
+				local RobloxComponent = pageEntry.page_entry.roblox_component
+				local Value = pageEntry.input_data and (pageEntry.input_data.kind and pageEntry.input_data.kind.value)
 				
 				if FFlagSduiSandboxContentInputData then
-					local Kind = PageEntry.input_data and PageEntry.input_data.kind
+					local Kind = pageEntry.input_data and pageEntry.input_data.kind
 					
 					if Kind and Kind.type == "sandbox_content" then
 						Value = Callback(Kind.value)
 					end
 				end
-				local Identifier = PageEntry.page_entry.identifier
-				local Category = PageEntry.page_entry.category
+				local Identifier = pageEntry.page_entry.identifier
+				local Category = pageEntry.page_entry.category
 				table.insert(List, {
 					robloxComponentType = RobloxComponent,
 					identifier = if Identifier == "" then nil else Identifier,
 					componentInputData = Value,
-					title = PageEntry.page_entry.title,
+					title = pageEntry.page_entry.title,
 					category = if Category == nil or Category == "" then nil else Category,
-					surfacing = parseSurfacing(PageEntry.page_entry.surfacing)
+					surfacing = parseSurfacing(pageEntry.page_entry.surfacing)
 				})
 			end
 		end
@@ -176,34 +173,34 @@ return {
 		local HydrationData = p5.hydration_data
 		
 		if HydrationData then
-			for _, Value in HydrationData do
-				for _, Value1 in Value do
+			for _, value in HydrationData do
+				for _, value1 in value do
 					if FFlagSduiHydrationDataCamelCasePropertyKeys then
-						local T = {}
+						local t = {}
 						
-						for i, Value2 in Value1 do
-							T[GetProtoVariableMapperFunction().mapPropName(i)] = Value2
+						for i, value2 in value1 do
+							t[GetProtoVariableMapperFunction().mapPropName(i)] = value2
 						end
-						for i1, Value3 in T do
-							Value1[i1] = Value3
+						for i1, value3 in t do
+							value1[i1] = value3
 						end
 					else
-						for i2, Value4 in Value1 do
-							Value1[GetProtoVariableMapperFunction().mapPropName(i2)] = Value4
+						for i2, value4 in value1 do
+							value1[GetProtoVariableMapperFunction().mapPropName(i2)] = value4
 						end
 					end
 				end
 			end
 			local ProtoVariableMapper = GetProtoVariableMapperFunction()
-			local T = {}
+			local t = {}
 			
-			for i3, Value5 in HydrationData do
-				if Value5 then
-					T[ProtoVariableMapper.mapPropName(i3)] = Value5
+			for i3, value5 in HydrationData do
+				if value5 then
+					t[ProtoVariableMapper.mapPropName(i3)] = value5
 				end
 			end
-			for i4, Value6 in T do
-				HydrationData[i4] = Value6
+			for i4, value6 in t do
+				HydrationData[i4] = value6
 			end
 		end
 		return HydrationData
@@ -214,18 +211,18 @@ return {
 	parseTemplateEntriesFromResponse = function(p6, p7)
 		local Templates = {}
 		local Templates1 = {}
-		local T = {}
+		local t = {}
 		
 		if p6.templates then
-			for i, Template in p6.templates do
-				Templates1[Template.roblox_component] = Template.template
+			for i, template in p6.templates do
+				Templates1[template.roblox_component] = template.template
 				
 				if p7 then
-					T[Template.roblox_component] = i
+					t[template.roblox_component] = i
 				end
-				Templates[i] = Template.template
+				Templates[i] = template.template
 			end
 		end
-		return Templates, Templates1, T
+		return Templates, Templates1, t
 	end
 }

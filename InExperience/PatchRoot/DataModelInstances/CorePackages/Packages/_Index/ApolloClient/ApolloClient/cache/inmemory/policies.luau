@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local HttpService = game:GetService("HttpService")
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
@@ -12,11 +9,11 @@ local Map = LuauPolyfillModule.Map
 local IsCallableModule = require(Parent.luaUtils.isCallable)
 local ObjectKeysForEachModule = require(Parent.luaUtils.objectKeysForEach)
 local LuauRegExpModule = require(Parent1.LuauRegExp)
-local Module = {}
+local PoliciesModule = {}
 local Callback2 = nil
 local Callback3 = nil
-local Callback1 = nil
 local Callback = nil
+local Callback1 = nil
 local Callback5 = nil
 local Callback4 = nil
 local _ = require(Parent1.GraphQL)
@@ -47,7 +44,7 @@ local _ = require(script.Parent.writeToStore_types)
 GetStoreKeyNameFunction:setStringify(require(script.Parent["object-canon"]).canonicalStringify)
 local _ = require(script.Parent.policies_types)
 
-local function argsFromFieldSpecifier(FieldFunctionOptions) --[[ Line: 145 | Recovered 3 calls inlined by the compiler ]]
+local function _(FieldFunctionOptions)
 	-- upvalues: ArgumentsObjectFromFieldFunction (copy)
 	return if FieldFunctionOptions.args == nil then if FieldFunctionOptions.field then ArgumentsObjectFromFieldFunction(FieldFunctionOptions.field, FieldFunctionOptions.variables) else nil else FieldFunctionOptions.args
 end
@@ -82,7 +79,7 @@ local function defaultDataIdFromObject(_, p1, p2): string?
 	return nil
 end
 
-Module.defaultDataIdFromObject = defaultDataIdFromObject
+PoliciesModule.defaultDataIdFromObject = defaultDataIdFromObject
 
 local function nullKeyFieldsFn(_)
 	return nil
@@ -104,44 +101,44 @@ mergeFalseFn = function(_, _, p1)
 	return p1
 end
 
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1.new(Config)
-	-- upvalues: Module1 (copy), Map (copy), Object (copy), defaultDataIdFromObject (copy)
-	local Meta = setmetatable({}, Module1)
-	Meta.typePolicies = {}
-	Meta.toBeAdded = {}
-	Meta.supertypeMap = Map.new(nil)
-	Meta.fuzzySubtypes = Map.new(nil)
-	Meta.cache = nil
-	Meta.rootIdsByTypename = {}
-	Meta.rootTypenamesById = {}
-	Meta.usingPossibleTypes = false
-	Meta.config = Config
-	Meta.config = Object.assign({ dataIdFromObject = defaultDataIdFromObject }, Config)
-	Meta.cache = Meta.config.cache
-	Meta:setRootTypename("Query")
-	Meta:setRootTypename("Mutation")
-	Meta:setRootTypename("Subscription")
+function Module.new(Config)
+	-- upvalues: Module (copy), Map (copy), Object (copy), defaultDataIdFromObject (copy)
+	local self = setmetatable({}, Module)
+	self.typePolicies = {}
+	self.toBeAdded = {}
+	self.supertypeMap = Map.new(nil)
+	self.fuzzySubtypes = Map.new(nil)
+	self.cache = nil
+	self.rootIdsByTypename = {}
+	self.rootTypenamesById = {}
+	self.usingPossibleTypes = false
+	self.config = Config
+	self.config = Object.assign({ dataIdFromObject = defaultDataIdFromObject }, Config)
+	self.cache = self.config.cache
+	self:setRootTypename("Query")
+	self:setRootTypename("Mutation")
+	self:setRootTypename("Subscription")
 	
 	if Config.possibleTypes then
-		Meta:addPossibleTypes(Config.possibleTypes)
+		self:addPossibleTypes(Config.possibleTypes)
 	end
 	if Config.typePolicies then
-		Meta:addTypePolicies(Config.typePolicies)
+		self:addTypePolicies(Config.typePolicies)
 	end
-	return Meta
+	return self
 end
 
-function Module1:identify(p1, SelectionSet, FragmentMap)
-	-- upvalues: GetTypenameFromResultFunction (copy), Callback (ref)
+function Module:identify(p1, SelectionSet, FragmentMap)
+	-- upvalues: GetTypenameFromResultFunction (copy), Callback1 (ref)
 	local TypenameFromResult = if SelectionSet and FragmentMap then GetTypenameFromResultFunction(p1, SelectionSet, FragmentMap) else p1.__typename
 	
 	if TypenameFromResult == self.rootTypenamesById.ROOT_QUERY then
 		return { "ROOT_QUERY" }
 	end
-	local Data = {
+	local config = {
 		typename = TypenameFromResult,
 		selectionSet = SelectionSet,
 		fragmentMap = FragmentMap
@@ -151,10 +148,10 @@ function Module1:identify(p1, SelectionSet, FragmentMap)
 	local KeyFn = if TypePolicy and TypePolicy.keyFn then TypePolicy.keyFn else self.config.dataIdFromObject
 	local KeyFnResult = nil
 	while KeyFn do
-		KeyFnResult = KeyFn(TypePolicy, p1, Data)
+		KeyFnResult = KeyFn(TypePolicy, p1, config)
 		
 		if type(KeyFnResult) == "table" then
-			KeyFn = Callback(KeyFnResult)
+			KeyFn = Callback1(KeyFnResult)
 			continue
 		end
 		v1 = KeyFnResult
@@ -162,15 +159,14 @@ function Module1:identify(p1, SelectionSet, FragmentMap)
 	end
 	local Text = if v1 then tostring(v1) else nil
 	
-	return if Data.keyObject then { Text, Data.keyObject } else { Text }
+	return if config.keyObject then { Text, config.keyObject } else { Text }
 end
 
-function Module1.addTypePolicies(p2, TypePolicies)
+function Module.addTypePolicies(p2, TypePolicies)
 	-- upvalues: ObjectKeysForEachModule (copy), Object (copy), HasOwnPropertyModule (copy)
 	ObjectKeysForEachModule(TypePolicies, function(p3)
 		-- upvalues: TypePolicies (copy), Object (upval), p2 (copy), HasOwnPropertyModule (upval)
 		local TypePolicy = TypePolicies[p3]
-		local QueryType = TypePolicy.queryType
 		local MutationType = TypePolicy.mutationType
 		local SubscriptionType = TypePolicy.subscriptionType
 		local AssignResult = Object.assign({}, TypePolicy, {
@@ -179,7 +175,7 @@ function Module1.addTypePolicies(p2, TypePolicies)
 			subscriptionType = Object.None
 		})
 		
-		if QueryType then
+		if TypePolicy.queryType then
 			p2:setRootTypename("Query", p3)
 		end
 		if MutationType then
@@ -190,46 +186,59 @@ function Module1.addTypePolicies(p2, TypePolicies)
 		end
 		if HasOwnPropertyModule(p2.toBeAdded, p3) then
 			table.insert(p2.toBeAdded[p3], AssignResult)
+			
+			return
 		else
 			p2.toBeAdded[p3] = { AssignResult }
 		end
 	end)
 end
 
-function Module1:updateTypePolicy(p2, p3)
-	-- upvalues: IsCallableModule (copy), mergeTrueFn (ref), mergeFalseFn (ref), nullKeyFieldsFn (copy), Callback (ref), ObjectKeysForEachModule (copy), simpleKeyArgsFn (copy), Callback1 (ref)
+function Module:updateTypePolicy(p2, p3)
+	-- upvalues: IsCallableModule (copy), mergeTrueFn (ref), mergeFalseFn (ref), nullKeyFieldsFn (copy), Callback1 (ref), ObjectKeysForEachModule (copy), simpleKeyArgsFn (copy), Callback (ref)
 	local TypePolicy = self:getTypePolicy(p2)
 	local KeyFields = p3.keyFields
 	local Fields = p3.fields
 	
-	local function setMerge(FieldPolicy, Enabled) --[[ Line: 475 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p4, Enabled)
 		-- upvalues: IsCallableModule (upval), mergeTrueFn (upval), mergeFalseFn (upval)
 		if IsCallableModule(Enabled) then
-			FieldPolicy.merge = Enabled
+			p4.merge = Enabled
 			
 			return
 		end
 		if Enabled == true then
-			FieldPolicy.merge = mergeTrueFn
+			p4.merge = mergeTrueFn
 			
 			return
 		end
 		if Enabled == false then
-			FieldPolicy.merge = mergeFalseFn
+			p4.merge = mergeFalseFn
+			
+			return
 		else
-			FieldPolicy.merge = FieldPolicy.merge
+			p4.merge = p4.merge
 		end
 	end
 	
 	local Merge = p3.merge
-	setMerge(TypePolicy, Merge)
+	
+	if IsCallableModule(Merge) then
+		TypePolicy.merge = Merge
+	elseif Merge == true then
+		TypePolicy.merge = mergeTrueFn
+	elseif Merge == false then
+		TypePolicy.merge = mergeFalseFn
+	else
+		TypePolicy.merge = TypePolicy.merge
+	end
 	if KeyFields == false then
 		TypePolicy.keyFn = nullKeyFieldsFn
 	else
 		local ValueType = type(KeyFields)
 		
 		if ValueType == "table" then
-			TypePolicy.keyFn = Callback(KeyFields)
+			TypePolicy.keyFn = Callback1(KeyFields)
 		elseif ValueType == "function" then
 			TypePolicy.keyFn = KeyFields
 		else
@@ -238,7 +247,7 @@ function Module1:updateTypePolicy(p2, p3)
 	end
 	if Fields then
 		ObjectKeysForEachModule(Fields, function(p4)
-			-- upvalues: self (copy), p2 (copy), Fields (copy), simpleKeyArgsFn (upval), Callback1 (upval), IsCallableModule (upval), mergeTrueFn (upval), mergeFalseFn (upval), setMerge (copy)
+			-- upvalues: self (copy), p2 (copy), Fields (copy), simpleKeyArgsFn (upval), Callback (upval), IsCallableModule (upval), mergeTrueFn (upval), mergeFalseFn (upval)
 			local FieldPolicy = self:getFieldPolicy(p2, p4, true)
 			local Field = Fields[p4]
 			
@@ -255,7 +264,7 @@ function Module1:updateTypePolicy(p2, p3)
 					local ValueType = type(KeyArgs)
 					
 					if ValueType == "table" then
-						FieldPolicy.keyFn = Callback1(KeyArgs)
+						FieldPolicy.keyFn = Callback(KeyArgs)
 					elseif ValueType == "function" then
 						FieldPolicy.keyFn = KeyArgs
 					else
@@ -265,7 +274,15 @@ function Module1:updateTypePolicy(p2, p3)
 				if type(ReadFunction) == "function" then
 					FieldPolicy.read = ReadFunction
 				end
-				setMerge(FieldPolicy, Merge)
+				if IsCallableModule(Merge) then
+					FieldPolicy.merge = Merge
+				elseif Merge == true then
+					FieldPolicy.merge = mergeTrueFn
+				elseif Merge == false then
+					FieldPolicy.merge = mergeFalseFn
+				else
+					FieldPolicy.merge = FieldPolicy.merge
+				end
 			end
 			if FieldPolicy.read and FieldPolicy.merge then
 				FieldPolicy.keyFn = FieldPolicy.keyFn or simpleKeyArgsFn
@@ -274,7 +291,7 @@ function Module1:updateTypePolicy(p2, p3)
 	end
 end
 
-function Module1:setRootTypename(Text: string, p2)
+function Module:setRootTypename(Text: string, p2)
 	-- upvalues: InvariantFunction (copy)
 	local RootTypenamesByIdEntry: string = p2
 	
@@ -298,7 +315,7 @@ function Module1:setRootTypename(Text: string, p2)
 	end
 end
 
-function Module1:addPossibleTypes(PossibleTypes)
+function Module:addPossibleTypes(PossibleTypes)
 	-- upvalues: ObjectKeysForEachModule (copy), Array (copy), TypeOrFieldNameRegExp (copy), LuauRegExpModule (copy)
 	self.usingPossibleTypes = true
 	ObjectKeysForEachModule(PossibleTypes, function(p2)
@@ -316,7 +333,7 @@ function Module1:addPossibleTypes(PossibleTypes)
 	end)
 end
 
-function Module1:getTypePolicy(Typename)
+function Module:getTypePolicy(Typename)
 	-- upvalues: HasOwnPropertyModule (copy), Object (copy), Array (copy)
 	if not HasOwnPropertyModule(self.typePolicies, Typename) then
 		self.typePolicies[Typename] = {}
@@ -329,8 +346,7 @@ function Module1:getTypePolicy(Typename)
 				-- upvalues: self (copy), Object (upval), TypePolicy (copy)
 				local TypePolicy1 = self:getTypePolicy(p2)
 				local Fields = TypePolicy1.fields
-				local AssignResult = Object.assign(table.clone(TypePolicy1), { fields = Object.None })
-				Object.assign(TypePolicy, AssignResult)
+				Object.assign(TypePolicy, (Object.assign(table.clone(TypePolicy1), { fields = Object.None })))
 				Object.assign(TypePolicy.fields, Fields)
 			end)
 		end
@@ -346,7 +362,7 @@ function Module1:getTypePolicy(Typename)
 	return self.typePolicies[Typename]
 end
 
-function Module1:getFieldPolicy(Typename, FieldName, p2)
+function Module:getFieldPolicy(Typename, FieldName, p2)
 	if not Typename then
 		return nil
 	end
@@ -363,7 +379,7 @@ function Module1:getFieldPolicy(Typename, FieldName, p2)
 	end
 end
 
-function Module1:getSupertypeSet(p2, p3)
+function Module:getSupertypeSet(p2, p3)
 	-- upvalues: Set (copy)
 	local GetResult = self.supertypeMap:get(p2)
 	
@@ -374,7 +390,7 @@ function Module1:getSupertypeSet(p2, p3)
 	return GetResult
 end
 
-function Module1:fragmentMatches(p2, p3, p4, p5): boolean
+function Module:fragmentMatches(p2, p3, p4, p5): boolean
 	-- upvalues: Array (copy), InvariantFunction (copy), SelectionSetMatchesResultFunction (copy)
 	if not p2.typeCondition then
 		return true
@@ -389,24 +405,24 @@ function Module1:fragmentMatches(p2, p3, p4, p5): boolean
 	end
 	if self.usingPossibleTypes and self.supertypeMap:has(Value) then
 		local SupertypeSet = self:getSupertypeSet(p3, true)
-		local SupertypeSets = { SupertypeSet }
+		local List = { SupertypeSet }
 		
-		local function maybeEnqueue(p6) --[[ Line: 767 | Recovered 1 call inlined by the compiler ]]
-			-- upvalues: self (copy), Array (upval), SupertypeSets (copy)
+		local function maybeEnqueue(p6)
+			-- upvalues: self (copy), Array (upval), List (copy)
 			local SupertypeSet = self:getSupertypeSet(p6, false)
 			
-			if SupertypeSet and SupertypeSet.size > 0 and Array.indexOf(SupertypeSets, SupertypeSet) < 1 then
-				table.insert(SupertypeSets, SupertypeSet)
+			if SupertypeSet and SupertypeSet.size > 0 and Array.indexOf(List, SupertypeSet) < 1 then
+				table.insert(List, SupertypeSet)
 			end
 		end
 		
 		local IsSizeAbove: boolean = p4 ~= nil and self.fuzzySubtypes.size > 0
 		local Flag = false
 		
-		for i, _ in SupertypeSets do
-			local SupertypeSet1 = SupertypeSets[i]
+		for i, _ in List do
+			local Entry = List[i]
 			
-			if SupertypeSet1:has(Value) then
+			if Entry:has(Value) then
 				if not SupertypeSet:has(Value) then
 					if Flag then
 						InvariantFunction.warn(("Inferring subtype %s of supertype %s"):format(p3, Value))
@@ -415,21 +431,26 @@ function Module1:fragmentMatches(p2, p3, p4, p5): boolean
 				end
 				return true
 			else
-				SupertypeSet1:forEach(maybeEnqueue)
+				Entry:forEach(maybeEnqueue)
 				
-				if IsSizeAbove and i == #SupertypeSets and SelectionSetMatchesResultFunction(p2.selectionSet, p4, p5) then
+				if IsSizeAbove and i == #List and SelectionSetMatchesResultFunction(p2.selectionSet, p4, p5) then
 					IsSizeAbove = false
 					Flag = true
 					Array.forEach(self.fuzzySubtypes:entries(), function(Entry): number
-						-- upvalues: p3 (copy), self (copy), Array (upval), SupertypeSets (copy), maybeEnqueue (copy)
+						-- upvalues: p3 (copy), self (copy), Array (upval), List (copy)
 						local Entry1 = Entry[1]
 						local ExecResult = Entry[2]:exec(p3)
 						
 						if ExecResult and ExecResult[1] == p3 then
-							maybeEnqueue(Entry1)
+							local SupertypeSet = self:getSupertypeSet(Entry1, false)
+							
+							if SupertypeSet and SupertypeSet.size > 0 and Array.indexOf(List, SupertypeSet) < 1 then
+								table.insert(List, SupertypeSet)
+							end
 						end
 						return 1
 					end)
+					continue
 				end
 			end
 		end
@@ -437,14 +458,14 @@ function Module1:fragmentMatches(p2, p3, p4, p5): boolean
 	return false
 end
 
-function Module1:hasKeyArgs(p6, p7): boolean
+function Module:hasKeyArgs(p6, p7): boolean
 	local FieldPolicy = self:getFieldPolicy(p6, p7, false)
 	
 	return FieldPolicy ~= nil and FieldPolicy.keyFn ~= nil
 end
 
-function Module1:getStoreFieldName(FieldFunctionOptions)
-	-- upvalues: ArgumentsObjectFromFieldFunction (copy), Callback1 (ref), StoreKeyNameFromFieldFunction (copy), GetStoreKeyNameFunction (copy), FieldNameFromStoreNameFunction (copy), argsFromFieldSpecifier (copy)
+function Module:getStoreFieldName(FieldFunctionOptions)
+	-- upvalues: ArgumentsObjectFromFieldFunction (copy), Callback (ref), StoreKeyNameFromFieldFunction (copy), GetStoreKeyNameFunction (copy), FieldNameFromStoreNameFunction (copy)
 	local Typename = FieldFunctionOptions.typename
 	local FieldName = FieldFunctionOptions.fieldName
 	local FieldPolicy = self:getFieldPolicy(Typename, FieldName, false)
@@ -452,19 +473,19 @@ function Module1:getStoreFieldName(FieldFunctionOptions)
 	local KeyFn = if FieldPolicy then FieldPolicy.keyFn else nil
 	
 	if KeyFn and Typename then
-		local Data = {
+		local config = {
 			typename = Typename,
 			fieldName = FieldName,
 			field = FieldFunctionOptions.field or nil,
 			variables = FieldFunctionOptions.variables
 		}
-		local ArgsFromFieldSpecifierResult = argsFromFieldSpecifier(FieldFunctionOptions)
+		local ArgumentsObjectFromFieldResult = if FieldFunctionOptions.args == nil then if FieldFunctionOptions.field then ArgumentsObjectFromFieldFunction(FieldFunctionOptions.field, FieldFunctionOptions.variables) else nil else FieldFunctionOptions.args
 		local KeyFnResult = nil
 		while KeyFn do
-			KeyFnResult = KeyFn(ArgsFromFieldSpecifierResult, Data)
+			KeyFnResult = KeyFn(ArgumentsObjectFromFieldResult, config)
 			
 			if type(KeyFnResult) == "table" then
-				KeyFn = Callback1(KeyFnResult)
+				KeyFn = Callback(KeyFnResult)
 				continue
 			end
 			Enabled = KeyFnResult or FieldName
@@ -472,12 +493,12 @@ function Module1:getStoreFieldName(FieldFunctionOptions)
 		end
 	end
 	if Enabled == nil then
-		Enabled = if FieldFunctionOptions.field then StoreKeyNameFromFieldFunction(FieldFunctionOptions.field, FieldFunctionOptions.variables) else GetStoreKeyNameFunction(FieldName, argsFromFieldSpecifier(FieldFunctionOptions))
+		Enabled = if FieldFunctionOptions.field then StoreKeyNameFromFieldFunction(FieldFunctionOptions.field, FieldFunctionOptions.variables) else GetStoreKeyNameFunction(FieldName, if FieldFunctionOptions.args == nil then if FieldFunctionOptions.field then ArgumentsObjectFromFieldFunction(FieldFunctionOptions.field, FieldFunctionOptions.variables) else nil else FieldFunctionOptions.args)
 	end
 	return if Enabled == false then FieldName elseif FieldName == FieldNameFromStoreNameFunction(Enabled) then Enabled else FieldName .. ":" .. Enabled
 end
 
-function Module1:readField(FieldFunctionOptions, p6)
+function Module:readField(FieldFunctionOptions, p6)
 	-- upvalues: FieldNameFromStoreNameFunction (copy), Callback2 (ref), CacheSlot (copy)
 	local From = FieldFunctionOptions.from
 	
@@ -491,9 +512,8 @@ function Module1:readField(FieldFunctionOptions, p6)
 		end
 	end
 	local StoreFieldName = self:getStoreFieldName(FieldFunctionOptions)
-	local FieldNameFromStoreNameResult = FieldNameFromStoreNameFunction(StoreFieldName)
 	local FieldValue = p6.store:getFieldValue(From, StoreFieldName)
-	local FieldPolicy = self:getFieldPolicy(FieldFunctionOptions.typename, FieldNameFromStoreNameResult, false)
+	local FieldPolicy = self:getFieldPolicy(FieldFunctionOptions.typename, FieldNameFromStoreNameFunction(StoreFieldName), false)
 	local Read = if FieldPolicy then FieldPolicy.read else nil
 	
 	return if Read then CacheSlot:withValue(self.cache, Read, {
@@ -502,7 +522,7 @@ function Module1:readField(FieldFunctionOptions, p6)
 	}) else FieldValue
 end
 
-function Module1:getMergeFunction(p6, p7, p8)
+function Module:getMergeFunction(p6, p7, p8)
 	local FieldPolicy = self:getFieldPolicy(p6, p7, false)
 	local Merge = if FieldPolicy then FieldPolicy.merge else FieldPolicy
 	
@@ -517,7 +537,7 @@ function Module1:getMergeFunction(p6, p7, p8)
 	return Merge
 end
 
-function Module1.runMergeFunction(p6, p7, p8, p9, p10, p11)
+function Module.runMergeFunction(p6, p7, p8, p9, p10, p11)
 	-- upvalues: mergeTrueFn (ref), Callback3 (ref), mergeFalseFn (ref), Callback2 (ref)
 	local Field = p9.field
 	local Typename = p9.typename
@@ -540,15 +560,15 @@ function Module1.runMergeFunction(p6, p7, p8, p9, p10, p11)
 	}, p10, p11 or {}))
 end
 
-Module.Policies = Module1
+PoliciesModule.Policies = Module
 
 Callback2 = function(p6, From, FieldFunctionOptions, p7, Storage)
-	-- upvalues: FieldNameFromStoreNameFunction (copy), ArgumentsObjectFromFieldFunction (copy), IsReferenceFunction (copy), Object (copy), HasOwnPropertyModule (copy), InvariantFunction (copy), StringifyForDisplayFunction (copy), Array (copy), Callback3 (ref), argsFromFieldSpecifier (copy)
+	-- upvalues: FieldNameFromStoreNameFunction (copy), ArgumentsObjectFromFieldFunction (copy), IsReferenceFunction (copy), Object (copy), HasOwnPropertyModule (copy), InvariantFunction (copy), StringifyForDisplayFunction (copy), Array (copy), Callback3 (ref)
 	local StoreFieldName = p6:getStoreFieldName(FieldFunctionOptions)
 	local Variables = FieldFunctionOptions.variables or p7.variables
 	
 	return {
-		args = argsFromFieldSpecifier(FieldFunctionOptions),
+		args = if FieldFunctionOptions.args == nil then if FieldFunctionOptions.field then ArgumentsObjectFromFieldFunction(FieldFunctionOptions.field, FieldFunctionOptions.variables) else nil else FieldFunctionOptions.args,
 		field = FieldFunctionOptions.field or nil,
 		fieldName = FieldNameFromStoreNameFunction(StoreFieldName),
 		storeFieldName = StoreFieldName,
@@ -564,7 +584,7 @@ Callback2 = function(p6, From, FieldFunctionOptions, p7, Storage)
 		readField = function(_, Tbl, ...)
 			-- upvalues: Object (upval), From (copy), HasOwnPropertyModule (upval), InvariantFunction (upval), StringifyForDisplayFunction (upval), Array (upval), Variables (copy), p6 (copy), p7 (copy)
 			local ValueType = type(Tbl)
-			local List = {
+			local list = {
 				if ValueType == "table" then Object.assign(table.clone(Tbl), if Tbl.from == Object.None then { from = "<Object.None>" } else nil) else Tbl,
 				if select("#", ...) >= 1 then "<nil>" else nil
 			}
@@ -577,7 +597,7 @@ Callback2 = function(p6, From, FieldFunctionOptions, p7, Storage)
 				}
 			else
 				if ValueType ~= "table" then
-					InvariantFunction.warn(("Unexpected readField arguments: %s"):format(StringifyForDisplayFunction(Array.from(List))))
+					InvariantFunction.warn(("Unexpected readField arguments: %s"):format(StringifyForDisplayFunction(Array.from(list))))
 					
 					return
 				end
@@ -588,7 +608,7 @@ Callback2 = function(p6, From, FieldFunctionOptions, p7, Storage)
 				end
 			end
 			if _G.__DEV__ and AssignResult.from == nil then
-				InvariantFunction.warn(("Undefined 'from' passed to readField with arguments %s"):format(StringifyForDisplayFunction(Array.from(List))))
+				InvariantFunction.warn(("Undefined 'from' passed to readField with arguments %s"):format(StringifyForDisplayFunction(Array.from(list))))
 			end
 			if AssignResult.variables == nil then
 				AssignResult.variables = Variables
@@ -632,37 +652,23 @@ local function keyObjEncode(KeyObject, p8): string
 	-- upvalues: Array (copy), keyObjEncode (copy), HttpService (copy)
 	assert(typeof(p8) == "table", "specifier must be an array")
 	
-	return if next(p8) then "{" .. Array.join(Array.filter(Array.map(p8, function(Input, A: number): string
+	return if next(p8) then "{" .. Array.join(Array.filter(Array.map(p8, function(Input, p9: number): string
 		-- upvalues: Array (upval), KeyObject (copy), p8 (copy), keyObjEncode (upval), HttpService (upval)
-		if Array.isArray(Input) then
-			return ""
-		elseif not KeyObject[Input] then
-			return ""
-		elseif A < #p8 then
-			local KeyObjEncodeResult = if Array.isArray(p8[A + 1]) then keyObjEncode(KeyObject[Input], p8[A + 1]) else HttpService:JSONEncode(KeyObject[Input])
-			
-			return HttpService:JSONEncode(Input) .. ":" .. KeyObjEncodeResult
-		else
-			return HttpService:JSONEncode(Input) .. ":" .. HttpService:JSONEncode(KeyObject[Input])
-		end
+		return if Array.isArray(Input) then "" elseif KeyObject[Input] then if p9 < #p8 then HttpService:JSONEncode(Input) .. ":" .. (if Array.isArray(p8[p9 + 1]) then keyObjEncode(KeyObject[Input], p8[p9 + 1]) else HttpService:JSONEncode(KeyObject[Input])) else HttpService:JSONEncode(Input) .. ":" .. HttpService:JSONEncode(KeyObject[Input]) else ""
 	end), function(p9): boolean
 		return p9 ~= ""
 	end), ",") .. "}" else "[]"
 end
 
-Callback1 = function(KeyArgs)
+Callback = function(KeyArgs)
 	-- upvalues: keyObjEncode (copy), Callback4 (ref)
 	return function(p8, p9)
 		-- upvalues: keyObjEncode (upval), Callback4 (upval), KeyArgs (copy)
-		if p8 then
-			return ("%s:%s"):format(p9.fieldName, (keyObjEncode(Callback4(p8, KeyArgs, false), KeyArgs)))
-		else
-			return p9.fieldName
-		end
+		return if p8 then ("%s:%s"):format(p9.fieldName, (keyObjEncode(Callback4(p8, KeyArgs, false), KeyArgs))) else p9.fieldName
 	end
 end
 
-Callback = function(KeyFields)
+Callback1 = function(KeyFields)
 	-- upvalues: Trie (copy), CanUseWeakMap (copy), Callback5 (ref), Callback4 (ref), keyObjEncode (copy)
 	local NewTrie = Trie.new(CanUseWeakMap)
 	
@@ -688,12 +694,12 @@ end
 
 Callback5 = function(SelectionSet, FragmentMap)
 	-- upvalues: Set (copy), Array (copy), IsFieldFunction (copy), Callback5 (ref), GetFragmentFromSelectionFunction (copy)
-	local T = {}
+	local t = {}
 	local NewSet = Set.new({ SelectionSet })
 	
-	for _, Value in NewSet do
-		Array.forEach(Value.selections, function(p8)
-			-- upvalues: IsFieldFunction (upval), T (copy), Callback5 (upval), FragmentMap (copy), GetFragmentFromSelectionFunction (upval), NewSet (copy)
+	for _, value in NewSet do
+		Array.forEach(value.selections, function(p8)
+			-- upvalues: IsFieldFunction (upval), t (copy), Callback5 (upval), FragmentMap (copy), GetFragmentFromSelectionFunction (upval), NewSet (copy)
 			if IsFieldFunction(p8) then
 				if p8.alias then
 					local Value = p8.alias.value
@@ -701,24 +707,26 @@ Callback5 = function(SelectionSet, FragmentMap)
 					
 					if Value1 ~= Value then
 						local Aliases = nil
-						if T.aliases then
-							Aliases = T.aliases
+						if t.aliases then
+							Aliases = t.aliases
 						else
-							T.aliases = {}
-							Aliases = T.aliases
+							t.aliases = {}
+							Aliases = t.aliases
 						end
 						Aliases[Value1] = Value
 					end
 				end
 				if p8.selectionSet then
 					local Subsets = nil
-					if T.subsets then
-						Subsets = T.subsets
+					if t.subsets then
+						Subsets = t.subsets
 					else
-						T.subsets = {}
-						Subsets = T.subsets
+						t.subsets = {}
+						Subsets = t.subsets
 					end
 					Subsets[p8.name.value] = Callback5(p8.selectionSet, FragmentMap)
+					
+					return
 				end
 			else
 				local FragmentFromSelection = GetFragmentFromSelectionFunction(p8, FragmentMap)
@@ -729,34 +737,34 @@ Callback5 = function(SelectionSet, FragmentMap)
 			end
 		end)
 	end
-	return T
+	return t
 end
 
 Callback4 = function(p8, List, p9, AliasMap)
 	-- upvalues: Callback4 (ref), HasOwnPropertyModule (copy), InvariantFunction (copy)
-	local T = {}
+	local t = {}
 	local v2 = nil
 	
-	for _, Value in List do
-		if type(Value) ~= "table" then
+	for _, value in List do
+		if type(value) ~= "table" then
 			local Aliases = if AliasMap then AliasMap.aliases else AliasMap
-			local Alias = if Aliases and Aliases[Value] then Aliases[Value] else Value
+			local Alias = if Aliases and Aliases[value] then Aliases[value] else value
 			
 			if HasOwnPropertyModule(p8, Alias) then
-				v2 = Value
-				T[v2] = p8[Alias]
+				v2 = value
+				t[v2] = p8[Alias]
 			else
 				InvariantFunction(not p9, ("Missing field '%s' while computing key fields"):format(Alias))
 				v2 = nil
 			end
 		elseif type(v2) == "string" then
 			local Subsets = if AliasMap then AliasMap.subsets else AliasMap
-			T[v2] = Callback4(p8[v2], Value, p9, if Subsets then Subsets[v2] else Subsets)
+			t[v2] = Callback4(p8[v2], value, p9, if Subsets then Subsets[v2] else Subsets)
 		end
 	end
-	return T
+	return t
 end
 
-Module.None = Object.None
+PoliciesModule.None = Object.None
 
-return Module
+return PoliciesModule

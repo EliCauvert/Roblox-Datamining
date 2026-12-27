@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
@@ -12,11 +9,10 @@ local Constants = require(CorePackages.Workspace.Packages.CoreScriptsCommon).Con
 local ThemeModule = require(Modules.Settings.Theme)
 local AppFonts = require(CorePackages.Workspace.Packages.Style).AppFonts
 local GameInviteEvents = require(CorePackages.Workspace.Packages.GameInvite).GameInviteEvents
-local ConstantsModule = require(ShareGame.Constants)
 local PresenceUtilModule = require(ShareGame.PresenceUtil)
 local SingleUserThumbnailModule = require(ShareGame.Components.SingleUserThumbnail)
 local InviteButtonModule = require(ShareGame.Components.InviteButton)
-local InviteStatus = ConstantsModule.InviteStatus
+local InviteStatus = require(ShareGame.Constants).InviteStatus
 local ThrottleFunctionCallModule = require(ShareGame.ThrottleFunctionCall)
 local GetFFlagAbuseReportAnalyticsHasLaunchDataModule = require(Modules.Settings.Flags.GetFFlagAbuseReportAnalyticsHasLaunchData)
 local GetFFlagEnableNewInviteSendEndpointModule = require(Modules.Flags.GetFFlagEnableNewInviteSendEndpoint)
@@ -35,13 +31,13 @@ return function(p1)
 		local Analytics = p1.analytics
 		
 		if InviteStatus1 and InviteStatus1 ~= InviteStatus.Failed then return end
-		local function v26(Result)
+		local function v25(Result)
 			-- upvalues: User (upval), Players (upval), Analytics (copy)
 			if not Result then return end
-			local List = { User.id }
+			local list = { User.id }
 			
 			if Players.LocalPlayer and Result then
-				Analytics:onActivatedInviteSent(Players.LocalPlayer.UserId, Result.conversationId, List)
+				Analytics:onActivatedInviteSent(Players.LocalPlayer.UserId, Result.conversationId, list)
 			end
 		end
 		
@@ -51,9 +47,11 @@ return function(p1)
 				recipient = User.id,
 				isLaunchDataProvided = if GetFFlagAbuseReportAnalyticsHasLaunchDataModule() then IsNotLaunchDataMatch else nil
 			})
-			InviteUserFunction(User.id, Analytics, p1.trigger, p1.inviteMessageId, p1.launchData):andThen(v26, function() end)
+			InviteUserFunction(User.id, Analytics, p1.trigger, p1.inviteMessageId, p1.launchData):andThen(v25, function() end)
+			
+			return
 		else
-			InviteUserFunction(User.id):andThen(v26, function() end)
+			InviteUserFunction(User.id):andThen(v25, function() end)
 		end
 	end, { p1.inviteUser, p1.inviteStatus, p1.analytics, User })
 	

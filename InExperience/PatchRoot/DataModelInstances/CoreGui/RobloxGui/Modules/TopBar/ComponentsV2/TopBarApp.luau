@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 17.0ms ]]
-
-local _ = game:GetService("CoreGui")
+﻿local _ = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local VRService = game:GetService("VRService")
 local Parent = script.Parent.Parent
@@ -16,7 +13,6 @@ local FFlagEnableRestyleTopBarModule = require(CorePackages.Workspace.Packages.I
 local RestyleTimerModule = if FFlagEnableRestyleTopBarModule then require(Presentation.RestyleTimer) else nil
 local FFlagExperienceAgeRatingBadge = require(CorePackages.Workspace.Packages.InExperienceTopBar).Flags.FFlagExperienceAgeRatingBadge
 local CoreGuiCommonModule = require(CorePackages.Workspace.Packages.CoreGuiCommon)
-local CoreScriptsRoactCommonModule = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local DisplayModule = require(CorePackages.Workspace.Packages.Display)
 local ReactModule = require(CorePackages.Packages.React)
@@ -24,7 +20,6 @@ local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
 local _ = require(CorePackages.Workspace.Packages.Songbird)
 local SwitchServerModule = require(CorePackages.Workspace.Packages.SwitchServer)
-local Traversal = CoreScriptsRoactCommonModule.Traversal
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local UniversalAppPolicyModule = require(CorePackages.Workspace.Packages.UniversalAppPolicy)
 local FFlagAddMenuNavigationToggleDialog = SharedFlagsModule.FFlagAddMenuNavigationToggleDialog
@@ -32,7 +27,7 @@ local FFlagGamepadNavigationDialogABTestModule = require(Parent.Flags.FFlagGamep
 local FFlagEnablePlaytestModeUnibar = SharedFlagsModule.FFlagEnablePlaytestModeUnibar
 local FFlagUseUIOverlayForCloudPlay = SharedFlagsModule.FFlagUseUIOverlayForCloudPlay
 local FFlagEnableTeamTestLua = SharedFlagsModule.FFlagEnableTeamTestLua
-local FFlagAddTraversalBackButton = Traversal.Flags.FFlagAddTraversalBackButton
+local FFlagAddTraversalBackButton = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).Traversal.Flags.FFlagAddTraversalBackButton
 local GetFFlagEnableCrossExpVoiceFunction = SharedFlagsModule.GetFFlagEnableCrossExpVoice
 local GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction = SharedFlagsModule.GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoice
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
@@ -113,13 +108,15 @@ local function handleShopGlobalIconActivated()
 	if FFlagCenterInExperienceShopWindow then
 		if ToggleInExperienceShopWindow then
 			ToggleInExperienceShopWindow()
+			
+			return
 		end
 	elseif ServiceModule and ConstantsModule1 then
 		ServiceModule:toggleWindow(ConstantsModule1.IN_EXPERIENCE_SHOP_ID)
 	end
 end
 
-local function canShowAssistantBuild(): boolean --[[ Line: 155 | Recovered 1 call inlined by the compiler ]]
+local function _(): boolean
 	-- upvalues: BuildModeLaunchModule (copy), VRService (copy)
 	return BuildModeLaunchModule:hasBuildMode() and not VRService.VREnabled
 end
@@ -135,7 +132,7 @@ local function getIsConfirmationOpen(p1)
 end
 
 return function(_)
-	-- upvalues: UniversalAppPolicyModule (copy), SignalsReactModule (copy), CoreGuiCommonModule (copy), DisplayModule (copy), FFlagEnableInExperienceShop1 (copy), FFlagTopBarShopIconV2Module (copy), getShopGlobalIconEnabled (copy), getShopGlobalStatusIndicatorEnabled (copy), handleShopGlobalIconActivated (copy), ReactModule (copy), InExperienceShopModule (copy), UseMappedSignal (copy), NewResult (copy), IsSpatialFunction (copy), FFlagExperienceAgeRatingBadge (copy), ExperienceAgeRatingPolicyModule (copy), GamepadConnectorModule (copy), VRService (copy), ConstantsModule (copy), FFlagShowSwitchServerButton1 (copy), getShouldEnableSwitchServer (copy), getIsConfirmationOpen (copy), GetSwitchServerStoreFunction (copy), View (copy), FFlagExperienceAgeRatingBadge (copy), IsSideSheetEnabledModule (copy), SelectionCursorProvider (copy), MenuIconModule (copy), FFlagAddTraversalBackButton (copy), TraversalBackButtonModule (copy), MenuIconContextModule (copy), UnibarModule (copy), ShopIconModule (ref), ShopGlobalIcon (copy), FFlagExperienceShopNewIconography (copy), CommonIconModule (copy), FFlagEnableRestyleTopBarModule (copy), FFlagUseUIOverlayForCloudPlay (copy), RestyleTimerModule (copy), FFlagAddMenuNavigationToggleDialog (copy), MenuNavigationToggleDialogModule (copy), FFlagGamepadNavigationDialogABTestModule (copy), GamepadNavigationDialogModule (copy), SwitchServerConfirmation (copy), JoinVoiceBinderModule (copy), GetFFlagEnableCrossExpVoiceFunction (copy), PartyMicBinderModule (copy), AnalyticsModule (copy), FFlagEnablePlaytestModeUnibar (copy), PlaytestModeTooltipModule (copy), FFlagEnableTeamTestLua (copy), UnpublishedPlaytestModeTooltip (copy), ExperienceAgeRatingBadgeModule (copy), FFlagAppNavMyStatsTab (copy), BuildModeLaunchModule (copy), BuildPillMenuPortalHost (copy), HealthBar (copy), FFlagEnableFreeTrialTopBarChip (copy), FreeTrialChipHostModule (copy), VoiceStateContextModule (copy), VRBottomUnibarModule (copy), Default (copy), IsInExperienceUIVREnabled (copy), canShowAssistantBuild (copy)
+	-- upvalues: UniversalAppPolicyModule (copy), SignalsReactModule (copy), CoreGuiCommonModule (copy), DisplayModule (copy), FFlagEnableInExperienceShop1 (copy), FFlagTopBarShopIconV2Module (copy), getShopGlobalIconEnabled (copy), getShopGlobalStatusIndicatorEnabled (copy), handleShopGlobalIconActivated (copy), ReactModule (copy), InExperienceShopModule (copy), UseMappedSignal (copy), NewResult (copy), IsSpatialFunction (copy), FFlagExperienceAgeRatingBadge (copy), ExperienceAgeRatingPolicyModule (copy), GamepadConnectorModule (copy), VRService (copy), ConstantsModule (copy), FFlagShowSwitchServerButton1 (copy), getShouldEnableSwitchServer (copy), getIsConfirmationOpen (copy), GetSwitchServerStoreFunction (copy), View (copy), FFlagExperienceAgeRatingBadge (copy), IsSideSheetEnabledModule (copy), SelectionCursorProvider (copy), MenuIconModule (copy), FFlagAddTraversalBackButton (copy), TraversalBackButtonModule (copy), MenuIconContextModule (copy), UnibarModule (copy), ShopIconModule (ref), ShopGlobalIcon (copy), FFlagExperienceShopNewIconography (copy), CommonIconModule (copy), FFlagEnableRestyleTopBarModule (copy), FFlagUseUIOverlayForCloudPlay (copy), RestyleTimerModule (copy), FFlagAddMenuNavigationToggleDialog (copy), MenuNavigationToggleDialogModule (copy), FFlagGamepadNavigationDialogABTestModule (copy), GamepadNavigationDialogModule (copy), SwitchServerConfirmation (copy), JoinVoiceBinderModule (copy), GetFFlagEnableCrossExpVoiceFunction (copy), PartyMicBinderModule (copy), AnalyticsModule (copy), FFlagEnablePlaytestModeUnibar (copy), PlaytestModeTooltipModule (copy), FFlagEnableTeamTestLua (copy), UnpublishedPlaytestModeTooltip (copy), ExperienceAgeRatingBadgeModule (copy), FFlagAppNavMyStatsTab (copy), BuildModeLaunchModule (copy), BuildPillMenuPortalHost (copy), HealthBar (copy), FFlagEnableFreeTrialTopBarChip (copy), FreeTrialChipHostModule (copy), VoiceStateContextModule (copy), VRBottomUnibarModule (copy), Default (copy), IsInExperienceUIVREnabled (copy)
 	local UseAppPolicyResult = UniversalAppPolicyModule.useAppPolicy(function(p1)
 		return p1.getShowGameAgeRating()
 	end)
@@ -185,6 +182,8 @@ return function(_)
 			end
 			if IsSpatialFunction() then
 				GamepadConnectorModule:disconnectFromTopbar()
+				
+				return
 			else
 				GamepadConnectorModule:connectToTopbar()
 			end
@@ -306,7 +305,7 @@ return function(_)
 				Size = UDim2.fromOffset(0, ScaledTopBarButtonHeight),
 				Position = UDim2.new(1, -ScaledScreenSideOffset, 0, ScaledTopBarTopMargin)
 			}, {
-				BuildPillMenu = if FFlagAppNavMyStatsTab and canShowAssistantBuild() then ReactModule.createElement(BuildPillMenuPortalHost) else nil,
+				BuildPillMenu = if FFlagAppNavMyStatsTab and (BuildModeLaunchModule:hasBuildMode() and not VRService.VREnabled) then ReactModule.createElement(BuildPillMenuPortalHost) else nil,
 				HealthBar = ReactModule.createElement(HealthBar)
 			}),
 			FreeTrialChipHost = if FFlagEnableFreeTrialTopBarChip then ReactModule.createElement(FreeTrialChipHostModule, {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -81,16 +78,16 @@ return {
 		checkDocument(p1)
 		local v1 = nil
 		
-		for _, Definition in ipairs(p1.definitions) do
-			if Definition.kind == "OperationDefinition" then
-				local Operation = Definition.operation
+		for _, definition in ipairs(p1.definitions) do
+			if definition.kind == "OperationDefinition" then
+				local Operation = definition.operation
 				
 				if Operation == "query" or Operation == "mutation" or Operation == "subscription" then
-					return Definition
+					return definition
 				end
 			end
-			if Definition.kind == "FragmentDefinition" and not Boolean.toJSBoolean(v1) then
-				v1 = Definition
+			if definition.kind == "FragmentDefinition" and not Boolean.toJSBoolean(v1) then
+				v1 = definition
 			end
 		end
 		if Boolean.toJSBoolean(v1) then
@@ -101,17 +98,17 @@ return {
 	end,
 	getDefaultValues = function(p2)
 		-- upvalues: Array (copy), Boolean (copy), ValueToObjectRepresentationFunction (copy)
-		local T = {}
+		local t = {}
 		local VariableDefinitions = if p2 == nil then nil else p2.variableDefinitions
 		
 		if VariableDefinitions ~= nil and #VariableDefinitions > 0 then
 			Array.forEach(VariableDefinitions, function(p3)
-				-- upvalues: Boolean (upval), ValueToObjectRepresentationFunction (upval), T (copy)
+				-- upvalues: Boolean (upval), ValueToObjectRepresentationFunction (upval), t (copy)
 				if Boolean.toJSBoolean(p3.defaultValue) then
-					ValueToObjectRepresentationFunction(T, p3.variable.name, p3.defaultValue)
+					ValueToObjectRepresentationFunction(t, p3.variable.name, p3.defaultValue)
 				end
 			end)
 		end
-		return T
+		return t
 	end
 }

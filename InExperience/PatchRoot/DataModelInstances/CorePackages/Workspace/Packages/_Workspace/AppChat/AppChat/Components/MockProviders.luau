@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local ProviderContainer = require(Parent.RoactUtils).Components.ProviderContainer
 local StyleModule = require(Parent.Style)
 local StyleProviderWithDefaultTheme = StyleModule.StyleProviderWithDefaultTheme
 local LocalizationProvider = require(Parent.Localization).LocalizationProvider
-local UIBloxModule = require(Parent.UIBlox)
 local FoundationProvider = require(Parent.Foundation).FoundationProvider
-local LayerCollectorProvider = UIBloxModule.Core.Layout.LayerCollector.LayerCollectorProvider
+local LayerCollectorProvider = require(Parent.UIBlox).Core.Layout.LayerCollector.LayerCollectorProvider
 local Signal = require(Parent.AppCommonLib).Signal
 local CryoModule = require(Parent.Cryo)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
@@ -25,15 +21,15 @@ local HapticFeedbackConfig = require(AppChat.Utils.HapticFeedback).HapticFeedbac
 local RoduxModule = require(Parent.Rodux)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local RoactNavigationModule = require(Parent.RoactNavigation)
-local WithFlags = {
+local config = {
 	withUiModeSupport = false,
 	withLayerCollector = true,
 	withApolloProvider = true
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), WithFlags (copy), RealtimeProvider (copy), FoundationProvider (copy), StyleProviderWithDefaultTheme (copy), LocalizationProvider (copy), Signal (copy), LayerCollectorProvider (copy), RoactRoduxModule (copy), RoduxModule (copy), UniversalAppPolicyModule (copy), SocialPoliciesModule (copy), StyleModule (copy), MockApolloClientFunction (copy), MockUserDataModule (copy), UserProfilesModule (copy), ApolloClientModule (copy), InteractionFeedbackModule (copy), HapticFeedbackConfig (copy), RoactNavigationModule (copy), ReactModule (copy), ProviderContainer (copy)
-	local UnionResult = CryoModule.Dictionary.union(WithFlags, p1)
+	-- upvalues: CryoModule (copy), config (copy), RealtimeProvider (copy), FoundationProvider (copy), StyleProviderWithDefaultTheme (copy), LocalizationProvider (copy), Signal (copy), LayerCollectorProvider (copy), RoactRoduxModule (copy), RoduxModule (copy), UniversalAppPolicyModule (copy), SocialPoliciesModule (copy), StyleModule (copy), MockApolloClientFunction (copy), MockUserDataModule (copy), UserProfilesModule (copy), ApolloClientModule (copy), InteractionFeedbackModule (copy), HapticFeedbackConfig (copy), RoactNavigationModule (copy), ReactModule (copy), ProviderContainer (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local List = {}
 	
 	if UnionResult.realtime then

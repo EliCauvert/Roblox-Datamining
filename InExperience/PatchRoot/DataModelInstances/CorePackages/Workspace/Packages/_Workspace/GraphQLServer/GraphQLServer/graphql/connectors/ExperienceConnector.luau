@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
+﻿local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
 local _ = require(GraphQLServer.Parent.LuauPolyfill)
 local _ = require(GraphQLServer.graphql.generatedTypes)
 local PromiseModule = require(GraphQLServer.Parent.Promise)
@@ -10,11 +7,10 @@ local FetchModule = require(GraphQLServer.Parent.Fetch)
 local Fetch = FetchModule.fetch
 local Response = FetchModule.Response
 local UrlBuilder = require(GraphQLServer.Parent.UrlBuilder).UrlBuilder
-local UrlBase = require(GraphQLServer.Parent.UrlBuilder).UrlBase
 local GamesGamesUniverseIdsUniverseIds = UrlBuilder.fromString("games:games?universeIds={universeIds}")
 local NewUrlBuilder = UrlBuilder.new({
 	path = "games/{universeId}/media",
-	base = UrlBase.new("games", 2)
+	base = require(GraphQLServer.Parent.UrlBuilder).UrlBase.new("games", 2)
 })
 
 return {
@@ -40,6 +36,8 @@ return {
 			
 			if v2 then
 				Callback1(v2.data[1])
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for experience with universeId: %s.", UniverseIds)))
 			end
@@ -67,6 +65,8 @@ return {
 			
 			if v2 then
 				Callback1(v2.data)
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for experience media for universeId: %s.", UniverseId)))
 			end

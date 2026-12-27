@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Jsutils = Parent.jsutils
 local Language = Parent.language
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
@@ -402,11 +399,7 @@ Type = GraphQLObjectType.new({
 						-- upvalues: IsAbstractTypeFunction (upval)
 						local Schema = p2.schema
 						
-						if IsAbstractTypeFunction(p1) then
-							return Schema:getPossibleTypes(p1)
-						else
-							return nil
-						end
+						return if IsAbstractTypeFunction(p1) then Schema:getPossibleTypes(p1) else nil
 					end
 				}
 			},
@@ -718,52 +711,6 @@ TypeKind = GraphQLEnumType.new({
 		}
 	})
 })
-local SchemaInfo = {
-	name = "__schema",
-	description = "Access the current type schema of this server.",
-	deprecationReason = nil,
-	extensions = nil,
-	astNode = nil,
-	type = GraphQLNonNull.new(Schema),
-	args = {},
-	resolve = function(_, _, _, p1)
-		return p1.schema
-	end
-}
-local TypeInfo = {
-	name = "__type",
-	description = "Request the type information of a single type.",
-	deprecationReason = nil,
-	extensions = nil,
-	astNode = nil,
-	type = Type,
-	args = {
-		{
-			name = "name",
-			description = nil,
-			defaultValue = nil,
-			deprecationReason = nil,
-			extensions = nil,
-			astNode = nil,
-			type = GraphQLNonNull.new(GraphQLString)
-		}
-	},
-	resolve = function(_, p1, _, p2)
-		return p2.schema:getType(p1.name)
-	end
-}
-local TypenameInfo = {
-	name = "__typename",
-	description = "The name of the current Object type at runtime.",
-	deprecationReason = nil,
-	extensions = nil,
-	astNode = nil,
-	type = GraphQLNonNull.new(GraphQLString),
-	args = {},
-	resolve = function(_, _, _, p1)
-		return p1.parentType.name
-	end
-}
 local FreezeResult1 = Object.freeze({
 	Schema, Directive, DirectiveLocation1, Type, Field, InputValue, EnumValue,
 	TypeKind
@@ -778,9 +725,52 @@ return {
 			return p1.name == p2.name
 		end)
 	end,
-	TypeNameMetaFieldDef = TypenameInfo,
-	TypeMetaFieldDef = TypeInfo,
-	SchemaMetaFieldDef = SchemaInfo,
+	TypeNameMetaFieldDef = {
+		name = "__typename",
+		description = "The name of the current Object type at runtime.",
+		deprecationReason = nil,
+		extensions = nil,
+		astNode = nil,
+		type = GraphQLNonNull.new(GraphQLString),
+		args = {},
+		resolve = function(_, _, _, p1)
+			return p1.parentType.name
+		end
+	},
+	TypeMetaFieldDef = {
+		name = "__type",
+		description = "Request the type information of a single type.",
+		deprecationReason = nil,
+		extensions = nil,
+		astNode = nil,
+		type = Type,
+		args = {
+			{
+				name = "name",
+				description = nil,
+				defaultValue = nil,
+				deprecationReason = nil,
+				extensions = nil,
+				astNode = nil,
+				type = GraphQLNonNull.new(GraphQLString)
+			}
+		},
+		resolve = function(_, p1, _, p2)
+			return p2.schema:getType(p1.name)
+		end
+	},
+	SchemaMetaFieldDef = {
+		name = "__schema",
+		description = "Access the current type schema of this server.",
+		deprecationReason = nil,
+		extensions = nil,
+		astNode = nil,
+		type = GraphQLNonNull.new(Schema),
+		args = {},
+		resolve = function(_, _, _, p1)
+			return p1.schema
+		end
+	},
 	TypeKind = FreezeResult,
 	__TypeKind = TypeKind,
 	__Schema = Schema,

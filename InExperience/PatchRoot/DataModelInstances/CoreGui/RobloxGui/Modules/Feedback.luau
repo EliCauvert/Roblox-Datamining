@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local LocalizationService = game:GetService("LocalizationService")
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -22,18 +19,15 @@ return {
 		if GlobalConfigModule.elementTracing then
 			RoactModule.setGlobalConfig({ elementTracing = true })
 		end
-		local LoggerMiddlewares = { RoduxModule.thunkMiddleware }
+		local List = { RoduxModule.thunkMiddleware }
 		
 		if GlobalConfigModule.logStore then
-			table.insert(LoggerMiddlewares, RoduxModule.loggerMiddleware)
+			table.insert(List, RoduxModule.loggerMiddleware)
 		end
-		local Element = RoactModule.createElement(RoactRoduxModule.StoreProvider, {
-			store = RoduxModule.Store.new(ReducersModule, nil, LoggerMiddlewares)
-		}, {
+		RoactModule.mount(RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = RoduxModule.Store.new(ReducersModule, nil, List) }, {
 			LocalizationProvider = RoactModule.createElement(LocalizationProvider, {
 				localization = Localization.new(LocalizationService.RobloxLocaleId)
 			}, { Feedback = RoactModule.createElement(FeedbackAppModule) })
-		})
-		RoactModule.mount(Element, CoreGui, "Feedback")
+		}), CoreGui, "Feedback")
 	end
 }

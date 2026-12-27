@@ -1,14 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local UserInputService = require(Foundation.Utility.Wrappers).Services.UserInputService
 local ConstantsModule = require(Foundation.Constants)
 local LoggerModule = require(Foundation.Utility.Logger)
-local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
 local PopoverContextModule = require(Foundation.Components.Popover.PopoverContext)
-local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 local RadiusModule = require(Foundation.Enums.Radius)
 local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
@@ -18,11 +13,11 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local PopoverModule = require(Foundation.Components.Popover)
-local Data = {
+local config = {
 	hasArrow = true,
 	testId = "--foundation-tooltip",
-	align = PopoverAlignModule.Start,
-	side = PopoverSideModule.Right
+	align = require(Foundation.Enums.PopoverAlign).Start,
+	side = require(Foundation.Enums.PopoverSide).Right
 }
 
 local function AnchorWrapper(p1)
@@ -54,23 +49,11 @@ local function AnchorWrapper(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), UseTokensModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), UserInputService (copy), PopoverModule (copy), AnchorWrapper (copy), WithCommonPropsModule (copy), RadiusModule (copy), ViewModule (copy), TextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseTokensModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), UserInputService (copy), PopoverModule (copy), AnchorWrapper (copy), WithCommonPropsModule (copy), RadiusModule (copy), ViewModule (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseTokensModuleResult = UseTokensModule()
 	local IsNotTextMatch: boolean = WithDefaultsModuleResult.text ~= nil and WithDefaultsModuleResult.text ~= ""
-	local UseScaledValueModuleResult = UseScaledValueModule(ConstantsModule.TOOLTIP_MAX_WIDTH)
-	local Data1 = if IsNotTextMatch then {
-		top = UDim.new(0, UseTokensModuleResult.Size.Size_150),
-		bottom = UDim.new(0, UseTokensModuleResult.Size.Size_200),
-		left = UDim.new(0, UseTokensModuleResult.Size.Size_200),
-		right = UDim.new(0, UseTokensModuleResult.Size.Size_200)
-	} else {
-		top = UDim.new(0, UseTokensModuleResult.Size.Size_100),
-		bottom = UDim.new(0, UseTokensModuleResult.Size.Size_150),
-		left = UDim.new(0, UseTokensModuleResult.Size.Size_150),
-		right = UDim.new(0, UseTokensModuleResult.Size.Size_150)
-	}
 	local UseMemoResult = ReactModule.useMemo(function(): string?
 		-- upvalues: WithDefaultsModuleResult (copy), UserInputService (upval)
 		if WithDefaultsModuleResult.shortcut == nil then
@@ -78,11 +61,11 @@ return ReactModule.memo(function(p1)
 		end
 		local Text = ""
 		
-		for i, Value in WithDefaultsModuleResult.shortcut do
-			local StringForKeyCode = UserInputService:GetStringForKeyCode(Value)
+		for i, value in WithDefaultsModuleResult.shortcut do
+			local StringForKeyCode = UserInputService:GetStringForKeyCode(value)
 			
 			if StringForKeyCode == nil or StringForKeyCode == "" then
-				StringForKeyCode = Value.Name
+				StringForKeyCode = value.Name
 			end
 			if i > 1 then
 				Text ..= " + "
@@ -113,9 +96,19 @@ return ReactModule.memo(function(p1)
 			end
 		}, ReactModule.createElement(ViewModule, {
 			tag = { ["col gap-xsmall auto-xy"] = true },
-			padding = Data1,
+			padding = if IsNotTextMatch then {
+				top = UDim.new(0, UseTokensModuleResult.Size.Size_150),
+				bottom = UDim.new(0, UseTokensModuleResult.Size.Size_200),
+				left = UDim.new(0, UseTokensModuleResult.Size.Size_200),
+				right = UDim.new(0, UseTokensModuleResult.Size.Size_200)
+			} else {
+				top = UDim.new(0, UseTokensModuleResult.Size.Size_100),
+				bottom = UDim.new(0, UseTokensModuleResult.Size.Size_150),
+				left = UDim.new(0, UseTokensModuleResult.Size.Size_150),
+				right = UDim.new(0, UseTokensModuleResult.Size.Size_150)
+			},
 			sizeConstraint = {
-				MaxSize = Vector2.new(UseScaledValueModuleResult, math.huge)
+				MaxSize = Vector2.new(UseScaledValueModule(ConstantsModule.TOOLTIP_MAX_WIDTH), 1e999)
 			}
 		}, {
 			Header = if WithDefaultsModuleResult.title == "" and not WithDefaultsModuleResult.shortcut then nil else ReactModule.createElement(ViewModule, {

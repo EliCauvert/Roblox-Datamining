@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local Parent = script:FindFirstAncestor("MomentsCreation").Parent
+﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -45,9 +42,11 @@ return function(p1)
 	local UseResult = ReactModule.useCallback(function(SelectedMode)
 		-- upvalues: p1 (copy), UseStateResult2 (copy)
 		if SelectedMode == nil or SelectedMode == p1.selectedMode then
-			UseStateResult2(function(A: number): number
-				return A + 1
+			UseStateResult2(function(p2: number): number
+				return p2 + 1
 			end)
+			
+			return
 		else
 			p1.onModeSelected(SelectedMode)
 		end
@@ -91,8 +90,8 @@ return function(p1)
 	})
 	local Segments = {}
 	
-	for _, Crop in p1.crops do
-		table.insert(Segments, { id = Crop.id, text = Crop.label })
+	for _, crop in p1.crops do
+		table.insert(Segments, { id = crop.id, text = crop.label })
 	end
 	local Element1 = ReactModule.createElement(View, {
 		LayoutOrder = 1,
@@ -117,14 +116,14 @@ return function(p1)
 	})
 	local Elements = {}
 	
-	for LayoutOrder, Mode in p1.modes do
-		Elements["Mode_" .. Mode.id] = ReactModule.createElement(OptionSelectorGroup.Item, {
+	for LayoutOrder, mode in p1.modes do
+		Elements["Mode_" .. mode.id] = ReactModule.createElement(OptionSelectorGroup.Item, {
 			LayoutOrder = LayoutOrder,
-			value = Mode.id,
-			label = Mode.label,
-			icon = Mode.icon,
-			isDisabled = Mode.isDisabled,
-			testId = "moments-reframe-mode-" .. Mode.id
+			value = mode.id,
+			label = mode.label,
+			icon = mode.icon,
+			isDisabled = mode.isDisabled,
+			testId = "moments-reframe-mode-" .. mode.id
 		})
 	end
 	local Element2 = ReactModule.createElement(View, {
@@ -205,10 +204,10 @@ return function(p1)
 			placement = InputPlacement.End
 		}) else nil
 	}) else nil
-	local T = {}
+	local t = {}
 	
 	if p1.status == "loading" then
-		T.Loading = ReactModule.createElement(View, {
+		t.Loading = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			testId = "moments-reframe-loading",
 			Size = UDim2.new(1, 0, 0, 96)
@@ -216,7 +215,7 @@ return function(p1)
 			Skeleton = ReactModule.createElement(Skeleton, { radius = Radius.Medium })
 		})
 	elseif p1.status == "ready" then
-		T.Sections = ReactModule.createElement(View, {
+		t.Sections = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "col gap-xxlarge size-full-0 auto-y"
 		}, { Crop = Element1, Camera = Element2, Adjust = Element21 })
@@ -246,7 +245,7 @@ return function(p1)
 					left = UDim.new(0, UseTokensResult.Padding.XLarge),
 					right = UDim.new(0, UseTokensResult.Padding.XLarge)
 				}
-			}, T)
+			}, t)
 		})
 	})
 end

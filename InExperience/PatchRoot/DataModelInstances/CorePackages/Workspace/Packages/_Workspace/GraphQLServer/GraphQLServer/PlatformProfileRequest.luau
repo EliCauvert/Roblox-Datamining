@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-return {
+﻿return {
 	hasPlatformFields = function(List): boolean
 		return table.find(List, "names.platformName") ~= nil or table.find(List, "platformProfileId") ~= nil
 	end,
@@ -14,11 +11,11 @@ return {
 		end
 		local List2 = {}
 		
-		for _, Value in List1 do
-			local Copy = table.clone(Value)
+		for _, value in List1 do
+			local Copy = table.clone(value)
 			
 			if HasFoundIndex then
-				local Copy1 = if type(Value.names) == "table" then table.clone(Value.names) else {}
+				local Copy1 = if type(value.names) == "table" then table.clone(value.names) else {}
 				
 				if type(Copy1.platformName) ~= "string" then
 					Copy1.platformName = ""

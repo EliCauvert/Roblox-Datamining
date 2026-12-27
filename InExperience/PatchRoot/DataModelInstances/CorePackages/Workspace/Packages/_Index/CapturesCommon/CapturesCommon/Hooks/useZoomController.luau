@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(Parent1.React)
@@ -14,10 +11,10 @@ local UseEffectFunction = ReactModule.useEffect
 local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
 local UseRefFunction = ReactModule.useRef
 local UseStateFunction = ReactModule.useState
-local Config = { dampingRatio = 1, frequency = 4 }
+local config = { dampingRatio = 1, frequency = 4 }
 
 return function(p1)
-	-- upvalues: UseStateFunction (copy), UseRefFunction (copy), UseCallbackFunction (copy), UseMotorFunction (copy), UseEffectFunction (copy), ReactOtterModule (copy), Config (copy), IsPointWithinBoundsModule (copy), UseEventConnectionFunction (copy), UserInputService (copy)
+	-- upvalues: UseStateFunction (copy), UseRefFunction (copy), UseCallbackFunction (copy), UseMotorFunction (copy), UseEffectFunction (copy), ReactOtterModule (copy), config (copy), IsPointWithinBoundsModule (copy), UseEventConnectionFunction (copy), UserInputService (copy)
 	local UseStateResult, UseStateResult2 = UseStateFunction(false)
 	local UseRefResult = UseRefFunction(nil)
 	local UseRefResult1 = UseRefFunction(nil)
@@ -34,6 +31,8 @@ return function(p1)
 			UseRefResult.current.AnchorPoint = Vector2.new(p2.xAnchor, p2.yAnchor)
 			UseRefResult.current.Position = UDim2.fromScale(p2.xPos, p2.yPos)
 			UseRefResult.current.Size = UDim2.fromScale(p2.scale, p2.scale)
+			
+			return
 		end
 	end, {})))
 	UseEffectFunction(function()
@@ -42,6 +41,8 @@ return function(p1)
 		if p1 then
 			UseRefResult1.current = UseRefResult.current.AbsolutePosition
 			UseRefResult2.current = UseRefResult.current.AbsoluteSize
+			
+			return
 		else
 			UseRefResult1.current = nil
 			UseRefResult2.current = nil
@@ -51,13 +52,13 @@ return function(p1)
 		end
 	end, { p1 })
 	UseEventConnectionFunction(UserInputService.TouchPinch, (UseCallbackFunction(function(Entry, Value: number, _, UserInputState, _)
-		-- upvalues: p1 (copy), UseRefResult (copy), UseStateResult (copy), UseMotorResult (copy), ReactOtterModule (upval), Config (upval), UseRefResult1 (copy), UseRefResult2 (copy), UseStateResult2 (copy), IsPointWithinBoundsModule (upval)
+		-- upvalues: p1 (copy), UseRefResult (copy), UseStateResult (copy), UseMotorResult (copy), ReactOtterModule (upval), config (upval), UseRefResult1 (copy), UseRefResult2 (copy), UseStateResult2 (copy), IsPointWithinBoundsModule (upval)
 		if not p1 or not UseRefResult.current then return end
 		if UserInputState == Enum.UserInputState.End and UseStateResult or #Entry < 2 then
 			UseMotorResult({
-				scale = ReactOtterModule.spring(1, Config),
-				xPos = ReactOtterModule.spring(UseRefResult.current.AnchorPoint.X, Config),
-				yPos = ReactOtterModule.spring(UseRefResult.current.AnchorPoint.Y, Config)
+				scale = ReactOtterModule.spring(1, config),
+				xPos = ReactOtterModule.spring(UseRefResult.current.AnchorPoint.X, config),
+				yPos = ReactOtterModule.spring(UseRefResult.current.AnchorPoint.Y, config)
 			})
 			UseRefResult1.current = nil
 			UseRefResult2.current = nil
@@ -93,6 +94,8 @@ return function(p1)
 				xPos = ReactOtterModule.instant(EntryDelta.X / UseRefResult2.current.X + 0.5),
 				yPos = ReactOtterModule.instant(EntryDelta.Y / UseRefResult2.current.Y + 0.5)
 			})
+			
+			return
 		end
 	end, { p1, UseStateResult, UseMotorResult })))
 	

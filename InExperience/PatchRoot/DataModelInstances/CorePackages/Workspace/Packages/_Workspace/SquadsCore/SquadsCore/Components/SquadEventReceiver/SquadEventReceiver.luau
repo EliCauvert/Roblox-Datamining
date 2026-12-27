@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.4ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -34,17 +31,15 @@ local RegroupPromptNotificationStateModule = require(SquadsCore.Utils.RegroupPro
 local CrossExperienceVoiceModule = require(Parent.CrossExperienceVoice)
 local CrossExperienceVoiceManager = CrossExperienceVoiceModule.CrossExperienceVoiceManager
 local ReactModule = require(Parent.React)
-local RoduxSquadsModule = require(Parent.RoduxSquads)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SoundManagerModule = require(Parent.SoundManager)
 local ToastNotificationModule = require(Parent.ToastNotification)
-local ToastNotificationsProtocolModule = require(Parent.ToastNotificationsProtocol)
 local UseCrossExperienceVoiceFunction = CrossExperienceVoiceModule.Hooks.useCrossExperienceVoice
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseEffectOnceFunction = require(Parent.RoactUtils).Hooks.useEffectOnce
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
-local UseCurrentSquadSelectorFunction = RoduxSquadsModule.Hooks.useCurrentSquadSelector
+local UseCurrentSquadSelectorFunction = require(Parent.RoduxSquads).Hooks.useCurrentSquadSelector
 local Sounds = SoundManagerModule.Sounds
 local SoundManager = SoundManagerModule.SoundManager
 local GetFFlagEnableCrossExpVoiceFunction = SharedFlagsModule.GetFFlagEnableCrossExpVoice
@@ -53,12 +48,12 @@ local FFlagSquadAppChatRTNFix = SharedFlagsModule.FFlagSquadAppChatRTNFix
 local FIntPartyVoiceJoinRequestPulseCheckTimeout = SharedFlagsModule.FIntPartyVoiceJoinRequestPulseCheckTimeout
 local FFlagPartyDevAPIToRespectThirdPartySettingsEnabled = SharedFlagsModule.FFlagPartyDevAPIToRespectThirdPartySettingsEnabled
 local FFlagReadAppChatFetchingVariable = SharedFlagsModule.FFlagReadAppChatFetchingVariable
-local FFlagEnablePartyNudgeV1Dev = SharedFlagsModule.FFlagEnablePartyNudgeV1_DEV
+local FFlagEnablePartyNudgeV1DEV = SharedFlagsModule.FFlagEnablePartyNudgeV1_DEV
 local FFlagAppChatNavigateBackIfOSAUnacknowledged = SharedFlagsModule.FFlagAppChatNavigateBackIfOSAUnacknowledged
 local FFlagAppChatShowOSAOnPageEntry = SharedFlagsModule.FFlagAppChatShowOSAOnPageEntry
 local FFlagEnableSquadRegroupExperimentation = SharedFlagsModule.FFlagEnableSquadRegroupExperimentation
 local FFlagEnableSquadRegroupServerCapacityCheck = SharedFlagsModule.FFlagEnableSquadRegroupServerCapacityCheck
-local Default = ToastNotificationsProtocolModule.ToastNotificationProtocol.default
+local Default = require(Parent.ToastNotificationsProtocol).ToastNotificationProtocol.default
 local LifecycleEvents = ToastNotificationModule.LifecycleEvents
 local NotificationTypeEnum = ToastNotificationModule.ToastNotificationTypeModule.NotificationTypeEnum
 local Default1 = ToastNotificationModule.ToastNotificationSnoozeManager.default
@@ -66,7 +61,7 @@ local SquadUnifyCoplayExperimentation = require(Parent.SocialExperiments).SquadU
 local LeaveSquadIfChatDisabled = game:DefineFastFlag("LeaveSquadIfChatDisabled", false)
 
 return function()
-	-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), ReactModule (copy), SquadExternalContractContextModule (copy), UseCurrentSquadSelectorFunction (copy), UseEffectOnceFunction (copy), LogInExpCoplayTelemetryModule (copy), SquadCoplayJoinModule (copy), LifecycleEvents (copy), NotificationTypeEnum (copy), EventNamesModule (copy), SquadToastActionsAndStatesModule (copy), SquadToastTypeModule (copy), HttpService (copy), Default (copy), JoinSquadModule (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), Default1 (copy), SoundManager (copy), Sounds (copy), GetFFlagEnableCrossExpVoiceFunction (copy), FFlagPartyVoiceBlockSync (copy), UseSelectorFunction (copy), CrossExperienceVoiceManager (copy), FIntPartyVoiceJoinRequestPulseCheckTimeout (copy), UseCrossExperienceVoiceFunction (copy), UseCrossExperienceVoiceConnectorModule (copy), UseOnSquadEndedModule (copy), FFlagReadAppChatFetchingVariable (copy), LeaveSquadIfChatDisabled (copy), LeaveSquadModule (copy), CurrentSquadUpdatedFunction (copy), FFlagAppChatNavigateBackIfOSAUnacknowledged (copy), FFlagAppChatShowOSAOnPageEntry (copy), FFlagEnableSquadRegroupServerCapacityCheck (copy), Players (copy), FFlagEnableSquadRegroupExperimentation (copy), SquadLocationEnumModule (copy), ExperienceService (copy), RegroupPromptNotificationStateModule (copy), SquadLifecycleEventReceiverModule (copy), SquadParentChannelEventReceiverModule (copy), SquadUnifyCoplayExperimentation (copy), SquadMemberStatusEventReceiverModule (copy), FFlagSquadAppChatRTNFix (copy), SquadRootViewTypeModule (copy), SquadAppChatEventReceiverModule (copy), SquadExperienceInviteEventReceiverModule (copy), SquadRccEventReceiverModule (copy), SquadStorageEventReceiverModule (copy), FFlagEnablePartyNudgeV1Dev (copy), SquadNudgeEventReceiverNudgeV1ExpModule (copy), SquadNudgeEventReceiverModule (copy), ScheduledSquadEventReceiverModule (copy), SquadRegroupPromptEventReceiverModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), ReactModule (copy), SquadExternalContractContextModule (copy), UseCurrentSquadSelectorFunction (copy), UseEffectOnceFunction (copy), LogInExpCoplayTelemetryModule (copy), SquadCoplayJoinModule (copy), LifecycleEvents (copy), NotificationTypeEnum (copy), EventNamesModule (copy), SquadToastActionsAndStatesModule (copy), SquadToastTypeModule (copy), HttpService (copy), Default (copy), JoinSquadModule (copy), FFlagPartyDevAPIToRespectThirdPartySettingsEnabled (copy), Default1 (copy), SoundManager (copy), Sounds (copy), GetFFlagEnableCrossExpVoiceFunction (copy), FFlagPartyVoiceBlockSync (copy), UseSelectorFunction (copy), CrossExperienceVoiceManager (copy), FIntPartyVoiceJoinRequestPulseCheckTimeout (copy), UseCrossExperienceVoiceFunction (copy), UseCrossExperienceVoiceConnectorModule (copy), UseOnSquadEndedModule (copy), FFlagReadAppChatFetchingVariable (copy), LeaveSquadIfChatDisabled (copy), LeaveSquadModule (copy), CurrentSquadUpdatedFunction (copy), FFlagAppChatNavigateBackIfOSAUnacknowledged (copy), FFlagAppChatShowOSAOnPageEntry (copy), FFlagEnableSquadRegroupServerCapacityCheck (copy), Players (copy), FFlagEnableSquadRegroupExperimentation (copy), SquadLocationEnumModule (copy), ExperienceService (copy), RegroupPromptNotificationStateModule (copy), SquadLifecycleEventReceiverModule (copy), SquadParentChannelEventReceiverModule (copy), SquadUnifyCoplayExperimentation (copy), SquadMemberStatusEventReceiverModule (copy), FFlagSquadAppChatRTNFix (copy), SquadRootViewTypeModule (copy), SquadAppChatEventReceiverModule (copy), SquadExperienceInviteEventReceiverModule (copy), SquadRccEventReceiverModule (copy), SquadStorageEventReceiverModule (copy), FFlagEnablePartyNudgeV1DEV (copy), SquadNudgeEventReceiverNudgeV1ExpModule (copy), SquadNudgeEventReceiverModule (copy), ScheduledSquadEventReceiverModule (copy), SquadRegroupPromptEventReceiverModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local Number: number = tonumber(UseLocalUserIdFunction()) or 0
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContextModule)
@@ -197,6 +192,7 @@ return function()
 				if p1.notificationId and (p1.notificationType == NotificationTypeEnum.SquadInvitation or p1.notificationType == NotificationTypeEnum.SquadInvitationV2 or p1.notificationType == NotificationTypeEnum.SquadExperienceInvitation) then
 					Default:dismissNotification(p1.notificationId)
 				end
+				return
 			elseif (p1.notificationType == NotificationTypeEnum.SquadInvitation or p1.notificationType == NotificationTypeEnum.SquadInvitationV2) and SquadId == HttpService:JSONDecode(p1.lifecycleData).squadId then
 				Default:dismissNotification(p1.notificationId)
 			end
@@ -254,12 +250,12 @@ return function()
 		ReactModule.useEffect(function()
 			-- upvalues: UseRefResult (copy), UseSelectorResult (copy), CrossExperienceVoiceManager (upval)
 			if UseRefResult.current == UseSelectorResult then return end
-			for i, Value in pairs(UseSelectorResult) do
+			for i, value in pairs(UseSelectorResult) do
 				local CurrentEntry = UseRefResult.current[i] or false
 				
-				if Value and not CurrentEntry then
+				if value and not CurrentEntry then
 					CrossExperienceVoiceManager.default:blockVoiceParticipant(i)
-				elseif not Value and CurrentEntry then
+				elseif not value and CurrentEntry then
 					CrossExperienceVoiceManager.default:unblockVoiceParticipant(i)
 				end
 			end
@@ -311,7 +307,7 @@ return function()
 		})
 	end
 	local NoFFlagEnableSquadRegroupServerCapacityCheck: boolean = not FFlagEnableSquadRegroupServerCapacityCheck or Players.MaxPlayers > 1
-	local Enabled: boolean = FFlagEnableSquadRegroupExperimentation and (UseContextResult.squadLocation == SquadLocationEnumModule.InExperience and (NoFFlagEnableSquadRegroupServerCapacityCheck and (UseCurrentSquadSelectorResult and (UseCurrentSquadSelectorResult.selfPermissions and (UseCurrentSquadSelectorResult.selfPermissions.canSeeRegroupPromptToast and #UseCurrentSquadSelectorResult.members > 1)))))
+	local v1: boolean = FFlagEnableSquadRegroupExperimentation and (UseContextResult.squadLocation == SquadLocationEnumModule.InExperience and (NoFFlagEnableSquadRegroupServerCapacityCheck and (UseCurrentSquadSelectorResult and (UseCurrentSquadSelectorResult.selfPermissions and (UseCurrentSquadSelectorResult.selfPermissions.canSeeRegroupPromptToast and #UseCurrentSquadSelectorResult.members > 1)))))
 	ReactModule.useEffect(function()
 		-- upvalues: FFlagEnableSquadRegroupExperimentation (upval), ExperienceService (upval), RegroupPromptNotificationStateModule (upval)
 		if FFlagEnableSquadRegroupExperimentation then
@@ -354,12 +350,12 @@ return function()
 		SquadExperienceInviteEventReceiver = ReactModule.createElement(SquadExperienceInviteEventReceiverModule, { currentSquadId = SquadId }),
 		SquadRccEventReceiver = if UseContextResult.squadLocation == SquadLocationEnumModule.InExperience then ReactModule.createElement(SquadRccEventReceiverModule, { currentSquadId = SquadId }) else nil,
 		SquadStorageEventReceiver = ReactModule.createElement(SquadStorageEventReceiverModule),
-		SquadNudgeEventReceiver = ReactModule.createElement(if FFlagEnablePartyNudgeV1Dev then SquadNudgeEventReceiverNudgeV1ExpModule else SquadNudgeEventReceiverModule, {
+		SquadNudgeEventReceiver = ReactModule.createElement(if FFlagEnablePartyNudgeV1DEV then SquadNudgeEventReceiverNudgeV1ExpModule else SquadNudgeEventReceiverModule, {
 			currentSquadId = SquadId,
 			currentParentChannelId = ParentChannelId
 		}),
 		ScheduledSquadEventReceiver = ReactModule.createElement(ScheduledSquadEventReceiverModule),
-		SquadRegroupPromptEventReceiver = if Enabled then ReactModule.createElement(SquadRegroupPromptEventReceiverModule, {
+		SquadRegroupPromptEventReceiver = if v1 then ReactModule.createElement(SquadRegroupPromptEventReceiverModule, {
 			currentSquadMembers = UseCurrentSquadSelectorResult and UseCurrentSquadSelectorResult.members or {},
 			currentSquadId = SquadId
 		}) else nil

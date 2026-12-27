@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -21,27 +18,27 @@ local UseGamePassTrialRedemptionModule = require(InExperienceShop.Hooks.useGameP
 local UseShopReportOverflowModule = require(InExperienceShop.Hooks.useShopReportOverflow)
 local _ = require(InExperienceShop.Types)
 local _ = require(script.Parent.ItemDetailsView)
-local Config = { product = "Feature.DeveloperProducts.Label.Product" }
+local config = { product = "Feature.DeveloperProducts.Label.Product" }
 
 local function findSectionForItem(UseSignalStateResult, Id, ItemType)
-	for _, Value in UseSignalStateResult do
-		for _, Item in Value.items do
-			if Item.id == Id and Item.itemType == ItemType then
-				return Value
+	for _, value in UseSignalStateResult do
+		for _, item in value.items do
+			if item.id == Id and item.itemType == ItemType then
+				return value
 			end
 		end
 	end
 	return nil
 end
 
-local function categoryLabelForType(ItemType, Product) --[[ Line: 61 | Recovered 1 call inlined by the compiler ]]
-	return if ItemType == "GamePass" then "Game pass" else Product
+local function _(p1, p2)
+	return if p1 == "GamePass" then "Game pass" else p2
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), SignalsReactModule (copy), GetInExperienceShopStoreModule (copy), FFlagCategoryLoggingInShopPurchaseModule (copy), FFlagLuaAppEnableGamePassFreeTrialsModule (copy), ReactModule (copy), findSectionForItem (copy), ShopPageType (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (copy), InitiateShopItemPurchaseModule (copy), UseGamePassTrialRedemptionModule (copy), FFlagEnableFreeTrialTopBarChipModule (copy), InExperienceShop (copy), SharedFlagsModule (copy), AbuseVectorModule (copy), UseShopReportOverflowModule (copy), FormatUpdatedDateModule (copy), ConstantsModule (copy), categoryLabelForType (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), SignalsReactModule (copy), GetInExperienceShopStoreModule (copy), FFlagCategoryLoggingInShopPurchaseModule (copy), FFlagLuaAppEnableGamePassFreeTrialsModule (copy), ReactModule (copy), findSectionForItem (copy), ShopPageType (copy), FFlagEnableGamePassTrialUnifiedLoggingModule (copy), InitiateShopItemPurchaseModule (copy), UseGamePassTrialRedemptionModule (copy), FFlagEnableFreeTrialTopBarChipModule (copy), InExperienceShop (copy), SharedFlagsModule (copy), AbuseVectorModule (copy), UseShopReportOverflowModule (copy), FormatUpdatedDateModule (copy), ConstantsModule (copy)
 	local Item = p1.item
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetInExperienceShopStoreModule)
 	local UseSignalStateResult1 = if FFlagCategoryLoggingInShopPurchaseModule then SignalsReactModule.useSignalState(UseSignalStateResult.getSections) else nil
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(function(p2)
@@ -71,13 +68,13 @@ return function(p1)
 	local IsOwned = if UseSignalStateResult2 == nil then Item.isOwned else UseSignalStateResult2
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagCategoryLoggingInShopPurchaseModule (upval), UseSignalStateResult1 (ref), findSectionForItem (upval), Item (copy), ShopPageType (upval), FFlagEnableGamePassTrialUnifiedLoggingModule (upval), UseSignalStateResult3 (copy), IsOwned (copy)
-		local CategoryInfo = nil
+		local CategoryLocation = nil
 		
 		if FFlagCategoryLoggingInShopPurchaseModule and UseSignalStateResult1 ~= nil then
 			local SectionForItem = findSectionForItem(UseSignalStateResult1, Item.id, Item.itemType)
 			
 			if SectionForItem ~= nil then
-				CategoryInfo = {
+				CategoryLocation = {
 					categoryGroup = SectionForItem.categoryGroup,
 					categoryPosition = SectionForItem.id,
 					categoryName = SectionForItem.name,
@@ -87,7 +84,7 @@ return function(p1)
 		end
 		return {
 			shopPageType = if ShopPageType then ShopPageType.Category else nil,
-			categoryLocation = CategoryInfo,
+			categoryLocation = CategoryLocation,
 			trialStatus = if FFlagEnableGamePassTrialUnifiedLoggingModule and Item.itemType == "GamePass" then if UseSignalStateResult3 and IsOwned ~= true then "available" else "unavailable" else nil
 		}
 	end, {
@@ -103,6 +100,8 @@ return function(p1)
 		
 		if CategoryLocation == nil then
 			InitiateShopItemPurchaseModule(Item.id, Item.itemType, UseMemoResult.shopPageType)
+			
+			return
 		else
 			InitiateShopItemPurchaseModule(Item.id, Item.itemType, UseMemoResult.shopPageType, CategoryLocation)
 		end
@@ -124,6 +123,8 @@ return function(p1)
 					shopPageType = UseMemoResult.shopPageType,
 					trialStatus = UseMemoResult.trialStatus
 				})
+				
+				return
 			end
 		end, {
 			Item.id,
@@ -151,7 +152,7 @@ return function(p1)
 		return FormatUpdatedDateModule(Item.updated)
 	end, { Item.updated })
 	local Product = UseLocalizationResult.product
-	local CategoryLabelForTypeResult = categoryLabelForType(Item.itemType, Product)
+	local GamePass = if Item.itemType == "GamePass" then "Game pass" else Product
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	
 	return {
@@ -166,7 +167,7 @@ return function(p1)
 		isBuyDisabled = p1.disableBuy == true,
 		description = Item.description,
 		creator = Item.creator,
-		categoryLabel = CategoryLabelForTypeResult,
+		categoryLabel = GamePass,
 		updated = UseMemoResult1,
 		isCompact = UseStateResult,
 		isOverflowMenuOpen = UseShopReportOverflowResult.isOverflowMenuOpen,
@@ -183,12 +184,14 @@ return function(p1)
 			-- upvalues: ConstantsModule (upval), UseStateResult2 (copy)
 			local X: number = Frame.AbsoluteSize.X
 			
-			if not (X <= 0) then
+			if X > 0 then
 				local IsXBelow = X < ConstantsModule.COMPACT_BREAKPOINT_WIDTH
-				UseStateResult2(function(IsCompactBreakpointWidthAbove)
+				UseStateResult2(function(IsCOMPACTBREAKPOINTWIDTHAbove)
 					-- upvalues: IsXBelow (copy)
-					return if IsCompactBreakpointWidthAbove == IsXBelow then IsCompactBreakpointWidthAbove else IsXBelow
+					return if IsCOMPACTBREAKPOINTWIDTHAbove == IsXBelow then IsCOMPACTBREAKPOINTWIDTHAbove else IsXBelow
 				end)
+				
+				return
 			end
 		end, {})
 	}

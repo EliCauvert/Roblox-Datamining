@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
+﻿local _ = require(script:FindFirstAncestor("InExperienceShop").Types)
 local _ = require(script.Parent.multiGetProductInfo)
 local ShopItemMappingModule = require(script.Parent.shopItemMapping)
 local MakeRequestKeyFunction = ShopItemMappingModule.makeRequestKey
@@ -11,25 +8,27 @@ local GamePass = Enum.InfoType.GamePass
 return {
 	appendBonusItemRequests = function(List, List1)
 		-- upvalues: MakeRequestKeyFunction (copy), GamePass (copy)
-		local T = {}
+		local t = {}
 		
-		for _, Value in ipairs(List) do
-			T[MakeRequestKeyFunction(Value.id, Value.infoType)] = true
+		for _, value in ipairs(List) do
+			t[MakeRequestKeyFunction(value.id, value.infoType)] = true
 		end
-		for _, Value1 in ipairs(List1) do
-			local RobuxPackages = Value1.robuxPackages
+		for _, value1 in ipairs(List1) do
+			local RobuxPackages = value1.robuxPackages
 			
 			if RobuxPackages ~= nil then
-				for _, RobuxPackage in RobuxPackages do
-					local BonusItem = RobuxPackage.bonusItem
+				for _, robuxPackage in RobuxPackages do
+					local BonusItem = robuxPackage.bonusItem
+					local NoBonusItem = BonusItem == nil or BonusItem.type ~= "GamePass"
+					local RequestKey = nil
 					
-					if BonusItem ~= nil and BonusItem.type == "GamePass" then
-						local RequestKey = MakeRequestKeyFunction(BonusItem.id, GamePass)
-						
-						if not T[RequestKey] then
-							T[RequestKey] = true
-							table.insert(List, { id = BonusItem.id, infoType = GamePass })
-						end
+					if not NoBonusItem then
+						RequestKey = MakeRequestKeyFunction(BonusItem.id, GamePass)
+						NoBonusItem = t[RequestKey]
+					end
+					if not NoBonusItem then
+						t[RequestKey] = true
+						table.insert(List, { id = BonusItem.id, infoType = GamePass })
 					end
 				end
 			end
@@ -38,27 +37,27 @@ return {
 	end,
 	mergeBonusItemDetailsIntoSections = function(List, List1)
 		-- upvalues: MakeRequestKeyFunction (copy), GamePass (copy), ToShopItemFunction (copy)
-		local T = {}
+		local t = {}
 		
-		for _, Value in ipairs(List1) do
-			T[MakeRequestKeyFunction(Value.request.id, Value.request.infoType)] = Value
+		for _, value in ipairs(List1) do
+			t[MakeRequestKeyFunction(value.request.id, value.request.infoType)] = value
 		end
 		local Buffer = table.create(#List)
 		
-		for i, Value1 in ipairs(List) do
-			local RobuxPackages = Value1.robuxPackages
+		for i, value1 in ipairs(List) do
+			local RobuxPackages = value1.robuxPackages
 			
 			if RobuxPackages == nil or #RobuxPackages == 0 then
-				Buffer[i] = Value1
+				Buffer[i] = value1
 				continue
 			end
 			local RobuxPackages1 = nil
 			
-			for i1, RobuxPackage in ipairs(RobuxPackages) do
-				local BonusItem = RobuxPackage.bonusItem
+			for i1, robuxPackage in ipairs(RobuxPackages) do
+				local BonusItem = robuxPackage.bonusItem
 				
 				if BonusItem ~= nil then
-					local Entry = T[MakeRequestKeyFunction(BonusItem.id, GamePass)]
+					local Entry = t[MakeRequestKeyFunction(BonusItem.id, GamePass)]
 					
 					if Entry ~= nil and Entry.ok then
 						if RobuxPackages1 == nil then
@@ -69,38 +68,38 @@ return {
 							end
 						end
 						RobuxPackages1[i1] = {
-							id = RobuxPackage.id,
-							robuxAmount = RobuxPackage.robuxAmount,
-							currencyAmountStr = RobuxPackage.currencyAmountStr,
-							robuxImage = RobuxPackage.robuxImage,
-							productId = RobuxPackage.productId,
-							mobileProductId = RobuxPackage.mobileProductId,
-							bonusItem = RobuxPackage.bonusItem,
+							id = robuxPackage.id,
+							robuxAmount = robuxPackage.robuxAmount,
+							currencyAmountStr = robuxPackage.currencyAmountStr,
+							robuxImage = robuxPackage.robuxImage,
+							productId = robuxPackage.productId,
+							mobileProductId = robuxPackage.mobileProductId,
+							bonusItem = robuxPackage.bonusItem,
 							bonusItemDetails = ToShopItemFunction(Entry.value, "GamePass", BonusItem.id),
-							isPrimaryRobuxPackage = RobuxPackage.isPrimaryRobuxPackage
+							isPrimaryRobuxPackage = robuxPackage.isPrimaryRobuxPackage
 						}
 					elseif RobuxPackages1 ~= nil then
-						RobuxPackages1[i1] = RobuxPackage
+						RobuxPackages1[i1] = robuxPackage
 					end
 				elseif RobuxPackages1 ~= nil then
-					RobuxPackages1[i1] = RobuxPackage
+					RobuxPackages1[i1] = robuxPackage
 				end
 			end
 			if RobuxPackages1 == nil then
-				Buffer[i] = Value1
+				Buffer[i] = value1
 			else
 				for i3 = #RobuxPackages1 + 1, #RobuxPackages do
 					RobuxPackages1[i3] = RobuxPackages[i3]
 				end
 				Buffer[i] = {
-					id = Value1.id,
-					name = Value1.name,
-					items = Value1.items,
-					categoryType = Value1.categoryType,
-					stableCategoryId = Value1.stableCategoryId,
-					categoryGroup = Value1.categoryGroup,
-					paymentSessionId = Value1.paymentSessionId,
-					bonusJwt = Value1.bonusJwt,
+					id = value1.id,
+					name = value1.name,
+					items = value1.items,
+					categoryType = value1.categoryType,
+					stableCategoryId = value1.stableCategoryId,
+					categoryGroup = value1.categoryGroup,
+					paymentSessionId = value1.paymentSessionId,
+					bonusJwt = value1.bonusJwt,
 					robuxPackages = RobuxPackages1
 				}
 			end

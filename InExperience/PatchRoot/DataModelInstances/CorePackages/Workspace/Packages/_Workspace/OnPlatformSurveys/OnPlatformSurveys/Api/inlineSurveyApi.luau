@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
-local Parent = OnPlatformSurveys.Parent
+﻿local OnPlatformSurveys = script:FindFirstAncestor("OnPlatformSurveys")
 local HttpService = game:GetService("HttpService")
-local Url = require(Parent.Http).Url
+local Url = require(OnPlatformSurveys.Parent.Http).Url
 local _ = require(OnPlatformSurveys.Types.InlineSurveyTypes)
 
 return {

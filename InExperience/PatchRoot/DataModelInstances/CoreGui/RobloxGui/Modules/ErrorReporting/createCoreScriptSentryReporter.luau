@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local CorePackages = game:GetService("CorePackages")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
@@ -14,15 +11,15 @@ local FFlagCoreScriptSentryReportCountryCodeModule = require(script.Parent.Paren
 
 local function getDeviceAttributes(RunService)
 	-- upvalues: SystemInfoProtocol (copy)
-	local T = {}
+	local t = {}
 	local Success, Result = pcall(function()
 		-- upvalues: SystemInfoProtocol (upval)
 		return SystemInfoProtocol.default:getSystemInfo(SystemInfoProtocol.ALL_INFO_NAMES)
 	end)
 	
 	if Success and typeof(Result) == "table" then
-		for i, Value in Result do
-			T[i] = Value
+		for i, value in Result do
+			t[i] = value
 		end
 	end
 	local Success1, Result1, Result3 = pcall(function()
@@ -32,30 +29,26 @@ local function getDeviceAttributes(RunService)
 	
 	if Success1 then
 		if Result1 ~= nil and Result1 ~= "" then
-			T.RolloutFlagsInControl = Result1
+			t.RolloutFlagsInControl = Result1
 		end
 		if Result3 ~= nil and Result3 ~= "" then
-			T.RolloutFlagsInVariant = Result3
+			t.RolloutFlagsInVariant = Result3
 		end
 	end
-	return T
+	return t
 end
 
-local function getSentryUserId(p1)
+local function _(p1)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy)
 		return p1:GetItem("AppInstallationId")
 	end)
 	
-	if Success and Result ~= nil and Result ~= "" then
-		return Result
-	else
-		return HttpService:GenerateGUID(false)
-	end
+	return if Success and Result ~= nil and Result ~= "" then Result else HttpService:GenerateGUID(false)
 end
 
-local function getCountryCode(p1)
+local _ = function(p1)
 	local Success, Result = pcall(function()
 		-- upvalues: p1 (copy)
 		return p1:GetItem("CountryCode")
@@ -64,7 +57,7 @@ local function getCountryCode(p1)
 	return if Success and Result ~= nil and Result ~= "" then Result else "Unknown"
 end
 
-local Config = {
+local config = {
 	client_platform = "Platform",
 	place_id = "PlaceId",
 	app_version = "LocalVersion",
@@ -72,17 +65,17 @@ local Config = {
 }
 
 local function getTags(Attributes)
-	-- upvalues: Config (copy)
-	local T = {}
+	-- upvalues: config (copy)
+	local t = {}
 	
-	for i, Value in Config do
-		local Attribute = Attributes[Value]
+	for i, value in config do
+		local Attribute = Attributes[value]
 		
 		if Attribute ~= nil then
-			T[i] = tostring(Attribute)
+			t[i] = tostring(Attribute)
 		end
 	end
-	return T
+	return t
 end
 
 return function(p1)

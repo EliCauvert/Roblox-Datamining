@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local TModule = require(game:GetService("CorePackages").Packages.t)
+﻿local TModule = require(game:GetService("CorePackages").Packages.t)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local MaybeAssertModule = require(script.Parent.maybeAssert)
 

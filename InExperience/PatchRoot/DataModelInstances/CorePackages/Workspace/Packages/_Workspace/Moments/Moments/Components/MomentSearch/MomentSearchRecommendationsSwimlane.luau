@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local CollectionViewsModule = require(Parent.CollectionViews)
 local FoundationModule = require(Parent.Foundation)
@@ -12,7 +9,7 @@ local View = FoundationModule.View
 local Enums = FoundationModule.Enums
 local CarouselScrollButtons = CollectionViewsModule.CarouselScrollButtons
 
-local function updateScrollAvailability(ScrollFrame)
+local function _(ScrollFrame)
 	local Largest = math.max(0, ScrollFrame.AbsoluteCanvasSize.X - ScrollFrame.AbsoluteWindowSize.X)
 	
 	return ScrollFrame.CanvasPosition.X > 1, Largest > 1 and ScrollFrame.CanvasPosition.X < Largest - 1
@@ -34,6 +31,8 @@ return function(Frame)
 			local IsXBelow: boolean = Largest > 1 and Current.CanvasPosition.X < Largest - 1
 			UseStateResult2(Current.CanvasPosition.X > 1)
 			UseStateResult2_1(IsXBelow)
+			
+			return
 		else
 			UseStateResult2(false)
 			UseStateResult2_1(false)
@@ -46,6 +45,8 @@ return function(Frame)
 		if Current ~= nil then
 			Current.CanvasPosition = Vector2.new(math.max(0, Current.CanvasPosition.X - math.max(1, Current.AbsoluteWindowSize.X * 0.85)), Current.CanvasPosition.Y)
 			UseResult()
+			
+			return
 		end
 	end, { UseResult })
 	local UseResult2 = ReactModule.useCallback(function()
@@ -55,6 +56,8 @@ return function(Frame)
 		if Current ~= nil then
 			Current.CanvasPosition = Vector2.new(math.min(math.max(0, Current.AbsoluteCanvasSize.X - Current.AbsoluteWindowSize.X), Current.CanvasPosition.X + math.max(1, Current.AbsoluteWindowSize.X * 0.85)), Current.CanvasPosition.Y)
 			UseResult()
+			
+			return
 		end
 	end, { UseResult })
 	ReactModule.useEffect(function()

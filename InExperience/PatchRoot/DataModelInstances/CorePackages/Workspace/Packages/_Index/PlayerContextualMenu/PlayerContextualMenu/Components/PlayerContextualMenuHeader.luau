@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local StyleModule = require(Parent.Style)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local SocialCommonModule = require(Parent.SocialCommon)
 local UIBloxModule = require(Parent.UIBlox)
-local FFlagSocialPlayIarcRatingLogo = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo
+local FFlagSocialPlayIarcRatingLogo = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo
 local UseDesignTokensFunction = StyleModule.useDesignTokens
 local PlayerName = UIBloxModule.App.Indicator.PlayerName
 local PlayerContext = UIBloxModule.App.Indicator.PlayerContext
@@ -86,35 +82,31 @@ return function(p1)
 		PlayerContext = if FFlagSocialPlayIarcRatingLogo and (p1.contextText and HasIarcRatingIconAspectRatio) then nil else Element1,
 		JoinButton = (function()
 			-- upvalues: p1 (copy), ReactModule (upval), UseDesignTokensResult (copy), Button (upval), ButtonType (upval)
-			if p1.renderJoinEventButton or p1.joinEventText then
-				return ReactModule.createElement("Frame", {
-					LayoutOrder = 5,
+			return if p1.renderJoinEventButton or p1.joinEventText then ReactModule.createElement("Frame", {
+				LayoutOrder = 5,
+				BackgroundTransparency = 1,
+				Size = UDim2.new(1, 0, 0, 0),
+				AutomaticSize = Enum.AutomaticSize.Y
+			}, {
+				UIListLayout = ReactModule.createElement("UIListLayout", {
+					FillDirection = Enum.FillDirection.Vertical,
+					SortOrder = Enum.SortOrder.LayoutOrder,
+					HorizontalAlignment = Enum.HorizontalAlignment.Left
+				}),
+				JoinEventSpacing = ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
-					Size = UDim2.new(1, 0, 0, 0),
-					AutomaticSize = Enum.AutomaticSize.Y
-				}, {
-					UIListLayout = ReactModule.createElement("UIListLayout", {
-						FillDirection = Enum.FillDirection.Vertical,
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						HorizontalAlignment = Enum.HorizontalAlignment.Left
-					}),
-					JoinEventSpacing = ReactModule.createElement("Frame", {
-						BackgroundTransparency = 1,
-						LayoutOrder = 4,
-						Size = UDim2.new(1, 0, 0, UseDesignTokensResult.joinEventSpacing)
-					}),
-					JoinButton = if p1.renderJoinEventButton then p1.renderJoinEventButton() else ReactModule.createElement(Button, {
-						isLoading = false,
-						layoutOrder = 5,
-						buttonType = ButtonType.PrimaryContextual,
-						onActivated = p1.joinEventOnActivated,
-						size = UDim2.new(1, 0, 0, UseDesignTokensResult.joinEventButtonHeight),
-						text = p1.joinEventText
-					})
+					LayoutOrder = 4,
+					Size = UDim2.new(1, 0, 0, UseDesignTokensResult.joinEventSpacing)
+				}),
+				JoinButton = if p1.renderJoinEventButton then p1.renderJoinEventButton() else ReactModule.createElement(Button, {
+					isLoading = false,
+					layoutOrder = 5,
+					buttonType = ButtonType.PrimaryContextual,
+					onActivated = p1.joinEventOnActivated,
+					size = UDim2.new(1, 0, 0, UseDesignTokensResult.joinEventButtonHeight),
+					text = p1.joinEventText
 				})
-			else
-				return nil
-			end
+			}) else nil
 		end)()
 	})
 end

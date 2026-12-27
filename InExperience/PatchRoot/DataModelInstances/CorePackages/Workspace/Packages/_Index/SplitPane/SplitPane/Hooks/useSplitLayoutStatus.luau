@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local FFlagEnableSplitPaneTelemetry = require(Parent.SharedFlags).FFlagEnableSplitPaneTelemetry
 local FFlagEnableSplitPaneStackFallbackFix = require(Parent.SharedFlags).FFlagEnableSplitPaneStackFallbackFix
@@ -19,7 +16,7 @@ local SupportPaneMode = AppSplitViewModule.Enums.SupportPaneMode
 local SplitPaneSlot = AppSplitViewModule.Enums.SplitPaneSlot
 local TempRnSwitchNavigatorName = Constants.TempRnSwitchNavigatorName
 
-return function(Entry, A: number)
+return function(Entry, p1: number)
 	-- upvalues: SplitPaneStoreModule (copy), SignalsReactModule (copy), FFlagEnableSplitPaneStackFallbackFix (copy), ComputeSplitEligibilityModule (copy), ReactModule (copy), SplitPaneContextModule (copy), TempRnSwitchNavigatorName (copy), SplitPaneVariantModule (copy), SupportPaneMode (copy), SplitPaneSlot (copy), ViewState (copy), RoactNavigationModule (copy), FFlagEnableSplitPaneTelemetry (copy), UseInitializeSplitPaneTelemetrySessionModule (copy)
 	local Store = SplitPaneStoreModule.getStore()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(Store.getIsBreakpointEnabled)
@@ -52,20 +49,22 @@ return function(Entry, A: number)
 			break
 		end
 		if UseSignalStateResult or FFlagEnableSplitPaneStackFallbackFix and not UseSignalStateResult1 then break end
-		for _, Value in Entry do
-			if Value.descriptor.options.splitPaneEligibility == SplitPaneSlot.Support and Value.viewState ~= ViewState.Closing then
+		for _, value in Entry do
+			if value.descriptor.options.splitPaneEligibility == SplitPaneSlot.Support and value.viewState ~= ViewState.Closing then
 				Flag = true
+			else
+				continue
 			end
 		end
 		break
 	until true
 	local IsRouteActiveOnPane: boolean = SplitPrimaryIndex ~= nil and #PaneIndices > 0
-	local Flag1: boolean = Flag or (IsRouteActiveOnPane or SplitEligibilityModule1 and (HasRenderSupportContent and A >= 1))
+	local Flag1: boolean = Flag or (IsRouteActiveOnPane or SplitEligibilityModule1 and (HasRenderSupportContent and p1 >= 1))
 	local ContentTopCandidate: number? = nil
 	
 	if SplitEligibilityModule1 then
-		for i = #Entry, 1, -1 do
-			local Options = Entry[i].descriptor.options
+		for i1 = #Entry, 1, -1 do
+			local Options = Entry[i1].descriptor.options
 			local SplitPaneEligibility = Options.splitPaneEligibility
 			
 			if IsUseSignalStateResultMatch and SplitPaneEligibility == SplitPaneSlot.Support then
@@ -74,7 +73,7 @@ return function(Entry, A: number)
 			if SplitPaneEligibility == SplitPaneSlot.Support or (Options.transparent or Options.overlayEnabled) and SplitPaneEligibility == nil then
 				continue
 			end
-			ContentTopCandidate = i
+			ContentTopCandidate = i1
 			break
 		end
 	end
@@ -92,17 +91,21 @@ return function(Entry, A: number)
 		
 		for i = #Entry, 2, -1 do
 			local Descriptor1 = Entry[i].descriptor
+			local NoDescriptor = Descriptor1 == nil
 			
-			if Descriptor1 ~= nil then
+			if not NoDescriptor then
 				local SplitPaneEligibility = Descriptor1.options.splitPaneEligibility
-				
-				if SplitPaneEligibility ~= nil and SplitPaneEligibility ~= SplitPaneSlot.Content then
-					local Key = if Descriptor1.state == nil then nil else Descriptor1.state.key or nil
-					
-					if Key ~= nil then
-						Navigation.dispatch(RoactNavigationModule.StackActions.pop({ prune = false, immediate = true, key = Key }))
-					end
-				end
+				NoDescriptor = SplitPaneEligibility == nil or SplitPaneEligibility == SplitPaneSlot.Content
+			end
+			local NoKey: boolean = NoDescriptor
+			local Key = nil
+			
+			if not NoKey then
+				Key = if Descriptor1.state == nil then nil else Descriptor1.state.key or nil
+				NoKey = Key == nil
+			end
+			if not NoKey then
+				Navigation.dispatch(RoactNavigationModule.StackActions.pop({ prune = false, immediate = true, key = Key }))
 			end
 		end
 	end, { IsRouteNameMatch, SplitEligibilityModule, Entry, Store })
@@ -112,9 +115,9 @@ return function(Entry, A: number)
 		if IsRouteNameMatch then
 			Store.setTemporarySupportPaneMode(nil)
 		end
-		for _, Value in Entry do
-			if Value.viewState == ViewState.Closing and (not FFlagEnableSplitPaneStackFallbackFix or UseSignalStateResult1) and Value.descriptor.options.splitPaneEligibility == SplitPaneSlot.Support then
-				Value.setClosed()
+		for _, value in Entry do
+			if value.viewState == ViewState.Closing and (not FFlagEnableSplitPaneStackFallbackFix or UseSignalStateResult1) and value.descriptor.options.splitPaneEligibility == SplitPaneSlot.Support then
+				value.setClosed()
 			end
 		end
 	end, {

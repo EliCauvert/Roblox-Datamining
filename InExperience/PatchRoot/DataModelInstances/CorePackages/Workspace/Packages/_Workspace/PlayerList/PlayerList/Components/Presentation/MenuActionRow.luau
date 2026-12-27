@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local SignalsReactModule = require(Parent1.SignalsReact)
@@ -13,10 +10,10 @@ local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local PlayerListIconModule = require(Parent.Common.PlayerListIcon)
 local PlayerContextualMenuStoreModule = require(Parent.Common.PlayerContextualMenuStore)
 local ConstantsModule = require(Parent.Common.Constants)
-local Data = { affordance = StateLayerAffordance.Background }
+local config = { affordance = StateLayerAffordance.Background }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), SignalsReactModule (copy), PlayerContextualMenuStoreModule (copy), ReactModule (copy), PlayerListIconModule (copy), View (copy), Text (copy), Data (copy), ConstantsModule (copy)
+	-- upvalues: UseTokensFunction (copy), SignalsReactModule (copy), PlayerContextualMenuStoreModule (copy), ReactModule (copy), PlayerListIconModule (copy), View (copy), Text (copy), config (copy), ConstantsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Item = p1.item
 	local UseSignalStateResult = SignalsReactModule.useSignalState(PlayerContextualMenuStoreModule.getPendingConfirmKey)
@@ -27,6 +24,8 @@ return ReactModule.memo(function(p1)
 		-- upvalues: IsIsInteractable (copy), PlayerContextualMenuStoreModule (upval), Item (copy)
 		if IsIsInteractable then
 			PlayerContextualMenuStoreModule.activateMenuItem(Item)
+			
+			return
 		end
 	end, { Item, IsIsInteractable })
 	local Element = if Item.icon == nil then nil else ReactModule.createElement(PlayerListIconModule, {
@@ -42,7 +41,7 @@ return ReactModule.memo(function(p1)
 		LayoutOrder = p1.layoutOrder,
 		onActivated = if IsIsInteractable then UseResult else nil,
 		ref = p1.rowRef,
-		stateLayer = if IsIsInteractable then Data else nil,
+		stateLayer = if IsIsInteractable then config else nil,
 		selection = ConstantsModule.SELECTABLE
 	}, {
 		Icon = if Element == nil then nil else ReactModule.createElement(View, {

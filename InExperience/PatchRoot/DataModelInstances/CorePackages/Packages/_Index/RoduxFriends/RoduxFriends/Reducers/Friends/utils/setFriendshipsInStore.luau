@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local LlamaModule = require(script:FindFirstAncestor("RoduxFriends").Parent.llama)
+﻿local LlamaModule = require(script:FindFirstAncestor("RoduxFriends").Parent.llama)
 local AddUserModule = require(script.Parent.addUser)
 local RemoveUserModule = require(script.Parent.removeUser)
 
 function difference(List, List1)
-	local T = {}
+	local t = {}
 	
-	for _, Value in pairs(List) do
-		T[Value] = true
+	for _, value in pairs(List) do
+		t[value] = true
 	end
-	for _, Value1 in pairs(List1) do
-		T[Value1] = nil
+	for _, value1 in pairs(List1) do
+		t[value1] = nil
 	end
-	local T1 = {}
-	local Index = 0
+	local t1 = {}
+	local Count = 0
 	
-	for _, Value2 in pairs(List) do
-		if T[Value2] then
-			Index += 1
-			T1[Index] = Value2
+	for _, value2 in pairs(List) do
+		if t[value2] then
+			Count += 1
+			t1[Count] = value2
 		end
 	end
-	return T1
+	return t1
 end
 
 return function(JoinResult, p1)
@@ -35,20 +32,20 @@ return function(JoinResult, p1)
 	end)
 	local DifferenceResult = difference(JoinResultEntry, MapResult)
 	
-	for i, Value in pairs((difference(MapResult, JoinResultEntry))) do
+	for i, value in pairs((difference(MapResult, JoinResultEntry))) do
 		JoinResult = LlamaModule.Dictionary.join(JoinResult, {
-			[Text] = AddUserModule(JoinResult[Text], Value),
-			[Value] = AddUserModule(JoinResult[Value], Text)
+			[Text] = AddUserModule(JoinResult[Text], value),
+			[value] = AddUserModule(JoinResult[value], Text)
 		})
 	end
-	for i, Value1 in pairs(DifferenceResult) do
+	for i, value1 in pairs(DifferenceResult) do
 		JoinResult = LlamaModule.Dictionary.join(JoinResult, {
-			[Text] = RemoveUserModule(JoinResult[Text], Value1),
-			[Value1] = RemoveUserModule(JoinResult[Value1], Text)
+			[Text] = RemoveUserModule(JoinResult[Text], value1),
+			[value1] = RemoveUserModule(JoinResult[value1], Text)
 		})
 	end
-	for i, Value2 in pairs(JoinResult) do
-		if LlamaModule.isEmpty(Value2) then
+	for i, value2 in pairs(JoinResult) do
+		if LlamaModule.isEmpty(value2) then
 			JoinResult[i] = nil
 		end
 	end

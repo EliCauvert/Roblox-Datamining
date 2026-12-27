@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+﻿local NOBACKGROUNDASSETID = require(script.Parent.constants).NO_BACKGROUND_ASSET_ID
 
-local NoBackgroundAssetId = require(script.Parent.constants).NO_BACKGROUND_ASSET_ID
-
-return function(NoBackgroundAssetId1)
-	-- upvalues: NoBackgroundAssetId (copy)
-	return if NoBackgroundAssetId1 == nil or NoBackgroundAssetId1 == NoBackgroundAssetId then nil else NoBackgroundAssetId1
+return function(NOBACKGROUNDASSETID1)
+	-- upvalues: NOBACKGROUNDASSETID (copy)
+	return if NOBACKGROUNDASSETID1 == nil or NOBACKGROUNDASSETID1 == NOBACKGROUNDASSETID then nil else NOBACKGROUNDASSETID1
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local BuildExperiencePlaytestLaunch = script:FindFirstAncestor("BuildExperiencePlaytestLaunch")
+﻿local BuildExperiencePlaytestLaunch = script:FindFirstAncestor("BuildExperiencePlaytestLaunch")
 local FFlagLuaAppPlayButtonShowedMaturityRating = require(BuildExperiencePlaytestLaunch.Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
 local GetPlaytestLoadingStoreModule = require(BuildExperiencePlaytestLaunch.GetPlaytestLoadingStore)
 local PlaytestExperienceModule = require(script.Parent.playtestExperience)
@@ -49,6 +46,8 @@ return function(p1, p2, IsTeamTest, Callback, IsEarlyTesting, p3): boolean
 			end
 			if v1 ~= "teleport_pending" then
 				PlaytestLoadingStoreModule.setPlaytestStatusForPlaceId(p1, "Completed")
+				
+				return
 			end
 		end)
 		

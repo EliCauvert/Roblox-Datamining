@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local DebugLuaArgCheck = game:DefineFastFlag("DebugLuaArgCheck", false)
+﻿local DebugLuaArgCheck = game:DefineFastFlag("DebugLuaArgCheck", false)
 local IsStudio = game:GetService("RunService"):IsStudio()
-local Module = {
+local ArgCheckModule = {
 	isEnabled = function()
 		-- upvalues: DebugLuaArgCheck (copy), IsStudio (copy)
 		return DebugLuaArgCheck or (_G.__TESTEZ_RUNNING_TEST__ or IsStudio)
 	end
 }
 
-local function assert_(IsValueTypeMatch, Formatted) --[[ Line: 11 | Recovered 10 calls inlined by the compiler ]]
-	-- upvalues: Module (copy)
-	if Module.isEnabled() then
-		assert(IsValueTypeMatch, Formatted)
+local function _(p1, p2)
+	-- upvalues: ArgCheckModule (copy)
+	if ArgCheckModule.isEnabled() then
+		assert(p1, p2)
 	end
 end
 
@@ -21,125 +18,152 @@ local function stubArgCheckFunction(): boolean
 	return true
 end
 
-function Module.wrap(p1)
-	-- upvalues: Module (copy), stubArgCheckFunction (copy)
-	return if Module.isEnabled() then p1 else stubArgCheckFunction
+function ArgCheckModule.wrap(p1)
+	-- upvalues: ArgCheckModule (copy), stubArgCheckFunction (copy)
+	return if ArgCheckModule.isEnabled() then p1 else stubArgCheckFunction
 end
 
-function Module.isNonNegativeNumber(p1: number, p2): number
-	-- upvalues: Module (copy), assert_ (copy)
-	local Enabled: boolean = typeof(p1) == "number" and p1 >= 0
+function ArgCheckModule.isNonNegativeNumber(p1: number, p2): number
+	-- upvalues: ArgCheckModule (copy)
+	local v1: boolean = typeof(p1) == "number" and p1 >= 0
 	local Formatted = string.format("expects %s to be a non-negative number!", p2)
-	assert_(Enabled, Formatted)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(v1, Formatted)
+	end
 	return p1
 end
 
-function Module.isType(p1, ValueType, p2)
-	-- upvalues: Module (copy), assert_ (copy)
+function ArgCheckModule.isType(p1, ValueType, p2)
+	-- upvalues: ArgCheckModule (copy)
 	local IsValueTypeMatch = typeof(p1) == ValueType
 	local Formatted = string.format("expects %s to be a %s! it was: %s", p2, ValueType, (typeof(p1)))
-	assert_(IsValueTypeMatch, Formatted)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(IsValueTypeMatch, Formatted)
+	end
 	return p1
 end
 
-function Module.isInTypes(p1, List, p2)
-	-- upvalues: Module (copy), assert_ (copy)
-	for _, Value in ipairs(List) do
-		if typeof(p1) == Value then
+function ArgCheckModule.isInTypes(p1, List, p2)
+	-- upvalues: ArgCheckModule (copy)
+	for _, value in ipairs(List) do
+		if typeof(p1) == value then
 			return p1
 		end
 	end
 	local Formatted = string.format("expects %s to be one of expectedTypes! it was: %s", p2, (typeof(p1)))
-	assert_(false, Formatted)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(false, Formatted)
+	end
 	return p1
 end
 
-function Module.isTypeOrNil(p3, ValueType, p4)
-	-- upvalues: Module (copy), assert_ (copy)
-	local Enabled: boolean = p3 == nil or typeof(p3) == ValueType
+function ArgCheckModule.isTypeOrNil(p3, ValueType, p4)
+	-- upvalues: ArgCheckModule (copy)
+	local v1: boolean = p3 == nil or typeof(p3) == ValueType
 	local Formatted = string.format("expects %s to be a %s! it was: %s", p4, ValueType, (typeof(p3)))
-	assert_(Enabled, Formatted)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(v1, Formatted)
+	end
 	return p3
 end
 
-function Module.isNotNil(p3, p4)
-	-- upvalues: Module (copy), assert_ (copy)
-	local Enabled = p3 ~= nil
+function ArgCheckModule.isNotNil(p3, p4)
+	-- upvalues: ArgCheckModule (copy)
+	local v1 = p3 ~= nil
 	local Formatted = string.format("expects %s to be not nil!", p4)
-	assert_(Enabled, Formatted)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(v1, Formatted)
+	end
 	return p3
 end
 
-function Module.isNonEmptyString(p3, p4)
-	-- upvalues: Module (copy), assert_ (copy)
-	local Enabled: boolean = typeof(p3) == "string" and p3 ~= ""
+function ArgCheckModule.isNonEmptyString(p3, p4)
+	-- upvalues: ArgCheckModule (copy)
+	local v1: boolean = typeof(p3) == "string" and p3 ~= ""
 	local Formatted = string.format("expects %s to be a non-empty string!", p4)
-	assert_(Enabled, Formatted)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(v1, Formatted)
+	end
 	return p3
 end
 
-function Module.isEqual(p3, p4, p5)
-	-- upvalues: Module (copy), assert_ (copy)
-	local Enabled = p3 == p4
+function ArgCheckModule.isEqual(p3, p4, p5)
+	-- upvalues: ArgCheckModule (copy)
+	local v1 = p3 == p4
 	local Formatted = string.format("expects %s to equal %s! it was: %s", p5, tostring(p4), (tostring(p3)))
-	assert_(Enabled, Formatted)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(v1, Formatted)
+	end
 	return p3
 end
 
-function Module.representsInteger(p3, p4)
-	-- upvalues: Module (copy), assert_ (copy)
+function ArgCheckModule.representsInteger(p3, p4)
+	-- upvalues: ArgCheckModule (copy)
 	local Number: number? = tonumber(p3)
 	local HasNumber = Number ~= nil
 	local Formatted = string.format("expects %s to represent a number!", p4)
-	assert_(HasNumber, Formatted)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(HasNumber, Formatted)
+	end
 	local IsNumberMatch = Number % 1 == 0
 	local Formatted1 = string.format("expects %s to represent an integer!", p4)
-	assert_(IsNumberMatch, Formatted1)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(IsNumberMatch, Formatted1)
+	end
 	return p3
 end
 
-function Module.matchesInterface(List, Entry, Text, p3)
-	-- upvalues: Module (copy)
-	if Module.isEnabled() then
-		local Data = {
-			integer = Module.representsInteger,
-			nonEmptyString = Module.isNonEmptyString
+function ArgCheckModule.matchesInterface(List, Entry, Text, p3)
+	-- upvalues: ArgCheckModule (copy)
+	if ArgCheckModule.isEnabled() then
+		local config = {
+			integer = ArgCheckModule.representsInteger,
+			nonEmptyString = ArgCheckModule.isNonEmptyString
 		}
 		
 		if type(Entry) ~= "string" then
-			Module.isType(List, "table", Text)
+			ArgCheckModule.isType(List, "table", Text)
 			
 			if Entry[1] == nil then
-				for i1, Value1 in pairs(Entry) do
+				for i1, value1 in pairs(Entry) do
 					if string.sub(i1, 1, 1) ~= "_" then
 						local Text1 = Text .. "." .. i1
-						local Item = List[i1]
+						local Entry1 = List[i1]
 						
-						if Entry._required and Entry._required[i1] or Item ~= nil then
-							Module.matchesInterface(Item, Value1, Text1, p3)
+						if Entry._required and Entry._required[i1] or Entry1 ~= nil then
+							ArgCheckModule.matchesInterface(Entry1, value1, Text1, p3)
 						end
 					end
 				end
 			else
-				for i, Value in ipairs(List) do
-					Module.matchesInterface(Value, Entry[1], Text .. "[" .. i .. "]", p3)
+				for i, value in ipairs(List) do
+					ArgCheckModule.matchesInterface(value, Entry[1], Text .. "[" .. i .. "]", p3)
 				end
 				return List
 			end
 		else
 			if p3 and p3[Entry] then
-				Module.matchesInterface(List, p3[Entry], Text, p3)
+				ArgCheckModule.matchesInterface(List, p3[Entry], Text, p3)
 				
 				return List
 			end
-			local Callback: (any, any) -> () = Data[Entry]
+			local Callback: (any, any) -> () = config[Entry]
 			
 			if type(Callback) == "function" then
 				Callback(List, Text)
 				
 				return List
 			else
-				Module.isType(List, Entry, Text)
+				ArgCheckModule.isType(List, Entry, Text)
 				
 				return List
 			end
@@ -148,10 +172,13 @@ function Module.matchesInterface(List, Entry, Text, p3)
 	return List
 end
 
-function Module.assert(...)
-	-- upvalues: Module (copy), assert_ (copy)
+function ArgCheckModule.assert(...)
+	-- upvalues: ArgCheckModule (copy)
 	local v1, v2 = ...
-	assert_(v1, v2)
+	
+	if ArgCheckModule.isEnabled() then
+		assert(v1, v2)
+	end
 end
 
-return Module
+return ArgCheckModule

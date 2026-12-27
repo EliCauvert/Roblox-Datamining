@@ -1,80 +1,75 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local SduiUsageAnalyticsModule = require(script:FindFirstAncestor("SduiCoreSystem").Analytics.SduiUsageAnalytics)
-local DiscoverySduiTypeUsageHundredthsPercent = game:DefineFastInt("DiscoverySduiTypeUsageHundredthsPercent", 0)
-local DiscoverySduiParamUsageHundredthsPercent = game:DefineFastInt("DiscoverySduiParamUsageHundredthsPercent", 0)
-local IsRandomValueBelow = math.random(10000) <= DiscoverySduiTypeUsageHundredthsPercent
-local IsRandomValueBelow1 = math.random(10000) <= DiscoverySduiParamUsageHundredthsPercent
-local T = {}
-local T1 = {}
+﻿local SduiUsageAnalyticsModule = require(script:FindFirstAncestor("SduiCoreSystem").Analytics.SduiUsageAnalytics)
+local IsRandomValueBelow = math.random(10000) <= game:DefineFastInt("DiscoverySduiTypeUsageHundredthsPercent", 0)
+local IsRandomValueBelow1 = math.random(10000) <= game:DefineFastInt("DiscoverySduiParamUsageHundredthsPercent", 0)
+local t = {}
+local t1 = {}
 
 local function getOrCreateAccumulator(Key, Key1)
-	-- upvalues: T (ref)
-	local Entry = T[Key]
+	-- upvalues: t (ref)
+	local Entry = t[Key]
 	
 	if not Entry then
 		Entry = {}
-		T[Key] = Entry
+		t[Key] = Entry
 	end
 	local Entry1 = Entry[Key1]
 	
 	if Entry1 then
 		return Entry1
 	else
-		local Config = {
+		local config = {
 			hasRecorded = false,
 			types = {},
 			props = {},
 			actionTypes = {},
 			actionParams = {}
 		}
-		Entry[Key1] = Config
+		Entry[Key1] = config
 		
-		return Config
+		return config
 	end
 end
 
 local function getOrCreateGlobalSeen(Page, Version)
-	-- upvalues: T1 (ref)
-	local Entry = T1[Page]
+	-- upvalues: t1 (ref)
+	local Entry = t1[Page]
 	
 	if not Entry then
 		Entry = {}
-		T1[Page] = Entry
+		t1[Page] = Entry
 	end
 	local Entry1 = Entry[Version]
 	
 	if Entry1 then
 		return Entry1
 	else
-		local Config = {
+		local config = {
 			types = {},
 			props = {},
 			actionTypes = {},
 			actionParams = {}
 		}
-		Entry[Version] = Config
+		Entry[Version] = config
 		
-		return Config
+		return config
 	end
 end
 
 local function deltaAndCommit(ActionParams, ActionParams1)
-	local T = {}
+	local t = {}
 	
 	for i, _ in ActionParams do
 		if not ActionParams1[i] then
-			T[i] = true
+			t[i] = true
 			ActionParams1[i] = true
 		end
 	end
-	return T
+	return t
 end
 
 local function flushPageVersion(Page, Version)
-	-- upvalues: T (ref), getOrCreateGlobalSeen (copy), deltaAndCommit (copy), SduiUsageAnalyticsModule (copy)
-	local Entry = T[Page]
+	-- upvalues: t (ref), getOrCreateGlobalSeen (copy), deltaAndCommit (copy), SduiUsageAnalyticsModule (copy)
+	local Entry = t[Page]
 	local Entry1 = Entry and Entry[Version]
 	
 	if not Entry1 or not Entry1.hasRecorded then return end
@@ -86,7 +81,7 @@ local function flushPageVersion(Page, Version)
 	Entry[Version] = nil
 	
 	if next(Entry) == nil then
-		T[Page] = nil
+		t[Page] = nil
 	end
 	if next(DeltaAndCommitResult) ~= nil or next(DeltaAndCommitResult2) ~= nil then
 		SduiUsageAnalyticsModule.sendTypeUsageEvent({
@@ -107,16 +102,16 @@ local function flushPageVersion(Page, Version)
 end
 
 local function flushAll()
-	-- upvalues: T (ref), flushPageVersion (copy)
+	-- upvalues: t (ref), flushPageVersion (copy)
 	local List = {}
 	
-	for Page, Value in T do
-		for Version, _ in Value do
+	for Page, value in t do
+		for Version, _ in value do
 			table.insert(List, { page = Page, version = Version })
 		end
 	end
-	for _, Value1 in List do
-		flushPageVersion(Value1.page, Value1.version)
+	for _, value1 in List do
+		flushPageVersion(value1.page, value1.version)
 	end
 end
 
@@ -175,6 +170,8 @@ return {
 				Flag = false
 				flushAll()
 			end)
+			
+			return
 		end
 	end,
 	isTypeSamplingEnabled = function()
@@ -187,9 +184,9 @@ return {
 	end,
 	_flushAllForTesting = flushAll,
 	_resetAllForTesting = function()
-		-- upvalues: T (ref), T1 (ref), Flag (ref)
-		T = {}
-		T1 = {}
+		-- upvalues: t (ref), t1 (ref), Flag (ref)
+		t = {}
+		t1 = {}
 		Flag = false
 	end,
 	_setSamplingForTesting = function(p1, p2)

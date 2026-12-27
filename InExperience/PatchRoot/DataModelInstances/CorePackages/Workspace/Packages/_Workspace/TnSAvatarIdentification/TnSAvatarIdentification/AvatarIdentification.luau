@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.6ms ]]
-
-local TnSAvatarIdentification = script:FindFirstAncestor("TnSAvatarIdentification")
+﻿local TnSAvatarIdentification = script:FindFirstAncestor("TnSAvatarIdentification")
 local GetFIntReportAnythingAvatarIdentificationCloseDiscardDistanceHundredthsModule = require(TnSAvatarIdentification.Flags.GetFIntReportAnythingAvatarIdentificationCloseDiscardDistanceHundredths)
 local GetFIntReportAnythingAvatarIdentificationDiscardFractionSkipThresholdPercentModule = require(TnSAvatarIdentification.Flags.GetFIntReportAnythingAvatarIdentificationDiscardFractionSkipThresholdPercent)
 local GetFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModule = require(TnSAvatarIdentification.Flags.GetFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercent)
@@ -19,7 +16,7 @@ function getBBCorners(CF, Vector)
 	local XVector = CF.XVector
 	local YVector = CF.YVector
 	local ZVector = CF.ZVector
-	local Index = 1
+	local Count = 1
 	
 	for i = -0.5, 0.5 do
 		local ScaledXVector = XVector * i * Vector.X
@@ -28,8 +25,8 @@ function getBBCorners(CF, Vector)
 			local ScaledYVector = YVector * i1 * Vector.Y
 			
 			for i2 = -0.5, 0.5 do
-				Buffer[Index] = CF.Position + ScaledXVector + ScaledYVector + ZVector * i2 * Vector.Z
-				Index += 1
+				Buffer[Count] = CF.Position + ScaledXVector + ScaledYVector + ZVector * i2 * Vector.Z
+				Count += 1
 			end
 		end
 	end
@@ -39,12 +36,12 @@ end
 local NewFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio = FIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio + 1
 local Negated = -FIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio
 
-local function v13(Vector): boolean --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
+local function _(Vector): boolean
 	-- upvalues: NewFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio (copy), Negated (copy)
 	return NewFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio < Vector.Y or (Vector.Y < Negated or (NewFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio < Vector.X or Vector.X < Negated))
 end
 
-local Config = {
+local config = {
 	total = 0,
 	offScreenDiscardCount = 0,
 	tooCloseDiscardCount = 0,
@@ -52,36 +49,36 @@ local Config = {
 }
 
 function getCoveringPolygon(List, p1, p2)
-	-- upvalues: Config (copy), IdentificationUtilsModule (copy), FIntReportAnythingAvatarIdentificationCloseDiscardDistanceHundredthsModuleRatio (copy), NewFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio (copy), Negated (copy), FIntReportAnythingAvatarIdentificationDiscardFractionSkipThresholdPercentModuleRatio (copy), v13 (copy)
+	-- upvalues: config (copy), IdentificationUtilsModule (copy), FIntReportAnythingAvatarIdentificationCloseDiscardDistanceHundredthsModuleRatio (copy), NewFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio (copy), Negated (copy), FIntReportAnythingAvatarIdentificationDiscardFractionSkipThresholdPercentModuleRatio (copy)
 	if #List == 0 then
-		return {}, Config
+		return {}, config
 	end
 	local List1 = {}
 	
-	for _, Value in ipairs(List) do
-		local Target = Value.target
+	for _, value in ipairs(List) do
+		local Target = value.target
 		
-		for _, Value1 in getBBCorners(Target.ExtentsCFrame, Target.ExtentsSize) do
-			table.insert(List1, Value1)
+		for _, value1 in getBBCorners(Target.ExtentsCFrame, Target.ExtentsSize) do
+			table.insert(List1, value1)
 		end
 	end
-	local T = {}
+	local Vectors = {}
 	local TooCloseDiscardCount = 0
 	local OffScreenDiscardCount = 0
 	assert(p2, "getCoveringPolygon requires viewportInfo")
 	
-	for _, Value2 in ipairs(List1) do
-		local WorldToFullViewportPointNormalizedResult, WorldToFullViewportPointNormalizedResult2, _ = IdentificationUtilsModule.worldToFullViewportPointNormalized(Value2, p1, p2)
+	for _, value2 in ipairs(List1) do
+		local WorldToFullViewportPointNormalizedResult, WorldToFullViewportPointNormalizedResult2, _ = IdentificationUtilsModule.worldToFullViewportPointNormalized(value2, p1, p2)
 		
 		if WorldToFullViewportPointNormalizedResult2 < FIntReportAnythingAvatarIdentificationCloseDiscardDistanceHundredthsModuleRatio then
 			TooCloseDiscardCount += 1
-		elseif v13(WorldToFullViewportPointNormalizedResult) then
+		elseif NewFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio < WorldToFullViewportPointNormalizedResult.Y or (WorldToFullViewportPointNormalizedResult.Y < Negated or (NewFIntReportAnythingAvatarIdentificationOffScreenDiscardDistancePercentModuleRatio < WorldToFullViewportPointNormalizedResult.X or WorldToFullViewportPointNormalizedResult.X < Negated)) then
 			OffScreenDiscardCount += 1
 		else
-			T[#T + 1] = WorldToFullViewportPointNormalizedResult
+			Vectors[#Vectors + 1] = WorldToFullViewportPointNormalizedResult
 		end
 	end
-	local Data = {
+	local config1 = {
 		wasSkipped = false,
 		total = #List1,
 		offScreenDiscardCount = OffScreenDiscardCount,
@@ -89,11 +86,11 @@ function getCoveringPolygon(List, p1, p2)
 	}
 	
 	if FIntReportAnythingAvatarIdentificationDiscardFractionSkipThresholdPercentModuleRatio < (TooCloseDiscardCount + OffScreenDiscardCount) / #List1 then
-		Data.wasSkipped = true
+		config1.wasSkipped = true
 		
-		return {}, Data
+		return {}, config1
 	else
-		return getConvexHull(T), Data
+		return getConvexHull(Vectors), config1
 	end
 end
 
@@ -131,7 +128,7 @@ function getVisibleParts(p3, Player, FilterDescendantsInstances)
 	return Count, List
 end
 
-local function counterclockwise(p4, p5, p6)
+local _ = function(p4, p5, p6)
 	return (p5 - p4):Cross(p6 - p5)
 end
 
@@ -152,128 +149,129 @@ function getConvexHull(Entry)
 	end
 	table.insert(List, Entry1)
 	
-	local function angleFromLowest(Vector): number --[[ Line: 203 | Recovered 1 call inlined by the compiler ]]
+	local function _(p4): number
 		-- upvalues: Entry1 (ref)
-		local VectorDelta = Vector - Entry1
+		local Vector = p4 - Entry1
 		
-		return (math.atan2(VectorDelta.Y, VectorDelta.X))
+		return (math.atan2(Vector.Y, Vector.X))
 	end
 	
 	for _, Vector in ipairs(Entry) do
 		if Vector ~= Entry1 then
-			table.insert(List1, (Vector3.new(Vector.X, Vector.Y, angleFromLowest(Vector))))
+			local VectorDelta = Vector - Entry1
+			table.insert(List1, (Vector3.new(Vector.X, Vector.Y, (math.atan2(VectorDelta.Y, VectorDelta.X)))))
 		end
 	end
 	table.sort(List1, function(A, B): boolean
 		-- upvalues: Entry1 (ref)
 		return if A.Z == B.Z then (Vector2.new(A.X, A.Y) - Entry1).Magnitude < (Vector2.new(B.X, B.Y) - Entry1).Magnitude else A.Z < B.Z
 	end)
-	local Vectors = {}
-	local Item = List1[1]
+	local List2 = {}
+	local Entry3 = List1[1]
 	
-	for i = 2, #List1 do
-		local Item1 = List1[i]
+	for i1 = 2, #List1 do
+		local Entry4 = List1[i1]
 		
-		if Item.Z == Item1.Z then
-			Item = Item1
+		if Entry3.Z == Entry4.Z then
+			Entry3 = Entry4
 		else
-			table.insert(Vectors, Vector2.new(Item.X, Item.Y))
-			Item = Item1
+			table.insert(List2, Vector2.new(Entry3.X, Entry3.Y))
+			Entry3 = Entry4
 		end
 	end
-	table.insert(Vectors, Vector2.new(Item.X, Item.Y))
+	table.insert(List2, Vector2.new(Entry3.X, Entry3.Y))
 	
-	if #Vectors == 1 then
+	if #List2 == 1 then
 		return {}
 	end
-	table.insert(List, Vectors[1])
-	table.insert(List, Vectors[2])
+	table.insert(List, List2[1])
+	table.insert(List, List2[2])
 	
-	for i = 3, #Vectors do
-		local Vector = Vectors[i]
+	for i2 = 3, #List2 do
+		local Entry5 = List2[i2]
 		while #List > 1 do
-			local Item2 = List[#List]
+			local Entry6 = List[#List]
 			
-			if not ((Item2 - List[#List - 1]):Cross(Vector - Item2) <= 0) then break end
+			if (Entry6 - List[#List - 1]):Cross(Entry5 - Entry6) > 0 then break end
 			table.remove(List)
 		end
-		table.insert(List, Vector)
+		table.insert(List, Entry5)
 	end
 	return List
 end
 
-function projectVertices(List, p4, Scale)
-	local BestdotProduct = math.huge
-	local BestdotProduct1 = -math.huge
+function projectVertices(List, p4, p5)
+	local v1 = 1e999
+	local v2 = -1e999
 	
-	for _, Value in ipairs(List) do
-		local DotProduct = (Value * Scale):Dot(p4)
+	for _, value in ipairs(List) do
+		local DotProduct = (value * p5):Dot(p4)
 		
-		if DotProduct < BestdotProduct then
-			BestdotProduct = DotProduct
+		if DotProduct < v1 then
+			v1 = DotProduct
 		end
-		if BestdotProduct1 < DotProduct then
-			BestdotProduct1 = DotProduct
+		if v2 < DotProduct then
+			v2 = DotProduct
 		end
 	end
-	return BestdotProduct, BestdotProduct1
+	return v1, v2
 end
 
-function projectCircle(p5, Scale, Direction)
-	local ScaledUnit = Direction.Unit * Scale
-	local Vector = p5 - ScaledUnit
-	local DotProduct = (p5 + ScaledUnit):Dot(Direction)
+function projectCircle(p6, p7, Direction)
+	local ScaledUnit = Direction.Unit * p7
+	local Vector = p6 - ScaledUnit
+	local DotProduct = (p6 + ScaledUnit):Dot(Direction)
 	local DotProduct1 = Vector:Dot(Direction)
 	
 	if DotProduct1 < DotProduct then
-		local Temp = DotProduct
+		local DotProduct2 = DotProduct
 		DotProduct = DotProduct1
-		DotProduct1 = Temp
+		DotProduct1 = DotProduct2
 	end
 	return DotProduct, DotProduct1
 end
 
-function getClosestPoint(Vector, List, Scale): number
-	local BestKey = -1
-	local BestsquareRoot = math.huge
+function getClosestPoint(Vector, List, p6): number
+	local v3 = -1
+	local v4 = 1e999
 	
-	for i, Value in ipairs(List) do
-		local ScaledScale = Value * Scale
-		local SquareRoot = math.sqrt(math.pow(ScaledScale.X - Vector.X, 2) + math.pow(ScaledScale.Y - Vector.Y, 2))
+	for i, value in ipairs(List) do
+		local Vector1 = value * p6
+		local SquareRoot = math.sqrt(math.pow(Vector1.X - Vector.X, 2) + math.pow(Vector1.Y - Vector.Y, 2))
 		
-		if SquareRoot < BestsquareRoot then
-			BestsquareRoot = SquareRoot
-			BestKey = i
+		if SquareRoot < v4 then
+			v4 = SquareRoot
+			v3 = i
 		end
 	end
-	return BestKey
+	return v3
 end
 
-function intersectCirclePolygon(p5, p6, List, p7): boolean
+function intersectCirclePolygon(p7, p8, List, p9): boolean
 	for i, _ in ipairs(List) do
-		local ItemDelta = List[i % #List + 1] * p7 - List[i] * p7
-		local Direction = Vector2.new(ItemDelta.Y, -ItemDelta.X).Unit
-		local ProjectVerticesResult, ProjectVerticesResult2 = projectVertices(List, Direction, p7)
-		local ProjectCircleResult, ProjectCircleResult2 = projectCircle(p5, p6, Direction)
+		local EntryDelta = List[i % #List + 1] * p9 - List[i] * p9
+		local Direction = Vector2.new(EntryDelta.Y, -EntryDelta.X).Unit
+		local ProjectVerticesResult, ProjectVerticesResult2 = projectVertices(List, Direction, p9)
+		local ProjectCircleResult, ProjectCircleResult2 = projectCircle(p7, p8, Direction)
 		
 		if ProjectCircleResult2 <= ProjectVerticesResult or ProjectVerticesResult2 <= ProjectCircleResult then
 			return false
 		end
 	end
-	local ClosestPoint = getClosestPoint(p5, List, p7)
+	local ClosestPoint = getClosestPoint(p7, List, p9)
 	
 	if ClosestPoint == -1 then
 		return false
 	else
-		local Direction = (List[ClosestPoint] - p5).Unit
-		local ProjectVerticesResult1, ProjectVerticesResult2_1 = projectVertices(List, Direction, p7)
-		local ProjectCircleResult1, ProjectCircleResult2_1 = projectCircle(p5, p6, Direction)
+		local Direction = (List[ClosestPoint] - p7).Unit
+		local ProjectVerticesResult1, ProjectVerticesResult2_1 = projectVertices(List, Direction, p9)
+		local ProjectCircleResult1, ProjectCircleResult2_1 = projectCircle(p7, p8, Direction)
 		
-		return not (ProjectCircleResult2_1 <= ProjectVerticesResult1 or ProjectVerticesResult2_1 <= ProjectCircleResult1)
+		return ProjectCircleResult2_1 > ProjectVerticesResult1 and ProjectVerticesResult2_1 > ProjectCircleResult1
 	end
 end
 
-function intersectCircleBox(Vector, p8, Vector1, Vector4, _): boolean
+function intersectCircleBox(Vector, p10, Vector1, Vector4, _): boolean
 	local X = Vector.X
 	local Y = Vector.Y
 	local X1 = X
@@ -296,19 +294,18 @@ function intersectCircleBox(Vector, p8, Vector1, Vector4, _): boolean
 	local XDelta1 = X - X1
 	local YDelta1 = Y - Y1
 	
-	return math.sqrt(XDelta1 * XDelta1 + YDelta1 * YDelta1) <= p8
+	return math.sqrt(XDelta1 * XDelta1 + YDelta1 * YDelta1) <= p10
 end
 
 return {
-	getAvatarsForRegion = function(List, Scale, Scale1, p8, p9)
+	getAvatarsForRegion = function(List, p10, p11, p12, p13)
 		local Players = {}
-		local Enabled = p9 < p8
-		local X = if Enabled then p8 / p9 else p9 / p8
-		local _Vector2: Vector2 = if Enabled then Vector2.new(X, 1) else Vector2.new(1, X)
-		
-		for _, Value in pairs(List) do
-			if intersectCircleBox(Scale * _Vector2, Scale1 * X, Value.boundingBox.min * _Vector2, Value.boundingBox.max * _Vector2, _Vector2) and #Value.convexHull >= 3 and intersectCirclePolygon(Scale * _Vector2, Scale1 * X, Value.convexHull, _Vector2) then
-				Players[Value.player.UserId] = Value.player
+		local v5 = p13 < p12
+		local X = if v5 then p12 / p13 else p13 / p12
+		local _Vector2: Vector2 = if v5 then Vector2.new(X, 1) else Vector2.new(1, X)
+		for _, value in pairs(List) do
+			if intersectCircleBox(p10 * _Vector2, p11 * X, value.boundingBox.min * _Vector2, value.boundingBox.max * _Vector2, _Vector2) and #value.convexHull >= 3 and intersectCirclePolygon(p10 * _Vector2, p11 * X, value.convexHull, _Vector2) then
+				Players[value.player.UserId] = value.player
 			end
 		end
 		return Players
@@ -316,44 +313,46 @@ return {
 	getAvatarsForPoint = function(List, Vector)
 		local Players = {}
 		
-		for _, Value in pairs(List) do
-			local BoundingBox = Value.boundingBox
+		for _, value in pairs(List) do
+			local BoundingBox = value.boundingBox
+			local IsXBelow: boolean = Vector.X < BoundingBox.min.X or Vector.Y < BoundingBox.min.Y or BoundingBox.max.X < Vector.X or BoundingBox.max.Y < Vector.Y
+			local ConvexHull = nil
 			
-			if not (Vector.X < BoundingBox.min.X or Vector.Y < BoundingBox.min.Y or BoundingBox.max.X < Vector.X or BoundingBox.max.Y < Vector.Y) then
-				local ConvexHull = Value.convexHull
+			if not IsXBelow then
+				ConvexHull = value.convexHull
+				IsXBelow = #ConvexHull < 3
+			end
+			if not IsXBelow then
+				local ConvexHullEntry = ConvexHull[#ConvexHull]
+				local v6 = true
+				local v7 = true
 				
-				if #ConvexHull >= 3 then
-					local ConvexHullEntry = ConvexHull[#ConvexHull]
-					local Enabled = true
-					local Enabled1 = true
-					
-					for _, Value1 in ipairs(ConvexHull) do
-						local CrossProduct: number = (Value1 - ConvexHullEntry):Cross(Vector - ConvexHullEntry)
-						Enabled1 = Enabled1 and CrossProduct <= 0
-						Enabled = Enabled and CrossProduct >= 0
-						ConvexHullEntry = Value1
-					end
-					if Enabled or Enabled1 then
-						Players[Value.player.UserId] = Value.player
-					end
+				for _, value1 in ipairs(ConvexHull) do
+					local CrossProduct: number = (value1 - ConvexHullEntry):Cross(Vector - ConvexHullEntry)
+					v7 = v7 and CrossProduct <= 0
+					v6 = v6 and CrossProduct >= 0
+					ConvexHullEntry = value1
+				end
+				if v6 or v7 then
+					Players[value.player.UserId] = value.player
 				end
 			end
 		end
 		return Players
 	end,
-	getVisibleAvatars = function(p10, p11)
+	getVisibleAvatars = function(p14, p15)
 		-- upvalues: Players (copy), IdentificationUtilsModule (copy), GetFFlagGetHumanoidDescriptionUpdatesV2EFunction (copy), GetHumanoidDescriptionModule (copy)
 		local Players1 = Players:GetPlayers()
-		local Config = { totalPlayers = 0, checkedPlayers = 0, duration = 0 }
+		local config = { totalPlayers = 0, checkedPlayers = 0, duration = 0 }
 		local CurrentCamera = workspace.CurrentCamera
 		
 		if not CurrentCamera then
-			return {}, Config
+			return {}, config
 		end
 		local LocalPlayer = Players.LocalPlayer
 		
 		if not LocalPlayer then
-			return {}, Config
+			return {}, config
 		end
 		local Character = LocalPlayer.Character
 		local LocalCharacterPosition = nil
@@ -369,21 +368,21 @@ return {
 			LocalCharacterPosition = CurrentCamera.CFrame.Position
 		end
 		local ViewportInfo = IdentificationUtilsModule.getViewportInfo()
-		Config.viewportInfo = ViewportInfo
-		local T = {}
+		config.viewportInfo = ViewportInfo
+		local t = {}
 		local ClockTime = os.clock()
-		Config.totalPlayers = #Players1 - 1
+		config.totalPlayers = #Players1 - 1
 		
-		local function v106() --[[ Line: 535 | Recovered 3 calls inlined by the compiler ]]
-			-- upvalues: Config (copy), ClockTime (copy)
-			Config.duration = os.clock() - ClockTime
+		local function _()
+			-- upvalues: config (copy), ClockTime (copy)
+			config.duration = os.clock() - ClockTime
 			
-			return Config
+			return config
 		end
 		
-		local function _(): boolean
-			-- upvalues: p11 (copy), ClockTime (copy)
-			return (if p11 then p11 else 0.5) < os.clock() - ClockTime
+		local _ = function(): boolean
+			-- upvalues: p15 (copy), ClockTime (copy)
+			return (if p15 then p15 else 0.5) < os.clock() - ClockTime
 		end
 		
 		if LocalCharacterPosition then
@@ -393,25 +392,29 @@ return {
 			end)
 		end
 		for _, Player in ipairs(Players1) do
-			if (Player ~= LocalPlayer or p10) and Player.Character then
-				if (p11 or 0.5) < os.clock() - ClockTime then
-					return T, v106()
+			if (Player ~= LocalPlayer or p14) and Player.Character then
+				if (p15 or 0.5) < os.clock() - ClockTime then
+					config.duration = os.clock() - ClockTime
+					
+					return t, config
 				end
 				local BoundingCFrame, BoundingSize = Player.Character:GetBoundingBox()
 				local Distance = (BoundingCFrame.Position - LocalCharacterPosition).Magnitude
 				
 				if getDistanceAlongCamLookVector(BoundingCFrame, CurrentCamera) < 0 then
-					Config.checkedPlayers += 1
+					config.checkedPlayers += 1
 				else
 					local ViewportCorners, ViewportCorners2 = IdentificationUtilsModule.getViewportCorners(getBBCorners(BoundingCFrame, BoundingSize), CurrentCamera, ViewportInfo)
 					
 					if ViewportCorners2.X == 0 or ViewportCorners2.Y == 0 then
-						Config.checkedPlayers += 1
+						config.checkedPlayers += 1
 					else
 						local VisibleParts, VisibleParts2 = getVisibleParts(CurrentCamera, Player, Characters)
 						
-						if (p11 or 0.5) < os.clock() - ClockTime then
-							return T, v106()
+						if (p15 or 0.5) < os.clock() - ClockTime then
+							config.duration = os.clock() - ClockTime
+							
+							return t, config
 						end
 						local HitRate = #VisibleParts2 / VisibleParts
 						local CoveringPolygon, CoveringPolygon2 = getCoveringPolygon(VisibleParts2, CurrentCamera, ViewportInfo)
@@ -421,7 +424,7 @@ return {
 						if GetFFlagGetHumanoidDescriptionUpdatesV2EFunction() then
 							HumanoidDescription, HumanoidDescriptionStatus = GetHumanoidDescriptionModule.getHumanoidDescription(Player.UserId)
 						end
-						T[Player.UserId] = {
+						t[Player.UserId] = {
 							player = Player,
 							distance = Distance,
 							boundingBox = { min = ViewportCorners, max = ViewportCorners2 },
@@ -431,11 +434,13 @@ return {
 							humanoidDescription = HumanoidDescription,
 							humanoidDescriptionStatus = HumanoidDescriptionStatus
 						}
-						Config.checkedPlayers += 1
+						config.checkedPlayers += 1
 					end
 				end
 			end
 		end
-		return T, v106()
+		config.duration = os.clock() - ClockTime
+		
+		return t, config
 	end
 }

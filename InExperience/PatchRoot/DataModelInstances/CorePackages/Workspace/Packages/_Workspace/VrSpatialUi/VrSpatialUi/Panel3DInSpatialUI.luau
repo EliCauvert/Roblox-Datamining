@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
+﻿local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
 local GuiService = game:GetService("GuiService")
 local Parent = VrSpatialUi.Parent
 local UIBloxModule = require(Parent.UIBlox)
@@ -60,6 +57,8 @@ return ReactModule.memo(function(p1)
 						Current.Active = Active
 						Adornee.CanQuery = CanQuery
 					end
+					
+					return
 				end
 			else
 				if Callback then

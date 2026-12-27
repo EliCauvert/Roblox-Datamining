@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ProfileInsights = script:FindFirstAncestor("ProfileInsights")
+﻿local ProfileInsights = script:FindFirstAncestor("ProfileInsights")
 local Parent = ProfileInsights.Parent
 local ProfileInsightsStoreModule = require(ProfileInsights["data-hydration"].ProfileInsightsStore)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -28,9 +25,9 @@ return function(p1)
 	
 	return ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (copy), p1 (copy)
-		for _, Value in UseSignalStateResult do
-			if Value.targetUserId == p1.userId then
-				return Value
+		for _, value in UseSignalStateResult do
+			if value.targetUserId == p1.userId then
+				return value
 			end
 		end
 		return {}

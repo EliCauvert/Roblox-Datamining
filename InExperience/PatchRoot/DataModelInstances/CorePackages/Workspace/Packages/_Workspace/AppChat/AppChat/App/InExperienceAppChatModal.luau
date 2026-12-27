@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
@@ -13,15 +10,15 @@ local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpe
 local GetFFlagAppChatInExperienceTabBarAdjustmentModule = require(AppChat.Flags.getFFlagAppChatInExperienceTabBarAdjustment)
 local EnumScreensModule = require(AppChat.EnumScreens)
 local ChatSessionRefCountModule = require(AppChat.Hooks.ChatSessionRefCount)
-local Module = {}
-Module.__index = Module
+local InExperienceAppChatModalModule = {}
+InExperienceAppChatModalModule.__index = InExperienceAppChatModalModule
 
-local function getRootedNavigationStore()
+local function _()
 	-- upvalues: AppChat (copy)
 	return require(AppChat.Stores.GetRootedNavigationStore)(false)
 end
 
-local function isSupportedRootedRoute(p1): boolean
+local _ = function(p1): boolean
 	-- upvalues: EnumScreensModule (copy)
 	local Params = p1.params
 	local ConversationId = if Params then Params.conversationId else nil
@@ -29,9 +26,9 @@ local function isSupportedRootedRoute(p1): boolean
 	return p1.screen == EnumScreensModule.ChatDetails and (Params ~= nil and (Params.rooted == true and type(ConversationId) == "string" and ConversationId ~= ""))
 end
 
-function Module._new()
-	-- upvalues: Module (copy)
-	local Config = {
+function InExperienceAppChatModalModule._new()
+	-- upvalues: InExperienceAppChatModalModule (copy)
+	local config = {
 		_visible = false,
 		_wasVisible = false,
 		unreadCount = 0,
@@ -47,12 +44,12 @@ function Module._new()
 		currentSquadIdSignal = Instance.new("BindableEvent"),
 		requestedRouteSignal = Instance.new("BindableEvent")
 	}
-	setmetatable(Config, Module)
+	setmetatable(config, InExperienceAppChatModalModule)
 	
-	return Config
+	return config
 end
 
-function Module.initialize(p1, TopMargin, SettingsHub, ViewportUtil, ChatSelector, PlayerListManager)
+function InExperienceAppChatModalModule.initialize(p1, TopMargin, SettingsHub, ViewportUtil, ChatSelector, PlayerListManager)
 	-- upvalues: Tokens (copy), ColorMode (copy), GetFFlagAppChatInExperienceTabBarAdjustmentModule (copy)
 	if TopMargin then
 		p1.topMargin = TopMargin
@@ -67,7 +64,7 @@ function Module.initialize(p1, TopMargin, SettingsHub, ViewportUtil, ChatSelecto
 	p1.playerListManager = PlayerListManager
 end
 
-function Module.setVisible(p1, _visible, EntryPoint)
+function InExperienceAppChatModalModule.setVisible(p1, _visible, EntryPoint)
 	-- upvalues: AppChat (copy), ChatSessionRefCountModule (copy), CoreGui (copy), GetFFlagAppChatInExperienceTabBarAdjustmentModule (copy), GuiService (copy), FFlagKeepSideSheetOpenBesideMenu (copy), Parent (copy), FFlagSettingsHubIndependentBackgroundVisibility (copy)
 	if not _visible then
 		require(AppChat.Stores.GetRootedNavigationStore)(false).cancelNavigation()
@@ -122,6 +119,8 @@ function Module.setVisible(p1, _visible, EntryPoint)
 				if not GetResult or not GetResult.X or not GetResult.Y then return end
 				if GetResult.X < GetResult.Y then
 					Padding.PaddingBottom = UDim.new(0, 0)
+					
+					return
 				else
 					Padding.PaddingBottom = UDim.new(0, GuiService:GetSafeZoneOffsets().bottom)
 				end
@@ -182,19 +181,18 @@ function Module.setVisible(p1, _visible, EntryPoint)
 	end
 end
 
-function Module._watchAreaBesideSideSheet(p1)
+function InExperienceAppChatModalModule._watchAreaBesideSideSheet(p1)
 	-- upvalues: Parent (copy)
 	p1:_stopWatchingAreaBesideSideSheet()
-	local SignalsModule = require(Parent.Signals)
 	local GetClaimedWindowAreaBesideSideSheetModule = require(Parent.InExperienceSideSheetStore.getClaimedWindowAreaBesideSideSheet)
 	local ConnectDropdown = require(Parent.InExperienceSideSheetStore.Constants).IntegrationIds.ConnectDropdown
-	p1._areaBesideSideSheetCleanup = SignalsModule.createEffect(function(p2)
+	p1._areaBesideSideSheetCleanup = require(Parent.Signals).createEffect(function(p2)
 		-- upvalues: p1 (copy), GetClaimedWindowAreaBesideSideSheetModule (copy), ConnectDropdown (copy)
 		p1:setAreaBesideSideSheet(GetClaimedWindowAreaBesideSideSheetModule(ConnectDropdown, p2))
 	end)
 end
 
-function Module._stopWatchingAreaBesideSideSheet(p1)
+function InExperienceAppChatModalModule._stopWatchingAreaBesideSideSheet(p1)
 	local AreaBesideSideSheetCleanupFunction: () -> () = p1._areaBesideSideSheetCleanup
 	p1._areaBesideSideSheetCleanup = nil
 	
@@ -203,7 +201,7 @@ function Module._stopWatchingAreaBesideSideSheet(p1)
 	end
 end
 
-function Module.setAreaBesideSideSheet(p1, AreaBesideSideSheet)
+function InExperienceAppChatModalModule.setAreaBesideSideSheet(p1, AreaBesideSideSheet)
 	-- upvalues: Parent (copy)
 	local StandAloneLayout = p1._standAloneLayout
 	
@@ -240,41 +238,45 @@ function Module.setAreaBesideSideSheet(p1, AreaBesideSideSheet)
 		Frame.AnchorPoint = Vector2.zero
 		Frame.Position = UDim2.new()
 		Frame.Size = UDim2.fromScale(1, 1)
+		
+		return
 	end
 end
 
-function Module.toggleVisibility(p1)
+function InExperienceAppChatModalModule.toggleVisibility(p1)
 	if p1.default then
 		p1.default:setVisible(not p1.default._visible)
 	end
 end
 
-function Module.getVisible(p1)
+function InExperienceAppChatModalModule.getVisible(p1)
 	return p1.default._visible
 end
 
-function Module.setUnreadCount(p1, UnreadCount)
+function InExperienceAppChatModalModule.setUnreadCount(p1, UnreadCount)
 	p1.default.unreadCount = UnreadCount
 	p1.default.unreadCountSignal:Fire(UnreadCount)
 end
 
-function Module.markInitialUnreadCountReceived(p1, p2)
+function InExperienceAppChatModalModule.markInitialUnreadCountReceived(p1, p2)
 	if not p1.default.hasReceivedInitialUnreadCount then
 		p1.default.hasReceivedInitialUnreadCount = true
 		p1.default.initialUnreadCountSignal:Fire(p2)
+		
+		return
 	end
 end
 
-function Module.setCurrentSquadId(p1, CurrentSquadId)
+function InExperienceAppChatModalModule.setCurrentSquadId(p1, CurrentSquadId)
 	p1.default.currentSquadId = CurrentSquadId
 	p1.default.currentSquadIdSignal:Fire(CurrentSquadId)
 end
 
-function Module.reserveChatSessionOnClose(p1)
+function InExperienceAppChatModalModule.reserveChatSessionOnClose(p1)
 	p1._reserveChatSessionOnClose = true
 end
 
-function Module.openToScreen(p1, RequestedRoute)
+function InExperienceAppChatModalModule.openToScreen(p1, RequestedRoute)
 	-- upvalues: AppChat (copy), EnumScreensModule (copy)
 	local RequestedRoute1 = RequestedRoute
 	local v1 = require(AppChat.Stores.GetRootedNavigationStore)(false)
@@ -297,11 +299,11 @@ function Module.openToScreen(p1, RequestedRoute)
 	p1:setVisible(true, if RequestedRoute1.params then RequestedRoute1.params.entryPoint else nil)
 end
 
-function Module.clearRequestedRoute(p1)
+function InExperienceAppChatModalModule.clearRequestedRoute(p1)
 	p1.requestedRoute = nil
 	p1.requestedRouteSignal:Fire(nil)
 end
 
-Module.default = Module._new()
+InExperienceAppChatModalModule.default = InExperienceAppChatModalModule._new()
 
-return Module
+return InExperienceAppChatModalModule

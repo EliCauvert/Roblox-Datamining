@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script:FindFirstAncestor("GameInfosRodux").Parent
+﻿local Parent = script:FindFirstAncestor("GameInfosRodux").Parent
 local CryoModule = require(Parent.Cryo)
 local DataHydrationModule = require(Parent.DataHydration)
 local _ = require(Parent.DiscoveryTypes)
 local TutilsModule = require(Parent.tutils)
-local FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon
 local FFlagLuaAppNonSduiStandardTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiStandardTileIarcRatingIcon
-local v1 = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon or FFlagLuaAppNonSduiStandardTileIarcRatingIcon then true else nil
-local Flags = { creator = true }
+local v1 = if require(Parent.SharedFlags).FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon or FFlagLuaAppNonSduiStandardTileIarcRatingIcon then true else nil
+local config = { creator = true }
 
 local function toStoreItem(StoreItem)
 	-- upvalues: v1 (copy)
@@ -31,56 +27,53 @@ local function toStoreItem(StoreItem)
 	}
 end
 
-local function isUnchanged(p1, p2)
-	-- upvalues: TutilsModule (copy), CryoModule (copy), Flags (copy)
+local function _(p1, p2)
+	-- upvalues: TutilsModule (copy), CryoModule (copy), config (copy)
 	if not p1 then
 		return false
-	elseif not TutilsModule.shallowEqual(p1, CryoModule.Dictionary.join(p1, p2), Flags) then
-		return false
-	else
+	elseif TutilsModule.shallowEqual(p1, CryoModule.Dictionary.join(p1, p2), config) then
 		local Creator = p2.creator
 		
-		if Creator == nil then
-			return true
-		else
-			return TutilsModule.shallowEqual(p1.creator, Creator)
-		end
+		return Creator == nil or TutilsModule.shallowEqual(p1.creator, Creator)
+	else
+		return false
 	end
 end
 
 local function syncVotesToStore(List)
 	-- upvalues: DataHydrationModule (copy)
 	local VotesStore = DataHydrationModule.Game.getVotesStore(false)
-	local T = {}
+	local t = {}
 	local Flag = false
 	
-	for i, Value in List do
-		local TotalUpVotes = Value.totalUpVotes
-		local TotalDownVotes = Value.totalDownVotes
+	for i, value in List do
+		local TotalUpVotes = value.totalUpVotes
+		local TotalDownVotes = value.totalDownVotes
+		local NoTotalUpVotes: boolean = TotalUpVotes == nil or TotalDownVotes == nil
 		
-		if TotalUpVotes ~= nil and TotalDownVotes ~= nil then
+		if not NoTotalUpVotes then
 			local Vote = VotesStore.getVote(i)
 			local DataResult = Vote and Vote.data(false)
-			
-			if not DataResult or DataResult.upVotes ~= TotalUpVotes or DataResult.downVotes ~= TotalDownVotes then
-				T[i] = { upVotes = TotalUpVotes, downVotes = TotalDownVotes }
-				Flag = true
-			end
+			NoTotalUpVotes = DataResult and DataResult.upVotes == TotalUpVotes and DataResult.downVotes == TotalDownVotes
+		end
+		if not NoTotalUpVotes then
+			t[i] = { upVotes = TotalUpVotes, downVotes = TotalDownVotes }
+			Flag = true
 		end
 	end
 	if Flag then
-		VotesStore.updateVoteItems(T)
+		VotesStore.updateVoteItems(t)
 	end
 end
 
 return function(List)
-	-- upvalues: DataHydrationModule (copy), toStoreItem (copy), CryoModule (copy), TutilsModule (copy), Flags (copy), syncVotesToStore (copy)
+	-- upvalues: DataHydrationModule (copy), toStoreItem (copy), CryoModule (copy), TutilsModule (copy), config (copy), syncVotesToStore (copy)
 	local GameInfoStore = DataHydrationModule.Game.getGameInfoStore(false)
-	local T = {}
+	local t = {}
 	local Flag = false
 	
-	for i, Value in List do
-		local StoreItem = toStoreItem(Value)
+	for i, value in List do
+		local StoreItem = toStoreItem(value)
 		local GameInfo = GameInfoStore.getGameInfo(i)
 		local DataResult = if GameInfo then GameInfo.data(false) else nil
 		local Creator = if DataResult then DataResult.creator else nil
@@ -90,7 +83,7 @@ return function(List)
 		end
 		local Flag1 = nil
 		if DataResult then
-			if TutilsModule.shallowEqual(DataResult, CryoModule.Dictionary.join(DataResult, StoreItem), Flags) then
+			if TutilsModule.shallowEqual(DataResult, CryoModule.Dictionary.join(DataResult, StoreItem), config) then
 				local Creator1 = StoreItem.creator
 				Flag1 = Creator1 == nil or TutilsModule.shallowEqual(DataResult.creator, Creator1)
 			else
@@ -100,12 +93,12 @@ return function(List)
 			Flag1 = false
 		end
 		if not Flag1 then
-			T[i] = StoreItem
+			t[i] = StoreItem
 			Flag = true
 		end
 	end
 	if Flag then
-		GameInfoStore.updateGameInfos(T, false)
+		GameInfoStore.updateGameInfos(t, false)
 	end
 	syncVotesToStore(List)
 end

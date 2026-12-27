@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local ReactModule = require(AvatarExperienceProfilePictureEditor.Parent.React)
 local _ = require(script.Parent.VirtualizedFeedView)
 local _ = require(script.Parent.AssetPickerTile)
@@ -26,42 +23,42 @@ return function(Frame)
 		Frame.horizontalPadding,
 		Frame.strokeInset
 	})
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: Frame (copy), UseMemoResult (copy)
-		local T = {}
-		
-		for i, Item in Frame.items do
-			local NewFlooredItemsPerRow = math.floor((i - 1) / UseMemoResult.itemsPerRow) + 1
-			local List = T[NewFlooredItemsPerRow]
-			
-			if List == nil then
-				List = {}
-				T[NewFlooredItemsPerRow] = List
-			end
-			table.insert(List, Item)
-		end
-		return T
-	end, { Frame.items, UseMemoResult.itemsPerRow })
-	local UseResult = ReactModule.useCallback(function(p1)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(p1)
-	end, {})
 	local UseRefResult = ReactModule.useRef(nil)
 	
 	return {
-		rows = UseMemoResult1,
+		rows = ReactModule.useMemo(function()
+			-- upvalues: Frame (copy), UseMemoResult (copy)
+			local t = {}
+			
+			for i, item in Frame.items do
+				local NewFloored = math.floor((i - 1) / UseMemoResult.itemsPerRow) + 1
+				local List = t[NewFloored]
+				
+				if List == nil then
+					List = {}
+					t[NewFloored] = List
+				end
+				table.insert(List, item)
+			end
+			return t
+		end, { Frame.items, UseMemoResult.itemsPerRow }),
 		itemsPerRow = UseMemoResult.itemsPerRow,
 		gap = Frame.gap,
 		selectedId = Frame.selectedId,
 		onSelect = Frame.onSelect,
 		onDetailsActivated = Frame.onDetailsActivated,
 		labels = Frame.labels,
-		onContainerWidthChanged = UseResult,
+		onContainerWidthChanged = ReactModule.useCallback(function(p1)
+			-- upvalues: UseStateResult2 (copy)
+			UseStateResult2(p1)
+		end, {}),
 		onEndReached = ReactModule.useCallback(function()
 			-- upvalues: Frame (copy), UseRefResult (copy)
 			if Frame.hasMoreItems and not Frame.isLoadingMore and not Frame.hasLoadMoreError and UseRefResult.current ~= Frame.items then
 				UseRefResult.current = Frame.items
 				Frame.onMoreItems()
+				
+				return
 			end
 		end, {
 			Frame.items,

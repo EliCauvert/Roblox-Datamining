@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("FriendsChat").Parent
+﻿local Parent = script:FindFirstAncestor("FriendsChat").Parent
 local SignalsModule = require(Parent.Signals)
 local CreateSignalFunction = SignalsModule.createSignal
 local GetConversationStoreModule = require(Parent.AppChat.GetConversationStore)
@@ -56,6 +53,8 @@ return function()
 			end
 			if SignalResult == nil or SignalResult ~= v1 then
 				v1 = nil
+				
+				return
 			else
 				v1 = nil
 				Signal2(nil)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataSourceChangeTypeModule = require(ViewRecycler.Core.Enums.DataSourceChangeType)
 local _ = require(ViewRecycler.Core.Layout.LayoutRuntime)
 local TypesModule = require(ViewRecycler.Core.Types)
@@ -31,27 +28,27 @@ return function(p1)
 			if CountKeys == 0 or p3 <= p2 then
 				return TypesModule.EMPTY_INDEX_RANGE
 			end
-			local A = 1
-			local B = p2 - PaddingBefore
+			local Count = 1
+			local v1 = p2 - PaddingBefore
 			
-			if B > 0 then
-				A = B // NewItemLength + 1
+			if v1 > 0 then
+				Count = v1 // NewItemLength + 1
 				
-				if PaddingBefore + (A - 1) * NewItemLength + ItemLength <= p2 then
-					A += 1
+				if PaddingBefore + (Count - 1) * NewItemLength + ItemLength <= p2 then
+					Count += 1
 				end
 			end
-			local C = p3 - PaddingBefore
+			local v2 = p3 - PaddingBefore
 			
-			if C <= 0 then
+			if v2 <= 0 then
 				return TypesModule.EMPTY_INDEX_RANGE
 			end
-			local NewNewItemLength = C // NewItemLength + 1
+			local NewNewItemLength = v2 // NewItemLength + 1
 			
 			if p3 <= PaddingBefore + (NewNewItemLength - 1) * NewItemLength then
 				NewNewItemLength -= 1
 			end
-			local Largest = math.max(1, A)
+			local Largest = math.max(1, Count)
 			local Smallest = math.min(CountKeys, NewNewItemLength)
 			
 			return if Smallest < Largest then TypesModule.EMPTY_INDEX_RANGE else { firstIndex = Largest, lastIndex = Smallest }
@@ -60,10 +57,10 @@ return function(p1)
 			-- upvalues: StaticPartsModule (upval), CountKeys (ref)
 			return StaticPartsModule.expandItemRange(p2, p3, p4 or p3, CountKeys)
 		end,
-		getItemLayout = function(A: number)
+		getItemLayout = function(p2: number)
 			-- upvalues: PaddingBefore (copy), NewItemLength (copy), ItemLength (copy)
 			return {
-				startOffset = PaddingBefore + (A - 1) * NewItemLength,
+				startOffset = PaddingBefore + (p2 - 1) * NewItemLength,
 				length = ItemLength
 			}
 		end,

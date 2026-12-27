@@ -1,19 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local GamepadUtils = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.InputUi).Gamepad.GamepadUtils
+﻿local GamepadUtils = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.InputUi).Gamepad.GamepadUtils
 
 return {
 	SCROLL_INCREMENT = 300,
 	STICK_MAX_SPEED = 1000,
 	getScrollableAncestor = function(ScrollingFrame)
-		if ScrollingFrame == nil then
-			return nil
-		elseif ScrollingFrame:IsA("ScrollingFrame") then
-			return ScrollingFrame
-		else
-			return ScrollingFrame:FindFirstAncestorWhichIsA("ScrollingFrame")
-		end
+		return if ScrollingFrame == nil then nil elseif ScrollingFrame:IsA("ScrollingFrame") then ScrollingFrame else ScrollingFrame:FindFirstAncestorWhichIsA("ScrollingFrame")
 	end,
 	canScrollVertically = function(ScrollFrame): boolean
 		return if ScrollFrame.ScrollingEnabled then ScrollFrame.AbsoluteWindowSize.Y < ScrollFrame.AbsoluteCanvasSize.Y else false
@@ -32,17 +23,21 @@ return {
 		end
 		if Y < 0 and ScrollFrame.CanvasPosition.Y <= 350 then
 			ScrollFrame.CanvasPosition = Vector2.new(0, 0)
+			
+			return
 		else
 			ScrollFrame.CanvasPosition += Vector2.new(0, Y)
 		end
 	end,
-	scrollByAnalogInput = function(ScrollFrame, p1, Scale)
+	scrollByAnalogInput = function(ScrollFrame, p1, p2)
 		-- upvalues: GamepadUtils (copy)
 		if ScrollFrame == nil or not (if ScrollFrame.ScrollingEnabled then ScrollFrame.AbsoluteCanvasSize.Y > ScrollFrame.AbsoluteWindowSize.Y else false) then return end
 		local NormalizeStickByDeadzoneResult = GamepadUtils.normalizeStickByDeadzone((Vector2.new(p1.Position.X, p1.Position.Y)))
 		
 		if NormalizeStickByDeadzoneResult.Y ~= 0 then
-			ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, (math.clamp(ScrollFrame.CanvasPosition.Y + Scale * -NormalizeStickByDeadzoneResult.Y * 1000, 0, (math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y)))))
+			ScrollFrame.CanvasPosition = Vector2.new(ScrollFrame.CanvasPosition.X, (math.clamp(ScrollFrame.CanvasPosition.Y + p2 * -NormalizeStickByDeadzoneResult.Y * 1000, 0, (math.max(0, ScrollFrame.AbsoluteCanvasSize.Y - ScrollFrame.AbsoluteWindowSize.Y)))))
+			
+			return
 		end
 	end,
 	isInsideContainer = function(Ancestor, Ancestor1)

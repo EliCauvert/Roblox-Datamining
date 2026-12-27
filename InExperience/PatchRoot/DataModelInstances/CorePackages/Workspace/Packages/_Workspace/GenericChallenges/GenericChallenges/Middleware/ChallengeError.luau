@@ -1,26 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
-local Parent = GenericChallenges.Parent
+﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local ErrorKindModule = require(GenericChallenges.Types.ErrorKind)
-local LuauPolyfillModule = require(Parent.LuauPolyfill)
-local Module = {}
-Module.__index = Module
+local LuauPolyfillModule = require(GenericChallenges.Parent.LuauPolyfill)
+local ChallengeErrorModule = {}
+ChallengeErrorModule.__index = ChallengeErrorModule
 
-function Module.new(Kind, Data)
-	-- upvalues: Module (copy)
-	return (setmetatable({ kind = Kind, data = Data }, Module))
+function ChallengeErrorModule.new(Kind, Data)
+	-- upvalues: ChallengeErrorModule (copy)
+	return (setmetatable({ kind = Kind, data = Data }, ChallengeErrorModule))
 end
 
-function Module.match(p1)
-	-- upvalues: LuauPolyfillModule (copy), Module (copy)
-	return LuauPolyfillModule.instanceof(p1, Module)
+function ChallengeErrorModule.match(p1)
+	-- upvalues: LuauPolyfillModule (copy), ChallengeErrorModule (copy)
+	return LuauPolyfillModule.instanceof(p1, ChallengeErrorModule)
 end
 
-function Module:matchAbandoned(): boolean
-	-- upvalues: Module (copy), ErrorKindModule (copy)
-	return Module.match(self) and self.kind == ErrorKindModule.Abandoned
+function ChallengeErrorModule:matchAbandoned(): boolean
+	-- upvalues: ChallengeErrorModule (copy), ErrorKindModule (copy)
+	return ChallengeErrorModule.match(self) and self.kind == ErrorKindModule.Abandoned
 end
 
-return Module
+return ChallengeErrorModule

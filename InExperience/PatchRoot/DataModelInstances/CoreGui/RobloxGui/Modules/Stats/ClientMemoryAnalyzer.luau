@@ -1,37 +1,34 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local StatsService = game:GetService("Stats")
+﻿local StatsService = game:GetService("Stats")
 local CoreGui = game:GetService("CoreGui")
 local BaseMemoryAnalyzerModule = require(CoreGui.RobloxGui.Modules.Stats.BaseMemoryAnalyzer)
 local CommonUtilModule = require(CoreGui.RobloxGui.Modules.Common.CommonUtil)
 local StatsUtilsModule = require(CoreGui.RobloxGui.Modules.Stats.StatsUtils)
 local TreeViewItemModule = require(CoreGui.RobloxGui.Modules.Stats.TreeViewItem)
 
-local function __GetMemoryPerformanceStatsItem() --[[ Line: 19 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: StatsService (copy), StatsUtilsModule (copy)
 	local PerformanceStats = StatsService and StatsService:FindFirstChild("PerformanceStats")
 	
 	return if PerformanceStats == nil then nil else PerformanceStats:FindFirstChild(StatsUtilsModule.StatNames[StatsUtilsModule.StatType_Memory])
 end
 
-local function __FillInMemoryUsageTreeRecursive(OrMakeChildById, Object)
+local function __FillInMemoryUsageTreeRecursive(OrMakeChildById, Child)
 	-- upvalues: StatsUtilsModule (copy), CommonUtilModule (copy), __FillInMemoryUsageTreeRecursive (copy)
-	OrMakeChildById:setLabelAndValue(StatsUtilsModule.GetMemoryAnalyzerStatName(Object.Name), (Object:GetValue()))
+	OrMakeChildById:setLabelAndValue(StatsUtilsModule.GetMemoryAnalyzerStatName(Child.Name), (Child:GetValue()))
 	
-	for _, Value in ipairs((CommonUtilModule.SortByName((Object:GetChildren())))) do
-		__FillInMemoryUsageTreeRecursive(OrMakeChildById:getOrMakeChildById(Value.Name), Value)
+	for _, value in ipairs((CommonUtilModule.SortByName((Child:GetChildren())))) do
+		__FillInMemoryUsageTreeRecursive(OrMakeChildById:getOrMakeChildById(value.Name), value)
 	end
 end
 
-local Module = {}
-setmetatable(Module, BaseMemoryAnalyzerModule)
-Module.__index = Module
+local ClientMemoryAnalyzerModule = {}
+setmetatable(ClientMemoryAnalyzerModule, BaseMemoryAnalyzerModule)
+ClientMemoryAnalyzerModule.__index = ClientMemoryAnalyzerModule
 
-function Module.new(p1)
-	-- upvalues: BaseMemoryAnalyzerModule (copy), Module (copy)
+function ClientMemoryAnalyzerModule.new(p1)
+	-- upvalues: BaseMemoryAnalyzerModule (copy), ClientMemoryAnalyzerModule (copy)
 	local NewBaseMemoryAnalyzer = BaseMemoryAnalyzerModule.new(p1)
-	setmetatable(NewBaseMemoryAnalyzer, Module)
+	setmetatable(NewBaseMemoryAnalyzer, ClientMemoryAnalyzerModule)
 	NewBaseMemoryAnalyzer._rootTreeViewItem = nil
 	NewBaseMemoryAnalyzer._shouldListenForUpdates = false
 	NewBaseMemoryAnalyzer._spawnedLoopScheduled = false
@@ -39,7 +36,7 @@ function Module.new(p1)
 	return NewBaseMemoryAnalyzer
 end
 
-function Module:startListeningForUpdates()
+function ClientMemoryAnalyzerModule:startListeningForUpdates()
 	self._shouldListenForUpdates = true
 	
 	if not self._spawnedLoopScheduled then
@@ -53,29 +50,32 @@ function Module:startListeningForUpdates()
 			end
 			self._spawnedLoopScheduled = false
 		end)
+		
+		return
 	end
 end
 
-function Module:stopListeningForUpdates()
+function ClientMemoryAnalyzerModule:stopListeningForUpdates()
 	self._shouldListenForUpdates = false
 end
 
-function Module:refreshMemoryUsageTree()
-	-- upvalues: TreeViewItemModule (copy), StatsService (copy), StatsUtilsModule (copy), __FillInMemoryUsageTreeRecursive (copy), __GetMemoryPerformanceStatsItem (copy)
+function ClientMemoryAnalyzerModule:refreshMemoryUsageTree()
+	-- upvalues: TreeViewItemModule (copy), StatsService (copy), StatsUtilsModule (copy), __FillInMemoryUsageTreeRecursive (copy)
 	if self._rootTreeViewItem == nil then
 		self._rootTreeViewItem = TreeViewItemModule.new("root", nil)
 	end
-	local MemoryPerformanceStatsItem = __GetMemoryPerformanceStatsItem()
+	local PerformanceStats = StatsService and StatsService:FindFirstChild("PerformanceStats")
+	local Child = if PerformanceStats == nil then nil else PerformanceStats:FindFirstChild(StatsUtilsModule.StatNames[StatsUtilsModule.StatType_Memory])
 	
-	if MemoryPerformanceStatsItem == nil then
+	if Child == nil then
 		return nil
 	else
-		__FillInMemoryUsageTreeRecursive(self._rootTreeViewItem, MemoryPerformanceStatsItem)
+		__FillInMemoryUsageTreeRecursive(self._rootTreeViewItem, Child)
 	end
 end
 
-function Module:getMemoryUsageTree()
+function ClientMemoryAnalyzerModule:getMemoryUsageTree()
 	return self._rootTreeViewItem
 end
 
-return Module
+return ClientMemoryAnalyzerModule

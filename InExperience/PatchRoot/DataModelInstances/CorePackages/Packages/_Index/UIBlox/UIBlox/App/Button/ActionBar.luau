@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.2ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -102,15 +99,15 @@ function ActionBar.render(p1)
 		}
 		local CountIcons: number = if p1.props.icons and #p1.props.icons then #p1.props.icons else 0
 		local CountTextButtons: number = if p1.props.textButtons and #p1.props.textButtons then #p1.props.textButtons else 0
-		local A: number = if p1.props.button == nil and (not UIBloxConfigModule.enableActionBarButtonOverride or p1.props.buttonOverride == nil) then 0 else 1
-		local Enabled: boolean = p1.props.enableButtonAtStart == true and A ~= 0
-		local NewCountTextButtons = CountTextButtons + CountIcons + A
+		local v1: number = if p1.props.button == nil and (not UIBloxConfigModule.enableActionBarButtonOverride or p1.props.buttonOverride == nil) then 0 else 1
+		local v2: boolean = p1.props.enableButtonAtStart == true and v1 ~= 0
+		local NewCountTextButtons = CountTextButtons + CountIcons + v1
 		local Elements = {}
 		
 		if CountIcons ~= 0 then
-			for i, Icon in ipairs(p1.props.icons) do
-				local LayoutOrder = Enabled and i + A or i
-				local JoinResult = CryoModule.Dictionary.join({ layoutOrder = LayoutOrder, iconSize = Medium }, Icon.props)
+			for i, icon in ipairs(p1.props.icons) do
+				local LayoutOrder = v2 and i + v1 or i
+				local JoinResult = CryoModule.Dictionary.join({ layoutOrder = LayoutOrder, iconSize = Medium }, icon.props)
 				
 				if not p1.props.isRoactGamepadEnabled then
 					p1.buttonRefs[LayoutOrder] = p1.buttonRefs[LayoutOrder] or RoactModule.createRef()
@@ -134,9 +131,9 @@ function ActionBar.render(p1)
 			end
 		end
 		if CountTextButtons ~= 0 then
-			for i1, TextButton in ipairs(p1.props.textButtons) do
-				local NewCountIcons = (if Enabled then i1 + A else i1) + CountIcons
-				local JoinResult = CryoModule.Dictionary.join({ layoutOrder = NewCountIcons }, TextButton.props)
+			for i1, textButton in ipairs(p1.props.textButtons) do
+				local NewCountIcons = (if v2 then i1 + v1 else i1) + CountIcons
+				local JoinResult = CryoModule.Dictionary.join({ layoutOrder = NewCountIcons }, textButton.props)
 				
 				if not p1.props.isRoactGamepadEnabled then
 					p1.buttonRefs[NewCountIcons] = p1.buttonRefs[NewCountIcons] or RoactModule.createRef()
@@ -159,9 +156,9 @@ function ActionBar.render(p1)
 				}))
 			end
 		end
-		if A ~= 0 then
+		if v1 ~= 0 then
 			local _UDim2 = UDim2.fromOffset(FrameWidthDelta - CountIcons * (p1.props.iconSize + p1.props.buttonPadding), p1.props.buttonHeight)
-			local NewCountIcons: number = if Enabled then 1 else CountIcons + 1
+			local NewCountIcons: number = if v2 then 1 else CountIcons + 1
 			local ValidatePropsResult = nil
 			local JoinResult = nil
 			
@@ -176,7 +173,7 @@ function ActionBar.render(p1)
 			if not p1.props.isRoactGamepadEnabled then
 				p1.buttonRefs[NewCountIcons] = p1.buttonRefs[NewCountIcons] or RoactModule.createRef()
 			end
-			table.insert(Elements, if Enabled then 1 else NewCountTextButtons, RoactModule.createElement(if p1.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable.Frame else "Frame", {
+			table.insert(Elements, if v2 then 1 else NewCountTextButtons, RoactModule.createElement(if p1.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable.Frame else "Frame", {
 				key = "Button" .. NewCountIcons,
 				Size = _UDim2,
 				BackgroundTransparency = 1,

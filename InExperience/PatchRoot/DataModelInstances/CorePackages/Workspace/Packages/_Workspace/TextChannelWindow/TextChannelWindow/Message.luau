@@ -1,21 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent.Parent
-local ChatUIPrimitivesModule = require(Parent.ChatUIPrimitives)
+﻿local Parent = script.Parent.Parent
 local _ = require(script.Parent.PlayerRoles.IdentityRoleTypes)
 local HttpService = game:GetService("HttpService")
 local GetFFlagExpChatProtectedChatInternalAPIsFunction = require(Parent.SharedFlags).getFFlagExpChatProtectedChatInternalAPIs
 local GetTextAndTranslationModule = require(script.Parent.getTextAndTranslation)
 local FFlagExpChatTCWMessageListModule = require(script.Parent.Flags.FFlagExpChatTCWMessageList)
-local FFlagExpChatMessageListFinishIntervals = ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListFinishIntervals
+local FFlagExpChatMessageListFinishIntervals = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatMessageListFinishIntervals
 local GetPlayerRolesModule = require(script.Parent.PlayerRoles.getPlayerRoles)
 local FFlagExpChatTextChannelWindowPlayerRoles = require(Parent.SharedFlags).FFlagExpChatTextChannelWindowPlayerRoles
 local FFlagDebugExpChatTextChannelWindowStressPlayerRolesModule = require(script.Parent.Flags.FFlagDebugExpChatTextChannelWindowStressPlayerRoles)
 local FFlagDebugExpChatTextChannelWindowReferencePlayerRolesModule = require(script.Parent.Flags.FFlagDebugExpChatTextChannelWindowReferencePlayerRoles)
 local PlayerRolesStressTestModule = require(script.Parent.PlayerRoles.PlayerRolesStressTest)
 
-local function isRobloxSystemMetadata(Text: string): boolean
+local function _(Text: string): boolean
 	return Text ~= nil and string.sub(Text, 1, 7) == "Roblox."
 end
 

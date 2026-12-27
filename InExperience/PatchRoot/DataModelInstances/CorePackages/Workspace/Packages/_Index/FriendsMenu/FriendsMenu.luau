@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local v1 = script
-local FFlagUpdateInvitesToUsePaginatedFriendsModule = require(v1.Flags.FFlagUpdateInvitesToUsePaginatedFriends)
+﻿local v1 = script
 local _ = require(v1.friendsMenuModalType)
 
 return {
@@ -16,7 +12,7 @@ return {
 	FriendsMenuShareGameInviteLink = require(script.Components.FriendsMenuShareGameInviteLink),
 	InviteFriendContext = require(script.Context.InviteFriendContext),
 	InviteCallbackContext = require(script.Context.InviteCallbackContext),
-	FriendsListContextProvider = if FFlagUpdateInvitesToUsePaginatedFriendsModule then require(script.Context.FriendsListContextProvider2) else require(script.Context.FriendsListContextProvider),
+	FriendsListContextProvider = if require(v1.Flags.FFlagUpdateInvitesToUsePaginatedFriends) then require(script.Context.FriendsListContextProvider2) else require(script.Context.FriendsListContextProvider),
 	InviteStatus = require(script.Constants).InviteStatus,
 	FriendMenuType = require(script.Enums.FriendMenuType),
 	SelectedUsersContext = require(script.Context.SelectedUsersContext),

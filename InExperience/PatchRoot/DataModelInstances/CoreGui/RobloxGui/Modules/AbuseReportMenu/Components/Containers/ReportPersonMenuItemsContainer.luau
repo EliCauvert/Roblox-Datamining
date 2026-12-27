@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
+﻿local AbuseReportMenu = script:FindFirstAncestor("AbuseReportMenu")
 local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local RobloxGui = game:GetService("CoreGui").RobloxGui
@@ -61,22 +58,22 @@ return function(p1)
 	end, { p1.utilityProps.isReportTabVisible })
 	ReactModule.useEffect(function()
 		-- upvalues: UseReducerResult (copy), ConstantsModule (upval), Default (upval), alphabeticalSort (upval), Players (upval), CryoModule (upval), UseReducerResult2 (copy), PlayerMenuActions (upval)
-		local Players1 = {}
+		local List = {}
 		
 		if UseReducerResult.methodOfAbuse == ConstantsModule.AbuseMethods.VoiceChat then
-			for _, Value in pairs((Default:getRecentUsersInteractionData())) do
-				table.insert(Players1, Value.player)
+			for _, value in pairs((Default:getRecentUsersInteractionData())) do
+				table.insert(List, value.player)
 			end
-			table.sort(Players1, alphabeticalSort)
+			table.sort(List, alphabeticalSort)
 		elseif UseReducerResult.methodOfAbuse == ConstantsModule.AbuseMethods.TextChat or UseReducerResult.methodOfAbuse == ConstantsModule.AbuseMethods.Other or UseReducerResult.methodOfAbuse == ConstantsModule.AbuseMethods.Avatar or UseReducerResult.methodOfAbuse == nil then
-			Players1 = Players:GetPlayers()
-			table.sort(Players1, alphabeticalSort)
+			List = Players:GetPlayers()
+			table.sort(List, alphabeticalSort)
 		end
 		local Flag = false
 		local Flag1 = false
 		UseReducerResult2({
 			type = PlayerMenuActions.UpdatePlayerNameMap,
-			playerObjects = CryoModule.List.filter(Players1, function(Player: Player): boolean
+			playerObjects = CryoModule.List.filter(List, function(Player: Player): boolean
 				-- upvalues: UseReducerResult (upval), Flag (ref), Flag1 (ref), Players (upval)
 				if UseReducerResult.preselectedPlayer and Player.UserId == UseReducerResult.preselectedPlayer.UserId then
 					Flag = true
@@ -111,16 +108,14 @@ return function(p1)
 		p1.utilityProps.isReportTabVisible,
 		UseReducerResult.preselectedPlayer
 	})
-	local MenuItemsFromConfigsModule = GetMenuItemsFromConfigsModule(UseReducerResult, UseReducerResult2, p1.utilityProps, ReportPlayerMenuItemConfigListModule, p1.isSmallPortraitViewport)
-	local JoinResult = CryoModule.Dictionary.join({
-		Layout = ReactModule.createElement("UIListLayout", {
-			FillDirection = Enum.FillDirection.Vertical,
-			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, MenuItemSizingsModule.ItemPadding)
-		})
-	}, MenuItemsFromConfigsModule)
 	
 	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
-		MenuItems = ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, JoinResult)
+		MenuItems = ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, (CryoModule.Dictionary.join({
+			Layout = ReactModule.createElement("UIListLayout", {
+				FillDirection = Enum.FillDirection.Vertical,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				Padding = UDim.new(0, MenuItemSizingsModule.ItemPadding)
+			})
+		}, (GetMenuItemsFromConfigsModule(UseReducerResult, UseReducerResult2, p1.utilityProps, ReportPlayerMenuItemConfigListModule, p1.isSmallPortraitViewport)))))
 	})
 end

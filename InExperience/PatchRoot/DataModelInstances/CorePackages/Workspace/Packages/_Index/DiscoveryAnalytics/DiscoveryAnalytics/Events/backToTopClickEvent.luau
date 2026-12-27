@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
-local Data = {
+﻿local TelemetryService = game:GetService("TelemetryService")
+local config = {
 	eventName = "backToTopClick",
 	description = "User clicked the back to top button at the end of a scrollable surface",
 	backends = { "EventIngest", "Points" },
@@ -11,8 +8,8 @@ local Data = {
 }
 
 return function(EventContext)
-	-- upvalues: TelemetryService (copy), Data (copy)
-	TelemetryService:LogEvent(Data, {
+	-- upvalues: TelemetryService (copy), config (copy)
+	TelemetryService:LogEvent(config, {
 		eventContext = EventContext,
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,

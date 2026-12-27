@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
@@ -33,8 +30,8 @@ return function()
 		updateExperienceEventInfo = DataCacheModule.updateItem,
 		updateExperienceEventInfos = function(EnrichWithTimestampsResults)
 			-- upvalues: ExperienceEventDerivedFieldsModule (upval), DataCacheModule (copy)
-			for i, EnrichWithTimestampsResult in EnrichWithTimestampsResults do
-				EnrichWithTimestampsResults[i] = ExperienceEventDerivedFieldsModule.enrichWithTimestamps(EnrichWithTimestampsResult)
+			for i, enrichWithTimestampsResult in EnrichWithTimestampsResults do
+				EnrichWithTimestampsResults[i] = ExperienceEventDerivedFieldsModule.enrichWithTimestamps(enrichWithTimestampsResult)
 			end
 			DataCacheModule.updateItems(EnrichWithTimestampsResults)
 		end,

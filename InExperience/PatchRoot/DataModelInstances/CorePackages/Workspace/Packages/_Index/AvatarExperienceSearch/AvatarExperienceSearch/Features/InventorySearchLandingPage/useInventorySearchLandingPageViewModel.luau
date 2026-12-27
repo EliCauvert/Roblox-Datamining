@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
 local ReactModule = require(Parent.React)
@@ -17,21 +14,21 @@ local _ = require(script.Parent.InventorySearchLandingPageView)
 local AvatarExperienceAnalyticsModule = require(Parent.AvatarExperienceAnalytics)
 local SendPassthroughUnifiedEventLogFunction = AvatarExperienceAnalyticsModule.sendPassthroughUnifiedEventLog
 local MarketplaceUnifiedAction = AvatarExperienceAnalyticsModule.UnifiedEventLogEnums.MarketplaceUnifiedAction
-local InventorySearchLanding = AvatarExperienceAnalyticsModule.Enums.UnifiedLoggingElementNameEnums.INVENTORY_SEARCH_LANDING
+local INVENTORYSEARCHLANDING = AvatarExperienceAnalyticsModule.Enums.UnifiedLoggingElementNameEnums.INVENTORY_SEARCH_LANDING
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local FFlagAXInventorySearchUnifiedLogging = require(Parent.AvatarExperienceFlags).FFlagAXInventorySearchUnifiedLogging
 
-local function sendLandingPageEvent(Action, Json) --[[ Line: 40 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: SendPassthroughUnifiedEventLogFunction (copy), InventorySearchLanding (copy), UnifiedLoggingSurface (copy)
+local function _(Action, ElementMetadata)
+	-- upvalues: SendPassthroughUnifiedEventLogFunction (copy), INVENTORYSEARCHLANDING (copy), UnifiedLoggingSurface (copy)
 	SendPassthroughUnifiedEventLogFunction({
 		action = Action,
-		elementName = InventorySearchLanding.PAGE,
+		elementName = INVENTORYSEARCHLANDING.PAGE,
 		surface = UnifiedLoggingSurface.INVENTORY_SEARCH_LANDING_PAGE,
-		elementMetadata = Json
+		elementMetadata = ElementMetadata
 	})
 end
 
-local function sendLandingClick(ElementName, Keyword, ItemPosition) --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
+local _ = function(ElementName, Keyword, ItemPosition)
 	-- upvalues: SendPassthroughUnifiedEventLogFunction (copy), MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy)
 	SendPassthroughUnifiedEventLogFunction({
 		action = MarketplaceUnifiedAction.UI_ELEMENT_CLICK,
@@ -42,7 +39,7 @@ local function sendLandingClick(ElementName, Keyword, ItemPosition) --[[ Line: 4
 	})
 end
 
-local Config = {
+local config = {
 	placeholder = "Feature.Avatar.Placeholder.SearchInventory",
 	recentSearchesTitle = "Feature.Avatar.Label.SearchLandingPage.Title.RecentSearches"
 }
@@ -52,8 +49,8 @@ local function mapTokens(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), UseDesignTokensFunction (copy), mapTokens (copy), ReactModule (copy), InventoryRecentSearchTermsAppStorageModule (copy), DashModule (copy), FFlagAXInventorySearchUnifiedLogging (copy), InventorySearchLanding (copy), SendPassthroughUnifiedEventLogFunction (copy), MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), SuggestedItemTypeEnumModule (copy), WasLastInputGamepadFunction (copy), GuiService (copy), sendLandingPageEvent (copy), sendLandingClick (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseDesignTokensFunction (copy), mapTokens (copy), ReactModule (copy), InventoryRecentSearchTermsAppStorageModule (copy), DashModule (copy), FFlagAXInventorySearchUnifiedLogging (copy), INVENTORYSEARCHLANDING (copy), SendPassthroughUnifiedEventLogFunction (copy), MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), SuggestedItemTypeEnumModule (copy), WasLastInputGamepadFunction (copy), GuiService (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseDesignTokensResult = UseDesignTokensFunction(mapTokens)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -67,11 +64,13 @@ return function(p1)
 		if TrimResult ~= "" then
 			UseStateResult2_1(InventoryRecentSearchTermsAppStorageModule.addTerm(TrimResult))
 			p1.onSubmitQuery(TrimResult)
+			
+			return
 		end
 	end, { p1.onSubmitQuery })
 	local UseRefResult2 = if FFlagAXInventorySearchUnifiedLogging then ReactModule.useRef(nil) else nil
 	local UseResult1 = if FFlagAXInventorySearchUnifiedLogging then ReactModule.useCallback(function(p2)
-		-- upvalues: DashModule (upval), UseRefResult2 (copy), InventorySearchLanding (upval), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), UseResult (copy)
+		-- upvalues: DashModule (upval), UseRefResult2 (copy), INVENTORYSEARCHLANDING (upval), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), UseResult (copy)
 		local TrimResult = DashModule.trim(p2)
 		
 		if TrimResult ~= "" then
@@ -81,7 +80,7 @@ return function(p1)
 			SendPassthroughUnifiedEventLogFunction({
 				itemPosition = nil,
 				action = MarketplaceUnifiedAction.UI_ELEMENT_CLICK,
-				elementName = InventorySearchLanding.SUBMIT,
+				elementName = INVENTORYSEARCHLANDING.SUBMIT,
 				surface = UnifiedLoggingSurface.INVENTORY_SEARCH_LANDING_PAGE,
 				keyword = TrimResult
 			})
@@ -89,7 +88,7 @@ return function(p1)
 		UseResult(p2)
 	end, { UseResult }) else UseResult
 	local UseResult2 = if FFlagAXInventorySearchUnifiedLogging then ReactModule.useCallback(function()
-		-- upvalues: UseRefResult2 (copy), InventorySearchLanding (upval), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), p1 (copy)
+		-- upvalues: UseRefResult2 (copy), INVENTORYSEARCHLANDING (upval), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), p1 (copy)
 		if UseRefResult2 then
 			UseRefResult2.current = "CANCEL_BUTTON"
 		end
@@ -97,7 +96,7 @@ return function(p1)
 			keyword = nil,
 			itemPosition = nil,
 			action = MarketplaceUnifiedAction.UI_ELEMENT_CLICK,
-			elementName = InventorySearchLanding.CANCEL_BUTTON,
+			elementName = INVENTORYSEARCHLANDING.CANCEL_BUTTON,
 			surface = UnifiedLoggingSurface.INVENTORY_SEARCH_LANDING_PAGE
 		})
 		p1.onCancel()
@@ -105,52 +104,55 @@ return function(p1)
 	
 	if FFlagAXInventorySearchUnifiedLogging then
 		ReactModule.useEffect(function()
-			-- upvalues: MarketplaceUnifiedAction (upval), p1 (copy), SendPassthroughUnifiedEventLogFunction (upval), InventorySearchLanding (upval), UnifiedLoggingSurface (upval), UseRefResult2 (copy), sendLandingPageEvent (upval)
+			-- upvalues: MarketplaceUnifiedAction (upval), p1 (copy), SendPassthroughUnifiedEventLogFunction (upval), INVENTORYSEARCHLANDING (upval), UnifiedLoggingSurface (upval), UseRefResult2 (copy)
 			local HttpService = game:GetService("HttpService")
-			sendLandingPageEvent(MarketplaceUnifiedAction.PAGE_VIEW, if p1.entryPoint then HttpService:JSONEncode({ entryPoint = p1.entryPoint }) else nil)
+			SendPassthroughUnifiedEventLogFunction({
+				action = MarketplaceUnifiedAction.PAGE_VIEW,
+				elementName = INVENTORYSEARCHLANDING.PAGE,
+				surface = UnifiedLoggingSurface.INVENTORY_SEARCH_LANDING_PAGE,
+				elementMetadata = if p1.entryPoint then HttpService:JSONEncode({ entryPoint = p1.entryPoint }) else nil
+			})
 			
 			return function()
-				-- upvalues: UseRefResult2 (upval), MarketplaceUnifiedAction (upval), HttpService (copy), SendPassthroughUnifiedEventLogFunction (upval), InventorySearchLanding (upval), UnifiedLoggingSurface (upval), sendLandingPageEvent (upval)
-				sendLandingPageEvent(MarketplaceUnifiedAction.PAGE_EXIT, HttpService:JSONEncode({
-					exitReason = (if UseRefResult2 then UseRefResult2.current else nil) or "OTHER"
-				}))
+				-- upvalues: UseRefResult2 (upval), MarketplaceUnifiedAction (upval), HttpService (copy), SendPassthroughUnifiedEventLogFunction (upval), INVENTORYSEARCHLANDING (upval), UnifiedLoggingSurface (upval)
+				SendPassthroughUnifiedEventLogFunction({
+					action = MarketplaceUnifiedAction.PAGE_EXIT,
+					elementName = INVENTORYSEARCHLANDING.PAGE,
+					surface = UnifiedLoggingSurface.INVENTORY_SEARCH_LANDING_PAGE,
+					elementMetadata = HttpService:JSONEncode({
+						exitReason = (if UseRefResult2 then UseRefResult2.current else nil) or "OTHER"
+					})
+				})
 			end
 		end, { p1.entryPoint })
 	end
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: FFlagAXInventorySearchUnifiedLogging (upval), InventorySearchLanding (upval), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), UseStateResult2 (copy)
-		if FFlagAXInventorySearchUnifiedLogging then
-			SendPassthroughUnifiedEventLogFunction({
-				keyword = nil,
-				itemPosition = nil,
-				action = MarketplaceUnifiedAction.UI_ELEMENT_CLICK,
-				elementName = InventorySearchLanding.CLEAR_BUTTON,
-				surface = UnifiedLoggingSurface.INVENTORY_SEARCH_LANDING_PAGE
-			})
-		end
-		UseStateResult2("")
-	end, {})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: InventoryRecentSearchTermsAppStorageModule (upval), UseStateResult (copy), SuggestedItemTypeEnumModule (upval), FFlagAXInventorySearchUnifiedLogging (upval), UseRefResult2 (copy), InventorySearchLanding (upval), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), UseResult (copy), UseStateResult2_1 (copy), WasLastInputGamepadFunction (upval), UseRefResult (copy), GuiService (upval), sendLandingClick (upval)
+		-- upvalues: InventoryRecentSearchTermsAppStorageModule (upval), UseStateResult (copy), SuggestedItemTypeEnumModule (upval), FFlagAXInventorySearchUnifiedLogging (upval), UseRefResult2 (copy), INVENTORYSEARCHLANDING (upval), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), UseResult (copy), UseStateResult2_1 (copy), WasLastInputGamepadFunction (upval), UseRefResult (copy), GuiService (upval)
 		local List = {}
 		
-		for i, Text in InventoryRecentSearchTermsAppStorageModule.findTermsForQuery(UseStateResult) do
+		for ItemPosition, Keyword in InventoryRecentSearchTermsAppStorageModule.findTermsForQuery(UseStateResult) do
 			table.insert(List, {
-				text = Text,
+				text = Keyword,
 				type = SuggestedItemTypeEnumModule.Recent,
 				onActivate = function()
-					-- upvalues: FFlagAXInventorySearchUnifiedLogging (upval), UseRefResult2 (upval), InventorySearchLanding (upval), Text (copy), i (copy), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), UseResult (upval), sendLandingClick (upval)
+					-- upvalues: FFlagAXInventorySearchUnifiedLogging (upval), UseRefResult2 (upval), INVENTORYSEARCHLANDING (upval), Keyword (copy), ItemPosition (copy), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), UseResult (upval)
 					if FFlagAXInventorySearchUnifiedLogging then
 						if UseRefResult2 then
 							UseRefResult2.current = "RECENT_TERM"
 						end
-						sendLandingClick(InventorySearchLanding.RECENT_TERM, Text, i)
+						SendPassthroughUnifiedEventLogFunction({
+							action = MarketplaceUnifiedAction.UI_ELEMENT_CLICK,
+							elementName = INVENTORYSEARCHLANDING.RECENT_TERM,
+							surface = UnifiedLoggingSurface.INVENTORY_SEARCH_LANDING_PAGE,
+							keyword = Keyword,
+							itemPosition = ItemPosition
+						})
 					end
-					UseResult(Text)
+					UseResult(Keyword)
 				end,
 				onRemove = function()
-					-- upvalues: UseStateResult2_1 (upval), InventoryRecentSearchTermsAppStorageModule (upval), Text (copy), WasLastInputGamepadFunction (upval), UseRefResult (upval), GuiService (upval)
-					UseStateResult2_1(InventoryRecentSearchTermsAppStorageModule.removeTerm(Text))
+					-- upvalues: UseStateResult2_1 (upval), InventoryRecentSearchTermsAppStorageModule (upval), Keyword (copy), WasLastInputGamepadFunction (upval), UseRefResult (upval), GuiService (upval)
+					UseStateResult2_1(InventoryRecentSearchTermsAppStorageModule.removeTerm(Keyword))
 					
 					if WasLastInputGamepadFunction() and UseRefResult.current then
 						GuiService.SelectedCoreObject = UseRefResult.current
@@ -177,7 +179,19 @@ return function(p1)
 		firstRecentTermRef = UseRefResult1,
 		onChangeQuery = UseStateResult2,
 		onSubmitQuery = UseResult1,
-		onClearQuery = UseResult3,
+		onClearQuery = ReactModule.useCallback(function()
+			-- upvalues: FFlagAXInventorySearchUnifiedLogging (upval), INVENTORYSEARCHLANDING (upval), SendPassthroughUnifiedEventLogFunction (upval), MarketplaceUnifiedAction (upval), UnifiedLoggingSurface (upval), UseStateResult2 (copy)
+			if FFlagAXInventorySearchUnifiedLogging then
+				SendPassthroughUnifiedEventLogFunction({
+					keyword = nil,
+					itemPosition = nil,
+					action = MarketplaceUnifiedAction.UI_ELEMENT_CLICK,
+					elementName = INVENTORYSEARCHLANDING.CLEAR_BUTTON,
+					surface = UnifiedLoggingSurface.INVENTORY_SEARCH_LANDING_PAGE
+				})
+			end
+			UseStateResult2("")
+		end, {}),
 		onCancel = UseResult2
 	}
 end

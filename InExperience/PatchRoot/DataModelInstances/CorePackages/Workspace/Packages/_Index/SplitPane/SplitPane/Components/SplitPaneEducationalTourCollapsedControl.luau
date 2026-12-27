@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script:FindFirstAncestor("SplitPane").Parent
+﻿local Parent = script:FindFirstAncestor("SplitPane").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -14,10 +11,10 @@ local IsSplitPaneEducationalTourGuiObjectVisibleModule = require(script.Parent.i
 local UseTrackedRectModule = require(script.Parent.useTrackedRect)
 local GetSplitPaneEducationalTourStoreModule = require(script.Parent.Parent.Stores.getSplitPaneEducationalTourStore)
 
-local function isVisibleAndLaidOut(CollapsedExpandButtonInstance): boolean --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: IsSplitPaneEducationalTourGuiObjectVisibleModule (copy)
-	if IsSplitPaneEducationalTourGuiObjectVisibleModule(CollapsedExpandButtonInstance) then
-		local Parent = CollapsedExpandButtonInstance.Parent
+	if IsSplitPaneEducationalTourGuiObjectVisibleModule(p1) then
+		local Parent = p1.Parent
 		
 		return Parent ~= nil and (Parent:IsA("GuiObject") and (Parent.AbsoluteSize.X > 0 and Parent.AbsoluteSize.Y > 0))
 	else
@@ -26,7 +23,7 @@ local function isVisibleAndLaidOut(CollapsedExpandButtonInstance): boolean --[[ 
 end
 
 return function()
-	-- upvalues: ReactModule (copy), UseTrackedRectModule (copy), GetSplitPaneEducationalTourStoreModule (copy), IsSplitPaneEducationalTourGuiObjectVisibleModule (copy), UseTokensFunction (copy), View (copy), Divider (copy), Orientation (copy), Icon (copy), IconName (copy), isVisibleAndLaidOut (copy)
+	-- upvalues: ReactModule (copy), UseTrackedRectModule (copy), GetSplitPaneEducationalTourStoreModule (copy), IsSplitPaneEducationalTourGuiObjectVisibleModule (copy), UseTokensFunction (copy), View (copy), Divider (copy), Orientation (copy), Icon (copy), IconName (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseTrackedRectModuleResult = UseTrackedRectModule(UseStateResult)
 	local SplitPaneEducationalTourStoreModule = GetSplitPaneEducationalTourStoreModule(false)
@@ -42,10 +39,16 @@ return function()
 		end
 	end, { UseStateResult, SplitPaneEducationalTourStoreModule })
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseStateResult (copy), IsSplitPaneEducationalTourGuiObjectVisibleModule (upval), UseTrackedRectModuleResult (copy), SplitPaneEducationalTourStoreModule (copy), isVisibleAndLaidOut (upval)
+		-- upvalues: UseStateResult (copy), IsSplitPaneEducationalTourGuiObjectVisibleModule (upval), UseTrackedRectModuleResult (copy), SplitPaneEducationalTourStoreModule (copy)
 		if UseStateResult == nil then return end
-		local IsVisibleAndLaidOut: boolean = isVisibleAndLaidOut(UseStateResult)
-		if IsVisibleAndLaidOut and UseTrackedRectModuleResult ~= nil then
+		local IsYAbove = nil
+		if IsSplitPaneEducationalTourGuiObjectVisibleModule(UseStateResult) then
+			local Parent = UseStateResult.Parent
+			IsYAbove = Parent ~= nil and (Parent:IsA("GuiObject") and (Parent.AbsoluteSize.X > 0 and Parent.AbsoluteSize.Y > 0))
+		else
+			IsYAbove = false
+		end
+		if IsYAbove and UseTrackedRectModuleResult ~= nil then
 			SplitPaneEducationalTourStoreModule.setCollapsedExpandButtonInstance(UseStateResult)
 			SplitPaneEducationalTourStoreModule.setCollapsedExpandButtonRect(UseTrackedRectModuleResult)
 			

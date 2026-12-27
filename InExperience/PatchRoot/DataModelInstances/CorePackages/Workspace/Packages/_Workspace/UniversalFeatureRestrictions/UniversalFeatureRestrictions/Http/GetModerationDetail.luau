@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local UniversalFeatureRestrictions = script:FindFirstAncestor("UniversalFeatureRestrictions")
+﻿local UniversalFeatureRestrictions = script:FindFirstAncestor("UniversalFeatureRestrictions")
 local Parent = UniversalFeatureRestrictions.Parent
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local HttpService = game:GetService("HttpService")
@@ -34,6 +31,8 @@ return function(p1)
 			
 			if Success1 then
 				Callback1(Result1)
+				
+				return
 			else
 				Callback({
 					error = "Failed to parse JSON response",

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -40,34 +37,8 @@ return function(p1)
 		p1.navigation.navigate(AppPage.PurchaseRobux)
 	end
 	
-	if FFlagEditProfileFixFocusNavigationModule then
-		return FocusNavigatorWrapperModule({ onClose = onClose }, {
-			ReactModule.createElement(InteractiveAlert, {
-				screenSize = UseScreenSizeResult,
-				title = UseLocalizationResult.insufficientFunds,
-				bodyText = UseLocalizationResult.message,
-				buttonStackInfo = {
-					buttons = {
-						{
-							buttonType = ButtonType.Secondary,
-							props = {
-								onActivated = onClose,
-								text = UseLocalizationResult.cancelButtonText
-							}
-						},
-						{
-							buttonType = ButtonType.PrimarySystem,
-							props = {
-								onActivated = OnActivated,
-								text = UseLocalizationResult.buy
-							}
-						}
-					}
-				}
-			})
-		})
-	else
-		return ReactModule.createElement(InteractiveAlert, {
+	return if FFlagEditProfileFixFocusNavigationModule then FocusNavigatorWrapperModule({ onClose = onClose }, {
+		ReactModule.createElement(InteractiveAlert, {
 			screenSize = UseScreenSizeResult,
 			title = UseLocalizationResult.insufficientFunds,
 			bodyText = UseLocalizationResult.message,
@@ -90,5 +61,27 @@ return function(p1)
 				}
 			}
 		})
-	end
+	}) else ReactModule.createElement(InteractiveAlert, {
+		screenSize = UseScreenSizeResult,
+		title = UseLocalizationResult.insufficientFunds,
+		bodyText = UseLocalizationResult.message,
+		buttonStackInfo = {
+			buttons = {
+				{
+					buttonType = ButtonType.Secondary,
+					props = {
+						onActivated = onClose,
+						text = UseLocalizationResult.cancelButtonText
+					}
+				},
+				{
+					buttonType = ButtonType.PrimarySystem,
+					props = {
+						onActivated = OnActivated,
+						text = UseLocalizationResult.buy
+					}
+				}
+			}
+		}
+	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("GameCollections").Parent
+﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -17,7 +14,7 @@ return function(p1, IsOmni, p2, SortPageId, Detail, PageContext)
 	return (ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), AppPage (upval), Detail (copy), SortPageId (copy), PageContext (copy), IsOmni (copy), p2 (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
 		if p1 == nil then return end
-		local Data = {
+		local config = {
 			name = AppPage.GamesList,
 			detail = Detail,
 			extraProps = {
@@ -30,9 +27,11 @@ return function(p1, IsOmni, p2, SortPageId, Detail, PageContext)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end, {
 		UseDispatchResult, IsOmni, p1, p2, Detail, PageContext, SortPageId

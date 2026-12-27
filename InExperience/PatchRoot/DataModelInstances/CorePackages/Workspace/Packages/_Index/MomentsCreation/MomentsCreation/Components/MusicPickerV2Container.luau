@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local MusicPickerModule = require(Parent.MusicPicker)
@@ -30,7 +27,7 @@ local UseEffectFunction = ReactModule.useEffect
 local UseMemoFunction = ReactModule.useMemo
 local UseStateFunction = ReactModule.useState
 
-local function toItem(p1)
+local function _(p1)
 	return {
 		id = p1.AssetId,
 		title = p1.Title,
@@ -39,12 +36,12 @@ local function toItem(p1)
 	}
 end
 
-local function mapStatus(p1): string --[[ Line: 73 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1): string
 	return if p1 == "loading" then "loading" elseif p1 == "error" then "error" else "success"
 end
 
 local function useStoreContent()
-	-- upvalues: GetMusicStoreModule (copy), UseCreationFlowStringsModule (copy), UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseMemoFunction (copy), mapStatus (copy)
+	-- upvalues: GetMusicStoreModule (copy), UseCreationFlowStringsModule (copy), UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseMemoFunction (copy)
 	local MusicStoreModule = GetMusicStoreModule()
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
 	local UseStateResult, UseStateResult2 = UseStateFunction(MusicStoreModule.getResults(false))
@@ -61,20 +58,20 @@ local function useStoreContent()
 	end, {})
 	
 	return UseMemoFunction(function()
-		-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseCreationFlowStringsModuleResult (copy), MusicStoreModule (copy), UseStateResult3 (copy), mapStatus (upval)
+		-- upvalues: UseStateResult (copy), UseStateResult1 (copy), UseCreationFlowStringsModuleResult (copy), MusicStoreModule (copy), UseStateResult3 (copy)
 		local Items = {}
 		
-		for i, Value in UseStateResult do
+		for i, value in UseStateResult do
 			Items[i] = {
-				id = Value.AssetId,
-				title = Value.Title,
-				artist = Value.Artist,
-				thumbnailAssetId = Value.AssetId
+				id = value.AssetId,
+				title = value.Title,
+				artist = value.Artist,
+				thumbnailAssetId = value.AssetId
 			}
 		end
 		return {
 			items = Items,
-			status = mapStatus(UseStateResult1),
+			status = if UseStateResult1 == "loading" then "loading" elseif UseStateResult1 == "error" then "error" else "success",
 			emptyText = UseCreationFlowStringsModuleResult.MusicNoResults,
 			errorText = UseCreationFlowStringsModuleResult.MusicSearchError,
 			retryText = UseCreationFlowStringsModuleResult.GeneralCtaRetry,
@@ -91,7 +88,7 @@ local function useStoreContent()
 	})
 end
 
-local function useSavedContent()
+local _ = function()
 	-- upvalues: UseCreationFlowStringsModule (copy), UseMemoFunction (copy), BuilderIconsModule (copy)
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
 	
@@ -178,15 +175,15 @@ return function(p1)
 		end
 		UseStateResult2(nil)
 		UseStateResult2_1(true)
-		local Data = { musicAssetId = tostring(AssetId) }
+		local config = { musicAssetId = tostring(AssetId) }
 		
-		for i, Value in MakeCreationEventFieldsModule.makeToolFieldFromKind("music") do
-			Data[i] = Value
+		for i, value in MakeCreationEventFieldsModule.makeToolFieldFromKind("music") do
+			config[i] = value
 		end
-		for i1, Value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
-			Data[i1] = Value1
+		for i1, value1 in MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))) do
+			config[i1] = value1
 		end
-		FireAnalyticsEventModule(EventNames.EditingFlowMusicSelected, Data)
+		FireAnalyticsEventModule(EventNames.EditingFlowMusicSelected, config)
 	end, { Controller })
 	local UseCallbackResult2 = UseCallbackFunction(function()
 		-- upvalues: Controller (copy), UseStateResult2_1 (copy), Playback (copy)
@@ -218,6 +215,8 @@ return function(p1)
 		-- upvalues: UseStateResult (copy), UseStateResult2 (copy), UseAudioPlaybackModuleResult (copy)
 		if UseStateResult == PreviewingId then
 			UseStateResult2(nil)
+			
+			return
 		else
 			UseStateResult2(PreviewingId)
 			UseAudioPlaybackModuleResult.playback.play()
@@ -227,17 +226,17 @@ return function(p1)
 		-- upvalues: UseStateResult2_2 (copy)
 		UseStateResult2_2(function(List)
 			-- upvalues: p2 (copy)
-			local T = {}
+			local t = {}
 			
-			for i, Value in List do
+			for i, value in List do
 				if i ~= p2 then
-					T[i] = Value
+					t[i] = value
 				end
 			end
 			if not List[p2] then
-				T[p2] = true
+				t[p2] = true
 			end
-			return T
+			return t
 		end)
 	end, {})
 	local UseCallbackResult7 = UseCallbackFunction(function(p3)
@@ -285,33 +284,29 @@ return function(p1)
 		UseCallbackResult6
 	})
 	
-	if UseStateResult1 and UseStateResult6 ~= nil then
-		return ReactModule.createElement(MusicEditorModule, {
-			controller = Controller,
-			musicEdit = UseStateResult6,
-			onBack = UseCallbackResult2,
-			onDone = UseCallbackResult3,
-			onStartTimeChanged = UseCallbackResult4
+	return if UseStateResult1 and UseStateResult6 ~= nil then ReactModule.createElement(MusicEditorModule, {
+		controller = Controller,
+		musicEdit = UseStateResult6,
+		onBack = UseCallbackResult2,
+		onDone = UseCallbackResult3,
+		onStartTimeChanged = UseCallbackResult4
+	}) else ReactModule.createElement(MusicPickerContext.Provider, { value = UseMemoResult2 }, {
+		Picker = ReactModule.createElement(MusicPicker, {
+			source = "moments",
+			titleText = UseCreationFlowStringsModuleResult.EditingCtaMusic,
+			searchPlaceholder = UseCreationFlowStringsModuleResult.GeneralSearchPlaceholder,
+			showTabs = FFlagMomentsCreationMusicPickerTabsModule and FFlagMomentsAudioSaveButton,
+			tabs = UseMemoResult1,
+			searchContent = UseStoreContentResult,
+			onQueryChanged = UseCallbackResult7,
+			initialQuery = UseStateResult4,
+			onTabChanged = UseCallbackResult8,
+			onSelect = UseCallbackResult1,
+			onClose = UseCallbackResult,
+			safeAreaInsets = {
+				left = UseDeviceInsetsResult.left,
+				right = UseDeviceInsetsResult.right
+			}
 		})
-	else
-		return ReactModule.createElement(MusicPickerContext.Provider, { value = UseMemoResult2 }, {
-			Picker = ReactModule.createElement(MusicPicker, {
-				source = "moments",
-				titleText = UseCreationFlowStringsModuleResult.EditingCtaMusic,
-				searchPlaceholder = UseCreationFlowStringsModuleResult.GeneralSearchPlaceholder,
-				showTabs = FFlagMomentsCreationMusicPickerTabsModule and FFlagMomentsAudioSaveButton,
-				tabs = UseMemoResult1,
-				searchContent = UseStoreContentResult,
-				onQueryChanged = UseCallbackResult7,
-				initialQuery = UseStateResult4,
-				onTabChanged = UseCallbackResult8,
-				onSelect = UseCallbackResult1,
-				onClose = UseCallbackResult,
-				safeAreaInsets = {
-					left = UseDeviceInsetsResult.left,
-					right = UseDeviceInsetsResult.right
-				}
-			})
-		})
-	end
+	})
 end

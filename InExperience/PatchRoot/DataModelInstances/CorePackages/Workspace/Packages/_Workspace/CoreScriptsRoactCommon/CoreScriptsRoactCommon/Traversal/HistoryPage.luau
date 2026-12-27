@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local Parent = script:FindFirstAncestor("CoreScriptsRoactCommon").Parent
 local AppCommonLibModule = require(Parent.AppCommonLib)
 local CollectionViewsModule = require(Parent.CollectionViews)
@@ -48,18 +45,18 @@ local function getCardsPerRowAndCardWidth(p1)
 	local MaxCardsPerRow: number = p1.maxCardsPerRow
 	local MinCardWidth = p1.minCardWidth
 	local CardGap = p1.cardGap or 0
-	local FlooredAvailableWidth = math.floor((AvailableWidth + CardGap) / (MinCardWidth + CardGap))
-	local FlooredAvailableWidth1 = math.floor((AvailableWidth - CardGap * (FlooredAvailableWidth - 1)) / FlooredAvailableWidth)
-	local FlooredAvailableWidth2 = math.floor((AvailableWidth - CardGap * (MaxCardsPerRow - 1)) / MaxCardsPerRow)
+	local Floored = math.floor((AvailableWidth + CardGap) / (MinCardWidth + CardGap))
+	local Floored1 = math.floor((AvailableWidth - CardGap * (Floored - 1)) / Floored)
+	local Floored2 = math.floor((AvailableWidth - CardGap * (MaxCardsPerRow - 1)) / MaxCardsPerRow)
 	
-	if FlooredAvailableWidth < 1 then
-		FlooredAvailableWidth = 1
+	if Floored < 1 then
+		Floored = 1
 		
-		return FlooredAvailableWidth, MinCardWidth
-	elseif FlooredAvailableWidth1 < FlooredAvailableWidth2 then
-		return MaxCardsPerRow, FlooredAvailableWidth2
+		return Floored, MinCardWidth
+	elseif Floored1 < Floored2 then
+		return MaxCardsPerRow, Floored2
 	else
-		return FlooredAvailableWidth, FlooredAvailableWidth1
+		return Floored, Floored1
 	end
 end
 
@@ -91,7 +88,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		})
 	end
 	Largest = math.max(NumColumns, 1)
-	local FlooredHistoryItems = math.floor(#p1.historyItems / Largest)
+	local Floored = math.floor(#p1.historyItems / Largest)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef({})
 	local UseResult = ReactModule.useCallback(function(p2, p3)
@@ -140,39 +137,39 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	end)
 	local UseRefResult3 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult3 (copy), UseRefResult (copy), UseRefResult2 (copy), p1 (copy), FlooredHistoryItems (copy), Largest (ref)
+		-- upvalues: UseRefResult3 (copy), UseRefResult (copy), UseRefResult2 (copy), p1 (copy), Floored (copy), Largest (ref)
 		if UseRefResult3.current then return end
 		if not UseRefResult.current or not UseRefResult2.current or not p1.onLoadMoreHistory then return end
-		local ScaledCurrent = UseRefResult.current * FlooredHistoryItems
+		local ScaledCurrent = UseRefResult.current * Floored
 		
 		if ScaledCurrent + UseRefResult.current <= UseRefResult2.current.AbsoluteSize.Y then
 			UseRefResult3.current = true
 			p1.onLoadMoreHistory(math.max(math.floor((UseRefResult2.current.AbsoluteSize.Y - ScaledCurrent) / UseRefResult.current), 1) * Largest)
 		end
-	end, { p1.onLoadMoreHistory, Largest, FlooredHistoryItems })
+	end, { p1.onLoadMoreHistory, Largest, Floored })
 	local UseViewportBoundsResult = UseViewportBoundsFunction()
 	local UseResult1 = ReactModule.useCallback(function(p2)
-		-- upvalues: FFlagTraversalHistoryDiscoveryTelemetry (upval), p1 (copy), SendGameImpressions (upval), UseRoactServiceResult (copy), UseRoactServiceResult1 (copy), Largest (ref), FlooredHistoryItems (copy)
+		-- upvalues: FFlagTraversalHistoryDiscoveryTelemetry (upval), p1 (copy), SendGameImpressions (upval), UseRoactServiceResult (copy), UseRoactServiceResult1 (copy), Largest (ref), Floored (copy)
 		if FFlagTraversalHistoryDiscoveryTelemetry then
 			local List = {}
 			
-			for UiIndex, HistoryItem in p1.historyItems do
-				if HistoryItem then
+			for UiIndex, historyItem in p1.historyItems do
+				if historyItem then
 					table.insert(List, {
-						placeId = tostring(HistoryItem.placeId),
-						universeId = tostring(HistoryItem.universeId),
+						placeId = tostring(historyItem.placeId),
+						universeId = tostring(historyItem.universeId),
 						uiIndex = UiIndex
 					})
 				end
 			end
-			SendGameImpressions.sendFromTraversalHistoryPage(UseRoactServiceResult, UseRoactServiceResult1, p2, List, Largest, FlooredHistoryItems)
+			SendGameImpressions.sendFromTraversalHistoryPage(UseRoactServiceResult, UseRoactServiceResult1, p2, List, Largest, Floored)
 		end
 	end, {
 		p1.historyItems,
 		UseRoactServiceResult1,
 		Largest,
 		UseRoactServiceResult,
-		FlooredHistoryItems
+		Floored
 	})
 	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: TraversalTelemetryModule (upval), p1 (copy)
@@ -182,32 +179,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		})
 		p1.onHistoryClose()
 	end, { p1.onHistoryClose })
-	local UseResult3 = ReactModule.useCallback(function(Frame)
-		-- upvalues: XLarge (copy), UseStateResult2 (copy), UseRefResult1 (copy), UseRefResult (copy)
-		UseStateResult2(Frame.AbsoluteSize.X - 2 * XLarge)
-		
-		if UseRefResult1.current[1] then
-			UseRefResult.current = UseRefResult1.current[1].AbsoluteSize.Y
-		end
-	end, { XLarge })
-	local UseResult4 = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: UseMemoResult (copy), p1 (copy), UseRefResult (copy), Largest (ref)
-		UseMemoResult:fire()
-		
-		if not p1.onLoadMoreHistory or not UseRefResult.current then return end
-		if ScrollFrame.AbsoluteCanvasSize.Y <= ScrollFrame.CanvasPosition.Y + ScrollFrame.AbsoluteWindowSize.Y + UseRefResult.current then
-			p1.onLoadMoreHistory(Largest)
-		end
-	end, { p1.onLoadMoreHistory, Largest, UseMemoResult })
-	local Data = if FFlagTraversalExpPagePaddingFixes then { left = UDim.new(0, XLarge), right = UDim.new(0, XLarge) } else UDim.new(0, XLarge)
 	
-	if FFlagIntegrateTraversalHistoryInSideSheet then
-		Data = {
-			left = UDim.new(0, XLarge),
-			right = UDim.new(0, XLarge),
-			top = UDim.new(0, UseTokensResult.Padding.Small)
-		}
-	end
 	return ReactModule.createElement(View, {
 		tag = "col auto-xy size-full-0",
 		selectionGroup = {
@@ -251,7 +223,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			tag = "size-full shrink",
 			LayoutOrder = 2,
 			selectionGroup = false,
-			padding = Data,
+			padding = if FFlagIntegrateTraversalHistoryInSideSheet then {
+				left = UDim.new(0, XLarge),
+				right = UDim.new(0, XLarge),
+				top = UDim.new(0, UseTokensResult.Padding.Small)
+			} elseif FFlagTraversalExpPagePaddingFixes then { left = UDim.new(0, XLarge), right = UDim.new(0, XLarge) } else UDim.new(0, XLarge),
 			layout = {
 				Wraps = true,
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -262,8 +238,23 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				CanvasSize = UDim2.new(0, 0, 0, 0),
 				ScrollingDirection = Enum.ScrollingDirection.Y
 			},
-			onAbsoluteSizeChanged = UseResult3,
-			onCanvasPositionChanged = UseResult4,
+			onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
+				-- upvalues: XLarge (copy), UseStateResult2 (copy), UseRefResult1 (copy), UseRefResult (copy)
+				UseStateResult2(Frame.AbsoluteSize.X - 2 * XLarge)
+				
+				if UseRefResult1.current[1] then
+					UseRefResult.current = UseRefResult1.current[1].AbsoluteSize.Y
+				end
+			end, { XLarge }),
+			onCanvasPositionChanged = ReactModule.useCallback(function(ScrollFrame)
+				-- upvalues: UseMemoResult (copy), p1 (copy), UseRefResult (copy), Largest (ref)
+				UseMemoResult:fire()
+				
+				if not p1.onLoadMoreHistory or not UseRefResult.current then return end
+				if ScrollFrame.AbsoluteCanvasSize.Y <= ScrollFrame.CanvasPosition.Y + ScrollFrame.AbsoluteWindowSize.Y + UseRefResult.current then
+					p1.onLoadMoreHistory(Largest)
+				end
+			end, { p1.onLoadMoreHistory, Largest, UseMemoResult }),
 			scrollingFrameRef = UseRefResult2,
 			selection = { Selectable = false }
 		}, MapResult),

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local UtilModule = require(script.Parent:WaitForChild("Util"))
+﻿local UtilModule = require(script.Parent:WaitForChild("Util"))
 local ChatSettingsModule = require(script.Parent.Parent:WaitForChild("ChatSettings"))
 local Players = game:GetService("Players")
 local ChatLocalizationModule = nil
@@ -36,20 +33,20 @@ function Module.GetWhisperingPlayer(p1, Text: string)
 	
 	if TrimWhisperCommandResult then
 		local TrimWhiteSpaceResult, TrimWhiteSpaceResult2 = p1:TrimWhiteSpace(TrimWhisperCommandResult)
-		local T = {}
-		local T1 = {}
+		local t = {}
+		local t1 = {}
 		local Players1 = Players:GetPlayers()
 		
 		for i = 1, #Players1 do
 			if Players1[i] ~= LocalPlayer then
 				if string.sub(Players1[i].Name:lower(), 1, (string.len(TrimWhiteSpaceResult))) == TrimWhiteSpaceResult then
-					T[Players1[i]] = Players1[i].Name:lower()
+					t[Players1[i]] = Players1[i].Name:lower()
 				end
 				if ChatSettingsModule.WhisperByDisplayName then
 					local Lowered: string = Players1[i].DisplayName:lower()
 					
 					if string.sub(Lowered, 1, (string.len(TrimWhiteSpaceResult))) == TrimWhiteSpaceResult then
-						T1[Players1[i]] = Lowered
+						t1[Players1[i]] = Lowered
 					end
 				end
 			end
@@ -58,21 +55,21 @@ function Module.GetWhisperingPlayer(p1, Text: string)
 		local v1 = nil
 		local v2 = nil
 		
-		for i, Value in pairs(T) do
+		for i1, value in pairs(t) do
 			Count += 1
-			v1 = i
-			v2 = Value
+			v1 = i1
+			v2 = value
 			
-			if Value == TrimWhiteSpaceResult and TrimWhiteSpaceResult2 then
-				return i
+			if value == TrimWhiteSpaceResult and TrimWhiteSpaceResult2 then
+				return i1
 			end
 		end
 		if ChatSettingsModule.WhisperByDisplayName then
-			for i, Value1 in pairs(T1) do
-				if v1 ~= i then
+			for i2, value1 in pairs(t1) do
+				if v1 ~= i2 then
 					Count += 1
-					v1 = i
-					v2 = Value1
+					v1 = i2
+					v2 = value1
 				end
 			end
 		end
@@ -88,11 +85,7 @@ function Module.GetWhisperingPlayer(p1, Text: string)
 end
 
 function Module.GetWhisperChanneNameColor(p2)
-	if p2.ChatSettings.WhisperChannelNameColor then
-		return p2.ChatSettings.WhisperChannelNameColor
-	else
-		return Color3.fromRGB(102, 14, 102)
-	end
+	return if p2.ChatSettings.WhisperChannelNameColor then p2.ChatSettings.WhisperChannelNameColor else Color3.fromRGB(102, 14, 102)
 end
 
 function Module.EnterWhisperState(p2, Player: Player)
@@ -108,10 +101,10 @@ function Module.EnterWhisperState(p2, Player: Player)
 	end
 	p2.MessageModeButton.Text = Formatted
 	p2.MessageModeButton.TextColor3 = p2:GetWhisperChanneNameColor()
-	local CeiledX = math.ceil(p2.MessageModeButton.TextBounds.X)
-	p2.MessageModeButton.Size = UDim2.new(0, CeiledX, 1, 0)
-	p2.TextBox.Size = UDim2.new(1, -CeiledX, 1, 0)
-	p2.TextBox.Position = UDim2.new(0, CeiledX, 0, 0)
+	local Ceiled = math.ceil(p2.MessageModeButton.TextBounds.X)
+	p2.MessageModeButton.Size = UDim2.new(0, Ceiled, 1, 0)
+	p2.TextBox.Size = UDim2.new(1, -Ceiled, 1, 0)
+	p2.TextBox.Position = UDim2.new(0, Ceiled, 0, 0)
 	p2.TextBox.Text = " "
 end
 
@@ -123,6 +116,8 @@ function Module.TextUpdated(p2)
 		
 		if WhisperingPlayer then
 			p2:EnterWhisperState(WhisperingPlayer)
+			
+			return
 		end
 	elseif Text == "" then
 		p2.MessageModeButton.Text = ""
@@ -149,54 +144,50 @@ function Module.Destroy(p2)
 	p2.Destroyed = true
 end
 
-local Methods = {
+local config = {
 	new = function(ChatWindow, ChatBar, ChatSettings, Player)
 		-- upvalues: Module (copy)
-		local Meta = setmetatable({}, Module)
-		Meta.Destroyed = false
-		Meta.ChatWindow = ChatWindow
-		Meta.ChatBar = ChatBar
-		Meta.ChatSettings = ChatSettings
-		Meta.TextBox = ChatBar:GetTextBox()
-		Meta.MessageModeButton = ChatBar:GetMessageModeTextButton()
-		Meta.OriginalWhisperText = ""
-		Meta.PlayerNameEntered = false
-		Meta.MessageModeConnection = Meta.MessageModeButton.MouseButton1Click:connect(function()
-			-- upvalues: Meta (copy)
-			local Text = Meta.TextBox.Text
+		local self = setmetatable({}, Module)
+		self.Destroyed = false
+		self.ChatWindow = ChatWindow
+		self.ChatBar = ChatBar
+		self.ChatSettings = ChatSettings
+		self.TextBox = ChatBar:GetTextBox()
+		self.MessageModeButton = ChatBar:GetMessageModeTextButton()
+		self.OriginalWhisperText = ""
+		self.PlayerNameEntered = false
+		self.MessageModeConnection = self.MessageModeButton.MouseButton1Click:connect(function()
+			-- upvalues: self (copy)
+			local Text = self.TextBox.Text
 			
 			if string.sub(Text, 1, 1) == " " then
 				Text = string.sub(Text, 2)
 			end
-			Meta.ChatBar:ResetCustomState()
-			Meta.ChatBar:SetTextBoxText(Text)
-			Meta.ChatBar:CaptureFocus()
+			self.ChatBar:ResetCustomState()
+			self.ChatBar:SetTextBoxText(Text)
+			self.ChatBar:CaptureFocus()
 		end)
 		
 		if Player then
-			Meta:EnterWhisperState(Player)
+			self:EnterWhisperState(Player)
 			
-			return Meta
+			return self
 		else
-			Meta:TextUpdated()
+			self:TextUpdated()
 			
-			return Meta
+			return self
 		end
 	end
 }
 
 function ProcessMessage(Text: string, ChatWindow, ChatBar, ChatSettings)
-	-- upvalues: Methods (copy)
-	if string.sub(Text, 1, 3):lower() == "/w " or string.sub(Text, 1, 9):lower() == "/whisper " then
-		return Methods.new(ChatWindow, ChatBar, ChatSettings)
-	else
-		return nil
-	end
+	-- upvalues: config (copy)
+	return if string.sub(Text, 1, 3):lower() == "/w " or string.sub(Text, 1, 9):lower() == "/whisper " then config.new(ChatWindow, ChatBar, ChatSettings) else nil
 end
 
 function CreateCustomState(p2, ChatWindow, ChatBar, ChatSettings)
-	-- upvalues: Methods (copy)
-	return Methods.new(ChatWindow, ChatBar, ChatSettings, p2)
+	-- upvalues: config (copy)
+	return config.new(ChatWindow, ChatBar, ChatSettings, p2)
 end
 
 return {

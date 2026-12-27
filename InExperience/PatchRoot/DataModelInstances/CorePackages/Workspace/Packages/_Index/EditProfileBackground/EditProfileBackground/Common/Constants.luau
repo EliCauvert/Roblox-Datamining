@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-return {
+﻿return {
 	BACKGROUND_ASSET_IDS = {
 		-1, 113200493483011, 97979373417922, 100145729964693, 109333835729463,
 		111919780434787, 114496949905759, 100343111787556

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local FriendsChatChannelAddedModule = require(ExpChat.Actions.FriendsChatChannelAdded)
 local LocalTextChannelParticipantAddedModule = require(ExpChat.Actions.LocalTextChannelParticipantAdded)
 local UniverseChatChannelAddedModule = require(ExpChat.Actions.UniverseChatChannelAdded)
 local StickyTabObserverModule = require(script.Parent.StickyTabObserver)
 local _ = require(script.Parent.StickyTabsStore)
-local Methods = {
+local config = {
 	[LocalTextChannelParticipantAddedModule.name] = function(p1)
 		return p1.textChannel.Name
 	end,
@@ -20,19 +17,19 @@ local Methods = {
 }
 
 return function(Callback, p1)
-	-- upvalues: Methods (copy), StickyTabObserverModule (copy)
+	-- upvalues: config (copy), StickyTabObserverModule (copy)
 	return function(p2)
-		-- upvalues: Callback (copy), Methods (upval), p1 (copy), StickyTabObserverModule (upval)
+		-- upvalues: Callback (copy), config (upval), p1 (copy), StickyTabObserverModule (upval)
 		local CallbackResult = Callback(p2)
 		local Type = if type(p2) == "table" then p2.type else nil
-		local Method = if type(Type) == "string" then Methods[Type] else nil
+		local Entry = if type(Type) == "string" then config[Type] else nil
 		
-		if Method then
-			local MethodResult = Method(p2)
+		if Entry then
+			local EntryResult = Entry(p2)
 			local ChannelTabs = p1:getState().ChannelTabs
 			
-			if ChannelTabs and ChannelTabs.allChannelTabs[MethodResult] then
-				StickyTabObserverModule:goToStickyTab(MethodResult)
+			if ChannelTabs and ChannelTabs.allChannelTabs[EntryResult] then
+				StickyTabObserverModule:goToStickyTab(EntryResult)
 			end
 		end
 		return CallbackResult

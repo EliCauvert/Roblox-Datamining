@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -37,15 +34,15 @@ return function(p1)
 		-- upvalues: p1 (copy), ReactModule (upval), View (upval), TileSize (copy), AssetPickerTileModule (upval), UseMemoResult (copy)
 		local Elements = {}
 		
-		for LayoutOrder, Item in p1.items do
-			Elements["Asset_" .. Item.id] = ReactModule.createElement(View, {
+		for LayoutOrder, item in p1.items do
+			Elements["Asset_" .. item.id] = ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y",
 				Size = UDim2.fromOffset(TileSize, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				LayoutOrder = LayoutOrder
 			}, {
 				Tile = ReactModule.createElement(AssetPickerTileModule, {
-					item = Item,
+					item = item,
 					selectedId = p1.selectedId,
 					onSelect = p1.onSelect,
 					onDetailsActivated = p1.onDetailsActivated,
@@ -64,14 +61,14 @@ return function(p1)
 	local Title = p1.title or ""
 	local HasOnTitleActivated: boolean = Status == "ready" and p1.onTitleActivated ~= nil
 	local LayoutOrder = 1
-	local T = {}
+	local t = {}
 	
 	if p1.bannerComponent then
-		T.Banner = ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, { Banner = p1.bannerComponent })
+		t.Banner = ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, { Banner = p1.bannerComponent })
 		LayoutOrder += 1
 	end
 	if Status == "error" then
-		T.Error = ReactModule.createElement(AssetPickerErrorBodyModule, { onRetry = p1.onRetry, layoutOrder = LayoutOrder })
+		t.Error = ReactModule.createElement(AssetPickerErrorBodyModule, { onRetry = p1.onRetry, layoutOrder = LayoutOrder })
 	else
 		local Elements = nil
 		if Status == "loading" then
@@ -94,7 +91,7 @@ return function(p1)
 			PaddingLeft = UDim.new(0, UseTokensResult.Padding.XSmall),
 			PaddingRight = UDim.new(0, UseTokensResult.Padding.XSmall)
 		})
-		T.List = ReactModule.createElement(ScrollView, {
+		t.List = ReactModule.createElement(ScrollView, {
 			tag = "size-full-0 auto-y",
 			testId = "asset-picker-carousel-scroll",
 			LayoutOrder = LayoutOrder,
@@ -126,6 +123,6 @@ return function(p1)
 			leadingIconName = p1.titleLeadingIconName,
 			onActivated = p1.onTitleActivated
 		}) else ReactModule.createElement(SectionTitleModule, { title = Title, leadingIconName = p1.titleLeadingIconName }),
-		contentSlot = ReactModule.createElement(View, { tag = "col gap-small size-full-0 auto-y" }, T)
+		contentSlot = ReactModule.createElement(View, { tag = "col gap-small size-full-0 auto-y" }, t)
 	})
 end

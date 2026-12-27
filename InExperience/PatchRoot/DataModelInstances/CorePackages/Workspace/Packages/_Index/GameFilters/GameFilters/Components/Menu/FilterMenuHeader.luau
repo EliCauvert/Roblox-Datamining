@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("GameFilters").Parent
+﻿local Parent = script:FindFirstAncestor("GameFilters").Parent
 local FoundationModule = require(Parent.Foundation)
 local IconButton = FoundationModule.IconButton
 local IconSize = FoundationModule.Enums.IconSize

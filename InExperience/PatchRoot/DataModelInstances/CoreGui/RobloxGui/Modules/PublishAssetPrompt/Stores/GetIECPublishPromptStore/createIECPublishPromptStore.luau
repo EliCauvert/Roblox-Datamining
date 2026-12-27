@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local SignalsModule = require(CorePackages.Packages.Signals)
 local SignalsExperimentalModule = require(CorePackages.Packages.SignalsExperimental)
 local PromptTypeModule = require(script.Parent.Parent.Parent.PromptType)
@@ -39,10 +36,12 @@ return function()
 		Signal2_11(Removed.promptVisible)
 	end
 	
-	local function openPrompt(p1)
+	local function _(p1)
 		-- upvalues: Signal (copy), List (copy), SignalsExperimentalModule (upval), setPromptInfo (copy)
 		if Signal(false) then
 			table.insert(List, p1)
+			
+			return
 		else
 			SignalsExperimentalModule.batch(function()
 				-- upvalues: setPromptInfo (upval), p1 (copy)
@@ -80,7 +79,7 @@ return function()
 					Accessory = Model
 				end
 			end
-			local Data = {
+			local config = {
 				promptType = PromptTypeModule.PublishAssetSingleStep,
 				assetInstance = Accessory,
 				assetType = AssetType,
@@ -89,34 +88,38 @@ return function()
 			}
 			
 			if Signal(false) then
-				table.insert(List, Data)
+				table.insert(List, config)
+				
+				return
 			else
 				SignalsExperimentalModule.batch(function()
-					-- upvalues: setPromptInfo (upval), Data (copy)
-					setPromptInfo(Data)
+					-- upvalues: setPromptInfo (upval), config (copy)
+					setPromptInfo(config)
 				end)
 			end
 		end,
 		openPublishAvatarPrompt = function(Guid, Scopes)
 			-- upvalues: PromptTypeModule (upval), Signal (copy), List (copy), SignalsExperimentalModule (upval), setPromptInfo (copy)
-			local Data = {
+			local config = {
 				promptType = PromptTypeModule.PublishAvatar,
 				guid = Guid,
 				scopes = Scopes
 			}
 			
 			if Signal(false) then
-				table.insert(List, Data)
+				table.insert(List, config)
+				
+				return
 			else
 				SignalsExperimentalModule.batch(function()
-					-- upvalues: setPromptInfo (upval), Data (copy)
-					setPromptInfo(Data)
+					-- upvalues: setPromptInfo (upval), config (copy)
+					setPromptInfo(config)
 				end)
 			end
 		end,
 		openPublishAvatarAssetPrompt = function(AccessoryType, Guid, Scopes)
 			-- upvalues: PromptTypeModule (upval), Signal (copy), List (copy), SignalsExperimentalModule (upval), setPromptInfo (copy)
-			local Data = {
+			local config = {
 				promptType = PromptTypeModule.PublishAvatarAsset,
 				accessoryType = AccessoryType,
 				guid = Guid,
@@ -124,17 +127,19 @@ return function()
 			}
 			
 			if Signal(false) then
-				table.insert(List, Data)
+				table.insert(List, config)
+				
+				return
 			else
 				SignalsExperimentalModule.batch(function()
-					-- upvalues: setPromptInfo (upval), Data (copy)
-					setPromptInfo(Data)
+					-- upvalues: setPromptInfo (upval), config (copy)
+					setPromptInfo(config)
 				end)
 			end
 		end,
 		openPublishMakeupLookPrompt = function(Guid, Scopes, MakeupEntries)
 			-- upvalues: PromptTypeModule (upval), Signal (copy), List (copy), SignalsExperimentalModule (upval), setPromptInfo (copy)
-			local Data = {
+			local config = {
 				promptType = PromptTypeModule.PublishMakeupLook,
 				guid = Guid,
 				scopes = Scopes,
@@ -142,11 +147,13 @@ return function()
 			}
 			
 			if Signal(false) then
-				table.insert(List, Data)
+				table.insert(List, config)
+				
+				return
 			else
 				SignalsExperimentalModule.batch(function()
-					-- upvalues: setPromptInfo (upval), Data (copy)
-					setPromptInfo(Data)
+					-- upvalues: setPromptInfo (upval), config (copy)
+					setPromptInfo(config)
 				end)
 			end
 		end,
@@ -157,6 +164,8 @@ return function()
 				if #List == 0 then
 					setPromptInfo({})
 					Signal2_12(nil)
+					
+					return
 				else
 					setPromptInfo((table.remove(List, 1)))
 				end

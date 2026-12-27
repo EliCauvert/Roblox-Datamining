@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -19,10 +16,10 @@ local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatCo
 local FFlagAppChatSkipUnsupportedReplyQuoteModule = require(AppChat.Flags.FFlagAppChatSkipUnsupportedReplyQuote)
 local MessageModelModule = require(AppChat.Models.MessageModel)
 local ChatMessageContainerConstantsModule = require(script.Parent.ChatMessageContainerConstants)
-local BubblePadding = ChatMessageContainerConstantsModule.BUBBLE_PADDING
-local TextBubbleXPadding = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_PADDING
-local TextBubbleXWideAdditionalPadding = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_WIDE_ADDITIONAL_PADDING
-local Map = {
+local BUBBLEPADDING = ChatMessageContainerConstantsModule.BUBBLE_PADDING
+local TEXTBUBBLEXPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_PADDING
+local TEXTBUBBLEXWIDEADDITIONALPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_WIDE_ADDITIONAL_PADDING
+local config = {
 	[EnumMessageTypesModule.PlainText] = {
 		name = "PlainText",
 		paddingOffset = 0,
@@ -34,15 +31,15 @@ local Map = {
 		component = require(script.Parent.AssetCard)
 	}
 }
-local HiddenInfo = {
+local config1 = {
 	name = "Hidden",
 	paddingOffset = 0,
 	component = require(script.Parent.HiddenMessage)
 }
 
-local function getMessageComponent(RepliesTo) --[[ Line: 51 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: MessageModelModule (copy), HiddenInfo (copy), Map (copy)
-	return if RepliesTo and RepliesTo.visibility == MessageModelModule.VisibilityTypes.Hidden then HiddenInfo else Map[RepliesTo.messageType]
+local function _(p1)
+	-- upvalues: MessageModelModule (copy), config1 (copy), config (copy)
+	return if p1 and p1.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[p1.messageType]
 end
 
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -91,42 +88,44 @@ ChatMessage.defaultProps = {
 }
 
 function ChatMessage.init(p1)
-	-- upvalues: GetModeratedMaskTextModule (copy), TextBubbleXPadding (copy), BubblePadding (copy), TextBubbleXWideAdditionalPadding (copy), FFlagAppChatEnableAutotranslationModule (copy), MemoizeFunction (copy), GetTextSizeFunction (copy)
+	-- upvalues: GetModeratedMaskTextModule (copy), TEXTBUBBLEXPADDING (copy), BUBBLEPADDING (copy), TEXTBUBBLEXWIDEADDITIONALPADDING (copy), FFlagAppChatEnableAutotranslationModule (copy), MemoizeFunction (copy), GetTextSizeFunction (copy)
 	function p1.getModeratedText(p2)
 		-- upvalues: GetModeratedMaskTextModule (upval), p1 (copy)
 		return GetModeratedMaskTextModule(p1.props.messageId or p2)
 	end
 	
 	function p1.messageMaxWidth(WideMode, ParentWidth)
-		-- upvalues: TextBubbleXPadding (upval), BubblePadding (upval), TextBubbleXWideAdditionalPadding (upval)
-		local ScaledTextBubbleXPadding = (TextBubbleXPadding + BubblePadding) * 2
+		-- upvalues: TEXTBUBBLEXPADDING (upval), BUBBLEPADDING (upval), TEXTBUBBLEXWIDEADDITIONALPADDING (upval)
+		local ScaledTEXTBUBBLEXPADDING = (TEXTBUBBLEXPADDING + BUBBLEPADDING) * 2
 		
 		if WideMode then
-			ScaledTextBubbleXPadding += TextBubbleXWideAdditionalPadding
+			ScaledTEXTBUBBLEXPADDING += TEXTBUBBLEXWIDEADDITIONALPADDING
 		end
-		return ParentWidth - ScaledTextBubbleXPadding
+		return ParentWidth - ScaledTEXTBUBBLEXPADDING
 	end
 	
 	if FFlagAppChatEnableAutotranslationModule then
 		p1.getBubbleMaxWidth = MemoizeFunction(function(X, p2, p3, p4, p5): number
-			-- upvalues: GetTextSizeFunction (upval), p1 (copy), BubblePadding (upval)
-			return if p5 then math.max(GetTextSizeFunction(p2, p1.props.autotranslationOriginalTextFontSize, p4, Vector2.new(X, 10000)).X, GetTextSizeFunction(p5, p3, p4, Vector2.new(X, 10000)).X) + BubblePadding * 2 else GetTextSizeFunction(p2, p3, p4, Vector2.new(X, 10000)).X + BubblePadding * 2
+			-- upvalues: GetTextSizeFunction (upval), p1 (copy), BUBBLEPADDING (upval)
+			return if p5 then math.max(GetTextSizeFunction(p2, p1.props.autotranslationOriginalTextFontSize, p4, Vector2.new(X, 10000)).X, GetTextSizeFunction(p5, p3, p4, Vector2.new(X, 10000)).X) + BUBBLEPADDING * 2 else GetTextSizeFunction(p2, p3, p4, Vector2.new(X, 10000)).X + BUBBLEPADDING * 2
 		end)
+		
+		return
 	else
 		p1.getBubbleMaxWidth = MemoizeFunction(function(X, p2, p3, p4): number
-			-- upvalues: GetTextSizeFunction (upval), BubblePadding (upval)
-			return GetTextSizeFunction(p2, p3, p4, Vector2.new(X, 10000)).X + BubblePadding * 2
+			-- upvalues: GetTextSizeFunction (upval), BUBBLEPADDING (upval)
+			return GetTextSizeFunction(p2, p3, p4, Vector2.new(X, 10000)).X + BUBBLEPADDING * 2
 		end)
 	end
 end
 
 function ChatMessage.render(p1)
-	-- upvalues: MessageModelModule (copy), HiddenInfo (copy), Map (copy), LoggerModule (copy), PruneConsecutiveNewLinesFunction (copy), FFlagAppChatSkipUnsupportedReplyQuoteModule (copy), WithStyleFunction (copy), RoactModule (copy), ChatMessageContainerModule (copy), CryoModule (copy), ReactModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), BubblePadding (copy), FFlagAppChatEnableAutotranslationModule (copy), getMessageComponent (copy)
+	-- upvalues: MessageModelModule (copy), config1 (copy), config (copy), LoggerModule (copy), PruneConsecutiveNewLinesFunction (copy), FFlagAppChatSkipUnsupportedReplyQuoteModule (copy), WithStyleFunction (copy), RoactModule (copy), ChatMessageContainerModule (copy), CryoModule (copy), ReactModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), BUBBLEPADDING (copy), FFlagAppChatEnableAutotranslationModule (copy)
 	local Props = p1.props
-	local MessageComponent = getMessageComponent(Props)
+	local Config = if Props and Props.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[Props.messageType]
 	local MessageMaxWidthResult = p1.messageMaxWidth(p1.props.wideMode, p1.props.parentWidth)
 	
-	if not MessageComponent then
+	if not Config then
 		LoggerModule:warning("ChatMessage doesn't support messageType: {}", p1.props.messageType)
 		
 		return nil
@@ -138,31 +137,31 @@ function ChatMessage.render(p1)
 	if FFlagAppChatSkipUnsupportedReplyQuoteModule and Content then
 		local RepliesTo = p1.props.repliesTo
 		
-		if not getMessageComponent(RepliesTo) then
+		if not (if RepliesTo and RepliesTo.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[RepliesTo.messageType]) then
 			Content = false
 		end
 	end
 	return WithStyleFunction(function(p2)
-		-- upvalues: RoactModule (upval), ChatMessageContainerModule (upval), CryoModule (upval), p1 (copy), MessageMaxWidthResult (copy), MessageComponent (copy), ReactModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), Content (ref), MessageModelModule (upval), HiddenInfo (upval), Map (upval), BubblePadding (upval), FFlagAppChatEnableAutotranslationModule (upval), ModeratedText (copy), getMessageComponent (upval)
+		-- upvalues: RoactModule (upval), ChatMessageContainerModule (upval), CryoModule (upval), p1 (copy), MessageMaxWidthResult (copy), Config (copy), ReactModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), Content (ref), MessageModelModule (upval), config1 (upval), config (upval), BUBBLEPADDING (upval), FFlagAppChatEnableAutotranslationModule (upval), ModeratedText (copy)
 		local ScaledBaseSize = p2.Font.BaseSize * p2.Font.Body.RelativeSize
 		local ScaledBaseSize1 = p2.Font.BaseSize * p2.Font.BodySmall.RelativeSize
 		
 		return RoactModule.createElement(ChatMessageContainerModule, CryoModule.Dictionary.join(p1.props, {
 			messageMaxWidth = MessageMaxWidthResult,
-			messageTypePaddingOffset = MessageComponent.paddingOffset,
+			messageTypePaddingOffset = Config.paddingOffset,
 			messageId = p1.props.messageId,
 			isPending = p1.props.isSending or (p1.props.moderated or p1.props.failed),
 			visibility = p1.props.visibility,
 			renderMessage = function(p3, p4)
-				-- upvalues: ReactModule (upval), CryoModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (upval), Content (upval), RoactModule (upval), MessageModelModule (upval), HiddenInfo (upval), Map (upval), p2 (copy), BubblePadding (upval), MessageMaxWidthResult (upval), ScaledBaseSize1 (copy), MessageComponent (upval), FFlagAppChatEnableAutotranslationModule (upval), ModeratedText (upval), ScaledBaseSize (copy), getMessageComponent (upval)
+				-- upvalues: ReactModule (upval), CryoModule (upval), FFlagAppChatConsoleFocusFixesModule (upval), p1 (upval), Content (upval), RoactModule (upval), MessageModelModule (upval), config1 (upval), config (upval), p2 (copy), BUBBLEPADDING (upval), MessageMaxWidthResult (upval), ScaledBaseSize1 (copy), Config (upval), FFlagAppChatEnableAutotranslationModule (upval), ModeratedText (upval), ScaledBaseSize (copy)
 				local CreateElementFunction = ReactModule.createElement
-				local Str = "ImageButton"
+				local v1 = "ImageButton"
 				local JoinResult = CryoModule.Dictionary.join({
 					BackgroundTransparency = 1,
 					AutomaticSize = Enum.AutomaticSize.XY,
 					Selectable = not FFlagAppChatConsoleFocusFixesModule and nil
 				}, if p3 then p3 else {})
-				local Data = {
+				local config2 = {
 					UIListLayout = ReactModule.createElement("UIListLayout", {
 						FillDirection = Enum.FillDirection.Vertical,
 						SortOrder = Enum.SortOrder.LayoutOrder,
@@ -175,11 +174,11 @@ function ChatMessage.render(p1)
 				
 				if Content then
 					local RepliesTo = p1.props.repliesTo
-					Element = RoactModule.createElement(getMessageComponent(RepliesTo).component, {
+					Element = RoactModule.createElement((if RepliesTo and RepliesTo.visibility == MessageModelModule.VisibilityTypes.Hidden then config1 else config[RepliesTo.messageType]).component, {
 						additionalProps = p1.props.additionalProps,
 						font = p2.Tokens.Typography.BodyLarge.Font,
 						hasTail = false,
-						innerPadding = BubblePadding,
+						innerPadding = BUBBLEPADDING,
 						isIncoming = p1.props.isIncoming,
 						isPending = false,
 						isUnfiltered = p1.props.isUnfiltered,
@@ -198,8 +197,8 @@ function ChatMessage.render(p1)
 				else
 					Element = nil
 				end
-				Data.repliesTo = Element
-				Data.mainMessage = ReactModule.createElement("Frame", {
+				config2.repliesTo = Element
+				config2.mainMessage = ReactModule.createElement("Frame", {
 					AutomaticSize = Enum.AutomaticSize.XY,
 					BackgroundTransparency = 1,
 					[ReactModule.Change.AbsoluteSize] = p1.messageSizeChanged,
@@ -214,11 +213,11 @@ function ChatMessage.render(p1)
 						Padding = UDim.new(0, p2.Tokens.Size.Size_100)
 					}),
 					Icons = if p4 then p4.Icons else nil,
-					[MessageComponent.name] = RoactModule.createElement(MessageComponent.component, {
+					[Config.name] = RoactModule.createElement(Config.component, {
 						additionalProps = p1.props.additionalProps,
 						font = p2.Tokens.Typography.BodyLarge.Font,
 						hasTail = p1.props.isNewSender,
-						innerPadding = BubblePadding,
+						innerPadding = BUBBLEPADDING,
 						isIncoming = p1.props.isIncoming,
 						isPending = p1.props.isSending or (p1.props.moderated or p1.props.failed),
 						isUnfiltered = p1.props.isUnfiltered,
@@ -239,7 +238,7 @@ function ChatMessage.render(p1)
 					})
 				})
 				
-				return CreateElementFunction(Str, JoinResult, Data)
+				return CreateElementFunction(v1, JoinResult, config2)
 			end
 		}))
 	end)

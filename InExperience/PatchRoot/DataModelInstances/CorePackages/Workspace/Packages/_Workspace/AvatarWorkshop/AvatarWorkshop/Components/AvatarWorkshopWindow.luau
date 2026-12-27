@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
 local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
@@ -9,12 +6,11 @@ local RoactNavigationModule = require(Parent.RoactNavigation)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local AvatarWorkshopPolicyProviderModule = require(AvatarWorkshop.Components.AvatarWorkshopPolicyProvider)
 local WorkshopWindowContextModule = require(AvatarWorkshop.Contexts.WorkshopWindowContext)
-local WorkshopNavigatorModule = require(AvatarWorkshop.Navigation.Navigators.WorkshopNavigator)
 local RespawnDialogContainerModule = require(AvatarWorkshop.Components.Modals.RespawnDialogContainer)
 local GetAvatarStateStoreModule = require(AvatarWorkshop.Stores.Getters.getAvatarStateStore)
 local GetUiStateStoreModule = require(AvatarWorkshop.Stores.Getters.getUiStateStore)
 local RespawnAvatarModule = require(AvatarWorkshop.Utils.respawnAvatar)
-local AppContainer = RoactNavigationModule.createAppContainer(WorkshopNavigatorModule)
+local AppContainer = RoactNavigationModule.createAppContainer((require(AvatarWorkshop.Navigation.Navigators.WorkshopNavigator)))
 
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), GetUiStateStoreModule (copy), ReactModule (copy), RespawnAvatarModule (copy), AvatarWorkshopPolicyProviderModule (copy), WorkshopWindowContextModule (copy), AppContainer (copy), RespawnDialogContainerModule (copy)
@@ -54,25 +50,6 @@ return function(p1)
 			end
 		end
 	end, { RespawnBehaviorChangedEvent, GetRespawnBehaviourFunction })
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), UseStateResult (copy), GetRespawnBehaviourFunction (copy), RespawnAvatarModule (upval)
-		return {
-			verticalLayout = p1.verticalLayout,
-			onClose = p1.onClose,
-			respawnEnabled = UseStateResult,
-			respawn = function()
-				-- upvalues: GetRespawnBehaviourFunction (upval), RespawnAvatarModule (upval)
-				if GetRespawnBehaviourFunction then
-					RespawnAvatarModule(GetRespawnBehaviourFunction)
-				end
-			end
-		}
-	end, {
-		p1.verticalLayout,
-		p1.onClose,
-		UseStateResult,
-		GetRespawnBehaviourFunction
-	})
 	
 	return ReactModule.createElement("Frame", {
 		Active = true,
@@ -83,7 +60,27 @@ return function(p1)
 		Corner = ReactModule.createElement("UICorner", {
 			CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
 		}),
-		Navigation = ReactModule.createElement(AvatarWorkshopPolicyProviderModule, nil, ReactModule.createElement(WorkshopWindowContextModule.Provider, { value = UseMemoResult }, {
+		Navigation = ReactModule.createElement(AvatarWorkshopPolicyProviderModule, nil, ReactModule.createElement(WorkshopWindowContextModule.Provider, {
+			value = ReactModule.useMemo(function()
+				-- upvalues: p1 (copy), UseStateResult (copy), GetRespawnBehaviourFunction (copy), RespawnAvatarModule (upval)
+				return {
+					verticalLayout = p1.verticalLayout,
+					onClose = p1.onClose,
+					respawnEnabled = UseStateResult,
+					respawn = function()
+						-- upvalues: GetRespawnBehaviourFunction (upval), RespawnAvatarModule (upval)
+						if GetRespawnBehaviourFunction then
+							RespawnAvatarModule(GetRespawnBehaviourFunction)
+						end
+					end
+				}
+			end, {
+				p1.verticalLayout,
+				p1.onClose,
+				UseStateResult,
+				GetRespawnBehaviourFunction
+			})
+		}, {
 			Navigator = ReactModule.createElement(AppContainer),
 			RespawnDialog = if UseSignalStateResult2 then ReactModule.createElement(RespawnDialogContainerModule) else nil
 		}))

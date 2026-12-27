@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local ControlState = require(Parent.Foundation).Enums.ControlState
@@ -20,7 +17,7 @@ return function(p1)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local ChipDismissInputModule, ChipDismissInputModule2 = GetChipDismissInputModule()
 	
-	local function cancelHoverHide() --[[ Line: 46 | Recovered 8 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: UseRefResult1 (copy)
 		local Current = UseRefResult1.current
 		
@@ -30,15 +27,25 @@ return function(p1)
 		end
 	end
 	
-	local function showCloseButton() --[[ Line: 54 | Recovered 3 calls inlined by the compiler ]]
-		-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), cancelHoverHide (copy)
-		cancelHoverHide()
+	local _ = function()
+		-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy)
+		local Current = UseRefResult1.current
+		
+		if Current ~= nil then
+			task.cancel(Current)
+			UseRefResult1.current = nil
+		end
 		UseStateResult2(true)
 	end
 	
-	local function scheduleHideCloseButton() --[[ Line: 59 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy), cancelHoverHide (copy)
-		cancelHoverHide()
+	local _ = function()
+		-- upvalues: UseRefResult1 (copy), UseStateResult2 (copy)
+		local Current = UseRefResult1.current
+		
+		if Current ~= nil then
+			task.cancel(Current)
+			UseRefResult1.current = nil
+		end
 		UseRefResult1.current = task.delay(0.15, function()
 			-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval)
 			UseRefResult1.current = nil
@@ -47,12 +54,30 @@ return function(p1)
 	end
 	
 	local function onChipStateChanged(Default)
-		-- upvalues: ControlState (upval), UseRefResult1 (copy), UseStateResult2 (copy), cancelHoverHide (copy), showCloseButton (copy), scheduleHideCloseButton (copy)
+		-- upvalues: ControlState (upval), UseRefResult1 (copy), UseStateResult2 (copy)
 		if Default == ControlState.Hover or Default == ControlState.Selected then
-			showCloseButton()
+			local Current = UseRefResult1.current
+			
+			if Current ~= nil then
+				task.cancel(Current)
+				UseRefResult1.current = nil
+			end
+			UseStateResult2(true)
+			
+			return
 		else
 			if Default == ControlState.Default or Default == ControlState.Initialize then
-				scheduleHideCloseButton()
+				local Current = UseRefResult1.current
+				
+				if Current ~= nil then
+					task.cancel(Current)
+					UseRefResult1.current = nil
+				end
+				UseRefResult1.current = task.delay(0.15, function()
+					-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval)
+					UseRefResult1.current = nil
+					UseStateResult2(false)
+				end)
 			end
 		end
 	end
@@ -63,9 +88,15 @@ return function(p1)
 	end
 	
 	local function onCloseStateChanged(Hover)
-		-- upvalues: ControlState (upval), UseRefResult1 (copy), UseStateResult2 (copy), cancelHoverHide (copy), showCloseButton (copy)
+		-- upvalues: ControlState (upval), UseRefResult1 (copy), UseStateResult2 (copy)
 		if Hover == ControlState.Hover or Hover == ControlState.Pressed then
-			showCloseButton()
+			local Current = UseRefResult1.current
+			
+			if Current ~= nil then
+				task.cancel(Current)
+				UseRefResult1.current = nil
+			end
+			UseStateResult2(true)
 		end
 	end
 	
@@ -83,7 +114,7 @@ return function(p1)
 	local UseRefResult2 = ReactModule.useRef(function(_) end)
 	local UseRefResult3 = ReactModule.useRef(function(_) end)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: ChipRef (copy), IsVisible (copy), ChipDismissInputModule (copy), UseRefResult1 (copy), UseStateResult2 (copy), ChipDismissInputModule2 (copy), IsDismissSwipeModule (upval), UseRefResult (copy), SubmitFreeTrialTopBarChipModule (upval), UseRefResult2 (copy), UseRefResult3 (copy), cancelHoverHide (copy), showCloseButton (copy), scheduleHideCloseButton (copy)
+		-- upvalues: ChipRef (copy), IsVisible (copy), ChipDismissInputModule (copy), UseRefResult1 (copy), UseStateResult2 (copy), ChipDismissInputModule2 (copy), IsDismissSwipeModule (upval), UseRefResult (copy), SubmitFreeTrialTopBarChipModule (upval), UseRefResult2 (copy), UseRefResult3 (copy)
 		local Current = ChipRef.current
 		
 		if Current == nil or not IsVisible then return end
@@ -91,12 +122,28 @@ return function(p1)
 		
 		if ChipDismissInputModule then
 			table.insert(List, Current.MouseEnter:Connect(function()
-				-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval), cancelHoverHide (upval), showCloseButton (upval)
-				showCloseButton()
+				-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval)
+				local Current = UseRefResult1.current
+				
+				if Current ~= nil then
+					task.cancel(Current)
+					UseRefResult1.current = nil
+				end
+				UseStateResult2(true)
 			end))
 			table.insert(List, Current.MouseLeave:Connect(function()
-				-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval), cancelHoverHide (upval), scheduleHideCloseButton (upval)
-				scheduleHideCloseButton()
+				-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval)
+				local Current = UseRefResult1.current
+				
+				if Current ~= nil then
+					task.cancel(Current)
+					UseRefResult1.current = nil
+				end
+				UseRefResult1.current = task.delay(0.15, function()
+					-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval)
+					UseRefResult1.current = nil
+					UseStateResult2(false)
+				end)
 			end))
 		end
 		if ChipDismissInputModule2 then
@@ -127,7 +174,7 @@ return function(p1)
 			table.insert(List, Current.InputEnded:Connect(onTouchEnded))
 		end
 		return function()
-			-- upvalues: UseRefResult2 (upval), UseRefResult3 (upval), List (copy), UseRefResult1 (upval), cancelHoverHide (upval)
+			-- upvalues: UseRefResult2 (upval), UseRefResult3 (upval), List (copy), UseRefResult1 (upval)
 			function UseRefResult2:current() end
 			
 			function UseRefResult3:current() end
@@ -135,7 +182,12 @@ return function(p1)
 			for _, Connection in List do
 				Connection:Disconnect()
 			end
-			cancelHoverHide()
+			local Current = UseRefResult1.current
+			
+			if Current ~= nil then
+				task.cancel(Current)
+				UseRefResult1.current = nil
+			end
 		end
 	end, {
 		IsVisible,

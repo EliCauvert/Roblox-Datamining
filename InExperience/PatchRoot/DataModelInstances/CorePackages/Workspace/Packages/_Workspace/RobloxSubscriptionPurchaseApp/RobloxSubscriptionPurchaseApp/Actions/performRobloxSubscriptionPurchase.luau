@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local MarketplaceService = game:GetService("MarketplaceService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -26,12 +23,12 @@ local FFlagEnablePlusReferralLandingSheet = require(RobloxSubscriptionPurchaseAp
 local FStringBlackbirdWebviewHeaderName = game:DefineFastString("FStringBlackbirdWebviewHeaderName", "Black bird")
 local EnableSubscriptionPurchaseReferrerIdEngineFeature = game:GetEngineFeature("EnableSubscriptionPurchaseReferrerId")
 
-local function getPaymentProviderForPlatform(Platform): string --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
+local function _(Platform): string
 	return if Platform == Enum.Platform.IOS then "AppleAppStore" elseif Platform == Enum.Platform.Android then "GooglePlayStore" else "Unknown"
 end
 
 function performRobloxSubscriptionPurchase()
-	-- upvalues: RobloxSubscriptionStoreModule (copy), FFlagEnableStudioMockPurchaseRobloxSubscriptionModule (copy), RunService (copy), MarketplaceService (copy), CompleteRobloxSubscriptionUpsellFlowModule (copy), FFlagEnableSubscriptionPurchaseFlowEventIngestModule (copy), LogSubscriptionPurchaseFlowEventModule (copy), FFlagTTOnboardingSheetModule (copy), RobloxPlusSheetKindModule (copy), PromptStateModule (copy), ClaimEventSubscriptionModule (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), UserInputService (copy), FFlagEnablePlusReferralLandingSheet (copy), WebViewServiceWrapperModule (copy), GetSubscriptionPurchaseUrlModule (copy), FStringBlackbirdWebviewHeaderName (copy), EnableSubscriptionPurchaseReferrerIdEngineFeature (copy), ConstantsModule (copy), getPaymentProviderForPlatform (copy)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), FFlagEnableStudioMockPurchaseRobloxSubscriptionModule (copy), RunService (copy), MarketplaceService (copy), CompleteRobloxSubscriptionUpsellFlowModule (copy), FFlagEnableSubscriptionPurchaseFlowEventIngestModule (copy), LogSubscriptionPurchaseFlowEventModule (copy), FFlagTTOnboardingSheetModule (copy), RobloxPlusSheetKindModule (copy), PromptStateModule (copy), ClaimEventSubscriptionModule (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), UserInputService (copy), FFlagEnablePlusReferralLandingSheet (copy), WebViewServiceWrapperModule (copy), GetSubscriptionPurchaseUrlModule (copy), FStringBlackbirdWebviewHeaderName (copy), EnableSubscriptionPurchaseReferrerIdEngineFeature (copy), ConstantsModule (copy)
 	local GetResult = RobloxSubscriptionStoreModule.get()
 	local RobloxSubscriptionProductId = GetResult.getRobloxSubscriptionProductId()
 	local PaymentSessionId = GetResult.getPaymentSessionId()
@@ -85,14 +82,16 @@ function performRobloxSubscriptionPurchase()
 		return
 	end
 	GetResult.setPromptState(PromptStateModule.SubscriptionPurchaseInProgress)
-	local PaymentProviderForPlatform: string = getPaymentProviderForPlatform(Platform)
+	local AppleAppStore: string = if Platform == Enum.Platform.IOS then "AppleAppStore" elseif Platform == Enum.Platform.Android then "GooglePlayStore" else "Unknown"
 	GetResult.setIsNativePurchase(true)
 	local Success, _ = pcall(function()
-		-- upvalues: FFlagEnablePlusReferralLandingSheet (upval), EnableSubscriptionPurchaseReferrerIdEngineFeature (upval), ReferrerId (copy), MarketplaceService (upval), ConstantsModule (upval), RobloxSubscriptionProductId (copy), PaymentProviderForPlatform (copy), PaymentSessionId (copy)
+		-- upvalues: FFlagEnablePlusReferralLandingSheet (upval), EnableSubscriptionPurchaseReferrerIdEngineFeature (upval), ReferrerId (copy), MarketplaceService (upval), ConstantsModule (upval), RobloxSubscriptionProductId (copy), AppleAppStore (copy), PaymentSessionId (copy)
 		if FFlagEnablePlusReferralLandingSheet and EnableSubscriptionPurchaseReferrerIdEngineFeature and ReferrerId then
-			MarketplaceService:PerformSubscriptionPurchaseV3Async(ConstantsModule.ROBLOX_SUBSCRIPTION_PRODUCT_TYPE, RobloxSubscriptionProductId, PaymentProviderForPlatform, PaymentSessionId, ReferrerId)
+			MarketplaceService:PerformSubscriptionPurchaseV3Async(ConstantsModule.ROBLOX_SUBSCRIPTION_PRODUCT_TYPE, RobloxSubscriptionProductId, AppleAppStore, PaymentSessionId, ReferrerId)
+			
+			return
 		else
-			MarketplaceService:PerformSubscriptionPurchaseV3Async(ConstantsModule.ROBLOX_SUBSCRIPTION_PRODUCT_TYPE, RobloxSubscriptionProductId, PaymentProviderForPlatform, PaymentSessionId)
+			MarketplaceService:PerformSubscriptionPurchaseV3Async(ConstantsModule.ROBLOX_SUBSCRIPTION_PRODUCT_TYPE, RobloxSubscriptionProductId, AppleAppStore, PaymentSessionId)
 		end
 	end)
 	

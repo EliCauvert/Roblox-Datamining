@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local MediaPlayback = script:FindFirstAncestor("MediaPlayback")
+﻿local MediaPlayback = script:FindFirstAncestor("MediaPlayback")
 local SignalsModule = require(MediaPlayback.Parent.Signals)
 local SignalsExperimentalModule = require(MediaPlayback.Parent.SignalsExperimental)
 local EnableAudioPlaybackInAppModule = require(MediaPlayback.Common.enableAudioPlaybackInApp)
@@ -11,7 +8,7 @@ local _ = require(MediaPlayback.Stores.getAudioPlaybackStore.types)
 local CreateSignalFunction = SignalsModule.createSignal
 local CreateEffectFunction = SignalsModule.createEffect
 local OnDisposedFunction = SignalsExperimentalModule.onDisposed
-local Methods = {
+local config = {
 	spawn = function(Callback)
 		return task.spawn(Callback)
 	end,
@@ -21,8 +18,8 @@ local Methods = {
 }
 
 return function(AssetId, UsePreview, p1)
-	-- upvalues: Methods (copy), CreateSignalFunction (copy), CreateVolumeStoreModule (copy), EnableAudioPlaybackInAppModule (copy), CreateAudioSystemModule (copy), CreateEffectFunction (copy), OnDisposedFunction (copy)
-	local p2 = p1 or Methods
+	-- upvalues: config (copy), CreateSignalFunction (copy), CreateVolumeStoreModule (copy), EnableAudioPlaybackInAppModule (copy), CreateAudioSystemModule (copy), CreateEffectFunction (copy), OnDisposedFunction (copy)
+	local P2 = p1 or config
 	local Signal, Signal2 = CreateSignalFunction(0)
 	local Signal1, Signal2_1 = CreateSignalFunction(0)
 	local Signal3, Signal2_2 = CreateSignalFunction(false)
@@ -42,15 +39,16 @@ return function(AssetId, UsePreview, p1)
 		AudioPlayer.PlaybackSpeed = 1
 	end
 	
-	local function pause() --[[ Line: 59 | Recovered 2 calls inlined by the compiler ]]
+	local function pause()
 		-- upvalues: Signal2_2 (copy), AudioPlayer (copy)
 		Signal2_2(false)
 		AudioPlayer.PlaybackSpeed = 0
 	end
 	
 	local function stop()
-		-- upvalues: Signal2_2 (copy), AudioPlayer (copy), Signal2_1 (copy), pause (copy)
-		pause()
+		-- upvalues: Signal2_2 (copy), AudioPlayer (copy), Signal2_1 (copy)
+		Signal2_2(false)
+		AudioPlayer.PlaybackSpeed = 0
 		AudioPlayer.TimePosition = 0
 		Signal2_1(0)
 	end
@@ -72,37 +70,38 @@ return function(AssetId, UsePreview, p1)
 		Signal2_5(AudioPlayer.IsReady)
 	end)
 	Signal2_5(AudioPlayer.IsReady)
-	table.insert(List, CreateEffectFunction(function(p3)
-		-- upvalues: Signal3 (copy), AudioPlayer (copy), p2 (copy), Signal2_3 (copy), Signal2_2 (copy), Signal2_1 (copy), OnDisposedFunction (upval), pause (copy)
-		if Signal3(p3) then
+	table.insert(List, CreateEffectFunction(function(p2)
+		-- upvalues: Signal3 (copy), AudioPlayer (copy), P2 (copy), Signal2_3 (copy), Signal2_2 (copy), Signal2_1 (copy), OnDisposedFunction (upval)
+		if Signal3(p2) then
 			if not AudioPlayer.IsPlaying then
 				AudioPlayer:Play()
 			end
 			local Flag = true
-			p2.spawn(function()
-				-- upvalues: Flag (ref), AudioPlayer (upval), Signal2_3 (upval), Signal2_2 (upval), Signal2_1 (upval), p2 (upval), pause (upval)
+			P2.spawn(function()
+				-- upvalues: Flag (ref), AudioPlayer (upval), Signal2_3 (upval), Signal2_2 (upval), Signal2_1 (upval), P2 (upval)
 				while Flag do
 					if AudioPlayer.IsPlaying then
 						Signal2_1(AudioPlayer.TimePosition)
-						p2.wait(0.0625)
+						P2.wait(0.0625)
 						continue
 					end
 					Signal2_3(true)
-					pause()
+					Signal2_2(false)
+					AudioPlayer.PlaybackSpeed = 0
 					AudioPlayer.TimePosition = 0
 					Signal2_1(0)
 					break
 				end
 			end)
-			OnDisposedFunction(p3, function()
+			OnDisposedFunction(p2, function()
 				-- upvalues: Flag (ref)
 				Flag = false
 			end)
 		end
 	end))
-	table.insert(List, CreateEffectFunction(function(p4)
+	table.insert(List, CreateEffectFunction(function(p3)
 		-- upvalues: AudioPlayer (copy), VolumeStoreModule (copy)
-		AudioPlayer.Volume = VolumeStoreModule.getVolume(p4)
+		AudioPlayer.Volume = VolumeStoreModule.getVolume(p3)
 	end))
 	
 	return {
@@ -118,8 +117,8 @@ return function(AssetId, UsePreview, p1)
 			-- upvalues: AudioSystemModule (copy), List (copy), Signal2_4 (copy)
 			AudioSystemModule.destroy()
 			
-			for _, Value in List do
-				Value()
+			for _, value in List do
+				value()
 			end
 			Signal2_4(true)
 		end,

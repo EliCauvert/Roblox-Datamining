@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local _ = require(Moments.Parent.MomentsTypes)
 local LoadStatus = require(Moments.Components.Comments.GetCommentCollectionStore.CommentCollectionTypes).LoadStatus
-local Set = {
+local config = {
 	MomentUnavailable = true,
 	MomentNotFound = true,
 	MomentNotVisible = true,
 	ViewerNotEligibleToRead = true
 }
-local Set1 = {
+local config1 = {
 	CommentsDisabledByCreator = true,
 	MomentUnavailable = true,
 	MomentNotFound = true,
@@ -20,16 +17,16 @@ local Set1 = {
 }
 
 return function(p1, p2)
-	-- upvalues: LoadStatus (copy), Set1 (copy), Set (copy)
+	-- upvalues: LoadStatus (copy), config1 (copy), config (copy)
 	local ErrorCode = p2.errorCode
 	local IsViewerNotEligibleToWrite: boolean = if p1 == nil then ErrorCode == "ViewerNotEligibleToWrite" else p1.viewerCanWrite == false or ErrorCode == "ViewerNotEligibleToWrite"
 	local IsInitialLoadStatusMatch = p2.initialLoadStatus == LoadStatus.Success
-	local NoErrorCode: boolean = not IsViewerNotEligibleToWrite and (if p1 == nil then ErrorCode == nil or Set1[ErrorCode] ~= true else p1.creatorEnabled and (p1.viewerCanRead and (ErrorCode == nil or Set1[ErrorCode] ~= true)))
+	local NoErrorCode: boolean = not IsViewerNotEligibleToWrite and (if p1 == nil then ErrorCode == nil or config1[ErrorCode] ~= true else p1.creatorEnabled and (p1.viewerCanRead and (ErrorCode == nil or config1[ErrorCode] ~= true)))
 	local ShouldClose = false
 	local CanRetryInitial = false
 	local Loading = nil
 	
-	if (IsInitialLoadStatusMatch or p1 == nil or p1.viewerCanRead ~= false) and (ErrorCode == nil or Set[ErrorCode] ~= true) then
+	if (IsInitialLoadStatusMatch or p1 == nil or p1.viewerCanRead ~= false) and (ErrorCode == nil or config[ErrorCode] ~= true) then
 		if ErrorCode == "CommentsDisabledByCreator" then
 			Loading = "disabled"
 			IsViewerNotEligibleToWrite = false

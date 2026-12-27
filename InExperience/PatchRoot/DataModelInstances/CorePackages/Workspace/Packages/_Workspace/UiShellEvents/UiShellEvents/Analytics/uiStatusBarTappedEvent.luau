@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
+﻿local UiShellEvents = script:FindFirstAncestor("UiShellEvents")
 local TModule = require(UiShellEvents.Parent.t)
 local LoggerModule = require(UiShellEvents.Logger)
 local StrictInterfaceResult = TModule.strictInterface({ page = TModule.string })

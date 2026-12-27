@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local SocialBlockingModal = script:FindFirstAncestor("SocialBlockingModal")
+﻿local SocialBlockingModal = script:FindFirstAncestor("SocialBlockingModal")
 local Parent = SocialBlockingModal.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -118,16 +115,18 @@ return function()
 			
 			return
 		end
-		local Data = {
+		local config = {
 			name = AppPage.GenericWebPage,
 			detail = `{Url.BASE_URL}abusereport/userprofile?id={UserId}`,
 			extraProps = { title = "" }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end, {
 		UseResult1,

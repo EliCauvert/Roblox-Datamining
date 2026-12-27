@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local VRService = require(script:FindFirstAncestor("AppCommonLib").Parent.MockableProxyServices).VRService
+﻿local VRService = require(script:FindFirstAncestor("AppCommonLib").Parent.MockableProxyServices).VRService
 local IsSpatialModule = require(script.Parent.isSpatial)
 
 return function(Callback: (any) -> (), p1)
@@ -14,6 +11,8 @@ return function(Callback: (any) -> (), p1)
 		if IsSpatialModule2 ~= IsSpatialModule1 then
 			IsSpatialModule1 = IsSpatialModule2
 			Callback(IsSpatialModule2)
+			
+			return
 		end
 	end)
 	

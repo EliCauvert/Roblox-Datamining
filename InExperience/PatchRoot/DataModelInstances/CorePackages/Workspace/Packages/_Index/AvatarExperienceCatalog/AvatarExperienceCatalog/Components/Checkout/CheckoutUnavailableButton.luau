@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local ReactModule = require(Parent.React)
-local TutilsModule = require(Parent.tutils)
 local FoundationModule = require(Parent.Foundation)
 
 return ReactModule.memo(function(Frame)
@@ -20,4 +16,4 @@ return ReactModule.memo(function(Frame)
 			fillBehavior = FoundationModule.Enums.FillBehavior.Fill
 		})
 	})
-end, TutilsModule.deepEqual)
+end, require(Parent.tutils).deepEqual)

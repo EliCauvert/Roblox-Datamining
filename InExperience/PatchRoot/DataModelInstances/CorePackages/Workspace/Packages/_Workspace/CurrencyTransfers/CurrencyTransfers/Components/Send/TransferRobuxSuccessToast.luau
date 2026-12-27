@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
 local TransferLocalizationKeysModule = require(CurrencyTransfers.Localization.TransferLocalizationKeys)
@@ -9,7 +6,7 @@ local TransferLocaleFormatModule = require(CurrencyTransfers.Localization.transf
 local SignalsReactModule = require(Parent.SignalsReact)
 local LocalizationService = game:GetService("LocalizationService")
 local FoundationModule = require(Parent.Foundation)
-local SnackbarDeprecated = FoundationModule.Snackbar_DEPRECATED
+local SnackbarDEPRECATED = FoundationModule.Snackbar_DEPRECATED
 local Enums = FoundationModule.Enums
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local HandleTransferCompleteModule = require(CurrencyTransfers.Actions.Send.handleTransferComplete)
@@ -17,7 +14,7 @@ local UseTransferStoreModule = require(CurrencyTransfers.Hooks.useTransferStore)
 local FormatNumberModule = require(CurrencyTransfers.Utils.formatNumber)
 
 return function(_)
-	-- upvalues: UseLocalizationFunction (copy), TransferLocalizationKeysModule (copy), UseTransferStoreModule (copy), SignalsReactModule (copy), FormatNumberModule (copy), LocalizationService (copy), ReactModule (copy), TransferLocaleFormatModule (copy), HandleTransferCompleteModule (copy), SnackbarDeprecated (copy), Enums (copy)
+	-- upvalues: UseLocalizationFunction (copy), TransferLocalizationKeysModule (copy), UseTransferStoreModule (copy), SignalsReactModule (copy), FormatNumberModule (copy), LocalizationService (copy), ReactModule (copy), TransferLocaleFormatModule (copy), HandleTransferCompleteModule (copy), SnackbarDEPRECATED (copy), Enums (copy)
 	local UseLocalizationResult = UseLocalizationFunction(TransferLocalizationKeysModule.Presets.TransferRobuxSuccessToast)
 	local UseTransferStoreModuleResult = UseTransferStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getSelectedAmount)
@@ -49,7 +46,7 @@ return function(_)
 		end
 	end, {})
 	
-	return ReactModule.createElement(SnackbarDeprecated, {
+	return ReactModule.createElement(SnackbarDEPRECATED, {
 		ZIndex = 100,
 		title = UseMemoResult,
 		icon = {

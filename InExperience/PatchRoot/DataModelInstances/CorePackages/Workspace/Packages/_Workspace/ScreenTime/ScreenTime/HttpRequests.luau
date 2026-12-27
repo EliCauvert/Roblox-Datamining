@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script:FindFirstAncestor("ScreenTime").Parent
+﻿local Parent = script:FindFirstAncestor("ScreenTime").Parent
 local Url = require(Parent.Http).Url
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local Logging = require(Parent.AppCommonLib).Logging
 local ArgCheckModule = require(Parent.ArgCheck)
-local Config = {
+local config = {
 	GET_INSTRUCTIONS = { errorCode = "number", instructions = "table" },
 	INSTRUCTION = {
 		type = "number",
@@ -30,10 +27,10 @@ local Url2 = UrlBuilder.new({
 })()
 local Url3 = UrlBuilder.new({ path = "v1/logout", base = Url.AUTH_URL })()
 
-local function checkFormat(GetInstructions, p1)
-	for i, GetInstruction in pairs(GetInstructions) do
+local function checkFormat(GETINSTRUCTIONS, p1)
+	for i, gETINSTRUCTION in pairs(GETINSTRUCTIONS) do
 		assert(p1[i] ~= nil, "Missing key")
-		assert(type(p1[i]) == GetInstruction, "Wrong type")
+		assert(type(p1[i]) == gETINSTRUCTION, "Wrong type")
 	end
 end
 
@@ -42,56 +39,56 @@ return {
 	new = function(Module, HttpService)
 		-- upvalues: ArgCheckModule (copy)
 		ArgCheckModule.isNotNil(HttpService, "httpService")
-		local Data = { httpService = HttpService }
-		setmetatable(Data, Module)
+		local config = { httpService = HttpService }
+		setmetatable(config, Module)
 		Module.__index = Module
 		
-		return Data
+		return config
 	end,
 	getInstructions = function(p2, Callback)
-		-- upvalues: ArgCheckModule (copy), Url1 (copy), checkFormat (copy), Config (copy), Logging (copy)
+		-- upvalues: ArgCheckModule (copy), Url1 (copy), checkFormat (copy), config (copy), Logging (copy)
 		ArgCheckModule.isNotNil(p2.httpService, "httpService")
 		ArgCheckModule.isNotNil(Callback, "callback")
 		p2.httpService:RequestInternal({ Method = "GET", Url = Url1 }):Start(function(p3, p4)
-			-- upvalues: p2 (copy), checkFormat (upval), Config (upval), Logging (upval), Url1 (upval), Callback (copy)
+			-- upvalues: p2 (copy), checkFormat (upval), config (upval), Logging (upval), Url1 (upval), Callback (copy)
 			local Flag = false
 			local Instructions = {}
 			local Flag1 = nil
-			local Str = nil
+			local v1 = nil
 			
 			if p3 then
 				if p4.StatusCode == 401 then
 					Flag1 = false
 					Flag = true
-					Str = "Unauthorized"
+					v1 = "Unauthorized"
 				elseif p4.StatusCode < 200 or p4.StatusCode >= 400 then
 					Flag1 = false
-					Str = "Status code: " .. p4.StatusCode
+					v1 = "Status code: " .. p4.StatusCode
 				else
-					Flag1, Str = pcall(function()
-						-- upvalues: p2 (upval), p4 (copy), checkFormat (upval), Config (upval), Instructions (ref)
+					Flag1, v14 = pcall(function()
+						-- upvalues: p2 (upval), p4 (copy), checkFormat (upval), config (upval), Instructions (ref)
 						local Data = p2.httpService:JSONDecode(p4.Body)
-						checkFormat(Config.GET_INSTRUCTIONS, Data)
+						checkFormat(config.GET_INSTRUCTIONS, Data)
 						assert(Data.errorCode == 0, "Error code is not 0")
 						
-						for _, Instruction in ipairs(Data.instructions) do
-							checkFormat(Config.INSTRUCTION, Instruction)
+						for _, instruction in ipairs(Data.instructions) do
+							checkFormat(config.INSTRUCTION, instruction)
 						end
 						Instructions = Data.instructions
 					end)
 				end
 			else
 				Flag1 = false
-				Str = "Connection error"
+				v1 = "Connection error"
 			end
 			if not Flag1 then
-				Logging.warn("HttpRequests" .. " getInstructions failed: " .. Url1 .. ", " .. Str)
+				Logging.warn("HttpRequests" .. " getInstructions failed: " .. Url1 .. ", " .. v1)
 			end
 			Callback(Flag1, Flag, Instructions)
 		end)
 	end,
 	reportExecution = function(p3, InstructionName, SerialId, Callback)
-		-- upvalues: ArgCheckModule (copy), Url2 (copy), checkFormat (copy), Config (copy), Logging (copy)
+		-- upvalues: ArgCheckModule (copy), Url2 (copy), checkFormat (copy), config (copy), Logging (copy)
 		ArgCheckModule.isNotNil(p3.httpService, "httpService")
 		p3.httpService:RequestInternal({
 			Method = "POST",
@@ -103,27 +100,27 @@ return {
 				execTime = os.date("%Y-%m-%dT%H:%M:%SZ")
 			})
 		}):Start(function(p4, p5)
-			-- upvalues: p3 (copy), checkFormat (upval), Config (upval), Logging (upval), Url2 (upval), Callback (copy)
+			-- upvalues: p3 (copy), checkFormat (upval), config (upval), Logging (upval), Url2 (upval), Callback (copy)
 			local Flag = nil
-			local Str = nil
+			local v1 = nil
 			if p4 then
 				if p5.StatusCode < 200 and p5.StatusCode >= 400 then
 					Flag = false
-					Str = "Status code: " .. p5.StatusCode
+					v1 = "Status code: " .. p5.StatusCode
 				else
-					Flag, Str = pcall(function()
-						-- upvalues: p3 (upval), p5 (copy), checkFormat (upval), Config (upval)
+					Flag, v17 = pcall(function()
+						-- upvalues: p3 (upval), p5 (copy), checkFormat (upval), config (upval)
 						local Data = p3.httpService:JSONDecode(p5.Body)
-						checkFormat(Config.REPORT_EXECUTION, Data)
+						checkFormat(config.REPORT_EXECUTION, Data)
 						assert(Data.errorCode == 0, "Error code is not 0")
 					end)
 				end
 			else
 				Flag = false
-				Str = "Connection error"
+				v1 = "Connection error"
 			end
 			if not Flag then
-				Logging.warn("HttpRequests" .. " reportExecution failed: " .. Url2 .. ", " .. Str)
+				Logging.warn("HttpRequests" .. " reportExecution failed: " .. Url2 .. ", " .. v1)
 			end
 			if Callback ~= nil then
 				Callback(Flag)

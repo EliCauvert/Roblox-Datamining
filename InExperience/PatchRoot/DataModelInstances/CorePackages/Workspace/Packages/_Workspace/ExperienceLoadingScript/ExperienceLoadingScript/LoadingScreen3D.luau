@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local Parent = script:FindFirstAncestor("ExperienceLoadingScript").Parent
+﻿local Parent = script:FindFirstAncestor("ExperienceLoadingScript").Parent
 local RunService = game:GetService("RunService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local ReplicatedFirst = game:GetService("ReplicatedFirst")
@@ -27,13 +24,13 @@ local function FadeElements(Target, BackgroundTransparency, Duration1)
 	if Target:IsA("TextLabel") or Target:IsA("TextBox") or Target:IsA("TextButton") then
 		TweenService:Create(Target, _TweenInfo, { TextTransparency = BackgroundTransparency }):Play()
 	end
-	for _, Child in pairs(Target:GetChildren()) do
-		FadeElements(Child, BackgroundTransparency, Duration)
+	for _, child in pairs(Target:GetChildren()) do
+		FadeElements(child, BackgroundTransparency, Duration)
 	end
 end
 
 local BindableEvent = Instance.new("BindableEvent")
-local Data = {
+local config = {
 	Finished = false,
 	GameAssetInfo = nil,
 	LoadingFinishedEvent = BindableEvent.Event,
@@ -165,6 +162,8 @@ local function UpdateLayout(p2: number)
 						TweenService:Create(Target1, _TweenInfo, { TextTransparency = 0 }):Play()
 						wait(1.5)
 						Flag1 = false
+						
+						return
 					end
 				end)
 			else
@@ -183,7 +182,7 @@ local function UpdateLayout(p2: number)
 	end
 end
 
-local function CleanUp() --[[ Line: 213 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: Flag (ref), FadeElements (copy), Target (copy), RunService (copy)
 	if not Flag then
 		Flag = true
@@ -191,17 +190,19 @@ local function CleanUp() --[[ Line: 213 | Recovered 1 call inlined by the compil
 		wait(2.5)
 		RunService:UnbindFromRenderStep("LoadingGui3D")
 		Target.Parent = nil
+		
+		return
 	end
 end
 
-local function OnGameInfoLoaded() --[[ Line: 226 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Data (copy), Label (copy), Target1 (copy)
-	local CreatorName = Data:GetCreatorName()
+local function OnGameInfoLoaded()
+	-- upvalues: config (copy), Label (copy), Target1 (copy)
+	local CreatorName = config:GetCreatorName()
 	
 	if CreatorName and CreatorName ~= "" then
 		CreatorName = string.format("By %s", (tostring(CreatorName)))
 	end
-	Label.Text = Data:GetGameName()
+	Label.Text = config:GetGameName()
 	Target1.Text = CreatorName
 end
 
@@ -213,6 +214,8 @@ local function OnDefaultLoadingGuiRemoved()
 		wait(2.5)
 		RunService:UnbindFromRenderStep("LoadingGui3D")
 		Target.Parent = nil
+		
+		return
 	end
 end
 
@@ -227,15 +230,27 @@ RunService:BindToRenderStep("LoadingGui3D", Enum.RenderPriority.Last.Value, func
 	CurrentTime = CurrentTime1
 end)
 UpdateLayout()
-Data:LoadAssetsAsync()
+config:LoadAssetsAsync()
 
-if Data:IsReady() then
-	OnGameInfoLoaded()
+if config:IsReady() then
+	local Formatted = config:GetCreatorName()
+	
+	if Formatted and Formatted ~= "" then
+		Formatted = string.format("By %s", (tostring(Formatted)))
+	end
+	Label.Text = config:GetGameName()
+	Target1.Text = Formatted
 end
-Data.LoadingFinishedEvent:Connect(OnGameInfoLoaded)
+config.LoadingFinishedEvent:Connect(OnGameInfoLoaded)
 
 if ReplicatedFirst:IsDefaultLoadingGuiRemoved() then
-	CleanUp()
+	if not Flag then
+		Flag = true
+		FadeElements(Target, 1, 2.5)
+		wait(2.5)
+		RunService:UnbindFromRenderStep("LoadingGui3D")
+		Target.Parent = nil
+	end
 else
 	ReplicatedFirst.RemoveDefaultLoadingGuiSignal:connect(OnDefaultLoadingGuiRemoved)
 end

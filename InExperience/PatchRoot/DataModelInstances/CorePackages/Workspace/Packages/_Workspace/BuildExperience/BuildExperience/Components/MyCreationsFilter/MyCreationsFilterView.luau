@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local CreatorGroupRowModule = require(script.Parent.CreatorGroupRow)
@@ -23,24 +20,24 @@ return function(Frame)
 	local TestId = Frame.testId or "MyCreationsFilterView"
 	local Elements = {}
 	
-	for LayoutOrder, GamesOption in Frame.gamesOptions do
-		Elements[GamesOption.value] = ReactModule.createElement(RadioGroup.Item, {
+	for LayoutOrder, gamesOption in Frame.gamesOptions do
+		Elements[gamesOption.value] = ReactModule.createElement(RadioGroup.Item, {
 			LayoutOrder = LayoutOrder,
-			value = GamesOption.value,
-			label = GamesOption.label,
+			value = gamesOption.value,
+			label = gamesOption.label,
 			size = InputSize.Medium
 		})
 	end
 	local Elements1 = {}
 	
-	for LayoutOrder1, Group in Frame.groups do
-		Elements1[`Group{Group.id}`] = ReactModule.createElement(CreatorGroupRowModule, {
+	for LayoutOrder1, group in Frame.groups do
+		Elements1[`Group{group.id}`] = ReactModule.createElement(CreatorGroupRowModule, {
 			LayoutOrder = LayoutOrder1,
-			name = Group.name,
-			icon = Group.icon,
-			isSelected = Group.isSelected,
-			onActivated = Group.onActivated,
-			testId = `{TestId}.Group.{Group.id}`
+			name = group.name,
+			icon = group.icon,
+			isSelected = group.isSelected,
+			onActivated = group.onActivated,
+			testId = `{TestId}.Group.{group.id}`
 		})
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {

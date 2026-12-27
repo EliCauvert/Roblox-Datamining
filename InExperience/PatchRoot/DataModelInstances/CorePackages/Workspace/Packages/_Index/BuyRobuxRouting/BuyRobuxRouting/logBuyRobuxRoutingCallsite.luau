@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local LoggingProtocolModule = require(script:FindFirstAncestor("BuyRobuxRouting").Parent.LoggingProtocol)
-local Data = {
+﻿local LoggingProtocolModule = require(script:FindFirstAncestor("BuyRobuxRouting").Parent.LoggingProtocol)
+local config = {
 	eventName = "BuyRobuxNewRoutingCallsite",
 	throttlingPercentage = 10000,
 	description = "Fires when a new Buy Robux routing callsite runs.",
@@ -11,6 +8,6 @@ local Data = {
 }
 
 return function(Callsite)
-	-- upvalues: LoggingProtocolModule (copy), Data (copy)
-	LoggingProtocolModule.default:logRobloxTelemetryCounter(Data, 1, { callsite = Callsite })
+	-- upvalues: LoggingProtocolModule (copy), config (copy)
+	LoggingProtocolModule.default:logRobloxTelemetryCounter(config, 1, { callsite = Callsite })
 end

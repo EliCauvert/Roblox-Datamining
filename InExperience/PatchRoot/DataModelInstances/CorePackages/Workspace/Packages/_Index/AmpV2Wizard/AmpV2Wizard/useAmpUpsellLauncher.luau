@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local PromiseModule = require(Parent.Promise)
@@ -19,12 +16,12 @@ end
 local FFlagAmpV2WizardRateLimitedOutcomeModule = require(AmpV2Wizard.FFlagAmpV2WizardRateLimitedOutcome)
 local FFlagAmpV2WizardTerminalOutcomeModule = require(AmpV2Wizard.FFlagAmpV2WizardTerminalOutcome)
 
-local function fragmentHasEntry(InitialFragment): boolean --[[ Line: 52 | Recovered 1 call inlined by the compiler ]]
-	return InitialFragment.entry ~= nil and InitialFragment.entry ~= ""
+local function _(p1): boolean
+	return p1.entry ~= nil and p1.entry ~= ""
 end
 
 return function(p1)
-	-- upvalues: FFlagAmpV2WizardSharedLauncherModule (copy), UseNavigationFunction (copy), ReactModule (copy), AmpV2Wizard (copy), AppPage (copy), FlowApiProviderModule (copy), ComponentRegistryModule (copy), PromiseModule (copy), BuildEntrypointRequestModule (copy), FFlagAmpV2WizardRateLimitedOutcomeModule (copy), FFlagAmpV2WizardTerminalOutcomeModule (copy), fragmentHasEntry (copy)
+	-- upvalues: FFlagAmpV2WizardSharedLauncherModule (copy), UseNavigationFunction (copy), ReactModule (copy), AmpV2Wizard (copy), AppPage (copy), FlowApiProviderModule (copy), ComponentRegistryModule (copy), PromiseModule (copy), BuildEntrypointRequestModule (copy), FFlagAmpV2WizardRateLimitedOutcomeModule (copy), FFlagAmpV2WizardTerminalOutcomeModule (copy)
 	if FFlagAmpV2WizardSharedLauncherModule then
 		local UseNavigationResult = UseNavigationFunction()
 		local Api = p1.api
@@ -64,18 +61,18 @@ return function(p1)
 		local UseNavigationResult1 = UseNavigationFunction()
 		
 		return (ReactModule.useCallback(function(p2)
-			-- upvalues: PromiseModule (upval), Api1 (copy), BuildEntrypointRequestModule (upval), Surface1 (copy), Registry1 (copy), FFlagAmpV2WizardRateLimitedOutcomeModule (upval), FFlagAmpV2WizardTerminalOutcomeModule (upval), UseNavigationResult1 (copy), AppPage (upval), OdpEventContext1 (copy), OdpEventUniverseId1 (copy), OnEvent1 (copy), OnCompleteFunction (copy), fragmentHasEntry (upval)
+			-- upvalues: PromiseModule (upval), Api1 (copy), BuildEntrypointRequestModule (upval), Surface1 (copy), Registry1 (copy), FFlagAmpV2WizardRateLimitedOutcomeModule (upval), FFlagAmpV2WizardTerminalOutcomeModule (upval), UseNavigationResult1 (copy), AppPage (upval), OdpEventContext1 (copy), OdpEventUniverseId1 (copy), OnEvent1 (copy), OnCompleteFunction (copy)
 			local Target = p2.target
 			local Flow = p2.flow
 			local ExtraProps = p2.extraProps
 			
 			return PromiseModule.new(function(Callback)
-				-- upvalues: Api1 (upval), BuildEntrypointRequestModule (upval), Target (copy), Flow (copy), Surface1 (upval), Registry1 (upval), ExtraProps (copy), FFlagAmpV2WizardRateLimitedOutcomeModule (upval), FFlagAmpV2WizardTerminalOutcomeModule (upval), UseNavigationResult1 (upval), AppPage (upval), OdpEventContext1 (upval), OdpEventUniverseId1 (upval), OnEvent1 (upval), OnCompleteFunction (upval), fragmentHasEntry (upval)
+				-- upvalues: Api1 (upval), BuildEntrypointRequestModule (upval), Target (copy), Flow (copy), Surface1 (upval), Registry1 (upval), ExtraProps (copy), FFlagAmpV2WizardRateLimitedOutcomeModule (upval), FFlagAmpV2WizardTerminalOutcomeModule (upval), UseNavigationResult1 (upval), AppPage (upval), OdpEventContext1 (upval), OdpEventUniverseId1 (upval), OnEvent1 (upval), OnCompleteFunction (upval)
 				Api1.entrypoint(BuildEntrypointRequestModule(Target, Flow, Surface1, Registry1, ExtraProps)):andThen(function(Result)
-					-- upvalues: FFlagAmpV2WizardRateLimitedOutcomeModule (upval), Callback (copy), FFlagAmpV2WizardTerminalOutcomeModule (upval), UseNavigationResult1 (upval), AppPage (upval), Target (upval), Flow (upval), Surface1 (upval), OdpEventContext1 (upval), OdpEventUniverseId1 (upval), Api1 (upval), Registry1 (upval), OnEvent1 (upval), OnCompleteFunction (upval), fragmentHasEntry (upval)
+					-- upvalues: FFlagAmpV2WizardRateLimitedOutcomeModule (upval), Callback (copy), FFlagAmpV2WizardTerminalOutcomeModule (upval), UseNavigationResult1 (upval), AppPage (upval), Target (upval), Flow (upval), Surface1 (upval), OdpEventContext1 (upval), OdpEventUniverseId1 (upval), Api1 (upval), Registry1 (upval), OnEvent1 (upval), OnCompleteFunction (upval)
 					local IsRateLimited: boolean = FFlagAmpV2WizardRateLimitedOutcomeModule and Result.outcome == "RateLimited" or Result.outcome == "Error"
 					
-					if fragmentHasEntry(Result) or IsRateLimited then
+					if Result.entry ~= nil and Result.entry ~= "" or IsRateLimited then
 						UseNavigationResult1.push(AppPage.AmpV2Wizard, {
 							extraProps = {
 								initialFragment = Result,
@@ -97,6 +94,8 @@ return function(p1)
 								end
 							}
 						})
+						
+						return
 					else
 						Callback({
 							reason = "Completed",

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("MomentsCommon").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("MomentsCommon").Parent.React)
 local UserInputService = game:GetService("UserInputService")
 local UseEffectFunction = ReactModule.useEffect
 local UseStateFunction = ReactModule.useState
@@ -12,27 +9,37 @@ return function(p1)
 	UseEffectFunction(function()
 		-- upvalues: p1 (copy), UseStateResult2 (copy), UserInputService (upval)
 		if p1 then
-			local T = {}
+			local t = {}
 			
-			local function refreshFromActiveTouches() --[[ Line: 39 | Recovered 2 calls inlined by the compiler ]]
-				-- upvalues: T (copy), UseStateResult2 (upval)
+			local function _()
+				-- upvalues: t (copy), UseStateResult2 (upval)
 				local Count = 0
 				
-				for _ in T do
+				for _ in t do
 					Count += 1
 				end
 				UseStateResult2(Count >= 2)
 			end
 			
 			local TouchStartedConnection = UserInputService.TouchStarted:Connect(function(Touch)
-				-- upvalues: T (copy), UseStateResult2 (upval), refreshFromActiveTouches (copy)
-				T[Touch] = true
-				refreshFromActiveTouches()
+				-- upvalues: t (copy), UseStateResult2 (upval)
+				t[Touch] = true
+				local Count = 0
+				
+				for _ in t do
+					Count += 1
+				end
+				UseStateResult2(Count >= 2)
 			end)
 			local TouchEndedConnection = UserInputService.TouchEnded:Connect(function(Hit)
-				-- upvalues: T (copy), UseStateResult2 (upval), refreshFromActiveTouches (copy)
-				T[Hit] = nil
-				refreshFromActiveTouches()
+				-- upvalues: t (copy), UseStateResult2 (upval)
+				t[Hit] = nil
+				local Count = 0
+				
+				for _ in t do
+					Count += 1
+				end
+				UseStateResult2(Count >= 2)
 			end)
 			
 			return function()

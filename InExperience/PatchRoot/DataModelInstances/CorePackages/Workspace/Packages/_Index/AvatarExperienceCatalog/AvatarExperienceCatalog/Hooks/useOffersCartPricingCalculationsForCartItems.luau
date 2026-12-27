@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local TutilsModule = require(Parent.tutils)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ToastRoduxModule = require(Parent.ToastRodux)
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local PostCartPricingForOffersModule = require(AvatarExperienceCatalog.Api.PostCartPricingForOffers.postCartPricingForOffers)
 local UseAXCatalogStoreContextModule = require(AvatarExperienceCatalog.Context.useAXCatalogStoreContext)
 local DecodeLuauUnicodeEscapesModule = require(AvatarExperienceCatalog.Api.GetMarketplaceOffersBanner.decodeLuauUnicodeEscapes)
@@ -28,15 +24,15 @@ local function buildItemsForOffersCartPricingRequest(List)
 	-- upvalues: AXDoNotPass356FetchCartPricing (copy), Constants (copy)
 	local List1 = {}
 	
-	for _, Value in List do
-		local NoSelectedTimedOptionDays: boolean = Value.selectedTimedOptionDays == nil or Value.selectedTimedOptionDays == 0
+	for _, value in List do
+		local NoSelectedTimedOptionDays: boolean = value.selectedTimedOptionDays == nil or value.selectedTimedOptionDays == 0
 		
-		if not AXDoNotPass356FetchCartPricing or Value.itemId ~= Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then
+		if not AXDoNotPass356FetchCartPricing or value.itemId ~= Constants.AVATAR_BLOCKY_DEFAULT_BUNDLE_ID then
 			table.insert(List1, {
-				collectibleItemId = Value.collectibleItemId,
-				collectibleProductId = Value.collectibleProductId,
-				isPermanent = Value.selectedTimedOptionDays == nil or Value.selectedTimedOptionDays == 0,
-				rentalDays = if NoSelectedTimedOptionDays then nil else Value.selectedTimedOptionDays
+				collectibleItemId = value.collectibleItemId,
+				collectibleProductId = value.collectibleProductId,
+				isPermanent = value.selectedTimedOptionDays == nil or value.selectedTimedOptionDays == 0,
+				rentalDays = if NoSelectedTimedOptionDays then nil else value.selectedTimedOptionDays
 			})
 		end
 	end
@@ -45,37 +41,37 @@ end
 
 local function getOffersAvailableMap(AvailableOffers)
 	-- upvalues: DecodeLuauUnicodeEscapesModule (copy)
-	local T = {}
+	local t = {}
 	
 	if AvailableOffers ~= nil then
-		for _, AvailableOffer in AvailableOffers do
-			T[AvailableOffer.offerId] = AvailableOffer
+		for _, availableOffer in AvailableOffers do
+			t[availableOffer.offerId] = availableOffer
 			
-			if AvailableOffer.localizedDescription then
-				AvailableOffer.localizedDescription = DecodeLuauUnicodeEscapesModule(AvailableOffer.localizedDescription)
+			if availableOffer.localizedDescription then
+				availableOffer.localizedDescription = DecodeLuauUnicodeEscapesModule(availableOffer.localizedDescription)
 			end
 		end
 	end
-	return T
+	return t
 end
 
 local function calculateTotalDiscountFromSelectedOffers(Items, List): number
-	local T = {}
+	local t = {}
 	
-	for _, Value in List do
-		if Value.selected then
-			T[Value.offerId] = true
+	for _, value in List do
+		if value.selected then
+			t[value.offerId] = true
 		end
 	end
 	local NewRobuxDiscountAmount = 0
 	
-	for _, Item in Items do
-		local DiscountInformation = Item.discountInformation
+	for _, item in Items do
+		local DiscountInformation = item.discountInformation
 		
 		if DiscountInformation ~= nil and DiscountInformation.discounts ~= nil then
-			for _, Discount in DiscountInformation.discounts do
-				if T[Discount.discountCampaign] then
-					NewRobuxDiscountAmount += Discount.robuxDiscountAmount
+			for _, discount in DiscountInformation.discounts do
+				if t[discount.discountCampaign] then
+					NewRobuxDiscountAmount += discount.robuxDiscountAmount
 				end
 			end
 		end
@@ -84,43 +80,43 @@ local function calculateTotalDiscountFromSelectedOffers(Items, List): number
 end
 
 local function getDiscountedItemsFromItemsData(Items, p1)
-	local T = {}
+	local t = {}
 	
-	for _, Item in Items do
+	for _, item in Items do
 		local OfferIdsApplied = {}
 		
-		if Item.discountInformation and Item.discountInformation.discounts then
-			for _, Discount in Item.discountInformation.discounts do
-				if p1[Discount.discountCampaign] and p1[Discount.discountCampaign].selected then
-					table.insert(OfferIdsApplied, Discount.discountCampaign)
+		if item.discountInformation and item.discountInformation.discounts then
+			for _, discount in item.discountInformation.discounts do
+				if p1[discount.discountCampaign] and p1[discount.discountCampaign].selected then
+					table.insert(OfferIdsApplied, discount.discountCampaign)
 				end
 			end
 		end
-		T[Item.collectibleItemId] = {
-			collectibleItemId = Item.collectibleItemId,
-			priceInRobux = Item.priceInRobux,
-			discountInformation = Item.discountInformation,
+		t[item.collectibleItemId] = {
+			collectibleItemId = item.collectibleItemId,
+			priceInRobux = item.priceInRobux,
+			discountInformation = item.discountInformation,
 			offerIdsApplied = OfferIdsApplied
 		}
 	end
-	return T
+	return t
 end
 
 local function getAllDiscountSummaryEntries(Items, p2)
 	-- upvalues: DiscountTypeEnum (copy)
 	local List = {}
 	
-	for _, Item in Items do
-		local DiscountInformation = Item.discountInformation
+	for _, item in Items do
+		local DiscountInformation = item.discountInformation
 		
 		if DiscountInformation ~= nil and DiscountInformation.discounts ~= nil then
-			for _, Discount in DiscountInformation.discounts do
-				if p2[Discount.discountCampaign] ~= nil then
+			for _, discount in DiscountInformation.discounts do
+				if p2[discount.discountCampaign] ~= nil then
 					table.insert(List, {
 						type = DiscountTypeEnum.Uncategorized,
-						amountInRobux = Discount.robuxDiscountAmount,
-						percent = Discount.robuxDiscountPercentage,
-						localizedDiscountAttribution = Discount.localizedDiscountAttribution
+						amountInRobux = discount.robuxDiscountAmount,
+						percent = discount.robuxDiscountPercentage,
+						localizedDiscountAttribution = discount.localizedDiscountAttribution
 					})
 				end
 			end
@@ -175,6 +171,8 @@ return function(p3, p4, p5)
 					UseStateResult2_2((getDiscountedItemsFromItemsData(Result.items, OffersAvailableMap)))
 					UseStateResult2_3((calculateTotalDiscountFromSelectedOffers(Result.items, OffersAvailableMap)))
 					UseStateResult2_4((getAllDiscountSummaryEntries(Result.items, OffersAvailableMap)))
+					
+					return
 				else
 					MutedErrorFunction("marketplace-sales/v1/cart-pricing did not return items in payload")
 				end
@@ -182,6 +180,8 @@ return function(p3, p4, p5)
 				-- upvalues: UseResult (upval), UseLocalizationResult (upval)
 				UseResult(UseLocalizationResult.fetchFailed)
 			end)
+			
+			return
 		end
 	end, {
 		UseNetworkingResult, ItemsForOffersCartPricingRequest, UseSignalStateResult,

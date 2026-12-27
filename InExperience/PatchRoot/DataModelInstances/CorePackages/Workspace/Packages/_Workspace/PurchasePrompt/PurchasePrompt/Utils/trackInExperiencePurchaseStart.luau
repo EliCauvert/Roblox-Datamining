@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
 local PurchasePromptLiteModule = require(Parent.PurchasePromptLite)
 local ProductPurchaseSurface = PurchasePromptLiteModule.Enums.ProductPurchaseSurface
@@ -22,5 +19,7 @@ return function(p1)
 			page = ProductPurchaseSurface.InExperience,
 			subcategory = GetProductTypeFromRequestTypeModule(State.promptRequest.requestType)
 		})
+		
+		return
 	end
 end

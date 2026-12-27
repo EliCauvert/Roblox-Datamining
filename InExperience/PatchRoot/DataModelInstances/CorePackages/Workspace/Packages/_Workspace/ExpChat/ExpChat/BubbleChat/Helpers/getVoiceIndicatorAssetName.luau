@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+﻿local GetFFlagExpChatEnableVoiceReverseNudgeModule = require(script:FindFirstAncestor("ExpChat").Flags.GetFFlagExpChatEnableVoiceReverseNudge)
 
-local GetFFlagExpChatEnableVoiceReverseNudgeModule = require(script:FindFirstAncestor("ExpChat").Flags.GetFFlagExpChatEnableVoiceReverseNudge)
-
-return function(p1, Scale: number, Text, p2): string
+return function(p1, p2: number, Text, p3): string
 	-- upvalues: GetFFlagExpChatEnableVoiceReverseNudgeModule (copy)
 	if p1 == "Connecting" then
 		return "icons/controls/voice/" .. Text .. "_0_dark"
@@ -16,11 +13,11 @@ return function(p1, Scale: number, Text, p2): string
 	end
 	local Text1 = nil
 	if p1 == "Talking" then
-		local ScaledFlooredScale = math.floor(Scale * 5 + 0.5) * 20
-		Text1 = "icons/controls/voice/" .. Text .. "_" .. tostring(ScaledFlooredScale) .. "_light"
+		local ScaledFloored = math.floor(p2 * 5 + 0.5) * 20
+		Text1 = "icons/controls/voice/" .. Text .. "_" .. tostring(ScaledFloored) .. "_light"
 		
 		if GetFFlagExpChatEnableVoiceReverseNudgeModule() then
-			return "icons/controls/voice/" .. (if p2 then "red_" else "") .. Text .. "_" .. tostring(ScaledFlooredScale) .. "_light"
+			return "icons/controls/voice/" .. (if p3 then "red_" else "") .. Text .. "_" .. tostring(ScaledFloored) .. "_light"
 		end
 	else
 		Text1 = "icons/controls/voice/" .. Text .. "_error_light"

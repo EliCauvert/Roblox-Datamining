@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local GetDeepValueModule = require(script:FindFirstAncestor("AppChat").Utils.getDeepValue)
+﻿local GetDeepValueModule = require(script:FindFirstAncestor("AppChat").Utils.getDeepValue)
 
 return function(p1)
 	-- upvalues: GetDeepValueModule (copy)
@@ -9,9 +6,9 @@ return function(p1)
 	local Values = GetDeepValueModule(p1, "values")
 	local v1 = nil
 	
-	for _, Key in pairs(Keys) do
-		if Values[Key] and Values[Key].previousMessageId == nil then
-			v1 = Key
+	for _, key in pairs(Keys) do
+		if Values[key] and Values[key].previousMessageId == nil then
+			v1 = key
 			
 			return v1
 		end

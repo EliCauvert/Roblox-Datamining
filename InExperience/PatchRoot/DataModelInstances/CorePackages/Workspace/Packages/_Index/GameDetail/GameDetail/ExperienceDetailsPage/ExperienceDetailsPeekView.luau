@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.0ms ]]
-
-local GameDetail = script:FindFirstAncestor("GameDetail")
+﻿local GameDetail = script:FindFirstAncestor("GameDetail")
 local Parent = GameDetail.Parent
 local FFlagSduiEdpRenderStartedModule = require(GameDetail.Flags.FFlagSduiEdpRenderStarted)
 local ExperienceDetailsPageUtilsModule = require(script.Parent.ExperienceDetailsPageUtils)
@@ -17,10 +14,9 @@ local ExperienceDetailsFallbackFeedModule = require(script.Parent.Fallback.Exper
 local SetTabBarVisibleFunction = require(Parent.AppTabBarRodux).Actions.SetTabBarVisible
 local GameDetailsPeekViewEventsFunction = require(Parent.DiscoveryAnalytics).Events.gameDetailsPeekViewEvents
 local _ = require(Parent.Navigation)
-local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local PeekViewModule = require(Parent.PeekView)
-local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local PeekViewWithTopBar = PeekViewModule.PeekViewWithTopBar
 local PeekViewState = PeekViewModule.PeekViewState
@@ -214,87 +210,83 @@ return ReactModule.memo(function(PageProps)
 		TilePositionIndex, UseSelectorResult, UseResult1
 	})
 	
-	if UniverseId == nil then
-		return nil
-	else
-		return ReactModule.createElement(PeekViewWithTopBar, {
-			topBarHeight = UseTopBarHeightResult,
-			bottomDockedContainerHeight = UseStateResult,
-			fullViewContentHeight = UDim.new(1, -UseTopBarHeightResult),
-			briefViewContentHeight = _UDim,
-			onViewStateChanged = UseResult3,
-			viewChangedEventMeta = {
-				universeId = UniverseId,
-				source = AnalyticsSource,
-				index = TilePositionIndex
-			},
-			mountAsFullView = IsUseSelectorResultMatch,
-			mountAnimation = IsUseSelectorResultMatch1,
-			scrollingFrameRef = UseRefResult,
-			topBarSlot = ReactModule.createElement(PeekViewTopBarModule, { pageProps = PageProps, onClose = UseResult1 }),
-			contentSlot = ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				ref = if FFlagSduiContainerQueries then UsePublishContainerWidthResult else nil,
-				Size = UDim2.new(1, 0, 1, 0),
-				AutomaticSize = Enum.AutomaticSize.Y
-			}, {
-				Content = ReactModule.createElement(SduiPageEntryPoint, {
-					includeNavigationHeaderBar = false,
-					snackbarPortalLayoutOrder = 2147483647,
-					appPage = AppPage.GameDetail,
-					configKey = ExperienceDetailsPageKeyModule,
-					identifier = if FFlagSduiPageEntryUseSharedHooks then ExperienceDetailsPageConstantsModule.EDP_FEED_IDENTIFIER else ExperienceDetailsPageUtilsModule.getResolvedIdentifier(ExperienceDetailsPageKeyModule, ExperienceDetailsPageConstantsModule.EDP_FEED_IDENTIFIER_SUFFIX),
-					pageTimer = UseMemoResult,
-					backgroundStyle = UseTokensResult.Color.Surface.Surface_100,
-					scrollingFrameRef = UseRefResult,
-					contentTag = CompositionTags.ContentRegion.Body,
-					loadingSlot = ReactModule.createElement(ExperienceDetailsFallbackFeedModule.Skeleton, {
-						isSmallScreen = true,
-						launchSource = "LuaGameCard",
-						universeId = UniverseId
-					}),
-					errorSlot = ReactModule.createElement(ExperienceDetailsFallbackFeedModule.Error, {
-						isSmallScreen = true,
-						launchSource = "LuaGameCard",
-						universeId = UniverseId,
-						refresh = UseResult2,
-						referralSource = ReferralSourceFromPropsOrNavigationParams,
-						experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
-						placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
-					})
-				})
-			}),
-			bottomBarSlot = if FFlagSduiEdpPersistentActionBarPlayButton then ReactModule.createElement(ExperienceDetailsPersistentActionBarModule, {
-				launchSource = "LuaGameCard",
-				universeId = UniverseId,
-				configKey = ExperienceDetailsPageKeyModule,
-				loadTimer = UseMemoResult,
-				referralSource = ReferralSourceFromPropsOrNavigationParams,
-				experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
-				placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams,
-				onAbsoluteSizeChange = UseResult
-			}) else ReactModule.createElement(SduiFeatureEntryPoint, {
+	return if UniverseId == nil then nil else ReactModule.createElement(PeekViewWithTopBar, {
+		topBarHeight = UseTopBarHeightResult,
+		bottomDockedContainerHeight = UseStateResult,
+		fullViewContentHeight = UDim.new(1, -UseTopBarHeightResult),
+		briefViewContentHeight = _UDim,
+		onViewStateChanged = UseResult3,
+		viewChangedEventMeta = {
+			universeId = UniverseId,
+			source = AnalyticsSource,
+			index = TilePositionIndex
+		},
+		mountAsFullView = IsUseSelectorResultMatch,
+		mountAnimation = IsUseSelectorResultMatch1,
+		scrollingFrameRef = UseRefResult,
+		topBarSlot = ReactModule.createElement(PeekViewTopBarModule, { pageProps = PageProps, onClose = UseResult1 }),
+		contentSlot = ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			ref = if FFlagSduiContainerQueries then UsePublishContainerWidthResult else nil,
+			Size = UDim2.new(1, 0, 1, 0),
+			AutomaticSize = Enum.AutomaticSize.Y
+		}, {
+			Content = ReactModule.createElement(SduiPageEntryPoint, {
+				includeNavigationHeaderBar = false,
+				snackbarPortalLayoutOrder = 2147483647,
 				appPage = AppPage.GameDetail,
 				configKey = ExperienceDetailsPageKeyModule,
-				identifier = ExperienceDetailsPageConstantsModule.EDP_ACTION_BAR_IDENTIFIER,
-				loadTimer = UseMemoResult,
-				AutomaticSize = Enum.AutomaticSize.XY,
-				onAbsoluteSizeChange = UseResult,
-				loadingSlot = ReactModule.createElement(ExperienceDetailsFallbackActionBarModule.Skeleton, {
+				identifier = if FFlagSduiPageEntryUseSharedHooks then ExperienceDetailsPageConstantsModule.EDP_FEED_IDENTIFIER else ExperienceDetailsPageUtilsModule.getResolvedIdentifier(ExperienceDetailsPageKeyModule, ExperienceDetailsPageConstantsModule.EDP_FEED_IDENTIFIER_SUFFIX),
+				pageTimer = UseMemoResult,
+				backgroundStyle = UseTokensResult.Color.Surface.Surface_100,
+				scrollingFrameRef = UseRefResult,
+				contentTag = CompositionTags.ContentRegion.Body,
+				loadingSlot = ReactModule.createElement(ExperienceDetailsFallbackFeedModule.Skeleton, {
+					isSmallScreen = true,
 					launchSource = "LuaGameCard",
-					universeId = UniverseId,
-					referralSource = ReferralSourceFromPropsOrNavigationParams,
-					experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
-					placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
+					universeId = UniverseId
 				}),
-				errorSlot = ReactModule.createElement(ExperienceDetailsFallbackActionBarModule.Error, {
+				errorSlot = ReactModule.createElement(ExperienceDetailsFallbackFeedModule.Error, {
+					isSmallScreen = true,
 					launchSource = "LuaGameCard",
 					universeId = UniverseId,
+					refresh = UseResult2,
 					referralSource = ReferralSourceFromPropsOrNavigationParams,
 					experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
 					placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
 				})
 			})
+		}),
+		bottomBarSlot = if FFlagSduiEdpPersistentActionBarPlayButton then ReactModule.createElement(ExperienceDetailsPersistentActionBarModule, {
+			launchSource = "LuaGameCard",
+			universeId = UniverseId,
+			configKey = ExperienceDetailsPageKeyModule,
+			loadTimer = UseMemoResult,
+			referralSource = ReferralSourceFromPropsOrNavigationParams,
+			experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
+			placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams,
+			onAbsoluteSizeChange = UseResult
+		}) else ReactModule.createElement(SduiFeatureEntryPoint, {
+			appPage = AppPage.GameDetail,
+			configKey = ExperienceDetailsPageKeyModule,
+			identifier = ExperienceDetailsPageConstantsModule.EDP_ACTION_BAR_IDENTIFIER,
+			loadTimer = UseMemoResult,
+			AutomaticSize = Enum.AutomaticSize.XY,
+			onAbsoluteSizeChange = UseResult,
+			loadingSlot = ReactModule.createElement(ExperienceDetailsFallbackActionBarModule.Skeleton, {
+				launchSource = "LuaGameCard",
+				universeId = UniverseId,
+				referralSource = ReferralSourceFromPropsOrNavigationParams,
+				experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
+				placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
+			}),
+			errorSlot = ReactModule.createElement(ExperienceDetailsFallbackActionBarModule.Error, {
+				launchSource = "LuaGameCard",
+				universeId = UniverseId,
+				referralSource = ReferralSourceFromPropsOrNavigationParams,
+				experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
+				placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
+			})
 		})
-	end
+	})
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceInspectAndBuy").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceInspectAndBuy").Parent
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local TutilsModule = require(Parent.tutils)
 local Players = game:GetService("Players")

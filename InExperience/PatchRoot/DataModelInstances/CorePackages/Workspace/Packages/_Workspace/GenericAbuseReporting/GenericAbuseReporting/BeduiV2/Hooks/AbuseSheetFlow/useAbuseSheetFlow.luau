@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.1ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local DashModule = require(Parent.Dash)
 local _ = require(Parent.LuauPolyfill)
@@ -78,15 +75,11 @@ return function(p1, p2)
 	end, { UseReducerResult })
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ResolveArConfigFunction (upval), UseMemoResult1 (copy)
-		if p1 then
-			return ResolveArConfigFunction(p1, {
-				attribute = p1.attributes,
-				resources = p1.resources or {},
-				store = UseMemoResult1
-			})
-		else
-			return nil
-		end
+		return if p1 then ResolveArConfigFunction(p1, {
+			attribute = p1.attributes,
+			resources = p1.resources or {},
+			store = UseMemoResult1
+		}) else nil
 	end, { p1, UseMemoResult1 })
 	local UseRefResult = ReactModule.useRef(true)
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -97,7 +90,7 @@ return function(p1, p2)
 	local UseRefResult3 = ReactModule.useRef(UseReducerResult.submissionState)
 	UseRefResult3.current = UseReducerResult.submissionState
 	
-	local function setPendingInlineAlert(p3) --[[ Line: 223 | Recovered 4 calls inlined by the compiler ]]
+	local function _(p3)
 		-- upvalues: p2 (copy)
 		if p2.inlineAlertController then
 			p2.inlineAlertController.setInlineAlert(p3)
@@ -111,11 +104,13 @@ return function(p1, p2)
 			if None.current == "started" then
 				None.current = "completed"
 				UseRefResult2.current(if UseRefResult3.current == "completed" then { sub_event_type = TelemetryEventType.ReportCompleted } else { sub_event_type = TelemetryEventType.ReportAbandoned })
+				
+				return
 			end
 		end
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), UseRefResult (copy), GetNewRunIdFunction (upval), UseReducerResult2 (copy), UseMemoResult (copy), UseRefResult1 (copy), IsOnFirstAction (copy), UseAbuseSheetAnalyticsResult (copy), TelemetryEventType (upval), None (copy), setPendingInlineAlert (copy)
+		-- upvalues: p2 (copy), UseRefResult (copy), GetNewRunIdFunction (upval), UseReducerResult2 (copy), UseMemoResult (copy), UseRefResult1 (copy), IsOnFirstAction (copy), UseAbuseSheetAnalyticsResult (copy), TelemetryEventType (upval), None (copy)
 		if p2.open and not UseRefResult.current then
 			UseReducerResult2({
 				type = "reset",
@@ -125,7 +120,10 @@ return function(p1, p2)
 					startNodeId = UseMemoResult
 				}
 			})
-			setPendingInlineAlert(nil)
+			
+			if p2.inlineAlertController then
+				p2.inlineAlertController.setInlineAlert(nil)
+			end
 			UseRefResult1.current = false
 		end
 		UseRefResult.current = false
@@ -151,6 +149,8 @@ return function(p1, p2)
 					startNodeId = UseMemoResult
 				}
 			})
+			
+			return
 		end
 	end, { p1, UseMemoResult })
 	local LastResult = DashModule.last(UseReducerResult.stack)
@@ -233,14 +233,14 @@ return function(p1, p2)
 		end
 	end
 	
-	local function handleClose() --[[ Line: 394 | Recovered 3 calls inlined by the compiler ]]
+	local function handleClose()
 		-- upvalues: notifyFinish (copy), p2 (copy)
 		notifyFinish()
 		p2.onClose()
 	end
 	
 	local function reset(InlineAlert)
-		-- upvalues: GetNewRunIdFunction (upval), UseReducerResult2 (copy), UseMemoResult (copy), p2 (copy), None (copy), setPendingInlineAlert (copy)
+		-- upvalues: GetNewRunIdFunction (upval), UseReducerResult2 (copy), UseMemoResult (copy), p2 (copy), None (copy)
 		UseReducerResult2({
 			type = "reset",
 			payload = {
@@ -249,12 +249,15 @@ return function(p1, p2)
 				startNodeId = UseMemoResult
 			}
 		})
-		setPendingInlineAlert(InlineAlert)
+		
+		if p2.inlineAlertController then
+			p2.inlineAlertController.setInlineAlert(InlineAlert)
+		end
 		None.current = "none"
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult2 (copy), Node (copy), UseReducerResult (copy), DashModule (upval), p2 (copy), UseReducerResult2 (copy), UseRefResult2 (copy), TelemetryEventType (upval), LinkOpenedSource (upval), UseOpenLinkModuleResult (copy), notifyFinish (copy), reset (copy), FFlagAbuseReportSubmissionTargetV4 (upval), getSubmissionTargetTelemetry (upval), SendReportModule (upval), UseRoactServiceResult (copy), PromiseModule (upval), AbuseVectorModule (upval), UseAbuseSheetAnalyticsResult (copy), SubmitSource (upval), UseRefResult3 (copy), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), handleClose (copy)
+		-- upvalues: UseMemoResult2 (copy), Node (copy), UseReducerResult (copy), DashModule (upval), p2 (copy), UseReducerResult2 (copy), UseRefResult2 (copy), TelemetryEventType (upval), LinkOpenedSource (upval), UseOpenLinkModuleResult (copy), notifyFinish (copy), reset (copy), FFlagAbuseReportSubmissionTargetV4 (upval), getSubmissionTargetTelemetry (upval), SendReportModule (upval), UseRoactServiceResult (copy), PromiseModule (upval), AbuseVectorModule (upval), UseAbuseSheetAnalyticsResult (copy), SubmitSource (upval), UseRefResult3 (copy), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval)
 		if not UseMemoResult2 or not Node then return end
 		if UseReducerResult.navigationState ~= "gotoNext" and UseReducerResult.navigationState ~= "gotoFailure" then return end
 		local LastResult = DashModule.last(UseReducerResult.stack)
@@ -272,7 +275,7 @@ return function(p1, p2)
 			return
 		end
 		local function handleNextSimple(NodeId)
-			-- upvalues: p2 (upval), UseReducerResult2 (upval), UseRefResult2 (upval), TelemetryEventType (upval), LinkOpenedSource (upval), UseOpenLinkModuleResult (upval), notifyFinish (upval), reset (upval), handleClose (upval)
+			-- upvalues: p2 (upval), UseReducerResult2 (upval), UseRefResult2 (upval), TelemetryEventType (upval), LinkOpenedSource (upval), UseOpenLinkModuleResult (upval), notifyFinish (upval), reset (upval)
 			if not NodeId then
 				warn("handleNextSimple called with nil next value")
 				p2.onClose()
@@ -290,6 +293,8 @@ return function(p1, p2)
 				
 				if p2.inlineAlertController then
 					p2.inlineAlertController.setInlineAlert(nil)
+					
+					return
 				end
 			elseif type(NodeId) == "table" and NodeId.type == "goto" then
 				if NodeId.replace then
@@ -300,6 +305,8 @@ return function(p1, p2)
 					
 					if p2.inlineAlertController then
 						p2.inlineAlertController.setInlineAlert(InlineAlert)
+						
+						return
 					end
 				else
 					UseReducerResult2({
@@ -309,6 +316,8 @@ return function(p1, p2)
 					
 					if p2.inlineAlertController then
 						p2.inlineAlertController.setInlineAlert(nil)
+						
+						return
 					end
 				end
 			elseif type(NodeId) == "table" and NodeId.type == "link" then
@@ -317,10 +326,14 @@ return function(p1, p2)
 					link_detail = { href = NodeId.href, source = LinkOpenedSource.NextAction }
 				})
 				UseOpenLinkModuleResult("", NodeId.href)
-				handleClose()
+				notifyFinish()
+				p2.onClose()
+				
+				return
 			else
 				if type(NodeId) == "table" and NodeId.type == "close" then
-					handleClose()
+					notifyFinish()
+					p2.onClose()
 					
 					return
 				end
@@ -331,7 +344,8 @@ return function(p1, p2)
 					return
 				end
 				warn(`Unknown next type: {typeof(NodeId)}, value: {NodeId}`)
-				handleClose()
+				notifyFinish()
+				p2.onClose()
 			end
 		end
 		
@@ -440,13 +454,16 @@ return function(p1, p2)
 	local Inverted: boolean = #UseReducerResult.stack > 1 and not (UseReducerResult.submissionState == "completed")
 	
 	local function goBack()
-		-- upvalues: UseMemoResult2 (copy), Node (copy), LastResult (copy), Inverted (copy), UseReducerResult2 (copy), p2 (copy), UseAbuseSheetAnalyticsResult (copy), TelemetryEventType (upval), setPendingInlineAlert (copy)
+		-- upvalues: UseMemoResult2 (copy), Node (copy), LastResult (copy), Inverted (copy), UseReducerResult2 (copy), p2 (copy), UseAbuseSheetAnalyticsResult (copy), TelemetryEventType (upval)
 		if not UseMemoResult2 or not Node or not LastResult then return end
 		local UnixTimestampMillis = DateTime.now().UnixTimestampMillis
 		
 		if Inverted then
 			UseReducerResult2({ type = "goBack" })
-			setPendingInlineAlert(nil)
+			
+			if p2.inlineAlertController then
+				p2.inlineAlertController.setInlineAlert(nil)
+			end
 			UseAbuseSheetAnalyticsResult({
 				sub_event_type = TelemetryEventType.NodeDone,
 				node_done_detail = {
@@ -505,12 +522,16 @@ return function(p1, p2)
 					node_duration = UnixTimestampMillis - LastResult.enterTime
 				}
 			})
+			
+			return
 		end
 	end
 	
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p2 (copy), setPendingInlineAlert (copy)
-		setPendingInlineAlert(nil)
+		-- upvalues: p2 (copy)
+		if p2.inlineAlertController then
+			p2.inlineAlertController.setInlineAlert(nil)
+		end
 	end, {})
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: UseAbuseSheetAnalyticsResult (copy)

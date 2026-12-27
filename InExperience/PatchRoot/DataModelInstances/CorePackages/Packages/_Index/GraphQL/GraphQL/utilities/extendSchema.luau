@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Error1 = LuauPolyfillModule.Error
@@ -55,8 +52,8 @@ local GraphQLEnumType = DefinitionModule.GraphQLEnumType
 local GraphQLInputObjectType = DefinitionModule.GraphQLInputObjectType
 local ValueFromASTFunction = require(script.Parent.valueFromAST).valueFromAST
 local v1 = nil
-local Callback = nil
 local Callback1 = nil
+local Callback = nil
 
 local function extendSchema(p1, p2, p3)
 	-- upvalues: AssertSchemaFunction (copy), DevAssertFunction (copy), Kind (copy), AssertValidSDLExtensionFunction (copy), GraphQLSchema (copy)
@@ -73,27 +70,26 @@ local function extendSchema(p1, p2, p3)
 end
 
 function extendSchemaImpl(p1, p2, p3)
-	-- upvalues: Map (copy), Kind (copy), IsTypeDefinitionNodeFunction (copy), IsTypeExtensionNodeFunction (copy), Array (copy), IsListTypeFunction (copy), GraphQLList (copy), IsNonNullTypeFunction (copy), GraphQLNonNull (copy), GraphQLDirective (copy), Object (copy), MapValueOrderedFunction (copy), CoerceToMapFunction (copy), IsIntrospectionTypeFunction (copy), IsSpecifiedScalarTypeFunction (copy), IsScalarTypeFunction (copy), IsObjectTypeFunction (copy), IsInterfaceTypeFunction (copy), IsUnionTypeFunction (copy), IsEnumTypeFunction (copy), IsInputObjectTypeFunction (copy), InspectFunction (copy), GraphQLInputObjectType (copy), GraphQLEnumType (copy), Callback1 (ref), GraphQLScalarType (copy), GraphQLObjectType (copy), GraphQLInterfaceType (copy), GraphQLUnionType (copy), v1 (ref), Error1 (copy), Callback (ref), ValueFromASTFunction (copy)
+	-- upvalues: Map (copy), Kind (copy), IsTypeDefinitionNodeFunction (copy), IsTypeExtensionNodeFunction (copy), Array (copy), IsListTypeFunction (copy), GraphQLList (copy), IsNonNullTypeFunction (copy), GraphQLNonNull (copy), GraphQLDirective (copy), Object (copy), MapValueOrderedFunction (copy), CoerceToMapFunction (copy), IsIntrospectionTypeFunction (copy), IsSpecifiedScalarTypeFunction (copy), IsScalarTypeFunction (copy), IsObjectTypeFunction (copy), IsInterfaceTypeFunction (copy), IsUnionTypeFunction (copy), IsEnumTypeFunction (copy), IsInputObjectTypeFunction (copy), InspectFunction (copy), GraphQLInputObjectType (copy), GraphQLEnumType (copy), Callback (ref), GraphQLScalarType (copy), GraphQLObjectType (copy), GraphQLInterfaceType (copy), GraphQLUnionType (copy), v1 (ref), Error1 (copy), Callback1 (ref), ValueFromASTFunction (copy)
 	local List = {}
 	local NewMap = Map.new()
 	local List1 = {}
 	local v2 = nil
 	local List2 = {}
 	
-	for _, Definition in ipairs(p2.definitions) do
-		if Definition.kind == Kind.SCHEMA_DEFINITION then
-			v2 = Definition
-		elseif Definition.kind == Kind.SCHEMA_EXTENSION then
-			table.insert(List2, Definition)
-		elseif IsTypeDefinitionNodeFunction(Definition) then
-			table.insert(List, Definition)
-		elseif IsTypeExtensionNodeFunction(Definition) then
-			local Value = Definition.name.value
+	for _, definition in ipairs(p2.definitions) do
+		if definition.kind == Kind.SCHEMA_DEFINITION then
+			v2 = definition
+		elseif definition.kind == Kind.SCHEMA_EXTENSION then
+			table.insert(List2, definition)
+		elseif IsTypeDefinitionNodeFunction(definition) then
+			table.insert(List, definition)
+		elseif IsTypeExtensionNodeFunction(definition) then
+			local Value = definition.name.value
 			local GetResult = NewMap:get(Value)
-			local ConcatResult = if GetResult then Array.concat(GetResult, { Definition }) else { Definition }
-			NewMap:set(Value, ConcatResult)
-		elseif Definition.kind == Kind.DIRECTIVE_DEFINITION then
-			table.insert(List1, Definition)
+			NewMap:set(Value, if GetResult then Array.concat(GetResult, { definition }) else { definition })
+		elseif definition.kind == Kind.DIRECTIVE_DEFINITION then
+			table.insert(List1, definition)
 		end
 	end
 	if #NewMap:keys() == 0 and #List == 0 and #List1 == 0 and #List2 == 0 and v2 == nil then
@@ -103,29 +99,23 @@ function extendSchemaImpl(p1, p2, p3)
 	local Callback4 = nil
 	local ExtendArg = nil
 	local ExtendField = nil
-	local Callback5 = nil
 	local Callback3 = nil
 	local Callback6 = nil
 	local Callback7 = nil
 	local Callback8 = nil
+	local Callback9 = nil
+	local Callback2 = nil
 	local Callback10 = nil
 	local Callback11 = nil
-	local Callback12 = nil
 	local Callback13 = nil
-	local Callback15 = nil
-	local Callback2 = nil
-	local Callback9 = nil
+	local Callback12 = nil
 	local Callback14 = nil
+	local Callback15 = nil
+	local Callback5 = nil
 	
 	local function replaceType(Type)
 		-- upvalues: IsListTypeFunction (upval), GraphQLList (upval), replaceType (copy), IsNonNullTypeFunction (upval), GraphQLNonNull (upval), Callback4 (ref)
-		if IsListTypeFunction(Type) then
-			return GraphQLList.new(replaceType(Type.ofType))
-		elseif IsNonNullTypeFunction(Type) then
-			return GraphQLNonNull.new(replaceType(Type.ofType))
-		else
-			return Callback4(Type)
-		end
+		return if IsListTypeFunction(Type) then GraphQLList.new(replaceType(Type.ofType)) elseif IsNonNullTypeFunction(Type) then GraphQLNonNull.new(replaceType(Type.ofType)) else Callback4(Type)
 	end
 	
 	Callback4 = function(Mutation)
@@ -143,62 +133,62 @@ function extendSchemaImpl(p1, p2, p3)
 	end
 	
 	local function extendNamedType(p4)
-		-- upvalues: IsIntrospectionTypeFunction (upval), IsSpecifiedScalarTypeFunction (upval), IsScalarTypeFunction (upval), Callback5 (ref), IsObjectTypeFunction (upval), Callback3 (ref), IsInterfaceTypeFunction (upval), Callback6 (ref), IsUnionTypeFunction (upval), Callback7 (ref), IsEnumTypeFunction (upval), Callback8 (ref), IsInputObjectTypeFunction (upval), Callback10 (ref), InspectFunction (upval)
+		-- upvalues: IsIntrospectionTypeFunction (upval), IsSpecifiedScalarTypeFunction (upval), IsScalarTypeFunction (upval), Callback3 (ref), IsObjectTypeFunction (upval), Callback6 (ref), IsInterfaceTypeFunction (upval), Callback7 (ref), IsUnionTypeFunction (upval), Callback8 (ref), IsEnumTypeFunction (upval), Callback9 (ref), IsInputObjectTypeFunction (upval), Callback2 (ref), InspectFunction (upval)
 		if IsIntrospectionTypeFunction(p4) or IsSpecifiedScalarTypeFunction(p4) then
 			return p4
 		elseif IsScalarTypeFunction(p4) then
-			return Callback5(p4)
-		elseif IsObjectTypeFunction(p4) then
 			return Callback3(p4)
-		elseif IsInterfaceTypeFunction(p4) then
+		elseif IsObjectTypeFunction(p4) then
 			return Callback6(p4)
-		elseif IsUnionTypeFunction(p4) then
+		elseif IsInterfaceTypeFunction(p4) then
 			return Callback7(p4)
-		elseif IsEnumTypeFunction(p4) then
+		elseif IsUnionTypeFunction(p4) then
 			return Callback8(p4)
+		elseif IsEnumTypeFunction(p4) then
+			return Callback9(p4)
 		elseif IsInputObjectTypeFunction(p4) then
-			return Callback10(p4)
+			return Callback2(p4)
 		else
 			assert(false, "Unexpected type: " .. InspectFunction(p4))
 		end
 	end
 	
-	Callback10 = function(p4)
-		-- upvalues: NewMap (copy), GraphQLInputObjectType (upval), Object (upval), Map (upval), Array (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), replaceType (copy), Callback11 (ref)
+	Callback2 = function(p4)
+		-- upvalues: NewMap (copy), GraphQLInputObjectType (upval), Object (upval), Map (upval), Array (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), replaceType (copy), Callback10 (ref)
 		local Config = p4:toConfig()
 		local New = NewMap[Config.name] or {}
 		
 		return GraphQLInputObjectType.new(Object.assign({}, Config, {
 			fields = function()
-				-- upvalues: Map (upval), Array (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), Config (copy), Object (upval), replaceType (upval), Callback11 (upval), New (copy)
+				-- upvalues: Map (upval), Array (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), Config (copy), Object (upval), replaceType (upval), Callback10 (upval), New (copy)
 				return Map.new(Array.concat(MapValueOrderedFunction(CoerceToMapFunction(Config.fields), function(p5)
 					-- upvalues: Object (upval), replaceType (upval)
 					return Object.assign({}, p5, { type = replaceType(p5.type) })
-				end):entries(), Callback11(New):entries()))
+				end):entries(), Callback10(New):entries()))
 			end,
 			extensionASTNodes = Array.concat(Config.extensionASTNodes, New)
 		}))
 	end
 	
-	Callback8 = function(p4)
-		-- upvalues: NewMap (copy), GraphQLEnumType (upval), Object (upval), Map (upval), Array (upval), Callback12 (ref)
+	Callback9 = function(p4)
+		-- upvalues: NewMap (copy), GraphQLEnumType (upval), Object (upval), Map (upval), Array (upval), Callback11 (ref)
 		local Config = p4:toConfig()
 		local GetResult = NewMap:get(p4.name) or {}
 		
 		return GraphQLEnumType.new(Object.assign({}, Config, {
-			values = Map.new(Array.concat(Config.values:entries(), Callback12(GetResult):entries())),
+			values = Map.new(Array.concat(Config.values:entries(), Callback11(GetResult):entries())),
 			extensionASTNodes = Array.concat(Config.extensionASTNodes, GetResult)
 		}))
 	end
 	
-	Callback5 = function(p4)
-		-- upvalues: NewMap (copy), Callback1 (upval), GraphQLScalarType (upval), Object (upval), Array (upval)
+	Callback3 = function(p4)
+		-- upvalues: NewMap (copy), Callback (upval), GraphQLScalarType (upval), Object (upval), Array (upval)
 		local Config = p4:toConfig()
 		local GetResult = NewMap:get(Config.name) or {}
 		local SpecifiedByUrl = Config.specifiedByUrl
 		
-		for _, Value in ipairs(GetResult) do
-			SpecifiedByUrl = Callback1(Value) or SpecifiedByUrl
+		for _, value in ipairs(GetResult) do
+			SpecifiedByUrl = Callback(value) or SpecifiedByUrl
 		end
 		return GraphQLScalarType.new(Object.assign({}, Config, {
 			specifiedByUrl = SpecifiedByUrl,
@@ -206,8 +196,8 @@ function extendSchemaImpl(p1, p2, p3)
 		}))
 	end
 	
-	Callback3 = function(p5)
-		-- upvalues: NewMap (copy), GraphQLObjectType (upval), Object (upval), Array (upval), Callback4 (ref), Callback13 (ref), Map (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), ExtendField (ref), Callback14 (ref)
+	Callback6 = function(p5)
+		-- upvalues: NewMap (copy), GraphQLObjectType (upval), Object (upval), Array (upval), Callback4 (ref), Callback13 (ref), Map (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), ExtendField (ref), Callback5 (ref)
 		local Config = p5:toConfig()
 		local GetResult = NewMap:get(Config.name) or {}
 		
@@ -217,15 +207,15 @@ function extendSchemaImpl(p1, p2, p3)
 				return Array.concat(Array.map(p5:getInterfaces(), Callback4), Callback13(GetResult))
 			end,
 			fields = function()
-				-- upvalues: Map (upval), Array (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), Config (copy), ExtendField (upval), Callback14 (upval), GetResult (copy)
-				return Map.new(Array.concat(MapValueOrderedFunction(CoerceToMapFunction(Config.fields), ExtendField):entries(), Callback14(GetResult):entries()))
+				-- upvalues: Map (upval), Array (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), Config (copy), ExtendField (upval), Callback5 (upval), GetResult (copy)
+				return Map.new(Array.concat(MapValueOrderedFunction(CoerceToMapFunction(Config.fields), ExtendField):entries(), Callback5(GetResult):entries()))
 			end,
 			extensionASTNodes = Array.concat(Config.extensionASTNodes, GetResult)
 		}))
 	end
 	
-	Callback6 = function(p5)
-		-- upvalues: NewMap (copy), GraphQLInterfaceType (upval), Object (upval), Array (upval), Callback4 (ref), Callback13 (ref), Map (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), ExtendField (ref), Callback14 (ref)
+	Callback7 = function(p5)
+		-- upvalues: NewMap (copy), GraphQLInterfaceType (upval), Object (upval), Array (upval), Callback4 (ref), Callback13 (ref), Map (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), ExtendField (ref), Callback5 (ref)
 		local Config = p5:toConfig()
 		local GetResult = NewMap:get(Config.name) or {}
 		
@@ -235,22 +225,22 @@ function extendSchemaImpl(p1, p2, p3)
 				return Array.concat(Array.map(p5:getInterfaces(), Callback4), Callback13(GetResult))
 			end,
 			fields = function()
-				-- upvalues: Map (upval), Array (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), Config (copy), ExtendField (upval), Callback14 (upval), GetResult (copy)
-				return Map.new(Array.concat(MapValueOrderedFunction(CoerceToMapFunction(Config.fields), ExtendField):entries(), Callback14(GetResult):entries()))
+				-- upvalues: Map (upval), Array (upval), MapValueOrderedFunction (upval), CoerceToMapFunction (upval), Config (copy), ExtendField (upval), Callback5 (upval), GetResult (copy)
+				return Map.new(Array.concat(MapValueOrderedFunction(CoerceToMapFunction(Config.fields), ExtendField):entries(), Callback5(GetResult):entries()))
 			end,
 			extensionASTNodes = Array.concat(Config.extensionASTNodes, GetResult)
 		}))
 	end
 	
-	Callback7 = function(p5)
-		-- upvalues: NewMap (copy), GraphQLUnionType (upval), Object (upval), Array (upval), Callback4 (ref), Callback15 (ref)
+	Callback8 = function(p5)
+		-- upvalues: NewMap (copy), GraphQLUnionType (upval), Object (upval), Array (upval), Callback4 (ref), Callback12 (ref)
 		local Config = p5:toConfig()
 		local GetResult = NewMap:get(Config.name) or {}
 		
 		return GraphQLUnionType.new(Object.assign({}, Config, {
 			types = function()
-				-- upvalues: Array (upval), p5 (copy), Callback4 (upval), Callback15 (upval), GetResult (copy)
-				return Array.concat(Array.map(p5:getTypes(), Callback4), Callback15(GetResult))
+				-- upvalues: Array (upval), p5 (copy), Callback4 (upval), Callback12 (upval), GetResult (copy)
+				return Array.concat(Array.map(p5:getTypes(), Callback4), Callback12(GetResult))
 			end,
 			extensionASTNodes = Array.concat(Config.extensionASTNodes, GetResult)
 		}))
@@ -270,18 +260,19 @@ function extendSchemaImpl(p1, p2, p3)
 	end
 	
 	local function getOperationTypes(List)
-		-- upvalues: Callback2 (ref)
-		local T = {}
+		-- upvalues: Callback14 (ref)
+		local t = {}
 		
-		for _, Value in ipairs(List) do
-			for _, Value1 in ipairs(Value.operationTypes or {}) do
-				T[Value1.operation] = Callback2(Value1.type)
+		for _, value in ipairs(List) do
+			local OperationTypes = value.operationTypes or {}
+			for _, operationType in ipairs(OperationTypes) do
+				t[operationType.operation] = Callback14(operationType.type)
 			end
 		end
-		return T
+		return t
 	end
 	
-	Callback2 = function(Type)
+	Callback14 = function(Type)
 		-- upvalues: v1 (upval), NewMap1 (copy), Error1 (upval)
 		local Value = Type.name.value
 		local v3 = v1[Value] or NewMap1[Value]
@@ -293,18 +284,12 @@ function extendSchemaImpl(p1, p2, p3)
 	end
 	
 	local function getWrappedType(Type)
-		-- upvalues: Kind (upval), GraphQLList (upval), getWrappedType (copy), GraphQLNonNull (upval), Callback2 (ref)
-		if Type.kind == Kind.LIST_TYPE then
-			return GraphQLList.new(getWrappedType(Type.type))
-		elseif Type.kind == Kind.NON_NULL_TYPE then
-			return GraphQLNonNull.new(getWrappedType(Type.type))
-		else
-			return Callback2(Type)
-		end
+		-- upvalues: Kind (upval), GraphQLList (upval), getWrappedType (copy), GraphQLNonNull (upval), Callback14 (ref)
+		return if Type.kind == Kind.LIST_TYPE then GraphQLList.new(getWrappedType(Type.type)) elseif Type.kind == Kind.NON_NULL_TYPE then GraphQLNonNull.new(getWrappedType(Type.type)) else Callback14(Type)
 	end
 	
 	local function buildDirective(AstNode)
-		-- upvalues: Array (upval), GraphQLDirective (upval), Callback9 (ref)
+		-- upvalues: Array (upval), GraphQLDirective (upval), Callback15 (ref)
 		return GraphQLDirective.new({
 			name = AstNode.name.value,
 			description = if AstNode.description then AstNode.description.value else nil,
@@ -312,31 +297,32 @@ function extendSchemaImpl(p1, p2, p3)
 				return p5.value
 			end),
 			isRepeatable = AstNode.repeatable,
-			args = Callback9(AstNode.arguments),
+			args = Callback15(AstNode.arguments),
 			astNode = AstNode
 		})
 	end
 	
-	Callback14 = function(ConcatResult)
-		-- upvalues: Map (upval), getWrappedType (copy), Callback9 (ref), Callback (upval)
+	Callback5 = function(ConcatResult)
+		-- upvalues: Map (upval), getWrappedType (copy), Callback15 (ref), Callback1 (upval)
 		local NewMap = Map.new()
 		
-		for _, Value in ipairs(ConcatResult) do
-			for _, AstNode in ipairs(if Value.fields then Value.fields else {}) do
-				NewMap:set(AstNode.name.value, {
-					type = getWrappedType(AstNode.type),
-					description = if AstNode.description then AstNode.description.value else nil,
-					args = Callback9(AstNode.arguments),
-					deprecationReason = Callback(AstNode),
-					astNode = AstNode
+		for _, value in ipairs(ConcatResult) do
+			local Fields = if value.fields then value.fields else {}
+			for _, field in ipairs(Fields) do
+				NewMap:set(field.name.value, {
+					type = getWrappedType(field.type),
+					description = if field.description then field.description.value else nil,
+					args = Callback15(field.arguments),
+					deprecationReason = Callback1(field),
+					astNode = field
 				})
 			end
 		end
 		return NewMap
 	end
 	
-	Callback9 = function(Arguments)
-		-- upvalues: Map (upval), getWrappedType (copy), ValueFromASTFunction (upval), Callback (upval)
+	Callback15 = function(Arguments)
+		-- upvalues: Map (upval), getWrappedType (copy), ValueFromASTFunction (upval), Callback1 (upval)
 		local NewMap = Map.new()
 		
 		for _, AstNode in ipairs(if Arguments then Arguments else {}) do
@@ -345,42 +331,44 @@ function extendSchemaImpl(p1, p2, p3)
 				type = WrappedType,
 				description = if AstNode.description then AstNode.description.value else nil,
 				defaultValue = ValueFromASTFunction(AstNode.defaultValue, WrappedType),
-				deprecationReason = Callback(AstNode),
+				deprecationReason = Callback1(AstNode),
 				astNode = AstNode
 			})
 		end
 		return NewMap
 	end
 	
-	Callback11 = function(ConcatResult)
-		-- upvalues: Map (upval), getWrappedType (copy), ValueFromASTFunction (upval), Callback (upval)
+	Callback10 = function(ConcatResult)
+		-- upvalues: Map (upval), getWrappedType (copy), ValueFromASTFunction (upval), Callback1 (upval)
 		local NewMap = Map.new()
 		
-		for _, Value in ipairs(ConcatResult) do
-			for _, AstNode in ipairs(if Value.fields then Value.fields else {}) do
-				local WrappedType = getWrappedType(AstNode.type)
-				NewMap:set(AstNode.name.value, {
+		for _, value in ipairs(ConcatResult) do
+			local Fields = if value.fields then value.fields else {}
+			for _, field in ipairs(Fields) do
+				local WrappedType = getWrappedType(field.type)
+				NewMap:set(field.name.value, {
 					type = WrappedType,
-					description = if AstNode.description then AstNode.description.value else nil,
-					defaultValue = ValueFromASTFunction(AstNode.defaultValue, WrappedType),
-					deprecationReason = Callback(AstNode),
-					astNode = AstNode
+					description = if field.description then field.description.value else nil,
+					defaultValue = ValueFromASTFunction(field.defaultValue, WrappedType),
+					deprecationReason = Callback1(field),
+					astNode = field
 				})
 			end
 		end
 		return NewMap
 	end
 	
-	Callback12 = function(ConcatResult)
-		-- upvalues: Map (upval), Callback (upval)
+	Callback11 = function(ConcatResult)
+		-- upvalues: Map (upval), Callback1 (upval)
 		local NewMap = Map.new()
 		
-		for _, Value in ipairs(ConcatResult) do
-			for _, AstNode in ipairs(if Value.values then Value.values else {}) do
-				NewMap:set(AstNode.name.value, {
-					description = if AstNode.description then AstNode.description.value else nil,
-					deprecationReason = Callback(AstNode),
-					astNode = AstNode
+		for _, value in ipairs(ConcatResult) do
+			local Values = if value.values then value.values else {}
+			for _, value1 in ipairs(Values) do
+				NewMap:set(value1.name.value, {
+					description = if value1.description then value1.description.value else nil,
+					deprecationReason = Callback1(value1),
+					astNode = value1
 				})
 			end
 		end
@@ -388,27 +376,27 @@ function extendSchemaImpl(p1, p2, p3)
 	end
 	
 	Callback13 = function(ConcatResult)
-		-- upvalues: Callback2 (ref)
+		-- upvalues: Callback14 (ref)
 		local List = {}
 		
-		for _, Value in ipairs(ConcatResult) do
-			if Value.interfaces then
-				for _, Interface in ipairs(Value.interfaces) do
-					table.insert(List, (Callback2(Interface)))
+		for _, value in ipairs(ConcatResult) do
+			if value.interfaces then
+				for _, interface in ipairs(value.interfaces) do
+					table.insert(List, (Callback14(interface)))
 				end
 			end
 		end
 		return List
 	end
 	
-	Callback15 = function(ConcatResult)
-		-- upvalues: Callback2 (ref)
+	Callback12 = function(ConcatResult)
+		-- upvalues: Callback14 (ref)
 		local List = {}
 		
-		for _, Value in ipairs(ConcatResult) do
-			if Value.types then
-				for _, Type in ipairs(Value.types) do
-					table.insert(List, (Callback2(Type)))
+		for _, value in ipairs(ConcatResult) do
+			if value.types then
+				for _, _type in ipairs(value.types) do
+					table.insert(List, (Callback14(_type)))
 				end
 			end
 		end
@@ -416,7 +404,7 @@ function extendSchemaImpl(p1, p2, p3)
 	end
 	
 	local function buildType(AstNode)
-		-- upvalues: NewMap (copy), Kind (upval), Array (upval), GraphQLObjectType (upval), Callback13 (ref), Callback14 (ref), GraphQLInterfaceType (upval), GraphQLEnumType (upval), Callback12 (ref), GraphQLUnionType (upval), Callback15 (ref), GraphQLScalarType (upval), Callback1 (upval), GraphQLInputObjectType (upval), Callback11 (ref), InspectFunction (upval)
+		-- upvalues: NewMap (copy), Kind (upval), Array (upval), GraphQLObjectType (upval), Callback13 (ref), Callback5 (ref), GraphQLInterfaceType (upval), GraphQLEnumType (upval), Callback11 (ref), GraphQLUnionType (upval), Callback12 (ref), GraphQLScalarType (upval), Callback (upval), GraphQLInputObjectType (upval), Callback10 (ref), InspectFunction (upval)
 		local Value = AstNode.name.value
 		local New = NewMap[Value] or {}
 		local Kind1 = AstNode.kind
@@ -432,8 +420,8 @@ function extendSchemaImpl(p1, p2, p3)
 					return Callback13(ConcatResult)
 				end,
 				fields = function()
-					-- upvalues: Callback14 (upval), ConcatResult (copy)
-					return Callback14(ConcatResult)
+					-- upvalues: Callback5 (upval), ConcatResult (copy)
+					return Callback5(ConcatResult)
 				end,
 				astNode = AstNode,
 				extensionASTNodes = New
@@ -449,31 +437,29 @@ function extendSchemaImpl(p1, p2, p3)
 					return Callback13(ConcatResult1)
 				end,
 				fields = function()
-					-- upvalues: Callback14 (upval), ConcatResult1 (copy)
-					return Callback14(ConcatResult1)
+					-- upvalues: Callback5 (upval), ConcatResult1 (copy)
+					return Callback5(ConcatResult1)
 				end,
 				astNode = AstNode,
 				extensionASTNodes = New
 			})
 		elseif Kind1 == Kind.ENUM_TYPE_DEFINITION then
-			local ConcatResult2 = Array.concat(AstNode, New)
-			
 			return GraphQLEnumType.new({
 				name = Value,
 				description = if AstNode.description then AstNode.description.value else nil,
-				values = Callback12(ConcatResult2),
+				values = Callback11((Array.concat(AstNode, New))),
 				astNode = AstNode,
 				extensionASTNodes = New
 			})
 		elseif Kind1 == Kind.UNION_TYPE_DEFINITION then
-			local ConcatResult3 = Array.concat(AstNode, New)
+			local ConcatResult2 = Array.concat(AstNode, New)
 			
 			return GraphQLUnionType.new({
 				name = Value,
 				description = if AstNode.description then AstNode.description.value else nil,
 				types = function()
-					-- upvalues: Callback15 (upval), ConcatResult3 (copy)
-					return Callback15(ConcatResult3)
+					-- upvalues: Callback12 (upval), ConcatResult2 (copy)
+					return Callback12(ConcatResult2)
 				end,
 				astNode = AstNode,
 				extensionASTNodes = New
@@ -482,21 +468,23 @@ function extendSchemaImpl(p1, p2, p3)
 			return GraphQLScalarType.new({
 				name = Value,
 				description = if AstNode.description then AstNode.description.value else nil,
-				specifiedByUrl = Callback1(AstNode),
+				specifiedByUrl = Callback(AstNode),
 				astNode = AstNode,
 				extensionASTNodes = New
 			})
 		elseif Kind1 ~= Kind.INPUT_OBJECT_TYPE_DEFINITION then
 			assert(false, "Unexpected type definition node: " .. InspectFunction(AstNode))
+			
+			return
 		else
-			local ConcatResult4 = Array.concat(AstNode, New)
+			local ConcatResult3 = Array.concat(AstNode, New)
 			
 			return GraphQLInputObjectType.new({
 				name = Value,
 				description = if AstNode.description then AstNode.description.value else nil,
 				fields = function()
-					-- upvalues: Callback11 (upval), ConcatResult4 (copy)
-					return Callback11(ConcatResult4)
+					-- upvalues: Callback10 (upval), ConcatResult3 (copy)
+					return Callback10(ConcatResult3)
 				end,
 				astNode = AstNode,
 				extensionASTNodes = New
@@ -504,12 +492,12 @@ function extendSchemaImpl(p1, p2, p3)
 		end
 	end
 	
-	for _, Type in ipairs(p1.types) do
-		NewMap1:set(Type.name, extendNamedType(Type))
+	for _, _type in ipairs(p1.types) do
+		NewMap1:set(_type.name, extendNamedType(_type))
 	end
-	for _, Value in ipairs(List) do
-		local Value1 = Value.name.value
-		NewMap1:set(Value1, v1[Value1] or buildType(Value))
+	for _, value in ipairs(List) do
+		local Value = value.name.value
+		NewMap1:set(Value, v1[Value] or buildType(value))
 	end
 	local AssignResult = Object.assign({}, {
 		description = if v2 == nil or v2.description == nil then nil else v2.description.value
@@ -533,14 +521,14 @@ v1 = KeyMapFunction(Array.concat(SpecifiedScalarTypes, IntrospectionTypes), func
 	return p5.name
 end)
 
-Callback = function(AstNode)
+Callback1 = function(AstNode)
 	-- upvalues: GetDirectiveValuesFunction (copy), GraphQLDeprecatedDirective (copy)
 	local DirectiveValues = GetDirectiveValuesFunction(GraphQLDeprecatedDirective, AstNode)
 	
 	return DirectiveValues and DirectiveValues.reason
 end
 
-Callback1 = function(AstNode)
+Callback = function(AstNode)
 	-- upvalues: GetDirectiveValuesFunction (copy), GraphQLSpecifiedByDirective (copy)
 	local DirectiveValues = GetDirectiveValuesFunction(GraphQLSpecifiedByDirective, AstNode)
 	

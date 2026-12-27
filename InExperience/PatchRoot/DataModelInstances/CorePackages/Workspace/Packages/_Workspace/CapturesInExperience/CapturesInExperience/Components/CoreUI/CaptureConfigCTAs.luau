@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
 local UIBloxModule = require(Parent1.UIBlox)
-local FoundationModule = require(Parent1.Foundation)
 local GetTextSizeFunction = require(Parent1.Style).GetTextSize
-local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
+local NormalizeFontFaceFunction = require(Parent1.Foundation).Utility.normalizeFontFace
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local CapturesContextModule = require(Parent.Context.CapturesContext)
@@ -78,8 +74,11 @@ end)(function(Frame)
 	})
 	local X: number = UseStateResult.X
 	local IsUseMemoResultBelow = UseMemoResult < X - 224 - 24
-	local NewY: number = if IsUseMemoResultBelow or UseMemoResult < X - 24 then 20 else GetTextSizeFunction(HotkeyEducationalText, ScaledBaseSize, BodySmallFont, Vector2.new(X - 24, 10000)).Y + 10
+	local YOffset = 20
 	
+	if not IsUseMemoResultBelow and UseMemoResult >= X - 24 then
+		YOffset = GetTextSizeFunction(HotkeyEducationalText, ScaledBaseSize, BodySmallFont, Vector2.new(X - 24, 10000)).Y + 10
+	end
 	return ReactModule.createElement("Frame", {
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundColor3 = Color,
@@ -136,7 +135,7 @@ end)(function(Frame)
 					LayoutOrder = 2,
 					TextWrapped = true,
 					FontFace = NormalizeFontFaceFunction(BodySmallFont),
-					Size = UDim2.new(1, 0, 0, NewY),
+					Size = UDim2.new(1, 0, 0, YOffset),
 					Text = HotkeyEducationalText,
 					TextColor3 = Color1,
 					TextSize = ScaledBaseSize,

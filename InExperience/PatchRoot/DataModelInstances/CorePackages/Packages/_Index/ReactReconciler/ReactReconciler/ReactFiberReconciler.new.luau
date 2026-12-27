@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local _ = require(Parent.Shared)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
-local Dev = ReactGlobalsModule.__DEV__
+local DEV = ReactGlobalsModule.__DEV__
 local Console = require(Parent.Shared).console
 local _ = require(script.Parent.ReactInternalTypes)
 local ReactRootTagsModule = require(script.Parent.ReactRootTags)
@@ -83,7 +80,7 @@ local SetRefreshHandler = ReactFiberHotReloadingNewModule.setRefreshHandler
 local FindHostInstancesForRefresh = ReactFiberHotReloadingNewModule.findHostInstancesForRefresh
 local SchedulingProfilerModule = require(script.Parent.SchedulingProfiler)
 local MarkRenderScheduledFunction = SchedulingProfilerModule.markRenderScheduled
-local Module = {
+local ReactFiberReconcilerModule = {
 	ReactRootTags = ReactRootTagsModule,
 	ReactWorkTags = ReactWorkTagsModule,
 	ReactTypeOfMode = ReactTypeOfModeModule,
@@ -95,11 +92,11 @@ local Module = {
 local Flag: boolean? = nil
 local v1 = nil
 
-if Dev then
+if DEV then
 	Flag = false
 	v1 = {}
 end
-local function getContextForSubtree(p1)
+local function _(p1)
 	-- upvalues: EmptyContextObject (copy), GetFunction (copy), FindCurrentUnmaskedContextFunction (copy), ClassComponent (copy), IsContextProviderFunction (copy), ProcessChildContextFunction (copy)
 	if not p1 then
 		return EmptyContextObject
@@ -134,8 +131,8 @@ local function findHostInstance(p1)
 end
 
 local function findHostInstanceWithWarning(p1, p2)
-	-- upvalues: Dev (copy), GetFunction (copy), InvariantFunction (copy), Object (copy), FindCurrentHostFiberFunction (copy), StrictMode (copy), GetComponentNameFunction (copy), v1 (ref), ReactCurrentFiberModule (copy), SetCurrentFiberFunction (copy), Console (copy), DescribeError (copy), ResetCurrentFiberFunction (copy), findHostInstance (copy)
-	if not Dev then
+	-- upvalues: DEV (copy), GetFunction (copy), InvariantFunction (copy), Object (copy), FindCurrentHostFiberFunction (copy), StrictMode (copy), GetComponentNameFunction (copy), v1 (ref), ReactCurrentFiberModule (copy), SetCurrentFiberFunction (copy), Console (copy), DescribeError (copy), ResetCurrentFiberFunction (copy), findHostInstance (copy)
+	if not DEV then
 		return (findHostInstance(p1))
 	end
 	local GetResult = GetFunction(p1)
@@ -164,6 +161,8 @@ local function findHostInstanceWithWarning(p1, p2)
 				
 				if bit32.band(GetResult.mode, StrictMode) == 0 then
 					Console.error("%s is deprecated in StrictMode. %s was passed an instance of %s which renders StrictMode children. Instead, add a ref directly to the element you want to reference. Learn more about using refs safely here: https://reactjs.org/link/strict-mode-find-node", p2, p2, ComponentName)
+					
+					return
 				else
 					Console.error("%s is deprecated in StrictMode. %s was passed an instance of %s which is inside StrictMode. Instead, add a ref directly to the element you want to reference. Learn more about using refs safely here: https://reactjs.org/link/strict-mode-find-node", p2, p2, ComponentName)
 				end
@@ -182,57 +181,53 @@ local function findHostInstanceWithWarning(p1, p2)
 	return CurrentHostFiber.stateNode
 end
 
-function Module.createContainer(p1, p2, p3, p4)
+function ReactFiberReconcilerModule.createContainer(p1, p2, p3, p4)
 	-- upvalues: CreateFiberRootFunction (copy)
 	return CreateFiberRootFunction(p1, p2, p3, p4)
 end
 
-function Module.updateContainer(Element, p1, p2, Callback)
-	-- upvalues: Dev (copy), OnScheduleRootFunction (copy), RequestEventTimeFunction (copy), ReactGlobalsModule (copy), WarnIfUnmockedSchedulerFunction (copy), WarnIfNotScopedWithMatchingActFunction (copy), RequestUpdateLaneFunction (copy), EnableSchedulingProfiler (copy), MarkRenderScheduledFunction (copy), EmptyContextObject (copy), GetFunction (copy), FindCurrentUnmaskedContextFunction (copy), ClassComponent (copy), IsContextProviderFunction (copy), ProcessChildContextFunction (copy), IsRendering (copy), ReactCurrentFiberModule (copy), Flag (ref), Console (copy), GetComponentNameFunction (copy), CreateUpdateFunction (copy), Object (copy), EnqueueUpdateFunction (copy), ScheduleUpdateOnFiberFunction (copy)
-	if Dev then
+function ReactFiberReconcilerModule.updateContainer(Element, p1, p2, Callback)
+	-- upvalues: DEV (copy), OnScheduleRootFunction (copy), RequestEventTimeFunction (copy), ReactGlobalsModule (copy), WarnIfUnmockedSchedulerFunction (copy), WarnIfNotScopedWithMatchingActFunction (copy), RequestUpdateLaneFunction (copy), EnableSchedulingProfiler (copy), MarkRenderScheduledFunction (copy), EmptyContextObject (copy), GetFunction (copy), FindCurrentUnmaskedContextFunction (copy), ClassComponent (copy), IsContextProviderFunction (copy), ProcessChildContextFunction (copy), IsRendering (copy), ReactCurrentFiberModule (copy), Flag (ref), Console (copy), GetComponentNameFunction (copy), CreateUpdateFunction (copy), Object (copy), EnqueueUpdateFunction (copy), ScheduleUpdateOnFiberFunction (copy)
+	if DEV then
 		OnScheduleRootFunction(p1, Element)
 	end
 	local Current = p1.current
 	local RequestEventTimeResult = RequestEventTimeFunction()
 	
-	if Dev and ReactGlobalsModule.__TESTEZ_RUNNING_TEST__ then
+	if DEV and ReactGlobalsModule.__TESTEZ_RUNNING_TEST__ then
 		WarnIfUnmockedSchedulerFunction(Current)
 		WarnIfNotScopedWithMatchingActFunction(Current)
 	end
 	local RequestUpdateLaneResult = RequestUpdateLaneFunction(Current)
+	local Context = nil
 	
 	if EnableSchedulingProfiler then
 		MarkRenderScheduledFunction(RequestUpdateLaneResult)
 	end
-	local Context = nil
-	if p2 then
+	repeat
+		if not p2 then
+			Context = EmptyContextObject
+			break
+		end
 		local GetResult = GetFunction(p2)
 		local CurrentUnmaskedContext = FindCurrentUnmaskedContextFunction(GetResult)
-		local Flag1 = false
 		
 		if GetResult.tag == ClassComponent then
 			local Type = GetResult.type
 			
 			if IsContextProviderFunction(Type) then
 				Context = ProcessChildContextFunction(GetResult, Type, CurrentUnmaskedContext)
-			else
-				Flag1 = true
+				break
 			end
-		else
-			Flag1 = true
 		end
-		if Flag1 then
-			Context = CurrentUnmaskedContext
-		end
-	else
-		Context = EmptyContextObject
-	end
+		Context = CurrentUnmaskedContext
+	until true
 	if p1.context == nil then
 		p1.context = Context
 	else
 		p1.pendingContext = Context
 	end
-	if Dev and IsRendering and ReactCurrentFiberModule.current ~= nil and not Flag then
+	if DEV and IsRendering and ReactCurrentFiberModule.current ~= nil and not Flag then
 		Flag = true
 		Console.error("Render methods should be a pure function of props and state; triggering nested component updates from render is not allowed. If necessary, trigger nested updates in componentDidUpdate.\n\nCheck the render method of %s.", GetComponentNameFunction(ReactCurrentFiberModule.current.type) or "Unknown")
 	end
@@ -244,7 +239,7 @@ function Module.updateContainer(Element, p1, p2, Callback)
 	Update.payload = { element = Element }
 	
 	if Callback ~= nil then
-		if Dev and typeof(Callback) ~= "function" then
+		if DEV and typeof(Callback) ~= "function" then
 			Console.error("render(...): Expected the last optional `callback` argument to be a function. Instead received: %s.", (tostring(Callback)))
 		end
 		Update.callback = Callback
@@ -255,40 +250,36 @@ function Module.updateContainer(Element, p1, p2, Callback)
 	return RequestUpdateLaneResult
 end
 
-Module.batchedEventUpdates = BatchedEventUpdates
-Module.batchedUpdates = BatchedUpdates
-Module.unbatchedUpdates = UnbatchedUpdates
-Module.deferredUpdates = DeferredUpdates
-Module.discreteUpdates = DiscreteUpdates
-Module.flushDiscreteUpdates = FlushDiscreteUpdates
-Module.flushControlled = FlushControlled
-Module.flushSync = FlushSyncFunction
-Module.flushPassiveEffects = FlushPassiveEffects
-Module.IsThisRendererActing = IsThisRendererActing
-Module.act = Act
+ReactFiberReconcilerModule.batchedEventUpdates = BatchedEventUpdates
+ReactFiberReconcilerModule.batchedUpdates = BatchedUpdates
+ReactFiberReconcilerModule.unbatchedUpdates = UnbatchedUpdates
+ReactFiberReconcilerModule.deferredUpdates = DeferredUpdates
+ReactFiberReconcilerModule.discreteUpdates = DiscreteUpdates
+ReactFiberReconcilerModule.flushDiscreteUpdates = FlushDiscreteUpdates
+ReactFiberReconcilerModule.flushControlled = FlushControlled
+ReactFiberReconcilerModule.flushSync = FlushSyncFunction
+ReactFiberReconcilerModule.flushPassiveEffects = FlushPassiveEffects
+ReactFiberReconcilerModule.IsThisRendererActing = IsThisRendererActing
+ReactFiberReconcilerModule.act = Act
 
-function Module.getPublicRootInstance(p1)
+function ReactFiberReconcilerModule.getPublicRootInstance(p1)
 	-- upvalues: HostComponent (copy), GetPublicInstanceFunction (copy)
 	local Current = p1.current
 	
-	if not Current.child then
-		return nil
-	elseif Current.child.tag == HostComponent then
-		return GetPublicInstanceFunction(Current.child.stateNode)
-	else
-		return Current.child.stateNode
-	end
+	return if Current.child then if Current.child.tag == HostComponent then GetPublicInstanceFunction(Current.child.stateNode) else Current.child.stateNode else nil
 end
 
 local Callback = nil
 
-function Module.attemptSynchronousHydration(p1)
+function ReactFiberReconcilerModule.attemptSynchronousHydration(p1)
 	-- upvalues: HostRoot (copy), GetHighestPriorityPendingLanesFunction (copy), FlushRootFunction (copy), SuspenseComponent (copy), RequestEventTimeFunction (copy), FlushSyncFunction (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), InputDiscreteHydrationLane (copy), Callback (ref)
 	if p1.tag == HostRoot then
 		local StateNode = p1.stateNode
 		
 		if StateNode.hydrate then
 			FlushRootFunction(StateNode, (GetHighestPriorityPendingLanesFunction(StateNode)))
+			
+			return
 		end
 	elseif p1.tag == SuspenseComponent then
 		local RequestEventTimeResult = RequestEventTimeFunction()
@@ -300,52 +291,66 @@ function Module.attemptSynchronousHydration(p1)
 	end
 end
 
-local function markRetryLaneImpl(Alternate, p1) --[[ Line: 435 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1, p2)
 	-- upvalues: HigherPriorityLaneFunction (copy)
-	local MemoizedState = Alternate.memoizedState
+	local MemoizedState = p1.memoizedState
 	
 	if MemoizedState and MemoizedState ~= nil and MemoizedState.dehydrated ~= nil then
-		MemoizedState.retryLane = HigherPriorityLaneFunction(MemoizedState.retryLane, p1)
+		MemoizedState.retryLane = HigherPriorityLaneFunction(MemoizedState.retryLane, p2)
 	end
 end
 
 Callback = function(p1, InputDiscreteHydrationLane)
-	-- upvalues: HigherPriorityLaneFunction (copy), markRetryLaneImpl (copy)
-	markRetryLaneImpl(p1, InputDiscreteHydrationLane)
+	-- upvalues: HigherPriorityLaneFunction (copy)
+	local MemoizedState = p1.memoizedState
+	
+	if MemoizedState and MemoizedState ~= nil and MemoizedState.dehydrated ~= nil then
+		MemoizedState.retryLane = HigherPriorityLaneFunction(MemoizedState.retryLane, InputDiscreteHydrationLane)
+	end
 	local Alternate = p1.alternate
 	
 	if Alternate then
-		markRetryLaneImpl(Alternate, InputDiscreteHydrationLane)
+		local MemoizedState1 = Alternate.memoizedState
+		
+		if MemoizedState1 and MemoizedState1 ~= nil and MemoizedState1.dehydrated ~= nil then
+			MemoizedState1.retryLane = HigherPriorityLaneFunction(MemoizedState1.retryLane, InputDiscreteHydrationLane)
+		end
 	end
 end
 
-function Module.attemptUserBlockingHydration(p1)
+function ReactFiberReconcilerModule.attemptUserBlockingHydration(p1)
 	-- upvalues: SuspenseComponent (copy), RequestEventTimeFunction (copy), InputDiscreteHydrationLane (copy), ScheduleUpdateOnFiberFunction (copy), Callback (ref)
 	if p1.tag == SuspenseComponent then
 		ScheduleUpdateOnFiberFunction(p1, InputDiscreteHydrationLane, (RequestEventTimeFunction()))
 		Callback(p1, InputDiscreteHydrationLane)
+		
+		return
 	end
 end
 
-function Module.attemptContinuousHydration(p1)
+function ReactFiberReconcilerModule.attemptContinuousHydration(p1)
 	-- upvalues: SuspenseComponent (copy), RequestEventTimeFunction (copy), SelectiveHydrationLane (copy), ScheduleUpdateOnFiberFunction (copy), Callback (ref)
 	if p1.tag == SuspenseComponent then
 		ScheduleUpdateOnFiberFunction(p1, SelectiveHydrationLane, (RequestEventTimeFunction()))
 		Callback(p1, SelectiveHydrationLane)
+		
+		return
 	end
 end
 
-function Module.attemptHydrationAtCurrentPriority(p1)
+function ReactFiberReconcilerModule.attemptHydrationAtCurrentPriority(p1)
 	-- upvalues: SuspenseComponent (copy), RequestEventTimeFunction (copy), RequestUpdateLaneFunction (copy), ScheduleUpdateOnFiberFunction (copy), Callback (ref)
 	if p1.tag == SuspenseComponent then
 		local RequestEventTimeResult = RequestEventTimeFunction()
 		local RequestUpdateLaneResult = RequestUpdateLaneFunction(p1)
 		ScheduleUpdateOnFiberFunction(p1, RequestUpdateLaneResult, RequestEventTimeResult)
 		Callback(p1, RequestUpdateLaneResult)
+		
+		return
 	end
 end
 
-function Module.runWithPriority(p1, p2)
+function ReactFiberReconcilerModule.runWithPriority(p1, p2)
 	-- upvalues: GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), DescribeError (copy)
 	local CurrentUpdateLanePriority = GetCurrentUpdateLanePriorityFunction()
 	SetCurrentUpdateLanePriorityFunction(p1)
@@ -358,11 +363,11 @@ function Module.runWithPriority(p1, p2)
 	return Result
 end
 
-Module.getCurrentUpdateLanePriority = GetCurrentUpdateLanePriorityFunction
-Module.findHostInstance = findHostInstance
-Module.findHostInstanceWithWarning = findHostInstanceWithWarning
+ReactFiberReconcilerModule.getCurrentUpdateLanePriority = GetCurrentUpdateLanePriorityFunction
+ReactFiberReconcilerModule.findHostInstance = findHostInstance
+ReactFiberReconcilerModule.findHostInstanceWithWarning = findHostInstanceWithWarning
 
-function Module.findHostInstanceWithNoPortals(p1)
+function ReactFiberReconcilerModule.findHostInstanceWithNoPortals(p1)
 	-- upvalues: FindCurrentHostFiberWithNoPortalsFunction (copy), FundamentalComponent (copy)
 	local CurrentHostFiberWithNoPortals = FindCurrentHostFiberWithNoPortalsFunction(p1)
 	
@@ -373,7 +378,7 @@ local function shouldSuspendImpl(_): boolean
 	return false
 end
 
-function Module.shouldSuspend(p1)
+function ReactFiberReconcilerModule.shouldSuspend(p1)
 	-- upvalues: shouldSuspendImpl (ref)
 	return shouldSuspendImpl(p1)
 end
@@ -387,7 +392,7 @@ local OverridePropsRenamePath: ((any, any, any) -> ())? = nil
 local ScheduleUpdate: ((any) -> ())? = nil
 local SetSuspenseHandler: ((any) -> ())? = nil
 
-if Dev then
+if DEV then
 	local function copyWithDeleteImpl(Tbl, p1, p2: number)
 		-- upvalues: Array (copy), copyWithDeleteImpl (copy)
 		local v2 = p1[p2]
@@ -408,9 +413,9 @@ if Dev then
 		end
 	end
 	
-	local function copyWithDelete(MemoizedProps, p1) --[[ Line: 571 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p1, p2)
 		-- upvalues: copyWithDeleteImpl (copy)
-		return (copyWithDeleteImpl(MemoizedProps, p1, 0))
+		return (copyWithDeleteImpl(p1, p2, 0))
 	end
 	
 	local function copyWithRenameImpl(Tbl, p1, p2, p3: number)
@@ -466,12 +471,12 @@ if Dev then
 		end
 	end
 	
-	local function copyWithSet(MemoizedProps, p3, p4) --[[ Line: 659 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p3, p4, p5)
 		-- upvalues: copyWithSetImpl (copy)
-		return (copyWithSetImpl(MemoizedProps, p3, 1, p4))
+		return (copyWithSetImpl(p3, p4, 1, p5))
 	end
 	
-	local function findHook(p3, p4: number)
+	local _ = function(p3, p4: number)
 		local MemoizedState = p3.memoizedState
 		while MemoizedState ~= nil and p4 > 1 do
 			MemoizedState = MemoizedState.next
@@ -480,103 +485,103 @@ if Dev then
 		return MemoizedState
 	end
 	
-	OverrideHookState = function(p5, p6, p7, p8)
-		-- upvalues: copyWithSetImpl (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy), copyWithSet (copy)
-		local A: number = p6
+	OverrideHookState = function(p5, Count, p6, p7)
+		-- upvalues: copyWithSetImpl (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy)
+		local Count1: number = Count
 		local MemoizedState = p5.memoizedState
-		while MemoizedState ~= nil and A > 1 do
+		while MemoizedState ~= nil and Count1 > 1 do
 			MemoizedState = MemoizedState.next
-			A -= 1
+			Count1 -= 1
 		end
 		if MemoizedState ~= nil then
-			local CopyWithSetResult = copyWithSet(MemoizedState.memoizedState, p7, p8)
-			MemoizedState.memoizedState = CopyWithSetResult
-			MemoizedState.baseState = CopyWithSetResult
+			local CopyWithSetImplResult = copyWithSetImpl(MemoizedState.memoizedState, p6, 1, p7)
+			MemoizedState.memoizedState = CopyWithSetImplResult
+			MemoizedState.baseState = CopyWithSetImplResult
 			p5.memoizedProps = table.clone(p5.memoizedProps)
 			ScheduleUpdateOnFiberFunction(p5, SyncLane, NoTimestamp)
 		end
 	end
 	
-	OverrideHookStateDeletePath = function(p9, p10, p11)
-		-- upvalues: copyWithDeleteImpl (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy), copyWithDelete (copy)
-		local A: number = p10
-		local MemoizedState = p9.memoizedState
-		while MemoizedState ~= nil and A > 1 do
+	OverrideHookStateDeletePath = function(p8, Count, p9)
+		-- upvalues: copyWithDeleteImpl (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy)
+		local Count1: number = Count
+		local MemoizedState = p8.memoizedState
+		while MemoizedState ~= nil and Count1 > 1 do
 			MemoizedState = MemoizedState.next
-			A -= 1
+			Count1 -= 1
 		end
 		if MemoizedState ~= nil then
-			local CopyWithDeleteResult = copyWithDelete(MemoizedState.memoizedState, p11)
-			MemoizedState.memoizedState = CopyWithDeleteResult
-			MemoizedState.baseState = CopyWithDeleteResult
-			p9.memoizedProps = table.clone(p9.memoizedProps)
-			ScheduleUpdateOnFiberFunction(p9, SyncLane, NoTimestamp)
+			local CopyWithDeleteImplResult = copyWithDeleteImpl(MemoizedState.memoizedState, p9, 0)
+			MemoizedState.memoizedState = CopyWithDeleteImplResult
+			MemoizedState.baseState = CopyWithDeleteImplResult
+			p8.memoizedProps = table.clone(p8.memoizedProps)
+			ScheduleUpdateOnFiberFunction(p8, SyncLane, NoTimestamp)
 		end
 	end
 	
-	OverrideHookStateRenamePath = function(p12, p13, p14, p15)
+	OverrideHookStateRenamePath = function(p10, Count, p11, p12)
 		-- upvalues: copyWithRename (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy)
-		local A: number = p13
-		local MemoizedState = p12.memoizedState
-		while MemoizedState ~= nil and A > 1 do
+		local Count1: number = Count
+		local MemoizedState = p10.memoizedState
+		while MemoizedState ~= nil and Count1 > 1 do
 			MemoizedState = MemoizedState.next
-			A -= 1
+			Count1 -= 1
 		end
 		if MemoizedState ~= nil then
-			local CopyWithRenameResult = copyWithRename(MemoizedState.memoizedState, p14, p15)
+			local CopyWithRenameResult = copyWithRename(MemoizedState.memoizedState, p11, p12)
 			MemoizedState.memoizedState = CopyWithRenameResult
 			MemoizedState.baseState = CopyWithRenameResult
-			p12.memoizedProps = table.clone(p12.memoizedProps)
-			ScheduleUpdateOnFiberFunction(p12, SyncLane, NoTimestamp)
+			p10.memoizedProps = table.clone(p10.memoizedProps)
+			ScheduleUpdateOnFiberFunction(p10, SyncLane, NoTimestamp)
 		end
 	end
 	
-	OverrideProps = function(p16, p17, p18)
-		-- upvalues: copyWithSetImpl (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy), copyWithSet (copy)
-		p16.pendingProps = copyWithSet(p16.memoizedProps, p17, p18)
-		local Alternate = p16.alternate
+	OverrideProps = function(p13, p14, p15)
+		-- upvalues: copyWithSetImpl (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy)
+		p13.pendingProps = copyWithSetImpl(p13.memoizedProps, p14, 1, p15)
+		local Alternate = p13.alternate
 		
 		if Alternate then
-			Alternate.pendingProps = p16.pendingProps
+			Alternate.pendingProps = p13.pendingProps
 		end
-		ScheduleUpdateOnFiberFunction(p16, SyncLane, NoTimestamp)
+		ScheduleUpdateOnFiberFunction(p13, SyncLane, NoTimestamp)
 	end
 	
-	OverridePropsDeletePath = function(p16, p17)
-		-- upvalues: copyWithDeleteImpl (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy), copyWithDelete (copy)
-		p16.pendingProps = copyWithDelete(p16.memoizedProps, p17)
-		local Alternate = p16.alternate
+	OverridePropsDeletePath = function(p13, p14)
+		-- upvalues: copyWithDeleteImpl (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy)
+		p13.pendingProps = copyWithDeleteImpl(p13.memoizedProps, p14, 0)
+		local Alternate = p13.alternate
 		
 		if Alternate then
-			Alternate.pendingProps = p16.pendingProps
+			Alternate.pendingProps = p13.pendingProps
 		end
-		ScheduleUpdateOnFiberFunction(p16, SyncLane, NoTimestamp)
+		ScheduleUpdateOnFiberFunction(p13, SyncLane, NoTimestamp)
 	end
 	
-	OverridePropsRenamePath = function(p16, p17, p18)
+	OverridePropsRenamePath = function(p13, p14, p15)
 		-- upvalues: copyWithRename (copy), ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy)
-		p16.pendingProps = copyWithRename(p16.memoizedProps, p17, p18)
-		local Alternate = p16.alternate
+		p13.pendingProps = copyWithRename(p13.memoizedProps, p14, p15)
+		local Alternate = p13.alternate
 		
 		if Alternate then
-			Alternate.pendingProps = p16.pendingProps
+			Alternate.pendingProps = p13.pendingProps
 		end
-		ScheduleUpdateOnFiberFunction(p16, SyncLane, NoTimestamp)
+		ScheduleUpdateOnFiberFunction(p13, SyncLane, NoTimestamp)
 	end
 	
-	ScheduleUpdate = function(p16)
+	ScheduleUpdate = function(p13)
 		-- upvalues: ScheduleUpdateOnFiberFunction (copy), SyncLane (copy), NoTimestamp (copy)
-		ScheduleUpdateOnFiberFunction(p16, SyncLane, NoTimestamp)
+		ScheduleUpdateOnFiberFunction(p13, SyncLane, NoTimestamp)
 	end
 	
-	SetSuspenseHandler = function(p16)
+	SetSuspenseHandler = function(p13)
 		-- upvalues: shouldSuspendImpl (ref)
-		shouldSuspendImpl = p16
+		shouldSuspendImpl = p13
 	end
 end
-function findHostInstanceByFiber(p12)
+function findHostInstanceByFiber(p10)
 	-- upvalues: FindCurrentHostFiberFunction (copy)
-	local CurrentHostFiber = FindCurrentHostFiberFunction(p12)
+	local CurrentHostFiber = FindCurrentHostFiberFunction(p10)
 	
 	return if CurrentHostFiber == nil then nil else CurrentHostFiber.stateNode
 end
@@ -590,13 +595,13 @@ function getCurrentFiberForDevTools()
 	return ReactCurrentFiberModule.current
 end
 
-function Module.injectIntoDevTools(p12)
-	-- upvalues: ReactSharedInternals (copy), Dev (copy), InjectInternalsFunction (copy), OverrideHookState (ref), OverrideHookStateDeletePath (ref), OverrideHookStateRenamePath (ref), OverrideProps (ref), OverridePropsDeletePath (ref), OverridePropsRenamePath (ref), SetSuspenseHandler (ref), ScheduleUpdate (ref), FindHostInstancesForRefresh (copy), ScheduleRefresh (copy), ScheduleRoot (copy), SetRefreshHandler (copy)
+function ReactFiberReconcilerModule.injectIntoDevTools(p10)
+	-- upvalues: ReactSharedInternals (copy), DEV (copy), InjectInternalsFunction (copy), OverrideHookState (ref), OverrideHookStateDeletePath (ref), OverrideHookStateRenamePath (ref), OverrideProps (ref), OverridePropsDeletePath (ref), OverridePropsRenamePath (ref), SetSuspenseHandler (ref), ScheduleUpdate (ref), FindHostInstancesForRefresh (copy), ScheduleRefresh (copy), ScheduleRoot (copy), SetRefreshHandler (copy)
 	return InjectInternalsFunction({
-		bundleType = p12.bundleType,
-		version = p12.version,
-		rendererPackageName = p12.rendererPackageName,
-		rendererConfig = p12.rendererConfig,
+		bundleType = p10.bundleType,
+		version = p10.version,
+		rendererPackageName = p10.rendererPackageName,
+		rendererConfig = p10.rendererConfig,
 		overrideHookState = OverrideHookState,
 		overrideHookStateDeletePath = OverrideHookStateDeletePath,
 		overrideHookStateRenamePath = OverrideHookStateRenamePath,
@@ -607,19 +612,19 @@ function Module.injectIntoDevTools(p12)
 		scheduleUpdate = ScheduleUpdate,
 		currentDispatcherRef = ReactSharedInternals.ReactCurrentDispatcher,
 		findHostInstanceByFiber = findHostInstanceByFiber,
-		findFiberByHostInstance = p12.findFiberByHostInstance or emptyFindFiberByHostInstance,
-		findHostInstancesForRefresh = if Dev then FindHostInstancesForRefresh else nil,
-		scheduleRefresh = if Dev then ScheduleRefresh else nil,
-		scheduleRoot = if Dev then ScheduleRoot else nil,
-		setRefreshHandler = if Dev then SetRefreshHandler else nil,
-		getCurrentFiber = if Dev then getCurrentFiberForDevTools else nil
+		findFiberByHostInstance = p10.findFiberByHostInstance or emptyFindFiberByHostInstance,
+		findHostInstancesForRefresh = if DEV then FindHostInstancesForRefresh else nil,
+		scheduleRefresh = if DEV then ScheduleRefresh else nil,
+		scheduleRoot = if DEV then ScheduleRoot else nil,
+		setRefreshHandler = if DEV then SetRefreshHandler else nil,
+		getCurrentFiber = if DEV then getCurrentFiberForDevTools else nil
 	})
 end
 
-Module.robloxReactProfiling = require(script.Parent.RobloxReactProfiling)
-Module.schedulingProfiler = {
+ReactFiberReconcilerModule.robloxReactProfiling = require(script.Parent.RobloxReactProfiling)
+ReactFiberReconcilerModule.schedulingProfiler = {
 	profilerEventTypes = SchedulingProfilerModule.profilerEventTypes,
 	registerProfilerEventCallback = SchedulingProfilerModule.registerProfilerEventCallback
 }
 
-return Module
+return ReactFiberReconcilerModule

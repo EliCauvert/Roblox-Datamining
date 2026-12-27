@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local List = require(script:FindFirstAncestor("ExpChat").Parent.llama).List
+﻿local List = require(script:FindFirstAncestor("ExpChat").Parent.llama).List
 local TrieNodeModule = require(script:FindFirstAncestor("Autocomplete").Trie.TrieNode)
-local Module = {}
-Module.__index = Module
+local TrieModule = {}
+TrieModule.__index = TrieModule
 
-function Module.new()
-	-- upvalues: Module (copy), TrieNodeModule (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T.root = TrieNodeModule.new("")
+function TrieModule.new()
+	-- upvalues: TrieModule (copy), TrieNodeModule (copy)
+	local t = {}
+	setmetatable(t, TrieModule)
+	t.root = TrieNodeModule.new("")
 	
-	return T
+	return t
 end
 
-function Module:insert(Text: string)
+function TrieModule:insert(Text: string)
 	-- upvalues: TrieNodeModule (copy)
 	local Root = self.root
 	
@@ -30,7 +27,7 @@ function Module:insert(Text: string)
 	Root.isEndOfWord = true
 end
 
-function Module:autocomplete(Text: string)
+function TrieModule:autocomplete(Text: string)
 	local HelperResult = {}
 	local Root = self.root
 	
@@ -45,15 +42,15 @@ function Module:autocomplete(Text: string)
 	return (self:helper(Root, HelperResult, (string.sub(Text, 1, #Text - 1))))
 end
 
-function Module:helper(Root, HelperResult, Text)
+function TrieModule:helper(Root, HelperResult, Text)
 	-- upvalues: List (copy)
 	if Root.isEndOfWord then
 		HelperResult = List.push(HelperResult, Text .. Root.data)
 	end
-	for _, Child in pairs(Root.children) do
-		HelperResult = self:helper(Child, HelperResult, Text .. Root.data)
+	for _, child in pairs(Root.children) do
+		HelperResult = self:helper(child, HelperResult, Text .. Root.data)
 	end
 	return HelperResult
 end
 
-return Module
+return TrieModule

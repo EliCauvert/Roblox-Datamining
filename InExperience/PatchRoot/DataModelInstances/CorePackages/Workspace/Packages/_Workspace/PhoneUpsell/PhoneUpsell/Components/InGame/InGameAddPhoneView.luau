@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.1ms ]]
-
-local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local UserInputService = game:GetService("UserInputService")
 local Parent = PhoneUpsell.Parent
 local ReactModule = require(Parent.React)
 local RoactModule = require(Parent.Roact)
 local UIBloxModule = require(Parent.UIBlox)
-local AuthCommonModule = require(Parent.AuthCommon)
 local StyleModule = require(Parent.Style)
 local NormalizeFontFaceFunction = require(Parent.Foundation).Utility.normalizeFontFace
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
@@ -17,12 +13,12 @@ local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
 local MergePropsModule = require(PhoneUpsell.Utils.mergeProps)
 local TextField = UIBloxModule.App.Input.TextField
 local CountryCodeButtonModule = require(PhoneUpsell.Components.InGame.CountryCodeButton)
-local CountryCodeDropdownContainer = AuthCommonModule.Components.InGame.CountryCodeDropdownContainer
+local CountryCodeDropdownContainer = require(Parent.AuthCommon).Components.InGame.CountryCodeDropdownContainer
 local UseExternalEventFunction = require(Parent.RoactUtils).Hooks.useExternalEvent
 local GetFFlagAddMorePhoneUpsellEventsFunction = require(Parent.SharedFlags).GetFFlagAddMorePhoneUpsellEvents
 local FFlagInExperienceAddPhoneViewNewCopy = require(Parent.SharedFlags).FFlagInExperienceAddPhoneViewNewCopy
 local _Vector2 = Vector2.new(10000, 10000)
-local Data = {
+local config = {
 	alwaysShowLegalText = false,
 	requireLegalTextCheckbox = false,
 	legalTextKey = "Feature.VerificationUpsell.Description.ShortCodeLegalDisclaimerUA",
@@ -57,9 +53,9 @@ local function getButtonStackProps(Text, OnActivated, IsDisabled, Text1, OnActiv
 end
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), Data (copy), FFlagInExperienceAddPhoneViewNewCopy (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), StyleModule (copy), _Vector2 (copy), UseExternalEventFunction (copy), UserInputService (copy), RoactModule (copy), CountryCodeButtonModule (copy), GetFFlagAddMorePhoneUpsellEventsFunction (copy), TextField (copy), NormalizeFontFaceFunction (copy), InteractiveAlert (copy), getButtonStackProps (copy), CountryCodeDropdownContainer (copy)
-	local MergePropsModuleResult = MergePropsModule(Data, p1)
-	local Data1 = if FFlagInExperienceAddPhoneViewNewCopy then {
+	-- upvalues: MergePropsModule (copy), config (copy), FFlagInExperienceAddPhoneViewNewCopy (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), StyleModule (copy), _Vector2 (copy), UseExternalEventFunction (copy), UserInputService (copy), RoactModule (copy), CountryCodeButtonModule (copy), GetFFlagAddMorePhoneUpsellEventsFunction (copy), TextField (copy), NormalizeFontFaceFunction (copy), InteractiveAlert (copy), getButtonStackProps (copy), CountryCodeDropdownContainer (copy)
+	local MergePropsModuleResult = MergePropsModule(config, p1)
+	local Config = if FFlagInExperienceAddPhoneViewNewCopy then {
 		phoneNumberKey = "Feature.VerificationUpsell.Label.PhoneNumber",
 		disclaimerKey = "Feature.VerificationUpsell.Description.VerificationCodeSmsFeesMayApply",
 		termsOfUseKey = "Feature.VerificationUpsell.Action.TermsOfUse",
@@ -82,14 +78,14 @@ return function(p1)
 	}
 	
 	if MergePropsModuleResult.extraButtonKey and MergePropsModuleResult.extraButtonKey ~= "" then
-		Data1.extraButtonKey = MergePropsModuleResult.extraButtonKey
+		Config.extraButtonKey = MergePropsModuleResult.extraButtonKey
 	end
 	local UseStyleResult = UseStyleFunction()
 	local Tokens = UseStyleResult.Tokens
 	local BodyLarge = Tokens.Typography.BodyLarge
 	local BodyLargeFont = BodyLarge.Font
 	local FontSize = BodyLarge.FontSize
-	local UseLocalizationResult = UseLocalizationFunction(Data1)
+	local UseLocalizationResult = UseLocalizationFunction(Config)
 	local BaseSize = UseStyleResult.Font.BaseSize
 	local RelativeSize = UseStyleResult.Font.CaptionHeader.RelativeSize
 	local IsDisabled = MergePropsModuleResult.isDisabled
@@ -122,7 +118,7 @@ return function(p1)
 		_Vector2_3 = UseRefResult2.current.AbsolutePosition
 	end
 	local Smallest = math.min(MergePropsModuleResult.screenSize.Y - (_Vector2_1.Y + Size1200 + Small - _Vector2_2.Y) - Small, 400)
-	local UseResult = ReactModule.useCallback(function(p2)
+	UseExternalEventFunction(UserInputService.InputBegan, (ReactModule.useCallback(function(p2)
 		-- upvalues: Size1200 (copy), Small (copy), _Vector2_3 (ref), UseStateResult1 (copy), Smallest (ref), Largest (copy), UseStateResult (copy), UseStateResult2 (copy)
 		local NewSize = Size1200 + Small
 		local IsYBelow: boolean = _Vector2_3.X < p2.Position.X and (p2.Position.X < _Vector2_3.X + UseStateResult1 and _Vector2_3.Y + NewSize < p2.Position.Y) and p2.Position.Y < _Vector2_3.Y + NewSize + Smallest
@@ -137,8 +133,7 @@ return function(p1)
 		UseStateResult1,
 		Largest,
 		Size1200
-	})
-	UseExternalEventFunction(UserInputService.InputBegan, UseResult)
+	})))
 	local IsNotErrorMessageMatch: boolean = MergePropsModuleResult.errorMessage and MergePropsModuleResult.errorMessage ~= ""
 	local Frame = ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -211,108 +206,6 @@ return function(p1)
 			AutomaticSize = Enum.AutomaticSize.Y
 		})
 	})
-	local Element = ReactModule.createElement(InteractiveAlert, {
-		screenSize = MergePropsModuleResult.screenSize,
-		buttonStackInfo = getButtonStackProps(UseLocalizationResult.buttonKey, MergePropsModuleResult.onSetPhoneNumber, IsDisabled, UseLocalizationResult.extraButtonKey, MergePropsModuleResult.onExtraButtonClick),
-		position = MergePropsModuleResult.isKeyboardShowing and UDim2.new(0.5, 0, 1, -MergePropsModuleResult.keyboardHeight) or UDim2.fromScale(0.5, 0.5),
-		anchorPoint = MergePropsModuleResult.isKeyboardShowing and Vector2.new(0.5, 1) or nil,
-		title = UseLocalizationResult.titleKey,
-		onAbsoluteSizeChanged = OnAbsoluteSizeChanged,
-		onCloseClicked = MergePropsModuleResult.onClose,
-		middleContent = if FFlagInExperienceAddPhoneViewNewCopy then function()
-			-- upvalues: ReactModule (upval), Tokens (copy), UseLocalizationResult (copy), BaseSize (copy), UseStyleResult (copy), NormalizeFontFaceFunction (upval), Frame (copy), RelativeSize (copy)
-			return ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				AutomaticSize = Enum.AutomaticSize.Y,
-				Size = UDim2.new(1, 0, 0, 0)
-			}, {
-				AddPhoneViewFrame = ReactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					AutomaticSize = Enum.AutomaticSize.Y,
-					Size = UDim2.new(1, 0, 0, 0)
-				}, {
-					ListLayout = ReactModule.createElement("UIListLayout", {
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						Padding = UDim.new(0, Tokens.Size.Size_200)
-					}),
-					SubtitleText = ReactModule.createElement("TextLabel", {
-						LayoutOrder = -1,
-						BackgroundTransparency = 1,
-						TextWrapped = true,
-						Text = UseLocalizationResult.subtitleKey,
-						TextSize = BaseSize,
-						TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
-						TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
-						FontFace = NormalizeFontFaceFunction(Tokens.Typography.BodyLarge.Font),
-						TextXAlignment = Enum.TextXAlignment.Left,
-						Size = UDim2.new(1, 0, 0, 0),
-						AutomaticSize = Enum.AutomaticSize.Y
-					}),
-					PhoneInput = Frame,
-					PhonePrivacyText = ReactModule.createElement("TextLabel", {
-						LayoutOrder = 2,
-						BackgroundTransparency = 1,
-						TextWrapped = true,
-						Text = UseLocalizationResult.phonePrivacyDisclaimerKey,
-						TextSize = BaseSize * RelativeSize,
-						TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
-						TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
-						FontFace = NormalizeFontFaceFunction(Tokens.Typography.BodyLarge.Font),
-						TextXAlignment = Enum.TextXAlignment.Left,
-						Size = UDim2.new(1, 0, 0, 0),
-						AutomaticSize = Enum.AutomaticSize.Y
-					}),
-					PrivacyText = ReactModule.createElement("TextLabel", {
-						LayoutOrder = 3,
-						BackgroundTransparency = 1,
-						TextWrapped = true,
-						Text = UseLocalizationResult.disclaimerKey,
-						TextSize = BaseSize * RelativeSize,
-						TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
-						TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
-						FontFace = NormalizeFontFaceFunction(Tokens.Typography.BodyLarge.Font),
-						TextXAlignment = Enum.TextXAlignment.Left,
-						Size = UDim2.new(1, 0, 0, 0),
-						AutomaticSize = Enum.AutomaticSize.Y
-					})
-				})
-			})
-		end else function()
-			-- upvalues: ReactModule (upval), Tokens (copy), Frame (copy), UseLocalizationResult (copy), BaseSize (copy), RelativeSize (copy), UseStyleResult (copy), NormalizeFontFaceFunction (upval)
-			return ReactModule.createElement("Frame", {
-				BackgroundTransparency = 1,
-				AutomaticSize = Enum.AutomaticSize.Y,
-				Size = UDim2.new(1, 0, 0, 0)
-			}, {
-				AddPhoneViewFrame = ReactModule.createElement("Frame", {
-					BackgroundTransparency = 1,
-					AutomaticSize = Enum.AutomaticSize.Y,
-					Size = UDim2.new(1, 0, 0, 0)
-				}, {
-					ListLayout = ReactModule.createElement("UIListLayout", {
-						SortOrder = Enum.SortOrder.LayoutOrder,
-						HorizontalAlignment = Enum.HorizontalAlignment.Center,
-						Padding = UDim.new(0, Tokens.Size.Size_200)
-					}),
-					PhoneInput = Frame,
-					PrivacyText = ReactModule.createElement("TextLabel", {
-						LayoutOrder = 2,
-						BackgroundTransparency = 1,
-						TextWrapped = true,
-						Text = UseLocalizationResult.disclaimerKey,
-						TextSize = BaseSize * RelativeSize,
-						TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
-						TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
-						FontFace = NormalizeFontFaceFunction(Tokens.Typography.BodyLarge.Font),
-						TextXAlignment = Enum.TextXAlignment.Left,
-						Size = UDim2.new(1, 0, 0, 0),
-						AutomaticSize = Enum.AutomaticSize.Y
-					})
-				})
-			})
-		end
-	})
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -320,7 +213,108 @@ return function(p1)
 		BorderSizePixel = 0,
 		[RoactModule.Ref] = UseRefResult1
 	}, {
-		AddPhoneView = Element,
+		AddPhoneView = ReactModule.createElement(InteractiveAlert, {
+			screenSize = MergePropsModuleResult.screenSize,
+			buttonStackInfo = getButtonStackProps(UseLocalizationResult.buttonKey, MergePropsModuleResult.onSetPhoneNumber, IsDisabled, UseLocalizationResult.extraButtonKey, MergePropsModuleResult.onExtraButtonClick),
+			position = MergePropsModuleResult.isKeyboardShowing and UDim2.new(0.5, 0, 1, -MergePropsModuleResult.keyboardHeight) or UDim2.fromScale(0.5, 0.5),
+			anchorPoint = MergePropsModuleResult.isKeyboardShowing and Vector2.new(0.5, 1) or nil,
+			title = UseLocalizationResult.titleKey,
+			onAbsoluteSizeChanged = OnAbsoluteSizeChanged,
+			onCloseClicked = MergePropsModuleResult.onClose,
+			middleContent = if FFlagInExperienceAddPhoneViewNewCopy then function()
+				-- upvalues: ReactModule (upval), Tokens (copy), UseLocalizationResult (copy), BaseSize (copy), UseStyleResult (copy), NormalizeFontFaceFunction (upval), Frame (copy), RelativeSize (copy)
+				return ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					AutomaticSize = Enum.AutomaticSize.Y,
+					Size = UDim2.new(1, 0, 0, 0)
+				}, {
+					AddPhoneViewFrame = ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						AutomaticSize = Enum.AutomaticSize.Y,
+						Size = UDim2.new(1, 0, 0, 0)
+					}, {
+						ListLayout = ReactModule.createElement("UIListLayout", {
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							HorizontalAlignment = Enum.HorizontalAlignment.Center,
+							Padding = UDim.new(0, Tokens.Size.Size_200)
+						}),
+						SubtitleText = ReactModule.createElement("TextLabel", {
+							LayoutOrder = -1,
+							BackgroundTransparency = 1,
+							TextWrapped = true,
+							Text = UseLocalizationResult.subtitleKey,
+							TextSize = BaseSize,
+							TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
+							TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
+							FontFace = NormalizeFontFaceFunction(Tokens.Typography.BodyLarge.Font),
+							TextXAlignment = Enum.TextXAlignment.Left,
+							Size = UDim2.new(1, 0, 0, 0),
+							AutomaticSize = Enum.AutomaticSize.Y
+						}),
+						PhoneInput = Frame,
+						PhonePrivacyText = ReactModule.createElement("TextLabel", {
+							LayoutOrder = 2,
+							BackgroundTransparency = 1,
+							TextWrapped = true,
+							Text = UseLocalizationResult.phonePrivacyDisclaimerKey,
+							TextSize = BaseSize * RelativeSize,
+							TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
+							TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
+							FontFace = NormalizeFontFaceFunction(Tokens.Typography.BodyLarge.Font),
+							TextXAlignment = Enum.TextXAlignment.Left,
+							Size = UDim2.new(1, 0, 0, 0),
+							AutomaticSize = Enum.AutomaticSize.Y
+						}),
+						PrivacyText = ReactModule.createElement("TextLabel", {
+							LayoutOrder = 3,
+							BackgroundTransparency = 1,
+							TextWrapped = true,
+							Text = UseLocalizationResult.disclaimerKey,
+							TextSize = BaseSize * RelativeSize,
+							TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
+							TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
+							FontFace = NormalizeFontFaceFunction(Tokens.Typography.BodyLarge.Font),
+							TextXAlignment = Enum.TextXAlignment.Left,
+							Size = UDim2.new(1, 0, 0, 0),
+							AutomaticSize = Enum.AutomaticSize.Y
+						})
+					})
+				})
+			end else function()
+				-- upvalues: ReactModule (upval), Tokens (copy), Frame (copy), UseLocalizationResult (copy), BaseSize (copy), RelativeSize (copy), UseStyleResult (copy), NormalizeFontFaceFunction (upval)
+				return ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					AutomaticSize = Enum.AutomaticSize.Y,
+					Size = UDim2.new(1, 0, 0, 0)
+				}, {
+					AddPhoneViewFrame = ReactModule.createElement("Frame", {
+						BackgroundTransparency = 1,
+						AutomaticSize = Enum.AutomaticSize.Y,
+						Size = UDim2.new(1, 0, 0, 0)
+					}, {
+						ListLayout = ReactModule.createElement("UIListLayout", {
+							SortOrder = Enum.SortOrder.LayoutOrder,
+							HorizontalAlignment = Enum.HorizontalAlignment.Center,
+							Padding = UDim.new(0, Tokens.Size.Size_200)
+						}),
+						PhoneInput = Frame,
+						PrivacyText = ReactModule.createElement("TextLabel", {
+							LayoutOrder = 2,
+							BackgroundTransparency = 1,
+							TextWrapped = true,
+							Text = UseLocalizationResult.disclaimerKey,
+							TextSize = BaseSize * RelativeSize,
+							TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
+							TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
+							FontFace = NormalizeFontFaceFunction(Tokens.Typography.BodyLarge.Font),
+							TextXAlignment = Enum.TextXAlignment.Left,
+							Size = UDim2.new(1, 0, 0, 0),
+							AutomaticSize = Enum.AutomaticSize.Y
+						})
+					})
+				})
+			end
+		}),
 		CountryCodeSelectorFrame = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			ZIndex = 2,

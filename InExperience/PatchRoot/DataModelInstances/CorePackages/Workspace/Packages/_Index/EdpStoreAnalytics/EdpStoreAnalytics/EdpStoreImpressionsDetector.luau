@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local EdpStoreAnalytics = script:FindFirstAncestor("EdpStoreAnalytics")
+﻿local EdpStoreAnalytics = script:FindFirstAncestor("EdpStoreAnalytics")
 local Parent = EdpStoreAnalytics.Parent
 local ReactModule = require(Parent.React)
-local AppCommonLibModule = require(Parent.AppCommonLib)
 local ConstantsModule = require(EdpStoreAnalytics.Constants)
 local EdpStoreAnalyticsLoggerModule = require(EdpStoreAnalytics.EdpStoreAnalyticsLogger)
-local Signal = AppCommonLibModule.Signal
+local Signal = require(Parent.AppCommonLib).Signal
 local ScreenSizeImpressionsDetector = require(Parent.Impressions).ScreenSizeImpressionsDetector
 
 return function(p1)
@@ -40,6 +36,8 @@ return function(p1)
 					layoutOrder = tonumber(Entry[1])
 				})
 				EdpStoreAnalyticsLoggerModule.logExperienceStoreExposure()
+				
+				return
 			end
 		end, { p1.parameters }),
 		impressionsTag = p1.impressionsTag

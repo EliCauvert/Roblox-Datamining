@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.1ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ConfigModule = require(ExpChat.Config)
@@ -24,7 +21,7 @@ local FFlagExpChatGlobalTabDefaultModule = require(ExpChat.Flags.FFlagExpChatGlo
 local FFlagExpChatMemoizeChannelBarModule = require(ExpChat.Flags.FFlagExpChatMemoizeChannelBar)
 local UnreachableFunction = ExpChatSharedModule.TabTypes.unreachable
 local _Color3 = Color3.fromRGB(255, 255, 255)
-local Config = {
+local config = {
 	channelName = "",
 	hasUnreadMessages = false,
 	isDividerVisible = false,
@@ -52,8 +49,8 @@ local function createUnreadDot(Position, SetTransparencyResult)
 end
 
 local function ChannelTab(p1)
-	-- upvalues: Dictionary (copy), Config (copy), UseTabImpressionModule (copy), FFlagExpChatGlobalTabDefaultModule (copy), LocalizationModule (copy), FFlagExpChatUseSharedChannelTabDisplayLabel (copy), ChannelTabDisplayLabel (copy), Players (copy), GetOtherDisplayNameInWhisperChannelModule (copy), UnreachableFunction (copy), ReactModule (copy), UseSelectionCursorFunction (copy), CursorKind (copy), TextService (copy), GetUnreadIndicatorLayoutModule (copy), FFlagExpChatMemoizeChannelBarModule (copy), Interactable (copy), createUnreadDot (copy), _Color3 (copy), ConfigModule (copy)
-	local JoinResult = Dictionary.join(Config, p1)
+	-- upvalues: Dictionary (copy), config (copy), UseTabImpressionModule (copy), FFlagExpChatGlobalTabDefaultModule (copy), LocalizationModule (copy), FFlagExpChatUseSharedChannelTabDisplayLabel (copy), ChannelTabDisplayLabel (copy), Players (copy), GetOtherDisplayNameInWhisperChannelModule (copy), UnreachableFunction (copy), ReactModule (copy), UseSelectionCursorFunction (copy), CursorKind (copy), TextService (copy), GetUnreadIndicatorLayoutModule (copy), FFlagExpChatMemoizeChannelBarModule (copy), Interactable (copy), createUnreadDot (copy), _Color3 (copy), ConfigModule (copy)
+	local JoinResult = Dictionary.join(config, p1)
 	UseTabImpressionModule({
 		enabled = JoinResult.isLayoutReady,
 		name = JoinResult.channelName,
@@ -127,7 +124,7 @@ local function ChannelTab(p1)
 			GetTextBoundsParams.Text = Text
 			GetTextBoundsParams.Font = JoinResult.channelTabsSettings.FontFace
 			GetTextBoundsParams.Size = JoinResult.channelTabsSettings.TextSize
-			GetTextBoundsParams.Width = math.huge
+			GetTextBoundsParams.Width = 1e999
 			local Success, Result = pcall(function()
 				-- upvalues: TextService (upval), GetTextBoundsParams (copy)
 				return TextService:GetTextBoundsAsync(GetTextBoundsParams)
@@ -165,13 +162,6 @@ local function ChannelTab(p1)
 			return if p2 then UDim2.fromOffset(p2.textLeft, 0) else UDim2.fromOffset(28, 0)
 		end)
 	end
-	local UseResult = if FFlagExpChatMemoizeChannelBarModule then ReactModule.useCallback(function()
-		-- upvalues: JoinResult (copy)
-		if JoinResult.onTabSelected then
-			JoinResult.onTabSelected(JoinResult.channelName)
-		end
-	end, { JoinResult.onTabSelected, JoinResult.channelName }) else JoinResult.onTabSelected
-	
 	return ReactModule.createElement(Interactable, {
 		Size = UDim2.fromScale(1, 1),
 		BackgroundTransparency = JoinResult.isTabCollapsed and JoinResult.setTransparency(JoinResult.channelTabsSettings.BackgroundTransparency) or 1,
@@ -186,7 +176,12 @@ local function ChannelTab(p1)
 		SelectionImageObject = UseSelectionCursorResult,
 		onStateChanged = if FFlagExpChatMemoizeChannelBarModule then nil else function() end,
 		[ReactModule.Change.AbsoluteSize] = v39,
-		[ReactModule.Event.Activated] = UseResult,
+		[ReactModule.Event.Activated] = if FFlagExpChatMemoizeChannelBarModule then ReactModule.useCallback(function()
+			-- upvalues: JoinResult (copy)
+			if JoinResult.onTabSelected then
+				JoinResult.onTabSelected(JoinResult.channelName)
+			end
+		end, { JoinResult.onTabSelected, JoinResult.channelName }) else JoinResult.onTabSelected,
 		[ReactModule.Event.MouseEnter] = function()
 			-- upvalues: JoinResult (copy), UseStateResult2 (copy)
 			if JoinResult.isTabCollapsed then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local Parent = SduiCoreSystem.Parent
 local _ = require(Parent.Signals)
 local _ = require(Parent.Foundation)
@@ -22,13 +19,13 @@ local function resolveTokenValueToNumber(Tokens, Text: string)
 	local SplitDottedPathModuleResult = SplitDottedPathModule(Segment)
 	local CountSplitDottedPathModuleResult = #SplitDottedPathModuleResult
 	
-	for i, Value in SplitDottedPathModuleResult do
-		local Token = Tokens1[Value]
+	for i, value in SplitDottedPathModuleResult do
+		local Token = Tokens1[value]
 		
 		if i ~= CountSplitDottedPathModuleResult and typeof(Token) ~= "table" then
 			error(`Token path {Segment} invalid`)
 		end
-		Tokens1 = Tokens1[Value]
+		Tokens1 = Tokens1[value]
 	end
 	if typeof(Tokens1) ~= "number" then
 		error(`Token path {Segment} did not resolve to a number: {Text}`)
@@ -50,6 +47,8 @@ local function getTokenOrNumber(p1, p2, p3, p4)
 		end
 	elseif typeof(p1) ~= "string" then
 		error("Expected number or token string, got " .. typeof(p1))
+		
+		return
 	else
 		local Success, Result = pcall(function()
 			-- upvalues: resolveTokenValueToNumber (upval), GetSduiTokensStoreModule (upval), p2 (copy), p4 (copy), p1 (copy)
@@ -70,15 +69,11 @@ local Callback1 = if FFlagSduiPropParsersShouldHandleTokens then function(Text, 
 		-- upvalues: Text (copy), getTokenOrNumber (upval), p1 (copy), p2 (copy)
 		local Parts = string.split(Text, ",")
 		
-		if #Parts ~= 4 then
+		if #Parts == 4 then
+			return UDim2.new(tonumber(Parts[1]) or 0, getTokenOrNumber(Parts[2], p1, p2, "parseUDim2"), tonumber(Parts[3]) or 0, (getTokenOrNumber(Parts[4], p1, p2, "parseUDim2")))
+		else
 			error("Not enough components in string to parse UDim2")
-			
-			return
 		end
-		local ParseUDim2 = getTokenOrNumber(Parts[2], p1, p2, "parseUDim2")
-		local ParseUDim2_1 = getTokenOrNumber(Parts[4], p1, p2, "parseUDim2")
-		
-		return UDim2.new(tonumber(Parts[1]) or 0, ParseUDim2, tonumber(Parts[3]) or 0, ParseUDim2_1)
 	end)
 	
 	if Success and Result then
@@ -120,14 +115,11 @@ local Callback = if FFlagSduiPropParsersShouldHandleTokens then function(Text, p
 		-- upvalues: Text (copy), getTokenOrNumber (upval), p1 (copy), p2 (copy)
 		local Parts = string.split(Text, ",")
 		
-		if #Parts ~= 2 then
+		if #Parts == 2 then
+			return UDim.new(tonumber(Parts[1]) or 0, (getTokenOrNumber(Parts[2], p1, p2, "parseUDim")))
+		else
 			error("Not enough components in string to parse UDim")
-			
-			return
 		end
-		local ParseUDim = getTokenOrNumber(Parts[2], p1, p2, "parseUDim")
-		
-		return UDim.new(tonumber(Parts[1]) or 0, ParseUDim)
 	end)
 	
 	if Success and Result then
@@ -198,10 +190,10 @@ local function isStructEnvelope(List): boolean
 	end
 	local Flag = false
 	
-	for _, Field in Fields do
-		if typeof(Field) ~= "table" then
+	for _, field in Fields do
+		if typeof(field) ~= "table" then
 			return false
-		elseif typeof(Field.kind) == "table" and typeof(Field.kind.type) == "string" then
+		elseif typeof(field.kind) == "table" and typeof(field.kind.type) == "string" then
 			Flag = true
 		end
 	end
@@ -217,57 +209,50 @@ local function parseStruct(List)
 		return Callback2(List)
 	end
 	local MapPropNameFunction = ProtoVariableMapperModule.mapPropName
-	local T = {}
+	local t = {}
 	
-	for i, Value in List do
-		T[if typeof(i) == "string" then MapPropNameFunction(i) else i] = if typeof(Value) == "table" then parseStruct(Value) else Value
+	for i, value in List do
+		t[if typeof(i) == "string" then MapPropNameFunction(i) else i] = if typeof(value) == "table" then parseStruct(value) else value
 	end
-	return T
+	return t
 end
 
 local Callback3 = nil
 
 local function unwrapStructList(p1)
 	-- upvalues: Callback3 (ref)
-	local T = {}
+	local t = {}
 	local Values = if typeof(p1) == "table" then p1.values else nil
 	
 	if typeof(Values) ~= "table" then
-		return T
+		return t
 	end
-	for i, Value in Values do
-		T[i] = Callback3(Value)
+	for i, value in Values do
+		t[i] = Callback3(value)
 	end
-	return T
+	return t
 end
 
 Callback3 = function(p2)
 	-- upvalues: parseStruct (copy), unwrapStructList (copy)
-	if typeof(p2) ~= "table" then
-		return p2
-	end
-	local Kind = p2.kind
-	
-	if typeof(Kind) ~= "table" or typeof(Kind.type) ~= "string" then
-		return parseStruct(p2)
-	elseif Kind.type == "null_value" then
-		return nil
-	elseif Kind.type == "struct_value" then
-		return parseStruct(Kind.value)
+	if typeof(p2) == "table" then
+		local Kind = p2.kind
+		
+		return if typeof(Kind) == "table" and typeof(Kind.type) == "string" then if Kind.type == "null_value" then nil elseif Kind.type == "struct_value" then parseStruct(Kind.value) elseif Kind.type == "list_value" then unwrapStructList(Kind.value) else Kind.value else parseStruct(p2)
 	else
-		return if Kind.type == "list_value" then unwrapStructList(Kind.value) else Kind.value
+		return p2
 	end
 end
 
 Callback2 = function(p2)
 	-- upvalues: ProtoVariableMapperModule (copy), Callback3 (ref)
 	local MapPropNameFunction = ProtoVariableMapperModule.mapPropName
-	local T = {}
+	local t = {}
 	
-	for i, Field in p2.fields do
-		T[if typeof(i) == "string" then MapPropNameFunction(i) else i] = Callback3(Field)
+	for i, field in p2.fields do
+		t[if typeof(i) == "string" then MapPropNameFunction(i) else i] = Callback3(field)
 	end
-	return T
+	return t
 end
 
 local function parseColor3(EndColor)
@@ -287,7 +272,7 @@ local function parseColor3(EndColor)
 	end
 end
 
-local Config = {
+local config = {
 	startOpacity = 0,
 	endOpacity = 1,
 	degree = 270,
@@ -299,8 +284,8 @@ return {
 	parseUDim = Callback,
 	parseUDim2 = Callback1,
 	parseNumber = parseNumber,
-	applyTokenScaling = function(Scale, p3)
-		return Scale * (p3 and p3.Config.UI.Scale or 1)
+	applyTokenScaling = function(p3, p4)
+		return p3 * (p4 and p4.Config.UI.Scale or 1)
 	end,
 	parseUiScaledNumber = function(p3, p4)
 		-- upvalues: parseNumber (copy)
@@ -320,12 +305,12 @@ return {
 		if typeof(List) ~= "table" then
 			return List
 		end
-		local T = {}
+		local t = {}
 		
-		for i, Value in List do
-			T[i] = parseStruct(Value)
+		for i, value in List do
+			t[i] = parseStruct(value)
 		end
-		return T
+		return t
 	end,
 	parsePymkItems = ParsePymkItemsModule,
 	parseStringArray = function(p3)
@@ -336,14 +321,14 @@ return {
 	end,
 	parseColor3 = parseColor3,
 	parseGradient = function(p3)
-		-- upvalues: parseStruct (copy), Config (copy), parseColor3 (copy)
+		-- upvalues: parseStruct (copy), config (copy), parseColor3 (copy)
 		local ParseStructResult = parseStruct(p3)
 		
 		if typeof(ParseStructResult) ~= "table" then
 			error(`Could not resolve gradient from input: {p3}`)
 		end
-		local StartColor = if ParseStructResult.startColor == nil then Config.startColor else parseColor3(ParseStructResult.startColor)
-		local EndColor = if ParseStructResult.endColor == nil then Config.endColor else parseColor3(ParseStructResult.endColor)
+		local StartColor = if ParseStructResult.startColor == nil then config.startColor else parseColor3(ParseStructResult.startColor)
+		local EndColor = if ParseStructResult.endColor == nil then config.endColor else parseColor3(ParseStructResult.endColor)
 		
 		if StartColor == nil or EndColor == nil then
 			error(`Could not resolve gradient colors from input: {p3}`)
@@ -360,17 +345,13 @@ return {
 		return {
 			startColor = StartColor,
 			endColor = EndColor,
-			startOpacity = if ParseStructResult.startOpacity == nil then Config.startOpacity else ParseStructResult.startOpacity,
-			endOpacity = if ParseStructResult.endOpacity == nil then Config.endOpacity else ParseStructResult.endOpacity,
-			degree = if ParseStructResult.degree == nil then Config.degree else ParseStructResult.degree
+			startOpacity = if ParseStructResult.startOpacity == nil then config.startOpacity else ParseStructResult.startOpacity,
+			endOpacity = if ParseStructResult.endOpacity == nil then config.endOpacity else ParseStructResult.endOpacity,
+			degree = if ParseStructResult.degree == nil then config.degree else ParseStructResult.degree
 		}
 	end,
 	parseColorPropLegacy = function(p3)
-		if typeof(p3) == "string" then
-			return Color3.fromHex(p3)
-		else
-			return p3
-		end
+		return if typeof(p3) == "string" then Color3.fromHex(p3) else p3
 	end,
 	parseFocusNavActions = function(p3)
 		-- upvalues: InputHandlersModule (copy)
@@ -380,18 +361,18 @@ return {
 		local Keys = {}
 		
 		if typeof(p3.keys) == "table" then
-			for i, Key in p3.keys do
-				if typeof(Key) == "EnumItem" and typeof(i) == "string" then
-					Keys[Key] = i
+			for i, key in p3.keys do
+				if typeof(key) == "EnumItem" and typeof(i) == "string" then
+					Keys[key] = i
 				end
 			end
 		end
 		local Events = {}
 		
 		if typeof(p3.events) == "table" then
-			for i, Event in p3.events do
-				if typeof(i) == "string" and typeof(Event) == "function" then
-					Events[i] = { handler = InputHandlersModule.onRelease(Event) }
+			for i1, event in p3.events do
+				if typeof(i1) == "string" and typeof(event) == "function" then
+					Events[i1] = { handler = InputHandlersModule.onRelease(event) }
 				end
 			end
 		end

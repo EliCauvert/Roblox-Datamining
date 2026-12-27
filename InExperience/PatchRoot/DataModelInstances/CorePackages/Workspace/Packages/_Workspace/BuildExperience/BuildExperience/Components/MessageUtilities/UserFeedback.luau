@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(script.Parent.FeedbackAction)
@@ -18,23 +15,23 @@ return function(p1)
 	local SelectedAction = p1.selectedAction
 	local Elements = {}
 	
-	for LayoutOrder, Icon in p1.icons do
-		local IsSelectedActionMatch = SelectedAction == Icon.action
-		local Data = if IsSelectedActionMatch then { name = Icon.iconName, variant = IconVariant.Filled } else Icon.iconName
-		local TestId1 = Icon.testId or `{TestId}-{Icon.iconName}`
-		Elements[Icon.testId or `{Icon.iconName}-{LayoutOrder}`] = ReactModule.createElement(IconButton, {
+	for LayoutOrder, icon in p1.icons do
+		local IsSelectedActionMatch = SelectedAction == icon.action
+		Elements[icon.testId or `{icon.iconName}-{LayoutOrder}`] = ReactModule.createElement(IconButton, {
 			LayoutOrder = LayoutOrder,
-			icon = Data,
-			isDisabled = Icon.isDisabled,
+			icon = if IsSelectedActionMatch then { name = icon.iconName, variant = IconVariant.Filled } else icon.iconName,
+			isDisabled = icon.isDisabled,
 			onActivated = function()
-				-- upvalues: SelectedAction (copy), Icon (copy), OnActivatedFunction (copy)
-				if SelectedAction ~= Icon.action or Icon.allowRepeatedActivation == true then
-					OnActivatedFunction(Icon)
+				-- upvalues: SelectedAction (copy), icon (copy), OnActivatedFunction (copy)
+				if SelectedAction ~= icon.action or icon.allowRepeatedActivation == true then
+					OnActivatedFunction(icon)
+					
+					return
 				end
 			end,
 			size = InputSize.Small,
 			variant = ButtonVariant.Utility,
-			testId = TestId1
+			testId = icon.testId or `{TestId}-{icon.iconName}`
 		})
 	end
 	return ReactModule.createElement(View, {

@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Constants)
-local Config = {
+local config = {
 	on = {
 		background = Color3.fromRGB(14, 26, 14),
 		border = Color3.fromRGB(32, 64, 32),
@@ -19,8 +16,8 @@ local _UDim = UDim.new(0, 9)
 local _UDim1 = UDim.new(0, 8)
 
 return function(p1)
-	-- upvalues: Config (copy), RoactModule (copy), ConstantsModule (copy), _UDim (copy), _UDim1 (copy)
-	local On = p1.isOn and Config.on or Config.off
+	-- upvalues: config (copy), RoactModule (copy), ConstantsModule (copy), _UDim (copy), _UDim1 (copy)
+	local On = p1.isOn and config.on or config.off
 	
 	return RoactModule.createElement("TextButton", {
 		Text = p1.name,

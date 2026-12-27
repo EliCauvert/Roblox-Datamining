@@ -1,32 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
+﻿local StatsUtilsModule = require(game:GetService("CoreGui").RobloxGui.Modules.Stats.StatsUtils)
+local StatsAggregatorModule = {}
+StatsAggregatorModule.__index = StatsAggregatorModule
 
-local StatsUtilsModule = require(game:GetService("CoreGui").RobloxGui.Modules.Stats.StatsUtils)
-local Module = {}
-Module.__index = Module
-
-function Module.new(_statType, _numSamples: number, _pauseBetweenSamples)
-	-- upvalues: Module (copy), StatsUtilsModule (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T._statType = _statType
-	T._numSamples = _numSamples
-	T._pauseBetweenSamples = _pauseBetweenSamples
-	T._statName = StatsUtilsModule.StatNames[T._statType]
-	T._statMaxName = StatsUtilsModule.StatMaxNames[T._statType]
-	T._samples = {}
+function StatsAggregatorModule.new(_statType, _numSamples: number, _pauseBetweenSamples)
+	-- upvalues: StatsAggregatorModule (copy), StatsUtilsModule (copy)
+	local t = {}
+	setmetatable(t, StatsAggregatorModule)
+	t._statType = _statType
+	t._numSamples = _numSamples
+	t._pauseBetweenSamples = _pauseBetweenSamples
+	t._statName = StatsUtilsModule.StatNames[t._statType]
+	t._statMaxName = StatsUtilsModule.StatMaxNames[t._statType]
+	t._samples = {}
 	
 	for i = 0, _numSamples - 1 do
-		T._samples[i] = 0
+		t._samples[i] = 0
 	end
-	T._oldestIndex = 0
-	T._listeners = {}
-	T._nextListenerId = 1001
+	t._oldestIndex = 0
+	t._listeners = {}
+	t._nextListenerId = 1001
 	
-	return T
+	return t
 end
 
-function Module:AddListener(p1)
+function StatsAggregatorModule:AddListener(p1)
 	local NextListenerId = self._nextListenerId
 	self._nextListenerId += 1
 	self._listeners[NextListenerId] = p1
@@ -34,17 +31,17 @@ function Module:AddListener(p1)
 	return NextListenerId
 end
 
-function Module:RemoveListener(p1)
+function StatsAggregatorModule:RemoveListener(p1)
 	self._listeners[p1] = nil
 end
 
-function Module._notifyAllListeners(p1)
-	for _, Listener in pairs(p1._listeners) do
-		Listener()
+function StatsAggregatorModule._notifyAllListeners(p1)
+	for _, listener in pairs(p1._listeners) do
+		listener()
 	end
 end
 
-function Module:StartListening()
+function StatsAggregatorModule:StartListening()
 	if self._listening ~= true then
 		spawn(function()
 			-- upvalues: self (copy)
@@ -55,14 +52,16 @@ function Module:StartListening()
 				wait(self._pauseBetweenSamples)
 			end
 		end)
+		
+		return
 	end
 end
 
-function Module:StopListening()
+function StatsAggregatorModule:StopListening()
 	self._listening = false
 end
 
-function Module:GetValues()
+function StatsAggregatorModule:GetValues()
 	local Samples = {}
 	
 	for i = 0, self._numSamples - 1 do
@@ -71,7 +70,7 @@ function Module:GetValues()
 	return Samples
 end
 
-function Module:GetAverage()
+function StatsAggregatorModule:GetAverage()
 	local NewSample = 0
 	
 	for i = 0, self._numSamples - 1 do
@@ -80,16 +79,16 @@ function Module:GetAverage()
 	return NewSample / self._numSamples
 end
 
-function Module:GetLatestValue()
+function StatsAggregatorModule:GetLatestValue()
 	return self._samples[(self._oldestIndex + self._numSamples - 1) % self._numSamples]
 end
 
-function Module:_storeStatValue(StatValue)
+function StatsAggregatorModule:_storeStatValue(StatValue)
 	self._samples[self._oldestIndex] = StatValue
 	self._oldestIndex = (self._oldestIndex + 1) % self._numSamples
 end
 
-function Module:_getStatValue()
+function StatsAggregatorModule:_getStatValue()
 	local StatsService = game:GetService("Stats")
 	
 	if StatsService == nil then
@@ -99,17 +98,14 @@ function Module:_getStatValue()
 	
 	if PerformanceStats == nil then
 		return 0
-	end
-	local StatName = PerformanceStats:FindFirstChild(self._statName)
-	
-	if StatName == nil then
-		return 0
 	else
-		return StatName:GetValue()
+		local StatName = PerformanceStats:FindFirstChild(self._statName)
+		
+		return if StatName == nil then 0 else StatName:GetValue()
 	end
 end
 
-function Module:GetTarget()
+function StatsAggregatorModule:GetTarget()
 	local StatsService = game:GetService("Stats")
 	
 	if StatsService == nil then
@@ -119,14 +115,11 @@ function Module:GetTarget()
 	
 	if PerformanceStats == nil then
 		return 0
-	end
-	local StatMaxName = PerformanceStats:FindFirstChild(self._statMaxName)
-	
-	if StatMaxName == nil then
-		return 0
 	else
-		return StatMaxName:GetValue()
+		local StatMaxName = PerformanceStats:FindFirstChild(self._statMaxName)
+		
+		return if StatMaxName == nil then 0 else StatMaxName:GetValue()
 	end
 end
 
-return Module
+return StatsAggregatorModule

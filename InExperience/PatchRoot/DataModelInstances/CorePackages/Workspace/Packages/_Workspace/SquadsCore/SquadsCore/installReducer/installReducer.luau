@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local SquadPromptReducerModule = require(script.Parent.SquadPromptReducer)
 local RoduxNetworkingModule = require(SquadsCore.Http.RoduxNetworking)
@@ -14,7 +11,7 @@ local RoduxModule = require(Parent.Rodux)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local CreatePersistenceMiddlewareFunction = CrossExperienceModule.Middlewares.createPersistenceMiddleware
 local GetFFlagEnableCrossExpVoiceFunction = SharedFlagsModule.GetFFlagEnableCrossExpVoice
-local Data = {
+local config = {
 	NetworkStatus = RoduxNetworkingModule.installReducer(),
 	Squad = RoduxSquadsModule.installReducer(),
 	SquadPrompt = SquadPromptReducerModule,
@@ -30,11 +27,11 @@ if GetFFlagEnableCrossExpVoiceFunction() then
 	if RestoreResult and RestoreResult.Squad and RestoreResult.Squad.CrossExperienceVoice then
 		CrossExperienceVoice = RestoreResult.Squad.CrossExperienceVoice
 	end
-	Data.CrossExperienceVoice = CrossExperienceVoiceModule.installReducer(CrossExperienceVoice)
+	config.CrossExperienceVoice = CrossExperienceVoiceModule.installReducer(CrossExperienceVoice)
 end
 return function(InExperience)
-	-- upvalues: Data (copy), SquadLocationModule (copy), SquadPromptReducerModule (copy), RoduxModule (copy)
-	Data.SquadPrompt = if InExperience == SquadLocationModule.InExperience then SquadPromptReducerModule else nil
+	-- upvalues: config (copy), SquadLocationModule (copy), SquadPromptReducerModule (copy), RoduxModule (copy)
+	config.SquadPrompt = if InExperience == SquadLocationModule.InExperience then SquadPromptReducerModule else nil
 	
-	return RoduxModule.combineReducers(Data)
+	return RoduxModule.combineReducers(config)
 end

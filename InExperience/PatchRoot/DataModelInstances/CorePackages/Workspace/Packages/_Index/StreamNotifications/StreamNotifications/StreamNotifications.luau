@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local StreamNotifications = script:FindFirstAncestor("StreamNotifications")
 local Parent = StreamNotifications.Parent
 local CurrentCamera = workspace.CurrentCamera
@@ -26,29 +23,31 @@ local FFlagLuaAppSupportDeviceSafeInsets = SharedFlagsModule.FFlagLuaAppSupportD
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu
 local StreamNotificationDropdownExperimentationModule = require(StreamNotifications.StreamNotificationDropdownExperimentation)
 
-local function calculateDropdownHeight(Y): number --[[ Line: 39 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1): number
 	-- upvalues: ConstantsModule (copy)
-	return (math.min(ConstantsModule.Dropdown.MaxHeight, (math.max(Y - ConstantsModule.Dropdown.VerticalMargin, ConstantsModule.Dropdown.MinHeight))))
+	return (math.min(ConstantsModule.Dropdown.MaxHeight, (math.max(p1 - ConstantsModule.Dropdown.VerticalMargin, ConstantsModule.Dropdown.MinHeight))))
 end
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), StreamNotificationDropdownExperimentationModule (copy), ReactModule (copy), CurrentCamera (copy), ConstantsModule (copy), InputHandlersModule (copy), NotificationHelper (copy), EventStream (copy), AnalyticsConstantsModule (copy), StreamNotificationsHeaderModule (copy), StreamNotificationsContentModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), FocusNavigationEventNameEnum (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FFlagLuaAppSupportDeviceSafeInsets (copy), ReactRobloxModule (copy), CoreGui (copy), calculateDropdownHeight (copy)
+	-- upvalues: UseStyleFunction (copy), StreamNotificationDropdownExperimentationModule (copy), ReactModule (copy), CurrentCamera (copy), ConstantsModule (copy), InputHandlersModule (copy), NotificationHelper (copy), EventStream (copy), AnalyticsConstantsModule (copy), StreamNotificationsHeaderModule (copy), StreamNotificationsContentModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), FocusNavigationEventNameEnum (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FFlagLuaAppSupportDeviceSafeInsets (copy), ReactRobloxModule (copy), CoreGui (copy)
 	local UseStyleResult = UseStyleFunction()
 	local DropdownEnabled = StreamNotificationDropdownExperimentationModule.getDropdownEnabled()
-	local UseStateResult, UseStateResult2 = ReactModule.useState(if DropdownEnabled then calculateDropdownHeight(CurrentCamera.ViewportSize.Y) else 0)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(if DropdownEnabled then math.min(ConstantsModule.Dropdown.MaxHeight, (math.max(CurrentCamera.ViewportSize.Y - ConstantsModule.Dropdown.VerticalMargin, ConstantsModule.Dropdown.MinHeight))) else 0)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(CurrentCamera.ViewportSize.X < ConstantsModule.Modal.WidthLimit)
 	ReactModule.useEffect(function()
-		-- upvalues: DropdownEnabled (copy), UseStateResult2 (copy), CurrentCamera (upval), ConstantsModule (upval), UseStateResult2_1 (copy), calculateDropdownHeight (upval)
+		-- upvalues: DropdownEnabled (copy), UseStateResult2 (copy), CurrentCamera (upval), ConstantsModule (upval), UseStateResult2_1 (copy)
 		if DropdownEnabled then
-			UseStateResult2(calculateDropdownHeight(CurrentCamera.ViewportSize.Y))
+			UseStateResult2((math.min(ConstantsModule.Dropdown.MaxHeight, (math.max(CurrentCamera.ViewportSize.Y - ConstantsModule.Dropdown.VerticalMargin, ConstantsModule.Dropdown.MinHeight)))))
 		end
 		local Connection = CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-			-- upvalues: DropdownEnabled (upval), UseStateResult2 (upval), CurrentCamera (upval), ConstantsModule (upval), UseStateResult2_1 (upval), calculateDropdownHeight (upval)
+			-- upvalues: DropdownEnabled (upval), UseStateResult2 (upval), CurrentCamera (upval), ConstantsModule (upval), UseStateResult2_1 (upval)
 			if DropdownEnabled then
-				UseStateResult2(calculateDropdownHeight(CurrentCamera.ViewportSize.Y))
+				UseStateResult2((math.min(ConstantsModule.Dropdown.MaxHeight, (math.max(CurrentCamera.ViewportSize.Y - ConstantsModule.Dropdown.VerticalMargin, ConstantsModule.Dropdown.MinHeight)))))
 			end
 			if CurrentCamera.ViewportSize.X < ConstantsModule.Modal.WidthLimit then
 				UseStateResult2_1(true)
+				
+				return
 			else
 				UseStateResult2_1(false)
 			end
@@ -105,66 +104,65 @@ return function(p1)
 				dropdownHeight = UseStateResult
 			})
 		})
-	end
-	local Element = ReactModule.createElement(FocusNavigableSurfaceWrapper, {
-		isIsolated = true,
-		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		frameProps = { ref = UseRefResult },
-		customEventHandlers = {
-			[FocusNavigationEventNameEnum.NavigateBack] = { handler = UseMemoResult }
-		}
-	}, {
-		TextButtonOverlayBackground = ReactModule.createElement("TextButton", {
-			ref = UseRefResult,
-			Selectable = false,
-			Size = UDim2.new(1, 0, 1, 0),
-			Position = UDim2.new(0.5, 0, 0.5, 0),
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			BackgroundTransparency = if UseStateResult3 then UseStyleResult.Theme.Overlay.Transparency else 1,
-			BackgroundColor3 = UseStyleResult.Theme.Overlay.Color,
-			AutoButtonColor = false,
-			BorderSizePixel = 0,
-			Text = "",
-			[ReactModule.Event.Activated] = function()
-				-- upvalues: p1 (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval)
-				p1.displayStream(false)
-				NotificationHelper.fireEvent(EventStream, AnalyticsConstantsModule.Context.click, AnalyticsConstantsModule.EventNames.closeContent, {
-					closeMethod = AnalyticsConstantsModule.CloseMethod.backgroundOverlay
-				})
-			end
+	else
+		local Element = ReactModule.createElement(FocusNavigableSurfaceWrapper, {
+			isIsolated = true,
+			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
+			frameProps = { ref = UseRefResult },
+			customEventHandlers = {
+				[FocusNavigationEventNameEnum.NavigateBack] = { handler = UseMemoResult }
+			}
 		}, {
-			StreamNotificationsFrame = ReactModule.createElement("TextButton", {
+			TextButtonOverlayBackground = ReactModule.createElement("TextButton", {
+				ref = UseRefResult,
+				Selectable = false,
+				Size = UDim2.new(1, 0, 1, 0),
+				Position = UDim2.new(0.5, 0, 0.5, 0),
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				BackgroundTransparency = if UseStateResult3 then UseStyleResult.Theme.Overlay.Transparency else 1,
+				BackgroundColor3 = UseStyleResult.Theme.Overlay.Color,
 				AutoButtonColor = false,
 				BorderSizePixel = 0,
 				Text = "",
-				Selectable = false,
-				Size = if UseStateResult1 then UDim2.new(1, 0, 1, 0) else UDim2.new(0, ConstantsModule.Modal.Width, 0, ConstantsModule.Modal.Height),
-				Position = UDim2.new(0.5, 0, 0.5, 0),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				BackgroundColor3 = UseStyleResult.Theme.BackgroundDefault.Color,
-				BackgroundTransparency = UseStyleResult.Theme.BackgroundDefault.Transparency
+				[ReactModule.Event.Activated] = function()
+					-- upvalues: p1 (copy), NotificationHelper (upval), EventStream (upval), AnalyticsConstantsModule (upval)
+					p1.displayStream(false)
+					NotificationHelper.fireEvent(EventStream, AnalyticsConstantsModule.Context.click, AnalyticsConstantsModule.EventNames.closeContent, {
+						closeMethod = AnalyticsConstantsModule.CloseMethod.backgroundOverlay
+					})
+				end
 			}, {
-				UICorner = ReactModule.createElement("UICorner", {
-					CornerRadius = if UseStateResult1 then UDim.new(0, 0) else UDim.new(0, ConstantsModule.Modal.CornerRadius)
-				}),
-				Header = ReactModule.createElement(StreamNotificationsHeaderModule, {
-					isSmallScreen = UseStateResult1,
-					displayStream = p1.displayStream
-				}),
-				StreamNotificationsContent = ReactModule.createElement(StreamNotificationsContentModule, {
-					showOverlay = UseResult,
-					isSmallScreen = UseStateResult1,
-					displayStream = p1.displayStream,
-					setDisplayScreenGuiEnabled = UseStateResult2_3
+				StreamNotificationsFrame = ReactModule.createElement("TextButton", {
+					AutoButtonColor = false,
+					BorderSizePixel = 0,
+					Text = "",
+					Selectable = false,
+					Size = if UseStateResult1 then UDim2.new(1, 0, 1, 0) else UDim2.new(0, ConstantsModule.Modal.Width, 0, ConstantsModule.Modal.Height),
+					Position = UDim2.new(0.5, 0, 0.5, 0),
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					BackgroundColor3 = UseStyleResult.Theme.BackgroundDefault.Color,
+					BackgroundTransparency = UseStyleResult.Theme.BackgroundDefault.Transparency
+				}, {
+					UICorner = ReactModule.createElement("UICorner", {
+						CornerRadius = if UseStateResult1 then UDim.new(0, 0) else UDim.new(0, ConstantsModule.Modal.CornerRadius)
+					}),
+					Header = ReactModule.createElement(StreamNotificationsHeaderModule, {
+						isSmallScreen = UseStateResult1,
+						displayStream = p1.displayStream
+					}),
+					StreamNotificationsContent = ReactModule.createElement(StreamNotificationsContentModule, {
+						showOverlay = UseResult,
+						isSmallScreen = UseStateResult1,
+						displayStream = p1.displayStream,
+						setDisplayScreenGuiEnabled = UseStateResult2_3
+					})
 				})
 			})
 		})
-	})
-	local DisplayOrder = if FFlagKeepSideSheetOpenBesideMenu and p1.displayOrder ~= nil then p1.displayOrder else 10
-	local None = if FFlagLuaAppSupportDeviceSafeInsets then Enum.ScreenInsets.None else nil
-	
-	if FFlagKeepSideSheetOpenBesideMenu then
-		return ReactRobloxModule.createPortal({
+		local DisplayOrder = if FFlagKeepSideSheetOpenBesideMenu and p1.displayOrder ~= nil then p1.displayOrder else 10
+		local None = if FFlagLuaAppSupportDeviceSafeInsets then Enum.ScreenInsets.None else nil
+		
+		return if FFlagKeepSideSheetOpenBesideMenu then ReactRobloxModule.createPortal({
 			ScreenGui = ReactModule.createElement("ScreenGui", {
 				IgnoreGuiInset = true,
 				Enabled = UseStateResult4,
@@ -172,9 +170,7 @@ return function(p1)
 				DisplayOrder = DisplayOrder,
 				ScreenInsets = None
 			}, { Surface = Element })
-		}, CoreGui)
-	else
-		return ReactRobloxModule.createPortal({
+		}, CoreGui) else ReactRobloxModule.createPortal({
 			ScreenGui = ReactModule.createElement("ScreenGui", {
 				IgnoreGuiInset = true,
 				Enabled = UseStateResult4,

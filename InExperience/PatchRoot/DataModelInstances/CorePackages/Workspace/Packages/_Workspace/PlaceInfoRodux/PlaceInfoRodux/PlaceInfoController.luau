@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("PlaceInfoRodux").Parent
+﻿local Parent = script:FindFirstAncestor("PlaceInfoRodux").Parent
 local PromiseModule = require(Parent.Promise)
-local HttpModule = require(Parent.Http)
 local HttpRequestModule = require(Parent.HttpRequest)
 local _ = require(Parent.LuauPolyfill)
-local Url = HttpModule.Url
-local Module = {}
-Module.__index = Module
+local Url = require(Parent.Http).Url
+local PlaceInfoController = {}
+PlaceInfoController.__index = PlaceInfoController
 
-function Module.new(p1)
-	-- upvalues: HttpRequestModule (copy), Module (copy)
+function PlaceInfoController.new(p1)
+	-- upvalues: HttpRequestModule (copy), PlaceInfoController (copy)
 	local ConfigResult = HttpRequestModule.config({
 		requestFunction = function(p2, p3, p4)
 			-- upvalues: HttpRequestModule (upval)
@@ -19,27 +15,27 @@ function Module.new(p1)
 		end
 	})
 	
-	return (setmetatable({ _placeInfo = {}, _requestImpl = p1 or ConfigResult }, Module))
+	return (setmetatable({ _placeInfo = {}, _requestImpl = p1 or ConfigResult }, PlaceInfoController))
 end
 
-function Module:name(p1)
+function PlaceInfoController:name(p1)
 	return self:_getInfo(p1, "name")
 end
 
-function Module:description(p1)
+function PlaceInfoController:description(p1)
 	return self:_getInfo(p1, "description")
 end
 
-function Module:universeId(p1)
+function PlaceInfoController:universeId(p1)
 	return self:_getInfo(p1, "universeId")
 end
 
-function Module:_fetchPlacesInfo(PlaceIds)
+function PlaceInfoController:_fetchPlacesInfo(PlaceIds)
 	-- upvalues: Url (copy)
 	return self._requestImpl(string.format("%sv1/games/multiget-place-details?%s", Url.GAME_URL, (Url:makeQueryString({ placeIds = PlaceIds }))), "GET")
 end
 
-function Module:getPlacesInfo(PlaceIds)
+function PlaceInfoController:getPlacesInfo(PlaceIds)
 	-- upvalues: PromiseModule (copy)
 	local NewPromise = PromiseModule.new(function(Callback, Callback1)
 		-- upvalues: self (copy), PlaceIds (copy)
@@ -50,18 +46,18 @@ function Module:getPlacesInfo(PlaceIds)
 				
 				return
 			end
-			local T = {}
+			local t = {}
 			
-			for _, Value in Result.responseBody do
-				local Data = {
-					universeId = Value.universeId,
-					name = Value.name,
-					description = Value.description
+			for _, value in Result.responseBody do
+				local config = {
+					universeId = value.universeId,
+					name = value.name,
+					description = value.description
 				}
-				T[Value.placeId] = Data
-				self._placeInfo[Value.placeId] = Data
+				t[value.placeId] = config
+				self._placeInfo[value.placeId] = config
 			end
-			Callback(T)
+			Callback(t)
 		end):catch(function(Err)
 			-- upvalues: Callback1 (copy)
 			Callback1(Err)
@@ -69,37 +65,31 @@ function Module:getPlacesInfo(PlaceIds)
 	end)
 	local Places = {}
 	
-	for _, PlaceId in PlaceIds do
-		if self._placeInfo[PlaceId] then
-			Places[PlaceId] = PromiseModule.resolve(self._placeInfo[PlaceId])
+	for _, placeId in PlaceIds do
+		if self._placeInfo[placeId] then
+			Places[placeId] = PromiseModule.resolve(self._placeInfo[placeId])
 		else
-			self._placeInfo[PlaceId] = NewPromise:andThen(function(Result)
-				-- upvalues: PlaceId (copy)
-				return Result[PlaceId]
+			self._placeInfo[placeId] = NewPromise:andThen(function(Result)
+				-- upvalues: placeId (copy)
+				return Result[placeId]
 			end)
-			Places[PlaceId] = self._placeInfo[PlaceId]
+			Places[placeId] = self._placeInfo[placeId]
 		end
 	end
 	return Places
 end
 
-function Module:_getInfo(p1, p2)
+function PlaceInfoController._getInfo(p1, p2, p3)
 	-- upvalues: PromiseModule (copy)
-	if self._placeInfo[p1] and self._placeInfo[p1][p2] then
-		return PromiseModule.resolve(self._placeInfo[p1][p2])
-	elseif self._placeInfo[p1] then
-		return self._placeInfo[p1]:andThen(function(_)
-			-- upvalues: self (copy), p1 (copy), p2 (copy)
-			return self._placeInfo[p1][p2]
-		end)
-	else
-		return (self:getPlacesInfo({ p1 })[p1]:andThen(function(Result)
-			-- upvalues: p2 (copy)
-			return Result[p2]
-		end))
-	end
+	return if p1._placeInfo[p2] and p1._placeInfo[p2][p3] then PromiseModule.resolve(p1._placeInfo[p2][p3]) elseif p1._placeInfo[p2] then p1._placeInfo[p2]:andThen(function(_)
+		-- upvalues: p1 (copy), p2 (copy), p3 (copy)
+		return p1._placeInfo[p2][p3]
+	end) else p1:getPlacesInfo({ p2 })[p2]:andThen(function(Result)
+		-- upvalues: p3 (copy)
+		return Result[p3]
+	end)
 end
 
-Module.default = Module.new()
+PlaceInfoController.default = PlaceInfoController.new()
 
-return Module
+return PlaceInfoController

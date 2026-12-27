@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
 local Parent = ExperienceStoreServerDrivenUi.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
@@ -12,7 +9,7 @@ local NavigateToLegacyGameItemPageModule = require(ExperienceStoreServerDrivenUi
 local FFlagEnableGameItemDetailsSdui = require(Parent.SharedFlags).FFlagEnableGameItemDetailsSdui
 local FStringGameItemDetailsIxpLayerModule = require(ExperienceStoreServerDrivenUi.Flags.FStringGameItemDetailsIxpLayer)
 
-local function reportInvalidParam(p1, PropName, p2)
+local function _(p1, PropName, p2)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.OpenGameItemDetails,
@@ -69,18 +66,18 @@ return function(p1, p2, p3)
 	if FStringGameItemDetailsIxpLayerModule ~= "" then
 		require(Parent.IxpServiceWrapper).IXPServiceWrapper:LogFlagLinkedUserLayerExposure(FStringGameItemDetailsIxpLayerModule)
 	end
-	local Data = {
+	local config = {
 		itemType = ItemType,
 		itemId = ItemId,
 		universeId = UniverseId
 	}
 	
 	if FFlagEnableGameItemDetailsSdui then
-		NavigateToGameItemDetailsModule(p3.dependencies.getNavigation(), Data)
+		NavigateToGameItemDetailsModule(p3.dependencies.getNavigation(), config)
 		
 		return
 	end
-	local NavigateToLegacyGameItemPageModuleResult = NavigateToLegacyGameItemPageModule(p3, p2, Data)
+	local NavigateToLegacyGameItemPageModuleResult = NavigateToLegacyGameItemPageModule(p3, p2, config)
 	
 	if NavigateToLegacyGameItemPageModuleResult ~= nil then
 		p3.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {

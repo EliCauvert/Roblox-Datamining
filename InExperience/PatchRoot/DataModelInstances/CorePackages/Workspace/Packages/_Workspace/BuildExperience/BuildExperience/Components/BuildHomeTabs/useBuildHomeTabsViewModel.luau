@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.DataHydration.CreatorAgentChat)
-local CreateBuildHomeTabStoreModule = require(BuildExperience.Stores.GetBuildHomeTabStore.createBuildHomeTabStore)
 local GetBuildHomeTabStoreModule = require(BuildExperience.Stores.GetBuildHomeTabStore)
 local GetSearchQueryStoreModule = require(BuildExperience.Stores.GetSearchQueryStore)
 local _ = require(BuildExperience.Stores.GetSearchQueryStore.createSearchQueryStore)
@@ -18,12 +14,12 @@ local FFlagBuildExperienceHomeTelemetryModule = require(BuildExperience.Flags.FF
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
 local FFlagBuildInspirationTabModule = require(BuildExperience.Flags.FFlagBuildInspirationTab)
-local BuildHomeTab = CreateBuildHomeTabStoreModule.BUILD_HOME_TAB
+local BUILDHOMETAB = require(BuildExperience.Stores.GetBuildHomeTabStore.createBuildHomeTabStore).BUILD_HOME_TAB
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 
 return function(p1)
-	-- upvalues: GetBuildHomeTabStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), GetSearchQueryStoreModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildInspirationTabModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), ReactModule (copy), BuildHomeTab (copy), StatusIndicatorVariant (copy), FFlagBuildExperienceHomeTelemetryModule (copy), SendBuildExperienceEventModule (copy), UseBuildHomeTabsPageLayoutModule (copy)
+	-- upvalues: GetBuildHomeTabStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), GetSearchQueryStoreModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildInspirationTabModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), ReactModule (copy), BUILDHOMETAB (copy), StatusIndicatorVariant (copy), FFlagBuildExperienceHomeTelemetryModule (copy), SendBuildExperienceEventModule (copy), UseBuildHomeTabsPageLayoutModule (copy)
 	local TabStore = p1.tabStore or GetBuildHomeTabStoreModule()
 	local UseTabResult = TabStore.useTab()
 	local UseIsSearchActiveResult = if FFlagBuildUpdatedSearchUXForGAModule then nil else (p1.searchQueryStore or GetSearchQueryStoreModule()).useIsSearchActive()
@@ -33,14 +29,14 @@ return function(p1)
 		inspiration = if FFlagBuildInspirationTabModule then LocalizationStringsModule.BUILD_HOME_TAB_INSPIRATION else nil
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: BuildHomeTab (upval), UseLocalizationResult (copy), FFlagBuildExperienceUnreadServiceModule (upval), p1 (copy), StatusIndicatorVariant (upval), FFlagBuildInspirationTabModule (upval)
+		-- upvalues: BUILDHOMETAB (upval), UseLocalizationResult (copy), FFlagBuildExperienceUnreadServiceModule (upval), p1 (copy), StatusIndicatorVariant (upval), FFlagBuildInspirationTabModule (upval)
 		local List = {
 			{
-				id = BuildHomeTab.Games,
+				id = BUILDHOMETAB.Games,
 				text = UseLocalizationResult.games
 			},
 			{
-				id = BuildHomeTab.Previews,
+				id = BUILDHOMETAB.Previews,
 				text = UseLocalizationResult.previews
 			}
 		}
@@ -55,7 +51,7 @@ return function(p1)
 		end
 		if FFlagBuildInspirationTabModule then
 			table.insert(List, {
-				id = BuildHomeTab.Inspiration,
+				id = BUILDHOMETAB.Inspiration,
 				text = UseLocalizationResult.inspiration
 			})
 		end
@@ -67,16 +63,16 @@ return function(p1)
 		if FFlagBuildExperienceUnreadServiceModule then p1.unreadSummary or false else nil
 	})
 	local UseResult = ReactModule.useCallback(function(Inspiration)
-		-- upvalues: BuildHomeTab (upval), FFlagBuildInspirationTabModule (upval), FFlagBuildExperienceHomeTelemetryModule (upval), SendBuildExperienceEventModule (upval), TabStore (copy)
-		if Inspiration ~= BuildHomeTab.Games and Inspiration ~= BuildHomeTab.Previews and Inspiration ~= BuildHomeTab.Inspiration then return end
-		if Inspiration == BuildHomeTab.Inspiration and not FFlagBuildInspirationTabModule then return end
+		-- upvalues: BUILDHOMETAB (upval), FFlagBuildInspirationTabModule (upval), FFlagBuildExperienceHomeTelemetryModule (upval), SendBuildExperienceEventModule (upval), TabStore (copy)
+		if Inspiration ~= BUILDHOMETAB.Games and Inspiration ~= BUILDHOMETAB.Previews and Inspiration ~= BUILDHOMETAB.Inspiration then return end
+		if Inspiration == BUILDHOMETAB.Inspiration and not FFlagBuildInspirationTabModule then return end
 		if FFlagBuildExperienceHomeTelemetryModule then
 			SendBuildExperienceEventModule("TAB_CLICK", {}, { context = "build_home", tab = tostring(Inspiration) })
 		end
 		TabStore.setTab(Inspiration)
 	end, { TabStore })
 	local NoUseIsSearchActiveResult = if FFlagBuildUpdatedSearchUXForGAModule then nil else not UseIsSearchActiveResult
-	local UseTabResult1 = if FFlagBuildUpdatedSearchUXForGAModule or NoUseIsSearchActiveResult then UseTabResult else BuildHomeTab.Games
+	local UseTabResult1 = if FFlagBuildUpdatedSearchUXForGAModule or NoUseIsSearchActiveResult then UseTabResult else BUILDHOMETAB.Games
 	local UseBuildHomeTabsPageLayoutModuleResult = UseBuildHomeTabsPageLayoutModule({
 		tabs = UseMemoResult,
 		activeTab = UseTabResult1,
@@ -89,6 +85,8 @@ return function(p1)
 			-- upvalues: IsIsFocused (copy), UseTabResult1 (copy), SendBuildExperienceEventModule (upval)
 			if IsIsFocused then
 				SendBuildExperienceEventModule("TAB_IMPRESSION", {}, { context = "build_home", tab = UseTabResult1 })
+				
+				return
 			end
 		end, { UseTabResult1, IsIsFocused })
 	end

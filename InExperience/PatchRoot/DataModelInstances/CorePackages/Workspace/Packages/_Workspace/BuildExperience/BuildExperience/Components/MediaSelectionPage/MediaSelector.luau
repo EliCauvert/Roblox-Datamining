@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.9ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
-local AppCompositionModule = require(Parent.AppComposition)
 local PromiseModule = require(Parent.Promise)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
-local UseCompositionLayoutFunction = AppCompositionModule.useCompositionLayout
+local UseCompositionLayoutFunction = require(Parent.AppComposition).useCompositionLayout
 local ScrollView = FoundationModule.ScrollView
 local View = FoundationModule.View
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -28,10 +24,10 @@ local MediaPreviewModule = require(script.Parent.MediaPreview)
 local _ = require(script.Parent.types)
 local FFlagMediaSelectorErrorLoggingModule = require(BuildExperience.Flags.FFlagMediaSelectorErrorLogging)
 local FormatErrorModule = require(BuildExperience.utils.formatError)
-local SnackbarDeprecated = FoundationModule.Snackbar_DEPRECATED
+local SnackbarDEPRECATED = FoundationModule.Snackbar_DEPRECATED
 
 return function(p1)
-	-- upvalues: UseCompositionLayoutFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagMediaSelectorErrorLoggingModule (copy), GetGameMediaForUniverseModule (copy), ReactModule (copy), UniverseConfigurationModule (copy), SignalsReactModule (copy), UseTokensFunction (copy), CreateGalleryCaptureSourceModule (copy), UseMediaUpdaterModule (copy), GetGameMediaStoreFunction (copy), FormatErrorModule (copy), UploadCaptureAsyncModule (copy), GetThumbnailUrlAsyncModule (copy), PromiseModule (copy), CreateImageAssetAsyncModule (copy), CaptureSelectionViewModule (copy), FilmstripSlotModule (copy), View (copy), SnackbarDeprecated (copy), MediaPreviewModule (copy), ScrollView (copy), FoundationModule (copy)
+	-- upvalues: UseCompositionLayoutFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagMediaSelectorErrorLoggingModule (copy), GetGameMediaForUniverseModule (copy), ReactModule (copy), UniverseConfigurationModule (copy), SignalsReactModule (copy), UseTokensFunction (copy), CreateGalleryCaptureSourceModule (copy), UseMediaUpdaterModule (copy), GetGameMediaStoreFunction (copy), FormatErrorModule (copy), UploadCaptureAsyncModule (copy), GetThumbnailUrlAsyncModule (copy), PromiseModule (copy), CreateImageAssetAsyncModule (copy), CaptureSelectionViewModule (copy), FilmstripSlotModule (copy), View (copy), SnackbarDEPRECATED (copy), MediaPreviewModule (copy), ScrollView (copy), FoundationModule (copy)
 	local UseCompositionLayoutResult = UseCompositionLayoutFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		captureLibrary = LocalizationStringsModule.MEDIA_SELECTION_CAPTURE_LIBRARY,
@@ -72,6 +68,8 @@ return function(p1)
 		-- upvalues: UseRefResult (copy), UseStateResult2_1 (copy), GameMediaForUniverseModule (copy)
 		if UseRefResult.current == 0 then
 			UseStateResult2_1(GameMediaForUniverseModule.thumbnails)
+			
+			return
 		end
 	end, { GameMediaForUniverseModule.thumbnails })
 	ReactModule.useEffect(function()
@@ -84,8 +82,8 @@ return function(p1)
 		-- upvalues: UseStateResult1 (copy)
 		local List = {}
 		
-		for _, Value in UseStateResult1 do
-			table.insert(List, Value)
+		for _, value in UseStateResult1 do
+			table.insert(List, value)
 		end
 		return List
 	end, { UseStateResult1 })
@@ -116,29 +114,31 @@ return function(p1)
 	end, {})
 	local UseResult4 = ReactModule.useCallback(function(Id1)
 		-- upvalues: HasText (copy), CaptureLibrary (copy), Id (copy), Delete (copy)
-		local Items = {}
+		local List = {}
 		
 		if HasText then
-			table.insert(Items, {
+			table.insert(List, {
 				id = "capture_library",
 				icon = "icons/common/image",
 				text = CaptureLibrary
 			})
 		end
 		if Id1 ~= "icon" and Id1 ~= Id and Id1 ~= "empty" then
-			table.insert(Items, {
+			table.insert(List, {
 				id = "delete",
 				icon = "icons/common/trash",
 				text = Delete
 			})
 		end
-		return { { items = Items } }
+		return { { items = List } }
 	end, { HasText, CaptureLibrary, Delete, Id })
 	local UseResult5 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseStateResult7 (copy), UseRefResult1 (copy), UseStateResult2_4 (copy), UseStateResult2_3 (copy)
 		if not UseStateResult7[p2] and (not UseRefResult1.current or p2 == "icon" or p2 == "empty") then
 			UseStateResult2_4(p2)
 			UseStateResult2_3(true)
+			
+			return
 		end
 	end, { UseStateResult7 })
 	local UseResult6 = ReactModule.useCallback(function(p2)
@@ -157,10 +157,10 @@ return function(p1)
 			local v1 = nil
 			local v2 = nil
 			
-			for i, Value in UseStateResult1 do
-				if Value.id == UseStateResult5 then
+			for i, value in UseStateResult1 do
+				if value.id == UseStateResult5 then
 					v1 = i
-					v2 = Value
+					v2 = value
 					break
 				end
 			end
@@ -176,9 +176,9 @@ return function(p1)
 				-- upvalues: UseStateResult5 (copy)
 				local List1 = {}
 				
-				for _, Value in List do
-					if Value.id ~= UseStateResult5 then
-						table.insert(List1, Value)
+				for _, value in List do
+					if value.id ~= UseStateResult5 then
+						table.insert(List1, value)
 					end
 				end
 				return List1
@@ -198,8 +198,8 @@ return function(p1)
 				end
 				UseStateResult2_1(function(Tbl)
 					-- upvalues: UseStateResult5 (upval), v1 (upval), v3 (upval)
-					for _, Value in Tbl do
-						if Value.id == UseStateResult5 then
+					for _, value in Tbl do
+						if value.id == UseStateResult5 then
 							return Tbl
 						end
 					end
@@ -253,10 +253,10 @@ return function(p1)
 		local v5 = nil
 		
 		if UseStateResult6 ~= "icon" and UseStateResult6 ~= "empty" then
-			for i, Value in UseRefResult4.current do
-				if Value.id == UseStateResult6 then
+			for i, value in UseRefResult4.current do
+				if value.id == UseStateResult6 then
 					v4 = i
-					v5 = Value
+					v5 = value
 					break
 				end
 			end
@@ -294,9 +294,9 @@ return function(p1)
 				-- upvalues: UseStateResult6 (copy)
 				local Copy = table.clone(Tbl)
 				
-				for i, Value in Copy do
-					if Value.id == UseStateResult6 then
-						Copy[i] = { mediaType = "image", assetSource = nil, id = Value.id }
+				for i, value in Copy do
+					if value.id == UseStateResult6 then
+						Copy[i] = { mediaType = "image", assetSource = nil, id = value.id }
 						
 						return Copy
 					end
@@ -345,8 +345,8 @@ return function(p1)
 					-- upvalues: ThumbnailName (upval), ImageAssetId (copy), Result (copy)
 					local Copy = table.clone(Tbl)
 					
-					for i, Value in Copy do
-						if Value.id == ThumbnailName then
+					for i, value in Copy do
+						if value.id == ThumbnailName then
 							Copy[i] = {
 								mediaType = "image",
 								id = ImageAssetId,
@@ -377,9 +377,9 @@ return function(p1)
 					-- upvalues: ThumbnailName (upval)
 					local List1 = {}
 					
-					for _, Value in List do
-						if Value.id ~= ThumbnailName then
-							table.insert(List1, Value)
+					for _, value in List do
+						if value.id ~= ThumbnailName then
+							table.insert(List1, value)
 						end
 					end
 					return List1
@@ -388,14 +388,16 @@ return function(p1)
 					-- upvalues: ThumbnailName (upval)
 					return if p4.kind == "thumbnail" and p4.id == ThumbnailName then { kind = "icon" } else p4
 				end)
+				
+				return
 			else
 				local v7 = v5
 				UseStateResult2_1(function(Tbl)
 					-- upvalues: ThumbnailName (upval), v7 (copy)
 					local Copy = table.clone(Tbl)
 					
-					for i, Value in Copy do
-						if Value.id == ThumbnailName then
+					for i, value in Copy do
+						if value.id == ThumbnailName then
 							Copy[i] = v7
 							
 							return Copy
@@ -435,11 +437,7 @@ return function(p1)
 	end, { Editor, UseResult14, p1.backHandlerRef })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult5 (copy), UseResult4 (copy)
-		if UseStateResult5 then
-			return UseResult4(UseStateResult5)
-		else
-			return { { items = {} } }
-		end
+		return if UseStateResult5 then UseResult4(UseStateResult5) else { { items = {} } }
 	end, { UseStateResult5, UseResult4 })
 	
 	if Editor == "captureSelection" then
@@ -459,17 +457,17 @@ return function(p1)
 		MediaType = "image"
 		Icon = UseStateResult7.icon or false
 	elseif UseStateResult3.kind == "thumbnail" then
-		for _, Value in UseMemoResult do
-			if Value.id == UseStateResult3.id then
-				MediaType = Value.mediaType
-				AssetSource = Value.assetSource
-				Icon = UseStateResult7[Value.id] or false
+		for _, value in UseMemoResult do
+			if value.id == UseStateResult3.id then
+				MediaType = value.mediaType
+				AssetSource = value.assetSource
+				Icon = UseStateResult7[value.id] or false
 				break
 			end
 		end
 	end
 	local IsIcon1: boolean = UseStateResult4 and UseStateResult5 == "icon"
-	local Data = {
+	local config = {
 		IconSlot = ReactModule.createElement(FilmstripSlotModule, {
 			aspectRatio = "square",
 			mediaType = "image",
@@ -487,14 +485,14 @@ return function(p1)
 		})
 	}
 	
-	for i, Value in UseMemoResult do
-		local Id1 = Value.id
+	for i, value1 in UseMemoResult do
+		local Id1 = value1.id
 		local IsUseStateResultMatch: boolean = UseStateResult4 and UseStateResult5 == Id1
-		Data[Id1] = ReactModule.createElement(FilmstripSlotModule, {
+		config[Id1] = ReactModule.createElement(FilmstripSlotModule, {
 			aspectRatio = "wide",
 			isFilled = true,
-			mediaType = Value.mediaType,
-			assetSource = Value.assetSource,
+			mediaType = value1.mediaType,
+			assetSource = value1.assetSource,
 			isSelected = UseStateResult3.kind == "thumbnail" and UseStateResult3.id == Id1,
 			isLoading = UseStateResult7[Id1] or false,
 			isMenuOpen = IsUseStateResultMatch,
@@ -514,7 +512,7 @@ return function(p1)
 	end
 	if HasText1 then
 		local IsEmpty: boolean = UseStateResult4 and UseStateResult5 == "empty"
-		Data.EmptySlot = ReactModule.createElement(FilmstripSlotModule, {
+		config.EmptySlot = ReactModule.createElement(FilmstripSlotModule, {
 			aspectRatio = "wide",
 			mediaType = nil,
 			assetSource = nil,
@@ -534,7 +532,7 @@ return function(p1)
 			tag = "row align-x-center size-full-0 auto-y padding-x-large",
 			LayoutOrder = 0
 		}, {
-			Snackbar = ReactModule.createElement(SnackbarDeprecated, {
+			Snackbar = ReactModule.createElement(SnackbarDEPRECATED, {
 				testId = "MediaSelector.error-snackbar",
 				title = UseStateResult8,
 				onClose = UseResult3
@@ -575,6 +573,6 @@ return function(p1)
 				ScrollingDirection = Enum.ScrollingDirection.X,
 				scrollBarVisibility = FoundationModule.Enums.Visibility.None
 			}
-		}, Data)
+		}, config)
 	})
 end

@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.9ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
-local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local AnalyticsConstantsModule = require(script.Parent.AnalyticsConstants)
-local Enums = SocialLuaAnalyticsModule.Analytics.Enums
+local Enums = require(Parent.SocialLuaAnalytics).Analytics.Enums
 local Contexts = Enums.Contexts
 local EventTypes = Enums.EventTypes
 local EventNamesModule = require(script.Parent.EventNames)
 local FFlagProfilePlatformUseProfileTypeContextModule = require(ProfilePlatform.Flags.FFlagProfilePlatformUseProfileTypeContext)
 local FFlagEnablePlatformProfileContextualMenuOption = require(Parent.SharedFlags).FFlagEnablePlatformProfileContextualMenuOption
 local FFlagProfilePlatformUseCatalogItemOpenedNewFieldsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformUseCatalogItemOpenedNewFields)
-local FFlagFriendsCallingClientGateDev = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
+local FFlagFriendsCallingClientGateDEV = require(Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
 local FFlagProfilePlatformEnableCurrencyTransfer = require(Parent.SharedFlags).FFlagProfilePlatformEnableCurrencyTransfer
 local FFlagProfilePlatformEnableTradeItemsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableTradeItems)
 local FFlagProfileTradeItemsImpressionLoggingModule = require(ProfilePlatform.Flags.FFlagProfileTradeItemsImpressionLogging)
@@ -50,7 +46,7 @@ return {
 		eventType = EventTypes.PresenceLoaded,
 		formatRulesForAdditionalInfo = { presenceType = ButtonSurface, universeId = ButtonSurface }
 	},
-	[EventNamesModule.ContextualMenuButtonCall] = if FFlagFriendsCallingClientGateDev then {
+	[EventNamesModule.ContextualMenuButtonCall] = if FFlagFriendsCallingClientGateDEV then {
 		context = Contexts.PlayerProfile,
 		eventType = EventTypes.ButtonClick,
 		additionalInfo = {
@@ -232,7 +228,7 @@ return {
 		},
 		formatRulesForAdditionalInfo = { buttonSurface = ButtonSurface }
 	},
-	[EventNamesModule.CTAButtonCall] = if FFlagFriendsCallingClientGateDev then {
+	[EventNamesModule.CTAButtonCall] = if FFlagFriendsCallingClientGateDEV then {
 		context = Contexts.PlayerProfile,
 		eventType = EventTypes.ButtonClick,
 		additionalInfo = { btn = AnalyticsConstantsModule.CTAButtons.Call },

@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local MessageBus = require(Parent.MessageBus).MessageBus
 local PromiseModule = require(Parent.Promise)
 local TModule = require(Parent.t)
 local _ = require(script.Parent.SMSProtocolTypes)
-local Module = {
+local SMSProtocolModule = {
 	SEND_SMS_PROTOCOL_METHOD_REQUEST_DESCRIPTOR = {
 		protocolName = "SMSProtocol",
 		methodName = "sendSMS",
@@ -28,21 +25,21 @@ local Module = {
 		validateParams = TModule.table
 	}
 }
-Module.__index = Module
+SMSProtocolModule.__index = SMSProtocolModule
 
-function Module.new()
-	-- upvalues: MessageBus (copy), Module (copy)
-	return (setmetatable({ subscriber = MessageBus.Subscriber.new() }, Module))
+function SMSProtocolModule.new()
+	-- upvalues: MessageBus (copy), SMSProtocolModule (copy)
+	return (setmetatable({ subscriber = MessageBus.Subscriber.new() }, SMSProtocolModule))
 end
 
-function Module:sendSMS(p1)
+function SMSProtocolModule:sendSMS(p1)
 	-- upvalues: PromiseModule (copy), MessageBus (copy)
 	local NewPromise = PromiseModule.new(function(Callback, _)
 		-- upvalues: self (copy)
-		local SendSmsProtocolMethodResponseDescriptor = self.SEND_SMS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-		self.subscriber:subscribeProtocolMethodResponse(SendSmsProtocolMethodResponseDescriptor, function(p2)
-			-- upvalues: self (upval), SendSmsProtocolMethodResponseDescriptor (copy), Callback (copy)
-			self.subscriber:unsubscribeToProtocolMethodResponse(SendSmsProtocolMethodResponseDescriptor)
+		local SENDSMSPROTOCOLMETHODRESPONSEDESCRIPTOR = self.SEND_SMS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+		self.subscriber:subscribeProtocolMethodResponse(SENDSMSPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p2)
+			-- upvalues: self (upval), SENDSMSPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
+			self.subscriber:unsubscribeToProtocolMethodResponse(SENDSMSPROTOCOLMETHODRESPONSEDESCRIPTOR)
 			Callback(p2)
 		end)
 	end)
@@ -51,14 +48,14 @@ function Module:sendSMS(p1)
 	return NewPromise
 end
 
-function Module:supportsSMS()
+function SMSProtocolModule:supportsSMS()
 	-- upvalues: PromiseModule (copy), MessageBus (copy)
 	local NewPromise = PromiseModule.new(function(Callback, _)
 		-- upvalues: self (copy)
-		local SupportsSmsProtocolMethodResponseDescriptor = self.SUPPORTS_SMS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
-		self.subscriber:subscribeProtocolMethodResponse(SupportsSmsProtocolMethodResponseDescriptor, function(p1)
-			-- upvalues: self (upval), SupportsSmsProtocolMethodResponseDescriptor (copy), Callback (copy)
-			self.subscriber:unsubscribeToProtocolMethodResponse(SupportsSmsProtocolMethodResponseDescriptor)
+		local SUPPORTSSMSPROTOCOLMETHODRESPONSEDESCRIPTOR = self.SUPPORTS_SMS_PROTOCOL_METHOD_RESPONSE_DESCRIPTOR
+		self.subscriber:subscribeProtocolMethodResponse(SUPPORTSSMSPROTOCOLMETHODRESPONSEDESCRIPTOR, function(p1)
+			-- upvalues: self (upval), SUPPORTSSMSPROTOCOLMETHODRESPONSEDESCRIPTOR (copy), Callback (copy)
+			self.subscriber:unsubscribeToProtocolMethodResponse(SUPPORTSSMSPROTOCOLMETHODRESPONSEDESCRIPTOR)
 			Callback(p1.support)
 		end)
 	end)
@@ -67,6 +64,6 @@ function Module:supportsSMS()
 	return NewPromise
 end
 
-Module.default = Module.new()
+SMSProtocolModule.default = SMSProtocolModule.new()
 
-return Module
+return SMSProtocolModule

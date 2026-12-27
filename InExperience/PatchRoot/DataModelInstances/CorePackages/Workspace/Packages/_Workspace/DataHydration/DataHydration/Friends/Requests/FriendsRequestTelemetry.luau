@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local HttpService = game:GetService("HttpService")
 local FFlagPresenceRefetchTelemetryRequestIdModule = require(Parent.SharedFlags.FFlagPresenceRefetchTelemetryRequestId)
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
@@ -44,7 +41,7 @@ local NewResult = SocialLuaAnalyticsModule.Telemetry.new({
 	}
 })
 
-local function safeEmit(p1, p2)
+local function _(p1, p2)
 	-- upvalues: Emitter (copy)
 	pcall(function()
 		-- upvalues: Emitter (upval), p1 (copy), p2 (copy)
@@ -55,37 +52,33 @@ end
 return {
 	generateRequestId = function(p1): string
 		-- upvalues: FFlagPresenceRefetchTelemetryRequestIdModule (copy), HttpService (copy)
-		if FFlagPresenceRefetchTelemetryRequestIdModule and p1 then
-			return string.format("friends-sort-refetch-%s", HttpService:GenerateGUID(false))
-		else
-			return string.format("friends-sort-%s", HttpService:GenerateGUID(false))
-		end
+		return if FFlagPresenceRefetchTelemetryRequestIdModule and p1 then string.format("friends-sort-refetch-%s", HttpService:GenerateGUID(false)) else string.format("friends-sort-%s", HttpService:GenerateGUID(false))
 	end,
 	getRequestOptions = function(p1)
 		return if p1 == nil then nil else { headers = { ["friends-sort"] = p1 } }
 	end,
 	emitFindFriendsResponse = function(RequestId, List)
 		-- upvalues: FriendsSortFeFindFriendsResponse (copy), Emitter (copy)
-		local Data = {
+		local config = {
 			sortType = "FriendScore",
 			requestId = RequestId,
 			friendIds = table.concat(List, ",")
 		}
 		pcall(function()
-			-- upvalues: Emitter (upval), FriendsSortFeFindFriendsResponse (copy), Data (copy)
-			Emitter.emit(FriendsSortFeFindFriendsResponse, Data)
+			-- upvalues: Emitter (upval), FriendsSortFeFindFriendsResponse (copy), config (copy)
+			Emitter.emit(FriendsSortFeFindFriendsResponse, config)
 		end)
 	end,
 	emitGetAllOnlineFriendsResponse = function(RequestId, List)
 		-- upvalues: NewResult (copy), Emitter (copy)
-		local Data = {
+		local config = {
 			sortType = "Carousel",
 			requestId = RequestId,
 			friendIds = table.concat(List, ",")
 		}
 		pcall(function()
-			-- upvalues: Emitter (upval), NewResult (copy), Data (copy)
-			Emitter.emit(NewResult, Data)
+			-- upvalues: Emitter (upval), NewResult (copy), config (copy)
+			Emitter.emit(NewResult, config)
 		end)
 	end
 }

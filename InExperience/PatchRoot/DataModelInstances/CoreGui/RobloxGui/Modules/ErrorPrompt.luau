@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local TweenService = game:GetService("TweenService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -21,7 +18,7 @@ local LocalizeErrorCodeStringFFlag = settings():GetFFlag("LocalizeErrorCodeStrin
 local _TweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut, 0, false, 0)
 local NewLocalization = Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
 
-local function attemptTranslate(p1, p2, p3)
+local function _(p1, p2, p3)
 	-- upvalues: NewLocalization (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: NewLocalization (upval), p1 (copy), p3 (copy)
@@ -31,7 +28,7 @@ local function attemptTranslate(p1, p2, p3)
 	return Success and Result or p2
 end
 
-local Methods = {
+local config = {
 	Default = function()
 		-- upvalues: CreateFunction (copy), Constants (copy)
 		return CreateFunction("Frame")({
@@ -144,7 +141,7 @@ local Methods = {
 		})
 	end
 }
-local Methods1 = {
+local config1 = {
 	Default = function(Text, LayoutOrder, p1)
 		-- upvalues: CreateFunction (copy), Constants (copy)
 		return CreateFunction("ImageButton")({
@@ -173,49 +170,49 @@ local Methods1 = {
 		})
 	end
 }
-local Module = {}
-Module.__index = Module
+local ErrorPromptModule = {}
+ErrorPromptModule.__index = ErrorPromptModule
 
-function Module.new(RobloxLocaleId, p1)
-	-- upvalues: Module (copy), Methods (copy), TweenService (copy), _TweenInfo (copy), VRService (copy), UserInputService (copy), GuiService (copy)
-	local Meta = setmetatable({}, Module)
-	Meta._frame = RobloxLocaleId and Methods[RobloxLocaleId]() or Methods.Default()
-	Meta._isOpen = false
-	Meta._openAnimation = TweenService:Create(Meta._frame.PromptScale, _TweenInfo, { Scale = 1 })
-	Meta._closeAnimation = TweenService:Create(Meta._frame.PromptScale, _TweenInfo, { Scale = 0 })
-	Meta._buttonCount = 0
-	Meta._playAnimation = true
-	Meta._hideErrorCode = false
-	Meta._menuIsOpenKey = "ErrorPrompt"
+function ErrorPromptModule.new(RobloxLocaleId, p1)
+	-- upvalues: ErrorPromptModule (copy), config (copy), TweenService (copy), _TweenInfo (copy), VRService (copy), UserInputService (copy), GuiService (copy)
+	local self = setmetatable({}, ErrorPromptModule)
+	self._frame = RobloxLocaleId and config[RobloxLocaleId]() or config.Default()
+	self._isOpen = false
+	self._openAnimation = TweenService:Create(self._frame.PromptScale, _TweenInfo, { Scale = 1 })
+	self._closeAnimation = TweenService:Create(self._frame.PromptScale, _TweenInfo, { Scale = 0 })
+	self._buttonCount = 0
+	self._playAnimation = true
+	self._hideErrorCode = false
+	self._menuIsOpenKey = "ErrorPrompt"
 	
 	if p1 then
 		if p1.PlayAnimation ~= nil then
-			Meta._playAnimation = p1.PlayAnimation
+			self._playAnimation = p1.PlayAnimation
 		end
 		if p1.HideErrorCode ~= nil then
-			Meta._hideErrorCode = p1.HideErrorCode
+			self._hideErrorCode = p1.HideErrorCode
 		end
 		if p1.MenuIsOpenKey ~= nil then
-			Meta._menuIsOpenKey = p1.MenuIsOpenKey
+			self._menuIsOpenKey = p1.MenuIsOpenKey
 		end
-		Meta._frame.MessageArea.ErrorFrame.ErrorMessage.TextScaled = p1.MessageTextScaled or false
+		self._frame.MessageArea.ErrorFrame.ErrorMessage.TextScaled = p1.MessageTextScaled or false
 	end
 	if not VRService.VREnabled and UserInputService.GamepadEnabled then
 		GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-			-- upvalues: Meta (copy), GuiService (upval)
-			if Meta._isOpen and GuiService.SelectedCoreObject == nil then
-				GuiService:Select(Meta._frame.MessageArea.ErrorFrame.ButtonArea)
+			-- upvalues: self (copy), GuiService (upval)
+			if self._isOpen and GuiService.SelectedCoreObject == nil then
+				GuiService:Select(self._frame.MessageArea.ErrorFrame.ButtonArea)
 			end
 		end)
 	end
-	return Meta
+	return self
 end
 
 local function sinkInput(_, _, _)
 	return Enum.ContextActionResult.Sink
 end
 
-function Module:_open(p1, p2, p3)
+function ErrorPromptModule:_open(p1, p2, p3)
 	-- upvalues: RobloxGui (copy), MouseIconOverrideService (copy), GuiService (copy), VRService (copy), UserInputService (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), ContextActionService (copy), sinkInput (copy)
 	self:setErrorText(p1, p2, p3)
 	self:_resizeHeight(RobloxGui.AbsoluteSize.Y)
@@ -240,7 +237,7 @@ function Module:_open(p1, p2, p3)
 	ContextActionService:BindCoreAction("ErrorPromptAction", sinkInput, false, Enum.KeyCode.ButtonSelect, Enum.KeyCode.ButtonStart)
 end
 
-function Module:_close()
+function ErrorPromptModule:_close()
 	-- upvalues: MouseIconOverrideService (copy), GuiService (copy), ContextActionService (copy)
 	if self._isOpen then
 		MouseIconOverrideService.pop("ErrorPromptOverride")
@@ -258,11 +255,11 @@ function Module:_close()
 	end
 end
 
-function Module:setParent(Parent)
+function ErrorPromptModule:setParent(Parent)
 	self._frame.Parent = Parent
 end
 
-function Module:setErrorText(Text, p1, p2)
+function ErrorPromptModule:setErrorText(Text, p1, p2)
 	-- upvalues: RunService (copy), LocalizeErrorCodeStringFFlag (copy), NewLocalization (copy), GetFFlagDisplayChannelNameOnErrorPromptModule (copy)
 	local ErrorMessage = self._frame.MessageArea.ErrorFrame.ErrorMessage
 	local RobloxClientChannel = RunService:GetRobloxClientChannel()
@@ -275,22 +272,26 @@ function Module:setErrorText(Text, p1, p2)
 	if LocalizeErrorCodeStringFFlag then
 		local Value = if p1 then p1.Value else -1
 		local Message: string = ("Error Code: %d"):format(Value)
-		local Data = { ERROR_CODE = tostring(Value) }
-		local Str = "InGame.ConnectionError.Message.ErrorCode"
+		local config = { ERROR_CODE = tostring(Value) }
+		local v1 = "InGame.ConnectionError.Message.ErrorCode"
 		local Success, Result = pcall(function()
-			-- upvalues: NewLocalization (upval), Str (copy), Data (copy)
-			return NewLocalization:Format(Str, Data)
+			-- upvalues: NewLocalization (upval), v1 (copy), config (copy)
+			return NewLocalization:Format(v1, config)
 		end)
 		local Result1 = Success and Result or Message
 		ErrorMessage.Text = (if GetFFlagDisplayChannelNameOnErrorPromptModule() and p2 and RobloxClientChannel then ("%s\n(%s, %s)"):format(Text, Result1, NewLocalization:Format("InGame.ConnectionError.Message.ChannelName", { CHANNEL_NAME = RobloxClientChannel }) or ("Channel: %s"):format(RobloxClientChannel)) else nil) or ("%s\n(%s)"):format(Text, Result1)
+		
+		return
 	elseif p1 then
 		ErrorMessage.Text = ("%s\n(Error Code: %d)"):format(Text, p1.Value)
+		
+		return
 	else
 		ErrorMessage.Text = ("%s\n(Error Code: -1)"):format(Text)
 	end
 end
 
-function Module:setErrorTitle(Text, p1)
+function ErrorPromptModule:setErrorTitle(Text, p1)
 	-- upvalues: NewLocalization (copy)
 	if not Text then return end
 	local ErrorTitle = self._frame.TitleFrame.ErrorTitle
@@ -302,12 +303,14 @@ function Module:setErrorTitle(Text, p1)
 			return NewLocalization:Format(p1, v1)
 		end)
 		ErrorTitle.Text = Success and Result or Text
+		
+		return
 	else
 		ErrorTitle.Text = Text
 	end
 end
 
-function Module:onErrorChanged(p1, p2, p3)
+function ErrorPromptModule:onErrorChanged(p1, p2, p3)
 	if p1 == "" then
 		self:_close()
 		
@@ -318,34 +321,35 @@ function Module:onErrorChanged(p1, p2, p3)
 	end
 end
 
-function Module:_relayout()
+function ErrorPromptModule:_relayout()
 	-- upvalues: Constants (copy)
 	local ButtonArea = self._frame.MessageArea.ErrorFrame.ButtonArea
 	
 	if self._buttonCount == 0 then
 		ButtonArea.Visible = false
+		
+		return
 	else
-		local OffsetRatio = (self._frame.Size.X.Offset - (self._buttonCount - 1) * Constants.BUTTON_CELL_PADDING - 2 * Constants.SIDE_PADDING) / self._buttonCount
 		ButtonArea.Visible = true
-		ButtonArea.ButtonLayout.CellSize = UDim2.new(0, OffsetRatio, 0, Constants.BUTTON_HEIGHT)
+		ButtonArea.ButtonLayout.CellSize = UDim2.new(0, (self._frame.Size.X.Offset - (self._buttonCount - 1) * Constants.BUTTON_CELL_PADDING - 2 * Constants.SIDE_PADDING) / self._buttonCount, 0, Constants.BUTTON_HEIGHT)
 	end
 end
 
-function Module:clearButtons()
+function ErrorPromptModule:clearButtons()
 	local ButtonArea = self._frame.MessageArea.ErrorFrame.ButtonArea
 	
 	if self._primaryShimmer then
 		self._primaryShimmer = nil
 	end
-	for _, Child in pairs((ButtonArea:GetChildren())) do
-		if Child.name ~= "ButtonLayout" then
-			Child:Destroy()
+	for _, child in pairs((ButtonArea:GetChildren())) do
+		if child.name ~= "ButtonLayout" then
+			child:Destroy()
 		end
 	end
 end
 
-function Module:updateButtons(Frames, p1: string)
-	-- upvalues: NewLocalization (copy), Methods1 (copy), ShimmerModule (copy)
+function ErrorPromptModule:updateButtons(Frames, p1: string)
+	-- upvalues: NewLocalization (copy), config1 (copy), ShimmerModule (copy)
 	if not Frames then
 		Frames = {}
 	end
@@ -356,12 +360,12 @@ function Module:updateButtons(Frames, p1: string)
 	local ButtonArea = self._frame.MessageArea.ErrorFrame.ButtonArea
 	local _buttonCount = 0
 	
-	for _, Frame in pairs(Frames) do
-		local Text = Frame.Text
+	for _, frame in pairs(Frames) do
+		local Text = frame.Text
 		
-		if Frame.LocalizationKey then
-			local LocalizationKey = Frame.LocalizationKey
-			local Text1 = Frame.Text
+		if frame.LocalizationKey then
+			local LocalizationKey = frame.LocalizationKey
+			local Text1 = frame.Text
 			local v1 = nil
 			local Success, Result = pcall(function()
 				-- upvalues: NewLocalization (upval), LocalizationKey (copy), v1 (copy)
@@ -369,13 +373,13 @@ function Module:updateButtons(Frames, p1: string)
 			end)
 			Text = Success and Result or Text1
 		end
-		local v2 = Methods1[p1](Text, Frame.LayoutOrder, Frame.Primary)
+		local v2 = config1[p1](Text, frame.LayoutOrder, frame.Primary)
 		
-		if Frame.Primary then
+		if frame.Primary then
 			self._primaryShimmer = ShimmerModule.new(v2, "PrimaryButton")
 		end
 		v2.Parent = ButtonArea
-		v2.Activated:connect(Frame.Callback)
+		v2.Activated:connect(frame.Callback)
 		_buttonCount += 1
 	end
 	if self._buttonCount ~= _buttonCount then
@@ -384,25 +388,25 @@ function Module:updateButtons(Frames, p1: string)
 	end
 end
 
-function Module:primaryShimmerPlay()
+function ErrorPromptModule:primaryShimmerPlay()
 	if self._primaryShimmer then
 		self._primaryShimmer:play()
 	end
 end
 
-function Module:primaryShimmerStop()
+function ErrorPromptModule:primaryShimmerStop()
 	if self._primaryShimmer then
 		self._primaryShimmer:stop()
 	end
 end
 
-function Module:resizeWidthAndHeight(p2, p3)
+function ErrorPromptModule:resizeWidthAndHeight(p2, p3)
 	self:_resizeWidth(p2)
 	self:_resizeHeight(p3)
 	self:_relayout()
 end
 
-function Module:_resizeWidth(p2)
+function ErrorPromptModule:_resizeWidth(p2)
 	-- upvalues: Constants (copy)
 	local Offset = self._frame.Size.X.Offset
 	local XOffset = p2 - 2 * Constants.SIDE_MARGIN
@@ -418,10 +422,10 @@ function Module:_resizeWidth(p2)
 	self._frame.Size = UDim2.new(0, XOffset, 0, self._frame.Size.Y.Offset)
 end
 
-function Module:_resizeHeight(Y)
+function ErrorPromptModule:_resizeHeight(Y)
 	-- upvalues: Constants (copy), TextService (copy)
 	local ErrorMessage = self._frame.MessageArea.ErrorFrame.ErrorMessage
 	self._frame.Size = UDim2.new(0, self._frame.Size.X.Offset, 0, (math.max(math.min(Constants.ERROR_TITLE_FRAME_HEIGHT.Default + TextService:GetTextSize(ErrorMessage.Text, ErrorMessage.TextSize, ErrorMessage.Font, (Vector2.new(self._frame.Size.X.Offset - 2 * Constants.SIDE_PADDING, 1000))).Y + Constants.SPLIT_LINE_THICKNESS + Constants.BUTTON_HEIGHT + Constants.LAYOUT_PADDING + 2 * Constants.SIDE_PADDING + 1, Y - 2 * Constants.VERTICAL_MARGIN), Constants.ERROR_PROMPT_MIN_HEIGHT.Default)))
 end
 
-return Module
+return ErrorPromptModule

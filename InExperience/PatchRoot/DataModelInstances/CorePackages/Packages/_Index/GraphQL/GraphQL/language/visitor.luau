@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
@@ -100,7 +97,7 @@ local Callback = nil
 
 local function visit(p1, p2, p3)
 	-- upvalues: QueryDocumentKeys (copy), Array (copy), NullModule (copy), IsNodeFunction (copy), InspectFunction (copy), Callback (ref), FreezeResult (copy)
-	local p4 = p3 or QueryDocumentKeys
+	local P2 = p3 or QueryDocumentKeys
 	local Prev = nil
 	local IsArray = Array.isArray(p1)
 	local Keys = { p1 }
@@ -110,27 +107,27 @@ local function visit(p1, p2, p3)
 	local List = {}
 	local List1 = {}
 	local v1 = p1
-	local Item = nil
+	local Entry = nil
 	local SliceResult = nil
 	repeat
 		Index += 1
 		local IsIndexMatch = Index == #Keys + 1
-		local Enabled1: boolean = IsIndexMatch and #Edits ~= 0
+		local v2: boolean = IsIndexMatch and #Edits ~= 0
 		if IsIndexMatch then
-			Item = if #List1 == 0 then nil else List[#List]
+			Entry = if #List1 == 0 then nil else List[#List]
 			SliceResult = Removed
 			Removed = table.remove(List1)
 			
-			if Enabled1 then
+			if v2 then
 				if IsArray then
 					SliceResult = Array.slice(SliceResult)
 				else
-					local T = {}
+					local t = {}
 					
 					for i1 in pairs(SliceResult) do
-						T[i1] = SliceResult[i1]
+						t[i1] = SliceResult[i1]
 					end
-					SliceResult = T
+					SliceResult = t
 				end
 				local Count = 0
 				
@@ -155,12 +152,12 @@ local function visit(p1, p2, p3)
 			IsArray = Prev.inArray
 			Prev = Prev.prev
 		else
-			Item = if Removed then if IsArray then Index else Keys[Index] else nil
-			SliceResult = if Removed then Removed[Item] else v1
+			Entry = if Removed then if IsArray then Index else Keys[Index] else nil
+			SliceResult = if Removed then Removed[Entry] else v1
 			
 			if SliceResult == nil or SliceResult == NullModule then continue end
 			if Removed then
-				table.insert(List, Item)
+				table.insert(List, Entry)
 			end
 		end
 		local Enabled = nil
@@ -172,7 +169,7 @@ local function visit(p1, p2, p3)
 			local CallbackResult = Callback(p2, SliceResult.kind, IsIndexMatch)
 			
 			if CallbackResult then
-				Enabled = CallbackResult(p2, SliceResult, Item, Removed, List, List1)
+				Enabled = CallbackResult(p2, SliceResult, Entry, Removed, List, List1)
 				
 				if Enabled == FreezeResult then break end
 				if Enabled == false then
@@ -184,7 +181,7 @@ local function visit(p1, p2, p3)
 					if Enabled == NullModule then
 						Enabled = nil
 					end
-					table.insert(Edits, { Item, Enabled })
+					table.insert(Edits, { Entry, Enabled })
 					
 					if not IsIndexMatch then
 						if not IsNodeFunction(Enabled) then
@@ -197,8 +194,8 @@ local function visit(p1, p2, p3)
 				end
 			end
 		end
-		if Enabled == nil and Enabled1 then
-			table.insert(Edits, { Item, SliceResult })
+		if Enabled == nil and v2 then
+			table.insert(Edits, { Entry, SliceResult })
 		end
 		if IsIndexMatch then
 			table.remove(List)
@@ -211,7 +208,7 @@ local function visit(p1, p2, p3)
 				prev = Prev
 			}
 			IsArray = Array.isArray(SliceResult)
-			Keys = if IsArray then SliceResult else p4[SliceResult.kind] or {}
+			Keys = if IsArray then SliceResult else P2[SliceResult.kind] or {}
 			Index = 0
 			Edits = {}
 			

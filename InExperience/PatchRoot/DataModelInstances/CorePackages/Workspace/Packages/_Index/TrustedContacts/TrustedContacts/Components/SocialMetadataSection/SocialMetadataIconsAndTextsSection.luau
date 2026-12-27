@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("TrustedContacts").Parent
+﻿local Parent = script:FindFirstAncestor("TrustedContacts").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Text = FoundationModule.Text
@@ -37,8 +34,8 @@ return function(p1)
 	end, { UseDesignTokensFunction(), (UseTokensFunction()) })
 	local List = {}
 	
-	for i, Value in pairs(UseProfileInsightsToIconsAndTextsModuleResult) do
-		table.insert(List, (UseResult(Value, i)))
+	for i, value in pairs(UseProfileInsightsToIconsAndTextsModuleResult) do
+		table.insert(List, (UseResult(value, i)))
 	end
 	return ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), View (upval), p1 (copy), List (copy)

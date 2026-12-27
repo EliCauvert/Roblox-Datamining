@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Images = require(CorePackages.Packages.UIBlox).App.ImageSet.Images
 local Parent = script.Parent.Parent
 local LimitedLabelModule = require(Parent.Components.LimitedLabel)
@@ -16,19 +13,19 @@ local GetFFlagIBEnableCollectiblesSystemSupportModule = require(Parent.Flags.Get
 local FixBundleThumbnailOnDetailPage = game:DefineFastFlag("FixBundleThumbnailOnDetailPage", false)
 local DetailsThumbnail = RoactModule.PureComponent:extend("DetailsThumbnail")
 
-local function isPartOfBundleAndOffsale(AssetInfo): boolean --[[ Line: 24 | Recovered 1 call inlined by the compiler ]]
-	return if AssetInfo then AssetInfo.parentBundleId ~= nil else false
+local function _(p1): boolean
+	return if p1 then p1.parentBundleId ~= nil else false
 end
 
 function DetailsThumbnail.getUrl(p1): string
-	-- upvalues: UtilityFunctionsModule (copy), FixBundleThumbnailOnDetailPage (copy), isPartOfBundleAndOffsale (copy)
+	-- upvalues: UtilityFunctionsModule (copy), FixBundleThumbnailOnDetailPage (copy)
 	local AssetInfo = p1.props.assetInfo
 	local DetailsInformation = p1.props.detailsInformation
 	local Bundles = p1.props.bundles
 	local BundleId = UtilityFunctionsModule.getBundleId(AssetInfo)
-	local IsPartOfBundleAndOffsale: boolean = isPartOfBundleAndOffsale(AssetInfo)
+	local HasParentBundleId: boolean = if AssetInfo then AssetInfo.parentBundleId ~= nil else false
 	
-	return if IsPartOfBundleAndOffsale and Bundles[BundleId] and Bundles[BundleId].costumeId then if FixBundleThumbnailOnDetailPage then "rbxthumb://type=BundleThumbnail&id=" .. tostring(BundleId) .. "&w=420&h=420" else "rbxthumb://type=Outfit&id=" .. Bundles[BundleId].costumeId .. "&w=420&h=420" else "rbxthumb://type=Asset&id=" .. DetailsInformation.assetId .. "&w=420&h=420"
+	return if HasParentBundleId and Bundles[BundleId] and Bundles[BundleId].costumeId then if FixBundleThumbnailOnDetailPage then "rbxthumb://type=BundleThumbnail&id=" .. tostring(BundleId) .. "&w=420&h=420" else "rbxthumb://type=Outfit&id=" .. Bundles[BundleId].costumeId .. "&w=420&h=420" else "rbxthumb://type=Asset&id=" .. DetailsInformation.assetId .. "&w=420&h=420"
 end
 
 function DetailsThumbnail.render(p1)

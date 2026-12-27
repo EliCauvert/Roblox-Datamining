@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ExpChatSharedModule = require(Parent.ExpChatShared)
 local FriendsChatFocusModule = require(Parent.FriendsChat.FriendsChatFocus)
 local GetFocusNavigationStoreModule = require(ExpChat.Stores.GetFocusNavigationStore)
 local TabTypes = ExpChatSharedModule.TabTypes
-local Methods = {
+local config = {
 	canOpenChat = function(): boolean
 		return false
 	end,
@@ -18,7 +15,7 @@ local Methods = {
 		return Enum.ContextActionResult.Sink
 	end
 }
-local Data = {
+local config1 = {
 	canOpenChat = FriendsChatFocusModule.canFocus,
 	focus = function(p1)
 		-- upvalues: FriendsChatFocusModule (copy)
@@ -27,14 +24,6 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: Data (copy), Methods (copy), TabTypes (copy)
-	if p1 == "FriendsChat" then
-		return Data
-	elseif p1 == "TextChat" then
-		return Methods
-	elseif p1 == "UniverseChat" then
-		return Methods
-	else
-		return TabTypes.unreachable(p1)
-	end
+	-- upvalues: config1 (copy), config (copy), TabTypes (copy)
+	return if p1 == "FriendsChat" then config1 elseif p1 == "TextChat" then config elseif p1 == "UniverseChat" then config else TabTypes.unreachable(p1)
 end

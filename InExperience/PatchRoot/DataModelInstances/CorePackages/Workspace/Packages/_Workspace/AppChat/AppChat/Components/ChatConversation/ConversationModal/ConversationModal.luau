@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local CryoModule = require(Parent.Cryo)
@@ -17,7 +14,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
-local Data = {
+local config = {
 	bodyText = "Placeholder body",
 	onAccepted = nil,
 	onDenied = nil,
@@ -25,8 +22,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseIsInExperienceModule (copy), UseChatPagePaddingModule (copy), UseEffectFunction (copy), UseMemoFunction (copy), ButtonEnum (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), ButtonStack (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseIsInExperienceModule (copy), UseChatPagePaddingModule (copy), UseEffectFunction (copy), UseMemoFunction (copy), ButtonEnum (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), ButtonStack (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local Style = JoinResult.style or UseStyleResult
 	local UseTokensResult = UseTokensFunction()

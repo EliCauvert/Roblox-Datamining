@@ -1,28 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local _ = require(DataHydration.Parent.MomentsTypes)
 local GetFStringMomentsEmojiFallbackCatalogJSONModule = require(DataHydration.Moments.Flags.GetFStringMomentsEmojiFallbackCatalogJSON)
 local FFlagMomentsEmojiSetsApiModule = require(DataHydration.Moments.FFlagMomentsEmojiSetsApi)
 local FFlagMomentsReactToFeedItemV2Module = require(DataHydration.Moments.FFlagMomentsReactToFeedItemV2)
-local CompiledMomentsEmojiFallbackCatalogModule = require(DataHydration.Moments.Util.compiledMomentsEmojiFallbackCatalog)
 local DecodeEmojiSetsModule = require(DataHydration.Moments.Util.decodeEmojiSets)
 local HardcodedMomentsEmojisModule = require(DataHydration.Moments.Util.hardcodedMomentsEmojis)
 local ParseMomentsEmojiFallbackCatalogModule = require(DataHydration.Moments.Util.parseMomentsEmojiFallbackCatalog)
 local ValidateMomentsEmojiCatalogModule = require(DataHydration.Moments.Util.validateMomentsEmojiCatalog)
-local FlattenEmojisResult = DecodeEmojiSetsModule.flattenEmojis((DecodeEmojiSetsModule.decodeGetEmojiSetsResponse(CompiledMomentsEmojiFallbackCatalogModule.COMPILED_MOMENTS_EMOJI_FALLBACK_API_PAYLOAD)))
+local FlattenEmojisResult = DecodeEmojiSetsModule.flattenEmojis((DecodeEmojiSetsModule.decodeGetEmojiSetsResponse(require(DataHydration.Moments.Util.compiledMomentsEmojiFallbackCatalog).COMPILED_MOMENTS_EMOJI_FALLBACK_API_PAYLOAD)))
 
-local function resolveFromCachedResponse(p1)
+local function _(p1)
 	-- upvalues: ValidateMomentsEmojiCatalogModule (copy), DecodeEmojiSetsModule (copy)
-	if ValidateMomentsEmojiCatalogModule.isValidCachedGetEmojiSetsResponse(p1) then
-		return DecodeEmojiSetsModule.flattenEmojis(p1)
-	else
-		return nil
-	end
+	return if ValidateMomentsEmojiCatalogModule.isValidCachedGetEmojiSetsResponse(p1) then DecodeEmojiSetsModule.flattenEmojis(p1) else nil
 end
 
-local function resolveFromFString()
+local _ = function()
 	-- upvalues: ParseMomentsEmojiFallbackCatalogModule (copy), GetFStringMomentsEmojiFallbackCatalogJSONModule (copy)
 	return ParseMomentsEmojiFallbackCatalogModule.parseMomentsEmojiFallbackCatalogJson(GetFStringMomentsEmojiFallbackCatalogJSONModule())
 end

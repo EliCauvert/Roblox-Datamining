@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
+﻿local AmpUpsell = script:FindFirstAncestor("AmpUpsell")
 local Parent = AmpUpsell.Parent
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local ReactModule = require(Parent.React)
@@ -24,31 +21,17 @@ local SurfaceName = RobloxSubscriptionPurchaseAppModule.SurfaceName
 local function v17(p1)
 	-- upvalues: UseNavigationFunction (copy), ReactModule (copy), AppScreensModule (copy), UrlBuilder (copy), CryoModule (copy), ActionTypeEnum (copy), WizardContainerModule (copy)
 	local UseNavigationResult = UseNavigationFunction()
-	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: UseNavigationResult (copy), AppScreensModule (upval), UrlBuilder (upval), CryoModule (upval)
-		UseNavigationResult.push("AccountSettingsUpsell", {
-			extraProps = CryoModule.Dictionary.join(p2 or {}, {
-				openAccountSettings = function(Title)
-					-- upvalues: UseNavigationResult (upval), AppScreensModule (upval), UrlBuilder (upval)
-					UseNavigationResult.push(AppScreensModule.GenericWebPage, {
-						detail = UrlBuilder.static.settings.account(),
-						extraProps = { title = Title }
-					})
-				end
-			})
-		})
-	end, { UseNavigationResult })
-	local UseResult1 = ReactModule.useCallback(function(ExtraProps)
-		-- upvalues: UseNavigationResult (copy)
-		UseNavigationResult.push("IDVUpsell", { extraProps = ExtraProps })
-	end, { UseNavigationResult })
-	local JoinResult = CryoModule.Dictionary.join(p1 or {}, {
+	
+	return ReactModule.createElement(WizardContainerModule, (CryoModule.Dictionary.join(p1 or {}, {
 		openUpsells = {
 			[ActionTypeEnum.AgeEstimation] = ReactModule.useCallback(function(ExtraProps)
 				-- upvalues: UseNavigationResult (copy)
 				UseNavigationResult.push("FAEUpsell", { extraProps = ExtraProps })
 			end, { UseNavigationResult }),
-			[ActionTypeEnum.GovernmentId] = UseResult1,
+			[ActionTypeEnum.GovernmentId] = ReactModule.useCallback(function(ExtraProps)
+				-- upvalues: UseNavigationResult (copy)
+				UseNavigationResult.push("IDVUpsell", { extraProps = ExtraProps })
+			end, { UseNavigationResult }),
 			[ActionTypeEnum.Subscription] = ReactModule.useCallback(function(ExtraProps)
 				-- upvalues: UseNavigationResult (copy)
 				UseNavigationResult.push("SubscriptionUpsell", { extraProps = ExtraProps })
@@ -62,13 +45,24 @@ local function v17(p1)
 				UseNavigationResult.push("VPCUpsell", { extraProps = ExtraProps })
 			end, { UseNavigationResult })
 		},
-		openAccountSettingsUpsell = UseResult
-	})
-	
-	return ReactModule.createElement(WizardContainerModule, JoinResult)
+		openAccountSettingsUpsell = ReactModule.useCallback(function(p2)
+			-- upvalues: UseNavigationResult (copy), AppScreensModule (upval), UrlBuilder (upval), CryoModule (upval)
+			UseNavigationResult.push("AccountSettingsUpsell", {
+				extraProps = CryoModule.Dictionary.join(p2 or {}, {
+					openAccountSettings = function(Title)
+						-- upvalues: UseNavigationResult (upval), AppScreensModule (upval), UrlBuilder (upval)
+						UseNavigationResult.push(AppScreensModule.GenericWebPage, {
+							detail = UrlBuilder.static.settings.account(),
+							extraProps = { title = Title }
+						})
+					end
+				})
+			})
+		end, { UseNavigationResult })
+	})))
 end
 
-local RobloxStackNavigator = RoactNavigationModule.createRobloxStackNavigator({
+return (RoactNavigationModule.createAppContainer((RoactNavigationModule.createRobloxStackNavigator({
 	{
 		Wizard = {
 			screen = function(p1)
@@ -117,6 +111,8 @@ local RobloxStackNavigator = RoactNavigationModule.createRobloxStackNavigator({
 							if UpsellPurchaseFailed == RobloxSubscriptionFlowCompleteReason.UpsellPurchaseSucceeded then
 								if ExtraPropsParam.onSuccess then
 									ExtraPropsParam.onSuccess()
+									
+									return
 								end
 							elseif UpsellPurchaseFailed == RobloxSubscriptionFlowCompleteReason.UpsellPurchaseFailed then
 								if ExtraPropsParam.onFailure then
@@ -126,6 +122,8 @@ local RobloxStackNavigator = RoactNavigationModule.createRobloxStackNavigator({
 								end
 								if ExtraPropsParam.onCancel then
 									ExtraPropsParam.onCancel()
+									
+									return
 								end
 							elseif ExtraPropsParam.onCancel then
 								ExtraPropsParam.onCancel()
@@ -180,10 +178,9 @@ local RobloxStackNavigator = RoactNavigationModule.createRobloxStackNavigator({
 			screen = function()
 				-- upvalues: UseNavigationFunction (copy), WebViewServiceWrapperModule (copy)
 				local UseNavigationResult = UseNavigationFunction()
-				local DetailParam = UseNavigationResult.getParam("detail")
 				local ExtraPropsParam = UseNavigationResult.getParam("extraProps")
 				WebViewServiceWrapperModule.new({
-					url = DetailParam,
+					url = UseNavigationResult.getParam("detail"),
 					title = ExtraPropsParam.title or "",
 					closeCallback = function()
 						-- upvalues: UseNavigationResult (copy), ExtraPropsParam (copy)
@@ -205,6 +202,4 @@ local RobloxStackNavigator = RoactNavigationModule.createRobloxStackNavigator({
 			transitionSpec = { frequency = 100000, dampingRatio = 1 }
 		}
 	end
-})
-
-return (RoactNavigationModule.createAppContainer(RobloxStackNavigator))
+}))))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -44,9 +41,9 @@ local function AnimatedChipSlot(p1)
 	})
 end
 
-local function createEdgeFade(Str, XOffset)
+local function createEdgeFade(p1, XOffset)
 	-- upvalues: ReactModule (copy), View (copy)
-	local IsLeft = Str == "Left"
+	local IsLeft = p1 == "Left"
 	
 	return ReactModule.createElement(View, {
 		ZIndex = 2,
@@ -54,7 +51,7 @@ local function createEdgeFade(Str, XOffset)
 		AnchorPoint = Vector2.new(if IsLeft then 0 else 1, 0),
 		Position = UDim2.fromScale(if IsLeft then 0 else 1, 0),
 		Size = UDim2.new(0, XOffset, 1, 0),
-		testId = `PromptChipGroup.EdgeFade{Str}`
+		testId = `PromptChipGroup.EdgeFade{p1}`
 	}, {
 		Gradient = ReactModule.createElement("UIGradient", {
 			Rotation = if IsLeft then 180 else 0,
@@ -67,10 +64,10 @@ return function(p1)
 	-- upvalues: ReactModule (copy), AnimatedChipSlot (copy), Skeleton (copy), Radius (copy), FFlagBuildFTUXChipFullBleedModule (copy), ScrollView (copy), Visibility (copy), View (copy), createEdgeFade (copy)
 	local Elements = {}
 	
-	for Index, Chip in p1.chips do
+	for Index, chip in p1.chips do
 		Elements[`Chip{Index}`] = ReactModule.createElement(AnimatedChipSlot, {
 			animationState = p1.chipAnimationStates[Index],
-			chip = Chip,
+			chip = chip,
 			index = Index,
 			tokens = p1.tokens
 		})

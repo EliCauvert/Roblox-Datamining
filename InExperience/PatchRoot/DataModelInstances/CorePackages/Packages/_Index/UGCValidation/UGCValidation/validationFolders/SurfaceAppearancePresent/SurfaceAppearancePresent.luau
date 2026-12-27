@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
-local Set = { InExpServer = true, InExpClient = true }
+local config = { InExpServer = true, InExpClient = true }
 
 return {
 	categories = {
@@ -16,9 +13,9 @@ return {
 	requiredData = {},
 	expectedFailures = {},
 	run = function(p1, p2)
-		-- upvalues: Set (copy), ErrorSourceStringsModule (copy)
+		-- upvalues: config (copy), ErrorSourceStringsModule (copy)
 		local RootInstance = p2.rootInstance
-		local IsEntry = Set[p2.consumerConfig.source] == true
+		local IsEntry = config[p2.consumerConfig.source] == true
 		local Descendants = RootInstance:GetDescendants()
 		table.insert(Descendants, RootInstance)
 		

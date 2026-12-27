@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local Modules = game:GetService("CoreGui").RobloxGui.Modules
@@ -34,8 +31,8 @@ function ConversationEntry.init(p1)
 				if not Result then return end
 				local Ids = {}
 				
-				for _, User in pairs(Users) do
-					table.insert(Ids, User.id)
+				for _, user in pairs(Users) do
+					table.insert(Ids, user.id)
 				end
 				Analytics:onActivatedInviteSent(Players.LocalPlayer.UserId, Result.conversationId, Ids)
 			end, function() end)

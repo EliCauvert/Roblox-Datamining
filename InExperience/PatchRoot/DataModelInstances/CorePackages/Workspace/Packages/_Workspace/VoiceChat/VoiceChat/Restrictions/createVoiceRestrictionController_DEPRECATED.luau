@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Parent = script:FindFirstAncestor("VoiceChat").Parent
+﻿local Parent = script:FindFirstAncestor("VoiceChat").Parent
 local PromiseModule = require(Parent.Promise)
 local SignalsModule = require(Parent.Signals)
 
@@ -15,7 +12,7 @@ return function(p1)
 	local Flag1 = false
 	local DelayedThread = nil
 	
-	local function cancelExpiry() --[[ Line: 46 | Recovered 6 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: DelayedThread (ref)
 		if DelayedThread then
 			task.cancel(DelayedThread)
@@ -23,37 +20,48 @@ return function(p1)
 		end
 	end
 	
-	local function expireRestriction() --[[ Line: 54 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: Flag (ref), DelayedThread (ref), Count (ref), Normal2 (copy), cancelExpiry (copy)
+	local _ = function()
+		-- upvalues: Flag (ref), DelayedThread (ref), Count (ref), Normal2 (copy)
 		if Flag then return end
-		cancelExpiry()
+		if DelayedThread then
+			task.cancel(DelayedThread)
+			DelayedThread = nil
+		end
 		Count += 1
 		Normal2("hiddenUntilRejoin")
 	end
 	
 	local function scheduleExpiry(Settings)
-		-- upvalues: DelayedThread (ref), Flag (ref), Count (ref), Normal2 (copy), cancelExpiry (copy)
-		cancelExpiry()
+		-- upvalues: DelayedThread (ref), Flag (ref), Count (ref), Normal2 (copy)
+		if DelayedThread then
+			task.cancel(DelayedThread)
+			DelayedThread = nil
+		end
 		local BannedUntil = Settings.bannedUntil
 		
 		if not BannedUntil then return end
 		local SecondsDelta = BannedUntil.Seconds - DateTime.now().UnixTimestamp
 		
-		if not (SecondsDelta <= 0) then
+		if SecondsDelta > 0 then
 			DelayedThread = task.delay(SecondsDelta, function()
-				-- upvalues: DelayedThread (upval), Flag (upval), Count (upval), Normal2 (upval), cancelExpiry (upval)
+				-- upvalues: DelayedThread (upval), Flag (upval), Count (upval), Normal2 (upval)
 				DelayedThread = nil
 				
 				if Flag then return end
-				cancelExpiry()
+				if DelayedThread then
+					task.cancel(DelayedThread)
+					DelayedThread = nil
+				end
 				Count += 1
 				Normal2("hiddenUntilRejoin")
 			end)
+			
+			return
 		end
 	end
 	
 	local function runCheck(p2, Settings, Callback)
-		-- upvalues: p1 (copy), DelayedThread (ref), Normal2 (copy), scheduleExpiry (copy), Flag1 (ref), cancelExpiry (copy)
+		-- upvalues: p1 (copy), DelayedThread (ref), Normal2 (copy), scheduleExpiry (copy), Flag1 (ref)
 		local Settings1 = Settings
 		
 		if not Settings1 or Settings1.banReason == nil then
@@ -84,13 +92,17 @@ return function(p1)
 			if InformedOfBan == nil then
 				p1.onError("InformedOfBanUnavailable")
 			end
+			return
 		else
 			if p2 ~= "micTap" then
 				p1.onError("PlayerModeratedBadState")
 				
 				return
 			end
-			cancelExpiry()
+			if DelayedThread then
+				task.cancel(DelayedThread)
+				DelayedThread = nil
+			end
 			Normal2("hiddenUntilRejoin")
 		end
 	end
@@ -98,12 +110,19 @@ return function(p1)
 	return {
 		getPresentationState = Normal,
 		check = function(p2, p3)
-			-- upvalues: Flag (ref), PromiseModule (upval), DelayedThread (ref), Count (ref), Normal2 (copy), Promise (ref), v1 (ref), Flag1 (ref), runCheck (copy), p1 (copy), cancelExpiry (copy), expireRestriction (copy)
+			-- upvalues: Flag (ref), PromiseModule (upval), DelayedThread (ref), Count (ref), Normal2 (copy), Promise (ref), v1 (ref), Flag1 (ref), runCheck (copy), p1 (copy)
 			if Flag then
 				return PromiseModule.resolve()
 			end
 			if p2 == "expiry" then
-				expireRestriction()
+				if not Flag then
+					if DelayedThread then
+						task.cancel(DelayedThread)
+						DelayedThread = nil
+					end
+					Count += 1
+					Normal2("hiddenUntilRejoin")
+				end
 				return PromiseModule.resolve()
 			elseif p2 == "micTap" and Promise then
 				if v1 == "gameJoin" then
@@ -119,7 +138,7 @@ return function(p1)
 				Count += 1
 				local Count1: number = Count
 				
-				local function isCurrent(): boolean --[[ Line: 155 | Recovered 1 call inlined by the compiler ]]
+				local function isCurrent(): boolean
 					-- upvalues: Flag (upval), Count (upval), Count1 (copy)
 					return not Flag and Count == Count1
 				end
@@ -132,8 +151,8 @@ return function(p1)
 					runCheck(p2, p3, isCurrent)
 					Callback()
 				end):catch(function()
-					-- upvalues: Flag (upval), Count (upval), Count1 (copy), p1 (upval), isCurrent (copy)
-					if isCurrent() then
+					-- upvalues: Flag (upval), Count (upval), Count1 (copy), p1 (upval)
+					if not Flag and Count == Count1 then
 						p1.onError("RestrictionRequestFailed")
 					end
 				end)
@@ -152,7 +171,7 @@ return function(p1)
 			end
 		end,
 		dispose = function()
-			-- upvalues: Flag (ref), Count (ref), Promise (ref), v1 (ref), Flag1 (ref), DelayedThread (ref), Normal2 (copy), cancelExpiry (copy)
+			-- upvalues: Flag (ref), Count (ref), Promise (ref), v1 (ref), Flag1 (ref), DelayedThread (ref), Normal2 (copy)
 			Flag = true
 			Count += 1
 			
@@ -162,7 +181,10 @@ return function(p1)
 				v1 = nil
 				Flag1 = false
 			end
-			cancelExpiry()
+			if DelayedThread then
+				task.cancel(DelayedThread)
+				DelayedThread = nil
+			end
 			Normal2("normal")
 		end
 	}

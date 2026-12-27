@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local ExperienceService = require(Parent.ExperienceService).ExperienceService
 local ReactModule = require(Parent.React)
@@ -28,10 +25,10 @@ return function()
 		local ListenForMomentShareBroadcastModuleResult = ListenForMomentShareBroadcastModule({
 			localize = function(p1)
 				-- upvalues: v1 (ref), RobloxAppLocalesModule (upval), LocalizationService (upval)
-				local v2 = v1 or RobloxAppLocalesModule.Localization.new(LocalizationService.RobloxLocaleId)
-				v1 = v2
+				local V10 = v1 or RobloxAppLocalesModule.Localization.new(LocalizationService.RobloxLocaleId)
+				v1 = V10
 				
-				return v2:Format(p1)
+				return V10:Format(p1)
 			end,
 			showToast = function(ToastMessage, p1)
 				-- upvalues: UseDispatchResult (upval), SetReplaceableToastMessageFunction (upval)

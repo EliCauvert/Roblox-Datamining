@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -23,10 +20,10 @@ return function(Frame)
 	local Size1200: number = UseTokensResult.Size.Size_1200
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.zero)
 	local Largest = math.max(3, (math.ceil((UseStateResult.X + Medium) / (UseScaledValueResult + Medium))))
-	local FlooredLargest = math.floor(math.max(0, UseStateResult.X - Medium * (Largest - 1)) / Largest)
-	local YOffset = FlooredLargest + Size1200
-	local CeiledLargest = math.ceil((if Frame.isLoading then Largest else #Frame.items) / Largest)
-	local Largest1 = math.max(0, CeiledLargest * YOffset + math.max(0, CeiledLargest - 1) * Medium)
+	local Floored = math.floor(math.max(0, UseStateResult.X - Medium * (Largest - 1)) / Largest)
+	local YOffset = Floored + Size1200
+	local Ceiled = math.ceil((if Frame.isLoading then Largest else #Frame.items) / Largest)
+	local Largest1 = math.max(0, Ceiled * YOffset + math.max(0, Ceiled - 1) * Medium)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: Frame (copy)
 		if Frame.hasMore then
@@ -53,7 +50,7 @@ return function(Frame)
 			Elements[tostring(i)] = ReactModule.createElement(View, {
 				tag = "col gap-small",
 				LayoutOrder = i,
-				Size = UDim2.fromOffset(FlooredLargest, YOffset),
+				Size = UDim2.fromOffset(Floored, YOffset),
 				testId = `Library.Category.Skeleton.{i}`
 			}, {
 				Thumbnail = ReactModule.createElement(Skeleton, {
@@ -69,24 +66,24 @@ return function(Frame)
 			})
 		end
 	else
-		for LayoutOrder, Item in Frame.items do
-			Elements[Item.tileKey or (Item.itemId or Item.displayName)] = ReactModule.createElement(View, {
+		for LayoutOrder, item in Frame.items do
+			Elements[item.tileKey or (item.itemId or item.displayName)] = ReactModule.createElement(View, {
 				LayoutOrder = LayoutOrder,
-				Size = UDim2.fromOffset(FlooredLargest, YOffset)
+				Size = UDim2.fromOffset(Floored, YOffset)
 			}, {
 				Tile = ReactModule.createElement(LibraryTileModule, {
-					tileKey = Item.tileKey,
-					itemId = Item.itemId,
-					itemKind = Item.itemKind,
-					isFolder = Item.isFolder,
-					folderPreview = Item.folderPreview,
-					displayName = Item.displayName,
-					unavailableText = Item.unavailableText,
-					thumbnail = Item.thumbnail,
-					model = Item.model,
-					onActivated = Item.onActivated,
-					isSoundPlaying = Item.isSoundPlaying,
-					onTogglePlayback = Item.onTogglePlayback,
+					tileKey = item.tileKey,
+					itemId = item.itemId,
+					itemKind = item.itemKind,
+					isFolder = item.isFolder,
+					folderPreview = item.folderPreview,
+					displayName = item.displayName,
+					unavailableText = item.unavailableText,
+					thumbnail = item.thumbnail,
+					model = item.model,
+					onActivated = item.onActivated,
+					isSoundPlaying = item.isSoundPlaying,
+					onTogglePlayback = item.onTogglePlayback,
 					Size = UDim2.fromScale(1, 1),
 					mediaSize = UDim2.new(1, 0, 1, -Size1200)
 				})
@@ -122,7 +119,7 @@ return function(Frame)
 			}, {
 				Layout = ReactModule.createElement("UIGridLayout", {
 					CellPadding = UDim2.fromOffset(Medium, Medium),
-					CellSize = UDim2.fromOffset(FlooredLargest, YOffset),
+					CellSize = UDim2.fromOffset(Floored, YOffset),
 					FillDirection = Enum.FillDirection.Horizontal,
 					HorizontalAlignment = Enum.HorizontalAlignment.Left,
 					SortOrder = Enum.SortOrder.LayoutOrder

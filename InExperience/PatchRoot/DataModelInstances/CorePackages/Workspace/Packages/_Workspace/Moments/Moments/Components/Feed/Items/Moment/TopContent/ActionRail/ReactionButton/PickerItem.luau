@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -12,11 +9,11 @@ local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local Reaction = MomentsCommonModule.Components.Reaction
 local ReactionSize = MomentsCommonModule.Enums.ReactionSize
-local Config = { frequency = 4, dampingRatio = 0.65 }
-local Config1 = { frequency = 4, dampingRatio = 1 }
+local config = { frequency = 4, dampingRatio = 0.65 }
+local config1 = { frequency = 4, dampingRatio = 1 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), Config (copy), Config1 (copy), ControlState (copy), View (copy), StateLayerAffordance (copy), Reaction (copy), ReactionSize (copy)
+	-- upvalues: UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), config1 (copy), ControlState (copy), View (copy), StateLayerAffordance (copy), Reaction (copy), ReactionSize (copy)
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function()
@@ -27,15 +24,15 @@ return ReactModule.memo(function(p1)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
 	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = ReactOtterModule.useAnimatedBinding(0)
 	ReactModule.useEffect(function()
-		-- upvalues: ReducedMotion (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), p1 (copy), Config (upval)
+		-- upvalues: ReducedMotion (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), p1 (copy), config (upval)
 		if ReducedMotion then
 			UseAnimatedBindingResult2(ReactOtterModule.instant(1))
 			
 			return
 		end
 		local DelayedThread = task.delay((p1.index - 1) * 0.04, function()
-			-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), Config (upval)
-			UseAnimatedBindingResult2((ReactOtterModule.spring(1, Config)))
+			-- upvalues: UseAnimatedBindingResult2 (upval), ReactOtterModule (upval), config (upval)
+			UseAnimatedBindingResult2((ReactOtterModule.spring(1, config)))
 		end)
 		
 		return function()
@@ -45,24 +42,25 @@ return ReactModule.memo(function(p1)
 	end, { p1.index, ReducedMotion })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult (copy), ReducedMotion (copy), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval), Config1 (upval)
-		local A: number = if UseStateResult then 1 else 0
+		-- upvalues: UseStateResult (copy), ReducedMotion (copy), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval), config1 (upval)
+		local v1: number = if UseStateResult then 1 else 0
 		
 		if ReducedMotion then
-			UseAnimatedBindingResult2_1(ReactOtterModule.instant(A))
+			UseAnimatedBindingResult2_1(ReactOtterModule.instant(v1))
+			
+			return
 		else
-			UseAnimatedBindingResult2_1((ReactOtterModule.spring(A, Config1)))
+			UseAnimatedBindingResult2_1((ReactOtterModule.spring(v1, config1)))
 		end
 	end, { UseStateResult, ReducedMotion })
-	local UseResult1 = ReactModule.useCallback(function(Hover)
-		-- upvalues: UseStateResult2 (copy), ControlState (upval)
-		UseStateResult2(Hover == ControlState.Hover or (Hover == ControlState.Pressed or (Hover == ControlState.Selected or Hover == ControlState.SelectedPressed)))
-	end, {})
 	
 	return ReactModule.createElement(View, {
 		tag = "size-800-800",
 		onActivated = UseResult,
-		onStateChanged = UseResult1,
+		onStateChanged = ReactModule.useCallback(function(Hover)
+			-- upvalues: UseStateResult2 (copy), ControlState (upval)
+			UseStateResult2(Hover == ControlState.Hover or (Hover == ControlState.Pressed or (Hover == ControlState.Selected or Hover == ControlState.SelectedPressed)))
+		end, {}),
 		LayoutOrder = p1.index,
 		selection = { Selectable = true },
 		stateLayer = { affordance = StateLayerAffordance.None },

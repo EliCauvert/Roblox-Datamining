@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local HttpService = game:GetService("HttpService")
 local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
@@ -52,7 +49,7 @@ local function fetchAllCampaigns(p1)
 		-- upvalues: BaseUrl (copy), HttpService (upval), FetchFunction (upval), p1 (copy), AsPromiseFunction (upval), mapCampaign (upval)
 		local List = {}
 		
-		local function fetchPage(NextPageToken, A)
+		local function fetchPage(NextPageToken, p2)
 			-- upvalues: BaseUrl (upval), HttpService (upval), FetchFunction (upval), p1 (upval), AsPromiseFunction (upval), List (copy), mapCampaign (upval), Callback (copy), Callback1 (copy), fetchPage (copy)
 			local MaxPageSizeName: string = ("%s%s?maxPageSize=%d"):format(BaseUrl, "/ads-management/v1/campaigns", 100)
 			
@@ -64,16 +61,16 @@ local function fetchAllCampaigns(p1)
 				analyticsKey = "ads-campaigns.list",
 				network = p1.network,
 				url = MaxPageSizeName,
-				decode = function(p2)
-					return p2
+				decode = function(p3)
+					return p3
 				end
 			}))):andThen(function(Result)
-				-- upvalues: List (upval), mapCampaign (upval), Callback (upval), A (copy), Callback1 (upval), fetchPage (upval)
+				-- upvalues: List (upval), mapCampaign (upval), Callback (upval), p2 (copy), Callback1 (upval), fetchPage (upval)
 				local Campaigns = if Result == nil then nil else Result.campaigns
 				
 				if Campaigns ~= nil then
-					for _, Campaign in Campaigns do
-						table.insert(List, (mapCampaign(Campaign)))
+					for _, campaign in Campaigns do
+						table.insert(List, (mapCampaign(campaign)))
 					end
 				end
 				local NextPageToken = if Result == nil then nil else Result.nextPageToken
@@ -83,12 +80,14 @@ local function fetchAllCampaigns(p1)
 					
 					return
 				end
-				if A >= 10 then
+				if p2 >= 10 then
 					Callback1({
 						errorMessage = "Ad campaigns pagination exceeded the page limit"
 					})
+					
+					return
 				else
-					fetchPage(NextPageToken, A + 1)
+					fetchPage(NextPageToken, p2 + 1)
 				end
 			end):catch(function(Err)
 				-- upvalues: Callback1 (upval)
@@ -103,18 +102,14 @@ end
 return {
 	fetchAdCampaigns = function(p2)
 		-- upvalues: PromiseModule (copy), fetchBillingAccounts (copy), fetchAllCampaigns (copy)
-		local p3 = p2 or {}
+		local P9 = p2 or {}
 		
 		return PromiseModule.race({
-			fetchBillingAccounts(p3):andThen(function(Result)
-				-- upvalues: fetchAllCampaigns (upval), p3 (copy)
-				if #Result == 0 then
-					return {}
-				else
-					return fetchAllCampaigns(p3)
-				end
+			fetchBillingAccounts(P9):andThen(function(Result)
+				-- upvalues: fetchAllCampaigns (upval), P9 (copy)
+				return if #Result == 0 then {} else fetchAllCampaigns(P9)
 			end),
-			((p3.delay or PromiseModule.delay)(p3.timeoutSec or 25):andThen(function()
+			((P9.delay or PromiseModule.delay)(P9.timeoutSec or 25):andThen(function()
 				-- upvalues: PromiseModule (upval)
 				return PromiseModule.reject({ errorMessage = "Ad campaigns fetch timed out" })
 			end))

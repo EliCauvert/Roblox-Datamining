@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Songbird = script:FindFirstAncestor("Songbird")
+﻿local Songbird = script:FindFirstAncestor("Songbird")
 local SignalsReactModule = require(Songbird.Parent.SignalsReact)
-local MediaPlaybackModule = require(Songbird.Parent.MediaPlayback)
 local ReactModule = require(Songbird.Parent.React)
-local GetAudioPlaybackStore = MediaPlaybackModule.getAudioPlaybackStore
+local GetAudioPlaybackStore = require(Songbird.Parent.MediaPlayback).getAudioPlaybackStore
 local UseEffectFunction = ReactModule.useEffect
 local UseCallbackFunction = ReactModule.useCallback
 
@@ -14,8 +10,8 @@ return function(p1, Callback)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetAudioPlaybackStore)
 	local UseCallbackResult = UseCallbackFunction(function()
 		-- upvalues: UseSignalStateResult (copy), Callback (copy)
-		for _, Value in UseSignalStateResult.getPlayingAudioStores(false) do
-			Value.stop()
+		for _, value in UseSignalStateResult.getPlayingAudioStores(false) do
+			value.stop()
 		end
 		if Callback then
 			Callback()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
-
-local GameDetail = script:FindFirstAncestor("GameDetail")
+﻿local GameDetail = script:FindFirstAncestor("GameDetail")
 local Parent = GameDetail.Parent
 local IsTenFootInterfaceFunction = require(Parent.AppCommonLib).isTenFootInterface
 local FFlagSduiEdpRenderStartedModule = require(GameDetail.Flags.FFlagSduiEdpRenderStarted)
@@ -56,14 +53,14 @@ local EdpBannerBottomVisiblePercent = game:DefineFastInt("EdpBannerBottomVisible
 local EdpDirectionalFullBleedOverlapOffset = game:DefineFastInt("EdpDirectionalFullBleedOverlapOffset", 195)
 local EdpDirectionalBannerBottomVisiblePercent = game:DefineFastInt("EdpDirectionalBannerBottomVisiblePercent", 50)
 local EdpDirectionalGradientMidTransparencyHundredths = game:DefineFastInt("EdpDirectionalGradientMidTransparencyHundredths", 12)
-local SelectionBehaviorInfo = {
+local SelectionGroup = {
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GameDetail (copy), ExperienceDetailsPageUtilsModule (copy), GetExperienceDetailsPageKeyModule (copy), ReactModule (copy), UsePageScopeRefFunction (copy), FFlagEDPTTIParityDefinitions (copy), CreateExperienceDetailsPageTimerModule (copy), EDPTTIConstants (copy), SduiSurfaceLoadTimeTracker (copy), GetSduiClientPageScopeFunction (copy), FFlagSduiEdpRenderStartedModule (copy), UseEdpFunctionallyReadyLoggerModule (copy), UseNavigationFunction (copy), UseRoactServiceFunction (copy), AppSessionService (copy), UseTokensFunction (copy), UseGetCurrentLegacyRouteFunction (copy), FilterPlayWithReward (copy), SduiEdpPageScopeIsTenFoot (copy), IsTenFoot (copy), IsTenFootInterfaceFunction (copy), RemoveGameDetailSessionIfDepartedModule (copy), FetchExperienceDetailsPageModule (copy), UseUiStatusFunction (copy), UiStatus (copy), DataHydrationModule (copy), FFlagSduiContainerQueries (copy), UsePublishContainerWidthFunction (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), ResponsiveModule (copy), FFlagEnableSplitPaneEDPFix (copy), ExperienceDetailsPageScopeFieldsModule (copy), DetailsPageLayout (copy), SelectionBehaviorInfo (copy), EdpBannerAspectRatioTenths (copy), EdpDirectionalFullBleedOverlapOffset (copy), EdpFullBleedOverlapOffset (copy), EdpGradientTopBleedOffset (copy), FFlagLuaAppEdpDirectionalGradientMidTransparency (copy), EdpDirectionalGradientMidTransparencyHundredths (copy), EdpDirectionalBannerBottomVisiblePercent (copy), EdpBannerBottomVisiblePercent (copy), SduiFeatureEntryPoint (copy), AppPage (copy), ExperienceDetailsPageConstantsModule (copy), ExperienceDetailsFallbackBannerImageModule (copy), FoundationModule (copy), SduiPageEntryPoint (copy), FFlagSduiPageEntryUseSharedHooks (copy), CompositionTags (copy), ExperienceDetailsFallbackFeedModule (copy), ExperienceDetailsPersistentActionBarModule (copy)
+	-- upvalues: GameDetail (copy), ExperienceDetailsPageUtilsModule (copy), GetExperienceDetailsPageKeyModule (copy), ReactModule (copy), UsePageScopeRefFunction (copy), FFlagEDPTTIParityDefinitions (copy), CreateExperienceDetailsPageTimerModule (copy), EDPTTIConstants (copy), SduiSurfaceLoadTimeTracker (copy), GetSduiClientPageScopeFunction (copy), FFlagSduiEdpRenderStartedModule (copy), UseEdpFunctionallyReadyLoggerModule (copy), UseNavigationFunction (copy), UseRoactServiceFunction (copy), AppSessionService (copy), UseTokensFunction (copy), UseGetCurrentLegacyRouteFunction (copy), FilterPlayWithReward (copy), SduiEdpPageScopeIsTenFoot (copy), IsTenFoot (copy), IsTenFootInterfaceFunction (copy), RemoveGameDetailSessionIfDepartedModule (copy), FetchExperienceDetailsPageModule (copy), UseUiStatusFunction (copy), UiStatus (copy), DataHydrationModule (copy), FFlagSduiContainerQueries (copy), UsePublishContainerWidthFunction (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), ResponsiveModule (copy), FFlagEnableSplitPaneEDPFix (copy), ExperienceDetailsPageScopeFieldsModule (copy), DetailsPageLayout (copy), SelectionGroup (copy), EdpBannerAspectRatioTenths (copy), EdpDirectionalFullBleedOverlapOffset (copy), EdpFullBleedOverlapOffset (copy), EdpGradientTopBleedOffset (copy), FFlagLuaAppEdpDirectionalGradientMidTransparency (copy), EdpDirectionalGradientMidTransparencyHundredths (copy), EdpDirectionalBannerBottomVisiblePercent (copy), EdpBannerBottomVisiblePercent (copy), SduiFeatureEntryPoint (copy), AppPage (copy), ExperienceDetailsPageConstantsModule (copy), ExperienceDetailsFallbackBannerImageModule (copy), FoundationModule (copy), SduiPageEntryPoint (copy), FFlagSduiPageEntryUseSharedHooks (copy), CompositionTags (copy), ExperienceDetailsFallbackFeedModule (copy), ExperienceDetailsPersistentActionBarModule (copy)
 	local UseExperienceDetailsFocusNavigationModule = require(GameDetail.FocusNavigation.useExperienceDetailsFocusNavigation)
 	local UniverseId = ExperienceDetailsPageUtilsModule.getUniverseId(p1)
 	local ExperienceDetailsPageKeyModule = GetExperienceDetailsPageKeyModule(UniverseId)
@@ -170,91 +167,87 @@ return ReactModule.memo(function(p1)
 		IsShowBottomActionBar = p1.showBottomActionBar == true
 		IsUseLastInputResultMatch1 = IsUseLastInputResultMatch or IsShowBottomActionBar
 	end
-	if UniverseId == nil then
-		return nil
-	else
-		return ReactModule.createElement(DetailsPageLayout.Root, {
-			ref = UsePublishContainerWidthResult,
-			onClose = if IsUseLastInputResultMatch1 or IsHideCloseButtonOnHeader then nil else UseResult,
-			selectionGroup = SelectionBehaviorInfo,
-			fullBleedAspectRatio = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch and EdpBannerAspectRatioTenths > 0 then EdpBannerAspectRatioTenths / 10 else nil,
-			fullBleedOverlapOffset = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then EdpDirectionalFullBleedOverlapOffset else EdpFullBleedOverlapOffset,
-			gradientTopBleedOffset = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then EdpGradientTopBleedOffset else nil,
-			gradientMidTransparency = if FFlagLuaAppEdpDirectionalGradientMidTransparency and FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then EdpDirectionalGradientMidTransparencyHundredths / 100 else nil,
-			bannerBottomVisiblePercent = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then EdpDirectionalBannerBottomVisiblePercent / 100 else EdpBannerBottomVisiblePercent / 100,
-			reserveHeaderBarSpace = (not FFlagLuaAppMediaGalleryGamepadSupport or not IsUseLastInputResultMatch) and nil,
-			disableFocusNavEngineScroll = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then true else nil,
-			fullBleedContent = ReactModule.createElement(SduiFeatureEntryPoint, {
+	return if UniverseId == nil then nil else ReactModule.createElement(DetailsPageLayout.Root, {
+		ref = UsePublishContainerWidthResult,
+		onClose = if IsUseLastInputResultMatch1 or IsHideCloseButtonOnHeader then nil else UseResult,
+		selectionGroup = SelectionGroup,
+		fullBleedAspectRatio = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch and EdpBannerAspectRatioTenths > 0 then EdpBannerAspectRatioTenths / 10 else nil,
+		fullBleedOverlapOffset = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then EdpDirectionalFullBleedOverlapOffset else EdpFullBleedOverlapOffset,
+		gradientTopBleedOffset = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then EdpGradientTopBleedOffset else nil,
+		gradientMidTransparency = if FFlagLuaAppEdpDirectionalGradientMidTransparency and FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then EdpDirectionalGradientMidTransparencyHundredths / 100 else nil,
+		bannerBottomVisiblePercent = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then EdpDirectionalBannerBottomVisiblePercent / 100 else EdpBannerBottomVisiblePercent / 100,
+		reserveHeaderBarSpace = (not FFlagLuaAppMediaGalleryGamepadSupport or not IsUseLastInputResultMatch) and nil,
+		disableFocusNavEngineScroll = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then true else nil,
+		fullBleedContent = ReactModule.createElement(SduiFeatureEntryPoint, {
+			appPage = AppPage.ExperienceDetail,
+			configKey = ExperienceDetailsPageKeyModule,
+			identifier = ExperienceDetailsPageConstantsModule.EDP_BANNER_IMAGE_IDENTIFIER,
+			loadTimer = UseMemoResult,
+			Size = UDim2.fromScale(1, 1),
+			loadingSlot = ReactModule.createElement(ExperienceDetailsFallbackBannerImageModule.Skeleton),
+			errorSlot = ReactModule.createElement(ExperienceDetailsFallbackBannerImageModule.Error, { universeId = UniverseId })
+		})
+	}, {
+		Header = if IsUseLastInputResultMatch1 then nil else ReactModule.createElement(DetailsPageLayout.Header, {
+			fullWidthContent = true,
+			closeIconName = FoundationModule.Enums.IconName.X,
+			backgroundColor = UseTokensResult.Color.Surface.Surface_300
+		}, {
+			StickyHeaderContent = ReactModule.createElement(SduiFeatureEntryPoint, {
+				shouldDisplayLoading = false,
+				shouldDisplayError = false,
 				appPage = AppPage.ExperienceDetail,
 				configKey = ExperienceDetailsPageKeyModule,
-				identifier = ExperienceDetailsPageConstantsModule.EDP_BANNER_IMAGE_IDENTIFIER,
+				identifier = ExperienceDetailsPageConstantsModule.EDP_STICKY_HEADER_IDENTIFIER,
 				loadTimer = UseMemoResult,
 				Size = UDim2.fromScale(1, 1),
-				loadingSlot = ReactModule.createElement(ExperienceDetailsFallbackBannerImageModule.Skeleton),
-				errorSlot = ReactModule.createElement(ExperienceDetailsFallbackBannerImageModule.Error, { universeId = UniverseId })
+				AutomaticSize = Enum.AutomaticSize.None
 			})
-		}, {
-			Header = if IsUseLastInputResultMatch1 then nil else ReactModule.createElement(DetailsPageLayout.Header, {
-				fullWidthContent = true,
-				closeIconName = FoundationModule.Enums.IconName.X,
-				backgroundColor = UseTokensResult.Color.Surface.Surface_300
-			}, {
-				StickyHeaderContent = ReactModule.createElement(SduiFeatureEntryPoint, {
-					shouldDisplayLoading = false,
-					shouldDisplayError = false,
-					appPage = AppPage.ExperienceDetail,
-					configKey = ExperienceDetailsPageKeyModule,
-					identifier = ExperienceDetailsPageConstantsModule.EDP_STICKY_HEADER_IDENTIFIER,
-					loadTimer = UseMemoResult,
-					Size = UDim2.fromScale(1, 1),
-					AutomaticSize = Enum.AutomaticSize.None
-				})
-			}),
-			Content = ReactModule.createElement(DetailsPageLayout.Content, { scrollingFrameRef = UseRefResult }, {
-				Feed = ReactModule.createElement(SduiPageEntryPoint, {
-					includeNavigationHeaderBar = false,
-					disableRootPadding = true,
-					clipsDescendantsOverride = false,
-					snackbarPortalLayoutOrder = 2147483647,
-					appPage = AppPage.ExperienceDetail,
-					configKey = ExperienceDetailsPageKeyModule,
-					identifier = if FFlagSduiPageEntryUseSharedHooks then ExperienceDetailsPageConstantsModule.EDP_FEED_IDENTIFIER else ExperienceDetailsPageUtilsModule.getResolvedIdentifier(ExperienceDetailsPageKeyModule, ExperienceDetailsPageConstantsModule.EDP_FEED_IDENTIFIER_SUFFIX),
-					pageTimer = UseMemoResult,
-					scrollingFrameRef = UseRefResult,
-					scrollToSelectionRevealOnly = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then true else nil,
-					backgroundStyle = UseTokensResult.Color.None,
-					contentTag = CompositionTags.ContentRegion.Body,
-					loadingSlot = ReactModule.createElement(ExperienceDetailsFallbackFeedModule.Skeleton, {
-						launchSource = "ExperienceDetailsPage",
-						isSmallScreen = false,
-						universeId = UniverseId,
-						referralSource = ReferralSourceFromPropsOrNavigationParams,
-						experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
-						placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
-					}),
-					errorSlot = ReactModule.createElement(ExperienceDetailsFallbackFeedModule.Error, {
-						launchSource = "ExperienceDetailsPage",
-						isSmallScreen = false,
-						universeId = UniverseId,
-						refresh = UseResult1,
-						referralSource = ReferralSourceFromPropsOrNavigationParams,
-						experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
-						placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
-					})
-				})
-			}),
-			Actions = if FFlagEnableSplitPaneEDPFix and IsShowBottomActionBar then ReactModule.createElement(DetailsPageLayout.Actions, {}, {
-				ActionBar = ReactModule.createElement(ExperienceDetailsPersistentActionBarModule, {
+		}),
+		Content = ReactModule.createElement(DetailsPageLayout.Content, { scrollingFrameRef = UseRefResult }, {
+			Feed = ReactModule.createElement(SduiPageEntryPoint, {
+				includeNavigationHeaderBar = false,
+				disableRootPadding = true,
+				clipsDescendantsOverride = false,
+				snackbarPortalLayoutOrder = 2147483647,
+				appPage = AppPage.ExperienceDetail,
+				configKey = ExperienceDetailsPageKeyModule,
+				identifier = if FFlagSduiPageEntryUseSharedHooks then ExperienceDetailsPageConstantsModule.EDP_FEED_IDENTIFIER else ExperienceDetailsPageUtilsModule.getResolvedIdentifier(ExperienceDetailsPageKeyModule, ExperienceDetailsPageConstantsModule.EDP_FEED_IDENTIFIER_SUFFIX),
+				pageTimer = UseMemoResult,
+				scrollingFrameRef = UseRefResult,
+				scrollToSelectionRevealOnly = if FFlagLuaAppMediaGalleryGamepadSupport and IsUseLastInputResultMatch then true else nil,
+				backgroundStyle = UseTokensResult.Color.None,
+				contentTag = CompositionTags.ContentRegion.Body,
+				loadingSlot = ReactModule.createElement(ExperienceDetailsFallbackFeedModule.Skeleton, {
 					launchSource = "ExperienceDetailsPage",
-					showOutline = false,
+					isSmallScreen = false,
 					universeId = UniverseId,
-					configKey = ExperienceDetailsPageKeyModule,
-					loadTimer = UseMemoResult,
+					referralSource = ReferralSourceFromPropsOrNavigationParams,
+					experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
+					placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
+				}),
+				errorSlot = ReactModule.createElement(ExperienceDetailsFallbackFeedModule.Error, {
+					launchSource = "ExperienceDetailsPage",
+					isSmallScreen = false,
+					universeId = UniverseId,
+					refresh = UseResult1,
 					referralSource = ReferralSourceFromPropsOrNavigationParams,
 					experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
 					placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
 				})
-			}) else nil
-		})
-	end
+			})
+		}),
+		Actions = if FFlagEnableSplitPaneEDPFix and IsShowBottomActionBar then ReactModule.createElement(DetailsPageLayout.Actions, {}, {
+			ActionBar = ReactModule.createElement(ExperienceDetailsPersistentActionBarModule, {
+				launchSource = "ExperienceDetailsPage",
+				showOutline = false,
+				universeId = UniverseId,
+				configKey = ExperienceDetailsPageKeyModule,
+				loadTimer = UseMemoResult,
+				referralSource = ReferralSourceFromPropsOrNavigationParams,
+				experienceJoinData = ExperienceJoinDataFromPropsOrNavigationParams,
+				placeIdOverride = PlaceIdOverrideFromPropsOrNavigationParams
+			})
+		}) else nil
+	})
 end)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿local CommonMark = script:FindFirstAncestor("CommonMark")
 local EscapingModule = require(CommonMark.internal.util.Escaping)
 local LinkScannerModule = require(CommonMark.internal.util.LinkScanner)
 local NodesModule = require(CommonMark.node.Nodes)
@@ -13,9 +10,9 @@ local _ = require(CommonMark.node.SourceSpan)
 local ByteFunction = string.byte
 local GsubFunction = string.gsub
 local SubFunction = string.sub
-local Module = {}
-Module.__index = Module
-Module.State = table.freeze({
+local LinkReferenceDefinitionParserModule = {}
+LinkReferenceDefinitionParserModule.__index = LinkReferenceDefinitionParserModule
+LinkReferenceDefinitionParserModule.State = table.freeze({
 	START_DEFINITION = "START_DEFINITION",
 	LABEL = "LABEL",
 	DESTINATION = "DESTINATION",
@@ -23,10 +20,10 @@ Module.State = table.freeze({
 	TITLE = "TITLE",
 	PARAGRAPH = "PARAGRAPH"
 })
-local State = Module.State
+local State = LinkReferenceDefinitionParserModule.State
 
-function Module.new(Enabled)
-	-- upvalues: State (copy), Module (copy)
+function LinkReferenceDefinitionParserModule.new(Enabled)
+	-- upvalues: State (copy), LinkReferenceDefinitionParserModule (copy)
 	return (setmetatable({
 		_label = nil,
 		_destination = nil,
@@ -37,10 +34,10 @@ function Module.new(Enabled)
 		_paragraphLines = {},
 		_definitions = {},
 		_sourceSpans = {}
-	}, Module))
+	}, LinkReferenceDefinitionParserModule))
 end
 
-function Module:parse(p1)
+function LinkReferenceDefinitionParserModule:parse(p1)
 	-- upvalues: State (copy), ScannerModule (copy), SourceLinesModule (copy)
 	table.insert(self._paragraphLines, p1)
 	
@@ -70,26 +67,26 @@ function Module:parse(p1)
 	end
 end
 
-function Module:addSourceSpan(p2)
+function LinkReferenceDefinitionParserModule:addSourceSpan(p2)
 	table.insert(self._sourceSpans, p2)
 end
 
-function Module:getParagraphLines()
+function LinkReferenceDefinitionParserModule:getParagraphLines()
 	-- upvalues: SourceLinesModule (copy)
 	return SourceLinesModule.ofList(self._paragraphLines)
 end
 
-function Module:getParagraphSourceSpans()
+function LinkReferenceDefinitionParserModule:getParagraphSourceSpans()
 	return self._sourceSpans
 end
 
-function Module:getDefinitions()
+function LinkReferenceDefinitionParserModule:getDefinitions()
 	self:finishReference()
 	
 	return self._definitions
 end
 
-function Module:getState()
+function LinkReferenceDefinitionParserModule:getState()
 	return self._state
 end
 
@@ -104,7 +101,7 @@ local function removeLast(p2: number, Tbl)
 	end
 end
 
-function Module:removeLines(p3)
+function LinkReferenceDefinitionParserModule:removeLines(p3)
 	-- upvalues: removeLast (copy)
 	local SourceSpans = self._sourceSpans
 	local Frozen = table.freeze(table.move(SourceSpans, math.max(#SourceSpans - p3, 0) + 1, #SourceSpans, 1, {}))
@@ -114,7 +111,7 @@ function Module:removeLines(p3)
 	return Frozen
 end
 
-function Module:startDefinition(OfResult): boolean
+function LinkReferenceDefinitionParserModule:startDefinition(OfResult): boolean
 	-- upvalues: State (copy)
 	self:finishReference()
 	OfResult:whitespace()
@@ -132,14 +129,14 @@ function Module:startDefinition(OfResult): boolean
 	return true
 end
 
-local function codePointCount(p3)
+local function _(p3)
 	-- upvalues: GsubFunction (copy)
 	local _, v1 = GsubFunction(p3, "[^\128-\191]", "")
 	
 	return v1
 end
 
-function Module:label(OfResult): boolean
+function LinkReferenceDefinitionParserModule:label(OfResult): boolean
 	-- upvalues: LinkScannerModule (copy), GsubFunction (copy), EscapingModule (copy), State (copy)
 	local PositionResult = OfResult:position()
 	
@@ -159,9 +156,9 @@ function Module:label(OfResult): boolean
 		return false
 	else
 		local Joined = table.concat(Label)
-		local _, A = GsubFunction(Joined, "[^\128-\191]", "")
+		local _, v1 = GsubFunction(Joined, "[^\128-\191]", "")
 		
-		if A > 999 then
+		if v1 > 999 then
 			return false
 		elseif EscapingModule.normalizeLabelContent(Joined) == "" then
 			return false
@@ -174,7 +171,7 @@ function Module:label(OfResult): boolean
 	end
 end
 
-function Module:destination(OfResult): boolean
+function LinkReferenceDefinitionParserModule:destination(OfResult): boolean
 	-- upvalues: LinkScannerModule (copy), ByteFunction (copy), SubFunction (copy), State (copy)
 	OfResult:whitespace()
 	local PositionResult = OfResult:position()
@@ -197,7 +194,7 @@ function Module:destination(OfResult): boolean
 	return true
 end
 
-function Module:startTitle(OfResult): boolean
+function LinkReferenceDefinitionParserModule:startTitle(OfResult): boolean
 	-- upvalues: State (copy)
 	OfResult:whitespace()
 	
@@ -229,7 +226,7 @@ function Module:startTitle(OfResult): boolean
 	return true
 end
 
-function Module:title(OfResult): boolean
+function LinkReferenceDefinitionParserModule:title(OfResult): boolean
 	-- upvalues: LinkScannerModule (copy), State (copy)
 	local PositionResult = OfResult:position()
 	
@@ -262,12 +259,10 @@ function Module:title(OfResult): boolean
 	end
 end
 
-function Module:finishReference()
+function LinkReferenceDefinitionParserModule:finishReference()
 	-- upvalues: EscapingModule (copy), NodesModule (copy)
 	if self._referenceValid then
-		local UnescapeStringResult = EscapingModule.unescapeString(self._destination)
-		local UnescapeStringResult1 = if self._title == nil then nil else EscapingModule.unescapeString(table.concat(self._title))
-		local LinkReferenceDefinitionResult = NodesModule.LinkReferenceDefinition(table.concat(self._label), UnescapeStringResult, UnescapeStringResult1)
+		local LinkReferenceDefinitionResult = NodesModule.LinkReferenceDefinition(table.concat(self._label), EscapingModule.unescapeString(self._destination), if self._title == nil then nil else EscapingModule.unescapeString(table.concat(self._title)))
 		LinkReferenceDefinitionResult:setSourceSpans(self._sourceSpans)
 		table.clear(self._sourceSpans)
 		table.insert(self._definitions, LinkReferenceDefinitionResult)
@@ -275,7 +270,9 @@ function Module:finishReference()
 		self._referenceValid = false
 		self._destination = nil
 		self._title = nil
+		
+		return
 	end
 end
 
-return Module
+return LinkReferenceDefinitionParserModule

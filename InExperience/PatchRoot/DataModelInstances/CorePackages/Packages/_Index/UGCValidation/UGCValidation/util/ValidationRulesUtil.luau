@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local AvatarCreationService = game:GetService("AvatarCreationService")
-local Module = {
+﻿local AvatarCreationService = game:GetService("AvatarCreationService")
+local ValidationRulesUtil = {
 	rigAttachmentToParentMap = {
 		Head = "NeckRigAttachment",
 		UpperTorso = "WaistRigAttachment",
@@ -32,105 +29,105 @@ local Module = {
 	end,
 	getMakeupRules = function(p1)
 		local MakeupRules = p1:getRules().MakeupRules
-		local T = {}
+		local t = {}
 		
-		for i, MakeupRule in MakeupRules do
+		for i, makeupRule in MakeupRules do
 			if i ~= "ExcludeUVBounds" and i ~= "IncludeUVBounds" then
-				T[i] = MakeupRule
+				t[i] = makeupRule
 			end
 		end
 		local AssetUVBounds = {}
 		
-		for i, ExcludeUVBound in MakeupRules.ExcludeUVBounds do
-			if not AssetUVBounds[i] then
-				AssetUVBounds[i] = {}
+		for i1, excludeUVBound in MakeupRules.ExcludeUVBounds do
+			if not AssetUVBounds[i1] then
+				AssetUVBounds[i1] = {}
 			end
-			for _, Value in ExcludeUVBound do
-				table.insert(AssetUVBounds[i], {
+			for _, value in excludeUVBound do
+				table.insert(AssetUVBounds[i1], {
 					isIncludeBound = false,
-					MinBound = Value.MinBound,
-					MaxBound = Value.MaxBound
+					MinBound = value.MinBound,
+					MaxBound = value.MaxBound
 				})
 			end
 		end
-		for i, IncludeUVBound in MakeupRules.IncludeUVBounds do
-			if not AssetUVBounds[i] then
-				AssetUVBounds[i] = {}
+		for i2, includeUVBound in MakeupRules.IncludeUVBounds do
+			if not AssetUVBounds[i2] then
+				AssetUVBounds[i2] = {}
 			end
-			table.insert(AssetUVBounds[i], {
+			table.insert(AssetUVBounds[i2], {
 				isIncludeBound = true,
-				MinBound = IncludeUVBound.MinBound,
-				MaxBound = IncludeUVBound.MaxBound
+				MinBound = includeUVBound.MinBound,
+				MaxBound = includeUVBound.MaxBound
 			})
 		end
-		T.AssetUVBounds = AssetUVBounds
+		t.AssetUVBounds = AssetUVBounds
 		
-		return T
+		return t
 	end,
 	getAccessoryRules = function(p2, p3)
-		for i, AccessoryRule in p2:getRules().AccessoryRules do
-			local Data = {
-				rigidAllowed = AccessoryRule.RigidAllowed,
+		for i, accessoryRule in p2:getRules().AccessoryRules do
+			local config = {
+				rigidAllowed = accessoryRule.RigidAllowed,
 				attachmentNames = {},
 				bounds = {}
 			}
 			
-			for _, Attachment in AccessoryRule.Attachments do
-				table.insert(Data.attachmentNames, Attachment.Name)
-				Data.bounds[Attachment.Name] = { size = Attachment.Size, offset = Attachment.Offset }
+			for _, attachment in accessoryRule.Attachments do
+				table.insert(config.attachmentNames, attachment.Name)
+				config.bounds[attachment.Name] = { size = attachment.Size, offset = attachment.Offset }
 			end
-			p3[i] = Data
+			p3[i] = config
 		end
 	end
 }
 
-function Module.getBodyPartRules(p4, p5)
-	-- upvalues: Module (copy)
-	for i, BodyPartRule in p4:getRules().BodyPartRules do
-		local Config = { isBodyPart = true, bounds = {}, subParts = {} }
+function ValidationRulesUtil.getBodyPartRules(p4, p5)
+	-- upvalues: ValidationRulesUtil (copy)
+	for i, bodyPartRule in p4:getRules().BodyPartRules do
+		local config = { isBodyPart = true, bounds = {}, subParts = {} }
 		
-		for i1, Bound in BodyPartRule.Bounds do
-			Config.bounds[i1] = { minSize = Bound.MinSize, maxSize = Bound.MaxSize }
+		for i1, bound in bodyPartRule.Bounds do
+			config.bounds[i1] = { minSize = bound.MinSize, maxSize = bound.MaxSize }
 		end
-		for i2, SubPart in BodyPartRule.SubParts do
-			local Config1 = { rigAttachmentToParent = {}, otherAttachments = {} }
-			local RigAttachmentToParent = Module.rigAttachmentToParentMap[i2]
+		for i2, subPart in bodyPartRule.SubParts do
+			local config1 = { rigAttachmentToParent = {}, otherAttachments = {} }
+			local RigAttachmentToParent = ValidationRulesUtil.rigAttachmentToParentMap[i2]
 			
-			for Name, Value in SubPart do
+			for Name, value in subPart do
 				if RigAttachmentToParent == Name then
-					Config1.rigAttachmentToParent = {
+					config1.rigAttachmentToParent = {
 						name = Name,
-						bounds = { min = Value.LowerBound, max = Value.UpperBound }
+						bounds = { min = value.LowerBound, max = value.UpperBound }
 					}
 				else
-					Config1.otherAttachments[Name] = {
-						bounds = { min = Value.LowerBound, max = Value.UpperBound }
+					config1.otherAttachments[Name] = {
+						bounds = { min = value.LowerBound, max = value.UpperBound }
 					}
 				end
 			end
-			Config.subParts[i2] = Config1
+			config.subParts[i2] = config1
 		end
-		p5[i] = Config
+		p5[i] = config
 	end
 end
 
-function Module.getFullBodyRulesBounds(p6)
-	local T = {}
+function ValidationRulesUtil.getFullBodyRulesBounds(p6)
+	local t = {}
 	
-	for i, Bound in p6:getRules().FullBodyRules.Bounds do
-		T[i] = { minSize = Bound.MinSize, maxSize = Bound.MaxSize }
+	for i, bound in p6:getRules().FullBodyRules.Bounds do
+		t[i] = { minSize = bound.MinSize, maxSize = bound.MaxSize }
 	end
-	return T
+	return t
 end
 
-function Module:getLCSizeLimit(p7, Object)
-	-- upvalues: Module (copy)
-	for _, Attachment in Module:getRules().AccessoryRules[p7].Attachments do
-		if Object:FindFirstChild(Attachment.Name) then
-			return true, Attachment.Size
+function ValidationRulesUtil:getLCSizeLimit(p7, Object)
+	-- upvalues: ValidationRulesUtil (copy)
+	for _, attachment in ValidationRulesUtil:getRules().AccessoryRules[p7].Attachments do
+		if Object:FindFirstChild(attachment.Name) then
+			return true, attachment.Size
 		end
 	end
 	return false, nil
 end
 
-return Module
+return ValidationRulesUtil

@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local UseLocalizationFunction = require(ProfilePlatform.Parent.Localization).Hooks.useLocalization
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
-local Map = {
+local config = {
 	[EnumsModule.DisabledReasons.BannedFromCommunity] = TextKeysModule.BannedFromGroup,
 	[EnumsModule.DisabledReasons.CommunityIsClosed] = TextKeysModule.GroupClosed,
 	[EnumsModule.DisabledReasons.MaxCommunitiesJoined] = TextKeysModule.PremiumMaxGroups,
@@ -20,6 +17,6 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: Map (copy), UseLocalizationFunction (copy)
-	return UseLocalizationFunction({ disabledReasonText = if p1 then Map[p1] else nil }).disabledReasonText
+	-- upvalues: config (copy), UseLocalizationFunction (copy)
+	return UseLocalizationFunction({ disabledReasonText = if p1 then config[p1] else nil }).disabledReasonText
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local CryoModule = require(Parent.Cryo)
 local _ = require(Parent.RoduxSquads)
@@ -11,11 +8,7 @@ local ExperienceInviteModel = require(SquadsCore.RoduxSquads).Models.ExperienceI
 
 local function getAndUpdateState(p1, Model)
 	-- upvalues: CryoModule (copy)
-	if p1 and p1.notification.experienceInviteId == Model.experienceInviteId and (p1.model == nil or p1.model.versionId < Model.versionId) then
-		return CryoModule.Dictionary.join(p1, { model = Model })
-	else
-		return p1
-	end
+	return if p1 and p1.notification.experienceInviteId == Model.experienceInviteId and (p1.model == nil or p1.model.versionId < Model.versionId) then CryoModule.Dictionary.join(p1, { model = Model }) else p1
 end
 
 return function()

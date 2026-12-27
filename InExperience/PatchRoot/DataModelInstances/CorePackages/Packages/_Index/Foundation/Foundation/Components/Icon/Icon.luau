@@ -1,13 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local BuilderIconsModuleFont = BuilderIconsModule.Font
-local IconVariant = BuilderIconsModule.IconVariant
-local IconSizeModule = require(Foundation.Enums.IconSize)
 local ImageModule = require(Foundation.Components.Image)
 local TextModule = require(Foundation.Components.Text)
 local FlagsModule = require(Foundation.Utility.Flags)
@@ -22,15 +17,15 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local _ = require(Foundation.Components.Types)
-local Data = {
+local config = {
 	testId = "--foundation-icon",
-	size = IconSizeModule.Medium,
-	variant = IconVariant.Regular
+	size = require(Foundation.Enums.IconSize).Medium,
+	variant = BuilderIconsModule.IconVariant.Regular
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseTextSizeOffsetModule (copy), MigrateIconNameModule (copy), UseIconSizeModule (copy), IsBuilderIconModule (copy), FlagsModule (copy), DevAssertModule (copy), MigrateFontSizeModule (copy), LoggerModule (copy), ReactModule (copy), ImageModule (copy), WithCommonPropsModule (copy), TextModule (copy), BuilderIconsModuleFont (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseTextSizeOffsetModule (copy), MigrateIconNameModule (copy), UseIconSizeModule (copy), IsBuilderIconModule (copy), FlagsModule (copy), DevAssertModule (copy), MigrateFontSizeModule (copy), LoggerModule (copy), ReactModule (copy), ImageModule (copy), WithCommonPropsModule (copy), TextModule (copy), BuilderIconsModuleFont (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseTextSizeOffsetModuleResult: number = UseTextSizeOffsetModule()
 	local MigrateIconNameModuleResult = MigrateIconNameModule(WithDefaultsModuleResult.name)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -24,12 +21,12 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local FailureReasonModule = require(CurrencyTransfers.Enums.FailureReason)
 local UseTransferStoreModule = require(CurrencyTransfers.Hooks.useTransferStore)
 
-local function getErrorMessageAndButton(TransferDisabledForUser, p1, p2)
+local function _(TransferDisabledForUser, p1, p2)
 	-- upvalues: FailureReasonModule (copy), TransferLocaleFormatModule (copy)
 	if not TransferDisabledForUser then
 		return p1.GenericError, p1.TryAgain
 	end
-	local Ok = p1.OK
+	local OK = p1.OK
 	local AccountDisabled = nil
 	
 	if TransferDisabledForUser == FailureReasonModule.TransferDisabledForUser then
@@ -38,9 +35,9 @@ local function getErrorMessageAndButton(TransferDisabledForUser, p1, p2)
 		AccountDisabled = TransferLocaleFormatModule.substituteUsername(p1.TransferExpired, (tostring(p2)))
 	else
 		AccountDisabled = p1.GenericError
-		Ok = p1.TryAgain
+		OK = p1.TryAgain
 	end
-	return AccountDisabled, Ok
+	return AccountDisabled, OK
 end
 
 local GetFFlagCurrencyTransferFocusNavigationModule = require(CurrencyTransfers.Flags.GetFFlagCurrencyTransferFocusNavigation)
@@ -66,6 +63,8 @@ return function(_)
 					UseTransferStoreModuleResult.setSender(Result.transfer.sender)
 				end
 			end):catch(function() end)
+			
+			return
 		end
 	end, {
 		IsFailureReasonMatch,
@@ -82,7 +81,7 @@ return function(_)
 	local TryAgain = nil
 	
 	if FailureReason then
-		local Ok = UseLocalizationResult.OK
+		local OK = UseLocalizationResult.OK
 		local AccountDisabled = nil
 		
 		if FailureReason == FailureReasonModule.TransferDisabledForUser then
@@ -91,10 +90,10 @@ return function(_)
 			AccountDisabled = TransferLocaleFormatModule.substituteUsername(UseLocalizationResult.TransferExpired, (tostring(TargetName)))
 		else
 			AccountDisabled = UseLocalizationResult.GenericError
-			Ok = UseLocalizationResult.TryAgain
+			OK = UseLocalizationResult.TryAgain
 		end
 		GenericError = AccountDisabled
-		TryAgain = Ok
+		TryAgain = OK
 	else
 		GenericError = UseLocalizationResult.GenericError
 		TryAgain = UseLocalizationResult.TryAgain

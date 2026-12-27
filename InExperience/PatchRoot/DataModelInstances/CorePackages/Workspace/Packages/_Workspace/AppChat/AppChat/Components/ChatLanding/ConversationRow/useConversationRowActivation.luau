@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
@@ -20,14 +17,14 @@ local FFlagAppChatEnableU13ChatOptIn = require(Parent.SharedFlags).FFlagAppChatE
 local FFlagFriendsChatEnableConversationConsent = require(Parent.SharedFlags).FFlagFriendsChatEnableConversationConsent
 local NormalizeConversationForTelemetryModule = require(script.Parent.normalizeConversationForTelemetry)
 
-local function deriveModalVariant(ShouldShowU13ChatOptIn, ShouldShowOSA) --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2)
 	-- upvalues: ConstantsModule (copy)
-	return if ShouldShowU13ChatOptIn then ConstantsModule.OptInVariant.ChatOptInInfoCard elseif ShouldShowOSA then ConstantsModule.OptInVariant.OsaContextCard else nil
+	return if p1 then ConstantsModule.OptInVariant.ChatOptInInfoCard elseif p2 then ConstantsModule.OptInVariant.OsaContextCard else nil
 end
 
-local function deriveSquadModalVariant(ShouldShowOSA, ShouldShowU13ChatOptIn, ConversationType) --[[ Line: 65 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1, p2, MULTIUSERCONVERSATION)
 	-- upvalues: ConstantsModule (copy), FFlagAppChatEnableU13ChatOptIn (copy), ConversationModule (copy)
-	return if ShouldShowOSA then ConstantsModule.OptInVariant.OsaContextCard elseif FFlagAppChatEnableU13ChatOptIn and ShouldShowU13ChatOptIn and ConversationType == ConversationModule.Type.MULTI_USER_CONVERSATION then ConstantsModule.OptInVariant.ChatOptInInfoCard else nil
+	return if p1 then ConstantsModule.OptInVariant.OsaContextCard elseif FFlagAppChatEnableU13ChatOptIn and p2 and MULTIUSERCONVERSATION == ConversationModule.Type.MULTI_USER_CONVERSATION then ConstantsModule.OptInVariant.ChatOptInInfoCard else nil
 end
 
 local function showOsaOverlay(ConversationId, ImpressionId, ModalVariant, ConversationType, Callback, Callback1, p1)
@@ -56,6 +53,8 @@ local function showOsaOverlay(ConversationId, ImpressionId, ModalVariant, Conver
 			
 			if Callback then
 				Callback(ConversationId)
+				
+				return
 			else
 				p1.navigate(EnumScreensModule.ChatConversation, {
 					isNavigatedFromGroupOSAJoin = true,
@@ -75,7 +74,7 @@ local function showOsaOverlay(ConversationId, ImpressionId, ModalVariant, Conver
 end
 
 local function activateConversation(p1, p2, p3, p4, Current)
-	-- upvalues: ConstantsModule (copy), HttpService (copy), showOsaOverlay (copy), NormalizeConversationForTelemetryModule (copy), deriveModalVariant (copy)
+	-- upvalues: ConstantsModule (copy), HttpService (copy), showOsaOverlay (copy), NormalizeConversationForTelemetryModule (copy)
 	if not p1.hasConversation then return end
 	local ConversationId = p1.conversationId
 	local Conversation = p2.getConversation(ConversationId, false)
@@ -83,11 +82,11 @@ local function activateConversation(p1, p2, p3, p4, Current)
 	if Conversation == nil then return end
 	local Guid = nil
 	local ShouldShowOSA = p1.shouldShowOSA
-	local DeriveModalVariantResult = deriveModalVariant(p1.shouldShowU13ChatOptIn, ShouldShowOSA)
+	local ChatOptInInfoCard = if p1.shouldShowU13ChatOptIn then ConstantsModule.OptInVariant.ChatOptInInfoCard elseif ShouldShowOSA then ConstantsModule.OptInVariant.OsaContextCard else nil
 	
-	if DeriveModalVariantResult then
+	if ChatOptInInfoCard then
 		Guid = HttpService:GenerateGUID(false)
-		showOsaOverlay(ConversationId, Guid, DeriveModalVariantResult, p1.conversationType, if p1.onActivated then function(p5)
+		showOsaOverlay(ConversationId, Guid, ChatOptInInfoCard, p1.conversationType, if p1.onActivated then function(p5)
 			-- upvalues: p2 (copy), p1 (copy)
 			local Conversation = p2.getConversation(p5, false)
 			
@@ -104,22 +103,23 @@ local function activateConversation(p1, p2, p3, p4, Current)
 end
 
 local function activateSquad(p1, p2, p3, p4, p5)
-	-- upvalues: ConstantsModule (copy), FFlagAppChatEnableU13ChatOptIn (copy), ConversationModule (copy), HttpService (copy), showOsaOverlay (copy), deriveSquadModalVariant (copy)
+	-- upvalues: ConstantsModule (copy), FFlagAppChatEnableU13ChatOptIn (copy), ConversationModule (copy), HttpService (copy), showOsaOverlay (copy)
 	local ConversationId = if p3 then p1.conversationId else p2
 	
 	if p1.hasConversation then
 		local ShouldShowU13ChatOptIn = p1.shouldShowU13ChatOptIn
 		local ConversationType = p1.conversationType
-		local DeriveSquadModalVariantResult = deriveSquadModalVariant(p1.shouldShowOSA, ShouldShowU13ChatOptIn, ConversationType)
+		local OsaContextCard = if p1.shouldShowOSA then ConstantsModule.OptInVariant.OsaContextCard elseif FFlagAppChatEnableU13ChatOptIn and ShouldShowU13ChatOptIn and ConversationType == ConversationModule.Type.MULTI_USER_CONVERSATION then ConstantsModule.OptInVariant.ChatOptInInfoCard else nil
 		
-		if DeriveSquadModalVariantResult then
-			showOsaOverlay(ConversationId, HttpService:GenerateGUID(false), DeriveSquadModalVariantResult, p1.conversationType, p1.onSquadJoinButtonActivated, p4, p5)
+		if OsaContextCard then
+			showOsaOverlay(ConversationId, HttpService:GenerateGUID(false), OsaContextCard, p1.conversationType, p1.onSquadJoinButtonActivated, p4, p5)
 			
 			return
 		end
 		if p1.onSquadJoinButtonActivated then
 			p1.onSquadJoinButtonActivated(ConversationId)
 		end
+		return
 	elseif p1.onSquadJoinButtonActivated then
 		p1.onSquadJoinButtonActivated(ConversationId)
 	end
@@ -177,6 +177,8 @@ return function(p1)
 		-- upvalues: GetCurrentOptionsFunction (copy), activateConversation (upval), ConversationStoreModule (copy), UseDispatchResult (copy), UseNavigationResult (copy), UseRefResult (copy)
 		if GetCurrentOptionsFunction ~= nil then
 			activateConversation(GetCurrentOptionsFunction(), ConversationStoreModule, UseDispatchResult, UseNavigationResult, UseRefResult.current)
+			
+			return
 		end
 	end, {
 		UseDispatchResult,
@@ -188,6 +190,8 @@ return function(p1)
 		-- upvalues: GetCurrentOptionsFunction (copy), activateSquad (upval), UseDispatchResult (copy), UseNavigationResult (copy)
 		if GetCurrentOptionsFunction ~= nil then
 			activateSquad(GetCurrentOptionsFunction(), p2, true, UseDispatchResult, UseNavigationResult)
+			
+			return
 		end
 	end, {
 		UseDispatchResult,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.5ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -100,11 +97,7 @@ return function(p1)
 	local IsSessionPolling: boolean = FFlagAmpV2WizardAuthorizationModalModule and (CurrentNode ~= nil and CurrentNode.type == "SessionPolling")
 	local HasUsePresentedOverPageModuleResult = UsePresentedOverPageModuleResult ~= nil
 	local IsLoading = UseWizardWalkerModuleResult.isLoading or HasUsePresentedOverPageModuleResult
-	local OwnsLoadingStateResult1 = if HasUsePresentedOverPageModuleResult then ComponentRegistryModule.ownsLoadingState(Registry, UsePresentedOverPageModuleResult.node.type) else OwnsLoadingStateResult
-	
-	if IsSessionPolling then
-		OwnsLoadingStateResult1 = true
-	end
+	local OwnsLoadingStateResult1 = if IsSessionPolling then true elseif HasUsePresentedOverPageModuleResult then ComponentRegistryModule.ownsLoadingState(Registry, UsePresentedOverPageModuleResult.node.type) else OwnsLoadingStateResult
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	ReactModule.useEffect(function()
 		-- upvalues: IsLoading (copy), OwnsLoadingStateResult1 (ref), UseBindingResult2 (copy)
@@ -176,7 +169,7 @@ return function(p1)
 		})
 	}) else nil
 	local UseWizardViewportLayoutModuleResult1 = if FillsViewportResult1 then UseWizardViewportLayoutModuleResult else nil
-	local Data = {
+	local config = {
 		Background = if FillsViewportResult1 then ReactModule.createElement(View, {
 			tag = "size-full bg-surface-0",
 			ZIndex = 0,
@@ -214,24 +207,14 @@ return function(p1)
 	}
 	
 	if Frame ~= nil then
-		Data.PresentingNode = Frame
+		config.PresentingNode = Frame
 	end
 	local Element1 = ReactModule.createElement(View, {
 		tag = "size-full",
 		ref = UseWizardViewportLayoutModuleResult2,
 		onAbsolutePositionChanged = UseWizardViewportLayoutModuleResult2,
 		onAbsoluteSizeChanged = UseWizardViewportLayoutModuleResult2
-	}, Data)
+	}, config)
 	
-	if FFlagAmpV2WizardServerParentFacingModule then
-		if Node.behavior == nil or Node.behavior.parentFacing ~= true then
-			return Element1
-		else
-			return ReactModule.createElement(ParentModeTheme, nil, Element1)
-		end
-	elseif IsParentModeThemedNodeModule(Node.type, UseWizardWalkerModuleResult.currentNodeId) then
-		return ReactModule.createElement(ParentModeTheme, nil, Element1)
-	else
-		return Element1
-	end
+	return if FFlagAmpV2WizardServerParentFacingModule then if Node.behavior == nil or Node.behavior.parentFacing ~= true then Element1 else ReactModule.createElement(ParentModeTheme, nil, Element1) elseif IsParentModeThemedNodeModule(Node.type, UseWizardWalkerModuleResult.currentNodeId) then ReactModule.createElement(ParentModeTheme, nil, Element1) else Element1
 end

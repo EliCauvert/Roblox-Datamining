@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.4ms ]]
+﻿local CreateBuildUserHistoryStoreModule = require(script.createBuildUserHistoryStore)
 
-local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
-local CreateBuildUserHistoryStoreModule = require(script.createBuildUserHistoryStore)
-
-return SignalsModule.createComputed(function()
+return require(script:FindFirstAncestor("BuildExperience").Parent.Signals).createComputed(function()
 	-- upvalues: CreateBuildUserHistoryStoreModule (copy)
 	return CreateBuildUserHistoryStoreModule()
 end)

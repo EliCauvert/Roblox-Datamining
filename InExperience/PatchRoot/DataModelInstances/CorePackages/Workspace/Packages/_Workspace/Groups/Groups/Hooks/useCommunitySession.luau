@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local HttpService = game:GetService("HttpService")
@@ -14,7 +11,7 @@ local IsValidGroupIdFunction = require(Groups.Common.getGroupSduiPageConfig).isV
 local UseGroupsWrapperContextModule = require(Groups.Contexts.useGroupsWrapperContext)
 local UseGroupsAnalyticsModule = require(script.Parent.useGroupsAnalytics)
 
-local function createGetIsActive(p1, p2)
+local function _(p1, p2)
 	return function(p3)
 		-- upvalues: p1 (copy), p2 (copy)
 		local v1 = p1(p3)

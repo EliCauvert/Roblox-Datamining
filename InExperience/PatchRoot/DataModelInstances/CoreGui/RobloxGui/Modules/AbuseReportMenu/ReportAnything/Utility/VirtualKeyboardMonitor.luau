@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local UserInputService = game:GetService("UserInputService")
-local Data = {
+﻿local UserInputService = game:GetService("UserInputService")
+local config = {
 	_initialized = false,
 	_isKeyboardJustOff = false,
 	getInstance = function(p1)
@@ -35,7 +32,7 @@ local Data = {
 
 return {
 	getInstance = function()
-		-- upvalues: Data (copy)
-		return Data:getInstance()
+		-- upvalues: config (copy)
+		return config:getInstance()
 	end
 }

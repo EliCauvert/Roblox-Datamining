@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local EditProfile = script:FindFirstAncestor("EditProfile")
+﻿local EditProfile = script:FindFirstAncestor("EditProfile")
 local Parent = EditProfile.Parent
 local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(Parent.React)
@@ -22,7 +19,6 @@ return function(p1)
 	local UseStyleResultFont = UseStyleResult.Font
 	local Theme = UseStyleResult.Theme
 	local ScaledBaseSize = UseStyleResultFont.BaseSize * UseStyleResultFont.Body.RelativeSize
-	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseGetExperimentVariantResult = SocialNetworksInEditProfileIXPModule.useGetExperimentVariant({ isExposureEnabled = true })
 	local IsVisibilityNoOne = if UseGetExperimentVariantResult then UseGetExperimentVariantResult == SocialNetworksInEditProfileIXPModule.Variants.VisibilityFirst and p1.isVisibilityNoOne else nil
 	local UseResult = ReactModule.useCallback(function()
@@ -34,11 +30,15 @@ return function(p1)
 			
 			if YDelta < 0 then
 				p1.setKeyboardOffset(YDelta)
+				
+				return
 			else
 				p1.setKeyboardOffset(0)
+				
+				return
 			end
 		end
-	end, { UseScreenSizeResult, p1.setKeyboardOffset })
+	end, { UseScreenSizeFunction(), p1.setKeyboardOffset })
 	ReactModule.useEffect(function()
 		-- upvalues: UserInputService (upval), UseResult (copy), p1 (copy), UseRefResult (copy)
 		local Connections = {
@@ -56,8 +56,8 @@ return function(p1)
 		end
 		return function()
 			-- upvalues: Connections (copy)
-			for _, Connection in Connections do
-				Connection:Disconnect()
+			for _, connection in Connections do
+				connection:Disconnect()
 			end
 		end
 	end, { UseResult })

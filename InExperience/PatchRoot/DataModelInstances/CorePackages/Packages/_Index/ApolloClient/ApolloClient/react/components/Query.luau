@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local Object = LuauPolyfillModule.Object
@@ -15,10 +12,6 @@ return {
 		local ChildrenFunction = p1.children
 		local UseQueryResult = UseQueryFunction(p1.query, (Object.assign({}, p1, { children = Object.None, query = Object.None })))
 		
-		if Boolean.toJSBoolean(UseQueryResult) then
-			return ChildrenFunction(UseQueryResult)
-		else
-			return nil
-		end
+		return if Boolean.toJSBoolean(UseQueryResult) then ChildrenFunction(UseQueryResult) else nil
 	end
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CaptureService = game:GetService("CaptureService")
 local RetrieveCapturesModule = require(Parent.Thunks.RetrieveCaptures)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)

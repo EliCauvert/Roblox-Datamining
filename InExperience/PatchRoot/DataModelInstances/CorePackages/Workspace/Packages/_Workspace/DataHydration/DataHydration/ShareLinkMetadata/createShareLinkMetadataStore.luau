@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local _ = require(DataHydration.Parent.HttpClient)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -11,46 +8,44 @@ local _ = require(script.Parent.ShareLinkMetadataStoreTypes)
 
 return function(p1)
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), FetchShareLinkMetadataModule (copy)
-	local p2 = p1 or {}
+	local P0 = p1 or {}
 	local T = {}
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		replaceItems = true,
-		cache = CreateDataCacheModule(p2.ttlSeconds, p2.failedTtlSeconds),
-		logError = p2.logError,
-		fetchFn = function(p3, _)
-			-- upvalues: T (ref), FetchShareLinkMetadataModule (upval), p2 (copy)
-			local Entry = T[p3]
+		cache = CreateDataCacheModule(P0.ttlSeconds, P0.failedTtlSeconds),
+		logError = P0.logError,
+		fetchFn = function(p2, _)
+			-- upvalues: T (ref), FetchShareLinkMetadataModule (upval), P0 (copy)
+			local Entry = T[p2]
 			
 			if Entry == nil then
-				error(`Missing link type for {p3}`)
+				error(`Missing link type for {p2}`)
 			end
-			return FetchShareLinkMetadataModule(p3, Entry, { network = p2.network, baseUrl = p2.baseUrl })
+			return FetchShareLinkMetadataModule(p2, Entry, { network = P0.network, baseUrl = P0.baseUrl })
 		end
 	})
 	
-	local function setLinkType(Key, p4)
+	local function _(Key, p3)
 		-- upvalues: T (ref)
-		T[Key] = p4
+		T[Key] = p3
 		
 		return Key
 	end
 	
 	return {
 		getShareLinkMetadata = DataResolverModule.getCachedItem,
-		fetchShareLinkMetadata = function(Key, p4)
+		fetchShareLinkMetadata = function(Key, p3)
 			-- upvalues: DataResolverModule (copy), T (ref)
-			local FetchItemFunction = DataResolverModule.fetchItem
-			T[Key] = p4
+			T[Key] = p3
 			
-			return FetchItemFunction(Key)
+			return DataResolverModule.fetchItem(Key)
 		end,
-		getAndFetchShareLinkMetadata = function(Key, p4)
+		getAndFetchShareLinkMetadata = function(Key, p3)
 			-- upvalues: DataResolverModule (copy), T (ref)
-			local GetAndFetchItemFunction = DataResolverModule.getAndFetchItem
-			T[Key] = p4
+			T[Key] = p3
 			
-			return GetAndFetchItemFunction(Key)
+			return DataResolverModule.getAndFetchItem(Key)
 		end,
 		clear = function()
 			-- upvalues: T (ref), DataResolverModule (copy)

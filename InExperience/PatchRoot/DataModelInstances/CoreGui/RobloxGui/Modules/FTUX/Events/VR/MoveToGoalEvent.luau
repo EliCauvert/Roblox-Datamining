@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local _ = require(script.Parent.Parent.EventType)
+﻿local _ = require(script.Parent.Parent.EventType)
 local TouchedConnection = nil
 
-local function spawnGoalArea(Vector, Vector1)
+local function _(Vector, Vector1)
 	local Part = Instance.new("Part")
 	Part.Anchored = true
 	Part.CanCollide = false
@@ -24,8 +21,8 @@ return {
 		Part.Anchored = true
 		Part.CanCollide = false
 		Part.Transparency = 1
-		Part.Size = Vector3.new(17, 1, 18)
-		Part.Position = Vector3.new(0.5, 6.300000190734863, -40)
+		Part.Size = vector.create(17, 1, 18)
+		Part.Position = vector.create(0.5, 6.300000190734863, -40)
 		Part.Parent = workspace
 		task.wait(1)
 		TouchedConnection = Part.Touched:Connect(function(Hit)

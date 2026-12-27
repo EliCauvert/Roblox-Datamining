@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local AvatarExperienceFlagsModule = require(AvatarExperienceCommon.Parent.AvatarExperienceFlags)
 local FFlagAXOutfitSaveSkipUnownedTryOnBackground = AvatarExperienceFlagsModule.FFlagAXOutfitSaveSkipUnownedTryOnBackground
 local FFlagAXTryOnBackgroundRespectsSelection = AvatarExperienceFlagsModule.FFlagAXTryOnBackgroundRespectsSelection
 local AvatarBackground = require(AvatarExperienceCommon.Constants).ASSET_TYPE_NAME_TO_ID_STRING.AvatarBackground
-local NoBackgroundAssetId = require(script.Parent.constants).NO_BACKGROUND_ASSET_ID
+local NOBACKGROUNDASSETID = require(script.Parent.constants).NO_BACKGROUND_ASSET_ID
 local SelectTryOnBackgroundIdModule = require(script.Parent.selectTryOnBackgroundId)
 
 local function scanTryOnForBackground(TryOnItems): number?
@@ -15,9 +12,9 @@ local function scanTryOnForBackground(TryOnItems): number?
 		return nil
 	end
 	local Number = nil
-	for _, TryOnItem in TryOnItems do
-		if not TryOnItem.isUnequipped and TryOnItem.itemType == "Asset" and TryOnItem.itemSubType == AvatarBackground then
-			Number = tonumber(TryOnItem.itemId)
+	for _, tryOnItem in TryOnItems do
+		if not tryOnItem.isUnequipped and tryOnItem.itemType == "Asset" and tryOnItem.itemSubType == AvatarBackground then
+			Number = tonumber(tryOnItem.itemId)
 			
 			if Number then
 				return Number
@@ -27,7 +24,7 @@ local function scanTryOnForBackground(TryOnItems): number?
 	return nil
 end
 
-local function firstEquippedBackgroundId(p1): number?
+local function _(p1): number?
 	-- upvalues: AvatarBackground (copy)
 	if not p1 then
 		return nil
@@ -49,7 +46,7 @@ local function firstEquippedBackgroundId(p1): number?
 end
 
 return function(p2, p3)
-	-- upvalues: AvatarBackground (copy), FFlagAXOutfitSaveSkipUnownedTryOnBackground (copy), AvatarExperienceFlagsModule (copy), FFlagAXTryOnBackgroundRespectsSelection (copy), SelectTryOnBackgroundIdModule (copy), scanTryOnForBackground (copy), NoBackgroundAssetId (copy)
+	-- upvalues: AvatarBackground (copy), FFlagAXOutfitSaveSkipUnownedTryOnBackground (copy), AvatarExperienceFlagsModule (copy), FFlagAXTryOnBackgroundRespectsSelection (copy), SelectTryOnBackgroundIdModule (copy), scanTryOnForBackground (copy), NOBACKGROUNDASSETID (copy)
 	if not AvatarBackground then
 		return nil
 	end
@@ -73,7 +70,7 @@ return function(p2, p3)
 	if ProfileConfiguration and ProfileConfiguration.BackgroundAssetId ~= nil then
 		local BackgroundAssetId = ProfileConfiguration.BackgroundAssetId
 		
-		return if BackgroundAssetId == NoBackgroundAssetId then nil else BackgroundAssetId
+		return if BackgroundAssetId == NOBACKGROUNDASSETID then nil else BackgroundAssetId
 	end
 	local Character = AvatarExperience and (AvatarExperience.AvatarEditor and AvatarExperience.AvatarEditor.Character)
 	local EquippedAssets = Character and Character.EquippedAssets

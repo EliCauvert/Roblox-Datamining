@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-return {
+﻿return {
 	writeItemAttributes = function(p1, Object, p2)
 		if not p1 then
 			warn("Impressions schema is nil")
 			
 			return
 		end
-		for i, Value1 in p1.mapping do
+		for i, value in p1.mapping do
 			local Value = p2[i]
 			
 			if Value then
-				Object:SetAttribute(Value1.attribute, Value)
+				Object:SetAttribute(value.attribute, Value)
 			end
 		end
 	end,
@@ -20,25 +17,25 @@ return {
 		local Mapping = {}
 		local GroupBy = Schema.groupBy
 		
-		for _, Value in Schema.mapping do
-			Mapping[Value.prop] = {
-				attribute = string.format("%s_%s", p3, Value.prop),
-				out = Value.out,
-				isGrouping = if GroupBy then table.find(GroupBy, Value.out) ~= nil else false
+		for _, value in Schema.mapping do
+			Mapping[value.prop] = {
+				attribute = string.format("%s_%s", p3, value.prop),
+				out = value.out,
+				isGrouping = if GroupBy then table.find(GroupBy, value.out) ~= nil else false
 			}
 		end
 		if GroupBy then
-			for _, Value1 in GroupBy do
+			for _, value1 in GroupBy do
 				local Flag = false
 				
-				for _, Value2 in Schema.mapping do
-					if Value2.out == Value1 then
+				for _, value2 in Schema.mapping do
+					if value2.out == value1 then
 						Flag = true
 					end
 					if Flag then break end
 				end
 				if not Flag then
-					error(string.format("Impression schema groupBy field '%s' not specified in output mapping", Value1))
+					error(string.format("Impression schema groupBy field '%s' not specified in output mapping", value1))
 				end
 			end
 		end
@@ -54,26 +51,26 @@ return {
 			
 			return
 		end
-		local T = {}
+		local t = {}
 		local List1 = {}
 		
-		for i, Value in List do
-			local Attributes = Value:GetAttributes()
+		for i, value in List do
+			local Attributes = value:GetAttributes()
 			local Text = ""
 			
-			for _, Value1 in Schema.mapping do
-				if Value1.isGrouping then
-					Text ..= Attributes[Value1.attribute] or "_"
+			for _, value1 in Schema.mapping do
+				if value1.isGrouping then
+					Text ..= Attributes[value1.attribute] or "_"
 				end
 			end
-			local Entry = T[Text] or {}
-			T[Text] = Entry
+			local Entry = t[Text] or {}
+			t[Text] = Entry
 			
-			for _, Value2 in Schema.mapping do
-				local Attribute = Attributes[Value2.attribute]
-				local Out = Value2.out
+			for _, value2 in Schema.mapping do
+				local Attribute = Attributes[value2.attribute]
+				local Out = value2.out
 				
-				if Value2.isGrouping then
+				if value2.isGrouping then
 					Entry[Out] = Attribute
 				else
 					local Entry1 = Entry[Out] or {}
@@ -86,23 +83,23 @@ return {
 				end
 			end
 		end
-		for _, Value3 in T do
-			local T1 = {}
-			table.insert(List1, T1)
+		for _, value3 in t do
+			local t1 = {}
+			table.insert(List1, t1)
 			
-			for _, Value4 in Schema.mapping do
-				local Out = Value4.out
-				local Entry = Value3[Out]
+			for _, value4 in Schema.mapping do
+				local Out = value4.out
+				local Entry = value3[Out]
 				
 				if typeof(Entry) ~= "table" then
-					T1[Out] = Entry
+					t1[Out] = Entry
 					continue
 				end
-				for _, Value5 in Entry do
-					if T1[Out] then
-						T1[Out] ..= "," .. tostring(Value5)
+				for _, value5 in Entry do
+					if t1[Out] then
+						t1[Out] ..= "," .. tostring(value5)
 					else
-						T1[Out] = tostring(Value5)
+						t1[Out] = tostring(value5)
 					end
 				end
 			end

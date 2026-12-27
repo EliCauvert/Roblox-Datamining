@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local FunnelTypes = {
+﻿local FunnelTypes = {
 	AppNavigation = "App Navigation",
 	CreationFlow = "Creation Flow",
 	MusicEnhancement = "Music Enhancement",
@@ -24,7 +21,7 @@ local CreationFlowSteps = {
 	EditingScreenContinuePressed = "EditingScreenContinuePressed",
 	Published = "Published"
 }
-local MusicConfig = {
+local MusicEnhancementSteps = {
 	MusicButtonPressed = "MusicButtonPressed",
 	MusicSelected = "MusicSelected",
 	MusicApplied = "MusicApplied"
@@ -33,7 +30,7 @@ local TextOverlayEnhancementSteps = {
 	TextOverlayButtonPressed = "TextOverlayButtonPressed",
 	TextOverlayCompleted = "TextOverlayCompleted"
 }
-local StickerOverlayConfig = {
+local StickerOverlayEnhancementSteps = {
 	StickerOverlayButtonPressed = "StickerOverlayButtonPressed",
 	StickerOverlaySelected = "StickerOverlaySelected",
 	StickerOverlayCompleted = "StickerOverlayCompleted"
@@ -42,7 +39,7 @@ local TrimEnhancementSteps = {
 	TrimButtonPressed = "TrimButtonPressed",
 	TrimCompleted = "TrimCompleted"
 }
-local VoiceConfig = {
+local VoiceEnhancementSteps = {
 	VoiceButtonPressed = "VoiceButtonPressed",
 	VoiceTextEntered = "VoiceTextEntered",
 	VoiceGeneratePressed = "VoiceGeneratePressed",
@@ -77,9 +74,9 @@ return {
 			[CreationFlowSteps.Published] = { stepNumber = 5, stepName = "Published" }
 		},
 		[FunnelTypes.MusicEnhancement] = {
-			[MusicConfig.MusicButtonPressed] = { stepNumber = 1, stepName = "Music Button Pressed" },
-			[MusicConfig.MusicSelected] = { stepNumber = 2, stepName = "Music Selected" },
-			[MusicConfig.MusicApplied] = { stepNumber = 3, stepName = "Music Applied" }
+			[MusicEnhancementSteps.MusicButtonPressed] = { stepNumber = 1, stepName = "Music Button Pressed" },
+			[MusicEnhancementSteps.MusicSelected] = { stepNumber = 2, stepName = "Music Selected" },
+			[MusicEnhancementSteps.MusicApplied] = { stepNumber = 3, stepName = "Music Applied" }
 		},
 		[FunnelTypes.TrimEnhancement] = {
 			[TrimEnhancementSteps.TrimButtonPressed] = { stepNumber = 1, stepName = "Trim Button Pressed" },
@@ -90,19 +87,19 @@ return {
 			[TextOverlayEnhancementSteps.TextOverlayCompleted] = { stepNumber = 2, stepName = "Text Overlay Completed" }
 		},
 		[FunnelTypes.StickerOverlayEnhancement] = {
-			[StickerOverlayConfig.StickerOverlayButtonPressed] = {
+			[StickerOverlayEnhancementSteps.StickerOverlayButtonPressed] = {
 				stepNumber = 1,
 				stepName = "Sticker Overlay Button Pressed"
 			},
-			[StickerOverlayConfig.StickerOverlaySelected] = { stepNumber = 2, stepName = "Sticker Overlay Selected" },
-			[StickerOverlayConfig.StickerOverlayCompleted] = { stepNumber = 3, stepName = "Sticker Overlay Completed" }
+			[StickerOverlayEnhancementSteps.StickerOverlaySelected] = { stepNumber = 2, stepName = "Sticker Overlay Selected" },
+			[StickerOverlayEnhancementSteps.StickerOverlayCompleted] = { stepNumber = 3, stepName = "Sticker Overlay Completed" }
 		},
 		[FunnelTypes.VoiceEnhancement] = {
-			[VoiceConfig.VoiceButtonPressed] = { stepNumber = 1, stepName = "Voice Button Pressed" },
-			[VoiceConfig.VoiceTextEntered] = { stepNumber = 2, stepName = "Voice Text Entered" },
-			[VoiceConfig.VoiceGeneratePressed] = { stepNumber = 3, stepName = "Voice Generate Pressed" },
-			[VoiceConfig.VoiceGenerateSucceeded] = { stepNumber = 4, stepName = "Voice Generate Succeeded" },
-			[VoiceConfig.VoiceApplied] = { stepNumber = 5, stepName = "Voice Applied" }
+			[VoiceEnhancementSteps.VoiceButtonPressed] = { stepNumber = 1, stepName = "Voice Button Pressed" },
+			[VoiceEnhancementSteps.VoiceTextEntered] = { stepNumber = 2, stepName = "Voice Text Entered" },
+			[VoiceEnhancementSteps.VoiceGeneratePressed] = { stepNumber = 3, stepName = "Voice Generate Pressed" },
+			[VoiceEnhancementSteps.VoiceGenerateSucceeded] = { stepNumber = 4, stepName = "Voice Generate Succeeded" },
+			[VoiceEnhancementSteps.VoiceApplied] = { stepNumber = 5, stepName = "Voice Applied" }
 		},
 		[FunnelTypes.DraftRecovery] = {
 			[DraftRecoverySteps.DraftRestored] = { stepNumber = 1, stepName = "Draft Restored" },
@@ -116,10 +113,10 @@ return {
 	},
 	AppNavigationSteps = AppNavigationSteps,
 	CreationFlowSteps = CreationFlowSteps,
-	MusicEnhancementSteps = MusicConfig,
+	MusicEnhancementSteps = MusicEnhancementSteps,
 	TrimEnhancementSteps = TrimEnhancementSteps,
 	TextOverlayEnhancementSteps = TextOverlayEnhancementSteps,
-	StickerOverlayEnhancementSteps = StickerOverlayConfig,
-	VoiceEnhancementSteps = VoiceConfig,
+	StickerOverlayEnhancementSteps = StickerOverlayEnhancementSteps,
+	VoiceEnhancementSteps = VoiceEnhancementSteps,
 	DraftRecoverySteps = DraftRecoverySteps
 }

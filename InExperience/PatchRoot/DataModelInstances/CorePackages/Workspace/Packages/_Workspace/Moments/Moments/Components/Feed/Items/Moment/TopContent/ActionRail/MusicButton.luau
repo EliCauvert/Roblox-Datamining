@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
-local View = FoundationModule.View
+local View = require(Parent.Foundation).View
 local MusicThumbnailIcon = MomentsCommonModule.Components.MusicThumbnailIcon
 local MusicThumbnailIconSize = MomentsCommonModule.Enums.MusicThumbnailIconSize
 local UseMusicInfoModule = require(Moments.Hooks.useMusicInfo)
@@ -42,32 +38,28 @@ return ReactModule.memo(function(Frame)
 		UseStateResult2(false)
 	end, {})
 	
-	if UseMusicInfoModuleResult == nil then
-		return nil
-	else
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			Button = ReactModule.createElement("CanvasGroup", {
-				BackgroundTransparency = 1,
-				GroupTransparency = Frame.animationRatio,
-				LayoutOrder = Frame.LayoutOrder,
-				Size = UDim2.fromOffset(0, 0),
-				AutomaticSize = Enum.AutomaticSize.XY
+	return if UseMusicInfoModuleResult == nil then nil else ReactModule.createElement(ReactModule.Fragment, nil, {
+		Button = ReactModule.createElement("CanvasGroup", {
+			BackgroundTransparency = 1,
+			GroupTransparency = Frame.animationRatio,
+			LayoutOrder = Frame.LayoutOrder,
+			Size = UDim2.fromOffset(0, 0),
+			AutomaticSize = Enum.AutomaticSize.XY
+		}, {
+			Inner = ReactModule.createElement(View, {
+				isDisabled = Frame.isDisabled,
+				onActivated = UseResult,
+				tag = if FFlagMomentsActionRailSpacingModule then "align-x-center align-y-center size-1000-1000 radius-medium" else "align-x-center align-y-center size-1200-1200 radius-medium"
 			}, {
-				Inner = ReactModule.createElement(View, {
-					isDisabled = Frame.isDisabled,
-					onActivated = UseResult,
-					tag = if FFlagMomentsActionRailSpacingModule then "align-x-center align-y-center size-1000-1000 radius-medium" else "align-x-center align-y-center size-1200-1200 radius-medium"
-				}, {
-					MusicThumbnail = ReactModule.createElement(MusicThumbnailIcon, {
-						assetId = UseMusicInfoModuleResult.AssetId,
-						size = MusicThumbnailIconSize.Small
-					})
+				MusicThumbnail = ReactModule.createElement(MusicThumbnailIcon, {
+					assetId = UseMusicInfoModuleResult.AssetId,
+					size = MusicThumbnailIconSize.Small
 				})
-			}),
-			Modal = if UseStateResult then ReactModule.createElement(MusicModalModule, {
-				musicInfo = UseMusicInfoModuleResult,
-				onClose = UseResult1
-			}) else nil
-		})
-	end
+			})
+		}),
+		Modal = if UseStateResult then ReactModule.createElement(MusicModalModule, {
+			musicInfo = UseMusicInfoModuleResult,
+			onClose = UseResult1
+		}) else nil
+	})
 end)

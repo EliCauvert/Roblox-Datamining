@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local SessionType = require(script:FindFirstAncestor("Home").Parent.RobloxAppSessionization).SessionType
+﻿local SessionType = require(script:FindFirstAncestor("Home").Parent.RobloxAppSessionization).SessionType
 
 return function(SessionService, p1, p2)
 	-- upvalues: SessionType (copy)

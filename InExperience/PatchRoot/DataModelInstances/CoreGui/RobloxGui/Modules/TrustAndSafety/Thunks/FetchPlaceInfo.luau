@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local GetGameNameAndDescriptionFunction = require(game:GetService("CorePackages").Workspace.Packages.GameDetailRodux).GetGameNameAndDescription
+﻿local GetGameNameAndDescriptionFunction = require(game:GetService("CorePackages").Workspace.Packages.GameDetailRodux).GetGameNameAndDescription
 local v1 = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Common.httpRequest)((game:GetService("HttpRbxApiService")))
 local SetPlaceInfoModule = require(script.Parent.Parent.Actions.SetPlaceInfo)
 
@@ -16,6 +13,8 @@ return function(p1)
 			end):catch(function()
 				warn("Unable to fetch place info for TrustAndSafety.")
 			end)
+			
+			return
 		end
 	end
 end

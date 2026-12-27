@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local LuaAppSchedulerYieldInterval = game:DefineFastInt("LuaAppSchedulerYieldInterval", -1)
+﻿local LuaAppSchedulerYieldInterval = game:DefineFastInt("LuaAppSchedulerYieldInterval", -1)
 local LuaAppSchedulerDeferredWork = game:DefineFastInt("LuaAppSchedulerDeferredWork", -1)
 local LuaAppSchedulerHeartbeatFrameMarker = game:DefineFastInt("LuaAppSchedulerHeartbeatFrameMarker", -1)
 local LuaAppSchedulerTargetMsByHeartbeatDelta = game:DefineFastInt("LuaAppSchedulerTargetMsByHeartbeatDelta", -1)
@@ -19,42 +16,42 @@ local LuaInExpSchedulerDesiredFrameRate = game:DefineFastInt("LuaInExpSchedulerD
 local LuaInExpSchedulerMinimumFrameRate = game:DefineFastInt("LuaInExpSchedulerMinimumFrameRate", -1)
 
 local function buildFlags(YieldInterval, LuaAppSchedulerDeferredWork, LuaAppSchedulerHeartbeatFrameMarker, LuaAppSchedulerTargetMsByHeartbeatDelta, NumberOfLookbackFrames, LuaAppSchedulerLookbackUseRingBuffer, DesiredFrameRate, MinimumFrameRate)
-	local T = {}
+	local t = {}
 	local Flag = false
 	
 	if YieldInterval ~= -1 then
-		T.yieldInterval = YieldInterval
+		t.yieldInterval = YieldInterval
 		Flag = true
 	end
 	if LuaAppSchedulerDeferredWork ~= -1 then
-		T.deferredWork = LuaAppSchedulerDeferredWork == 1
+		t.deferredWork = LuaAppSchedulerDeferredWork == 1
 		Flag = true
 	end
 	if LuaAppSchedulerHeartbeatFrameMarker ~= -1 then
-		T.heartbeatFrameMarker = LuaAppSchedulerHeartbeatFrameMarker == 1
+		t.heartbeatFrameMarker = LuaAppSchedulerHeartbeatFrameMarker == 1
 		Flag = true
 	end
 	if LuaAppSchedulerTargetMsByHeartbeatDelta ~= -1 then
-		T.targetMsByHeartbeatDelta = LuaAppSchedulerTargetMsByHeartbeatDelta == 1
+		t.targetMsByHeartbeatDelta = LuaAppSchedulerTargetMsByHeartbeatDelta == 1
 		Flag = true
 	end
 	if NumberOfLookbackFrames ~= -1 then
-		T.numberOfLookbackFrames = NumberOfLookbackFrames
+		t.numberOfLookbackFrames = NumberOfLookbackFrames
 		Flag = true
 	end
 	if LuaAppSchedulerLookbackUseRingBuffer ~= -1 then
-		T.lookbackUseRingBuffer = LuaAppSchedulerLookbackUseRingBuffer == 1
+		t.lookbackUseRingBuffer = LuaAppSchedulerLookbackUseRingBuffer == 1
 		Flag = true
 	end
 	if DesiredFrameRate ~= -1 then
-		T.desiredFrameRate = DesiredFrameRate
+		t.desiredFrameRate = DesiredFrameRate
 		Flag = true
 	end
 	if MinimumFrameRate ~= -1 then
-		T.minimumFrameRate = MinimumFrameRate
+		t.minimumFrameRate = MinimumFrameRate
 		Flag = true
 	end
-	return if Flag then T else nil
+	return if Flag then t else nil
 end
 
 return {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Dialog = FoundationModule.Dialog
@@ -15,8 +12,6 @@ local IconName = FoundationModule.Enums.IconName
 
 return function(p1)
 	-- upvalues: UseTokensFunction (copy), ButtonVariant (copy), ReactModule (copy), Dialog (copy), DialogSize (copy), View (copy), Icon (copy), IconName (copy), Text (copy)
-	local UseTokensResult = UseTokensFunction()
-	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		hasBackdrop = true,
@@ -32,7 +27,7 @@ return function(p1)
 					LayoutOrder = 1,
 					tag = "content-emphasis",
 					name = IconName.TriangleExclamation,
-					size = UseTokensResult.Size.Size_1200
+					size = UseTokensFunction().Size.Size_1200
 				}),
 				Description = ReactModule.createElement(Text, {
 					LayoutOrder = 2,

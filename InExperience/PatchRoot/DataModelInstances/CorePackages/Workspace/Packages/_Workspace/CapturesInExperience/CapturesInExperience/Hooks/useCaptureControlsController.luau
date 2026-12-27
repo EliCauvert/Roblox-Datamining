@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local CapturesCommonModule = require(Parent1.CapturesCommon)
 local ReactModule = require(Parent1.React)
@@ -19,17 +16,17 @@ local FFlagCapturesDragAreaExpandHorizontalModule = require(Parent.Flags.FFlagCa
 local FFlagCapturesDragAreaExpandVerticalModule = require(Parent.Flags.FFlagCapturesDragAreaExpandVertical)
 local FFlagCapturesEntrypointDraggedEventModule = require(Parent.Flags.FFlagCapturesEntrypointDraggedEvent)
 local UIDragDetectorFixEventPositionEnabledEngineFeature = game:GetEngineFeature("UIDragDetectorFixEventPositionEnabled")
-local Config = { x = 0.5, y = 0.5 }
-local Config1 = { xOffset = -100, yOffset = -100 }
+local config = { x = 0.5, y = 0.5 }
+local config1 = { xOffset = -100, yOffset = -100 }
 local _Vector2 = Vector2.new(1, 0.5)
 local Right = SnapDirectionModule.Right
-local Config2 = { duration = 0.4, easingStyle = { 0.19, 1, 0.22, 1 } }
+local config2 = { duration = 0.4, easingStyle = { 0.19, 1, 0.22, 1 } }
 
 local function validateRefs(List): boolean
-	for _, Value in List do
-		if Value.current == nil then
+	for _, value in List do
+		if value.current == nil then
 			return false
-		elseif Value.current.AbsoluteSize.X <= 0 or Value.current.AbsoluteSize.Y <= 0 then
+		elseif value.current.AbsoluteSize.X <= 0 or value.current.AbsoluteSize.Y <= 0 then
 			return false
 		end
 	end
@@ -39,23 +36,23 @@ end
 local function clampItemPosition(AbsolutePosition, Vector, AbsolutePosition1, Vector1, Vector3, LastRightX): Vector2
 	-- upvalues: FFlagCapturesDragAreaExpandHorizontalModule (copy), FFlagCapturesDragAreaExpandVerticalModule (copy)
 	local AbsolutePositionDelta = AbsolutePosition - AbsolutePosition1
-	local A: number = if FFlagCapturesDragAreaExpandHorizontalModule then 8 else 50
-	local MinValue: number = A
+	local v1: number = if FFlagCapturesDragAreaExpandHorizontalModule then 8 else 50
+	local MinValue: number = v1
 	local Y1 = if FFlagCapturesDragAreaExpandVerticalModule then 0 else Vector3.Y
-	local v1: number? = nil
+	local v2: number? = nil
 	
 	if FFlagCapturesDragAreaExpandVerticalModule and AbsolutePositionDelta.Y < Vector3.Y then
-		local Smallest = math.min(LastRightX or math.huge, Vector1.X - A)
+		local Smallest = math.min(LastRightX or 1e999, Vector1.X - v1)
 		local IsLastRightXBelow: boolean = LastRightX ~= nil and LastRightX < AbsolutePositionDelta.X + Vector.X
 		
-		if Vector.X <= Smallest - Vector3.X and not IsLastRightXBelow and not (AbsolutePositionDelta.X + Vector.X < Vector3.X) then
+		if Vector.X <= Smallest - Vector3.X and not IsLastRightXBelow and AbsolutePositionDelta.X + Vector.X >= Vector3.X then
 			MinValue = math.max(MinValue, Vector3.X)
-			v1 = Smallest - Vector.X
+			v2 = Smallest - Vector.X
 		else
 			Y1 = Vector3.Y
 		end
 	end
-	local MaxValue = v1 or Vector1.X - Vector.X - A
+	local MaxValue = v2 or Vector1.X - Vector.X - v1
 	
 	if FFlagCapturesDragAreaExpandHorizontalModule or FFlagCapturesDragAreaExpandVerticalModule then
 		MaxValue = math.max(MaxValue, MinValue)
@@ -72,9 +69,9 @@ local function clampItemPosition(AbsolutePosition, Vector, AbsolutePosition1, Ve
 	return Vector2.new(X, Y)
 end
 
-local function getSnapPosition(AbsoluteSize, AnchorPoint, AbsolutePosition, AbsoluteSize1, Current, Current1, LastRightX)
+local function getSnapPosition(AbsoluteSize, AnchorPoint, AbsolutePosition, AbsoluteSize1, Vector, Current, LastRightX)
 	-- upvalues: clampItemPosition (copy)
-	return (clampItemPosition(Vector2.new(AbsoluteSize1.X * Current.X, AbsoluteSize1.Y * Current.Y) - Vector2.new(AbsoluteSize.X * AnchorPoint.X, AbsoluteSize.Y * AnchorPoint.Y) + AbsolutePosition, AbsoluteSize, AbsolutePosition, AbsoluteSize1, Current1, LastRightX))
+	return (clampItemPosition(Vector2.new(AbsoluteSize1.X * Vector.X, AbsoluteSize1.Y * Vector.Y) - Vector2.new(AbsoluteSize.X * AnchorPoint.X, AbsoluteSize.Y * AnchorPoint.Y) + AbsolutePosition, AbsoluteSize, AbsolutePosition, AbsoluteSize1, Current, LastRightX))
 end
 
 local function getSnapAnchorPoint(p1, AbsolutePosition, AbsoluteSize, Current)
@@ -89,17 +86,17 @@ local function getSnapAnchorPoint(p1, AbsolutePosition, AbsoluteSize, Current)
 		-- upvalues: Vector (copy)
 		return (A - Vector).Magnitude < (B - Vector).Magnitude
 	end)
-	local Item = List[1]
+	local Entry = List[1]
 	
-	return Item / AbsoluteSize, (Item - Vector).Magnitude
+	return Entry / AbsoluteSize, (Entry - Vector).Magnitude
 end
 
-local function getSnapDirectionFromAnchorPoint(Current) --[[ Line: 154 | Recovered 2 calls inlined by the compiler ]]
+local function _(Vector)
 	-- upvalues: SnapDirectionModule (copy)
-	return if Current.X == 0 then SnapDirectionModule.Left elseif Current.X == 1 then SnapDirectionModule.Right elseif Current.Y == 0 then SnapDirectionModule.Top else SnapDirectionModule.Bottom
+	return if Vector.X == 0 then SnapDirectionModule.Left elseif Vector.X == 1 then SnapDirectionModule.Right elseif Vector.Y == 0 then SnapDirectionModule.Top else SnapDirectionModule.Bottom
 end
 
-local function getShouldRotate(p1, Vector): boolean
+local _ = function(p1, Vector): boolean
 	local IsXMatch: boolean = Vector.X == 0 or Vector.X == 1
 	local IsYMatch: boolean = Vector.Y == 0 or Vector.Y == 1
 	local Flag = false
@@ -121,7 +118,7 @@ local function getShouldRotate(p1, Vector): boolean
 end
 
 return function(p1, Current, LastRightX, Callback)
-	-- upvalues: UseRefFunction (copy), FFlagCapturesDragAreaExpandVerticalModule (copy), FFlagCapturesEntrypointDraggedEventModule (copy), CaptureControlsConfigurationModule (copy), UseStateFunction (copy), _Vector2 (copy), Right (copy), UseGuiInsetFunction (copy), UseDeviceInsetsFunction (copy), UseCallbackFunction (copy), UseAnimatedBindingFunction (copy), Config (copy), Config1 (copy), UseEffectFunction (copy), validateRefs (copy), SnapDirectionModule (copy), ReactOtterModule (copy), Config2 (copy), getSnapPosition (copy), clampItemPosition (copy), UIDragDetectorFixEventPositionEnabledEngineFeature (copy), getSnapAnchorPoint (copy), getSnapDirectionFromAnchorPoint (copy)
+	-- upvalues: UseRefFunction (copy), FFlagCapturesDragAreaExpandVerticalModule (copy), FFlagCapturesEntrypointDraggedEventModule (copy), CaptureControlsConfigurationModule (copy), UseStateFunction (copy), _Vector2 (copy), Right (copy), UseGuiInsetFunction (copy), UseDeviceInsetsFunction (copy), UseCallbackFunction (copy), UseAnimatedBindingFunction (copy), config (copy), config1 (copy), UseEffectFunction (copy), validateRefs (copy), SnapDirectionModule (copy), ReactOtterModule (copy), config2 (copy), getSnapPosition (copy), clampItemPosition (copy), UIDragDetectorFixEventPositionEnabledEngineFeature (copy), getSnapAnchorPoint (copy)
 	local UseRefResult = UseRefFunction(Current)
 	local UseRefResult1 = if FFlagCapturesDragAreaExpandVerticalModule then UseRefFunction({
 		refreshPending = false,
@@ -155,10 +152,10 @@ return function(p1, Current, LastRightX, Callback)
 			UseRefResult1.current.refreshPosition()
 		end
 	end, {})
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = UseAnimatedBindingFunction(Config)
-	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = UseAnimatedBindingFunction(Config1, UseCallbackResult)
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = UseAnimatedBindingFunction(config)
+	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = UseAnimatedBindingFunction(config1, UseCallbackResult)
 	UseEffectFunction(function()
-		-- upvalues: p1 (copy), validateRefs (upval), UseRefResult5 (copy), UseRefResult3 (copy), UseRefResult (copy), Current (copy), UseRefResult1 (copy), UseRefResult8 (copy), UseStateResult2 (copy), UseStateResult2_3 (copy), SnapDirectionModule (upval), UseStateResult3 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config2 (upval), UseStateResult2_2 (copy), getSnapPosition (upval), UseAnimatedBindingResult2_1 (copy), getSnapDirectionFromAnchorPoint (upval)
+		-- upvalues: p1 (copy), validateRefs (upval), UseRefResult5 (copy), UseRefResult3 (copy), UseRefResult (copy), Current (copy), UseRefResult1 (copy), UseRefResult8 (copy), UseStateResult2 (copy), UseStateResult2_3 (copy), SnapDirectionModule (upval), UseStateResult3 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config2 (upval), UseStateResult2_2 (copy), getSnapPosition (upval), UseAnimatedBindingResult2_1 (copy)
 		if not p1 or not validateRefs({ UseRefResult5, UseRefResult3 }) then return end
 		assert(UseRefResult5.current ~= nil, "dragItemRef is nil")
 		assert(UseRefResult3.current ~= nil, "dragContainerRef is nil")
@@ -169,7 +166,7 @@ return function(p1, Current, LastRightX, Callback)
 		end
 		local Current1 = UseRefResult8.current
 		UseStateResult2(Current1)
-		UseStateResult2_3(getSnapDirectionFromAnchorPoint(Current1))
+		UseStateResult2_3(if Current1.X == 0 then SnapDirectionModule.Left elseif Current1.X == 1 then SnapDirectionModule.Right elseif Current1.Y == 0 then SnapDirectionModule.Top else SnapDirectionModule.Bottom)
 		local AbsoluteSize = UseRefResult5.current.AbsoluteSize
 		local AnchorPoint = UseRefResult5.current.AnchorPoint
 		local IsXMatch: boolean = Current1.X == 0 or Current1.X == 1
@@ -187,8 +184,8 @@ return function(p1, Current, LastRightX, Callback)
 			AbsoluteSize = Vector2.new(AbsoluteSize.Y, AbsoluteSize.X)
 			AnchorPoint = Vector2.new(AnchorPoint.Y, AnchorPoint.X)
 			UseAnimatedBindingResult2({
-				x = ReactOtterModule.ease(AnchorPoint.X, Config2),
-				y = ReactOtterModule.ease(AnchorPoint.Y, Config2)
+				x = ReactOtterModule.ease(AnchorPoint.X, config2),
+				y = ReactOtterModule.ease(AnchorPoint.Y, config2)
 			})
 			UseStateResult2_2(not UseStateResult3)
 		end
@@ -223,6 +220,8 @@ return function(p1, Current, LastRightX, Callback)
 				xOffset = ReactOtterModule.instant(SnapPosition.X + _Vector2.X),
 				yOffset = ReactOtterModule.instant(SnapPosition.Y + _Vector2.Y)
 			})
+			
+			return
 		end
 	end, {
 		p1, Current, LastRightX, UseStateResult, UseStateResult1,
@@ -265,7 +264,7 @@ return function(p1, Current, LastRightX, Callback)
 		UseAnimatedBindingResult2
 	})
 	local UseCallbackResult2 = UseCallbackFunction(function(p2, p3)
-		-- upvalues: validateRefs (upval), UseRefResult5 (copy), UseRefResult3 (copy), UseGuiInsetResult (copy), UseDeviceInsetsResult (copy), getSnapAnchorPoint (upval), UIDragDetectorFixEventPositionEnabledEngineFeature (upval), Current (copy), UseStateResult3 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseStateResult2_2 (copy), getSnapPosition (upval), LastRightX (copy), clampItemPosition (upval), UseAnimatedBindingResult2_1 (copy), UseRefResult6 (copy), Config2 (upval), UseStateResult2 (copy), UseStateResult2_3 (copy), SnapDirectionModule (upval), CaptureControlsConfigurationModule (upval), UseRefResult8 (copy), getSnapDirectionFromAnchorPoint (upval)
+		-- upvalues: validateRefs (upval), UseRefResult5 (copy), UseRefResult3 (copy), UseGuiInsetResult (copy), UseDeviceInsetsResult (copy), getSnapAnchorPoint (upval), UIDragDetectorFixEventPositionEnabledEngineFeature (upval), Current (copy), UseStateResult3 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseStateResult2_2 (copy), getSnapPosition (upval), LastRightX (copy), clampItemPosition (upval), UseAnimatedBindingResult2_1 (copy), UseRefResult6 (copy), config2 (upval), UseStateResult2 (copy), UseStateResult2_3 (copy), SnapDirectionModule (upval), CaptureControlsConfigurationModule (upval), UseRefResult8 (copy)
 		if not validateRefs({ UseRefResult5, UseRefResult3 }) then return end
 		assert(UseRefResult5.current ~= nil, "dragItemRef is nil")
 		assert(UseRefResult3.current ~= nil, "dragContainerRef is nil")
@@ -304,14 +303,16 @@ return function(p1, Current, LastRightX, Callback)
 				xOffset = ReactOtterModule.instant(SnapPosition.X + _Vector2.X),
 				yOffset = ReactOtterModule.instant(SnapPosition.Y + _Vector2.Y)
 			})
+			
+			return
 		else
 			UseRefResult6.current = true
 			UseAnimatedBindingResult2_1({
-				xOffset = ReactOtterModule.ease(SnapPosition.X + _Vector2.X, Config2),
-				yOffset = ReactOtterModule.ease(SnapPosition.Y + _Vector2.Y, Config2)
+				xOffset = ReactOtterModule.ease(SnapPosition.X + _Vector2.X, config2),
+				yOffset = ReactOtterModule.ease(SnapPosition.Y + _Vector2.Y, config2)
 			})
 			UseStateResult2(SnapAnchorPoint)
-			UseStateResult2_3(getSnapDirectionFromAnchorPoint(SnapAnchorPoint))
+			UseStateResult2_3(if SnapAnchorPoint.X == 0 then SnapDirectionModule.Left elseif SnapAnchorPoint.X == 1 then SnapDirectionModule.Right elseif SnapAnchorPoint.Y == 0 then SnapDirectionModule.Top else SnapDirectionModule.Bottom)
 			CaptureControlsConfigurationModule.setStoredSnapAnchorPoint(SnapAnchorPoint)
 			UseRefResult8.current = SnapAnchorPoint
 		end
@@ -362,6 +363,8 @@ return function(p1, Current, LastRightX, Callback)
 			if p1 and Current.lastRightX ~= LastRightX then
 				Current.lastRightX = LastRightX
 				UseCallbackResult1()
+				
+				return
 			end
 		end, { p1, LastRightX, UseCallbackResult1 })
 	end

@@ -1,44 +1,41 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+﻿local t = {}
 
-local T = {}
-
-local function createListener(Id, Callback)
+local function _(Id, Callback)
 	return { id = Id, callback = Callback }
 end
 
 return {
 	addEventListener = function(_, Key, Id, Callback)
-		-- upvalues: T (copy)
-		if T[Key] == nil then
-			T[Key] = {}
+		-- upvalues: t (copy)
+		if t[Key] == nil then
+			t[Key] = {}
 		end
-		table.insert(T[Key], { id = Id, callback = Callback })
+		table.insert(t[Key], { id = Id, callback = Callback })
 	end,
 	removeEventListener = function(_, p1, Id)
-		-- upvalues: T (copy)
-		if T[p1] == nil then return end
-		for i, Value in ipairs(T[p1]) do
-			if Value ~= nil and Value.id == Id then
-				table.remove(T[p1], i)
+		-- upvalues: t (copy)
+		if t[p1] == nil then return end
+		for i, value in ipairs(t[p1]) do
+			if value ~= nil and value.id == Id then
+				table.remove(t[p1], i)
 			end
 		end
 	end,
 	removeCallbackFromEvent = function(_, p2, Id, Callback)
-		-- upvalues: T (copy)
-		if T[p2] == nil then return end
-		for i, Listener in ipairs(T[p2]) do
+		-- upvalues: t (copy)
+		if t[p2] == nil then return end
+		for i, Listener in ipairs(t[p2]) do
 			if Listener ~= nil and Listener.id == Id and Listener.callback == Callback then
-				table.remove(T[p2], i)
+				table.remove(t[p2], i)
 				break
 			end
 		end
 	end,
 	dispatchEvent = function(_, p3, ...)
-		-- upvalues: T (copy)
-		if T[p3] == nil then return end
-		for _, Value in ipairs(T[p3]) do
-			Value.callback(...)
+		-- upvalues: t (copy)
+		if t[p3] == nil then return end
+		for _, value in ipairs(t[p3]) do
+			value.callback(...)
 		end
 	end,
 	Notifications = {

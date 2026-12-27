@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ConstantsModule = require(script:FindFirstAncestor("AbuseReportMenu").Components.Constants)
+﻿local ConstantsModule = require(script:FindFirstAncestor("AbuseReportMenu").Components.Constants)
 local RobloxTranslatorModule = require(game:GetService("CorePackages").Workspace.Packages.RobloxTranslator)
 
 function getAvailableMethodsOfAbuse(p1, p2)

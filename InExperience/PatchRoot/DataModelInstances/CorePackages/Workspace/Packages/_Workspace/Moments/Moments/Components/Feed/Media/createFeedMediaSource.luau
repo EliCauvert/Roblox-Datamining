@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local _ = require(Parent.Signals)
 local _ = require(Parent.MomentsCommon)
@@ -13,7 +10,7 @@ local GameGetPlayabilityStoreModule = if FFlagMomentsServeEDPVideos then require
 local IsVideoEligibleForPlayability = if FFlagMomentsServeEDPVideos then require(Parent.VideoUtils).isVideoEligibleForPlayability else nil
 local ToMediaItemModule = require(script.Parent.toMediaItem)
 
-local function hasMedia(p1): boolean --[[ Line: 47 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (copy)
 	if FFlagMomentsRenderAvatarPostsInFeed and p1.kind == "avatarMoment" then
 		return p1.moment.metadata ~= nil
@@ -27,12 +24,20 @@ local function hasMedia(p1): boolean --[[ Line: 47 | Recovered 3 calls inlined b
 end
 
 return function(p1, GetPlaybackActive, GetCanAutoPlay)
-	-- upvalues: FFlagMomentsServeEDPVideos (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), GameGetPlayabilityStoreModule (copy), IsVideoEligibleForPlayability (copy), ToMediaItemModule (copy), FFlagMomentsModeratedMomentPageModule (copy), hasMedia (copy)
+	-- upvalues: FFlagMomentsServeEDPVideos (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), GameGetPlayabilityStoreModule (copy), IsVideoEligibleForPlayability (copy), ToMediaItemModule (copy), FFlagMomentsModeratedMomentPageModule (copy)
 	local T = if FFlagMomentsServeEDPVideos then {} else nil
 	local Callback = if FFlagMomentsServeEDPVideos then function(p2, p3)
-		-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (upval), T (copy), GameGetPlayabilityStoreModule (upval), IsVideoEligibleForPlayability (upval), hasMedia (upval)
-		local HasMedia: boolean = hasMedia(p2)
-		if not HasMedia then
+		-- upvalues: FFlagMomentsRenderAvatarPostsInFeed (upval), T (copy), GameGetPlayabilityStoreModule (upval), IsVideoEligibleForPlayability (upval)
+		local HasMetadata = nil
+		if FFlagMomentsRenderAvatarPostsInFeed and p2.kind == "avatarMoment" then
+			HasMetadata = p2.moment.metadata ~= nil
+		elseif p2.kind == "moment" then
+			local Moment = p2.moment
+			HasMetadata = Moment ~= nil and Moment.metadata ~= nil
+		else
+			HasMetadata = false
+		end
+		if not HasMetadata then
 			return false
 		end
 		local Moment = p2.moment
@@ -56,7 +61,7 @@ return function(p1, GetPlaybackActive, GetCanAutoPlay)
 	end else nil
 	
 	local function v14(p2): number
-		-- upvalues: p1 (copy), FFlagMomentsServeEDPVideos (upval), Callback (copy), FFlagMomentsRenderAvatarPostsInFeed (upval), hasMedia (upval)
+		-- upvalues: p1 (copy), FFlagMomentsServeEDPVideos (upval), Callback (copy), FFlagMomentsRenderAvatarPostsInFeed (upval)
 		local Items = p1.getItems(p2)
 		local CurrentIndex: number = p1.getCurrentIndex(p2)
 		local Count = 0
@@ -67,7 +72,15 @@ return function(p1, GetPlaybackActive, GetCanAutoPlay)
 				CallbackResult = Callback(Items[i], p2)
 			else
 				local Item1 = Items[i]
-				CallbackResult = hasMedia(Item1)
+				
+				if FFlagMomentsRenderAvatarPostsInFeed and Item1.kind == "avatarMoment" then
+					CallbackResult = Item1.moment.metadata ~= nil
+				elseif Item1.kind == "moment" then
+					local Moment = Item1.moment
+					CallbackResult = Moment ~= nil and Moment.metadata ~= nil
+				else
+					CallbackResult = false
+				end
 			end
 			if CallbackResult then
 				Count += 1
@@ -79,8 +92,13 @@ return function(p1, GetPlaybackActive, GetCanAutoPlay)
 			local CallbackResult = nil
 			if FFlagMomentsServeEDPVideos then
 				CallbackResult = Callback(Item, p2)
+			elseif FFlagMomentsRenderAvatarPostsInFeed and Item.kind == "avatarMoment" then
+				CallbackResult = Item.moment.metadata ~= nil
+			elseif Item.kind == "moment" then
+				local Moment = Item.moment
+				CallbackResult = Moment ~= nil and Moment.metadata ~= nil
 			else
-				CallbackResult = hasMedia(Item)
+				CallbackResult = false
 			end
 			if CallbackResult then
 				return Count + 1
@@ -95,13 +113,16 @@ return function(p1, GetPlaybackActive, GetCanAutoPlay)
 			-- upvalues: p1 (copy), FFlagMomentsServeEDPVideos (upval), Callback (copy), ToMediaItemModule (upval)
 			local List = {}
 			
-			for _, Value in p1.getItems(p3) do
-				if not FFlagMomentsServeEDPVideos or Callback(Value, p3) then
-					local MediaItemModule = ToMediaItemModule(Value, { includeLocalTts = true })
-					
-					if MediaItemModule ~= nil then
-						table.insert(List, MediaItemModule)
-					end
+			for _, value in p1.getItems(p3) do
+				local Inverted: boolean = FFlagMomentsServeEDPVideos and not Callback(value, p3)
+				local MediaItemModule = nil
+				
+				if not Inverted then
+					MediaItemModule = ToMediaItemModule(value, { includeLocalTts = true })
+					Inverted = MediaItemModule == nil
+				end
+				if not Inverted then
+					table.insert(List, MediaItemModule)
 				end
 			end
 			return List

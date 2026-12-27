@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-return function(Object, Callback1, Callback: () -> ())
+﻿return function(Object, Callback1, Callback: () -> ())
 	local Count = 0
 	local Connection = nil
 	local LocalPlayer = nil
@@ -9,7 +6,7 @@ return function(Object, Callback1, Callback: () -> ())
 	local v1 = nil
 	local Count1 = nil
 	
-	local function disconnectUserIdConnection() --[[ Line: 11 | Recovered 3 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: Connection (ref)
 		if Connection then
 			Connection:Disconnect()
@@ -17,14 +14,18 @@ return function(Object, Callback1, Callback: () -> ())
 		end
 	end
 	
-	local function refresh() --[[ Line: 18 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: Count (ref), Count1 (ref), LocalPlayer (ref), UserId (ref), v1 (ref), Connection (ref), Object (copy), refresh (copy), Callback (copy), disconnectUserIdConnection (copy)
+	local function refresh()
+		-- upvalues: Count (ref), Count1 (ref), LocalPlayer (ref), UserId (ref), v1 (ref), Connection (ref), Object (copy), refresh (copy), Callback (copy)
 		Count += 1
 		Count1 = nil
 		LocalPlayer = nil
 		UserId = nil
 		v1 = nil
-		disconnectUserIdConnection()
+		
+		if Connection then
+			Connection:Disconnect()
+			Connection = nil
+		end
 		local LocalPlayer1 = Object.LocalPlayer
 		
 		if LocalPlayer1 then
@@ -72,11 +73,31 @@ return function(Object, Callback1, Callback: () -> ())
 	end
 	
 	local Connection1 = Object:GetPropertyChangedSignal("LocalPlayer"):Connect(refresh)
-	refresh()
+	Count += 1
+	Count1 = nil
+	LocalPlayer = nil
+	UserId = nil
+	v1 = nil
+	
+	if Connection then
+		Connection:Disconnect()
+		Connection = nil
+	end
+	local LocalPlayer1 = Object.LocalPlayer
+	
+	if LocalPlayer1 then
+		Connection = LocalPlayer1:GetPropertyChangedSignal("UserId"):Connect(refresh)
+	end
+	Callback()
+	
 	return authorize, function()
-		-- upvalues: Count (ref), Connection (ref), Connection1 (copy), disconnectUserIdConnection (copy)
+		-- upvalues: Count (ref), Connection (ref), Connection1 (copy)
 		Count += 1
-		disconnectUserIdConnection()
+		
+		if Connection then
+			Connection:Disconnect()
+			Connection = nil
+		end
 		Connection1:Disconnect()
 	end
 end

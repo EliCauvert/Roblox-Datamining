@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -27,7 +24,7 @@ local ImagesModule = require(Parent2.App.ImageSet.Images)
 local InteractableModule = require(Parent2.Core.Control.Interactable)
 local _UDim = UDim.new(0, 10)
 local Tile = ReactModule.PureComponent:extend("Tile")
-local StrictInterfaceResult = TModule.strictInterface({
+Tile.validateProps = TModule.intersection(TModule.strictInterface({
 	footer = TModule.optional(TModule.table),
 	name = TModule.optional(TModule.string),
 	nameTextColor = TModule.optional(TModule.Color3),
@@ -77,8 +74,7 @@ local StrictInterfaceResult = TModule.strictInterface({
 	openTypeFeatures = TModule.optional(TModule.string),
 	onThumbnailLoaded = TModule.optional(TModule.callback),
 	isRoactGamepadEnabled = TModule.optional(TModule.boolean)
-})
-Tile.validateProps = TModule.intersection(StrictInterfaceResult, function(p1)
+}), function(p1)
 	if p1.bannerText and p1.footer then
 		return false, "A custom footer and bannerText can't be used together"
 	else
@@ -152,7 +148,6 @@ function Tile.render(p1)
 				-- upvalues: p3 (copy), p1 (upval), TitleTextLineCount (upval), p2 (upval), InnerPadding (upval), TitleTopPadding (upval), AddSubtitleSpace (upval), UseMaxTitleHeight (upval), Name (upval), GetFontFromFontStyleModule (upval), TitleIcon (upval), ImagesModule (upval), GetWrappedTextWithIconModule (upval), GetTextSizeModule (upval), Subtitle (upval), Footer (upval), BannerText (upval), ReactModule (upval), IsDisabled (upval), OnActivated (upval), RoactGamepadModule (upval), InteractableModule (upval), CursorKindModule (upval), HorizontalAlignment (upval), ThumbnailFrameSize (upval), TileThumbnailModule (upval), Thumbnail (upval), HasRoundedCorners (upval), _UDim (upval), IsSelected (upval), MultiSelect (upval), ThumbnailOverlayComponents (upval), ThumbnailSize (upval), ThumbnailColor (upval), ThumbnailTransparency (upval), BackgroundImage (upval), SubtitleTopPadding (upval), TileNameModule (upval), HasVerifiedBadge (upval), StyledTextLabelModule (upval), FooterTopPadding (upval), TileBannerModule (upval)
 				local _Font = p3.Font
 				local Theme = p3.Theme
-				local TileHeight = p1.state.tileHeight
 				local TileWidth: number = p1.state.tileWidth
 				local TitleFontStyle = p1.props.titleFontStyle or _Font.Header2
 				local TitleRichText = p1.props.titleRichText
@@ -160,19 +155,19 @@ function Tile.render(p1)
 				local ScaledBaseSize = if TitleFontStyle.RelativeSize then _Font.BaseSize * TitleFontStyle.RelativeSize else TitleFontStyle.FontSize
 				local ScaledBaseSize1 = if SubtitleFontStyle.RelativeSize then _Font.BaseSize * SubtitleFontStyle.RelativeSize else SubtitleFontStyle.FontSize
 				local _ = math.ceil(ScaledBaseSize * TitleTextLineCount)
-				local CeiledScaledBaseSize = math.ceil((ScaledBaseSize + p2) * TitleTextLineCount)
-				local TileHeightDelta = TileHeight - TileWidth / (p1.props.thumbnailAspectRatio or 1) - InnerPadding - CeiledScaledBaseSize - InnerPadding - TitleTopPadding
+				local Ceiled = math.ceil((ScaledBaseSize + p2) * TitleTextLineCount)
+				local TileHeightDelta = p1.state.tileHeight - TileWidth / (p1.props.thumbnailAspectRatio or 1) - InnerPadding - Ceiled - InnerPadding - TitleTopPadding
 				local _ = Vector2.new(0, 0)
 				local YOffset = 0
 				local _Vector2 = nil
 				
 				if AddSubtitleSpace then
-					_Vector2 = Vector2.new(0, CeiledScaledBaseSize)
+					_Vector2 = Vector2.new(0, Ceiled)
 					YOffset = math.ceil(ScaledBaseSize1) + p2
 					TileHeightDelta -= YOffset
 				else
 					if UseMaxTitleHeight then
-						_Vector2 = Vector2.new(0, CeiledScaledBaseSize)
+						_Vector2 = Vector2.new(0, Ceiled)
 					else
 						local Name1 = Name or ""
 						local FontFromFontStyleModule = GetFontFromFontStyleModule(TitleFontStyle)
@@ -180,8 +175,8 @@ function Tile.render(p1)
 						if TitleIcon then
 							Name1 = GetWrappedTextWithIconModule(Name1, ScaledBaseSize, FontFromFontStyleModule, TitleIcon.ImageRectSize.X / ImagesModule.ImagesResolutionScale, 4)
 						end
-						local TextSizeModule = GetTextSizeModule(Name1, ScaledBaseSize, FontFromFontStyleModule, Vector2.new(TileWidth, CeiledScaledBaseSize))
-						_Vector2 = Vector2.new(TextSizeModule.X, (math.min(TextSizeModule.Y, CeiledScaledBaseSize)))
+						local TextSizeModule = GetTextSizeModule(Name1, ScaledBaseSize, FontFromFontStyleModule, Vector2.new(TileWidth, Ceiled))
+						_Vector2 = Vector2.new(TextSizeModule.X, (math.min(TextSizeModule.Y, Ceiled)))
 					end
 					if Subtitle ~= nil and Subtitle ~= "" then
 						YOffset = math.ceil(ScaledBaseSize1) + p2
@@ -271,7 +266,7 @@ function Tile.render(p1)
 							nameTextColor = p1.props.nameTextColor,
 							nameTextTransparency = p1.props.nameTextTransparency,
 							hasVerifiedBadge = HasVerifiedBadge,
-							maxHeight = CeiledScaledBaseSize,
+							maxHeight = Ceiled,
 							maxWidth = TileWidth,
 							useMaxHeight = UseMaxTitleHeight,
 							titleFontStyle = TitleFontStyle,
@@ -307,14 +302,12 @@ function Tile.render(p1)
 	end)
 end
 
-local function v27(p1)
+local function v26(p1)
 	-- upvalues: UseCursorModule (copy), _UDim (copy), CryoModule (copy), ReactModule (copy), Tile (copy)
-	local JoinResult = CryoModule.Dictionary.join({ cursor = UseCursorModule(_UDim) }, p1)
-	
-	return ReactModule.createElement(Tile, JoinResult)
+	return ReactModule.createElement(Tile, (CryoModule.Dictionary.join({ cursor = UseCursorModule(_UDim) }, p1)))
 end
 
 return ReactModule.forwardRef(function(p1, ThumbnailRef)
-	-- upvalues: ReactModule (copy), v27 (copy), CryoModule (copy)
-	return ReactModule.createElement(v27, CryoModule.Dictionary.join(p1, { thumbnailRef = ThumbnailRef }))
+	-- upvalues: ReactModule (copy), v26 (copy), CryoModule (copy)
+	return ReactModule.createElement(v26, CryoModule.Dictionary.join(p1, { thumbnailRef = ThumbnailRef }))
 end)

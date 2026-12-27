@@ -1,21 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 
 if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
-	local MomentsCommonModule = require(Parent1.MomentsCommon)
 	local _ = require(Parent1.MomentsTypes)
 	local ReactModule = require(Parent1.React)
-	local ResponsiveModule = require(Parent1.Responsive)
 	local RoactUtilsModule = require(Parent1.RoactUtils)
 	local SignalsModule = require(Parent1.Signals)
 	local CoreGui = game:GetService("CoreGui")
 	local UseDispatchFunction1 = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 	local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 	local UseStoreFunction = RoactUtilsModule.Hooks.RoactRodux.useStore
-	local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
+	local UsePreferredInputFunction = require(Parent1.Responsive).usePreferredInput
 	local ConstantsModule = require(Parent.Constants)
 	local FFlagCapturesInExpMomentsCreationPortraitModule = require(Parent.Flags.FFlagCapturesInExpMomentsCreationPortrait)
 	local FFlagCapturesInExpStickersAndVoiceModule = require(Parent.Flags.FFlagCapturesInExpStickersAndVoice)
@@ -23,8 +18,8 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 	local MomentsCreationFlowClosedModule = require(Parent.Actions.MomentsCreationFlowClosed)
 	local UseAnalyticsModule = require(Parent.Analytics.useAnalytics)
 	local UsePortraitOrientationWhileOpenModule = require(Parent.Hooks.usePortraitOrientationWhileOpen)
-	local EventNames = MomentsCommonModule.Analytics.EventNames
-	local Set = {
+	local EventNames = require(Parent1.MomentsCommon).Analytics.EventNames
+	local config = {
 		[EventNames.EditingFlowNextButtonPressed] = true,
 		[EventNames.EditingFlowReturnButtonPressed] = true
 	}
@@ -34,7 +29,7 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 	end
 	
 	local function MomentsCreationScreen(p1)
-		-- upvalues: Parent1 (copy), Parent (copy), ReactModule (copy), SignalsModule (copy), FFlagCapturesInExpMomentsCreationPortraitModule (copy), UseStoreFunction (copy), UsePreferredInputFunction (copy), IsCompactTouchInPortraitModule (copy), UsePortraitOrientationWhileOpenModule (copy), UseDispatchFunction1 (copy), UseAnalyticsModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), Set (copy), MomentsCreationFlowClosedModule (copy), FFlagCapturesInExpStickersAndVoiceModule (copy), isTextFiltered (copy), CoreGui (copy)
+		-- upvalues: Parent1 (copy), Parent (copy), ReactModule (copy), SignalsModule (copy), FFlagCapturesInExpMomentsCreationPortraitModule (copy), UseStoreFunction (copy), UsePreferredInputFunction (copy), IsCompactTouchInPortraitModule (copy), UsePortraitOrientationWhileOpenModule (copy), UseDispatchFunction1 (copy), UseAnalyticsModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), config (copy), MomentsCreationFlowClosedModule (copy), FFlagCapturesInExpStickersAndVoiceModule (copy), isTextFiltered (copy), CoreGui (copy)
 		local MomentsCreationModule = require(Parent1.MomentsCreation)
 		local CreateMomentModule = require(Parent.Thunks.CreateMoment)
 		local CreationFlowScreen = MomentsCreationModule.CreationFlowScreen
@@ -69,13 +64,13 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 		end)
 		local RegisterAnalyticsListenerFunction = MomentsCreationModule.registerAnalyticsListener
 		ReactModule.useLayoutEffect(function()
-			-- upvalues: RegisterAnalyticsListenerFunction (copy), UseSelectorResult (copy), Set (upval), GetCreationFlowStoreFunction (copy), FireEventFunction (copy)
+			-- upvalues: RegisterAnalyticsListenerFunction (copy), UseSelectorResult (copy), config (upval), GetCreationFlowStoreFunction (copy), FireEventFunction (copy)
 			return RegisterAnalyticsListenerFunction(function(Text, p2)
-				-- upvalues: UseSelectorResult (upval), Set (upval), GetCreationFlowStoreFunction (upval), FireEventFunction (upval)
+				-- upvalues: UseSelectorResult (upval), config (upval), GetCreationFlowStoreFunction (upval), FireEventFunction (upval)
 				local Copy = table.clone(p2 or {})
 				Copy.creationSessionId = UseSelectorResult
 				
-				if Set[Text] then
+				if config[Text] then
 					Copy.editFlowState = GetCreationFlowStoreFunction(false).getStep(false)
 				end
 				FireEventFunction("XExp" .. Text, Copy)
@@ -122,11 +117,7 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 			MomentsCreationModule
 		})
 		
-		if IsUseStateResultMatch then
-			return ReactModule.createElement(CreationFlowScreen, { excludeGallery = true, host = UseMemoResult })
-		else
-			return nil
-		end
+		return if IsUseStateResultMatch then ReactModule.createElement(CreationFlowScreen, { excludeGallery = true, host = UseMemoResult }) else nil
 	end
 	
 	return function()
@@ -140,22 +131,17 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 			return p1[ConstantsModule.RoduxKey].MomentsCreationFlow.Capture
 		end)
 		
-		if UseSelectorResult and UseSelectorResult1 ~= nil then
-			return ReactModule.createElement(MomentsCreationScreen, { expectedCapture = UseSelectorResult1 })
-		else
-			return nil
-		end
+		return if UseSelectorResult and UseSelectorResult1 ~= nil then ReactModule.createElement(MomentsCreationScreen, { expectedCapture = UseSelectorResult1 }) else nil
 	end
 else
 	local CryoModule = require(Parent1.Cryo)
 	local DashModule = require(Parent1.Dash)
-	local LocalizationModule = require(Parent1.Localization)
 	local MomentsCreationFlowModule = require(Parent1.MomentsCreationFlow)
 	local _ = require(Parent1.MomentsTypes)
 	local ReactModule1 = require(Parent1.React)
 	local RoactUtilsModule = require(Parent1.RoactUtils)
 	local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-	local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+	local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
 	local UseSelectorFunction1 = RoactUtilsModule.Hooks.RoactRodux.useSelector
 	local CreateMomentModule = require(Parent.Thunks.CreateMoment)
 	local ConstantsModule1 = require(Parent.Constants)
@@ -164,7 +150,7 @@ else
 	local CreationFlowContextProvider = MomentsCreationFlowModule.CreationFlowContextProvider
 	local CreationFlowLocalization = MomentsCreationFlowModule.CreationFlowLocalization
 	local CreationFlowScreen = MomentsCreationFlowModule.CreationFlowScreen
-	local Map = {
+	local config1 = {
 		[CreationFlowLocalization.CommunityStandardsText] = "Feature.Moments.Description.CommunityStandards",
 		[CreationFlowLocalization.CreationTooltip] = "Feature.Moments.Tooltip.Creation",
 		[CreationFlowLocalization.EditingCtaMusic] = "Feature.Moments.Action.AddMusic",
@@ -194,10 +180,10 @@ else
 	}
 	
 	return function()
-		-- upvalues: UseAnalyticsModule1 (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), Map (copy), UseSelectorFunction1 (copy), ConstantsModule1 (copy), ReactModule1 (copy), MomentsCreationFlowClosedModule1 (copy), CreateMomentModule (copy), DashModule (copy), CryoModule (copy), CreationFlowContextProvider (copy), CreationFlowScreen (copy)
+		-- upvalues: UseAnalyticsModule1 (copy), UseDispatchFunction (copy), UseLocalizationFunction (copy), config1 (copy), UseSelectorFunction1 (copy), ConstantsModule1 (copy), ReactModule1 (copy), MomentsCreationFlowClosedModule1 (copy), CreateMomentModule (copy), DashModule (copy), CryoModule (copy), CreationFlowContextProvider (copy), CreationFlowScreen (copy)
 		local UseAnalyticsModuleResult = UseAnalyticsModule1()
 		local UseDispatchResult = UseDispatchFunction()
-		local UseLocalizationResult = UseLocalizationFunction(Map)
+		local UseLocalizationResult = UseLocalizationFunction(config1)
 		local UseSelectorResult = UseSelectorFunction1(function(p1)
 			-- upvalues: ConstantsModule1 (upval)
 			return p1[ConstantsModule1.RoduxKey].MomentsCreationFlow.IsOpen
@@ -223,33 +209,29 @@ else
 			UseDispatchResult(CreateMomentModule(p1, p2, p3))
 		end, { UseDispatchResult })
 		
-		if UseSelectorResult and UseSelectorResult1 then
-			return ReactModule1.createElement(CreationFlowContextProvider, {
-				captures = { UseSelectorResult1 },
-				exitCreationFlow = UseResult,
-				value = {
-					capturesPagesIsFinished = function(): boolean
-						return true
-					end,
-					createMoment = UseResult2,
-					fetchAdditionalCaptures = DashModule.noop,
-					fetchInitialCaptures = DashModule.noop,
-					fireEvent = function(Text, JoinResult)
-						-- upvalues: UseAnalyticsModuleResult (copy), CryoModule (upval), UseSelectorResult2 (copy)
-						UseAnalyticsModuleResult.fireEvent("XExp" .. Text, CryoModule.Dictionary.join(JoinResult or {}, { creationSessionId = UseSelectorResult2 }))
-					end,
-					getLocalization = UseResult1,
-					getUserConfiguration = DashModule.noop,
-					isTextFiltered = function(): boolean
-						return false
-					end,
-					setScreenOrientation = DashModule.noop
-				}
-			}, {
-				Screen = ReactModule1.createElement(CreationFlowScreen, { excludeGallery = true })
-			})
-		else
-			return nil
-		end
+		return if UseSelectorResult and UseSelectorResult1 then ReactModule1.createElement(CreationFlowContextProvider, {
+			captures = { UseSelectorResult1 },
+			exitCreationFlow = UseResult,
+			value = {
+				capturesPagesIsFinished = function(): boolean
+					return true
+				end,
+				createMoment = UseResult2,
+				fetchAdditionalCaptures = DashModule.noop,
+				fetchInitialCaptures = DashModule.noop,
+				fireEvent = function(Text, JoinResult)
+					-- upvalues: UseAnalyticsModuleResult (copy), CryoModule (upval), UseSelectorResult2 (copy)
+					UseAnalyticsModuleResult.fireEvent("XExp" .. Text, CryoModule.Dictionary.join(JoinResult or {}, { creationSessionId = UseSelectorResult2 }))
+				end,
+				getLocalization = UseResult1,
+				getUserConfiguration = DashModule.noop,
+				isTextFiltered = function(): boolean
+					return false
+				end,
+				setScreenOrientation = DashModule.noop
+			}
+		}, {
+			Screen = ReactModule1.createElement(CreationFlowScreen, { excludeGallery = true })
+		}) else nil
 	end
 end

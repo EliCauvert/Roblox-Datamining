@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("EditProfile").Parent
-local RoactAppExperimentModule = require(Parent.RoactAppExperiment)
+﻿local Parent = script:FindFirstAncestor("EditProfile").Parent
 local GetFStringSelfProfileViewFunction = require(Parent.SharedFlags).getFStringSelfProfileView
-local UseUserExperimentFunction = RoactAppExperimentModule.useUserExperiment
+local UseUserExperimentFunction = require(Parent.RoactAppExperiment).useUserExperiment
 local FFlagEditProfileSetupNewExperimentFlowModule = require(script.Parent.FFlagEditProfileSetupNewExperimentFlow)
 local EditProfileExperimentKey = game:DefineFastString("EditProfileExperimentKey", "can_view_edit_profile")
 

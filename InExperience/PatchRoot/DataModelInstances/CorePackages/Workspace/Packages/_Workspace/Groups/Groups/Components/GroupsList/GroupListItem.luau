@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Groups = script:FindFirstAncestor("Groups")
+﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -39,69 +36,31 @@ return ReactModule.memo(function(p1)
 		})
 		local UseLocalizationResult = UseLocalizationFunction({ owned = TextKeysModule.LabelOwned })
 		local Id = Group.id
-		local UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: Group (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Id (copy), Constants (upval)
-			if Group.thumbnail and Group.thumbnail ~= "" then
-				return Group.thumbnail
-			else
-				return GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(Id), Constants.RbxthumbTypes.GroupIcon, 150)
-			end
-		end, { Id, Group.thumbnail })
-		local UseResult = ReactModule.useCallback(function()
-			-- upvalues: Id (copy), UseGroupsWrapperContextModuleResult (copy)
-			if Id then
-				UseGroupsWrapperContextModuleResult.navigateTo.groupDetails(Id)
-			end
-		end, {
-			UseGroupsWrapperContextModuleResult.navigateTo.groupDetails,
-			Id
-		})
 		local CommunitiesName = if FFlagLuaAppAddTestIdsForArrow then `--communities-list-{p0.slot or "joined"}-item` else nil
 		local UseMembersFollowersLabelModuleResult1 = if p1.showMemberCount and Group.memberCount ~= nil then UseMembersFollowersLabelModuleResult else nil
-		local UseMemoResult1 = ReactModule.useMemo(function()
-			-- upvalues: p1 (copy), Group (copy), ReactModule (upval), Chip (upval), UseLocalizationResult (copy), ChipSize (upval)
-			if not p1.showRank then
-				return nil
-			elseif Group.isOwner then
-				return ReactModule.createElement(Chip, {
-					LayoutOrder = 3,
-					isChecked = true,
-					text = UseLocalizationResult.owned,
-					size = ChipSize.Small,
-					onActivated = function() end
-				})
-			else
-				local Name = if Group.role and Group.role.name and Group.role.name ~= "" then Group.role.name else nil
-				
-				if Name then
-					return ReactModule.createElement(Chip, {
-						LayoutOrder = 3,
-						text = Name,
-						size = ChipSize.Small,
-						onActivated = function() end
-					})
-				else
-					return nil
-				end
-			end
-		end, {
-			p1.showRank,
-			Group.isOwner,
-			Group.role,
-			UseLocalizationResult.owned
-		})
 		
 		return ReactModule.createElement(View, {
 			tag = "row size-full-0 auto-y gap-large align-y-center padding-small radius-medium",
 			LayoutOrder = p1.layoutOrder,
-			onActivated = UseResult,
+			onActivated = ReactModule.useCallback(function()
+				-- upvalues: Id (copy), UseGroupsWrapperContextModuleResult (copy)
+				if Id then
+					UseGroupsWrapperContextModuleResult.navigateTo.groupDetails(Id)
+				end
+			end, {
+				UseGroupsWrapperContextModuleResult.navigateTo.groupDetails,
+				Id
+			}),
 			testId = if CommunitiesName then `{CommunitiesName}-{Id}` else nil
 		}, {
 			Thumbnail = ReactModule.createElement(Image, {
 				LayoutOrder = 1,
 				tag = "radius-medium bg-surface-100",
 				testId = if CommunitiesName then `{CommunitiesName}-thumbnail-{Id}` else nil,
-				Image = UseMemoResult,
+				Image = ReactModule.useMemo(function()
+					-- upvalues: Group (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Id (copy), Constants (upval)
+					return if Group.thumbnail and Group.thumbnail ~= "" then Group.thumbnail else GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(Id), Constants.RbxthumbTypes.GroupIcon, 150)
+				end, { Id, Group.thumbnail }),
 				Size = UDim2.fromOffset(38, 38)
 			}),
 			Details = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col size-full-0 auto-y fill" }, {
@@ -129,7 +88,34 @@ return ReactModule.memo(function(p1)
 					Text = UseMembersFollowersLabelModuleResult1
 				}) or nil
 			}),
-			RoleChip = UseMemoResult1
+			RoleChip = ReactModule.useMemo(function()
+				-- upvalues: p1 (copy), Group (copy), ReactModule (upval), Chip (upval), UseLocalizationResult (copy), ChipSize (upval)
+				if not p1.showRank then
+					return nil
+				elseif Group.isOwner then
+					return ReactModule.createElement(Chip, {
+						LayoutOrder = 3,
+						isChecked = true,
+						text = UseLocalizationResult.owned,
+						size = ChipSize.Small,
+						onActivated = function() end
+					})
+				else
+					local Name = if Group.role and Group.role.name and Group.role.name ~= "" then Group.role.name else nil
+					
+					return if Name then ReactModule.createElement(Chip, {
+						LayoutOrder = 3,
+						text = Name,
+						size = ChipSize.Small,
+						onActivated = function() end
+					}) else nil
+				end
+			end, {
+				p1.showRank,
+				Group.isOwner,
+				Group.role,
+				UseLocalizationResult.owned
+			})
 		})
 	else
 		return nil

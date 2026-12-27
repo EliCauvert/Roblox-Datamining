@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local _ = require(AppChat.types)
 local ConstantsModule = require(AppChat.Constants)
@@ -20,7 +17,7 @@ local SelectChatMembersModule = require(script.Parent.SelectChatMembers)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
 local FFlagFixPaginatedChatMembersCutoffModule = require(AppChat.Flags.FFlagFixPaginatedChatMembersCutoff)
 local GetSelectedUsersStoreModule = require(AppChat.Stores.GetSelectedUsersStore)
-local Data = {
+local config = {
 	minSelections = 1,
 	canOnlyCreateOneToOneChat = false,
 	isDebugEnabled = false,
@@ -34,8 +31,8 @@ local Data = {
 }
 
 function SelectChatMembersContainer(p1)
-	-- upvalues: CryoModule (copy), Data (copy), GetSelectedUsersStoreModule (copy), FFlagFixPaginatedChatMembersCutoffModule (copy), UseNavigationFunction (copy), ReactModule (copy), SignalsModule (copy), UseLocalizationFunction (copy), GetFFlagIsSquadEnabledFunction (copy), ConstantsModule (copy), UseFetchPaginatedFriendIdsModule (copy), IsUserInConversationModule (copy), UseIsInExperienceModule (copy), UseAppChatIsWideModeModule (copy), View (copy), SelectChatMembersModule (copy)
-	local UnionResult = CryoModule.Dictionary.union(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), GetSelectedUsersStoreModule (copy), FFlagFixPaginatedChatMembersCutoffModule (copy), UseNavigationFunction (copy), ReactModule (copy), SignalsModule (copy), UseLocalizationFunction (copy), GetFFlagIsSquadEnabledFunction (copy), ConstantsModule (copy), UseFetchPaginatedFriendIdsModule (copy), IsUserInConversationModule (copy), UseIsInExperienceModule (copy), UseAppChatIsWideModeModule (copy), View (copy), SelectChatMembersModule (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local SelectedUsersStoreModule = GetSelectedUsersStoreModule(false)
 	local TopBarHeightScreenProps = if FFlagFixPaginatedChatMembersCutoffModule then UseNavigationFunction().getScreenProps("topBarHeight", 0) else nil
 	ReactModule.useEffect(function()
@@ -97,32 +94,30 @@ function SelectChatMembersContainer(p1)
 		end
 	end, { UseResult })
 	local UseFetchPaginatedFriendIdsModuleResult, UseFetchPaginatedFriendIdsModuleResult2, UseFetchPaginatedFriendIdsModuleResult3 = UseFetchPaginatedFriendIdsModule()
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: CryoModule (upval), UseFetchPaginatedFriendIdsModuleResult (copy), IsUserInConversationModule (upval), UnionResult (copy)
-		return CryoModule.List.filter(UseFetchPaginatedFriendIdsModuleResult, function(p2): boolean
-			-- upvalues: IsUserInConversationModule (upval), UnionResult (upval)
-			return not IsUserInConversationModule(p2, UnionResult.conversation)
-		end)
-	end, {
-		UseFetchPaginatedFriendIdsModuleResult,
-		UnionResult.conversation
-	})
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseFetchPaginatedFriendIdsModuleResult2 (copy), UseFetchPaginatedFriendIdsModuleResult3 (copy)
-		if UseFetchPaginatedFriendIdsModuleResult2 and not UseFetchPaginatedFriendIdsModuleResult3 then
-			UseFetchPaginatedFriendIdsModuleResult2()
-		end
-	end, {
-		UseFetchPaginatedFriendIdsModuleResult2,
-		UseFetchPaginatedFriendIdsModuleResult3
-	})
 	
 	return ReactModule.createElement(View, {
 		Size = UDim2.new(1, 0, 1, if not UseAppChatIsWideModeModule((UseIsInExperienceModule())) then 0 else -(if FFlagFixPaginatedChatMembersCutoffModule then TopBarHeightScreenProps else 56))
 	}, {
 		SelectMembers = ReactModule.createElement(SelectChatMembersModule, {
-			friendIds = UseMemoResult,
-			fetchMoreFriends = UseResult1,
+			friendIds = ReactModule.useMemo(function()
+				-- upvalues: CryoModule (upval), UseFetchPaginatedFriendIdsModuleResult (copy), IsUserInConversationModule (upval), UnionResult (copy)
+				return CryoModule.List.filter(UseFetchPaginatedFriendIdsModuleResult, function(p2): boolean
+					-- upvalues: IsUserInConversationModule (upval), UnionResult (upval)
+					return not IsUserInConversationModule(p2, UnionResult.conversation)
+				end)
+			end, {
+				UseFetchPaginatedFriendIdsModuleResult,
+				UnionResult.conversation
+			}),
+			fetchMoreFriends = ReactModule.useCallback(function()
+				-- upvalues: UseFetchPaginatedFriendIdsModuleResult2 (copy), UseFetchPaginatedFriendIdsModuleResult3 (copy)
+				if UseFetchPaginatedFriendIdsModuleResult2 and not UseFetchPaginatedFriendIdsModuleResult3 then
+					UseFetchPaginatedFriendIdsModuleResult2()
+				end
+			end, {
+				UseFetchPaginatedFriendIdsModuleResult2,
+				UseFetchPaginatedFriendIdsModuleResult3
+			}),
 			searchFriendsText = UseLocalizationResult.searchFriendsText,
 			shouldShowSelectChatMembersBar = not UnionResult.canOnlyCreateOneToOneChat,
 			conversation = UnionResult.conversation,

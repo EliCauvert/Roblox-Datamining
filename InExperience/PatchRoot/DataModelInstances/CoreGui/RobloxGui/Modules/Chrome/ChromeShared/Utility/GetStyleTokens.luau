@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local UIBloxModule = require(game:GetService("CorePackages").Packages.UIBlox)
+﻿local UIBloxModule = require(game:GetService("CorePackages").Packages.UIBlox)
 local Tokens = UIBloxModule.App.Style.Tokens
 local Constants = UIBloxModule.App.Style.Constants
 local DeviceType = Constants.DeviceType

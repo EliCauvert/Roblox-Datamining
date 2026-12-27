@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local GameTileModule = require(Parent.GameTile)
 local LocalizationModule = require(Parent.Localization)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -13,7 +10,7 @@ local GetGameTileHiddenStoreFunction = GameTileModule.getGameTileHiddenStore
 local LocalizeStringsFunction = LocalizationModule.localizeStrings
 local FFlagLuaAppNotInterestedMobileSnackbar = SharedFlagsModule.FFlagLuaAppNotInterestedMobileSnackbar
 
-local function reportInvalidParam(p1, Message, PropName)
+local function _(p1, Message, PropName)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.SetGameTileNotInterested,
@@ -70,6 +67,8 @@ return function(p1, _, p2)
 			setGameHidden = GetGameTileHiddenStoreFunction(CollectionId).setGameHidden,
 			universeId = UniverseId
 		})
+		
+		return
 	else
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "Missing or invalid actionParam: collectionId",

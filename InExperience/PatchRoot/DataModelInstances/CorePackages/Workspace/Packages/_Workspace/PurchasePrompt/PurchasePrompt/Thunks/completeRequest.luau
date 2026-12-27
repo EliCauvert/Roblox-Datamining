@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Players = game:GetService("Players")
 local MarketplaceService = game:GetService("MarketplaceService")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
@@ -16,11 +13,11 @@ local AnalyticsModule = require(Parent.Services.Analytics)
 local PublicBindablesModule = require(Parent.Services.PublicBindables)
 local ThunkModule = require(Parent.Thunk)
 local FFlagEnableUnifiedPurchaseFlowForDevSubs = require(Parent.Parent.SharedFlags).FFlagEnableUnifiedPurchaseFlowForDevSubs
-local List = { AnalyticsModule, PublicBindablesModule }
+local list = { AnalyticsModule, PublicBindablesModule }
 
 return function()
-	-- upvalues: ThunkModule (copy), List (copy), AnalyticsModule (copy), SelectedRobuxPackageModule (copy), PromptStateModule (copy), SendCounterModule (copy), CounterModule (copy), RequestTypeModule (copy), Players (copy), MarketplaceService (copy), PurchaseErrorModule (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), PublicBindablesModule (copy), CompleteRequestModule (copy)
-	return ThunkModule.new(script.Name, List, function(p1, p2)
+	-- upvalues: ThunkModule (copy), list (copy), AnalyticsModule (copy), SelectedRobuxPackageModule (copy), PromptStateModule (copy), SendCounterModule (copy), CounterModule (copy), RequestTypeModule (copy), Players (copy), MarketplaceService (copy), PurchaseErrorModule (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), PublicBindablesModule (copy), CompleteRequestModule (copy)
+	return ThunkModule.new(script.Name, list, function(p1, p2)
 		-- upvalues: AnalyticsModule (upval), SelectedRobuxPackageModule (upval), PromptStateModule (upval), SendCounterModule (upval), CounterModule (upval), RequestTypeModule (upval), Players (upval), MarketplaceService (upval), PurchaseErrorModule (upval), FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), PublicBindablesModule (upval), CompleteRequestModule (upval)
 		local v1 = p2[AnalyticsModule]
 		local State = p1:getState()

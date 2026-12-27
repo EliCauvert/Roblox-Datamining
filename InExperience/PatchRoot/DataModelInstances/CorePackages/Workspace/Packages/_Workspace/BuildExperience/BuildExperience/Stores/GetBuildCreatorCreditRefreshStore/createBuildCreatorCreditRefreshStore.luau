@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorCreditModule = require(Parent.DataHydration.CreatorCredit)
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
@@ -10,14 +7,14 @@ local CreatorCreditConfigModule = require(BuildExperience.CreatorCreditConfig)
 
 return function(p1)
 	-- upvalues: CreatorCreditModule (copy), LocalUserIdStore (copy), CreatorCreditConfigModule (copy), SignalsModule (copy)
-	local p2 = p1 or {}
-	local GetCreditStore = p2.getCreditStore or function()
+	local P0 = p1 or {}
+	local GetCreditStore = P0.getCreditStore or function()
 		-- upvalues: CreatorCreditModule (upval)
 		return CreatorCreditModule.getCreatorCreditStore(false)
 	end
-	local GetUserId = p2.getUserId or LocalUserIdStore.getCurrentUserId
-	local OnUnhide = p2.onUnhide or game:GetService("AppLifecycleObserverService").OnUnhide
-	local Now = p2.now or function()
+	local GetUserId = P0.getUserId or LocalUserIdStore.getCurrentUserId
+	local OnUnhide = P0.onUnhide or game:GetService("AppLifecycleObserverService").OnUnhide
+	local Now = P0.now or function()
 		return DateTime.now().UnixTimestamp
 	end
 	local Count = 0
@@ -25,9 +22,9 @@ return function(p1)
 	local DeferredThread = nil
 	local DelayedThread = nil
 	local DelayedThread1 = nil
-	local T = {}
+	local t = {}
 	
-	local function cancelTimers() --[[ Line: 33 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: DeferredThread (ref), DelayedThread (ref), DelayedThread1 (ref)
 		if DeferredThread then
 			task.cancel(DeferredThread)
@@ -57,26 +54,41 @@ return function(p1)
 					local ModelPickerRequiresTierQuotas: (any, any) -> () = assert(CreditStore.refreshTierQuotaSummary, "Model picker requires tier quotas")
 					ModelPickerRequiresTierQuotas("PRODUCT_BUILD", "default")
 					ModelPickerRequiresTierQuotas("PRODUCT_BUILD", "advanced")
+					
+					return
 				end
 			end)
+			
+			return
 		end
 	end
 	
 	return {
 		acquire = function()
-			-- upvalues: Count (ref), GetCreditStore (copy), SignalsModule (upval), GetUserId (copy), DeferredThread (ref), DelayedThread (ref), DelayedThread1 (ref), T (ref), Now (copy), CreatorCreditConfigModule (upval), OnUnhide (copy), refresh (copy), Callback (ref), cancelTimers (copy)
+			-- upvalues: Count (ref), GetCreditStore (copy), SignalsModule (upval), GetUserId (copy), DeferredThread (ref), DelayedThread (ref), DelayedThread1 (ref), t (ref), Now (copy), CreatorCreditConfigModule (upval), OnUnhide (copy), refresh (copy), Callback (ref)
 			Count += 1
 			
 			if Count == 1 then
 				local CreditStore = GetCreditStore()
 				local v1 = nil
-				local Effect = SignalsModule.createEffect(function(p3)
-					-- upvalues: GetUserId (upval), v1 (ref), DeferredThread (upval), DelayedThread (upval), DelayedThread1 (upval), T (upval), CreditStore (copy), Now (upval), CreatorCreditConfigModule (upval), GetCreditStore (upval), cancelTimers (upval)
-					local UserId = GetUserId(p3)
+				local Effect = SignalsModule.createEffect(function(p2)
+					-- upvalues: GetUserId (upval), v1 (ref), DeferredThread (upval), DelayedThread (upval), DelayedThread1 (upval), t (upval), CreditStore (copy), Now (upval), CreatorCreditConfigModule (upval), GetCreditStore (upval)
+					local UserId = GetUserId(p2)
 					
 					if UserId ~= v1 then
-						cancelTimers()
-						T = {}
+						if DeferredThread then
+							task.cancel(DeferredThread)
+							DeferredThread = nil
+						end
+						if DelayedThread then
+							task.cancel(DelayedThread)
+							DelayedThread = nil
+						end
+						if DelayedThread1 then
+							task.cancel(DelayedThread1)
+							DelayedThread1 = nil
+						end
+						t = {}
 						v1 = UserId
 					end
 					if DelayedThread1 then
@@ -85,8 +97,8 @@ return function(p1)
 					end
 					local UnixTimestamps = {}
 					
-					for _, Value in { "default", "advanced" } do
-						local DataResult = assert(CreditStore.getTierQuotaSummarySignals, "Model picker requires tier quotas")("PRODUCT_BUILD", Value).data(p3)
+					for _, value in { "default", "advanced" } do
+						local DataResult = assert(CreditStore.getTierQuotaSummarySignals, "Model picker requires tier quotas")("PRODUCT_BUILD", value).data(p2)
 						local NextResetEligibleTime = if DataResult then DataResult.nextResetEligibleTime else nil
 						
 						if typeof(NextResetEligibleTime) == "string" and NextResetEligibleTime ~= "" then
@@ -98,22 +110,21 @@ return function(p1)
 						end
 					end
 					local function scheduleReset()
-						-- upvalues: UnixTimestamps (copy), T (upval), DelayedThread1 (upval), Now (upval), CreatorCreditConfigModule (upval), scheduleReset (copy), DeferredThread (upval), GetUserId (upval), GetCreditStore (upval)
+						-- upvalues: UnixTimestamps (copy), t (upval), DelayedThread1 (upval), Now (upval), CreatorCreditConfigModule (upval), scheduleReset (copy), DeferredThread (upval), GetUserId (upval), GetCreditStore (upval)
 						local v2 = nil
 						local v3 = nil
 						
-						for i, UnixTimestamp in UnixTimestamps do
-							if not T[i] and (v2 == nil or UnixTimestamp < v2) then
-								v2 = UnixTimestamp
+						for i, unixTimestamp in UnixTimestamps do
+							if not t[i] and (v2 == nil or unixTimestamp < v2) then
+								v2 = unixTimestamp
 								v3 = i
 							end
 						end
 						if v2 and v3 then
-							local v4 = v3
 							DelayedThread1 = task.delay(math.max(1, v2 - Now() + CreatorCreditConfigModule.FIntResetRefreshBufferSeconds), function()
-								-- upvalues: DelayedThread1 (upval), T (upval), v4 (copy), scheduleReset (upval), DeferredThread (upval), GetUserId (upval), GetCreditStore (upval)
+								-- upvalues: DelayedThread1 (upval), t (upval), v3 (copy), scheduleReset (upval), DeferredThread (upval), GetUserId (upval), GetCreditStore (upval)
 								DelayedThread1 = nil
-								T[v4] = true
+								t[v3] = true
 								scheduleReset()
 								
 								if not DeferredThread then
@@ -128,8 +139,12 @@ return function(p1)
 											local ModelPickerRequiresTierQuotas: (any, any) -> () = assert(CreditStore.refreshTierQuotaSummary, "Model picker requires tier quotas")
 											ModelPickerRequiresTierQuotas("PRODUCT_BUILD", "default")
 											ModelPickerRequiresTierQuotas("PRODUCT_BUILD", "advanced")
+											
+											return
 										end
 									end)
+									
+									return
 								end
 							end)
 						end
@@ -140,10 +155,22 @@ return function(p1)
 				local Connection = OnUnhide:Connect(refresh)
 				
 				Callback = function()
-					-- upvalues: Connection (copy), Effect (copy), DeferredThread (upval), DelayedThread (upval), DelayedThread1 (upval), cancelTimers (upval)
+					-- upvalues: Connection (copy), Effect (copy), DeferredThread (upval), DelayedThread (upval), DelayedThread1 (upval)
 					Connection:Disconnect()
 					Effect()
-					cancelTimers()
+					
+					if DeferredThread then
+						task.cancel(DeferredThread)
+						DeferredThread = nil
+					end
+					if DelayedThread then
+						task.cancel(DelayedThread)
+						DelayedThread = nil
+					end
+					if DelayedThread1 then
+						task.cancel(DelayedThread1)
+						DelayedThread1 = nil
+					end
 				end
 			end
 			local Flag = false
@@ -184,6 +211,8 @@ return function(p1)
 							local ModelPickerRequiresTierQuotas: (any, any) -> () = assert(CreditStore.refreshTierQuotaSummary, "Model picker requires tier quotas")
 							ModelPickerRequiresTierQuotas("PRODUCT_BUILD", "default")
 							ModelPickerRequiresTierQuotas("PRODUCT_BUILD", "advanced")
+							
+							return
 						end
 					end)
 				end

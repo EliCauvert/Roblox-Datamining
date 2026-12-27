@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local SelfieQr = script:FindFirstAncestor("SelfieQr")
 local Parent = SelfieQr.Parent
 local CoreScriptsRootProvider = require(Parent.CoreScriptsRoactCommon).CoreScriptsRootProvider
@@ -15,32 +12,32 @@ local Flag = false
 
 local function v10(p1, p2)
 	-- upvalues: ReactModule (copy), CoreScriptsRootProvider (copy), RoactServices (copy), RoactNetworking (copy), RequestInternalWrapperFunction (copy), HttpService (copy), RoactModule (copy)
-	local Element = ReactModule.createElement(CoreScriptsRootProvider, {}, {
+	return RoactModule.mount(ReactModule.createElement("Folder", nil, (ReactModule.createElement(CoreScriptsRootProvider, {}, {
 		RoactServicesProvider = ReactModule.createElement(RoactServices.ServiceProvider, {
 			services = {
 				[RoactNetworking] = RequestInternalWrapperFunction(HttpService)
 			}
 		}, p2)
-	})
-	
-	return RoactModule.mount(ReactModule.createElement("Folder", nil, Element), p1, "SelfieQRRoot")
+	}))), p1, "SelfieQRRoot")
 end
 
 return {
 	createFactory = function()
 		-- upvalues: Flag (ref), v10 (copy), ReactModule (copy), SelfieQRConnectionModule (copy)
-		local T = {}
+		local t = {}
 		
-		function T.mountCoreUI(p1)
-			-- upvalues: Flag (upval), T (copy), v10 (upval), ReactModule (upval), SelfieQRConnectionModule (upval)
+		function t.mountCoreUI(p1)
+			-- upvalues: Flag (upval), t (copy), v10 (upval), ReactModule (upval), SelfieQRConnectionModule (upval)
 			if not Flag then
 				Flag = true
-				T._coreUiHandle = v10(p1, {
+				t._coreUiHandle = v10(p1, {
 					SelfieQR = ReactModule.createElement(SelfieQRConnectionModule, {})
 				})
+				
+				return
 			end
 		end
 		
-		return T
+		return t
 	end
 }

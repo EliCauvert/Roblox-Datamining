@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local MessageBusService = game:GetService("MessageBusService")
 local BuildExperienceMessageId = MessageBusService:GetMessageId("BuildExperience", "instanceSelectionRequest")
 local BuildExperienceMessageId1 = MessageBusService:GetMessageId("BuildExperience", "instanceSelectionResult")
@@ -41,16 +38,12 @@ local function defaultDependencies()
 		end,
 		subscribeToCaptureModeExit = function(Callback)
 			-- upvalues: ExperienceStateCaptureService (copy)
-			if game:GetEngineFeature("ExperienceStateCaptureIsInBackground") then
-				return ExperienceStateCaptureService:GetPropertyChangedSignal("IsInBackground"):Connect(function()
-					-- upvalues: ExperienceStateCaptureService (upval), Callback (copy)
-					if not ExperienceStateCaptureService.IsInBackground then
-						Callback()
-					end
-				end)
-			else
-				return nil
-			end
+			return if game:GetEngineFeature("ExperienceStateCaptureIsInBackground") then ExperienceStateCaptureService:GetPropertyChangedSignal("IsInBackground"):Connect(function()
+				-- upvalues: ExperienceStateCaptureService (upval), Callback (copy)
+				if not ExperienceStateCaptureService.IsInBackground then
+					Callback()
+				end
+			end) else nil
 		end,
 		toggleCaptureMode = function()
 			-- upvalues: ExperienceStateCaptureService (copy)
@@ -62,16 +55,16 @@ end
 return {
 	beginSelection = function(Callback, p1)
 		-- upvalues: defaultDependencies (copy)
-		local p2 = p1 or defaultDependencies()
+		local P3 = p1 or defaultDependencies()
 		
-		if not p2.canEnterCaptureMode() then
+		if not P3.canEnterCaptureMode() then
 			return false
 		end
-		local RequestId = p2.createRequestId()
+		local RequestId = P3.createRequestId()
 		local Connection = nil
 		local Connection1 = nil
 		
-		local function disconnect() --[[ Line: 92 | Recovered 3 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: Connection (ref), Connection1 (ref)
 			Connection:Disconnect()
 			
@@ -80,51 +73,63 @@ return {
 			end
 		end
 		
-		Connection = p2.subscribeToResult(function(p3)
-			-- upvalues: RequestId (copy), Connection (ref), Connection1 (ref), Callback (copy), disconnect (copy)
-			if typeof(p3) ~= "table" or p3.requestId ~= RequestId then return end
-			disconnect()
-			Callback(p3)
+		Connection = P3.subscribeToResult(function(p2)
+			-- upvalues: RequestId (copy), Connection (ref), Connection1 (ref), Callback (copy)
+			if typeof(p2) ~= "table" or p2.requestId ~= RequestId then return end
+			Connection:Disconnect()
+			
+			if Connection1 ~= nil then
+				Connection1:Disconnect()
+			end
+			Callback(p2)
 		end)
-		Connection1 = p2.subscribeToCaptureModeExit(function()
-			-- upvalues: p2 (copy), RequestId (copy), Connection1 (ref), Connection (ref), Callback (copy), disconnect (copy)
-			local ActiveRequest = p2.getActiveRequest()
+		Connection1 = P3.subscribeToCaptureModeExit(function()
+			-- upvalues: P3 (copy), RequestId (copy), Connection1 (ref), Connection (ref), Callback (copy)
+			local ActiveRequest = P3.getActiveRequest()
 			
 			if ActiveRequest == nil or ActiveRequest.requestId ~= RequestId then
 				Connection1:Disconnect()
 				
 				return
 			end
-			disconnect()
-			p2.publishRequest({ active = false, requestId = RequestId })
+			Connection:Disconnect()
+			
+			if Connection1 ~= nil then
+				Connection1:Disconnect()
+			end
+			P3.publishRequest({ active = false, requestId = RequestId })
 			Callback({ status = "cancelled", requestId = RequestId })
 		end)
-		p2.publishRequest({ active = true, requestId = RequestId })
-		local Success = pcall(p2.toggleCaptureMode)
+		P3.publishRequest({ active = true, requestId = RequestId })
+		local Success = pcall(P3.toggleCaptureMode)
 		
 		if not Success then
-			disconnect()
-			p2.publishRequest({ active = false, requestId = RequestId })
+			Connection:Disconnect()
+			
+			if Connection1 ~= nil then
+				Connection1:Disconnect()
+			end
+			P3.publishRequest({ active = false, requestId = RequestId })
 		end
 		return Success
 	end,
 	finishSelection = function(p1, p2): boolean
 		-- upvalues: defaultDependencies (copy)
-		local p3 = p2 or defaultDependencies()
-		local ActiveRequest = p3.getActiveRequest()
+		local P6 = p2 or defaultDependencies()
+		local ActiveRequest = P6.getActiveRequest()
 		
 		if ActiveRequest == nil then
 			return false
 		else
-			p3.publishResult({
+			P6.publishResult({
 				requestId = ActiveRequest.requestId,
 				status = p1.status,
 				path = p1.path,
 				displayName = p1.displayName,
 				className = p1.className
 			})
-			p3.publishRequest({ active = false, requestId = ActiveRequest.requestId })
-			p3.toggleCaptureMode()
+			P6.publishRequest({ active = false, requestId = ActiveRequest.requestId })
+			P6.toggleCaptureMode()
 			
 			return true
 		end

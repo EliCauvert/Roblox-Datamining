@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
 local HttpService = game:GetService("HttpService")
 local PromiseModule = require(Parent.Promise)
@@ -21,13 +18,9 @@ local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppF
 local FFlagEnableEmailOtpSsoConnectModule = require(AuthCommon.Flags.FFlagEnableEmailOtpSsoConnect)
 local EnableIllegalChildAccountLinkingErrorMessageOnLoginByOtp = game:DefineFastFlag("EnableIllegalChildAccountLinkingErrorMessageOnLoginByOtp", false)
 
-local function loginRequest(p1, p2, p3, p4, p5)
+local function _(p1, p2, p3, p4, p5)
 	-- upvalues: FFlagEnableEmailOtpSsoConnectModule (copy), GetAppFeaturePoliciesFunction (copy), LoginRequestsModule (copy)
-	if FFlagEnableEmailOtpSsoConnectModule and GetAppFeaturePoliciesFunction().getUseSingleSignOn() then
-		return LoginRequestsModule.singleSignOnConnectWithCredential(p1, p2, p3, "EmailOtpSessionToken")
-	else
-		return LoginRequestsModule.logByOtp(p1, p2, p3, p4, p5)
-	end
+	return if FFlagEnableEmailOtpSsoConnectModule and GetAppFeaturePoliciesFunction().getUseSingleSignOn() then LoginRequestsModule.singleSignOnConnectWithCredential(p1, p2, p3, "EmailOtpSessionToken") else LoginRequestsModule.logByOtp(p1, p2, p3, p4, p5)
 end
 
 return function(p1, p2, p3, SecurityQuestionsCallback, p4, p5)

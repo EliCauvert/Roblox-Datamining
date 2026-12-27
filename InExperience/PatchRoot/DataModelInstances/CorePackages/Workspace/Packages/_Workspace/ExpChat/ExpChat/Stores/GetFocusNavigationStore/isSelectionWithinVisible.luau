@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-return function(Ancestor, Ancestor1): boolean
+﻿return function(Ancestor, Ancestor1): boolean
 	if Ancestor == nil or Ancestor1 == nil then
 		return false
 	end

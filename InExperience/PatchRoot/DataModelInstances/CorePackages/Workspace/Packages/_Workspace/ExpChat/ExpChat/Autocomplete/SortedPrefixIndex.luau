@@ -1,59 +1,56 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+﻿local SortedPrefixIndexModule = {}
+SortedPrefixIndexModule.__index = SortedPrefixIndexModule
 
-local Module = {}
-Module.__index = Module
-
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({ isSorted = false, keys = {} }, Module))
+function SortedPrefixIndexModule.new()
+	-- upvalues: SortedPrefixIndexModule (copy)
+	return (setmetatable({ isSorted = false, keys = {} }, SortedPrefixIndexModule))
 end
 
-function Module:insert(p1)
+function SortedPrefixIndexModule:insert(p1)
 	table.insert(self.keys, p1)
 	self.isSorted = false
 end
 
-function Module:setKeys(Keys)
+function SortedPrefixIndexModule:setKeys(Keys)
 	self.keys = Keys
 	self.isSorted = false
 end
 
-function Module:finalize()
+function SortedPrefixIndexModule:finalize()
 	if self.isSorted then return end
 	table.sort(self.keys)
-	local Index = 0
+	local Count = 0
 	local v1 = nil
 	
-	for _, Key in self.keys do
-		if Key ~= v1 then
-			Index += 1
-			self.keys[Index] = Key
-			v1 = Key
+	for _, key in self.keys do
+		if key ~= v1 then
+			Count += 1
+			self.keys[Count] = key
+			v1 = key
 		end
 	end
-	for i = Index + 1, #self.keys do
+	for i = Count + 1, #self.keys do
 		self.keys[i] = nil
 	end
 	self.isSorted = true
 end
 
 local function findFirstAtOrAfter(Keys, Segment): number
-	local A = 1
-	local B = #Keys + 1
-	while A < B do
-		local Floored = math.floor((A + B) / 2)
+	local v2 = 1
+	local v3 = #Keys + 1
+	while v2 < v3 do
+		local Floored = math.floor((v2 + v3) / 2)
 		
 		if Keys[Floored] < Segment then
-			A = Floored + 1
+			v2 = Floored + 1
 		else
-			B = Floored
+			v3 = Floored
 		end
 	end
-	return A
+	return v2
 end
 
-function Module:autocomplete(Segment)
+function SortedPrefixIndexModule:autocomplete(Segment)
 	-- upvalues: findFirstAtOrAfter (copy)
 	self:finalize()
 	local Keys = {}
@@ -67,4 +64,4 @@ function Module:autocomplete(Segment)
 	return Keys
 end
 
-return Module
+return SortedPrefixIndexModule

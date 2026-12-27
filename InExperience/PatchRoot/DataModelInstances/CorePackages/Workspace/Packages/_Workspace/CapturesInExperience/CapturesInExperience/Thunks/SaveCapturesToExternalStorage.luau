@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CaptureServiceModule = require(Parent.Services.CaptureService)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local CapturesToastTypeModule = require(Parent.Enums.CapturesToastType)
@@ -16,21 +13,21 @@ return function(Entry)
 	-- upvalues: FFlagCapturesInExpMomentsToastDownloadButtonModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), FFlagCapturesVideoBulkManagerStopGapModule (copy), CaptureServiceModule (copy), FFlagUseRbxstorageInGalleryModule (copy), CaptureTypeModule (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy)
 	local List = {}
 	
-	for _, Value in ipairs(Entry) do
-		if FFlagCapturesInExpMomentsToastDownloadButtonModule and not FFlagEnableCapturesGalleryRetrievalCoreScriptModule and typeof(Value) ~= "table" then
-			table.insert(List, Value)
+	for _, value in ipairs(Entry) do
+		if FFlagCapturesInExpMomentsToastDownloadButtonModule and not FFlagEnableCapturesGalleryRetrievalCoreScriptModule and typeof(value) ~= "table" then
+			table.insert(List, value)
 			continue
 		end
 		if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then
 			if FFlagCapturesVideoBulkManagerStopGapModule then
-				table.insert(List, (CaptureServiceModule:PreCaptureShared(Value)))
+				table.insert(List, (CaptureServiceModule:PreCaptureShared(value)))
 			else
-				table.insert(List, Value)
+				table.insert(List, value)
 			end
-		elseif FFlagUseRbxstorageInGalleryModule and Value.type == CaptureTypeModule.Video then
-			table.insert(List, (CaptureServiceModule:PreVideoCaptureShared(Value.videoCapture)))
-		elseif Value.type == CaptureTypeModule.Screenshot then
-			table.insert(List, Value.filePath)
+		elseif FFlagUseRbxstorageInGalleryModule and value.type == CaptureTypeModule.Video then
+			table.insert(List, (CaptureServiceModule:PreVideoCaptureShared(value.videoCapture)))
+		elseif value.type == CaptureTypeModule.Screenshot then
+			table.insert(List, value.filePath)
 		end
 	end
 	return function(p1)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
 local DependenciesModule = require(FriendsLanding.dependencies)
 local React = DependenciesModule.React
 local UIBlox = DependenciesModule.UIBlox
@@ -14,7 +11,7 @@ local Dash = DependenciesModule.Dash
 local UseStateFunction = React.useState
 local UseLocalizationFunction = DependenciesModule.Hooks.useLocalization
 local GetDeepValueFunction = DependenciesModule.SocialLibraries.Dictionary.getDeepValue
-local Data = {
+local config = {
 	layoutOrder = 0,
 	friendRequestCount = 0,
 	showTooltip = false,
@@ -22,8 +19,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: Dash (copy), Data (copy), UseStateFunction (copy), GetDeepValueFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), React (copy), IconButton (copy), Images (copy), Badge (copy), Tooltip (copy)
-	local JoinResult = Dash.join(Data, p1)
+	-- upvalues: Dash (copy), config (copy), UseStateFunction (copy), GetDeepValueFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), React (copy), IconButton (copy), Images (copy), Badge (copy), Tooltip (copy)
+	local JoinResult = Dash.join(config, p1)
 	local UseStateResult, UseStateResult2 = UseStateFunction(240)
 	
 	local function v14(Object)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Players = game:GetService("Players")
 local VRService = game:GetService("VRService")
@@ -12,23 +9,23 @@ local ConnectionUtil = require(CorePackages.Workspace.Packages.CoreScriptsCommon
 local VRAvatarGesturesAnalyticsThrottleHundrethsPercent = game:DefineFastInt("VRAvatarGesturesAnalyticsThrottleHundrethsPercent", 0)
 local VRAvatarGesturesUseNilForHandChainRootRebuild = game:DefineFastFlag("VRAvatarGesturesUseNilForHandChainRootRebuild", false)
 local VRAvatarGesturesFixJointLimits = game:DefineFastFlag("VRAvatarGesturesFixJointLimits", false)
-local List = { "UpperArm", "LowerArm", "Hand" }
-local List1 = { "Left", "Right" }
-local Module = {}
-Module.__index = Module
+local list = { "UpperArm", "LowerArm", "Hand" }
+local list1 = { "Left", "Right" }
+local VRAvatarGesturesServerModule = {}
+VRAvatarGesturesServerModule.__index = VRAvatarGesturesServerModule
 
-local function isRagdollBallSocket(BallSocketConstraint): boolean --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
+local function _(BallSocketConstraint): boolean
 	return BallSocketConstraint:IsA("BallSocketConstraint") and string.sub(BallSocketConstraint.Name, -10) == "BallSocket"
 end
 
 local function forEachArmRagdollBallSocket(Character, Text, Callback: (any) -> ())
-	-- upvalues: List (copy), isRagdollBallSocket (copy)
-	for _, Value in ipairs(List) do
-		local Child = Character:FindFirstChild(Text .. Value)
+	-- upvalues: list (copy)
+	for _, value in ipairs(list) do
+		local Child = Character:FindFirstChild(Text .. value)
 		
 		if Child then
 			for _, BallSocketConstraint in ipairs(Child:GetChildren()) do
-				if isRagdollBallSocket(BallSocketConstraint) then
+				if BallSocketConstraint:IsA("BallSocketConstraint") and string.sub(BallSocketConstraint.Name, -10) == "BallSocket" then
 					Callback(BallSocketConstraint)
 				end
 			end
@@ -62,28 +59,28 @@ local function restoreArmRagdollLimits(p1, p2)
 	end)
 end
 
-function Module.new()
-	-- upvalues: Module (copy), ConnectionUtil (copy), VRService (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.connections = ConnectionUtil.new()
-	Meta.VRPlayers = {}
-	Meta.connections:connect("AvatarGestures", VRService:GetPropertyChangedSignal("AvatarGestures"), function()
-		-- upvalues: Meta (copy)
-		Meta:onAvatarGesturesChanged()
+function VRAvatarGesturesServerModule.new()
+	-- upvalues: VRAvatarGesturesServerModule (copy), ConnectionUtil (copy), VRService (copy)
+	local self = setmetatable({}, VRAvatarGesturesServerModule)
+	self.connections = ConnectionUtil.new()
+	self.VRPlayers = {}
+	self.connections:connect("AvatarGestures", VRService:GetPropertyChangedSignal("AvatarGestures"), function()
+		-- upvalues: self (copy)
+		self:onAvatarGesturesChanged()
 	end)
 	
 	if VRService.AvatarGestures then
-		Meta:onAvatarGesturesChanged()
+		self:onAvatarGesturesChanged()
 	end
-	return Meta
+	return self
 end
 
 function cleanCharacter(Player: Player)
-	-- upvalues: VRAvatarGesturesFixJointLimits (copy), List1 (copy), forEachArmRagdollBallSocket (copy)
+	-- upvalues: VRAvatarGesturesFixJointLimits (copy), list1 (copy), forEachArmRagdollBallSocket (copy)
 	if Player.Character then
 		if VRAvatarGesturesFixJointLimits then
-			for _, Value in ipairs(List1) do
-				forEachArmRagdollBallSocket(Player.Character, Value, function(Object)
+			for _, value in ipairs(list1) do
+				forEachArmRagdollBallSocket(Player.Character, value, function(Object)
 					local VRAvatarGesturesPriorLimitsEnabledAttribute = Object:GetAttribute("VRAvatarGesturesPriorLimitsEnabled")
 					
 					if VRAvatarGesturesPriorLimitsEnabledAttribute ~= nil then
@@ -120,7 +117,7 @@ function cleanCharacter(Player: Player)
 	end
 end
 
-function Module:onPlayerChanged(p1, p2)
+function VRAvatarGesturesServerModule:onPlayerChanged(p1, p2)
 	-- upvalues: AvatarUtil (copy)
 	self.VRPlayers[p1] = p2 or nil
 	
@@ -138,7 +135,7 @@ function Module:onPlayerChanged(p1, p2)
 	end)
 end
 
-function Module:onPlayerAdded(Player)
+function VRAvatarGesturesServerModule:onPlayerAdded(Player)
 	-- upvalues: RbxAnalyticsService (copy), VRAvatarGesturesAnalyticsThrottleHundrethsPercent (copy)
 	if next(self.VRPlayers) ~= nil then
 		RbxAnalyticsService:ReportInfluxSeries("VRAvatarGestures", {
@@ -149,7 +146,7 @@ function Module:onPlayerAdded(Player)
 	end
 end
 
-function Module:onAvatarGesturesChanged()
+function VRAvatarGesturesServerModule:onAvatarGesturesChanged()
 	-- upvalues: VRService (copy), RobloxReplicatedStorage (copy), Players (copy)
 	if VRService.AvatarGestures then
 		local AvatarGesturesVRPlayer = RobloxReplicatedStorage:FindFirstChild("AvatarGesturesVRPlayer")
@@ -171,9 +168,11 @@ function Module:onAvatarGesturesChanged()
 			-- upvalues: self (copy)
 			self:onPlayerChanged(p1, false)
 		end)
+		
+		return
 	else
-		for VRPlayer in pairs(self.VRPlayers) do
-			self:onPlayerChanged(VRPlayer, false)
+		for vRPlayer in pairs(self.VRPlayers) do
+			self:onPlayerChanged(vRPlayer, false)
 		end
 		self.connections:disconnectAll()
 		self.connections:connect("AvatarGestures", VRService:GetPropertyChangedSignal("AvatarGestures"), function()
@@ -183,7 +182,7 @@ function Module:onAvatarGesturesChanged()
 	end
 end
 
-function Module:findOrCreateColliders(ChildName, Model: Model)
+function VRAvatarGesturesServerModule:findOrCreateColliders(ChildName, Model: Model)
 	-- upvalues: Players (copy)
 	local Player = Players:GetPlayerFromCharacter(Model)
 	local Text = "Tracked" .. ChildName
@@ -232,7 +231,7 @@ function Module:findOrCreateColliders(ChildName, Model: Model)
 		Child1.Position = ChildName1.Position
 		Child2.CFrame = ChildName1.CFrame
 	else
-		Text1.Size = Vector3.new(1, 1, 1)
+		Text1.Size = vector.create(1, 1, 1)
 		Text1.CFrame = Model.WorldPivot
 		Child1.Position = Model.WorldPivot.Position
 		Child2.CFrame = Model.WorldPivot
@@ -253,7 +252,7 @@ function Module:findOrCreateColliders(ChildName, Model: Model)
 	end
 end
 
-function Module:createHandCollider(Text, Character)
+function VRAvatarGesturesServerModule:createHandCollider(Text, Character)
 	-- upvalues: VRAvatarGesturesUseNilForHandChainRootRebuild (copy), VRAvatarGesturesFixJointLimits (copy), forEachArmRagdollBallSocket (copy)
 	self:findOrCreateColliders(Text .. "Hand", Character)
 	local Child = Character:FindFirstChild(Text .. "Hand")
@@ -305,7 +304,7 @@ function Module:createHandCollider(Text, Character)
 	end
 end
 
-function Module:createHeadCollider(Object)
+function VRAvatarGesturesServerModule:createHeadCollider(Object)
 	self:findOrCreateColliders("Head", Object)
 	local Head = Object:FindFirstChild("Head")
 	local Humanoid = Object:FindFirstChild("Humanoid")
@@ -327,18 +326,16 @@ function Module:createHeadCollider(Object)
 	end
 end
 
-function Module:onCharacterChanged(Character)
+function VRAvatarGesturesServerModule:onCharacterChanged(Character)
 	-- upvalues: Players (copy), VRService (copy)
-	local Player = Players:GetPlayerFromCharacter(Character)
-	
-	if self.VRPlayers[Player] and VRService.AvatarGestures then
+	if self.VRPlayers[Players:GetPlayerFromCharacter(Character)] and VRService.AvatarGestures then
 		self:createHandCollider("Left", Character)
 		self:createHandCollider("Right", Character)
 		self:createHeadCollider(Character)
 	end
 end
 
-Module._suppressArmRagdollLimits = suppressArmRagdollLimits
-Module._restoreArmRagdollLimits = restoreArmRagdollLimits
+VRAvatarGesturesServerModule._suppressArmRagdollLimits = suppressArmRagdollLimits
+VRAvatarGesturesServerModule._restoreArmRagdollLimits = restoreArmRagdollLimits
 
-return Module
+return VRAvatarGesturesServerModule

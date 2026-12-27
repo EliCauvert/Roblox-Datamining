@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -20,18 +17,18 @@ local FFlagAccountUpgradeOAuthDialogFitsContentModule = require(AccountUpgrade.F
 local function useFitHeights(IsFitsContent)
 	-- upvalues: FoundationModule (copy), ReactModule (copy)
 	local UseOverlayResult = FoundationModule.Hooks.useOverlay()
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(math.huge)
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(1e999)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(0)
 	local UseBindingResult3, UseBindingResult2_2 = ReactModule.useBinding(0)
 	ReactModule.useEffect(function()
 		-- upvalues: IsFitsContent (copy), UseOverlayResult (copy), UseBindingResult2 (copy)
 		if not IsFitsContent or UseOverlayResult == nil then return end
-		local function updateOverlayHeight() --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
+		local function updateOverlayHeight()
 			-- upvalues: UseBindingResult2 (upval), UseOverlayResult (copy)
 			UseBindingResult2(UseOverlayResult.AbsoluteSize.Y)
 		end
 		
-		updateOverlayHeight()
+		UseBindingResult2(UseOverlayResult.AbsoluteSize.Y)
 		local Connection = UseOverlayResult:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateOverlayHeight)
 		
 		return function()
@@ -142,16 +139,6 @@ return function(p1)
 				end
 			}, { Header = Element })
 		end
-		local MapResult = ReactModule.joinBindings({
-			UseFitHeightsResult.overlayHeight,
-			UseFitHeightsResult.headerHeight,
-			UseFitHeightsResult.contentHeight
-		}):map(function(Entry): UDim2
-			-- upvalues: UseTokensResult (copy)
-			local Entry1: number = Entry[2]
-			
-			return UDim2.new(1, 0, 0, (math.min(math.ceil(Entry[3]), (math.max(0, Entry[1] - (UseTokensResult.Padding.XLarge * 3 + Entry1 + (if Entry1 > 0 then UseTokensResult.Gap.XLarge else 0)))))))
-		end)
 		Element1 = ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y",
 			LayoutOrder = 2,
@@ -163,7 +150,16 @@ return function(p1)
 				Selectable = false,
 				AutomaticCanvasSize = Enum.AutomaticSize.Y,
 				CanvasSize = UDim2.new(),
-				Size = MapResult,
+				Size = ReactModule.joinBindings({
+					UseFitHeightsResult.overlayHeight,
+					UseFitHeightsResult.headerHeight,
+					UseFitHeightsResult.contentHeight
+				}):map(function(Entry): UDim2
+					-- upvalues: UseTokensResult (copy)
+					local Entry1: number = Entry[2]
+					
+					return UDim2.new(1, 0, 0, (math.min(math.ceil(Entry[3]), (math.max(0, Entry[1] - (UseTokensResult.Padding.XLarge * 3 + Entry1 + (if Entry1 > 0 then UseTokensResult.Gap.XLarge else 0)))))))
+				end),
 				ScrollingDirection = Enum.ScrollingDirection.Y,
 				VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar,
 				ScrollBarThickness = UseTokensResult.Size.Size_150,

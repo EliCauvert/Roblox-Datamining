@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -10,7 +7,7 @@ local Boolean = LuauPolyfillModule.Boolean
 local String = LuauPolyfillModule.String
 local GraphQLModule = require(Parent1.GraphQL)
 local VisitFunction = GraphQLModule.visit
-local Remove = GraphQLModule.REMOVE
+local REMOVE = GraphQLModule.REMOVE
 local Invariant = require(Parent.jsutils.invariant).invariant
 local GetFromASTModule = require(script.Parent.getFromAST)
 local CheckDocumentFunction = GetFromASTModule.checkDocument
@@ -23,50 +20,50 @@ local StoreUtilsModule = require(script.Parent.storeUtils)
 local IsFieldFunction = StoreUtilsModule.isField
 local IsInlineFragmentFunction = StoreUtilsModule.isInlineFragment
 
-local function createFragmentMap(p1)
+local function _(p1)
 	-- upvalues: Array (copy)
-	local T = {}
+	local t = {}
 	Array.forEach(p1, function(p2)
-		-- upvalues: T (copy)
-		T[p2.name.value] = p2
+		-- upvalues: t (copy)
+		t[p2.name.value] = p2
 	end)
 	
-	return T
+	return t
 end
 
 local HasDirectivesInSelection = nil
 local Callback = nil
 local Callback1 = nil
 local Callback2 = nil
-local FieldInfo = {
+local config = {
 	kind = "Field",
 	name = { kind = "Name", value = "__typename" }
 }
 
 local function isEmpty(p1, p2)
 	-- upvalues: Array (copy), isEmpty (copy)
-	return Array.every(p1.selectionSet.selections, function(FieldInfo)
+	return Array.every(p1.selectionSet.selections, function(p3)
 		-- upvalues: isEmpty (upval), p2 (copy)
-		return FieldInfo.kind == "FragmentSpread" and isEmpty(p2[FieldInfo.name.value], p2)
+		return p3.kind == "FragmentSpread" and isEmpty(p2[p3.name.value], p2)
 	end, nil)
 end
 
-local function nullIfDocIsEmpty(p1)
+local _ = function(p1)
 	-- upvalues: GetOperationDefinitionFunction (copy), GetFragmentDefinitionFunction (copy), GetFragmentDefinitionsFunction (copy), Array (copy), isEmpty (copy)
 	local OperationDefinition = GetOperationDefinitionFunction(p1) or GetFragmentDefinitionFunction(p1)
-	local T = {}
+	local t = {}
 	Array.forEach(GetFragmentDefinitionsFunction(p1), function(p2)
-		-- upvalues: T (copy)
-		T[p2.name.value] = p2
+		-- upvalues: t (copy)
+		t[p2.name.value] = p2
 	end)
 	
-	return if Array.every(OperationDefinition.selectionSet.selections, function(FieldInfo)
-		-- upvalues: isEmpty (upval), T (copy)
-		return FieldInfo.kind == "FragmentSpread" and isEmpty(T[FieldInfo.name.value], T)
+	return if Array.every(OperationDefinition.selectionSet.selections, function(p2)
+		-- upvalues: isEmpty (upval), t (copy)
+		return p2.kind == "FragmentSpread" and isEmpty(t[p2.name.value], t)
 	end, nil) then nil else p1
 end
 
-local function getDirectiveMatcher(p1)
+local _ = function(p1)
 	-- upvalues: Array (copy), Boolean (copy)
 	return function(p2)
 		-- upvalues: Array (upval), p1 (copy), Boolean (upval)
@@ -78,24 +75,24 @@ local function getDirectiveMatcher(p1)
 end
 
 local function removeDirectivesFromDocument(p1, p2)
-	-- upvalues: VisitFunction (copy), Boolean (copy), Array (copy), Callback2 (ref), Remove (copy), GetOperationDefinitionFunction (copy), GetFragmentDefinitionFunction (copy), GetFragmentDefinitionsFunction (copy), isEmpty (copy), FilterInPlaceFunction (copy), Callback (ref), Callback1 (ref)
-	local T = {}
+	-- upvalues: VisitFunction (copy), Boolean (copy), Array (copy), Callback2 (ref), REMOVE (copy), GetOperationDefinitionFunction (copy), GetFragmentDefinitionFunction (copy), GetFragmentDefinitionsFunction (copy), isEmpty (copy), FilterInPlaceFunction (copy), Callback (ref), Callback1 (ref)
+	local t = {}
 	local List = {}
-	local T1 = {}
+	local t1 = {}
 	local List1 = {}
 	local VisitResult = VisitFunction(p2, {
 		Variable = {
 			enter = function(_, p3, _, p4)
-				-- upvalues: T (copy)
+				-- upvalues: t (copy)
 				if p4.kind ~= "VariableDefinition" then
-					T[p3.name.value] = true
+					t[p3.name.value] = true
 				end
 				return nil
 			end
 		},
 		Field = {
 			enter = function(_, p3)
-				-- upvalues: Boolean (upval), p1 (copy), Array (upval), List (copy), Callback2 (upval), List1 (copy), Remove (upval)
+				-- upvalues: Boolean (upval), p1 (copy), Array (upval), List (copy), Callback2 (upval), List1 (copy), REMOVE (upval)
 				if not Boolean.toJSBoolean(p1) or not Boolean.toJSBoolean(p3.directives) or not Array.some(p1, function(p4)
 					return p4.remove
 				end) or not p3.directives or not Array.some(p3.directives, function(p4)
@@ -121,55 +118,55 @@ local function removeDirectivesFromDocument(p1, p2)
 						table.insert(List1, { name = p4.name.value })
 					end)
 				end
-				return Remove
+				return REMOVE
 			end
 		},
 		FragmentSpread = {
 			enter = function(_, p3)
-				-- upvalues: T1 (copy)
-				T1[p3.name.value] = true
+				-- upvalues: t1 (copy)
+				t1[p3.name.value] = true
 			end
 		},
 		Directive = {
 			enter = function(_, p3)
-				-- upvalues: Boolean (upval), p1 (copy), Array (upval), Remove (upval)
+				-- upvalues: Boolean (upval), p1 (copy), Array (upval), REMOVE (upval)
 				return if Boolean.toJSBoolean((function(p4)
 					-- upvalues: Array (upval), p1 (copy), Boolean (upval)
 					return Array.some(p1, function(p5)
 						-- upvalues: Boolean (upval), p4 (copy)
 						return Boolean.toJSBoolean(p5.name) and p5.name == p4.name.value or Boolean.toJSBoolean(p5.test) and p5:test(p4)
 					end)
-				end)(p3)) then Remove else nil
+				end)(p3)) then REMOVE else nil
 			end
 		}
 	})
 	local OperationDefinition = GetOperationDefinitionFunction(VisitResult) or GetFragmentDefinitionFunction(VisitResult)
-	local T2 = {}
+	local t2 = {}
 	Array.forEach(GetFragmentDefinitionsFunction(VisitResult), function(p3)
-		-- upvalues: T2 (copy)
-		T2[p3.name.value] = p3
+		-- upvalues: t2 (copy)
+		t2[p3.name.value] = p3
 	end)
-	local VisitResult1 = if Array.every(OperationDefinition.selectionSet.selections, function(FieldInfo)
-		-- upvalues: isEmpty (upval), T2 (copy)
-		return FieldInfo.kind == "FragmentSpread" and isEmpty(T2[FieldInfo.name.value], T2)
+	local VisitResult1 = if Array.every(OperationDefinition.selectionSet.selections, function(p3)
+		-- upvalues: isEmpty (upval), t2 (copy)
+		return p3.kind == "FragmentSpread" and isEmpty(t2[p3.name.value], t2)
 	end, nil) then nil else VisitResult
 	
 	if Boolean.toJSBoolean(VisitResult1) and Boolean.toJSBoolean(#FilterInPlaceFunction(List, function(p3): boolean
-		-- upvalues: Boolean (upval), T (copy)
-		return not not Boolean.toJSBoolean(p3.name) and not T[p3.name]
+		-- upvalues: Boolean (upval), t (copy)
+		return not not Boolean.toJSBoolean(p3.name) and not t[p3.name]
 	end)) then
 		VisitResult1 = Callback(List, VisitResult1)
 	end
 	if Boolean.toJSBoolean(VisitResult1) and Boolean.toJSBoolean(#FilterInPlaceFunction(List1, function(p3): boolean
-		-- upvalues: Boolean (upval), T1 (copy)
-		return not not Boolean.toJSBoolean(p3.name) and not T1[p3.name]
+		-- upvalues: Boolean (upval), t1 (copy)
+		return not not Boolean.toJSBoolean(p3.name) and not t1[p3.name]
 	end)) then
 		VisitResult1 = Callback1(List1, VisitResult1)
 	end
 	return VisitResult1
 end
 
-local Methods = {
+local config1 = {
 	test = function(_, p1): boolean
 		-- upvalues: Boolean (copy), Array (copy), Invariant (copy)
 		local IsConnection = p1.name.value == "connection"
@@ -183,7 +180,7 @@ local Methods = {
 	end
 }
 
-local function hasDirectivesInSelectionSet(p1, p2, p3: boolean)
+local _ = function(p1, p2, p3: boolean)
 	-- upvalues: Array (copy), HasDirectivesInSelection (ref)
 	if p3 == nil then
 		p3 = true
@@ -232,7 +229,7 @@ HasDirectivesInSelection = function(p1, p2, p3: boolean)
 	return SomeResult
 end
 
-local function getArgumentMatcher(p1)
+local _ = function(p1)
 	-- upvalues: Array (copy)
 	return function(p2)
 		-- upvalues: Array (upval), p1 (copy)
@@ -244,7 +241,7 @@ local function getArgumentMatcher(p1)
 end
 
 Callback = function(p1, p2)
-	-- upvalues: Array (copy), VisitFunction (copy), Object (copy), Remove (copy), Boolean (copy), GetOperationDefinitionFunction (copy), GetFragmentDefinitionFunction (copy), GetFragmentDefinitionsFunction (copy), isEmpty (copy)
+	-- upvalues: Array (copy), VisitFunction (copy), Object (copy), REMOVE (copy), Boolean (copy), GetOperationDefinitionFunction (copy), GetFragmentDefinitionFunction (copy), GetFragmentDefinitionsFunction (copy), isEmpty (copy)
 	local function v38(p3)
 		-- upvalues: Array (upval), p1 (copy)
 		return Array.some(p1, function(p4)
@@ -270,7 +267,7 @@ Callback = function(p1, p2)
 		},
 		Field = {
 			enter = function(_, p3)
-				-- upvalues: Array (upval), p1 (copy), v38 (copy), Remove (upval)
+				-- upvalues: Array (upval), p1 (copy), v38 (copy), REMOVE (upval)
 				if Array.some(p1, function(p4)
 					return p4.remove
 				end) then
@@ -285,7 +282,7 @@ Callback = function(p1, p2)
 						end)
 					end
 					if Count == 1 then
-						return Remove
+						return REMOVE
 					end
 				end
 				return nil
@@ -293,32 +290,32 @@ Callback = function(p1, p2)
 		},
 		Argument = {
 			enter = function(_, p3)
-				-- upvalues: Boolean (upval), v38 (copy), Remove (upval)
-				return if Boolean.toJSBoolean(v38(p3)) then Remove else nil
+				-- upvalues: Boolean (upval), v38 (copy), REMOVE (upval)
+				return if Boolean.toJSBoolean(v38(p3)) then REMOVE else nil
 			end
 		}
 	})
 	local OperationDefinition = GetOperationDefinitionFunction(VisitResult) or GetFragmentDefinitionFunction(VisitResult)
-	local T = {}
+	local t = {}
 	Array.forEach(GetFragmentDefinitionsFunction(VisitResult), function(p3)
-		-- upvalues: T (copy)
-		T[p3.name.value] = p3
+		-- upvalues: t (copy)
+		t[p3.name.value] = p3
 	end)
 	
-	return if Array.every(OperationDefinition.selectionSet.selections, function(FieldInfo)
-		-- upvalues: isEmpty (upval), T (copy)
-		return FieldInfo.kind == "FragmentSpread" and isEmpty(T[FieldInfo.name.value], T)
+	return if Array.every(OperationDefinition.selectionSet.selections, function(p3)
+		-- upvalues: isEmpty (upval), t (copy)
+		return p3.kind == "FragmentSpread" and isEmpty(t[p3.name.value], t)
 	end, nil) then nil else VisitResult
 end
 
 Callback1 = function(p1, p2)
-	-- upvalues: Array (copy), Remove (copy), VisitFunction (copy), GetOperationDefinitionFunction (copy), GetFragmentDefinitionFunction (copy), GetFragmentDefinitionsFunction (copy), isEmpty (copy)
+	-- upvalues: Array (copy), REMOVE (copy), VisitFunction (copy), GetOperationDefinitionFunction (copy), GetFragmentDefinitionFunction (copy), GetFragmentDefinitionsFunction (copy), isEmpty (copy)
 	local function enter(_, p3)
-		-- upvalues: Array (upval), p1 (copy), Remove (upval)
+		-- upvalues: Array (upval), p1 (copy), REMOVE (upval)
 		return if Array.some(p1, function(p4): boolean
 			-- upvalues: p3 (copy)
 			return p4.name == p3.name.value
-		end) then Remove else nil
+		end) then REMOVE else nil
 	end
 	
 	local VisitResult = VisitFunction(p2, {
@@ -326,15 +323,15 @@ Callback1 = function(p1, p2)
 		FragmentDefinition = { enter = enter }
 	})
 	local OperationDefinition = GetOperationDefinitionFunction(VisitResult) or GetFragmentDefinitionFunction(VisitResult)
-	local T = {}
+	local t = {}
 	Array.forEach(GetFragmentDefinitionsFunction(VisitResult), function(p3)
-		-- upvalues: T (copy)
-		T[p3.name.value] = p3
+		-- upvalues: t (copy)
+		t[p3.name.value] = p3
 	end)
 	
-	return if Array.every(OperationDefinition.selectionSet.selections, function(FieldInfo)
-		-- upvalues: isEmpty (upval), T (copy)
-		return FieldInfo.kind == "FragmentSpread" and isEmpty(T[FieldInfo.name.value], T)
+	return if Array.every(OperationDefinition.selectionSet.selections, function(p3)
+		-- upvalues: isEmpty (upval), t (copy)
+		return p3.kind == "FragmentSpread" and isEmpty(t[p3.name.value], t)
 	end, nil) then nil else VisitResult
 end
 
@@ -363,11 +360,11 @@ return {
 	removeDirectivesFromDocument = removeDirectivesFromDocument,
 	addTypenameToDocument = Object.assign(setmetatable({}, {
 		__call = function(_, p1)
-			-- upvalues: VisitFunction (copy), CheckDocumentFunction (copy), Boolean (copy), Array (copy), IsFieldFunction (copy), String (copy), Object (copy), FieldInfo (copy)
+			-- upvalues: VisitFunction (copy), CheckDocumentFunction (copy), Boolean (copy), Array (copy), IsFieldFunction (copy), String (copy), Object (copy), config (copy)
 			return VisitFunction(CheckDocumentFunction(p1), {
 				SelectionSet = {
 					enter = function(_, p2, _, p3)
-						-- upvalues: Boolean (upval), Array (upval), IsFieldFunction (upval), String (upval), Object (upval), FieldInfo (upval)
+						-- upvalues: Boolean (upval), Array (upval), IsFieldFunction (upval), String (upval), Object (upval), config (upval)
 						if Boolean.toJSBoolean(p3) and p3.kind == "OperationDefinition" then return end
 						local Selections = p2.selections
 						
@@ -379,20 +376,20 @@ return {
 						if IsFieldFunction(p3) and Boolean.toJSBoolean(p3.directives) and Boolean.toJSBoolean(Array.some(p3.directives, function(p4): boolean
 							return p4.name.value == "export"
 						end)) then return end
-						return Object.assign({}, p2, { selections = Array.concat({}, Selections, { FieldInfo }) })
+						return Object.assign({}, p2, { selections = Array.concat({}, Selections, { config }) })
 					end
 				}
 			})
 		end
 	}), {
-		added = function(_, FieldInfo1): boolean
-			-- upvalues: FieldInfo (copy)
-			return FieldInfo1 == FieldInfo
+		added = function(_, p1): boolean
+			-- upvalues: config (copy)
+			return p1 == config
 		end
 	}),
 	removeConnectionDirectiveFromDocument = function(p1)
-		-- upvalues: removeDirectivesFromDocument (copy), Methods (copy), CheckDocumentFunction (copy)
-		return (removeDirectivesFromDocument({ Methods }, CheckDocumentFunction(p1)))
+		-- upvalues: removeDirectivesFromDocument (copy), config1 (copy), CheckDocumentFunction (copy)
+		return (removeDirectivesFromDocument({ config1 }, CheckDocumentFunction(p1)))
 	end,
 	removeArgumentsFromDocument = Callback,
 	removeFragmentSpreadFromDocument = Callback1,
@@ -408,7 +405,7 @@ return {
 		})
 	end,
 	removeClientSetsFromDocument = function(p1)
-		-- upvalues: CheckDocumentFunction (copy), removeDirectivesFromDocument (copy), Boolean (copy), VisitFunction (copy), Array (copy), IsFieldFunction (copy), Remove (copy)
+		-- upvalues: CheckDocumentFunction (copy), removeDirectivesFromDocument (copy), Boolean (copy), VisitFunction (copy), Array (copy), IsFieldFunction (copy), REMOVE (copy)
 		CheckDocumentFunction(p1)
 		local RemoveDirectivesFromDocumentResult = removeDirectivesFromDocument({
 			{
@@ -423,11 +420,11 @@ return {
 			RemoveDirectivesFromDocumentResult = VisitFunction(RemoveDirectivesFromDocumentResult, {
 				FragmentDefinition = {
 					enter = function(_, p2)
-						-- upvalues: Array (upval), IsFieldFunction (upval), Boolean (upval), Remove (upval)
+						-- upvalues: Array (upval), IsFieldFunction (upval), Boolean (upval), REMOVE (upval)
 						return if p2.selectionSet and Boolean.toJSBoolean((Array.every(p2.selectionSet.selections, function(p3): boolean
 							-- upvalues: IsFieldFunction (upval)
 							return IsFieldFunction(p3) and p3.name.value == "__typename"
-						end))) then Remove else nil
+						end))) then REMOVE else nil
 					end
 				}
 			})

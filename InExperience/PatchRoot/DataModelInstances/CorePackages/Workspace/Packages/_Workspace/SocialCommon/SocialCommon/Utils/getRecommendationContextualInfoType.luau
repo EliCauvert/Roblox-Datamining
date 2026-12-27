@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local SocialCommon = script:FindFirstAncestor("SocialCommon")
+﻿local SocialCommon = script:FindFirstAncestor("SocialCommon")
 local RecommendationContextTypeModule = require(SocialCommon.Enums.RecommendationContextType)
 local ContextualInfoTypesModule = require(SocialCommon.Enums.ContextualInfoTypes)
 local FFlagShowClassmatesOnPYMKModule = require(SocialCommon.Parent.SharedFlags.FFlagShowClassmatesOnPYMK)

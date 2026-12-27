@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -15,10 +12,6 @@ return function(p1)
 	-- upvalues: UseCreationFlowStringsModule (copy), ReactModule (copy), View (copy), Text (copy), RadioGroup (copy), Dialog (copy), FoundationModule (copy)
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
 	local Hype, Hype2 = ReactModule.useState("hype")
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), Hype (copy)
-		p1.onSelect(if p1.showTone then Hype else nil)
-	end, { p1.showTone, Hype, p1.onSelect })
 	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
@@ -72,7 +65,10 @@ return function(p1)
 				{
 					text = UseCreationFlowStringsModuleResult.GenerateTextCta,
 					variant = FoundationModule.Enums.ButtonVariant.Emphasis,
-					onActivated = UseResult
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: p1 (copy), Hype (copy)
+						p1.onSelect(if p1.showTone then Hype else nil)
+					end, { p1.showTone, Hype, p1.onSelect })
 				},
 				{
 					text = UseCreationFlowStringsModuleResult.GeneralCtaCancel,

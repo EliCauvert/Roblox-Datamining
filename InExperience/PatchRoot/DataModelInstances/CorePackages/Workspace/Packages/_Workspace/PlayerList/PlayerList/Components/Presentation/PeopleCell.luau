@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -11,7 +8,7 @@ local PlayerBadgeGroupModule = require(Parent.Components.Presentation.PlayerBadg
 
 return ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), Text (copy), PlayerBadgeGroupModule (copy), View (copy)
-	local Data = {
+	local config = {
 		NameText = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			Text = p1.displayName,
@@ -20,10 +17,10 @@ return ReactModule.memo(function(p1)
 	}
 	
 	if p1.player then
-		Data.Badge = ReactModule.createElement(PlayerBadgeGroupModule, { layoutOrder = 2, player = p1.player })
+		config.Badge = ReactModule.createElement(PlayerBadgeGroupModule, { layoutOrder = 2, player = p1.player })
 	end
 	return ReactModule.createElement(View, {
 		tag = "row align-x-left align-y-center fill size-0-full clip gap-medium",
 		LayoutOrder = p1.layoutOrder
-	}, Data)
+	}, config)
 end)

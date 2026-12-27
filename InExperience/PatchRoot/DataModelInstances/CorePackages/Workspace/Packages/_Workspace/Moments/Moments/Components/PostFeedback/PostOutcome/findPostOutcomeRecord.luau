@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local _ = require(script:FindFirstAncestor("Moments").Parent.DataHydration.MomentsStoreTypes)
+﻿local _ = require(script:FindFirstAncestor("Moments").Parent.DataHydration.MomentsStoreTypes)
 
 return function(List, CorrelationId)
 	local Flag = false
 	
-	for _, Value in List do
-		if Value.correlationId == CorrelationId then
-			return Value, true
-		elseif Value.correlationId ~= nil then
+	for _, value in List do
+		if value.correlationId == CorrelationId then
+			return value, true
+		elseif value.correlationId ~= nil then
 			Flag = true
 		end
 	end
@@ -21,13 +18,13 @@ return function(List, CorrelationId)
 	local v2 = nil
 	local Count1 = 0
 	
-	for _, Value in List do
-		if Value.status ~= "Moderated" then
-			if Value.publishedMoment == nil then
-				v1 = Value
+	for _, value1 in List do
+		if value1.status ~= "Moderated" then
+			if value1.publishedMoment == nil then
+				v1 = value1
 				Count += 1
 			else
-				v2 = Value
+				v2 = value1
 				Count1 += 1
 			end
 		end

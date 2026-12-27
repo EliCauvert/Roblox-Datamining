@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local HeaderFrameHeight = ConstantsModule.NetworkFormatting.HeaderFrameHeight
 local EntryFrameHeight = ConstantsModule.NetworkFormatting.EntryFrameHeight
@@ -24,6 +21,8 @@ function NetworkView.init(p1, p2)
 		-- upvalues: p2 (copy), p1 (copy)
 		if SortType == p2.targetNetworkData:getSortType() then
 			p1:setState({ reverseSort = not p1.state.reverseSort })
+			
+			return
 		else
 			p2.targetNetworkData:setSortType(SortType)
 			p1:setState({ reverseSort = false })

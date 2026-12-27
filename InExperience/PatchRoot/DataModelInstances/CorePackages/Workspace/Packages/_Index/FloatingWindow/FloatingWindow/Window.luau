@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local ReactRobloxModule = require(Parent1.ReactRoblox)
 local _ = require(Parent.Types)
 local UseWindowControllerModule = require(Parent.Hooks.useWindowController)
-local Config = { bottom = 0, left = 0, right = 0, top = 0 }
+local config = { bottom = 0, left = 0, right = 0, top = 0 }
 
 return function(p1)
-	-- upvalues: Config (copy), UseWindowControllerModule (copy), ReactModule (copy), ReactRobloxModule (copy)
-	local BoundsInsets = p1.boundsInsets or Config
+	-- upvalues: config (copy), UseWindowControllerModule (copy), ReactModule (copy), ReactRobloxModule (copy)
+	local BoundsInsets = p1.boundsInsets or config
 	local UseWindowControllerModuleResult = UseWindowControllerModule(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UIDragDetector = if p1.draggable == false then nil else ReactModule.createElement("UIDragDetector", {
@@ -23,7 +20,6 @@ return function(p1)
 		[ReactModule.Event.DragEnd] = UseWindowControllerModuleResult.onDragEnd,
 		[ReactModule.Event.DragStart] = UseWindowControllerModuleResult.onDragStart
 	})
-	local UIDragDetector1 = if UIDragDetector == nil or p1.dragInputTarget == nil then UIDragDetector else ReactRobloxModule.createPortal({ DragDetector = UIDragDetector }, p1.dragInputTarget)
 	
 	return ReactModule.createElement("ScreenGui", {
 		[ReactModule.Tag] = if p1.testId == nil then nil else `data-testid={p1.testId}-screen`,
@@ -54,7 +50,10 @@ return function(p1)
 				ref = UseWindowControllerModuleResult.windowRef,
 				Size = p1.size,
 				Visible = UseWindowControllerModuleResult.initialized
-			}, { DragDetector = UIDragDetector1, Content = p1.children })
+			}, {
+				DragDetector = if UIDragDetector == nil or p1.dragInputTarget == nil then UIDragDetector else ReactRobloxModule.createPortal({ DragDetector = UIDragDetector }, p1.dragInputTarget),
+				Content = p1.children
+			})
 		})
 	})
 end

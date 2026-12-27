@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local MarkdownModule = require(Parent.Markdown)
@@ -26,8 +23,8 @@ local ProgressShape = FoundationModule.Enums.ProgressShape
 local ProgressSize = FoundationModule.Enums.ProgressSize
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 
-local function colorToHex(Muted): string --[[ Line: 66 | Recovered 1 call inlined by the compiler ]]
-	return `#{Muted.Color3:ToHex()}`
+local function _(p1): string
+	return `#{p1.Color3:ToHex()}`
 end
 
 local function getBodyText(Body, Answers)
@@ -40,11 +37,11 @@ local function getBodyText(Body, Answers)
 	if Body ~= nil then
 		table.insert(List, EscapeRichTextModule(Body))
 	end
-	for _, Answer in Answers do
-		local List1 = { `<b>{EscapeRichTextModule(Answer.question)}</b>` }
+	for _, answer in Answers do
+		local List1 = { `<b>{EscapeRichTextModule(answer.question)}</b>` }
 		
-		for _, Answer1 in Answer.answers do
-			table.insert(List1, `<font transparency="0.3">{EscapeRichTextModule(Answer1)}</font>`)
+		for _, answer1 in answer.answers do
+			table.insert(List1, `<font transparency="0.3">{EscapeRichTextModule(answer1)}</font>`)
 		end
 		table.insert(List, table.concat(List1, "\n"))
 	end
@@ -52,7 +49,7 @@ local function getBodyText(Body, Answers)
 end
 
 return function(Frame)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), View (copy), Text (copy), MarkdownViewer (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), HeightRevealModule (copy), colorToHex (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), View (copy), Text (copy), MarkdownViewer (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), HeightRevealModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseBindingResult = ReactModule.useBinding(0)
 	local Size500 = UseTokensResult.Size.Size_500
@@ -112,7 +109,7 @@ return function(Frame)
 	local Text1: string = `<b>{EscapeRichTextModule(Match or Frame.title)}</b>`
 	
 	if Match2 ~= nil and Match2 ~= "" then
-		Text1 ..= ` <font color="{colorToHex(UseTokensResult.Color.Content.Muted)}">{EscapeRichTextModule(Match2)}</font>`
+		Text1 ..= ` <font color="{`#{UseTokensResult.Color.Content.Muted.Color3:ToHex()}`}">{EscapeRichTextModule(Match2)}</font>`
 	end
 	local Element = if FFlagBuildExperienceStepTextAnimationModule or IsIsExpanded and (BodyText ~= nil or Markdown ~= nil) then ReactModule.createElement(View, {
 		LayoutOrder = 2,

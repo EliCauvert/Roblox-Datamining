@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local ReactModule = require(Parent.React)
@@ -40,29 +37,27 @@ return function(Callback)
 			GuiService.SelectedCoreObject = UseStateResult1
 		end
 	end, { UseStateResult1, IsUseLastInputResultMatch })
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseRefResult1 (copy)
-		return {
-			onDescendantFocusChanged = nil,
-			getTargets = function()
-				-- upvalues: UseRefResult1 (upval)
-				local Current = UseRefResult1.current
-				
-				return if Current then { Current } else {}
-			end
-		}
-	end, {})
-	local UseResult2 = ReactModule.useCallback(function(Gui)
-		-- upvalues: UseStateResult2 (copy), UseBackButtonBindingResult (copy)
-		local Gui1 = if Gui and Gui:IsA("GuiObject") then Gui else nil
-		UseStateResult2(Gui1)
-		UseBackButtonBindingResult(Gui1)
-	end, { UseBackButtonBindingResult })
 	
 	return {
 		chipRef = UseRefResult,
 		closeMenu = UseResult,
-		menuRef = ReactFocusNavigationModule.useContainerFocusBehavior(UseMemoResult, UseResult2),
+		menuRef = ReactFocusNavigationModule.useContainerFocusBehavior(ReactModule.useMemo(function()
+			-- upvalues: UseRefResult1 (copy)
+			return {
+				onDescendantFocusChanged = nil,
+				getTargets = function()
+					-- upvalues: UseRefResult1 (upval)
+					local Current = UseRefResult1.current
+					
+					return if Current then { Current } else {}
+				end
+			}
+		end, {}), (ReactModule.useCallback(function(Gui)
+			-- upvalues: UseStateResult2 (copy), UseBackButtonBindingResult (copy)
+			local Gui1 = if Gui and Gui:IsA("GuiObject") then Gui else nil
+			UseStateResult2(Gui1)
+			UseBackButtonBindingResult(Gui1)
+		end, { UseBackButtonBindingResult }))),
 		setFocusedItemRef = UseResult1
 	}
 end

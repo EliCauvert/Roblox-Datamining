@@ -1,14 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
-local UIBloxModule = require(Parent.UIBlox)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local DataHydrationModule = require(Parent.DataHydration)
-local Images = UIBloxModule.App.ImageSet.Images
-local AppPage = RobloxAppEnumsModule.AppPage
+local Images = require(Parent.UIBlox).App.ImageSet.Images
+local AppPage = require(Parent.RobloxAppEnums).AppPage
 local Sources = require(Parent.SocialLuaAnalytics).Analytics.Enums.Sources
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local RefreshProfilePlatformActionInfoModule = require(ProfilePlatform.Networking.refreshProfilePlatformActionInfo)

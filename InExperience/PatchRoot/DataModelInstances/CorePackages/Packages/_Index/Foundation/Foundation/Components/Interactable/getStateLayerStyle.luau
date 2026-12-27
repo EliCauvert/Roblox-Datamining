@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Providers.Style.Tokens)
 local _ = require(Foundation.Components.Types)
 local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
@@ -19,7 +16,5 @@ function stateLayerModeToTokenNamespace(Dark)
 end
 
 return function(p1, p2, p3)
-	local GuiStateToStateLayerResult = guiStateToStateLayer(p3)
-	
-	return p1[stateLayerModeToTokenNamespace(p2)].State[GuiStateToStateLayerResult]
+	return p1[stateLayerModeToTokenNamespace(p2)].State[guiStateToStateLayer(p3)]
 end

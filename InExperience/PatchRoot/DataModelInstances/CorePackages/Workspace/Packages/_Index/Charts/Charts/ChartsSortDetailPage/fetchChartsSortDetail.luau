@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Charts = script:FindFirstAncestor("Charts")
+﻿local Charts = script:FindFirstAncestor("Charts")
 local Parent = Charts.Parent
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local SduiResponseType = SduiSharedUtilitiesModule.SduiResponseType
@@ -19,12 +16,12 @@ local GetChartsSortDetailPageKeyModule = require(Charts.ChartsSortDetailPage.get
 local BuildChartsSortDetailRequestModule = require(Charts.ChartsSortDetailPage.buildChartsSortDetailRequest)
 local FFlagSduiChartsSortDetailGenreFilter = require(Parent.SharedFlags).FFlagSduiChartsSortDetailGenreFilter
 
-local function getInheritedFilterSelections()
+local function _()
 	-- upvalues: GetSduiClientPageScopeFunction (copy), ChartsConstantsModule (copy), ChartsPageScopeFieldsModule (copy)
 	return GetSduiClientPageScopeFunction(ChartsConstantsModule.ConfigKey).get(ChartsPageScopeFieldsModule.FilterSelections)
 end
 
-local function extractNextContentPageToken(p1) --[[ Line: 34 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1)
 	local NextContentPageToken = p1 and p1.next_content_page_token
 	
 	return if NextContentPageToken and NextContentPageToken ~= "" then NextContentPageToken else nil
@@ -56,23 +53,29 @@ local function getFilterSelectionsWithGenre(ConfigKey)
 	end
 end
 
-local function resetStickyGenreIfStale(ConfigKey) --[[ Line: 81 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: GetSduiApiStoreFunction (copy), GetSduiClientPageScopeFunction (copy), ChartsSortDetailScopeFieldsModule (copy)
-	local _, Data2 = GetSduiApiStoreFunction().getData(ConfigKey)
+	local _, Data2 = GetSduiApiStoreFunction().getData(p1)
 	
 	if Data2 then
-		local SduiClientPageScope = GetSduiClientPageScopeFunction(ConfigKey)
+		local SduiClientPageScope = GetSduiClientPageScopeFunction(p1)
 		SduiClientPageScope.set(ChartsSortDetailScopeFieldsModule.DesiredGenre, nil)
 		SduiClientPageScope.set(ChartsSortDetailScopeFieldsModule.SafeGenre, nil)
 	end
 end
 
 return function(SortId, LoadTimer)
-	-- upvalues: GetSduiClientPageScopeFunction (copy), ChartsConstantsModule (copy), ChartsPageScopeFieldsModule (copy), GetChartsSortDetailPageKeyModule (copy), FFlagSduiChartsSortDetailGenreFilter (copy), GetSduiApiStoreFunction (copy), ChartsSortDetailScopeFieldsModule (copy), GetChartsSortDetailPostUrlModule (copy), Parent (copy), SduiCapabilities (copy), BuildChartsSortDetailRequestModule (copy), ChartsPageSessionModule (copy), getFilterSelectionsWithGenre (copy), GetSduiTemplateStoreFunction (copy), SduiResponseType (copy), SduiApiStorePostConfigContentType (copy), resetStickyGenreIfStale (copy), extractNextContentPageToken (copy)
+	-- upvalues: GetSduiClientPageScopeFunction (copy), ChartsConstantsModule (copy), ChartsPageScopeFieldsModule (copy), GetChartsSortDetailPageKeyModule (copy), FFlagSduiChartsSortDetailGenreFilter (copy), GetSduiApiStoreFunction (copy), ChartsSortDetailScopeFieldsModule (copy), GetChartsSortDetailPostUrlModule (copy), Parent (copy), SduiCapabilities (copy), BuildChartsSortDetailRequestModule (copy), ChartsPageSessionModule (copy), getFilterSelectionsWithGenre (copy), GetSduiTemplateStoreFunction (copy), SduiResponseType (copy), SduiApiStorePostConfigContentType (copy)
 	local ChartsSortDetailPageKeyModule = GetChartsSortDetailPageKeyModule(SortId, nil, (GetSduiClientPageScopeFunction(ChartsConstantsModule.ConfigKey).get(ChartsPageScopeFieldsModule.FilterSelections)))
 	
 	if FFlagSduiChartsSortDetailGenreFilter then
-		resetStickyGenreIfStale(ChartsSortDetailPageKeyModule)
+		local _, Data2 = GetSduiApiStoreFunction().getData(ChartsSortDetailPageKeyModule)
+		
+		if Data2 then
+			local SduiClientPageScope = GetSduiClientPageScopeFunction(ChartsSortDetailPageKeyModule)
+			SduiClientPageScope.set(ChartsSortDetailScopeFieldsModule.DesiredGenre, nil)
+			SduiClientPageScope.set(ChartsSortDetailScopeFieldsModule.SafeGenre, nil)
+		end
 	end
 	local ChartsSortDetailPostUrlModule = GetChartsSortDetailPostUrlModule()
 	local ChartsPage = require(Parent.ServiceContractsProto).apppageplatform.charts.charts_page
@@ -104,20 +107,18 @@ return function(SortId, LoadTimer)
 			body = buildBody(nil)
 		},
 		buildNextPageUrl = function(p1)
-			-- upvalues: ChartsSortDetailPostUrlModule (copy), extractNextContentPageToken (upval)
-			local ExtractNextContentPageTokenResult = extractNextContentPageToken(p1)
+			-- upvalues: ChartsSortDetailPostUrlModule (copy)
+			local NextContentPageToken = p1 and p1.next_content_page_token
+			local NextContentPageToken1 = if NextContentPageToken and NextContentPageToken ~= "" then NextContentPageToken else nil
 			
-			return if ExtractNextContentPageTokenResult then ChartsSortDetailPostUrlModule else nil
+			return if NextContentPageToken1 then ChartsSortDetailPostUrlModule else nil
 		end,
 		buildNextPagePostBody = function(p1)
-			-- upvalues: buildBody (copy), extractNextContentPageToken (upval)
-			local ExtractNextContentPageTokenResult = extractNextContentPageToken(p1)
+			-- upvalues: buildBody (copy)
+			local NextContentPageToken = p1 and p1.next_content_page_token
+			local NextContentPageToken1 = if NextContentPageToken and NextContentPageToken ~= "" then NextContentPageToken else nil
 			
-			if ExtractNextContentPageTokenResult then
-				return buildBody(ExtractNextContentPageTokenResult)
-			else
-				return nil
-			end
+			return if NextContentPageToken1 then buildBody(NextContentPageToken1) else nil
 		end,
 		buildRefreshUrl = function()
 			-- upvalues: ChartsSortDetailPostUrlModule (copy)

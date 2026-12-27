@@ -1,52 +1,46 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
 local GraphQLError = require(Parent.error.GraphQLError).GraphQLError
-local Language = Parent.language
 local Jsutils = Parent.jsutils
 local DidYouMeanFunction = require(Jsutils.didYouMean).didYouMean
 local SuggestionListFunction = require(Jsutils.suggestionList).suggestionList
-local Kind = require(Language.kinds).Kind
+local Kind = require(Parent.language.kinds).Kind
 local SpecifiedDirectives = require(Parent.type.directives).specifiedDirectives
-local Module = {}
+local KnownArgumentNamesRuleModule = {}
 
-function Module.KnownArgumentNamesRule(p1)
-	-- upvalues: Object (copy), Module (copy), Array (copy), SuggestionListFunction (copy), GraphQLError (copy), DidYouMeanFunction (copy)
-	return Object.assign({}, Module.KnownArgumentNamesOnDirectivesRule(p1), {
+function KnownArgumentNamesRuleModule.KnownArgumentNamesRule(p1)
+	-- upvalues: Object (copy), KnownArgumentNamesRuleModule (copy), Array (copy), SuggestionListFunction (copy), GraphQLError (copy), DidYouMeanFunction (copy)
+	return Object.assign({}, KnownArgumentNamesRuleModule.KnownArgumentNamesOnDirectivesRule(p1), {
 		Argument = function(_, p2)
 			-- upvalues: p1 (copy), Array (upval), SuggestionListFunction (upval), GraphQLError (upval), DidYouMeanFunction (upval)
-			local Argument = p1:getArgument()
 			local FieldDef = p1:getFieldDef()
 			local ParentType = p1:getParentType()
 			
-			if not Argument and FieldDef and ParentType then
+			if not p1:getArgument() and FieldDef and ParentType then
 				local Value = p2.name.value
-				local SuggestionListResult = SuggestionListFunction(Value, (Array.map(FieldDef.args, function(p3)
+				p1:reportError(GraphQLError.new(("Unknown argument \"%s\" on field \"%s.%s\"."):format(Value, ParentType.name, FieldDef.name) .. DidYouMeanFunction((SuggestionListFunction(Value, (Array.map(FieldDef.args, function(p3)
 					return p3.name
-				end)))
-				p1:reportError(GraphQLError.new(("Unknown argument \"%s\" on field \"%s.%s\"."):format(Value, ParentType.name, FieldDef.name) .. DidYouMeanFunction(SuggestionListResult), p2))
+				end))))), p2))
 			end
 		end
 	})
 end
 
-function Module.KnownArgumentNamesOnDirectivesRule(p1)
+function KnownArgumentNamesRuleModule.KnownArgumentNamesOnDirectivesRule(p1)
 	-- upvalues: SpecifiedDirectives (copy), Array (copy), Kind (copy), SuggestionListFunction (copy), GraphQLError (copy), DidYouMeanFunction (copy)
 	local MapResults = {}
 	local Schema = p1:getSchema()
-	
-	for _, Value in ipairs(if Schema then Schema:getDirectives() else SpecifiedDirectives) do
-		MapResults[Value.name] = Array.map(Value.args, function(p2)
+	local Directives = if Schema then Schema:getDirectives() else SpecifiedDirectives
+	for _, directive in ipairs(Directives) do
+		MapResults[directive.name] = Array.map(directive.args, function(p2)
 			return p2.name
 		end)
 	end
-	for _, Definition in ipairs(p1:getDocument().definitions) do
-		if Definition.kind == Kind.DIRECTIVE_DEFINITION then
-			MapResults[Definition.name.value] = Array.map(Definition.arguments or {}, function(p2)
+	for _, definition in ipairs(p1:getDocument().definitions) do
+		if definition.kind == Kind.DIRECTIVE_DEFINITION then
+			MapResults[definition.name.value] = Array.map(definition.arguments or {}, function(p2)
 				return p2.name.value
 			end)
 		end
@@ -58,11 +52,11 @@ function Module.KnownArgumentNamesOnDirectivesRule(p1)
 			local MapResult = MapResults[Value]
 			
 			if p2.arguments and MapResult then
-				for _, Argument in ipairs(p2.arguments) do
-					local Value1 = Argument.name.value
+				for _, argument in ipairs(p2.arguments) do
+					local Value1 = argument.name.value
 					
 					if Array.indexOf(MapResult, Value1) == -1 then
-						p1:reportError(GraphQLError.new(("Unknown argument \"%s\" on directive \"@%s\"."):format(Value1, Value) .. DidYouMeanFunction((SuggestionListFunction(Value1, MapResult))), Argument))
+						p1:reportError(GraphQLError.new(("Unknown argument \"%s\" on directive \"@%s\"."):format(Value1, Value) .. DidYouMeanFunction((SuggestionListFunction(Value1, MapResult))), argument))
 					end
 				end
 			end
@@ -71,4 +65,4 @@ function Module.KnownArgumentNamesOnDirectivesRule(p1)
 	}
 end
 
-return Module
+return KnownArgumentNamesRuleModule

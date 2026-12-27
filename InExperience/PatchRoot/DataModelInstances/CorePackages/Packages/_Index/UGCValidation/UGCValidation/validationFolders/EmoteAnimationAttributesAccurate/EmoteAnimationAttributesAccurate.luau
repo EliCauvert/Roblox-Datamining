@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local PublishService = game:GetService("PublishService")
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
@@ -11,8 +8,8 @@ game:DefineFastFlag("UGCValidateEmoteAttributes", false)
 local EmoteIsUGCAttributeName = ConstantsModule.EmoteIsUGCAttributeName
 local EmoteMaxPartTranslationAttributeName = ConstantsModule.EmoteMaxPartTranslationAttributeName
 
-local function toFiniteNumber(Attribute: number) --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
-	return if typeof(Attribute) == "number" and Attribute > -math.huge and Attribute < math.huge then Attribute else nil
+local function _(p1: number)
+	return if typeof(p1) == "number" and p1 > -1e999 and p1 < 1e999 then p1 else nil
 end
 
 return {
@@ -25,35 +22,35 @@ return {
 	expectedFailures = {},
 	prereqTests = {},
 	run = function(p1, p2)
-		-- upvalues: EmoteIsUGCAttributeName (copy), ErrorSourceStringsModule (copy), EmoteMaxPartTranslationAttributeName (copy), PublishService (copy), toFiniteNumber (copy)
-		local FiniteNumber1 = nil
-		local FiniteNumber = nil
-		for _, CurveAnimation in p2.curveAnimations do
-			if CurveAnimation:GetAttribute(EmoteIsUGCAttributeName) ~= true then
+		-- upvalues: EmoteIsUGCAttributeName (copy), ErrorSourceStringsModule (copy), EmoteMaxPartTranslationAttributeName (copy), PublishService (copy)
+		local Attribute2 = nil
+		local Attribute1 = nil
+		for _, curveAnimation in p2.curveAnimations do
+			if curveAnimation:GetAttribute(EmoteIsUGCAttributeName) ~= true then
 				p1:fail(ErrorSourceStringsModule.Keys.EmoteAnimation_InvalidUGCAttribute)
 				break
 			end
-			local Attribute: number = CurveAnimation:GetAttribute(EmoteMaxPartTranslationAttributeName)
-			FiniteNumber = toFiniteNumber(Attribute)
+			local Attribute: number = curveAnimation:GetAttribute(EmoteMaxPartTranslationAttributeName)
+			Attribute1 = if typeof(Attribute) == "number" and Attribute > -1e999 and Attribute < 1e999 then Attribute else nil
 			
-			if FiniteNumber == nil then
+			if Attribute1 == nil then
 				p1:fail(ErrorSourceStringsModule.Keys.EmoteAnimation_InvalidMaxPartTranslationAttribute)
 				break
 			end
-			local CurveAnimationClone = CurveAnimation:Clone()
+			local CurveAnimationClone = curveAnimation:Clone()
 			PublishService:TagEmoteAnimation(CurveAnimationClone)
-			local Attribute1: number = CurveAnimationClone:GetAttribute(EmoteMaxPartTranslationAttributeName)
-			FiniteNumber1 = toFiniteNumber(Attribute1)
+			local Attribute3: number = CurveAnimationClone:GetAttribute(EmoteMaxPartTranslationAttributeName)
+			Attribute2 = if typeof(Attribute3) == "number" and Attribute3 > -1e999 and Attribute3 < 1e999 then Attribute3 else nil
 			CurveAnimationClone:Destroy()
 			
-			if FiniteNumber1 == nil then
+			if Attribute2 == nil then
 				p1:fail(ErrorSourceStringsModule.Keys.EmoteAnimation_MaxPartTranslationCalcFailed)
 				break
 			end
-			if math.abs(FiniteNumber - FiniteNumber1) > 0.00001 then
+			if math.abs(Attribute1 - Attribute2) > 0.00001 then
 				p1:fail(ErrorSourceStringsModule.Keys.EmoteAnimation_MaxPartTranslationMismatch, {
-					taggedTranslation = tostring(FiniteNumber),
-					calculatedTranslation = tostring(FiniteNumber1)
+					taggedTranslation = tostring(Attribute1),
+					calculatedTranslation = tostring(Attribute2)
 				})
 				break
 			end

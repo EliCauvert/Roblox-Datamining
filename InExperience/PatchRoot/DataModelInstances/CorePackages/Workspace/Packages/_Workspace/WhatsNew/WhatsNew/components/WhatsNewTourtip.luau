@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local WhatsNew = script:FindFirstAncestor("WhatsNew")
+﻿local WhatsNew = script:FindFirstAncestor("WhatsNew")
 local Parent = WhatsNew.Parent
 local EnumsModule = require(WhatsNew.Enums)
 local FoundationModule = require(Parent.Foundation)
@@ -17,12 +14,12 @@ local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
-local function isRectReady(AbsoluteSize): boolean --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
-	return AbsoluteSize.X > 0 and AbsoluteSize.Y > 0
+local function _(Vector): boolean
+	return Vector.X > 0 and Vector.Y > 0
 end
 
 return ReactModule.memo(function()
-	-- upvalues: GetWhatsNewStoreModule (copy), UseWhatsNewRuntimeStateModule (copy), EnumsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), WhatsNewTelemetryModule (copy), ButtonVariant (copy), View (copy), EducationalTooltip (copy), PopoverSide (copy), PopoverAlign (copy), isRectReady (copy)
+	-- upvalues: GetWhatsNewStoreModule (copy), UseWhatsNewRuntimeStateModule (copy), EnumsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), WhatsNewTelemetryModule (copy), ButtonVariant (copy), View (copy), EducationalTooltip (copy), PopoverSide (copy), PopoverAlign (copy)
 	local WhatsNewStoreModule = GetWhatsNewStoreModule()
 	local UseWhatsNewRuntimeStateModuleResult = UseWhatsNewRuntimeStateModule()
 	local CurrentEntry = UseWhatsNewRuntimeStateModuleResult.currentEntry
@@ -41,11 +38,11 @@ return ReactModule.memo(function()
 	local IsNewGlobalStepIndexAbove: boolean = HasGlobalStepIndex and NewGlobalStepIndex >= GlobalTotalSteps
 	local AnchorRef = if HasGlobalStepIndex and CurrentEntry ~= nil then WhatsNewStoreModule.getAnchorRef(CurrentEntry.anchorId) else nil
 	UseRefResult1.current = AnchorRef
-	local Enabled = false
+	local IsYAbove = false
 	
 	if AnchorRef ~= nil then
 		local AbsoluteSize = AnchorRef.AbsoluteSize
-		Enabled = isRectReady(AbsoluteSize)
+		IsYAbove = AbsoluteSize.X > 0 and AbsoluteSize.Y > 0
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: HasGlobalStepIndex (copy), CurrentEntry (copy), UseRefResult (copy), WhatsNewTelemetryModule (upval), WhatsNewStoreModule (copy)
@@ -57,46 +54,54 @@ return ReactModule.memo(function()
 		if UseRefResult.current ~= CurrentEntry.id then
 			UseRefResult.current = CurrentEntry.id
 			WhatsNewTelemetryModule.logTourtipInteraction(WhatsNewTelemetryModule.InteractionType.IMPRESSION, CurrentEntry.id, nil, WhatsNewStoreModule.getRuntimeState())
+			
+			return
 		end
 	end, { HasGlobalStepIndex, CurrentEntry, WhatsNewStoreModule })
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: CurrentEntry (copy), WhatsNewStoreModule (copy)
 		if CurrentEntry ~= nil then
 			WhatsNewStoreModule.next()
+			
+			return
 		end
 	end, { WhatsNewStoreModule, CurrentEntry })
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: CurrentEntry (copy), WhatsNewStoreModule (copy)
 		if CurrentEntry ~= nil then
 			WhatsNewStoreModule.back()
+			
+			return
 		end
 	end, { WhatsNewStoreModule, CurrentEntry })
 	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: CurrentEntry (copy), WhatsNewStoreModule (copy)
 		if CurrentEntry ~= nil then
 			WhatsNewStoreModule.completeTour({ earlyDismiss = true })
+			
+			return
 		end
 	end, { WhatsNewStoreModule, CurrentEntry })
 	
 	if not HasGlobalStepIndex or CurrentEntry == nil or GlobalStepIndex == nil then
 		return nil
 	end
-	if AnchorRef == nil or not Enabled then
+	if AnchorRef == nil or not IsYAbove then
 		return nil
 	end
 	local IsGlobalTotalStepsAbove = GlobalTotalSteps > 1
-	local Actions = {}
+	local List = {}
 	local Steps = nil
 	
 	if IsGlobalTotalStepsAbove then
-		table.insert(Actions, {
+		table.insert(List, {
 			testId = "whats-new-tourtip--action-1",
 			isDisabled = IsGlobalStepIndexMatch,
 			text = UseLocalizationResult.back,
 			variant = ButtonVariant.Standard,
 			onActivated = UseResult1
 		})
-		table.insert(Actions, {
+		table.insert(List, {
 			testId = "whats-new-tourtip--action-2",
 			text = if IsNewGlobalStepIndexAbove then UseLocalizationResult.done else UseLocalizationResult.next,
 			variant = ButtonVariant.Emphasis,
@@ -121,7 +126,7 @@ return ReactModule.memo(function()
 			showSteps = IsGlobalTotalStepsAbove,
 			steps = Steps,
 			onClose = UseResult2,
-			actions = Actions
+			actions = List
 		})
 	})
 end)

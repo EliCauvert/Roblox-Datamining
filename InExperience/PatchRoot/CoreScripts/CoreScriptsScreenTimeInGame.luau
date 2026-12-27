@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local CorePackages = game:GetService("CorePackages")
 local RobloxGui = game:GetService("CoreGui").RobloxGui
 local NotificationService = game:GetService("NotificationService")
@@ -11,9 +8,8 @@ local HttpRequests = ScreenTimeModule.HttpRequests
 local Constants = ScreenTimeModule.Constants
 local GetFFlagScreenTimeSignalRFunction = ScreenTimeModule.GetFFlagScreenTimeSignalR
 local Logging = require(CorePackages.Workspace.Packages.AppCommonLib).Logging
-local ErrorPromptModule = require(RobloxGui.Modules.ErrorPrompt)
 
-local function leaveGame() --[[ Line: 16 | Recovered 3 calls inlined by the compiler ]]
+local function _()
 	-- upvalues: GuiService (copy)
 	GuiService.SelectedCoreObject = nil
 	game:Shutdown()
@@ -22,27 +18,28 @@ end
 local NewResult = HttpRequests:new(HttpService)
 local Connection = nil
 
-local function disconnectAndLeaveGame() --[[ Line: 32 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: Connection (ref), GuiService (copy), leaveGame (copy)
+local _ = function()
+	-- upvalues: Connection (ref), GuiService (copy)
 	if Connection then
 		Connection:Disconnect()
 		Connection = nil
 	end
-	leaveGame()
+	GuiService.SelectedCoreObject = nil
+	game:Shutdown()
 end
 
-local Data = {
+local config = {
 	displaying = nil,
 	displayMessageCallback = nil,
 	pendingResolveMessage = {},
 	resolvedMessage = {},
 	update = function(p1, List)
-		for _, Value in pairs(List) do
+		for _, value in pairs(List) do
 			table.insert(p1.pendingResolveMessage, {
-				id = Value.serialId,
-				instructionName = Value.instructionName,
-				message = Value.message,
-				type = Value.type
+				id = value.serialId,
+				instructionName = value.instructionName,
+				message = value.message,
+				type = value.type
 			})
 		end
 		p1:processNext()
@@ -71,32 +68,32 @@ local Data = {
 		p2:processNext()
 	end
 }
-local Default = ErrorPromptModule.new("Default", {
+local Default = require(RobloxGui.Modules.ErrorPrompt).new("Default", {
 	MessageTextScaled = true,
 	HideErrorCode = true,
 	MenuIsOpenKey = "ScreenTimePrompt"
 })
 Default:setParent(RobloxGui)
-local List = {
+local list = {
 	{
 		Text = "OK",
 		LocalizationKey = "InGame.CommonUI.Button.Ok",
 		LayoutOrder = 1,
 		Primary = true,
 		Callback = function()
-			-- upvalues: Default (copy), Data (copy)
+			-- upvalues: Default (copy), config (copy)
 			Default:_close()
-			Data:resolve()
+			config:resolve()
 		end
 	}
 }
 
-function Data.displayMessageCallback(Message)
+function config.displayMessageCallback(Message)
 	-- upvalues: Default (copy)
 	Default:_open(Message)
 end
 
-Default:updateButtons(List)
+Default:updateButtons(list)
 Default:setErrorTitle("Warning", "InGame.CommonUI.Title.Warning")
 local X = RobloxGui.AbsoluteSize.X
 local Y = RobloxGui.AbsoluteSize.Y
@@ -124,23 +121,29 @@ if Default then
 	end
 end
 local function screenTimeStatesUpdated(List)
-	-- upvalues: Connection (ref), GuiService (copy), Data (copy), leaveGame (copy), disconnectAndLeaveGame (copy)
+	-- upvalues: Connection (ref), GuiService (copy), config (copy)
 	local List1 = {}
 	
-	for _, Value in ipairs(List) do
-		if Value.type == 1 then
-			table.insert(List1, Value)
-		elseif Value.type == 2 then
-			disconnectAndLeaveGame()
+	for _, value in ipairs(List) do
+		if value.type == 1 then
+			table.insert(List1, value)
+		elseif value.type == 2 then
+			if Connection then
+				Connection:Disconnect()
+				Connection = nil
+			end
+			GuiService.SelectedCoreObject = nil
+			game:Shutdown()
+			
 			return
 		else
-			local _ = Value.type
+			local _ = value.type
 		end
 	end
-	Data:update(List1)
+	config:update(List1)
 end
 
-local function requestInstructions()
+local _ = function()
 	-- upvalues: NewResult (copy), screenTimeStatesUpdated (copy), Logging (copy)
 	NewResult:getInstructions(function(p2, p3, p4)
 		-- upvalues: screenTimeStatesUpdated (upval), Logging (upval)
@@ -151,6 +154,8 @@ local function requestInstructions()
 		end
 		if p3 then
 			Logging.warn("ScreenTimeInGame requestInstructions failed: unauthorized")
+			
+			return
 		else
 			Logging.warn("ScreenTimeInGame requestInstructions failed: error")
 		end
@@ -158,11 +163,18 @@ local function requestInstructions()
 end
 
 Connection = NotificationService.RobloxEventReceived:Connect(function(EventData)
-	-- upvalues: GetFFlagScreenTimeSignalRFunction (copy), Constants (copy), NewResult (copy), screenTimeStatesUpdated (copy), Logging (copy), Connection (ref), GuiService (copy), HttpService (copy), leaveGame (copy), disconnectAndLeaveGame (copy)
+	-- upvalues: GetFFlagScreenTimeSignalRFunction (copy), Constants (copy), NewResult (copy), screenTimeStatesUpdated (copy), Logging (copy), Connection (ref), GuiService (copy), HttpService (copy)
 	if not GetFFlagScreenTimeSignalRFunction() then
 		if EventData.namespace == Constants.HEARTBEAT_NOTIFICATIONS_NAMESPACE then
 			if EventData.detailType == Constants.HEARTBEAT_CONSECUTIVE_FAILURE then
-				disconnectAndLeaveGame()
+				if Connection then
+					Connection:Disconnect()
+					Connection = nil
+				end
+				GuiService.SelectedCoreObject = nil
+				game:Shutdown()
+				
+				return
 			else
 				local Success, Result = pcall(function()
 					-- upvalues: HttpService (upval), EventData (copy)
@@ -179,8 +191,8 @@ Connection = NotificationService.RobloxEventReceived:Connect(function(EventData)
 					
 					return
 				end
-				for _, Notification in ipairs(Result.notifications) do
-					if Notification.type == Constants.HEARTBEAT_NOTIFICATION_TYPE_NEW_INSTRUCTION then
+				for _, notification in ipairs(Result.notifications) do
+					if notification.type == Constants.HEARTBEAT_NOTIFICATION_TYPE_NEW_INSTRUCTION then
 						NewResult:getInstructions(function(p2, p3, p4)
 							-- upvalues: screenTimeStatesUpdated (upval), Logging (upval)
 							if p2 then
@@ -190,6 +202,8 @@ Connection = NotificationService.RobloxEventReceived:Connect(function(EventData)
 							end
 							if p3 then
 								Logging.warn("ScreenTimeInGame requestInstructions failed: unauthorized")
+								
+								return
 							else
 								Logging.warn("ScreenTimeInGame requestInstructions failed: error")
 							end
@@ -208,9 +222,13 @@ Connection = NotificationService.RobloxEventReceived:Connect(function(EventData)
 			end
 			if p3 then
 				Logging.warn("ScreenTimeInGame requestInstructions failed: unauthorized")
+				
+				return
 			else
 				Logging.warn("ScreenTimeInGame requestInstructions failed: error")
 			end
 		end)
+		
+		return
 	end
 end)

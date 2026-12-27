@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local RecordMilestoneModule = require(script.Parent.recordMilestone)
+﻿local RecordMilestoneModule = require(script.Parent.recordMilestone)
 local _ = require(script.Parent.PageLoadTypes)
 local Signal = require(script.Parent.Parent.AppCommonLib).Signal
 local SharedFlagsModule = require(script.Parent.Parent.SharedFlags)
 local IsElementContentfulModule = require(script.Parent.isElementContentful)
-local IdleTimeoutSeconds = require(script.Parent.PageLoadConfig).IDLE_TIMEOUT_SECONDS
+local IDLETIMEOUTSECONDS = require(script.Parent.PageLoadConfig).IDLE_TIMEOUT_SECONDS
 
-local function getGuiObjectArea(Frame: Frame) --[[ Line: 30 | Recovered 1 call inlined by the compiler ]]
+local function _(Frame: Frame)
 	return Frame.AbsoluteSize.X * Frame.AbsoluteSize.Y
 end
 
 return function()
-	-- upvalues: Signal (copy), SharedFlagsModule (copy), IdleTimeoutSeconds (copy), RecordMilestoneModule (copy), IsElementContentfulModule (copy), getGuiObjectArea (copy)
+	-- upvalues: Signal (copy), SharedFlagsModule (copy), IDLETIMEOUTSECONDS (copy), RecordMilestoneModule (copy), IsElementContentfulModule (copy)
 	return {
 		pageName = "",
 		startTime = 0,
@@ -24,7 +21,7 @@ return function()
 		onCompleteSignal = Signal.new(),
 		sentMilestones = {},
 		start = function(p1, p2)
-			-- upvalues: SharedFlagsModule (upval), IdleTimeoutSeconds (upval)
+			-- upvalues: SharedFlagsModule (upval), IDLETIMEOUTSECONDS (upval)
 			if p1.isActive then return end
 			p1.pageName = p2 or "UnknownPage"
 			p1.startTime = os.clock()
@@ -40,20 +37,20 @@ return function()
 					p1.LCPCandidate = { guiArea = 0, timestamp = 0 }
 				end
 			end
-			p1.timeoutThread = task.delay(IdleTimeoutSeconds, function()
+			p1.timeoutThread = task.delay(IDLETIMEOUTSECONDS, function()
 				-- upvalues: p1 (copy)
 				p1:complete()
 			end)
 		end,
 		logMilestone = function(p1)
-			-- upvalues: IdleTimeoutSeconds (upval)
+			-- upvalues: IDLETIMEOUTSECONDS (upval)
 			if not p1.isActive then return end
 			p1.lastActivityTime = os.clock()
 			
 			if p1.timeoutThread then
 				task.cancel(p1.timeoutThread)
 			end
-			p1.timeoutThread = task.delay(IdleTimeoutSeconds, function()
+			p1.timeoutThread = task.delay(IDLETIMEOUTSECONDS, function()
 				-- upvalues: p1 (copy)
 				p1:complete()
 			end)
@@ -73,15 +70,15 @@ return function()
 				first_load = p1.numLoads == 1
 			})
 		end,
-		onComponentAdded = function(p1, Frame)
-			-- upvalues: SharedFlagsModule (upval), IsElementContentfulModule (upval), getGuiObjectArea (upval)
+		onComponentAdded = function(p1, Frame: Frame)
+			-- upvalues: SharedFlagsModule (upval), IsElementContentfulModule (upval)
 			if not p1.isActive then return end
 			if SharedFlagsModule.FFlagLuaAppEnableContentfulPaintTracking and IsElementContentfulModule(Frame) then
-				local GuiObjectArea = getGuiObjectArea(Frame)
+				local ScaledX = Frame.AbsoluteSize.X * Frame.AbsoluteSize.Y
 				
-				if p1.LCPCandidate.guiArea < GuiObjectArea then
+				if p1.LCPCandidate.guiArea < ScaledX then
 					p1:sendMilestone("first_contentful_paint")
-					p1.LCPCandidate = { guiArea = GuiObjectArea, timestamp = os.clock() }
+					p1.LCPCandidate = { guiArea = ScaledX, timestamp = os.clock() }
 				end
 			end
 			p1:logMilestone()

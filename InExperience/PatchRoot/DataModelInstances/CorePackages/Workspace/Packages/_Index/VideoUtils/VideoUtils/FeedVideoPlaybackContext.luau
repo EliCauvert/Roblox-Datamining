@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local VideoUtils = script:FindFirstAncestor("VideoUtils")
+﻿local VideoUtils = script:FindFirstAncestor("VideoUtils")
 local Parent = VideoUtils.Parent
 local ViewportVideoAutoplayModeModule = require(VideoUtils.ViewportVideoAutoplayMode)
 local VideoPlaybackCoordinatorModule = require(VideoUtils.VideoPlaybackCoordinator)
@@ -10,11 +7,11 @@ local ViewportVideoAutoplayControllerModule = require(VideoUtils.ViewportVideoAu
 local FFlagLuaAppVideoAutoplayFeedElection = require(Parent.SharedFlags).FFlagLuaAppVideoAutoplayFeedElection
 local FFlagLuaAppOneByTwoHoverIdleAutoplay = require(Parent.SharedFlags).FFlagLuaAppOneByTwoHoverIdleAutoplay
 local FFlagLuaAppSduiSearchResultsVideoPreview = require(Parent.SharedFlags).FFlagLuaAppSduiSearchResultsVideoPreview
-local Module = {}
-Module.__index = Module
+local FeedVideoPlaybackContextModule = {}
+FeedVideoPlaybackContextModule.__index = FeedVideoPlaybackContextModule
 
-function Module.new(NewResult, p1, AutoplayAllCandidates, p2)
-	-- upvalues: VideoPlaybackCoordinatorModule (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), VideoPlaybackDetectionMethodModule (copy), ViewportVideoAutoplayModeModule (copy), ViewportVideoAutoplayControllerModule (copy), FFlagLuaAppVideoAutoplayFeedElection (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), Module (copy)
+function FeedVideoPlaybackContextModule.new(NewResult, p1, AutoplayAllCandidates, p2)
+	-- upvalues: VideoPlaybackCoordinatorModule (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), VideoPlaybackDetectionMethodModule (copy), ViewportVideoAutoplayModeModule (copy), ViewportVideoAutoplayControllerModule (copy), FFlagLuaAppVideoAutoplayFeedElection (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy), FeedVideoPlaybackContextModule (copy)
 	local NewVideoPlaybackCoordinator = VideoPlaybackCoordinatorModule.new()
 	local AutoplayAllCandidates1 = nil
 	
@@ -25,18 +22,13 @@ function Module.new(NewResult, p1, AutoplayAllCandidates, p2)
 			AutoplayAllCandidates1 = ViewportVideoAutoplayModeModule.UserIntentWithSelectiveAutoplay
 		end
 	end
-	local NewViewportVideoAutoplayController = if FFlagLuaAppOneByTwoHoverIdleAutoplay and AutoplayAllCandidates1 ~= nil then ViewportVideoAutoplayControllerModule.new(NewVideoPlaybackCoordinator, if FFlagLuaAppVideoAutoplayFeedElection then p1 else nil, AutoplayAllCandidates1, if FFlagLuaAppSduiSearchResultsVideoPreview then p2 else nil) else nil
-	
-	if NewResult then
-		NewViewportVideoAutoplayController = ViewportVideoAutoplayControllerModule.new(NewVideoPlaybackCoordinator, if FFlagLuaAppVideoAutoplayFeedElection then p1 else nil, nil, if FFlagLuaAppSduiSearchResultsVideoPreview then p2 else nil)
-	end
-	local Data = {
+	local config = {
 		videoPlaybackCoordinator = NewVideoPlaybackCoordinator,
-		viewportVideoAutoplayController = NewViewportVideoAutoplayController
+		viewportVideoAutoplayController = if FFlagLuaAppOneByTwoHoverIdleAutoplay and AutoplayAllCandidates1 ~= nil then if NewResult then ViewportVideoAutoplayControllerModule.new(NewVideoPlaybackCoordinator, if FFlagLuaAppVideoAutoplayFeedElection then p1 else nil, nil, if FFlagLuaAppSduiSearchResultsVideoPreview then p2 else nil) else ViewportVideoAutoplayControllerModule.new(NewVideoPlaybackCoordinator, if FFlagLuaAppVideoAutoplayFeedElection then p1 else nil, AutoplayAllCandidates1, if FFlagLuaAppSduiSearchResultsVideoPreview then p2 else nil) elseif NewResult then ViewportVideoAutoplayControllerModule.new(NewVideoPlaybackCoordinator, if FFlagLuaAppVideoAutoplayFeedElection then p1 else nil, nil, if FFlagLuaAppSduiSearchResultsVideoPreview then p2 else nil) else nil
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, FeedVideoPlaybackContextModule)
 	
-	return Data
+	return config
 end
 
-return Module
+return FeedVideoPlaybackContextModule

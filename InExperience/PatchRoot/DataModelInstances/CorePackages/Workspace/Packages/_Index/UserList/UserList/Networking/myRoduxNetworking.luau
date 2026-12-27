@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local UserList = script:FindFirstAncestor("UserList")
+﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local HttpRequestModule = require(Parent.HttpRequest)
-local RoduxNetworkingModule = require(Parent.RoduxNetworking)
-local RoduxKey = require(UserList.Common.Constants).RODUX_KEY
-local NewResult = require(Parent.Lumberyak).Logger.new(nil, RoduxKey):new(RoduxKey .. " Networking")
+local RODUXKEY = require(UserList.Common.Constants).RODUX_KEY
+local NewResult = require(Parent.Lumberyak).Logger.new(nil, RODUXKEY):new(RODUXKEY .. " Networking")
 
-return (RoduxNetworkingModule.config({
-	keyPath = RoduxKey .. ".NetworkStatus",
+return (require(Parent.RoduxNetworking).config({
+	keyPath = RODUXKEY .. ".NetworkStatus",
 	networkImpl = HttpRequestModule.config({
 		requestFunction = function(p1, p2, p3)
 			-- upvalues: NewResult (copy), HttpRequestModule (copy)

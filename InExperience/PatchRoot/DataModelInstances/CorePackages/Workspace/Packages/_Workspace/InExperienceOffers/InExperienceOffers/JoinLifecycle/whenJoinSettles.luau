@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local InExperienceOffers = script:FindFirstAncestor("InExperienceOffers")
-local FIntOffersPrefetchOnGameJoinFallbackDelayMsModule: number = require(InExperienceOffers.Flags.FIntOffersPrefetchOnGameJoinFallbackDelayMs)
 local ScheduleFallbackModule = require(script.Parent.scheduleFallback)
 local OffersDebugLoggerModule = require(InExperienceOffers.Internal.OffersDebugLogger)
-local FIntOffersPrefetchOnGameJoinFallbackDelayMsModuleRatio = FIntOffersPrefetchOnGameJoinFallbackDelayMsModule / 1000
+local FIntOffersPrefetchOnGameJoinFallbackDelayMsModuleRatio = require(InExperienceOffers.Flags.FIntOffersPrefetchOnGameJoinFallbackDelayMs) / 1000
 
 return function(Callback)
 	-- upvalues: OffersDebugLoggerModule (copy), Players (copy), FIntOffersPrefetchOnGameJoinFallbackDelayMsModuleRatio (copy), ScheduleFallbackModule (copy)
 	local Flag = false
 	
-	local function fire(p1)
+	local function _(p1)
 		-- upvalues: Flag (ref), OffersDebugLoggerModule (upval), Callback (copy)
 		if not Flag then
 			Flag = true
@@ -21,6 +17,8 @@ return function(Callback)
 				return "whenJoinSettles: settled path=" .. p1
 			end)
 			Callback(p1)
+			
+			return
 		end
 	end
 	
@@ -39,28 +37,34 @@ return function(Callback)
 			if LocalPlayer.Character and LocalPlayer:HasAppearanceLoaded() then
 				if not Flag then
 					Flag = true
-					local Str = "primary"
+					local v1 = "primary"
 					OffersDebugLoggerModule.logLazy(function(): string
-						-- upvalues: Str (copy)
-						return "whenJoinSettles: settled path=" .. Str
+						-- upvalues: v1 (copy)
+						return "whenJoinSettles: settled path=" .. v1
 					end)
 					Callback("primary")
 					
 					return
 				end
+				return
 			elseif not Flag then
 				LocalPlayer.CharacterAppearanceLoaded:Once(function()
 					-- upvalues: Flag (upval), OffersDebugLoggerModule (upval), Callback (upval)
 					if not Flag then
 						Flag = true
-						local Str = "primary"
+						local v2 = "primary"
 						OffersDebugLoggerModule.logLazy(function(): string
-							-- upvalues: Str (copy)
-							return "whenJoinSettles: settled path=" .. Str
+							-- upvalues: v2 (copy)
+							return "whenJoinSettles: settled path=" .. v2
 						end)
 						Callback("primary")
+						
+						return
 					end
 				end)
+				
+				return
+			else
 			end
 		end, function(Err)
 			warn("[InExperienceOffers] whenJoinSettles path 1 errored: " .. tostring(Err))
@@ -74,12 +78,14 @@ return function(Callback)
 		-- upvalues: Flag (ref), OffersDebugLoggerModule (upval), Callback (copy)
 		if not Flag then
 			Flag = true
-			local Str = "fallback"
+			local v1 = "fallback"
 			OffersDebugLoggerModule.logLazy(function(): string
-				-- upvalues: Str (copy)
-				return "whenJoinSettles: settled path=" .. Str
+				-- upvalues: v1 (copy)
+				return "whenJoinSettles: settled path=" .. v1
 			end)
 			Callback("fallback")
+			
+			return
 		end
 	end)
 end

@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-game:DefineFastFlag("EnableShopGiftCardsURL", false)
+﻿game:DefineFastFlag("EnableShopGiftCardsURL", false)
 
 return function(p1)
-	local function isQQ(): number
+	local function _(): number
 		-- upvalues: p1 (copy)
 		return string.find(p1.fromString("corp:")(), "qq.com")
 	end
@@ -28,11 +25,7 @@ return function(p1)
 		end,
 		giftCardsWithRedeem = function(Source, Text)
 			-- upvalues: p1 (copy)
-			if Text and Text ~= "" then
-				return p1.fromString("www:giftcards-" .. Text .. "?ref={source}")({ source = Source })
-			else
-				return p1.fromString("www:shopgiftcards?ref={source}")({ source = Source })
-			end
+			return if Text and Text ~= "" then p1.fromString("www:giftcards-" .. Text .. "?ref={source}")({ source = Source }) else p1.fromString("www:shopgiftcards?ref={source}")({ source = Source })
 		end,
 		redeem = p1.fromString("www:redeem"),
 		amazonStore = p1.fromString("https://www.amazon.com/roblox"),
@@ -68,11 +61,7 @@ return function(p1)
 			end,
 			careers = function(p2)
 				-- upvalues: p1 (copy)
-				if string.find(p1.fromString("corp:")(), "qq.com") then
-					return p1.fromString("corp:careers.html")
-				else
-					return p1.fromString("www:info/jobs?locale={localeCode}")({ localeCode = p2 or "" })
-				end
+				return if string.find(p1.fromString("corp:")(), "qq.com") then p1.fromString("corp:careers.html") else p1.fromString("www:info/jobs?locale={localeCode}")({ localeCode = p2 or "" })
 			end,
 			parents = function(p2)
 				-- upvalues: p1 (copy)
@@ -80,19 +69,11 @@ return function(p1)
 			end,
 			terms = function(p2)
 				-- upvalues: p1 (copy)
-				if string.find(p1.fromString("corp:")(), "qq.com") and p2.useGameQQUrls then
-					return p1.fromString("https://game.qq.com/contract.shtml")()
-				else
-					return p1.fromString("www:info/terms")()
-				end
+				return if string.find(p1.fromString("corp:")(), "qq.com") and p2.useGameQQUrls then p1.fromString("https://game.qq.com/contract.shtml")() else p1.fromString("www:info/terms")()
 			end,
 			privacy = function(p2)
 				-- upvalues: p1 (copy)
-				if string.find(p1.fromString("corp:")(), "qq.com") and p2.useGameQQUrls then
-					return p1.fromString("https://game.qq.com/privacy_guide.shtml")()
-				else
-					return p1.fromString("www:info/privacy")()
-				end
+				return if string.find(p1.fromString("corp:")(), "qq.com") and p2.useGameQQUrls then p1.fromString("https://game.qq.com/privacy_guide.shtml")() else p1.fromString("www:info/privacy")()
 			end,
 			guidelines = p1.fromString("www:info/community-guidelines"),
 			support = p1.fromString("www:support")

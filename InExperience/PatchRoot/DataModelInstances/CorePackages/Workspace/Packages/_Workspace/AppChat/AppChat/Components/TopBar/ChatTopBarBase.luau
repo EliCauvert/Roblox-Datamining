@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local FFlagAppChatFoundationHeaderBarModule = require(AppChat.Flags.FFlagAppChatFoundationHeaderBar)
 local FFlagAppChatFoundationHeaderBarPageMarginInsetModule = require(AppChat.Flags.FFlagAppChatFoundationHeaderBarPageMarginInset)
@@ -24,9 +21,8 @@ local HeaderBar = UIBloxModule.App.Bar.HeaderBar
 local HeaderBar1 = FoundationModule.HeaderBar
 local AppHeaderBarModule = require(Parent.AppHeaderBar)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
-local SignalsReactModule = require(Parent.SignalsReact)
 local ThemeBackgroundModule = require(Parent.ThemeBackground)
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 
 local function noOp()
 	return nil
@@ -34,20 +30,16 @@ end
 
 local function createFoundationTitle(Text, Enabled, IsTitleLeftAligned)
 	-- upvalues: ReactModule (copy), FoundationModule (copy)
-	if Text and Text ~= "" then
-		return ReactModule.createElement(FoundationModule.Text, {
-			LayoutOrder = 1,
-			Text = Text,
-			tag = {
-				["auto-xy text-no-wrap text-truncate-end content-emphasis"] = true,
-				["text-heading-large"] = Enabled == true,
-				["text-heading-medium"] = not Enabled,
-				shrink = not IsTitleLeftAligned
-			}
-		})
-	else
-		return nil
-	end
+	return if Text and Text ~= "" then ReactModule.createElement(FoundationModule.Text, {
+		LayoutOrder = 1,
+		Text = Text,
+		tag = {
+			["auto-xy text-no-wrap text-truncate-end content-emphasis"] = true,
+			["text-heading-large"] = Enabled == true,
+			["text-heading-medium"] = not Enabled,
+			shrink = not IsTitleLeftAligned
+		}
+	}) else nil
 end
 
 local function resolveSideRenderers(p1, p2)
@@ -149,9 +141,9 @@ return function(p1)
 	local Medium = UseTokensResult.Padding.Medium
 	local _UDim = UDim.new(0, if LeftPaddingOverride == nil then Medium else LeftPaddingOverride)
 	local _UDim1 = UDim.new(0, if RightPaddingOverride == nil then Medium else RightPaddingOverride)
-	local MapResult = if FFlagAppIaScrollAway and not IsInExperienceScreenProps and AppNavBarModule.getScrollAwayEnabled() then VisibilityControl.getHeaderBinding():map(function(A: number): UDim2
+	local MapResult = if FFlagAppIaScrollAway and not IsInExperienceScreenProps and AppNavBarModule.getScrollAwayEnabled() then VisibilityControl.getHeaderBinding():map(function(p2: number): UDim2
 		-- upvalues: TopBarHeightScreenProps (copy)
-		return UDim2.new(0, 0, 0, (A - 1) * (TopBarHeightScreenProps + 36))
+		return UDim2.new(0, 0, 0, (p2 - 1) * (TopBarHeightScreenProps + 36))
 	end) else nil
 	local Callback = if RenderCenter then nil elseif p1.renderLeft or NavigateToRootStackScreenProps then ResolveSideRenderersResult elseif NoRenderCenter then nil else ResolveSideRenderersResult or nil
 	local HeaderText2 = if RenderCenter or p1.hideTitle then nil else HeaderText1

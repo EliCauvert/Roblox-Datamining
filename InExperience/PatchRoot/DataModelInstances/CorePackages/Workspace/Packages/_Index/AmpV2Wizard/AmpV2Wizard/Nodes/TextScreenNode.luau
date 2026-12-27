@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -57,22 +54,22 @@ return function(p1)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: Props (copy), ButtonVariant (upval), IsNodeMatch (copy), UseOdpAnalyticsResult (copy), IsNodeMatch1 (copy), OdpEventContext (copy), AnalyticsSessionId (copy), LaunchProps (copy), IsNodeMatch2 (copy), UseVpcEntryAnalyticsResult (copy), PrologueType (copy), ReportFunction (copy)
 		local List = {}
-		
-		for i, Value in Props.buttons or {} do
+		local Buttons = Props.buttons or {}
+		for i, button in Buttons do
 			table.insert(List, {
-				text = Value.label,
+				text = button.label,
 				variant = if i == 1 then ButtonVariant.Emphasis else ButtonVariant.Standard,
 				onActivated = function()
-					-- upvalues: IsNodeMatch (upval), UseOdpAnalyticsResult (upval), Value (copy), IsNodeMatch1 (upval), OdpEventContext (upval), AnalyticsSessionId (upval), LaunchProps (upval), IsNodeMatch2 (upval), UseVpcEntryAnalyticsResult (upval), PrologueType (upval), ReportFunction (upval)
+					-- upvalues: IsNodeMatch (upval), UseOdpAnalyticsResult (upval), button (copy), IsNodeMatch1 (upval), OdpEventContext (upval), AnalyticsSessionId (upval), LaunchProps (upval), IsNodeMatch2 (upval), UseVpcEntryAnalyticsResult (upval), PrologueType (upval), ReportFunction (upval)
 					if IsNodeMatch then
-						UseOdpAnalyticsResult.reverifyButtonClick(Value.outcome)
+						UseOdpAnalyticsResult.reverifyButtonClick(button.outcome)
 					elseif IsNodeMatch1 and OdpEventContext ~= nil then
-						UseOdpAnalyticsResult.prologueButtonClick(OdpEventContext, AnalyticsSessionId, LaunchProps, Value.outcome)
+						UseOdpAnalyticsResult.prologueButtonClick(OdpEventContext, AnalyticsSessionId, LaunchProps, button.outcome)
 					end
 					if IsNodeMatch2 then
-						UseVpcEntryAnalyticsResult.prologueButtonClick(Value.outcome, PrologueType)
+						UseVpcEntryAnalyticsResult.prologueButtonClick(button.outcome, PrologueType)
 					end
-					ReportFunction(Value.outcome)
+					ReportFunction(button.outcome)
 				end
 			})
 		end

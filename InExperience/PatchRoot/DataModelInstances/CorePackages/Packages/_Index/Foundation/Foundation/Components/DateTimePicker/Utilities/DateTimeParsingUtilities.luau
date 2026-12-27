@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local DateTimeEqualityUtilitiesModule = require(script.Parent.DateTimeEqualityUtilities)
+﻿local DateTimeEqualityUtilitiesModule = require(script.Parent.DateTimeEqualityUtilities)
 local DateTimePickerVariantModule = require(script:FindFirstAncestor("Foundation").Enums.DateTimePickerVariant)
 local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
 
@@ -30,10 +27,10 @@ local function parseTimeFromText(Text: string)
 		local Number2: number? = tonumber(Match1)
 		local Number3: number? = tonumber(Match2_1)
 		
-		if not Number2 or not Number3 or Number2 < 0 or Number2 > 23 or Number3 < 0 or Number3 > 59 then
-			return nil
-		else
+		if Number2 and Number3 and Number2 >= 0 and Number2 <= 23 and Number3 >= 0 and Number3 <= 59 then
 			return Number2, Number3
+		else
+			return nil
 		end
 	end
 end
@@ -41,11 +38,7 @@ end
 local function adjustForDaylightSaving(p1)
 	local DateInfo = os.date("*t", p1.UnixTimestamp)
 	
-	if DateInfo and DateInfo.isdst then
-		return DateTime.fromUnixTimestamp(p1.UnixTimestamp - 3600)
-	else
-		return p1
-	end
+	return if DateInfo and DateInfo.isdst then DateTime.fromUnixTimestamp(p1.UnixTimestamp - 3600) else p1
 end
 
 local function parseDateTimeFromText(Text: string)
@@ -66,27 +59,26 @@ local function parseDateTimeFromText(Text: string)
 	
 	if ParseTimeFromTextResult == nil or ParseTimeFromTextResult2 == nil then
 		return nil
-	end
-	local v1 = S1:find("[/%.%-]")
-	local Success, Result = pcall(function()
-		-- upvalues: v1 (copy), S1 (copy), ParseTimeFromTextResult (copy), ParseTimeFromTextResult2 (copy)
-		if v1 == 3 then
-			local DDDD, DDDD2, DDDD3 = S1:match("^(%d%d)[/%.%-](%d%d)[/%.%-](%d%d%d%d)$")
-			
-			return DateTime.fromLocalTime(tonumber(DDDD3), tonumber(DDDD), tonumber(DDDD2), ParseTimeFromTextResult, ParseTimeFromTextResult2, 0)
-		elseif v1 ~= 5 then
-			error("Invalid date format: " .. S1)
-		else
-			local DD, DD2, DD3 = S1:match("^(%d%d%d%d)[/%.%-](%d%d)[/%.%-](%d%d)$")
-			
-			return DateTime.fromLocalTime(tonumber(DD), tonumber(DD2), tonumber(DD3), ParseTimeFromTextResult, ParseTimeFromTextResult2, 0)
-		end
-	end)
-	
-	if Success and Result then
-		return adjustForDaylightSaving(Result)
 	else
-		return nil
+		local v1 = S1:find("[/%.%-]")
+		local Success, Result = pcall(function()
+			-- upvalues: v1 (copy), S1 (copy), ParseTimeFromTextResult (copy), ParseTimeFromTextResult2 (copy)
+			if v1 == 3 then
+				local DDDD, DDDD2, DDDD3 = S1:match("^(%d%d)[/%.%-](%d%d)[/%.%-](%d%d%d%d)$")
+				
+				return DateTime.fromLocalTime(tonumber(DDDD3), tonumber(DDDD), tonumber(DDDD2), ParseTimeFromTextResult, ParseTimeFromTextResult2, 0)
+			elseif v1 ~= 5 then
+				error("Invalid date format: " .. S1)
+				
+				return
+			else
+				local DD, DD2, DD3 = S1:match("^(%d%d%d%d)[/%.%-](%d%d)[/%.%-](%d%d)$")
+				
+				return DateTime.fromLocalTime(tonumber(DD), tonumber(DD2), tonumber(DD3), ParseTimeFromTextResult, ParseTimeFromTextResult2, 0)
+			end
+		end)
+		
+		return if Success and Result then adjustForDaylightSaving(Result) else nil
 	end
 end
 
@@ -130,12 +122,10 @@ return {
 		if not ParseDateTimeFromTextResult or not ParseDateTimeFromTextResult1 then
 			return nil
 		end
-		local RoundToStartOfDayResult = DateTimeUtilitiesModule.roundToStartOfDay(ParseDateTimeFromTextResult)
-		
-		if DateTimeUtilitiesModule.roundToStartOfDay(ParseDateTimeFromTextResult1) < RoundToStartOfDayResult then
-			local Temp = ParseDateTimeFromTextResult1
+		if DateTimeUtilitiesModule.roundToStartOfDay(ParseDateTimeFromTextResult1) < DateTimeUtilitiesModule.roundToStartOfDay(ParseDateTimeFromTextResult) then
+			local EndDate = ParseDateTimeFromTextResult1
 			ParseDateTimeFromTextResult1 = ParseDateTimeFromTextResult
-			ParseDateTimeFromTextResult = Temp
+			ParseDateTimeFromTextResult = EndDate
 		end
 		return if p2 and not DateTimeEqualityUtilitiesModule.isRangeWithinSelectableRange({
 			startDate = ParseDateTimeFromTextResult,

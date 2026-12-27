@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Chat = game:GetService("Chat")
+﻿local Chat = game:GetService("Chat")
 local RunService = game:GetService("RunService")
 local ClientChatModules = Chat:WaitForChild("ClientChatModules")
 local ChatSettingsModule = require(ClientChatModules:WaitForChild("ChatSettings"))
@@ -30,12 +27,10 @@ local DisallowedWhiteSpace = if ChatSettingsModule.DisallowedWhiteSpace then Cha
 
 local function isMessageValidServer(Text): boolean
 	-- upvalues: ChatSettingsModule (copy)
-	local Length = Text:len()
-	
-	return not (ChatSettingsModule.MaximumMessageLength * 6 < Length) and (utf8.len(Text) ~= nil and not (ChatSettingsModule.MaximumMessageLength < utf8.len(utf8.nfcnormalize(Text))))
+	return ChatSettingsModule.MaximumMessageLength * 6 >= Text:len() and (utf8.len(Text) ~= nil and ChatSettingsModule.MaximumMessageLength >= utf8.len(utf8.nfcnormalize(Text)))
 end
 
-local function CanUserChat(Player) --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
+local function _(Player: Player)
 	-- upvalues: RunService (copy), Chat (copy)
 	if RunService:IsStudio() then
 		return true
@@ -50,9 +45,9 @@ local function CanUserChat(Player) --[[ Line: 47 | Recovered 1 call inlined by t
 end
 
 return function(p1)
-	-- upvalues: RunService (copy), Chat (copy), ChatLocalizationModule (ref), isMessageValidServer (copy), DisallowedWhiteSpace (ref), ChatConstantsModule (copy), CanUserChat (copy)
+	-- upvalues: RunService (copy), Chat (copy), ChatLocalizationModule (ref), isMessageValidServer (copy), DisallowedWhiteSpace (ref), ChatConstantsModule (copy)
 	p1:RegisterProcessCommandsFunction("message_validation", function(p2, p3: string, p4): boolean
-		-- upvalues: p1 (copy), RunService (upval), Chat (upval), ChatLocalizationModule (upval), isMessageValidServer (upval), DisallowedWhiteSpace (upval), CanUserChat (upval)
+		-- upvalues: p1 (copy), RunService (upval), Chat (upval), ChatLocalizationModule (upval), isMessageValidServer (upval), DisallowedWhiteSpace (upval)
 		local Speaker = p1:GetSpeaker(p2)
 		local Player = Speaker:GetPlayer()
 		
@@ -65,8 +60,17 @@ return function(p1)
 		if not RunService:IsStudio() and Player.UserId < 1 then
 			return true
 		end
-		local CanUserChat1 = CanUserChat(Player)
-		if not CanUserChat1 then
+		local v1 = nil
+		if RunService:IsStudio() then
+			v1 = true
+		else
+			local Success, Result = pcall(function()
+				-- upvalues: Chat (upval), Player (copy)
+				return Chat:CanUserChatAsync(Player.UserId)
+			end)
+			v1 = Success and Result
+		end
+		if not v1 then
 			Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatMessageValidator_SettingsError", "Your chat settings prevent you from sending messages."), p4)
 			
 			return true
@@ -76,8 +80,8 @@ return function(p1)
 			
 			return true
 		end
-		for _, Value in pairs(DisallowedWhiteSpace) do
-			if p3:find(Value) then
+		for _, value in pairs(DisallowedWhiteSpace) do
+			if p3:find(value) then
 				Speaker:SendSystemMessage(ChatLocalizationModule:FormatMessageToSend("GameChat_ChatMessageValidator_WhitespaceError", "Your message contains whitespace that is not allowed."), p4)
 				
 				return true

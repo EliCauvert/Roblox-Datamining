@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local _ = require(Parent.MomentsTypes)
 local ReactModule = require(Parent.React)
@@ -33,10 +30,12 @@ return function(p1, Callback1, Callback2, Callback, p2, p3)
 		local OffsetRatio = Current.DragUDim2.X.Offset / SegmentSelectorWidth
 		local XRatio = Current1.AbsoluteSize.X / SegmentSelectorWidth
 		
-		if not (1 - XRatio > 0) then
-			local ClampedCurrent2 = math.clamp(Current2 + OffsetRatio, 1 - XRatio, 0)
-			Callback(p3 * (-ClampedCurrent2 / XRatio))
-			UseAnimatedBindingResult2(ReactOtterModule.instant(ClampedCurrent2))
+		if 1 - XRatio <= 0 then
+			local ClampedValue = math.clamp(Current2 + OffsetRatio, 1 - XRatio, 0)
+			Callback(p3 * (-ClampedValue / XRatio))
+			UseAnimatedBindingResult2(ReactOtterModule.instant(ClampedValue))
+			
+			return
 		end
 	end, { p3, Callback })
 	local UseCallbackResult2 = UseCallbackFunction(function()
@@ -71,8 +70,10 @@ return function(p1, Callback1, Callback2, Callback, p2, p3)
 		-- upvalues: UseRefResult1 (copy), p3 (copy), SegmentSelectorWidth (upval), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), p2 (copy)
 		local Current = UseRefResult1.current
 		
-		if not (Current == nil or p3 <= 0) then
+		if Current ~= nil and p3 > 0 then
 			UseAnimatedBindingResult2(ReactOtterModule.instant(-p2.startTime / p3 * (Current.AbsoluteSize.X / SegmentSelectorWidth)))
+			
+			return
 		end
 	end, { p2.startTime, p3 })
 	

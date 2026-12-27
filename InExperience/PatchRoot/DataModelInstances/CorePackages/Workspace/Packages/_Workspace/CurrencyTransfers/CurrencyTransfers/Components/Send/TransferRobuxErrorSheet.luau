@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
-
-local ContentProvider = game:GetService("ContentProvider")
+﻿local ContentProvider = game:GetService("ContentProvider")
 local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
@@ -42,21 +39,21 @@ local function getErrorMessageAndButton(FailureReason, p1, TargetName, p2, p3, I
 	if not FailureReason then
 		return p1.GenericError, p1.TryAgain
 	end
-	local Ok = p1.OK
+	local OK = p1.OK
 	local DailyLimitTwoStepVerificationUpsell = nil
 	
 	if GetFFlagEnableLimitHit2SVUpsellModule() then
 		if FailureReason == FailureReasonModule.TransferDailyLimitExceeded then
 			if IsEligibleForElevatedLimitUpsell then
 				DailyLimitTwoStepVerificationUpsell = p1.DailyLimitTwoStepVerificationUpsell
-				Ok = p1.TurnOnTwoStepVerification
+				OK = p1.TurnOnTwoStepVerification
 			else
 				DailyLimitTwoStepVerificationUpsell = p1.DailyLimitExceeded
 			end
 		elseif FailureReason == FailureReasonModule.TransferMonthlyLimitExceeded then
 			if IsEligibleForElevatedLimitUpsell then
 				DailyLimitTwoStepVerificationUpsell = p1.MonthlyLimitTwoStepVerificationUpsell
-				Ok = p1.TurnOnTwoStepVerification
+				OK = p1.TurnOnTwoStepVerification
 			else
 				DailyLimitTwoStepVerificationUpsell = p1.MonthlyLimitExceeded
 			end
@@ -68,16 +65,16 @@ local function getErrorMessageAndButton(FailureReason, p1, TargetName, p2, p3, I
 			DailyLimitTwoStepVerificationUpsell = TransferLocaleFormatModule.substituteUsername(p1.ReceiverNotAllowed, TargetName or "")
 		elseif FailureReason == FailureReasonModule.TransferAmountBelowMinimum then
 			DailyLimitTwoStepVerificationUpsell = TransferLocaleFormatModule.substituteMinAmount(p1.TransferAmountBelowMinimum, (tostring(p2)))
-			Ok = p1.TryAgain
+			OK = p1.TryAgain
 		elseif FailureReason == FailureReasonModule.TransferAmountExceedsMaximum then
 			DailyLimitTwoStepVerificationUpsell = TransferLocaleFormatModule.substituteMaxAmount(p1.TransferAmountExceedsMaximum, (tostring(p3)))
-			Ok = p1.TryAgain
+			OK = p1.TryAgain
 		elseif FailureReason == FailureReasonModule.TransferAmountExceedsNonSecuredMaximum then
 			DailyLimitTwoStepVerificationUpsell = TransferLocaleFormatModule.substituteMaxAmount(p1.TransferAmountExceedsMaximum, (tostring(p3)))
-			Ok = p1.TryAgain
+			OK = p1.TryAgain
 		else
 			DailyLimitTwoStepVerificationUpsell = p1.GenericError
-			Ok = p1.TryAgain
+			OK = p1.TryAgain
 		end
 	elseif FailureReason == FailureReasonModule.TransferDailyLimitExceeded then
 		DailyLimitTwoStepVerificationUpsell = p1.DailyLimitExceeded
@@ -91,18 +88,18 @@ local function getErrorMessageAndButton(FailureReason, p1, TargetName, p2, p3, I
 		DailyLimitTwoStepVerificationUpsell = TransferLocaleFormatModule.substituteUsername(p1.ReceiverNotAllowed, TargetName or "")
 	elseif FailureReason == FailureReasonModule.TransferAmountBelowMinimum then
 		DailyLimitTwoStepVerificationUpsell = TransferLocaleFormatModule.substituteMinAmount(p1.TransferAmountBelowMinimum, (tostring(p2)))
-		Ok = p1.TryAgain
+		OK = p1.TryAgain
 	elseif FailureReason == FailureReasonModule.TransferAmountExceedsMaximum then
 		DailyLimitTwoStepVerificationUpsell = TransferLocaleFormatModule.substituteMaxAmount(p1.TransferAmountExceedsMaximum, (tostring(p3)))
-		Ok = p1.TryAgain
+		OK = p1.TryAgain
 	elseif FailureReason == FailureReasonModule.TransferAmountExceedsNonSecuredMaximum then
 		DailyLimitTwoStepVerificationUpsell = TransferLocaleFormatModule.substituteMaxAmount(p1.TransferAmountExceedsMaximum, (tostring(p3)))
-		Ok = p1.TryAgain
+		OK = p1.TryAgain
 	else
 		DailyLimitTwoStepVerificationUpsell = p1.GenericError
-		Ok = p1.TryAgain
+		OK = p1.TryAgain
 	end
-	return DailyLimitTwoStepVerificationUpsell, Ok
+	return DailyLimitTwoStepVerificationUpsell, OK
 end
 
 local GetFFlagCurrencyTransferFocusNavigationModule = require(CurrencyTransfers.Flags.GetFFlagCurrencyTransferFocusNavigation)
@@ -162,14 +159,14 @@ return function(_)
 					UseTransferStoreModuleResult.setRobuxBalanceAmount(Result)
 					UseTransferStoreModuleResult.setBalanceReceivedFromApi(true)
 				end):catch(function() end)
+				
+				return
 			end
 		end, { BalanceReceivedFromApi })
 		local UseLocalizationResult = UseLocalizationFunction(TransferLocalizationKeysModule.Presets.TransferRobuxErrorSheet)
 		local UseSignalStateResult1 = SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getMinimumTransferAmount)
 		local UseSignalStateResult2 = SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getMaximumTransferAmount)
-		local UseSignalStateResult3 = if GetFFlagCurrencyTransferUseBackendTransferLimitsModule() and UseSignalStateResult1 then UseSignalStateResult1 else GetFIntCurrencyTransferMinAmountModule()
-		local UseSignalStateResult4 = if GetFFlagCurrencyTransferUseBackendTransferLimitsModule() and UseSignalStateResult2 then UseSignalStateResult2 else GetFIntCurrencyTransferMaxAmountModule()
-		local ErrorMessageAndButton, ErrorMessageAndButton2 = getErrorMessageAndButton(FailureReason, UseLocalizationResult, (if Recipient and (Recipient.targetName or Recipient.targetDisplayName) then Recipient.targetName or Recipient.targetDisplayName elseif IsNotRecipientUserIdMatch and UseUserNameFromUserIdModuleResult and UseUserNameFromUserIdModuleResult ~= "" then UseUserNameFromUserIdModuleResult else nil) or "", UseSignalStateResult3, UseSignalStateResult4, IsEligibleForElevatedLimitUpsell)
+		local ErrorMessageAndButton, ErrorMessageAndButton2 = getErrorMessageAndButton(FailureReason, UseLocalizationResult, (if Recipient and (Recipient.targetName or Recipient.targetDisplayName) then Recipient.targetName or Recipient.targetDisplayName elseif IsNotRecipientUserIdMatch and UseUserNameFromUserIdModuleResult and UseUserNameFromUserIdModuleResult ~= "" then UseUserNameFromUserIdModuleResult else nil) or "", if GetFFlagCurrencyTransferUseBackendTransferLimitsModule() and UseSignalStateResult1 then UseSignalStateResult1 else GetFIntCurrencyTransferMinAmountModule(), if GetFFlagCurrencyTransferUseBackendTransferLimitsModule() and UseSignalStateResult2 then UseSignalStateResult2 else GetFIntCurrencyTransferMaxAmountModule(), IsEligibleForElevatedLimitUpsell)
 		
 		return ReactModule.createElement(Sheet.Root, {
 			preferCenterSheet = true,
@@ -233,14 +230,14 @@ return function(_)
 					UseTransferStoreModuleResult.setRobuxBalanceAmount(Result)
 					UseTransferStoreModuleResult.setBalanceReceivedFromApi(true)
 				end):catch(function() end)
+				
+				return
 			end
 		end, { BalanceReceivedFromApi })
 		local UseLocalizationResult = UseLocalizationFunction(TransferLocalizationKeysModule.Presets.TransferRobuxErrorSheet)
-		local UseSignalStateResult5 = SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getMinimumTransferAmount)
-		local UseSignalStateResult6 = SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getMaximumTransferAmount)
-		local UseSignalStateResult7 = if GetFFlagCurrencyTransferUseBackendTransferLimitsModule() and UseSignalStateResult5 then UseSignalStateResult5 else GetFIntCurrencyTransferMinAmountModule()
-		local UseSignalStateResult8 = if GetFFlagCurrencyTransferUseBackendTransferLimitsModule() and UseSignalStateResult6 then UseSignalStateResult6 else GetFIntCurrencyTransferMaxAmountModule()
-		local ErrorMessageAndButton1, ErrorMessageAndButton2_1 = getErrorMessageAndButton(FailureReason, UseLocalizationResult, (if Recipient and (Recipient.targetName or Recipient.targetDisplayName) then Recipient.targetName or Recipient.targetDisplayName elseif IsNotRecipientUserIdMatch and UseUserNameFromUserIdModuleResult and UseUserNameFromUserIdModuleResult ~= "" then UseUserNameFromUserIdModuleResult else nil) or "", UseSignalStateResult7, UseSignalStateResult8, false)
+		local UseSignalStateResult3 = SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getMinimumTransferAmount)
+		local UseSignalStateResult4 = SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getMaximumTransferAmount)
+		local ErrorMessageAndButton1, ErrorMessageAndButton2_1 = getErrorMessageAndButton(FailureReason, UseLocalizationResult, (if Recipient and (Recipient.targetName or Recipient.targetDisplayName) then Recipient.targetName or Recipient.targetDisplayName elseif IsNotRecipientUserIdMatch and UseUserNameFromUserIdModuleResult and UseUserNameFromUserIdModuleResult ~= "" then UseUserNameFromUserIdModuleResult else nil) or "", if GetFFlagCurrencyTransferUseBackendTransferLimitsModule() and UseSignalStateResult3 then UseSignalStateResult3 else GetFIntCurrencyTransferMinAmountModule(), if GetFFlagCurrencyTransferUseBackendTransferLimitsModule() and UseSignalStateResult4 then UseSignalStateResult4 else GetFIntCurrencyTransferMaxAmountModule(), false)
 		
 		return ReactModule.createElement(Sheet.Root, {
 			preferCenterSheet = true,

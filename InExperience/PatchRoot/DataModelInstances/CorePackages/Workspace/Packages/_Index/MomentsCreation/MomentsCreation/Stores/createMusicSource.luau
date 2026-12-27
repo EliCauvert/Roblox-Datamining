@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local DashModule = require(Parent.Dash)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -16,17 +13,17 @@ local function formatMusic(AudioMetadataAsync)
 	-- upvalues: FFlagMomentsCreationSkipRecordingCodeFilterModule (copy)
 	local List = {}
 	
-	for _, Value in AudioMetadataAsync do
-		local Number: number? = tonumber(Value.AssetId)
+	for _, value in AudioMetadataAsync do
+		local Number: number? = tonumber(value.AssetId)
 		
-		if Number ~= nil and (FFlagMomentsCreationSkipRecordingCodeFilterModule or Value.RecordingCode ~= nil) then
+		if Number ~= nil and (FFlagMomentsCreationSkipRecordingCodeFilterModule or value.RecordingCode ~= nil) then
 			table.insert(List, {
-				Artist = Value.Artist,
+				Artist = value.Artist,
 				AssetId = Number,
-				AudioType = Value.AudioType,
-				Duration = Value.Duration,
-				RecordingCode = Value.RecordingCode,
-				Title = Value.Title
+				AudioType = value.AudioType,
+				Duration = value.Duration,
+				RecordingCode = value.RecordingCode,
+				Title = value.Title
 			})
 		end
 	end
@@ -38,21 +35,22 @@ local function formatSearchResults(List)
 	local List1 = {}
 	local Count = 0
 	
-	for _, Value in List do
-		local Id = Value.Id
+	for _, value in List do
+		local Id = value.Id
+		local NoId = Id == nil or DashModule.includes(ConstantsModule.SearchMusicCreatorDenylist, value.Creator.Id)
 		
-		if Id ~= nil and not DashModule.includes(ConstantsModule.SearchMusicCreatorDenylist, Value.Creator.Id) then
+		if not NoId then
 			Count += 1
-			
-			if Value.Purchasable ~= false then
-				table.insert(List1, {
-					Artist = Value.Artist,
-					AssetId = Id,
-					AudioType = Value.AudioType,
-					Duration = Value.Duration,
-					Title = Value.Title
-				})
-			end
+			NoId = value.Purchasable == false
+		end
+		if not NoId then
+			table.insert(List1, {
+				Artist = value.Artist,
+				AssetId = Id,
+				AudioType = value.AudioType,
+				Duration = value.Duration,
+				Title = value.Title
+			})
 		end
 	end
 	return List1, Count
@@ -60,7 +58,7 @@ end
 
 return function(p1)
 	-- upvalues: FFlagMomentsCreationMusicSkipMetadataFetchModule (copy), FFlagMomentsCreationSkipRecordingCodeFilterModule (copy), formatSearchResults (copy), DashModule (copy), ConstantsModule (copy), formatMusic (copy), FFlagMomentsCreationAudioSearchV2SortTypeModule (copy), ReportMusicSearchCountsFunction (copy)
-	local function getAssetService() --[[ Line: 150 | Recovered 2 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: p1 (copy)
 		return p1 or game:GetService("AssetService")
 	end
@@ -72,9 +70,9 @@ return function(p1)
 		end
 		local Ids = {}
 		
-		for _, Value in CurrentPage do
-			if not DashModule.includes(ConstantsModule.SearchMusicCreatorDenylist, Value.Creator.Id) then
-				table.insert(Ids, Value.Id)
+		for _, value in CurrentPage do
+			if not DashModule.includes(ConstantsModule.SearchMusicCreatorDenylist, value.Creator.Id) then
+				table.insert(Ids, value.Id)
 			end
 		end
 		local T = if #Ids == 0 then {} else AssetService:GetAudioMetadataAsync(Ids)
@@ -84,8 +82,8 @@ return function(p1)
 	
 	return {
 		searchMusic = function(SearchKeyword, MinDuration)
-			-- upvalues: p1 (copy), FFlagMomentsCreationAudioSearchV2SortTypeModule (upval), formatPage (copy), ReportMusicSearchCountsFunction (upval), getAssetService (copy)
-			local AssetService = getAssetService()
+			-- upvalues: p1 (copy), FFlagMomentsCreationAudioSearchV2SortTypeModule (upval), formatPage (copy), ReportMusicSearchCountsFunction (upval)
+			local P2 = p1 or game:GetService("AssetService")
 			local AudioSearchParams = Instance.new("AudioSearchParams")
 			AudioSearchParams.SearchKeyword = SearchKeyword
 			AudioSearchParams.AudioSubType = Enum.AudioSubType.Music
@@ -98,8 +96,8 @@ return function(p1)
 					AudioSearchParams.SortType = if SearchKeyword == "" then AudioSortType.MostUsed else AudioSortType.Relevance
 				end)
 			end
-			local SearchAudioResult = AssetService:SearchAudio(AudioSearchParams)
-			local FormatPageResult, FormatPageResult2 = formatPage(AssetService, SearchAudioResult:GetCurrentPage())
+			local SearchAudioResult = P2:SearchAudio(AudioSearchParams)
+			local FormatPageResult, FormatPageResult2 = formatPage(P2, SearchAudioResult:GetCurrentPage())
 			ReportMusicSearchCountsFunction(FormatPageResult2, #FormatPageResult, { queryPresent = SearchKeyword ~= "" })
 			
 			return FormatPageResult, {
@@ -108,16 +106,16 @@ return function(p1)
 					return SearchAudioResult.IsFinished == true
 				end,
 				nextPage = function()
-					-- upvalues: SearchAudioResult (copy), formatPage (upval), AssetService (copy)
+					-- upvalues: SearchAudioResult (copy), formatPage (upval), P2 (copy)
 					SearchAudioResult:AdvanceToNextPageAsync()
 					
-					return (formatPage(AssetService, SearchAudioResult:GetCurrentPage()))
+					return (formatPage(P2, SearchAudioResult:GetCurrentPage()))
 				end
 			}
 		end,
 		getMetadata = function(IdList)
-			-- upvalues: formatMusic (upval), p1 (copy), getAssetService (copy)
-			return (formatMusic(getAssetService():GetAudioMetadataAsync(IdList)))
+			-- upvalues: formatMusic (upval), p1 (copy)
+			return (formatMusic((p1 or game:GetService("AssetService")):GetAudioMetadataAsync(IdList)))
 		end
 	}
 end

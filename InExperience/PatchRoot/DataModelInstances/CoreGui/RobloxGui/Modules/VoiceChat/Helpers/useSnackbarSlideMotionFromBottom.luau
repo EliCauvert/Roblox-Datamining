@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local ReactModule = require(CorePackages.Packages.React)
 local FoundationModule = require(CorePackages.Packages.Foundation)
@@ -11,9 +8,8 @@ local ResponsiveModule = require(CorePackages.Workspace.Packages.Responsive)
 return function(p1)
 	-- upvalues: FoundationModule (copy), ResponsiveModule (copy), ReactModule (copy), UserGameSettings (copy), MotionModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
-	local UseDeviceInsetsResult = ResponsiveModule.useDeviceInsets()
 	local Current = ReactModule.useRef(UserGameSettings.ReducedMotion).current
-	local Largest = math.max(p1 or UseTokensResult.Padding.XLarge, UseDeviceInsetsResult.bottom)
+	local Largest = math.max(p1 or UseTokensResult.Padding.XLarge, ResponsiveModule.useDeviceInsets().bottom)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: MotionModule (upval), Current (copy), UseTokensResult (copy)
 		return MotionModule.createState({

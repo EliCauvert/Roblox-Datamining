@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.6ms ]]
-
-local IsStudio = game:GetService("RunService"):IsStudio()
+﻿local IsStudio = game:GetService("RunService"):IsStudio()
 local Inverted = false
 local _TweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local _TweenInfo1 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
@@ -78,7 +75,7 @@ function SetSelectedPlayer(p1, p2)
 	SelectedCharacterIndicatorModule:ChangeSelectedPlayer(Player, ThemeHandlerModule:GetTheme())
 	
 	if FFlagAvatarContextMenuItemsChatButtonRefactorModule then
-		local T = {}
+		local t = {}
 		local Success, Result = pcall(function()
 			-- upvalues: Chat (upval), LocalPlayer (upval)
 			return Chat:CanUserChatAsync(LocalPlayer.UserId)
@@ -87,13 +84,13 @@ function SetSelectedPlayer(p1, p2)
 		if Success then
 			Success = RunService:IsStudio() or Result
 		end
-		T.localPlayerChatEnabled = Success
-		T.localPlayerCanChatWithSelectedPlayer = false
+		t.localPlayerChatEnabled = Success
+		t.localPlayerCanChatWithSelectedPlayer = false
 		
 		if Player then
-			T.localPlayerCanChatWithSelectedPlayer = ContextMenuUtilModule:GetCanChatWith(Player)
+			t.localPlayerCanChatWithSelectedPlayer = ContextMenuUtilModule:GetCanChatWith(Player)
 		end
-		NewContextMenuItems:BuildContextMenuItems(Player, T)
+		NewContextMenuItems:BuildContextMenuItems(Player, t)
 	else
 		NewContextMenuItems:BuildContextMenuItems(Player)
 	end
@@ -122,6 +119,8 @@ function BindMenuActions()
 	ContextActionService:BindCoreAction("EscapeAvatarContextMenu", function(_, UserInputState, _)
 		if UserInputState == Enum.UserInputState.Begin then
 			CloseContextMenu()
+			
+			return
 		end
 	end, false, Enum.KeyCode.Escape, Enum.KeyCode.ButtonB)
 	ContextActionService:BindCoreAction("SwitchPageAvatarContextMenu", function(_, UserInputState, Input)
@@ -144,6 +143,8 @@ function BindMenuActions()
 		
 		if Enum.UserInputState.Begin == Enum.UserInputState.Begin then
 			CloseContextMenu()
+			
+			return
 		end
 	end)
 end
@@ -175,7 +176,7 @@ Players.PlayerRemoving:connect(function(Player1)
 	end
 end)
 
-local function CloseOtherOpenCoreGui() --[[ Line: 215 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: EmotesMenuMasterModule (copy), FFlagEnableNewBackpack (copy), Features (copy), BackpackScriptModule (copy)
 	if EmotesMenuMasterModule:isOpen() then
 		EmotesMenuMasterModule:close()
@@ -191,10 +192,18 @@ local function CloseOtherOpenCoreGui() --[[ Line: 215 | Recovered 1 call inlined
 end
 
 function OpenContextMenu(p2, p3)
-	-- upvalues: Flag1 (ref), Flag2 (ref), Inverted (ref), EmotesMenuMasterModule (copy), FFlagEnableNewBackpack (copy), Features (copy), BackpackScriptModule (copy), ContextMenuUtilModule (copy), ContextMenuGuiModule (copy), ThemeHandlerModule (copy), CloseOtherOpenCoreGui (copy)
+	-- upvalues: Flag1 (ref), Flag2 (ref), Inverted (ref), EmotesMenuMasterModule (copy), FFlagEnableNewBackpack (copy), Features (copy), BackpackScriptModule (copy), ContextMenuUtilModule (copy), ContextMenuGuiModule (copy), ThemeHandlerModule (copy)
 	if Flag1 or Flag2 or not Inverted then return end
 	Flag2 = true
-	CloseOtherOpenCoreGui()
+	
+	if EmotesMenuMasterModule:isOpen() then
+		EmotesMenuMasterModule:close()
+	end
+	if FFlagEnableNewBackpack then
+		Features.setVisibility(Features.FeatureName.Backpack, false)
+	elseif BackpackScriptModule.IsOpen then
+		BackpackScriptModule.OpenClose()
+	end
 	BuildPlayerCarousel(p2, p3)
 	ContextMenuUtilModule:DisablePlayerMovement()
 	BindMenuActions()
@@ -226,17 +235,17 @@ end
 ContextMenuGuiModule:SetCloseMenuFunc(CloseContextMenu)
 NewContextMenuItems:SetCloseMenuFunc(CloseContextMenu)
 
-local function isPointInside(Vector, AbsolutePosition, Vector1): boolean --[[ Line: 269 | Recovered 1 call inlined by the compiler ]]
-	return AbsolutePosition.X <= Vector.X and (Vector.X <= Vector1.X and AbsolutePosition.Y <= Vector.Y) and Vector.Y <= Vector1.Y
+local _ = function(Vector, Vector1, Vector3): boolean
+	return Vector1.X <= Vector.X and (Vector.X <= Vector3.X and Vector1.Y <= Vector.Y) and Vector.Y <= Vector3.Y
 end
 
 function PointInSwipeArea(Vector): boolean
-	-- upvalues: MenuFrame (ref), isPointInside (copy)
+	-- upvalues: MenuFrame (ref)
 	local AbsolutePosition = MenuFrame.AbsolutePosition
 	local NameTag = MenuFrame.Content:FindFirstChild("NameTag")
 	local _Vector2 = Vector2.new(AbsolutePosition.x + MenuFrame.AbsoluteSize.x, NameTag.AbsolutePosition.y + NameTag.AbsoluteSize.y)
 	
-	return isPointInside(Vector, AbsolutePosition, _Vector2)
+	return AbsolutePosition.X <= Vector.X and (Vector.X <= _Vector2.X and AbsolutePosition.Y <= Vector.Y) and Vector.Y <= _Vector2.Y
 end
 
 function LocalPlayerHasToolEquipped(): boolean
@@ -279,11 +288,17 @@ function clickedOnPoint(Vector)
 		if PlayerFromPart and (IsStudio and PlayerFromPart ~= LocalPlayer or PlayerFromPart ~= LocalPlayer and PlayerFromPart.UserId > 0) then
 			if Flag2 then
 				SetSelectedPlayer(PlayerFromPart)
+				
+				return
 			else
 				OpenContextMenu(PlayerFromPart, RaycastResult.Position)
+				
+				return
 			end
 		elseif not PlayerFromPart and Flag2 then
 			CloseContextMenu()
+			
+			return
 		end
 	else
 		local _Ray = Ray.new(v2.Origin, v2.Direction * 100)
@@ -300,8 +315,12 @@ function clickedOnPoint(Vector)
 		if PlayerFromPart and (IsStudio and PlayerFromPart ~= LocalPlayer or PlayerFromPart ~= LocalPlayer and PlayerFromPart.UserId > 0) then
 			if Flag2 then
 				SetSelectedPlayer(PlayerFromPart)
+				
+				return
 			else
 				OpenContextMenu(PlayerFromPart, HitPosition)
+				
+				return
 			end
 		elseif not PlayerFromPart and Flag2 then
 			CloseContextMenu()
@@ -321,6 +340,8 @@ function OnUserInput(p2, Input1)
 		if (p2 - v1).magnitude > 5 then
 			Input = nil
 			v1 = nil
+			
+			return
 		end
 	elseif Input1.UserInputState == Enum.UserInputState.End and Input == Input1 then
 		Input = nil
@@ -349,6 +370,8 @@ function trackTouchSwipeInput(Input)
 			end
 		elseif PointInSwipeArea(Input.Position) then
 			Input1 = Input
+			
+			return
 		end
 	end
 end
@@ -361,8 +384,11 @@ local function functionProcessInput(Input1, GameProcessed)
 		if Input1 == Input then
 			Input = nil
 		end
+		return
 	elseif Input1.UserInputType == Enum.UserInputType.MouseButton1 or Input1.UserInputType == Enum.UserInputType.Touch then
 		OnUserInput(Vector2.new(Input1.Position.X, Input1.Position.Y), Input1)
+		
+		return
 	else
 		if Input1.UserInputType == Enum.UserInputType.MouseMovement then
 			OnMouseMoved(Vector2.new(Input1.Position.X, Input1.Position.Y))
@@ -378,15 +404,15 @@ UserInputService.TouchSwipe:Connect(function(SwipeDirection, _, GameProcessedEve
 	if not GameProcessedEvent then return end
 	if not Flag2 then return end
 	if not Input1 then return end
-	local A = 0
+	local v2 = 0
 	
 	if SwipeDirection == Enum.SwipeDirection.Left then
-		A = 1
+		v2 = 1
 	elseif SwipeDirection == Enum.SwipeDirection.Right then
-		A = -1
+		v2 = -1
 	end
-	if A ~= 0 then
-		ContextMenuGuiModule:OffsetPlayerEntry(A)
+	if v2 ~= 0 then
+		ContextMenuGuiModule:OffsetPlayerEntry(v2)
 		SetSelectedPlayer(ContextMenuGuiModule:GetSelectedPlayer())
 	end
 end)
@@ -428,11 +454,7 @@ function GetWorldPoint(Player: Player)
 			return HumanoidRootPart.Position
 		end
 	end
-	if Player == LocalPlayer then
-		return Vector3.new(0, 0, 0)
-	else
-		return GetWorldPoint(LocalPlayer)
-	end
+	return if Player == LocalPlayer then vector.create(0, 0, 0) else GetWorldPoint(LocalPlayer)
 end
 
 StarterGui:RegisterGetCore("AvatarContextMenuTarget", function()
@@ -449,11 +471,17 @@ StarterGui:RegisterSetCore("AvatarContextMenuTarget", function(Player: Player)
 		end
 		if Flag2 or Flag1 then
 			SetSelectedPlayer(Player, true)
+			
+			return
 		else
 			OpenContextMenu(Player, GetWorldPoint(Player))
+			
+			return
 		end
 	elseif Player == nil then
 		CloseContextMenu()
+		
+		return
 	else
 		error("AvatarContextMenuTarget argument must be a Player or nil")
 	end
@@ -467,15 +495,15 @@ local function getClosestPlayer()
 	if not HumanoidRootPart then return end
 	local Position = HumanoidRootPart.Position
 	local v2 = nil
-	local Magnitude = math.huge
+	local Magnitude = 1e999
 	local Position1 = nil
 	
-	for _, Player in ipairs((Players:GetPlayers())) do
-		if Player ~= LocalPlayer and Player.Character then
-			local HumanoidRootPart1 = Player.Character:FindFirstChild("HumanoidRootPart")
+	for _, player in ipairs((Players:GetPlayers())) do
+		if player ~= LocalPlayer and player.Character then
+			local HumanoidRootPart1 = player.Character:FindFirstChild("HumanoidRootPart")
 			
 			if HumanoidRootPart1 and (HumanoidRootPart1.Position - Position).magnitude < Magnitude then
-				v2 = Player
+				v2 = player
 				Magnitude = (HumanoidRootPart1.Position - Position).magnitude
 				Position1 = HumanoidRootPart1.Position
 			end

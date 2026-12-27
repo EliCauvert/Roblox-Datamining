@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local EscapeRichTextModule = require(ChatUIPrimitives.Utils.escapeRichText)
 local FormatInlineIconModule = require(ChatUIPrimitives.Utils.formatInlineIcon)
 local _ = require(script.Parent.SystemTypes)

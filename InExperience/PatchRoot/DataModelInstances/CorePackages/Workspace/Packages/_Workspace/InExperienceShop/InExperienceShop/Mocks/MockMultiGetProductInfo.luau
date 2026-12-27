@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local PromiseModule = require(InExperienceShop.Parent.Promise)
 local _ = require(InExperienceShop.Types)
 local _ = require(InExperienceShop.Api.multiGetProductInfo)
-local List = {
+local list = {
 	{
 		id = "101",
 		name = "product1",
@@ -204,7 +201,7 @@ local List = {
 		creator = { name = "MockCreator", hasVerifiedBadge = false }
 	}
 }
-local List1 = {
+local list1 = {
 	{
 		id = "201",
 		name = "pass5",
@@ -327,27 +324,24 @@ local List1 = {
 		creator = { name = "MockCreator", hasVerifiedBadge = false }
 	}
 }
-local function buildLookup()
-	-- upvalues: List (copy), List1 (copy)
-	local T = {}
+local v1 = (function()
+	-- upvalues: list (copy), list1 (copy)
+	local t = {}
 	
-	for _, Value in ipairs(List) do
-		T["Product:" .. Value.id] = Value
+	for _, value in ipairs(list) do
+		t["Product:" .. value.id] = value
 	end
-	for _, Value1 in ipairs(List1) do
-		T["GamePass:" .. Value1.id] = Value1
+	for _, value1 in ipairs(list1) do
+		t["GamePass:" .. value1.id] = value1
 	end
-	return T
-end
+	return t
+end)()
 
-local v1 = buildLookup()
-
-local function parseIconImageAssetId(Text: string): number --[[ Line: 457 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string): number
 	return Text and tonumber((string.match(Text, "rbxassetid://(%d+)"))) or 0
 end
 
 local function shopItemToProductInfo(p1)
-	-- upvalues: parseIconImageAssetId (copy)
 	local Number: number = tonumber(p1.id) or 0
 	local Creator = p1.creator or { name = "", hasVerifiedBadge = false }
 	local Thumbnail: string = p1.thumbnail
@@ -362,7 +356,7 @@ local function shopItemToProductInfo(p1)
 		ProductId = Number,
 		AssetId = Number,
 		Updated = p1.updated,
-		IconImageAssetId = parseIconImageAssetId(Thumbnail),
+		IconImageAssetId = Thumbnail and tonumber((string.match(Thumbnail, "rbxassetid://(%d+)"))) or 0,
 		Creator = {
 			Name = Creator.name,
 			HasVerifiedBadge = Creator.hasVerifiedBadge
@@ -385,27 +379,27 @@ local function resolveRequest(Request)
 	}
 end
 
-local function resolveStreamDelaySeconds(p1) --[[ Line: 509 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	return if p1 == nil then math.random() * 0.5 elseif p1 == 0 then 0 else math.random() * p1
 end
 
 return {
-	MOCK_PRODUCT_ITEMS_FOR_TESTING = List,
-	MOCK_GAMEPASS_ITEMS_FOR_TESTING = List1,
+	MOCK_PRODUCT_ITEMS_FOR_TESTING = list,
+	MOCK_GAMEPASS_ITEMS_FOR_TESTING = list1,
 	multiGetProductInfo = function(p1, p2)
 		-- upvalues: PromiseModule (copy), resolveRequest (copy)
 		return PromiseModule.delay(if p2 == nil then 0.5 else p2):andThen(function()
 			-- upvalues: p1 (copy), resolveRequest (upval)
 			local Buffer = table.create(#p1)
 			
-			for i, Value in ipairs(p1) do
-				Buffer[i] = resolveRequest(Value)
+			for i, value in ipairs(p1) do
+				Buffer[i] = resolveRequest(value)
 			end
 			return Buffer
 		end)
 	end,
 	streamMultiGetProductInfo = function(p3, p4, p5)
-		-- upvalues: PromiseModule (copy), resolveRequest (copy), resolveStreamDelaySeconds (copy)
+		-- upvalues: PromiseModule (copy), resolveRequest (copy)
 		local CountP5 = #p3
 		
 		if CountP5 == 0 then
@@ -415,11 +409,11 @@ return {
 			local Count = 0
 			
 			return PromiseModule.new(function(Callback)
-				-- upvalues: p3 (copy), PromiseModule (upval), p5 (copy), resolveRequest (upval), Buffer (copy), p4 (copy), Count (ref), CountP5 (copy), resolveStreamDelaySeconds (upval)
-				for i, Value in ipairs(p3) do
-					PromiseModule.delay(resolveStreamDelaySeconds(p5)):andThen(function()
-						-- upvalues: resolveRequest (upval), Value (copy), Buffer (upval), i (copy), p4 (upval), Count (upval), CountP5 (upval), Callback (copy)
-						local ResolveRequestResult = resolveRequest(Value)
+				-- upvalues: p3 (copy), PromiseModule (upval), p5 (copy), resolveRequest (upval), Buffer (copy), p4 (copy), Count (ref), CountP5 (copy)
+				for i, value in ipairs(p3) do
+					PromiseModule.delay(if p5 == nil then math.random() * 0.5 elseif p5 == 0 then 0 else math.random() * p5):andThen(function()
+						-- upvalues: resolveRequest (upval), value (copy), Buffer (upval), i (copy), p4 (upval), Count (upval), CountP5 (upval), Callback (copy)
+						local ResolveRequestResult = resolveRequest(value)
 						Buffer[i] = ResolveRequestResult
 						p4.onResult(ResolveRequestResult)
 						Count += 1

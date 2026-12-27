@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local _ = require(DataHydration.Parent.HttpClient)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -11,43 +8,43 @@ local _ = require(script.Parent.CampaignStatsTypes)
 
 return function(p1)
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), FetchCampaignStatsModule (copy)
-	local p2 = p1 or {}
-	local Data = {
-		network = p2.network,
-		baseUrl = p2.baseUrl,
-		nowMs = p2.nowMs
+	local P0 = p1 or {}
+	local config = {
+		network = P0.network,
+		baseUrl = P0.baseUrl,
+		nowMs = P0.nowMs
 	}
-	local DataCacheModule = CreateDataCacheModule(p2.ttlSeconds or 300)
+	local DataCacheModule = CreateDataCacheModule(P0.ttlSeconds or 300)
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		replaceItems = true,
 		cache = DataCacheModule,
-		fetchFn = function(p3, _)
-			-- upvalues: FetchCampaignStatsModule (upval), Data (copy)
-			return FetchCampaignStatsModule.fetchCampaignStats(tonumber(p3), Data)
+		fetchFn = function(p2, _)
+			-- upvalues: FetchCampaignStatsModule (upval), config (copy)
+			return FetchCampaignStatsModule.fetchCampaignStats(tonumber(p2), config)
 		end
 	})
 	
 	return {
-		getCampaignStats = function(p3)
+		getCampaignStats = function(p2)
 			-- upvalues: DataResolverModule (copy)
-			return DataResolverModule.getCachedItem((tostring(p3)))
+			return DataResolverModule.getCachedItem((tostring(p2)))
 		end,
 		fetchCampaignStats = function(Number)
 			-- upvalues: DataResolverModule (copy)
 			return DataResolverModule.fetchItem((tostring(Number)))
 		end,
-		getAndFetchCampaignStats = function(p3, p4)
+		getAndFetchCampaignStats = function(p2, p3)
 			-- upvalues: DataResolverModule (copy)
-			return DataResolverModule.getAndFetchItem(tostring(p3), p4)
+			return DataResolverModule.getAndFetchItem(tostring(p2), p3)
 		end,
-		isCampaignStatsRequestInQueueOrInFlight = function(p3)
+		isCampaignStatsRequestInQueueOrInFlight = function(p2)
 			-- upvalues: DataResolverModule (copy)
-			return DataResolverModule.isRequestInQueueOrInFlight((tostring(p3)))
+			return DataResolverModule.isRequestInQueueOrInFlight((tostring(p2)))
 		end,
-		updateCampaignStats = function(p3, ByCampaign)
+		updateCampaignStats = function(p2, ByCampaign)
 			-- upvalues: DataCacheModule (copy)
-			DataCacheModule.replaceItem(tostring(p3), {
+			DataCacheModule.replaceItem(tostring(p2), {
 				byCampaign = ByCampaign,
 				failedMetrics = {
 					plays = false,

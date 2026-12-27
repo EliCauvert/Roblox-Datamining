@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local SocialExperienceJoin = script:FindFirstAncestor("SocialExperienceJoin")
+﻿local SocialExperienceJoin = script:FindFirstAncestor("SocialExperienceJoin")
 local Parent = SocialExperienceJoin.Parent
 local ReactModule = require(Parent.React)
 local NavigationModule = require(Parent.Navigation)
@@ -30,7 +27,6 @@ return function(p1)
 		-- upvalues: InitializeSocialExperienceJoinAnalyticsModule (upval), UseNavigationPropsResult (copy)
 		return InitializeSocialExperienceJoinAnalyticsModule(UseNavigationPropsResult.analyticProps)
 	end, { UseNavigationPropsResult.analyticProps })
-	local UseScreenSizeResult = UseScreenSizeFunction()
 	local UseUserProfilesFetchResult = UserProfilesModule.Hooks.useUserProfilesFetch({
 		userIds = { UseNavigationPropsResult.userId },
 		query = UserProfilesModule.Queries.userProfilesCombinedNameByUserIds
@@ -68,7 +64,7 @@ return function(p1)
 			UseNavigationPropsResult.openGameDetailsPeekViewClosed,
 			p1.openGameDetailsPeekView, UseResult
 		}),
-		screenSize = UseScreenSizeResult,
+		screenSize = UseScreenSizeFunction(),
 		userPrimaryName = CombinedNameFromId
 	})
 end

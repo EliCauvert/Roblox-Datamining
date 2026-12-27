@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local AvatarSwitcher = script:FindFirstAncestor("AvatarSwitcher")
 local Parent = AvatarSwitcher.Parent
 local ReactModule = require(Parent.React)
@@ -46,18 +43,17 @@ return function(p1)
 		end)
 	end, {})
 	local NoIsUseSignalStateResultMatch: boolean = FFlagAlignSideSheetWindowCloseRight and (not p1.verticalLayout and (not UseSignalStateResult1 and not IsUseSignalStateResultMatch))
-	local Element = ReactModule.createElement(TopBarModule, {
-		onClose = p1.toggleWindow,
-		hideClose = if FFlagAlignSideSheetWindowCloseRight then NoIsUseSignalStateResultMatch else nil
-	})
-	local Element1 = ReactModule.createElement(FoundationModule.View, { tag = "auto-y size-full-0 col gap-0" }, {
-		TopBar = Element,
+	local Element = ReactModule.createElement(FoundationModule.View, { tag = "auto-y size-full-0 col gap-0" }, {
+		TopBar = ReactModule.createElement(TopBarModule, {
+			onClose = p1.toggleWindow,
+			hideClose = if FFlagAlignSideSheetWindowCloseRight then NoIsUseSignalStateResultMatch else nil
+		}),
 		TimeoutBanner = ReactModule.createElement(FoundationModule.View, { tag = "auto-y size-full-0 bg-surface-200" }, {
 			Banner = ReactModule.createElement(TimeoutBanner, { shouldFetch = true, shouldNavigateOnClick = false })
 		})
 	})
-	local Element2 = ReactModule.createElement(OutfitsGridWithMessageModule)
-	local Element21 = ReactModule.createElement(PreviewPanelModule, { compactLayout = p1.verticalLayout })
+	local Element1 = ReactModule.createElement(OutfitsGridWithMessageModule)
+	local Element2 = ReactModule.createElement(PreviewPanelModule, { compactLayout = p1.verticalLayout })
 	
 	return (ReactModule.createElement("Frame", {
 		Active = true,
@@ -68,20 +64,20 @@ return function(p1)
 		Corner = ReactModule.createElement("UICorner", {
 			CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
 		}),
-		Layout = if UseSignalStateResult1 then ReactModule.createElement(EmptyStateModule, { headerSlot = Element1 }) elseif IsUseSignalStateResultMatch then ReactModule.createElement(SingleItemLayoutModule, {
-			headerSlot = Element1,
-			contentSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full padding-x-xlarge col gap-medium" }, { OutfitsGrid = Element2 })
+		Layout = if UseSignalStateResult1 then ReactModule.createElement(EmptyStateModule, { headerSlot = Element }) elseif IsUseSignalStateResultMatch then ReactModule.createElement(SingleItemLayoutModule, {
+			headerSlot = Element,
+			contentSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full padding-x-xlarge col gap-medium" }, { OutfitsGrid = Element1 })
 		}, {}) elseif p1.verticalLayout then ReactModule.createElement(VerticalLayoutModule, {
-			headerSlot = Element1,
-			topItemSlot = Element21,
+			headerSlot = Element,
+			topItemSlot = Element2,
 			bottomItemSlot = ReactModule.createElement(FoundationModule.View, {
 				tag = "size-full-full padding-x-xlarge padding-top-xlarge"
-			}, { OutfitsGrid = Element2 })
+			}, { OutfitsGrid = Element1 })
 		}) else ReactModule.createElement(HorizontalLayoutModule, {
-			headerSlot = Element1,
+			headerSlot = Element,
 			onClose = if NoIsUseSignalStateResultMatch then p1.toggleWindow else nil,
-			leftItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full padding-x-xlarge" }, { OutfitsGrid = Element2 }),
-			rightItemSlot = Element21
+			leftItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full padding-x-xlarge" }, { OutfitsGrid = Element1 }),
+			rightItemSlot = Element2
 		}),
 		RespawnDialogContainer = ReactModule.createElement(RespawnDialogContainerModule, {
 			toggleWindow = p1.toggleWindow,

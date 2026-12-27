@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local _ = require(Parent.Foundation)
@@ -39,16 +36,16 @@ return function(Frame: Frame)
 		-- upvalues: Frame (copy), FFlagBuildChatAttachmentTelemetryModule (upval), Telemetry (copy), UseRefResult (copy), UseStateResult2 (copy)
 		local List = {}
 		
-		for _, Item in Frame.items do
-			local Callback = assert(Item.onActivated, `Attachment menu item "{Item.id}" needs an onActivated`)
+		for _, item in Frame.items do
+			local Callback = assert(item.onActivated, `Attachment menu item "{item.id}" needs an onActivated`)
 			table.insert(List, {
-				id = Item.id,
-				text = Item.text,
-				icon = Item.icon,
+				id = item.id,
+				text = item.text,
+				icon = item.icon,
 				onActivated = function()
-					-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), Telemetry (upval), Item (copy), UseRefResult (upval), UseStateResult2 (upval), Callback (copy)
+					-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), Telemetry (upval), item (copy), UseRefResult (upval), UseStateResult2 (upval), Callback (copy)
 					if FFlagBuildChatAttachmentTelemetryModule and Telemetry ~= nil then
-						Telemetry.logMenuItemClick(Item.id)
+						Telemetry.logMenuItemClick(item.id)
 						UseRefResult.current = true
 					end
 					UseStateResult2(false)

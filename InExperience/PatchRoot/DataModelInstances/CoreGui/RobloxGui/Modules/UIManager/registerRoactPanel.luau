@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local UIManagerModule = require(Parent.UIManager)
 local ConstantsModule = require(Parent.Constants)
 
 return function(p1, PanelType)
 	-- upvalues: ConstantsModule (copy), UIManagerModule (copy)
 	local CameraFixedPanelProp = nil
-	local RoactPanelUigroup = ConstantsModule.ROACT_PANEL_UIGROUP_MAP[PanelType]
+	local ROACTPANELUIGROUP = ConstantsModule.ROACT_PANEL_UIGROUP_MAP[PanelType]
 	
-	if RoactPanelUigroup then
+	if ROACTPANELUIGROUP then
 		CameraFixedPanelProp = {
 			uiGroupElementOffset = ConstantsModule.ROACT_PANEL_UIGROUP_ELEMENT_OFFSET_MAP[PanelType]
 		}
@@ -21,7 +18,7 @@ return function(p1, PanelType)
 		uiType = ConstantsModule.SpatialUIType.SpatialUIRoact,
 		panelType = PanelType,
 		panelPositionProps = {
-			uiGroup = RoactPanelUigroup,
+			uiGroup = ROACTPANELUIGROUP,
 			cameraFixedPanelProp = CameraFixedPanelProp
 		}
 	})

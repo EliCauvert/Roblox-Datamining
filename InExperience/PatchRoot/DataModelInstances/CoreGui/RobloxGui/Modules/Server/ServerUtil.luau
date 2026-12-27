@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local InsertService = game:GetService("InsertService")
-local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui", math.huge).Modules
+﻿local InsertService = game:GetService("InsertService")
+local Modules = game:GetService("CoreGui"):WaitForChild("RobloxGui", 1e999).Modules
 
 local function getRelativePathArray(Modules, p1)
-	local Names = {}
+	local List = {}
 	while p1 ~= Modules do
 		if p1 == nil then
 			return nil
 		end
-		table.insert(Names, 1, p1.Name)
+		table.insert(List, 1, p1.Name)
 		p1 = p1.Parent
 	end
-	return Names
+	return List
 end
 
-local function isByteCodeMode(): boolean --[[ Line: 45 | Recovered 1 call inlined by the compiler ]]
+local function _(): boolean
 	return script.Source == ""
 end
 
@@ -43,15 +40,16 @@ return {
 		return Child.Source
 	end,
 	initSourceCodeFolder = function()
-		-- upvalues: InsertService (copy), Modules (copy), isByteCodeMode (copy)
-		if isByteCodeMode() then
+		-- upvalues: InsertService (copy), Modules (copy)
+		if script.Source == "" then
 			local ServerCoreScriptsRbxm = InsertService:LoadLocalAsset("rbxasset://models/ServerCoreScripts.rbxm")
 			local SourceCode = Instance.new("Folder")
 			SourceCode.Name = "SourceCode"
 			SourceCode.Parent = Modules
-			local Common = ServerCoreScriptsRbxm.Common
 			ServerCoreScriptsRbxm.Server.Parent = SourceCode
-			Common.Parent = SourceCode
+			ServerCoreScriptsRbxm.Common.Parent = SourceCode
+			
+			return
 		end
 	end
 }

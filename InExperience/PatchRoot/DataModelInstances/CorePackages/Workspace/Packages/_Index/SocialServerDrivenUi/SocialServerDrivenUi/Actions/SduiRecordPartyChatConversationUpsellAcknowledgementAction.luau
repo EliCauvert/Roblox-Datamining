@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
+﻿local SocialServerDrivenUi = script:FindFirstAncestor("SocialServerDrivenUi")
 local Parent = SocialServerDrivenUi.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
@@ -10,12 +7,12 @@ local RecordModalSequenceResponseFunction = require(Parent.AppChatNetworking).ht
 local GetSduiApiStoreFunction = require(Parent.SduiSharedUtilities).getSduiApiStore
 local RecordedModalActionsModule = require(SocialServerDrivenUi.Common.recordedModalActions)
 
-local function orNil(ConversationId) --[[ Line: 17 | Recovered 4 calls inlined by the compiler ]]
-	return if typeof(ConversationId) == "string" and ConversationId ~= "" then ConversationId else nil
+local function _(p1)
+	return if typeof(p1) == "string" and p1 ~= "" then p1 else nil
 end
 
 return function(p1, _, p2)
-	-- upvalues: SduiErrorType (copy), SduiActionType (copy), RecordedModalActionsModule (copy), RecordModalSequenceResponseFunction (copy), GetSduiApiStoreFunction (copy), orNil (copy)
+	-- upvalues: SduiErrorType (copy), SduiActionType (copy), RecordedModalActionsModule (copy), RecordModalSequenceResponseFunction (copy), GetSduiApiStoreFunction (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -39,9 +36,9 @@ return function(p1, _, p2)
 		return
 	end
 	local ModalSequence = ActionParams.modalSequence
-	local OrNilResult = orNil(ModalSequence)
+	local ModalSequence1 = if typeof(ModalSequence) == "string" and ModalSequence ~= "" then ModalSequence else nil
 	
-	if OrNilResult == nil then
+	if ModalSequence1 == nil then
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "Missing actionParam: modalSequence",
 			propName = "modalSequence",
@@ -51,13 +48,13 @@ return function(p1, _, p2)
 		return
 	end
 	local ModalVariant = ActionParams.modalVariant
-	local OrNilResult1 = orNil(ModalVariant)
+	local ModalVariant1 = if typeof(ModalVariant) == "string" and ModalVariant ~= "" then ModalVariant else nil
 	local ConversationId = ActionParams.conversationId
-	local OrNilResult2 = orNil(ConversationId)
+	local ConversationId1 = if typeof(ConversationId) == "string" and ConversationId ~= "" then ConversationId else nil
 	local FriendId = ActionParams.friendId
-	local OrNilResult3 = orNil(FriendId)
+	local FriendId1 = if typeof(FriendId) == "string" and FriendId ~= "" then FriendId else nil
 	
-	if OrNilResult2 == nil and OrNilResult3 == nil then
+	if ConversationId1 == nil and FriendId1 == nil then
 		p2.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 			message = "Missing actionParam: one of conversationId or friendId is required",
 			propName = "conversationId",
@@ -68,10 +65,10 @@ return function(p1, _, p2)
 	end
 	RecordModalSequenceResponseFunction(nil, {
 		actionType = RecordedModalAction,
-		modalSequence = OrNilResult,
-		modalVariant = OrNilResult1,
-		conversationId = OrNilResult2,
-		friendId = if OrNilResult2 == nil then OrNilResult3 else nil
+		modalSequence = ModalSequence1,
+		modalVariant = ModalVariant1,
+		conversationId = ConversationId1,
+		friendId = if ConversationId1 == nil then FriendId1 else nil
 	}):catch(function(Err)
 		-- upvalues: p2 (copy), SduiErrorType (upval), SduiActionType (upval)
 		p2.dependencies.logger.reportError(SduiErrorType.ActionNetworkRequestFailed, {

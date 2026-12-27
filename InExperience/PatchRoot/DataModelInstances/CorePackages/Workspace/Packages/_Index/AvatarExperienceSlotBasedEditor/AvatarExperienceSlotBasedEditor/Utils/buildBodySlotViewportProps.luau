@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local BodyAssetTypes = require(script.Parent.Parent.Constants).BodyAssetTypes
+﻿local BodyAssetTypes = require(script.Parent.Parent.Constants).BodyAssetTypes
 
 return function(p1, p2)
 	-- upvalues: BodyAssetTypes (copy)
 	local LookAssetInfos = {}
 	local Hex = p1:ToHex()
 	
-	for _, BodyAssetType in BodyAssetTypes do
-		local Text = tostring(BodyAssetType.Value)
+	for _, bodyAssetType in BodyAssetTypes do
+		local Text = tostring(bodyAssetType.Value)
 		local v1 = p2[Text]
 		
 		if v1 then

@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local Players = game:GetService("Players")
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local BlockedStatusChangedEvent = require(CorePackages.Workspace.Packages.BlockingUtility):GetBlockedStatusChangedEvent()
 local Default = require(script.Parent.Parent.VoiceChatServiceManager).default
-local VoiceStateContextModule = require(RobloxGui.Modules.VoiceChat.VoiceStateContext)
-local VoiceState = require(CorePackages.Workspace.Packages.VoiceChat).Constants.VOICE_STATE
+local VoiceStateContextModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.VoiceChat.VoiceStateContext)
+local VOICESTATE = require(CorePackages.Workspace.Packages.VoiceChat).Constants.VOICE_STATE
 local LocalPlayer = Players.LocalPlayer
 while not LocalPlayer do
 	Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
@@ -25,206 +21,234 @@ VoiceChatState = if game:GetEngineFeature("VoiceChatSupported") then Enum.VoiceC
 	Ended = 6,
 	Failed = 7
 }
-local Map = {
-	[VoiceChatState.Idle] = VoiceState.HIDDEN,
-	[VoiceChatState.Joining] = VoiceState.CONNECTING,
-	[VoiceChatState.JoiningRetry] = VoiceState.CONNECTING,
-	[VoiceChatState.Joined] = VoiceState.MUTED,
-	[VoiceChatState.Leaving] = VoiceState.MUTED,
-	[VoiceChatState.Ended] = VoiceState.HIDDEN,
-	[VoiceChatState.Failed] = VoiceState.ERROR
+local config = {
+	[VoiceChatState.Idle] = VOICESTATE.HIDDEN,
+	[VoiceChatState.Joining] = VOICESTATE.CONNECTING,
+	[VoiceChatState.JoiningRetry] = VOICESTATE.CONNECTING,
+	[VoiceChatState.Joined] = VOICESTATE.MUTED,
+	[VoiceChatState.Leaving] = VOICESTATE.MUTED,
+	[VoiceChatState.Ended] = VOICESTATE.HIDDEN,
+	[VoiceChatState.Failed] = VOICESTATE.ERROR
 }
 
-local function mapVoiceChatStateToVoiceState(Failed) --[[ Line: 74 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Map (copy), VoiceState (copy)
-	return if Map[Failed] then Map[Failed] else VoiceState.MUTED
+local function _(p1)
+	-- upvalues: config (copy), VOICESTATE (copy)
+	return if config[p1] then config[p1] else VOICESTATE.MUTED
 end
 
-local function mapParticipantStateToVoiceState(p1)
-	-- upvalues: VoiceState (copy)
-	local Inactive = VoiceState.INACTIVE
+local _ = function(p1)
+	-- upvalues: VOICESTATE (copy)
+	local INACTIVE = VOICESTATE.INACTIVE
 	
 	if p1.subscriptionFailed then
-		Inactive = VoiceState.ERROR
+		INACTIVE = VOICESTATE.ERROR
 		
-		return Inactive
+		return INACTIVE
 	end
 	if not p1.subscriptionCompleted then
-		Inactive = VoiceState.CONNECTING
+		INACTIVE = VOICESTATE.CONNECTING
 		
-		return Inactive
+		return INACTIVE
 	end
 	if p1.isMutedLocally then
-		Inactive = VoiceState.LOCAL_MUTED
+		INACTIVE = VOICESTATE.LOCAL_MUTED
 		
-		return Inactive
+		return INACTIVE
 	end
 	if p1.isMuted then
-		Inactive = VoiceState.MUTED
+		INACTIVE = VOICESTATE.MUTED
 		
-		return Inactive
+		return INACTIVE
 	end
 	if p1.isSignalActive then
-		Inactive = VoiceState.TALKING
+		INACTIVE = VOICESTATE.TALKING
 	end
-	return Inactive
+	return INACTIVE
 end
 
 return function(p1, Enabled, p2)
-	-- upvalues: Default (copy), ReactModule (copy), VoiceStateContextModule (copy), VoiceState (copy), UserId (copy), Map (copy), VoiceChatState (ref), BlockedStatusChangedEvent (copy), mapVoiceChatStateToVoiceState (copy)
+	-- upvalues: Default (copy), ReactModule (copy), VoiceStateContextModule (copy), VOICESTATE (copy), UserId (copy), config (copy), VoiceChatState (ref), BlockedStatusChangedEvent (copy)
 	local VoiceChatServiceManager = p2 and p2.voiceChatServiceManager or Default
 	local UseContextResult = ReactModule.useContext(VoiceStateContextModule.Context)
-	local UseStateResult, UseStateResult2 = ReactModule.useState(VoiceState.HIDDEN)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(VOICESTATE.HIDDEN)
 	ReactModule.useEffect(function()
-		-- upvalues: UseContextResult (copy), p1 (copy), Enabled (copy), UseStateResult2 (copy), VoiceState (upval), UserId (upval), UseStateResult (copy), Map (upval), VoiceChatServiceManager (copy), VoiceChatState (upval), BlockedStatusChangedEvent (upval), mapVoiceChatStateToVoiceState (upval)
+		-- upvalues: UseContextResult (copy), p1 (copy), Enabled (copy), UseStateResult2 (copy), VOICESTATE (upval), UserId (upval), UseStateResult (copy), config (upval), VoiceChatServiceManager (copy), VoiceChatState (upval), BlockedStatusChangedEvent (upval)
 		if UseContextResult.voiceEnabled and p1 and not Enabled then
 			local Number: number? = tonumber(p1)
 			local Text = tostring(p1)
 			local IsUserIdMatch = UserId == Number
 			local Flag = nil
-			local EventConnections = {}
+			local List = {}
 			local Flag1 = false
 			
-			local function updateVoiceState(Hidden) --[[ Line: 117 | Recovered 7 calls inlined by the compiler ]]
+			local function _(p3)
 				-- upvalues: Flag1 (ref), UseStateResult2 (upval)
 				if not Flag1 then
-					UseStateResult2(Hidden)
+					UseStateResult2(p3)
 				end
 			end
 			
-			local function setVoiceEnabled(VoiceState1)
-				-- upvalues: UseStateResult (upval), IsUserIdMatch (copy), Map (upval), VoiceState (upval), VoiceChatServiceManager (upval), Text (copy), Flag (ref), VoiceChatState (upval), Flag1 (ref), UseStateResult2 (upval), updateVoiceState (copy), mapVoiceChatStateToVoiceState (upval)
-				local Talking = UseStateResult
+			local function setVoiceEnabled(VoiceState)
+				-- upvalues: UseStateResult (upval), IsUserIdMatch (copy), config (upval), VOICESTATE (upval), VoiceChatServiceManager (upval), Text (copy), Flag (ref), VoiceChatState (upval), Flag1 (ref), UseStateResult2 (upval)
+				local MUTED = UseStateResult
 				
 				if IsUserIdMatch then
-					Talking = mapVoiceChatStateToVoiceState(VoiceState1)
+					MUTED = if config[VoiceState] then config[VoiceState] else VOICESTATE.MUTED
 				else
 					local Participant = VoiceChatServiceManager.participants[Text]
 					
 					if Participant and not Flag then
-						Talking = VoiceState.INACTIVE
+						MUTED = VOICESTATE.INACTIVE
 						
 						if Participant.subscriptionFailed then
-							Talking = VoiceState.ERROR
+							MUTED = VOICESTATE.ERROR
 						elseif Participant.subscriptionCompleted then
 							if Participant.isMutedLocally then
-								Talking = VoiceState.LOCAL_MUTED
+								MUTED = VOICESTATE.LOCAL_MUTED
 							elseif Participant.isMuted then
-								Talking = VoiceState.MUTED
+								MUTED = VOICESTATE.MUTED
 							elseif Participant.isSignalActive then
-								Talking = VoiceState.TALKING
+								MUTED = VOICESTATE.TALKING
 							end
 						else
-							Talking = VoiceState.CONNECTING
+							MUTED = VOICESTATE.CONNECTING
 						end
 					end
 				end
-				if VoiceState1 == VoiceChatState.Failed then
+				if VoiceState == VoiceChatState.Failed then
 					if not IsUserIdMatch then
-						Talking = VoiceState.HIDDEN
+						MUTED = VOICESTATE.HIDDEN
 					end
-				elseif VoiceState1 == VoiceChatState.Joined and not VoiceChatServiceManager.localMuted and IsUserIdMatch then
-					Talking = if VoiceChatServiceManager.isTalking then VoiceState.TALKING elseif VoiceChatServiceManager.localMuted then VoiceState.MUTED else VoiceState.INACTIVE
+				elseif VoiceState == VoiceChatState.Joined and not VoiceChatServiceManager.localMuted and IsUserIdMatch then
+					MUTED = if VoiceChatServiceManager.isTalking then VOICESTATE.TALKING elseif VoiceChatServiceManager.localMuted then VOICESTATE.MUTED else VOICESTATE.INACTIVE
 				end
-				updateVoiceState(Talking)
+				if not Flag1 then
+					UseStateResult2(MUTED)
+				end
 			end
 			
 			setVoiceEnabled(UseContextResult.voiceState)
 			delay(0, function()
-				-- upvalues: Flag1 (ref), setVoiceEnabled (copy), UseContextResult (upval), IsUserIdMatch (copy), EventConnections (copy), VoiceChatServiceManager (upval), VoiceState (upval), UseStateResult2 (upval), Text (copy), Flag (ref), Number (copy), BlockedStatusChangedEvent (upval), updateVoiceState (copy)
+				-- upvalues: Flag1 (ref), setVoiceEnabled (copy), UseContextResult (upval), IsUserIdMatch (copy), List (copy), VoiceChatServiceManager (upval), VOICESTATE (upval), UseStateResult2 (upval), Text (copy), Flag (ref), Number (copy), BlockedStatusChangedEvent (upval)
 				if Flag1 then return end
 				setVoiceEnabled(UseContextResult.voiceState)
 				
 				if IsUserIdMatch then
-					table.insert(EventConnections, VoiceChatServiceManager.talkingChanged.Event:Connect(function(p3)
-						-- upvalues: VoiceState (upval), Flag1 (upval), UseStateResult2 (upval), updateVoiceState (upval)
-						local Talking = if p3 then VoiceState.TALKING else VoiceState.INACTIVE
-						updateVoiceState(Talking)
+					table.insert(List, VoiceChatServiceManager.talkingChanged.Event:Connect(function(p3)
+						-- upvalues: VOICESTATE (upval), Flag1 (upval), UseStateResult2 (upval)
+						local TALKING = if p3 then VOICESTATE.TALKING else VOICESTATE.INACTIVE
+						
+						if not Flag1 then
+							UseStateResult2(TALKING)
+						end
 					end))
-					table.insert(EventConnections, VoiceChatServiceManager.muteChanged.Event:Connect(function(p3)
-						-- upvalues: VoiceState (upval), Flag1 (upval), UseStateResult2 (upval), updateVoiceState (upval)
-						local Muted = if p3 then VoiceState.MUTED else VoiceState.INACTIVE
-						updateVoiceState(Muted)
+					table.insert(List, VoiceChatServiceManager.muteChanged.Event:Connect(function(p3)
+						-- upvalues: VOICESTATE (upval), Flag1 (upval), UseStateResult2 (upval)
+						local MUTED = if p3 then VOICESTATE.MUTED else VOICESTATE.INACTIVE
+						
+						if not Flag1 then
+							UseStateResult2(MUTED)
+						end
 					end))
+					
+					return
 				else
-					table.insert(EventConnections, VoiceChatServiceManager.participantsUpdate.Event:Connect(function(p3)
-						-- upvalues: Text (upval), Flag (upval), VoiceState (upval), Flag1 (upval), UseStateResult2 (upval), updateVoiceState (upval)
+					table.insert(List, VoiceChatServiceManager.participantsUpdate.Event:Connect(function(p3)
+						-- upvalues: Text (upval), Flag (upval), VOICESTATE (upval), Flag1 (upval), UseStateResult2 (upval)
 						local v1 = p3[Text]
 						
 						if v1 and not Flag then
-							local Inactive = VoiceState.INACTIVE
+							local INACTIVE = VOICESTATE.INACTIVE
 							
 							if v1.subscriptionFailed then
-								Inactive = VoiceState.ERROR
+								INACTIVE = VOICESTATE.ERROR
 							elseif v1.subscriptionCompleted then
 								if v1.isMutedLocally then
-									Inactive = VoiceState.LOCAL_MUTED
+									INACTIVE = VOICESTATE.LOCAL_MUTED
 								elseif v1.isMuted then
-									Inactive = VoiceState.MUTED
+									INACTIVE = VOICESTATE.MUTED
 								elseif v1.isSignalActive then
-									Inactive = VoiceState.TALKING
+									INACTIVE = VOICESTATE.TALKING
 								end
 							else
-								Inactive = VoiceState.CONNECTING
+								INACTIVE = VOICESTATE.CONNECTING
 							end
 							if not Flag1 then
-								UseStateResult2(Inactive)
+								UseStateResult2(INACTIVE)
+								
+								return
 							end
 						else
-							local Hidden = VoiceState.HIDDEN
-							updateVoiceState(Hidden)
+							local HIDDEN = VOICESTATE.HIDDEN
+							
+							if not Flag1 then
+								UseStateResult2(HIDDEN)
+							end
 						end
 					end))
-					table.insert(EventConnections, VoiceChatServiceManager.participantLeft.Event:Connect(function(_, Number1)
-						-- upvalues: Number (upval), VoiceState (upval), Flag1 (upval), UseStateResult2 (upval), updateVoiceState (upval)
+					table.insert(List, VoiceChatServiceManager.participantLeft.Event:Connect(function(_, Number1)
+						-- upvalues: Number (upval), VOICESTATE (upval), Flag1 (upval), UseStateResult2 (upval)
 						if Number1 == Number then
-							local Hidden = VoiceState.HIDDEN
-							updateVoiceState(Hidden)
+							local HIDDEN = VOICESTATE.HIDDEN
+							
+							if not Flag1 then
+								UseStateResult2(HIDDEN)
+							end
 						end
 					end))
-					table.insert(EventConnections, VoiceChatServiceManager.participantJoined.Event:Connect(function(_, Number1)
-						-- upvalues: Number (upval), VoiceState (upval), Flag1 (upval), UseStateResult2 (upval), updateVoiceState (upval)
+					table.insert(List, VoiceChatServiceManager.participantJoined.Event:Connect(function(_, Number1)
+						-- upvalues: Number (upval), VOICESTATE (upval), Flag1 (upval), UseStateResult2 (upval)
 						if Number1 == Number then
-							local Hidden = VoiceState.HIDDEN
-							updateVoiceState(Hidden)
+							local HIDDEN = VOICESTATE.HIDDEN
+							
+							if not Flag1 then
+								UseStateResult2(HIDDEN)
+							end
 						end
 					end))
-					table.insert(EventConnections, BlockedStatusChangedEvent:Connect(function(Number1, p3)
-						-- upvalues: Number (upval), Flag (upval), VoiceState (upval), Flag1 (upval), UseStateResult2 (upval), VoiceChatServiceManager (upval), Text (upval), updateVoiceState (upval)
+					table.insert(List, BlockedStatusChangedEvent:Connect(function(Number1, p3)
+						-- upvalues: Number (upval), Flag (upval), VOICESTATE (upval), Flag1 (upval), UseStateResult2 (upval), VoiceChatServiceManager (upval), Text (upval)
 						if Number == Number1 then
 							if p3 then
 								Flag = true
-								local Hidden = VoiceState.HIDDEN
+								local HIDDEN = VOICESTATE.HIDDEN
 								
 								if not Flag1 then
-									UseStateResult2(Hidden)
+									UseStateResult2(HIDDEN)
+									
+									return
 								end
 							else
 								Flag = nil
 								local Participant = VoiceChatServiceManager.participants[Text]
 								
 								if Participant then
-									local Inactive = VoiceState.INACTIVE
+									local INACTIVE = VOICESTATE.INACTIVE
 									
 									if Participant.subscriptionFailed then
-										Inactive = VoiceState.ERROR
+										INACTIVE = VOICESTATE.ERROR
 									elseif Participant.subscriptionCompleted then
 										if Participant.isMutedLocally then
-											Inactive = VoiceState.LOCAL_MUTED
+											INACTIVE = VOICESTATE.LOCAL_MUTED
 										elseif Participant.isMuted then
-											Inactive = VoiceState.MUTED
+											INACTIVE = VOICESTATE.MUTED
 										elseif Participant.isSignalActive then
-											Inactive = VoiceState.TALKING
+											INACTIVE = VOICESTATE.TALKING
 										end
 									else
-										Inactive = VoiceState.CONNECTING
+										INACTIVE = VOICESTATE.CONNECTING
 									end
 									if not Flag1 then
-										UseStateResult2(Inactive)
+										UseStateResult2(INACTIVE)
+										
+										return
 									end
 								else
-									local Hidden = VoiceState.HIDDEN
-									updateVoiceState(Hidden)
+									local HIDDEN = VOICESTATE.HIDDEN
+									
+									if not Flag1 then
+										UseStateResult2(HIDDEN)
+									end
 								end
 							end
 						end
@@ -233,17 +257,17 @@ return function(p1, Enabled, p2)
 			end)
 			
 			return function()
-				-- upvalues: Flag1 (ref), EventConnections (copy)
+				-- upvalues: Flag1 (ref), List (copy)
 				Flag1 = true
 				delay(0, function()
-					-- upvalues: EventConnections (upval)
-					for _, EventConnection in EventConnections do
-						EventConnection:disconnect()
+					-- upvalues: List (upval)
+					for _, value in List do
+						value:disconnect()
 					end
 				end)
 			end
 		else
-			UseStateResult2(VoiceState.HIDDEN)
+			UseStateResult2(VOICESTATE.HIDDEN)
 			
 			return function() end
 		end

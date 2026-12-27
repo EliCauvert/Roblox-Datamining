@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Parent = script.Parent.Parent
 local UtilAndTabModule = require(Parent.UtilAndTab)
@@ -12,7 +9,7 @@ local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local MainRowPadding = ConstantsModule.GeneralFormatting.MainRowPadding
 local Mono = ConstantsModule.Font.Mono
 local _Color3 = Color3.fromRGB(220, 220, 220)
-local BatchInfo = {
+local config = {
 	BatchCreated = {
 		RequestOrchestratorDataModule.registerBatch,
 		RequestOrchestratorDataModule.trackQueueOnCreated
@@ -50,13 +47,13 @@ local function makeLabel(Text, LayoutOrder)
 	})
 end
 
-local function cloneSet(List)
-	local T = {}
+local function _(List)
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		T[i] = Value
+	for i, value in pairs(List) do
+		t[i] = value
 	end
-	return T
+	return t
 end
 
 local MainViewRequestOrchestrator = RoactModule.Component:extend("MainViewRequestOrchestrator")
@@ -76,8 +73,8 @@ function MainViewRequestOrchestrator.init(p1)
 		-- upvalues: p1 (copy)
 		local SelectedTypes = {}
 		
-		for i, SelectedType in pairs(p1.state.selectedTypes) do
-			SelectedTypes[i] = SelectedType
+		for i, selectedType in pairs(p1.state.selectedTypes) do
+			SelectedTypes[i] = selectedType
 		end
 		SelectedTypes[Key] = not SelectedTypes[Key] or nil
 		p1:setState({ selectedTypes = SelectedTypes })
@@ -93,8 +90,8 @@ function MainViewRequestOrchestrator.observeType(Model, OrchestratorType)
 	if ObserveTypeResult then
 		local SelectedTypes = {}
 		
-		for i, SelectedType in pairs(Model.state.selectedTypes) do
-			SelectedTypes[i] = SelectedType
+		for i, selectedType in pairs(Model.state.selectedTypes) do
+			SelectedTypes[i] = selectedType
 		end
 		SelectedTypes[ObserveTypeResult] = true
 		Model:setState({ selectedTypes = SelectedTypes })
@@ -102,7 +99,7 @@ function MainViewRequestOrchestrator.observeType(Model, OrchestratorType)
 end
 
 function MainViewRequestOrchestrator.didMount(p2)
-	-- upvalues: RequestOrchestratorDataModule (copy), BatchInfo (copy), RunService (copy)
+	-- upvalues: RequestOrchestratorDataModule (copy), config (copy), RunService (copy)
 	p2:setState({ utilTabHeight = p2.utilRef.current.Size.Y.Offset })
 	local RequestOrchestratorService = game:GetService("RequestOrchestratorService")
 	local Success, Result = pcall(function()
@@ -116,23 +113,23 @@ function MainViewRequestOrchestrator.didMount(p2)
 		if #ObserveTypesResult > 0 then
 			local SelectedTypes = {}
 			
-			for i, SelectedType in pairs(p2.state.selectedTypes) do
-				SelectedTypes[i] = SelectedType
+			for i, selectedType in pairs(p2.state.selectedTypes) do
+				SelectedTypes[i] = selectedType
 			end
-			for _, Value in ipairs(ObserveTypesResult) do
-				SelectedTypes[Value] = true
+			for _, value in ipairs(ObserveTypesResult) do
+				SelectedTypes[value] = true
 			end
 			p2:setState({ selectedTypes = SelectedTypes })
 		end
 	end
-	for i1, Value1 in pairs(BatchInfo) do
+	for i1, value1 in pairs(config) do
 		p2.connections[i1] = RequestOrchestratorService[i1]:Connect(function(p3)
-			-- upvalues: p2 (copy), Value1 (copy)
+			-- upvalues: p2 (copy), value1 (copy)
 			local OrchestratorType = p3.orchestratorType or "Unknown"
 			p2:observeType(OrchestratorType)
 			
-			for _, Value in ipairs(Value1) do
-				Value(p2.model, OrchestratorType, p3)
+			for _, value in ipairs(value1) do
+				value(p2.model, OrchestratorType, p3)
 			end
 			p2:setState({})
 		end)
@@ -145,8 +142,8 @@ function MainViewRequestOrchestrator.didMount(p2)
 end
 
 function MainViewRequestOrchestrator.willUnmount(p3)
-	for _, Connection in pairs(p3.connections) do
-		Connection:Disconnect()
+	for _, connection in pairs(p3.connections) do
+		connection:Disconnect()
 	end
 	p3.connections = {}
 end
@@ -162,10 +159,9 @@ end
 function MainViewRequestOrchestrator.render(p4)
 	-- upvalues: RoactModule (copy), MainRowPadding (copy), UtilAndTabModule (copy), makeLabel (copy), DropDownModule (copy), OrchestratorRowModule (copy), ConstantsModule (copy)
 	local Size = p4.props.size
-	local UtilTabHeight: number = p4.state.utilTabHeight
 	local SelectedTypes = p4.state.selectedTypes
 	local AllTypes = p4.model.allTypes
-	local Data = {
+	local config = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = UDim.new(0, MainRowPadding)
@@ -180,17 +176,17 @@ function MainViewRequestOrchestrator.render(p4)
 		})
 	}
 	
-	if UtilTabHeight > 0 then
+	if p4.state.utilTabHeight > 0 then
 		local Count = 0
 		local v1 = nil
 		
-		for i, AllType in ipairs(AllTypes) do
+		for i, allType in ipairs(AllTypes) do
 			if SelectedTypes[i] then
 				Count += 1
-				v1 = AllType
+				v1 = allType
 			end
 		end
-		Data.Controls = RoactModule.createElement("Frame", {
+		config.Controls = RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 2,
 			Size = UDim2.new(1, 0, 0, 24)
@@ -212,14 +208,14 @@ function MainViewRequestOrchestrator.render(p4)
 			})
 		})
 		
-		for i1, AllType in ipairs(AllTypes) do
+		for i1, allType1 in ipairs(AllTypes) do
 			if SelectedTypes[i1] then
-				Data["Row_" .. AllType] = RoactModule.createElement(OrchestratorRowModule, {
-					orchestratorType = AllType,
-					batches = p4.model.batchesByType[AllType] or {},
-					queue = p4.model.queues[AllType],
-					cache = p4.model.cacheByType[AllType],
-					observedMaxBatchSize = p4.model.observedMaxByType[AllType],
+				config["Row_" .. allType1] = RoactModule.createElement(OrchestratorRowModule, {
+					orchestratorType = allType1,
+					batches = p4.model.batchesByType[allType1] or {},
+					queue = p4.model.queues[allType1],
+					cache = p4.model.cacheByType[allType1],
+					observedMaxBatchSize = p4.model.observedMaxByType[allType1],
 					panelWidth = Size.X.Offset,
 					now = p4.model.now,
 					size = UDim2.new(1, 0, 0, 52),
@@ -233,7 +229,7 @@ function MainViewRequestOrchestrator.render(p4)
 		LayoutOrder = 4,
 		Size = Size,
 		BackgroundColor3 = ConstantsModule.Color.BaseGray
-	}, Data)
+	}, config)
 end
 
 return MainViewRequestOrchestrator

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local ReactModule = require(game:GetService("CorePackages").Packages.React)
+﻿local ReactModule = require(game:GetService("CorePackages").Packages.React)
 local Parent = script.Parent.Parent
 local FTUXSlideshowDataModule = require(Parent.Resources.FTUXSlideshowData)
 local FTUXConstantsModule = require(Parent.Resources.FTUXConstants)
@@ -20,10 +17,10 @@ return function(p1)
 	local FTUXSlideshowDataModuleEntry = FTUXSlideshowDataModule[Platform]
 	local PanelConstants = FTUXConstantsModule[Platform].PanelConstants
 	local FTUXSlideshowDataModuleEntry1 = FTUXSlideshowDataModuleEntry[UseStateResult]
-	local ContentHeightRatio = PanelConstants.CONTENT_HEIGHT_RATIO
-	local FooterHeightRatio = PanelConstants.FOOTER_HEIGHT_RATIO
-	local ContentPaddingRatio = PanelConstants.CONTENT_PADDING / PanelConstants.SLIDESHOW_FRAME_WIDTH
-	local XScale = 1 - 2 * ContentPaddingRatio
+	local CONTENTHEIGHTRATIO = PanelConstants.CONTENT_HEIGHT_RATIO
+	local FOOTERHEIGHTRATIO = PanelConstants.FOOTER_HEIGHT_RATIO
+	local CONTENTPADDINGRatio = PanelConstants.CONTENT_PADDING / PanelConstants.SLIDESHOW_FRAME_WIDTH
+	local XScale = 1 - 2 * CONTENTPADDINGRatio
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy), UseStateResult (copy)
 		UseStateResult2(UseStateResult + 1)
@@ -54,13 +51,13 @@ return function(p1)
 		ContentFrame = ReactModule.createElement("Frame", {
 			LayoutOrder = 2,
 			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, ContentHeightRatio, 0),
+			Size = UDim2.new(1, 0, CONTENTHEIGHTRATIO, 0),
 			Position = UDim2.new(0, 0, 0, 0)
 		}, {
 			Content = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(XScale, 0, 1, 0),
-				Position = UDim2.new(ContentPaddingRatio, 0, 0, 0)
+				Position = UDim2.new(CONTENTPADDINGRatio, 0, 0, 0)
 			}, {
 				ContentLayout = ReactModule.createElement("UIListLayout", {
 					Padding = UDim.new(0.05, 0),
@@ -89,13 +86,13 @@ return function(p1)
 		FooterFrame = ReactModule.createElement("Frame", {
 			LayoutOrder = 3,
 			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, FooterHeightRatio, 0),
+			Size = UDim2.new(1, 0, FOOTERHEIGHTRATIO, 0),
 			Position = UDim2.new(0, 0, 0, 0)
 		}, {
 			Footer = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(XScale, 0, 1, 0),
-				Position = UDim2.new(ContentPaddingRatio, 0, 0, 0)
+				Position = UDim2.new(CONTENTPADDINGRatio, 0, 0, 0)
 			}, {
 				ContentLayout = ReactModule.createElement("UIListLayout", {
 					Padding = if UseStateResult == #FTUXSlideshowDataModuleEntry then UDim.new(0, 0) else UDim.new(0.2, 0) or UDim.new(0, 0),

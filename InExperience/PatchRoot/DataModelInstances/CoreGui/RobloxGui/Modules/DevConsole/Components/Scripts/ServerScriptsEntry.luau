@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local Components = script.Parent.Parent.Parent.Components
 local CellLabelModule = require(Components.CellLabel)
 local BannerButtonModule = require(Components.BannerButton)
@@ -20,14 +17,10 @@ local ConvertTimeStampModule = require(script.Parent.Parent.Parent.Util.convertT
 return function(p1)
 	-- upvalues: RoactModule (copy), BannerButtonModule (copy), EntryFrameHeight (copy), ActivityBoxWidth (copy), ActivityBoxPadding (copy), CellLabelModule (copy), _UDim2 (copy), LineWidth (copy), LineColor (copy), LineGraphModule (copy), LineGraphHeight (copy), ConvertTimeStampModule (copy), ChartHeaderNames (copy)
 	local ScriptData = p1.scriptData
-	local FrameHeight = p1.frameHeight
 	local ShowGraph = p1.showGraph
-	local LayoutOrder = p1.layoutOrder
-	local ActivityBoxColor = p1.activityBoxColor
 	local EntryCellSize = p1.entryCellSize
 	local CellOffset = p1.cellOffset
 	local VerticalOffsets = p1.verticalOffsets
-	local OnButtonPress = p1.onButtonPress
 	local GetX = p1.getX
 	local GetActivity = p1.getActivity
 	local GetRate = p1.getRate
@@ -37,19 +30,19 @@ return function(p1)
 	
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, FrameHeight),
-		LayoutOrder = LayoutOrder
+		Size = UDim2.new(1, 0, 0, p1.frameHeight),
+		LayoutOrder = p1.layoutOrder
 	}, {
 		button = RoactModule.createElement(BannerButtonModule, {
 			size = UDim2.new(1, 0, 0, EntryFrameHeight),
 			pos = UDim2.new(),
 			isExpanded = ShowGraph,
-			onButtonPress = OnButtonPress
+			onButtonPress = p1.onButtonPress
 		}, {
 			ActivityBox = RoactModule.createElement("Frame", {
 				Size = UDim2.new(0, ActivityBoxWidth, 0, ActivityBoxWidth),
 				Position = UDim2.new(0, ActivityBoxPadding, 0, (EntryFrameHeight - ActivityBoxWidth) / 2),
-				BackgroundColor3 = ActivityBoxColor
+				BackgroundColor3 = p1.activityBoxColor
 			}),
 			ScriptName = RoactModule.createElement(CellLabelModule, {
 				text = ScriptData.name,

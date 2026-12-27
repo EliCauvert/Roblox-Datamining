@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
-local Parent = InExperienceShop.Parent
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local GetInExperienceShopStoreModule = require(InExperienceShop.Stores.getInExperienceShopStore)
-local IsSideSheetEnabledModule = require(Parent.InExperienceSideSheetUtils.isSideSheetEnabled)
+local IsSideSheetEnabledModule = require(InExperienceShop.Parent.InExperienceSideSheetUtils.isSideSheetEnabled)
 
 return function()
 	-- upvalues: IsSideSheetEnabledModule (copy), GetInExperienceShopStoreModule (copy)

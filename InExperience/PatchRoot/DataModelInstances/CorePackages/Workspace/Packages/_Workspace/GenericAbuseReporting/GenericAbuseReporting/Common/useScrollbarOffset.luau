@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("GenericAbuseReporting").Parent.React)
 
 return function(p1, p2): number
 	-- upvalues: ReactModule (copy)
@@ -10,6 +7,8 @@ return function(p1, p2): number
 		-- upvalues: p1 (copy), p2 (copy), UseStateResult2 (copy)
 		if p2.Y < p1.Y then
 			UseStateResult2(true)
+			
+			return
 		else
 			UseStateResult2(false)
 		end

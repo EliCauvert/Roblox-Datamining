@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -15,7 +12,7 @@ local ControlState = UIBloxModule.Core.Control.Enum.ControlState
 local MemoResult = MemoFunction(UIBloxModule.Core.Control.Interactable)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local _ = require(AppChat.types)
-local Data = {
+local config = {
 	BackgroundTransparency = 0,
 	onPressedBackgroundTransparency = 1,
 	LayoutOrder = 0,
@@ -33,8 +30,8 @@ local Data = {
 }
 
 return MemoFunction(function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseStateFunction (copy), ControlState (copy), ReactModule (copy), UseMemoFunction (copy), UseCursorFunction (copy), FoundationModule (copy), MemoResult (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStateFunction (copy), ControlState (copy), ReactModule (copy), UseMemoFunction (copy), UseCursorFunction (copy), FoundationModule (copy), MemoResult (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStateResult, UseStateResult2 = UseStateFunction(ControlState.Initialize)
 	local UseResult = ReactModule.useCallback(function(_, p2)
 		-- upvalues: JoinResult (copy), UseStateResult2 (copy)
@@ -81,10 +78,6 @@ return MemoFunction(function(p1)
 		JoinResult.dividerColor3,
 		JoinResult.avatarCircleCellWidth
 	})
-	local UseMemoResult2 = UseMemoFunction(function()
-		-- upvalues: CryoModule (upval), JoinResult (copy), UseMemoResult (copy), UseMemoResult1 (copy)
-		return CryoModule.Dictionary.join(JoinResult.children or {}, { overlay = UseMemoResult, divider = UseMemoResult1 })
-	end, { JoinResult.children, UseMemoResult, UseMemoResult1 })
 	
 	return ReactModule.createElement(MemoResult, {
 		onStateChanged = UseResult,
@@ -99,5 +92,8 @@ return MemoFunction(function(p1)
 		BackgroundTransparency = JoinResult.BackgroundTransparency,
 		LayoutOrder = JoinResult.LayoutOrder,
 		BorderSizePixel = 0
-	}, UseMemoResult2)
+	}, (UseMemoFunction(function()
+		-- upvalues: CryoModule (upval), JoinResult (copy), UseMemoResult (copy), UseMemoResult1 (copy)
+		return CryoModule.Dictionary.join(JoinResult.children or {}, { overlay = UseMemoResult, divider = UseMemoResult1 })
+	end, { JoinResult.children, UseMemoResult, UseMemoResult1 })))
 end)

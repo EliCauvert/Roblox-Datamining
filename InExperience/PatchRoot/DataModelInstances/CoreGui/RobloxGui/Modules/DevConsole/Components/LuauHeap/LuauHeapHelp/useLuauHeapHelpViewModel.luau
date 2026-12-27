@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local Packages = CorePackages.Packages
 local ReactModule = require(Packages.React)
@@ -11,13 +8,13 @@ local FocusNavigationUtilsModule = require(CorePackages.Workspace.Packages.Focus
 local InputHandlersModule = require(Packages.InputHandlers)
 local _ = require(script.Parent.LuauHeapHelpView)
 local NavigateBack = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.Escape] = NavigateBack,
 	[Enum.KeyCode.ButtonB] = NavigateBack
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), FocusNavigationUtilsModule (copy), ReactFocusNavigationModule (copy), NavigateBack (copy), InputHandlersModule (copy), Map (copy), ContextActionService (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), FocusNavigationUtilsModule (copy), ReactFocusNavigationModule (copy), NavigateBack (copy), InputHandlersModule (copy), EventMap (copy), ContextActionService (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
@@ -45,12 +42,12 @@ return function(p1)
 			return not p2
 		end)
 	end, {})
-	local UseFocusRootResult = FocusNavigationUtilsModule.useFocusRoot({
+	local UseDefaultFocusBehaviorResult, UseDefaultFocusBehaviorResult2 = ReactFocusNavigationModule.useDefaultFocusBehavior((FocusNavigationUtilsModule.useFocusRoot({
 		isAutoFocusRoot = true,
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.PopUp,
 		isFocusable = UseStateResult,
-		eventMap = Map,
+		eventMap = EventMap,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: NavigateBack (upval), InputHandlersModule (upval), UseResult (copy)
 			return {
@@ -63,8 +60,7 @@ return function(p1)
 				}
 			}
 		end, { UseResult })
-	})
-	local UseDefaultFocusBehaviorResult, UseDefaultFocusBehaviorResult2 = ReactFocusNavigationModule.useDefaultFocusBehavior(UseFocusRootResult)
+	})))
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseResult2 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseDefaultFocusBehaviorResult (copy), UseStateResult2_1 (copy)
@@ -103,10 +99,10 @@ return function(p1)
 	local Smallest = math.min(UseTokensResult.Size.Size_2400 * 4, p1.viewportSize.X)
 	local Largest = math.max(1, Smallest - UseTokensResult.Padding.Medium * 2)
 	local BodySmall = UseTokensResult.Typography.BodySmall
-	local UseTextSizeResult = FoundationModule.Hooks.useTextSize(p1.text, BodySmall, Vector2.new(Largest, math.huge))
-	local CeiledY = if UseTextSizeResult then math.ceil(UseTextSizeResult.Y * BodySmall.LineHeight) else BodySmall.FontSize
+	local UseTextSizeResult = FoundationModule.Hooks.useTextSize(p1.text, BodySmall, Vector2.new(Largest, 1e999))
+	local Ceiled = if UseTextSizeResult then math.ceil(UseTextSizeResult.Y * BodySmall.LineHeight) else BodySmall.FontSize
 	local LabelSmall = UseTokensResult.Typography.LabelSmall
-	local UseTextSizeResult1 = FoundationModule.Hooks.useTextSize(p1.title, LabelSmall, Vector2.new(math.max(1, Largest - UseTokensResult.Size.Size_600 - UseTokensResult.Gap.Small), math.huge))
+	local UseTextSizeResult1 = FoundationModule.Hooks.useTextSize(p1.title, LabelSmall, Vector2.new(math.max(1, Largest - UseTokensResult.Size.Size_600 - UseTokensResult.Gap.Small), 1e999))
 	
 	return {
 		title = p1.title,
@@ -119,7 +115,7 @@ return function(p1)
 		scrollRef = UseResult2,
 		showClose = UseLastInputModeResult ~= "Focus",
 		width = Smallest,
-		contentHeight = CeiledY,
-		textHeight = math.min(CeiledY, (math.max(0, p1.viewportSize.Y - UseTokensResult.Padding.Medium * 2 - math.max(UseTokensResult.Size.Size_600, if UseTextSizeResult1 then math.ceil(UseTextSizeResult1.Y * LabelSmall.LineHeight) else LabelSmall.FontSize) - UseTokensResult.Gap.Small)))
+		contentHeight = Ceiled,
+		textHeight = math.min(Ceiled, (math.max(0, p1.viewportSize.Y - UseTokensResult.Padding.Medium * 2 - math.max(UseTokensResult.Size.Size_600, if UseTextSizeResult1 then math.ceil(UseTextSizeResult1.Y * LabelSmall.LineHeight) else LabelSmall.FontSize) - UseTokensResult.Gap.Small)))
 	}
 end

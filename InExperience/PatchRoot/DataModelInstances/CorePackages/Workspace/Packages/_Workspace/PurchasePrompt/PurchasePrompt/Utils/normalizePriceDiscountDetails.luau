@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local DiscountType = require(PurchasePrompt.Parent.IAPExperience).DiscountType
 local FFlagNormalizePriceDiscountAcceptLowercaseModule = require(PurchasePrompt.Flags.FFlagNormalizePriceDiscountAcceptLowercase)
-local Set = {
+local config = {
 	[DiscountType.BlackbirdSubscription] = true,
 	[DiscountType.RobloxPlusSubscription] = true
 }
@@ -37,30 +34,30 @@ local function isValidRawDiscount(p1): boolean
 end
 
 return function(List)
-	-- upvalues: isValidRawDiscount (copy), FFlagNormalizePriceDiscountAcceptLowercaseModule (copy), Set (copy), DiscountType (copy)
+	-- upvalues: isValidRawDiscount (copy), FFlagNormalizePriceDiscountAcceptLowercaseModule (copy), config (copy), DiscountType (copy)
 	if type(List) ~= "table" or #List == 0 then
 		return {}
 	end
 	local List1 = {}
 	
-	for _, Value in ipairs(List) do
-		if not isValidRawDiscount(Value) then
+	for _, value in ipairs(List) do
+		if not isValidRawDiscount(value) then
 			return {}
 		end
 		if FFlagNormalizePriceDiscountAcceptLowercaseModule then
-			local Type = Value.Type or Value.type
+			local Type = value.Type or value.type
 			table.insert(List1, {
-				type = if Set[Type] then Type else DiscountType.Uncategorized,
-				amountInRobux = Value.AmountInRobux or Value.amountInRobux,
-				percent = Value.Percent or Value.percent,
-				localizedDiscountAttribution = Value.LocalizedDiscountAttribution
+				type = if config[Type] then Type else DiscountType.Uncategorized,
+				amountInRobux = value.AmountInRobux or value.amountInRobux,
+				percent = value.Percent or value.percent,
+				localizedDiscountAttribution = value.LocalizedDiscountAttribution
 			})
 		else
 			table.insert(List1, {
-				type = if Set[Value.Type] then Value.Type else DiscountType.Uncategorized,
-				amountInRobux = Value.AmountInRobux,
-				percent = Value.Percent,
-				localizedDiscountAttribution = Value.LocalizedDiscountAttribution
+				type = if config[value.Type] then value.Type else DiscountType.Uncategorized,
+				amountInRobux = value.AmountInRobux,
+				percent = value.Percent,
+				localizedDiscountAttribution = value.LocalizedDiscountAttribution
 			})
 		end
 	end

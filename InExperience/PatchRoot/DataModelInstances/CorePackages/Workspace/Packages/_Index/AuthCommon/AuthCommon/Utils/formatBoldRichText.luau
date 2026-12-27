@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Map = {
+﻿local config = {
 	["<"] = "&lt;",
 	[">"] = "&gt;",
 	["\""] = "&quot;",
@@ -9,11 +6,11 @@ local Map = {
 }
 
 return function(Text: string): string
-	-- upvalues: Map (copy)
+	-- upvalues: config (copy)
 	local Replaced = string.gsub(Text, "&", "&amp;")
 	
-	for i, Value in Map do
-		Replaced = string.gsub(Replaced, i, Value)
+	for i, value in config do
+		Replaced = string.gsub(Replaced, i, value)
 	end
 	return `<b>{Replaced}</b>`
 end

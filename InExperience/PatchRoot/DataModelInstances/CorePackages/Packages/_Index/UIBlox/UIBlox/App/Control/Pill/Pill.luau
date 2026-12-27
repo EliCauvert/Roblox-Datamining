@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Core = Parent1.Core
@@ -53,11 +50,11 @@ function Pill.render(p1)
 		local Icon = p1.props.icon
 		local Text: string = p1.props.text
 		local OnActivated = p1.props.onActivated
-		local Map = {
+		local config = {
 			[ControlStateModule.Default] = if IsSelected then "SystemPrimaryContent" else "TextDefault",
 			[ControlStateModule.Hover] = if IsSelected then "SystemPrimaryContent" else "TextEmphasis"
 		}
-		local Map1 = {
+		local config1 = {
 			[ControlStateModule.Default] = if IsSelected then "SystemPrimaryDefault" else "BackgroundUIDefault",
 			[ControlStateModule.Hover] = if IsSelected then "SystemPrimaryOnHover" else "BackgroundUIDefault"
 		}
@@ -65,8 +62,8 @@ function Pill.render(p1)
 			[ControlStateModule.Default] = if IsSelected then "SystemPrimaryContent" else "IconDefault",
 			[ControlStateModule.Hover] = if IsSelected then "SystemPrimaryContent" else "IconEmphasis"
 		}, p1.state.controlState, p2)
-		local ContentStyleModule1 = GetContentStyleModule(Map, p1.state.controlState, p2)
-		local ContentStyleModule2 = GetContentStyleModule(Map1, p1.state.controlState, p2)
+		local ContentStyleModule1 = GetContentStyleModule(config, p1.state.controlState, p2)
+		local ContentStyleModule2 = GetContentStyleModule(config1, p1.state.controlState, p2)
 		local IconSizeModule1: number = GetIconSizeModule(IconSizeModule.Small)
 		local ScaledRelativeSize = _Font.CaptionHeader.RelativeSize * _Font.BaseSize
 		local X: number = GetTextSizeModule(Text, ScaledRelativeSize, GetFontFromFontStyleModule(_Font.CaptionHeader), Vector2.new(10000, 10000)).X
@@ -84,7 +81,7 @@ function Pill.render(p1)
 			BorderSizePixel = 0,
 			LayoutOrder = 1,
 			isDisabled = IsDisabled,
-			[RoactModule.Event.Activated] = OnActivated or nil,
+			[RoactModule.Event.Activated] = if IsLoading then nil else OnActivated or nil,
 			onStateChanged = function(_, ControlState)
 				-- upvalues: p1 (upval)
 				p1:setState({ controlState = ControlState })

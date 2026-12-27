@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
+﻿local MockGuiService = {}
+MockGuiService.__index = MockGuiService
 
-local Module = {}
-Module.__index = Module
-
-function Module.new()
-	-- upvalues: Module (copy)
+function MockGuiService.new()
+	-- upvalues: MockGuiService (copy)
 	local BindableEvent = Instance.new("BindableEvent")
-	local Data = {
+	local config = {
 		MenuIsOpen = false,
 		broadcasts = {},
 		NativeClose = {
@@ -18,12 +15,12 @@ function Module.new()
 		},
 		openedMenus = {}
 	}
-	setmetatable(Data, { __index = Module })
+	setmetatable(config, { __index = MockGuiService })
 	
-	return Data
+	return config
 end
 
-function Module:SetMenuIsOpen(p1, Value)
+function MockGuiService:SetMenuIsOpen(p1, Value)
 	if p1 then
 		table.insert(self.openedMenus, Value)
 	else
@@ -36,12 +33,12 @@ function Module:SetMenuIsOpen(p1, Value)
 	self.MenuIsOpen = #self.openedMenus > 0
 end
 
-function Module:BroadcastNotification(Data, Notification)
+function MockGuiService:BroadcastNotification(Data, Notification)
 	table.insert(self.broadcasts, { data = Data, notification = Notification })
 end
 
-function Module:GetNotificationTypeList()
+function MockGuiService:GetNotificationTypeList()
 	return { NATIVE_EXIT = 35, RESTART_APP = 41 }
 end
 
-return Module
+return MockGuiService

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-return {
+﻿return {
 	localUserId = "1",
 	offlineFriend = {
 		__typename = "Friend",
@@ -98,9 +95,9 @@ return {
 		local List1 = {}
 		local SortScores = {}
 		
-		for _, Value in List do
-			local Id = Value.id
-			local Presence = Value.presence
+		for _, value in List do
+			local Id = value.id
+			local Presence = value.presence
 			table.insert(List1, {
 				userId = Id,
 				userPresenceType = Presence.userPresenceType,
@@ -111,19 +108,19 @@ return {
 				rootPlaceId = Presence.rootPlaceId,
 				universeId = Presence.universeId
 			})
-			SortScores[Id] = Value.sortScore
+			SortScores[Id] = value.sortScore
 		end
 		return List1, SortScores
 	end,
 	convertGraphQlOnlineFriendsToExectedSignalFormat = function(List)
 		local List1 = {}
 		
-		for _, Value in List do
-			local Id = Value.id
-			local Presence = Value.presence
+		for _, value in List do
+			local Id = value.id
+			local Presence = value.presence
 			table.insert(List1, {
 				id = Id,
-				sortScore = Value.sortScore,
+				sortScore = value.sortScore,
 				presence = {
 					id = Id,
 					userPresenceType = Presence.userPresenceType,

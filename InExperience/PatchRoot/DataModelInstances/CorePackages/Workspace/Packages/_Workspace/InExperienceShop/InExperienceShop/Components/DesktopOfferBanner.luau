@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("InExperienceShop").Parent
+﻿local Parent = script:FindFirstAncestor("InExperienceShop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -12,7 +9,7 @@ local IconSize = FoundationModule.Enums.IconSize
 local IconVariant = FoundationModule.Enums.IconVariant
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 
-local function escapeRichText(Text: string): string --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string): string
 	return (Text:gsub("[&<>\"']", {
 		["&"] = "&amp;",
 		["<"] = "&lt;",
@@ -23,7 +20,7 @@ local function escapeRichText(Text: string): string --[[ Line: 21 | Recovered 1 
 end
 
 return function(Frame)
-	-- upvalues: IconName (copy), IconName (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), IconVariant (copy), Text (copy), StateLayerAffordance (copy), escapeRichText (copy)
+	-- upvalues: IconName (copy), IconName (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), IconVariant (copy), Text (copy), StateLayerAffordance (copy)
 	return ReactModule.createElement(View, {
 		tag = "row align-y-center gap-medium size-full-0 auto-y padding-x-large padding-y-medium radius-medium bg-shift-200",
 		LayoutOrder = Frame.LayoutOrder,
@@ -47,7 +44,13 @@ return function(Frame)
 			tag = "auto-xy text-body-medium text-align-x-left content-emphasis",
 			LayoutOrder = 3,
 			testId = "DesktopOfferBanner_Link",
-			Text = `<u>{escapeRichText(Frame.link.text)}</u>`,
+			Text = `<u>{Frame.link.text:gsub("[&<>\"']", {
+				["&"] = "&amp;",
+				["<"] = "&lt;",
+				[">"] = "&gt;",
+				["\""] = "&quot;",
+				["'"] = "&apos;"
+			})}</u>`,
 			stateLayer = { affordance = StateLayerAffordance.None },
 			onActivated = Frame.link.onActivated
 		}) else nil

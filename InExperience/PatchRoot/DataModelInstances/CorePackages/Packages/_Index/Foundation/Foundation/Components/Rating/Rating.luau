@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -19,7 +16,7 @@ local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local Icon = BuilderIconsModule.Icon
 local IconVariant = BuilderIconsModule.IconVariant
-local Data = {
+local config = {
 	Selectable = true,
 	testId = "--foundation-rating",
 	size = ChipSizeModule.Medium,
@@ -27,20 +24,20 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseRatingVariantsModule (copy), ReactModule (copy), RatingValueModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), Icon (copy), IconVariant (copy), TextModule (copy), DividerModule (copy), OrientationModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseRatingVariantsModule (copy), ReactModule (copy), RatingValueModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), Icon (copy), IconVariant (copy), TextModule (copy), DividerModule (copy), OrientationModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseRatingVariantsModuleResult = UseRatingVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseTokensModuleResult (copy)
-		local FlooredThicker = math.floor(UseTokensModuleResult.Stroke.Thicker)
+		local Floored = math.floor(UseTokensModuleResult.Stroke.Thicker)
 		
 		return {
 			radius = UDim.new(0, UseTokensModuleResult.Radius.Circle),
-			offset = FlooredThicker * 2,
-			borderWidth = FlooredThicker
+			offset = Floored * 2,
+			borderWidth = Floored
 		}
 	end, { UseTokensModuleResult })
 	local IsValueMatch = WithDefaultsModuleResult.value == RatingValueModule.ThumbUp

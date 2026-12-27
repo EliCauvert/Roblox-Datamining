@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsGetMomentsUserStoreModule = require(Parent.DataHydration.MomentsGetMomentsUserStore)
@@ -26,6 +23,8 @@ return function(p1, Callback)
 	
 	if LocalUserIdModule == nil or PostOutcomeRecordModule == nil then
 		MomentsUpload:debug("event=post_outcome_toast status={} decision=shown reason=unmatched correlationId={}", ParseResult.status, ParseResult.correlationId)
+		
+		return
 	else
 		DispatchPostOutcomeModule({
 			outcome = ParseResult,

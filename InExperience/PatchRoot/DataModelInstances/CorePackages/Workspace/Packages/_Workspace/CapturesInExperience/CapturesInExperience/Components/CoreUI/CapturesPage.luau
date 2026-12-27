@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local RoactUtilsModule = require(Parent1.RoactUtils)
@@ -29,10 +26,6 @@ return function(p1)
 		-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval)
 		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturesPageOpenedInGameMenu)
 	end, UseSelectorResult)
-	local UseResult1 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(p2.Y)
-	end, {})
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -49,7 +42,10 @@ return function(p1)
 		CaptureConfigCTAs = ReactModule.createElement(CaptureConfigCTAsModule, {
 			LayoutOrder = 1,
 			closeSettingsMenu = UseResult,
-			onAbsoluteSizeChanged = UseResult1
+			onAbsoluteSizeChanged = ReactModule.useCallback(function(p2)
+				-- upvalues: UseStateResult2 (copy)
+				UseStateResult2(p2.Y)
+			end, {})
 		}),
 		CapturesGallery = ReactModule.createElement(CapturesGalleryModule, {
 			LayoutOrder = 2,

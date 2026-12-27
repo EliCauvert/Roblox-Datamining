@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local CryoModule = require(Parent.Cryo)
-local Logger = require(Parent.Loggers).Logger
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
-local NewResult = Logger:new(script.Name)
+local NewResult = require(Parent.Loggers).Logger:new(script.Name)
 
 return function(p1)
 	-- upvalues: UseStyleFunction (copy), ReactModule (copy), CryoModule (copy), NewResult (copy), ImageSetLabel (copy)
@@ -47,26 +43,26 @@ return function(p1)
 			}
 		}
 	end, { Tokens })
-	local UseResult = ReactModule.useCallback(function(A: number, Text)
+	local UseResult = ReactModule.useCallback(function(p2: number, Text)
 		-- upvalues: UseMemoResult (copy)
-		return UseMemoResult[math.min(A, 2)]["Attribute" .. Text]
+		return UseMemoResult[math.min(p2, 2)]["Attribute" .. Text]
 	end, { UseMemoResult })
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UnionResult (copy), NewResult (upval), UseResult (copy), ReactModule (upval), ImageSetLabel (upval)
 		local Elements = {}
 		
-		for i, Image in UnionResult.images do
+		for i, image in UnionResult.images do
 			if i > 2 then
 				NewResult:warning("More than 2 images provided but only the first 2 will be shown.")
 				
 				return Elements
 			end
 			local UseResultResult = UseResult(#UnionResult.images, i)
-			Image.AnchorPoint = UseResultResult.AnchorPoint
-			Image.Position = UseResultResult.Position
-			Image.Size = UseResultResult.Size
-			Image.ZIndex = UseResultResult.ZIndex
-			Elements[tostring(i)] = ReactModule.createElement(ImageSetLabel, Image, {
+			image.AnchorPoint = UseResultResult.AnchorPoint
+			image.Position = UseResultResult.Position
+			image.Size = UseResultResult.Size
+			image.ZIndex = UseResultResult.ZIndex
+			Elements[tostring(i)] = ReactModule.createElement(ImageSetLabel, image, {
 				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(1, 0) }),
 				UIStroke = ReactModule.createElement("UIStroke", {
 					Transparency = 0,

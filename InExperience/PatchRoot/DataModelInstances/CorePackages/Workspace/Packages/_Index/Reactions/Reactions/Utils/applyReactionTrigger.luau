@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Reactions = script:FindFirstAncestor("Reactions")
+﻿local Reactions = script:FindFirstAncestor("Reactions")
 local ReactionTriggerModule = require(Reactions.Enums.ReactionTrigger)
 local ThumbsUp = require(Reactions.Enums.ReactionType).ThumbsUp
 local ReactionTriggerDefaultReaction = game:DefineFastFlag("ReactionTriggerDefaultReaction", false)
 
-local function getSoleReaction(List)
-	for i, Value in List do
-		if Value then
+local function _(List)
+	for i, value in List do
+		if value then
 			return i
 		end
 	end
@@ -26,59 +23,73 @@ return function(State, ButtonTap, p1, p2)
 	else
 		Removed = nil
 		
-		for i, SelectedReaction in State.selectedReactions do
-			if SelectedReaction then
+		for i, selectedReaction in State.selectedReactions do
+			if selectedReaction then
 				Removed = i
 				break
 			end
 		end
 	end
-	local p3 = (if ButtonTap == ReactionTriggerModule.PickerSelect then p1 else ButtonTap == ReactionTriggerModule.ButtonTap and p1 or Removed) or DefaultReaction
-	local IsSelectedReaction = State.selectedReactions[p3] == true
+	local P3 = (if ButtonTap == ReactionTriggerModule.PickerSelect then p1 else ButtonTap == ReactionTriggerModule.ButtonTap and p1 or Removed) or DefaultReaction
+	local IsSelectedReaction = State.selectedReactions[P3] == true
 	
 	if IsSelectedReaction and ButtonTap == ReactionTriggerModule.DoubleTap then
 		return {
 			added = nil,
 			removed = nil,
 			state = State,
-			celebratedReaction = p3
+			celebratedReaction = P3
 		}
 	end
 	local Copy = if IsAllowMultiple then table.clone(State.selectedReactions) else {}
 	local Copy1 = table.clone(State.reactionCounts)
 	
-	local function decrement(Key) --[[ Line: 91 | Recovered 2 calls inlined by the compiler ]]
+	local function _(Key)
 		-- upvalues: Copy1 (copy)
-		local A = (Copy1[Key] or 0) - 1
+		local v1 = (Copy1[Key] or 0) - 1
 		
-		if A > 0 then
-			Copy1[Key] = A
+		if v1 > 0 then
+			Copy1[Key] = v1
+			
+			return
 		else
 			Copy1[Key] = nil
 		end
 	end
 	
 	if IsSelectedReaction then
-		Copy[p3] = nil
-		decrement(p3)
+		Copy[P3] = nil
+		local v1 = (Copy1[P3] or 0) - 1
+		
+		if v1 > 0 then
+			Copy1[P3] = v1
+		else
+			Copy1[P3] = nil
+		end
 		return {
 			added = nil,
 			celebratedReaction = nil,
 			state = { selectedReactions = Copy, reactionCounts = Copy1 },
-			removed = p3
+			removed = P3
 		}
 	else
 		if Removed ~= nil then
-			decrement(Removed)
+			local v2 = (Copy1[Removed] or 0) - 1
+			
+			if v2 > 0 then
+				Copy1[Removed] = v2
+			else
+				Copy1[Removed] = nil
+			end
 		end
-		Copy[p3] = true
-		Copy1[p3] = (Copy1[p3] or 0) + 1
+		Copy[P3] = true
+		Copy1[P3] = (Copy1[P3] or 0) + 1
 		
 		return {
 			state = { selectedReactions = Copy, reactionCounts = Copy1 },
-			added = p3,
+			added = P3,
 			removed = Removed,
-			celebratedReaction = p3
+			celebratedReaction = P3
 		}
 	end
 end

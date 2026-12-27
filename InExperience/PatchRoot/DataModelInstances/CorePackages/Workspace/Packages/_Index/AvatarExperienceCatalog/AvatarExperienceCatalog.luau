@@ -1,13 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local _ = require(script.Api.GetCatalogV2SearchItemDetails.Types.AXPagesTypes)
+﻿local _ = require(script.Api.GetCatalogV2SearchItemDetails.Types.AXPagesTypes)
 local _ = require(script.Models.WidgetListInfo)
 local _ = require(script.Models.CatalogV2SearchItemDetails)
 local _ = require(script.Components.ResultsList.WidgetListInfoViewModel)
-local GetFaeStatus = require(script.Api.GetFaeStatus.getFaeStatus).getFaeStatus
 local _ = require(script.Api.GetFaeStatus.normalizeFaeStatus)
-local FFlagAXCatalogSpecialFeaturesFilter = require(script.Parent.AvatarExperienceFlags).FFlagAXCatalogSpecialFeaturesFilter
 local AddSpecialFeaturesFilterModule = require(script.Api.GetCatalogV2SearchItemDetails.addSpecialFeaturesFilter)
 local _ = require(script.Stores)
 local _ = require(script.Components.AnimationAutoplay.Types)
@@ -20,9 +15,9 @@ return {
 		getCatalogV2SearchItemDetails = require(script.Api.GetCatalogV2SearchItemDetails.getCatalogV2SearchItemDetails).getCatalogV2SearchItemDetails,
 		CatalogSearchAXPages = require(script.Api.GetCatalogV2SearchItemDetails.Types.CatalogSearchAXPages),
 		getCatalogCategories = require(script.Api.GetCatalogCategories.getCatalogCategories).getCatalogCategories,
-		getFaeStatus = GetFaeStatus,
+		getFaeStatus = require(script.Api.GetFaeStatus.getFaeStatus).getFaeStatus,
 		trackSponsoredItemClick = require(script.Api.TrackSponsoredItemClick.trackSponsoredItemClick),
-		addSpecialFeaturesFilter = if FFlagAXCatalogSpecialFeaturesFilter then AddSpecialFeaturesFilterModule else nil
+		addSpecialFeaturesFilter = if require(script.Parent.AvatarExperienceFlags).FFlagAXCatalogSpecialFeaturesFilter then AddSpecialFeaturesFilterModule else nil
 	},
 	Components = {
 		CatalogSduiFeedEntryPoint = require(script.Sdui.CatalogSduiFeedEntryPoint),

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local ReactModule = require(script.Parent.Parent.Parent.Parent.React)
+﻿local ReactModule = require(script.Parent.Parent.Parent.Parent.React)
 
 local function calculateBounds(VirtualizedItems, p1: number, Current: number): Vector3
 	local Largest = math.max(Current, 0)
@@ -9,11 +6,11 @@ local function calculateBounds(VirtualizedItems, p1: number, Current: number): V
 	local X = 0
 	local Y = 0
 	
-	for i, VirtualizedItem in VirtualizedItems do
+	for i, virtualizedItem in VirtualizedItems do
 		if NewHeight <= Largest then
 			X = i
 		end
-		NewHeight += VirtualizedItem.height
+		NewHeight += virtualizedItem.height
 		
 		if Largest <= NewHeight then
 			Y = i
@@ -36,6 +33,8 @@ return function(p2)
 		if UseRefResult.current ~= Current then
 			UseRefResult.current = Current
 			UseStateResult2_1((calculateBounds(p2.virtualizedItems, UseStateResult, Current)))
+			
+			return
 		end
 	end, { UseStateResult, p2.virtualizedItems })
 	ReactModule.useEffect(function()
@@ -64,8 +63,8 @@ return function(p2)
 		-- upvalues: p2 (copy)
 		local NewHeight = 0
 		
-		for _, VirtualizedItem in p2.virtualizedItems do
-			NewHeight += VirtualizedItem.height
+		for _, virtualizedItem in p2.virtualizedItems do
+			NewHeight += virtualizedItem.height
 		end
 		return NewHeight
 	end, { p2.virtualizedItems })
@@ -87,12 +86,12 @@ return function(p2)
 		assert(Current ~= nil, "VirtualizedList has not been mounted yet")
 		local Y = 0
 		
-		for _, VirtualizedItem in p2.virtualizedItems do
-			if VirtualizedItem.key == Key then
+		for _, virtualizedItem in p2.virtualizedItems do
+			if virtualizedItem.key == Key then
 				Current.CanvasPosition = Vector2.new(0, Y)
 				break
 			end
-			Y += VirtualizedItem.height
+			Y += virtualizedItem.height
 		end
 	end, { p2.virtualizedItems })
 	local Frames = {}

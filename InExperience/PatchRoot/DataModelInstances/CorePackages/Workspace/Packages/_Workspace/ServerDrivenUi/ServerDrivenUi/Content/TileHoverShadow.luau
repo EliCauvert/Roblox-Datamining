@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Image = FoundationModule.Image
@@ -21,12 +18,12 @@ return ReactModule.memo(function(p1)
 		local Current = p1.contentRef.current
 		
 		if not Current then return end
-		local function update() --[[ Line: 39 | Recovered 1 call inlined by the compiler ]]
+		local function update()
 			-- upvalues: Current (copy), UseBindingResult2 (upval), NewHoverPadding1 (upval)
 			UseBindingResult2((math.max(0, Current.AbsoluteSize.Y - NewHoverPadding1)))
 		end
 		
-		update()
+		UseBindingResult2((math.max(0, Current.AbsoluteSize.Y - NewHoverPadding1)))
 		local Connection = Current:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
 		
 		return function()
@@ -38,8 +35,8 @@ return ReactModule.memo(function(p1)
 	return ReactModule.createElement(Image, {
 		Image = "component_assets/dropshadow_56_8",
 		ZIndex = -1,
-		Position = UseBindingResult:map(function(A: number): UDim2
-			return UDim2.new(0.5, 0, 0.5, A / 2 + 2)
+		Position = UseBindingResult:map(function(p2: number): UDim2
+			return UDim2.new(0.5, 0, 0.5, p2 / 2 + 2)
 		end),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Size = UseBindingResult:map(function(p2): UDim2

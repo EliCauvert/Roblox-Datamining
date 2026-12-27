@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.6ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
@@ -19,12 +16,9 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local DialogSize = FoundationModule.Enums.DialogSize
 local Orientation = FoundationModule.Enums.Orientation
 local View = FoundationModule.View
-local AbuseReportAnalyticsContextModule = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext)
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.AbuseSheetFlowTypes)
 local AnalyticsServiceModule = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService)
-local ArTranslationModule = require(GenericAbuseReporting.BeduiV2.Utils.Translate.arTranslation)
 local FooterModule = require(GenericAbuseReporting.BeduiV2.Components.Footer)
-local LayoutSlotsModule = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots)
 local TextLinkModule = require(GenericAbuseReporting.BeduiV2.Components.TextLink)
 local TextWithTranslationModule = require(GenericAbuseReporting.BeduiV2.Utils.Translate.TextWithTranslation)
 local _ = require(GenericAbuseReporting.BeduiV2.Utils.Translate.translate)
@@ -39,12 +33,12 @@ local IsUserMutedFunction = UserMuteModule.isUserMuted
 local MuteUserFunction = UserMuteModule.muteUser
 local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
 local FormatErrorDetailForAnalyticsFunction = AnalyticsServiceModule.formatErrorDetailForAnalytics
-local UseAbuseReportAnalyticsFunction = AbuseReportAnalyticsContextModule.useAbuseReportAnalytics
-local UseArTranslationFunction = ArTranslationModule.useArTranslation
-local UseLayoutSlotsFunction = LayoutSlotsModule.useLayoutSlots
+local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
+local UseArTranslationFunction = require(GenericAbuseReporting.BeduiV2.Utils.Translate.arTranslation).useArTranslation
+local UseLayoutSlotsFunction = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots).useLayoutSlots
 local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 
-local function computeInitialMuteState(p1): string
+local function _(p1): string
 	-- upvalues: IsUserMutedFunction (copy)
 	if p1 and p1.userId then
 		local Number: number = tonumber(p1.userId) or 0
@@ -190,6 +184,8 @@ local function useBlockMuteActions(BlockToggle, MuteToggle, Callback)
 				})
 			end)
 			SendEventFunction({ sub_event_type = TelemetryEventType.DidBlockUser })
+			
+			return
 		else
 			Hidden2("Loading")
 			BlockUserFunction(UseRoactServiceResult, BlockToggle.userId):andThen(function()

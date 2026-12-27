@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local FormatNumberModule = require(Parent.Utility.formatNumber)
 local LoggerModule = require(Parent.Utility.logger)
@@ -24,12 +21,12 @@ local Default = require(Parent1.LoggingProtocol).default
 local VirtualItemBadgeShownCounter = require(Parent.Generic.Events.VirtualItemBadgeCounter).VirtualItemBadgeShownCounter
 local IconsStatusImageunavailable = Images["icons/status/imageunavailable"]
 
-local function withMaxLength(Text: string): string --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string): string
 	return if #Text > 50 then Text:sub(1, 50) .. "..." else Text
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), UseTokensFunction (copy), ReactModule (copy), ModelViewportModule (copy), ImageSetLabel (copy), GetTestIdFunction (copy), IconsStatusImageunavailable (copy), VirtualItemBadgeTypeModule (copy), YellowBadgeModule (copy), LoggerModule (copy), Default (copy), VirtualItemBadgeShownCounter (copy), View (copy), Text (copy), FFlagLuaAppAddTestIdsForArrow (copy), FormatNumberModule (copy), LocalizationService (copy), withMaxLength (copy)
+	-- upvalues: UseLocalizationFunction (copy), UseTokensFunction (copy), ReactModule (copy), ModelViewportModule (copy), ImageSetLabel (copy), GetTestIdFunction (copy), IconsStatusImageunavailable (copy), VirtualItemBadgeTypeModule (copy), YellowBadgeModule (copy), LoggerModule (copy), Default (copy), VirtualItemBadgeShownCounter (copy), View (copy), Text (copy), FFlagLuaAppAddTestIdsForArrow (copy), FormatNumberModule (copy), LocalizationService (copy)
 	local UseLocalizationResult = UseLocalizationFunction({ Popular = "IAPExperience.RobuxUpsell.Text.PopularItem" })
 	local UseTokensResult = UseTokensFunction()
 	local XOffset: number = if p1.isPortrait then 128 else 80
@@ -72,6 +69,8 @@ return function(p1)
 				badgeType = p1.badgeType
 			})
 			Default:logRobloxTelemetryCounter(VirtualItemBadgeShownCounter, 1, { badgeType = p1.badgeType })
+			
+			return
 		end
 	end, {})
 	local ItemName: string = p1.itemName
@@ -92,7 +91,7 @@ return function(p1)
 				LayoutOrder = 1,
 				tag = "auto-y text-align-x-left text-wrap text-title-medium content-emphasis",
 				Size = UDim2.new(0, UseStateResult, 0, 0),
-				Text = withMaxLength(ItemName),
+				Text = if #ItemName > 50 then ItemName:sub(1, 50) .. "..." else ItemName,
 				testId = if FFlagLuaAppAddTestIdsForArrow then "--iap-product-details-name" else nil
 			}),
 			ItemDetails = ReactModule.createElement(View, {

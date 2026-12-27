@@ -1,30 +1,27 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-return {
+﻿return {
 	MIN_VISIBLE_FRACTION = 0.7,
-	tileVisibilityFraction = function(A: number, B: number, C: number, D: number, E: number): number
-		if A < 1 or D <= 0 or C <= 0 then
+	tileVisibilityFraction = function(p1: number, p2: number, p3: number, p4: number, p5: number): number
+		if p1 < 1 or p4 <= 0 or p3 <= 0 then
 			return 0
 		else
-			local F = (A - 1) * (D + E)
+			local v1 = (p1 - 1) * (p4 + p5)
 			
-			return math.max(0, math.min(F + D, B + C) - math.max(F, B)) / D
+			return math.max(0, math.min(v1 + p4, p2 + p3) - math.max(v1, p2)) / p4
 		end
 	end,
-	verticalVisibilityFraction = function(A: number, B: number, C: number, D: number): number
-		return if B <= 0 or D <= 0 then 0 else math.max(0, math.min(A + B, C + D) - math.max(A, C)) / B
+	verticalVisibilityFraction = function(p1: number, p2: number, p3: number, p4: number): number
+		return if p2 <= 0 or p4 <= 0 then 0 else math.max(0, math.min(p1 + p2, p3 + p4) - math.max(p1, p3)) / p2
 	end,
-	isAtLeast70PercentVerticallyVisible = function(A: number, B: number, C: number, D: number): boolean
-		return (if B <= 0 or D <= 0 then 0 else math.max(0, math.min(A + B, C + D) - math.max(A, C)) / B) >= 0.7
+	isAtLeast70PercentVerticallyVisible = function(p1: number, p2: number, p3: number, p4: number): boolean
+		return (if p2 <= 0 or p4 <= 0 then 0 else math.max(0, math.min(p1 + p2, p3 + p4) - math.max(p1, p3)) / p2) >= 0.7
 	end,
-	isAtLeast70PercentVisible = function(A: number, B: number, C: number, D: number, E: number): boolean
+	isAtLeast70PercentVisible = function(p1: number, p2: number, p3: number, p4: number, p5: number): boolean
 		local LargestRatio = nil
-		if A < 1 or D <= 0 or C <= 0 then
+		if p1 < 1 or p4 <= 0 or p3 <= 0 then
 			LargestRatio = 0
 		else
-			local F = (A - 1) * (D + E)
-			LargestRatio = math.max(0, math.min(F + D, B + C) - math.max(F, B)) / D
+			local v1 = (p1 - 1) * (p4 + p5)
+			LargestRatio = math.max(0, math.min(v1 + p4, p2 + p3) - math.max(v1, p2)) / p4
 		end
 		return LargestRatio >= 0.7
 	end

@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
-local ReactionType = MomentsCommonModule.Enums.ReactionType
+local ReactionType = require(Parent.MomentsCommon).Enums.ReactionType
 local MomentsUpdateReactionTrayOrder = game:DefineFastFlag("MomentsUpdateReactionTrayOrder", false)
-local Map = {
+local config = {
 	[ReactionType.ThumbsUp] = not FFlagMomentsFeedHeartReactionsModule,
 	[ReactionType.Heart] = true,
 	[ReactionType.LaughJoy] = true,
@@ -24,16 +20,16 @@ local ThumbsUps = {
 local ThumbsUps1 = ThumbsUps
 
 if FFlagMomentsFeedHeartReactionsModule then
-	local ThumbsUps2 = {}
+	local List = {}
 	
-	for _, ThumbsUp in ThumbsUps do
-		if ThumbsUp ~= ReactionType.ThumbsUp then
-			table.insert(ThumbsUps2, ThumbsUp)
+	for _, thumbsUp in ThumbsUps do
+		if thumbsUp ~= ReactionType.ThumbsUp then
+			table.insert(List, thumbsUp)
 		end
 	end
-	ThumbsUps1 = ThumbsUps2
+	ThumbsUps1 = List
 end
-local function normalizeEmojiName(Text: string): string --[[ Line: 50 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string): string
 	local Replaced = string.gsub(string.lower(Text), "%-", "")
 	
 	return if Replaced == "crying" then "cry" else Replaced
@@ -41,32 +37,33 @@ end
 
 return {
 	reactionTypesFromEmojis = function(List)
-		-- upvalues: Map (copy), MomentsUpdateReactionTrayOrder (copy), ThumbsUps1 (ref), FFlagMomentsFeedHeartReactionsModule (copy), ReactionType (copy), normalizeEmojiName (copy)
+		-- upvalues: config (copy), MomentsUpdateReactionTrayOrder (copy), ThumbsUps1 (ref), FFlagMomentsFeedHeartReactionsModule (copy), ReactionType (copy)
 		local List1 = {}
-		local T = {}
+		local t = {}
 		
-		for _, Value in List do
-			local NormalizeEmojiNameResult: string = normalizeEmojiName(Value.name)
+		for _, value in List do
+			local Replaced = string.gsub(string.lower(value.name), "%-", "")
+			local Cry: string = if Replaced == "crying" then "cry" else Replaced
 			
-			if Map[NormalizeEmojiNameResult] then
-				table.insert(List1, NormalizeEmojiNameResult)
-				T[NormalizeEmojiNameResult] = true
+			if config[Cry] then
+				table.insert(List1, Cry)
+				t[Cry] = true
 			end
 		end
 		if MomentsUpdateReactionTrayOrder then
 			List1 = {}
 			
-			for _, Value1 in ThumbsUps1 do
-				if T[Value1] then
-					table.insert(List1, Value1)
+			for _, value1 in ThumbsUps1 do
+				if t[value1] then
+					table.insert(List1, value1)
 				end
 			end
-		elseif FFlagMomentsFeedHeartReactionsModule and T[ReactionType.Heart] and List1[1] ~= ReactionType.Heart then
+		elseif FFlagMomentsFeedHeartReactionsModule and t[ReactionType.Heart] and List1[1] ~= ReactionType.Heart then
 			local Hearts = { ReactionType.Heart }
 			
-			for _, Value2 in List1 do
-				if Value2 ~= ReactionType.Heart then
-					table.insert(Hearts, Value2)
+			for _, value2 in List1 do
+				if value2 ~= ReactionType.Heart then
+					table.insert(Hearts, value2)
 				end
 			end
 			List1 = Hearts

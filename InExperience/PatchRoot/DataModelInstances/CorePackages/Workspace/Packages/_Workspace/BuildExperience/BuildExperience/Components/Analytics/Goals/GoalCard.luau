@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -19,25 +16,25 @@ return function(p1)
 	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), GoalMetricRowModule (copy), FFlagBuildAnalyticsFunnelTrackingCTAModule (copy), View (copy), Text (copy), GoalLockedContentModule (copy)
 	local TestId = p1.testId or "GoalCard"
 	local Goal = p1.goal
-	local Data = { title = Goal.titleKey }
+	local config = { title = Goal.titleKey }
 	
-	for _, MetricSummary in Goal.metricSummaries do
-		Data[MetricSummary.id] = MetricSummary.titleKey
+	for _, metricSummary in Goal.metricSummaries do
+		config[metricSummary.id] = metricSummary.titleKey
 	end
-	local UseLocalizationResult = UseLocalizationFunction(Data)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local Elements = {}
 	
-	for LayoutOrder, MetricSummary1 in Goal.metricSummaries do
-		Elements[MetricSummary1.id] = ReactModule.createElement(GoalMetricRowModule, {
+	for LayoutOrder, metricSummary1 in Goal.metricSummaries do
+		Elements[metricSummary1.id] = ReactModule.createElement(GoalMetricRowModule, {
 			onOpenChat = if FFlagBuildAnalyticsFunnelTrackingCTAModule then p1.onOpenChat else nil,
-			title = UseLocalizationResult[MetricSummary1.id],
+			title = UseLocalizationResult[metricSummary1.id],
 			universeId = p1.universeId,
-			summary = MetricSummary1,
+			summary = metricSummary1,
 			window = p1.window,
-			latestAvailableTime = if p1.latestByMetric == nil then nil else p1.latestByMetric[MetricSummary1.source.query.metric],
+			latestAvailableTime = if p1.latestByMetric == nil then nil else p1.latestByMetric[metricSummary1.source.query.metric],
 			metadataStatus = p1.metadataStatus,
 			layoutOrder = LayoutOrder,
-			testId = `{TestId}.{MetricSummary1.id}`
+			testId = `{TestId}.{metricSummary1.id}`
 		})
 	end
 	return ReactModule.createElement(View, {

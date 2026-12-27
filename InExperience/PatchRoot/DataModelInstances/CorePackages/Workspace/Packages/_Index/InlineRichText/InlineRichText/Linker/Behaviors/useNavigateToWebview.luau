@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local InlineRichText = script:FindFirstAncestor("InlineRichText")
+﻿local InlineRichText = script:FindFirstAncestor("InlineRichText")
 local Parent = InlineRichText.Parent
 local ReactModule = require(Parent.React)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -25,12 +22,14 @@ return function(_)
 		
 		return ReactModule.useCallback(function(Detail)
 			-- upvalues: AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-			local Data = { name = AppPage.GenericWebPage, detail = Detail }
+			local config = { name = AppPage.GenericWebPage, detail = Detail }
 			
 			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+				
+				return
 			else
-				UseDispatchResult(NavigateDownFunction(Data))
+				UseDispatchResult(NavigateDownFunction(config))
 			end
 		end, { UseDispatchResult })
 	end

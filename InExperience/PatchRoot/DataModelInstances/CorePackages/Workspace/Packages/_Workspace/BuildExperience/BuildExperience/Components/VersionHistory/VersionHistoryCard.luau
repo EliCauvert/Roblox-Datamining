@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -17,16 +14,6 @@ local InputSize = FoundationModule.Enums.InputSize
 return function(p1)
 	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), View (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy)
 	local TestId = p1.testId or "version-history-card"
-	local Restore = UseLocalizationFunction({
-		autosaved = LocalizationStringsModule.VERSION_HISTORY_AUTOSAVED,
-		previouslyPublished = LocalizationStringsModule.VERSION_HISTORY_PREVIOUSLY_PUBLISHED,
-		published = LocalizationStringsModule.VERSION_HISTORY_PUBLISHED,
-		restore = LocalizationStringsModule.VERSION_HISTORY_RESTORE
-	}).restore
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy)
-		p1.onRestore()
-	end, { p1.onRestore })
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y stroke-standard stroke-default radius-large clip bg-surface-100",
@@ -67,12 +54,20 @@ return function(p1)
 				}),
 				RestoreRow = ReactModule.createElement(View, { tag = "row size-full-0 auto-y", LayoutOrder = 2 }, {
 					Restore = ReactModule.createElement(Button, {
-						text = Restore,
+						text = UseLocalizationFunction({
+							autosaved = LocalizationStringsModule.VERSION_HISTORY_AUTOSAVED,
+							previouslyPublished = LocalizationStringsModule.VERSION_HISTORY_PREVIOUSLY_PUBLISHED,
+							published = LocalizationStringsModule.VERSION_HISTORY_PUBLISHED,
+							restore = LocalizationStringsModule.VERSION_HISTORY_RESTORE
+						}).restore,
 						size = InputSize.Small,
 						variant = ButtonVariant.Standard,
 						fillBehavior = FillBehavior.Fill,
 						isDisabled = p1.isRestoreDisabled,
-						onActivated = UseResult,
+						onActivated = ReactModule.useCallback(function()
+							-- upvalues: p1 (copy)
+							p1.onRestore()
+						end, { p1.onRestore }),
 						testId = `{TestId}-restore`
 					})
 				})

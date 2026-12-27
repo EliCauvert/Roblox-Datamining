@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local FlagsModule = require(Foundation.Utility.Flags)
 local _ = require(Foundation.Enums.PopoverAlign)
 local _ = require(Foundation.Enums.PopoverSide)
-local ReactModule = require(Parent.React)
+local ReactModule = require(Foundation.Parent.React)
 local GetHardwareSafeAreaInsetsModule = require(Foundation.Components.Sheet.getHardwareSafeAreaInsets)
 local PositioningModule = require(script.Parent.positioning)
 local _ = require(Foundation.Components.Types)
@@ -17,8 +13,8 @@ local function useConnectSignals(Frame, PropertyNames, UseRefResult)
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: Frame (copy), PropertyNames (copy), UseRefResult1 (copy), UseRefResult (copy)
 		if Frame ~= nil then
-			for _, PropertyName in PropertyNames do
-				UseRefResult1.current[PropertyName] = (if typeof(Frame) == "Instance" then Frame:GetPropertyChangedSignal(PropertyName) else Frame:GetPropertyChangedSignal(PropertyName)):Connect(if type(UseRefResult) == "table" then function()
+			for _, propertyName in PropertyNames do
+				UseRefResult1.current[propertyName] = (if typeof(Frame) == "Instance" then Frame:GetPropertyChangedSignal(propertyName) else Frame:GetPropertyChangedSignal(propertyName)):Connect(if type(UseRefResult) == "table" then function()
 					-- upvalues: UseRefResult (upval)
 					UseRefResult.current()
 				end else UseRefResult)
@@ -41,18 +37,18 @@ local function getAnchorVisibilityBounds(ScreenGui, p1)
 		local AbsolutePosition = ScreenGui1.AbsolutePosition
 		local NewAbsolutePosition = AbsolutePosition + ScreenGui1.AbsoluteSize
 		
-		local function getEdgeMargin(X, X1, Bottom) --[[ Line: 78 | Recovered 4 calls inlined by the compiler ]]
-			return if math.abs(X - X1) < 1 then Bottom else 0
+		local function _(p2, p3, p4)
+			return if math.abs(p2 - p3) < 1 then p4 else 0
 		end
 		
 		local HardwareSafeAreaInsetsModule = GetHardwareSafeAreaInsetsModule()
 		local Left = HardwareSafeAreaInsetsModule.left
 		local Top = HardwareSafeAreaInsetsModule.top
-		local MinDelta = p1.Min - Vector2.new(getEdgeMargin(p1.Min.X, AbsolutePosition.X, Left), getEdgeMargin(p1.Min.Y, AbsolutePosition.Y, Top))
+		local MinDelta = p1.Min - Vector2.new(if math.abs(p1.Min.X - AbsolutePosition.X) < 1 then Left else 0, if math.abs(p1.Min.Y - AbsolutePosition.Y) < 1 then Top else 0)
 		local Right = HardwareSafeAreaInsetsModule.right
 		local Bottom = HardwareSafeAreaInsetsModule.bottom
 		
-		return Rect.new(MinDelta, p1.Max + Vector2.new(getEdgeMargin(p1.Max.X, NewAbsolutePosition.X, Right), getEdgeMargin(p1.Max.Y, NewAbsolutePosition.Y, Bottom)))
+		return Rect.new(MinDelta, p1.Max + Vector2.new(if math.abs(p1.Max.X - NewAbsolutePosition.X) < 1 then Right else 0, if math.abs(p1.Max.Y - NewAbsolutePosition.Y) < 1 then Bottom else 0))
 	else
 		return p1
 	end
@@ -122,8 +118,8 @@ return function(p1, Frame: Frame, Frame1: Frame, Frame2: Frame, p2, Position, p3
 			Position2 = Position.position
 			Offset1 = Position.offset
 		end
-		local p4 = p3 or 0
-		local Positions, Positions2, Positions3 = PositioningModule.calculatePositions(PositioningModule.calculateSide(Position1, _Rect, _Rect1, (PositioningModule.calculatePopoverBounds(Position1, Offset, Offset1, p4, AbsoluteSize))), Offset, Position2, Offset1, _Rect, _Rect1, p4, AbsoluteSize)
+		local P14 = p3 or 0
+		local Positions, Positions2, Positions3 = PositioningModule.calculatePositions(PositioningModule.calculateSide(Position1, _Rect, _Rect1, (PositioningModule.calculatePopoverBounds(Position1, Offset, Offset1, P14, AbsoluteSize))), Offset, Position2, Offset1, _Rect, _Rect1, P14, AbsoluteSize)
 		UseBindingResult2_2(UDim2.fromOffset(AbsoluteSize.X, AbsoluteSize.Y))
 		UseBindingResult2_3(AbsoluteSize1)
 		UseBindingResult2_4(Positions2 + Positions)
@@ -144,6 +140,8 @@ return function(p1, Frame: Frame, Frame1: Frame, Frame2: Frame, p2, Position, p3
 				UseRefResult2.current = false
 				UseResult()
 			end)
+			
+			return
 		end
 	end
 	
@@ -154,24 +152,24 @@ return function(p1, Frame: Frame, Frame1: Frame, Frame2: Frame, p2, Position, p3
 		-- upvalues: p1 (copy), Frame (copy), UseRefResult1 (copy), UseRefResult (copy)
 		if not p1 then return end
 		if typeof(Frame) ~= "Instance" or not Frame:IsA("GuiObject") then return end
-		local Connections = {}
+		local List = {}
 		
 		local function rebuild()
-			-- upvalues: Connections (copy), Frame (copy), UseRefResult (upval), UseRefResult1 (copy)
-			for _, Connection in Connections do
+			-- upvalues: List (copy), Frame (copy), UseRefResult (upval), UseRefResult1 (copy)
+			for _, Connection in List do
 				Connection:Disconnect()
 			end
-			table.clear(Connections)
+			table.clear(List)
 			local Current = {}
 			local Parent = Frame.Parent
 			while Parent and Parent:IsA("GuiObject") do
 				if Parent.ClipsDescendants then
 					table.insert(Current, Parent)
-					table.insert(Connections, Parent:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
+					table.insert(List, Parent:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
 						-- upvalues: UseRefResult (upval)
 						UseRefResult.current()
 					end))
-					table.insert(Connections, Parent:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+					table.insert(List, Parent:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 						-- upvalues: UseRefResult (upval)
 						UseRefResult.current()
 					end))
@@ -189,10 +187,10 @@ return function(p1, Frame: Frame, Frame1: Frame, Frame2: Frame, p2, Position, p3
 		local AncestryChangedConnection = Frame.AncestryChanged:Connect(rebuild)
 		
 		return function()
-			-- upvalues: AncestryChangedConnection (copy), Connections (copy), UseRefResult1 (copy)
+			-- upvalues: AncestryChangedConnection (copy), List (copy), UseRefResult1 (copy)
 			AncestryChangedConnection:Disconnect()
 			
-			for _, Connection in Connections do
+			for _, Connection in List do
 				Connection:Disconnect()
 			end
 			UseRefResult1.current = {}

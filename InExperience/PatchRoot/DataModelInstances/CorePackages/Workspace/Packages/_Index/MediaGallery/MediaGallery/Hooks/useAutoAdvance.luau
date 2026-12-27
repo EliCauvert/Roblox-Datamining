@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local MediaGallery = script:FindFirstAncestor("MediaGallery")
+﻿local MediaGallery = script:FindFirstAncestor("MediaGallery")
 local ReactModule = require(MediaGallery.Parent.React)
 local MediaGalleryConstantsModule = require(MediaGallery.MediaGalleryConstants)
 local UseGuiObjectVisibilityModule = require(MediaGallery.Hooks.useGuiObjectVisibility)
@@ -20,9 +17,11 @@ return function(p1)
 		-- upvalues: p1 (copy)
 		if p1.enabled then
 			p1.scrollRight()
+			
+			return
 		end
 	end, { p1.enabled, p1.scrollRight })
-	local UseResult2 = ReactModule.useCallback(function(p2)
+	UseGuiObjectVisibilityModule(p1.galleryRef, p1.enabled and (not p1.isMediaGalleryOccluded and not p1.isAutoAdvanceTimerSuspended), ReactModule.useCallback(function(p2)
 		-- upvalues: UseBindingResult (copy), IntervalSeconds (copy), UseBindingResult2 (copy), UseBindingResult2_1 (copy), p1 (copy)
 		local NewValue = UseBindingResult:getValue() + p2
 		
@@ -30,12 +29,13 @@ return function(p1)
 			UseBindingResult2(0)
 			UseBindingResult2_1(0)
 			p1.scrollRight()
+			
+			return
 		else
 			UseBindingResult2(NewValue)
 			UseBindingResult2_1(NewValue / IntervalSeconds)
 		end
-	end, { UseBindingResult, p1.scrollRight, IntervalSeconds })
-	UseGuiObjectVisibilityModule(p1.galleryRef, p1.enabled and (not p1.isMediaGalleryOccluded and not p1.isAutoAdvanceTimerSuspended), UseResult2, UseResult)
+	end, { UseBindingResult, p1.scrollRight, IntervalSeconds }), UseResult)
 	
 	return {
 		elapsedTimeBinding = UseBindingResult,

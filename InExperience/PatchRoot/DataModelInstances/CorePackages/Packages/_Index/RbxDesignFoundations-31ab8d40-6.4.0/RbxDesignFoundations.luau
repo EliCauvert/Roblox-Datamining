@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local DefaultModule = require(script.Default)
+﻿local DefaultModule = require(script.Default)
 local EnumsModule = require(script.enums)
 local _ = require(script.types)
 

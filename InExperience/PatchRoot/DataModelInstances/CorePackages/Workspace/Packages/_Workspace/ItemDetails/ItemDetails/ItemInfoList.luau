@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script:FindFirstAncestor("ItemDetails").Parent
+﻿local Parent = script:FindFirstAncestor("ItemDetails").Parent
 local ReactModule = require(Parent.React)
 local ItemInfoRowModule = require(script.Parent.ItemInfoRow)
 local CryoModule = require(Parent.Cryo)
 
 return function(Frame)
 	-- upvalues: ReactModule (copy), CryoModule (copy), ItemInfoRowModule (copy)
-	local Data = {
+	local config = {
 		layout = ReactModule.createElement("UIListLayout", {
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
@@ -17,17 +14,16 @@ return function(Frame)
 		})
 	}
 	
-	for LayoutOrder, Value in Frame.rowData do
-		local JoinResult = CryoModule.Dictionary.join(Value, {
+	for LayoutOrder, value in Frame.rowData do
+		table.insert(config, ReactModule.createElement(ItemInfoRowModule, (CryoModule.Dictionary.join(value, {
 			LayoutOrder = LayoutOrder,
 			hideDivider = next(Frame.rowData, LayoutOrder) == nil
-		})
-		table.insert(Data, ReactModule.createElement(ItemInfoRowModule, JoinResult))
+		}))))
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Size = UDim2.fromScale(1, 0),
 		LayoutOrder = Frame.LayoutOrder
-	}, Data)
+	}, config)
 end

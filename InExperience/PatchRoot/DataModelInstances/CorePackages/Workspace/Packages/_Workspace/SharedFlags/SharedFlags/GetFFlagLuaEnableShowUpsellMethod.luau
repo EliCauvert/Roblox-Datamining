@@ -1,14 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local GetFFlagLuaAppEnableAndroidPushUpsellModule = require(script.Parent.GetFFlagLuaAppEnableAndroidPushUpsell)
+﻿local GetFFlagLuaAppEnableAndroidPushUpsellModule = require(script.Parent.GetFFlagLuaAppEnableAndroidPushUpsell)
 game:DefineFastFlag("LuaEnableShowUpsellMethod2", false)
 
 return function()
 	-- upvalues: GetFFlagLuaAppEnableAndroidPushUpsellModule (copy)
-	if GetFFlagLuaAppEnableAndroidPushUpsellModule() then
-		return game:GetFastFlag("LuaEnableShowUpsellMethod2")
-	else
-		return game:GetFastFlag("LuaEnableShowUpsellMethod2") and game:GetEngineFeature("PermissionsProtocolShouldShowUpsellIOSEnabled")
-	end
+	return if GetFFlagLuaAppEnableAndroidPushUpsellModule() then game:GetFastFlag("LuaEnableShowUpsellMethod2") else game:GetFastFlag("LuaEnableShowUpsellMethod2") and game:GetEngineFeature("PermissionsProtocolShouldShowUpsellIOSEnabled")
 end

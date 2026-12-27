@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local _ = require(Parent1.Signals)
 local CreateSignalMapFunction = require(Parent1.CoreScriptsRoactCommon).Utilities.createSignalMap
@@ -17,27 +14,15 @@ return function(p1, p2)
 		return {
 			getGameStatsList = function()
 				-- upvalues: NewLeaderboardStore (ref), CreateSignalMapFunction (upval)
-				if NewLeaderboardStore then
-					return NewLeaderboardStore:getGameStatsList()
-				else
-					return CreateSignalMapFunction()
-				end
+				return if NewLeaderboardStore then NewLeaderboardStore:getGameStatsList() else CreateSignalMapFunction()
 			end,
 			getTeamList = function()
 				-- upvalues: NewLeaderboardStore (ref), CreateSignalMapFunction (upval)
-				if NewLeaderboardStore then
-					return NewLeaderboardStore:getTeamList()
-				else
-					return CreateSignalMapFunction()
-				end
+				return if NewLeaderboardStore then NewLeaderboardStore:getTeamList() else CreateSignalMapFunction()
 			end,
 			getTeamPlayerList = function(p3, p4)
 				-- upvalues: NewLeaderboardStore (ref), CreateSignalMapFunction (upval)
-				if NewLeaderboardStore then
-					return NewLeaderboardStore:getTeamPlayerList(p3, p4)
-				else
-					return CreateSignalMapFunction()
-				end
+				return if NewLeaderboardStore then NewLeaderboardStore:getTeamPlayerList(p3, p4) else CreateSignalMapFunction()
 			end,
 			getPlayerEntry = function(p3, p4)
 				-- upvalues: NewLeaderboardStore (ref)

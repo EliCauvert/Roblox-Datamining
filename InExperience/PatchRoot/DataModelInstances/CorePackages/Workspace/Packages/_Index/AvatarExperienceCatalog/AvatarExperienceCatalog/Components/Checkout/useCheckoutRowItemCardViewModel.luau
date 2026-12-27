@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local ReactModule = require(Parent.React)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local _ = require(AvatarExperienceCatalog.Stores.createAXShoppingCartStore)
 local UseTimedOptionsFtuxModule = require(AvatarExperienceCatalog.Hooks.useTimedOptionsFtux)
-local FFlagAXMISWithBlackbird = SharedFlagsModule.FFlagAXMISWithBlackbird
+local FFlagAXMISWithBlackbird = require(Parent.SharedFlags).FFlagAXMISWithBlackbird
 local FFlagAXDurables2Option = require(Parent.AvatarExperienceFlags).FFlagAXDurables2Option
 local _2OptionOfferPillTooltipTimeout = game:DefineFastInt("2OptionOfferPillTooltipTimeout", 5)
 
@@ -16,9 +12,9 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function()
 		-- upvalues: p1 (copy)
 		if p1.timedOptions then
-			for _, TimedOption in p1.timedOptions do
-				if TimedOption.selected then
-					return TimedOption.price
+			for _, timedOption in p1.timedOptions do
+				if timedOption.selected then
+					return timedOption.price
 				end
 			end
 		end
@@ -28,9 +24,9 @@ return function(p1)
 		-- upvalues: p1 (copy), UseStateResult2 (copy), FFlagAXMISWithBlackbird (upval)
 		if p1.selectedTimedOptionIndexInReducer == nil then
 			if FFlagAXMISWithBlackbird and p1.timedOptions then
-				for _, TimedOption in p1.timedOptions do
-					if TimedOption.selected then
-						UseStateResult2(TimedOption.price)
+				for _, timedOption in p1.timedOptions do
+					if timedOption.selected then
+						UseStateResult2(timedOption.price)
 						break
 					end
 				end
@@ -40,6 +36,8 @@ return function(p1)
 			
 			if TimedOption then
 				UseStateResult2(TimedOption.price)
+				
+				return
 			end
 		end
 	end, {

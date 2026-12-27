@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-return function(Frame: Frame, p1, p2): boolean
+﻿return function(Frame: Frame, p1, p2): boolean
 	if not Frame then
 		return false
 	end
@@ -19,6 +16,6 @@ return function(Frame: Frame, p1, p2): boolean
 	else
 		local SmallestDelta1 = math.min(NewAbsolutePosition.Y, p1.max.Y) - math.max(AbsolutePosition.Y, p1.min.Y)
 		
-		return not (SmallestDelta1 <= 0) and p2 <= SmallestDelta * SmallestDelta1 * 100 / (AbsoluteSize.X * AbsoluteSize.Y)
+		return SmallestDelta1 > 0 and p2 <= SmallestDelta * SmallestDelta1 * 100 / (AbsoluteSize.X * AbsoluteSize.Y)
 	end
 end

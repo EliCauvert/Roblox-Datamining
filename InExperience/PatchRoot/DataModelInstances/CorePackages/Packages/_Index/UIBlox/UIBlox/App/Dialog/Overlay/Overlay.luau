@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UseStyleModule = require(Parent.Core.Style.useStyle)
 local ReactOtterModule = require(Parent1.ReactOtter)
-local Config = { dampingRatio = 1, frequency = 3 }
-local Config1 = {
+local config = { dampingRatio = 1, frequency = 3 }
+local config1 = {
 	top = 270,
 	topRight = 305,
 	right = 0,
@@ -19,15 +16,17 @@ local Config1 = {
 }
 
 return function(p1)
-	-- upvalues: UseStyleModule (copy), ReactOtterModule (copy), ReactModule (copy), Config (copy), Config1 (copy)
+	-- upvalues: UseStyleModule (copy), ReactOtterModule (copy), ReactModule (copy), config (copy), config1 (copy)
 	local Theme = UseStyleModule().Theme
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if p1.showGradient then 0 else 1)
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), Config (upval)
+		-- upvalues: p1 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), config (upval)
 		if p1.showGradient == false then
-			UseAnimatedBindingResult2(ReactOtterModule.spring(1, Config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(1, config))
+			
+			return
 		else
-			UseAnimatedBindingResult2(ReactOtterModule.spring(0, Config))
+			UseAnimatedBindingResult2(ReactOtterModule.spring(0, config))
 		end
 	end, { p1.showGradient })
 	
@@ -50,7 +49,7 @@ return function(p1)
 			BackgroundTransparency = UseAnimatedBindingResult
 		}, {
 			UIGradient = ReactModule.createElement("UIGradient", {
-				Rotation = Config1[p1.gradientDirection],
+				Rotation = config1[p1.gradientDirection],
 				Color = ColorSequence.new({
 					ColorSequenceKeypoint.new(0, Color3.new(0, 0, 0)),
 					ColorSequenceKeypoint.new(1, Color3.new(0, 0, 0))

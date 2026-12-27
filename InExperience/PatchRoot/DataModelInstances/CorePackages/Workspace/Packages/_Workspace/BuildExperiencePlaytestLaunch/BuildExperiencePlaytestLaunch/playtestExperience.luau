@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
 local BuildExperiencePlaytestLaunch = script:FindFirstAncestor("BuildExperiencePlaytestLaunch")
 local Parent = BuildExperiencePlaytestLaunch.Parent
@@ -19,11 +16,11 @@ local FFlagLuaAppPrivatePlaytestEarlyTesting = SharedFlagsModule.FFlagLuaAppPriv
 local FFlagLuaAppPlayButtonShowedMaturityRating = SharedFlagsModule.FFlagLuaAppPlayButtonShowedMaturityRating
 local FFlagBuildModeLaunchKeepsWrittenPayloadModule = require(BuildExperiencePlaytestLaunch.Flags.FFlagBuildModeLaunchKeepsWrittenPayload)
 
-local function isAlreadyInPlace(PlaceId, CurrentPlaceId): boolean --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
-	return CurrentPlaceId ~= 0 and CurrentPlaceId == PlaceId
+local function _(p1, p2): boolean
+	return p2 ~= 0 and p2 == p1
 end
 
-local function listenForTeleportFailure(p1)
+local _ = function(p1)
 	-- upvalues: Players (copy), TeleportService (copy)
 	local LocalPlayer = Players.LocalPlayer
 	local TeleportInitFailedConnection = TeleportService.TeleportInitFailed:Connect(function(Player)
@@ -40,7 +37,7 @@ local function listenForTeleportFailure(p1)
 end
 
 return function(PlaceId, Source, p1): string
-	-- upvalues: FFlagLuaAppPlayButtonShowedMaturityRating (copy), Debug (copy), TeamCreateUtilsModule (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (copy), Players (copy), TeleportService (copy), BuildModeLaunchModule (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy), TeleportToPlaceModule (copy), FFlagBuildExperienceLibrary (copy), PlaytestRejoinModule (copy), LeaveExperienceModule (copy), LaunchExperienceModule (copy), isAlreadyInPlace (copy)
+	-- upvalues: FFlagLuaAppPlayButtonShowedMaturityRating (copy), Debug (copy), TeamCreateUtilsModule (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (copy), Players (copy), TeleportService (copy), BuildModeLaunchModule (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy), TeleportToPlaceModule (copy), FFlagBuildExperienceLibrary (copy), PlaytestRejoinModule (copy), LeaveExperienceModule (copy), LaunchExperienceModule (copy)
 	local CurrentPlaceId = if p1 and p1.currentPlaceId ~= nil then p1.currentPlaceId else game.PlaceId
 	local IsTeamTest = if p1 then p1.isTeamTest else nil
 	local IsEarlyTesting = if p1 then p1.isEarlyTesting else nil
@@ -54,19 +51,19 @@ return function(PlaceId, Source, p1): string
 		source = Source
 	})
 	local IsViewer = TeamCreateUtilsModule.isViewer()
-	local Callback: boolean = isAlreadyInPlace(PlaceId, CurrentPlaceId)
+	local Callback3: boolean = CurrentPlaceId ~= 0 and CurrentPlaceId == PlaceId
 	
-	if Callback and not IsViewer and not (IsEarlyTesting and FFlagLuaAppPrivatePlaytestEarlyTesting) then
-		Callback = nil
+	if Callback3 and not IsViewer and not (IsEarlyTesting and FFlagLuaAppPrivatePlaytestEarlyTesting) then
+		Callback3 = nil
 		
 		if p1 and p1.onTeleportFailed then
 			local OnTeleportFailedFunction = p1.onTeleportFailed
 			
 			local function v26()
-				-- upvalues: Callback (ref), OnTeleportFailedFunction (copy)
-				if Callback then
-					Callback()
-					Callback = nil
+				-- upvalues: Callback3 (ref), OnTeleportFailedFunction (copy)
+				if Callback3 then
+					Callback3()
+					Callback3 = nil
 				end
 				OnTeleportFailedFunction()
 			end
@@ -79,7 +76,7 @@ return function(PlaceId, Source, p1): string
 				end
 			end)
 			
-			Callback = function()
+			Callback3 = function()
 				-- upvalues: TeleportInitFailedConnection (copy)
 				TeleportInitFailedConnection:Disconnect()
 			end
@@ -89,17 +86,32 @@ return function(PlaceId, Source, p1): string
 		
 		return "teleport_pending"
 	else
-		if IsViewer and FFlagBuildExperienceLibrary then
-			PlaytestRejoinModule.request(PlaceId, Source, IsTeamTest, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
-			LeaveExperienceModule()
-		elseif IsViewer then
-			LeaveExperienceModule(function()
-				-- upvalues: LaunchExperienceModule (upval), PlaceId (copy), Source (copy), IsTeamTest (copy), IsEarlyTesting (copy), FFlagLuaAppPlayButtonShowedMaturityRating (upval), ShowedMaturityRating (copy)
-				LaunchExperienceModule(PlaceId, Source, IsTeamTest, nil, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
-			end)
-		else
-			LaunchExperienceModule(PlaceId, Source, IsTeamTest, nil, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
-		end
-		return "experience_launch"
+		repeat
+			if IsViewer then
+				Callback3 = FFlagBuildExperienceLibrary
+				
+				if Callback3 then
+					Callback3 = PlaytestRejoinModule
+					Callback3 = Callback3.request
+					Callback3(PlaceId, Source, IsTeamTest, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
+					Callback3 = LeaveExperienceModule
+					Callback3()
+					break
+				end
+			end
+			if IsViewer then
+				Callback3 = LeaveExperienceModule
+				Callback3(function()
+					-- upvalues: LaunchExperienceModule (upval), PlaceId (copy), Source (copy), IsTeamTest (copy), IsEarlyTesting (copy), FFlagLuaAppPlayButtonShowedMaturityRating (upval), ShowedMaturityRating (copy)
+					LaunchExperienceModule(PlaceId, Source, IsTeamTest, nil, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
+				end)
+				break
+			end
+			Callback3 = LaunchExperienceModule
+			Callback3(PlaceId, Source, IsTeamTest, nil, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
+		until true
+		Callback3 = "experience_launch"
+		
+		return Callback3
 	end
 end

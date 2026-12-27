@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
+﻿local ExperimentCacheManager = require(script:FindFirstAncestor("SocialExperiments").Parent.ExperimentCacheManager).ExperimentCacheManager
 local SquadCoordinationExperienceJoinExperimentLayer = game:DefineFastString("SquadCoordinationExperienceJoinExperimentLayer", "Party.Coordination.ExperienceJoin")
 local IsSquadCoordinationExperienceJoinExperimentExposureEnabled = game:DefineFastFlag("IsSquadCoordinationExperienceJoinExperimentExposureEnabled", false)
 local IsSquadLobbySessionEnabled = game:DefineFastFlag("IsSquadLobbySessionEnabled", false)
 
-local function getIsUserInTreatment(Str) --[[ Line: 12 | Recovered 4 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy)
 	local LayerVariables = ExperimentCacheManager.default:getLayerVariables(SquadCoordinationExperienceJoinExperimentLayer)
 	
-	return if LayerVariables and LayerVariables[Str] ~= nil then LayerVariables[Str] else false
+	return if LayerVariables and LayerVariables[p1] ~= nil then LayerVariables[p1] else false
 end
 
 return {
@@ -19,20 +16,28 @@ return {
 		return IsSquadLobbySessionEnabled
 	end,
 	getShouldOpenSLPFromExpPickerEnabled = function()
-		-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy), getIsUserInTreatment (copy)
-		return getIsUserInTreatment("ShouldOpenSLPFromExpPickerEnabled")
+		-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy)
+		local LayerVariables = ExperimentCacheManager.default:getLayerVariables(SquadCoordinationExperienceJoinExperimentLayer)
+		
+		return if LayerVariables and LayerVariables.ShouldOpenSLPFromExpPickerEnabled ~= nil then LayerVariables.ShouldOpenSLPFromExpPickerEnabled else false
 	end,
 	getShouldShowFTUXOnExpPickerEnabled = function()
-		-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy), getIsUserInTreatment (copy)
-		return getIsUserInTreatment("ShouldShowFTUXOnExpPickerEnabled")
+		-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy)
+		local LayerVariables = ExperimentCacheManager.default:getLayerVariables(SquadCoordinationExperienceJoinExperimentLayer)
+		
+		return if LayerVariables and LayerVariables.ShouldShowFTUXOnExpPickerEnabled ~= nil then LayerVariables.ShouldShowFTUXOnExpPickerEnabled else false
 	end,
 	getIsSearchIconOnExpPickerEnabled = function()
-		-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy), getIsUserInTreatment (copy)
-		return getIsUserInTreatment("IsSearchIconOnExpPickerEnabled")
+		-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy)
+		local LayerVariables = ExperimentCacheManager.default:getLayerVariables(SquadCoordinationExperienceJoinExperimentLayer)
+		
+		return if LayerVariables and LayerVariables.IsSearchIconOnExpPickerEnabled ~= nil then LayerVariables.IsSearchIconOnExpPickerEnabled else false
 	end,
 	getIsNewTooltipCopyEnabled = function()
-		-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy), getIsUserInTreatment (copy)
-		return getIsUserInTreatment("IsNewTooltipCopyEnabled")
+		-- upvalues: ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy)
+		local LayerVariables = ExperimentCacheManager.default:getLayerVariables(SquadCoordinationExperienceJoinExperimentLayer)
+		
+		return if LayerVariables and LayerVariables.IsNewTooltipCopyEnabled ~= nil then LayerVariables.IsNewTooltipCopyEnabled else false
 	end,
 	logExposure = function()
 		-- upvalues: IsSquadCoordinationExperienceJoinExperimentExposureEnabled (copy), ExperimentCacheManager (copy), SquadCoordinationExperienceJoinExperimentLayer (copy)

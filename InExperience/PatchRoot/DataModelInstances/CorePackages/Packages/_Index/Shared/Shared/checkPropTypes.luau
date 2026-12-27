@@ -1,22 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Error1 = require(Parent.LuauPolyfill).Error
 local ConsoleModule = require(script.Parent.console)
-local T = {}
+local t = {}
 local DescribeUnknownElementTypeFrameInDEVFunction = require(script.Parent.ReactComponentStackFrame).describeUnknownElementTypeFrameInDEV
 local DescribeError = require(script.Parent["ErrorHandling.roblox"]).describeError
 local ReactDebugCurrentFrame = require(script.Parent.ReactSharedInternals).ReactDebugCurrentFrame
 
-local function setCurrentlyValidatingElement(p1) --[[ Line: 34 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: ReactGlobalsModule (copy), DescribeUnknownElementTypeFrameInDEVFunction (copy), ReactDebugCurrentFrame (copy)
 	if ReactGlobalsModule.__DEV__ then
 		if p1 then
 			local Owner = p1._owner
-			local DescribeUnknownElementTypeFrameInDEVResult = DescribeUnknownElementTypeFrameInDEVFunction(p1.type, p1._source, if Owner == nil then nil else Owner.type)
-			ReactDebugCurrentFrame.setExtraStackFrame(DescribeUnknownElementTypeFrameInDEVResult)
+			ReactDebugCurrentFrame.setExtraStackFrame((DescribeUnknownElementTypeFrameInDEVFunction(p1.type, p1._source, if Owner == nil then nil else Owner.type)))
+			
+			return
 		else
 			ReactDebugCurrentFrame.setExtraStackFrame(nil)
 		end
@@ -24,7 +22,7 @@ local function setCurrentlyValidatingElement(p1) --[[ Line: 34 | Recovered 2 cal
 end
 
 return function(List, Callback, p1, p2, p3, p4)
-	-- upvalues: ReactGlobalsModule (copy), ConsoleModule (copy), Error1 (copy), DescribeError (copy), DescribeUnknownElementTypeFrameInDEVFunction (copy), ReactDebugCurrentFrame (copy), T (copy), setCurrentlyValidatingElement (copy)
+	-- upvalues: ReactGlobalsModule (copy), ConsoleModule (copy), Error1 (copy), DescribeError (copy), DescribeUnknownElementTypeFrameInDEVFunction (copy), ReactDebugCurrentFrame (copy), t (copy)
 	if ReactGlobalsModule.__DEV__ or ReactGlobalsModule.__DISABLE_ALL_WARNINGS_EXCEPT_PROP_VALIDATION__ then
 		if List and Callback then
 			ConsoleModule.warn("You've defined both propTypes and validateProps on " .. (p3 or "a component"))
@@ -56,16 +54,31 @@ return function(List, Callback, p1, p2, p3, p4)
 				local IsTable = typeof(Result) == "table"
 				
 				if Result ~= nil and not IsTable then
-					setCurrentlyValidatingElement(p4)
+					if ReactGlobalsModule.__DEV__ then
+						if p4 then
+							local Owner = p4._owner
+							ReactDebugCurrentFrame.setExtraStackFrame((DescribeUnknownElementTypeFrameInDEVFunction(p4.type, p4._source, if Owner == nil then nil else Owner.type)))
+						else
+							ReactDebugCurrentFrame.setExtraStackFrame(nil)
+						end
+					end
 					ConsoleModule.error(string.format("%s: type specification of %s `%s` is invalid; the type checker function must return `nil` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", p3 or "React class", p2, i, (typeof(Result))))
 					
 					if ReactGlobalsModule.__DEV__ then
 						ReactDebugCurrentFrame.setExtraStackFrame(nil)
 					end
 				end
-				if IsTable and T[Result.message] == nil then
-					T[tostring(Result.message)] = true
-					setCurrentlyValidatingElement(p4)
+				if IsTable and t[Result.message] == nil then
+					t[tostring(Result.message)] = true
+					
+					if ReactGlobalsModule.__DEV__ then
+						if p4 then
+							local Owner = p4._owner
+							ReactDebugCurrentFrame.setExtraStackFrame((DescribeUnknownElementTypeFrameInDEVFunction(p4.type, p4._source, if Owner == nil then nil else Owner.type)))
+						else
+							ReactDebugCurrentFrame.setExtraStackFrame(nil)
+						end
+					end
 					ConsoleModule.warn(string.format("Failed %s type: %s", p2, (tostring(Result.message))))
 					
 					if ReactGlobalsModule.__DEV__ then

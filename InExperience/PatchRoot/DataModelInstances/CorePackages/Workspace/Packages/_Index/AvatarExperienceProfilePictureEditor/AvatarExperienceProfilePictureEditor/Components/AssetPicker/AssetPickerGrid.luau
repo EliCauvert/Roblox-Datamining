@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
+﻿local AvatarExperienceProfilePictureEditor = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor")
 local Parent = AvatarExperienceProfilePictureEditor.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -49,14 +46,14 @@ return function(p1)
 	})
 	local Title = p1.title or ""
 	local LayoutOrder = 1
-	local T = {}
+	local t = {}
 	
 	if p1.bannerComponent then
-		T.Banner = ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, { Banner = p1.bannerComponent })
+		t.Banner = ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, { Banner = p1.bannerComponent })
 		LayoutOrder += 1
 	end
 	if Status ~= "ready" or #p1.items > 0 then
-		T.Grid = ReactModule.createElement(View, {
+		t.Grid = ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y padding-x-xsmall padding-y-xsmall",
 			LayoutOrder = LayoutOrder
 		}, {
@@ -76,29 +73,30 @@ return function(p1)
 		LayoutOrder += 1
 	end
 	if p1.footerComponent then
-		T.Footer = ReactModule.createElement(View, {
+		t.Footer = ReactModule.createElement(View, {
 			tag = "size-full-0 auto-y padding-y-medium",
 			LayoutOrder = LayoutOrder
 		}, { Footer = p1.footerComponent })
 	end
 	local LayoutOrder1 = 1
-	local T1 = {}
+	local t1 = {}
 	
 	if Title ~= "" then
-		local Element = if p1.seeAllCallback then ReactModule.createElement(WidgetHeader, { titleText = Title, seeAllCallback = p1.seeAllCallback }) else ReactModule.createElement(SectionTitleModule, { title = Title })
-		T1.Title = ReactModule.createElement(View, {
+		t1.Title = ReactModule.createElement(View, {
 			tag = "auto-xy padding-x-xlarge",
 			LayoutOrder = LayoutOrder1
-		}, { Header = Element })
+		}, {
+			Header = if p1.seeAllCallback then ReactModule.createElement(WidgetHeader, { titleText = Title, seeAllCallback = p1.seeAllCallback }) else ReactModule.createElement(SectionTitleModule, { title = Title })
+		})
 		LayoutOrder1 += 1
 	end
-	T1.Body = ReactModule.createElement(View, {
+	t1.Body = ReactModule.createElement(View, {
 		tag = "col gap-small size-full-0 auto-y padding-x-xlarge",
 		LayoutOrder = LayoutOrder1
-	}, T)
+	}, t)
 	
 	return ReactModule.createElement(View, {
 		tag = "col size-full-0 auto-y",
 		LayoutOrder = p1.layoutOrder
-	}, T1)
+	}, t1)
 end

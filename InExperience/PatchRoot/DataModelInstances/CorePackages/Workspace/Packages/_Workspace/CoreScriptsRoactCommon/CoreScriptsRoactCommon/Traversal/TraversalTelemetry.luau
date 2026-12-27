@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local TraversalTelemetryThrottleHundrethsPercent = game:DefineFastInt("TraversalTelemetryThrottleHundrethsPercent", 0)
-local HistoryInfo = {
+local config = {
 	BackButtonActions = {
 		eventName = "coreui_inexp_back_button_actions",
 		description = "Event fired every time the User engages with Traversal Back Button",
@@ -66,63 +63,63 @@ local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddUniverseId,
 	Enum.TelemetryStandardizedField.AddPlaySessionId
 }
-local Module = {}
-Module.__index = Module
+local TraversalTelemetryModule = {}
+TraversalTelemetryModule.__index = TraversalTelemetryModule
 
-function Module.sendBackButtonActionEvent(CustomFields)
-	-- upvalues: TelemetryService (copy), HistoryInfo (copy), StandardizedFields (copy)
-	TelemetryService:LogEvent(HistoryInfo.BackButtonActions, {
+function TraversalTelemetryModule.sendBackButtonActionEvent(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	TelemetryService:LogEvent(config.BackButtonActions, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
 end
 
-function Module.sendHistoryMenuButtonActionEvent(CustomFields)
-	-- upvalues: TelemetryService (copy), HistoryInfo (copy), StandardizedFields (copy)
-	TelemetryService:LogEvent(HistoryInfo.HistoryMenuButtonActions, {
+function TraversalTelemetryModule.sendHistoryMenuButtonActionEvent(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	TelemetryService:LogEvent(config.HistoryMenuButtonActions, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
 end
 
-function Module.sendHistoryMenuItemClick(CustomFields)
-	-- upvalues: TelemetryService (copy), HistoryInfo (copy), StandardizedFields (copy)
-	TelemetryService:LogEvent(HistoryInfo.HistoryMenuItemClick, {
+function TraversalTelemetryModule.sendHistoryMenuItemClick(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	TelemetryService:LogEvent(config.HistoryMenuItemClick, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
 end
 
-function Module.sendHistoryMenuHistoryClick(CustomFields)
-	-- upvalues: TelemetryService (copy), HistoryInfo (copy), StandardizedFields (copy)
-	TelemetryService:LogEvent(HistoryInfo.HistoryMenuHistoryClick, {
+function TraversalTelemetryModule.sendHistoryMenuHistoryClick(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	TelemetryService:LogEvent(config.HistoryMenuHistoryClick, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
 end
 
-function Module.sendHistoryPageBackButtonClick(CustomFields)
-	-- upvalues: TelemetryService (copy), HistoryInfo (copy), StandardizedFields (copy)
-	TelemetryService:LogEvent(HistoryInfo.HistoryPageBackButtonClick, {
+function TraversalTelemetryModule.sendHistoryPageBackButtonClick(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	TelemetryService:LogEvent(config.HistoryPageBackButtonClick, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
 end
 
-function Module.sendHistoryPageExperienceTileClick(CustomFields)
-	-- upvalues: TelemetryService (copy), HistoryInfo (copy), StandardizedFields (copy)
-	TelemetryService:LogEvent(HistoryInfo.HistoryPageExperienceTileClick, {
+function TraversalTelemetryModule.sendHistoryPageExperienceTileClick(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	TelemetryService:LogEvent(config.HistoryPageExperienceTileClick, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
 end
 
-function Module.sendTeleportConfirmationActions(CustomFields)
-	-- upvalues: TelemetryService (copy), HistoryInfo (copy), StandardizedFields (copy)
-	TelemetryService:LogEvent(HistoryInfo.TeleportConfirmationActions, {
+function TraversalTelemetryModule.sendTeleportConfirmationActions(CustomFields)
+	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	TelemetryService:LogEvent(config.TeleportConfirmationActions, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})
 end
 
-return Module
+return TraversalTelemetryModule

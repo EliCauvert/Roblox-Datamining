@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
+﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local ConstantsModule = require(AvatarExperienceCommon.Constants)
@@ -17,23 +14,23 @@ local function applyCurrentAssets(HumanoidDescription, CurrentAssets)
 	if CurrentAssets then
 		local List = {}
 		
-		for i, CurrentAsset in CurrentAssets do
+		for i, currentAsset in CurrentAssets do
 			local List1 = {}
-			local AssetTypeToAccessoryTypeEntry = ConstantsModule.ASSET_TYPE_TO_ACCESSORY_TYPE[i]
+			local ASSETTYPETOACCESSORYTYPEEntry = ConstantsModule.ASSET_TYPE_TO_ACCESSORY_TYPE[i]
 			
-			for i1, Value in CurrentAsset do
-				if AssetTypeToAccessoryTypeEntry then
-					table.insert(List, CreateHumanoidDescriptionAccessoryInfoModule(i, i1, Value))
+			for i1, value in currentAsset do
+				if ASSETTYPETOACCESSORYTYPEEntry then
+					table.insert(List, CreateHumanoidDescriptionAccessoryInfoModule(i, i1, value))
 				else
 					table.insert(List1, i1)
 				end
 			end
-			if AssetTypeToAccessoryTypeEntry == nil and #List1 > 0 then
-				local AssetTypeIdStringToHumanoidDescriptionPropEntry = ConstantsModule.ASSET_TYPE_ID_STRING_TO_HUMANOID_DESCRIPTION_PROP[i]
+			if ASSETTYPETOACCESSORYTYPEEntry == nil and #List1 > 0 then
+				local ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry = ConstantsModule.ASSET_TYPE_ID_STRING_TO_HUMANOID_DESCRIPTION_PROP[i]
 				local Joined = table.concat(List1, ",")
 				
-				if AssetTypeIdStringToHumanoidDescriptionPropEntry then
-					HumanoidDescription[AssetTypeIdStringToHumanoidDescriptionPropEntry] = Joined
+				if ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry then
+					HumanoidDescription[ASSETTYPEIDSTRINGTOHUMANOIDDESCRIPTIONPROPEntry] = Joined
 				elseif i ~= ConstantsModule.ASSET_TYPE_NAME_TO_ID_STRING.Gear and not IsMakeupAssetTypeModule(i) and (not FFlagAXSpawnEffectSaveRoundTrip or not IsSpawnEffectAssetTypeModule(i)) then
 					MutedErrorFunction(string.format("assetTypeId: %s not recognized as member of humanoidDescription", (tostring(i))))
 				end
@@ -48,20 +45,20 @@ local function applyCurrentAssets(HumanoidDescription, CurrentAssets)
 	end
 end
 
-local function applyAvatarScales(HumanoidDescription, AvatarScales) --[[ Line: 69 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, List)
 	-- upvalues: ConstantsModule (copy)
-	if AvatarScales then
-		for i, AvatarScale in AvatarScales do
-			HumanoidDescription[ConstantsModule.HUMANOID_DESCRIPTION_SCALE_TO_NAME[i]] = AvatarScale
+	if List then
+		for i, value in List do
+			p1[ConstantsModule.HUMANOID_DESCRIPTION_SCALE_TO_NAME[i]] = value
 		end
 	end
 end
 
-local function applyBodyColor3s(HumanoidDescription, BodyColor3s) --[[ Line: 79 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p2, List)
 	-- upvalues: ConstantsModule (copy)
-	if BodyColor3s then
-		for i, BodyColor3 in BodyColor3s do
-			HumanoidDescription[ConstantsModule.BODY_PART_FOR_SKIN_COLORING_ID_TO_HUMANOID_DESCRIPTION[i]] = BodyColor3
+	if List then
+		for i, value in List do
+			p2[ConstantsModule.BODY_PART_FOR_SKIN_COLORING_ID_TO_HUMANOID_DESCRIPTION[i]] = value
 		end
 	end
 end
@@ -71,24 +68,34 @@ local function applyEmotes(HumanoidDescription, EmotesSlotInfo)
 		local Emotes = {}
 		local List = {}
 		
-		for _, Value in EmotesSlotInfo do
-			Emotes[tostring(Value.assetId)] = { (tonumber(Value.assetId)) }
-			table.insert(List, { Slot = Value.position, Name = tostring(Value.assetId) })
+		for _, value in EmotesSlotInfo do
+			Emotes[tostring(value.assetId)] = { (tonumber(value.assetId)) }
+			table.insert(List, { Slot = value.position, Name = tostring(value.assetId) })
 		end
 		HumanoidDescription:SetEmotes(Emotes)
 		HumanoidDescription:SetEquippedEmotes(List)
 	end
 end
 
-return function(p1)
-	-- upvalues: applyCurrentAssets (copy), ConstantsModule (copy), applyEmotes (copy), applyAvatarScales (copy), applyBodyColor3s (copy)
+return function(p3)
+	-- upvalues: applyCurrentAssets (copy), ConstantsModule (copy), applyEmotes (copy)
 	local HumanoidDescription = Instance.new("HumanoidDescription")
-	applyCurrentAssets(HumanoidDescription, p1.currentAssets)
-	local AvatarScales = p1.avatarScales
-	applyAvatarScales(HumanoidDescription, AvatarScales)
-	local BodyColor3s = p1.bodyColor3s
-	applyBodyColor3s(HumanoidDescription, BodyColor3s)
-	applyEmotes(HumanoidDescription, p1.emotesSlotInfo)
+	applyCurrentAssets(HumanoidDescription, p3.currentAssets)
+	local AvatarScales = p3.avatarScales
+	
+	if AvatarScales then
+		for i, avatarScale in AvatarScales do
+			HumanoidDescription[ConstantsModule.HUMANOID_DESCRIPTION_SCALE_TO_NAME[i]] = avatarScale
+		end
+	end
+	local BodyColor3s = p3.bodyColor3s
+	
+	if BodyColor3s then
+		for i1, bodyColor3 in BodyColor3s do
+			HumanoidDescription[ConstantsModule.BODY_PART_FOR_SKIN_COLORING_ID_TO_HUMANOID_DESCRIPTION[i1]] = bodyColor3
+		end
+	end
+	applyEmotes(HumanoidDescription, p3.emotesSlotInfo)
 	
 	return HumanoidDescription
 end

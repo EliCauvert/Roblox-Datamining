@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-local function hasChildren(List): boolean
+local function _(List): boolean
 	if List == nil then
 		return false
 	end
 	if typeof(List) ~= "table" then
 		return true
 	end
-	for _, Value in List do
-		if Value ~= nil then
+	for _, value in List do
+		if value ~= nil then
 			return true
 		end
 	end
@@ -36,8 +33,8 @@ return ReactModule.memo(function(p1)
 	elseif typeof(Children) == "table" then
 		Flag = false
 		
-		for _, Child in Children do
-			if Child ~= nil then
+		for _, child in Children do
+			if child ~= nil then
 				Flag = true
 				break
 			end

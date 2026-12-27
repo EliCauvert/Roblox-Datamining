@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local RoduxModule = require(Parent.Rodux)
 local Dictionary = require(Parent.llama).Dictionary
@@ -26,10 +23,6 @@ return RoduxModule.createReducer({
 	end,
 	[require(Actions.ChatWindowSettingsChanged).name] = function(p1, p2)
 		-- upvalues: Dictionary (copy)
-		if p1[p2.property] then
-			return Dictionary.join(p1, { [p2.property] = p2.value })
-		else
-			return p1
-		end
+		return if p1[p2.property] then Dictionary.join(p1, { [p2.property] = p2.value }) else p1
 	end
 })

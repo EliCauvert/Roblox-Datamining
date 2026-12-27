@@ -1,159 +1,176 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
-local MomentsTypesModule = require(DataHydration.Parent.MomentsTypes)
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local _ = require(DataHydration.Moments.MomentsStoreTypes)
 local HardcodedMomentsEmojisModule = require(DataHydration.Moments.Util.hardcodedMomentsEmojis)
 local ResolveEmoteIdModule = require(DataHydration.Moments.Util.resolveEmoteId)
 local ResolveMomentsEmojiCatalogModule = require(DataHydration.Moments.Util.resolveMomentsEmojiCatalog)
 local FFlagMomentsEmojiSetsApiModule = require(DataHydration.Moments.FFlagMomentsEmojiSetsApi)
-local ReactionType = MomentsTypesModule.Enums.ReactionType
-local T = {}
+local t = {}
 
-for _, Value in ReactionType do
-	T[Value] = true
+for _, value in require(DataHydration.Parent.MomentsTypes).Enums.ReactionType do
+	t[value] = true
 end
-local function isValidReactionType(p1): boolean --[[ Line: 33 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: T (copy), ResolveEmoteIdModule (copy)
-	return T[p1] == true or T[ResolveEmoteIdModule.normalizeName(p1)] == true
+local function _(p1): boolean
+	-- upvalues: t (copy), ResolveEmoteIdModule (copy)
+	return t[p1] == true or t[ResolveEmoteIdModule.normalizeName(p1)] == true
 end
 
-local function asReactionType(Name) --[[ Line: 37 | Recovered 4 calls inlined by the compiler ]]
-	-- upvalues: ResolveEmoteIdModule (copy), T (copy)
-	local NormalizeNameResult = ResolveEmoteIdModule.normalizeName(Name)
+local _ = function(p1)
+	-- upvalues: ResolveEmoteIdModule (copy), t (copy)
+	local NormalizeNameResult = ResolveEmoteIdModule.normalizeName(p1)
 	
-	return if T[NormalizeNameResult] then NormalizeNameResult else nil
+	return if t[NormalizeNameResult] then NormalizeNameResult else nil
 end
 
-local function convertReactionCountsArray(ReactionCounts, p1)
-	-- upvalues: ResolveEmoteIdModule (copy), T (copy), asReactionType (copy)
-	local T1 = {}
+local function convertReactionCountsArray(ReactionCounts, Emojis)
+	-- upvalues: ResolveEmoteIdModule (copy), t (copy)
+	local t1 = {}
 	local Flag = false
 	local UserReaction = nil
 	
-	for _, ReactionCount in ReactionCounts do
-		if type(ReactionCount) == "table" then
-			local Count: number = ReactionCount.count
+	for _, reactionCount in ReactionCounts do
+		if type(reactionCount) == "table" then
+			local Count: number = reactionCount.count
 			
-			if type(Count) ~= "number" or Count <= 0 then continue end
-			local v1 = nil
-			
-			if type(ReactionCount.name) == "string" then
-				v1 = asReactionType(ReactionCount.name)
-			end
-			if v1 == nil then
-				local EmoteId = ReactionCount.emote_id or ReactionCount.emoteId
+			if type(Count) == "number" and Count > 0 then
+				local v1 = nil
 				
-				if type(EmoteId) == "string" then
-					local ReactionTypeForEmoteIdResult = ResolveEmoteIdModule.reactionTypeForEmoteId(p1, EmoteId)
+				if type(reactionCount.name) == "string" then
+					local NormalizeNameResult = ResolveEmoteIdModule.normalizeName(reactionCount.name)
+					v1 = if t[NormalizeNameResult] then NormalizeNameResult else nil
+				end
+				if v1 == nil then
+					local EmoteId = reactionCount.emote_id or reactionCount.emoteId
 					
-					if ReactionTypeForEmoteIdResult ~= nil then
-						v1 = asReactionType(ReactionTypeForEmoteIdResult)
+					if type(EmoteId) == "string" then
+						local ReactionTypeForEmoteIdResult = ResolveEmoteIdModule.reactionTypeForEmoteId(Emojis, EmoteId)
+						
+						if ReactionTypeForEmoteIdResult ~= nil then
+							local NormalizeNameResult = ResolveEmoteIdModule.normalizeName(ReactionTypeForEmoteIdResult)
+							v1 = if t[NormalizeNameResult] then NormalizeNameResult else nil
+						end
 					end
 				end
-			end
-			if v1 ~= nil then
-				T1[v1] = Count
-				Flag = true
-				local HasUserReacted = ReactionCount.has_user_reacted
-				
-				if HasUserReacted == nil then
-					HasUserReacted = ReactionCount.hasUserReacted
-				end
-				if HasUserReacted == true then
-					UserReaction = v1
+				if v1 ~= nil then
+					t1[v1] = Count
+					Flag = true
+					local HasUserReacted = reactionCount.has_user_reacted
+					
+					if HasUserReacted == nil then
+						HasUserReacted = reactionCount.hasUserReacted
+					end
+					if HasUserReacted == true then
+						UserReaction = v1
+					end
 				end
 			end
 		end
 	end
 	if UserReaction ~= nil then
-		T1.userReaction = UserReaction
+		t1.userReaction = UserReaction
 		Flag = true
 	end
-	return if Flag then T1 else nil
+	return if Flag then t1 else nil
 end
 
-local function convertLegacyApiReactions(p2)
-	-- upvalues: FFlagMomentsEmojiSetsApiModule (copy), T (copy), ResolveEmoteIdModule (copy), asReactionType (copy), isValidReactionType (copy)
-	local T1 = {}
+local function convertLegacyApiReactions(Reactions)
+	-- upvalues: FFlagMomentsEmojiSetsApiModule (copy), t (copy), ResolveEmoteIdModule (copy)
+	local t2 = {}
 	local Flag = false
-	local Counts = p2.counts
+	local Counts = Reactions.counts
 	
 	if type(Counts) == "table" then
-		for i, Count in Counts do
-			if type(i) == "string" and type(Count) == "number" and Count > 0 then
+		for i, count in Counts do
+			if type(i) == "string" and type(count) == "number" and count > 0 then
 				if FFlagMomentsEmojiSetsApiModule then
-					if isValidReactionType(i) then
-						local AsReactionTypeResult = asReactionType(i)
+					if t[i] == true or t[ResolveEmoteIdModule.normalizeName(i)] == true then
+						local NormalizeNameResult = ResolveEmoteIdModule.normalizeName(i)
+						local NormalizeNameResult1 = if t[NormalizeNameResult] then NormalizeNameResult else nil
 						
-						if AsReactionTypeResult ~= nil then
-							T1[AsReactionTypeResult] = Count
+						if NormalizeNameResult1 ~= nil then
+							t2[NormalizeNameResult1] = count
 							Flag = true
 						end
 					end
-				elseif T[i] then
-					T1[i] = Count
+				elseif t[i] then
+					t2[i] = count
 					Flag = true
 				end
 			end
 		end
 	end
-	local UserReaction = p2.userReaction or p2.viewerReaction
+	local UserReaction = Reactions.userReaction or Reactions.viewerReaction
 	
 	if type(UserReaction) == "string" then
 		if FFlagMomentsEmojiSetsApiModule then
-			local AsReactionTypeResult = asReactionType(UserReaction)
+			local NormalizeNameResult = ResolveEmoteIdModule.normalizeName(UserReaction)
+			local NormalizeNameResult2 = if t[NormalizeNameResult] then NormalizeNameResult else nil
 			
-			if AsReactionTypeResult ~= nil then
-				T1.userReaction = AsReactionTypeResult
+			if NormalizeNameResult2 ~= nil then
+				t2.userReaction = NormalizeNameResult2
 				Flag = true
 			end
-		elseif T[UserReaction] then
-			T1.userReaction = UserReaction
+		elseif t[UserReaction] then
+			t2.userReaction = UserReaction
 			Flag = true
 		end
 	end
-	return if Flag then T1 else nil
+	return if Flag then t2 else nil
 end
 
-local function convertApiReactions(Reactions, Emojis) --[[ Line: 151 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1, p2)
 	-- upvalues: FFlagMomentsEmojiSetsApiModule (copy), convertReactionCountsArray (copy), convertLegacyApiReactions (copy)
-	if type(Reactions) ~= "table" then
+	if type(p1) ~= "table" then
 		return nil
 	end
 	if FFlagMomentsEmojiSetsApiModule then
-		local ReactionCounts = Reactions.reaction_counts or Reactions.reactionCounts
+		local ReactionCounts = p1.reaction_counts or p1.reactionCounts
 		
 		if type(ReactionCounts) == "table" then
-			local ConvertReactionCountsArrayResult = convertReactionCountsArray(ReactionCounts, Emojis)
+			local ConvertReactionCountsArrayResult = convertReactionCountsArray(ReactionCounts, p2)
 			
 			if ConvertReactionCountsArrayResult ~= nil then
 				return ConvertReactionCountsArrayResult
 			end
 		end
 	end
-	return (convertLegacyApiReactions(Reactions))
+	return (convertLegacyApiReactions(p1))
 end
 
 return function(List)
-	-- upvalues: FFlagMomentsEmojiSetsApiModule (copy), ResolveMomentsEmojiCatalogModule (copy), HardcodedMomentsEmojisModule (copy), convertReactionCountsArray (copy), convertLegacyApiReactions (copy), convertApiReactions (copy)
-	local T = {}
+	-- upvalues: FFlagMomentsEmojiSetsApiModule (copy), ResolveMomentsEmojiCatalogModule (copy), HardcodedMomentsEmojisModule (copy), convertReactionCountsArray (copy), convertLegacyApiReactions (copy)
+	local t = {}
 	local Emojis = if FFlagMomentsEmojiSetsApiModule then ResolveMomentsEmojiCatalogModule.resolveMomentsEmojiCatalog(nil).emojis else HardcodedMomentsEmojisModule
 	
 	if List == nil then
-		return T
+		return t
 	end
-	for _, Value in List do
-		local EntityId = Value.entityId or Value.id
+	for _, value in List do
+		local EntityId = value.entityId or value.id
 		
 		if EntityId ~= nil then
-			local Reactions = Value.reactions
-			local ConvertApiReactionsResult = convertApiReactions(Reactions, Emojis)
-			if ConvertApiReactionsResult ~= nil then
-				T[EntityId] = ConvertApiReactionsResult
+			local Reactions = value.reactions
+			local v2 = nil
+			
+			if type(Reactions) == "table" then
+				if FFlagMomentsEmojiSetsApiModule then
+					local ReactionCounts = Reactions.reaction_counts or Reactions.reactionCounts
+					
+					if type(ReactionCounts) == "table" then
+						local ConvertReactionCountsArrayResult = convertReactionCountsArray(ReactionCounts, Emojis)
+						
+						if ConvertReactionCountsArrayResult ~= nil then
+							v2 = ConvertReactionCountsArrayResult
+						end
+					end
+				end
+				v2 = convertLegacyApiReactions(Reactions)
+			else
+				v2 = nil
+			end
+			if v2 ~= nil then
+				t[EntityId] = v2
 			end
 		end
 	end
-	return T
+	return t
 end

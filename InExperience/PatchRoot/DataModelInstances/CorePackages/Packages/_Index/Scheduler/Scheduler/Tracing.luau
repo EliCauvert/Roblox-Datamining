@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Set = require(Parent.LuauPolyfill).Set
-local Module = {}
+local TracingModule = {}
 local EnableSchedulerTracing = require(Parent.Shared).ReactFeatureFlags.enableSchedulerTracing
 local Id = 0
 local Count = 0
@@ -14,10 +11,10 @@ if EnableSchedulerTracing then
 	v1 = { current = Set.new() }
 	v2 = { current = nil }
 end
-Module.__interactionsRef = v1
-Module.__subscriberRef = v2
+TracingModule.__interactionsRef = v1
+TracingModule.__subscriberRef = v2
 
-function Module.unstable_clear(Callback)
+function TracingModule.unstable_clear(Callback)
 	-- upvalues: EnableSchedulerTracing (copy), v1 (ref), Set (copy)
 	if not EnableSchedulerTracing then
 		return Callback()
@@ -33,37 +30,37 @@ function Module.unstable_clear(Callback)
 	return Result
 end
 
-function Module.unstable_getCurrent()
+function TracingModule.unstable_getCurrent()
 	-- upvalues: EnableSchedulerTracing (copy), v1 (ref)
 	return if EnableSchedulerTracing then v1.current else nil
 end
 
-function Module.unstable_getThreadID(): number
+function TracingModule.unstable_getThreadID(): number
 	-- upvalues: Count (ref)
 	Count += 1
 	
 	return Count
 end
 
-function Module.unstable_trace(Name, Timestamp, Callback, p1)
+function TracingModule.unstable_trace(Name, Timestamp, Callback, p1)
 	-- upvalues: EnableSchedulerTracing (copy), Id (ref), v1 (ref), Set (copy), v2 (ref)
 	local v3 = if p1 == nil then 0 else p1
 	
 	if not EnableSchedulerTracing then
 		return Callback()
 	end
-	local Metatable = { __count = 1, id = Id, name = Name, timestamp = Timestamp }
+	local config = { __count = 1, id = Id, name = Name, timestamp = Timestamp }
 	Id += 1
 	local Current = v1.current
 	local NewSet = Set.new(Current)
-	NewSet:add(Metatable)
+	NewSet:add(config)
 	v1.current = NewSet
 	local Current1 = v2.current
 	local v4 = nil
 	local Success, Result = pcall(function()
-		-- upvalues: Current1 (copy), Metatable (copy)
+		-- upvalues: Current1 (copy), config (copy)
 		if Current1 ~= nil then
-			Current1.onInteractionTraced(Metatable)
+			Current1.onInteractionTraced(config)
 		end
 	end)
 	local Success1, Result1 = pcall(function()
@@ -83,10 +80,10 @@ function Module.unstable_trace(Name, Timestamp, Callback, p1)
 			Current1.onWorkStopped(NewSet, v3)
 		end
 	end)
-	Metatable.__count -= 1
+	config.__count -= 1
 	
-	if Current1 ~= nil and Metatable.__count == 0 then
-		Current1.onInteractionScheduledWorkCompleted(Metatable)
+	if Current1 ~= nil and config.__count == 0 then
+		Current1.onInteractionScheduledWorkCompleted(config)
 	end
 	if not Success3 then
 		error(Result3)
@@ -103,10 +100,10 @@ function Module.unstable_trace(Name, Timestamp, Callback, p1)
 	return v4
 end
 
-function Module.unstable_wrap(Callback, A: number)
+function TracingModule.unstable_wrap(Callback, p1: number)
 	-- upvalues: EnableSchedulerTracing (copy), v1 (ref), v2 (ref)
-	if A == nil then
-		A = 0
+	if p1 == nil then
+		p1 = 0
 	end
 	if not EnableSchedulerTracing then
 		return Callback
@@ -115,28 +112,28 @@ function Module.unstable_wrap(Callback, A: number)
 	local Current1 = v2.current
 	
 	if Current1 ~= nil then
-		Current1.onWorkScheduled(Current, A)
+		Current1.onWorkScheduled(Current, p1)
 	end
-	for _, Value in Current do
-		Value.__count += 1
+	for _, value in Current do
+		value.__count += 1
 	end
 	local Flag = false
 	
 	local function Cancel()
-		-- upvalues: Current1 (ref), v2 (upval), Current (copy), A (ref)
+		-- upvalues: Current1 (ref), v2 (upval), Current (copy), p1 (ref)
 		Current1 = v2.current
 		local Success, Result = pcall(function()
-			-- upvalues: Current1 (upval), Current (upval), A (upval)
+			-- upvalues: Current1 (upval), Current (upval), p1 (upval)
 			if Current1 ~= nil then
-				Current1.onWorkCanceled(Current, A)
+				Current1.onWorkCanceled(Current, p1)
 			end
 		end)
 		
-		for _, Value in Current do
-			Value.__count -= 1
+		for _, value in Current do
+			value.__count -= 1
 			
-			if Current1 ~= nil and Value.__count == 0 then
-				Current1.onInteractionScheduledWorkCompleted(Value)
+			if Current1 ~= nil and value.__count == 0 then
+				Current1.onInteractionScheduledWorkCompleted(value)
 			end
 		end
 		if not Success then
@@ -144,20 +141,20 @@ function Module.unstable_wrap(Callback, A: number)
 		end
 	end
 	
-	local T = {}
-	setmetatable(T, {
+	local t = {}
+	setmetatable(t, {
 		__call = function(_, ...)
-			-- upvalues: v1 (upval), Current (copy), Current1 (ref), v2 (upval), A (ref), Callback (copy), Flag (ref)
+			-- upvalues: v1 (upval), Current (copy), Current1 (ref), v2 (upval), p1 (ref), Callback (copy), Flag (ref)
 			local Current2 = v1.current
 			v1.current = Current
 			Current1 = v2.current
 			local Success, Result = pcall(function(...)
-				-- upvalues: Current1 (upval), Current (upval), A (upval), Callback (upval), v1 (upval), Current2 (copy)
+				-- upvalues: Current1 (upval), Current (upval), p1 (upval), Callback (upval), v1 (upval), Current2 (copy)
 				local v3 = nil
 				local Success, Result = pcall(function()
-					-- upvalues: Current1 (upval), Current (upval), A (upval)
+					-- upvalues: Current1 (upval), Current (upval), p1 (upval)
 					if Current1 ~= nil then
-						Current1.onWorkStarted(Current, A)
+						Current1.onWorkStarted(Current, p1)
 					end
 				end)
 				local Success1, Result1 = pcall(function(...)
@@ -167,7 +164,7 @@ function Module.unstable_wrap(Callback, A: number)
 				v1.current = Current2
 				
 				if Current1 ~= nil then
-					Current1.onWorkStopped(Current, A)
+					Current1.onWorkStopped(Current, p1)
 				end
 				if not Success1 then
 					error(Result1)
@@ -181,11 +178,11 @@ function Module.unstable_wrap(Callback, A: number)
 			if not Flag then
 				Flag = true
 				
-				for _, Value in Current do
-					Value.__count -= 1
+				for _, value in Current do
+					value.__count -= 1
 					
-					if Current1 ~= nil and Value.__count == 0 then
-						Current1.onInteractionScheduledWorkCompleted(Value)
+					if Current1 ~= nil and value.__count == 0 then
+						Current1.onInteractionScheduledWorkCompleted(value)
 					end
 				end
 			end
@@ -195,9 +192,9 @@ function Module.unstable_wrap(Callback, A: number)
 			return Result
 		end
 	})
-	T.cancel = Cancel
+	t.cancel = Cancel
 	
-	return T
+	return t
 end
 
-return Module
+return TracingModule

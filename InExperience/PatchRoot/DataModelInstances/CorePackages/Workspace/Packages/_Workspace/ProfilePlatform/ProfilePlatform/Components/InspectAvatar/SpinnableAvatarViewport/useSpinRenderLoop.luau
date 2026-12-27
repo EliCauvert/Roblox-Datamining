@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.4ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local HttpService = game:GetService("HttpService")
 local ReactModule = require(Parent.React)
@@ -54,36 +51,35 @@ return function(p1)
 	end, { p1.focusedId })
 	local UseResult = ReactModule.useCallback(function(List, p2, p3)
 		-- upvalues: UseRefResult4 (copy), CalloutScoringModule (upval), RankingById (copy), FocusedIdRef (copy), UseRefResult (copy), CoverageById (copy), _Vector2 (upval), ViewportProjectionModule (upval), UseRefResult1 (copy), CalloutLayoutModule (upval)
-		local T = {}
-		local T1 = {}
+		local t = {}
+		local t1 = {}
 		local Pins = {}
 		local Current = UseRefResult4.current
 		
-		for _, Value in List do
-			if not Current[Value.itemId] then
-				if CalloutScoringModule.PIN_WEIGHT < Value.weight then
+		for _, value in List do
+			if not Current[value.itemId] then
+				if CalloutScoringModule.PIN_WEIGHT < value.weight then
 					table.insert(Pins, {
-						id = Value.itemId,
-						x = Value.position.X,
-						y = Value.position.Y
+						id = value.itemId,
+						x = value.position.X,
+						y = value.position.Y
 					})
 				end
-				local RankingByIdEntry = RankingById[Value.itemId]
-				local IsItemIdMatch = Value.itemId == FocusedIdRef.current
+				local RankingByIdEntry = RankingById[value.itemId]
+				local IsItemIdMatch = value.itemId == FocusedIdRef.current
 				
-				if RankingByIdEntry and CalloutScoringModule.isEligible(Value.weight, UseRefResult.current[Value.itemId] == true, IsItemIdMatch) then
-					local Data = {
-						id = Value.itemId,
-						x = Value.position.X,
-						y = Value.position.Y,
-						score = CalloutScoringModule.score(Value.weight, RankingByIdEntry.statusKind, CoverageById[Value.itemId] or 1, RankingByIdEntry.priceRank)
-					}
+				if RankingByIdEntry and CalloutScoringModule.isEligible(value.weight, UseRefResult.current[value.itemId] == true, IsItemIdMatch) then
 					local NoIsItemIdMatch: boolean = CalloutScoringModule.isLastResort(RankingByIdEntry.statusKind) and not IsItemIdMatch
-					table.insert(if NoIsItemIdMatch then T1 else T, Data)
+					table.insert(if NoIsItemIdMatch then t1 else t, {
+						id = value.itemId,
+						x = value.position.X,
+						y = value.position.Y,
+						score = CalloutScoringModule.score(value.weight, RankingByIdEntry.statusKind, CoverageById[value.itemId] or 1, RankingByIdEntry.priceRank)
+					})
 				end
 			end
 		end
-		local Data = {
+		local config = {
 			margin = 8,
 			top = 56,
 			bottom = 8,
@@ -96,16 +92,16 @@ return function(p1)
 			focusId = FocusedIdRef.current,
 			previousKeys = UseRefResult1.current
 		}
-		local LayoutResult = CalloutLayoutModule.layout(T, Data)
+		local LayoutResult = CalloutLayoutModule.layout(t, config)
 		
-		if #LayoutResult == 0 and #T1 > 0 then
-			LayoutResult = CalloutLayoutModule.layout(T1, Data)
+		if #LayoutResult == 0 and #t1 > 0 then
+			LayoutResult = CalloutLayoutModule.layout(t1, config)
 		end
 		local Current1 = {}
 		
-		for _, Value in LayoutResult do
-			Current1[Value.id] = true
-			UseRefResult1.current[Value.id] = Value.key
+		for _, value1 in LayoutResult do
+			Current1[value1.id] = true
+			UseRefResult1.current[value1.id] = value1.key
 		end
 		UseRefResult.current = Current1
 		
@@ -120,7 +116,7 @@ return function(p1)
 			local Angle = nil
 			local Total = 0
 			local Total1 = 0
-			local A = 0.2
+			local Total2 = 0.2
 			local Flag = false
 			local Object = nil
 			local SnapHapticOverride1 = SnapHapticOverride or function()
@@ -141,7 +137,7 @@ return function(p1)
 			local Value = UseBindingResult:getValue()
 			local Text = "InspectAvatarSpin_" .. HttpService:GenerateGUID(false)
 			RunService:BindToRenderStep(Text, Enum.RenderPriority.Camera.Value + 1, function(DeltaTime: number)
-				-- upvalues: PhysicsRef (upval), Angle (ref), Character (copy), Current (copy), Scene (upval), ViewportSize (ref), Flag1 (ref), IsClosingRef (upval), Value (ref), Frozen (upval), UseBindingResult2 (upval), ItemVisibilityModule (upval), ItemAnchors (upval), RaycastCheck (copy), CalloutScoringModule (upval), RankingById (upval), CoverageById (upval), FocusedIdRef (upval), UseRefResult (upval), PinSeparationModule (upval), UseRefResult4 (upval), EasingModule (upval), UseRefResult6 (upval), Total (ref), Total1 (ref), UseRefResult3 (upval), UseRefResult2 (upval), UseStateResult2_1 (upval), A (ref), UseRefResult5 (upval), CalloutLayoutModule (upval), WasThrownRef (upval), AvatarSpinPhysicsModule (upval), SnapHapticOverride1 (copy), Flag (ref), DragRef (upval), GetInspectAvatarSpinIntroStoreModule (upval), SetShowHintFunction (upval), UseResult (upval), UseStateResult2 (upval), UseRefResult7 (upval)
+				-- upvalues: PhysicsRef (upval), Angle (ref), Character (copy), Current (copy), Scene (upval), ViewportSize (ref), Flag1 (ref), IsClosingRef (upval), Value (ref), Frozen (upval), UseBindingResult2 (upval), ItemVisibilityModule (upval), ItemAnchors (upval), RaycastCheck (copy), CalloutScoringModule (upval), RankingById (upval), CoverageById (upval), FocusedIdRef (upval), UseRefResult (upval), PinSeparationModule (upval), UseRefResult4 (upval), EasingModule (upval), UseRefResult6 (upval), Total (ref), Total1 (ref), UseRefResult3 (upval), UseRefResult2 (upval), UseStateResult2_1 (upval), Total2 (ref), UseRefResult5 (upval), CalloutLayoutModule (upval), WasThrownRef (upval), AvatarSpinPhysicsModule (upval), SnapHapticOverride1 (copy), Flag (ref), DragRef (upval), GetInspectAvatarSpinIntroStoreModule (upval), SetShowHintFunction (upval), UseResult (upval), UseStateResult2 (upval), UseRefResult7 (upval)
 				local Current1 = PhysicsRef.current
 				Current1:update(DeltaTime)
 				
@@ -149,29 +145,30 @@ return function(p1)
 					Angle = Current1.angle
 					Character:PivotTo(Current * CFrame.Angles(0, math.rad(Current1.angle), 0))
 				end
-				local Data = {
+				local config = {
 					rootCFrame = Character:GetPivot(),
 					cameraCFrame = Scene.camera.CFrame,
 					fieldOfView = Scene.camera.FieldOfView,
 					viewportSize = Scene.viewportFrame.AbsoluteSize
 				}
 				
-				if Data.viewportSize ~= ViewportSize then
-					ViewportSize = Data.viewportSize
+				if config.viewportSize ~= ViewportSize then
+					ViewportSize = config.viewportSize
 					Flag1 = true
 				end
 				if not IsClosingRef.current then
-					local EvaluateResult = ItemVisibilityModule.evaluate(ItemAnchors, Data, RaycastCheck)
+					local EvaluateResult = ItemVisibilityModule.evaluate(ItemAnchors, config, RaycastCheck)
 					local List = {}
 					
-					for _, Value1 in EvaluateResult do
-						if Value1.weight <= CalloutScoringModule.PIN_WEIGHT then continue end
-						local RankingByIdEntry = RankingById[Value1.itemId]
-						table.insert(List, {
-							id = Value1.itemId,
-							position = Value1.position,
-							priority = (if RankingByIdEntry then CalloutScoringModule.score(Value1.weight, RankingByIdEntry.statusKind, CoverageById[Value1.itemId] or 1, RankingByIdEntry.priceRank) else 0) + (if Value1.itemId == FocusedIdRef.current then 2000000 elseif UseRefResult.current[Value1.itemId] then 1000000 else 0)
-						})
+					for _, value in EvaluateResult do
+						if value.weight > CalloutScoringModule.PIN_WEIGHT then
+							local RankingByIdEntry = RankingById[value.itemId]
+							table.insert(List, {
+								id = value.itemId,
+								position = value.position,
+								priority = (if RankingByIdEntry then CalloutScoringModule.score(value.weight, RankingByIdEntry.statusKind, CoverageById[value.itemId] or 1, RankingByIdEntry.priceRank) else 0) + (if value.itemId == FocusedIdRef.current then 2000000 elseif UseRefResult.current[value.itemId] then 1000000 else 0)
+							})
+						end
 					end
 					local ResolveResult = PinSeparationModule.resolve(List, {
 						minDistance = 20,
@@ -180,18 +177,18 @@ return function(p1)
 					})
 					UseRefResult4.current = ResolveResult
 					local Current2 = FocusedIdRef.current
-					local T = {}
+					local t = {}
 					
-					for _, Value2 in EvaluateResult do
-						T[Value2.itemId] = {
-							position = Value2.position,
-							opacity = if ResolveResult[Value2.itemId] then 0 else EasingModule.smoothstep(CalloutScoringModule.PIN_WEIGHT, 0.55, Value2.weight),
-							isFocused = Value2.itemId == Current2
+					for _, value1 in EvaluateResult do
+						t[value1.itemId] = {
+							position = value1.position,
+							opacity = if ResolveResult[value1.itemId] then 0 else EasingModule.smoothstep(CalloutScoringModule.PIN_WEIGHT, 0.55, value1.weight),
+							isFocused = value1.itemId == Current2
 						}
 					end
-					if not PinSeparationModule.pinStatesEqual(T, Value) then
-						Value = T
-						UseBindingResult2(T)
+					if not PinSeparationModule.pinStatesEqual(t, Value) then
+						Value = t
+						UseBindingResult2(t)
 					end
 					if UseRefResult6.current then
 						UseRefResult6.current = false
@@ -199,23 +196,23 @@ return function(p1)
 					end
 					if Current1:isSettled() then
 						Total += DeltaTime
-						A -= DeltaTime
+						Total2 -= DeltaTime
 						
-						if UseRefResult2.current and not Flag1 and A <= 0 then
-							A = 0.2
+						if UseRefResult2.current and not Flag1 and Total2 <= 0 then
+							Total2 = 0.2
 							local List1 = {}
 							
-							for Id, Value3 in T do
-								if Value3.opacity > 0 then
-									table.insert(List1, { id = Id, x = Value3.position.X, y = Value3.position.Y })
+							for Id, value2 in t do
+								if value2.opacity > 0 then
+									table.insert(List1, { id = Id, x = value2.position.X, y = value2.position.Y })
 								end
 							end
 							local List11 = {}
 							
-							for _, Value4 in UseRefResult5.current do
-								if Value4.id ~= FocusedIdRef.current then
-									local Entry = T[Value4.id]
-									local Copy = table.clone(Value4)
+							for _, value3 in UseRefResult5.current do
+								if value3.id ~= FocusedIdRef.current then
+									local Entry = t[value3.id]
+									local Copy = table.clone(value3)
 									
 									if Entry then
 										Copy.anchorX = Entry.position.X
@@ -227,7 +224,7 @@ return function(p1)
 							if #CalloutLayoutModule.findProblems(List11, List1) > 0 then
 								Flag1 = true
 								Total = 0.14
-								A = 0.5
+								Total2 = 0.5
 							end
 						end
 						if WasThrownRef.current then
@@ -249,7 +246,7 @@ return function(p1)
 						if Flag1 and Total >= 0.14 then
 							Flag1 = false
 							UseRefResult2.current = true
-							local UseResultResult = UseResult(EvaluateResult, Data, Character)
+							local UseResultResult = UseResult(EvaluateResult, config, Character)
 							UseRefResult5.current = UseResultResult
 							UseStateResult2(UseResultResult)
 							UseStateResult2_1(true)
@@ -263,6 +260,7 @@ return function(p1)
 								end
 							end
 						end
+						return
 					else
 						Total = 0
 						Total1 = 0
@@ -273,6 +271,7 @@ return function(p1)
 							UseRefResult2.current = false
 							UseStateResult2_1(false)
 						end
+						return
 					end
 				elseif Value ~= Frozen then
 					Value = Frozen

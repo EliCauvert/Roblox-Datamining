@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local SocialLuaAnalyticsModule = require(Parent.Parent.SocialLuaAnalytics)
 local FireDiagCounterFunction = SocialLuaAnalyticsModule.Analytics.FireEvent.fireDiagCounter
 local FireDiagFunction = SocialLuaAnalyticsModule.Analytics.FireEvent.fireDiag
@@ -19,11 +16,7 @@ return function(p1)
 		
 		return function(p2, p3)
 			-- upvalues: DiagCountersListModule (upval), FireDiagResult (copy)
-			if DiagCountersListModule[p2] then
-				return FireDiagResult(p2, p3)
-			else
-				return p2
-			end
+			return if DiagCountersListModule[p2] then FireDiagResult(p2, p3) else p2
 		end
 	else
 		local FireDiagCounterResult = FireDiagCounterFunction({
@@ -33,11 +26,7 @@ return function(p1)
 		
 		return function(p2)
 			-- upvalues: DiagCountersListModule (upval), FireDiagCounterResult (copy)
-			if DiagCountersListModule[p2] then
-				return FireDiagCounterResult(p2)
-			else
-				return p2
-			end
+			return if DiagCountersListModule[p2] then FireDiagCounterResult(p2) else p2
 		end
 	end
 end

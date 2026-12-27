@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local DashModule = require(script:FindFirstAncestor("SocialLuaAnalytics").Parent.Dash)
+﻿local DashModule = require(script:FindFirstAncestor("SocialLuaAnalytics").Parent.Dash)
 local _ = require(script.Parent.Parent.Types)
 local GetEventInfoModule = require(script.Parent.getEventInfo)
 local OptionallyLogModule = require(script.Parent.optionallyLog)

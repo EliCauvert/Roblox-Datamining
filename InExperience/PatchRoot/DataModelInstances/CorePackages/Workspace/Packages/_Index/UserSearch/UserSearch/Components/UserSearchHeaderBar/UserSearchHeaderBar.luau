@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("UserSearch").Parent
+﻿local Parent = script:FindFirstAncestor("UserSearch").Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
 local HeaderBar = UIBloxModule.App.Bar.HeaderBar
@@ -37,6 +34,8 @@ return function(p1)
 		if FFlagUserSearchGoBackOnCancel then
 			UseStateResult2_2("")
 			OnBackClickFunction()
+			
+			return
 		else
 			UseStateResult2(false)
 			UseStateResult2_2("")
@@ -44,47 +43,6 @@ return function(p1)
 	end, {
 		if FFlagUserSearchGoBackOnCancel then OnBackClickFunction else nil
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), AppHeaderBarModule (upval), OnBackClickFunction (copy)
-		if UseStateResult then
-			return function() end
-		else
-			return AppHeaderBarModule.makeBackButton(function()
-				-- upvalues: OnBackClickFunction (upval)
-				OnBackClickFunction()
-			end)
-		end
-	end, { UseStateResult, OnBackClickFunction })
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), ReactModule (upval), UserSearchHeaderInputModule (upval), UseStateResult3 (copy), UseLocalizationResult (copy), UseStateResult1 (copy), OnSubmitSearch (copy), UseResult1 (copy)
-		if UseStateResult then
-			return ReactModule.createElement(UserSearchHeaderInputModule, {
-				initialInputText = UseStateResult3,
-				searchPlaceholderText = UseLocalizationResult.placeholderText,
-				cancelText = UseLocalizationResult.cancelText,
-				captureFocusOnMount = UseStateResult1,
-				onSubmit = OnSubmitSearch,
-				onCancel = UseResult1
-			})
-		else
-			return nil
-		end
-	end, {
-		UseStateResult, SearchKeyword, UseStateResult1, OnSubmitSearch, UseResult1,
-		UseLocalizationResult.placeholderText, UseLocalizationResult.cancelText
-	})
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), ReactModule (upval), IconButton (upval), Images (upval), UseResult (copy)
-		if UseStateResult then
-			return nil
-		else
-			return ReactModule.createElement(IconButton, {
-				size = UDim2.fromOffset(0, 0),
-				icon = Images["icons/common/search"],
-				onActivated = UseResult
-			})
-		end
-	end, { UseStateResult, UseResult })
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -93,9 +51,35 @@ return function(p1)
 		headerBar = ReactModule.createElement(HeaderBar, {
 			isSecondary = true,
 			title = UseLocalizationResult.titleText,
-			renderLeft = UseMemoResult,
-			renderCenter = UseResult2,
-			renderRight = UseResult3,
+			renderLeft = ReactModule.useMemo(function()
+				-- upvalues: UseStateResult (copy), AppHeaderBarModule (upval), OnBackClickFunction (copy)
+				return if UseStateResult then function() end else AppHeaderBarModule.makeBackButton(function()
+					-- upvalues: OnBackClickFunction (upval)
+					OnBackClickFunction()
+				end)
+			end, { UseStateResult, OnBackClickFunction }),
+			renderCenter = ReactModule.useCallback(function()
+				-- upvalues: UseStateResult (copy), ReactModule (upval), UserSearchHeaderInputModule (upval), UseStateResult3 (copy), UseLocalizationResult (copy), UseStateResult1 (copy), OnSubmitSearch (copy), UseResult1 (copy)
+				return if UseStateResult then ReactModule.createElement(UserSearchHeaderInputModule, {
+					initialInputText = UseStateResult3,
+					searchPlaceholderText = UseLocalizationResult.placeholderText,
+					cancelText = UseLocalizationResult.cancelText,
+					captureFocusOnMount = UseStateResult1,
+					onSubmit = OnSubmitSearch,
+					onCancel = UseResult1
+				}) else nil
+			end, {
+				UseStateResult, SearchKeyword, UseStateResult1, OnSubmitSearch, UseResult1,
+				UseLocalizationResult.placeholderText, UseLocalizationResult.cancelText
+			}),
+			renderRight = ReactModule.useCallback(function()
+				-- upvalues: UseStateResult (copy), ReactModule (upval), IconButton (upval), Images (upval), UseResult (copy)
+				return if UseStateResult then nil else ReactModule.createElement(IconButton, {
+					size = UDim2.fromOffset(0, 0),
+					icon = Images["icons/common/search"],
+					onActivated = UseResult
+				})
+			end, { UseStateResult, UseResult }),
 			shouldHideSecondaryLeftItem = UseStateResult,
 			barHeight = HeaderHeight,
 			paddingTop = UDim.new(0, 0),

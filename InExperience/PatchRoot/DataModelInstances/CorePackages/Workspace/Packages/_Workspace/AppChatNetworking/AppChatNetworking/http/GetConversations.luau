@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local AppChatNetworking = script:FindFirstAncestor("AppChatNetworking")
 local Parent = AppChatNetworking.Parent
-local ChatPlatformBaseUrlModule = require(AppChatNetworking.url.CHAT_PLATFORM_BASE_URL)
+local CHATPLATFORMBASEURLModule = require(AppChatNetworking.url.CHAT_PLATFORM_BASE_URL)
 local Default = require(AppChatNetworking.url.HttpRequest).default
 local Object = require(Parent.LuauPolyfill).Object
 local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEnableSocialCards
 local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnableReactions
-local Set = {
+local config = {
 	include_participants = true,
 	include_user_data = true,
 	include_messages = true
 }
 
 return function(p1, p2, p3)
-	-- upvalues: Default (copy), Object (copy), Set (copy), HttpService (copy), FFlagAppChatEnableReactions (copy), GetFFlagEnableSocialCardsFunction (copy), ChatPlatformBaseUrlModule (copy)
-	local AssignResult = Object.assign({}, Set, p3 or {})
+	-- upvalues: Default (copy), Object (copy), config (copy), HttpService (copy), FFlagAppChatEnableReactions (copy), GetFFlagEnableSocialCardsFunction (copy), CHATPLATFORMBASEURLModule (copy)
+	local AssignResult = Object.assign({}, config, p3 or {})
 	
-	return (p1 or Default)(`{ChatPlatformBaseUrlModule}/v1/get-conversations`, "POST", {
+	return (p1 or Default)(`{CHATPLATFORMBASEURLModule}/v1/get-conversations`, "POST", {
 		postBody = HttpService:JSONEncode({
 			ids = { p2 },
 			include_participants = AssignResult.include_participants,

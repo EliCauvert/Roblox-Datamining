@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local Parent = RecycledInlineLayout.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local UiScaleModule = require(RecycledInlineLayout.Utils.uiScale)
 local UseReportedSizeModule = require(RecycledInlineLayout.Hooks.useReportedSize)
 
-local function offsetSize(Frame): Vector2?
+local function _(Frame): Vector2?
 	-- upvalues: UiScaleModule (copy)
 	local UiScaleModuleResult = UiScaleModule(Frame)
 	

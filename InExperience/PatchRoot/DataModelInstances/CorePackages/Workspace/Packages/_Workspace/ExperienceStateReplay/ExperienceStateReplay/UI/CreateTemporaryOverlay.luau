@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Frame = nil
-local Module = {
+﻿local Frame = nil
+local CreateTemporaryOverlayModule = {
 	hideOverlay = function()
 		-- upvalues: Frame (ref)
 		if Frame then
@@ -12,9 +9,9 @@ local Module = {
 	end
 }
 
-function Module.showOverlay(Text, Duration, Parent)
-	-- upvalues: Module (copy), Frame (ref)
-	Module.hideOverlay()
+function CreateTemporaryOverlayModule.showOverlay(Text, Duration, Parent)
+	-- upvalues: CreateTemporaryOverlayModule (copy), Frame (ref)
+	CreateTemporaryOverlayModule.hideOverlay()
 	local TextOverlay = Instance.new("Frame")
 	TextOverlay.Name = "TextOverlay"
 	TextOverlay.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
@@ -39,13 +36,13 @@ function Module.showOverlay(Text, Duration, Parent)
 	TextOverlay.Parent = Parent
 	Frame = TextOverlay
 	task.spawn(function()
-		-- upvalues: Duration (copy), Frame (upval), TextOverlay (copy), Module (upval)
+		-- upvalues: Duration (copy), Frame (upval), TextOverlay (copy), CreateTemporaryOverlayModule (upval)
 		task.wait(Duration)
 		
 		if Frame == TextOverlay then
-			Module.hideOverlay()
+			CreateTemporaryOverlayModule.hideOverlay()
 		end
 	end)
 end
 
-return Module
+return CreateTemporaryOverlayModule

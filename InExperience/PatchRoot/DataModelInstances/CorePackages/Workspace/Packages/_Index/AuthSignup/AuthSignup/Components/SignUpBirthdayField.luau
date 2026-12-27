@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("AuthSignup").Parent
+﻿local Parent = script:FindFirstAncestor("AuthSignup").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local FormatBoldRichTextFunction = require(Parent.AuthCommon).Utils.formatBoldRichText
@@ -16,7 +13,6 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(Frame)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), InputLabel (copy), FormatBoldRichTextFunction (copy), InputLabelSize (copy), Text (copy), Icon (copy), IconName (copy), IconSize (copy)
-	local UseTokensResult = UseTokensFunction()
 	local IsNotTextMatch: boolean = Frame.text ~= nil and Frame.text ~= ""
 	
 	return ReactModule.createElement(View, {
@@ -55,7 +51,7 @@ return function(Frame)
 				LayoutOrder = 2,
 				name = IconName.Calendar,
 				size = IconSize.Large,
-				style = UseTokensResult.Color.Content.Emphasis
+				style = UseTokensFunction().Color.Content.Emphasis
 			})
 		})
 	})

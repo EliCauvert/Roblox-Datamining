@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local UniversalFeatureRestrictions = script:FindFirstAncestor("UniversalFeatureRestrictions")
+﻿local UniversalFeatureRestrictions = script:FindFirstAncestor("UniversalFeatureRestrictions")
 local ReactModule = require(UniversalFeatureRestrictions.Parent.React)
 local _ = require(UniversalFeatureRestrictions.Common.AbuseVector)
 local RunUnlessFeatureRestrictedModule = require(UniversalFeatureRestrictions.Utils.runUnlessFeatureRestricted)
@@ -52,6 +49,8 @@ return function(p1)
 					end
 				end
 			})
+			
+			return
 		end
 	end, { p1 }), Settled == "Checking" or Settled == "Acknowledging"
 end

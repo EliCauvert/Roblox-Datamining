@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local UIBloxConfigModule = require(Parent.UIBloxConfig)
 local CryoModule = require(Parent1.Cryo)
@@ -12,14 +9,14 @@ local GenericTextLabelModule = require(Parent.Core.Text.GenericTextLabel.Generic
 local UseStyleModule = require(Parent.Core.Style.useStyle)
 local _ = require(Parent.App.Style.StyleTypes)
 local _ = require(Parent.App.Style.Fonts)
-local Config = {
+local config = {
 	faceGroupCount = 3,
 	maxBadgeDisplayNumber = 99,
 	showEmphasisBorder = false,
 	size = UDim2.fromScale(1, 1),
 	styleProps = {}
 }
-local Config1 = {
+local config1 = {
 	containerGap = 6,
 	faceGroupGap = -9,
 	faceBorderWidth = 3,
@@ -33,19 +30,19 @@ local Config1 = {
 	badgeHeight = 24
 }
 
-local function getAvatarImage(p1): string
+local function _(p1): string
 	return string.format("rbxthumb://type=AvatarHeadShot&id=%s&w=150&h=150", (tostring(p1)))
 end
 
-local function renderCornerStroke(BorderInfo)
+local function renderCornerStroke(p1)
 	-- upvalues: ReactModule (copy)
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		Corner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, BorderInfo.borderRadius) }),
+		Corner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, p1.borderRadius) }),
 		Stroke = ReactModule.createElement("UIStroke", {
 			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-			Color = BorderInfo.borderColor.Color,
-			Transparency = BorderInfo.borderColor.Transparency,
-			Thickness = BorderInfo.borderWidth
+			Color = p1.borderColor.Color,
+			Transparency = p1.borderColor.Transparency,
+			Thickness = p1.borderWidth
 		})
 	})
 end
@@ -77,41 +74,6 @@ local function renderBadge(p1, p2, p3)
 	local BadgeBorderWidth = p2.badgeBorderWidth
 	local BadgeHeight = p2.badgeHeight
 	local BadgeContentColor = p2.badgeContentColor or Theme.TextMuted
-	local Frame = ReactModule.createElement("Frame", {
-		BorderSizePixel = 0,
-		LayoutOrder = p1.layoutOrder,
-		ZIndex = p1.ZIndex,
-		Size = UDim2.fromOffset(0, BadgeHeight),
-		BackgroundColor3 = BadgeBackgroundColor.Color,
-		BackgroundTransparency = BadgeBackgroundColor.Transparency,
-		AutomaticSize = Enum.AutomaticSize.X
-	}, {
-		renderCornerStroke({
-			borderWidth = BadgeBorderWidth,
-			borderColor = p2.badgeBorderColor or p3.Theme.BackgroundDefault,
-			borderRadius = p2.badgeBorderRadius
-		}),
-		SizeConstraint = ReactModule.createElement("UISizeConstraint", { MinSize = Vector2.new(BadgeHeight, 0) }),
-		Content = ReactModule.createElement("TextLabel", {
-			BorderSizePixel = 0,
-			BackgroundTransparency = 1,
-			Size = UDim2.fromScale(1, 1),
-			Text = if p1.maxDisplayNumber < p1.usersCount then tostring(p1.maxDisplayNumber) .. "+" else tostring(p1.usersCount),
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextYAlignment = Enum.TextYAlignment.Center,
-			FontFace = NormalizeFontFaceFunction(_Font.CaptionHeader.Font),
-			TextSize = _Font.BaseSize * _Font.CaptionHeader.RelativeSize,
-			TextColor3 = BadgeContentColor.Color,
-			TextTransparency = BadgeContentColor.Transparency,
-			AutomaticSize = Enum.AutomaticSize.X,
-			ZIndex = p1.ZIndex + 1
-		}, {
-			Padding = ReactModule.createElement("UIPadding", {
-				PaddingLeft = UDim.new(0, p2.badgeSpacingLeading),
-				PaddingRight = UDim.new(0, p2.badgeSpacingTrailing)
-			})
-		})
-	})
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -122,7 +84,41 @@ local function renderBadge(p1, p2, p3)
 		BackgroundColor3 = BadgeBackgroundColor.Color,
 		AutomaticSize = Enum.AutomaticSize.X
 	}, {
-		BadgeContainer = Frame,
+		BadgeContainer = ReactModule.createElement("Frame", {
+			BorderSizePixel = 0,
+			LayoutOrder = p1.layoutOrder,
+			ZIndex = p1.ZIndex,
+			Size = UDim2.fromOffset(0, BadgeHeight),
+			BackgroundColor3 = BadgeBackgroundColor.Color,
+			BackgroundTransparency = BadgeBackgroundColor.Transparency,
+			AutomaticSize = Enum.AutomaticSize.X
+		}, {
+			renderCornerStroke({
+				borderWidth = BadgeBorderWidth,
+				borderColor = p2.badgeBorderColor or p3.Theme.BackgroundDefault,
+				borderRadius = p2.badgeBorderRadius
+			}),
+			SizeConstraint = ReactModule.createElement("UISizeConstraint", { MinSize = Vector2.new(BadgeHeight, 0) }),
+			Content = ReactModule.createElement("TextLabel", {
+				BorderSizePixel = 0,
+				BackgroundTransparency = 1,
+				Size = UDim2.fromScale(1, 1),
+				Text = if p1.maxDisplayNumber < p1.usersCount then tostring(p1.maxDisplayNumber) .. "+" else tostring(p1.usersCount),
+				TextXAlignment = Enum.TextXAlignment.Center,
+				TextYAlignment = Enum.TextYAlignment.Center,
+				FontFace = NormalizeFontFaceFunction(_Font.CaptionHeader.Font),
+				TextSize = _Font.BaseSize * _Font.CaptionHeader.RelativeSize,
+				TextColor3 = BadgeContentColor.Color,
+				TextTransparency = BadgeContentColor.Transparency,
+				AutomaticSize = Enum.AutomaticSize.X,
+				ZIndex = p1.ZIndex + 1
+			}, {
+				Padding = ReactModule.createElement("UIPadding", {
+					PaddingLeft = UDim.new(0, p2.badgeSpacingLeading),
+					PaddingRight = UDim.new(0, p2.badgeSpacingTrailing)
+				})
+			})
+		}),
 		emphasisBorder = if p1.showEmphasisBorder then renderEmphasisBorder(BadgeBorderWidth, p2, p3, p1.ZIndex + 1) else nil
 	})
 end
@@ -153,16 +149,15 @@ end
 local function renderFaces(JoinResult, JoinResult1, p1, p2: number, p3, FaceGroupCount: number)
 	-- upvalues: ReactModule (copy), renderBadge (copy), renderFaceImage (copy)
 	local Users = JoinResult.users
-	local FaceGroupGap = JoinResult1.faceGroupGap
 	local BadgeBorderWidth: number = JoinResult1.badgeBorderWidth
 	local FaceBorderWidth: number = JoinResult1.faceBorderWidth
 	local Largest = math.max(BadgeBorderWidth, FaceBorderWidth)
-	local Data = {
+	local config = {
 		ListLayout = ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Horizontal,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
 			SortOrder = Enum.SortOrder.LayoutOrder,
-			Padding = UDim.new(0, FaceGroupGap)
+			Padding = UDim.new(0, JoinResult1.faceGroupGap)
 		}),
 		Padding = ReactModule.createElement("UIPadding", {
 			PaddingLeft = UDim.new(0, BadgeBorderWidth),
@@ -180,7 +175,7 @@ local function renderFaces(JoinResult, JoinResult1, p1, p2: number, p3, FaceGrou
 	}
 	
 	for i = 1, math.min(FaceGroupCount, #Users) do
-		Data["Face_" .. i] = renderFaceImage({
+		config["Face_" .. i] = renderFaceImage({
 			user = Users[i],
 			layoutOrder = i,
 			ZIndex = p2 - i,
@@ -191,19 +186,19 @@ local function renderFaces(JoinResult, JoinResult1, p1, p2: number, p3, FaceGrou
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		AutomaticSize = Enum.AutomaticSize.XY
-	}, Data)
+	}, config)
 end
 
 return function(p4)
-	-- upvalues: CryoModule (copy), Config (copy), UIBloxConfigModule (copy), UseStyleModule (copy), ReactModule (copy), Config1 (copy), renderFaces (copy), GenericTextLabelModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p4)
+	-- upvalues: CryoModule (copy), config (copy), UIBloxConfigModule (copy), UseStyleModule (copy), ReactModule (copy), config1 (copy), renderFaces (copy), GenericTextLabelModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p4)
 	
 	if not UIBloxConfigModule.fixCoplayFooterConditionalHooks and (not JoinResult.users or #JoinResult.users == 0) then
 		return nil
 	end
 	local UseStyleModuleResult = UseStyleModule()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.new(0, 0))
-	local JoinResult1 = CryoModule.Dictionary.join(Config1, JoinResult.styleProps)
+	local JoinResult1 = CryoModule.Dictionary.join(config1, JoinResult.styleProps)
 	local UseResult = nil
 	
 	if UIBloxConfigModule.fixCoplayFooterConditionalHooks then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local AdService = game:GetService("AdService")
+﻿local AdService = game:GetService("AdService")
 local AdGuiInteractivity = script:FindFirstAncestor("AdGuiInteractivity")
 local Parent = AdGuiInteractivity.Parent
 local ReactModule = require(Parent.React)
@@ -34,6 +31,8 @@ return function()
 					campaignId = p1.campaignId,
 					immersiveBrandedAdId = p1.immersiveBrandedAdId
 				})
+				
+				return
 			end
 		end
 		
@@ -47,15 +46,11 @@ return function()
 		UseStateResult2(nil)
 	end, {})
 	
-	if UseStateResult then
-		return ReactModule.createElement(ImmersiveBrandedAdMenuModule, {
-			screenPosition = UseStateResult.menuScreenPosition,
-			advertiserName = UseStateResult.advertiserName,
-			campaignId = UseStateResult.campaignId,
-			immersiveBrandedAdId = UseStateResult.immersiveBrandedAdId,
-			onDismiss = UseResult
-		})
-	else
-		return nil
-	end
+	return if UseStateResult then ReactModule.createElement(ImmersiveBrandedAdMenuModule, {
+		screenPosition = UseStateResult.menuScreenPosition,
+		advertiserName = UseStateResult.advertiserName,
+		campaignId = UseStateResult.campaignId,
+		immersiveBrandedAdId = UseStateResult.immersiveBrandedAdId,
+		onDismiss = UseResult
+	}) else nil
 end

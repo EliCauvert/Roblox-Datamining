@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local Parent = AccountUpgrade.Parent
 local ReactModule = require(Parent.React)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -38,7 +35,7 @@ return function(p1)
 		continueSetupText = if Frozen1.primaryText then nil else Frozen1.primaryKey or "Authentication.SignUp.Action.ContinueSetup",
 		cancelText = if Frozen1.secondaryText then nil else Frozen1.secondaryKey or "Authentication.SignUp.Action.Cancel"
 	})
-	local Data = {
+	local config = {
 		titleText = Frozen1.titleText or UseLocalizationResult.titleText,
 		bodyText = Frozen1.bodyText or UseLocalizationResult.bodyText,
 		continueSetupText = Frozen1.primaryText or UseLocalizationResult.continueSetupText,
@@ -47,46 +44,8 @@ return function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseRefResult = ReactModule.useRef(false)
 	local OnSignOutFunction = p1.onSignOut
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult (copy), UseStateResult2 (copy), OnSignOutFunction (copy)
-		if not UseRefResult.current then
-			UseRefResult.current = true
-			UseStateResult2(true)
-			OnSignOutFunction()
-		end
-	end, { OnSignOutFunction })
 	local OnBackFunction = p1.onBack
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult (copy), OnBackFunction (copy)
-		if not UseRefResult.current then
-			OnBackFunction()
-		end
-	end, { OnBackFunction })
 	local TitleName: string = `{TestId}--title`
-	local Element = if Frozen1.icon then ReactModule.createElement(View, {
-		tag = "row align-y-center gap-small size-full-0 auto-y",
-		LayoutOrder = 1
-	}, {
-		Icon = ReactModule.createElement(Icon, {
-			LayoutOrder = 1,
-			name = Frozen1.icon,
-			variant = IconVariant.Filled,
-			size = IconSize.Large,
-			style = UseTokensResult.Color.System.Warning,
-			testId = `{TestId}--icon`
-		}),
-		Title = ReactModule.createElement(Text, {
-			tag = "fill auto-y text-heading-small text-wrap text-align-x-left content-emphasis",
-			LayoutOrder = 2,
-			Text = Data.titleText,
-			testId = TitleName
-		})
-	}) else ReactModule.createElement(Text, {
-		tag = "size-full-0 auto-y text-heading-small text-wrap text-align-x-left content-emphasis",
-		LayoutOrder = 1,
-		Text = Data.titleText,
-		testId = TitleName
-	})
 	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
@@ -104,22 +63,59 @@ return function(p1)
 			},
 			testId = `{TestId}--header`
 		}, {
-			Title = Element,
-			Body = ReactModule.createElement(Dialog.Text, { LayoutOrder = 2, Text = Data.bodyText })
+			Title = if Frozen1.icon then ReactModule.createElement(View, {
+				tag = "row align-y-center gap-small size-full-0 auto-y",
+				LayoutOrder = 1
+			}, {
+				Icon = ReactModule.createElement(Icon, {
+					LayoutOrder = 1,
+					name = Frozen1.icon,
+					variant = IconVariant.Filled,
+					size = IconSize.Large,
+					style = UseTokensResult.Color.System.Warning,
+					testId = `{TestId}--icon`
+				}),
+				Title = ReactModule.createElement(Text, {
+					tag = "fill auto-y text-heading-small text-wrap text-align-x-left content-emphasis",
+					LayoutOrder = 2,
+					Text = config.titleText,
+					testId = TitleName
+				})
+			}) else ReactModule.createElement(Text, {
+				tag = "size-full-0 auto-y text-heading-small text-wrap text-align-x-left content-emphasis",
+				LayoutOrder = 1,
+				Text = config.titleText,
+				testId = TitleName
+			}),
+			Body = ReactModule.createElement(Dialog.Text, { LayoutOrder = 2, Text = config.bodyText })
 		}),
 		Actions = ReactModule.createElement(Dialog.Actions, {
 			LayoutOrder = 3,
 			actions = {
 				{
-					text = Data.continueSetupText,
+					text = config.continueSetupText,
 					variant = ButtonVariant.Emphasis,
-					onActivated = UseResult1,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseRefResult (copy), OnBackFunction (copy)
+						if not UseRefResult.current then
+							OnBackFunction()
+						end
+					end, { OnBackFunction }),
 					isDisabled = UseStateResult
 				},
 				{
-					text = Data.cancelText,
+					text = config.cancelText,
 					variant = ButtonVariant.Standard,
-					onActivated = UseResult,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseRefResult (copy), UseStateResult2 (copy), OnSignOutFunction (copy)
+						if not UseRefResult.current then
+							UseRefResult.current = true
+							UseStateResult2(true)
+							OnSignOutFunction()
+							
+							return
+						end
+					end, { OnSignOutFunction }),
 					isLoading = UseStateResult
 				}
 			},

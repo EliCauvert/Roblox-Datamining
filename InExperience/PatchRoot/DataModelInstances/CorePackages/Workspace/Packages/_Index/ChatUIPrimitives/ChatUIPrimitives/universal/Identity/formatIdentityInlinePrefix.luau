@@ -1,61 +1,56 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
 local FoundationModule = require(ChatUIPrimitives.Parent.Foundation)
 local EscapeRichTextModule = require(ChatUIPrimitives.Utils.escapeRichText)
 local FormatInlineIconModule = require(ChatUIPrimitives.Utils.formatInlineIcon)
 local _ = require(script.Parent.Parent.Types)
 local CircleI = FoundationModule.Enums.IconName.CircleI
 
-local function avatarSpacer(p1): string --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): string
 	-- upvalues: FormatInlineIconModule (copy), CircleI (copy)
 	return FormatInlineIconModule(CircleI, { transparency = "1", size = tostring(p1) }) .. " "
 end
 
-local function colorAttribute(Color): string --[[ Line: 25 | Recovered 6 calls inlined by the compiler ]]
-	return `#{Color:ToHex()}`
+local _ = function(p1): string
+	return `#{p1:ToHex()}`
 end
 
-local function colored(p1, DisplayColor) --[[ Line: 29 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: colorAttribute (copy)
-	return if DisplayColor == nil then p1 else `<font color="{colorAttribute(DisplayColor)}">{p1}</font>`
+local _ = function(p1, p2)
+	return if p2 == nil then p1 else `<font color="{`#{p3:ToHex()}`}">{p1}</font>`
 end
 
-local function invisiblePadding(FontSize): string --[[ Line: 38 | Recovered 1 call inlined by the compiler ]]
-	return `<font size="{FontSize}" transparency="1">_</font>`
+local _ = function(p1): string
+	return `<font size="{p4}" transparency="1">_</font>`
 end
 
 local function roleBadge(p1, p2): string
-	-- upvalues: EscapeRichTextModule (copy), invisiblePadding (copy), colorAttribute (copy)
-	local InvisiblePaddingResult: string = invisiblePadding(p2.fontSize)
-	local Text = `<font size="{p6.fontSize}" color="{colorAttribute(p6.getTextColor(p5.color))}">` .. `{EscapeRichTextModule(p1.displayText)}</font>`
+	-- upvalues: EscapeRichTextModule (copy)
+	local Message: string = `<font size="{p6.fontSize}" transparency="1">_</font>`
 	
-	return `<mark color="{colorAttribute(p5.color)}" transparency="0">{InvisiblePaddingResult}{Text}{InvisiblePaddingResult}</mark>`
+	return `<mark color="{`#{p5.color:ToHex()}`}" transparency="0">{Message}{`<font size="{p6.fontSize}" color="{`#{p6.getTextColor(p5.color):ToHex()}`}">` .. `{EscapeRichTextModule(p1.displayText)}</font>`}{Message}</mark>`
 end
 
 return function(p1, p2, p3): string
-	-- upvalues: FormatInlineIconModule (copy), CircleI (copy), EscapeRichTextModule (copy), roleBadge (copy), avatarSpacer (copy), colorAttribute (copy), colored (copy)
+	-- upvalues: FormatInlineIconModule (copy), CircleI (copy), EscapeRichTextModule (copy), roleBadge (copy)
 	if p1 == nil then
 		return ""
 	end
-	local AvatarSpacerResult: string = if p2 == nil then "" else avatarSpacer(p2)
+	local Text: string = if p2 == nil then "" else FormatInlineIconModule(CircleI, { transparency = "1", size = tostring(p2) }) .. " "
 	local EscapeRichTextModuleResult = EscapeRichTextModule(p1.displayName)
 	local T = if p3 == nil or p1.roles == nil then {} else p1.roles
 	
 	if #T == 0 then
-		local Text: string = `{EscapeRichTextModuleResult}:`
+		local Text1: string = `{EscapeRichTextModuleResult}:`
 		local DisplayColor = p1.displayColor
 		
-		return `{AvatarSpacerResult}{colored(Text, DisplayColor)} `
+		return `{Text}{if DisplayColor == nil then Text1 else `<font color="{`#{DisplayColor:ToHex()}`}">{Text1}</font>`} `
 	end
 	local List = {}
 	
-	for _, Value in T do
-		table.insert(List, (roleBadge(Value, p3)))
+	for _, value in T do
+		table.insert(List, (roleBadge(value, p3)))
 	end
 	local DisplayColor = p1.displayColor
 	local DisplayColor1 = p1.displayColor
 	
-	return `{AvatarSpacerResult}{colored(EscapeRichTextModuleResult, DisplayColor)} {table.concat(List, " ")}{if DisplayColor1 == nil then ":" else `<font color="{colorAttribute(DisplayColor1)}">:</font>`} `
+	return `{Text}{if DisplayColor == nil then EscapeRichTextModuleResult else `<font color="{`#{DisplayColor:ToHex()}`}">{EscapeRichTextModuleResult}</font>`} {table.concat(List, " ")}{if DisplayColor1 == nil then ":" else `<font color="{`#{DisplayColor1:ToHex()}`}">:</font>`} `
 end

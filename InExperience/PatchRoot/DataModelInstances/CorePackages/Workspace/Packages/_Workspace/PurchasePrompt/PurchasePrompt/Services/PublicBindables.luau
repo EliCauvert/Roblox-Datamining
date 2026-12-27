@@ -1,20 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-return {
+﻿return {
 	new = function(p1)
-		local T = {}
-		setmetatable(T, {
+		local t = {}
+		setmetatable(t, {
 			__tostring = function(): string
 				return "Service(PublicBindables)"
 			end
 		})
 		
-		function T.getWindowStateChangedBindable()
+		function t.getWindowStateChangedBindable()
 			-- upvalues: p1 (copy)
 			return p1.windowStateChangedBindable
 		end
 		
-		return T
+		return t
 	end
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local _ = require(script.Parent.Parent.Shared)
+﻿local _ = require(script.Parent.Parent.Shared)
 local _ = require(script.Parent.ReactInternalTypes)
 local ReactFiberHostConfigModule = require(script.Parent.ReactFiberHostConfig)
 local _ = require(script.Parent.ReactFiberLane)

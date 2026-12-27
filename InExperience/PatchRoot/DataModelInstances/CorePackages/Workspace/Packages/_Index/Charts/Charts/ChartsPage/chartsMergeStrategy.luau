@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script:FindFirstAncestor("Charts").Parent
+﻿local Parent = script:FindFirstAncestor("Charts").Parent
 local FFlagSduiChartsRequestPlaceholders = require(Parent.SharedFlags).FFlagSduiChartsRequestPlaceholders
 local _ = require(Parent.SduiSharedUtilities)
 
@@ -9,13 +6,13 @@ local function hasAnyOverlap(List, List1): boolean
 	if List == nil or #List == 0 then
 		return false
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Value in List do
-		T[Value] = true
+	for _, value in List do
+		t[value] = true
 	end
-	for _, Value1 in List1 do
-		if T[Value1] then
+	for _, value1 in List1 do
+		if t[value1] then
 			return true
 		end
 	end

@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local _ = require(script.Parent.types)
 
-local function valueLooksLikeToolName(Text: string, Lowered): boolean --[[ Line: 38 | Recovered 2 calls inlined by the compiler ]]
+local function _(Text: string, Lowered): boolean
 	return typeof(Text) == "string" and string.lower(Text) == Lowered
 end
 
 local function toolCallLooksLikeRequest(ToolCall, Lowered): boolean
-	-- upvalues: valueLooksLikeToolName (copy)
 	local Kind: string = ToolCall.kind
 	
 	if typeof(Kind) ~= "string" or string.lower(Kind) ~= Lowered then
@@ -22,13 +18,13 @@ local function toolCallLooksLikeRequest(ToolCall, Lowered): boolean
 				return false
 			end
 			local Name: string = RawInput.name
-			local ValueLooksLikeToolNameResult: boolean = valueLooksLikeToolName(Name, Lowered)
+			local IsLoweredMatch: boolean = typeof(Name) == "string" and string.lower(Name) == Lowered
 			
-			if not ValueLooksLikeToolNameResult then
+			if not IsLoweredMatch then
 				local ToolName: string = RawInput.toolName
-				ValueLooksLikeToolNameResult = valueLooksLikeToolName(ToolName, Lowered)
+				IsLoweredMatch = typeof(ToolName) == "string" and string.lower(ToolName) == Lowered
 			end
-			return ValueLooksLikeToolNameResult
+			return IsLoweredMatch
 		end
 	end
 	return true
@@ -39,9 +35,9 @@ local function hasPersistedToolResult(ToolCall): boolean
 	if ToolCall.content == nil then
 		return false
 	end
-	for _, Value in ToolCall.content do
-		if Value.type == "content" and Value.content ~= nil then
-			local Content = Value.content
+	for _, value in ToolCall.content do
+		if value.type == "content" and value.content ~= nil then
+			local Content = value.content
 			
 			if Content.type == "text" and typeof(Content.text) == "string" then
 				local Success, Result = pcall(HttpService.JSONDecode, HttpService, Content.text)
@@ -59,18 +55,18 @@ local function findRequestInTurnState(p1, Lowered, p2)
 	-- upvalues: hasPersistedToolResult (copy), toolCallLooksLikeRequest (copy)
 	local List = {}
 	
-	for ToolCall in p1.toolCalls do
-		table.insert(List, ToolCall)
+	for toolCall in p1.toolCalls do
+		table.insert(List, toolCall)
 	end
 	table.sort(List)
-	local ToolCall1 = nil
+	local ToolCall = nil
 	
-	for _, Value in List do
-		if not p2 or not p2[Value] then
-			ToolCall1 = p1.toolCalls[Value]
+	for _, value in List do
+		if not p2 or not p2[value] then
+			ToolCall = p1.toolCalls[value]
 			
-			if (ToolCall1.status == nil or ToolCall1.status == "pending" or ToolCall1.status == "in_progress") and not hasPersistedToolResult(ToolCall1) and toolCallLooksLikeRequest(ToolCall1, Lowered) then
-				return Value, ToolCall1.rawInput, ToolCall1.turnId, ToolCall1.referenceId
+			if (ToolCall.status == nil or ToolCall.status == "pending" or ToolCall.status == "in_progress") and not hasPersistedToolResult(ToolCall) and toolCallLooksLikeRequest(ToolCall, Lowered) then
+				return value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
 			end
 		end
 	end

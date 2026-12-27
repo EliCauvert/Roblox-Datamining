@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
 local TransferLocalizationKeysModule = require(CurrencyTransfers.Localization.TransferLocalizationKeys)
@@ -9,7 +6,7 @@ local TransferLocaleFormatModule = require(CurrencyTransfers.Localization.transf
 local SignalsReactModule = require(Parent.SignalsReact)
 local LocalizationService = game:GetService("LocalizationService")
 local FoundationModule = require(Parent.Foundation)
-local SnackbarDeprecated = FoundationModule.Snackbar_DEPRECATED
+local SnackbarDEPRECATED = FoundationModule.Snackbar_DEPRECATED
 local Enums = FoundationModule.Enums
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local HandleReceiveCompleteModule = require(CurrencyTransfers.Actions.Receive.handleReceiveComplete)
@@ -17,7 +14,7 @@ local UseTransferStoreModule = require(CurrencyTransfers.Hooks.useTransferStore)
 local FormatNumberModule = require(CurrencyTransfers.Utils.formatNumber)
 
 return function(_)
-	-- upvalues: UseLocalizationFunction (copy), TransferLocalizationKeysModule (copy), UseTransferStoreModule (copy), SignalsReactModule (copy), FormatNumberModule (copy), LocalizationService (copy), ReactModule (copy), TransferLocaleFormatModule (copy), HandleReceiveCompleteModule (copy), SnackbarDeprecated (copy), Enums (copy)
+	-- upvalues: UseLocalizationFunction (copy), TransferLocalizationKeysModule (copy), UseTransferStoreModule (copy), SignalsReactModule (copy), FormatNumberModule (copy), LocalizationService (copy), ReactModule (copy), TransferLocaleFormatModule (copy), HandleReceiveCompleteModule (copy), SnackbarDEPRECATED (copy), Enums (copy)
 	local UseLocalizationResult = UseLocalizationFunction(TransferLocalizationKeysModule.Presets.ReceiveRobuxSuccessToast)
 	local UseTransferStoreModuleResult = UseTransferStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getRobuxTransfer)
@@ -25,11 +22,7 @@ return function(_)
 	local FormatNumberModuleResult = FormatNumberModule(LocalizationService.RobloxLocaleId, if UseSignalStateResult then UseSignalStateResult.receivingAmount or UseSignalStateResult.transferAmount else 0)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult1 (copy), UseLocalizationResult (copy), TransferLocaleFormatModule (upval), FormatNumberModuleResult (copy)
-		if UseSignalStateResult1 then
-			return UseLocalizationResult.AlreadyAcceptedNotification
-		else
-			return TransferLocaleFormatModule.substituteAmount(UseLocalizationResult.SuccessNotification, (tostring(FormatNumberModuleResult)))
-		end
+		return if UseSignalStateResult1 then UseLocalizationResult.AlreadyAcceptedNotification else TransferLocaleFormatModule.substituteAmount(UseLocalizationResult.SuccessNotification, (tostring(FormatNumberModuleResult)))
 	end, {
 		UseSignalStateResult1,
 		FormatNumberModuleResult,
@@ -56,7 +49,7 @@ return function(_)
 		end
 	end, {})
 	
-	return ReactModule.createElement(SnackbarDeprecated, {
+	return ReactModule.createElement(SnackbarDEPRECATED, {
 		ZIndex = 100,
 		title = UseMemoResult,
 		icon = if UseSignalStateResult1 then nil else {

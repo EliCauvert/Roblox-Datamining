@@ -1,44 +1,44 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+﻿local _ = require(script:FindFirstAncestor("MomentsCreation").Types.CreationFlowTypes)
 
-local _ = require(script:FindFirstAncestor("MomentsCreation").Types.CreationFlowTypes)
-
-return function(p1)
-	local T = {}
-	local List = {}
+return function(List)
+	local t = {}
+	local List1 = {}
 	
 	local function rebuildOrdered()
-		-- upvalues: List (ref), T (copy)
-		List = {}
+		-- upvalues: List1 (ref), t (copy)
+		List1 = {}
 		
-		for _, Value in T do
-			table.insert(List, Value)
+		for _, value in t do
+			table.insert(List1, value)
 		end
-		table.sort(List, function(A, B): boolean
+		table.sort(List1, function(A, B): boolean
 			return (A.cta.order or 0) < (B.cta.order or 0)
 		end)
 	end
 	
-	local function register(List) --[[ Line: 29 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: T (copy), rebuildOrdered (copy)
-		for _, Value in List do
-			T[Value.kind] = Value
+	local function register(List)
+		-- upvalues: t (copy), rebuildOrdered (copy)
+		for _, value in List do
+			t[value.kind] = value
 		end
 		rebuildOrdered()
 	end
 	
-	local function get(p2)
-		-- upvalues: T (copy)
-		return T[p2]
+	local function get(p1)
+		-- upvalues: t (copy)
+		return t[p1]
 	end
 	
 	local function getAll()
-		-- upvalues: List (ref)
-		return List
+		-- upvalues: List1 (ref)
+		return List1
 	end
 	
-	if p1 ~= nil then
-		register(p1)
+	if List ~= nil then
+		for _, value in List do
+			t[value.kind] = value
+		end
+		rebuildOrdered()
 	end
 	return { register = register, get = get, getAll = getAll }
 end

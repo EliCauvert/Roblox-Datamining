@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
@@ -10,7 +7,7 @@ local GetFFlagMomentsRenderPostAssetsModule = require(Parent.MomentsCommon.GetFF
 local FFlagMomentsAvatarLookTryOn = require(Parent.SharedFlags).FFlagMomentsAvatarLookTryOn
 local FFlagMomentsImpressionPrimaryEntityModule = require(Moments.Flags.FFlagMomentsImpressionPrimaryEntity)
 local DeriveMomentFromPostModule = require(Moments.Utils.deriveMomentFromPost)
-local Map = {
+local config = {
 	[Enum.CaptureType.Video] = 1,
 	[Enum.CaptureType.Screenshot] = 2
 }
@@ -40,7 +37,7 @@ local function resolveTryOnOutfitId(p1, p2)
 end
 
 return function(p1, Entry, ViewId, Enabled)
-	-- upvalues: MomentsCommonModule (copy), FFlagMomentsImpressionPrimaryEntityModule (copy), resolveTryOnOutfitId (copy), Map (copy)
+	-- upvalues: MomentsCommonModule (copy), FFlagMomentsImpressionPrimaryEntityModule (copy), resolveTryOnOutfitId (copy), config (copy)
 	local RecommendationMetadata = p1.recommendationMetadata
 	local FeedItemId = RecommendationMetadata.feedItemId
 	
@@ -49,7 +46,7 @@ return function(p1, Entry, ViewId, Enabled)
 		
 		return nil
 	end
-	local Data = {
+	local config1 = {
 		viewMode = "vertical",
 		momentId = p1.momentId,
 		feedItemId = FeedItemId,
@@ -59,27 +56,29 @@ return function(p1, Entry, ViewId, Enabled)
 	local UniverseId: number = p1.metadata.universeId
 	
 	if UniverseId ~= nil and UniverseId > 0 then
-		Data.destinationUniverseId = tostring(UniverseId)
+		config1.destinationUniverseId = tostring(UniverseId)
 	end
 	if FFlagMomentsImpressionPrimaryEntityModule then
 		local ResolveTryOnOutfitIdResult: number = resolveTryOnOutfitId(p1, Enabled == true)
 		
-		if ResolveTryOnOutfitIdResult ~= nil and ResolveTryOnOutfitIdResult > 0 then
-			Data.primaryEntityType = tostring(3)
-			Data.primaryCtaEntityId = tostring(ResolveTryOnOutfitIdResult)
-		elseif ResolveTryOnOutfitIdResult ~= nil then
-			local Entry1 = Map[p1.metadata.captureType]
-			
-			if Entry1 ~= nil then
-				Data.primaryEntityType = tostring(Entry1)
+		if ResolveTryOnOutfitIdResult == nil or ResolveTryOnOutfitIdResult <= 0 then
+			if ResolveTryOnOutfitIdResult ~= nil then
+				local Entry1 = config[p1.metadata.captureType]
+				
+				if Entry1 ~= nil then
+					config1.primaryEntityType = tostring(Entry1)
+				end
+				if UniverseId ~= nil and UniverseId > 0 then
+					config1.primaryCtaEntityId = tostring(UniverseId)
+				end
 			end
-			if UniverseId ~= nil and UniverseId > 0 then
-				Data.primaryCtaEntityId = tostring(UniverseId)
-			end
+		else
+			config1.primaryEntityType = tostring(3)
+			config1.primaryCtaEntityId = tostring(ResolveTryOnOutfitIdResult)
 		end
 	end
 	if ViewId ~= nil then
-		Data.viewId = ViewId
+		config1.viewId = ViewId
 	end
-	return Data
+	return config1
 end

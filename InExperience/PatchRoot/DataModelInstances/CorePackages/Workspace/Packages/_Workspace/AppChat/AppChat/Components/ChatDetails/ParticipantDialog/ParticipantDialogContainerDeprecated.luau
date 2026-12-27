@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
 local _ = require(AppChat.types)
@@ -23,7 +20,7 @@ local UseGetFriendshipStatusFunction = require(Parent.FriendsHydrationReact).use
 local MemoFunction = ReactModule.memo
 local ParticipantDialogDeprecatedModule = require(script.Parent.ParticipantDialogDeprecated)
 local PlayerContextualMenuWrapperModule = require(script.Parent.PlayerContextualMenuWrapper)
-local Data = {
+local config = {
 	conversationId = nil,
 	participantId = nil,
 	showRemoveUserButton = false,
@@ -39,11 +36,11 @@ local Data = {
 	openRemoveUserDialog = nil,
 	onDismiss = function() end
 }
-local Flags = { skipFetch = true }
+local config1 = { skipFetch = true }
 
 function ParticipantDialogContainerDeprecated(p1)
-	-- upvalues: CryoModule (copy), Data (copy), UseAppPolicyModule (copy), UseSelectorFunction (copy), ConversationModule (copy), UseGetFriendshipStatusFunction (copy), Flags (copy), UseLocalizationFunction (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerContextualMenuWrapperModule (copy), FocusNavigableSurfaceWrapper (copy), ParticipantDialogDeprecatedModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseAppPolicyModule (copy), UseSelectorFunction (copy), ConversationModule (copy), UseGetFriendshipStatusFunction (copy), config1 (copy), UseLocalizationFunction (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerContextualMenuWrapperModule (copy), FocusNavigableSurfaceWrapper (copy), ParticipantDialogDeprecatedModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseAppPolicyModuleResult = UseAppPolicyModule(function(p2)
 		return p2.getChatViewProfileOption()
 	end)
@@ -54,7 +51,7 @@ function ParticipantDialogContainerDeprecated(p1)
 		
 		return Conversation and Conversation.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION
 	end)
-	local IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusFunction(JoinResult.participantId, if UseSelectorResult then nil else Flags) == Enum.FriendStatus.Friend
+	local IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusFunction(JoinResult.participantId, if UseSelectorResult then nil else config1) == Enum.FriendStatus.Friend
 	local ShowChatButton: boolean = if UseSelectorResult and IsUseGetFriendshipStatusResultMatch then true else false
 	local UseLocalizationResult = UseLocalizationFunction({
 		viewProfileText = JoinResult.viewProfileText,
@@ -63,7 +60,6 @@ function ParticipantDialogContainerDeprecated(p1)
 		removeFromGroupText = JoinResult.removeFromGroupText,
 		cancelText = JoinResult.cancelText
 	})
-	local UseIsExternalNavigationAvailableModuleResult = UseIsExternalNavigationAvailableModule({ EnumScreensModule.ViewUserProfile })
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), JoinResult (copy)
 		return {
@@ -82,37 +78,33 @@ function ParticipantDialogContainerDeprecated(p1)
 		isWideMode = JoinResult.isWideMode
 	})
 	
-	if UseIsExternalNavigationAvailableModuleResult[EnumScreensModule.ViewUserProfile] then
-		return ReactModule.createElement(FocusNavigableSurfaceWrapper, {
-			isAutoFocusRoot = true,
-			isFocusable = true,
-			isIsolated = true,
-			customEventHandlers = UseMemoResult,
-			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
-		}, {
-			ReactModule.createElement(ParticipantDialogDeprecatedModule, JoinResult1)
+	return if UseIsExternalNavigationAvailableModule({ EnumScreensModule.ViewUserProfile })[EnumScreensModule.ViewUserProfile] then ReactModule.createElement(FocusNavigableSurfaceWrapper, {
+		isAutoFocusRoot = true,
+		isFocusable = true,
+		isIsolated = true,
+		customEventHandlers = UseMemoResult,
+		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
+	}, {
+		ReactModule.createElement(ParticipantDialogDeprecatedModule, JoinResult1)
+	}) else ReactModule.createElement(AppFocusRoot, {
+		isAutoFocusRoot = true,
+		isFocusable = true,
+		isIsolated = true,
+		shouldRestoreFocus = false,
+		customEventHandlers = UseMemoResult,
+		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
+	}, {
+		ReactModule.createElement(PlayerContextualMenuWrapperModule, {
+			conversationId = JoinResult.conversationId,
+			participantId = JoinResult.participantId,
+			onDismiss = JoinResult.onDismiss,
+			openRemoveUserDialog = JoinResult.openRemoveUserDialog,
+			removeFromGroupText = UseLocalizationResult.removeFromGroupText,
+			openReportUser = JoinResult.openReportUser,
+			showRemoveUserButton = JoinResult.showRemoveUserButton,
+			openBlockingModal = JoinResult.openBlockingModal
 		})
-	else
-		return ReactModule.createElement(AppFocusRoot, {
-			isAutoFocusRoot = true,
-			isFocusable = true,
-			isIsolated = true,
-			shouldRestoreFocus = false,
-			customEventHandlers = UseMemoResult,
-			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp
-		}, {
-			ReactModule.createElement(PlayerContextualMenuWrapperModule, {
-				conversationId = JoinResult.conversationId,
-				participantId = JoinResult.participantId,
-				onDismiss = JoinResult.onDismiss,
-				openRemoveUserDialog = JoinResult.openRemoveUserDialog,
-				removeFromGroupText = UseLocalizationResult.removeFromGroupText,
-				openReportUser = JoinResult.openReportUser,
-				showRemoveUserButton = JoinResult.showRemoveUserButton,
-				openBlockingModal = JoinResult.openBlockingModal
-			})
-		})
-	end
+	})
 end
 
 return MemoFunction(ParticipantDialogContainerDeprecated)

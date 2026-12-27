@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
-local Parent = ProfilePlatform.Parent
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local EnumsModule = require(ProfilePlatform.Common.Enums)
-local FFlagSocialEnableProfileInspectAndBuy = require(Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuy
+local FFlagSocialEnableProfileInspectAndBuy = require(ProfilePlatform.Parent.SharedFlags).FFlagSocialEnableProfileInspectAndBuy
 local FFlagProfileStoreShowLimitedResalePriceModule = require(ProfilePlatform.Flags.FFlagProfileStoreShowLimitedResalePrice)
 local Count = 0
 
@@ -18,23 +14,23 @@ end
 return {
 	mock = function(p1, p2)
 		-- upvalues: Count (ref), EnumsModule (copy)
-		local T = {}
+		local t = {}
 		local Text = tostring(p1)
 		
 		if not Text then
 			Count += 1
 			Text = tostring(Count)
 		end
-		T.id = Text
-		T.assetType = "0"
-		T.itemType = p2 or EnumsModule.ItemTypes.Asset
-		T.name = ""
+		t.id = Text
+		t.assetType = "0"
+		t.itemType = p2 or EnumsModule.ItemTypes.Asset
+		t.name = ""
 		
-		return T
+		return t
 	end,
 	fromAsset = function(p1)
 		-- upvalues: FFlagSocialEnableProfileInspectAndBuy (copy), FFlagProfileStoreShowLimitedResalePriceModule (copy)
-		local Data = {
+		local config = {
 			id = tostring(p1.id),
 			assetType = tostring(p1.assetType or p1.bundleType),
 			itemType = p1.itemType,
@@ -46,18 +42,18 @@ return {
 		}
 		
 		if FFlagSocialEnableProfileInspectAndBuy then
-			Data.creatorName = p1.creatorName
-			Data.creatorHasVerifiedBadge = p1.creatorHasVerifiedBadge
-			Data.collectibleItemId = p1.collectibleItemId
-			Data.owned = p1.owned
-			Data.bundledItems = p1.bundledItems
-			Data.taxonomyName = if p1.taxonomy and #p1.taxonomy > 0 then p1.taxonomy[1].taxonomyName else nil
+			config.creatorName = p1.creatorName
+			config.creatorHasVerifiedBadge = p1.creatorHasVerifiedBadge
+			config.collectibleItemId = p1.collectibleItemId
+			config.owned = p1.owned
+			config.bundledItems = p1.bundledItems
+			config.taxonomyName = if p1.taxonomy and #p1.taxonomy > 0 then p1.taxonomy[1].taxonomyName else nil
 		end
 		if FFlagProfileStoreShowLimitedResalePriceModule then
-			Data.hasResellers = p1.hasResellers
-			Data.unitsAvailableForConsumption = p1.unitsAvailableForConsumption
-			Data.itemRestrictions = p1.itemRestrictions
+			config.hasResellers = p1.hasResellers
+			config.unitsAvailableForConsumption = p1.unitsAvailableForConsumption
+			config.itemRestrictions = p1.itemRestrictions
 		end
-		return Data
+		return config
 	end
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local ThirdPartyUserService = game:GetService("ThirdPartyUserService")
 local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
@@ -26,14 +23,14 @@ local SetIntervalFunction = LuauPolyfillModule.setInterval
 local Default = CrossExperienceVoiceModule.CrossExperienceVoiceManager.default
 local UseIsBackgroundDMActiveFunction = CrossExperienceVoiceModule.Hooks.useIsBackgroundDMActive
 local UseIsVoiceRetriableErrorFunction = CrossExperienceVoiceModule.Hooks.useIsVoiceRetriableError
-local SquadVoiceEuModalConsentGivenKey = require(SquadsCore.Common.Constants).SQUAD_VOICE_EU_MODAL_CONSENT_GIVEN_KEY
-local SquadVoiceEuModalSeenKey = require(SquadsCore.Common.Constants).SQUAD_VOICE_EU_MODAL_SEEN_KEY
+local SQUADVOICEEUMODALCONSENTGIVENKEY = require(SquadsCore.Common.Constants).SQUAD_VOICE_EU_MODAL_CONSENT_GIVEN_KEY
+local SQUADVOICEEUMODALSEENKEY = require(SquadsCore.Common.Constants).SQUAD_VOICE_EU_MODAL_SEEN_KEY
 local EnableDisconnectPartyVoiceIfNeeded = game:DefineFastFlag("EnableDisconnectPartyVoiceIfNeeded", false)
 local EnablePartyVoiceRestrictionStatus = game:DefineFastFlag("EnablePartyVoiceRestrictionStatus", false)
 local PartyVoiceRestrictionStatusMaxAttempts = game:DefineFastInt("PartyVoiceRestrictionStatusMaxAttempts", 10)
 
 function useCrossExperienceVoiceConnector()
-	-- upvalues: Players (copy), UseCurrentSquadIdModule (copy), UseCurrentSquadMemberModule (copy), UseDispatchFunction (copy), ReactModule (copy), SquadExternalContractContextModule (copy), UseStoreFunction (copy), UseIsCurrentSquadPartyVoiceEligibleModule (copy), UseIsBackgroundDMActiveFunction (copy), UseIsLocalPlayerPartyVoiceEligibleModule (copy), UseIsVoiceRetriableErrorFunction (copy), EnablePartyVoiceRestrictionStatus (copy), ThirdPartyUserService (copy), EnableDisconnectPartyVoiceIfNeeded (copy), PartyVoiceRestrictionStatusMaxAttempts (copy), SetIntervalFunction (copy), ClearIntervalFunction (copy), FFlagEnableVoiceEuConsentPrompt (copy), GetTableAppStorageKeyFunction (copy), SquadVoiceEuModalConsentGivenKey (copy), SquadVoiceEuModalSeenKey (copy), DisplayEuConsentPromptModule (copy), Default (copy), SquadPromptTypeModule (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (copy)
+	-- upvalues: Players (copy), UseCurrentSquadIdModule (copy), UseCurrentSquadMemberModule (copy), UseDispatchFunction (copy), ReactModule (copy), SquadExternalContractContextModule (copy), UseStoreFunction (copy), UseIsCurrentSquadPartyVoiceEligibleModule (copy), UseIsBackgroundDMActiveFunction (copy), UseIsLocalPlayerPartyVoiceEligibleModule (copy), UseIsVoiceRetriableErrorFunction (copy), EnablePartyVoiceRestrictionStatus (copy), ThirdPartyUserService (copy), EnableDisconnectPartyVoiceIfNeeded (copy), PartyVoiceRestrictionStatusMaxAttempts (copy), SetIntervalFunction (copy), ClearIntervalFunction (copy), FFlagEnableVoiceEuConsentPrompt (copy), GetTableAppStorageKeyFunction (copy), SQUADVOICEEUMODALCONSENTGIVENKEY (copy), SQUADVOICEEUMODALSEENKEY (copy), DisplayEuConsentPromptModule (copy), Default (copy), SquadPromptTypeModule (copy), GetFFlagEnableCrossExpVoiceMemoryCheckFunction (copy)
 	local UserId = Players and Players.LocalPlayer and Players.LocalPlayer.UserId or 0
 	local UseCurrentSquadIdModuleResult = UseCurrentSquadIdModule() or ""
 	local UseCurrentSquadMemberModuleResult = UseCurrentSquadMemberModule(UserId)
@@ -94,19 +91,19 @@ function useCrossExperienceVoiceConnector()
 		end, { ChatRestrictionStatus })
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagEnableVoiceEuConsentPrompt (upval), NoEnablePartyVoiceRestrictionStatus (copy), GetTableAppStorageKeyFunction (upval), SquadVoiceEuModalConsentGivenKey (upval), UserId (copy), UseStateResult2 (copy)
-		if FFlagEnableVoiceEuConsentPrompt and NoEnablePartyVoiceRestrictionStatus and GetTableAppStorageKeyFunction(SquadVoiceEuModalConsentGivenKey)[tostring(UserId)] then
+		-- upvalues: FFlagEnableVoiceEuConsentPrompt (upval), NoEnablePartyVoiceRestrictionStatus (copy), GetTableAppStorageKeyFunction (upval), SQUADVOICEEUMODALCONSENTGIVENKEY (upval), UserId (copy), UseStateResult2 (copy)
+		if FFlagEnableVoiceEuConsentPrompt and NoEnablePartyVoiceRestrictionStatus and GetTableAppStorageKeyFunction(SQUADVOICEEUMODALCONSENTGIVENKEY)[tostring(UserId)] then
 			UseStateResult2(true)
 		end
 	end, { UserId, NoEnablePartyVoiceRestrictionStatus })
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagEnableVoiceEuConsentPrompt (upval), NoEnablePartyVoiceRestrictionStatus (copy), UserId (copy), GetTableAppStorageKeyFunction (upval), SquadVoiceEuModalSeenKey (upval), SquadVoiceEuModalConsentGivenKey (upval), UseDispatchResult (copy), DisplayEuConsentPromptModule (upval), UseContextResult (copy)
+		-- upvalues: FFlagEnableVoiceEuConsentPrompt (upval), NoEnablePartyVoiceRestrictionStatus (copy), UserId (copy), GetTableAppStorageKeyFunction (upval), SQUADVOICEEUMODALSEENKEY (upval), SQUADVOICEEUMODALCONSENTGIVENKEY (upval), UseDispatchResult (copy), DisplayEuConsentPromptModule (upval), UseContextResult (copy)
 		if FFlagEnableVoiceEuConsentPrompt and NoEnablePartyVoiceRestrictionStatus then
 			local Text = tostring(UserId)
-			local TableAppStorageKey = GetTableAppStorageKeyFunction(SquadVoiceEuModalSeenKey)
+			local TableAppStorageKey = GetTableAppStorageKeyFunction(SQUADVOICEEUMODALSEENKEY)
 			
 			if not TableAppStorageKey[Text] then
-				UseDispatchResult(DisplayEuConsentPromptModule(UseContextResult.setSquadPrompt, Text, TableAppStorageKey, (GetTableAppStorageKeyFunction(SquadVoiceEuModalConsentGivenKey))))
+				UseDispatchResult(DisplayEuConsentPromptModule(UseContextResult.setSquadPrompt, Text, TableAppStorageKey, (GetTableAppStorageKeyFunction(SQUADVOICEEUMODALCONSENTGIVENKEY))))
 			end
 		end
 	end, {
@@ -135,6 +132,8 @@ function useCrossExperienceVoiceConnector()
 		-- upvalues: UseIsBackgroundDMActiveResult (copy), Default (upval)
 		if UseIsBackgroundDMActiveResult then
 			Default:setAsConnected()
+			
+			return
 		else
 			Default:setAsDisconnected()
 		end
@@ -152,6 +151,8 @@ function useCrossExperienceVoiceConnector()
 		if not NoEnablePartyVoiceRestrictionStatus or FFlagEnableVoiceEuConsentPrompt and not UseStateResult then return end
 		if Default:performJoinFeasibilityCheck() then
 			UseResult(UseCurrentSquadIdModuleResult)
+			
+			return
 		else
 			UseContextResult.setSquadPrompt(UseStoreResult, {
 				hideCancelButton = false,
@@ -180,7 +181,7 @@ function useCrossExperienceVoiceConnector()
 	ReactModule.useEffect(function()
 		-- upvalues: GetFFlagEnableCrossExpVoiceMemoryCheckFunction (upval), UseRefResult (copy), Default (upval), UseContextResult (copy), UseStoreResult (copy), SquadPromptTypeModule (upval), UseResult1 (copy)
 		if GetFFlagEnableCrossExpVoiceMemoryCheckFunction() then
-			local function v48() --[[ Line: 231 | Recovered 2 calls inlined by the compiler ]]
+			local function _()
 				-- upvalues: UseRefResult (upval)
 				if UseRefResult.current then
 					UseRefResult.current:Disconnect()
@@ -189,8 +190,11 @@ function useCrossExperienceVoiceConnector()
 			end
 			
 			UseRefResult.current = Default.MemoryLow.Event:Connect(function()
-				-- upvalues: UseRefResult (upval), UseContextResult (upval), UseStoreResult (upval), SquadPromptTypeModule (upval), UseResult1 (upval), v48 (copy)
-				v48()
+				-- upvalues: UseRefResult (upval), UseContextResult (upval), UseStoreResult (upval), SquadPromptTypeModule (upval), UseResult1 (upval)
+				if UseRefResult.current then
+					UseRefResult.current:Disconnect()
+					UseRefResult.current = nil
+				end
 				UseContextResult.setSquadPrompt(UseStoreResult, {
 					hideCancelButton = false,
 					promptType = SquadPromptTypeModule.DisconnectVoiceDueToLowMemory,
@@ -202,8 +206,11 @@ function useCrossExperienceVoiceConnector()
 			end)
 			
 			return function()
-				-- upvalues: UseRefResult (upval), v48 (copy)
-				v48()
+				-- upvalues: UseRefResult (upval)
+				if UseRefResult.current then
+					UseRefResult.current:Disconnect()
+					UseRefResult.current = nil
+				end
 			end
 		else
 			return function() end

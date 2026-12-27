@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.4ms ]]
-
-local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
+﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local ReactModule = require(Parent.React)
 local AppEventIngestService = require(Parent.RoactServiceTags).AppEventIngestService
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
@@ -60,13 +57,13 @@ local function selectGlobalGuiInset(p1)
 	return p1.GlobalGuiInset or { left = 0, top = 0, right = 0, bottom = 0 }
 end
 
-local function getFlyoutMenuWidth(X, Scale): number --[[ Line: 122 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2): number
 	-- upvalues: ConstantsModule (copy)
-	return (math.min(ConstantsModule.FLYOUT_SIDE_PANEL_WIDTH * Scale, X - ConstantsModule.FLYOUT_SIDE_PADDING * Scale))
+	return (math.min(ConstantsModule.FLYOUT_SIDE_PANEL_WIDTH * p2, p1 - ConstantsModule.FLYOUT_SIDE_PADDING * p2))
 end
 
 return ReactModule.memo(function(p1, _)
-	-- upvalues: UseTokensFunction (copy), UseLocalRobuxBalanceFunction (copy), UseSelectorFunction (copy), selectStatusBarHeight (copy), selectGlobalGuiInset (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), UseDeviceInsetsFunction (copy), ShouldUseDeviceSafeInsets (copy), UseScreenSizeFunction (copy), ConstantsModule (copy), UseAppPolicyFunction (copy), FFlagEnableBlackbirdCheck (copy), UseHasRobloxSubscriptionModule (copy), FFlagEnablePlusReferralRecipientFlyoutEntry (copy), UsePlusReferralFlyoutBannerBlindnessModule (copy), PlusReferralRecipientFlyoutBannerMaxImpressions (copy), FFlagEnableBlackbird (copy), BlackbirdUpsellBannerModule (copy), FFlagEnablePlusReferralFlyoutEntry (copy), UseFlyoutNavigationItemsModule (copy), CreateNextOrderFunction (copy), UseSetDrawerVisibleFunction (copy), FFlagFlyoutSidePanelUseSharedProfileCardModule (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), UseFlyoutSidePanelLoggingModule (copy), ReactModule (copy), FlyoutAccountSwitcherIXP (copy), UseFlyoutSwitchAccountModule (copy), FlyoutAnalyticsModule (copy), ProfileCard (copy), FFlagFlyoutSidePanelUseProfileFrameThumbnail (copy), FlyoutProfileCardModule (copy), SwitchAccountTooltipModule (copy), FFlagEnableFlyoutMenuRobuxCardRefactor (copy), RobuxPillModule (copy), FoundationModule (copy), Divider (copy), PlusReferralBannerModule (copy), PlusReferralRecipientBannerModule (copy), FlyoutNavigationListModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), FlyoutSwitchAccountButtonModule (copy), FlyoutQuickSigninButtonModule (copy), FlyoutReportLogsModule (copy), TermsPrivacyFooterModule (copy), UseDismissFlyoutOnPartyTopBannerModule (copy), DrawerContainer (copy), getFlyoutMenuWidth (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalRobuxBalanceFunction (copy), UseSelectorFunction (copy), selectStatusBarHeight (copy), selectGlobalGuiInset (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), UseDeviceInsetsFunction (copy), ShouldUseDeviceSafeInsets (copy), UseScreenSizeFunction (copy), ConstantsModule (copy), UseAppPolicyFunction (copy), FFlagEnableBlackbirdCheck (copy), UseHasRobloxSubscriptionModule (copy), FFlagEnablePlusReferralRecipientFlyoutEntry (copy), UsePlusReferralFlyoutBannerBlindnessModule (copy), PlusReferralRecipientFlyoutBannerMaxImpressions (copy), FFlagEnableBlackbird (copy), BlackbirdUpsellBannerModule (copy), FFlagEnablePlusReferralFlyoutEntry (copy), UseFlyoutNavigationItemsModule (copy), CreateNextOrderFunction (copy), UseSetDrawerVisibleFunction (copy), FFlagFlyoutSidePanelUseSharedProfileCardModule (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), UseFlyoutSidePanelLoggingModule (copy), ReactModule (copy), FlyoutAccountSwitcherIXP (copy), UseFlyoutSwitchAccountModule (copy), FlyoutAnalyticsModule (copy), ProfileCard (copy), FFlagFlyoutSidePanelUseProfileFrameThumbnail (copy), FlyoutProfileCardModule (copy), SwitchAccountTooltipModule (copy), FFlagEnableFlyoutMenuRobuxCardRefactor (copy), RobuxPillModule (copy), FoundationModule (copy), Divider (copy), PlusReferralBannerModule (copy), PlusReferralRecipientBannerModule (copy), FlyoutNavigationListModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), FlyoutSwitchAccountButtonModule (copy), FlyoutQuickSigninButtonModule (copy), FlyoutReportLogsModule (copy), TermsPrivacyFooterModule (copy), UseDismissFlyoutOnPartyTopBannerModule (copy), DrawerContainer (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalRobuxBalanceResult: number = UseLocalRobuxBalanceFunction()
 	local UseSelectorResult = UseSelectorFunction(selectStatusBarHeight)
@@ -80,7 +77,7 @@ return ReactModule.memo(function(p1, _)
 	local NewTop = UseSelectorResult1.top + UseSelectorResult
 	local Bottom = if DeviceSafeInsets then 0 else UseSelectorResult1.bottom
 	local Scale = UseTokensResult.Config.UI.Scale
-	local FlyoutMenuWidth: number = getFlyoutMenuWidth(UseScreenSizeFunction().X, Scale)
+	local Smallest = math.min(ConstantsModule.FLYOUT_SIDE_PANEL_WIDTH * Scale, UseScreenSizeFunction().X - ConstantsModule.FLYOUT_SIDE_PADDING * Scale)
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.getDisableBlackbirdEntrypoints() or false
 	end)
@@ -240,7 +237,7 @@ return ReactModule.memo(function(p1, _)
 	
 	return ReactModule.createElement(DrawerContainer, {
 		displayOrder = p1.displayOrder,
-		menuWidth = FlyoutMenuWidth,
+		menuWidth = Smallest,
 		children = Element,
 		topOffset = NewTop,
 		bottomOffset = Bottom,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
+﻿local AvatarExperienceAnalytics = script:FindFirstAncestor("AvatarExperienceAnalytics")
 local Parent = AvatarExperienceAnalytics.Parent
 local CollectionService = game:GetService("CollectionService")
 local CryoModule = require(Parent.Cryo)
@@ -21,26 +18,26 @@ local FFlagAXFixUnifiedPurchaseFieldLanding = AvatarExperienceFlagsModule.FFlagA
 local FFlagAXFixDeferredItemIdTypeMatch = AvatarExperienceFlagsModule.FFlagAXFixDeferredItemIdTypeMatch
 local FFlagAXUnifiedEventStrictPayloads = AvatarExperienceFlagsModule.FFlagAXUnifiedEventStrictPayloads
 
-local function fillUnsetFields(p1, p2)
+local function _(p1, p2)
 	-- upvalues: CryoModule (copy)
 	return CryoModule.Dictionary.join(p2 or {}, p1)
 end
 
 local function getUnsetInstanceFields(Object, List)
 	-- upvalues: UnifiedEventLogConstantsModule (copy)
-	local T = {}
+	local t = {}
 	
 	if List then
-		for i, Value in List do
-			T[i] = Value
+		for i, value in List do
+			t[i] = value
 		end
 	end
-	for i1 in T do
+	for i1 in t do
 		if Object:GetAttribute(UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. i1) ~= nil then
-			T[i1] = nil
+			t[i1] = nil
 		end
 	end
-	return T
+	return t
 end
 
 return function(p1, p2)
@@ -53,9 +50,9 @@ return function(p1, p2)
 		local Text1 = UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemType"
 		local v1 = nil
 		
-		for _, Value in UnifiedSelectionListStoreModule.getSelectionList() do
-			if (if FFlagAXFixDeferredItemIdTypeMatch then tostring(Value[Text]) == tostring(p1.itemId) else Value[Text] == p1.itemId) and tostring(Value[Text1]) == tostring(p1.itemType) then
-				v1 = Value
+		for _, value in UnifiedSelectionListStoreModule.getSelectionList() do
+			if (if FFlagAXFixDeferredItemIdTypeMatch then tostring(value[Text]) == tostring(p1.itemId) else value[Text] == p1.itemId) and tostring(value[Text1]) == tostring(p1.itemType) then
+				v1 = value
 				break
 			end
 		end
@@ -77,6 +74,8 @@ return function(p1, p2)
 			end
 		end
 		SendUnifiedEventLogModule(if FFlagAXUnifiedEventStrictPayloads then CryoModule.Dictionary.join(p2 or {}, p1) else p1)
+		
+		return
 	else
 		local Tagged = CollectionService:GetTagged(UnifiedEventLogConstantsModule.LAST_ACTIVATED_TAG_NAME)
 		
@@ -85,8 +84,8 @@ return function(p1, p2)
 			
 			return
 		end
-		for _, Value in Tagged do
-			SendUnifiedEventLogForInstanceModule(Value, if FFlagAXUnifiedEventStrictPayloads then CryoModule.Dictionary.join(getUnsetInstanceFields(Value, p2), p1) else p1, {
+		for _, value1 in Tagged do
+			SendUnifiedEventLogForInstanceModule(value1, if FFlagAXUnifiedEventStrictPayloads then CryoModule.Dictionary.join(getUnsetInstanceFields(value1, p2), p1) else p1, {
 				includeScreenSize = true,
 				includeElementSizeAndPosition = true
 			})

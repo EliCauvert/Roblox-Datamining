@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local VerifiedParentalConsentDialog = script:FindFirstAncestor("VerifiedParentalConsentDialog")
+﻿local VerifiedParentalConsentDialog = script:FindFirstAncestor("VerifiedParentalConsentDialog")
 local Parent = VerifiedParentalConsentDialog.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -19,7 +16,7 @@ local function createStore()
 	return RoduxModule.Store.new(RoduxModule.createReducer({}, {}), nil, { RoduxModule.makeThunkMiddleware({}) })
 end
 
-local Config = {
+local config = {
 	Default = { themeName = "Dark", fontName = "Gotham" },
 	Light = { themeName = "Light", fontName = "Gotham" },
 	Dark = { themeName = "Dark", fontName = "Gotham" }
@@ -31,11 +28,11 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: ReactModule (copy), LocalizationProvider (copy), Localization (copy), AppStyleProvider (copy), Config (copy), RoactRoduxModule (copy), createStore (copy), DesignTokenProvider (copy)
+		-- upvalues: ReactModule (copy), LocalizationProvider (copy), Localization (copy), AppStyleProvider (copy), config (copy), RoactRoduxModule (copy), createStore (copy), DesignTokenProvider (copy)
 		return function(p2)
-			-- upvalues: ReactModule (upval), LocalizationProvider (upval), Localization (upval), AppStyleProvider (upval), Config (upval), RoactRoduxModule (upval), createStore (upval), DesignTokenProvider (upval), p1 (copy)
+			-- upvalues: ReactModule (upval), LocalizationProvider (upval), Localization (upval), AppStyleProvider (upval), config (upval), RoactRoduxModule (upval), createStore (upval), DesignTokenProvider (upval), p1 (copy)
 			return ReactModule.createElement(LocalizationProvider, { localization = Localization.new("en-us") }, {
-				AppStyleProvider = ReactModule.createElement(AppStyleProvider, { style = p2 and Config[p2.theme] or Config.Default }, {
+				AppStyleProvider = ReactModule.createElement(AppStyleProvider, { style = p2 and config[p2.theme] or config.Default }, {
 					StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = createStore() }, {
 						DesignTokenProvider = ReactModule.createElement(DesignTokenProvider, { tokenMappers = {} }, { Child = ReactModule.createElement(p1, p2) })
 					})

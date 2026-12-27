@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("FocusNavigationUtils").Parent
 local ReactModule = require(Parent.React)
 local UseLastInputMethodModule = require(script.Parent.useLastInputMethod)
@@ -13,14 +10,14 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagFixSelectionWithWebViews = SharedFlagsModule.FFlagFixSelectionWithWebViews
 local FFlagEnableFocusNavTelemetry = SharedFlagsModule.FFlagEnableFocusNavTelemetry
 local FFlagUAFocusEntryArrowsOnly = SharedFlagsModule.FFlagUAFocusEntryArrowsOnly
-local Config = {
+local config = {
 	Keyboard = "Focus",
 	Gamepad = "Focus",
 	Mouse = "Cursor",
 	Touch = "Cursor",
 	None = "None"
 }
-local Set = {
+local config1 = {
 	[Enum.KeyCode.Up] = true,
 	[Enum.KeyCode.Down] = true,
 	[Enum.KeyCode.Left] = true,
@@ -31,7 +28,7 @@ local Set = {
 	[Enum.KeyCode.D] = true,
 	[Enum.KeyCode.Escape] = true
 }
-local Set1 = {
+local config2 = {
 	[Enum.KeyCode.Up] = true,
 	[Enum.KeyCode.Down] = true,
 	[Enum.KeyCode.Left] = true,
@@ -39,21 +36,21 @@ local Set1 = {
 }
 
 return function()
-	-- upvalues: UseLastInputMethodModule (copy), Config (copy), UseFocusedTextBoxModule (copy), ReactModule (copy), GamepadService (copy), FFlagEnableFocusNavTelemetry (copy), UserInputService (copy), FFlagFixSelectionWithWebViews (copy), GuiService (copy), Set (copy), FFlagUAFocusEntryArrowsOnly (copy), Set1 (copy), VRService (copy)
+	-- upvalues: UseLastInputMethodModule (copy), config (copy), UseFocusedTextBoxModule (copy), ReactModule (copy), GamepadService (copy), FFlagEnableFocusNavTelemetry (copy), UserInputService (copy), FFlagFixSelectionWithWebViews (copy), GuiService (copy), config1 (copy), FFlagUAFocusEntryArrowsOnly (copy), config2 (copy), VRService (copy)
 	local UseLastInputMethodModuleResult = UseLastInputMethodModule()
-	local Setting = Config[UseLastInputMethodModuleResult]
+	local Entry = config[UseLastInputMethodModuleResult]
 	local UseFocusedTextBoxModuleResult = UseFocusedTextBoxModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(GamepadService.GamepadCursorEnabled)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
-	local UseRefResult = ReactModule.useRef(if UseLastInputMethodModuleResult == "Keyboard" then "Cursor" else Setting)
+	local UseRefResult = ReactModule.useRef(if UseLastInputMethodModuleResult == "Keyboard" then "Cursor" else Entry)
 	local UseRefResult1 = if FFlagEnableFocusNavTelemetry then ReactModule.useRef(nil) else nil
 	ReactModule.useEffect(function()
-		-- upvalues: UserInputService (upval), FFlagFixSelectionWithWebViews (upval), GuiService (upval), Set (upval), FFlagUAFocusEntryArrowsOnly (upval), Set1 (upval), UseFocusedTextBoxModuleResult (copy), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (ref), UseStateResult2_1 (copy)
+		-- upvalues: UserInputService (upval), FFlagFixSelectionWithWebViews (upval), GuiService (upval), config1 (upval), FFlagUAFocusEntryArrowsOnly (upval), config2 (upval), UseFocusedTextBoxModuleResult (copy), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (ref), UseStateResult2_1 (copy)
 		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
-			-- upvalues: FFlagFixSelectionWithWebViews (upval), GuiService (upval), Set (upval), FFlagUAFocusEntryArrowsOnly (upval), Set1 (upval), UseFocusedTextBoxModuleResult (upval), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (upval), UseStateResult2_1 (upval)
+			-- upvalues: FFlagFixSelectionWithWebViews (upval), GuiService (upval), config1 (upval), FFlagUAFocusEntryArrowsOnly (upval), config2 (upval), UseFocusedTextBoxModuleResult (upval), FFlagEnableFocusNavTelemetry (upval), UseRefResult1 (upval), UseStateResult2_1 (upval)
 			local NoFFlagFixSelectionWithWebViews = not FFlagFixSelectionWithWebViews or GuiService.CoreGuiNavigationEnabled
 			
-			if not (if FFlagUAFocusEntryArrowsOnly and game.GameId == 0 then Set1 else Set)[Input.KeyCode] or UseFocusedTextBoxModuleResult ~= nil or not NoFFlagFixSelectionWithWebViews then
+			if not (if FFlagUAFocusEntryArrowsOnly and game.GameId == 0 then config2 else config1)[Input.KeyCode] or UseFocusedTextBoxModuleResult ~= nil or not NoFFlagFixSelectionWithWebViews then
 				UseStateResult2_1(false)
 				
 				return
@@ -83,17 +80,17 @@ return function()
 	end, {})
 	
 	if VRService.VREnabled then
-		Setting = "Cursor"
+		Entry = "Cursor"
 	elseif UseLastInputMethodModuleResult == "Keyboard" then
-		Setting = if UseStateResult1 or UseRefResult.current == "Focus" then "Focus" else "Cursor"
+		Entry = if UseStateResult1 or UseRefResult.current == "Focus" then "Focus" else "Cursor"
 	elseif UseLastInputMethodModuleResult == "Gamepad" then
-		Setting = if UseStateResult then "Cursor" else "Focus"
+		Entry = if UseStateResult then "Cursor" else "Focus"
 	end
-	UseRefResult.current = Setting
+	UseRefResult.current = Entry
 	
-	if FFlagEnableFocusNavTelemetry and UseRefResult1 and Setting == "Focus" and UseLastInputMethodModuleResult == "Keyboard" then
-		return Setting, UseRefResult1.current
+	if FFlagEnableFocusNavTelemetry and UseRefResult1 and Entry == "Focus" and UseLastInputMethodModuleResult == "Keyboard" then
+		return Entry, UseRefResult1.current
 	else
-		return Setting
+		return Entry
 	end
 end

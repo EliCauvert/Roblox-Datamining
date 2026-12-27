@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -91,15 +88,14 @@ return function(p1)
 		UseLocalizationResult
 	})
 	local UseStateResult, UseStateResult2 = UseStateFunction(Vector2.new(800, 600))
-	local UseCallbackResult2 = UseCallbackFunction(function(Frame)
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Frame.AbsoluteSize)
-	end, { UseStateResult2 })
 	
 	return ReactModule.createElement("Frame", {
 		Size = UDim2.new(1, 0, 1, 0),
 		BackgroundTransparency = 1,
-		[ReactRobloxModule.Change.AbsoluteSize] = UseCallbackResult2
+		[ReactRobloxModule.Change.AbsoluteSize] = UseCallbackFunction(function(Frame)
+			-- upvalues: UseStateResult2 (copy)
+			UseStateResult2(Frame.AbsoluteSize)
+		end, { UseStateResult2 })
 	}, {
 		ConfirmationPrompt = ReactModule.createElement(InteractiveAlert, {
 			richText = true,

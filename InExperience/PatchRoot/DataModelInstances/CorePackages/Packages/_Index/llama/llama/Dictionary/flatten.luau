@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local JoinModule = require(script.Parent.join)
+﻿local JoinModule = require(script.Parent.join)
 
 local function flatten(List)
 	-- upvalues: JoinModule (copy), flatten (copy)
 	local ValueType = type(List)
 	assert(ValueType == "table", "expected a table for first argument, got " .. ValueType)
-	local T = {}
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		if type(Value) == "table" then
-			T = JoinModule(flatten(Value), T)
+	for i, value in pairs(List) do
+		if type(value) == "table" then
+			t = JoinModule(flatten(value), t)
 		else
-			T[i] = Value
+			t[i] = value
 		end
 	end
-	return T
+	return t
 end
 
 return flatten

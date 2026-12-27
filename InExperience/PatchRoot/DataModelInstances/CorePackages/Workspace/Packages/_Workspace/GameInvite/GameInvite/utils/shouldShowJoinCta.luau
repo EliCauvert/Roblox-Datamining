@@ -1,12 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local GameInvite = script:FindFirstAncestor("GameInvite")
-local GameInviteConstantsModule = require(GameInvite.GameInviteConstants)
+﻿local GameInvite = script:FindFirstAncestor("GameInvite")
 local _ = require(GameInvite.gameInviteModalType)
-local Map = { [GameInviteConstantsModule.Triggers.GameMenu] = true }
+local config = {
+	[require(GameInvite.GameInviteConstants).Triggers.GameMenu] = true
+}
 
 return function(p1): boolean
-	-- upvalues: Map (copy)
-	return Map[p1.trigger] == true
+	-- upvalues: config (copy)
+	return config[p1.trigger] == true
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -24,7 +21,7 @@ local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
-local VersionHistoryVersionsTitle = LocalizationStringsModule.VERSION_HISTORY_VERSIONS_TITLE
+local VERSIONHISTORYVERSIONSTITLE = LocalizationStringsModule.VERSION_HISTORY_VERSIONS_TITLE
 
 local function VersionHistoryContent(p1)
 	-- upvalues: UseScrollPerformanceTrackerModule (copy), UseScrollEndReachedModule (copy), FIntBuildExperienceVersionHistoryLoadMoreViewportPercentModule (copy), ReactModule (copy), Sheet (copy)
@@ -35,7 +32,7 @@ local function VersionHistoryContent(p1)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), VersionHistoryVersionsTitle (copy), FFlagBuildExperienceUpdateVerbiageModule (copy), LocalizationModule (copy), LatestVersionCardViewModule (copy), VersionHistoryCardModule (copy), View (copy), Checkbox (copy), Text (copy), UseScaledValueFunction (copy), VersionHistorySectionModule (copy), LiveVersionCardViewModule (copy), Sheet (copy), VersionHistoryContent (copy), RestoreVersionDialogModule (copy), VersionHistoryUtilsModule (copy)
+	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), VERSIONHISTORYVERSIONSTITLE (copy), FFlagBuildExperienceUpdateVerbiageModule (copy), LocalizationModule (copy), LatestVersionCardViewModule (copy), VersionHistoryCardModule (copy), View (copy), Checkbox (copy), Text (copy), UseScaledValueFunction (copy), VersionHistorySectionModule (copy), LiveVersionCardViewModule (copy), Sheet (copy), VersionHistoryContent (copy), RestoreVersionDialogModule (copy), VersionHistoryUtilsModule (copy)
 	local TestId = p1.testId or "version-history-bottom-sheet"
 	local UseRefResult = ReactModule.useRef(nil)
 	local ScrollingFrameRef = p1.scrollingFrameRef or UseRefResult
@@ -46,27 +43,22 @@ return function(p1)
 		allVersions = LocalizationStringsModule.VERSION_HISTORY_ALL_VERSIONS,
 		hideAutosaved = LocalizationStringsModule.VERSION_HISTORY_HIDE_AUTOSAVED,
 		published = LocalizationStringsModule.VERSION_HISTORY_PUBLISHED,
-		title = VersionHistoryVersionsTitle
+		title = VERSIONHISTORYVERSIONSTITLE
 	})
 	local UseContextResult = if FFlagBuildExperienceUpdateVerbiageModule then ReactModule.useContext(LocalizationModule.LocalizationRoactContext) else nil
-	local HideAutosaved = UseLocalizationResult.hideAutosaved
-	local Title = UseLocalizationResult.title
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), p1 (copy)
-		UseStateResult2(nil)
-		p1.onClose()
-	end, { p1.onClose })
-	local UseResult1 = ReactModule.useCallback(function(p2)
+	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(p2)
 	end, {})
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult1 (copy), UseStateResult2 (copy)
 		if not UseStateResult1 then
 			UseStateResult2(nil)
+			
+			return
 		end
 	end, { UseStateResult1 })
-	local UseResult3 = ReactModule.useCallback(function()
+	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult (copy), p1 (copy), UseStateResult1 (copy), UseStateResult2_1 (copy), UseStateResult2 (copy)
 		if UseStateResult == nil then return end
 		if p1.isRestoreDisabled or UseStateResult1 then return end
@@ -75,6 +67,8 @@ return function(p1)
 		
 		if OnRestoreResult == nil then
 			UseStateResult2_1(false)
+			
+			return
 		else
 			OnRestoreResult:andThen(function()
 				-- upvalues: UseStateResult2_1 (upval), UseStateResult2 (upval), p1 (upval)
@@ -96,40 +90,10 @@ return function(p1)
 		p1.onRestoreStarted,
 		UseStateResult1
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ReactModule (upval), LatestVersionCardViewModule (upval), UseStateResult3 (copy), TestId (copy), VersionHistoryCardModule (upval), UseResult1 (copy)
-		local Elements = {}
-		local HasLatestVersion = p1.latestVersion ~= nil
-		
-		if HasLatestVersion then
-			Elements.LatestVersionCard = ReactModule.createElement(LatestVersionCardViewModule, p1.latestVersion)
-		end
-		for LayoutOrder, Entry in p1.entries do
-			if (not HasLatestVersion or LayoutOrder ~= 1) and (not UseStateResult3 or not Entry.isAutosaved) then
-				Elements[Entry.id] = ReactModule.createElement(VersionHistoryCardModule, {
-					layoutOrder = LayoutOrder,
-					versionLabel = Entry.versionLabel,
-					title = Entry.title,
-					description = Entry.description,
-					badgeText = Entry.badgeText,
-					isRestoreDisabled = p1.isRestoreDisabled,
-					onRestore = function()
-						-- upvalues: UseResult1 (upval), Entry (copy)
-						UseResult1(Entry)
-					end,
-					testId = `{TestId}-card-{Entry.id}`
-				})
-			end
-		end
-		return Elements
-	end, {
-		p1.entries, p1.isRestoreDisabled, p1.latestVersion, UseStateResult3,
-		UseResult1, TestId
-	})
-	local Data = {
+	local config = {
 		AutosaveFilter = ReactModule.createElement(View, { LayoutOrder = 1, tag = "row size-full-0 auto-y" }, {
 			Checkbox = ReactModule.createElement(Checkbox, {
-				label = HideAutosaved,
+				label = UseLocalizationResult.hideAutosaved,
 				isChecked = UseStateResult3,
 				onActivated = UseStateResult2_2,
 				testId = `{TestId}-autosave-filter`
@@ -143,7 +107,36 @@ return function(p1)
 		Cards = ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = "col gap-medium size-full-0 auto-y padding-bottom-large"
-		}, UseMemoResult)
+		}, (ReactModule.useMemo(function()
+			-- upvalues: p1 (copy), ReactModule (upval), LatestVersionCardViewModule (upval), UseStateResult3 (copy), TestId (copy), VersionHistoryCardModule (upval), UseResult (copy)
+			local Elements = {}
+			local HasLatestVersion = p1.latestVersion ~= nil
+			
+			if HasLatestVersion then
+				Elements.LatestVersionCard = ReactModule.createElement(LatestVersionCardViewModule, p1.latestVersion)
+			end
+			for LayoutOrder, entry in p1.entries do
+				if (not HasLatestVersion or LayoutOrder ~= 1) and (not UseStateResult3 or not entry.isAutosaved) then
+					Elements[entry.id] = ReactModule.createElement(VersionHistoryCardModule, {
+						layoutOrder = LayoutOrder,
+						versionLabel = entry.versionLabel,
+						title = entry.title,
+						description = entry.description,
+						badgeText = entry.badgeText,
+						isRestoreDisabled = p1.isRestoreDisabled,
+						onRestore = function()
+							-- upvalues: UseResult (upval), entry (copy)
+							UseResult(entry)
+						end,
+						testId = `{TestId}-card-{entry.id}`
+					})
+				end
+			end
+			return Elements
+		end, {
+			p1.entries, p1.isRestoreDisabled, p1.latestVersion, UseStateResult3, UseResult,
+			TestId
+		})))
 	}
 	local Published = UseLocalizationResult.published
 	
@@ -152,13 +145,17 @@ return function(p1)
 			defaultSnapPointIndex = 2,
 			isOpen = p1.isOpen == nil or p1.isOpen,
 			snapPoints = { 0.5, 1 },
-			onClose = UseResult,
+			onClose = ReactModule.useCallback(function()
+				-- upvalues: UseStateResult2 (copy), p1 (copy)
+				UseStateResult2(nil)
+				p1.onClose()
+			end, { p1.onClose }),
 			testId = TestId
 		}, {
 			Header = ReactModule.createElement(Sheet.Header, { hasCloseAffordance = true }, {
 				Title = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
-					Text = Title,
+					Text = UseLocalizationResult.title,
 					tag = {
 						["shrink auto-xy text-wrap text-align-x-left content-emphasis"] = true,
 						["text-heading-medium"] = true
@@ -188,7 +185,7 @@ return function(p1)
 						layoutOrder = 2,
 						title = UseLocalizationResult.allVersions,
 						testId = `{TestId}-all-versions`
-					}, Data)
+					}, config)
 				})
 			})
 		}),
@@ -202,8 +199,8 @@ return function(p1)
 				CREATED_DATE = VersionHistoryUtilsModule.formatDate(UseStateResult.createdTime, UseLocalizationResult[LocalizationModule.RobloxLocaleIdKey])
 			}) else UseStateResult.description,
 			isLoading = UseStateResult1,
-			onRestore = UseResult3,
-			onCancel = UseResult2
+			onRestore = UseResult2,
+			onCancel = UseResult1
 		}) else nil
 	})
 end

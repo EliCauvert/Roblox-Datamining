@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
-local Parent = ExpChat.Parent
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Players = game:GetService("Players")
-local IXPServiceWrapper = require(Parent.IxpServiceWrapper).IXPServiceWrapper
+local IXPServiceWrapper = require(ExpChat.Parent.IxpServiceWrapper).IXPServiceWrapper
 local IsUserChatEnabledModule = require(ExpChat.isUserChatEnabled)
 local ExpChatStickyTabsIxpLayer = game:DefineFastString("ExpChatStickyTabsIxpLayer", "User.Communication.SwitchChatTab.HasChatAccess.UserId")
 local Flag = false
@@ -18,5 +14,7 @@ return function(p1, p2)
 	if LocalPlayer ~= nil and IsUserChatEnabledModule(LocalPlayer.ChatAvailabilityStatus) then
 		Flag = true
 		IXPServiceWrapper:LogFlagLinkedUserLayerExposure(ExpChatStickyTabsIxpLayer)
+		
+		return
 	end
 end

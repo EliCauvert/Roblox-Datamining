@@ -1,51 +1,47 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
 local PublishBottomSheetContainerModule = require(script.Parent.PublishBottomSheetContainer)
 local VersionHistoryContainerModule = require(BuildExperience.Components.VersionHistory.VersionHistoryContainer)
-local BuildOverflowMenuScreensModule = require(BuildExperience.Components.BuildPillMenu.BuildOverflowMenuScreens)
 local GameInfoUtilsModule = require(BuildExperience.utils.GameInfoUtils)
 local FFlagBuildExperiencePageImpressionsModule = require(BuildExperience.Flags.FFlagBuildExperiencePageImpressions)
 local FFlagBuildExperienceClickEventIdsModule = require(BuildExperience.Flags.FFlagBuildExperienceClickEventIds)
 local FFlagBuildPublishSheetReturnOnBackModule = require(BuildExperience.Flags.FFlagBuildPublishSheetReturnOnBack)
 local UseBuildPageImpressionModule = require(BuildExperience.Telemetry.useBuildPageImpression)
-local Screens = BuildOverflowMenuScreensModule.Screens
+local Screens = require(BuildExperience.Components.BuildPillMenu.BuildOverflowMenuScreens).Screens
 
-local function resolvePlaceId(Target, UseGameInfoResult) --[[ Line: 49 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2)
 	-- upvalues: GameInfoUtilsModule (copy)
-	return if Target.placeId == nil then if GameInfoUtilsModule.isGameInfoReady(UseGameInfoResult) then tonumber(UseGameInfoResult.rootPlaceId) else nil else Target.placeId
+	return if p1.placeId == nil then if GameInfoUtilsModule.isGameInfoReady(p2) then tonumber(p2.rootPlaceId) else nil else p1.placeId
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GameInfoUtilsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), Screens (copy), PublishBottomSheetContainerModule (copy), VersionHistoryContainerModule (copy), FFlagBuildExperienceClickEventIdsModule (copy), resolvePlaceId (copy)
+	-- upvalues: ReactModule (copy), GameInfoUtilsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), Screens (copy), PublishBottomSheetContainerModule (copy), VersionHistoryContainerModule (copy), FFlagBuildExperienceClickEventIdsModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local NavigateToSubPageFunction = p1.navigateToSubPage
 	local OnCloseFunction = p1.onClose
 	local Target = p1.target
 	local UseGameInfoResult = GameInfoUtilsModule.useGameInfo(Target.universeId)
-	local ResolvePlaceIdResult = resolvePlaceId(Target, UseGameInfoResult)
+	local Number = if Target.placeId == nil then if GameInfoUtilsModule.isGameInfoReady(UseGameInfoResult) then tonumber(UseGameInfoResult.rootPlaceId) else nil else Target.placeId
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Target (copy), ResolvePlaceIdResult (copy)
+		-- upvalues: Target (copy), Number (copy)
 		return {
 			universeId = Target.universeId,
-			placeId = ResolvePlaceIdResult,
+			placeId = Number,
 			sessionId = Target.sessionId,
 			experienceName = Target.experienceName,
 			gameIcon = Target.gameIcon,
 			isNewGameTarget = Target.isNewGameTarget
 		}
 	end, {
-		Target.universeId, ResolvePlaceIdResult, Target.sessionId,
-		Target.experienceName, Target.gameIcon, Target.isNewGameTarget
+		Target.universeId, Number, Target.sessionId, Target.experienceName,
+		Target.gameIcon, Target.isNewGameTarget
 	})
 	
 	if FFlagBuildExperiencePageImpressionsModule then
 		UseBuildPageImpressionModule("publish", UseMemoResult, p1.isOpen)
-		UseBuildPageImpressionModule("version-history", UseMemoResult, UseStateResult and ResolvePlaceIdResult ~= nil)
+		UseBuildPageImpressionModule("version-history", UseMemoResult, UseStateResult and Number ~= nil)
 	end
 	local IsTitleDescriptionReady = GameInfoUtilsModule.isTitleDescriptionReady(UseGameInfoResult)
 	local UseResult = ReactModule.useCallback(function()
@@ -73,8 +69,8 @@ return function(p1)
 		UseMemoResult
 	})
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: ResolvePlaceIdResult (copy), FFlagBuildPublishSheetReturnOnBackModule (upval), OnCloseFunction (copy), NavigateToSubPageFunction (copy), Screens (upval), UseMemoResult (copy)
-		if ResolvePlaceIdResult == nil then return end
+		-- upvalues: Number (copy), FFlagBuildPublishSheetReturnOnBackModule (upval), OnCloseFunction (copy), NavigateToSubPageFunction (copy), Screens (upval), UseMemoResult (copy)
+		if Number == nil then return end
 		if not FFlagBuildPublishSheetReturnOnBackModule then
 			OnCloseFunction()
 		end
@@ -82,17 +78,17 @@ return function(p1)
 	end, {
 		OnCloseFunction,
 		NavigateToSubPageFunction,
-		ResolvePlaceIdResult,
+		Number,
 		UseMemoResult
 	})
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: ResolvePlaceIdResult (copy), FFlagBuildPublishSheetReturnOnBackModule (upval), OnCloseFunction (copy), UseStateResult2 (copy)
-		if ResolvePlaceIdResult == nil then return end
+		-- upvalues: Number (copy), FFlagBuildPublishSheetReturnOnBackModule (upval), OnCloseFunction (copy), UseStateResult2 (copy)
+		if Number == nil then return end
 		if not FFlagBuildPublishSheetReturnOnBackModule then
 			OnCloseFunction()
 		end
 		UseStateResult2(true)
-	end, { OnCloseFunction, ResolvePlaceIdResult })
+	end, { OnCloseFunction, Number })
 	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(false)
@@ -111,11 +107,11 @@ return function(p1)
 			onOpenVersionHistory = UseResult3,
 			showPreviewButton = p1.showPreviewButton
 		}) else nil,
-		VersionHistory = if UseStateResult and ResolvePlaceIdResult ~= nil then ReactModule.createElement(VersionHistoryContainerModule, {
+		VersionHistory = if UseStateResult and Number ~= nil then ReactModule.createElement(VersionHistoryContainerModule, {
 			isOpen = true,
 			testId = "build-publish-version-history",
 			universeId = if FFlagBuildExperienceClickEventIdsModule then Target.universeId else nil,
-			placeId = ResolvePlaceIdResult,
+			placeId = Number,
 			sessionId = if FFlagBuildExperienceClickEventIdsModule then Target.sessionId else nil,
 			onClose = UseResult4,
 			onOpenPublish = if FFlagBuildPublishSheetReturnOnBackModule then UseResult4 else nil

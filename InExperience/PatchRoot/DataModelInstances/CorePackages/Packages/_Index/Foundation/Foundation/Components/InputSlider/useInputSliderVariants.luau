@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
 local FlagsModule = require(Foundation.Utility.Flags)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
@@ -49,7 +46,7 @@ local function variantsFactory(p1)
 			unfilledStyle = GetDisabledStyleModule(Common.fill.unfilledStyle, true)
 		}
 	}
-	local Config = {
+	local config = {
 		field = {
 			tag = "stroke-standard stroke-position-inner stroke-system-emphasis"
 		}
@@ -91,14 +88,14 @@ local function variantsFactory(p1)
 		disabled = Disabled,
 		outline = {
 			[InputVariantModule.Standard] = {
-				[true] = Config,
+				[true] = config,
 				[false] = {
 					field = {
 						tag = "stroke-standard stroke-position-inner stroke-emphasis"
 					}
 				}
 			},
-			[InputVariantModule.Contrast] = { [true] = Config, [false] = {} },
+			[InputVariantModule.Contrast] = { [true] = config, [false] = {} },
 			[InputVariantModule.Utility] = { [true] = {}, [false] = {} }
 		},
 		trackFill = {
@@ -114,9 +111,5 @@ return function(p1, p2, p3, Utility, p4)
 	local InputSlider = VariantsContextModule.useVariants("InputSlider", variantsFactory, p1)
 	local Disabled = if p3 then InputSlider.disabled else InputSlider.content[p2]
 	
-	if FlagsModule.FoundationInputSliderVariant then
-		return ComposeStyleVariantModule(InputSlider.common, InputSlider.outline[Utility][p2], Disabled, InputSlider.trackFill[if Utility == InputVariantModule.Utility and p4 then InputVariantModule.Standard else Utility][p3])
-	else
-		return ComposeStyleVariantModule(InputSlider.common, InputSlider.stroke[p2], Disabled)
-	end
+	return if FlagsModule.FoundationInputSliderVariant then ComposeStyleVariantModule(InputSlider.common, InputSlider.outline[Utility][p2], Disabled, InputSlider.trackFill[if Utility == InputVariantModule.Utility and p4 then InputVariantModule.Standard else Utility][p3]) else ComposeStyleVariantModule(InputSlider.common, InputSlider.stroke[p2], Disabled)
 end

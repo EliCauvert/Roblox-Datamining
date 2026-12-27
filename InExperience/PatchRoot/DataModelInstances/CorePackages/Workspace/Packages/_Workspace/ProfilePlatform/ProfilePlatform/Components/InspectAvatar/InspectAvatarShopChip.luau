@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -49,8 +46,8 @@ return function(p1)
 		GroupTransparency = UseMemoResult,
 		Visible = ReactModule.useMemo(function()
 			-- upvalues: UseMemoResult (copy)
-			return UseMemoResult:map(function(A: number): boolean
-				return A < 0.99
+			return UseMemoResult:map(function(p2: number): boolean
+				return p2 < 0.99
 			end)
 		end, { UseMemoResult })
 	}, { Chip = Element })

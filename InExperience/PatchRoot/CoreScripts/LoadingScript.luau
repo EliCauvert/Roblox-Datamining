@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui"):WaitForChild("Modules")
+﻿local _ = game:GetService("CoreGui"):WaitForChild("RobloxGui"):WaitForChild("Modules")
 local CorePackages = game:GetService("CorePackages")
 local PlaceId = game.PlaceId
 local Selected: number = select("#", ...)
@@ -23,6 +20,8 @@ end
 if require(CorePackages.Workspace.Packages.BuildExperiencePlaytestLaunch.teamCreateUtils).isViewer() then
 	require(CorePackages.Packages.UIBlox).init(require(CorePackages.Workspace.Packages.CoreScriptsInitializer).UIBloxInGameConfig)
 	require(CorePackages.Workspace.Packages.BuildExperience.mountTeamCreateViewer)(PlaceId)
+	
+	return
 else
 	coroutine.wrap(require(CorePackages.Workspace.Packages.ExperienceLoadingScript).loadingScript)(PlaceId, 72, Selected2, IsSelected)
 end

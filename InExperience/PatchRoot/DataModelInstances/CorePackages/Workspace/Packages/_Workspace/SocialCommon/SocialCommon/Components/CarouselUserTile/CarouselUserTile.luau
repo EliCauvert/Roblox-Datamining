@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local SocialCommon = script:FindFirstAncestor("SocialCommon")
+﻿local SocialCommon = script:FindFirstAncestor("SocialCommon")
 local Parent = SocialCommon.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -15,27 +12,18 @@ local ConstantsModule = require(script.Parent.Constants)
 
 local function OnStateChanged() end
 
-local Data = {
+local config = {
 	tileSize = ConstantsModule.TILE_SIZE,
 	nameTopPadding = ConstantsModule.NAME_TOP_PADDING,
 	contextualTopPadding = ConstantsModule.CONTEXTUAL_TOP_PADDING
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), ReactModule (copy), PlayerTile (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagCarouselUserTileUseProfileFrameThumbnailModule (copy), PlayerNameModule (copy), Interactable (copy), OnStateChanged (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), PlayerTile (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagCarouselUserTileUseProfileFrameThumbnailModule (copy), PlayerNameModule (copy), Interactable (copy), OnStateChanged (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local TileSize = JoinResult.tileSize
-	local RenderPlayerTileResult = if JoinResult.renderPlayerTile then JoinResult.renderPlayerTile() else ReactModule.createElement(PlayerTile, {
-		title = "",
-		Selectable = true,
-		tileSize = UDim2.fromOffset(JoinResult.tileSize, JoinResult.tileSize),
-		thumbnail = if JoinResult.headshotImageUrl then JoinResult.headshotImageUrl else GetStandardSizeAvatarHeadShotRbxthumbFunction(JoinResult.userId, FFlagCarouselUserTileUseProfileFrameThumbnailModule),
-		onActivated = JoinResult.onActivatedTile,
-		buttons = if JoinResult.renderButtons then JoinResult.renderButtons() else nil,
-		buttonRef = JoinResult.buttonRef
-	})
 	
-	local function v15() --[[ Line: 72 | Recovered 1 call inlined by the compiler ]]
+	local function _()
 		-- upvalues: JoinResult (copy)
 		return if JoinResult.renderContextualInfo then JoinResult.renderContextualInfo() else nil
 	end
@@ -53,7 +41,17 @@ return function(p1)
 			LayoutOrder = 1,
 			BackgroundTransparency = 1,
 			Size = UDim2.fromOffset(TileSize, TileSize)
-		}, { PlayerTile = RenderPlayerTileResult }),
+		}, {
+			PlayerTile = if JoinResult.renderPlayerTile then JoinResult.renderPlayerTile() else ReactModule.createElement(PlayerTile, {
+				title = "",
+				Selectable = true,
+				tileSize = UDim2.fromOffset(JoinResult.tileSize, JoinResult.tileSize),
+				thumbnail = if JoinResult.headshotImageUrl then JoinResult.headshotImageUrl else GetStandardSizeAvatarHeadShotRbxthumbFunction(JoinResult.userId, FFlagCarouselUserTileUseProfileFrameThumbnailModule),
+				onActivated = JoinResult.onActivatedTile,
+				buttons = if JoinResult.renderButtons then JoinResult.renderButtons() else nil,
+				buttonRef = JoinResult.buttonRef
+			})
+		}),
 		NameTopPadding = if JoinResult.nameTopPadding then ReactModule.createElement("Frame", {
 			LayoutOrder = 2,
 			BackgroundTransparency = 1,
@@ -90,7 +88,9 @@ return function(p1)
 				LayoutOrder = 3,
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.XY
-			}, { ContextualInfo = v15() })
+			}, {
+				ContextualInfo = if JoinResult.renderContextualInfo then JoinResult.renderContextualInfo() else nil
+			})
 		})
 	})
 end

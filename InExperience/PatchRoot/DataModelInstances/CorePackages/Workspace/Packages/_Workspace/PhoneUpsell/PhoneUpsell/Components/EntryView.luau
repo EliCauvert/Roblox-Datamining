@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
+﻿local PhoneUpsell = script:FindFirstAncestor("PhoneUpsell")
 local Parent = PhoneUpsell.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -15,7 +12,7 @@ local MergePropsModule = require(PhoneUpsell.Utils.mergeProps)
 
 local function noOp() end
 
-local Data = {
+local config = {
 	isButtonDisabled = false,
 	isExtraButtonDisabled = false,
 	onClose = noOp,
@@ -53,21 +50,21 @@ local function getButtonStackProps(Text, OnActivated, IsDisabled, Text1, OnActiv
 end
 
 return function(p1)
-	-- upvalues: MergePropsModule (copy), Data (copy), GetPartialPageModalMiddleContentWidthFunction (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), PartialPageModal (copy), getButtonStackProps (copy), NormalizeFontFaceFunction (copy)
-	local MergePropsModuleResult = MergePropsModule(Data, p1)
+	-- upvalues: MergePropsModule (copy), config (copy), GetPartialPageModalMiddleContentWidthFunction (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), PartialPageModal (copy), getButtonStackProps (copy), NormalizeFontFaceFunction (copy)
+	local MergePropsModuleResult = MergePropsModule(config, p1)
 	local PartialPageModalMiddleContentWidth = GetPartialPageModalMiddleContentWidthFunction(MergePropsModuleResult.screenSize.X)
-	local Data1 = {
+	local config1 = {
 		titleKey = MergePropsModuleResult.titleKey,
 		descriptionKey = MergePropsModuleResult.descriptionKey,
 		buttonKey = MergePropsModuleResult.buttonKey
 	}
 	
 	if MergePropsModuleResult.extraButtonKey and MergePropsModuleResult.extraButtonKey ~= "" then
-		Data1.extraButtonKey = MergePropsModuleResult.extraButtonKey
+		config1.extraButtonKey = MergePropsModuleResult.extraButtonKey
 	end
 	local UseStyleResult = UseStyleFunction()
-	local _ = UseLocalizationFunction(Data1)
-	local Config = {
+	local _ = UseLocalizationFunction(config1)
+	local config2 = {
 		titleKey = "Before you leave",
 		descriptionKey = "This experience would be even more exciting with Voice Chat turned on. Unlock now before your next session.",
 		buttonKey = "Unlock voice chat",
@@ -75,9 +72,9 @@ return function(p1)
 	}
 	
 	return ReactModule.createElement(PartialPageModal, {
-		title = Config.titleKey,
+		title = config2.titleKey,
 		screenSize = MergePropsModuleResult.screenSize,
-		buttonStackProps = getButtonStackProps(Config.buttonKey, MergePropsModuleResult.onButtonClick, MergePropsModuleResult.isButtonDisabled, Config.extraButtonKey, MergePropsModuleResult.onExtraButtonClick, MergePropsModuleResult.isExtraButtonDisabled),
+		buttonStackProps = getButtonStackProps(config2.buttonKey, MergePropsModuleResult.onButtonClick, MergePropsModuleResult.isButtonDisabled, config2.extraButtonKey, MergePropsModuleResult.onExtraButtonClick, MergePropsModuleResult.isExtraButtonDisabled),
 		onCloseClicked = MergePropsModuleResult.onClose
 	}, {
 		Middle = ReactModule.createElement("Frame", {
@@ -99,7 +96,7 @@ return function(p1)
 				BackgroundTransparency = 1,
 				TextWrapped = true,
 				RichText = true,
-				Text = Config.descriptionKey,
+				Text = config2.descriptionKey,
 				TextSize = UseStyleResult.Font.BaseSize,
 				TextColor3 = UseStyleResult.Theme.TextDefault.Color,
 				TextTransparency = UseStyleResult.Theme.TextDefault.Transparency,

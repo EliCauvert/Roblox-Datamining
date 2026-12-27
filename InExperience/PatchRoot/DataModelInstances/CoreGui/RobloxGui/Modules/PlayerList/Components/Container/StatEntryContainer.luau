@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local GameTranslatorModule = require(CoreGui:WaitForChild("RobloxGui").Modules.GameTranslator)
 local ReactModule = require(CorePackages.Packages.React)
@@ -28,7 +25,7 @@ return ReactModule.memo(function(p1)
 		end)),
 		layoutOrder = SignalsReactModule.useSignalBinding(SignalsModule.createComputed(function(p2)
 			-- upvalues: Data (copy)
-			return if Data then Data.order(p2) else math.huge
+			return if Data then Data.order(p2) else 1e999
 		end))
 	}, p1)))
 end)

@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
+﻿local CreateSignalFunction = require(script.Parent.Parent.Signals).createSignal
+local t = {}
 
-local CreateSignalFunction = require(script.Parent.Parent.Signals).createSignal
-local T = {}
-
-local function createDefaultPlayerIconInfo(CreatorId)
+local function _(CreatorId)
 	return {
 		avatarIcon = nil,
 		specialGroupIcon = nil,
@@ -12,38 +9,62 @@ local function createDefaultPlayerIconInfo(CreatorId)
 	}
 end
 
-local function getOrCreatePlayerSignal(CreatorId) --[[ Line: 33 | Recovered 3 calls inlined by the compiler ]]
-	-- upvalues: T (ref), CreateSignalFunction (copy)
-	if not T[CreatorId] then
+local _ = function(CreatorId)
+	-- upvalues: t (ref), CreateSignalFunction (copy)
+	if not t[CreatorId] then
 		local Signal, Signal2 = CreateSignalFunction({
 			avatarIcon = nil,
 			specialGroupIcon = nil,
 			isPlaceOwner = game.CreatorType == Enum.CreatorType.User and CreatorId == game.CreatorId
 		})
-		T[CreatorId] = { getter = Signal, setter = Signal2 }
+		t[CreatorId] = { getter = Signal, setter = Signal2 }
 	end
-	return T[CreatorId]
+	return t[CreatorId]
 end
 
 return {
-	getPlayerIconInfoReactive = function(p1)
-		-- upvalues: T (ref), CreateSignalFunction (copy), getOrCreatePlayerSignal (copy)
-		return getOrCreatePlayerSignal(p1).getter
+	getPlayerIconInfoReactive = function(CreatorId)
+		-- upvalues: t (ref), CreateSignalFunction (copy)
+		if not t[CreatorId] then
+			local Signal, Signal2 = CreateSignalFunction({
+				avatarIcon = nil,
+				specialGroupIcon = nil,
+				isPlaceOwner = game.CreatorType == Enum.CreatorType.User and CreatorId == game.CreatorId
+			})
+			t[CreatorId] = { getter = Signal, setter = Signal2 }
+		end
+		return t[CreatorId].getter
 	end,
-	setPlayerIconInfo = function(p1, p2)
-		-- upvalues: T (ref), CreateSignalFunction (copy), getOrCreatePlayerSignal (copy)
-		getOrCreatePlayerSignal(p1).setter(p2)
+	setPlayerIconInfo = function(CreatorId, p1)
+		-- upvalues: t (ref), CreateSignalFunction (copy)
+		if not t[CreatorId] then
+			local Signal, Signal2 = CreateSignalFunction({
+				avatarIcon = nil,
+				specialGroupIcon = nil,
+				isPlaceOwner = game.CreatorType == Enum.CreatorType.User and CreatorId == game.CreatorId
+			})
+			t[CreatorId] = { getter = Signal, setter = Signal2 }
+		end
+		t[CreatorId].setter(p1)
 	end,
-	addPlayer = function(p1)
-		-- upvalues: T (ref), CreateSignalFunction (copy), getOrCreatePlayerSignal (copy)
-		local _ = getOrCreatePlayerSignal(p1)
+	addPlayer = function(CreatorId)
+		-- upvalues: t (ref), CreateSignalFunction (copy)
+		if not t[CreatorId] then
+			local Signal, Signal2 = CreateSignalFunction({
+				avatarIcon = nil,
+				specialGroupIcon = nil,
+				isPlaceOwner = game.CreatorType == Enum.CreatorType.User and CreatorId == game.CreatorId
+			})
+			t[CreatorId] = { getter = Signal, setter = Signal2 }
+		end
+		local _ = t[CreatorId]
 	end,
 	removePlayer = function(Key)
-		-- upvalues: T (ref)
-		T[Key] = nil
+		-- upvalues: t (ref)
+		t[Key] = nil
 	end,
 	cleanUp = function()
-		-- upvalues: T (ref)
-		T = {}
+		-- upvalues: t (ref)
+		t = {}
 	end
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local ReactModule = require(Parent.React)
 local _ = require(script.Parent.AvatarMomentView)
@@ -9,7 +6,7 @@ local ConstantsModule = require(MomentsCreation.Constants)
 local UseCreationMusicSyncModule = require(MomentsCreation.Hooks.useCreationMusicSync)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 
-local function disposeMomentScene(p1)
+local function _(p1)
 	pcall(function()
 		-- upvalues: p1 (copy)
 		p1.root.Parent = nil
@@ -59,12 +56,16 @@ return function(p1)
 						Result.root.Parent = nil
 					end)
 					pcall(Result.dispose)
+					
+					return
 				else
 					UseRefResult2.current = Result
 					Result.root.Parent = Current2
 					Current1.CurrentCamera = Result.camera
 					Result.playhead.play()
 					Preview.setReadiness("Ready")
+					
+					return
 				end
 			elseif Success and Result ~= nil then
 				pcall(function()

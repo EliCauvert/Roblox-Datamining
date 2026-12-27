@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local MediaGallery = script:FindFirstAncestor("MediaGallery")
+﻿local MediaGallery = script:FindFirstAncestor("MediaGallery")
 local Parent = MediaGallery.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -15,7 +12,7 @@ local FoundationModule = require(Parent.Foundation)
 local FoundationProvider = FoundationModule.FoundationProvider
 local ColorMode = FoundationModule.Enums.ColorMode
 local Device = FoundationModule.Enums.Device
-local Data = { Light = ColorMode.Light, Dark = ColorMode.Dark }
+local config = { Light = ColorMode.Light, Dark = ColorMode.Dark }
 local NewResult = RoduxModule.Store.new(function(p1)
 	return p1
 end, {
@@ -23,7 +20,7 @@ end, {
 	TopBar = { topBarHeight = 0 },
 	GlobalGuiInset = { bottom = 0, left = 0, right = 0, top = 0 }
 }, {})
-local Methods = {
+local config1 = {
 	isFocused = function(): boolean
 		return true
 	end,
@@ -37,9 +34,9 @@ return {
 	roact = ReactModule,
 	reactRoblox = ReactRobloxModule,
 	mapStory = function(p1)
-		-- upvalues: ReactModule (copy), RoactRoduxModule (copy), NewResult (copy), RoactNavigationModule (copy), Methods (copy), FoundationProvider (copy), Data (copy), Device (copy), AppStyleProvider (copy)
+		-- upvalues: ReactModule (copy), RoactRoduxModule (copy), NewResult (copy), RoactNavigationModule (copy), config1 (copy), FoundationProvider (copy), config (copy), Device (copy), AppStyleProvider (copy)
 		return function(p2)
-			-- upvalues: ReactModule (upval), RoactRoduxModule (upval), NewResult (upval), RoactNavigationModule (upval), Methods (upval), FoundationProvider (upval), Data (upval), Device (upval), AppStyleProvider (upval), p1 (copy)
+			-- upvalues: ReactModule (upval), RoactRoduxModule (upval), NewResult (upval), RoactNavigationModule (upval), config1 (upval), FoundationProvider (upval), config (upval), Device (upval), AppStyleProvider (upval), p1 (copy)
 			return ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				AutomaticSize = Enum.AutomaticSize.Y,
@@ -52,9 +49,9 @@ return {
 					PaddingRight = UDim.new(0, 10)
 				}),
 				StoreProvider = ReactModule.createElement(RoactRoduxModule.StoreProvider, { store = NewResult }, {
-					NavigationContext = ReactModule.createElement(RoactNavigationModule.Context.Provider, { value = Methods }, {
+					NavigationContext = ReactModule.createElement(RoactNavigationModule.Context.Provider, { value = config1 }, {
 						FoundationContext = ReactModule.createElement(FoundationProvider, {
-							colorMode = Data[p2.theme],
+							colorMode = config[p2.theme],
 							device = Device[p2.platform],
 							preferences = p2.settings,
 							scale = p2.settings and p2.settings.scale

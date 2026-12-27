@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local CryoModule = require(Parent.Cryo)
@@ -58,6 +55,8 @@ return function(p1)
 		if UseMemoResult then
 			SduiSharedUtilitiesModule.getSduiApiStore().fetchIfNeeded(UseMemoResult, UseRefResult.current)
 			UseRefResult.current = true
+			
+			return
 		end
 	end, { UseMemoResult })
 	ReactModule.useEffect(function()

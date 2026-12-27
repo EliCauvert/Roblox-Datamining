@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local ContextActionService = game:GetService("ContextActionService")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
 local GuiService = game:GetService("GuiService")
@@ -34,7 +31,7 @@ local RenderWithCoreScriptsStyleProviderModule = require(RobloxGui.Modules.Commo
 local v1 = nil
 local ConstantsModule = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
 local GetFIntEducationalPopupDisplayMaxCountModule = require(RobloxGui.Modules.Flags.GetFIntEducationalPopupDisplayMaxCount)
-local function Initialize()
+v1 = (function()
 	-- upvalues: RobloxGui (copy), GuiService (copy), SendAnalyticsModule (copy), RunService (copy), GetDefaultQualityLevelFunction (copy), NotificationTypeList (copy), LinkingProtocol (copy), DeepLinkSource (copy), v1 (ref), UserLocalStoreModule (copy), GetFIntEducationalPopupDisplayMaxCountModule (copy), Localization (copy), LocalizationService (copy), RoactModule (copy), EducationalModal (copy), Images (copy), CoreGui (copy), FFlagSurvBloxEventTypeEnabled (copy), SurveyEventPublisherModule (copy), WebViewEventTypeModule (copy), Players (copy), MessageBus (copy), ConstantsModule (copy), RenderWithCoreScriptsStyleProviderModule (copy)
 	local NewPage = require(RobloxGui.Modules.Settings.SettingsPageFactory):CreateNewPage()
 	
@@ -92,7 +89,7 @@ local function Initialize()
 	function NewPage.DontShowAgain()
 		-- upvalues: UserLocalStoreModule (upval)
 		local NewUserLocalStore = UserLocalStoreModule.new()
-		NewUserLocalStore:SetItem("NativeCloseLuaPromptDisplayCount", (tostring(math.huge)))
+		NewUserLocalStore:SetItem("NativeCloseLuaPromptDisplayCount", (tostring(1e999)))
 		NewUserLocalStore:Flush()
 	end
 	
@@ -122,7 +119,7 @@ local function Initialize()
 	local function ExitModal()
 		-- upvalues: NewLocalization (copy), LocalizationService (upval), RoactModule (upval), EducationalModal (upval), Images (upval), CoreGui (upval), NewPage (copy), FFlagSurvBloxEventTypeEnabled (upval), SurveyEventPublisherModule (upval), WebViewEventTypeModule (upval), Players (upval), MessageBus (upval), ConstantsModule (upval), RenderWithCoreScriptsStyleProviderModule (upval)
 		NewLocalization:SetLocale(LocalizationService.RobloxLocaleId)
-		local Data = {
+		local config = {
 			title = NewLocalization:Format("CoreScripts.InGameMenu.ExitModal.Title"),
 			subtitle = NewLocalization:Format("CoreScripts.InGameMenu.ExitModal.Subtitle"),
 			bodyTextOpenMenu = NewLocalization:Format("CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu"),
@@ -136,19 +133,19 @@ local function Initialize()
 			RoactModule.createElement(EducationalModal, {
 				hasDoNotShow = true,
 				bodyContents = {
-					{ isSystemMenuIcon = true, text = Data.bodyTextOpenMenu },
+					{ isSystemMenuIcon = true, text = config.bodyTextOpenMenu },
 					{
 						icon = Images["icons/menu/home_off"],
-						text = Data.bodyTextClickHome
+						text = config.bodyTextClickHome
 					}
 				},
-				cancelText = Data.actionExit,
-				confirmText = Data.actionHome,
-				doNotShowText = Data.optionDontShow,
+				cancelText = config.actionExit,
+				confirmText = config.actionHome,
+				doNotShowText = config.optionDontShow,
 				titleBackgroundImageProps = {
 					image = "rbxasset://textures/ui/LuaApp/graphic/Auth/GridBackground_05202026.jpg",
 					imageHeight = 200,
-					text = "<font face=\"GothamBlack\" size=\"42\">" .. Data.title .. "</font><font size=\"4\"><br /></font><br />" .. Data.subtitle
+					text = "<font face=\"GothamBlack\" size=\"42\">" .. config.title .. "</font><font size=\"4\"><br /></font><br />" .. config.subtitle
 				},
 				screenSize = CoreGui.RobloxGui.AbsoluteSize,
 				onDismiss = function()
@@ -171,6 +168,8 @@ local function Initialize()
 					
 					if FFlagSurvBloxEventTypeEnabled then
 						SurveyEventPublisherModule.publishSurveyEvent(WebViewEventTypeModule.LeaveButtonClick)
+						
+						return
 					else
 						MessageBus.publish(ConstantsModule.OnSurveyEventDescriptor, {
 							eventType = ConstantsModule.SurveyEventType,
@@ -183,9 +182,7 @@ local function Initialize()
 		})
 	end
 	
-	local MountFunction = RoactModule.mount
-	local ExitModalResult = ExitModal()
-	local ExitModal1 = MountFunction(ExitModalResult, NewPage.Page, "ExitModal")
+	local ExitModal1 = RoactModule.mount(ExitModal(), NewPage.Page, "ExitModal")
 	local Flag = false
 	
 	local function Callback()
@@ -204,9 +201,7 @@ local function Initialize()
 	CoreGui.RobloxGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(Callback)
 	
 	return NewPage
-end
-
-v1 = Initialize()
+end)()
 v1.Displayed.Event:connect(function()
 	-- upvalues: v1 (ref), GetFFlagGateEducationalPopupVisibilityViaGUACFunction (copy), InExperienceCapabilities (copy), ContextActionService (copy), IsSideSheetEnabledModule (copy), ToggleSideSheet (ref)
 	if not v1.ShouldShow() or GetFFlagGateEducationalPopupVisibilityViaGUACFunction() and not InExperienceCapabilities.canViewEducationalPopup then

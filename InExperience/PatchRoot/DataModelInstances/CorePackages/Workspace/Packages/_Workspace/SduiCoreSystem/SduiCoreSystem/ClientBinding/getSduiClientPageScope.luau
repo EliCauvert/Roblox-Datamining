@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+﻿local SignalsModule = require(script:FindFirstAncestor("SduiCoreSystem").Parent.Signals)
+local self = setmetatable({}, { __mode = "v" })
 
-local SignalsModule = require(script:FindFirstAncestor("SduiCoreSystem").Parent.Signals)
-local Meta = setmetatable({}, { __mode = "v" })
-
-local function ensureFieldSignal(p1, Key) --[[ Line: 17 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1, Key)
 	-- upvalues: SignalsModule (copy)
 	local v1 = p1[Key]
 	
@@ -12,40 +9,70 @@ local function ensureFieldSignal(p1, Key) --[[ Line: 17 | Recovered 3 calls inli
 		return v1
 	else
 		local Signal, Signal2 = SignalsModule.createSignal(nil)
-		local Data = { get = Signal, set = Signal2 }
-		p1[Key] = Data
+		local config = { get = Signal, set = Signal2 }
+		p1[Key] = config
 		
-		return Data
+		return config
 	end
 end
 
 return function(Key)
-	-- upvalues: Meta (copy), SignalsModule (copy), ensureFieldSignal (copy)
-	local Entry = Meta[Key]
+	-- upvalues: self (copy), SignalsModule (copy)
+	local SelfEntry = self[Key]
 	
-	if Entry then
-		return Entry
+	if SelfEntry then
+		return SelfEntry
 	else
-		local T = {}
-		local Methods = {
-			get = function(p1)
-				-- upvalues: T (copy), SignalsModule (upval), ensureFieldSignal (upval)
-				local EnsureFieldSignalResult = ensureFieldSignal(T, p1)
-				return EnsureFieldSignalResult.get(false)
+		local t = {}
+		local config = {
+			get = function(Key)
+				-- upvalues: t (copy), SignalsModule (upval)
+				local Entry = t[Key]
+				local Entry1 = nil
+				
+				if Entry then
+					Entry1 = Entry
+				else
+					local Signal, Signal2 = SignalsModule.createSignal(nil)
+					local config = { get = Signal, set = Signal2 }
+					t[Key] = config
+					Entry1 = config
+				end
+				return Entry1.get(false)
 			end,
-			set = function(p1, p2)
-				-- upvalues: T (copy), SignalsModule (upval), ensureFieldSignal (upval)
-				local EnsureFieldSignalResult = ensureFieldSignal(T, p1)
-				EnsureFieldSignalResult.set(p2)
+			set = function(Key, p1)
+				-- upvalues: t (copy), SignalsModule (upval)
+				local Entry = t[Key]
+				local Entry1 = nil
+				
+				if Entry then
+					Entry1 = Entry
+				else
+					local Signal, Signal2 = SignalsModule.createSignal(nil)
+					local config = { get = Signal, set = Signal2 }
+					t[Key] = config
+					Entry1 = config
+				end
+				Entry1.set(p1)
 			end,
-			getSignal = function(p1)
-				-- upvalues: T (copy), SignalsModule (upval), ensureFieldSignal (upval)
-				local EnsureFieldSignalResult = ensureFieldSignal(T, p1)
-				return EnsureFieldSignalResult.get
+			getSignal = function(Key)
+				-- upvalues: t (copy), SignalsModule (upval)
+				local Entry = t[Key]
+				local Entry1 = nil
+				
+				if Entry then
+					Entry1 = Entry
+				else
+					local Signal, Signal2 = SignalsModule.createSignal(nil)
+					local config = { get = Signal, set = Signal2 }
+					t[Key] = config
+					Entry1 = config
+				end
+				return Entry1.get
 			end
 		}
-		Meta[Key] = Methods
+		self[Key] = config
 		
-		return Methods
+		return config
 	end
 end

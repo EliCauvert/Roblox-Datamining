@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local MessageBus = require(Parent.MessageBus).MessageBus
 local TModule = require(Parent.t)
 local _ = require(script.Parent.SystemInfoProtocolTypes)
-local Module = {
+local SystemInfoProtocolModule = {
 	GET_SYSTEM_INFO_DESCRIPTOR = {
 		fid = MessageBus.getMessageId("SystemInfo", "getSystemInfo"),
 		validateParams = TModule.table
@@ -31,32 +28,40 @@ local Module = {
 		THERMAL_STATUS = "thermalStatus"
 	}
 }
-Module.ALL_INFO_NAMES = {
-	Module.InfoNames.MANUFACTURER, Module.InfoNames.DEVICE_NAME,
-	Module.InfoNames.MAX_MEMORY, Module.InfoNames.MAX_RESOLUTION,
-	Module.InfoNames.BASE_OS, Module.InfoNames.SYSTEM_VERSION,
-	Module.InfoNames.APP_VERSION, Module.InfoNames.CPU_MAKE,
-	Module.InfoNames.IS_64BIT, Module.InfoNames.CPU_LOGICAL_COUNT,
-	Module.InfoNames.CPU_CORE_COUNT, Module.InfoNames.CPU_PHYS_COUNT,
-	Module.InfoNames.CPU_SPEED, Module.InfoNames.GPU, Module.InfoNames.AVAIL_RAM,
-	Module.InfoNames.NETWORK_TYPE
+SystemInfoProtocolModule.ALL_INFO_NAMES = {
+	SystemInfoProtocolModule.InfoNames.MANUFACTURER,
+	SystemInfoProtocolModule.InfoNames.DEVICE_NAME,
+	SystemInfoProtocolModule.InfoNames.MAX_MEMORY,
+	SystemInfoProtocolModule.InfoNames.MAX_RESOLUTION,
+	SystemInfoProtocolModule.InfoNames.BASE_OS,
+	SystemInfoProtocolModule.InfoNames.SYSTEM_VERSION,
+	SystemInfoProtocolModule.InfoNames.APP_VERSION,
+	SystemInfoProtocolModule.InfoNames.CPU_MAKE,
+	SystemInfoProtocolModule.InfoNames.IS_64BIT,
+	SystemInfoProtocolModule.InfoNames.CPU_LOGICAL_COUNT,
+	SystemInfoProtocolModule.InfoNames.CPU_CORE_COUNT,
+	SystemInfoProtocolModule.InfoNames.CPU_PHYS_COUNT,
+	SystemInfoProtocolModule.InfoNames.CPU_SPEED,
+	SystemInfoProtocolModule.InfoNames.GPU,
+	SystemInfoProtocolModule.InfoNames.AVAIL_RAM,
+	SystemInfoProtocolModule.InfoNames.NETWORK_TYPE
 }
 
 if game:GetEngineFeature("NewSystemInfoFeaturesEnabled") then
-	table.insert(Module.ALL_INFO_NAMES, Module.InfoNames.BATTERY_LEVEL)
-	table.insert(Module.ALL_INFO_NAMES, Module.InfoNames.THERMAL_STATUS)
+	table.insert(SystemInfoProtocolModule.ALL_INFO_NAMES, SystemInfoProtocolModule.InfoNames.BATTERY_LEVEL)
+	table.insert(SystemInfoProtocolModule.ALL_INFO_NAMES, SystemInfoProtocolModule.InfoNames.THERMAL_STATUS)
 end
-Module.__index = Module
+SystemInfoProtocolModule.__index = SystemInfoProtocolModule
 
-function Module.new(p1)
-	-- upvalues: MessageBus (copy), Module (copy)
-	return (setmetatable({ messageBus = p1 or MessageBus }, Module))
+function SystemInfoProtocolModule.new(p1)
+	-- upvalues: MessageBus (copy), SystemInfoProtocolModule (copy)
+	return (setmetatable({ messageBus = p1 or MessageBus }, SystemInfoProtocolModule))
 end
 
-function Module:getSystemInfo(p1)
+function SystemInfoProtocolModule:getSystemInfo(p1)
 	return self.messageBus.call(self.GET_SYSTEM_INFO_DESCRIPTOR, p1)
 end
 
-Module.default = Module.new()
+SystemInfoProtocolModule.default = SystemInfoProtocolModule.new()
 
-return Module
+return SystemInfoProtocolModule

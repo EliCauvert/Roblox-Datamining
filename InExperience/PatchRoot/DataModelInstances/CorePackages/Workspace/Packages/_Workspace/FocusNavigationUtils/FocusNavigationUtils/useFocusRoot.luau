@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
+﻿local FocusNavigationUtils = script:FindFirstAncestor("FocusNavigationUtils")
 local Parent = FocusNavigationUtils.Parent
 local GuiService = game:GetService("GuiService")
 local ReactModule = require(Parent.React)
@@ -11,15 +8,14 @@ local UseFocusNavigableSurfaceRegistryConnectionModule = require(FocusNavigation
 local UseAutoFocusModule = require(FocusNavigationUtils.useAutoFocus)
 local UseDescendantHasFocusModule = require(FocusNavigationUtils.useDescendantHasFocus)
 local UseLastInputModeModule = require(FocusNavigationUtils.useLastInputMode)
-local T = {}
+local t = {}
 
 return function(p1)
-	-- upvalues: ReactModule (copy), T (copy), ReactFocusNavigationModule (copy), UseFocusNavigableSurfaceRegistryConnectionModule (copy), UseDescendantHasFocusModule (copy), UseAutoFocusModule (copy), UseLastInputModeModule (copy), GuiService (copy)
+	-- upvalues: ReactModule (copy), t (copy), ReactFocusNavigationModule (copy), UseFocusNavigableSurfaceRegistryConnectionModule (copy), UseDescendantHasFocusModule (copy), UseAutoFocusModule (copy), UseLastInputModeModule (copy), GuiService (copy)
 	local UseStateResult = nil
 	local UseStateResult2
 	UseStateResult, UseStateResult2 = ReactModule.useState(nil)
-	local UseEventMapResult = ReactFocusNavigationModule.useEventMap(p1.eventMap or T, UseStateResult2)
-	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(p1.eventHandlers or T, UseEventMapResult)
+	local UseEventHandlerMapResult = ReactFocusNavigationModule.useEventHandlerMap(p1.eventHandlers or t, (ReactFocusNavigationModule.useEventMap(p1.eventMap or t, UseStateResult2)))
 	local NoIsFocusable = p1.isFocusable == nil or p1.isFocusable
 	local NoShouldRestoreFocus = p1.shouldRestoreFocus == nil or p1.shouldRestoreFocus
 	local UseMostRecentFocusBehaviorResult = ReactFocusNavigationModule.useMostRecentFocusBehavior(UseEventHandlerMapResult)

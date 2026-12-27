@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
 local CardDensityModule = require(Foundation.Enums.CardDensity)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
@@ -13,10 +10,10 @@ local function variantsFactory(p1)
 	-- upvalues: CardDensityModule (copy)
 	local BodySmall = p1.Typography.BodySmall
 	
-	local function descriptionSizeConstraint(Scale)
+	local function _(p2)
 		-- upvalues: BodySmall (copy)
 		return {
-			MaxSize = Vector2.new(math.huge, BodySmall.FontSize * BodySmall.LineHeight * Scale)
+			MaxSize = Vector2.new(1e999, BodySmall.FontSize * BodySmall.LineHeight * p2)
 		}
 	end
 	
@@ -35,14 +32,14 @@ local function variantsFactory(p1)
 			[CardDensityModule.Compact] = {
 				description = {
 					sizeConstraint = {
-						MaxSize = Vector2.new(math.huge, BodySmall.FontSize * BodySmall.LineHeight * 1)
+						MaxSize = Vector2.new(1e999, BodySmall.FontSize * BodySmall.LineHeight * 1)
 					}
 				}
 			},
 			[CardDensityModule.Default] = {
 				description = {
 					sizeConstraint = {
-						MaxSize = Vector2.new(math.huge, BodySmall.FontSize * BodySmall.LineHeight * 2)
+						MaxSize = Vector2.new(1e999, BodySmall.FontSize * BodySmall.LineHeight * 2)
 					}
 				}
 			}

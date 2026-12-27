@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 
 return function(p1, p2): number
 	-- upvalues: Players (copy)
@@ -16,8 +13,8 @@ return function(p1, p2): number
 	local Position = Player.Character.PrimaryPart.Position
 	local Count = 0
 	
-	for Participant in pairs(p1.participants) do
-		local Number: number? = tonumber(Participant)
+	for participant in pairs(p1.participants) do
+		local Number: number? = tonumber(participant)
 		
 		if Number and Number ~= Player.UserId then
 			local Player1 = Players:GetPlayerByUserId(Number)

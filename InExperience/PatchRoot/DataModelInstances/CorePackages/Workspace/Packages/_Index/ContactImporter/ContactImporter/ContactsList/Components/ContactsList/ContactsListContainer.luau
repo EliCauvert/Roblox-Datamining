@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local Roact = DependenciesModule.Roact
 local RoactRodux = DependenciesModule.RoactRodux
@@ -42,13 +39,9 @@ function ContactsListContainer.init(p1)
 		showMatchedContacts = false
 	}
 	
-	function p1.getPropOrParam(OpenAmpUpsell)
+	function p1.getPropOrParam(OPENAMPUPSELL)
 		-- upvalues: p1 (copy), GetDeepValueFunction (upval)
-		if p1.props.navigation and p1.props.navigation.getParam(OpenAmpUpsell) or p1.props.navigation then
-			return p1.props.navigation.getParam(OpenAmpUpsell)
-		else
-			return GetDeepValueFunction(p1.props, OpenAmpUpsell)
-		end
+		return if p1.props.navigation and p1.props.navigation.getParam(OPENAMPUPSELL) or p1.props.navigation then p1.props.navigation.getParam(OPENAMPUPSELL) else GetDeepValueFunction(p1.props, OPENAMPUPSELL)
 	end
 	
 	p1.contactsCount = nil
@@ -58,7 +51,7 @@ function ContactsListContainer.init(p1)
 	p1.startTime = os.clock()
 	p1.ampApiProvider = if p1.props.ampApiProvider == nil then AmpApiProvider else p1.props.ampApiProvider
 	
-	local function makeErrorFunction(FailedStep)
+	local function _(FailedStep)
 		-- upvalues: Promise (upval), p1 (copy)
 		return function(p2)
 			-- upvalues: Promise (upval), p1 (upval), FailedStep (copy)
@@ -74,14 +67,14 @@ function ContactsListContainer.init(p1)
 		end
 	end
 	
-	local function v26(p2): number --[[ Line: 125 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(p2): number
 		-- upvalues: GetDeepValueFunction (upval)
 		local ResponseBodyUserContactsEntities = GetDeepValueFunction(p2 or {}, "responseBody.userContactsEntities")
 		
 		return if ResponseBodyUserContactsEntities then #ResponseBodyUserContactsEntities else 0
 	end
 	
-	local function _()
+	local _ = function()
 		-- upvalues: p1 (copy)
 		if p1.props.navigation then
 			p1.props.navigation.pop()
@@ -124,11 +117,7 @@ function ContactsListContainer.init(p1)
 		
 		return Props.contactsProtocol:supportsContacts():andThen(function(Result)
 			-- upvalues: Promise (upval), Props (copy)
-			if Result then
-				return Props.contactsProtocol:getContacts()
-			else
-				return Promise.reject()
-			end
+			return if Result then Props.contactsProtocol:getContacts() else Promise.reject()
 		end):catch(function()
 			-- upvalues: Promise (upval)
 			return Promise.reject()
@@ -149,8 +138,8 @@ function ContactsListContainer.init(p1)
 		local NumTotalNumbersOnDevice = 0
 		local NumContactsWithMultipleNumbers = 0
 		
-		for _, Contact in ipairs(Result.contacts) do
-			local CountPhonenumber = #Contact.phonenumber
+		for _, contact in ipairs(Result.contacts) do
+			local CountPhonenumber = #contact.phonenumber
 			
 			if CountPhonenumber > 1 then
 				NumContactsWithMultipleNumbers += 1
@@ -168,53 +157,42 @@ function ContactsListContainer.init(p1)
 		Result.source = UploadContactsSourcesModule.CI
 		local Props = p1.props
 		
-		if #Result.contacts == 0 or #Result.contacts < GetFIntContactImporterUploadContactsMinModule() then
-			return Promise.resolve({ shouldFindContacts = false })
-		else
-			return Props.uploadContacts(Result):andThen(function()
-				-- upvalues: Promise (upval)
-				return Promise.resolve({ shouldFindContacts = true })
-			end, function()
-				-- upvalues: p1 (upval), EventNames (upval), Promise (upval)
-				p1.fireAnalyticsEvent(EventNames.FailedUploadContactsFromDevice, { failedStep = EventNames.FailedUploadContactsFromDevice })
-				p1.fireContactImportingTimeEvent({
-					isSuccessfulUpload = false,
-					failedStep = EventNames.FailedUploadContactsFromDevice
-				})
-				
-				return Promise.resolve({ shouldFindContacts = true })
-			end)
-		end
+		return if #Result.contacts == 0 or #Result.contacts < GetFIntContactImporterUploadContactsMinModule() then Promise.resolve({ shouldFindContacts = false }) else Props.uploadContacts(Result):andThen(function()
+			-- upvalues: Promise (upval)
+			return Promise.resolve({ shouldFindContacts = true })
+		end, function()
+			-- upvalues: p1 (upval), EventNames (upval), Promise (upval)
+			p1.fireAnalyticsEvent(EventNames.FailedUploadContactsFromDevice, { failedStep = EventNames.FailedUploadContactsFromDevice })
+			p1.fireContactImportingTimeEvent({
+				isSuccessfulUpload = false,
+				failedStep = EventNames.FailedUploadContactsFromDevice
+			})
+			
+			return Promise.resolve({ shouldFindContacts = true })
+		end)
 	end
 	
 	function p1.findContacts(Result)
 		-- upvalues: p1 (copy), Promise (upval)
 		local Props = p1.props
 		
-		if Result.shouldFindContacts then
-			return Props.findContacts()
-		else
-			return Promise.resolve()
-		end
+		return if Result.shouldFindContacts then Props.findContacts() else Promise.resolve()
 	end
 	
 	function p1.getContactEntities(Result)
 		-- upvalues: p1 (copy), Promise (upval)
 		local Props = p1.props
 		
-		if Result then
-			return Props.getContactEntities(Result)
-		else
-			return Promise.resolve()
-		end
+		return if Result then Props.getContactEntities(Result) else Promise.resolve()
 	end
 	
 	function p1.fireHasLoaded(Result)
-		-- upvalues: GetDeepValueFunction (upval), p1 (copy), EventNames (upval), FieldNames (upval), Promise (upval), v26 (copy)
-		local NummatchedContacts: number = v26(Result)
+		-- upvalues: GetDeepValueFunction (upval), p1 (copy), EventNames (upval), FieldNames (upval), Promise (upval)
+		local ResponseBodyUserContactsEntities = GetDeepValueFunction(Result or {}, "responseBody.userContactsEntities")
+		local CountResponseBodyUserContactsEntities: number = if ResponseBodyUserContactsEntities then #ResponseBodyUserContactsEntities else 0
 		p1.fireAnalyticsEvent(EventNames.ContactsListLoaded, {
 			[FieldNames.NumTotalContactsImported] = p1.contactsCount,
-			[FieldNames.NumMatchedContacts] = NummatchedContacts,
+			[FieldNames.NumMatchedContacts] = CountResponseBodyUserContactsEntities,
 			[FieldNames.NumMaxContacts] = true,
 			[FieldNames.NumMinContacts] = true,
 			[FieldNames.NumTotalContactsOnDevice] = p1.numTotalContactsOnDevice
@@ -222,7 +200,7 @@ function ContactsListContainer.init(p1)
 		p1:setState({ isFetching = false })
 		p1.fireContactImportingTimeEvent({
 			isSuccessfulUpload = true,
-			nummatchedContacts = NummatchedContacts
+			nummatchedContacts = CountResponseBodyUserContactsEntities
 		})
 		
 		return Promise.resolve()
@@ -366,7 +344,7 @@ function ContactsListContainer.init(p1)
 		local PropOrParam = p1.getPropOrParam(ConstantsModule.OPEN_AMP_UPSELL)
 		p1.openAmpUpsell = if PropOrParam then function()
 			-- upvalues: AccessResponseEnum (upval), p1 (upval), GetFFlagFindFriendsClickedEventEnabledModule (upval), EventNames (upval), PropOrParam (copy), ConstantsModule (upval)
-			local function v52(Granted, _)
+			local function v53(Granted, _)
 				-- upvalues: AccessResponseEnum (upval), p1 (upval)
 				if Granted == AccessResponseEnum.Granted then
 					p1.getContacts()
@@ -377,7 +355,7 @@ function ContactsListContainer.init(p1)
 			if GetFFlagFindFriendsClickedEventEnabledModule() then
 				p1.fireAnalyticsEvent(EventNames.FindFriendsButtonClicked)
 			end
-			PropOrParam(ConstantsModule.SHOW_MATCHED_CONTACTS, v52)
+			PropOrParam(ConstantsModule.SHOW_MATCHED_CONTACTS, v53)
 		end else Dash.noop
 	end
 end

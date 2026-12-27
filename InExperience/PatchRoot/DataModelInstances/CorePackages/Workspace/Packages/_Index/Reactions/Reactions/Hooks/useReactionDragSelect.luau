@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Reactions = script:FindFirstAncestor("Reactions")
+﻿local Reactions = script:FindFirstAncestor("Reactions")
 local ReactModule = require(Reactions.Parent.React)
 local _ = require(Reactions.Enums.ReactionType)
 local PlayReactionHoverHapticModule = require(Reactions.Utils.playReactionHoverHaptic)
 local ToGuiSpaceModule = require(Reactions.Utils.toGuiSpace)
 
-local function containsPoint(Frame: Frame, Vector): boolean
+local function _(Frame: Frame, Vector): boolean
 	local AbsolutePosition = Frame.AbsolutePosition
 	local NewAbsolutePosition = AbsolutePosition + Frame.AbsoluteSize
 	

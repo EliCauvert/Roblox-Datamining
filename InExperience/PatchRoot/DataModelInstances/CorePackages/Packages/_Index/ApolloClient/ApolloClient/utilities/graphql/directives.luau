@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Array = require(Parent1.LuauPolyfill).Array
 local VisitFunction = require(Parent1.GraphQL).visit
@@ -12,24 +9,20 @@ local function shouldInclude(p1, p2)
 	-- upvalues: Array (copy), Callback (ref), InvariantFunction (copy)
 	local Directives = p1.directives
 	
-	if Directives and #Directives ~= 0 then
-		return Array.every(Callback(Directives), function(p3)
-			-- upvalues: p2 (copy), InvariantFunction (upval)
-			local Directive = p3.directive
-			local IfArgument = p3.ifArgument
-			local v1 = nil
-			
-			if IfArgument.value.kind == "Variable" then
-				v1 = p2 ~= nil and p2[IfArgument.value.name.value]
-				InvariantFunction(v1 ~= nil, ("Invalid variable referenced in @%s directive."):format(Directive.name.value))
-			else
-				v1 = IfArgument.value.value
-			end
-			return if Directive.name.value == "skip" then not v1 else v1
-		end)
-	else
-		return true
-	end
+	return not Directives or #Directives == 0 or Array.every(Callback(Directives), function(p3)
+		-- upvalues: p2 (copy), InvariantFunction (upval)
+		local Directive = p3.directive
+		local IfArgument = p3.ifArgument
+		local v1 = nil
+		
+		if IfArgument.value.kind == "Variable" then
+			v1 = p2 ~= nil and p2[IfArgument.value.name.value]
+			InvariantFunction(v1 ~= nil, ("Invalid variable referenced in @%s directive."):format(Directive.name.value))
+		else
+			v1 = IfArgument.value.value
+		end
+		return if Directive.name.value == "skip" then not v1 else v1
+	end)
 end
 
 local function getDirectiveNames(p1)
@@ -45,7 +38,7 @@ local function getDirectiveNames(p1)
 	return List
 end
 
-local function isInclusionDirective(p1): boolean
+local function _(p1): boolean
 	local Value = p1.name.value
 	
 	return Value == "skip" or Value == "include"
@@ -98,17 +91,17 @@ return {
 		local SomeResult = false
 		
 		if p1 ~= nil then
-			local List = { "client" }
+			local list = { "client" }
 			SomeResult = Array.some(getDirectiveNames(p1), function(p2): boolean
-				-- upvalues: Array (upval), List (copy)
-				return Array.indexOf(List, p2) > -1
+				-- upvalues: Array (upval), list (copy)
+				return Array.indexOf(list, p2) > -1
 			end)
 			
 			if SomeResult then
-				local List1 = { "export" }
+				local list1 = { "export" }
 				SomeResult = Array.some(getDirectiveNames(p1), function(p2): boolean
-					-- upvalues: Array (upval), List1 (copy)
-					return Array.indexOf(List1, p2) > -1
+					-- upvalues: Array (upval), list1 (copy)
+					return Array.indexOf(list1, p2) > -1
 				end)
 			end
 		end

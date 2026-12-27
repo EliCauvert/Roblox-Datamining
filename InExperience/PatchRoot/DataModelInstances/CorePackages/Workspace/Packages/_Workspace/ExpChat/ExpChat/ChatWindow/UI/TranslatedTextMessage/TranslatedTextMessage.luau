@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 26.5ms ]]
-
-local IXPService = game:GetService("IXPService")
+﻿local IXPService = game:GetService("IXPService")
 local TextChatService = game:GetService("TextChatService")
 local Players = game:GetService("Players")
 local ExpChat = script:FindFirstAncestor("ExpChat")
@@ -112,19 +109,18 @@ function getMessageText(p1, p2, p3)
 	return (if p2 == nil or p2 == "" then p3 elseif p1 then p2 else p3) or ""
 end
 
-local function calculateTransparency(Transparency: number, Alpha): number --[[ Line: 134 | Recovered 3 calls inlined by the compiler ]]
-	return Transparency + Alpha * (1 - Transparency)
+local function _(p1: number, p2): number
+	return p1 + p2 * (1 - p1)
 end
 
-local function setTransparency(p1, p2)
-	-- upvalues: calculateTransparency (copy)
+local _ = function(p1, p2)
 	return p2:map(function(p3): number
-		-- upvalues: p1 (copy), calculateTransparency (upval)
-		return if p1 == nil then 1 else calculateTransparency(p1, p3)
+		-- upvalues: p1 (copy)
+		return if p1 == nil then 1 else p1 + p3 * (1 - p1)
 	end)
 end
 
-local function useARButtonRightPadding() --[[ Line: 144 | Recovered 2 calls inlined by the compiler ]]
+local _ = function()
 	-- upvalues: FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), FIntExpChatVisibleARButtonPaddingModule (copy), FIntExpChatDefaultARButtonPaddingModule (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), ShowChatEnabledUIModule (copy), IsChatRegionLockedModule (copy)
 	if FFlagExpChatPresetChatEnabled and FFlagExpChatTopBannerForPresetChatAccessModule then
 		return if UseIsARButtonVisibleModule() then FIntExpChatVisibleARButtonPaddingModule else FIntExpChatDefaultARButtonPaddingModule
@@ -136,32 +132,27 @@ local function useARButtonRightPadding() --[[ Line: 144 | Recovered 2 calls inli
 end
 
 local function appendTrustedIndicator(Text: string, TrustedLabelText, p1, TextSize: number, UseTokensResult): string
-	-- upvalues: calculateTransparency (copy)
 	local Transparency: number = UseTokensResult.Color.Shift.Shift_300.Transparency
 	local Transparency1: number = UseTokensResult.Color.Content.Emphasis.Transparency
-	local MarkName: string = `{`{`{`{`<mark color='#{UseTokensResult.Color.Shift.Shift_300.Color3:ToHex()}' transparency='{calculateTransparency(Transparency, p12)}'>`}<font transparency='1' weight='{600}' size='{TextSize - 4}'><stroke transparency='1'>_`}<font color='#{UseTokensResult.Color.Content.Emphasis.Color3:ToHex()}' transparency='{calculateTransparency(Transparency1, p12)}'>{TrustedLabelText}</font>`}_</stroke></font>`}</mark>`
+	local MarkName: string = `{`{`{`{`<mark color='#{UseTokensResult.Color.Shift.Shift_300.Color3:ToHex()}' transparency='{Transparency + p12 * (1 - Transparency)}'>`}<font transparency='1' weight='{600}' size='{TextSize - 4}'><stroke transparency='1'>_`}<font color='#{UseTokensResult.Color.Content.Emphasis.Color3:ToHex()}' transparency='{Transparency1 + p12 * (1 - Transparency1)}'>{TrustedLabelText}</font>`}_</stroke></font>`}</mark>`
 	
-	if string.find(Text, ":([%S:]-)$") then
-		return string.gsub(Text, ":([%S:]-)$", ` {MarkName} :%1`)
-	else
-		return `{Text} {MarkName}`
-	end
+	return if string.find(Text, ":([%S:]-)$") then string.gsub(Text, ":([%S:]-)$", ` {MarkName} :%1`) else `{Text} {MarkName}`
 end
 
 local GetResult = DataHydrationModule.TrustedConnections.TrustedConnectionsStore.get()
 
-local function applyStyleToText(p1, p2, p3, p4)
+local _ = function(p1, p2, p3, p4)
 	-- upvalues: TextChatMessageChatActionTypeModule (copy), SummaryMessageRichTextModule (copy)
-	local p5 = p2 or ""
+	local P16 = p2 or ""
 	
 	if p3.chatActionType == TextChatMessageChatActionTypeModule.Summary then
-		p5 = SummaryMessageRichTextModule.wrapInSummaryMutedStyle(SummaryMessageRichTextModule.getSummaryIconPrefix(p4) .. " " .. p5, p1.Color.Content.Muted.Color3:ToHex(), p4)
+		P16 = SummaryMessageRichTextModule.wrapInSummaryMutedStyle(SummaryMessageRichTextModule.getSummaryIconPrefix(p4) .. " " .. P16, p1.Color.Content.Muted.Color3:ToHex(), p4)
 	end
-	return p5
+	return P16
 end
 
 local function v80(Frame)
-	-- upvalues: FFlagDebugMessageProfilingModule (copy), ReactModule (copy), ExpChatPerfTracker (copy), LocalizationModule (copy), FFlagExpChatGlobalTabDefaultModule (copy), FFlagExpChatRewriteInlineModule (copy), FStringInExpChatRewriteLabelKeyModule (copy), FoundationModule (copy), GetMessageSettingsModule (copy), IsChatWindowEnlargeEnabledModule (copy), GetMessageEffectsModule (copy), ApplyChatWindowMessageEffectsModule (copy), FFlagExpChatUnconditionalCombinedNameHookModule (copy), v73 (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), IsExperienceChatUserProfileApiEnabledModule (copy), GetFFlagExpChatExcludeFOMORendersModule (copy), SignalsModule (copy), Players (copy), GetResult (copy), SignalsReactModule (copy), EngineFeatureExpChatGlobalChatEngineTelemetryEnabledModule (copy), FFlagExpChatUseChannelTabsStore (copy), UseStoreFunction (copy), GetFFlagExpChatUseUpdatedMessageRenderedModule (copy), ShouldSendHighFrequencyTelemetryModule (copy), v1 (copy), FFlagExpChatReportHistoricalRenders (copy), ShouldReportMessageRenderModule (copy), GetChannelTabsStoreModule (copy), EngineFeatureTextChatReportEmojiTelemetryEnabledModule (copy), GetChatWindowMessageEffectsModule (copy), TextChatService (copy), GetChatWindowPrefixOffsetModule (copy), FFlagExpChatMessageEffectChatWindowEnlargeLineHeightModule (copy), GetChatWindowMessageLineHeightModule (copy), appendTrustedIndicator (copy), FFlagEnableInExpChatSummaryOnLuaModule (copy), FFlagExpChatPolishSummaryMessageUIModule (copy), TextChatMessageChatActionTypeModule (copy), SummaryMessageRichTextModule (copy), FFlagExpChatPresetChatEnabled (copy), IsPresetMessageFunction (copy), GetPresetIconRichTextFunction (copy), ExpChatTranslationToggleSpacingFix (copy), DuplicateInvisibleTextModule (copy), UseCursorFunction (copy), FFlagExpChatMessageEffectChatWindowEnlargePaddingModule (copy), MessageEffectModule (copy), FIntExpChatMessageEffectChatWindowEnlargePaddingPixelsModule (copy), FFlagEnableInExpChatRewriteModule (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), FIntExpChatVisibleARButtonPaddingModule (copy), FIntExpChatDefaultARButtonPaddingModule (copy), GetChatStatusStoreModule (copy), ShowChatEnabledUIModule (copy), IsChatRegionLockedModule (copy), FIntExpChatWindowTransparencyRewriteInteractableThresholdModule (copy), useARButtonRightPadding (copy)
+	-- upvalues: FFlagDebugMessageProfilingModule (copy), ReactModule (copy), ExpChatPerfTracker (copy), LocalizationModule (copy), FFlagExpChatGlobalTabDefaultModule (copy), FFlagExpChatRewriteInlineModule (copy), FStringInExpChatRewriteLabelKeyModule (copy), FoundationModule (copy), GetMessageSettingsModule (copy), IsChatWindowEnlargeEnabledModule (copy), GetMessageEffectsModule (copy), ApplyChatWindowMessageEffectsModule (copy), FFlagExpChatUnconditionalCombinedNameHookModule (copy), v73 (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), IsExperienceChatUserProfileApiEnabledModule (copy), GetFFlagExpChatExcludeFOMORendersModule (copy), SignalsModule (copy), Players (copy), GetResult (copy), SignalsReactModule (copy), EngineFeatureExpChatGlobalChatEngineTelemetryEnabledModule (copy), FFlagExpChatUseChannelTabsStore (copy), UseStoreFunction (copy), GetFFlagExpChatUseUpdatedMessageRenderedModule (copy), ShouldSendHighFrequencyTelemetryModule (copy), v1 (copy), FFlagExpChatReportHistoricalRenders (copy), ShouldReportMessageRenderModule (copy), GetChannelTabsStoreModule (copy), EngineFeatureTextChatReportEmojiTelemetryEnabledModule (copy), GetChatWindowMessageEffectsModule (copy), TextChatService (copy), GetChatWindowPrefixOffsetModule (copy), FFlagExpChatMessageEffectChatWindowEnlargeLineHeightModule (copy), GetChatWindowMessageLineHeightModule (copy), appendTrustedIndicator (copy), FFlagEnableInExpChatSummaryOnLuaModule (copy), FFlagExpChatPolishSummaryMessageUIModule (copy), TextChatMessageChatActionTypeModule (copy), SummaryMessageRichTextModule (copy), FFlagExpChatPresetChatEnabled (copy), IsPresetMessageFunction (copy), GetPresetIconRichTextFunction (copy), ExpChatTranslationToggleSpacingFix (copy), DuplicateInvisibleTextModule (copy), UseCursorFunction (copy), FFlagExpChatMessageEffectChatWindowEnlargePaddingModule (copy), MessageEffectModule (copy), FIntExpChatMessageEffectChatWindowEnlargePaddingPixelsModule (copy), FFlagEnableInExpChatRewriteModule (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), FIntExpChatVisibleARButtonPaddingModule (copy), FIntExpChatDefaultARButtonPaddingModule (copy), GetChatStatusStoreModule (copy), ShowChatEnabledUIModule (copy), IsChatRegionLockedModule (copy), FIntExpChatWindowTransparencyRewriteInteractableThresholdModule (copy)
 	if FFlagDebugMessageProfilingModule then
 		debug.profilebegin("TranslatedTextMessage")
 	end
@@ -245,10 +236,13 @@ local function v80(Frame)
 						end
 					end
 					if EngineFeatureTextChatReportEmojiTelemetryEnabledModule then
-						local ChatWindowMessageEffectsModule = if IsChatWindowEnlargeEnabledModule() then GetChatWindowMessageEffectsModule(List) else {}
-						TextChatService:SendExpChatMessageClientRendered(Frame.message.textChatMessageInstance, "chat_window", TabIndex, "", ChatWindowMessageEffectsModule)
+						TextChatService:SendExpChatMessageClientRendered(Frame.message.textChatMessageInstance, "chat_window", TabIndex, "", if IsChatWindowEnlargeEnabledModule() then GetChatWindowMessageEffectsModule(List) else {})
+						
+						return
 					else
 						TextChatService:SendExpChatMessageClientRendered(Frame.message.textChatMessageInstance, "chat_window", TabIndex)
+						
+						return
 					end
 				else
 					TextChatService:SendExpChatMessageClientRendered(Frame.message.textChatMessageInstance, "chat_window")
@@ -298,11 +292,7 @@ local function v80(Frame)
 	end)
 	local MapResult1 = MapResult:map(function(p1)
 		-- upvalues: PrefixText (copy)
-		if string.len(PrefixText) == 0 then
-			return p1
-		else
-			return trim(p1)
-		end
+		return if string.len(PrefixText) == 0 then p1 else trim(p1)
 	end)
 	local MapResult2 = MapResult:map(function(p1)
 		-- upvalues: MessageText (ref), FFlagEnableInExpChatSummaryOnLuaModule (upval), FFlagExpChatPolishSummaryMessageUIModule (upval), SpatialPanelTextSize1 (copy), UseTokensResult (copy), Frame (copy), TextChatMessageChatActionTypeModule (upval), SummaryMessageRichTextModule (upval), FFlagExpChatPresetChatEnabled (upval), IsPresetMessageFunction (upval), GetPresetIconRichTextFunction (upval), PrefixText (copy), ShowTranslationButton (copy), ExpChatTranslationToggleSpacingFix (upval), DuplicateInvisibleTextModule (upval), PrefixTextProperties (copy)
@@ -345,9 +335,15 @@ local function v80(Frame)
 	local UIPadding = nil
 	
 	if FFlagEnableInExpChatRewriteModule then
-		local UseARButtonRightPaddingResult = useARButtonRightPadding()
+		local FIntExpChatVisibleARButtonPaddingModule1 = nil
+		if FFlagExpChatPresetChatEnabled and FFlagExpChatTopBannerForPresetChatAccessModule then
+			FIntExpChatVisibleARButtonPaddingModule1 = if UseIsARButtonVisibleModule() then FIntExpChatVisibleARButtonPaddingModule else FIntExpChatDefaultARButtonPaddingModule
+		else
+			local ShowChatEnabledUIModuleResult = ShowChatEnabledUIModule((SignalsReactModule.useSignalState(GetChatStatusStoreModule(false).getChatStatus)))
+			FIntExpChatVisibleARButtonPaddingModule1 = if not IsChatRegionLockedModule() and ShowChatEnabledUIModuleResult then FIntExpChatVisibleARButtonPaddingModule else FIntExpChatDefaultARButtonPaddingModule
+		end
 		UIPadding = ReactModule.createElement("UIPadding", {
-			PaddingRight = UDim.new(0, UseARButtonRightPaddingResult),
+			PaddingRight = UDim.new(0, FIntExpChatVisibleARButtonPaddingModule1),
 			PaddingTop = _UDim,
 			PaddingBottom = _UDim
 		})
@@ -364,27 +360,27 @@ local function v80(Frame)
 		return p1 < FIntExpChatWindowTransparencyRewriteInteractableThresholdModule
 	end)) else nil
 	local CreateElementFunction2 = ReactModule.createElement
-	local Str = "Frame"
-	local Data = {
+	local v3 = "Frame"
+	local config = {
 		BackgroundTransparency = 1,
 		AutomaticSize = Enum.AutomaticSize.XY,
 		Size = UDim2.new(1, 0, 0, 0),
 		LayoutOrder = Frame.LayoutOrder
 	}
-	local Data1 = { UIPadding = UIPadding }
+	local config1 = { UIPadding = UIPadding }
 	local CreateElementFunction1 = ReactModule.createElement
-	local Str1 = "Frame"
-	local Properties = {
+	local v4 = "Frame"
+	local config2 = {
 		BackgroundTransparency = 1,
 		AutomaticSize = Enum.AutomaticSize.XY,
 		Size = UDim2.new(1, 0, 0, 0)
 	}
-	local T = {}
+	local t = {}
 	local TextLabel = false
 	
 	if string.len(PrefixText) > 0 then
 		local TextStrokeTransparency = PrefixTextProperties.TextStrokeTransparency
-		local B = 0
+		local v5 = 0
 		TextLabel = ReactModule.createElement("TextLabel", {
 			BackgroundTransparency = 1,
 			RichText = true,
@@ -399,11 +395,11 @@ local function v80(Frame)
 			TextStrokeColor3 = PrefixTextProperties.TextStrokeColor3,
 			TextStrokeTransparency = Frame.textTransparency:map(function(p1): number
 				-- upvalues: TextStrokeTransparency (copy)
-				return if TextStrokeTransparency == nil then 1 else calculateTransparency(TextStrokeTransparency, p1)
+				return if TextStrokeTransparency == nil then 1 else TextStrokeTransparency + p1 * (1 - TextStrokeTransparency)
 			end),
 			TextTransparency = Frame.textTransparency:map(function(p1): number
-				-- upvalues: B (copy)
-				return if B == nil then 1 else calculateTransparency(B, p1)
+				-- upvalues: v5 (copy)
+				return if v5 == nil then 1 else v5 + p1 * (1 - v5)
 			end),
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top
@@ -411,10 +407,10 @@ local function v80(Frame)
 			UIGradient = PrefixTextProperties.UIGradient ~= nil and ReactModule.createElement("UIGradient", PrefixTextProperties.UIGradient)
 		})
 	end
-	T.PrefixText = TextLabel
+	t.PrefixText = TextLabel
 	local TextStrokeTransparency1 = BodyTextProperties.TextStrokeTransparency
-	local C = 0
-	T.BodyText = ReactModule.createElement(if FFlagExpChatRewriteInlineModule and Frame.wasRewritten then "TextButton" else "TextLabel", {
+	local v6 = 0
+	t.BodyText = ReactModule.createElement(if FFlagExpChatRewriteInlineModule and Frame.wasRewritten then "TextButton" else "TextLabel", {
 		AutomaticSize = Enum.AutomaticSize.XY,
 		BackgroundTransparency = 1,
 		FontFace = BodyTextProperties.FontFace,
@@ -427,11 +423,11 @@ local function v80(Frame)
 		TextStrokeColor3 = BodyTextProperties.TextStrokeColor3,
 		TextStrokeTransparency = Frame.textTransparency:map(function(p1): number
 			-- upvalues: TextStrokeTransparency1 (copy)
-			return if TextStrokeTransparency1 == nil then 1 else calculateTransparency(TextStrokeTransparency1, p1)
+			return if TextStrokeTransparency1 == nil then 1 else TextStrokeTransparency1 + p1 * (1 - TextStrokeTransparency1)
 		end),
 		TextTransparency = Frame.textTransparency:map(function(p1): number
-			-- upvalues: C (copy)
-			return if C == nil then 1 else calculateTransparency(C, p1)
+			-- upvalues: v6 (copy)
+			return if v6 == nil then 1 else v6 + p1 * (1 - v6)
 		end),
 		TextWrapped = true,
 		TextXAlignment = Enum.TextXAlignment.Left,
@@ -445,14 +441,14 @@ local function v80(Frame)
 		Element = nil
 	else
 		local CreateElementFunction = ReactModule.createElement
-		local Str2 = "Frame"
-		local Properties1 = {
+		local v7 = "Frame"
+		local config3 = {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.XY,
 			Position = _UDim2,
 			Size = UDim2.new(1, 0, 0, 0)
 		}
-		local Data2 = {
+		local config4 = {
 			Layout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal,
 				SortOrder = Enum.SortOrder.LayoutOrder,
@@ -483,14 +479,14 @@ local function v80(Frame)
 		local ImageButton = nil
 		
 		if ShowTranslationButton then
-			local A = 0
+			local v8 = 0
 			ImageButton = ReactModule.createElement("ImageButton", {
 				BackgroundTransparency = 1,
 				HoverImage = "rbxasset://textures/translateIconDark.png",
 				Image = "rbxasset://textures/translateIcon.png",
 				ImageTransparency = Frame.textTransparency:map(function(p1): number
-					-- upvalues: A (copy)
-					return if A == nil then 1 else calculateTransparency(A, p1)
+					-- upvalues: v8 (copy)
+					return if v8 == nil then 1 else v8 + p1 * (1 - v8)
 				end),
 				LayoutOrder = 2,
 				PressedImage = "rbxasset://textures/translateIconDark.png",
@@ -504,12 +500,12 @@ local function v80(Frame)
 		else
 			ImageButton = nil
 		end
-		Data2.TranslationButton = ImageButton
-		Element = CreateElementFunction(Str2, Properties1, Data2)
+		config4.TranslationButton = ImageButton
+		Element = CreateElementFunction(v7, config3, config4)
 	end
-	T.TextMessageButton = Element
-	Data1.TextMessage = CreateElementFunction1(Str1, Properties, T)
-	local Element1 = CreateElementFunction2(Str, Data, Data1)
+	t.TextMessageButton = Element
+	config1.TextMessage = CreateElementFunction1(v4, config2, t)
+	local Element1 = CreateElementFunction2(v3, config, config1)
 	
 	if FFlagDebugMessageProfilingModule then
 		debug.profileend()
@@ -538,7 +534,7 @@ local function RewriteLabelWithButton(Frame)
 		rewrittenLabelText = FStringInExpChatRewriteLabelKeyModule
 	})
 	local Transparency = UseTokensResult.Color.Content.Muted.Transparency
-	local A = 0.5
+	local v9 = 0.5
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full-0 auto-y row align-y-center gap-xsmall",
@@ -553,14 +549,14 @@ local function RewriteLabelWithButton(Frame)
 				Color3 = UseTokensResult.Color.Content.Muted.Color3,
 				Transparency = Frame.textTransparency:map(function(p1): number
 					-- upvalues: Transparency (copy)
-					return if Transparency == nil then 1 else calculateTransparency(Transparency, p1)
+					return if Transparency == nil then 1 else Transparency + p1 * (1 - Transparency)
 				end)
 			},
 			stroke = {
 				Color = Color3.fromRGB(0, 0, 0),
 				Transparency = Frame.textTransparency:map(function(p1): number
-					-- upvalues: A (copy)
-					return if A == nil then 1 else calculateTransparency(A, p1)
+					-- upvalues: v9 (copy)
+					return if v9 == nil then 1 else v9 + p1 * (1 - v9)
 				end),
 				Thickness = UseTokensResult.Stroke.Thin
 			}
@@ -571,8 +567,8 @@ local function RewriteLabelWithButton(Frame)
 			size = FoundationModule.Enums.InputSize.XSmall,
 			icon = if Frame.isRewriteMenuOpen then FoundationModule.Enums.IconName.ChevronLargeUp else FoundationModule.Enums.IconName.ChevronLargeDown,
 			variant = FoundationModule.Enums.ButtonVariant.Utility,
-			Visible = Frame.textTransparency:map(function(A: number): boolean
-				return A < 1
+			Visible = Frame.textTransparency:map(function(p1: number): boolean
+				return p1 < 1
 			end),
 			onActivated = Frame.onActivated
 		})
@@ -580,7 +576,7 @@ local function RewriteLabelWithButton(Frame)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: GetMessageSettingsModule (copy), FFlagEnableInExpChatRewriteModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), FIntExpChatVisibleARButtonPaddingModule (copy), FIntExpChatDefaultARButtonPaddingModule (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), ShowChatEnabledUIModule (copy), IsChatRegionLockedModule (copy), LocalizationModule (copy), FStringInExpChatRewriteReasonKeyModule (copy), FoundationModule (copy), ReactModule (copy), FFlagExpChatRewriteToggleAnalyticsModule (copy), ExpChatSharedModule (copy), FFlagExpChatRewriteInlineIxpEnabledModule (copy), IXPService (copy), FStringExpChatRewriteInlineIxpLayerModule (copy), FFlagExpChatRewriteInlineModule (copy), Dictionary (copy), TranslatedTextMessageWithToggle (copy), v80 (copy), RewriteLabelWithButton (copy), useARButtonRightPadding (copy)
+	-- upvalues: GetMessageSettingsModule (copy), FFlagEnableInExpChatRewriteModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatTopBannerForPresetChatAccessModule (copy), UseIsARButtonVisibleModule (copy), FIntExpChatVisibleARButtonPaddingModule (copy), FIntExpChatDefaultARButtonPaddingModule (copy), GetChatStatusStoreModule (copy), SignalsReactModule (copy), ShowChatEnabledUIModule (copy), IsChatRegionLockedModule (copy), LocalizationModule (copy), FStringInExpChatRewriteReasonKeyModule (copy), FoundationModule (copy), ReactModule (copy), FFlagExpChatRewriteToggleAnalyticsModule (copy), ExpChatSharedModule (copy), FFlagExpChatRewriteInlineIxpEnabledModule (copy), IXPService (copy), FStringExpChatRewriteInlineIxpLayerModule (copy), FFlagExpChatRewriteInlineModule (copy), Dictionary (copy), TranslatedTextMessageWithToggle (copy), v80 (copy), RewriteLabelWithButton (copy)
 	local MessageSettingsModule = GetMessageSettingsModule(Frame.message, Frame.chatWindowSettings)
 	local ShowTranslationButton = Frame.showTranslationButton
 	local UseTokensResult = nil
@@ -588,14 +584,20 @@ return ReactModule.memo(function(Frame)
 	local UseStateResult2 = nil
 	local UseResult = nil
 	local OriginalText = nil
-	local Enabled = false
+	local v9 = false
 	local WasRewritten = false
 	local Largest = 0
 	local RewrittenReasonLabelText = ""
 	
 	if FFlagEnableInExpChatRewriteModule then
-		local UseARButtonRightPaddingResult = useARButtonRightPadding()
-		Largest = math.max(UseARButtonRightPaddingResult - FIntExpChatDefaultARButtonPaddingModule, 0)
+		local FIntExpChatVisibleARButtonPaddingModule1 = nil
+		if FFlagExpChatPresetChatEnabled and FFlagExpChatTopBannerForPresetChatAccessModule then
+			FIntExpChatVisibleARButtonPaddingModule1 = if UseIsARButtonVisibleModule() then FIntExpChatVisibleARButtonPaddingModule else FIntExpChatDefaultARButtonPaddingModule
+		else
+			local ShowChatEnabledUIModuleResult = ShowChatEnabledUIModule((SignalsReactModule.useSignalState(GetChatStatusStoreModule(false).getChatStatus)))
+			FIntExpChatVisibleARButtonPaddingModule1 = if not IsChatRegionLockedModule() and ShowChatEnabledUIModuleResult then FIntExpChatVisibleARButtonPaddingModule else FIntExpChatDefaultARButtonPaddingModule
+		end
+		Largest = math.max(FIntExpChatVisibleARButtonPaddingModule1 - FIntExpChatDefaultARButtonPaddingModule, 0)
 		local UseLocalizationResult = LocalizationModule.useLocalization({
 			defaultRewrittenReasonLabelText = "CoreScripts.TextChat.ChatWindows.RewrittenReasonLabel",
 			rewrittenReasonLabelText = FStringInExpChatRewriteReasonKeyModule
@@ -605,20 +607,20 @@ return ReactModule.memo(function(Frame)
 		IsRewriteMenuOpen, UseStateResult2 = ReactModule.useState(false)
 		WasRewritten = MessageSettingsModule.wasRewritten
 		OriginalText = MessageSettingsModule.originalText
-		Enabled = WasRewritten and (OriginalText ~= nil and OriginalText ~= "")
+		v9 = WasRewritten and (OriginalText ~= nil and OriginalText ~= "")
 		UseResult = ReactModule.useCallback(function()
-			-- upvalues: FFlagExpChatRewriteToggleAnalyticsModule (upval), ExpChatSharedModule (upval), Frame (copy), IsRewriteMenuOpen (ref), Enabled (ref), UseStateResult2 (ref)
+			-- upvalues: FFlagExpChatRewriteToggleAnalyticsModule (upval), ExpChatSharedModule (upval), Frame (copy), IsRewriteMenuOpen (ref), v9 (ref), UseStateResult2 (ref)
 			if FFlagExpChatRewriteToggleAnalyticsModule then
 				ExpChatSharedModule.Analytics:TelemetryLogEvent(ExpChatSharedModule.Analytics.RewriteDropdownToggledConfig, {
 					messageId = Frame.message.messageId,
 					isDropdownOpen = tostring(IsRewriteMenuOpen),
-					showOriginalText = tostring(Enabled)
+					showOriginalText = tostring(v9)
 				}, ExpChatSharedModule.Analytics.DefaultStandardizedFields)
 			end
 			UseStateResult2(function(p1): boolean
 				return not p1
 			end)
-		end, { IsRewriteMenuOpen, Enabled, Frame.message.messageId })
+		end, { IsRewriteMenuOpen, v9, Frame.message.messageId })
 		
 		if FFlagExpChatRewriteInlineIxpEnabledModule then
 			ReactModule.useEffect(function()
@@ -647,11 +649,11 @@ return ReactModule.memo(function(Frame)
 	if FFlagEnableInExpChatRewriteModule and WasRewritten then
 		local CreateElementFunction1 = ReactModule.createElement
 		local View = FoundationModule.View
-		local Data = {
+		local config = {
 			tag = `size-full-0 auto-y align-y-top col{if FFlagExpChatRewriteInlineModule then " gap-xsmall" else ""}`,
 			LayoutOrder = Frame.LayoutOrder
 		}
-		local Data1 = {
+		local config1 = {
 			UIPadding = if IsRewriteMenuOpen then ReactModule.createElement("UIPadding", { PaddingBottom = UDim.new(0, 4) }) else nil,
 			TranslatedTextMessage = Element,
 			RewriteLabelWithButton = if WasRewritten and not FFlagExpChatRewriteInlineModule then ReactModule.createElement(RewriteLabelWithButton, {
@@ -667,8 +669,8 @@ return ReactModule.memo(function(Frame)
 		if IsRewriteMenuOpen then
 			local CreateElementFunction = ReactModule.createElement
 			local View1 = FoundationModule.View
-			local A = 0.7
-			local Data2 = {
+			local v10 = 0.7
+			local config2 = {
 				tag = "align-x-left col radius-medium gap-xxsmall padding-small",
 				LayoutOrder = 3,
 				AutomaticSize = Enum.AutomaticSize.Y,
@@ -676,17 +678,17 @@ return ReactModule.memo(function(Frame)
 				backgroundStyle = {
 					Color3 = UseTokensResult.Color.Common.Scrim.Color3,
 					Transparency = Frame.transparencyValue:map(function(p1): number
-						-- upvalues: A (copy)
-						return if A == nil then 1 else calculateTransparency(A, p1)
+						-- upvalues: v10 (copy)
+						return if v10 == nil then 1 else v10 + p1 * (1 - v10)
 					end)
 				}
 			}
-			local T = {}
+			local t = {}
 			local Element2 = nil
 			
-			if Enabled then
+			if v9 then
 				local Transparency = UseTokensResult.Color.Content.Muted.Transparency
-				local B = 0.5
+				local v11 = 0.5
 				Element2 = ReactModule.createElement(FoundationModule.Text, {
 					tag = "text-body-small text-align-x-left",
 					LayoutOrder = 1,
@@ -699,14 +701,14 @@ return ReactModule.memo(function(Frame)
 						Color3 = UseTokensResult.Color.Content.Muted.Color3,
 						Transparency = Frame.textTransparency:map(function(p1): number
 							-- upvalues: Transparency (copy)
-							return if Transparency == nil then 1 else calculateTransparency(Transparency, p1)
+							return if Transparency == nil then 1 else Transparency + p1 * (1 - Transparency)
 						end)
 					},
 					stroke = {
 						Color = Color3.fromRGB(0, 0, 0),
 						Transparency = Frame.textTransparency:map(function(p1): number
-							-- upvalues: B (copy)
-							return if B == nil then 1 else calculateTransparency(B, p1)
+							-- upvalues: v11 (copy)
+							return if v11 == nil then 1 else v11 + p1 * (1 - v11)
 						end),
 						Thickness = UseTokensResult.Stroke.Thin
 					}
@@ -714,18 +716,18 @@ return ReactModule.memo(function(Frame)
 			else
 				Element2 = nil
 			end
-			T.OriginalText = Element2
-			T.Divider = if Enabled then ReactModule.createElement(FoundationModule.Divider, {
+			t.OriginalText = Element2
+			t.Divider = if v9 then ReactModule.createElement(FoundationModule.Divider, {
 				LayoutOrder = 2,
 				orientation = FoundationModule.Enums.Orientation.Horizontal,
-				Visible = Frame.textTransparency:map(function(A: number): boolean
-					return A < 1
+				Visible = Frame.textTransparency:map(function(p1: number): boolean
+					return p1 < 1
 				end),
 				DividerVariant = FoundationModule.Enums.DividerVariant.Default
 			}) else nil
 			local Transparency1 = UseTokensResult.Color.Content.Default.Transparency
-			local C = 0.5
-			T.ReasoningText = ReactModule.createElement(FoundationModule.Text, {
+			local v12 = 0.5
+			t.ReasoningText = ReactModule.createElement(FoundationModule.Text, {
 				tag = "text-body-small text-align-x-left",
 				LayoutOrder = 3,
 				RichText = true,
@@ -737,24 +739,24 @@ return ReactModule.memo(function(Frame)
 					Color3 = UseTokensResult.Color.Content.Default.Color3,
 					Transparency = Frame.textTransparency:map(function(p1): number
 						-- upvalues: Transparency1 (copy)
-						return if Transparency1 == nil then 1 else calculateTransparency(Transparency1, p1)
+						return if Transparency1 == nil then 1 else Transparency1 + p1 * (1 - Transparency1)
 					end)
 				},
 				stroke = {
 					Color = Color3.fromRGB(0, 0, 0),
 					Transparency = Frame.textTransparency:map(function(p1): number
-						-- upvalues: C (copy)
-						return if C == nil then 1 else calculateTransparency(C, p1)
+						-- upvalues: v12 (copy)
+						return if v12 == nil then 1 else v12 + p1 * (1 - v12)
 					end),
 					Thickness = UseTokensResult.Stroke.Thin
 				}
 			})
-			DropdownMenu = CreateElementFunction(View1, Data2, T)
+			DropdownMenu = CreateElementFunction(View1, config2, t)
 		else
 			DropdownMenu = nil
 		end
-		Data1.DropdownMenu = DropdownMenu
-		Element1 = CreateElementFunction1(View, Data, Data1)
+		config1.DropdownMenu = DropdownMenu
+		Element1 = CreateElementFunction1(View, config, config1)
 	else
 		Element1 = Element
 	end

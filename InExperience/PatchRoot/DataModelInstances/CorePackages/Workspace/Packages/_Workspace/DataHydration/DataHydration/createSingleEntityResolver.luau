@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
 local _ = require(DataHydration.DataHydrationTypes)
-local T = {}
-local T1 = {}
+local t = {}
+local t1 = {}
 
 return function(Callback, p1)
-	-- upvalues: T (copy), T1 (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy)
-	local Cache = p1 and p1.cache or T
-	local Resolver = p1 and p1.resolver or T1
+	-- upvalues: t (copy), t1 (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy)
+	local Cache = p1 and p1.cache or t
+	local Resolver = p1 and p1.resolver or t1
 	local DataCacheModule = CreateDataCacheModule(Cache.ttlSeconds, Cache.failedTtlSeconds, { ttlSecondsForItem = Cache.ttlSecondsForItem })
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Charts = script:FindFirstAncestor("Charts")
+﻿local Charts = script:FindFirstAncestor("Charts")
 local Parent = Charts.Parent
 local PromiseModule = require(Parent.Promise)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -9,17 +6,19 @@ local GetSduiApiStoreFunction = SduiSharedUtilitiesModule.getSduiApiStore
 local GetSduiClientPageScopeFunction = SduiSharedUtilitiesModule.getSduiClientPageScope
 local ChartsSortDetailScopeFieldsModule = require(Charts.ChartsSortDetailPage.ChartsSortDetailScopeFields)
 
-local function canStartGenreRefresh(ConfigKey): boolean --[[ Line: 25 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: GetSduiApiStoreFunction (copy)
-	return not GetSduiApiStoreFunction().isInFlight(ConfigKey)
+	return not GetSduiApiStoreFunction().isInFlight(p1)
 end
 
-local function finishRefresh(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: GetSduiClientPageScopeFunction (copy), ChartsSortDetailScopeFieldsModule (copy)
 	local SduiClientPageScope = GetSduiClientPageScopeFunction(p1)
 	
 	if p2 then
 		SduiClientPageScope.set(ChartsSortDetailScopeFieldsModule.SafeGenre, (SduiClientPageScope.get(ChartsSortDetailScopeFieldsModule.DesiredGenre)))
+		
+		return
 	else
 		SduiClientPageScope.set(ChartsSortDetailScopeFieldsModule.DesiredGenre, (SduiClientPageScope.get(ChartsSortDetailScopeFieldsModule.SafeGenre)))
 	end
@@ -38,7 +37,7 @@ local function settleGenreRefresh(ConfigKey, p1)
 end
 
 return function(p1)
-	-- upvalues: GetSduiApiStoreFunction (copy), GetSduiClientPageScopeFunction (copy), ChartsSortDetailScopeFieldsModule (copy), settleGenreRefresh (copy), PromiseModule (copy), canStartGenreRefresh (copy)
+	-- upvalues: GetSduiApiStoreFunction (copy), GetSduiClientPageScopeFunction (copy), ChartsSortDetailScopeFieldsModule (copy), settleGenreRefresh (copy), PromiseModule (copy)
 	local ConfigKey = p1.configKey
 	local SelectedGenre = p1.selectedGenre
 	
@@ -46,7 +45,7 @@ return function(p1)
 		return nil
 	elseif typeof(SelectedGenre) ~= "string" or SelectedGenre == "" then
 		return nil
-	elseif canStartGenreRefresh(ConfigKey) then
+	elseif not GetSduiApiStoreFunction().isInFlight(ConfigKey) then
 		GetSduiClientPageScopeFunction(ConfigKey).set(ChartsSortDetailScopeFieldsModule.DesiredGenre, SelectedGenre)
 		
 		return GetSduiApiStoreFunction().refreshFromApi({ configKey = ConfigKey, loadTimer = p1.loadTimer }):andThen(function(Result)

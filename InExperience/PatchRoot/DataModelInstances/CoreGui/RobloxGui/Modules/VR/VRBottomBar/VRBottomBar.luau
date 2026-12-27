@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 21.6ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local _ = game:GetService("TelemetryService")
 local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
@@ -64,14 +61,12 @@ local PlayerListManagerModule = require(RobloxGui.Modules.PlayerList.PlayerListM
 local StarterPlayer = game:GetService("StarterPlayer")
 local EnableVRBottomBarWorksBehindObjectsEngineFeature = game:GetEngineFeature("EnableVRBottomBarWorksBehindObjects")
 local FFlagVRBottomBarDebugPositionConfigModule = require(RobloxGui.Modules.Flags.FFlagVRBottomBarDebugPositionConfig)
-local FIntVRBottomBarPositionOffsetVerticalNumberModule: number = require(RobloxGui.Modules.Flags.FIntVRBottomBarPositionOffsetVerticalNumber)
-local FIntVRBottomBarPositionOffsetDepthNumberModule: number = require(RobloxGui.Modules.Flags.FIntVRBottomBarPositionOffsetDepthNumber)
 local IsSpatialRobloxGuiEnabledModule = require(RobloxGui.Modules.VR.IsSpatialRobloxGuiEnabled)
 local SplashScreenManager = require(CorePackages.Workspace.Packages.SplashScreenManager).SplashScreenManager
 local v1 = (require(RobloxGui.Modules.Flags.GetFIntVRScaleGuiDistance) or 100)() * 0.01
 local FixVRBottomBarAnalytics = game:DefineFastFlag("FixVRBottomBarAnalytics", false)
 
-local function safeRequire(p1)
+local function _(p1)
 	local Success, Result = pcall(require, p1)
 	
 	if Success then
@@ -81,16 +76,16 @@ local function safeRequire(p1)
 	end
 end
 
-local Data = {
-	Y = FIntVRBottomBarPositionOffsetVerticalNumberModule / 100,
-	Z = FIntVRBottomBarPositionOffsetDepthNumberModule / 100
+local config = {
+	Y = require(RobloxGui.Modules.Flags.FIntVRBottomBarPositionOffsetVerticalNumber) / 100,
+	Z = require(RobloxGui.Modules.Flags.FIntVRBottomBarPositionOffsetDepthNumber) / 100
 }
-local _ = 0.2 + Data.Z / 10
-local Config = {
+local _ = 0.2 + config.Z / 10
+local config1 = {
 	Default = { dampingRatio = 1, frequency = 4.5 },
 	Slower = { dampingRatio = 1, frequency = 0.66 }
 }
-local Data1 = {
+local config2 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_menu.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_menu.png",
 	onActivated = function()
@@ -113,7 +108,7 @@ local Data1 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-MainMenu")
 	end
 }
-local Data2 = {
+local config3 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_maximize.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_minimize.png",
 	onActivated = function()
@@ -135,7 +130,7 @@ local Data2 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-ToggleGui")
 	end
 }
-local Data3 = {
+local config4 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon__backpack.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon__backpack.png",
 	onActivated = function()
@@ -175,7 +170,7 @@ local Data3 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-Backpack")
 	end
 }
-local Data4 = {
+local config5 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_leaderboard.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_leaderboard.png",
 	onActivated = function()
@@ -199,7 +194,7 @@ local Data4 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-PlayerList")
 	end
 }
-local Data5 = {
+local config6 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_emote.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_emote.png",
 	onActivated = function()
@@ -227,7 +222,7 @@ local Data5 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-Emotes")
 	end
 }
-local Data6 = {
+local config7 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_chat.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_chat.png",
 	onActivated = function()
@@ -253,7 +248,7 @@ local Data6 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-Chat")
 	end
 }
-local Data7 = {
+local config8 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_safety_on.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_safety_on.png",
 	onActivated = function()
@@ -270,7 +265,7 @@ local Data7 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-Safety")
 	end
 }
-local Data8 = {
+local config9 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_safety_off.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_safety_off.png",
 	onActivated = function()
@@ -287,7 +282,7 @@ local Data8 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-Safety")
 	end
 }
-local Data9 = {
+local config10 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_leave.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_leave.png",
 	onActivated = function()
@@ -311,12 +306,12 @@ local Data9 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-LeaveGame")
 	end
 }
-local Data10 = {
+local config11 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_leave_highlighted.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_leave_highlighted.png",
-	onActivated = Data9.onActivated
+	onActivated = config10.onActivated
 }
-local Data11 = {
+local config12 = {
 	iconOn = "rbxasset://textures/ui/MenuBar/icon_more.png",
 	iconOff = "rbxasset://textures/ui/MenuBar/icon_more.png",
 	onActivated = function()
@@ -334,38 +329,38 @@ local Data11 = {
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-More")
 	end
 }
-local Data12 = {
+local config13 = {
 	iconComponent = require(script.Parent.VRBarSeparator),
 	itemSize = UDim2.new(0, 28, 0, 44)
 }
-local Data13 = {
+local config14 = {
 	icon = "rbxasset://textures/ui/MenuBar/icon_emote.png",
 	text = RobloxTranslatorModule:FormatByKey("CoreScripts.TopBar.Emotes"),
 	onActivated = function()
-		-- upvalues: Data5 (copy), RbxAnalyticsService (copy)
-		Data5.onActivated()
+		-- upvalues: config6 (copy), RbxAnalyticsService (copy)
+		config6.onActivated()
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-MoreMenu-Emotes")
 	end
 }
-local Data14 = {
+local config15 = {
 	icon = "rbxasset://textures/ui/MenuBar/icon_leaderboard.png",
 	text = RobloxTranslatorModule:FormatByKey("CoreScripts.TopBar.Leaderboard"),
 	onActivated = function()
-		-- upvalues: Data4 (copy), RbxAnalyticsService (copy)
-		Data4.onActivated()
+		-- upvalues: config5 (copy), RbxAnalyticsService (copy)
+		config5.onActivated()
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-MoreMenu-PlayerList")
 	end
 }
-local Data15 = {
+local config16 = {
 	icon = "rbxasset://textures/ui/MenuBar/icon__backpack.png",
 	text = RobloxTranslatorModule:FormatByKey("CoreScripts.TopBar.Inventory"),
 	onActivated = function()
-		-- upvalues: Data3 (copy), RbxAnalyticsService (copy)
-		Data3.onActivated()
+		-- upvalues: config4 (copy), RbxAnalyticsService (copy)
+		config4.onActivated()
 		RbxAnalyticsService:ReportCounter("VR-BottomBar-MoreMenu-Backpack")
 	end
 }
-local Data16 = {
+local config17 = {
 	text = "Join Voice",
 	iconOn = Images["icons/controls/publicAudioJoin"],
 	iconOff = Images["icons/controls/publicAudioJoin"],
@@ -381,44 +376,38 @@ local Data16 = {
 	end
 }
 
-local function roundOffset(YOffset: number): number --[[ Line: 443 | Recovered 2 calls inlined by the compiler ]]
-	return YOffset >= 0 and math.floor(YOffset * 10 + 0.5) / 10 or math.ceil(YOffset * 10 - 0.5) / 10
+local _ = function(p1: number): number
+	return p1 >= 0 and math.floor(p1 * 10 + 0.5) / 10 or math.ceil(p1 * 10 - 0.5) / 10
 end
 
 function TopBarApp.init(p1)
-	-- upvalues: Data (copy), v1 (copy), VRService (copy), RobloxGui (copy), RoactModule (copy), SplashScreenManager (copy), ReactModule (copy), VRBarVoiceIconModule (copy), CryoModule (copy), Players (copy), FixVRBottomBarAnalytics (copy), VRBottomBarAnalyticsModule (copy), VRBottomBarTypeModule (copy), RbxAnalyticsService (copy), Data1 (copy), Data12 (copy), Data2 (copy), Data9 (copy), IsSpatialRobloxGuiEnabledModule (copy), VRHub (copy), VRUtil (copy), OtterModule (copy), Config (copy), FFlagVRBottomBarDebugPositionConfigModule (copy), roundOffset (copy)
-	local Data3 = {
+	-- upvalues: config (copy), v1 (copy), VRService (copy), RobloxGui (copy), RoactModule (copy), SplashScreenManager (copy), ReactModule (copy), VRBarVoiceIconModule (copy), CryoModule (copy), Players (copy), FixVRBottomBarAnalytics (copy), VRBottomBarAnalyticsModule (copy), VRBottomBarTypeModule (copy), RbxAnalyticsService (copy), config2 (copy), config13 (copy), config3 (copy), config10 (copy), IsSpatialRobloxGuiEnabledModule (copy), VRHub (copy), VRUtil (copy), OtterModule (copy), config1 (copy), FFlagVRBottomBarDebugPositionConfigModule (copy)
+	local config4 = {
 		moreMenuOpen = false,
 		vrMenuOpen = true,
 		lookAway = false,
-		yOffset = Data.Y * v1,
-		zOffset = Data.Z * v1
+		yOffset = config.Y * v1,
+		zOffset = config.Z * v1
 	}
-	local Flag = false
 	local None = nil
-	
-	if VRService.VREnabled then
-		local UserGui = RobloxGui.Modules.VR.UserGui
-		local Success, Result = pcall(require, UserGui)
-		
-		if Success then
-			None = Result
-		else
-			warn("Failure to Start CoreScript module " .. UserGui.Name .. ".\n" .. Result)
-			None = nil
+	repeat
+		if VRService.VREnabled then
+			local UserGui = RobloxGui.Modules.VR.UserGui
+			local Success, Result = pcall(require, UserGui)
+			
+			if Success then
+				None = Result
+			else
+				warn("Failure to Start CoreScript module " .. UserGui.Name .. ".\n" .. Result)
+				None = nil
+			end
+			if None then break end
 		end
-		if not None then
-			Flag = true
-		end
-	else
-		Flag = true
-	end
-	if Flag then
 		None = RoactModule.None
-	end
-	Data3.userGui = None
-	Data3.hidden = not SplashScreenManager.isFPSAtTarget()
-	p1:setState(Data3)
+	until true
+	config4.userGui = None
+	config4.hidden = not SplashScreenManager.isFPSAtTarget()
+	p1:setState(config4)
 	p1.backpackHasItems = false
 	p1.emotesLoaded = false
 	
@@ -507,16 +496,16 @@ function TopBarApp.init(p1)
 	end
 	
 	function p1.getDebugTextLabel()
-		-- upvalues: p1 (copy), RoactModule (upval), roundOffset (upval)
+		-- upvalues: p1 (copy), RoactModule (upval)
 		return {
 			iconComponent = function(p2)
-				-- upvalues: p1 (upval), RoactModule (upval), roundOffset (upval)
+				-- upvalues: p1 (upval), RoactModule (upval)
 				local YOffset: number = p1.state.yOffset
 				local ZOffset: number = p1.state.zOffset
 				
 				return RoactModule.createElement("TextLabel", {
 					BackgroundTransparency = 1,
-					Text = "Y " .. roundOffset(YOffset) .. ", Z " .. roundOffset(ZOffset),
+					Text = "Y " .. (YOffset >= 0 and math.floor(YOffset * 10 + 0.5) / 10 or math.ceil(YOffset * 10 - 0.5) / 10) .. ", Z " .. (ZOffset >= 0 and math.floor(ZOffset * 10 + 0.5) / 10 or math.ceil(ZOffset * 10 - 0.5) / 10),
 					TextColor3 = Color3.new(1, 1, 1),
 					TextWrapped = true,
 					TextScaled = true,
@@ -530,11 +519,11 @@ function TopBarApp.init(p1)
 	
 	p1:setState({
 		itemList = {
-			Data1,
-			Data12,
-			Data2,
-			Data12,
-			Data9
+			config2,
+			config13,
+			config3,
+			config13,
+			config10
 		},
 		moreItemList = {}
 	})
@@ -588,31 +577,25 @@ function TopBarApp.init(p1)
 	
 	function p1.onVREnabledChanged()
 		-- upvalues: p1 (copy), VRService (upval), RobloxGui (upval), RoactModule (upval)
-		local T = {}
-		local Flag = false
+		local t = {}
 		local None = nil
-		
-		if VRService.VREnabled then
-			local UserGui = RobloxGui.Modules.VR.UserGui
-			local Success, Result = pcall(require, UserGui)
-			
-			if Success then
-				None = Result
-			else
-				warn("Failure to Start CoreScript module " .. UserGui.Name .. ".\n" .. Result)
-				None = nil
+		repeat
+			if VRService.VREnabled then
+				local UserGui = RobloxGui.Modules.VR.UserGui
+				local Success, Result = pcall(require, UserGui)
+				
+				if Success then
+					None = Result
+				else
+					warn("Failure to Start CoreScript module " .. UserGui.Name .. ".\n" .. Result)
+					None = nil
+				end
+				if None then break end
 			end
-			if not None then
-				Flag = true
-			end
-		else
-			Flag = true
-		end
-		if Flag then
 			None = RoactModule.None
-		end
-		T.userGui = None
-		p1:setState(T)
+		until true
+		t.userGui = None
+		p1:setState(t)
 	end
 	
 	function p1.onRenderStepped()
@@ -624,12 +607,10 @@ function TopBarApp.init(p1)
 		end
 	end
 	
-	local Binding, Binding2 = RoactModule.createBinding(0)
-	p1.fadeTransparency = Binding
-	p1.setFadeTransparency = Binding2
+	p1.fadeTransparency, p1.setFadeTransparency = RoactModule.createBinding(0)
 	p1.fadeTransparencyMotor = OtterModule.createSingleMotor(p1.fadeTransparency:getValue())
 	p1.fadeTransparencyMotor:onStep(p1.setFadeTransparency)
-	p1.fadeTransparencyMotor:setGoal(OtterModule.spring(0, Config.Default))
+	p1.fadeTransparencyMotor:setGoal(OtterModule.spring(0, config1.Default))
 	
 	function p1.getAlignedPanelPart()
 		-- upvalues: p1 (copy)
@@ -647,11 +628,8 @@ function TopBarApp.init(p1)
 		local AlignedPanelPart = p1.getAlignedPanelPart()
 		
 		if AlignedPanelPart then
-			local YOffset = p1.state.yOffset
-			local ZOffset = p1.state.zOffset
-			local UserCFrameWorldSpace = VRUtil.GetUserCFrameWorldSpace(Enum.UserCFrame.Head)
-			local WorldPoint = AlignedPanelPart.CFrame:ToWorldSpace((CFrame.new(0, 0, ZOffset * CameraHeadScale - AlignedPanelPart.Size.Z * 0.5)))
-			FinalPosition = Vector3.new(WorldPoint.Position.X, UserCFrameWorldSpace.Position.Y + YOffset * CameraHeadScale, WorldPoint.Position.Z)
+			local WorldPoint = AlignedPanelPart.CFrame:ToWorldSpace((CFrame.new(0, 0, p1.state.zOffset * CameraHeadScale - AlignedPanelPart.Size.Z * 0.5)))
+			FinalPosition = Vector3.new(WorldPoint.Position.X, VRUtil.GetUserCFrameWorldSpace(Enum.UserCFrame.Head).Position.Y + p1.state.yOffset * CameraHeadScale, WorldPoint.Position.Z)
 		end
 		return FinalPosition
 	end
@@ -689,58 +667,55 @@ function TopBarApp.didMount(p1)
 end
 
 function TopBarApp.updateItems(p1)
-	-- upvalues: StarterGui (copy), IsSpatialRobloxGuiEnabledModule (copy), Data1 (copy), Data12 (copy), FFlagVRBottomBarDebugPositionConfigModule (copy), Data2 (copy), StarterPlayer (copy), Data6 (copy), Default (copy), Data16 (copy), VRHub (copy), Data7 (copy), Data8 (copy), Data10 (copy), Data9 (copy), Data13 (copy), Data14 (copy), Data15 (copy), Data11 (copy)
-	local CoreGuiEnabled = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Backpack)
-	local CoreGuiEnabled1 = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.EmotesMenu)
-	local CoreGuiEnabled2 = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat)
-	local CoreGuiEnabled3 = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
+	-- upvalues: StarterGui (copy), IsSpatialRobloxGuiEnabledModule (copy), config2 (copy), config13 (copy), FFlagVRBottomBarDebugPositionConfigModule (copy), config3 (copy), StarterPlayer (copy), config7 (copy), Default (copy), config17 (copy), VRHub (copy), config8 (copy), config9 (copy), config11 (copy), config10 (copy), config14 (copy), config15 (copy), config16 (copy), config12 (copy)
+	local CoreGuiEnabled = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
 	local List = if IsSpatialRobloxGuiEnabledModule then if FFlagVRBottomBarDebugPositionConfigModule then {
 		p1.getDebugYOffsetUp(), p1.getDebugYOffsetDown(), p1.getDebugZOffsetUp(),
-		p1.getDebugZOffsetDown(), p1.getDebugTextLabel(), Data12, Data1, Data12
-	} else { Data1, Data12 } elseif FFlagVRBottomBarDebugPositionConfigModule then {
+		p1.getDebugZOffsetDown(), p1.getDebugTextLabel(), config13, config2, config13
+	} else { config2, config13 } elseif FFlagVRBottomBarDebugPositionConfigModule then {
 		p1.getDebugYOffsetUp(), p1.getDebugYOffsetDown(), p1.getDebugZOffsetUp(),
-		p1.getDebugZOffsetDown(), p1.getDebugTextLabel(), Data12, Data1, Data12,
-		Data2
-	} else { Data1, Data12, Data2 }
-	local Inverted: boolean = CoreGuiEnabled1 and not (StarterPlayer.UserEmotesEnabled and p1.emotesLoaded == false)
-	local BackpackHasItems = CoreGuiEnabled and p1.backpackHasItems
+		p1.getDebugZOffsetDown(), p1.getDebugTextLabel(), config13, config2,
+		config13, config3
+	} else { config2, config13, config3 }
+	local Inverted: boolean = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.EmotesMenu) and not (StarterPlayer.UserEmotesEnabled and p1.emotesLoaded == false)
+	local BackpackHasItems = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Backpack) and p1.backpackHasItems
 	
-	if CoreGuiEnabled2 then
-		table.insert(List, Data6)
+	if StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat) then
+		table.insert(List, config7)
 	end
 	if Default:ShouldShowJoinVoiceOnDisconnect() then
-		table.insert(List, Data16)
+		table.insert(List, config17)
 	elseif Default:ShouldShowJoinVoice() then
-		table.insert(List, Data16)
+		table.insert(List, config17)
 	end
 	if p1.props.voiceEnabled then
 		table.insert(List, p1.getVoiceIcon())
 	end
-	table.insert(List, Data12)
+	table.insert(List, config13)
 	
 	if VRHub.SafetyBubble and VRHub.SafetyBubble.enabled then
-		table.insert(List, Data7)
+		table.insert(List, config8)
 	else
-		table.insert(List, Data8)
+		table.insert(List, config9)
 	end
 	if VRHub.ShowHighlightedLeaveGameIcon then
-		table.insert(List, Data10)
+		table.insert(List, config11)
 	else
-		table.insert(List, Data9)
+		table.insert(List, config10)
 	end
 	local List1 = {}
 	
 	if Inverted then
-		table.insert(List1, Data13)
+		table.insert(List1, config14)
 	end
-	if CoreGuiEnabled3 then
-		table.insert(List1, Data14)
+	if CoreGuiEnabled then
+		table.insert(List1, config15)
 	end
 	if BackpackHasItems then
-		table.insert(List1, Data15)
+		table.insert(List1, config16)
 	end
 	if #List1 > 0 then
-		table.insert(List, Data11)
+		table.insert(List, config12)
 	end
 	return List, List1
 end
@@ -770,6 +745,8 @@ function TopBarApp.renderWithStyle(p1, p2)
 				-- upvalues: RegisterRoactPanelFunction (upval), PanelType (upval), UIManager (upval)
 				if p3 then
 					RegisterRoactPanelFunction(p3, PanelType.BottomBar)
+					
+					return
 				else
 					UIManager.getInstance():removeRoactPanel(PanelType.BottomBar)
 				end
@@ -815,6 +792,8 @@ function TopBarApp.renderWithStyle(p1, p2)
 				-- upvalues: RegisterRoactPanelFunction (upval), PanelType (upval), UIManager (upval)
 				if p3 then
 					RegisterRoactPanelFunction(p3, PanelType.MoreMenu)
+					
+					return
 				else
 					UIManager.getInstance():removeRoactPanel(PanelType.MoreMenu)
 				end
@@ -889,12 +868,12 @@ function TopBarApp.render(p1)
 end
 
 function TopBarApp.didUpdate(p1, p2, p3)
-	-- upvalues: OtterModule (copy), Config (copy), VRHub (copy)
+	-- upvalues: OtterModule (copy), config1 (copy), VRHub (copy)
 	if p3.lookAway ~= p1.state.lookAway or p3.vrMenuOpen ~= p1.state.vrMenuOpen then
 		if not p1.state.vrMenuOpen and p1.state.lookAway then
-			p1.fadeTransparencyMotor:setGoal(OtterModule.spring(1, Config.Slower))
+			p1.fadeTransparencyMotor:setGoal(OtterModule.spring(1, config1.Slower))
 		else
-			p1.fadeTransparencyMotor:setGoal(OtterModule.spring(0, Config.Default))
+			p1.fadeTransparencyMotor:setGoal(OtterModule.spring(0, config1.Default))
 		end
 	end
 	if p1.state.moreMenuOpen and #p1.state.moreItemList == 0 then

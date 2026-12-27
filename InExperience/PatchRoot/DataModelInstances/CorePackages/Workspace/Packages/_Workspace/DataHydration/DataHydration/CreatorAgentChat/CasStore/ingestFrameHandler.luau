@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local AcpProtocolModule = require(script.Parent.Parent.Acp.AcpProtocol)
+﻿local AcpProtocolModule = require(script.Parent.Parent.Acp.AcpProtocol)
 local _ = require(script.Parent.Parent.createTurnHandle)
 local _ = require(script.Parent.Parent.types)
 

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Reactions = script:FindFirstAncestor("Reactions")
+﻿local Reactions = script:FindFirstAncestor("Reactions")
 local ConstantsModule = require(Reactions.Constants)
 local _ = require(Reactions.Enums.ReactionType)
 
@@ -10,12 +7,12 @@ return function(p1, p2: number)
 	local List = {}
 	local TotalCount = 0
 	
-	for DisplayOrder, PossibleReaction in ConstantsModule.PossibleReactions do
-		local Count = p1[PossibleReaction] or 0
+	for DisplayOrder, possibleReaction in ConstantsModule.PossibleReactions do
+		local Count = p1[possibleReaction] or 0
 		
 		if Count > 0 then
 			table.insert(List, {
-				reactionType = PossibleReaction,
+				reactionType = possibleReaction,
 				count = Count,
 				displayOrder = DisplayOrder
 			})

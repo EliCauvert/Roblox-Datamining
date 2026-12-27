@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 13.8ms ]]
-
-local SharedFlagsModule = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags)
-local _ = require(script.Parent.Parent.types)
+﻿local _ = require(script.Parent.Parent.types)
 local ConstantsModule = require(script.Parent.constants)
 local HistoryPageUtilsModule = require(script.Parent.historyPageUtils)
 local _ = require(script.Parent.sessionDeps)
-local FFlagBuildExperienceHistoryPollTelemetry = SharedFlagsModule.FFlagBuildExperienceHistoryPollTelemetry
+local FFlagBuildExperienceHistoryPollTelemetry = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildExperienceHistoryPollTelemetry
 
 return {
 	createHistoryPolling = function(p1, Callback)
@@ -44,14 +40,13 @@ return {
 			local IngestSessionHistoryResult = p1.deps.ingestSessionHistory(CasSessionId, SessionLoadHistory, AfterSequenceId)
 			
 			if Callback2 ~= nil then
-				local Data = if PollTrigger == nil then nil else {
+				local Config = if PollTrigger == nil then nil else {
 					pollTrigger = PollTrigger,
 					appliedFromThisPoll = #IngestSessionHistoryResult,
 					priorSequenceId = PriorSequenceId
 				}
-				
-				for _, Value in IngestSessionHistoryResult do
-					Callback2(Value, Data)
+				for _, value in IngestSessionHistoryResult do
+					Callback2(value, Config)
 				end
 			end
 			return not Callback1() and #IngestSessionHistoryResult > 0
@@ -59,16 +54,16 @@ return {
 		
 		local function startPollingTurnFromHistory(CasSessionId, ActiveTurnHandle, p2)
 			-- upvalues: HistoryPageUtilsModule (upval), ConstantsModule (upval), p1 (copy), FFlagBuildExperienceHistoryPollTelemetry (upval), pollSessionHistory (copy)
-			local p3 = p2 or {}
-			local ResolveNonNegativeNumberResult = HistoryPageUtilsModule.resolveNonNegativeNumber(p3.rtnIdleFallbackSeconds, ConstantsModule.getRtnIdleFallbackSeconds())
-			local ResolveNonNegativeNumberResult1 = HistoryPageUtilsModule.resolveNonNegativeNumber(p3.rtnSequenceGapFallbackSeconds, ConstantsModule.getRtnSequenceGapFallbackSeconds())
-			local ResolvePositiveNumberResult = HistoryPageUtilsModule.resolvePositiveNumber(p3.pollMinIntervalSeconds, ConstantsModule.getPollMinIntervalSeconds())
-			local ResolvePositiveNumberResult1 = HistoryPageUtilsModule.resolvePositiveNumber(p3.pollMaxIntervalSeconds, ConstantsModule.getPollMaxIntervalSeconds())
+			local P7 = p2 or {}
+			local ResolveNonNegativeNumberResult = HistoryPageUtilsModule.resolveNonNegativeNumber(P7.rtnIdleFallbackSeconds, ConstantsModule.getRtnIdleFallbackSeconds())
+			local ResolveNonNegativeNumberResult1 = HistoryPageUtilsModule.resolveNonNegativeNumber(P7.rtnSequenceGapFallbackSeconds, ConstantsModule.getRtnSequenceGapFallbackSeconds())
+			local ResolvePositiveNumberResult = HistoryPageUtilsModule.resolvePositiveNumber(P7.pollMinIntervalSeconds, ConstantsModule.getPollMinIntervalSeconds())
+			local ResolvePositiveNumberResult1 = HistoryPageUtilsModule.resolvePositiveNumber(P7.pollMaxIntervalSeconds, ConstantsModule.getPollMaxIntervalSeconds())
 			
 			if ResolvePositiveNumberResult1 < ResolvePositiveNumberResult then
 				ResolvePositiveNumberResult1 = ResolvePositiveNumberResult
 			end
-			local AfterSequenceId = p3.afterSequenceId
+			local AfterSequenceId = P7.afterSequenceId
 			
 			if AfterSequenceId ~= nil and ActiveTurnHandle.setHistoryBoundary ~= nil then
 				ActiveTurnHandle.setHistoryBoundary(AfterSequenceId)
@@ -90,34 +85,38 @@ return {
 			local Count1 = 0
 			local Count2 = 0
 			
-			local function shouldStopPolling() --[[ Line: 136 | Recovered 11 calls inlined by the compiler ]]
+			local function shouldStopPolling()
 				-- upvalues: Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy)
 				return Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner()))
 			end
 			
 			local Callback = nil
 			
-			local function stopPolling() --[[ Line: 145 | Recovered 8 calls inlined by the compiler ]]
+			local function _()
 				-- upvalues: Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref)
 				if Flag1 then
 					Flag1 = false
 					Smallest = ResolvePositiveNumberResult
 					Count2 += 1
+					
+					return
 				end
 			end
 			
-			local function startPolling() --[[ Line: 154 | Recovered 4 calls inlined by the compiler ]]
+			local _ = function()
 				-- upvalues: Flag1 (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), Smallest (ref), ResolvePositiveNumberResult (copy), Callback (ref)
 				if not Flag1 and (not Flag and (not ActiveTurnHandle.state(false).isDone and (p1.getCasSessionId() == CasSessionId and (ActiveTurnHandle.isCurrentOwner == nil or ActiveTurnHandle.isCurrentOwner())))) then
 					Flag1 = true
 					Smallest = ResolvePositiveNumberResult
 					Callback(0)
+					
+					return
 				end
 			end
 			
-			local function updatePollingState()
-				-- upvalues: Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag2 (ref), Flag3 (ref), Callback (ref), shouldStopPolling (copy)
-				if shouldStopPolling() then
+			local _ = function()
+				-- upvalues: Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag2 (ref), Flag3 (ref), Callback (ref)
+				if Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) then
 					if Flag1 then
 						Flag1 = false
 						Smallest = ResolvePositiveNumberResult
@@ -137,16 +136,14 @@ return {
 						end
 						return
 					end
-				elseif not Flag1 then
-					return
-				end
+				elseif not Flag1 then return end
 				Flag1 = false
 				Smallest = ResolvePositiveNumberResult
 				Count2 += 1
 			end
 			
 			local function refreshSequenceGapState()
-				-- upvalues: ActiveTurnHandle (copy), v1 (ref), Flag3 (ref), Count1 (ref), ResolveNonNegativeNumberResult1 (copy), Flag (ref), p1 (upval), CasSessionId (copy), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag2 (ref), Callback (ref), shouldStopPolling (copy)
+				-- upvalues: ActiveTurnHandle (copy), v1 (ref), Flag3 (ref), Count1 (ref), ResolveNonNegativeNumberResult1 (copy), Flag (ref), p1 (upval), CasSessionId (copy), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag2 (ref), Callback (ref)
 				local HasSequenceGapFunction = ActiveTurnHandle.hasSequenceGap
 				local HasSequenceGap = HasSequenceGapFunction ~= nil and HasSequenceGapFunction()
 				
@@ -158,11 +155,11 @@ return {
 				
 				if HasSequenceGap then
 					task.delay(ResolveNonNegativeNumberResult1, function()
-						-- upvalues: Count (copy), Count1 (upval), Flag (upval), ActiveTurnHandle (upval), p1 (upval), CasSessionId (upval), v1 (upval), Flag3 (upval), Flag1 (upval), Smallest (upval), ResolvePositiveNumberResult (upval), Count2 (upval), Flag2 (upval), Callback (upval), shouldStopPolling (upval)
-						if Count ~= Count1 or (shouldStopPolling() or not v1) then return end
+						-- upvalues: Count (copy), Count1 (upval), Flag (upval), ActiveTurnHandle (upval), p1 (upval), CasSessionId (upval), v1 (upval), Flag3 (upval), Flag1 (upval), Smallest (upval), ResolvePositiveNumberResult (upval), Count2 (upval), Flag2 (upval), Callback (upval)
+						if Count ~= Count1 or (Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) or not v1) then return end
 						Flag3 = true
 						
-						if shouldStopPolling() then
+						if Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) then
 							if Flag1 then
 								Flag1 = false
 								Smallest = ResolvePositiveNumberResult
@@ -182,15 +179,13 @@ return {
 								end
 								return
 							end
-						elseif not Flag1 then
-							return
-						end
+						elseif not Flag1 then return end
 						Flag1 = false
 						Smallest = ResolvePositiveNumberResult
 						Count2 += 1
 					end)
 				end
-				if shouldStopPolling() then
+				if Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) then
 					if Flag1 then
 						Flag1 = false
 						Smallest = ResolvePositiveNumberResult
@@ -210,9 +205,7 @@ return {
 						end
 						return
 					end
-				elseif not Flag1 then
-					return
-				end
+				elseif not Flag1 then return end
 				Flag1 = false
 				Smallest = ResolvePositiveNumberResult
 				Count2 += 1
@@ -220,26 +213,26 @@ return {
 			
 			local _ = nil
 			
-			local function v36(Delay)
-				-- upvalues: Flag4 (ref), Count (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), ResolveNonNegativeNumberResult (copy), ClockTime (ref), v36 (ref), Flag2 (ref), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag3 (ref), Callback (ref), shouldStopPolling (copy)
+			local function v35(Delay)
+				-- upvalues: Flag4 (ref), Count (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), ResolveNonNegativeNumberResult (copy), ClockTime (ref), v35 (ref), Flag2 (ref), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag3 (ref), Callback (ref)
 				if not Flag4 then
 					Flag4 = true
 					local Count1 = Count
 					task.delay(Delay, function()
-						-- upvalues: Flag4 (upval), Count1 (copy), Count (upval), Flag (upval), ActiveTurnHandle (upval), p1 (upval), CasSessionId (upval), ResolveNonNegativeNumberResult (upval), ClockTime (upval), v36 (upval), Flag2 (upval), Flag1 (upval), Smallest (upval), ResolvePositiveNumberResult (upval), Count2 (upval), Flag3 (upval), Callback (upval), shouldStopPolling (upval)
+						-- upvalues: Flag4 (upval), Count1 (copy), Count (upval), Flag (upval), ActiveTurnHandle (upval), p1 (upval), CasSessionId (upval), ResolveNonNegativeNumberResult (upval), ClockTime (upval), v35 (upval), Flag2 (upval), Flag1 (upval), Smallest (upval), ResolvePositiveNumberResult (upval), Count2 (upval), Flag3 (upval), Callback (upval)
 						Flag4 = false
 						
-						if Count1 ~= Count or shouldStopPolling() then return end
+						if Count1 ~= Count or (Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner()))) then return end
 						local ResolveNonNegativeNumberResultDelta = ResolveNonNegativeNumberResult - (os.clock() - ClockTime)
 						
 						if ResolveNonNegativeNumberResultDelta > 0 then
-							v36(ResolveNonNegativeNumberResultDelta)
+							v35(ResolveNonNegativeNumberResultDelta)
 							
 							return
 						end
 						Flag2 = true
 						
-						if shouldStopPolling() then
+						if Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) then
 							if Flag1 then
 								Flag1 = false
 								Smallest = ResolvePositiveNumberResult
@@ -259,38 +252,48 @@ return {
 								end
 								return
 							end
-						elseif not Flag1 then
-							return
-						end
+						elseif not Flag1 then return end
 						Flag1 = false
 						Smallest = ResolvePositiveNumberResult
 						Count2 += 1
 					end)
+					
+					return
 				end
 			end
 			
-			local function noteRtnActivity() --[[ Line: 219 | Recovered 2 calls inlined by the compiler ]]
-				-- upvalues: ClockTime (ref), Flag2 (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag3 (ref), Callback (ref), v36 (ref), ResolveNonNegativeNumberResult (copy), stopPolling (copy), startPolling (copy), shouldStopPolling (copy)
+			local _ = function()
+				-- upvalues: ClockTime (ref), Flag2 (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag3 (ref), Callback (ref), v35 (ref), ResolveNonNegativeNumberResult (copy)
 				ClockTime = os.clock()
 				Flag2 = false
 				
-				if shouldStopPolling() then
-					stopPolling()
+				if Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) then
+					if Flag1 then
+						Flag1 = false
+						Smallest = ResolvePositiveNumberResult
+						Count2 += 1
+					end
 				elseif Flag2 or Flag3 then
-					startPolling()
-				else
-					stopPolling()
+					if not Flag1 and (not Flag and (not ActiveTurnHandle.state(false).isDone and (p1.getCasSessionId() == CasSessionId and (ActiveTurnHandle.isCurrentOwner == nil or ActiveTurnHandle.isCurrentOwner())))) then
+						Flag1 = true
+						Smallest = ResolvePositiveNumberResult
+						Callback(0)
+					end
+				elseif Flag1 then
+					Flag1 = false
+					Smallest = ResolvePositiveNumberResult
+					Count2 += 1
 				end
-				v36(ResolveNonNegativeNumberResult)
+				v35(ResolveNonNegativeNumberResult)
 			end
 			
 			Callback = function(Delay)
-				-- upvalues: Count2 (ref), Flag1 (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), FFlagBuildExperienceHistoryPollTelemetry (upval), Flag2 (ref), Flag3 (ref), pollSessionHistory (upval), AfterSequenceId (copy), p3 (copy), shouldStopPolling (copy), Smallest (ref), ResolvePositiveNumberResult (copy), refreshSequenceGapState (copy), Callback (ref), ResolvePositiveNumberResult1 (ref), ConstantsModule (upval), stopPolling (copy), startPolling (copy)
+				-- upvalues: Count2 (ref), Flag1 (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), FFlagBuildExperienceHistoryPollTelemetry (upval), Flag2 (ref), Flag3 (ref), pollSessionHistory (upval), AfterSequenceId (copy), P7 (copy), shouldStopPolling (copy), Smallest (ref), ResolvePositiveNumberResult (copy), refreshSequenceGapState (copy), Callback (ref), ResolvePositiveNumberResult1 (ref), ConstantsModule (upval)
 				Count2 += 1
 				local Count: number = Count2
 				task.delay(Delay, function()
-					-- upvalues: Count (copy), Count2 (upval), Flag1 (upval), Flag (upval), ActiveTurnHandle (upval), p1 (upval), CasSessionId (upval), FFlagBuildExperienceHistoryPollTelemetry (upval), Flag2 (upval), Flag3 (upval), pollSessionHistory (upval), AfterSequenceId (upval), p3 (upval), shouldStopPolling (upval), Smallest (upval), ResolvePositiveNumberResult (upval), refreshSequenceGapState (upval), Callback (upval), ResolvePositiveNumberResult1 (upval), ConstantsModule (upval), stopPolling (upval), startPolling (upval)
-					if Count ~= Count2 or not Flag1 or shouldStopPolling() then return end
+					-- upvalues: Count (copy), Count2 (upval), Flag1 (upval), Flag (upval), ActiveTurnHandle (upval), p1 (upval), CasSessionId (upval), FFlagBuildExperienceHistoryPollTelemetry (upval), Flag2 (upval), Flag3 (upval), pollSessionHistory (upval), AfterSequenceId (upval), P7 (upval), shouldStopPolling (upval), Smallest (upval), ResolvePositiveNumberResult (upval), refreshSequenceGapState (upval), Callback (upval), ResolvePositiveNumberResult1 (upval), ConstantsModule (upval)
+					if Count ~= Count2 or not Flag1 or (Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner()))) then return end
 					local Both: string? = nil
 					local PriorSequenceId = nil
 					
@@ -299,17 +302,27 @@ return {
 						local GetLatestProcessedSequenceNumberFunction = ActiveTurnHandle.getLatestProcessedSequenceNumber
 						PriorSequenceId = if GetLatestProcessedSequenceNumberFunction == nil then nil else GetLatestProcessedSequenceNumberFunction()
 					end
-					local PollSessionHistoryResult = pollSessionHistory(CasSessionId, AfterSequenceId, p3.onDroppedChatMessage, shouldStopPolling, Both, PriorSequenceId)
+					local PollSessionHistoryResult = pollSessionHistory(CasSessionId, AfterSequenceId, P7.onDroppedChatMessage, shouldStopPolling, Both, PriorSequenceId)
 					
 					if not Flag and (not ActiveTurnHandle.state(false).isDone and (p1.getCasSessionId() == CasSessionId and (ActiveTurnHandle.isCurrentOwner == nil or ActiveTurnHandle.isCurrentOwner()))) then
 						refreshSequenceGapState()
 						
-						if shouldStopPolling() then
-							stopPolling()
+						if Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) then
+							if Flag1 then
+								Flag1 = false
+								Smallest = ResolvePositiveNumberResult
+								Count2 += 1
+							end
 						elseif Flag2 or Flag3 then
-							startPolling()
-						else
-							stopPolling()
+							if not Flag1 and (not Flag and (not ActiveTurnHandle.state(false).isDone and (p1.getCasSessionId() == CasSessionId and (ActiveTurnHandle.isCurrentOwner == nil or ActiveTurnHandle.isCurrentOwner())))) then
+								Flag1 = true
+								Smallest = ResolvePositiveNumberResult
+								Callback(0)
+							end
+						elseif Flag1 then
+							Flag1 = false
+							Smallest = ResolvePositiveNumberResult
+							Count2 += 1
 						end
 						if not Flag1 then return end
 						if PollSessionHistoryResult then
@@ -318,21 +331,67 @@ return {
 							Smallest = math.min(ResolvePositiveNumberResult1, Smallest * ConstantsModule.getPollBackoffMultiplier())
 						end
 						Callback(Smallest)
+						
+						return
 					elseif Flag1 then
 						Flag1 = false
 						Smallest = ResolvePositiveNumberResult
 						Count2 += 1
+						
+						return
+					else
 					end
 				end)
 			end
 			
 			local OnNotificationResult = ActiveTurnHandle.onNotification(function()
-				-- upvalues: ClockTime (ref), Flag2 (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag3 (ref), Callback (ref), v36 (ref), ResolveNonNegativeNumberResult (copy), refreshSequenceGapState (copy), stopPolling (copy), startPolling (copy), shouldStopPolling (copy), noteRtnActivity (copy)
-				noteRtnActivity()
+				-- upvalues: ClockTime (ref), Flag2 (ref), Flag (ref), ActiveTurnHandle (copy), p1 (upval), CasSessionId (copy), Flag1 (ref), Smallest (ref), ResolvePositiveNumberResult (copy), Count2 (ref), Flag3 (ref), Callback (ref), v35 (ref), ResolveNonNegativeNumberResult (copy), refreshSequenceGapState (copy)
+				ClockTime = os.clock()
+				Flag2 = false
+				
+				if Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) then
+					if Flag1 then
+						Flag1 = false
+						Smallest = ResolvePositiveNumberResult
+						Count2 += 1
+					end
+				elseif Flag2 or Flag3 then
+					if not Flag1 and (not Flag and (not ActiveTurnHandle.state(false).isDone and (p1.getCasSessionId() == CasSessionId and (ActiveTurnHandle.isCurrentOwner == nil or ActiveTurnHandle.isCurrentOwner())))) then
+						Flag1 = true
+						Smallest = ResolvePositiveNumberResult
+						Callback(0)
+					end
+				elseif Flag1 then
+					Flag1 = false
+					Smallest = ResolvePositiveNumberResult
+					Count2 += 1
+				end
+				v35(ResolveNonNegativeNumberResult)
 				refreshSequenceGapState()
 			end)
 			refreshSequenceGapState()
-			noteRtnActivity()
+			ClockTime = os.clock()
+			Flag2 = false
+			
+			if Flag or (ActiveTurnHandle.state(false).isDone or (p1.getCasSessionId() ~= CasSessionId or ActiveTurnHandle.isCurrentOwner ~= nil and not ActiveTurnHandle.isCurrentOwner())) then
+				if Flag1 then
+					Flag1 = false
+					Smallest = ResolvePositiveNumberResult
+					Count2 += 1
+				end
+			elseif Flag2 or Flag3 then
+				if not Flag1 and (not Flag and (not ActiveTurnHandle.state(false).isDone and (p1.getCasSessionId() == CasSessionId and (ActiveTurnHandle.isCurrentOwner == nil or ActiveTurnHandle.isCurrentOwner())))) then
+					Flag1 = true
+					Smallest = ResolvePositiveNumberResult
+					Callback(0)
+				end
+			elseif Flag1 then
+				Flag1 = false
+				Smallest = ResolvePositiveNumberResult
+				Count2 += 1
+			end
+			v35(ResolveNonNegativeNumberResult)
+			
 			return function()
 				-- upvalues: Flag (ref), Count (ref), Count1 (ref), Count2 (ref), OnNotificationResult (copy)
 				Flag = true

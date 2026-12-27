@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local IXPService = game:GetService("IXPService")
+﻿local IXPService = game:GetService("IXPService")
 local ExpChatFriendsTabFewFriendsUserExperimentLayer = game:DefineFastString("ExpChatFriendsTabFewFriendsUserExperimentLayer", "ExperienceChat.FriendsTab.FewFriendsUser")
 local Flag = false
 
@@ -14,6 +11,8 @@ return {
 				-- upvalues: IXPService (upval), ExpChatFriendsTabFewFriendsUserExperimentLayer (upval)
 				IXPService:LogFlagLinkedUserLayerExposure(ExpChatFriendsTabFewFriendsUserExperimentLayer)
 			end)
+			
+			return
 		end
 	end
 }

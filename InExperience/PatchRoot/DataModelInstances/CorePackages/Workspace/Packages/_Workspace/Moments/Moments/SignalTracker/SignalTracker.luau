@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Config = {
+﻿local config = {
 	View = {
 		ids = "signal_view_item_ids",
 		values = "signal_view_duration_seconds"
@@ -29,20 +26,20 @@ local function createSignalTracker()
 end
 
 function Module.recordSignal(p1, p2, p3, p4)
-	-- upvalues: Config (copy)
-	local Setting = Config[p3]
+	-- upvalues: config (copy)
+	local Entry = config[p3]
 	
-	if Setting == nil then return end
+	if Entry == nil then return end
 	local Payload = p1._payload
 	local Counts = p1._counts
-	local Ids = Setting.ids
+	local Ids = Entry.ids
 	local List = Payload[Ids]
 	
 	if not List then
 		List = {}
 		Payload[Ids] = List
 	end
-	local Values = Setting.values
+	local Values = Entry.values
 	local List1 = if Values then Payload[Values] else nil
 	
 	if Values and not List1 then

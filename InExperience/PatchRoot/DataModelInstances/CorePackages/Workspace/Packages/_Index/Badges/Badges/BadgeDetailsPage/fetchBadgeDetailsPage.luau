@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local Badges = script:FindFirstAncestor("Badges")
 local Parent = Badges.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -10,7 +7,7 @@ local SduiResponseType = SduiSharedUtilitiesModule.SduiResponseType
 local GetSduiApiStoreFunction = SduiSharedUtilitiesModule.getSduiApiStore
 local GetBadgeDetailsPageKeyModule = require(script.Parent.getBadgeDetailsPageKey)
 
-local function getLocalPlayerUserId() --[[ Line: 12 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
@@ -24,30 +21,34 @@ local function getLocalPlayerUserId() --[[ Line: 12 | Recovered 1 call inlined b
 end
 
 return function(p1, LoadTimer)
-	-- upvalues: Players (copy), Parent (copy), Badges (copy), SduiSharedUtilitiesModule (copy), GetSduiApiStoreFunction (copy), SduiResponseType (copy), AppPage (copy), GetBadgeDetailsPageKeyModule (copy), getLocalPlayerUserId (copy)
-	local LocalPlayerUserId = getLocalPlayerUserId()
+	-- upvalues: Players (copy), Parent (copy), Badges (copy), SduiSharedUtilitiesModule (copy), GetSduiApiStoreFunction (copy), SduiResponseType (copy), AppPage (copy), GetBadgeDetailsPageKeyModule (copy)
+	local LocalPlayer = Players.LocalPlayer
+	local v1 = nil
+	
+	if LocalPlayer then
+		local UserId: number = LocalPlayer.UserId
+		v1 = if UserId <= 0 then nil else tostring(UserId)
+	else
+		v1 = nil
+	end
 	local ServiceContractsProtoModule = require(Parent.ServiceContractsProto)
 	local BadgeDetailsPage = ServiceContractsProtoModule.apppageplatform.badges.badge_details_page
-	local SduiApiStorePostConfigContentType = SduiSharedUtilitiesModule.SduiApiStorePostConfigContentType
-	local SduiCapabilities = SduiSharedUtilitiesModule.SduiCapabilities
-	local Url = require(Badges.BadgesSeeAllPage.getBadgeDetailsPostUrl)()
-	local NewResult = BadgeDetailsPage.BadgeDetailsPageRequest.new({
-		badge_id = tonumber(p1),
-		user_id = if LocalPlayerUserId then tonumber(LocalPlayerUserId) else nil,
-		page_entry_format = ServiceContractsProtoModule.apppageplatform.shared.page_entry_content.PageEntryFormat.toNumber("PAGE_ENTRY_FORMAT_UNIVERSAL"),
-		client_capabilities = SduiCapabilities.buildClientCapabilities()
-	})
 	GetSduiApiStoreFunction().fetchIfNeeded({
 		responseType = SduiResponseType.Protobuf,
-		url = Url,
+		url = require(Badges.BadgesSeeAllPage.getBadgeDetailsPostUrl)(),
 		surfaceKey = AppPage.BadgeDetails,
 		configKey = GetBadgeDetailsPageKeyModule(p1),
 		loadTimer = LoadTimer,
 		apiProto = BadgeDetailsPage.BadgeDetailsPageV2Response,
 		postConfig = {
-			contentType = SduiApiStorePostConfigContentType.Proto,
+			contentType = SduiSharedUtilitiesModule.SduiApiStorePostConfigContentType.Proto,
 			protoMessage = BadgeDetailsPage.BadgeDetailsPageRequest,
-			body = NewResult
+			body = BadgeDetailsPage.BadgeDetailsPageRequest.new({
+				badge_id = tonumber(p1),
+				user_id = if v1 then tonumber(v1) else nil,
+				page_entry_format = ServiceContractsProtoModule.apppageplatform.shared.page_entry_content.PageEntryFormat.toNumber("PAGE_ENTRY_FORMAT_UNIVERSAL"),
+				client_capabilities = SduiSharedUtilitiesModule.SduiCapabilities.buildClientCapabilities()
+			})
 		}
 	})
 end

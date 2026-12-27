@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("Moments").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("Moments").Parent.React)
 
 return function(p1, Callback, Current, p2, p3)
 	-- upvalues: ReactModule (copy)
@@ -12,14 +9,14 @@ return function(p1, Callback, Current, p2, p3)
 		UseRefResult.current = nil
 		
 		if Callback == nil or not ContainsPointFunction(p4) then return end
-		local Enabled = p5 < 2
+		local v1 = p5 < 2
 		
-		if not p3 or Enabled and not p2 then
+		if not p3 or v1 and not p2 then
 			Callback(Current)
 			
 			return
 		end
-		if Enabled then
+		if v1 then
 			UseRefResult.current = Current
 		end
 	end, {

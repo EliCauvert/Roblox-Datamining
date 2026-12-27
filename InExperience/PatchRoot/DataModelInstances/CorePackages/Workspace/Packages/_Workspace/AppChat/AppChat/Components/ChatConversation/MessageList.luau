@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.1ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RoactModule = require(Parent.Roact)
 local BidirectionalFlatList = require(Parent.VirtualizedList).BidirectionalFlatList
@@ -70,8 +67,8 @@ MessageList.defaultProps = {
 	closeKeyboard = function() end
 }
 
-local function compareItemData(Item, FirstItem): boolean --[[ Line: 92 | Recovered 1 call inlined by the compiler ]]
-	return Item ~= nil and FirstItem ~= nil and (if Item.stable_key == nil then Item.messageId ~= nil and Item.messageId == FirstItem.messageId else Item.stable_key == FirstItem.stable_key or Item.messageId ~= nil and Item.messageId == FirstItem.messageId)
+local function compareItemData(p1, p2): boolean
+	return p1 ~= nil and p2 ~= nil and (if p1.stable_key == nil then p1.messageId ~= nil and p1.messageId == p2.messageId else p1.stable_key == p2.stable_key or p1.messageId ~= nil and p1.messageId == p2.messageId)
 end
 
 function MessageList.init(p1)
@@ -234,8 +231,8 @@ function MessageList.init(p1)
 	function p1.disconnectScrolledAwayListener()
 		-- upvalues: p1 (copy)
 		if p1.scrolledAwayConnections == nil then return end
-		for _, ScrolledAwayConnection in p1.scrolledAwayConnections do
-			ScrolledAwayConnection:Disconnect()
+		for _, scrolledAwayConnection in p1.scrolledAwayConnections do
+			scrolledAwayConnection:Disconnect()
 		end
 		p1.scrolledAwayConnections = nil
 	end
@@ -256,7 +253,7 @@ function MessageList.init(p1)
 		p1.scrolledAwayConnections = ScrolledAwayConnections
 		local Flag = false
 		
-		local function report() --[[ Line: 326 | Recovered 1 call inlined by the compiler ]]
+		local function report()
 			-- upvalues: Flag (ref), p1 (upval), ScrolledAwayConnections (copy), ScrollRef (copy)
 			if not Flag then
 				Flag = true
@@ -268,6 +265,8 @@ function MessageList.init(p1)
 						p1.reportScrolledAwayFromLatest(ScrollRef)
 					end
 				end)
+				
+				return
 			end
 		end
 		
@@ -278,7 +277,17 @@ function MessageList.init(p1)
 		} do
 			table.insert(ScrolledAwayConnections, ScrollRef:GetPropertyChangedSignal(PropertyName):Connect(report))
 		end
-		report()
+		if not Flag then
+			Flag = true
+			task.defer(function()
+				-- upvalues: Flag (ref), p1 (upval), ScrolledAwayConnections (copy), ScrollRef (copy)
+				Flag = false
+				
+				if p1.scrolledAwayConnections == ScrolledAwayConnections then
+					p1.reportScrolledAwayFromLatest(ScrollRef)
+				end
+			end)
+		end
 	end
 	
 	function p1.scrollToLatest()
@@ -335,7 +344,6 @@ function MessageList.init(p1)
 end
 
 function MessageList.getDerivedStateFromProps(p2, p3)
-	-- upvalues: compareItemData (copy)
 	if p3.firstItem == nil then
 		return { startIndex = 1 }
 	end
@@ -344,7 +352,7 @@ function MessageList.getDerivedStateFromProps(p2, p3)
 		local Item = p2.itemList[StartIndex]
 		local FirstItem = p3.firstItem
 		
-		if compareItemData(Item, FirstItem) then break end
+		if Item ~= nil and FirstItem ~= nil and (if Item.stable_key == nil then Item.messageId ~= nil and Item.messageId == FirstItem.messageId else Item.stable_key == FirstItem.stable_key or Item.messageId ~= nil and Item.messageId == FirstItem.messageId) then break end
 		StartIndex += 1
 	end
 	return if #p2.itemList < StartIndex then { startIndex = 1 } else { startIndex = StartIndex }
@@ -538,11 +546,7 @@ end
 
 function MessageList.render(p4)
 	-- upvalues: FFlagAppChatConversationLoadingSkeletonModule (copy), RoactModule (copy), ConversationMessageSkeletonListModule (copy)
-	if FFlagAppChatConversationLoadingSkeletonModule and p4.props.isInitialMessageLoading then
-		return RoactModule.createElement(ConversationMessageSkeletonListModule, { size = p4.props.Size })
-	else
-		return if #p4.props.itemList == 0 then p4:renderEmptyMessageList() else p4:renderScrollingFrame()
-	end
+	return if FFlagAppChatConversationLoadingSkeletonModule and p4.props.isInitialMessageLoading then RoactModule.createElement(ConversationMessageSkeletonListModule, { size = p4.props.Size }) elseif #p4.props.itemList == 0 then p4:renderEmptyMessageList() else p4:renderScrollingFrame()
 end
 
 return MessageList

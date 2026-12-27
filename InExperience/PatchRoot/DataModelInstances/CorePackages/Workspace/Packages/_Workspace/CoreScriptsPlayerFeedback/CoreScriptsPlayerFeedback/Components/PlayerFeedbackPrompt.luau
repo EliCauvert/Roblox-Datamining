@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
-
-local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
+﻿local CoreScriptsPlayerFeedback = script:FindFirstAncestor("CoreScriptsPlayerFeedback")
 local Parent = CoreScriptsPlayerFeedback.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
@@ -57,9 +54,9 @@ return (ReactModule.memo(function(p1)
 			end)
 		end
 	end, { UseStateResult })
-	local MinFeedbackLength = ConstantsModule.MIN_FEEDBACK_LENGTH
-	local MaxFeedbackLength = ConstantsModule.MAX_FEEDBACK_LENGTH
-	local DelayedInputAnimSec = ConstantsModule.DELAYED_INPUT_ANIM_SEC
+	local MINFEEDBACKLENGTH = ConstantsModule.MIN_FEEDBACK_LENGTH
+	local MAXFEEDBACKLENGTH = ConstantsModule.MAX_FEEDBACK_LENGTH
+	local DELAYEDINPUTANIMSEC = ConstantsModule.DELAYED_INPUT_ANIM_SEC
 	ReactModule.useEffect(function()
 		-- upvalues: MouseIconOverrideService (upval)
 		MouseIconOverrideService.push("PlayerFeedbackPromptOverride", Enum.OverrideMouseIconBehavior.ForceShow)
@@ -70,9 +67,9 @@ return (ReactModule.memo(function(p1)
 		end
 	end, {})
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult1 (copy), MinFeedbackLength (copy), MaxFeedbackLength (copy), UseStateResult2_2 (copy), TelemetryService (upval), p1 (copy)
-		if #UseStateResult1 < MinFeedbackLength then return end
-		if MaxFeedbackLength >= #UseStateResult1 then
+		-- upvalues: UseStateResult1 (copy), MINFEEDBACKLENGTH (copy), MAXFEEDBACKLENGTH (copy), UseStateResult2_2 (copy), TelemetryService (upval), p1 (copy)
+		if #UseStateResult1 < MINFEEDBACKLENGTH then return end
+		if MAXFEEDBACKLENGTH >= #UseStateResult1 then
 			UseStateResult2_2(true)
 			pcall(function()
 				-- upvalues: TelemetryService (upval)
@@ -90,6 +87,8 @@ return (ReactModule.memo(function(p1)
 				end
 			end)
 			p1.closePrompt()
+			
+			return
 		end
 	end, { UseStateResult1 })
 	local UseResult1 = ReactModule.useCallback(function()
@@ -140,7 +139,7 @@ return (ReactModule.memo(function(p1)
 	end, { UseResult, UseResult1 })
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), GuiService (upval)
-		local function trySelect() --[[ Line: 173 | Recovered 1 call inlined by the compiler ]]
+		local function trySelect()
 			-- upvalues: UseRefResult (upval), GuiService (upval)
 			local Current = UseRefResult.current
 			
@@ -158,11 +157,18 @@ return (ReactModule.memo(function(p1)
 		task.delay(0.2, trySelect)
 		task.delay(0.25, trySelect)
 		local Connection = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-			-- upvalues: GuiService (upval), UseRefResult (upval), trySelect (copy)
+			-- upvalues: GuiService (upval), UseRefResult (upval)
 			local SelectedCoreObject = GuiService.SelectedCoreObject
 			
 			if SelectedCoreObject == nil or SelectedCoreObject and not SelectedCoreObject.Parent then
-				trySelect()
+				local Current = UseRefResult.current
+				
+				if Current then
+					pcall(function()
+						-- upvalues: GuiService (upval), Current (copy)
+						GuiService:Select(Current)
+					end)
+				end
 			end
 		end)
 		
@@ -171,10 +177,9 @@ return (ReactModule.memo(function(p1)
 			Connection:Disconnect()
 		end
 	end, {})
-	local Title = UseLocalizationResult.Title
 	local Submitting = UseStateResult3 and UseLocalizationResult.Submitting or UseLocalizationResult.Submit
 	local Placeholder = UseLocalizationResult.Placeholder
-	local IsMaxFeedbackLengthAbove: boolean = MinFeedbackLength <= #UseStateResult1 and #UseStateResult1 <= MaxFeedbackLength
+	local IsMAXFEEDBACKLENGTHAbove: boolean = MINFEEDBACKLENGTH <= #UseStateResult1 and #UseStateResult1 <= MAXFEEDBACKLENGTH
 	local UseResult2 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseStateResult2_1 (copy)
 		UseStateResult2_1(p2.Text)
@@ -183,10 +188,10 @@ return (ReactModule.memo(function(p1)
 	
 	return ReactModule.createElement(InteractiveAlert, {
 		isMiddleContentFocusable = true,
-		title = Title,
+		title = UseLocalizationResult.Title,
 		onCloseClicked = UseResult1,
 		buttonStackInfo = ReactModule.useMemo(function()
-			-- upvalues: ButtonType (upval), UseResult (copy), Submitting (copy), p1 (copy), DelayedInputAnimSec (copy), IsMaxFeedbackLengthAbove (copy), UseStateResult3 (copy)
+			-- upvalues: ButtonType (upval), UseResult (copy), Submitting (copy), p1 (copy), DELAYEDINPUTANIMSEC (copy), IsMAXFEEDBACKLENGTHAbove (copy), UseStateResult3 (copy)
 			return {
 				buttons = {
 					{
@@ -196,8 +201,8 @@ return (ReactModule.memo(function(p1)
 							text = Submitting,
 							isDelayedInput = p1.enableInputDelayed,
 							enableInputDelayed = p1.enableInputDelayed,
-							delayInputSeconds = DelayedInputAnimSec,
-							isDisabled = not IsMaxFeedbackLengthAbove,
+							delayInputSeconds = DELAYEDINPUTANIMSEC,
+							isDisabled = not IsMAXFEEDBACKLENGTHAbove,
 							isLoading = UseStateResult3
 						}
 					}
@@ -207,12 +212,12 @@ return (ReactModule.memo(function(p1)
 			UseResult,
 			Submitting,
 			p1.enableInputDelayed,
-			IsMaxFeedbackLengthAbove,
+			IsMAXFEEDBACKLENGTHAbove,
 			UseStateResult3
 		}),
 		middleContent = ReactModule.useCallback(function()
 			-- upvalues: UseStyleResult (copy), UseScreenSizeResult (copy), ConstantsModule (upval), ReactModule (upval), UseLocalizationResult (copy), NormalizeFontFaceFunction (upval), ImageSetLabel (upval), ComponentAssetsCircle21 (upval), UseStateResult1 (copy), Placeholder (copy), UseRefResult (copy), UseResult2 (copy)
-			local FlooredRelativeSize = math.floor(UseStyleResult.Font.Body.RelativeSize * UseStyleResult.Font.BaseSize)
+			local Floored = math.floor(UseStyleResult.Font.Body.RelativeSize * UseStyleResult.Font.BaseSize)
 			local Largest = math.max(ConstantsModule.MIN_TEXTBOX_HEIGHT, (math.min(ConstantsModule.MAX_TEXTBOX_HEIGHT, (math.clamp(UseScreenSizeResult.Y - 320, ConstantsModule.MIN_TEXTBOX_HEIGHT, ConstantsModule.MAX_TEXTBOX_HEIGHT)))))
 			
 			return ReactModule.createElement("Frame", {
@@ -237,7 +242,7 @@ return (ReactModule.memo(function(p1)
 					TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
 					TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
 					FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.BodyLarge.Font),
-					TextSize = FlooredRelativeSize,
+					TextSize = Floored,
 					Size = UDim2.new(1, 0, 0, 0),
 					AutomaticSize = Enum.AutomaticSize.Y
 				}),
@@ -275,7 +280,7 @@ return (ReactModule.memo(function(p1)
 							TextTransparency = UseStyleResult.Theme.TextEmphasis.Transparency,
 							PlaceholderColor3 = UseStyleResult.Theme.TextMuted.Color,
 							FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.BodyLarge.Font),
-							TextSize = FlooredRelativeSize,
+							TextSize = Floored,
 							ClearTextOnFocus = false,
 							MultiLine = true,
 							OverlayNativeInput = true,

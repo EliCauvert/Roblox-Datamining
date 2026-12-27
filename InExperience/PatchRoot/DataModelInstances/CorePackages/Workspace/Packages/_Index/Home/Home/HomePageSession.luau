@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
+﻿local HttpService = game:GetService("HttpService")
 
-local HttpService = game:GetService("HttpService")
-
-local function newSessionId()
+local function _()
 	-- upvalues: HttpService (copy)
 	return HttpService:GenerateGUID(false):lower()
 end

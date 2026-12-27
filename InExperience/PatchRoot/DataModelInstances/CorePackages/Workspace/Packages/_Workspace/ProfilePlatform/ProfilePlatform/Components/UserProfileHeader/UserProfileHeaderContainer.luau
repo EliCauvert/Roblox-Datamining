@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local UserLibModule = require(Parent.UserLib)
-local NavigationModule = require(Parent.Navigation)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local SetAliasModule = require(Parent.SetAlias)
 local NetworkingUsersModule = require(ProfilePlatform.Networking.NetworkingUsers)
 local UseEffectOnceFunction = RoactUtilsModule.Hooks.useEffectOnce
 local Constants = UserLibModule.Utils.Constants
 local GetRbxthumbWithTypeSizeAndOptionsFunction = UserLibModule.Utils.getRbxthumbWithTypeSizeAndOptions
-local UseNavigationFunction = NavigationModule.useNavigation
+local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local _ = require(ProfilePlatform.Contexts.ProfileWrapperContext)
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local SocialStopwatchModule = require(Parent.SocialStopwatch)
@@ -77,6 +73,8 @@ return function(p1)
 				screen = EnumsModule1.Screens.EditDisplayName,
 				initialDisplayName = UseProfileJsonComponentModuleResult.names.primaryName
 			})
+			
+			return
 		else
 			UseNavigationResult.navigate(EnumsModule.Screens.EditDisplayNameErrorModal)
 		end
@@ -112,7 +110,7 @@ return function(p1)
 		end
 	end
 	local CreateElementFunction = ReactModule.createElement
-	local Data = {
+	local config = {
 		userThumbnail = RbxthumbWithTypeSizeAndOptions,
 		layoutOrder = p1.layoutOrder,
 		userId = tonumber(ProfileId),
@@ -122,16 +120,16 @@ return function(p1)
 	
 	if UseProfileWrapperContextModuleResult.profileUserNickname then
 	end
-	Data.primaryName = PrimaryName
-	Data.username = UseProfileJsonComponentModuleResult.names.username
-	Data.isPremium = UseProfileJsonComponentModuleResult.isPremium
-	Data.isVerified = UseProfileJsonComponentModuleResult.isVerified
-	Data.isRobloxAdmin = UseProfileJsonComponentModuleResult.isRobloxAdmin
-	Data.isEdited = UseProfileJsonComponentModuleResult.editName and UseProfileJsonComponentModuleResult.editName.isEdited
-	Data.shouldDisplayUserProfileSettings = if FFlagMoveInExperienceModeToEditProfile then nil else HasUserProfileSettings
-	Data.isInExperienceNameEnabled = if FFlagMoveInExperienceModeToEditProfile then nil else IsInExperienceNameEnabled
-	Data.shouldDisplayCounts = HasCounts
-	Data.platformName = PlatformName
+	config.primaryName = PrimaryName
+	config.username = UseProfileJsonComponentModuleResult.names.username
+	config.isPremium = UseProfileJsonComponentModuleResult.isPremium
+	config.isVerified = UseProfileJsonComponentModuleResult.isVerified
+	config.isRobloxAdmin = UseProfileJsonComponentModuleResult.isRobloxAdmin
+	config.isEdited = UseProfileJsonComponentModuleResult.editName and UseProfileJsonComponentModuleResult.editName.isEdited
+	config.shouldDisplayUserProfileSettings = if FFlagMoveInExperienceModeToEditProfile then nil else HasUserProfileSettings
+	config.isInExperienceNameEnabled = if FFlagMoveInExperienceModeToEditProfile then nil else IsInExperienceNameEnabled
+	config.shouldDisplayCounts = HasCounts
+	config.platformName = PlatformName
 	
-	return CreateElementFunction(UserProfileHeaderModule, Data)
+	return CreateElementFunction(UserProfileHeaderModule, config)
 end

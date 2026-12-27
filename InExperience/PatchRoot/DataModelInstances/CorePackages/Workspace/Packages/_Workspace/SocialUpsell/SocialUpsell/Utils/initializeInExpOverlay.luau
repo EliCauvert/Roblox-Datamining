@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
 local ContextActionService = game:GetService("ContextActionService")
 local SocialUpsell = script:FindFirstAncestor("SocialUpsell")
@@ -48,6 +45,8 @@ return function()
 		-- upvalues: OverlayStoreModule (copy)
 		if OverlayStoreModule.getCurrentOverlayType(p1) then
 			mount()
+			
+			return
 		else
 			unmount()
 		end

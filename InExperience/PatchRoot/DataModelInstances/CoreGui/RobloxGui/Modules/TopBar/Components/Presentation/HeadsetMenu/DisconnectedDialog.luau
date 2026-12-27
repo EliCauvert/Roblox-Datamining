@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
@@ -14,12 +11,10 @@ local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local WithStyleFunction = UIBloxModule.Core.Style.withStyle
-local Images = UIBloxModule.App.ImageSet.Images
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
-local Modules = CoreGui.RobloxGui.Modules
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-local InGameMenuConstantsModule = require(Modules.InGameMenuConstants)
-local IconsStatusAlert = Images["icons/status/alert"]
+local InGameMenuConstantsModule = require(CoreGui.RobloxGui.Modules.InGameMenuConstants)
+local IconsStatusAlert = UIBloxModule.App.ImageSet.Images["icons/status/alert"]
 local DisconnectedDialog = RoactModule.PureComponent:extend("DisconnectedDialog")
 DisconnectedDialog.validateProps = TModule.strictInterface({
 	visible = TModule.boolean,
@@ -50,52 +45,7 @@ function DisconnectedDialog.render(p1)
 		-- upvalues: RobloxTranslatorModule (upval), RoactModule (upval), InteractiveAlert (upval), FitFrameVertical (upval), ImageSetLabel (upval), IconsStatusAlert (upval), FitTextLabel (upval), ButtonType (upval), p1 (copy), CoreGui (upval), InGameMenuConstantsModule (upval)
 		local Theme = p2.Theme
 		local _Font = p2.Font
-		local InGameConnectionErrorHeadingVRDisconnected = RobloxTranslatorModule:FormatByKey("InGame.ConnectionError.Heading.VRDisconnected")
 		local InGameConnectionErrorMessageRestartApp = RobloxTranslatorModule:FormatByKey("InGame.ConnectionError.Message.RestartApp")
-		local Element = RoactModule.createElement(InteractiveAlert, {
-			title = InGameConnectionErrorHeadingVRDisconnected,
-			middleContent = function()
-				-- upvalues: RoactModule (upval), FitFrameVertical (upval), ImageSetLabel (upval), IconsStatusAlert (upval), FitTextLabel (upval), _Font (copy), InGameConnectionErrorMessageRestartApp (copy), Theme (copy)
-				return RoactModule.createElement(FitFrameVertical, {
-					BackgroundTransparency = 1,
-					width = UDim.new(1, 0),
-					FillDirection = Enum.FillDirection.Vertical,
-					HorizontalAlignment = Enum.HorizontalAlignment.Center,
-					VerticalAlignment = Enum.VerticalAlignment.Center,
-					contentPadding = UDim.new(0, 24)
-				}, {
-					Icon = RoactModule.createElement(ImageSetLabel, {
-						LayoutOrder = 1,
-						BackgroundTransparency = 1,
-						ImageTransparency = 0,
-						Position = UDim2.new(0, 5, 0, 5),
-						Size = UDim2.fromOffset(40, 40),
-						Image = IconsStatusAlert
-					}),
-					BodyText = RoactModule.createElement(FitTextLabel, {
-						LayoutOrder = 2,
-						BackgroundTransparency = 1,
-						width = FitTextLabel.Width.FitToText,
-						Font = _Font.Body.Font,
-						Text = InGameConnectionErrorMessageRestartApp,
-						TextSize = _Font.BaseSize * _Font.Body.RelativeSize,
-						TextColor3 = Theme.TextDefault.Color
-					})
-				})
-			end,
-			buttonStackInfo = {
-				buttons = {
-					{
-						buttonType = ButtonType.PrimarySystem,
-						props = {
-							onActivated = p1.props.onConfirm,
-							text = RobloxTranslatorModule:FormatByKey("InGame.ConnectionError.Action.Restart")
-						}
-					}
-				}
-			},
-			screenSize = p1.props.screenSize
-		})
 		
 		return RoactModule.createElement(RoactModule.Portal, { target = CoreGui }, {
 			HeadsetDisconnectedDialog = RoactModule.createElement("ScreenGui", {
@@ -111,7 +61,52 @@ function DisconnectedDialog.render(p1)
 					BackgroundColor3 = Theme.Overlay.Color,
 					BackgroundTransparency = Theme.Overlay.Transparency,
 					Size = UDim2.fromScale(1, 1)
-				}, { Alert = Element })
+				}, {
+					Alert = RoactModule.createElement(InteractiveAlert, {
+						title = RobloxTranslatorModule:FormatByKey("InGame.ConnectionError.Heading.VRDisconnected"),
+						middleContent = function()
+							-- upvalues: RoactModule (upval), FitFrameVertical (upval), ImageSetLabel (upval), IconsStatusAlert (upval), FitTextLabel (upval), _Font (copy), InGameConnectionErrorMessageRestartApp (copy), Theme (copy)
+							return RoactModule.createElement(FitFrameVertical, {
+								BackgroundTransparency = 1,
+								width = UDim.new(1, 0),
+								FillDirection = Enum.FillDirection.Vertical,
+								HorizontalAlignment = Enum.HorizontalAlignment.Center,
+								VerticalAlignment = Enum.VerticalAlignment.Center,
+								contentPadding = UDim.new(0, 24)
+							}, {
+								Icon = RoactModule.createElement(ImageSetLabel, {
+									LayoutOrder = 1,
+									BackgroundTransparency = 1,
+									ImageTransparency = 0,
+									Position = UDim2.new(0, 5, 0, 5),
+									Size = UDim2.fromOffset(40, 40),
+									Image = IconsStatusAlert
+								}),
+								BodyText = RoactModule.createElement(FitTextLabel, {
+									LayoutOrder = 2,
+									BackgroundTransparency = 1,
+									width = FitTextLabel.Width.FitToText,
+									Font = _Font.Body.Font,
+									Text = InGameConnectionErrorMessageRestartApp,
+									TextSize = _Font.BaseSize * _Font.Body.RelativeSize,
+									TextColor3 = Theme.TextDefault.Color
+								})
+							})
+						end,
+						buttonStackInfo = {
+							buttons = {
+								{
+									buttonType = ButtonType.PrimarySystem,
+									props = {
+										onActivated = p1.props.onConfirm,
+										text = RobloxTranslatorModule:FormatByKey("InGame.ConnectionError.Action.Restart")
+									}
+								}
+							}
+						},
+						screenSize = p1.props.screenSize
+					})
+				})
 			})
 		})
 	end)

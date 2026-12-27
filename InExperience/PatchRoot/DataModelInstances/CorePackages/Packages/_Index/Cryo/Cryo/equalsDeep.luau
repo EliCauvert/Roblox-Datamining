@@ -1,20 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local EqualObjectsModule = require(script.Parent.equalObjects)
+﻿local EqualObjectsModule = require(script.Parent.equalObjects)
 
 local function compareDeep(List, List1): boolean
 	-- upvalues: compareDeep (copy)
 	if type(List) ~= "table" or type(List1) ~= "table" then
 		return List == List1
 	end
-	for i, Value in List do
-		if not compareDeep(List1[i], Value) then
+	for i, value in List do
+		if not compareDeep(List1[i], value) then
 			return false
 		end
 	end
-	for i1, Value1 in List1 do
-		if not compareDeep(List[i1], Value1) then
+	for i1, value1 in List1 do
+		if not compareDeep(List[i1], value1) then
 			return false
 		end
 	end

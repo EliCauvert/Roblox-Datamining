@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.2ms ]]
-
-local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
+﻿local SduiCoreSystem = script:FindFirstAncestor("SduiCoreSystem")
 local FFlagSduiErrorPaths = require(SduiCoreSystem.Parent.SharedFlags).FFlagSduiErrorPaths
 local _ = require(SduiCoreSystem.ClientBinding.SduiClientBindingTypes)
 
@@ -14,12 +11,12 @@ local function tryResolveTemplatePair(RobloxComponent, InlineComponent, p1)
 		local TemplateForRobloxComponent = p1.getTemplateForRobloxComponent(RobloxComponent)
 		
 		if TemplateForRobloxComponent then
-			local Enabled = false
+			local v1 = false
 			
 			if FFlagSduiErrorPaths then
-				return TemplateForRobloxComponent, Enabled, RobloxComponent
+				return TemplateForRobloxComponent, v1, RobloxComponent
 			else
-				return TemplateForRobloxComponent, Enabled, nil
+				return TemplateForRobloxComponent, v1, nil
 			end
 		end
 	end
@@ -31,11 +28,11 @@ local function resolveItemOverrides(List, p1)
 	if List == nil or next(List) == nil then
 		return nil
 	end
-	local T = {}
+	local t = {}
 	
-	for i, Value in List do
-		local RobloxComponent = Value.roblox_component
-		local InlineComponent = Value.inline_component
+	for i, value in List do
+		local RobloxComponent = value.roblox_component
+		local InlineComponent = value.inline_component
 		local Template = nil
 		local Flag = nil
 		local v1 = nil
@@ -58,28 +55,31 @@ local function resolveItemOverrides(List, p1)
 			Flag = true
 			v1 = nil
 		end
-		T[i] = {
+		t[i] = {
 			template = Template,
 			isInline = Flag,
 			robloxComponent = if FFlagSduiErrorPaths then v1 else nil,
-			inputs = Value.inputs,
-			sortRankProp = Value.sort_rank
+			inputs = value.inputs,
+			sortRankProp = value.sort_rank
 		}
 	end
-	return T
+	return t
 end
 
 local function pickTemplate(Item, BoundEntry, p2, p3, p4, p5)
 	-- upvalues: FFlagSduiErrorPaths (copy)
 	local RobloxComponent = if typeof(Item) == "table" then Item.roblox_component else nil
 	local InlineComponent = if typeof(Item) == "table" then Item.inline_component else nil
-	local v2 = nil
 	local InlineComponent1 = nil
 	local Flag = nil
-	
-	if InlineComponent == nil then
-		local Flag1 = false
-		
+	local v2 = nil
+	repeat
+		if InlineComponent ~= nil then
+			InlineComponent1 = InlineComponent
+			Flag = true
+			v2 = nil
+			break
+		end
 		if RobloxComponent and RobloxComponent ~= "" then
 			local TemplateForRobloxComponent = p5.getTemplateForRobloxComponent(RobloxComponent)
 			
@@ -87,30 +87,21 @@ local function pickTemplate(Item, BoundEntry, p2, p3, p4, p5)
 				InlineComponent1 = TemplateForRobloxComponent
 				Flag = false
 				v2 = if FFlagSduiErrorPaths then RobloxComponent else nil
-			else
-				Flag1 = true
+				break
 			end
-		else
-			Flag1 = true
 		end
-		if Flag1 then
-			InlineComponent1 = nil
-			Flag = false
-			v2 = nil
-		end
-	else
-		InlineComponent1 = InlineComponent
-		Flag = true
+		InlineComponent1 = nil
+		Flag = false
 		v2 = nil
-	end
+	until true
 	if InlineComponent1 then
 		local InlineComponent2 = InlineComponent1
-		local Flag2: boolean = Flag
+		local Flag1: boolean = Flag
 		
 		if FFlagSduiErrorPaths then
-			return InlineComponent2, Flag2, v2
+			return InlineComponent2, Flag1, v2
 		else
-			return InlineComponent2, Flag2, nil
+			return InlineComponent2, Flag1, nil
 		end
 	elseif BoundEntry and BoundEntry.template then
 		local Template = BoundEntry.template
@@ -128,7 +119,7 @@ local function pickTemplate(Item, BoundEntry, p2, p3, p4, p5)
 	end
 end
 
-local function resolveDefaultTemplate(p2, p3)
+local function _(p2, p3)
 	-- upvalues: tryResolveTemplatePair (copy)
 	if p2 == nil then
 		return nil, false, nil
@@ -162,104 +153,95 @@ return {
 		local v2 = nil
 		local v3 = nil
 		local Flag = nil
-		
-		if p2 == nil then
-			v2 = nil
-			Flag = false
-			v3 = nil
-		else
+		repeat
+			if p2 == nil then
+				v3 = nil
+				Flag = false
+				v2 = nil
+				break
+			end
 			local RobloxComponent = p2.roblox_component
 			local InlineComponent = p2.inline_component
 			
-			if InlineComponent == nil then
-				local Flag1 = false
-				
-				if RobloxComponent and RobloxComponent ~= "" then
-					local TemplateForRobloxComponent = p3.getTemplateForRobloxComponent(RobloxComponent)
-					
-					if TemplateForRobloxComponent then
-						v2 = TemplateForRobloxComponent
-						Flag = false
-						v3 = if FFlagSduiErrorPaths then RobloxComponent else nil
-					else
-						Flag1 = true
-					end
-				else
-					Flag1 = true
-				end
-				if Flag1 then
-					v2 = nil
-					Flag = false
-					v3 = nil
-				end
-			else
-				v2 = InlineComponent
+			if InlineComponent ~= nil then
+				v3 = InlineComponent
 				Flag = true
-				v3 = nil
+				v2 = nil
+				break
 			end
-		end
+			if RobloxComponent and RobloxComponent ~= "" then
+				local TemplateForRobloxComponent = p3.getTemplateForRobloxComponent(RobloxComponent)
+				
+				if TemplateForRobloxComponent then
+					v3 = TemplateForRobloxComponent
+					Flag = false
+					v2 = if FFlagSduiErrorPaths then RobloxComponent else nil
+					break
+				end
+			end
+			v3 = nil
+			Flag = false
+			v2 = nil
+		until true
 		local List = {}
+		local InlineComponent = nil
+		local TemplateForRobloxComponent = nil
+		local RobloxComponent = nil
 		
-		for _, Item in Items do
-			local Identifier = Item.identifier
+		for _, item in Items do
+			local Identifier = item.identifier
 			
 			if Identifier == "" then
 				Identifier = nil
 			end
-			local v4 = if FFlagSduiErrorPaths then v3 else nil
-			local RobloxComponent = if typeof(Item) == "table" then Item.roblox_component else nil
-			local InlineComponent = if typeof(Item) == "table" then Item.inline_component else nil
+			local v4 = if FFlagSduiErrorPaths then v2 else nil
+			RobloxComponent = if typeof(item) == "table" then item.roblox_component else nil
+			InlineComponent = if typeof(item) == "table" then item.inline_component else nil
 			local InlineComponent1 = nil
-			local Flag2 = nil
+			local Flag1 = nil
 			local v5 = nil
-			
-			if InlineComponent == nil then
-				local Flag3 = false
-				
+			repeat
+				if InlineComponent ~= nil then
+					InlineComponent1 = InlineComponent
+					Flag1 = true
+					v5 = nil
+					break
+				end
 				if RobloxComponent and RobloxComponent ~= "" then
-					local TemplateForRobloxComponent = p3.getTemplateForRobloxComponent(RobloxComponent)
+					TemplateForRobloxComponent = p3.getTemplateForRobloxComponent(RobloxComponent)
 					
 					if TemplateForRobloxComponent then
 						InlineComponent1 = TemplateForRobloxComponent
-						Flag2 = false
+						Flag1 = false
 						v5 = if FFlagSduiErrorPaths then RobloxComponent else nil
-					else
-						Flag3 = true
+						break
 					end
-				else
-					Flag3 = true
 				end
-				if Flag3 then
-					InlineComponent1 = nil
-					Flag2 = false
-					v5 = nil
-				end
-			else
-				InlineComponent1 = InlineComponent
-				Flag2 = true
+				InlineComponent1 = nil
+				Flag1 = false
 				v5 = nil
-			end
-			local v6 = nil
+			until true
 			local Template = nil
 			local IsInline = nil
+			local v6 = nil
 			if InlineComponent1 then
 				Template = InlineComponent1
-				IsInline = Flag2
+				IsInline = Flag1
 				v6 = if FFlagSduiErrorPaths then v5 else nil
 			else
-				Template = v2
+				Template = v3
 				IsInline = Flag
 				v6 = if FFlagSduiErrorPaths then v4 else nil
 			end
 			table.insert(List, {
 				sourceMode = "literal",
-				item = Item,
+				item = item,
 				identifier = Identifier,
-				inputs = Item.inputs or Inputs,
+				inputs = item.inputs or Inputs,
 				template = Template,
 				isInline = IsInline,
 				robloxComponent = if FFlagSduiErrorPaths then v6 else nil,
-				sortRankProp = Item.sort_rank or SortRank
+				sortRankProp = item.sort_rank or SortRank
 			})
 		end
 		return List
@@ -272,60 +254,54 @@ return {
 		local Inputs = if p4 then p4.inputs else nil
 		local SortRank = if p4 then p4.sort_rank else nil
 		local v7 = nil
-		local v8 = nil
 		local Flag = nil
-		
-		if p4 == nil then
-			v8 = nil
-			Flag = false
-			v7 = nil
-		else
+		local v8 = nil
+		repeat
+			if p4 == nil then
+				v7 = nil
+				Flag = false
+				v8 = nil
+				break
+			end
 			local RobloxComponent = p4.roblox_component
 			local InlineComponent = p4.inline_component
 			
-			if InlineComponent == nil then
-				local Flag1 = false
-				
-				if RobloxComponent and RobloxComponent ~= "" then
-					local TemplateForRobloxComponent = p6.getTemplateForRobloxComponent(RobloxComponent)
-					
-					if TemplateForRobloxComponent then
-						v8 = TemplateForRobloxComponent
-						Flag = false
-						v7 = if FFlagSduiErrorPaths then RobloxComponent else nil
-					else
-						Flag1 = true
-					end
-				else
-					Flag1 = true
-				end
-				if Flag1 then
-					v8 = nil
-					Flag = false
-					v7 = nil
-				end
-			else
-				v8 = InlineComponent
+			if InlineComponent ~= nil then
+				v7 = InlineComponent
 				Flag = true
-				v7 = nil
+				v8 = nil
+				break
 			end
-		end
+			if RobloxComponent and RobloxComponent ~= "" then
+				local TemplateForRobloxComponent = p6.getTemplateForRobloxComponent(RobloxComponent)
+				
+				if TemplateForRobloxComponent then
+					v7 = TemplateForRobloxComponent
+					Flag = false
+					v8 = if FFlagSduiErrorPaths then RobloxComponent else nil
+					break
+				end
+			end
+			v7 = nil
+			Flag = false
+			v8 = nil
+		until true
 		local ResolveItemOverridesResult = resolveItemOverrides(p5, p6)
 		local List = {}
 		
 		if Entry[1] ~= nil or next(Entry) == nil then
-			for _, Value in Entry do
-				local Identifier = if typeof(Value) == "table" then Value.identifier else nil
+			for _, value in Entry do
+				local Identifier = if typeof(value) == "table" then value.identifier else nil
 				
 				if Identifier == "" then
 					Identifier = nil
 				end
-				table.insert(List, (buildBoundEntry(Value, Identifier, v8, Flag, if FFlagSduiErrorPaths then v7 else nil, Inputs, SortRank, ResolveItemOverridesResult, p6)))
+				table.insert(List, (buildBoundEntry(value, Identifier, v7, Flag, if FFlagSduiErrorPaths then v8 else nil, Inputs, SortRank, ResolveItemOverridesResult, p6)))
 			end
 			return List
 		else
-			for i, Value in Entry do
-				table.insert(List, (buildBoundEntry(Value, tostring(i), v8, Flag, if FFlagSduiErrorPaths then v7 else nil, Inputs, SortRank, ResolveItemOverridesResult, p6)))
+			for i, value1 in Entry do
+				table.insert(List, (buildBoundEntry(value1, tostring(i), v7, Flag, if FFlagSduiErrorPaths then v8 else nil, Inputs, SortRank, ResolveItemOverridesResult, p6)))
 			end
 			return List
 		end

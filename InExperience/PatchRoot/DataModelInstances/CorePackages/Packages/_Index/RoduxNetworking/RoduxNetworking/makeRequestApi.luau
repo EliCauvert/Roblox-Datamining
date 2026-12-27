@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local MakeActionCreatorModule = require(Parent.makeActionCreator)
 local RequestBuilderModule = require(Parent.RequestBuilder)
 local NetworkStatusModule = require(Parent.NetworkStatus)
@@ -30,9 +27,7 @@ return function(p1, p2)
 			end
 			MockNetworkImpl = function(...)
 				-- upvalues: Callback (copy), PromiseModule (upval), p4 (copy)
-				local CallbackResult = type(Callback) == "function" and Callback(...) or Callback
-				
-				return PromiseModule[p4.defaultResolveMethod](CallbackResult)
+				return PromiseModule[p4.defaultResolveMethod](type(Callback) == "function" and Callback(...) or Callback)
 			end
 		end
 		
@@ -79,11 +74,10 @@ return function(p1, p2)
 					-- upvalues: NetworkStatusModuleResult (upval), CallbackResult (copy), MockNetworkImpl (upval), p1 (upval), p2 (upval), ActionCreatorModule (upval), PromiseModule (upval)
 					return NetworkStatusModuleResult.setStatus(p5, CallbackResult:getIds(), CallbackResult:makeKeyMapper(), function(p6, p7)
 						-- upvalues: MockNetworkImpl (upval), p1 (upval), CallbackResult (upval), p2 (upval), ActionCreatorModule (upval), PromiseModule (upval)
-						local MockNetworkImpl1 = MockNetworkImpl or p1.networkImpl
 						local Options = CallbackResult:makeOptions()
 						local NamedIds = CallbackResult:getNamedIds()
 						
-						return MockNetworkImpl1(CallbackResult:makeUrl(p7), p2, Options):andThen(function(Result)
+						return (MockNetworkImpl or p1.networkImpl)(CallbackResult:makeUrl(p7), p2, Options):andThen(function(Result)
 							-- upvalues: p6 (copy), ActionCreatorModule (upval), p7 (copy), NamedIds (copy), Options (copy), CallbackResult (upval)
 							p6:dispatch(ActionCreatorModule.Succeeded(p7, Result.responseBody, NamedIds, Options, CallbackResult:getAdditionalData()))
 							

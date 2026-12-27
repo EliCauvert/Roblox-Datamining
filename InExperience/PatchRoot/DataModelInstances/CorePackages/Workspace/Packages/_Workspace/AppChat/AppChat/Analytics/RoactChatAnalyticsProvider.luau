@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local AnalyticsFactory = SocialLuaAnalyticsModule.Analytics.AnalyticsFactory

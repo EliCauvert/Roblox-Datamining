@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local ConstantsModule = require(script.Parent.Constants)
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
@@ -25,13 +22,13 @@ local FFlagSideSheetUnifiedMenuOrder = SharedFlagsModule.FFlagSideSheetUnifiedMe
 local Traversal = if FFlagIntegrateTraversalHistoryInSideSheet then require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).Traversal else nil
 local FFlagAddTraversalHistory = if Traversal then Traversal.Flags.FFlagAddTraversalHistory else false
 
-local function reorder(p1, AvatarSwitcherId, p2) --[[ Line: 36 | Recovered 28 calls inlined by the compiler ]]
-	if p1[AvatarSwitcherId] ~= nil then
-		p1[AvatarSwitcherId] = p2
+local function _(p1, Key, p2)
+	if p1[Key] ~= nil then
+		p1[Key] = p2
 	end
 end
 
-local function removePioneerEntries(p1) --[[ Line: 43 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: IntegrationIds (copy), ConstantsModule (copy)
 	p1[IntegrationIds.ConnectDropdown] = nil
 	p1[ConstantsModule.AVATAR_SWITCHER_ID] = nil
@@ -42,12 +39,12 @@ local function removePioneerEntries(p1) --[[ Line: 43 | Recovered 2 calls inline
 end
 
 return function()
-	-- upvalues: IsConnectDropdownEnabledModule (copy), FFlagRemoveFriendsChatUnibarEntrypoints (copy), FFlagExpChatCanShowFriendsTab (copy), IsSpatialFunction (copy), IsTenFootInterfaceFunction (copy), IsInExperienceUIVREnabled (copy), FFlagAddTraversalHistory (copy), FFlagIntegrateTraversalHistoryInSideSheet (copy), FFlagEnableSideSheetRobuxWidgetModule (copy), IsSideSheetEnabledModule (copy), IntegrationIds (copy), FFlagAddInviteFriendsIntegration (copy), ConstantsModule (copy), FFlagEnableInExperienceAvatarSwitcher (copy), FFlagShowSwitchServerButton (copy), IsPioneerLaunchFunction (copy), FFlagEnableInExperienceShop (copy), InExperienceSideSheetModule (copy), FFlagSideSheetUnifiedMenuOrder (copy), reorder (copy), removePioneerEntries (copy)
+	-- upvalues: IsConnectDropdownEnabledModule (copy), FFlagRemoveFriendsChatUnibarEntrypoints (copy), FFlagExpChatCanShowFriendsTab (copy), IsSpatialFunction (copy), IsTenFootInterfaceFunction (copy), IsInExperienceUIVREnabled (copy), FFlagAddTraversalHistory (copy), FFlagIntegrateTraversalHistoryInSideSheet (copy), FFlagEnableSideSheetRobuxWidgetModule (copy), IsSideSheetEnabledModule (copy), IntegrationIds (copy), FFlagAddInviteFriendsIntegration (copy), ConstantsModule (copy), FFlagEnableInExperienceAvatarSwitcher (copy), FFlagShowSwitchServerButton (copy), IsPioneerLaunchFunction (copy), FFlagEnableInExperienceShop (copy), InExperienceSideSheetModule (copy), FFlagSideSheetUnifiedMenuOrder (copy)
 	local Inverted: boolean = IsConnectDropdownEnabledModule() and not (FFlagRemoveFriendsChatUnibarEntrypoints and FFlagExpChatCanShowFriendsTab)
 	local Inverted1: boolean = not IsSpatialFunction() and not IsTenFootInterfaceFunction()
 	local NoIsInExperienceUIVREnabled: boolean = not IsInExperienceUIVREnabled or not IsSpatialFunction()
 	local FFlagIntegrateTraversalHistoryInSideSheet1 = FFlagAddTraversalHistory and FFlagIntegrateTraversalHistoryInSideSheet
-	local Map = {
+	local config = {
 		RobuxWidget = if FFlagEnableSideSheetRobuxWidgetModule and IsSideSheetEnabledModule then 5 else nil,
 		[IntegrationIds.InviteFriends] = if FFlagAddInviteFriendsIntegration then 10 else nil,
 		[IntegrationIds.People] = 20,
@@ -73,70 +70,149 @@ return function()
 	
 	if FFlagSideSheetUnifiedMenuOrder and IsSideSheetEnabledModule then
 		if IsPioneerLaunchFunction() then
-			removePioneerEntries(Map)
-			reorder(Map, "AccountUpsell", 185)
+			config[IntegrationIds.ConnectDropdown] = nil
+			config[ConstantsModule.AVATAR_SWITCHER_ID] = nil
+			config.emotes = nil
+			config.traversal_history = nil
+			config.camera_entrypoint = nil
+			config.gallery = nil
+			
+			if config.AccountUpsell ~= nil then
+				config.AccountUpsell = 185
+			end
 		end
 		local People = IntegrationIds.People
-		reorder(Map, People, 20)
+		
+		if config[People] ~= nil then
+			config[People] = 20
+		end
 		local ConnectDropdown = IntegrationIds.ConnectDropdown
-		reorder(Map, ConnectDropdown, 30)
+		
+		if config[ConnectDropdown] ~= nil then
+			config[ConnectDropdown] = 30
+		end
 		local InviteFriends = IntegrationIds.InviteFriends
-		reorder(Map, InviteFriends, 40)
-		reorder(Map, "settings", 50)
-		reorder(Map, "leaderboard", 60)
-		reorder(Map, "emotes", 70)
-		local AvatarSwitcherId = ConstantsModule.AVATAR_SWITCHER_ID
-		reorder(Map, AvatarSwitcherId, 80)
-		reorder(Map, "backpack", 90)
-		local InExperienceShopId = ConstantsModule.IN_EXPERIENCE_SHOP_ID
-		reorder(Map, InExperienceShopId, 100)
-		reorder(Map, "gallery", 110)
-		reorder(Map, "camera_entrypoint", 120)
-		reorder(Map, "help", 130)
-		reorder(Map, "trust_and_safety", 140)
-		reorder(Map, "music_entrypoint", 150)
-		reorder(Map, "selfie_view", 160)
-		local SwitchServerId = ConstantsModule.SWITCH_SERVER_ID
-		reorder(Map, SwitchServerId, 170)
-		reorder(Map, "traversal_history", 180)
+		
+		if config[InviteFriends] ~= nil then
+			config[InviteFriends] = 40
+		end
+		if config.settings ~= nil then
+			config.settings = 50
+		end
+		if config.leaderboard ~= nil then
+			config.leaderboard = 60
+		end
+		if config.emotes ~= nil then
+			config.emotes = 70
+		end
+		local AVATARSWITCHERID1 = ConstantsModule.AVATAR_SWITCHER_ID
+		
+		if config[AVATARSWITCHERID1] ~= nil then
+			config[AVATARSWITCHERID1] = 80
+		end
+		if config.backpack ~= nil then
+			config.backpack = 90
+		end
+		local INEXPERIENCESHOPID = ConstantsModule.IN_EXPERIENCE_SHOP_ID
+		
+		if config[INEXPERIENCESHOPID] ~= nil then
+			config[INEXPERIENCESHOPID] = 100
+		end
+		if config.gallery ~= nil then
+			config.gallery = 110
+		end
+		if config.camera_entrypoint ~= nil then
+			config.camera_entrypoint = 120
+		end
+		if config.help ~= nil then
+			config.help = 130
+		end
+		if config.trust_and_safety ~= nil then
+			config.trust_and_safety = 140
+		end
+		if config.music_entrypoint ~= nil then
+			config.music_entrypoint = 150
+		end
+		if config.selfie_view ~= nil then
+			config.selfie_view = 160
+		end
+		local SWITCHSERVERID = ConstantsModule.SWITCH_SERVER_ID
+		
+		if config[SWITCHSERVERID] ~= nil then
+			config[SWITCHSERVERID] = 170
+		end
+		if config.traversal_history ~= nil then
+			config.traversal_history = 180
+		end
 		local Leave = InExperienceSideSheetModule.Enums.ActionBinding.Leave
-		reorder(Map, Leave, 190)
+		
+		if config[Leave] ~= nil then
+			config[Leave] = 190
+		end
 		local Respawn = InExperienceSideSheetModule.Enums.ActionBinding.Respawn
-		reorder(Map, Respawn, 200)
+		
+		if config[Respawn] ~= nil then
+			config[Respawn] = 200
+		end
 	elseif IsPioneerLaunchFunction() then
-		removePioneerEntries(Map)
-		local SwitchServerId = ConstantsModule.SWITCH_SERVER_ID
-		reorder(Map, SwitchServerId, 200)
+		config[IntegrationIds.ConnectDropdown] = nil
+		config[ConstantsModule.AVATAR_SWITCHER_ID] = nil
+		config.emotes = nil
+		config.traversal_history = nil
+		config.camera_entrypoint = nil
+		config.gallery = nil
+		local SWITCHSERVERID = ConstantsModule.SWITCH_SERVER_ID
+		
+		if config[SWITCHSERVERID] ~= nil then
+			config[SWITCHSERVERID] = 200
+		end
 	elseif not IsSideSheetEnabledModule then
 		local ConnectDropdown = IntegrationIds.ConnectDropdown
-		reorder(Map, ConnectDropdown, 10)
-		local InExperienceShopId = ConstantsModule.IN_EXPERIENCE_SHOP_ID
-		reorder(Map, InExperienceShopId, 20)
-		reorder(Map, "selfie_view", 30)
-		local AvatarSwitcherId = ConstantsModule.AVATAR_SWITCHER_ID
-		reorder(Map, AvatarSwitcherId, 40)
-		reorder(Map, "music_entrypoint", 50)
-		reorder(Map, "camera_entrypoint", 60)
-		reorder(Map, "trust_and_safety", 70)
-		Map.respawn = 110
-		Map[IntegrationIds.InviteFriends] = nil
-		Map[IntegrationIds.People] = nil
-		Map.settings = nil
-		Map.traversal_history = nil
-		Map.help = nil
-		Map.gallery = nil
-		Map[InExperienceSideSheetModule.Enums.ActionBinding.Leave] = nil
-		Map[InExperienceSideSheetModule.Enums.ActionBinding.Respawn] = nil
-		Map[ConstantsModule.SWITCH_SERVER_ID] = nil
+		
+		if config[ConnectDropdown] ~= nil then
+			config[ConnectDropdown] = 10
+		end
+		local INEXPERIENCESHOPID = ConstantsModule.IN_EXPERIENCE_SHOP_ID
+		
+		if config[INEXPERIENCESHOPID] ~= nil then
+			config[INEXPERIENCESHOPID] = 20
+		end
+		if config.selfie_view ~= nil then
+			config.selfie_view = 30
+		end
+		local AVATARSWITCHERID = ConstantsModule.AVATAR_SWITCHER_ID
+		
+		if config[AVATARSWITCHERID] ~= nil then
+			config[AVATARSWITCHERID] = 40
+		end
+		if config.music_entrypoint ~= nil then
+			config.music_entrypoint = 50
+		end
+		if config.camera_entrypoint ~= nil then
+			config.camera_entrypoint = 60
+		end
+		if config.trust_and_safety ~= nil then
+			config.trust_and_safety = 70
+		end
+		config.respawn = 110
+		config[IntegrationIds.InviteFriends] = nil
+		config[IntegrationIds.People] = nil
+		config.settings = nil
+		config.traversal_history = nil
+		config.help = nil
+		config.gallery = nil
+		config[InExperienceSideSheetModule.Enums.ActionBinding.Leave] = nil
+		config[InExperienceSideSheetModule.Enums.ActionBinding.Respawn] = nil
+		config[ConstantsModule.SWITCH_SERVER_ID] = nil
 	end
 	local List = {}
 	
-	for i in Map do
+	for i in config do
 		table.insert(List, i)
 	end
 	table.sort(List, function(A, B): boolean
-		-- upvalues: Map (copy)
-		return Map[A] < Map[B]
+		-- upvalues: config (copy)
+		return config[A] < config[B]
 	end)
 	
 	return List

@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local PopoverContextModule = require(script.Parent.Parent.PopoverContext)
 local StudioUriModule = require(Foundation.Utility.Plugin.StudioUri)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
-local ReactModule = require(Parent.React)
+local ReactModule = require(Foundation.Parent.React)
 
 return ReactModule.forwardRef(function(p1, p2)
 	-- upvalues: ReactModule (copy), PopoverContextModule (copy), StudioUriModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
@@ -27,6 +23,8 @@ return ReactModule.forwardRef(function(p1, p2)
 		end
 		if typeof(p1.anchorRef) == "table" and p1.anchorRef.current then
 			UseContextResult.setAnchor(p1.anchorRef.current)
+			
+			return
 		else
 			UseContextResult.setAnchor(UseRefResult.current)
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("ExperienceStoreServerDrivenUi").Parent
 local AppBloxModule = require(Parent.AppBlox)
 local FoundationModule = require(Parent.Foundation)
@@ -13,13 +10,13 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local NavigateBack = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.ButtonB] = NavigateBack,
 	[Enum.KeyCode.Escape] = NavigateBack
 }
 
 return ReactModule.memo(function()
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), HttpService (copy), AppBloxModule (copy), NavigateBack (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), FoundationModule (copy), Parent (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), HttpService (copy), AppBloxModule (copy), NavigateBack (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), FoundationModule (copy), Parent (copy)
 	local Label = UseLocalizationFunction({
 		label = "Feature.AccountSettings.Heading.Tab.PersonalizedRecommendations"
 	}).label
@@ -39,7 +36,7 @@ return ReactModule.memo(function()
 		isAutoFocusRoot = true,
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.ContextualMenu,
-		eventMap = Map,
+		eventMap = EventMap,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: NavigateBack (upval), InputHandlersModule (upval), UseResult (copy)
 			return {

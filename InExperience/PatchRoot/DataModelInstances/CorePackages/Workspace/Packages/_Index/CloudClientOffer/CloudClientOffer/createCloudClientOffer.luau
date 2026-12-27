@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
+﻿local CloudClientOffer = script:FindFirstAncestor("CloudClientOffer")
 local SignalsModule = require(CloudClientOffer.Parent.Signals)
 local _ = require(CloudClientOffer.CloudClientServiceAdapter)
 local _ = require(CloudClientOffer.CloudClientExperiment)
@@ -10,12 +7,12 @@ local FFlagLuaAppCloudClientOfferDryRunModule = require(CloudClientOffer.Flags.F
 local FFlagLuaAppCloudClientOfferSurvivesUnmountModule = require(CloudClientOffer.Flags.FFlagLuaAppCloudClientOfferSurvivesUnmount)
 local FFlagLuaAppCloudClientOfferDecisionTelemetryModule = require(CloudClientOffer.Flags.FFlagLuaAppCloudClientOfferDecisionTelemetry)
 
-local function getRefusalKey(Kind, p1): string --[[ Line: 63 | Recovered 1 call inlined by the compiler ]]
-	return `{Kind}/{p1}`
+local function _(p1, p2): string
+	return `{p1}/{p2}`
 end
 
 return function(p1)
-	-- upvalues: SignalsModule (copy), FFlagLuaAppCloudClientOfferDryRunModule (copy), FFlagLuaAppCloudClientOfferSurvivesUnmountModule (copy), FFlagLuaAppCloudClientOfferDecisionTelemetryModule (copy), getRefusalKey (copy)
+	-- upvalues: SignalsModule (copy), FFlagLuaAppCloudClientOfferDryRunModule (copy), FFlagLuaAppCloudClientOfferSurvivesUnmountModule (copy), FFlagLuaAppCloudClientOfferDecisionTelemetryModule (copy)
 	local Service = p1.service
 	local Experiment = p1.experiment
 	local Session = p1.session
@@ -28,7 +25,7 @@ return function(p1)
 	local v4 = nil
 	local Flag = false
 	
-	local function decide(LocalInfo) --[[ Line: 82 | Recovered 7 calls inlined by the compiler ]]
+	local function _(p2)
 		-- upvalues: v2 (ref), v3 (ref), v1 (ref), Signal2 (copy)
 		local Callback: (any) -> () = v2
 		v2 = nil
@@ -39,11 +36,11 @@ return function(p1)
 			Signal2(nil)
 		end
 		if Callback ~= nil then
-			Callback(LocalInfo)
+			Callback(p2)
 		end
 	end
 	
-	local function releaseHeldOffer() --[[ Line: 95 | Recovered 3 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: v1 (ref), Service (copy)
 		local v5 = v1
 		
@@ -53,8 +50,8 @@ return function(p1)
 	end
 	
 	local function tryCandidate(p2, p3: number, Count1)
-		-- upvalues: Flag (ref), Count (ref), Candidates (copy), v2 (ref), v3 (ref), v1 (ref), Signal2 (copy), tryCandidate (copy), Session (copy), Service (copy), FFlagLuaAppCloudClientOfferDryRunModule (upval), Experiment (copy), decide (copy), getRefusalKey (upval)
-		local function isStale() --[[ Line: 103 | Recovered 3 calls inlined by the compiler ]]
+		-- upvalues: Flag (ref), Count (ref), Candidates (copy), v2 (ref), v3 (ref), v1 (ref), Signal2 (copy), tryCandidate (copy), Session (copy), Service (copy), FFlagLuaAppCloudClientOfferDryRunModule (upval), Experiment (copy)
+		local function _()
 			-- upvalues: Flag (upval), Count1 (copy), Count (upval)
 			return Flag or Count1 ~= Count
 		end
@@ -62,81 +59,128 @@ return function(p1)
 		local Candidate = Candidates[p3]
 		
 		if Candidate == nil then
-			local LocalInfo = { kind = "Local" }
-			decide(LocalInfo)
+			local config = { kind = "Local" }
+			local Callback: (any) -> () = v2
+			v2 = nil
+			v3 = nil
+			
+			if v1 ~= nil then
+				v1 = nil
+				Signal2(nil)
+			end
+			if Callback ~= nil then
+				Callback(config)
+			end
+			return
 		else
-			local function tryNextCandidate() --[[ Line: 111 | Recovered 3 calls inlined by the compiler ]]
+			local function tryNextCandidate()
 				-- upvalues: Flag (upval), Count1 (copy), Count (upval), tryCandidate (upval), p2 (copy), p3 (copy)
 				if not Flag and Count1 == Count then
 					tryCandidate(p2, p3 + 1, Count1)
 				end
 			end
 			
-			local RefusalKey: string = getRefusalKey(Candidate.kind, p2)
-			local Data = { kind = Candidate.kind }
+			local Text: string = `{Candidate.kind}/{p2}`
+			local config1 = { kind = Candidate.kind }
 			
-			if not Session.isPlaceRefused(RefusalKey) then
+			if not Session.isPlaceRefused(Text) then
 				local function onReserved(Result)
-					-- upvalues: Flag (upval), Count1 (copy), Count (upval), Service (upval), Candidate (copy), v1 (upval), Signal2 (upval), v3 (upval), isStale (copy)
-					if isStale() then
+					-- upvalues: Flag (upval), Count1 (copy), Count (upval), Service (upval), Candidate (copy), v1 (upval), Signal2 (upval), v3 (upval)
+					if Flag or Count1 ~= Count then
 						Service.releaseReservation(Result)
 						
 						return
 					end
-					local Data = { kind = Candidate.kind, reservationToken = Result }
-					v1 = Data
-					Signal2(Data)
+					local config = { kind = Candidate.kind, reservationToken = Result }
+					v1 = config
+					Signal2(config)
 					local Callback: (any) -> () = v3
 					
 					if Callback ~= nil then
-						Callback(Data)
+						Callback(config)
 					end
 				end
 				
 				local function onReservationFailed(p4)
-					-- upvalues: Flag (upval), Count1 (copy), Count (upval), FFlagLuaAppCloudClientOfferDryRunModule (upval), v2 (upval), v3 (upval), v1 (upval), Signal2 (upval), Session (upval), RefusalKey (copy), tryCandidate (upval), p2 (copy), p3 (copy), tryNextCandidate (copy), isStale (copy), decide (upval)
-					if isStale() then return end
+					-- upvalues: Flag (upval), Count1 (copy), Count (upval), FFlagLuaAppCloudClientOfferDryRunModule (upval), v2 (upval), v3 (upval), v1 (upval), Signal2 (upval), Session (upval), Text (copy), tryCandidate (upval), p2 (copy), p3 (copy)
+					if Flag or Count1 ~= Count then return end
 					if FFlagLuaAppCloudClientOfferDryRunModule and p4.kind == "Unavailable" and p4.reason == "DryRun" then
-						local LocalInfo = { kind = "Local" }
-						decide(LocalInfo)
+						local config = { kind = "Local" }
+						local Callback: (any) -> () = v2
+						v2 = nil
+						v3 = nil
+						
+						if v1 ~= nil then
+							v1 = nil
+							Signal2(nil)
+						end
+						if Callback ~= nil then
+							Callback(config)
+						end
+						return
 					else
 						if p4.kind == "Ineligible" then
-							Session.markPlaceRefused(RefusalKey)
+							Session.markPlaceRefused(Text)
 						end
-						tryNextCandidate()
+						if not Flag and Count1 == Count then
+							tryCandidate(p2, p3 + 1, Count1)
+						end
 					end
 				end
 				
-				Service.checkEligibility(Data):andThen(function(Result)
-					-- upvalues: Flag (upval), Count1 (copy), Count (upval), tryCandidate (upval), p2 (copy), p3 (copy), Experiment (upval), v2 (upval), v3 (upval), v1 (upval), Signal2 (upval), Service (upval), Data (copy), onReserved (copy), onReservationFailed (copy), tryNextCandidate (copy), isStale (copy), decide (upval)
-					if isStale() then return end
+				Service.checkEligibility(config1):andThen(function(Result)
+					-- upvalues: Flag (upval), Count1 (copy), Count (upval), tryCandidate (upval), p2 (copy), p3 (copy), Experiment (upval), v2 (upval), v3 (upval), v1 (upval), Signal2 (upval), Service (upval), config1 (copy), onReserved (copy), onReservationFailed (copy)
+					if Flag or Count1 ~= Count then return end
 					if Result then
 						Experiment.logExposure()
 						
 						if Experiment.isTreatment() then
-							Service.makeReservation(p2, Data):andThen(onReserved, onReservationFailed)
+							Service.makeReservation(p2, config1):andThen(onReserved, onReservationFailed)
 							
 							return
 						end
-						local LocalInfo = { kind = "Local" }
-						decide(LocalInfo)
-					else
-						tryNextCandidate()
+						local config = { kind = "Local" }
+						local Callback: (any) -> () = v2
+						v2 = nil
+						v3 = nil
+						
+						if v1 ~= nil then
+							v1 = nil
+							Signal2(nil)
+						end
+						if Callback ~= nil then
+							Callback(config)
+						end
+						return
+					elseif not Flag and Count1 == Count then
+						tryCandidate(p2, p3 + 1, Count1)
 					end
 				end, tryNextCandidate)
-			else
-				tryNextCandidate()
+				
+				return
+			elseif not Flag and Count1 == Count then
+				tryCandidate(p2, p3 + 1, Count1)
 			end
 		end
 	end
 	
 	local OnReservationExpiredResult = Service.onReservationExpired(function(ReservationToken)
-		-- upvalues: v1 (ref), Flag (ref), v2 (ref), v3 (ref), Signal2 (copy), decide (copy)
+		-- upvalues: v1 (ref), Flag (ref), v2 (ref), v3 (ref), Signal2 (copy)
 		local v5 = v1
 		
 		if Flag or v5 == nil or v5.reservationToken ~= ReservationToken then return end
-		local StayInfo = { kind = "Stay", expired = true }
-		decide(StayInfo)
+		local config = { kind = "Stay", expired = true }
+		local Callback: (any) -> () = v2
+		v2 = nil
+		v3 = nil
+		
+		if v1 ~= nil then
+			v1 = nil
+			Signal2(nil)
+		end
+		if Callback ~= nil then
+			Callback(config)
+		end
 	end)
 	
 	return {
@@ -164,6 +208,8 @@ return function(p1)
 				Count += 1
 				v2 = nil
 				v3 = nil
+				
+				return
 			end
 		end,
 		cancelPending = function()
@@ -172,45 +218,89 @@ return function(p1)
 				Count += 1
 				v2 = nil
 				v3 = nil
+				
+				return
 			end
 		end,
 		accept = function()
-			-- upvalues: v1 (ref), Flag (ref), FFlagLuaAppCloudClientOfferDecisionTelemetryModule (upval), Service (copy), v2 (ref), v3 (ref), Signal2 (copy), decide (copy)
+			-- upvalues: v1 (ref), Flag (ref), FFlagLuaAppCloudClientOfferDecisionTelemetryModule (upval), Service (copy), v2 (ref), v3 (ref), Signal2 (copy)
 			local Offer = v1
 			
 			if Flag or Offer == nil then return end
 			if FFlagLuaAppCloudClientOfferDecisionTelemetryModule then
 				Service.reportDecision(Offer.reservationToken, "accepted")
 			end
-			local StreamInfo = { kind = "Stream", offer = Offer }
-			decide(StreamInfo)
+			local config = { kind = "Stream", offer = Offer }
+			local Callback: (any) -> () = v2
+			v2 = nil
+			v3 = nil
+			
+			if v1 ~= nil then
+				v1 = nil
+				Signal2(nil)
+			end
+			if Callback ~= nil then
+				Callback(config)
+			end
 		end,
 		decline = function()
-			-- upvalues: Flag (ref), v1 (ref), FFlagLuaAppCloudClientOfferDecisionTelemetryModule (upval), Service (copy), v2 (ref), v3 (ref), Signal2 (copy), decide (copy), releaseHeldOffer (copy)
+			-- upvalues: Flag (ref), v1 (ref), FFlagLuaAppCloudClientOfferDecisionTelemetryModule (upval), Service (copy), v2 (ref), v3 (ref), Signal2 (copy)
 			if Flag or v1 == nil then return end
 			if FFlagLuaAppCloudClientOfferDecisionTelemetryModule then
 				Service.reportDecision(v1.reservationToken, "rejected")
 			end
-			releaseHeldOffer()
-			local LocalInfo = { kind = "Local" }
-			decide(LocalInfo)
+			local v5 = v1
+			
+			if v5 ~= nil then
+				Service.releaseReservation(v5.reservationToken)
+			end
+			local config = { kind = "Local" }
+			local Callback: (any) -> () = v2
+			v2 = nil
+			v3 = nil
+			
+			if v1 ~= nil then
+				v1 = nil
+				Signal2(nil)
+			end
+			if Callback ~= nil then
+				Callback(config)
+			end
 		end,
 		dismiss = function()
-			-- upvalues: Flag (ref), v1 (ref), FFlagLuaAppCloudClientOfferDecisionTelemetryModule (upval), Service (copy), v2 (ref), v3 (ref), Signal2 (copy), decide (copy), releaseHeldOffer (copy)
+			-- upvalues: Flag (ref), v1 (ref), FFlagLuaAppCloudClientOfferDecisionTelemetryModule (upval), Service (copy), v2 (ref), v3 (ref), Signal2 (copy)
 			if Flag or v1 == nil then return end
 			if FFlagLuaAppCloudClientOfferDecisionTelemetryModule then
 				Service.reportDecision(v1.reservationToken, "dismissed")
 			end
-			releaseHeldOffer()
-			local StayInfo = { kind = "Stay", expired = false }
-			decide(StayInfo)
+			local v5 = v1
+			
+			if v5 ~= nil then
+				Service.releaseReservation(v5.reservationToken)
+			end
+			local config = { kind = "Stay", expired = false }
+			local Callback: (any) -> () = v2
+			v2 = nil
+			v3 = nil
+			
+			if v1 ~= nil then
+				v1 = nil
+				Signal2(nil)
+			end
+			if Callback ~= nil then
+				Callback(config)
+			end
 		end,
 		dispose = function()
-			-- upvalues: Flag (ref), v2 (ref), v3 (ref), v1 (ref), Service (copy), OnReservationExpiredResult (copy), releaseHeldOffer (copy)
+			-- upvalues: Flag (ref), v2 (ref), v3 (ref), v1 (ref), Service (copy), OnReservationExpiredResult (copy)
 			Flag = true
 			v2 = nil
 			v3 = nil
-			releaseHeldOffer()
+			local v5 = v1
+			
+			if v5 ~= nil then
+				Service.releaseReservation(v5.reservationToken)
+			end
 			v1 = nil
 			OnReservationExpiredResult:Disconnect()
 		end

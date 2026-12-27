@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local AppStorageService = game:GetService("AppStorageService")
+﻿local AppStorageService = game:GetService("AppStorageService")
 local Parent = script.Parent.Parent
 local Default = require(Parent.PermissionsProtocol).PermissionsProtocol.default
 local PromiseModule = require(Parent.Promise)
@@ -33,13 +30,13 @@ local function settleWithin(p1)
 	end)
 end
 
-local function isHidden(p1): boolean --[[ Line: 43 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: Default (copy)
 	return typeof(p1) == "table" and p1.upsellStatus == Default.UpsellStatus.HIDE
 end
 
 local function shouldOpenSettings()
-	-- upvalues: PushPermissionRequestEnvironmentModule (copy), PromiseModule (copy), Default (copy), settleWithin (copy), isHidden (copy)
+	-- upvalues: PushPermissionRequestEnvironmentModule (copy), PromiseModule (copy), Default (copy), settleWithin (copy)
 	local Success, Result = pcall(PushPermissionRequestEnvironmentModule.getPlatform)
 	
 	if not Success or Result ~= Enum.Platform.Android then
@@ -48,7 +45,7 @@ local function shouldOpenSettings()
 	local Success1, Result1 = pcall(Default.isOpenNotificationSettingsSupported)
 	
 	if Success1 and Result1 == true then
-		local List = { Default.Permissions.POST_NOTIFICATIONS }
+		local list = { Default.Permissions.POST_NOTIFICATIONS }
 		
 		local function v18()
 			-- upvalues: Default (upval)
@@ -56,8 +53,8 @@ local function shouldOpenSettings()
 		end
 		
 		local function v19()
-			-- upvalues: Default (upval), List (copy)
-			return Default:shouldShowUpsell(List)
+			-- upvalues: Default (upval), list (copy)
+			return Default:shouldShowUpsell(list)
 		end
 		
 		return PromiseModule.all({
@@ -78,28 +75,28 @@ local function shouldOpenSettings()
 				task.delay(PushPermissionRequestEnvironmentModule.statusReadTimeoutSeconds, Callback, nil)
 			end),
 			settleWithin(function()
-				-- upvalues: Default (upval), List (copy)
-				return Default:shouldShowRationale(List)
+				-- upvalues: Default (upval), list (copy)
+				return Default:shouldShowRationale(list)
 			end)
 		}):andThen(function(Entry): boolean
-			-- upvalues: Default (upval), isHidden (upval)
+			-- upvalues: Default (upval)
 			local Entry1 = Entry[1]
-			local Flag = false
+			local IsUpsellStatusMatch = false
 			
 			if typeof(Entry1) == "table" then
-				Flag = false
+				IsUpsellStatusMatch = false
 				
 				if Entry1.enabled == false then
 					local Entry2 = Entry[2]
-					Flag = isHidden(Entry2)
+					IsUpsellStatusMatch = typeof(Entry2) == "table" and Entry2.upsellStatus == Default.UpsellStatus.HIDE
 					
-					if Flag then
+					if IsUpsellStatusMatch then
 						local Entry3 = Entry[3]
-						Flag = isHidden(Entry3)
+						IsUpsellStatusMatch = typeof(Entry3) == "table" and Entry3.upsellStatus == Default.UpsellStatus.HIDE
 					end
 				end
 			end
-			return Flag
+			return IsUpsellStatusMatch
 		end)
 	else
 		return PromiseModule.resolve(false)
@@ -114,26 +111,14 @@ local function openNotificationSettings()
 		-- upvalues: OpenSettingsStatus (copy), PromiseModule (upval)
 		local Status = if typeof(Result) == "table" and Result.status ~= nil then Result.status else OpenSettingsStatus.FAILED
 		
-		if Status == OpenSettingsStatus.FAILED then
-			return PromiseModule.reject({ openSettingsStatus = Status })
-		else
-			return { openSettingsStatus = Status }
-		end
+		return if Status == OpenSettingsStatus.FAILED then PromiseModule.reject({ openSettingsStatus = Status }) else { openSettingsStatus = Status }
 	end)
 end
 
 return function(p1)
 	-- upvalues: FFlagPushPermissionRequestOpensAndroidSettings (copy), shouldOpenSettings (copy), openNotificationSettings (copy), requestOsPrompt (copy)
-	if FFlagPushPermissionRequestOpensAndroidSettings and p1 ~= nil and p1.allowOpenSettings == true then
-		return shouldOpenSettings():andThen(function(Result)
-			-- upvalues: openNotificationSettings (upval), requestOsPrompt (upval)
-			if Result then
-				return openNotificationSettings()
-			else
-				return requestOsPrompt()
-			end
-		end)
-	else
-		return requestOsPrompt()
-	end
+	return if FFlagPushPermissionRequestOpensAndroidSettings and p1 ~= nil and p1.allowOpenSettings == true then shouldOpenSettings():andThen(function(Result)
+		-- upvalues: openNotificationSettings (upval), requestOsPrompt (upval)
+		return if Result then openNotificationSettings() else requestOsPrompt()
+	end) else requestOsPrompt()
 end

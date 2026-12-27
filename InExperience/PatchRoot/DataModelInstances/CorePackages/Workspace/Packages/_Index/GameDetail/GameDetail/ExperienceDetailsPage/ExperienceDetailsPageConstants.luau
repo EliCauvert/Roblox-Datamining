@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
-
-return {
+﻿return {
 	EDP_FEED_IDENTIFIER = "experience_details_feed",
 	EDP_FEED_IDENTIFIER_SUFFIX = "experience_details_feed",
 	EDP_ACTION_BAR_IDENTIFIER = "experience_details_action_bar",

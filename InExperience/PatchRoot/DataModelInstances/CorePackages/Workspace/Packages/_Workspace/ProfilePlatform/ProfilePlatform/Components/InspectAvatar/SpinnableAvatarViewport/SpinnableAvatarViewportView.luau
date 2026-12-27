@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local EditProfileBackgroundModule = require(Parent.EditProfileBackground)
@@ -14,11 +11,11 @@ local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local DisplayBackground = EditProfileBackgroundModule.DisplayBackground
 local AnimatedCalloutModule = require(script.Parent.AnimatedCallout)
 local UseRevealProgressModule = require(script.Parent.useRevealProgress)
-local PinHitSize = require(script.Parent.Parent.AvatarSpin.TapTargets).PIN_HIT_SIZE
+local PINHITSIZE = require(script.Parent.Parent.AvatarSpin.TapTargets).PIN_HIT_SIZE
 local _UDim2 = UDim2.fromOffset(-1000, -1000)
 
 local function renderPin(p1, p2)
-	-- upvalues: ReactModule (copy), View (copy), PinHitSize (copy), _UDim2 (copy), StateLayerAffordance (copy)
+	-- upvalues: ReactModule (copy), View (copy), PINHITSIZE (copy), _UDim2 (copy), StateLayerAffordance (copy)
 	local MapResult = p2.pinStates:map(function(p3)
 		-- upvalues: p1 (copy)
 		return p3[p1]
@@ -27,7 +24,7 @@ local function renderPin(p1, p2)
 	return ReactModule.createElement(View, {
 		tag = "anchor-center-center",
 		testId = `InspectAvatarPin_{p1}`,
-		Size = UDim2.fromOffset(PinHitSize, PinHitSize),
+		Size = UDim2.fromOffset(PINHITSIZE, PINHITSIZE),
 		Position = MapResult:map(function(p3)
 			-- upvalues: _UDim2 (upval)
 			return if p3 then UDim2.fromOffset(p3.position.X, p3.position.Y) else _UDim2
@@ -89,15 +86,15 @@ end
 
 return function(p1)
 	-- upvalues: renderPin (copy), UseRevealProgressModule (copy), ReactModule (copy), AnimatedCalloutModule (copy), View (copy), DisplayBackground (copy), renderHint (copy)
-	local T = {}
+	local t = {}
 	
-	for _, PinItemId in p1.pinItemIds do
-		T[`Pin_{PinItemId}`] = renderPin(PinItemId, p1)
+	for _, pinItemId in p1.pinItemIds do
+		t[`Pin_{pinItemId}`] = renderPin(pinItemId, p1)
 	end
 	local Ids = {}
 	
-	for _, Callout in p1.callouts do
-		table.insert(Ids, Callout.id)
+	for _, callout in p1.callouts do
+		table.insert(Ids, callout.id)
 	end
 	local UseRevealProgressModuleResult = UseRevealProgressModule({
 		staggerSeconds = 0.045,
@@ -108,32 +105,32 @@ return function(p1)
 	local Elements = {}
 	local Elements1 = {}
 	
-	for _, Callout1 in p1.callouts do
-		local function animated(Layer)
-			-- upvalues: Callout1 (copy), UseRevealProgressModuleResult (copy), p1 (copy)
+	for _, callout1 in p1.callouts do
+		local function _(Layer)
+			-- upvalues: callout1 (copy), UseRevealProgressModuleResult (copy), p1 (copy)
 			return {
-				callout = Callout1,
+				callout = callout1,
 				reveal = UseRevealProgressModuleResult.progress,
-				settledReveal = UseRevealProgressModuleResult.settled[Callout1.id],
+				settledReveal = UseRevealProgressModuleResult.settled[callout1.id],
 				pinStates = p1.pinStates,
 				layer = Layer,
 				leaderColor = p1.pinColor
 			}
 		end
 		
-		Elements[`Leader_{Callout1.id}`] = ReactModule.createElement(AnimatedCalloutModule, {
+		Elements[`Leader_{callout1.id}`] = ReactModule.createElement(AnimatedCalloutModule, {
 			layer = "leader",
-			callout = Callout1,
+			callout = callout1,
 			reveal = UseRevealProgressModuleResult.progress,
-			settledReveal = UseRevealProgressModuleResult.settled[Callout1.id],
+			settledReveal = UseRevealProgressModuleResult.settled[callout1.id],
 			pinStates = p1.pinStates,
 			leaderColor = p1.pinColor
 		})
-		Elements1[`Card_{Callout1.id}`] = ReactModule.createElement(AnimatedCalloutModule, {
+		Elements1[`Card_{callout1.id}`] = ReactModule.createElement(AnimatedCalloutModule, {
 			layer = "card",
-			callout = Callout1,
+			callout = callout1,
 			reveal = UseRevealProgressModuleResult.progress,
-			settledReveal = UseRevealProgressModuleResult.settled[Callout1.id],
+			settledReveal = UseRevealProgressModuleResult.settled[callout1.id],
 			pinStates = p1.pinStates,
 			leaderColor = p1.pinColor
 		})
@@ -158,7 +155,7 @@ return function(p1)
 			[ReactModule.Event.InputBegan] = p1.onInputBegan
 		}),
 		Leaders = ReactModule.createElement(View, { tag = "size-full", ZIndex = 4 }, Elements),
-		Pins = ReactModule.createElement(View, { tag = "size-full", ZIndex = 5 }, T),
+		Pins = ReactModule.createElement(View, { tag = "size-full", ZIndex = 5 }, t),
 		Cards = ReactModule.createElement(View, { tag = "size-full", ZIndex = 6 }, Elements1),
 		Hint = if p1.showHint then renderHint(p1) else nil
 	})

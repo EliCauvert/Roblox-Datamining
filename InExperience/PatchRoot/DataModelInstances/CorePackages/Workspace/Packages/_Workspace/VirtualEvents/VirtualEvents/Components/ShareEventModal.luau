@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
+﻿local VirtualEvents = script:FindFirstAncestor("VirtualEvents")
 local ReactModule = require(VirtualEvents.Parent.React)
 local UIBloxModule = require(VirtualEvents.Parent.UIBlox)
 local UseNavigationFunction = require(VirtualEvents.Parent.Navigation).useNavigation
@@ -37,26 +34,19 @@ return function(p1)
 		copyLink = "Feature.VirtualEvents.ShareModalLinkCopy",
 		callToAction = "Feature.VirtualEvents.ShareModalCallToAction"
 	})
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseNavigationResult (copy), p1 (copy)
-		UseNavigationResult.goBack()
-		
-		if p1.onClose then
-			p1.onClose()
-		end
-	end, { p1, UseNavigationResult })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), UseMemoResult (copy)
-		if p1.onCopy then
-			p1.onCopy(UseMemoResult)
-		end
-	end, { UseMemoResult, p1.onCopy })
 	
 	return ReactModule.createElement(PartialPageModal, {
 		title = UseLocalizationResult.title,
 		screenSize = UseSelectorResult,
 		contentPadding = _UDim,
-		onCloseClicked = UseResult
+		onCloseClicked = ReactModule.useCallback(function()
+			-- upvalues: UseNavigationResult (copy), p1 (copy)
+			UseNavigationResult.goBack()
+			
+			if p1.onClose then
+				p1.onClose()
+			end
+		end, { p1, UseNavigationResult })
 	}, {
 		Wrapper = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -112,7 +102,12 @@ return function(p1)
 					buttonType = ButtonType.PrimarySystem,
 					text = UseLocalizationResult.copyLink,
 					size = UDim2.new(0.2, 0, 0, 32),
-					onActivated = UseResult1
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: p1 (copy), UseMemoResult (copy)
+						if p1.onCopy then
+							p1.onCopy(UseMemoResult)
+						end
+					end, { UseMemoResult, p1.onCopy })
 				})
 			})
 		})

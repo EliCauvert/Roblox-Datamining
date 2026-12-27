@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.SocialCommon)
@@ -36,27 +33,19 @@ return function()
 	
 	return (ReactModule.useMemo(function()
 		-- upvalues: ProfileType (copy), EnumsModule (upval), GetAvailableUserComponentsModule (upval), SourceInfoContextualInfoType (copy), FFlagProfilePlatformEnableVRModule (upval), UseAreWebViewsSupportedModuleResult (copy), UseIsProfileQrCodeEnabledModuleResult (copy), FFlagProfilePlatformEnableCurrencyTransfer (upval), UseCanRenderTransferOnProfileModuleResult (copy), UseCanSeeChatTabModuleResult (copy), IsTextMatch (copy), FFlagLuaProfileWebParity (upval), IsSourceInfoSourceMatch (copy), GetAvailableCommunityComponentsModule (upval), GetAvailableContactComponentsModule (upval)
-		if ProfileType == EnumsModule.ProfileTypes.User then
-			return GetAvailableUserComponentsModule(SourceInfoContextualInfoType, if FFlagProfilePlatformEnableVRModule then {
-				areWebViewsSupported = UseAreWebViewsSupportedModuleResult,
-				isProfileQrCodeEnabled = UseIsProfileQrCodeEnabledModuleResult,
-				canRenderTransferInProfile = if FFlagProfilePlatformEnableCurrencyTransfer then UseCanRenderTransferOnProfileModuleResult else false,
-				canSeeChatTab = UseCanSeeChatTabModuleResult,
-				isSelfView = IsTextMatch,
-				isInExperienceProfile = if FFlagLuaProfileWebParity then IsSourceInfoSourceMatch else nil
-			} else {
-				canRenderTransferInProfile = if FFlagProfilePlatformEnableCurrencyTransfer then UseCanRenderTransferOnProfileModuleResult else false,
-				canSeeChatTab = UseCanSeeChatTabModuleResult,
-				isSelfView = IsTextMatch,
-				isInExperienceProfile = if FFlagLuaProfileWebParity then IsSourceInfoSourceMatch else nil
-			})
-		elseif ProfileType == EnumsModule.ProfileTypes.Community then
-			return GetAvailableCommunityComponentsModule()
-		elseif ProfileType == EnumsModule.ProfileTypes.Contact then
-			return GetAvailableContactComponentsModule()
-		else
-			return {}
-		end
+		return if ProfileType == EnumsModule.ProfileTypes.User then GetAvailableUserComponentsModule(SourceInfoContextualInfoType, if FFlagProfilePlatformEnableVRModule then {
+			areWebViewsSupported = UseAreWebViewsSupportedModuleResult,
+			isProfileQrCodeEnabled = UseIsProfileQrCodeEnabledModuleResult,
+			canRenderTransferInProfile = if FFlagProfilePlatformEnableCurrencyTransfer then UseCanRenderTransferOnProfileModuleResult else false,
+			canSeeChatTab = UseCanSeeChatTabModuleResult,
+			isSelfView = IsTextMatch,
+			isInExperienceProfile = if FFlagLuaProfileWebParity then IsSourceInfoSourceMatch else nil
+		} else {
+			canRenderTransferInProfile = if FFlagProfilePlatformEnableCurrencyTransfer then UseCanRenderTransferOnProfileModuleResult else false,
+			canSeeChatTab = UseCanSeeChatTabModuleResult,
+			isSelfView = IsTextMatch,
+			isInExperienceProfile = if FFlagLuaProfileWebParity then IsSourceInfoSourceMatch else nil
+		}) elseif ProfileType == EnumsModule.ProfileTypes.Community then GetAvailableCommunityComponentsModule() elseif ProfileType == EnumsModule.ProfileTypes.Contact then GetAvailableContactComponentsModule() else {}
 	end, if FFlagProfilePlatformEnableVRModule then {
 		ProfileType, SourceInfoContextualInfoType, IsTextMatch,
 		if FFlagProfilePlatformEnableCurrencyTransfer then UseCanRenderTransferOnProfileModuleResult else nil,

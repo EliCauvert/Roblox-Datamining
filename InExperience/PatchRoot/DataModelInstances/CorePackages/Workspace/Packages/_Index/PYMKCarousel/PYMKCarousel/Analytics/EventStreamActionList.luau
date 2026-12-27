@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local DependenciesModule = require(Parent.dependencies)
 local Parent1 = Parent.Parent
 local EventNamesModule = require(script.Parent.EventNames)
@@ -26,7 +23,7 @@ local function Presence(p1)
 	return if p1 then tostring(p1) else nil
 end
 
-local Module = {
+local EventStreamActionListModule = {
 	[EventNamesModule.CarouselLoadedWithUsers] = {
 		context = Contexts.HomePage,
 		eventType = EventTypes.FriendsCarouselLoaded,
@@ -157,7 +154,7 @@ local Module = {
 }
 
 if GetFFlagPYMKAddFriendsEntryFunction() then
-	Module[EventNamesModule.CarouselGenericTileClicked] = {
+	EventStreamActionListModule[EventNamesModule.CarouselGenericTileClicked] = {
 		context = Contexts.HomePage,
 		eventType = EventTypes.ButtonClick,
 		additionalInfo = {
@@ -166,4 +163,4 @@ if GetFFlagPYMKAddFriendsEntryFunction() then
 		formatRulesForAdditionalInfo = { btn = AbsolutePosition }
 	}
 end
-return Module
+return EventStreamActionListModule

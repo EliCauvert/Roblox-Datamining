@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local HttpClientModule = require(DataHydration.Parent.HttpClient)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -15,7 +12,7 @@ end
 
 return function(p1)
 	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), HttpClientModule (copy), FetchShareLinkModule (copy), shouldRefreshCachedShareLink (copy)
-	local p2 = p1 or {}
+	local P1 = p1 or {}
 	local T = {}
 	local T1 = {}
 	local T2 = {}
@@ -24,41 +21,45 @@ return function(p1)
 		replaceItems = true,
 		cache = CreateDataCacheModule(),
 		fetchFn = function(MomentId, _)
-			-- upvalues: HttpClientModule (upval), FetchShareLinkModule (upval), T2 (ref), T (ref), T1 (ref), p2 (copy)
+			-- upvalues: HttpClientModule (upval), FetchShareLinkModule (upval), T2 (ref), T (ref), T1 (ref), P1 (copy)
 			return HttpClientModule.asPromise(FetchShareLinkModule({
 				momentId = MomentId,
 				feedItemId = T2[MomentId],
 				description = T[MomentId],
 				title = T1[MomentId]
-			}, p2.network))
+			}, P1.network))
 		end
 	})
 	
-	local function setRequestParams(Key, p3, p4, p5) --[[ Line: 46 | Recovered 2 calls inlined by the compiler ]]
+	local function _(Key, p2, p3, p4)
 		-- upvalues: T (ref), T1 (ref), T2 (ref)
-		T[Key] = p3
-		T1[Key] = p4
-		T2[Key] = p5
+		T[Key] = p2
+		T1[Key] = p3
+		T2[Key] = p4
 		
 		return Key
 	end
 	
 	return {
-		getCachedShareLink = function(p3)
+		getCachedShareLink = function(p2)
 			-- upvalues: DataResolverModule (copy)
-			return DataResolverModule.getCachedItem(p3)
+			return DataResolverModule.getCachedItem(p2)
 		end,
-		fetchShareLink = function(Key, p3, p4, p5)
-			-- upvalues: DataResolverModule (copy), T (ref), T1 (ref), T2 (ref), setRequestParams (copy)
-			local FetchItemFunction = DataResolverModule.fetchItem
+		fetchShareLink = function(Key, p2, p3, p4)
+			-- upvalues: DataResolverModule (copy), T (ref), T1 (ref), T2 (ref)
+			T[Key] = p2
+			T1[Key] = p3
+			T2[Key] = p4
 			
-			return FetchItemFunction(setRequestParams(Key, p3, p4, p5))
+			return DataResolverModule.fetchItem(Key)
 		end,
-		getAndFetchShareLink = function(Key, p3, p4, p5)
-			-- upvalues: DataResolverModule (copy), T (ref), T1 (ref), T2 (ref), shouldRefreshCachedShareLink (upval), setRequestParams (copy)
-			local GetAndFetchItemFunction = DataResolverModule.getAndFetchItem
+		getAndFetchShareLink = function(Key, p2, p3, p4)
+			-- upvalues: DataResolverModule (copy), T (ref), T1 (ref), T2 (ref), shouldRefreshCachedShareLink (upval)
+			T[Key] = p2
+			T1[Key] = p3
+			T2[Key] = p4
 			
-			return GetAndFetchItemFunction(setRequestParams(Key, p3, p4, p5), shouldRefreshCachedShareLink)
+			return DataResolverModule.getAndFetchItem(Key, shouldRefreshCachedShareLink)
 		end,
 		clear = function()
 			-- upvalues: T (ref), T1 (ref), T2 (ref), DataResolverModule (copy)

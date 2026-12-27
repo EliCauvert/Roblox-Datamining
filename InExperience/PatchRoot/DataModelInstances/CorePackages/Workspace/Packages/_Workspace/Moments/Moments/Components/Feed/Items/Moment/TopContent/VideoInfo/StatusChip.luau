@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local ReactModule = require(Parent.React)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -17,15 +14,15 @@ local ChipSize = FoundationModule.Enums.ChipSize
 local ChipVariant = FoundationModule.Enums.ChipVariant
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local MomentContextModule = require(script.Parent.Parent.Parent.MomentContext)
-local Config = {
+local config = {
 	partnerContent = "Feature.Moments.Label.RobloxPartnerContent"
 }
 
 local function noop() end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), MomentContextModule (copy), ReactModule (copy), View (copy), Chip (copy), ChipSize (copy), ChipVariant (copy), BuilderIconsModule (copy), noop (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), Badge (copy), BadgeVariant (copy), BadgeSize (copy), BadgeShape (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), MomentContextModule (copy), ReactModule (copy), View (copy), Chip (copy), ChipSize (copy), ChipVariant (copy), BuilderIconsModule (copy), noop (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), Badge (copy), BadgeVariant (copy), BadgeSize (copy), BadgeShape (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local Data = MomentContextModule.useMoment().store.getData(false)
 	
 	if Data.kind == "ad" then

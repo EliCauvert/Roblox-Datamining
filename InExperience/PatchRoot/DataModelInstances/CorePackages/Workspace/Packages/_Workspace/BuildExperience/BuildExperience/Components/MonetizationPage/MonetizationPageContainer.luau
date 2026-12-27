@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.6ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration.DeveloperProduct)
 local DeveloperSubscriptionModule = require(Parent.DataHydration.DeveloperSubscription)
@@ -25,17 +22,16 @@ local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local UseGamePermissionsModule = require(BuildExperience.useGamePermissions)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
-local FFlagBuildExperienceManageDevProductModule = require(BuildExperience.Flags.FFlagBuildExperienceManageDevProduct)
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
 local FFlagBuildExperienceMonetizationMultiKindModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationMultiKind)
 local FFlagBuildExperienceMonetizationProductEditingModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationProductEditing)
 local FFlagBuildExperienceMonetizationManageKindsModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationManageKinds)
 local FFlagBuildExperienceMonetizationKindRegionalPricingModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationKindRegionalPricing)
 local FFlagBuildExperienceDevProductModerationReadbackModule = require(BuildExperience.Flags.FFlagBuildExperienceDevProductModerationReadback)
-local FFlagBuildExperienceManageDevProductModule1 = FFlagBuildExperienceManageDevProductModule or FFlagBuildExperienceMonetizationNativeUIModule
+local FFlagBuildExperienceManageDevProductModule = require(BuildExperience.Flags.FFlagBuildExperienceManageDevProduct) or FFlagBuildExperienceMonetizationNativeUIModule
 
-local function normalizeSourceStatus(UseSignalStateResult, IsIsIncomplete): string --[[ Line: 93 | Recovered 3 calls inlined by the compiler ]]
-	return if IsIsIncomplete or UseSignalStateResult == "Failed" then "Failed" elseif UseSignalStateResult == "Ready" then "Ready" else "NotReady"
+local function _(p1, p2): string
+	return if p2 or p1 == "Failed" then "Failed" elseif p1 == "Ready" then "Ready" else "NotReady"
 end
 
 local Signal = SignalsModule.createSignal(nil)
@@ -56,96 +52,85 @@ local Computed1 = SignalsModule.createComputed(function()
 	return CreateManageMonetizationOptionsStoreModule()
 end)
 
-local function combineCatalogStatus(List): string
-	local Str = "Ready"
+local _ = function(List): string
+	local v1 = "Ready"
 	
-	for _, Value in List do
-		if Value.status == "Failed" then
+	for _, value in List do
+		if value.status == "Failed" then
 			return "Failed"
-		elseif Value.status ~= "Ready" then
-			Str = "NotReady"
+		elseif value.status ~= "Ready" then
+			v1 = "NotReady"
 		end
 	end
-	return Str
+	return v1
 end
 
 local function useMixedCatalog(p1, p2, UseSignalStateResult, UseSignalStateResult1, ProductLocalizationKeys, p3)
-	-- upvalues: SignalsReactModule (copy), GamePassConfigModule (copy), DeveloperSubscriptionModule (copy), ReactModule (copy), Signal1 (copy), Ready (copy), Signal2 (copy), SendBuildExperienceEventModule (copy), GetProductKindCapabilitiesModule (copy), PromiseModule (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), normalizeSourceStatus (copy)
+	-- upvalues: SignalsReactModule (copy), GamePassConfigModule (copy), DeveloperSubscriptionModule (copy), ReactModule (copy), Signal1 (copy), Ready (copy), Signal2 (copy), SendBuildExperienceEventModule (copy), GetProductKindCapabilitiesModule (copy), PromiseModule (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy)
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(GamePassConfigModule.getGamePassConfigStore)
 	local UseSignalStateResult3 = SignalsReactModule.useSignalState(DeveloperSubscriptionModule.getDeveloperSubscriptionStore)
-	local UseSignalStateResult4 = SignalsReactModule.useSignalState(UseSignalStateResult2.getAccountResetGeneration)
-	local UseSignalStateResult5 = SignalsReactModule.useSignalState(UseSignalStateResult3.getAccountResetGeneration)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), UseSignalStateResult2 (copy)
-		if p1.products == nil and p1.universeId ~= nil then
-			return UseSignalStateResult2.fetchGamePasses(p1.universeId)
-		else
-			return nil
-		end
+		return if p1.products == nil and p1.universeId ~= nil then UseSignalStateResult2.fetchGamePasses(p1.universeId) else nil
 	end, {
-		UseSignalStateResult4,
+		SignalsReactModule.useSignalState(UseSignalStateResult2.getAccountResetGeneration),
 		UseSignalStateResult2,
 		p1.products ~= nil,
 		p1.universeId or 0
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), UseSignalStateResult3 (copy)
-		if p1.products == nil and p1.universeId ~= nil then
-			return UseSignalStateResult3.fetchSubscriptions(p1.universeId)
-		else
-			return nil
-		end
+		return if p1.products == nil and p1.universeId ~= nil then UseSignalStateResult3.fetchSubscriptions(p1.universeId) else nil
 	end, {
 		p1.products ~= nil,
 		p1.universeId or 0,
-		UseSignalStateResult5,
+		SignalsReactModule.useSignalState(UseSignalStateResult3.getAccountResetGeneration),
 		UseSignalStateResult3
 	})
-	local UseSignalStateResult6 = SignalsReactModule.useSignalState(if UseMemoResult == nil then Signal1 else UseMemoResult.data)
-	local UseSignalStateResult7 = SignalsReactModule.useSignalState(if UseMemoResult == nil then Ready else UseMemoResult.status)
-	local UseSignalStateResult8 = SignalsReactModule.useSignalState(if UseMemoResult1 == nil then Signal2 else UseMemoResult1.data)
-	local UseSignalStateResult9 = SignalsReactModule.useSignalState(if UseMemoResult1 == nil then Ready else UseMemoResult1.status)
+	local UseSignalStateResult4 = SignalsReactModule.useSignalState(if UseMemoResult == nil then Signal1 else UseMemoResult.data)
+	local UseSignalStateResult5 = SignalsReactModule.useSignalState(if UseMemoResult == nil then Ready else UseMemoResult.status)
+	local UseSignalStateResult6 = SignalsReactModule.useSignalState(if UseMemoResult1 == nil then Signal2 else UseMemoResult1.data)
+	local UseSignalStateResult7 = SignalsReactModule.useSignalState(if UseMemoResult1 == nil then Ready else UseMemoResult1.status)
 	local HasNextPageToken: boolean = UseSignalStateResult ~= nil and UseSignalStateResult.nextPageToken ~= nil
-	local IsIsIncomplete: boolean = UseSignalStateResult6 ~= nil and UseSignalStateResult6.isIncomplete == true
-	local IsIsIncomplete1: boolean = UseSignalStateResult8 ~= nil and UseSignalStateResult8.isIncomplete == true
-	local NormalizeSourceStatusResult: string = normalizeSourceStatus(UseSignalStateResult1, HasNextPageToken)
-	local NormalizeSourceStatusResult1: string = normalizeSourceStatus(UseSignalStateResult7, IsIsIncomplete)
-	local NormalizeSourceStatusResult2: string = normalizeSourceStatus(UseSignalStateResult9, IsIsIncomplete1)
+	local IsIsIncomplete: boolean = UseSignalStateResult4 ~= nil and UseSignalStateResult4.isIncomplete == true
+	local IsIsIncomplete1: boolean = UseSignalStateResult6 ~= nil and UseSignalStateResult6.isIncomplete == true
+	local Failed: string = if HasNextPageToken or UseSignalStateResult1 == "Failed" then "Failed" elseif UseSignalStateResult1 == "Ready" then "Ready" else "NotReady"
+	local Failed1: string = if IsIsIncomplete or UseSignalStateResult5 == "Failed" then "Failed" elseif UseSignalStateResult5 == "Ready" then "Ready" else "NotReady"
+	local Failed2: string = if IsIsIncomplete1 or UseSignalStateResult7 == "Failed" then "Failed" elseif UseSignalStateResult7 == "Ready" then "Ready" else "NotReady"
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), ProductLocalizationKeys (copy), NormalizeSourceStatusResult1 (copy), UseSignalStateResult6 (copy), IsIsIncomplete (copy), NormalizeSourceStatusResult (copy), UseSignalStateResult (copy), HasNextPageToken (copy), NormalizeSourceStatusResult2 (copy), UseSignalStateResult8 (copy), IsIsIncomplete1 (copy)
+		-- upvalues: p1 (copy), ProductLocalizationKeys (copy), Failed1 (copy), UseSignalStateResult4 (copy), IsIsIncomplete (copy), Failed (copy), UseSignalStateResult (copy), HasNextPageToken (copy), Failed2 (copy), UseSignalStateResult6 (copy), IsIsIncomplete1 (copy)
 		return if p1.products == nil then {
 			{
 				kind = "GamePass",
 				label = ProductLocalizationKeys.gamePassSection,
-				status = NormalizeSourceStatusResult1,
-				hasCachedProducts = UseSignalStateResult6 ~= nil and #UseSignalStateResult6.gamePasses > 0,
+				status = Failed1,
+				hasCachedProducts = UseSignalStateResult4 ~= nil and #UseSignalStateResult4.gamePasses > 0,
 				isIncomplete = IsIsIncomplete
 			},
 			{
 				kind = "DeveloperProduct",
 				label = ProductLocalizationKeys.productSection,
-				status = NormalizeSourceStatusResult,
+				status = Failed,
 				hasCachedProducts = UseSignalStateResult ~= nil and #UseSignalStateResult.developerProducts > 0,
 				isIncomplete = HasNextPageToken
 			},
 			{
 				kind = "Subscription",
 				label = ProductLocalizationKeys.subscriptionSection,
-				status = NormalizeSourceStatusResult2,
-				hasCachedProducts = UseSignalStateResult8 ~= nil and #UseSignalStateResult8.developerSubscriptions > 0,
+				status = Failed2,
+				hasCachedProducts = UseSignalStateResult6 ~= nil and #UseSignalStateResult6.developerSubscriptions > 0,
 				isIncomplete = IsIsIncomplete1
 			}
 		} else {}
 	end, {
-		NormalizeSourceStatusResult, NormalizeSourceStatusResult1,
+		Failed, Failed1,
 		if UseSignalStateResult == nil then 0 else #UseSignalStateResult.developerProducts,
-		if UseSignalStateResult6 == nil then 0 else #UseSignalStateResult6.gamePasses,
-		if UseSignalStateResult8 == nil then 0 else #UseSignalStateResult8.developerSubscriptions,
+		if UseSignalStateResult4 == nil then 0 else #UseSignalStateResult4.gamePasses,
+		if UseSignalStateResult6 == nil then 0 else #UseSignalStateResult6.developerSubscriptions,
 		HasNextPageToken, IsIsIncomplete, IsIsIncomplete1,
 		ProductLocalizationKeys.gamePassSection,
 		ProductLocalizationKeys.productSection,
-		ProductLocalizationKeys.subscriptionSection, p1.products ~= nil,
-		NormalizeSourceStatusResult2
+		ProductLocalizationKeys.subscriptionSection, p1.products ~= nil, Failed2
 	})
 	local UseRefResult = ReactModule.useRef({})
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -155,19 +140,19 @@ local function useMixedCatalog(p1, p2, UseSignalStateResult, UseSignalStateResul
 			UseRefResult1.current = p1.universeId
 			table.clear(UseRefResult.current)
 		end
-		for _, Value in UseMemoResult2 do
-			if Value.status == "NotReady" then
-				UseRefResult.current[Value.kind] = nil
-			elseif UseRefResult.current[Value.kind] ~= Value.status then
-				UseRefResult.current[Value.kind] = Value.status
-				SendBuildExperienceEventModule(if Value.status == "Ready" then "MONETIZATION_CATALOG_LOAD_SUCCESS" else "MONETIZATION_CATALOG_LOAD_FAILURE", {
+		for _, value in UseMemoResult2 do
+			if value.status == "NotReady" then
+				UseRefResult.current[value.kind] = nil
+			elseif UseRefResult.current[value.kind] ~= value.status then
+				UseRefResult.current[value.kind] = value.status
+				SendBuildExperienceEventModule(if value.status == "Ready" then "MONETIZATION_CATALOG_LOAD_SUCCESS" else "MONETIZATION_CATALOG_LOAD_FAILURE", {
 					universeId = p1.universeId,
 					placeId = p1.placeId,
 					conversationId = p1.sessionId
 				}, {
-					catalogKind = tostring(Value.kind),
-					hasCachedProducts = tostring(Value.hasCachedProducts),
-					isIncomplete = tostring(Value.isIncomplete)
+					catalogKind = tostring(value.kind),
+					hasCachedProducts = tostring(value.hasCachedProducts),
+					isIncomplete = tostring(value.isIncomplete)
 				})
 			end
 		end
@@ -216,7 +201,9 @@ local function useMixedCatalog(p1, p2, UseSignalStateResult, UseSignalStateResul
 		
 		if UniverseId == nil or ProductKindCapabilitiesModule == nil then
 			return PromiseModule.reject("This product cannot be changed from here")
-		elseif p4 == "GamePass" then
+		elseif p4 ~= "GamePass" then
+			return if p6.isForSale == nil then PromiseModule.reject("This product cannot be changed from here") elseif p6.isForSale then UseSignalStateResult3.activate(UniverseId, p5) else UseSignalStateResult3.deactivate(UniverseId, p5, false)
+		else
 			local Number: number? = tonumber(p5)
 			
 			if Number == nil then
@@ -231,10 +218,6 @@ local function useMixedCatalog(p1, p2, UseSignalStateResult, UseSignalStateResul
 			else
 				return if p6.isForSale then UseSignalStateResult2.activate(UniverseId, Number) else UseSignalStateResult2.deactivate(UniverseId, Number)
 			end
-		elseif p6.isForSale == nil then
-			return PromiseModule.reject("This product cannot be changed from here")
-		else
-			return if p6.isForSale then UseSignalStateResult3.activate(UniverseId, p5) else UseSignalStateResult3.deactivate(UniverseId, p5, false)
 		end
 	end, {
 		UseSignalStateResult2,
@@ -251,79 +234,69 @@ local function useMixedCatalog(p1, p2, UseSignalStateResult, UseSignalStateResul
 		elseif p4 == "GamePass" then
 			local Number: number? = tonumber(p5)
 			
-			if Number == nil then
-				return PromiseModule.reject("This product cannot be changed from here")
-			else
-				return UseSignalStateResult2.update(UniverseId, Number, {
-					name = p6.name,
-					description = p6.description,
-					priceInRobux = p6.priceInRobux
-				}, { acceptModeratedText = true })
-			end
-		elseif p4 == "Subscription" then
-			return UseSignalStateResult3.update(UniverseId, p5, { description = p6.description }, { acceptModeratedText = true }):andThen(function(Result)
+			return if Number == nil then PromiseModule.reject("This product cannot be changed from here") else UseSignalStateResult2.update(UniverseId, Number, {
+				name = p6.name,
+				description = p6.description,
+				priceInRobux = p6.priceInRobux
+			}, { acceptModeratedText = true })
+		else
+			return if p4 == "Subscription" then UseSignalStateResult3.update(UniverseId, p5, { description = p6.description }, { acceptModeratedText = true }):andThen(function(Result)
 				-- upvalues: DeveloperSubscriptionModule (upval)
 				return {
 					name = Result.name,
 					description = Result.description,
 					priceInformation = if Result.currencyType == DeveloperSubscriptionModule.CurrencyType.Robux then { defaultPriceInRobux = Result.priceInRobux } else nil
 				}
-			end)
-		else
-			return PromiseModule.reject("This product cannot be changed from here")
+			end) else PromiseModule.reject("This product cannot be changed from here")
 		end
 	end, {
 		UseSignalStateResult2,
 		p1.universeId or 0,
 		UseSignalStateResult3
 	}) else nil
-	local OnUpdateSaleStatus = nil
-	local OnUpdateManagedPricing = nil
+	local UseResult4 = nil
+	local UseResult5 = nil
 	
 	if FFlagBuildExperienceMonetizationManageKindsModule then
-		OnUpdateSaleStatus = ReactModule.useCallback(function(p4, p5, IsForSale)
+		UseResult4 = ReactModule.useCallback(function(p4, p5, IsForSale)
 			-- upvalues: UseResult2 (copy)
 			return UseResult2(p4, p5, { isForSale = IsForSale })
 		end, { UseResult2 })
 	end
 	if FFlagBuildExperienceMonetizationKindRegionalPricingModule then
-		OnUpdateManagedPricing = ReactModule.useCallback(function(p4, p5, IsManagedPricingEnabled)
+		UseResult5 = ReactModule.useCallback(function(p4, p5, IsManagedPricingEnabled)
 			-- upvalues: UseResult2 (copy)
 			return UseResult2(p4, p5, { isManagedPricingEnabled = IsManagedPricingEnabled })
 		end, { UseResult2 })
 	end
-	local Data = {
-		gamePassCatalog = UseSignalStateResult6,
-		subscriptionCatalog = UseSignalStateResult8,
+	local config = {
+		gamePassCatalog = UseSignalStateResult4,
+		subscriptionCatalog = UseSignalStateResult6,
 		catalogSources = UseMemoResult2
 	}
-	local Str = "Ready"
+	local v2 = "Ready"
 	local Status = nil
 	
-	for _, Value in UseMemoResult2 do
-		if Value.status == "Failed" then
+	for _, value in UseMemoResult2 do
+		if value.status == "Failed" then
 			Status = "Failed"
-			Data.status = Status
-			Data.onRetryAll = UseResult
-			Data.onRetrySource = UseResult1
-			Data.onUpdateSaleStatus = OnUpdateSaleStatus
-			Data.onUpdateManagedPricing = OnUpdateManagedPricing
-			Data.onUpdateProductDetails = UseResult3
-			
-			return Data
-		elseif Value.status ~= "Ready" then
-			Str = "NotReady"
+		else
+			if value.status ~= "Ready" then
+				v2 = "NotReady"
+				continue
+			end
+			continue
 		end
+		config.status = Status
+		config.onRetryAll = UseResult
+		config.onRetrySource = UseResult1
+		config.onUpdateSaleStatus = UseResult4
+		config.onUpdateManagedPricing = UseResult5
+		config.onUpdateProductDetails = UseResult3
+		
+		return config
 	end
-	Status = Str
-	Data.status = Status
-	Data.onRetryAll = UseResult
-	Data.onRetrySource = UseResult1
-	Data.onUpdateSaleStatus = OnUpdateSaleStatus
-	Data.onUpdateManagedPricing = OnUpdateManagedPricing
-	Data.onUpdateProductDetails = UseResult3
-	
-	return Data
+	Status = v2
 end
 
 local function getProductLocalizationKeys()
@@ -341,39 +314,36 @@ local function getProductLocalizationKeys()
 	}
 end
 
-local function useResultState(p4, p5)
+local _ = function(p4, p5)
 	-- upvalues: SignalsReactModule (copy), NotReady (copy)
 	return SignalsReactModule.useSignalState(if p4 == nil then p5 else p4.data), (SignalsReactModule.useSignalState(if p4 == nil then NotReady else p4.status))
 end
 
 return function(Tbl)
-	-- upvalues: ReactModule (copy), LocalizationModule (copy), getProductLocalizationKeys (copy), Computed (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), Computed1 (copy), SignalsReactModule (copy), UniverseConfigurationModule (copy), Signal3 (copy), NotReady (copy), FFlagBuildCheckGamePermissionsModule (copy), GamePermissionsModule (copy), SignalsModule (copy), Signal4 (copy), Signal5 (copy), Signal6 (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), FFlagBuildExperienceManageDevProductModule1 (copy), Signal (copy), Ready (copy), useMixedCatalog (copy), LocalizationStringsModule (copy), MapMonetizationCatalogModule (copy), MapDeveloperProductsToMonetizationProductsModule (copy), FFlagBuildExperienceDevProductModerationReadbackModule (copy), PromiseModule (copy), UseGamePermissionsModule (copy), FFlagBuildExperienceMonetizationProductEditingModule (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), UseMonetizationPageViewModelModule (copy), MonetizationPageViewModule (copy)
+	-- upvalues: ReactModule (copy), LocalizationModule (copy), getProductLocalizationKeys (copy), Computed (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), Computed1 (copy), SignalsReactModule (copy), UniverseConfigurationModule (copy), Signal3 (copy), NotReady (copy), FFlagBuildCheckGamePermissionsModule (copy), GamePermissionsModule (copy), SignalsModule (copy), Signal4 (copy), Signal5 (copy), Signal6 (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), FFlagBuildExperienceManageDevProductModule (copy), Signal (copy), Ready (copy), useMixedCatalog (copy), LocalizationStringsModule (copy), MapMonetizationCatalogModule (copy), MapDeveloperProductsToMonetizationProductsModule (copy), FFlagBuildExperienceDevProductModerationReadbackModule (copy), PromiseModule (copy), UseGamePermissionsModule (copy), FFlagBuildExperienceMonetizationProductEditingModule (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), UseMonetizationPageViewModelModule (copy), MonetizationPageViewModule (copy)
 	local UseContextResult = ReactModule.useContext(LocalizationModule.LocalizationRoactContext)
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization((getProductLocalizationKeys()))
 	local ComputedResult = Computed()
-	local v1 = nil
+	local v3 = nil
 	local UseSignalStateResult = nil
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule then
-		v1 = Computed1()
+		v3 = Computed1()
 		UseSignalStateResult = SignalsReactModule.useSignalState(UniverseConfigurationModule.getUniverseConfigurationStore)
 	end
 	local UseMemoResult = if FFlagBuildExperienceMonetizationNativeUIModule then ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (ref), Tbl (copy)
-		if UseSignalStateResult == nil or Tbl.universeId == nil then
-			return nil
-		else
-			return UseSignalStateResult.getAndFetchSummary(Tbl.universeId)
-		end
+		return if UseSignalStateResult == nil or Tbl.universeId == nil then nil else UseSignalStateResult.getAndFetchSummary(Tbl.universeId)
 	end, { Tbl.universeId, UseSignalStateResult }) else nil
 	local UseSignalStateResult1 = nil
 	local UseSignalStateResult2 = "NotReady"
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule then
-		UseSignalStateResult1, UseSignalStateResult2 = SignalsReactModule.useSignalState(if UseMemoResult == nil then Signal3 else UseMemoResult.data), SignalsReactModule.useSignalState(if UseMemoResult == nil then NotReady else UseMemoResult.status)
+		UseSignalStateResult1 = SignalsReactModule.useSignalState(if UseMemoResult == nil then Signal3 else UseMemoResult.data)
+		UseSignalStateResult2 = SignalsReactModule.useSignalState(if UseMemoResult == nil then NotReady else UseMemoResult.status)
 	end
 	local UseMemoResult1 = if FFlagBuildExperienceMonetizationNativeUIModule then ReactModule.useMemo(function()
-		-- upvalues: Tbl (copy), FFlagBuildCheckGamePermissionsModule (upval), GamePermissionsModule (upval), SignalsModule (upval), v1 (ref), UseSignalStateResult1 (ref)
+		-- upvalues: Tbl (copy), FFlagBuildCheckGamePermissionsModule (upval), GamePermissionsModule (upval), SignalsModule (upval), v3 (ref), UseSignalStateResult1 (ref)
 		if Tbl.universeId == nil then
 			return nil
 		elseif FFlagBuildCheckGamePermissionsModule then
@@ -388,71 +358,51 @@ return function(Tbl)
 				end),
 				status = AndFetchUniversePermissions.status
 			}
-		elseif v1 == nil or UseSignalStateResult1 == nil then
-			return nil
 		else
-			return v1.getAndFetchPermission(Tbl.universeId, UseSignalStateResult1.creatorType, UseSignalStateResult1.creatorTargetId)
+			return if v3 == nil or UseSignalStateResult1 == nil then nil else v3.getAndFetchPermission(Tbl.universeId, UseSignalStateResult1.creatorType, UseSignalStateResult1.creatorTargetId)
 		end
-	end, { v1, Tbl.universeId, UseSignalStateResult1 }) else nil
+	end, { v3, Tbl.universeId, UseSignalStateResult1 }) else nil
 	local UseSignalStateResult3 = nil
-	local PermissionLoadStatus = "NotReady"
+	local UseSignalStateResult4 = "NotReady"
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule then
-		local UseSignalStateFunction = SignalsReactModule.useSignalState
-		local NotReady1 = if UseMemoResult1 == nil then NotReady else UseMemoResult1.status
 		UseSignalStateResult3 = SignalsReactModule.useSignalState(if UseMemoResult1 == nil then Signal4 else UseMemoResult1.data)
-		PermissionLoadStatus = UseSignalStateFunction(NotReady1)
-		
-		if not FFlagBuildCheckGamePermissionsModule and UseSignalStateResult2 == "Failed" then
-			PermissionLoadStatus = "Failed"
-		end
+		UseSignalStateResult4 = if FFlagBuildCheckGamePermissionsModule or UseSignalStateResult2 ~= "Failed" then SignalsReactModule.useSignalState(if UseMemoResult1 == nil then NotReady else UseMemoResult1.status) else "Failed"
 	end
 	local UseMemoResult2 = if FFlagBuildExperienceMonetizationNativeUIModule then ReactModule.useMemo(function()
-		-- upvalues: v1 (ref), Tbl (copy)
-		if v1 == nil or Tbl.universeId == nil then
-			return nil
-		else
-			return v1.getAndFetchManagedPricing(Tbl.universeId)
-		end
-	end, { v1, Tbl.universeId }) else nil
+		-- upvalues: v3 (ref), Tbl (copy)
+		return if v3 == nil or Tbl.universeId == nil then nil else v3.getAndFetchManagedPricing(Tbl.universeId)
+	end, { v3, Tbl.universeId }) else nil
 	local UseMemoResult11 = if FFlagBuildExperienceMonetizationNativeUIModule then ReactModule.useMemo(function()
-		-- upvalues: v1 (ref), Tbl (copy)
-		if v1 == nil or Tbl.universeId == nil then
-			return nil
-		else
-			return v1.getAndFetchShops(Tbl.universeId)
-		end
-	end, { v1, Tbl.universeId }) else nil
-	local UseSignalStateResult4 = nil
+		-- upvalues: v3 (ref), Tbl (copy)
+		return if v3 == nil or Tbl.universeId == nil then nil else v3.getAndFetchShops(Tbl.universeId)
+	end, { v3, Tbl.universeId }) else nil
 	local UseSignalStateResult5 = nil
-	local ManagedPricingLoadStatus = "NotReady"
-	local ShopsLoadStatus = "NotReady"
+	local UseSignalStateResult6 = nil
+	local UseSignalStateResult7 = "NotReady"
+	local UseSignalStateResult8 = "NotReady"
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule then
-		local UseSignalStateFunction1 = SignalsReactModule.useSignalState
-		local NotReady2 = if UseMemoResult2 == nil then NotReady else UseMemoResult2.status
-		UseSignalStateResult4 = SignalsReactModule.useSignalState(if UseMemoResult2 == nil then Signal5 else UseMemoResult2.data)
-		ManagedPricingLoadStatus = UseSignalStateFunction1(NotReady2)
-		local UseSignalStateFunction2 = SignalsReactModule.useSignalState
-		local NotReady3 = if UseMemoResult11 == nil then NotReady else UseMemoResult11.status
-		UseSignalStateResult5 = SignalsReactModule.useSignalState(if UseMemoResult11 == nil then Signal6 else UseMemoResult11.data)
-		ShopsLoadStatus = UseSignalStateFunction2(NotReady3)
+		UseSignalStateResult5 = SignalsReactModule.useSignalState(if UseMemoResult2 == nil then Signal5 else UseMemoResult2.data)
+		UseSignalStateResult7 = SignalsReactModule.useSignalState(if UseMemoResult2 == nil then NotReady else UseMemoResult2.status)
+		UseSignalStateResult6 = SignalsReactModule.useSignalState(if UseMemoResult11 == nil then Signal6 else UseMemoResult11.data)
+		UseSignalStateResult8 = SignalsReactModule.useSignalState(if UseMemoResult11 == nil then NotReady else UseMemoResult11.status)
 	end
 	if FFlagBuildExperienceMonetizationNativeUIModule then
 		local UseRefResult = ReactModule.useRef({})
 		local UseRefResult1 = ReactModule.useRef(nil)
 		ReactModule.useEffect(function()
-			-- upvalues: Tbl (copy), UseRefResult1 (copy), UseRefResult (copy), SendBuildExperienceEventModule (upval), PermissionLoadStatus (ref), ManagedPricingLoadStatus (ref), ShopsLoadStatus (ref)
+			-- upvalues: Tbl (copy), UseRefResult1 (copy), UseRefResult (copy), SendBuildExperienceEventModule (upval), UseSignalStateResult4 (ref), UseSignalStateResult7 (ref), UseSignalStateResult8 (ref)
 			if Tbl.universeId == nil then return end
 			if UseRefResult1.current ~= Tbl.universeId then
 				UseRefResult1.current = Tbl.universeId
 				table.clear(UseRefResult.current)
 			end
-			local function reportStatus(Resource, ManagedPricingLoadStatus)
+			local function reportStatus(Resource, UseSignalStateResult)
 				-- upvalues: UseRefResult (upval), SendBuildExperienceEventModule (upval), Tbl (upval)
-				if ManagedPricingLoadStatus ~= "NotReady" and UseRefResult.current[Resource] ~= ManagedPricingLoadStatus then
-					UseRefResult.current[Resource] = ManagedPricingLoadStatus
-					SendBuildExperienceEventModule(if ManagedPricingLoadStatus == "Ready" then "MONETIZATION_OPTIONS_LOAD_SUCCESS" else "MONETIZATION_OPTIONS_LOAD_FAILURE", {
+				if UseSignalStateResult ~= "NotReady" and UseRefResult.current[Resource] ~= UseSignalStateResult then
+					UseRefResult.current[Resource] = UseSignalStateResult
+					SendBuildExperienceEventModule(if UseSignalStateResult == "Ready" then "MONETIZATION_OPTIONS_LOAD_SUCCESS" else "MONETIZATION_OPTIONS_LOAD_FAILURE", {
 						universeId = Tbl.universeId,
 						placeId = Tbl.placeId,
 						conversationId = Tbl.sessionId
@@ -460,47 +410,44 @@ return function(Tbl)
 				end
 			end
 			
-			reportStatus("permission", PermissionLoadStatus)
-			reportStatus("managed_pricing", ManagedPricingLoadStatus)
-			reportStatus("shops", ShopsLoadStatus)
+			reportStatus("permission", UseSignalStateResult4)
+			reportStatus("managed_pricing", UseSignalStateResult7)
+			reportStatus("shops", UseSignalStateResult8)
 		end, {
-			ManagedPricingLoadStatus, PermissionLoadStatus, Tbl.placeId, Tbl.sessionId,
-			Tbl.universeId, ShopsLoadStatus
+			UseSignalStateResult7, UseSignalStateResult4, Tbl.placeId, Tbl.sessionId,
+			Tbl.universeId, UseSignalStateResult8
 		})
 	end
-	local IsCanMonetize: boolean = if FFlagBuildExperienceMonetizationMultiKindModule then PermissionLoadStatus == "Ready" and (UseSignalStateResult3 ~= nil and UseSignalStateResult3.canMonetize == true) else not FFlagBuildExperienceMonetizationNativeUIModule or (PermissionLoadStatus ~= "Ready" or (UseSignalStateResult3 == nil or UseSignalStateResult3.canMonetize == true))
-	local UseSignalStateResult6 = if FFlagBuildExperienceMonetizationMultiKindModule then SignalsReactModule.useSignalState(ComputedResult.getAccountResetGeneration) else 0
+	local IsCanMonetize: boolean = if FFlagBuildExperienceMonetizationMultiKindModule then UseSignalStateResult4 == "Ready" and (UseSignalStateResult3 ~= nil and UseSignalStateResult3.canMonetize == true) else not FFlagBuildExperienceMonetizationNativeUIModule or (UseSignalStateResult4 ~= "Ready" or (UseSignalStateResult3 == nil or UseSignalStateResult3.canMonetize == true))
+	local UseSignalStateResult9 = if FFlagBuildExperienceMonetizationMultiKindModule then SignalsReactModule.useSignalState(ComputedResult.getAccountResetGeneration) else 0
 	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: Tbl (copy), FFlagBuildExperienceManageDevProductModule1 (upval), ComputedResult (copy)
-		return if Tbl.products == nil and Tbl.universeId ~= nil then if FFlagBuildExperienceManageDevProductModule1 then ComputedResult.fetchProducts(Tbl.universeId) else ComputedResult.getAndFetchProducts(Tbl.universeId) else nil
+		-- upvalues: Tbl (copy), FFlagBuildExperienceManageDevProductModule (upval), ComputedResult (copy)
+		return if Tbl.products == nil and Tbl.universeId ~= nil then if FFlagBuildExperienceManageDevProductModule then ComputedResult.fetchProducts(Tbl.universeId) else ComputedResult.getAndFetchProducts(Tbl.universeId) else nil
 	end, if FFlagBuildExperienceMonetizationMultiKindModule then {
-		UseSignalStateResult6,
+		UseSignalStateResult9,
 		ComputedResult,
 		Tbl.products ~= nil,
 		Tbl.universeId or 0
 	} else { ComputedResult, Tbl.products ~= nil, Tbl.universeId or 0 })
-	local UseSignalStateResult7 = SignalsReactModule.useSignalState(if UseMemoResult3 == nil then Signal else UseMemoResult3.data)
-	local UseSignalStateResult8 = SignalsReactModule.useSignalState(if UseMemoResult3 == nil then Ready else UseMemoResult3.status)
-	local UseMixedCatalogResult = if FFlagBuildExperienceMonetizationMultiKindModule then useMixedCatalog(Tbl, ComputedResult, UseSignalStateResult7, UseSignalStateResult8, {
+	local UseSignalStateResult10 = SignalsReactModule.useSignalState(if UseMemoResult3 == nil then Signal else UseMemoResult3.data)
+	local UseSignalStateResult11 = SignalsReactModule.useSignalState(if UseMemoResult3 == nil then Ready else UseMemoResult3.status)
+	local UseMixedCatalogResult = if FFlagBuildExperienceMonetizationMultiKindModule then useMixedCatalog(Tbl, ComputedResult, UseSignalStateResult10, UseSignalStateResult11, {
 		productSection = UseLocalizationResult.productSection,
 		gamePassSection = UseLocalizationResult.gamePassSection,
 		subscriptionSection = UseLocalizationResult.subscriptionSection
-	}, v1) else nil
+	}, v3) else nil
 	local GamePassCatalog = if UseMixedCatalogResult == nil then nil else UseMixedCatalogResult.gamePassCatalog
 	local SubscriptionCatalog = if UseMixedCatalogResult == nil then nil else UseMixedCatalogResult.subscriptionCatalog
 	local UseMemoResult21 = ReactModule.useMemo(function()
-		-- upvalues: Tbl (copy), UseContextResult (copy), LocalizationStringsModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), MapMonetizationCatalogModule (upval), UseSignalStateResult7 (copy), GamePassCatalog (copy), SubscriptionCatalog (copy), UseLocalizationResult (copy), MapDeveloperProductsToMonetizationProductsModule (upval)
-		if Tbl.products ~= nil then
-			return Tbl.products
-		end
-		local function FormatDefaultProductName(p4)
-			-- upvalues: UseContextResult (upval), LocalizationStringsModule (upval)
-			return UseContextResult:Format(LocalizationStringsModule.MONETIZATION_DEFAULT_PRODUCT_NAME, { PRODUCT_ID = p4 })
-		end
-		
-		if FFlagBuildExperienceMonetizationMultiKindModule then
-			return MapMonetizationCatalogModule({
-				developerProducts = UseSignalStateResult7,
+		-- upvalues: Tbl (copy), UseContextResult (copy), LocalizationStringsModule (upval), FFlagBuildExperienceMonetizationMultiKindModule (upval), MapMonetizationCatalogModule (upval), UseSignalStateResult10 (copy), GamePassCatalog (copy), SubscriptionCatalog (copy), UseLocalizationResult (copy), MapDeveloperProductsToMonetizationProductsModule (upval)
+		if Tbl.products == nil then
+			local function FormatDefaultProductName(p4)
+				-- upvalues: UseContextResult (upval), LocalizationStringsModule (upval)
+				return UseContextResult:Format(LocalizationStringsModule.MONETIZATION_DEFAULT_PRODUCT_NAME, { PRODUCT_ID = p4 })
+			end
+			
+			return if FFlagBuildExperienceMonetizationMultiKindModule then MapMonetizationCatalogModule({
+				developerProducts = UseSignalStateResult10,
 				gamePasses = GamePassCatalog,
 				subscriptions = SubscriptionCatalog
 			}, {
@@ -511,40 +458,42 @@ return function(Tbl)
 				subscriptionType = UseLocalizationResult.subscriptionType,
 				onSale = UseLocalizationResult.onSale,
 				offSale = UseLocalizationResult.offSale
-			})
-		else
-			return MapDeveloperProductsToMonetizationProductsModule(UseSignalStateResult7, {
+			}) else MapDeveloperProductsToMonetizationProductsModule(UseSignalStateResult10, {
 				formatDefaultProductName = FormatDefaultProductName,
 				priceUnavailable = UseLocalizationResult.priceUnavailable,
 				productType = UseLocalizationResult.productType,
 				onSale = UseLocalizationResult.onSale,
 				offSale = UseLocalizationResult.offSale
 			})
+		else
+			return Tbl.products
 		end
 	end, {
-		UseSignalStateResult7, UseLocalizationResult, UseContextResult, Tbl.products,
+		UseSignalStateResult10, UseLocalizationResult, UseContextResult, Tbl.products,
 		GamePassCatalog, SubscriptionCatalog
 	})
 	local UseRefResult2 = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagBuildExperienceMonetizationMultiKindModule (upval), UseMemoResult3 (copy), UseSignalStateResult8 (copy), UseRefResult2 (copy), SendBuildExperienceEventModule (upval), Tbl (copy)
+		-- upvalues: FFlagBuildExperienceMonetizationMultiKindModule (upval), UseMemoResult3 (copy), UseSignalStateResult11 (copy), UseRefResult2 (copy), SendBuildExperienceEventModule (upval), Tbl (copy)
 		if FFlagBuildExperienceMonetizationMultiKindModule or UseMemoResult3 == nil then return end
-		if UseSignalStateResult8 == "NotReady" then
+		if UseSignalStateResult11 == "NotReady" then
 			UseRefResult2.current = nil
 			
 			return
 		end
-		if UseRefResult2.current ~= UseSignalStateResult8 then
-			UseRefResult2.current = UseSignalStateResult8
-			SendBuildExperienceEventModule(if UseSignalStateResult8 == "Ready" then "MONETIZATION_CATALOG_LOAD_SUCCESS" else "MONETIZATION_CATALOG_LOAD_FAILURE", {
+		if UseRefResult2.current ~= UseSignalStateResult11 then
+			UseRefResult2.current = UseSignalStateResult11
+			SendBuildExperienceEventModule(if UseSignalStateResult11 == "Ready" then "MONETIZATION_CATALOG_LOAD_SUCCESS" else "MONETIZATION_CATALOG_LOAD_FAILURE", {
 				universeId = Tbl.universeId,
 				placeId = Tbl.placeId,
 				conversationId = Tbl.sessionId
 			})
+			
+			return
 		end
 	end, {
 		UseMemoResult3,
-		UseSignalStateResult8,
+		UseSignalStateResult11,
 		Tbl.placeId,
 		Tbl.sessionId,
 		Tbl.universeId
@@ -558,18 +507,14 @@ return function(Tbl)
 	local UseResult1 = if UseMixedCatalogResult == nil then UseResult else UseMixedCatalogResult.onRetryAll
 	local OnRetrySource = if UseMixedCatalogResult == nil then nil else UseMixedCatalogResult.onRetrySource
 	local UseResult2 = ReactModule.useCallback(function(p4, IsManagedPricingEnabled)
-		-- upvalues: ComputedResult (copy), Tbl (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), v1 (ref)
-		local function v130()
+		-- upvalues: ComputedResult (copy), Tbl (copy), FFlagBuildExperienceMonetizationNativeUIModule (upval), v3 (ref)
+		local function v124()
 			-- upvalues: ComputedResult (upval), Tbl (upval), p4 (copy), IsManagedPricingEnabled (copy)
 			return ComputedResult.update(Tbl.universeId, p4, { isManagedPricingEnabled = IsManagedPricingEnabled })
 		end
 		
-		if FFlagBuildExperienceMonetizationNativeUIModule and IsManagedPricingEnabled then
-			return v1.ensureManagedPricingAccepted(Tbl.universeId):andThen(v130)
-		else
-			return v130()
-		end
-	end, { ComputedResult, v1, Tbl.universeId })
+		return if FFlagBuildExperienceMonetizationNativeUIModule and IsManagedPricingEnabled then v3.ensureManagedPricingAccepted(Tbl.universeId):andThen(v124) else v124()
+	end, { ComputedResult, v3, Tbl.universeId })
 	local UseResult21 = ReactModule.useCallback(function(p4, IsForSale)
 		-- upvalues: ComputedResult (copy), Tbl (copy)
 		return ComputedResult.update(Tbl.universeId, p4, { isForSale = IsForSale })
@@ -585,19 +530,19 @@ return function(Tbl)
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule then
 		UseResult4 = ReactModule.useCallback(function()
-			-- upvalues: v1 (ref), Tbl (copy)
-			return v1.acceptManagedPricing(Tbl.universeId)
-		end, { v1, Tbl.universeId })
+			-- upvalues: v3 (ref), Tbl (copy)
+			return v3.acceptManagedPricing(Tbl.universeId)
+		end, { v3, Tbl.universeId })
 		UseResult5 = ReactModule.useCallback(function(p4, p5)
-			-- upvalues: ComputedResult (copy), Tbl (copy), v1 (ref), PromiseModule (upval)
-			local function refreshProducts()
+			-- upvalues: ComputedResult (copy), Tbl (copy), v3 (ref), PromiseModule (upval)
+			local function _()
 				-- upvalues: ComputedResult (upval), Tbl (upval)
 				return ComputedResult.list(Tbl.universeId):catch(function()
 					return nil
 				end)
 			end
 			
-			return v1.updateDeveloperProductsManagedPricing(Tbl.universeId, p4, p5):andThen(function(Result)
+			return v3.updateDeveloperProductsManagedPricing(Tbl.universeId, p4, p5):andThen(function(Result)
 				-- upvalues: ComputedResult (upval), Tbl (upval)
 				return ComputedResult.list(Tbl.universeId):catch(function()
 					return nil
@@ -614,16 +559,16 @@ return function(Tbl)
 					return PromiseModule.reject(p6)
 				end)
 			end)
-		end, { ComputedResult, v1, Tbl.universeId })
+		end, { ComputedResult, v3, Tbl.universeId })
 		UseResult6 = ReactModule.useCallback(function(p4)
-			-- upvalues: v1 (ref), Tbl (copy)
-			return v1.setShopGlobalIcon(Tbl.universeId, p4)
-		end, { v1, Tbl.universeId })
+			-- upvalues: v3 (ref), Tbl (copy)
+			return v3.setShopGlobalIcon(Tbl.universeId, p4)
+		end, { v3, Tbl.universeId })
 		UseResult7 = ReactModule.useCallback(function()
-			-- upvalues: v1 (ref), Tbl (copy), FFlagBuildCheckGamePermissionsModule (upval), GamePermissionsModule (upval), UseSignalStateResult1 (ref), UseSignalStateResult2 (ref), UseSignalStateResult (ref)
-			local v2 = v1
-			v2.fetchManagedPricing(Tbl.universeId)
-			v2.fetchShops(Tbl.universeId)
+			-- upvalues: v3 (ref), Tbl (copy), FFlagBuildCheckGamePermissionsModule (upval), GamePermissionsModule (upval), UseSignalStateResult1 (ref), UseSignalStateResult2 (ref), UseSignalStateResult (ref)
+			local v4 = v3
+			v4.fetchManagedPricing(Tbl.universeId)
+			v4.fetchShops(Tbl.universeId)
 			
 			if FFlagBuildCheckGamePermissionsModule then
 				GamePermissionsModule.getGamePermissionsStore().fetchUniversePermissions(Tbl.universeId)
@@ -632,11 +577,13 @@ return function(Tbl)
 			end
 			if UseSignalStateResult1 == nil or UseSignalStateResult2 == "Failed" then
 				UseSignalStateResult.fetchSummary(Tbl.universeId)
+				
+				return
 			else
-				v2.fetchPermission(Tbl.universeId, UseSignalStateResult1.creatorType, UseSignalStateResult1.creatorTargetId)
+				v4.fetchPermission(Tbl.universeId, UseSignalStateResult1.creatorType, UseSignalStateResult1.creatorTargetId)
 			end
 		end, {
-			v1,
+			v3,
 			Tbl.universeId,
 			UseSignalStateResult1,
 			UseSignalStateResult2,
@@ -652,12 +599,12 @@ return function(Tbl)
 	Copy.showOptions = FFlagBuildExperienceMonetizationNativeUIModule and (Tbl.showOptions == true or Tbl.universeId ~= nil)
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule and Tbl.universeId ~= nil then
-		Copy.managedPricingStatus = if UseSignalStateResult4 == nil then nil else UseSignalStateResult4.status
-		Copy.shops = if UseSignalStateResult5 == nil then nil else UseSignalStateResult5.shops
+		Copy.managedPricingStatus = if UseSignalStateResult5 == nil then nil else UseSignalStateResult5.status
+		Copy.shops = if UseSignalStateResult6 == nil then nil else UseSignalStateResult6.shops
 		Copy.permissionCanMonetize = if UseSignalStateResult3 == nil then nil else UseSignalStateResult3.canMonetize
-		Copy.managedPricingLoadStatus = ManagedPricingLoadStatus
-		Copy.shopsLoadStatus = ShopsLoadStatus
-		Copy.permissionLoadStatus = PermissionLoadStatus
+		Copy.managedPricingLoadStatus = UseSignalStateResult7
+		Copy.shopsLoadStatus = UseSignalStateResult8
+		Copy.permissionLoadStatus = UseSignalStateResult4
 		Copy.onAcceptManagedPricing = UseResult4
 		Copy.onUpdateManagedPricing = UseResult5
 		Copy.onSetShopButton = UseResult6
@@ -667,9 +614,9 @@ return function(Tbl)
 		Copy.catalogSources = if Tbl.products == nil then UseMixedCatalogResult.catalogSources else nil
 		Copy.onRetryCatalogSource = OnRetrySource
 		Copy.catalogStatus = UseMixedCatalogResult.status
-	elseif UseSignalStateResult8 == "Ready" then
+	elseif UseSignalStateResult11 == "Ready" then
 		Copy.catalogStatus = "Ready"
-	elseif UseSignalStateResult8 == "Failed" then
+	elseif UseSignalStateResult11 == "Failed" then
 		Copy.catalogStatus = "Failed"
 	else
 		Copy.catalogStatus = "NotReady"

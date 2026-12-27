@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local FilterImpressionsEventFunction = require(Parent.GameFilters).filterImpressionsEvent
 local SduiErrors = require(Parent.SduiCoreSystem).SduiErrors
 
@@ -21,18 +18,18 @@ return function(p1, List, p2, p3, _)
 	local List3 = {}
 	local List4 = {}
 	
-	for _, Value in List do
-		local v1 = p2[Value]
+	for _, value in List do
+		local v1 = p2[value]
 		
 		if v1 then
-			table.insert(List1, Value)
+			table.insert(List1, value)
 			table.insert(List2, v1.filterId or v1.id)
 			table.insert(List3, v1.selectedOptionId or "")
 			table.insert(List4, v1.selectedOptionContextTag or "0")
 		else
 			p1.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogFilterImpressions, {
 				name = "SduiFilterImpressionsHandler",
-				message = `Missing itemData at index {Value}`
+				message = `Missing itemData at index {value}`
 			}, p1.appPage)
 		end
 	end
@@ -46,5 +43,7 @@ return function(p1, List, p2, p3, _)
 			gameSetTargetId = p3.gameSetTargetId,
 			sortPos = p3.collectionPosition
 		})
+		
+		return
 	end
 end

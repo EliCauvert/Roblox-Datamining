@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local UseSelectedThemeFunction = require(Parent.RoactUtils).Hooks.useSelectedTheme
@@ -32,7 +29,6 @@ end
 return function(p1)
 	-- upvalues: UseSelectedThemeFunction (copy), useReducedMotion (copy), FFlagBuildExperienceLibraryAppTheme (copy), GetLaunchFoundationThemeModule (copy), ReactModule (copy), FoundationModule (copy)
 	local UseSelectedThemeResult = UseSelectedThemeFunction()
-	local UseReducedMotionResult = useReducedMotion()
 	local IsKeepDark: boolean = FFlagBuildExperienceLibraryAppTheme and p1.keepDark == true
 	local LaunchFoundationThemeModule = if FFlagBuildExperienceLibraryAppTheme and not IsKeepDark then GetLaunchFoundationThemeModule(UseSelectedThemeResult) else nil
 	
@@ -40,6 +36,6 @@ return function(p1)
 		colorMode = if IsKeepDark then FoundationModule.Enums.ColorMode.Dark elseif LaunchFoundationThemeModule == nil then if UseSelectedThemeResult == "light" then FoundationModule.Enums.ColorMode.Light else FoundationModule.Enums.ColorMode.Dark else LaunchFoundationThemeModule.colorMode,
 		themeName = if LaunchFoundationThemeModule == nil then nil else LaunchFoundationThemeModule.themeName,
 		overlayGui = { DisplayOrder = p1.displayOrder },
-		preferences = { reducedMotion = UseReducedMotionResult }
+		preferences = { reducedMotion = useReducedMotion() }
 	}, p1.children)
 end

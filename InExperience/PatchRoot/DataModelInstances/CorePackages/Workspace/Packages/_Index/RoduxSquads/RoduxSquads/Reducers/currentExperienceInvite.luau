@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local RoduxSquads = script:FindFirstAncestor("RoduxSquads")
+﻿local RoduxSquads = script:FindFirstAncestor("RoduxSquads")
 local LoggerModule = require(RoduxSquads.Logger)
 local Parent = RoduxSquads.Parent
 local CryoModule = require(Parent.Cryo)
@@ -18,11 +15,7 @@ return function(p1)
 	
 	local function v11(p2, FormatResult)
 		-- upvalues: CryoModule (upval)
-		if p2 and p2.notification.experienceInviteId == FormatResult.experienceInviteId and (p2.model == nil or p2.model.versionId < FormatResult.versionId) then
-			return CryoModule.Dictionary.join(p2, { model = FormatResult })
-		else
-			return p2
-		end
+		return if p2 and p2.notification.experienceInviteId == FormatResult.experienceInviteId and (p2.model == nil or p2.model.versionId < FormatResult.versionId) then CryoModule.Dictionary.join(p2, { model = FormatResult }) else p2
 	end
 	
 	return RoduxModule.createReducer(nil, {

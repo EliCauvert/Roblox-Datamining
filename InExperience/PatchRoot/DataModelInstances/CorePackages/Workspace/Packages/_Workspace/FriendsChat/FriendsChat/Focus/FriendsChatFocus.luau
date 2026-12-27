@@ -1,17 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local FriendsChat = script:FindFirstAncestor("FriendsChat")
+﻿local FriendsChat = script:FindFirstAncestor("FriendsChat")
 local GetFriendsChatNavigationStoreModule = require(FriendsChat.Stores.GetFriendsChatNavigationStore)
 local FFlagFriendsChatConversationListFocusNav = require(FriendsChat.Parent.SharedFlags).FFlagFriendsChatConversationListFocusNav
 
-local function getActiveConversationId(p1)
+local function _(p1)
 	-- upvalues: FFlagFriendsChatConversationListFocusNav (copy)
-	if FFlagFriendsChatConversationListFocusNav then
-		return p1.getEffectiveConversationId(false)
-	else
-		return p1.getSelectedConversationId(false)
-	end
+	return if FFlagFriendsChatConversationListFocusNav then p1.getEffectiveConversationId(false) else p1.getSelectedConversationId(false)
 end
 
 return {

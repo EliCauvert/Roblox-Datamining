@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local GetSceneIndicesForInterpolationInputRangeModule = require(Parent.utils.getSceneIndicesForInterpolationInputRange)
 local LerpModule = require(Parent.utils.lerp)
 
@@ -34,19 +31,9 @@ return {
 			local Index = Scene.index
 			local InitWidth = Layout.initWidth
 			
-			local function calculate(Index1)
+			local function _(Index1)
 				-- upvalues: First (copy), InitWidth (copy), Index (copy), LerpModule (upval), Last (copy)
-				if Index1 < First then
-					return InitWidth
-				elseif Index1 < Index then
-					return LerpModule(InitWidth, 0, (Index1 - First) / (Index - First))
-				elseif Index1 == Index then
-					return 0
-				elseif Index1 < Last then
-					return LerpModule(0, -InitWidth, (Index1 - Index) / (Last - Index))
-				else
-					return -InitWidth
-				end
+				return if Index1 < First then InitWidth elseif Index1 < Index then LerpModule(InitWidth, 0, (Index1 - First) / (Index - First)) elseif Index1 == Index then 0 elseif Index1 < Last then LerpModule(0, -InitWidth, (Index1 - Index) / (Last - Index)) else -InitWidth
 			end
 			
 			return {
@@ -58,6 +45,8 @@ return {
 					if Current then
 						local Position = Current.Position
 						Current.Position = UDim2.new(Position.X.Scale, if Index1 < First then InitWidth elseif Index1 < Index then LerpModule(InitWidth, 0, (Index1 - First) / (Index - First)) elseif Index1 == Index then 0 elseif Index1 < Last then LerpModule(0, -InitWidth, (Index1 - Index) / (Last - Index)) else -InitWidth, Position.Y.Scale, Position.Y.Offset)
+						
+						return
 					end
 				end
 			}
@@ -87,13 +76,7 @@ return {
 			
 			local function calculate(InitialPositionValue)
 				-- upvalues: First (copy), InitHeight (copy), Index (copy), LerpModule (upval)
-				if InitialPositionValue < First then
-					return InitHeight
-				elseif InitialPositionValue < Index then
-					return LerpModule(InitHeight, 0, (InitialPositionValue - First) / (Index - First))
-				else
-					return 0
-				end
+				return if InitialPositionValue < First then InitHeight elseif InitialPositionValue < Index then LerpModule(InitHeight, 0, (InitialPositionValue - First) / (Index - First)) else 0
 			end
 			
 			return {
@@ -105,6 +88,8 @@ return {
 					if Current then
 						local Position = Current.Position
 						Current.Position = UDim2.new(Position.X.Scale, Position.X.Offset, Position.Y.Scale, calculate(p3))
+						
+						return
 					end
 				end
 			}
@@ -124,22 +109,24 @@ return {
 		if not p1.layout.isMeasured then
 			return (forInitial(p1))
 		elseif GetSceneIndicesForInterpolationInputRangeModule(p1) then
-			local Index = Scene.index
+			local Index: number = Scene.index
 			
-			local function calculate(InitialPositionValue): boolean --[[ Line: 186 | Recovered 2 calls inlined by the compiler ]]
+			local function _(p2): boolean
 				-- upvalues: Index (copy)
-				return Index - 0.5 <= InitialPositionValue
+				return Index - 0.5 <= p2
 			end
 			
 			return {
-				forceHidden = not (if calculate(InitialPositionValue) then true else false),
+				forceHidden = not (Index - 0.5 <= InitialPositionValue),
 				initialPosition = UDim2.new(0, 0, 0, 0),
 				positionStep = function(p2, p3)
-					-- upvalues: Index (copy), calculate (copy)
+					-- upvalues: Index (copy)
 					local Current = p2.current
 					
 					if Current then
-						Current.Visible = calculate(p3)
+						Current.Visible = Index - 0.5 <= p3
+						
+						return
 					end
 				end
 			}

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local LoginResultModule = require(AuthCommon.Models.LoginResult)
 local AppStorageUtilitiesModule = require(AuthCommon.Utils.AppStorageUtilities)
 local _ = require(AuthCommon.Utils.PreviousAccountEntry)
@@ -28,7 +25,7 @@ return function(p1, LoginMethod, Name): boolean
 	if HasTwoStepData then
 		Timestamp = nil
 	end
-	local Data = {
+	local config = {
 		showInAccountPicker = true,
 		userId = p1.user.id,
 		userIdentifier = Name1,
@@ -39,12 +36,12 @@ return function(p1, LoginMethod, Name): boolean
 	local PreviousAccounts = PreviousAccountsList[p1.user.id]
 	
 	if PreviousAccounts == nil then
-		PreviousAccountsList[p1.user.id] = Data
+		PreviousAccountsList[p1.user.id] = config
 	else
 		if not HasTwoStepData then
-			Data.signOutTimestamp = CryoModule.None
+			config.signOutTimestamp = CryoModule.None
 		end
-		PreviousAccountsList[p1.user.id] = CryoModule.Dictionary.join(PreviousAccounts, Data)
+		PreviousAccountsList[p1.user.id] = CryoModule.Dictionary.join(PreviousAccounts, config)
 	end
 	AppStorageUtilitiesModule.setPreviousAccountsList(PreviousAccountsList)
 	PrunePreviousAccountsListModule()

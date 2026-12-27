@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local TextService = game:GetService("TextService")
+﻿local TextService = game:GetService("TextService")
 local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
 local ChartHeaderNames = ConstantsModule.NetworkFormatting.ChartHeaderNames
@@ -19,26 +16,26 @@ local HeaderButtonModule = require(script.Parent.Parent.Parent.Components.Header
 local NetworkChartEntryModule = require(script.Parent.NetworkChartEntry)
 local Total = 0
 
-for _, ChartCellWidth in pairs(ChartCellWidths) do
-	Total += ChartCellWidth
+for _, chartCellWidth in pairs(ChartCellWidths) do
+	Total += chartCellWidth
 end
 local Total1 = 0
-local CellOffset = {}
 local List = {}
-local EntryCellSize = {}
+local List1 = {}
+local List2 = {}
 
-for _, ChartCellWidth1 in ipairs(ChartCellWidths) do
-	table.insert(CellOffset, UDim2.new(0, Total1 + CellPadding, 0, 0))
-	table.insert(List, UDim2.new(0, ChartCellWidth1 - CellPadding, 0, HeaderFrameHeight))
-	table.insert(EntryCellSize, UDim2.new(0, ChartCellWidth1 - CellPadding, 0, EntryFrameHeight))
-	Total1 += ChartCellWidth1
+for _, chartCellWidth1 in ipairs(ChartCellWidths) do
+	table.insert(List, UDim2.new(0, Total1 + CellPadding, 0, 0))
+	table.insert(List1, UDim2.new(0, chartCellWidth1 - CellPadding, 0, HeaderFrameHeight))
+	table.insert(List2, UDim2.new(0, chartCellWidth1 - CellPadding, 0, EntryFrameHeight))
+	Total1 += chartCellWidth1
 end
-table.insert(CellOffset, UDim2.new(0, Total1 + CellPadding, 0, 0))
-table.insert(List, UDim2.new(1, -Total - CellPadding, 0, HeaderFrameHeight))
-table.insert(EntryCellSize, UDim2.new(1, -Total - CellPadding, 0, EntryFrameHeight))
+table.insert(List, UDim2.new(0, Total1 + CellPadding, 0, 0))
+table.insert(List1, UDim2.new(1, -Total - CellPadding, 0, HeaderFrameHeight))
+table.insert(List2, UDim2.new(1, -Total - CellPadding, 0, EntryFrameHeight))
 local VerticalOffsets = {}
 
-for i, Vector in ipairs(CellOffset) do
+for i, Vector in ipairs(List) do
 	VerticalOffsets[i] = UDim2.new(Vector.X.Scale, Vector.X.Offset - CellPadding, Vector.Y.Scale, Vector.Y.Offset)
 end
 local NetworkChart = RoactModule.Component:extend("NetworkChart")
@@ -98,7 +95,7 @@ function NetworkChart.didMount(p1)
 end
 
 function NetworkChart.render(p1)
-	-- upvalues: ChartHeaderNames (copy), RoactModule (copy), HeaderButtonModule (copy), List (copy), CellOffset (copy), VerticalOffsets (copy), LineWidth (copy), HeaderFrameHeight (copy), LineColor (copy), EntryFrameHeight (copy), ResponseStrHeight (copy), ResponseWidthRatio (copy), TextService (copy), MainWindow (copy), MainWindow1 (copy), NetworkChartEntryModule (copy), EntryCellSize (copy), ConstantsModule (copy)
+	-- upvalues: ChartHeaderNames (copy), RoactModule (copy), HeaderButtonModule (copy), List1 (copy), List (copy), VerticalOffsets (copy), LineWidth (copy), HeaderFrameHeight (copy), LineColor (copy), EntryFrameHeight (copy), ResponseStrHeight (copy), ResponseWidthRatio (copy), TextService (copy), MainWindow (copy), MainWindow1 (copy), NetworkChartEntryModule (copy), List2 (copy), ConstantsModule (copy)
 	local HttpEntryList = p1.props.httpEntryList or {}
 	local ChartHeight = p1.props.chartHeight
 	local Width = p1.props.width
@@ -111,11 +108,11 @@ function NetworkChart.render(p1)
 	local CanvasPos = p1.state.canvasPos
 	local Elements = {}
 	
-	for i, ChartHeaderName in ipairs(ChartHeaderNames) do
-		Elements[ChartHeaderName] = RoactModule.createElement(HeaderButtonModule, {
-			text = ChartHeaderName,
-			size = List[i],
-			pos = CellOffset[i],
+	for i, chartHeaderName in ipairs(ChartHeaderNames) do
+		Elements[chartHeaderName] = RoactModule.createElement(HeaderButtonModule, {
+			text = chartHeaderName,
+			size = List1[i],
+			pos = List[i],
 			sortfunction = OnSortChanged
 		})
 	end
@@ -132,7 +129,7 @@ function NetworkChart.render(p1)
 	local Total = 0
 	local CountHttpEntryList = #HttpEntryList
 	local Count = 0
-	local Data = {
+	local config = {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -161,11 +158,11 @@ function NetworkChart.render(p1)
 				end
 				if CanvasPos.Y <= YOffset2 + YOffset then
 					if Total < AbsScrollSize.Y then
-						Data[i2] = RoactModule.createElement(NetworkChartEntryModule, {
+						config[i2] = RoactModule.createElement(NetworkChartEntryModule, {
 							size = UDim2.new(1, 0, 0, YOffset),
 							entry = Entry,
-							entryCellSize = EntryCellSize,
-							cellOffset = CellOffset,
+							entryCellSize = List2,
+							cellOffset = List,
 							verticalOffsets = VerticalOffsets,
 							showResponse = IsExpandIndexMatch,
 							responseBodyHeight = NewY,
@@ -183,7 +180,7 @@ function NetworkChart.render(p1)
 			end
 		end
 		if Count > 0 then
-			Data.WindowingPadding = RoactModule.createElement("Frame", {
+			config.WindowingPadding = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 1,
 				Size = UDim2.new(1, 0, 0, YOffset1)
@@ -191,7 +188,7 @@ function NetworkChart.render(p1)
 		end
 	end
 	if CountHttpEntryList == 0 or Count == 0 then
-		Data["NONE FOUND"] = RoactModule.createElement("TextLabel", {
+		config["NONE FOUND"] = RoactModule.createElement("TextLabel", {
 			Text = "No Network Entries Found",
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, ChartHeight),
@@ -230,7 +227,7 @@ function NetworkChart.render(p1)
 			BackgroundTransparency = 1,
 			LayoutOrder = 3,
 			[RoactModule.Ref] = p1.scrollingRef
-		}, Data)
+		}, config)
 	})
 end
 

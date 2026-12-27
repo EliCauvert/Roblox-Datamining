@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Roact = require(script:FindFirstAncestor("SocialLibraries").dependencies).Roact
+﻿local Roact = require(script:FindFirstAncestor("SocialLibraries").dependencies).Roact
 local ExternalEventConnection = Roact.Component:extend("ExternalEventConnection")
 
 function ExternalEventConnection.init(p1)

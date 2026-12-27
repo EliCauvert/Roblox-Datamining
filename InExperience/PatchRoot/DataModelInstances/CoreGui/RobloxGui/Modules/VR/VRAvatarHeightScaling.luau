@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local VRService = game:GetService("VRService")
+﻿local VRService = game:GetService("VRService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local Players = game:GetService("Players")
 local AvatarUtil = require(game:GetService("CorePackages").Workspace.Packages.CoreScriptsCommon).AvatarUtil
@@ -12,25 +9,25 @@ Module.__index = Module
 
 function Module.new()
 	-- upvalues: Module (copy), AvatarUtil (copy), VRService (copy), UserGameSettings (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.avatarUtil = AvatarUtil.new()
+	local self = setmetatable({}, Module)
+	self.avatarUtil = AvatarUtil.new()
 	VRService:GetPropertyChangedSignal("AutomaticScaling"):Connect(function()
-		-- upvalues: Meta (copy)
-		Meta:onScalingChanged()
+		-- upvalues: self (copy)
+		self:onScalingChanged()
 	end)
 	UserGameSettings:GetPropertyChangedSignal("PlayerHeight"):Connect(function()
-		-- upvalues: Meta (copy)
-		Meta:onPlayerHeightChanged()
+		-- upvalues: self (copy)
+		self:onPlayerHeightChanged()
 	end)
 	VRService.UserCFrameChanged:Connect(function(UserCFrame, _)
-		-- upvalues: Meta (copy)
+		-- upvalues: self (copy)
 		if UserCFrame == Enum.UserCFrame.Floor then
-			Meta:onPlayerHeightChanged()
+			self:onPlayerHeightChanged()
 		end
 	end)
-	Meta:onScalingChanged()
+	self:onScalingChanged()
 	
-	return Meta
+	return self
 end
 
 function Module:setHeadScale(Character)
@@ -45,6 +42,8 @@ function Module:setHeadScale(Character)
 	
 	if CurrentCamera then
 		CurrentCamera.HeadScale = HeadScale
+		
+		return
 	end
 end
 
@@ -82,6 +81,8 @@ function Module:onScalingChanged()
 				-- upvalues: self (copy)
 				self:setHeadScale(p1)
 			end)
+			
+			return
 		end
 	elseif self.characterChangedConnection then
 		self.characterChangedConnection:Disconnect()

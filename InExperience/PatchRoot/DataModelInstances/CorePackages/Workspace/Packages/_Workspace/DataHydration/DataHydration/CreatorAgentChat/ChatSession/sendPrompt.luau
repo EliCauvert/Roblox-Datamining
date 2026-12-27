@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.Parent.types)
@@ -100,6 +97,8 @@ return {
 									Signal2_1(EnsureCasSessionResult2 or { stage = "session_new" })
 								end
 								fireCompleted(nil)
+								
+								return
 							else
 								if Flag4 or FFlagDataHydrationAccountReset and (p2.isCancelled ~= nil and p2.isCancelled() or p2.expectedSessionId ~= nil and p2.expectedSessionId ~= EnsureCasSessionResult) then
 									fireCompleted(nil)
@@ -135,10 +134,9 @@ return {
 										SessionPromptResult2 = nil
 									end
 									if FFlagBuildExperienceLibrary and p2.onAccepted ~= nil and not Flag3 then
-										local IsStreaming: boolean = StateResult.status == "streaming" or StateResult.status == "succeeded"
 										local NoIsDone: boolean = SessionPromptResult.isAccepted(p3) and not StateResult.isDone
 										
-										if IsStreaming or NoIsDone then
+										if StateResult.status == "streaming" or StateResult.status == "succeeded" or NoIsDone then
 											Flag3 = true
 											p2.onAccepted()
 										end
@@ -153,6 +151,8 @@ return {
 								end)
 							end
 						end)
+						
+						return
 					end
 				end
 				

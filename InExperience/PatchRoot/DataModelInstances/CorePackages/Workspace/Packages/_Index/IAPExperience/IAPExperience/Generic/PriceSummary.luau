@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -21,14 +18,11 @@ return function(p1)
 		Total = "Feature.Catalog.Label.TotalUnformatted",
 		TotalPrice = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then "IAPExperience.PurchasePrompt.Label.TotalPriceV2" else nil
 	})
-	local UseMemoResult = ReactModule.useMemo(function(): string
+	local UseRobuxTextModuleResult = if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then UseRobuxTextModule(PriceInRobux) else ReactModule.useMemo(function(): string
 		-- upvalues: FormatNumberModule (upval), LocalizationService (upval), PriceInRobux (copy)
 		return utf8.char(57346) .. " " .. FormatNumberModule(LocalizationService.RobloxLocaleId, PriceInRobux or 0)
 	end, { PriceInRobux, LocalizationService.RobloxLocaleId })
 	
-	if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then
-		UseMemoResult = UseRobuxTextModule(PriceInRobux)
-	end
 	return ReactModule.createElement(View, {
 		tag = "size-full-1300 padding-left-xxsmall padding-right-xxsmall padding-top-small padding-bottom-large"
 	}, {
@@ -55,11 +49,11 @@ return function(p1)
 					LayoutOrder = 2,
 					tag = "auto-xy text-title-medium content-emphasis text-align-x-right padding-y-xsmall",
 					RichText = true,
-					Text = UseMemoResult
+					Text = UseRobuxTextModuleResult
 				}) else ReactModule.createElement(Text, {
 					LayoutOrder = 2,
 					tag = "auto-xy text-label-medium content-emphasis text-align-x-right padding-y-xsmall",
-					Text = UseMemoResult
+					Text = UseRobuxTextModuleResult
 				})
 			})
 		})

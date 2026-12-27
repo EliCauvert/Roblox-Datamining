@@ -1,32 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("PromptsServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("PromptsServerDrivenUi").Parent
 local SduiErrorType = require(Parent.SduiCoreSystem).SduiErrors.SduiErrorType
 local ServerTriggeredModalImpressionsModule = require(Parent.ServerTriggeredModalImpressions)
 local PostPromptImpressionFunction = ServerTriggeredModalImpressionsModule.postPromptImpression
 local SendModalImpressionEventFunction = ServerTriggeredModalImpressionsModule.sendModalImpressionEvent
-local T = {}
+local t = {}
 
 return function(p1, List, p2, _, _)
-	-- upvalues: T (copy), SduiErrorType (copy), PostPromptImpressionFunction (copy), SendModalImpressionEventFunction (copy)
-	local p3 = p2 or T
+	-- upvalues: t (copy), SduiErrorType (copy), PostPromptImpressionFunction (copy), SendModalImpressionEventFunction (copy)
+	local P2 = p2 or t
 	
-	if #List == 0 or #p3 == 0 then
+	if #List == 0 or #P2 == 0 then
 		p1.dependencies.logger.reportError(SduiErrorType.FailedToLogPromptImpressions, {
 			name = "SduiPromptImpressionsHandler",
-			message = `No entries to log: impressionIndexes={#List}, itemAnalyticsDatas={#p3}`
+			message = `No entries to log: impressionIndexes={#List}, itemAnalyticsDatas={#P2}`
 		}, p1.appPage)
 		
 		return
 	end
-	for _, Value in List do
-		local Entry = p3[Value] or T
+	for _, value in List do
+		local Entry = P2[value] or t
 		
 		if typeof(Entry.promptType) ~= "string" then
 			p1.dependencies.logger.reportError(SduiErrorType.FailedToLogPromptImpressions, {
 				name = "SduiPromptImpressionsHandler",
-				message = `Missing promptType at index {Value}`
+				message = `Missing promptType at index {value}`
 			}, p1.appPage)
 			continue
 		end
@@ -42,7 +39,7 @@ return function(p1, List, p2, _, _)
 		else
 			p1.dependencies.logger.reportError(SduiErrorType.FailedToLogPromptImpressions, {
 				name = "SduiPromptImpressionsHandler",
-				message = `Missing promptId at index {Value}`
+				message = `Missing promptId at index {value}`
 			}, p1.appPage)
 		end
 	end

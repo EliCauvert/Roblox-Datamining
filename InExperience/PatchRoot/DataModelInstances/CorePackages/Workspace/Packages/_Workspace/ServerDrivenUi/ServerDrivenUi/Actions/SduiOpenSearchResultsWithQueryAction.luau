@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
+﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiActionType = SduiCoreSystemModule.SduiActionType
@@ -12,7 +9,7 @@ local FFlagLuaAppSduiSearchAutocomplete = require(Parent.SharedFlags).FFlagLuaAp
 local IsAutocompleteSelectionFreshModule = require(ServerDrivenUi.Actions.isAutocompleteSelectionFresh)
 local GetActionTelemetryFieldValueFunction = SduiCoreSystemModule.getActionTelemetryFieldValue
 
-local function reportInvalidParam(p1, Message, PropName)
+local function _(p1, Message, PropName)
 	-- upvalues: SduiErrorType (copy), SduiActionType (copy)
 	p1.dependencies.logger.reportError(SduiErrorType.InvalidActionParams, {
 		name = SduiActionType.OpenSearchResultsWithQuery,
@@ -55,5 +52,7 @@ return function(p1, p2, p3, _)
 	
 	if typeof(Prefix) == "string" and typeof(Position) == "number" and IsAutocompleteSelectionFreshModule(p3.configKey, Prefix, Position, ResolveSearchQueryResult) then
 		OpenSearchResultsWithQueryBridge.run(ResolveSearchQueryResult, ResolveSearchTypeResult, true, p3.configKey)
+		
+		return
 	end
 end

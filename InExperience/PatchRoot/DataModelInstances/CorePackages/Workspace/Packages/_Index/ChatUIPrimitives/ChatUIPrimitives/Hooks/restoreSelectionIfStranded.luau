@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local function isSelectionOnScreen(SelectedCoreObject) --[[ Line: 8 | Recovered 1 call inlined by the compiler ]]
-	if SelectedCoreObject == nil then
+﻿local function _(p1)
+	if p1 == nil then
 		return false
 	else
 		local Success, Result = pcall(function()
-			-- upvalues: SelectedCoreObject (copy)
-			return SelectedCoreObject:IsDescendantOf(game)
+			-- upvalues: p1 (copy)
+			return p1:IsDescendantOf(game)
 		end)
 		
 		return Success and Result
@@ -15,11 +12,20 @@ local function isSelectionOnScreen(SelectedCoreObject) --[[ Line: 8 | Recovered 
 end
 
 return function(p1, SelectedCoreObject)
-	-- upvalues: isSelectionOnScreen (copy)
 	if SelectedCoreObject == nil then return end
 	local SelectedCoreObject1 = p1.SelectedCoreObject
-	local IsSelectionOnScreen = isSelectionOnScreen(SelectedCoreObject1)
-	if not IsSelectionOnScreen then
+	local v1 = nil
+	
+	if SelectedCoreObject1 == nil then
+		v1 = false
+	else
+		local Success, Result = pcall(function()
+			-- upvalues: SelectedCoreObject1 (copy)
+			return SelectedCoreObject1:IsDescendantOf(game)
+		end)
+		v1 = Success and Result
+	end
+	if not v1 then
 		p1.SelectedCoreObject = SelectedCoreObject
 	end
 end

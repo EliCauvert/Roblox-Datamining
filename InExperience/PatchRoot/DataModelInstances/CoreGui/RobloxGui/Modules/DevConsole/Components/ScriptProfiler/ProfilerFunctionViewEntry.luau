@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ProfilerUtilModule = require(script.Parent.ProfilerUtil)
 local _ = ProfilerUtilModule.getDurations
 local _ = ProfilerUtilModule.getSourceName
@@ -80,9 +77,9 @@ function ProfilerFunctionViewEntry:renderValues(List)
 	local _UDim2 = UDim2.new(ValueCellWidth, -ValuePadding, 0, EntryFrameHeight)
 	local _UDim2_1 = UDim2.new(1 - ValueCellWidth * #List, ValuePadding, 0, 0)
 	
-	for i, Value in ipairs(List) do
+	for i, value in ipairs(List) do
 		Elements[tostring(i)] = RoactModule.createElement(BorderedCellLabel, {
-			text = tostring(Value),
+			text = tostring(value),
 			size = _UDim2,
 			pos = _UDim2_1 + UDim2.fromScale(ValueCellWidth * (i - 1), 0)
 		})
@@ -101,7 +98,7 @@ function ProfilerFunctionViewEntry.render(p1)
 	local TotalDurationDelta = Function.TotalDuration / p1.props.average - (p1.props.gcOffset or 0)
 	local NativeFlag = GetNativeFlagFunction(Data, Function)
 	local PluginFlag = GetPluginFlagFunction(Data, Function)
-	local List = {
+	local list = {
 		if PercentageRatio then if PercentageRatio == 0 then "N/A" else string.format("%.3f%%", TotalDurationDelta / PercentageRatio) else string.format("%.3f", TotalDurationDelta * 1000)
 	}
 	local NodeName = Props.nodeName
@@ -146,10 +143,10 @@ function ProfilerFunctionViewEntry.render(p1)
 		}, {
 			name = RoactModule.createElement(CellLabelModule, {
 				text = NodeName,
-				size = UDim2.new(UDim.new(1 - ValueCellWidth * #List, -0), UDim.new(1, 0)),
+				size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, -0), UDim.new(1, 0)),
 				pos = UDim2.new(0, CellPadding + 0, 0, 0)
 			}),
-			values = RoactModule.createFragment(p1:renderValues(List))
+			values = RoactModule.createFragment(p1:renderValues(list))
 		})
 	})
 end

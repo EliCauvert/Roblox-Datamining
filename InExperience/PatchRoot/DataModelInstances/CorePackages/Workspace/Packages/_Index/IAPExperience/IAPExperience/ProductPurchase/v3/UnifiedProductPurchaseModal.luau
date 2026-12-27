@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.1ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local FoundationModule = require(Parent1.Foundation)
@@ -89,11 +86,17 @@ local function UnifiedProductPurchaseModal(p1)
 		if PurchaseModalType == UnifiedPurchaseModalTypeEnumModule.MultiItem then
 			if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then
 				UseStateResult2_1(UseLocalizationResult.BuyAvatar)
+				
+				return
 			else
 				UseStateResult2_1(UseLocalizationResult.BuyItems)
+				
+				return
 			end
 		elseif PurchaseModalType == UnifiedPurchaseModalTypeEnumModule.Experience then
 			UseStateResult2_1(UseLocalizationResult.BuyExperience)
+			
+			return
 		else
 			if FFlagLuaAppsEnablePromptVIPServerPurchase and PurchaseModalType == UnifiedPurchaseModalTypeEnumModule.VIPServer then
 				UseStateResult2_1(UseLocalizationResult.CreatePrivateServer)
@@ -102,6 +105,8 @@ local function UnifiedProductPurchaseModal(p1)
 			end
 			if FFlagUnifiedPurchaseFlowMarketplaceUIImprovements then
 				UseStateResult2_1(UseLocalizationResult.BuyItemV2)
+				
+				return
 			else
 				UseStateResult2_1(UseLocalizationResult.BuyItem)
 			end
@@ -124,22 +129,22 @@ local function UnifiedProductPurchaseModal(p1)
 		-- upvalues: UseStateResult (copy), ReactModule (upval), Checkbox (upval), CountCartPricingOffers (copy), IsDisabled (copy), UseStateResult2 (copy)
 		local Elements = {}
 		
-		for i, Value in UseStateResult do
-			Elements[Value.actionKey] = ReactModule.createElement(Checkbox, {
+		for i, value in UseStateResult do
+			Elements[value.actionKey] = ReactModule.createElement(Checkbox, {
 				size = "XSmall",
 				LayoutOrder = CountCartPricingOffers + i,
-				label = Value.label,
-				isChecked = Value.isActionSelected,
+				label = value.label,
+				isChecked = value.isActionSelected,
 				isDisabled = IsDisabled,
 				onActivated = function()
-					-- upvalues: UseStateResult2 (upval), i (copy), Value (copy)
+					-- upvalues: UseStateResult2 (upval), i (copy), value (copy)
 					UseStateResult2(function(Tbl)
-						-- upvalues: i (upval), Value (upval)
+						-- upvalues: i (upval), value (upval)
 						local Copy = table.clone(Tbl)
 						Copy[i] = {
-							label = Value.label,
-							isActionSelected = not Value.isActionSelected,
-							actionKey = Value.actionKey
+							label = value.label,
+							isActionSelected = not value.isActionSelected,
+							actionKey = value.actionKey
 						}
 						
 						return Copy
@@ -154,8 +159,8 @@ local function UnifiedProductPurchaseModal(p1)
 		isDisabled = IsDisabled1
 	})))
 	
-	for i, Value in pairs(UseMemoResult) do
-		Copy[i] = Value
+	for i, value in pairs(UseMemoResult) do
+		Copy[i] = value
 	end
 	local Element = ReactModule.createElement(View, {
 		tag = "col gap-medium auto-y size-full-0 align-x-start align-y-start",

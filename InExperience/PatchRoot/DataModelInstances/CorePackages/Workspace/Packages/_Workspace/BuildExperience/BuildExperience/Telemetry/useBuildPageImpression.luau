@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 
@@ -14,20 +11,20 @@ return function(Page, p1, Enabled, p2)
 	ReactModule.useEffect(function()
 		-- upvalues: IsEnabled (copy), Page (copy), p2 (copy), SendBuildExperienceEventModule (upval), UniverseId (copy), PlaceId (copy), SessionId (copy)
 		if not IsEnabled then return end
-		local Data = {
+		local config = {
 			page = Page,
 			isInExperience = if game.GameId == 0 then "false" else "true"
 		}
 		
 		if p2 ~= nil then
-			for i, Value in p2 do
-				Data[i] = Value
+			for i, value in p2 do
+				config[i] = value
 			end
 		end
 		SendBuildExperienceEventModule("PAGE_IMPRESSION", {
 			universeId = UniverseId,
 			placeId = PlaceId,
 			conversationId = SessionId
-		}, Data)
+		}, config)
 	end, { Page, UniverseId, IsEnabled })
 end

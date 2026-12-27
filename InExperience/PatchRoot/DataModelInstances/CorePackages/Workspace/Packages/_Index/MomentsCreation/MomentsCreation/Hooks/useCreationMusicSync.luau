@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -35,14 +32,10 @@ return function(p1, p2, p3)
 	local UseAudioPlaybackModuleResult = UseAudioPlaybackModule(UseStateResult ~= nil, if UseStateResult == nil then nil else UseStateResult.assetId, {
 		autoplay = true,
 		looping = true,
-		playbackRegion = ReactModule.useMemo(function(): NumberRange?
+		playbackRegion = ReactModule.useMemo(function()
 			-- upvalues: UseStateResult (copy), p2 (copy)
-			if UseStateResult == nil then
-				return nil
-			else
-				return NumberRange.new(UseStateResult.startTime, UseStateResult.startTime + math.max(0, p2))
-			end
-		end, { UseStateResult, p2 }) or NumberRange.new(0, math.huge),
+			return if UseStateResult == nil then nil else NumberRange.new(UseStateResult.startTime, UseStateResult.startTime + math.max(0, p2))
+		end, { UseStateResult, p2 }) or NumberRange.new(0, 1e999),
 		duckScalar = if UseStateResult4_1 then GetTtsDuckScalarModule() else 1
 	})
 	ReactModule.useEffect(function()
@@ -50,6 +43,8 @@ return function(p1, p2, p3)
 		if UseStateResult == nil then return end
 		if UseStateResult3 then
 			UseAudioPlaybackModuleResult.playback.play()
+			
+			return
 		else
 			UseAudioPlaybackModuleResult.playback.pause()
 		end
@@ -58,6 +53,8 @@ return function(p1, p2, p3)
 		-- upvalues: UseStateResult (copy), UseAudioPlaybackModuleResult (copy)
 		if UseStateResult ~= nil then
 			UseAudioPlaybackModuleResult.volume.unmute()
+			
+			return
 		end
 	end, { UseStateResult, UseStateResult1 })
 	

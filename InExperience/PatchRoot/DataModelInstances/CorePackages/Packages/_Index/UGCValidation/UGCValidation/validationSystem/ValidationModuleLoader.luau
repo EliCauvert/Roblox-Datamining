@@ -1,47 +1,44 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local GetFFlagUGCValidateAQSRequiresOnlySummaryModule = require(Parent.flags.getFFlagUGCValidateAQSRequiresOnlySummary)
 local ValidationFolders = Parent.validationFolders
 local AssetQualityFolders = Parent.assetQualityFolders
-local T = {}
-local List = {
+local t = {}
+local list = {
 	ValidationEnumsModule.SharedDataMember.aqsSummaryData,
 	ValidationEnumsModule.SharedDataMember.renderMeshesData,
 	ValidationEnumsModule.SharedDataMember.innerCagesData,
 	ValidationEnumsModule.SharedDataMember.outerCagesData,
 	ValidationEnumsModule.SharedDataMember.meshTextures
 }
-local T1 = {}
+local t1 = {}
 
-for _, Value in ValidationEnumsModule.ValidationModule do
-	T1[Value] = ValidationFolders
+for _, value in ValidationEnumsModule.ValidationModule do
+	t1[value] = ValidationFolders
 end
-for _, Value1 in ValidationEnumsModule.AssetQualityCheck do
-	T1[Value1] = AssetQualityFolders
+for _, value1 in ValidationEnumsModule.AssetQualityCheck do
+	t1[value1] = AssetQualityFolders
 end
-local T2 = {}
+local t2 = {}
 
-for i, Value2 in ValidationEnumsModule do
-	T2[i] = {}
+for i, value2 in ValidationEnumsModule do
+	t2[i] = {}
 	
-	if typeof(Value2) == "table" then
-		for i1, _ in Value2 do
-			T2[i][i1] = true
+	if typeof(value2) == "table" then
+		for i1, _ in value2 do
+			t2[i][i1] = true
 		end
 	end
 end
-local function tableOnlyHasExistingEnums(ChildName, Categories, Str)
-	-- upvalues: T2 (copy)
+local function tableOnlyHasExistingEnums(ChildName, Categories, p1)
+	-- upvalues: t2 (copy)
 	if typeof(Categories) ~= "table" then
-		error(`Invalid config option {Str} inside of {ChildName} - expected to be table`)
+		error(`Invalid config option {p1} inside of {ChildName} - expected to be table`)
 	end
-	for _, Category in Categories do
-		if not T2[Str][Category] then
-			error(`Invalid config option {Category} in {Str} inside of {ChildName}`)
+	for _, category in Categories do
+		if not t2[p1][category] then
+			error(`Invalid config option {category} in {p1} inside of {ChildName}`)
 		end
 	end
 end
@@ -56,24 +53,24 @@ end
 
 local AllModules = {}
 
-for ChildName, Value3 in T1 do
-	local Child = Value3:FindFirstChild(ChildName)
+for ChildName, value3 in t1 do
+	local Child = value3:FindFirstChild(ChildName)
 	
 	if Child == nil then
-		error(`{ChildName} validation folder is missing from {Value3.Name}`)
+		error(`{ChildName} validation folder is missing from {value3.Name}`)
 	end
 	local ChildName1 = Child:FindFirstChild(ChildName)
 	
 	if ChildName1 == nil or not ChildName1:IsA("ModuleScript") then
-		error(`{ChildName}.lua validation file is missing from {Value3.Name}/{ChildName}`)
+		error(`{ChildName}.lua validation file is missing from {value3.Name}/{ChildName}`)
 	end
 	local Module = require(ChildName1)
 	
-	for i1, Value4 in Module do
-		if typeof(i1) ~= "string" then
-			error(`{ChildName}.lua contains non-string key {tostring(i1)}`)
-		elseif not T2.ValidationConfig[i1] then
-			error(`{ChildName}.lua contains unexpected member {i1}. Check for typos or add an extra ValidationEnums.ValidationConfig`)
+	for i2, value4 in Module do
+		if typeof(i2) ~= "string" then
+			error(`{ChildName}.lua contains non-string key {tostring(i2)}`)
+		elseif not t2.ValidationConfig[i2] then
+			error(`{ChildName}.lua contains unexpected member {i2}. Check for typos or add an extra ValidationEnums.ValidationConfig`)
 		end
 	end
 	Module.fflag = Module.fflag or defaultFlagCheck
@@ -84,12 +81,13 @@ for ChildName, Value3 in T1 do
 	Module.prereqTests = Module.prereqTests or {}
 	Module.expectedFailures = Module.expectedFailures or {}
 	Module.knownAqsUserErrors = Module.knownAqsUserErrors or {}
-	Module.isAssetQualityModule = Value3 == AssetQualityFolders
+	Module.isAssetQualityModule = value3 == AssetQualityFolders
 	
 	if Module.isAssetQualityModule then
-		for _, Value4 in if GetFFlagUGCValidateAQSRequiresOnlySummaryModule() then { ValidationEnumsModule.SharedDataMember.aqsSummaryData } else List do
-			if not table.find(Module.requiredData, Value4) then
-				table.insert(Module.requiredData, Value4)
+		local List = if GetFFlagUGCValidateAQSRequiresOnlySummaryModule() then { ValidationEnumsModule.SharedDataMember.aqsSummaryData } else list
+		for _, value4 in List do
+			if not table.find(Module.requiredData, value4) then
+				table.insert(Module.requiredData, value4)
 			end
 		end
 	end
@@ -97,9 +95,9 @@ for ChildName, Value3 in T1 do
 		error(`Missing module run function in {ChildName}`)
 	end
 	setmetatable(Module, {
-		__index = function(_, p1)
+		__index = function(_, p2)
 			-- upvalues: ChildName (copy)
-			error(`Invalid ValidationConfig {p1} used on the module {ChildName}`)
+			error(`Invalid ValidationConfig {p2} used on the module {ChildName}`)
 		end
 	})
 	
@@ -115,14 +113,14 @@ for ChildName, Value3 in T1 do
 	tableOnlyHasExistingEnums(ChildName, Module.prereqTests, "ValidationModule")
 	AllModules[ChildName] = Module
 end
-T.allModules = AllModules
+t.allModules = AllModules
 
-function T.getValidationModule(p1)
+function t.getValidationModule(p2)
 	-- upvalues: AllModules (copy)
-	if AllModules[p1] == nil then
-		error(`{p1} does not exist in the preload table.`)
+	if AllModules[p2] == nil then
+		error(`{p2} does not exist in the preload table.`)
 	end
-	return AllModules[p1]
+	return AllModules[p2]
 end
 
-return T
+return t

@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
-local HttpModule = require(Parent.Http)
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local HttpClientModule = require(Parent.HttpClient)
-local Text = HttpModule.Url.APIS_URL .. "post-moderation-api/v1/moderate/report-video"
+local Text = require(Parent.Http).Url.APIS_URL .. "post-moderation-api/v1/moderate/report-video"
 
 return function(p1, Network)
 	-- upvalues: HttpClientModule (copy), Text (copy)

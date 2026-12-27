@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.1ms ]]
-
-local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local Parent = SduiSharedUtilities.Parent
 local SignalsModule = require(Parent.Signals)
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -32,20 +29,20 @@ local CryoModule = require(Parent.Cryo)
 
 local function mergeTables(p1, List)
 	-- upvalues: mergeTables (copy)
-	for i, Value in List do
-		if typeof(Value) ~= "table" then
-			p1[i] = Value
+	for i, value in List do
+		if typeof(value) ~= "table" then
+			p1[i] = value
 			continue
 		end
 		if p1[i] == nil then
 			p1[i] = {}
 		end
-		if #Value > 0 then
-			for _, Value1 in Value do
-				table.insert(p1[i], Value1)
+		if #value > 0 then
+			for _, value1 in value do
+				table.insert(p1[i], value1)
 			end
 		else
-			mergeTables(p1[i], Value)
+			mergeTables(p1[i], value)
 		end
 	end
 end
@@ -105,14 +102,14 @@ return function(p2)
 			SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToUpdateDataStores, { name = ConfigCacheKey, message = Result1 }, SurfaceKey)
 		end
 	end
-	local T = {}
+	local t = {}
 	local v1 = nil
 	
 	if ParseTemplateEntriesFromResponseFunction then
 		local Success2, Result2 = pcall(function()
-			-- upvalues: T (ref), ParseTemplateEntriesFromResponseFunction (copy), Result (copy), FFlagSduiErrorPaths (upval), EnableTemplateCache (copy), v1 (ref), GetSduiTemplateStoreModule (upval), SurfaceKey (copy), RecordTemplateUsage (upval), SduiUsageRecorder (upval)
+			-- upvalues: t (ref), ParseTemplateEntriesFromResponseFunction (copy), Result (copy), FFlagSduiErrorPaths (upval), EnableTemplateCache (copy), v1 (ref), GetSduiTemplateStoreModule (upval), SurfaceKey (copy), RecordTemplateUsage (upval), SduiUsageRecorder (upval)
 			local ParseTemplateEntriesFromResponseResult, ParseTemplateEntriesFromResponseResult2, ParseTemplateEntriesFromResponseResult3 = ParseTemplateEntriesFromResponseFunction(Result, if FFlagSduiErrorPaths then true else EnableTemplateCache)
-			T = ParseTemplateEntriesFromResponseResult2
+			t = ParseTemplateEntriesFromResponseResult2
 			
 			if FFlagSduiErrorPaths and not EnableTemplateCache then
 				v1 = ParseTemplateEntriesFromResponseResult3
@@ -123,8 +120,8 @@ return function(p2)
 				GetSduiTemplateStoreModule().recordSurfaceTemplates(SurfaceKey, ParseTemplateEntriesFromResponseResult3)
 			end
 			if ParseTemplateEntriesFromResponseResult then
-				for _, Value in ParseTemplateEntriesFromResponseResult do
-					pcall(RecordTemplateUsage, SurfaceKey, Value)
+				for _, value in ParseTemplateEntriesFromResponseResult do
+					pcall(RecordTemplateUsage, SurfaceKey, value)
 				end
 				SduiUsageRecorder.scheduleFlush()
 			end
@@ -134,13 +131,13 @@ return function(p2)
 			SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToAddTemplates, { name = ConfigCacheKey, message = Result2 }, SurfaceKey)
 		end
 	end
-	local function getTemplateIdForRCT(RctPath) --[[ Line: 244 | Recovered 1 call inlined by the compiler ]]
+	local function getTemplateIdForRCT(p3)
 		-- upvalues: EnableTemplateCache (copy), GetSduiTemplateStoreModule (upval), SurfaceKey (copy), v1 (ref)
-		return if EnableTemplateCache then GetSduiTemplateStoreModule().getCachedRobloxComponentToTemplateId(SurfaceKey)[RctPath] else v1 and v1[RctPath]
+		return if EnableTemplateCache then GetSduiTemplateStoreModule().getCachedRobloxComponentToTemplateId(SurfaceKey)[p3] else v1 and v1[p3]
 	end
 	
 	local function createErrorContextForRCT(RobloxComponentType, p3)
-		-- upvalues: SurfaceKey (copy), EnableTemplateCache (copy), GetSduiTemplateStoreModule (upval), v1 (ref), getTemplateIdForRCT (copy)
+		-- upvalues: SurfaceKey (copy), EnableTemplateCache (copy), GetSduiTemplateStoreModule (upval), v1 (ref)
 		local FullName = nil
 		
 		if p3 then
@@ -154,7 +151,7 @@ return function(p2)
 		return {
 			fullName = FullName,
 			rctPath = RobloxComponentType,
-			templateId = if RobloxComponentType then getTemplateIdForRCT(RobloxComponentType) else nil
+			templateId = if RobloxComponentType then if EnableTemplateCache then GetSduiTemplateStoreModule().getCachedRobloxComponentToTemplateId(SurfaceKey)[RobloxComponentType] else v1 and v1[RobloxComponentType] else nil
 		}
 	end
 	
@@ -167,35 +164,34 @@ return function(p2)
 		GetSduiTemplateStoreModule().addLocalizedLiterals(ParseLocalizedLiteralsFromResponseResult)
 	end
 	local function resolveTemplateForRobloxComponent(Name, p3)
-		-- upvalues: T (ref), GetSduiTemplateStoreModule (upval), SurfaceKey (copy), FFlagSduiErrorPaths (upval), AddSduiErrorContextFieldsFunction (upval), createErrorContextForRCT (copy), SduiLogger (upval), SduiErrors (upval)
-		local Entry = T[Name]
+		-- upvalues: t (ref), GetSduiTemplateStoreModule (upval), SurfaceKey (copy), FFlagSduiErrorPaths (upval), AddSduiErrorContextFieldsFunction (upval), createErrorContextForRCT (copy), SduiLogger (upval), SduiErrors (upval)
+		local Entry = t[Name]
 		
 		if Entry == nil then
 			Entry = GetSduiTemplateStoreModule().getTemplateForRobloxComponent(SurfaceKey, Name)
 		end
 		if Entry == nil then
-			local Data = {
+			local config = {
 				name = Name,
 				message = `Backend omitted template for {Name} but it could not be resolved from the surface cache + template store`
 			}
 			
 			if FFlagSduiErrorPaths then
-				AddSduiErrorContextFieldsFunction(Data, (createErrorContextForRCT(Name, p3)))
+				AddSduiErrorContextFieldsFunction(config, (createErrorContextForRCT(Name, p3)))
 			end
-			SduiLogger.reportError(SduiErrors.SduiErrorType.MissingCachedTemplate, Data, SurfaceKey)
+			SduiLogger.reportError(SduiErrors.SduiErrorType.MissingCachedTemplate, config, SurfaceKey)
 		end
 		return Entry
 	end
 	
-	local T1 = {}
+	local t1 = {}
 	local v2 = nil
-	local T2 = if FFlagSduiPreloadImageClientHint and not PaginateResponse then {} else nil
-	local Enabled = #ParsePageEntriesFromResponseResult > 1
-	
-	for _, Value in ParsePageEntriesFromResponseResult do
-		local Identifier = Value.identifier
-		local Text = if (Enabled or FFlagSduiAlwaysCacheWithIdentifier or p2.cacheSingleEntryWithIdentifier) and (Identifier and Identifier ~= "") then `{ConfigCacheKey}_{Identifier}` else ConfigCacheKey
-		local ComponentInputData = Value.componentInputData
+	local T = if FFlagSduiPreloadImageClientHint and not PaginateResponse then {} else nil
+	local v3 = #ParsePageEntriesFromResponseResult > 1
+	for _, value in ParsePageEntriesFromResponseResult do
+		local Identifier = value.identifier
+		local Text = if (v3 or FFlagSduiAlwaysCacheWithIdentifier or p2.cacheSingleEntryWithIdentifier) and (Identifier and Identifier ~= "") then `{ConfigCacheKey}_{Identifier}` else ConfigCacheKey
+		local ComponentInputData = value.componentInputData
 		local InputDataSignalsForRequest = GetInputDataSignalsForRequestFunction(Text)
 		local GetResult = InputDataSignalsForRequest.get(false)
 		local EnableStreamingMerge = p2.enableStreamingMerge
@@ -212,41 +208,40 @@ return function(p2)
 			InputDataSignalsForRequest.set(ComponentInputData)
 		end
 		if not (if PaginateResponse then GetResult else (if FFlagLuaAppEnableSduiHomePage or FFlagSduiStreamingRefreshReplacesInputData then EnableInputDataMerge else EnableStreamingMerge) and GetResult) then
-			local RobloxComponentType = Value.robloxComponentType
+			local RobloxComponentType = value.robloxComponentType
 			
 			if RobloxComponentType then
-				local ResolveTemplateForRobloxComponentResult = if EnableTemplateCache then resolveTemplateForRobloxComponent(RobloxComponentType, if FFlagSduiErrorPaths then Value else nil) else T[RobloxComponentType]
+				local ResolveTemplateForRobloxComponentResult = if EnableTemplateCache then resolveTemplateForRobloxComponent(RobloxComponentType, if FFlagSduiErrorPaths then value else nil) else t[RobloxComponentType]
 				
 				if not ResolveTemplateForRobloxComponentResult then
 					if not EnableTemplateCache then
-						local Data = {
+						local config = {
 							name = RobloxComponentType,
 							message = `Missing template for robloxComponentType {RobloxComponentType}`
 						}
 						
 						if FFlagSduiErrorPaths then
-							AddSduiErrorContextFieldsFunction(Data, (createErrorContextForRCT(RobloxComponentType, Value)))
+							AddSduiErrorContextFieldsFunction(config, (createErrorContextForRCT(RobloxComponentType, value)))
 						end
-						SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToMapRobloxComponentToTemplate, Data, SurfaceKey)
+						SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToMapRobloxComponentToTemplate, config, SurfaceKey)
+						continue
 					end
 					continue
 				end
 				local Success3, Result3 = pcall(function()
-					-- upvalues: CreateBuilderConfigFunction (upval), SurfaceKey (copy), ConfigCacheKey (copy), EnableTemplateCache (copy), resolveTemplateForRobloxComponent (copy), T (ref), FFlagSduiErrorPaths (upval), getTemplateIdForRCT (copy), FFlagSduiSharedLocalizedLiterals (upval), ParseLocalizedLiteralsFromResponseResult (copy), getLocalizedLiteral (upval), GetSduiClientBindingBuilderFunction (upval), ResolveTemplateForRobloxComponentResult (copy), FFlagLuaAppSduiHomePageSupport (upval), Value (copy), InputDataSignalsForRequest (ref), RobloxComponentType (copy), Identifier (copy)
-					local BuilderConfig = CreateBuilderConfigFunction({
+					-- upvalues: CreateBuilderConfigFunction (upval), SurfaceKey (copy), ConfigCacheKey (copy), EnableTemplateCache (copy), resolveTemplateForRobloxComponent (copy), t (ref), FFlagSduiErrorPaths (upval), getTemplateIdForRCT (copy), FFlagSduiSharedLocalizedLiterals (upval), ParseLocalizedLiteralsFromResponseResult (copy), getLocalizedLiteral (upval), GetSduiClientBindingBuilderFunction (upval), ResolveTemplateForRobloxComponentResult (copy), FFlagLuaAppSduiHomePageSupport (upval), value (copy), InputDataSignalsForRequest (ref), RobloxComponentType (copy), Identifier (copy)
+					return (GetSduiClientBindingBuilderFunction().buildConfigForComponent(ResolveTemplateForRobloxComponentResult, if FFlagLuaAppSduiHomePageSupport and value.componentInputDataGetter then value.componentInputDataGetter else InputDataSignalsForRequest.get, CreateBuilderConfigFunction({
 						appPage = SurfaceKey,
 						debugName = ConfigCacheKey,
 						getTemplateForRobloxComponent = function(Name)
-							-- upvalues: EnableTemplateCache (upval), resolveTemplateForRobloxComponent (upval), T (upval)
-							return if EnableTemplateCache then resolveTemplateForRobloxComponent(Name) else T[Name]
+							-- upvalues: EnableTemplateCache (upval), resolveTemplateForRobloxComponent (upval), t (upval)
+							return if EnableTemplateCache then resolveTemplateForRobloxComponent(Name) else t[Name]
 						end,
 						getTemplateIdForRCT = if FFlagSduiErrorPaths then getTemplateIdForRCT else nil,
 						localizedLiterals = if FFlagSduiSharedLocalizedLiterals then nil else ParseLocalizedLiteralsFromResponseResult,
 						getLocalizedLiteral = if FFlagSduiSharedLocalizedLiterals then getLocalizedLiteral else nil,
 						configKey = ConfigCacheKey
-					})
-					
-					return (GetSduiClientBindingBuilderFunction().buildConfigForComponent(ResolveTemplateForRobloxComponentResult, if FFlagLuaAppSduiHomePageSupport and Value.componentInputDataGetter then Value.componentInputDataGetter else InputDataSignalsForRequest.get, BuilderConfig, nil, nil, nil, nil, if FFlagSduiErrorPaths then RobloxComponentType else nil, if FFlagSduiErrorPaths then Identifier else nil))
+					}), nil, nil, nil, nil, if FFlagSduiErrorPaths then RobloxComponentType else nil, if FFlagSduiErrorPaths then Identifier else nil))
 				end)
 				
 				if Success3 then
@@ -256,42 +251,42 @@ return function(p2)
 						end
 						v2[Text] = InputDataSignalsForRequest
 					end
-					if T1[Text] then
-						local Data1 = {
+					if t1[Text] then
+						local config1 = {
 							name = RobloxComponentType,
 							message = `Existing config found for cacheKey {Text}. Need to specify identifer in page entry for multiple configs`
 						}
 						
 						if FFlagSduiErrorPaths then
-							AddSduiErrorContextFieldsFunction(Data1, Result3 and Result3.errorContext)
+							AddSduiErrorContextFieldsFunction(config1, Result3 and Result3.errorContext)
 						end
-						SduiLogger.reportError(SduiErrors.SduiErrorType.DuplicateOrMissingIdentifier, Data1, SurfaceKey)
+						SduiLogger.reportError(SduiErrors.SduiErrorType.DuplicateOrMissingIdentifier, config1, SurfaceKey)
 					end
-					T1[Text] = {
+					t1[Text] = {
 						config = Result3,
 						dataUpdatedTimestamp = os.clock(),
 						identifier = Identifier,
 						robloxComponentType = RobloxComponentType,
-						category = Value.category,
-						surfacing = Value.surfacing
+						category = value.category,
+						surfacing = value.surfacing
 					}
 					
-					if T2 then
-						table.insert(T2, Result3)
+					if T then
+						table.insert(T, Result3)
 					end
 				else
-					local Data = { name = RobloxComponentType, message = `{Result3}` }
+					local config = { name = RobloxComponentType, message = `{Result3}` }
 					
 					if FFlagSduiErrorPaths then
-						AddSduiErrorContextFieldsFunction(Data, (createErrorContextForRCT(RobloxComponentType, Value)))
+						AddSduiErrorContextFieldsFunction(config, (createErrorContextForRCT(RobloxComponentType, value)))
 					end
-					SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToBuildClientBindingConfig, Data, SurfaceKey)
+					SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToBuildClientBindingConfig, config, SurfaceKey)
 				end
-				if Value.title and T1[Text] then
-					T1[Text].title = Value.title
+				if value.title and t1[Text] then
+					t1[Text].title = value.title
 				end
 			else
-				local Data = {
+				local config = {
 					message = "Page entry missing robloxComponentType",
 					name = ConfigCacheKey
 				}
@@ -299,38 +294,38 @@ return function(p2)
 				if FFlagSduiErrorPaths then
 					local FullName: string? = nil
 					
-					if Value then
+					if value then
 						FullName = SurfaceKey
-						local Identifier1 = Value.identifier
+						local Identifier1 = value.identifier
 						
 						if Identifier1 and Identifier1 ~= "" then
 							FullName = `{FullName}[{Identifier1}]`
 						end
 					end
-					AddSduiErrorContextFieldsFunction(Data, { rctPath = nil, templateId = nil, fullName = FullName })
+					AddSduiErrorContextFieldsFunction(config, { rctPath = nil, templateId = nil, fullName = FullName })
 				end
-				SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToAddTemplates, Data, SurfaceKey)
+				SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToAddTemplates, config, SurfaceKey)
 				continue
 			end
 		end
-		T1[Text] = T1[Text] or {}
+		t1[Text] = t1[Text] or {}
 		
 		if BuildNextPageUrlFunction then
-			T1[Text].nextPageUrl = BuildNextPageUrlFunction(Result) or ""
+			t1[Text].nextPageUrl = BuildNextPageUrlFunction(Result) or ""
 		else
-			T1[Text].nextPageUrl = ""
+			t1[Text].nextPageUrl = ""
 		end
 		if BuildNextPagePostBodyFunction then
 			local NextPagePostBody = BuildNextPagePostBodyFunction(Result)
-			T1[Text].nextPagePostBody = if NextPagePostBody then NextPagePostBody else CryoModule.None
+			t1[Text].nextPagePostBody = if NextPagePostBody then NextPagePostBody else CryoModule.None
 		end
 	end
 	if FFlagSduiFreshInputDataSignalOnRebuild and (SetInputDataSignalsForRequestFunction and v2) then
-		for i, Value1 in v2 do
-			SetInputDataSignalsForRequestFunction(ConfigCacheKey, i, Value1)
+		for i, value1 in v2 do
+			SetInputDataSignalsForRequestFunction(ConfigCacheKey, i, value1)
 		end
 	end
-	if not next(T1) and not PaginateResponse and (not FFlagSduiAllowNoConfigsBuilt or not AllowNoConfigsBuilt) then
+	if not next(t1) and not PaginateResponse and (not FFlagSduiAllowNoConfigsBuilt or not AllowNoConfigsBuilt) then
 		SduiLogger.reportError(SduiErrors.SduiErrorType.NoComponentConfigsBuilt, {
 			name = ConfigCacheKey,
 			message = `No configs built when handling proto response for {ConfigCacheKey}`
@@ -339,22 +334,22 @@ return function(p2)
 	LoadTimer.logSduiTreeBuildEnd()
 	
 	local function getTemplateForRobloxComponent(Name)
-		-- upvalues: EnableTemplateCache (copy), resolveTemplateForRobloxComponent (copy), T (ref)
-		return if EnableTemplateCache then resolveTemplateForRobloxComponent(Name) else T[Name]
+		-- upvalues: EnableTemplateCache (copy), resolveTemplateForRobloxComponent (copy), t (ref)
+		return if EnableTemplateCache then resolveTemplateForRobloxComponent(Name) else t[Name]
 	end
 	
 	local function getKnownTemplates()
-		-- upvalues: T (ref), EnableTemplateCache (copy), GetSduiTemplateStoreModule (upval), SurfaceKey (copy)
+		-- upvalues: t (ref), EnableTemplateCache (copy), GetSduiTemplateStoreModule (upval), SurfaceKey (copy)
 		local List = {}
 		
-		for _, Value in T do
-			table.insert(List, Value)
+		for _, value in t do
+			table.insert(List, value)
 		end
 		if EnableTemplateCache then
 			local SduiTemplateStoreModule = GetSduiTemplateStoreModule()
 			
-			for _, Value1 in SduiTemplateStoreModule.getCachedRobloxComponentToTemplateId(SurfaceKey) do
-				local Template = SduiTemplateStoreModule.getTemplate(Value1)
+			for _, value1 in SduiTemplateStoreModule.getCachedRobloxComponentToTemplateId(SurfaceKey) do
+				local Template = SduiTemplateStoreModule.getTemplate(value1)
 				
 				if Template ~= nil then
 					table.insert(List, Template)
@@ -366,12 +361,12 @@ return function(p2)
 	
 	LoadTimer.logSduiClientHintsBegin()
 	local Success4, Result4 = pcall(function()
-		-- upvalues: ProcessClientHintsModule (upval), ParsePageEntriesFromResponseResult (copy), getTemplateForRobloxComponent (copy), getKnownTemplates (copy), T2 (copy), ConfigCacheKey (copy), SurfaceKey (copy)
+		-- upvalues: ProcessClientHintsModule (upval), ParsePageEntriesFromResponseResult (copy), getTemplateForRobloxComponent (copy), getKnownTemplates (copy), T (copy), ConfigCacheKey (copy), SurfaceKey (copy)
 		ProcessClientHintsModule({
 			pageEntries = ParsePageEntriesFromResponseResult,
 			getTemplateForRobloxComponent = getTemplateForRobloxComponent,
 			getKnownTemplates = getKnownTemplates,
-			builtConfigs = if T2 and #T2 > 0 then T2 else nil,
+			builtConfigs = if T and #T > 0 then T else nil,
 			configKey = ConfigCacheKey,
 			surfaceKey = SurfaceKey
 		})
@@ -381,5 +376,5 @@ return function(p2)
 	if not Success4 then
 		SduiLogger.reportError(SduiErrors.SduiErrorType.FailedToProcessClientHints, { name = ConfigCacheKey, message = Result4 }, SurfaceKey)
 	end
-	return T1, Result
+	return t1, Result
 end

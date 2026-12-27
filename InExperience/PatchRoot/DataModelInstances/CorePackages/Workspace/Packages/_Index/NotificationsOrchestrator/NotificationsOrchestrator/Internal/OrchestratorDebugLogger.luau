@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local NotificationsOrchestrator = script:FindFirstAncestor("NotificationsOrchestrator")
+﻿local NotificationsOrchestrator = script:FindFirstAncestor("NotificationsOrchestrator")
 local PromiseModule = require(NotificationsOrchestrator.Parent.Promise)
 local FFlagEnableOrchestratorDebugLoggingModule = require(NotificationsOrchestrator.Flags.FFlagEnableOrchestratorDebugLogging)
 
@@ -18,13 +15,9 @@ return {
 			print("[NotifOrchDebug]", Callback())
 		end
 	end,
-	startTimer = function(): number?
+	startTimer = function()
 		-- upvalues: FFlagEnableOrchestratorDebugLoggingModule (copy)
-		if FFlagEnableOrchestratorDebugLoggingModule then
-			return os.clock()
-		else
-			return nil
-		end
+		return if FFlagEnableOrchestratorDebugLoggingModule then os.clock() else nil
 	end,
 	logElapsed = function(p1, p2)
 		-- upvalues: FFlagEnableOrchestratorDebugLoggingModule (copy)

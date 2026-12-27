@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script:FindFirstAncestor("PeopleService").Parent
+﻿local Parent = script:FindFirstAncestor("PeopleService").Parent
 local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
@@ -13,7 +10,7 @@ local PeopleAnalyticsManagerModule = require(script.Parent.Parent.Analytics.Peop
 local FocusNavigationServiceModule = require(script.Parent.Parent.FocusNavigationService)
 local SettingsHubServiceModule = require(script.Parent.SettingsHubService)
 
-local function createPeopleBlockingModalManager()
+return ((function()
 	-- upvalues: Players (copy), SignalsModule (copy), FocusNavigationServiceModule (copy), ContextActionService (copy), OnPersonBlockButtonActivatedModule (copy), PeopleAnalyticsManagerModule (copy), UseSignalStateFunction (copy), ReactModule (copy), ReactFocusNavigationModule (copy), SettingsHubServiceModule (copy)
 	local LocalPlayer = Players.LocalPlayer
 	local Signal, Signal2 = SignalsModule.createSignal(false)
@@ -92,14 +89,8 @@ local function createPeopleBlockingModalManager()
 					UseRefResult.current = UseSignalStateResult
 				end, { UseSignalStateResult, UseContextResult })
 				
-				if UseSignalStateResult and UseMemoResult then
-					return ReactModule.createElement(p1, UseMemoResult)
-				else
-					return nil
-				end
+				return if UseSignalStateResult and UseMemoResult then ReactModule.createElement(p1, UseMemoResult) else nil
 			end
 		end
 	}
-end
-
-return (createPeopleBlockingModalManager())
+end)())

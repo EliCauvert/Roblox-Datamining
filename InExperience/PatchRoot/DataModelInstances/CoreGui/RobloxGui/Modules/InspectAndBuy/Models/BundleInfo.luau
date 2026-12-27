@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local CryoModule = require(CorePackages.Packages.Cryo)
 local DashModule = require(CorePackages.Packages.Dash)
 local FFlagAXMarketplaceLicensing = require(CorePackages.Workspace.Packages.AvatarExperienceFlags).FFlagAXMarketplaceLicensing
@@ -12,241 +9,241 @@ local ItemRestrictions = AvatarExperienceCommonModule.Enums.ItemRestrictions
 local GetRawItemLicensingInfoFunction = AvatarExperienceCommonModule.Utils.getRawItemLicensingInfo
 local ParseItemLicensingFunction = AvatarExperienceCommonModule.Utils.parseItemLicensing
 local MockIdModule = require(script.Parent.Parent.MockId)
-local Module = {
+local BundleInfoModule = {
 	new = function()
 		return {}
 	end
 }
 
-function Module.mock()
-	-- upvalues: Module (copy), MockIdModule (copy)
-	local NewModule = Module.new()
-	NewModule.name = ""
-	NewModule.bundleId = MockIdModule()
-	NewModule.description = ""
-	NewModule.bundleType = ""
-	NewModule.creatorId = ""
-	NewModule.creatorName = ""
-	NewModule.productId = ""
-	NewModule.isForSale = false
-	NewModule.price = ""
-	NewModule.assetIds = {}
-	NewModule.numFavorites = 0
-	NewModule.costumeId = ""
-	NewModule.owned = false
-	NewModule.isForSale = false
-	NewModule.collectibleItemId = ""
-	NewModule.collectibleIsLimited = nil
-	NewModule.collectibleProductId = ""
-	NewModule.collectibleLowestResalePrice = 0
-	NewModule.collectibleLowestAvailableResaleProductId = ""
-	NewModule.collectibleLowestAvailableResaleItemInstanceId = ""
-	NewModule.collectibleQuantityLimitPerUser = 0
-	NewModule.remaining = 0
-	NewModule.productType = ""
+function BundleInfoModule.mock()
+	-- upvalues: BundleInfoModule (copy), MockIdModule (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.name = ""
+	NewBundleInfo.bundleId = MockIdModule()
+	NewBundleInfo.description = ""
+	NewBundleInfo.bundleType = ""
+	NewBundleInfo.creatorId = ""
+	NewBundleInfo.creatorName = ""
+	NewBundleInfo.productId = ""
+	NewBundleInfo.isForSale = false
+	NewBundleInfo.price = ""
+	NewBundleInfo.assetIds = {}
+	NewBundleInfo.numFavorites = 0
+	NewBundleInfo.costumeId = ""
+	NewBundleInfo.owned = false
+	NewBundleInfo.isForSale = false
+	NewBundleInfo.collectibleItemId = ""
+	NewBundleInfo.collectibleIsLimited = nil
+	NewBundleInfo.collectibleProductId = ""
+	NewBundleInfo.collectibleLowestResalePrice = 0
+	NewBundleInfo.collectibleLowestAvailableResaleProductId = ""
+	NewBundleInfo.collectibleLowestAvailableResaleItemInstanceId = ""
+	NewBundleInfo.collectibleQuantityLimitPerUser = 0
+	NewBundleInfo.remaining = 0
+	NewBundleInfo.productType = ""
 	
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromBulkPurchaseResult(p1, p2)
-	-- upvalues: Module (copy), ItemRestrictions (copy)
-	local NewModule = Module.new()
+function BundleInfoModule.fromBulkPurchaseResult(p1, p2)
+	-- upvalues: BundleInfoModule (copy), ItemRestrictions (copy)
+	local NewBundleInfo = BundleInfoModule.new()
 	local ItemRestrictions1 = if p2 and p2.itemRestrictions then p2.itemRestrictions else {}
-	NewModule.resellableCount = if p2 and p2.resellableCount then p2.resellableCount else 0
+	NewBundleInfo.resellableCount = if p2 and p2.resellableCount then p2.resellableCount else 0
 	
 	if p1.status == Enum.MarketplaceItemPurchaseStatus.Success and p1.type == Enum.MarketplaceProductType.AvatarBundle then
-		NewModule.owned = true
+		NewBundleInfo.owned = true
 		
 		if ItemRestrictions1[ItemRestrictions.Collectible] or ItemRestrictions1[ItemRestrictions.Limited] or ItemRestrictions1[ItemRestrictions.LimitedUnique] then
-			NewModule.resellableCount += 1
+			NewBundleInfo.resellableCount += 1
 		end
 	end
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromGetFavoriteForAsset(p1, IsFavorited)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	NewModule.bundleId = tostring(p1)
-	NewModule.isFavorited = IsFavorited
+function BundleInfoModule.fromGetFavoriteForAsset(p1, IsFavorited)
+	-- upvalues: BundleInfoModule (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.bundleId = tostring(p1)
+	NewBundleInfo.isFavorited = IsFavorited
 	
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromAvatarPreviewItem(p1)
-	-- upvalues: Module (copy), FFlagAXMarketplaceLicensing (copy), ParseItemLicensingFunction (copy), GetRawItemLicensingInfoFunction (copy)
-	local NewModule = Module.new()
-	NewModule.name = p1.name
-	NewModule.description = p1.description
-	NewModule.price = p1.priceInRobux
-	NewModule.isForSale = p1.isPurchasable
-	NewModule.productId = tostring(p1.productId)
-	NewModule.collectibleItemId = p1.collectibleItemId
-	NewModule.collectibleProductId = p1.collectibleProductId
-	NewModule.owned = p1.quantityOwned > 0
-	NewModule.resellableCount = p1.quantityOwned
-	NewModule.creatorId = tostring(p1.creator.id)
-	NewModule.creatorName = p1.creator.name
-	NewModule.creatorHasVerifiedBadge = p1.creator.hasVerifiedBadge
-	NewModule.bundleId = tostring(p1.id)
-	NewModule.bundleType = tostring(p1.bundleType)
-	NewModule.noPriceStatus = p1.noPriceStatus
+function BundleInfoModule.fromAvatarPreviewItem(p1)
+	-- upvalues: BundleInfoModule (copy), FFlagAXMarketplaceLicensing (copy), ParseItemLicensingFunction (copy), GetRawItemLicensingInfoFunction (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.name = p1.name
+	NewBundleInfo.description = p1.description
+	NewBundleInfo.price = p1.priceInRobux
+	NewBundleInfo.isForSale = p1.isPurchasable
+	NewBundleInfo.productId = tostring(p1.productId)
+	NewBundleInfo.collectibleItemId = p1.collectibleItemId
+	NewBundleInfo.collectibleProductId = p1.collectibleProductId
+	NewBundleInfo.owned = p1.quantityOwned > 0
+	NewBundleInfo.resellableCount = p1.quantityOwned
+	NewBundleInfo.creatorId = tostring(p1.creator.id)
+	NewBundleInfo.creatorName = p1.creator.name
+	NewBundleInfo.creatorHasVerifiedBadge = p1.creator.hasVerifiedBadge
+	NewBundleInfo.bundleId = tostring(p1.id)
+	NewBundleInfo.bundleType = tostring(p1.bundleType)
+	NewBundleInfo.noPriceStatus = p1.noPriceStatus
 	
 	if FFlagAXMarketplaceLicensing then
-		NewModule.itemLicensingInfo = ParseItemLicensingFunction(GetRawItemLicensingInfoFunction(p1))
+		NewBundleInfo.itemLicensingInfo = ParseItemLicensingFunction(GetRawItemLicensingInfoFunction(p1))
 	end
 	local AssetsInBundle = {}
 	
 	if p1.assetsInBundle then
-		for _, Value in p1.assetsInBundle do
+		for _, value in p1.assetsInBundle do
 			table.insert(AssetsInBundle, {
-				id = tostring(Value.id),
-				assetType = tostring(Value.assetType),
-				isIncluded = Value.isIncluded,
-				meta = Value.meta
+				id = tostring(value.id),
+				assetType = tostring(value.assetType),
+				isIncluded = value.isIncluded,
+				meta = value.meta
 			})
 		end
 	end
-	NewModule.assetsInBundle = AssetsInBundle
+	NewBundleInfo.assetsInBundle = AssetsInBundle
 	
 	if p1.itemRestrictions then
 		local ItemRestrictions = {}
 		
-		for _, ItemRestriction in p1.itemRestrictions do
-			ItemRestrictions[ItemRestriction] = true
+		for _, itemRestriction in p1.itemRestrictions do
+			ItemRestrictions[itemRestriction] = true
 		end
-		NewModule.itemRestrictions = ItemRestrictions
+		NewBundleInfo.itemRestrictions = ItemRestrictions
 	end
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromGetAssetBundles(p2)
-	-- upvalues: Module (copy), ConstantsModule (copy)
-	local NewModule = Module.new()
-	NewModule.name = p2.name
-	NewModule.bundleId = tostring(p2.id)
-	NewModule.description = p2.description
-	NewModule.bundleType = p2.bundleType
-	NewModule.creatorId = tostring(p2.creator.id)
-	NewModule.creatorName = p2.creator.name
-	NewModule.productId = tostring(p2.product.id)
+function BundleInfoModule.fromGetAssetBundles(p2)
+	-- upvalues: BundleInfoModule (copy), ConstantsModule (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.name = p2.name
+	NewBundleInfo.bundleId = tostring(p2.id)
+	NewBundleInfo.description = p2.description
+	NewBundleInfo.bundleType = p2.bundleType
+	NewBundleInfo.creatorId = tostring(p2.creator.id)
+	NewBundleInfo.creatorName = p2.creator.name
+	NewBundleInfo.productId = tostring(p2.product.id)
 	
 	if p2.collectibleItemDetail then
-		NewModule.isForSale = p2.collectibleItemDetail.saleStatus == ConstantsModule.SaleStatus.OnSale
-		NewModule.collectibleItemId = p2.collectibleItemDetail.collectibleItemId or ""
-		NewModule.collectibleProductId = p2.collectibleItemDetail.collectibleProductId or ""
-		NewModule.collectibleLowestResalePrice = p2.collectibleItemDetail.lowestResalePrice or 0
-		NewModule.collectibleLowestAvailableResaleProductId = p2.collectibleItemDetail.lowestAvailableResaleProductId or ""
-		NewModule.collectibleLowestAvailableResaleItemInstanceId = p2.collectibleItemDetail.lowestAvailableResaleItemInstanceId or ""
-		NewModule.collectibleQuantityLimitPerUser = p2.collectibleItemDetail.quantityLimitPerUser or 0
-		NewModule.productType = ConstantsModule.ProductType.CollectibleItem
-		NewModule.price = p2.collectibleItemDetail.price
-		NewModule.remaining = p2.collectibleItemDetail.unitsAvailable or 0
-		NewModule.collectibleIsLimited = p2.collectibleItemDetail.collectibleItemType == "Limited"
-		NewModule.saleLocation = p2.collectibleItemDetail.saleLocation
+		NewBundleInfo.isForSale = p2.collectibleItemDetail.saleStatus == ConstantsModule.SaleStatus.OnSale
+		NewBundleInfo.collectibleItemId = p2.collectibleItemDetail.collectibleItemId or ""
+		NewBundleInfo.collectibleProductId = p2.collectibleItemDetail.collectibleProductId or ""
+		NewBundleInfo.collectibleLowestResalePrice = p2.collectibleItemDetail.lowestResalePrice or 0
+		NewBundleInfo.collectibleLowestAvailableResaleProductId = p2.collectibleItemDetail.lowestAvailableResaleProductId or ""
+		NewBundleInfo.collectibleLowestAvailableResaleItemInstanceId = p2.collectibleItemDetail.lowestAvailableResaleItemInstanceId or ""
+		NewBundleInfo.collectibleQuantityLimitPerUser = p2.collectibleItemDetail.quantityLimitPerUser or 0
+		NewBundleInfo.productType = ConstantsModule.ProductType.CollectibleItem
+		NewBundleInfo.price = p2.collectibleItemDetail.price
+		NewBundleInfo.remaining = p2.collectibleItemDetail.unitsAvailable or 0
+		NewBundleInfo.collectibleIsLimited = p2.collectibleItemDetail.collectibleItemType == "Limited"
+		NewBundleInfo.saleLocation = p2.collectibleItemDetail.saleLocation
 	end
-	NewModule.assetIds = {}
+	NewBundleInfo.assetIds = {}
 	
-	for _, Item in pairs(p2.items) do
-		if Item.type == "UserOutfit" then
-			NewModule.costumeId = tostring(Item.id)
+	for _, item in pairs(p2.items) do
+		if item.type == "UserOutfit" then
+			NewBundleInfo.costumeId = tostring(item.id)
 		else
-			table.insert(NewModule.assetIds, (tostring(Item.id)))
+			table.insert(NewBundleInfo.assetIds, (tostring(item.id)))
 		end
 	end
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromGetItemDetailsV2(p3)
-	-- upvalues: Module (copy), GetRawItemLicensingInfoFunction (copy), FFlagAXMarketplaceLicensing (copy), ParseItemLicensingFunction (copy), CryoModule (copy)
-	local NewModule = Module.new()
-	NewModule.bundleId = tostring(p3.id)
-	NewModule.isForSale = p3.isPurchasable
-	NewModule.price = p3.price or 0
-	NewModule.hasResellers = p3.hasResellers
-	NewModule.collectibleItemId = p3.collectibleItemId
-	NewModule.remaining = p3.unitsAvailableForConsumption
-	NewModule.collectibleTotalQuantity = p3.totalQuantity
-	NewModule.collectibleLowestResalePrice = p3.lowestResalePrice
-	NewModule.isOffSale = p3.isOffSale
-	NewModule.saleLocationType = p3.saleLocationType
-	NewModule.numFavorites = p3.favoriteCount
-	NewModule.catalogPriceStatus = p3.priceStatus
+function BundleInfoModule.fromGetItemDetailsV2(p3)
+	-- upvalues: BundleInfoModule (copy), GetRawItemLicensingInfoFunction (copy), FFlagAXMarketplaceLicensing (copy), ParseItemLicensingFunction (copy), CryoModule (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.bundleId = tostring(p3.id)
+	NewBundleInfo.isForSale = p3.isPurchasable
+	NewBundleInfo.price = p3.price or 0
+	NewBundleInfo.hasResellers = p3.hasResellers
+	NewBundleInfo.collectibleItemId = p3.collectibleItemId
+	NewBundleInfo.remaining = p3.unitsAvailableForConsumption
+	NewBundleInfo.collectibleTotalQuantity = p3.totalQuantity
+	NewBundleInfo.collectibleLowestResalePrice = p3.lowestResalePrice
+	NewBundleInfo.isOffSale = p3.isOffSale
+	NewBundleInfo.saleLocationType = p3.saleLocationType
+	NewBundleInfo.numFavorites = p3.favoriteCount
+	NewBundleInfo.catalogPriceStatus = p3.priceStatus
 	local RawItemLicensingInfo = GetRawItemLicensingInfoFunction(p3)
 	
 	if FFlagAXMarketplaceLicensing and RawItemLicensingInfo ~= nil then
-		NewModule.itemLicensingInfo = ParseItemLicensingFunction(RawItemLicensingInfo) or CryoModule.None
+		NewBundleInfo.itemLicensingInfo = ParseItemLicensingFunction(RawItemLicensingInfo) or CryoModule.None
 	end
 	local AssetsInBundle = {}
 	
 	if p3.bundledItems then
-		for _, BundledItem in p3.bundledItems do
-			table.insert(AssetsInBundle, { id = tostring(BundledItem.id), name = BundledItem.name })
+		for _, bundledItem in p3.bundledItems do
+			table.insert(AssetsInBundle, { id = tostring(bundledItem.id), name = bundledItem.name })
 		end
 	end
-	NewModule.assetsInBundle = AssetsInBundle
+	NewBundleInfo.assetsInBundle = AssetsInBundle
 	
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromGetItemDetails(p4)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	NewModule.bundleId = tostring(p4.Id)
-	NewModule.owned = p4.Owned
-	NewModule.isForSale = p4.IsPurchasable
-	NewModule.price = p4.Price or 0
-	NewModule.hasResellers = p4.HasResellers
-	NewModule.collectibleItemId = p4.CollectibleItemId
-	NewModule.remaining = p4.UnitsAvailableForConsumption
-	NewModule.collectibleTotalQuantity = p4.TotalQuantity
-	NewModule.collectibleLowestResalePrice = p4.LowestResalePrice
-	NewModule.isOffSale = p4.IsOffSale
-	NewModule.saleLocationType = p4.SaleLocationType
-	NewModule.numFavorites = p4.FavoriteCount
-	NewModule.catalogPriceStatus = p4.PriceStatus
+function BundleInfoModule.fromGetItemDetails(p4)
+	-- upvalues: BundleInfoModule (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.bundleId = tostring(p4.Id)
+	NewBundleInfo.owned = p4.Owned
+	NewBundleInfo.isForSale = p4.IsPurchasable
+	NewBundleInfo.price = p4.Price or 0
+	NewBundleInfo.hasResellers = p4.HasResellers
+	NewBundleInfo.collectibleItemId = p4.CollectibleItemId
+	NewBundleInfo.remaining = p4.UnitsAvailableForConsumption
+	NewBundleInfo.collectibleTotalQuantity = p4.TotalQuantity
+	NewBundleInfo.collectibleLowestResalePrice = p4.LowestResalePrice
+	NewBundleInfo.isOffSale = p4.IsOffSale
+	NewBundleInfo.saleLocationType = p4.SaleLocationType
+	NewBundleInfo.numFavorites = p4.FavoriteCount
+	NewBundleInfo.catalogPriceStatus = p4.PriceStatus
 	local AssetsInBundle = {}
 	
 	if p4.BundledItems then
-		for _, BundledItem in p4.BundledItems do
-			table.insert(AssetsInBundle, { id = tostring(BundledItem.Id), name = BundledItem.Name })
+		for _, bundledItem in p4.BundledItems do
+			table.insert(AssetsInBundle, { id = tostring(bundledItem.Id), name = bundledItem.Name })
 		end
 	end
-	NewModule.assetsInBundle = AssetsInBundle
+	NewBundleInfo.assetsInBundle = AssetsInBundle
 	
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromGetBundleFavoriteCount(p5, NumFavorites)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	NewModule.bundleId = tostring(p5)
-	NewModule.numFavorites = NumFavorites
+function BundleInfoModule.fromGetBundleFavoriteCount(p5, NumFavorites)
+	-- upvalues: BundleInfoModule (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.bundleId = tostring(p5)
+	NewBundleInfo.numFavorites = NumFavorites
 	
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromGetEconomyProductInfo(Owned, p5, Price, IsForSale)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	NewModule.bundleId = tostring(p5)
-	NewModule.owned = Owned
-	NewModule.price = Price
-	NewModule.isForSale = IsForSale
+function BundleInfoModule.fromGetEconomyProductInfo(Owned, p5, Price, IsForSale)
+	-- upvalues: BundleInfoModule (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.bundleId = tostring(p5)
+	NewBundleInfo.owned = Owned
+	NewBundleInfo.price = Price
+	NewBundleInfo.isForSale = IsForSale
 	
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.fromPurchaseSuccess(p5)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	NewModule.bundleId = tostring(p5)
-	NewModule.owned = true
+function BundleInfoModule.fromPurchaseSuccess(p5)
+	-- upvalues: BundleInfoModule (copy)
+	local NewBundleInfo = BundleInfoModule.new()
+	NewBundleInfo.bundleId = tostring(p5)
+	NewBundleInfo.owned = true
 	
-	return NewModule
+	return NewBundleInfo
 end
 
-function Module.getSaleDetailsForCollectibles(p5)
+function BundleInfoModule.getSaleDetailsForCollectibles(p5)
 	-- upvalues: DashModule (copy), ConstantsModule (copy)
 	local JoinDeepResult = DashModule.joinDeep({}, p5)
 	
@@ -265,4 +262,4 @@ function Module.getSaleDetailsForCollectibles(p5)
 	return JoinDeepResult
 end
 
-return Module
+return BundleInfoModule

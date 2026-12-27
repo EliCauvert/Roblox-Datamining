@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local HttpService = game:GetService("HttpService")
 local HttpRbxApiService = game:GetService("HttpRbxApiService")
 local IXPService = game:GetService("IXPService")
@@ -18,7 +15,7 @@ local SignalsModule = require(Parent.Signals)
 local Url = require(Parent.CoreScriptsCommon).Url
 local CreateSignalMapFunction = require(Parent.CoreScriptsRoactCommon).Utilities.createSignalMap
 
-local function getPlayerPermissionsModule()
+local function _()
 	-- upvalues: CoreGui (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: CoreGui (upval)
@@ -28,7 +25,7 @@ local function getPlayerPermissionsModule()
 	return if Success then Result else nil
 end
 
-local function resolveIsLocalPlayerCreator(): boolean
+local _ = function(): boolean
 	-- upvalues: Players (copy), CoreGui (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
@@ -53,11 +50,11 @@ local function resolveIsLocalPlayerCreator(): boolean
 	end
 end
 
-local Module = {}
-Module.__index = Module
+local PlatformLeaderboardClientStore = {}
+PlatformLeaderboardClientStore.__index = PlatformLeaderboardClientStore
 
-function Module.new()
-	-- upvalues: SignalsModule (copy), PlatformLeaderboardBadgeMetadataEnabled (copy), CreateSignalMapFunction (copy), Module (copy), RobloxReplicatedStorage (copy), PlatformLeaderboardPushWaitTimeoutSeconds (copy)
+function PlatformLeaderboardClientStore.new()
+	-- upvalues: SignalsModule (copy), PlatformLeaderboardBadgeMetadataEnabled (copy), CreateSignalMapFunction (copy), PlatformLeaderboardClientStore (copy), RobloxReplicatedStorage (copy), PlatformLeaderboardPushWaitTimeoutSeconds (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(false)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(nil)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(nil)
@@ -75,7 +72,7 @@ function Module.new()
 		GetUserIsVerified, _setUserIsVerified = SignalsModule.createSignal(nil)
 		GetUserHasRobloxSubscription, _setUserHasRobloxSubscription = SignalsModule.createSignal(nil)
 	end
-	local Meta = setmetatable({
+	local self = setmetatable({
 		_conn = nil,
 		getHasActiveLeaderboard = Signal,
 		globalEntries = CreateSignalMapFunction(),
@@ -101,67 +98,69 @@ function Module.new()
 		_setUserHasRobloxSubscription = _setUserHasRobloxSubscription,
 		_globalEntrySetters = {},
 		_friendsEntrySetters = {}
-	}, Module)
+	}, PlatformLeaderboardClientStore)
 	task.spawn(function()
-		-- upvalues: RobloxReplicatedStorage (upval), PlatformLeaderboardPushWaitTimeoutSeconds (upval), Meta (copy)
+		-- upvalues: RobloxReplicatedStorage (upval), PlatformLeaderboardPushWaitTimeoutSeconds (upval), self (copy)
 		local PlatformLeaderboardPush = RobloxReplicatedStorage:WaitForChild("PlatformLeaderboardPush", PlatformLeaderboardPushWaitTimeoutSeconds)
 		
 		if PlatformLeaderboardPush then
-			Meta._conn = PlatformLeaderboardPush.OnClientEvent:Connect(function(p1)
-				-- upvalues: Meta (upval)
-				Meta:_handleEvent(p1)
+			self._conn = PlatformLeaderboardPush.OnClientEvent:Connect(function(p1)
+				-- upvalues: self (upval)
+				self:_handleEvent(p1)
 			end)
+			
+			return
 		end
 	end)
 	
-	return Meta
+	return self
 end
 
-function Module:_updateEntries(FriendsEntries, FriendsEntrySetters, Entries)
+function PlatformLeaderboardClientStore:_updateEntries(FriendsEntries, FriendsEntrySetters, Entries)
 	-- upvalues: PlatformLeaderboardBadgeMetadataEnabled (copy), SignalsModule (copy)
-	local T = {}
+	local t = {}
 	
-	for _, Entry in ipairs(Entries) do
-		local UserId = Entry.userId
-		T[UserId] = true
+	for _, entry in ipairs(Entries) do
+		local UserId = entry.userId
+		t[UserId] = true
 		local FriendsEntrySetter = FriendsEntrySetters[UserId]
 		
 		if FriendsEntrySetter then
-			FriendsEntrySetter.setScore(Entry.score)
-			FriendsEntrySetter.setRank(Entry.rank)
+			FriendsEntrySetter.setScore(entry.score)
+			FriendsEntrySetter.setRank(entry.rank)
 			local Data = FriendsEntries.getData(UserId, false)
 			
-			if Data and (Data.displayName ~= Entry.displayName or PlatformLeaderboardBadgeMetadataEnabled and (Data.isVerified ~= Entry.isVerified or Data.hasRobloxSubscription ~= Entry.hasRobloxSubscription)) then
+			if Data and (Data.displayName ~= entry.displayName or PlatformLeaderboardBadgeMetadataEnabled and (Data.isVerified ~= entry.isVerified or Data.hasRobloxSubscription ~= entry.hasRobloxSubscription)) then
 				FriendsEntries.setData(UserId, {
 					getScore = Data.getScore,
 					getRank = Data.getRank,
-					displayName = Entry.displayName,
-					isVerified = if PlatformLeaderboardBadgeMetadataEnabled then Entry.isVerified else nil,
-					hasRobloxSubscription = if PlatformLeaderboardBadgeMetadataEnabled then Entry.hasRobloxSubscription else nil
+					displayName = entry.displayName,
+					isVerified = if PlatformLeaderboardBadgeMetadataEnabled then entry.isVerified else nil,
+					hasRobloxSubscription = if PlatformLeaderboardBadgeMetadataEnabled then entry.hasRobloxSubscription else nil
 				}, false)
 			end
 		else
-			local Signal, Signal2 = SignalsModule.createSignal(Entry.score)
-			local Signal1, Signal2_1 = SignalsModule.createSignal(Entry.rank)
+			local Signal, Signal2 = SignalsModule.createSignal(entry.score)
+			local Signal1, Signal2_1 = SignalsModule.createSignal(entry.rank)
 			FriendsEntrySetters[UserId] = { setScore = Signal2, setRank = Signal2_1 }
 			FriendsEntries.setData(UserId, {
 				getScore = Signal,
 				getRank = Signal1,
-				displayName = Entry.displayName,
-				isVerified = if PlatformLeaderboardBadgeMetadataEnabled then Entry.isVerified else nil,
-				hasRobloxSubscription = if PlatformLeaderboardBadgeMetadataEnabled then Entry.hasRobloxSubscription else nil
+				displayName = entry.displayName,
+				isVerified = if PlatformLeaderboardBadgeMetadataEnabled then entry.isVerified else nil,
+				hasRobloxSubscription = if PlatformLeaderboardBadgeMetadataEnabled then entry.hasRobloxSubscription else nil
 			}, false)
 		end
 	end
 	for i, _ in pairs((FriendsEntries.getAllData(false))) do
-		if not T[i] then
+		if not t[i] then
 			FriendsEntries.removeData(i, false)
 			FriendsEntrySetters[i] = nil
 		end
 	end
 end
 
-function Module:_handleEvent(p1)
+function PlatformLeaderboardClientStore:_handleEvent(p1)
 	-- upvalues: PlatformLeaderboardsExposure2EnabledV2 (copy), IXPService (copy), PlatformLeaderboardsExposure2Layer (copy), PlatformLeaderboardsIXPNoLeaderboardsShownV3 (copy), Players (copy), CoreGui (copy), PlatformLeaderboardLocalizedUnitEnabled (copy), PlatformLeaderboardBadgeMetadataEnabled (copy)
 	if PlatformLeaderboardsExposure2EnabledV2 and p1.config ~= nil then
 		IXPService:LogFlagLinkedUserLayerExposure(PlatformLeaderboardsExposure2Layer)
@@ -201,11 +200,15 @@ function Module:_handleEvent(p1)
 		
 		if PlatformLeaderboardLocalizedUnitEnabled and p1.config then
 			self:_fetchLocalizedUnit()
+			
+			return
 		end
 	elseif p1.type == "GLOBAL_LEADERBOARD_DATA" then
 		if p1.data then
 			self:_updateEntries(self.globalEntries, self._globalEntrySetters, p1.data.entries)
 			self._setGlobalLastRefreshedAt(p1.data.lastRefreshedAt)
+			
+			return
 		end
 	elseif p1.type == "FRIENDS_LEADERBOARD_DATA" then
 		if p1.data then
@@ -214,6 +217,8 @@ function Module:_handleEvent(p1)
 			
 			if PlatformLeaderboardLocalizedUnitEnabled then
 				self:_updateUserFriendRankAndScore(p1.data.entries)
+				
+				return
 			end
 		end
 	elseif p1.type == "USER_SCORE" then
@@ -224,6 +229,8 @@ function Module:_handleEvent(p1)
 			if PlatformLeaderboardBadgeMetadataEnabled then
 				self._setUserIsVerified(p1.entry.isVerified)
 				self._setUserHasRobloxSubscription(p1.entry.hasRobloxSubscription)
+				
+				return
 			end
 		else
 			self._setUserScore(nil)
@@ -237,17 +244,17 @@ function Module:_handleEvent(p1)
 	end
 end
 
-function Module:_updateUserFriendRankAndScore(Entries)
+function PlatformLeaderboardClientStore:_updateUserFriendRankAndScore(Entries)
 	-- upvalues: Players (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
 	if not LocalPlayer then return end
 	local UserId = LocalPlayer.UserId
 	
-	for _, Entry in ipairs(Entries) do
-		if Entry.userId == UserId then
-			self._setUserFriendRank(Entry.rank)
-			self._setUserFriendScore(Entry.score)
+	for _, entry in ipairs(Entries) do
+		if entry.userId == UserId then
+			self._setUserFriendRank(entry.rank)
+			self._setUserFriendScore(entry.score)
 			
 			return
 		end
@@ -256,7 +263,7 @@ function Module:_updateUserFriendRankAndScore(Entries)
 	self._setUserFriendScore(nil)
 end
 
-function Module._fetchLocalizedUnit(p1)
+function PlatformLeaderboardClientStore._fetchLocalizedUnit(p1)
 	-- upvalues: Url (copy), HttpRbxApiService (copy), HttpService (copy)
 	task.spawn(function()
 		-- upvalues: Url (upval), HttpRbxApiService (upval), HttpService (upval), p1 (copy)
@@ -289,7 +296,7 @@ function Module._fetchLocalizedUnit(p1)
 	end)
 end
 
-function Module:fireTabOpened(TabType)
+function PlatformLeaderboardClientStore:fireTabOpened(TabType)
 	-- upvalues: RobloxReplicatedStorage (copy)
 	local PlatformLeaderboardTabOpened = RobloxReplicatedStorage:FindFirstChild("PlatformLeaderboardTabOpened")
 	
@@ -298,7 +305,7 @@ function Module:fireTabOpened(TabType)
 	end
 end
 
-function Module:fireTabClosed(TabType)
+function PlatformLeaderboardClientStore:fireTabClosed(TabType)
 	-- upvalues: RobloxReplicatedStorage (copy)
 	local PlatformLeaderboardTabClosed = RobloxReplicatedStorage:FindFirstChild("PlatformLeaderboardTabClosed")
 	
@@ -307,11 +314,11 @@ function Module:fireTabClosed(TabType)
 	end
 end
 
-function Module:destroy()
+function PlatformLeaderboardClientStore:destroy()
 	if self._conn then
 		self._conn:Disconnect()
 		self._conn = nil
 	end
 end
 
-return Module
+return PlatformLeaderboardClientStore

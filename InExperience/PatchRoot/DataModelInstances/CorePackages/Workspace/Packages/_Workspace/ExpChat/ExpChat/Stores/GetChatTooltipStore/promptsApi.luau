@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("ExpChat").Parent
 local UrlBuilderModule = require(Parent.UrlBuilder)
 local UrlBuilder = UrlBuilderModule.UrlBuilder
@@ -50,6 +47,8 @@ return {
 						
 						if Callback then
 							Callback({ customPrompts = CustomPrompts1 })
+							
+							return
 						end
 					else
 						CustomPrompts = {}
@@ -57,6 +56,8 @@ return {
 						
 						if Callback1 then
 							Callback1()
+							
+							return
 						end
 					end
 				else
@@ -87,10 +88,14 @@ return {
 				-- upvalues: NewResult (upval), PromptId (copy)
 				if p1.StatusCode == 200 then
 					NewResult:debug("ChatTooltip impression reported: {}", PromptId)
+					
+					return
 				else
 					NewResult:error("ChatTooltip impression failed for {}: {} {}", PromptId, tostring(p1.StatusCode), p1.StatusMessage or "")
 				end
 			end)
+			
+			return
 		end
 	end
 }

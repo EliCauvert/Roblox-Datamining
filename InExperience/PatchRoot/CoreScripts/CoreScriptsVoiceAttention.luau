@@ -1,22 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local _ = game:GetService("CorePackages")
-local RobloxGui = game:GetService("CoreGui").RobloxGui
 local FaceAnimatorService = game:GetService("FaceAnimatorService")
-require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default.participantsUpdate.Event:Connect(function(List)
+require(game:GetService("CoreGui").RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default.participantsUpdate.Event:Connect(function(List)
 	-- upvalues: Players (copy)
-	for UserId, Value in pairs(List) do
+	for UserId, value in pairs(List) do
 		local Player = Players:GetPlayerByUserId(UserId)
 		
 		if Player then
-			Player:SetAttribute("RBXAttentionVoiceIsActive", Value.isSignalActive)
+			Player:SetAttribute("RBXAttentionVoiceIsActive", value.isSignalActive)
 		end
 	end
 end)
 
-local function setLocalPlayerVideoAnimationEnabled() --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
+local function setLocalPlayerVideoAnimationEnabled()
 	-- upvalues: Players (copy), FaceAnimatorService (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
@@ -25,7 +21,9 @@ local function setLocalPlayerVideoAnimationEnabled() --[[ Line: 23 | Recovered 1
 	end
 end
 
+local LocalPlayer = Players.LocalPlayer
 
-
-setLocalPlayerVideoAnimationEnabled()
+if LocalPlayer then
+	LocalPlayer:SetAttribute("RBXAttentionVideoAnimationEnabled", FaceAnimatorService.VideoAnimationEnabled)
+end
 FaceAnimatorService:GetPropertyChangedSignal("VideoAnimationEnabled"):Connect(setLocalPlayerVideoAnimationEnabled)

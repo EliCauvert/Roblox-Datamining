@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local AvatarEditorService = game:GetService("AvatarEditorService")
+﻿local AvatarEditorService = game:GetService("AvatarEditorService")
 local Parent = script:FindFirstAncestor("AvatarExperienceSave").Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.LuauPolyfill)
@@ -22,6 +19,8 @@ return function(HumanoidDescription, RigType, SaveDict, GearAssetId)
 				avatarPromptResult = Result,
 				humanoidDescriptionWithValidAssets = HumanoidDescription1
 			})
+			
+			return
 		else
 			Callback1({ avatarPromptResult = Result })
 		end

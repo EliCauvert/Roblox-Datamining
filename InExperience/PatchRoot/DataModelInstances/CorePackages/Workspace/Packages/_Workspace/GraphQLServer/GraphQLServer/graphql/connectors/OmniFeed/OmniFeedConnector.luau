@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("GraphQLServer").Parent
 local Object = require(Parent.LuauPolyfill).Object
 local PromiseModule = require(Parent.Promise)
@@ -75,6 +72,8 @@ return {
 					topicId = p1.topicId,
 					recommendations = p1.recommendations
 				}))
+				
+				return
 			else
 				Callback(GraphQLError.new(string.format("Failed to decode HTTP response as JSON for topicId: %s", p1.topicId)))
 			end

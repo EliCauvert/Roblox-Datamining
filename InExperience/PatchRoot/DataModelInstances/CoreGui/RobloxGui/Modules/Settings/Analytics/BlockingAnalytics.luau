@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 local Module = {}
@@ -14,21 +11,20 @@ while not LocalPlayer do
 end
 function Module.new(p1, p2)
 	-- upvalues: LocalPlayer (ref), RbxAnalyticsService (copy), Module (copy)
-	local p3 = p1 or LocalPlayer.UserId
-	assert(p3, "BlockingAnalytics must be passed the ID of the local user")
-	local Data = {
+	local P0 = p1 or LocalPlayer.UserId
+	assert(P0, "BlockingAnalytics must be passed the ID of the local user")
+	local config = {
 		_eventStreamImpl = p2 and p2.EventStream or RbxAnalyticsService,
-		localUserId = p3
+		localUserId = P0
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, Module)
 	
-	return Data
+	return config
 end
 
 function Module:action(EventContext, EventName, p1)
 	-- upvalues: CryoModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(p1 or {}, { blockerUserId = self.localUserId })
-	self._eventStreamImpl:SendEventDeferred("AccountSettingsApi", EventContext, EventName, JoinResult)
+	self._eventStreamImpl:SendEventDeferred("AccountSettingsApi", EventContext, EventName, (CryoModule.Dictionary.join(p1 or {}, { blockerUserId = self.localUserId })))
 end
 
 return Module

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local UIBloxModule = require(Parent.UIBlox)
 local WithStyleFunction = UIBloxModule.Core.Style.withStyle
 local StyledTextLabel = UIBloxModule.App.Text.StyledTextLabel
@@ -46,7 +43,7 @@ function DetailsPageTitleContent.render(p1)
 		if p1.props.titleText then
 			local TextSize = p1.getTextSize(p1.props.titleText, _Font.Title, p2)
 			local ScaledY = TextSize.Y * 1
-			_UDim2 = if p1.state.containerWidth == nil or not (p1.state.containerWidth <= TextSize.X) then UDim2.new(0, 0, 0, ScaledY) else UDim2.new(0, 0, 0, ScaledY * 2)
+			_UDim2 = if p1.state.containerWidth == nil or p1.state.containerWidth > TextSize.X then UDim2.new(0, 0, 0, ScaledY) else UDim2.new(0, 0, 0, ScaledY * 2)
 		end
 		return RoactModule.createElement("Frame", {
 			Size = UDim2.fromScale(1, 0),

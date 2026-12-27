@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local AuthCommon = script:FindFirstAncestor("AuthCommon")
+﻿local AuthCommon = script:FindFirstAncestor("AuthCommon")
 local Parent = AuthCommon.Parent
-local UIBloxModule = require(Parent.UIBlox)
 local ReactModule = require(Parent.React)
 local Colors = require(Parent.Style).Colors
 local FunctionalCountryCodeSelectorButtonModule = require(AuthCommon.Components.FunctionalCountryCodeSelectorButton)
 local _ = require(AuthCommon.Common.Types)
 local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local GetImageDataFunction = require(Parent.RobloxAppAssets).GetImageData
-local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
+local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
 local Graphite = Colors.Graphite
 
 return function(p1)
@@ -23,7 +19,7 @@ return function(p1)
 	local UseStyleResult = UseStyleFunction()
 	local Color = UseStyleResult.Theme.UIDefault.Color
 	local Transparency = UseStyleResult.Theme.UIDefault.Transparency
-	local function getListButtons(List)
+	local v1 = (function(List)
 		-- upvalues: ReactModule (upval), FunctionalCountryCodeSelectorButtonModule (upval), OnCountryCodeSelected (copy), Graphite (upval)
 		local List1 = {
 			ReactModule.createElement("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }),
@@ -49,9 +45,7 @@ return function(p1)
 			LayoutOrder = NewLayoutOrder + 1
 		end
 		return List1
-	end
-	
-	local v1 = getListButtons(CountryCodeList)
+	end)(CountryCodeList)
 	local CountCountryCodeList = #CountryCodeList
 	
 	return if DropdownVisible then ReactModule.createElement(ImageSetLabel, {

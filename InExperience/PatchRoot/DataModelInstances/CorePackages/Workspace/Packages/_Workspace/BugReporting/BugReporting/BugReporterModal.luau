@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
-
-local Parent = script:FindFirstAncestor("BugReporting").Parent
+﻿local Parent = script:FindFirstAncestor("BugReporting").Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.AppCommonLib)
 local UIBloxModule = require(Parent.UIBlox)
@@ -22,7 +19,7 @@ return function(p1)
 	local LocalizedDeviceSummary = p1.localizedDeviceSummary
 	local ScreenSize = p1.screenSize
 	local DesignTokens = p1.designTokens
-	local Data = {
+	local config = {
 		modalTitleHeight = DesignTokens.Size.Size_1200,
 		modalPadding = DesignTokens.Size.Size_1200,
 		modalButtonHeight = DesignTokens.Size.Size_900,
@@ -42,8 +39,8 @@ return function(p1)
 	local Y: number = p1.onScreenKeyboardSize.Y
 	local IsYAbove = Y > 0
 	local NewBottomInset = -Y + p1.bottomInset
-	local YDelta = ScreenSize.Y - Y - Data.modalTitleHeight - Data.modalPadding * 2 - Data.modalButtonHeight - (if IsYAbove then 0 else Data.modalPadding)
-	local NewScreenShotHeight = Data.screenShotHeight + Data.contentPadding * 2 + Data.labelPadding
+	local YDelta = ScreenSize.Y - Y - config.modalTitleHeight - config.modalPadding * 2 - config.modalButtonHeight - (if IsYAbove then 0 else config.modalPadding)
+	local NewScreenShotHeight = config.screenShotHeight + config.contentPadding * 2 + config.labelPadding
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), IsYAbove (copy), NewScreenShotHeight (copy)
@@ -80,7 +77,7 @@ return function(p1)
 	}, {
 		Content = ReactModule.createElement(VerticalScrollView, {
 			useAutomaticCanvasSize = true,
-			size = UDim2.new(1, 0, 0, (math.min(ScrollContentHeight + 2 * Data.contentPadding, YDelta))),
+			size = UDim2.new(1, 0, 0, (math.min(ScrollContentHeight + 2 * config.contentPadding, YDelta))),
 			canvasSizeY = UDim.new(),
 			elasticBehavior = Enum.ElasticBehavior.Never,
 			scrollingFrameRef = UseRefResult
@@ -89,14 +86,14 @@ return function(p1)
 				FillDirection = Enum.FillDirection.Vertical,
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				HorizontalAlignment = Enum.HorizontalAlignment.Left,
-				Padding = UDim.new(0, Data.contentPadding),
+				Padding = UDim.new(0, config.contentPadding),
 				[ReactModule.Change.AbsoluteContentSize] = OnListLayoutSizeChange
 			}),
 			ContentPadding = ReactModule.createElement("UIPadding", {
-				PaddingTop = UDim.new(0, Data.contentPadding),
-				PaddingBottom = UDim.new(0, Data.contentPadding),
-				PaddingLeft = UDim.new(0, Data.contentPadding),
-				PaddingRight = UDim.new(0, Data.contentPadding)
+				PaddingTop = UDim.new(0, config.contentPadding),
+				PaddingBottom = UDim.new(0, config.contentPadding),
+				PaddingLeft = UDim.new(0, config.contentPadding),
+				PaddingRight = UDim.new(0, config.contentPadding)
 			}),
 			ScreenshotContainer = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
@@ -105,7 +102,7 @@ return function(p1)
 				Size = UDim2.new(1, 0, 0, 0)
 			}, {
 				UIListLayout = ReactModule.createElement("UIListLayout", {
-					Padding = UDim.new(0, Data.labelPadding),
+					Padding = UDim.new(0, config.labelPadding),
 					FillDirection = Enum.FillDirection.Horizontal,
 					SortOrder = Enum.SortOrder.LayoutOrder,
 					HorizontalAlignment = Enum.HorizontalAlignment.Left,
@@ -116,7 +113,7 @@ return function(p1)
 					BackgroundTransparency = 0,
 					LayoutOrder = 1,
 					BackgroundColor3 = if FFlagBugReporterInExpShowBeforeScreenshotModule then DesignTokens.Color.Surface.Surface_200.Color3 else nil,
-					Size = UDim2.new(1, 0, 0, Data.screenShotHeight),
+					Size = UDim2.new(1, 0, 0, config.screenShotHeight),
 					Image = ScreenshotContentId,
 					ScaleType = Enum.ScaleType.Tile,
 					SizeConstraint = Enum.SizeConstraint.RelativeYY
@@ -156,7 +153,7 @@ return function(p1)
 					FillDirection = Enum.FillDirection.Vertical,
 					SortOrder = Enum.SortOrder.LayoutOrder,
 					HorizontalAlignment = Enum.HorizontalAlignment.Left,
-					Padding = UDim.new(0, Data.labelPadding)
+					Padding = UDim.new(0, config.labelPadding)
 				}),
 				CommmentLabel = ReactModule.createElement("TextLabel", {
 					BackgroundTransparency = 1,

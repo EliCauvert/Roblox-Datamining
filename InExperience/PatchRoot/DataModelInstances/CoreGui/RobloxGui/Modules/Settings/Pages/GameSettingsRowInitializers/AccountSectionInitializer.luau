@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Settings = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Settings
+﻿local Settings = game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.Settings
 local UtilityModule = require(Settings.Utility)
 local ThemeModule = require(Settings.Theme)
 local OnAccountManagementButtonActivatedModule = require(Settings.onAccountManagementButtonActivated)

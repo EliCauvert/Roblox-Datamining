@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -23,7 +20,7 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local _ = require(Foundation.Providers.ScreenRegion.ScreenRegion)
 local ScreenRegionKindModule = require(Foundation.Providers.ScreenRegion.ScreenRegionKind)
 local UseRegionEntryModule = require(Foundation.Providers.ScreenRegion.useRegionEntry)
-local Config = { testId = "--foundation-floating-element" }
+local config = { testId = "--foundation-floating-element" }
 
 local function FloatingContent(p1)
 	-- upvalues: DashModule (copy), UseTokensModule (copy), UseOverlayModule (copy), UseElevationModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), UseStableContainerModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ElevationOwnerScope (copy), ReactRobloxModule (copy)
@@ -44,52 +41,51 @@ local function FloatingContent(p1)
 		Transition = ReactModule.createElement(ViewModule, {
 			ZIndex = UseElevationModuleResult.zIndex,
 			AnchorPoint = Vector2.new(0.5, 1),
-			Position = AssignResult.progress:map(function(A: number): UDim2
+			Position = AssignResult.progress:map(function(p2: number): UDim2
 				-- upvalues: SizeDelta (copy), UseTokensModuleResult (copy)
-				return UDim2.new(0.5, 0, 1, SizeDelta + (1 - A) * UseTokensModuleResult.Size.Size_800)
+				return UDim2.new(0.5, 0, 1, SizeDelta + (1 - p2) * UseTokensModuleResult.Size.Size_800)
 			end),
 			Size = UseBindingResult:map(function(p2): UDim2
 				-- upvalues: SizeDelta (copy), Size800 (copy)
 				return UDim2.new(1, SizeDelta * 2, 0, p2 + Size800 * 2)
 			end),
 			sizeConstraint = {
-				MaxSize = Vector2.new(UseScaledValueModuleResult + Size800 * 2, math.huge)
+				MaxSize = Vector2.new(UseScaledValueModuleResult + Size800 * 2, 1e999)
 			},
-			GroupTransparency = if AssignResult.isAnimating then AssignResult.progress:map(function(A: number): number
-				return 1 - A
+			GroupTransparency = if AssignResult.isAnimating then AssignResult.progress:map(function(p2: number): number
+				return 1 - p2
 			end) else nil,
 			ref = UseStableContainerModuleResult2,
 			testId = `{AssignResult.testId}--transition`
 		})
 	})
-	local Element1 = ReactModule.createElement(ViewModule, {
-		tag = "col align-x-center size-full",
-		padding = UDim.new(0, Size800)
-	}, {
-		Content = ReactModule.createElement(ViewModule, DashModule.assign(WithCommonPropsModule(AssignResult, {
-			tag = "col align-x-center size-full-0 auto-y",
-			ref = AssignResult.forwardRef
-		}), {
-			onAbsoluteSizeChanged = function(Frame: Frame)
-				-- upvalues: UseBindingResult2 (copy), AssignResult (copy)
-				UseBindingResult2(Frame.AbsoluteSize.Y)
-				
-				if AssignResult.onAbsoluteSizeChanged then
-					AssignResult.onAbsoluteSizeChanged(Frame)
-				end
-			end
-		}), ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, AssignResult.children))
-	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Overlay = if UseOverlayModuleResult == nil then Element else ReactRobloxModule.createPortal(Element, UseOverlayModuleResult),
-		StableContent = ReactRobloxModule.createPortal(Element1, UseStableContainerModuleResult)
+		StableContent = ReactRobloxModule.createPortal(ReactModule.createElement(ViewModule, {
+			tag = "col align-x-center size-full",
+			padding = UDim.new(0, Size800)
+		}, {
+			Content = ReactModule.createElement(ViewModule, DashModule.assign(WithCommonPropsModule(AssignResult, {
+				tag = "col align-x-center size-full-0 auto-y",
+				ref = AssignResult.forwardRef
+			}), {
+				onAbsoluteSizeChanged = function(Frame: Frame)
+					-- upvalues: UseBindingResult2 (copy), AssignResult (copy)
+					UseBindingResult2(Frame.AbsoluteSize.Y)
+					
+					if AssignResult.onAbsoluteSizeChanged then
+						AssignResult.onAbsoluteSizeChanged(Frame)
+					end
+				end
+			}), ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, AssignResult.children))
+		}), UseStableContainerModuleResult)
 	})
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, ForwardRef)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), ReactModule (copy), UseRegionEntryModule (copy), ScreenRegionKindModule (copy), UseOverlayTransitionModule (copy), UsePreviousFunction (copy), FloatingContent (copy), DashModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseRegionEntryModule (copy), ScreenRegionKindModule (copy), UseOverlayTransitionModule (copy), UsePreviousFunction (copy), FloatingContent (copy), DashModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local Queue = WithDefaultsModuleResult.queue
 	local UseRegionEntryModuleResult = UseRegionEntryModule(if Queue then Queue.region else nil, {
@@ -124,13 +120,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, ForwardRef)
 		UseStateResult2(UseOverlayTransitionModuleResult.isMounted)
 	end, { UseOverlayTransitionModuleResult.isMounted })
 	
-	if UseOverlayTransitionModuleResult.isMounted then
-		return ReactModule.createElement(FloatingContent, DashModule.assign({}, WithDefaultsModuleResult, {
-			progress = UseOverlayTransitionModuleResult.progress,
-			isAnimating = UseOverlayTransitionModuleResult.isAnimating,
-			forwardRef = ForwardRef
-		}))
-	else
-		return nil
-	end
+	return if UseOverlayTransitionModuleResult.isMounted then ReactModule.createElement(FloatingContent, DashModule.assign({}, WithDefaultsModuleResult, {
+		progress = UseOverlayTransitionModuleResult.progress,
+		isAnimating = UseOverlayTransitionModuleResult.isAnimating,
+		forwardRef = ForwardRef
+	})) else nil
 end))

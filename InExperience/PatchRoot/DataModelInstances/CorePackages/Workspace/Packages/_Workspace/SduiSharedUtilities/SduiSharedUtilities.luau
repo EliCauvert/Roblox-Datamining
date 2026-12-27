@@ -1,13 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local SduiResponseType = require(script.SduiIntegrationTypes).SduiResponseType
-local SduiRequestConcurrencyPolicy = require(script.SduiIntegrationTypes).SduiRequestConcurrencyPolicy
-local _ = require(script.SduiIntegrationTypes)
+﻿local _ = require(script.SduiIntegrationTypes)
 local Parent = script.Parent
 local _ = require(Parent.SduiCoreSystem)
 local FFlagHomePageRefetchOnDataHydrationAccountReset = require(Parent.SharedFlags).FFlagHomePageRefetchOnDataHydrationAccountReset
-local FFlagSduiApiStoreUpdateInputData = require(Parent.SharedFlags).FFlagSduiApiStoreUpdateInputData
 local FFlagSduiPreloadImageClientHint = require(Parent.SharedFlags).FFlagSduiPreloadImageClientHint
 
 return {
@@ -41,7 +35,7 @@ return {
 	end,
 	createSduiApiStore = require(script.createSduiApiStore),
 	getSduiApiStore = require(script.getSduiApiStore),
-	SduiInputDataUpdates = if FFlagSduiApiStoreUpdateInputData then require(script.SduiInputDataUpdates) else nil,
+	SduiInputDataUpdates = if require(Parent.SharedFlags).FFlagSduiApiStoreUpdateInputData then require(script.SduiInputDataUpdates) else nil,
 	useDataHydrationAccountGeneration = if FFlagHomePageRefetchOnDataHydrationAccountReset then require(script.hooks.useDataHydrationAccountGeneration) else nil,
 	fetchSduiTemplates = function(p1, p2)
 		return require(script.fetchSduiTemplates)(p1, p2)
@@ -84,9 +78,9 @@ return {
 	UiStatus = require(script.SduiIntegrationTypes).UiStatus,
 	SduiProtobufResponseHelpers = require(script.SduiProtobufResponseHelpers),
 	SduiPageAnalytics = require(script.SduiPageAnalytics),
-	SduiRequestConcurrencyPolicy = SduiRequestConcurrencyPolicy,
+	SduiRequestConcurrencyPolicy = require(script.SduiIntegrationTypes).SduiRequestConcurrencyPolicy,
 	SduiRetryPolicy = require(script.SduiRetryPolicy),
-	SduiResponseType = SduiResponseType,
+	SduiResponseType = require(script.SduiIntegrationTypes).SduiResponseType,
 	SduiApiStorePostConfigContentType = require(script.SduiApiStorePostConfig).SduiApiStorePostConfigContentType,
 	SduiOverlayEntryPoint = require(script.SduiOverlayEntryPoint),
 	getSduiClientPageScope = require(Parent.SduiCoreSystem).getSduiClientPageScope,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local _ = require(Parent.Chrome)
 local _ = require(Parent.Signals)
 local CreateLazyComponentFunction = require(Parent.RoactUtils).Components.createLazyComponent
@@ -35,11 +32,7 @@ return {
 	end,
 	getHasRoomForPeoplePage = function(p1, p2)
 		-- upvalues: FlagsModule (copy)
-		if FlagsModule.FFlagKeepSideSheetOpenBesideMenu then
-			return require(script.Utils.getHasRoomForPeoplePage)(p1, p2)
-		else
-			return require(script.Utils.getHasRoomForPeoplePage)()
-		end
+		return if FlagsModule.FFlagKeepSideSheetOpenBesideMenu then require(script.Utils.getHasRoomForPeoplePage)(p1, p2) else require(script.Utils.getHasRoomForPeoplePage)()
 	end,
 	getIsPeoplePageOpen = function(p1)
 		return require(script.Utils.getIsPeoplePageOpen)(p1)
@@ -79,19 +72,11 @@ return {
 	end,
 	getAreaBesideSideSheet = function(p1, p2, p3)
 		-- upvalues: FlagsModule (copy)
-		if FlagsModule.FFlagKeepSideSheetOpenBesideMenu then
-			return require(script.Utils.sideSheetBesideMenuPolicy).getAreaBesideSideSheet(p1, p2, p3)
-		else
-			return require(script.Utils.sideSheetBesideMenuPolicy).getAreaBesideSideSheet(p1, p2)
-		end
+		return if FlagsModule.FFlagKeepSideSheetOpenBesideMenu then require(script.Utils.sideSheetBesideMenuPolicy).getAreaBesideSideSheet(p1, p2, p3) else require(script.Utils.sideSheetBesideMenuPolicy).getAreaBesideSideSheet(p1, p2)
 	end,
 	getBesideSideSheetWindowArea = function(p1)
 		-- upvalues: FlagsModule (copy)
-		if FlagsModule.FFlagKeepSideSheetOpenBesideMenu then
-			return require(script.Utils.sideSheetBesideMenuPolicy).getBesideSideSheetWindowArea(p1)
-		else
-			return require(script.Utils.sideSheetBesideMenuPolicy).getBesideSideSheetWindowArea()
-		end
+		return if FlagsModule.FFlagKeepSideSheetOpenBesideMenu then require(script.Utils.sideSheetBesideMenuPolicy).getBesideSideSheetWindowArea(p1) else require(script.Utils.sideSheetBesideMenuPolicy).getBesideSideSheetWindowArea()
 	end,
 	getClaimedWindowAreaBesideSideSheet = function(p1, p2)
 		-- upvalues: Parent (copy)

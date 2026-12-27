@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceProfilePictureEditor").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local AvatarExperienceUIKitModule = require(Parent.AvatarExperienceUIKit)
@@ -14,10 +11,6 @@ local VirtualizedFeed = AvatarExperienceUIKitModule.FeedComponents.VirtualizedFe
 
 return function(Frame)
 	-- upvalues: ReactModule (copy), View (copy), AssetPickerTileModule (copy), Loading (copy), IconSize (copy), AssetPickerErrorBodyModule (copy), VirtualizedFeed (copy)
-	local Element = (if Frame.isLoadingMore then ReactModule.createElement(View, { tag = "align-x-center size-full-0 auto-y padding-large" }, {
-		Loading = ReactModule.createElement(Loading, { size = IconSize.Medium })
-	}) elseif Frame.hasLoadMoreError then ReactModule.createElement(AssetPickerErrorBodyModule, { onRetry = Frame.onRetryLoadMore }) else nil) or Frame.listFooterComponent
-	
 	return ReactModule.createElement(VirtualizedFeed, {
 		onEndReachedThreshold = 0.5,
 		shouldWrapFooter = false,
@@ -59,7 +52,9 @@ return function(Frame)
 		onContainerWidthChanged = Frame.onContainerWidthChanged,
 		onEndReached = Frame.onEndReached,
 		ListHeaderComponent = Frame.listHeaderComponent,
-		ListFooterComponent = Element,
+		ListFooterComponent = (if Frame.isLoadingMore then ReactModule.createElement(View, { tag = "align-x-center size-full-0 auto-y padding-large" }, {
+			Loading = ReactModule.createElement(Loading, { size = IconSize.Medium })
+		}) elseif Frame.hasLoadMoreError then ReactModule.createElement(AssetPickerErrorBodyModule, { onRetry = Frame.onRetryLoadMore }) else nil) or Frame.listFooterComponent,
 		LayoutOrder = Frame.LayoutOrder,
 		Size = UDim2.fromScale(1, 1)
 	})

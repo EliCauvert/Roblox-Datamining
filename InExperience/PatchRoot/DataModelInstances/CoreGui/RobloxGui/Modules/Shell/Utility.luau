@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.4ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
 local TextService = game:GetService("TextService")
 local Players = game:GetService("Players")
@@ -12,29 +9,23 @@ pcall(function()
 	-- upvalues: PlatformService (ref)
 	PlatformService = game:GetService("PlatformService")
 end)
-local Module = {
+local UtilityModule = {
 	IsFinite = function(X): boolean
-		return X == X and (X ~= math.huge and X ~= -math.huge)
+		return X == X and (X ~= 1e999 and X ~= -1e999)
 	end
 }
 
-function Module.FindAncestorOfType(Parent, ClassName)
-	-- upvalues: Module (copy)
+function UtilityModule.FindAncestorOfType(Parent, ClassName)
+	-- upvalues: UtilityModule (copy)
 	local Parent1 = Parent and Parent.Parent
 	
-	if not Parent1 then
-		return nil
-	elseif Parent1:IsA(ClassName) then
-		return Parent1
-	else
-		return Module.FindAncestorOfType(Parent1, ClassName)
-	end
+	return if Parent1 then if Parent1:IsA(ClassName) then Parent1 else UtilityModule.FindAncestorOfType(Parent1, ClassName) else nil
 end
 
-function Module.CalculateRelativeDimensions(p1, p2, Vector, _): UDim2
-	-- upvalues: GuiService (copy), Module (copy)
+function UtilityModule.CalculateRelativeDimensions(p1, p2, Vector, _): UDim2
+	-- upvalues: GuiService (copy), UtilityModule (copy)
 	local ScreenResolution = GuiService:GetScreenResolution()
-	local SurfaceGui = Module.FindAncestorOfType(p1, "SurfaceGui")
+	local SurfaceGui = UtilityModule.FindAncestorOfType(p1, "SurfaceGui")
 	
 	if SurfaceGui then
 		ScreenResolution = SurfaceGui.CanvasSize
@@ -48,7 +39,7 @@ function Module.CalculateRelativeDimensions(p1, p2, Vector, _): UDim2
 		if Parent then
 			local Vector1 = 1 / (Parent.AbsoluteSize / ScreenResolution)
 			
-			if Module.IsFinite(Vector1.x) and Module.IsFinite(Vector1.y) then
+			if UtilityModule.IsFinite(Vector1.x) and UtilityModule.IsFinite(Vector1.y) then
 				return UDim2.new(Vector1.x * ScaledX.x, 0, Vector1.y * ScaledX.y, 0)
 			end
 		end
@@ -56,7 +47,7 @@ function Module.CalculateRelativeDimensions(p1, p2, Vector, _): UDim2
 	return UDim2.new(ScaledX.x, 0, ScaledX.y, 0)
 end
 
-Module.Enum = {
+UtilityModule.Enum = {
 	Anchor = {
 		TopLeft = 1,
 		TopMiddle = 2,
@@ -70,201 +61,222 @@ Module.Enum = {
 	}
 }
 
-function Module.CalculateFit(Frame, p1): UDim2
+function UtilityModule.CalculateFit(Frame, p1): UDim2
 	local AbsoluteSizeRatio = Frame.AbsoluteSize / p1
 	local ScaledSmallest = p1 * math.min(AbsoluteSizeRatio.X, AbsoluteSizeRatio.Y)
 	
 	return UDim2.new(0, ScaledSmallest.X, 0, ScaledSmallest.Y)
 end
 
-function Module.CalculateFill(Frame, p1): UDim2
+function UtilityModule.CalculateFill(Frame, p1): UDim2
 	local AbsoluteSizeRatio = Frame.AbsoluteSize / p1
 	local ScaledLargest = p1 * math.max(AbsoluteSizeRatio.X, AbsoluteSizeRatio.Y)
 	
 	return UDim2.new(0, ScaledLargest.X, 0, ScaledLargest.Y)
 end
 
-local T = {}
+local t = {}
 
-local function getActiveTween(p1, p2) --[[ Line: 95 | Recovered 5 calls inlined by the compiler ]]
-	-- upvalues: T (copy)
-	return T[p1] and T[p1][p2]
+local function _(p1, p2)
+	-- upvalues: t (copy)
+	return t[p1] and t[p1][p2]
 end
 
-local function setActiveTween(Key, p1, p2) --[[ Line: 99 | Recovered 4 calls inlined by the compiler ]]
-	-- upvalues: T (copy)
-	if not T[Key] then
-		T[Key] = {}
+local _ = function(Key, p1, p2)
+	-- upvalues: t (copy)
+	if not t[Key] then
+		t[Key] = {}
 	end
-	T[Key][p1] = p2
+	t[Key][p1] = p2
 end
 
-function Module.Linear(p1, p2, p3, p4)
+function UtilityModule.Linear(p1, p2, p3, p4)
 	return if p4 <= p1 then p2 + p3 else p3 * p1 / p4 + p2
 end
 
-function Module.EaseOutQuad(p1, p2, p3, p4)
+function UtilityModule.EaseOutQuad(p1, p2, p3, p4)
 	if p4 <= p1 then
 		return p2 + p3
 	else
-		local A = p1 / p4
+		local v1 = p1 / p4
 		
-		return -p3 * A * (A - 2) + p2
+		return -p3 * v1 * (v1 - 2) + p2
 	end
 end
 
-function Module.EaseInOutQuad(p1, p2: number, p3: number, p4: number): number
+function UtilityModule.EaseInOutQuad(p1, p2: number, p3: number, p4: number): number
 	if p4 <= p1 then
 		return p2 + p3
 	end
-	local A = p1 / (p4 / 2)
+	local v1 = p1 / (p4 / 2)
 	
-	if A < 1 then
-		return p3 / 2 * A * A + p2
+	if v1 < 1 then
+		return p3 / 2 * v1 * v1 + p2
 	else
-		local B = A - 1
+		local v2 = v1 - 1
 		
-		return -p3 / 2 * (B * (B - 2) - 1) + p2
+		return -p3 / 2 * (v2 * (v2 - 2) - 1) + p2
 	end
 end
 
-function Module.SCurveUDim2(p1, p2, Vector, p3)
+function UtilityModule.SCurveUDim2(p1, p2, Vector, p3)
 	if p3 <= p1 then
 		return p2 + Vector
 	end
-	local A = p1 / p3
+	local v1 = p1 / p3
 	
-	if A < 0 then
-		A = 0
+	if v1 < 0 then
+		v1 = 0
 	end
-	if A > 1 then
-		A = 1
+	if v1 > 1 then
+		v1 = 1
 	end
-	local B = 3 * A * A - 2 * A * A * A
+	local v2 = 3 * v1 * v1 - 2 * v1 * v1 * v1
 	
-	return UDim2.new(B * Vector.X.Scale, B * Vector.X.Offset, B * Vector.Y.Scale, B * Vector.Y.Offset) + p2
+	return UDim2.new(v2 * Vector.X.Scale, v2 * Vector.X.Offset, v2 * Vector.Y.Scale, v2 * Vector.Y.Offset) + p2
 end
 
-function Module.SCurveVector2(p1, p2, Vector, p3)
+function UtilityModule.SCurveVector2(p1, p2, Vector, p3)
 	if p3 <= p1 then
 		return p2 + Vector
 	end
-	local A = p1 / p3
+	local v1 = p1 / p3
 	
-	if A < 0 then
-		A = 0
+	if v1 < 0 then
+		v1 = 0
 	end
-	if A > 1 then
-		A = 1
+	if v1 > 1 then
+		v1 = 1
 	end
-	local B = 3 * A * A - 2 * A * A * A
+	local v2 = 3 * v1 * v1 - 2 * v1 * v1 * v1
 	
-	return Vector2.new(B * Vector.X, B * Vector.Y) + p2
+	return Vector2.new(v2 * Vector.X, v2 * Vector.Y) + p2
 end
 
-function Module.PropertyTweener(p1, p2, p3, p4, p5, p6, p7, Callback1)
-	-- upvalues: Module (copy), T (copy), RunService (copy), setActiveTween (copy), getActiveTween (copy)
-	local Callback = p6 or Module.Linear
-	local p8 = p7 or false
-	local Data = { StartTime = tick() }
-	Data.EndTime = Data.StartTime + p5
-	Data.Cancelled = false
+function UtilityModule.PropertyTweener(p1, Key, p2, p3, p4, p5, p6, Callback1)
+	-- upvalues: UtilityModule (copy), t (copy), RunService (copy)
+	local Callback = p5 or UtilityModule.Linear
+	local P42 = p6 or false
+	local config = { StartTime = tick() }
+	config.EndTime = config.StartTime + p4
+	config.Cancelled = false
 	local Flag = false
 	local ClampResult = 0
 	
-	local function setValue(p9) --[[ Line: 165 | Recovered 3 calls inlined by the compiler ]]
-		-- upvalues: p1 (copy), p2 (copy)
+	local function _(p7)
+		-- upvalues: p1 (copy), Key (copy)
 		if p1 then
-			p1[p2] = p9
+			p1[Key] = p7
 		end
 	end
 	
 	local function finalize()
-		-- upvalues: Callback (ref), p3 (copy), p4 (copy), p1 (copy), p2 (copy), Flag (ref), ClampResult (ref), T (upval), Data (copy), Callback1 (copy), setValue (copy), setActiveTween (upval), getActiveTween (upval)
-		local CallbackResult = Callback(1, p3, p4 - p3, 1)
-		setValue(CallbackResult)
+		-- upvalues: Callback (ref), p2 (copy), p3 (copy), p1 (copy), Key (copy), Flag (ref), ClampResult (ref), t (upval), config (copy), Callback1 (copy)
+		local CallbackResult = Callback(1, p2, p3 - p2, 1)
+		
+		if p1 then
+			p1[Key] = CallbackResult
+		end
 		Flag = true
 		ClampResult = 1
 		
-		if getActiveTween(p2, p1) == Data then
-			setActiveTween(p2, p1, nil)
+		if (t[Key] and t[Key][p1]) == config then
+			if not t[Key] then
+				t[Key] = {}
+			end
+			t[Key][p1] = nil
 		end
 		if Callback1 then
 			Callback1()
 		end
 	end
 	
-	if p8 or (not T[p2] or not T[p2][p1]) then
-		if getActiveTween(p2, p1) then
-			getActiveTween(p2, p1):Cancel()
+	if P42 or (not t[Key] or not t[Key][p1]) then
+		if t[Key] and t[Key][p1] then
+			(t[Key] and t[Key][p1]):Cancel()
 		end
-		setActiveTween(p2, p1, Data)
-		local CallbackResult = Callback(0, p3, p4 - p3, p5)
-		setValue(CallbackResult)
+		if not t[Key] then
+			t[Key] = {}
+		end
+		t[Key][p1] = config
+		local CallbackResult = Callback(0, p2, p3 - p2, p4)
+		
+		if p1 then
+			p1[Key] = CallbackResult
+		end
 		spawn(function()
-			-- upvalues: Data (copy), p1 (copy), Callback (ref), p3 (copy), p4 (copy), p5 (copy), p2 (copy), ClampResult (ref), Module (upval), RunService (upval), finalize (copy), T (upval), setValue (copy), setActiveTween (upval), getActiveTween (upval)
+			-- upvalues: config (copy), p1 (copy), Callback (ref), p2 (copy), p3 (copy), p4 (copy), Key (copy), ClampResult (ref), UtilityModule (upval), RunService (upval), finalize (copy), t (upval)
 			local CurrentTime = tick()
-			while CurrentTime < Data.EndTime and (p1 and not Data.Cancelled) do
-				local CallbackResult = Callback(CurrentTime - Data.StartTime, p3, p4 - p3, p5)
-				setValue(CallbackResult)
-				ClampResult = Module.Clamp(0, 1, (CurrentTime - Data.StartTime) / p5)
+			while CurrentTime < config.EndTime and (p1 and not config.Cancelled) do
+				local CallbackResult = Callback(CurrentTime - config.StartTime, p2, p3 - p2, p4)
+				
+				if p1 then
+					p1[Key] = CallbackResult
+				end
+				ClampResult = UtilityModule.Clamp(0, 1, (CurrentTime - config.StartTime) / p4)
 				RunService.RenderStepped:wait()
 				CurrentTime = tick()
 			end
-			if Data.Cancelled == false and p1 then
+			if config.Cancelled == false and p1 then
 				finalize()
 			end
-			if getActiveTween(p2, p1) == Data then
-				setActiveTween(p2, p1, nil)
+			if (t[Key] and t[Key][p1]) == config then
+				if not t[Key] then
+					t[Key] = {}
+				end
+				t[Key][p1] = nil
 			end
 		end)
 	else
 		Flag = true
 	end
-	function Data:GetFinal()
-		-- upvalues: p4 (copy)
-		return p4
+	function config:GetFinal()
+		-- upvalues: p3 (copy)
+		return p3
 	end
 	
-	function Data:GetPercentComplete()
+	function config:GetPercentComplete()
 		-- upvalues: ClampResult (ref)
 		return ClampResult
 	end
 	
-	function Data:IsFinished()
+	function config:IsFinished()
 		-- upvalues: Flag (ref)
 		return Flag
 	end
 	
-	function Data.Finish(p9)
+	function config.Finish(p7)
 		-- upvalues: Flag (ref), finalize (copy)
 		if not Flag then
-			p9:Cancel()
+			p7:Cancel()
 			finalize()
 		end
 	end
 	
-	function Data:Cancel()
-		-- upvalues: Data (copy), Flag (ref), p2 (copy), p1 (copy), T (upval), setActiveTween (upval), getActiveTween (upval)
-		Data.Cancelled = true
+	function config:Cancel()
+		-- upvalues: config (copy), Flag (ref), Key (copy), p1 (copy), t (upval)
+		config.Cancelled = true
 		Flag = true
 		
-		if getActiveTween(p2, p1) == Data then
-			setActiveTween(p2, p1, nil)
+		if (t[Key] and t[Key][p1]) == config then
+			if not t[Key] then
+				t[Key] = {}
+			end
+			t[Key][p1] = nil
 		end
 	end
 	
-	return Data
+	return config
 end
 
-function Module.CancelTweens(List)
-	for i, Value in pairs(List) do
-		Value:Finish()
+function UtilityModule.CancelTweens(List)
+	for i, value in pairs(List) do
+		value:Finish()
 		List[i] = nil
 	end
 end
 
-function Module.Signal()
+function UtilityModule.Signal()
 	local BindableEvent = Instance.new("BindableEvent")
 	local List = nil
 	local Selected = nil
@@ -296,64 +308,66 @@ function Module.Signal()
 	}
 end
 
-function Module.DisconnectEvent(p9)
-	if p9 then
-		p9:disconnect()
+function UtilityModule.DisconnectEvent(p7)
+	if p7 then
+		p7:disconnect()
 	end
 	return nil
 end
 
-function Module.DisconnectEvents(List)
+function UtilityModule.DisconnectEvents(List)
 	if List and type(List) == "table" then
-		for _, Value in pairs(List) do
-			Value:disconnect()
+		for _, value in pairs(List) do
+			value:disconnect()
 		end
 	end
 end
 
-function Module.Clamp(X: number, X1: number, X2: number): number
+function UtilityModule.Clamp(X: number, X1: number, X2: number): number
 	return (math.max(X, (math.min(X1, X2))))
 end
 
-function Module.ClampVector2(Vector, Vector1, Vector3): Vector2
-	-- upvalues: Module (copy)
-	return Vector2.new(Module.Clamp(Vector.x, Vector1.x, Vector3.x), Module.Clamp(Vector.y, Vector1.y, Vector3.y))
+function UtilityModule.ClampVector2(Vector, Vector1, Vector3): Vector2
+	-- upvalues: UtilityModule (copy)
+	return Vector2.new(UtilityModule.Clamp(Vector.x, Vector1.x, Vector3.x), UtilityModule.Clamp(Vector.y, Vector1.y, Vector3.y))
 end
 
-function Module.TweenPositionOrSet(Object, ...)
+function UtilityModule.TweenPositionOrSet(Object, ...)
 	if Object:IsDescendantOf(game) then
 		Object:TweenPositionInternal(...)
+		
+		return
 	else
 		Object.Position = select(1, ...)
 	end
 end
 
-function Module.ClampCanvasPosition(ScrollFrame, Vector): Vector2
-	-- upvalues: Module (copy)
+function UtilityModule.ClampCanvasPosition(ScrollFrame, Vector): Vector2
+	-- upvalues: UtilityModule (copy)
 	local AbsoluteSize = ScrollFrame.Parent and ScrollFrame.Parent.AbsoluteSize or Vector2.new(0, 0)
 	local _Vector2 = Vector2.new(ScrollFrame.CanvasSize.X.Scale * AbsoluteSize.X + ScrollFrame.CanvasSize.X.Offset, ScrollFrame.CanvasSize.Y.Scale * AbsoluteSize.Y + ScrollFrame.CanvasSize.Y.Offset)
 	
-	return Vector2.new(Module.Clamp(0, _Vector2.X - ScrollFrame.AbsoluteWindowSize.X, Vector.X), (Module.Clamp(0, _Vector2.Y - ScrollFrame.AbsoluteWindowSize.Y, Vector.Y)))
+	return Vector2.new(UtilityModule.Clamp(0, _Vector2.X - ScrollFrame.AbsoluteWindowSize.X, Vector.X), (UtilityModule.Clamp(0, _Vector2.Y - ScrollFrame.AbsoluteWindowSize.Y, Vector.Y)))
 end
 
-function Module.Round(p9, p10)
-	local p11 = p10 or 1
+function UtilityModule.Round(p7, p8)
+	local P65 = p8 or 1
 	
-	return math.floor((p9 + p11 / 2) / p11) * p11
+	return math.floor((p7 + P65 / 2) / P65) * P65
 end
 
-function Module.ChompString(p9)
-	return tostring(p9):gsub("^%s+", ""):gsub("%s+$", "")
+function UtilityModule.ChompString(p7)
+	return tostring(p7):gsub("^%s+", ""):gsub("%s+$", "")
 end
 
-function Module.SpaceNormalizeString(p9)
-	return tostring(p9):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+function UtilityModule.SpaceNormalizeString(p7)
+	return tostring(p7):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
 end
 
 local function getDelimiterByLocale()
 	-- upvalues: LocalizationService (copy)
 	local Lowered = LocalizationService.RobloxLocaleId:lower()
-	local Map = {
+	local config = {
 		["en-us"] = ",",
 		["zh-hk"] = "",
 		["zh-tw"] = "",
@@ -373,14 +387,13 @@ local function getDelimiterByLocale()
 		["sv-se"] = " "
 	}
 	
-	return if Map[Lowered] then Map[Lowered] else ","
+	return if config[Lowered] then config[Lowered] else ","
 end
 
-function Module.FormatNumberString(p9): string
-	-- upvalues: getDelimiterByLocale (copy), Module (copy)
-	local DelimiterByLocale = getDelimiterByLocale()
-	local ChompStringResult: string = Module.ChompString(p9)
-	local Formatted = string.format("%%1%s%%2", DelimiterByLocale)
+function UtilityModule.FormatNumberString(p7): string
+	-- upvalues: getDelimiterByLocale (copy), UtilityModule (copy)
+	local ChompStringResult: string = UtilityModule.ChompString(p7)
+	local Formatted = string.format("%%1%s%%2", (getDelimiterByLocale()))
 	repeat
 		local Replaced2
 		ChompStringResult, Replaced2 = string.gsub(ChompStringResult, "^(-?%d+)(%d%d%d)", Formatted)
@@ -388,85 +401,85 @@ function Module.FormatNumberString(p9): string
 	return ChompStringResult
 end
 
-function Module.PrettyPrint(List): string
-	-- upvalues: Module (copy)
+function UtilityModule.PrettyPrint(List): string
+	-- upvalues: UtilityModule (copy)
 	if type(List) ~= "table" then
 		return if type(List) == "string" then "'" .. List .. "'" else tostring(List)
 	end
-	local Str = "{"
+	local v1 = "{"
 	
-	for i, Value in pairs(List) do
-		local Text: string = Str == "{" and Str or Str .. ", "
+	for i, value in pairs(List) do
+		local V54: string = v1 == "{" and v1 or v1 .. ", "
 		
 		if type(i) == "string" then
-			Text ..= i .. " = "
+			V54 ..= i .. " = "
 		elseif type(i) ~= "number" then
-			Text ..= "[" .. i .. "] = "
+			V54 ..= "[" .. i .. "] = "
 		end
-		Str = Text .. Module.PrettyPrint(Value)
+		v1 = V54 .. UtilityModule.PrettyPrint(value)
 	end
-	return Str .. "}"
+	return v1 .. "}"
 end
 
-local function SCurveTranform(p9, p10, p11)
-	-- upvalues: Module (copy)
-	local p12 = p10 or 0.35
-	local p13 = p11 or 0.8
-	local ClampResult: number = Module.Clamp(-1, 1, p9)
+local _ = function(p7, p8, p9)
+	-- upvalues: UtilityModule (copy)
+	local P71 = p8 or 0.35
+	local P72 = p9 or 0.8
+	local ClampResult: number = UtilityModule.Clamp(-1, 1, p7)
 	
-	return if ClampResult >= 0 then p12 * ClampResult / (p12 - ClampResult + 1) else -(p13 * -ClampResult / (p13 + ClampResult + 1))
+	return if ClampResult >= 0 then P71 * ClampResult / (P71 - ClampResult + 1) else -(P72 * -ClampResult / (P72 + ClampResult + 1))
 end
 
-local function toSCurveSpace(Value: number, p9): number --[[ Line: 425 | Recovered 2 calls inlined by the compiler ]]
-	local p10 = p9 or 0.1
+local _ = function(Value: number, p7): number
+	local P73 = p7 or 0.1
 	
-	return (1 + p10) * (math.abs(Value) * 2 - 1) - p10
+	return (1 + P73) * (math.abs(Value) * 2 - 1) - P73
 end
 
-local function fromSCurveSpace(A: number): number --[[ Line: 430 | Recovered 2 calls inlined by the compiler ]]
-	return A / 2 + 0.5
+local _ = function(p7: number): number
+	return p7 / 2 + 0.5
 end
 
-function Module.GamepadLinearToCurve(Vector, p9, _, _): Vector2
-	-- upvalues: Module (copy), toSCurveSpace (copy), fromSCurveSpace (copy)
+function UtilityModule.GamepadLinearToCurve(Vector, p7, _, _): Vector2
+	-- upvalues: UtilityModule (copy)
 	local X: number = Vector.x
-	local SCurveSpace: number = toSCurveSpace(math.abs(X), p9)
-	local A = 0.35
-	local B = 0.8
-	local ClampResult: number = Module.Clamp(-1, 1, SCurveSpace)
+	local P76 = p7 or 0.1
+	local PDelta = (1 + P76) * (math.abs((math.abs(X))) * 2 - 1) - P76
+	local v2 = 0.35
+	local v3 = 0.8
+	local ClampResult: number = UtilityModule.Clamp(-1, 1, PDelta)
 	
-	local function onAxis(Value: number)
-		-- upvalues: p9 (copy), Module (upval), toSCurveSpace (upval), fromSCurveSpace (upval)
-		local SCurveSpace: number = toSCurveSpace(math.abs(Value), p9)
-		local A = 0.35
-		local B = 0.8
-		local ClampResult: number = Module.Clamp(-1, 1, SCurveSpace)
+	return Vector2.new(UtilityModule.Clamp(-1, 1, ((if ClampResult >= 0 then v2 * ClampResult / (v2 - ClampResult + 1) else -(v3 * -ClampResult / (v3 + ClampResult + 1))) / 2 + 0.5) * (if X < 0 then -1 else 1)), (function(Value: number)
+		-- upvalues: p7 (copy), UtilityModule (upval)
+		local P76 = p7 or 0.1
+		local PDelta = (1 + P76) * (math.abs((math.abs(Value))) * 2 - 1) - P76
+		local v4 = 0.35
+		local v5 = 0.8
+		local ClampResult: number = UtilityModule.Clamp(-1, 1, PDelta)
 		
-		return Module.Clamp(-1, 1, fromSCurveSpace(if ClampResult >= 0 then A * ClampResult / (A - ClampResult + 1) else -(B * -ClampResult / (B + ClampResult + 1))) * (if Value < 0 then -1 else 1))
-	end
-	
-	return Vector2.new(Module.Clamp(-1, 1, fromSCurveSpace(if ClampResult >= 0 then A * ClampResult / (A - ClampResult + 1) else -(B * -ClampResult / (B + ClampResult + 1))) * (if X < 0 then -1 else 1)), onAxis(Vector.y))
+		return UtilityModule.Clamp(-1, 1, ((if ClampResult >= 0 then v4 * ClampResult / (v4 - ClampResult + 1) else -(v5 * -ClampResult / (v5 + ClampResult + 1))) / 2 + 0.5) * (if Value < 0 then -1 else 1))
+	end)(Vector.y))
 end
 
-function Module.IsFastFlagEnabled(p9)
+function UtilityModule.IsFastFlagEnabled(p7)
 	local Success, Result = pcall(function()
-		-- upvalues: p9 (copy)
-		return settings():GetFFlag(p9)
+		-- upvalues: p7 (copy)
+		return settings():GetFFlag(p7)
 	end)
 	
 	return Success and Result
 end
 
-function Module.GetFastVariable(p9)
+function UtilityModule.GetFastVariable(p7)
 	local Success, Result = pcall(function()
-		-- upvalues: p9 (copy)
-		return settings():GetFVariable(p9)
+		-- upvalues: p7 (copy)
+		return settings():GetFVariable(p7)
 	end)
 	
 	return Success and Result
 end
 
-local function getLocalPlayer()
+local _ = function()
 	-- upvalues: Players (copy)
 	while Players.LocalPlayer == nil do
 		wait()
@@ -474,30 +487,30 @@ local function getLocalPlayer()
 	return Players.LocalPlayer
 end
 
-function Module.IsFeatureNonZero(p9): boolean
-	-- upvalues: Module (copy)
-	return (tonumber(Module.GetFastVariable(p9)) or 0) ~= 0
+function UtilityModule.IsFeatureNonZero(p7): boolean
+	-- upvalues: UtilityModule (copy)
+	return (tonumber(UtilityModule.GetFastVariable(p7)) or 0) ~= 0
 end
 
-function Module.IsFeatureRolledOut(p9): boolean
-	-- upvalues: Players (copy), Module (copy)
+function UtilityModule.IsFeatureRolledOut(p7): boolean
+	-- upvalues: Players (copy), UtilityModule (copy)
 	while Players.LocalPlayer == nil do
 		wait()
 	end
-	return Players.LocalPlayer.UserId % 100 < (tonumber(Module.GetFastVariable(p9)) or 0)
+	return Players.LocalPlayer.UserId % 100 < (tonumber(UtilityModule.GetFastVariable(p7)) or 0)
 end
 
-function Module.ExponentialRepeat(p10, Callback, p11)
+function UtilityModule.ExponentialRepeat(p8, Callback, p9)
 	local Count = 1
-	local p12 = p11 or 6
-	while Count <= p12 and p10() do
+	local P84 = p9 or 6
+	while Count <= P84 and p8() do
 		if Callback() then break end
 		wait(Count ^ 2)
 		Count += 1
 	end
 end
 
-function Module.SplitString(Text: string, Text1)
+function UtilityModule.SplitString(Text: string, Text1)
 	local List = {}
 	
 	if Text and Text1 then
@@ -531,48 +544,44 @@ local function findAssetsHelper(Object, List, Text)
 	elseif Object:IsA("Shirt") then
 		table.insert(List, Object.ShirtTemplate)
 	end
-	for _, Child in pairs(Object:GetChildren()) do
-		findAssetsHelper(Child, List, Text)
+	for _, child in pairs(Object:GetChildren()) do
+		findAssetsHelper(child, List, Text)
 	end
 end
 
-function Module.FindAssetsInModel(p13, p14)
+function UtilityModule.FindAssetsInModel(p10, p11)
 	-- upvalues: findAssetsHelper (copy)
-	local T = {}
-	findAssetsHelper(p13, T, p14 or "https://assetgame.roblox.com/asset/?id=")
+	local t = {}
+	findAssetsHelper(p10, t, p11 or "https://assetgame.roblox.com/asset/?id=")
 	
-	return T
+	return t
 end
 
-function Module.ConvertFontSizeEnumToInt(p13): string
-	return string.match(p13.Name, "%d+") or 10
+function UtilityModule.ConvertFontSizeEnumToInt(p10): string
+	return string.match(p10.Name, "%d+") or 10
 end
 
-function Module.Upper(Text: string)
+function UtilityModule.Upper(Text: string)
 	-- upvalues: PlatformService (ref)
-	if PlatformService then
-		return PlatformService:Upper(Text)
-	else
-		return string.upper(Text)
-	end
+	return if PlatformService then PlatformService:Upper(Text) else string.upper(Text)
 end
 
-function Module.SetSelectedCoreObject(SelectedCoreObject)
+function UtilityModule.SetSelectedCoreObject(SelectedCoreObject)
 	-- upvalues: GuiService (copy)
 	GuiService.SelectedCoreObject = SelectedCoreObject
 end
 
-function Module.AddSelectionParent(SelectionName, SelectionName1)
+function UtilityModule.AddSelectionParent(SelectionName, SelectionName1)
 	-- upvalues: GuiService (copy)
 	GuiService:AddSelectionParent(SelectionName, SelectionName1)
 end
 
-function Module.RemoveSelectionGroup(SelectionName)
+function UtilityModule.RemoveSelectionGroup(SelectionName)
 	-- upvalues: GuiService (copy)
 	GuiService:RemoveSelectionGroup(SelectionName)
 end
 
-function Module.GetTextBounds(Label)
+function UtilityModule.GetTextBounds(Label)
 	-- upvalues: TextService (copy)
 	local Flag = false
 	local TextBounds = nil
@@ -592,45 +601,45 @@ function Module.GetTextBounds(Label)
 	return Flag, TextBounds
 end
 
-function Module.ResizeButtonWithText(p13, Label, p14: number, p15: number): boolean
-	-- upvalues: Module (copy)
+function UtilityModule.ResizeButtonWithText(p10, Label, p11: number, p12: number): boolean
+	-- upvalues: UtilityModule (copy)
 	local Flag = false
-	local TextBounds, TextBounds2 = Module.GetTextBounds(Label)
+	local TextBounds, TextBounds2 = UtilityModule.GetTextBounds(Label)
 	
-	if TextBounds and p13.Size.X.Scale == 0 and p13.Size.Y.Scale == 0 then
-		local _Vector2 = Vector2.new(p13.Size.X.Offset, p13.Size.Y.Offset)
+	if TextBounds and p10.Size.X.Scale == 0 and p10.Size.Y.Scale == 0 then
+		local _Vector2 = Vector2.new(p10.Size.X.Offset, p10.Size.Y.Offset)
 		local X = _Vector2.X
 		local Y = _Vector2.Y
 		
-		if p14 and _Vector2.X < TextBounds2.X + p14 * 2 then
-			X = TextBounds2.X + p14 * 2
+		if p11 and _Vector2.X < TextBounds2.X + p11 * 2 then
+			X = TextBounds2.X + p11 * 2
 			Flag = true
 		end
-		if p15 and _Vector2.Y < TextBounds2.Y + p15 * 2 then
-			Y = TextBounds2.Y + p15 * 2
+		if p12 and _Vector2.Y < TextBounds2.Y + p12 * 2 then
+			Y = TextBounds2.Y + p12 * 2
 			Flag = true
 		end
 		if Flag then
-			p13.Size = UDim2.new(0, X, 0, Y)
+			p10.Size = UDim2.new(0, X, 0, Y)
 		end
 	end
 	return Flag
 end
 
-function Module.ResizeButtonWithDynamicText(p13, p14, p15, p16, p17)
-	-- upvalues: Module (copy)
-	local ResizeButtonWithTextResult = Module.ResizeButtonWithText(p13, p14, p16, p17) or false
-	local Text = p14.Text
+function UtilityModule.ResizeButtonWithDynamicText(p10, p11, p12, p13, p14)
+	-- upvalues: UtilityModule (copy)
+	local ResizeButtonWithTextResult = UtilityModule.ResizeButtonWithText(p10, p11, p13, p14) or false
+	local Text = p11.Text
 	
-	if p15 and #p15 > 0 then
-		for i = 1, #p15 do
-			p14.Text = p15[i]
-			ResizeButtonWithTextResult = Module.ResizeButtonWithText(p13, p14, p16, p17) or ResizeButtonWithTextResult
+	if p12 and #p12 > 0 then
+		for i = 1, #p12 do
+			p11.Text = p12[i]
+			ResizeButtonWithTextResult = UtilityModule.ResizeButtonWithText(p10, p11, p13, p14) or ResizeButtonWithTextResult
 		end
 	end
-	p14.Text = Text
+	p11.Text = Text
 	
 	return ResizeButtonWithTextResult
 end
 
-return Module
+return UtilityModule

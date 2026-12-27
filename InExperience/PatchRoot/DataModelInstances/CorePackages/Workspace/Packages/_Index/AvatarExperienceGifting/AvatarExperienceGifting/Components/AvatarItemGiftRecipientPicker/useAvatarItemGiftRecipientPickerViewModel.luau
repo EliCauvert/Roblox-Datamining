@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local AvatarExperienceGifting = script:FindFirstAncestor("AvatarExperienceGifting")
+﻿local AvatarExperienceGifting = script:FindFirstAncestor("AvatarExperienceGifting")
 local Parent = AvatarExperienceGifting.Parent
 local ReactModule = require(Parent.React)
 local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
@@ -40,6 +37,8 @@ return function(p1)
 		-- upvalues: CloseSendFlow (copy), CloseGiftSendFlowFunction (upval), UseNavigationResult (copy)
 		if CloseSendFlow then
 			CloseSendFlow()
+			
+			return
 		else
 			CloseGiftSendFlowFunction(UseNavigationResult)
 		end
@@ -67,12 +66,12 @@ return function(p1)
 		-- upvalues: UseGiftRecipientsResult (copy)
 		local List = {}
 		
-		for _, Recipient in UseGiftRecipientsResult.recipients do
+		for _, recipient in UseGiftRecipientsResult.recipients do
 			table.insert(List, {
 				isAvailable = true,
-				userId = tostring(Recipient.userId),
-				displayName = Recipient.displayName,
-				username = Recipient.username
+				userId = tostring(recipient.userId),
+				displayName = recipient.displayName,
+				username = recipient.username
 			})
 		end
 		return List
@@ -92,8 +91,8 @@ return function(p1)
 				-- upvalues: UseGiftRecipientsResult (copy), GiftingModule (upval), RecipientPickerStrings (upval)
 				local Count = 0
 				
-				for _, Recipient in UseGiftRecipientsResult.recipients do
-					if Recipient.userRelationship == GiftingModule.Enums.UserRelationship.Friend then
+				for _, recipient in UseGiftRecipientsResult.recipients do
+					if recipient.userRelationship == GiftingModule.Enums.UserRelationship.Friend then
 						Count += 1
 					end
 				end
@@ -125,6 +124,8 @@ return function(p1)
 				
 				if Number ~= nil then
 					UseResult1(Number)
+					
+					return
 				end
 			end, { UseResult1 }),
 			unavailableLabel = RecipientPickerStrings.UnavailableLabel,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local ContextActionService = game:GetService("ContextActionService")
+﻿local ContextActionService = game:GetService("ContextActionService")
 local Parent = script:FindFirstAncestor("SocialCards").Parent
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -16,27 +13,27 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Config = {
+local config = {
 	title = "Notifications.ToastNotifications.Title.LeavingExperience",
 	body = "Notifications.ToastNotifications.Label.LeaveExperienceConfirmation"
 }
-local Config1 = {
+local config1 = {
 	title = "Notifications.ToastNotifications.Title.LeavingServer",
 	body = "Notifications.ToastNotifications.Label.LeaveServerConfirmation"
 }
-local Config2 = {
+local config2 = {
 	cancel = "InGame.InspectMenu.Action.Cancel",
 	confirm = "InGame.InspectMenu.Action.Confirm"
 }
-local Map = {
+local EventMap = {
 	[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 	[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config1 (copy), Config (copy), Config2 (copy), ReactModule (copy), ContextActionService (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ButtonVariant (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), Dialog (copy), DialogSize (copy)
-	local UseLocalizationResult = UseLocalizationFunction(if p1.isSameExperience then Config1 else Config)
-	local UseLocalizationResult1 = UseLocalizationFunction(Config2)
+	-- upvalues: UseLocalizationFunction (copy), config1 (copy), config (copy), config2 (copy), ReactModule (copy), ContextActionService (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ButtonVariant (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Dialog (copy), DialogSize (copy)
+	local UseLocalizationResult = UseLocalizationFunction(if p1.isSameExperience then config1 else config)
+	local UseLocalizationResult1 = UseLocalizationFunction(config2)
 	local OnCancelFunction = p1.onCancel
 	ReactModule.useEffect(function()
 		-- upvalues: ContextActionService (upval), OnCancelFunction (copy)
@@ -61,7 +58,7 @@ return function(p1)
 		ref = UseFocusRootFunction({
 			isAutoFocusRoot = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-			eventMap = Map,
+			eventMap = EventMap,
 			eventHandlers = ReactModule.useMemo(function()
 				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), OnCancelFunction (copy)
 				return {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Array = require(Parent.Parent.LuauPolyfill).Array
 local GraphQLError = require(Parent.error.GraphQLError).GraphQLError
 local Language = Parent.language
@@ -13,18 +10,18 @@ local DirectiveLocation = require(Language.directiveLocation).DirectiveLocation
 local SpecifiedDirectives = require(Parent.type.directives).specifiedDirectives
 local Callback = nil
 local Callback1 = nil
-local Module = {
+local KnownDirectivesRuleModule = {
 	KnownDirectivesRule = function(p1)
 		-- upvalues: SpecifiedDirectives (copy), Kind (copy), Array (copy), GraphQLError (copy), Callback (ref)
 		local MapResults = {}
 		local Schema = p1:getSchema()
-		
-		for _, Value in ipairs(if Schema then Schema:getDirectives() else SpecifiedDirectives) do
-			MapResults[Value.name] = Value.locations
+		local Directives = if Schema then Schema:getDirectives() else SpecifiedDirectives
+		for _, directive in ipairs(Directives) do
+			MapResults[directive.name] = directive.locations
 		end
-		for _, Definition in ipairs(p1:getDocument().definitions) do
-			if Definition.kind == Kind.DIRECTIVE_DEFINITION then
-				MapResults[Definition.name.value] = Array.map(Definition.locations, function(p2)
+		for _, definition in ipairs(p1:getDocument().definitions) do
+			if definition.kind == Kind.DIRECTIVE_DEFINITION then
+				MapResults[definition.name.value] = Array.map(definition.locations, function(p2)
 					return p2.value
 				end)
 			end
@@ -56,11 +53,7 @@ Callback = function(p2)
 	InvariantFunction(not Array.isArray(v1))
 	local Kind1 = v1.kind
 	
-	if Kind1 == Kind.OPERATION_DEFINITION then
-		return Callback1(v1.operation)
-	else
-		return if Kind1 == Kind.FIELD then DirectiveLocation.FIELD elseif Kind1 == Kind.FRAGMENT_SPREAD then DirectiveLocation.FRAGMENT_SPREAD elseif Kind1 == Kind.INLINE_FRAGMENT then DirectiveLocation.INLINE_FRAGMENT elseif Kind1 == Kind.FRAGMENT_DEFINITION then DirectiveLocation.FRAGMENT_DEFINITION elseif Kind1 == Kind.VARIABLE_DEFINITION then DirectiveLocation.VARIABLE_DEFINITION elseif Kind1 == Kind.SCHEMA_DEFINITION or Kind1 == Kind.SCHEMA_EXTENSION then DirectiveLocation.SCHEMA elseif Kind1 == Kind.SCALAR_TYPE_DEFINITION or Kind1 == Kind.SCALAR_TYPE_EXTENSION then DirectiveLocation.SCALAR elseif Kind1 == Kind.OBJECT_TYPE_DEFINITION or Kind1 == Kind.OBJECT_TYPE_EXTENSION then DirectiveLocation.OBJECT elseif Kind1 == Kind.FIELD_DEFINITION then DirectiveLocation.FIELD_DEFINITION elseif Kind1 == Kind.INTERFACE_TYPE_DEFINITION or Kind1 == Kind.INTERFACE_TYPE_EXTENSION then DirectiveLocation.INTERFACE elseif Kind1 == Kind.UNION_TYPE_DEFINITION or Kind1 == Kind.UNION_TYPE_EXTENSION then DirectiveLocation.UNION elseif Kind1 == Kind.ENUM_TYPE_DEFINITION or Kind1 == Kind.ENUM_TYPE_EXTENSION then DirectiveLocation.ENUM elseif Kind1 == Kind.ENUM_VALUE_DEFINITION then DirectiveLocation.ENUM_VALUE elseif Kind1 == Kind.INPUT_OBJECT_TYPE_DEFINITION or Kind1 == Kind.INPUT_OBJECT_TYPE_EXTENSION then DirectiveLocation.INPUT_OBJECT elseif Kind1 == Kind.INPUT_VALUE_DEFINITION then p2[#p2 - 2].kind == Kind.INPUT_OBJECT_TYPE_DEFINITION and DirectiveLocation.INPUT_FIELD_DEFINITION or DirectiveLocation.ARGUMENT_DEFINITION else nil
-	end
+	return if Kind1 == Kind.OPERATION_DEFINITION then Callback1(v1.operation) elseif Kind1 == Kind.FIELD then DirectiveLocation.FIELD elseif Kind1 == Kind.FRAGMENT_SPREAD then DirectiveLocation.FRAGMENT_SPREAD elseif Kind1 == Kind.INLINE_FRAGMENT then DirectiveLocation.INLINE_FRAGMENT elseif Kind1 == Kind.FRAGMENT_DEFINITION then DirectiveLocation.FRAGMENT_DEFINITION elseif Kind1 == Kind.VARIABLE_DEFINITION then DirectiveLocation.VARIABLE_DEFINITION elseif Kind1 == Kind.SCHEMA_DEFINITION or Kind1 == Kind.SCHEMA_EXTENSION then DirectiveLocation.SCHEMA elseif Kind1 == Kind.SCALAR_TYPE_DEFINITION or Kind1 == Kind.SCALAR_TYPE_EXTENSION then DirectiveLocation.SCALAR elseif Kind1 == Kind.OBJECT_TYPE_DEFINITION or Kind1 == Kind.OBJECT_TYPE_EXTENSION then DirectiveLocation.OBJECT elseif Kind1 == Kind.FIELD_DEFINITION then DirectiveLocation.FIELD_DEFINITION elseif Kind1 == Kind.INTERFACE_TYPE_DEFINITION or Kind1 == Kind.INTERFACE_TYPE_EXTENSION then DirectiveLocation.INTERFACE elseif Kind1 == Kind.UNION_TYPE_DEFINITION or Kind1 == Kind.UNION_TYPE_EXTENSION then DirectiveLocation.UNION elseif Kind1 == Kind.ENUM_TYPE_DEFINITION or Kind1 == Kind.ENUM_TYPE_EXTENSION then DirectiveLocation.ENUM elseif Kind1 == Kind.ENUM_VALUE_DEFINITION then DirectiveLocation.ENUM_VALUE elseif Kind1 == Kind.INPUT_OBJECT_TYPE_DEFINITION or Kind1 == Kind.INPUT_OBJECT_TYPE_EXTENSION then DirectiveLocation.INPUT_OBJECT elseif Kind1 == Kind.INPUT_VALUE_DEFINITION then p2[#p2 - 2].kind == Kind.INPUT_OBJECT_TYPE_DEFINITION and DirectiveLocation.INPUT_FIELD_DEFINITION or DirectiveLocation.ARGUMENT_DEFINITION else nil
 end
 
 Callback1 = function(Operation)
@@ -78,4 +71,4 @@ Callback1 = function(Operation)
 	end
 end
 
-return Module
+return KnownDirectivesRuleModule

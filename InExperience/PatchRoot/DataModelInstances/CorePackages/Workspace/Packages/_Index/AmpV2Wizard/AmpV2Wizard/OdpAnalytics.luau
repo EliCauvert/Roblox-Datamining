@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.2ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local Players = game:GetService("Players")
@@ -17,9 +14,9 @@ local OdpAnalyticsConstantsModule = require(AmpV2Wizard.OdpAnalyticsConstants)
 local function joinTokens(List): string
 	local List1 = {}
 	
-	for _, Value in List do
-		if Value ~= nil and Value ~= "" then
-			table.insert(List1, (tostring(Value)))
+	for _, value in List do
+		if value ~= nil and value ~= "" then
+			table.insert(List1, (tostring(value)))
 		end
 	end
 	return table.concat(List1, " ")
@@ -35,7 +32,7 @@ local function buildState(p1, p2, p3)
 	})
 end
 
-local function requestDetails(p1) --[[ Line: 73 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	local RequestDetails = if p1 == nil then nil else p1.requestDetails
 	
 	return if type(RequestDetails) == "table" then RequestDetails else nil
@@ -57,25 +54,22 @@ local function settingNameFromRequestDetails(List)
 end
 
 local function buildParentalState(GameJoin, p1, p2, p3, p4, p5)
-	-- upvalues: OdpAnalyticsConstantsModule (copy), buildState (copy), joinTokens (copy), settingNameFromRequestDetails (copy), Players (copy), requestDetails (copy)
+	-- upvalues: OdpAnalyticsConstantsModule (copy), buildState (copy), joinTokens (copy), settingNameFromRequestDetails (copy), Players (copy)
 	if p1 == nil or p1 == "" then
 		return nil
 	end
-	local RequestDetailsResult = requestDetails(p3)
+	local RequestDetails = if p3 == nil then nil else p3.requestDetails
+	local RequestDetails1 = if type(RequestDetails) == "table" then RequestDetails else nil
 	
 	if GameJoin == OdpAnalyticsConstantsModule.Contexts.GameJoin then
 		local UniverseId = if p3 == nil then nil else p3.universeId
 		
 		if UniverseId == nil or tostring(UniverseId) == "" then
-			UniverseId = if RequestDetailsResult == nil then nil else RequestDetailsResult.universeId
+			UniverseId = if RequestDetails1 == nil then nil else RequestDetails1.universeId
 		end
-		if UniverseId == nil or tostring(UniverseId) == "" then
-			return nil
-		else
-			return buildState(p1, p2, joinTokens({ UniverseId, "odp", p4 }))
-		end
+		return if UniverseId == nil or tostring(UniverseId) == "" then nil else buildState(p1, p2, joinTokens({ UniverseId, "odp", p4 }))
 	elseif GameJoin == OdpAnalyticsConstantsModule.Contexts.Settings then
-		local SettingNameFromRequestDetailsResult = settingNameFromRequestDetails(RequestDetailsResult)
+		local SettingNameFromRequestDetailsResult = settingNameFromRequestDetails(RequestDetails1)
 		
 		return if SettingNameFromRequestDetailsResult == nil then nil else `unlockSetting {SettingNameFromRequestDetailsResult} odp {joinTokens({
 			p1,
@@ -95,7 +89,7 @@ local function createOdpAnalytics(AnalyticsStrings, AnalyticsSessionId)
 	local AnalyticsString2 = if AnalyticsStrings == nil then nil else AnalyticsStrings[OdpAnalyticsConstantsModule.PARENT_SUPERVISION_STATE_KEY]
 	local AnalyticsString3 = if AnalyticsStrings == nil then nil else AnalyticsStrings[OdpAnalyticsConstantsModule.INTRO_COPY_VARIANT_KEY]
 	
-	local function agreementState(p1)
+	local function _(p1)
 		-- upvalues: buildState (upval), AnalyticsSessionId (copy), AnalyticsString (copy), AnalyticsString3 (copy), OdpAnalyticsConstantsModule (upval)
 		return buildState(AnalyticsSessionId, AnalyticsString, p1 or (AnalyticsString3 or OdpAnalyticsConstantsModule.DEFAULT_INTRO_COPY_VARIANT))
 	end
@@ -104,7 +98,7 @@ local function createOdpAnalytics(AnalyticsStrings, AnalyticsSessionId)
 	local AnalyticsString5 = if AnalyticsStrings == nil then nil else AnalyticsStrings[OdpAnalyticsConstantsModule.REVERIFY_REASON_KEY]
 	local ReverifyVariant = if AnalyticsString5 == nil then nil else OdpAnalyticsConstantsModule.ReverifyVariants[AnalyticsString5]
 	
-	local function pinEntryState(p1)
+	local _ = function(p1)
 		-- upvalues: AnalyticsString4 (copy), buildState (upval), AnalyticsSessionId (copy), AnalyticsString (copy)
 		return buildState(AnalyticsSessionId, AnalyticsString, if AnalyticsString4 == nil or AnalyticsString4 == "" then p1 elseif p1 == nil then AnalyticsString4 else `{AnalyticsString4} {p1}`)
 	end
@@ -254,10 +248,8 @@ local function createOdpAnalytics(AnalyticsStrings, AnalyticsSessionId)
 		end,
 		pinEntryDigitsChanged = function(p1)
 			-- upvalues: AuthFormInteractionFunction (upval), OdpAnalyticsConstantsModule (upval), AnalyticsString4 (copy), AnalyticsSessionId (copy), AnalyticsString (copy), joinTokens (upval), Players (upval)
-			local PinEntry = OdpAnalyticsConstantsModule.Contexts.PinEntry
-			local PinEntry1 = OdpAnalyticsConstantsModule.Fields.PinEntry
 			local Text = tostring(p1)
-			AuthFormInteractionFunction(PinEntry, PinEntry1, joinTokens({
+			AuthFormInteractionFunction(OdpAnalyticsConstantsModule.Contexts.PinEntry, OdpAnalyticsConstantsModule.Fields.PinEntry, joinTokens({
 				AnalyticsSessionId,
 				AnalyticsString,
 				tostring(Players.LocalPlayer and Players.LocalPlayer.UserId or 0),
@@ -301,6 +293,8 @@ local function createOdpAnalytics(AnalyticsStrings, AnalyticsSessionId)
 					tostring(Players.LocalPlayer and Players.LocalPlayer.UserId or 0),
 					nil
 				}), ReverifyVariant.field, nil, ReverifyVariant.associatedText)
+				
+				return
 			end
 		end,
 		reverifyButtonClick = function(p1)
@@ -314,6 +308,8 @@ local function createOdpAnalytics(AnalyticsStrings, AnalyticsSessionId)
 					tostring(Players.LocalPlayer and Players.LocalPlayer.UserId or 0),
 					nil
 				}), nil, nil, nil, nil, Button.associatedText)
+				
+				return
 			end
 		end,
 		reverifyClose = function()
@@ -325,6 +321,8 @@ local function createOdpAnalytics(AnalyticsStrings, AnalyticsSessionId)
 					tostring(Players.LocalPlayer and Players.LocalPlayer.UserId or 0),
 					nil
 				}), nil, nil, nil, nil, OdpAnalyticsConstantsModule.AssociatedText.PinRecoveryClose)
+				
+				return
 			end
 		end
 	}

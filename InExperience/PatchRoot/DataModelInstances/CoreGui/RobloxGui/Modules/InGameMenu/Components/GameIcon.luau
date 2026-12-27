@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local InGameMenuDependenciesModule = require(CorePackages.Packages.InGameMenuDependencies)
 local Roact = InGameMenuDependenciesModule.Roact
 local UIBlox = InGameMenuDependenciesModule.UIBlox
@@ -83,7 +80,10 @@ function GameIcon.render(p1)
 			})
 		end)
 	else
-		return Roact.createElement("ImageLabel", {
+		local XOffset = Roact
+		XOffset = XOffset.createElement
+		
+		return XOffset("ImageLabel", {
 			BackgroundTransparency = 1,
 			Image = RbxthumbName,
 			Size = UDim2.fromOffset(IconSize, IconSize),

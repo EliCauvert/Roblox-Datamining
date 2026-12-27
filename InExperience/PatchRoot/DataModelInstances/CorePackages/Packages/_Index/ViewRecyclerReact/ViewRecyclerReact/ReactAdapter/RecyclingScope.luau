@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local _ = require(ViewRecyclerReact.Parent.ViewRecycler)
@@ -19,11 +16,7 @@ if FFlagViewRecyclerReact084 then
 		local Diagnostics = p1.diagnostics
 		ReactModule.useLayoutEffect(function()
 			-- upvalues: Diagnostics (copy), ObservePoolFunction (copy)
-			if Diagnostics == nil then
-				return nil
-			else
-				return ObservePoolFunction(Diagnostics)
-			end
+			return if Diagnostics == nil then nil else ObservePoolFunction(Diagnostics)
 		end, { ObservePoolFunction, Diagnostics })
 		
 		return nil
@@ -44,11 +37,7 @@ else
 			local Diagnostics = p1.diagnostics
 			ReactModule.useLayoutEffect(function()
 				-- upvalues: Diagnostics (copy), ObservePoolFunction (copy)
-				if Diagnostics == nil then
-					return nil
-				else
-					return ObservePoolFunction(Diagnostics)
-				end
+				return if Diagnostics == nil then nil else ObservePoolFunction(Diagnostics)
 			end, { ObservePoolFunction, Diagnostics })
 			
 			return nil
@@ -77,8 +66,8 @@ return {
 				return RecyclingRootModule.new(function()
 					-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval)
 					if not UseRefResult1.current then
-						UseStateResult2(function(A: number): number
-							return A + 1
+						UseStateResult2(function(p3: number): number
+							return p3 + 1
 						end)
 					end
 				end, p2.maxPoolSize)
@@ -111,6 +100,8 @@ return {
 								Flag = false
 								UseRefResult.current -= 1
 								task.defer(destroyRootIfReady)
+								
+								return
 							end
 						end
 					end
@@ -130,7 +121,7 @@ return {
 					task.defer(destroyRootIfReady)
 				end
 			end, { UseStateResult })
-			local Data = {
+			local config = {
 				Consumers = withPoolObserver(UseStateResult.observePool, p2.diagnostics, p2.children),
 				ViewRecyclerVacantHostAnchor = CreateElementFunction("Frame", {
 					BackgroundTransparency = 1,
@@ -143,10 +134,10 @@ return {
 				})
 			}
 			
-			for i, Value in UseStateResult.getPortalChildren(CreatePortal) do
-				Data[i] = Value
+			for i, value in UseStateResult.getPortalChildren(CreatePortal) do
+				config[i] = value
 			end
-			return CreateElementFunction(RecyclingScopeContextModule.Provider, { value = UseStateResult1 }, Data)
+			return CreateElementFunction(RecyclingScopeContextModule.Provider, { value = UseStateResult1 }, config)
 		end elseif FFlagViewRecyclerReact08 then function(p3)
 			-- upvalues: CreatePortal (copy), ReactModule (upval), RecyclingRootModule (upval), withPoolObserver (upval), CreateElementFunction (upval), RecyclingScopeContextModule (upval)
 			assert(CreatePortal ~= nil, "RecyclingScope requires a configured portal renderer")
@@ -159,8 +150,8 @@ return {
 				return RecyclingRootModule.new(function()
 					-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval)
 					if not UseRefResult1.current then
-						UseStateResult2(function(A: number): number
-							return A + 1
+						UseStateResult2(function(p4: number): number
+							return p4 + 1
 						end)
 					end
 				end, p3.maxPoolSize)
@@ -193,6 +184,8 @@ return {
 								Flag = false
 								UseRefResult.current -= 1
 								task.defer(destroyRootIfReady)
+								
+								return
 							end
 						end
 					end
@@ -212,14 +205,14 @@ return {
 					task.defer(destroyRootIfReady)
 				end
 			end, { UseStateResult })
-			local Data = {
+			local config = {
 				Consumers = withPoolObserver(UseStateResult.observePool, p3.diagnostics, p3.children)
 			}
 			
-			for i, Value in UseStateResult.getPortalChildren(CreatePortal) do
-				Data[i] = Value
+			for i, value in UseStateResult.getPortalChildren(CreatePortal) do
+				config[i] = value
 			end
-			return CreateElementFunction(RecyclingScopeContextModule.Provider, { value = UseStateResult1 }, Data)
+			return CreateElementFunction(RecyclingScopeContextModule.Provider, { value = UseStateResult1 }, config)
 		end else nil
 		
 		return function(p4)
@@ -269,8 +262,8 @@ return {
 						return RecyclingRootModule.new(function()
 							-- upvalues: UseRefResult1 (upval), UseStateResult2 (upval)
 							if not UseRefResult1.current then
-								UseStateResult2(function(A: number): number
-									return A + 1
+								UseStateResult2(function(p5: number): number
+									return p5 + 1
 								end)
 							end
 						end)
@@ -301,6 +294,8 @@ return {
 									local UseRefResult1 = UseRefResult
 									UseRefResult1.current -= 1
 									task.defer(destroyRootIfReady)
+									
+									return
 								end
 							end
 						end
@@ -335,8 +330,8 @@ return {
 						Consumers = CreateElementFunction(RecyclingScopeContextModule.Provider, { value = UseMemoResult }, p4.children)
 					}
 					
-					for i, Value in UseStateResult.getPortalChildren(CreatePortal) do
-						v1[i] = Value
+					for i, value in UseStateResult.getPortalChildren(CreatePortal) do
+						v1[i] = value
 					end
 				end
 			end

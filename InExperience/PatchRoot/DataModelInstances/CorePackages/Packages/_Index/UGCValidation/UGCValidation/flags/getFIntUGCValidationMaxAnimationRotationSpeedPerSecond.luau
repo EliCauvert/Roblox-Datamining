@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
-
-game:DefineFastInt("UGCValidationMaxAnimationRotationSpeedPerSecond", 1750)
+﻿game:DefineFastInt("UGCValidationMaxAnimationRotationSpeedPerSecond", 1750)
 
 return function()
 	return game:GetFastInt("UGCValidationMaxAnimationRotationSpeedPerSecond")

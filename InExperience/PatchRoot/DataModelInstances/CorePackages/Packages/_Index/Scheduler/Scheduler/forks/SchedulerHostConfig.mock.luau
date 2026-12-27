@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Total = 0
+﻿local Total = 0
 local Callback1 = nil
 local Callback: ((any) -> ())? = nil
 local v1 = -1
@@ -14,7 +11,7 @@ local Flag3 = false
 local Parent = script.Parent.Parent.Parent
 local Console = require(Parent.Shared).console
 local DisabledLog = require(Parent.Shared).ConsolePatchingDev.disabledLog
-local Module = {
+local SchedulerHostConfig = {
 	requestHostCallback = function(p1)
 		-- upvalues: Callback1 (ref)
 		Callback1 = p1
@@ -182,32 +179,34 @@ local Module = {
 	end
 }
 
-function Module.unstable_flushAll()
-	-- upvalues: List (ref), Module (copy)
+function SchedulerHostConfig.unstable_flushAll()
+	-- upvalues: List (ref), SchedulerHostConfig (copy)
 	if List ~= nil then
 		error("Log is not empty. Assert on the log of yielded values before flushing additional work.")
 	end
-	Module.unstable_flushAllWithoutAsserting()
+	SchedulerHostConfig.unstable_flushAllWithoutAsserting()
 	
 	if List ~= nil then
 		error("While flushing work, something yielded a value. Use an assertion helper to assert on the log of yielded values, e.g. expect(Scheduler).toFlushAndYield([...])")
 	end
 end
 
-function Module.unstable_yieldValue(p1)
+function SchedulerHostConfig.unstable_yieldValue(p1)
 	-- upvalues: Console (copy), DisabledLog (copy), List (ref)
 	if Console.log == DisabledLog then return end
 	if List == nil then
 		List = { p1 }
+		
+		return
 	else
 		table.insert(List, p1)
 	end
 end
 
-function Module.unstable_advanceTime(p1)
+function SchedulerHostConfig.unstable_advanceTime(Amount)
 	-- upvalues: Console (copy), DisabledLog (copy), Total (ref), Callback (ref), v1 (ref)
 	if Console.log == DisabledLog then return end
-	Total += p1
+	Total += Amount
 	
 	if Callback ~= nil and v1 <= Total then
 		Callback(Total)
@@ -216,9 +215,9 @@ function Module.unstable_advanceTime(p1)
 	end
 end
 
-function Module.requestPaint()
+function SchedulerHostConfig.requestPaint()
 	-- upvalues: Flag2 (ref)
 	Flag2 = true
 end
 
-return Module
+return SchedulerHostConfig

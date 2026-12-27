@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local FoundationModule = require(Parent1.Foundation)
 local LocalizationModule = require(Parent1.Localization)
@@ -37,16 +34,6 @@ return function(p1)
 		-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval)
 		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturePermissionsPromptViewed)
 	end, {})
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), PermissionPromptFinishedModule (upval), p1 (copy)
-		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturePermissionsPromptAccepted)
-		UseDispatchResult(PermissionPromptFinishedModule(p1.promptId, true))
-	end, { p1.promptId })
-	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), PermissionPromptFinishedModule (upval), p1 (copy)
-		UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturePermissionsPromptRejected)
-		UseDispatchResult(PermissionPromptFinishedModule(p1.promptId, false))
-	end, { p1.promptId })
 	
 	return ReactModule.createElement(Dialog.Root, { size = DialogSize.Small }, {
 		ModalFix = if FFlagCapturePermissionsPromptFreeMouseModule then ReactModule.createElement("ImageButton", {
@@ -79,14 +66,22 @@ return function(p1)
 				AcceptButton = ReactModule.createElement(Button, {
 					text = UseLocalizationResult.allow,
 					variant = ButtonVariant.Emphasis,
-					onActivated = UseResult,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), PermissionPromptFinishedModule (upval), p1 (copy)
+						UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturePermissionsPromptAccepted)
+						UseDispatchResult(PermissionPromptFinishedModule(p1.promptId, true))
+					end, { p1.promptId }),
 					size = InputSize.Small,
 					width = UDim.new(0.45, 0)
 				}),
 				RejectButton = ReactModule.createElement(Button, {
 					text = UseLocalizationResult.dontAllow,
 					variant = ButtonVariant.Standard,
-					onActivated = UseResult1,
+					onActivated = ReactModule.useCallback(function()
+						-- upvalues: UseAnalyticsModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), PermissionPromptFinishedModule (upval), p1 (copy)
+						UseAnalyticsModuleResult.fireEvent(EventNamesModule.CapturePermissionsPromptRejected)
+						UseDispatchResult(PermissionPromptFinishedModule(p1.promptId, false))
+					end, { p1.promptId }),
 					size = InputSize.Small,
 					width = UDim.new(0.45, 0)
 				})

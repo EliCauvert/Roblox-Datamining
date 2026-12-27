@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local AppBlox = script:FindFirstAncestor("AppBlox")
+﻿local AppBlox = script:FindFirstAncestor("AppBlox")
 local UseSignalStateFunction = require(AppBlox.Parent.SignalsReact).useSignalState
 local GetOverflowMenuSignalStoreModule = require(AppBlox.OverflowMenu.getOverflowMenuSignalStore)
 

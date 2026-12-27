@@ -1,23 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local RunService = game:GetService("RunService")
-local T = {}
-local Methods = {
+﻿local RunService = game:GetService("RunService")
+local t = {}
+local Signal = {
 	Connect = function(_, Key)
-		-- upvalues: T (copy)
-		T[Key] = true
+		-- upvalues: t (copy)
+		t[Key] = true
 		
 		return {
 			Disconnect = function()
-				-- upvalues: T (upval), Key (copy)
-				T[Key] = nil
+				-- upvalues: t (upval), Key (copy)
+				t[Key] = nil
 			end
 		}
 	end,
 	Fire = function(_, p1)
-		-- upvalues: T (copy)
-		for i, _ in T do
+		-- upvalues: t (copy)
+		for i, _ in t do
 			i(p1)
 		end
 	end
@@ -25,17 +22,15 @@ local Methods = {
 
 return {
 	Connect = function(_, Callback)
-		-- upvalues: Methods (copy), RunService (copy)
-		if _G.__OTTER_MOCK_ANIMATION_STEP_SIGNAL__ then
-			return Methods:Connect(Callback)
-		else
-			return RunService.RenderStepped:Connect(Callback)
-		end
+		-- upvalues: Signal (copy), RunService (copy)
+		return if _G.__OTTER_MOCK_ANIMATION_STEP_SIGNAL__ then Signal:Connect(Callback) else RunService.RenderStepped:Connect(Callback)
 	end,
 	Fire = function(_, p2)
-		-- upvalues: Methods (copy)
+		-- upvalues: Signal (copy)
 		if _G.__OTTER_MOCK_ANIMATION_STEP_SIGNAL__ then
-			Methods:Fire(p2 or 1 / 60)
+			Signal:Fire(p2 or 0.016666666666666666)
+			
+			return
 		else
 			error("Cannot manually fire real animation step signal")
 		end

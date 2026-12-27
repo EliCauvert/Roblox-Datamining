@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
@@ -16,7 +13,7 @@ local IconName = FoundationModule.Enums.IconName
 local Debug = CreatorAgentChatModule.debug
 local BuildAgentRollbackNoteTimeoutSeconds = game:DefineFastInt("BuildAgentRollbackNoteTimeoutSeconds", 5)
 
-local function formatDebugValue(RawError)
+local function _(RawError)
 	-- upvalues: HttpService (copy)
 	if typeof(RawError) == "table" then
 		local Success, Result = pcall(function()
@@ -31,67 +28,56 @@ local function formatDebugValue(RawError)
 	return (tostring(RawError))
 end
 
-local function getVersionNumber(p1): number --[[ Line: 95 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1): number
 	return (tonumber(p1.version))
 end
 
 local function findVersionNote(p1, RollbackTargetVersionNumber)
-	-- upvalues: getVersionNumber (copy)
 	if p1 == nil or typeof(p1.placeVersions) ~= "table" then
 		return nil
 	end
-	for _, PlaceVersion in p1.placeVersions do
-		if getVersionNumber(PlaceVersion) == RollbackTargetVersionNumber then
+	for _, placeVersion in p1.placeVersions do
+		if tonumber(placeVersion.version) == RollbackTargetVersionNumber then
 			return {
-				title = PlaceVersion.title,
-				description = PlaceVersion.description
+				title = placeVersion.title,
+				description = placeVersion.description
 			}
 		end
 	end
 	return nil
 end
 
-local function fetchVersionNote(PlaceVersionHistoryStore, PlaceId, RestoredVersion, Cursor, A: number)
+local function fetchVersionNote(PlaceVersionHistoryStore, PlaceId, RestoredVersion, Cursor, p2: number)
 	-- upvalues: PromiseModule (copy), findVersionNote (copy), fetchVersionNote (copy)
-	if A <= 0 then
-		return PromiseModule.resolve(nil)
-	else
-		return PlaceVersionHistoryStore.fetchPageHistory(PlaceId, { cursor = Cursor }):andThen(function(Result)
-			-- upvalues: findVersionNote (upval), RestoredVersion (copy), fetchVersionNote (upval), PlaceVersionHistoryStore (copy), PlaceId (copy), A (copy)
-			local v1 = findVersionNote(Result, RestoredVersion)
-			
-			if v1 ~= nil then
-				return v1
-			elseif Result.nextCursor == nil or Result.nextCursor == "" then
-				return nil
-			else
-				return fetchVersionNote(PlaceVersionHistoryStore, PlaceId, RestoredVersion, Result.nextCursor, A - 1)
-			end
-		end)
-	end
+	return if p2 <= 0 then PromiseModule.resolve(nil) else PlaceVersionHistoryStore.fetchPageHistory(PlaceId, { cursor = Cursor }):andThen(function(Result)
+		-- upvalues: findVersionNote (upval), RestoredVersion (copy), fetchVersionNote (upval), PlaceVersionHistoryStore (copy), PlaceId (copy), p2 (copy)
+		local v1 = findVersionNote(Result, RestoredVersion)
+		
+		return if v1 == nil then if Result.nextCursor == nil or Result.nextCursor == "" then nil else fetchVersionNote(PlaceVersionHistoryStore, PlaceId, RestoredVersion, Result.nextCursor, p2 - 1) else v1
+	end)
 end
 
 return {
 	canRevert = function(p2): boolean
-		local Enabled = false
+		local v1 = false
 		
 		if p2.placeId ~= nil then
 			local RollbackTargetVersionNumber = nil
 			if p2.rollbackTargetVersionNumber == nil then
 				local PublishedVersionNumber: number = p2.publishedVersionNumber
-				RollbackTargetVersionNumber = if PublishedVersionNumber == nil or not (PublishedVersionNumber > 1) then nil else PublishedVersionNumber - 1
+				RollbackTargetVersionNumber = if PublishedVersionNumber == nil or PublishedVersionNumber <= 1 then nil else PublishedVersionNumber - 1
 			else
 				RollbackTargetVersionNumber = p2.rollbackTargetVersionNumber
 			end
-			Enabled = RollbackTargetVersionNumber ~= nil
+			v1 = RollbackTargetVersionNumber ~= nil
 		end
-		return Enabled
+		return v1
 	end,
 	getRollbackTargetVersionNumber = function(p2)
 		if p2.rollbackTargetVersionNumber == nil then
 			local PublishedVersionNumber: number = p2.publishedVersionNumber
 			
-			return if PublishedVersionNumber == nil or not (PublishedVersionNumber > 1) then nil else PublishedVersionNumber - 1
+			return if PublishedVersionNumber == nil or PublishedVersionNumber <= 1 then nil else PublishedVersionNumber - 1
 		else
 			return p2.rollbackTargetVersionNumber
 		end
@@ -136,7 +122,7 @@ return {
 		
 		if FeedbackIds.rollbackTargetVersionNumber == nil then
 			local PublishedVersionNumber: number = FeedbackIds.publishedVersionNumber
-			RollbackTargetVersionNumber = if PublishedVersionNumber == nil or not (PublishedVersionNumber > 1) then nil else PublishedVersionNumber - 1
+			RollbackTargetVersionNumber = if PublishedVersionNumber == nil or PublishedVersionNumber <= 1 then nil else PublishedVersionNumber - 1
 		else
 			RollbackTargetVersionNumber = FeedbackIds.rollbackTargetVersionNumber
 		end
@@ -150,50 +136,39 @@ return {
 		
 		if BeginRequestResult ~= nil then
 			local PlaceVersionHistoryStore = PlaceVersionHistoryModule.getPlaceVersionHistoryStore()
-			local A = 3
+			local v1 = 3
 			PlaceVersionHistoryStore.fetchPageHistory(PlaceId, { cursor = nil }):andThen(function(Result)
-				-- upvalues: findVersionNote (upval), RollbackTargetVersionNumber (copy), fetchVersionNote (upval), PlaceVersionHistoryStore (copy), PlaceId (copy), A (copy)
-				local v1 = findVersionNote(Result, RollbackTargetVersionNumber)
+				-- upvalues: findVersionNote (upval), RollbackTargetVersionNumber (copy), fetchVersionNote (upval), PlaceVersionHistoryStore (copy), PlaceId (copy), v1 (copy)
+				local v2 = findVersionNote(Result, RollbackTargetVersionNumber)
 				
-				if v1 ~= nil then
-					return v1
-				elseif Result.nextCursor == nil or Result.nextCursor == "" then
-					return nil
-				else
-					return fetchVersionNote(PlaceVersionHistoryStore, PlaceId, RollbackTargetVersionNumber, Result.nextCursor, A - 1)
-				end
+				return if v2 == nil then if Result.nextCursor == nil or Result.nextCursor == "" then nil else fetchVersionNote(PlaceVersionHistoryStore, PlaceId, RollbackTargetVersionNumber, Result.nextCursor, v1 - 1) else v2
 			end):timeout(BuildAgentRollbackNoteTimeoutSeconds):catch(function(Err)
 				-- upvalues: Debug (upval), PlaceId (copy), RollbackTargetVersionNumber (copy), HttpService (upval)
 				local LogFunction: (any, any, any) -> () = Debug.log
-				local Str = "warn"
-				local Str1 = "agent feedback revert source note load failed"
-				local Data = {
+				local v2 = "warn"
+				local v3 = "agent feedback revert source note load failed"
+				local config = {
 					placeId = PlaceId,
 					restoredVersion = RollbackTargetVersionNumber
 				}
-				local Flag = false
 				local Text = nil
-				
-				if typeof(Err) == "table" then
-					local Success, Result = pcall(function()
-						-- upvalues: HttpService (upval), Err (copy)
-						return HttpService:JSONEncode(Err)
-					end)
-					
-					if Success then
-						Text = Result
-					else
-						Flag = true
+				repeat
+					if typeof(Err) == "table" then
+						local Success, Result = pcall(function()
+							-- upvalues: HttpService (upval), Err (copy)
+							return HttpService:JSONEncode(Err)
+						end)
+						
+						if Success then
+							Text = Result
+							break
+						end
 					end
-				else
-					Flag = true
-				end
-				if Flag then
 					Text = tostring(Err)
-				end
-				Data.error = Text
-				Data.rawError = Err
-				LogFunction(Str, Str1, Data)
+				until true
+				config.error = Text
+				config.rawError = Err
+				LogFunction(v2, v3, config)
 				
 				return nil
 			end):andThen(function(Result)
@@ -206,15 +181,44 @@ return {
 			end):catch(function(Err)
 				-- upvalues: Debug (upval), PlaceId (copy), RollbackTargetVersionNumber (copy), HttpService (upval), AgentRollbackRequestStoreModule (copy), BeginRequestResult (copy)
 				local LogFunction: (any, any, any) -> () = Debug.log
-				local Str = "warn"
-				local Str1 = "agent feedback revert request preparation failed"
-				local Data = {
+				local v2 = "warn"
+				local v3 = "agent feedback revert request preparation failed"
+				local config = {
 					placeId = PlaceId,
 					restoredVersion = RollbackTargetVersionNumber
 				}
-				local Flag = false
 				local Text = nil
-				
+				repeat
+					if typeof(Err) == "table" then
+						local Success, Result = pcall(function()
+							-- upvalues: HttpService (upval), Err (copy)
+							return HttpService:JSONEncode(Err)
+						end)
+						
+						if Success then
+							Text = Result
+							break
+						end
+					end
+					Text = tostring(Err)
+				until true
+				config.error = Text
+				config.rawError = Err
+				LogFunction(v2, v3, config)
+				AgentRollbackRequestStoreModule.failRequest(BeginRequestResult)
+			end)
+		end
+		return BeginRequestResult2:catch(function(Err)
+			-- upvalues: Debug (upval), PlaceId (copy), RollbackTargetVersionNumber (copy), HttpService (upval)
+			local LogFunction: (any, any, any) -> () = Debug.log
+			local v2 = "warn"
+			local v3 = "agent feedback revert request failed"
+			local config = {
+				placeId = PlaceId,
+				versionToRollback = RollbackTargetVersionNumber
+			}
+			local Text = nil
+			repeat
 				if typeof(Err) == "table" then
 					local Success, Result = pcall(function()
 						-- upvalues: HttpService (upval), Err (copy)
@@ -223,53 +227,14 @@ return {
 					
 					if Success then
 						Text = Result
-					else
-						Flag = true
+						break
 					end
-				else
-					Flag = true
 				end
-				if Flag then
-					Text = tostring(Err)
-				end
-				Data.error = Text
-				Data.rawError = Err
-				LogFunction(Str, Str1, Data)
-				AgentRollbackRequestStoreModule.failRequest(BeginRequestResult)
-			end)
-		end
-		return BeginRequestResult2:catch(function(Err)
-			-- upvalues: Debug (upval), PlaceId (copy), RollbackTargetVersionNumber (copy), HttpService (upval)
-			local LogFunction: (any, any, any) -> () = Debug.log
-			local Str = "warn"
-			local Str1 = "agent feedback revert request failed"
-			local Data = {
-				placeId = PlaceId,
-				versionToRollback = RollbackTargetVersionNumber
-			}
-			local Flag = false
-			local Text = nil
-			
-			if typeof(Err) == "table" then
-				local Success, Result = pcall(function()
-					-- upvalues: HttpService (upval), Err (copy)
-					return HttpService:JSONEncode(Err)
-				end)
-				
-				if Success then
-					Text = Result
-				else
-					Flag = true
-				end
-			else
-				Flag = true
-			end
-			if Flag then
 				Text = tostring(Err)
-			end
-			Data.error = Text
-			Data.rawError = Err
-			LogFunction(Str, Str1, Data)
+			until true
+			config.error = Text
+			config.rawError = Err
+			LogFunction(v2, v3, config)
 			error(Err)
 		end)
 	end

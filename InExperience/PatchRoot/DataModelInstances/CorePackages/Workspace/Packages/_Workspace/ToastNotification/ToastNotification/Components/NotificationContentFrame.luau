@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Context = Parent1.context
-local DependenciesModule = require(Parent1.dependencies)
 local NotificationStyledTextModule = require(Parent.NotificationStyledText)
 local NotificationThumbnailModule = require(Parent.NotificationThumbnail)
 local ToastHoldButtonModule = require(Parent.ToastHoldButton)
 local TypeModule = require(Parent1.type)
-local UIBlox = DependenciesModule.UIBlox
+local UIBlox = require(Parent1.dependencies).UIBlox
 local UseStyleFunction = UIBlox.Core.Style.useStyle
 local ImageSetLabel = UIBlox.Core.ImageSet.ImageSetLabel
 local Interactable = UIBlox.Core.Control.Interactable
@@ -43,8 +39,8 @@ return function(p1)
 			local Flag = false
 			
 			if Thumbnail then
-				for _, Value in Thumbnail do
-					if not IsUserThumbnailFunction(Value) then
+				for _, value in Thumbnail do
+					if not IsUserThumbnailFunction(value) then
 						Flag = true
 						break
 					end
@@ -62,10 +58,10 @@ return function(p1)
 	local Size700 = UseStyleResult.Tokens.Size.Size_700
 	local TextBody = UseNotificationCardStateModule("textBody")
 	local TextBodyEntry = TextBody and TextBody[1]
-	local Data = TextBodyEntry and (TextBodyEntry.title and {
+	local Config = TextBodyEntry and (TextBodyEntry.title and {
 		LayoutOrder = 1,
 		Text = TextBodyEntry.title,
-		MaxSize = Vector2.new(math.huge, FontSize * 2),
+		MaxSize = Vector2.new(1e999, FontSize * 2),
 		Size = UDim2.new(1, 0, 0, 0),
 		TextSize = FontSize,
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -74,10 +70,10 @@ return function(p1)
 		TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
 		testTag = if FFlagLuaAppAddTestIdsForArrow then "data-testid=--toast-notification-title" else nil
 	})
-	local Data1 = TextBodyEntry and (TextBodyEntry.label and {
+	local Config1 = TextBodyEntry and (TextBodyEntry.label and {
 		LayoutOrder = 2,
 		Text = TextBodyEntry.label,
-		MaxSize = Vector2.new(math.huge, FontSize1 * 2),
+		MaxSize = Vector2.new(1e999, FontSize1 * 2),
 		Size = UDim2.new(1, 0, 0, 0),
 		TextSize = FontSize1,
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -136,8 +132,8 @@ return function(p1)
 					VerticalAlignment = Enum.VerticalAlignment.Top,
 					Padding = UDim.new(0, DefaultTextContentPadding)
 				}),
-				ToastTitle = Data and ReactModule.createElement(NotificationStyledTextModule, Data),
-				ToastSubtitle = Data1 and ReactModule.createElement(NotificationStyledTextModule, Data1)
+				ToastTitle = Config and ReactModule.createElement(NotificationStyledTextModule, Config),
+				ToastSubtitle = Config1 and ReactModule.createElement(NotificationStyledTextModule, Config1)
 			}),
 			ToastHoldButton = ReactModule.createElement(ToastHoldButtonModule, {
 				layoutOrder = 3,

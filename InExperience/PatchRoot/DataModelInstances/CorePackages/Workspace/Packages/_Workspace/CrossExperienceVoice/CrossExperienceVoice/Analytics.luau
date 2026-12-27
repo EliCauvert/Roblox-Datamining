@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("CrossExperienceVoice").Parent.SocialLuaAnalytics)
-local AnalyticsFactory = SocialLuaAnalyticsModule.Analytics.AnalyticsFactory
+﻿local SocialLuaAnalyticsModule = require(script:FindFirstAncestor("CrossExperienceVoice").Parent.SocialLuaAnalytics)
 local DefaultAnalyticsService = SocialLuaAnalyticsModule.Analytics.DefaultAnalyticsService
 local PlaySessionId = game:GetService("RbxAnalyticsService"):GetPlaySessionId()
 
 return {
-	Analytics = AnalyticsFactory.setUpAnalyticsFactory({
+	Analytics = SocialLuaAnalyticsModule.Analytics.AnalyticsFactory.setUpAnalyticsFactory({
 		eventLists = {
 			EventStream = require(script.EventStreamActionList),
 			Diag = require(script.DiagActionList),

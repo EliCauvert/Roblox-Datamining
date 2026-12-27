@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local AdGuiInteractivity = script:FindFirstAncestor("AdGuiInteractivity")
+﻿local AdGuiInteractivity = script:FindFirstAncestor("AdGuiInteractivity")
 local Parent = AdGuiInteractivity.Parent
 local ReactModule = require(Parent.React)
 local LinkingProtocolModule = require(Parent.LinkingProtocol)
@@ -31,15 +28,6 @@ return function(p1)
 			AdvertiserName = AdvertiserName
 		}
 	})
-	local StaticBodyText = if AdvertiserName == "" then UseLocalizationResult.StaticBodyText else UseLocalizationResult.DynamicAdvertiserBodyText
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: Default (upval), ImmersiveBrandedAdsLearnMoreUrl (upval), AdsInteractivityTelemetryModule (upval), p1 (copy)
-		Default:openURL(ImmersiveBrandedAdsLearnMoreUrl):catch(function(_)
-			-- upvalues: AdsInteractivityTelemetryModule (upval), p1 (upval)
-			AdsInteractivityTelemetryModule.logImmersiveBrandedAdLinkingFailedCounter("whyThisAd.learnMore")
-			p1.onDismiss()
-		end)
-	end, { p1.onDismiss })
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		dialog = ReactModule.createElement(Dialog.Root, {
@@ -52,13 +40,23 @@ return function(p1)
 			dialogTitle = ReactModule.createElement(Dialog.Title, { text = UseLocalizationResult.WhyThisAdText }),
 			dialogContent = ReactModule.createElement(Dialog.Content, nil, {
 				content = ReactModule.createElement(View, { tag = "col size-full-0 auto-y gap-small" }, {
-					dialogText = ReactModule.createElement(Dialog.Text, { LayoutOrder = 1, Text = StaticBodyText }),
+					dialogText = ReactModule.createElement(Dialog.Text, {
+						LayoutOrder = 1,
+						Text = if AdvertiserName == "" then UseLocalizationResult.StaticBodyText else UseLocalizationResult.DynamicAdvertiserBodyText
+					}),
 					link = ReactModule.createElement(Button, {
 						LayoutOrder = 2,
 						icon = "icons/navigation/externallink",
 						text = UseLocalizationResult.LearnMoreLinkText,
 						variant = ButtonVariant.Link,
-						onActivated = UseResult,
+						onActivated = ReactModule.useCallback(function()
+							-- upvalues: Default (upval), ImmersiveBrandedAdsLearnMoreUrl (upval), AdsInteractivityTelemetryModule (upval), p1 (copy)
+							Default:openURL(ImmersiveBrandedAdsLearnMoreUrl):catch(function(_)
+								-- upvalues: AdsInteractivityTelemetryModule (upval), p1 (upval)
+								AdsInteractivityTelemetryModule.logImmersiveBrandedAdLinkingFailedCounter("whyThisAd.learnMore")
+								p1.onDismiss()
+							end)
+						end, { p1.onDismiss }),
 						size = InputSize.Small
 					})
 				})

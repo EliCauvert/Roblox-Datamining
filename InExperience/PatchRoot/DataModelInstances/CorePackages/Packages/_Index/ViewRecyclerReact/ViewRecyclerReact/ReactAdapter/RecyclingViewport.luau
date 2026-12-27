@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ViewRecyclerModule = require(ViewRecyclerReact.Parent.ViewRecycler)
@@ -15,10 +12,12 @@ local CreateElementFunction = ReactModule.createElement
 local ShallowTable = ViewRecyclerModule.Adapter._Private.ShallowTable
 local Frozen = table.freeze({ "axis", "activationMargin", "retentionMargin" })
 
-local function assignRef(Callback: (any) -> (), Current)
+local function _(Callback: (any) -> (), Current)
 	if Callback == nil then return end
 	if type(Callback) == "function" then
 		Callback(Current)
+		
+		return
 	else
 		Callback.current = Current
 	end
@@ -57,6 +56,8 @@ return {
 				if ScrollingFrameRefFunction == nil then return end
 				if type(ScrollingFrameRefFunction) == "function" then
 					ScrollingFrameRefFunction(Current)
+					
+					return
 				else
 					ScrollingFrameRefFunction.current = Current
 				end
@@ -68,22 +69,22 @@ return {
 					UseStateResult1.destroy()
 				end
 			end, { UseStateResult1 })
-			local Data = {
+			local config = {
 				Size = UDim2.fromScale(1, 1),
 				ScrollingDirection = if p2.axis == Axis.X then Enum.ScrollingDirection.X else Enum.ScrollingDirection.Y,
 				ref = UseResult
 			}
 			
 			if p2.scrollingFrameProps ~= nil then
-				for i, ScrollingFrameProp in p2.scrollingFrameProps do
-					if Data[i] ~= nil then
+				for i, scrollingFrameProp in p2.scrollingFrameProps do
+					if config[i] ~= nil then
 						error(`RecyclingViewport: {tostring(i)} is already used by ViewRecycler`)
 					end
-					Data[i] = ScrollingFrameProp
+					config[i] = scrollingFrameProp
 				end
 			end
 			local Element = CreateElementFunction(RecyclingViewportContextModule.Provider, { value = UseStateResult2 }, {
-				Viewport = CreateElementFunction("ScrollingFrame", Data, p2.children)
+				Viewport = CreateElementFunction("ScrollingFrame", config, p2.children)
 			})
 			
 			if FFlagViewRecyclerReact084 or FFlagViewRecyclerReact08 or UseContextResult == nil then

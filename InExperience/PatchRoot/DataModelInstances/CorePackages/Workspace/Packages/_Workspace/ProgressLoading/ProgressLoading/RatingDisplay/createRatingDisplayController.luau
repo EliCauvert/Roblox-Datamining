@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
-
-local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
 local Parent = ProgressLoading.Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(Parent.DataHydration.DataHydrationTypes)
@@ -13,12 +10,12 @@ local FFlagIarcRejoinSkipMatureHoldModule = require(ProgressLoading.Flags.FFlagI
 local FFlagIarcRejoinCheckRatingChangeModule = require(ProgressLoading.Flags.FFlagIarcRejoinCheckRatingChange)
 local _ = require(script.Parent.RatingDisplayControllerTypes)
 
-local function isShowable(p1): boolean
+local function _(p1): boolean
 	return p1.sourceType == "RATING_SOURCE_TYPE_RA" and type(p1.rating) == "string" and p1.rating ~= ""
 end
 
-local function requiresHold(DisplayRating): boolean --[[ Line: 53 | Recovered 4 calls inlined by the compiler ]]
-	return DisplayRating.tier == "RATING_TIER_MATURE"
+local _ = function(p1): boolean
+	return p1.tier == "RATING_TIER_MATURE"
 end
 
 local function getDefaultUserId()
@@ -36,7 +33,7 @@ local function getDefaultUserId()
 end
 
 return function(p1, p2)
-	-- upvalues: ExperienceGuidelinesModule (copy), getDefaultUserId (copy), FIntGameJoinRatingDisplayDurationMsModule (copy), FIntGameJoinRatingResolveWaitMsModule (copy), SignalsModule (copy), FFlagIarcRejoinSkipMatureHoldModule (copy), ProgressLoading (copy), FFlagIarcRejoinCheckRatingChangeModule (copy), FFlagDataHydrationAccountResetGenerationModule (copy), requiresHold (copy)
+	-- upvalues: ExperienceGuidelinesModule (copy), getDefaultUserId (copy), FIntGameJoinRatingDisplayDurationMsModule (copy), FIntGameJoinRatingResolveWaitMsModule (copy), SignalsModule (copy), FFlagIarcRejoinSkipMatureHoldModule (copy), ProgressLoading (copy), FFlagIarcRejoinCheckRatingChangeModule (copy), FFlagDataHydrationAccountResetGenerationModule (copy)
 	local GetAndFetchRatingDisplayFunction = nil
 	local GetAccountResetGenerationFunction = nil
 	
@@ -63,15 +60,15 @@ return function(p1, p2)
 		return if SignalResult then SignalResult.displayRating else nil
 	end)
 	local Computed1 = SignalsModule.createComputed(function(p3): boolean
-		-- upvalues: FFlagIarcRejoinSkipMatureHoldModule (upval), Signal1 (copy), Computed (copy), requiresHold (upval)
+		-- upvalues: FFlagIarcRejoinSkipMatureHoldModule (upval), Signal1 (copy), Computed (copy)
 		if FFlagIarcRejoinSkipMatureHoldModule then
 			local SignalResult = Signal1(p3)
 			
-			return SignalResult ~= nil and (requiresHold(SignalResult.displayRating) and not SignalResult.skipHold)
+			return SignalResult ~= nil and (SignalResult.displayRating.tier == "RATING_TIER_MATURE" and not SignalResult.skipHold)
 		else
 			local ComputedResult = Computed(p3)
 			
-			return ComputedResult ~= nil and requiresHold(ComputedResult)
+			return ComputedResult ~= nil and ComputedResult.tier == "RATING_TIER_MATURE"
 		end
 	end)
 	local Computed2 = SignalsModule.createComputed(function(p3)
@@ -88,14 +85,14 @@ return function(p1, p2)
 	local DelayedThread = nil
 	local DelayedThread1 = nil
 	
-	local function cancel(DelayedThread) --[[ Line: 129 | Recovered 7 calls inlined by the compiler ]]
-		if DelayedThread then
-			task.cancel(DelayedThread)
+	local function _(p3)
+		if p3 then
+			task.cancel(p3)
 		end
 		return nil
 	end
 	
-	local function fingerprintRating(DisplayRating)
+	local _ = function(DisplayRating)
 		local Success, Result = pcall(function()
 			-- upvalues: DisplayRating (copy)
 			return require(script.Parent.RejoinHistory).fingerprint(DisplayRating)
@@ -104,11 +101,11 @@ return function(p1, p2)
 		return if Success then Result else nil
 	end
 	
-	local function recordRejoin(UniverseId, RejoinFingerprint) --[[ Line: 145 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function(p3, p4)
 		-- upvalues: GetUserId (copy), GetNowSec (copy), ProgressLoading (upval)
 		local Success, Result = pcall(function()
-			-- upvalues: GetUserId (upval), UniverseId (copy), RejoinFingerprint (copy), GetNowSec (upval)
-			return require(script.Parent.RejoinHistory).record(GetUserId(), UniverseId, RejoinFingerprint, GetNowSec())
+			-- upvalues: GetUserId (upval), p3 (copy), p4 (copy), GetNowSec (upval)
+			return require(script.Parent.RejoinHistory).record(GetUserId(), p3, p4, GetNowSec())
 		end)
 		
 		if not Success or not Result then
@@ -127,12 +124,12 @@ return function(p1, p2)
 	end
 	
 	local function reportPresented()
-		-- upvalues: Flag (ref), Signal (copy), ClockTime (ref), Signal2 (copy), DelayedThread (ref), FIntGameJoinRatingDisplayDurationMsModule (copy), FFlagIarcRejoinSkipMatureHoldModule (upval), Signal1 (copy), GetUserId (copy), GetNowSec (copy), ProgressLoading (upval), recordRejoin (copy)
+		-- upvalues: Flag (ref), Signal (copy), ClockTime (ref), Signal2 (copy), DelayedThread (ref), FIntGameJoinRatingDisplayDurationMsModule (copy), FFlagIarcRejoinSkipMatureHoldModule (upval), Signal1 (copy), GetUserId (copy), GetNowSec (copy), ProgressLoading (upval)
 		if not Flag and Signal(false) == "WaitingForPresentation" then
 			ClockTime = os.clock()
 			Signal2("Displaying")
 			DelayedThread = task.delay(FIntGameJoinRatingDisplayDurationMsModule / 1000, function()
-				-- upvalues: DelayedThread (upval), FFlagIarcRejoinSkipMatureHoldModule (upval), Signal1 (upval), GetUserId (upval), GetNowSec (upval), ProgressLoading (upval), Signal2 (upval), recordRejoin (upval)
+				-- upvalues: DelayedThread (upval), FFlagIarcRejoinSkipMatureHoldModule (upval), Signal1 (upval), GetUserId (upval), GetNowSec (upval), ProgressLoading (upval), Signal2 (upval)
 				DelayedThread = nil
 				
 				if FFlagIarcRejoinSkipMatureHoldModule then
@@ -141,11 +138,20 @@ return function(p1, p2)
 					if SignalResult and SignalResult.rejoinFingerprint then
 						local UniverseId = SignalResult.universeId
 						local RejoinFingerprint = SignalResult.rejoinFingerprint
-						recordRejoin(UniverseId, RejoinFingerprint)
+						local Success, Result = pcall(function()
+							-- upvalues: GetUserId (upval), UniverseId (copy), RejoinFingerprint (copy), GetNowSec (upval)
+							return require(script.Parent.RejoinHistory).record(GetUserId(), UniverseId, RejoinFingerprint, GetNowSec())
+						end)
+						
+						if not Success or not Result then
+							require(ProgressLoading.LoadingScreenTelemetry).countRatingRejoinRecordFailed()
+						end
 					end
 				end
 				Signal2("Complete")
 			end)
+			
+			return
 		end
 	end
 	
@@ -154,7 +160,7 @@ return function(p1, p2)
 	if p1.showedMaturityRating and FFlagIarcRejoinSkipMatureHoldModule then
 		local UniverseId1 = nil
 		Callback = SignalsModule.createEffect(function(p3)
-			-- upvalues: p1 (copy), UniverseId1 (ref), FFlagDataHydrationAccountResetGenerationModule (upval), GetAccountResetGenerationFunction (ref), GetAndFetchRatingDisplayFunction (ref), GetUserId (copy), GetNowSec (copy), ProgressLoading (upval), recordRejoin (copy), requiresHold (upval)
+			-- upvalues: p1 (copy), UniverseId1 (ref), FFlagDataHydrationAccountResetGenerationModule (upval), GetAccountResetGenerationFunction (ref), GetAndFetchRatingDisplayFunction (ref), GetUserId (copy), GetNowSec (copy), ProgressLoading (upval)
 			local UniverseId: number = p1.getUniverseId(p3)
 			
 			if UniverseId <= 0 or UniverseId == UniverseId1 then return end
@@ -168,7 +174,7 @@ return function(p1, p2)
 			local DataResult = AndFetchRatingDisplay.data(p3)
 			local DisplayRating = if DataResult then DataResult.displayRating else nil
 			
-			if DisplayRating and (DisplayRating.sourceType == "RATING_SOURCE_TYPE_RA" and (type(DisplayRating.rating) == "string" and DisplayRating.rating ~= "")) and requiresHold(DisplayRating) then
+			if DisplayRating and (DisplayRating.sourceType == "RATING_SOURCE_TYPE_RA" and (type(DisplayRating.rating) == "string" and DisplayRating.rating ~= "")) and DisplayRating.tier == "RATING_TIER_MATURE" then
 				local Success, Result = pcall(function()
 					-- upvalues: DisplayRating (copy)
 					return require(script.Parent.RejoinHistory).fingerprint(DisplayRating)
@@ -176,13 +182,20 @@ return function(p1, p2)
 				local Result1 = if Success then Result else nil
 				
 				if Result1 then
-					recordRejoin(UniverseId, Result1)
+					local Success1, Result2 = pcall(function()
+						-- upvalues: GetUserId (upval), UniverseId (copy), Result1 (copy), GetNowSec (upval)
+						return require(script.Parent.RejoinHistory).record(GetUserId(), UniverseId, Result1, GetNowSec())
+					end)
+					
+					if not Success1 or not Result2 then
+						require(ProgressLoading.LoadingScreenTelemetry).countRatingRejoinRecordFailed()
+					end
 				end
 			end
 		end)
 	elseif not p1.showedMaturityRating then
 		Callback = SignalsModule.createEffect(function(p3)
-			-- upvalues: p1 (copy), UniverseId (ref), DelayedThread (ref), ClockTime (ref), Signal2_1 (copy), Signal2 (copy), Flag2 (ref), Signal2_3 (copy), FFlagDataHydrationAccountResetGenerationModule (upval), GetAccountResetGenerationFunction (ref), GetAndFetchRatingDisplayFunction (ref), Signal2_2 (copy), Flag1 (ref), FFlagIarcRejoinSkipMatureHoldModule (upval), evaluateRejoin (copy), ProgressLoading (upval), cancel (copy), requiresHold (upval)
+			-- upvalues: p1 (copy), UniverseId (ref), DelayedThread (ref), ClockTime (ref), Signal2_1 (copy), Signal2 (copy), Flag2 (ref), Signal2_3 (copy), FFlagDataHydrationAccountResetGenerationModule (upval), GetAccountResetGenerationFunction (ref), GetAndFetchRatingDisplayFunction (ref), Signal2_2 (copy), Flag1 (ref), FFlagIarcRejoinSkipMatureHoldModule (upval), evaluateRejoin (copy), ProgressLoading (upval)
 			local UniverseId1: number = p1.getUniverseId(p3)
 			
 			if UniverseId1 <= 0 then return end
@@ -190,7 +203,11 @@ return function(p1, p2)
 				if UniverseId == UniverseId1 then return end
 				UniverseId = nil
 				local DelayedThread1 = DelayedThread
-				DelayedThread = cancel(DelayedThread1)
+				
+				if DelayedThread1 then
+					task.cancel(DelayedThread1)
+				end
+				DelayedThread = nil
 				ClockTime = nil
 				Signal2_1(nil)
 				Signal2("Resolving")
@@ -220,9 +237,9 @@ return function(p1, p2)
 				
 				return
 			end
-			local Data = { universeId = UniverseId1, displayRating = DisplayRating }
+			local config = { universeId = UniverseId1, displayRating = DisplayRating }
 			
-			if FFlagIarcRejoinSkipMatureHoldModule and requiresHold(DisplayRating) then
+			if FFlagIarcRejoinSkipMatureHoldModule and DisplayRating.tier == "RATING_TIER_MATURE" then
 				local Success, Result = pcall(function()
 					-- upvalues: DisplayRating (copy)
 					return require(script.Parent.RejoinHistory).fingerprint(DisplayRating)
@@ -232,16 +249,16 @@ return function(p1, p2)
 				
 				if EvaluateRejoinResult then
 					require(ProgressLoading.LoadingScreenTelemetry).countRatingRejoinEvaluated(EvaluateRejoinResult)
-					Data.skipHold = EvaluateRejoinResult.skip
+					config.skipHold = EvaluateRejoinResult.skip
 				end
-				Data.rejoinFingerprint = Result1
+				config.rejoinFingerprint = Result1
 			end
-			Signal2_1(Data)
+			Signal2_1(config)
 			Signal2("WaitingForPresentation")
 		end)
 	end
-	local function stop(p3)
-		-- upvalues: Flag (ref), Callback (ref), DelayedThread (ref), DelayedThread1 (ref), Signal2 (copy), cancel (copy)
+	local _ = function(p3)
+		-- upvalues: Flag (ref), Callback (ref), DelayedThread (ref), DelayedThread1 (ref), Signal2 (copy)
 		Flag = true
 		
 		if Callback then
@@ -249,9 +266,17 @@ return function(p1, p2)
 			Callback = nil
 		end
 		local DelayedThread2 = DelayedThread
-		DelayedThread = cancel(DelayedThread2)
+		
+		if DelayedThread2 then
+			task.cancel(DelayedThread2)
+		end
+		DelayedThread = nil
 		local DelayedThread3 = DelayedThread1
-		DelayedThread1 = cancel(DelayedThread3)
+		
+		if DelayedThread3 then
+			task.cancel(DelayedThread3)
+		end
+		DelayedThread1 = nil
 		
 		if p3 then
 			Signal2(p3)
@@ -276,6 +301,8 @@ return function(p1, p2)
 			
 			if Signal3(false) then
 				Signal2_3(true)
+				
+				return
 			else
 				DelayedThread1 = task.delay(FIntGameJoinRatingResolveWaitMsModule / 1000, function()
 					-- upvalues: DelayedThread1 (upval), Flag2 (upval), Signal (upval), Signal2_3 (upval)
@@ -290,7 +317,7 @@ return function(p1, p2)
 		end,
 		reportPresented = reportPresented,
 		abort = function()
-			-- upvalues: Signal (copy), Flag (ref), Callback (ref), DelayedThread (ref), DelayedThread1 (ref), Signal2 (copy), cancel (copy)
+			-- upvalues: Signal (copy), Flag (ref), Callback (ref), DelayedThread (ref), DelayedThread1 (ref), Signal2 (copy)
 			local SignalResult = Signal(false)
 			local Aborted = if SignalResult == "Complete" or SignalResult == "Suppressed" then nil else "Aborted"
 			Flag = true
@@ -300,16 +327,24 @@ return function(p1, p2)
 				Callback = nil
 			end
 			local DelayedThread2 = DelayedThread
-			DelayedThread = cancel(DelayedThread2)
+			
+			if DelayedThread2 then
+				task.cancel(DelayedThread2)
+			end
+			DelayedThread = nil
 			local DelayedThread3 = DelayedThread1
-			DelayedThread1 = cancel(DelayedThread3)
+			
+			if DelayedThread3 then
+				task.cancel(DelayedThread3)
+			end
+			DelayedThread1 = nil
 			
 			if Aborted then
 				Signal2(Aborted)
 			end
 		end,
 		destroy = function()
-			-- upvalues: Flag (ref), Callback (ref), DelayedThread (ref), DelayedThread1 (ref), cancel (copy)
+			-- upvalues: Flag (ref), Callback (ref), DelayedThread (ref), DelayedThread1 (ref)
 			Flag = true
 			
 			if Callback then
@@ -317,9 +352,17 @@ return function(p1, p2)
 				Callback = nil
 			end
 			local DelayedThread2 = DelayedThread
-			DelayedThread = cancel(DelayedThread2)
+			
+			if DelayedThread2 then
+				task.cancel(DelayedThread2)
+			end
+			DelayedThread = nil
 			local DelayedThread3 = DelayedThread1
-			DelayedThread1 = cancel(DelayedThread3)
+			
+			if DelayedThread3 then
+				task.cancel(DelayedThread3)
+			end
+			DelayedThread1 = nil
 		end
 	}
 end

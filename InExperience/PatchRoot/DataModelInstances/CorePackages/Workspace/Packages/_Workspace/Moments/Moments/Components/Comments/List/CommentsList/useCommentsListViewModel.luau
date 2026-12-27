@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.5ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -9,7 +6,6 @@ local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local ViewRecyclerModule = require(Parent.ViewRecycler)
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local FFlagMomentsComments = require(Parent.SharedFlags).FFlagMomentsComments
 local FFlagMomentsCommentActionsRealtimeModule = require(Moments.Flags.FFlagMomentsCommentActionsRealtime)
 local FFlagMomentsCommentTranslationModule = require(Moments.Flags.FFlagMomentsCommentTranslation)
@@ -18,7 +14,7 @@ local FFlagMomentsCommentsRevealAfterMeasureModule = require(Moments.Flags.FFlag
 local FFlagMomentsCommentsScrollToPostedCommentModule = require(Moments.Flags.FFlagMomentsCommentsScrollToPostedComment)
 local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
 local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
-local EventNames = MomentsCommonModule.Analytics.EventNames
+local EventNames = require(Parent.MomentsCommon).Analytics.EventNames
 local MomentsGetMomentsCommentsStoreModule = require(Parent.DataHydration.MomentsGetMomentsCommentsStore)
 local MomentsGetMomentsReactionsStoreModule = require(Parent.DataHydration.MomentsGetMomentsReactionsStore)
 local MomentsResolveEmoteIdModule = require(Parent.DataHydration.MomentsResolveEmoteId)
@@ -43,18 +39,18 @@ local UseCommentsListRevealModule = require(script.Parent.useCommentsListReveal)
 local Players = game:GetService("Players")
 local LoadStatus = CommentCollectionTypesModule.LoadStatus
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Config = {
+local config = {
 	deleteFailed = "Feature.Moments.Label.CommentDeleteFailed"
 }
 
-local function showDeleteFailedToast(Title) --[[ Line: 81 | Recovered 1 call inlined by the compiler ]]
+local function _(Title)
 	-- upvalues: GetToastStoreModule (copy)
 	GetToastStoreModule(false).triggerToast({ text = "", title = Title })
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), Players (copy), GetCommentCollectionStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), CreateExpandedCommentsStoreModule (copy), FFlagMomentsCommentTranslationModule (copy), CreateToggledTranslationsStoreModule (copy), SignalsModule (copy), BuildCommentRowsModule (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagMomentsCommentTranslationShownByDefaultModule (copy), MomentsGetMomentsReactionsStoreModule (copy), MomentsResolveEmoteIdModule (copy), ReactionTypeModule (copy), UseCommentCapabilitiesModule (copy), FoundationModule (copy), ViewRecyclerModule (copy), LoadStatus (copy), CommentsListItemsModule (copy), FFlagMomentsCommentLevelEventsModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), UseCommentsListRevealModule (copy), GetCommentsSheetStoreModule (copy), GetImpressionCommentsModule (copy), GetCommentsListCoordinatorModule (copy), FFlagMomentsComments (copy), EventNames (copy), UseMomentsHostFunction (copy), FFlagMomentsCommentActionsRealtimeModule (copy), GetToastStoreModule (copy), FFlagMomentsCommentsScrollToPostedCommentModule (copy), showDeleteFailedToast (copy)
-	local DeleteFailed = UseLocalizationFunction(Config).deleteFailed
+	-- upvalues: UseLocalizationFunction (copy), config (copy), Players (copy), GetCommentCollectionStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), CreateExpandedCommentsStoreModule (copy), FFlagMomentsCommentTranslationModule (copy), CreateToggledTranslationsStoreModule (copy), SignalsModule (copy), BuildCommentRowsModule (copy), MomentsGetMomentsCommentsStoreModule (copy), FFlagMomentsCommentTranslationShownByDefaultModule (copy), MomentsGetMomentsReactionsStoreModule (copy), MomentsResolveEmoteIdModule (copy), ReactionTypeModule (copy), UseCommentCapabilitiesModule (copy), FoundationModule (copy), ViewRecyclerModule (copy), LoadStatus (copy), CommentsListItemsModule (copy), FFlagMomentsCommentLevelEventsModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), UseCommentsListRevealModule (copy), GetCommentsSheetStoreModule (copy), GetImpressionCommentsModule (copy), GetCommentsListCoordinatorModule (copy), FFlagMomentsComments (copy), EventNames (copy), UseMomentsHostFunction (copy), FFlagMomentsCommentActionsRealtimeModule (copy), GetToastStoreModule (copy), FFlagMomentsCommentsScrollToPostedCommentModule (copy)
+	local DeleteFailed = UseLocalizationFunction(config).deleteFailed
 	local LocalPlayer = Players.LocalPlayer
 	local Name = if LocalPlayer == nil then "" else LocalPlayer.Name
 	local CommentCollectionStoreModule = GetCommentCollectionStoreModule(false)
@@ -112,13 +108,10 @@ return function(p1)
 			
 			if GetCachedEmojiCatalogFunction == nil then
 				return nil
-			end
-			local CachedEmojiCatalog = GetCachedEmojiCatalogFunction(p2)
-			
-			if CachedEmojiCatalog.source == "cache" and CachedEmojiCatalog.status == "Ready" then
-				return MomentsResolveEmoteIdModule.resolveOptionalEmoteIdForReaction(CachedEmojiCatalog.emojis, ReactionTypeModule.ThumbsUp)
 			else
-				return nil
+				local CachedEmojiCatalog = GetCachedEmojiCatalogFunction(p2)
+				
+				return if CachedEmojiCatalog.source == "cache" and CachedEmojiCatalog.status == "Ready" then MomentsResolveEmoteIdModule.resolveOptionalEmoteIdForReaction(CachedEmojiCatalog.emojis, ReactionTypeModule.ThumbsUp) else nil
 			end
 		end)
 	end, { MomentsGetMomentsReactionsStoreModuleResult })))
@@ -143,8 +136,8 @@ return function(p1)
 		-- upvalues: UseSignalStateResult1 (copy), LoadMoreStatus (copy), LoadStatus (upval), CommentsListItemsModule (upval), IsReadOnly (copy)
 		local Buffer = table.create(#UseSignalStateResult1 + 2)
 		
-		for i, Value in UseSignalStateResult1 do
-			Buffer[i] = Value
+		for i, value in UseSignalStateResult1 do
+			Buffer[i] = value
 		end
 		if LoadMoreStatus == LoadStatus.Loading or LoadMoreStatus == LoadStatus.Failed then
 			table.insert(Buffer, CommentsListItemsModule.loadMore(LoadMoreStatus))
@@ -162,11 +155,11 @@ return function(p1)
 		}
 	end, { UseMemoResult1 })
 	local OnRevealed = p1.onRevealed
-	local Enabled = true
+	local v1 = true
 	
 	if FFlagMomentsCommentLevelEventsModule and FFlagMomentsCommentsRevealAfterMeasureModule then
 		local UseStateResult2_1
-		Enabled, UseStateResult2_1 = ReactModule.useState(false)
+		v1, UseStateResult2_1 = ReactModule.useState(false)
 		local OnRevealedFunction = p1.onRevealed
 		OnRevealed = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult2_1 (copy), OnRevealedFunction (copy)
@@ -177,7 +170,7 @@ return function(p1)
 			end
 		end, { OnRevealedFunction or false })
 	end
-	local v1 = nil
+	local v2 = nil
 	local OnVisibleItemsPresented = nil
 	
 	if FFlagMomentsCommentsRevealAfterMeasureModule and FFlagMomentsCommentsAttachSheetScrollerModule then
@@ -202,12 +195,12 @@ return function(p1)
 			end
 		end, { UseResult })
 	elseif FFlagMomentsCommentsRevealAfterMeasureModule then
-		v1 = UseCommentsListRevealModule(UseStateResult2, UseMemoResult1, OnRevealed)
+		v2 = UseCommentsListRevealModule(UseStateResult2, UseMemoResult1, OnRevealed)
 	end
-	local OnVisibleRangeChanged = if v1 == nil then nil else v1.onVisibleRangeChanged
+	local OnVisibleRangeChanged = if v2 == nil then nil else v2.onVisibleRangeChanged
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseResult1 = nil
-	local Callback1 = nil
+	local Callback = nil
 	
 	if FFlagMomentsCommentLevelEventsModule then
 		local RecommendationSession = GetCommentsSheetStoreModule(false).getRecommendationSession(p1.feedItemId, p1.sessionId)
@@ -216,10 +209,10 @@ return function(p1)
 		local UseRefResult4 = ReactModule.useRef(nil)
 		local ActionsFrame = p1.actionsFrame
 		local UseResult2 = ReactModule.useCallback(function()
-			-- upvalues: UseRefResult2 (copy), RecommendationSession (copy), ActionsFrame (copy), Enabled (ref), UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2 (copy), UseRefResult4 (copy), GetImpressionCommentsModule (upval), UseMemoResult1 (copy), MomentsGetMomentsCommentsStoreModuleResult (copy)
+			-- upvalues: UseRefResult2 (copy), RecommendationSession (copy), ActionsFrame (copy), v1 (ref), UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2 (copy), UseRefResult4 (copy), GetImpressionCommentsModule (upval), UseMemoResult1 (copy), MomentsGetMomentsCommentsStoreModuleResult (copy)
 			local Current = UseRefResult2.current
 			
-			if RecommendationSession == nil or Current == nil or ActionsFrame == nil or not Enabled then return end
+			if RecommendationSession == nil or Current == nil or ActionsFrame == nil or not v1 then return end
 			local LastIndex = Current.lastIndex
 			local Current1 = UseRefResult1.current
 			
@@ -242,28 +235,30 @@ return function(p1)
 						return MomentsGetMomentsCommentsStoreModuleResult.getCachedComment(p2).data(false)
 					end
 				}))
+				
+				return
 			end
 		end, {
 			RecommendationSession or false, UseMemoResult1, UseStateResult2,
-			ActionsFrame or false, Enabled, MomentsGetMomentsCommentsStoreModuleResult
+			ActionsFrame or false, v1, MomentsGetMomentsCommentsStoreModuleResult
 		})
 		ReactModule.useEffect(function()
 			-- upvalues: UseRefResult4 (copy), UseResult2 (copy), UseRefResult1 (copy), ActionsFrame (copy)
 			UseRefResult4.current = nil
 			UseResult2()
-			local Connections = {}
+			local List = {}
 			local Current = UseRefResult1.current
 			
 			if Current ~= nil then
-				table.insert(Connections, Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(UseResult2))
-				table.insert(Connections, Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(UseResult2))
+				table.insert(List, Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(UseResult2))
+				table.insert(List, Current:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(UseResult2))
 			end
 			if ActionsFrame ~= nil then
-				table.insert(Connections, ActionsFrame:GetPropertyChangedSignal("AbsolutePosition"):Connect(UseResult2))
+				table.insert(List, ActionsFrame:GetPropertyChangedSignal("AbsolutePosition"):Connect(UseResult2))
 			end
 			return function()
-				-- upvalues: Connections (copy)
-				for _, Connection in Connections do
+				-- upvalues: List (copy)
+				for _, Connection in List do
 					Connection:Disconnect()
 				end
 			end
@@ -277,22 +272,21 @@ return function(p1)
 				end
 			end
 		end, { RecommendationSession or false })
-		Callback1 = UseResult2
+		Callback = UseResult2
 		UseResult1 = ReactModule.useCallback(function(Current)
 			-- upvalues: UseRefResult3 (copy), UseResult2 (copy)
 			UseRefResult3.current = Current
 			UseResult2()
 		end, { UseResult2 })
-		local Callback = OnVisibleRangeChanged
 		OnVisibleRangeChanged = ReactModule.useCallback(function(Current)
-			-- upvalues: UseRefResult2 (copy), UseResult2 (copy), Callback (copy)
+			-- upvalues: UseRefResult2 (copy), UseResult2 (copy), OnVisibleRangeChanged (copy)
 			UseRefResult2.current = Current
 			UseResult2()
 			
-			if Callback ~= nil then
-				Callback(Current)
+			if OnVisibleRangeChanged ~= nil then
+				OnVisibleRangeChanged(Current)
 			end
-		end, { UseResult2, Callback or false })
+		end, { UseResult2, OnVisibleRangeChanged or false })
 	end
 	local CommentsListCoordinatorModule = GetCommentsListCoordinatorModule(false)
 	local UseResult3 = ReactModule.useCallback(function()
@@ -321,14 +315,14 @@ return function(p1)
 		UseResult5()
 	end, { UseResult5 })
 	local UseResult7 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult6 (copy), UseResult5 (copy), Callback1 (ref)
+		-- upvalues: UseRefResult6 (copy), UseResult5 (copy), Callback (ref)
 		UseRefResult6.current = Current
 		UseResult5()
 		
-		if Callback1 ~= nil then
-			Callback1()
+		if Callback ~= nil then
+			Callback()
 		end
-	end, { UseResult5, Callback1 or false })
+	end, { UseResult5, Callback or false })
 	local UseResult8 = ReactModule.useCallback(function()
 		-- upvalues: CommentsListCoordinatorModule (copy), p1 (copy)
 		CommentsListCoordinatorModule.retryLoadMore(p1.feedItemId, p1.sessionId)
@@ -362,11 +356,7 @@ return function(p1)
 				reactionSelected = tostring(not p4)
 			})
 		end
-		if p4 then
-			return CommentsListCoordinatorModule.ensureReactionAbsent(p1.feedItemId, CommentId, p2, p3)
-		else
-			return CommentsListCoordinatorModule.ensureReactionPresent(p1.feedItemId, CommentId, p2, p3)
-		end
+		return if p4 then CommentsListCoordinatorModule.ensureReactionAbsent(p1.feedItemId, CommentId, p2, p3) else CommentsListCoordinatorModule.ensureReactionPresent(p1.feedItemId, CommentId, p2, p3)
 	end, {
 		CommentsListCoordinatorModule,
 		p1.feedItemId,
@@ -451,10 +441,10 @@ return function(p1)
 		AnalyticsSession
 	})
 	local UseResult14 = ReactModule.useCallback(function(CommentId)
-		-- upvalues: FFlagMomentsComments (upval), AnalyticsSession (copy), EventNames (upval), DeleteFailed (copy), GetToastStoreModule (upval), CommentsListCoordinatorModule (copy), p1 (copy), showDeleteFailedToast (upval)
+		-- upvalues: FFlagMomentsComments (upval), AnalyticsSession (copy), EventNames (upval), DeleteFailed (copy), GetToastStoreModule (upval), CommentsListCoordinatorModule (copy), p1 (copy)
 		return CommentsListCoordinatorModule.deleteComment(p1.feedItemId, CommentId, function()
-			-- upvalues: DeleteFailed (upval), GetToastStoreModule (upval), showDeleteFailedToast (upval)
-			showDeleteFailedToast(DeleteFailed)
+			-- upvalues: DeleteFailed (upval), GetToastStoreModule (upval)
+			GetToastStoreModule(false).triggerToast({ text = "", title = DeleteFailed })
 		end, if FFlagMomentsComments and AnalyticsSession ~= nil then function()
 			-- upvalues: AnalyticsSession (upval), EventNames (upval), CommentId (copy)
 			AnalyticsSession.logEvent(EventNames.MomentCommentDeleted, { commentId = CommentId })

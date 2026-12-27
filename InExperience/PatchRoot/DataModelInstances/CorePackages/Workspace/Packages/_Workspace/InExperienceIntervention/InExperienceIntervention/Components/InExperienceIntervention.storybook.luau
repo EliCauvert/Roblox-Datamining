@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script:FindFirstAncestor("InExperienceIntervention").Parent
+﻿local Parent = script:FindFirstAncestor("InExperienceIntervention").Parent
 local UIBloxModule = require(Parent.UIBlox)
 UIBloxModule.init((require(Parent.Dev.RobloxAppUIBloxConfig)))
 local ReactModule = require(Parent.React)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local _ = require(script:FindFirstAncestor("DataHydration").Parent.HttpClient)
+﻿local _ = require(script:FindFirstAncestor("DataHydration").Parent.HttpClient)
 
 local function getCsrfToken(p1)
 	local Headers = p1.headers
@@ -9,37 +6,37 @@ local function getCsrfToken(p1)
 	if Headers == nil then
 		return nil
 	end
-	for i, Header in Headers do
+	for i, header in Headers do
 		if string.lower((tostring(i))) == "x-csrf-token" then
-			return Header
+			return header
 		end
 	end
 	return nil
 end
 
-local function mergeHeaders(Headers, List) --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
-	local T = {}
+local function _(List, List1)
+	local t = {}
 	
-	if Headers then
-		for i, Header in Headers do
-			T[i] = Header
+	if List then
+		for i, value in List do
+			t[i] = value
 		end
 	end
-	for i1, Value in List do
-		T[i1] = Value
+	for i1, value1 in List1 do
+		t[i1] = value1
 	end
-	return T
+	return t
 end
 
 return function(p2)
-	-- upvalues: getCsrfToken (copy), mergeHeaders (copy)
+	-- upvalues: getCsrfToken (copy)
 	return {
 		request = function(p3, Callback)
-			-- upvalues: p2 (copy), getCsrfToken (upval), mergeHeaders (upval)
+			-- upvalues: p2 (copy), getCsrfToken (upval)
 			local Flag = false
 			local RequestResult = nil
 			RequestResult = p2.request(p3, function(p4, p5)
-				-- upvalues: Flag (ref), Callback (copy), getCsrfToken (upval), p3 (copy), RequestResult (ref), p2 (upval), mergeHeaders (upval)
+				-- upvalues: Flag (ref), Callback (copy), getCsrfToken (upval), p3 (copy), RequestResult (ref), p2 (upval)
 				if Flag then return end
 				if not p4 or typeof(p5) ~= "table" then
 					Callback(p4, p5)
@@ -58,14 +55,26 @@ return function(p2)
 					
 					return
 				end
-				local Data = { url = p3.url, method = p3.method, body = p3.body }
+				local config = { url = p3.url, method = p3.method, body = p3.body }
 				local Headers = p3.headers
-				local Map = { ["x-csrf-token"] = CsrfToken }
-				Data.headers = mergeHeaders(Headers, Map)
-				RequestResult = p2.request(Data, function(p6, p7)
+				local config1 = { ["x-csrf-token"] = CsrfToken }
+				local Headers1 = {}
+				
+				if Headers then
+					for i, header in Headers do
+						Headers1[i] = header
+					end
+				end
+				for i1, value in config1 do
+					Headers1[i1] = value
+				end
+				config.headers = Headers1
+				RequestResult = p2.request(config, function(p6, p7)
 					-- upvalues: Flag (upval), Callback (upval)
 					if not Flag then
 						Callback(p6, p7)
+						
+						return
 					end
 				end)
 			end)

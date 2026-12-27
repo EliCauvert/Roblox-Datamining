@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
 local FoundationModule = require(Parent.Foundation)
@@ -34,16 +31,16 @@ local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFoc
 local NavigateBacks = {}
 
 if ExpChatTCWAllowKeyboardNav then
-	for _, Value in SelectionInputsModule.Back do
-		if Value.EnumType == Enum.KeyCode then
-			NavigateBacks[Value] = FocusNavigationEventNameEnum.NavigateBack
+	for _, value in SelectionInputsModule.Back do
+		if value.EnumType == Enum.KeyCode then
+			NavigateBacks[value] = FocusNavigationEventNameEnum.NavigateBack
 		end
 	end
 else
 	NavigateBacks[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack
 end
-local T = {}
-local SelectionBehaviorInfo = {
+local t = {}
+local config = {
 	SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
@@ -51,13 +48,13 @@ local SelectionBehaviorInfo = {
 }
 
 local function ChatWindowBody(p1)
-	-- upvalues: CreateNextOrderFunction (copy), ReactModule (copy), FoundationModule (copy), SelectionBehaviorInfo (copy), MessageListAreaModule (copy), FFlagExpChatMessageListInlineMetrics (copy), TextChatWindowInputBarHostModule (copy), ChatWindowTopBannerModule (copy)
+	-- upvalues: CreateNextOrderFunction (copy), ReactModule (copy), FoundationModule (copy), config (copy), MessageListAreaModule (copy), FFlagExpChatMessageListInlineMetrics (copy), TextChatWindowInputBarHostModule (copy), ChatWindowTopBannerModule (copy)
 	local NextOrder = CreateNextOrderFunction()
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		Size = p1.Size or UDim2.fromScale(1, 1),
 		ref = p1.focusRootRef,
-		selectionGroup = if p1.focusNavEnabled then SelectionBehaviorInfo else nil
+		selectionGroup = if p1.focusNavEnabled then config else nil
 	}, {
 		chatView = ReactModule.createElement(FoundationModule.View, { tag = "col fill size-full clip" }, {
 			messageList = ReactModule.createElement(FoundationModule.View, { tag = "fill size-full-0", LayoutOrder = NextOrder() }, {
@@ -101,7 +98,7 @@ end
 local MemoResult = if FFlagExpChatTCWMemoizeChatWindowBodyModule then ReactModule.memo(ChatWindowBody) else ChatWindowBody
 
 local function ChatAppFocusNav(Tbl)
-	-- upvalues: ReactModule (copy), ResponsiveModule (copy), ExpChatTCWAllowKeyboardNav (copy), FoundationModule (copy), GuiService (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UserInputService (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), T (copy), NavigateBacks (copy), UseChatWindowEntryHandoffModule (copy), MemoResult (copy)
+	-- upvalues: ReactModule (copy), ResponsiveModule (copy), ExpChatTCWAllowKeyboardNav (copy), FoundationModule (copy), GuiService (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UserInputService (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), t (copy), NavigateBacks (copy), UseChatWindowEntryHandoffModule (copy), MemoResult (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local IsUsePreferredInputResultMatch = ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional
 	local HasWindowInstance: boolean = if ExpChatTCWAllowKeyboardNav then Tbl.windowInstance ~= nil else IsUsePreferredInputResultMatch and Tbl.windowInstance ~= nil
@@ -122,7 +119,7 @@ local function ChatAppFocusNav(Tbl)
 		isAutoFocusRoot = false,
 		shouldRestoreFocus = false,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-		eventMap = if UseStateResult or UseStateResult1 then T else NavigateBacks,
+		eventMap = if UseStateResult or UseStateResult1 then t else NavigateBacks,
 		eventHandlers = ReactModule.useMemo(function()
 			-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UserInputService (upval), UseResult (copy)
 			return {
@@ -132,6 +129,8 @@ local function ChatAppFocusNav(Tbl)
 						if UserInputService:GetFocusedTextBox() == nil then
 							UseResult()
 							p1:cancel()
+							
+							return
 						end
 					end)
 				}
@@ -145,7 +144,11 @@ local function ChatAppFocusNav(Tbl)
 		setSelection = UseFocusGuiObjectResult
 	})
 	local UseRefResult1 = ReactModule.useRef(nil)
-	local UseResult1 = ReactModule.useCallback(function(Current)
+	local Copy = table.clone(Tbl)
+	Copy.focusNavEnabled = HasWindowInstance
+	Copy.selectionCursor = UseCursorResult
+	Copy.focusRootRef = UseFocusRootResult
+	Copy.onLatestUsernameChanged = ReactModule.useCallback(function(Current)
 		-- upvalues: UseRefResult (copy), UseRefResult1 (copy)
 		local Current1 = UseRefResult.current
 		local Current2 = UseRefResult1.current
@@ -162,11 +165,6 @@ local function ChatAppFocusNav(Tbl)
 			Current.NextSelectionDown = Current1
 		end
 	end, { UseRefResult })
-	local Copy = table.clone(Tbl)
-	Copy.focusNavEnabled = HasWindowInstance
-	Copy.selectionCursor = UseCursorResult
-	Copy.focusRootRef = UseFocusRootResult
-	Copy.onLatestUsernameChanged = UseResult1
 	Copy.inputTextBoxRef = UseRefResult
 	Copy.setReportMenuOpen = UseStateResult2
 	Copy.setExpressionTrayOpen = UseStateResult2_1
@@ -196,14 +194,14 @@ end
 
 return function(p1)
 	-- upvalues: ThemeFromBackgroundColorModule (copy), FoundationModule (copy), FFlagExpChatExpressionTrayReducedMotion (copy), useReducedMotion (copy), ReactModule (copy), ReactFocusNavigationModule (copy), NewResult (copy), Provider (copy), ChatAppFocusNav (copy)
-	local ThemeFromBackgroundColorModuleResult = if p1.backgroundColor then ThemeFromBackgroundColorModule(p1.backgroundColor) else FoundationModule.Enums.ColorMode.Dark
 	local UseReducedMotionResult = if FFlagExpChatExpressionTrayReducedMotion then useReducedMotion() else false
-	local Element = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
-		registryProvider = ReactModule.createElement(Provider, nil, { inner = ReactModule.createElement(ChatAppFocusNav, p1) })
-	})
 	
 	return ReactModule.createElement(FoundationModule.FoundationProvider, {
-		colorMode = ThemeFromBackgroundColorModuleResult,
+		colorMode = if p1.backgroundColor then ThemeFromBackgroundColorModule(p1.backgroundColor) else FoundationModule.Enums.ColorMode.Dark,
 		preferences = if FFlagExpChatExpressionTrayReducedMotion then { reducedMotion = UseReducedMotionResult } else nil
-	}, { inner = Element })
+	}, {
+		inner = ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
+			registryProvider = ReactModule.createElement(Provider, nil, { inner = ReactModule.createElement(ChatAppFocusNav, p1) })
+		})
+	})
 end

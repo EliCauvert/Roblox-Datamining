@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local RealtimeDelivery = script:FindFirstAncestor("RealtimeDelivery")
+﻿local RealtimeDelivery = script:FindFirstAncestor("RealtimeDelivery")
 local Parent = RealtimeDelivery.Parent
 local List = require(Parent.Cryo).List
 local ReactModule = require(Parent.React)

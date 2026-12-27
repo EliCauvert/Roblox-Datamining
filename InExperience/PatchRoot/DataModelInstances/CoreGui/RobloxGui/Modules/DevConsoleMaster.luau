@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.8ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local StarterGui = game:GetService("StarterGui")
 local UserInputService = game:GetService("UserInputService")
 local CorePackages = game:GetService("CorePackages")
@@ -47,11 +44,11 @@ local ScriptProfilerEngineFeature = game:GetEngineFeature("ScriptProfiler")
 local DevConsoleRequestOrchestratorTab2 = game:DefineFastFlag("DevConsoleRequestOrchestratorTab2", false)
 local DevConsoleAdminSeesDevTabs = game:DefineFastFlag("DevConsoleAdminSeesDevTabs", false)
 local InputDebugDevConsoleEngineFeature = game:GetEngineFeature("InputDebugDevConsole")
-local A: number = if InputDebugDevConsoleEngineFeature then 1 else 0
+local v1: number = if InputDebugDevConsoleEngineFeature then 1 else 0
 local MainViewInputDebugModule = if InputDebugDevConsoleEngineFeature then require(Components.InputDebug.MainViewInputDebug) else nil
 local Default = require(CoreGui.RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
-local v1 = false
-local Map = {
+local v2 = false
+local Tbl = {
 	Log = {
 		layoutOrder = 1,
 		hasClientServer = true,
@@ -81,7 +78,7 @@ local Map = {
 	LuauHeap = { layoutOrder = 12, tab = MainViewLuauHeapModule },
 	["Input Debug"] = if InputDebugDevConsoleEngineFeature then { layoutOrder = 13, tab = MainViewInputDebugModule } else nil
 }
-local Data = {
+local config = {
 	Log = { layoutOrder = 1, tab = MainViewLogModule },
 	Memory = { layoutOrder = 2, tab = MainViewMemoryModule },
 	ScriptProfiler = if ScriptProfilerEngineFeature then { layoutOrder = 3, tab = MainViewScriptProfilerModule } else nil,
@@ -92,10 +89,10 @@ local TabList = {
 	Log = { layoutOrder = 1, tab = MainViewLogModule },
 	Memory = { layoutOrder = 2, tab = MainViewMemoryModule }
 }
-local Data1 = {
+local config1 = {
 	VoiceChat = {
 		tab = MainViewVoiceChatModule,
-		layoutOrder = A + 13,
+		layoutOrder = v1 + 13,
 		isEnabled = function()
 			-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), ConstantsModule (copy), Default (copy)
 			return not GetFFlagVoiceDebugConsoleV2Module() and (game:GetEngineFeature(ConstantsModule.EngineFeature.VoiceChatDevConsoleTab) and (Default ~= nil and Default:canUseService()))
@@ -103,11 +100,11 @@ local Data1 = {
 	},
 	VoiceDebug = {
 		tab = MainViewVoiceDebugModule,
-		layoutOrder = A + 14,
-		playerVisibleLayoutOrder = A + 13,
+		layoutOrder = v1 + 14,
+		playerVisibleLayoutOrder = v1 + 13,
 		isEnabled = function()
-			-- upvalues: v1 (ref)
-			return v1
+			-- upvalues: v2 (ref)
+			return v2
 		end
 	},
 	RequestOrchestrator = {
@@ -121,7 +118,7 @@ local Data1 = {
 }
 local Module = {}
 Module.__index = Module
-local Map1 = {
+local config2 = {
 	[Enum.Platform.Windows] = ConstantsModule.FormFactor.Large,
 	[Enum.Platform.OSX] = ConstantsModule.FormFactor.Large,
 	[Enum.Platform.IOS] = ConstantsModule.FormFactor.Small,
@@ -144,16 +141,16 @@ local Map1 = {
 	[Enum.Platform.None] = ConstantsModule.FormFactor.Large
 }
 
-local function isAdminAsync()
+local function _()
 	-- upvalues: PlayerPermissionsModule (copy), Players (copy)
 	return PlayerPermissionsModule.IsPlayerAdminAsync(Players.LocalPlayer)
 end
 
 local function getAdminTabList()
-	-- upvalues: Map (copy), Data1 (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy)
-	local Copy = table.clone(Map)
+	-- upvalues: Tbl (copy), config1 (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy)
+	local Copy = table.clone(Tbl)
 	
-	for i, VoiceDebug in pairs(Data1) do
+	for i, VoiceDebug in pairs(config1) do
 		if VoiceDebug.isEnabled == nil or VoiceDebug.isEnabled() then
 			if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
 				Copy[i] = {
@@ -173,24 +170,24 @@ end
 
 function Module.new()
 	-- upvalues: Module (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T.init = false
-	T.isDeveloperTabListActive = false
-	T.isEmployee = false
-	T.waitForStart = true
-	T.waitForStartBindable = Instance.new("BindableEvent")
+	local t = {}
+	setmetatable(t, Module)
+	t.init = false
+	t.isDeveloperTabListActive = false
+	t.isEmployee = false
+	t.waitForStart = true
+	t.waitForStartBindable = Instance.new("BindableEvent")
 	coroutine.wrap(function()
-		-- upvalues: T (copy)
-		T:SetupDevConsole()
+		-- upvalues: t (copy)
+		t:SetupDevConsole()
 	end)()
 	
-	return T
+	return t
 end
 
 function Module:SetupDevConsole()
-	-- upvalues: UserInputService (copy), Map1 (copy), MainViewModule (copy), SetTabListModule (copy), TabList (copy), DevConsoleAnalyticsModule (copy), RoduxModule (copy), DevConsoleReducerModule (copy), RoactModule (copy), RoactRoduxModule (copy), DataProviderModule (copy), DevConsoleWindowModule (copy), ConstantsModule (copy), RCCProfilerDataCompleteListenerModule (copy)
-	local Entry = Map1[UserInputService:GetPlatform()]
+	-- upvalues: UserInputService (copy), config2 (copy), MainViewModule (copy), SetTabListModule (copy), TabList (copy), DevConsoleAnalyticsModule (copy), RoduxModule (copy), DevConsoleReducerModule (copy), RoactModule (copy), RoactRoduxModule (copy), DataProviderModule (copy), DevConsoleWindowModule (copy), ConstantsModule (copy), RCCProfilerDataCompleteListenerModule (copy)
+	local Entry = config2[UserInputService:GetPlatform()]
 	self.store = RoduxModule.Store.new(DevConsoleReducerModule, {
 		MainView = MainViewModule(nil, SetTabListModule(TabList, "Log"))
 	}, { DevConsoleAnalyticsModule })
@@ -221,7 +218,7 @@ end
 local NewModule = Module.new()
 
 function Module:refreshTabList()
-	-- upvalues: SetTabListModule (copy), getAdminTabList (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Map (copy)
+	-- upvalues: SetTabListModule (copy), getAdminTabList (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Tbl (copy)
 	if self.isEmployee then
 		self.store:dispatch(SetTabListModule(getAdminTabList(), "Log", true))
 		
@@ -229,30 +226,30 @@ function Module:refreshTabList()
 	end
 	if self.isDeveloperTabListActive then
 		if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
-			self.store:dispatch(SetTabListModule(table.clone(Map), "Log", true))
+			self.store:dispatch(SetTabListModule(table.clone(Tbl), "Log", true))
 			
 			return
 		end
-		self.store:dispatch(SetTabListModule(Map, "Log", true))
+		self.store:dispatch(SetTabListModule(Tbl, "Log", true))
 	end
 end
 
 function Module.refreshVoiceDevConsoleAvailability(p1)
-	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), Default (copy), IsVoiceDebugTabEngineVersionSupportedModule (copy), v1 (ref), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Map (copy), VoiceDebugRoleTabModule (copy), VoiceDebugRoleConstantsModule (copy), A (copy)
+	-- upvalues: GetFFlagVoiceDebugConsoleV2Module (copy), Default (copy), IsVoiceDebugTabEngineVersionSupportedModule (copy), v2 (ref), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), Tbl (copy), VoiceDebugRoleTabModule (copy), VoiceDebugRoleConstantsModule (copy), v1 (copy)
 	if not GetFFlagVoiceDebugConsoleV2Module() then return end
 	if not Default then return end
 	if IsVoiceDebugTabEngineVersionSupportedModule.get() then
 		local function apply()
-			-- upvalues: Default (upval), v1 (upval), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (upval), Map (upval), VoiceDebugRoleTabModule (upval), VoiceDebugRoleConstantsModule (upval), A (upval), p1 (copy)
+			-- upvalues: Default (upval), v2 (upval), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (upval), Tbl (upval), VoiceDebugRoleTabModule (upval), VoiceDebugRoleConstantsModule (upval), v1 (upval), p1 (copy)
 			local VoiceChatAvailableResult = Default:VoiceChatAvailable()
 			
-			if VoiceChatAvailableResult == v1 then return end
-			v1 = VoiceChatAvailableResult
+			if VoiceChatAvailableResult == v2 then return end
+			v2 = VoiceChatAvailableResult
 			
 			if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
-				Map.VoiceDebug = if v1 then {
+				Tbl.VoiceDebug = if v2 then {
 					tab = VoiceDebugRoleTabModule.Creator,
-					layoutOrder = VoiceDebugRoleConstantsModule.CREATOR_TAB_LAYOUT_ORDER + A
+					layoutOrder = VoiceDebugRoleConstantsModule.CREATOR_TAB_LAYOUT_ORDER + v1
 				} else nil
 			end
 			p1:refreshTabList()
@@ -263,15 +260,17 @@ function Module.refreshVoiceDevConsoleAvailability(p1)
 		end
 		
 		Default:asyncInit():andThen(apply):catch(apply)
+		
+		return
 	end
 end
 
 function Module:refreshPlayerVoiceDebugTab()
-	-- upvalues: GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), GetFFlagVoiceDebugConsoleV2Module (copy), Default (copy), v1 (ref), TabList (copy), VoiceDebugRoleTabModule (copy), VoiceDebugRoleConstantsModule (copy), MainViewVoiceDebugModule (copy), SetTabListModule (copy)
+	-- upvalues: GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), GetFFlagVoiceDebugConsoleV2Module (copy), Default (copy), v2 (ref), TabList (copy), VoiceDebugRoleTabModule (copy), VoiceDebugRoleConstantsModule (copy), MainViewVoiceDebugModule (copy), SetTabListModule (copy)
 	if not GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then return end
 	TabList.VoiceDebug = nil
 	
-	if GetFFlagVoiceDebugConsoleV2Module() and (Default and v1) then
+	if GetFFlagVoiceDebugConsoleV2Module() and (Default and v2) then
 		if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
 			TabList.VoiceDebug = {
 				tab = VoiceDebugRoleTabModule.Player,
@@ -292,7 +291,7 @@ function Module:refreshPlayerVoiceDebugTab()
 end
 
 function Module:Start()
-	-- upvalues: RoactModule (copy), CoreGui (copy), GetClientReplicatorModule (copy), DevConsoleAdminSeesDevTabs (copy), PlayerPermissionsModule (copy), Players (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), SetTabListModule (copy), Data (copy), Map (copy)
+	-- upvalues: RoactModule (copy), CoreGui (copy), GetClientReplicatorModule (copy), DevConsoleAdminSeesDevTabs (copy), PlayerPermissionsModule (copy), Players (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (copy), SetTabListModule (copy), config (copy), Tbl (copy)
 	if not self.init then
 		if self.waitForStart then
 			self.waitForStartBindable.Event:Wait()
@@ -301,17 +300,19 @@ function Module:Start()
 		self.element = RoactModule.mount(self.root, CoreGui, "DevConsoleMaster")
 		local ClientReplicatorModule = GetClientReplicatorModule()
 		task.spawn(function()
-			-- upvalues: DevConsoleAdminSeesDevTabs (upval), PlayerPermissionsModule (upval), Players (upval), self (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (upval), SetTabListModule (upval), Data (upval)
+			-- upvalues: DevConsoleAdminSeesDevTabs (upval), PlayerPermissionsModule (upval), Players (upval), self (copy), GetFFlagDevConsoleVoiceDebugPlayerVisibleModule (upval), SetTabListModule (upval), config (upval)
 			if not DevConsoleAdminSeesDevTabs then
 				if PlayerPermissionsModule.IsPlayerAdminAsync(Players.LocalPlayer) and not self.isDeveloperTabListActive then
 					if GetFFlagDevConsoleVoiceDebugPlayerVisibleModule() then
 						self.isLegacyAdmin = true
 					end
-					self.store:dispatch(SetTabListModule(Data, "Log", false))
+					self.store:dispatch(SetTabListModule(config, "Log", false))
 				end
 			elseif PlayerPermissionsModule.IsPlayerAdminAsync(Players.LocalPlayer) then
 				self.isEmployee = true
 				self:refreshTabList()
+				
+				return
 			end
 		end)
 		task.spawn(function()
@@ -321,7 +322,7 @@ function Module:Start()
 		
 		if ClientReplicatorModule then
 			self._statsConnector = ClientReplicatorModule.StatsReceived:connect(function(_)
-				-- upvalues: self (copy), DevConsoleAdminSeesDevTabs (upval), SetTabListModule (upval), Map (upval)
+				-- upvalues: self (copy), DevConsoleAdminSeesDevTabs (upval), SetTabListModule (upval), Tbl (upval)
 				if not self._statsConnector then return end
 				self._statsConnector:Disconnect()
 				self._statsConnector = nil
@@ -329,8 +330,10 @@ function Module:Start()
 				
 				if DevConsoleAdminSeesDevTabs then
 					self:refreshTabList()
+					
+					return
 				else
-					self.store:dispatch(SetTabListModule(Map, "Log", true))
+					self.store:dispatch(SetTabListModule(Tbl, "Log", true))
 				end
 			end)
 			self:SetServerStatsConnection(true)
@@ -390,12 +393,12 @@ StarterGui:RegisterGetCore("DevConsoleVisible", function()
 	-- upvalues: NewModule (copy)
 	return NewModule:GetVisibility()
 end)
-StarterGui:RegisterSetCore("DevConsoleVisible", function(Enabled: boolean)
+StarterGui:RegisterSetCore("DevConsoleVisible", function(p1: boolean)
 	-- upvalues: NewModule (copy)
-	if type(Enabled) ~= "boolean" then
+	if type(p1) ~= "boolean" then
 		error("DevConsoleVisible must be given a boolean value.")
 	end
-	NewModule:SetVisibility(Enabled)
+	NewModule:SetVisibility(p1)
 end)
 
 if GetFFlagVoiceDebugConsoleV2Module() then

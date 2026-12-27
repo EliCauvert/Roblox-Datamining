@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
@@ -82,87 +79,23 @@ return function(p1)
 			Callback(true)
 		end, { Callback })
 	end
-	local Element = if IsCreate then ReactModule.createElement(Sheet.Root, {
-		isOpen = IsOpen,
-		onClose = function()
-			-- upvalues: FFlagBuildExperienceDevProductRecoveryModule (upval), IsOpen (ref), IsIsActionDisabled1 (copy), p1 (copy), Callback (ref)
-			if not FFlagBuildExperienceDevProductRecoveryModule and not IsOpen and not IsIsActionDisabled1 then
-				p1.onApprove()
-			end
-			Callback(false)
-		end,
-		snapPoints = { 0.5, 1 },
-		testId = `{TestId}-preview`
-	}, {
-		Header = ReactModule.createElement(Sheet.Header, nil, {
-			Title = ReactModule.createElement(Text, {
-				tag = "size-full-0 auto-y text-title-large text-wrap text-align-x-left content-emphasis",
-				Text = p1.name or UseLocalizationResult.defaultName
-			})
-		}),
-		Content = ReactModule.createElement(Sheet.Content, nil, {
-			Details = ReactModule.createElement(View, { tag = "col align-x-center gap-large size-full-0 auto-y" }, {
-				Image = if p1.imageAssetId == nil then ReactModule.createElement(Image, {
-					LayoutOrder = 1,
-					tag = "size-3000-3000 content-emphasis",
-					Image = AssetId,
-					ScaleType = Enum.ScaleType.Fit,
-					testId = `{TestId}-preview-image`
-				}) else ReactModule.createElement(Image, {
-					LayoutOrder = 1,
-					tag = "size-3000-3000 radius-medium",
-					Image = `rbxassetid://{p1.imageAssetId}`,
-					ScaleType = Enum.ScaleType.Fit,
-					testId = `{TestId}-preview-image`
-				}),
-				Price = ReactModule.createElement(Text, {
-					LayoutOrder = 2,
-					tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-left content-emphasis",
-					Text = SummaryTextFunction(p1, UseContextResult, UseLocalizationResult.defaultName, UseLocalizationResult.unavailablePrice),
-					testId = `{TestId}-preview-summary`
-				}),
-				Description = ReactModule.createElement(Text, {
-					LayoutOrder = 3,
-					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
-					Text = p1.description or "",
-					testId = `{TestId}-preview-description`
-				})
-			})
-		}),
-		Actions = if IsIsActionDisabled1 then nil else ReactModule.createElement(Sheet.Actions, nil, {
-			Create = ReactModule.createElement(Button, {
-				text = if IsCanRetry then UseLocalizationResult.retry else UseLocalizationResult.create,
-				size = InputSize.Large,
-				variant = ButtonVariant.Emphasis,
-				fillBehavior = FillBehavior.Fill,
-				isDisabled = not IsOpen,
-				onActivated = function()
-					-- upvalues: IsIsActionDisabled1 (copy), IsOpen (ref), UseRefResult (copy), p1 (copy), Callback (ref)
-					if IsIsActionDisabled1 or not IsOpen then return end
-					if UseRefResult ~= nil then
-						if UseRefResult.current then return end
-						UseRefResult.current = true
-						p1.onApprove()
-					end
-					Callback(false)
-				end,
-				testId = `{TestId}-create-button`
-			})
-		})
-	}) else nil
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: IsIsActionDisabled1 (copy), p1 (copy)
 		if not IsIsActionDisabled1 then
 			p1.onApprove()
+			
+			return
 		end
 	end, { IsIsActionDisabled1, p1.onApprove })
 	local UseResult2 = ReactModule.useCallback(function()
 		-- upvalues: IsIsActionDisabled1 (copy), p1 (copy)
 		if not IsIsActionDisabled1 then
 			p1.onReject()
+			
+			return
 		end
 	end, { IsIsActionDisabled1, p1.onReject })
-	local Element1 = ReactModule.createElement(AgentCardActionsModule, {
+	local Element = ReactModule.createElement(AgentCardActionsModule, {
 		layoutOrder = if FFlagBuildExperienceDevProductRecoveryModule then 5 elseif IsCreate or p1.imageAssetId == nil then 3 else 4
 	}, {
 		Approve = ReactModule.createElement(Button, {
@@ -194,9 +127,76 @@ return function(p1)
 		textContent = if UsesCreateCardLayoutResult then p1.description or "" else SummaryTextFunction(p1, UseContextResult, UseLocalizationResult.defaultName, UseLocalizationResult.unavailablePrice),
 		layoutOrder = p1.layoutOrder,
 		testId = TestId,
-		footer = if FFlagBuildExperienceDevProductRecoveryModule then Element1 else nil
+		footer = if FFlagBuildExperienceDevProductRecoveryModule then Element else nil
 	}, {
-		Preview = Element,
+		Preview = if IsCreate then ReactModule.createElement(Sheet.Root, {
+			isOpen = IsOpen,
+			onClose = function()
+				-- upvalues: FFlagBuildExperienceDevProductRecoveryModule (upval), IsOpen (ref), IsIsActionDisabled1 (copy), p1 (copy), Callback (ref)
+				if not FFlagBuildExperienceDevProductRecoveryModule and not IsOpen and not IsIsActionDisabled1 then
+					p1.onApprove()
+				end
+				Callback(false)
+			end,
+			snapPoints = { 0.5, 1 },
+			testId = `{TestId}-preview`
+		}, {
+			Header = ReactModule.createElement(Sheet.Header, nil, {
+				Title = ReactModule.createElement(Text, {
+					tag = "size-full-0 auto-y text-title-large text-wrap text-align-x-left content-emphasis",
+					Text = p1.name or UseLocalizationResult.defaultName
+				})
+			}),
+			Content = ReactModule.createElement(Sheet.Content, nil, {
+				Details = ReactModule.createElement(View, { tag = "col align-x-center gap-large size-full-0 auto-y" }, {
+					Image = if p1.imageAssetId == nil then ReactModule.createElement(Image, {
+						LayoutOrder = 1,
+						tag = "size-3000-3000 content-emphasis",
+						Image = AssetId,
+						ScaleType = Enum.ScaleType.Fit,
+						testId = `{TestId}-preview-image`
+					}) else ReactModule.createElement(Image, {
+						LayoutOrder = 1,
+						tag = "size-3000-3000 radius-medium",
+						Image = `rbxassetid://{p1.imageAssetId}`,
+						ScaleType = Enum.ScaleType.Fit,
+						testId = `{TestId}-preview-image`
+					}),
+					Price = ReactModule.createElement(Text, {
+						LayoutOrder = 2,
+						tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-left content-emphasis",
+						Text = SummaryTextFunction(p1, UseContextResult, UseLocalizationResult.defaultName, UseLocalizationResult.unavailablePrice),
+						testId = `{TestId}-preview-summary`
+					}),
+					Description = ReactModule.createElement(Text, {
+						LayoutOrder = 3,
+						tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
+						Text = p1.description or "",
+						testId = `{TestId}-preview-description`
+					})
+				})
+			}),
+			Actions = if IsIsActionDisabled1 then nil else ReactModule.createElement(Sheet.Actions, nil, {
+				Create = ReactModule.createElement(Button, {
+					text = if IsCanRetry then UseLocalizationResult.retry else UseLocalizationResult.create,
+					size = InputSize.Large,
+					variant = ButtonVariant.Emphasis,
+					fillBehavior = FillBehavior.Fill,
+					isDisabled = not IsOpen,
+					onActivated = function()
+						-- upvalues: IsIsActionDisabled1 (copy), IsOpen (ref), UseRefResult (copy), p1 (copy), Callback (ref)
+						if IsIsActionDisabled1 or not IsOpen then return end
+						if UseRefResult ~= nil then
+							if UseRefResult.current then return end
+							UseRefResult.current = true
+							p1.onApprove()
+						end
+						Callback(false)
+					end,
+					testId = `{TestId}-create-button`
+				})
+			})
+		}) else nil,
 		ImagePreview = if IsCreate or p1.imageAssetId == nil then nil else ReactModule.createElement(Image, {
 			LayoutOrder = 3,
 			tag = "size-3000-3000 radius-medium",
@@ -210,6 +210,6 @@ return function(p1)
 			Text = (if p1.errorCause == nil then nil else UseLocalizationResult[p1.errorCause]) or UseLocalizationResult.error,
 			testId = `{TestId}-error`
 		}) else nil,
-		Actions = if FFlagBuildExperienceDevProductRecoveryModule then nil else Element1
+		Actions = if FFlagBuildExperienceDevProductRecoveryModule then nil else Element
 	})
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -161,7 +158,7 @@ return function(p1)
 	local UseLocalizationResult = if FFlagBuildAdsDataDelayDisclaimerModule then UseLocalizationFunction({
 		dataDelayDisclaimer = LocalizationStringsModule.ADS_STATS_DATA_DELAY_DISCLAIMER
 	}) else nil
-	local Data = {
+	local config = {
 		PromotionSheet = ReactModule.createElement(CreateAdCampaignSheetContainerModule, {
 			waitForCreateResult = true,
 			useLocalRunDates = true,
@@ -181,33 +178,33 @@ return function(p1)
 	}
 	
 	if p1.isFailed then
-		Data.Error = ReactModule.createElement(Text, {
+		config.Error = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
 			Text = p1.errorText,
 			testId = `{TestId}-error`
 		})
 	elseif p1.isLoading then
-		Data.Loading = ReactModule.createElement(LoadingSkeleton, { layoutOrder = 1, testId = `{TestId}-loading` })
+		config.Loading = ReactModule.createElement(LoadingSkeleton, { layoutOrder = 1, testId = `{TestId}-loading` })
 	elseif p1.hasCampaigns then
 		if #p1.activeCampaigns > 0 then
-			local T = {}
+			local t = {}
 			
-			for i, ActiveCampaign in p1.activeCampaigns do
-				T[ActiveCampaign.id] = renderActiveCampaign(ActiveCampaign, i, TestId)
+			for i, activeCampaign in p1.activeCampaigns do
+				t[activeCampaign.id] = renderActiveCampaign(activeCampaign, i, TestId)
 			end
-			Data.ActiveCampaigns = ReactModule.createElement(View, {
+			config.ActiveCampaigns = ReactModule.createElement(View, {
 				LayoutOrder = 1,
 				tag = "col gap-large size-full-0 auto-y",
 				testId = `{TestId}-active-campaigns`
-			}, T)
+			}, t)
 		end
-		if UseLocalizationResult ~= nil and Data.ActiveCampaigns ~= nil then
-			Data.ActiveCampaigns = ReactModule.createElement(View, {
+		if UseLocalizationResult ~= nil and config.ActiveCampaigns ~= nil then
+			config.ActiveCampaigns = ReactModule.createElement(View, {
 				LayoutOrder = 1,
 				tag = "col gap-medium size-full-0 auto-y"
 			}, {
-				Campaigns = Data.ActiveCampaigns,
+				Campaigns = config.ActiveCampaigns,
 				DataDelayDisclaimer = ReactModule.createElement(Text, {
 					LayoutOrder = 2,
 					tag = "size-full-0 auto-y text-caption-small text-wrap text-align-x-left content-default",
@@ -217,7 +214,7 @@ return function(p1)
 			})
 		end
 		if #p1.pastCampaigns > 0 then
-			Data.PastCampaigns = ReactModule.createElement(View, {
+			config.PastCampaigns = ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				tag = "col gap-small size-full-0 auto-y",
 				testId = `{TestId}-past-campaigns`
@@ -231,7 +228,7 @@ return function(p1)
 			})
 		end
 	else
-		Data.EmptyState = ReactModule.createElement(EmptyState, {
+		config.EmptyState = ReactModule.createElement(EmptyState, {
 			title = p1.emptyTitle,
 			subtitle = p1.emptySubtitle,
 			testId = TestId
@@ -246,5 +243,5 @@ return function(p1)
 			["col gap-xlarge size-full-0 auto-y padding-top-xlarge"] = not NoHasCampaigns
 		},
 		testId = TestId
-	}, Data)
+	}, config)
 end

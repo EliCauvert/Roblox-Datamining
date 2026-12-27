@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
+﻿local AccountUpgrade = script:FindFirstAncestor("AccountUpgrade")
 local AccountUpgradeFieldModule = require(AccountUpgrade.AccountUpgradeField)
 local AccountUpgradeFlowModule = require(AccountUpgrade.AccountUpgradeFlow)
-local Map = {
+local config = {
 	[AccountUpgradeFlowModule.Pioneer] = {
 		canDismiss = true,
 		signsOutOnDismiss = false,
@@ -73,6 +70,6 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: Map (copy)
-	return Map[p1]
+	-- upvalues: config (copy)
+	return config[p1]
 end

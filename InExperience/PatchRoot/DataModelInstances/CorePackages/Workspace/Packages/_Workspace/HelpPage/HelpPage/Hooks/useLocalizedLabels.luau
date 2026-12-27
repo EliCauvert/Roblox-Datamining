@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LocalizationService = game:GetService("LocalizationService")
 local Players = game:GetService("Players")
@@ -67,30 +64,33 @@ return function(List, p1)
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
 	local GenericAction = UseLocalizationFunction({ genericAction = "InGame.HelpMenu.GenericAction" }).genericAction
 	local UseTranslatorResult = useTranslator()
-	local p2 = p1 or UseTranslatorResult
+	local P3 = p1 or UseTranslatorResult
 	local GenericActions = {}
 	
-	for i, Value in List do
-		if Value == "" then
+	for i, value in List do
+		if value == "" then
 			GenericActions[i] = GenericAction
 		else
 			local Success, Result = pcall(function()
-				-- upvalues: UseContextResult (copy), Value (copy)
-				return UseContextResult:Format(Value)
+				-- upvalues: UseContextResult (copy), value (copy)
+				return UseContextResult:Format(value)
 			end)
 			
 			if Success and type(Result) == "string" and Result ~= "" then
 				GenericActions[i] = Result
 			else
-				if p2 ~= nil then
-					local ExperienceLocalizedLabel = getExperienceLocalizedLabel(p2, Value)
-					
-					if ExperienceLocalizedLabel ~= nil then
-						GenericActions[i] = ExperienceLocalizedLabel
-						continue
-					end
+				local NoP = P3 == nil
+				local ExperienceLocalizedLabel = nil
+				
+				if not NoP then
+					ExperienceLocalizedLabel = getExperienceLocalizedLabel(P3, value)
+					NoP = ExperienceLocalizedLabel == nil
 				end
-				GenericActions[i] = Value
+				if NoP then
+					GenericActions[i] = value
+				else
+					GenericActions[i] = ExperienceLocalizedLabel
+				end
 			end
 		end
 	end

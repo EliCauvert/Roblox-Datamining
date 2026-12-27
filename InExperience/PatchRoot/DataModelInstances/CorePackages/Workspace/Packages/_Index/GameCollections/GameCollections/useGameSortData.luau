@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script:FindFirstAncestor("GameCollections").Parent
+﻿local Parent = script:FindFirstAncestor("GameCollections").Parent
 local RetrievalStatus = require(Parent.Http).Enum.RetrievalStatus
 local TutilsModule = require(Parent.tutils)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local AppPage = require(Parent.RobloxAppEnums).AppPage
-local MemoizeFunction = require(Parent.AppCommonLib).memoize
 local TopicInfosRoduxModule = require(Parent.TopicInfosRodux)
 local TopicInfosReducer = TopicInfosRoduxModule.TopicInfosReducer
 local TopicInfoModel = TopicInfosRoduxModule.TopicInfoModel
@@ -18,17 +14,17 @@ local TopicContentsReducer = require(Parent.TopicContentsRodux).TopicContentsRed
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local ReportWarningFunction = require(Parent.DiscoveryAnalytics).Points.reportWarning
 local GetTopSearchResultsFetchNameFunction = require(Parent.DiscoveryUtils).getTopSearchResultsFetchName
-local MemoizeResult = MemoizeFunction(function(p1)
-	local T = {}
+local MemoizeResult = require(Parent.AppCommonLib).memoize(function(p1)
+	local t = {}
 	
 	if p1 and p1.sorts then
-		for i, Sort in ipairs(p1.sorts) do
-			if Sort.topicId then
-				T[tostring(Sort.topicId)] = i
+		for i, sort in ipairs(p1.sorts) do
+			if sort.topicId then
+				t[tostring(sort.topicId)] = i
 			end
 		end
 	end
-	return T
+	return t
 end)
 
 return function(p2, Home, p3)
@@ -65,8 +61,7 @@ return function(p2, Home, p3)
 		if Home == AppPage.SearchPage then
 			if p3 then
 				PersonalizationEntry1 = p4.Personalization[TopicContentsReducer.key][p3]
-				local SearchTopicKey = TopicInfoModel.makeSearchTopicKey(p3, p2)
-				PersonalizationEntry11 = p4.Personalization[TopicInfosReducer.key][SearchTopicKey]
+				PersonalizationEntry11 = p4.Personalization[TopicInfosReducer.key][TopicInfoModel.makeSearchTopicKey(p3, p2)]
 				Flag = true
 				local SearchesInGamesStatusEntry = p4.RequestsStatus.SearchesInGamesStatus[p3]
 				

@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Chrome = script:FindFirstAncestor("Chrome")
+﻿local Chrome = script:FindFirstAncestor("Chrome")
 local CorePackages = game:GetService("CorePackages")
 local SignalsModule = require(CorePackages.Packages.Signals)
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local ServiceModule = require(Chrome.Service)
 local ConstantsModule = require(Chrome.ChromeShared.Unibar.Constants)
 local GetSideSheetVisibilityFunction = InExperienceSideSheetModule.getSideSheetVisibility
-local List = {
+local list = {
 	ConstantsModule.IN_EXPERIENCE_SHOP_ID,
 	ConstantsModule.AVATAR_SWITCHER_ID
 }
 local v1 = nil
 
 return function()
-	-- upvalues: ServiceModule (copy), SignalsModule (copy), GetSideSheetVisibilityFunction (copy), List (copy), v1 (ref)
-	local function canToggleWindow(p1): boolean --[[ Line: 27 | Recovered 2 calls inlined by the compiler ]]
+	-- upvalues: ServiceModule (copy), SignalsModule (copy), GetSideSheetVisibilityFunction (copy), list (copy), v1 (ref)
+	local function _(p1): boolean
 		-- upvalues: ServiceModule (upval)
 		local IntegrationsResultEntry = ServiceModule:integrations()[p1]
 		local Components = if IntegrationsResultEntry then IntegrationsResultEntry.components else nil
@@ -24,19 +21,27 @@ return function()
 		return Components ~= nil and Components.Window ~= nil
 	end
 	
-	local function closeIfOpen(p1)
-		-- upvalues: ServiceModule (upval), canToggleWindow (copy)
-		if canToggleWindow(p1) and ServiceModule:isWindowOpen(p1) then
+	local _ = function(p1)
+		-- upvalues: ServiceModule (upval)
+		local IntegrationsResultEntry = ServiceModule:integrations()[p1]
+		local Components = if IntegrationsResultEntry then IntegrationsResultEntry.components else nil
+		
+		if Components ~= nil and Components.Window ~= nil and ServiceModule:isWindowOpen(p1) then
 			ServiceModule:toggleWindow(p1)
+			
+			return
 		end
 	end
 	
 	local Effect = SignalsModule.createEffect(function(p1)
-		-- upvalues: GetSideSheetVisibilityFunction (upval), List (upval), ServiceModule (upval), canToggleWindow (copy)
+		-- upvalues: GetSideSheetVisibilityFunction (upval), list (upval), ServiceModule (upval)
 		if not GetSideSheetVisibilityFunction(p1) then return end
-		for _, Value in List do
-			if canToggleWindow(Value) and ServiceModule:isWindowOpen(Value) then
-				ServiceModule:toggleWindow(Value)
+		for _, value in list do
+			local IntegrationsResultEntry = ServiceModule:integrations()[value]
+			local Components = if IntegrationsResultEntry then IntegrationsResultEntry.components else nil
+			
+			if Components ~= nil and Components.Window ~= nil and ServiceModule:isWindowOpen(value) then
+				ServiceModule:toggleWindow(value)
 			end
 		end
 	end)

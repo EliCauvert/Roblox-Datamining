@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local StarterGui = game:GetService("StarterGui")
 local Parent = script.Parent.Parent
 local _ = require(Parent.React)
@@ -10,26 +7,33 @@ local FFlagExpChatTextChannelWindowFixLayerCollectorGeometryModule = require(scr
 local CreateLayerCollectorOverlayModule = require(script.Parent.createLayerCollectorOverlay)
 local ExpChatTextChannelWindowMinWidth = game:DefineFastInt("ExpChatTextChannelWindowMinWidth", 200)
 local ExpChatTextChannelWindowMinHeight = game:DefineFastInt("ExpChatTextChannelWindowMinHeight", 200)
-local T = {}
+local t = {}
 
-local function getEffectiveAdornee(ScreenGui) --[[ Line: 21 | Recovered 2 calls inlined by the compiler ]]
-	if ScreenGui.Adornee == nil then
-		local Parent = ScreenGui.Parent
+local function _(p1)
+	if p1.Adornee == nil then
+		local Parent = p1.Parent
 		
 		return if Parent and Parent:IsA("BasePart") then Parent else nil
 	else
-		return ScreenGui.Adornee
+		return p1.Adornee
 	end
 end
 
 local function createOverlay(Frame, ScreenGui)
-	-- upvalues: CoreGui (copy), getEffectiveAdornee (copy)
+	-- upvalues: CoreGui (copy)
 	if ScreenGui and ScreenGui:IsA("SurfaceGui") then
 		local SurfaceGui = Instance.new("SurfaceGui")
 		SurfaceGui.Name = "TextChannelWindowOverlay_" .. Frame.Name
 		SurfaceGui.ResetOnSpawn = false
-		local EffectiveAdornee = getEffectiveAdornee(ScreenGui)
-		SurfaceGui.Adornee = EffectiveAdornee
+		local Adornee = nil
+		
+		if ScreenGui.Adornee == nil then
+			local Parent = ScreenGui.Parent
+			Adornee = if Parent and Parent:IsA("BasePart") then Parent else nil
+		else
+			Adornee = ScreenGui.Adornee
+		end
+		SurfaceGui.Adornee = Adornee
 		SurfaceGui.Face = ScreenGui.Face
 		SurfaceGui.SizingMode = ScreenGui.SizingMode
 		SurfaceGui.CanvasSize = ScreenGui.CanvasSize
@@ -70,11 +74,16 @@ local function connectGuiObjectSync(Frame: Frame, Frame1, _, List)
 end
 
 local function connectSurfaceGuiSync(Object, ScrollFrame, List)
-	-- upvalues: getEffectiveAdornee (copy)
 	local function syncAdornee()
-		-- upvalues: ScrollFrame (copy), Object (copy), getEffectiveAdornee (upval)
-		local EffectiveAdornee = getEffectiveAdornee(Object)
-		ScrollFrame.Adornee = EffectiveAdornee
+		-- upvalues: ScrollFrame (copy), Object (copy)
+		local Adornee = nil
+		if Object.Adornee == nil then
+			local Parent = Object.Parent
+			Adornee = if Parent and Parent:IsA("BasePart") then Parent else nil
+		else
+			Adornee = Object.Adornee
+		end
+		ScrollFrame.Adornee = Adornee
 	end
 	
 	table.insert(List, Object:GetPropertyChangedSignal("Adornee"):Connect(syncAdornee))
@@ -104,25 +113,25 @@ local function connectScreenGuiSync(ScreenGui, ScreenGui1, List)
 	end))
 end
 
-local function connectLayerCollectorSync(Object, CreateResult, Connections) --[[ Line: 122 | Recovered 1 call inlined by the compiler ]]
+local _ = function(Object, ScreenGui, p1)
 	-- upvalues: connectSurfaceGuiSync (copy), connectScreenGuiSync (copy)
 	if Object == nil then return end
 	if Object:IsA("SurfaceGui") then
-		connectSurfaceGuiSync(Object, CreateResult, Connections)
+		connectSurfaceGuiSync(Object, ScreenGui, p1)
 		
 		return
 	end
 	if Object:IsA("ScreenGui") then
-		connectScreenGuiSync(Object, CreateResult, Connections)
+		connectScreenGuiSync(Object, ScreenGui, p1)
 	end
 end
 
 local function doMount(Frame: Frame, p1)
-	-- upvalues: T (copy), FFlagExpChatTextChannelWindowFixLayerCollectorGeometryModule (copy), CreateLayerCollectorOverlayModule (copy), createOverlay (copy), ReactRobloxModule (copy), connectGuiObjectSync (copy), connectSurfaceGuiSync (copy), connectScreenGuiSync (copy), ExpChatTextChannelWindowMinWidth (copy), ExpChatTextChannelWindowMinHeight (copy), connectLayerCollectorSync (copy)
+	-- upvalues: t (copy), FFlagExpChatTextChannelWindowFixLayerCollectorGeometryModule (copy), CreateLayerCollectorOverlayModule (copy), createOverlay (copy), ReactRobloxModule (copy), connectGuiObjectSync (copy), connectSurfaceGuiSync (copy), connectScreenGuiSync (copy), ExpChatTextChannelWindowMinWidth (copy), ExpChatTextChannelWindowMinHeight (copy)
 	if not Frame:IsA("TextChannelWindow") then
 		return nil
 	end
-	if T[Frame] then
+	if t[Frame] then
 		return nil
 	end
 	local LayerCollector = Frame:FindFirstAncestorWhichIsA("LayerCollector")
@@ -139,35 +148,39 @@ local function doMount(Frame: Frame, p1)
 	Frame1.Parent = NewCreateLayerCollectorOverlay
 	local Root = ReactRobloxModule.createRoot(Frame1)
 	Root:render(p1)
-	local Connections = {}
-	connectGuiObjectSync(Frame, Frame1, NewCreateLayerCollectorOverlay, Connections)
+	local List = {}
+	connectGuiObjectSync(Frame, Frame1, NewCreateLayerCollectorOverlay, List)
 	
 	if FFlagExpChatTextChannelWindowFixLayerCollectorGeometryModule then
-		CreateLayerCollectorOverlayModule.connect(LayerCollector, NewCreateLayerCollectorOverlay, Connections)
-	else
-		connectLayerCollectorSync(LayerCollector, NewCreateLayerCollectorOverlay, Connections)
+		CreateLayerCollectorOverlayModule.connect(LayerCollector, NewCreateLayerCollectorOverlay, List)
+	elseif LayerCollector ~= nil then
+		if LayerCollector:IsA("SurfaceGui") then
+			connectSurfaceGuiSync(LayerCollector, NewCreateLayerCollectorOverlay, List)
+		elseif LayerCollector:IsA("ScreenGui") then
+			connectScreenGuiSync(LayerCollector, NewCreateLayerCollectorOverlay, List)
+		end
 	end
-	local function updateEnabled() --[[ Line: 175 | Recovered 1 call inlined by the compiler ]]
+	local function updateEnabled()
 		-- upvalues: NewCreateLayerCollectorOverlay (copy), Frame (copy), Frame (copy), ExpChatTextChannelWindowMinWidth (upval), ExpChatTextChannelWindowMinHeight (upval)
 		NewCreateLayerCollectorOverlay.Enabled = Frame.IsRendering and (ExpChatTextChannelWindowMinWidth <= Frame.AbsoluteSize.X and ExpChatTextChannelWindowMinHeight <= Frame.AbsoluteSize.Y)
 	end
 	
-	updateEnabled()
-	table.insert(Connections, Frame:GetPropertyChangedSignal("IsRendering"):Connect(updateEnabled))
-	table.insert(Connections, Frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateEnabled))
+	NewCreateLayerCollectorOverlay.Enabled = Frame.IsRendering and (ExpChatTextChannelWindowMinWidth <= Frame.AbsoluteSize.X and ExpChatTextChannelWindowMinHeight <= Frame.AbsoluteSize.Y)
+	table.insert(List, Frame:GetPropertyChangedSignal("IsRendering"):Connect(updateEnabled))
+	table.insert(List, Frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateEnabled))
 	
 	local function unmount()
-		-- upvalues: Connections (copy), Root (copy), NewCreateLayerCollectorOverlay (copy), T (upval), Frame (copy)
-		for _, Connection in Connections do
+		-- upvalues: List (copy), Root (copy), NewCreateLayerCollectorOverlay (copy), t (upval), Frame (copy)
+		for _, Connection in List do
 			Connection:Disconnect()
 		end
 		Root:unmount()
 		NewCreateLayerCollectorOverlay:Destroy()
-		T[Frame] = nil
+		t[Frame] = nil
 	end
 	
-	table.insert(Connections, Frame.Destroying:Connect(unmount))
-	T[Frame] = true
+	table.insert(List, Frame.Destroying:Connect(unmount))
+	t[Frame] = true
 	
 	return unmount
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -28,20 +25,13 @@ return ReactModule.memo(function(p1)
 			Transparency = math.lerp(UseTokensResult.Color.System.Neutral.Transparency, UseTokensResult.Color.System.Emphasis.Transparency, Alpha)
 		}
 	end)
-	local MapResult1 = UseAnimatedBindingResult:map(function(Alpha: number): UDim2
-		-- upvalues: UseTokensResult (copy)
-		return UDim2.new(1, 0, 0, (math.lerp(UseTokensResult.Size.Size_100, UseTokensResult.Size.Size_150, Alpha)))
-	end)
-	local MapResult2 = UseAnimatedBindingResult:map(function(Alpha: number): UDim2
-		-- upvalues: UseTokensResult (copy)
-		local Interpolated = math.lerp(0, UseTokensResult.Size.Size_300, Alpha)
-		
-		return UDim2.fromOffset(Interpolated, Interpolated)
-	end)
 	
 	return ReactModule.createElement(View, {
 		tag = "position-center-center anchor-center-center radius-circle bg-shift-100",
-		Size = MapResult1
+		Size = UseAnimatedBindingResult:map(function(Alpha: number): UDim2
+			-- upvalues: UseTokensResult (copy)
+			return UDim2.new(1, 0, 0, (math.lerp(UseTokensResult.Size.Size_100, UseTokensResult.Size.Size_150, Alpha)))
+		end)
 	}, {
 		ProgressSegment = ReactModule.createElement(View, {
 			tag = "radius-circle clip",
@@ -58,7 +48,12 @@ return ReactModule.memo(function(p1)
 		Handle = ReactModule.createElement(View, {
 			tag = "anchor-center-center radius-circle bg-contrast",
 			ZIndex = 2,
-			Size = MapResult2,
+			Size = UseAnimatedBindingResult:map(function(Alpha: number): UDim2
+				-- upvalues: UseTokensResult (copy)
+				local Interpolated = math.lerp(0, UseTokensResult.Size.Size_300, Alpha)
+				
+				return UDim2.fromOffset(Interpolated, Interpolated)
+			end),
 			Position = p1.progressRatio:map(function(XScale): UDim2
 				return UDim2.fromScale(XScale, 0.5)
 			end)

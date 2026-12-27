@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FFlagBuildExperienceInGameShell = require(Parent.SharedFlags).FFlagBuildExperienceInGameShell
 local DisplayModule = if FFlagBuildExperienceInGameShell then nil else require(Parent.Display)
@@ -16,10 +13,9 @@ return function()
 	Signal = if FFlagBuildExperienceInGameShell then SignalsModule.createSignal(false) else SignalsModule.createComputed(function(p1): boolean
 		-- upvalues: DisplayModule (upval)
 		local DisplayStore = DisplayModule.GetDisplayStore(p1)
-		local DisplaySize = DisplayStore.getDisplaySize(p1)
 		local ViewportSize = DisplayStore.getViewportSize(p1)
 		
-		return DisplaySize == Enum.DisplaySize.Small and ViewportSize.Y < ViewportSize.X
+		return DisplayStore.getDisplaySize(p1) == Enum.DisplaySize.Small and ViewportSize.Y < ViewportSize.X
 	end)
 	local Signal1, Signal2 = SignalsModule.createSignal(false)
 	local Signal3, Signal2_1 = SignalsModule.createSignal(true)

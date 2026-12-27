@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
+﻿local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
 local Parent = ServerTriggeredModals.Parent
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -70,6 +67,8 @@ return {
 		if CurrentUserId ~= "" and not Tbl[CurrentUserId] then
 			Tbl[CurrentUserId] = true
 			Signal2(CurrentUserId)
+			
+			return
 		end
 	end,
 	usePlusUpsellSheetPrompt = function(p1)
@@ -96,6 +95,8 @@ return {
 						-- upvalues: RobloxSubscriptionFlowCompleteReason (upval), Default (upval)
 						if UpsellPurchaseSucceeded == RobloxSubscriptionFlowCompleteReason.UpsellPurchaseSucceeded then
 							Default:detectURL("roblox://navigation/plus_onboarding")
+							
+							return
 						end
 					end
 				} else nil, nil, SurfaceName.HomepageLaunchPrompt, SurfaceContext.InApp)
@@ -104,6 +105,8 @@ return {
 					LoggerModule:warning("Failed to report Plus upsell sheet prompt impression")
 				end)
 				SendModalImpressionEventFunction("PlusUpsellSheetHomeLaunch", "PlusUpsellSheetHomeLaunch")
+				
+				return
 			else
 				Signal2(nil)
 			end

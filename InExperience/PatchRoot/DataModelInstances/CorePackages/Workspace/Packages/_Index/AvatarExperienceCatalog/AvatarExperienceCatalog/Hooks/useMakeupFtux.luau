@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
-local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
-local SafeAppStorageService = AvatarExperienceCommonModule.Lib.SafeAppStorageService
+local SafeAppStorageService = require(Parent.AvatarExperienceCommon).Lib.SafeAppStorageService
 local FFlagAXMakeupReleaseFTUX = AvatarExperienceFlagsModule.FFlagAXMakeupReleaseFTUX
 local AXCatalogMakeupFtuxUseMemStorage = game:DefineFastFlag("AXCatalogMakeupFtuxUseMemStorage", false)
 local FFlagAXMakeupLayeringTooltipFTUX = AvatarExperienceFlagsModule.FFlagAXMakeupLayeringTooltipFTUX
@@ -21,16 +17,16 @@ local function getStorage()
 	if not AXCatalogMakeupFTUXItem or AXCatalogMakeupFTUXItem == "" then
 		AXCatalogMakeupFTUXItem = "{}"
 	end
-	local T = {}
+	local t = {}
 	pcall(function()
-		-- upvalues: T (ref), HttpService (upval), AXCatalogMakeupFTUXItem (ref)
-		T = HttpService:JSONDecode(AXCatalogMakeupFTUXItem)
+		-- upvalues: t (ref), HttpService (upval), AXCatalogMakeupFTUXItem (ref)
+		t = HttpService:JSONDecode(AXCatalogMakeupFTUXItem)
 	end)
 	
-	return T
+	return t
 end
 
-local function setStorage(p1)
+local function _(p1)
 	-- upvalues: HttpService (copy), SafeAppStorageService (copy), AXCatalogMakeupFtuxUseMemStorage (copy)
 	pcall(function()
 		-- upvalues: HttpService (upval), p1 (copy), SafeAppStorageService (upval), AXCatalogMakeupFtuxUseMemStorage (upval)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local ReactModule = require(Parent2.React)
@@ -16,7 +13,7 @@ local GetIconSizeModule = require(Parent1.App.ImageSet.getIconSize)
 local HorizontalContainerModule = require(script.Parent.HorizontalContainer)
 local _ = require(script.Parent.Types)
 local ConstantsModule = require(script.Parent.Constants)
-local Data = {
+local config = {
 	selected = false,
 	controlState = ControlStateModule.Default,
 	padding = {
@@ -26,21 +23,21 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: Object (copy), Data (copy), ControlStateModule (copy), UseStyleModule (copy), GetIconSizeModule (copy), IconSizeModule (copy), ConstantsModule (copy), HorizontalContainerModule (copy), ReactModule (copy), Label (copy), PlacementModule (copy), GenericTextLabelModule (copy)
-	local AssignResult = Object.assign({}, Data, p1)
+	-- upvalues: Object (copy), config (copy), ControlStateModule (copy), UseStyleModule (copy), GetIconSizeModule (copy), IconSizeModule (copy), ConstantsModule (copy), HorizontalContainerModule (copy), ReactModule (copy), Label (copy), PlacementModule (copy), GenericTextLabelModule (copy)
+	local AssignResult = Object.assign({}, config, p1)
 	local Item = AssignResult.item
 	local IsControlStateMatch = AssignResult.controlState == ControlStateModule.SelectedPressed
 	local Selected = AssignResult.selected
 	local UseStyleModuleResult = UseStyleModule()
 	local Emphasis = if Selected then UseStyleModuleResult.Tokens.Color.Content.Emphasis else UseStyleModuleResult.Tokens.Color.Content.Default
 	local IconSizeModule1 = GetIconSizeModule(IconSizeModule.Medium, UseStyleModuleResult)
-	local IconTabHeightDelta = ConstantsModule.ICON_TAB_HEIGHT - ConstantsModule.ICON_TAB_PADDING * 2
+	local ICONTABHEIGHTDelta = ConstantsModule.ICON_TAB_HEIGHT - ConstantsModule.ICON_TAB_PADDING * 2
 	assert(Item.icon == nil or Item.iconComponent == nil, "icon or iconComponent cannot be assigned at same time")
 	
 	return HorizontalContainerModule({
 		size = UDim2.new(0, 0, 0, ConstantsModule.ICON_TAB_HEIGHT),
 		automaticSize = Enum.AutomaticSize.X,
-		roundedBackgroundSize = UDim2.new(1, -(ConstantsModule.ICON_TAB_PADDING * 2), 0, IconTabHeightDelta),
+		roundedBackgroundSize = UDim2.new(1, -(ConstantsModule.ICON_TAB_PADDING * 2), 0, ICONTABHEIGHTDelta),
 		roundedBackgroundPosition = UDim2.fromOffset(ConstantsModule.ICON_TAB_PADDING, ConstantsModule.ICON_TAB_PADDING),
 		roundedBackgroundColor = UseStyleModuleResult.Theme.Divider.Color,
 		roundedBackgroundTransparency = ConstantsModule.ICON_TAB_SELECTED_TRANSPARENCY,

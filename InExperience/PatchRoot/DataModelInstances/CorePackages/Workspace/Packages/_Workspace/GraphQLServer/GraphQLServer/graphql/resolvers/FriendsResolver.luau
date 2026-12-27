@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
-local Parent = GraphQLServer.Parent
+﻿local GraphQLServer = script:FindFirstAncestor("GraphQLServer")
 local GraphQLError = require(GraphQLServer.Parent.GraphQL).GraphQLError
 local _ = require(GraphQLServer.graphql.generatedTypes)
-local _ = require(Parent.LuauPolyfill)
+local _ = require(GraphQLServer.Parent.LuauPolyfill)
 local FriendsConnectorModule = require(GraphQLServer.graphql.connectors.FriendsConnector)
 local GetAllFriendsByUserIdFunction = FriendsConnectorModule.getAllFriendsByUserId
 local GetOnlineFriendsByUserIdFunction = FriendsConnectorModule.getOnlineFriendsByUserId
 
-local function convertToStringWithDefault(GameInstanceId): string --[[ Line: 20 | Recovered 4 calls inlined by the compiler ]]
-	return if GameInstanceId then tostring(GameInstanceId) else ""
+local function _(p1): string
+	return if p1 then tostring(p1) else ""
 end
 
 return {
@@ -23,28 +19,24 @@ return {
 			return p1.userPresence.UserPresenceType
 		end,
 		gameId = function(p1): string
-			-- upvalues: convertToStringWithDefault (copy)
 			local GameInstanceId = p1.userPresence.gameInstanceId
 			
-			return convertToStringWithDefault(GameInstanceId)
+			return if GameInstanceId then tostring(GameInstanceId) else ""
 		end,
 		placeId = function(p1): string
-			-- upvalues: convertToStringWithDefault (copy)
 			local PlaceId = p1.userPresence.placeId
 			
-			return convertToStringWithDefault(PlaceId)
+			return if PlaceId then tostring(PlaceId) else ""
 		end,
 		rootPlaceId = function(p1): string
-			-- upvalues: convertToStringWithDefault (copy)
 			local RootPlaceId = p1.userPresence.rootPlaceId
 			
-			return convertToStringWithDefault(RootPlaceId)
+			return if RootPlaceId then tostring(RootPlaceId) else ""
 		end,
 		universeId = function(p1): string
-			-- upvalues: convertToStringWithDefault (copy)
 			local UniverseId = p1.userPresence.universeId
 			
-			return convertToStringWithDefault(UniverseId)
+			return if UniverseId then tostring(UniverseId) else ""
 		end,
 		lastLocation = function(p1)
 			return p1.userPresence.lastLocation

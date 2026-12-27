@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
+﻿local InExperienceShop = script:FindFirstAncestor("InExperienceShop")
 local Parent = InExperienceShop.Parent
 local ReactModule = require(Parent.React)
 local View = require(Parent.Foundation).View
@@ -18,9 +15,9 @@ local FindSectionModule = require(InExperienceShop.Utils.findSection)
 local ShopPageType = ConstantsModule.ShopPageType
 local ShopPageType1 = ConstantsModule.ShopPageType
 local _ = require(script.Parent.CategoryPageView)
-local T = {}
+local t = {}
 
-local function shopItemTileFlexItem(GrowRatio)
+local function _(GrowRatio)
 	return {
 		ShrinkRatio = 1,
 		FlexMode = Enum.UIFlexMode.Custom,
@@ -29,7 +26,7 @@ local function shopItemTileFlexItem(GrowRatio)
 	}
 end
 
-local function explicitWidthFlexItem()
+local _ = function()
 	return {
 		GrowRatio = 0,
 		ShrinkRatio = 0,
@@ -38,21 +35,17 @@ local function explicitWidthFlexItem()
 	}
 end
 
-local function resolveTileWidth(p1, LayoutOrder, p2) --[[ Line: 68 | Recovered 2 calls inlined by the compiler ]]
-	return if p2 == nil or p2.rowWidth <= 0 then nil elseif p2.isFeaturedDoubleWidthRobux(p1, LayoutOrder) and p2.featuredRobuxWidth ~= nil then p2.featuredRobuxWidth else p2.shopWidth
+local _ = function(p1, p2, p3)
+	return if p3 == nil or p3.rowWidth <= 0 then nil elseif p3.isFeaturedDoubleWidthRobux(p1, p2) and p3.featuredRobuxWidth ~= nil then p3.featuredRobuxWidth else p3.shopWidth
 end
 
-local function resolveRobuxMediaHeightScale(p1)
+local _ = function(p1)
 	-- upvalues: ComputeRobuxPackageMediaHeightScaleFunction (copy)
-	if p1 == nil or p1.shopWidth <= 0 then
-		return nil
-	else
-		return ComputeRobuxPackageMediaHeightScaleFunction(p1.shopWidth, p1.gap)
-	end
+	return if p1 == nil or p1.shopWidth <= 0 then nil else ComputeRobuxPackageMediaHeightScaleFunction(p1.shopWidth, p1.gap)
 end
 
 local function tileWrapperProps(XOffset: number, GrowRatio)
-	return if XOffset == nil or not (XOffset > 0) then {
+	return if XOffset == nil or XOffset <= 0 then {
 		tag = "size-full-0 auto-y",
 		Size = UDim2.fromOffset(0, 0),
 		flexItem = {
@@ -73,7 +66,7 @@ local function tileWrapperProps(XOffset: number, GrowRatio)
 	}
 end
 
-local function shopItemFromRobuxPackage(p1)
+local _ = function(p1)
 	return {
 		id = p1.id,
 		name = tostring(p1.robuxAmount),
@@ -81,7 +74,7 @@ local function shopItemFromRobuxPackage(p1)
 	}
 end
 
-local function getTileLoggingProps(GridPositionColumn, p1, CategoryId, CategoryType, StableCategoryId, CategoryGroup, CategoryName)
+local _ = function(GridPositionColumn, p1, CategoryId, CategoryType, StableCategoryId, CategoryGroup, CategoryName)
 	return {
 		categoryId = CategoryId,
 		categoryType = CategoryType,
@@ -94,12 +87,12 @@ local function getTileLoggingProps(GridPositionColumn, p1, CategoryId, CategoryT
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), FindSectionModule (copy), T (copy), FFlagEnableCategoryLoggingInShopModule (copy), FFlagEnableShopRobuxBuyTelemetryModule (copy), tileWrapperProps (copy), View (copy), RobuxPackageTileContainerModule (copy), ComputeRobuxPackageMediaHeightScaleFunction (copy), ShopPageType1 (copy), ShopItemTileModule (copy), ShopPageType (copy), FFlagShopRobuxTermsDisclosureModule (copy), resolveTileWidth (copy)
+	-- upvalues: ReactModule (copy), FindSectionModule (copy), t (copy), FFlagEnableCategoryLoggingInShopModule (copy), FFlagEnableShopRobuxBuyTelemetryModule (copy), tileWrapperProps (copy), View (copy), RobuxPackageTileContainerModule (copy), ComputeRobuxPackageMediaHeightScaleFunction (copy), ShopPageType1 (copy), ShopItemTileModule (copy), ShopPageType (copy), FFlagShopRobuxTermsDisclosureModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FindSectionModule (upval), Frame (copy)
 		return FindSectionModule(Frame.sections, Frame.sectionId)
 	end, { Frame.sections, Frame.sectionId })
-	local T1 = if UseMemoResult == nil then T else UseMemoResult.items
+	local T = if UseMemoResult == nil then t else UseMemoResult.items
 	local CategoryType = if FFlagEnableCategoryLoggingInShopModule and UseMemoResult ~= nil then UseMemoResult.categoryType else nil
 	local StableCategoryId = if FFlagEnableCategoryLoggingInShopModule and UseMemoResult ~= nil then UseMemoResult.stableCategoryId else nil
 	local CategoryGroup = if FFlagEnableCategoryLoggingInShopModule and UseMemoResult ~= nil then UseMemoResult.categoryGroup else nil
@@ -109,61 +102,60 @@ return function(Frame)
 	local PaymentSessionId = if UseMemoResult == nil then nil else UseMemoResult.paymentSessionId
 	local BonusJwt = if UseMemoResult == nil then nil else UseMemoResult.bonusJwt
 	local CategoryType1 = if FFlagEnableShopRobuxBuyTelemetryModule and UseMemoResult ~= nil then UseMemoResult.categoryType else nil
-	local Enabled: boolean = RobuxPackages ~= nil and #RobuxPackages > 0
+	local v1: boolean = RobuxPackages ~= nil and #RobuxPackages > 0
 	local HasFeaturedRobuxPackage = FeaturedRobuxPackage ~= nil
 	local OnItemActivated = Frame.onItemActivated
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: Enabled (copy), RobuxPackages (copy), FeaturedRobuxPackage (copy), T1 (copy)
-		if Enabled then
-			local Buffer = table.create(#RobuxPackages)
-			
-			for i = 1, #RobuxPackages do
-				local RobuxPackage = RobuxPackages[i]
-				Buffer[i] = {
-					id = RobuxPackage.id,
-					name = tostring(RobuxPackage.robuxAmount),
-					thumbnail = RobuxPackage.robuxImage
-				}
-			end
-			return Buffer
-		else
-			if FeaturedRobuxPackage == nil then
-				return T1
-			end
-			local Buffer = table.create(#T1 + 1)
-			Buffer[1] = {
-				id = FeaturedRobuxPackage.id,
-				name = tostring(FeaturedRobuxPackage.robuxAmount),
-				thumbnail = FeaturedRobuxPackage.robuxImage
-			}
-			
-			for i = 1, #T1 do
-				Buffer[i + 1] = T1[i]
-			end
-			return Buffer
-		end
-	end, { T1, RobuxPackages, FeaturedRobuxPackage, Enabled })
-	local UseMemoResult11 = ReactModule.useMemo(function()
-		-- upvalues: Enabled (copy), RobuxPackages (copy), FeaturedRobuxPackage (copy)
-		if not Enabled then
+		-- upvalues: v1 (copy), RobuxPackages (copy), FeaturedRobuxPackage (copy)
+		if not v1 then
 			return if FeaturedRobuxPackage == nil then nil else { [FeaturedRobuxPackage.id] = FeaturedRobuxPackage }
 		end
-		local T = {}
+		local t = {}
 		
-		for _, RobuxPackage in RobuxPackages do
-			T[RobuxPackage.id] = RobuxPackage
+		for _, robuxPackage in RobuxPackages do
+			t[robuxPackage.id] = robuxPackage
 		end
-		return T
-	end, { RobuxPackages, FeaturedRobuxPackage, Enabled })
+		return t
+	end, { RobuxPackages, FeaturedRobuxPackage, v1 })
 	
 	return {
-		items = UseMemoResult1,
+		items = ReactModule.useMemo(function()
+			-- upvalues: v1 (copy), RobuxPackages (copy), FeaturedRobuxPackage (copy), T (copy)
+			if v1 then
+				local Buffer = table.create(#RobuxPackages)
+				
+				for i = 1, #RobuxPackages do
+					local RobuxPackage = RobuxPackages[i]
+					Buffer[i] = {
+						id = RobuxPackage.id,
+						name = tostring(RobuxPackage.robuxAmount),
+						thumbnail = RobuxPackage.robuxImage
+					}
+				end
+				return Buffer
+			else
+				if FeaturedRobuxPackage == nil then
+					return T
+				end
+				local Buffer = table.create(#T + 1)
+				Buffer[1] = {
+					id = FeaturedRobuxPackage.id,
+					name = tostring(FeaturedRobuxPackage.robuxAmount),
+					thumbnail = FeaturedRobuxPackage.robuxImage
+				}
+				
+				for i1 = 1, #T do
+					Buffer[i1 + 1] = T[i1]
+				end
+				return Buffer
+			end
+		end, { T, RobuxPackages, FeaturedRobuxPackage, v1 }),
 		itemsPerRow = Frame.itemsPerRow,
 		sectionId = Frame.sectionId,
 		onItemActivated = OnItemActivated,
 		renderTile = ReactModule.useCallback(function(p1, LayoutOrder, p2)
-			-- upvalues: Frame (copy), CategoryType (copy), StableCategoryId (copy), CategoryGroup (copy), Name (copy), UseMemoResult11 (copy), Enabled (copy), HasFeaturedRobuxPackage (copy), tileWrapperProps (upval), ReactModule (upval), View (upval), RobuxPackageTileContainerModule (upval), PaymentSessionId (copy), BonusJwt (copy), OnItemActivated (copy), ComputeRobuxPackageMediaHeightScaleFunction (upval), CategoryType1 (copy), ShopPageType1 (upval), ShopItemTileModule (upval), OnItemActivated (copy), ShopPageType (upval), resolveTileWidth (upval)
-			local Data = {
+			-- upvalues: Frame (copy), CategoryType (copy), StableCategoryId (copy), CategoryGroup (copy), Name (copy), UseMemoResult1 (copy), v1 (copy), HasFeaturedRobuxPackage (copy), tileWrapperProps (upval), ReactModule (upval), View (upval), RobuxPackageTileContainerModule (upval), PaymentSessionId (copy), BonusJwt (copy), OnItemActivated (copy), ComputeRobuxPackageMediaHeightScaleFunction (upval), CategoryType1 (copy), ShopPageType1 (upval), ShopItemTileModule (upval), OnItemActivated (copy), ShopPageType (upval)
+			local config = {
 				categoryId = Frame.sectionId,
 				categoryType = CategoryType,
 				stableCategoryId = StableCategoryId,
@@ -172,10 +164,10 @@ return function(Frame)
 				gridPositionRow = if p2 then p2.gridPositionRow else nil,
 				gridPositionColumn = LayoutOrder
 			}
-			local UseMemoResultEntry = if UseMemoResult11 == nil then nil else UseMemoResult11[p1.id]
+			local UseMemoResultEntry = if UseMemoResult1 == nil then nil else UseMemoResult1[p1.id]
 			
 			if UseMemoResultEntry == nil then
-				local TileWrapperPropsResult = tileWrapperProps(resolveTileWidth(p1, LayoutOrder, p2), 1)
+				local TileWrapperPropsResult = tileWrapperProps(if p2 == nil or p2.rowWidth <= 0 then nil elseif p2.isFeaturedDoubleWidthRobux(p1, LayoutOrder) and p2.featuredRobuxWidth ~= nil then p2.featuredRobuxWidth else p2.shopWidth, 1)
 				
 				return ReactModule.createElement(View, {
 					tag = TileWrapperPropsResult.tag,
@@ -191,20 +183,20 @@ return function(Frame)
 						price = p1.price,
 						userBasePriceInRobux = p1.userBasePriceInRobux,
 						universeId = p1.universeId,
-						categoryId = Data.categoryId,
-						categoryType = Data.categoryType,
-						stableCategoryId = Data.stableCategoryId,
-						categoryGroup = Data.categoryGroup,
-						categoryName = Data.categoryName,
-						gridPositionRow = Data.gridPositionRow,
-						gridPositionColumn = Data.gridPositionColumn,
+						categoryId = config.categoryId,
+						categoryType = config.categoryType,
+						stableCategoryId = config.stableCategoryId,
+						categoryGroup = config.categoryGroup,
+						categoryName = config.categoryName,
+						gridPositionRow = config.gridPositionRow,
+						gridPositionColumn = config.gridPositionColumn,
 						onItemActivated = OnItemActivated,
 						shopPageType = if ShopPageType then ShopPageType.Category else nil
 					})
 				})
 			else
-				local Enabled1 = Enabled or HasFeaturedRobuxPackage and LayoutOrder == 1
-				local TileWrapperPropsResult = tileWrapperProps(resolveTileWidth(p1, LayoutOrder, p2), if Enabled1 then 2 else 1)
+				local V35 = v1 or HasFeaturedRobuxPackage and LayoutOrder == 1
+				local TileWrapperPropsResult = tileWrapperProps(if p2 == nil or p2.rowWidth <= 0 then nil elseif p2.isFeaturedDoubleWidthRobux(p1, LayoutOrder) and p2.featuredRobuxWidth ~= nil then p2.featuredRobuxWidth else p2.shopWidth, if V35 then 2 else 1)
 				
 				return ReactModule.createElement(View, {
 					tag = TileWrapperPropsResult.tag,
@@ -218,25 +210,25 @@ return function(Frame)
 						bonusJwt = BonusJwt,
 						onBonusItemActivated = OnItemActivated,
 						mediaHeightScale = if p2 == nil or p2.shopWidth <= 0 then nil else ComputeRobuxPackageMediaHeightScaleFunction(p2.shopWidth, p2.gap),
-						categoryId = Data.categoryId,
-						categoryType = if CategoryType1 == nil then Data.categoryType else CategoryType1,
-						stableCategoryId = Data.stableCategoryId,
-						categoryGroup = Data.categoryGroup,
-						categoryName = Data.categoryName,
-						gridPositionRow = Data.gridPositionRow,
-						gridPositionColumn = Data.gridPositionColumn,
+						categoryId = config.categoryId,
+						categoryType = if CategoryType1 == nil then config.categoryType else CategoryType1,
+						stableCategoryId = config.stableCategoryId,
+						categoryGroup = config.categoryGroup,
+						categoryName = config.categoryName,
+						gridPositionRow = config.gridPositionRow,
+						gridPositionColumn = config.gridPositionColumn,
 						shopPageType = if ShopPageType1 then ShopPageType1.Category else nil
 					})
 				})
 			end
 		end, {
-			UseMemoResult11, OnItemActivated, OnItemActivated, Enabled,
-			HasFeaturedRobuxPackage, PaymentSessionId, BonusJwt, CategoryType1,
-			Frame.sectionId, CategoryType, StableCategoryId, CategoryGroup, Name
+			UseMemoResult1, OnItemActivated, OnItemActivated, v1, HasFeaturedRobuxPackage,
+			PaymentSessionId, BonusJwt, CategoryType1, Frame.sectionId, CategoryType,
+			StableCategoryId, CategoryGroup, Name
 		}),
 		isFeaturedDoubleWidthRobux = ReactModule.useMemo(function()
-			-- upvalues: Enabled (copy), HasFeaturedRobuxPackage (copy), FeaturedRobuxPackage (copy)
-			if Enabled then
+			-- upvalues: v1 (copy), HasFeaturedRobuxPackage (copy), FeaturedRobuxPackage (copy)
+			if v1 then
 				return function(_, _): boolean
 					return true
 				end
@@ -250,8 +242,8 @@ return function(Frame)
 			else
 				return nil
 			end
-		end, { Enabled, HasFeaturedRobuxPackage, FeaturedRobuxPackage }),
-		showRobuxTermsDisclosure = FFlagShopRobuxTermsDisclosureModule and Enabled,
+		end, { v1, HasFeaturedRobuxPackage, FeaturedRobuxPackage }),
+		showRobuxTermsDisclosure = FFlagShopRobuxTermsDisclosureModule and v1,
 		LayoutOrder = Frame.LayoutOrder
 	}
 end

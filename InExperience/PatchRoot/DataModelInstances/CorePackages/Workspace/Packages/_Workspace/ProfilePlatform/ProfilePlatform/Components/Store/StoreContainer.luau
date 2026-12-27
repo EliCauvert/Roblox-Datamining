@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
@@ -37,19 +34,19 @@ local StoreGridModule = require(script.Parent.StoreGrid)
 local StoreGridSkeletonModule = require(script.Parent.StoreGridSkeleton)
 local MemoizeResult = MemoizeFunction(function(List, p1, p2)
 	-- upvalues: EnumsModule (copy)
-	local T = {}
-	local Index = 1
+	local t = {}
+	local Count = 1
 	
-	for _, Value in List do
-		local v1 = if Value.itemType == EnumsModule.ItemTypes.Bundle then p1[tostring(Value.assetId)] else p2[tostring(Value.assetId)]
+	for _, value in List do
+		local v1 = if value.itemType == EnumsModule.ItemTypes.Bundle then p1[tostring(value.assetId)] else p2[tostring(value.assetId)]
 		
 		if v1 then
-			v1.itemType = Value.itemType
-			T[Index] = v1
-			Index += 1
+			v1.itemType = value.itemType
+			t[Count] = v1
+			Count += 1
 		end
 	end
-	return T
+	return t
 end)
 
 return function(p3)
@@ -87,7 +84,7 @@ return function(p3)
 	local IsForceFullView = if FFlagAXEnableProfileTab then UseProfileWrapperContextModuleResult.forceFullView == true else nil
 	local IsFormFactorMatch = if FFlagAXEnableProfileTab then UseProfileFormFactorModuleResult.formFactor == EnumsModule.ProfileFormFactor.Wide else nil
 	local FIntProfilePlatformMeTabStoreItemLimitModule = if FFlagAXEnableProfileTab and IsForceFullView and IsFormFactorMatch then GetFIntProfilePlatformMeTabStoreItemLimitModule() else ProfilePlatformStoreItemLimit
-	local A: number = if FFlagAXEnableProfileTab and IsForceFullView and IsFormFactorMatch then 6 else 3
+	local v2: number = if FFlagAXEnableProfileTab and IsForceFullView and IsFormFactorMatch then 6 else 3
 	local Name = UseProfileJsonComponentModule(EnumsModule.Components.Store).name
 	local ProfileType = UseProfileWrapperContextModuleResult.profileType
 	local ProfileId = UseProfileWrapperContextModuleResult.profileId
@@ -95,16 +92,18 @@ return function(p3)
 	local UseResult1 = if FFlagProfilePlatformNavigateToMarketplaceWebViewModule then ReactModule.useCallback(function()
 		-- upvalues: UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), ProfileType (copy), EnumsModule (upval), Url (upval), ProfileId (copy), Name1 (copy), AppPage (upval), TextKeysModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
 		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.StoreHeaderButton)
-		local Data = {
+		local config = {
 			name = AppPage.GenericWebPage,
 			detail = if ProfileType == EnumsModule.ProfileTypes.Community then string.format("%scommunities/%s/CommunityName/#!/store", Url.BASE_URL, ProfileId) else string.format("%scatalog?CreatorName=%s", Url.BASE_URL, Name1),
 			extraProps = { titleKey = TextKeysModule.Store }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end, {
 		UseProfileAnalyticsContextModuleResult,
@@ -131,21 +130,15 @@ return function(p3)
 		end)
 	end, { Assets, UseDispatchResult })
 	
-	if FFlagEnableCommunityProfileLoadingSkeletonsModule and UseStateResult then
-		return ReactModule.createElement(StoreGridSkeletonModule, {
-			layoutOrder = p3.layoutOrder,
-			numSkeletons = #Assets,
-			numColumns = if FFlagAXEnableProfileTab then A else 3
-		})
-	elseif ProfilePlatformHideStoreIfNoAssets and #UseSelectorResult == 0 then
-		return nil
-	else
-		return ReactModule.createElement(StoreGridModule, {
-			layoutOrder = p3.layoutOrder,
-			assets = DashModule.slice(UseSelectorResult, 1, FIntProfilePlatformMeTabStoreItemLimitModule),
-			numColumns = if FFlagAXEnableProfileTab then A else 3,
-			openItemDetails = UseResult,
-			navigateToCatalogSearch = if FFlagProfilePlatformNavigateToMarketplaceWebViewModule then UseResult1 else UseResult2
-		})
-	end
+	return if FFlagEnableCommunityProfileLoadingSkeletonsModule and UseStateResult then ReactModule.createElement(StoreGridSkeletonModule, {
+		layoutOrder = p3.layoutOrder,
+		numSkeletons = #Assets,
+		numColumns = if FFlagAXEnableProfileTab then v2 else 3
+	}) elseif ProfilePlatformHideStoreIfNoAssets and #UseSelectorResult == 0 then nil else ReactModule.createElement(StoreGridModule, {
+		layoutOrder = p3.layoutOrder,
+		assets = DashModule.slice(UseSelectorResult, 1, FIntProfilePlatformMeTabStoreItemLimitModule),
+		numColumns = if FFlagAXEnableProfileTab then v2 else 3,
+		openItemDetails = UseResult,
+		navigateToCatalogSearch = if FFlagProfilePlatformNavigateToMarketplaceWebViewModule then UseResult1 else UseResult2
+	})
 end

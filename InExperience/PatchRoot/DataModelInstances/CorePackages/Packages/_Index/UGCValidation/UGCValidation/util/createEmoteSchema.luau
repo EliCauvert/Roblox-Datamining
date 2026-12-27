@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Names = {
+﻿local Names = {
 	"ThumbnailCharacterRotation", "ThumbnailHorizontalOffset", "ThumbnailKeyframe",
 	"ThumbnailVerticalOffset", "ThumbnailZoom", "ThumbnailTime",
 	"ThumbnailFieldOfView"
@@ -9,10 +6,10 @@ local Names = {
 
 return function()
 	-- upvalues: Names (copy)
-	local Config = { ClassName = "Animation", _children = {} }
+	local config = { ClassName = "Animation", _children = {} }
 	
-	for _, Name in Names do
-		table.insert(Config._children, { ClassName = "NumberValue", _optional = true, Name = Name })
+	for _, name in Names do
+		table.insert(config._children, { ClassName = "NumberValue", _optional = true, Name = name })
 	end
-	return Config
+	return config
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local ContactImporter = script:FindFirstAncestor("ContactImporter")
+﻿local ContactImporter = script:FindFirstAncestor("ContactImporter")
 local DependenciesModule = require(ContactImporter.dependencies)
 local Roact = DependenciesModule.Roact
 local UIBlox = DependenciesModule.UIBlox
@@ -17,11 +14,11 @@ local UseStyleFunction = DependenciesModule.useStyle
 local UseLocalizationFunction = DependenciesModule.useLocalization
 local GetFFlagContactsListEntryUpdatedTruncationFixModule = require(ContactImporter.Flags.getFFlagContactsListEntryUpdatedTruncationFix)
 local SendInviteLinkModule = require(script.Parent.sendInviteLink)
-local Data = { smsProtocol = SMSProtocol.default }
+local config = { smsProtocol = SMSProtocol.default }
 
 function ContactsListInviteEntry(p1)
-	-- upvalues: Dash (copy), Data (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseStyleFunction (copy), SendInviteLinkModule (copy), SMSProtocol (copy), React (copy), Roact (copy), GetFFlagContactsListEntryUpdatedTruncationFixModule (copy), StyledTextLabel (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy)
-	local JoinResult = Dash.join(Data, p1)
+	-- upvalues: Dash (copy), config (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseStyleFunction (copy), SendInviteLinkModule (copy), SMSProtocol (copy), React (copy), Roact (copy), GetFFlagContactsListEntryUpdatedTruncationFixModule (copy), StyledTextLabel (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy)
+	local JoinResult = Dash.join(config, p1)
 	local UseLocalizationResult = UseLocalizationFunction({ invite = TextKeysModule.INVITE_BUTTON_TEXT })
 	local UseStyleResult = UseStyleFunction()
 	local SendInviteLinkModuleResult = SendInviteLinkModule({

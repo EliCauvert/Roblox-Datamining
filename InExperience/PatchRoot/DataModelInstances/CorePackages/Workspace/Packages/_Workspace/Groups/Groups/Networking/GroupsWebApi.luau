@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local SignalsModule = require(Parent.Signals)
 local HttpStoreModule = require(Parent.HttpStore)
-local HttpModule = require(Parent.Http)
 local _ = require(Groups.Common.Types)
 local FFlagLuaAppUseAppHttpStore = require(Parent.SharedFlags).FFlagLuaAppUseAppHttpStore
 local InternalHttpStoreModule = require(Parent.InternalHttpStore)
-local GroupsUrl = HttpModule.Url.GROUPS_URL
+local GROUPSURL = require(Parent.Http).Url.GROUPS_URL
 
-local function createApiResponse(p1)
+local function _(p1)
 	-- upvalues: SignalsModule (copy), HttpService (copy)
 	return SignalsModule.createComputed(function(p2)
 		-- upvalues: p1 (copy), HttpService (upval)
@@ -47,18 +43,13 @@ local function createApiResponse(p1)
 	end)
 end
 
-local function fetchGet(Str, Formatted)
+local function fetchGet(p1, Formatted)
 	-- upvalues: InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
-	local HttpStore = InternalHttpStoreModule.GetHttpStore()
+	local FetchResult, FetchResult2 = (if FFlagLuaAppUseAppHttpStore then HttpStoreModule.Instance.get() else InternalHttpStoreModule.GetHttpStore()).fetch(p1, { Method = "GET", Url = Formatted })
 	
-	if FFlagLuaAppUseAppHttpStore then
-		HttpStore = HttpStoreModule.Instance.get()
-	end
-	local FetchResult, FetchResult2 = HttpStore.fetch(Str, { Method = "GET", Url = Formatted })
-	
-	return SignalsModule.createComputed(function(p1)
+	return SignalsModule.createComputed(function(p2)
 		-- upvalues: FetchResult (copy), HttpService (upval)
-		local v1 = FetchResult(p1)
+		local v1 = FetchResult(p2)
 		
 		if v1.status == "Success" then
 			local Success, Result = pcall(HttpService.JSONDecode, HttpService, v1.response.Body)
@@ -91,15 +82,11 @@ end
 
 return {
 	GetUserGroupsWithRoles = function(Text)
-		-- upvalues: GroupsUrl (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
-		local Text1 = "GetUserGroupsWithRoles_" .. Text
-		local Formatted = string.format("%sv1/users/%s/groups/roles?includeLocked=true", GroupsUrl, Text)
-		local HttpStore = InternalHttpStoreModule.GetHttpStore()
-		
-		if FFlagLuaAppUseAppHttpStore then
-			HttpStore = HttpStoreModule.Instance.get()
-		end
-		local FetchResult, FetchResult2 = HttpStore.fetch(Text1, { Method = "GET", Url = Formatted })
+		-- upvalues: GROUPSURL (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
+		local FetchResult, FetchResult2 = (if FFlagLuaAppUseAppHttpStore then HttpStoreModule.Instance.get() else InternalHttpStoreModule.GetHttpStore()).fetch("GetUserGroupsWithRoles_" .. Text, {
+			Method = "GET",
+			Url = string.format("%sv1/users/%s/groups/roles?includeLocked=true", GROUPSURL, Text)
+		})
 		
 		return SignalsModule.createComputed(function(p1)
 			-- upvalues: FetchResult (copy), HttpService (upval)
@@ -134,15 +121,11 @@ return {
 		end), FetchResult2
 	end,
 	GetPrimaryGroupRole = function(Text)
-		-- upvalues: GroupsUrl (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
-		local Text1 = "GetPrimaryGroupRole_" .. Text
-		local Formatted = string.format("%sv1/users/%s/groups/primary/role", GroupsUrl, Text)
-		local HttpStore = InternalHttpStoreModule.GetHttpStore()
-		
-		if FFlagLuaAppUseAppHttpStore then
-			HttpStore = HttpStoreModule.Instance.get()
-		end
-		local FetchResult, FetchResult2 = HttpStore.fetch(Text1, { Method = "GET", Url = Formatted })
+		-- upvalues: GROUPSURL (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
+		local FetchResult, FetchResult2 = (if FFlagLuaAppUseAppHttpStore then HttpStoreModule.Instance.get() else InternalHttpStoreModule.GetHttpStore()).fetch("GetPrimaryGroupRole_" .. Text, {
+			Method = "GET",
+			Url = string.format("%sv1/users/%s/groups/primary/role", GROUPSURL, Text)
+		})
 		
 		return SignalsModule.createComputed(function(p1)
 			-- upvalues: FetchResult (copy), HttpService (upval)
@@ -177,21 +160,13 @@ return {
 		end), FetchResult2
 	end,
 	GetGroupPolicies = function(Tbl)
-		-- upvalues: GroupsUrl (copy), HttpService (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy)
+		-- upvalues: GROUPSURL (copy), HttpService (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy)
 		local Copy = table.clone(Tbl)
 		table.sort(Copy)
-		local Text = "GetGroupPolicies_" .. table.concat(Copy, "_")
-		local Formatted = string.format("%sv1/groups/policies", GroupsUrl)
-		local Json = HttpService:JSONEncode({ groupIds = Tbl })
-		local HttpStore = InternalHttpStoreModule.GetHttpStore()
-		
-		if FFlagLuaAppUseAppHttpStore then
-			HttpStore = HttpStoreModule.Instance.get()
-		end
-		local FetchResult, FetchResult2 = HttpStore.fetch(Text, {
+		local FetchResult, FetchResult2 = (if FFlagLuaAppUseAppHttpStore then HttpStoreModule.Instance.get() else InternalHttpStoreModule.GetHttpStore()).fetch("GetGroupPolicies_" .. table.concat(Copy, "_"), {
 			Method = "POST",
-			Url = Formatted,
-			Body = Json,
+			Url = string.format("%sv1/groups/policies", GROUPSURL),
+			Body = HttpService:JSONEncode({ groupIds = Tbl }),
 			Headers = { ["Content-Type"] = "application/json" }
 		})
 		
@@ -228,14 +203,11 @@ return {
 		end), FetchResult2
 	end,
 	GetGroupsMetadata = function()
-		-- upvalues: GroupsUrl (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
-		local Formatted = string.format("%sv1/groups/metadata", GroupsUrl)
-		local HttpStore = InternalHttpStoreModule.GetHttpStore()
-		
-		if FFlagLuaAppUseAppHttpStore then
-			HttpStore = HttpStoreModule.Instance.get()
-		end
-		local GetGroupsMetadata, GetGroupsMetadata2 = HttpStore.fetch("GetGroupsMetadata", { Method = "GET", Url = Formatted })
+		-- upvalues: GROUPSURL (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
+		local GetGroupsMetadata, GetGroupsMetadata2 = (if FFlagLuaAppUseAppHttpStore then HttpStoreModule.Instance.get() else InternalHttpStoreModule.GetHttpStore()).fetch("GetGroupsMetadata", {
+			Method = "GET",
+			Url = string.format("%sv1/groups/metadata", GROUPSURL)
+		})
 		
 		return SignalsModule.createComputed(function(p1)
 			-- upvalues: GetGroupsMetadata (copy), HttpService (upval)
@@ -270,15 +242,11 @@ return {
 		end), GetGroupsMetadata2
 	end,
 	GetGroupRoles = function(Text)
-		-- upvalues: GroupsUrl (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
-		local Text1 = "GetGroupRoles_" .. Text
-		local Formatted = string.format("%sv1/groups/%s/roles", GroupsUrl, Text)
-		local HttpStore = InternalHttpStoreModule.GetHttpStore()
-		
-		if FFlagLuaAppUseAppHttpStore then
-			HttpStore = HttpStoreModule.Instance.get()
-		end
-		local FetchResult, FetchResult2 = HttpStore.fetch(Text1, { Method = "GET", Url = Formatted })
+		-- upvalues: GROUPSURL (copy), InternalHttpStoreModule (copy), FFlagLuaAppUseAppHttpStore (copy), HttpStoreModule (copy), SignalsModule (copy), HttpService (copy)
+		local FetchResult, FetchResult2 = (if FFlagLuaAppUseAppHttpStore then HttpStoreModule.Instance.get() else InternalHttpStoreModule.GetHttpStore()).fetch("GetGroupRoles_" .. Text, {
+			Method = "GET",
+			Url = string.format("%sv1/groups/%s/roles", GROUPSURL, Text)
+		})
 		
 		return SignalsModule.createComputed(function(p1)
 			-- upvalues: FetchResult (copy), HttpService (upval)
@@ -313,10 +281,10 @@ return {
 		end), FetchResult2
 	end,
 	GetGroupMembers = function(Text, Input, p1)
-		-- upvalues: GroupsUrl (copy), HttpService (copy), fetchGet (copy)
-		local p2 = p1 or 100
-		local Text1 = "GetGroupMembers_" .. Text .. "_" .. (Input or "") .. "_" .. tostring(p2)
-		local Formatted = string.format("%sv2/groups/%s/users?sortOrder=Asc&limit=%d", GroupsUrl, Text, p2)
+		-- upvalues: GROUPSURL (copy), HttpService (copy), fetchGet (copy)
+		local P9 = p1 or 100
+		local Text1 = "GetGroupMembers_" .. Text .. "_" .. (Input or "") .. "_" .. tostring(P9)
+		local Formatted = string.format("%sv2/groups/%s/users?sortOrder=Asc&limit=%d", GROUPSURL, Text, P9)
 		
 		if Input then
 			Formatted ..= "&cursor=" .. HttpService:UrlEncode(Input)
@@ -324,10 +292,10 @@ return {
 		return fetchGet(Text1, Formatted)
 	end,
 	GetGroupRoleMembers = function(Text, p1, Input, p2)
-		-- upvalues: GroupsUrl (copy), HttpService (copy), fetchGet (copy)
-		local p3 = p2 or 100
-		local Text1 = "GetGroupRoleMembers_" .. Text .. "_" .. tostring(p1) .. "_" .. (Input or "") .. "_" .. tostring(p3)
-		local Formatted = string.format("%sv2/groups/%s/users?roleSetId=%d&sortOrder=Asc&limit=%d", GroupsUrl, Text, p1, p3)
+		-- upvalues: GROUPSURL (copy), HttpService (copy), fetchGet (copy)
+		local P13 = p2 or 100
+		local Text1 = "GetGroupRoleMembers_" .. Text .. "_" .. tostring(p1) .. "_" .. (Input or "") .. "_" .. tostring(P13)
+		local Formatted = string.format("%sv2/groups/%s/users?roleSetId=%d&sortOrder=Asc&limit=%d", GROUPSURL, Text, p1, P13)
 		
 		if Input then
 			Formatted ..= "&cursor=" .. HttpService:UrlEncode(Input)

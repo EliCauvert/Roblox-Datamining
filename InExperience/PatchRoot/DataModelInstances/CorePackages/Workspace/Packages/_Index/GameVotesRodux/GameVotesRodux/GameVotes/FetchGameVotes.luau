@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local GameVotesRodux = script:FindFirstAncestor("GameVotesRodux")
+﻿local GameVotesRodux = script:FindFirstAncestor("GameVotesRodux")
 local Parent = GameVotesRodux.Parent
 local PromiseModule = require(Parent.Promise)
 local PerformFetch = require(Parent.Http).PerformFetch
@@ -10,7 +7,7 @@ local SetNetworkingErrorToastFunction = require(Parent.RobloxAppToastsRodux).Thu
 local SetGameVotesModule = require(GameVotesRodux.GameVotes.SetGameVotes)
 local GetGameVotesModule = require(GameVotesRodux.GameVotes.GetGameVotes)
 
-local function fetchKeymapper(Text): string
+local function _(Text): string
 	return "luaapp.gamesapi.game-votes" .. Text
 end
 

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
+﻿local InExperienceSideSheet = script:FindFirstAncestor("InExperienceSideSheet")
 local Parent = InExperienceSideSheet.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
@@ -26,9 +23,9 @@ local function getSessionActionButtonConfigs(p1)
 	end
 	local List = {}
 	
-	for _, SessionActionButtonConfig in SessionActionButtonConfigs do
-		if SessionActionButtonConfig.getIsHidden == nil or not SessionActionButtonConfig.getIsHidden(p1) then
-			table.insert(List, SessionActionButtonConfig)
+	for _, sessionActionButtonConfig in SessionActionButtonConfigs do
+		if sessionActionButtonConfig.getIsHidden == nil or not sessionActionButtonConfig.getIsHidden(p1) then
+			table.insert(List, sessionActionButtonConfig)
 		end
 	end
 	return List
@@ -42,21 +39,16 @@ return ReactModule.memo(function(p2)
 	if not FFlagShowSwitchServerButton and IsPioneerLaunchFunction() and not FFlagPioneerSwitchServerNextToRespawn then
 		List = {}
 		
-		for _, Value in UseSignalStateResult do
-			if Value.getIsHidden == nil or not Value.getIsHidden() then
-				table.insert(List, Value)
+		for _, value in UseSignalStateResult do
+			if value.getIsHidden == nil or not value.getIsHidden() then
+				table.insert(List, value)
 			end
 		end
 	end
-	local SessionActionButtonLayoutModule = BuildSessionActionButtonLayoutModule(List)
 	local Element = ReactModule.createElement(View, {
 		tag = "col gap-small size-full-0 auto-y",
 		LayoutOrder = p2.layoutOrder
-	}, SessionActionButtonLayoutModule)
+	}, (BuildSessionActionButtonLayoutModule(List)))
 	
-	if FFlagEnableWhatsNew then
-		return ReactModule.createElement(WhatsNewAnchor, { anchorId = "LeaveRespawn", LayoutOrder = p2.layoutOrder }, { SessionActions = Element })
-	else
-		return Element
-	end
+	return if FFlagEnableWhatsNew then ReactModule.createElement(WhatsNewAnchor, { anchorId = "LeaveRespawn", LayoutOrder = p2.layoutOrder }, { SessionActions = Element }) else Element
 end)

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
+﻿local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Rodux = require(PurchasePrompt.Parent.PurchasePromptDeps).Rodux
 local SetPurchaseAnalyticsMetadataModule = require(PurchasePrompt.Actions.SetPurchaseAnalyticsMetadata)
 local CompleteRequestModule = require(PurchasePrompt.Actions.CompleteRequest)
-local T = {}
+local t = {}
 
-return (Rodux.createReducer(T, {
+return (Rodux.createReducer(t, {
 	[SetPurchaseAnalyticsMetadataModule.name] = function(_, p1)
 		return {
 			purchaseFlowUUID = p1.purchaseAnalyticsMetadata.purchaseFlowUUID,
@@ -23,7 +20,7 @@ return (Rodux.createReducer(T, {
 		}
 	end,
 	[CompleteRequestModule.name] = function(_, _)
-		-- upvalues: T (copy)
-		return T
+		-- upvalues: t (copy)
+		return t
 	end
 }))

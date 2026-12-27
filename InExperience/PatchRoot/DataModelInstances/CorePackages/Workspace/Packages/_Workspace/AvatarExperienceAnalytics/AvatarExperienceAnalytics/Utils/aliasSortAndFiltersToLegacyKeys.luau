@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local FilterConfig = {
+﻿local config = {
 	sort = "sortEnumValue",
 	filterSalesType = "filterSalesTypeEnumValue",
 	filterCreators = "filterCreatorsTypeEnumValue",
@@ -10,17 +7,17 @@ local FilterConfig = {
 }
 
 return function(Tbl)
-	-- upvalues: FilterConfig (copy)
+	-- upvalues: config (copy)
 	if type(Tbl) ~= "table" then
 		return Tbl
 	end
 	local Copy = table.clone(Tbl)
 	
-	for i, Value in FilterConfig do
+	for i, value in config do
 		local Entry = Tbl[i]
 		
 		if Entry ~= nil then
-			Copy[Value] = Entry
+			Copy[value] = Entry
 		end
 	end
 	return Copy

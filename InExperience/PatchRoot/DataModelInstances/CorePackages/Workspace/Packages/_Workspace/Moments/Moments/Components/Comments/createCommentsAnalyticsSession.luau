@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local MomentsCommonModule = require(script:FindFirstAncestor("Moments").Parent.MomentsCommon)
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local ReportMomentsCommentsFunction = MomentsCommonModule.Analytics.reportMomentsComments
@@ -10,20 +7,22 @@ local ReportMomentsCommentActionFunction = MomentsCommonModule.Analytics.reportM
 return function(FeedItemId, Surface, Callback, p1, p2, p3, Callback2)
 	-- upvalues: MomentsCommonModule (copy), HttpService (copy), ReportMomentsCommentsFunction (copy), ReportMomentsCommentActionFunction (copy), EventNames (copy)
 	local Callback1 = p1 or MomentsCommonModule.Analytics.fireAnalyticsEvent
-	local p4 = p2 or HttpService:GenerateGUID(false)
+	local P3 = p2 or HttpService:GenerateGUID(false)
 	local Flag = false
 	local Flag1 = false
 	local Flag2 = false
 	
-	local function logEvent(MomentCommentsPanelClosed, p5)
-		-- upvalues: Flag2 (ref), Callback (copy), FeedItemId (copy), Surface (copy), p4 (copy), Callback1 (copy), ReportMomentsCommentsFunction (upval), p3 (copy)
+	local function logEvent(MomentCommentsPanelClosed, p4)
+		-- upvalues: Flag2 (ref), Callback (copy), FeedItemId (copy), Surface (copy), P3 (copy), Callback1 (copy), ReportMomentsCommentsFunction (upval), p3 (copy)
 		if not Flag2 and Callback() then
-			local Copy = table.clone(p5 or {})
+			local Copy = table.clone(p4 or {})
 			Copy.feedItemId = FeedItemId
 			Copy.surface = Surface
-			Copy.commentPanelSessionId = p4
+			Copy.commentPanelSessionId = P3
 			Callback1(MomentCommentsPanelClosed, Copy)
 			ReportMomentsCommentsFunction(MomentCommentsPanelClosed, Copy, p3)
+			
+			return
 		end
 	end
 	
@@ -54,12 +53,14 @@ return function(FeedItemId, Surface, Callback, p1, p2, p3, Callback2)
 			Flag = false
 		end,
 		logEvent = logEvent,
-		logRealtimeEvent = function(p5, Tbl)
+		logRealtimeEvent = function(p4, Tbl)
 			-- upvalues: Flag2 (ref), Callback (copy), Surface (copy), ReportMomentsCommentActionFunction (upval), p3 (copy)
 			if not Flag2 and Callback() then
 				local Copy = table.clone(Tbl)
 				Copy.surface = Surface
-				ReportMomentsCommentActionFunction(p5, Copy, p3)
+				ReportMomentsCommentActionFunction(p4, Copy, p3)
+				
+				return
 			end
 		end
 	}

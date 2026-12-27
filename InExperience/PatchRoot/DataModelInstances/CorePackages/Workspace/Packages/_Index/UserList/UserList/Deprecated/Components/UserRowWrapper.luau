@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script:FindFirstAncestor("UserList").Parent
+﻿local Parent = script:FindFirstAncestor("UserList").Parent
 local ReactModule = require(Parent.React)
 local UseEffectFunction = ReactModule.useEffect
 local UserProfileStore = require(Parent.UserProfiles).Stores.UserProfileStore
@@ -25,9 +22,8 @@ return function(p1)
 			local Data = p2.data
 			
 			if p2.status == "success" and #Data > 0 and Data[1] and Data[1].names then
-				local CombinedName = Data[1].names.getCombinedName(false)
 				local Username = Data[1].names.getUsername(false)
-				UseStateResult2(CombinedName)
+				UseStateResult2((Data[1].names.getCombinedName(false)))
 				UseStateResult2_1(Username)
 			end
 		end)

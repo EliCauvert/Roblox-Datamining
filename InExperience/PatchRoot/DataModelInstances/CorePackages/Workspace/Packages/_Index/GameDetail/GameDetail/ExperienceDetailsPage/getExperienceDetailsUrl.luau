@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("GameDetail").Parent
+﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local Url = require(Parent.Http).Url
 local SduiCapabilities = require(Parent.SduiSharedUtilities).SduiCapabilities
@@ -37,11 +34,11 @@ return function(UniverseId)
 		if FFlagSduiContentRatingLabelIarcSupport then
 			table.insert(List, "CAPABILITY_SUPPORTS_CONTENT_RATING_LABEL_IARC")
 		end
-		local T = {}
-		SduiCapabilities.addToQueryParams(T, List)
+		local t = {}
+		SduiCapabilities.addToQueryParams(t, List)
 		
-		if next(T) ~= nil then
-			AddQueryStringResult = UrlBuilder.addQueryString(AddQueryStringResult, T)
+		if next(t) ~= nil then
+			AddQueryStringResult = UrlBuilder.addQueryString(AddQueryStringResult, t)
 		end
 	end
 	return AddQueryStringResult

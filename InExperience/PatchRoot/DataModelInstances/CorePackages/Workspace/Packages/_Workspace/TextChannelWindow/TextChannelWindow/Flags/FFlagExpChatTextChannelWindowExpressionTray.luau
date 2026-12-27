@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local FFlagDebugExpChatTextChannelWindowStaticExpressionsModule = require(script.Parent.FFlagDebugExpChatTextChannelWindowStaticExpressions)
 local ExpChatPresetChatVREnabled = game:DefineFastFlag("ExpChatPresetChatVREnabled", false)
 
-local function isSupportedPlatform()
+local function _()
 	-- upvalues: UserInputService (copy), ExpChatPresetChatVREnabled (copy)
 	return not UserInputService.VREnabled or ExpChatPresetChatVREnabled
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local AppCompositionModule = require(Parent.AppComposition)
 local FoundationModule = require(Parent.Foundation)
@@ -27,10 +24,10 @@ return function(p1)
 		SkeletonCount = math.max(p1.skeletonCount, UseStateResult)
 		ReactModule.useEffect(function()
 			-- upvalues: p1 (copy), CountChips (copy), UseStateResult (copy), UseStateResult2 (copy)
-			local A: number = if p1.skeletonCount == 1 and CountChips > 0 then 1 else 0
+			local v1: number = if p1.skeletonCount == 1 and CountChips > 0 then 1 else 0
 			
-			if UseStateResult ~= A then
-				UseStateResult2(A)
+			if UseStateResult ~= v1 then
+				UseStateResult2(v1)
 			end
 		end, { p1.skeletonCount, CountChips, UseStateResult })
 	end
@@ -72,9 +69,9 @@ return function(p1)
 	})
 	local ChipAnimationStates = {}
 	
-	for Chip in p1.chips do
-		local StartTime = Current.startTimes[Chip] or 0
-		ChipAnimationStates[Chip] = {
+	for chip in p1.chips do
+		local StartTime = Current.startTimes[chip] or 0
+		ChipAnimationStates[chip] = {
 			hasStarted = UseMotionResult.seconds:map(function(p2): boolean
 				-- upvalues: p1 (copy), StartTime (copy)
 				return not p1.animateChips or StartTime <= p2

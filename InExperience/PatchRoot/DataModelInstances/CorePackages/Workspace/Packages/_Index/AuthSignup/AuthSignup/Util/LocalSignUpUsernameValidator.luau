@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Parent = script:FindFirstAncestor("AuthSignup").Parent
-local AuthCommonModule = require(Parent.AuthCommon)
+﻿local Parent = script:FindFirstAncestor("AuthSignup").Parent
 local ArgCheckModule = require(Parent.ArgCheck)
-local UsernameIssue = AuthCommonModule.Enums.UsernameIssue
+local UsernameIssue = require(Parent.AuthCommon).Enums.UsernameIssue
 
 return {
 	isLengthTooShortOrTooLong = function(Text: string): boolean

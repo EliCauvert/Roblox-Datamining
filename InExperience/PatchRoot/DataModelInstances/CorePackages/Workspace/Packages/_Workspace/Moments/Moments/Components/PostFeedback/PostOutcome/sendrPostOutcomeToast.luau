@@ -1,14 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
-local Parent = Moments.Parent
+﻿local Moments = script:FindFirstAncestor("Moments")
 local HttpService = game:GetService("HttpService")
-local ToastNotificationsProtocolModule = require(Parent.ToastNotificationsProtocol)
 local ConstantsModule = require(Moments.Constants)
-local Default = ToastNotificationsProtocolModule.ToastNotificationProtocol.default
+local Default = require(Moments.Parent.ToastNotificationsProtocol).ToastNotificationProtocol.default
 
-local function readOptionalString(p1, p2) --[[ Line: 34 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1, p2)
 	local v1 = p1[p2]
 	
 	return if type(v1) == "string" and v1 ~= "" then v1 else nil
@@ -16,7 +11,7 @@ end
 
 return {
 	parse = function(p1)
-		-- upvalues: HttpService (copy), readOptionalString (copy)
+		-- upvalues: HttpService (copy)
 		local LifecycleData = p1.lifecycleData
 		
 		if type(LifecycleData) ~= "string" or LifecycleData == "" then
@@ -42,18 +37,21 @@ return {
 			end
 			Status = "Moderated"
 		end
-		local CorrelationId = readOptionalString(Result, "correlationId")
+		local CorrelationId = Result.correlationId
+		local CorrelationId1 = if type(CorrelationId) == "string" and CorrelationId ~= "" then CorrelationId else nil
 		
-		if CorrelationId == nil then
+		if CorrelationId1 == nil then
 			return nil
 		else
-			local FeedItemId = readOptionalString(Result, "feedItemId")
+			local FeedItemId = Result.feedItemId
+			local FeedItemId1 = if type(FeedItemId) == "string" and FeedItemId ~= "" then FeedItemId else nil
+			local Reason = Result.reason
 			
 			return {
 				status = Status,
-				correlationId = CorrelationId,
-				feedItemId = FeedItemId,
-				reason = readOptionalString(Result, "reason")
+				correlationId = CorrelationId1,
+				feedItemId = FeedItemId1,
+				reason = if type(Reason) == "string" and Reason ~= "" then Reason else nil
 			}
 		end
 	end,

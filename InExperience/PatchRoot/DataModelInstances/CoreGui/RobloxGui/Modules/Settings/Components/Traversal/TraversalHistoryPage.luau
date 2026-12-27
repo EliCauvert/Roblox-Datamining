@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local CryoModule = require(CorePackages.Packages.Cryo)
@@ -79,6 +76,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(_, p1)
 		-- upvalues: UseStateResult (copy), Default (upval), UseStateResult2 (copy)
 		if #Default:getUniverseHistory() > UseStateResult then
 			UseStateResult2(UseStateResult + p2)
+			
+			return
 		end
 	end, { UseStateResult })
 	

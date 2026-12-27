@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local Parent = script:FindFirstAncestor("InterventionShared").Parent
 local CryoModule = require(Parent.Cryo)
 local LoggingProtocolModule = require(Parent.LoggingProtocol)
 local Default = LoggingProtocolModule.default
-local EventConfig = {
+local Constants = {
 	EventContext = "InExperienceInterventionEvent",
 	EventName = "InExperienceInterventionEvent",
 	InterventionTypes = {
@@ -34,26 +31,22 @@ local EventConfig = {
 	}
 }
 local Event = {
-	eventName = EventConfig.EventName,
+	eventName = Constants.EventName,
 	backends = { LoggingProtocolModule.TelemetryBackends.EventIngest },
 	formatCustomFields = function(p1)
-		-- upvalues: Players (copy), CryoModule (copy), EventConfig (copy)
+		-- upvalues: Players (copy), CryoModule (copy), Constants (copy)
 		local EventType = p1.eventType
-		local InterventionType = p1.interventionType
 		local RenderedTimestamp = p1.renderedTimestamp
-		local EventId = p1.eventId
-		local Evidence = p1.evidence
 		local Duration = p1.duration
 		local Acknowledgeable = p1.acknowledgeable
-		local UserId = Players and Players.LocalPlayer and Players.LocalPlayer.UserId or 0
 		local UnixTimestampMillis = DateTime.now().UnixTimestampMillis
 		local JoinResult = {
-			user_id = tostring(UserId),
+			user_id = tostring(Players and Players.LocalPlayer and Players.LocalPlayer.UserId or 0),
 			timestamp_milliseconds = tostring(UnixTimestampMillis),
 			event_type = EventType,
-			intervention_type = InterventionType,
-			event_id = EventId,
-			evidence = Evidence,
+			intervention_type = p1.interventionType,
+			event_id = p1.eventId,
+			evidence = p1.evidence,
 			timeout_duration_seconds = if Duration == nil then nil else tostring(Duration),
 			placement = p1.placement
 		}
@@ -64,12 +57,12 @@ local Event = {
 		if p1.abuseVector ~= nil then
 			JoinResult = CryoModule.Dictionary.join({ abuse_vector = p1.abuseVector }, JoinResult)
 		end
-		if EventType == EventConfig.EventTypes.CtaClicked or EventType == EventConfig.EventTypes.AppealClicked or EventType == EventConfig.EventTypes.NudgeToastDismissed or EventType == EventConfig.EventTypes.ChatAttemptToastDismissed then
+		if EventType == Constants.EventTypes.CtaClicked or EventType == Constants.EventTypes.AppealClicked or EventType == Constants.EventTypes.NudgeToastDismissed or EventType == Constants.EventTypes.ChatAttemptToastDismissed then
 			JoinResult = CryoModule.Dictionary.join({
 				time_to_interact_seconds = tostring((UnixTimestampMillis - RenderedTimestamp) / 1000)
 			}, JoinResult)
 		end
-		if EventType == EventConfig.EventTypes.DialogInterventionDismissFailed or EventType == EventConfig.EventTypes.GetModerationDetailFailed then
+		if EventType == Constants.EventTypes.DialogInterventionDismissFailed or EventType == Constants.EventTypes.GetModerationDetailFailed then
 			JoinResult = CryoModule.Dictionary.join({ error = p1.error }, JoinResult)
 		end
 		return JoinResult
@@ -98,7 +91,6 @@ return {
 		
 		if LoggingTypes.Event then
 			local Event = LoggingTypes.Event
-			local FormatCustomFieldsResult = Event.formatCustomFields(p2)
 			Default:logRobloxTelemetryEvent({
 				eventName = Event.eventName,
 				backends = Event.backends,
@@ -106,7 +98,7 @@ return {
 				lastUpdated = p1.lastUpdated,
 				description = p1.description,
 				links = p1.links
-			}, Event.standardizedFields or {}, FormatCustomFieldsResult)
+			}, Event.standardizedFields or {}, (Event.formatCustomFields(p2)))
 		end
 		if LoggingTypes.Counter then
 			local Counter = LoggingTypes.Counter
@@ -120,7 +112,7 @@ return {
 			}, 1, (Counter.formatCustomFields(p2)))
 		end
 	end,
-	Constants = EventConfig,
+	Constants = Constants,
 	TelemetryConfigs = {
 		MessageReceived = {
 			throttlingPercentage = 10000,

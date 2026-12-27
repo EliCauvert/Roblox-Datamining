@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceModel").Parent
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceModel").Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 
@@ -15,7 +12,7 @@ local function createDefaultScalesRules()
 	}
 end
 
-local function createDefaultAccessoryRefinementTypes()
+local function _()
 	return {
 		[1] = Enum.AssetType.Hat.Value,
 		[2] = Enum.AssetType.FaceAccessory.Value
@@ -38,7 +35,7 @@ local function createDefaultAdjustmentLimitRule(XPosition, XRotation, XScale)
 	}
 end
 
-local function createDefaultAccessoryRefinementLowerBounds()
+local _ = function()
 	-- upvalues: createDefaultAdjustmentLimitRule (copy)
 	return {
 		hat = createDefaultAdjustmentLimitRule(-0.25, -30, 0.8),
@@ -46,7 +43,7 @@ local function createDefaultAccessoryRefinementLowerBounds()
 	}
 end
 
-local function createDefaultAccessoryRefinementUpperBounds()
+local _ = function()
 	-- upvalues: createDefaultAdjustmentLimitRule (copy)
 	return {
 		hat = createDefaultAdjustmentLimitRule(0.25, 30, 1.2),

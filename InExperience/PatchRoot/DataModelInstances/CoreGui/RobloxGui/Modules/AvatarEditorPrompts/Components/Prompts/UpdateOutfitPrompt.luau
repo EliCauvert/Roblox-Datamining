@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local TModule = require(CorePackages.Packages.t)
@@ -27,13 +24,11 @@ UpdateOutfitPrompt.validateProps = TModule.strictInterface({
 
 function UpdateOutfitPrompt.render(p1)
 	-- upvalues: RobloxTranslatorModule (copy), RoactModule (copy), PromptWithAvatarViewportModule (copy), ButtonType (copy)
-	local CoreScriptsAvatarEditorPromptsUpdateOutfitPromptText = if p1.props.showCustomOutfitNames then RobloxTranslatorModule:FormatByKey("CoreScripts.AvatarEditorPrompts.UpdateOutfitPromptText", { RBX_NAME = p1.props.outfitName }) else RobloxTranslatorModule:FormatByKey("CoreScripts.AvatarEditorPrompts.UpdateOutfitPromptTextNoOutfitName")
-	
 	return RoactModule.createElement(PromptWithAvatarViewportModule, {
 		humanoidDescription = p1.props.humanoidDescription,
 		rigType = p1.props.rigType,
 		title = RobloxTranslatorModule:FormatByKey("CoreScripts.AvatarEditorPrompts.UpdateOutfitPromptTitle"),
-		bodyText = CoreScriptsAvatarEditorPromptsUpdateOutfitPromptText,
+		bodyText = if p1.props.showCustomOutfitNames then RobloxTranslatorModule:FormatByKey("CoreScripts.AvatarEditorPrompts.UpdateOutfitPromptText", { RBX_NAME = p1.props.outfitName }) else RobloxTranslatorModule:FormatByKey("CoreScripts.AvatarEditorPrompts.UpdateOutfitPromptTextNoOutfitName"),
 		buttonStackInfo = {
 			buttons = {
 				{
@@ -56,7 +51,9 @@ function UpdateOutfitPrompt.render(p1)
 	})
 end
 
-local v1 = RoactRoduxModule.connect(function(p1)
+return (AvatarEditorPromptsPolicyModule.connect(function(p1, _)
+	return { showCustomOutfitNames = p1.getCustomOutfitNames() }
+end)((RoactRoduxModule.connect(function(p1)
 	return {
 		screenSize = p1.screenSize,
 		humanoidDescription = p1.promptInfo.humanoidDescription,
@@ -75,8 +72,4 @@ end, function(Callback)
 			return Callback(PerformUpdateOutfitModule)
 		end or nil
 	}
-end)(UpdateOutfitPrompt)
-
-return (AvatarEditorPromptsPolicyModule.connect(function(p1, _)
-	return { showCustomOutfitNames = p1.getCustomOutfitNames() }
-end)(v1))
+end)(UpdateOutfitPrompt))))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
+﻿local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local SduiTextModule = require(script.Parent.SduiText)
@@ -16,7 +13,8 @@ return function(p1)
 		richText = p1.richText,
 		text = p1.text
 	})
-	local UseMemoResult = ReactModule.useMemo(function()
+	
+	return ReactModule.createElement(SduiTextModule, (ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), p1 (copy), UseRevealTextModuleResult (copy)
 		return CryoModule.Dictionary.join(p1, {
 			delimiter = CryoModule.None,
@@ -24,7 +22,5 @@ return function(p1)
 			revealInterval = CryoModule.None,
 			text = UseRevealTextModuleResult
 		})
-	end, { p1, UseRevealTextModuleResult })
-	
-	return ReactModule.createElement(SduiTextModule, UseMemoResult)
+	end, { p1, UseRevealTextModuleResult })))
 end

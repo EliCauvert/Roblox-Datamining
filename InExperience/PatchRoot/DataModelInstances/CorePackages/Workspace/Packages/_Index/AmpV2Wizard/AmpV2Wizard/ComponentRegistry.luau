@@ -1,44 +1,41 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local _ = require(AmpV2Wizard.Types)
 local FFlagAmpV2WizardRetryAmpModule = require(AmpV2Wizard.Flags.FFlagAmpV2WizardRetryAmp)
-local TextScreenNodeModule = require(AmpV2Wizard.Nodes.TextScreenNode)
-local OdpHandoffNodeModule = require(AmpV2Wizard.Nodes.OdpHandoffNode)
-local CreateOdpSessionNodeModule = require(AmpV2Wizard.Nodes.CreateOdpSessionNode)
-local PinEntryNodeModule = require(AmpV2Wizard.Nodes.PinEntryNode)
-local UserAgreementNodeModule = require(AmpV2Wizard.Nodes.UserAgreementNode)
-local AgreementConsentsNodeModule = require(AmpV2Wizard.Nodes.AgreementConsentsNode)
-local VerificationMethodSelectionNodeModule = require(AmpV2Wizard.Nodes.VerificationMethodSelectionNode)
-local SessionPollingNodeModule = require(AmpV2Wizard.Nodes.SessionPollingNode)
-local RedirectNodeModule = require(AmpV2Wizard.Nodes.RedirectNode)
 local RemoteParentRequestNodeModule = require(AmpV2Wizard.Nodes.RemoteParentRequestNode)
 local Default = {
-	TextScreen = { component = TextScreenNodeModule },
-	OdpHandoff = { fillsViewport = true, component = OdpHandoffNodeModule },
+	TextScreen = { component = require(AmpV2Wizard.Nodes.TextScreenNode) },
+	OdpHandoff = {
+		fillsViewport = true,
+		component = require(AmpV2Wizard.Nodes.OdpHandoffNode)
+	},
 	CreateOdpSession = {
 		ownsLoadingState = true,
-		component = CreateOdpSessionNodeModule
+		component = require(AmpV2Wizard.Nodes.CreateOdpSessionNode)
 	},
-	PinEntry = { fillsViewport = true, component = PinEntryNodeModule },
+	PinEntry = {
+		fillsViewport = true,
+		component = require(AmpV2Wizard.Nodes.PinEntryNode)
+	},
 	UserAgreement = {
 		fillsViewport = true,
-		component = UserAgreementNodeModule
+		component = require(AmpV2Wizard.Nodes.UserAgreementNode)
 	},
 	AgreementConsents = {
 		fillsViewport = true,
-		component = AgreementConsentsNodeModule
+		component = require(AmpV2Wizard.Nodes.AgreementConsentsNode)
 	},
 	VerificationMethodSelection = {
 		fillsViewport = true,
-		component = VerificationMethodSelectionNodeModule
+		component = require(AmpV2Wizard.Nodes.VerificationMethodSelectionNode)
 	},
 	SessionPolling = {
 		ownsLoadingState = true,
-		component = SessionPollingNodeModule
+		component = require(AmpV2Wizard.Nodes.SessionPollingNode)
 	},
-	Redirect = { ownsLoadingState = true, component = RedirectNodeModule },
+	Redirect = {
+		ownsLoadingState = true,
+		component = require(AmpV2Wizard.Nodes.RedirectNode)
+	},
 	RemoteParentRequest = {
 		ownsLoadingState = true,
 		component = RemoteParentRequestNodeModule
@@ -52,7 +49,7 @@ local Default = {
 		component = require(AmpV2Wizard.Nodes.OdpGovernmentIdNode)
 	}
 }
-local Module = {
+local ComponentRegistry = {
 	default = Default,
 	get = function(p1, p2)
 		local v1 = p1[p2]
@@ -71,15 +68,15 @@ local Module = {
 	end
 }
 
-function Module.capabilities(p1)
-	-- upvalues: Default (copy), FFlagAmpV2WizardRetryAmpModule (copy), Module (copy), RemoteParentRequestNodeModule (copy)
-	local p2 = p1 or Default
+function ComponentRegistry.capabilities(p1)
+	-- upvalues: Default (copy), FFlagAmpV2WizardRetryAmpModule (copy), ComponentRegistry (copy), RemoteParentRequestNodeModule (copy)
+	local P6 = p1 or Default
 	local List = {}
 	
-	for i in p2 do
+	for i in P6 do
 		table.insert(List, i)
 	end
-	if FFlagAmpV2WizardRetryAmpModule and Module.get(p2, "RemoteParentRequest") == RemoteParentRequestNodeModule then
+	if FFlagAmpV2WizardRetryAmpModule and ComponentRegistry.get(P6, "RemoteParentRequest") == RemoteParentRequestNodeModule then
 		table.insert(List, "RemoteParentRequestRetryAmp")
 	end
 	table.sort(List)
@@ -87,4 +84,4 @@ function Module.capabilities(p1)
 	return List
 end
 
-return Module
+return ComponentRegistry

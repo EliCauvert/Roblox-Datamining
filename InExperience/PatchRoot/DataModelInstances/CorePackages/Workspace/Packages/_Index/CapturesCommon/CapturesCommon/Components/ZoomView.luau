@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
-local FoundationModule = require(Parent1.Foundation)
 local ReactModule = require(Parent1.React)
-local View = FoundationModule.View
+local View = require(Parent1.Foundation).View
 local UseZoomControllerModule = require(Parent.Hooks.useZoomController)
 
 return function(p1)

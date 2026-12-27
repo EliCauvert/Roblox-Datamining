@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
+﻿local Parent = script:FindFirstAncestor("ProfilePlatform").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local AvatarExperienceUIKitModule = require(Parent.AvatarExperienceUIKit)
@@ -20,32 +17,32 @@ local function renderLeader(p1)
 	local Callout = p1.callout
 	local v1 = nil
 	local v2 = nil
-	local Data = nil
+	local Config = nil
 	local MapResult = ReactModule.joinBindings({ p1.pinStates, p1.reveal }):map(function(Entry)
-		-- upvalues: Callout (copy), v1 (ref), v2 (ref), Data (ref)
+		-- upvalues: Callout (copy), v1 (ref), v2 (ref), Config (ref)
 		local Entry1 = Entry[1][Callout.id]
 		local Entry2 = Entry[2][Callout.id] or 0
 		
 		if Entry1 == v1 and Entry2 == v2 then
-			return Data
+			return Config
 		end
 		v1 = Entry1
 		v2 = Entry2
 		
-		if not Entry1 or Entry1.opacity <= 0 then
-			Data = nil
-			
-			return nil
-		else
+		if Entry1 and Entry1.opacity > 0 then
 			local ScaledAttachPoint = (Callout.attachPoint - Entry1.position) * Entry2
-			Data = {
+			Config = {
 				midpoint = Entry1.position + ScaledAttachPoint / 2,
 				length = ScaledAttachPoint.Magnitude,
 				rotation = math.deg((math.atan2(ScaledAttachPoint.Y, ScaledAttachPoint.X))),
 				transparency = 1 - 0.8 * Entry2 * Entry1.opacity
 			}
 			
-			return Data
+			return Config
+		else
+			Config = nil
+			
+			return nil
 		end
 	end)
 	
@@ -122,25 +119,19 @@ local function renderCard(p1)
 		tag = "anchor-center-center",
 		Position = UDim2.fromOffset(NewPosition.X, NewPosition.Y),
 		Size = UDim2.fromOffset(Callout.size.X + 6, Callout.size.Y + 6),
-		GroupTransparency = if MapResult then MapResult:map(function(A: number): number
-			return 1 - A
+		GroupTransparency = if MapResult then MapResult:map(function(p2: number): number
+			return 1 - p2
 		end) else nil,
-		scale = if MapResult then MapResult:map(function(Scale: number): number
-			return Scale * 0.09999999999999998 + 0.9
+		scale = if MapResult then MapResult:map(function(p2: number): number
+			return p2 * 0.09999999999999998 + 0.9
 		end) else nil,
-		Visible = if MapResult then MapResult:map(function(A: number): boolean
-			return A > 0.01
+		Visible = if MapResult then MapResult:map(function(p2: number): boolean
+			return p2 > 0.01
 		end) else nil
 	}, { Card = renderCardContent(Callout) })
 end
 
 return function(p1)
 	-- upvalues: renderLeader (copy), renderCard (copy)
-	if p1.settledReveal == 0 then
-		return nil
-	elseif p1.layer == "leader" then
-		return renderLeader(p1)
-	else
-		return renderCard(p1)
-	end
+	return if p1.settledReveal == 0 then nil elseif p1.layer == "leader" then renderLeader(p1) else renderCard(p1)
 end

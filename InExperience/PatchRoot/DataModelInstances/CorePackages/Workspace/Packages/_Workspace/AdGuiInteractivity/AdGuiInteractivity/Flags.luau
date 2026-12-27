@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-game:DefineFastString("AdsVolumeOffImageLua", "rbxassetid://14986179621")
+﻿game:DefineFastString("AdsVolumeOffImageLua", "rbxassetid://14986179621")
 game:DefineFastString("AdsVolumeOnImageLua", "rbxassetid://14986178697")
 game:DefineFastString("AdsEnterFullscreenImageLua", "rbxassetid://14986182327")
 game:DefineFastString("AdsExitFullscreenImageLua", "rbxassetid://14986181606")

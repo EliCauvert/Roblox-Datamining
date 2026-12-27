@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 19.4ms ]]
-
-local T = {}
+﻿local t = {}
 local UserInputService = game:GetService("UserInputService")
 local ContextActionService = game:GetService("ContextActionService")
 local TextService = game:GetService("TextService")
@@ -38,7 +35,7 @@ local Flag2 = false
 local CoreGuiNavigationEnabled = false
 local GuiNavigationEnabled = false
 local AutoSelectGuiEnabled = false
-local Config = {
+local config = {
 	WindowTitle = "Confirm",
 	MainText = "Is this okay?",
 	ConfirmationText = "Confirm",
@@ -111,9 +108,8 @@ local function createScrollingTextLabel(Name, Size, Position, SourceSansBold, Te
 	TextLabel.TextXAlignment = Enum.TextXAlignment.Left
 	TextLabel.TextYAlignment = Enum.TextYAlignment.Top
 	TextLabel.TextWrapped = true
-	local Y = TextService:GetTextSize(MainText, TextSize, SourceSansBold, Vector2.new(Size.X.Offset, 10000)).Y
 	
-	if Size.Y.Offset < Y then
+	if Size.Y.Offset < TextService:GetTextSize(MainText, TextSize, SourceSansBold, Vector2.new(Size.X.Offset, 10000)).Y then
 		local _Vector2 = Vector2.new(Size.X.Offset - (ScrollBarThickness + 20), 10000)
 		local TextSize1 = TextService:GetTextSize(MainText, TextSize, SourceSansBold, _Vector2)
 		local ScrollingTextParent = Instance.new("Frame")
@@ -157,7 +153,7 @@ local function createScrollingTextLabel(Name, Size, Position, SourceSansBold, Te
 	end
 end
 
-local function createImageLabel(Name, Size, Position, Image, Callback: (any) -> ())
+local function _(Name, Size, Position, Image, Callback: (any) -> ())
 	local Image1 = Instance.new("ImageLabel")
 	Image1.Name = Name
 	Image1.Size = Size
@@ -225,7 +221,7 @@ local function createPromptDialog()
 	ContainerFrame.Parent = PromptDialog
 end
 
-local function destroyPromptDialog()
+local _ = function()
 	-- upvalues: PromptDialog (ref), ContainerFrame (ref)
 	if PromptDialog then
 		PromptDialog:Destroy()
@@ -235,9 +231,9 @@ local function destroyPromptDialog()
 end
 
 function AddDefaultsToPromptOptions(p1, List)
-	for i, Value in pairs(List) do
+	for i, value in pairs(List) do
 		if p1[i] == nil then
-			p1[i] = Value
+			p1[i] = value
 		end
 	end
 end
@@ -413,6 +409,8 @@ function CreatePromptFromOptions(p2)
 	end
 	if IsYBelow then
 		CreatePromptPhone(p2)
+		
+		return
 	else
 		CreatePromptPCorTablet(p2)
 	end
@@ -457,9 +455,13 @@ function ConnectActiveEvents()
 			Flag2 = false
 		elseif Input.KeyCode ~= Enum.KeyCode.Thumbstick1 and Input.KeyCode ~= Enum.KeyCode.Thumbstick2 then
 			Flag2 = true
+			
+			return
 		else
 			if math.abs(Input.Position.X) > 0.1 or math.abs(Input.Position.Z) > 0.1 or math.abs(Input.Position.Y) > 0.1 then
 				Flag2 = true
+				
+				return
 			end
 		end
 	end
@@ -473,11 +475,15 @@ function ConnectActiveEvents()
 				if GuiService.CoreGuiNavigationEnabled ~= true then
 					CoreGuiNavigationEnabled = GuiService.CoreGuiNavigationEnabled
 					GuiService.CoreGuiNavigationEnabled = true
+					
+					return
 				end
 			elseif p2 == "GuiNavigationEnabled" then
 				if GuiService.GuiNavigationEnabled ~= false then
 					GuiNavigationEnabled = GuiService.GuiNavigationEnabled
 					GuiService.GuiNavigationEnabled = false
+					
+					return
 				end
 			elseif p2 == "AutoSelectGuiEnabled" and GuiService.AutoSelectGuiEnabled ~= false then
 				AutoSelectGuiEnabled = GuiService.AutoSelectGuiEnabled
@@ -538,6 +544,8 @@ function HidePrompt()
 				PromptDialog:Destroy()
 				PromptDialog = nil
 				ContainerFrame = nil
+				
+				return
 			end
 		else
 			PromptDialog.Visible = false
@@ -570,6 +578,8 @@ function HidePrompt()
 			PromptDialog:Destroy()
 			PromptDialog = nil
 			ContainerFrame = nil
+			
+			return
 		end
 	else
 		PromptDialog:TweenPositionInternal(_UDim2_1, Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.3, true, onClosed)
@@ -577,9 +587,9 @@ function HidePrompt()
 end
 
 function DoCreatePrompt(p2)
-	-- upvalues: PromptCompletedCallback (ref), Config (copy), v1 (ref)
+	-- upvalues: PromptCompletedCallback (ref), config (copy), v1 (ref)
 	PromptCompletedCallback = p2.PromptCompletedCallback
-	AddDefaultsToPromptOptions(p2, Config)
+	AddDefaultsToPromptOptions(p2, config)
 	v1 = p2
 	CreatePromptFromOptions(p2)
 	ShowPrompt()
@@ -644,8 +654,8 @@ function DisableControllerInput()
 end
 
 function valueInTable(p2, List): boolean
-	for _, Value in pairs(List) do
-		if Value == p2 then
+	for _, value in pairs(List) do
+		if value == p2 then
 			return true
 		end
 	end
@@ -680,9 +690,13 @@ if not PromptCreatorTransientDialog then
 			Flag2 = false
 		elseif Input.KeyCode ~= Enum.KeyCode.Thumbstick1 and Input.KeyCode ~= Enum.KeyCode.Thumbstick2 then
 			Flag2 = true
+			
+			return
 		else
 			if math.abs(Input.Position.X) > 0.1 or math.abs(Input.Position.Z) > 0.1 or math.abs(Input.Position.Y) > 0.1 then
 				Flag2 = true
+				
+				return
 			end
 		end
 	end
@@ -690,7 +704,7 @@ if not PromptCreatorTransientDialog then
 	UserInputService.InputChanged:connect(OnInputChanged)
 	UserInputService.InputBegan:connect(OnInputChanged)
 	
-	local function OnVREnabled(p3)
+	local _ = function(p3)
 		-- upvalues: NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), FFlagVRFlatPresentationCoreScriptsModule (copy), RobloxGui (copy)
 		if p3 then
 			if not NewResult then
@@ -698,6 +712,8 @@ if not PromptCreatorTransientDialog then
 			end
 			NewResult:SetContent(PromptDialog)
 			Flag = true
+			
+			return
 		else
 			Flag = false
 			
@@ -721,6 +737,8 @@ if not PromptCreatorTransientDialog then
 				end
 				NewResult:SetContent(PromptDialog)
 				Flag = true
+				
+				return
 			else
 				Flag = false
 				
@@ -742,6 +760,8 @@ if not PromptCreatorTransientDialog then
 				end
 				NewResult:SetContent(PromptDialog)
 				Flag = true
+				
+				return
 			else
 				Flag = false
 				
@@ -764,6 +784,8 @@ if not PromptCreatorTransientDialog then
 				end
 				NewResult:SetContent(PromptDialog)
 				Flag = true
+				
+				return
 			else
 				Flag = false
 				
@@ -786,6 +808,8 @@ if not PromptCreatorTransientDialog then
 					end
 					NewResult:SetContent(PromptDialog)
 					Flag = true
+					
+					return
 				else
 					Flag = false
 					
@@ -808,11 +832,15 @@ if not PromptCreatorTransientDialog then
 				if GuiService.CoreGuiNavigationEnabled ~= true then
 					CoreGuiNavigationEnabled = GuiService.CoreGuiNavigationEnabled
 					GuiService.CoreGuiNavigationEnabled = true
+					
+					return
 				end
 			elseif Property == "GuiNavigationEnabled" then
 				if GuiService.GuiNavigationEnabled ~= false then
 					GuiNavigationEnabled = GuiService.GuiNavigationEnabled
 					GuiService.GuiNavigationEnabled = false
+					
+					return
 				end
 			elseif Property == "AutoSelectGuiEnabled" and GuiService.AutoSelectGuiEnabled ~= false then
 				AutoSelectGuiEnabled = GuiService.AutoSelectGuiEnabled
@@ -821,7 +849,7 @@ if not PromptCreatorTransientDialog then
 		end
 	end)
 end
-function T:CreatePrompt(p3): boolean
+function t:CreatePrompt(p3): boolean
 	-- upvalues: Flag1 (ref), PromptCreatorTransientDialog (copy), createPromptDialog (copy)
 	if Flag1 then
 		return false
@@ -838,9 +866,9 @@ function T:CreatePrompt(p3): boolean
 	return true
 end
 
-function T:IsCurrentlyPrompting()
+function t:IsCurrentlyPrompting()
 	-- upvalues: Flag1 (ref)
 	return Flag1
 end
 
-return T
+return t

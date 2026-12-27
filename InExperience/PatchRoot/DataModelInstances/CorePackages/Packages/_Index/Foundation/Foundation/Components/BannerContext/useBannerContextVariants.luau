@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local BannerContextPresentationModule = require(Foundation.Enums.BannerContextPresentation)
 local BannerContextVariantModule = require(Foundation.Enums.BannerContextVariant)
 local IconSizeModule = require(Foundation.Enums.IconSize)
@@ -12,7 +9,7 @@ local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant
 local _ = require(Foundation.Providers.Style.Tokens)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
 
-local function firstLineTextPadding(p1, p2)
+local function _(p1, p2)
 	return {
 		top = UDim.new(0, (math.round((p1.Size.Size_600 - p2) / 2)))
 	}

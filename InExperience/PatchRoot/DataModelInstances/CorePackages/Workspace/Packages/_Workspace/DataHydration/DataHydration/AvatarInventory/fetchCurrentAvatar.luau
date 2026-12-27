@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("DataHydration").Parent
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local HttpModule = require(Parent.Http)
 local HttpClientModule = require(Parent.HttpClient)
 local _ = require(script.Parent.AvatarInventoryStoreTypes)
@@ -21,14 +18,13 @@ end
 
 return function(p1)
 	-- upvalues: HttpModule (copy), HttpClientModule (copy), parseCurrentAvatarResponse (copy)
-	local p2 = p1 or {}
-	local FetchResult = HttpClientModule.fetch({
+	local P1 = p1 or {}
+	
+	return HttpClientModule.asPromise((HttpClientModule.fetch({
 		method = "GET",
 		analyticsKey = "avatar.avatar.get",
-		network = p2.network,
-		url = `{string.gsub(p2.baseUrl or HttpModule.Url.AVATAR_URL, "/$", "")}/v2/avatar/avatar`,
+		network = P1.network,
+		url = `{string.gsub(P1.baseUrl or HttpModule.Url.AVATAR_URL, "/$", "")}/v2/avatar/avatar`,
 		decode = parseCurrentAvatarResponse
-	})
-	
-	return HttpClientModule.asPromise(FetchResult)
+	})))
 end

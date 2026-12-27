@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
+﻿local TrustedContacts = script:FindFirstAncestor("TrustedContacts")
 local Parent = TrustedContacts.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -22,7 +19,7 @@ return function(p1, _, p2, p3)
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseLocalizationResult (copy), UseGetTFActionsCallbacksModuleResult (copy), TFActionsEnumModule (upval), FoundationModule (upval), FFlagTrustedFriendsLinkVPCModule (upval)
-		local Data = {
+		local config = {
 			icon = nil,
 			isLoading = false,
 			text = UseLocalizationResult.cancel,
@@ -41,14 +38,14 @@ return function(p1, _, p2, p3)
 					text = UseLocalizationResult.addViaLink,
 					onActivated = UseGetTFActionsCallbacksModuleResult.onAddViaLinkButtonPress
 				},
-				Data
+				config
 			},
 			[TFActionsEnumModule.AddTrustedFriendDoubleOptin] = {
 				{
 					text = UseLocalizationResult.add,
 					onActivated = UseGetTFActionsCallbacksModuleResult.onSendTrustedConnectionRequest
 				},
-				Data
+				config
 			},
 			[TFActionsEnumModule.AddTrustedFriendWithVpc] = {
 				{
@@ -56,7 +53,7 @@ return function(p1, _, p2, p3)
 					icon = FoundationModule.Enums.IconName.LockClosed,
 					onActivated = UseGetTFActionsCallbacksModuleResult.onOpenVPCProloguePress
 				},
-				Data
+				config
 			},
 			[TFActionsEnumModule.AcceptTrustedFriendWithVpcRecipient] = {
 				{
@@ -64,21 +61,21 @@ return function(p1, _, p2, p3)
 					icon = FoundationModule.Enums.IconName.LockClosed,
 					onActivated = UseGetTFActionsCallbacksModuleResult.onOpenVPCProloguePress
 				},
-				Data
+				config
 			},
 			[TFActionsEnumModule.AcceptTrustedFriendViaLink] = {
 				{
 					text = UseLocalizationResult.accept,
 					onActivated = UseGetTFActionsCallbacksModuleResult.onAddTrustedFriendFromLink
 				},
-				Data
+				config
 			},
 			[TFActionsEnumModule.AcceptTrustedFriend] = {
 				{
 					text = UseLocalizationResult.accept,
 					onActivated = UseGetTFActionsCallbacksModuleResult.onAcceptRequestReceived
 				},
-				Data
+				config
 			},
 			[TFActionsEnumModule.AcceptTrustedFriendViaLinkWithVpcRecipient] = if FFlagTrustedFriendsLinkVPCModule then {
 				{
@@ -86,7 +83,7 @@ return function(p1, _, p2, p3)
 					icon = FoundationModule.Enums.IconName.LockClosed,
 					onActivated = UseGetTFActionsCallbacksModuleResult.onAddTrustedFriendFromLinkWithVPC
 				},
-				Data
+				config
 			} else nil,
 			[TFActionsEnumModule.AcceptTrustedFriendInvalid] = {
 				{
@@ -94,7 +91,7 @@ return function(p1, _, p2, p3)
 					text = UseLocalizationResult.accept,
 					onActivated = function() end
 				},
-				Data
+				config
 			},
 			[TFActionsEnumModule.PendingTrustedConnection] = {
 				{
@@ -102,7 +99,7 @@ return function(p1, _, p2, p3)
 					text = UseLocalizationResult.add,
 					onActivated = function() end
 				},
-				Data
+				config
 			},
 			[TFActionsEnumModule.PendingIncomingTrustedConnection] = {
 				{
@@ -110,7 +107,7 @@ return function(p1, _, p2, p3)
 					text = UseLocalizationResult.accept,
 					onActivated = function() end
 				},
-				Data
+				config
 			}
 		}
 	end, {

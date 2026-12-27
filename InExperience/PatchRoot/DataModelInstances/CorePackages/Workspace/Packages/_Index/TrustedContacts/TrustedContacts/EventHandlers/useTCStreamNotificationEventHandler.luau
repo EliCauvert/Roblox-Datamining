@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script:FindFirstAncestor("TrustedContacts").Parent
+﻿local Parent = script:FindFirstAncestor("TrustedContacts").Parent
 local ReactModule = require(Parent.React)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -32,7 +29,7 @@ return function()
 			
 			return
 		end
-		local Data = {
+		local config = {
 			name = AppPage.TrustedContactsModal,
 			props = {
 				userId = SenderUserid,
@@ -42,9 +39,11 @@ return function()
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data), true)
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config), true)
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data, true))
+			UseDispatchResult(NavigateDownFunction(config, true))
 		end
 	end, { UseDispatchResult, UseLocalizationResult }))
 end

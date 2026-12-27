@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.2ms ]]
-
-return {
+﻿return {
 	CONTEXT_BAR_HEIGHT = 52,
 	CONTEXT_BAR_PADDING_START = 16,
 	CONTEXT_BAR_PADDING_END = 16,

@@ -1,34 +1,31 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local function createSignal()
-	local T = {}
+﻿local function createSignal()
+	local t = {}
 	local Tbl = {}
 	local Flag = false
 	
 	return function(Callback)
-		-- upvalues: Flag (ref), T (copy), Tbl (copy)
+		-- upvalues: Flag (ref), t (copy), Tbl (copy)
 		assert(typeof(Callback) == "function", "Can only subscribe to signals with a function.")
-		local Data = { disconnected = false, callback = Callback }
+		local config = { disconnected = false, callback = Callback }
 		
-		if Flag and not T[Callback] then
-			Tbl[Callback] = Data
+		if Flag and not t[Callback] then
+			Tbl[Callback] = config
 		end
-		T[Callback] = Data
+		t[Callback] = config
 		
 		return function()
-			-- upvalues: Data (copy), T (upval), Callback (copy), Tbl (upval)
-			assert(not Data.disconnected, "Listeners can only be disconnected once.")
-			Data.disconnected = true
-			T[Callback] = nil
+			-- upvalues: config (copy), t (upval), Callback (copy), Tbl (upval)
+			assert(not config.disconnected, "Listeners can only be disconnected once.")
+			config.disconnected = true
+			t[Callback] = nil
 			Tbl[Callback] = nil
 		end
 	end, function(...)
-		-- upvalues: Flag (ref), T (copy), Tbl (copy)
+		-- upvalues: Flag (ref), t (copy), Tbl (copy)
 		Flag = true
 		
-		for i, Value in T do
-			if not Value.disconnected and not Tbl[i] then
+		for i, value in t do
+			if not value.disconnected and not Tbl[i] then
 				i(...)
 			end
 		end
@@ -38,8 +35,8 @@ local function createSignal()
 end
 
 local function fireConnections(List, ...)
-	for i, Value in List do
-		if not Value.disconnected then
+	for i, value in List do
+		if not value.disconnected then
 			i(...)
 		end
 	end
@@ -48,41 +45,41 @@ end
 
 local function createReentrantSafeSignal()
 	-- upvalues: fireConnections (copy)
-	local T = {}
+	local t = {}
 	local Tbl = {}
 	local Count = 0
 	
 	return function(Callback)
-		-- upvalues: Count (ref), T (copy), Tbl (copy)
+		-- upvalues: Count (ref), t (copy), Tbl (copy)
 		assert(typeof(Callback) == "function", "Can only subscribe to signals with a function.")
-		local Data = { disconnected = false, callback = Callback }
+		local config = { disconnected = false, callback = Callback }
 		
-		if Count > 0 and T[Callback] == nil then
-			Tbl[Callback] = Data
+		if Count > 0 and t[Callback] == nil then
+			Tbl[Callback] = config
 		else
-			T[Callback] = Data
+			t[Callback] = config
 		end
 		return function()
-			-- upvalues: Data (copy), T (upval), Callback (copy), Tbl (upval)
-			assert(not Data.disconnected, "Listeners can only be disconnected once.")
-			Data.disconnected = true
+			-- upvalues: config (copy), t (upval), Callback (copy), Tbl (upval)
+			assert(not config.disconnected, "Listeners can only be disconnected once.")
+			config.disconnected = true
 			
-			if T[Callback] == Data then
-				T[Callback] = nil
+			if t[Callback] == config then
+				t[Callback] = nil
 			end
-			if Tbl[Callback] == Data then
+			if Tbl[Callback] == config then
 				Tbl[Callback] = nil
 			end
 		end
 	end, function(...)
-		-- upvalues: Count (ref), fireConnections (upval), T (copy), Tbl (copy)
+		-- upvalues: Count (ref), fireConnections (upval), t (copy), Tbl (copy)
 		Count += 1
-		local Success, Result = pcall(fireConnections, T, ...)
+		local Success, Result = pcall(fireConnections, t, ...)
 		Count -= 1
 		
 		if Count == 0 and next(Tbl) ~= nil then
-			for i, Value in Tbl do
-				T[i] = Value
+			for i, value in Tbl do
+				t[i] = value
 			end
 			table.clear(Tbl)
 		end

@@ -1,23 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.0ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script:FindFirstAncestor("ScrollTelemetry").Parent
 local ReactModule = require(Parent.React)
 local FFlagLuaAppScrollDetectorLifecycleHardening = require(Parent.SharedFlags).FFlagLuaAppScrollDetectorLifecycleHardening
 game:DefineFastInt("ScrollDetectorTimeThresholdMillis", 300000)
 game:DefineFastInt("ScrollDetectorDelayMillis", 250)
 
-local function getDelaySeconds() --[[ Line: 12 | Recovered 2 calls inlined by the compiler ]]
+local function _()
 	return game:GetFastInt("ScrollDetectorDelayMillis") / 1000
 end
 
-local function getThresholdSeconds() --[[ Line: 16 | Recovered 2 calls inlined by the compiler ]]
+local _ = function()
 	return game:GetFastInt("ScrollDetectorTimeThresholdMillis") / 1000
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagLuaAppScrollDetectorLifecycleHardening (copy), RunService (copy), getDelaySeconds (copy), getThresholdSeconds (copy)
+	-- upvalues: ReactModule (copy), FFlagLuaAppScrollDetectorLifecycleHardening (copy), RunService (copy)
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRefResult1 = ReactModule.useRef(0)
 	local UseRefResult2 = ReactModule.useRef(nil)
@@ -34,7 +31,7 @@ return function(p1)
 		local UseRefResult9 = ReactModule.useRef(p1.sendScrollEvent)
 		UseRefResult9.current = p1.sendScrollEvent
 		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseRefResult9 (copy), UseRefResult4 (copy), p1 (copy), UseRefResult5 (copy), UseRefResult2 (copy), UseRefResult6 (copy), UseRefResult8 (copy), UseRefResult7 (copy), RunService (upval), UseRefResult3 (copy), getDelaySeconds (upval), getThresholdSeconds (upval)
+			-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseRefResult9 (copy), UseRefResult4 (copy), p1 (copy), UseRefResult5 (copy), UseRefResult2 (copy), UseRefResult6 (copy), UseRefResult8 (copy), UseRefResult7 (copy), RunService (upval), UseRefResult3 (copy)
 			local function _(p2)
 				-- upvalues: UseRefResult (upval), UseRefResult1 (upval), UseRefResult9 (upval), UseRefResult4 (upval)
 				local CurrentDelta = UseRefResult.current - UseRefResult1.current
@@ -46,7 +43,7 @@ return function(p1)
 			end
 			
 			local function v20()
-				-- upvalues: p1 (upval), UseRefResult5 (upval), UseRefResult (upval), UseRefResult1 (upval), UseRefResult9 (upval), UseRefResult4 (upval), UseRefResult2 (upval), UseRefResult6 (upval), UseRefResult8 (upval), getDelaySeconds (upval), getThresholdSeconds (upval)
+				-- upvalues: p1 (upval), UseRefResult5 (upval), UseRefResult (upval), UseRefResult1 (upval), UseRefResult9 (upval), UseRefResult4 (upval), UseRefResult2 (upval), UseRefResult6 (upval), UseRefResult8 (upval)
 				if p1.scrollingFrameRef and p1.scrollingFrameRef.current then
 					local Current1 = nil
 					local CurrentTime = time()
@@ -65,7 +62,7 @@ return function(p1)
 					else
 						UseRefResult6.current = UseRefResult5.current
 					end
-					if UseRefResult6.current and UseRefResult6.current + getDelaySeconds() < CurrentTime then
+					if UseRefResult6.current and UseRefResult6.current + game:GetFastInt("ScrollDetectorDelayMillis") / 1000 < CurrentTime then
 						UseRefResult.current = Current1
 						local Current = UseRefResult6.current
 						local CurrentDelta2 = UseRefResult.current - UseRefResult1.current
@@ -83,9 +80,11 @@ return function(p1)
 							Current2:Disconnect()
 						end
 						UseRefResult2.current = nil
+						
+						return
 					else
 						if CurrentDelta == 0 or CurrentDelta1 == 0 or math.sign(CurrentDelta) == math.sign(CurrentDelta1) then
-							if not UseRefResult6.current and getThresholdSeconds() <= CurrentTimeDelta then
+							if not UseRefResult6.current and game:GetFastInt("ScrollDetectorTimeThresholdMillis") / 1000 <= CurrentTimeDelta then
 								UseRefResult.current = Current1
 								local CurrentDelta2 = UseRefResult.current - UseRefResult1.current
 								
@@ -107,6 +106,8 @@ return function(p1)
 						end
 						UseRefResult.current = Current1
 						UseRefResult5.current = CurrentTime
+						
+						return
 					end
 				else
 					local Current = UseRefResult5.current
@@ -189,7 +190,7 @@ return function(p1)
 		end
 		
 		local function v17()
-			-- upvalues: p1 (copy), UseRefResult5 (copy), UseRefResult (copy), UseRefResult1 (copy), UseRefResult4 (copy), UseRefResult2 (copy), UseRefResult6 (copy), UseRefResult8 (copy), getDelaySeconds (upval), getThresholdSeconds (upval)
+			-- upvalues: p1 (copy), UseRefResult5 (copy), UseRefResult (copy), UseRefResult1 (copy), UseRefResult4 (copy), UseRefResult2 (copy), UseRefResult6 (copy), UseRefResult8 (copy)
 			if p1.scrollingFrameRef and p1.scrollingFrameRef.current then
 				local Current1 = nil
 				local CurrentTime = time()
@@ -208,7 +209,7 @@ return function(p1)
 				else
 					UseRefResult6.current = UseRefResult5.current
 				end
-				if UseRefResult6.current and UseRefResult6.current + getDelaySeconds() < CurrentTime then
+				if UseRefResult6.current and UseRefResult6.current + game:GetFastInt("ScrollDetectorDelayMillis") / 1000 < CurrentTime then
 					UseRefResult.current = Current1
 					local Current = UseRefResult6.current
 					local CurrentDelta2 = UseRefResult.current - UseRefResult1.current
@@ -226,9 +227,11 @@ return function(p1)
 						Current2:Disconnect()
 					end
 					UseRefResult2.current = nil
+					
+					return
 				else
 					if CurrentDelta == 0 or CurrentDelta1 == 0 or math.sign(CurrentDelta) == math.sign(CurrentDelta1) then
-						if not UseRefResult6.current and getThresholdSeconds() <= CurrentTimeDelta then
+						if not UseRefResult6.current and game:GetFastInt("ScrollDetectorTimeThresholdMillis") / 1000 <= CurrentTimeDelta then
 							UseRefResult.current = Current1
 							local CurrentDelta2 = UseRefResult.current - UseRefResult1.current
 							
@@ -250,6 +253,8 @@ return function(p1)
 					end
 					UseRefResult.current = Current1
 					UseRefResult5.current = CurrentTime
+					
+					return
 				end
 			else
 				local Current = UseRefResult5.current

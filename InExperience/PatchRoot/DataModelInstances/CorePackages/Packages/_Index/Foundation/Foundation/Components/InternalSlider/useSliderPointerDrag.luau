@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local InputModeModule = require(Foundation.Utility.Input.InputMode)
 local GetInputModeModule = require(Foundation.Utility.Input.getInputMode)
@@ -11,18 +8,18 @@ local GetGuiInputPositionModule = require(script.Parent.getGuiInputPosition)
 local _ = require(script.Parent.useSliderThumbs)
 
 local function getNearestThumbIndex(p1, Entry): number
-	local A = 1
+	local v1 = 1
 	local Magnitude = math.abs(Entry[1] - p1)
 	
 	for i = 2, #Entry do
 		local Magnitude1 = math.abs(Entry[i] - p1)
 		
 		if Magnitude1 < Magnitude - 0.000000001 then
-			A = i
+			v1 = i
 			Magnitude = Magnitude1
 		end
 	end
-	return A
+	return v1
 end
 
 return function(p2)
@@ -50,11 +47,7 @@ return function(p2)
 		-- upvalues: p2 (copy), CalculateSliderFractionModule (upval), GetGuiInputPositionModule (upval)
 		local Current = p2.rootRef.current
 		
-		if Current then
-			return CalculateSliderFractionModule(GetGuiInputPositionModule(p3, Current), Current, p2.isVertical)
-		else
-			return nil
-		end
+		return if Current then CalculateSliderFractionModule(GetGuiInputPositionModule(p3, Current), Current, p2.isVertical) else nil
 	end, { p2.isVertical, p2.rootRef })
 	
 	return {
@@ -68,8 +61,8 @@ return function(p2)
 			if GetInputModeModule(UserInputService:GetLastInputType()) == InputModeModule.Directional or UseResultResult == nil then return end
 			local ThumbTrackFractions = {}
 			
-			for Thumb in p2.thumbs do
-				ThumbTrackFractions[Thumb] = p2.getThumbTrackFraction(Thumb)
+			for thumb in p2.thumbs do
+				ThumbTrackFractions[thumb] = p2.getThumbTrackFraction(thumb)
 			end
 			local NearestThumbIndex = getNearestThumbIndex(UseResultResult, ThumbTrackFractions)
 			UseRefResult.current = NearestThumbIndex
@@ -89,6 +82,8 @@ return function(p2)
 			
 			if Current ~= nil and UseResultResult ~= nil then
 				p2.seekThumbToTrackFraction(Current, UseResultResult)
+				
+				return
 			end
 		end, { UseResult2, p2.seekThumbToTrackFraction }),
 		onTrackDragEnded = ReactModule.useCallback(function()
@@ -96,6 +91,8 @@ return function(p2)
 			if UseRefResult.current ~= nil then
 				UseRefResult.current = nil
 				UseResult1()
+				
+				return
 			end
 		end, { UseResult1 })
 	}

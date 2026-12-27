@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
-local MyRoduxNetworkingModule = require(ProfilePlatform.Networking.myRoduxNetworking)
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local HttpModule = require(Parent.Http)
 local _ = require(ProfilePlatform.Common.Enums)
@@ -10,7 +6,7 @@ local FFlagProfilePlatformEnableLazyLoadingComponentsModule = require(ProfilePla
 local _ = require(Parent.SocialCommon)
 local _ = require(ProfilePlatform.Types.Component)
 
-return MyRoduxNetworkingModule.POST("GetProfile", function(Callback, p1)
+return require(ProfilePlatform.Networking.myRoduxNetworking).POST("GetProfile", function(Callback, p1)
 	-- upvalues: HttpModule (copy), FFlagProfilePlatformEnableLazyLoadingComponentsModule (copy)
 	return Callback(HttpModule.Url.APIS_URL .. "profile-platform-api"):path("v1"):path("profiles"):path("get"):body({
 		profileType = p1.profileType,

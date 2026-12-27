@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsUtilsModule = require(Parent.SignalsUtils)
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
@@ -19,7 +16,7 @@ return function(p1)
 	local SessionScopedSignal, SessionScopedSignal2 = SignalsUtilsModule.createSessionScopedSignal(createAccount)
 	local Count = 0
 	
-	local function isAuthenticated(p2): boolean --[[ Line: 62 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p2): boolean
 		return (tonumber(p2.userId) or 0) > 0
 	end
 	
@@ -40,7 +37,7 @@ return function(p1)
 		local Flag = false
 		local Signal1, Signal2_1 = SignalsModule.createSignal(true)
 		
-		local function isCurrent(p3) --[[ Line: 83 | Recovered 5 calls inlined by the compiler ]]
+		local function _(p3)
 			-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy)
 			return SessionScopedSignal(p3) == p2 and Signal1(p3)
 		end
@@ -55,14 +52,14 @@ return function(p1)
 			end,
 			entry = {
 				getSelection = function(p3)
-					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Computed (copy), isCurrent (copy)
-					local IsCurrent = isCurrent(p3)
+					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Computed (copy)
+					local SignalResult = SessionScopedSignal(p3) == p2 and Signal1(p3)
 					
-					return if IsCurrent then Computed(p3) else nil
+					return if SignalResult then Computed(p3) else nil
 				end,
 				selectTier = function(IntendedTier): boolean
-					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Signal (copy), Signal2 (copy), Flag (ref), isCurrent (copy)
-					if isCurrent(nil) and Signal(false).lock == nil and (IntendedTier == "default" or IntendedTier == "advanced") then
+					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Signal (copy), Signal2 (copy), Flag (ref)
+					if SessionScopedSignal(nil) == p2 and Signal1(nil) and Signal(false).lock == nil and (IntendedTier == "default" or IntendedTier == "advanced") then
 						Signal2({ intendedTier = IntendedTier })
 						Flag = true
 						
@@ -72,8 +69,8 @@ return function(p1)
 					end
 				end,
 				restoreTier = function(IntendedTier): boolean
-					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Flag (ref), Signal (copy), Signal2 (copy), isCurrent (copy)
-					if isCurrent(nil) and not Flag and (IntendedTier == "default" or IntendedTier == "advanced") then
+					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Flag (ref), Signal (copy), Signal2 (copy)
+					if SessionScopedSignal(nil) == p2 and Signal1(nil) and not Flag and (IntendedTier == "default" or IntendedTier == "advanced") then
 						Flag = true
 						local Copy = table.clone(Signal(false))
 						Copy.intendedTier = IntendedTier
@@ -85,8 +82,8 @@ return function(p1)
 					end
 				end,
 				acquireLock = function()
-					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Signal (copy), Signal2 (copy), isCurrent (copy)
-					if isCurrent(nil) and Signal(false).lock == nil then
+					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Signal (copy), Signal2 (copy)
+					if SessionScopedSignal(nil) == p2 and Signal1(nil) and Signal(false).lock == nil then
 						local Frozen = table.freeze({})
 						local Copy = table.clone(Signal(false))
 						Copy.lock = Frozen
@@ -98,8 +95,8 @@ return function(p1)
 					end
 				end,
 				releaseLock = function(Lock): boolean
-					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Signal (copy), Signal2 (copy), isCurrent (copy)
-					if isCurrent(nil) and Signal(false).lock ~= nil and Signal(false).lock == Lock then
+					-- upvalues: SessionScopedSignal (upval), p2 (copy), Signal1 (copy), Signal (copy), Signal2 (copy)
+					if SessionScopedSignal(nil) == p2 and Signal1(nil) and Signal(false).lock ~= nil and Signal(false).lock == Lock then
 						local Copy = table.clone(Signal(false))
 						Copy.lock = nil
 						Signal2(Copy)
@@ -131,10 +128,10 @@ return function(p1)
 			local SessionScopedSignalResult1 = SessionScopedSignal(false)
 			local Entry1 = SessionScopedSignalResult1.entries[Identity]
 			
-			if not (Entry1 == nil or CreatedUniverseId <= 0) then
+			if Entry1 ~= nil and CreatedUniverseId > 0 then
 				local UniverseName: string = `universe:{CreatedUniverseId}`
 				
-				if Entry1.identity == Identity and SessionScopedSignalResult1.entries[UniverseName] == nil then
+				if (Entry1.identity == Identity or Entry1.identity == UniverseName and false) and SessionScopedSignalResult1.entries[UniverseName] == nil then
 					Entry1.identity = UniverseName
 					SessionScopedSignalResult1.entries[UniverseName] = Entry1
 				end
@@ -150,19 +147,18 @@ return function(p1)
 	
 	return {
 		getUniverse = function(p2: number, p3)
-			-- upvalues: SessionScopedSignal (copy), createEntry (copy), isAuthenticated (copy)
+			-- upvalues: SessionScopedSignal (copy), createEntry (copy)
 			local SessionScopedSignalResult = SessionScopedSignal(p3)
 			
-			if not isAuthenticated(SessionScopedSignalResult) or p2 <= 0 then
+			if (tonumber(SessionScopedSignalResult.userId) or 0) <= 0 or p2 <= 0 then
 				return nil
-			else
-				local UniverseName: string = `universe:{p2}`
-				
-				if SessionScopedSignalResult.entries[UniverseName] == nil then
-					SessionScopedSignalResult.entries[UniverseName] = createEntry(SessionScopedSignalResult, UniverseName)
-				end
-				return SessionScopedSignalResult.entries[UniverseName].entry
 			end
+			local UniverseName: string = `universe:{p2}`
+			
+			if SessionScopedSignalResult.entries[UniverseName] == nil then
+				SessionScopedSignalResult.entries[UniverseName] = createEntry(SessionScopedSignalResult, UniverseName)
+			end
+			return SessionScopedSignalResult.entries[UniverseName].entry
 		end,
 		getDraft = function(p2, p3)
 			-- upvalues: SessionScopedSignal (copy)
@@ -171,10 +167,10 @@ return function(p1)
 			return if Entry == nil then nil else Entry.entry
 		end,
 		createDraft = function(): string?
-			-- upvalues: SessionScopedSignal (copy), Count (ref), createEntry (copy), isAuthenticated (copy)
+			-- upvalues: SessionScopedSignal (copy), Count (ref), createEntry (copy)
 			local SessionScopedSignalResult = SessionScopedSignal(false)
 			
-			if isAuthenticated(SessionScopedSignalResult) then
+			if (tonumber(SessionScopedSignalResult.userId) or 0) > 0 then
 				Count += 1
 				local DraftName: string = `draft:{Count}`
 				SessionScopedSignalResult.entries[DraftName] = createEntry(SessionScopedSignalResult, DraftName)
@@ -212,15 +208,15 @@ return function(p1)
 				end
 			end
 		end,
-		promoteDraft = function(Identity, A: number): boolean
+		promoteDraft = function(Identity, p2: number): boolean
 			-- upvalues: SessionScopedSignal (copy)
 			local SessionScopedSignalResult = SessionScopedSignal(false)
 			local Entry = SessionScopedSignalResult.entries[Identity]
 			
-			if Entry == nil or A <= 0 then
+			if Entry == nil or p2 <= 0 then
 				return false
 			end
-			local UniverseName: string = `universe:{A}`
+			local UniverseName: string = `universe:{p2}`
 			
 			if Entry.identity ~= Identity then
 				return Entry.identity == UniverseName

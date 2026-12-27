@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -31,8 +28,8 @@ return function(p1)
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: UseGetConversationFromIdModuleResult (copy), ConversationChannelsModule (upval), UseDispatchResult (copy), RefreshConversationUnfilteredThreadsDetailsModule (upval), UseIsInExperienceModuleResult (copy)
 		if UseGetConversationFromIdModuleResult and UseGetConversationFromIdModuleResult.participants and UseGetConversationFromIdModuleResult.type == ConversationChannelsModule.Type.OneToOne and p2 then
-			for _, Participant in UseGetConversationFromIdModuleResult.participants do
-				if Participant == p2 then
+			for _, participant in UseGetConversationFromIdModuleResult.participants do
+				if participant == p2 then
 					UseDispatchResult(RefreshConversationUnfilteredThreadsDetailsModule(UseGetConversationFromIdModuleResult.id, UseIsInExperienceModuleResult))
 					break
 				end
@@ -45,9 +42,9 @@ return function(p1)
 	})
 	local UseResult1 = ReactModule.useCallback(function(p3, p4)
 		-- upvalues: UseSelectorResult (copy), ConversationChannelsModule (upval), CryoModule (upval), UseDispatchResult (copy), ConversationModerationTypeChangedModule (upval)
-		for _, Value in UseSelectorResult do
-			if Value.type == ConversationChannelsModule.Type.OneToOne and Value.participants and Value.source == ConversationChannelsModule.Source.Friends and CryoModule.List.find(Value.participants, p3) then
-				UseDispatchResult(ConversationModerationTypeChangedModule(Value.id, p4))
+		for _, value in UseSelectorResult do
+			if value.type == ConversationChannelsModule.Type.OneToOne and value.participants and value.source == ConversationChannelsModule.Source.Friends and CryoModule.List.find(value.participants, p3) then
+				UseDispatchResult(ConversationModerationTypeChangedModule(value.id, p4))
 				break
 			end
 		end
@@ -56,13 +53,15 @@ return function(p1)
 		-- upvalues: UseSelectorResult (copy), CryoModule (upval), UseDispatchResult (copy), ReloadMessagesForConversationsModule (upval)
 		local Ids = {}
 		
-		for _, Value in UseSelectorResult do
-			if Value.participants and CryoModule.List.find(Value.participants, p5) then
-				table.insert(Ids, Value.id)
+		for _, value in UseSelectorResult do
+			if value.participants and CryoModule.List.find(value.participants, p5) then
+				table.insert(Ids, value.id)
 			end
 		end
 		if #Ids ~= 0 then
 			UseDispatchResult(ReloadMessagesForConversationsModule(Ids))
+			
+			return
 		end
 	end, { UseDispatchResult, UseSelectorResult })
 	RealtimeDeliveryModule.useRealtimeNamespace(TrustedConnections.Namespace, function(Mouse)
@@ -82,11 +81,17 @@ return function(p1)
 				UseResult1(Text2, ConversationChannelsModule.ModerationType.Moderated)
 			end
 			UseResult2(Text2)
+			
+			return
 		elseif EventType ~= TrustedConnections.EventTypes.TrustedConnectionRequestSent then
 			NewResult:debug("EventType: " .. tostring(EventType) .. " is not suppoprted.")
+			
+			return
 		else
 			if Text == UseLocalUserIdResult then
 				UseResult(Text1)
+				
+				return
 			else
 				UseResult(Text)
 			end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local ReactModule = require(Parent:FindFirstAncestor("SocialCards").Parent.React)
 local _ = require(Parent.InviteTypes)
 local JoinConfirmationDialogModule = require(Parent.JoinConfirmationDialog)
@@ -27,6 +24,8 @@ return function(Callback, p1)
 			UseRefResult.current = true
 			UseStateResult2(nil)
 			Callback()
+			
+			return
 		end
 	end, { Callback })
 	ReactModule.useEffect(function()

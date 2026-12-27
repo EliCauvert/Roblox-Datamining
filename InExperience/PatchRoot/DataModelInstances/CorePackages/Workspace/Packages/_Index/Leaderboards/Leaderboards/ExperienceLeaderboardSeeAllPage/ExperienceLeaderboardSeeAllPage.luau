@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Leaderboards = script:FindFirstAncestor("Leaderboards")
+﻿local Leaderboards = script:FindFirstAncestor("Leaderboards")
 local Parent = Leaderboards.Parent
 local _ = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
@@ -16,14 +13,14 @@ local PaneHostContext = if FFlagSplitPaneLeaderboardSeeAllSupportRegion then req
 local FetchExperienceLeaderboardSeeAllPageIfNeededModule = require(Leaderboards.ExperienceLeaderboardSeeAllPage.fetchExperienceLeaderboardSeeAllPageIfNeeded)
 local GetExperienceLeaderboardSeeAllPageKeyModule = require(Leaderboards.ExperienceLeaderboardSeeAllPage.getExperienceLeaderboardSeeAllPageKey)
 
-local function getFromPropsOrNavigationParams(p1, p2) --[[ Line: 42 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1, p2)
 	return p1[p2] or p1.navigation and p1.navigation.getParam(p2)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetExperienceLeaderboardSeeAllPageKeyModule (copy), UsePageScopeRefFunction (copy), UseLocalizationFunction (copy), FFlagSplitPaneLeaderboardSeeAllSupportRegion (copy), ReactModule (copy), PaneHostContext (copy), SduiLoadTimer (copy), FetchExperienceLeaderboardSeeAllPageIfNeededModule (copy), SduiPageEntryPoint (copy), CompositionTags (copy), getFromPropsOrNavigationParams (copy)
-	local UniverseId = getFromPropsOrNavigationParams(p1, "universeId")
-	local InitialTab = getFromPropsOrNavigationParams(p1, "initialTab")
+	-- upvalues: GetExperienceLeaderboardSeeAllPageKeyModule (copy), UsePageScopeRefFunction (copy), UseLocalizationFunction (copy), FFlagSplitPaneLeaderboardSeeAllSupportRegion (copy), ReactModule (copy), PaneHostContext (copy), SduiLoadTimer (copy), FetchExperienceLeaderboardSeeAllPageIfNeededModule (copy), SduiPageEntryPoint (copy), CompositionTags (copy)
+	local UniverseId = p1.universeId or p1.navigation and p1.navigation.getParam("universeId")
+	local InitialTab = p1.initialTab or p1.navigation and p1.navigation.getParam("initialTab")
 	local ExperienceLeaderboardSeeAllPageKeyModule = GetExperienceLeaderboardSeeAllPageKeyModule(UniverseId)
 	UsePageScopeRefFunction(ExperienceLeaderboardSeeAllPageKeyModule)
 	local UseLocalizationResult = UseLocalizationFunction({ pageTitle = "Feature.Leaderboards.Heading.Leaderboard" })
@@ -47,19 +44,15 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UniverseId, InitialTab })
 	
-	if UniverseId == nil then
-		return nil
-	else
-		return ReactModule.createElement(SduiPageEntryPoint, {
-			appPage = "ExperienceLeaderboardSeeAll",
-			includeNavigationHeaderBar = true,
-			configKey = ExperienceLeaderboardSeeAllPageKeyModule,
-			pageTimer = UseMemoResult,
-			navButtonType = if FFlagSplitPaneLeaderboardSeeAllSupportRegion and UseContextResult ~= nil and UseContextResult.isHostCloseVisible then "none" else nil,
-			pageTitle = UseLocalizationResult.pageTitle,
-			refresh = UseResult,
-			layoutTag = CompositionTags.Layout.Detail,
-			contentTag = CompositionTags.ContentRegion.Body
-		})
-	end
+	return if UniverseId == nil then nil else ReactModule.createElement(SduiPageEntryPoint, {
+		appPage = "ExperienceLeaderboardSeeAll",
+		includeNavigationHeaderBar = true,
+		configKey = ExperienceLeaderboardSeeAllPageKeyModule,
+		pageTimer = UseMemoResult,
+		navButtonType = if FFlagSplitPaneLeaderboardSeeAllSupportRegion and UseContextResult ~= nil and UseContextResult.isHostCloseVisible then "none" else nil,
+		pageTitle = UseLocalizationResult.pageTitle,
+		refresh = UseResult,
+		layoutTag = CompositionTags.Layout.Detail,
+		contentTag = CompositionTags.ContentRegion.Body
+	})
 end)

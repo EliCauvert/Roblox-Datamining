@@ -1,18 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
-local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
 local CryoModule = require(CorePackages.Packages.Cryo)
-local UseStyleFunction = UIBloxModule.Core.Style.useStyle
+local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
 local NameTextBoxModule = require(script.Parent.NameTextBox)
-local Config = { textBoxHeight = 30, topPadding = 0 }
+local config = { textBoxHeight = 30, topPadding = 0 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Config (copy), UseStyleFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), NameTextBoxModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Config, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleFunction (copy), ReactModule (copy), NormalizeFontFaceFunction (copy), NameTextBoxModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseStyleResultFont = UseStyleResult.Font
 	

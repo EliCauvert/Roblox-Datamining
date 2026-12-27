@@ -1,17 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.8ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local FoundationModule = require(Parent1.Foundation)
-local LocalizationModule = require(Parent1.Localization)
 local ReactModule = require(Parent1.React)
 local UIBloxModule = require(Parent1.UIBlox)
 local UseScreenSizeFunction = require(Parent1.CoreScriptsRoactCommon).useScreenSize
 local UseRoactServiceFunction = require(Parent1.RobloxAppHooks).useRoactService
 local RoactNetworking = require(Parent1.RoactServiceTags).RoactNetworking
 local NotificationModalsManagerModule = require(Parent1.NotificationModalsManager)
-local GameTileModule = require(Parent1.GameTile)
 local MouseIconOverrideService = require(Parent1.CoreScriptsCommon).MouseIconOverrideService
 local UseDesignTokensFunction = require(Parent1.Style).useDesignTokens
 local ConstantsModule = require(Parent.constants)
@@ -23,13 +18,13 @@ local UseContextFunction = ReactModule.useContext
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local InteractiveAlert = UIBloxModule.App.Dialog.Alert.InteractiveAlert
 local LoadableImage = UIBloxModule.App.Loading.LoadableImage
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local GetTextBoundsAsyncFunction = FoundationModule.Utility.getTextBoundsAsync
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
-local GameTileThumbnailBadges = GameTileModule.GameTileThumbnailBadges
+local GameTileThumbnailBadges = require(Parent1.GameTile).GameTileThumbnailBadges
 local ScrollView = FoundationModule.ScrollView
 local ScrollBarVisibility = FoundationModule.Enums.ScrollBarVisibility
 local LuaAppFixRsvpPromptDescriptionScrolling = game:DefineFastFlag("LuaAppFixRsvpPromptDescriptionScrolling", false)
@@ -158,12 +153,12 @@ return function(p1)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseResult3 = ReactModule.useCallback(function(Label)
 		-- upvalues: UseStateResult2_1 (copy)
-		local CeiledY = math.ceil(Label.TextBounds.Y)
+		local Ceiled = math.ceil(Label.TextBounds.Y)
 		
-		if CeiledY > 0 then
-			UseStateResult2_1(function(CeiledY1)
-				-- upvalues: CeiledY (copy)
-				return if CeiledY == CeiledY1 then CeiledY1 else CeiledY
+		if Ceiled > 0 then
+			UseStateResult2_1(function(Ceiled1)
+				-- upvalues: Ceiled (copy)
+				return if Ceiled == Ceiled1 then Ceiled1 else Ceiled
 			end)
 		end
 	end, { UseStateResult2_1 })
@@ -240,16 +235,11 @@ return function(p1)
 				Smallest = if LuaAppFixRsvpPromptDescriptionScrolling then math.min(UseStateResult2, Largest * 0.4) else math.min(UseStateResult1, Largest * 0.4)
 				YOffset = Largest - Smallest
 			end
-			local _UDim2 = UDim2.new(1, 0, 0, YOffset)
-			
-			if OverrideUseWideMode then
-				_UDim2 = UDim2.new(0.6, 0, 0, YOffset)
-			end
 			local Frame = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				LayoutOrder = 1,
 				AutomaticSize = if OverrideUseWideMode then Enum.AutomaticSize.X else Enum.AutomaticSize.Y,
-				Size = _UDim2
+				Size = if OverrideUseWideMode then UDim2.new(0.6, 0, 0, YOffset) else UDim2.new(1, 0, 0, YOffset)
 			}, {
 				Thumbnail = ReactModule.createElement(LoadableImage, {
 					BackgroundTransparency = 1,
@@ -278,12 +268,9 @@ return function(p1)
 					})
 				}) else nil
 			})
-			local _UDim21 = UDim2.new(1, 0, 0, Smallest)
-			
-			if OverrideUseWideMode then
-				_UDim21 = if LuaAppFixRsvpPromptDescriptionScrolling then UDim2.new(0.4, -Size300, 0, Smallest) else UDim2.new(0.4, 0, 0, Smallest)
-			end
+			local _UDim2: UDim2 = if OverrideUseWideMode then if LuaAppFixRsvpPromptDescriptionScrolling then UDim2.new(0.4, -Size300, 0, Smallest) else UDim2.new(0.4, 0, 0, Smallest) else UDim2.new(1, 0, 0, Smallest)
 			local ScrollingFrame = nil
+			
 			if LuaAppFixRsvpPromptDescriptionScrolling then
 				local UseStateResult4: number = if UseStateResult1 > 0 then UseStateResult1 else 10000
 				ScrollingFrame = ReactModule.createElement("ScrollingFrame", {
@@ -292,7 +279,7 @@ return function(p1)
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
 					ClipsDescendants = true,
-					Size = _UDim21,
+					Size = _UDim2,
 					CanvasSize = UDim2.new(0, 0, 0, UseStateResult4 + 2),
 					ScrollingDirection = Enum.ScrollingDirection.Y
 				}, {
@@ -325,7 +312,7 @@ return function(p1)
 						ScrollingDirection = Enum.ScrollingDirection.Y,
 						VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar
 					},
-					Size = _UDim21
+					Size = _UDim2
 				}, {
 					Body = ReactModule.createElement(Text, {
 						tag = "size-full-0 text-body-large text-align-y-top text-align-x-left",
@@ -337,43 +324,39 @@ return function(p1)
 					})
 				})
 			end
-			if OverrideUseWideMode then
-				return ReactModule.createElement(View, {
-					tag = "col align-x-center size-full-0 auto-y gap-medium",
-					Size = UDim2.new(1, 0, 0, 0),
-					onAbsoluteSizeChanged = UseResult2
-				}, {
-					Title = ReactModule.createElement(Text, {
-						tag = "size-full-0 auto-y text-title-large text-align-x-left",
-						LayoutOrder = 1,
-						Text = DisplayTitle,
-						ref = UseRefResult1
-					}),
-					Contents = ReactModule.createElement(View, {
-						LayoutOrder = 2,
-						tag = {
-							["row align-y-top gap-medium size-full-0"] = LuaAppFixRsvpPromptDescriptionScrolling,
-							["row align-y-center gap-medium size-full-0"] = not LuaAppFixRsvpPromptDescriptionScrolling
-						},
-						Size = UDim2.new(1, 0, 0, YOffset)
-					}, { ThumbnailFrame = Frame, BodyScrollView = ScrollingFrame })
-				})
-			else
-				return ReactModule.createElement(View, {
-					tag = "col align-x-center size-full-0 auto-y gap-medium",
-					Size = UDim2.new(1, 0, 0, 0),
-					onAbsoluteSizeChanged = UseResult2
-				}, {
-					ThumbnailFrame = Frame,
-					Title = ReactModule.createElement(Text, {
-						tag = "size-full-0 auto-y text-title-large text-align-x-left",
-						LayoutOrder = 2,
-						Text = DisplayTitle,
-						ref = UseRefResult1
-					}),
-					BodyScrollView = ScrollingFrame
-				})
-			end
+			return if OverrideUseWideMode then ReactModule.createElement(View, {
+				tag = "col align-x-center size-full-0 auto-y gap-medium",
+				Size = UDim2.new(1, 0, 0, 0),
+				onAbsoluteSizeChanged = UseResult2
+			}, {
+				Title = ReactModule.createElement(Text, {
+					tag = "size-full-0 auto-y text-title-large text-align-x-left",
+					LayoutOrder = 1,
+					Text = DisplayTitle,
+					ref = UseRefResult1
+				}),
+				Contents = ReactModule.createElement(View, {
+					LayoutOrder = 2,
+					tag = {
+						["row align-y-top gap-medium size-full-0"] = LuaAppFixRsvpPromptDescriptionScrolling,
+						["row align-y-center gap-medium size-full-0"] = not LuaAppFixRsvpPromptDescriptionScrolling
+					},
+					Size = UDim2.new(1, 0, 0, YOffset)
+				}, { ThumbnailFrame = Frame, BodyScrollView = ScrollingFrame })
+			}) else ReactModule.createElement(View, {
+				tag = "col align-x-center size-full-0 auto-y gap-medium",
+				Size = UDim2.new(1, 0, 0, 0),
+				onAbsoluteSizeChanged = UseResult2
+			}, {
+				ThumbnailFrame = Frame,
+				Title = ReactModule.createElement(Text, {
+					tag = "size-full-0 auto-y text-title-large text-align-x-left",
+					LayoutOrder = 2,
+					Text = DisplayTitle,
+					ref = UseRefResult1
+				}),
+				BodyScrollView = ScrollingFrame
+			})
 		end, {
 			MediaId, DisplayTitle, DisplayDescription, v1, EventTime, UseStateResult,
 			UseStateResult1, UseResult2, UseScreenSizeResult, Size300, UseStateResult3,

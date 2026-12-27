@@ -1,12 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("SocialCarousel").Parent
+﻿local Parent = script:FindFirstAncestor("SocialCarousel").Parent
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
-local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 
 return function()
 	-- upvalues: UseTokensFunction (copy), RobloxAppHooksModule (copy), RobloxAppEnumsModule (copy), ReactModule (copy)

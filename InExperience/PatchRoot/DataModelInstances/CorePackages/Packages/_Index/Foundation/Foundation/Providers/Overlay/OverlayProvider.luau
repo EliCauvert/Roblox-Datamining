@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ConstantsModule = require(Foundation.Constants)
 local FlagsModule = require(Foundation.Utility.Flags)
@@ -15,11 +12,11 @@ local UseKeyboardAwareSizeModule = require(script.Parent.useKeyboardAwareSize)
 local UseSharedViewportBreakpointModule = require(script.Parent.useSharedViewportBreakpoint)
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local Data = { DisplayOrder = ConstantsModule.MAX_LAYOUT_ORDER - 1 }
+local config = { DisplayOrder = ConstantsModule.MAX_LAYOUT_ORDER - 1 }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), ReactModule (copy), UseKeyboardAwareSizeModule (copy), UseStyleSheetFunction (copy), GetMainGuiModule (copy), FlagsModule (copy), UseSharedViewportBreakpointModule (copy), OverlayContextModule (copy), ReactRobloxModule (copy), ViewportBreakpointContextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseKeyboardAwareSizeModule (copy), UseStyleSheetFunction (copy), GetMainGuiModule (copy), FlagsModule (copy), UseSharedViewportBreakpointModule (copy), OverlayContextModule (copy), ReactRobloxModule (copy), ViewportBreakpointContextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.gui)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local Parent = if WithDefaultsModuleResult.gui then nil else UseStateResult and UseStateResult.Parent

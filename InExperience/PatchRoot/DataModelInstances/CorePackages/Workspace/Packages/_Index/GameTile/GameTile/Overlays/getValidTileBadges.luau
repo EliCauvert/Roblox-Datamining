@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local GameTile = script:FindFirstAncestor("GameTile")
+﻿local GameTile = script:FindFirstAncestor("GameTile")
 local Parent = GameTile.Parent
 local MutedErrorFunction = require(Parent.Loggers).mutedError
 local FlaggedMutedErrorFunction = require(Parent.Loggers).flaggedMutedError
 local _ = require(GameTile.GameTileTypes)
 local TileBadgePositionCalculators = require(GameTile.GameTileConstants).TileBadgePositionCalculators
 
-local function isValidTileBadgePosition(p1): boolean --[[ Line: 13 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: TileBadgePositionCalculators (copy), FlaggedMutedErrorFunction (copy)
 	local HasTileBadgePositionCalculator = TileBadgePositionCalculators[p1] ~= nil
 	
@@ -19,19 +16,24 @@ local function isValidTileBadgePosition(p1): boolean --[[ Line: 13 | Recovered 1
 end
 
 return function(List)
-	-- upvalues: TileBadgePositionCalculators (copy), FlaggedMutedErrorFunction (copy), MutedErrorFunction (copy), isValidTileBadgePosition (copy)
-	local T = {}
+	-- upvalues: TileBadgePositionCalculators (copy), FlaggedMutedErrorFunction (copy), MutedErrorFunction (copy)
+	local t = {}
 	
-	for i, Value in List do
-		if isValidTileBadgePosition(i) and #Value > 0 then
-			local Entry = Value[1]
+	for i, value in List do
+		local HasTileBadgePositionCalculator = TileBadgePositionCalculators[i] ~= nil
+		
+		if not HasTileBadgePositionCalculator then
+			FlaggedMutedErrorFunction("GameTileOverlayBadgeInvalidPositionError", `Unsupported game tile badge position: {i}`)
+		end
+		if HasTileBadgePositionCalculator and #value > 0 then
+			local Entry = value[1]
 			
 			if Entry.tileBadgeType and Entry.analyticsId then
-				T[i] = { Value[1] }
+				t[i] = { value[1] }
 			else
 				MutedErrorFunction("Invalid tile badge metadata.")
 			end
 		end
 	end
-	return T
+	return t
 end

@@ -1,25 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
-local Parent = Markdown.Parent
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local _ = require(script.Parent.AdapterTypes)
 local ChildrenModule = require(script.Parent.Children)
-local CommonMarkModule = require(Parent.CommonMark)
 local _ = require(script.Parent.Engine)
 local ListMarkersModule = require(script.Parent.ListMarkers)
 local TableAlignmentModule = require(Markdown.Enums.TableAlignment)
 local TableKindModule = require(script.Parent.Tables.TableKind)
 local _ = require(Markdown.Types)
-local Alignment = CommonMarkModule.Ext.Gfm.Tables.TableCell.Alignment
-local Map = {
+local Alignment = require(Markdown.Parent.CommonMark).Ext.Gfm.Tables.TableCell.Alignment
+local config = {
 	[Alignment.LEFT] = TableAlignmentModule.Left,
 	[Alignment.CENTER] = TableAlignmentModule.Center,
 	[Alignment.RIGHT] = TableAlignmentModule.Right
 }
 
-local function optionalAttributes(Destination, Title) --[[ Line: 49 | Recovered 2 calls inlined by the compiler ]]
-	return if Destination == nil and Title == nil then nil else { url = Destination, title = Title }
+local function _(Url, Title)
+	return if Url == nil and Title == nil then nil else { url = Url, title = Title }
 end
 
 local function appendListItems(Removed, List, p1)
@@ -46,27 +41,27 @@ local function appendListItems(Removed, List, p1)
 		if StartNumberResult ~= nil then
 			StartNumberResult += 1
 		end
-		local ListItem = p1:append(Out, "LIST_ITEM", { prefix = BulletPrefixResult1 })
-		v1 = ListItem
+		local LISTITEM = p1:append(Out, "LIST_ITEM", { prefix = BulletPrefixResult1 })
+		v1 = LISTITEM
 		
-		return ListItem
+		return LISTITEM
 	end
 	local Block1 = nil
 	
-	for _, Value in p1:_units(List1, true) do
-		local Block = Value.block
+	for _, value in p1:_units(List1, true) do
+		local Block = value.block
 		
 		if Block == nil or Block.kind ~= "ListItem" then
-			p1:_flattenUnits({ Value }, v1 or appendItem())
+			p1:_flattenUnits({ value }, v1 or appendItem())
 			continue
 		end
 		local AppendItemResult = appendItem()
 		local UnitsResult = p1:_units(Block, false)
 		Block1 = nil
 		
-		for _, Value1 in UnitsResult do
-			if ChildrenModule.isList(Value1) then
-				Block1 = Value1.block
+		for _, value1 in UnitsResult do
+			if ChildrenModule.isList(value1) then
+				Block1 = value1.block
 				break
 			end
 		end
@@ -81,15 +76,15 @@ end
 return {
 	list = function(p2)
 		-- upvalues: appendListItems (copy)
-		local Enabled: boolean = p2 == nil or p2.splitLooseTopLevel ~= false
+		local v2: boolean = p2 == nil or p2.splitLooseTopLevel ~= false
 		
 		return function(List, p3)
-			-- upvalues: Enabled (copy), appendListItems (upval)
+			-- upvalues: v2 (copy), appendListItems (upval)
 			local List1 = {
 				{
 					list = List,
 					out = p3:block("LIST"),
-					splitParent = if Enabled and p3.depth == 0 then p3.parent else nil
+					splitParent = if v2 and p3.depth == 0 then p3.parent else nil
 				}
 			}
 			while #List1 > 0 do
@@ -113,21 +108,21 @@ return {
 	codeBlock = function()
 		return function(p3, p4)
 			local Info = if p3.kind == "FencedCodeBlock" then p3.info else nil
-			local v2 = nil
+			local v3 = nil
 			
 			if Info ~= nil and Info ~= "" then
 				local FoundAt: number? = string.find(Info, " ", 1, true)
-				v2 = {
+				v3 = {
 					language = if FoundAt then string.sub(Info, 1, FoundAt - 1) else Info
 				}
 			end
-			local CodeBlock = p4:block("CODE_BLOCK", v2)
+			local CODEBLOCK = p4:block("CODE_BLOCK", v3)
 			local Literal = p3.literal or ""
 			
 			if string.sub(Literal, -1) == "\n" then
 				Literal = string.sub(Literal, 1, -2)
 			end
-			CodeBlock.text = Literal
+			CODEBLOCK.text = Literal
 		end
 	end,
 	divider = function()
@@ -136,26 +131,25 @@ return {
 		end
 	end,
 	tableBlock = function(p3)
-		-- upvalues: TableKindModule (copy), Map (copy)
+		-- upvalues: TableKindModule (copy), config (copy)
 		return function(p4, p5)
-			-- upvalues: TableKindModule (upval), p3 (copy), Map (upval)
-			local Table1 = p5:block("TABLE")
+			-- upvalues: TableKindModule (upval), p3 (copy), config (upval)
+			local TABLE = p5:block("TABLE")
 			local Count = 0
 			
 			for i in p5:childrenOf(p4) do
-				local TableHeader: string = if i.kind == TableKindModule.TableHead then "TABLE_HEADER" else "TABLE_ROW"
-				
+				local TABLEHEADER: string = if i.kind == TableKindModule.TableHead then "TABLE_HEADER" else "TABLE_ROW"
 				for i1 in p5:childrenOf(i) do
 					Count += 1
 					
 					if p3 ~= nil and p3 < Count then
 						error(`Aborting parsing because maximum number of table rows reached (maxCells = {p3})`, 0)
 					end
-					local AppendResult = p5:append(Table1, TableHeader)
+					local AppendResult = p5:append(TABLE, TABLEHEADER)
 					
 					for i2 in p5:childrenOf(i1) do
 						local Alignment = i2.alignment
-						p5:adaptInlinesOf(i2, p5:append(AppendResult, "TABLE_CELL", if Alignment == nil then nil else { alignment = Map[Alignment] }))
+						p5:adaptInlinesOf(i2, p5:append(AppendResult, "TABLE_CELL", if Alignment == nil then nil else { alignment = config[Alignment] }))
 					end
 				end
 			end
@@ -163,21 +157,21 @@ return {
 	end,
 	htmlBlock = function()
 		return function(p6, p7)
-			local Paragraph = p7:block("PARAGRAPH")
+			local PARAGRAPH = p7:block("PARAGRAPH")
 			local Literal = p6.literal
 			
 			if Literal ~= nil and Literal ~= "" then
-				p7:append(Paragraph, "TEXT").text = Literal
+				p7:append(PARAGRAPH, "TEXT").text = Literal
 			end
 		end
 	end,
 	code = function()
 		return function(p6, p7)
-			local StyledText = p7:append(p7.parent, "STYLED_TEXT", { style = "INLINE_CODE" })
+			local STYLEDTEXT = p7:append(p7.parent, "STYLED_TEXT", { style = "INLINE_CODE" })
 			local Literal = p6.literal
 			
 			if Literal ~= nil and Literal ~= "" then
-				p7:append(StyledText, "TEXT").text = Literal
+				p7:append(STYLEDTEXT, "TEXT").text = Literal
 			end
 		end
 	end,
@@ -187,21 +181,17 @@ return {
 		end
 	end,
 	link = function()
-		-- upvalues: optionalAttributes (copy)
 		return function(p6, p7)
-			-- upvalues: optionalAttributes (upval)
 			local Destination = p6.destination
 			local Title = p6.title
-			p7:adaptInlinesOf(p6, (p7:append(p7.parent, "LINK", optionalAttributes(Destination, Title))))
+			p7:adaptInlinesOf(p6, (p7:append(p7.parent, "LINK", if Destination == nil and Title == nil then nil else { url = Destination, title = Title })))
 		end
 	end,
 	image = function()
-		-- upvalues: optionalAttributes (copy)
 		return function(p6, p7)
-			-- upvalues: optionalAttributes (upval)
 			local Destination = p6.destination
 			local Title = p6.title
-			p7:append(p7.parent, "IMAGE", optionalAttributes(Destination, Title)).text = p7:plainText(p6)
+			p7:append(p7.parent, "IMAGE", if Destination == nil and Title == nil then nil else { url = Destination, title = Title }).text = p7:plainText(p6)
 		end
 	end
 }

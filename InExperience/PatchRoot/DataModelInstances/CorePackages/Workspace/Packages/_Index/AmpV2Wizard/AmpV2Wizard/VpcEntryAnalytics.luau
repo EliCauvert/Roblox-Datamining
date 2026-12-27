@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
+﻿local AmpV2Wizard = script:FindFirstAncestor("AmpV2Wizard")
 local Parent = AmpV2Wizard.Parent
 local ReactModule = require(Parent.React)
 local AuthAnalyticsModule = require(Parent.AuthAnalytics)
@@ -13,7 +10,7 @@ local AuthPageloadFunction = AuthAnalyticsModule.Events.authPageload
 local _ = require(AmpV2Wizard.Types)
 local OdpAnalyticsModule = require(AmpV2Wizard.OdpAnalytics)
 local OdpAnalyticsConstantsModule = require(AmpV2Wizard.OdpAnalyticsConstants)
-local Config = {
+local config = {
 	WizardLaunch = "ampWizard",
 	Prologue = "odpPrologue",
 	RemoteParentRequest = "remoteParentEmailRequest"
@@ -26,7 +23,7 @@ local Cancel = {
 	associatedText = "X icon",
 	btn = OdpAnalyticsConstantsModule.Buttons.Close
 }
-local Data = {
+local config1 = {
 	odpAndRemote = {
 		ODP = {
 			associatedText = "Ask in person",
@@ -42,7 +39,7 @@ local Data = {
 	odpOnly = { ODP = Remote, Cancel = Cancel }
 }
 
-local function buildState(p1, p2, p3, p4)
+local function _(p1, p2, p3, p4)
 	-- upvalues: OdpAnalyticsModule (copy)
 	return OdpAnalyticsModule.joinTokens({
 		p1,
@@ -54,10 +51,10 @@ local function buildState(p1, p2, p3, p4)
 end
 
 local function createVpcEntryAnalytics(AnalyticsStrings, AnalyticsSessionId, Surface, p1)
-	-- upvalues: OdpAnalyticsConstantsModule (copy), OdpAnalyticsModule (copy), AuthButtonClickFunction (copy), AuthModalShownFunction (copy), Data (copy), AuthFormInteractionFunction (copy), Config (copy), AuthMsgShownFunction (copy)
+	-- upvalues: OdpAnalyticsConstantsModule (copy), OdpAnalyticsModule (copy), AuthButtonClickFunction (copy), AuthModalShownFunction (copy), config1 (copy), AuthFormInteractionFunction (copy), config (copy), AuthMsgShownFunction (copy)
 	local AnalyticsString = if AnalyticsStrings == nil then nil else AnalyticsStrings[OdpAnalyticsConstantsModule.AGE_GROUP_KEY]
 	
-	local function prologueState(p2)
+	local function _(p2)
 		-- upvalues: OdpAnalyticsModule (upval), AnalyticsSessionId (copy), AnalyticsString (copy), Surface (copy)
 		return OdpAnalyticsModule.joinTokens({
 			OdpAnalyticsModule.joinTokens({
@@ -79,7 +76,7 @@ local function createVpcEntryAnalytics(AnalyticsStrings, AnalyticsSessionId, Sur
 		p1
 	})
 	
-	local function remoteButtonClick(p2, p3)
+	local _ = function(p2, p3)
 		-- upvalues: AuthButtonClickFunction (upval), JoinTokensResult (copy)
 		AuthButtonClickFunction("remoteParentEmailRequest", p2, JoinTokensResult, nil, nil, nil, nil, p3)
 	end
@@ -99,8 +96,8 @@ local function createVpcEntryAnalytics(AnalyticsStrings, AnalyticsSessionId, Sur
 			}), "askParent", nil, "Ask your parent - You need parent approval to {takeChildAction}.")
 		end,
 		prologueButtonClick = function(p2, p3)
-			-- upvalues: Data (upval), AuthButtonClickFunction (upval), OdpAnalyticsModule (upval), AnalyticsSessionId (copy), AnalyticsString (copy), Surface (copy)
-			local Entry = Data[p3]
+			-- upvalues: config1 (upval), AuthButtonClickFunction (upval), OdpAnalyticsModule (upval), AnalyticsSessionId (copy), AnalyticsString (copy), Surface (copy)
+			local Entry = config1[p3]
 			local Entry1 = if Entry == nil then nil else Entry[p2]
 			
 			if Entry1 ~= nil then
@@ -114,6 +111,8 @@ local function createVpcEntryAnalytics(AnalyticsStrings, AnalyticsSessionId, Sur
 					}),
 					p3
 				}), nil, nil, nil, nil, Entry1.associatedText)
+				
+				return
 			end
 		end,
 		remoteEmailShown = function()
@@ -125,32 +124,32 @@ local function createVpcEntryAnalytics(AnalyticsStrings, AnalyticsSessionId, Sur
 			AuthFormInteractionFunction("remoteParentEmailRequest", "email", JoinTokensResult, nil, nil, "Parent's email")
 		end,
 		remoteEmailSubmit = function()
-			-- upvalues: AuthButtonClickFunction (upval), Config (upval), JoinTokensResult (copy)
-			AuthButtonClickFunction(Config.RemoteParentRequest, "submit", JoinTokensResult, nil, nil, nil, nil, "Send Email")
+			-- upvalues: AuthButtonClickFunction (upval), config (upval), JoinTokensResult (copy)
+			AuthButtonClickFunction(config.RemoteParentRequest, "submit", JoinTokensResult, nil, nil, nil, nil, "Send Email")
 		end,
 		remoteRequestSent = function()
 			-- upvalues: AuthMsgShownFunction (upval), JoinTokensResult (copy)
 			AuthMsgShownFunction("remoteParentEmailRequest", JoinTokensResult, "requestSent", nil, "Email sent")
 		end,
 		remoteRequestOk = function()
-			-- upvalues: AuthButtonClickFunction (upval), Config (upval), JoinTokensResult (copy)
-			AuthButtonClickFunction(Config.RemoteParentRequest, "ok", JoinTokensResult, nil, nil, nil, nil, "Email sent > OK")
+			-- upvalues: AuthButtonClickFunction (upval), config (upval), JoinTokensResult (copy)
+			AuthButtonClickFunction(config.RemoteParentRequest, "ok", JoinTokensResult, nil, nil, nil, nil, "Email sent > OK")
 		end,
 		remoteRequestError = function(p2)
 			-- upvalues: AuthMsgShownFunction (upval), JoinTokensResult (copy)
 			AuthMsgShownFunction("remoteParentEmailRequest", JoinTokensResult, "errorMessage", p2 or "unknown")
 		end,
 		remoteRequestRetry = function()
-			-- upvalues: AuthButtonClickFunction (upval), Config (upval), JoinTokensResult (copy)
-			AuthButtonClickFunction(Config.RemoteParentRequest, "retry", JoinTokensResult, nil, nil, nil, nil, "Something went wrong > Retry")
+			-- upvalues: AuthButtonClickFunction (upval), config (upval), JoinTokensResult (copy)
+			AuthButtonClickFunction(config.RemoteParentRequest, "retry", JoinTokensResult, nil, nil, nil, nil, "Something went wrong > Retry")
 		end,
 		remoteRequestCancel = function()
-			-- upvalues: OdpAnalyticsConstantsModule (upval), AuthButtonClickFunction (upval), Config (upval), JoinTokensResult (copy)
-			AuthButtonClickFunction(Config.RemoteParentRequest, OdpAnalyticsConstantsModule.Buttons.Cancel, JoinTokensResult, nil, nil, nil, nil, "Something went wrong > Cancel")
+			-- upvalues: OdpAnalyticsConstantsModule (upval), AuthButtonClickFunction (upval), config (upval), JoinTokensResult (copy)
+			AuthButtonClickFunction(config.RemoteParentRequest, OdpAnalyticsConstantsModule.Buttons.Cancel, JoinTokensResult, nil, nil, nil, nil, "Something went wrong > Cancel")
 		end,
 		remoteRequestClose = function()
-			-- upvalues: OdpAnalyticsConstantsModule (upval), AuthButtonClickFunction (upval), Config (upval), JoinTokensResult (copy)
-			AuthButtonClickFunction(Config.RemoteParentRequest, OdpAnalyticsConstantsModule.Buttons.Close, JoinTokensResult, nil, nil, nil, nil, "X icon")
+			-- upvalues: OdpAnalyticsConstantsModule (upval), AuthButtonClickFunction (upval), config (upval), JoinTokensResult (copy)
+			AuthButtonClickFunction(config.RemoteParentRequest, OdpAnalyticsConstantsModule.Buttons.Close, JoinTokensResult, nil, nil, nil, nil, "X icon")
 		end
 	}
 end

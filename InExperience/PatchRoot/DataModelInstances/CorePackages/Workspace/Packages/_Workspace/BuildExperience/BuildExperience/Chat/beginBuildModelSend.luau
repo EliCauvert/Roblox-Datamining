@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FFlagBuildExperienceAdvancedPreviewSpecs = require(Parent.SharedFlags).FFlagBuildExperienceAdvancedPreviewSpecs
@@ -18,12 +15,12 @@ local function withModelTier(BlockDetails, Tier)
 	}
 end
 
-local function isAvailable(p1, Id): boolean
+local function _(p1, Id): boolean
 	if p1 == nil then
 		return Id == "default"
 	end
-	for _, Value in p1.available do
-		if Value.id == Id then
+	for _, value in p1.available do
+		if value.id == Id then
 			return true
 		end
 	end
@@ -39,16 +36,16 @@ local function awaitRefreshedQuota(p2, Tier, IsCurrent)
 		return nil
 	end
 	local DataResult = GetTierQuotaSummarySignalsFunction("PRODUCT_BUILD", Tier).data(false)
-	local ProductBuild = RefreshTierQuotaSummaryFunction("PRODUCT_BUILD", Tier)
+	local PRODUCTBUILD = RefreshTierQuotaSummaryFunction("PRODUCT_BUILD", Tier)
 	local NewClockTime = os.clock() + ChatConstantsModule.CAS_RPC_TIMEOUT_SECONDS
 	local DataResult1 = nil
 	while IsCurrent() and os.clock() < NewClockTime do
-		local StatusResult = ProductBuild.status(false)
+		local StatusResult = PRODUCTBUILD.status(false)
 		
 		if StatusResult == "Failed" then
 			return nil
 		end
-		DataResult1 = ProductBuild.data(false)
+		DataResult1 = PRODUCTBUILD.data(false)
 		
 		if StatusResult == "Ready" and DataResult1 ~= nil and DataResult1 ~= DataResult then
 			return DataResult1
@@ -76,7 +73,7 @@ return function(p3, p4, p5, p6)
 		local v1 = nil
 		local CasSessionId = nil
 		
-		local function isCurrent(): boolean --[[ Line: 115 | Recovered 1 call inlined by the compiler ]]
+		local function isCurrent(): boolean
 			-- upvalues: Flag (ref), p3 (copy), v1 (ref), CasSessionId (ref)
 			return not Flag and (p3.getSelection(false) ~= nil and (v1 == nil or v1.getCasSessionId() == CasSessionId))
 		end
@@ -98,8 +95,8 @@ return function(p3, p4, p5, p6)
 				local PrepareSessionResult, PrepareSessionResult2 = p7.prepareSession({
 					sendConfiguration = CaptureSendConfigurationResult,
 					isCancelled = function(): boolean
-						-- upvalues: Flag (upval), p3 (upval), v1 (upval), CasSessionId (upval), isCurrent (upval)
-						return not isCurrent()
+						-- upvalues: Flag (upval), p3 (upval), v1 (upval), CasSessionId (upval)
+						return not (not Flag and (p3.getSelection(false) ~= nil and (v1 == nil or v1.getCasSessionId() == CasSessionId)))
 					end
 				})
 				
@@ -142,8 +139,8 @@ return function(p3, p4, p5, p6)
 					else
 						IsDefault = false
 						
-						for _, Value in Models.available do
-							if Value.id == Tier then
+						for _, value in Models.available do
+							if value.id == Tier then
 								IsDefault = true
 								break
 							end
@@ -184,8 +181,8 @@ return function(p3, p4, p5, p6)
 					else
 						IsDefault1 = false
 						
-						for _, Value1 in Models1.available do
-							if Value1.id == Tier1 then
+						for _, value1 in Models1.available do
+							if value1.id == Tier1 then
 								IsDefault1 = true
 								break
 							end

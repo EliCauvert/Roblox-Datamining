@@ -1,19 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
-
-local Parent = script:FindFirstAncestor("AppBlox").Parent
-local CentralOverlayModule = require(Parent.CentralOverlay)
+﻿local Parent = script:FindFirstAncestor("AppBlox").Parent
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
-local NavigationRoduxModule = require(Parent.NavigationRodux)
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local UrlBuilderModule = require(Parent.UrlBuilder)
-local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
+local CloseCentralOverlayFunction = require(Parent.CentralOverlay).Thunks.CloseCentralOverlay
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local Checkbox = FoundationModule.Checkbox
 local Dialog = FoundationModule.Dialog
@@ -21,11 +14,11 @@ local Text = FoundationModule.Text
 local UseStyleTagsFunction = FoundationModule.Hooks.useStyleTags
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local NavigateDownFunction = NavigationRoduxModule.Thunks.NavigateDown
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local AppPage = RobloxAppEnumsModule.AppPage
 local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
 local UrlBuilder = UrlBuilderModule.UrlBuilder
@@ -73,6 +66,8 @@ return ReactModule.memo(function(p1)
 					if Copy[Id] then
 						Copy[Id] = false
 						UseStateResult2(Copy)
+						
+						return
 					else
 						Copy[Id] = true
 						UseStateResult2(Copy)
@@ -86,9 +81,9 @@ return ReactModule.memo(function(p1)
 		local Flag = false
 		local Flag1 = false
 		
-		for _, CheckboxItem in p1.checkboxItems do
-			if UseStateResult[CheckboxItem.id] then
-				if CheckboxItem.triggersOtherTextbox then
+		for _, checkboxItem in p1.checkboxItems do
+			if UseStateResult[checkboxItem.id] then
+				if checkboxItem.triggersOtherTextbox then
 					Flag1 = true
 				else
 					Flag = true
@@ -100,7 +95,7 @@ return ReactModule.memo(function(p1)
 	local UseStyleTagsResult = UseStyleTagsFunction(if LuaAppCheckboxFeedbackFormTextBoxSpacing and UseMemoResult2 then "padding-bottom-large" else nil)
 	local UseRefResult = ReactModule.useRef("")
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
-	local Enabled: boolean = (not UseMemoResult2 or UseStateResult1) and (if UseMemoResult1 or UseMemoResult2 and UseStateResult1 then true else false)
+	local v1: boolean = (not UseMemoResult2 or UseStateResult1) and (if UseMemoResult1 or UseMemoResult2 and UseStateResult1 then true else false)
 	local UseResult1 = ReactModule.useCallback(function(p2)
 		-- upvalues: UseRefResult (copy), UseStateResult2_1 (copy)
 		if not p2 then return end
@@ -111,27 +106,29 @@ return ReactModule.memo(function(p1)
 		UseStateResult2_1(p2.Text:len() >= 10)
 	end, {})
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: Enabled (copy), UseResult (copy), FFlagLuaAppNotInterestedFeedbackFormTelemetry (upval), p1 (copy), UseStateResult (copy), UseRefResult (copy)
-		if Enabled then
+		-- upvalues: v1 (copy), UseResult (copy), FFlagLuaAppNotInterestedFeedbackFormTelemetry (upval), p1 (copy), UseStateResult (copy), UseRefResult (copy)
+		if v1 then
 			UseResult(if FFlagLuaAppNotInterestedFeedbackFormTelemetry then true else nil)
 			p1.onSubmit(UseStateResult, UseRefResult.current)
+			
+			return
 		end
-	end, { Enabled, p1.onSubmit, UseStateResult, UseResult })
+	end, { v1, p1.onSubmit, UseStateResult, UseResult })
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.getWebViewSupport()
 	end)
 	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: AppPage (upval), UrlBuilder (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), UseResult (copy), FFlagLuaAppNotInterestedFeedbackFormTelemetry (upval)
-		local Data = {
+		local config = {
 			name = AppPage.GenericWebPage,
 			detail = UrlBuilder.static.about.terms(),
 			extraProps = { title = "" }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data), nil)
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config), nil)
 		else
-			UseDispatchResult(NavigateDownFunction(Data, nil))
+			UseDispatchResult(NavigateDownFunction(config, nil))
 		end
 		UseResult(not FFlagLuaAppNotInterestedFeedbackFormTelemetry and nil)
 	end, { UseDispatchResult, UseResult })
@@ -201,7 +198,7 @@ return ReactModule.memo(function(p1)
 					[ReactModule.Change.Text] = UseResult1
 				}, {
 					UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-						MaxSize = Vector2.new(math.huge, UseTokensResult.Size.Size_3000)
+						MaxSize = Vector2.new(1e999, UseTokensResult.Size.Size_3000)
 					})
 				}),
 				UIPadding = ReactModule.createElement("UIPadding", {
@@ -226,7 +223,7 @@ return ReactModule.memo(function(p1)
 			LayoutOrder = 4,
 			actions = {
 				{
-					isDisabled = not Enabled,
+					isDisabled = not v1,
 					onActivated = UseResult2,
 					text = UseLocalizationResult.submitText,
 					variant = ButtonVariant.Standard

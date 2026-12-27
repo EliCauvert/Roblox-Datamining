@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local UseSelectorFunction = require(ProfilePlatform.Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local ConstantsModule = require(ProfilePlatform.Common.Constants)
 local GetDeepValueModule = require(ProfilePlatform.Utils.getDeepValue)

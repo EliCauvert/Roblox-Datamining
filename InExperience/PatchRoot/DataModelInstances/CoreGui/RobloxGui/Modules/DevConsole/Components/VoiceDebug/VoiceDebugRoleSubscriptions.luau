@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
+﻿local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 local ShouldShowVoiceDebugRoleViewsModule = require(script.Parent.Parent.ShouldShowVoiceDebugRoleViews)
 local CellLabelModule = require(script.Parent.Parent.Parent.Components.CellLabel)
 local ConstantsModule = require(script.Parent.Parent.Parent.Constants)
@@ -11,30 +8,26 @@ local VoiceDebugRoleConstantsModule = require(script.Parent.VoiceDebugRoleConsta
 local VoiceDebugRoleHeaderCellModule = require(script.Parent.VoiceDebugRoleHeaderCell)
 local Text = VoiceDebugRoleConstantsModule.Text
 local _UDim = UDim.new(VoiceDebugRoleConstantsModule.SUBSCRIPTION_COL_SCALE, 0)
-local SsrcColumnIndex = VoiceDebugRoleConstantsModule.SSRC_COLUMN_INDEX
-local List = {
+local SSRCCOLUMNINDEX = VoiceDebugRoleConstantsModule.SSRC_COLUMN_INDEX
+local list = {
 	{ key = "culled", header = Text.CulledHeader },
 	{ key = "isMuted", header = Text.MutedHeader },
 	{ key = "isMutedLocally", header = Text.MutedLocallyHeader }
 }
 
-local function columnPos(Scale): UDim2
+local function _(p1): UDim2
 	-- upvalues: VoiceDebugRoleConstantsModule (copy)
-	return UDim2.new(UDim.new(VoiceDebugRoleConstantsModule.SUBSCRIPTION_COL_SCALE * Scale, 0), UDim.new(0, 0))
+	return UDim2.new(UDim.new(VoiceDebugRoleConstantsModule.SUBSCRIPTION_COL_SCALE * p1, 0), UDim.new(0, 0))
 end
 
-local function formatHexSsrc(A: number)
+local _ = function(p1: number)
 	-- upvalues: Text (copy)
-	if type(A) == "number" and A == A and A % 1 == 0 then
-		return string.format(Text.SsrcFormat, A)
-	else
-		return Text.Unknown
-	end
+	return if type(p1) == "number" and p1 == p1 and p1 % 1 == 0 then string.format(Text.SsrcFormat, p1) else Text.Unknown
 end
 
-local function formatYesNo(SubscriptionEntry) --[[ Line: 38 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: Text (copy)
-	return if type(SubscriptionEntry) == "boolean" then if SubscriptionEntry then Text.Yes else Text.No else Text.Unknown
+	return if type(p1) == "boolean" then if p1 then Text.Yes else Text.No else Text.Unknown
 end
 
 local function Badge(p1)
@@ -68,26 +61,20 @@ local function Badge(p1)
 end
 
 local function FlagCell(p1)
-	-- upvalues: _UDim (copy), VoiceDebugRoleConstantsModule (copy), VoiceDebugViewerRoleModule (copy), RoactModule (copy), Badge (copy), CellLabelModule (copy), Text (copy), formatYesNo (copy)
+	-- upvalues: _UDim (copy), VoiceDebugRoleConstantsModule (copy), VoiceDebugViewerRoleModule (copy), RoactModule (copy), Badge (copy), CellLabelModule (copy), Text (copy)
 	local SubscriptionEntry = p1.subscription[p1.field]
 	local _UDim2 = UDim2.new(_UDim, UDim.new(1, 0))
 	local _UDim2_1 = UDim2.new(UDim.new(VoiceDebugRoleConstantsModule.SUBSCRIPTION_COL_SCALE * p1.index, 0), UDim.new(0, 0))
 	
-	if p1.viewerRole ~= VoiceDebugViewerRoleModule.Player then
-		return RoactModule.createElement(CellLabelModule, {
-			text = formatYesNo(SubscriptionEntry),
-			size = _UDim2,
-			pos = _UDim2_1
-		})
-	elseif SubscriptionEntry == true then
-		return RoactModule.createElement(Badge, {
-			text = VoiceDebugRoleConstantsModule.PlayerSubscriptionBadges[p1.field],
-			size = _UDim2,
-			pos = _UDim2_1
-		})
-	else
-		return nil
-	end
+	return if p1.viewerRole == VoiceDebugViewerRoleModule.Player then if SubscriptionEntry == true then RoactModule.createElement(Badge, {
+		text = VoiceDebugRoleConstantsModule.PlayerSubscriptionBadges[p1.field],
+		size = _UDim2,
+		pos = _UDim2_1
+	}) else nil else RoactModule.createElement(CellLabelModule, {
+		text = if type(SubscriptionEntry) == "boolean" then if SubscriptionEntry then Text.Yes else Text.No else Text.Unknown,
+		size = _UDim2,
+		pos = _UDim2_1
+	})
 end
 
 local function HeaderCell(p1)
@@ -100,35 +87,35 @@ local function HeaderCell(p1)
 end
 
 return function(p1)
-	-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), RoactModule (copy), HeaderCell (copy), Text (copy), SsrcColumnIndex (copy), List (copy), CellLabelModule (copy), _UDim (copy), VoiceDebugRoleConstantsModule (copy), FlagCell (copy), ConstantsModule (copy), CollapsibleSectionModule (copy)
+	-- upvalues: ShouldShowVoiceDebugRoleViewsModule (copy), RoactModule (copy), HeaderCell (copy), Text (copy), SSRCCOLUMNINDEX (copy), list (copy), CellLabelModule (copy), _UDim (copy), VoiceDebugRoleConstantsModule (copy), FlagCell (copy), ConstantsModule (copy), CollapsibleSectionModule (copy)
 	if not ShouldShowVoiceDebugRoleViewsModule() then
 		return nil
 	end
 	local Subscriptions = p1.subscriptions or {}
 	local ViewerRole = p1.viewerRole
-	local Data = {
-		AudioSsrc = RoactModule.createElement(HeaderCell, { text = Text.AudioSsrcHeader, index = SsrcColumnIndex })
+	local config = {
+		AudioSsrc = RoactModule.createElement(HeaderCell, { text = Text.AudioSsrcHeader, index = SSRCCOLUMNINDEX })
 	}
 	
-	for Index, Value in List do
-		Data[Value.key] = RoactModule.createElement(HeaderCell, { text = Value.header, index = Index })
+	for Index, value in list do
+		config[value.key] = RoactModule.createElement(HeaderCell, { text = value.header, index = Index })
 	end
 	local Frames = {}
 	
-	for LayoutOrder, Subscription in Subscriptions do
-		local AudioSsrc: number = Subscription.audioSsrc
-		local Data1 = {
+	for LayoutOrder, subscription in Subscriptions do
+		local AudioSsrc: number = subscription.audioSsrc
+		local config1 = {
 			AudioSsrc = RoactModule.createElement(CellLabelModule, {
 				text = if type(AudioSsrc) == "number" and AudioSsrc == AudioSsrc and AudioSsrc % 1 == 0 then string.format(Text.SsrcFormat, AudioSsrc) else Text.Unknown,
 				size = UDim2.new(_UDim, UDim.new(1, 0)),
-				pos = UDim2.new(UDim.new(VoiceDebugRoleConstantsModule.SUBSCRIPTION_COL_SCALE * SsrcColumnIndex, 0), UDim.new(0, 0))
+				pos = UDim2.new(UDim.new(VoiceDebugRoleConstantsModule.SUBSCRIPTION_COL_SCALE * SSRCCOLUMNINDEX, 0), UDim.new(0, 0))
 			})
 		}
 		
-		for Index1, Value1 in List do
-			Data1[Value1.key] = RoactModule.createElement(FlagCell, {
-				subscription = Subscription,
-				field = Value1.key,
+		for Index1, value1 in list do
+			config1[value1.key] = RoactModule.createElement(FlagCell, {
+				subscription = subscription,
+				field = value1.key,
 				index = Index1,
 				viewerRole = ViewerRole
 			})
@@ -138,8 +125,8 @@ return function(p1)
 			Size = UDim2.new(1, 0, 0, VoiceDebugRoleConstantsModule.ROW_HEIGHT),
 			LayoutOrder = LayoutOrder,
 			BackgroundColor3 = ConstantsModule.Color.TextBoxGray,
-			BackgroundTransparency = if Subscription.culled == true then VoiceDebugRoleConstantsModule.CULLED_ROW_TRANSPARENCY else 1
-		}, Data1)
+			BackgroundTransparency = if subscription.culled == true then VoiceDebugRoleConstantsModule.CULLED_ROW_TRANSPARENCY else 1
+		}, config1)
 	end
 	if next(Frames) == nil then
 		Frames.placeholder = RoactModule.createElement(CellLabelModule, {
@@ -164,7 +151,7 @@ return function(p1)
 				LayoutOrder = 1,
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, VoiceDebugRoleConstantsModule.ROW_HEIGHT)
-			}, Data),
+			}, config),
 			Rows = RoactModule.createElement("Frame", {
 				LayoutOrder = 2,
 				BackgroundTransparency = 1,

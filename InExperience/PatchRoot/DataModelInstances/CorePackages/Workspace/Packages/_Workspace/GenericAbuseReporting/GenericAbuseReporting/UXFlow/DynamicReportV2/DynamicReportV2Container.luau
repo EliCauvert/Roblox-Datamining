@@ -1,14 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
+﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
 local CoreGui = game:GetService("CoreGui")
 local DashModule = require(Parent.Dash)
-local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local ResponsiveModule = require(Parent.Responsive)
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local InlineEventTypeModule = require(Parent.OnPlatformSurveys.InlineEventType)
@@ -16,10 +11,10 @@ local InlineSurveyModule = require(Parent.OnPlatformSurveys.InlineSurvey)
 local SurveyEventPublisherModule = require(Parent.OnPlatformSurveys.SurveyEventPublisher)
 local WebViewEventTypeModule = require(Parent.OnPlatformSurveys.WebViewEventType)
 local DialogSize = FoundationModule.Enums.DialogSize
-local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
+local FocusNavigableSurfaceIdentifierEnum = require(Parent.FocusNavigationUtils).FocusNavigableSurfaceIdentifierEnum
 local OverlayProvider = FoundationModule.OverlayProvider
 local Sheet = FoundationModule.Sheet
-local UseIsSpatialFunction = ResponsiveModule.useIsSpatial
+local UseIsSpatialFunction = require(Parent.Responsive).useIsSpatial
 local AbuseReportErrorBoundaryModule = require(GenericAbuseReporting.BeduiV2.Components.AbuseReportErrorBoundary)
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.AbuseSheetFlowTypes)
 local AbuseVectorModule = require(GenericAbuseReporting.Enums.AbuseVector)
@@ -97,6 +92,8 @@ return ReactModule.memo(function(p1)
 						load_duration_ms = UnixTimestampMillisDelta
 					}
 				})
+				
+				return
 			end
 		end):catch(function(Err)
 			-- upvalues: Flag (ref), UseStateResult2_1 (upval), SendAnalyticsEventFunction (upval), p1 (upval), FFlagAbuseReportAttributes (upval), UseRefResult (upval), GetNewRunIdFunction (upval), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
@@ -115,6 +112,8 @@ return ReactModule.memo(function(p1)
 						error_message = "Failed to fetch config: " .. DashModule.pretty(Err, { depth = 10, multiline = true })
 					}
 				})
+				
+				return
 			end
 		end)
 		
@@ -255,17 +254,11 @@ return ReactModule.memo(function(p1)
 		ErrorDialog = if UseStateResult1 then ReactModule.createElement(DynamicReportV2ErrorModule, nil) else nil
 	})
 	
-	if FixDynamicReportV2VRAsync and (UseIsSpatialResult and not UseVrOverlayModuleResult) then
-		return nil
-	elseif FFlagEnableInlineSurveyOnUserReport and v1 then
-		return ReactModule.createElement(OverlayProvider, { gui = UseVrOverlayModuleResult }, {
-			Survey = ReactModule.createElement(InlineSurveyModule, {
-				eventType = InlineEventTypeModule.UserReportButtonClicked,
-				onEligible = UseResult1,
-				onClose = UseResult2
-			})
+	return if FixDynamicReportV2VRAsync and (UseIsSpatialResult and not UseVrOverlayModuleResult) then nil elseif FFlagEnableInlineSurveyOnUserReport and v1 then ReactModule.createElement(OverlayProvider, { gui = UseVrOverlayModuleResult }, {
+		Survey = ReactModule.createElement(InlineSurveyModule, {
+			eventType = InlineEventTypeModule.UserReportButtonClicked,
+			onEligible = UseResult1,
+			onClose = UseResult2
 		})
-	else
-		return ReactModule.createElement(OverlayProvider, { gui = UseVrOverlayModuleResult }, { Sheet = Element })
-	end
+	}) else ReactModule.createElement(OverlayProvider, { gui = UseVrOverlayModuleResult }, { Sheet = Element })
 end)

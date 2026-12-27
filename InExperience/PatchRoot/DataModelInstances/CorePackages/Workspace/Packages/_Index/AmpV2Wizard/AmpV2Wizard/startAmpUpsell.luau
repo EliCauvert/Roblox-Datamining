@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local PromiseModule = require(Parent.Parent.Promise)
 local _ = require(Parent.Parent.LuauPolyfill)
 local _ = require(Parent.Types)
@@ -18,7 +15,7 @@ return function(p1, p2, Callback, p3)
 		-- upvalues: p1 (copy), p2 (copy), p3 (copy), Callback (copy), Parent (upval), FFlagAmpV2WizardRateLimitedOutcomeModule (upval), FFlagAmpV2WizardTerminalOutcomeModule (upval)
 		local Flag = false
 		
-		local function finish(p4, p5)
+		local function _(p4, p5)
 			-- upvalues: Flag (ref), Callback1 (copy), p1 (upval)
 			if Flag then return end
 			Flag = true
@@ -29,7 +26,7 @@ return function(p1, p2, Callback, p3)
 			end
 		end
 		
-		local Data = {
+		local config = {
 			target = p2.target,
 			flow = p2.flow,
 			surface = p1.surface,
@@ -51,31 +48,30 @@ return function(p1, p2, Callback, p3)
 			end
 		}
 		
-		local function open(InitialFragment) --[[ Line: 46 | Recovered 1 call inlined by the compiler ]]
-			-- upvalues: Data (copy), Callback (upval), Flag (ref), Callback1 (copy)
-			Data.initialFragment = InitialFragment
+		local _ = function(InitialFragment)
+			-- upvalues: config (copy), Callback (upval), Flag (ref), Callback1 (copy)
+			config.initialFragment = InitialFragment
 			
-			if Callback(Data) == false then
-				local Config = { reason = "Error", flowId = "" }
+			if Callback(config) == false then
+				local config1 = { reason = "Error", flowId = "" }
 				
 				if Flag then return end
 				Flag = true
-				Callback1(Config)
+				Callback1(config1)
 			end
 		end
 		
 		if p3 then
 			local Api = p1.api or require(Parent.FlowApiProvider)
 			local Registry = p1.registry or require(Parent.ComponentRegistry).default
-			local BuildEntrypointRequestModule = require(Parent.buildEntrypointRequest)
-			Data.api = Api
-			Data.registry = Registry
-			Api.entrypoint(BuildEntrypointRequestModule(p2.target, p2.flow, p1.surface, Registry, p2.extraProps)):andThen(function(Result)
-				-- upvalues: FFlagAmpV2WizardRateLimitedOutcomeModule (upval), FFlagAmpV2WizardTerminalOutcomeModule (upval), Flag (ref), Callback1 (copy), Data (copy), Callback (upval)
+			config.api = Api
+			config.registry = Registry
+			Api.entrypoint(require(Parent.buildEntrypointRequest)(p2.target, p2.flow, p1.surface, Registry, p2.extraProps)):andThen(function(Result)
+				-- upvalues: FFlagAmpV2WizardRateLimitedOutcomeModule (upval), FFlagAmpV2WizardTerminalOutcomeModule (upval), Flag (ref), Callback1 (copy), config (copy), Callback (upval)
 				local IsRateLimited: boolean = FFlagAmpV2WizardRateLimitedOutcomeModule and Result.outcome == "RateLimited" or Result.outcome == "Error"
 				
 				if (Result.entry == nil or Result.entry == "") and not IsRateLimited then
-					local Data1 = {
+					local config1 = {
 						reason = "Completed",
 						flowId = Result.flowId,
 						outcome = if FFlagAmpV2WizardTerminalOutcomeModule then Result.outcome else nil
@@ -83,33 +79,45 @@ return function(p1, p2, Callback, p3)
 					
 					if not Flag then
 						Flag = true
-						Callback1(Data1)
+						Callback1(config1)
 						
 						return
 					end
+					return
 				else
-					Data.initialFragment = Result
+					config.initialFragment = Result
 					
-					if Callback(Data) == false then
-						local Config = { reason = "Error", flowId = "" }
+					if Callback(config) == false then
+						local config2 = { reason = "Error", flowId = "" }
 						
 						if Flag then return end
 						Flag = true
-						Callback1(Config)
+						Callback1(config2)
 					end
 				end
 			end):catch(function()
 				-- upvalues: Flag (ref), Callback1 (copy)
-				local Config = { reason = "Error", flowId = "" }
+				local config = { reason = "Error", flowId = "" }
 				
 				if not Flag then
 					Flag = true
-					Callback1(Config)
+					Callback1(config)
+					
+					return
 				end
 			end)
 			
 			return
 		end
-		open(nil)
+		config.initialFragment = nil
+		
+		if Callback(config) == false then
+			local config1 = { reason = "Error", flowId = "" }
+			
+			if not Flag then
+				Flag = true
+				Callback1(config1)
+			end
+		end
 	end):catch(errorResult)
 end

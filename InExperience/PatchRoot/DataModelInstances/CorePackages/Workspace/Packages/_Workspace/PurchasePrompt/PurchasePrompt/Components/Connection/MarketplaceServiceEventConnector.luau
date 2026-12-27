@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local MarketplaceService = game:GetService("MarketplaceService")
+﻿local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local PurchasePrompt = script:FindFirstAncestor("PurchasePrompt")
 local Parent = PurchasePrompt.Parent
@@ -93,6 +90,8 @@ return (ConnectToStoreModule(nil, function(Callback)
 			-- upvalues: FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), Callback (copy), InitiatePurchaseModule (upval), ProductTypeEnum (upval), InitiateSubscriptionPurchaseModule (upval)
 			if FFlagEnableUnifiedPurchaseFlowForDevSubs then
 				Callback(InitiatePurchaseModule(p1, ProductTypeEnum.DeveloperSubscription))
+				
+				return
 			else
 				Callback(InitiateSubscriptionPurchaseModule(p1))
 			end
@@ -118,14 +117,7 @@ end)(function(p1)
 	-- upvalues: MarketplaceService (copy), GetFFlagEnablePromptPurchaseRequestedV2Module (copy), GetFFlagEnablePromptPurchaseRequestedV2Take2Module (copy), Roact (copy), ExternalEventConnectionModule (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagEnablePromptRobloxSubscriptionPurchaseBindingModule (copy)
 	local OnPurchaseRequest = p1.onPurchaseRequest
 	local OnPurchaseRequestV2 = p1.onPurchaseRequestV2
-	local OnProductPurchaseRequest = p1.onProductPurchaseRequest
-	local OnPurchaseGamePassRequest = p1.onPurchaseGamePassRequest
-	local OnServerPurchaseVerification = p1.onServerPurchaseVerification
-	local OnBundlePurchaseRequest = p1.onBundlePurchaseRequest
-	local OnPremiumPurchaseRequest = p1.onPremiumPurchaseRequest
-	local OnRobloxPurchaseRequest = p1.onRobloxPurchaseRequest
 	local OnPromptCollectiblesPurchaseRequest = p1.onPromptCollectiblesPurchaseRequest
-	local OnSubscriptionPurchaseRequest = p1.onSubscriptionPurchaseRequest
 	local OnCollectibleBundlePurchaseRequest = p1.onCollectibleBundlePurchaseRequest
 	local OnRobloxSubscriptionPurchaseRequest = p1.onRobloxSubscriptionPurchaseRequest
 	local OnVIPServerPurchaseRequest = p1.onVIPServerPurchaseRequest
@@ -135,64 +127,59 @@ end)(function(p1)
 		return MarketplaceService.PromptPurchaseRequestedV2
 	end
 	
-	local Element = if GetFFlagEnablePromptPurchaseRequestedV2Module() or GetFFlagEnablePromptPurchaseRequestedV2Take2Module() and pcall(checkNewEventExists) then Roact.createElement(ExternalEventConnectionModule, {
-		event = MarketplaceService.PromptPurchaseRequestedV2,
-		callback = OnPurchaseRequestV2
-	}) else Roact.createElement(ExternalEventConnectionModule, {
-		event = MarketplaceService.PromptPurchaseRequested,
-		callback = OnPurchaseRequest
-	})
-	local Element1 = if pcall(function()
-		-- upvalues: MarketplaceService (upval)
-		return MarketplaceService.PromptCollectiblesPurchaseRequested
-	end) then Roact.createElement(ExternalEventConnectionModule, {
-		event = MarketplaceService.PromptCollectiblesPurchaseRequested,
-		callback = OnPromptCollectiblesPurchaseRequest
-	}) else nil
-	local Element2 = if pcall(function()
-		-- upvalues: MarketplaceService (upval)
-		return MarketplaceService.PromptCollectibleBundlePurchaseRequested
-	end) then Roact.createElement(ExternalEventConnectionModule, {
-		event = MarketplaceService.PromptCollectibleBundlePurchaseRequested,
-		callback = OnCollectibleBundlePurchaseRequest
-	}) else nil
-	local Element3 = if FFlagLuaAppsEnablePromptVIPServerPurchase then Roact.createElement(ExternalEventConnectionModule, {
-		event = MarketplaceService.PromptVIPServerPurchaseRequested,
-		callback = OnVIPServerPurchaseRequest
-	}) else nil
-	
 	return Roact.createFragment({
-		Element,
-		Element1,
-		Element2,
-		Element3,
+		if GetFFlagEnablePromptPurchaseRequestedV2Module() or GetFFlagEnablePromptPurchaseRequestedV2Take2Module() and pcall(checkNewEventExists) then Roact.createElement(ExternalEventConnectionModule, {
+			event = MarketplaceService.PromptPurchaseRequestedV2,
+			callback = OnPurchaseRequestV2
+		}) else Roact.createElement(ExternalEventConnectionModule, {
+			event = MarketplaceService.PromptPurchaseRequested,
+			callback = OnPurchaseRequest
+		}),
+		if pcall(function()
+			-- upvalues: MarketplaceService (upval)
+			return MarketplaceService.PromptCollectiblesPurchaseRequested
+		end) then Roact.createElement(ExternalEventConnectionModule, {
+			event = MarketplaceService.PromptCollectiblesPurchaseRequested,
+			callback = OnPromptCollectiblesPurchaseRequest
+		}) else nil,
+		if pcall(function()
+			-- upvalues: MarketplaceService (upval)
+			return MarketplaceService.PromptCollectibleBundlePurchaseRequested
+		end) then Roact.createElement(ExternalEventConnectionModule, {
+			event = MarketplaceService.PromptCollectibleBundlePurchaseRequested,
+			callback = OnCollectibleBundlePurchaseRequest
+		}) else nil,
+		if FFlagLuaAppsEnablePromptVIPServerPurchase then Roact.createElement(ExternalEventConnectionModule, {
+			event = MarketplaceService.PromptVIPServerPurchaseRequested,
+			callback = OnVIPServerPurchaseRequest
+		}) else nil,
 		RobloxPurchase = Roact.createElement(ExternalEventConnectionModule, {
 			event = MarketplaceService.PromptRobloxPurchaseRequested,
-			callback = OnRobloxPurchaseRequest
+			callback = p1.onRobloxPurchaseRequest
 		}),
 		Roact.createElement(ExternalEventConnectionModule, {
 			event = MarketplaceService.PromptProductPurchaseRequested,
-			callback = OnProductPurchaseRequest
+			callback = p1.onProductPurchaseRequest
 		}),
 		Roact.createElement(ExternalEventConnectionModule, {
 			event = MarketplaceService.PromptGamePassPurchaseRequested,
-			callback = OnPurchaseGamePassRequest
+			callback = p1.onPurchaseGamePassRequest
 		}),
 		Roact.createElement(ExternalEventConnectionModule, {
 			event = MarketplaceService.ServerPurchaseVerification,
-			callback = OnServerPurchaseVerification
+			callback = p1.onServerPurchaseVerification
 		}),
 		Roact.createElement(ExternalEventConnectionModule, {
 			event = MarketplaceService.PromptBundlePurchaseRequested,
-			callback = OnBundlePurchaseRequest
+			callback = p1.onBundlePurchaseRequest
 		}),
 		Roact.createElement(ExternalEventConnectionModule, {
 			event = MarketplaceService.PromptPremiumPurchaseRequested,
-			callback = OnPremiumPurchaseRequest
+			callback = p1.onPremiumPurchaseRequest
 		}),
 		Roact.createElement(ExternalEventConnectionModule, {
 			event = MarketplaceService.PromptSubscriptionPurchaseRequested,
-			callback = OnSubscriptionPurchaseRequest
+			callback = p1.onSubscriptionPurchaseRequest
 		}),
 		if FFlagEnablePromptRobloxSubscriptionPurchaseBindingModule then Roact.createElement(ExternalEventConnectionModule, {
 			event = MarketplaceService.PromptRobloxSubscriptionPurchaseRequested,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local FFlagMomentsRenderAvatarPostsInFeed = require(Parent.SharedFlags).FFlagMomentsRenderAvatarPostsInFeed
@@ -10,9 +7,9 @@ local _ = require(script.Parent.MomentsStoreTypes)
 
 return function(p1)
 	-- upvalues: CreateSingleEntityResolverModule (copy), PromiseModule (copy), Parent (copy), FFlagMomentsRenderAvatarPostsInFeed (copy)
-	local p2 = p1 or {}
-	local MomentsService = p2.momentsService or game:GetService("MomentsService")
-	local PostDecoder = p2.postDecoder
+	local P0 = p1 or {}
+	local MomentsService = P0.momentsService or game:GetService("MomentsService")
+	local PostDecoder = P0.postDecoder
 	local SingleEntityResolverModule = CreateSingleEntityResolverModule(function(AssetId)
 		-- upvalues: PromiseModule (upval), PostDecoder (ref), Parent (upval), MomentsService (copy), FFlagMomentsRenderAvatarPostsInFeed (upval)
 		return PromiseModule.new(function(Callback, Callback1)
@@ -42,6 +39,8 @@ return function(p1)
 				
 				if Packed[1] then
 					Callback(Packed[2])
+					
+					return
 				else
 					Callback1(Packed[2])
 				end

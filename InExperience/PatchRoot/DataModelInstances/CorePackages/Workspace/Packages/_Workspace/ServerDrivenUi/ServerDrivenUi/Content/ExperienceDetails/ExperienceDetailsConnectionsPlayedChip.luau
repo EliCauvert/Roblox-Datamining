@@ -1,19 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
+﻿local Parent = script:FindFirstAncestor("ServerDrivenUi").Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
-local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
 local SignalsReactModule = require(Parent.SignalsReact)
 local Game1 = require(Parent.DataHydration).Game
 local SduiChip = require(Parent.SduiFoundation).SduiChip
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local GameConnectionsPlayedChipClickedFunction = require(Parent.DiscoveryAnalytics).Events.gameConnectionsPlayedChipClicked
-local AvatarGroupType = FoundationModule.Enums.AvatarGroupType
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local AvatarGroupType = require(Parent.Foundation).Enums.AvatarGroupType
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
@@ -50,7 +45,7 @@ return ReactModule.memo(function(p1)
 				totalConnections = TotalCount
 			}, "ExperienceDetailsConnectionsPlayedChip")
 		end
-		local Data = {
+		local config = {
 			name = AppPage.SocialProofVerticalUserListSheet,
 			extraProps = {
 				userIds = UserIds,
@@ -59,9 +54,11 @@ return ReactModule.memo(function(p1)
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data))
+			UseDispatchResult(NavigateDownFunction(config))
 		end
 	end, {
 		UseDispatchResult, UniverseId, UseSignalStateResult1, TotalCount,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
+﻿local GenericChallenges = script:FindFirstAncestor("GenericChallenges")
 local BuildHybridCallbackModule = require(script.Parent.BuildHybridCallback)
 local _ = require(script.Parent.ChallengeWebView)
 local ChallengeErrorModule = require(script.Parent.ChallengeError)

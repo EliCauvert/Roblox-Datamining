@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script:FindFirstAncestor("StreamNotifications").Parent
+﻿local Parent = script:FindFirstAncestor("StreamNotifications").Parent
 local PromiseModule = require(Parent.Promise)
 local NewResult = require(Parent.UrlBuilder).UrlBuilder.new({
 	path = "v2/stream-notifications/get-recent",
@@ -15,11 +12,7 @@ return function(Callback, p1, p2)
 		-- upvalues: PromiseModule (upval)
 		local ResponseBody = Result.responseBody or nil
 		
-		if Result.responseCode == 200 and ResponseBody ~= nil then
-			return PromiseModule.resolve(ResponseBody)
-		else
-			return PromiseModule.reject()
-		end
+		return if Result.responseCode == 200 and ResponseBody ~= nil then PromiseModule.resolve(ResponseBody) else PromiseModule.reject()
 	end, function(p3)
 		-- upvalues: PromiseModule (upval)
 		return PromiseModule.reject(p3)

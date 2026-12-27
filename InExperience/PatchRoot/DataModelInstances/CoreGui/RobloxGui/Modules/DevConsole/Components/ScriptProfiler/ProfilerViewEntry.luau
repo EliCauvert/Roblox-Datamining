@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.8ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local RoactModule = require(CorePackages.Packages.Roact)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local _ = require(script.Parent.ProfilerDataFormatV2)
@@ -48,7 +45,7 @@ local function BorderedCellLabel(p1)
 	})
 end
 
-local function getNodeName(p1)
+local function _(p1)
 	local FunctionId = p1.functionId
 	local _ = p1.data.Functions[FunctionId]
 	local Root: string = if p1.depth == 0 and FunctionId == 0 then "<root>" else "<anonymous>"
@@ -160,10 +157,10 @@ function ProfilerViewEntry.renderChildren(p1, List)
 		elseif p1.props.nodeId == 0 then
 			assert(List == nil)
 			
-			for i, Category in Data.Categories do
-				if #SearchFilter <= 0 or SearchFilter[Category.NodeId] then
-					local _ = Data.Nodes[Category.NodeId]
-					local Durations1 = GetDurationsFunction(Data, Category.NodeId)
+			for i, category in Data.Categories do
+				if #SearchFilter <= 0 or SearchFilter[category.NodeId] then
+					local _ = Data.Nodes[category.NodeId]
+					local Durations1 = GetDurationsFunction(Data, category.NodeId)
 					local PluginOffset = p1.props.pluginOffsets[i]
 					local PluginGCOffset = p1.props.pluginGCOffsets[i]
 					
@@ -179,8 +176,8 @@ function ProfilerViewEntry.renderChildren(p1, List)
 						layoutOrder = (Durations - Durations1) * 1000000,
 						depth = NewDepth,
 						data = Data,
-						nodeId = Category.NodeId,
-						nodeName = Category.Name,
+						nodeId = category.NodeId,
+						nodeName = category.Name,
 						average = Average,
 						percentageRatio = PercentageRatio,
 						searchTerm = SearchTerm,
@@ -205,9 +202,9 @@ function ProfilerViewEntry:renderValues(List)
 	local _UDim2 = UDim2.new(ValueCellWidth, -ValuePadding, 0, EntryFrameHeight)
 	local _UDim2_1 = UDim2.new(1 - ValueCellWidth * #List, ValuePadding, 0, 0)
 	
-	for i, Value in ipairs(List) do
+	for i, value in ipairs(List) do
 		Elements[tostring(i)] = RoactModule.createElement(BorderedCellLabel, {
-			text = tostring(Value),
+			text = tostring(value),
 			size = _UDim2,
 			pos = _UDim2_1 + UDim2.fromScale(ValueCellWidth * (i - 1), 0)
 		})
@@ -272,7 +269,7 @@ function ProfilerViewEntry.render(p2)
 		Formatted = string.format("%.3f", DurationsRatio * 1000)
 		Formatted1 = string.format("%.3f", DurationsRatio1 * 1000)
 	end
-	local List = { Formatted, Formatted1 }
+	local list = { Formatted, Formatted1 }
 	local FunctionId = Props.functionId
 	local _ = Props.data.Functions[FunctionId]
 	local Root: string = if Props.depth == 0 and FunctionId == 0 then "<root>" else "<anonymous>"
@@ -316,10 +313,10 @@ function ProfilerViewEntry.render(p2)
 		}, {
 			name = RoactModule.createElement(CellLabelModule, {
 				text = NodeName,
-				size = UDim2.new(UDim.new(1 - ValueCellWidth * #List, -ScaledDepth), UDim.new(1, 0)),
+				size = UDim2.new(UDim.new(1 - ValueCellWidth * #list, -ScaledDepth), UDim.new(1, 0)),
 				pos = UDim2.new(0, CellPadding + ScaledDepth, 0, 0)
 			}),
-			values = RoactModule.createFragment(p2:renderValues(List))
+			values = RoactModule.createFragment(p2:renderValues(list))
 		}),
 		children = RoactModule.createFragment(p2:renderChildren(StandardizeChildrenResult))
 	})

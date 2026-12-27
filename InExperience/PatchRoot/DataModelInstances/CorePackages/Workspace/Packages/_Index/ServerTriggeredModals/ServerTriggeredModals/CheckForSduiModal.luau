@@ -1,11 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
+﻿local ServerTriggeredModals = script:FindFirstAncestor("ServerTriggeredModals")
 local Parent = ServerTriggeredModals.Parent
 local ReactModule = require(Parent.React)
-local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
-local CentralOverlayModule = require(Parent.CentralOverlay)
 local DeepLinkModule = require(Parent.DeepLink)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -14,8 +9,8 @@ local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local NotificationsUpsellModule = require(Parent.NotificationsUpsell)
-local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
-local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
+local CentralOverlayType = require(Parent.RobloxAppEnums).CentralOverlayType
+local SetCentralOverlayFunction = require(Parent.CentralOverlay).Actions.SetCentralOverlay
 local UseModalSignalStoreModule = require(ServerTriggeredModals.SignalStores.useModalSignalStore)
 local LoggerModule = require(ServerTriggeredModals.Logger)
 local EntryPointModule = require(ServerTriggeredModals.EntryPoint)
@@ -59,6 +54,8 @@ local function CheckForSduiModal(p1)
 				-- upvalues: Callback1 (upval)
 				if Result then
 					Callback1(true)
+					
+					return
 				end
 			end):catch(function(Err)
 				-- upvalues: LoggerModule (upval)
@@ -105,6 +102,8 @@ local function CheckForSduiModal(p1)
 		end
 		if UseSignalStateResult.isCustomHandler then
 			UseHandleCustomModalCallbackModuleResult(UseSignalStateResult)
+			
+			return
 		else
 			UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.SduiModal, {
 				sduiComponentConfig = UseSignalStateResult.sduiConfig,
@@ -123,8 +122,4 @@ local function CheckForSduiModal(p1)
 	return nil
 end
 
-if FFlagSignalsNavP3hMisc then
-	return WithNavigationFocusIgnoringNavigation(CheckForSduiModal)
-else
-	return ReactModule.memo((RoactNavigationModule.withNavigationFocus(CheckForSduiModal)))
-end
+return if FFlagSignalsNavP3hMisc then WithNavigationFocusIgnoringNavigation(CheckForSduiModal) else ReactModule.memo((RoactNavigationModule.withNavigationFocus(CheckForSduiModal)))

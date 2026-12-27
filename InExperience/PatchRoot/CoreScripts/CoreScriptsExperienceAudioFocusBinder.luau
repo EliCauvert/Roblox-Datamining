@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
+﻿local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local CorePackages = game:GetService("CorePackages")
 local PromiseModule = require(CorePackages.Packages.Promise)
 local NewResult = require(CorePackages.Workspace.Packages.CoreScriptsInitializer).CoreLogger:new(script.Name)
 local GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction = require(CorePackages.Workspace.Packages.SharedFlags).GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoice
 local ConstantsModule = require(RobloxGui.Modules.VoiceChat.Constants)
 local Default = require(RobloxGui.Modules.VoiceChat.VoiceChatServiceManager).default
-local CrossExperienceModule = require(CorePackages.Workspace.Packages.CrossExperience)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
-local Constants = CrossExperienceModule.Constants
+local Constants = require(CorePackages.Workspace.Packages.CrossExperience).Constants
 local FIntPartyVoiceUndeafenDelayMS = SharedFlagsModule.FIntPartyVoiceUndeafenDelayMS
 local FixJoinVoiceDelayedAFMInit = game:DefineFastFlag("FixJoinVoiceDelayedAFMInit", false)
 local Flag = false
@@ -68,11 +64,11 @@ if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
 		end)
 		
 		if Success and Result then
-			local ContextId = Constants.AUDIO_FOCUS_MANAGEMENT.UGC.CONTEXT_ID
-			local FocusPriority = Constants.AUDIO_FOCUS_MANAGEMENT.UGC.FOCUS_PRIORITY
-			Result:RegisterContextIdFromLua(ContextId)
+			local CONTEXTID = Constants.AUDIO_FOCUS_MANAGEMENT.UGC.CONTEXT_ID
+			local FOCUSPRIORITY = Constants.AUDIO_FOCUS_MANAGEMENT.UGC.FOCUS_PRIORITY
+			Result:RegisterContextIdFromLua(CONTEXTID)
 			
-			local function v23()
+			local function v22()
 				-- upvalues: FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), Default (upval)
 				if isConnectedToPublicVoice() then
 					if FIntPartyVoiceUndeafenDelayMS > 0 and DelayedThread then
@@ -88,7 +84,7 @@ if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
 				end
 			end
 			
-			local function v24()
+			local function v23()
 				-- upvalues: FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), Default (upval)
 				if isConnectedToPublicVoice() then
 					if FIntPartyVoiceUndeafenDelayMS > 0 and DelayedThread then
@@ -104,33 +100,35 @@ if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
 				end
 			end
 			
-			Result.OnDeafenVoiceAudio:Connect(function(ContextId1)
-				-- upvalues: ContextId (copy), FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), NewResult (upval), v23 (copy)
-				if ContextId1 == ContextId then
+			Result.OnDeafenVoiceAudio:Connect(function(ContextId)
+				-- upvalues: CONTEXTID (copy), FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), NewResult (upval), v22 (copy)
+				if ContextId == CONTEXTID then
 					if FIntPartyVoiceUndeafenDelayMS > 0 and DelayedThread then
 						task.cancel(DelayedThread)
 						DelayedThread = nil
 					end
-					NewResult:info("UGC OnDeafenVoiceAudio fired" .. ContextId1)
-					performVoiceOperationWhenReady(v23)
+					NewResult:info("UGC OnDeafenVoiceAudio fired" .. ContextId)
+					performVoiceOperationWhenReady(v22)
 				end
 			end)
-			Result.OnUndeafenVoiceAudio:Connect(function(ContextId1)
-				-- upvalues: ContextId (copy), FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), NewResult (upval), v24 (copy)
-				if ContextId1 == ContextId then
+			Result.OnUndeafenVoiceAudio:Connect(function(ContextId)
+				-- upvalues: CONTEXTID (copy), FIntPartyVoiceUndeafenDelayMS (upval), DelayedThread (upval), NewResult (upval), v23 (copy)
+				if ContextId == CONTEXTID then
 					if FIntPartyVoiceUndeafenDelayMS > 0 then
 						if DelayedThread then
 							task.cancel(DelayedThread)
 						end
 						DelayedThread = task.delay(FIntPartyVoiceUndeafenDelayMS / 1000, function()
-							-- upvalues: DelayedThread (upval), NewResult (upval), ContextId1 (copy), v24 (upval)
+							-- upvalues: DelayedThread (upval), NewResult (upval), ContextId (copy), v23 (upval)
 							DelayedThread = nil
-							NewResult:info("UGC OnUndeafenVoiceAudio fired delayed" .. ContextId1)
-							performVoiceOperationWhenReady(v24)
+							NewResult:info("UGC OnUndeafenVoiceAudio fired delayed" .. ContextId)
+							performVoiceOperationWhenReady(v23)
 						end)
+						
+						return
 					else
-						NewResult:info("UGC OnUndeafenVoiceAudio fired" .. ContextId1)
-						performVoiceOperationWhenReady(v24)
+						NewResult:info("UGC OnUndeafenVoiceAudio fired" .. ContextId)
+						performVoiceOperationWhenReady(v23)
 					end
 				end
 			end)
@@ -146,6 +144,8 @@ if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
 					if Success then
 						NewResult:info("UGC requestAudioFocusWithPromise - focusGranted: {}", Result1)
 						Callback(Result1)
+						
+						return
 					else
 						NewResult:info("UGC requestAudioFocusWithPromise - rejected")
 						Callback1("Failed to call RequestFocus due to an error")
@@ -153,10 +153,10 @@ if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
 				end)
 			end
 			
-			local function v26(p1, p2)
+			local function v25(p1, IsConnectedToPublicVoice1)
 				-- upvalues: NewResult (upval), Default (upval)
 				if p1 ~= nil then
-					if p2 then
+					if IsConnectedToPublicVoice1 then
 						NewResult:info("UGC audio focus request granted, preparing to undeafen.")
 						Default:MuteAll(false, "AudioFocusManagement UGC")
 						Default:ShowVoiceUI()
@@ -169,40 +169,60 @@ if GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction() then
 				end
 			end
 			
-			local function v27(p1, IsConnectedToPublicVoice1) --[[ Line: 163 | Recovered 2 calls inlined by the compiler ]]
-				-- upvalues: Flag2 (upval), Flag (upval), v26 (copy)
+			local _ = function(p1, p2)
+				-- upvalues: Flag2 (upval), Flag (upval), v25 (copy)
 				if not Flag2 then
 					performVoiceOperationWhenReady(function()
-						-- upvalues: Flag (upval), v26 (upval), p1 (copy), IsConnectedToPublicVoice1 (copy)
+						-- upvalues: Flag (upval), v25 (upval), p1 (copy), p2 (copy)
 						if not Flag then
-							v26(p1, IsConnectedToPublicVoice1)
+							v25(p1, p2)
 						end
 					end)
 					Flag2 = true
 				end
 			end
 			
-			NewResult:info("UGC requestAudioFocusWithPromise - id: {} - priority: {}", ContextId, FocusPriority)
+			NewResult:info("UGC requestAudioFocusWithPromise - id: {} - priority: {}", CONTEXTID, FOCUSPRIORITY)
 			PromiseModule.new(function(Callback: (any) -> (), Callback1: (any) -> ())
-				-- upvalues: Result (copy), ContextId (copy), FocusPriority (copy), NewResult (upval)
-				local Success, Result1 = pcall(Result.RequestFocus, Result, ContextId, FocusPriority)
+				-- upvalues: Result (copy), CONTEXTID (copy), FOCUSPRIORITY (copy), NewResult (upval)
+				local Success, Result1 = pcall(Result.RequestFocus, Result, CONTEXTID, FOCUSPRIORITY)
 				
 				if Success then
 					NewResult:info("UGC requestAudioFocusWithPromise - focusGranted: {}", Result1)
 					Callback(Result1)
+					
+					return
 				else
 					NewResult:info("UGC requestAudioFocusWithPromise - rejected")
 					Callback1("Failed to call RequestFocus due to an error")
 				end
 			end):andThen(function(Result)
-				-- upvalues: Default (upval), Flag4 (upval), Flag2 (upval), Flag (upval), v26 (copy), v27 (copy)
+				-- upvalues: Default (upval), Flag4 (upval), Flag2 (upval), Flag (upval), v25 (copy)
 				Default.muteChanged.Event:Connect(function(p1)
-					-- upvalues: Flag4 (upval), Result (copy), Flag2 (upval), Flag (upval), v26 (upval), v27 (upval)
+					-- upvalues: Flag4 (upval), Result (copy), Flag2 (upval), Flag (upval), v25 (upval)
 					if Flag4 then
 						local IsConnectedToPublicVoice1 = isConnectedToPublicVoice()
-						v27(p1, IsConnectedToPublicVoice1)
+						
+						if not Flag2 then
+							performVoiceOperationWhenReady(function()
+								-- upvalues: Flag (upval), v25 (upval), p1 (copy), IsConnectedToPublicVoice1 (copy)
+								if not Flag then
+									v25(p1, IsConnectedToPublicVoice1)
+								end
+							end)
+							Flag2 = true
+						end
+						return
 					else
-						v27(p1, Result)
+						if not Flag2 then
+							performVoiceOperationWhenReady(function()
+								-- upvalues: Flag (upval), v25 (upval), p1 (copy), Result (copy)
+								if not Flag then
+									v25(p1, Result)
+								end
+							end)
+							Flag2 = true
+						end
 						Flag4 = true
 					end
 				end)
@@ -250,11 +270,11 @@ else
 		end)
 		
 		if Success and Result then
-			local ContextId = Constants.AUDIO_FOCUS_MANAGEMENT.UGC.CONTEXT_ID
-			local FocusPriority = Constants.AUDIO_FOCUS_MANAGEMENT.UGC.FOCUS_PRIORITY
-			Result:RegisterContextIdFromLua(ContextId)
+			local CONTEXTID = Constants.AUDIO_FOCUS_MANAGEMENT.UGC.CONTEXT_ID
+			local FOCUSPRIORITY = Constants.AUDIO_FOCUS_MANAGEMENT.UGC.FOCUS_PRIORITY
+			Result:RegisterContextIdFromLua(CONTEXTID)
 			
-			local function v35() --[[ Line: 229 | Recovered 1 call inlined by the compiler ]]
+			local function _()
 				-- upvalues: Default (upval)
 				Default:MuteAll(true, "AudioFocusManagement UGC")
 				
@@ -264,7 +284,7 @@ else
 				Default:HideVoiceUI()
 			end
 			
-			local function v36() --[[ Line: 239 | Recovered 1 call inlined by the compiler ]]
+			local _ = function()
 				-- upvalues: Default (upval)
 				Default:MuteAll(false, "AudioFocusManagement UGC")
 				
@@ -274,22 +294,32 @@ else
 				Default:ShowVoiceUI()
 			end
 			
-			Result.OnDeafenVoiceAudio:Connect(function(ContextId1)
-				-- upvalues: ContextId (copy), NewResult (upval), Default (upval), v35 (copy)
-				if ContextId1 == ContextId then
-					NewResult:info("UGC OnDeafenVoiceAudio fired" .. ContextId1)
-					v35()
+			Result.OnDeafenVoiceAudio:Connect(function(ContextId)
+				-- upvalues: CONTEXTID (copy), NewResult (upval), Default (upval)
+				if ContextId == CONTEXTID then
+					NewResult:info("UGC OnDeafenVoiceAudio fired" .. ContextId)
+					Default:MuteAll(true, "AudioFocusManagement UGC")
+					
+					if not Default.localMuted then
+						Default:ToggleMic("AudioFocusManagement - UGC deafenAll")
+					end
+					Default:HideVoiceUI()
 				end
 			end)
-			Result.OnUndeafenVoiceAudio:Connect(function(ContextId1)
-				-- upvalues: ContextId (copy), NewResult (upval), Default (upval), v36 (copy)
-				if ContextId1 == ContextId then
-					NewResult:info("UGC OnUndeafenVoiceAudio fired" .. ContextId1)
-					v36()
+			Result.OnUndeafenVoiceAudio:Connect(function(ContextId)
+				-- upvalues: CONTEXTID (copy), NewResult (upval), Default (upval)
+				if ContextId == CONTEXTID then
+					NewResult:info("UGC OnUndeafenVoiceAudio fired" .. ContextId)
+					Default:MuteAll(false, "AudioFocusManagement UGC")
+					
+					if not Default.localMuted then
+						Default:ToggleMic("AudioFocusManagement - UGC undeafenAll")
+					end
+					Default:ShowVoiceUI()
 				end
 			end)
 			
-			local function _(p1, p2)
+			local _ = function(p1, p2)
 				-- upvalues: PromiseModule (upval), Result (copy)
 				return PromiseModule.new(function(Callback: (any) -> (), Callback1: (any) -> ())
 					-- upvalues: Result (upval), p1 (copy), p2 (copy)
@@ -297,6 +327,8 @@ else
 					
 					if Success then
 						Callback(Result1)
+						
+						return
 					else
 						Callback1("Failed to call RequestFocus due to an error")
 					end
@@ -304,11 +336,13 @@ else
 			end
 			
 			PromiseModule.new(function(Callback: (any) -> (), Callback1: (any) -> ())
-				-- upvalues: Result (copy), ContextId (copy), FocusPriority (copy)
-				local Success, Result1 = pcall(Result.RequestFocus, Result, ContextId, FocusPriority)
+				-- upvalues: Result (copy), CONTEXTID (copy), FOCUSPRIORITY (copy)
+				local Success, Result1 = pcall(Result.RequestFocus, Result, CONTEXTID, FOCUSPRIORITY)
 				
 				if Success then
 					Callback(Result1)
+					
+					return
 				else
 					Callback1("Failed to call RequestFocus due to an error")
 				end
@@ -323,6 +357,8 @@ else
 						end
 					end)
 					Default:ShowVoiceUI()
+					
+					return
 				else
 					NewResult:info("UGC audio focus requested denied, preparing to deafen.")
 					Default.muteChanged.Event:Once(function(p1)

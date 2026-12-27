@@ -1,15 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 
 return function(): number
 	-- upvalues: GuiService (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: GuiService (upval)
-		local InsetArea = GuiService:GetInsetArea(Enum.ScreenInsets.DeviceSafeInsets)
-		
-		return GuiService:GetInsetArea(Enum.ScreenInsets.None).Max.Y - InsetArea.Max.Y
+		return GuiService:GetInsetArea(Enum.ScreenInsets.None).Max.Y - GuiService:GetInsetArea(Enum.ScreenInsets.DeviceSafeInsets).Max.Y
 	end)
 	
 	if Success and typeof(Result) == "number" then

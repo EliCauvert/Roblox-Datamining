@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.6ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
 local FFlagExperienceStateReplayRecordedViewportEventModule = require(script.Parent.Parent.Flags.FFlagExperienceStateReplayRecordedViewportEvent)
 
@@ -30,7 +27,7 @@ local function hasSightWord(Text: string): boolean
 	end
 end
 
-local Module = {
+local AimAlignmentProbeModule = {
 	isAimName = function(Text: string)
 		-- upvalues: hasSightWord (copy)
 		local Lowered = string.lower(Text)
@@ -56,8 +53,8 @@ local function firstHiddenAncestor(Frame, PlayerGui)
 	return nil
 end
 
-function Module.sample(Camera, Object, p1)
-	-- upvalues: FFlagExperienceStateReplayRecordedViewportEventModule (copy), GuiService (copy), Players (copy), firstHiddenAncestor (copy), Module (copy)
+function AimAlignmentProbeModule.sample(Camera, Object, p1)
+	-- upvalues: FFlagExperienceStateReplayRecordedViewportEventModule (copy), GuiService (copy), Players (copy), firstHiddenAncestor (copy), AimAlignmentProbeModule (copy)
 	if Camera == nil then return end
 	local ViewportSize: number = Camera.ViewportSize
 	
@@ -118,17 +115,16 @@ function Module.sample(Camera, Object, p1)
 						distance = (NewResult - ViewportSize / 2).Magnitude
 					})
 				end
-				local IsAbsoluteYBelow: boolean = DMCTRecordedViewportSizeAttribute.X > 16 and (DMCTRecordedViewportSizeAttribute.Y > 16 and (Result3.X > 0 and (Result3.Y > 0 and (Result3.X <= 128 and (Result3.Y <= 128 and math.abs(NewResult.X - DMCTRecordedViewportSizeAttribute.X / 2) <= 8))))) and math.abs(NewResult.Y - DMCTRecordedViewportSizeAttribute.Y / 2) <= 8
-				local IsAimName = Module.isAimName(Gui.Name) or IsAbsoluteYBelow
+				local IsMagnitudeBelow: boolean = DMCTRecordedViewportSizeAttribute.X > 16 and (DMCTRecordedViewportSizeAttribute.Y > 16 and (Result3.X > 0 and (Result3.Y > 0 and (Result3.X <= 128 and (Result3.Y <= 128 and math.abs(NewResult.X - DMCTRecordedViewportSizeAttribute.X / 2) <= 8))))) and math.abs(NewResult.Y - DMCTRecordedViewportSizeAttribute.Y / 2) <= 8
+				local IsAimName = AimAlignmentProbeModule.isAimName(Gui.Name) or IsMagnitudeBelow
 				
 				if IsAimName then
 					Count += 1
 				end
 				if IsAimName and Count <= 12 then
-					local OffsetFromViewportCenterResult = Module.offsetFromViewportCenter(Result, Result3, ViewportSize)
+					local OffsetFromViewportCenterResult = AimAlignmentProbeModule.offsetFromViewportCenter(Result, Result3, ViewportSize)
 					local Parent = Gui.Parent
-					local Formatted: string = if Parent and Parent:IsA("GuiObject") then string.format(" pos=%s size=%s", tostring(Parent.AbsolutePosition), (tostring(Parent.AbsoluteSize))) else ""
-					print(string.format("[AIMALIGN] candidate=%s nearRecordedCenter=%s visible=%s hiddenAncestor=%s pos=(%.1f,%.1f) size=(%.1f,%.1f) centerOffset=(%.1f,%.1f) authored=%s anchor=%s parent=%s%s", Gui:GetFullName(), tostring(IsAbsoluteYBelow), tostring(Gui.Visible), if FirstHiddenAncestorResult then FirstHiddenAncestorResult:GetFullName() else "none", Result.X, Result.Y, Result3.X, Result3.Y, OffsetFromViewportCenterResult.X, OffsetFromViewportCenterResult.Y, tostring(Gui.Position), tostring(Gui.AnchorPoint), if Parent then Parent:GetFullName() else "nil", Formatted))
+					print(string.format("[AIMALIGN] candidate=%s nearRecordedCenter=%s visible=%s hiddenAncestor=%s pos=(%.1f,%.1f) size=(%.1f,%.1f) centerOffset=(%.1f,%.1f) authored=%s anchor=%s parent=%s%s", Gui:GetFullName(), tostring(IsMagnitudeBelow), tostring(Gui.Visible), if FirstHiddenAncestorResult then FirstHiddenAncestorResult:GetFullName() else "none", Result.X, Result.Y, Result3.X, Result3.Y, OffsetFromViewportCenterResult.X, OffsetFromViewportCenterResult.Y, tostring(Gui.Position), tostring(Gui.AnchorPoint), if Parent then Parent:GetFullName() else "nil", if Parent and Parent:IsA("GuiObject") then string.format(" pos=%s size=%s", tostring(Parent.AbsolutePosition), (tostring(Parent.AbsoluteSize))) else ""))
 				end
 			end
 		end
@@ -139,9 +135,9 @@ function Module.sample(Camera, Object, p1)
 	end)
 	
 	for i = 1, math.min(#List, 12) do
-		local Item = List[i]
-		print(string.format("[AIMALIGN] nearCenterVisible=%s class=%s center=(%.1f,%.1f) size=(%.1f,%.1f) parent=%s", Item.object:GetFullName(), Item.object.ClassName, Item.center.X, Item.center.Y, Item.size.X, Item.size.Y, Item.object.Parent:GetFullName()))
+		local Entry = List[i]
+		print(string.format("[AIMALIGN] nearCenterVisible=%s class=%s center=(%.1f,%.1f) size=(%.1f,%.1f) parent=%s", Entry.object:GetFullName(), Entry.object.ClassName, Entry.center.X, Entry.center.Y, Entry.size.X, Entry.size.Y, Entry.object.Parent:GetFullName()))
 	end
 end
 
-return Module
+return AimAlignmentProbeModule

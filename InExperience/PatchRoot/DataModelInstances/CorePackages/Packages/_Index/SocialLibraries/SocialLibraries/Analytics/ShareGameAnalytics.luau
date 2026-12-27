@@ -1,29 +1,26 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Module = {}
-Module.__index = Module
-Module.ButtonName = {
+﻿local ShareGameAnalyticsModule = {}
+ShareGameAnalyticsModule.__index = ShareGameAnalyticsModule
+ShareGameAnalyticsModule.ButtonName = {
 	LuaChatInputBar = "luaChatInputBar",
 	LuaGameDetails = "luaGameDetails"
 }
-Module.EventName = {
+ShareGameAnalyticsModule.EventName = {
 	InviteSent = "inputShareGameInviteSent",
 	EntryPoint = "inputShareGameEntryPoint"
 }
-Module.DiagCounters = {
+ShareGameAnalyticsModule.DiagCounters = {
 	EntryPoint = {
-		[Module.ButtonName.LuaChatInputBar] = game:DefineFastString("LuaShareGameLuaChatInputBarEntryCounter", "LuaShareGameLuaChatInputBarEntryCounter"),
-		[Module.ButtonName.LuaGameDetails] = game:DefineFastString("LuaShareGameLuaGameDetailsEntryCounter", "LuaShareGameLuaGameDetailsEntryCounter")
+		[ShareGameAnalyticsModule.ButtonName.LuaChatInputBar] = game:DefineFastString("LuaShareGameLuaChatInputBarEntryCounter", "LuaShareGameLuaChatInputBarEntryCounter"),
+		[ShareGameAnalyticsModule.ButtonName.LuaGameDetails] = game:DefineFastString("LuaShareGameLuaGameDetailsEntryCounter", "LuaShareGameLuaGameDetailsEntryCounter")
 	},
 	InviteSent = {
-		[Module.ButtonName.LuaChatInputBar] = game:DefineFastString("LuaShareGameLuaChatInputBarInviteCounter", "LuaShareGameLuaChatInputBarInviteCounter"),
-		[Module.ButtonName.LuaGameDetails] = game:DefineFastString("LuaShareGameLuaGameDetailsInviteCounter", "LuaShareGameLuaGameDetailsInviteCounter")
+		[ShareGameAnalyticsModule.ButtonName.LuaChatInputBar] = game:DefineFastString("LuaShareGameLuaChatInputBarInviteCounter", "LuaShareGameLuaChatInputBarInviteCounter"),
+		[ShareGameAnalyticsModule.ButtonName.LuaGameDetails] = game:DefineFastString("LuaShareGameLuaGameDetailsInviteCounter", "LuaShareGameLuaGameDetailsInviteCounter")
 	}
 }
 
-function Module.new(_eventStreamImpl, _diagImpl, _buttonName)
-	-- upvalues: Module (copy)
+function ShareGameAnalyticsModule.new(_eventStreamImpl, _diagImpl, _buttonName)
+	-- upvalues: ShareGameAnalyticsModule (copy)
 	assert(_eventStreamImpl, "EventStream implementation not found.")
 	assert(_diagImpl, "Diag implementation not found.")
 	assert(_buttonName, "ButtonName not found.")
@@ -32,12 +29,12 @@ function Module.new(_eventStreamImpl, _diagImpl, _buttonName)
 		_eventStreamImpl = _eventStreamImpl,
 		_diagImpl = _diagImpl,
 		_buttonName = _buttonName
-	}, Module))
+	}, ShareGameAnalyticsModule))
 end
 
-function Module:onActivatedInviteSent(p1, p2, SenderId, p3, List)
-	-- upvalues: Module (copy)
-	self:_getEventStream():setRBXEventStream("touch", Module.EventName.InviteSent, {
+function ShareGameAnalyticsModule:onActivatedInviteSent(p1, p2, SenderId, p3, List)
+	-- upvalues: ShareGameAnalyticsModule (copy)
+	self:_getEventStream():setRBXEventStream("touch", ShareGameAnalyticsModule.EventName.InviteSent, {
 		btn = self:_getButtonName(),
 		placeId = tostring(p1),
 		gameId = tostring(p2),
@@ -45,37 +42,37 @@ function Module:onActivatedInviteSent(p1, p2, SenderId, p3, List)
 		conversationId = tostring(p3),
 		participants = table.concat(List, ",")
 	})
-	local InviteSentEntry = Module.DiagCounters.InviteSent[self:_getButtonName()]
+	local InviteSentEntry = ShareGameAnalyticsModule.DiagCounters.InviteSent[self:_getButtonName()]
 	
 	if InviteSentEntry then
 		self:_getDiag():reportCounter(InviteSentEntry, 1)
 	end
 end
 
-function Module:inputShareGameEntryPoint(p1, p2)
-	-- upvalues: Module (copy)
-	self:_getEventStream():setRBXEventStream("touch", Module.EventName.EntryPoint, {
+function ShareGameAnalyticsModule:inputShareGameEntryPoint(p1, p2)
+	-- upvalues: ShareGameAnalyticsModule (copy)
+	self:_getEventStream():setRBXEventStream("touch", ShareGameAnalyticsModule.EventName.EntryPoint, {
 		btn = self:_getButtonName(),
 		placeId = p1 and tostring(p1),
 		gameId = p2 and tostring(p2)
 	})
-	local EntryPointEntry = Module.DiagCounters.EntryPoint[self:_getButtonName()]
+	local EntryPointEntry = ShareGameAnalyticsModule.DiagCounters.EntryPoint[self:_getButtonName()]
 	
 	if EntryPointEntry then
 		self:_getDiag():reportCounter(EntryPointEntry, 1)
 	end
 end
 
-function Module:_getEventStream()
+function ShareGameAnalyticsModule:_getEventStream()
 	return self._eventStreamImpl
 end
 
-function Module:_getDiag()
+function ShareGameAnalyticsModule:_getDiag()
 	return self._diagImpl
 end
 
-function Module:_getButtonName()
+function ShareGameAnalyticsModule:_getButtonName()
 	return self._buttonName
 end
 
-return Module
+return ShareGameAnalyticsModule

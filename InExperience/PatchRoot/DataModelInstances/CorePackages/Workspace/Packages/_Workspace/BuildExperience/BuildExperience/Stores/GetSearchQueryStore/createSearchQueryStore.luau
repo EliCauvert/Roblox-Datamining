@@ -1,27 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local MyStatsExperienceSearchDebounceMs = game:DefineFastInt("MyStatsExperienceSearchDebounceMs", 200)
 
 return function(p1)
 	-- upvalues: MyStatsExperienceSearchDebounceMs (copy), SignalsModule (copy), SignalsReactModule (copy)
-	local p2 = p1 or {}
-	local DebounceMs = p2.debounceMs or MyStatsExperienceSearchDebounceMs
-	local Schedule = p2.schedule or task.delay
-	local Cancel = p2.cancel or task.cancel
+	local P0 = p1 or {}
+	local DebounceMs = P0.debounceMs or MyStatsExperienceSearchDebounceMs
+	local Schedule = P0.schedule or task.delay
+	local Cancel = P0.cancel or task.cancel
 	local Signal, Signal2 = SignalsModule.createSignal("")
 	local Signal1, Signal2_1 = SignalsModule.createSignal("")
 	local Signal3, Signal2_2 = SignalsModule.createSignal(false)
-	local Computed = SignalsModule.createComputed(function(p3): boolean
+	local Computed = SignalsModule.createComputed(function(p2): boolean
 		-- upvalues: Signal3 (copy), Signal (copy)
-		return Signal3(p3) and Signal(p3) == ""
+		return Signal3(p2) and Signal(p2) == ""
 	end)
 	local v1 = nil
 	
-	local function cancelPending() --[[ Line: 82 | Recovered 4 calls inlined by the compiler ]]
+	local function _()
 		-- upvalues: v1 (ref), Cancel (copy)
 		if v1 ~= nil then
 			pcall(Cancel, v1)
@@ -50,16 +47,22 @@ return function(p1)
 			-- upvalues: SignalsReactModule (upval), Computed (copy)
 			return SignalsReactModule.useSignalState(Computed)
 		end,
-		setQuery = function(p3)
-			-- upvalues: Signal2 (copy), v1 (ref), Cancel (copy), Signal1 (copy), DebounceMs (copy), Schedule (copy), Signal2_1 (copy), cancelPending (copy)
-			Signal2(p3)
-			cancelPending()
-			if p3 ~= Signal1() then
+		setQuery = function(p2)
+			-- upvalues: Signal2 (copy), v1 (ref), Cancel (copy), Signal1 (copy), DebounceMs (copy), Schedule (copy), Signal2_1 (copy)
+			Signal2(p2)
+			
+			if v1 ~= nil then
+				pcall(Cancel, v1)
+				v1 = nil
+			end
+			if p2 ~= Signal1() then
 				v1 = Schedule(DebounceMs / 1000, function()
-					-- upvalues: v1 (upval), Signal2_1 (upval), p3 (copy)
+					-- upvalues: v1 (upval), Signal2_1 (upval), p2 (copy)
 					v1 = nil
-					Signal2_1(p3)
+					Signal2_1(p2)
 				end)
+				
+				return
 			end
 		end,
 		setIsSearchActive = Signal2_2,
@@ -68,8 +71,11 @@ return function(p1)
 			Signal2_2(true)
 		end,
 		endSearch = function()
-			-- upvalues: v1 (ref), Cancel (copy), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), cancelPending (copy)
-			cancelPending()
+			-- upvalues: v1 (ref), Cancel (copy), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy)
+			if v1 ~= nil then
+				pcall(Cancel, v1)
+				v1 = nil
+			end
 			Signal2("")
 			Signal2_1("")
 			Signal2_2(false)
@@ -81,14 +87,20 @@ return function(p1)
 			end
 		end,
 		clear = function()
-			-- upvalues: v1 (ref), Cancel (copy), Signal2 (copy), Signal2_1 (copy), cancelPending (copy)
-			cancelPending()
+			-- upvalues: v1 (ref), Cancel (copy), Signal2 (copy), Signal2_1 (copy)
+			if v1 ~= nil then
+				pcall(Cancel, v1)
+				v1 = nil
+			end
 			Signal2("")
 			Signal2_1("")
 		end,
 		destroy = function()
-			-- upvalues: v1 (ref), Cancel (copy), cancelPending (copy)
-			cancelPending()
+			-- upvalues: v1 (ref), Cancel (copy)
+			if v1 ~= nil then
+				pcall(Cancel, v1)
+				v1 = nil
+			end
 		end
 	}
 end

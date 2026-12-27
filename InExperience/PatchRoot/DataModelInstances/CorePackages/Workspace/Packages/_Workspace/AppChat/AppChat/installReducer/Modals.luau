@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local RoduxModule = require(Parent.Rodux)
@@ -13,8 +10,8 @@ local DismissedChatModalModule = require(AppChat.Conversations.Actions.Dismissed
 local DismissedAllConversationModalsForSequenceModule = require(AppChat.Conversations.Actions.DismissedAllConversationModalsForSequence)
 local FFlagDebugAppChatFaeModule = require(AppChat.Flags.FFlagDebugAppChatFae)
 local FFlagDebugAEGIS1AppChatBannerModule = require(AppChat.Flags.FFlagDebugAEGIS1AppChatBanner)
-local FFlagTCUpsellModalEnabledDev = require(Parent.SharedFlags).FFlagTCUpsellModalEnabled_DEV
-local FFlagDebugEnableTCDoubleOptInDev = require(Parent.SharedFlags).FFlagDebugEnableTCDoubleOptIn_DEV
+local FFlagTCUpsellModalEnabledDEV = require(Parent.SharedFlags).FFlagTCUpsellModalEnabled_DEV
+local FFlagDebugEnableTCDoubleOptInDEV = require(Parent.SharedFlags).FFlagDebugEnableTCDoubleOptIn_DEV
 local FFlagEnableAEGIS2AppChatConversationBanner = require(Parent.SharedFlags).FFlagEnableAEGIS2AppChatConversationBanner
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local ModalSequence = AppChatNetworkingModule.Constants.ModalSequence
@@ -39,30 +36,20 @@ return RoduxModule.createReducer({
 			ConversationId = ConversationChannelsModule.getFriendConversationId({ FriendId })
 		end
 		if p2.postBody.modal_sequence == ModalSequence.ConversationOverlay then
-			if ConversationId then
-				return CryoModule.Dictionary.join(p1, {
-					conversationOverlays = CryoModule.Dictionary.join(p1.conversationOverlays, { [ConversationId] = p2.responseBody })
-				})
-			else
-				return p1
-			end
+			return if ConversationId then CryoModule.Dictionary.join(p1, {
+				conversationOverlays = CryoModule.Dictionary.join(p1.conversationOverlays, { [ConversationId] = p2.responseBody })
+			}) else p1
 		elseif p2.postBody.modal_sequence == ModalSequence.ConversationTopModal then
-			if ConversationId then
-				return CryoModule.Dictionary.join(p1, {
-					conversationTopModals = CryoModule.Dictionary.join(p1.conversationTopModals, { [ConversationId] = p2.responseBody })
-				})
-			else
-				return p1
-			end
-		elseif p2.postBody.modal_sequence ~= ModalSequence.ConversationBottomModal then
+			return if ConversationId then CryoModule.Dictionary.join(p1, {
+				conversationTopModals = CryoModule.Dictionary.join(p1.conversationTopModals, { [ConversationId] = p2.responseBody })
+			}) else p1
+		elseif p2.postBody.modal_sequence == ModalSequence.ConversationBottomModal then
+			return if ConversationId then CryoModule.Dictionary.join(p1, {
+				conversationBottomModals = CryoModule.Dictionary.join(p1.conversationBottomModals, { [ConversationId] = p2.responseBody })
+			}) else p1
+		else
 			LoggerModule:warning(`GetModalSequence.Succeeded with unsupported modal sequence: {p2.postBody.modal_sequence}`)
 			
-			return p1
-		elseif ConversationId then
-			return CryoModule.Dictionary.join(p1, {
-				conversationBottomModals = CryoModule.Dictionary.join(p1.conversationBottomModals, { [ConversationId] = p2.responseBody })
-			})
-		else
 			return p1
 		end
 	end,
@@ -71,23 +58,11 @@ return RoduxModule.createReducer({
 		local Key = p2.key
 		local ModalSequence1 = p2.modalSequence
 		
-		if ModalSequence1 == ModalSequence.ConversationOverlay then
-			if Key then
-				return CryoModule.Dictionary.join(p1, {
-					conversationOverlays = CryoModule.Dictionary.join(p1.conversationOverlays, { [Key] = CryoModule.None })
-				})
-			else
-				return p1
-			end
-		elseif ModalSequence1 ~= ModalSequence.ConversationTopModal then
-			return p1
-		elseif Key then
-			return CryoModule.Dictionary.join(p1, {
-				conversationTopModals = CryoModule.Dictionary.join(p1.conversationTopModals, { [Key] = CryoModule.None })
-			})
-		else
-			return p1
-		end
+		return if ModalSequence1 == ModalSequence.ConversationOverlay then if Key then CryoModule.Dictionary.join(p1, {
+			conversationOverlays = CryoModule.Dictionary.join(p1.conversationOverlays, { [Key] = CryoModule.None })
+		}) else p1 elseif ModalSequence1 == ModalSequence.ConversationTopModal and Key then CryoModule.Dictionary.join(p1, {
+			conversationTopModals = CryoModule.Dictionary.join(p1.conversationTopModals, { [Key] = CryoModule.None })
+		}) else p1
 	end,
 	[DismissedAllConversationModalsForSequenceModule.name] = function(p1, p2)
 		-- upvalues: FFlagEnableAEGIS2AppChatConversationBanner (copy), ModalSequence (copy), LoggerModule (copy), CryoModule (copy)
@@ -112,27 +87,19 @@ return RoduxModule.createReducer({
 		-- upvalues: CryoModule (copy)
 		local ConversationId = p4.postBody and p4.postBody.conversation_id
 		
-		if ConversationId then
-			return CryoModule.Dictionary.join(p3, {
-				pendingStateModals = CryoModule.Dictionary.join(p3.pendingStateModals, { [ConversationId] = p4.responseBody })
-			})
-		else
-			return p3
-		end
+		return if ConversationId then CryoModule.Dictionary.join(p3, {
+			pendingStateModals = CryoModule.Dictionary.join(p3.pendingStateModals, { [ConversationId] = p4.responseBody })
+		}) else p3
 	end,
 	[RemovedConversationModule.name] = function(p3, p4)
 		-- upvalues: CryoModule (copy)
 		local ConversationId = p4.conversationId
 		
-		if ConversationId then
-			return CryoModule.Dictionary.join(p3, {
-				conversationTopModals = CryoModule.Dictionary.join(p3.conversationTopModals, { [ConversationId] = CryoModule.None }),
-				pendingStateModals = CryoModule.Dictionary.join(p3.pendingStateModals, { [ConversationId] = CryoModule.None }),
-				conversationBottomModals = CryoModule.Dictionary.join(p3.conversationBottomModals, { [ConversationId] = CryoModule.None })
-			})
-		else
-			return p3
-		end
+		return if ConversationId then CryoModule.Dictionary.join(p3, {
+			conversationTopModals = CryoModule.Dictionary.join(p3.conversationTopModals, { [ConversationId] = CryoModule.None }),
+			pendingStateModals = CryoModule.Dictionary.join(p3.pendingStateModals, { [ConversationId] = CryoModule.None }),
+			conversationBottomModals = CryoModule.Dictionary.join(p3.conversationBottomModals, { [ConversationId] = CryoModule.None })
+		}) else p3
 	end,
 	[FriendConversationCreatedModule.name] = function(JoinResult, p3)
 		-- upvalues: CryoModule (copy)
@@ -234,7 +201,7 @@ return RoduxModule.createReducer({
 			}
 		})
 	end else nil,
-	DEBUG_ShowNewTCOverlay = if FFlagTCUpsellModalEnabledDev or FFlagDebugEnableTCDoubleOptInDev then function(p3, p4)
+	DEBUG_ShowNewTCOverlay = if FFlagTCUpsellModalEnabledDEV or FFlagDebugEnableTCDoubleOptInDEV then function(p3, p4)
 		-- upvalues: CryoModule (copy)
 		return CryoModule.Dictionary.join(p3, {
 			conversationOverlays = CryoModule.Dictionary.join(p3.conversationOverlays, {
@@ -249,7 +216,7 @@ return RoduxModule.createReducer({
 			})
 		})
 	end else nil,
-	DEBUG_ShowNewTopModal = if FFlagDebugEnableTCDoubleOptInDev then function(p3, p4)
+	DEBUG_ShowNewTopModal = if FFlagDebugEnableTCDoubleOptInDEV then function(p3, p4)
 		-- upvalues: CryoModule (copy)
 		return CryoModule.Dictionary.join(p3, {
 			conversationTopModals = CryoModule.Dictionary.join(p3.conversationTopModals, {

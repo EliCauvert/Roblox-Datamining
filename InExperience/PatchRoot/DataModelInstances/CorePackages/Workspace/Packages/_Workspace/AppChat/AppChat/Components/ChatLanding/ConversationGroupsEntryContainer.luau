@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -37,27 +34,23 @@ function ConversationGroupsEntryContainer(p1)
 		UseContextResult.navigateToGroups()
 	end, { UseTelemetryModuleResult, UseContextResult })
 	
-	if FFlagAppChatUseFoundationCustomConversationListRowModule then
-		return ReactModule.createElement(CustomConversationListRowModule, {
-			key = "ConversationGroupsEntry",
-			entryHeight = p1.entryHeight,
-			entryIcon = IconName.ThreePeople,
-			onActivated = UseResult,
-			subTitleText = UseLocalizationResult.createAndExploreGroupsText,
-			titleText = UseLocalizationResult.groupsText,
-			testId = Communities
-		})
-	else
-		return ReactModule.createElement(CustomConversationListEntryModule, {
-			key = "ConversationGroupsEntry",
-			entryHeight = p1.entryHeight,
-			entryIcon = Image,
-			onActivated = UseResult,
-			subTitleText = UseLocalizationResult.createAndExploreGroupsText,
-			titleText = UseLocalizationResult.groupsText,
-			testId = Communities
-		})
-	end
+	return if FFlagAppChatUseFoundationCustomConversationListRowModule then ReactModule.createElement(CustomConversationListRowModule, {
+		key = "ConversationGroupsEntry",
+		entryHeight = p1.entryHeight,
+		entryIcon = IconName.ThreePeople,
+		onActivated = UseResult,
+		subTitleText = UseLocalizationResult.createAndExploreGroupsText,
+		titleText = UseLocalizationResult.groupsText,
+		testId = Communities
+	}) else ReactModule.createElement(CustomConversationListEntryModule, {
+		key = "ConversationGroupsEntry",
+		entryHeight = p1.entryHeight,
+		entryIcon = Image,
+		onActivated = UseResult,
+		subTitleText = UseLocalizationResult.createAndExploreGroupsText,
+		titleText = UseLocalizationResult.groupsText,
+		testId = Communities
+	})
 end
 
 return ConversationGroupsEntryContainer

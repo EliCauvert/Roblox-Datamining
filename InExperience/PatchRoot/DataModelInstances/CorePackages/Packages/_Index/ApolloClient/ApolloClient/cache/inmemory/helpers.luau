@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Array = require(Parent1.LuauPolyfill).Array
 local LuauRegExpModule = require(Parent1.LuauRegExp)
@@ -26,25 +23,19 @@ local Matches = {}
 
 local function selectionSetMatchesResult(SelectionSet, p1, p2)
 	-- upvalues: IsNonNullObjectFunction (copy), Array (copy), selectionSetMatchesResult (copy), IsFieldFunction (copy), ShouldIncludeFunction (copy), ResultKeyNameFromFieldfFunction (copy), HasOwnPropertyModule (copy)
-	if not IsNonNullObjectFunction(p1) then
-		return false
-	elseif Array.isArray(p1) then
-		return Array.every(p1, function(p3)
-			-- upvalues: selectionSetMatchesResult (upval), SelectionSet (copy), p2 (copy)
-			return selectionSetMatchesResult(SelectionSet, p3, p2)
-		end)
-	else
-		return Array.every(SelectionSet.selections, function(p3)
-			-- upvalues: IsFieldFunction (upval), ShouldIncludeFunction (upval), p2 (copy), ResultKeyNameFromFieldfFunction (upval), HasOwnPropertyModule (upval), p1 (copy), selectionSetMatchesResult (upval)
-			if IsFieldFunction(p3) and ShouldIncludeFunction(p3, p2) then
-				local ResultKeyNameFromFieldfResult = ResultKeyNameFromFieldfFunction(p3)
-				
-				return HasOwnPropertyModule(p1, ResultKeyNameFromFieldfResult) and (not p3.selectionSet or selectionSetMatchesResult(p3.selectionSet, p1[ResultKeyNameFromFieldfResult], p2))
-			else
-				return true
-			end
-		end)
-	end
+	return if IsNonNullObjectFunction(p1) then if Array.isArray(p1) then Array.every(p1, function(p3)
+		-- upvalues: selectionSetMatchesResult (upval), SelectionSet (copy), p2 (copy)
+		return selectionSetMatchesResult(SelectionSet, p3, p2)
+	end) else Array.every(SelectionSet.selections, function(p3)
+		-- upvalues: IsFieldFunction (upval), ShouldIncludeFunction (upval), p2 (copy), ResultKeyNameFromFieldfFunction (upval), HasOwnPropertyModule (upval), p1 (copy), selectionSetMatchesResult (upval)
+		if IsFieldFunction(p3) and ShouldIncludeFunction(p3, p2) then
+			local ResultKeyNameFromFieldfResult = ResultKeyNameFromFieldfFunction(p3)
+			
+			return HasOwnPropertyModule(p1, ResultKeyNameFromFieldfResult) and (not p3.selectionSet or selectionSetMatchesResult(p3.selectionSet, p1[ResultKeyNameFromFieldfResult], p2))
+		else
+			return true
+		end
+	end) else false
 end
 
 return {

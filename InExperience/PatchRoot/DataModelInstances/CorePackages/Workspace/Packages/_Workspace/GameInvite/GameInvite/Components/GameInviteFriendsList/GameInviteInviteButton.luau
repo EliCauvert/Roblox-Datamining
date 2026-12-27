@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local GameInvite = script:FindFirstAncestor("GameInvite")
+﻿local GameInvite = script:FindFirstAncestor("GameInvite")
 local Parent = GameInvite.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -26,9 +23,9 @@ local InputSize = FoundationModule.Enums.InputSize
 local FillBehavior = FoundationModule.Enums.FillBehavior
 local SizeConstraint = {
 	MinSize = Vector2.new(GameInviteConstantsModule.Layout.JoinCtaMinWidth, 0),
-	MaxSize = Vector2.new(GameInviteConstantsModule.Layout.JoinCtaMaxWidth, math.huge)
+	MaxSize = Vector2.new(GameInviteConstantsModule.Layout.JoinCtaMaxWidth, 1e999)
 }
-local Map = {
+local config = {
 	inviteFriend = "Feature.SettingsHub.Action.InviteFriend",
 	[InviteStatus.Success] = "Feature.SettingsHub.Label.Invited",
 	[InviteStatus.Moderated] = "Feature.SettingsHub.Label.Moderated",
@@ -36,7 +33,7 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FriendsMenuModule (copy), FFlagUseSignalsForGameInvitesStatus (copy), SignalsModule (copy), GetGameInvitesStatusStore (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), GetLocalizedStringsFunction (copy), Map (copy), FFlagGameInviteInExpJoinCtaModule (copy), IsGameInviteJoinForPioneerEnabled (copy), InviteStatus (copy), Button (copy), ButtonVariant (copy), InputSize (copy), FillBehavior (copy), Text (copy), View (copy), SizeConstraint (copy)
+	-- upvalues: ReactModule (copy), FriendsMenuModule (copy), FFlagUseSignalsForGameInvitesStatus (copy), SignalsModule (copy), GetGameInvitesStatusStore (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), GetLocalizedStringsFunction (copy), config (copy), FFlagGameInviteInExpJoinCtaModule (copy), IsGameInviteJoinForPioneerEnabled (copy), InviteStatus (copy), Button (copy), ButtonVariant (copy), InputSize (copy), FillBehavior (copy), Text (copy), View (copy), SizeConstraint (copy)
 	local UserId = p1.userId
 	local RowNumber = p1.rowNumber
 	local IsFetchingFriends = ReactModule.useContext(FriendsMenuModule.FriendsListContext).isFetchingFriends
@@ -56,10 +53,14 @@ return function(p1)
 		-- upvalues: UserId (copy)
 		return p2.GameInvitesStatus[UserId]
 	end)
-	local LocalizedStrings = GetLocalizedStringsFunction(Map)
+	local LocalizedStrings = GetLocalizedStringsFunction(config)
 	
-	if FFlagGameInviteInExpJoinCtaModule or IsGameInviteJoinForPioneerEnabled then
-		local Element = if UseSignalStateResult == nil or UseSignalStateResult == InviteStatus.Failed then ReactModule.createElement(Button, {
+	return if FFlagGameInviteInExpJoinCtaModule or IsGameInviteJoinForPioneerEnabled then ReactModule.createElement(View, {
+		tag = "row align-x-center align-y-center auto-xy",
+		sizeConstraint = SizeConstraint,
+		LayoutOrder = p1.layoutOrder
+	}, {
+		Content = if UseSignalStateResult == nil or UseSignalStateResult == InviteStatus.Failed then ReactModule.createElement(Button, {
 			text = LocalizedStrings.inviteFriend,
 			variant = ButtonVariant.Standard,
 			size = InputSize.Small,
@@ -70,26 +71,16 @@ return function(p1)
 			tag = "fill auto-xy text-caption-large text-wrap text-align-x-center content-default",
 			Text = LocalizedStrings[UseSignalStateResult] or LocalizedStrings.inviteFriend
 		})
-		
-		return ReactModule.createElement(View, {
-			tag = "row align-x-center align-y-center auto-xy",
-			sizeConstraint = SizeConstraint,
-			LayoutOrder = p1.layoutOrder
-		}, { Content = Element })
-	elseif UseSignalStateResult == nil or UseSignalStateResult == InviteStatus.Failed then
-		return ReactModule.createElement(Button, {
-			text = LocalizedStrings.inviteFriend,
-			variant = ButtonVariant.Standard,
-			size = InputSize.Small,
-			isDisabled = IsFetchingFriends,
-			onActivated = UseResult,
-			LayoutOrder = p1.layoutOrder
-		})
-	else
-		return ReactModule.createElement(Text, {
-			tag = "auto-xy text-caption-large content-default",
-			Text = LocalizedStrings[UseSignalStateResult] or LocalizedStrings.inviteFriend,
-			LayoutOrder = p1.layoutOrder
-		})
-	end
+	}) elseif UseSignalStateResult == nil or UseSignalStateResult == InviteStatus.Failed then ReactModule.createElement(Button, {
+		text = LocalizedStrings.inviteFriend,
+		variant = ButtonVariant.Standard,
+		size = InputSize.Small,
+		isDisabled = IsFetchingFriends,
+		onActivated = UseResult,
+		LayoutOrder = p1.layoutOrder
+	}) else ReactModule.createElement(Text, {
+		tag = "auto-xy text-caption-large content-default",
+		Text = LocalizedStrings[UseSignalStateResult] or LocalizedStrings.inviteFriend,
+		LayoutOrder = p1.layoutOrder
+	})
 end

@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.3ms ]]
-
-local List = { "left", "right", "middle" }
-local List1 = {
+﻿local list = { "left", "right", "middle" }
+local list1 = {
 	"A", "B", "X", "Y", "Back", "Guide", "Start", "L3", "R3", "LB", "RB", "Up",
 	"Down", "Left", "Right", "Misc"
 }
-local Module = {
+local InputDebugUtils = {
 	classifyDevice = function(p1): string
 		local Usage = p1.usage
 		
@@ -23,39 +20,39 @@ local Module = {
 	end
 }
 
-function Module.groupDevices(List)
-	-- upvalues: Module (copy)
-	local Config = { keyboards = {}, mice = {}, gamepads = {}, other = {} }
+function InputDebugUtils.groupDevices(List)
+	-- upvalues: InputDebugUtils (copy)
+	local config = { keyboards = {}, mice = {}, gamepads = {}, other = {} }
 	
-	for _, Value in ipairs(List) do
-		table.insert(Config[Module.classifyDevice(Value)], Value)
+	for _, value in ipairs(List) do
+		table.insert(config[InputDebugUtils.classifyDevice(value)], value)
 	end
-	return Config
+	return config
 end
 
-function Module.formatHex16(ProductId): string
+function InputDebugUtils.formatHex16(ProductId): string
 	return string.format("0x%04X", ProductId or 0)
 end
 
-function Module.formatHidUsage(HidUsage): string
+function InputDebugUtils.formatHidUsage(HidUsage): string
 	local HidUsage1 = HidUsage or 0
 	
 	return string.format("0x%02X (%d)", HidUsage1, HidUsage1)
 end
 
-function Module.formatDeviceName(Source)
+function InputDebugUtils.formatDeviceName(Source)
 	return if Source and Source.deviceName and Source.deviceName ~= "" then Source.deviceName else "Unknown"
 end
 
-function Module.formatSources(Sources): string
-	-- upvalues: Module (copy)
+function InputDebugUtils.formatSources(Sources): string
+	-- upvalues: InputDebugUtils (copy)
 	if type(Sources) ~= "table" or #Sources == 0 then
 		return "Unknown"
 	end
 	local List = {}
 	
-	for _, Source in ipairs(Sources) do
-		table.insert(List, Module.formatDeviceName(Source))
+	for _, source in ipairs(Sources) do
+		table.insert(List, InputDebugUtils.formatDeviceName(source))
 	end
 	return table.concat(List, ", ")
 end
@@ -66,10 +63,10 @@ local function formatButtons(List, p1): string
 	end
 	local List1 = {}
 	
-	for i, Value in ipairs(List) do
+	for i, value in ipairs(List) do
 		local v1 = p1[i] or tostring(i)
 		
-		if Value then
+		if value then
 			table.insert(List1, string.format("[%s]", v1))
 		else
 			table.insert(List1, v1)
@@ -78,23 +75,23 @@ local function formatButtons(List, p1): string
 	return table.concat(List1, " ")
 end
 
-function Module.formatMouseButtons(Buttons)
-	-- upvalues: formatButtons (copy), List (copy)
-	return formatButtons(Buttons, List)
+function InputDebugUtils.formatMouseButtons(Buttons)
+	-- upvalues: formatButtons (copy), list (copy)
+	return formatButtons(Buttons, list)
 end
 
-function Module.formatGamepadButtons(Buttons)
-	-- upvalues: formatButtons (copy), List1 (copy)
-	return formatButtons(Buttons, List1)
+function InputDebugUtils.formatGamepadButtons(Buttons)
+	-- upvalues: formatButtons (copy), list1 (copy)
+	return formatButtons(Buttons, list1)
 end
 
 local function formatDeviceCells(p2, p3)
-	-- upvalues: Module (copy)
+	-- upvalues: InputDebugUtils (copy)
 	local List = {
 		p2.product or "",
 		p2.manufacturer or "",
-		Module.formatHex16(p2.vendorId),
-		Module.formatHex16(p2.productId)
+		InputDebugUtils.formatHex16(p2.vendorId),
+		InputDebugUtils.formatHex16(p2.productId)
 	}
 	
 	if p3 then
@@ -124,17 +121,17 @@ local function mapDeviceRows(Devices, ShowUsage)
 	-- upvalues: formatDeviceCells (copy)
 	local List = {}
 	
-	for _, Device in ipairs(Devices) do
-		table.insert(List, (formatDeviceCells(Device, ShowUsage)))
+	for _, device in ipairs(Devices) do
+		table.insert(List, (formatDeviceCells(device, ShowUsage)))
 	end
 	return List
 end
 
-function Module.buildEnumerationDisplay(p2)
-	-- upvalues: Module (copy), Headers1 (copy), Headers (copy), mapDeviceRows (copy)
-	local GroupDevicesResult = Module.groupDevices(p2)
+function InputDebugUtils.buildEnumerationDisplay(p2)
+	-- upvalues: InputDebugUtils (copy), Headers1 (copy), Headers (copy), mapDeviceRows (copy)
+	local GroupDevicesResult = InputDebugUtils.groupDevices(p2)
 	
-	local function section(Title, Devices, ShowUsage)
+	local function _(Title, Devices, ShowUsage)
 		-- upvalues: Headers1 (upval), Headers (upval), mapDeviceRows (upval)
 		return {
 			emptyText = "None",
@@ -190,38 +187,39 @@ function Module.buildEnumerationDisplay(p2)
 	}
 end
 
-function Module.buildInspectionDisplay(List, List1, List2)
-	-- upvalues: Module (copy), KeyHeaders (copy), MouseHeaders (copy), GamepadHeaders (copy)
+function InputDebugUtils.buildInspectionDisplay(List, List1, List2)
+	-- upvalues: InputDebugUtils (copy), KeyHeaders (copy), MouseHeaders (copy), GamepadHeaders (copy)
 	local KeyRows = {}
 	
-	for _, Value in ipairs(List) do
+	for _, value in ipairs(List) do
 		table.insert(KeyRows, {
-			Value.keyName or "Unknown",
-			Module.formatHidUsage(Value.hidUsage),
-			tostring(Value.pressCount or 0),
-			Module.formatSources(Value.sources)
+			value.keyName or "Unknown",
+			InputDebugUtils.formatHidUsage(value.hidUsage),
+			tostring(value.pressCount or 0),
+			InputDebugUtils.formatSources(value.sources)
 		})
 	end
 	local MouseRows = {}
 	
-	for _, Value1 in ipairs(List1) do
+	for _, value1 in ipairs(List1) do
 		table.insert(MouseRows, {
-			Module.formatDeviceName(Value1.source),
-			string.format("(%d, %d)", Value1.deltaX or 0, Value1.deltaY or 0),
-			string.format("(%d, %d)", Value1.scrollDeltaX or 0, Value1.scrollDeltaY or 0),
-			Module.formatMouseButtons(Value1.buttons)
+			InputDebugUtils.formatDeviceName(value1.source),
+			string.format("(%d, %d)", value1.deltaX or 0, value1.deltaY or 0),
+			string.format("(%d, %d)", value1.scrollDeltaX or 0, value1.scrollDeltaY or 0),
+			InputDebugUtils.formatMouseButtons(value1.buttons)
 		})
 	end
 	local GamepadRows = {}
 	
-	for _, Value2 in ipairs(List2) do
+	for _, value2 in ipairs(List2) do
 		table.insert(GamepadRows, {
-			Module.formatDeviceName(Value2.source), Module.formatHex16(Value2.vendorId),
-			Module.formatHex16(Value2.productId),
-			string.format("(%d, %d)", Value2.leftX or 0, Value2.leftY or 0),
-			string.format("(%d, %d)", Value2.rightX or 0, Value2.rightY or 0),
-			string.format("L=%d  R=%d", Value2.triggerLeft or 0, Value2.triggerRight or 0),
-			Module.formatGamepadButtons(Value2.buttons)
+			InputDebugUtils.formatDeviceName(value2.source),
+			InputDebugUtils.formatHex16(value2.vendorId),
+			InputDebugUtils.formatHex16(value2.productId),
+			string.format("(%d, %d)", value2.leftX or 0, value2.leftY or 0),
+			string.format("(%d, %d)", value2.rightX or 0, value2.rightY or 0),
+			string.format("L=%d  R=%d", value2.triggerLeft or 0, value2.triggerRight or 0),
+			InputDebugUtils.formatGamepadButtons(value2.buttons)
 		})
 	end
 	return {
@@ -238,16 +236,16 @@ function Module.buildInspectionDisplay(List, List1, List2)
 	}
 end
 
-function Module.deepEqual(List, List1): boolean
-	-- upvalues: Module (copy)
+function InputDebugUtils.deepEqual(List, List1): boolean
+	-- upvalues: InputDebugUtils (copy)
 	if List == List1 then
 		return true
 	end
 	if type(List) ~= "table" or type(List1) ~= "table" then
 		return false
 	end
-	for i, Value in pairs(List) do
-		if not Module.deepEqual(Value, List1[i]) then
+	for i, value in pairs(List) do
+		if not InputDebugUtils.deepEqual(value, List1[i]) then
 			return false
 		end
 	end
@@ -259,4 +257,4 @@ function Module.deepEqual(List, List1): boolean
 	return true
 end
 
-return Module
+return InputDebugUtils

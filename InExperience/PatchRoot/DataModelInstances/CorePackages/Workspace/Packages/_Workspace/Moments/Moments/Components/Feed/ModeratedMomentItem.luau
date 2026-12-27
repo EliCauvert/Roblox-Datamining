@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
+﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local Players = game:GetService("Players")
 local FoundationModule = require(Parent.Foundation)
@@ -16,14 +13,14 @@ local Text = FoundationModule.Text
 local UseImageLoadingStateFunction = MomentsCommonModule.Hooks.useImageLoadingState
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local ConstantsModule = require(Moments.Constants)
-local Config = {
+local config = {
 	moderatedBody = "Feature.Moments.Label.ModeratedRodeoBody",
 	unavailableBody = "Feature.Moments.Label.MomentUnavailableDefault"
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), Config (copy), Players (copy), ReactModule (copy), UseImageLoadingStateFunction (copy), Image (copy), Skeleton (copy), View (copy), ConstantsModule (copy), Text (copy)
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), Players (copy), ReactModule (copy), UseImageLoadingStateFunction (copy), Image (copy), Skeleton (copy), View (copy), ConstantsModule (copy), Text (copy)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local LocalPlayer = Players.LocalPlayer
 	local UserId = if LocalPlayer then LocalPlayer.UserId else nil
 	local UseMemoResult = ReactModule.useMemo(function(): boolean
@@ -32,13 +29,6 @@ return function(p1)
 	end, { p1.creatorId, UserId or false })
 	local Text1 = "rbxthumb://type=Asset&id=" .. p1.moment.assetId .. "&w=480&h=270"
 	local UseImageLoadingStateResult = UseImageLoadingStateFunction(if UseMemoResult then Text1 else nil)
-	local Element = if UseMemoResult then ReactModule.createElement(Image, {
-		Size = UDim2.fromScale(1, 1),
-		ScaleType = Enum.ScaleType.Crop,
-		Image = Text1
-	}, {
-		Skeleton = if UseImageLoadingStateResult then nil else ReactModule.createElement(Skeleton, { Size = UDim2.fromScale(1, 1) })
-	}) else nil
 	
 	return ReactModule.createElement(View, {
 		tag = "position-center-center anchor-center-center size-full"
@@ -59,6 +49,12 @@ return function(p1)
 			tag = "position-center-center anchor-center-center size-full bg-over-media-0",
 			ZIndex = 2
 		}),
-		Content = Element
+		Content = if UseMemoResult then ReactModule.createElement(Image, {
+			Size = UDim2.fromScale(1, 1),
+			ScaleType = Enum.ScaleType.Crop,
+			Image = Text1
+		}, {
+			Skeleton = if UseImageLoadingStateResult then nil else ReactModule.createElement(Skeleton, { Size = UDim2.fromScale(1, 1) })
+		}) else nil
 	})
 end

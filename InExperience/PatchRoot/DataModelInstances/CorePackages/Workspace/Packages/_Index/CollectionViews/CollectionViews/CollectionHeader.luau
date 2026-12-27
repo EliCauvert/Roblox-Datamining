@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.7ms ]]
-
-local CollectionViews = script:FindFirstAncestor("CollectionViews")
+﻿local CollectionViews = script:FindFirstAncestor("CollectionViews")
 local Parent = CollectionViews.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
@@ -24,7 +21,7 @@ local FFlagSduiComponentsUseFoundationTokens = SharedFlagsModule.FFlagSduiCompon
 local FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint = SharedFlagsModule.FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint
 local IconsActionsTruncationCollapseSmall = Images["icons/actions/truncationCollapse_small"]
 local IconsActionsCycleRight = Images["icons/actions/cycleRight"]
-local Data = {
+local config = {
 	tooltipSupportsVR = true,
 	tooltipSupportsTenFootUi = true,
 	AutomaticSize = Enum.AutomaticSize.Y,
@@ -51,8 +48,8 @@ local function HeaderButton(Frame: Frame)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), ReactModule (copy), UsePreferredInputFunction (copy), FFlagSduiComponentsUseFoundationTokens (copy), UseTokensFunction (copy), UseDesignTokensFunction (copy), ResponsiveModule (copy), CheckAndFormatPossibleLinkModule (copy), FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint (copy), FFlagLuaAppSortHeaderAnchorTag (copy), NormalizeFontFaceFunction (copy), HeaderButton (copy), IconsActionsCycleRight (copy), IconsActionsTruncationCollapseSmall (copy), IconWithTooltip (copy), TooltipOrientation (copy), CollectionHeaderMenuModule (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), UsePreferredInputFunction (copy), FFlagSduiComponentsUseFoundationTokens (copy), UseTokensFunction (copy), UseDesignTokensFunction (copy), ResponsiveModule (copy), CheckAndFormatPossibleLinkModule (copy), FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint (copy), FFlagLuaAppSortHeaderAnchorTag (copy), NormalizeFontFaceFunction (copy), HeaderButton (copy), IconsActionsCycleRight (copy), IconsActionsTruncationCollapseSmall (copy), IconWithTooltip (copy), TooltipOrientation (copy), CollectionHeaderMenuModule (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseBindingResult2 (copy)
@@ -155,15 +152,11 @@ return ReactModule.memo(function(p1)
 					TextXAlignment = Enum.TextXAlignment.Left
 				}, {
 					UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-						MaxSize = UseBindingResult:map(function(p2): Vector2?
+						MaxSize = UseBindingResult:map(function(p2)
 							-- upvalues: FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint (upval), Size (copy), NewSize (copy), v1 (ref)
 							local SizeDelta = if FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint then p2 - Size - NewSize - v1 else p2 - Size - NewSize
 							
-							if SizeDelta > 0 then
-								return Vector2.new(SizeDelta, math.huge)
-							else
-								return nil
-							end
+							return if SizeDelta > 0 then Vector2.new(SizeDelta, 1e999) else nil
 						end)
 					})
 				}) elseif typeof(JoinResult.title) == "function" then JoinResult.title() else nil,
@@ -208,15 +201,11 @@ return ReactModule.memo(function(p1)
 					RichText = CheckAndFormatPossibleLinkModuleResult
 				}, {
 					UISizeConstraint = ReactModule.createElement("UISizeConstraint", {
-						MaxSize = UseBindingResult:map(function(p2): Vector2?
+						MaxSize = UseBindingResult:map(function(p2)
 							-- upvalues: FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint (upval), XOffset1 (copy), v1 (ref)
 							local XOffsetDelta = if FFlagLuaAppLegacyHomePersonalizedRecommendationsEntryPoint then p2 - XOffset1 - v1 else p2 - XOffset1
 							
-							if XOffsetDelta > 0 then
-								return Vector2.new(XOffsetDelta, math.huge)
-							else
-								return nil
-							end
+							return if XOffsetDelta > 0 then Vector2.new(XOffsetDelta, 1e999) else nil
 						end)
 					})
 				}),

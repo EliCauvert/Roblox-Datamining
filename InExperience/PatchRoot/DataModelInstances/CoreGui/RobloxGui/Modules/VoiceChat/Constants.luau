@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-return {
+﻿return {
 	IN_EXP_PHONE_UPSELL_IXP_LAYER = "InExperience.UpsellCard",
 	EXIT_CONFIRMATION_PHONE_UPSELL_IXP_LAYER = "ExitConfirmation.UpsellCard",
 	SEAMLESS_VOICE_FTUX_KEY = "SeamlessVoiceFTUX",

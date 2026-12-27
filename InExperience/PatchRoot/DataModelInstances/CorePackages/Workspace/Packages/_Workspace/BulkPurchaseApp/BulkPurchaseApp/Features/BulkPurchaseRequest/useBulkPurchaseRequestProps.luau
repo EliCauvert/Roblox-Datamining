@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.1ms ]]
-
-local MarketplaceService = game:GetService("MarketplaceService")
+﻿local MarketplaceService = game:GetService("MarketplaceService")
 local RunService = game:GetService("RunService")
 local StarterGui = game:GetService("StarterGui")
 local BulkPurchaseApp = script:FindFirstAncestor("BulkPurchaseApp")
@@ -12,7 +9,7 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local SharedFlagsModule = require(Parent.SharedFlags)
 
-local function isInExperienceBuyRobuxRoutingEnabled() --[[ Line: 11 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: SharedFlagsModule (copy)
 	return SharedFlagsModule.FFlagEnableBuyRobuxNewRouting and SharedFlagsModule.FFlagEnableBuyRobuxNewRoutingInExperience
 end
@@ -59,7 +56,7 @@ local FIntBlackbirdUpsellMaxPriceForDiscountInclusive = SharedFlagsModule.FIntBl
 local _ = require(script.Parent.BulkPurchaseRequest)
 
 return function()
-	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), SelectBulkPurchaseRequestStateModule (copy), SelectPurchaseResultsModule (copy), SelectOrderRequestModule (copy), SelectOptionsModule (copy), SelectItemDataModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), ReactModule (copy), RobloxSubscriptionSignals (copy), SignalsReactModule (copy), MarketplaceService (copy), BulkPurchaseEndedModule (copy), BulkPurchaseDisablePurchaseModule (copy), IsErrorReasonContainsEconomicRestrictionsFunction (copy), HandleEconomicRestrictionErrorModule (copy), GetItemResultsFromResponseModule (copy), GetCommonItemStatusModule (copy), FFlagAXMoreBulkPurchaseCountersModule (copy), ReportBulkPurchaseRequestCountersModule (copy), BulkPurchaseCountersEnumModule (copy), BulkPurchaseSucceededModule (copy), BulkPurchasePromptStateEnumModule (copy), ItemStatusToErrorCodeMapModule (copy), BulkPurchaseFailedModule (copy), ErrorCodeEnumModule (copy), GetPaymentPlatformModule (copy), PaymentPlatformEnumModule (copy), SharedFlagsModule (copy), Parent (copy), WebViewUtilsModule (copy), GetRobuxStoreUrlModule (copy), UseAppPolicyFunction (copy), GetRobloxSubscriptionProductsFunction (copy), MutedErrorFunction (copy), FIntBlackbirdUpsellMinPriceForDiscountInclusive (copy), FIntBlackbirdUpsellMaxPriceForDiscountInclusive (copy), RobloxSubscriptionPurchaseAppModule (copy), RobloxSubscriptionFlowCompleteReason (copy), SurfaceName (copy), SurfaceContext (copy), PurchasePromptModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), FFlagFixVP8143Module (copy), RunService (copy), GetGuiObjectIsObscuredModule (copy), StarterGui (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy), isInExperienceBuyRobuxRoutingEnabled (copy)
+	-- upvalues: UseDispatchFunction (copy), UseSelectorFunction (copy), SelectBulkPurchaseRequestStateModule (copy), SelectPurchaseResultsModule (copy), SelectOrderRequestModule (copy), SelectOptionsModule (copy), SelectItemDataModule (copy), FFlagAXAddPlusUpsellToBulkPurchaseModule (copy), ReactModule (copy), RobloxSubscriptionSignals (copy), SignalsReactModule (copy), MarketplaceService (copy), BulkPurchaseEndedModule (copy), BulkPurchaseDisablePurchaseModule (copy), IsErrorReasonContainsEconomicRestrictionsFunction (copy), HandleEconomicRestrictionErrorModule (copy), GetItemResultsFromResponseModule (copy), GetCommonItemStatusModule (copy), FFlagAXMoreBulkPurchaseCountersModule (copy), ReportBulkPurchaseRequestCountersModule (copy), BulkPurchaseCountersEnumModule (copy), BulkPurchaseSucceededModule (copy), BulkPurchasePromptStateEnumModule (copy), ItemStatusToErrorCodeMapModule (copy), BulkPurchaseFailedModule (copy), ErrorCodeEnumModule (copy), GetPaymentPlatformModule (copy), PaymentPlatformEnumModule (copy), SharedFlagsModule (copy), Parent (copy), WebViewUtilsModule (copy), GetRobuxStoreUrlModule (copy), UseAppPolicyFunction (copy), GetRobloxSubscriptionProductsFunction (copy), MutedErrorFunction (copy), FIntBlackbirdUpsellMinPriceForDiscountInclusive (copy), FIntBlackbirdUpsellMaxPriceForDiscountInclusive (copy), RobloxSubscriptionPurchaseAppModule (copy), RobloxSubscriptionFlowCompleteReason (copy), SurfaceName (copy), SurfaceContext (copy), PurchasePromptModule (copy), FFlagAXAddOffersToBulkPurchaseModule (copy), FFlagFixVP8143Module (copy), RunService (copy), GetGuiObjectIsObscuredModule (copy), StarterGui (copy), FFlagBulkPurchaseTestPurchaseHintModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSelectorResult = UseSelectorFunction(SelectBulkPurchaseRequestStateModule)
 	local UseSelectorResult1 = UseSelectorFunction(SelectPurchaseResultsModule)
@@ -117,21 +114,27 @@ return function()
 					ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchaseFailedCounter)
 				end
 				UseDispatchResult(BulkPurchaseFailedModule(ItemStatusToErrorCodeMapModule[CommonItemStatusModule]))
+				
+				return
 			else
 				if FFlagAXMoreBulkPurchaseCountersModule then
 					ReportBulkPurchaseRequestCountersModule(BulkPurchaseCountersEnumModule.BulkPurchasePartialSuccessCounter)
 				end
 				UseDispatchResult(BulkPurchaseSucceededModule(BulkPurchasePromptStateEnumModule.PartialSuccess, ItemResultsFromResponseModule))
+				
+				return
 			end
 		elseif string.find(Result, "403") then
 			UseDispatchResult(BulkPurchaseFailedModule(ErrorCodeEnumModule.TwoStepVerificationRequired))
+			
+			return
 		else
 			UseDispatchResult(BulkPurchaseFailedModule(ErrorCodeEnumModule.Generic))
 		end
 	end
 	
 	local function v58()
-		-- upvalues: GetPaymentPlatformModule (upval), PaymentPlatformEnumModule (upval), SharedFlagsModule (upval), Parent (upval), WebViewUtilsModule (upval), GetRobuxStoreUrlModule (upval), UseDispatchResult (copy), BulkPurchaseEndedModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval), isInExperienceBuyRobuxRoutingEnabled (upval)
+		-- upvalues: GetPaymentPlatformModule (upval), PaymentPlatformEnumModule (upval), SharedFlagsModule (upval), Parent (upval), WebViewUtilsModule (upval), GetRobuxStoreUrlModule (upval), UseDispatchResult (copy), BulkPurchaseEndedModule (upval), BulkPurchaseFailedModule (upval), ErrorCodeEnumModule (upval)
 		local PaymentPlatformModule = GetPaymentPlatformModule()
 		
 		if PaymentPlatformModule ~= PaymentPlatformEnumModule.Desktop and PaymentPlatformModule ~= PaymentPlatformEnumModule.Mobile then
@@ -139,7 +142,7 @@ return function()
 			
 			return
 		end
-		if isInExperienceBuyRobuxRoutingEnabled() then
+		if SharedFlagsModule.FFlagEnableBuyRobuxNewRouting and SharedFlagsModule.FFlagEnableBuyRobuxNewRoutingInExperience then
 			require(Parent.BuyRobuxInExperience).openBuyRobux({}, function(p1)
 				-- upvalues: WebViewUtilsModule (upval)
 				WebViewUtilsModule.openWebViewSession(p1, "")
@@ -176,8 +179,8 @@ return function()
 			if UseAppPolicyResult then
 				return false
 			end
-			for _, Item in UseSelectorResult.items do
-				if FIntBlackbirdUpsellMinPriceForDiscountInclusive <= Item.cost and Item.cost <= FIntBlackbirdUpsellMaxPriceForDiscountInclusive then
+			for _, item in UseSelectorResult.items do
+				if FIntBlackbirdUpsellMinPriceForDiscountInclusive <= item.cost and item.cost <= FIntBlackbirdUpsellMaxPriceForDiscountInclusive then
 					return true
 				end
 			end
@@ -245,9 +248,8 @@ return function()
 			local HeartbeatConnection = RunService.Heartbeat:Connect(function()
 				-- upvalues: UseRefResult (upval), GetGuiObjectIsObscuredModule (upval), StarterGui (upval), UseStateResult2 (upval)
 				if UseRefResult.current and typeof(UseRefResult.current) == "Instance" and UseRefResult.current:IsA("GuiObject") then
-					local GuiObjectIsObscuredModule = GetGuiObjectIsObscuredModule(UseRefResult.current)
 					local DevConsoleVisibleCore = StarterGui:GetCore("DevConsoleVisible")
-					UseStateResult2(GuiObjectIsObscuredModule or DevConsoleVisibleCore)
+					UseStateResult2(GetGuiObjectIsObscuredModule(UseRefResult.current) or DevConsoleVisibleCore)
 				end
 			end)
 			

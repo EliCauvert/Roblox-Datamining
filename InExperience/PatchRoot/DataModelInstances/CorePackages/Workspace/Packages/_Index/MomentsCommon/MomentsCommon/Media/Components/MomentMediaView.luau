@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -47,11 +44,7 @@ return function(Frame)
 				-- upvalues: Callback (upval), UseMomentMediaControllerModuleResult (upval), GetSmartFillScaleTypeModule (upval), UseMemoResult1 (upval)
 				local CallbackResult = Callback(p1)
 				
-				if UseMomentMediaControllerModuleResult == nil then
-					return CallbackResult
-				else
-					return GetSmartFillScaleTypeModule(CallbackResult, UseMemoResult1.get(p1), UseMomentMediaControllerModuleResult.getState(p1).resolution)
-				end
+				return if UseMomentMediaControllerModuleResult == nil then CallbackResult else GetSmartFillScaleTypeModule(CallbackResult, UseMemoResult1.get(p1), UseMomentMediaControllerModuleResult.getState(p1).resolution)
 			end)
 		end, {
 			Callback,
@@ -91,11 +84,7 @@ return function(Frame)
 		-- upvalues: SignalsModule (upval), UseMomentMediaControllerModuleResult (copy), Frozen (upval)
 		return SignalsModule.createComputed(function(p1)
 			-- upvalues: UseMomentMediaControllerModuleResult (upval), Frozen (upval)
-			if UseMomentMediaControllerModuleResult == nil then
-				return Frozen
-			else
-				return UseMomentMediaControllerModuleResult.getVisualLayers(p1)
-			end
+			return if UseMomentMediaControllerModuleResult == nil then Frozen else UseMomentMediaControllerModuleResult.getVisualLayers(p1)
 		end)
 	end, { UseMomentMediaControllerModuleResult })))
 	local IsNotReady: boolean = Frame.showLoadingSkeleton == true and UseSignalStateResult ~= "Ready"
@@ -104,14 +93,14 @@ return function(Frame)
 		local Elements = {}
 		
 		if UseMomentMediaControllerModuleResult ~= nil then
-			for _, Value in UseSignalStateResult1 do
-				local Id: string = Value.id
+			for _, value in UseSignalStateResult1 do
+				local Id: string = value.id
 				Elements[`layer_{Id}`] = ReactModule.createElement(View, {
 					tag = "size-full",
 					Visible = if string.sub(Id, 1, 5) == "text:" then UseSignalBindingResult1 else nil,
-					ZIndex = Value.zIndex + 2
+					ZIndex = value.zIndex + 2
 				}, {
-					Surface = Value.render({
+					Surface = value.render({
 						getItemSize = UseMemoResult1.get,
 						getPlaybackPosition = UseMomentMediaControllerModuleResult.getPosition,
 						getResolution = function(p1)

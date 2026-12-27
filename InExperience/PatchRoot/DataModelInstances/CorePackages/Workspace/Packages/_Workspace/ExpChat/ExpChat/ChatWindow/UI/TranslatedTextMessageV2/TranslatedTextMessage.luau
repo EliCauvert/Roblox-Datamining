@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.8ms ]]
-
-local ExpChat = script:FindFirstAncestor("ExpChat")
+﻿local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ExpChatSharedModule = require(Parent.ExpChatShared)
 local FoundationModule = require(Parent.Foundation)
@@ -40,11 +37,11 @@ local Helpers = ExpChat.ChatWindow.Helpers
 local DuplicateInvisibleTextModule = require(Helpers.duplicateInvisibleText)
 local MergeBindableScalarModule = require(Helpers.mergeBindableScalar)
 
-local function calculateTransparency(Transparency: number, Alpha): number --[[ Line: 55 | Recovered 2 calls inlined by the compiler ]]
-	return Transparency + Alpha * (1 - Transparency)
+local function _(p1: number, p2): number
+	return p1 + p2 * (1 - p1)
 end
 
-local function appendVerifiedBadge(Text: string): string
+local _ = function(Text: string): string
 	-- upvalues: ConfigModule (copy)
 	return string.gsub(Text, ":(%S-)$", ConfigModule.VERIFIED_EMOJI .. ":%1")
 end
@@ -53,7 +50,7 @@ local function trim(p1)
 	return if p1:match("^()%s*$") then "" else p1:match("^%s*(.*%S)")
 end
 
-local function getPropertyFromObjBinding(p1, p2)
+local _ = function(p1, p2)
 	return p1:map(function(p3)
 		-- upvalues: p2 (copy)
 		return if p3 then p3[p2] else nil
@@ -61,16 +58,11 @@ local function getPropertyFromObjBinding(p1, p2)
 end
 
 local function appendTrustedIndicator(Text: string, TrustedLabelText, p1, TextSize: number, UseTokensResult): string
-	-- upvalues: calculateTransparency (copy)
 	local Transparency: number = UseTokensResult.Color.Shift.Shift_300.Transparency
 	local Transparency1: number = UseTokensResult.Color.Content.Emphasis.Transparency
-	local MarkName: string = `{`{`{`{`<mark color='#{UseTokensResult.Color.Shift.Shift_300.Color3:ToHex()}' transparency='{calculateTransparency(Transparency, p7)}'>`}<font transparency='1' weight='{600}' size='{TextSize - 4}'><stroke transparency='1'>_`}<font color='#{UseTokensResult.Color.Content.Emphasis.Color3:ToHex()}' transparency='{calculateTransparency(Transparency1, p7)}'>{TrustedLabelText}</font>`}_</stroke></font>`}</mark>`
+	local MarkName: string = `{`{`{`{`<mark color='#{UseTokensResult.Color.Shift.Shift_300.Color3:ToHex()}' transparency='{Transparency + p7 * (1 - Transparency)}'>`}<font transparency='1' weight='{600}' size='{TextSize - 4}'><stroke transparency='1'>_`}<font color='#{UseTokensResult.Color.Content.Emphasis.Color3:ToHex()}' transparency='{Transparency1 + p7 * (1 - Transparency1)}'>{TrustedLabelText}</font>`}_</stroke></font>`}</mark>`
 	
-	if string.find(Text, ":([%S:]-)$") then
-		return string.gsub(Text, ":([%S:]-)$", ` {MarkName} :%1`)
-	else
-		return `{Text} {MarkName}`
-	end
+	return if string.find(Text, ":([%S:]-)$") then string.gsub(Text, ":([%S:]-)$", ` {MarkName} :%1`) else `{Text} {MarkName}`
 end
 
 return ReactModule.memo(function(p1)
@@ -114,10 +106,9 @@ return ReactModule.memo(function(p1)
 			local RewriteDropdownStoreModule = GetRewriteDropdownStoreModule(false)
 			
 			if FFlagExpChatRewriteToggleAnalyticsModule then
-				local IsOpenMessageIdMatch = RewriteDropdownStoreModule.getOpenMessageId(false) == Current.messageId
 				ExpChatSharedModule.Analytics:TelemetryLogEvent(ExpChatSharedModule.Analytics.RewriteDropdownToggledConfig, {
 					messageId = Current.messageId,
-					isDropdownOpen = tostring(IsOpenMessageIdMatch),
+					isDropdownOpen = tostring(RewriteDropdownStoreModule.getOpenMessageId(false) == Current.messageId),
 					showOriginalText = tostring(Current.wasRewritten and (Current.originalText ~= nil and Current.originalText ~= ""))
 				}, ExpChatSharedModule.Analytics.DefaultStandardizedFields)
 			end
@@ -219,16 +210,16 @@ return ReactModule.memo(function(p1)
 		end
 		return Entry4
 	end)
-	local MapResult4 = MapResult2:map(function(A: number): UDim2
-		return UDim2.new(0, A - 2, 0, A - 2)
+	local MapResult4 = MapResult2:map(function(p2: number): UDim2
+		return UDim2.new(0, p2 - 2, 0, p2 - 2)
 	end)
 	local MapResult5 = p1.originalPrefixText:map(function(Text: string): boolean
 		return string.len(Text) > 0
 	end)
-	local Str = "UIGradient"
+	local v5 = "UIGradient"
 	local MapResult6 = p1.prefixTextProperties:map(function(p2)
-		-- upvalues: Str (copy)
-		return if p2 then p2[Str] else nil
+		-- upvalues: v5 (copy)
+		return if p2 then p2[v5] else nil
 	end)
 	local MapResult7 = if IsChatWindowEnlargeEnabledModule() and p1.effects ~= nil then ReactModule.joinBindings({ p1.effects, p1.prefixTextProperties }):map(function(Entry): UDim2
 		-- upvalues: GetChatWindowPrefixOffsetModule (upval)
@@ -272,16 +263,69 @@ return ReactModule.memo(function(p1)
 		-- upvalues: MessageEffectModule (upval), FIntExpChatMessageEffectChatWindowEnlargePaddingPixelsModule (upval)
 		return UDim.new(0, if List and table.find(List, MessageEffectModule.ChatWindowEnlarge) then FIntExpChatMessageEffectChatWindowEnlargePaddingPixelsModule else 0)
 	end) else nil
-	local CreateElementFunction7 = ReactModule.createElement
-	local Str1 = "Frame"
-	local Properties = {
+	local v6 = "FontFace"
+	local MapResult12 = p1.prefixTextProperties:map(function(p2)
+		-- upvalues: v6 (copy)
+		return if p2 then p2[v6] else nil
+	end)
+	local v7 = "TextColor3"
+	local MapResult13 = p1.prefixTextProperties:map(function(p2)
+		-- upvalues: v7 (copy)
+		return if p2 then p2[v7] else nil
+	end)
+	local v8 = "TextSize"
+	local MapResult14 = p1.prefixTextProperties:map(function(p2)
+		-- upvalues: v8 (copy)
+		return if p2 then p2[v8] else nil
+	end)
+	local v9 = "TextStrokeColor3"
+	local v10 = "TextStrokeTransparency"
+	local v11 = "Enabled"
+	local MapResult15 = MapResult6:map(function(p2)
+		-- upvalues: v11 (copy)
+		return if p2 then p2[v11] else nil
+	end)
+	local v12 = "Color"
+	local MapResult16 = MapResult6:map(function(p2)
+		-- upvalues: v12 (copy)
+		return if p2 then p2[v12] else nil
+	end)
+	local v13 = "Offset"
+	local MapResult17 = MapResult6:map(function(p2)
+		-- upvalues: v13 (copy)
+		return if p2 then p2[v13] else nil
+	end)
+	local v14 = "Rotation"
+	local MapResult18 = MapResult6:map(function(p2)
+		-- upvalues: v14 (copy)
+		return if p2 then p2[v14] else nil
+	end)
+	local v15 = "Transparency"
+	local v16 = "FontFace"
+	local MapResult19 = p1.bodyTextProperties:map(function(p2)
+		-- upvalues: v16 (copy)
+		return if p2 then p2[v16] else nil
+	end)
+	local v17 = "TextColor3"
+	local MapResult20 = p1.bodyTextProperties:map(function(p2)
+		-- upvalues: v17 (copy)
+		return if p2 then p2[v17] else nil
+	end)
+	local v18 = "TextStrokeColor3"
+	local v19 = "TextStrokeTransparency"
+	local v20 = "FontFace"
+	local MapResult21 = p1.prefixTextProperties:map(function(p2)
+		-- upvalues: v20 (copy)
+		return if p2 then p2[v20] else nil
+	end)
+	local v21 = "TextSize"
+	local Frame = ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		AutomaticSize = Enum.AutomaticSize.XY,
 		Size = UDim2.new(1, 0, 0, 0),
 		LayoutOrder = p1.layoutOrder,
 		Visible = p1.visible
-	}
-	local Data = {
+	}, {
 		UIPadding = ReactModule.createElement("UIPadding", {
 			PaddingRight = p1.arButtonPadding,
 			PaddingTop = MapResult11,
@@ -290,198 +334,132 @@ return ReactModule.memo(function(p1)
 		ColumnLayout = if FFlagEnableInExpChatRewriteModule and not FFlagExpChatRewriteInlineModule then ReactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			SortOrder = Enum.SortOrder.LayoutOrder
-		}) else nil
-	}
-	local CreateElementFunction1 = ReactModule.createElement
-	local CreateElementFunction3 = ReactModule.createElement
-	local Str2 = "FontFace"
-	local MapResult12 = p1.prefixTextProperties:map(function(p2)
-		-- upvalues: Str2 (copy)
-		return if p2 then p2[Str2] else nil
-	end)
-	local Str3 = "TextColor3"
-	local MapResult13 = p1.prefixTextProperties:map(function(p2)
-		-- upvalues: Str3 (copy)
-		return if p2 then p2[Str3] else nil
-	end)
-	local Str4 = "TextSize"
-	local MapResult14 = p1.prefixTextProperties:map(function(p2)
-		-- upvalues: Str4 (copy)
-		return if p2 then p2[Str4] else nil
-	end)
-	local Str5 = "TextStrokeColor3"
-	local Str6 = "TextStrokeTransparency"
-	local Data1 = {
-		BackgroundTransparency = 1,
-		RichText = true,
-		TextWrapped = true,
-		AutomaticSize = Enum.AutomaticSize.XY,
-		FontFace = MapResult12,
-		LineHeight = MapResult8,
-		Position = MapResult7,
-		Text = MapResult,
-		TextColor3 = MapResult13,
-		TextSize = MapResult14,
-		TextStrokeColor3 = p1.prefixTextProperties:map(function(p2)
-			-- upvalues: Str5 (copy)
-			return if p2 then p2[Str5] else nil
-		end),
-		TextStrokeTransparency = MergeBindableScalarModule(p1.prefixTextProperties:map(function(p2)
-			-- upvalues: Str6 (copy)
-			return if p2 then p2[Str6] else nil
-		end), p1.textTransparency),
-		TextTransparency = MergeBindableScalarModule(0, p1.textTransparency),
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Top,
-		Visible = MapResult5
-	}
-	local CreateElementFunction5 = ReactModule.createElement
-	local Str7 = "Enabled"
-	local MapResult15 = MapResult6:map(function(p2)
-		-- upvalues: Str7 (copy)
-		return if p2 then p2[Str7] else nil
-	end)
-	local Str8 = "Color"
-	local MapResult151 = MapResult6:map(function(p2)
-		-- upvalues: Str8 (copy)
-		return if p2 then p2[Str8] else nil
-	end)
-	local Str9 = "Offset"
-	local MapResult16 = MapResult6:map(function(p2)
-		-- upvalues: Str9 (copy)
-		return if p2 then p2[Str9] else nil
-	end)
-	local Str10 = "Rotation"
-	local MapResult17 = MapResult6:map(function(p2)
-		-- upvalues: Str10 (copy)
-		return if p2 then p2[Str10] else nil
-	end)
-	local Str11 = "Transparency"
-	local CreateElementFunction6 = ReactModule.createElement
-	local Str12 = "FontFace"
-	local MapResult18 = p1.bodyTextProperties:map(function(p2)
-		-- upvalues: Str12 (copy)
-		return if p2 then p2[Str12] else nil
-	end)
-	local Str13 = "TextColor3"
-	local MapResult19 = p1.bodyTextProperties:map(function(p2)
-		-- upvalues: Str13 (copy)
-		return if p2 then p2[Str13] else nil
-	end)
-	local Str14 = "TextStrokeColor3"
-	local Str15 = "TextStrokeTransparency"
-	local Map = {
-		AutomaticSize = Enum.AutomaticSize.XY,
-		BackgroundTransparency = 1,
-		FontFace = MapResult18,
-		LineHeight = MapResult8,
-		RichText = true,
-		Size = UDim2.new(1, 0, 0, 0),
-		Text = MapResult3,
-		TextColor3 = MapResult19,
-		TextSize = MapResult2,
-		TextStrokeColor3 = p1.bodyTextProperties:map(function(p2)
-			-- upvalues: Str14 (copy)
-			return if p2 then p2[Str14] else nil
-		end),
-		TextStrokeTransparency = MergeBindableScalarModule(p1.bodyTextProperties:map(function(p2)
-			-- upvalues: Str15 (copy)
-			return if p2 then p2[Str15] else nil
-		end), p1.textTransparency),
-		TextTransparency = MergeBindableScalarModule(0, p1.textTransparency),
-		TextWrapped = true,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Top,
-		[ReactModule.Change.Text] = UseResult,
-		[ReactModule.Event.Activated] = if FFlagExpChatRewriteInlineModule and FFlagEnableInExpChatRewriteModule then UseResult3 else nil,
-		Interactable = if FFlagExpChatRewriteInlineModule and FFlagEnableInExpChatRewriteModule then MapResult10 else nil
-	}
-	local CreateElementFunction = ReactModule.createElement
-	local CreateElementFunction4 = ReactModule.createElement
-	local CreateElementFunction2 = ReactModule.createElement
-	local Str16 = "FontFace"
-	local MapResult20 = p1.prefixTextProperties:map(function(p2)
-		-- upvalues: Str16 (copy)
-		return if p2 then p2[Str16] else nil
-	end)
-	local Str17 = "TextSize"
-	Data.TextMessage = CreateElementFunction1("Frame", {
-		BackgroundTransparency = 1,
-		AutomaticSize = Enum.AutomaticSize.XY,
-		Size = UDim2.new(1, 0, 0, 0),
-		LayoutOrder = if FFlagEnableInExpChatRewriteModule then 1 else nil
-	}, {
-		PrefixText = CreateElementFunction3("TextLabel", Data1, {
-			UIGradient = CreateElementFunction5("UIGradient", {
-				Enabled = MapResult15,
-				Color = MapResult151,
-				Offset = MapResult16,
-				Rotation = MapResult17,
-				Transparency = MapResult6:map(function(p2)
-					-- upvalues: Str11 (copy)
-					return if p2 then p2[Str11] else nil
-				end)
-			})
-		}),
-		BodyText = CreateElementFunction6(if FFlagExpChatRewriteInlineModule and FFlagEnableInExpChatRewriteModule then "TextButton" else "TextLabel", Map),
-		TextMessageButton = CreateElementFunction("Frame", {
+		}) else nil,
+		TextMessage = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.XY,
-			Position = MapResult7,
 			Size = UDim2.new(1, 0, 0, 0),
-			Visible = MapResult5
+			LayoutOrder = if FFlagEnableInExpChatRewriteModule then 1 else nil
 		}, {
-			Layout = CreateElementFunction4("UIListLayout", {
-				FillDirection = Enum.FillDirection.Horizontal,
-				SortOrder = Enum.SortOrder.LayoutOrder,
-				Padding = UDim.new(0, 4)
+			PrefixText = ReactModule.createElement("TextLabel", {
+				BackgroundTransparency = 1,
+				RichText = true,
+				TextWrapped = true,
+				AutomaticSize = Enum.AutomaticSize.XY,
+				FontFace = MapResult12,
+				LineHeight = MapResult8,
+				Position = MapResult7,
+				Text = MapResult,
+				TextColor3 = MapResult13,
+				TextSize = MapResult14,
+				TextStrokeColor3 = p1.prefixTextProperties:map(function(p2)
+					-- upvalues: v9 (copy)
+					return if p2 then p2[v9] else nil
+				end),
+				TextStrokeTransparency = MergeBindableScalarModule(p1.prefixTextProperties:map(function(p2)
+					-- upvalues: v10 (copy)
+					return if p2 then p2[v10] else nil
+				end), p1.textTransparency),
+				TextTransparency = MergeBindableScalarModule(0, p1.textTransparency),
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextYAlignment = Enum.TextYAlignment.Top,
+				Visible = MapResult5
+			}, {
+				UIGradient = ReactModule.createElement("UIGradient", {
+					Enabled = MapResult15,
+					Color = MapResult16,
+					Offset = MapResult17,
+					Rotation = MapResult18,
+					Transparency = MapResult6:map(function(p2)
+						-- upvalues: v15 (copy)
+						return if p2 then p2[v15] else nil
+					end)
+				})
 			}),
-			TextButton = CreateElementFunction2("TextButton", {
+			BodyText = ReactModule.createElement(if FFlagExpChatRewriteInlineModule and FFlagEnableInExpChatRewriteModule then "TextButton" else "TextLabel", {
 				AutomaticSize = Enum.AutomaticSize.XY,
 				BackgroundTransparency = 1,
-				FontFace = MapResult20,
+				FontFace = MapResult19,
 				LineHeight = MapResult8,
 				RichText = true,
-				SelectionImageObject = UseCursorResult,
-				Size = UDim2.new(0, 0, 0, 0),
-				Text = MapResult1,
-				TextSize = p1.prefixTextProperties:map(function(p2)
-					-- upvalues: Str17 (copy)
-					return if p2 then p2[Str17] else nil
+				Size = UDim2.new(1, 0, 0, 0),
+				Text = MapResult3,
+				TextColor3 = MapResult20,
+				TextSize = MapResult2,
+				TextStrokeColor3 = p1.bodyTextProperties:map(function(p2)
+					-- upvalues: v18 (copy)
+					return if p2 then p2[v18] else nil
 				end),
-				TextStrokeTransparency = 1,
-				TextTransparency = 1,
+				TextStrokeTransparency = MergeBindableScalarModule(p1.bodyTextProperties:map(function(p2)
+					-- upvalues: v19 (copy)
+					return if p2 then p2[v19] else nil
+				end), p1.textTransparency),
+				TextTransparency = MergeBindableScalarModule(0, p1.textTransparency),
 				TextWrapped = true,
 				TextXAlignment = Enum.TextXAlignment.Left,
 				TextYAlignment = Enum.TextYAlignment.Top,
-				LayoutOrder = 1,
-				[ReactModule.Event.Activated] = UseResult1
+				[ReactModule.Change.Text] = UseResult,
+				[ReactModule.Event.Activated] = if FFlagExpChatRewriteInlineModule and FFlagEnableInExpChatRewriteModule then UseResult3 else nil,
+				Interactable = if FFlagExpChatRewriteInlineModule and FFlagEnableInExpChatRewriteModule then MapResult10 else nil
 			}),
-			TranslationButton = ReactModule.createElement("ImageButton", {
+			TextMessageButton = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
-				HoverImage = "rbxasset://textures/translateIconDark.png",
-				Image = "rbxasset://textures/translateIcon.png",
-				ImageTransparency = MergeBindableScalarModule(0, p1.textTransparency),
-				LayoutOrder = 2,
-				PressedImage = "rbxasset://textures/translateIconDark.png",
-				SelectionImageObject = UseCursorResult,
-				Size = MapResult4,
-				Visible = p1.shouldShowTranslationToggle,
-				[ReactModule.Event.Activated] = UseResult2
+				AutomaticSize = Enum.AutomaticSize.XY,
+				Position = MapResult7,
+				Size = UDim2.new(1, 0, 0, 0),
+				Visible = MapResult5
+			}, {
+				Layout = ReactModule.createElement("UIListLayout", {
+					FillDirection = Enum.FillDirection.Horizontal,
+					SortOrder = Enum.SortOrder.LayoutOrder,
+					Padding = UDim.new(0, 4)
+				}),
+				TextButton = ReactModule.createElement("TextButton", {
+					AutomaticSize = Enum.AutomaticSize.XY,
+					BackgroundTransparency = 1,
+					FontFace = MapResult21,
+					LineHeight = MapResult8,
+					RichText = true,
+					SelectionImageObject = UseCursorResult,
+					Size = UDim2.new(0, 0, 0, 0),
+					Text = MapResult1,
+					TextSize = p1.prefixTextProperties:map(function(p2)
+						-- upvalues: v21 (copy)
+						return if p2 then p2[v21] else nil
+					end),
+					TextStrokeTransparency = 1,
+					TextTransparency = 1,
+					TextWrapped = true,
+					TextXAlignment = Enum.TextXAlignment.Left,
+					TextYAlignment = Enum.TextYAlignment.Top,
+					LayoutOrder = 1,
+					[ReactModule.Event.Activated] = UseResult1
+				}),
+				TranslationButton = ReactModule.createElement("ImageButton", {
+					BackgroundTransparency = 1,
+					HoverImage = "rbxasset://textures/translateIconDark.png",
+					Image = "rbxasset://textures/translateIcon.png",
+					ImageTransparency = MergeBindableScalarModule(0, p1.textTransparency),
+					LayoutOrder = 2,
+					PressedImage = "rbxasset://textures/translateIconDark.png",
+					SelectionImageObject = UseCursorResult,
+					Size = MapResult4,
+					Visible = p1.shouldShowTranslationToggle,
+					[ReactModule.Event.Activated] = UseResult2
+				})
 			})
-		})
+		}),
+		RewriteToggle = if FFlagEnableInExpChatRewriteModule and not FFlagExpChatRewriteInlineModule then ReactModule.createElement(RewriteToggleModule, {
+			LayoutOrder = 2,
+			isRewriteMenuOpen = p1.isRewriteWindowOpen,
+			textTransparency = p1.textTransparency,
+			onActivated = UseResult3,
+			Visible = MapResult9
+		}) else nil
 	})
-	Data.RewriteToggle = if FFlagEnableInExpChatRewriteModule and not FFlagExpChatRewriteInlineModule then ReactModule.createElement(RewriteToggleModule, {
-		LayoutOrder = 2,
-		isRewriteMenuOpen = p1.isRewriteWindowOpen,
-		textTransparency = p1.textTransparency,
-		onActivated = UseResult3,
-		Visible = MapResult9
-	}) else nil
-	local Element = CreateElementFunction7(Str1, Properties, Data)
 	
 	if FFlagDebugMessageProfilingModule then
 		debug.profileend()
 	end
-	return Element
+	return Frame
 end)

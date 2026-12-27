@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.6ms ]]
-
-local Module = {}
+﻿local SpeakerModule = {}
 local RunService = game:GetService("RunService")
 local ChatSettingsModule = require(game:GetService("Chat"):WaitForChild("ClientChatModules"):WaitForChild("ChatSettings"))
 local _ = script.Parent
@@ -15,17 +12,17 @@ local Success1, Result2 = pcall(function()
 end)
 local _ = Success1 and Result2
 
-local function ShallowCopy(List)
-	local T = {}
+local function _(List)
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		T[i] = Value
+	for i, value in pairs(List) do
+		t[i] = value
 	end
-	return T
+	return t
 end
 
-local T = {}
-local Set = {
+local t = {}
+local config = {
 	eDestroyed = true,
 	eSaidMessage = true,
 	eReceivedMessage = true,
@@ -40,7 +37,7 @@ local Set = {
 	eMainChannelSet = true,
 	eChannelNameColorUpdated = true
 }
-local Config = {
+local config1 = {
 	Destroyed = "eDestroyed",
 	SaidMessage = "eSaidMessage",
 	ReceivedMessage = "eReceivedMessage",
@@ -57,31 +54,31 @@ local Config = {
 	ChannelNameColorUpdated = "eChannelNameColorUpdated"
 }
 
-function T.__index(p1, p2)
-	-- upvalues: T (copy), Set (copy), Config (copy)
-	local RawValue = rawget(T, p2)
+function t.__index(p1, p2)
+	-- upvalues: t (copy), config (copy), config1 (copy)
+	local RawValue = rawget(t, p2)
 	
 	if RawValue then
 		return RawValue
 	end
-	if Set[p2] and not rawget(p1, p2) then
+	if config[p2] and not rawget(p1, p2) then
 		rawset(p1, p2, Instance.new("BindableEvent"))
 	end
-	local Setting = Config[p2]
+	local Entry = config1[p2]
 	
-	if Setting and not rawget(p1, p2) then
-		local RawValue1 = rawget(p1, Setting)
+	if Entry and not rawget(p1, p2) then
+		local RawValue1 = rawget(p1, Entry)
 		
 		if not RawValue1 then
 			RawValue1 = Instance.new("BindableEvent")
-			rawset(p1, Setting, RawValue1)
+			rawset(p1, Entry, RawValue1)
 		end
 		rawset(p1, p2, RawValue1.Event)
 	end
 	return (rawget(p1, p2))
 end
 
-function T.LazyFire(p1, p2, ...)
+function t.LazyFire(p1, p2, ...)
 	local RawValue = rawget(p1, p2)
 	
 	if RawValue then
@@ -89,7 +86,7 @@ function T.LazyFire(p1, p2, ...)
 	end
 end
 
-function T.SayMessage(p1, p2, Text: string, p3)
+function t.SayMessage(p1, p2, Text: string, p3)
 	if p1.ChatService:InternalDoProcessCommands(p1.Name, p2, Text) then return end
 	if not Text then return end
 	local Channel = p1.Channels[Text:lower()]
@@ -106,7 +103,7 @@ function T.SayMessage(p1, p2, Text: string, p3)
 	return InternalPostMessageResult
 end
 
-function T.JoinChannel(p1, Text: string)
+function t.JoinChannel(p1, Text: string)
 	if p1.Channels[Text:lower()] then
 		warn("Speaker is already in channel \"" .. Text .. "\"")
 		
@@ -129,7 +126,7 @@ function T.JoinChannel(p1, Text: string)
 	end
 end
 
-function T.LeaveChannel(p1, Text: string)
+function t.LeaveChannel(p1, Text: string)
 	if not p1.Channels[Text:lower()] then
 		warn("Speaker is not in channel \"" .. Text .. "\"")
 		
@@ -152,20 +149,20 @@ function T.LeaveChannel(p1, Text: string)
 	end
 end
 
-function T.IsInChannel(p1, Text: string): boolean
+function t.IsInChannel(p1, Text: string): boolean
 	return p1.Channels[Text:lower()] ~= nil
 end
 
-function T.GetChannelList(p1)
-	local Names = {}
+function t.GetChannelList(p1)
+	local List = {}
 	
-	for _, Channel in pairs(p1.Channels) do
-		table.insert(Names, Channel.Name)
+	for _, channel in pairs(p1.Channels) do
+		table.insert(List, channel.Name)
 	end
-	return Names
+	return List
 end
 
-function T.SendMessage(p2, p3, Text: string, p4, p5)
+function t.SendMessage(p2, p3, Text: string, p4, p5)
 	-- upvalues: RunService (copy)
 	local Channel = p2.Channels[Text:lower()]
 	
@@ -179,7 +176,7 @@ function T.SendMessage(p2, p3, Text: string, p4, p5)
 	end
 end
 
-function T.SendSystemMessage(p2, p3, Text: string, p4)
+function t.SendSystemMessage(p2, p3, Text: string, p4)
 	-- upvalues: RunService (copy)
 	local Channel = p2.Channels[Text:lower()]
 	
@@ -193,11 +190,11 @@ function T.SendSystemMessage(p2, p3, Text: string, p4)
 	end
 end
 
-function T.GetPlayer(p2)
+function t.GetPlayer(p2)
 	return p2.PlayerObj
 end
 
-function T.GetNameForDisplay(p2)
+function t.GetNameForDisplay(p2)
 	-- upvalues: ChatSettingsModule (copy)
 	if ChatSettingsModule.PlayerDisplayNamesEnabled then
 		local Player = p2:GetPlayer()
@@ -208,16 +205,16 @@ function T.GetNameForDisplay(p2)
 	end
 end
 
-function T.SetExtraData(p2, p3, p4)
+function t.SetExtraData(p2, p3, p4)
 	p2.ExtraData[p3] = p4
 	p2:LazyFire("eExtraDataUpdated", p3, p4)
 end
 
-function T.GetExtraData(p2, p3)
+function t.GetExtraData(p2, p3)
 	return p2.ExtraData[p3]
 end
 
-function T.SetMainChannel(p2, p3)
+function t.SetMainChannel(p2, p3)
 	local Success, Result = pcall(function()
 		-- upvalues: p2 (copy), p3 (copy)
 		p2:LazyFire("eMainChannelSet", p3)
@@ -232,21 +229,21 @@ function T.SetMainChannel(p2, p3)
 	end
 end
 
-function T.AddMutedSpeaker(p2, Text: string)
+function t.AddMutedSpeaker(p2, Text: string)
 	p2.MutedSpeakers[Text:lower()] = true
 end
 
-function T.RemoveMutedSpeaker(p2, Text: string)
+function t.RemoveMutedSpeaker(p2, Text: string)
 	p2.MutedSpeakers[Text:lower()] = false
 end
 
-function T.IsSpeakerMuted(p2, Text: string)
+function t.IsSpeakerMuted(p2, Text: string)
 	return p2.MutedSpeakers[Text:lower()]
 end
 
-function T.InternalDestroy(p2)
-	for _, Channel in pairs(p2.Channels) do
-		Channel:InternalRemoveSpeaker(p2)
+function t.InternalDestroy(p2)
+	for _, channel in pairs(p2.Channels) do
+		channel:InternalRemoveSpeaker(p2)
 	end
 	p2.eDestroyed:Fire()
 	p2.EventFolder = nil
@@ -265,15 +262,15 @@ function T.InternalDestroy(p2)
 	p2.eChannelNameColorUpdated:Destroy()
 end
 
-function T.InternalAssignPlayerObject(p3, PlayerObj)
+function t.InternalAssignPlayerObject(p3, PlayerObj)
 	p3.PlayerObj = PlayerObj
 end
 
-function T.InternalAssignEventFolder(p3, EventFolder)
+function t.InternalAssignEventFolder(p3, EventFolder)
 	p3.EventFolder = EventFolder
 end
 
-function T.InternalSendMessage(p3, p4, p5)
+function t.InternalSendMessage(p3, p4, p5)
 	local Success, Result = pcall(function()
 		-- upvalues: p3 (copy), p4 (copy), p5 (copy)
 		p3:LazyFire("eReceivedUnfilteredMessage", p4, p5)
@@ -288,7 +285,7 @@ function T.InternalSendMessage(p3, p4, p5)
 	end
 end
 
-function T.InternalSendFilteredMessage(p3, p4, p5)
+function t.InternalSendFilteredMessage(p3, p4, p5)
 	local Success, Result = pcall(function()
 		-- upvalues: p3 (copy), p4 (copy), p5 (copy)
 		p3:LazyFire("eReceivedMessage", p4, p5)
@@ -304,92 +301,98 @@ function T.InternalSendFilteredMessage(p3, p4, p5)
 	end
 end
 
-function T.InternalSendFilteredMessageWithTranslatedFilterResult(p3, List, p4, TextFilterTranslatedResult)
+function t.InternalSendFilteredMessageWithTranslatedFilterResult(p3, List, p4, TextFilterTranslatedResult)
 	-- upvalues: Result1 (ref)
-	local T = {}
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		T[i] = Value
+	for i, value in pairs(List) do
+		t[i] = value
 	end
-	local FilterResult = T.FilterResult
+	local FilterResult = t.FilterResult
 	local Player = p3:GetPlayer()
 	local TranslationForLocale = if Player == nil then nil else TextFilterTranslatedResult:GetTranslationForLocale(Player.LocaleId)
 	local NonChatStringForBroadcastAsync = ""
 	local NonChatStringForBroadcastAsync1 = nil
 	pcall(function()
-		-- upvalues: T (copy), Player (copy), NonChatStringForBroadcastAsync (ref), FilterResult (copy), TranslationForLocale (copy), NonChatStringForBroadcastAsync1 (ref)
-		if not T.IsFilterResult then
+		-- upvalues: t (copy), Player (copy), NonChatStringForBroadcastAsync (ref), FilterResult (copy), TranslationForLocale (copy), NonChatStringForBroadcastAsync1 (ref)
+		if not t.IsFilterResult then
 			NonChatStringForBroadcastAsync = FilterResult
 		elseif Player then
 			NonChatStringForBroadcastAsync = FilterResult:GetChatForUserAsync(Player.UserId)
 			
 			if TranslationForLocale then
 				NonChatStringForBroadcastAsync1 = TranslationForLocale:GetChatForUserAsync(Player.UserId)
+				
+				return
 			end
 		else
 			NonChatStringForBroadcastAsync = FilterResult:GetNonChatStringForBroadcastAsync()
 			
 			if TranslationForLocale then
 				NonChatStringForBroadcastAsync1 = TranslationForLocale:GetNonChatStringForBroadcastAsync()
+				
+				return
 			end
 		end
 	end)
 	
 	if Result1 then
-		T.Message = NonChatStringForBroadcastAsync
+		t.Message = NonChatStringForBroadcastAsync
 		
 		if NonChatStringForBroadcastAsync1 then
-			T.TranslatedMessage = NonChatStringForBroadcastAsync1
+			t.TranslatedMessage = NonChatStringForBroadcastAsync1
 		end
-		T.FilterResult = nil
-		p3:InternalSendFilteredMessage(T, p4)
+		t.FilterResult = nil
+		p3:InternalSendFilteredMessage(t, p4)
 	elseif #NonChatStringForBroadcastAsync > 0 then
-		T.Message = NonChatStringForBroadcastAsync
+		t.Message = NonChatStringForBroadcastAsync
 		
 		if NonChatStringForBroadcastAsync1 then
-			T.TranslatedMessage = NonChatStringForBroadcastAsync1
+			t.TranslatedMessage = NonChatStringForBroadcastAsync1
 		end
-		T.FilterResult = nil
-		p3:InternalSendFilteredMessage(T, p4)
+		t.FilterResult = nil
+		p3:InternalSendFilteredMessage(t, p4)
 	end
 end
 
-function T.InternalSendFilteredMessageWithFilterResult(p5, List, p6)
+function t.InternalSendFilteredMessageWithFilterResult(p5, List, p6)
 	-- upvalues: Result1 (ref)
-	local T = {}
+	local t = {}
 	
-	for i, Value in pairs(List) do
-		T[i] = Value
+	for i, value in pairs(List) do
+		t[i] = value
 	end
-	local FilterResult = T.FilterResult
+	local FilterResult = t.FilterResult
 	local Player = p5:GetPlayer()
 	local NonChatStringForBroadcastAsync = ""
 	pcall(function()
-		-- upvalues: T (copy), Player (copy), NonChatStringForBroadcastAsync (ref), FilterResult (copy)
-		if not T.IsFilterResult then
+		-- upvalues: t (copy), Player (copy), NonChatStringForBroadcastAsync (ref), FilterResult (copy)
+		if not t.IsFilterResult then
 			NonChatStringForBroadcastAsync = FilterResult
 			
 			return
 		end
 		if Player then
 			NonChatStringForBroadcastAsync = FilterResult:GetChatForUserAsync(Player.UserId)
+			
+			return
 		else
 			NonChatStringForBroadcastAsync = FilterResult:GetNonChatStringForBroadcastAsync()
 		end
 	end)
 	
 	if Result1 then
-		T.Message = NonChatStringForBroadcastAsync
-		T.FilterResult = nil
-		p5:InternalSendFilteredMessage(T, p6)
+		t.Message = NonChatStringForBroadcastAsync
+		t.FilterResult = nil
+		p5:InternalSendFilteredMessage(t, p6)
 	elseif #NonChatStringForBroadcastAsync > 0 then
-		T.Message = NonChatStringForBroadcastAsync
-		T.FilterResult = nil
-		p5:InternalSendFilteredMessage(T, p6)
+		t.Message = NonChatStringForBroadcastAsync
+		t.FilterResult = nil
+		p5:InternalSendFilteredMessage(t, p6)
 	end
 end
 
-function T.InternalSendSystemMessage(p7, p8, p9)
+function t.InternalSendSystemMessage(p7, p8, p9)
 	local Success, Result = pcall(function()
 		-- upvalues: p7 (copy), p8 (copy), p9 (copy)
 		p7:LazyFire("eReceivedSystemMessage", p8, p9)
@@ -404,7 +407,7 @@ function T.InternalSendSystemMessage(p7, p8, p9)
 	end
 end
 
-function T.UpdateChannelNameColor(p7, p8, p9)
+function t.UpdateChannelNameColor(p7, p8, p9)
 	p7:LazyFire("eChannelNameColorUpdated", p8, p9)
 	
 	if p7.PlayerObj then
@@ -412,18 +415,18 @@ function T.UpdateChannelNameColor(p7, p8, p9)
 	end
 end
 
-function Module.new(ChatService, Name)
-	-- upvalues: T (copy)
-	local Meta = setmetatable({}, T)
-	Meta.ChatService = ChatService
-	Meta.PlayerObj = nil
-	Meta.Name = Name
-	Meta.ExtraData = {}
-	Meta.Channels = {}
-	Meta.MutedSpeakers = {}
-	Meta.EventFolder = nil
+function SpeakerModule.new(ChatService, Name)
+	-- upvalues: t (copy)
+	local self = setmetatable({}, t)
+	self.ChatService = ChatService
+	self.PlayerObj = nil
+	self.Name = Name
+	self.ExtraData = {}
+	self.Channels = {}
+	self.MutedSpeakers = {}
+	self.EventFolder = nil
 	
-	return Meta
+	return self
 end
 
-return Module
+return SpeakerModule

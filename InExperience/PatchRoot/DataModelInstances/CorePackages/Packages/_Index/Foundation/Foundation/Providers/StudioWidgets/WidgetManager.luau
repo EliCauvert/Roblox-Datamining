@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local Foundation = script:FindFirstAncestor("Foundation")
 local DashModule = require(Foundation.Parent.Dash)
 local FilterFunction = DashModule.filter
@@ -9,34 +6,30 @@ local ValuesFunction = DashModule.values
 local FlagsModule = require(Foundation.Utility.Flags)
 local StudioUriModule = require(Foundation.Utility.Plugin.StudioUri)
 local LoggerModule = require(Foundation.Utility.Logger)
-local Module = {}
-Module.__index = Module
+local WidgetManager = {}
+WidgetManager.__index = WidgetManager
 
-function Module.new(_widgetsApi)
-	-- upvalues: Module (copy)
-	local Meta = setmetatable({}, Module)
-	Meta._widgetsApi = _widgetsApi
-	Meta._pendingRegisters = {}
-	Meta._pendingDeregisters = {}
-	Meta._registeredWidgets = {}
-	Meta._signals = {}
-	Meta._deferredAncestrySignals = {}
-	Meta._running = false
+function WidgetManager.new(_widgetsApi)
+	-- upvalues: WidgetManager (copy)
+	local self = setmetatable({}, WidgetManager)
+	self._widgetsApi = _widgetsApi
+	self._pendingRegisters = {}
+	self._pendingDeregisters = {}
+	self._registeredWidgets = {}
+	self._signals = {}
+	self._deferredAncestrySignals = {}
+	self._running = false
 	
-	return Meta
+	return self
 end
 
-local function getWidgetHost(p1)
+local function _(p1)
 	local PluginGui = p1:FindFirstAncestorWhichIsA("PluginGui")
 	
-	if PluginGui then
-		return PluginGui
-	else
-		return p1:FindFirstAncestorWhichIsA("ScreenGui")
-	end
+	return if PluginGui then PluginGui else p1:FindFirstAncestorWhichIsA("ScreenGui")
 end
 
-local function makeRegistration(Uri, Frame: Frame, DEPRECATED_PluginGui)
+local _ = function(Uri, Frame: Frame, DEPRECATED_PluginGui)
 	return {
 		Uri = Uri,
 		Widget = Frame,
@@ -47,12 +40,12 @@ local function makeRegistration(Uri, Frame: Frame, DEPRECATED_PluginGui)
 	}
 end
 
-function Module:nextId()
+function WidgetManager:nextId()
 	-- upvalues: HttpService (copy)
 	return HttpService:GenerateGUID(false)
 end
 
-function Module:flush()
+function WidgetManager:flush()
 	-- upvalues: FlagsModule (copy)
 	if FlagsModule.FoundationWidgetManagerSnapshotFlush then
 		local PendingDeregisters = self._pendingDeregisters
@@ -60,6 +53,8 @@ function Module:flush()
 		self._pendingDeregisters = {}
 		self._pendingRegisters = {}
 		self:_flushWith(PendingDeregisters, PendingRegisters)
+		
+		return
 	else
 		self:_flushWith(self._pendingDeregisters, self._pendingRegisters)
 		self._pendingDeregisters = {}
@@ -67,12 +62,12 @@ function Module:flush()
 	end
 end
 
-function Module:_flushWith(PendingDeregisters, PendingRegisters)
+function WidgetManager:_flushWith(PendingDeregisters, PendingRegisters)
 	-- upvalues: FlagsModule (copy), FilterFunction (copy), ValuesFunction (copy), StudioUriModule (copy)
 	local List = {}
 	
-	for i, PendingDeregister in PendingDeregisters do
-		table.insert(List, PendingDeregister)
+	for i, pendingDeregister in PendingDeregisters do
+		table.insert(List, pendingDeregister)
 		self._registeredWidgets[i] = nil
 	end
 	if #List > 0 then
@@ -106,6 +101,7 @@ function Module:_flushWith(PendingDeregisters, PendingRegisters)
 							DeferredAncestrySignal:Disconnect()
 							self._deferredAncestrySignals[String] = nil
 						end
+						return
 					else
 						if Registration.Widget:FindFirstAncestorWhichIsA("LayerCollector") then
 							local DeferredAncestrySignal = self._deferredAncestrySignals[String]
@@ -121,14 +117,14 @@ function Module:_flushWith(PendingDeregisters, PendingRegisters)
 			end
 		end
 	end
-	local Uris = {}
+	local List1 = {}
 	
 	for _, Registration1 in FilterResult do
 		Registration1.Position = Registration1.Widget.AbsolutePosition
 		Registration1.Size = Registration1.Widget.AbsoluteSize
 		Registration1.Visible = Registration1.Widget:GetStyled("Visible")
 		local String1 = StudioUriModule.toString(Registration1.Uri)
-		local DeprecatedPluginGui = Registration1.DEPRECATED_PluginGui
+		local DEPRECATEDPluginGui = Registration1.DEPRECATED_PluginGui
 		local Signal = self._signals[String1]
 		
 		if Signal then
@@ -138,16 +134,17 @@ function Module:_flushWith(PendingDeregisters, PendingRegisters)
 				Signal.VisibleChanged:Disconnect()
 				Signal.AncestryChanged:Disconnect()
 			else
-				if Signal.Host ~= DeprecatedPluginGui then
-					Signal.Host = DeprecatedPluginGui
-					table.insert(Uris, Registration1.Uri)
+				if Signal.Host ~= DEPRECATEDPluginGui then
+					Signal.Host = DEPRECATEDPluginGui
+					table.insert(List1, Registration1.Uri)
+					continue
 				end
 				continue
 			end
 		end
 		self._signals[String1] = {
 			Widget = Registration1.Widget,
-			Host = DeprecatedPluginGui,
+			Host = DEPRECATEDPluginGui,
 			PositionChanged = Registration1.Widget:GetPropertyChangedSignal("AbsolutePosition"):Connect(function()
 				-- upvalues: self (copy), Registration1 (copy)
 				self:register(Registration1.Uri, Registration1.Widget)
@@ -168,10 +165,10 @@ function Module:_flushWith(PendingDeregisters, PendingRegisters)
 			end)
 		}
 	end
-	if #Uris > 0 then
+	if #List1 > 0 then
 		pcall(function()
-			-- upvalues: self (copy), Uris (copy)
-			self._widgetsApi:DeregisterAsync(Uris)
+			-- upvalues: self (copy), List1 (copy)
+			self._widgetsApi:DeregisterAsync(List1)
 		end)
 	end
 	if #FilterResult > 0 then
@@ -179,7 +176,7 @@ function Module:_flushWith(PendingDeregisters, PendingRegisters)
 	end
 end
 
-function Module:_run()
+function WidgetManager:_run()
 	if not self._running then
 		self._running = true
 		task.defer(function()
@@ -187,10 +184,12 @@ function Module:_run()
 			self._running = false
 			self:flush()
 		end)
+		
+		return
 	end
 end
 
-function Module:register(Uri, Widget)
+function WidgetManager:register(Uri, Widget)
 	-- upvalues: StudioUriModule (copy), FlagsModule (copy)
 	local PluginGui = Widget:FindFirstAncestorWhichIsA("PluginGui")
 	local PluginGui1 = if PluginGui then PluginGui else Widget:FindFirstAncestorWhichIsA("ScreenGui")
@@ -217,10 +216,9 @@ function Module:register(Uri, Widget)
 	end
 end
 
-function Module:refreshAsync(Uri): boolean
+function WidgetManager:refreshAsync(Uri): boolean
 	-- upvalues: StudioUriModule (copy)
-	local String = StudioUriModule.toString(Uri)
-	local RegisteredWidget = self._registeredWidgets[String]
+	local RegisteredWidget = self._registeredWidgets[StudioUriModule.toString(Uri)]
 	
 	if not RegisteredWidget then
 		return false
@@ -246,7 +244,7 @@ function Module:refreshAsync(Uri): boolean
 	end
 end
 
-function Module:deregister(Uri, Widget)
+function WidgetManager:deregister(Uri, Widget)
 	-- upvalues: StudioUriModule (copy), FlagsModule (copy), LoggerModule (copy)
 	local String = StudioUriModule.toString(Uri)
 	self._pendingDeregisters[String] = Uri
@@ -276,17 +274,17 @@ function Module:deregister(Uri, Widget)
 	self:_run()
 end
 
-function Module:destroy()
+function WidgetManager:destroy()
 	-- upvalues: FlagsModule (copy)
-	for _, Signal in self._signals do
-		Signal.PositionChanged:Disconnect()
-		Signal.SizeChanged:Disconnect()
-		Signal.VisibleChanged:Disconnect()
-		Signal.AncestryChanged:Disconnect()
+	for _, signal in self._signals do
+		signal.PositionChanged:Disconnect()
+		signal.SizeChanged:Disconnect()
+		signal.VisibleChanged:Disconnect()
+		signal.AncestryChanged:Disconnect()
 	end
 	if FlagsModule.FoundationWidgetManagerSnapshotFlush then
-		for _, DeferredAncestrySignal in self._deferredAncestrySignals do
-			DeferredAncestrySignal:Disconnect()
+		for _, deferredAncestrySignal in self._deferredAncestrySignals do
+			deferredAncestrySignal:Disconnect()
 		end
 		self._deferredAncestrySignals = {}
 	end
@@ -296,4 +294,4 @@ function Module:destroy()
 	self._registeredWidgets = {}
 end
 
-return Module
+return WidgetManager

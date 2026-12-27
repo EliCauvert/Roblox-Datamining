@@ -1,32 +1,27 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
-local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local ReactSymbols = require(Parent.Shared).ReactSymbols
 local _ = require(Parent.Shared)
-local SymbolFunction = LuauPolyfillModule.Symbol
 local CreateSignalRobloxModule = require(script.Parent["createSignal.roblox"])
 local EnableAllocationTrims = require(Parent.Shared).ReactFeatureFlags.enableAllocationTrims
-local BindingImpl = SymbolFunction("BindingImpl")
-local Module = {}
-local Metatable = {
+local BindingImpl = require(Parent.LuauPolyfill).Symbol("BindingImpl")
+local ReactBindingModule = {}
+local config = {
 	__index = {
 		getValue = function(p1)
-			-- upvalues: Module (copy)
-			return Module.getValue(p1)
+			-- upvalues: ReactBindingModule (copy)
+			return ReactBindingModule.getValue(p1)
 		end,
 		map = function(p1, p2)
-			-- upvalues: Module (copy)
-			return Module.map(p1, p2)
+			-- upvalues: ReactBindingModule (copy)
+			return ReactBindingModule.map(p1, p2)
 		end
 	},
 	__tostring = function(p1): string
 		return string.format("RoactBinding(%s)", (tostring(p1:getValue())))
 	end
 }
-local Methods = {
+local config1 = {
 	getValue = function(p1)
 		return p1.value
 	end,
@@ -51,85 +46,79 @@ local Methods = {
 		return SubscribeToSignalFunction(p2)
 	end
 }
-local Metatable1 = { __index = Methods }
+local config2 = { __index = config1 }
 
-function Module.update(p1, p2)
-	-- upvalues: EnableAllocationTrims (copy), BindingImpl (copy), Metatable1 (copy), Methods (copy)
-	if not EnableAllocationTrims then
+function ReactBindingModule.update(p1, p2)
+	-- upvalues: EnableAllocationTrims (copy), BindingImpl (copy), config2 (copy), config1 (copy)
+	if EnableAllocationTrims then
+		local v1 = p1[BindingImpl]
+		
+		return if getmetatable(v1) == config2 then config1.update(v1, p2) else v1.update(p2)
+	else
 		return p1[BindingImpl].update(p2)
 	end
-	local v1 = p1[BindingImpl]
-	
-	if getmetatable(v1) == Metatable1 then
-		return Methods.update(v1, p2)
-	else
-		return v1.update(p2)
-	end
 end
 
-function Module.subscribe(p1, p2)
-	-- upvalues: EnableAllocationTrims (copy), BindingImpl (copy), Metatable1 (copy), Methods (copy)
-	if not EnableAllocationTrims then
+function ReactBindingModule.subscribe(p1, p2)
+	-- upvalues: EnableAllocationTrims (copy), BindingImpl (copy), config2 (copy), config1 (copy)
+	if EnableAllocationTrims then
+		local v1 = p1[BindingImpl]
+		
+		return if getmetatable(v1) == config2 then config1.subscribe(v1, p2) else v1.subscribe(p2)
+	else
 		return p1[BindingImpl].subscribe(p2)
 	end
-	local v1 = p1[BindingImpl]
-	
-	if getmetatable(v1) == Metatable1 then
-		return Methods.subscribe(v1, p2)
-	else
-		return v1.subscribe(p2)
-	end
 end
 
-function Module.getValue(p1)
+function ReactBindingModule.getValue(p1)
 	-- upvalues: BindingImpl (copy)
 	return p1[BindingImpl]:getValue()
 end
 
-function Module.createWithoutUpdater(Value, _source)
-	-- upvalues: Metatable1 (copy), ReactSymbols (copy), BindingImpl (copy), Metatable (copy)
+function ReactBindingModule.createWithoutUpdater(Value, _source)
+	-- upvalues: config2 (copy), ReactSymbols (copy), BindingImpl (copy), config (copy)
 	return (setmetatable({
 		["$$typeof"] = ReactSymbols.REACT_BINDING_TYPE,
-		[BindingImpl] = setmetatable({ value = Value }, Metatable1),
+		[BindingImpl] = setmetatable({ value = Value }, config2),
 		_source = _source
-	}, Metatable))
+	}, config))
 end
 
-function Module.create(Value)
-	-- upvalues: EnableAllocationTrims (copy), ReactGlobalsModule (copy), Module (copy), BindingImpl (copy), Methods (copy), CreateSignalRobloxModule (copy), ReactSymbols (copy), Metatable (copy)
+function ReactBindingModule.create(Value)
+	-- upvalues: EnableAllocationTrims (copy), ReactGlobalsModule (copy), ReactBindingModule (copy), BindingImpl (copy), config1 (copy), CreateSignalRobloxModule (copy), ReactSymbols (copy), config (copy)
 	if EnableAllocationTrims then
-		local WithoutUpdater = Module.createWithoutUpdater(Value, if ReactGlobalsModule.__DEV__ then debug.traceback("Binding created at:", 3) else nil)
+		local WithoutUpdater = ReactBindingModule.createWithoutUpdater(Value, if ReactGlobalsModule.__DEV__ then debug.traceback("Binding created at:", 3) else nil)
 		local WithoutUpdaterEntry = WithoutUpdater[BindingImpl]
 		
 		return WithoutUpdater, function(p1)
-			-- upvalues: Methods (upval), WithoutUpdaterEntry (copy)
-			Methods.update(WithoutUpdaterEntry, p1)
+			-- upvalues: config1 (upval), WithoutUpdaterEntry (copy)
+			config1.update(WithoutUpdaterEntry, p1)
 		end
 	else
 		local SignalRobloxModule, SignalRobloxModule2 = CreateSignalRobloxModule()
-		local Data = { value = Value, subscribe = SignalRobloxModule }
+		local config2 = { value = Value, subscribe = SignalRobloxModule }
 		
-		function Data.update(Value)
-			-- upvalues: Data (copy), SignalRobloxModule2 (copy)
-			Data.value = Value
+		function config2.update(Value)
+			-- upvalues: config2 (copy), SignalRobloxModule2 (copy)
+			config2.value = Value
 			SignalRobloxModule2(Value)
 		end
 		
-		function Data.getValue()
-			-- upvalues: Data (copy)
-			return Data.value
+		function config2.getValue()
+			-- upvalues: config2 (copy)
+			return config2.value
 		end
 		
 		return setmetatable({
 			["$$typeof"] = ReactSymbols.REACT_BINDING_TYPE,
-			[BindingImpl] = Data,
+			[BindingImpl] = config2,
 			_source = if ReactGlobalsModule.__DEV__ then debug.traceback("Binding created at:", 3) else nil
-		}, Metatable), Data.update
+		}, config), config2.update
 	end
 end
 
-function Module.map(p1, Callback)
-	-- upvalues: ReactGlobalsModule (copy), ReactSymbols (copy), Module (copy), BindingImpl (copy), Metatable (copy)
+function ReactBindingModule.map(p1, Callback)
+	-- upvalues: ReactGlobalsModule (copy), ReactSymbols (copy), ReactBindingModule (copy), BindingImpl (copy), config (copy)
 	if ReactGlobalsModule.__DEV__ then
 		assert(typeof(p1) == "table" and p1["$$typeof"] == ReactSymbols.REACT_BINDING_TYPE, "Expected `self` to be a binding")
 		assert(typeof(Callback) == "function", "Expected arg #1 to be a function")
@@ -138,8 +127,8 @@ function Module.map(p1, Callback)
 		["$$typeof"] = ReactSymbols.REACT_BINDING_TYPE,
 		[BindingImpl] = {
 			subscribe = function(Callback1)
-				-- upvalues: Module (upval), p1 (copy), Callback (copy)
-				return Module.subscribe(p1, function(p2)
+				-- upvalues: ReactBindingModule (upval), p1 (copy), Callback (copy)
+				return ReactBindingModule.subscribe(p1, function(p2)
 					-- upvalues: Callback1 (copy), Callback (upval)
 					Callback1(Callback(p2))
 				end)
@@ -153,39 +142,39 @@ function Module.map(p1, Callback)
 			end
 		},
 		_source = if ReactGlobalsModule.__DEV__ then debug.traceback("Mapped binding created at:", 3) else nil
-	}, Metatable))
+	}, config))
 end
 
-function Module.join(List)
-	-- upvalues: ReactGlobalsModule (copy), ReactSymbols (copy), Module (copy), BindingImpl (copy), Metatable (copy)
+function ReactBindingModule.join(List)
+	-- upvalues: ReactGlobalsModule (copy), ReactSymbols (copy), ReactBindingModule (copy), BindingImpl (copy), config (copy)
 	if ReactGlobalsModule.__DEV__ then
 		assert(typeof(List) == "table", "Expected arg #1 to be of type table")
 		
-		for i, Value in List do
-			if typeof(Value) ~= "table" or Value["$$typeof"] ~= ReactSymbols.REACT_BINDING_TYPE then
+		for i, value in List do
+			if typeof(value) ~= "table" or value["$$typeof"] ~= ReactSymbols.REACT_BINDING_TYPE then
 				error(("Expected arg #1 to contain only bindings, but key %q had a non-binding value"):format((tostring(i))), 2)
 			end
 		end
 	end
 	local function getValue()
 		-- upvalues: List (copy)
-		local T = {}
+		local t = {}
 		
-		for i, Value in pairs(List) do
-			T[i] = Value:getValue()
+		for i, value in pairs(List) do
+			t[i] = value:getValue()
 		end
-		return T
+		return t
 	end
 	
 	return (setmetatable({
 		["$$typeof"] = ReactSymbols.REACT_BINDING_TYPE,
 		[BindingImpl] = {
 			subscribe = function(Callback)
-				-- upvalues: List (copy), Module (upval), getValue (copy)
+				-- upvalues: List (copy), ReactBindingModule (upval), getValue (copy)
 				local SubscribeResults = {}
 				
-				for i, Value in List do
-					SubscribeResults[i] = Module.subscribe(Value, function(_)
+				for i, value in List do
+					SubscribeResults[i] = ReactBindingModule.subscribe(value, function(_)
 						-- upvalues: Callback (copy), getValue (upval)
 						Callback((getValue()))
 					end)
@@ -193,8 +182,8 @@ function Module.join(List)
 				return function()
 					-- upvalues: SubscribeResults (ref)
 					if SubscribeResults == nil then return end
-					for _, SubscribeResult in SubscribeResults do
-						SubscribeResult()
+					for _, subscribeResult in SubscribeResults do
+						subscribeResult()
 					end
 					SubscribeResults = nil
 				end
@@ -208,7 +197,7 @@ function Module.join(List)
 			end
 		},
 		_source = if ReactGlobalsModule.__DEV__ then debug.traceback("Joined binding created at:", 2) else nil
-	}, Metatable))
+	}, config))
 end
 
-return Module
+return ReactBindingModule

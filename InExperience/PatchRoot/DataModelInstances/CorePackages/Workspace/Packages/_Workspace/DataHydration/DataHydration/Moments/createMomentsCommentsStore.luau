@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.2ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local Parent = DataHydration.Parent
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.MomentsTypes)
@@ -28,14 +25,14 @@ return function(p1)
 	local DataCacheModule1 = CreateDataCacheModule()
 	local Signal, Signal2 = SignalsModule.createSignal(0)
 	
-	local function normalizeOwnerId(CurrentUserId): string --[[ Line: 37 | Recovered 5 calls inlined by the compiler ]]
-		if CurrentUserId == nil or CurrentUserId == "" then
+	local function _(p2): string
+		if p2 == nil or p2 == "" then
 			return ""
 		else
-			local Text = tostring(CurrentUserId)
+			local Text = tostring(p2)
 			local Number: number? = tonumber(Text)
 			
-			return if Number == nil or not (Number <= 0) then Text else ""
+			return if Number == nil or Number > 0 then Text else ""
 		end
 	end
 	
@@ -44,61 +41,99 @@ return function(p1)
 		return {
 			data = function(p3)
 				-- upvalues: Signal (upval), p2 (copy), CachedItem (copy)
-				if Signal(p3) == p2 then
-					return CachedItem.data(p3)
-				else
-					return nil
-				end
+				return if Signal(p3) == p2 then CachedItem.data(p3) else nil
 			end,
 			status = function(p3)
 				-- upvalues: Signal (upval), p2 (copy), DataHydrationTypesModule (upval), CachedItem (copy)
-				if Signal(p3) == p2 then
-					return CachedItem.status(p3)
-				else
-					return DataHydrationTypesModule.DataStatus.NotReady
-				end
+				return if Signal(p3) == p2 then CachedItem.status(p3) else DataHydrationTypesModule.DataStatus.NotReady
 			end
 		}
 	end
 	
-	local function clearCaches() --[[ Line: 63 | Recovered 4 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: DataResolverModule (copy), DataCacheModule1 (copy)
 		DataResolverModule.clear()
 		DataCacheModule1.clear()
 	end
 	
-	local function invalidate()
-		-- upvalues: DataResolverModule (copy), DataCacheModule1 (copy), Signal2 (copy), Signal (copy), clearCaches (copy)
-		clearCaches()
+	local _ = function()
+		-- upvalues: DataResolverModule (copy), DataCacheModule1 (copy), Signal2 (copy), Signal (copy)
+		DataResolverModule.clear()
+		DataCacheModule1.clear()
 		Signal2(Signal(false) + 1)
 	end
 	
 	local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
-	local NormalizeOwnerIdResult: string = normalizeOwnerId(CurrentUserId)
+	local v1 = nil
+	
+	if CurrentUserId == nil or CurrentUserId == "" then
+		v1 = ""
+	else
+		local Text = tostring(CurrentUserId)
+		local Number: number? = tonumber(Text)
+		v1 = if Number == nil or Number > 0 then Text else ""
+	end
 	local LocalPlayerUserId = DataHydrationUtilsModule.getLocalPlayerUserId()
-	local NormalizeOwnerIdResult1: string = normalizeOwnerId(LocalPlayerUserId)
-	local NormalizeOwnerIdResult2: string = if NormalizeOwnerIdResult == "" then NormalizeOwnerIdResult1 else NormalizeOwnerIdResult
+	local v2 = nil
+	
+	if LocalPlayerUserId == nil or LocalPlayerUserId == "" then
+		v2 = ""
+	else
+		local Text = tostring(LocalPlayerUserId)
+		local Number: number? = tonumber(Text)
+		v2 = if Number == nil or Number > 0 then Text else ""
+	end
+	local v3: string = if v1 == "" then v2 else v1
 	local ObserveLocalPlayerUserIdResult = DataHydrationUtilsModule.observeLocalPlayerUserId(function(p2)
-		-- upvalues: NormalizeOwnerIdResult2 (ref), DataResolverModule (copy), DataCacheModule1 (copy), Signal2 (copy), Signal (copy), normalizeOwnerId (copy), clearCaches (copy)
-		local NormalizeOwnerIdResult: string = normalizeOwnerId(p2)
-		if NormalizeOwnerIdResult ~= NormalizeOwnerIdResult2 then
-			NormalizeOwnerIdResult2 = NormalizeOwnerIdResult
-			clearCaches()
+		-- upvalues: v3 (ref), DataResolverModule (copy), DataCacheModule1 (copy), Signal2 (copy), Signal (copy)
+		local v4 = nil
+		if p2 == nil or p2 == "" then
+			v4 = ""
+		else
+			local Text = tostring(p2)
+			local Number: number? = tonumber(Text)
+			v4 = if Number == nil or Number > 0 then Text else ""
+		end
+		if v4 ~= v3 then
+			v3 = v4
+			DataResolverModule.clear()
+			DataCacheModule1.clear()
 			Signal2(Signal(false) + 1)
+			
+			return
 		end
 	end)
-	local NormalizeOwnerIdResult3: string = NormalizeOwnerIdResult
+	local v4: string = v1
 	local Effect = SignalsModule.createEffect(function(p2)
-		-- upvalues: LocalUserIdStore (upval), NormalizeOwnerIdResult3 (ref), NormalizeOwnerIdResult2 (ref), DataResolverModule (copy), DataCacheModule1 (copy), Signal2 (copy), Signal (copy), normalizeOwnerId (copy), clearCaches (copy)
+		-- upvalues: LocalUserIdStore (upval), v4 (ref), v3 (ref), DataResolverModule (copy), DataCacheModule1 (copy), Signal2 (copy), Signal (copy)
 		local CurrentUserId = LocalUserIdStore.getCurrentUserId(p2)
-		local NormalizeOwnerIdResult: string = normalizeOwnerId(CurrentUserId)
-		if NormalizeOwnerIdResult == NormalizeOwnerIdResult3 then return end
-		NormalizeOwnerIdResult3 = NormalizeOwnerIdResult
-		local NormalizeOwnerIdResult1: string = normalizeOwnerId(NormalizeOwnerIdResult)
-		if NormalizeOwnerIdResult1 ~= NormalizeOwnerIdResult2 then
-			NormalizeOwnerIdResult2 = NormalizeOwnerIdResult1
-			clearCaches()
+		local v5 = nil
+		
+		if CurrentUserId == nil or CurrentUserId == "" then
+			v5 = ""
+		else
+			local Text = tostring(CurrentUserId)
+			local Number: number? = tonumber(Text)
+			v5 = if Number == nil or Number > 0 then Text else ""
+		end
+		if v5 == v4 then return end
+		v4 = v5
+		local v6 = nil
+		
+		if v5 == nil or v5 == "" then
+			v6 = ""
+		else
+			local Text = tostring(v5)
+			local Number: number? = tonumber(Text)
+			v6 = if Number == nil or Number > 0 then Text else ""
+		end
+		if v6 ~= v3 then
+			v3 = v6
+			DataResolverModule.clear()
+			DataCacheModule1.clear()
 			Signal2(Signal(false) + 1)
+			
+			return
 		end
 	end)
 	local Flag = false
@@ -106,36 +141,35 @@ return function(p1)
 	return {
 		getCachedComment = function(p2)
 			-- upvalues: Signal (copy), DataResolverModule (copy), getGenerationAwareResult (copy)
-			local SignalResult = Signal(false)
-			
-			return (getGenerationAwareResult(DataResolverModule.getCachedItem(p2), SignalResult))
+			return (getGenerationAwareResult(DataResolverModule.getCachedItem(p2), (Signal(false))))
 		end,
 		getCachedMomentComments = function(p2)
 			-- upvalues: Signal (copy), DataCacheModule1 (copy), getGenerationAwareResult (copy)
-			local SignalResult = Signal(false)
-			
-			return (getGenerationAwareResult(DataCacheModule1.getItem(p2), SignalResult))
+			return (getGenerationAwareResult(DataCacheModule1.getItem(p2), (Signal(false))))
 		end,
 		upsertComments = function(List, p2)
 			-- upvalues: Signal (copy), DataCacheModule (copy)
 			if p2 ~= nil and p2 ~= Signal(false) then return end
-			local T = {}
+			local t = {}
 			
-			for _, Value in List do
-				T[Value.commentId] = Value
+			for _, value in List do
+				t[value.commentId] = value
 			end
-			DataCacheModule.replaceItems(T)
+			DataCacheModule.replaceItems(t)
 		end,
 		upsertMomentComments = function(p3, p4)
 			-- upvalues: Signal (copy), DataCacheModule1 (copy)
 			if p4 == nil or p4 == Signal(false) then
 				DataCacheModule1.replaceItems(p3)
+				
+				return
 			end
 		end,
 		getOwnerGeneration = Signal,
 		clear = function()
-			-- upvalues: DataResolverModule (copy), DataCacheModule1 (copy), Signal2 (copy), Signal (copy), clearCaches (copy)
-			clearCaches()
+			-- upvalues: DataResolverModule (copy), DataCacheModule1 (copy), Signal2 (copy), Signal (copy)
+			DataResolverModule.clear()
+			DataCacheModule1.clear()
 			Signal2(Signal(false) + 1)
 		end,
 		dispose = function()
@@ -147,6 +181,8 @@ return function(p1)
 				Signal2(Signal(false) + 1)
 				DataResolverModule.dispose()
 				DataCacheModule1.dispose()
+				
+				return
 			end
 		end
 	}

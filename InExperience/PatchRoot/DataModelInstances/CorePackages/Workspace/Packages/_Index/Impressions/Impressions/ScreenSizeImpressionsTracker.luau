@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("Impressions").Parent
+﻿local Parent = script:FindFirstAncestor("Impressions").Parent
 local ReactModule = require(Parent.React)
 local ImpressionsTrackerModule = require(script.Parent.ImpressionsTracker)
 local ImpressionsTrackerWithoutNavigationModule = require(script.Parent.ImpressionsTrackerWithoutNavigation)
@@ -18,7 +15,7 @@ return function(p1)
 	-- upvalues: FFlagOptionalNavigation (copy), UseNavigationFunction (copy), FFlagUnifyShortcutBarFixImpressions (copy), SignalsReactModule (copy), GetShortcutBarStatusStoreFunction (copy), UseViewportBoundsFunction (copy), FFlagLuaAppSduiGameDwell (copy), ReactModule (copy), ImpressionsTrackerWithoutNavigationModule (copy), ImpressionsTrackerModule (copy)
 	local UseNavigationResult = if FFlagOptionalNavigation then UseNavigationFunction() else nil
 	local UseSignalStateResult = if FFlagUnifyShortcutBarFixImpressions then SignalsReactModule.useSignalState(GetShortcutBarStatusStoreFunction(false).getShortcutBarReservedHeight) else nil
-	local Data = {
+	local config = {
 		pageContext = p1.pageContext,
 		parentRef = p1.parentRef,
 		impressionsTag = p1.impressionsTag,
@@ -29,13 +26,13 @@ return function(p1)
 	}
 	
 	if FFlagLuaAppSduiGameDwell then
-		Data.visibilityObserver = p1.visibilityObserver
+		config.visibilityObserver = p1.visibilityObserver
 	end
 	if FFlagOptionalNavigation and UseNavigationResult == nil then
-		Data.pageContext = nil
+		config.pageContext = nil
 		
-		return ReactModule.createElement(ImpressionsTrackerWithoutNavigationModule, Data)
+		return ReactModule.createElement(ImpressionsTrackerWithoutNavigationModule, config)
 	else
-		return ReactModule.createElement(ImpressionsTrackerModule, Data)
+		return ReactModule.createElement(ImpressionsTrackerModule, config)
 	end
 end

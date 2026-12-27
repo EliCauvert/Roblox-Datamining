@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local FoundationModule = require(Parent.Foundation)
@@ -12,31 +9,29 @@ local TruncateCommentTextModule = require(script.Parent.truncateCommentText)
 local IsPointInGuiObjectBoundsFunction = FoundationModule.Utility.isPointInGuiObjectBounds
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Config = {
+local config = {
 	showMore = "Feature.Moments.Action.CommentShowMore",
 	showLess = "Feature.Moments.Action.CommentShowLess"
 }
 
 return function(Text: string, p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), Config (copy), ReactModule (copy), EscapeRichTextModule (copy), TruncateCommentTextModule (copy), RunService (copy), IsPointInGuiObjectBoundsFunction (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), config (copy), ReactModule (copy), EscapeRichTextModule (copy), TruncateCommentTextModule (copy), RunService (copy), IsPointInGuiObjectBoundsFunction (copy)
 	local UseTokensResult = UseTokensFunction()
-	local UseLocalizationResult = UseLocalizationFunction(Config)
+	local UseLocalizationResult = UseLocalizationFunction(config)
 	local ShowMore = UseLocalizationResult.showMore
 	local ShowLess = UseLocalizationResult.showLess
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseTokensResult (copy), EscapeRichTextModule (upval), ShowMore (copy), ShowLess (copy)
 		local Muted = UseTokensResult.Color.Content.Muted
 		
-		local function label(ShowLess): string --[[ Line: 56 | Recovered 2 calls inlined by the compiler ]]
+		local function _(p2): string
 			-- upvalues: EscapeRichTextModule (upval), Muted (copy)
-			local EscapeRichTextModuleResult = EscapeRichTextModule(ShowLess)
-			
-			return `<font color="#{Muted.Color3:ToHex()}" transparency="{Muted.Transparency}"><b>{EscapeRichTextModuleResult}</b></font>`
+			return `<font color="#{Muted.Color3:ToHex()}" transparency="{Muted.Transparency}"><b>{EscapeRichTextModule(p2)}</b></font>`
 		end
 		
 		return {
-			showMoreSuffix = `… {label(ShowMore)}`,
-			showLess = label(ShowLess)
+			showMoreSuffix = `… {`<font color="#{Muted.Color3:ToHex()}" transparency="{Muted.Transparency}"><b>{EscapeRichTextModule(ShowMore)}</b></font>`}`,
+			showLess = `<font color="#{Muted.Color3:ToHex()}" transparency="{Muted.Transparency}"><b>{EscapeRichTextModule(ShowLess)}</b></font>`
 		}
 	end, { UseTokensResult, ShowMore, ShowLess })
 	local ShowMoreSuffix = UseMemoResult.showMoreSuffix
@@ -60,25 +55,25 @@ return function(Text: string, p1)
 		local Current = UseRefResult1.current
 		
 		if Current == nil or not Current:IsDescendantOf(game) or Current.AbsoluteSize.X <= 0 then return end
-		local function measure(Text) --[[ Line: 103 | Recovered 1 call inlined by the compiler ]]
+		local function measure(Text)
 			-- upvalues: Current (copy)
 			Current.Text = Text
 			
 			return Current.TextBounds.Y
 		end
 		
-		
-		local NewMMM = measure("M\nM\nM") + 1
+		Current.Text = "M\nM\nM"
+		local NewY = Current.TextBounds.Y + 1
 		local Current1 = UseRefResult4.current
-		local Text: string = `{Current.AbsoluteSize.X}|{NewMMM}|{Current1.suffix}|{Current1.text}`
+		local Text: string = `{Current.AbsoluteSize.X}|{NewY}|{Current1.suffix}|{Current1.text}`
 		
 		if Text ~= UseRefResult2.current then
 			UseRefResult2.current = Text
-			UseRefResult3.current = NewMMM
+			UseRefResult3.current = NewY
 			UseStateResult2({
 				text = Current1.text,
 				suffix = Current1.suffix,
-				collapsedText = TruncateCommentTextModule(Current1.text, Current1.suffix, NewMMM, measure)
+				collapsedText = TruncateCommentTextModule(Current1.text, Current1.suffix, NewY, measure)
 			})
 		end
 		Current.Text = "M\nM\nM"
@@ -99,6 +94,8 @@ return function(Text: string, p1)
 				end
 				UseResult()
 			end)
+			
+			return
 		end
 	end, { UseResult })
 	local UseResult2 = ReactModule.useCallback(function(_)

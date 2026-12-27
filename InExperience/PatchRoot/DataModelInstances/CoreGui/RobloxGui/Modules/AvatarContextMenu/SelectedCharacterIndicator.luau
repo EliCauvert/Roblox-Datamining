@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Module = {}
+﻿local Module = {}
 Module.__index = Module
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -35,12 +32,12 @@ local function ApplyArrow(Object, p1)
 	SelectedCharacterIndicator.Transparency = 0
 	SelectedCharacterIndicator.CanCollide = false
 	SelectedCharacterIndicator.Parent = ContextMenuArrow
-	local Tween = TweenService:Create(SelectedCharacterIndicator, TweenInfo.new(4, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1, false), { Orientation = Vector3.new(0, 360, 180) })
+	local Tween = TweenService:Create(SelectedCharacterIndicator, TweenInfo.new(4, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1, false), { Orientation = vector.create(0, 360, 180) })
 	Tween:Play()
 	
 	local function update()
 		-- upvalues: SelectedCharacterIndicator (copy), HumanoidRootPart (copy)
-		SelectedCharacterIndicator.Position = HumanoidRootPart.Position + Vector3.new(0, 5, 0)
+		SelectedCharacterIndicator.Position = HumanoidRootPart.Position + vector.create(0, 5, 0)
 	end
 	
 	local Flag = false
@@ -52,6 +49,8 @@ local function ApplyArrow(Object, p1)
 			ContextMenuArrow:Destroy()
 			Tween:Destroy()
 			RunService:UnbindFromRenderStep("ContextActionMenuRenderArrow")
+			
+			return
 		end
 	end
 	
@@ -96,12 +95,12 @@ end
 
 function Module.new()
 	-- upvalues: Module (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.KillOldRenderFunction = nil
-	Meta.SelectedPlayer = nil
-	Meta.CharacterAddedConn = nil
+	local self = setmetatable({}, Module)
+	self.KillOldRenderFunction = nil
+	self.SelectedPlayer = nil
+	self.CharacterAddedConn = nil
 	
-	return Meta
+	return self
 end
 
 return Module.new()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.1ms ]]
-
-local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
+﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -38,7 +35,7 @@ if FFlagTTOnboardingSheetModule then
 	FoundationCloudAssetsModule.preloadAsset("pictograms/gift")
 	FoundationCloudAssetsModule.preloadAsset("pictograms/plus")
 end
-local Config = {
+local config = {
 	title = "Feature.RobloxSubscription.Heading.TTGrant",
 	description = "Feature.RobloxSubscription.Description.TTGrant",
 	ctaText = "Feature.RobloxSubscription.Action.TTClaim",
@@ -49,34 +46,34 @@ local Config = {
 }
 
 local function getCampaignCopy(UseSignalStateResult, IsLoading)
-	-- upvalues: Config (copy)
-	local T = {}
+	-- upvalues: config (copy)
+	local t = {}
 	
-	for i, Value in Config do
-		local UseSignalStateResultEntry = UseSignalStateResult[Value]
-		T[i] = if IsLoading or type(UseSignalStateResultEntry) ~= "string" then "" else UseSignalStateResultEntry
+	for i, value in config do
+		local UseSignalStateResultEntry = UseSignalStateResult[value]
+		t[i] = if IsLoading or type(UseSignalStateResultEntry) ~= "string" then "" else UseSignalStateResultEntry
 	end
-	return T
+	return t
 end
 
 local function getRequiredCampaignStrings(PurchaseUIOptions)
-	-- upvalues: Config (copy)
-	local Data = {
+	-- upvalues: config (copy)
+	local config1 = {
 		title = PurchaseUIOptions.title,
 		description = PurchaseUIOptions.description,
 		ctaText = PurchaseUIOptions.ctaText
 	}
-	local T = {}
+	local t = {}
 	
-	for i, Value in Config do
-		if Data[i] == nil then
-			T[i] = Value
+	for i, value in config do
+		if config1[i] == nil then
+			t[i] = value
 		end
 	end
-	return T
+	return t
 end
 
-local List = {
+local list = {
 	{
 		stringName = "benefitCustomize",
 		iconName = IconName.PaintBrush
@@ -90,7 +87,7 @@ local List = {
 }
 
 return function(p1)
-	-- upvalues: FFlagOnboardingSheetLayout (copy), UseTokensFunction (copy), FFlagOnboardingSheetCompactHero (copy), SignalsReactModule (copy), CampaignLocalizationsModule (copy), FFlagClaimSheetWaitForCampaignStringsModule (copy), UseCampaignStringsLoadingModule (copy), getRequiredCampaignStrings (copy), FIntClaimSheetCopyWaitSecondsModule (copy), ReactModule (copy), getCampaignCopy (copy), UsePlaceholderLocalizationModule (copy), Config (copy), FFlagClaimSheetNoPaymentRequiredPillModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), List (copy), FeatureRowModule (copy), FoundationCloudAssetsModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), Sheet (copy), PlusHeroContentModule (copy), Loading (copy), IconSize (copy)
+	-- upvalues: FFlagOnboardingSheetLayout (copy), UseTokensFunction (copy), FFlagOnboardingSheetCompactHero (copy), SignalsReactModule (copy), CampaignLocalizationsModule (copy), FFlagClaimSheetWaitForCampaignStringsModule (copy), UseCampaignStringsLoadingModule (copy), getRequiredCampaignStrings (copy), FIntClaimSheetCopyWaitSecondsModule (copy), ReactModule (copy), getCampaignCopy (copy), UsePlaceholderLocalizationModule (copy), config (copy), FFlagClaimSheetNoPaymentRequiredPillModule (copy), LogRobloxSubscriptionUpsellCounterModule (copy), RobloxSubscriptionUpsellTelemetryModule (copy), TransitionToErrorModule (copy), ErrorReasonModule (copy), list (copy), FeatureRowModule (copy), FoundationCloudAssetsModule (copy), View (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), LegalDisclosureModule (copy), Sheet (copy), PlusHeroContentModule (copy), Loading (copy), IconSize (copy)
 	local Padding = nil
 	local Offset = 0
 	
@@ -114,17 +111,15 @@ return function(p1)
 	local PurchaseUIOptions = p1.purchaseUIOptions
 	local IsLoading = false
 	local IsMissing = false
-	local Enabled = false
+	local v1 = false
 	local UseResult = nil
 	
 	if FFlagClaimSheetWaitForCampaignStringsModule then
-		local UseSignalStateResult1 = UseSignalStateResult
-		local RequiredCampaignStrings = getRequiredCampaignStrings(PurchaseUIOptions)
-		local UseCampaignStringsLoadingModuleResult = UseCampaignStringsLoadingModule(UseSignalStateResult1, RequiredCampaignStrings, FIntClaimSheetCopyWaitSecondsModule)
+		local UseCampaignStringsLoadingModuleResult = UseCampaignStringsLoadingModule(UseSignalStateResult, getRequiredCampaignStrings(PurchaseUIOptions), FIntClaimSheetCopyWaitSecondsModule)
 		IsLoading = UseCampaignStringsLoadingModuleResult.isLoading
 		IsMissing = UseCampaignStringsLoadingModuleResult.isMissing
 		local UseStateResult2 = nil
-		Enabled, UseStateResult2 = ReactModule.useState(false)
+		v1, UseStateResult2 = ReactModule.useState(false)
 		local OnButtonMountedFunction = p1.onButtonMounted
 		UseResult = ReactModule.useCallback(function(p2)
 			-- upvalues: UseStateResult2 (ref), OnButtonMountedFunction (copy)
@@ -132,7 +127,7 @@ return function(p1)
 			OnButtonMountedFunction(p2)
 		end, { OnButtonMountedFunction })
 	end
-	local CampaignCopy = if FFlagClaimSheetWaitForCampaignStringsModule then getCampaignCopy(UseSignalStateResult, IsLoading) else UsePlaceholderLocalizationModule(Config)
+	local CampaignCopy = if FFlagClaimSheetWaitForCampaignStringsModule then getCampaignCopy(UseSignalStateResult, IsLoading) else UsePlaceholderLocalizationModule(config)
 	local FeatureRobloxSubscriptionDisclosureTTClaimTerms = UseSignalStateResult["Feature.RobloxSubscription.Disclosure.TTClaimTerms"]
 	local FeatureRobloxSubscriptionLabelNoPaymentRequired = if FFlagClaimSheetNoPaymentRequiredPillModule then UseSignalStateResult["Feature.RobloxSubscription.Label.NoPaymentRequired"] else nil
 	local Title = PurchaseUIOptions.title or CampaignCopy.title
@@ -142,24 +137,24 @@ return function(p1)
 	
 	if FFlagClaimSheetWaitForCampaignStringsModule then
 		ReactModule.useEffect(function()
-			-- upvalues: IsMissing (ref), Enabled (ref), LogRobloxSubscriptionUpsellCounterModule (upval), RobloxSubscriptionUpsellTelemetryModule (upval), IsCtaTextMatch (copy), TransitionToErrorModule (upval), ErrorReasonModule (upval)
-			if IsMissing and Enabled then
+			-- upvalues: IsMissing (ref), v1 (ref), LogRobloxSubscriptionUpsellCounterModule (upval), RobloxSubscriptionUpsellTelemetryModule (upval), IsCtaTextMatch (copy), TransitionToErrorModule (upval), ErrorReasonModule (upval)
+			if IsMissing and v1 then
 				LogRobloxSubscriptionUpsellCounterModule(RobloxSubscriptionUpsellTelemetryModule.RobloxSubscriptionTTSheetCopyMissingCounter)
 				
 				if IsCtaTextMatch then
 					TransitionToErrorModule(ErrorReasonModule.GenericError, "useTTSheetSlots")
 				end
 			end
-		end, { IsMissing, Enabled, IsCtaTextMatch })
+		end, { IsMissing, v1, IsCtaTextMatch })
 	end
 	local Elements = {}
 	
-	for LayoutOrder, Value in List do
-		if not FFlagClaimSheetWaitForCampaignStringsModule or CampaignCopy[Value.stringName] ~= "" then
+	for LayoutOrder, value in list do
+		if not FFlagClaimSheetWaitForCampaignStringsModule or CampaignCopy[value.stringName] ~= "" then
 			Elements[`Benefit{LayoutOrder}`] = ReactModule.createElement(FeatureRowModule, {
 				layoutOrder = LayoutOrder,
-				iconName = Value.iconName,
-				text = CampaignCopy[Value.stringName]
+				iconName = value.iconName,
+				text = CampaignCopy[value.stringName]
 			})
 		end
 	end

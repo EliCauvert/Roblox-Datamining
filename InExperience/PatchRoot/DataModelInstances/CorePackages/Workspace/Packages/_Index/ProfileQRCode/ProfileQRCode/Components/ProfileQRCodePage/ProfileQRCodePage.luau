@@ -1,19 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.3ms ]]
-
-local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
+﻿local ProfileQRCode = script:FindFirstAncestor("ProfileQRCode")
 local Parent = ProfileQRCode.Parent
 local ReactModule = require(Parent.React)
 local UIBloxModule = require(Parent.UIBlox)
-local LocalizationModule = require(Parent.Localization)
-local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
-local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local Contexts = require(Parent.SocialLuaAnalytics).Analytics.Enums.Contexts
 local ProfileShareLinksModule = require(Parent.ProfileShareLinks)
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
 local UseProfileShareLinkFunction = ProfileShareLinksModule.Hooks.useProfileShareLink
 local ProfileSharePolicyEnum = ProfileShareLinksModule.Enums.ProfileSharePolicyEnum
-local RoactUtilsModule = require(Parent.RoactUtils)
 local UseCloseWithBackButtonFunction = require(Parent.AppBlox).useCloseWithBackButton
 local Button = UIBloxModule.App.Button.Button
 local StyledTextLabel = UIBloxModule.App.Text.StyledTextLabel
@@ -32,11 +25,11 @@ local ProfileQRCodeTopElementsModule = require(ProfileQRCode.Components.ProfileQ
 local QRCodeViewModule = require(ProfileQRCode.Components.QRCodeView)
 local TextKeysModule = require(ProfileQRCode.Common.TextKeys)
 local UseIsWideModeFunction = require(Parent.SocialCommon).Hooks.useIsWideMode
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local UseFocusGuiObjectFunction = ReactFocusNavigationModule.useFocusGuiObject
-local UseLastInputModeFunction = FocusNavigationUtilsModule.useLastInputMode
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local UseFocusGuiObjectFunction = require(Parent.ReactFocusNavigation).useFocusGuiObject
+local UseLastInputModeFunction = require(Parent.FocusNavigationUtils).useLastInputMode
 local _Color3 = Color3.new(1, 1, 1)
 local FFlagProfileQRCodeFixFocusNavigationModule = require(ProfileQRCode.Flags.FFlagProfileQRCodeFixFocusNavigation)
 local FFlagProfileQRCodeGamepadBackFixModule = require(ProfileQRCode.Flags.FFlagProfileQRCodeGamepadBackFix)
@@ -64,16 +57,18 @@ return function(p1)
 	})
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
-		local Data = {
+		local config = {
 			detail = "https://en.help.roblox.com/hc/en-us/articles/37725513985812",
 			name = AppPage.GenericWebPage,
 			extraProps = { title = "" }
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
-			NavigationCommands.down(NavigationCommands.fromLegacyPage(Data))
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
+			
+			return
 		else
-			UseDispatchResult(NavigateDownFunction(Data, nil))
+			UseDispatchResult(NavigateDownFunction(config, nil))
 		end
 	end, { UseDispatchResult })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -149,6 +144,8 @@ return function(p1)
 					-- upvalues: UseStateResult2 (copy)
 					if Frame.AbsoluteSize.Y >= 450 then
 						UseStateResult2(true)
+						
+						return
 					else
 						UseStateResult2(false)
 					end

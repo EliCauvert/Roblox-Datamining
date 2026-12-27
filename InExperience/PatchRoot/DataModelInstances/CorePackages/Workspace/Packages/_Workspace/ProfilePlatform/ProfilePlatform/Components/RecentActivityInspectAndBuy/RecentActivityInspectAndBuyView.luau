@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -51,14 +48,14 @@ return function(p1)
 	})
 	local Elements = {}
 	
-	for Index, DisplayItem in p1.displayItems do
-		local Id = DisplayItem.id
+	for Index, displayItem in p1.displayItems do
+		local Id = displayItem.id
 		Elements[`item_{Id}`] = ReactModule.createElement(CatalogItemRowCardContainerModule, {
 			rowHeight = 72,
-			asset = DisplayItem,
+			asset = displayItem,
 			index = Index,
 			isChecked = p1.selectedItems[Id] == true,
-			isPurchasable = IsItemPurchasableFunction(DisplayItem),
+			isPurchasable = IsItemPurchasableFunction(displayItem),
 			localizedStrings = UseMemoResult,
 			priceStatusLocalized = UseLocalizationResult,
 			onToggleItem = p1.onToggleItem,

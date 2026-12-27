@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local function isInVisibleWindow(Frame: Frame, Frame1: Frame): boolean
+﻿local function isInVisibleWindow(Frame: Frame, Frame1: Frame): boolean
 	local Frame2 = Frame
 	while Frame2 ~= nil and Frame2 ~= Frame1 do
 		if Frame2:IsA("GuiObject") and not Frame2.Visible then

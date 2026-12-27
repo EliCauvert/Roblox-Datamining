@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-game:DefineFastFlag("LuaAppEnableCompactDataModelPayload", false)
+﻿game:DefineFastFlag("LuaAppEnableCompactDataModelPayload", false)
 game:DefineFastFlag("LuaAppEnableWebViewStateTrackerInDataModelStreaming", false)
 local LuaAppDisableDataModelStreamingInStudio = game:DefineFastFlag("LuaAppDisableDataModelStreamingInStudio", false)
 local RunService = game:GetService("RunService")
@@ -15,7 +12,7 @@ local GetDataModelRootModule = require(script.Parent.getDataModelRoot)
 local CompactDataModelPayloadModule = require(script.Parent.compactDataModelPayload)
 local WebViewStateTracker = require(Parent.WebViewUtils).WebViewStateTracker
 local v1 = require(script.Parent.getDataModelStreamAllowedHosts)()
-local Index = 0
+local Count = 0
 local v2 = nil
 local WebSocketService = nil
 local Success, _ = pcall(function()
@@ -24,29 +21,23 @@ local Success, _ = pcall(function()
 end)
 
 if Success then
-	local function splitIntoChunks(Text: string, A: number)
-		local Segments = {}
+	local function splitIntoChunks(Text: string, p1: number)
+		local List = {}
 		
-		for i = 1, #Text, A do
-			table.insert(Segments, (string.sub(Text, i, i + A - 1)))
+		for i = 1, #Text, p1 do
+			table.insert(List, (string.sub(Text, i, i + p1 - 1)))
 		end
-		return Segments
+		return List
 	end
 	
-	local function streamDataModel(p1, Guid, p2)
+	local function streamDataModel(p2, RequestId, Properties)
 		-- upvalues: WebViewStateTracker (copy), FFlagEnableWebViewStateTracker (copy), HttpService (copy), CompactDataModelPayloadModule (copy), GetDataModelRootModule (copy), DataModelStreaming (copy), splitIntoChunks (copy)
 		local Success, Result = pcall(function()
-			-- upvalues: WebViewStateTracker (upval), FFlagEnableWebViewStateTracker (upval), HttpService (upval), CompactDataModelPayloadModule (upval), GetDataModelRootModule (upval), p2 (copy)
-			if WebViewStateTracker and FFlagEnableWebViewStateTracker and game:GetFastFlag("LuaAppEnableWebViewStateTrackerInDataModelStreaming") and WebViewStateTracker.isOpen() then
-				return HttpService:JSONEncode({
-					type = "webview",
-					webViewMetadata = WebViewStateTracker.getWebViewMetadata()
-				})
-			elseif game:GetFastFlag("LuaAppEnableCompactDataModelPayload") then
-				return HttpService:JSONEncode(CompactDataModelPayloadModule(GetDataModelRootModule(p2)))
-			else
-				return HttpService:JSONEncode(GetDataModelRootModule(p2))
-			end
+			-- upvalues: WebViewStateTracker (upval), FFlagEnableWebViewStateTracker (upval), HttpService (upval), CompactDataModelPayloadModule (upval), GetDataModelRootModule (upval), Properties (copy)
+			return if WebViewStateTracker and FFlagEnableWebViewStateTracker and game:GetFastFlag("LuaAppEnableWebViewStateTrackerInDataModelStreaming") and WebViewStateTracker.isOpen() then HttpService:JSONEncode({
+				type = "webview",
+				webViewMetadata = WebViewStateTracker.getWebViewMetadata()
+			}) elseif game:GetFastFlag("LuaAppEnableCompactDataModelPayload") then HttpService:JSONEncode(CompactDataModelPayloadModule(GetDataModelRootModule(Properties))) else HttpService:JSONEncode(GetDataModelRootModule(Properties))
 		end)
 		
 		if not Success then
@@ -58,27 +49,33 @@ if Success then
 		local SplitIntoChunksResult = splitIntoChunks(Result, 262144)
 		local CountSplitIntoChunksResult = #SplitIntoChunksResult
 		
-		for i, Value in ipairs(SplitIntoChunksResult) do
-			p1:Send(`DM_STREAM_CHUNK:{Guid}:{CountSplitIntoChunksResult}:{i}:{Value}`)
+		for i, value in ipairs(SplitIntoChunksResult) do
+			p2:Send(`DM_STREAM_CHUNK:{RequestId}:{CountSplitIntoChunksResult}:{i}:{value}`)
 		end
 	end
 	
-	local function getHostToTry() --[[ Line: 83 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: v2 (ref), Index (ref), v1 (copy)
+	local function _()
+		-- upvalues: v2 (ref), Count (ref), v1 (copy)
 		if v2 then
 			return v2
 		else
-			Index += 1
+			Count += 1
 			
-			return if #v1 < Index then nil else v1[Index]
+			return if #v1 < Count then nil else v1[Count]
 		end
 	end
 	
 	local function startDataModelStreamWsClient(Text)
-		-- upvalues: v2 (ref), Index (ref), v1 (copy), WebSocketService (ref), DataModelStreaming (copy), startDataModelStreamWsClient (copy), HttpService (copy), streamDataModel (copy), getHostToTry (copy)
-		local HostToTry = getHostToTry()
-		if not HostToTry then return end
-		local Text1: string = HostToTry
+		-- upvalues: v2 (ref), Count (ref), v1 (copy), WebSocketService (ref), DataModelStreaming (copy), startDataModelStreamWsClient (copy), HttpService (copy), streamDataModel (copy)
+		local v3 = nil
+		if v2 then
+			v3 = v2
+		else
+			Count += 1
+			v3 = if Count > #v1 then nil else v1[Count]
+		end
+		if not v3 then return end
+		local Text1: string = v3
 		
 		if Text then
 			Text1 ..= "/?source=" .. Text
@@ -96,8 +93,8 @@ if Success then
 				startDataModelStreamWsClient(Text)
 			end)
 			Result1.MessageReceived:Connect(function(Text)
-				-- upvalues: v2 (upval), HostToTry (copy), HttpService (upval), streamDataModel (upval), Result1 (ref)
-				v2 = HostToTry
+				-- upvalues: v2 (upval), v3 (copy), HttpService (upval), streamDataModel (upval), Result1 (ref)
+				v2 = v3
 				
 				if Text:match("%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x") then
 					print("[" .. "DataModelStreaming" .. "] uuid[" .. Text .. "]")
@@ -108,14 +105,11 @@ if Success then
 				end)
 				
 				if Success and Result.type == "data_model" then
-					local Guid = HttpService:GenerateGUID(false)
-					
-					if Result.request_id then
-						Guid = Result.request_id
-					end
-					streamDataModel(Result1, Guid, Result.properties)
+					streamDataModel(Result1, if Result.request_id then Result.request_id else HttpService:GenerateGUID(false), Result.properties)
 				end
 			end)
+			
+			return
 		else
 			DataModelStreaming:error("Failed to create WebSocket client")
 		end
@@ -137,15 +131,19 @@ if Success then
 				end)
 				startDataModelStreamWsClient(p3)
 			end)
+			
+			return
 		end
 	end
 	
 	return function(p3)
 		-- upvalues: FFlagLuaAppEnableInExperienceDataModelStreamStarter (copy), LuaAppDisableDataModelStreamingInStudio (copy), RunService (copy), initDataModelStreamWsClientWithVPNGate (copy)
-		local p4 = if FFlagLuaAppEnableInExperienceDataModelStreamStarter then p3 or "ua" else nil
+		local P9 = if FFlagLuaAppEnableInExperienceDataModelStreamStarter then p3 or "ua" else nil
 		
 		if not LuaAppDisableDataModelStreamingInStudio or not RunService:IsStudio() then
-			initDataModelStreamWsClientWithVPNGate(p4)
+			initDataModelStreamWsClientWithVPNGate(P9)
+			
+			return
 		end
 	end
 else

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.1ms ]]
-
-local function parsePath(Text: string)
+﻿local function parsePath(Text: string)
 	local Parts = string.split(Text, "/")
 	
 	for i = #Parts, 1, -1 do
@@ -12,15 +9,15 @@ local function parsePath(Text: string)
 	return Parts
 end
 
-local function isManifestResolved(InstanceDoesNotExists, ManifestSizeTarget): boolean --[[ Line: 14 | Recovered 1 call inlined by the compiler ]]
-	local Count = 0
+local function _(List, Count): boolean
+	local Count1 = 0
 	
-	for _ in pairs(InstanceDoesNotExists) do
-		Count += 1
+	for _ in pairs(List) do
+		Count1 += 1
 	end
-	assert(Count <= ManifestSizeTarget, Count)
+	assert(Count1 <= Count, Count1)
 	
-	return Count == ManifestSizeTarget
+	return Count1 == Count
 end
 
 local function unbindNodeDescend(p1, RootInstToManifestIsNil)
@@ -30,8 +27,8 @@ local function unbindNodeDescend(p1, RootInstToManifestIsNil)
 	local Connections = p1.connections
 	
 	if Connections then
-		for _, Connection in ipairs(Connections) do
-			Connection:Disconnect()
+		for _, connection in ipairs(Connections) do
+			connection:Disconnect()
 		end
 		table.clear(Connections)
 	end
@@ -41,17 +38,17 @@ local function unbindNodeDescend(p1, RootInstToManifestIsNil)
 	local Children = p1.children
 	
 	if Children then
-		for _, Child in pairs(Children) do
-			unbindNodeDescend(Child, RootInstToManifestIsNil)
+		for _, child in pairs(Children) do
+			unbindNodeDescend(child, RootInstToManifestIsNil)
 		end
 	end
 end
 
-local Module = {}
-Module.__index = Module
+local AtomicBindingModule = {}
+AtomicBindingModule.__index = AtomicBindingModule
 
-function Module.new(List, _boundFn)
-	-- upvalues: parsePath (copy), Module (copy)
+function AtomicBindingModule.new(List, _boundFn)
+	-- upvalues: parsePath (copy), AtomicBindingModule (copy)
 	local _dtorMap = {}
 	local _connections = {}
 	local _rootInstToRootNode = {}
@@ -59,8 +56,8 @@ function Module.new(List, _boundFn)
 	local _parsedManifest = {}
 	local _manifestSizeTarget = 1
 	
-	for i, Value in pairs(List) do
-		_parsedManifest[i] = parsePath(Value)
+	for i, value in pairs(List) do
+		_parsedManifest[i] = parsePath(value)
 		_manifestSizeTarget += 1
 	end
 	return (setmetatable({
@@ -71,10 +68,10 @@ function Module.new(List, _boundFn)
 		_connections = _connections,
 		_rootInstToRootNode = _rootInstToRootNode,
 		_rootInstToManifest = _rootInstToManifest
-	}, Module))
+	}, AtomicBindingModule))
 end
 
-function Module:_startBoundFn(Key, InstanceDoesNotExists)
+function AtomicBindingModule:_startBoundFn(Key, InstanceDoesNotExists)
 	local BoundFnFunction = self._boundFn
 	local DtorMap = self._dtorMap
 	local Callback: () -> () = DtorMap[Key]
@@ -90,7 +87,7 @@ function Module:_startBoundFn(Key, InstanceDoesNotExists)
 	end
 end
 
-function Module:_stopBoundFn(Key)
+function AtomicBindingModule:_stopBoundFn(Key)
 	local DtorMap = self._dtorMap
 	local Callback: () -> () = DtorMap[Key]
 	
@@ -100,8 +97,8 @@ function Module:_stopBoundFn(Key)
 	end
 end
 
-function Module:bindRoot(Key)
-	-- upvalues: unbindNodeDescend (copy), isManifestResolved (copy)
+function AtomicBindingModule:bindRoot(Key)
+	-- upvalues: unbindNodeDescend (copy)
 	debug.profilebegin("AtomicBinding:BindRoot")
 	local ParsedManifest = self._parsedManifest
 	local RootInstToRootNode = self._rootInstToRootNode
@@ -112,21 +109,21 @@ function Module:bindRoot(Key)
 	local InstanceDoesNotExists = {}
 	RootInstToManifest[Key] = InstanceDoesNotExists
 	debug.profilebegin("BuildTree")
-	local Data = { alias = "root", instance = Key }
+	local config = { alias = "root", instance = Key }
 	
 	if next(ParsedManifest) then
-		Data.children = {}
-		Data.connections = {}
+		config.children = {}
+		config.connections = {}
 	end
-	RootInstToRootNode[Key] = Data
+	RootInstToRootNode[Key] = config
 	
-	for Alias, Value in pairs(ParsedManifest) do
-		local Data1 = Data
+	for Alias, value in pairs(ParsedManifest) do
+		local config1 = config
 		
-		for i, Value1 in ipairs(Value) do
-			local Child = Data1.children[Value1] or {}
+		for i, value1 in ipairs(value) do
+			local Child = config1.children[value1] or {}
 			
-			if i == #Value then
+			if i == #value then
 				if Child.alias ~= nil then
 					error("Multiple aliases assigned to one instance")
 				end
@@ -135,14 +132,14 @@ function Module:bindRoot(Key)
 				Child.children = Child.children or {}
 				Child.connections = Child.connections or {}
 			end
-			Data1.children[Value1] = Child
-			Data1 = Child
+			config1.children[value1] = Child
+			config1 = Child
 		end
 	end
 	debug.profileend()
 	
 	local function processNode(p2)
-		-- upvalues: InstanceDoesNotExists (copy), processNode (copy), self (copy), Key (copy), unbindNodeDescend (upval), ManifestSizeTarget (copy), isManifestResolved (upval)
+		-- upvalues: InstanceDoesNotExists (copy), processNode (copy), self (copy), Key (copy), unbindNodeDescend (upval), ManifestSizeTarget (copy)
 		local InstanceDoesNotExist = assert(p2.instance, "instance does not exist")
 		local Children = p2.children
 		local Alias = p2.alias
@@ -159,6 +156,8 @@ function Module:bindRoot(Key)
 				if Child1 and Child1.instance == nil then
 					Child1.instance = Child
 					processNode(Child1)
+					
+					return
 				end
 			end
 			
@@ -185,11 +184,11 @@ function Module:bindRoot(Key)
 				end
 			end
 			
-			for _, Child1 in ipairs(InstanceDoesNotExist:GetChildren()) do
-				local Child = Children[Child1.Name]
+			for _, child in ipairs(InstanceDoesNotExist:GetChildren()) do
+				local Child = Children[child.Name]
 				
 				if Child and Child.instance == nil then
-					Child.instance = Child1
+					Child.instance = child
 					processNode(Child)
 				end
 			end
@@ -197,19 +196,26 @@ function Module:bindRoot(Key)
 			table.insert(p2.connections, InstanceDoesNotExist.ChildRemoved:Connect(processDeleteChild))
 		end
 		if NoChildren then
-			if isManifestResolved(InstanceDoesNotExists, ManifestSizeTarget) then
+			local Count = 0
+			
+			for _ in pairs(InstanceDoesNotExists) do
+				Count += 1
+			end
+			assert(Count <= ManifestSizeTarget, Count)
+			
+			if Count == ManifestSizeTarget then
 				self:_startBoundFn(Key, InstanceDoesNotExists)
 			end
 		end
 	end
 	
 	debug.profilebegin("ResolveTree")
-	processNode(Data)
+	processNode(config)
 	debug.profileend()
 	debug.profileend()
 end
 
-function Module:unbindRoot(Key)
+function AtomicBindingModule:unbindRoot(Key)
 	-- upvalues: unbindNodeDescend (copy)
 	local RootInstToRootNode = self._rootInstToRootNode
 	local RootInstToManifest = self._rootInstToManifest
@@ -223,27 +229,27 @@ function Module:unbindRoot(Key)
 	RootInstToManifest[Key] = nil
 end
 
-function Module:destroy()
+function AtomicBindingModule:destroy()
 	-- upvalues: unbindNodeDescend (copy)
 	debug.profilebegin("AtomicBinding:destroy")
 	
-	for _, Value in pairs(self._dtorMap) do
-		Value:destroy()
+	for _, value in pairs(self._dtorMap) do
+		value:destroy()
 	end
 	table.clear(self._dtorMap)
 	
-	for _, Connection in ipairs(self._connections) do
-		Connection:Disconnect()
+	for _, connection in ipairs(self._connections) do
+		connection:Disconnect()
 	end
 	table.clear(self._connections)
 	local RootInstToManifest = self._rootInstToManifest
 	
-	for i, Value1 in pairs(self._rootInstToRootNode) do
-		unbindNodeDescend(Value1, (assert(RootInstToManifest[i], "rootInstToManifest is nil")))
+	for i, value1 in pairs(self._rootInstToRootNode) do
+		unbindNodeDescend(value1, (assert(RootInstToManifest[i], "rootInstToManifest is nil")))
 	end
 	table.clear(self._rootInstToManifest)
 	table.clear(self._rootInstToRootNode)
 	debug.profileend()
 end
 
-return Module
+return AtomicBindingModule

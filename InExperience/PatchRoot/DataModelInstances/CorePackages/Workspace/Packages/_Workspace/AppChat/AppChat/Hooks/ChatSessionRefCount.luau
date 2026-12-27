@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local SessionService = game:GetService("SessionService")
+﻿local SessionService = game:GetService("SessionService")
 local Parent = script:FindFirstAncestor("AppChat").Parent
 local String = require(Parent.LuauPolyfill).String
 local SessionType = require(Parent.RobloxAppSessionization).SessionType
@@ -23,7 +20,7 @@ local function createL3Session(SessionService)
 	end
 end
 
-local function destroyL3Session(SessionService)
+local function _(SessionService)
 	-- upvalues: AppChatSessionName (copy)
 	if SessionService:SessionExists(AppChatSessionName) then
 		SessionService:RemoveSession(AppChatSessionName)
@@ -33,7 +30,7 @@ end
 return {
 	acquire = function(p1)
 		-- upvalues: SessionService (copy), Count1 (ref), Count (ref), createL3Session (copy)
-		local p2 = p1 or SessionService
+		local P2 = p1 or SessionService
 		
 		if Count1 > 0 then
 			Count1 -= 1
@@ -43,26 +40,26 @@ return {
 		Count += 1
 		
 		if Count == 1 then
-			createL3Session(p2)
+			createL3Session(P2)
 		end
 	end,
 	release = function(p1)
 		-- upvalues: SessionService (copy), Count (ref), AppChatSessionName (copy)
-		local p2 = p1 or SessionService
+		local P3 = p1 or SessionService
 		Count -= 1
 		
-		if Count == 0 and p2:SessionExists(AppChatSessionName) then
-			p2:RemoveSession(AppChatSessionName)
+		if Count == 0 and P3:SessionExists(AppChatSessionName) then
+			P3:RemoveSession(AppChatSessionName)
 		end
 	end,
 	reserve = function(p1)
 		-- upvalues: SessionService (copy), Count1 (ref), Count (ref), createL3Session (copy)
-		local p2 = p1 or SessionService
+		local P4 = p1 or SessionService
 		Count1 += 1
 		Count += 1
 		
 		if Count == 1 then
-			createL3Session(p2)
+			createL3Session(P4)
 		end
 	end,
 	getCount = function()

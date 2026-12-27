@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local function slice(Text: string, A: number, B: number): string?
+﻿local function slice(Text: string, p1: number, p2: number): string?
 	local Length = utf8.len(Text)
 	
 	if Length == nil then
 		return nil
-	elseif B < A then
+	elseif p2 < p1 then
 		return ""
-	elseif A < 1 or Length < B then
+	elseif p1 < 1 or Length < p2 then
 		return nil
 	else
-		local OffsetResult = utf8.offset(Text, A)
+		local OffsetResult = utf8.offset(Text, p1)
 		
 		if OffsetResult == nil then
 			return nil
 		else
-			local OffsetResult1 = utf8.offset(Text, B + 1)
+			local OffsetResult1 = utf8.offset(Text, p2 + 1)
 			
 			return if OffsetResult1 == nil then string.sub(Text, OffsetResult) else string.sub(Text, OffsetResult, OffsetResult1 - 1)
 		end
@@ -24,23 +21,23 @@ local function slice(Text: string, A: number, B: number): string?
 end
 
 return {
-	splice = function(Text: string, A: number, B: number, Text1)
+	splice = function(Text: string, p1: number, p2: number, Text1)
 		local Length = utf8.len(Text)
 		local Length1 = utf8.len(Text1)
 		
 		if Length == nil or Length1 == nil then
 			return nil, nil
-		elseif A < 1 or B < A or Length < B then
+		elseif p1 < 1 or p2 < p1 or Length < p2 then
 			return nil, nil
 		else
-			local OffsetResult = utf8.offset(Text, A)
+			local OffsetResult = utf8.offset(Text, p1)
 			
 			if OffsetResult == nil then
 				return nil, nil
 			else
-				local OffsetResult1 = utf8.offset(Text, B + 1)
+				local OffsetResult1 = utf8.offset(Text, p2 + 1)
 				
-				return string.sub(Text, 1, OffsetResult - 1) .. Text1 .. (if OffsetResult1 == nil then "" else string.sub(Text, OffsetResult1)), A + Length1
+				return string.sub(Text, 1, OffsetResult - 1) .. Text1 .. (if OffsetResult1 == nil then "" else string.sub(Text, OffsetResult1)), p1 + Length1
 			end
 		end
 	end,

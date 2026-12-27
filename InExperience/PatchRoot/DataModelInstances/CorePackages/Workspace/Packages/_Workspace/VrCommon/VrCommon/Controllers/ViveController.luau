@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.7ms ]]
-
-local VRService = game:GetService("VRService")
+﻿local VRService = game:GetService("VRService")
 local CreateFunction = require(script:FindFirstAncestor("VrCommon").Parent.AppCommonLib).Create
-local Data = {
+local config = {
 	Body = {
-		size = Vector3.new(0.39100000262260437, 0.2770000100135803, 0.7310000061988831),
+		size = vector.create(0.39100000262260437, 0.2770000100135803, 0.7310000061988831),
 		meshId = "rbxassetid://433286977",
 		textureId = "rbxassetid://433287000",
 		offset = CFrame.new(0, -0.115, 0.213)
@@ -26,19 +23,19 @@ local Data = {
 		meshId = "rbxassetid://433291265",
 		textureId = "rbxassetid://433291278",
 		offset = CFrame.new(0, 0.005, 0.294),
-		moveOffset = CFrame.new(Vector3.new(-0, -0.0009974209824576974, -7.177444058470428e-05))
+		moveOffset = CFrame.new(vector.create(-0, -0.0009974209824576974, -7.177444058470428e-05))
 	},
 	MenuButton = {
 		meshId = "rbxassetid://433288124",
 		textureId = "rbxassetid://433288134",
 		offset = CFrame.new(0, 0.016, 0.068),
-		moveOffset = CFrame.new(Vector3.new(-0, -0.000999877811409533, 1.5630490452167578e-05))
+		moveOffset = CFrame.new(vector.create(-0, -0.000999877811409533, 1.5630490452167578e-05))
 	},
 	Trackpad = {
 		meshId = "rbxassetid://433288821",
 		textureId = "rbxassetid://433288836",
 		offset = CFrame.new(0, 0, 0.163),
-		moveOffset = CFrame.new(Vector3.new(-0, -0.0009935068665072322, -0.000113772286567837))
+		moveOffset = CFrame.new(vector.create(-0, -0.0009935068665072322, -0.000113772286567837))
 	},
 	Trigger = {
 		meshId = "rbxassetid://433288767",
@@ -53,29 +50,29 @@ local Data = {
 	ButtonA = {
 		meshId = "rbxassetid://922444331",
 		textureId = "rbxasset://textures/ui/VR/ButtonA.png",
-		offset = CFrame.new(-0, 0.0115499999, 0.197307006) * CFrame.Angles(0, math.pi, 0),
+		offset = CFrame.new(-0, 0.0115499999, 0.197307006) * CFrame.Angles(0, 3.141592653589793, 0),
 		moveOffset = CFrame.new(0, -0.005, 0)
 	},
 	ButtonB = {
 		meshId = "rbxassetid://922454202",
 		textureId = "rbxasset://textures/ui/VR/ButtonB.png",
-		offset = CFrame.new(0.0391042456, 0.0154935224, 0.161779419) * CFrame.Angles(0, math.pi, 0),
+		offset = CFrame.new(0.0391042456, 0.0154935224, 0.161779419) * CFrame.Angles(0, 3.141592653589793, 0),
 		moveOffset = CFrame.new(0, -0.005, 0)
 	},
 	ButtonX = {
 		meshId = "rbxassetid://922453111",
 		textureId = "rbxasset://textures/ui/VR/ButtonX.png",
-		offset = CFrame.new(-0.0390719995, 0.0154770007, 0.161733001) * CFrame.Angles(0, math.pi, 0),
+		offset = CFrame.new(-0.0390719995, 0.0154770007, 0.161733001) * CFrame.Angles(0, 3.141592653589793, 0),
 		moveOffset = CFrame.new(0, -0.005, 0)
 	},
 	ButtonY = {
 		meshId = "rbxassetid://922455502",
 		textureId = "rbxasset://textures/ui/VR/ButtonY.png",
-		offset = CFrame.new(0, 0.0197229274, 0.126810834) * CFrame.Angles(0, math.pi, 0),
+		offset = CFrame.new(0, 0.0197229274, 0.126810834) * CFrame.Angles(0, 3.141592653589793, 0),
 		moveOffset = CFrame.new(0, -0.005, 0)
 	}
 }
-local Map = {
+local config1 = {
 	[Enum.KeyCode.ButtonL1] = "LeftGrip",
 	[Enum.KeyCode.ButtonL2] = "Trigger",
 	[Enum.KeyCode.ButtonL3] = "Trackpad",
@@ -92,79 +89,79 @@ local Map = {
 	[Enum.KeyCode.ButtonY] = "ButtonY"
 }
 local Granite = Enum.Material.Granite
-local Module = {}
-Module.__index = Module
-local Map1 = {
+local ViveController = {}
+ViveController.__index = ViveController
+local config2 = {
 	[Enum.UserCFrame.LeftHand] = Enum.VRTouchpad.Left,
 	[Enum.UserCFrame.RightHand] = Enum.VRTouchpad.Right
 }
 
-function Module.new(UserCFrame)
-	-- upvalues: Module (copy), Map1 (copy), VRService (copy), CreateFunction (copy), Data (copy), Granite (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.userCFrame = UserCFrame
-	Meta.touchpad = Map1[Meta.userCFrame]
-	Meta.touchpadMode = VRService:GetTouchpadMode(Meta.touchpad)
-	Meta.onTouchpadModeChangedConn = VRService.TouchpadModeChanged:connect(function(...)
-		-- upvalues: Meta (copy)
-		Meta:onTouchpadModeChanged(...)
+function ViveController.new(UserCFrame)
+	-- upvalues: ViveController (copy), config2 (copy), VRService (copy), CreateFunction (copy), config (copy), Granite (copy)
+	local self = setmetatable({}, ViveController)
+	self.userCFrame = UserCFrame
+	self.touchpad = config2[self.userCFrame]
+	self.touchpadMode = VRService:GetTouchpadMode(self.touchpad)
+	self.onTouchpadModeChangedConn = VRService.TouchpadModeChanged:connect(function(...)
+		-- upvalues: self (copy)
+		self:onTouchpadModeChanged(...)
 	end)
-	Meta.model = CreateFunction("Model")({ Name = "ViveController", Archivable = false })
-	Meta.origin = CreateFunction("Part")({
+	self.model = CreateFunction("Model")({ Name = "ViveController", Archivable = false })
+	self.origin = CreateFunction("Part")({
 		Name = "Origin",
 		Anchored = true,
 		Transparency = 1,
-		Size = Vector3.new(0.05000000074505806, 0.05000000074505806, 0.05000000074505806),
+		Size = vector.create(0.05000000074505806, 0.05000000074505806, 0.05000000074505806),
 		CanCollide = false,
 		CanQuery = false,
 		CanTouch = false,
-		Parent = Meta.model
+		Parent = self.model
 	})
-	Meta.scale = 1
-	Meta.parts = {}
+	self.scale = 1
+	self.parts = {}
 	
-	for Name, Entry in pairs(Data) do
-		local ScaledScale: vector = Vector3.new(0.032999999821186066, 0.032999999821186066, 0.032999999821186066)
+	for Name, value in pairs(config) do
+		local ScaledScale: vector = vector.create(0.032999999821186066, 0.032999999821186066, 0.032999999821186066)
 		
-		if Entry.scale then
-			ScaledScale *= Entry.scale
+		if value.scale then
+			ScaledScale *= value.scale
 		end
 		local Parent = CreateFunction("Part")({
 			Anchored = true,
 			CanCollide = false,
 			CanQuery = false,
 			CanTouch = false,
-			Parent = Meta.model,
+			Parent = self.model,
 			Name = Name,
 			Material = Granite,
-			Size = Entry.size or Vector3.new(0.05000000074505806, 0.05000000074505806, 0.05000000074505806),
-			CFrame = Meta.origin.CFrame * Entry.offset
+			Size = value.size or vector.create(0.05000000074505806, 0.05000000074505806, 0.05000000074505806),
+			CFrame = self.origin.CFrame * value.offset
 		})
 		local _ = CreateFunction("SpecialMesh")({
 			Name = "Mesh",
 			Parent = Parent,
-			MeshId = Entry.meshId,
-			TextureId = Entry.textureId,
+			MeshId = value.meshId,
+			TextureId = value.textureId,
 			Scale = ScaledScale
 		})
 		local _ = CreateFunction("Weld")({
 			Name = "Weld",
 			Parent = Parent,
-			Part0 = Meta.origin,
+			Part0 = self.origin,
 			Part1 = Parent,
-			C0 = Entry.offset
+			C0 = value.offset
 		})
-		Meta.parts[Name] = Parent
+		self.parts[Name] = Parent
 	end
 	local Parent = CreateFunction("Part")({
 		Name = "TrackpadIndicator",
 		Anchored = true,
 		Transparency = 1,
-		Size = Vector3.new(0.05000000074505806, 0.05000000074505806, 0.05000000074505806),
+		Size = vector.create(0.05000000074505806, 0.05000000074505806, 0.05000000074505806),
 		CanCollide = false,
 		CanQuery = false,
 		CanTouch = false,
-		Parent = Meta.model,
+		Parent = self.model,
 		Material = Enum.Material.Neon,
 		BrickColor = BrickColor.new("Institutional white"),
 		Shape = Enum.PartType.Ball
@@ -172,18 +169,18 @@ function Module.new(UserCFrame)
 	CreateFunction("Weld")({
 		Name = "Weld",
 		Parent = Parent,
-		Part0 = Meta.origin,
+		Part0 = self.origin,
 		Part1 = Parent,
-		C0 = Data.Trackpad.offset
+		C0 = config.Trackpad.offset
 	})
-	Meta.parts.TrackpadIndicator = Parent
-	Meta.model.PrimaryPart = Meta.origin
-	Meta:onTouchpadModeChanged(Meta.touchpad, VRService:GetTouchpadMode(Meta.touchpad))
+	self.parts.TrackpadIndicator = Parent
+	self.model.PrimaryPart = self.origin
+	self:onTouchpadModeChanged(self.touchpad, VRService:GetTouchpadMode(self.touchpad))
 	
-	return Meta
+	return self
 end
 
-function Module:setPartVisible(p1, p2)
+function ViveController:setPartVisible(p1, p2)
 	local Part = self.parts[p1]
 	
 	if Part then
@@ -191,36 +188,36 @@ function Module:setPartVisible(p1, p2)
 	end
 end
 
-function Module:setABXYEnabled(p1)
+function ViveController:setABXYEnabled(p1)
 	self:setPartVisible("ButtonA", p1)
 	self:setPartVisible("ButtonB", p1)
 	self:setPartVisible("ButtonX", p1)
 	self:setPartVisible("ButtonY", p1)
 end
 
-function Module:setCFrame(CF)
+function ViveController:setCFrame(CF)
 	self.model:SetPrimaryPartCFrame(CF)
 end
 
-function Module:setCFrameAndScale(CF, Scale)
-	-- upvalues: Data (copy)
+function ViveController:setCFrameAndScale(CF, Scale)
+	-- upvalues: config (copy)
 	self.model:SetPrimaryPartCFrame(CF)
 	
 	if self.scale ~= Scale then
 		self.scale = Scale
 		
-		for i, Entry in pairs(Data) do
+		for i, value in pairs(config) do
 			local Part = self.parts[i]
 			
 			if Part then
-				local ScaledScale: vector = Vector3.new(0.032999999821186066, 0.032999999821186066, 0.032999999821186066)
+				local ScaledScale: vector = vector.create(0.032999999821186066, 0.032999999821186066, 0.032999999821186066)
 				
-				if Entry.scale then
-					ScaledScale *= Entry.scale
+				if value.scale then
+					ScaledScale *= value.scale
 				end
 				local Mesh = Part:FindFirstChild("Mesh")
 				local Weld = Part:FindFirstChild("Weld")
-				local ScaledOffset = CFrame.new(Entry.offset.p * self.scale) * (Entry.offset - Entry.offset.p)
+				local ScaledOffset = CFrame.new(value.offset.p * self.scale) * (value.offset - value.offset.p)
 				Part.CFrame = CF * ScaledOffset
 				
 				if Mesh then
@@ -234,9 +231,9 @@ function Module:setCFrameAndScale(CF, Scale)
 	end
 end
 
-function Module:setButtonState(p1, p2)
-	-- upvalues: Data (copy)
-	local Entry = Data[p1]
+function ViveController:setButtonState(p1, p2)
+	-- upvalues: config (copy)
+	local Entry = config[p1]
 	
 	if not Entry then return end
 	local Offset = Entry.offset
@@ -262,19 +259,19 @@ function Module:setButtonState(p1, p2)
 			end
 			if Mesh then
 				if p2 then
-					Mesh.VertexColor = Vector3.new(0.5, 0.5, 0.5)
+					Mesh.VertexColor = vector.create(0.5, 0.5, 0.5)
 					
 					return
 				end
-				Mesh.VertexColor = Vector3.new(1, 1, 1)
+				Mesh.VertexColor = vector.create(1, 1, 1)
 			end
 		end
 	end
 end
 
-function Module:setTriggerState(Z: number)
-	-- upvalues: Data (copy)
-	local Offset = Data.Trigger.offset
+function ViveController:setTriggerState(Z: number)
+	-- upvalues: config (copy)
+	local Offset = config.Trigger.offset
 	local ScaledOffset = CFrame.new(Offset.p * self.scale) * (Offset - Offset.p)
 	local Trigger = self.parts.Trigger
 	local Weld = Trigger:FindFirstChild("Weld")
@@ -287,23 +284,21 @@ function Module:setTriggerState(Z: number)
 	end
 end
 
-function Module:setTrackpadState(Position)
-	-- upvalues: Data (copy)
+function ViveController:setTrackpadState(Position)
+	-- upvalues: config (copy)
 	local TrackpadIndicator = self.parts.TrackpadIndicator
 	local Weld = TrackpadIndicator:FindFirstChild("Weld")
-	local Offset = Data.Trackpad.offset
+	local Offset = config.Trackpad.offset
 	local ScaledOffset = CFrame.new(Offset.p * self.scale) * (Offset - Offset.p)
 	
 	if Weld then
-		local ScaledVector = Vector3.new(Position.X, 0, -Position.Y) * 0.055
-		local v1 = CFrame.Angles(0.11344640137963143, 0, 0) * CFrame.new(0, 0.002 * self.scale * Position.magnitude ^ 3, 0)
-		local ScaledScaledOffset = ScaledOffset * CFrame.new(0, 0.01 * self.scale, 0) * v1:toWorldSpace(CFrame.new(ScaledVector))
+		local ScaledScaledOffset = ScaledOffset * CFrame.new(0, 0.01 * self.scale, 0) * (CFrame.Angles(0.11344640137963143, 0, 0) * CFrame.new(0, 0.002 * self.scale * Position.magnitude ^ 3, 0)):toWorldSpace(CFrame.new(Vector3.new(Position.X, 0, -Position.Y) * 0.055))
 		TrackpadIndicator.CFrame = self.origin.CFrame * ScaledScaledOffset
 		Weld.C0 = ScaledScaledOffset
 	end
 end
 
-function Module:onButtonInputChanged(Input, p1)
+function ViveController:onButtonInputChanged(Input, p1)
 	if self.userCFrame == Enum.UserCFrame.RightHand and Input.KeyCode == Enum.KeyCode.ButtonR3 or self.userCFrame == Enum.UserCFrame.LeftHand and Input.KeyCode == Enum.KeyCode.ButtonL3 then
 		self:setButtonState("Trackpad", p1)
 		
@@ -338,11 +333,13 @@ function Module:onButtonInputChanged(Input, p1)
 		end
 		if Input.KeyCode == Enum.KeyCode.ButtonY then
 			self:setButtonState("ButtonY", p1)
+			
+			return
 		end
 	end
 end
 
-function Module:onInputBegan(Input)
+function ViveController:onInputBegan(Input)
 	self:onButtonInputChanged(Input, true)
 	
 	if self.userCFrame == Enum.UserCFrame.RightHand and Input.KeyCode == Enum.KeyCode.Thumbstick2 or self.userCFrame == Enum.UserCFrame.LeftHand and Input.KeyCode == Enum.KeyCode.Thumbstick1 then
@@ -350,7 +347,7 @@ function Module:onInputBegan(Input)
 	end
 end
 
-function Module:onInputChanged(Input)
+function ViveController:onInputChanged(Input)
 	if self.userCFrame == Enum.UserCFrame.RightHand and Input.KeyCode == Enum.KeyCode.ButtonR2 or self.userCFrame == Enum.UserCFrame.LeftHand and Input.KeyCode == Enum.KeyCode.ButtonL2 then
 		self:setTriggerState(Input.Position.Z)
 	end
@@ -359,7 +356,7 @@ function Module:onInputChanged(Input)
 	end
 end
 
-function Module:onInputEnded(Input)
+function ViveController:onInputEnded(Input)
 	self:onButtonInputChanged(Input, false)
 	
 	if self.userCFrame == Enum.UserCFrame.RightHand and Input.KeyCode == Enum.KeyCode.Thumbstick2 or self.userCFrame == Enum.UserCFrame.LeftHand and Input.KeyCode == Enum.KeyCode.Thumbstick1 then
@@ -367,18 +364,20 @@ function Module:onInputEnded(Input)
 	end
 end
 
-function Module:onTouchpadModeChanged(Touchpad, TouchpadMode)
+function ViveController:onTouchpadModeChanged(Touchpad, TouchpadMode)
 	if Touchpad ~= self.touchpad then return end
 	self.touchpadMode = TouchpadMode
 	
 	if TouchpadMode == Enum.VRTouchpadMode.ABXY then
 		self:setABXYEnabled(true)
+		
+		return
 	else
 		self:setABXYEnabled(false)
 	end
 end
 
-function Module:destroy()
+function ViveController:destroy()
 	if self.onTouchpadModeChangedConn then
 		self.onTouchpadModeChangedConn:disconnect()
 		self.onTouchpadModeChangedConn = nil
@@ -386,11 +385,11 @@ function Module:destroy()
 	self.model:Destroy()
 end
 
-function Module.getButtonPart(p1, p2)
-	-- upvalues: Map (copy)
-	local Entry = Map[p2]
+function ViveController.getButtonPart(p1, p2)
+	-- upvalues: config1 (copy)
+	local Entry = config1[p2]
 	
 	return if Entry then p1.parts[Entry] else nil
 end
 
-return Module
+return ViveController

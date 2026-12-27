@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
-
-return function(p1, p2): boolean
-	for _, Participant in pairs(p2.participants) do
-		if p1 == Participant then
+﻿return function(p1, p2): boolean
+	for _, participant in pairs(p2.participants) do
+		if p1 == participant then
 			return true
 		end
 	end

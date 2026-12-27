@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local EditProfileBackground = script:FindFirstAncestor("EditProfileBackground")
+﻿local EditProfileBackground = script:FindFirstAncestor("EditProfileBackground")
 local Parent = EditProfileBackground.Parent
 local PromiseModule = require(Parent.Promise)
 local StandInAvatarModule = require(EditProfileBackground.Common.StandInAvatar)
@@ -11,33 +8,33 @@ local FFlagProfileAvatarStandInBodyShape = require(Parent.SharedFlags).FFlagProf
 local Players = game:GetService("Players")
 local ContentProvider = if FFlagProfileAvatarSeamlessLoad then game:GetService("ContentProvider") else nil
 local NewResults = {}
-local T = {}
+local t = {}
 local Sequence = 0
 
 local function evictExpiredAndOldest(ClockTime)
-	-- upvalues: T (copy)
+	-- upvalues: t (copy)
 	local Count = 0
-	local BestKey = nil
-	local BestSequence = math.huge
+	local v1 = nil
+	local Sequence = 1e999
 	
-	for i, Value in T do
-		if ClockTime - Value.createdAt > 120 then
-			T[i] = nil
+	for i, value in t do
+		if ClockTime - value.createdAt > 120 then
+			t[i] = nil
 		else
 			Count += 1
 			
-			if Value.sequence < BestSequence then
-				BestSequence = Value.sequence
-				BestKey = i
+			if value.sequence < Sequence then
+				Sequence = value.sequence
+				v1 = i
 			end
 		end
 	end
-	if Count >= 8 and BestKey ~= nil then
-		T[BestKey] = nil
+	if Count >= 8 and v1 ~= nil then
+		t[v1] = nil
 	end
 end
 
-local function createModelPromise(p1)
+local function _(p1)
 	-- upvalues: PromiseModule (copy), Players (copy)
 	return PromiseModule.new(function(Callback1: (any) -> (), Callback: (any) -> ())
 		-- upvalues: Players (upval), p1 (copy)
@@ -48,13 +45,15 @@ local function createModelPromise(p1)
 		
 		if Success and Result then
 			Callback1(Result)
+			
+			return
 		else
 			Callback("CharacterModelCreationFailed")
 		end
 	end)
 end
 
-local function createAppearancePromise(p1)
+local _ = function(p1)
 	-- upvalues: PromiseModule (copy), GetCharacterAppearanceInfoAsyncModule (copy)
 	return PromiseModule.new(function(Callback: (any) -> ())
 		-- upvalues: GetCharacterAppearanceInfoAsyncModule (upval), p1 (copy)
@@ -89,9 +88,9 @@ local function startAppearance(p1, Key)
 end
 
 local function getOrCreateEntry(Key)
-	-- upvalues: T (copy), evictExpiredAndOldest (copy), StandInAvatarModule (copy), PromiseModule (copy), Players (copy), Sequence (ref), FFlagProfileAvatarStandInBodyShape (copy), startAppearance (copy), ContentProvider (copy)
+	-- upvalues: t (copy), evictExpiredAndOldest (copy), StandInAvatarModule (copy), PromiseModule (copy), Players (copy), Sequence (ref), FFlagProfileAvatarStandInBodyShape (copy), startAppearance (copy), ContentProvider (copy)
 	local ClockTime = os.clock()
-	local Entry = T[Key]
+	local Entry = t[Key]
 	
 	if Entry and ClockTime - Entry.createdAt <= 120 then
 		return Entry, nil
@@ -107,39 +106,41 @@ local function getOrCreateEntry(Key)
 			
 			if Success and Result then
 				Callback1(Result)
+				
+				return
 			else
 				Callback("CharacterModelCreationFailed")
 			end
 		end)
 		Sequence += 1
-		local Data = {
+		local config = {
 			promise = NewPromise,
 			createdAt = ClockTime,
 			sequence = Sequence
 		}
-		local StartAppearanceResult = if FFlagProfileAvatarStandInBodyShape then startAppearance(Data, Key) else nil
-		T[Key] = Data
+		local StartAppearanceResult = if FFlagProfileAvatarStandInBodyShape then startAppearance(config, Key) else nil
+		t[Key] = config
 		task.delay(120, function()
-			-- upvalues: T (upval), Key (copy), Data (copy)
-			if T[Key] == Data then
-				T[Key] = nil
+			-- upvalues: t (upval), Key (copy), config (copy)
+			if t[Key] == config then
+				t[Key] = nil
 			end
 		end)
 		NewPromise:andThen(function(Result)
 			-- upvalues: ContentProvider (upval)
 			task.spawn(pcall, ContentProvider.PreloadAsync, ContentProvider, { Result })
 		end):catch(function()
-			-- upvalues: T (upval), Key (copy), Data (copy)
-			if T[Key] == Data then
-				T[Key] = nil
+			-- upvalues: t (upval), Key (copy), config (copy)
+			if t[Key] == config then
+				t[Key] = nil
 			end
 		end)
 		
-		return Data, StartAppearanceResult
+		return config, StartAppearanceResult
 	end
 end
 
-local Module = {
+local AvatarModelPrefetchModule = {
 	prefetch = function(Key)
 		-- upvalues: FFlagProfileAvatarSeamlessLoad (copy), getOrCreateEntry (copy), NewResults (copy), PromiseModule (copy), Players (copy)
 		if FFlagProfileAvatarSeamlessLoad then
@@ -157,46 +158,52 @@ local Module = {
 				
 				if Success and Result then
 					Callback1(Result)
+					
+					return
 				else
 					Callback("CharacterModelCreationFailed")
 				end
 			end)
+			
+			return
 		end
 	end
 }
 
-function Module.get(p1)
-	-- upvalues: FFlagProfileAvatarSeamlessLoad (copy), getOrCreateEntry (copy), NewResults (copy), Module (copy)
+function AvatarModelPrefetchModule.get(p1)
+	-- upvalues: FFlagProfileAvatarSeamlessLoad (copy), getOrCreateEntry (copy), NewResults (copy), AvatarModelPrefetchModule (copy)
 	if FFlagProfileAvatarSeamlessLoad then
 		return getOrCreateEntry(p1).promise
 	elseif NewResults[p1] then
 		return NewResults[p1]
 	else
-		Module.prefetch(p1)
+		AvatarModelPrefetchModule.prefetch(p1)
 		
 		return NewResults[p1]
 	end
 end
 
-function Module.getAppearanceInfo(p1)
+function AvatarModelPrefetchModule.getAppearanceInfo(p1)
 	-- upvalues: getOrCreateEntry (copy), startAppearance (copy)
 	local OrCreateEntry, OrCreateEntry2 = getOrCreateEntry(p1)
 	
 	return OrCreateEntry2 or (OrCreateEntry.appearance or startAppearance(OrCreateEntry, p1))
 end
 
-function Module.getBodyShapeStandIn(p1)
+function AvatarModelPrefetchModule.getBodyShapeStandIn(p1)
 	-- upvalues: getOrCreateEntry (copy), PromiseModule (copy)
 	return getOrCreateEntry(p1).bodyShape or PromiseModule.resolve(nil)
 end
 
-function Module.clear(Key)
-	-- upvalues: FFlagProfileAvatarSeamlessLoad (copy), T (copy), NewResults (copy)
+function AvatarModelPrefetchModule.clear(Key)
+	-- upvalues: FFlagProfileAvatarSeamlessLoad (copy), t (copy), NewResults (copy)
 	if FFlagProfileAvatarSeamlessLoad then
-		T[Key] = nil
+		t[Key] = nil
+		
+		return
 	else
 		NewResults[Key] = nil
 	end
 end
 
-return Module
+return AvatarModelPrefetchModule

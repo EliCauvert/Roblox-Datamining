@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local Players = game:GetService("Players")
 local ExpChatModule = require(CorePackages.Workspace.Packages.ExpChat)
 local ExpChatSharedModule = require(CorePackages.Workspace.Packages.ExpChatShared)
@@ -53,11 +50,11 @@ return {
 			local AllTextChannels = State.TextChannels and State.TextChannels.allTextChannels or {}
 			local AllChannelTabs = GetChannelTabsStoreFunction(false).getChannelTabsState(false).allChannelTabs
 			local LocalizedChannelTabLabels = if FFlagExpChatUseSharedChannelTabDisplayLabel then getLocalizedChannelTabLabels() else nil
-			local T = {}
+			local t = {}
 			local List2 = {}
 			
-			for Id, Value1 in pairs(WindowMessagesInOrderByTabId) do
-				local CollectItemsResult = ExpChatMessageHelpersModule.collectItems(ByMessageId, Value1)
+			for Id, value2 in pairs(WindowMessagesInOrderByTabId) do
+				local CollectItemsResult = ExpChatMessageHelpersModule.collectItems(ByMessageId, value2)
 				
 				if #CollectItemsResult > 0 then
 					local LocalizeStringResult = nil
@@ -76,7 +73,7 @@ return {
 						LocalizeStringResult = ExpChatMessageHelpersModule.localizeString(Translator, ExpChatMessageHelpersModule.formatChannelLabel(Id, AllTextChannels[Id]))
 					end
 					table.insert(List2, Id)
-					T[Id] = {
+					t[Id] = {
 						id = Id,
 						label = LocalizeStringResult,
 						items = CollectItemsResult
@@ -92,22 +89,22 @@ return {
 			end)
 			local List = {}
 			
-			for _, Value in ipairs(List2) do
-				table.insert(List, T[Value])
+			for _, value1 in ipairs(List2) do
+				table.insert(List, t[value1])
 			end
 			return EnrichMissingUsernamesFunction(List)
 		else
 			local List = {}
 			local List1 = {}
 			
-			for _, Value in ipairs(WindowMessagesInOrder) do
-				local ByMessageIdEntry = ByMessageId[Value]
+			for _, value in ipairs(WindowMessagesInOrder) do
+				local ByMessageIdEntry = ByMessageId[value]
 				
 				if ByMessageIdEntry then
 					if ByMessageIdEntry.textChannel then
-						table.insert(List, Value)
+						table.insert(List, value)
 					else
-						table.insert(List1, Value)
+						table.insert(List1, value)
 					end
 				end
 			end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local SquadsCore = script:FindFirstAncestor("SquadsCore")
+﻿local SquadsCore = script:FindFirstAncestor("SquadsCore")
 local Parent = SquadsCore.Parent
 local HttpService = game:GetService("HttpService")
 local ConstantsModule = require(SquadsCore.Common.Constants)
@@ -130,6 +127,8 @@ return function(p1)
 						Default:dismissNotification(Id)
 						UseResult2(Id, SquadToastActionsAndStatesModule.PartyNudgeAccept)
 						ExperienceService:LaunchExperience(GameParams.fromPlaceId(Data.placeId), SquadGameJoinOriginModule.NudgeForInviterSquad, nil)
+						
+						return
 					elseif p2.visualItem.visualItemName == ConstantsModule.DISMISS_INVITER_SQUAD_NUDGE_BUTTON_TYPE then
 						UseResult2(Id, SquadToastActionsAndStatesModule.PartyNudgeButtonDismiss)
 					end
@@ -163,6 +162,8 @@ return function(p1)
 			
 			if (Data.nudgeType == ConstantsModule.PARTY_TO_ONE_NUDGE_TYPE or Data.nudgeType == ConstantsModule.PARTY_TO_PARTY_NUDGE_TYPE) and p1.currentSquadId ~= "" and p1.currentSquadId == Data.squadId then
 				Default:dismissNotification(Id)
+				
+				return
 			else
 				UseResult1(Id, p2, Data)
 				UseResult2(Id, SquadToastActionsAndStatesModule.PartyNudgeDisplay)
@@ -199,6 +200,8 @@ return function(p1)
 			if not UseResult(Id) then
 				UseResult1(Id, p2, (HttpService:JSONDecode(ActionEventParams)))
 				UseResult2(Id, SquadToastActionsAndStatesModule.PartyNudgeDisplay)
+				
+				return
 			end
 		end)
 		local RegisterResult3 = LifecycleEvents:RegisterCallback(LifecycleEvents.ToastEvents.Display, NotificationTypeEnum.SquadAcceptJoinRequest, function(p2)
@@ -209,6 +212,8 @@ return function(p1)
 			if not UseResult(Id) then
 				UseResult1(Id, p2, (HttpService:JSONDecode(ActionEventParams)))
 				UseResult2(Id, SquadToastActionsAndStatesModule.PartyNudgeDisplay)
+				
+				return
 			end
 		end)
 		

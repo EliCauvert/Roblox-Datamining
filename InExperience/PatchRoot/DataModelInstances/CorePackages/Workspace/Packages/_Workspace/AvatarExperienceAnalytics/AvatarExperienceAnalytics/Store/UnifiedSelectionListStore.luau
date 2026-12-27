@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local UnifiedEventLogConstantsModule = require(script.Parent.Parent.UnifiedEventLogConstants)
+﻿local UnifiedEventLogConstantsModule = require(script.Parent.Parent.UnifiedEventLogConstants)
 local List = {}
 
 return {
@@ -14,8 +11,8 @@ return {
 		local Text = UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemId"
 		local Text1 = UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemType"
 		
-		for i, Value in List do
-			if Value[Text] == p1[Text] and Value[Text1] == p1[Text1] then
+		for i, value in List do
+			if value[Text] == p1[Text] and value[Text1] == p1[Text1] then
 				table.remove(List, i)
 				break
 			end

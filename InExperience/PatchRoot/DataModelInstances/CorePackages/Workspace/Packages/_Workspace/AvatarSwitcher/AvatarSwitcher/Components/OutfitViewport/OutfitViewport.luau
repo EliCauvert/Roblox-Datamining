@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local HttpService = game:GetService("HttpService")
+﻿local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local Parent = script:FindFirstAncestor("AvatarSwitcher").Parent
 local ReactModule = require(Parent.React)
@@ -139,7 +136,7 @@ return ReactModule.memo(function(p1)
 	return ReactModule.createElement("ViewportFrame", {
 		Size = UDim2.fromScale(1, 1),
 		LightColor = _Color3,
-		LightDirection = Vector3.new(-1, -1, 2),
+		LightDirection = vector.create(-1, -1, 2),
 		BackgroundTransparency = 1,
 		ref = UseRefResult2,
 		[ReactModule.Event.InputBegan] = if NoUseStateResult then UseOutfitViewportInteractionsModuleResult.onInputBegan else nil,

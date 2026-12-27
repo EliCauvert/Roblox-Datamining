@@ -1,36 +1,33 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("GenericChallenges").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("GenericChallenges").Parent.React)
 local DeniedChallengeModule = require(script.Parent.DeniedChallenge)
 local DeniedMetadataModule = require(script.Parent.DeniedMetadata)
 local DismissDefaultLoadingGuiModule = require(script.Parent.Parent.Common.dismissDefaultLoadingGui)
 local MountNativeChallengeModule = require(script.Parent.Parent.Common.mountNativeChallenge)
 
-local function shouldShutdownOnTeardown(p1): boolean --[[ Line: 28 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: DeniedMetadataModule (copy)
 	return p1.prompt == DeniedMetadataModule.DeniedPrompt.WasmGameJoinRedirect
 end
 
-local function shouldUseOpaqueBackdrop(p1): boolean --[[ Line: 34 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1): boolean
 	-- upvalues: DeniedMetadataModule (copy)
 	return p1.prompt == DeniedMetadataModule.DeniedPrompt.WasmGameJoinRedirect
 end
 
 return function(p1)
-	-- upvalues: DeniedMetadataModule (copy), MountNativeChallengeModule (copy), ReactModule (copy), DeniedChallengeModule (copy), DismissDefaultLoadingGuiModule (copy), shouldShutdownOnTeardown (copy), shouldUseOpaqueBackdrop (copy)
-	local ShouldShutdownOnTeardown: boolean = shouldShutdownOnTeardown(p1)
+	-- upvalues: DeniedMetadataModule (copy), MountNativeChallengeModule (copy), ReactModule (copy), DeniedChallengeModule (copy), DismissDefaultLoadingGuiModule (copy)
+	local IsPromptMatch = p1.prompt == DeniedMetadataModule.DeniedPrompt.WasmGameJoinRedirect
 	MountNativeChallengeModule({
 		challengeId = p1.challengeId,
-		shutdownOnTeardown = ShouldShutdownOnTeardown,
+		shutdownOnTeardown = IsPromptMatch,
 		mount = p1.mount,
 		render = function(Callback)
-			-- upvalues: ReactModule (upval), DeniedChallengeModule (upval), p1 (copy), DeniedMetadataModule (upval), DismissDefaultLoadingGuiModule (upval), ShouldShutdownOnTeardown (copy), shouldUseOpaqueBackdrop (upval)
+			-- upvalues: ReactModule (upval), DeniedChallengeModule (upval), p1 (copy), DeniedMetadataModule (upval), DismissDefaultLoadingGuiModule (upval), IsPromptMatch (copy)
 			return ReactModule.createElement(DeniedChallengeModule, {
 				challengeId = p1.challengeId,
 				reason = p1.reason,
 				prompt = p1.prompt,
-				opaqueBackdrop = shouldUseOpaqueBackdrop(p1),
+				opaqueBackdrop = p1.prompt == DeniedMetadataModule.DeniedPrompt.WasmGameJoinRedirect,
 				logging = p1.logging,
 				onChallengeLoaded = function(p2)
 					-- upvalues: p1 (upval), DismissDefaultLoadingGuiModule (upval)
@@ -42,8 +39,8 @@ return function(p1)
 					end
 				end,
 				onChallengeAbandoned = function()
-					-- upvalues: p1 (upval), ShouldShutdownOnTeardown (upval), Callback (copy)
-					if p1.onChallengeAbandoned and not ShouldShutdownOnTeardown then
+					-- upvalues: p1 (upval), IsPromptMatch (upval), Callback (copy)
+					if p1.onChallengeAbandoned and not IsPromptMatch then
 						p1.onChallengeAbandoned()
 					end
 					Callback()

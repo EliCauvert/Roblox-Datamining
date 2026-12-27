@@ -1,16 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
+﻿local RobloxReplicatedStorage = game:GetService("RobloxReplicatedStorage")
 local RunService = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
 local GameInvite = script:FindFirstAncestor("GameInvite")
 local Components = GameInvite.Components
-local Context = GameInvite.Context
-local Actions = GameInvite.State.Actions
 local Parent = GameInvite.Parent
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
 local ReactRobloxModule = require(Parent.ReactRoblox)
 local PromiseModule = require(Parent.Promise)
 local GetGameNameAndDescriptionFunction = require(Parent.GameDetailRodux).GetGameNameAndDescription
@@ -21,17 +15,16 @@ local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavi
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local _ = require(GameInvite.gameInviteModalType)
 local GameInviteModalManagerModule = require(GameInvite.GameInviteModalManager)
-local GameInviteModalLayoutProviderModule = require(Context.GameInviteModalLayoutProvider)
+local GameInviteModalLayoutProviderModule = require(GameInvite.Context.GameInviteModalLayoutProvider)
 local GameInviteModalWindowModule = require(Components.GameInviteModalWindow)
 local GameInviteContentWrapperModule = require(Components.GameInviteContentWrapper)
-local GameInviteDependenciesModule = require(GameInvite.GameInviteDependencies)
 local GameInviteConstantsModule = require(GameInvite.GameInviteConstants)
-local ResetUserInviteStatusModule = require(Actions.ResetUserInviteStatus)
+local ResetUserInviteStatusModule = require(GameInvite.State.Actions.ResetUserInviteStatus)
 local VrCompatibilityModule = require(Parent.VrCompatibility)
 local VRReadyWrapper = VrCompatibilityModule.VRReadyWrapper
 local VRConstants = VrCompatibilityModule.VRConstants
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local NetworkImpl = GameInviteDependenciesModule.networkImpl
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+local NetworkImpl = require(GameInvite.GameInviteDependencies).networkImpl
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagUseSignalsForGameInvitesStatus = SharedFlagsModule.FFlagUseSignalsForGameInvitesStatus
 local GetGameInvitesStatusStore = if FFlagUseSignalsForGameInvitesStatus then require(Parent.NotificationsCommon).GetGameInvitesStatusStore else nil
@@ -52,7 +45,7 @@ if IsInExperienceUIVREnabled then
 	UIManager = VrSpatialUiModule.UIManager
 	PanelType = VrSpatialUiModule.Constants.PanelType
 end
-local Map = {
+local CustomEventHandlers = {
 	[FocusNavigationEventNameEnum.NavigateBack] = {
 		handler = InputHandlersModule.onRelease(function(p1)
 			-- upvalues: GameInviteModalManagerModule (copy)
@@ -63,7 +56,7 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), RunService (copy), GameInviteConstantsModule (copy), UseDispatchFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseInviteFriendsAreaBesideSideSheetModule (copy), IsInExperienceUIVREnabled (copy), ResponsiveModule (ref), FFlagEnableInExperienceUIPCVRFix (copy), Callback (ref), FFlagUseSignalsForGameInvitesStatus (copy), GetGameInvitesStatusStore (copy), ResetUserInviteStatusModule (copy), GameInviteModalManagerModule (copy), GuiService (copy), PromiseModule (copy), RobloxReplicatedStorage (copy), GetGameNameAndDescriptionFunction (copy), NetworkImpl (copy), Parent (copy), GameInviteModalWindowModule (copy), GameInviteContentWrapperModule (copy), GetFFlagEnableGameInviteModalVRSupportFunction (copy), VRReadyWrapper (copy), VRConstants (copy), GameInviteModalLayoutProviderModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), Map (copy), UIManager (ref), PanelType (ref), ReactRobloxModule (copy)
+	-- upvalues: ReactModule (copy), RunService (copy), GameInviteConstantsModule (copy), UseDispatchFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseInviteFriendsAreaBesideSideSheetModule (copy), IsInExperienceUIVREnabled (copy), ResponsiveModule (ref), FFlagEnableInExperienceUIPCVRFix (copy), Callback (ref), FFlagUseSignalsForGameInvitesStatus (copy), GetGameInvitesStatusStore (copy), ResetUserInviteStatusModule (copy), GameInviteModalManagerModule (copy), GuiService (copy), PromiseModule (copy), RobloxReplicatedStorage (copy), GetGameNameAndDescriptionFunction (copy), NetworkImpl (copy), Parent (copy), GameInviteModalWindowModule (copy), GameInviteContentWrapperModule (copy), GetFFlagEnableGameInviteModalVRSupportFunction (copy), VRReadyWrapper (copy), VRConstants (copy), GameInviteModalLayoutProviderModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), CustomEventHandlers (copy), UIManager (ref), PanelType (ref), ReactRobloxModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState({})
@@ -92,6 +85,8 @@ return function(p1)
 		if FFlagUseSignalsForGameInvitesStatus then
 			if IsRenderLocationMatch1 and not p2 then
 				GetGameInvitesStatusStore(false).reset()
+				
+				return
 			end
 		elseif IsRenderLocationMatch1 and not p2 and UseDispatchResult then
 			UseDispatchResult(ResetUserInviteStatusModule())
@@ -179,7 +174,7 @@ return function(p1)
 			vrProps = {
 				panelName = "GameInviteMenu",
 				partSize = VRConstants.MainScreenSize,
-				offset = CFrame.new(VRConstants.MainScreenPosition) * CFrame.fromEulerAnglesXYZ(0, -math.pi, 0),
+				offset = CFrame.new(VRConstants.MainScreenPosition) * CFrame.fromEulerAnglesXYZ(0, -3.141592653589793, 0),
 				virtualScreenSize = VRConstants.MainScreenResolution,
 				curvature = VRConstants.MainScreenCurvature
 			}
@@ -190,12 +185,11 @@ return function(p1)
 					isIsolated = true,
 					isFocusable = true,
 					surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-					customEventHandlers = Map
+					customEventHandlers = CustomEventHandlers
 				}, { ModalWindowContainer = Element }) else Element
 			})
 		})
 	elseif IsInExperienceUIVREnabled and UseIsSpatialResult then
-		local PanelObject = UIManager.getInstance():getPanelObject(PanelType.MoreMenu)
 		local PanelSizeInPixel = if FFlagEnableInExperienceUIPCVRFix then UIManager.getInstance():getPanelSizeInPixel(PanelType.MoreMenu) else nil
 		
 		return ReactRobloxModule.createPortal({
@@ -216,7 +210,7 @@ return function(p1)
 					})
 				})
 			})
-		}, PanelObject)
+		}, (UIManager.getInstance():getPanelObject(PanelType.MoreMenu)))
 	else
 		return ReactModule.createElement("ScreenGui", {
 			IgnoreGuiInset = true,
@@ -230,7 +224,7 @@ return function(p1)
 					isFocusable = true,
 					isIsolated = true,
 					surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
-					customEventHandlers = Map
+					customEventHandlers = CustomEventHandlers
 				}, { ModalWindowContainer = Element }) else Element
 			})
 		})

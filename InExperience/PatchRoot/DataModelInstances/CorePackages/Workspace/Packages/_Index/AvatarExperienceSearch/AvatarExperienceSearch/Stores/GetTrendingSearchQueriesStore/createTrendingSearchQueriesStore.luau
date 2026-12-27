@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local AvatarExperienceSearch = script:FindFirstAncestor("AvatarExperienceSearch")
 local Parent = AvatarExperienceSearch.Parent
 local SignalsModule = require(Parent.Signals)
@@ -12,11 +9,7 @@ local FIntAXMaxTrendingSearchQueriesModule = require(AvatarExperienceSearch.Flag
 
 local function capQueries(p1)
 	-- upvalues: FIntAXMaxTrendingSearchQueriesModule (copy)
-	if #p1 <= FIntAXMaxTrendingSearchQueriesModule then
-		return p1
-	else
-		return table.move(p1, 1, FIntAXMaxTrendingSearchQueriesModule, 1, {})
-	end
+	return if #p1 <= FIntAXMaxTrendingSearchQueriesModule then p1 else table.move(p1, 1, FIntAXMaxTrendingSearchQueriesModule, 1, {})
 end
 
 return function()
@@ -26,7 +19,7 @@ return function()
 	local v1 = nil
 	local Flag = false
 	
-	local function isCacheFresh(): boolean --[[ Line: 61 | Recovered 1 call inlined by the compiler ]]
+	local function _(): boolean
 		-- upvalues: ClockTime (ref)
 		return ClockTime ~= nil and os.clock() - ClockTime < 3600
 	end
@@ -34,7 +27,7 @@ return function()
 	return {
 		getQueries = Signal,
 		fetchQueriesIfNeeded = function(p1)
-			-- upvalues: GetLocalUserIdModule (upval), Players (upval), ClockTime (ref), v1 (ref), Signal2 (copy), Flag (ref), GetTrendingSearchQueriesModule (upval), capQueries (upval), MutedErrorFunction (upval), isCacheFresh (copy)
+			-- upvalues: GetLocalUserIdModule (upval), Players (upval), ClockTime (ref), v1 (ref), Signal2 (copy), Flag (ref), GetTrendingSearchQueriesModule (upval), capQueries (upval), MutedErrorFunction (upval)
 			local LocalUserIdModule = GetLocalUserIdModule(Players)
 			
 			if ClockTime ~= nil and LocalUserIdModule ~= v1 then
@@ -42,7 +35,7 @@ return function()
 				v1 = nil
 				Signal2({})
 			end
-			if Flag or isCacheFresh() then
+			if Flag or ClockTime ~= nil and os.clock() - ClockTime < 3600 then
 				return function() end
 			else
 				Flag = true
@@ -57,6 +50,8 @@ return function()
 						ClockTime = os.clock()
 						v1 = LocalUserIdModule
 						Signal2(capQueries(Result))
+						
+						return
 					end
 				end, function(p2)
 					-- upvalues: Flag1 (ref), Flag2 (ref), Flag (upval), MutedErrorFunction (upval)
@@ -64,6 +59,8 @@ return function()
 						Flag2 = true
 						Flag = false
 						MutedErrorFunction(`Failed to fetch trending search queries: {tostring(p2)}`)
+						
+						return
 					end
 				end)
 				
@@ -73,6 +70,8 @@ return function()
 						Flag1 = true
 						Flag = false
 						TrendingSearchQueriesModule2()
+						
+						return
 					end
 				end
 			end

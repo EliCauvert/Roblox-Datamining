@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local ReactModule = require(MomentsCreation.Parent.React)
 local UseCallbackFunction = ReactModule.useCallback
 local UseEffectFunction = ReactModule.useEffect
@@ -36,8 +33,10 @@ return function(p1, p2, Current, Callback1, Callback, Callback2)
 		if not UseRefResult1.current then return end
 		local Current = UseRefResult.current
 		
-		if not (Current == nil or p2 <= 0) then
+		if Current ~= nil and p2 > 0 then
 			Callback1(ClampTtsStartTimeModule(UseRefResult3.current + Current.DragUDim2.X.Scale * p2, p2))
+			
+			return
 		end
 	end, { p2, Callback1 })
 	local UseCallbackResult2 = UseCallbackFunction(function()
@@ -64,8 +63,8 @@ return function(p1, p2, Current, Callback1, Callback, Callback2)
 		
 		return function()
 			-- upvalues: Connections (copy), UseRefResult1 (upval), UseStateResult2 (upval), Callback2 (upval)
-			for _, Connection in Connections do
-				Connection:Disconnect()
+			for _, connection in Connections do
+				connection:Disconnect()
 			end
 			if UseRefResult1.current then
 				UseRefResult1.current = false

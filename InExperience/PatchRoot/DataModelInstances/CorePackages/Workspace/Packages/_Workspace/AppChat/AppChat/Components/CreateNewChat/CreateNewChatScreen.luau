@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local AppChat = script:FindFirstAncestor("AppChat")
+﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local EnumScreensModule = require(AppChat.EnumScreens)
 local ArgCheckModule = require(Parent.ArgCheck)
@@ -16,15 +13,18 @@ local IXPNavigationUtilsModule = require(AppChat.Utils.IXPNavigationUtils)
 local CreateNewChatScreen = RoactModule.PureComponent:extend("CreateNewChatScreen")
 CreateNewChatScreen.defaultProps = {}
 
-local function getTabBarVisible(p1) --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	local Navigation = p1 and p1.navigation
 	
 	return if Navigation and Navigation.getScreenProps then Navigation.getScreenProps("wideMode", false) else false
 end
 
 function CreateNewChatScreen.navigationOptions(p1)
-	-- upvalues: getTabBarVisible (copy)
-	return { tabBarVisible = getTabBarVisible(p1) }
+	local Navigation = p1 and p1.navigation
+	
+	return {
+		tabBarVisible = if Navigation and Navigation.getScreenProps then Navigation.getScreenProps("wideMode", false) else false
+	}
 end
 
 function CreateNewChatScreen.init(p1)
@@ -38,6 +38,8 @@ function CreateNewChatScreen.init(p1)
 		
 		if Navigation.getScreenProps("wideMode", false) then
 			Navigation.navigate(EnumScreensModule.ChatConversation, { conversationId = ConversationId })
+			
+			return
 		else
 			Navigation.replace(EnumScreensModule.ChatConversation, { conversationId = ConversationId })
 		end

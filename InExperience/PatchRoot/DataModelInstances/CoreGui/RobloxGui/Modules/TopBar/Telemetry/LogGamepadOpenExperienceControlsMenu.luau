@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local TelemetryService = game:GetService("TelemetryService")
+﻿local TelemetryService = game:GetService("TelemetryService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local FFlagLoggingGamepadOpenExpControlsMenuModule = require(script.Parent.Parent.Flags.FFlagLoggingGamepadOpenExpControlsMenu)
 local TelemetryServicePlaySessionInfoEnabledEngineFeature = game:GetEngineFeature("TelemetryServicePlaySessionInfoEnabled")
-local Data = {
+local config = {
 	eventName = "coreui_gamepad_toggle_exp_controls",
 	description = "Event fired from the client every time Experience Controls Menu is toggled open/closed",
 	links = "https://github.rbx.com/Roblox/proto-schemas/pull/5750",
@@ -15,7 +12,7 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: FFlagLoggingGamepadOpenExpControlsMenuModule (copy), TelemetryServicePlaySessionInfoEnabledEngineFeature (copy), RbxAnalyticsService (copy), TelemetryService (copy), Data (copy)
+	-- upvalues: FFlagLoggingGamepadOpenExpControlsMenuModule (copy), TelemetryServicePlaySessionInfoEnabledEngineFeature (copy), RbxAnalyticsService (copy), TelemetryService (copy), config (copy)
 	if not FFlagLoggingGamepadOpenExpControlsMenuModule then return end
 	local StandardizedFields = nil
 	local CustomFields = nil
@@ -38,7 +35,7 @@ return function(p1)
 			playsessionid = RbxAnalyticsService:GetPlaySessionId()
 		}
 	end
-	TelemetryService:LogEvent(Data, {
+	TelemetryService:LogEvent(config, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})

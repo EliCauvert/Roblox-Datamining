@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
 local InputDebugTableModule = require(script.Parent.InputDebugTable)
@@ -12,7 +9,7 @@ local Item = FoundationModule.Accordion.Item
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 
-local function section(Id, LayoutOrder, p1)
+local function _(Id, LayoutOrder, p1)
 	-- upvalues: ReactModule (copy), Item (copy)
 	return ReactModule.createElement(Item, {
 		isExpanded = true,

@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-return function(p1)
-	local T = {}
-	local T1 = {}
+﻿return function(p1)
+	local t = {}
+	local t1 = {}
 	
 	local function tryCreateDevice(Key)
 		-- upvalues: p1 (copy)
@@ -25,9 +22,9 @@ return function(p1)
 	end
 	
 	return function(Key)
-		-- upvalues: T (copy), T1 (copy), p1 (copy), tryCreateDevice (copy)
-		if T[Key] then
-			T1[Key] = true
+		-- upvalues: t (copy), t1 (copy), p1 (copy), tryCreateDevice (copy)
+		if t[Key] then
+			t1[Key] = true
 			
 			return
 		end
@@ -36,12 +33,12 @@ return function(p1)
 			
 			return
 		end
-		T[Key] = true
+		t[Key] = true
 		repeat
-			T1[Key] = nil
+			t1[Key] = nil
 			tryCreateDevice(Key)
-		until not T1[Key] or (p1.playerHasDevice(Key) or not p1.isPlayerInGame(Key))
-		T[Key] = nil
-		T1[Key] = nil
+		until not t1[Key] or (p1.playerHasDevice(Key) or not p1.isPlayerInGame(Key))
+		t[Key] = nil
+		t1[Key] = nil
 	end
 end

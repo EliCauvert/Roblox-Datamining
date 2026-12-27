@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local DataHydration = script:FindFirstAncestor("DataHydration")
+﻿local DataHydration = script:FindFirstAncestor("DataHydration")
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
 local _ = require(DataHydration.DataHydrationTypes)
 local FetchAdCampaignToolCallStatusModule = require(script.Parent.fetchAdCampaignToolCallStatus)
 local _ = require(script.Parent.AdCampaignToolCallStatusStoreTypes)
 
-local function cacheKey(p1, Text): string --[[ Line: 21 | Recovered 3 calls inlined by the compiler ]]
+local function _(p1, Text): string
 	return tostring(p1) .. ":" .. Text
 end
 
-local function parseCacheKey(Text: string)
+local _ = function(Text: string)
 	local FoundAt: number? = string.find(Text, ":", 1, true)
 	assert(FoundAt ~= nil, "Invalid ad campaign tool-call status cache key")
 	local Number: number? = tonumber((string.sub(Text, 1, FoundAt - 1)))
@@ -23,13 +20,13 @@ local function parseCacheKey(Text: string)
 end
 
 return function(p1)
-	-- upvalues: FetchAdCampaignToolCallStatusModule (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy), cacheKey (copy)
-	local p2 = p1 or {}
-	local FetchToolCallStatus = p2.fetchToolCallStatus or FetchAdCampaignToolCallStatusModule
+	-- upvalues: FetchAdCampaignToolCallStatusModule (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy)
+	local P2 = p1 or {}
+	local FetchToolCallStatus = P2.fetchToolCallStatus or FetchAdCampaignToolCallStatusModule
 	local DataResolverModule = CreateDataResolverModule({
 		supportsMultiGet = false,
 		replaceItems = true,
-		cache = CreateDataCacheModule(p2.ttlSeconds or 300),
+		cache = CreateDataCacheModule(P2.ttlSeconds or 300),
 		fetchFn = function(Text: string, _)
 			-- upvalues: FetchToolCallStatus (copy)
 			local FoundAt: number? = string.find(Text, ":", 1, true)
@@ -43,17 +40,17 @@ return function(p1)
 	})
 	
 	return {
-		getToolCallStatus = function(p3, p4)
-			-- upvalues: DataResolverModule (copy), cacheKey (upval)
-			return DataResolverModule.getCachedItem(cacheKey(p3, p4))
+		getToolCallStatus = function(p2, Text)
+			-- upvalues: DataResolverModule (copy)
+			return DataResolverModule.getCachedItem(tostring(p2) .. ":" .. Text)
 		end,
-		fetchToolCallStatus = function(p3, p4)
-			-- upvalues: DataResolverModule (copy), cacheKey (upval)
-			return DataResolverModule.fetchItem(cacheKey(p3, p4))
+		fetchToolCallStatus = function(p2, Text)
+			-- upvalues: DataResolverModule (copy)
+			return DataResolverModule.fetchItem(tostring(p2) .. ":" .. Text)
 		end,
-		getAndFetchToolCallStatus = function(p3, p4)
-			-- upvalues: DataResolverModule (copy), cacheKey (upval)
-			return DataResolverModule.getAndFetchItem(cacheKey(p3, p4))
+		getAndFetchToolCallStatus = function(p2, Text)
+			-- upvalues: DataResolverModule (copy)
+			return DataResolverModule.getAndFetchItem(tostring(p2) .. ":" .. Text)
 		end,
 		clear = DataResolverModule.clear,
 		dispose = DataResolverModule.dispose

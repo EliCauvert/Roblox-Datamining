@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
+﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local SharedFlagsModule = require(CurrencyTransfers.Parent.SharedFlags)
 local _ = require(CurrencyTransfers.Stores.createTransferStore)
 local ProcessTransferRequestModule = require(CurrencyTransfers.NetworkRequests.processTransferRequest)
@@ -43,6 +40,8 @@ return function(p1, RobuxAmount)
 					LogRobuxTransferFlowEventModule(p1, RobuxTransferFlowEventNameModule.process_succeeded)
 				end
 				HandleTransferSuccessModule(p1)
+				
+				return
 			else
 				LogCurrencyTransferCounterModule(p1, CurrencyTransferTelemetryModule.CurrencyTransferProcessFailedCounter)
 				
@@ -65,6 +64,8 @@ return function(p1, RobuxAmount)
 			end
 			if Err.failureReason == FailureReasonModule.AmpRecourseAvailable and Err.ampRecourseActions and Err.ampFeatureCheck then
 				HandleTransferBlockModule(p1, Err.ampRecourseActions, Err.ampFeatureCheck, TransferRetryOriginModule.ProcessTransfer)
+				
+				return
 			else
 				HandleTransferErrorModule(p1, Err)
 			end

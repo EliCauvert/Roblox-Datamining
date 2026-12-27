@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local FormatValueModule = require(Parent.formatValue)
 local SplitOnModule = require(Parent.splitOn)
 local StartsWithModule = require(Parent.startsWith)
@@ -10,20 +7,20 @@ local InsertFunction = table.insert
 
 return function(p1, ...)
 	-- upvalues: SplitOnModule (copy), InsertFunction (copy), StartsWithModule (copy), FormatValueModule (copy), ConcatFunction (copy)
-	local List = { ... }
-	local Index = 1
+	local list = { ... }
+	local Count = 1
 	local v1, v2 = SplitOnModule(p1, "{[^{}]*}")
-	local T = {}
+	local t = {}
 	
 	for i, Text in v1 do
-		InsertFunction(T, (Text:gsub("{{", "{"):gsub("}}", "}")))
+		InsertFunction(t, (Text:gsub("{{", "{"):gsub("}}", "}")))
 		local Segment = v2[i] and v2[i]:sub(2, -2)
 		
 		if Segment then
 			local v3 = Text:gmatch("{+$")()
 			
 			if v3 and #v3 % 2 == 1 then
-				InsertFunction(T, Segment)
+				InsertFunction(t, Segment)
 				continue
 			end
 			local v4 = SplitOnModule(Segment, ":")
@@ -31,25 +28,25 @@ return function(p1, ...)
 			local Segment1 = v5 and v4[1]:sub(2) or v4[1]
 			local Number: number? = tonumber(Segment1)
 			local v6 = v4[2]
-			local Count = "nil"
+			local Count1 = "nil"
 			
 			if Number then
-				Count = List[Number]
+				Count1 = list[Number]
 			elseif Segment1:len() > 0 then
-				local ItemEntry = List[1] and List[1][Segment1]
+				local Entry = list[1] and list[1][Segment1]
 				
-				if ItemEntry ~= nil then
-					Count = ItemEntry
+				if Entry ~= nil then
+					Count1 = Entry
 				end
 			else
-				Count = List[Index]
-				Index += 1
+				Count1 = list[Count]
+				Count += 1
 			end
 			if v5 then
-				Count = #Count
+				Count1 = #Count1
 			end
-			InsertFunction(T, FormatValueModule(Count, v6 or ""))
+			InsertFunction(t, FormatValueModule(Count1, v6 or ""))
 		end
 	end
-	return ConcatFunction(T, "")
+	return ConcatFunction(t, "")
 end

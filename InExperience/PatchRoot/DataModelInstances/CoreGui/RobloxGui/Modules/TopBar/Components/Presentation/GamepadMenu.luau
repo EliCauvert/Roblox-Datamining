@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.4ms ]]
-
-local CorePackages = game:GetService("CorePackages")
+﻿local CorePackages = game:GetService("CorePackages")
 local ContextActionService = game:GetService("ContextActionService")
 local CoreGui = game:GetService("CoreGui")
 local GuiService = game:GetService("GuiService")
@@ -26,7 +23,6 @@ local MenuCellModule = require(script.MenuCell)
 local QuickMenuControllerBarModule = require(script.QuickMenuControllerBar)
 local MenuNavigationToggleDialogModule = require(script.MenuNavigationToggleDialog)
 local Modules = CoreGui:WaitForChild("RobloxGui").Modules
-local TopBar = Modules.TopBar
 local TenFootInterfaceModule = require(Modules.TenFootInterface)
 local FFlagEnableNewBackpack = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableNewBackpack
 local Features = if FFlagEnableNewBackpack then require(CorePackages.Workspace.Packages.System).Features else nil
@@ -38,14 +34,14 @@ local IsNewInGameMenuEnabledModule = require(Modules.isNewInGameMenuEnabled)
 local InGameMenuConstantsModule = require(Modules.InGameMenuConstants)
 local EnabledFunction = require(CorePackages.Workspace.Packages.Chrome).Enabled
 local FFlagTopBarSignalizeScreenSize = require(CorePackages.Workspace.Packages.CoreGuiCommon).Flags.FFlagTopBarSignalizeScreenSize
-local TelemetryModule = require(TopBar:WaitForChild("Telemetry"))
+local TelemetryModule = require(Modules.TopBar:WaitForChild("Telemetry"))
 local LogGamepadOpenExperienceControlsMenuFunction = TelemetryModule.LogGamepadOpenExperienceControlsMenu
 local Default = TelemetryModule.GamepadMenuTelemetry.default
 local GameSettings = UserSettings().GameSettings
 local SetGamepadMenuOpenModule = require(script.Parent.Parent.Parent.Actions.SetGamepadMenuOpen)
 local EnumGamepadMenuOptionsModule = require(script.EnumGamepadMenuOptions)
 local IconsLogoBlock = Images["icons/logo/block"]
-local IconsMenuAr = Images["icons/menu/AR"]
+local IconsMenuAR = Images["icons/menu/AR"]
 local IconsActionsRespawn = Images["icons/actions/respawn"]
 local IconsNavigationClose = Images["icons/navigation/close"]
 local ComponentAssetsCircle17 = Images["component_assets/circle_17"]
@@ -130,20 +126,19 @@ function GamepadMenu.init(p1)
 			
 			return Enum.ContextActionResult.Pass
 		end
-		if UserInputState == Enum.UserInputState.End and (not Visible or tick() - p1.lastMenuButtonPress < 1) then
-			local NoIsGamepadMenuOpen = not p1.props.isGamepadMenuOpen
-			
-			if NoIsGamepadMenuOpen and PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility() then
-				PlayerListManagerModule:SetVisibility(false)
-			end
-			p1.props.setGamepadMenuOpen(NoIsGamepadMenuOpen)
-			LogGamepadOpenExperienceControlsMenuFunction(NoIsGamepadMenuOpen)
-			p1:logExperienceMenuGamepadExposure()
-			
-			return Enum.ContextActionResult.Sink
-		else
+		if UserInputState ~= Enum.UserInputState.End or Visible and tick() - p1.lastMenuButtonPress >= 1 then
 			return Enum.ContextActionResult.Pass
 		end
+		local NoIsGamepadMenuOpen = not p1.props.isGamepadMenuOpen
+		
+		if NoIsGamepadMenuOpen and PlayerListManagerModule:GetIsModal() and PlayerListManagerModule:GetVisibility() then
+			PlayerListManagerModule:SetVisibility(false)
+		end
+		p1.props.setGamepadMenuOpen(NoIsGamepadMenuOpen)
+		LogGamepadOpenExperienceControlsMenuFunction(NoIsGamepadMenuOpen)
+		p1:logExperienceMenuGamepadExposure()
+		
+		return Enum.ContextActionResult.Sink
 	end
 	
 	function p1:closeMenuAction(UserInputState, _)
@@ -232,6 +227,8 @@ function GamepadMenu.init(p1)
 		-- upvalues: p1 (copy)
 		if UserInputState == Enum.UserInputState.Begin then
 			p1:setState({ selectedIndex = 1 })
+			
+			return
 		else
 			return Enum.ContextActionResult.Pass
 		end
@@ -241,6 +238,8 @@ function GamepadMenu.init(p1)
 		-- upvalues: p1 (copy)
 		if UserInputState == Enum.UserInputState.Begin then
 			p1:setState({ selectedIndex = #p1.state.menuActions })
+			
+			return
 		else
 			return Enum.ContextActionResult.Pass
 		end
@@ -254,13 +253,9 @@ function GamepadMenu.init(p1)
 			GuiService:SetMenuIsOpen(false, "GamepadMenu")
 			MenuAction.onActivated()
 			
-			local function isMenuOptionToggleOpenOnSelect(Leaderboard)
+			local function _(Leaderboard)
 				-- upvalues: EnumGamepadMenuOptionsModule (upval), PlayerListManagerModule (upval)
-				if Leaderboard == EnumGamepadMenuOptionsModule.Leaderboard then
-					return PlayerListManagerModule:GetSetVisible()
-				else
-					return true
-				end
+				return Leaderboard ~= EnumGamepadMenuOptionsModule.Leaderboard or PlayerListManagerModule:GetSetVisible()
 			end
 			
 			Default.onOptionSelected({
@@ -293,6 +288,8 @@ function GamepadMenu.openRootMenu()
 	-- upvalues: IsNewInGameMenuEnabledModule (copy), Modules (copy), InGameMenuConstantsModule (copy)
 	if IsNewInGameMenuEnabledModule() then
 		require(Modules.InGameMenuInit).openInGameMenu(InGameMenuConstantsModule.MainPagePageKey)
+		
+		return
 	else
 		require(Modules.Settings.SettingsHub):SetVisibility(true, nil, nil, true, InGameMenuConstantsModule.AnalyticsMenuOpenTypes.PlayersTriggered)
 	end
@@ -325,6 +322,8 @@ function GamepadMenu.toggleLeaderboard()
 	-- upvalues: IsNewInGameMenuEnabledModule (copy), Modules (copy), PlayerListManagerModule (copy)
 	if IsNewInGameMenuEnabledModule() then
 		require(Modules.InGameMenuInit).openPlayersPage()
+		
+		return
 	else
 		PlayerListManagerModule:SetVisibility(not PlayerListManagerModule:GetSetVisible())
 	end
@@ -334,6 +333,8 @@ function GamepadMenu.toggleEmotesMenu()
 	-- upvalues: EmotesMenuMasterModule (copy)
 	if EmotesMenuMasterModule:isOpen() then
 		EmotesMenuMasterModule:close()
+		
+		return
 	else
 		EmotesMenuMasterModule:open()
 	end
@@ -343,6 +344,8 @@ function GamepadMenu.toggleBackpack()
 	-- upvalues: FFlagEnableNewBackpack (copy), Features (copy), BackpackScriptModule (copy)
 	if FFlagEnableNewBackpack then
 		Features.toggleVisibility(Features.FeatureName.Backpack)
+		
+		return
 	else
 		BackpackScriptModule:OpenClose()
 	end
@@ -352,6 +355,8 @@ function GamepadMenu.leaveGame()
 	-- upvalues: IsNewInGameMenuEnabledModule (copy), Modules (copy), InGameMenuConstantsModule (copy)
 	if IsNewInGameMenuEnabledModule() then
 		require(Modules.InGameMenuInit).openGameLeavePage()
+		
+		return
 	else
 		local SettingsHubModule = require(Modules.Settings.SettingsHub)
 		SettingsHubModule:SetVisibility(true, false, SettingsHubModule.Instance.LeaveGamePage, true, InGameMenuConstantsModule.AnalyticsMenuOpenTypes.GamepadLeaveGame)
@@ -362,6 +367,8 @@ function GamepadMenu.respawnCharacter()
 	-- upvalues: IsNewInGameMenuEnabledModule (copy), Modules (copy), InGameMenuConstantsModule (copy)
 	if IsNewInGameMenuEnabledModule() then
 		require(Modules.InGameMenuInit).openCharacterResetPage()
+		
+		return
 	else
 		local SettingsHubModule = require(Modules.Settings.SettingsHub)
 		SettingsHubModule:SetVisibility(true, false, SettingsHubModule.Instance.ResetCharacterPage, true, InGameMenuConstantsModule.AnalyticsMenuOpenTypes.GamepadResetCharacter)
@@ -380,7 +387,7 @@ function GamepadMenu.shouldShowChatMenuOption(ChatVersion, ChatEnabled)
 end
 
 function GamepadMenu.getMenuActionsFromProps(p1, p2)
-	-- upvalues: EnumGamepadMenuOptionsModule (copy), IconsLogoBlock (copy), GamepadMenu (copy), ChatIconModule (copy), EnabledFunction (copy), IconsMenuAr (copy), TenFootInterfaceModule (copy), FFlagMountCoreGuiBackpackModule (copy), IconsActionsRespawn (copy), IconsNavigationClose (copy)
+	-- upvalues: EnumGamepadMenuOptionsModule (copy), IconsLogoBlock (copy), GamepadMenu (copy), ChatIconModule (copy), EnabledFunction (copy), IconsMenuAR (copy), TenFootInterfaceModule (copy), FFlagMountCoreGuiBackpackModule (copy), IconsActionsRespawn (copy), IconsNavigationClose (copy)
 	local List = {}
 	table.insert(List, {
 		iconComponent = nil,
@@ -404,7 +411,7 @@ function GamepadMenu.getMenuActionsFromProps(p1, p2)
 			iconComponent = nil,
 			localizationKey = "CoreScripts.TopBar.Title.ExperienceControls",
 			name = EnumGamepadMenuOptionsModule.Unibar,
-			icon = IconsMenuAr,
+			icon = IconsMenuAR,
 			onActivated = GamepadMenu.openUnibarMenu
 		})
 	end
@@ -474,7 +481,7 @@ function GamepadMenu.render(p1)
 	return WithStyleFunction(function(p2)
 		-- upvalues: RoactModule (upval), MenuHeaderModule (upval), p1 (copy), MenuCellModule (upval), FFlagTopBarSignalizeScreenSize (upval), QuickMenuControllerBarModule (upval), ImageSetLabel (upval), ComponentAssetsCircle17 (upval), _Rect (upval), EnabledFunction (upval), FFlagEnableConsoleExpControls (upval), FFlagAddMenuNavigationToggleDialog (upval), MenuNavigationToggleDialogModule (upval)
 		local Theme = p2.Theme
-		local Data = {
+		local config = {
 			Layout = RoactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Vertical,
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -484,13 +491,13 @@ function GamepadMenu.render(p1)
 			MenuHeader = RoactModule.createElement(MenuHeaderModule, { layoutOrder = 1, height = 120 })
 		}
 		
-		for i, MenuAction in ipairs(p1.state.menuActions) do
-			Data[MenuAction.name] = RoactModule.createElement(MenuCellModule, {
+		for i, menuAction in ipairs(p1.state.menuActions) do
+			config[menuAction.name] = RoactModule.createElement(MenuCellModule, {
 				height = 56,
 				layoutOrder = i + 1,
-				icon = MenuAction.icon,
-				iconComponent = MenuAction.iconComponent,
-				localizationKey = MenuAction.localizationKey,
+				icon = menuAction.icon,
+				iconComponent = menuAction.iconComponent,
+				localizationKey = menuAction.localizationKey,
 				hasDivider = i ~= #p1.state.menuActions,
 				isSelected = i == p1.state.selectedIndex
 			})
@@ -510,7 +517,7 @@ function GamepadMenu.render(p1)
 			end
 		end
 		if YRatio < 1 then
-			Data.UIScale = RoactModule.createElement("UIScale", { Scale = YRatio })
+			config.UIScale = RoactModule.createElement("UIScale", { Scale = YRatio })
 		end
 		local IsGamepadMenuOpen = p1.props.isGamepadMenuOpen
 		
@@ -534,7 +541,7 @@ function GamepadMenu.render(p1)
 				Size = UDim2.fromOffset(336, YOffset),
 				Position = UDim2.fromScale(0.5, 0.5),
 				AnchorPoint = Vector2.new(0.5, 0.5)
-			}, Data),
+			}, config),
 			ControllerBar = if IsGamepadMenuOpen then RoactModule.createElement(QuickMenuControllerBarModule, {
 				chatMenuEnabled = p1.shouldShowChatMenuOption(p1.props.chatVersion, p1.props.chatEnabled)
 			}) else nil,
@@ -606,6 +613,8 @@ function GamepadMenu.didUpdate(p2, p3, _)
 			
 			if EnabledFunction() then
 				GamepadMenu.closeUnibarMenu()
+				
+				return
 			end
 		else
 			p2:unbindMenuOpenActions()

@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
+﻿local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local TelemetryService = game:GetService("TelemetryService")
 local TelemetryServicePlaySessionInfoEnabledEngineFeature = game:GetEngineFeature("TelemetryServicePlaySessionInfoEnabled")
-local Data = {
+local config = {
 	eventName = "topbar_toggled",
 	description = "Event fired every time TopBar is toggled open/close in UI-less mode",
 	links = "https://github.rbx.com/Roblox/proto-schemas/pull/6270",
@@ -14,7 +11,7 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: TelemetryServicePlaySessionInfoEnabledEngineFeature (copy), RbxAnalyticsService (copy), TelemetryService (copy), Data (copy)
+	-- upvalues: TelemetryServicePlaySessionInfoEnabledEngineFeature (copy), RbxAnalyticsService (copy), TelemetryService (copy), config (copy)
 	local StandardizedFields = nil
 	local CustomFields = nil
 	if TelemetryServicePlaySessionInfoEnabledEngineFeature then
@@ -36,7 +33,7 @@ return function(p1)
 			playsessionid = RbxAnalyticsService:GetPlaySessionId()
 		}
 	end
-	TelemetryService:LogEvent(Data, {
+	TelemetryService:LogEvent(config, {
 		standardizedFields = StandardizedFields,
 		customFields = CustomFields
 	})

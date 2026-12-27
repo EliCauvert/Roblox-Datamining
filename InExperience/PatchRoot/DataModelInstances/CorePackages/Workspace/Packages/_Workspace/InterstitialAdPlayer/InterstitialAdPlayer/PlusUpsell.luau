@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Module = {
+﻿local PlusUpsellModule = {
 	GrantChecks = 5,
 	GrantCheckSeconds = 1,
 	isSubscriber = function(p1)
@@ -13,20 +10,20 @@ local Module = {
 	end
 }
 
-function Module.open(p1, p2, p3, p4)
-	-- upvalues: Module (copy)
+function PlusUpsellModule.open(p1, p2, p3, p4)
+	-- upvalues: PlusUpsellModule (copy)
 	local Flag = false
 	local Flag1 = false
 	
-	local function closed(Enabled) --[[ Line: 71 | Recovered 2 calls inlined by the compiler ]]
+	local function _(p5)
 		-- upvalues: Flag (ref), p4 (copy)
 		if not Flag then
 			Flag = true
-			p4.onClosed(Enabled)
+			p4.onClosed(p5)
 		end
 	end
 	
-	local function granted() --[[ Line: 77 | Recovered 1 call inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Flag (ref), Flag1 (ref), p1 (copy), p3 (copy), p4 (copy)
 		Flag = true
 		
@@ -37,33 +34,35 @@ function Module.open(p1, p2, p3, p4)
 		end
 	end
 	
-	local function grantChecksEnded() --[[ Line: 86 | Recovered 2 calls inlined by the compiler ]]
+	local _ = function()
 		-- upvalues: Flag1 (ref), p4 (copy)
 		if not Flag1 and p4.onGrantChecksEnded then
 			p4.onGrantChecksEnded()
 		end
 	end
 	
-	local function askOnce()
-		-- upvalues: p1 (copy), Module (upval), Flag (ref), Flag1 (ref), p3 (copy), p4 (copy), grantChecksEnded (copy)
+	local _ = function()
+		-- upvalues: p1 (copy), PlusUpsellModule (upval), Flag (ref), Flag1 (ref), p3 (copy), p4 (copy)
 		p1.spawn(function()
-			-- upvalues: Module (upval), p1 (upval), Flag (upval), Flag1 (upval), p3 (upval), p4 (upval), grantChecksEnded (upval)
-			if Module.isSubscriber(p1) == true then
+			-- upvalues: PlusUpsellModule (upval), p1 (upval), Flag (upval), Flag1 (upval), p3 (upval), p4 (upval)
+			if PlusUpsellModule.isSubscriber(p1) == true then
 				Flag = true
 				
 				if not Flag1 then
 					Flag1 = true
 					p1.count("subscribed", p3)
 					p4.onSubscribed()
+					
+					return
 				end
-			else
-				grantChecksEnded()
+			elseif not Flag1 and p4.onGrantChecksEnded then
+				p4.onGrantChecksEnded()
 			end
 		end)
 	end
 	
 	local Success, Result = pcall(p1.openUpsell, p2, function(p5)
-		-- upvalues: Flag (ref), Flag1 (ref), p1 (copy), p3 (copy), p4 (copy), Module (upval), closed (copy), granted (copy), grantChecksEnded (copy)
+		-- upvalues: Flag (ref), Flag1 (ref), p1 (copy), p3 (copy), p4 (copy), PlusUpsellModule (upval)
 		if Flag then return end
 		if p5 == "Succeeded" then
 			Flag = true
@@ -72,30 +71,24 @@ function Module.open(p1, p2, p3, p4)
 				Flag1 = true
 				p1.count("subscribed", p3)
 				p4.onSubscribed()
+				
+				return
 			end
 		elseif p5 ~= "Dismissed" then
 			if p5 == "Attempted" then
-				closed(true)
+				if not Flag then
+					Flag = true
+					p4.onClosed(true)
+				end
 				p1.spawn(function()
-					-- upvalues: Module (upval), p1 (upval), Flag1 (upval), Flag (upval), p3 (upval), p4 (upval), granted (upval), grantChecksEnded (upval)
-					for _ = 1, Module.GrantChecks do
-						p1.wait(Module.GrantCheckSeconds)
+					-- upvalues: PlusUpsellModule (upval), p1 (upval), Flag1 (upval), Flag (upval), p3 (upval), p4 (upval)
+					for _ = 1, PlusUpsellModule.GrantChecks do
+						p1.wait(PlusUpsellModule.GrantCheckSeconds)
 						
 						if Flag1 then return end
-						if Module.isSubscriber(p1) ~= true then
+						if PlusUpsellModule.isSubscriber(p1) ~= true then
 							continue
 						end
-						granted()
-						return
-					end
-					grantChecksEnded()
-				end)
-			else
-				p1.countUnexpected(p5)
-				closed(true)
-				p1.spawn(function()
-					-- upvalues: Module (upval), p1 (upval), Flag (upval), Flag1 (upval), p3 (upval), p4 (upval)
-					if Module.isSubscriber(p1) == true then
 						Flag = true
 						
 						if not Flag1 then
@@ -103,37 +96,70 @@ function Module.open(p1, p2, p3, p4)
 							p1.count("subscribed", p3)
 							p4.onSubscribed()
 						end
-					else
-						grantChecksEnded()
+						return
+					end
+					if not Flag1 and p4.onGrantChecksEnded then
+						p4.onGrantChecksEnded()
+					end
+				end)
+				
+				return
+			else
+				p1.countUnexpected(p5)
+				
+				if not Flag then
+					Flag = true
+					p4.onClosed(true)
+				end
+				p1.spawn(function()
+					-- upvalues: PlusUpsellModule (upval), p1 (upval), Flag (upval), Flag1 (upval), p3 (upval), p4 (upval)
+					if PlusUpsellModule.isSubscriber(p1) == true then
+						Flag = true
+						
+						if not Flag1 then
+							Flag1 = true
+							p1.count("subscribed", p3)
+							p4.onSubscribed()
+							
+							return
+						end
+					elseif not Flag1 and p4.onGrantChecksEnded then
+						p4.onGrantChecksEnded()
 					end
 				end)
 			end
 		elseif not Flag then
 			Flag = true
 			p4.onClosed(false)
+			
+			return
 		end
 	end)
 	
 	if Success then
 		return function()
-			-- upvalues: Flag (ref), Result (copy), p1 (copy), Module (upval), Flag1 (ref), p3 (copy), p4 (copy)
+			-- upvalues: Flag (ref), Result (copy), p1 (copy), PlusUpsellModule (upval), Flag1 (ref), p3 (copy), p4 (copy)
 			if not Flag then
 				Flag = true
 				Result()
 				p1.spawn(function()
-					-- upvalues: Module (upval), p1 (upval), Flag (upval), Flag1 (upval), p3 (upval), p4 (upval)
-					if Module.isSubscriber(p1) == true then
+					-- upvalues: PlusUpsellModule (upval), p1 (upval), Flag (upval), Flag1 (upval), p3 (upval), p4 (upval)
+					if PlusUpsellModule.isSubscriber(p1) == true then
 						Flag = true
 						
 						if not Flag1 then
 							Flag1 = true
 							p1.count("subscribed", p3)
 							p4.onSubscribed()
+							
+							return
 						end
-					else
-						grantChecksEnded()
+					elseif not Flag1 and p4.onGrantChecksEnded then
+						p4.onGrantChecksEnded()
 					end
 				end)
+				
+				return
 			end
 		end
 	else
@@ -143,4 +169,4 @@ function Module.open(p1, p2, p3, p4)
 	end
 end
 
-return Module
+return PlusUpsellModule

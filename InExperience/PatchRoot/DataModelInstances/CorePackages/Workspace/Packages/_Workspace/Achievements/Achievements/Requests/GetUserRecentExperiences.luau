@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script:FindFirstAncestor("Achievements").Parent
+﻿local Parent = script:FindFirstAncestor("Achievements").Parent
 local PromiseModule = require(Parent.Promise)
 local DashModule = require(Parent.Dash)
 local MakeOmniRecommendationsRequestFunction = require(Parent.GraphQlShared).MakeOmniRecommendationsRequest
@@ -18,22 +15,22 @@ return function(p1, _)
 		if not Sorts then
 			return PromiseModule.reject("Response has no sorts.")
 		end
-		local T = {}
+		local t = {}
 		
-		for _, Sort in pairs(Sorts) do
-			if Sort.topicId == 100000003 then
-				local RecommendationList = Sort.recommendationList
+		for _, sort in pairs(Sorts) do
+			if sort.topicId == 100000003 then
+				local RecommendationList = sort.recommendationList
 				
 				if not RecommendationList then
 					return PromiseModule.reject("No recommendation list found in sorts.")
 				end
-				T = RecommendationList
+				t = RecommendationList
 				break
 			end
 		end
-		local CountT = #T
+		local CountT = #t
 		
-		if not DashModule.find(T, function(p2): boolean
+		if not DashModule.find(t, function(p2): boolean
 			return p2.contentId == game.GameId
 		end) then
 			CountT += 1

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
-
-local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
+﻿local AvatarExperienceCatalog = script:FindFirstAncestor("AvatarExperienceCatalog")
 local Parent = AvatarExperienceCatalog.Parent
 local Players = game:GetService("Players")
 local SendAXCounterV2Function = require(Parent.AvatarExperienceAnalytics).sendAXCounterV2
@@ -33,7 +30,7 @@ return function()
 		local Flag1 = false
 		local Callback = nil
 		
-		local function finishOnce(p3)
+		local function _(p3)
 			-- upvalues: Flag1 (ref), Signal2_2 (upval), Signal2_3 (upval)
 			if Flag1 then return end
 			Flag1 = true
@@ -55,6 +52,8 @@ return function()
 			if not Flag1 then
 				Flag1 = true
 				Signal2_2(false)
+				
+				return
 			end
 		end
 		
@@ -98,7 +97,8 @@ return function()
 		local LocalUserIdModule = GetLocalUserIdModule(Players)
 		
 		if LocalUserIdModule ~= nil then
-			local MarketplaceOffersBanner, _ = GetMarketplaceOffersBannerFunction(LocalUserIdModule, p1, p2)
+			local MarketplaceOffersBanner, MarketplaceOffersBanner2 = GetMarketplaceOffersBannerFunction(LocalUserIdModule, p1, p2)
+			Callback = MarketplaceOffersBanner2
 			MarketplaceOffersBanner:andThen(function(Result)
 				-- upvalues: Flag (ref), SendAXCounterV2Function (upval), ConstantsModule (upval), Signal2 (upval), Flag1 (ref), Signal2_2 (upval), Signal2_3 (upval)
 				if not Flag then
@@ -150,6 +150,8 @@ return function()
 		if not v1 then return end
 		if not Signal3(false) then
 			fetchOffers(v1, "cart")
+			
+			return
 		end
 	end)
 	

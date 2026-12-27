@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.4ms ]]
-
-local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
+﻿local VrSpatialUi = script:FindFirstAncestor("VrSpatialUi")
 local Parent = VrSpatialUi.Parent
 local _ = require(Parent.AppCommonLib)
 local ObservableModule = require(Parent.Observable)
@@ -37,8 +34,8 @@ function isTempPanel(ToolTipsContainer): boolean
 end
 
 function visitAllPanels(List, Callback: (any, any) -> ())
-	for i, Value in pairs(List) do
-		Callback(i, Value)
+	for i, value in pairs(List) do
+		Callback(i, value)
 	end
 end
 
@@ -76,6 +73,8 @@ function setPanelParent(p1, Parent)
 		Adornee.CanTouch = false
 		Adornee.Anchored = true
 		Adornee.Parent = Parent
+		
+		return
 	elseif p1.uiType == ConstantsModule.SpatialUIType.SpatialUIPartOnly then
 		p1.panelObject.Parent = Parent
 	end
@@ -97,58 +96,55 @@ function setPanelVisibleState(p1, BottomBar, p2)
 	-- upvalues: FFlagEnableSpatialUIBottomBarFixPlaceFilterModule (copy), ConstantsModule (copy)
 	if FFlagEnableSpatialUIBottomBarFixPlaceFilterModule and BottomBar == ConstantsModule.PanelType.BottomBar then
 		setPanelEnabledWithoutReparent(p1, p2)
+		
+		return
 	else
 		setPanelParent(p1, if p2 then workspace else nil)
 	end
 end
 
-local Module = {}
-Module.__index = Module
+local UIGroupHelper = {}
+UIGroupHelper.__index = UIGroupHelper
 
-function Module:setTopBarVisible(p1, p2)
+function UIGroupHelper:setTopBarVisible(p1, p2)
 	self.topBarVisibleValue = connect(p1, p2)
 end
 
-function Module:isTopBarVisible()
+function UIGroupHelper:isTopBarVisible()
 	return self.topBarVisibleValue.value:get()
 end
 
-function Module:prepareGuiToggleAnimationState(_)
+function UIGroupHelper:prepareGuiToggleAnimationState(_)
 	-- upvalues: UIGroupStateModule (copy)
 	self:setUIGroupState(UIGroupStateModule.GuiToggleAnimation)
 end
 
-function Module:setUIGroupState(UiGroupState)
+function UIGroupHelper:setUIGroupState(UiGroupState)
 	self.uiGroupState = UiGroupState
 end
 
-function Module:animateBottomBarOnHeadMoveIfNeeded(_, Vector, Vector1)
+function UIGroupHelper:animateBottomBarOnHeadMoveIfNeeded(_, Vector, Vector1)
 	-- upvalues: UIGroupStateModule (copy), Radians (copy)
 	if self.uiGroupState ~= UIGroupStateModule.GuiToggleAnimation or self.currentBottomBarAnimatable == nil then return end
-	local Y = Vector.Y
-	local Y1 = Vector1.Y
-	local AbsoluteX = math.abs(Vector.X - Vector1.X)
-	local AbsoluteY = math.abs(Y - Y1)
+	local Magnitude = math.abs(Vector.Y - Vector1.Y)
 	
-	if Radians < AbsoluteX or AbsoluteY > Radians then
+	if Radians < math.abs(Vector.X - Vector1.X) or Magnitude > Radians then
 		self.currentBottomBarAnimatable:animateHideIfNeeded(false)
+		
+		return
 	else
 		self.currentBottomBarAnimatable:animateShowIfNeeded()
 	end
 end
 
-function Module.isGroupVisibleForPanel(p1, BottomBar, p2)
+function UIGroupHelper.isGroupVisibleForPanel(p1, BottomBar, p2)
 	local UIGroupTypeForPanel = getUIGroupTypeForPanel(p2, BottomBar)
 	local UiGroupVisibility = if UIGroupTypeForPanel then p1.uiGroupVisibilityMap[UIGroupTypeForPanel] else nil
 	
-	if UiGroupVisibility then
-		return UiGroupVisibility.value:get()
-	else
-		return true
-	end
+	return not UiGroupVisibility or UiGroupVisibility.value:get()
 end
 
-function Module:applyGroupPanelsEnabled(UIGroupTypeForPanel, p1, p2)
+function UIGroupHelper:applyGroupPanelsEnabled(UIGroupTypeForPanel, p1, p2)
 	local UiGroupVisibility = self.uiGroupVisibilityMap[UIGroupTypeForPanel]
 	local NoUiGroupVisibility = not UiGroupVisibility or UiGroupVisibility.value:get()
 	local NoUiGroupVisibility1 = self:isTopBarVisible() and NoUiGroupVisibility
@@ -160,10 +156,12 @@ function Module:applyGroupPanelsEnabled(UIGroupTypeForPanel, p1, p2)
 				setPanelVisibleState(p4, p3, NoUiGroupVisibility1)
 			end
 		end)
+		
+		return
 	end
 end
 
-function Module:updateAllElements(p1, p2)
+function UIGroupHelper:updateAllElements(p1, p2)
 	-- upvalues: UIGroupStateModule (copy), ConstantsModule (copy), FFlagEnableSpatialUIBottomBarFixPlaceFilterModule (copy), PanelManagedAnimatableModule (copy)
 	local IsTopBarVisible = self:isTopBarVisible()
 	
@@ -207,11 +205,16 @@ function Module:updateAllElements(p1, p2)
 			else
 				setPanelParent(p3, nil)
 			end
+			return
 		elseif not self:isGroupVisibleForPanel(BottomBar, p1) then
 			setPanelVisibleState(p3, BottomBar, false)
+			
+			return
 		else
 			if FFlagEnableSpatialUIBottomBarFixPlaceFilterModule and IsBottomBarMatch then
 				setPanelEnabledWithoutReparent(p3, true)
+				
+				return
 			else
 				setPanelParent(p3, workspace)
 			end
@@ -219,7 +222,7 @@ function Module:updateAllElements(p1, p2)
 	end)
 end
 
-function Module:connectPanelVisibility(p1, p2, p3, p4)
+function UIGroupHelper:connectPanelVisibility(p1, p2, p3, p4)
 	if isTempPanel(p1) then return end
 	self:disconnectPanelVisibility(p1, p3, p4)
 	local UIGroupTypeForPanel = getUIGroupTypeForPanel(p3, p1)
@@ -232,10 +235,12 @@ function Module:connectPanelVisibility(p1, p2, p3, p4)
 		end)
 		self:updateDragBar(p1, p3, p4)
 		self:applyGroupPanelsEnabled(UIGroupTypeForPanel, p3, true)
+		
+		return
 	end
 end
 
-function Module:disconnectPanelVisibility(p1, p2, p3)
+function UIGroupHelper:disconnectPanelVisibility(p1, p2, p3)
 	if isTempPanel(p1) then return end
 	local UIGroupTypeForPanel = getUIGroupTypeForPanel(p2, p1)
 	local UiGroupVisibility = if UIGroupTypeForPanel then self.uiGroupVisibilityMap[UIGroupTypeForPanel] else nil
@@ -247,7 +252,7 @@ function Module:disconnectPanelVisibility(p1, p2, p3)
 	end
 end
 
-function Module:updateDragBar(p1, p2, p3)
+function UIGroupHelper:updateDragBar(p1, p2, p3)
 	local UIGroupTypeForPanel = getUIGroupTypeForPanel(p2, p1)
 	local v1 = if UIGroupTypeForPanel then p3[UIGroupTypeForPanel] else nil
 	
@@ -257,28 +262,30 @@ function Module:updateDragBar(p1, p2, p3)
 	
 	if if UiGroupVisibility then IsTopBarVisible and UiGroupVisibility.value:get() else false then
 		v1.dragBar:show()
+		
+		return
 	else
 		v1.dragBar:hide()
 	end
 end
 
-function Module:updateAllDragBar(List, p1)
+function UIGroupHelper:updateAllDragBar(List, p1)
 	for i, _ in pairs(List) do
 		self:updateDragBar(i, List, p1)
 	end
 end
 
-function Module:createUIGroup(p2, Name, UiContainerSize, PositionProps, p3, p4)
+function UIGroupHelper:createUIGroup(p2, Name, UiContainerSize, PositionProps, p3, p4)
 	-- upvalues: ConstantsModule (copy), CreateUIGroupDragBarModule (copy), InExperienceUIVRIXP (copy)
-	local UigroupInititialRotation = ConstantsModule.UIGROUP_INITITIAL_ROTATION_MAP[Name]
+	local UIGROUPINITITIALROTATION = ConstantsModule.UIGROUP_INITITIAL_ROTATION_MAP[Name]
 	local UiGroup = self.uiGroups[Name]
 	local DragBarSafely = getDragBarSafely(UiGroup)
 	
-	if p4 and UigroupInititialRotation and DragBarSafely and DragBarSafely:isEverDragged() then
+	if p4 and UIGROUPINITITIALROTATION and DragBarSafely and DragBarSafely:isEverDragged() then
 		visitDraggablePanels(p3, Name, function(_, p5)
-			-- upvalues: UiGroup (copy), UigroupInititialRotation (copy)
-			UiGroup.dragBarOffset *= UigroupInititialRotation
-			p5.uiGroupElementOffset *= UigroupInititialRotation
+			-- upvalues: UiGroup (copy), UIGROUPINITITIALROTATION (copy)
+			UiGroup.dragBarOffset *= UIGROUPINITITIALROTATION
+			p5.uiGroupElementOffset *= UIGROUPINITITIALROTATION
 		end)
 	end
 	local v1 = nil
@@ -290,13 +297,13 @@ function Module:createUIGroup(p2, Name, UiContainerSize, PositionProps, p3, p4)
 			p2:dragUiGroupStep(Name)
 		end,
 		dragStartFunction = function(_, _, _, _, _, _, _)
-			-- upvalues: UigroupInititialRotation (copy), v1 (ref), DragBar (ref), p3 (copy), Name (copy), p2 (copy)
-			if UigroupInititialRotation and v1 and DragBar and not DragBar:isEverDragged() then
-				DragBar:setCFrame(DragBar:getCFrame() * UigroupInititialRotation:Inverse())
-				v1.dragBarOffset *= UigroupInititialRotation:Inverse()
+			-- upvalues: UIGROUPINITITIALROTATION (copy), v1 (ref), DragBar (ref), p3 (copy), Name (copy), p2 (copy)
+			if UIGROUPINITITIALROTATION and v1 and DragBar and not DragBar:isEverDragged() then
+				DragBar:setCFrame(DragBar:getCFrame() * UIGROUPINITITIALROTATION:Inverse())
+				v1.dragBarOffset *= UIGROUPINITITIALROTATION:Inverse()
 				visitDraggablePanels(p3, Name, function(_, p5)
-					-- upvalues: UigroupInititialRotation (upval)
-					p5.uiGroupElementOffset *= UigroupInititialRotation:Inverse()
+					-- upvalues: UIGROUPINITITIALROTATION (upval)
+					p5.uiGroupElementOffset *= UIGROUPINITITIALROTATION:Inverse()
 				end)
 			end
 			p2:dragUiGroupStart(Name)
@@ -321,11 +328,11 @@ function Module:createUIGroup(p2, Name, UiContainerSize, PositionProps, p3, p4)
 	return v1
 end
 
-function Module:checkAndGetUIGroupTypeForTempPanel(p2, p3)
+function UIGroupHelper:checkAndGetUIGroupTypeForTempPanel(p2, p3)
 	return if isTempPanel(p2) then getUIGroupTypeForPanel(p3, p2) else nil
 end
 
-function Module:getGroupCameraCFrameIfPossible(p2, p3)
+function UIGroupHelper:getGroupCameraCFrameIfPossible(p2, p3)
 	-- upvalues: SpatialUIEnableCameraCacheFix (copy)
 	local CurrentCameraCFrame = workspace.CurrentCamera.CFrame
 	
@@ -339,13 +346,13 @@ function Module:getGroupCameraCFrameIfPossible(p2, p3)
 	return CurrentCameraCFrame
 end
 
-function Module:getBottomBarVisibility()
+function UIGroupHelper:getBottomBarVisibility()
 	return self.bottomBarVisibility
 end
 
-function Module.new(p2)
-	-- upvalues: ObservableModule (copy), UIGroupStateModule (copy), Module (copy)
-	local Data = {
+function UIGroupHelper.new(p2)
+	-- upvalues: ObservableModule (copy), UIGroupStateModule (copy), UIGroupHelper (copy)
+	local config = {
 		currentBottomBarAnimatable = nil,
 		uiGroupVisibilityMap = {},
 		topBarVisibleValue = { value = ObservableModule.ObservableValue.new(p2) },
@@ -353,9 +360,9 @@ function Module.new(p2)
 		uiGroupState = UIGroupStateModule.Default,
 		bottomBarVisibility = ObservableModule.ObservableValue.new(true)
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, UIGroupHelper)
 	
-	return Data
+	return config
 end
 
-return Module
+return UIGroupHelper

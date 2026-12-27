@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.5ms ]]
-
-local AvatarExperienceUIKit = script:FindFirstAncestor("AvatarExperienceUIKit")
+﻿local AvatarExperienceUIKit = script:FindFirstAncestor("AvatarExperienceUIKit")
 local Parent = AvatarExperienceUIKit.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -53,11 +50,11 @@ local function CategoryMenuButtonGroup(Frame: Frame)
 		}
 		
 		if Frame.buttons then
-			for LayoutOrder, Button in Frame.buttons do
-				local ButtonName: string = `Button-{Button.id}`
+			for LayoutOrder, button in Frame.buttons do
+				local ButtonName: string = `Button-{button.id}`
 				
 				if AXCategoryMenuBadgePositionTokens2 then
-					local BadgeCount: number = Button.badgeCount
+					local BadgeCount: number = button.badgeCount
 					local IsBadgeCountAbove: boolean = typeof(BadgeCount) == "number" and BadgeCount > 0
 					local Regular = if FFlagAXMigrateAllTabToSduiDev then IconVariant.Regular else IconVariant.Filled
 					Elements[ButtonName] = ReactModule.createElement(View, {
@@ -65,13 +62,13 @@ local function CategoryMenuButtonGroup(Frame: Frame)
 						AutomaticSize = Enum.AutomaticSize.XY
 					}, {
 						IconButton = ReactModule.createElement(IconButton, {
-							onActivated = Button.onActivated,
+							onActivated = button.onActivated,
 							icon = {
-								name = Button.icon,
-								variant = Button.iconVariant or Regular
+								name = button.icon,
+								variant = button.iconVariant or Regular
 							},
 							size = InputSize.Medium,
-							isDisabled = Button.isDisabled,
+							isDisabled = button.isDisabled,
 							BackgroundColor3 = BackgroundColor3,
 							BackgroundTransparency = if BackgroundTransparency == nil then 1 else BackgroundTransparency
 						}),
@@ -85,11 +82,11 @@ local function CategoryMenuButtonGroup(Frame: Frame)
 					})
 				else
 					Elements[ButtonName] = ReactModule.createElement(IconButton, {
-						onActivated = Button.onActivated,
+						onActivated = button.onActivated,
 						LayoutOrder = LayoutOrder,
-						icon = { name = Button.icon, variant = IconVariant.Filled },
+						icon = { name = button.icon, variant = IconVariant.Filled },
 						size = InputSize.Small,
-						isDisabled = Button.isDisabled,
+						isDisabled = button.isDisabled,
 						BackgroundColor3 = BackgroundColor3,
 						BackgroundTransparency = if BackgroundTransparency == nil then 1 else BackgroundTransparency
 					})
@@ -146,31 +143,13 @@ return ReactModule.forwardRef(function(Frame, Ref)
 	local ActiveTooltipIdx = Frame.activeTooltipIdx
 	local Tooltips = Frame.tooltips
 	local Tooltip = if ActiveTooltipIdx and Tooltips then Tooltips[ActiveTooltipIdx] else nil
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Tooltip (copy), Frame (copy), UseRefResult (copy)
-		local List = {}
-		
-		if not Tooltip then
-			return Frame.categories
-		end
-		for _, Category in Frame.categories do
-			if Category.id == Tooltip.anchorId then
-				local Copy = table.clone(Category)
-				Copy.ref = UseRefResult
-				table.insert(List, Copy)
-			else
-				table.insert(List, Category)
-			end
-		end
-		return List
-	end, { Frame.categories, Tooltip })
 	local CategoryBackgroundStyle = if Frame.categoryBackgroundStyle then Frame.categoryBackgroundStyle else UseTokensResult.Color.Common.NavigationBar
 	local SubcategoryBackgroundStyle = if Frame.subcategoryBackgroundStyle then Frame.subcategoryBackgroundStyle else UseTokensResult.Color.Common.NavigationBar
 	local ButtonsLocation = if Frame.buttonsLocation then Frame.buttonsLocation else CategoryMenuButtonsLocationEnumModule.SubcategoriesStart
-	local Enabled: boolean = if Frame.buttons then #Frame.buttons > 0 else false
+	local v1: boolean = if Frame.buttons then #Frame.buttons > 0 else false
 	local _UDim = if AXCategoryMenuBadgePositionTokens2 then UDim.new(0, UseTokensResult.Padding.Medium) else nil
 	local Subcategories = Frame.subcategories
-	local Enabled1: boolean = if Subcategories then #Subcategories > 0 else false
+	local v2: boolean = if Subcategories then #Subcategories > 0 else false
 	
 	return ReactModule.createElement(View, {
 		ref = Ref,
@@ -187,7 +166,7 @@ return ReactModule.forwardRef(function(Frame, Ref)
 			AutomaticSize = Enum.AutomaticSize.Y,
 			layout = Layout
 		}, {
-			ButtonsStart = if Enabled and ButtonsLocation == CategoryMenuButtonsLocationEnumModule.CategoriesStart then ReactModule.createElement(CategoryMenuButtonGroup, {
+			ButtonsStart = if v1 and ButtonsLocation == CategoryMenuButtonsLocationEnumModule.CategoriesStart then ReactModule.createElement(CategoryMenuButtonGroup, {
 				LayoutOrder = 1,
 				buttons = Frame.buttons,
 				BackgroundColor3 = CategoryBackgroundStyle.Color3,
@@ -200,7 +179,24 @@ return ReactModule.forwardRef(function(Frame, Ref)
 				flexItem = FlexItem
 			}, {
 				TabGroup = ReactModule.createElement(TabGroupModule, {
-					items = UseMemoResult,
+					items = ReactModule.useMemo(function()
+						-- upvalues: Tooltip (copy), Frame (copy), UseRefResult (copy)
+						local List = {}
+						
+						if not Tooltip then
+							return Frame.categories
+						end
+						for _, category in Frame.categories do
+							if category.id == Tooltip.anchorId then
+								local Copy = table.clone(category)
+								Copy.ref = UseRefResult
+								table.insert(List, Copy)
+							else
+								table.insert(List, category)
+							end
+						end
+						return List
+					end, { Frame.categories, Tooltip }),
 					activeTabId = Frame.activeCategoryId,
 					onTabActivated = Frame.onCategoryActivated,
 					tabFontStyle = Frame.categoryFontStyle,
@@ -211,7 +207,7 @@ return ReactModule.forwardRef(function(Frame, Ref)
 					BackgroundTransparency = CategoryBackgroundStyle.Transparency
 				})
 			}),
-			ButtonsEnd = if Enabled and ButtonsLocation == CategoryMenuButtonsLocationEnumModule.CategoriesEnd then ReactModule.createElement(CategoryMenuButtonGroup, {
+			ButtonsEnd = if v1 and ButtonsLocation == CategoryMenuButtonsLocationEnumModule.CategoriesEnd then ReactModule.createElement(CategoryMenuButtonGroup, {
 				LayoutOrder = 3,
 				buttons = Frame.buttons,
 				BackgroundColor3 = CategoryBackgroundStyle.Color3,
@@ -219,19 +215,19 @@ return ReactModule.forwardRef(function(Frame, Ref)
 				paddingRight = _UDim
 			}) else nil
 		}),
-		SubcategoryRow = if Enabled1 or Enabled then ReactModule.createElement(View, {
+		SubcategoryRow = if v2 or v1 then ReactModule.createElement(View, {
 			LayoutOrder = 2,
 			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			layout = Layout
 		}, {
-			ButtonsStart = if Enabled and ButtonsLocation == CategoryMenuButtonsLocationEnumModule.SubcategoriesStart then ReactModule.createElement(CategoryMenuButtonGroup, {
+			ButtonsStart = if v1 and ButtonsLocation == CategoryMenuButtonsLocationEnumModule.SubcategoriesStart then ReactModule.createElement(CategoryMenuButtonGroup, {
 				LayoutOrder = 1,
 				buttons = Frame.buttons,
 				BackgroundColor3 = SubcategoryBackgroundStyle.Color3,
 				BackgroundTransparency = SubcategoryBackgroundStyle.Transparency
 			}) else nil,
-			Subcategories = if Enabled1 then ReactModule.createElement(View, {
+			Subcategories = if v2 then ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				Size = UDim2.new(0, 0, 0, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
@@ -250,7 +246,7 @@ return ReactModule.forwardRef(function(Frame, Ref)
 					controllerRef = ControllerRef
 				})
 			}) else nil,
-			ButtonsEnd = if Enabled and ButtonsLocation == CategoryMenuButtonsLocationEnumModule.SubcategoriesEnd then ReactModule.createElement(CategoryMenuButtonGroup, {
+			ButtonsEnd = if v1 and ButtonsLocation == CategoryMenuButtonsLocationEnumModule.SubcategoriesEnd then ReactModule.createElement(CategoryMenuButtonGroup, {
 				LayoutOrder = 3,
 				buttons = Frame.buttons,
 				BackgroundColor3 = SubcategoryBackgroundStyle.Color3,

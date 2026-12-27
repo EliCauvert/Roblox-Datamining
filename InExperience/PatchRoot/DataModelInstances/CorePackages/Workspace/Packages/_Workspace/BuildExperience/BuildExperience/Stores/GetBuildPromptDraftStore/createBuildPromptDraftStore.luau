@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local BuildExperience = script:FindFirstAncestor("BuildExperience")
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local SignalsModule = require(BuildExperience.Parent.Signals)
 local _ = require(BuildExperience.Chat.chatTypes)
 
-local function targetsMatch(p1, UniverseId, SessionId): boolean
+local function _(p1, UniverseId, SessionId): boolean
 	return p1.universeId == UniverseId and (p1.sessionId == nil or p1.sessionId == SessionId)
 end
 

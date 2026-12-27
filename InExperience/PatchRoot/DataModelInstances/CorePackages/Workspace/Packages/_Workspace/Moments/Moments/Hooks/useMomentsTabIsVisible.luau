@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script:FindFirstAncestor("Moments").Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local NavigationRoduxModule = require(Parent.NavigationRodux)
 local Selectors = NavigationRoduxModule.Selectors
@@ -19,8 +16,8 @@ local function routeContainsMoments(SelectCurrentLegacyRouteResult): boolean
 	if type(SelectCurrentLegacyRouteResult) ~= "table" then
 		return false
 	end
-	for _, Value in SelectCurrentLegacyRouteResult do
-		if type(Value) == "table" and Value.name == AppPage.Moments then
+	for _, value in SelectCurrentLegacyRouteResult do
+		if type(value) == "table" and value.name == AppPage.Moments then
 			return true
 		end
 	end

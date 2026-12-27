@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
+﻿local ExperienceStoreServerDrivenUi = script:FindFirstAncestor("ExperienceStoreServerDrivenUi")
 local Parent = ExperienceStoreServerDrivenUi.Parent
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local DataHydrationModule = require(Parent.DataHydration)
@@ -19,13 +16,7 @@ local function getCreatorInfo(UniverseId)
 	-- upvalues: DataHydrationModule (copy)
 	local DataResult = DataHydrationModule.Game.getGameInfoStore(false).getGameInfo(UniverseId).data(false)
 	
-	if DataResult == nil or DataResult.creatorType == nil or DataResult.creatorId == nil then
-		return nil
-	else
-		local Text: string = `{DataResult.creatorType}_{DataResult.creatorId}`
-		
-		return DataHydrationModule.Creator.getCreatorInfoStore(false).getCreatorInfo(Text).data(false)
-	end
+	return if DataResult == nil or DataResult.creatorType == nil or DataResult.creatorId == nil then nil else DataHydrationModule.Creator.getCreatorInfoStore(false).getCreatorInfo(`{DataResult.creatorType}_{DataResult.creatorId}`).data(false)
 end
 
 local function openSubscriptionPurchasePage(p1, p2): string?
@@ -84,11 +75,10 @@ local function openLink(p1, p2, p3): string?
 	if ActionHandlerConfig == nil or ActionHandlerConfig.handler == nil then
 		return "Link action isn't registered"
 	else
-		local PassResult = if p3.itemType == GameItemTypeModule.GamePass then UrlBuilder.game.info.pass({ passId = p3.itemId }) else UrlBuilder.economy.info.developerProduct({ universeId = p3.universeId, productId = p3.itemId })
 		ActionHandlerConfig.handler({
 			actionType = SduiActionType.Link,
 			actionParams = {
-				url = PassResult,
+				url = if p3.itemType == GameItemTypeModule.GamePass then UrlBuilder.game.info.pass({ passId = p3.itemId }) else UrlBuilder.economy.info.developerProduct({ universeId = p3.universeId, productId = p3.itemId }),
 				onWebviewClose = function()
 					-- upvalues: RefreshStoreForGameItemModule (upval), p3 (copy)
 					RefreshStoreForGameItemModule(p3)

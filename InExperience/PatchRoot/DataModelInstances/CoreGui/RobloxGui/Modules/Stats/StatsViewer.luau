@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local CoreGui = game:GetService("CoreGui")
+﻿local CoreGui = game:GetService("CoreGui")
 local StatsUtilsModule = require(CoreGui.RobloxGui.Modules.Stats.StatsUtils)
 local StatsTextPanelModule = require(CoreGui.RobloxGui.Modules.Stats.StatsTextPanel)
 local StatsAnnotatedGraphModule = require(CoreGui.RobloxGui.Modules.Stats.StatsAnnotatedGraph)
@@ -9,29 +6,29 @@ local _UDim2 = UDim2.new(0, 0, 0, 0)
 local _UDim2_1 = UDim2.new(0.4, 0, 1, 0)
 local _UDim2_2 = UDim2.new(0.4, 0, 0, 0)
 local _UDim2_3 = UDim2.new(0.6, 0, 1, 0)
-local Module = {}
-Module.__index = Module
+local StatsViewerModule = {}
+StatsViewerModule.__index = StatsViewerModule
 
-function Module.new()
-	-- upvalues: Module (copy), StatsUtilsModule (copy)
-	local T = {}
-	setmetatable(T, Module)
-	T._frameImageLabel = Instance.new("ImageLabel")
-	T._frameImageLabel.Name = "PS_Viewer"
-	T._frameImageLabel.Image = "rbxasset://textures/ui/PerformanceStats/BackgroundRounded.png"
-	T._frameImageLabel.ScaleType = Enum.ScaleType.Slice
-	T._frameImageLabel.SliceCenter = Rect.new(10, 10, 22, 22)
-	T._frameImageLabel.BackgroundTransparency = 1
-	T._frameImageLabel.ImageColor3 = StatsUtilsModule.NormalColor
-	T._frameImageLabel.ImageTransparency = StatsUtilsModule.Transparency
-	T._textPanel = nil
-	T._statType = nil
-	T._graph = nil
+function StatsViewerModule.new()
+	-- upvalues: StatsViewerModule (copy), StatsUtilsModule (copy)
+	local t = {}
+	setmetatable(t, StatsViewerModule)
+	t._frameImageLabel = Instance.new("ImageLabel")
+	t._frameImageLabel.Name = "PS_Viewer"
+	t._frameImageLabel.Image = "rbxasset://textures/ui/PerformanceStats/BackgroundRounded.png"
+	t._frameImageLabel.ScaleType = Enum.ScaleType.Slice
+	t._frameImageLabel.SliceCenter = Rect.new(10, 10, 22, 22)
+	t._frameImageLabel.BackgroundTransparency = 1
+	t._frameImageLabel.ImageColor3 = StatsUtilsModule.NormalColor
+	t._frameImageLabel.ImageTransparency = StatsUtilsModule.Transparency
+	t._textPanel = nil
+	t._statType = nil
+	t._graph = nil
 	
-	return T
+	return t
 end
 
-function Module:OnPerformanceStatsShouldBeVisibleChanged()
+function StatsViewerModule:OnPerformanceStatsShouldBeVisibleChanged()
 	if self._graph then
 		self._graph:OnPerformanceStatsShouldBeVisibleChanged()
 	end
@@ -40,24 +37,24 @@ function Module:OnPerformanceStatsShouldBeVisibleChanged()
 	end
 end
 
-function Module:GetIsVisible()
+function StatsViewerModule:GetIsVisible()
 	return self._frameImageLabel.Visible
 end
 
-function Module:GetStatType()
+function StatsViewerModule:GetStatType()
 	return self._statType
 end
 
-function Module:SetSizeAndPosition(Size, Position)
+function StatsViewerModule:SetSizeAndPosition(Size, Position)
 	self._frameImageLabel.Size = Size
 	self._frameImageLabel.Position = Position
 end
 
-function Module:SetParent(Parent)
+function StatsViewerModule:SetParent(Parent)
 	self._frameImageLabel.Parent = Parent
 end
 
-function Module:SetVisible(Visible)
+function StatsViewerModule:SetVisible(Visible)
 	self._frameImageLabel.Visible = Visible
 	
 	if self._graph then
@@ -68,7 +65,7 @@ function Module:SetVisible(Visible)
 	end
 end
 
-function Module:SetStatType(_statType)
+function StatsViewerModule:SetStatType(_statType)
 	-- upvalues: StatsTextPanelModule (copy), _UDim2_1 (copy), _UDim2 (copy), StatsAnnotatedGraphModule (copy), _UDim2_3 (copy), _UDim2_2 (copy), StatsUtilsModule (copy)
 	self._statType = _statType
 	self._frameImageLabel:ClearAllChildren()
@@ -88,7 +85,7 @@ function Module:SetStatType(_statType)
 	self:_applyStatsAggregator()
 end
 
-function Module:_applyStatsAggregator()
+function StatsViewerModule:_applyStatsAggregator()
 	if self._aggregator == nil then return end
 	if self._textPanel then
 		self._textPanel:SetStatsAggregator(self._aggregator)
@@ -98,9 +95,9 @@ function Module:_applyStatsAggregator()
 	end
 end
 
-function Module:SetStatsAggregator(_aggregator)
+function StatsViewerModule:SetStatsAggregator(_aggregator)
 	self._aggregator = _aggregator
 	self:_applyStatsAggregator()
 end
 
-return Module
+return StatsViewerModule

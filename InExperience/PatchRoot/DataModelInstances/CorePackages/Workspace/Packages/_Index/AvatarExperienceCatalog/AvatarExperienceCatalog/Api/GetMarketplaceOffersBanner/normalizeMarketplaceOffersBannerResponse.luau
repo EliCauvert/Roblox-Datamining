@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.3ms ]]
-
-local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
-local AvatarExperienceCommonModule = require(Parent.AvatarExperienceCommon)
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceCatalog").Parent
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
-local Normalize = AvatarExperienceCommonModule.Utils.normalize
+local Normalize = require(Parent.AvatarExperienceCommon).Utils.normalize
 local NormalizeNotEmptyStringFunction = Normalize.normalizeNotEmptyString
 local MakeNormalizeTableFnFunction = Normalize.makeNormalizeTableFn
 local MakeRequiredFunction = Normalize.makeRequired
@@ -31,7 +27,7 @@ local NormalizeTableFn = MakeNormalizeTableFnFunction({
 	termsModalTitle = normalizeDisplayString
 })
 
-local function normalizeModalForOfferRow(p1) --[[ Line: 81 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: NormalizeNotEmptyStringFunction (copy), NormalizeTableFn (copy)
 	local Modal = nil
 	
@@ -50,7 +46,7 @@ local function normalizeModalForOfferRow(p1) --[[ Line: 81 | Recovered 1 call in
 end
 
 local function normalizeOfferRow(p1)
-	-- upvalues: NormalizeNotEmptyStringFunction (copy), DecodeLuauUnicodeEscapesModule (copy), FFlagAXUpdateOffersEndsUIWithBadge (copy), NormalizeTableFn (copy), normalizeModalForOfferRow (copy)
+	-- upvalues: NormalizeNotEmptyStringFunction (copy), DecodeLuauUnicodeEscapesModule (copy), FFlagAXUpdateOffersEndsUIWithBadge (copy), NormalizeTableFn (copy)
 	if type(p1) ~= "table" then
 		return nil, `expected offer row to be a table, got {type(p1)}`
 	end
@@ -63,24 +59,37 @@ local function normalizeOfferRow(p1)
 	if not NormalizeNotEmptyStringResult and not DecodeLuauUnicodeEscapesModuleResult and not NormalizeNotEmptyStringResult2 then
 		return nil, "offer row has no recognized identity fields (icon, localizedText, offerId)"
 	end
-	local T = {}
+	local t = {}
 	
 	if NormalizeNotEmptyStringResult then
-		T.icon = NormalizeNotEmptyStringResult
+		t.icon = NormalizeNotEmptyStringResult
 	end
 	if DecodeLuauUnicodeEscapesModuleResult then
-		T.localizedText = DecodeLuauUnicodeEscapesModuleResult
+		t.localizedText = DecodeLuauUnicodeEscapesModuleResult
 	end
 	if NormalizeNotEmptyStringResult2 then
-		T.offerId = NormalizeNotEmptyStringResult2
+		t.offerId = NormalizeNotEmptyStringResult2
 	end
 	if FFlagAXUpdateOffersEndsUIWithBadge and NormalizeNotEmptyStringResult3 then
-		T.expirationTimeInUTC = NormalizeNotEmptyStringResult3
+		t.expirationTimeInUTC = NormalizeNotEmptyStringResult3
 	end
-	local NormalizeModalForOfferRowResult = normalizeModalForOfferRow(p1)
-	T.modal = NormalizeModalForOfferRowResult
+	local Modal = nil
 	
-	return T, nil
+	if type(p1.modal) == "table" then
+		Modal = p1.modal
+	elseif NormalizeNotEmptyStringFunction(p1.modalTitle) ~= nil then
+		Modal = p1
+	end
+	local Modal1 = nil
+	if Modal then
+		local NormalizeTableFnResult = NormalizeTableFn(Modal)
+		Modal1 = if NormalizeTableFnResult and NormalizeTableFnResult.modalTitle and NormalizeTableFnResult.offerBodyLinkText then NormalizeTableFnResult else nil
+	else
+		Modal1 = nil
+	end
+	t.modal = Modal1
+	
+	return t, nil
 end
 
 return function(p1)
@@ -105,8 +114,8 @@ return function(p1)
 	local List = {}
 	local Offers1 = {}
 	
-	for i, Offer in Offers do
-		local NormalizeOfferRowResult, NormalizeOfferRowResult2 = normalizeOfferRow(Offer)
+	for i, offer in Offers do
+		local NormalizeOfferRowResult, NormalizeOfferRowResult2 = normalizeOfferRow(offer)
 		
 		if NormalizeOfferRowResult2 then
 			table.insert(List, `offers[{i}]: {NormalizeOfferRowResult2}`)

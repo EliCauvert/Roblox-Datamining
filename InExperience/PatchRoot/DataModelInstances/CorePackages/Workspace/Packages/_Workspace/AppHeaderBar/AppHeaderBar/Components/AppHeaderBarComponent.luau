@@ -1,14 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UIBloxModule = require(Parent1.UIBlox)
 local CryoModule = require(Parent1.Cryo)
-local FoundationModule = require(Parent1.Foundation)
 local GetTextSizeFunction = require(Parent1.Style).GetTextSize
-local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
+local NormalizeFontFaceFunction = require(Parent1.Foundation).Utility.normalizeFontFace
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local HeaderBar = UIBloxModule.App.Bar.HeaderBar
 local UtilityActionIcon = UIBloxModule.App.Button.UtilityActionIcon
@@ -19,7 +15,7 @@ local FFlagEnableClassicThemeHeaderBackground = SharedFlagsModule.FFlagEnableCla
 local AppHeaderBarClassicThemeBackgroundModule = if FFlagEnableClassicThemeHeaderBackground then require(script.Parent.AppHeaderBarClassicThemeBackground) else nil
 local UseClassicThemeHeaderBackgroundConfigModule = if FFlagEnableClassicThemeHeaderBackground then require(script.Parent.Parent.Hooks.useClassicThemeHeaderBackgroundConfig) else nil
 local _ = require(Parent.Types)
-local Data = {
+local config = {
 	automaticHeight = false,
 	hasDivider = false,
 	onMedia = false,
@@ -39,7 +35,7 @@ local function BarTitle(p1)
 		LayoutOrder = p1.layoutOrder,
 		Size = ReactModule.useMemo(function(): UDim2
 			-- upvalues: GetTextSizeFunction (upval), Title (copy), TitleFont (copy), Tokens (copy)
-			local TextSize = GetTextSizeFunction(Title, TitleFont.FontSize, TitleFont.Font, Vector2.new(math.huge, math.huge), { addTemporaryPadding = false })
+			local TextSize = GetTextSizeFunction(Title, TitleFont.FontSize, TitleFont.Font, Vector2.new(1e999, 1e999), { addTemporaryPadding = false })
 			
 			return UDim2.fromOffset(TextSize.X + 2, TextSize.Y + Tokens.Size.Size_50 * 2)
 		end, { Title, TitleFont.FontSize, TitleFont.Font, Tokens }),
@@ -113,25 +109,19 @@ local function useRenderCenter(JoinResult)
 	
 	return ReactModule.useCallback(function()
 		-- upvalues: RenderCenterFunction (copy), ReactModule (upval), GroupTransparencyCenter (copy), AppHeaderBarUseSizeFull (upval), Title (copy), IsTitleCentered (copy), BarTitle (upval), TitleFontStyle (copy), OnMedia (copy), TitleTestId (copy)
-		if RenderCenterFunction then
-			return ReactModule.createElement(if GroupTransparencyCenter then "CanvasGroup" else "Frame", {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				GroupTransparency = if GroupTransparencyCenter then GroupTransparencyCenter.transparency else nil,
-				ref = if GroupTransparencyCenter then GroupTransparencyCenter.guiObjectRef else nil,
-				Size = if AppHeaderBarUseSizeFull then UDim2.fromScale(1, 1) else nil,
-				AutomaticSize = if AppHeaderBarUseSizeFull then nil else Enum.AutomaticSize.XY
-			}, { CenterContent = RenderCenterFunction() })
-		elseif Title and IsTitleCentered then
-			return ReactModule.createElement(BarTitle, {
-				title = Title,
-				titleFont = TitleFontStyle,
-				onMedia = OnMedia,
-				testId = TitleTestId
-			})
-		else
-			return nil
-		end
+		return if RenderCenterFunction then ReactModule.createElement(if GroupTransparencyCenter then "CanvasGroup" else "Frame", {
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			GroupTransparency = if GroupTransparencyCenter then GroupTransparencyCenter.transparency else nil,
+			ref = if GroupTransparencyCenter then GroupTransparencyCenter.guiObjectRef else nil,
+			Size = if AppHeaderBarUseSizeFull then UDim2.fromScale(1, 1) else nil,
+			AutomaticSize = if AppHeaderBarUseSizeFull then nil else Enum.AutomaticSize.XY
+		}, { CenterContent = RenderCenterFunction() }) elseif Title and IsTitleCentered then ReactModule.createElement(BarTitle, {
+			title = Title,
+			titleFont = TitleFontStyle,
+			onMedia = OnMedia,
+			testId = TitleTestId
+		}) else nil
 	end, {
 		RenderCenterFunction, Title, TitleTestId, TitleFontStyle, IsTitleCentered,
 		OnMedia, GroupTransparencyCenter
@@ -183,17 +173,17 @@ local function useRenderRight(JoinResult)
 	})
 end
 
-local function shouldRenderRight(JoinResult): boolean --[[ Line: 226 | Recovered 1 call inlined by the compiler ]]
-	local AvatarActionIcon = JoinResult.avatarActionIcon
-	local SearchActionIcon = JoinResult.searchActionIcon
-	local RenderUtilities = JoinResult.renderUtilities
+local function _(p1): boolean
+	local AvatarActionIcon = p1.avatarActionIcon
+	local SearchActionIcon = p1.searchActionIcon
+	local RenderUtilities = p1.renderUtilities
 	
-	return if JoinResult.renderUserInfo or AvatarActionIcon or SearchActionIcon or RenderUtilities then true else false
+	return if p1.renderUserInfo or AvatarActionIcon or SearchActionIcon or RenderUtilities then true else false
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), Data (copy), useRenderLeft (copy), useRenderCenter (copy), useRenderRight (copy), FFlagEnableClassicThemeHeaderBackground (copy), UseClassicThemeHeaderBackgroundConfigModule (copy), ReactModule (copy), AppHeaderBarClassicThemeBackgroundModule (copy), HeaderBar (copy), shouldRenderRight (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), useRenderLeft (copy), useRenderCenter (copy), useRenderRight (copy), FFlagEnableClassicThemeHeaderBackground (copy), UseClassicThemeHeaderBackgroundConfigModule (copy), ReactModule (copy), AppHeaderBarClassicThemeBackgroundModule (copy), HeaderBar (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local BarHeight = JoinResult.barHeight
 	local ZIndex = JoinResult.zIndex
 	local AutomaticHeight = JoinResult.automaticHeight
@@ -210,7 +200,10 @@ return function(p1)
 	local UseRenderLeftResult = useRenderLeft(JoinResult)
 	local UseRenderCenterResult = useRenderCenter(JoinResult)
 	local UseRenderRightResult = useRenderRight(JoinResult)
-	local ShouldRenderRight: boolean = shouldRenderRight(JoinResult)
+	local AvatarActionIcon = JoinResult.avatarActionIcon
+	local SearchActionIcon = JoinResult.searchActionIcon
+	local RenderUtilities = JoinResult.renderUtilities
+	local v1: boolean = if JoinResult.renderUserInfo or AvatarActionIcon or SearchActionIcon or RenderUtilities then true else false
 	local UseClassicThemeHeaderBackgroundConfigModuleResult = if FFlagEnableClassicThemeHeaderBackground then UseClassicThemeHeaderBackgroundConfigModule() else nil
 	local HasUseClassicThemeHeaderBackgroundConfigModuleResult: boolean = FFlagEnableClassicThemeHeaderBackground and (JoinResult.enableHeaderImageBackground and UseClassicThemeHeaderBackgroundConfigModuleResult ~= nil)
 	local UseResult = nil
@@ -250,7 +243,7 @@ return function(p1)
 			barHeight = BarHeight,
 			renderLeft = UseRenderLeftResult,
 			renderCenter = UseRenderCenterResult,
-			renderRight = if ShouldRenderRight then UseRenderRightResult else nil,
+			renderRight = if v1 then UseRenderRightResult else nil,
 			onHeaderActivated = OnHeaderActivated,
 			backgroundStyle = BackgroundStyle,
 			backgroundTransparency = if HasUseClassicThemeHeaderBackgroundConfigModuleResult then 1 else nil,

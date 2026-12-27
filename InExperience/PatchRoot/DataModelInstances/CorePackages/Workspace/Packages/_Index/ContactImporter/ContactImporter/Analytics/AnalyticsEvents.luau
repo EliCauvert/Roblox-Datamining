@@ -1,20 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent.Parent
-local Parent1 = Parent.Parent
-local DependenciesModule = require(Parent.dependencies)
+﻿local Parent = script.Parent.Parent
 local EventNamesModule = require(script.Parent.Enums.EventNames)
-local SocialLuaAnalyticsModule = require(Parent1.SocialLuaAnalytics)
-local Dash = DependenciesModule.Dash
-local Enums = SocialLuaAnalyticsModule.Analytics.Enums
+local Enums = require(Parent.Parent.SocialLuaAnalytics).Analytics.Enums
 local Contexts = Enums.Contexts
 local EventTypes = Enums.EventTypes
 local BtnValuesModule = require(script.Parent.Enums.BtnValues)
 local FieldNamesModule = require(script.Parent.FieldNames)
 local GetFIntContactImporterUploadContactsMaxModule = require(Parent.Flags.getFIntContactImporterUploadContactsMax)
 local GetFIntContactImporterUploadContactsMinModule = require(Parent.Flags.getFIntContactImporterUploadContactsMin)
-local Identity = Dash.identity
+local Identity = require(Parent.dependencies).Dash.identity
 
 return {
 	[EventNamesModule.ContactImportModalPageLoad] = {

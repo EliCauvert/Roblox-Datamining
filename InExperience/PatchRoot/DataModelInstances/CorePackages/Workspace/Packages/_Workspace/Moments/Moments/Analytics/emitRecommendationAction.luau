@@ -1,17 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Moments = script:FindFirstAncestor("Moments")
-local Parent = Moments.Parent
+﻿local Moments = script:FindFirstAncestor("Moments")
 local ConstantsModule = require(Moments.Constants)
-local SharedFlagsModule = require(Parent.SharedFlags)
+local SharedFlagsModule = require(Moments.Parent.SharedFlags)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsAvatarRecommendationActions = SharedFlagsModule.FFlagMomentsAvatarRecommendationActions
 local _ = require(script.Parent.RecommendationContentType)
 local _ = require(Moments.Enums.MomentsFeedType)
 local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
 local FFlagMomentsNotInterestedModule = require(Moments.Flags.FFlagMomentsNotInterested)
-local Config = {
+local config = {
 	eventName = "RecommendationActionEvent",
 	throttlingPercentage = 10000,
 	description = "Fires on user actions in the moments platform feed",
@@ -20,10 +16,10 @@ local Config = {
 }
 
 return function(p1)
-	-- upvalues: ConstantsModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), Config (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy)
+	-- upvalues: ConstantsModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), config (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy)
 	local HttpService = game:GetService("HttpService")
 	local Guid = if p1.actionType == ConstantsModule.RecommendationActionType.Play then HttpService:GenerateGUID(false) else nil
-	game:GetService("TelemetryService"):LogEvent(Config, {
+	game:GetService("TelemetryService"):LogEvent(config, {
 		standardizedFields = {
 			Enum.TelemetryStandardizedField.AddSessionInfo,
 			Enum.TelemetryStandardizedField.AddOsInfo
